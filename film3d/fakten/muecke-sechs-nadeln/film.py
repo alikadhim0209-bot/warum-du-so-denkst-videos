@@ -161,7 +161,7 @@ def muecke(pose, kopf=True, ruessel=True):
         for s_ in (1, -1):
             sp = A([1, s_, 1])
             def weg(f, i=i, s_=s_, sp=sp):
-                p = pose(f); fl = p.get('flug', 0.); d = A(p.get('d', (0, 0, 0)), 'f8'); g = ge if i < 2 else A([1, 1, .95, .9, .88, .8]); Q = lerp(A(stand[i])*sp+d*g[:, None], A(flug[i])*sp+d, fl); Q = Q+A((p.get('bein') or {}).get((i, s_), np.zeros((6, 3)))); km = Q.copy()
+                p = pose(f); fl = p.get('beine', p.get('flug', 0.)); d = A(p.get('d', (0, 0, 0)), 'f8'); g = ge if i < 2 else A([1, 1, .95, .9, .88, .8]); Q = lerp(A(stand[i])*sp+d*g[:, None], A(flug[i])*sp+d, fl); Q = Q+A((p.get('bein') or {}).get((i, s_), np.zeros((6, 3)))); km = Q.copy()
                 P = [km[0]*(1-t)+km[1]*t for t in np.linspace(0, 1, 5)[:-1]]
                 def bogen(a, c, h, k): t = np.linspace(0, 1, k, endpoint=False)[:, None]; return a+(c-a)*t+A([0, 0, 1])*h*np.sin(PI*t)
                 return np.vstack([P, bogen(km[1], km[2], .10, 28), bogen(km[2], km[3], -.05, 30), bogen(km[3], km[4], 0, 6), bogen(km[4], km[5], .16 if i == 2 else -.0, 31), km[5:]])
@@ -316,8 +316,8 @@ def blutstrom(name, k, ort, r, seed=1):
 def s2(t):
     anfang(); studio(s=5, mitte=(0, 0, -.5)); f0 = t.wort('sitzt'); 
     def pose(f):
-        a = 1-raus(f, 1-6, f0); fl = 1-ez(f, f0+1, f0+11); w = nachwippen(f, f0, 5.5, 8); atm = .03*math.sin(f*.35)
-        return dict(d=(-3.2*a, -.5*a, 4.2*a-.42*w+atm*(f > f0+20)), nick=-10*a+4*w, flug=min(1, fl+.0), schlag=f*2.55, kopf=34-15*ez(f, f0+20, f0+32)+5*w, bein={(2, 1): [(0, 0, 0)]*3+[(0, 0, .10*math.sin(f*.33)), (0, 0, .14*math.sin(f*.33)), (0, 0, .35*math.sin(f*.33))], (2, -1): [(0, 0, 0)]*4+[(0, 0, .1*math.sin(f*.29+2)), (0, 0, .30*math.sin(f*.29+2))]})
+        a = (1-min(1, max(0, (f+3)/(f0+3))))**1.25; fl = 1-ez(f, f0+1, f0+11); w = nachwippen(f, f0, 5.5, 8); atm = .03*math.sin(f*.35)
+        return dict(d=(-3.2*a, -.5*a, 4.2*a-.42*w+atm*(f > f0+20)), nick=-10*a+4*w, flug=min(1, fl+.0), beine=1-ez(f, f0-6, f0+.5), schlag=f*2.55, kopf=34-15*ez(f, f0+20, f0+32)+5*w, bein={(2, 1): [(0, 0, 0)]*3+[(0, 0, .10*math.sin(f*.33)), (0, 0, .14*math.sin(f*.33)), (0, 0, .35*math.sin(f*.33))], (2, -1): [(0, 0, 0)]*4+[(0, 0, .1*math.sin(f*.29+2)), (0, 0, .30*math.sin(f*.29+2))]})
     muecke(pose); arm(frei=((0, 0, 5.2), (0, -6, 4)))
     kamera([(1, (11.5, -13.5, 3.6), (-.1, 0, -.55)), (t.N, (10.6, -10.2, 2.2), (-.1, 0, -.95))], 50)
 
@@ -352,7 +352,7 @@ def s4(t):
     rng = np.random.default_rng(2); nh = 700; w = rng.uniform(-2.7, 2.7, nh); yy = rng.uniform(.1, 11, nh); ln = rng.uniform(.35, .6, nh)
     def haar(f): al = auf(f); R = (2*PI-.32)/(2*PI-2*al); q = w*(PI-al)/2.9; r = 1.05+R-1; N = np.stack([np.sin(q), 0*q, -np.cos(q)], 1); B = np.stack([r*np.sin(q)+.012*yy**2, yy, -r*np.cos(q)+R-1+.016*yy**2], 1); return haarV(B, (N*.42+A([0, .9, 0]))*ln[:, None], .035)
     lebt(netz('schuppen4', haar(1), haarF(nh), mat('schuppen4', '#c29a62', .45)), haar)
-    kamera([(1, (2.0, -6.6, 3.0), (.25, .6, -.15)), (t.N, (1.2, -7.4, 4.2), (.12, .5, -.30))], 62)
+    kamera([(1, (2.0, -6.6, 3.0), (.25, .6, -.15)), (t.N, (1.2, -7.4, 4.2), (.12, .5, -.34))], 57)
 NEIG = 19.
 def stich(t, tief, k=NEIG):
     """Muecke im Schnittraum (Haut z = 0, Einstich 0,0): Pose, Kopfansatz H(f) und Richtung der Borsten"""
@@ -468,14 +468,14 @@ def s10(t):
     def gross(f):       # drei Tropfen: wachsen an der Spitze, loesen sich, treiben mit dem Blut
         o = []
         for i, d in enumerate((0, 7, 14)):
-            x = f-a-d; w = np.clip(x/4., 0, 1); fl = max(0, x-3); s_ = .031*w**.6*math.exp(-max(0, x-20)/16.); z = end[2]-.018*w-.075*(1-math.exp(-fl/6.))*(1+.25*i); X = end[0]+(-.03+.035*i)*(1-math.exp(-fl/7.))+.0016*fl*(1+.5*i); o.append(A([X, -.062, max(z, ADER(X)-.050)])+V*s_*A([1+.10*math.sin(x), 1, 1.25-.25*min(1, fl/6)-.1*math.sin(x)]))
+            x = f-a-d; w = np.clip(x/4., 0, 1); fl = max(0, x-3); s_ = .025*w**.6*math.exp(-max(0, x-20)/16.); z = end[2]-.018*w-.075*(1-math.exp(-fl/6.))*(1-.2*i); X = end[0]+(.16-.13*i)*(1-math.exp(-fl/7.))*.8+.0016*fl*(1-.3*i); o.append(A([X, -.062, max(z, ADER(X)-.050)])+V*s_*A([1+.10*math.sin(x), 1, 1.25-.25*min(1, fl/6)-.1*math.sin(x)]))
         return np.concatenate(o)
     lebt(netz('tropfen', gross(1), (A(F)[None]+np.arange(3)[:, None, None]*len(V)).reshape(-1, 3).tolist(), tm), gross); k = 80; rng = np.random.default_rng(9); V1, F1 = ico(2); st = a+4+rng.uniform(0, 26, k); zi = np.stack([rng.uniform(-.26, .34, k), rng.uniform(-.075, -.03, k), rng.uniform(-.065, .065, k)], 1); g = rng.uniform(.0045, .0105, k)
     def fein(f): x = np.clip((f-st)/30, 0, 1); w = 1-(1-x)**2.4; X = end[0]+(zi[:, 0]-end[0])*w+.0011*np.clip(f-st, 0, None); P = np.stack([X, zi[:, 1], end[2]-.02+(ADER(X)+zi[:, 2]-end[2]+.02)*w], 1); return (P[:, None]+V1[None]*(g*np.clip(x*9, 0, 1))[:, None, None]).reshape(-1, 3)
     viele('troepfchen', V1, F1, k, tm, fein)
     # helle Gerinnselfaeden wachsen von den Raendern der Einstichstelle und hoeren auf, sobald Tuerkis kommt
     for i in range(15):
-        s_ = 1 if i % 2 else -1; x0 = .055+s_*rng.uniform(.055, .10); L_ = rng.uniform(.09, .16); wn = rng.uniform(-1.35, -.35); nk = rauschen(300+i, 4, 20, 60); w = np.linspace(0, 1, 24)
+        s_ = 1 if i % 2 else -1; x0 = (.125 if s_ > 0 else -.075)+s_*rng.uniform(0, .06); L_ = rng.uniform(.09, .16); wn = rng.uniform(-1.35, -.35); nk = rauschen(300+i, 4, 20, 60); w = np.linspace(0, 1, 24)
         def fd(f, x0=x0, L_=L_, wn=wn, nk=nk, s_=s_): gr = .25+.75*ez(f, 1, a+6)-.72*ez(f, h-2, b+2); q = w*L_*gr; return roehre(np.stack([x0+s_*q*math.cos(wn)+.010*nk(q), -.055-.02*w, ADER(x0)+.080+q*math.sin(wn)+.010*nk(q+3)], 1), .0050*np.linspace(1.2, .5, 24), 7).reshape(-1, 3)
         lebt(netz('gerinnsel', fd(1), zugF(24, 7), mat('gerinnsel', '#fff0c2', .35, lack=.4, sss=.2, sss_r=.01)), fd)
     kamera([(1, (-.22, -1.28, -.36), (.0, 0, -.51)), (t.N, (.20, -1.12, -.42), (.02, 0, -.55))], 62)
@@ -499,7 +499,7 @@ def s11(t):
         viele('koernchen', V2, F2, nk, mat('koernchen', '#ffc41c', .25, lack=.6, leucht=.25), korn)
     V3, F3 = ico(3); tm = mat('tropfen', '#19d8d0', .08, lack=1., sss=.3, sss_r=.02, leucht=.2); k = 26; P0 = np.stack([rng.uniform(-.75, .75, k), rng.uniform(-.06, -.03, k), rng.uniform(-1.02, -.28, k)], 1); gg = rng.uniform(.012, .034, k); viele('speichelrest', V3, F3, k, tm, lambda f: feld((P0[:, None]+A([0, 0, .008])*np.sin(f*.2+np.arange(k))[:, None, None]+V3[None]*(gg*(1-.35*ez(f, a, a+25)))[:, None, None]).reshape(-1, 3), f))
     # Nerv mit Blitz auf "juckt"
-    St = [(.62, -.05, -3.2), (.58, -.05, -2.2), (.66, -.06, -1.45), (.62, -.06, -1.0), (.60, -.06, -.62)]; A1 = [St[-1], (.50, -.06, -.40), (.30, -.05, -.24), (.22, -.03, -.13)]; A2 = [St[-1], (.66, -.06, -.40), (.62, -.05, -.24), (.66, -.03, -.13)]; A3 = [St[-1], (.80, -.06, -.42), (.98, -.05, -.26), (1.02, -.03, -.13)]; gl = mat('blitz', '#fff27a', .3, leucht=5.)
+    St = [(.62, -.13, -3.2), (.58, -.13, -2.2), (.66, -.11, -1.45), (.62, -.07, -1.0), (.60, -.06, -.62)]; A1 = [St[-1], (.50, -.06, -.40), (.30, -.05, -.24), (.22, -.03, -.13)]; A2 = [St[-1], (.66, -.06, -.40), (.62, -.05, -.24), (.66, -.03, -.13)]; A3 = [St[-1], (.80, -.06, -.42), (.98, -.05, -.26), (1.02, -.03, -.13)]; gl = mat('blitz', '#fff27a', .3, leucht=5.)
     for i, (Q, r1) in enumerate(((St, (.034, .026)), (A1, (.020, .010)), (A2, (.020, .010)), (A3, (.020, .010)))):
         G = glattweg(Q, 60); g.teil('nerv', roehre(G, np.linspace(*r1, 60), 10).reshape(-1, 3), zugF(60, 10), M('nerv', sss_r=.02))
         def blitz(f, G=G, r1=r1, i=i):
@@ -531,12 +531,18 @@ def bett(t, rechts_oben):
         teile.append(te)
     bmesh.ops.delete(bm, geom=[v for te in sorted(teile, key=len)[:-1] for v in te], context='VERTS')
     for _ in range(14): bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
-    for _ in range(60):                 # Ausschnitt, Aermel und Saum glatt ziehen
+    for _ in range(170):                # Ausschnitt, Aermel und Saum glatt ziehen
         N_ = {v: sum((e_.other_vert(v).co for e_ in v.link_edges if e_.is_boundary), Vector())/max(1, sum(e_.is_boundary for e_ in v.link_edges)) for v in bm.verts if v.is_boundary}
         for v, c_ in N_.items(): v.co = v.co.lerp(c_, .5)
     for _ in range(4): bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bm.normal_update(); T = BVHTree.FromPolygons([tuple(q) for q in V], [tuple(p.vertices) for p in b.data.polygons])
-    for v in bm.verts: p, n, _, d = T.find_nearest(v.co); v.co = p+n*(.014+.004*math.sin(v.co.z*38+v.co.x*22)*math.sin(v.co.x*31+1))
+    for i_ in range(22):                # Stoff spannt ueber die Mulden: glaetten, dann nur aus dem Koerper herausschieben
+        for _ in range(4): bmesh.ops.smooth_vert(bm, verts=[v for v in bm.verts if not v.is_boundary], factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        for v in bm.verts:
+            p, n, _, d = T.find_nearest(v.co); k_ = (v.co-p).dot(n)
+            if k_ < .013: v.co += n*(.013-k_)
+    bm.normal_update()
+    for v in [v for v in bm.verts if not v.is_boundary]: v.co += v.normal*(.0035+.0035*math.sin(v.co.z*46+v.co.x*30+2*math.sin(v.co.x*12))*min(1, abs(v.co.x)*4+.3))
     bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat('hemd', '#f0b63c', .9, relief=.35, korn=260))
     for g in b.vertex_groups: o.vertex_groups.new(name=g.name) if g.name not in o.vertex_groups else None
     a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .004; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = su.render_levels = 1; o.parent = b.parent
@@ -569,14 +575,14 @@ def s1(t):
     bettzeug(h, 2); kam = [(1, A([-.07, -2.10, 1.50]), A([-.07, 0, 1.45])), (t.N, A([.03, -1.62, 1.50]), A([.035, 0, 1.455]))]
     kamera(kam, 50); ziel_ = A([.10, -.31, 1.235])
     def ort(f):
-        K = kam[0][1]+(kam[1][1]-kam[0][1])*ez(f, 1, t.N); nah = K+A([-.0014+.0009*math.sin(f*.55), .031+.002*math.sin(f*.23), .0032+.0010*math.sin(f*.8)]); w = ez(f, 16, auf); w = w**1.7; p = nah+(ziel_-nah)*w; p[0] += -.20*math.sin(PI*2*w)*w*(1-w)*2; p[2] += .16*math.sin(PI*w)*(1-w); return p, w
+        K = kam[0][1]+(kam[1][1]-kam[0][1])*ez(f, 1, t.N); nah = K+A([-.0014+.0009*math.sin((f-1)*.55), .031+.002*math.sin((f-1)*.23), .0032+.0010*math.sin((f-1)*.8)]); w = ez(f, 16, auf); w = w**1.7; p = nah+(ziel_-nah)*w; p[0] += -.20*math.sin(PI*2*w)*w*(1-w)*2; p[2] += .16*math.sin(PI*w)*(1-w); return p, w
     m = muecke(lambda f: dict(flug=1., schlag=(f-1)*2.55, d=(0, 0, 0), kopf=12, nick=8)); m.rotation_mode = 'XYZ'
     def setz(f): p, w = ort(f); m.location = Vector(p); m.scale = (.0013*(1+5.5*w),)*3; m.rotation_euler = (0, .1*math.sin(f*.5), math.radians(-52+25*math.sin(f*.12)*1-150*ez(f, 14, 40)))
     takt(setz); setz(1); bpy.context.scene.frame_set(1)
 def s12(t):
     anfang(); kr, su, na = t.wort('kratzt'), t.wort('summt'), t.wort('Nächste'); h, Mo, V = bett(t, True); e = A(__import__('actors').eyes(h)); L = dict(ARM_L, **_finger((14, 18, 22, 28)))
     lider(Mo, lambda f: ez(f, na+3, na+7))
-    def R(x, z, c=1.): return dict(space='chest', at=(-.066-x, -.345, -.158+z), dir=(-.93, .30, -.18), palm=(.02, 1, .10), pole=(.9, -.1, -.7), still=1, **_finger((30*c, 38*c, 42*c, 46*c)))
+    def R(x, z, c=1.): return dict(space='chest', at=(-.050-x, -.345, -.158+z), dir=(-.93, .30, -.18), palm=(.02, 1, .10), pole=(.9, -.1, -.7), still=1, **_finger((30*c, 38*c, 42*c, 46*c)))
     with Mo.batch(h):
         Mo.idle(h, 0, t.N, seed=4, blinks=False); Mo.set_pose(h, 'steht', 0, arm_L=L, arm_R=R(0, 0)); z = 1
         while z < su-3: Mo.set_pose(h, 'steht', z, blend=4, arm_L=L, arm_R=R(.050 if (z//4) % 2 else -.004, .006 if (z//4) % 2 else -.004, .8 if (z//4) % 2 else 1.15)); z += 4
@@ -591,7 +597,7 @@ def s12(t):
     bpy.app.handlers.frame_change_post.clear(); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: haften(sc.frame_current))
     ohr = A([.19, -.20, 1.66]); Ke = K1[0]
     def ort(f):
-        w = ez(f, na-2, t.N)**1.6; p0 = ohr+A([.42*(1-raus(f, su-10, su+10)), 0, .10*(1-raus(f, su-10, su+10))])+A([.018*math.sin(f*.5), .01*math.sin(f*.7), .014*math.cos(f*.43)]); nah = Ke+A([-.0014+.0009*math.sin(f*.55), .031, .0032+.001*math.sin(f*.8)]); p = p0+(nah-p0)*w; p[0] += .10*math.sin(PI*w)*(1-w); return p, w
-    m = muecke(lambda f: dict(flug=1., schlag=(f-1)*2.55, d=(0, 0, 0), kopf=12, nick=8))
+        w = ez(f, na-2, t.N)**1.6; p0 = ohr+A([.27*(1-raus(f, su-10, su+10)), 0, .10*(1-raus(f, su-10, su+10))])+A([.018*math.sin(f*.5), .01*math.sin(f*.7), .014*math.cos(f*.43)]); nah = Ke+A([-.0014+.0009*math.sin((f-t.N)*.55), .031, .0032+.001*math.sin((f-t.N)*.8)]); p = p0+(nah-p0)*w; p[0] += .10*math.sin(PI*w)*(1-w); return p, w
+    m = muecke(lambda f: dict(flug=1., schlag=(f-t.N)*2.55, d=(0, 0, 0), kopf=12, nick=8))
     def setz(f): p, w = ort(f); m.location = Vector(p); m.scale = (.0013*(1+7*(1-w)),)*3; m.rotation_euler = (0, .1*math.sin(f*.5), math.radians(-160+108*w+16*math.sin(f*.2)*(1-w)))
     takt(setz); setz(1); bpy.context.scene.frame_set(1)
