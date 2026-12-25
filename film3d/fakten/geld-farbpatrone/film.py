@@ -348,7 +348,7 @@ def faecher(n=11, m=None):      # fan of notes held at the lower end; origin = g
     m = m or scheinmat('schein_faecher', -.2, zacken=.05, nass=.45); B = Blaetter(n, lambda i, X, Y: (X, Y, X*0), m, abst=lambda i, X, Y: np.minimum(np.minimum(X, 1.4-X), np.minimum(Y, .75-Y))+.03*math.sin(i*2.3), dicke=.012, nx=40, ny=22, name='faecher'); B.o.scale = (.1,)*3
     def setz(auf, f=0):
         def form(i, X, Y):
-            u = (i-(n-1)/2)/((n-1)/2); a = math.radians(5+u*(7+43*auf)); x, z = Y-.375, X-.18; y = .022*(i-(n-1)/2)-.10*(X/1.4)**2*(1+.3*u)-.16*x*x+.012*np.sin(X*4+i+f*.25); return x*math.cos(a)+z*math.sin(a), y, -x*math.sin(a)+z*math.cos(a)
+            u = (i-(n-1)/2)/((n-1)/2); a = math.radians(5+u*(7+43*auf)); x, z = Y-.375, X-.16; xx, zz = x*math.cos(a)+z*math.sin(a), -x*math.sin(a)+z*math.cos(a); y = .018*(i+.5)+.05*np.clip(zz, 0, 2)**2+.05*xx*xx+.006*np.sin(zz*5+f*.25)*np.clip(zz-.3, 0, 1); return xx, y, zz
         B.form(form)
     setz(0); return B.o, setz, m
 def farbfinger(h, nase=False, alle=False):       # violet fingers (soft edge at the knuckles), optional blot on the nose
@@ -371,7 +371,15 @@ def tropfen(quelle, starts, r=.0055, g=.0016, boden=.6):       # quelle(frame) -
         for o, (a, dx) in zip(O, starts):
             u = f-a; q = Vector(quelle(min(f, a)))+Vector((dx, 0, 0)); w = min(1, max(0, (u+9)/9)); fall = g*max(0, u)**2*.5; o.location = q-Vector((0, 0, fall+.004*w)); o.scale = (w, w, w*(1.25+min(.5, max(0, u)*.08))); o.hide_render = w <= 0 or q.z-fall < boden
     return fn
-HOCH = dict(arm_R=dict(space='sh', at=(-.075, -.345, -.020), dir=(-.35, -.62, .70), palm=(-.66, -.42, -.30), pole=(.40, .55, -1), curl=(40, 44, 50, 54), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7)))      # fan right under the chin
+GRIFF = dict(dir=(-.90, -.08, .30), palm=(.05, 1, .10), pole=(.55, .30, -1), curl=(10, 13, 16, 20), thumb=(4, 6, 6), thumb_in=40, joints=(.7, .9, .6), spread=0)      # back of the hand to the camera: fingers lie across the front of the notes, thumb behind
+HOCH = dict(arm_R=dict(GRIFF, space='sh', at=(-.045, -.345, -.020)))
+def am_griff(h, o, ref=1, dreh_=0., versatz=(0, .0, 0)):      # puts the notes between fingers and thumb and keeps them fixed to the hand. Call the returned function after every frame change
+    P = h.rig.pose.bones; mw = lambda n: h.rig.matrix_world @ P[n].matrix; sc = bpy.context.scene; M0 = []
+    def fn(f=None):
+        if not M0:
+            sc.frame_set(ref); bpy.context.view_layer.update(); a, b, c = [h.rig.matrix_world @ P[f'finger{k}-2.R'].head for k in (2, 3, 4)]; m = (a+b+c)/3; y = max((h.rig.matrix_world @ P[f'finger{k}-{q}.R'].tail).y for k in (2, 3, 4) for q in (1, 2, 3)); M = Matrix.Translation(Vector((m.x, y+.0095, m.z))+Vector(versatz)) @ Matrix.Rotation(dreh_, 4, 'Z') @ Matrix.Diagonal((.1, .1, .1, 1)); M0.append(mw('wrist.R').inverted() @ M); print('GRIFF', [tuple(round(q, 3) for q in v) for v in (a, b, c)], 'Ebene y', round(y+.0095, 4))
+        o.matrix_world = mw('wrist.R') @ M0[0]
+    fn(); return fn
 def viktor(t, detail='close', loc=(0, 0), dr=0, seed=2, nase=False, finger=True):
     import motion as Mo; from actors import eyes; h = mensch('viktor', 'drinnen', loc=loc, dreh=dr, detail=detail); Mo.idle(h, 0, t.N, seed=seed)
     if finger: farbfinger(h, nase, nase)
@@ -379,10 +387,10 @@ def viktor(t, detail='close', loc=(0, 0), dr=0, seed=2, nase=False, finger=True)
 def K1(e): return (e[0]-.02, e[1]-1.16, e[2]-.11), (e[0]-.03, e[1], e[2]-.165)
 def s1(t):          # the thief shows his fan of notes; on "lila" the colour runs from the edges over every note
     studio(s=.6, mitte=(0, 0, 1.5), key=.85, fuell=.75); ge, li = t.wort('Geld'), t.wort('lila'); pl = t.wort('plötzlich'); h, e, Mo = viktor(t); o, setz, m = faecher(); wert_key(m, 'front', [(1, .07), (ge, .085), (pl, .10), (li+4, .30), (li+13, .55), (t.N, .60)])
-    with Mo.batch(h): Mo.set_pose(h, 'zeigt_schein', 0, **HOCH); Mo.attach(h, o, 'R', 'schein'); Mo.emotion(h, 'schmunzelt', 0, 1.5); Mo.emotion(h, 'strahlt', ge-10, 1.); Mo.emotion(h, 'misstrauisch', pl-2, 1.); Mo.emotion(h, 'geschockt', li+1, 1.45, blend=5); Mo.look(h, (e[0], -3, e[2]-.05), 0); Mo.look(h, (e[0]-.08, e[1]-.38, e[2]-.22), pl-4); Mo.look(h, (e[0], -3, e[2]), li+3)
+    with Mo.batch(h): Mo.set_pose(h, 'zeigt_schein', 0, **HOCH); Mo.emotion(h, 'schmunzelt', 0, 1.5); Mo.emotion(h, 'strahlt', ge-10, 1.); Mo.emotion(h, 'misstrauisch', pl-2, 1.); Mo.emotion(h, 'geschockt', li+1, 1.45, blend=5); Mo.look(h, (e[0], -3, e[2]-.05), 0); Mo.look(h, (e[0]-.08, e[1]-.38, e[2]-.22), pl-4); Mo.look(h, (e[0], -3, e[2]), li+3)
     gesichtslicht(e, 1.); print('AUGEN', e, 'FAECHER', o.matrix_world.translation)
-    dr_ = tropfen(lambda f: o.matrix_world @ Vector((.1, -.4, -.12)), [(3, -.03), (24, .02), (li-6, -.01), (li+7, .03)])
-    jedes(lambda f: setz(weg([(1, .10), (ge-7, .55), (ge+5, 1.08), (ge+10, 1.), (t.N, 1.)], f), f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: dr_(sc.frame_current)); kamera([(1, *K1(e)), (t.N, (.0, e[1]-1.00, e[2]-.09), (-.015, e[1], e[2]-.155))], 58)
+    halt = am_griff(h, o); dr_ = tropfen(lambda f: o.matrix_world @ Vector((.30, .0, -.30)), [(3, -.01), (24, .02), (li-6, -.01), (li+7, .03)])
+    jedes(lambda f: setz(weg([(1, .10), (ge-7, .55), (ge+5, 1.08), (ge+10, 1.), (t.N, 1.)], f), f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: (halt(), dr_(sc.frame_current))); kamera([(1, *K1(e)), (t.N, (.0, e[1]-1.00, e[2]-.09), (-.015, e[1], e[2]-.155))], 58)
 
 def kiosk(x0=-1.3, x1=1.3, y=-.30, regal=True):       # bright counter (top at 1.00 m) and a shelf with jars, no writing
     h = mat('tresen_holz', '#d9a56a', .4, lack=.4, relief=.15, korn=14, fleck=.3); w = mat('tresen_weiss', '#f3f6f8', .4, lack=.2); m = (x0+x1)/2; b = x1-x0; O = [box((b, .56, .045), (m, y, .978), h, r=.012), box((b-.06, .48, .95), (m, y+.02, .478), w, r=.01)]+[box((b-.06, .02, .05), (m, y-.225, z), h, r=.006) for z in (.20, .80)]
@@ -400,19 +408,19 @@ def kiosk(x0=-1.3, x1=1.3, y=-.30, regal=True):       # bright counter (top at 1
 def registrierkasse(loc):       # small till seen from the customer's side
     d = mat('kassenkoerper', '#3a4350', .35, lack=.4); O = [box((.30, .26, .09), (0, 0, .045), d, r=.012), box((.26, .16, .05), (0, .03, .112), d, r=.012), zyl(.014, .12, (.06, .04, .19), 'stahl'), box((.15, .03, .075), (.06, .04, .28), d, r=.01), box((.125, .006, .05), (.06, .022, .282), mat('anzeige', '#8fe8c0', .3, leucht=.7), r=.003)]; g = gruppe(O); g.location = loc; g.rotation_euler = (0, 0, .25); return g
 def fleckschein():      # one stained note, origin = lower edge near the left corner (grip), front -Y
-    m = scheinmat('schein_fleck', .17, zacken=.16, nass=.3); B = Blaetter(1, lambda i, X, Y: ((X-.22), .05*np.sin(X*2.6)-.03, Y-.10), m, abst=lambda i, X, Y: np.minimum(np.minimum(X*1.2, 1.4-X), np.minimum(Y*1.3, .75-Y)), dicke=.010, nx=50, ny=26, saat=11, name='fleckschein'); B.o.scale = (.1,)*3; return B.o
+    m = scheinmat('schein_fleck', .17, zacken=.16, nass=.3); B = Blaetter(1, lambda i, X, Y: (X-.16, .008+.05*np.clip(X-.4, 0, 2)**2+.02*np.sin(np.clip(X-.4, 0, 2)*4), Y-.33), m, abst=lambda i, X, Y: np.minimum(np.minimum(X*1.2, 1.4-X), np.minimum(Y*1.3, .75-Y)), dicke=.010, nx=50, ny=26, saat=11, name='fleckschein'); B.o.scale = (.1,)*3; return B.o
 def s9(t):          # the cashier hands it back and shakes her head
     import motion as Mo; from actors import eyes; studio(s=.7, mitte=(0, 0, 1.4), key=.8, fuell=.8); kiosk(y=-.42); sc, ni, an = t.wort('Schein'), t.wort('nicht'), t.wort('annehmen'); h = mensch('ruth', 'drinnen', loc=(0, .10), detail='close'); Mo.idle(h, 0, t.N, seed=6); e = eyes(h); o = fleckschein()
     with Mo.batch(h):
-        Mo.set_pose(h, 'zeigt_schein', 0, **HOCH); Mo.attach(h, o, 'R', 'schein'); Mo.set_pose(h, 'zeigt_schein', sc, blend=9, arm_R=dict(HOCH['arm_R'], at=(-.085, -.42, .035))); Mo.emotion(h, 'misstrauisch', 0, 1.2); Mo.emotion(h, 'genervt', ni-3, 1.35); Mo.look(h, (e[0]-.04, e[1]-.34, e[2]-.20), 0); Mo.look(h, (e[0], -3, e[2]), sc+4)
+        Mo.set_pose(h, 'zeigt_schein', 0, **HOCH); Mo.set_pose(h, 'zeigt_schein', sc, blend=9, arm_R=dict(HOCH['arm_R'], at=(-.055, -.42, .035))); Mo.emotion(h, 'misstrauisch', 0, 1.2); Mo.emotion(h, 'genervt', ni-3, 1.35); Mo.look(h, (e[0]-.04, e[1]-.34, e[2]-.20), 0); Mo.look(h, (e[0], -3, e[2]), sc+4)
         for i, x in enumerate((-1.5, 1.5, -1.4, 1.3, -.8, 0)): Mo.look(h, (e[0]+x, e[1]-2.4, e[2]-.03), ni-2+i*5, head=.95, blend=5)
-    gesichtslicht(e, 1.); kamera([(1, (.10, e[1]-1.28, e[2]-.06), (-.01, e[1], e[2]-.155)), (t.N, (.0, e[1]-1.02, e[2]-.07), (-.01, e[1], e[2]-.145))], 58, fstop=5., scharf=(e[0], e[1]-.24, e[2]-.1))
+    halt = am_griff(h, o, versatz=(.022, 0, .012)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: halt()); gesichtslicht(e, 1.); kamera([(1, (.10, e[1]-1.28, e[2]-.06), (-.01, e[1], e[2]-.155)), (t.N, (.0, e[1]-1.02, e[2]-.07), (-.01, e[1], e[2]-.145))], 58, fstop=5., scharf=(e[0], e[1]-.24, e[2]-.1))
 def s11(t):         # "my fountain pen leaked": violet fingers, violet nose; the last picture is the first one again
     import motion as Mo, _poses; from actors import eyes; studio(s=.8, mitte=(0, 0, 1.4), key=.75, fuell=.8); kiosk(x0=-1.3, x1=1.4, y=-.66); registrierkasse((.33, -.62, 1.0)); fu, au, er = t.wort('Füller'), t.wort('ausgelaufen'), t.wort('er')
     h, e, _ = viktor(t, loc=(-.21, .02), dr=8, nase=True, seed=5); q = mensch('ruth', 'drinnen', loc=(.27, .36), dreh=-18); Mo.idle(q, 0, t.N, seed=9); eq = eyes(q); o, setz, m = faecher(); wert_key(m, 'front', [(1, .55), (t.N, .60)])
-    AZ = _poses.POSES['achselzucken']
+    LEER = dict(space='sh', at=(.135, -.255, -.225), dir=(.74, -.66, .02), palm=(.12, -.22, .97), pole=(.35, .7, -1), curl=(3, 5, 7, 10), thumb=(4, 5, 6), thumb_in=6, joints=(1, 1, .8), spread=1)          # empty hand of the shrug: flat, palm up, fingers together
     with Mo.batch(h, q):
-        TIEF = dict(arm_R=dict(HOCH['arm_R'], at=(-.075, -.345, -.062))); Mo.set_pose(h, 'zeigt_schein', 0, **TIEF); Mo.attach(h, o, 'R', 'schein'); Mo.emotion(h, 'verlegen', 0, 1.2); Mo.set_pose(h, 'zeigt_schein', fu-3, blend=6, **TIEF, arm_L=AZ['arms'], clav=(0, -13, -3), head=(-1, 9, 0)); Mo.emotion(h, 'strahlt', fu-2, .9); Mo.emotion(h, 'verlegen', au+8, 1.3); Mo.look(h, eq, 0, head=.25); Mo.look(h, (e[0]+.05, -3, e[2]), fu-3)
+        TIEF = dict(arm_R=dict(HOCH['arm_R'], at=(-.045, -.345, -.060))); Mo.set_pose(h, 'zeigt_schein', 0, **TIEF); Mo.emotion(h, 'verlegen', 0, 1.2); Mo.set_pose(h, 'zeigt_schein', fu-3, blend=6, **TIEF, arm_L=LEER, clav=(0, -13, -3), head=(-1, 9, 0)); Mo.emotion(h, 'strahlt', fu-2, .9); Mo.emotion(h, 'verlegen', au+8, 1.3); Mo.look(h, eq, 0, head=.25); Mo.look(h, (e[0]+.05, -3, e[2]), fu-3)
         Mo.emotion(q, 'misstrauisch', 0, 1.2); Mo.look(q, e, 0); Mo.look(q, (e[0], e[1]-.38, e[2]-.22), er, blend=7); Mo.emotion(q, 'genervt', fu+4, 1.3)
-    gesichtslicht(e, .9); gesichtslicht(eq, .3, 1); dr_ = tropfen(lambda f: o.matrix_world @ Vector((.1, -.4, -.12)), [(8, .02), (26, -.02), (au, .0), (au+14, .03)], boden=1.0)
-    jedes(lambda f: setz(1, f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: dr_(sc.frame_current)); a, b = K1(e); kamera([(1, (.06, e[1]-2.5, e[2]+.02), (-.01, e[1], e[2]-.24)), (au+4, (.05, e[1]-2.35, e[2]+.0), (.02, e[1], e[2]-.22)), (au+15, (-.06, e[1]-1.80, e[2]-.05), (-.10, e[1], e[2]-.18)), (t.N, a, b)], 58, fstop=5., scharf=(e[0], e[1]-.24, e[2]-.1))
+    gesichtslicht(e, .9); gesichtslicht(eq, .3, 1); halt = am_griff(h, o); dr_ = tropfen(lambda f: o.matrix_world @ Vector((.30, .0, -.30)), [(8, .02), (26, -.02), (au, .0), (au+14, .03)], boden=1.0)
+    jedes(lambda f: setz(1, f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: (halt(), dr_(sc.frame_current))); a, b = K1(e); kamera([(1, (.06, e[1]-2.5, e[2]+.02), (-.01, e[1], e[2]-.24)), (au+4, (.05, e[1]-2.35, e[2]+.0), (.02, e[1], e[2]-.22)), (au+15, (-.06, e[1]-1.80, e[2]-.05), (-.10, e[1], e[2]-.18)), (t.N, a, b)], 58, fstop=5., scharf=(e[0], e[1]-.24, e[2]-.1))

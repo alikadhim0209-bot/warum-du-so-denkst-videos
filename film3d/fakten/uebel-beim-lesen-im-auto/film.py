@@ -374,7 +374,39 @@ def fahren(h, Mo, winkel, N, kopfneig=None, blick=None, schritt=7):
     for _ in range(3):
         posen(); bpy.context.scene.frame_set(F[len(F)//2]); bpy.context.view_layer.update(); w = winkel(F[len(F)//2])
         for s, nm in ((1, 'L'), (-1, 'R')): p = h.rig.matrix_world @ ((B['wrist.'+nm].head+B['finger3-1.'+nm].head)*.5); d = ziel(s, w)+Vector((s*.012, 0, 0))+n*.020-p; kor[s] = kor[s]+d
-    print('Hände daneben', [tuple(round(x, 3) for x in kor[s]) for s in kor]); posen(); je_bild(g, 'rotation_euler', lambda f: (0, 0, math.radians(winkel(f))), N); return g
+    print('Hände daneben', [tuple(round(x, 3) for x in kor[s]) for s in kor]); posen(); je_bild(g, 'rotation_euler', lambda f: (0, 0, math.radians(winkel(f))), N); gurt_um(h, 1); return g
+def gurt_um(h, aussen, frame=1):
+    """three-point belt laid onto the clothes: rays from inside the body outwards find the cloth, the band rides on the chest bone. aussen = side of the door (+1/-1 in x)"""
+    import bpy; from mathutils import Vector; sc = bpy.context.scene; K = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in [f'{h.key}_{n}' for n in ('top', 'coat', 'trousers')]]
+    for o in K: o.hide_viewport = False
+    sc.frame_set(frame); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); E = [(o.evaluated_get(dg), o.matrix_world.copy()) for o in K]; B = h.rig.pose.bones; W = h.rig.matrix_world; pos = lambda n: W @ B[n].head
+    sch = (pos('upperarm01.L')+pos('upperarm01.R'))/2; hue = (pos('upperleg01.L')+pos('upperleg01.R'))/2; X = sch.x
+    def aussenhaut(p, d, weit=.055):
+        """outermost cloth along the ray, but not farther than `weit` behind the first hit (arms in front do not count)"""
+        T = []
+        for e, M in E:
+            I = M.inverted(); q, r = I @ p, (I.to_3x3() @ d).normalized(); a = 0
+            for _ in range(8):
+                ok, x, _n, _i = e.ray_cast(q+r*1e-4*a, r) if a else e.ray_cast(q, r)
+                if not ok: break
+                T.append((M @ x-p).length); q = x+r*2e-4; a = 0
+        T = sorted(t for t in T if t > .03); return p+d*(max(t for t in T if t < T[0]+weit) if T else .12)
+    def band(S, breit=.047, ab=.013):
+        P = [aussenhaut(Vector(p), Vector(d).normalized())+Vector(d).normalized()*ab if d else Vector(p) for p, d, *_ in S]; N = [Vector(d or e[0]).normalized() for _p, d, *e in S]
+        for _ in range(9): P = [P[0]]+[max((P[i], (P[i-1]+P[i]*2+P[i+1])/4), key=lambda q: q @ N[i]) if S[i][1] else (P[i-1]+P[i]*2+P[i+1])/4 for i in range(1, len(P)-1)]+[P[-1]]
+        V = []
+        for i, p in enumerate(P): t = (P[min(i+1, len(P)-1)]-P[max(0, i-1)]).normalized(); q = t.cross(N[i]).normalized(); V += [tuple(p+q*breit*(j/4-.5)) for j in range(5)]
+        o = kern._mesh('gurt', V, [(i*5+j, i*5+j+1, (i+1)*5+j+1, (i+1)*5+j) for i in range(len(P)-1) for j in range(4)], mat('gurtstoff', '#3d4754', .7, relief=.3, korn=900), True); m = o.modifiers.new('d', 'SOLIDIFY'); m.thickness = .0022; m.offset = 1; return o
+    a = aussen; z0, z1 = sch.z, hue.z; ob = []; n = 26
+    ob.append(((X+a*.235, sch.y+.24, z0+.075), None, (0, -.3, 1))); ob.append(((X+a*.175, sch.y+.15, z0+.075), None, (0, -.1, 1)))
+    for w in (115, 90, 65, 40, 18): g = math.radians(w); ob.append(((X+a*.105, sch.y+.02, z0-.03), (0, -math.cos(g), math.sin(g))))
+    for i in range(n): u = i/(n-1); ob.append(((X+a*(.098-.225*u), sch.y+(hue.y-sch.y)*u, z0-.045+(z1+.075-z0+.045)*u), (-a*.35*u**3, -1, .05)))
+    ob.append(((X-a*.205, hue.y+.02, z1-.03), None, (-a, -.4, 0)))
+    becken = [((X+a*.215, hue.y+.05, z1-.05), None, (a, -.4, .2))]+[((X+a*q, hue.y+.02, z1+.035), (a*(q/.16)**3*.9, -1, .75)) for q in np.linspace(.155, -.155, 16)]+[((X-a*.215, hue.y+.05, z1-.05), None, (-a, -.4, .2))]
+    b1, b2 = band(ob), band(becken); sl = box((.030, .055, .075), (X-a*.212, hue.y+.03, z1-.055), mat('schloss', '#22262b', .4, lack=.4), .006); box((.018, .02, .012), (X-a*.212, hue.y+.02, z1-.014), mat('taste_r', '#e02a20', .4), .003)
+    M = b1.matrix_world.copy(); b1.parent = h.rig; b1.parent_type = 'BONE'; b1.parent_bone = 'spine02'; bpy.context.view_layer.update(); b1.matrix_world = M
+    for o in K: o.hide_viewport = True
+    return b1, b2
 def wagen(t, S, land=True, **kw):
     """studio sky, sun, land, open car"""
     studio(s=1.4, mitte=(0, -.2, .9), key=.55, fuell=.75, kante=.6); sonne(2.6); u = landschaft(S, t.N, **kw)[1] if land else None; huelle(); innenraum(); licht_innen((0, -.1, 1.05), 9.); return u
@@ -387,7 +419,7 @@ def lena_im_auto(t, S, u, f_blick=None, blickpose=None, **kw):
     with Mo.batch(h):
       for f in range(0, t.N+8, 8):
         r = m(f); hoch = f_blick(f) if f_blick else 0.; Mo.set_pose(h, 'handy_schauen', f, blend=8, head=(9-13*hoch, .9*r, -2), neck=(8-9*hoch, .6*r, -2), chest=(2, .8*r, 0), **(arm if hoch < .5 or not blickpose else {'arm_R': dict(arm['arm_R'], at=blickpose)}))
-    return h, Mo
+    gurt_um(h, -1); return h, Mo
 def schein(tel, h, N, w=1.1):
     """light of the screen on her face"""
     from common import area; e = __import__('actors').eyes(h); a = area(tel.matrix_world.translation, e, .10, w, (.75, .88, 1), 'schirmlicht'); a.visible_camera = False; return a
@@ -536,7 +568,10 @@ def s11(t):         # the important message: a thumb. Ends in the first picture
     weg = []
     for f in range(1, cut, 3):          # the camera rides along with the phone and closes in on it
         p, N_ = ort(f); q_ = w01((f-1)/(cut-2)); weg.append((f, tuple(p+N_*(.192-.032*q_)+V((.07-.05*q_, 0, .01))), tuple(p+V((0, 0, .002-.006*q_)))))
-    p, N_ = ort(cut-1); weg = [w for w in weg if w[0] < cut-1]+[(cut-1, tuple(p+N_*.160+V((.02, 0, .01))), tuple(p+V((0, 0, -.004))))]; kamera(weg, 32); springen(cut, [(cut, (A[0]+.12, A[1]+.30, A[2]-.01)), (ho+10, (A[0]+.09, A[1]+.25, A[2])), (t.N, WEIT[0])], [(cut, (B[0]-.02, B[1], B[2]+.05)), (ho+10, (B[0]-.02, B[1], B[2]+.05)), (t.N, WEIT[1])]); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
+    p, N_ = ort(cut-1); weg = [w for w in weg if w[0] < cut-1]+[(cut-1, tuple(p+N_*.160+V((.02, 0, .01))), tuple(p+V((0, 0, -.004))))]; kamera(weg, 32); CP, ZP = [], []; c0 = np.array((A[0]+.12, A[1]+.30, A[2]-.01)); z0 = np.array((B[0]-.02, B[1], B[2]+.05)); c1, z1 = map(np.array, WEIT); d0, d1 = np.linalg.norm(c0-z0), np.linalg.norm(c1-z1); r0, r1 = (c0-z0)/d0, (c1-z1)/d1; g0 = ho+7
+    for f in range(cut, t.N+1):          # even pull-back: distance grows by the same factor per frame, Lena drifts evenly to her place at the left
+        q_ = w01((f-g0)/(t.N-g0)); ds = d0*(d1/d0)**q_; r = r0*(1-q_)+r1*q_; z_ = z0+(z1-z0)*q_*ds/d1; ZP.append((f, tuple(z_))); CP.append((f, tuple(z_+r/np.linalg.norm(r)*ds)))
+    springen(cut, CP, ZP); rollen(lambda f: -4.5*S.neigung(u(f), 1)/math.radians(1) if f >= cut else 0, t.N, 1); d_ = bpy.data.objects['cam'].data
     for f, v in ((1, 32), (cut-1, 32), (cut, 48), (t.N, 48)): d_.lens = v; d_.keyframe_insert('lens', frame=f)
     for c in kurven(d_):
         for k in c.keyframe_points: k.interpolation = 'CONSTANT'
