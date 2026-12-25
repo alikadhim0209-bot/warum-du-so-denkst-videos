@@ -1,6 +1,6 @@
 // Kapitel 21, zweite Haelfte: Zeile 15 (Auf der Wand ist ein Schatten) bis 33 (Dann faellt es um).
 // Achse: Sonne, Monika, Wiebke (0, -.68, .4), DU (0, -.3, 0), Bretterwand y 0. Ab Zeile 15 steht DU in Wiebkes Schatten: kein eigener.
-module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, PL, F } = H, D = require('./_teil_d')(H, T), { P, shape, poly, ell, rr, clamp, rnd, INK, shade, BUILDS, unitsTall } = T, R2 = require('../../engine/rig2'), cast = require('../cast.js'), { createCanvas } = require('@napi-rs/canvas');
+module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { PL, F } = H, D = require('./_teil_d')(H, T), Z = D.Z21, { P, shape, poly, ell, rr, clamp, rnd, INK, shade, BUILDS, unitsTall } = T, R2 = require('../../engine/rig2'), cast = require('../cast.js'), { createCanvas } = require('@napi-rs/canvas');
   const DU = [0, -.3, 0], ARM = { L: F(-.1, .68, .52), R: F(-.1, .64, .58) };
   // Ab dem Wasser stehen beide 12 cm weiter von der Wand weg (sonst steckt DUs Nase im Profil in den Brettern) und in den Profilbildern 30 cm weiter hinten, dann passt Wiebkes Kopf ganz ins Bild
   const prof = k => /prof|fuss/.test(k.shot.opt.fahrt), DUW = k => [prof(k) ? -.3 : 0, -.42, 0], WIW = k => [prof(k) ? -.3 : 0, -.8, .4], RUECKEN = k => [prof(k) ? -.3 : 0, -.96, 1.38];
@@ -38,7 +38,7 @@ module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, PL, F } =
   // ---------- 15 bis 18: der Schatten ----------
   Z(15, 'FW.wandnah', k => { D.uhr(k); riss(k, heran(k), 0); scheitel(k); }, { weg: .5, mood: 'keine' });
   // Im Halbprofil liegt der Schatten zur Blickseite versetzt frei neben DU und ein Stueck hoeher, sonst wirkt er wie DUs eigener
-  Z(16, 'FW.wand', k => { D.uhr(k); riss(k, heran(k), 0, -.5, .12); H.du(k, [.1, -.3, 0], 90, { legs: 'stand', ente: 1, talk: false, imschatten: kuehl(k), kopf: [[0, 20], [.3, 20], [1.0, 66, 'io']], look: [[0, 0, .7], [.7, 0, .7], [1.1, .9, .2]], pitch: .35, noblink: true }); }, { weg: [0, .5, 'lin'] });
+  Z(16, 'FW.wand', k => { D.uhr(k); riss(k, heran(k), 0, -.5, -.12); H.du(k, [.1, -.3, 0], 90, { legs: 'stand', ente: 1, talk: false, imschatten: kuehl(k), kopf: [[0, 20], [.3, 20], [1.0, 66, 'io']], look: [[0, 0, .7], [.7, 0, .7], [1.1, .9, .2]], pitch: .35, noblink: true }); }, { weg: [0, .5, 'lin'] });
   Z(17, 'FW.wandnah', k => { D.uhr(k); riss(k, heran(k), 0); scheitel(k); }, { weg: .5 });
   Z([17, 'Ohren'], 'FW.wandnah', k => { D.uhr(k); riss(k, heran(k), [[0, 0], [.1, 0], [.45, 1.9, 'back']]); scheitel(k, { noblink: true }); }, { weg: .5, cam: [960, 500, 1.15] });
   Z(18, 'FW.vorn', k => { D.uhr(k); const t = k.w('klingelt'); H.eieruhr(k, t, 'ding'); hinten(k);

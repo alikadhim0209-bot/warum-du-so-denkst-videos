@@ -13,7 +13,8 @@ module.exports = (H, T) => {
   const norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const at = (k, zeile, wort, n = 1) => { const l = k.shot.ch.lines[zeile - 1]; if (!wort) return l.t0 - k.shot.t0; let i = n; for (const w of l.words) if (norm(w[0]).startsWith(norm(wort)) && --i === 0) return w[1] - k.shot.t0; throw new Error(`Wort "${wort}" (${n}.) fehlt in Zeile ${zeile}`); };
   const uhr = (k, o = {}) => { const e = at(k, 18, 'klingelt'); if (k.t > e + .35) return; H.uhr(k, [[at(k, 1), 1], [at(k, 6, 'Zehn'), .9, 'lin'], [at(k, 6, 'Neun'), .8, 'lin'], [at(k, 8, 'Sechs'), .6, 'lin'], [at(k, 8, 'Fünf'), .5, 'lin'], [at(k, 10), .35, 'lin'], [at(k, 12), .2, 'lin'], [at(k, 14), .1, 'lin'], [e, 0, 'lin']], o); };
-  const volk = (k, o = {}) => { const { seite = 0, n = 11, ...q } = o; for (const s of seite ? [seite] : [-1, 1]) H.leute(k, s < 0 ? 151 : 152, n, { x: s < 0 ? [-5.4, -3.7] : [3.7, 5.4], y: [-7.8, -1.9], blick: s < 0 ? 0 : 180, streu: 25, abstand: .8, ...q }); };
+  // Publikum wie C.publikum in _teil_c.js (Kapitel 15): dieselben Startzahlen, Plaetze und Leute
+  const volk = (k, o = {}) => { const { seite = 0, ...q } = o; for (const s of seite ? [seite] : [-1, 1]) H.leute(k, s < 0 ? 15 : 21, 15, { x: s < 0 ? [-7.9, -3.7] : [3.7, 7.9], y: [-7.6, -1.2], blick: s < 0 ? 0 : 180, streu: 22, abstand: 1.4, ...q }); };
   // ---------- Kapitel 22: zwei auf der Kante, eine Jacke ----------
   const { shape, line, smooth, INK } = T, cast = require('../cast.js'), F3 = require('../../engine/fahrt'), GRAD = Math.PI / 180, JB = '#2c3a6b', STREIF = '#e9f0b8', mix = (p, q, u) => p + (q - p) * u;
   // Eine Haelfte der Jacke: liegt auf der aeusseren Schulter (seite 1 = R, im Bild rechts, wenn die Figur nach vorn schaut); lang = wie weit sie reicht (1 = Huefte), u 0..1 = faellt gerade herunter
@@ -35,9 +36,15 @@ module.exports = (H, T) => {
   return { at, uhr, volk, paar22 };
 };
 // ---------- Ergaenzung (Kapitel 22): Zeiger auf den leeren Zifferblaettern der Festwiese ----------
-//   D.turmuhr(k, [h, m])   ZUERST im Shot aufrufen (vor den Figuren). Ansicht b: Uhr am Schulhaus, Ansicht a: beide sichtbaren Seiten des Kirchturms
-const ohneUhr = module.exports;
+//   D.turmuhr(k, [h, m])   ZUERST im Shot aufrufen (vor den Figuren). Uhr am Schulhaus, wenn die Kamera dorthin schaut, sonst beide sichtbaren Seiten des Kirchturms
+const ohneUhr = module.exports, CAST = require('../cast.js');
 module.exports = (H, T) => { const { P } = T, W = Math.SQRT1_2;
   const blatt = (k, m, r, R, zeit) => H.inwelt(k, [[m[0] - r[0] * R, m[1] - r[1] * R, m[2] + R], [m[0] + r[0] * R, m[1] + r[1] * R, m[2] + R], [m[0] - r[0] * R, m[1] - r[1] * R, m[2] - R]], 2 * R, 2 * R, c => { c.translate(R, R); c.scale(R / 100, R / 100); P.draw(c, 'e9_zeiger', { h: zeit[0], m: zeit[1] }, 0); }, { spiel: .6 });
-  const turmuhr = (k, zeit) => { const f = k.shot.opt.fahrt || ''; if (!/^e9_festwiese/.test(f)) return; if (/_b_/.test(f)) return blatt(k, [17.68, -25.54, 8.1], [-.822, -.569, 0], .85, zeit); blatt(k, [14.68, 28.68, 10.73], [W, -W, 0], 1.28, zeit); blatt(k, [17.32, 28.68, 10.73], [W, W, 0], 1.28, zeit); };
-  return { ...ohneUhr(H, T), turmuhr }; };
+  const turmuhr = (k, zeit) => { const f = k.shot.opt.fahrt || ''; if (!/^e9_festwiese/.test(f)) return; if (k.q3.kam[10] < 0) return blatt(k, [17.68, -25.54, 8.1], [-.822, -.569, 0], .85, zeit); blatt(k, [14.68, 28.68, 10.73], [W, -W, 0], 1.28, zeit); blatt(k, [17.32, 28.68, 10.73], [W, W, 0], 1.28, zeit); };
+  // Kapitel 21: Uhrzeit der Turmuhr folgt der Zeile (14:59, ab dem Klingeln 15:00, Monika redet weiter 15:01, ab leer 15:02). Statt H.Z benutzen: const Z = D.Z21;
+  const Z21 = (at, f, fn, o) => H.Z(at, f, k => { const z = k.shot.line; turmuhr(k, z < 18 ? [14, 59] : z < 24 ? [15, 0] : z < 30 ? [15, 1] : [15, 2]); fn(k); }, o);
+  // Wiebkes Ballabdruck: Kopie von TA.fleck aus _teil_a.js (Kapitel 01), damit der Rueckblick in 22 gleich aussieht
+  const fleck = (tr = 0) => (c, r) => { CAST.fleckwerte(0, 0).ruecken(c, r); const D = Math.PI / 180, x = 6, y = 24, R = 56, n = '#4a8571', f = '#1d4a40', p5 = (a, b, q, d) => r.poly([0, 1, 2, 3, 4].map(j => [a + Math.sin((j * 72 + d) * D) * q, b - Math.cos((j * 72 + d) * D) * q])), kreis = r.ell(x, y, R, R);
+    r.shape(c, kreis, n, { lw: 0, sh: false }); c.save(); c.beginPath(); kreis(c); c.clip(); r.shape(c, p5(x, y, 21, 0), f, { lw: 0, sh: false }); for (let j = 0; j < 5; j++) { const a = j * 72, s = Math.sin(a * D), z = -Math.cos(a * D); r.line(c, [[x + s * 20, y + z * 20], [x + s * 40, y + z * 40]], 6, f); r.shape(c, p5(x + s * 54, y + z * 54, 21, a + 180), f, { lw: 0, sh: false }); } c.restore();
+    if (tr > 0) { const e = y + R + 34 * tr * tr; r.line(c, [[x + 8, y + R - 6], [x + 8, e]], 8, n); r.shape(c, r.smooth ? r.smooth([[x + 8, e - 14], [x + 16, e + 4], [x + 8, e + 13], [x, e + 4]]) : r.ell(x + 8, e, 8, 12), '#cdf1ff', { lw: 4, sh: false }); } };
+  return { ...ohneUhr(H, T), turmuhr, Z21, fleck }; };

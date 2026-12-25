@@ -1,7 +1,10 @@
 // Kapitel 22 "wolke", erste Haelfte: Zeile 1 bis 20.Baum. Papa und die Wolke, dann sitzen DU und WIEBKE auf der Boeschungskante unter einer Jacke.
 // b_du: DU im Bild, Wiebke links weicher Anschnitt. b_wiebke: Wiebke im Bild, DU rechts weicher Anschnitt, guckt sie an.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 22), D = require('./_teil_d')(H, T), { Z, F } = H, { P, line, shape, ell, INK, rnd, clamp, shade } = T, cast = require('../cast.js'), RUHE = [.18, .93, 'relax'];
+  const H = require('./_h')(S, T, 22), D = require('./_teil_d')(H, T), { F } = H, { P, line, shape, ell, INK, rnd, clamp, shade } = T, cast = require('../cast.js'), RUHE = [.18, .93, 'relax'];
+
+  const Z = (at, f, fn, o) => H.Z(at, f, k => { if (/^FW/.test(f)) D.turmuhr(k, [15, 5]); fn(k); }, o);   // Zeiger am Schulhaus
+  Object.assign(require('../../engine/rig.js').EMO, { d22_hoch: { eyes: 'open', brow: [20, 4], mouth: 'small' }, d22_empoert: { eyes: 'open', brow: [2, -24], mouth: 'frown' } });
 
   // ---------- Papa: jedes Auge einzeln auf und zu ----------
   // zu: { L, R } 0..1 je Auge (L = im Bild links in der Vorderansicht)
@@ -17,8 +20,8 @@ module.exports = (S, T) => {
   const SCHOSS = { L: F(-.02, .74, .5, 'relax'), R: F(-.02, .74, .5, 'relax') };
   // DU guckt Wiebke an (Kopf hoch, Blick in ihr Gesicht)
   const AN = { blick: 65, kopf: -48, look: [-.75, -.4], pitch: -.12 };
-  const bdu = (k, du, wiebke = {}, o = {}) => D.paar22(k, { du: { ...AN, ...du }, wiebke: { weich: 3, x: .72, talk: false, noblink: true, look: [.2, .2], ...wiebke }, ...o });
-  const bwi = (k, wiebke, du = {}, o = {}) => D.paar22(k, { wiebke: { look: [0, .05], ...wiebke }, du: { weich: 3, x: -.72, blick: 62, kopf: -45, talk: false, noblink: true, look: [-.6, -.3], pitch: -.1, ...du }, ...o });
+  const bdu = (k, du, wiebke = {}, o = {}) => D.paar22(k, { du: { ...AN, ...du }, wiebke: { weich: 3, x: .82, talk: false, noblink: true, look: [.2, .2], ...wiebke }, ...o });
+  const bwi = (k, wiebke, du = {}, o = {}) => D.paar22(k, { wiebke: { look: [0, .05], ...wiebke }, du: { weich: 3, x: -.88, blick: 62, kopf: -45, talk: false, noblink: true, look: [-.6, -.3], pitch: -.1, ...du }, ...o });
   const CDU = [1130, 560, 1.15], CWI = [850, 560, 1.1], CDUNAH = [1090, 520, 1.2], CWINAH = [800, 520, 1.2];
 
   // ==================== Papa ====================
@@ -29,11 +32,11 @@ module.exports = (S, T) => {
   }, { weg: .5, mood: 'keine', cam: [1130, 500, 1.1] });
   // Blick nach oben, sofort beleidigt
   Z([1, 'Als'], 'FW.b_papa', k => { const w = Math.min(k.w('Wolke'), k.d - .6);
-    papa(k, PP, 80, { arms: [[0, H.HERZ], [w + .1, 'down']], pitch: [[0, -.22], [.2, -.22], [.7, -.5]], look: [[0, 0, 0], [.15, 0, 0], [.4, .2, -1]], emo: [[0, 'neutral'], [w, 'angry']], noblink: true, talk: false });
+    papa(k, PP, 80, { arms: [[0, H.HERZ], [w + .1, 'down']], pitch: [[0, -.22], [.2, -.22], [.7, -.95]], look: [[0, 0, 0], [.15, 0, 0], [.4, -.1, -1.7]], emo: [[0, 'neutral'], [.25, 'd22_hoch'], [w + .1, 'd22_empoert']], noblink: true, talk: false });
   }, { weg: .5, cam: [[0, 1180, 450, 1.2], [1.9, 1190, 440, 1.25, 'lin']] });
   // 2 Rechtfertigt sich vor dem Himmel und zeigt die Uhr vor
   Z(2, 'FW.b_papa', k => { const u = k.w('drei') - .1, dn = k.w('Danach'), uhr = { L: RUHE, R: F(-.08, .12, .6, 'fist') }, zeig = { L: F(.06, .12, .62, 'point'), R: F(-.08, .12, .6, 'fist') };
-    const f = papa(k, PP, 84, { arms: [[0, 'down'], [Math.max(.12, u - .15), uhr], [u + .55, zeig], [dn, { L: F(.35, .3, .5, 'palm'), R: F(.35, .3, .5, 'palm') }]], pitch: [[0, -.5], [dn, -.4], [dn + .5, -.2]], look: [[0, .2, -1], [dn, .2, -1], [dn + .3, .1, -.6]], emo: [[0, 'angry'], [dn, 'worried']], tilt: [[0, 0], [dn, 0], [dn + .35, 6]] });
+    const f = papa(k, PP, 84, { arms: [[0, 'down'], [Math.max(.12, u - .15), uhr], [u + .55, zeig], [dn, { L: F(.35, .3, .5, 'palm'), R: F(.35, .3, .5, 'palm') }]], pitch: [[0, -.95], [dn, -.85], [dn + .5, -.2]], look: [[0, -.1, -1.7], [dn, -.1, -1.7], [dn + .3, .1, -.5]], emo: [[0, 'd22_empoert'], [dn, 'worried']], tilt: [[0, 0], [dn, 0], [dn + .35, 6]] });
     if (k.t > u && k.t < dn + .1) k.draw(c => { const h = f.handR, q = f.ppm / 400; c.save(); c.globalAlpha *= clamp((k.t - u) / .12); c.translate(h[0] + 40 * q, h[1] + 2 * q); c.rotate(1.5); c.scale(q, q); P.draw(c, ARMBANDUHR, {}, 0); c.restore(); });
   }, { weg: [0, .8, 'lin'], cam: [1130, 480, 1.15] });
   // 3 Er dreht sich um: zwei nasse Leute, ein Haufen Tueren, eine Ente im Pulli. Der Mund geht zu
@@ -45,14 +48,16 @@ module.exports = (S, T) => {
   }, { weg: [0, .5, 'lin'], cam: [1200, 470, 1.2] });
   // 4 Eine Feuerwehrjacke fuer beide. Bei Wiebke reicht sie bis zum Ellenbogen
   const HI = [-1.02, -1.75, .4], AUF = { L: F(.2, .42, .72, 'relax'), R: F(-.25, .4, .75, 'relax') }, HOCH = { L: F(.2, .06, .8, 'grip'), R: F(-.2, .04, .8, 'grip') }, BEUGE = { crouch: .5, lean: 8 };
-  Z(4, 'FW.b_zwei', k => { const t = .22; k.sfx('flap', t + .1, .22);
-    D.paar22(k, { jacke: [[0, .35], [t, .35], [t + .3, 1, 'in']], jackehoch: [[0, .34], [t, .34], [t + .3, 0, 'in']], uhr: 0, ente: { kopf: [[0, 0], [.6, 0], [1, 20]] },
-      zwischen: () => papa(k, HI, 45, { hemd: 1, talk: false, ...BEUGE, pitch: .2, look: [-.6, .5], arms: [[0, HOCH], [t, HOCH], [t + .32, AUF]] }),
-      wiebke: { look: [0, .1], talk: false, dy: [[0, 0], [t + .28, 0], [t + .36, 5], [t + .6, 0]] }, du: { kopf: 0, look: [[0, .1, -.2], [t + .5, .1, -.2], [t + .8, .4, .6]], talk: false, dy: [[0, 0], [t + .28, 0], [t + .36, 7], [t + .6, 0]] } });
+  Z(4, 'FW.b_zwei', k => { const t = .25, l = t + .34, ab = .95, M = [.4, -1.35, .4], LANG = k.t < ab + .2 ? { dims: { ...(cast.papa.dims || {}), arm: T.BUILDS[cast.papa.build || 'teen'].arm.map(v => v * 1.3) } } : {}, HALT = { L: F(.72, .06, .3, 'grip'), R: F(.72, .06, .3, 'grip') }, LEG = { L: F(.72, .34, .3, 'relax'), R: F(.72, .34, .3, 'relax') }; k.sfx('flap', t + .1, .22);
+    // Papa steht hinter beiden, haelt die Jacke an den Schultern hoch, laesst sie sinken und geht dann zu DU hinueber
+    const f = papa(k, [[0, ...M], [ab, ...M], [ab + .75, ...HI, 'io']], [[0, 90], [ab, 90], [ab + .3, 20], [ab + .75, 45]], { hemd: 1, extra: LANG, talk: false, legs: [[0, 'stand'], [ab, 'walk'], [ab + .75, 'stand']], noblink: true, crouch: [[0, .12], [t, .12], [l, .35], [ab, .35], [ab + .3, 0]], pitch: .2, look: [0, .4], arms: [[0, HALT], [t, LEG], [ab, 'walk']] });
+    if (k.t < l + .16) k.draw(c => { c.save(); c.globalAlpha *= 1 - clamp((k.t - l) / .16); const v = clamp((k.t - t) / (l - t)), h = [f.handL, f.handR].sort((a, b) => a[0] - b[0]), q = k.p3(0, -.5, .8).ppm, a = [h[0][0] - .1 * q, h[0][1] - .02 * q], b = [h[1][0] + .1 * q, h[1][1] - .02 * q], m = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2, U = y + .62 * q, P = (x, w) => [x, w]; shape(c, T.smooth([a, P(m, y + .05 * q), b, P(b[0] + .05 * q, U), P(m, U + (.04 + .05 * Math.sin(k.t * 14)) * q), P(a[0] - .05 * q, U)]), '#2c3a6b', { lw: 11 * Math.sqrt(q / 400), shW: 26 }); for (const w of [.62, .8]) line(c, [[a[0] - .03 * q, y + .62 * w * q], [m, y + (.62 * w + .02) * q], [b[0] + .03 * q, y + .62 * w * q]], .035 * q, '#e9f0b8'); c.restore(); });
+    D.paar22(k, { jacke: [[0, 0], [l - .04, 0], [l + .18, 1]], uhr: 0, ente: { kopf: [[0, 0], [.6, 0], [1, 20]] },
+      wiebke: { kopf: -9, look: [0, .1], talk: false, dy: [[0, 0], [l, 0], [l + .08, 5], [l + .3, 0]] }, du: { kopf: 0, look: [[0, .1, -.2], [t + .5, .1, -.2], [t + .8, .4, .6]], talk: false, dy: [[0, 0], [l, 0], [l + .08, 7], [l + .3, 0]] } });
   }, { weg: [0, .4, 'lin'] });
   // 5 Hand auf DUs Kopf, dann geht er
   Z(5, 'FW.b_zwei', k => { const w = Math.min(.55, k.d * .5);
-    D.paar22(k, { uhr: 0, wiebke: { look: [0, .1], talk: false }, du: { kopf: 0, look: [.1, -.5], talk: false, noblink: true, dy: [[0, 6], [.12, 0], [.24, 6], [.4, 0]] },
+    D.paar22(k, { uhr: 0, wiebke: { kopf: -9, look: [0, .1], talk: false }, du: { kopf: 0, look: [.1, -.5], talk: false, noblink: true, dy: [[0, 6], [.12, 0], [.24, 6], [.4, 0]] },
       zwischen: () => papa(k, [[0, ...HI], [w, ...HI], [w + 1.1, -2.9, -2.1, .4, 'lin']], [[0, 45], [w - .1, 45], [w + .3, 150]], { hemd: 1, crouch: [[0, .5], [w, .5], [w + .25, 0]], lean: [[0, 8], [w, 8], [w + .2, 0]], legs: [[0, 'stand'], [w, 'walk']], pitch: [[0, .25], [w, .1]], look: [0, .4], emo: 'smile', noblink: true, tiefe: -1.6, arms: [[0, { L: F(.35, -.04, .95, 'palm'), R: RUHE }], [w, 'walk']] }) });
   }, { weg: [.4, .7, 'lin'], cam: [1130, 480, 1.14] });
   // Auf dem Weg zu Monika uebt er schon: ein Auge zu, eins auf
@@ -68,17 +73,22 @@ module.exports = (S, T) => {
     D.paar22(k, { uhr: { hoch: [[0, .16], [.08, .16], [t, .055, 'in']] }, ente: { kopf: [[0, 0], [t + .1, 0], [t + .45, -45]] }, du: { talk: false }, wiebke: { talk: false, extra: { dims: { ...cast.wiebke.dims, arm: [118 * lg, 110 * lg] } }, arms: [[0, { L: SCHOSS.L, R: F(.05, 1.0, .3, 'grip') }], [t + .04, { L: SCHOSS.L, R: F(.05, 1.0, .3, 'grip') }], [t + .5, SCHOSS]] } });
   }, { weg: .5, cam: [[0, 850, 640, 1.14], [2.2, 820, 660, 1.2, 'lin']] });
   // 7 Wiebke wringt ihren Zopf aus
-  Z(7, 'FW.b_wiebke', k => { const q = Math.sin(k.t * 9) * .02; k.sfx('drip', .3, .3); k.sfx('drip', .75, .2);
-    const f = bwi(k, { look: [-.2, .1], tilt: [[0, 0], [.3, 5]], arms: { L: F(-.95, .12 + q, .1, 'grip'), R: F(.2, .2 - q, -.45, 'grip') } }, { x: -.98 });
-    tropfen(k, [f.wiebke.handR[0], f.wiebke.handR[1] + 30], f.wiebke.ppm, [[.18, .02], [.34, -.02], [.5, .03], [.72, 0], [.9, .02]], .6);
+  Z(7, 'FW.b_wiebke', k => { const w = Math.sin(k.t * 10); k.sfx('drip', .3, .3); k.sfx('drip', .75, .2);
+    // Zopf ueber der Schulter, laeuft durch beide Faeuste (die liegen davor) und dreht sich dazwischen
+    const zopf = (c, i) => { const [O, U] = [i.aL.h, i.aR.h].sort((a, b) => a[1] - b[1]), A = [i.neck[0] + 116, i.neck[1] - 26], E = [U[0] - 10, U[1] + 26], weg = u => u < .5 ? [A[0] + (O[0] - A[0]) * u * 2, A[1] + (O[1] - A[1]) * u * 2] : [O[0] + (E[0] - O[0]) * (u - .5) * 2, O[1] + (E[1] - O[1]) * (u - .5) * 2], n = 8; c.save();
+      for (let j = n; j >= 0; j--) { const u = j / n, [x, y] = weg(u), r = 34 - 9 * u; for (const e of [-1, 1]) shape(c, ell(x + e * r * .36, y + (e > 0 ? 9 : 0), r * .82, r * .6, e * (.75 + (u > .4 ? w * .6 : 0))), cast.wiebke.hairC, { lw: 8, shW: 9 }); }
+      shape(c, T.smooth([[E[0] - 15, E[1] + 12], [E[0] + 15, E[1] + 12], [E[0] + 19, E[1] + 46], [E[0] - 2, E[1] + 60], [E[0] - 21, E[1] + 44]]), cast.wiebke.hairC, { lw: 7, shW: 8 }); shape(c, T.rr(E[0] - 19, E[1] + 4, 38, 20, 8), '#ff8f3a', { lw: 7, sh: false });
+      for (const [h, d] of [[O, 1], [U, -1]]) { c.save(); c.translate(h[0], h[1]); c.rotate(-.15 + d * w * .28); shape(c, T.smooth([[-33, -8], [-14, -21], [18, -20], [33, -4], [30, 15], [8, 25], [-24, 20]]), cast.wiebke.skin, { lw: 8, shW: 10 }); for (let q = 0; q < 3; q++) line(c, [[-31, -6 + q * 10], [-8, -7 + q * 10]], 5); c.restore(); } c.restore(); };
+    const f = bwi(k, { look: [-.2, .5], tilt: [[0, 0], [.3, 5]], extra: { zopf: 0 }, front: zopf, arms: { L: F(-.9, .1 + .04 * w, .1, 'grip'), R: F(.08, .42 - .04 * w, -.12, 'grip') } }, { x: -.98 });
+    const p = f.wiebke, h = p.handL[1] > p.handR[1] ? p.handL : p.handR; tropfen(k, [h[0], h[1] + .16 * p.ppm], p.ppm * 1.7, [[.1, .01], [.24, -.01], [.38, .015], [.54, 0], [.68, -.012], [.84, .01]], .6);
   }, { weg: [0, .25, 'lin'], cam: CWI });
   // 8 Hinter mir. Ohne hinzugucken
   Z(8, 'FW.b_wiebke', k => { bwi(k, { look: [-.15, .1], noblink: true, emo: [[0, 'neutral'], [k.le(8) + .1, 'deadpan']] }); }, { weg: [.25, .5, 'lin'], cam: CWINAH });
   // 9 DU denkt es zum ersten Mal zu Ende
   Z(9, 'FW.b_du', k => { const s = k.w('Schatten'), g = k.w('ganze'); bdu(k, { noblink: true, emo: [[0, 'neutral'], [s, 'curious'], [g + .2, 'neutral']], look: [[0, -.2, .4], [s - .1, -.2, .4], [s + .15, -.75, -.4]], pitch: [[0, .12], [s - .1, .12], [s + .25, -.12]], kopf: [[0, -20], [s - .1, -20], [s + .35, -48]], blick: 68 }); }, { weg: [.3, .8, 'lin'], cam: CDU });
   // 10 Ein Finger, zwei Finger, Finger nach oben
-  Z(10, 'FW.b_wiebke', k => { const a = k.w('Dann'), b = Math.max(a + .35, k.w('Wolke') - .05), h = (w, x, u) => ({ R: SCHOSS.R, L: F(x, u, .45, w) });
-    bwi(k, { noblink: true, arms: [[0, h('pointup', .5, -.02)], [a - .22, h('peace', .5, -.06)], [b, h('pointup', .42, -.72)]], look: [[0, 0, .05], [b, 0, .05], [b + .15, -.1, -.9], [b + .75, -.1, -.9], [b + .95, 0, .05]] });
+  Z(10, 'FW.b_wiebke', k => { const a = k.w('Dann'), b = Math.max(a + .35, k.w('Wolke') - .05), h = (w, x, u, aus) => ({ R: SCHOSS.R, L: [x, u, w, 0, 'front', aus, aus ? .05 : .45] });
+    bwi(k, { noblink: true, arms: [[0, h('pointup', .86, -.32, 1)], [a - .22, h('peace', .86, -.38, 1)], [b, h('pointup', .4, -.78)]], emo: [[0, 'neutral'], [b, 'd22_hoch'], [b + .8, 'neutral']], look: [[0, 0, .05], [b, 0, .05], [b + .15, -.3, -1.6], [b + .75, -.3, -1.6], [b + .95, 0, .05]] });
   }, { weg: [.5, .75, 'lin'], cam: [900, 580, 1.08] });
   // 11 DU
   Z(11, 'FW.b_du', k => { bdu(k, { emo: 'curious' }); }, { weg: .8, cam: CDUNAH });
@@ -87,7 +97,7 @@ module.exports = (S, T) => {
   // 12 Schulhof (Kapitel 01): der Ball trifft genau auf "Ball."
   Z([11, 'Mit'], 'HO.t_ruecken', k => { const b = D.at(k, 12, 'Ball'), wo = [-.16, .47, 1.22]; H.pock(k, b);
     H.du(k, [.75, .24], 180, { imschatten: 1, ente: { dreh: -25 }, talk: false, look: [-.2, .8], pitch: .3 });
-    H.wiebke(k, H.PL.HO.WIEBKE, 0, { n: 'wiebke', flecken: [[0, 0], [b, 0], [b + .01, 1]], nass: 1, talk: false, noblink: true, arms: H.TASCHEN, lean: [[0, 0], [b, 0], [b + .06, 5, 'out'], [b + .3, 0]] });
+    H.wiebke(k, H.PL.HO.WIEBKE, 0, { n: 'wiebke', flecken: 0, extra: k.t >= b ? { ruecken: D.fleck(0) } : {}, talk: false, noblink: true, arms: H.TASCHEN, lean: [[0, 0], [b, 0], [b + .06, 5, 'out'], [b + .3, 0]] });
     if (k.t < b) H.ball(k, [-3.4, .62, 1.0], wo, b - .3, b, { bogen: .1 }); else H.ball(k, wo, [-1.25, 1.0, .115], b, b + .5, { bogen: .15 });
   }, { weg: [0, .4, 'lin'] });
   // 13 Bushaltestelle (Kapitel 07): der Laster, dann die Pfuetze genau auf "Pfuetze."
@@ -110,7 +120,7 @@ module.exports = (S, T) => {
   // 16 Exakt wieder gelangweilt
   Z([16, 'nicht'], 'FW.b_wiebke', k => { bwi(k, { look: [-.15, .05], noblink: true, emo: 'deadpan' }); }, { weg: .75, cam: CWINAH });
   // 17 DU dreht sich ganz zu ihr
-  Z(17, 'FW.b_zwei', k => { D.paar22(k, { wiebke: { look: [0, .15], talk: false }, du: { blick: [[0, 88], [.15, 88], [.9, 62]], kopf: [[0, -26], [.15, -26], [.6, -40]], look: [-.7, -.4], emo: [[0, 'neutral'], [.4, 'curious']], arms: SCHOSS }, ente: { kopf: [[0, 0], [.5, 0], [.9, 35], [1.6, 35], [2, 0]] } }); }, { weg: [.3, .7, 'lin'], cam: [900, 570, 1.06] });
+  Z(17, 'FW.b_zwei', k => { D.paar22(k, { wiebke: { kopf: -9, look: [0, .15], talk: false }, du: { blick: [[0, 88], [.15, 88], [.9, 62]], kopf: [[0, -26], [.15, -26], [.6, -40]], look: [-.7, -.4], emo: [[0, 'neutral'], [.4, 'curious']], arms: SCHOSS }, ente: { kopf: [[0, 0], [.5, 0], [.9, 35], [1.6, 35], [2, 0]] } }); }, { weg: [.3, .7, 'lin'], cam: [900, 570, 1.06] });
   // 18 Wiebke hebt die Eieruhr kurz an
   Z(18, 'FW.b_wiebke', k => { const n = k.w('Nur') - .1, z = Math.max(n + .7, k.d - .5); k.sfx('tick', n + .25, .2);
     bwi(k, { noblink: true, arms: [[0, SCHOSS], [n, { R: SCHOSS.R, L: F(.12, .08, .5, 'grip') }], [z, SCHOSS]], look: [[0, 0, .05], [n, 0, .05], [n + .2, .1, .4], [z, 0, .05]], hold: { L: H.halt('wiebke', 'e9_eieruhr', { rest: 0, s: 1.7, y: -46 }) } }, {}, { uhr: 0 });

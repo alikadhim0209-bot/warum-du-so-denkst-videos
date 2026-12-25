@@ -1,6 +1,6 @@
 // Kapitel 21 "drei", erste Haelfte: Zeile 1 (Sirene) bis Zeile 14 (Eins!). Papa zaehlt gluecklich, DU holt die Ente und kommt nicht mehr weg.
 // Achse: Sonne, Monika (0, -9.4), DU (0, -.3, 0), Wand y 0. DU hat hier nirgends einen Schatten.
-module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { Z, PL, F } = H, D = require('./_teil_d')(H, T), { P, shape, line, rr, ell, clamp, INK } = T, G = Math.PI / 180;
+module.exports = (S, T) => { const H = require('./_h')(S, T, 21), { PL, F } = H, D = require('./_teil_d')(H, T), Z = D.Z21, { P, shape, line, rr, ell, clamp, INK } = T, G = Math.PI / 180;
   const FW = PL.FW, FREI = [.18, .93, 'relax'], herz = L => ({ L: L || FREI, R: H.HERZ.R });
   const LAUF = { legs: 'run', arms: 'run', freq: 2.6 }, AN = [0, -.3, 0];
   const NAH = (i, n, p) => p[0] < 0 && p[1] < -3.2 ? { alpha: 0, schatten: 0 } : {};   // direkt vor der Linse von FW.haus
