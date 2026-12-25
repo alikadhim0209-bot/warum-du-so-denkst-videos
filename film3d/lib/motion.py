@@ -321,13 +321,23 @@ _CURL = dict(curl=(14, 20, 25, 30), joints=(1., 1.25, .8), spread=0., thumb=(8, 
 def _fing(a):
     a = HANDS.get(a.get('hand'), {}) | a if isinstance(a.get('hand'), str) else a
     return np.array([*a.get('curl', _CURL['curl']), *a.get('joints', _CURL['joints']), a.get('spread', 0.), *a.get('thumb', _CURL['thumb']), a.get('thumb_in', 12.)], 'f8')
-def _apply_arm(h, P, s, goal, fi, tips=None):
+TWC = math.radians(0)                                                                                   # centre of the twist range (R side, mirrored for L)
+def _hand_rel(h, P, s, goal):
+    """hand relative to the forearm for a goal: (twist about the forearm, swing) with the soft wrist limit"""
+    q = '.'+s; P.two_bone('upperarm01'+q, 'lowerarm01'+q, 'wrist'+q, goal[0], goal[2]); Dl = P.D['lowerarm01'+q]; ax = (P.head('wrist'+q)-P.head('lowerarm01'+q)).normalized()
+    rel = Dl.to_quaternion().inverted() @ goal[1]; tw = 2*math.atan2(Vector((rel.x, rel.y, rel.z)).dot(ax), rel.w); c0 = TWC*(1 if s == 'R' else -1); tw = (tw-c0+math.pi) % (2*math.pi)-math.pi+c0
+    sw = rel @ Quaternion(ax, tw).inverted(); sw = sw if sw.w >= 0 else -sw; an = sw.angle; lim = math.radians(68)
+    return tw, (Quaternion(sw.axis, lim+(an-lim)*.25) if an > lim else sw)
+POLAR = .2
+def _polar(h, P, s, x):
+    """wrist point -> (direction from the shoulder, elbow angle); blending these two bends the arm evenly and keeps the hand away from the body"""
+    A, B, C = (P.head(n+'.'+s) for n in ('upperarm01', 'lowerarm01', 'wrist')); a, b = (B-A).length, (C-B).length; v = x-P.pos('upperarm01.'+s); d = min(v.length, (a+b)*.9995)
+    return v.normalized(), math.acos(max(-1, min(1, (a*a+b*b-d*d)/(2*a*b)))), a, b
+def _apply_arm(h, P, s, goal, fi, tips=None, rel=None):
     q = '.'+s; pos, Dq, pole = goal; n1, n2, l1, l2, w = ['upperarm01'+q, 'upperarm02'+q, 'lowerarm01'+q, 'lowerarm02'+q, 'wrist'+q]
-    P.two_bone(n1, l1, w, pos, pole); Df = P.D[n1]; Dl = P.D[l1]; u = (P.head(l1)-P.head(n1)).normalized(); pD = P.parentD(n1); R = pD.transposed() @ Df; tw = _twist(R, u); ex = (tw-h._t0[s]+math.pi) % (2*math.pi)-math.pi
+    tr = _hand_rel(h, P, s, goal); Df = P.D[n1]; Dl = P.D[l1]; u = (P.head(l1)-P.head(n1)).normalized(); pD = P.parentD(n1); R = pD.transposed() @ Df; tw = _twist(R, u); ex = (tw-h._t0[s]+math.pi) % (2*math.pi)-math.pi
     P.D[n1] = Df @ Matrix.Rotation(-ex*.55, 3, u); P.D[n2] = Df
-    ax = (P.head(w)-P.head(l1)).normalized(); rel = Dl.to_quaternion().inverted() @ Dq; tw = 2*math.atan2(Vector((rel.x, rel.y, rel.z)).dot(ax), rel.w); tw = (tw+math.pi) % (2*math.pi)-math.pi
-    qt = Quaternion(ax, tw); sw = rel @ qt.inverted(); sw = sw if sw.w >= 0 else -sw; an = sw.angle; lim = math.radians(68)
-    if an > lim: sw = Quaternion(sw.axis, lim+(an-lim)*.25)                                                # soft wrist limit
+    ax = (P.head(w)-P.head(l1)).normalized(); tw, sw = rel or tr; qt = Quaternion(ax, tw)
     P.D[l1] = Dl @ Matrix.Rotation(tw*.22, 3, ax); P.D[l2] = P.D[l1] @ Matrix.Rotation(tw*.42, 3, ax); P.D[w] = Dl @ (sw @ qt).to_matrix()
     f, palm, across, _ = _hand_axes(h, s); c, jn, sp, th, ti = fi[:4], fi[4:7], fi[7], fi[8:11], fi[11]; F_ = _finger_axes(h, s)
     for i in range(4):
@@ -349,12 +359,12 @@ def _finger_axes(h, s):
 
 # ================================================================== per-frame evaluation
 def _start(m): return max([1]+[e['f0'] for e in m.idle])
-def _xfade(ev, f, m, lag=0., stretch=1.):
+def _xfade(ev, f, m, lag=0., stretch=1., ba=None):
     """[(event index or -1, weight)] : cascade of eased cross-fades"""
     st = _start(m); w = [(-1, 1.)]
     for i, e in enumerate(ev):
         if e['f'] > f and e['f'] > st: break
-        a = 1. if e['f'] <= st else _ez((f-e['f']-lag)/(e['bl']*stretch)); w = [(j, x*(1-a)) for j, x in w if x*(1-a) > 1e-5]+([(i, a)] if a > 0 else [])
+        a = 1. if e['f'] <= st else _ez((f-e['f']-lag)/((ba or {}).get(i, e['bl'])*stretch)); w = [(j, x*(1-a)) for j, x in w if x*(1-a) > 1e-5]+([(i, a)] if a > 0 else [])
     return w
 def _idle_state(m, f):
     if not m.idle: return None
@@ -400,7 +410,10 @@ def _solve(h, f, sp=None, fi=0, want=None):
         T = Vector((0, 0, 0)); pole = Vector((0, 0, 0)); q = None; acc = 0
         for i, w in W:
             t_, q_, p_ = pp[i]['feet'][s]; T += t_*w; pole += p_*w; acc += w; q = q_.copy() if q is None else q.slerp(q_, w/acc)
-        if len(W) > 1: a, b = pp[W[-2][0]]['feet'][s][0], pp[W[-1][0]]['feet'][s][0]; T.z += min(.06, (a-b).length*.35)*4*W[-1][1]*(1-W[-1][1])      # a moving foot is lifted
+        acc = 0
+        for (i0, _), (i, w) in zip([(None, 0)]+W, W):                                                      # a moving foot is lifted
+            acc += w; t = w/acc
+            if i0 is not None: T.z += min(.06, (pp[i0]['feet'][s][0]-pp[i]['feet'][s][0]).length*.35)*4*t*(1-t)*acc
         pr['feet'][s] = (T, q, pole)
     # --- idle, emotion, speech on top
     hd, nk, ch = np.array(pr['head'], 'f8'), np.array(pr['neck'], 'f8'), np.array(pr['chest'], 'f8'); br = 0.
@@ -415,14 +428,27 @@ def _solve(h, f, sp=None, fi=0, want=None):
     P.br = br; _torso(P, pr)
     # --- gaze: head part first, then arms (phone at the ear follows the head)
     L = _gaze(h, P, m, f, pr, I, eb, act)
+    ag = lambda s, i: _mixgoal([(_arm_goal(h, P, s, q_, pp[i] | dict(feet=pr['feet'], table=pr['table'])), v_) for q_, v_ in _adapt(m, pp[i], s, f, h)])
+    ba = m.lower.setdefault('ba', {})
+    for (i0, _), (i, _) in zip(W, W[1:]):                                                                  # long ways take longer: the hand peaks at about 2.5 m/s (at most 1.6 x blend)
+        if i not in ba: b_ = m.pose[i]['bl']; ba[i] = min(1.6*b_, max(b_, 17*max((ag(s, i0)[0]-ag(s, i)[0]).length for s in SIDES)))
+    Wa = _xfade(m.pose, f, m, .7, 1.12, ba); Wh = _xfade(m.pose, f, m, 1.5, 1.15, ba)
+    for i, _ in Wa+Wh:
+        if i not in pp: pp[i] = _params(h, i)
     for s in SIDES:
         T, q, pole = pr['feet'][s]; D = q.to_matrix(); fwd = D @ Vector((0, -1, 0)); a = P.head('lowerleg01.'+s)-P.head('upperleg01.'+s); po = Vector((pole.x+fwd.x*(1 if abs(pole.x) < 1e-6 else .3), pole.y if pole.z > .1 else fwd.y, pole.z))
         P.two_bone('upperleg01.'+s, 'lowerleg01.'+s, 'foot.'+s, T, po, rest_hinge=Vector((0, -1, 0)).cross(a.normalized())); P.D['foot.'+s] = D
         G = None; acc = 0; arms = {i: _adapt(m, pp[i], s, f, h) for i, _ in Wa}; goal = lambda i: _mixgoal([(_arm_goal(h, P, s, q_, pp[i] | dict(feet=pr['feet'], table=pr['table'])), v_) for q_, v_ in arms[i]])
-        for i, w in Wa:
-            acc += w; G = goal(i) if G is None else _mixgoal([(G, 1-w/acc), (goal(i), w/acc)])
-        if len(Wa) > 1:                                                                                    # hands travel on an arc in front of the body
-            w = Wa[-1][1]; a, b = goal(Wa[-2][0])[0], goal(Wa[-1][0])[0]; G[0].y -= min(.09, (a-b).length*.22)*4*w*(1-w); G[0].x += SGN[s]*min(.03, (a-b).length*.08)*4*w*(1-w)
+        ay = ax = 0.; g0 = rl = None
+        for i, w in Wa:                                                                                    # hands travel on an arc in front of the body
+            acc += w; g1 = goal(i); t = w/acc
+            if len(Wa) > 1: r1 = _hand_rel(h, P, s, g1); rl = r1 if G is None else (rl[0]+(r1[0]-rl[0])*t, rl[1].slerp(r1[1], t))      # in a transition the hand turns with the forearm
+            if G is None:
+                G = g1
+                if len(Wa) > 1: dr, el, la, lb = _polar(h, P, s, g1[0])
+            else: d_ = (g0[0]-g1[0]).length; G = _mixgoal([(G, 1-t), (g1, t)]); v1, e1, *_ = _polar(h, P, s, g1[0]); dr = Quaternion().slerp(dr.rotation_difference(v1), t) @ dr; el += (e1-el)*t; ay = ay*(1-t)+min(.09, d_*.22)*4*t*(1-t); ax = ax*(1-t)+min(.03, d_*.08)*4*t*(1-t)
+            g0 = g1
+        G = ((G[0].lerp(P.pos('upperarm01.'+s)+dr*math.sqrt(la*la+lb*lb-2*la*lb*math.cos(el)), POLAR) if len(Wa) > 1 else G[0])+Vector((SGN[s]*ax, -ay, 0)), G[1].copy(), G[2].copy())
         ah = {i: arms[i] if i in arms else _adapt(m, pp[i], s, f, h) for i, _ in Wh}; fi_ = sum(w*v_*_fing(q_) for i, w in Wh for q_, v_ in ah[i]); fr_ = sum(w*v_ for i, w in Wa for q_, v_ in arms[i] if q_.get('space', 'sh') in ('sh', 'chest') and not q_.get('still')); g = SGN[s]; tips = None
         if beat and fr_ > 0: b_ = beat*fr_*(1. if s == 'R' else .45); G[0].z += .016*b_; G[0].y -= .012*b_; G = (G[0], G[1] @ Quaternion((1, 0, 0), math.radians(-3.5*b_)), G[2])
         if I and fr_ > 0: G[0].x += .0025*I['N'][8](I['t'])*I['a']*fr_; G[0].z += .002*I['N'][9](I['t'])*I['a']*fr_; fi_[:4] += 2.*I['N'][10](I['t'])*I['a']*fr_
@@ -430,7 +456,7 @@ def _solve(h, f, sp=None, fi=0, want=None):
         if ty > .5: tips, dx = _typing(f, s); G[0].x += dx*ty; tips = tips*ty
         gw = _grip_w(m, s, f)
         for gn, w in gw: fi_ = fi_*(1-w)+_fing(GRIPS[gn])*w
-        _apply_arm(h, P, s, (G[0], G[1], G[2]), fi_, tips)
+        _apply_arm(h, P, s, (G[0], G[1], G[2]), fi_, tips, rl)
     P.C = {}; P._p = {}; _eyes(h, P, L); return P
 def _adapt(m, p, s, f, h):
     """[(arm spec, weight)]: the pose arm, adjusted to what the hands hold"""
@@ -558,7 +584,7 @@ def _blinks(h, frames, sp, gz):
 # ================================================================== bake
 def _range(m):
     a = min([1]+[e['f'] for e in m.pose+m.emo+m.look]+[e['f0'] for e in m.idle]); z = [a+1]
-    z += [e['f']+int(e['bl']*1.3)+4 for e in m.pose]+[e['f']+int(e['bl']*2)+4 for e in m.emo]+[e['f']+int(max(9, e['bl']*2.6))+4 for e in m.look]+[e['f1'] for e in m.idle]+[x[k]+8 for x in m.att for k in 'fu' if x[k] is not None]
+    z += [e['f']+int(e['bl']*1.9)+6 for e in m.pose]+[e['f']+int(e['bl']*2)+4 for e in m.emo]+[e['f']+int(max(9, e['bl']*2.6))+4 for e in m.look]+[e['f1'] for e in m.idle]+[x[k]+8 for x in m.att for k in 'fu' if x[k] is not None]
     z += [int(t['words'][-1]['end']*t['fps'])+30 for t in m.talk]
     if m.idle: z = [max(a+1, m.idle[0]['f1'])]+[x for x in z]
     return a, max(z)
