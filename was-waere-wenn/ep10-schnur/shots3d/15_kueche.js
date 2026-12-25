@@ -16,8 +16,8 @@ module.exports = (S, T) => {
   Z('2.Versprochen', 'e7_kueche/e10c_ueber/a', k => { H.schulter(k, 'du12', -1, NUR); MAMA(k, { emo: [[0, 'neutral'], [.5, 'smile']], pitch: [[.25, 0], [.6, .28], [1.0, 0]] }); tassen(k); }, { weg: .5, cam: [1000, 500, 1.1] });
 
   Z('3', 'KN.du', k => { DU(k, { emo: 'neutral', look: [[0, .5, 0], [.3, .5, 0], [.75, .15, .8]], pitch: [[.25, 0], [.8, .5]] }); tassen(k, 0); }, { weg: .5, mood: 'pause' });
-  H.bild('3.Handgelenke', k => H.handgelenke(k, { n: 2 }));
-  H.bild('4', k => H.handgelenke(k, { n: 2, tasse: 1 }));
+  // ein einziges Bild ueber die Zeilen 3 und 4: nur Dampf und eine ganz langsame Fahrt an die leeren Gelenke
+  H.bild('3.Handgelenke', k => H.handgelenke(k, { n: 2, decke: 1, tasse: 1 }), { cam: [[0, 960, 540, 1.001], [6, 960, 640, 1.2, 'lin']] });
 
   Z('5', 'e7_kueche/e10c_ueber/a', k => { H.schulter(k, 'du12', -1, NUR); MAMA(k, { emo: [[0, 'neutral'], ['5.bisschen', 'smile']], kopf: [[0, 0], [.4, 6]], tilt: [[.2, 0], [.9, 4]] }); tassen(k); }, { weg: .5, cam: [1000, 500, 1.1] });
   const HOCH = { L: [-.1, .5, 'relax', 0, 'front', undefined, .74], R: [-.1, .5, 'relax', 0, 'front', undefined, .74] }, WEG = { ...H.PL.KN.MAMA, welt: [2.97, .7, 0] };
