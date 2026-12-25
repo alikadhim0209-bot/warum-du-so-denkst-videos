@@ -11,9 +11,9 @@ module.exports = (S, T) => {
   const hold = (haken, stift) => ({ L: H.halt('du', 'e9c_zettel', { haken, s: 1.25, rot: 8 }), ...(stift ? { R: H.halt('du', 'e9_stift', { rot: 55, x: -30, y: -3 }) } : {}) });
   const du = (k, o = {}) => H.du(k, /nah/.test(k.shot.opt.fahrt) ? DUNAH : /gegen/.test(k.shot.opt.fahrt) ? [-7.5, 2.25] : DU, o.blick === undefined ? (/nah/.test(k.shot.opt.fahrt) ? 196 : 130) : o.blick, { arms: UNTEN, hold: hold(2), talk: false, ...o, blick: undefined });
   const jule = (k, o = {}) => H.jule(k, JULE, o.blick === undefined ? -128 : o.blick, { talk: false, ...o, blick: undefined });
-  // Papas Luftballons am Zaun: Farben und Groesse wie C.zaunballons, dessen erste zwei (x -16.75, -16.3) aber in der Zaunluecke in der Luft und vor den Gesichtern haengen. Hier haengen die zwei am linken Zaunstueck
-  const ballons = k => [-18.18, -17.74, -14.45, -14.0, -13.55, -13.1, -12.65, -12.2, -11.75, -11.3].map((x, i) => ({ x, i, z: k.p3(x, 8.4, 1.3).z })).sort((a, b) => b.z - a.z).forEach(({ x, i }) => k.prop('e9_ballon', { welt: [x, 8.36, 1.27], f: C.BALLONF[(i * 5) % 6], faden: 70 + (i % 3) * 22, s: 1.25, kontakt: 0 }));
-  const hinten = k => { C.stangenwiebke(k); };
+  // Papas Luftballons am Zaun wie C.zaunballons, nur ohne die rosa Ballons: einer saesse genau hinter Jules Zopf
+  const ballons = k => [-18.18, -17.74, -14.45, -14.0, -13.55, -13.1, -12.65, -12.2, -11.75, -11.3].map((x, i) => ({ x, i, z: k.p3(x, 8.4, 1.3).z })).filter(q => (q.i * 5) % 6 !== 3).sort((a, b) => b.z - a.z).forEach(({ x, i }) => k.prop('e9_ballon', { welt: [x, 8.36, 1.27], f: C.BALLONF[(i * 5) % 6], faden: 70 + (i % 3) * 22, s: 1.25, kontakt: 0 }));
+  const hinten = k => { C.schuessel(k); C.stangenwiebke(k); };
 
   // 1 DU mit dem Zettelchen, hakt etwas ab. Dazwischen weit hinten die Stange
   Z(1, 'FW.wiese', k => { const h = k.w('vierundzwanzig'); const n = T.kf([[0, 1], [h + .15, 1, 'lin'], [h + .75, 2, 'lin']], k.wt), z = k.wt > h - .1 && k.wt < h + .95 ? 1 : 0, u = Math.min(1, Math.max(0, (n - 1.0))), v = u < .5 ? u * 2 : 2 - u * 2;
