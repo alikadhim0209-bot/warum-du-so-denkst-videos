@@ -162,7 +162,7 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "ueber",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {
@@ -832,7 +832,7 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "ueber",
-   "height": "augen",
+   "height": "oben",
    "move": "ruhig",
    "actors": [
     {
@@ -944,7 +944,7 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "ueber",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {

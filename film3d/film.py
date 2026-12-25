@@ -63,7 +63,7 @@ def solve_cam(s, S):
     ax = look or fw; ax = Vector((ax.x, ax.y, 0)).normalized(); sd = Vector((-ax.y, ax.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1     # stay on the side of the wide shot camera (180 degree rule)
     d = H*lens/36
     if ot and ang == 'ueber':                                                          # over the shoulder with the other one really in the picture: head, shoulder and arm at the edge, face of the focus person beside it
-        v = Vector((e.x-oe.x, e.y-oe.y, 0)).normalized(); sd = Vector((-v.y, v.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1; loc = Vector((oe.x, oe.y, max(oe.z, e.z)+.10))-v*1.15+sd*sg*.36
+        v = Vector((e.x-oe.x, e.y-oe.y, 0)).normalized(); sd = Vector((-v.y, v.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1; loc = Vector((oe.x, oe.y, max(oe.z, e.z)+dict(oben=.36, unten=-.02).get(s.get('height'), .10)))-v*1.15+sd*sg*.36
         x = e-loc; o_ = Vector((oe.x-loc.x, oe.y-loc.y, 0)); a1 = math.atan2(x.y, x.x); a2 = math.atan2(o_.y, o_.x); df = (a2-a1+math.pi) % (2*math.pi)-math.pi; am = a1+df*.44; hw = abs(df)*.5+.055
         d = x.length; lens = max(35, min(85, 36*9/16/2/math.tan(hw))); H = d*36/lens; T = loc+Vector((math.cos(am)*d, math.sin(am)*d, e.z-loc.z-.13*H)); return loc, T, lens, fs, e
     if ot and s.get('size') in ('halbnah', 'halbtotal') and ang != 'schulter':       # two shot
@@ -262,16 +262,12 @@ def insert_path(slug, sid):
         if os.path.exists(q): return q
     return f'{W}/{slug}/{sid}.png'
 def inserts(e, only, res=1080, spp=40):
-    import props
     for s in e['shots']:
         if s['type'] != 'insert' or (only and s['id'] not in only): continue
         o = f"{W}/{e['slug']}/{s['id']}.png"; os.makedirs(os.path.dirname(o), exist_ok=True)
         if os.path.exists(insert_path(e['slug'], s['id'])) and not FORCE: continue
-        i = s['insert']; d = dict(i.get('data', {})); import adapt
-        if i.get('surface'): d['surface'] = i['surface']
-        g = i.get('graphic')
-        if g: d['img'] = adapt.gfx(g)
-        t = time.time(); props.insert(i['kind'], i.get('variant') or 'tag', o, res*2//3, res*2//3*16//9, spp, **d); print('insert', s['id'], round(time.time()-t), 's', flush=True)
+        import inserts as N; t = time.time()                              # same route as the props session: shot id and untouched graphic, otherwise the direction of props_regie is not found
+        N.eins(dict(slug=e['slug'], shot=s['id'], insert=s['insert']), o, res*2//3, spp); print('insert', s['id'], round(time.time()-t), 's', flush=True)
 FORCE = False
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = {a.split('=')[0]: a.split('=')[1] for a in sys.argv[1:] if '=' in a}; FORCE = O.pop('force', '0') == '1'; mode, slug, only = A[0], A[1], A[2:]; e = load(slug)
