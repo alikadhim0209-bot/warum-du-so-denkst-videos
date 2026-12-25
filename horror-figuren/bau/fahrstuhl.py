@@ -1,7 +1,7 @@
 """Figuren fuer "Drei Personen" (fahrstuhl). Aufruf: MH_DATA=<ordner> python3 fahrstuhl.py [name ...]  ->  web/modelle/fa-<name>.glb
 ben: Ende 20, rotblonde Locken, senfgelbe Jacke. wolff: um 50, silberblonder Kurzhaarschnitt, petrolfarbener Mantel.
 dritter: der Mann im Spiegel. Eigene Idee: Aus seinem Mund greifen Finger, von innen, als wollten die Fahrgaeste vor ihnen wieder heraus.
-Eigene Regler: griff0..griff9 (jeder Finger kruemmt sich), schluck (etwas schiebt sich unter der Halshaut nach oben). Nichts an gemeinsamen Dateien geaendert, die Gesichter werden zur Laufzeit ins Register eingetragen."""
+Eigene Regler: griff0..griff9 (jeder Finger kruemmt sich). Nichts an gemeinsamen Dateien geaendert, die Gesichter werden zur Laufzeit ins Register eingetragen."""
 import copy, sys, os
 import numpy as np
 from alle import *
@@ -144,6 +144,13 @@ def ben():
     t.V[leib] = form(t.V[leib]); t.N = _fig.normalen(t.V, t.T); borte(f, t, hexc('#8a5c14'), .07)
     leiste(f, '#5c3d10', hy - .45, ny - .35); kapuze(f, '#c98a1e', '#8a5c14', unten=True); return f
 
+def flach(f):   # Mantel faellt vorn als glatte Woelbung, statt die Brust nachzuzeichnen (sonst dunkle Schattenflecken)
+    for t, d in ((f.teile['kleidung'][-2], 0), (f.teile['leiste'][-1], .03)):
+        V = t.V = np.array(t.V, float); x, y, z = V.T; n = 1 if d else np.clip(np.asarray(_fig.normalen(V, t.T))[:, 2]*3 - .1, 0, 1)
+        ziel = np.interp(y, [.6, 1.5, 3.0, 4.0, 4.9], [1.56, 1.55, 1.56, 1.46, 1.16])*np.sqrt(np.clip(1 - (x/2.15)**2, .1, 1)) + d
+        g = glattstufe(y, .7, 1.7)*(1 - glattstufe(y, 4.3, 5.0))*(1 - glattstufe(abs(x), 1.35, 1.75))*n; V[:, 2] = z + (ziel - z)*g
+        if not d: t.N = _fig.normalen(V, t.T)
+
 @fa
 def wolff(wild=.22, seed=1):
     f = Figur(dict(name='Frau Wolff', makro=dict(gender=0, age=.54, muscle=.42, weight=.34, height=.52)))
@@ -153,7 +160,7 @@ def wolff(wild=.22, seed=1):
     t = f.teile['kleidung'][-2]; g = 1 - glattstufe(t.V[:, 1], f.g('Neck')[1] - .30, f.g('Neck')[1] + .02); t.V = t.V - np.asarray(_fig.normalen(t.V, t.T))*(.10*g)[:, None]; t = f.teile['kleidung'][-1]; t.T = np.asarray(t.T)[(t.V[np.asarray(t.T)][..., 1] > f.g('Neck')[1] - .10).all(1)]   # unter dem Mantel flach, ohne Saumwulst
     for t in f.teile['kleidung'][:1]:   # Hosenbund unter dem Mantel schmaler, sonst schaut er beim Beugen an der Taille heraus
         g = glattstufe(t.V[:, 1], f.g('Hips')[1] - 1.6, f.g('Hips')[1] - .6)[:, None]; m = np.array([0, 0, t.V[:, 2].mean()]); t.V = t.V*(1 - g) + ((t.V - m)*[.90, 1, .88] + m)*g
-    mantel(f, '#1f6a70', .16, 3.6, .15)
+    mantel(f, '#1f6a70', .16, 3.6, .15); flach(f)
     for t in list(f.teile['kleidung'][-2:]):
         if np.abs(t.V[:, 0]).max() > 3: borte(f, t, hexc('#154c51'), .05)
     return knoepfe(f, '#d9c48a', 4, .20, True)
@@ -192,11 +199,23 @@ def finger(f, h, nr, P, r, farbe, na):
         for j in range(6): p = a*7 + j; NT += [(p, p+1, p+7), (p+1, p+8, p+7)]
     N = np.array(N); f.dazu('finger', Teil(N, np.array(NT), np.array(NC), np.tile(kw, (len(N), 1)), {f'griff{nr}': beug(N, np.repeat(ku, 7)) - N}, kante=.3))
 
-def schlips(f):   # Krawatte als eigenes Teil ohne Innenlinien, etwas vor dem Hemd
-    for t in list(f.teile['kleidung']):
-        C = np.asarray(t.C); rot = (C[:, 0] > C[:, 1]*1.8) & (C[:, 0] > C[:, 2]*1.6); g = rot[t.T].all(1)
-        if not g.any(): continue
-        s = copy.copy(t); s.T = t.T[g]; s.V = t.V + [0, 0, .035]; s.kante = 0; t.T = t.T[~g]; f.teile['kleidung'].append(s)
+def schlips(f):   # Krawatte ohne Innenlinien, etwas vor dem Hemd; kleine Loecher im Netz schliessen
+    for t in f.teile['kleidung']:
+        C = np.asarray(t.C); rot = (C[:, 0] > C[:, 1]*1.8) & (C[:, 0] > C[:, 2]*1.6)
+        if rot.mean() < .9: continue
+        _, erst, id_ = np.unique(np.round(t.V, 3), axis=0, return_index=True, return_inverse=True); id_ = id_.reshape(-1); T = np.asarray(t.T); K = {}
+        for q in id_[T]:
+            for a, b in ((0, 1), (1, 2), (2, 0)): K[(q[a], q[b])] = 1
+        rand = {}; [rand.setdefault(b, []).append(a) for a, b in K if (b, a) not in K]; neu = []; da = set()   # Randkanten umgekehrt ablaufen
+        for s0 in list(rand):
+            if s0 in da: continue
+            L = [s0]; da.add(s0)
+            while len(L) < 400:
+                n = [x for x in rand.get(L[-1], []) if x not in da]
+                if not n: break
+                L.append(n[0]); da.add(n[0])
+            if 3 <= len(L) <= 40 and s0 in rand.get(L[-1], []) and np.ptp(t.V[erst[L]][:, 1]) < .9: neu += [(erst[L[0]], erst[L[k]], erst[L[k + 1]]) for k in range(1, len(L) - 1)]
+        print('Krawatte: geschlossen', len(neu)); t.T = np.vstack([T, neu]) if neu else T; t.V = t.V + [0, 0, .035]; t.kante = 0
 
 @fa
 def dritter():
