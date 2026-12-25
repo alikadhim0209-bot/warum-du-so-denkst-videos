@@ -51,9 +51,18 @@ def kleid(h, name, m, art):
     D = np.load(p_); f_ = D['f']; Ek = np.sort(np.concatenate([f_[:, [0, 1]], f_[:, [1, 2]], f_[:, [2, 3]], f_[:, [3, 0]]]), 1); Ek, c_ = np.unique(Ek, axis=0, return_counts=True); rn = np.zeros(len(D['P']), bool); rn[Ek[c_ == 1].ravel()] = True
     hals_ = (art == 'hemd')*(np.abs(D['P'][:, 0]) < .17)*(D['P'][:, 2] > J('spine01')[2]); rn[Ek[rn[Ek].any(1)].ravel()] = True
     for _ in range(2): r2_ = rn.copy(); r2_[Ek[rn[Ek].any(1)].ravel()] = True; rn = rn | (r2_ & ~hals_.astype(bool))
-    h.hide(D['idx'][~rn]); o = _netz(name, D['P'], D['f'], m); att(o, 'streifen', D['s']); gr = {}
+    DP = D['P'].copy()
+    r0_ = np.zeros(len(DP), bool); r0_[Ek[c_ == 1].ravel()] = True; ga, gb, rm, u0, ue, ab, lo_ = ('upperarm01.L', 'lowerarm01.L', .092, .14, .64, .012, .007) if art == 'hemd' else ('upperleg01.L', 'lowerleg01.L', .135, .22, .60, .012, .014)
+    s_, e_ = J(ga), J(gb); lg = np.linalg.norm(e_-s_); ax = (e_-s_)/lg          # sleeve ends from the real cross section of the limb (the smoothed edge ring had collapsed)
+    for sg in (1, -1):
+        f_g = A([sg, 1, 1]); q_ = DP*f_g; b_ = V[D['idx']]*f_g; t_ = ((b_-s_)@ax)/lg; ra = b_-s_-(t_*lg)[:, None]*ax; wt = np.linalg.norm(ra, axis=1); arm_ = (b_[:, 0] > .02)*(wt < rm)*(t_ > u0); k_ = r0_*arm_*(t_ > ue-.18)
+        tz = np.where(k_, ue, np.minimum(t_, ue-.025)); u_ = (np.where(k_, 1., np.clip((t_-u0)/.20, 0, 1))*arm_)[:, None]; u_ = u_*u_*(3-2*u_); ziel = s_+(tz*lg)[:, None]*ax+ra/np.maximum(wt, 1e-6)[:, None]*(wt+ab+lo_*np.clip((tz-u0)/.4, 0, 1))[:, None]; DP = (q_+(ziel-q_)*u_)*f_g
+    h.hide(D['idx'][~rn]); o = _netz(name, DP, D['f'], m); att(o, 'streifen', D['s']); gr = {}
+    s_, e_ = J('upperarm01.L'), J('lowerarm01.L'); Q_ = DP.copy(); Q_[:, 0] = np.abs(Q_[:, 0]); t_ = ((Q_-s_)@(e_-s_))/((e_-s_)@(e_-s_)); weit = np.linalg.norm(Q_-s_-t_[:, None]*(e_-s_), axis=1)
     for new, old in enumerate(D['idx']):
+        aermel = art == 'hemd' and t_[new] > .30 and weit[new] < .15 and sum(g.weight for g in b.data.vertices[int(old)].groups if gn.get(g.group, '').startswith('upperarm')) > (.25 if t_[new] < .45 else .04)      # the cuff follows the arm only, no tips pulled towards the chest
         for g in b.data.vertices[int(old)].groups:
+            if aermel and g.group in gn and not gn[g.group].startswith('upperarm'): continue
             if g.group in gn: gr.setdefault(gn[g.group], []).append((new, g.weight))
     for g, L in gr.items():
         q = o.vertex_groups.new(name=g)
