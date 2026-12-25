@@ -487,24 +487,50 @@ def s4(t):          # the eye holds on to the phone: nothing moves
     for i, (r, q) in enumerate(((.62, 0), (.86, 4))): ri = schlauch([(r*math.cos(a), 0, r*math.sin(a)) for a in np.linspace(0, 2*PI, 16, endpoint=False)], .035, BLAU(), zyklisch=True); ri.location = nw[-1]; key(ri, 'scale', [(1, (0, 0, 0)), (st+q, (0, 0, 0)), (st+q+7, (1, 1, 1))], 'raus')
     S = Strasse(amp=3., lang=34., v=.42); g, uu = landschaft(S, t.N, 0., baeume=60, weit=150, posten=False); L = bpy.data.objects.new('kulisse', None); bpy.context.scene.collection.objects.link(L); g.parent = L; L.scale = (.55,)*3; L.location = (0, 26, -5.0); L.rotation_mode = 'XYZ'; je_bild(L, 'rotation_euler', lambda f: (0, .17*math.sin(f*.17+.4), PI), t.N); je_bild(L, 'location', lambda f: (1.8*math.sin(f*.17), 26, -4.2+.5*math.sin(f*.34)), t.N); sonne(2.)
     kamera([(1, (-1.4, -10.6, .1), (-.30, 0, .05)), (me-6, (-.2, -13.2, 1.2), (.0, 0, .75)), (t.N, (.3, -12.4, 1.8), (.02, 0, 1.10))], 62)
-def ohr_loch(o, m=(7.65, -2.45), r=(.62, .80)):
-    """opens the skin at the entrance of the ear canal"""
+def ohr_loch(o, gang, q, ort, mg, m=(7.65, -2.45), r=(.62, .80), n=96, ringe=60):
+    """opens the skin at the entrance of the ear canal and grows the canal out of the skin itself: one mesh, no cut edge, no gap. gang(u, v) = canal wall in the world, ort = place of the head, q = its size"""
     import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.subdivide_edges(b, edges=[e for e in b.edges if all(abs(v.co.x-m[0]) < 1.6 and abs(v.co.z-m[1]) < 1.8 and v.co.y < 0 for v in e.verts)], cuts=2, use_grid_fill=True, smooth=.5)
-    weg = [f for f in b.faces if f.calc_center_median().y < -5 and ((f.calc_center_median().x-m[0])/r[0])**2+((f.calc_center_median().z-m[1])/r[1])**2 < 1]; y = np.mean([f.calc_center_median().y for f in weg]) if weg else -7; bmesh.ops.delete(b, geom=weg, context='FACES'); b.to_mesh(o.data); b.free(); return y
+    el = lambda c: math.hypot((c.x-m[0])/r[0], (c.z-m[1])/r[1]); vorn = [v for v in b.verts if v.co.y < -5 and el(v.co) < 2.6]
+    bmesh.ops.delete(b, geom=[f for f in b.faces if f.calc_center_median().y < -5 and el(f.calc_center_median()) < 1], context='FACES'); b.verts.ensure_lookup_table()
+    ket = []; rest = {e for e in b.edges if e.is_boundary and all(v.co.y < -5 and el(v.co) < 1.7 for v in e.verts)}
+    while rest:          # chains of boundary edges; the longest one is the entrance
+        st = [rest.pop()]; k = set(st)
+        while st:
+            for v in st.pop().verts:
+                for e in v.link_edges:
+                    if e in rest: rest.discard(e); k.add(e); st.append(e)
+        ket.append(k)
+    k = max(ket, key=len); print('Ohrrand', [len(z) for z in ket]); W = lambda v: math.atan2((v.co.z-m[1])/r[1], (v.co.x-m[0])/r[0]); rd = sorted({v for e in k for v in e.verts}, key=W); w = np.array([W(v) for v in rd]); y = np.array([v.co.y for v in rd])
+    A = np.stack([np.ones_like(w)]+[g(h*w) for h in (1, 2, 3) for g in (np.cos, np.sin)], 1); C = np.linalg.lstsq(A, y, rcond=None)[0]; yr = lambda a: float(C@np.array([1.]+[g(h*a) for h in (1, 2, 3) for g in (np.cos, np.sin)]))
+    for v, a in zip(rd, w): v.co = (m[0]+r[0]*math.cos(a), yr(a), m[1]+r[1]*math.sin(a))
+    fest = set(rd); nah = [v for v in vorn if v.is_valid and v not in fest and el(v.co) < 2.0]
+    for _ in range(90):          # the skin runs softly into the rim
+        neu = {v: sum((e.other_vert(v).co for e in v.link_edges), __import__('mathutils').Vector())/max(1, len(v.link_edges)) for v in nah}
+        for v, c in neu.items(): h = max(0, min(1, (2.0-el(v.co))/.6)); v.co = v.co.lerp(c, .8*h)
+    o.data.materials.append(mg); vor = rd; y0 = float(np.mean(y)); neue = []
+    for z in range(1, ringe+1):
+        t = z/ringe; mi = w01(t/.16); R = []
+        for a in w:
+            g = gang(a/(2*PI), t); g = ((g[0]-ort[0])/q, (g[1]-ort[1])/q, (g[2]-ort[2])/q); e = 1-.10*math.sin(min(1, t/.16)*PI/2); p = (m[0]+r[0]*e*math.cos(a), yr(a)+.75*t/.16*.35, m[1]+r[1]*e*math.sin(a)); R.append(b.verts.new([p[c]*(1-mi)+g[c]*mi for c in range(3)]))
+        for i in range(len(w)):
+            i2 = (i+1) % len(w); fc = b.faces.new((vor[i], vor[i2], R[i2], R[i])); fc.smooth = True; neue.append(fc); fc.material_index = len(o.data.materials)-1 if z > 7 else 0
+        vor = R
+    b.normal_update(); mx = sum((f.normal.x*(f.calc_center_median().x-m[0])+f.normal.z*(f.calc_center_median().z-m[1])) for f in neue); [f.normal_flip() for f in neue if mx > 0]; b.to_mesh(o.data); b.free(); return y0
 def s5(t):          # through the ear canal to the three canals
     H = KO(); d = t.wort('drei'); fl = t.wort('Flüssigkeit'); vo = t.wort('voller'); studio(s=3.0, mitte=(-.4, 0, 0)); licht0 = [z for z in __import__('bpy').data.objects if z.type == 'LIGHT']; q = 3.1; ax, az = 7.65, -2.45
-    o = H.hautkopf(mat('ohrhaut', '#eab194', .48, sss=.0, relief=.10, korn=9, fleck=.12, fleck_farbe='#e39a80', lack=.12)); y0 = ohr_loch(o); print('Ohrloch', y0); weg = -9.5; o.scale = (q,)*3; o.location = (-ax*q-.4, weg-y0*q, -az*q+.1)
+    o = H.hautkopf(mat('ohrhaut', '#d9977c', .52, sss=.0, relief=.08, korn=14, fleck=.06, fleck_farbe='#cf8469', lack=.05)); weg = -9.5
     def gang(u, v): a = 2*PI*u; r = (1.95 if v < .12 else 1.55)*(1+.07*math.sin(3*a+9*v)+.05*math.sin(5*a-14*v)); r += .55*max(0, 1-v/.14)**1.5; return (-.4+r*.95*math.cos(a)+.5*math.sin(v*3.0), weg-.45+v*6.2, .1+r*1.12*math.sin(a)+.45*math.sin(v*2.6))
-    T = flaeche(gang, 60, 60, mat('gang', '#e58d78', .34, lack=.4, relief=.35, korn=2.2, fleck=.35, fleck_farbe='#c9604f'), 'gang', zu_u=True); rng = random.Random(3); hm = mat('ohrhaar', '#6b4630', .5); HA = []
-    for i in range(46): u, v = rng.random(), rng.uniform(.04, .45); p = np.array(gang(u, v)); c = np.array([gang(0, v)[0]*.5+gang(.5, v)[0]*.5, p[1], gang(.25, v)[2]*.5+gang(.75, v)[2]*.5]); e = p+(c-p)*rng.uniform(.25, .45)+(0, -.3, 0); HA.append(schlauch([tuple(p), tuple((p+e)/2+(0, -.05, .05)), tuple(e)], .018, hm, [1, .7, .2]))
-    aus = d-3; AB().sichtbar_gruppe([o, T]+HA, 0, aus) if False else None
-    for z in [o, T]+HA: AB().sichtbar(z, 0, aus)
+    vm = [v.co.y for v in o.data.vertices if v.co.y < -5 and math.hypot((v.co.x-ax)/.62, (v.co.z-az)/.80) < 1.15]; y0 = float(np.mean(vm)); o.scale = (q,)*3; o.location = (-ax*q-.4, weg-y0*q, -az*q+.1)
+    ohr_loch(o, gang, q, tuple(o.location), mat('gang', '#d8ab95', .46, lack=.18, relief=.30, korn=2.2, fleck=.25, fleck_farbe='#cc8f7c')); rng = random.Random(3); hm = mat('ohrhaar', '#6b4630', .5); HA = []
+    for i in range(30): u, v = rng.random(), rng.uniform(.20, .50); p = np.array(gang(u, v)); c = np.array([gang(0, v)[0]*.5+gang(.5, v)[0]*.5, p[1], gang(.25, v)[2]*.5+gang(.75, v)[2]*.5]); e = p+(c-p)*rng.uniform(.14, .26)+(0, -.22, 0); HA.append(schlauch([tuple(p), tuple((p+e)/2+(0, -.05, .05)), tuple(e)], .011, hm, [1, .7, .2]))
+    aus = d-3
+    for z in [o]+HA: AB().sichtbar(z, 0, aus)
     L = labyrinth(); alle = [L['haut'], L['fluss'], L['knochen']]+L['nerven']; G = gruppe(alle)
     for m in (kern._M['haeutchen'], kern._M['endolymphe']):
         for i, f in enumerate((d, d+8, d+16)): H.wert(m, f'an{i}', [(1, 0), (f, 0), (f+3, 1), (f+8, 1 if i == 2 else .9), (d+26, .9), (d+32, 0.)])
     for i, (k, P) in enumerate(KANAL.items()): P = P if i % 2 else P[::-1]; [setattr(z, 'parent', G) for z in strom(P, 15, .052, mat('schwebe', '#ffffff', .4, leucht=1.3), vo-4, t.N, 30, .035, seed=i+2)]
     key(G, 'rotation_euler', [(1, (0, 0, -.10)), (d-4, (0, 0, -.16)), (fl, (0, 0, .16)), (fl+7, (0, .09, .2)), (fl+14, (0, -.05, .22)), (t.N, (0, .02, .24))], 'weich')
-    kamera([(1, (-6.5, -58., 4.), (.6, -9, 1.4)), (11, (-.6, -17., .5), (-.3, -6, .1)), (d-4, (-.1, -8.4, .35), (-.4, 0, .15)), (d+5, (-.8, -14.6, 1.1), (-.42, 0, -.15)), (t.N, (.0, -13.6, 1.9), (-.38, 0, -.25))], 62); from common import area; from mathutils import Vector; a = area(Vector((-.4, weg-4, 3)), Vector((-.4, weg+2, 0)), 2.5, 500, (1, .95, .9), 'ganglicht'); a2 = area(Vector((-22, weg-34, 26)), Vector((0, weg, 0)), 9, 30000, (1, .95, .88), 'ohrlicht'); a2.visible_camera = False; AB().sichtbar(a2, 0, aus); a.visible_camera = False
+    kamera([(1, (-6.5, -58., 4.), (.6, -9, 1.4)), (11, (-.6, -17., .5), (-.3, -6, .1)), (d-4, (-.1, -8.4, .35), (-.4, 0, .15)), (d+5, (-.8, -14.6, 1.1), (-.42, 0, -.15)), (t.N, (.0, -13.6, 1.9), (-.38, 0, -.25))], 62); from common import area; from mathutils import Vector; a = area(Vector((-.4, weg+1.2, .9)), Vector((-.4, 0, 0)), .8, 120, (1, .95, .9), 'ganglicht'); a2 = area(Vector((-34, weg-20, 30)), Vector((0, weg, 0)), 5, 15000, (1, .95, .88), 'ohrlicht'); a2.visible_camera = False; AB().sichtbar(a2, 0, aus); a.visible_camera = False; AB().sichtbar(a, 0, aus); a3 = area(Vector((-.4, weg-4, 3)), Vector((-.4, weg+2, 0)), 2.5, 500, (1, .95, .9), 'nachlicht'); a3.visible_camera = False; AB().sichtbar(a3, aus, t.N+9)
     for z in licht0: AB().sichtbar(z, aus, t.N+9)          # studio lights cut through the big skin head: only after it is gone
 def s6(t):          # lying canal turns, the fluid stays behind and bends the hairs
     import bpy; H = KO(); K_ = t.wort('Kurve'); hi = t.wort('hinkt'); ve = t.wort('verbiegt'); studio(s=3.6, mitte=(0, -1.4, 0)); o, w = halbrohr(); O, K, nm = kuppel(); kg = gruppe(O); kg.location = (0, -RING, 0); X, R = AB().auto(); au = gruppe(X+[r[0] for r in R], name='auto'); au.scale = (.40,)*3; bpy.context.view_layer.update(); au.location = (0, -.80, -.35); au.rotation_euler = (0, 0, PI/2); D = gruppe([], name='dreh')
