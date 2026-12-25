@@ -266,7 +266,7 @@ def s11(t):                           # field of keys, rows flip up from the fro
 SCHLOSS = Vector((0, -.010, 1.05))
 def tuer(nah=True):
     """door with round rosette, cylinder and lever handle; key axis +y at SCHLOSS. Returns (group of core, group of key) in studio units, scaled to metres"""
-    weiss = mat('tuerlack', '#23808a', .36, lack=.3, relief=.05, korn=30); wand = mat('wand', '#e9c78c', .85, relief=.12, korn=90); zarg = mat('zargenlack', '#dfe6ea', .35, lack=.2)
+    weiss = mat('tuerlack', '#23808a', .36, lack=.3, relief=.05, korn=30); wand = mat('wand', '#e9c78c', .85, relief=.12, korn=90); zarg = mat('zargenlack', '#aebcc4', .35, lack=.2)
     bl = box((.90, .04, 2.05), (.38, .02, 1.02), weiss, r=.002); L = [box((.62, .03, h), (.38, -.004, z), weiss, r=0) for h, z in ((.92, 1.50), (.56, .52))]
     for h, z in ((.92, 1.50), (.56, .52)):
         if not nah: a = box((.62, .012, h), (.38, -.001, z), weiss, r=.005); b = box((.56, .02, h-.06), (.38, -.004, z), weiss, r=.004); bohren(a, b)
@@ -278,18 +278,23 @@ def tuer(nah=True):
     E = gruppe([g, k, ro]+dr); E.rotation_euler = (0, 0, math.pi/2); E.scale = (.01,)*3; E.location = SCHLOSS; bpy.context.view_layer.update(); return E, k
 def stecke(o): o.rotation_euler = (0, 0, math.pi/2); o.scale = (.01,)*3; return o
 def hand_am_schluessel():             # hand that holds the bow of the key at SCHLOSS
-    import props_hand as ph; c = SCHLOSS+Vector((0, -.0245, 0)); before = set(bpy.data.objects)
+    import props_hand as ph; c = SCHLOSS+Vector((0, -.0275, 0)); before = set(bpy.data.objects)
     ph.hand({1: (c.x-.0115, c.y-.001, c.z+.001)}, (c.x+.040, c.y-.115, c.z+.016), (-.10, .98, -.12), (-.10, -.05, -1), side='R', curl={2: (0, 42, 72, 40), 3: (0, 50, 76, 40), 4: (0, 56, 76, 42), 5: (0, 60, 76, 42)}, who='mann', sleeve='#3b3634', wander=False)
     return [o for o in bpy.data.objects if o not in before and o.parent is None]
-KAM1 = ((-.218, -.158, 1.120), (.002, -.043, 1.024))
-def s1(t, start=True):                # key goes in, turns a little, jams
+KAM1 = ((-.268, -.150, 1.118), (.004, -.040, 1.027)); L1 = 46; START = -.0305     # first picture = last picture: the tip is just entering the keyway
+def s1(t, start=True):                # key slides in from the first picture on, turns a little, then three hard jerks against the pins
     licht_tuer(); E, k = tuer(); s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS)
-    a = t.wort('steckst'); b = t.wort('ins'); d = t.wort('drehst'); n = t.wort('nichts'); w = bahn([(1, -.0335), (a, -.0315), (b+3, 0)])
-    for f in range(1, t.N+1): H.location = SCHLOSS+Vector((0, w(f)+(.0004*math.sin(f*2.3) if a < f < b else 0), 0)); H.keyframe_insert('location', frame=f)
-    R = [(1, 0), (d-1, 0), (d+3, 7), (d+6, -4), (d+9, 7.5), (d+13, 5.5), (n-1, 5.5), (n+2, -7), (n+5, 7.5), (n+8, -7), (n+11, 7.5), (n+15, 0), (t.N, 0)]
-    key(H, 'rotation_euler', [(f, (0, math.radians(v), 0)) for f, v in R]); key(k, 'rotation_euler', [(f, (math.radians(v*.45), 0, 0)) for f, v in R])
-    kamera([(1, *KAM1), (d, (-.180, -.140, 1.104), (.002, -.033, 1.030)), (n, (-.165, -.130, 1.098), (.002, -.030, 1.033)), (t.N, (-.125, -.108, 1.084), (.001, -.024, 1.038))], 52, fstop=9)
-def licht_tuer(): studio(s=.13, mitte=(0, -.03, 1.04), key=.9, fuell=.95)
+    b = t.wort('Schlüssel')+7; d = t.wort('drehst'); n = t.wort('nichts')
+    for f in range(1, t.N+1): H.location = SCHLOSS+Vector((0, START*(1-min(1, (f-1)/(b-1)))**1.35+(.0004*math.sin(f*2.3) if f < b else 0), 0)); H.keyframe_insert('location', frame=f)
+    R = [(1, 0), (d, 0), (d+4, 6), (d+7, 5), (d+10, 6.5), (d+16, 6), (n-3, 0)]; st = [n+1, n+8, n+15]         # RUCK: the three hits
+    for f in st: R += [(f-2, -1), (f, 8), (f+1, 6.8), (f+3, -7), (f+4, -6)]
+    R += [(st[-1]+8, 0), (t.N, 0)]
+    key(H, 'rotation_euler', [(f, (0, math.radians(v), 0)) for f, v in R]); key(k, 'rotation_euler', [(f, (math.radians(v*.75), 0, 0)) for f, v in R])
+    cam = kamera([(1, *KAM1), (d, (-.240, -.140, 1.106), (.004, -.036, 1.030)), (n, (-.222, -.132, 1.100), (.004, -.034, 1.032)), (t.N, (-.196, -.122, 1.092), (.003, -.030, 1.034))], L1, fstop=11)
+    def stoss(f): return sum(math.exp(-(f-q)/1.7)*math.cos((f-q)*2.5)*v for h in st for q, v in ((h, 1), (h+3, -.7)) if f >= q)     # hit: cylinder shivers, camera gets a small knock
+    z = E.location.copy()
+    for f in range(1, t.N+1): u = stoss(f); E.rotation_euler = (math.radians(.35*u), math.radians(.9*u), math.pi/2); E.location = z+Vector((.0005*u, 0, .0003*u)); E.keyframe_insert('rotation_euler', frame=f); E.keyframe_insert('location', frame=f); cam.delta_location = (.0006*u, 0, .0016*u); cam.keyframe_insert('delta_location', frame=f)
+def licht_tuer(): studio(s=.13, mitte=(0, -.03, 1.04), key=1.45, fuell=1.25)
 
 def bund(n=7, m='bundstahl', seed=3):    # ring with keys, origin = top of the ring, hangs down; metres. Returns (group, [key empties])
     rng = random.Random(seed); R = .0155; bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=.0011, major_segments=64, minor_segments=10, location=(0, 0, -R), rotation=(0, math.pi/2, 0)); ring = bpy.context.object; ring.data.materials.append(MM('feder')); ring.data.polygons.foreach_set('use_smooth', [True]*len(ring.data.polygons)); E = []
@@ -300,8 +305,15 @@ def bund(n=7, m='bundstahl', seed=3):    # ring with keys, origin = top of the r
 FINGER = dict(chest=(1, 0, 3), arm_R=dict(space='sh', at=(.020, -.330, .075), dir=(-.96, -.22, .16), palm=(-.10, .96, -.10), pole=(.8, .2, -1), curl=(8, 66, 72, 74), thumb=(18, 26, 30), thumb_in=30, joints=(.9, 1.2, .8), spread=0))
 def haelt(h, g):                      # the ring hangs over the pointing finger and stays upright
     c = g.constraints.new('COPY_LOCATION'); c.target = h.rig; c.subtarget = 'finger2-2.R'; c.head_tail = .45; c.use_offset = True; g.location = (0, 0, .0105)
+def hemd_zu():                        # skin below the shirt collar shows between shirt and sweater: give those faces the shirt cloth
+    b = bpy.data.objects['karim_body']; c = bpy.data.objects['karim_shirtcollar']; b.data = b.data.copy(); b.data.materials.append(c.data.materials[0]); m = len(b.data.materials)-1
+    from mathutils.kdtree import KDTree; V = [c.matrix_world @ v.co for v in c.data.vertices]; T = KDTree(len(V)); [T.insert(v, i) for i, v in enumerate(V)]; T.balance(); zm = sum(v.z for v in V)/len(V); ym = sum(v.y for v in V)/len(V); n = 0
+    for f in b.data.polygons:
+        q = b.matrix_world @ f.center; v, _, d = T.find(q)
+        if d < .16 and q.z < zm+(.020 if q.y > ym-.012 else -.002): f.material_index = m; n += 1
+    print('hemd_zu', n, 'faces')
 def karim(t, x=.30, y=-.62, dr=0):
-    import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=(x, y), dreh=dr); Mo.idle(h, 0, t.N, seed=4); return h, eyes(h), Mo
+    import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=(x, y), dreh=dr); Mo.idle(h, 0, t.N, seed=4); hemd_zu(); return h, eyes(h), Mo
 def s2(t):                            # fits, but it is the wrong one
     studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(False); h, e, Mo = karim(t); ff = t.wort('falsche'); g, E = bund(7); g.rotation_euler.z = math.radians(-8)
     Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'genervt', ff-3, 1.55); Mo.look(h, (e[0]+.05, -4, e[2]), ff-2)
@@ -316,9 +328,15 @@ def sprung(cam, f, N, K, lens=52):       # hard cut inside the shot: camera jump
             if c.data_path == was:
                 for q in c.keyframe_points: q.interpolation = 'CONSTANT' if abs(q.co.x-(f-1)) < .5 else 'SINE'
 def s12(t):                           # picks one with full conviction; last picture = first picture
-    studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(); h, e, Mo = karim(t); fe = t.wort('erwischst'); fi = t.wort('zuerst'); g, E = bund(8); g.rotation_euler.z = math.radians(-8)
+    studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(); vor = set(bpy.data.objects); h, e, Mo = karim(t); fe = t.wort('erwischst'); fi = t.wort('zuerst'); g, E = bund(8); g.rotation_euler.z = math.radians(-8)
     Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'schmunzelt', fe, 1.7); Mo.look(h, (e[0]+.05, -4, e[2]), fe+4)
     for i, k in enumerate(E): u = math.radians(-52-i*2.5); q = 1+i*(fe-6)/8; v = math.radians(24-i*3.4); key(k, 'rotation_euler', [(1, u), (q, u), (q+5, v), (fe+2, v)]+([(fe+6, math.radians(-78)), (fe+10, math.radians(-66)), (t.N, math.radians(-68))] if i == 5 else [(t.N, v)]), i=1)
-    c1 = SCHLOSS; s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS); key(H, 'location', [(1, SCHLOSS+Vector((.03, -.12, -.02))), (fi, SCHLOSS+Vector((.03, -.12, -.02))), (t.N, SCHLOSS+Vector((0, -.0335, 0)))], 'raus')
+    weg_ = [o for o in bpy.data.objects if o not in vor or o.type == 'LIGHT']; wl = bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength']; w0 = wl.default_value
+    s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS); key(H, 'location', [(1, SCHLOSS+Vector((.006, -.064, -.005))), (fi, SCHLOSS+Vector((.006, -.064, -.005))), (t.N, SCHLOSS+Vector((0, START-.0008, 0)))], 'linear')
     for o in H.children_recursive: o.hide_render = True; o.keyframe_insert('hide_render', frame=1); o.hide_render = False; o.keyframe_insert('hide_render', frame=fi)
-    cam = kamera([(1, (e[0]-.20, e[1]-1.32, e[2]-.06), (e[0]-.05, e[1], e[2]-.19)), (fi-1, (e[0]-.12, e[1]-1.12, e[2]-.03), (e[0]-.04, e[1], e[2]-.16))], 58, hand=.2); sprung(cam, fi, t.N, KAM1)
+    from common import area; m = Vector((0, -.03, 1.04)); q = .13            # door light of s1 from the cut on, Karim and his lights leave
+    neu = [area(m+Vector((-2.2, -3., 3.2))*q, m, 2.2*q, 190*q*q*1.45, (1, .965, .91), 'key'), area(m+Vector((2.8, 1.8, 2.2))*q, m, 1.4*q, 150*q*q, (.86, .94, 1), 'rim')]
+    for os_, an_ in ((weg_, 0), (neu, 1)):
+        for o in os_: o.visible_camera = o.visible_camera if o in weg_ else False; h0 = o.hide_render; o.hide_render = bool(an_ or h0); o.keyframe_insert('hide_render', frame=1); o.hide_render = bool(not an_ or h0); o.keyframe_insert('hide_render', frame=fi)
+    for f, v in ((1, w0), (fi-1, w0), (fi, w0/.55*1.25), (t.N, w0/.55*1.25)): wl.default_value = v; wl.keyframe_insert('default_value', frame=f)
+    cam = kamera([(1, (e[0]-.20, e[1]-1.32, e[2]-.06), (e[0]-.05, e[1], e[2]-.19)), (fi-1, (e[0]-.12, e[1]-1.12, e[2]-.03), (e[0]-.04, e[1], e[2]-.16))], 58, hand=.2); sprung(cam, fi, t.N, KAM1, L1)

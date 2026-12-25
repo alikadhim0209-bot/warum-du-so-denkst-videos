@@ -93,7 +93,7 @@
    "sfx": [
     {
      "name": "schluessel_rein",
-     "wort": 1,
+     "wort": 0,
      "sekunden": 0.7,
      "prompt": "metal key sliding into a door lock with small clicks"
     },
@@ -101,7 +101,32 @@
      "name": "ruetteln",
      "wort": 6,
      "sekunden": 0.6,
-     "prompt": "stuck lock rattling twice, key jammed"
+     "prompt": "stuck lock rattling twice, key jammed",
+     "gain": 0.6
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 8,
+     "versatz": 0.03,
+     "sekunden": 0.3,
+     "gain": 0.9,
+     "prompt": "dull metal clack, key hits the pins"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 8,
+     "versatz": 0.322,
+     "sekunden": 0.3,
+     "gain": 1.0,
+     "prompt": "dull metal clack, key hits the pins"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 8,
+     "versatz": 0.613,
+     "sekunden": 0.3,
+     "gain": 1.15,
+     "prompt": "dull metal clack, key hits the pins"
     }
    ]
   },
