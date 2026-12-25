@@ -168,7 +168,7 @@ def packung(glut=False, mitte=(0, 0)):
     bu = gruppe(zahnbuerste()); bu.location = (0, -.12, .15); s = blatt(19.4, 2.5, .03, .5, 30, mat('blister', '#e9fbff', .03, lack=1., alpha=.13), name='blister'); s.location = (0, -.12, 1.0); p = papier(0); p.rotation_euler = (pi, 0, 0); p.location = (mitte[0], mitte[1], -1.03); p.scale = (1.1,)*3
     return gruppe([b, w, bu, s, p]), p
 def bon(wellen=1.):
-    o = blatt(8, 20, .05, .06, 28, bildmat('bonbild', bild_bon(), .6, .1), mat('bonrueck', '#f7f6f0', .7), name='bon'); form(o, 'welle1', lambda x, y, z: (x, y*.985, z+wellen*(.55*sin(y*.42)+.18*sin(x*.5+y*.3)))); form(o, 'welle2', lambda x, y, z: (x, y*.985, z+wellen*(.55*cos(y*.42)+.20*cos(x*.6-y*.25)))); return o
+    o = blatt(8, 20, .05, .06, 28, bildmat('bonbild', bild_bon(), .6, .1), mat('bonrueck', '#f7f6f0', .7), name='bon'); form(o, 'welle1', lambda x, y, z: (x, y*.985, z+wellen*min(1., max(0., (y+5.5)/8))*(.55*sin(y*.42)+.18*sin(x*.5+y*.3)))); form(o, 'welle2', lambda x, y, z: (x, y*.985, z+wellen*min(1., max(0., (y+5.5)/8))*(.55*cos(y*.42)+.20*cos(x*.6-y*.25)))); return o
 def flattern(o, N, tempo=.35, staerke=1.):
     K = o.data.shape_keys.key_blocks; bahn(K['welle1'], 'value', lambda f: staerke*sin(f*tempo), N); bahn(K['welle2'], 'value', lambda f: staerke*cos(f*tempo), N)
 # ------------------------------------------------------------------ gates (m): plane yz, thickness x, foot at z = 0
