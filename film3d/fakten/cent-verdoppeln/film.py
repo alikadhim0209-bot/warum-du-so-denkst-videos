@@ -211,7 +211,7 @@ def jonas(pose='steht', **k):
 RUECKEN = dict(arms=dict(space='hip', at=(-.075, .150, .085), dir=(-.82, .12, -.50), palm=(0, 1, .1), pole=(1, .75, -.1), still=1, curl=(24, 28, 32, 36), thumb=(8, 10, 12), thumb_in=8, joints=(1., 1.25, .8), spread=0))
 HAENGT = dict(arm_L='haengt', arm_R='haengt')        # seated behind the table with the arms down: sleeves stay clear of the table top
 AUFLEGEN = dict(arms=dict(space='table', at=(.100, -.450, .034), dir=(-.55, -.83, 0), palm=(-.04, 0, -1), pole=(.75, .55, -.6), curl=(2, 3, 4, 6), thumb=(0, 0, 0), thumb_in=-10, joints=(1, 1, .8), spread=2))        # flat hands on the lid, measured: pads 1-2 mm above it, nothing inside
-ZURUECK = dict(arms=dict(space='table', at=(.215, .010, .085), dir=(-.25, -.95, -.05), palm=(-.3, 0, -1), pole=(.75, .55, -.6), curl=(8, 10, 12, 15), thumb=(2, 3, 4), thumb_in=0, joints=(1, 1, .8), spread=1))        # on the way down: back over the table edge first
+ZURUECK = dict(arms=dict(space='sh', at=(.150, -.215, -.330), dir=(-.12, -.95, -.10), palm=(-.6, 0, -1), pole=(.35, 1, -.2), curl=(14, 18, 22, 28), thumb=(6, 8, 10), thumb_in=8, joints=(1., 1.25, .8), spread=0))        # on the way down: back over the table edge first
 TZ = .74                       # table top in the shots with Jonas
 def tischszene(t, fenster=None, kal=None, s=.7): studio(s=s, mitte=(0, .1, 1.05), fuell=.62, key=.62); O = wand(1.35, fenster=fenster); tisch(TZ, (1.7, .85), (0, -.07)); return O
 def handmuenze(ort):
