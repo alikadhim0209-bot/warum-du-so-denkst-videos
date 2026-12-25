@@ -28,3 +28,13 @@ if not FRUEH:   # nur Pflaster: Kopf und Hand von DUs Schatten gross (Schatten v
     F9(_S, 't_aschatten', (-3.6, -3.2, 2.9), (.05, -2.0, 0), 40, .2, 0, [P(DU, -2.4, -1.9)])
 if FRUEH:       # Teil A, Kapitel 05: DUs sitzender Schatten gross, DU links, JULE (-1.2, -3.85) rechts
     F9(_S, 'f_a5nah', (-4.7, -3.7, 2.75), (-.75, -2.15, .1), 28, .2, 0, [P(DU, -2.4, -1.9), P(JULE, -1.2, -3.85)])
+if not FRUEH:   # Teil A, Kapitel 01
+    from e9_g2hilfe import Q as _Q
+    _dir, _g = (-.6, .8), lambda u: (-1.2 - 2.3 * u, 1.6 + 3.07 * u)                          # Weg von WIEBKE zur Schultuer, u 0..1 = 3,8 m
+    def _gk(u, _g=_g, _dir=_dir):
+        x, y = _g(u)
+        return ((x - 2.05 * _dir[0], y - 2.05 * _dir[1], 1.5), (x + .5 * _dir[0], y + .5 * _dir[1], 1.28), 31)
+    _Q(_S, 't_agang', _gk(0), _gk(.5), _gk(1), puppen=[P(WIEBKE, *_g(0))])                    # Kamera geht hinter WIEBKE her
+    F9(_S, 't_alauf', (-.2, 1.25, 1.35), (3.3, 4.0, 1.0), 28, .3, 0, [P(DU, 3.0, 3.6)])       # DU rennt von hinten rechts heran
+    F9(_S, 't_awiebke', (2.3, -2.7, 1.55), (.0, .5, 1.15), 28, .3, 0, [P(WIEBKE, 0, .5)])      # WIEBKE wartet, Gesicht dreiviertel
+    F9(_S, 't_ageht', (.3, -4.9, 1.9), (.75, .1, .7), 28, .25, 0, [P(WIEBKE, -.3, -.6), P(DU, .6, -.6)])   # wie t_bank, weiter weg: Platz fuer DUs Schatten vor der Bank
