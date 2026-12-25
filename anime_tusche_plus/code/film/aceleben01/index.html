@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>aceleben01 – flach 2D</title>
+  <!-- Import-Map: render.mjs stellt /three/ und /kern/ bereit -->
+  <script type="importmap">
+    { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/", "kern/": "/kern/" } }
+  </script>
+  <!-- Paket-Fassung: freie Ersatzschriften für Systeme ohne Arial Black / Georgia (Linux). render.mjs stellt /schrift/ bereit
+       (node_modules/@fontsource). Unter Windows gewinnt weiter die Systemschrift, das Bild bleibt gleich. -->
+  <style>
+    @font-face { font-family: "Archivo Black"; font-weight: 100 900; font-style: normal; src: url("/schrift/archivo-black/files/archivo-black-latin-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Gelasio"; font-weight: 700; font-style: normal; src: url("/schrift/gelasio/files/gelasio-latin-700-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Gelasio"; font-weight: 700; font-style: italic; src: url("/schrift/gelasio/files/gelasio-latin-700-italic.woff2") format("woff2"); }
+  </style>
+</head>
+<body>
+  <script type="module" src="./szene.js"></script>
+</body>
+</html>
