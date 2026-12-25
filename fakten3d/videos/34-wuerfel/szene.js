@@ -12,7 +12,7 @@ const SEITEN=[[6,[0,1,0],[-PI/2,0,0]],[1,[0,-1,0],[PI/2,0,0]],[2,[0,0,1],[0,0,0]
 const augTex=()=>malTex('auge34',128,128,(g,w)=>{g.clearRect(0,0,w,w);const r=w/2-3;g.fillStyle='#f7f3ea';g.beginPath();g.arc(w/2,w/2,r,0,7);g.fill();const q=g.createRadialGradient(w/2,w*.60,r*.25,w/2,w/2,r);q.addColorStop(0,'rgba(120,96,80,0)');q.addColorStop(.72,'rgba(120,96,80,.10)');q.addColorStop(1,'rgba(70,40,34,.62)');g.fillStyle=q;g.beginPath();g.arc(w/2,w/2,r,0,7);g.fill()});
 // art: 'fest' (undurchsichtig rot), 'glas' (schematisch gläsern), 'casino' (durchsichtig rot, scharfe Kanten), 'geist' (blasses Nachbild)
 function wuerfel(b,{s=S0,art='fest',eltern,lupe=false}={}){const g=new T.Group();(eltern||b.s).add(g);const r=art==='casino'?.012:.115;let m;
-  if(art==='fest')m=new T.MeshPhysicalMaterial({color:'#b5121b',roughness:.42,clearcoat:.28,clearcoatRoughness:.30,envMapIntensity:.6});
+  if(art==='fest')m=new T.MeshPhysicalMaterial({color:'#b5121b',roughness:.46,specularIntensity:.32,clearcoat:.06,clearcoatRoughness:.35,envMapIntensity:.6});
   else if(art==='geist')m=new T.MeshPhysicalMaterial({color:'#e0565c',roughness:.5,transparent:true,opacity:.26,depthWrite:false});
   else if(art==='glas')m=new T.MeshPhysicalMaterial({color:'#ffb9b4',roughness:.08,transparent:true,opacity:.16,clearcoat:1,clearcoatRoughness:.05,depthWrite:false,side:T.DoubleSide});
   else m=lupe?b.glas('#ff5a60',{brechung:true,dicke:s*.9,rau:.02}):new T.MeshPhysicalMaterial({color:'#d3101c',roughness:.05,transparent:true,opacity:.44,clearcoat:1,clearcoatRoughness:.03,depthWrite:false,side:T.DoubleSide});
