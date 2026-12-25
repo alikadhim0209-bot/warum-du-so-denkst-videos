@@ -163,7 +163,7 @@
  ],
  "shots": [
   {
-   "id": "s1",
+   "id": "s1", "weg": ["tisch_glas"],
    "lines": [
     "l1"
    ],
@@ -230,7 +230,7 @@
    ]
   },
   {
-   "id": "s2",
+   "id": "s2", "weg": ["tisch_glas"],
    "lines": [
     "l2"
    ],
@@ -310,7 +310,7 @@
    "note": "Viktor im Licht seines Handys, die Augen gehen nie nach oben. Verstehen: Er hört sie, aber er schaut nicht."
   },
   {
-   "id": "s4",
+   "id": "s4", "text_y": 1490,
    "lines": [
     "l5"
    ],
@@ -734,7 +734,7 @@
    ]
   },
   {
-   "id": "s13",
+   "id": "s13", "weg": ["tisch_glas"],
    "lines": [
     "l15"
    ],
@@ -834,13 +834,13 @@
    "partner": "tisch_a"
   },
   {
-   "id": "s15",
+   "id": "s15", "text_y": 1490,
    "lines": [
     "l18"
    ],
    "type": "insert",
    "pause": 0.5,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "kalender",
     "variant": "tag",
@@ -953,7 +953,7 @@
    "note": "Viktors Handy liegt mit dem Display nach unten auf dem Holztisch, daneben seine Hand. Die kleine Geste, die alles dreht."
   },
   {
-   "id": "s19",
+   "id": "s19", "weg": ["tisch_glas"],
    "lines": [
     "l22"
    ],
@@ -1103,13 +1103,13 @@
    "note": "Gleiche Küche, gleicher Ausschnitt wie die erste Totale. Aber jetzt schauen beide in dieselbe Richtung, zum Fenster. Kein Handy in der Hand."
   },
   {
-   "id": "s22",
+   "id": "s22", "text_y": 1100,
    "lines": [
     "l26"
    ],
    "type": "insert",
    "pause": 0.4,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "kalender",
     "variant": "tag",
