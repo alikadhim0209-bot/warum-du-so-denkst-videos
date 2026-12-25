@@ -3,7 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspa
 from kern import *
 import kern, os, math, random
 import numpy as np
-ZW = kern.ROOT+'/cache/fakten/unsichtbarer-gorilla/modelle'; os.makedirs(ZW, exist_ok=True); STAND = 'v6'
+ZW = kern.ROOT+'/cache/fakten/unsichtbarer-gorilla/modelle'; os.makedirs(ZW, exist_ok=True); STAND = 'v7'
 GRAU = [0.]                                               # 1 = every colour made with f() is grey and darker (flashback)
 def f(h, dunkel=.85):
     c = rgb(h) if isinstance(h, str) else h
