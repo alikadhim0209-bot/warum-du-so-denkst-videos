@@ -177,7 +177,7 @@ def s2(t):                             # nose on the pane, both palms flat on it
     from actors import eyes; innenlicht(); automat(14, schacht=False, seed=7, hoch=.0); li, di, N = t.wort('liegt'), t.wort('dir'), t.N
     h, Mo = lena_da(t, .55, 0, (('traurig', 0), ('misstrauisch', di-3))); e = Vector(eyes(h)); y = e.y-.040
     Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0)); hd = lambda x, z: dict({f'arm_{s}': griffarm(h, s, (v*x-.028, y+.016, e.z+z), (v*.10, 0, 1), (0, -1, 0), (v*.9, .3, -1), curl=(2, 2, 2, 3), thumb=(4, 4, 4), thumb_in=-14, joints=(.4, .5, .4), spread=9) for s, v in (('L', 1), ('R', -1))})
-    Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0), **hd(.138, -.070)); Mo.set_pose(h, 'steht', li, blend=24, lean=3, head=(-3, 0, 0), **hd(.150, -.215)); Mo.look(h, tuple(B(.03, .05, .30)), 0, head=.2); Mo.look(h, (.02, .10, e.z+.32), di-4, head=.35, blend=6)
+    Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0), **hd(.130, -.078)); Mo.set_pose(h, 'steht', li, blend=24, lean=3, head=(-3, 0, 0), **hd(.116, -.205)); Mo.look(h, tuple(B(.03, .05, .30)), 0, head=.2); Mo.look(h, (.02, .10, e.z+.32), di-4, head=.35, blend=6)
     gesichtslicht((0, y, e.z), .55); glanzstreifen(y-.004, e.z); beschlag((-.050, y-.003, e.z-.088), (.075, .055), [(1, .5), (li+4, 1.35), (di-4, .7), (N, .9)])
     F = Tier(haare=60000)
     def bild(f): F.forme(lambda P: biegen(P, ohr=.22*math.sin(f*.23))); F.e.location = (.066, y-.30, e.z-.235+.002*math.sin(f*.2)); F.e.rotation_euler = (-.05, .10+.03*math.sin(f*.17), .25)
@@ -200,18 +200,18 @@ def tafel():                           # back door of the machine: board, two di
     return L, kn
 def schraubenzieher():                 # tip at the origin, handle along +z
     return [zyl(.0024, .085, (0, 0, .046), 'stahl', 'z'), box((.0070, .0013, .010), (0, 0, .004), 'stahl', .0004)]+[dreh([(0, .085), (.0060, .086), (.0085, .092), (.0070, .100), (.0110, .112), (.0115, .126), (.0095, .136), (.004, .139), (0, .139)], mat('griffgelb', '#ffc21f', .25, lack=.6), 8)]
-def s7(t):                             # the operator turns the strength down; the coil beside it gets darker; he smiles
-    from actors import eyes; be, kr, N = t.wort('Betreiber'), t.wort('Kraft'), t.N; import motion as Mo; h = mensch('viktor', None, loc=(.235, .30), dreh=-42); e = eyes(h); zt = e[2]-.22
-    studio(s=.40, mitte=(0, 0, zt), key=.48, kante=.5, fuell=.62); Mo.idle(h, 0, N, seed=4); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'schmunzelt', kr-2, 1.2); L, kn = tafel(); T = gruppe(L); T.scale = (.82,)*3; T.location = (-.065, 0, zt); T.rotation_euler = (0, 0, math.radians(16)); bpy.context.view_layer.update(); kp = T.matrix_world @ Vector((.066, -.021, .060)); n = (T.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
-    ax = (n+Vector((.75, 0, .12))).normalized(); S = gruppe(schraubenzieher()); S.rotation_mode = 'QUATERNION'; q0 = ax.to_track_quat('Z', 'Y')
-    dreh_ = lambda f: math.radians(105-215*ein(f, kr-6, kr+13)); weg = lambda f: 1-ein(f, be-12, be+2)
-    def bild(f): kn[0].rotation_euler = (math.pi/2, -(-dreh_(f)), 0); S.location = kp+ax*(.045*weg(f))+Vector((.03, 0, .02))*weg(f); S.rotation_quaternion = q0 @ Matrix.Rotation(dreh_(f), 3, 'Z').to_quaternion()
-    jedes_bild(bild); bild(1); hp = lambda f: tuple(kp+ax*(.128+.045*weg(f))+Vector((.03, 0, .02))*weg(f)+Vector((.012, 0, -.018))); Mo.set_pose(h, 'steht', 0); hand = dict(curl=(46, 52, 56, 60), thumb=(26, 26, 24), thumb_in=34, joints=(1., 1.2, .8), spread=0)
-    d = tuple(-ax*.55+Vector((-.1, .55, .35))); pal = tuple(Vector((-.25, -.1, -1)))
-    for f, bl in ((0, 1), (be-10, 12)): Mo.set_pose(h, 'steht', f, blend=bl, arm_R=griffarm(h, 'R', hp(1 if not f else be+2), d, pal, (.6, .6, -1), **hand))
-    Mo.look(h, tuple(kp), 0, head=.7); Mo.look(h, (-.10, -1.2, e[2]-.05), kr+6, head=.8, blend=7); gesichtslicht(e, .6)
-    K = Kralle(True, .5); K.g.scale = (.72,)*3; K.g.location = (-.085, -.02, zt+.225); u = lichtpunkte(K, [(1, 1.2), (kr-6, 1.2), (kr+10, .3), (N, .25)], 34); jedes_bild(lambda f: (K.stelle(1.0-.55*ein(f, kr+2, kr+14)), u(f))); K.stelle(1); wert(kupfer(), 'strom', [(1, .55), (kr-6, .55), (kr+12, .03), (N, .02)]); fe = feldlinien([(1, .9), (kr-6, .9), (kr+12, .15), (N, .1)], 3); fe.parent = K.g
-    kamera([(1, (.04, -.60, zt+.09), (-.015, 0, zt+.075)), (be, (.03, -.66, zt+.11), (-.005, 0, zt+.085)), (kr+4, (.02, -.86, zt+.15), (.020, .05, zt+.105)), (N, (.0, -.98, zt+.18), (.030, .08, zt+.115))], 50)
+def s7(t):                             # the operator turns the strength down; hand, screwdriver and dial roll together; the coil beside it gets darker
+    be, kr, N = t.wort('Betreiber'), t.wort('Kraft'), t.N; zt = 1.; import props_hand as ph
+    studio(s=.40, mitte=(0, 0, zt), key=.48, kante=.5, fuell=.62); L, kn = tafel(); T = gruppe(L); T.scale = (.82,)*3; T.location = (-.065, 0, zt); T.rotation_euler = (0, 0, math.radians(16)); bpy.context.view_layer.update(); kp = T.matrix_world @ Vector((.066, -.021, .060)); n = (T.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    ax = (n+Vector((1.0, 0, -.10))).normalized(); S = gruppe(schraubenzieher()); S.rotation_mode = 'QUATERNION'; q0 = ax.to_track_quat('Z', 'Y'); mitte = math.radians(55)
+    dreh_ = lambda f: mitte+math.radians(28-108*ein(f, kr-6, kr+13)); weg = lambda f: 1-ein(f, be-12, be+2); da = lambda f: (ax*.045+Vector((.05, 0, .01)))*weg(f)
+    auf = (Vector((0, 0, 1))-ax*ax.z).normalized(); vor = ax.cross(auf); vor = vor if vor.y < 0 else -vor; g = lambda z, u, v, r=.0185: tuple(kp+ax*z+(auf*u+vor*v).normalized()*r)   # points on the handle: along the axis, up, towards the camera
+    alt = set(bpy.data.objects); ph.hand({1: g(.112, -.75, .75), 2: g(.106, .95, .30), 3: g(.110, .93, -.36)}, tuple(kp+ax*.215+auf*.030-vor*.004), tuple(-ax), tuple(-auf*.85-vor*.15), side='R', curl={4: (0, 52, 62, 36), 5: (0, 58, 66, 38)}, who='mann', skin_kw=dict(brightness=1.12, tone='light'), sleeve='#24304a', arm=.30); HD = gruppe([o for o in bpy.data.objects if o not in alt and o.parent is None]); HD.rotation_mode = 'QUATERNION'
+    def bild(f):
+        w = dreh_(f); kn[0].rotation_euler = (math.pi/2, w, 0); S.location = kp+da(f); S.rotation_quaternion = q0 @ Matrix.Rotation(w, 3, 'Z').to_quaternion(); R = Matrix.Rotation(w-mitte, 3, ax); HD.rotation_quaternion = R.to_quaternion(); HD.location = kp+da(f)-R @ kp
+    jedes_bild(bild); bild(1)
+    K = Kralle(True, .5); K.g.scale = (.95,)*3; K.g.location = (-.020, -.02, zt+.262); u = lichtpunkte(K, [(1, 1.2), (kr-6, 1.2), (kr+10, .3), (N, .25)], 34); jedes_bild(lambda f: (K.stelle(1.0-.55*ein(f, kr+2, kr+14)), u(f))); K.stelle(1); wert(kupfer(), 'strom', [(1, .55), (kr-6, .55), (kr+12, .03), (N, .02)]); fe = feldlinien([(1, .9), (kr-6, .9), (kr+12, .15), (N, .1)], 3); fe.parent = K.g
+    kamera([(1, (.05, -.62, zt+.10), (.018, 0, zt+.105)), (be, (.05, -.66, zt+.11), (.026, 0, zt+.112)), (kr+4, (.04, -.68, zt+.13), (.026, 0, zt+.122)), (N, (.03, -.72, zt+.15), (.020, 0, zt+.130))], 46)
 def s8(t):                             # strong at first, weaker on the way: he slips and hangs by one ear
     innenlicht(1.05); automat(36, frei=((-.12, -.10, .09),), seed=11); K = Kralle(True, .5); F = Tier(haare=90000); pa, fe, sc, N = t.wort('packen'), t.wort('fest'), t.wort('schwächer'), t.N
     x = lambda f: float(kurve([(1, -.125), (fe-6, -.125), (N+8, .115)], f)[0]); z = lambda f: float(kurve([(1, .29), (pa+2, .285), (fe+6, .455), (N, .46)], f)[0]); a = lambda f: .07*math.sin((f-fe)*.24)*ein(f, fe-4, fe+6)
@@ -284,13 +284,13 @@ def s11(t):                            # the coin rolls in, a tiny claw snaps it
     y0 = c0.y; T_ = .110; P = [box((.012, T_, .130), (xp, y0+.0010+T_/2, c0.z-.0145-.065), rosa, .003), box((.012, T_, .130), (xp, y0+.0010+T_/2, c0.z+.0145+.065), rosa, .003), box((.012, T_-.020, .034), (xp, y0+.021+T_/2-.010, c0.z), rosa, .001)]
     P += [box((.0126, .0006, .1285), (xp, y0+.0008, c0.z-.0145-.065), rot, 0), box((.0126, .0006, .1285), (xp, y0+.0008, c0.z+.0145+.065), rot, 0)]                                     # cut face
     P += [box((.0045, .036, .013), (xp+.0075, y0+.019, c0.z+q*.0205), 'messing', .0012) for q in (-1, 1)]+[box((.0045, .012, .040), (xp+.0075, y0+.031, c0.z), 'messing', .0012)]+[zyl(.0032, .003, (xp+.0105, y0+.031, c0.z+q*.0205), 'stahl', 'x') for q in (-1, 1)]
-    P += [box((.090, .014, .003), (xp-.040, y0+.007, c0.z-.0140), 'messing', .001), box((.090, .002, .009), (xp-.040, y0+.0135, c0.z-.0095), 'messing', .0006)]+[kugel(.006, (xp+.007, y0+.075, c0.z+q*.030), mat('ledslot', '#7fe3ff', leucht=2.2), sub=2) for q in (-1, 0, 1)]
+    P += [box((.109, .014, .003), (xp-.0305, y0+.007, c0.z-.0140), 'messing', .001), box((.090, .002, .009), (xp-.040, y0+.0135, c0.z-.0095), 'messing', .0006)]+[kugel(.006, (xp+.007, y0+.075, c0.z+q*.030), mat('ledslot', '#7fe3ff', leucht=2.2), sub=2) for q in (-1, 0, 1)]
     Pl = gruppe(P); m = muenze1(); k = Kralle(True, .25); k.g.scale = (.30,)*3; ziel = Vector((c0.x-.040, c0.y, c0.z)); import props_hand as ph; vor = set(bpy.data.objects)
-    c = c0+Vector((.052+.0085, 0, 0)); ph.hand({1: (c.x+.001, c.y-.0092, c.z+.001)}, (c.x+.115, c.y+.040, c.z+.016), (-.98, -.10, -.12), (.05, -.10, -1), side='R', curl={2: (0, 42, 72, 40), 3: (0, 50, 76, 40), 4: (0, 56, 76, 42), 5: (0, 60, 76, 42)}, who='frau', sleeve='#8a6a4c', wander=False); HD = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None])
+    c = c0+Vector((.052+.0085, 0, 0)); ph.hand({1: (c.x+.0005, c.y-.0088, c.z+.001), 2: (c.x-.001, c.y+.0052, c.z)}, (c.x+.125, c.y+.045, c.z-.030), (-.97, -.10, .10), (.0, -.92, -.38), side='R', curl={3: (0, 62, 78, 40), 4: (0, 68, 80, 42), 5: (0, 70, 80, 42)}, who='frau', sleeve='#8a6a4c'); HD = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None])
     rein = lambda f: float(kurve([(1, .043), (mu, .028), (mu+7, .006), (au-2, -.040)], f)[0]); sn = au
     s1K0 = s1_kamera(1, 45, 57, 73)
     def bild(f):
-        x = rein(f); ab = Vector((0, 0, -.50*ein(f, sn+9, fa+9))); Pl.location = ab; m.location = ab+c0+Vector((x, 0, .0012*federn(f, sn+1, 1, 1.6, 4))); m.rotation_euler = (0, (x+.040)/.012, 0); hx = x if f < mu+6 else kurve([(mu+6, rein(mu+6)), (mu+20, .16)], f)[0]; HD.location = ab+Vector((hx-.052, 0, 0))
+        x = rein(f); ab = Vector((0, 0, -.50*ein(f, sn+9, fa+9))); Pl.location = ab; m.location = ab+c0+Vector((x, 0, .0012*federn(f, sn+1, 1, 1.6, 4))); m.rotation_euler = (0, 2*math.pi*min(1., (x+.040)/(rein(mu)+.040)), 0); hx = x if f < mu else kurve([(mu, rein(mu)), (mu+16, .17)], f)[0]; HD.location = ab+Vector((hx-.052, 0, 0))
         kl = kurve([(1, .15), (sn-1, .10), (sn+2, 1.0), (N, 1.0)], f)[0]; k.g.location = ab+ziel+Vector((.0008*federn(f, sn+2, 1, 1.7, 5), 0, .0175-.004*ein(f, sn-4, sn+1)+.004*ein(f, sn+3, sn+9))); k.stelle(kl)
     jedes_bild(bild); bild(1); wert(kupfer(), 'strom', [(1, .03), (sn-1, .03), (sn+1, .9), (N, .6)])
     zg = lambda f: float(kurve([(1, .30), (fa+3, .30), (N+1, S1Z)], f)[0]); xg = lambda f: s1_zug(1)
