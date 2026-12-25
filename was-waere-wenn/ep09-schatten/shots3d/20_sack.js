@@ -12,11 +12,11 @@ module.exports = (S, T) => {
     shape(c, smooth([[-h, -8], [0, 14], [h, -8], [h + 20 + w * .5, l * .5], [h + 6 + w, l], [w, l + 14], [-h - 6 + w, l], [-h - 20 + w * .5, l * .5]]), SK, { lw: 10, shW: 34 }); for (let i = 0; i < 4; i++) { const x = -h * .7 + i * h * .47; line(c, [[x, 34], [x + w * .5, l * .55], [x + w * .9, l - 18]], 5, shade(SK, -.16)); }
     shape(c, smooth([[-30 + w * .5, l * .5], [6 + w * .5, l * .46], [34 + w * .5, l * .58], [14 + w * .6, l * .7], [-26 + w * .6, l * .68]]), '#a9773a', { lw: 6, sh: false }); line(c, [[-h + 6, 2], [0, 22], [h - 6, 2]], 9, shade(SK, .2)); c.restore(); });
   // Sack, in sich zusammengefallen: flacher Haufen mit offenem Rand und Flicken (WELT, Ursprung am Boden)
-  P.reg('c20_sackhaufen', c => {
-    shape(c, smooth([[-232, 2], [-238, -22], [-176, -44], [-128, -84], [-40, -104], [60, -98], [134, -70], [178, -34], [240, -20], [226, 4], [120, 14], [0, 10], [-120, 16]]), SK, { lw: 10, shW: 26 });
-    for (const q of [[[-190, -18], [-120, -34], [-84, -62]], [[-60, -6], [-10, -26], [70, -22]], [[196, -12], [140, -26], [108, -50]], [[-150, 4], [-90, -8]], [[90, 2], [150, -8]]]) line(c, q, 6, shade(SK, -.24));
-    shape(c, smooth([[-112, -92], [-60, -122], [30, -124], [104, -100], [70, -76], [-10, -70], [-80, -74]]), shade(SK, .2), { lw: 9, shW: 8 }); shape(c, smooth([[-78, -94], [-30, -108], [30, -108], [72, -96], [40, -86], [-20, -84]]), shade(SK, -.5), { lw: 6, sh: false });
-    shape(c, smooth([[-34, -46], [4, -54], [40, -42], [30, -22], [-18, -20]]), '#a9773a', { lw: 6, sh: false }); line(c, [[-14, -36], [-6, -30]], 4, shade(SK, .2)); line(c, [[16, -38], [22, -31]], 4, shade(SK, .2)); });
+  P.reg('c20_sackhaufen', c => { // liegt auf der Seite: links die offene Muendung mit Rand, rechts die zwei Zipfel vom Sackboden
+    shape(c, smooth([[-188, 4], [-206, -40], [-186, -92], [-120, -84], [-50, -112], [20, -72], [96, -88], [150, -62], [214, -96], [238, -74], [204, -40], [250, -8], [226, 12], [150, 2], [60, 14], [-60, 8]]), SK, { lw: 10, shW: 30 });
+    for (const q of [[[-140, -66], [-84, -58], [-34, -84]], [[-120, -18], [-50, -34], [10, -20]], [[40, -12], [96, -36], [164, -30]], [[60, -66], [84, -48], [140, -52]], [[196, -58], [176, -46]], [[200, -10], [172, -18]]]) line(c, q, 6, shade(SK, -.24));
+    shape(c, smooth([[-214, 6], [-244, -34], [-226, -88], [-186, -106], [-158, -78], [-152, -34], [-172, 4]]), shade(SK, .2), { lw: 9, shW: 8 }); shape(c, smooth([[-212, -8], [-226, -40], [-212, -80], [-190, -88], [-178, -60], [-180, -24], [-194, -4]]), shade(SK, -.55), { lw: 6, sh: false });
+    shape(c, smooth([[-22, -56], [18, -62], [52, -48], [40, -24], [-10, -26]]), '#a9773a', { lw: 6, sh: false }); line(c, [[-4, -42], [4, -36]], 4, shade(SK, .2)); line(c, [[28, -44], [34, -37]], 4, shade(SK, .2)); });
   // Waffelstand, wie 19 ihn verlassen hat: Schuessel mit umgekipptem Loeffel, schwarze Waffel (raucht nicht mehr), Schuerze und Teig im Gras
   P.reg('c20_schuessel', (c, o, t) => { P.draw(c, 'e9_teigschuessel', { loeffel: 0 }, t); c.save(); c.translate(4, -90); c.rotate(70 * Math.PI / 180); line(c, [[0, 4], [0, -150]], 25, '#2b1569'); line(c, [[0, 4], [0, -150]], 15, '#c98f52'); c.restore(); shape(c, smooth([[-30, -90], [4, -100], [38, -90], [22, -76], [-18, -76]]), '#f4dfae', { lw: 5, sh: false }); });
   P.reg('c20_teller', (c, o, t) => { shape(c, smooth([[-84, -6], [0, -15], [84, -6], [52, 6], [-52, 6]]), '#ffffff', { lw: 7, shW: 6 }); c.translate(0, -48); P.draw(c, 'e9_waffel', { rauch: 0 }, t); });
@@ -48,7 +48,7 @@ module.exports = (S, T) => {
   // 1 Jule rennt mit dem Sack heran
   Z(1, 'FW.wiese', k => {
     const t1 = k.d * .78; k.sfx('tick', .3, .12); k.sfx('tick', 1.3, .12); stand(k); du(k, { emo: 'neutral', look: [-.3, .3], pitch: .1, arms: 'down' });
-    const j = H.gang(k, 'jule', [-2.7, 5.5], JULE, 0, t1, { lauf: 'run', talk: false, noblink: true, emo: 'determined', arms: { L: F(.1, .3, .7), R: F(.3, .36, .5) } }); sackhaengt(k, j, { l: 250, weht: k.kf([[0, 1], [t1, 1], [t1 + .3, 0]]) }); uhr(k, 3, { ein: 1 });
+    const j = H.gang(k, 'jule', [-2.7, 5.5], JULE, 0, t1, { lauf: 'run', talk: false, noblink: true, emo: 'determined', arms: { L: F(.1, .3, .7), R: F(.3, .36, .5) } }); sackhaengt(k, j, { l: 160, weht: k.kf([[0, 1], [t1, 1], [t1 + .3, 0]]) }); uhr(k, 3, { ein: 1 });
   }, { mood: 'neugierig', weg: [0, .5, 'lin'] });
   // 2 ueber dem Schuldach ein erstes Woelkchen
   Z([1, 'Sack'], 'FW.dach', k => { k.sfx('wind', .1, .08); H.voll(k, 'e9_woelkchen', { x: [[0, 1010], [k.d, 1034, 'lin']], y: 215, s: .85 }); uhr(k); }, { weg: .5 });
@@ -83,7 +83,7 @@ module.exports = (S, T) => {
     jule(k, { welt: h(.24, .17), emo: 'happy', look: [.2, .3], arms: 'down', noblink: true }); uhr(k, k.t < .52 ? 3 : 2);
   }, { weg: .5, cam: [990, 590, 1.07] });
   // 10 DU guckt an sich runter
-  Z(7, 'FW.wiesenah', k => { stand(k); du(k, { ...KART, blick: 180, talk: true, emo: 'surprised', look: [0, .7], pitch: [[0, .15], [.15, .15], [.45, .38]], noblink: true }); }, { mood: 'keine', weg: [.5, .75, 'lin'] });
+  Z(7, 'FW.wiesenah', k => { stand(k); du(k, { ...KART, blick: 180, talk: true, emo: 'surprised', look: [[0, 0, .7], [.15, 0, .7], [.4, -.1, 1.6]], pitch: [[0, .15], [.15, .15], [.45, .5]], noblink: true }); }, { mood: 'keine', weg: [.5, .75, 'lin'] });
   // 11 Kartoffel. Halten
   Z(8, 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 }); du(k, { ...KART, emo: 'deadpan', look: [.3, .3], pitch: .1, noblink: true }); jule(k, { talk: true, emo: 'deadpan', look: [-.25, .15], arms: 'down', noblink: true }); }, { weg: .5, cam: [1000, 540, 1.1] });
 
@@ -95,7 +95,7 @@ module.exports = (S, T) => {
     k.sfx('metal', .1, .12); k.sfx('click', .02, .2); papa(k, { emo: [[0, 'proud'], [k.w('Dann'), 'happy']], arms: { L: [.78, .22, 'relax', 0, 'front', undefined, .45], R: F(-.28, -.2, .9) }, hold: { R: H.halt('papafw', 'c20_megafon', { an: 1, s: .8 }) } }); uhr(k, 2);
   }, { mood: 'gross', weg: [0, .55, 'lin'] });
   // 13 das Haeuschen, still und bunt
-  Z([9, 'Es'], 'FW.haus', k => { C.stangenwiebke(k); uhr(k, 2); }, { weg: [.1, .5, 'lin'] });
+  Z([9, 'Es'], 'FW.haus', k => { stand(k); uhr(k, 2); }, { weg: [.1, .5, 'lin'] });
   // 14 selber nachgeguckt
   Z([9, 'selber'], 'FW.monika', k => {
     const p = v => ({ L: F(.5, .08, .72), R: F(-.2, .36, v, 'open') }); k.sfx('knock', .8, .12); k.sfx('knock', 1.62, .12);
