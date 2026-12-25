@@ -265,7 +265,7 @@ _G = Matrix.Rotation(GIER, 3, 'Z'); FN = _G @ Vector((0, -math.sin(KI), math.cos
 def feile_an(fe, c, r, x, z, wipp=0.): fe.location = c+FN*(r+.225+z)+FX*(x+.4); fe.rotation_euler = (FM @ Matrix.Rotation(wipp, 3, 'Y')).to_euler()
 def haltehand(R=1.5, oeffnen=None):
     c = C*.01; ax = Vector((math.sin(-GIER)*-1, -math.cos(GIER), 0)); ax = (Matrix.Rotation(GIER, 3, 'Z') @ Vector((0, -1, 0))); qu = Matrix.Rotation(GIER, 3, 'Z') @ Vector((1, 0, 0)); P = lambda u, z, d: tuple(c+qu*u*.01+Vector((0, 0, z*.01))+ax*d*.01)
-    r = R/1.5; return hand_('halt', contacts={1: P(-.75*r, -.75*r, 1.02), 2: P(-.35*r, -.45*r, -1.05), 3: P(-.45*r, -1.25*r, -1.10)}, wrist=(-.105, .035, -.030), dir=(.80, .05, .42), palm=(.25, -.95, .10), side='L', curl={1: (0, 10, 18, 20), 4: (0, 72, 88, 50), 5: (0, 78, 92, 52)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048))
+    r = R/1.5; return hand_('halt', contacts={1: P(-.75*r, -.75*r, 1.02), 2: P(-.35*r, -.45*r, -1.05), 3: P(-.45*r, -1.25*r, -1.10)}, wrist=(-.105, .035, -.030), dir=(.80, .05, .42), palm=(.25, -.95, .10), side='L', curl={1: (0, 10, 18, 20), 4: (0, 88, 104, 66), 5: (0, 90, 106, 68)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048))
 def hub(P):                            # P = [(frame, x of the file, height above the coin)]
     return bahn([(f, x) for f, x, _ in P]), bahn([(f, z) for f, _, z in P])
 def s1(t):                             # the file robs the coin, then the thumb flicks it up
@@ -277,8 +277,8 @@ def s1(t):                             # the file robs the coin, then the thumb 
         d = tf(f); feile_an(fe, C, R0-d, X(f), Z(f), 0 if f < fu else -.12)
     jedes(neu); zug = lambda f: 1. if X(f+1) > X(f)+.05 and Z(f) < .02 else .0
     q = lambda f: C+Vector((random.uniform(-.45, .45), random.uniform(-.3, 0)-.2, R0-.15)); riesel(q, 1, fu, 170, lambda x, y: .22*max(0, 1-math.hypot(x, y+.6)/1.5), g=.035, v0=(.05, -.03, .03), eltern=G, takt=zug); haufen(110, (0, -.5, 0), 1.3, .3, eltern=G)
-    V, Q = spanform(2.4, .10, .30, .22, .012, .10, 110, 8); gr = netz('grosser_span', V-V.mean(0), Q, spanmat()); gr.parent = G; key(gr, 'location', [(1, (0, 0, -9)), (fb-1, (0, 0, -9))], 'ruck')
-    for f in range(fb, N+1): u = f-fb; gr.location = (.75+.015*u, -4.6-.10*u, 6.6-.03*u-.0085*u*u); gr.rotation_euler = (.12*u, .5+.09*u, .06*u); gr.keyframe_insert('location', frame=f); gr.keyframe_insert('rotation_euler', frame=f)
+    V, Q = spanform(2.6, .10, .34, .15, .012, .16, 140, 8); gr = netz('grosser_span', V-V.mean(0), Q, spanmat()); gr.parent = G; key(gr, 'location', [(1, (0, 0, -9)), (fb-1, (0, 0, -9))], 'ruck')
+    for f in range(fb, N+1): u = f-fb; gr.location = (1.0+.022*u, -2.3-.02*u, 5.7-.03*u-.0085*u*u); gr.rotation_euler = (.35+.05*u, .4+.05*u, .13*u); gr.keyframe_insert('location', frame=f); gr.keyframe_insert('rotation_euler', frame=f)
     for c in kurven(gr):
         for k in c.keyframe_points: k.interpolation = 'LINEAR' if k.co.x >= fb else 'CONSTANT'
     flug = lambda f: max(0, f-fz)
@@ -374,7 +374,7 @@ def s4(t):                             # crucible cut open: shavings slump into 
     for f in range(1, N+1, 3): p.inputs['Emission Strength'].default_value = .55+.2*math.sin(f*.9); p.inputs['Emission Strength'].keyframe_insert('default_value', frame=f)
     schale = dreh([(0, -3.3), (2.6, -3.3), (4.3, -1.3), (4.55, -.85), (4.75, -.85), (4.8, -1.0), (4.5, -1.5), (2.75, -3.6), (0, -3.6)], gestreckt('schale', '#4d535c', .45, .9, (1, 1, 1), relief=.25, korn=5), 128, 'schale', (0, .3, 0)); [schlauch([(x, y, -3.3), (x*1.25, y*1.25, -6.5)], .22, schale.data.materials[0]) for x, y in ((-2.2, -1.2), (2.2, -1.2), (0, 2.6))]
     for i in range(130): a = rg.uniform(0, 2*pi); r = 4.1*math.sqrt(rg.random()); q = kugel(rg.uniform(.35, .6), (r*math.cos(a), r*math.sin(a)*.8+.4, -.62+rg.uniform(-.3, .25)-.18), glut if rg.random() < .7 else kohle, (1, rg.uniform(.7, 1), rg.uniform(.6, .9)), 3); q.rotation_euler = (rg.random()*3, rg.random()*3, 0)
-    for x in (-3.0, -2.1, 2.2, 3.0): feuer((x, .3+rg.random(), -.4), 2.6*rg.uniform(.7, 1.1), .5, 5, seed=int(x*10), licht=60)
+    for x in (-3.4, -2.75, 2.85, 3.5): feuer((x, .3+rg.random(), -.4), 2.6*rg.uniform(.7, 1.1), .5, 5, seed=int(x*10), licht=60)
     kamera([(1, (1.8, -17.4, 7.6), (0, 0, 1.55)), (N, (.6, -15.6, 7.0), (0, 0, 1.55))], 60)
 def flamme_m():
     if 'flamme' in kern._M: return kern._M['flamme']
