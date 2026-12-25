@@ -396,7 +396,7 @@ def tisch(z=ZT):
     m = mat('tisch', '#c98246', .4, lack=.3, fleck=.25, fleck_farbe='#b06c34', korn=6); box((1.5, .55, .04), (0, -.52, z-.02), m, .012); box((1.46, .03, z-.04), (0, -.765, (z-.04)/2), mat('tischfront', '#a8672f', .5, lack=.15), .006)
 def s9(t):          # the test: rate the voices, nobody says that your own is among them
     studio(s=.8, mitte=(0, -.2, 1.35), key=.8, fuell=.75); x = t.wort('keiner'); ei = t.wort('eigene'); da = t.wort('dabei'); fo = foto_karim(); h, Mo, e = person(t, 'karim', 6); hoerer(h, e); tisch(); W = [wuerfel(fo if i == 4 else None) for i in range(6)]; X = [-.30+.12*i for i in range(6)]; Y = -.60; r = 24
-    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_L='haengt', arm_R='haengt', head=(3, 0, 0)); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'schmunzelt', x-4); Mo.emotion(h, 'strahlt', da-2); [Mo.look(h, (X[i], Y, ZT+.05), max(0, 2+i*7), head=.35) for i in range(6)]; Mo.look(h, (.14, -1.6, 1.66), x, head=.6)
+    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_L='haengt', arm_R='haengt', head=(3, 0, 0)); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'schmunzelt', x-4); Mo.emotion(h, 'strahlt', da-2); [Mo.look(h, (X[i], Y, ZT+.05), max(0, 2+i*7), head=.35) for i in range(6)]; Mo.look(h, (.28, -1.9, 1.40), x, head=.6)
     for i, w in enumerate(W):
         P = [(1, (X[i], Y, ZT))]
         for f in range(2+i*7, x-6, 42): P += [(f, (X[i], Y, ZT)), (f+3, (X[i], Y, ZT+.045)), (f+6, (X[i], Y, ZT))]; schallringe(lambda f_, i=i: (X[i], Y-.045, ZT+.042), (0, -1, .10), f+2, f+4, 9, 16, (.02, .062), .17)
@@ -404,20 +404,20 @@ def s9(t):          # the test: rate the voices, nobody says that your own is am
         for k in range((3, 2, 4, 3, 5, 2)[i]): o = stern(); o.location = (X[i], Y, ZT+.118+k*.031); hopp(o, 6+i*7+k*2, .036)
     if x+4 < ei: schallringe(lambda f: (X[4], Y-.045, ZT+.042), (0, -1, .1), x, ei-6, 6, 16, (.02, .062), .17)
     key(W[4], 'rotation_euler', [(1, (0, 0, 0)), (ei-3, (0, 0, 0)), (ei+6, (0, 0, PI))], 'federnd'); gesichtslicht(e, 1., -1)
-    a = kamera([(1, (-.24, -1.85, 1.62), (-.07, -.35, 1.35)), (x, (.10, -1.72, 1.60), (.05, -.35, 1.36))], 50); b = kamera([(x, (.42, -1.75, 1.46), (.08, -.4, 1.36)), (ei-2, (.36, -1.66, 1.42), (.10, -.45, 1.35)), (t.N, (.25, -1.52, 1.40), (.11, -.45, 1.335))], 50); schnittkameras([(1, a), (x, b)])
+    a = kamera([(1, (-.24, -2.00, 1.40), (-.07, -.35, 1.276)), (x, (.10, -1.90, 1.38), (.05, -.35, 1.262))], 50); b = kamera([(x, (.42, -1.98, 1.34), (.08, -.4, 1.28)), (ei-2, (.36, -1.89, 1.32), (.10, -.45, 1.278)), (t.N, (.25, -1.75, 1.30), (.11, -.45, 1.26))], 50); schnittkameras([(1, a), (x, b)])
 def s10(t):         # five stars for myself, three from the others
     studio(s=.8, mitte=(0, -.2, 1.35), key=.8, fuell=.75); sc = t.wort('schöner'); an = t.wort('andere'); k, Mo, ek = person(t, 'karim', 6, loc=(-.215, .02), dreh=8); l, _, el = person(t, 'lena', 8, loc=(.225, .13), dreh=-8); hoerer(k, ek); hoerer(l, el, '#2f9fe0'); tisch(ZT); w = wuerfel(foto_karim()); w.location = (0, -.66, ZT); w.rotation_euler = (0, 0, PI)
     key(w, 'scale', [(1, (1.35,)*3)]+[(4+i*4, (1.35, 1.35, 1.35*(1.07 if i % 2 else .96))) for i in range(t.N//4)])
     for v, n_, bis in ((-1, 5, sc+4), (1, 3, an+4)): schallringe(lambda f, v=v: (v*.05, -.66, ZT+.06), (v, .2, .35), 2, bis, 7, 14, (.02, .05), .13)
     for x, n, f in ((-.155, 5, sc-3), (.155, 3, an-3)):
-        for i in range(n): o = stern(); o.location = (x, -.66, ZT+.042+i*.062); hopp(o, max(3, f+i*3), .074)
+        for i in range(n): o = stern(); o.location = (x, -.66, ZT+.042+i*.057); hopp(o, max(3, f+i*3), .074)
     with Mo.batch(k, l):
         H = dict(arm_L='haengt', arm_R='haengt')
         for h in (k, l): Mo.set_pose(h, 'steht', 0, **H); Mo.look(h, (0, -.66, 1.15), 0, head=.4)
         Mo.emotion(k, 'freundlich', 0); Mo.emotion(k, 'strahlt', sc-3); Mo.emotion(l, 'neutral', 0); Mo.emotion(l, 'misstrauisch', an-4)
         for i, a in enumerate((9, -5, 8, -3)): Mo.set_pose(k, 'steht', sc+i*8, blend=7, head=(a, 5, 0), **H)
         for i, a in enumerate((9, -8, 8)): Mo.set_pose(l, 'steht', an+i*8, blend=7, head=(0, a, 0), **H)
-    gesichtslicht(ek, .7, -1); gesichtslicht(el, .7, 1); kamera([(1, (-.20, -1.95, 1.58), (-.03, -.3, 1.31)), (an-4, (-.08, -1.82, 1.56), (-.03, -.3, 1.32)), (t.N, (.14, -1.72, 1.56), (.0, -.3, 1.32))], 50)
+    gesichtslicht(ek, .7, -1); gesichtslicht(el, .7, 1); kamera([(1, (-.20, -2.10, 1.36), (-.03, -.3, 1.283)), (an-4, (-.08, -1.97, 1.35), (-.03, -.3, 1.265)), (t.N, (.14, -1.85, 1.34), (.0, -.3, 1.247))], 50)
 def s11(t):         # the others know that voice; last frame = first frame of s1
     import bpy, actors, set_wohnung; S = zimmer(); ha = t.wort('handy'); er = t.wort('ertragen'); ja = t.wort('jahren'); m = S['marks']['sofa_l']; h, Mo, e = person(t, 'lena', 3, pose='sitzt'); actors.place(h, m); j, _, ej = person(t, 'jonas', 9, pose='sitzt'); actors.place(j, (m[0]+.60, m[1], *m[2:])); bpy.context.view_layer.update(); e = actors.eyes(h); ej = actors.eyes(j); g = telefon(t, h, Mo)
     with Mo.batch(h, j):
