@@ -66,13 +66,14 @@ def bob(f, farbe, seed=9):
             B.dazu(P, S*rng.uniform(.028, .044)*np.minimum(1, .4 + u*6)*np.sqrt(np.clip((1 - u)/.05, .06, 1)), np.clip(col*rng.uniform(.75, 1.25)*(1 + 1.15*np.exp(-((u - .50)/.06)**2))[:, None], 0, 1))
     B.fertig(f, 'locken'); return f
 
+SAUM = .62   # Pullover endet als gerader Bund ueber der Leiste, darunter nur Hose
 def oberteil(f, farbe, dick, falten, hals=-.02, mu=None, bis=1.90):
     def m(V):
-        ok = region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.45) & (V[:, 1] > f.g('Hips')[1] - .30) | region(f, 'Arm', ab=.55)
+        ok = region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.45) & (V[:, 1] > f.g('Hips')[1] + SAUM - .45) | region(f, 'Arm', ab=.55)
         for s in ('Left', 'Right'): e, h = f.g(s + 'ForeArm'), f.g(s + 'Hand'); u = h - e; ok |= region(f, s + 'Arm', s + 'ForeArm', ab=.5) & ((V - e) @ u/(u @ u) < bis - 1)
         return ok & (V[:, 1] < f.g('Neck')[1] + hals)
     f.huelle(m, lambda P: dick + .12*stufe(-P[:, 1], -f.g('Hips')[1] - .4, -f.g('Hips')[1] + .5), farbe, glatt=6, falten=falten, mu=mu); return f.teile['kleidung'][-1]
-def bund(f, t, farbe, r):
+def bund(f, t, farbe, r, ohne=None):
     """gestrickter Bund mit Dicke an allen offenen Kanten (Hals, Aermel, Saum)"""
     u, z = np.unique(np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1), axis=0, return_counts=True); G = {}
     for a, b in u[z == 1]: G.setdefault(a, []).append(b); G.setdefault(b, []).append(a)
@@ -83,7 +84,7 @@ def bund(f, t, farbe, r):
             n = [x for x in G[L[-1]] if x in offen]
             if not n: break
             offen.discard(n[0]); L.append(n[0])
-        if len(L) < 8: continue
+        if len(L) < 8 or (ohne and ohne(t.V[L])): continue
         P = t.V[L]; w = t.W[L]
         for _ in range(5): P = .5*P + .25*(np.roll(P, 1, 0) + np.roll(P, -1, 0))
         t.V[L] = P; n = len(L); tg = np.roll(P, -1, 0) - np.roll(P, 1, 0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9); m = P.mean(0); K = 8; V = []; T = []; W = []
@@ -95,6 +96,38 @@ def bund(f, t, farbe, r):
         V = np.array(V); T = np.array(T); N = normalen(V, T)
         if ((V - np.repeat(P, K, 0))*N).sum() < 0: T = T[:, ::-1]
         f.dazu('kleidung', Teil(V, T, np.tile(hexc(farbe), (len(V), 1)), np.array(W), kante=.7))
+def saum(f, ober, farbe, rand, r, tief=-.34):
+    """gerader, breiter Pulloversaum: ein Rohr um beide Oberschenkel, das den Schritt ueberspannt (Umriss = konvexe Huelle), beim Sitzen liegt es flach auf dem Schoss"""
+    from scipy.spatial import cKDTree, ConvexHull
+    hy = f.g('Hips')[1]; ho = np.vstack([t.V for t in f.teile['kleidung'] if t is not ober]); hw = np.vstack([t.W for t in f.teile['kleidung'] if t is not ober]); n = 120; m = 12; oben = hy + SAUM + .30; V = []; W = []
+    kn = abs(ober.V[:, 0]) < 2.3; OV, OW = ober.V[kn], ober.W[kn]; bO, bH = cKDTree(OV), cKDTree(ho); hand = [i for i, x in enumerate(f.kn) if 'Arm' in x or 'Hand' in x]
+    for j in range(m):
+        q = j/(m - 1); y = oben + (hy - tief - oben)*q; P = np.vstack([OV[abs(OV[:, 1] - max(y, hy + SAUM + .10)) < .16], ho[(abs(ho[:, 1] - y) < .16) & (abs(ho[:, 0]) < 2.3)]])[:, [0, 2]]; P = P[ConvexHull(P).vertices]; c = P.mean(0) if j == 0 else c
+        # Umriss als Stuetzweite in jede Richtung
+        w = 2*np.pi*np.arange(n)/n; R = []
+        K = np.vstack([P, P[:1]])
+        for a in w:
+            d = np.array([np.sin(a), np.cos(a)]); best = 0
+            for e, g in zip(K[:-1] - c, K[1:] - c):
+                M = np.array([d, e - g]).T
+                if abs(np.linalg.det(M)) < 1e-9: continue
+                l, u = np.linalg.solve(M, e)
+                if -1e-6 <= u <= 1 + 1e-6 and l > best: best = l
+            R.append(best)
+        R = np.array(R)
+        for _ in range(4): R = .5*R + .25*(np.roll(R, 1) + np.roll(R, -1))
+        R = R + .025 + .06*q; X = np.stack([c[0] + np.sin(w)*R, np.full(n, y) + .02*np.sin(w*5)*q, c[1] + np.cos(w)*R], 1)
+        dO, iO = bO.query(X, 6); dH, iH = bH.query(X, 24); a = 1/(dO + .02); wo = (OW[iO]*(a/a.sum(1, keepdims=True))[:, :, None]).sum(1); a = 1/(dH + .06); wh = (hw[iH]*(a/a.sum(1, keepdims=True))[:, :, None]).sum(1)
+        V.append(X); W.append(wo)
+    V = np.vstack(V); W = np.vstack(W); W[:, hand] = 0
+    for _ in range(3):   # Gewichte rundherum glatt, damit die Mitte zwischen den Beinen gespannt bleibt
+        G = W.reshape(m, n, -1); G = .4*G + .2*(np.roll(G, 1, 1) + np.roll(G, -1, 1)) + .1*(np.roll(G, 2, 1) + np.roll(G, -2, 1)); W = G.reshape(m*n, -1)
+    W /= W.sum(1, keepdims=True); T = []
+    for j in range(m - 1):
+        for i in range(n): a, b = j*n + i, j*n + (i + 1) % n; T += [(a, a + n, b), (b, a + n, b + n)]
+    T = np.array(T); N = normalen(V, T)
+    if (N*(V - [c[0], hy, c[1]])).sum() < 0: T = T[:, ::-1]
+    f.dazu('kleidung', Teil(V, T, np.tile(hexc(farbe), (len(V), 1)), W, kante=1.)); t = f.teile['kleidung'][-1]; bund(f, t, rand, r, ohne=lambda P: P[:, 1].mean() > hy + SAUM + .1); return t
 def naht(f):   # Hals ohne Loch: am Kragenrand nichts weglassen, Kopf- und Rumpfnetz bleiben auch beim Schlucken verbunden
     from figur import koerper
     g = f.g('Neck')[1]; f.weg = {i for i in f.weg if not (f.V[i, 1] > g - .32 and abs(f.V[i, 0]) < 1.05)}; T = koerper(); hd = np.isin(T, np.where(f.W0[:, f.names.index('mixamorig:Head')] > .3)[0]).any(1); r = np.intersect1d(T[hd], T[~hd])
@@ -138,7 +171,7 @@ def ringel(f, t, farbe, weit=.40):
     for s in ('Left', 'Right'):
         a, e, h = f.g(s + 'Arm'), f.g(s + 'ForeArm'), f.g(s + 'Hand'); arm = t.W[:, [f.kn.index('mixamorig:' + s + x) for x in ('Arm', 'ForeArm')]].sum(1) > .55; u = (e - a)/np.linalg.norm(e - a); v = (h - e)/np.linalg.norm(h - e); q = (t.V - a) @ u; r = np.linalg.norm(e - a) + (t.V - e) @ v; w = np.where(arm, np.where(q < np.linalg.norm(e - a), q, r)/weit, w)
     t.C[np.mod(w, 1) < .40] = hexc(farbe)
-def hose(f, farbe, dick=.09): f.huelle(lambda V: region(f, 'UpLeg', 'Leg', 'Hips', ab=.6) & (V[:, 1] > V[:, 1].min() + .95) & (V[:, 1] < f.g('Hips')[1] + .45), lambda P: dick + .07*stufe(-P[:, 1], -5, -1.5), farbe, falten=.035, glatt=5); bund(f, f.teile['kleidung'][-1], farbe, .035); return f
+def hose(f, farbe, dick=.09): f.huelle(lambda V: region(f, 'UpLeg', 'Leg', 'Hips', 'Spine', ab=.6) & (V[:, 1] > V[:, 1].min() + .95) & (V[:, 1] < f.g('Hips')[1] + .80), lambda P: dick + .07*stufe(-P[:, 1], -5, -1.5) - (dick - .015)*stufe(P[:, 1], f.g('Hips')[1] + .25, f.g('Hips')[1] + .60), farbe, falten=.035, glatt=5); bund(f, f.teile['kleidung'][-1], farbe, .035, ohne=lambda P: P[:, 1].mean() > f.g('Hips')[1] - 1); return f
 
 def turnschuh(f, farbe, sohle, kappe, senkel, hoch=.95):
     """Stoffturnschuh: Schaft folgt dem Fuss, Gummisohle mit Streifen, Zehenkappe, Schnuerung"""
@@ -175,12 +208,12 @@ def turnschuh(f, farbe, sohle, kappe, senkel, hoch=.95):
 @sf
 def jana():      # Mitte 20, rotbrauner Pferdeschwanz, rostroter Strickpullover, helle Jeans, weisse Turnschuhe
     f = Figur(dict(name='Jana', makro=dict(gender=0, age=.46, muscle=.44, weight=.36, height=.55), farben=dict(nagel='#f0c4b4', nagelrand='#fbf2ea'))); f.striche_gesicht(jung=1).augen().mund(zahn='#f8f4ea')
-    f.haar(dict(pony=33, seite=8, hinten=-30, farbe='#6e3a22', wild=.05, dicke=.03, stirn=34)); zopfhaar(f, '#8f4a2a'); t = oberteil(f, '#b5482f', .10, .04); bund(f, t, '#a03d27', .075); hose(f, '#8fa9c4'); return turnschuh(naht(f), '#f1eee6', '#fbfaf5', '#fbfaf5', '#d8d2c4')
+    f.haar(dict(pony=33, seite=8, hinten=-30, farbe='#6e3a22', wild=.05, dicke=.03, stirn=34)); zopfhaar(f, '#8f4a2a'); t = oberteil(f, '#b5482f', .10, .04); bund(f, t, '#a03d27', .075, ohne=lambda P: len(P) > 8 and abs(P[:, 0].mean()) < .5 and P[:, 1].mean() < f.g('Hips')[1] + 1.4); hose(f, '#8fa9c4'); saum(f, t, '#b5482f', '#a03d27', .055); return turnschuh(naht(f), '#f1eee6', '#fbfaf5', '#fbfaf5', '#d8d2c4')
 @sf
 def pia():       # Mitte 20, schwarzer Bob mit Pony, blau-weisses Ringelshirt, schwarze Hose, rote Turnschuhe
     f = Figur(dict(name='Pia', makro=dict(gender=0, age=.45, muscle=.42, weight=.46, height=.46), farben=dict(nagel='#2f6f73', nagelrand='#3d8488'))); f.striche_gesicht(jung=1).augen().mund(zahn='#f8f4ea')
-    f.haar(dict(pony=26, seite=0, hinten=-28, farbe='#1d1719', wild=.05, dicke=.04, stirn=30)); bob(f, '#2b2227'); t = oberteil(f, '#f0ece2', .085, .03); bund(f, t, '#24406e', .045)
-    ringel(f, t, '#24406e'); hose(f, '#2b2c33', .07); return turnschuh(naht(f), '#c42a2c', '#f4f0e6', '#f4f0e6', '#f4f0e6')
+    f.haar(dict(pony=26, seite=0, hinten=-28, farbe='#1d1719', wild=.05, dicke=.04, stirn=30)); bob(f, '#2b2227'); t = oberteil(f, '#f0ece2', .085, .03); bund(f, t, '#24406e', .045, ohne=lambda P: len(P) > 8 and abs(P[:, 0].mean()) < .5 and P[:, 1].mean() < f.g('Hips')[1] + 1.4)
+    hose(f, '#2b2c33', .07); t2 = saum(f, t, '#f0ece2', '#24406e', .04); ringel(f, t, '#24406e'); ringel(f, t2, '#24406e'); return turnschuh(naht(f), '#c42a2c', '#f4f0e6', '#f4f0e6', '#f4f0e6')
 
 # ------------------------------------------------------------------ die Gestalt
 HO = .98                       # Hoehe eines Gesichts (dm)
@@ -194,12 +227,26 @@ def reissen(v):
     return np.stack([0*d, d*np.clip((y - 3.0)/1.7, 0, 1), 0*d], 1)
 def gestaltkopf(f):
     from skimage.measure import marching_cubes
-    g = .026; xs = np.arange(-1.12, 1.13, g); ys = np.arange(2.9, 9.95, g); zs = np.arange(-1.45, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
+    g = .026; xs = np.arange(-1.38, 1.39, g); ys = np.arange(2.9, 10.25, g); zs = np.arange(-1.45, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
     sm = lambda a, b, r: (lambda h: b*(1 - h) + a*h - r*h*(1 - h))(np.clip(.5 + .5*(b - a)/r, 0, 1)); sx = lambda a, b, r: -sm(-a, -b, r)
     el = lambda cx, cy, cz, rx, ry, rz, xx=X: (lambda q: (q - 1)*min(rx, ry, rz))(np.sqrt(((xx - cx)/rx)**2 + ((Y - cy)/ry)**2 + ((Z - cz)/rz)**2))
     t = (Y - 5.10)/(9.65 - 5.10); br = np.interp(t, [0, .12, .5, .9, 1], [.50, .66, .70, .70, .60]).astype(np.float32); q = np.sqrt((X/br)**2 + ((Z - .35)/(br*1.22))**2); yk = np.maximum(np.maximum(4.75 - Y, Y - 9.25), 0); d = np.sqrt(np.maximum(q - 0, 0)**2 + (yk/.50)**2)*br - br   # langer Schaedel, oben und unten rund
     hv = np.clip((4.95 - Y)/1.9, 0, 1); d = sm(d, np.maximum(np.sqrt((X/(.50 + .10*hv))**2 + ((Z - .42 + 1.15*hv)/(.56 - .06*hv))**2)*.52 - .52, np.maximum(Y - 4.9, 3.0 - Y)), .22)   # Kehle: das Kinn geht in den Hals ueber
     d += .012*np.sin(X*9 + Y*5 + Z*4)*np.sin(Y*7 - X*4)
+    # schiefer, eingedellter Schaedel: Beule links oben, Delle rechts, Kanten und Knoten seitlich (die Gesichter vorn bleiben)
+    for cx, cy, cz, rx, ry, rz in ((-.30, 9.62, .10, .46, .40, .62), (-.52, 9.36, .02, .30, .34, .46), (.50, 9.28, .0, .30, .20, .42), (-.16, 9.90, .02, .20, .15, .28)): d = sm(d, el(cx, cy, cz, rx, ry, rz), .10)
+    for cx, cy, cz, rx, ry, rz in ((.40, 9.86, .30, .40, .34, .75), (.08, 10.02, .55, .13, .20, .40), (-.80, 9.02, .10, .12, .20, .5), (.84, 8.42, .1, .17, .24, .5), (-.84, 7.30, .1, .15, .22, .5), (.82, 6.60, .1, .13, .22, .45), (-.80, 5.75, .1, .16, .26, .5)): d = sx(d, -el(cx, cy, cz, rx, ry, rz), .10)
+    for cx, cy, cz, rx, ry, rz in ((-.66, 8.30, .1, .16, .22, .35), (.68, 7.72, .05, .15, .20, .34), (-.66, 6.55, .1, .15, .20, .34), (.62, 5.95, .1, .14, .18, .30)): d = sm(d, el(cx, cy, cz, rx, ry, rz), .09)
+    # Ohren: abstehend, verschieden gross, eins eingerissen, eins fehlt fast
+    for sg, cy, h, ab, nei in ((-1, 9.02, .30, .30, .25), (1, 8.96, .20, .20, -.5), (-1, 8.00, .19, .17, -.3), (1, 7.98, .33, .33, .35), (-1, 6.98, .33, .29, .15), (1, 7.02, .15, .13, .2), (1, 6.00, .28, .28, .5), (-1, 6.02, .20, .20, -.2)):
+        xm = sg*X - .66; ym_ = Y - cy; u_ = xm*np.cos(nei) + ym_*np.sin(nei); v_ = -xm*np.sin(nei) + ym_*np.cos(nei); zo = Z - .12 + .55*np.maximum(xm, 0)
+        ohr = (np.sqrt(((u_ - ab*.35)/(ab*.85))**2 + (v_/h)**2 + (zo/.075)**2) - 1)*.075; mu_ = (np.sqrt(((u_ - ab*.42)/(ab*.50))**2 + ((v_ - .02)/(h*.60))**2 + ((zo - .065)/.055)**2) - 1)*.055
+        ohr = sx(ohr, -mu_, .02)
+        if h > .31: ohr = sx(ohr, -(np.sqrt(((u_ - ab*1.05)/.10)**2 + ((v_ - h*.35)/.045)**2 + (zo/.3)**2) - 1)*.045, .015)
+        d = sm(d, ohr, .035)
+    # Hautfetzen an den Naehten zwischen den Gesichtern
+    for sg, cy, L_, br_ in ((1, 8.44, .34, .13), (-1, 8.40, .20, .10), (-1, 7.45, .36, .14), (1, 7.42, .18, .10), (1, 6.43, .32, .12), (-1, 6.40, .26, .12)):
+        xm = sg*X - .70; yh = Y - cy; k_ = np.clip(-yh/L_, 0, 1); d = sm(d, (np.sqrt(((xm - .05 - .10*np.sin(k_*2.4))/.035)**2 + ((Z - .28)/(br_*(1.15 - k_*.8)))**2 + (np.maximum(abs(yh + L_/2) - L_/2, 0)/.05)**2) - 1)*.035, .035)
     for i, y in enumerate(YM):
         s = 1 + .10*i; zf = .98 if i < 3 else .95
         d = sm(d, el(0, y + .27, zf + .02, .42, .085, .17), .12)                       # Brauenwulst
@@ -219,8 +266,8 @@ def gestaltkopf(f):
     v, tr, n, _ = marching_cubes(d, 0, spacing=(g, g, g)); v = v + [xs[0], ys[0], zs[0]]; tr = tr[:, ::-1]
     N = normalen(v, tr)
     if ((v - v.mean(0))*N).sum() < 0: tr = tr[:, ::-1]; N = -N
-    K_ = (v - [0, 0, .35])/np.array([.70, 1e9, .86]); yk = np.where(v[:, 1] < 4.75, (v[:, 1] - 4.75)/.5, np.where(v[:, 1] > 9.25, (v[:, 1] - 9.25)/.5, 0)); K_[:, 1] = yk; K_ /= np.maximum(np.linalg.norm(K_, axis=1, keepdims=True), 1e-9); N = .55*N + .45*K_; N /= np.linalg.norm(N, axis=1, keepdims=True)   # ruhiger Schatten statt Zacken
-    x, y, z = v.T; ax = abs(x); c0 = np.array(hexc('#cfccb6')); C = np.tile(c0, (len(v), 1)); mi = lambda C, f_, a: C*(1 - np.clip(a, 0, 1)[:, None]) + hexc(f_)*np.clip(a, 0, 1)[:, None]
+    K_ = (v - [0, 0, .35])/np.array([.70, 1e9, .86]); yk = np.where(v[:, 1] < 4.75, (v[:, 1] - 4.75)/.5, np.where(v[:, 1] > 9.25, (v[:, 1] - 9.25)/.5, 0)); K_[:, 1] = yk; K_ /= np.maximum(np.linalg.norm(K_, axis=1, keepdims=True), 1e-9); kf_ = (.45*(1 - stufe(abs(v[:, 0]), .66, .76))*(1 - stufe(v[:, 1], 9.30, 9.50)))[:, None]; N = (1 - kf_)*N + kf_*K_; N /= np.linalg.norm(N, axis=1, keepdims=True)   # ruhiger Schatten statt Zacken
+    SV = v; x, y, z = v.T; ax = abs(x); c0 = np.array(hexc('#cfccb6')); C = np.tile(c0, (len(v), 1)); mi = lambda C, f_, a: C*(1 - np.clip(a, 0, 1)[:, None]) + hexc(f_)*np.clip(a, 0, 1)[:, None]
     fl = np.sin(x*7 + y*3.1 + 2*np.sin(y*2.3 + z*4))*np.sin(y*5.7 - z*3 + 1.5*np.sin(x*5)); C = mi(C, '#a9ae9a', stufe(fl, .15, .8)*.7); C = mi(C, '#b59a8a', stufe(-fl, .35, .9)*.5)
     ad = abs(np.sin(x*5.5 + 1.9*np.sin(y*3.7 + z*2) + .8*np.sin(y*11)) + .55*np.sin(y*6.1 - x*4 + 1.3*np.sin(x*9 + z*5))); C = mi(C, '#6a6280', np.exp(-(ad/.055)**2)*.75*(ax + .15*np.sin(y*5) > .30)); kr_ = np.sin(x*31 + 3*np.sin(y*13))*np.sin(y*27 + 2*np.sin(z*17)); C = mi(C, '#8f8a5e', stufe(kr_, .80, .95)*.6)   # Adern und Stockflecken
     for i, yy in enumerate(YM):
@@ -258,6 +305,15 @@ def gestaltkopf(f):
     for i in range(95):
         s = 1 if i % 2 else -1; th = rng.uniform(.05, 1); y0 = 9.72 - .30*th*th; r0 = .60*np.sqrt(np.clip((9.77 - y0)/.5, .02, 1)); w = D(rng.uniform(78, 175))*s; p = np.array([np.sin(w)*r0, y0, .35 + np.cos(w)*r0*1.2]); L = rng.uniform(1.6, 4.2); u = np.linspace(0, 1, 24); rr = np.interp(u*L, [0, .35, .8, 5], [r0, .69, .735, .76]); vz = np.cos(w); ph = rng.uniform(0, 6)
         P = np.stack([np.sin(w + .10*np.sin(u*3 + ph))*rr + .02*np.sin(u*9 + ph), y0 - L*u**1.05, .35 + vz*rr*1.24 + .015*np.sin(u*7 + ph)], 1); B.dazu(P, .028*np.sqrt(np.clip((1 - u)/.4, .05, 1)), nass*rng.uniform(.7, 1.9), 5)
+    oben = SV[SV[:, 1] > 9.15]; rng = np.random.default_rng(11)
+    for i in range(120):   # duenne nasse Straehnen vom Scheitel, kleben oben und haengen seitlich weit ab
+        s = 1 if i % 2 else -1; a = rng.uniform(.12, .62)*s; z_ = rng.uniform(-.35, .62); q0 = oben[np.argmin((oben[:, 0] - a*.35)**2 + (oben[:, 2] - z_)**2 - .5*oben[:, 1])]; z1 = min(z_, .42) + rng.uniform(-.1, .1); L = rng.choice([rng.uniform(.5, 1.6), rng.uniform(1.6, 4.4)]); aus = rng.uniform(.0, .10) + (.10 + rng.uniform(0, .26) if i % 4 == 0 else 0)
+        weg_ = []
+        for k in np.linspace(0, 1, 9): x_ = q0[0] + (s*.60 - q0[0])*k; zz = q0[2] + (z1 - q0[2])*k; w_ = oben[np.argmin((oben[:, 0] - x_)**2 + (oben[:, 2] - zz)**2 - .25*oben[:, 1])]; weg_.append(w_ + [0, .03 + .02*np.sin(k*5 + i), 0])
+        u = np.linspace(0, 1, 18)[1:]; ph = rng.uniform(0, 6); y1 = weg_[-1][1]; ha = np.stack([s*(abs(weg_[-1][0]) + (.80 + aus - abs(weg_[-1][0]))*np.minimum(1, u*L/.5)**.8 + .035*np.sin(u*L*3 + ph)), y1 - .02 - L*u, z1 + .03*np.sin(u*L*2.2 + ph)], 1)
+        P = np.vstack([weg_, ha]); 
+        for _ in range(3): P[1:-1] = .5*P[1:-1] + .25*(P[:-2] + P[2:])
+        q = np.linspace(0, 1, len(P)); B.dazu(P, rng.uniform(.013, .030)*np.sqrt(np.clip((1 - q)/.3, .06, 1)), nass*rng.uniform(.7, 1.9), 5)
     V = np.vstack(B.V); F('Head', (V, np.vstack(B.T), np.vstack(B.C)), name='straehnen_g', kante=.3)
 @sf
 def gestalt():
