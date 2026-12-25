@@ -31,7 +31,7 @@ def s5(t):          # the spiral glides into the field and answers
     kamera([(1, (1.95, -2.35, 1.35), (.12, -.15, .84)), (k, (1.50, -1.70, 1.10), (.03, -.02, .86)), (N, (1.40, -1.52, 1.05), (.07, 0, .87))], 47)
 def s6(t):          # the right gate notices it
     grund(mitte=(.5, 0, 1.2), s=.8); B = schranke(.60, 0, 0, 0, 'b'); mk, al, N = t.wort('merkt'), t.wort('Alarm'), t.N; wellenzug(wellenform(.36, .36, .18, .07, ANTW()), (-.15, 0, .95), (.575, 0, .95), -8, al-14, 15, 8, .8, 1.35, ende=.05)
-    regle(B['rahmen'], 'hoehe', [(1, .92), (mk+6, .97), (al-2, 1.58)]); regle(B['rahmen'], 'glut', [(1, .2), (mk, .5), (mk+3, 1.), (al-1, 1.), (al+3, 0)]); L = lampe((.46, -.34, 1.50), '#ff1408', None, .05); L['e'] = 4.; alarm([B], al, N, 6, L); ro = wellenform(.30, .30, .15, .0, wellenmat('schall', '#ff1a10', '#ff3a22', .0, .85)); wellenzug(ro, (.60, .03, 1.65), (.60, .03, 1.65), al, N, 12, 6, .35, 1.7, dreh_=(0, 0, -2.34), ende=.6)
+    regle(B['rahmen'], 'hoehe', [(1, .92), (mk+6, .97), (al-2, 1.58)]); regle(B['rahmen'], 'glut', [(1, .2), (mk, .5), (mk+3, 1.), (al-1, 1.), (al+3, 0)]); L = lampe((.46, -.34, 1.50), '#ff1408', None, .05); L['e'] = 4.; alarm([B], al, N, 6, L); ro = wellenform(.30, .30, .15, .0, wellenmat('schall', '#ff1a10', '#ff3a22', .0, .85)); wellenzug(ro, (.70, .13, 1.65), (.70, .13, 1.65), al, N, 12, 6, .35, 1.7, dreh_=(0, 0, -2.34), ende=.6)
     bahn(B['g'], 'location', lambda f: (.60+(.006*sin(f*2.7) if f >= al else .003*sin(f*2.4)*(mk <= f < mk+7)), 0, 0), N)
     kamera([(1, (-.45, -1.45, 1.10), (.42, 0, 1.0)), (mk+7, (-.42, -1.30, 1.15), (.46, 0, 1.08)), (al-2, (-.18, -.85, 1.62), (.59, 0, 1.52)), (N, (-.10, -.72, 1.66), (.60, 0, 1.55))], 47)
 def s2(t):          # pack turns round, the sticker comes close
@@ -56,11 +56,11 @@ def s8(t):          # cut through the two plates, spark; then the whole spiral g
             for i in range(n-1): q = j*n+i; F += [(q, q+1, q+n+1, q+n), (k+q, k+q+n, k+q+n+1, k+q+1)]
         R = list(range(n))+[j*n+n-1 for j in range(1, 20)]+[19*n+i for i in range(n-2, -1, -1)]+[j*n for j in range(18, 0, -1)]; F += [(a, k+a, k+b, b) for a, b in zip(R, R[1:]+R[:1])]; o = kern._mesh('lage', V, F, mm); e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = .7; w = o.modifiers.new('b', 'BEVEL'); w.width = .03; w.segments = 2; w.angle_limit = .7; return o
     fo = mat('folie_schnitt', '#52b8ef', .18, lack=.6, alpha=.62); A = [lage(.42, 1.05, -1.75, 2.15, m, .3), lage(-1.05, -.42, -2.15, 1.75, m, 1.7), lage(-.40, .40, -2.5, 2.5, fo, 0)]; xs = .35
-    brand = mat('brand', '#14100e', .8); d = kugel(1, (xs, -.02, 0), brand, (.17, .10, .40), 4); hof = kugel(1, (xs, -.005, 0), mat('hof', '#4a2a18', .8), (.30, .03, .33), 4); kn = [schlauch([(xs+.05, -.10, .46), (xs-.05, -.13, .1), (xs+.04, -.12, -.15), (xs-.02, -.10, -.46)], .055, 'schnittmetall', [1.5, .8, .8, 1.6])]
+    brand = mat('brand', '#14100e', .8); d = kugel(1, (xs, -.02, 0), brand, (.17, .10, .40), 4); hof = kugel(1, (xs, -.005, 0), mat('hof', '#4a2a18', .8), (.30, .03, .33), 4); kn = [schlauch([(xs+.01, -.10, .47), (xs, -.12, .15), (xs, -.12, -.15), (xs-.01, -.10, -.47)], .06, 'schnittmetall', [2.0, .85, .85, 2.0])]
     for o, g in ((d, (.17, .10, .40)), (hof, (.30, .03, .33))): key(o, 'scale', [(1, (0, 0, 0)), (la, (0, 0, 0)), (la+5, g)], 'raus')
     sichtbar(kn, [(1, False), (la+4, True), (C, False)]); bl = mat('blitz', '#fff2a0', .5, leucht=2.2); Z = []
     for q in range(4):
-        rg = random.Random(q+3); P = [(xs+rg.uniform(-.16, .16)*(0 < i < 7), -.09-rg.uniform(0, .10), .46-.92*i/7) for i in range(8)]; o = schlauch(P, .035, bl, [1.2, .8, 1.1, .8, 1, .9, .8, 1.2]); [setattr(b, x, 'VECTOR') for b in o.data.splines[0].bezier_points for x in ('handle_left_type', 'handle_right_type')]; Z.append(o); sichtbar([o], [(1, False), (la-1+q*2, True), (la+1+q*2, False)])
+        rg = random.Random(q+3); P = [(xs+(-1)**(i+q)*rg.uniform(.07, .17)*(0 < i < 7), -.20-rg.uniform(0, .05), .46-.92*i/7) for i in range(8)]; o = schlauch(P, .024, bl, [1.2, .8, 1.1, .8, 1, .9, .8, 1.2]); [setattr(b, x, 'VECTOR') for b in o.data.splines[0].bezier_points for x in ('handle_left_type', 'handle_right_type')]; Z.append(o); sichtbar([o], [(1, False), (la-1+q*2, True), (la+1+q*2, False)])
     fk = mat('funken', '#ffd040', .5, leucht=1.6); F = []; rg = random.Random(1)
     for q in range(22):
         o = kugel(rg.uniform(.018, .04), (xs, -.1, 0), fk, sub=2); a = rg.uniform(0, 2*pi); v = rg.uniform(.06, .16); F.append(o); sichtbar([o], [(1, False), (la, True), (la+11, False)]); bahn(o, 'location', lambda f, a=a, v=v: (xs+v*cos(a)*max(0, f-la), -.12-.05*max(0, f-la), v*sin(a)*max(0, f-la)-.004*max(0, f-la)**2), min(N, la+13))
@@ -143,7 +143,7 @@ def s11(t):         # standing there like a thief
     A, B = laden(); h, Mo, pa, bo, e = jonas(t); di, za, N = t.wort('Dieb'), t.wort('Zahnbürste'), t.N; we = t.wort('Wegen'); L_ = mensch('lena', 'drinnen', loc=(.42, 1.20), dreh=-30, seed=3); faerben(L_, 'top', '#ff4a3a'); from actors import eyes; el = eyes(L_)
     with Mo.batch(h, L_):
         Mo.idle(h, 0, N, seed=4); Mo.emotion(h, 'geschockt', 0, .8); Mo.emotion(h, 'verlegen', di, 1.2); Mo.emotion(h, 'strahlt', za, 1.1); Mo.set_pose(h, 'steht_frei', 0, arm_R=pa((-.05, -.32, -.18)), arm_L=bo((-.05, -.32, -.24)))
-        Mo.set_pose(h, 'steht_frei', 14, blend=20, clav=(0, -10, 0), arm_R=pa((-.01, -.30, -.02)), arm_L=bo((-.03, -.30, -.12))); Mo.set_pose(h, 'steht_frei', we+4, blend=14, clav=(0, -5, 0), chest=(3, 0, 5), arm_R=pa((-.10, -.38, .02)), arm_L=bo((-.02, -.30, -.20)))
+        Mo.set_pose(h, 'steht_frei', 14, blend=20, clav=(0, -10, 0), arm_R=pa((-.01, -.30, -.02)), arm_L=bo((-.03, -.30, -.12))); Mo.set_pose(h, 'steht_frei', we+4, blend=14, clav=(0, -5, 0), chest=(3, 0, 5), arm_R=pa((-.10, -.38, .02)), arm_L=bo((-.03, -.33, -.06)))
         Mo.look(h, (-.7, -1.1, 1.6), 0, head=.4); Mo.look(h, (1.2, -.75, 1.6), di-8, head=.55); Mo.look(h, (0, -3, 1.6), we+4)
         Mo.idle(L_, 0, N, seed=7); Mo.set_pose(L_, 'steht', 0); Mo.set_pose(L_, 'steht_arme_verschraenkt', 3, blend=12); Mo.emotion(L_, 'neutral', 0); Mo.look(L_, (1.4, -2, 1.5), 0); Mo.look(L_, tuple(e), di-6, head=.7, blend=8); Mo.emotion(L_, 'ueberheblich', di-2, 1.5)
     L = [lampe((s*.33, .06, 1.63), '#ff1408', None, .06) for s in (-1, 1)]
