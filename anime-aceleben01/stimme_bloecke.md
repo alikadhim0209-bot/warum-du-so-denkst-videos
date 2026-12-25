@@ -1,6 +1,6 @@
 # aceleben01 – Sprecher-Vorlage (Stimm-Blöcke) v1
 
-Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze, von Ali abgenommen) und `BAUPLAN.md` v1 (40 Szenen) · Stil 3 „Tusche Plus“
+Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze, von Ali abgenommen) und `BAUPLAN.md` v2 (40 Szenen) · Stil 3 „Tusche Plus“
 
 - Geschrieben **ohne Code-Paket** und ohne `beispiel_ruffyleben01/stimmen.md`. Beides liegt in dieser Umgebung nicht vor.
 - **Es wurde nichts erzeugt.** Kein Audio, kein Bild, keine Kosten. Im verbundenen ElevenLabs-Konto wurde nur gelesen (Stimmsuche, Modell-Anleitung, Kontostand).
@@ -9,6 +9,7 @@ Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze, von Ali abgenommen) und `BAUP
 - Der Wortlaut der Sätze ist fest. Er steht hier Zeichen für Zeichen wie im Skript. Nur die Sprecher-Klammer am Satzanfang fehlt, die Rolle steht in der Spalte „Sprecher“.
 - **Geprüft und berichtigt am 25.12.2026.** Ein Prüfskript hat die Datei gegen `skript_v1.md` und `BAUPLAN.md` gerechnet: 133 Sätze, je einmal, in Reihenfolge, Wortlaut gleich. 16 Rollenzeilen wie im Skript. Alle Zeichenzahlen nachgerechnet. Marken, Aussprache-Methode, KonradKlar-Kennungen und Kontostand gegen das ElevenLabs-Konto gelesen.
 - **Bei der Prüfung geändert:** Blöcke neu geschnitten (30 statt 31, damit keine Erzähler-Aufnahme nur zwei Sätze hat). Fertiger Sendetext unter jedem Block. Satz 129 leise und warm. `[deep voice]` bei allen drei Whitebeard-Sätzen. Kontostand und alle Summen neu. Satz 52 in die Aussprache-Probe.
+- **An den Bauplan v2 angeglichen am 25.12.2026.** Die Pause nach Satz 44 und nach Satz 88 ist jetzt etwa 1,0 s statt 0,5 s. Wortlaut, Blöcke, Marken und Zeichenzahlen sind unverändert. Was geändert wurde, steht am Ende der Datei („Abgleich mit Bauplan v2“).
 
 ## 0. Das Wichtigste
 
@@ -29,6 +30,7 @@ Aus Heft 03, Abschnitt 9, und `START_HIER.md`, Regel 13:
 - Nie stauchen, nie dehnen, nie mitten im Satz schneiden. Normales Tempo. Das Bild richtet sich nach der Stimme.
 - Trennen nur in Satzpausen. Wortenden mindestens 0,1 s ausklingen lassen, weich blenden.
 - Pausen zwischen Sätzen verschieden lang, 0,2 bis 0,5 s. Natürliche Pausen und Atmer bleiben. Nur echte Aussetzer ab etwa 0,75 s kürzen.
+- **Ausnahme aus dem Bauplan v2 (Abschnitt 0, Teilgrenzen):** Nach Satz 44 und nach Satz 88 lässt die Stimme eine Pause von etwa 1,0 s (statt 0,5 s). Diese Pause ist gewollt. Sie ist kein Aussetzer und wird nicht gekürzt.
 - Gesprochen wird ab Sekunde 0 bis zum Ende.
 - Erst prüfen, dann bezahlen. Je Block genau eine echte Aufnahme. Bei einem Fehler nur den betroffenen Block neu. Alte Aufnahmen wiederverwenden, wenn der Satz gleich ist.
 - Guthaben vor dem Bau prüfen.
@@ -38,7 +40,7 @@ Wie die Blöcke hier geschnitten sind:
 - **Jede Erzähler-Aufnahme hat 3 bis 6 Erzähler-Sätze.** Kürzer sind nur die Rollenzeilen (ein Satz, eigene Stimme).
 - Ein Block endet in der Regel an einer Szenengrenze des Bauplans. **Zwei Ausnahmen**, beide damit keine Erzähler-Aufnahme nur zwei Sätze hat: Szene G02 (Sätze 90–95) ist nach Satz 91 geteilt (Block 20 und 21). Szene I03 (Sätze 123–127) ist nach Satz 126 geteilt (Block 28 und 29). Für den Szenenbau hat das keine Folgen. Dort hängt alles an Wörtern, nicht an Blöcken.
 - Kein Block endet zwischen einer Frage und ihrer Antwort (Sätze 2–4, 15–16, 26–27, 65–66, 98–99, 128–129 liegen je in einem Block).
-- Die Aktgrenzen nach Satz 44 und nach Satz 88 sind Blockgrenzen (Ende von Block 10 und Block 19).
+- Die Aktgrenzen nach Satz 44 und nach Satz 88 sind Blockgrenzen (Ende von Block 10 und Block 19). Dort liegt die Pause von etwa 1,0 s. Sie steht nicht im Sendetext. Sie entsteht erst, wenn die Aufnahmen zu einer Stimmspur gelegt werden (Abschnitt 6, Schritt 4, Punkt 9).
 - Ein Block hat einen Erzähler-Teil und bis zu zwei Rollenzeilen. Jede Rollenzeile ist eine **eigene Aufnahme** mit eigener Stimme. Im Sinn von Heft 03 („je Block Sprecher“) sind das 46 Ein-Sprecher-Blöcke, im Schnitt 2,9 Sätze je Aufnahme.
 - **Abweichung vom Vorbild, vermutlich:** Im Vorbild waren es 96 Blöcke für 204 Sätze, also nur 2,1 Sätze je Block. Das spricht dafür, dass dort die Erzähler-Aufnahme an jeder Rollenzeile getrennt wurde. Hier gäbe das 58 Aufnahmen, und 11 Erzähler-Stücke hätten nur einen einzigen Satz. Das widerspricht „nie jeden Satz einzeln“. Darum läuft die Erzähler-Aufnahme hier über die Rollenzeile hinweg (Abschnitt 2, Punkt 2). Wie das Vorbild wirklich geteilt hat, steht im Blockplan von ruffyleben01 (am PC prüfen).
 
@@ -1057,7 +1059,9 @@ Nach Heft 03, Abschnitt 2 und 9.2.
 | Teil 3 | 45 | 360 | 1:48 | 2:05 | 2:56 |
 | **Film** | 133 | 1099 | 5:19 | 6:20 | 8:39 |
 
-- Alis Grenze ist 3:00 je Teil. Mit dem Wert des Vorbilds landen alle drei Teile knapp darunter. **Nach der echten Aufnahme jede Teil-Länge messen.**
+- Die Tabelle rechnet wie der Bauplan v2 **ohne die Pause an den Teilgrenzen**. Die Pause von etwa 1,0 s nach Satz 44 und nach Satz 88 (statt 0,5 s) macht Teil 1 und Teil 2 je etwa 0,5 s länger. Teil 3 bleibt gleich. Das Langvideo wird etwa 1 s länger.
+- Auch die Platzhalter-Zeiten lassen nach Satz 44 und nach Satz 88 etwa 1,0 s Pause. Die Pause gehört zu den Szenen C06 und F04 (Bauplan v2, Abschnitt 0). So haben beide Szenen ihren Nachlauf schon beim Bau. Ob das bei Weg A (ohne `zeiten.json`) geht, ist offen (am Code prüfen).
+- Alis Grenze ist 3:00 je Teil. Mit dem Wert des Vorbilds landen alle drei Teile knapp darunter, auch mit der Pause an den Teilgrenzen. **Nach der echten Aufnahme jede Teil-Länge messen, Teil 3 zuerst.** Über 3:00: nur Aussetzer ab 0,75 s kürzen, nie stauchen. Reicht das nicht, Ali fragen (Bauplan v2, Abschnitt 0).
 
 ### Schritt 3: Szenen bauen und prüfen
 
@@ -1072,8 +1076,8 @@ Nach Heft 03, Abschnitt 2 und 9.2.
 5. Je Block **eine** Erzähler-Aufnahme und je Rollenzeile **eine** Aufnahme. 46 Aufnahmen. Modell `eleven_v4`. Text: der Sendetext unter dem Block, mit dem Aussprache-Ersatz aus Abschnitt 4.
 6. Dateinamen als Vorschlag: `stimme/b01_erz.mp3`, `stimme/b01_s02_ace_kind.mp3` (am Code prüfen, wie das Vorbild benennt).
 7. Erzähler-Aufnahmen an den `[pause]`-Stellen trennen. Rollenzeilen einsetzen.
-8. Alles zu einer Stimmspur legen. Pausen zwischen den Sätzen verschieden, 0,2 bis 0,5 s. Nichts stauchen, nichts dehnen. Wortenden ausklingen lassen.
-9. Nach Satz 44 und nach Satz 88 eine Pause am oberen Ende lassen (0,5 s). Dort wird der Film in drei Teile geschnitten.
+8. Alles zu einer Stimmspur legen. Pausen zwischen den Sätzen verschieden, 0,2 bis 0,5 s. Ausnahme: die zwei Teilgrenzen (Punkt 9). Nichts stauchen, nichts dehnen. Wortenden ausklingen lassen.
+9. Nach Satz 44 und nach Satz 88 eine Pause von etwa 1,0 s lassen (Bauplan v2, Abschnitt 0; vorher standen hier 0,5 s). Dort wird der Film in drei Teile geschnitten, genau an der Szenengrenze: bei `satz(45).start` und bei `satz(89).start`. Die Pause gehört zu den Szenen C06 und F04 und ist der Nachlauf der Kurzteile: Das Bild läuft weiter, Musik und Geräusche klingen in 0,4 s aus. Die Pause ist kein Aussetzer und wird nicht gekürzt. Auch der Notweg des Bauplans (Teil 1 und Teil 2 enden ein Bild vor dem Übergang) geht nur mit dieser Pause.
 10. Die Stimme beginnt bei Sekunde 0. Nach Satz 133 bleibt Nachlauf für die Schleife.
 
 ### Schritt 5: Neue Zeiten einsetzen
@@ -1094,7 +1098,7 @@ Nach Heft 03, Abschnitt 2 und 9.2.
 5. **Flüstern bei „Merk dir das“.** Fünf Sätze tragen `[whispers]`. Passt das, oder lieber nur leise und eindringlich (`[softly]`)?
 6. **Lachen der Figuren.** Soll man den Mann (Satz 4) und Whitebeard (Satz 59, 73) hörbar lachen hören, oder reicht das Lachen aus der Geräuschliste?
 7. **Wo wird aufgenommen?** `START_HIER.md` sagt: echte Stimme nur am PC. Hier ist aber ein ElevenLabs-Konto verbunden, und KonradKlar ist dort zu finden. Soll die echte Stimme aus der Cloud kommen oder vom PC?
-8. **Länge der Teile.** Die Schätzung liegt je Teil zwischen rund 2:05 und 2:55. Wird ein Teil mit der echten Stimme länger als 3:00, muss Ali entscheiden, was gekürzt wird.
+8. **Länge der Teile.** Die Schätzung liegt je Teil zwischen rund 2:05 und 2:55, ohne die Pause an den Teilgrenzen. Die Pause macht Teil 1 und Teil 2 je etwa 0,5 s länger. Wird ein Teil mit der echten Stimme länger als 3:00, werden zuerst nur Aussetzer ab 0,75 s gekürzt, nie gestaucht (Bauplan v2, Abschnitt 0). Reicht das nicht, muss Ali entscheiden, was gekürzt wird.
 9. **Satz 129.** Aces letzter Satz steht jetzt auf leise und warm (`[softly] [warmly]`). Vorher stand dort leise und zitternd. Ali entscheidet nach dem Anhören, was besser trifft.
 
 ### Aus der Prüfung, hier nicht zu klären
@@ -1106,3 +1110,20 @@ Nach Heft 03, Abschnitt 2 und 9.2.
 14. **Lautschrift im deutschen Satz.** Die Methode (Lautschrift zwischen Schrägstrichen) steht in der Modell-Anleitung, das Beispiel dort ist englisch. In deutschem Text und in einem Wort mit Bindestrich („Spade-Piraten“) ist sie ungetestet.
 15. **Am Code prüfen:** Namen der Sprecher in `zeiten.json` (eigener Name für Kind und Erwachsenen?), Aufbau von `skript.json` für Figurensätze, Dateinamen der Aufnahmen, Werkzeug für die Platzhalter-Stimme.
 16. **Am PC prüfen:** Blockplan und `stimmen.md` von ruffyleben01 (Stimmen, Schreibweisen der Namen, Art der Teilung).
+
+### Aus dem Bauplan v2 (Abschnitt 7a), Ali entscheidet
+
+17. **Satz 11** (Bauplan v2, Frage 1). Der Satz weicht von der Vorlage ab: Dort nennt Rouge das Kind Gol D. Ace, den Namen Portgas wählt Ace später selbst. So lassen oder ändern? Empfehlung wie im Bauplan: so lassen, der Faden „Name der Mutter“ braucht diesen Anfang. Für die Stimme heißt das: Der Wortlaut bleibt, wie er im Skript steht. Ändert Ali den Satz, wird nur Aufnahme `03-E` (Block 03) neu geschrieben und neu gezählt. Vor Satz 109 (Block 24) muss dann weiter gesagt sein, dass Portgas der Name der Mutter ist.
+18. **Kurzteile** (Bauplan v2, Frage 2). An den Grenzen neu rendern (ohne Übergang, mit 1 s Pause) statt nur schneiden? Empfehlung wie im Bauplan: ja, sonst endet ein Teil mitten im Wisch, und Teil 2 und 3 fangen mitten im Wisch an. Die Pause macht Teil 1 und Teil 2 je etwa 0,5 s länger. Für die Stimme heißt das: Die Pause von etwa 1,0 s ist in beiden Fällen eingeplant, auch der Notweg des Bauplans braucht sie.
+
+## Abgleich mit Bauplan v2
+
+Stand 25.12.2026. Geändert wurde nur, was dem Bauplan v2 widersprach oder durch ihn überholt war.
+
+- **Pause an den Teilgrenzen:** Nach Satz 44 und nach Satz 88 jetzt etwa 1,0 s statt 0,5 s. Geändert im Kopf, in Abschnitt 1 (eigene Ausnahme-Regel, Blockgrenzen), in Abschnitt 6 (Schritt 2 und Schritt 4, Punkt 8 und 9) und in Abschnitt 7 (Punkt 8).
+- **Schnitt der Teile:** Geschnitten wird bei `satz(45).start` und bei `satz(89).start`. Die Pause gehört zu C06 und F04 und ist der Nachlauf der Kurzteile. Sie wird nicht als Aussetzer gekürzt.
+- **Längen der Teile:** Die Zahlen der Tabelle (2:08, 2:06, 2:05 und 2:52, 2:52, 2:56) sind dieselben wie im Bauplan v2 und bleiben. Neu ist der Hinweis, dass sie ohne die Pause gerechnet sind und dass die Pause Teil 1 und Teil 2 je etwa 0,5 s länger macht. Über 3:00 gilt die Reihenfolge des Bauplans: erst Aussetzer kürzen, dann Ali fragen. Teil 3 wird zuerst gemessen.
+- **Platzhalter-Zeiten:** Auch sie lassen die Pause von etwa 1,0 s, damit C06 und F04 ihren Nachlauf schon beim Bau haben.
+- **Offene Fragen:** Zwei Fragen aus dem Bauplan v2, Abschnitt 7a, stehen jetzt auch hier, mit derselben Empfehlung (Punkt 17: Satz 11. Punkt 18: Kurzteile).
+- **Szenen der Blöcke:** nichts zu ändern. Die Blöcke nennen nur Szenen-Kürzel und Satznummern, keine Orte und keine Figuren im Bild. Die Satzbereiche aller 40 Szenen sind im Bauplan v2 dieselben wie vorher. Die Änderungen an C02, E03, I04, I05 und I06 betreffen nur das Bild.
+- **Unverändert:** Wortlaut der 133 Sätze, die 30 Blöcke und ihre Grenzen, die 46 Aufnahmen, alle Marken, alle Sendetexte, alle Zeichenzahlen, Rollenliste, Aussprache-Tabelle, Guthaben-Rechnung.

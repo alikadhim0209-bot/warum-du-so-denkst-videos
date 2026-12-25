@@ -1,10 +1,12 @@
 # aceleben01 – Neue Figuren (Steckbriefe)
 
-Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (40 Szenen) · Stil 3 „Tusche Plus“
+Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (Bauplan v2, 40 Szenen) · Stil 3 „Tusche Plus“
 
 Diese Datei ist eine Arbeitsunterlage. Sie enthält keinen Code. Mit ihr kann ein anderer Chat jede neue Figur sofort bauen.
 
 Unabhängig geprüft am 25.12.2026 gegen Skript, Bauplan (alle 40 Szenen), Katalog und Stil-Handbuch. Was die Prüfung geändert hat, steht in Abschnitt 17. Was offen bleibt, steht in Abschnitt 18.
+
+Am 25.12.2026 an den Bauplan v2 angeglichen. Was dabei geändert wurde, steht am Ende der Datei unter „Abgleich mit Bauplan v2“. Wo diese Datei und der Bauplan v2 sich widersprechen, gilt der Bauplan v2.
 
 **So liest du die Kennzeichen:**
 
@@ -29,10 +31,10 @@ Unabhängig geprüft am 25.12.2026 gegen Skript, Bauplan (alle 40 Szenen), Katal
 | Marine-Bote | kein eigener Eintrag, aber `erstelleMarine` (F6.1, `nr` 0–5) | **wiederverwenden** |
 | Spade-Crew | kein eigener Eintrag, aber `erstelleShanksCrew` aus `flach2d/figur_shankscrew_plus.js` (F2.2, `nr` 3–5 sind namenlose Piraten) und die Baukästen | **wiederverwenden oder Baukasten** |
 | Angreifer mit Säbel (D01, Satz 47) | kein eigener Eintrag, aber `erstelleBandit` (F2.9, Pose `drohen` = Säbel hoch) und `erstelleMarine` (F6.1, Säbel an der Hüfte) | **wiederverwenden** (Abschnitt 13.3) |
-| Schatten an der Bretterwand (B05) | Ort O34 `orte/muellberg_schuppen.js` hat schon `teil: 'schatten'` (nahe Schattenwand mit Lampenlicht, Anker `schattenwand`) | **wiederverwenden**, keine neue Figur (Abschnitt 12.2) |
-| Kind von hinten an der Klippe (A02, B02, C05) | Faden `klippe(b)` in `szenen/hilf_faeden.js` (Heft 03, Abschnitt 14) und Ansicht `teil: 'klippe'` in `corvo_berg.js` | **wiederverwenden** (Abschnitt 12.3) |
+| Schatten an der Bretterwand (B05) | Ort O34 `orte/muellberg_schuppen.js` hat schon `teil: 'schatten'` (nahe Schattenwand mit Lampenlicht, Anker `schattenwand`) | **wiederverwenden**, keine neue Figur, solange Ali am Probebild nichts anderes entscheidet. Empfehlung des Bauplans v2: eigene, ruhigere Schatten (Abschnitt 12.2) |
+| Kind von hinten an der Klippe (A02, B02, C05) | Faden `klippe(b)` in `szenen/hilf_faeden.js` (Heft 03, Abschnitt 14) und Ansicht `teil: 'klippe'` in `corvo_berg.js` | Ansicht **wiederverwenden**. Der Faden wird nach Bauplan v2 eine eigene Funktion in der Hilfsdatei des Films. `klippe(b)` zeigt zwei Kinder und kommt nur für C05 in Frage, wenn sie passt (Abschnitt 12.3) |
 | Figur im Bett unter einer Decke | keine Figur, aber Ort O35 `orte/mutter_zimmer.js`: Die Bettdecke liegt als eigene Ebene (72) vor der Figur und verdeckt die Beine; Anker `bett_kopf`, `bett_fuss` | **als Vorbild für Rouges Bett**; so plant es auch `orte_neu.md`, N2 (Abschnitt 8.8) |
-| Hut wird aufgesetzt (E03) | Faden `hutHand(b, geber, nehmer, …)` in `szenen/hilf_faeden.js` | **wiederverwenden** (am Code prüfen, ob er Aces Hut kann) |
+| Hut wird aufgesetzt (E03) | Faden `hutHand(b, geber, nehmer, …)` in `szenen/hilf_faeden.js` | **entfällt.** Nach Bauplan v2 gibt es in E03 keine Hut-Übergabe. Ace trägt den Hut ab D01, er sitzt die ganze Szene. Dieser Film braucht den Faden nicht |
 
 **Vorhandene Bausteine, die helfen:**
 
@@ -50,8 +52,8 @@ Unabhängig geprüft am 25.12.2026 gegen Skript, Bauplan (alle 40 Szenen), Katal
 | Dinge mit Griff | `flach2d/dinge_plus.js`, im Film `ding(b, erstelle…, { massstab, ebene, punkt, variante })`, dann je Bild `halten(fig, 'R', d)` | alles, was eine Figur in der Hand hat |
 | Menge | `flach2d/hilf_menge_plus.js` (`erstelleMenge(stil, { … }, A)`; `A` ist vermutlich das Aussehen, am Code prüfen), `mengeMarine` | Hintergrund |
 | Kleine Zeichen-Helfer | `flach2d/hilf_brueder_plus.js`: `schale(T, p, r, fuell, w)`, `flamme`, `kette`, `schelle`, `zettel`, `boot`, `flagge` | Trinkschale, Suppenschale, Ketten (Abschnitt 15) |
-| Fäden | `szenen/hilf_faeden.js`: `klippe(b)`, `hutHand(b, geber, nehmer, …)`, `handAufsicht(b, { boden })` | Klippe von hinten, Hut aufsetzen in E03 |
-| Von außen gepackt | `punktWelt(fig, 'brust', …)` und `greifen(fig, 'R', punkt, staerke, { hand })` (Heft 03, Beispiel J11) | Whitebeards Hand auf Aces Schulter, die Hand des Vaters an Sabos Arm |
+| Fäden | `szenen/hilf_faeden.js`: `klippe(b)`, `handAufsicht(b, { boden })`. Den Faden `hutHand(b, geber, nehmer, …)` braucht dieser Film nicht mehr | Klippe von hinten (nach Bauplan v2 nur für C05, wenn sie passt; sonst die eigene Funktion des Films). Hand-Aufsicht mit Zettel (G02, I03) |
+| Von außen gepackt | `punktWelt(fig, 'brust', …)` und `greifen(fig, 'R', punkt, staerke, { hand })` (Heft 03, Beispiel J11) | Whitebeards Hand auf Aces Schulter (F03), Marcos Hand auf Aces Schulter (E03), die Hand des Vaters an Sabos Arm (C02) |
 
 **Feste Regeln (Heft 01, `alis-zusatzregeln.md`):**
 
@@ -77,30 +79,32 @@ Unabhängig geprüft am 25.12.2026 gegen Skript, Bauplan (alle 40 Szenen), Katal
 | Nr. | Figur | Stand | Szenen | Spricht | Aufwand |
 |---|---|---|---|---|---|
 | 1 | **Whitebeard** | neu, Riese, eigene Datei | D04, E01, E02 (hinten), E03, E04, F03, F04, H03; als Wolkenschatten D02 | Satz 59, 73, 83 | **groß** |
-| 2 | **Blackbeard (Teach)** | neu, eigene Datei, zwei Outfits | F01, F02 (`bord`), G03 (`mantel`) | nein | **groß** |
-| 3 | **Marco** | neu, eigene Datei | E01, E02 | Satz 66 | **mittel** |
-| 4 | **Thatch** | neu, Baukasten | F02 | nein | **klein** |
+| 2 | **Blackbeard (Teach)** | neu, eigene Datei, zwei Outfits | F01, F02 (`bord`), G03 (`mantel`); als Gast in E04 (`bord`) | nein | **groß** |
+| 3 | **Marco** | neu, eigene Datei | E01, E02; als Gast in E03, E04, F03 | Satz 66 | **mittel** |
+| 4 | **Thatch** | neu, Baukasten | F02; als Gast in E04, F01 | nein | **klein** |
 | 5 | **Rouge** | neu, nur Gegenlicht | A03, Erinnerungsbild H02 | nein | **klein** |
 | 6 | **Roger** | Schatten (Wolke) | A02, C06 | nein | **klein** |
 | 7 | **Marine-Chef** | Schatten mit Sprech-Schnecke | H02 | nein (Lautsprecher-Ton) | **klein** |
 | 8 | **Sabos Vater** | Schatten + eine Hand im Ärmel | C02 | nein | **klein** |
 | 9 | **Schattenwand Thatch/Teach** | Schatten | F02 (Satz 80) | nein | **klein** |
 | 10 | **Marine-Bote** | Baukasten, vorhandene Figur | D02 | nein | **klein** |
-| 11 | **Spade-Crew** | Baukasten, 2–3 Leute | D01, D04 (Hintergrund) | nein | **klein** |
+| 11 | **Spade-Crew** | Baukasten, 2–3 Leute | D01 (Hintergrund), D04 (Hintergrund und eine eigene Halbtotale bei „fliehen“). Zieht als Teil der Deck-Crew mit | nein | **klein** |
 | 12 | **Angreifer mit Säbel** | vorhandene Figur | D01 (Satz 47 „Klingen“) | nein | **klein** |
 | 13 | **Whitebeards Deck-Crew** | vorhandene Figuren und Baukasten, 5–6 Leute | E01, E02, E03, E04, F01, F03 | nein | **mittel** |
 | 14 | **Piraten-Menge** | Menge mit neuem Aussehen | H04 | nein | **klein** |
 | 15 | **Ace als Schattenriss von hinten** | Schatten | E03 (Satz 68) | nein | **klein** |
 
-Die Nummern 12 bis 15 stehen im Bauplan nur in der Spalte „Figuren“ oder „Handlung“, nicht in seiner Liste der neuen Figuren. Sie sind beim Durchgehen aller 40 Szenen aufgefallen. Steckbriefe: 13.3, 14 und 12.3.
+Die Nummern 12 bis 15 sind beim Durchgehen aller 40 Szenen aufgefallen. Der Bauplan v2 führt sie jetzt in seiner Liste (Abschnitt 2): Angreifer mit Säbel, Deck-Crew, Piraten-Menge und Ace von hinten als Schattenriss. Steckbriefe: 13.3, 14 und 12.3.
 
-**Schon da und darum hier nicht beschrieben:** die Schatten an der Bretterwand in B05 (Ort `muellberg_schuppen.js`, `teil: 'schatten'`) und das Kind von hinten an der Klippe in A02, B02, C05 (Faden `klippe(b)`). Hinweise dazu in 12.2 und 12.3.
+Gäste: Marco (E03, E04, F03), Thatch (E04, F01) und Teach (E04) stehen im Bauplan v2 als Gäste der Deck-Crew. Alis Ja dazu steht noch aus (Abschnitt 18, Punkt 6; Empfehlung: ja).
+
+**Schon da und darum hier nicht beschrieben:** die Schatten an der Bretterwand in B05 (Ort `muellberg_schuppen.js`, `teil: 'schatten'`) und das Kind von hinten an der Klippe in A02, B02, C05 (Faden Klippe; nach Bauplan v2 eine eigene Funktion in der Hilfsdatei des Films, `klippe(b)` nur für C05, wenn sie passt). Hinweise dazu in 12.2 und 12.3. Für B05 empfiehlt der Bauplan v2 eigene, ruhigere Schatten; Ali entscheidet am Probebild (12.2).
 
 ## 2. Empfohlene Bau-Reihenfolge
 
 1. **Whitebeard.** Längste Arbeit, acht Szenen, drei Sprechsätze, Größen-Entscheidung. Das Figurenblatt früh an Ali schicken, damit die Wartezeit genutzt wird.
-2. **Rouge, Roger-Wolke, Sabos Vater.** Klein. Nur sie blockieren Akt 1 (A02, A03, C02, C06). Danach kann Teil 1 komplett gebaut werden. Alle anderen Figuren von Akt 1 gibt es schon.
-3. **Blackbeard.** Erst Outfit `bord` (F01, F02), dann `mantel` (G03).
+2. **Rouge, Roger-Wolke, Sabos Vater.** Klein. Nur sie blockieren Akt 1 (A02, A03, C02, C06). Danach kann Teil 1 komplett gebaut werden. Alle anderen Figuren von Akt 1 gibt es schon. Folgt Ali bei B05 der Empfehlung des Bauplans v2 (eigene, ruhigere Schatten), kommen diese Schatten für Akt 1 dazu (12.2).
+3. **Blackbeard.** Erst Outfit `bord` (F01, F02, Gast in E04), dann `mantel` (G03).
 4. **Marco.** Braucht das gemeinsame Zeichen aus Abschnitt 3.2.
 5. **Thatch und die Schattenwand F02.** Zusammen, weil beide nur für F02 sind.
 6. **Marine-Bote, Spade-Crew, Angreifer mit Säbel, Deck-Crew.** Fast nur Auswahl und Probebild. Die Deck-Crew braucht Marco, Thatch und Teach als Gäste (Abschnitt 14) und kommt darum nach Schritt 5.
@@ -128,7 +132,7 @@ Vergleichsfigur ist Ace (20): 1,85 m = Scheitel rund 1570 px, mit Hut bis rund 1
 | zum Vergleich: Garp | 2,87 m | 2440 | – | 0,62 (Katalog) | 1510 | 0,96 |
 | zum Vergleich: Akainu | 3,06 m | 2600 | 1,54 | 0,6 (Katalog) | 1560 | 0,99 |
 
-**Warum 0,40 bei Whitebeard:** Die Hauptfigur soll 45–65 % der Bildhöhe füllen. Steht Ace mit 45 % im Bild und Whitebeard mit 65 %, ist das Verhältnis 1,44. Beide sind dann ganz im Bild. 1,44 × 1570 ÷ 5661 = 0,40. Außerdem gilt dann SK × Film-Maßstab = 2,5 × 0,40 = 1. Die Kontur ist damit genau so dick wie bei Ace (so machen es Moria und Kuma). Das erfüllt die Ansage „Linien dicker bauen“ aus dem Bauplan.
+**Warum 0,40 bei Whitebeard:** Die Hauptfigur soll 45–65 % der Bildhöhe füllen. Steht Ace mit 45 % im Bild und Whitebeard mit 65 %, ist das Verhältnis 1,44. Beide sind dann ganz im Bild. 1,44 × 1570 ÷ 5661 = 0,40. Außerdem gilt dann SK × Film-Maßstab = 2,5 × 0,40 = 1. Die Kontur ist damit genau so dick wie bei Ace (so machen es Moria und Kuma). Das erfüllt die Ansage „Linien dicker bauen“ aus dem Bauplan v1. Der Bauplan v2 nennt sie nicht mehr; die Rechnung gilt weiter.
 
 **Warum 0,62 bei Blackbeard:** größer als Ace, deutlich kleiner als Whitebeard. 1,6 × 0,62 = 0,99, also gleiche Strichstärke.
 
@@ -140,7 +144,7 @@ Vergleichsfigur ist Ace (20): 1,85 m = Scheitel rund 1570 px, mit Hut bis rund 1
 
 ### 3.2 Gemeinsames Zeichen (Whitebeards Flagge)
 
-Das Zeichen kommt an drei Stellen vor: als Tattoo auf Marcos Brust (E01, E02), groß auf dem Segel (E03, gehört zum Ort `whitebeard_deck.js`) und auf der Flagge (F03, halbmast). Es muss überall gleich aussehen. Es ist das Piratenzeichen der Figur aus der Vorlage (wie Ruffys Strohhut-Flagge), kein Firmenlogo. Nicht abpausen, kein Bild einbetten: frei aus Formen zeichnen.
+Das Zeichen kommt an drei Stellen vor: als Tattoo auf Marcos Brust (E01, E02; als Gast auch E03, E04, F03), groß auf dem Segel (E03, gehört zum Ort `whitebeard_deck.js`) und auf der Flagge (F03, halbmast). Es muss überall gleich aussehen. Es ist das Piratenzeichen der Figur aus der Vorlage (wie Ruffys Strohhut-Flagge), kein Firmenlogo. Nicht abpausen, kein Bild einbetten: frei aus Formen zeichnen.
 
 - Aufbau in einem Kasten von 2 × 2 Einheiten, Mitte bei 0/0 (im Wiki prüfen):
   - **Kreuz** aus zwei Knochen, senkrecht und waagrecht, je 1,9 lang und 0,22 dick, Enden als Knochen-Knubbel.
@@ -169,7 +173,7 @@ Das Zeichen kommt an drei Stellen vor: als Tattoo auf Marcos Brust (E01, E02), g
 - Echt 6,66 m = 5661 px bis zum Scheitel.
 - Gebaut in einem Bauraum mit Scheitel 2264, Wurzel intern × 2,5.
 - Film-Maßstab 0,40 → 2264 px hoch neben Ace (1570 px). Kopf von Ace reicht ihm bis zur Brust.
-- Sitzend (E01–E04): Die Sitzfläche liegt bei rund 560, darüber kommen Hüfte bis Scheitel mit rund 1200. Der Scheitel liegt also bei rund 1750–1850 px. Auch sitzend überragt er den stehenden Ace (1570 px). Kniet Ace davor (rund 1100–1150 px), ist Whitebeard gut 1,5-mal so hoch (am Probebild messen).
+- Sitzend (E01–E04): Die Sitzfläche liegt bei rund 560, darüber kommen Hüfte bis Scheitel mit rund 1200. Der Scheitel liegt also bei rund 1750–1850 px. Auch sitzend überragt er den stehenden Ace (1570 px). Kniet Ace davor (rund 1100–1150 px), ist Whitebeard gut 1,5-mal so hoch (am Probebild messen). In E03 trägt Ace nach Bauplan v2 den Hut auch beim Knien. Mit Hut ist er rund 330 px höher; Whitebeards Kopf bleibt trotzdem darüber.
 
 ### 4.3 Körperbau in Formen (Startwerte im Bauraum)
 
@@ -190,7 +194,7 @@ Das Zeichen kommt an drei Stellen vor: als Tattoo auf Marcos Brust (E01, E02), g
 - **Hals:** kurz und dick, Trapezmuskel fällt schräg in die Schulter. Keine Kugel-Schultern.
 - **Arme** (`rohr`, Radius): Schulter 98, Bizeps 112, Ellbogen 70, Unterarm-Bauch 86, Handgelenk 50. `d` 22.
 - **Beine in der Hose:** oben 150, Knie 96, Wade 104, Knöchel im Stiefel 70. `d` 24.
-- **Hände:** Bauweise wie Ruffy (Handformen `locker`, `offen`, `faust`), Größe rund 1,5-mal Aces Hand. Die Hand ist dreimal groß im Bild (D04, E03, F03): Finger, Knöchel, Nägel sauber bauen.
+- **Hände:** Bauweise wie Ruffy (Handformen `locker`, `offen`, `faust`), Größe rund 1,5-mal Aces Hand. Die Hand ist zweimal groß im Bild (D04 bei „Hand“, F03 bei „Whitebeard“ und „fest“): Finger, Knöchel, Nägel sauber bauen. In E03 gibt es nach Bauplan v2 keine Nahaufnahme seiner Hand.
 - **Muskel-Linien** im Haut-Linienton: Brustmuskel mit Unterkante (Breite 6), Schlüsselbein (5), Bauchmuskeln als kurze Querstriche (4), Mittellinie (4,5). Alter zeigen: Brust und Bauch etwas weicher als bei Ace.
 - **Narben auf der Brust** (im Wiki prüfen): eine lange schräge Narbe über die Brust, zwei bis drei kurze daneben. Linie in `9a3a30`, Breite 5, mit kurzen Querstichen.
 - Kontur 7, Kleinteile 3–5 wie im Handbuch. Wegen SK × Film-Maßstab = 1 stimmen die Zahlen im Film.
@@ -238,14 +242,14 @@ Einzelfarben: Narbe `9a3a30`, Braue `d9d2bd`. Der Hautton ist dunkler und golden
 
 | Gesicht | Aussehen | Szene |
 |---|---|---|
-| `standard` | ruhig, leichtes Lächeln, Lider halb schwer | E02, E03 |
+| `standard` | ruhig, leichtes Lächeln, Lider halb schwer | E02 (hinten; bei Satz 66 „Wort“ über Aces Schulter zu sehen), E03 (Satz 67, Ace kniet vor dem Sitz) |
 | `neutral` | Mund zu, Brauen gerade | D04 (Satz 55), E01 („beim Essen“, wehrt gelangweilt ab), E04 (Satz 71, hört zu), F04 |
 | `ernst` | Brauen tief, Mund fest | D04 (Satz 56), F03 (Satz 84–85, Ace schiebt die Hand weg), H03 |
 | `wut` | Brauen stark nach innen, Zähne | Pflicht, im Plan nicht gebraucht |
 | `traurig` | Brauen innen hoch, Mund nach unten | Pflicht, als Reserve für F04 |
 | `schreck` | Augen weit | Pflicht |
-| `lachen` | Kopf leicht im Nacken, großer offener Mund, Augen als Bögen, Bartspitzen oben | D04 (Satz 58), E04 (Satz 72) |
-| `laecheln` | warm, Augen schmal, Mund geschlossen; beim Sprechen öffnet `mund()` | D04 (Satz 59, spricht „Werde mein Sohn!“), E03 (Satz 69), E04 (Satz 73–75, spricht Satz 73) |
+| `lachen` | Kopf leicht im Nacken, großer offener Mund, Augen als Bögen, Bartspitzen oben | D04 (Satz 58), E04 (Satz 72, Nahaufnahme) |
+| `laecheln` | warm, Augen schmal, Mund geschlossen; beim Sprechen öffnet `mund()` | D04 (Satz 59, spricht „Werde mein Sohn!“), E03 (Satz 69), E04 (Satz 73–75, spricht Satz 73; ab „Wir“ Nahaufnahme, er spricht weiter: Mund und Bart sind groß im Bild) |
 | `sorge` | Brauen innen hoch, Stirnfalten tiefer, Mund fest; beim Sprechen öffnet `mund()` | F03 (Satz 82–83, spricht Satz 83), F04 (Satz 87) |
 | `schlaf` | Augen zu (Bögen nach unten), Mund leicht offen | E01 (Satz 62, „im Schlaf“) |
 
@@ -255,12 +259,12 @@ Einzelfarben: Narbe `9a3a30`, Braue `d9d2bd`. Der Hautton ist dunkler und golden
 |---|---|---|
 | `stehen` | breitbeinig, Gewicht auf beiden Beinen, Arme leicht angewinkelt neben dem Körper, Finger locker | D04, F04, H03 |
 | `schlag` | ein Arm holt auf seiner Seite kurz aus und stößt mit offener Hand nach vorn unten. Der andere Arm bleibt ruhig. Die Druckwelle ist ein Effekt der Szene | D04 (Satz 56) |
-| `hand_reichen` | die Hand auf Aces Seite geht offen nach vorn unten zu Ace, Handfläche oben. Die andere Hand locker an der Hüfte. Für beide Seiten bauen (am Code prüfen: Option der Pose oder zwei Namen) | D04 (Satz 58–59) |
+| `hand_reichen` | die Hand auf Aces Seite geht offen nach vorn unten zu Ace, Handfläche oben. Die andere Hand locker an der Hüfte. Für beide Seiten bauen (am Code prüfen: Option der Pose oder zwei Namen) | D04 (Satz 58–59; bei „Hand“ Nahaufnahme der Hand, danach Nahaufnahme von Whitebeard beim Sprechen) |
 | `thronen` | sitzt im großen Sitz, Rücken angelehnt, Knie auseinander. Ein Unterarm liegt flach auf der Lehne, die andere Hand hängt locker über die Lehne (nicht spiegelgleich) | E01 (Satz 62 „Schlaf“: dazu Kopf auf die Brust gesunken, Gesicht `schlaf`, Atem langsam und tief), E02, E03, E04 |
 | `trinken` | wie `thronen`, die rechte Hand hebt eine große Schale zum Mund. Die Hand kommt mit Absicht vor das Gesicht: `zustand.arm.R = 'vor'` | E01 („beim Essen“), E02 hinten |
-| `abwehr` | sitzend, ein Unterarm wischt auf seiner Seite kurz nach außen (Ace fliegt über Bord) | E01 (Satz 62–64) |
+| `abwehr` | sitzend, ein Unterarm wischt auf seiner Seite kurz nach außen (Ace fliegt über Bord). Der Bauplan v2 zeigt drei Angriffe in drei Ganzkörper-Bildern („Schlaf“, „Essen“, „Feuer“). Die Abwehr muss darum aus `thronen` mit Gesicht `schlaf`, aus `trinken` (der freie Arm wehrt ab) und wach gegen das Feuer gehen | E01 (Satz 62–64) |
 | `lachen` | Brust hebt sich, Kopf in den Nacken, eine Hand flach auf dem Knie | E04 (Satz 72) |
-| `hand_schulter` | stehend, leicht vorgebeugt, die Hand auf Aces Seite liegt auf dessen Schulter. Die Hand folgt Aces Körper (`punktWelt(ace, …)`, am Code prüfen). In Satz 84 schiebt Ace sie weg: Die Hand löst sich, bleibt kurz offen in der Luft und sinkt dann | F03 (Satz 82–84) |
+| `hand_schulter` | stehend, leicht vorgebeugt, die Hand auf Aces Seite liegt auf dessen Schulter. Die Hand folgt Aces Körper (`punktWelt(ace, …)`, am Code prüfen). Nach Bauplan v2 kommt bei „Whitebeard“ zuerst nur die Hand ins Bild (Nahaufnahme), bei „fest“ liegt sie auf der Schulter. Bei „schlechtes“ sind beide im Bild, die Hand liegt noch. In Satz 84 („nicht“) schiebt Ace sie weg: Die Hand löst sich, bleibt kurz offen in der Luft und sinkt dann | F03 (Satz 82–84) |
 | `zustand.wind`, `windY` | Mantel, Kopftuch-Zipfel, Bartspitzen | F04, H03 |
 | `zustand.atem` | Brust hebt sich deutlich (großer Körper, langsam) | alle |
 | `zustand.hand.L/R` | `locker`, `offen`, `faust` | D04, F03 |
@@ -347,7 +351,7 @@ Sitzen: Vermutlich reicht die Motor-Funktion `sitzen` mit der Pose `stehen` als 
 
 ### 5.5 Kleidung (im Wiki prüfen)
 
-**Outfit `bord`** (F01, F02 – als Mann in Whitebeards Crew):
+**Outfit `bord`** (F01, F02, als Gast in E04 – als Mann in Whitebeards Crew):
 - weißes, etwas schmutziges Hemd, vorn ganz offen, Ärmel hochgekrempelt
 - grüne Hose, gelbe Schärpe um den Bauch
 - schwarze Stiefel, schwarzes Kopftuch
@@ -382,13 +386,13 @@ Einzelfarben: Nase und Wangen `cf7862`, Brusthaar `3a2a26`, Zahnlücke = Mundhö
 | Gesicht | Aussehen | Szene |
 |---|---|---|
 | `standard` | breites Grinsen mit Zahnlücken, Augen freundlich | F01 (Satz 76) |
-| `lachen` | Mund weit offen, Kopf im Nacken, Augen als Bögen | F01 (Satz 77) |
+| `lachen` | Mund weit offen, Kopf im Nacken, Augen als Bögen | F01 (Satz 77), Gast in E04 (Satz 75, sitzt lachend am Rand) |
 | `neutral`, `ernst`, `traurig`, `schreck` | Pflicht | Reserve |
-| `gier` | Kopf gesenkt, obere Gesichtshälfte im Schatten, nur das Augenweiß und die kleine Pupille leuchten, Mund ein schmaler Strich | F02 (Satz 79, Nahaufnahme der Augen) |
-| `hohn` | einseitiges Grinsen, eine Braue hoch, Zahnlücken sichtbar | G03 (Satz 96–98) |
+| `gier` | Kopf gesenkt, obere Gesichtshälfte im Schatten, nur das Augenweiß und die kleine Pupille leuchten, Mund ein schmaler Strich | F02 (Satz 79: bei „Teach“ hinten an der Tür im Schatten, bei „gewartet“ Nahaufnahme der Augen) |
+| `hohn` | breites, schiefes Grinsen (ein Mundwinkel höher), eine Braue hoch, Zahnlücken sichtbar | G03 (Satz 96–98; bei „Blackbeard“ Nahaufnahme des Gesichts mit breitem Grinsen) |
 | `wut` | Brauen tief, Zähne gebleckt | G03 (Satz 100) |
 
-Für `gier` ein eigener Zustand `zustand.gesichtSchatten` 0…1: ein dunkler `fleck` (Farbe `2a1c30`, Deckkraft bis 70 %) über Stirn und Augenpartie. Die Augen werden danach gezeichnet und bleiben hell. Der Übergang in die nächste Einstellung ist `zoomPunkt` auf ein Auge: Das Auge muss groß sauber aussehen.
+Für `gier` ein eigener Zustand `zustand.gesichtSchatten` 0…1: ein dunkler `fleck` (Farbe `2a1c30`, Deckkraft bis 70 %) über Stirn und Augenpartie. Die Augen werden danach gezeichnet und bleiben hell. Bei „gewartet“ sind sie groß im Bild und müssen dort sauber aussehen. Der Übergang `zoomPunkt` (Teachs Auge) steht im Bauplan v2 in der Spalte „Ein“ von F02. Er liegt also am Wechsel von F01 nach F02, nicht mitten in F02 (Schnitte in der Szene sind hart). Am Code prüfen, auf welches Bild er zielt. Zielt er auf Teach am Ende von F01 (beim Abwinken), muss dort ein Auge offen und sauber sein, nicht als Bogen wie im Gesicht `lachen`.
 
 ### 5.8 Posen und Zustände mit Szene
 
@@ -398,10 +402,10 @@ Für `gier` ein eigener Zustand `zustand.gesichtSchatten` 0…1: ein dunkler `fl
 | `essen` | die rechte Hand führt ein Kuchenstück zum Mund, die linke hält den Teller auf Bauchhöhe. Jede Hand auf ihrer Seite. Die Hand am Mund liegt mit Absicht vorn: `zustand.arm.R = 'vor'` | F01 (Satz 76) |
 | `lachen` | Bauch wackelt, Kopf im Nacken, die freie Hand klopft auf ihrer Seite auf den eigenen Bauch | F01 (Satz 77) |
 | `abwinken` | die freie Hand wedelt neben der eigenen Schulter, Handfläche nach außen, kleine Bewegung aus dem Handgelenk | F01 (Satz 77, „will nie nach oben“) |
-| `lauern` | steht halb im Dunkeln, Kopf gesenkt, Arme hängen | F02 (Satz 79) |
-| `sitzen` | sitzt breitbeinig auf Trümmern. Ein Unterarm liegt auf dem Knie, die andere Hand stützt sich auf den Oberschenkel (nicht spiegelgleich) | G03 (Satz 96) |
+| `lauern` | steht hinten an der Tür, halb im Dunkeln, Kopf gesenkt, Arme hängen | F02 (Satz 79) |
+| `sitzen` | sitzt breitbeinig auf Trümmern. Ein Unterarm liegt auf dem Knie, die andere Hand stützt sich auf den Oberschenkel (nicht spiegelgleich). Als Gast in E04 sitzt er so im Outfit `bord` auf einer Kiste oder einem Fass am Rand der Runde, Gesicht `lachen` | G03 (Satz 96), Gast in E04 (Satz 75) |
 | `hand_reichen` | eine Hand offen nach vorn zu Ace, Handfläche oben | G03 (Satz 98) |
-| `zustand.dunkel` 0…1 | schwarzer Rauch um eine Hand: 0 aus, 0,5 Rauch um die Finger, 1 die ganze Hand ist schwarz mit violettem Rand | G03 (Satz 97, 100) |
+| `zustand.dunkel` 0…1 | schwarzer Rauch um eine Hand: 0 aus, 0,5 Rauch um die Finger, 1 die ganze Hand ist schwarz mit violettem Rand | G03 (Satz 97 „Finsternis“: Nahaufnahme der Hand; Satz 100) |
 | `zustand.halt.L/R` oder `halten()` | Kuchenstück, Teller | F01 |
 | `zustand.wind` | Mantel, Haare, Tuch | G03 |
 
@@ -423,7 +427,7 @@ Für `gier` ein eigener Zustand `zustand.gesichtSchatten` 0…1: ein dunkler `fl
 - Schwer und wippend. Beim Lachen bewegt sich der Bauch, nicht die Arme.
 - `essen`: Hand mit Kuchen geht auf ihrer Seite hoch zum Mund, der Ellbogen zeigt nach außen unten. Der Teller bleibt auf der anderen Seite. Nichts kreuzt.
 - `abwinken`: klein halten, Hand zwischen Hüfte und Schulter.
-- `sitzen` in G03: nur auf einem Sitz mit sichtbarer Oberseite (Trümmerblock). Füße stehen flach, Knie zeigen nach außen.
+- `sitzen` in G03: nur auf einem Sitz mit sichtbarer Oberseite (Trümmerblock). Füße stehen flach, Knie zeigen nach außen. In E04 gilt dasselbe für die Kiste oder das Fass am Feuer.
 - Er liegt im Film nie. Der Schlag gegen Thatch (Satz 80) wird nicht mit dieser Figur gezeigt, nur als Schatten (Abschnitt 12).
 
 ### 5.12 Figurenblatt für Ali
@@ -436,7 +440,7 @@ Für `gier` ein eigener Zustand `zustand.gesichtSchatten` 0…1: ein dunkler `fl
 
 ## 6. Marco
 
-**Rolle im Film:** Whitebeards Kommandant. Er fischt Ace aus dem Wasser, gibt ihm Suppe und sagt den Satz, der Ace umstimmt: „Weil er uns Söhne nennt. Die Welt hasst uns, aber dieses Wort macht uns glücklich.“ (66).
+**Rolle im Film:** Whitebeards Kommandant. Er fischt Ace aus dem Wasser, gibt ihm Suppe und sagt den Satz, der Ace umstimmt: „Weil er uns Söhne nennt. Die Welt hasst uns, aber dieses Wort macht uns glücklich.“ (66). Nach Bauplan v2 steht er außerdem als Gast an Deck: In E03 klopft er Ace auf die Schulter, in E04 und F03 steht er bei der Crew (Alis Ja steht noch aus, Abschnitt 18, Punkt 6).
 
 ### 6.1 Datei und Aufruf (am Code prüfen)
 
@@ -491,19 +495,22 @@ Einzelfarben: Tattoo `3a3f8c`, Stoppeln `b08a5a`, Iris braun (Rand `1c1210`, Gru
 
 | Gesicht | Aussehen | Szene |
 |---|---|---|
-| `standard` | ruhig, halbe Lider, Mund leicht schief nach oben | E01 (Netz), E02 (Satz 65) |
-| `laecheln` | warm, Mund geschlossen, Augen fast zu | E02 (Satz 66, zweiter Halbsatz „glücklich“) |
-| `ernst` | Brauen gerade, Mund fest | E02 (Satz 66, „Die Welt hasst uns“) |
-| `neutral`, `wut`, `traurig`, `schreck`, `lachen` | Pflicht | Reserve |
+| `standard` | ruhig, halbe Lider, Mund leicht schief nach oben | E01 (Netz), E02 (Satz 65; Satz 66, Anfang: Nahaufnahme, er spricht), E04 (Gast, steht bei der Crew) |
+| `laecheln` | warm, Mund geschlossen, Augen fast zu | E02 (Satz 66, zweiter Halbsatz „glücklich“), E03 (Satz 69, klopft Ace auf die Schulter) |
+| `ernst` | Brauen gerade, Mund fest | E02 (Satz 66, „Die Welt hasst uns“), F03 (Gast, steht still, Kopf gesenkt) |
+| `neutral`, `wut`, `traurig`, `schreck`, `lachen` | Pflicht | Reserve (`traurig` als zweite Wahl für F03) |
+
+Satz 66 im Bauplan v2: Marco ist nur am Anfang des Satzes nah im Bild. Bei „Welt“ schneidet der Plan auf Ace, bei „Wort“ über Aces Schulter auf Whitebeard. Marco spricht weiter, ist dann aber höchstens am Bildrand. `ernst` und `laecheln` sind in E02 darum nur zu sehen, wenn er im Bild bleibt.
 
 ### 6.8 Posen und Zustände mit Szene
 
 | Pose / Zustand | Beschreibung | Szene |
 |---|---|---|
-| `stehen` | locker, Gewicht auf einem Bein, eine Hand in der Hüfte | E01, E02 |
+| `stehen` | locker, Gewicht auf einem Bein, eine Hand in der Hüfte | E01, E02; als Gast E03, E04, F03 (in F03 Kopf gesenkt, beide Hände locker unten) |
 | `netz_ziehen` | die rechte Hand zieht das Seil auf ihrer Seite in zwei bis drei langen Zügen nach oben, die linke bleibt in der Hüfte. Er zieht mit einer Hand, lässig. Das Seil läuft über die Reling; sie trägt das Gewicht | E01 (Satz 64) |
 | `reichen` | leicht vorgebeugt, eine Hand hält die Suppenschale nach vorn unten zu Ace | E02 (Satz 65) |
 | `hocken` oder Motor `sitzen` | sitzt neben Ace auf einer Kiste (Sitz mit sichtbarer Oberseite, `sitzKiste`). Ein Unterarm auf dem Knie, die andere Hand stützt hinten auf der Kiste | E02 (Satz 66) |
+| `schulter_klopfen` (Name ist ein Vorschlag) | steht neben Ace. Die Hand auf Aces Seite klopft zwei- bis dreimal kurz auf Aces Schulter, Bewegung aus dem Ellbogen. Die Hand folgt Aces Körper (`punktWelt(ace, …)` und `greifen`, am Code prüfen), damit nichts schwebt. Die andere Hand bleibt in der Hüfte. Aces Hut sitzt, Marcos Hand berührt ihn nicht | E03 (Satz 69 „Kommandant“, Halbtotale) |
 | `halten()` | Seil mit Netz, Suppenschale | E01, E02 |
 
 ### 6.9 Optionen
@@ -521,19 +528,20 @@ Keine. Die blauen Flammen aus der Vorlage braucht der Film nicht.
 - Ruhig und sparsam. Kleine Gesten.
 - `netz_ziehen`: nur ein Arm arbeitet. So kreuzt nichts. Die Schulter geht mit, der Körper lehnt sich leicht zurück.
 - `reichen`: die Schale sitzt fest in der Hand (Daumen auf dem Rand). Die andere Hand bleibt auf ihrer Seite.
-- Beim Sprechen (Satz 66) bewegt nur Marco den Mund. Ace hört zu und schaut dann zu Whitebeard.
+- Beim Sprechen (Satz 66) bewegt nur Marco den Mund. Ace hört zu, zieht die Decke enger (Mund zu) und schaut dann über die Schulter zu Whitebeard.
+- `schulter_klopfen` (E03): die Hand auf Aces Seite nehmen, nie über die eigene Körpermitte greifen. Klein und locker, kein Schlag. Erst hebt sich die Schulter, dann der Unterarm.
 
 ### 6.12 Figurenblatt für Ali
 
 - Vier Haltungen ganz: `stehen`, `netz_ziehen`, `reichen`, sitzend.
 - Vier Gesichter nah: `standard`, `laecheln`, `ernst`, `lachen`.
-- Ganzkörper neben Ace.
+- Ganzkörper neben Ace, am besten gleich in der Pose `schulter_klopfen`.
 
 ---
 
 ## 7. Thatch
 
-**Rolle im Film:** Aces Freund. Er findet die dunkle Frucht und stirbt dafür. Zu sehen nur in F02, wenige Sekunden. Einfach halten.
+**Rolle im Film:** Aces Freund. Er findet die dunkle Frucht und stirbt dafür. Groß zu sehen ist er nur in F02, wenige Sekunden. Nach Bauplan v2 ist er vorher zweimal Gast in der Deck-Crew: In E04 sitzt er am Feuer, in F01 trägt er ein Fass (Alis Ja steht noch aus, Abschnitt 18, Punkt 6). Einfach halten.
 
 ### 7.1 Datei und Aufruf (am Code prüfen)
 
@@ -578,8 +586,8 @@ Einzelfarbe: Narbe `9a3a30`. Der Hautton ist heller als bei Ace und bei Teach (`
 
 | Gesicht | Szene |
 |---|---|
-| `standard` (breites Lächeln) | F02 (Satz 78, Anfang) |
-| `lachen` (staunt und freut sich) | F02 (Satz 78, „Frucht“) |
+| `standard` (breites Lächeln) | F02 (Satz 78, Anfang), Gast in F01 (trägt ein Fass) |
+| `lachen` (staunt und freut sich) | F02 (Satz 78, „Teufelsfrucht“), Gast in E04 (Satz 75, am Feuer) |
 | `neutral`, `ernst`, `wut`, `traurig`, `schreck` | Pflicht, kommen aus dem Baukasten (am Code prüfen) |
 
 ### 7.8 Posen mit Szene
@@ -587,7 +595,11 @@ Einzelfarbe: Narbe `9a3a30`. Der Hautton ist heller als bei Ace und bei Teach (`
 | Pose | Beschreibung | Szene |
 |---|---|---|
 | `stehen` | locker | F02 |
-| `frucht_hoch` | die rechte Hand hält die dunkle Frucht neben dem Kopf hoch, auf ihrer Seite, nicht vor dem Gesicht. Die linke Hand in der Hüfte. Blick auf die Frucht | F02 (Satz 78) |
+| `frucht_hoch` | die rechte Hand hält die dunkle Frucht neben dem Kopf hoch, auf ihrer Seite, nicht vor dem Gesicht. Die linke Hand in der Hüfte. Blick auf die Frucht. Nach der Halbtotale folgt eine Nahaufnahme der Frucht: Die Hand an der Frucht muss groß sauber sein | F02 (Satz 78 „Teufelsfrucht“) |
+| Fass tragen (Gast) | trägt ein Fass fest in beiden Händen vor dem Bauch (Ausnahme mit Grund, wie in 14.3). `erstelleFass`, am Code prüfen, ob es sich tragen lässt | F01 (Hintergrund) |
+| am Feuer sitzen (Gast) | Motor `sitzen` auf Kiste oder Fass mit sichtbarer Oberseite, Krug in einer Hand, die Arme nicht spiegelgleich | E04 (Satz 75, Halbtotale) |
+
+Am Code prüfen: ob eine Figur aus `baueMensch` sitzen und ein Fass tragen kann. Geht das nicht, bekommt Thatch die zwei Haltungen in seiner Datei.
 
 Die dunkle Frucht ist ein Ding und gehört nicht in diese Figur. Sie steht im Bauplan als neu; `orte_neu.md` plant sie als `erstelleDunkleFrucht` (am Code prüfen). Thatch hält sie mit `halten(fig, 'R', d)`.
 
@@ -604,7 +616,7 @@ Keine.
 ### 7.11 Bewegung und Rücksicht
 
 - Arm mit der Frucht: Ellbogen nach außen, Hand höchstens auf Kopfhöhe neben dem Kopf.
-- **Sein Tod wird mit dieser Figur nicht gezeigt.** Er fällt nicht und liegt nicht im Bild. Satz 80 läuft nur über die Schattenwand (Abschnitt 12), die rollende Frucht und das Ruderboot.
+- **Sein Tod wird mit dieser Figur nicht gezeigt.** Er fällt nicht und liegt nicht im Bild. Satz 80 läuft nur über die Schattenwand (Abschnitt 12), die rollende Frucht und das Ruderboot. Das letzte Bild von F02 ist nach Bauplan v2 die leere Stelle an Deck.
 
 ### 7.12 Figurenblatt für Ali
 
@@ -670,7 +682,7 @@ Die Blüte ist in beiden Fassungen die einzige kräftige Farbe an ihr. Deshalb e
 
 | Gesicht | Szene |
 |---|---|
-| keines (Gegenlicht, `gesicht = 0`) | A03 |
+| keines (Gegenlicht, `gesicht = 0`) | A03, auch in der Nahaufnahme bei Satz 10 „findet“ |
 | `laecheln` (Augen zu, Sommersprossen, `gesicht = 1`) | H02, rundes Erinnerungsbild |
 
 Keine Pflicht-Gesichter. Sie spricht nicht und zeigt kein anderes Gefühl. Im Dateikopf als Ausnahme vermerken.
@@ -679,10 +691,10 @@ Keine Pflicht-Gesichter. Sie spricht nicht und zeigt kein anderes Gefühl. Im Da
 
 | Pose / Zustand | Beschreibung | Szene |
 |---|---|---|
-| `fenster` | steht am Fenster, Kopf leicht gesenkt, eine Hand auf dem Bauch, die andere am Fensterrahmen | A03 (Satz 10) |
-| `bett` | liegt im Bett, von der Seite gesehen, so wie es `orte_neu.md` (N2) baut: Kopf auf dem Kissen am Anker `bett_kopf`, Fersen bei `bett_fuss`. Körper flach, Beine in Körperrichtung. Die Bettdecke gehört zum Ort und liegt auf einer Ebene vor der Figur (Vorbild O35 `mutter_zimmer.js`). Sie verdeckt Hüfte und Beine ganz. Sichtbar sind Kopf, Haare, Schultern und ein Arm. Die offene Hand liegt auf der Decke (Anker `bett_hand`). Vorbild für das flache Liegen: Pose `am_boden` bei Ruffy (liegt auf dem Rücken, Kopf links). Der Bauplan zeigt in Satz 11 nur Garp ganz und dann die Blüte; Rouge ist dabei am Bildrand oder nur mit der Hand im Bild | A03 (Satz 11) |
+| `fenster` | steht am Fenster, Kopf leicht gesenkt, eine Hand auf dem Bauch, die andere am Fensterrahmen. Bei „findet“ zeigt der Bauplan v2 sie nah: Sie hebt den Kopf und schaut aufs Meer hinaus (Vorschlag: `zustand.blickMeer` 0…1). Sie bleibt im Gegenlicht. Der Umriss von Haar, Blüte und Schulter muss auch groß sauber sein | A03 (Satz 10: „zwanzig“ Halbtotale, „findet“ Nahaufnahme) |
+| `bett` | liegt im Bett, von der Seite gesehen, so wie es `orte_neu.md` (N2) baut: Kopf auf dem Kissen am Anker `bett_kopf`, Fersen bei `bett_fuss`. Körper flach, Beine in Körperrichtung. Die Bettdecke gehört zum Ort und liegt auf einer Ebene vor der Figur (Vorbild O35 `mutter_zimmer.js`). Sie verdeckt Hüfte und Beine ganz. Sichtbar sind Kopf, Haare, Schultern und ein Arm. Die offene Hand liegt auf der Decke (Anker `bett_hand`). Vorbild für das flache Liegen: Pose `am_boden` bei Ruffy (liegt auf dem Rücken, Kopf links). Der Bauplan v2 nennt das Bett jetzt selbst (Satz 11 „Namen“: Rouge liegt im Bett, die Decke verdeckt Hüfte und Beine). Er zeigt dabei Garp ganz und dann die Blüte nah; Rouge ist am Bildrand oder nur mit der Hand im Bild. Ob sie im Bett liegt, fragt der Bauplan Ali noch (Abschnitt 18; Empfehlung: ja) | A03 (Satz 11) |
 | `zustand.handSinkt` 0…1 | die offene Hand sinkt langsam auf die Decke, die Finger öffnen sich | A03 (Satz 11, „stirbt“) |
-| `zustand.bluete` 0…1 | die Blüte löst sich und fällt | A03 (Satz 11) |
+| `zustand.bluete` 0…1 | die Blüte löst sich und fällt. Der Bauplan v2 zeigt sie dabei nah. Liegt sie danach am Boden, ist das das Ding D9 aus `orte_neu.md` (nur wenn nötig) | A03 (Satz 11) |
 | `brust` | Kopf und Schultern, leicht geneigt, Blüte im Haar | H02 (Erinnerungsbild) |
 
 ### 8.9 Optionen
@@ -704,7 +716,7 @@ Keine Pflicht-Gesichter. Sie spricht nicht und zeigt kein anderes Gefühl. Im Da
 
 ### 8.12 Figurenblatt für Ali
 
-Zwei Bilder reichen: `fenster` im Gegenlicht (ganz) und das runde Erinnerungsbild mit Blüte und Sommersprossen. Dazu die Frage an Ali, ob das Gesicht im Erinnerungsbild so sichtbar sein soll.
+Zwei Bilder reichen: `fenster` im Gegenlicht (ganz) und das runde Erinnerungsbild mit Blüte und Sommersprossen. Dazu die Frage an Ali, ob das Gesicht im Erinnerungsbild so sichtbar sein soll (Empfehlung wie im Bauplan v2: leicht sichtbar, Augen zu).
 
 ---
 
@@ -735,9 +747,10 @@ Roger, die Whitebeard-Wolke, der Marine-Chef, Sabos Vater, die Schattenwand in F
 - **Gesichter:** keine. **Posen:** keine.
 - **Am Handy erkennbar:** 1. Schnurrbart-Spitzen, 2. breite Mantelschultern, 3. die riesige Größe über dem kleinen Kind.
 - **Bewegung:** sehr langsam, wie echte Wolken. Der Zerfall beginnt am Rand, der Kopf löst sich zuletzt.
+- **Achtung Takt:** Im Bauplan v2 steht der Himmel in A02 nur kurz im Bild (in der Schätzung 1,6 s von „Roger“ bis „stirbt“). Die Gestalt muss in dieser Zeit lesbar sein. Darum startet `zustand.form` dort nicht bei 0, sondern schon weit oben (Startwert 0,5). Bei „stirbt“ schneidet der Plan auf Aces Gesicht. Ob der Zerfall noch im Himmel-Bild beginnt oder hinter Ace am Himmel läuft, klärt der Szenen-Chat. In C06 steht das Bild länger (Halbtotale mit Nachlauf).
 - **Für Ali:** ein Bild aus A02 (Kind von hinten, Gestalt am Himmel) und ein Bild mitten im Zerfall.
 
-Der „riesige Schatten in den Wolken“ für Whitebeard in D02 (Satz 52) ist ein zweiter Wolkenschatten. Er nutzt denselben Baustein mit `wer: 'whitebeard'`: Umriss mit Kopftuch und dem Halbmond-Schnurrbart. So sieht der Zuschauer den Bart schon, bevor Whitebeard in D04 kommt. Unterschied zu Roger: glatter Kopf ohne Haar, der Bart ein dicker Halbmond, der breiter ist als der Kopf, keine Kragenspitzen. Der Umriss muss zur Figur aus Abschnitt 4 passen (mit Chat A abgleichen).
+Der „riesige Schatten in den Wolken“ für Whitebeard in D02 (Satz 52) ist ein zweiter Wolkenschatten. Er nutzt denselben Baustein mit `wer: 'whitebeard'`: Umriss mit Kopftuch und dem Halbmond-Schnurrbart. So sieht der Zuschauer den Bart schon, bevor Whitebeard in D04 kommt. Unterschied zu Roger: glatter Kopf ohne Haar, der Bart ein dicker Halbmond, der breiter ist als der Kopf, keine Kragenspitzen. Der Umriss muss zur Figur aus Abschnitt 4 passen (mit Chat A abgleichen). Auch diese Totale ist nach Bauplan v2 kurz (höchstens rund 1,5 s): Der Schatten ist schon fast fertig geformt, wenn der Schnitt kommt.
 
 ## 11. Marine-Chef (Schatten) und Sabos Vater
 
@@ -754,17 +767,17 @@ Der „riesige Schatten in den Wolken“ für Whitebeard in D02 (Satz 52) ist ei
   - eine Hand hält den Hörer der Sprech-Schnecke vor den Mund
 - **Farben:** Schatten `1c2238`, heller Rand zum Licht `50536a`. Zwei kleine weiße Kreise für die Brillengläser (`ffffff`, 80 % Deckkraft). Mehr Farbe nicht.
 - **Zustände:** `zustand.sprech` 0…1 (der Kopf nickt leicht im Takt), `zustand.arm` (Hörer zum Mund). Kein sichtbarer Mund.
-- **Die Sprech-Schnecke** selbst ist ein Ding in Farbe und wird nah gezeigt. Sie fehlt im Katalog und im Bauplan (siehe Abschnitt 15).
+- **Die Sprech-Schnecke** selbst ist ein Ding in Farbe und wird nah gezeigt. Sie fehlt im Katalog. Der Bauplan v2 führt sie bei den neuen Kleinteilen (siehe auch Abschnitt 15).
 - **Am Handy erkennbar:** 1. Möwe auf der Kappe, 2. Zopfbart, 3. Mantel mit Schulterstücken.
 - **Bewegung:** fast still. Nur der Arm mit dem Hörer und der Mantel im Wind.
 - **Für Ali:** ein Bild aus H02 mit Gerüst, Ace und Schatten.
 
 ### 11.2 Sabos Vater
 
-- **Szene:** C02 (Satz 32 „zurück“ → eine Hand im feinen Ärmel packt Sabos Arm, Sabo schaut zurück).
-- **Datei und Aufruf:** `erstelleSchatten(stil, { wer: 'vater', … })` für den Rücken-Schatten. Die Hand ist ein eigenes kleines Teil in Farbe im selben Baustein: `zustand.hand` 0…1 (am Code prüfen).
+- **Szene:** C02, nach Bauplan v2 am Müllberg (N3, ohne Feuer, Abend) statt an Dadans Hütte. Ali muss dazu noch Ja sagen (Abschnitt 18; Empfehlung: ja). Ablauf in Satz 32: „Adligen“ → Sabo nah, er dreht den Kopf. „Vater“ → der Rücken-Schatten des Vaters fällt über ihn. „zurück“ → eine Hand im feinen Ärmel packt Sabos Arm, Sabo schaut zurück, Ace streckt die Hand aus. Im Bild sind nur Sabo, Ace und der Vater (Schatten und Hand).
+- **Datei und Aufruf:** `erstelleSchatten(stil, { wer: 'vater', … })` für den Rücken-Schatten. Die Hand ist ein eigenes kleines Teil in Farbe im selben Baustein: `zustand.hand` 0…1 (am Code prüfen). Für „Vater“ dazu ein Zustand, mit dem sich der Schatten über Sabo schiebt (Vorschlag: `zustand.faellt` 0…1).
 - **Größe:** Erwachsener, rund 1,80 m. Neben Sabo als Kind (rund 1127 px) ragt er bis über den Bildrand. Man sieht nie sein Gesicht.
-- **Abweichung vom Bauplan:** Der Bauplan nennt „Baukasten“. Eine ganze Baukasten-Figur müsste ihr Gesicht verstecken, und Figuren dürfen nicht angeschnitten werden. Darum hier nur Schatten und Hand. Das ist weniger Arbeit und hält die Regel ein.
+- **Keine Abweichung mehr:** Der Bauplan v1 nannte „Baukasten“. Der Bauplan v2 plant wie diese Datei einen Rücken-Schatten und eine Hand in Farbe. Grund: Eine ganze Baukasten-Figur müsste ihr Gesicht verstecken, und Figuren dürfen nicht angeschnitten werden. Schatten und Hand sind weniger Arbeit und halten die Regel ein.
 - **Rücken-Schatten (im Wiki prüfen):** hoher Zylinder, steifer Mantel mit eckigen Schultern, gerader Stock. Er steht mit dem Rücken zur Kamera (Rückenbilder gibt es nur als Schattenriss).
 - **Die Hand (in Farbe, nah; Ärmel und Schmuck angenommen, im Wiki prüfen):**
   - blasse, gepflegte Hand, Handrücken zu sehen, Finger umschließen Sabos Unterarm ganz
@@ -793,17 +806,18 @@ Der Bauplan zeigt den Mord nur als Schatten an der Wand. Dafür braucht es zwei 
 
 - **Thatch-Schatten:** Umriss mit der großen Haartolle, in einer Hand die Frucht (runder Umriss mit Stiel).
 - **Teach-Schatten:** runder, breiter Umriss mit Kopftuch-Knoten und wirren Locken. Deutlich größer als der Thatch-Schatten.
-- **Ablauf:** Die Laterne pendelt, beide Schatten schwanken mit (`zustand.schwank`). Der große Schatten wächst hinter dem kleinen hoch (`zustand.nah` 0…1). Dann Schnitt auf die Frucht, die über die Planken rollt.
+- **Ablauf:** Die Laterne pendelt, beide Schatten schwanken mit (`zustand.schwank`). Der große Schatten wächst hinter dem kleinen hoch (`zustand.nah` 0…1). Dann Schnitt auf die Frucht, die über die Planken rollt. Danach kommen die Totale mit dem Ruderboot und zum Schluss die leere Stelle an Deck.
 - **Nicht zeigen:** keinen Schlag, keine Waffe im Umriss, keinen fallenden Körper. Der dumpfe Ton kommt beim Schnitt.
 - **Farbe:** Schatten `1a1622` mit 80 % Deckkraft auf der Holzwand, Rand weich über eine zweite, etwas größere Fläche mit 35 %.
 - **Ruderboot (Satz 80, Totale):** Im Boot sitzt derselbe Teach-Umriss klein und dunkel, zwei Ruder in den Händen. Das Ruderboot gibt es (`erstelleRuderboot` in `schiffe_plus.js`, Katalog S7).
-- **Für Ali:** ein Probebild. Der Bauplan nennt die Stelle ausdrücklich als offen („braucht Alis Blick“).
+- **Für Ali:** ein Probebild. Der Bauplan v2 führt die Stelle unter den Probebildern für Ali (Abschnitt 7a, Punkt 11).
 
 ### 12.2 Schatten an der Bretterwand (B05, Satz 24)
 
-- Der Bauplan zeigt die Hafenpiraten in B05 nur als große Schatten an der Bretterwand, Ruffy klein von hinten.
-- **Das gibt es schon:** Ort `orte/muellberg_schuppen.js` mit `teil: 'schatten'` (nahe Schattenwand, Lampenlicht, Anker `schattenwand`) und `bruch` für die brechende Wand. Keine neue Figur bauen.
-- **Am Code prüfen:** Laut Dateikopf zeigt die vorhandene Schattenwand eine ausholende Faust und den hängenden Jungen. Der Bauplan dieses Films beschreibt nur „große Schatten“. Am Einzelbild ansehen, ob das Bild so in diesen Film passt, und Ali zeigen. Die Regel bleibt: kein Schlag im Bild, kein verletztes Kind.
+- Der Bauplan zeigt die Hafenpiraten in B05 nur als große Schatten an der Bretterwand (Satz 24 „Piraten“). Danach kommt Ruffys Gesicht nah (trotzig, keine Wunde, kein Schmerzgesicht). Ruffy von hinten gibt es im Bauplan v2 nicht.
+- **Das gibt es schon:** Ort `orte/muellberg_schuppen.js` mit `teil: 'schatten'` (nahe Schattenwand, Lampenlicht, Anker `schattenwand`) und `bruch` für die brechende Wand. Bleibt die fertige Wand, braucht es keine neue Figur.
+- **Am Code prüfen:** Laut Dateikopf zeigt die vorhandene Schattenwand eine ausholende Faust und den hängenden Jungen. Der Bauplan dieses Films beschreibt nur „große Schatten“. Am Einzelbild ansehen, ob das Bild so in diesen Film passt, und Ali zeigen (Probebild, Bauplan v2, Abschnitt 7a, Punkt 11). Die Regel bleibt: kein Schlag im Bild, kein verletztes Kind.
+- **Empfehlung des Bauplans v2:** eigene, ruhigere Schatten statt der fertigen Wand. Ali entscheidet. Sagt Ali Ja, kommen ruhige Umrisse der Hafenpiraten dazu: stehende Männer, keine ausholende Faust, kein hängender Junge. Wer sie baut und ob sie im Ort oder im Schatten-Baustein liegen, ist noch nicht festgelegt (mit dem Ort-Chat klären).
 
 ### 12.3 Schattenrisse von hinten
 
@@ -811,18 +825,20 @@ Es gibt nur die Vorderansicht der Figuren. Wer von hinten zu sehen ist, ist ein 
 
 | Szene | Wer | Stand |
 |---|---|---|
-| A02 (Satz 6) | Ace als Kind allein am Klippenrand, Fäuste geballt | Faden `klippe(b)` zeigt laut Heft 03 zwei Kinder. Am Code prüfen, ob er ein Kind allein kann |
-| B02 (Satz 15–17) | Garp und Ace als Kind sitzen am Rand | am Code prüfen, ob `klippe(b)` einen Erwachsenen neben dem Kind kann; sonst ein neuer Umriss für Garp (breit, Mantel über den Schultern) |
-| C05 (Satz 39–42) | Ruffy und Ace als Kinder | `klippe(b)` passt direkt |
-| E03 (Satz 68) | Ace erwachsen, steht vor dem Segel mit dem Zeichen (Ort `whitebeard_deck.js`, Teil `segel`, Anker `vor_segel` laut `orte_neu.md`) | **neu:** `erstelleSchatten(stil, { wer: 'ace_ruecken', … })` (am Code prüfen) |
+| A02 (Satz 6 „Sohn“) | Ace als Kind allein am Klippenrand, Fäuste geballt. Danach folgt eine Nahaufnahme der Fäuste: Sie müssen im Umriss klar als Fäuste lesbar sein | nach Bauplan v2 eine eigene Funktion in der Hilfsdatei des Films. `klippe(b)` zeigt laut Heft 03 zwei Kinder |
+| B02 (Satz 17 „Merk“; davor sind beide von vorn zu sehen) | Garp und Ace als Kind sitzen am Rand | eigene Funktion des Films, mit einem Umriss für Garp (breit, Mantel über den Schultern). Am Code prüfen, ob `klippe(b)` die Besetzung wechseln kann |
+| C05 (Satz 42 „das“; davor von vorn) | Ruffy und Ace als Kinder | `klippe(b)`, wenn sie passt (am Code prüfen); sonst die eigene Funktion des Films |
+| E03 (Satz 68 „Rücken“) | Ace erwachsen mit Hut, steht vor dem Segel mit dem Zeichen (Ort `whitebeard_deck.js`, Teil `segel`, Anker `vor_segel` laut `orte_neu.md`) | **neu:** `erstelleSchatten(stil, { wer: 'ace_ruecken', … })` (am Code prüfen) |
 
 **Ace als Schattenriss (E03):**
 
-- Umriss: zerzaustes Haar bis zum Nacken, breite Schultern, schmale Hüfte, knielange Shorts, Stiefel. Ohne Hut auf dem Kopf (den Hut bekommt er erst in Satz 69). Arme hängen leicht angewinkelt, Fäuste locker.
-- Größe: wie Ace, rund 1570 px im Maßstab der Figuren.
-- Farbe: `1a1622`, 85 % Deckkraft, ohne Kontur. Das Segel dahinter ist hell, das Zeichen groß darüber und daneben sichtbar. Der Umriss verdeckt höchstens das untere Drittel des Zeichens.
+- Umriss: Hut mit breiter Krempe auf dem Kopf, darunter zerzaustes Haar bis zum Nacken, breite Schultern, schmale Hüfte, knielange Shorts, Stiefel. Nach Bauplan v2 trägt Ace den Hut ab D01, er sitzt die ganze Szene E03. Der Schattenriss trägt ihn also auch. Arme hängen leicht angewinkelt, Fäuste locker.
+- Größe: wie Ace, rund 1570 px bis zum Scheitel, mit Hut bis rund 1900 px im Maßstab der Figuren.
+- Farbe: `1a1622`, 85 % Deckkraft, ohne Kontur. Das Segel dahinter ist hell, das Zeichen groß darüber und daneben sichtbar. Der Umriss verdeckt auch mit Hut höchstens das untere Drittel des Zeichens (am Probebild prüfen).
 - Bewegung: Atem, Haare im Wind (`zustand.wind`), Kopf hebt sich langsam zum Zeichen.
 - Die Einstellung ist eine kurze Totale (höchstens 1,5 s).
+
+**Über die Schulter (ÜS):** Der Bauplan v2 hat vier solche Einstellungen: A01 (über Ace als Kind auf die Männer), B02 und H01 (über Garp auf Ace), E02 (über Ace auf Whitebeard hinten). Die Schulter vorn ist von hinten gesehen. Nach der Regel oben ist sie also ein dunkler Schattenriss am Bildrand. Am Code prüfen, wie ruffyleben01 solche Bilder löst. Braucht es eigene Umrisse, gehören sie in den Schatten-Baustein: Garp (deckt sich mit dem Garp-Umriss für B02), Ace als Kind, Ace mit Decke.
 
 ---
 
@@ -830,56 +846,59 @@ Es gibt nur die Vorderansicht der Figuren. Wer von hinten zu sehen ist, ist ein 
 
 ### 13.1 Marine-Bote (D02)
 
-- **Szene:** D02. Satz 49 „Platz“ → der Bote hält einen Brief mit Siegel hin. Satz 50 „ab“ → der Brief verbrennt in Aces Hand. Danach zeigt Ace zum Horizont.
+- **Szene:** D02, an Deck von Aces Schiff (Schiff S3). Satz 49 „Platz“ → der Bote hält einen Brief mit Siegel hin (Halbtotale mit Ace). Satz 49 „Samurai“ → Ace nah, er schaut auf den Brief. Satz 50 „ab“ → der Brief verbrennt in Aces Hand. Danach zeigt Ace zum Horizont.
 - **Wiederverwenden:** `erstelleMarine(stil, { x, y, massstab, nr })` aus `flach2d/figur_marine_plus.js` (Katalog F6.1). 1,80 m = rund 1530 px. Posen laut Katalog: `stehen`, `zielen`, `rennen`, `umfallen`, `salut`. Gesichter `standard`, `neutral`, `ernst`, `wut`, `traurig`, `schreck`, `lachen`.
 - **Welche `nr`:** einen ruhigen, schmalen Soldaten wählen (am Blatt der sechs Varianten aussuchen). Nicht dieselbe `nr`, die später in H02–I01 groß im Bild ist.
 - **Am Code prüfen:** ob Gewehr und Säbel abschaltbar sind. Ein Bote mit Gewehr im Anschlag wirkt falsch. Geht es nicht: kleine neue Datei `figur_marinebote_plus.js` aus `hilf_mensch_plus.js` mit denselben Farben (`weiss f3f1ea`, `marineBlau 1d3d78`, `tuchBlau 3d7ad0`), ohne Gewehr, mit Umhängetasche und einem weißen Mantel über den Schultern als Zeichen für „Offizier“.
-- **Ablauf:** `salut` → der Arm senkt sich → die andere Hand reicht den Brief auf ihrer Seite nach vorn (`greife`, Brief mit `halten`). Beim Verbrennen: `schreck`, ein halber Schritt zurück, beide Hände leicht hoch neben den Schultern, die eine etwas früher und höher als die andere.
+- **Ablauf:** `salut` → der Arm senkt sich → die andere Hand reicht den Brief auf ihrer Seite nach vorn (`greife`, Brief mit `halten`). Beim Verbrennen: `schreck`, ein halber Schritt zurück, beide Hände leicht hoch neben den Schultern, die eine etwas früher und höher als die andere. Nach Bauplan v2 ist der Bote nur in der Halbtotale zu Satz 49 sicher im Bild. Das Verbrennen zeigt der Plan nah an Aces Hand. Die Reaktion des Boten ist darum Reserve für den Fall, dass er danach am Bildrand steht.
 - **Am Handy erkennbar:** weiße Uniform, blaues Halstuch, Kappe mit Schriftzug. Dazu der Brief mit rotem Siegel.
 - **Für Ali:** kein eigenes Blatt nötig, die Figur ist abgenommen. Ein Szenenbild aus D02 reicht.
 
 ### 13.2 Spade-Crew (D01, D04)
 
-- **Szenen:** D01 (2–3 Leute jubeln im Hintergrund am Schiff, Flagge mit Pik), D04 (dieselben fliehen hinter der Feuerwand).
+- **Szenen:** D01 (2–3 Leute jubeln bei „Spade“ im Hintergrund an Deck von Schiff S3, Flagge mit Pik), D04 (dieselben fliehen bei „fliehen“ hinter der Feuerwand, eigene Halbtotale). Danach ziehen sie als Teil der Deck-Crew mit (Abschnitt 14).
 - **Weg A, wiederverwenden:** `erstelleShanksCrew(stil, { nr })` aus `flach2d/figur_shankscrew_plus.js` mit `nr` 3 (kleiner breiter Matrose mit blauem Kopftuch), 4 (langer Dürrer mit Dreispitz) und 5 (kugeliger Smutje). Diese drei sind namenlose Piraten und kommen in diesem Film sonst nicht vor. Posen: `stehen`, `aufschreien`, `lachen_krug`, `zeigen`. Kein Neubau.
-  - Nicht nehmen: die Hafenpiraten (sie sind die Fremden in A01 und I07 und die Piraten in B05 und C03) und die Bergräuber, die in B01 und C02 bei Dadan stehen. Sonst sieht der Zuschauer dieselben Gesichter in zwei Rollen.
+  - Nicht nehmen: die Hafenpiraten (sie sind die Fremden in A01 und I07 und die Piraten in B05 und C03) und die Bergräuber, die in B01 bei Dadan stehen (C02 spielt nach Bauplan v2 am Müllberg, ohne Dadan und ohne Räuber). Sonst sieht der Zuschauer dieselben Gesichter in zwei Rollen.
   - Zwei Nachteile: Wer den Film ruffyleben01 kennt, hat die drei als Shanks' Leute gesehen. Und `nr` 5 ist ein Koch in Weiß; auf Whitebeards Deck steht er dann neben Thatch, der auch wie ein Koch aussieht. Für das Deck `nr` 5 weglassen oder weit weg von Thatch stellen.
 - **Weg B, Baukasten:** neue Datei `flach2d/figur_spadecrew_plus.js` aus `hilf_mensch_plus.js`, `erstelleSpadeCrew(stil, { x, y, massstab, nr })` mit drei Aussehen (am Code prüfen):
   - `nr` 0: schlanker Mann mit hellblauem welligem Haar und schwarzer Augenmaske (Aces Vize aus der Vorlage, im Wiki prüfen), dunkle Jacke
   - `nr` 1: breiter Mann mit Kopftuch und Weste, nackte Arme
   - `nr` 2: junge Frau mit langem Zopf, Hemd und Schärpe
   - Farben als Startwerte: Haar hellblau `7ab8e0` / `486a85` / `6497b8` / `2a3c4d` / `bcdcf0`, Hemd blau `3d6aa8` / `263f66` / `32578a` / `17243b` / `9eb4d4`, Weste braun `8a5a30` / `513623` / `714a27` / `2f1f17` / `c4ac98`. Hauttöne aus dem Baukasten, je Person verschieden.
-- **Empfehlung:** Weg A. Die Crew ist nur klein im Hintergrund. Weg B nur, wenn Ali Aces Vize erkennbar haben will.
-- **Posen im Film:** D01 jubeln (Arme hoch ist hier erlaubt, versetzt, nicht spiegelgleich). D04 rennen weg (Motor `rennen`), Gesicht `schreck`, ein Blick zurück zu Ace.
+- **Empfehlung:** Weg A, wie im Bauplan v2 (Ali entscheidet, Abschnitt 18, Punkt 5). Die Crew ist meist klein im Hintergrund. Nur in D04 hat sie eine eigene Halbtotale („fliehen“). Weg B nur, wenn Ali Aces Vize erkennbar haben will.
+- **Posen im Film:** D01 jubeln (Arme hoch ist hier erlaubt, versetzt, nicht spiegelgleich). D04 rennen weg (Motor `rennen`), Gesicht `schreck`, ein Blick zurück zu Ace. In der Halbtotale sind Gesichter und Laufbewegung gut zu sehen: am Einzelbild groß prüfen.
 - **Für Ali:** ein Szenenbild aus D01.
 
 ### 13.3 Angreifer mit Säbel (D01, Satz 47)
 
-- **Szene:** D01, Satz 47 „Klingen“ → ein Säbel fährt durch Aces Flammen-Schulter (Ganzkörper). Der Bauplan nennt keinen Angreifer. Ein Säbel ohne Hand darf nicht durchs Bild fliegen (Regel: nichts bewegt sich ohne Hand).
-- **Weg A:** `erstelleBandit(stil, { x, y, massstab, nr })` aus `flach2d/figur_bandit_plus.js` (Katalog F2.9) mit der vorhandenen Pose `drohen` (Säbel hoch). Eine `nr` wählen, die in B01 und C02 nicht bei Dadan steht, zum Beispiel `nr` 5 (Riese mit blondem Zopf und Augenklappe). Im Film ist er ein fremder Pirat. Am Code prüfen, ob jede `nr` den Säbel trägt.
+- **Szene:** D01, Satz 47 „Klingen“ → ein Säbel fährt durch Aces Flammen-Schulter (Ganzkörper). Der Bauplan v2 nennt den Angreifer jetzt in der Spalte „Figuren“ und in seiner Liste (`erstelleBandit`, Pose `drohen`). Ein Säbel ohne Hand darf nicht durchs Bild fliegen (Regel: nichts bewegt sich ohne Hand).
+- **Weg A:** `erstelleBandit(stil, { x, y, massstab, nr })` aus `flach2d/figur_bandit_plus.js` (Katalog F2.9) mit der vorhandenen Pose `drohen` (Säbel hoch). Eine `nr` wählen, die in B01 nicht bei Dadan steht, zum Beispiel `nr` 5 (Riese mit blondem Zopf und Augenklappe). Im Film ist er ein fremder Pirat. Am Code prüfen, ob jede `nr` den Säbel trägt.
 - **Weg B:** `erstelleMarine` (Säbel an der Hüfte laut Katalog). Dann fehlen die Pose für den Hieb und der Säbel in der Hand (am Code prüfen). Passt zur Geschichte, weil in Satz 47 danach Schiffe brennen.
+- **Empfehlung des Bauplans v2:** Weg A, ein fremder Pirat. Ali entscheidet (Abschnitt 18, Punkt 8).
 - **Ablauf:** ausholen auf der eigenen Seite → Hieb schräg nach unten durch die Schulter aus Flammen → `schreck`, weil die Klinge nichts trifft. Der Hieb über die Gelenkwinkel, nicht über den Handpunkt.
 - **Rücksicht:** keine Wunde, kein Blut. Die Schulter ist in diesem Moment Feuer (`zustand.flammen` bei Ace).
 - **Für Ali:** ein Szenenbild aus D01.
 
 ## 14. Whitebeards Deck-Crew und die Piraten-Menge
 
-Diese Leute stehen im Bauplan in sechs Szenen an Deck und einmal als Menge. Sie haben keinen Katalog-Eintrag und stehen in keiner Bau-Liste. Ohne sie fehlt in E03 der Jubel und in E04 das Bild zu Satz 75 „Du hast eine Familie“.
+Diese Leute stehen im Bauplan in sechs Szenen an Deck und einmal als Menge. Sie haben keinen Katalog-Eintrag. Der Bauplan v2 führt sie jetzt in seiner Liste (Abschnitt 2: Deck-Crew und Piraten-Menge) und verweist für die Leute je Szene auf 14.1. Ohne sie fehlt in E03 der Jubel und in E04 das Bild zu Satz 75 „Du hast eine Familie“.
 
 ### 14.1 Was die Crew in jeder Szene tut
 
 | Szene | Handlung | Wie nah | Leute |
 |---|---|---|---|
-| E01 | lacht über Aces Angriffe | Hintergrund | 3–4 |
-| E02 | sitzt am Feuer | Hintergrund, klein | 3–4 |
-| E03 (Satz 69) | jubelt; eine Hand setzt Ace den Hut auf | Halbtotale | 5–6 |
-| E04 (Satz 75) | sitzt am Feuer, Ace mittendrin, Krüge | Halbtotale, das Bild für „Familie“ | 5–6 |
-| F01 | trägt Fässer | Hintergrund | 2–3 |
-| F03 | steht still, Köpfe gesenkt | Hintergrund | 4–5 |
+| E01 | lacht über Aces Angriffe | Hintergrund | 3–4. Marco ist in der Szene eine eigene Figur |
+| E02 | sitzt am Feuer | Hintergrund, klein | 3–4. Marco ist in der Szene eine eigene Figur |
+| E03 (Satz 69) | steht bei „Du“ um Ace, jubelt bei „Kommandant“. Marco klopft Ace auf die Schulter. Keine Hut-Übergabe: Ace trägt den Hut die ganze Szene | Halbtotale | 5–6, dazu Marco |
+| E04 (Satz 75) | sitzt am Feuer, Ace mittendrin, Krüge | Halbtotale, das Bild für „Familie“. Danach eine Nahaufnahme von Ace mittendrin | 5–6 mit Marco, Thatch und Teach |
+| F01 | trägt Fässer | Hintergrund | 2–3 mit Thatch |
+| F03 | steht still, Köpfe gesenkt | Hintergrund | 4–5 mit Marco |
+
+Die Zahlen und die Gäste stehen so in der Spalte „Figuren“ des Bauplans v2.
 
 ### 14.2 Wer das ist
 
-- **Die neuen Figuren als Gäste, ohne Mehrarbeit:** Marco steht in E03, E04 und F03 mit an Deck. Thatch sitzt in E04 am Feuer und trägt in F01 ein Fass. Teach sitzt in E04 lachend am Rand. So kennt der Zuschauer Thatch und Teach schon, bevor F02 kommt. Das ändert kein Wort im Skript, aber die Spalte „Figuren“ im Bauplan. Darum vorher mit dem Bauplan-Chat und Ali klären.
+- **Die neuen Figuren als Gäste, ohne Mehrarbeit:** Marco steht in E03, E04 und F03 mit an Deck. Thatch sitzt in E04 am Feuer und trägt in F01 ein Fass. Teach sitzt in E04 lachend am Rand. So kennt der Zuschauer Thatch und Teach schon, bevor F02 kommt. Das ändert kein Wort im Skript. Der Bauplan v2 hat die Gäste in die Spalte „Figuren“ und in seine Liste eingetragen. Alis Ja steht noch aus (Bauplan v2, Abschnitt 7a, Frage 7; Empfehlung: ja).
 - **Aces eigene Leute:** die Spade-Crew aus 13.2. Das passt zur Geschichte: Aces Leute gehen mit ihm zu Whitebeard.
 - **Zwei bis drei Matrosen dazu:** neue kleine Datei `flach2d/figur_deckcrew_plus.js` aus `hilf_mensch_plus.js`, `erstelleDeckCrew(stil, { x, y, massstab, nr })` (am Code prüfen), oder die Spade-Datei um drei Aussehen erweitern. Aussehen einfach und klar verschieden: ein Großer mit Bart und Weste, ein Schmaler mit Kopftuch, eine Frau mit kurzem Haar und Jacke. Farben wie bei der Spade-Crew, Hauttöne je Person verschieden.
 - **Tiefe dahinter:** Ferne, kleine Leute zeichnet der Ort selbst (`orte_neu.md`, Deck, Ebene 36). Eine Menge braucht es an Deck darum nicht. Die Figuren aus diesem Abschnitt sind die Leute, die nah im Bild lachen, jubeln, sitzen und tragen.
@@ -890,7 +909,7 @@ Diese Leute stehen im Bauplan in sechs Szenen an Deck und einmal als Menge. Sie 
 - **Am Feuer sitzen:** Motor `sitzen` auf Kisten und Fässern mit sichtbarer Oberseite (`sitzKiste`). Krug in der Hand: Bierkrug (Katalog D10) mit `halten`.
 - **Fässer tragen:** `erstelleFass` gibt es in `schiffe_plus.js` (Katalog S9). Am Code prüfen, ob es sich tragen lässt (`halten`, `mitGewicht`). Das Fass sitzt fest in beiden Händen vor dem Bauch; das ist eine Ausnahme mit Grund.
 - **Still stehen (F03):** `stehen`, Kopf gesenkt, Gesicht `traurig` oder `ernst`, Hände locker neben den Hüften.
-- **Hut aufsetzen (E03):** Faden `hutHand(b, geber, nehmer, …)`. Geber ist ein Crew-Mitglied oder Marco, nicht Whitebeard (er sitzt). Heft 03 zeigt den Faden nur mit dem Strohhut (Shanks und Ruffy). Am Code prüfen, ob er Aces orangen Hut kann. Den Hut als Ding plant `orte_neu.md` als `erstelleAceHut`.
+- **Schulterklopfen statt Hut (E03):** Nach Bauplan v2 gibt es in E03 keine Hut-Übergabe. Ace trägt den Hut ab D01, er sitzt die ganze Szene. Der Faden `hutHand` entfällt für diesen Film. Dafür klopft Marco Ace bei „Kommandant“ auf die Schulter (Pose `schulter_klopfen` in 6.8). Ace hebt die Faust und grinst. Aces Hut als Ding (D8, in `orte_neu.md` als `erstelleAceHut` geplant) kommt nach Bauplan v2 nur noch in G03 und I06 vor.
 
 ### 14.4 Piraten-Menge (H04)
 
@@ -902,25 +921,27 @@ Das ist eine eigene Aufgabe für den Chat, der die Baukasten-Figuren macht (Chat
 
 ## 15. Dinge, die diese Figuren in der Hand haben und die noch fehlen
 
-Diese Datei beschreibt nur Figuren. Beim Durchgehen sind aber Dinge aufgefallen, die im Bauplan (Abschnitt 2) nicht als neu stehen und im Katalog fehlen. Inzwischen nimmt `orte_neu.md` sie auf (Dinge D1 bis D9 und die Liste danach) und teilt sie einem Chat zu. Maßgeblich für Datei und Aufruf der Dinge ist `orte_neu.md`. Hier steht nur, wer was hält:
+Diese Datei beschreibt nur Figuren. Beim Durchgehen sind aber Dinge aufgefallen, die im Bauplan v1 nicht als neu standen und im Katalog fehlen. Inzwischen nimmt `orte_neu.md` sie auf (Dinge D1 bis D9 und die Liste danach) und teilt sie einem Chat zu. Der Bauplan v2 führt sie jetzt auch (Abschnitt 2: Dinge D1 bis D9 und Kleinteile). Maßgeblich für Datei und Aufruf der Dinge ist `orte_neu.md`. Hier steht nur, wer was hält:
 
 | Ding | Wer hält es | Szene |
 |---|---|---|
-| Brief mit Siegel | Marine-Bote, Ace; Ace als Kind | D02, C04 |
-| Kuchenstück und Teller | Teach | F01 |
-| Suppenschale | Marco | E02 (Helfer `schale` wie oben; am Code prüfen, ob die Farbe wählbar ist, sonst ist die Schale rot wie die Sake-Schalen) |
-| Seil mit Fischernetz | Marco | E01 |
+| Brief mit Siegel (D6) | Marine-Bote, dann Ace | D02 |
+| Brief schlicht (D6, schlichte Fassung) | Ace als Kind | C04 (Satz 38, an der Klippe) |
+| Dunkle Frucht (D1) | Thatch | F02 |
+| Kuchenstück und Teller (D2) | Teach | F01 |
+| Suppenschale (D3) | Marco | E02 (Helfer `schale` wie oben; am Code prüfen, ob die Farbe wählbar ist, sonst ist die Schale rot wie die Sake-Schalen) |
+| Seil mit Fischernetz (D4) | Marco | E01 |
 | Große Trinkschale | Whitebeard | E01, E02 (Helfer `schale(T, p, r, fuell, w)` in `hilf_brueder_plus.js` mit großem Radius, am Code prüfen) |
 | Bisento (langer Stab mit Klinge) | Whitebeard | H03 (in der Figur als Option `waffe` vorgesehen) |
 | Sprech-Schnecke | Marine-Chef | H02 |
 | Tuchbündel mit kleiner Faust | Garp | A03, B01 |
-| Decke, Rucksack | Ace | E02, F03 |
+| Decke, Rucksack (D7) | Ace | E02, F03 |
 | Bettdecke | Rouge | A03 (gehört zum Ort `geburtsinsel.js`, Ebene 72 vor der Figur; steht in `orte_neu.md`, N2) |
 | Säbel in der Hand | Angreifer | D01 (bei `erstelleBandit` in der Pose `drohen` vorhanden) |
-| Fass zum Tragen | Deck-Crew | F01 (`erstelleFass`, Katalog S9, am Code prüfen) |
+| Fass zum Tragen | Deck-Crew, darunter Thatch als Gast | F01 (`erstelleFass`, Katalog S9, am Code prüfen) |
 | Whitebeards Sitz | – (gehört zum Ort) | E01–E04 |
 
-Vorhanden und wiederverwendbar: Bierkrug (D10), Messer (D2), Zeitung (D9), Vivre Card (D7), Ruderboot (S7), Fass (S9). Die Teufelsfrucht (D3) ist die Grundlage für die dunkle Frucht; eine dunkle `variante` ist im Katalog nicht belegt. `orte_neu.md` plant sie als eigenes Ding `erstelleDunkleFrucht`. Ketten und Schellen für Jinbe in H01: Helfer `kette` und `schelle` in `hilf_brueder_plus.js`.
+Vorhanden und wiederverwendbar: Bierkrug (D10), Messer (D2), Zeitung (D9), Vivre Card (D7), Ruderboot (S7), Fass (S9). Die Teufelsfrucht (D3) ist die Grundlage für die dunkle Frucht; eine dunkle `variante` ist im Katalog nicht belegt. `orte_neu.md` plant sie als eigenes Ding `erstelleDunkleFrucht`. Ketten und Schellen für Jinbe in H01: Helfer `kette` und `schelle` in `hilf_brueder_plus.js`. Aces Hut als Ding (D8) hält niemand in der Hand: Er fällt in G03 zu Boden und liegt in I06 am Grab. In E03 trägt Ace ihn auf dem Kopf, in I01 bis I04 trägt er keinen Hut.
 
 ---
 
@@ -934,7 +955,7 @@ Jeder Chat schreibt nur neue, eigene Dateien. Niemand ändert eine vorhandene Da
 | **B** | Blackbeard, beide Outfits | `figur_blackbeard_plus.js`, `blaetter/blackbeard_plus/` | nichts |
 | **C** | Marco und Thatch | `figur_marco_plus.js`, `figur_thatch_plus.js`, je ein Probe-Ordner | Zeichen von A (bis dahin nach Abschnitt 3.2 selbst zeichnen und später tauschen) |
 | **D** | Rouge und alle Schatten (Roger, Whitebeard-Wolke, Marine-Chef, Sabos Vater, Schattenwand F02, Ace von hinten für E03) | `figur_rouge_plus.js`, `schatten_plus.js` | Umriss Thatch und Teach mit B und C abgleichen (Tolle, Kopftuch), Umriss der Whitebeard-Wolke mit A. Himmelstöne, Bett und Schattenwand mit dem Ort-Chat |
-| **E** | Baukasten: Marine-Bote, Spade-Crew, Angreifer mit Säbel, Deck-Crew, Piraten-Menge | Auswahl vorhandener Figuren, höchstens `figur_spadecrew_plus.js`, `figur_deckcrew_plus.js` und ein neues Aussehen für die Menge | für die Deck-Crew in E04 und F01: Marco und Thatch von C, Teach von B |
+| **E** | Baukasten: Marine-Bote, Spade-Crew, Angreifer mit Säbel, Deck-Crew, Piraten-Menge | Auswahl vorhandener Figuren, höchstens `figur_spadecrew_plus.js`, `figur_deckcrew_plus.js` und ein neues Aussehen für die Menge | für die Deck-Crew in E03, E04, F01 und F03: Marco und Thatch von C, Teach von B |
 
 - A, B, C, D und E können gleichzeitig starten.
 - **Vor dem Start einmal festlegen** (ein Chat, wenige Minuten): Film-Maßstab von Whitebeard und Blackbeard (Abschnitt 3.1) und die Hauttöne. Sonst passen die Figuren nebeneinander nicht.
@@ -948,7 +969,7 @@ Jeder Chat schreibt nur neue, eigene Dateien. Niemand ändert eine vorhandene Da
 Unabhängige Prüfung am 25.12.2026. Der Wortlaut des Skripts ist unberührt.
 
 1. **Fehlende Figuren ergänzt:** Angreifer mit Säbel in D01 (13.3), Whitebeards Deck-Crew und die Piraten-Menge als eigener Steckbrief (14), Ace als Schattenriss von hinten in E03 (12.3).
-2. **Schon Vorhandenes eingetragen statt neu:** Schattenwand im Schuppen für B05 (`muellberg_schuppen.js`, `teil: 'schatten'`), Faden `klippe(b)`, Faden `hutHand`, die Bettdecke als eigene Ebene wie im Ort O35, die Pose `am_boden` als Vorbild für flaches Liegen, Helfer `schale`, `kette`, `schelle`, Fass und Ruderboot.
+2. **Schon Vorhandenes eingetragen statt neu:** Schattenwand im Schuppen für B05 (`muellberg_schuppen.js`, `teil: 'schatten'`), Faden `klippe(b)`, Faden `hutHand` (nach Bauplan v2 nicht mehr gebraucht, siehe „Abgleich mit Bauplan v2“), die Bettdecke als eigene Ebene wie im Ort O35, die Pose `am_boden` als Vorbild für flaches Liegen, Helfer `schale`, `kette`, `schelle`, Fass und Ruderboot.
 3. **Zahl berichtigt:** Whitebeard sitzt rund 1750–1850 px hoch, nicht 1350. Ace kniet rund 1100–1150 px hoch, nicht 950.
 4. **Hauttöne:** Blackbeard und Thatch lagen fast auf Aces Hautton. Beide haben jetzt einen eigenen.
 5. **Stoff-Farben:** helle Stoffe und blondes Haar hatten zu dunkle, graue Schatten aus der Schnellformel. Sechs Farbsätze sind neu gewählt (Whitebeards Hose, Blackbeards Schärpe, Marcos Haar und Schärpe, Rouges Haar und Bluse).
@@ -964,14 +985,21 @@ Unabhängige Prüfung am 25.12.2026. Der Wortlaut des Skripts ist unberührt.
 
 **Ali entscheidet:**
 
-1. **Whitebeards Größe im Film.** Vorschlag Film-Maßstab 0,40 (1,44-mal so hoch wie Ace, beide ganz im Bild). Dann ist er nur 10 % höher als Jinbe aus der Szene davor. Bis 0,46 geht es ohne Anschnitt, darüber nur angeschnitten. Entscheidung am Vergleichsbild.
-2. **Whitebeards Kopf:** klein wie in der Vorlage (1 : 7,4) oder größer nach Handbuch (Kopf 340). Entscheidung am Probebild.
+1. **Whitebeards Größe im Film.** Vorschlag Film-Maßstab 0,40 (1,44-mal so hoch wie Ace, beide ganz im Bild). Dann ist er nur 10 % höher als Jinbe aus der Szene davor. Bis 0,46 geht es ohne Anschnitt, darüber nur angeschnitten. Entscheidung am Vergleichsbild mit Ace und Jinbe. Empfehlung (wie im Bauplan v2): mit 0,40 beginnen.
+2. **Whitebeards Kopf:** klein wie in der Vorlage (1 : 7,4) oder größer nach Handbuch (Kopf 340). Entscheidung am Probebild (Bauplan v2: am Vergleichsbild mit Ace und Jinbe).
 3. **Whitebeard ohne Schläuche und mit Waffe nur in H03.** So vorgeschlagen.
-4. **Rouge im Erinnerungsbild:** Gesicht leicht sichtbar (geschlossene Augen, Sommersprossen wie Ace) oder ganz im Gegenlicht.
-5. **Spade-Crew:** vorhandene Piraten wiederverwenden (Weg A) oder eigene kleine Datei mit Aces Vize (Weg B). Bei Weg A kennt man die drei aus ruffyleben01 als Shanks' Leute.
-6. **Marco, Thatch und Teach als Gäste in der Deck-Crew** (E03, E04, F01, F03). Das stellt Thatch und Teach früher vor, ändert aber die Figuren-Spalte im Bauplan.
-7. **Schattenwand F02** (Thatchs Tod) und **Schattenwand B05:** je ein Probebild. In B05 zeigt der vorhandene Ort laut Katalog eine ausholende Faust und den hängenden Jungen. Passt das Bild so in diesen Film?
-8. **Angreifer in D01:** fremder Pirat (vorhandener Bergräuber mit Säbel) oder Marine-Soldat.
+4. **Rouge im Erinnerungsbild:** Gesicht leicht sichtbar (geschlossene Augen, Sommersprossen wie Ace) oder ganz im Gegenlicht. Empfehlung (wie im Bauplan v2): leicht sichtbar, Augen zu.
+5. **Spade-Crew:** vorhandene Piraten wiederverwenden (Weg A) oder eigene kleine Datei mit Aces Vize (Weg B). Bei Weg A kennt man die drei aus ruffyleben01 als Shanks' Leute. Empfehlung (wie im Bauplan v2): vorhandene Piraten, Weg A.
+6. **Marco, Thatch und Teach als Gäste in der Deck-Crew:** Marco in E03, E04 und F03, Thatch in E04 und F01, Teach in E04. Das stellt Thatch und Teach früher vor. Der Bauplan v2 hat die Gäste schon eingetragen und fragt Ali danach. Empfehlung (wie im Bauplan v2): ja.
+7. **Schattenwand F02** (Thatchs Tod) und **Schattenwand B05:** je ein Probebild. In B05 zeigt der vorhandene Ort laut Katalog eine ausholende Faust und den hängenden Jungen. Passt das Bild so in diesen Film? Empfehlung für B05 (wie im Bauplan v2): eigene, ruhigere Schatten.
+8. **Angreifer in D01:** fremder Pirat (vorhandener Bergräuber mit Säbel) oder Marine-Soldat. Empfehlung (wie im Bauplan v2): fremder Pirat.
+
+Dazu kommen aus dem Bauplan v2 (Abschnitt 7a) vier Fragen an Ali, die diese Figuren betreffen. Sie stehen hier ohne Nummer, damit die Punkte 9 bis 24 ihre Nummern behalten:
+
+- **Satz 11** (Frage 1): Der Satz weicht von der Vorlage ab. Dort nennt Rouge das Kind Gol D. Ace, den Namen Portgas wählt Ace später selbst. So lassen oder ändern? Empfehlung: so lassen, der Faden „Name der Mutter“ braucht diesen Anfang. Die Bilder zu Satz 11 in A03 (Rouge im Bett, sinkende Hand, Blüte) bleiben bis zu Alis Antwort, wie sie sind. A03 wird erst danach angepasst.
+- **A03, Bett** (Frage 6): Liegt Rouge in Satz 11 im Bett? Empfehlung: ja, so planen es Figur und Ort.
+- **C02** (Frage 5): am Müllberg statt an Dadans Hütte, ohne Piraten als Helfer im Bild? Empfehlung: ja. Für Sabos Vater ändert das nur den Hintergrund (11.2).
+- **Probebilder** (Frage 11): außer den Schattenwänden B05 und F02 auch Aces Tod (I03, I04) und Whitebeard auf dem Schiff (H03).
 
 **Im Wiki nachlesen, bevor gebaut wird:**
 
@@ -984,16 +1012,32 @@ Unabhängige Prüfung am 25.12.2026. Der Wortlaut des Skripts ist unberührt.
 12. Die Verrechnung von Szenen-Maßstab und Film-Maßstab. Ob `sitzen` mit dem großen Skelett arbeitet. Ob die Linien bei den Baukasten-Riesen mitwachsen.
 13. Was `baueMensch` als Beschreibung annimmt (Tolle, Kochjacke, Narbe bei Thatch; lange Kopfform und Haarbüschel bei Marco).
 14. Ob sich eine Figur einfarbig füllen lässt (für Schattenrisse) und wie `muellberg_schuppen.js` seine Schatten zeichnet. Ob es eine Funktion für das runde Erinnerungsbild gibt (Heft 03 zeigt eines in Bild 16).
-15. Ob `klippe(b)` ein Kind allein (A02) und einen Erwachsenen neben dem Kind (B02) kann. Ob `hutHand` Aces Hut kann.
+15. Ob `klippe(b)` für C05 passt und ob sie die Besetzung wechseln kann (A02: ein Kind allein, B02: ein Erwachsener neben dem Kind). Der Bauplan v2 plant die Klippe als eigene Funktion in der Hilfsdatei des Films. Die Frage zu `hutHand` entfällt: E03 hat keine Hut-Übergabe mehr.
 16. Ob Gewehr und Säbel der Marine-Soldaten abschaltbar sind (Bote) und welche `nr` von `erstelleBandit` den Säbel trägt.
 17. Ob `erstelleMenge` über den dritten Wert `A` ein neues Aussehen annimmt. Ob `schale` eine andere Farbe und Größe kann. Ob `erstelleFass` tragbar ist.
-18. Was `figur_ace_plus.js` schon kann. Der Film braucht bei Ace: nass mit Decke (E02), Rucksack (F03), Hut wird aufgesetzt (E03), liegen und aufsetzen (D04, E01, I04). Der Katalog nennt nur `ketten`, `hut`, `zustand.flammen` und `zustand.halt`.
+18. Was `figur_ace_plus.js` schon kann. Der Film braucht bei Ace: nass mit Decke (E02), Rucksack (F03), liegen und aufsetzen (D04, E01, I04). Der Hut wird nicht aufgesetzt. Hut-Zustände nach Bauplan v2: C06 ohne Hut, D01 bis G03 mit Hut (in G01 hält Ace ihn fest, in G03 fällt er und bleibt liegen), H01 bis H04 `ketten`, I01 bis I04 `hut: false`. Der Katalog nennt nur `ketten`, `hut`, `zustand.flammen` und `zustand.halt`.
 19. Jinbe sitzt in H01 in Ketten neben Ace. Der Katalog nennt bei Jinbe keine Ketten. Lösung vermutlich über die Helfer `kette` und `schelle`.
 
 **Mit anderen Chats klären:**
 
 20. **`orte_neu.md` rechnet noch mit dem alten Wert für den sitzenden Whitebeard.** Dort steht „rund 610 px sitzend“ bei Szenen-Maßstab 0,45 (aus 1350 × 0,45). Richtig sind rund 790–830 px. Der Ort-Chat muss seine Tabelle zu `sitzH` (Spalte „Whitebeard sitzend“), die Höhe der Lehne und die Bildausschnitte auf dem Deck nachziehen. Die Sitzfläche (rund 560, mindestens 900 breit) bleibt.
-21. **Whitebeards Schiff von außen** (F04, H03) steht nicht im Bauplan, aber in `orte_neu.md` als S1. Whitebeard steht dort in der Pose `stehen` an der Reling (F04) und am Bug (H03, mit Waffe). Die Stehplätze und seine Größe zum Schiff mit dem Ort-Chat abgleichen.
-22. **Bauplan nachziehen:** Die Spalte „Figuren“ nennt den Angreifer in D01 nicht. Die Liste der neuen Figuren nennt die Deck-Crew, die Piraten-Menge und Ace als Schattenriss nicht. In A03 nennt der Bauplan kein Bett, nur „Rouges Hand sinkt“. Die Pose `bett` ist ein Vorschlag dieser Datei. Bleibt Rouge in Satz 11 am Fenster stehen, entfallen die Pose und das Bett im Ort.
+21. **Whitebeards Schiff von außen** steht jetzt im Bauplan v2 als Schiff S1 (H03, I01, fern in F04 und D04). Whitebeard steht in der Pose `stehen` am Bug von S1 (H03, mit Waffe). In F04 steht er an der Reling; der Bauplan v2 nimmt dafür die Ansicht `bordwand` des Decks (N4). Die Stehplätze und seine Größe zum Schiff mit dem Ort-Chat abgleichen.
+22. **Bauplan nachziehen:** erledigt im Bauplan v2. Er nennt jetzt den Angreifer in D01, die Deck-Crew, die Piraten-Menge, Ace als Schattenriss und das Bett in A03. Offen ist nur noch Alis Antwort zum Bett (siehe oben bei „Ali entscheidet“; Empfehlung: ja). Sagt Ali Nein und Rouge bleibt in Satz 11 am Fenster stehen, entfallen die Pose `bett` und das Bett im Ort.
 23. **Wer baut die Whitebeard-Wolke und Rogers Wolke in die Szene?** Laut `orte_neu.md` haben die Orte `corvo_berg.js` und `meer.js` sie nicht; die Szene setzt sie dazu. Der Schatten-Baustein muss also in der Himmel-Ebene der Szene liegen (am Code prüfen, welche Ebene).
 24. Gelesen, aber nicht geändert: `orte_neu.md` (Stand 25.12., 11:23 Uhr), für den Abgleich von Sitz, Bett, Schattenwand, Segel und Dingen. Nicht gelesen: `stimme_bloecke.md`, `tonliste.md`, `upload_paket.md`.
+
+---
+
+## Abgleich mit Bauplan v2
+
+Stand 25.12.2026. Abgeglichen mit `BAUPLAN.md` (Bauplan v2): Änderungsliste, Abschnitte 0 bis 4, Szenentabellen in Abschnitt 5, Fragen in Abschnitt 7a. Der Wortlaut der 133 Sätze ist unberührt. Die Nummern der Abschnitte und der Punkte in Abschnitt 18 sind gleich geblieben.
+
+- **E03:** keine Hut-Übergabe, kein Faden `hutHand`. Ace trägt den Hut die ganze Szene, auch der Schattenriss vor dem Segel trägt ihn (0, 4.2, 12.3, 14.1, 14.3, 18).
+- **Marco:** neue Pose `schulter_klopfen` für E03. Dazu Gast in E04 und F03, mit Gesichtern und Posen (1, 3.2, 6.7, 6.8, 6.11).
+- **Thatch und Teach als Gäste:** Thatch sitzt in E04 am Feuer und trägt in F01 ein Fass. Teach sitzt in E04 lachend am Rand (1, 5.7, 5.8, 7.7, 7.8, 14.1, 15, 16).
+- **Orte und Fäden:** C02 am Müllberg mit drei Haken, Bergräuber nur noch in B01 (11.2, 13.2, 13.3). Klippe als eigene Funktion des Films, `klippe(b)` nur für C05 (0, 12.3). B05 ohne Ruffy von hinten (12.2).
+- **Neue Haken und Einstellungen nachgetragen:** Whitebeard (4.3, 4.7, 4.8), Blackbeard (5.7, 5.8), Marco (6.7), Thatch (7.8), Rouge (8.7, 8.8), Roger und Whitebeard-Wolke (10), Schattenrisse und Bilder über die Schulter (12.3), Marine-Bote und Spade-Crew (13.1, 13.2).
+- **Berichtigt:** Der Übergang `zoomPunkt` (Teachs Auge) liegt am Wechsel von F01 nach F02 (5.7). Der Haken in F02 heißt „Teufelsfrucht“ (7.7).
+- **Hinweise „fehlt im Bauplan“ angepasst:** Angreifer, Deck-Crew, Piraten-Menge, Ace als Schattenriss, Sprech-Schnecke, Schiff S1, Bett in A03 und Sabos Vater stehen jetzt im Bauplan v2 (1, 11, 13.3, 14, 15, 18).
+- **Fragen an Ali:** bleiben offen, jetzt mit der Empfehlung des Bauplans v2. Vier Fragen aus Abschnitt 7a sind dazugekommen (18).
+- **Ohne Änderung:** I04, I05, I06 und die Strohhut-Crew in G02. Diese Datei beschreibt dort nichts, es sind vorhandene Figuren. Aces Hut-Zustände stehen in Abschnitt 18, Punkt 18.

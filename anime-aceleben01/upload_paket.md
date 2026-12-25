@@ -1,12 +1,14 @@
 # aceleben01 – Upload-Paket v1
 
-Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (40 Szenen) · Kanal Ani.Verse · Stil 3 „Tusche Plus“
+Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (Bauplan v2, 40 Szenen) · Kanal Ani.Verse · Stil 3 „Tusche Plus“
 
 Geschrieben ohne Code-Paket und ohne fertigen Film. Es ist nichts gerendert, nichts eingeplant, nichts hochgeladen. Alles, was nur aus den Heften abgeleitet ist, trägt den Vermerk „(am Code prüfen)“.
 
 Grundlage: `alis-zusatzregeln.md` Abschnitt 3, `START_HIER.md`, Heft 03 (Abschnitte 4, 6.3, 9.1, 10.3, 11, 12, 17), Katalog (Heft 02), `tonliste.md`, `stimme_bloecke.md`, `figuren_neu.md`, `orte_neu.md`.
 
 Unabhängig geprüft und berichtigt am 25.12.2026. Was sich geändert hat, steht in Abschnitt 8.
+
+An den Bauplan v2 angeglichen am 25.12.2026. Was sich dabei geändert hat, steht am Ende der Datei („Abgleich mit Bauplan v2“). Der Wortlaut der 133 Sätze ist unverändert.
 
 ## 0. Was feststeht, was Ali noch entscheidet, was noch fehlt
 
@@ -28,6 +30,7 @@ Unabhängig geprüft und berichtigt am 25.12.2026. Was sich geändert hat, steht
 - Welcher Thumbnail-Entwurf.
 - Die Frage an die Zuschauer im ersten Kommentar.
 - Dass Teil 1 und Teil 2 ohne Schleife enden.
+- Dass die Bilder an den zwei Teilgrenzen für die Kurzteile neu gerendert werden (ohne Übergang, mit 1 s Pause). Das ist die Regel im Bauplan v2 (Abschnitt 0). Ali muss dazu noch Ja sagen (Frage 10).
 
 **Geprüft (nur gelesen, am 25.12.2026):**
 
@@ -36,7 +39,7 @@ Unabhängig geprüft und berichtigt am 25.12.2026. Was sich geändert hat, steht
 **Fehlt noch (geht erst mit Code oder fertigem Film):**
 
 - Echte Längen der Teile und echte Kapitel-Zeiten (kommen aus `daten/zeiten.json` nach der echten Stimme).
-- Lage und Länge der Übergänge an den zwei Schnittstellen (siehe 1.3).
+- Lage und Länge der Übergänge an den zwei Schnittstellen und wie eine Szene ohne Übergang gerendert wird (siehe 1.3).
 - Die gerenderten Thumbnails.
 - Was die YouTube-App am Handy bei einem hochkanten langen Video als Thumbnail zeigt (siehe 4.1).
 
@@ -60,34 +63,37 @@ Der Wortlaut bleibt, wie er ist.
 
 Zwei Rechenwege. Die Wahrheit liegt dazwischen und steht erst nach der echten Stimme fest.
 
-| Teil | Untere Schätzung (3,3 Wörter je Sekunde + 0,5 s Pause je Satz) | Obere Schätzung (Takt des Vorbilds, 3,9 s je Satz) |
+| Teil | Untere Schätzung (3,3 Wörter je Sekunde + 0,5 s Pause je Satz, nach Satz 44 und 88 etwa 1,0 s) | Obere Schätzung (Takt des Vorbilds, 3,9 s je Satz) |
 |---|---|---|
-| 1/3 | ca. 2:15 | ca. 2:52 |
+| 1/3 | ca. 2:16 | ca. 2:52 |
 | 2/3 | ca. 2:13 | ca. 2:52 |
 | 3/3 | ca. 2:12 | ca. 2:56 (45 Sätze, dazu der Nachlauf am Ende) |
 | Langes Video | ca. 6:40 | ca. 8:40 |
 
-- `stimme_bloecke.md` rechnet die untere Schätzung mit 0,35 s Pause je Satz und kommt auf 2:08, 2:06 und 2:05. Die obere Schätzung ist in beiden Dateien gleich.
+- **Pause an den Teilgrenzen:** Der Bauplan v2 legt nach Satz 44 und nach Satz 88 eine Pause von etwa 1,0 s fest (statt 0,5 s). Das macht Teil 1 und Teil 2 je etwa 0,5 s länger. Teil 3 bleibt gleich. Das lange Video wird etwa 1 s länger. In der Tabelle ist das eingerechnet. Es ändert nur einen gerundeten Wert: Teil 1 unten ca. 2:16 statt ca. 2:15.
+- `stimme_bloecke.md` und der Bauplan v2 rechnen die untere Schätzung mit 0,35 s Pause je Satz, ohne die Pause an den Teilgrenzen. Sie kommen auf 2:08, 2:06 und 2:05. Die obere Schätzung ist in allen drei Dateien gleich (2:52, 2:52, 2:56).
 - **Ziel je Teil: höchstens 2:55.** Harte Grenze 2:59. Alis Regel sagt „maximal 3 Minuten“. Dazu kommt: YouTube führt ein hochkantes Video nur bis 3 Minuten als Short. (Über eine Web-Suche am 25.12.2026 bestätigt. Die Hilfeseite von YouTube war von hier nicht erreichbar. Vor dem Upload noch einmal prüfen.)
 - **Teil 3 ist der kritische Teil.** Er hat die meisten Sätze, die stillen Stellen (I03, I04) und den Nachlauf.
 - **Sofort nach der echten Stimme messen:** `satz(45).start`, `satz(89).start − satz(45).start`, Filmende − `satz(89).start`.
-- **Ist ein Teil zu lang:** zuerst die Pausen zwischen den Blöcken in diesem Teil ans untere Ende legen (0,2 s statt 0,5 s). Dann echte Aussetzer in der Stimme ab ca. 0,75 s kürzen (Heft 03, Abschnitt 9.1). Nie stauchen, nie schneller abspielen, nie den Wortlaut ändern. Reicht das nicht, entscheidet Ali (siehe Frage 7).
+- **Ist ein Teil zu lang:** nur echte Aussetzer in der Stimme ab ca. 0,75 s kürzen (Heft 03, Abschnitt 9.1). So legt es der Bauplan v2 fest (Abschnitt 0, Länge). Die Pause von etwa 1,0 s nach Satz 44 und nach Satz 88 ist kein Aussetzer. Sie bleibt. Nie stauchen, nie schneller abspielen, nie den Wortlaut ändern. Reicht das nicht, entscheidet Ali (siehe Frage 7). Erst dort kommt der frühere erste Schritt in Frage: die Pausen zwischen den Blöcken in diesem Teil ans untere Ende legen (0,2 s statt 0,5 s).
 
 ### 1.3 Wo genau geschnitten wird
 
-- Eine Szene läuft von `satz(von).start` bis `satz(bis + 1).start` (Heft 03, Abschnitt 4). Die Pause nach Satz 44 gehört also noch zu C06, die Pause nach Satz 88 noch zu F04.
+- Hier gilt die feste Regel aus dem Bauplan v2 (Abschnitt 0, „Teilgrenzen“). Die Punkte unten folgen ihr.
+- Eine Szene läuft von `satz(von).start` bis `satz(bis + 1).start` (Heft 03, Abschnitt 4). Die Pause nach Satz 44 gehört also noch zu C06, die Pause nach Satz 88 noch zu F04. Diese Pause ist der Nachlauf der Kurzteile.
 - **Schnitt 1:** am Startbild von D01 (= `satz(45).start`). **Schnitt 2:** am Startbild von G01 (= `satz(89).start`). Die Bildnummern stehen in `window.film` (Szenen mit Start- und Endbild). (am Code prüfen)
 - Beide Stellen sind Satzpause und Szenengrenze zugleich. So verlangt es Alis Regel.
-- **Achtung Übergang:** An beiden Schnittstellen liegt im langen Film ein Übergang. D01 kommt mit `vordergrund welle`, G01 mit `vordergrund blasen`. Der Motor mischt dafür die Nachbarszene mit hinein (Heft 03, Abschnitt 4). Ein Kurzteil darf nicht mitten in so einem Wisch enden oder anfangen. Die Kurzteile laufen darum ohne diesen Übergang.
-- **Das Problem am Ende von Teil 1 und Teil 2:** `tonliste.md` rechnet mit einem Übergang von 0,9 s, der 0,45 s vor der Szenengrenze beginnt. `stimme_bloecke.md` plant nach Satz 44 und nach Satz 88 eine Pause von 0,5 s. Endet der Kurzteil vor dem Übergang, bleiben nach dem letzten Wort nur etwa 0,05 s. Der Ausklang braucht aber 0,5 s (0,1 s für das Wort, 0,4 s für Musik und Geräusche). Alle drei Zahlen sind abgeleitet. (am Code prüfen)
+- **Achtung Übergang:** An beiden Schnittstellen liegt im langen Film ein Übergang. D01 und G01 kommen beide mit `vordergrund welle` (so der Bauplan v2; für G01 stand hier vorher `vordergrund blasen`). Der Motor mischt dafür die Nachbarszene mit hinein (Heft 03, Abschnitt 4). Ein Kurzteil darf nicht mitten in so einem Wisch enden oder anfangen. Die Kurzteile laufen darum ohne diesen Übergang.
+- **Im langen Video bleibt der Übergang** von D01 und G01, mit seinem Ton. Er beginnt 0,45 s vor der Grenze, also erst nach dem letzten Wort.
+- **Das Problem am Ende von Teil 1 und Teil 2 (mit der alten Pause):** `tonliste.md` rechnet mit einem Übergang von 0,9 s, der 0,45 s vor der Szenengrenze beginnt. Mit der früheren Pause von 0,5 s nach Satz 44 und nach Satz 88 blieben vor dem Übergang nur etwa 0,05 s nach dem letzten Wort. Der Ausklang braucht aber 0,5 s (0,1 s für das Wort, 0,4 s für Musik und Geräusche). Darum legt der Bauplan v2 die Pause auf etwa 1,0 s. Lage und Länge des Übergangs sind abgeleitet. (am Code prüfen)
 - **Das Problem am Anfang von Teil 2 und Teil 3:** Satz 45 und Satz 89 beginnen genau an der Szenengrenze. Reicht der Übergang in die neue Szene hinein, darf der Kurzteil nicht erst nach dem Übergang beginnen. Sonst fehlt der Anfang des ersten Satzes. Der Kurzteil beginnt immer genau bei `satz(45).start` und bei `satz(89).start`.
-- **Lösung (Empfehlung):** vier kurze Stücke eigens für die Kurzteile rendern, ohne Übergang: das Ende von C06, das Ende von F04, den Anfang von D01, den Anfang von G01. Dann läuft C06 rein bis `satz(45).start` und F04 rein bis `satz(89).start`. Teil 2 und Teil 3 beginnen mit einem reinen Bild der neuen Szene. Wie man den Übergang beim Rendern weglässt, steht nur im Code. Vielleicht reicht `o=nur:C` und `o=nur:D`, weil dann die Nachbarszene fehlt. Dabei darf kein Schwarzbild entstehen. (am Code prüfen)
-- **Dazu die Pause:** Nach Satz 44 und nach Satz 88 bleiben mindestens 0,5 s Pause, besser etwa 1,0 s. So schlägt es `tonliste.md` vor (Offene Punkte, Nr. 5). `stimme_bloecke.md` nennt bisher 0,5 s. Stimme, Schnitt und Ton legen den Wert gemeinsam fest, bevor die echte Stimme aufgenommen wird. Die halbe Sekunde mehr zählt zur Länge von Teil 1 und Teil 2.
-- **Notweg, wenn die Enden nicht neu gerendert werden:** Teil 1 und Teil 2 enden ein Bild, bevor der Übergang beginnt. Das geht nur mit der langen Pause (etwa 1,0 s). Sonst wird der Ausklang abgeschnitten. Für die Anfänge von Teil 2 und Teil 3 gibt es keinen Notweg.
+- **Lösung (Regel im Bauplan v2; Ali muss noch Ja sagen, Frage 10):** vier kurze Stücke eigens für die Kurzteile rendern, ohne den Übergang von D01 und G01: das Ende von C06, das Ende von F04, den Anfang von D01, den Anfang von G01. Das sind die Bilder um die Grenze, 0,45 s davor und 0,45 s danach. Dann läuft C06 rein bis `satz(45).start` und F04 rein bis `satz(89).start`. Teil 2 und Teil 3 zeigen im ersten Bild sofort die neue Szene. Wie man eine Szene ohne ihren Übergang (ohne `ein`) rendert, steht nur im Code. Vielleicht reicht `o=nur:C` und `o=nur:D`, weil dann die Nachbarszene fehlt. Dabei darf kein Schwarzbild entstehen. (am Code prüfen)
+- **Dazu die Pause:** Nach Satz 44 und nach Satz 88 lässt die Stimme eine Pause von etwa 1,0 s (statt 0,5 s). So legt es der Bauplan v2 fest. `tonliste.md` hatte das vorgeschlagen (Offene Punkte, Nr. 5), `stimme_bloecke.md` nannte vorher 0,5 s. In der Pause läuft das Bild weiter, Musik und Geräusche klingen in 0,4 s aus. Die halbe Sekunde mehr zählt zur Länge von Teil 1 und Teil 2 (siehe 1.2).
+- **Notweg, wenn die Enden nicht neu gerendert werden:** Teil 1 und Teil 2 enden ein Bild, bevor der Übergang beginnt. Das geht nur mit der Pause von etwa 1,0 s. Sonst wird der Ausklang abgeschnitten. Für die Anfänge von Teil 2 und Teil 3 gibt es keinen Notweg.
 - Wie lang ein Übergang ist und ob er vor, auf oder nach der Szenengrenze liegt, steht nur im Code. (am Code prüfen)
 - **Stückgrenzen passend legen:** Gerendert wird in Stücken von ca. 600 Bildern (Heft 03, Abschnitt 11). Zwei Stückgrenzen genau auf die beiden Schnittbilder legen. Dann lassen sich die Teile ohne neues Kodieren aus den Stücken zusammenhängen (`ffmpeg -f concat … -c copy`). Die vier Stücke ohne Übergang bekommen eigene Namen und ersetzen im Kurzteil das Stück des langen Films.
 - **Erstes Bild jedes Teils:** zeigt sofort Inhalt, gesprochen wird ab Sekunde 0. Kein Schwarzbild (Heft 03, Abschnitt 12).
-- **Ton:** Jeder Teil bekommt einen eigenen Anfang und ein eigenes Ende (so auch `tonliste.md`, „Für die drei geschnittenen Teile“). Die Musik beginnt bei Sekunde 0, weil an jeder Aktgrenze ein neues Stück anfängt. Der Übergangs-Ton von D01 und G01 entfällt in den Kurzteilen. Teil 1 und Teil 2: Das letzte Wort klingt mindestens 0,1 s nach, Musik und Geräusche klingen in 0,4 s aus. Teil 3 endet wie der lange Film: Nachlauf, Atmo und Schlusston laufen durch, es wird nicht auf null ausgeblendet. Blenden mindestens 30 ms. Jeder Teil für sich auf −14 LUFS, Spitzen höchstens −1 dBFS. Gemischt wird auf dem PC.
+- **Ton:** Jeder Teil bekommt einen eigenen Anfang und ein eigenes Ende (so auch `tonliste.md`, „Für die drei geschnittenen Teile“). Die Musik beginnt bei Sekunde 0, weil an jeder Aktgrenze ein neues Stück anfängt. Der Übergangs-Ton von D01 und G01 entfällt in den Kurzteilen, im langen Video bleibt er. Teil 1 und Teil 2: Das letzte Wort klingt mindestens 0,1 s nach, Musik und Geräusche klingen in 0,4 s aus. Teil 3 endet wie der lange Film: Nachlauf, Atmo und Schlusston laufen durch, es wird nicht auf null ausgeblendet. Blenden mindestens 30 ms. Jeder Teil für sich auf −14 LUFS, Spitzen höchstens −1 dBFS. Gemischt wird auf dem PC.
 - **Format je Datei:** 1080 × 1920, 30 Bilder je Sekunde, mindestens 16 Mbit/s.
 
 ### 1.4 Einblendung „Teil 1/3“
@@ -108,11 +114,11 @@ Die Hefte kennen keine Einblendung für Teile. Sie regeln nur: Schrift im sicher
 |---|---|---|---|
 | 1/3 | C06, Offenes Meer, Tag | Ace (17, ohne Hut) im kleinen Boot, Blick zum Horizont, am Himmel Rogers Wolkenschatten | „Du willst einen Namen, der lauter ist als der deines Vaters.“ |
 | 2/3 | F04, Offenes Meer, Abend | Aces Feuer-Boot klein auf dem Meer, vorn Sturmwolken, ferne Blitze | „Es ist die Entscheidung, die alles zerstört.“ |
-| 3/3 | I07, Stadt am Berg, Abend | Startbild wie A01: Ace als Kind vor den Fremden, das Rohr über der Schulter. Danach der Nachlauf. | „Und angefangen hat das alles mit einem Jungen, der jedem Fremden dieselbe Frage stellte.“ |
+| 3/3 | I07, Stadt am Berg, Abend | Startbild: genau das Bild von A01 bei t = 0. Ace als Kind steht vor den drei Fremden, das Rohr über der Schulter. Danach der Nachlauf. | „Und angefangen hat das alles mit einem Jungen, der jedem Fremden dieselbe Frage stellte.“ |
 
-- Das Bild bleibt nach dem letzten Wort noch mindestens 0,5 s stehen und lebt weiter (Wellen, Segel, Blitze). Kein Standbild, kein Schwarzbild. Das geht nur mit der Lösung aus 1.3.
+- Bei Teil 1 und Teil 2 bleibt das Bild nach dem letzten Wort noch etwa 1,0 s stehen (die Pause aus 1.3), mindestens 0,5 s. Es lebt weiter (Wellen, Segel, Blitze). Kein Standbild, kein Schwarzbild. Das geht nur mit der Lösung aus 1.3.
 - Kein gesprochener Aufruf, keine Endfrage, kein Abo-Knopf.
-- **Loop:** Nur das lange Video läuft sauber im Kreis (I07 = A01). Teil 1 und Teil 2 enden offen und springen am Ende hart auf ihr erstes Bild zurück. Teil 3 endet auf dem ersten Bild von Teil 1. Das passt gut, es schickt den Zuschauer zurück zu Teil 1.
+- **Loop:** Nur das lange Video läuft sauber im Kreis (letztes Bild von I07 = Bild von A01 bei t = 0, eine gemeinsame Funktion zeichnet beide). Teil 1 und Teil 2 enden offen und springen am Ende hart auf ihr erstes Bild zurück. Teil 3 endet auf dem ersten Bild von Teil 1. Das passt gut, es schickt den Zuschauer zurück zu Teil 1.
 - Heft 03 sagt „Loop immer“. Bei Teil 1 und Teil 2 geht das nicht, ohne den Film zu ändern. Darum ist das eine Frage an Ali (Frage 9). `tonliste.md` stellt dieselbe Frage.
 
 ### 1.6 Dateinamen (Vorschlag)
@@ -201,7 +207,7 @@ Erster Kommentar:
 Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt heute um 12 Uhr.
 ```
 
-**Titelbild für den Kurzteil (Cover):** A01, Satz 1, Wort „Fremden“: Ace als Kind vor den drei Männern, das Rohr über der Schulter.
+**Titelbild für den Kurzteil (Cover):** A01, das Bild bei t = 0 (Startbild): Ace als Kind steht vor den drei Männern, das Rohr über der Schulter. Nicht erst bei „Fremden“: Dort zeigt der Bauplan v2 schon Aces Gesicht nah.
 
 ### 2.2 Teil 2/3 (Sätze 45–88)
 
@@ -264,7 +270,7 @@ Erster Kommentar:
 Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Profil. Teil 3 kommt heute um 18 Uhr.
 ```
 
-**Titelbild für den Kurzteil (Cover):** D01, Satz 46, nach dem Wort „Frucht“: Ace groß im Bild, seine Hand wird zur Flamme. Nicht die Totale mit der Feuersäule bei „Faust“, dort ist Ace zu klein.
+**Titelbild für den Kurzteil (Cover):** D01, Satz 47, Wort „nieder“: Ace nah im Feuerschein, mit Hut, er grinst. Im Bauplan v2 ist das die Einstellung mit Ace groß im Bild. Bei „Feuer“ (Satz 46) wird seine Hand zur Flamme, dort ist aber nur die Hand nah. Nicht die Totale mit der Feuersäule bei „Faust“, dort ist Ace zu klein.
 
 ### 2.3 Teil 3/3 (Sätze 89–133)
 
@@ -329,7 +335,7 @@ Teil 1 und Teil 2 findest du auf dem Profil. Wessen Leben sollen wir als Nächst
 
 (Instagram ohne den Satz zum langen Video. Das lange Video läuft laut Ali nur auf TikTok und YouTube.)
 
-**Titelbild für den Kurzteil (Cover):** G02, Satz 90, Wort „Bruder“: Ace und Ruffy grinsen, Faust an Faust. Kein Bild aus H oder I.
+**Titelbild für den Kurzteil (Cover):** G02, Satz 90, Wort „triffst“: Ace und Ruffy stehen sich gegenüber, beide grinsen. Nicht erst bei „Bruder“: Dort zeigt der Bauplan v2 nur die Fäuste nah (Faust an Faust). Kein Bild aus H oder I.
 
 ---
 
@@ -385,14 +391,16 @@ Die echte Zeit ist `satz(n).start` aus `daten/zeiten.json`, auf die Sekunde abge
 | A | Die Frage | 1 | 0:00 | 0:00 |
 | B | Der Berg | 13 | 0:33 | 0:46 |
 | C | Drei Brüder | 29 | 1:25 | 1:49 |
-| D | Feuerfaust | 45 | 2:15 | 2:51 |
-| E | Ein Vater | 60 | 2:58 | 3:50 |
-| F | Der Verräter | 76 | 3:48 | 4:52 |
-| G | Der Zettel | 89 | 4:27 | 5:43 |
-| H | Der Name (im Skript: „Das Gerüst“) | 102 | 5:03 | 6:33 |
-| I | Die Antwort | 117 | 5:48 | 7:32 |
+| D | Feuerfaust | 45 | 2:15 | 2:52 |
+| E | Ein Vater | 60 | 2:59 | 3:50 |
+| F | Der Verräter | 76 | 3:48 | 4:53 |
+| G | Der Zettel | 89 | 4:28 | 5:44 |
+| H | Der Name (im Skript: „Das Gerüst“) | 102 | 5:04 | 6:34 |
+| I | Die Antwort | 117 | 5:49 | 7:33 |
 
 - Die Schätzungen sind neu gerechnet, mit denselben zwei Rechenwegen wie in 1.2 (untere: 3,3 Wörter je Sekunde + 0,5 s je Satz, obere: 3,9 s je Satz).
+- Eingerechnet ist die Pause von etwa 1,0 s nach Satz 44 und nach Satz 88 (Bauplan v2). Sie schiebt die Kapitel D bis F um etwa 0,5 s und die Kapitel G bis I um etwa 1 s nach hinten. Darum liegen neun Werte eine Sekunde später als vorher.
+- Die Kapitel beginnen an Sätzen, nicht an Szenenlängen. Die neuen Szenenlängen und Einstellungen im Bauplan v2 ändern die Kapitel-Zeiten nicht.
 - YouTube braucht 0:00 als erstes Kapitel, mindestens drei Kapitel, jedes mindestens 10 Sekunden lang. Das ist erfüllt.
 - Die Kapitel-Namen sind die Namen aus dem Skript. **Eine Ausnahme: Abschnitt H.** Im Skript heißt er „Das Gerüst“. Das Wort zeigt Fans sofort, wohin die Geschichte führt (Marineford). Kapitel-Namen sieht man schon vor dem Ansehen. Darum heißt das Kapitel in den Upload-Texten „Der Name“ (Satz 106 bis 109: wessen Sohn er ist und warum er den Namen der Mutter trägt). Am Skript ändert das nichts.
 - Kein Kapitel-Name verrät das Ende.
@@ -448,7 +456,7 @@ one piece, ace, portgas d ace, feuerfaust ace, aces leben, ace lebensgeschichte,
 - **Arme natürlich:** jede Hand auf ihrer Körperseite, nichts überkreuzt.
 - **Licht nie überstrahlt.** Kräftige Farben, aber keine weißen Flächen.
 - **Probe:** die Quer-Fassung auf 320 × 180 und auf 168 × 94 verkleinern, die Hoch-Fassung auf 216 × 270. Sind Gesicht und Wörter noch klar, passt es.
-- **Kein Bild von Aces Tod.** Auch nicht: Ace in Ruffys Armen, der verbrennende Zettel, Ace auf dem Gerüst, das Grab, das Gesicht `laecheln_traenen` (das ist das Gesicht aus I04).
+- **Kein Bild von Aces Tod.** Auch nicht: Ace in Ruffys Armen, der verbrennende Zettel, Ace auf dem Gerüst, das Grab, das Gesicht `laecheln_traenen` (das ist das Gesicht aus I04). Auch nicht der lose Hut am Boden: Im Bauplan v2 bleibt der Hut in G03 liegen und liegt in I06 am Grab. Er deutet also auf das Ende.
 - Ali zeigen und auf „passt“ warten.
 
 ### 4.2 Entwurf 1 – „Das verbotene Kind“ (Empfehlung)
@@ -457,9 +465,9 @@ one piece, ace, portgas d ace, feuerfaust ace, aces leben, ace lebensgeschichte,
 |---|---|
 | **Bildaufbau quer** | Zwei Alter in einem Bild. Rechts groß der erwachsene Ace, Kopf bis Hüfte, etwa 85 % der Bildhöhe. Links davor, kleiner und weiter vorn, Ace als Kind, Kopf bis Hüfte, etwa 60 % der Bildhöhe. Text oben links über dem Kind. |
 | **Bildaufbau hoch** | Der erwachsene Ace groß in der oberen Bildhälfte, Kopf bis Hüfte. Das Kind unten links davor, Kopf bis Hüfte. Text in zwei Zeilen ganz oben, über dem Hut. |
-| **Figur 1** | `erstelleAceKind` (`flach2d/figur_acekind_plus.js`), Option `rohr: true`, Gesicht `finster`, Blick zum Zuschauer. Pose wie das Startbild aus A01 (Satz 1): Rohr über der Schulter, die Hand bleibt auf ihrer Seite. |
+| **Figur 1** | `erstelleAceKind` (`flach2d/figur_acekind_plus.js`), Option `rohr: true`, Gesicht `finster`, Blick zum Zuschauer. Pose wie das Startbild aus A01 (das Bild bei t = 0): Rohr über der Schulter, die Hand bleibt auf ihrer Seite. |
 | **Figur 2** | `erstelleAce` (`flach2d/figur_ace_plus.js`), mit Hut, Gesicht `wut`, `Z.flammen` etwa 0,8: Feuer an Schultern und an einer Faust auf Brusthöhe. Die Faust bleibt auf ihrer Körperseite, nicht vor der Körpermitte. Grund für `wut`: Alis Regel will ein starkes Gefühl im Gesicht. `ernst` ist klein am Handy zu ruhig. Als zweite Probe `ernst` rendern, wenn `wut` zu hart wirkt. |
-| **Hintergrund** | Strahlen-Hintergrund O48 (`orte/strahlen.js`, `farbe: 'rot'`). Ruhig, kräftig, lenkt nicht ab. Der Mittelglanz darf nicht überstrahlen. |
+| **Hintergrund** | Strahlen-Hintergrund O48 (`orte/strahlen.js`, `farbe: 'rot'`). Ruhig, kräftig, lenkt nicht ab. Der Mittelglanz darf nicht überstrahlen. Der Ort wird nur für das Thumbnail gebraucht. Im Film plant ihn der Bauplan v2 nicht mehr ein (I05 spielt dort in der Arena von Dressrosa; das ist im Bauplan noch Frage 4 an Ali, Empfehlung: Arena). |
 | **Farben** | Dunkles Rot hinten, Orange vom Hut (`#f0892b`) und vom Feuer, Hauttöne warm, Haare und Hose fast schwarz. Text weiß, das Wort „KIND“ gelb, schwarze Kontur. |
 | **Text** | DAS VERBOTENE KIND (zwei Zeilen: „DAS VERBOTENE“ / „KIND“) |
 | **Warum man klickt** | Kind und Erwachsener nebeneinander sagen ohne Worte: das ganze Leben. Den erwachsenen Ace mit Hut und Feuer erkennt jeder Fan sofort. „Verboten“ wirft die Frage auf, warum. Der Titel gibt die halbe Antwort (Sohn des Piratenkönigs), der Rest steht im Video. |
@@ -485,21 +493,21 @@ one piece, ace, portgas d ace, feuerfaust ace, aces leben, ace lebensgeschichte,
 | | |
 |---|---|
 | **Bildaufbau** | Klein gegen riesig. Links vorn Ace auf einem Knie, aufgestützt (nicht liegend), Kopf bis Knie im Bild. Rechts hinten Whitebeard als Riese, von oben reicht seine offene Hand ins Bild. |
-| **Figur 1** | `erstelleAce`, `hut: false`, Gesicht `wut`, `Z.flammen` 1, Feuer an den Fäusten. Moment aus D04, Satz 57–58. Der Hut liegt neben ihm, wenn es den losen Hut als Ding gibt. (am Code prüfen) Sonst ohne Hut im Bild. |
+| **Figur 1** | `erstelleAce`, mit Hut, Gesicht `wut`, `Z.flammen` 1, Feuer an den Fäusten. Moment aus D04, Satz 57–58. Im Bauplan v2 trägt Ace den Hut von D01 bis G03, also auch hier. Kein loser Hut im Bild: Der lose Hut (Ding D8) kommt nur in G03 und I06 vor und deutet auf das Ende. |
 | **Figur 2** | Whitebeard, lachend, die Hand ausgestreckt (D04, Satz 58). **Neue Figur.** Erst nach Alis „passt“ zum Figurenblatt. |
-| **Hintergrund** | Der Ort von D04. Laut `orte_neu.md` ist das die neue flache Felsinsel (N6, `orte/felsinsel.js`), weil der vorhandene Ort „Felsen im Meer“ (O14, `orte/felsen.js`) für D04 zu eng ist. Auch dieser Ort ist also **neu**. Hinter Ace die Feuerwand, hinter Whitebeard kaltes Blau von Meer und Himmel. |
+| **Hintergrund** | Der Ort von D04. Im Bauplan v2 ist das die flache Felsinsel (N6, `orte/felsinsel.js`, `teil: 'platte'`). Ob N6 neu gebaut wird, ist dort noch eine Frage an Ali (Bauplan, Abschnitt 7a, Frage 3). Empfehlung dort: erst die vorhandenen Strände O50 (`syrup_kueste.js`), O16 (Fraueninsel) und O52 am Code prüfen. Passt keiner für Whitebeard und die Crew, N6 bauen. Der Ort ist also **vielleicht neu**. Hinter Ace die Feuerwand, hinter Whitebeard kaltes Blau von Meer und Himmel. Im Film spielt D04 am Abend (Meer grauviolett). Für das Blau braucht das Thumbnail den Ort am Tag. (am Code prüfen) |
 | **Farben** | Orange gegen Blau. Whitebeards Bart und Mantel hell als Blickfang. Text weiß, „SOHN“ gelb, schwarze Kontur. |
 | **Text** | WERDE MEIN SOHN |
 | **Warum man klickt** | Der stärkste Mann der Welt sagt das zu dem, der ihn töten will. Fans kennen den Satz, Neue wundern sich. Der Größenunterschied wirkt auch ganz klein. |
-| **Schwäche** | Verrät die Wende aus Teil 2 (nicht das Ende). Hängt an einer Figur und an einem Ort, die es noch nicht gibt. Zwei Figuren und eine Hand machen das Bild voller. Im Hochformat schwer zu bauen. |
+| **Schwäche** | Verrät die Wende aus Teil 2 (nicht das Ende). Hängt an einer Figur, die es noch nicht gibt, und an einem Ort, der noch nicht feststeht (Bauplan, Frage 3). Zwei Figuren und eine Hand machen das Bild voller. Im Hochformat schwer zu bauen. |
 
 ### 4.5 Empfehlung
 
 - **Entwurf 1 nehmen.** Er hat den Wiedererkennungswert (Hut, Feuer), zeigt das Format auf einen Blick (ein ganzes Leben) und macht mit drei Wörtern neugierig. Er braucht keine neue Figur.
 - **Entwurf 2 als zweites Bild mitrendern.** Bietet der Kanal bei YouTube „Testen und vergleichen“ für Thumbnails, Entwurf 1 gegen Entwurf 2 laufen lassen. (am Konto prüfen)
 - **Jeden gewählten Entwurf quer und hoch rendern** (siehe 4.1).
-- **Entwurf 3 erst bauen, wenn Whitebeard abgenommen ist.** Nur, wenn Ali ihn sehen will.
-- Keiner der drei Entwürfe zeigt Aces Tod, das Gerüst, Marineford, den erwachsenen Sabo oder das Grab.
+- **Entwurf 3 erst bauen, wenn Whitebeard abgenommen ist und der Ort von D04 feststeht.** Nur, wenn Ali ihn sehen will.
+- Keiner der drei Entwürfe zeigt Aces Tod, das Gerüst, Marineford, den erwachsenen Sabo, das Grab oder den losen Hut.
 
 ---
 
@@ -554,9 +562,16 @@ Nur das, was Ali selbst entscheiden muss. Jede Frage mit Empfehlung.
 4. **Soll „Teil 1/3“ in den Kurzteilen eingeblendet werden?** Empfehlung: ja, klein oben links, nur die ersten 3 Sekunden. Kein Hinweis „Weiter in Teil 2“ am Ende. Der letzte Satz macht schon neugierig, der Rest steht im ersten Kommentar.
 5. **Welches Thumbnail?** Empfehlung: Entwurf 1 („Das verbotene Kind“) und Entwurf 2 („Darf ich leben?“) rendern, jeden quer und hoch. Ali wählt am Bild. Entwurf 3 nur auf Wunsch.
 6. **Darf der erste Kommentar eine Frage stellen („Wessen Leben als Nächstes?“)?** Empfehlung: ja. Das ist nur Text unter dem Video, keine Endfrage im Film.
-7. **Was tun, wenn ein Teil mit echter Stimme länger als 2:59 wird?** Empfehlung: erst die Pausen kürzen (siehe 1.2). Reicht das nicht, die Schnittstelle um eine Szene verschieben. Der Wortlaut bleibt dann, aber der Teil endet mit einem anderen Satz. Einen Satz streichen nur als letzter Weg, denn das ändert das abgenommene Skript.
+7. **Was tun, wenn ein Teil mit echter Stimme länger als 2:59 wird?** Empfehlung: erst nur die echten Aussetzer ab 0,75 s kürzen (siehe 1.2, so der Bauplan v2). Reicht das nicht, entscheidet Ali. Möglich ist dann der Reihe nach: die Pausen zwischen den Blöcken ans untere Ende legen (0,2 s statt 0,5 s; die Pause von 1,0 s an den Teilgrenzen bleibt). Dann die Schnittstelle um eine Szene verschieben. Der Wortlaut bleibt dann, aber der Teil endet mit einem anderen Satz. Das ändert auch die feste Teilgrenze im Bauplan v2 (Nachlauf in C06 und F04), der Bauplan muss dann nachgezogen werden. Einen Satz streichen nur als letzter Weg, denn das ändert das abgenommene Skript.
 8. **Gibt es feste Hashtags und einen festen Hinweistext von den Ruffy-Uploads?** Empfehlung: wenn ja, die übernehmen. Sonst die Vorschläge aus Abschnitt 2 und 3.
 9. **Dürfen Teil 1 und Teil 2 ohne Schleife enden?** Empfehlung: ja. Sie enden offen mit dem Satz, der neugierig macht. Nur das lange Video und Teil 3 enden auf dem Startbild.
+10. **Kurzteile: an den Grenzen neu rendern (ohne Übergang, mit 1 s Pause) statt nur schneiden?** Das ist Frage 2 im Bauplan v2 (Abschnitt 7a). Empfehlung wie dort: ja. Sonst endet ein Teil mitten im Wisch, und Teil 2 und Teil 3 fangen mitten im Wisch an. Die Pause macht Teil 1 und Teil 2 je etwa 0,5 s länger. Einzelheiten in 1.3.
+
+**Fragen aus dem Bauplan v2 (Abschnitt 7a), die dieses Paket berühren.** Sie bleiben dort offen, mit der Empfehlung von dort:
+
+- **Bauplan, Frage 1 (Satz 11):** so lassen oder ändern? Empfehlung: so lassen. Hier hängt daran: der erste Kommentar zu Teil 1 („den Namen seiner Mutter“), das Kapitel „Der Name“ und die Beschreibung von Teil 3. Ändert Ali den Satz, diese drei Stellen prüfen.
+- **Bauplan, Frage 3 (Ort von D03 und D04):** neue Felsinsel N6? Empfehlung: erst die Strände O50, O16 und O52 am Code prüfen. Passt keiner, N6 bauen. Hier hängt daran: der Hintergrund von Thumbnail-Entwurf 3 (siehe 4.4).
+- **Bauplan, Frage 4 (I05):** Arena von Dressrosa statt Strahlen-Hintergrund? Empfehlung: Arena. Für dieses Paket ändert die Antwort nichts. Thumbnail-Entwurf 1 nutzt den Strahlen-Hintergrund so oder so.
 
 Keine Frage an Ali, aber gut zu wissen: Am Handy zeigt YouTube bei einem hochkanten langen Video vielleicht nicht das eigene Thumbnail (siehe 4.1). Das wird am Konto geprüft, bevor das lange Video hochgeht.
 
@@ -568,7 +583,7 @@ Nach Alis Antworten: Uhrzeiten und Kanäle in `alis-zusatzregeln.md` Abschnitt 3
 
 1. Jeder Teil höchstens 2:59, gemessen an der fertigen Datei.
 2. Kein Teil beginnt oder endet mitten in einem Übergang. Erstes Bild zeigt sofort Inhalt, kein Schwarzbild. Teil 2 beginnt genau mit Satz 45, Teil 3 genau mit Satz 89. Kein Wort ist angeschnitten.
-3. Letztes Wort jedes Teils klingt aus. Bei Teil 1 und Teil 2 ist nach dem letzten Wort noch mindestens 0,5 s Bild und Ton da. Ton endet weich. Kein Übergangs-Ton am Anfang von Teil 2 und Teil 3.
+3. Letztes Wort jedes Teils klingt aus. Bei Teil 1 und Teil 2 ist nach dem letzten Wort noch etwa 1,0 s Bild und Ton da (die Pause nach Satz 44 und 88), mindestens 0,5 s. Ton endet weich. Kein Übergangs-Ton am Anfang von Teil 2 und Teil 3. Im langen Video ist der Übergang von D01 und G01 mit seinem Ton da und beginnt erst nach dem letzten Wort.
 4. „Teil n/3“ liegt auf keinem Gesicht und nicht auf dem Untertitel (nur, wenn Ali die Einblendung will).
 5. Format je Datei: 1080 × 1920, 30 Bilder je Sekunde, mindestens 16 Mbit/s, −14 LUFS.
 6. Kapitel-Zeiten aus `zeiten.json` eingesetzt, erstes Kapitel 0:00.
@@ -583,6 +598,8 @@ Nach Alis Antworten: Uhrzeiten und Kanäle in `alis-zusatzregeln.md` Abschnitt 3
 ## 8. Was die Prüfung am 25.12.2026 geändert hat
 
 Geprüft gegen `skript_v1.md`, `BAUPLAN.md`, `alis-zusatzregeln.md`, `START_HIER.md`, Heft 03, den Katalog, `tonliste.md`, `stimme_bloecke.md`, `figuren_neu.md` und `orte_neu.md`.
+
+Dieser Abschnitt hält den Stand der ersten Prüfung fest (noch gegen den Bauplan v1). Wo der Bauplan v2 etwas anderes sagt, gilt der Abschnitt „Abgleich mit Bauplan v2“ am Ende.
 
 **Stimmt und blieb:** Satzbereiche, erste und letzte Sätze (wörtlich), Wortzahlen, Szenenbereiche, die Längen-Schätzung in 1.2, Hashtags zuerst, kein Hashtag mit Hinweis auf das Ende, Schlagwörter (264 Zeichen), die Metricool-Werte.
 
@@ -601,3 +618,22 @@ Geprüft gegen `skript_v1.md`, `BAUPLAN.md`, `alis-zusatzregeln.md`, `START_HIER
 11. Neue Frage 9 (Teil 1 und Teil 2 ohne Schleife). Frage 7 genauer.
 
 **Nicht geprüft, weil von hier nicht möglich:** alles mit dem Vermerk „(am Code prüfen)“ und „(am Konto prüfen)“. Die YouTube-Hilfeseite war nicht erreichbar, die Aussagen zu Shorts bis 3 Minuten und zum Thumbnail bei hochkanten Videos stammen aus einer Web-Suche.
+
+---
+
+## Abgleich mit Bauplan v2
+
+Angeglichen am 25.12.2026 an `BAUPLAN.md` (Bauplan v2). Nur Markdown, nichts gerendert, nichts eingeplant. Der Wortlaut der 133 Sätze, die Titel, Beschreibungen, Kommentare, Hashtags und der Tagesplan sind unverändert.
+
+1. **Übergang G01 (1.3):** `vordergrund welle` statt `vordergrund blasen`.
+2. **Teilgrenzen (0, 1.3, 1.5, 7):** feste Regel aus dem Bauplan v2 übernommen. Pause etwa 1,0 s nach Satz 44 und 88 (statt „mindestens 0,5 s, gemeinsam festlegen“). Schnitt bei `satz(45).start` und `satz(89).start`. Kurzteile ohne Übergang, vier kurze Stücke neu rendern. Im langen Video bleibt der Übergang mit Ton. Das neue Rendern wartet auf Alis Ja: neue Frage 10, dieselbe Frage und Empfehlung wie Frage 2 im Bauplan.
+3. **Längen (1.2):** Die Pause macht Teil 1 und Teil 2 je etwa 0,5 s länger. Teil 1, untere Schätzung: ca. 2:16 statt ca. 2:15. Alle anderen gerundeten Werte bleiben.
+4. **Zu lange Teile (1.2, Frage 7):** erst nur Aussetzer ab 0,75 s kürzen, dann Ali fragen. Das Kürzen der Block-Pausen steht jetzt hinter Alis Entscheidung, nicht mehr davor.
+5. **Kapitel-Zeiten (3.3):** Pause eingerechnet. Neun Schätzwerte liegen eine Sekunde später (D und F: obere Schätzung; E: untere Schätzung; G, H und I: beide). Die Kapitel hängen an Sätzen, nicht an Szenenlängen.
+6. **Startbild (1.5, 2.1, 4.2):** Das Startbild ist das Bild von A01 bei t = 0, nicht erst bei „Fremden“. Cover von Teil 1 und letztes Bild von Teil 3 danach benannt.
+7. **Cover Teil 2 und Teil 3 (2.2, 2.3):** an die neuen Einstellungen angepasst. Teil 2: D01 bei „nieder“ (Ace nah) statt bei „Frucht“. Teil 3: G02 bei „triffst“ (beide grinsen) statt bei „Bruder“ (dort nur die Fäuste nah).
+8. **Thumbnail-Entwurf 3 (4.4, 4.5):** Ace mit Hut, kein loser Hut im Bild (der Hut sitzt von D01 bis G03, lose liegt er nur in G03 und I06). Der Ort von D04 ist N6 oder ein vorhandener Strand. Das bleibt offen wie Frage 3 im Bauplan.
+9. **Thumbnail-Regeln (4.1, 4.2, 4.5):** Der lose Hut am Boden zählt jetzt zu den Bildern, die auf das Ende deuten. Hinweis bei Entwurf 1: Der Strahlen-Hintergrund wird nur für das Thumbnail gebraucht (I05 spielt im Bauplan v2 in der Arena, dort Frage 4).
+10. **Abschnitt 6:** Die Fragen 1, 3 und 4 aus dem Bauplan v2 sind genannt, soweit sie dieses Paket berühren. Sie bleiben offen, mit der Empfehlung von dort.
+
+Nichts geändert, weil es zum Bauplan v2 passt: Satzbereiche und Szenenbereiche der drei Teile, letzte Bilder von Teil 1 und Teil 2 (C06 und F04), offenes Ende von Teil 1 und Teil 2 (Frage 9), Einblendung „Teil 1/3“, Thumbnail-Entwürfe 1 und 2, alle Upload-Texte.

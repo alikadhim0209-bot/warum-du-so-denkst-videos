@@ -1,17 +1,20 @@
 # aceleben01 – Neue Orte, Schiffe und Dinge (Steckbriefe)
 
-Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (40 Szenen) · Stil 3 „Tusche Plus“
+Stand 25.12.2026 · zu `skript_v1.md` (133 Sätze) und `BAUPLAN.md` (Bauplan v2, 40 Szenen) · Stil 3 „Tusche Plus“
 
 Geschrieben ohne Zugriff auf den Code. Das Paket `anime_tusche_plus/` fehlt in dieser Umgebung.
 Quellen: Heft 02 (Katalog, Teil 3, 5 und 6), Heft 03 (Abschnitt 2, 5, 6, 12, 13, 14, 16), `alis-zusatzregeln.md`.
 Heft 01 hat keinen eigenen Abschnitt zu Orten. Von dort gelten nur: Licht von links oben, Tintenfarbe `0x0d0b10`, fünf Töne je Material, Schnellformel für Nebenteile, Strichstärken für Schiffe (Abschnitt 5.5) und „Hintergrund deutlich größer als die Kamera“ (Abschnitt 16).
 Abgeglichen mit `figuren_neu.md` im selben Ordner (Größen von Whitebeard und Blackbeard, Whitebeards Zeichen, Farben der roten Blüte, Schattenwand F02). Diese Datei wurde nur gelesen, nicht geändert. Die Abschnittsnummern dort gelten für den Stand vom 25.12., 11:26 Uhr (bei der Prüfung neu abgeglichen).
 
-**Geprüft am 25.12.2026** von einem unabhängigen Prüf-Chat gegen Bauplan, Katalog und Hefte, in zwei Durchgängen (der erste wurde unterbrochen). Was dabei geändert wurde, steht in Abschnitt 12 („Vom Prüfer geändert“). Neu aus der Prüfung sind: N6 (flache Felsinsel für D03 und D04), die Ansicht `bordwand` im Deck, die Tabelle aller 40 Szenen (7.6), die Liste „Fehler im Bauplan“ (Abschnitt 11) und die neu geordneten offenen Punkte (Abschnitt 13, am Ende).
+**Geprüft am 25.12.2026** von einem unabhängigen Prüf-Chat gegen Bauplan, Katalog und Hefte, in zwei Durchgängen (der erste wurde unterbrochen). Was dabei geändert wurde, steht in Abschnitt 12 („Vom Prüfer geändert“). Neu aus der Prüfung sind: N6 (flache Felsinsel für D03 und D04), die Ansicht `bordwand` im Deck, die Tabelle aller 40 Szenen (7.6), die Liste „Fehler im Bauplan“ (Abschnitt 11) und die neu geordneten offenen Punkte (Abschnitt 13).
+
+**Abgeglichen mit dem Bauplan v2 am 25.12.2026.** Der Bauplan v2 ist ab jetzt maßgeblich. Wo diese Datei ihm widersprach, ist sie angepasst. Was geändert wurde, steht in Abschnitt 14 am Ende. Die Abschnitte 11 und 12 beschreiben weiter die Prüfung gegen den Bauplan v1. Abschnitt 11 hat dazu die neue Spalte „Stand im Bauplan v2“.
 
 **So liest du die Datei:**
 
 - **Nummern:** N1–N6, S1–S4 und D1–D9 sind Nummern dieser Datei. Der Katalog hat eigene Nummern (O1–O63, S1–S9, D1–D13). Ist der Katalog gemeint, steht „Katalog“ davor, zum Beispiel „Katalog S9“ = das Fass.
+- **Schiff oder Satz:** In den Szenenzeilen des Bauplans v2 heißt „S“ mit Zahl Satz (S45 = Satz 45). Die Schiffe heißen dort „Schiff S1“ bis „Schiff S4“. In dieser Datei ist S1–S4 immer ein Schiff. Sätze sind hier ausgeschrieben („Satz 5“).
 - „(am Code prüfen)“ = aus den Heften abgeleitet, nicht am Code gesehen.
 - „(an der Vorlage prüfen)“ = Merkmal aus One Piece, bei dem ich nicht sicher bin. Vor dem Bau im Wiki nachlesen. Nie ein Bild abpausen.
 - Alle Koordinaten und Hex-Farben bei neuen Orten sind **Vorschläge**. Am ersten Probebild nachziehen.
@@ -25,10 +28,10 @@ Abgeglichen mit `figuren_neu.md` im selben Ordner (Größen von Whitebeard und B
 |---|---|---|---|---|---|
 | N1 | Stadt am Berg (Gasse, Abend) | **neu** | `orte/stadt_am_berg.js` | A01, I07 | mittel |
 | N2 | Insel der Geburt (Zimmer, außen) | **neu** | `orte/geburtsinsel.js` | A03, Erinnerungsbild H02 | mittel |
-| N3 | Müllberg außen, brennend | **abgeleitet** von `muellberg_schuppen.js` | `orte/muellberg_brand.js` | C03, dazu B05 „draußen“ (mit `feuer: 0`, am Abend) | mittel |
+| N3 | Müllberg außen, mit Feuer und ohne Feuer | **neu**, abgeleitet von `muellberg_schuppen.js` | `orte/muellberg_brand.js` | C03 (mit Feuer, Nacht), dazu B05 „draußen“ und C02 (beide mit `feuer: 0`, am Abend) | mittel |
 | N4 | Deck von Whitebeards Schiff (4 Ansichten, 4 Tageszeiten) | **neu**, abgeleitet von `redforce_deck.js` | `orte/whitebeard_deck.js` | E01–E04, F01–F03, F04 (Ansicht `bordwand`) | **groß** |
 | N5 | Insel Banaro (Trümmer, Nacht) | **neu**, abgeleitet von `marineford.js` Teil `ruinen` | `orte/banaro.js` | G03 | mittel |
-| N6 | Flache Felsinsel im Meer (Vorschlag des Prüfers, weil `felsen.js` für D04 zu eng ist) | **neu**, abgeleitet von `felsen.js` und `meer.js` | `orte/felsinsel.js` | D03, D04 | klein bis mittel |
+| N6 | Flache Felsinsel im Meer (Vorschlag des Prüfers, weil `felsen.js` für D04 zu eng ist) | **neu, wenn kein vorhandener Ort passt** (vorher drei Strände am Code prüfen, siehe 6a). Abgeleitet von `felsen.js` und `meer.js` | `orte/felsinsel.js` | D03, D04 | klein bis mittel |
 | S1 | Whitebeards Schiff von außen | **neu** | `flach2d/schiffe_ace_plus.js` → `erstelleWhitebeardSchiff` | H03, I01, fern in F04 und D04 (wenn gewünscht) | groß |
 | S2 | Aces Feuer-Boot | **neu** | `flach2d/schiffe_ace_plus.js` → `erstelleFeuerboot` | F04, G01 | mittel |
 | S3 | Spade-Schiff mit Pik-Flagge | **neu** | `flach2d/schiffe_ace_plus.js` → `erstelleSpadeSchiff` | D01, D02 (Ace und der Bote stehen an Deck) | mittel |
@@ -40,18 +43,19 @@ Abgeglichen mit `figuren_neu.md` im selben Ordner (Größen von Whitebeard und B
 | D5 | Strichliste | **neu** (Zeichen-Helfer) | `orte/ace_teile.js` → `strichliste` | A03 (20 Striche), E01 (über 100) | klein |
 | D6 | Brief mit Siegel, Brief schlicht | **abgeleitet** von `erstelleVivreCard` | `dinge_ace_plus.js` → `erstelleBrief` | D02, C04 | klein |
 | D7 | Rucksack | **neu** | `dinge_ace_plus.js` → `erstelleRucksack` | F03 | klein |
-| D8 | Aces Hut als Ding | **neu**, im Auftrag nicht genannt | `dinge_ace_plus.js` → `erstelleAceHut` | E03, G03, I04, I06 | klein |
+| D8 | Aces Hut als Ding | **neu**, im Auftrag nicht genannt | `dinge_ace_plus.js` → `erstelleAceHut` | G03, I06 | klein |
 | D9 | Rote Blüte am Boden | **neu**, im Auftrag nicht genannt, nur wenn nötig (die Blüte im Haar gehört zur Figur Rouge) | `dinge_ace_plus.js` → `erstelleBluete` | A03 | klein |
-| – | Klippe, Dadans Hütte, Wald, Schlucht, Schatzbaum, Lichtung | **vorhanden** | `orte/corvo_berg.js` | A02, B01–B04, C01, C02, C05 | – |
-| – | Schuppen am Müllberg | **vorhanden, nur innen** (siehe 7.5) | `orte/muellberg_schuppen.js` | B05 | – |
-| – | Offenes Meer | **vorhanden, ohne Ufer, nur 2000 breit** (siehe 7.5) | `orte/meer.js` | C04, C06, D01, D02, F04, G01 | – |
-| – | Ufer: Strand von Fuschia | **vorhanden**, im Bauplan nicht genannt (siehe 7.5) | `orte/fuschia_hafen.js` | C06 („W Ufer“) | – |
-| – | Felsen im Meer | **vorhanden, aber eng** (siehe 7.1 und N6) | `orte/felsen.js` | D03 als Ausweichlösung | – |
+| – | Klippe, Dadans Hütte, Wald, Schlucht, Schatzbaum, Lichtung | **vorhanden** | `orte/corvo_berg.js` | A02, B01–B04, C01, C04 (nur Satz 38), C05 | – |
+| – | Schuppen am Müllberg | **vorhanden, nur innen** (siehe 7.5) | `orte/muellberg_schuppen.js` | B05 bis „raus“ | – |
+| – | Offenes Meer | **vorhanden, ohne Ufer, nur 2000 breit** (siehe 7.5) | `orte/meer.js` | C04, C06, D01, D02, F02, F04, G01 | – |
+| – | Ufer: Strand von Fuschia | **vorhanden** (siehe 7.5) | `orte/fuschia_hafen.js`, `zeit: 'tag'`, Anker `strand` | C06 („W Ufer“) | – |
+| – | Felsen im Meer | **vorhanden, aber eng** (siehe 7.1 und N6) | `orte/felsen.js` | D03 und D04 nur als Ausweichlösung (`breit: 1`, ohne Crew im Bild) | – |
 | – | Alabasta | **vorhanden** | `orte/wueste.js` | G02 | – |
 | – | Impel Down, Zelle | **vorhanden** | `orte/gefaengnis.js` | H01 | – |
 | – | Marineford | **vorhanden** | `orte/marineford.js` | H02–H04, I01–I04 | – |
-| – | Strahlen-Hintergrund | **vorhanden, ohne Orange** (siehe 7.2) | `orte/strahlen.js` | I05 | – |
-| – | Grab | **vorhanden, ohne Hut, Dolch, Flagge** (siehe 7.3) | `orte/treppe_grab.js` | I06 | – |
+| – | Arena von Dressrosa | **vorhanden** (siehe 7.2) | `orte/dressrosa.js`, `teil: 'arena'`, Anker `podest` | I05 | – |
+| – | Strahlen-Hintergrund | **vorhanden, ohne Orange** (siehe 7.2) | `orte/strahlen.js` | keine mehr. Nur noch, falls Ali bei I05 gegen die Arena entscheidet (offener Punkt 7) | – |
+| – | Grab | **vorhanden, ohne Hut, Dolch und Schalen** (siehe 7.3) | `orte/treppe_grab.js`, `teil: 'grab'` | I06 | – |
 
 Im Katalog gesucht und **nicht gefunden**: Moby Dick, Walkopf, Striker, Feuer-Boot, Banaro, Pik, Spade, Rouge, Suppe, Siegel, Brief, dunkle Frucht, Sessel. „Whitebeard“ steht dort nur einmal: als fehlendes Rückentattoo bei Ace. Ein Kriegsschiff gibt es nur als fester Teil von Orten (`marineford.js` Teil `bucht`, `justizinsel.js` Teil `bruecke`, fern in `alvida_schiff.js`), nicht als eigenes Schiff. Einen Thron mit einem Anker für die Sitzhöhe gibt es nur in `orange_stadt.js` (Teil `dach`: `thron`, `thronSitz`, `vorThron`). Das ist das Vorbild für Whitebeards Sitz. `fraueninsel.js` (Teil `terrasse`) hat nur einen Anker `thron` ohne Sitzhöhe. Arlong und Doflamingo zeichnen ihren Thron in der Figur (Pose `sitzen_thron`). Ein Netz gibt es nur bei Hintergrund-Fischern im Hafen. Einen Rucksack gibt es nur als Teil von Figuren. Eine Strichliste gibt es nur fest gezeichnet im Ort `kerker.js`.
 
@@ -77,7 +81,7 @@ Aus Heft 02, Teil 6, und Heft 03, Abschnitt 5:
 - **Figur hinter einer Wand** (Bordwand, Fensterrahmen): Die Wand ist eine eigene Schicht vor den Figuren. Vorbild: Kutschenfenster in `kuchen_insel.js` (Ebene 66, „Figurenfüße hinter der Wand“) und die Bettdecke in `mutter_zimmer.js` (Ebene 72).
 - **Tageszeit:** über `opt.zeit`. Der Ort gibt dazu einen Farbton zurück, zum Beispiel Abend `[0xe87a4c, 0.2]` (`fuschia.js`), Nacht `[0x1c2a5c, 0.4]`, Morgen `[0xffe0a8, 0.09]` (`wasserstadt.js`). Vermutlich färbt er die Figuren ins Licht des Orts (am Code prüfen).
 - **Zeitfenster als Option:** Die vorhandenen Orte nehmen Filmzeit als `[t0, t1]` oder `t0`, zum Beispiel `opt.kalt` (`marineford.js`), `opt.sonne` (`sunny_deck.js`), `opt.bruch` (`muellberg_schuppen.js`). Dieses Muster übernehmen. Für den Wechsel von Tag und Nacht gibt es schon ein Vorbild: `opt.zyklus = [t0, dauer]` in `kuchen_insel.js` (Teil `feld`: ab `t0` wechseln Tag → Nacht → Tag → Nacht, je `dauer` Sekunden, weich). Für Zeitraffer: `opt.wechsel = [t0, dauerJe]` in `rusukaina.js`.
-- **Mehrere Ansichten in einer Szene:** Viele Szenen im Bauplan wechseln den Ort oder die Ansicht (B01, B04, B05, C04, C06, E03, F02, F04, H03, H04, I01). Wie das geht, steht nicht in den Heften. Im Vorbild gibt es Teil-Szenen mit Buchstaben (A04b, F05b, H04b, N02b). Vermutlich wird dort die Szene geteilt (am Code prüfen: zwei `legeOrt` in einer Szene oder Teil-Szenen).
+- **Mehrere Ansichten in einer Szene:** Viele Szenen im Bauplan wechseln den Ort oder die Ansicht (B01, B04, B05, C04, C06, E03, F02, F04, H02, H03, H04, I01). Wie das geht, steht nicht in den Heften. Im Vorbild gibt es Teil-Szenen mit Buchstaben (A04b, F05b, H04b, N02b). Vermutlich wird dort die Szene geteilt (am Code prüfen: zwei `legeOrt` in einer Szene oder Teil-Szenen).
 - **Alles hängt nur von `t` ab.** Kein Zähler. Zufall nur mit Seed (`zufall(seed, i)`).
 - **Leben:** mindestens 3 bewegte Dinge je Ansicht. Die neueren Orte im Katalog haben 4 oder mehr.
 - **Licht** von links oben. Nie überstrahlt. Feuer hat keinen weißen Kern.
@@ -115,7 +119,7 @@ Eine Option für den Loop braucht der Ort nicht (siehe unten „Loop“).
 
 **Maße:** `breite: 3000` (x −960 bis 2040), `hoehe: 3000`, `y0: -400`, `boden: 400`, `ton: [0xe87a4c, 0.2]`.
 
-Warum so breit: vier Figuren nebeneinander (Ace und drei Männer) brauchen 1000 px. Bei S5 fliegen die Männer nach rechts in die Kisten. Dafür ist rechts Platz bis x 1800. Die Figuren sind gestaffelt (y 390 bis 425), nicht in einer Reihe.
+Warum so breit: vier Figuren nebeneinander (Ace und drei Männer) brauchen 1000 px. Bei Satz 5 fliegen die Männer nach rechts in die Kisten. Dafür ist rechts Platz bis x 1800. Die Figuren sind gestaffelt (y 390 bis 425), nicht in einer Reihe.
 
 **Ebenen**
 
@@ -141,8 +145,8 @@ Warum so breit: vier Figuren nebeneinander (Ace und drei Männer) brauchen 1000 
 |---|---|---|
 | `mitte` | [540, 400] | Bildmitte am Boden |
 | `ace` | [360, 390] | Standplatz Ace als Kind (Startbild). Mindestens 250 px rechts von der Fassmitte, damit Arm und Rohr das Zeichen nicht verdecken. |
-| `fremde_1` | [660, 400] | Mann, der sich herunterbeugt (S4) |
-| `fremde_2` | [840, 425] | Mann mit Krug (S3), etwas weiter hinten |
+| `fremde_1` | [660, 400] | Mann, der sich herunterbeugt (Satz 4) |
+| `fremde_2` | [840, 425] | Mann mit Krug (Satz 3), etwas weiter hinten |
 | `fremde_3` | [1020, 395] | dritter Mann |
 | `fass` | [100, 400] | Fass mit Markenzeichen, 200 breit, Oberkante y 640 |
 | `zeichen` | [100, 530] | Mitte des Markenzeichens auf dem Fassbauch |
@@ -150,8 +154,8 @@ Warum so breit: vier Figuren nebeneinander (Ace und drei Männer) brauchen 1000 
 | `laterne` | [1150, 1260] | Laterne am Wandarm rechts |
 | `waesche` | [540, 1520] | Mitte der vorderen Wäscheleine |
 | `katze` | [1330, 910] | Katze auf dem Fenstersims |
-| `kisten` | [1500, 400] | Kistenstapel, Ziel des Flugs in S5 |
-| `staub` | [1350, 520] | Mitte der Staubwolke (S5) |
+| `kisten` | [1500, 400] | Kistenstapel, Ziel des Flugs in Satz 5 |
+| `staub` | [1350, 520] | Mitte der Staubwolke (Satz 5) |
 | `gasse_hinten` | [560, 640] | Fluchtpunkt der Gasse |
 | `berg` | [540, 1700] | Kuppe des Bergs |
 
@@ -171,17 +175,17 @@ Warum so breit: vier Figuren nebeneinander (Ace und drei Männer) brauchen 1000 
 | Fass Holz / Ringe | `0x9a6a3c` / `0x4a4a52` |
 | Wäsche | `0xf1ece0`, `0xc4473a`, `0x5f95b4` |
 
-**Bewegt (mindestens 6):** Laterne schwingt und flackert, ihr Lichtkegel wandert · Wäsche weht · Katze zuckt mit dem Schwanz und springt bei S5 weg (`opt.katzeFlieht = t0`) · Rauch aus zwei Schornsteinen · Wolken ziehen · Fensterlicht flackert · Kneipenschild pendelt · Staub und Laub treiben · ein Trinker hebt hinter dem Fenster den Krug.
+**Bewegt (mindestens 6):** Laterne schwingt und flackert, ihr Lichtkegel wandert · Wäsche weht · Katze zuckt mit dem Schwanz und springt bei Satz 5 weg (`opt.katzeFlieht = t0`) · Rauch aus zwei Schornsteinen · Wolken ziehen · Fensterlicht flackert · Kneipenschild pendelt · Staub und Laub treiben · ein Trinker hebt hinter dem Fenster den Krug.
 
 **Abgeleitet von:** `fuschia_hafen.js` (Dorfplatz mit Giebelhäusern, Fässern, Laternen bei `zeit: 'abend'`), `orange_stadt.js` Teil `platz` (Häuser ringsum, Kistenstapel, Staub), `wasserstadt.js` Teil `gasse` (Wäsche, beleuchtete Fenster). Bauteile: `giebelhaus`, `mann`, `lichtkegel` aus `o1_teile.js`; `fass`, `kiste`, `rauch`, `staub`, `ziegeldach` aus `bau_ort.js`.
 
 **Markenzeichen (Bauplan Abschnitt 4, Stelle 1):** in das Fass eingebrannt, gut erkennbar. `art: 'gebrannt'`, Mitte [100, 530], Breite 150. Das Fass steht links neben Ace und wird von keiner Figur verdeckt. Vorbild: Fass in `redforce_deck.js` (Anker `fass` [300, 400]). In der Einstellung „GK alle“ muss es im Bild sein. Die Kamera rahmt dort also x 0 bis 1080 ein, nicht nur die vier Figuren (`{ auf: […] }` schneidet das Fass sonst ab).
 
-**Loop (A01 und I07).** Heft 03, Abschnitt 12, beschreibt die Lösung des Vorbilds: Eine gemeinsame Funktion in `szenen/hilf_faeden.js` zeichnet beide Bilder. In A01 heißt der Aufruf `sb.zeichne(t − satz(1).start, …)`, in der letzten Szene `sb.zeichne(t − Filmende, …)`. Bei u = 0 ist das Bild genau das erste. Für diesen Film heißt das: eine neue Funktion (Vorschlag `startbildAce(b)`, am Code prüfen), die den Ort N1, Ace und die drei Männer anlegt und alles mit der eigenen Zeit u zeichnet, auch `ort.zeichne(u)`. Der Ort muss dafür nur von seiner Zeit abhängen. Prüfen: erstes und letztes Bild in voller Größe nebeneinander. Figur, Kamera und Hintergrund stehen gleich, auch Laterne, Wäsche und Katze.
+**Loop (A01 und I07).** Heft 03, Abschnitt 12, beschreibt die Lösung des Vorbilds: Eine gemeinsame Funktion in `szenen/hilf_faeden.js` zeichnet beide Bilder. In A01 heißt der Aufruf `sb.zeichne(t − satz(1).start, …)`, in der letzten Szene `sb.zeichne(t − Filmende, …)`. Bei u = 0 ist das Bild genau das erste. Im Bauplan v2 ist das Startbild das Bild bei t = 0, nicht erst das Bild bei „Fremden“: Ace steht dann schon vor den drei Männern, das Rohr über der Schulter. In I07 kommt bei „Frage“ genau diese Stellung wieder. Für diesen Film heißt das: eine neue Funktion (Vorschlag `startbildAce(b)`, am Code prüfen), die den Ort N1, Ace und die drei Männer anlegt und alles mit der eigenen Zeit u zeichnet, auch `ort.zeichne(u)`. Der Ort muss dafür nur von seiner Zeit abhängen. Prüfen: erstes und letztes Bild in voller Größe nebeneinander. Figur, Kamera und Hintergrund stehen gleich, auch Laterne, Wäsche und Katze.
 
-**Szenen:** A01 (Sätze 1–5), I07 (Satz 133, Loop). Kamera: GK alle · PI→Ace · U Männer · PI→Mund · HT Staubwolke.
+**Szenen:** A01 (Sätze 1–5), I07 (Satz 133, Loop). Kamera in A01: GK alle (mit Fass) · PI→Ace Gesicht · ÜS Ace → Männer · U Männer · PI→Mund des Mannes · HT Staubwolke. Kamera in I07: PI→Ace Kind Gesicht · U Männer · GK alle (Startbild, mit Fass, dieselbe Kamera wie A01 bei t = 0).
 
-**Was die Szene dazusetzt (alles vorhanden):** Krug = `erstelleBierkrug` (Glaskrug mit Bier). Rohr = Option `rohr` von `erstelleAceKind` (Standard `false`). Die Figur hat dazu laut Katalog `zustand.halt.L/R = 'rohr'` (Rohr in der Hand) und `zustand.haltW` (Winkel des Rohrs). Ob es damit über der Schulter liegt: am Code prüfen. Sonst das Ding `erstelleEisenrohr`. Staubwolke in S5 = der Szenen-Helfer `wolke(b, ebene, …)` mit `w.zeichne(t, t0, [x, y], { radius, dauer })` aus dem Beispiel J05 in Heft 03, nicht der Ort.
+**Was die Szene dazusetzt (alles vorhanden):** Krug = `erstelleBierkrug` (Glaskrug mit Bier). Rohr = Option `rohr` von `erstelleAceKind` (Standard `false`). Die Figur hat dazu laut Katalog `zustand.halt.L/R = 'rohr'` (Rohr in der Hand) und `zustand.haltW` (Winkel des Rohrs). Ob es damit über der Schulter liegt: am Code prüfen. Sonst das Ding `erstelleEisenrohr`. Staubwolke in Satz 5 = der Szenen-Helfer `wolke(b, ebene, …)` mit `w.zeichne(t, t0, [x, y], { radius, dauer })` aus dem Beispiel J05 in Heft 03, nicht der Ort.
 
 ---
 
@@ -191,7 +195,7 @@ Eine kleine Hütte am Meer, davor Sträucher mit roten Blüten. Rouge ist nur im
 
 Laut `figuren_neu.md` (Abschnitt 8.8) hat Rouge zwei Posen: `fenster` (steht am Fenster, Satz 10) und `bett` (liegt flach im Bett unter einer Decke, Satz 11). Das Zimmer braucht also ein Bett von der Seite, in dem sie gerade liegen kann. Die fallende Blüte gehört zur Figur (`zustand.bluete`).
 
-**Wichtig für das Gegenlicht:** Rouge hat in A03 nur dunkle Gegenlicht-Farben (`figuren_neu.md`, 8.6). Das stimmt nur, wenn das Fenster in beiden Posen hinter ihr liegt. Darum steht das Bett **unter dem Fenster**, nicht daneben. Der Bauplan nennt kein Bett. Es kommt aus `figuren_neu.md`. Bleibt Rouge auch in Satz 11 am Fenster stehen, entfällt das Bett (offener Punkt 9).
+**Wichtig für das Gegenlicht:** Rouge hat in A03 nur dunkle Gegenlicht-Farben (`figuren_neu.md`, 8.6). Das stimmt nur, wenn das Fenster in beiden Posen hinter ihr liegt. Darum steht das Bett **unter dem Fenster**, nicht daneben. Das Bett kommt aus `figuren_neu.md`. Der Bauplan v2 plant es jetzt mit (A03, Satz 11: Rouge liegt im Bett, die Decke verdeckt Hüfte und Beine). Ali entscheidet noch (offener Punkt 9, Empfehlung: ja). Bleibt Rouge auch in Satz 11 am Fenster stehen, entfällt das Bett.
 
 **Datei und Aufruf**
 
@@ -288,7 +292,7 @@ const ort = legeOrt(b, baueGeburt, { teil: 'zimmer', striche: 20 });
 
 **Markenzeichen:** keines. Der Bauplan sieht hier keine Stelle vor.
 
-**Szenen:** A03 (Sätze 10–12): HT Rouge · PI→Striche · GK Garp · PI→Blüte · PI→Faust. H02 (Satz 109): rundes Erinnerungsbild mit Teil `aussen`, Kamera nah auf `strauch`. Wie das runde Bild gebaut wird, steht nicht in den Heften. Heft 03 zeigt es nur als Bild 16 („rundes Erinnerungsbild über der Figur“, Satz 203 in ruffyleben01). Am Code prüfen, ob es dafür eine Funktion gibt und ob sie einen zweiten Ort im Kreis zeichnen kann. Wenn nicht: Im Kreis reichen ein Himmelsverlauf, der Strauch und die Figur. Dann entfällt der Teil `aussen`.
+**Szenen:** A03 (Sätze 10–12): HT Rouge · PI→Striche · PI→Rouge · GK Garp · PI→Blüte · PI→Faust. H02 (Satz 109): rundes Erinnerungsbild mit Teil `aussen`, Kamera nah auf `strauch`. Wie das runde Bild gebaut wird, steht nicht in den Heften. Heft 03 zeigt es nur als Bild 16 („rundes Erinnerungsbild über der Figur“, Satz 203 in ruffyleben01). Am Code prüfen, ob es dafür eine Funktion gibt und ob sie einen zweiten Ort im Kreis zeichnen kann. Wenn nicht: Im Kreis reichen ein Himmelsverlauf, der Strauch und die Figur. Dann entfällt der Teil `aussen`.
 
 **Was die Szene dazusetzt:** Tuchbündel mit Faust (fehlt im Katalog, Abschnitt 9), die Blüte am Boden (D9, nur wenn nötig).
 
@@ -296,22 +300,24 @@ const ort = legeOrt(b, baueGeburt, { teil: 'zimmer', striche: 20 });
 
 ---
 
-## 4. N3 – Müllberg außen, brennend (C03) und ohne Feuer (B05 draußen)
+## 4. N3 – Müllberg außen, brennend (C03) und ohne Feuer (B05 draußen, C02)
 
 Der Müllberg (Gray Terminal) bei Nacht in Flammen. Ace bleibt stehen. Die Piraten kippen um.
 
-**Empfehlung: eigene Datei.** Der Bauplan lässt offen, ob es eine neue Ansicht in `muellberg_schuppen.js` oder eine eigene Datei wird. Eine eigene Datei ist sicherer: B05 benutzt den Schuppen mit `bruch`, und so ändert niemand eine Datei, die schon läuft.
+**Eigene Datei.** Der Bauplan v2 nennt jetzt die eigene Datei `orte/muellberg_brand.js` (dort Abschnitt 1). Sie ist sicherer als eine neue Ansicht in `muellberg_schuppen.js`: B05 benutzt den Schuppen mit `bruch`, und so ändert niemand eine Datei, die schon läuft.
 
 **Zweiter Nutzen: B05 „draußen“.** In B05 stehen Ace und Ruffy ab Satz 26 („fragst“) draußen vor dem Schuppen. `muellberg_schuppen.js` hat nur die Ansichten `innen` und `schatten`, keine von außen. Derselbe Ort ohne Feuer und am Abend füllt diese Lücke. Der Zuschauer sieht dann in C03 den Platz brennen, an dem die Brüder Ruffy gerettet haben.
 
-**Ausweichlösung für B05 ohne neuen Ort:** `corvo_berg.js`, Teil `wald`, `zeit: 'abend'`. Die drei Kinder stehen dann nach dem Schnitt im Wald. Der Bauplan sagt nur „draußen“. So hängt B05 nicht an einem neuen Ort.
+**Dritter Nutzen: C02.** Im Bauplan v2 spielt C02 (Satz 32) nicht mehr an Dadans Hütte, sondern hier am Müllberg, ohne Feuer und am Abend. Sabos Vater ist nur als Rücken-Schatten und als eine Hand im feinen Ärmel zu sehen. Piraten als Helfer sind nicht im Bild. Ali entscheidet noch (Bauplan v2, Abschnitt 7a, Frage 5; Empfehlung: ja). Sagt Ali Nein, bleibt C02 an Dadans Hütte (`corvo_berg.js`, Teil `huette`).
+
+**Ausweichlösung für B05 ohne neuen Ort:** `corvo_berg.js`, Teil `wald`, `zeit: 'abend'`. Die drei Kinder stehen dann nach dem Schnitt im Wald. Der Bauplan v2 setzt B05 „draußen“ auf N3. Mit dem Wald als Ausweich hängt B05 nicht an einem neuen Ort.
 
 **Datei und Aufruf**
 
 ```js
 import { baue as baueBrand } from '../orte/muellberg_brand.js';
-const ort = legeOrt(b, baueBrand, { feuer: 1 });                    // C03
-const ort = legeOrt(b, baueBrand, { feuer: 0, zeit: 'abend' });     // B05, draußen
+const ort = legeOrt(b, baueBrand, { feuer: 1, zeit: 'nacht' });     // C03
+const ort = legeOrt(b, baueBrand, { feuer: 0, zeit: 'abend' });     // B05 draußen, C02
 ```
 
 **Ansichten und Optionen**
@@ -320,7 +326,7 @@ const ort = legeOrt(b, baueBrand, { feuer: 0, zeit: 'abend' });     // B05, drau
 |---|---|---|
 | `teil` | `'hang'` (Standard) | Freie Fläche vor dem Müllberg, links der Schuppen. Eine Ansicht reicht. Die Totale ist nur Kamera. |
 | `zeit` | `'nacht'` (Standard) | Dunkler Himmel, von unten rot beleuchtet. C03. |
-| `zeit` | `'abend'` | Abendhimmel in Lichtgold wie im Schuppen (dort fällt Abendlicht durch die Ritzen), `ton: [0xe87a4c, 0.2]`. B05. |
+| `zeit` | `'abend'` | Abendhimmel in Lichtgold wie im Schuppen (dort fällt Abendlicht durch die Ritzen), `ton: [0xe87a4c, 0.2]`. B05 draußen, C02. |
 | `feuer` | 0 bis 1, Standard 1 | Stärke der Flammen. 0,4 = es fängt an. 0 = kein Feuer, keine Glut, kein Feuerschein, nur dünner Müllrauch. |
 | `leute` | `true` / `false` | fliehende Schatten weit hinten (nur mit Feuer). |
 
@@ -355,6 +361,7 @@ const ort = legeOrt(b, baueBrand, { feuer: 0, zeit: 'abend' });     // B05, drau
 | `pirat_3` | [1220, 420] | |
 | `pirat_4` | [150, 440] | links hinter Ace (hinten = größeres y und tiefere Ebene) |
 | `vor_schuppen` | [240, 400] | B05: Ace steht hier vor Ruffy (Ruffy bei x 520), der Schuppen mit dem Bruchloch links dahinter. Sabo steht links hinter Ace bei [−20, 430]. |
+| `sabo_weg` | [760, 400] | C02 (Vorschlag, neu beim Abgleich mit dem Bauplan v2): Sabo steht hier und dreht den Kopf. Ace steht bei `vor_schuppen` und streckt die Hand aus (Abstand 520 px). Woher der Rücken-Schatten und die Hand des Vaters kommen, legt die Szene fest. Vorschlag: von rechts, aus der Richtung der Stadtmauer. |
 | `bruchloch` | [−420, 760] | Mitte des Lochs in der Schuppenwand (B05, Blick zurück) |
 | `dadan_ein` | [−350, 400] | Dadan kommt von links |
 | `flucht` | [−850, 400] | Weg aus dem Feuer. Nur eine Richtung: Dadan zieht Ace nach links aus dem Bild. Die Kamera folgt nicht bis dorthin, der Ort endet bei x −960. |
@@ -381,9 +388,9 @@ const ort = legeOrt(b, baueBrand, { feuer: 0, zeit: 'abend' });     // B05, drau
 
 **Markenzeichen:** keines.
 
-**Szenen:** C03 (Sätze 33–35): W Feuer (kurz) · HT Ace · PI→Ace schreit · GK Piraten kippen · PI→Hände. Übergang hinein: `vordergrund flamme`. Die Druckringe sind ein Effekt der Szene, nicht des Orts. Dazu B05 ab „fragst“ (Sätze 26–28): HT Ace+Ruffy · PI→Ruffy · PI→Ace, mit `feuer: 0, zeit: 'abend'`.
+**Szenen:** C03 (Sätze 33–35): W Feuer (kurz) · HT Ace · PI→Ace schreit · GK Piraten kippen · PI→Hände · HT Dadan packt Ace. Übergang hinein: `vordergrund flamme`. Die Druckringe sind ein Effekt der Szene, nicht des Orts. Dazu mit `feuer: 0, zeit: 'abend'`: B05 ab „fragst“ (Sätze 26–28): HT Ace+Ruffy · PI→Ruffy · PI→Ace · HT beide (Hand auf dem Hut). Und C02 (Satz 32): HT Sabo · PI→Sabo · PI→Hand am Arm · PI→Ace. Übergang hinein: `klinge`.
 
-**Rücksicht:** Das Kind steht nie in den Flammen. Der Streifen x 100 bis 950 bleibt frei von Feuer. Flammen liegen dahinter (bis Ebene 32) oder ganz vorn unten in den Ecken.
+**Rücksicht:** Das Kind steht nie in den Flammen. Der Streifen x 100 bis 950 bleibt frei von Feuer. Flammen liegen dahinter (bis Ebene 32) oder ganz vorn unten in den Ecken. In C02: fester Griff am Arm, kein Schmerzgesicht (Bauplan v2, Abschnitt 0).
 
 ---
 
@@ -492,7 +499,7 @@ Die beiden Schatten baut nicht der Ort. Sie kommen aus `schatten_plus.js` (`figu
 | `am_feuer_l` / `am_feuer_r` | [1200, 390] / [1560, 390] | Sitzplätze am Feuer: zwei niedrige Kisten mit sichtbarer Oberseite, Oberkante y 610. In E02 sitzt Ace auf `am_feuer_l`, direkt unter der Laterne. In E04 sitzt er dort mitten in der Crew. | E02, E04 |
 | `marco_steh` | [970, 400] | Marco steht links neben Ace und reicht die Schale nach rechts (Abstand 230 px, eine Armlänge). Ace schaut dann nach rechts am Feuer vorbei zu Whitebeard. Die beiden Kisten stehen 360 px auseinander und das Feuer liegt dazwischen. Von Kiste zu Kiste kann man nichts reichen. | E02 |
 | `tisch` | [1640, 400] | Fass als Tisch, Oberkante y 640 | E01 (Essen) |
-| `vor_sitz` | [1800, 400] | hier kniet Ace | E03, E04 |
+| `vor_sitz` | [1800, 400] | hier kniet Ace (E03), hier steht Ace vor Whitebeard (E04) | E03, E04 |
 | `crew_l` / `crew_r` | [1250, 450] / [1720, 450] | Zwischen diesen Punkten steht die Crew, die nah im Bild jubelt (E03) oder am Feuer sitzt (E04). Gestaffelt in der Tiefe (y 380 bis 460), nicht in einer Reihe. Die Crew selbst sind Figuren, nicht Teil des Orts. | E03, E04 |
 | `sitz` | [2150, 400] | Whitebeards Fußpunkt | alle |
 | `sitz_oben` | [2150, 400 + sitzH] | Sitzfläche. Sie ist flach und von vorn sichtbar (Regel „Sitz mit sichtbarer Oberseite“). Namen nach dem Vorbild `thron` / `thronSitz` in `orange_stadt.js`. | |
@@ -555,7 +562,7 @@ Darum ist `sitzH` eine Option. Wird Whitebeards Film-Maßstab am Probebild grö�
 |---|---|---|---|
 | E01 (60–64) | tag, Fenster Nacht für „Schlaf“ | deck | Ace liegt bei `liege` und setzt sich auf · drei Angriffe bei `sitz` und `tisch` · PI auf `strichliste` · Flug über `ueber_bord`, dahinter Fontäne · Netz an `kran` |
 | E02 (65–66) | abend, `feuer` | deck | Ace sitzt auf `am_feuer_l` · Marco steht bei `marco_steh` · Crew am Feuer bei `am_feuer_r` · Whitebeard hinten auf `sitz` |
-| E03 (67–69) | tag | deck, dann segel | Ace kniet bei `vor_sitz` · W auf das Segel · Jubel der Crew · Hut wird aufgesetzt (D8) |
+| E03 (67–69) | tag | deck, dann segel | Ace kniet bei `vor_sitz` · Zeichen auf dem Segel nah, dann W auf das Segel mit Ace als Schattenriss von hinten bei `vor_segel` · Jubel der Crew, Marco klopft Ace auf die Schulter · Ace trägt den Hut die ganze Szene (keine Übergabe, kein loses Ding D8) |
 | E04 (70–75) | nacht, `feuer` | deck | Ace bei `reling_steh` · beide bei `sitz` · Crew am Feuer |
 | F01 (76–77) | tag | deck | Ace vorn bei `liege`, Teach dahinter · Crew auf `fass_weg` |
 | F02 (78–80) | tag, dann nacht mit `nebel` | deck, dann wand, dann `meer.js` | Thatch auf freiem Deck · Teach bei `tuer` · Schatten an `schattenwand` · Frucht rollt · Ruderboot auf dem Meer |
@@ -568,7 +575,7 @@ Darum ist `sitzH` eine Option. Wird Whitebeards Film-Maßstab am Probebild grö�
 
 **F02, „W Boot“:** `meer.js` mit `zeit: 'nacht'` und dem vorhandenen `erstelleRuderboot`.
 
-**Rücksicht:** Der Tod von Thatch ist nur als Schatten zu sehen. Kein Schlag, keine Waffe, kein fallender Körper (`figuren_neu.md`, Abschnitt 12). Dieses Bild braucht Alis Blick (Bauplan, offener Punkt 3). Der Liegeplatz in E01 ist flach und frei, damit Ace gerade liegt und sich in Ruhe aufsetzen kann.
+**Rücksicht:** Der Tod von Thatch ist nur als Schatten zu sehen. Kein Schlag, keine Waffe, kein fallender Körper (`figuren_neu.md`, Abschnitt 12). Dieses Bild braucht Alis Blick (Bauplan v2, Abschnitt 7a, Punkt 11: Probebilder). Der Liegeplatz in E01 ist flach und frei, damit Ace gerade liegt und sich in Ruhe aufsetzen kann.
 
 ---
 
@@ -649,17 +656,17 @@ Der Ort bleibt kühl und neutral. Das Orange kommt von Aces Feuer, das Schwarz v
 
 **Markenzeichen:** keines.
 
-**Szenen:** G03 (Sätze 96–101): HT Blackbeard · PI→Hand · GK beide · PI→Ace · W Sonne gegen Finsternis (kurz) · PI→Hut am Boden. Übergang hinein: `vordergrund rauch`. Die Vignette bis 80 % ist ein Effekt der Szene. Der Hut am Boden ist das Ding D8.
+**Szenen:** G03 (Sätze 96–101): GK Ace · HT Blackbeard · PI→Blackbeard · PI→Hand · GK beide · PI→Ace · U Ace mit Feuerkugel · W Sonne gegen Finsternis (kurz) · PI→Hut am Boden. Übergang hinein: `vordergrund rauch`. Die Vignette bis 80 % ist ein Effekt der Szene. Der Hut am Boden ist das Ding D8. Er fällt bei „Du“ (Satz 101) ins Bild und bleibt auf Banaro liegen. Danach hat Ace keinen Hut mehr. Als Ding kommt der Hut erst in I06 am Grab wieder.
 
 ---
 
 ## 6a. N6 – Flache Felsinsel im Meer (D03, D04) – Vorschlag des Prüfers
 
-Der Bauplan setzt D03 und D04 auf den vorhandenen Ort „Felsen im Meer“ (`felsen.js`). Der passt für D04 nicht (Begründung in 7.1): Die Platte ist für zwei Figuren gebaut, und der Felsen ist ein steiler Turm ohne Weg nach unten. Whitebeard kann dort nicht ankommen, und Aces Leute können nicht fliehen. Darum hier ein eigener, einfacher Ort: eine flache, breite Felsplatte knapp über dem Wasser. D03 und D04 spielen am selben Platz. So versteht man: Hier hat Ace fünf Tage gekämpft, hier findet ihn Whitebeard.
+Der Bauplan v1 setzte D03 und D04 auf den vorhandenen Ort „Felsen im Meer“ (`felsen.js`). Der Bauplan v2 setzt beide Szenen auf N6 (`teil: 'platte'`). `felsen.js` passt für D04 nicht (Begründung in 7.1): Die Platte ist für zwei Figuren gebaut, und der Felsen ist ein steiler Turm ohne Weg nach unten. Whitebeard kann dort nicht ankommen, und Aces Leute können nicht fliehen. Darum hier ein eigener, einfacher Ort: eine flache, breite Felsplatte knapp über dem Wasser. D03 und D04 spielen am selben Platz. So versteht man: Hier hat Ace fünf Tage gekämpft, hier findet ihn Whitebeard.
 
-Ob dieser Ort gebaut wird, entscheidet Ali (offener Punkt 2). Ohne ihn gilt die Ausweichlösung in 7.1.
+Ob dieser Ort gebaut wird, entscheidet Ali (offener Punkt 2; Bauplan v2, Abschnitt 7a, Frage 3). Empfehlung dort: erst die Strände O50 (`syrup_kueste.js`), O16 (Fraueninsel, `fraueninsel.js`) und O52 (`t3_insel.js`) am Code prüfen. Passt keiner für Whitebeard und die Crew, wird N6 gebaut. Ohne N6 und ohne passenden Strand gilt die Ausweichlösung in 7.1.
 
-**Vorher im Katalog gesucht:** Einen flachen, neutralen Felsen oder Strand am offenen Meer gibt es nicht. Die vorhandenen Strände gehören sichtbar zu anderen Inseln: `fraueninsel.js` Teil `strand` (Palmen, rotes Schloss), `syrup_kueste.js` Teil `strand` (Bucht mit der Flying Lamb), `fuschia_hafen.js` (Windmühlen, Steg), `t3_insel.js` (Nacht mit einem Sonnenaufgang, Palmen, nur 2000 breit). `rusukaina.js` hat eine Felsplatte, aber mit Vulkan und Dschungel. Keiner davon hat den mehrfachen Wechsel von Tag und Nacht.
+**Vorher im Katalog gesucht:** Einen flachen, neutralen Felsen oder Strand am offenen Meer gibt es nicht. Die vorhandenen Strände gehören sichtbar zu anderen Inseln: `fraueninsel.js` Teil `strand` (Palmen, rotes Schloss), `syrup_kueste.js` Teil `strand` (Bucht mit der Flying Lamb), `fuschia_hafen.js` (Windmühlen, Steg), `t3_insel.js` (Nacht mit einem Sonnenaufgang, Palmen, nur 2000 breit). `rusukaina.js` hat eine Felsplatte, aber mit Vulkan und Dschungel. Keiner davon hat den mehrfachen Wechsel von Tag und Nacht. Das ist der Stand nach dem Katalog. Am Code sind die Strände noch nicht geprüft (siehe oben).
 
 **Datei und Aufruf**
 
@@ -727,7 +734,7 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 
 **Markenzeichen:** keines.
 
-**Szenen:** D03 (Sätze 53–54): GK beide · PI→Jinbe · HT Schlag · PI→Ace · GK beide knien. D04 (Sätze 55–59): U Whitebeard · W Schlag (kurz) · HT Ace am Boden · GK Feuerwand · PI→Hand · PI→Whitebeard. Feuerfaust, Wasserfaust, Druckwelle und Feuerwand sind Effekte der Szene.
+**Szenen:** D03 (Sätze 53–54): GK beide · PI→Jinbe · HT Schlag · PI→Ace · GK beide knien. D04 (Sätze 55–59): U Whitebeard · W Schlag (kurz) · HT Ace am Boden · GK Feuerwand · HT Crew flieht · PI→Hand · PI→Whitebeard. Feuerfaust, Wasserfaust, Druckwelle und Feuerwand sind Effekte der Szene.
 
 **Rücksicht:** Der Liegeplatz ist flach und frei. Ace liegt gerade, Kopf, Brust, Becken und Fersen auf einer Linie, die Beine in Körperrichtung. Danach stützt er sich mit einer Hand hoch (Alis Zusatzregel 2).
 
@@ -745,13 +752,26 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 - Gebaut für zwei Figuren im Maßstab 0,5–0,6.
 - **D03 passt knapp:** Ace und Jinbe. Jinbe ist bei Maßstab 0,45 rund 920 px hoch (Film-Maßstab 0,8), also größer als die Figuren, für die die Platte gebaut ist. `breit: 1` nehmen. Der Wechsel von Tag und Nacht geht nur über `zeit`. Dafür den Ort mehrfach anlegen oder ein Zeitfenster nachrüsten (am Code prüfen). Ein Vorbild für den Wechsel in einem Ort ist `opt.zyklus` in `kuchen_insel.js`.
 - **D04 passt nicht:** Whitebeard (rund 1020 px hoch, gut 500 breit), Ace liegend (706 px lang), eine Feuerwand und eine fliehende Crew haben auf 1240 px keinen Platz. Dazu kommt die Logik: Der Felsen ist ein steiler Turm „ohne Weg nach unten“. Whitebeard kann nicht ankommen, die Crew kann nicht fliehen.
-- **Empfehlung:** den neuen Ort N6 (Abschnitt 6a) für D03 und D04 bauen.
+- **Empfehlung (wie im Bauplan v2, Abschnitt 7a, Frage 3):** erst die Strände O50 (`syrup_kueste.js`), O16 (Fraueninsel) und O52 am Code prüfen. Passt keiner für Whitebeard und die Crew, den neuen Ort N6 (Abschnitt 6a) für D03 und D04 bauen.
 - **Ausweichlösung ohne neuen Ort:** D03 auf `felsen.js` mit `breit: 1`. D04 ebenfalls dort, aber ohne Crew im Bild: Die Feuerwand steht am linken Rand der Platte, die Crew ist nur als Rufe zu hören oder klein auf einem Schiff am Horizont (`schiff: 1`). Whitebeard und der liegende Ace sind dann nie zusammen ganz im Bild, nur im Wechsel (U Whitebeard · HT Ace am Boden). Bodenhöhe 575 beachten.
 
-### 7.2 Strahlen-Hintergrund (O48) – vorhanden, ohne Orange
+### 7.2 I05: Arena von Dressrosa (O11) – vorhanden. Strahlen-Hintergrund (O48) nur noch als Ausweich
+
+Im Bauplan v2 spielt I05 (Satz 131) in der vorhandenen Arena von Dressrosa, nicht mehr vor dem Strahlen-Hintergrund. Ali entscheidet noch (offener Punkt 7; Empfehlung: Arena, sie ist vorhanden und der richtige Ort).
+
+**Arena (so plant es der Bauplan v2).** Die Angaben stammen aus dem Katalog (O11):
+
+- Datei `orte/dressrosa.js`, `teil: 'arena'`. `breite: 3400, hoehe: 3800, boden: 420`. **Der Boden liegt bei 420, nicht bei 400.** Im Film immer `ort.boden` nehmen.
+- Der Teil zeigt den Kampfplatz des Kolosseums von innen: Sandboden, Wasserring (Graben) rund um den Platz, Podest mit Truhe, Publikumsränge hoch an drei Seiten.
+- Anker: `podest` [540, 560] (Oberseite des Podests, die Truhe steht daneben auf [610, 560]), `ring` [540, 420], `publikum` [540, 1500], dazu `mitte` [540, 420], `links` [200, 420], `rechts` [900, 420]. `opt.ansicht: 'oben'` (Blick von oben) braucht I05 nicht. Eine Option `zeit` hat der Ort nicht.
+- Bewegt: Das Publikum jubelt und wippt, der Wasserring wellt. Der Bauplan v2 nennt im Hintergrund von I05 außerdem Fahnen. Der Katalog nennt Fahnen für den Ort, aber nicht ausdrücklich für die Arena (am Code prüfen). Fehlen sie dort, braucht I05 ein anderes drittes bewegtes Ding.
+- Die Szene setzt dazu: Sabo erwachsen am Podest, `erstelleFeuerfrucht` (aus der Truhe), die Flamme in seiner Faust. Kamera: HT Sabo · PI→Faust. Übergang hinein: `wirbel` (Orange).
+- Im Vorbild benutzen die Szenen M01–M06 diesen Ort. Der Bauplan v2 nennt M04 als Vorlage. Ob M04 die Szene mit der Feuerfrucht ist: am Code prüfen (Bauplan v2, Abschnitt 7b, Punkt 9).
+
+**Strahlen-Hintergrund (nur, wenn Ali gegen die Arena entscheidet):**
 
 - Datei `orte/strahlen.js`, `breite: 2000, hoehe: 2600, boden: 300`, Ebenen 1 → 0,15 und 30 → 1,0.
-- `opt.farbe`: `gruen`, `rot`, `blau`, `gelb`. **Orange gibt es nicht.** Für I05 `gelb` oder `rot` nehmen oder die Farbe `orange` ergänzen.
+- `opt.farbe`: `gruen`, `rot`, `blau`, `gelb`. **Orange gibt es nicht.** Für I05 dann `gelb` oder `rot` nehmen oder die Farbe `orange` ergänzen.
 - Bewegt: zwei Strahlenkränze drehen gegenläufig, Glanz pulsiert, Sterne funkeln, Punkte steigen.
 
 ### 7.3 Grab (O55) – vorhanden, aber leer
@@ -759,7 +779,8 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 - Datei `orte/treppe_grab.js`, `opt.teil: 'grab'`, `opt.regen`. `breite: 2000, hoehe: 2600, boden: 300`.
 - Anker: `grab`, `vor_grab`, `baum`, `mitte`.
 - Der Ort zeigt einen Grabstein unter einem großen Baum auf einem Hügel. Bewegt: Wolken, Baumkrone, Gras, fallende Blätter, nickende Blumen, Räucherrauch, Vögel, fernes Segelboot.
-- **Fehlt für I06:** Hut und Dolch am Grab, die drei Schalen davor, die Flagge. Das setzt die Szene dazu: D8 (Aces Hut), `erstelleMesser` als Dolch (Farbe des Griffs an Aces Dolch am Gürtel angleichen), für die drei Schalen der Helfer `schale(T, p, r, fuell, w)` aus `hilf_brueder_plus.js`. **Nicht `erstelleSake` nehmen:** Dieses Ding bringt einen Baumstumpf mit (Katalog D6: „Stumpf mit Flasche und drei Schalen“). Eine Flagge hat der Ort nicht. Vorschlag: eine kleine Fahne mit `fahne` aus `bau_ort.js` oder dem Helfer `flagge(T, m, gr, wind)` an einer Stange neben dem Stein, mit Whitebeards Zeichen (am Code prüfen). Ohne Flagge bleiben als bewegte Dinge genug: Baumkrone, Gras, Blumen, Blätter, Rauch.
+- **Wer am Grab steht (Bauplan v2):** nur Sabo erwachsen. Ruffy kommt in I06 nicht vor. Am Stein sind Aces Hut (D8) und der Dolch. Zwei Schalen stehen schon, die dritte stellt Sabo bei „liebt“ ab. Kamera: GK Sabo am Grab · PI→Hut und Dolch · PI→drei Schalen · HT Grab + Erinnerungsbild.
+- **Fehlt für I06:** Hut und Dolch am Grab und die drei Schalen davor. Das setzt die Szene dazu: D8 (Aces Hut), `erstelleMesser` als Dolch (Farbe des Griffs an Aces Dolch am Gürtel angleichen), für die drei Schalen der Helfer `schale(T, p, r, fuell, w)` aus `hilf_brueder_plus.js`. **Nicht `erstelleSake` nehmen:** Dieses Ding bringt einen Baumstumpf mit (Katalog D6: „Stumpf mit Flasche und drei Schalen“). Eine Flagge hat der Ort nicht. Der Bauplan v2 plant I06 ohne Flagge (offener Punkt 8, Empfehlung: weglassen). Ohne Flagge bleiben als bewegte Dinge genug: Baumkrone, Gras, Blumen, Blätter, Rauch. Nur wenn Ali die Flagge doch will: eine kleine Fahne mit `fahne` aus `bau_ort.js` oder dem Helfer `flagge(T, m, gr, wind)` an einer Stange neben dem Stein, mit Whitebeards Zeichen (am Code prüfen).
 - Die Bodenhöhe ist laut Eintrag 300, nicht 400. Die Übersichtstabelle des Katalogs nennt für die Datei „300 / 400“. Welcher Wert zum Teil `grab` gehört: am Code prüfen, im Film immer `ort.boden` nehmen.
 - Das runde Erinnerungsbild (drei Kinder am Stumpf) braucht `corvo_berg.js` Teil `lichtung` oder nur die drei Figuren mit dem Stumpf (siehe N2, Hinweis zum runden Bild). Für den Stumpf ohne Ort gibt es zwei fertige Wege: das Ding `erstelleSake` (Stumpf mit Flasche und drei Schalen) oder bei `erstelleAceKind` der Zustand `zustand.stumpf` (Baumstumpf mit drei Schalen rechts neben der Figur).
 
@@ -767,65 +788,67 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 
 - Datei `orte/gefaengnis.js`, `teil: 'zelle'`, `stock: 'blau'`. `breite: 3400, hoehe: 2600, boden: 400`.
 - Zelle: Pritsche, Eimer, Ketten, Fenstergitter mit Lichtstrahl. Anker: `zelle_mitte`, `pritsche`, `gitter`, `mitte`.
-- Offen: Fackeln nennt der Katalog nur bei Tor und Gang ausdrücklich. Ein Anker für das Gitterfenster (Übergang `zoomBild`) fehlt in der Liste. Ob `gitter` das Fenstergitter oder das Zellengitter meint, ist unklar. Garp soll „vor dem Gitter“ stehen. Platz für drei Figuren prüfen: Ace kniet, Jinbe ist bei Maßstab 0,45 rund 920 px hoch, Garp rund 680 px (am Code prüfen).
+- Offen: Fackeln nennt der Katalog nur bei Tor und Gang ausdrücklich. Ein Anker für das Gitterfenster fehlt in der Liste. Der Bauplan v2 braucht ihn nicht mehr: H01 beginnt dort mit dem Übergang `vordergrund mantel`, ein `zoomBild` auf das Gitterfenster gibt es nicht mehr. Ob `gitter` das Fenstergitter oder das Zellengitter meint, ist unklar. Garp soll „vor dem Gitter“ stehen. Platz für drei Figuren prüfen: Ace kniet, Jinbe ist bei Maßstab 0,45 rund 920 px hoch, Garp rund 680 px (am Code prüfen).
 
 ### 7.5 Weitere Orte – vorhanden, mit Lücken
 
 | Ort | Datei | Geprüft |
 |---|---|---|
-| Klippe | `corvo_berg.js`, `teil: 'klippe'` | Abend ist dort Standard. Anker `rand` [540, 400], `sonne`, `horizont`. Bewegt: Brandung, Möwen, Rauch am Horizont. Marine-Schiffe mit Suchlichtern (A02) und Rogers Wolkenschatten (A02, C06) hat der Ort nicht. Das setzt die Szene dazu (S4 `fern`, Schatten aus `figuren_neu.md`, Abschnitt 10). Der Faden `klippe(b)` aus `hilf_faeden.js` zeigt laut Heft 03 „zwei Kinder an der Klippe“. A02 braucht ein Kind, B02 ein Kind und Garp. Am Code prüfen, ob die Funktion die Besetzung als Angabe nimmt. Sonst für diesen Film eine eigene Fassung in `szenen/hilf_<X>.js`. „Sonne sinkt“ (B02) nennt der Katalog bei der Klippe nicht, nur einen Anker `sonne`. Ein Vorbild für eine sinkende Sonne ist `opt.sonne = [t0, t1]` in `sunny_deck.js` (am Code prüfen). Auch ohne sie hat die Klippe drei bewegte Dinge. |
-| Hütte, Wald, Schlucht, Schatzbaum, Lichtung | `corvo_berg.js`, `teil: 'huette'`, `'wald'`, `'schlucht'`, `'baumhaus'`, `'lichtung'` | Alle Teile gibt es (dazu `fluss` und `dornen`, die dieser Film nicht braucht). `hoehe` ist 2800. Die Breite hängt vom Teil ab: Der Wald ist 6400 px breit und für die Mitfahrt gebaut (B01, B04), die Breite der anderen Teile nennt der Katalog nicht (am Code prüfen). Hütte: Der Pfad steigt nach rechts, `mehr.bodenY(x)` liefert die Höhe (Garp trägt das Bündel hoch). Schlucht: Die Brücke liegt bei y 500. Lichtung: Stumpf mit `stumpf_oben` [540, 560]. Das Holzschild mit Markenzeichen über Dadans Tür (Stelle 2) hat der Ort nicht. Mit `zeichen(…, art: 'geschnitzt')` am Anker `huette_tuer` ergänzen. **Fehlt:** Laub, das die Farbe wechselt (B04, Satz 23). `opt.zeit` kennt nur `tag`, `nachmittag`, `abend`. Lösung: fallendes Laub als Effekt der Szene in drei Farben nacheinander, oder ein Zeitraffer nach dem Muster `opt.wechsel` in `rusukaina.js` (dafür müsste `corvo_berg.js` geändert werden). **C01:** Der Ort hat den Stumpf schon. Flasche und Schalen mit den Helfern `flasche`, `schale`, `strahl` aus `hilf_brueder_plus.js` auf `stumpf_oben` setzen. `erstelleSake` brächte einen zweiten Stumpf mit. In der Hand geht es ohne neues Ding: `erstelleAceKind` hat laut Katalog `zustand.halt.L/R = 'flasche'` oder `'schale'` und `zustand.fuell` (Sake in der Schale). Ob Sabo und Ruffy als Kind das auch haben: am Code prüfen. |
-| Schuppen | `muellberg_schuppen.js`, `teil: 'innen'`, `'schatten'`, `opt.bruch` | `breite: 3000, hoehe: 2800, boden: 400`. Passt für B05 bis Satz 26 („raus“). Zwei Dinge beachten: 1. Der Teil `schatten` hat die Schatten fest eingebaut: „eine ausholende Faust und der hängende Junge“. Der Bauplan will „große Schatten an der Bretterwand, Ruffy klein von hinten“. Entweder die fertige Schattenwand nehmen und Ruffy nicht noch einmal als Figur davorstellen, oder im Teil `innen` eigene Schatten auf die Rückwand legen (am Code prüfen). 2. **Eine Ansicht von außen gibt es nicht.** B05 spielt ab „fragst“ draußen. Dafür N3 mit `feuer: 0, zeit: 'abend'`. |
-| Offenes Meer | `meer.js` | `breite: 2000, hoehe: 2600, boden: 330`. `zeit`: tag, abend, sturm, nacht. `stadt: true` (Hafenstadt Goa), `saeule: true` (Wassersäule), `boot: true` (Ruderboot, `mehr.bootY`, `bootRot`), `fontaene: t0` (Aufschlag-Fontäne), `sicht: 'oben'` (Aufsicht). Anker: `boot`, `horizont`, `moewen`, `gestirn`. **Vier Lücken:** 1. Der Ort ist nur 2000 breit. Bei Zoom 1 bleibt der Kamera je Seite 460 px Weg, bei Zoom 0,62 nur 130 px. Eine echte Mitfahrt (F04, G01) geht nicht. Lösung: Das Boot bleibt in der Bildmitte, die Wellen wandern ohnehin, dazu Heckwelle und Gischt am Boot (S2). 2. Es gibt kein Ufer. C06 will „W Ufer“ mit Ruffy und Dadan. Dafür gibt es einen fertigen Ort: `fuschia_hafen.js` mit `zeit: 'tag'`. Ruffy und Dadan stehen am Anker `strand` [−200, 400], die Brandung läuft bei `brandung` [−200, 360] auf. Der Hafen liegt an derselben Küste: Der Katalog nennt `corvo_berg.js` den „Berg Corvo hinter Fuschia“. Im Bild sind dann die Windmühlen von Fuschia (offener Punkt 10). 3. Es gibt keinen Standplatz an Land. In C04 steht Ace mit dem Brief in der Hand, in D02 stehen Ace und der Bote: D02 an Deck von S3, C04 auf einem zweiten Ort (Vorschlag `corvo_berg.js` Teil `klippe`; dort spielt gleich danach C05). 4. Für F04 fehlen bei `abend` Sturmwolken und Blitze. Regen und Gischt gibt es nur bei `sturm`, einen Blitz nennt der Katalog bei `meer.js` gar nicht (G01, F04). Die Szene setzt Wolken (`wolke` aus `bau_ort.js`) und einen dünnen Blitz dazu. Vorbild: Blitz als dünner Strich, nie Vollbild, 0,35 s (Katalog, `wolkeninsel.js`) und `blitzZeit(t)` in `kreuzfahrt_kueche.js`. |
+| Klippe | `corvo_berg.js`, `teil: 'klippe'` | Abend ist dort Standard. Anker `rand` [540, 400], `sonne`, `horizont`. Bewegt: Brandung, Möwen, Rauch am Horizont. Marine-Schiffe mit Suchlichtern (A02) und Rogers Wolkenschatten (A02, C06) hat der Ort nicht. Das setzt die Szene dazu (S4 `fern`, Schatten aus `figuren_neu.md`, Abschnitt 10). Der Faden `klippe(b)` aus `hilf_faeden.js` zeigt laut Heft 03 „zwei Kinder an der Klippe“. A02 braucht ein Kind, B02 ein Kind und Garp. Der Bauplan v2 legt darum fest: eine eigene Funktion in der Hilfsdatei des Films (`szenen/hilf_<X>.js`), die Figuren als Schattenriss. `klippe(b)` nur für C05 (Ace und Ruffy), wenn sie passt (am Code prüfen). „Sonne sinkt“ (B02) nennt der Katalog bei der Klippe nicht, nur einen Anker `sonne`. Ein Vorbild für eine sinkende Sonne ist `opt.sonne = [t0, t1]` in `sunny_deck.js` (am Code prüfen). Auch ohne sie hat die Klippe drei bewegte Dinge. Im Bauplan v2 steht an der Klippe auch Ace mit Sabos Brief (C04, nur Satz 38). |
+| Hütte, Wald, Schlucht, Schatzbaum, Lichtung | `corvo_berg.js`, `teil: 'huette'`, `'wald'`, `'schlucht'`, `'baumhaus'`, `'lichtung'` | Alle Teile gibt es (dazu `fluss` und `dornen`, die dieser Film nicht braucht). `hoehe` ist 2800. Die Breite hängt vom Teil ab: Der Wald ist 6400 px breit und für die Mitfahrt gebaut (B01, B04), die Breite der anderen Teile nennt der Katalog nicht (am Code prüfen). Hütte: Der Pfad steigt nach rechts, `mehr.bodenY(x)` liefert die Höhe (Garp trägt das Bündel hoch). C02 spielt im Bauplan v2 nicht mehr an der Hütte, sondern auf N3. Schlucht: Die Brücke liegt bei y 500. Lichtung: Stumpf mit `stumpf_oben` [540, 560]. Das Holzschild mit Markenzeichen über Dadans Tür (Stelle 2) hat der Ort nicht. Mit `zeichen(…, art: 'geschnitzt')` am Anker `huette_tuer` ergänzen. **Fehlt:** Laub, das die Farbe wechselt (B04, Satz 23). `opt.zeit` kennt nur `tag`, `nachmittag`, `abend`. Lösung im Bauplan v2: fallendes Laub als Effekt der Szene in drei Farben nacheinander (offener Punkt 11, Empfehlung: ja). Die andere Möglichkeit wäre ein Zeitraffer nach dem Muster `opt.wechsel` in `rusukaina.js`; dafür müsste `corvo_berg.js` geändert werden. **C01:** Der Ort hat den Stumpf schon. Flasche und Schalen mit den Helfern `flasche`, `schale`, `strahl` aus `hilf_brueder_plus.js` auf `stumpf_oben` setzen. `erstelleSake` brächte einen zweiten Stumpf mit. In der Hand geht es ohne neues Ding: `erstelleAceKind` hat laut Katalog `zustand.halt.L/R = 'flasche'` oder `'schale'` und `zustand.fuell` (Sake in der Schale). Ob Sabo und Ruffy als Kind das auch haben: am Code prüfen. |
+| Schuppen | `muellberg_schuppen.js`, `teil: 'innen'`, `'schatten'`, `opt.bruch` | `breite: 3000, hoehe: 2800, boden: 400`. Passt für B05 bis Satz 26 („raus“). Zwei Dinge beachten: 1. Der Teil `schatten` hat die Schatten fest eingebaut: „eine ausholende Faust und der hängende Junge“. Der Bauplan v2 will „große Schatten an der Bretterwand“ und danach Ruffys Gesicht nah. „Ruffy klein von hinten“ steht dort nicht mehr. Er nimmt zuerst die fertige Schattenwand und schickt ein Probebild an Ali (offener Punkt 5). Die Empfehlung dort: eigene, ruhigere Schatten, also im Teil `innen` eigene Schatten auf die Rückwand legen (am Code prüfen). 2. **Eine Ansicht von außen gibt es nicht.** B05 spielt ab „fragst“ draußen. Dafür N3 mit `feuer: 0, zeit: 'abend'`. |
+| Offenes Meer | `meer.js` | `breite: 2000, hoehe: 2600, boden: 330`. `zeit`: tag, abend, sturm, nacht. `stadt: true` (Hafenstadt Goa), `saeule: true` (Wassersäule), `boot: true` (Ruderboot, `mehr.bootY`, `bootRot`), `fontaene: t0` (Aufschlag-Fontäne), `sicht: 'oben'` (Aufsicht). Anker: `boot`, `horizont`, `moewen`, `gestirn`. **Vier Lücken:** 1. Der Ort ist nur 2000 breit. Bei Zoom 1 bleibt der Kamera je Seite 460 px Weg, bei Zoom 0,62 nur 130 px. Eine echte Mitfahrt (F04, G01) geht nicht. Lösung: Das Boot bleibt in der Bildmitte, die Wellen wandern ohnehin, dazu Heckwelle und Gischt am Boot (S2). 2. Es gibt kein Ufer. C06 will „W Ufer“ mit Ruffy und Dadan. Dafür gibt es einen fertigen Ort: `fuschia_hafen.js` mit `zeit: 'tag'`. Ruffy und Dadan stehen am Anker `strand` [−200, 400], die Brandung läuft bei `brandung` [−200, 360] auf. Der Hafen liegt an derselben Küste: Der Katalog nennt `corvo_berg.js` den „Berg Corvo hinter Fuschia“. Im Bild sind dann die Windmühlen von Fuschia (offener Punkt 10). 3. Es gibt keinen Standplatz an Land. In C04 steht Ace mit dem Brief in der Hand, in D02 stehen Ace und der Bote: D02 an Deck von S3, C04 auf einem zweiten Ort (`corvo_berg.js` Teil `klippe`, so steht es jetzt im Bauplan v2; dort spielt gleich danach C05). 4. Für F04 fehlen bei `abend` Sturmwolken und Blitze. Regen und Gischt gibt es nur bei `sturm`, einen Blitz nennt der Katalog bei `meer.js` gar nicht (G01, F04). Die Szene setzt Wolken (`wolke` aus `bau_ort.js`) und einen dünnen Blitz dazu. Vorbild: Blitz als dünner Strich, nie Vollbild, 0,35 s (Katalog, `wolkeninsel.js`) und `blitzZeit(t)` in `kreuzfahrt_kueche.js`. |
 | Alabasta | `wueste.js` | Bodenhöhe 380. Karawane, Fahnen am Palast und wehender Sand sind da. Werte von `opt.teil`, Breite und Anker nennt der Katalog nicht (am Code prüfen). Bis dahin Ace und Ruffy um x 540 auf `ort.boden` stellen, die Crew dahinter. |
-| Marineford | `marineford.js`, `teil: 'platz'`, `'geruest'`, `'bucht'`, `'ruinen'` | `breite: 3400, hoehe: 2700, boden: 400`. Alle vier Teile gibt es. Gerüst: `geruest_oben` liegt bei y ≈ 780. Die Glocke im Turm ist im Teil `ruinen` (Anker `glocke`). `opt.kalt = [t0, t1]` bringt Frostschleier und Eisschollen. Für die Mitfahrten in H04 und I01 ist der Platz breit genug (im Vorbild rennt Ruffy dort von x 150 bis 1850). **Fehlt:** Whitebeards Schiff und das fallende Kriegsschiff (S1, S4). Eine Fontäne (H03) hat der Ort nicht, sie ist ein Effekt der Szene. H03 zeigt außer der Bucht auch Ace auf dem Gerüst (PI→Ace), braucht also zwei Teile in einer Szene. Die Piraten-Menge für H04 fehlt im Katalog (`figuren_neu.md`, Abschnitt 14). |
+| Marineford | `marineford.js`, `teil: 'platz'`, `'geruest'`, `'bucht'`, `'ruinen'` | `breite: 3400, hoehe: 2700, boden: 400`. Alle vier Teile gibt es. Gerüst: `geruest_oben` liegt bei y ≈ 780. Die Glocke im Turm ist im Teil `ruinen` (Anker `glocke`). `opt.kalt = [t0, t1]` bringt Frostschleier und Eisschollen. Für die Mitfahrten in H04 und I01 ist der Platz breit genug (im Vorbild rennt Ruffy dort von x 150 bis 1850). **Fehlt:** Whitebeards Schiff und das fallende Kriegsschiff (S1, S4). Eine Fontäne (H03) hat der Ort nicht, sie ist ein Effekt der Szene. H03 zeigt außer der Bucht auch Ace auf dem Gerüst (PI→Ace), braucht also zwei Teile in einer Szene. H02 braucht das Gerüst und für die Menge unten den Platz. Die Piraten-Menge für H04 fehlt im Katalog (`figuren_neu.md`, Abschnitt 14). |
 
 ### 7.6 Alle 40 Szenen: Ort, Aufruf und was noch fehlt
 
 „Setzt die Szene dazu“ heißt: Der Ort hat es nicht, es kommt als Ding, Figur oder Effekt in die Szene. **Fett** = Lücke, die vor dem Szenenbau geklärt sein muss.
 
+Stand: an den Bauplan v2 angeglichen. Die Schiffe heißen hier wie in den Szenenzeilen des Bauplans „Schiff S1“ bis „Schiff S4“.
+
 | Szene | Ort und Aufruf | Zeit | Setzt die Szene dazu / Lücke |
 |---|---|---|---|
-| A01 | N1 `stadt_am_berg.js`, `teil: 'gasse'` | Abend | Krug, Rohr, Staubwolke. Startbild als gemeinsame Funktion (Loop). |
-| A02 | `corvo_berg.js`, `teil: 'klippe'` | Abend | Rogers Wolkenschatten, Marine-Schiffe S4 `fern` mit Suchlicht. Faden `klippe(b)` prüfen. |
+| A01 | N1 `stadt_am_berg.js`, `teil: 'gasse'` | Abend | Krug, Rohr, Staubwolke. Startbild als gemeinsame Funktion (Loop). Das Startbild ist das Bild bei t = 0. |
+| A02 | `corvo_berg.js`, `teil: 'klippe'` | Abend | Rogers Wolkenschatten, Marine-Schiffe am Horizont (Schiff S4, `fern`) mit Suchlicht. Faden Klippe: eigene Funktion in der Hilfsdatei des Films (Ace allein, Schattenriss). |
 | A03 | N2 `geburtsinsel.js`, `teil: 'zimmer'`, `striche: 20` | Morgen | Tuchbündel mit Faust, Blüte |
 | B01 | `corvo_berg.js`, erst `'huette'`, dann `'wald'` | Tag | Tuchbündel, Holzschild mit Markenzeichen. Zwei Ansichten in einer Szene. |
-| B02 | `corvo_berg.js`, `'klippe'` | Abend | nichts. „Sonne sinkt“ ist beim Ort nicht belegt (siehe 7.5). Faden `klippe(b)` mit Kind und Garp prüfen. |
+| B02 | `corvo_berg.js`, `'klippe'` | Abend | nichts. Sinkende Sonne nur, wenn der Ort sie kann (siehe 7.5). Faden Klippe mit Kind und Garp: eigene Funktion in der Hilfsdatei des Films. |
 | B03 | `corvo_berg.js`, `'baumhaus'` | Tag | `erstelleSchatzkiste`. Münzen hat der Ort (Anker `baumloch`). |
-| B04 | `corvo_berg.js`, `'huette'`, `'wald'`, `'schlucht'` | Tag | **Laub wechselt die Farbe: fehlt.** Drei Ansichten in einer Szene. |
+| B04 | `corvo_berg.js`, `'huette'`, `'wald'`, `'schlucht'` | Tag | Fallendes Laub in drei Farben nacheinander als Effekt der Szene (der Ort selbst kann die Farbe nicht wechseln). Drei Ansichten in einer Szene. |
 | B05 | `muellberg_schuppen.js`, `'schatten'` und `'innen'` mit `bruch`; **draußen: N3** mit `feuer: 0, zeit: 'abend'` (Ausweich: `corvo_berg.js`, `'wald'`, `zeit: 'abend'`) | Abend | zwei Eisenrohre. **Schatten der Piraten: Die fertige Schattenwand zeigt eine ausholende Faust und den hängenden Jungen. Probebild an Ali** (siehe 7.5). |
 | C01 | `corvo_berg.js`, `'lichtung'` | Tag | Flasche, drei Schalen, Gießstrahl (Helfer oder `zustand.halt` bei Ace als Kind) |
-| C02 | `corvo_berg.js`, `'huette'` | Tag | Hand und Rücken-Schatten des Vaters |
-| C03 | N3 `muellberg_brand.js`, `feuer: 1` | Nacht | Druckringe |
-| C04 | `meer.js`, `stadt: true`, `saeule: true` | Tag | `erstelleSaboBoot`, `erstelleAdelsschiff`, Brief D6. **Aces Standplatz für Satz 38 fehlt** (Vorschlag: Klippe). |
-| C05 | `corvo_berg.js`, `'klippe'` | Abend | nichts |
-| C06 | `meer.js` | Tag | kleines Boot: Helfer `boot(T, p, schicht, L)` in zwei Schichten oder `erstelleRuderboot`. Rogers Wolkenschatten. **Ufer für Ruffy und Dadan: `meer.js` hat keines.** Für „W Ufer“ den vorhandenen Ort `fuschia_hafen.js` nehmen, Anker `strand` (siehe 7.5). |
-| D01 | `meer.js` mit S3 | Tag | Feuerfrucht, Säbel, Feuersäule, Zeitung (`erstelleZeitung` oder der Faden `zeitungsBild`), Crew |
-| D02 | `meer.js` mit S3 (beide stehen an Deck) | Tag | Brief D6, Whitebeards Wolkenschatten |
-| D03 | N6 `felsinsel.js`, `zyklus` (sonst `felsen.js`, `breit: 1`) | Tag und Nacht | Feuerfaust, Wasserfaust, Dampf |
-| D04 | N6 `felsinsel.js` (sonst `felsen.js`, siehe 7.1) | Abend | Druckwelle, Feuerwand, Crew, fern S1 |
+| C02 | N3 `muellberg_brand.js`, `feuer: 0, zeit: 'abend'` (nur wenn Ali Nein sagt: `corvo_berg.js`, `'huette'`) | Abend | Hand in Farbe und Rücken-Schatten des Vaters. Keine Piraten als Helfer im Bild. |
+| C03 | N3 `muellberg_brand.js`, `feuer: 1, zeit: 'nacht'` | Nacht | Druckringe |
+| C04 | `meer.js`, `stadt: true`, `saeule: true`; Satz 38: `corvo_berg.js`, `'klippe'` | Tag | `erstelleSaboBoot`, `erstelleAdelsschiff`, Brief D6 (schlicht). In Satz 38 steht Ace mit dem Brief an der Klippe, weil `meer.js` keinen Standplatz hat. Zwei Orte in einer Szene. |
+| C05 | `corvo_berg.js`, `'klippe'` | Abend | nichts. Faden Klippe (Ace und Ruffy): `klippe(b)`, wenn sie passt, sonst die eigene Funktion. |
+| C06 | `meer.js`; „W Ufer“: `fuschia_hafen.js`, `zeit: 'tag'`, Anker `strand` | Tag | kleines Boot: Helfer `boot(T, p, schicht, L)` in zwei Schichten oder `erstelleRuderboot`. Rogers Wolkenschatten. Ruffy und Dadan stehen klein am Ufer von `fuschia_hafen.js`, weil `meer.js` kein Ufer hat (siehe 7.5). Zwei Orte in einer Szene. |
+| D01 | `meer.js` mit Schiff S3 (Ace steht an Deck) | Tag | Feuerfrucht, Angreifer mit Säbel, Feuersäule, Zeitung mit Aces Steckbrief (`erstelleZeitung` oder der Faden `zeitungsBild`), Spade-Crew |
+| D02 | `meer.js`, an Deck von Schiff S3 (beide stehen an Deck) | Tag | Brief D6 (mit Siegel), Whitebeards Wolkenschatten |
+| D03 | N6 `felsinsel.js`, `teil: 'platte'`, `zyklus`, `dampf` (sonst `felsen.js`, `breit: 1`) | Tag und Nacht | Feuerfaust, Wasserfaust. Dampf: auf N6 die Option `dampf`, sonst setzt ihn die Szene dazu. |
+| D04 | N6 `felsinsel.js`, `teil: 'platte'`, `zeit: 'abend'` (sonst `felsen.js`, siehe 7.1) | Abend | Druckwelle, Feuerwand, Spade-Crew, fern Schiff S1 (wenn gewünscht) |
 | E01 | N4 `'deck'`, `nacht: [t0, t1]`, `striche` | Tag, kurz Nacht | Messer, Netz D4, Trinkschale, Fontäne, Crew |
 | E02 | N4 `'deck'`, `feuer: true` | Abend | Suppenschale D3, Decke, Crew |
-| E03 | N4 `'deck'`, dann `'segel'` | Tag | Hut D8, Crew |
+| E03 | N4 `'deck'`, dann `'segel'` | Tag | Crew, Ace als Schattenriss von hinten vor dem Segel. Kein Hut als Ding: Ace trägt den Hut die ganze Szene. |
 | E04 | N4 `'deck'`, `feuer: true` | Nacht | Krüge, Crew |
 | F01 | N4 `'deck'` | Tag | Kuchen D2, Fässer (siehe Abschnitt 9), Crew |
 | F02 | N4 `'deck'`, dann `'wand'` mit `nebel`, dann `meer.js` `zeit: 'nacht'` | Tag, dann Nacht | Dunkle Frucht D1, zwei Schatten, `erstelleRuderboot` |
 | F03 | N4 `'deck'`, `halbmast: true` | Morgen | Rucksack D7, Crew |
-| F04 | N4 `'bordwand'`, dann `meer.js` | Abend | Feuer-Boot S2, Sturmwolken, ferner Blitz. Keine echte Mitfahrt auf `meer.js`. |
-| G01 | `meer.js`, `zeit: 'sturm'` | Sturm | Feuer-Boot S2, Blitz |
+| F04 | N4 `'bordwand'`, dann `meer.js`, `zeit: 'abend'` | Abend | Feuer-Boot (Schiff S2), Sturmwolken, ferner dünner Blitz. Keine echte Mitfahrt auf `meer.js`. |
+| G01 | `meer.js`, `zeit: 'sturm'` | Sturm | Feuer-Boot (Schiff S2), dünner Blitz (nie Vollbild). Keine echte Mitfahrt auf `meer.js`. |
 | G02 | `wueste.js` | – (der Ort hat keine Option `zeit`) | Vivre Card, Faden `handAufsicht` (heil), Crew |
-| G03 | N5 `banaro.js` | Nacht | Feuerkugel, Finsternis, Hut D8, Vignette |
+| G03 | N5 `banaro.js`, `teil: 'ruine'` | Nacht | Feuerkugel, Finsternis, Hut D8 (fällt ins Bild und bleibt liegen), Vignette |
 | H01 | `gefaengnis.js`, `teil: 'zelle'`, `stock: 'blau'` | dunkel | Ketten (Option `ketten` bei Ace, Helfer `kette`, `schelle`). Platz für drei Figuren prüfen. |
 | H02 | `marineford.js`, `'geruest'` (Menge unten: `'platz'`) | – (der Ort hat keine Option `zeit`) | Schatten des Marine-Chefs, Sprech-Schnecke, Menge, rundes Erinnerungsbild (N2 `'aussen'`) |
-| H03 | `marineford.js`, `'bucht'`, für Ace `'geruest'` | – (der Ort hat keine Option `zeit`) | S1 mit `auftauchen`, S4 fällt, Fontäne |
+| H03 | `marineford.js`, `'bucht'`, für Ace `'geruest'` | – (der Ort hat keine Option `zeit`) | Schiff S1 mit `auftauchen`, Schiff S4 fällt, Fontäne |
 | H04 | `marineford.js`, `'platz'` und `'geruest'` | – (der Ort hat keine Option `zeit`) | `mengeMarine`, **Piraten-Menge fehlt** |
-| I01 | `marineford.js`, `'geruest'`, `'platz'`, `'bucht'` | – (der Ort hat keine Option `zeit`) | `erstelleHandschellen` (mit Schlüssel), Feuerfaust, Gummi-Arm, S1 in der Bucht |
+| I01 | `marineford.js`, `'geruest'`, `'platz'`, `'bucht'` | – (der Ort hat keine Option `zeit`) | `erstelleHandschellen` (mit Schlüssel), Feuerfaust, Gummi-Arm, Schiff S1 in der Bucht |
 | I02 | `marineford.js`, `'ruinen'` | – (der Ort hat keine Option `zeit`) | Glut an Akainus Faust |
 | I03 | `marineford.js`, `'ruinen'` | – (der Ort hat keine Option `zeit`) | Faden `handAufsicht` (glimmt, Asche), oranges Gegenlicht |
-| I04 | `marineford.js`, `'ruinen'` | – (der Ort hat keine Option `zeit`) | Hut D8. Die Glocke hat der Ort. |
-| I05 | `strahlen.js`, `farbe: 'gelb'` oder `'rot'` | – | Feuerfrucht, Flamme. Bodenhöhe 300. |
-| I06 | `treppe_grab.js`, `teil: 'grab'` | Tag | Hut D8, Dolch, drei Schalen, Flagge, rundes Erinnerungsbild. Bodenhöhe 300. |
-| I07 | N1 wie A01 | Abend | wie A01, letztes Bild = erstes Bild |
+| I04 | `marineford.js`, `'ruinen'` | – (der Ort hat keine Option `zeit`) | Kein Hut: Er liegt seit G03 auf Banaro. Die Glocke hat der Ort. |
+| I05 | `dressrosa.js`, `teil: 'arena'`, Anker `podest` (nur wenn Ali Nein sagt: `strahlen.js`, siehe 7.2) | – (der Ort hat keine Option `zeit`) | Feuerfrucht aus der Truhe, Flamme in Sabos Faust. Bodenhöhe 420. |
+| I06 | `treppe_grab.js`, `teil: 'grab'` | Tag | Nur Sabo am Grab. Hut D8, Dolch, drei Schalen (zwei stehen schon, die dritte stellt Sabo ab), rundes Erinnerungsbild. Keine Flagge. Bodenhöhe 300. |
+| I07 | N1 wie A01 | Abend | wie A01, letztes Bild = erstes Bild (die Stellung von A01 bei t = 0) |
 
 ---
 
@@ -835,6 +858,7 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 
 - `erstelle…(stil, { x, y, massstab })` → `{ wurzel, zustand, aktualisiere(), punkte() }`
 - Fahrtrichtung nach rechts. Wasserlinie bei `punkte().wasser`.
+- **Namen:** In den Szenenzeilen des Bauplans v2 heißen die vier „Schiff S1“ bis „Schiff S4“. Ein „S“ mit Zahl allein ist dort ein Satz.
 - `zustand` wie bei den vorhandenen Schiffen: `ansicht` (`'seite'` / `'bug'`), `wiegen`, `wind`, `segel` 0..1, `flagge`, `wasser` 1 / 0, `wasserFarbe`.
 - Im Film: `const w = stelle(b, erstelle…, { x, y, massstab, ebene, zustand: { … } })`, je Bild `w.zustand.… = …` und `w.aktualisiere()`.
 - Farben mit der Schnellformel aus Heft 01 (Schatten = Grundton × 0,5 und 8 % zu `0x2c2650`).
@@ -869,7 +893,7 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 | `punkte()` | `stand` (Standplatte hinter dem Mast), `motor` (Austritt der Flamme), `bug`, `wasser` |
 | Farben | Rumpf `0xe8b83a` · Kiel `0x8a3a26` · Mast `0x9a6a3c` · Segel `0xf0e6cc` · Antrieb Metall `0x727985` · Flamme `0xe8742a` und `0xffc040` (wie die Feuerfrucht) |
 | Bewegt | Flamme faucht und flackert · Heckwelle und Gischt · Rumpf wiegt · Segel zittert |
-| Abgeleitet von | `erstelleSaboBoot` und `erstelleRuderboot` (kleines Boot mit Mast), `flamme()` aus `hilf_brueder_plus.js` |
+| Abgeleitet von | `erstelleSaboBoot` und `erstelleRuderboot` (kleines Boot mit Mast), `flamme()` aus `hilf_brueder_plus.js`. Der Bauplan v2 nennt als Bausteine die Helfer `boot` und `flamme` aus `hilf_brueder_plus.js` (am Code prüfen). |
 | Szenen | F04 (Sätze 86–88: GK Sprung · MF Boot · W Boot und Sturm) · G01 (Satz 89: MF im Sturm, `meer.js` mit `zeit: 'sturm'`) |
 | Offen | `meer.js` liefert `mehr.bootY` und `bootRot` für das Ruderboot (`boot: true`). Ob das auch für ein eigenes Boot nutzbar ist: am Code prüfen. |
 
@@ -923,7 +947,7 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 | D5 | **Strichliste** | `strichliste(m, x, y, n, opt)` in `orte/ace_teile.js` | Zeichen-Helfer für Orte, kein eigenes Ding. `n` Striche in Bündeln zu fünf: vier senkrecht, einer quer. Strich 60 hoch, Bündel 90 breit, Zeile 85 hoch. Bündel je Zeile über `opt.jeZeile`, Standard zehn (N2: vier, N4: fünf). Jeder Strich leicht schief, mit Seed. | `n` (Anzahl). Im Ort als Option `striche`. | – | Kreide `0xf1ece0` (Deck) · Rille `0x4a3220` mit heller Kante `0xc9a57c` (Hütte) | `kerker.js` hat eine Strichliste fest in der Wand. Dort nachsehen (am Code prüfen). | A03: 20 Striche · E01: über 100 |
 | D6 | **Brief** | `erstelleBrief(stil, { variante })` | `'siegel'`: gefalteter Brief mit rundem rotem Siegel, 260 × 180. `'schlicht'`: Sabos Brief ohne Siegel, leicht zerknittert. | `brand` 0..1 (glimmt am Rand, verbrennt zu Asche; wie die Vivre Card) · `offen` 0..1 | `griff` (untere Kante) · `siegel` | Papier `0xf4f0e0` (wie Vivre Card) · Schrift `0x6c7a96` · Siegel `0xb4262a` · Zeichen im Siegel wie auf der Flagge der Weltregierung (Farbe am Code ablesen) | `erstelleVivreCard` (`zustand.brand`), Helfer `zettel(T, p, w, rot)`. `erstelleAce` hat laut Katalog schon `zustand.halt.L/R = 'zettel'`; ob dieser Zettel auch verbrennen kann: am Code prüfen. Ace als Kind hat das nicht. | D02: der Bote hält ihn hin, er verbrennt in Aces Hand · C04: Brief in Aces Hand (`'schlicht'`) |
 | D7 | **Rucksack** | `erstelleRucksack` | Seesack mit Klappe und einem Schulterriemen. 420 breit, 560 hoch. Farbe an der Vorlage prüfen. | `offen` 0..1 (Klappe) · `fuell` 0..1 (wird voller) | `griff` (Riemen oben) · `oeffnung` (hier packt die Hand hinein) · `schulter` | Vorschlag Oliv `0x5c6e3c` · Streifen `0xb9c48a` · Riemen `0x6a4326` · Schnalle `0xe3b23a` | Einen Rucksack gibt es nur als Teil von Figuren (Lysop, Fassung `'kampf'`: Rucksack mit Bettrolle, Farbe `8a6a3c`). | F03: Ace packt auf der Kiste |
-| D8 | **Aces Hut** | `erstelleAceHut` | Oranger Cowboyhut mit zwei Smileys (einer grinst, einer ist traurig), rote Perlenkette am Band, Kinnriemen mit kleinem Rinderschädel (so steht es im Kopf von `figur_ace_plus.js`). Muss genau so aussehen wie der Hut an der Figur. | `staub` 0..1 · `kipp` (Winkel, liegt schief am Boden) | `griff` (Krempe) · `kopf` (Sitz auf dem Kopf) | aus `figur_ace_plus.js`: Hut `0xf0892b` · Schatten `0xb85f14` · Unterseite `0x7a410d` · Linien `0xa85a14` · Glanz `0xfcc47a` · Band `0x7a1a16` · Perle `0xc9222b` | Hut-Zeichnung in `figur_ace_plus.js`. Ob sie dort eine eigene Funktion ist: am Code prüfen. | E03: Ace bekommt ihn aufgesetzt · G03 und I04: liegt am Boden · I06: am Grab |
+| D8 | **Aces Hut** | `erstelleAceHut` | Oranger Cowboyhut mit zwei Smileys (einer grinst, einer ist traurig), rote Perlenkette am Band, Kinnriemen mit kleinem Rinderschädel (so steht es im Kopf von `figur_ace_plus.js`). Muss genau so aussehen wie der Hut an der Figur. | `staub` 0..1 · `kipp` (Winkel, liegt schief am Boden) | `griff` (Krempe) · `kopf` (Sitz auf dem Kopf; im Bauplan v2 nicht mehr gebraucht, weil niemand Ace den Hut aufsetzt) | aus `figur_ace_plus.js`: Hut `0xf0892b` · Schatten `0xb85f14` · Unterseite `0x7a410d` · Linien `0xa85a14` · Glanz `0xfcc47a` · Band `0x7a1a16` · Perle `0xc9222b` | Hut-Zeichnung in `figur_ace_plus.js`. Ob sie dort eine eigene Funktion ist: am Code prüfen. | G03: fällt ins Bild und liegt am Boden (Satz 101) · I06: am Grab, beim Dolch. Nicht mehr in E03 (Ace trägt den Hut ab D01, keine Übergabe) und nicht mehr in I04 (der Hut bleibt seit G03 auf Banaro). |
 | D9 | **Rote Blüte** (nur wenn nötig) | `erstelleBluete` | Rote Blüte mit fünf großen Blättern und gelbem Stempel. Durchmesser 150. Die Blüte in Rouges Haar gehört zur Figur und fällt über `zustand.bluete` (`figuren_neu.md`, 8.8). Dieses Ding braucht es nur, wenn die Blüte am Boden liegen bleibt oder groß allein im Bild ist (PI→Blüte). | `dreh` (Winkel) · `welk` 0..1 | `griff` (Stielansatz) | Blüte `0xd8262e` · Schatten `0x7d1922` · Rücklicht `0xb11f26` · Linie `0x460f16` · Glanz `0xec9296` · Stempel `0xf3c93c` · Blatt `0x4f8a4a` (gleich wie Figur und Ort N2) | `blume` in `bau_ort.js` | A03: liegt am Boden (Faden „Rote Blüte“) |
 
 **Schon da und für diese Szenen zu nehmen:** `erstelleBierkrug` (Krug in A01, Krüge in E04) · `erstelleMesser` (Messer in E01, Dolch am Grab in I06) · `erstelleFeuerfrucht` (D01, I05) · `erstelleVivreCard` (G02, I03) · `erstelleZeitung` (D01) · die Helfer `schale`, `flasche`, `strahl` (C01, I06) · `erstelleSake` nur dort, wo der Stumpf mit ins Bild soll (rundes Erinnerungsbild in I06), denn das Ding bringt seinen eigenen Stumpf mit · `erstelleHandschellen` (H01, I01) · `erstelleEisenrohr` (A01, B05) · `erstelleSchatzkiste` (B03) · `erstelleWeltflagge` · `erstelleRuderboot` (F02) · `erstelleSaboBoot` und `erstelleAdelsschiff` (C04).
@@ -937,9 +961,10 @@ const ort = legeOrt(b, baueFelsinsel, { zeit: 'abend' });                    // 
 | Große Trinkschale | E01, E02 | Whitebeard hält sie. Steht sonst auf dem Fass am Anker `tisch`. |
 | Decke um Aces Schultern | E02 | Als Zustand der Figur oder als Tuch-Ding. |
 | Teller zum Kuchen | F01 | Teach hält ihn in der anderen Hand. In D2 als Variante mitbauen. |
-| Säbel des Gegners | D01 | Säbel gibt es nur fest an Figuren (Pose `drohen` der Bergräuber). |
+| Säbel des Gegners | D01 | Säbel gibt es nur fest an Figuren (Pose `drohen` der Bergräuber). Der Bauplan v2 nimmt genau das: Der Angreifer ist `erstelleBandit` mit der Pose `drohen`. Ein eigenes Ding braucht es nicht. |
+| Steckbrief mit Ace | D01 | Neu im Bauplan v2. Nur nötig, wenn `erstelleZeitung` und der Faden `zeitungsBild` Aces Steckbrief nicht zeigen können (am Code prüfen). |
 | Fass zum Tragen | F01 | Kein neues Ding: `erstelleFass` in `schiffe_plus.js` (Katalog S9, Holzfass mit Eisenringen, echte Größe bei Maßstab 1,0). Es ist als schwimmendes Fass gebaut. Ob es sich tragen lässt und ob das Wasserband abschaltbar ist (`zustand.wasser`): am Code prüfen. Sonst zeichnet der Ort die Fassträger als Hintergrund-Leute mit `fass` aus `bau_ort.js`, wie die Crew in `redforce_deck.js`. |
-| Kleines Boot für Ace | C06 | Kein neues Ding: `erstelleRuderboot` (Katalog S7) oder der Helfer `boot(T, p, schicht, L)` in zwei Schichten. Das Segel aus „HG: Segel“ haben beide nicht; `erstelleSaboBoot` hat Mast und Segel, aber die schwarze Flagge (am Code prüfen, ob sie abschaltbar ist). |
+| Kleines Boot für Ace | C06 | Kein neues Ding: `erstelleRuderboot` (Katalog S7) oder der Helfer `boot(T, p, schicht, L)` in zwei Schichten. Ein Segel haben beide nicht. Der Bauplan v2 nennt im Hintergrund von C06 kein Segel mehr (Wellen, Möwen, Wolken), es fehlt also nichts. `erstelleSaboBoot` hätte Mast und Segel, aber die schwarze Flagge (am Code prüfen, ob sie abschaltbar ist). |
 
 ---
 
@@ -951,11 +976,11 @@ Jeder Chat ändert nur seine eigenen Dateien. Kein Paket wartet auf ein anderes.
 |---|---|---|---|
 | P1 | N1 Stadt am Berg | `orte/stadt_am_berg.js`, `szenen/_ort_stadt_am_berg.js` | mittel |
 | P2 | N2 Insel der Geburt | `orte/geburtsinsel.js`, Probe-Szene | mittel |
-| P3 | N3 Müllberg brennend und N5 Banaro (beide Feuer, Rauch, Trümmer) | `orte/muellberg_brand.js`, `orte/banaro.js`, Probe-Szenen | mittel + mittel |
+| P3 | N3 Müllberg außen (mit und ohne Feuer) und N5 Banaro (beide Feuer, Rauch, Trümmer) | `orte/muellberg_brand.js`, `orte/banaro.js`, Probe-Szenen | mittel + mittel |
 | P4 | N4 Whitebeard-Deck | `orte/whitebeard_deck.js`, Probe-Szene | groß. Stärkstes Modell. |
 | P5 | S1–S4 Schiffe | `flach2d/schiffe_ace_plus.js`, Blatt mit allen vier | groß |
 | P6 | D1–D9 Dinge, die Kleinteile aus Abschnitt 9 und der Helfer Strichliste | `flach2d/dinge_ace_plus.js`, `orte/ace_teile.js`, Blatt mit allen Dingen | mittel |
-| P7 | N6 Felsinsel, nur wenn Ali zustimmt (offener Punkt 2). Kann auch der Chat von P1 übernehmen. | `orte/felsinsel.js`, Probe-Szene | klein bis mittel |
+| P7 | N6 Felsinsel, nur wenn Ali zustimmt und keiner der drei Strände passt (offener Punkt 2). Kann auch der Chat von P1 übernehmen. | `orte/felsinsel.js`, Probe-Szene | klein bis mittel |
 
 **Damit niemand warten muss:**
 
@@ -974,7 +999,7 @@ Jeder Chat ändert nur seine eigenen Dateien. Kein Paket wartet auf ein anderes.
 | Stadt am Berg | `fuschia_hafen.js`, `zeit: 'abend'`, Anker `platz` |
 | Insel der Geburt | `mutter_zimmer.js` |
 | Müllberg brennend (C03) | `himmel_feuer.js` oder `marineford.js` Teil `ruinen` |
-| Müllberg ohne Feuer (B05 draußen) | `corvo_berg.js` Teil `wald`, `zeit: 'abend'` |
+| Müllberg ohne Feuer (B05 draußen, C02) | `corvo_berg.js` Teil `wald`, `zeit: 'abend'`. Für C02 geht auch der Teil `huette` |
 | Whitebeard-Deck | `redforce_deck.js` (tag, morgen, abend), `sunny_deck.js` (nacht) |
 | Bordwand (F04) | `redforce_deck.js` Teil `aussen` |
 | Banaro | `marineford.js` Teil `ruinen` |
@@ -990,45 +1015,47 @@ Jeder Chat ändert nur seine eigenen Dateien. Kein Paket wartet auf ein anderes.
 
 ## 11. Fehler im Bauplan
 
-Hier steht, wo der Bauplan auf etwas verweist, das es laut Katalog so nicht gibt oder das anders ist, als der Bauplan annimmt. Der Bauplan selbst wurde nicht geändert. Der Bauplan-Chat zieht die Punkte nach.
+Hier steht, wo der Bauplan v1 auf etwas verwies, das es laut Katalog so nicht gibt oder das anders ist, als der Bauplan annahm. Die Spalten „Stelle im Bauplan“, „Was der Katalog sagt“ und „Lösung in dieser Datei“ beschreiben den Stand der Prüfung gegen den Bauplan v1. Sie sind unverändert.
+
+**Stand jetzt:** Der Bauplan v2 hat alle 28 Punkte nachgezogen. Das ist Punkt für Punkt am Bauplan v2 geprüft und steht in der neuen Spalte „Stand im Bauplan v2“. Dort steht auch, was trotzdem offen bleibt: eine Frage an Ali (Bauplan v2, Abschnitt 7a) oder eine Prüfung am Code (Abschnitt 7b). Zwei Punkte hat der Bauplan v2 anders gelöst als hier vorgeschlagen: Punkt 18 (I05 in der Arena statt vor dem Strahlen-Hintergrund) und Punkt 26 (Aces Hut als Ding nur noch in G03 und I06; der Säbel sitzt an der Figur).
 
 ### 11.1 Orte (Bauplan Abschnitt 1, Abschnitt 4 und die Szenenzeilen)
 
-| Nr. | Stelle im Bauplan | Was der Katalog sagt | Lösung in dieser Datei |
-|---|---|---|---|
-| 1 | Abschnitt 1: „Felsen im Meer, O14, da“ für D03 und D04 | `orte/felsen.js` hat den Boden bei 575, nicht bei 400. Die Platte ist für zwei Figuren gebaut (mit `breit: 1` x −77 bis 1162). Der Felsen ist ein steiler Turm „ohne Weg nach unten“. Alle Ebenen haben Parallaxe 1,0. D04 mit Whitebeard, liegendem Ace, Feuerwand und fliehender Crew passt dort nicht. | N6 (Abschnitt 6a) oder die Ausweichlösung in 7.1 |
-| 2 | D03: „Himmel wechselt Tag und Nacht“ | `felsen.js` kennt nur ein festes `zeit` (tag, abend, nacht). Einen Wechsel in einem Ort hat nur `kuchen_insel.js` (`zyklus`). | N6 mit `zyklus` |
-| 3 | Abschnitt 1: „Schuppen am Müllberg, `muellberg_schuppen.js` (mit `bruch`)“ für B05 | Der Ort hat nur die Teile `innen` und `schatten`. Eine Ansicht von außen gibt es nicht. B05 spielt ab „fragst“ draußen. | N3 mit `feuer: 0, zeit: 'abend'`, sonst `corvo_berg.js` Teil `wald` |
-| 4 | B05, Satz 24: „große Schatten an der Bretterwand, Ruffy klein von hinten“ | Der Teil `schatten` zeigt fest eingebaut „eine ausholende Faust und den hängenden Jungen“. Das ist ein anderes Bild als im Bauplan, und es berührt die Regel „kein verletztes Kind“. | Probebild an Ali (offener Punkt 5) |
-| 5 | C06: „Dadan (klein am Ufer)“, Kamera „W Ufer“ auf `meer.js` | `meer.js` hat kein Ufer. | vorhandener Ort `fuschia_hafen.js`, Anker `strand` (7.5) |
-| 6 | C04, Satz 38: Ace steht mit dem Brief. D02: „HT beide“ auf dem offenen Meer | `meer.js` hat keinen Standplatz. Anker sind nur `boot`, `horizont`, `moewen`, `gestirn`. | C04: Klippe. D02: an Deck von S3 |
-| 7 | F04 und G01: „MF Boot“ | `meer.js` ist nur 2000 breit. Eine echte Mitfahrt geht nicht. | Boot bleibt in der Bildmitte, Wellen und Gischt tragen die Fahrt (7.5) |
-| 8 | F04: „Blitze fern“ und Sturmwolken am Abend. G01: „Blitz“ | Regen und Gischt gibt es bei `meer.js` nur mit `zeit: 'sturm'`. Einen Blitz nennt der Katalog dort gar nicht. | die Szene setzt Wolken und einen dünnen Blitz dazu (7.5) |
-| 9 | A02: „Marine-Schiffe am Horizont, Suchlichter“. A02, C06: Rogers Wolkenschatten. D02: Whitebeards Schatten in den Wolken | Die Klippe und das Meer haben nichts davon. | S4 `fern`, Schatten aus `figuren_neu.md` |
-| 10 | Abschnitt 3: Faden „Klippe (`klippe(b)`)“ in A02 und B02 | Heft 03: Die Funktion zeigt „zwei Kinder an der Klippe“. A02 hat ein Kind, B02 ein Kind und Garp. | am Code prüfen, sonst eigene Fassung (7.5) |
-| 11 | B02: „Sonne sinkt“ | Bei der Klippe nennt der Katalog nur den Anker `sonne`, keine sinkende Sonne. | 7.5 |
-| 12 | B04, Satz 23: „Laub wechselt die Farbe“ | `corvo_berg.js` kennt bei `zeit` nur tag, nachmittag, abend. Einen Wechsel der Jahreszeit gibt es dort nicht. | Laub als Effekt der Szene (7.5) |
-| 13 | Abschnitt 4, Stelle 2 (B01): „Holzschild über Dadans Tür“ | Der Teil `huette` hat kein Schild. | `zeichen(…, art: 'geschnitzt')` am Anker `huette_tuer` |
-| 14 | Abschnitt 4, Stelle 3 (E01): „auf eine Kiste schabloniert“ | `zeichen` kennt als `art` nur geschnitzt, gebrannt, gemalt, gestickt, graviert. | `gemalt`, Vorbild `lamb_deck.js` (Abschnitt 5) |
-| 15 | Abschnitt 1: Whitebeard-Deck „(Tag, Abend, Nacht)“ | F03 verlangt „Morgen“. Es sind vier Tageszeiten. E01 und F02 wechseln die Tageszeit in einer Szene. | N4: `zeit: 'morgen'` und das Zeitfenster `nacht` |
-| 16 | H01: Hintergrund „Fackeln“ in der Zelle | `gefaengnis.js`: Fackeln nennt der Katalog bei `tor` und `gang`. Bei `zelle` stehen nur Pritsche, Eimer, Ketten und das Fenstergitter mit Lichtstrahl. | am Code prüfen (7.4) |
-| 17 | H03: Hintergrund „Fontäne“ | `marineford.js` hat keine. Eine Aufschlag-Fontäne als Option hat nur `meer.js` (`fontaene: t0`). | Effekt der Szene |
-| 18 | I05: Strahlen-Hintergrund für Feuer und Orange | `strahlen.js` kennt nur gruen, rot, blau, gelb. Bodenhöhe 300. | 7.2 |
-| 19 | I06: „Grab mit Hut und Dolch“, Hintergrund „Flagge“ | `treppe_grab.js`, Teil `grab`, zeigt einen Grabstein unter einem Baum. Hut, Dolch und Flagge gibt es dort nicht. Bodenhöhe 300. | 7.3 |
-| 20 | H02 und I06: „rundes Erinnerungsbild“ | Heft 03 zeigt es nur als Bild 16. Eine Funktion dafür ist nicht genannt. | am Code prüfen (Abschnitt 3) |
-| 21 | B01, B04, B05, C04, C06, E03, F02, F04, H03, H04, I01: zwei oder drei Orte oder Ansichten in einer Szene | In den Beispielen aus Heft 03 legt jede Szene genau einen Ort an. Das Vorbild hat Teil-Szenen mit Buchstaben (A04b, N02b). | am Code prüfen (Abschnitt 1) |
-| 22 | Abschnitt 7, Punkt 4: „fünf neue Orte“ | Es sind mehr: dazu kommen die Außenansicht am Schuppen, die Ansicht `bordwand` und vielleicht die Felsinsel. C06 braucht außerdem `fuschia_hafen.js`. | Abschnitt 0 |
+| Nr. | Stelle im Bauplan | Was der Katalog sagt | Lösung in dieser Datei | Stand im Bauplan v2 |
+|---|---|---|---|---|
+| 1 | Abschnitt 1: „Felsen im Meer, O14, da“ für D03 und D04 | `orte/felsen.js` hat den Boden bei 575, nicht bei 400. Die Platte ist für zwei Figuren gebaut (mit `breit: 1` x −77 bis 1162). Der Felsen ist ein steiler Turm „ohne Weg nach unten“. Alle Ebenen haben Parallaxe 1,0. D04 mit Whitebeard, liegendem Ace, Feuerwand und fliehender Crew passt dort nicht. | N6 (Abschnitt 6a) oder die Ausweichlösung in 7.1 | Im Bauplan v2 nachgezogen. D03 und D04 stehen auf N6 (`teil: 'platte'`). `felsen.js` ist nur noch Ausweich (`breit: 1`, ohne Crew im Bild). **Offen:** Frage 3 an Ali. Vorher die Strände O50, O16 und O52 am Code prüfen. |
+| 2 | D03: „Himmel wechselt Tag und Nacht“ | `felsen.js` kennt nur ein festes `zeit` (tag, abend, nacht). Einen Wechsel in einem Ort hat nur `kuchen_insel.js` (`zyklus`). | N6 mit `zyklus` | Im Bauplan v2 nachgezogen. D03: N6 mit `zyklus` und `dampf`. **Offen am Code:** Tag und Nacht in einer Szene (7b, Punkt 1). |
+| 3 | Abschnitt 1: „Schuppen am Müllberg, `muellberg_schuppen.js` (mit `bruch`)“ für B05 | Der Ort hat nur die Teile `innen` und `schatten`. Eine Ansicht von außen gibt es nicht. B05 spielt ab „fragst“ draußen. | N3 mit `feuer: 0, zeit: 'abend'`, sonst `corvo_berg.js` Teil `wald` | Im Bauplan v2 nachgezogen. B05 ab „fragst“: N3 mit `feuer: 0, zeit: 'abend'`. Der Schuppen gilt nur bis „raus“. **Offen am Code:** N3 am Abend ohne Feuer (7b, Punkt 10). |
+| 4 | B05, Satz 24: „große Schatten an der Bretterwand, Ruffy klein von hinten“ | Der Teil `schatten` zeigt fest eingebaut „eine ausholende Faust und den hängenden Jungen“. Das ist ein anderes Bild als im Bauplan, und es berührt die Regel „kein verletztes Kind“. | Probebild an Ali (offener Punkt 5) | Im Bauplan v2 nachgezogen. B05 nimmt die fertige Schattenwand, danach Ruffys Gesicht nah. „Ruffy klein von hinten“ entfällt. **Offen:** Probebild an Ali (7a, Punkt 11; Empfehlung: eigene, ruhigere Schatten). |
+| 5 | C06: „Dadan (klein am Ufer)“, Kamera „W Ufer“ auf `meer.js` | `meer.js` hat kein Ufer. | vorhandener Ort `fuschia_hafen.js`, Anker `strand` (7.5) | Im Bauplan v2 nachgezogen. C06: „W Ufer“ auf `fuschia_hafen.js`, Anker `strand`. **Offen:** Frage 12 an Ali (Empfehlung: ja). |
+| 6 | C04, Satz 38: Ace steht mit dem Brief. D02: „HT beide“ auf dem offenen Meer | `meer.js` hat keinen Standplatz. Anker sind nur `boot`, `horizont`, `moewen`, `gestirn`. | C04: Klippe. D02: an Deck von S3 | Im Bauplan v2 nachgezogen. C04, Satz 38: `corvo_berg.js`, `'klippe'`. D02: an Deck von Schiff S3. **Offen:** Frage 12 an Ali zu C04 (Empfehlung: ja). |
+| 7 | F04 und G01: „MF Boot“ | `meer.js` ist nur 2000 breit. Eine echte Mitfahrt geht nicht. | Boot bleibt in der Bildmitte, Wellen und Gischt tragen die Fahrt (7.5) | Im Bauplan v2 nachgezogen. F04 und G01: Das Boot bleibt in der Bildmitte. Abschnitt 1 nennt die Breite 2000 und „keine echte Mitfahrt“. |
+| 8 | F04: „Blitze fern“ und Sturmwolken am Abend. G01: „Blitz“ | Regen und Gischt gibt es bei `meer.js` nur mit `zeit: 'sturm'`. Einen Blitz nennt der Katalog dort gar nicht. | die Szene setzt Wolken und einen dünnen Blitz dazu (7.5) | Im Bauplan v2 nachgezogen. F04: Sturmwolken und ein ferner dünner Blitz. G01: dünner Blitz, nie Vollbild. Beides setzt die Szene dazu. |
+| 9 | A02: „Marine-Schiffe am Horizont, Suchlichter“. A02, C06: Rogers Wolkenschatten. D02: Whitebeards Schatten in den Wolken | Die Klippe und das Meer haben nichts davon. | S4 `fern`, Schatten aus `figuren_neu.md` | Im Bauplan v2 nachgezogen. A02: Schiff S4 `fern` mit Suchlichtern. Die Wolkenschatten von Roger (A02, C06) und Whitebeard (D02) stehen in Abschnitt 2 beim Baustein „Schatten“. |
+| 10 | Abschnitt 3: Faden „Klippe (`klippe(b)`)“ in A02 und B02 | Heft 03: Die Funktion zeigt „zwei Kinder an der Klippe“. A02 hat ein Kind, B02 ein Kind und Garp. | am Code prüfen, sonst eigene Fassung (7.5) | Im Bauplan v2 nachgezogen. Abschnitt 3: eigene Funktion in der Hilfsdatei des Films. `klippe(b)` nur für C05, wenn sie passt. **Offen am Code** (7b, Punkt 4). |
+| 11 | B02: „Sonne sinkt“ | Bei der Klippe nennt der Katalog nur den Anker `sonne`, keine sinkende Sonne. | 7.5 | Im Bauplan v2 nachgezogen. B02: „Sinkende Sonne nur, wenn der Ort sie kann“. **Offen am Code.** |
+| 12 | B04, Satz 23: „Laub wechselt die Farbe“ | `corvo_berg.js` kennt bei `zeit` nur tag, nachmittag, abend. Einen Wechsel der Jahreszeit gibt es dort nicht. | Laub als Effekt der Szene (7.5) | Im Bauplan v2 nachgezogen. B04: fallendes Laub in drei Farben als Effekt der Szene. **Offen:** Frage 13 an Ali (Empfehlung: ja). |
+| 13 | Abschnitt 4, Stelle 2 (B01): „Holzschild über Dadans Tür“ | Der Teil `huette` hat kein Schild. | `zeichen(…, art: 'geschnitzt')` am Anker `huette_tuer` | Im Bauplan v2 nachgezogen. Abschnitt 4, Stelle 2: Schild mit `zeichen` am Anker `huette_tuer` ergänzen. |
+| 14 | Abschnitt 4, Stelle 3 (E01): „auf eine Kiste schabloniert“ | `zeichen` kennt als `art` nur geschnitzt, gebrannt, gemalt, gestickt, graviert. | `gemalt`, Vorbild `lamb_deck.js` (Abschnitt 5) | Im Bauplan v2 nachgezogen. Abschnitt 4, Stelle 3: vermutlich `art: 'gemalt'` wie in `lamb_deck.js`. Das Wort „schabloniert“ bleibt als Beschreibung. **Offen am Code** (7b, Punkt 11). |
+| 15 | Abschnitt 1: Whitebeard-Deck „(Tag, Abend, Nacht)“ | F03 verlangt „Morgen“. Es sind vier Tageszeiten. E01 und F02 wechseln die Tageszeit in einer Szene. | N4: `zeit: 'morgen'` und das Zeitfenster `nacht` | Im Bauplan v2 nachgezogen. Abschnitt 1: `zeit` tag, abend, nacht, morgen und `nacht: [t0, t1]`. **Offen am Code:** Tag und Nacht in einer Szene (7b, Punkt 1). |
+| 16 | H01: Hintergrund „Fackeln“ in der Zelle | `gefaengnis.js`: Fackeln nennt der Katalog bei `tor` und `gang`. Bei `zelle` stehen nur Pritsche, Eimer, Ketten und das Fenstergitter mit Lichtstrahl. | am Code prüfen (7.4) | Im Bauplan v2 nachgezogen. H01: „Fackeln nur, wenn die Zelle sie hat“. **Offen am Code** (7b, Punkt 10). |
+| 17 | H03: Hintergrund „Fontäne“ | `marineford.js` hat keine. Eine Aufschlag-Fontäne als Option hat nur `meer.js` (`fontaene: t0`). | Effekt der Szene | Im Bauplan v2 nachgezogen. H03: Fontäne als Effekt der Szene. |
+| 18 | I05: Strahlen-Hintergrund für Feuer und Orange | `strahlen.js` kennt nur gruen, rot, blau, gelb. Bodenhöhe 300. | 7.2 | Im Bauplan v2 nachgezogen. Aber anders als hier vorgeschlagen: I05 spielt jetzt in der Arena von Dressrosa (`dressrosa.js`, `teil: 'arena'`), nicht mehr vor `strahlen.js`. Siehe 7.2. **Offen:** Frage 4 an Ali (Empfehlung: Arena). Am Code: Ist M04 die Szene mit der Feuerfrucht (7b, Punkt 9)? |
+| 19 | I06: „Grab mit Hut und Dolch“, Hintergrund „Flagge“ | `treppe_grab.js`, Teil `grab`, zeigt einen Grabstein unter einem Baum. Hut, Dolch und Flagge gibt es dort nicht. Bodenhöhe 300. | 7.3 | Im Bauplan v2 nachgezogen. Abschnitt 1: Grab „ohne Hut, Dolch und Schalen“, Bodenhöhe 300. Hut (D8), Dolch und Schalen setzt die Szene dazu. Im Hintergrund steht keine Flagge mehr. **Offen:** Frage 14 an Ali (Empfehlung: weglassen). |
+| 20 | H02 und I06: „rundes Erinnerungsbild“ | Heft 03 zeigt es nur als Bild 16. Eine Funktion dafür ist nicht genannt. | am Code prüfen (Abschnitt 3) | Im Bauplan v2 nachgezogen. Als Prüfpunkt aufgenommen. **Offen am Code** (7b, Punkt 5). |
+| 21 | B01, B04, B05, C04, C06, E03, F02, F04, H03, H04, I01: zwei oder drei Orte oder Ansichten in einer Szene | In den Beispielen aus Heft 03 legt jede Szene genau einen Ort an. Das Vorbild hat Teil-Szenen mit Buchstaben (A04b, N02b). | am Code prüfen (Abschnitt 1) | Im Bauplan v2 nachgezogen. Abschnitt 0 nennt die Szenen (jetzt auch H02) und beide Wege. **Offen am Code** (7b, Punkt 1). |
+| 22 | Abschnitt 7, Punkt 4: „fünf neue Orte“ | Es sind mehr: dazu kommen die Außenansicht am Schuppen, die Ansicht `bordwand` und vielleicht die Felsinsel. C06 braucht außerdem `fuschia_hafen.js`. | Abschnitt 0 | Im Bauplan v2 nachgezogen. Abschnitt 7c: 6 neue Orts-Dateien mit 10 Ansichten. `fuschia_hafen.js` steht in Abschnitt 1. |
 
 ### 11.2 Schiffe und Dinge (Bauplan Abschnitt 2)
 
-| Nr. | Stelle im Bauplan | Was der Katalog sagt | Lösung in dieser Datei |
-|---|---|---|---|
-| 23 | Als neues Schiff steht nur „Aces Feuer-Boot“ | Der Film braucht drei weitere Schiffe, die es nicht gibt: Whitebeards Schiff von außen (H03 „schießt aus dem Wasser“, I01), ein Marine-Kriegsschiff (H03 „Kriegsschiff fällt“, A02) und das Schiff der Spade-Piraten (D01 „Ace am Bug, Flagge mit Pik“, D02). Ein Kriegsschiff gibt es nur als festen Teil von Orten. | S1, S3, S4 |
-| 24 | „Sake mit drei Schalen: da“ | `erstelleSake` ist „Stumpf mit Flasche und drei Schalen“. Das Ding bringt einen Baumstumpf mit. In C01 hat der Ort schon einen Stumpf, am Grab in I06 gehört keiner hin. | Helfer `flasche`, `schale`, `strahl` |
-| 25 | „Messer: da“, in I06 als „Dolch“ | `erstelleMesser` ist ein kleines Messer mit Holzgriff (Ruffys Messer). Aces Dolch am Gürtel ist Teil der Figur und kein eigenes Ding. | Messer nehmen, Griff an den Dolch angleichen (7.3) |
-| 26 | Liste der Dinge | Diese Dinge kommen in den Szenenzeilen vor, stehen aber nicht in der Liste und fehlen im Katalog: Kuchen (F01), Suppenschale (E02), Netz (E01), Brief mit Siegel (D02), Sabos Brief (C04), Rucksack (F03), Aces Hut als loses Ding (G03, I04, I06), Strichliste (A03, E01), Tuchbündel (A03, B01), Sprech-Schnecke (H02), Säbel (D01), Decke (E02), Trinkschale (E01). | D1–D9 und die Kleinteile in Abschnitt 9 |
-| 27 | Liste der Dinge | Diese Dinge gibt es, sie stehen aber nicht in der Liste: Bierkrug (Krug in A01, Krüge in E04), Fass (F01, Katalog S9). | Abschnitt 9 |
-| 28 | H04: „Piraten (Menge)“ | Fertige Mengen gibt es nur als `mengeMarine`, `mengeFischpirat`, `mengeAmazone`, `mengeWano`. | `figuren_neu.md`, Abschnitt 14.4 |
+| Nr. | Stelle im Bauplan | Was der Katalog sagt | Lösung in dieser Datei | Stand im Bauplan v2 |
+|---|---|---|---|---|
+| 23 | Als neues Schiff steht nur „Aces Feuer-Boot“ | Der Film braucht drei weitere Schiffe, die es nicht gibt: Whitebeards Schiff von außen (H03 „schießt aus dem Wasser“, I01), ein Marine-Kriegsschiff (H03 „Kriegsschiff fällt“, A02) und das Schiff der Spade-Piraten (D01 „Ace am Bug, Flagge mit Pik“, D02). Ein Kriegsschiff gibt es nur als festen Teil von Orten. | S1, S3, S4 | Im Bauplan v2 nachgezogen. Abschnitt 2: Schiffe S1–S4, alle neu. In den Szenenzeilen heißen sie „Schiff S1“ bis „Schiff S4“. |
+| 24 | „Sake mit drei Schalen: da“ | `erstelleSake` ist „Stumpf mit Flasche und drei Schalen“. Das Ding bringt einen Baumstumpf mit. In C01 hat der Ort schon einen Stumpf, am Grab in I06 gehört keiner hin. | Helfer `flasche`, `schale`, `strahl` | Im Bauplan v2 nachgezogen. Abschnitt 2: Helfer `flasche`, `schale`, `strahl` für C01 und I06, nicht `erstelleSake`. |
+| 25 | „Messer: da“, in I06 als „Dolch“ | `erstelleMesser` ist ein kleines Messer mit Holzgriff (Ruffys Messer). Aces Dolch am Gürtel ist Teil der Figur und kein eigenes Ding. | Messer nehmen, Griff an den Dolch angleichen (7.3) | Im Bauplan v2 nachgezogen. Abschnitt 2: Dolch am Grab = `erstelleMesser`, Griff angleichen. |
+| 26 | Liste der Dinge | Diese Dinge kommen in den Szenenzeilen vor, stehen aber nicht in der Liste und fehlen im Katalog: Kuchen (F01), Suppenschale (E02), Netz (E01), Brief mit Siegel (D02), Sabos Brief (C04), Rucksack (F03), Aces Hut als loses Ding (G03, I04, I06), Strichliste (A03, E01), Tuchbündel (A03, B01), Sprech-Schnecke (H02), Säbel (D01), Decke (E02), Trinkschale (E01). | D1–D9 und die Kleinteile in Abschnitt 9 | Im Bauplan v2 nachgezogen. Zum Teil anders als hier: D1–D9 und die Kleinteile stehen in Abschnitt 2. Aces Hut als loses Ding (D8) nur noch in G03 und I06, nicht mehr in I04. Der Säbel ist kein eigenes Ding, er sitzt an der Figur (`erstelleBandit`, Pose `drohen`). |
+| 27 | Liste der Dinge | Diese Dinge gibt es, sie stehen aber nicht in der Liste: Bierkrug (Krug in A01, Krüge in E04), Fass (F01, Katalog S9). | Abschnitt 9 | Im Bauplan v2 nachgezogen. Abschnitt 2: Krug in A01 und E04 = `erstelleBierkrug`. Das Fass steht bei den vorhandenen Dingen. |
+| 28 | H04: „Piraten (Menge)“ | Fertige Mengen gibt es nur als `mengeMarine`, `mengeFischpirat`, `mengeAmazone`, `mengeWano`. | `figuren_neu.md`, Abschnitt 14.4 | Im Bauplan v2 nachgezogen. Abschnitt 2: Piraten-Menge neu (`erstelleMenge` mit neuem Aussehen), H04. |
 
 ### 11.3 Was der Bauplan richtig nennt
 
@@ -1038,9 +1065,10 @@ Geprüft und in Ordnung:
 - `meer.js` mit `zeit`, `stadt`, `saeule`.
 - `gefaengnis.js` mit `teil: 'zelle'` und `stock: 'blau'`.
 - `marineford.js` mit `geruest`, `bucht`, `platz`, `ruinen`. Die Glocke hängt im Teil `ruinen`, die Eisschollen liegen in der Bucht.
-- `wueste.js` (Karawane, Fahnen am Palast, wehender Sand), `strahlen.js` (O48), `treppe_grab.js` mit `teil: 'grab'`.
+- `wueste.js` (Karawane, Fahnen am Palast, wehender Sand), `treppe_grab.js` mit `teil: 'grab'`. `strahlen.js` (O48) gibt es auch, der Bauplan v2 braucht es aber nicht mehr.
+- Neu im Bauplan v2 und am Katalog geprüft: `dressrosa.js` mit `teil: 'arena'` und dem Anker `podest` (I05, siehe 7.2). `fuschia_hafen.js` mit dem Anker `strand` (C06).
 - Dinge: Feuerfrucht, Vivre Card, Schatzkiste, Eisenrohr, Handschellen mit Schlüssel, Zeitung mit Steckbrief, Flagge der Weltregierung. Schiffe: Sabos Boot, Schiff des Weltadligen, Ruderboot.
-- Die Fäden `handAufsicht` und `klippe` gibt es in `hilf_faeden.js`. Alle Übergänge des Bauplans gibt es (Heft 03, Abschnitt 6.2), auch die Sorten `welle`, `bambus`, `flamme`, `segel`, `zeitung`, `wolke`, `blasen`, `rauch`, `nebel`.
+- Die Fäden `handAufsicht` und `klippe` gibt es in `hilf_faeden.js`. Alle Übergänge des Bauplans v2 gibt es (Heft 03, Abschnitt 6.2), auch die Sorten `welle`, `bambus`, `flamme`, `segel`, `zeitung`, `wolke`, `rauch`, `nebel` und `mantel`. Neu im Bauplan v2: G01 beginnt mit `vordergrund welle` (nur im Langvideo), H01 mit `vordergrund mantel`. Die Sorte `blasen` gibt es weiter, der Bauplan v2 benutzt sie nicht mehr.
 
 ---
 
@@ -1090,19 +1118,19 @@ Geprüft und in Ordnung:
 
 **Ali entscheidet:**
 
-1. **Müllberg brennend:** eigene Datei `muellberg_brand.js` (Empfehlung) oder neue Ansicht im Schuppen. Und: B05 „draußen“ am selben Platz ohne Feuer (Empfehlung) oder im Wald.
-2. **D03 und D04:** neuer Ort N6 „Flache Felsinsel“ (Empfehlung) oder die Ausweichlösung auf `felsen.js` ohne Crew im Bild (7.1).
-3. **Whitebeards Größe im Bild.** `figuren_neu.md` schlägt Film-Maßstab 0,40 vor und lässt bis 0,46 offen. Erst nach dem Probebild mit Ace daneben stehen `sitzH`, die Lehne und die Bildausschnitte auf dem Deck fest.
+1. **Müllberg (N3):** eigene Datei `muellberg_brand.js` (Empfehlung) oder neue Ansicht im Schuppen. Und: B05 „draußen“ am selben Platz ohne Feuer (Empfehlung) oder im Wald. Der Bauplan v2 plant beides so wie hier empfohlen und stellt dazu keine eigene Frage mehr. Neu dazu (Bauplan v2, Abschnitt 7a, Frage 5): **C02** am Müllberg statt an Dadans Hütte, ohne Piraten als Helfer im Bild? Empfehlung: ja.
+2. **D03 und D04:** neuer Ort N6 „Flache Felsinsel“? Empfehlung (wie Bauplan v2, Frage 3): erst die Strände O50 (`syrup_kueste.js`), O16 (Fraueninsel) und O52 am Code prüfen. Passt keiner für Whitebeard und die Crew, N6 bauen. Die Ausweichlösung auf `felsen.js` ohne Crew im Bild steht in 7.1.
+3. **Whitebeards Größe im Bild.** `figuren_neu.md` schlägt Film-Maßstab 0,40 vor und lässt bis 0,46 offen. Erst nach dem Probebild mit Ace daneben stehen `sitzH`, die Lehne und die Bildausschnitte auf dem Deck fest. Empfehlung (wie Bauplan v2, Frage 10): mit 0,40 beginnen, Vergleichsbild mit Ace und Jinbe.
 4. **Schattenwand in F02:** Thatchs Tod nur als Schatten. Probebild.
-5. **Schattenwand in B05:** Der vorhandene Ort zeigt eine ausholende Faust und den hängenden Jungen. Passt das zu „kein verletztes Kind“? Probebild. Sonst eigene, ruhigere Schatten.
-6. **Ansicht `bordwand`:** Sie steht nicht im Bauplan. F04 braucht sie für den Sprung und für Whitebeard an der Reling. Für E01 gilt: Platsch und Netz an Deck (Empfehlung) oder an der Bordwand.
-7. **I05, Strahlen-Hintergrund:** `gelb` oder `rot` nehmen, oder die Farbe Orange ergänzen. Das wäre eine Änderung an einer vorhandenen Datei.
-8. **I06, Flagge am Grab:** kleine Fahne mit Whitebeards Zeichen dazusetzen oder weglassen.
-9. **A03, Bett:** Liegt Rouge in Satz 11 im Bett (so plant es `figuren_neu.md`) oder bleibt sie am Fenster stehen (so steht es im Bauplan)? Ohne Bett wird N2 kleiner.
-10. **C06, Ufer:** `fuschia_hafen.js` als Ufer nehmen? Dann sind die Windmühlen von Fuschia im Bild. Und C04, Satz 38: Ace mit dem Brief an der Klippe?
-11. **B04, Laub wechselt die Farbe:** als Effekt der Szene (fallendes Laub in drei Farben) oder als neue Option in `corvo_berg.js`?
-12. **H03, Größe von Whitebeard zum Schiff:** Bei den üblichen Maßstäben ist er so hoch, wie das Schiff lang ist. Vorschlag in S1. Probebild.
-13. **Nicht im Auftrag, aber vom Film gebraucht:** Aces Hut als Ding (D8), Marine-Kriegsschiff (S4), Spade-Schiff (S3), vielleicht die rote Blüte am Boden (D9) und die Kleinteile aus Abschnitt 9 (Tuchbündel, Sprech-Schnecke, Trinkschale, Decke, Teller, Säbel).
+5. **Schattenwand in B05:** Der vorhandene Ort zeigt eine ausholende Faust und den hängenden Jungen. Passt das zu „kein verletztes Kind“? Probebild. Empfehlung (wie Bauplan v2, Frage 11): eigene, ruhigere Schatten.
+6. **Ansicht `bordwand`:** Erledigt. Sie steht jetzt im Bauplan v2 (F04: Sprung und Whitebeard an der Reling). Für E01 plant der Bauplan v2 Platsch und Netz an Deck, wie hier empfohlen. Die Bordwand bleibt dafür die Ausweichlösung.
+7. **I05:** Arena von Dressrosa statt Strahlen-Hintergrund? Empfehlung (wie Bauplan v2, Frage 4): Arena. Sie ist vorhanden und der richtige Ort (7.2). Nur wenn Ali beim Strahlen-Hintergrund bleibt: `gelb` oder `rot` nehmen, oder die Farbe Orange ergänzen. Das wäre eine Änderung an einer vorhandenen Datei.
+8. **I06, Flagge am Grab:** kleine Fahne mit Whitebeards Zeichen dazusetzen oder weglassen? Empfehlung (wie Bauplan v2, Frage 14): weglassen. Der Bauplan v2 plant I06 ohne Flagge.
+9. **A03, Bett:** Liegt Rouge in Satz 11 im Bett oder bleibt sie am Fenster stehen? Empfehlung (wie Bauplan v2, Frage 6): im Bett. So planen es jetzt der Bauplan v2, `figuren_neu.md` und dieser Ort. Ohne Bett wird N2 kleiner.
+10. **C06, Ufer:** `fuschia_hafen.js` als Ufer nehmen? Dann sind die Windmühlen von Fuschia im Bild. Und C04, Satz 38: Ace mit dem Brief an der Klippe? Empfehlung (wie Bauplan v2, Frage 12): beides ja.
+11. **B04, Laub wechselt die Farbe:** als Effekt der Szene (fallendes Laub in drei Farben) oder als neue Option in `corvo_berg.js`? Empfehlung (wie Bauplan v2, Frage 13): als Effekt der Szene, keine vorhandene Datei ändern.
+12. **H03, Größe von Whitebeard zum Schiff:** Bei den üblichen Maßstäben ist er so hoch, wie das Schiff lang ist. Vorschlag in S1. Probebild (Bauplan v2, Frage 11: „Whitebeard auf dem Schiff“).
+13. **Nicht im Auftrag, aber vom Film gebraucht:** Aces Hut als Ding (D8), Marine-Kriegsschiff (S4), Spade-Schiff (S3), vielleicht die rote Blüte am Boden (D9) und die Kleinteile aus Abschnitt 9 (Tuchbündel, Sprech-Schnecke, Trinkschale, Decke, Teller, Säbel). Der Bauplan v2 hat alles aufgenommen (dort Abschnitt 2 und 7c). Ausnahme: Der Säbel ist dort kein eigenes Ding, er sitzt an der Figur des Angreifers.
 
 **An der Vorlage prüfen (im Wiki nachlesen, nichts abpausen):**
 
@@ -1110,14 +1138,14 @@ Geprüft und in Ordnung:
 
 **Am Code prüfen, sobald das Paket da ist:**
 
-15. **Mehrere Orte oder Ansichten in einer Szene** (B01, B04, B05, C04, C06, E03, F02, F04, H03, H04, I01): zwei `legeOrt` in einer Szene oder Teil-Szenen mit Buchstaben?
+15. **Mehrere Orte oder Ansichten in einer Szene** (B01, B04, B05, C04, C06, E03, F02, F04, H02, H03, H04, I01): zwei `legeOrt` in einer Szene oder Teil-Szenen mit Buchstaben?
 16. **Tag und Nacht in einer Szene** (E01, F02, D03): Zeitfenster am Ort (`nacht`, `zyklus`) oder zwei Orte?
 17. **Rundes Erinnerungsbild** (H02, I06): Gibt es eine Funktion? Kann sie einen zweiten Ort im Kreis zeichnen?
 18. **Maße:** Welches `y0` gilt ohne Angabe? Ist `hoehe` eine harte Grenze? Was macht `ton` mit den Figuren?
 19. **Schiffe:** Kann `stelle()` ein Schiff in zwei Schichten legen (Figur an Bord)? Sind `mehr.bootY` und `bootRot` von `meer.js` für ein eigenes Boot nutzbar? Wie groß stehen Figuren im Vorbild auf einem Schiff?
-20. **Fäden:** Kann `klippe(b)` ein Kind allein (A02) und einen Erwachsenen neben dem Kind (B02)? Kann `hutHand` Aces Hut?
+20. **Fäden:** Kann `klippe(b)` ein Kind allein (A02) und einen Erwachsenen neben dem Kind (B02)? Der Bauplan v2 plant dafür eine eigene Funktion und nimmt `klippe(b)` nur für C05, wenn sie passt. Die Frage zu `hutHand` entfällt: In E03 sitzt der Hut, es gibt keine Übergabe mehr.
 21. **Markenzeichen auf der Kiste:** welche `art` die Kiste in `lamb_deck.js` hat.
-22. **Vorhandene Orte:** Bodenhöhe von `treppe_grab.js` im Teil `grab` (300 oder 400). Werte von `opt.teil` und Breite bei `wueste.js`. Breite der Teile von `corvo_berg.js`. Bei `gefaengnis.js`, Teil `zelle`: Gibt es Fackeln, was meint der Anker `gitter`, reicht der Platz für Ace, Jinbe und Garp?
+22. **Vorhandene Orte:** Bodenhöhe von `treppe_grab.js` im Teil `grab` (300 oder 400). Werte von `opt.teil` und Breite bei `wueste.js`. Breite der Teile von `corvo_berg.js`. Bei `gefaengnis.js`, Teil `zelle`: Gibt es Fackeln, was meint der Anker `gitter`, reicht der Platz für Ace, Jinbe und Garp? Bei `dressrosa.js`, Teil `arena` (I05): Hat die Arena Fahnen, und ist M04 die Szene mit der Feuerfrucht?
 23. **`meer.js` ist nur 2000 breit:** Reicht das für F04 und G01 ohne echte Mitfahrt? Sonst braucht es eine breitere Fassung.
 24. **Farben ablesen:** `muellberg_schuppen.js` für N3, `felsen.js` für N6, die Flagge der Weltregierung für das Siegel (D6).
 25. **Kriegsschiff:** Gibt es die Form schon in `marineford.js` (Teil `bucht`) oder in `o3_helfer.js`?
@@ -1128,4 +1156,21 @@ Geprüft und in Ordnung:
 
 28. **`figuren_neu.md`, Abschnitt 18, Punkt 20** (sitzender Whitebeard) ist hier erledigt. **Punkt 21** (Stehplätze und Größe auf dem Schiff) ist hier als offener Punkt 12 aufgenommen.
 29. **Doppelte Nummern:** S1–S4 und D1–D9 dieser Datei gibt es mit anderer Bedeutung auch im Katalog. `figuren_neu.md` benutzt an einer Stelle die Katalog-Nummern (D10 = Bierkrug). In Aufträgen an andere Chats immer den Namen dazuschreiben.
-30. **Bauplan nachziehen:** die Punkte aus Abschnitt 11, vor allem die Orte für B05 draußen, C04 (Satz 38), C06 (Ufer), D03 und D04, die vierte Tageszeit am Deck, die drei fehlenden Schiffe und die fehlenden Dinge.
+30. **Bauplan nachziehen:** Erledigt. Der Bauplan v2 hat die Punkte aus Abschnitt 11 nachgezogen (dort die Spalte „Stand im Bauplan v2“). Umgekehrt ist diese Datei jetzt an den Bauplan v2 angeglichen (Abschnitt 14).
+
+---
+
+## 14. Abgleich mit Bauplan v2
+
+Am 25.12.2026 an `BAUPLAN.md` (Bauplan v2) angeglichen. Geändert ist nur, was dem Bauplan v2 widersprach oder überholt war. Nichts ist gestrichen, was weiter gilt. Die Nummern der Abschnitte und Punkte sind gleich geblieben.
+
+- **I05:** spielt in der Arena von Dressrosa (`dressrosa.js`, `teil: 'arena'`), nicht mehr vor `strahlen.js`. Stellen: 0, 7.2 (neu, mit den Angaben aus dem Katalog), 7.6, 11.3, 13 Punkt 7.
+- **C02:** spielt auf N3 ohne Feuer, nicht mehr an Dadans Hütte. Stellen: 0, 4 (dazu der neue Anker `sabo_weg` als Vorschlag), 7.5, 7.6, 10, 13 Punkt 1.
+- **Aces Hut (D8):** nur noch G03 und I06. In E03 sitzt der Hut, in I04 gibt es keinen. Stellen: 0, 5, 6, 7.6, 9, 13 Punkt 20.
+- **I06:** nur Sabo am Grab, keine Flagge. Stellen: 0, 7.3, 7.6, 13 Punkt 8.
+- **Übergänge:** G01 `vordergrund welle`, H01 `vordergrund mantel` (7.4, 11.3).
+- **Schiffe:** In Tabelle 7.6 heißen sie „Schiff S1“ bis „Schiff S4“. In N1 steht statt „S3“, „S4“ und „S5“ jetzt „Satz 3“, „Satz 4“ und „Satz 5“.
+- **Kleinere Stellen:** Kamera-Listen bei N1, N2, N3, N5 und N6. Startbild bei t = 0. C04 an der Klippe und C06 am Ufer als geplant. H02 bei den Szenen mit mehreren Ansichten. F02 beim Meer. Bett in A03. Schattenwand B05. Laub B04. Faden Klippe. Säbel und Steckbrief bei den Kleinteilen. N6 erst nach der Prüfung der drei Strände.
+- **Abschnitt 11:** neue Spalte „Stand im Bauplan v2“ für alle 28 Punkte. Alle sind nachgezogen, Punkt 18 und Punkt 26 anders als hier vorgeschlagen.
+- **Abschnitt 13:** Die Fragen an Ali haben dieselbe Empfehlung wie im Bauplan v2, Abschnitt 7a (Punkte 1, 2, 3, 5, 7 bis 12). Erledigt sind Punkt 6 und Punkt 30. Die Abschnitte 11 (Spalten 1 bis 4) und 12 sind unverändert.
+- **Im Bauplan v2 noch zu berichtigen:** Dort steht an zwei Stellen, diese Datei sei noch nicht nachgezogen (Zeile „Folgen für andere Unterlagen“: D8, I05, C02; und der Satz unter der Orte-Tabelle in Abschnitt 1: I05 auf `strahlen.js`, C02 an der Hütte). Das stimmt jetzt nicht mehr.
