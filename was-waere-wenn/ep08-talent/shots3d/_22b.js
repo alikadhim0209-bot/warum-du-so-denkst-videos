@@ -1,6 +1,6 @@
 // Kapitel 22 "zehn", zweite Haelfte: Zeile 17 bis 36. Zehn Finger wechseln den Besitzer.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 22), D = require('./_teil_d')(H), K22 = require('./_22h')(H, T), { Z, A } = H, { clamp } = T, G = H.PL.GO;
+  const H = require('./_h')(S, T, 22), D = require('./_teil_d')(H), K22 = require('./_22h')(H, T), { Z, A } = H, { clamp } = T, G = H.PL.GO, cast = require('../cast.js'), CORE = require('../../engine/core');
   const lerp = (a, b, u) => a + (b - a) * u, sanft = u => { u = clamp(u); return u * u * (3 - 2 * u); };
   const AUS = { [H.RE]: [.18, .93, 'relax'], [H.LI]: [.18, .93, 'relax'] };
 
@@ -11,7 +11,7 @@ module.exports = (S, T) => {
   T.EMO.warm22b = { eyes: 'open', brow: [9, 9], mouth: 'smile', lid: .22 }; // offen und freundlich, nicht verschmitzt
   const BANKE = { ...G.EDDA, welt: [-.68, .66, 0] }; // etwas weiter links als G.EDDA, damit die Stange ihr Gesicht frei laesst
   // EDDA auf der Bank, DU noch an der Stange (edda oder du false: weglassen)
-  const halb = (k, edda = {}, du = {}) => { const R = {}; if (edda) { const { welt = BANKE.welt, ...q } = edda; R.edda = H.sitz(k, 'eddaf', { ...BANKE, welt }, { sp: K22.sitz('eddaf'), dick: .6, ...q }); } if (du) { const { welt = G.STANGED.welt, blick = G.STANGED.blick, ...q } = du; R.du = A(k, 'du14', welt, blick, { arms: H.STANGE, emo: 'worried', talk: false, ...q }); } H.lampe(k, 'rot'); return R; };
+  const halb = (k, edda = {}, du = {}) => { const R = {}; if (edda) { const { welt = BANKE.welt, tief, ...q } = edda; R.edda = H.sitz(k, 'eddaf', { ...BANKE, welt }, { ...(tief ? K22.tief('eddaf') : { sp: K22.sitz('eddaf'), dick: .6 }), ...q }); } if (du) { const { welt = G.STANGED.welt, blick = G.STANGED.blick, ...q } = du; R.du = A(k, 'du14', welt, blick, { arms: H.STANGE, emo: 'worried', talk: false, ...q }); } H.lampe(k, 'rot'); return R; };
 
   // 17 bis 19 in einer ruhigen Einstellung (alle Finger im Bild, nichts springt): ihre zehn, dein einer; ihr linker Daumen hebt ab; neun, acht, sieben, sechs auf ihr Wort, fuer jeden Finger legt sich einer von DU dazu
   H.bild([17], k => { k.mood('ruhig'); const g = k.w('weg'), n = k.w('Neun'), l = k.w('legst'), a = k.w('Acht'), s = k.w('Sieben'), e = k.w('Sechs'); k.cam([[0, 960, 540, 1], [k.d, 962, 548, 1.035, 'lin']]);
@@ -23,14 +23,17 @@ module.exports = (S, T) => {
   // 22, 23 wie an der Kasse
   Z([22], 'GO.s_du', k => { D.stange(k, { edda: false, du: { emo: [[0, 'neutral'], [k.we('auch') + .1, 'curious']], look: [-.6, .15] } }); });
   Z([23], 'GO.s_edda', k => { D.stange(k, { edda: { emo: [[0, 'neutral'], [k.we('auch') + .15, 'smile']], look: [.6, -.1], blick: -52, noblink: true }, du: false }); }, { cam: [[0, 960, 540, 1.12], [2, 960, 540, 1.16, 'lin']] });
+  // Kirchturmspitze am Horizont genau hinter Eddas Platz (saehe aus wie ein Huetchen, sobald sie sitzt): mit dem Stueck Horizont rechts daneben zudecken. Vor den Figuren aufrufen
+  const ohneTurm = k => k.draw(c => { const m = c.getTransform(), f = m.a, w = 156, h = 250, x = 544, y = 352, b = CORE.createCanvas(w, h), g = b.getContext('2d'), da = CORE.createCanvas(w, h), dg = da.getContext('2d'); dg.drawImage(c.canvas, (x + 150) * f + m.e, (y - 26) * f + m.f, w * f, h * f, 0, 0, w, h);
+    for (let i = 0; i < w; i++) g.drawImage(da, i, 0, 1, h, i, -4 - 18 * i / w, 1, h + 24); /* Huegellinie links und rechts anschliessen */ g.globalCompositeOperation = 'destination-in'; const q = g.createLinearGradient(0, 0, w, 0); for (const [u, al] of [[0, 0], [.14, 1], [.8, 1], [1, 0]]) q.addColorStop(u, `rgba(0,0,0,${al})`); g.fillStyle = q; g.fillRect(0, 0, w, h); const v = g.createLinearGradient(0, 0, 0, h); for (const [u, al] of [[0, 0], [.08, 1], [.8, 1], [1, 0]]) v.addColorStop(u, `rgba(0,0,0,${al})`); g.fillStyle = v; g.fillRect(0, 0, w, h); c.drawImage(b, x, y); });
   // 24 Sie laesst los und setzt sich
-  Z([24], 'GO.s_paar', k => { const a = k.w('setzt') - .1, b = a + .75; k.sfx('tick', .05, .25); k.sfx('creak', b, .15);
-    const s = k.t >= b - .15; A(k, 'eddaf', [[a, -.48, .05], [b, -.68, .66, 'io']], [[a, -30], [b, -90]], { emo: [[0, 'neutral'], [b, 'calm']], talk: false, legs: [[0, 'stand'], [a, 'walk'], [b - .15, 'sit']], seat: H.sitzhoehe('eddaf', .45), arms: [[0, H.STANGE], [.08, AUS], [b, H.SCHOSS]], ...(s ? { dick: .6, sp: K22.sitz('eddaf') } : {}) });
+  Z([24], 'GO.s_paar', k => { const a = k.w('setzt') - .1, b = a + .75; k.sfx('tick', .05, .25); k.sfx('creak', b, .15); ohneTurm(k);
+    const s = k.wt >= b - .15, u = k.kf([[b - .15, 0], [b + .15, 1.18, 'io'], [b + .3, .95, 'io'], [b + .42, 1, 'io']]); A(k, 'eddaf', [[a, -.48, .05], [b, -.55, .66, 'io']], [[a, -30], [b, -62]], { emo: [[0, 'neutral'], [b, 'calm']], talk: false, legs: [[0, 'stand'], [a, 'walk'], [b - .15, 'sit']], arms: [[0, H.STANGE], [.08, AUS], [b, H.SCHOSS]], ...(s ? K22.tief('eddaf', u) : k.wt > a + .2 ? { dick: .6 } : {}) });
     A(k, 'du14', G.STANGED.welt, G.STANGED.blick, { arms: H.STANGE, emo: 'worried', look: [[0, -.5, 0], [b, -.8, .4]], talk: false }); H.lampe(k, 'rot'); });
   // 25 Rot
   Z([25], 'GO.s_dach', k => { k.sfx('tock', k.w('rot'), .3); H.lampe(k, 'rot'); }, { cam: [[0, 960, 540, 1], [2, 960, 540, 1.04, 'lin']] });
   // 26 EDDA von der Bank aus
-  Z([26], 'GO.s_bank', k => { k.mood('pause'); halb(k, { emo: [[0, 'neutral'], [k.we('noch'), 'deadpan']], blick: -65, look: [.6, -.7] }); });
+  Z([26], 'GO.s_bank', k => { k.mood('pause'); halb(k, { emo: [[0, 'neutral'], [k.we('noch'), 'deadpan']], tief: 1, blick: -58, look: [.6, -.7] }); });
   // 27 Zehn Finger, alles deine
   H.bild([27], k => { k.cam([[0, 960, 550, 1.035], [k.d, 960, 540, 1, 'lin']]); zwei(k, { edda: 0, du: 10, dazuFest: 1 }); }, { grund: 'abend' });
   // 28 Ehrlich, ein bisschen Panik
@@ -40,18 +43,21 @@ module.exports = (S, T) => {
   Z([30], 'GO.s_edda', k => { halb(k, { emo: [[0, 'neutral'], [k.we('Ich') + .05, 'warm22b']], blick: -70, look: [.6, -.5], noblink: true }, false); }, { cam: [[0, 960, 540, 1.3], [2, 960, 540, 1.36, 'lin']], weg: .7 });
   // 31 Sie haelt DU die Hand hin
   const HIN = { [H.RE]: [-.4, .3, 'open', 0, 'front', undefined, .98], [H.LI]: [.14, .8, 'relax', 0, 'front', undefined, .3] };
-  Z([31], 'GO.s_bank', k => { k.mood('ruhig'); halb(k, { emo: 'smile', talk: false, blick: -50, look: [.6, -.6], arms: [[0, H.SCHOSS], [k.w('hält'), HIN]] }, { emo: [[0, 'worried'], [k.w('Hand'), 'curious']], look: [[0, -.5, .1], [k.w('Hand'), -.5, .6]] }); });
+  Z([31], 'GO.s_bank', k => { k.mood('ruhig'); halb(k, { emo: 'smile', talk: false, tief: 1, blick: -50, look: [.6, -.6], arms: [[0, H.SCHOSS], [k.w('hält'), HIN]] }, { emo: [[0, 'worried'], [k.w('Hand'), 'curious']], look: [[0, -.5, .1], [k.w('Hand'), -.5, .6]] }); });
   H.bild([31, 'Trotz'], k => { K22.abend(k); H.druck(k, { links: 'edda', rechts: 'du', nichts: 1, warten: 1, zu: .6, nur: 'links', grundlos: 1 }); k.cam([[0, 900, 540, 1.08], [k.d, 905, 540, 1.13, 'lin']]); });
   // 32, 33
   Z([32], 'GO.s_du', k => { halb(k, false, { talk: undefined, emo: [[0, 'neutral'], [k.w('Die'), 'sad']], look: [[0, -.6, .6], [k.w('Sonne'), .5, -.1], [k.we('weg') + .1, -.6, .5]] }); });
-  Z([33], 'GO.s_bank', k => { halb(k, { emo: [[0, 'neutral'], [k.we('ich') + .1, 'smile']], blick: -50, look: [.6, -.6], arms: HIN, noblink: true }, { emo: [[0, 'worried'], [k.we('ich') + .5, 'neutral']], look: [[0, -.5, .1], [k.we('ich') + .5, -.5, .6]] }); }, { cam: [[0, 880, 485, 1.12], [2.5, 880, 485, 1.16, 'lin']] });
+  Z([33], 'GO.s_bank', k => { halb(k, { emo: [[0, 'neutral'], [k.we('ich') + .1, 'smile']], tief: 1, blick: -50, look: [.6, -.6], arms: HIN, noblink: true }, { emo: [[0, 'worried'], [k.we('ich') + .5, 'neutral']], look: [[0, -.5, .1], [k.we('ich') + .5, -.5, .6]] }); }, { cam: [[0, 880, 485, 1.12], [2.5, 880, 485, 1.16, 'lin']] });
   // 34 DU nimmt sie. Kein Punkt, kein Glanz. In der Stadt gehen die Lichter an
   H.bild([34], k => { const n = k.w('nimmst') + .15; k.cam([[0, 960, 540, 1], [k.d, 960, 545, 1.1, 'lin']]); K22.abend(k, [[0, 0], [n + .3, .05], [k.d - .4, 1, 'lin']]); H.druck(k, { links: 'edda', rechts: 'du', nichts: 1, bleibt: 1, t: n, grundlos: 1 }); });
   // 35 DU setzt sich neben sie
-  Z([35], 'GO.s_bank', k => { const b = .5, B = { ...G.DU, welt: [[0, .45, .42], [b, .43, .66, 'io']] }; k.sfx('creak', b, .15);
-    const R = halb(k, { emo: 'warm22b', welt: [-.54, .68, 0], blick: -42, look: [[0, .6, -.5], [b, .6, 0]], arms: { [H.RE]: [-.3, .5, 'open', 0, 'front', undefined, .95], [H.LI]: HIN[H.LI] }, talk: false }, false);
-    const d = H.sitz(k, 'du14', B, { sp: K22.sitz('du14'), dick: .6, talk: false, blick: [[0, -135], [b, -112]], legs: [[0, 'stand'], [.12, 'sit']], crouch: [[0, .15], [.3, 0]], emo: [[0, 'neutral'], [b + .1, 'smile']], look: [-.5, .1], noblink: true, arms: { [H.RE]: [1.12, .52, 'open', 0, 'front', undefined, .3], [H.LI]: [.1, .6, 'relax', 0, 'front', undefined, .5] } });
- });
+  // geschlossener Griff im Kleinen: ihre Hand von links, die Finger von DU darum (wie im grossen Haendedruck davor)
+  const griff = (k, [x, y], q, rot = 0) => k.draw(c => { const e = cast.eddaf.skin, d = cast.du14.skin, F = (p, w, f) => { T.line(c, p, w + 9, '#2a1468'); T.line(c, p, w, f); }; c.save(); c.translate(x, y); c.rotate(rot); c.scale(q, q);
+    T.shape(c, c2 => c2.roundRect(-46, -25, 66, 50, 20), e, { lw: 9, shW: 12 }); T.shape(c, c2 => c2.roundRect(-4, -27, 50, 54, 21), d, { lw: 9, shW: 8, shC: 'rgba(150,80,60,.25)' }); for (const [y2, l] of [[-14, 27], [-1, 31], [12, 28], [24, 20]]) F([[10, y2], [10 - l, y2]], 9, d); T.line(c, [[12, -13], [18, 22]], 13, d); F([[-22, -27], [4, -31]], 12, e); c.restore(); });
+  Z([35], 'GO.s_bank', k => { const b = .62; k.sfx('creak', b, .15); H.lichter(k, 1); const u = k.kf([[.18, 0], [b, 1.2, 'io'], [b + .18, .93, 'io'], [b + .34, 1, 'io']]), m = k.p3(-.16, .5, lerp(.66, .6, clamp(u))), M = [m.x, m.y];
+    const R = D.greif23(k, 'eddaf', [-.58, .68, 0], -42, { L: [M[0] - 34 * m.ppm / 400, M[1]] }, { ...K22.tief('eddaf'), legs: 'sit', emo: 'warm22b', look: [[0, .6, -.6], [b, .6, -.1]], hand: 'fist', arms: { R: HIN[H.LI], L: AUS.L }, talk: false });
+    const d = D.greif23(k, 'du14', [[0, .47, .3, 0], [b, .43, .66, 0, 'io']], [[0, -142], [b, -126]], { L: [M[0] + 30 * m.ppm / 400, M[1] - 2] }, { ...(k.wt < .18 ? {} : K22.tief('du14', u)), legs: [[0, 'stand'], [.18, 'sit']], armlang: 1.15, hand: 'fist', vor: .5, talk: false, emo: [[0, 'neutral'], [b + .1, 'smile']], look: [-.5, .1], noblink: true, arms: { R: [.1, .6, 'relax', 0, 'front', undefined, .5], L: AUS.L } });
+    griff(k, M, d.r / 150); H.lampe(k, 'rot'); });
   // 36 Klick. Gruen.
   Z([36], 'GO.s_dach', k => { const g = k.w('Grün'); k.mood('froehlich'); k.sfx('click', k.w('Klick'), .4); k.sfx('ding', g, .3); H.lampe(k, 'gruen', { t: g, von: 'rot', ton: 0 }); }, { cam: [[0, 960, 540, 1.12], [2, 960, 540, 1.16, 'lin']] });
 };

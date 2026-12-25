@@ -2,7 +2,7 @@
 // K22.abend(k, licht)      Abendhimmel und Stadt in den Farben von GO.s als Grund der Handbilder (dann { grundlos: 1 } an die Requisite geben); licht 0..1 oder Kurve = Stadtlichter
 // K22.kopfFrei(k, fn)      fn zeichnet genau EINE Figur (return A(...)); Streben und Gelaender liegen dann hinter ihrem Kopf statt davor, vor dem Koerper bleibt alles, wie es ist
 // K22.LID                  kopfteil fuer Edda: geschlossene Augen als kraeftiger Lidbogen hinter der Brille;  K22.lid(d, zu) nur ein Auge (d -1 links im Bild, 1 rechts)
-// sp: K22.sitz('eddaf')    Sitzen auf der Gondelbank von vorn: Schoss und Knie sichtbar (die Rigbeine sehen von vorn wie stehend aus); ebenso 'du14'
+// sp: K22.sitz('eddaf')    Sitzen auf der Gondelbank von vorn: Schoss und Knie sichtbar (die Rigbeine sehen von vorn wie stehend aus); ebenso 'du14'; K22.sitz(fig, { tief, breit, auf }) groessere Schenkel (ohne zweites Argument wie immer)
 const CORE = require('../../engine/core');
 module.exports = (H, T) => {
   const { line, shape, smooth, poly, rnd, shade } = T, { fl } = H.E8, cast = require('../cast.js'), K = {}, mini = CORE.createCanvas(8, 8).getContext('2d');
@@ -18,8 +18,10 @@ module.exports = (H, T) => {
   const lider = (c, i, L) => { const g = i.g(150), y = i.ey, h = cast.eddaf.skin; for (const d of L) { const x = d * 60; g.save(); g.beginPath(); g.ellipse(x, y, 42, 40, 0, 0, 7); g.fillStyle = T.col(shade(h, .1)); g.fill(); g.restore(); line(g, [[x - 34, y + 2], [x - 18, y + 15], [x, y + 20], [x + 18, y + 15], [x + 34, y + 2]], 11, '#1c0d3e'); for (const [a, b] of [[-20, -25], [0, 0], [20, 25]]) line(g, [[x + a, y + 18 - Math.abs(a) * .2], [x + b, y + 33 - Math.abs(a) * .35]], 6, '#1c0d3e'); } };
   K.lid = (d, zu = 1) => ({ kopfteil: (c, vorn, i) => { if (vorn && zu) lider(c, i, d ? [d] : [-1, 1]); cast.eddaf.kopfteil(c, vorn, i); } }); K.LID = K.lid(0);
   // Oberschenkel in Verkuerzung ueber die Beine der Rigfigur: Schoss, runde Knie, darunter die Unterschenkel im Schatten. fig 'eddaf' | 'du14'
-  const schoss = fig => (c, wo, i) => { const C = cast[fig]; if (C.koerperteil) C.koerperteil(c, wo, i); if (wo !== 'mitte' || !i.sitz) return; const B = i.B, w = i.dreh * Math.PI / 180, z = Math.cos(w), lw = B.lw, y0 = i.hip[1] + 15, tief = B.leg * .4, f = C.pants || '#33336b', R = Math.sin(w) >= 0 ? ['R', 'L'] : ['L', 'R']; if (z < .2) return;
-    c.save(); c.beginPath(); c.rect(-600, y0, 1200, 600); c.clip(); for (const S of R) { const d = S === 'L' ? -1 : 1, kn = i.knie[S], h = [i.hip[0] + d * B.tw * .23 * z, y0 - 44], k = [kn[0] + d * 7 * z, y0 + tief - lw * .5]; line(c, [[k[0], k[1] + 16], [k[0], k[1] + 34]], lw * .96, 'rgba(30,14,70,.42)'); line(c, [h, k], lw * 1.2 + 15, '#2a1468'); line(c, [h, k], lw * 1.2, shade(f, .1)); line(c, [[k[0] - lw * .3, k[1] + lw * .1], [k[0] - lw * .12, k[1] + lw * .32]], 7, 'rgba(255,255,255,.15)'); } c.restore(); };
-  K.sitz = fig => ({ koerperteil: schoss(fig) });
+  const schoss = (fig, o = {}) => (c, wo, i) => { const C = cast[fig]; if (C.koerperteil) C.koerperteil(c, wo, i); if (wo !== 'mitte' || !i.sitz) return; const B = i.B, w = i.dreh * Math.PI / 180, z = Math.cos(w), lw = B.lw, y0 = i.hip[1] + 15, tief = B.leg * (o.tief || .4), breit = o.breit || 1.2, auf = o.auf || 7, f = C.pants || '#33336b', R = Math.sin(w) >= 0 ? ['R', 'L'] : ['L', 'R']; if (z < .2) return;
+    c.save(); c.beginPath(); c.rect(-600, y0, 1200, 600); c.clip(); for (const S of R) { const d = S === 'L' ? -1 : 1, kn = i.knie[S], h = [i.hip[0] + d * B.tw * .23 * z, y0 - 44], k = [kn[0] + d * auf * z, y0 + tief - lw * .5]; if (!o.tief) line(c, [[k[0], k[1] + 16], [k[0], k[1] + 34]], lw * .96, 'rgba(30,14,70,.42)'); line(c, [h, k], lw * breit + 15, '#2a1468'); line(c, [h, k], lw * breit, shade(f, .1)); line(c, [[k[0] - lw * .3, k[1] + lw * .1], [k[0] - lw * .12, k[1] + lw * .32]], 7, 'rgba(255,255,255,.15)'); } c.restore(); };
+  K.sitz = (fig, o) => ({ koerperteil: schoss(fig, o) });
+  // Tief sitzen (nur Kapitel 22, GO.s_paar und GO.s_bank): die Figur wird beim Setzen im Ganzen kleiner und sinkt, der Kopf liegt klar unter dem Stehkopf. u 0 = steht, 1 = sitzt, bis 1.15 = federt durch
+  K.tief = (fig, u = 1) => { const v = Math.max(0, Math.min(1, u)), s = 1 - .14 * v, B = H.mass(fig).B; return { s, seat: B.leg + (H.sitzhoehe(fig, .36) / s - B.leg) * v - (u > 1 ? (u - 1) * B.leg : 0), dick: .6, sp: K.sitz(fig, { tief: .5 * v + .1, breit: 1.32, auf: 13 }) }; };
   return K;
 };

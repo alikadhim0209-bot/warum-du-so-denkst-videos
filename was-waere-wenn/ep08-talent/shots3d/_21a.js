@@ -15,7 +15,7 @@ module.exports = (S, T) => {
     hand: k => { K21.zone(k, [.1 + .16 * Math.min(k.wt, 1.1) + 1.24, 3.98], { breit: 18, dunkel: .26 }); return RC.hand(k); } };
 
   // ---------- Gondel: beide an der Stange, wer vorn ist, bekommt die Kamera ----------
-  const duNah = (k, du, edda = {}) => K21.stange(k, { edda: { talk: false, ...edda }, du: { ...PINK, ...du } });
+  const duNah = (k, du, edda = {}) => K21.stange(k, { edda: { talk: false, hoch: [.77, .67], ...edda }, du: { ...PINK, hoch: [.87, .74], blick: -172, kopf: 24, welt: [.57, .05, 0], armlang: .88, ...du } });
   const eddaNah = (k, edda, du = {}) => K21.stange(k, { edda, du: { talk: false, ...PINK, ...du } });
 
   // Draufsicht: der Rand muss auch ohne Ton lesbar sein. Ueber die Koepfe: heller Strich genau auf 2,40 m, draussen eine Spur dunkler
