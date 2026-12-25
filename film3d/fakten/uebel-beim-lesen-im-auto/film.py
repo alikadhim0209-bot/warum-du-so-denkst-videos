@@ -139,7 +139,6 @@ def gesichter():
     import _poses as Q, motion as Mo
     if hasattr(Mo, '_face_u'): return Mo
     Q.EMO.update(backen=Q._e(cp=.55, pu=.35, inn=.85, up=.30, wide=.45, _keep=0, _brow=0, _blink=.4), elend=Q._e(inn=1.0, depr=.42, cp=.16, clo=.05, down=.05, slit=.16, _keep=0, _brow=0, _blink=1.2), pfiff=Q._e(pu=.95, pr=.55, op=.03, up=.75, inn=.25, slit=.0, _keep=0, _brow=.1, _blink=.6), neid=Q._e(down=(.9, .7), slit=(.7, .7), depr=.40, cp=.25, _keep=0, _brow=0, _blink=.5), grinst=Q._e(puller=.95, ur=.35, slit=.34, up=(.05, .55), pa=.35, _keep=.1, _blink=.6), uff=Q._e(pu=.55, op=.07, inn=.45, up=.15, clo=.3, _keep=0, _brow=.1, _blink=.6))
-    Q.GRIPS['phone'] = dict(Q.GRIPS['phone'], curl=(9, 15, 20, 24), joints=(.9, .8, .5))          # flatter fingers behind the phone
     for n in ('backen', 'elend', 'pfiff', 'neid', 'grinst', 'uff'): Q.EMO_BODY[n] = (0,)*12
     Mo._face_u = Mo._face
     def face(h, frames, sp, gz):
@@ -337,14 +336,13 @@ def daumenbild():
     for i in range(1, 4): d.line([(222*q, (172+44*i)*q), (300*q, (172+44*i)*q)], fill=k, width=4*q)
     R(70, 188, 112, 350, 12, '#3b83e0'); im.resize((420, 420), Image.LANCZOS).save(p); return p
 def handy(art='text'):
-    import props; from mathutils import Matrix; o = props.make('handy', screen=bildschirm(art), strength=1.1); L = [z for z in [o]+list(o.children_recursive) if z.type == 'MESH']
-    for z in L: z.data.transform(z.matrix_basis.inverted() @ Matrix.Translation((0, -.0105, 0)) @ z.matrix_basis if z is not o else Matrix.Translation((0, -.0105, 0)))      # the finger tips came through the glass
+    import props; o = props.make('handy', screen=bildschirm(art), strength=1.1)
     return o
 def daumen(tel, f0):
     """thumb bubble that pops up on the screen"""
     import bpy; b = .044; o = kern._mesh('daumen', [(-b/2, 0, -b/2), (b/2, 0, -b/2), (b/2, 0, b/2), (-b/2, 0, b/2)], [(0, 1, 2, 3)], None, False); uv = o.data.uv_layers.new(); [setattr(uv.data[i], 'uv', q) for i, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]
     m = bpy.data.materials.new('daumen'); m.use_nodes = True; nt = m.node_tree; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(daumenbild()); nt.links.new(t.outputs[0], p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = 1.05; p.inputs['Base Color'].default_value = (0, 0, 0, 1); p.inputs['Roughness'].default_value = .3; nt.links.new(t.outputs[1], p.inputs['Alpha']); o.data.materials.append(m)
-    o.parent = tel; o.location = (-.004, -.0157, -.012); key(o, 'scale', [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+7, (1, 1, 1))], 'federnd'); return o
+    o.parent = tel; o.location = (-.004, -.0052, -.012); key(o, 'scale', [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+7, (1, 1, 1))], 'federnd'); return o
 # ----------------------------------------------------------------- notes of the whistling
 def note(m, doppelt=False):
     O = []
@@ -380,6 +378,7 @@ def fahren(h, Mo, winkel, N, kopfneig=None, blick=None, schritt=4):
 def gurt_um(h, aussen, frame=1):
     """three-point belt laid onto the clothes: rays from inside the body outwards find the cloth, the band rides on the chest bone. aussen = side of the door (+1/-1 in x)"""
     import bpy; from mathutils import Vector; sc = bpy.context.scene; K = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in [f'{h.key}_{n}' for n in ('top', 'coat', 'trousers')]]
+    weit_ = .055 if len([o for o in K if 'coat' in o.name]) else .012
     for o in K: o.hide_viewport = False
     sc.frame_set(frame); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); E = [(o.evaluated_get(dg), o.matrix_world.copy()) for o in K]; B = h.rig.pose.bones; W = h.rig.matrix_world; pos = lambda n: W @ B[n].head
     sch = (pos('upperarm01.L')+pos('upperarm01.R'))/2; hue = (pos('upperleg01.L')+pos('upperleg01.R'))/2; X = sch.x
@@ -392,7 +391,7 @@ def gurt_um(h, aussen, frame=1):
                 ok, x, _n, _i = e.ray_cast(q+r*1e-4*a, r) if a else e.ray_cast(q, r)
                 if not ok: break
                 T.append((M @ x-p).length); q = x+r*2e-4; a = 0
-        T = sorted(t for t in T if t > .03); return p+d*(max(t for t in T if t < T[0]+weit) if T else .12)
+        T = sorted(t for t in T if t > .03); return p+d*(max(t for t in T if t < T[0]+weit_) if T else .12)
     def band(S, breit=.047, ab=.013):
         P = [aussenhaut(Vector(p), Vector(d).normalized())+Vector(d).normalized()*ab if d else Vector(p) for p, d, *_ in S]; N = [Vector(d or e[0]).normalized() for _p, d, *e in S]
         for _ in range(9): P = [P[0]]+[max((P[i], (P[i-1]+P[i]*2+P[i+1])/4), key=lambda q: q @ N[i]) if S[i][1] else (P[i-1]+P[i]*2+P[i+1])/4 for i in range(1, len(P)-1)]+[P[-1]]
@@ -417,7 +416,7 @@ def mitfahren(S, u, grad=7.):
     return lambda f: grad*S.neigung(u(f-3), 1.)/math.radians(1.)
 def lena_im_auto(t, S, u, f_blick=None, blickpose=None, **kw):
     """Lena with the phone; body sways with the bends"""
-    h, Mo = person('lena', t, -SITZX, 3, **kw); KO().stirnrot(h, [(1, 0.)]); m = mitfahren(S, u); arm = dict(arm_R=dict(__import__('_poses').POSES['handy_schauen']['arm_R'], at=(-.065, -.285, -.125)))
+    h, Mo = person('lena', t, -SITZX, 3, **kw); KO().stirnrot(h, [(1, 0.)]); m = mitfahren(S, u); arm = dict(arm_R=dict(__import__('_poses').POSES['handy_schauen']['arm_R'], at=(-.065, -.285, -.125)), arm_L=dict(__import__('_poses').HANDS['schoss'], at=(-.021, .130, .109), dir=(.05, -.93, -.02), palm=(.138, -.02, -1), curl=(2, 4, 6, 9), thumb=(6, -6, 10)))          # left hand rests flat on the thigh
     with Mo.batch(h):
       for f in range(0, t.N+8, 8):
         r = m(f); hoch = f_blick(f) if f_blick else 0.; Mo.set_pose(h, 'handy_schauen', f, blend=8, head=(9-13*hoch, .9*r, -2), neck=(8-9*hoch, .6*r, -2), chest=(2, .8*r, 0), **(arm if hoch < .5 or not blickpose else {'arm_R': dict(arm['arm_R'], at=blickpose)}))
