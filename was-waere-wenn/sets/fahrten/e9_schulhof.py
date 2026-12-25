@@ -17,3 +17,14 @@ else:
     F9(_S, 't_foto', (-4.2, 2.3, 1.55), (-5.0, 8.0, 1.15), 27, .3, 0, _foto)
     F9(_S, 't_fotonah', (-4.0, 4.6, 1.5), (-5.0, 7.0, 1.3), 31, puppen=_foto)
     F9(_S, 't_seite', (-8.0, 4.6, 1.5), (-4.2, 6.6, 1.15), 29, .3, 0, _foto + [P(BRANDT, -4.6, 3.6)])
+# ---------- Teil A: Blick fast laengs der Sonne, DUs Schatten steht dadurch aufrecht und lesbar im Bild. DU bei (-2.4, -1.9) ----------
+for _v in ['f_' if FRUEH else 't_']:
+    F9(_S, _v + 'aboden', (-5.4, -3.9, 3.0), (.3, -1.35, .1), 30, .35, 0, [P(DU, -2.4, -1.9)])
+    F9(_S, _v + 'atot', (-6.6, -5.2, 2.9), (.6, -.7, .55), 25, .9, 1, [P(DU, -2.4, -1.9)])
+# ---------- Teil A, Kapitel 06: Klasse links im Profil, Kamera und BRANDT (-4.6, 3.6) rechts im Bild ----------
+if not FRUEH:
+    F9(_S, 't_aseite', (-7.7, 2.9, 1.55), (-4.2, 5.5, 1.15), 26, .3, 0, _foto + [P(BRANDT, -4.6, 3.6)])
+if not FRUEH:   # nur Pflaster: Kopf und Hand von DUs Schatten gross (Schatten von TA.hof)
+    F9(_S, 't_aschatten', (-3.6, -3.2, 2.9), (.05, -2.0, 0), 40, .2, 0, [P(DU, -2.4, -1.9)])
+if FRUEH:       # Teil A, Kapitel 05: DUs sitzender Schatten gross, DU links, JULE (-1.2, -3.85) rechts
+    F9(_S, 'f_a5nah', (-4.7, -3.7, 2.75), (-.75, -2.15, .1), 28, .2, 0, [P(DU, -2.4, -1.9), P(JULE, -1.2, -3.85)])
