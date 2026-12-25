@@ -5,7 +5,7 @@ module.exports = (S, T) => {
   const schlange = (k, du, o = {}) => H.ruhe(k, PL.filter((_, i) => !(o.ohne || []).includes(i)), du, { vorn: o.vorn });
   const edda = (k, o = {}) => A(k, 'edda', [-1.4, 5.25, .25], -90, { emo: 'worried', arms: LATTE, talk: undefined, ...o }), vorn = (welt, fn) => ({ welt, fn });
   const geige = (k, o = {}, x = 1.0) => A(k, 'geige', [typeof x === 'number' ? x : 1.0, 5.9], 20, { emo: 'neutral', hold: { [LI]: halt('geige', 'e8_geigenkasten') }, talk: false, ...o });
-  const AUFZAUN = [.16, .34, 'point', 0, 'front', undefined, .85];
+  const AUFZAUN = [.6, -.1, 'point', -100, 'front', undefined, .3];
   const TUER = [1.6, 6.9, .36], du = (k, { blick = -120, ...o } = {}) => A(k, 'du14', TUER, blick, { emo: 'happy', ...o });
 
   Z(1, 'SR.h_tot', k => { schlange(k, TUER, { vorn: [vorn(TUER, k => du(k, { talk: false, arms: 'wave' })), vorn([.35, 5.9], k => geige(k, {}, .35)), vorn([-1.4, 5.25], k => edda(k, { look: [.6, 0] }))] }); k.prop('e8_menge', { welt: [17.5, 3.9, 0], breite: 7, reihen: 2, saat: 4 }); }, { mood: 'froehlich' });
@@ -16,7 +16,7 @@ module.exports = (S, T) => {
   Z(3, 'SR.h_zaun', k => { edda(k, { talk: false, look: [[0, .7, 0], [1.4, .7, 0], [2, .1, .5]] }); schlange(k, TUER, { ohne: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], vorn: [] }); }, { mood: 'ruhig', cam: [950, 540, 1.15] });
   H.bild([3, 'Vier'], k => { k.sfx('creak', .2, .2); H.finger(k, { wer: 'edda', kante: 'zaun', n: 4, zaehler: true, zy: 330, licht: 'nacht', s: 1 }); }, { grund: 'nacht' });
   Z([3, 'Du'], 'SR.h_zaun', k => { const h = k.w('einen'), w = k.l(4), e = k.le(4); edda(k, { talk: false, look: [[0, .2, .5], [h - .3, .8, -.1]], emo: [[0, 'worried'], [h + .5, 'calm']] });
-    A(k, 'du14', [[0, 1.0, 5.7], [h, -.35, 5.3, 'aus'], [e - .1, -.35, 5.3], [e + .7, .7, 5.6, 'an']], [[0, -180], [h - .2, -180], [h + .3, -110], [e - .25, -110], [e + .3, 0]], { legs: [[0, 'walk'], [h, 'stand'], [e - .05, 'walk']], emo: [[0, 'happy'], [h + .3, 'smile']], look: [[0, 0, 0], [h, -.7, .3], [w + .6, .7, 0]], arms: [[0, 'walk'], [h - .15, { [LI]: RUHT, [RE]: AUFZAUN }], [e, 'walk']] }); }, { weg: [0, .7, 'lin'] });
+    B.hinterBank(k, [-4, 4.8, .56], [1.0, 4.8, .56], () => A(k, 'du14', [[0, 1.0, 5.7], [h, -.35, 5.3, 'aus'], [e - .1, -.35, 5.3], [e + .7, .7, 5.6, 'an']], [[0, -180], [h - .2, -180], [h + .3, -110], [e - .25, -110], [e + .3, 0]], { legs: [[0, 'walk'], [h, 'stand'], [e - .05, 'walk']], emo: [[0, 'happy'], [h + .3, 'smile']], look: [[0, 0, 0], [h, -.7, .3], [w + .6, .7, 0]], arms: [[0, 'walk'], [h - .15, { [LI]: RUHT, [RE]: AUFZAUN }], [e, 'walk']] })); }, { weg: [0, .7, 'lin'] });
   H.bild(5, k => H.finger(k, { wer: 'edda', kante: 'zaun', licht: 'nacht', dazu: 1, zaehler: true, zy: 330, n: [[0, 4], [k.w('Drei'), 3], [k.w('Zwei'), 2]] }), { grund: 'nacht' });
   Z([5, 'Da'], 'SR.h_tuer', k => { const n = k.w('wieder'); H.gang(k, 'du14', [1.9, 6.2, .1], [1.75, 6.85, .36], 0, .7, { blick: -150, emo: 'happy', talk: false, pitch: k.wt > n && k.wt < n + .5 ? .35 * Math.sin((k.wt - n) / .5 * Math.PI) : 0 }); geige(k, { emo: 'smile', arms: { [RE]: RUHT, [LI]: [0, .55, 'grip', 0, 'front', undefined, .5] } }); });
   H.bild([5, 'Vier'], k => H.finger(k, { wer: 'edda', kante: 'zaun', licht: 'nacht', zaehler: true, zy: 330, n: [[0, 2], [.12, 3], [.38, 4]] }), { grund: 'nacht', mood: 'pause' });
