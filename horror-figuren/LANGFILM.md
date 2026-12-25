@@ -4,6 +4,8 @@ Deutscher Film von rund 10 Minuten (9:30 bis 10:30) genau in der Machart von `ei
 
 > **Neu und verbindlich (Nutzer, 24.12.):** Jede Figur einzigartig in Kopf, Gesicht und Körper und nie in zwei Filmen, Monster extrem verstörend, Zähne als festes Gebiss, alles Erzählte ist zu sehen. Einzelheiten und Pflichtprüfungen stehen in `FILMREGELN.md`, Abschnitt „Figuren“ (`bau/koepfe.py`, `bau/monster.py`, `film/vergleich.py`, `film/mundtest.py`).
 
+> **Neu und verbindlich (Nutzer, 25.12.):** Rennen flüssig, mit freiem Weg und nie auf der Stelle; jeder Schritt und jede Handlung hat genau im selben Bild ihr Geräusch. `film/laufpruefe.js` vor dem Rendern und `film/tonpruefe.py` vor der Abgabe müssen bestanden sein. Einzelheiten in `FILMREGELN.md`, Abschnitt „Rennen und Schrittgeräusche“.
+
 ## Zwei Abschnitte
 **Abschnitt 1, sofort:** Drehbuch und Plan. Danach anhalten.
 **Abschnitt 2, freigegeben am 24.12. vom Nutzer („Die sollen jetzt gebaut werden“):** Figuren, Orte, Requisiten, Ton, Rendern. Stimmen sind fertig (`film/stimme/`, Zweig `claude/affectionate-gates-2uiy6z` oder eigener Zweig). Das Claude-Wochenlimit ist bis So 27.12., 17:00 Uhr fast aufgebraucht: sparsam arbeiten, keine Agenten, nach jedem fertigen Stück committen und pushen, damit bei einer Unterbrechung nichts verloren geht und sofort weitergemacht werden kann.

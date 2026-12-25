@@ -1,5 +1,7 @@
 // Gehen, Schleichen, Rennen, Humpeln. gang(weg, t, spieler) -> Lage, Fuesse, Huefte, Armschwung zum Zeitpunkt t (reine Funktion der Zeit)
-// weg = {t0, t1, von:[x,z], nach:[x,z], blick (Endrichtung Grad), start (Anfangsrichtung), richtung (Laufrichtung des Koerpers), schritt (m), breit, art: 'gehen'|'schleichen'|'rennen'|'humpeln', seite (krankes Bein: 'Right'|'Left'), alt 0..1}
+// weg = {t0, t1, von:[x,z], nach:[x,z], blick (Endrichtung Grad), start (Anfangsrichtung), richtung (Laufrichtung des Koerpers), schritt (m), breit, art: 'gehen'|'schleichen'|'rennen'|'humpeln', seite (krankes Bein: 'Right'|'Left'), alt 0..1,
+//   mitten: true | 'anfang' | 'ende' = ist beim Schnitt schon / noch in vollem Lauf (laeuft vor t0 und nach t1 gleichmaessig weiter, kein Anlaufen aus dem Stand),
+//   tritt0, fuss: nur mit mitten:true; erster Fussaufsatz tritt0 Sekunden nach t0 mit diesem Fuss, damit der Takt ueber den Schnitt weiterlaeuft}
 import * as THREE from 'three'; const V3 = THREE.Vector3, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, v = (...a) => new V3(...a);
 const wi = (a, c, q) => a + (((c - a + 540) % 360 + 360) % 360 - 180) * q, huegel = (x, a, b, c) => weich((x - a) / (b - a)) * (1 - weich((x - b) / (c - b)));
 // Weiche Kurve durch Stuetzstellen [[x, y], ...], schwingt nicht ueber
@@ -11,7 +13,8 @@ const ALT = { hedwig: 1, adele: .8 };
 const ART = {
   gehen: { stuetz: .2, ferse: -20, rollt: .17, ab: [[0, 46], [.2, 16], [.56, 0]], luft: [[0, 46], [.12, 53], [.52, 6], [.84, -19], [1, -20]], hoch: [[0, 0], [.3, .035], [.62, .022], [.85, .03], [1, 0]], tief: .018, hub: .018, tal: .54, voraus: .06, seit: .40, huefte: 5.5, kipp: 2.2, dreh: 5, nick: 2.6, arm: .72, ellbogen: .12, spaet: .05, wieg: .08, takt: [.72, 1.5], breit: .58 },
   schleichen: { stuetz: .34, ferse: -7, rollt: .3, ab: [[0, 30], [.25, 14], [.7, 0]], luft: [[0, 30], [.15, 34], [.5, 12], [.8, -5], [1, -7]], hoch: [[0, 0], [.4, .075], [.7, .06], [1, 0]], tief: .056, hub: .010, tal: .6, voraus: 0, seit: .5, huefte: 4, kipp: 1.5, dreh: 3, nick: 17, arm: .30, ellbogen: .45, spaet: .1, wieg: .45, takt: [.8, 1.2], breit: .66 },
-  rennen: { stuetz: -.3, ferse: -7, rollt: .12, ab: [[0, 56], [.2, 20], [.45, 0]], luft: [[0, 56], [.24, 78], [.55, 30], [.85, -4], [1, -7]], hoch: [[0, 0], [.28, .19], [.55, .13], [.85, .05], [1, 0]], tief: .038, hub: .028, tal: .84, voraus: .28, rest: .8, anlauf: 2.4, seit: .22, huefte: 8, kipp: 3, dreh: 9, nick: 13, arm: 1.05, ellbogen: 1, spaet: .08, wieg: .04, takt: [.5, 2.5], breit: .42 },
+  // Rennen: rund 3 Schritte je Sekunde (nie mehr als 3.7), lange Schritte mit Flugphase; bahn = Weg des Fusses im Schwung vor/hinter der Huefte (Anteil Schwung, Schrittlaengen): Ferse hoch, Knie nach vorn, Fuss kommt vor dem Aufsetzen zurueck
+  rennen: { ferse: -6, rollt: .12, ab: [[0, 52], [.16, 24], [.36, 0]], luft: [[0, 52], [.14, 78], [.36, 92], [.58, 48], [.80, -4], [1, -6]], hoch: [[0, 0], [.16, .11], [.34, .24], [.54, .19], [.74, .10], [.90, .035], [1, 0]], bahn: [[0, -.42], [.06, -.465], [.15, -.475], [.32, -.36], [.52, -.02], [.68, .27], [.81, .37], [.91, .325], [1, .22]], tief: .034, hub: .030, tal: .82, anlauf: 2.2, seit: .20, huefte: 9, kipp: 3, dreh: 12, nick: 13, arm: 1.22, ellbogen: 1, spaet: -.06, wieg: .03, takt: [.85, 1.5], breit: .40 },
   humpeln: { stuetz: .24, ferse: -13, rollt: .17, ab: [[0, 34], [.2, 12], [.55, 0]], luft: [[0, 34], [.12, 38], [.52, 5], [.84, -11], [1, -13]], hoch: [[0, 0], [.3, .028], [.62, .02], [.85, .02], [1, 0]], tief: .030, hub: .014, tal: .56, voraus: 0, seit: .42, huefte: 5, kipp: 2.5, dreh: 4, nick: 5, arm: .45, ellbogen: .3, spaet: .06, wieg: .1, takt: [.75, 1.4], breit: .72 },
 };
 // Sohle einmal am Netz vermessen: Knoechelhoehe, Ferse, Zehengelenk, Schuhspitze (Abstand vom Knoechel nach vorn)
@@ -22,11 +25,28 @@ function rolle(S, w) { const r = (y, z, a) => [y * cos(a * G) - z * sin(a * G), 
 // Spielraum nach oben, bis das Bein im Stand gestreckt ist (jede Figur steht verschieden tief im Knie)
 const luftOben = (p, bein) => { const q = p.ruhe; return cl(bein * .9965 - (q.Hips.y - .014 + q.LeftUpLeg.y - p.w0.LeftFoot.y), 0, .05); };
 
+// Rennen: Schritte je Sekunde nach Tempo; WEIT = laengster Schritt in Beinlaengen
+const WEIT = 2.05, frequenz = (m) => cl(2.65 + .14 * m, 2.7, 3.5);
+const laenge = (w, m, bein, alt, h, vor) => Math.min(w.schritt || ({ schleichen: cl(.20 + .45 * m, .22, .5), humpeln: cl(.16 + .36 * m, .2, .55) }[w.art] ?? cl(.17 + .4 * m, .24, .8)) * (bein / .82) * (1 - .12 * alt) * (1 + .04 * h(1)) * mix(.45, 1, Math.abs(vor)) * (vor < 0 ? 1 + .2 * vor : 1), bein);
+// mitten: denselben Weg so verlaengern, dass An- und Auslauf ausserhalb von t0..t1 liegen; an t0 und t1 steht die Figur genau auf von und nach
+function voll(w, p) { if (!w.mitten) return w; const c = (p._voll ||= new WeakMap()).get(w); if (c && c.k === w.t0 + '/' + w.t1 + '/' + w.von + '/' + w.nach + '/' + w.tritt0) return c.w;
+  const A = ART[w.art] || ART.gehen, bein = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(), T = w.t1 - w.t0, dx = w.nach[0] - w.von[0], dz = w.nach[1] - w.von[1], S = Math.hypot(dx, dz), m = S / T, mov = Math.atan2(dx, dz) / G, ri = w.richtung ?? mov, vor = cos((mov - ri) * G), alt = w.alt ?? p.art.alt ?? ALT[p.f.nm] ?? 0, ren = w.art === 'rennen', an = A.anlauf || 1, beide = w.mitten === true;
+  let f = ren ? frequenz(m) : m / laenge(w, m, bein, alt, () => 0, vor); if (ren) f = Math.max(f, m / (bein * WEIT));
+  const E = Math.ceil(T * f) + 9, e = cl(A.takt[1] / E, .05, .5), F = 1 - (1 - A.takt[0]) * e, dau = E / (F * f), rest = f * T - .5 * (1 - A.takt[0]) * e * E / F - an / 2, L = beide ? m / f : S / Math.max(rest, .5), S1 = L * (E - an), ex = dx / Math.max(S, 1e-6), ez = dz / Math.max(S, 1e-6), W = { ...w, mitten: 0, schritte: E, richtung: ri };
+  if (beide) { const mx = (w.von[0] + w.nach[0]) / 2, mz = (w.von[1] + w.nach[1]) / 2, tm = (w.t0 + w.t1) / 2; Object.assign(W, { t0: tm - dau / 2, t1: tm + dau / 2, von: [mx - ex * S1 / 2, mz - ez * S1 / 2], nach: [mx + ex * S1 / 2, mz + ez * S1 / 2], start: ri, blick: ri });
+    if (w.tritt0 !== undefined) { let n = Math.round((w.t0 + w.tritt0 - tm) * f + E / 2); if (w.fuss && (n % 2 ? 'Right' : 'Left') !== w.fuss) n++; const de = w.t0 + w.tritt0 - tm - (n - E / 2) / f; for (const q of ['t0', 't1']) W[q] += de; W.von = [W.von[0] + ex * m * de, W.von[1] + ez * m * de]; W.nach = [W.nach[0] + ex * m * de, W.nach[1] + ez * m * de]; } }
+  else if (w.mitten === 'anfang') Object.assign(W, { t0: w.t1 - dau, von: [w.nach[0] - ex * S1, w.nach[1] - ez * S1], start: ri });
+  else Object.assign(W, { t1: w.t0 + dau, nach: [w.von[0] + ex * S1, w.von[1] + ez * S1], blick: ri });
+  p._voll.set(w, { k: w.t0 + '/' + w.t1 + '/' + w.von + '/' + w.nach + '/' + w.tritt0, w: W }); return W; }
+
 // Alles, was fuer den ganzen Weg feststeht
 function plan(w, p) {
   const A = ART[w.art] || ART.gehen, vx = w.nach[0] - w.von[0], vz = w.nach[1] - w.von[1], S = Math.hypot(vx, vz), dau = w.t1 - w.t0, bein = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(), ri = w.richtung ?? (S > 1e-3 ? Math.atan2(vx, vz) / G : w.blick ?? w.start ?? 0), mov = Math.atan2(vx, vz) / G, vor = cos((mov - ri) * G), alt = w.alt ?? p.art.alt ?? ALT[p.f.nm] ?? 0, h = (i) => { const q = sin(p.s * 12.9898 + i * 78.233) * 43758.5453; return (q - Math.floor(q)) * 2 - 1; }, m = S / dau;
-  const lang = { schleichen: cl(.20 + .45 * m, .22, .5), rennen: cl(.46 + .22 * m, .6, 1.3), humpeln: cl(.16 + .36 * m, .2, .55) }[w.art] ?? cl(.17 + .4 * m, .24, .8), L0 = Math.min(w.schritt || lang * (bein / .82) * (1 - .12 * alt) * (1 + .04 * h(1)) * mix(.45, 1, Math.abs(vor)) * (vor < 0 ? 1 + .2 * vor : 1), bein * (w.art === 'rennen' ? 1.7 : 1)), an0 = A.anlauf || 1, N = Math.max(1, Math.round(S / L0 + an0 - 1)), an = Math.min(an0, (N + 1) / 2), L = S / (N + 1 - an);
-  return { A, S, N, frei: luftOben(p, bein), L, an, dau, bein, alt, h, ex: vx / Math.max(S, 1e-6), ez: vz / Math.max(S, 1e-6), mov, ri, quer: 1 - vor * vor, ein: cl(A.takt[1] / (N + 1), .05, .5), krank: w.art === 'humpeln' ? (w.seite === 'Left' ? 0 : 1) : -1 };
+  const rennt = w.art === 'rennen', an0 = A.anlauf || 1; let N, an, L;
+  if (rennt) { let E = Math.max(3, w.schritte || Math.round(dau * frequenz(m))); an = Math.min(an0, E / 2); if (!w.schritte) { while (S / (E - an) > bein * WEIT && E < dau * 3.7) { E++; an = Math.min(an0, E / 2); } while (E > 3 && S / (E - an) < .5 * bein) { E--; an = Math.min(an0, E / 2); } } N = E - 1; L = S / (E - an); }
+  else { const L0 = laenge(w, m, bein, alt, h, vor); N = w.schritte ? w.schritte - 1 : Math.max(1, Math.round(S / L0 + an0 - 1)); an = Math.min(an0, (N + 1) / 2); L = S / (N + 1 - an); }
+  const steht = rennt ? cl(.98 * bein / L, .56, .74) : 0;   // Anteil des Schritts mit Bodenkontakt: je laenger der Schritt, desto laenger der Flug
+  return { A: rennt ? { ...A, stuetz: steht - 1, voraus: .5 - .33 * steht, tal: (1 + steht) / 2, hub_: mix(.55, 1.08, cl((L / bein - .7) / 1.1)) } : A, S, N, frei: luftOben(p, bein), L, an, dau, bein, alt, h, ex: vx / Math.max(S, 1e-6), ez: vz / Math.max(S, 1e-6), mov, ri, quer: 1 - vor * vor, ein: cl(A.takt[1] / (N + 1), .05, .5), krank: w.art === 'humpeln' ? (w.seite === 'Left' ? 0 : 1) : -1 };
 }
 // Zeit -> Schritte: erster und letzter Schritt langsamer, dazwischen gleichmaessig
 const takt = (P, u) => { const m = P.A.takt[0], e = P.ein, I = (x) => (x < 1 ? x * x * x - x * x * x * x / 2 : x - .5) * e, F = 1 - (1 - m) * e, f = (q) => m * q + (1 - m) * I(q / e); return (P.N + 1) * (u < .5 ? f(u) : F - f(1 - u)) / F; };
@@ -35,9 +55,9 @@ const strecke = (P, ph) => { const E = P.N + 1, I = (q) => { const x = Math.max(
 // Fussaufsatz Nr. n: Zeitpunkt (in Schritten). Beim Humpeln kommt das gesunde Bein hastig nach
 const tritt = (P, n) => n - (P.krank >= 0 && n > 0 && n <= P.N && n % 2 !== P.krank ? .2 : 0);
 // Zeitpunkte aller Fussaufsaetze fuer den Ton: [[t, 'Left'|'Right'], ...]
-export function tritte(w, p) { const P = plan(w, p), R = []; for (let n = 1; n <= P.N + 1; n++) { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (takt(P, m) < tritt(P, n)) a = m; else b = m; } R.push([w.t0 + a * P.dau, n % 2 ? 'Right' : 'Left']); } return R; }
+export function tritte(w0, p) { const w = voll(w0, p), P = plan(w, p), R = []; for (let n = 1; n <= P.N + 1; n++) { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (takt(P, m) < tritt(P, n)) a = m; else b = m; } R.push([w.t0 + a * P.dau, n % 2 ? 'Right' : 'Left']); } return w === w0 ? R : R.filter(([t]) => t >= w0.t0 - 1e-6 && t <= w0.t1 + 1e-6); }
 
-export function gang(w, t, p) {
+export function gang(w, t, p) { w = voll(w, p);
   const P = plan(w, p), { A, N, L, h, alt } = P, E = N + 1, ph = takt(P, cl((t - w.t0) / P.dau)), rot0 = w.start ?? P.ri, rot1 = w.blick ?? P.ri, weit = (a, b) => Math.max(0, Math.abs(wi(0, b - a, 1)) - 70) / 65, da = Math.min(1.2 + weit(rot0, P.ri), E), de = Math.min(1.5 + weit(P.ri, rot1), E), rot = (n) => wi(wi(rot0, P.ri, weich(n / da)), rot1, weich((n - E + de) / de)), yaw = rot(ph);   // grosse Drehungen brauchen mehr Schritte
   const k = weich(ph / .9) * weich((E - ph) / .9), vor = P.S > 1e-3 ? cos((P.mov - yaw) * G) : 0, g = cl(L / P.bein / .79, .3, 1.2), gh = P.S > 1e-3 ? g : .3, b0 = p.art.breit, wo = (q) => v(w.von[0] + P.ex * q, 0, w.von[1] + P.ez * q);
   // Rumpf: wandert gleichmaessig, eine Spur schneller in der Doppelstuetze
@@ -49,10 +69,10 @@ export function gang(w, t, p) {
   for (const [sd, sg, odd] of [['Left', 1, 0], ['Right', -1, 1]]) {
     let a = odd ? -1 : 0, c = null; for (let n = odd ? 1 : 2; n <= E; n += 2) { if (ph >= tritt(P, n)) a = n; else { c = n; break; } }
     const S = sohle(p, sd), krank = P.krank === odd ? .55 : 1, ta = a > 0 ? tritt(P, a) : -9, auf = c ? tritt(P, c - 1) + (c === 1 ? .2 : A.stuetz) : 1e9, ende = c === E ? 0 : 1, start = a >= 0 ? 1 : .55 * weich(ph / .2), ga = gh * (1 - .35 * alt); let pos = fleck(a, sg), yw = aussen(a, sg), w0 = 0, luft = 0, q = 0;
-    if (ph >= auf) { q = (ph - auf) / (tritt(P, c) - auf); const x = kurve(A.luft, q); w0 = winkel(x, (x > 0 ? (a < 0 ? .55 : 1) : ende) * ga * krank); pos = pos.lerp(fleck(c, sg), c === E ? weich(q * 1.2) : weich(q) - (A.rest || 0) * q * q * (1 - q)); yw = wi(yw, aussen(c, sg), weich(q)); luft = kurve(A.hoch, q) * mix(.6, 1, cl(g)) * (1 - .3 * alt) * (c === E ? 1 - .6 * weich(q * 1.4) : 1); }
+    if (ph >= auf) { q = (ph - auf) / (tritt(P, c) - auf); const x = kurve(A.luft, q); w0 = winkel(x, (x > 0 ? (a < 0 ? .55 : 1) : ende) * ga * krank); pos = pos.lerp(fleck(c, sg), c === E ? weich(q * 1.2) : weich(q)); if (A.bahn && a >= 0 && c !== E) { const za = laengs(a), zc = laengs(c), l = (zc - za) / 2, sb = strecke(P, ph), r0 = za - strecke(P, auf) - A.bahn[0][1] * l, r1 = zc - strecke(P, c) - A.bahn[A.bahn.length - 1][1] * l, soll = sb + kurve(A.bahn, q) * l + r0 * (1 - weich(q)) + r1 * weich(q), ist = za + (zc - za) * weich(q); pos.x += P.ex * (soll - ist); pos.z += P.ez * (soll - ist); } yw = wi(yw, aussen(c, sg), weich(q)); luft = kurve(A.hoch, q) * (A.hub_ || mix(.6, 1, cl(g))) * (1 - .3 * alt) * (c === E ? 1 - .6 * weich(q * 1.4) : 1); }
     else { w0 = winkel(kurve(A.ab, auf - ph), ga * krank * start); if (a > 0) w0 += winkel(A.ferse * (1 - weich((ph - ta) / A.rollt)), (a === E ? 0 : 1) * ga * krank); }
     const [y, z] = rolle(S, w0), f = v(0, 0, 1).applyAxisAngle(v(0, 1, 0), (yw + sg * 6) * G), kn = pos.clone().addScaledVector(f, z).setY(y + luft);   // kn = Knoechel
-    seite.push({ sd, kn, los: ph >= auf ? .05 * (1 - weich(q * 1.6)) + .1 * sin(PI * q) ** 2 : .05 * weich(1 - (auf - ph) / .3) }); r[sd] = { p: kn.clone().addScaledVector(f, -.13 * (1 - cos(w0 * G))), pitch: w0, yaw: yw, luft: weich(q / .12) * weich((1 - q) / .12) }; r[sd].p.y -= S.y0 + sin(w0 * G) * .13 * (w0 > 0 ? 1 : -.35);   // bewegung.js rechnet diesen Teil wieder dazu
+    seite.push({ sd, kn, los: ph >= auf ? .05 * (1 - weich(q * 1.6)) + (A.bahn ? .5 * weich(q / .15) * weich((1 - q) / .25) : .1 * sin(PI * q) ** 2) : .05 * weich(1 - (auf - ph) / .3) }); r[sd] = { p: kn.clone().addScaledVector(f, -.13 * (1 - cos(w0 * G))), pitch: w0, yaw: yw, luft: weich(q / .12) * weich((1 - q) / .12) }; r[sd].p.y -= S.y0 + sin(w0 * G) * .13 * (w0 > 0 ? 1 : -.35);   // bewegung.js rechnet diesen Teil wieder dazu
   }
   // Becken, Brust, Arme. ph ganzzahlig = Fussaufsatz, ungerade = rechts; mitten zwischen n und n+1 traegt Fuss n
   const c1 = cos(PI * ph), n0 = Math.floor(ph), last = mix(quer(n0), quer(n0 + 1), weich(ph - n0)); r.x = sin(PI * (ph - .04)) * A.seit * last * (1 + .15 * h(4)) * weich(ph / .5) * weich((E - ph) / .5);
