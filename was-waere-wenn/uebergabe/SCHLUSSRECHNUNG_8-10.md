@@ -1,9 +1,11 @@
 # Schlussrechnung Folgen 8, 9, 10 (nach den echten Stimmen)
 
 Stand: alle 72 Kapitel als Entwurf abgenommen, alle vier Teile je Folge hier zusammengefuehrt.
-Vergleich Code gegen Entwurfsvideo: je Einstellung ein Bild, Folge 8 und 10 ohne Verlust.
+Vergleich Code gegen Entwurfsvideo: je Einstellung ein Bild, die auffaelligsten genau nachgerechnet, in allen drei Folgen ohne Verlust.
 
 ## Allgemein
+- Erst diesen Branch (claude/nifty-bell-q7o6h4) in den Teil-Branch holen, dann rechnen.
+- Alte Stuetzbilder in build/plates nicht weiterverwenden: e9_festwiese (Haeuschen ohne Schlagschatten) hat sich geaendert.
 - Fahrten aus uebergabe/<ep>/final_*.txt rechnen; mit --rad auch die Radbilder (Folge 8: 08, 13, 23, 24).
 - Merklisten der Teile: ep08 schlussrechnung_a.md, merkliste_d.md; ep09 OFFEN_A.md, schlussrechnung_b.md, offen_c.md; ep10 merkliste_d.md, notizen_c.txt.
 - Geraeusche und Lippen hat noch niemand gehoert: mit den echten Stimmen anhoeren.
