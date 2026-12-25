@@ -122,7 +122,7 @@ def s4(t):
         for b in range(1, t.N+2):
             z = st(u-3, u+4, b); h = st(g-1, g+8, b); zaehl = min(5, max(0, (b-a)/2.6)); w0 = -22*s+4*math.sin(b*.3+s); w = w0*(1-z)+66*s*z+78*s*h; k.dreh(b, w, 12*(1-z)-6*z, 0); nk = 6*math.sin((b-a)*.62)*(1-z)*st(a, a+4, b) if b < t.wort('gut')+6 else 0; k.kipp.rotation_euler = (math.radians(nk*.4), math.radians(2*s*z), math.radians(24*s*h)); k.kipp.keyframe_insert('rotation_euler', frame=b)
             k.blick(b, (-.9+1.8*zaehl/5)*(1-z)+.8*s*z, -1.*(1-z)); bl = abs(b-(u-1)) < 1.5; k.auge(b, 1+.32*st(u+3, u+7, b), .12 if bl else 1, .035*st(u+3, u+7, b))
-    kamera([(1, (.35, -10.0, 5.0), (0, -1.78, .72)), (g-1, (.05, -8.9, 4.0), (0, -1.68, .82)), (t.N, (.05, -8.9, 4.0), (0, -1.68, .82))], 62, hand=.15)
+    kamera([(1, (.35, -10.0, 5.0), (0, -1.78, .72)), (g-1, (.05, -9.1, 3.9), (0, -1.68, .56)), (t.N, (.05, -9.1, 3.9), (0, -1.68, .56))], 62, hand=.15)
 # ================================================================== flashback: rewind, then the same take again; only the gorilla has light
 def s5(t):
     h, m = t.wort('hier'), t.wort('mitten'); a = G_DA-.62; Z_ = []
@@ -284,7 +284,7 @@ def s10(t):
     g = Gorilla(.52)
     for b in range(1, t.N+2): u = st(da-3, da+3, b); w = math.sin((b-da)*.62); g.pose(b, (.36+.11*u, -.55, B0), **{**misch(dict(kopf=(4, 0, -20+22*math.sin(b*.16)), roll=2.5*math.sin(b*.3)), winken(w, beide=True), u), 'gier': -14, 'heb': .05*abs(math.sin((b-da)*.31))*u})
     g.fertig(); from common import area; x = area(Vector((1.9, 1.9, .9)), Vector((.30, -.55, B0+.6)), .8, 85, (.55, .72, 1), 'umriss'); x.visible_camera = False; y = area(Vector((-.9, 2.0, .5)), Vector((.30, -.55, B0+.6)), .6, 40, (.55, .72, 1), 'umriss2'); y.visible_camera = False
-    kamera([(1, (.45, -7.4, .5), (.06, 0, -.06)), (da, (.1, -7.0, .4), (.0, -.1, -.10)), (t.N, (-.25, -6.4, .25), (-.04, -.2, -.20))], 55)
+    kamera([(1, (.45, -7.7, .15), (.06, 0, -.46)), (da, (.1, -7.5, .05), (.0, -.1, -.50)), (t.N, (-.25, -7.1, -.05), (-.02, -.2, -.54))], 55)
 # ================================================================== the fridge, seen from inside (metres)
 def kuechenbild():
     import cv2; p = f'{ZW}/kueche_{STAND}.png'
