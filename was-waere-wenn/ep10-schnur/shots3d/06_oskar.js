@@ -18,7 +18,8 @@ module.exports = (S, T) => {
 
   // linker Arm so, dass die Knoten vor dem Koerper liegen; Runden laeuft hinter DU nach links weg
   const VORN = { L: [.16, .95, 'relax'], R: [.42, .82, 'relax', 0, 'front', undefined, .25] };
-  const weg = (V, d, s) => ({ nach: V(d + .55, s - 2.4, .01), ueber: [V(d + .1, s + .47, .13), V(d + .24, s + .36, .02), V(d + .38, s - .1, .01), V(d + .47, s - .7, .01), V(d + .52, s - 1.5, .01)], enden: ['knoten', 'leer'], hang: .25, rund: .6, verliert: .3 });
+  // Feste Regel der Folge: farbige Schnuere laufen voll gedeckt bis ueber den Bildrand (hier links, hinter DU vorbei). a = Gelenk rechts neben der Koerpermitte in m
+  const weg = (V, d, s, a = .47) => { const e = -(d + .6) * .86, l = u => s - .1 + (e - s + .1) * u; return { nach: V(d + .6, e, .01), ueber: [V(d + .1, s + a, .13), V(d + .24, s + a - .11, .02), V(d + .38, s - .1, .01), V(d + .5, l(.35), .01), V(d + .57, l(.7), .01)], enden: ['knoten', 'leer'], hang: .25, rund: .6 }; };
   // gemaltes Pony, Ursprung = Mitte der Oberkante, 200 breit; die Daumen malt der Shot
   P.reg('a_oskar_pony', c => {
     const st = (q, w, f) => { c.beginPath(); T.smooth(q, false)(c); c.lineWidth = w; c.lineCap = 'round'; c.strokeStyle = T.col(f); c.stroke(); }, fl = (q, f) => { c.beginPath(); q(c); c.fillStyle = T.col(f); c.fill(); }, BR = '#c98a5a', DU_ = '#4a2f2a';
@@ -46,7 +47,7 @@ module.exports = (S, T) => {
     kind(2, w(-.4, .3), 22, { legs: 'sitfloor', emo: 'smile', arms: { L: [.86, .3, 'fist', 0, 'front', undefined, .3], R: [-.1, .3, 'open', 0, 'front', undefined, .5] } }); kind(8, w(.42, .3), -22, { legs: 'sitfloor', emo: 'neutral', look: [[0, 0, -.6], [1.4, 0, -.6], [1.7, .4, 0]], arms: { L: [-.1, .3, 'open', 0, 'front', undefined, .5], R: [.86, .3, 'fist', 0, 'front', undefined, .3] } });
     // links und rechts daneben, ziehen an ihrer Schnur
     kind(4, w(-1.6, .02), 42, { emo: 'annoyed', lean: -9 + s(2, 3.1, 0), legs: 'wide', arms: { L: [.3, .8, 'relax'], R: [.75, .1, 'fist', 0, 'front', undefined, .5] } }); kind(5, w(...(o.fuenf || [1.65, .1])), -40, { emo: 'laugh', dy: -Math.abs(s(.045, 5, 0)) * k.p3(...w(1.65, .1)).ppm, arms: { L: [.2, -.2, 'open', 5, 'front', undefined, .4], R: [.4, .6, 'open'] } });
-    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'links', 0], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 7, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(.36, -.2, 1.62)], hang: .3 } : i === 4 ? { ueber: [w(-1.08, -.2, .7)], hang: .3 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
+    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'rechts', 4], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 7, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(-.52, .26, 1.3), w(-.36, .24, 1.56)], hang: .1 } : i === 4 ? { ueber: [w(-1.08, -.2, .7)], hang: .3 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
     return { v, K, w };
   };
 
@@ -60,7 +61,7 @@ module.exports = (S, T) => {
     oskar(k, V(6.6, .55), b('tot', -50), { arms: HAENGT });
     k.prop('e10_bollerwagen', { welt: q(h(-.88)), blick: b('tot', 90), rad: k.t * 2.6 });
     A(k, 'becker', q([0, 0]), b('tot', 78), { emo: 'smile', legs: 'walk', arms: { L: [-.25, .8, 'fist', 0, 'back', undefined, -.3], R: [.2, .9, 'relax'] } });
-    H.du(k, q(h(-1.8)), b('tot', 74), { legs: 'walk', arms: 'walk', emo: 'neutral' });
+    H.du(k, q(h(-1.8)), b('tot', 74), { legs: 'walk', arms: 'walk', emo: 'neutral', schnuere: { runden: weg(V, 6, -3.75 + 1.05 * k.t / k.d, .2) } });
   }, { mood: 'gemuetlich' });
 
   // 2 "Den aus dem Bollerwagen."
@@ -74,7 +75,7 @@ module.exports = (S, T) => {
   Z('1.festhalten', 'KG.t_becker', k => {
     const V = (d, s, z) => H.vor(k, d, s, z), t = .4 * k.d;
     A(k, 'becker', [[t, ...V(3.15, .95)], [t + 1.3, ...V(3.1, 1.7), 'lin']], b('becker', [[t - .1, -35], [t + .45, 75, 'io']]), { emo: 'smile', legs: [[0, 'stand'], [t, 'walk']], arms: [[0, { L: [.62, .74, 'open', 0, 'front', undefined, .3], R: [.2, .9, 'relax'] }], [t, 'walk']] });
-    const d = H.du(k, V(3.1, -.72), b('becker', 26), { emo: [[0, 'neutral'], [t + .3, 'worried']], arms: { L: [.16, .95, 'relax'], R: [.42, .86, 'grip', 0, 'front', undefined, .3] }, look: [[0, .2, .5], [t + .1, .2, .5], [t + .35, .7, 0]] });
+    const d = H.du(k, V(3.1, -.72), b('becker', 26), { emo: [[0, 'neutral'], [t + .3, 'worried']], arms: { L: [.16, .95, 'relax'], R: [.42, .86, 'grip', 0, 'front', undefined, .3] }, look: [[0, .2, .5], [t + .1, .2, .5], [t + .35, .7, 0]], schnuere: { runden: weg(V, 3.1, -.72, .42) } });
     oskar(k, V(2.95, .1), b('becker', -12), { arms: { L: [.72, -.05, 'fist', 0, 'front', undefined, .3], R: [[0, 0]].length && [.3, .8, 'relax'] }, look: [0, -.3] });
   }, { weg: .5, scharf: [3.6, 4] });
 
@@ -87,7 +88,7 @@ module.exports = (S, T) => {
   // 5 DU fragt etwas. Er nickt. DU fragt nichts. Er nickt.
   Z('1.Deshalb', 'KG.t_oskar', k => {
     const V = (d, s, z) => H.vor(k, d, s, z), n = k.at('1.nickt');
-    H.du(k, V(2.75, -.65), b('oskar', 48), { talk: k.t < n - .05 ? .5 + .5 * Math.sin(k.t * 19) : 0, emo: [[0, 'curious'], [n + .45, 'confused']], lean: 13, crouch: .5, pitch: .3, look: [.4, .3], arms: { L: [.16, .95, 'relax'], R: [.5, .6, 'palm', 0, 'front', undefined, .3] }, noblink: true });
+    H.du(k, V(2.75, -.65), b('oskar', 48), { talk: k.t < n - .05 ? .5 + .5 * Math.sin(k.t * 19) : 0, emo: [[0, 'curious'], [n + .45, 'confused']], lean: 13, crouch: .5, pitch: .3, look: [.4, .3], arms: { L: [.16, .95, 'relax'], R: [.5, .6, 'palm', 0, 'front', undefined, .3] }, noblink: true, schnuere: { runden: weg(V, 2.75, -.65, .45) } });
     oskar(k, V(2.45, .55), b('oskar', -34), { nick: [n - .05, n + .48], arms: HAENGT, noblink: true, look: [-.2, -.2] });
   }, { weg: .5, scharf: [2.8, 5] });
 
@@ -103,12 +104,12 @@ module.exports = (S, T) => {
     const p = Math.min(k.at('2.Pferd') - .35, k.d - .7), V = (d, s, z) => H.vor(k, d, s, z);
     A(k, 'becker', V(2.95, .72), b('becker', -20), { emo: [[0, 'smile'], [p + .2, 'proud']], arms: [[0, { L: [.4, .3, 'open', 0, 'front', undefined, .5], R: [.4, .3, 'open', 0, 'front', undefined, .5] }], [p, { L: [.85, -.4, 'open', 0, 'front', undefined, .2], R: [.7, -.68, 'open', 0, 'front', undefined, .2] }]], look: [-.4, 0] });
     oskar(k, V(2.7, -.2), b('becker', -6), { nick: ['2.Pferd'], arms: HAENGT, look: [0, 0] });
-    H.du(k, V(2.95, -1.05), b('becker', 42), { emo: 'neutral', look: [[0, .5, 0], [p + .2, .5, 0], [p + .45, .5, -.6]] });
+    H.du(k, V(2.95, -1.05), b('becker', 42), { emo: 'neutral', look: [[0, .5, 0], [p + .2, .5, 0], [p + .45, .5, -.6]], schnuere: { runden: weg(V, 2.95, -1.05, .3) } });
   }, { weg: .5, scharf: [3.2, 4], cam: [960, 520, 1.04] });
 
   // 8 "Samstag um elf. Da war irgendwas."
   Z('3', 'KG.t_oskar', k => {
-    H.du(k, H.vor(k, 2.65, -.12), b('oskar', 24), { emo: [[0, 'neutral'], [.35 * k.d, 'confused']], look: [[0, .3, 0], [.3 * k.d, .3, 0], [.3 * k.d + .25, .75, -.85]], tilt: [[0, 0], [.35 * k.d, 0], [.35 * k.d + .4, 7, 'io']], arms: [[0, VORN], [.3 * k.d, 'thinkL']], noblink: k.t > .3 * k.d });
+    H.du(k, H.vor(k, 2.65, -.12), b('oskar', 24), { emo: [[0, 'neutral'], [.35 * k.d, 'confused']], look: [[0, .3, 0], [.3 * k.d, .3, 0], [.3 * k.d + .25, .75, -.85]], tilt: [[0, 0], [.35 * k.d, 0], [.35 * k.d + .4, 7, 'io']], arms: [[0, VORN], [.3 * k.d, 'thinkL']], noblink: k.t > .3 * k.d, schnuere: { runden: weg((d, s, z) => H.vor(k, d, s, z), 2.65, -.12, .4) } });
   }, { weg: .5, scharf: [2.6, 6] });
   // 9
   H.bild('3.irgendwas', k => H.voll(k, 'e10_denkblase', { grund: 0, zerfall: [[0, 0], [.45 * k.d, 0], [.86 * k.d, 1]], alpha: [[0, 1], [.76 * k.d, 1], [.88 * k.d, 0]] }), { mood: 'pause' });
@@ -118,7 +119,7 @@ module.exports = (S, T) => {
 
   // 11 "Mal gucken."
   Z('5', 'KG.t_becker', k => {
-    H.du(k, H.vor(k, 2.15, -.1), b('becker', 30), { emo: 'worried', pitch: .15, lean: -4, arms: { L: [.16, .95, 'relax'], R: [.62, .12 + .05 * Math.sin(k.t * 9), 'palm', 9, 'front', undefined, .5] }, look: [[0, .5, .3], [.55 * k.d, .5, .3], [.55 * k.d + .2, .6, -.1]], tilt: 5, noblink: true });
+    H.du(k, H.vor(k, 2.15, -.1), b('becker', 30), { emo: 'worried', pitch: .15, lean: -4, arms: { L: [.16, .95, 'relax'], R: [.62, .12 + .05 * Math.sin(k.t * 9), 'palm', 9, 'front', undefined, .5] }, look: [[0, .5, .3], [.55 * k.d, .5, .3], [.55 * k.d + .2, .6, -.1]], tilt: 5, noblink: true, schnuere: { runden: weg((d, s, z) => H.vor(k, d, s, z), 2.15, -.1, .5) } });
   }, { weg: .5, scharf: [2.4, 6] });
 
   // 12 Zupp
@@ -127,7 +128,7 @@ module.exports = (S, T) => {
   // 13 "Ich hab nur mal gucken gesagt!"
   Z('7', 'KG.t_becker', k => {
     const V = (d, s, z) => H.vor(k, d, s, z), g = k.at('7.gucken'); const B = A(k, 'becker', V(2.85, .8), b('becker', -42), { emo: 'neutral', look: [[0, -.4, .2], [g, -.4, .2], [g + .25, -.5, 0]], arms: 'front', noblink: true });
-    H.du(k, V(2.6, -.72), b('becker', 36), { emo: [[0, 'shocked'], [.5, 'worried']], arms: { L: [.16, .95, 'relax'], R: [.86, .06, 'open', 0, 'front', undefined, .3] }, look: [.6, 0], lean: [[0, 0], [g - .1, 0], [g + .2, 4, 'io']], schnuere: { pferd: { nach: V(2.35, .25, .15), enden: ['knoten', 'leer'], hang: .3 } } });
+    H.du(k, V(2.6, -.72), b('becker', 36), { emo: [[0, 'shocked'], [.5, 'worried']], arms: { L: [.16, .95, 'relax'], R: [.86, .06, 'open', 0, 'front', undefined, .3] }, look: [.6, 0], lean: [[0, 0], [g - .1, 0], [g + .2, 4, 'io']], schnuere: { runden: weg(V, 2.6, -.72, .55), pferd: { nach: V(2.35, .25, .15), enden: ['knoten', 'leer'], hang: .3 } } });
   }, { weg: .5, scharf: [3.1, 5] });
 
   // 14 "Er hat genickt." Er nickt noch. (steht)
@@ -139,7 +140,7 @@ module.exports = (S, T) => {
   // 15 "Muss es denn ein ganzes sein?" So? Oder nur so?
   Z('9', 'KG.t_becker', k => {
     const t = k.at('9.ganzes'), f = (a, u) => ({ L: [a, u, 'palm', 0, 'front', undefined, .55], R: [a, u, 'palm', 0, 'front', undefined, .55] });
-    H.du(k, H.vor(k, 2.3, -.15), b('becker', 24), { emo: [[0, 'awkward'], [t + .35, 'smile']], arms: [[0, f(.72, .1)], [Math.min(t + .1, k.d - .65), f(.08, .22)]], look: [.55, 0], tilt: [[0, -3], [t, -3], [t + .35, 6, 'io']], schnuere: { pferd: { nach: H.vor(k, 2.1, .8, .3), enden: ['knoten', 'leer'], hang: .3 } } });
+    H.du(k, H.vor(k, 2.3, -.15), b('becker', 24), { emo: [[0, 'awkward'], [t + .35, 'smile']], arms: [[0, f(.72, .1)], [Math.min(t + .1, k.d - .65), f(.08, .22)]], look: [.55, 0], tilt: [[0, -3], [t, -3], [t + .35, 6, 'io']], schnuere: { runden: weg((d, s, z) => H.vor(k, d, s, z), 2.3, -.15, .45), pferd: { nach: H.vor(k, 2.1, .8, .3), enden: ['knoten', 'leer'], hang: .3 } } });
   }, { weg: [.1, .5, 'lin'], scharf: [2.6, 6], mood: 'froehlich' });
 
   // 16 "Wer will denn ein halbes Pferd?" Beide gucken DU an. (steht)

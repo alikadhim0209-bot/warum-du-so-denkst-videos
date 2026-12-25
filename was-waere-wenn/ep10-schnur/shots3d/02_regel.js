@@ -37,12 +37,17 @@ module.exports = (S, T) => {
     k.draw(c => { shape(c, V(0, 0, 1, 1), f, { lw: 9 * m, shW: 30 * m }); shape(c, V(.16, .56, .84, .92), '#cfe6ee', { lw: 9 * m, sh: false }); line(c, [p(.3, .6), p(.5, .88)], 22 * m, 'rgba(255,255,255,.6)'); line(c, [p(.16, .74), p(.84, .74)], 10 * m, shade(f, .2)); shape(c, V(.16, .07, .84, .34), shade(f, .1), { lw: 7 * m, sh: false });
       shape(c, V(.2, .4, .8, .48), '#d9a441', { lw: 9 * m, shW: 6 * m }); shape(c, V(.25, .418, .75, .462), '#2a2438', { lw: 5 * m, sh: false }); for (let i = 0; i < 17; i++) { const u = .26 + i * .03; line(c, [p(u, .462), p(u + .004, .425)], 5 * m, i % 2 ? '#5a5068' : '#3f3850'); }
       shape(c, ell(...p(.9, .5), 15 * m), '#d9a441', { lw: 7 * m, sh: false }); }); };
+  // das Stueck Buerste, hinter dem die Schnur im Schlitz verschwindet (nach der Schnur malen)
+  const buerste = k => { const p = (u, v) => { const q = k.p3(-.53 + 1.06 * u, 3.1, 2.17 * v); return [q.x, q.y]; }, m = k.p3(0, 3.1, 1).ppm / 400; k.draw(c => { c.save(); c.beginPath(); poly([p(.46, .4195), p(.66, .4195), p(.66, .4605), p(.46, .4605)])(c); c.fillStyle = T.col('#2a2438'); c.fill(); c.restore(); for (let i = 0; i < 8; i++) { const u = .47 + i * .026; line(c, [p(u, .459), p(u + .004, .422)], 6 * m, i % 2 ? '#5a5068' : '#3f3850'); } }, true); };
+  // Schirmstaender neben der Haustuer (deckt den schwarzen Spalt neben dem offenen Tuerblatt)
+  P.reg('a_regel_staender', c => { for (const [x, f, a] of [[-26, '#e8553c', -.1], [24, '#4d8fd8', .1]]) { c.save(); c.translate(x, -150); c.rotate(a); line(c, [[0, 0], [0, -200]], 17); line(c, [[0, 0], [0, -200]], 8, '#c9a06a'); shape(c, poly([[-30, 40], [30, 40], [12, -110], [-12, -110]]), f, { lw: 8, shW: 12 }); c.beginPath(); c.arc(15, -204, 15, Math.PI, 7.2); for (const [w, g] of [[19, INK], [9, '#8a5a34']]) { c.lineWidth = w; c.lineCap = 'round'; c.strokeStyle = T.col(g); c.stroke(); } c.restore(); } shape(c, poly([[-70, -170], [70, -170], [56, 0], [-56, 0]]), '#d9a441', { lw: 9, shW: 24 }); line(c, [[-66, -132], [66, -132]], 7, '#a8741a'); line(c, [[-58, -34], [58, -34]], 7, '#a8741a'); });
+  const staender = k => k.prop('a_regel_staender', { welt: [9.12, 2.8, 0], s: 1 });
   const SCHLITZ = [0, 3.02, .955];
 
   const LX = (u, d) => -24 + 22 * u + .26 * d; // Bildmitte von t_lang bei Weganteil u, Tiefe d
   // Herr Rohrbach und seine sieben: drei links, vier rechts im Bild
   const STRAFF = { L: [.93, .1, 'fist', 0, 'mid', undefined, .1], R: [.93, .1, 'fist', 0, 'mid', undefined, .1] };
-  const rohrbach = (k, welt, o = {}) => A(k, 'rohrbach', welt, bl(k, o.w || 0), { emo: 'deadpan', arms: STRAFF, lean: 3, ...o, w: undefined });
+  const rohrbach = (k, welt, o = {}) => vorn(A(k, 'rohrbach', welt, bl(k, o.w || 0), { emo: 'deadpan', arms: STRAFF, lean: 3, ...o, w: undefined }), 'L', 'R');
   const sieben = (k, r, o = {}) => { const y0 = o.y0 || 0; for (let i = 0; i < 3; i++) H.schnur(k, [r, 'rechts'], o.links ? [o.links[i], 'rechts'] : ['links', r.gel ? r.gel.L.y + y0 + (i - 1) * (o.weit || 60) : 500], { farbe: 'gelb', dick: o.dick || 1.55, zug: 1, nr: i, schatten: 0, randz: o.links ? undefined : 4.2, vorn: !o.links }); if (o.ohneRechts) return; for (let i = 0; i < 4; i++) H.schnur(k, [r, 'links'], o.rechts ? [o.rechts[i], 'rechts'] : ['rechts', r.gel ? r.gel.R.y + y0 + (i - 1.5) * (o.weit || 60) : 500], { farbe: 'gelb', dick: o.dick || 1.55, zug: 1, nr: i, schatten: 0, randz: o.links ? undefined : 4.2, vorn: !o.links }); };
 
   // ==================== 1 Der Bus haelt, alle landen in der Waescheleine, dreimal saust Rot ein ====================
@@ -56,7 +61,7 @@ module.exports = (S, T) => {
     const brandt = A(k, 'brandt', ort(4.3, -1.58), bl(k, 42), { legs: 'sitfloor', emo: [[0, 'surprised'], [r + .2, 'deadpan']], arms: { L: [.55, .25, 'open', 0, 'front', undefined, .5], R: [.62, .5, 'open', 0, 'front', undefined, .35] }, dy: fall(.55), noblink: true });
     const oskar = A(k, 'oskar', ort(3.9, 1.27), bl(k, -35), { legs: 'sitfloor', emo: [[0, 'joy'], [z1, 'happy']], arms: { L: [.6, .1, 'open', 0, 'front', undefined, .4], R: [.5, .4, 'open'] }, dy: fall(.6), noblink: true });
     const du = H.du(k, ort(3.8, -.08), bl(k, 6), { legs: 'sitfloor', emo: [[0, 'surprised'], [r + .2, 'confused'], [z3 + .25, 'deadpan']], look: [[0, 0, 0], [z1, .8, .1], [z3 - .05, .8, .1], [z3 + .1, -.8, .3]], arms: { L: [.86, .1, 'open', 0, 'mid', undefined, .15], R: [.86, .1, 'open', 0, 'mid', undefined, .15] }, dy: fall(.6), noblink: true,
-      schnuere: { oskar: { nach: [oskar, 'rechts'], ab: z1, zug: 1 }, bus: { nach: BUSHAND(k), ab: z2, zug: 1, enden: ['knoten', 'leer'] }, brandt: { nach: [brandt, 'rechts'], ab: z3, zug: 1 }, faden: { ...GRAU, dick: .39, nach: [...Q(k, 3.6, -.5), .02], verliert: .15, hang: .4, boden: 0 }, brot: { nach: [...Q(k, 3.7, -.95), .02], hang: .5, verliert: .3, enden: ['knoten', 'leer'], boden: 0 } } });
+      schnuere: { oskar: { nach: [oskar, 'rechts'], ab: z1, zug: 1 }, bus: { nach: BUSHAND(k), ab: z2, zug: 1, enden: ['knoten', 'leer'] }, brandt: { nach: [brandt, 'rechts'], ab: z3, zug: 1 }, faden: { ...GRAU, dick: .39, nach: [...Q(k, 2.5, -.12), .012], ueber: [[...Q(k, 3.6, -.5), .012]], hang: .3, boden: 0 }, brot: { nach: [...Q(k, 2.5, -.75), .012], ueber: [[...Q(k, 3.65, -.72), .012]], hang: .3, enden: ['knoten', 'leer'], boden: 0 } } });
     for (const z of [z1, z2, z3]) H.flutsch(k, z);
     // die Leine: erst mitgezogen, dann gerissen, die Enden fallen herunter
     const u = weich((k.t - r) / .3), m = Q(k, 4.05, -.08, .95), ende = (p, s) => [lerp(m[0], p[0] + s * .35, u), lerp(m[1], p[1] - .25, u), lerp(m[2], .06, u * u)], seil = { farbe: 'seil', dick: .95, enden: ['leer', 'leer'], zug: k.t < r ? 1 : .5, schatten: 0 };
@@ -84,9 +89,9 @@ module.exports = (S, T) => {
   // ==================== 5 bis 7 Sie laeuft nach: Strasse, Ecke, Schlitz ====================
   Z('2', 'SR.t_lang', k => {
     const v = 1.25, y1 = 1.1, X0 = LX(.6, 5);
-    H.liegend(k, [[X0 - 4.6, 2.55], [X0 - 2, 2.5], [X0 + 1, 2.58], [X0 + 5.5, 2.5]], { farbe: 'blau', dick: .8 }); H.liegend(k, [[X0 - 4.6, 2.35], [X0 - .6, 2.38], [X0 + 2, 2.3], [X0 + 5.5, 2.34]], { farbe: 'gelb', dick: .7 });
+    H.liegend(k, [[X0 - 9, 2.55], [X0 - 2, 2.5], [X0 + 1, 2.58], [X0 + 9, 2.5]], { farbe: 'blau', dick: .8 }); H.liegend(k, [[X0 - 9, 2.35], [X0 - .6, 2.38], [X0 + 2, 2.3], [X0 + 9, 2.34]], { farbe: 'gelb', dick: .7 });
     const p = H.gang(k, 'm6', [X0 - .75, y1], [X0 - .75 + v * k.d, y1], 0, k.d, { emo: 'smile' });
-    const g = [p.P[0], p.P[1]]; H.schnur(k, [p, 'links'], [X0 - 4.8, y1 + .1, .01], { farbe: 'rot', dick: 1.2, ueber: [[g[0] - .55, y1 + .02, .012], [g[0] - 1.6, y1 + .1, .012], [g[0] - 2.6, y1 + .02, .012]], enden: ['knoten', 'leer'], hang: .3 });
+    const g = [p.P[0], p.P[1]]; H.schnur(k, [p, 'links'], [X0 - 9, y1 + .1, .01], { farbe: 'rot', dick: 1.2, ueber: [[g[0] - .55, y1 + .02, .012], [g[0] - 1.6, y1 + .1, .012], [g[0] - 2.6, y1 + .02, .012]], enden: ['knoten', 'leer'], hang: .3 });
   }, { weg: [.6, .64, 'lin'] });
   Z('2.jede', 'SR.t_ecke', k => {
     const d = k.d, p = vorn(H.gang(k, 'm8', [4.5, 4.2], [4.6, 4.2 + .7 * d], 0, d, { emo: 'neutral' }), 'R', 'L');
@@ -98,20 +103,20 @@ module.exports = (S, T) => {
     k.sfx('bell', .3, .15);
   }, { weg: .5, cam: [1100, 560, 1.2] });
   Z('2.Schlitz', 'SR.t_tuer1', k => {
-    tuer(k); const lauf = k.t * 260; H.schnur(k, ['links', 700], SCHLITZ, { farbe: 'rot', dick: 1.5, zug: .55, lauf: -lauf % 60, ueber: [[-.55, 2.55, .72]], enden: ['leer', 'leer'], boden: null, hang: .6, schatten: 0 }); k.sfx('swish', .05, .2);
+    tuer(k); const lauf = k.t * 260; H.schnur(k, ['links', 700], SCHLITZ, { farbe: 'rot', dick: 1.5, zug: .55, lauf: -lauf % 60, ueber: [[-.55, 2.55, .72]], enden: ['leer', 'leer'], boden: null, hang: .6, schatten: 0 }); buerste(k); k.sfx('swish', .05, .2);
   }, { weg: .5, cam: [[0, 1110, 560, 1.19], [1.2, 1115, 580, 1.21]] });
 
   // ==================== 8 bis 11 Hundert Meter, duenn, dicker ====================
   H.bild('3', k => { const z = k.at('3.zieht'); H.voll(k, 'e10_karte', { art: 'hundert', zug: [[0, 0], [z - .15, .25], [z + .15, 1, 'out']], weit: [[0, .72], [z, 1]], farbe: 'rot' }); k.sfx('creak', z, .3); H.einblend(k, '100 m', '3.hundert'); }, { cam: [960, 540, 1.02] });
   Z('3.Eine', 'SR.t_lang', k => {
     const X0 = LX(.36, 3.4), y = -.2, v = 1.15, x = X0 - .35 + v * k.t;
-    H.du(k, [x, y, 0], bl(k, 74), { legs: 'walk', arms: 'walk', emo: 'smile', kopf: -10, look: [.4, -.2], freq: 1.8, schnuere: { faden: { ...GRAU, nach: [x - 4.6, y + 1.5, .01], ueber: [[x - .45, y + .25, .012], [x - 1.3, y + .72, .012], [x - 2.2, y + .85, .012], [x - 3.4, y + 1.3, .012]], dick: .39, verliert: .05, boden: 0, hang: .3 }, brot: { nach: [x - .2, y - .1, .22], hang: .4, verliert: .5, enden: ['knoten', 'leer'], boden: null } } });
+    H.du(k, [x, y, 0], bl(k, 74), { legs: 'walk', arms: 'walk', emo: 'smile', kopf: -10, look: [.4, -.2], freq: 1.8, schnuere: { faden: { ...GRAU, nach: [x - 4.6, y + 1.5, .01], ueber: [[x - .45, y + .25, .012], [x - 1.3, y + .72, .012], [x - 2.2, y + .85, .012], [x - 3.4, y + 1.3, .012]], dick: .39, verliert: .05, boden: 0, hang: .3 }, brot: { nach: [x - .95, y - 2.1, .012], ueber: [[x - .22, y - .1, .012]], hang: .3, enden: ['knoten', 'leer'], boden: 0 } } });
   }, { weg: [.36, .4, 'lin'], cam: [960, 583, 1.2] });
   const UHR = { L: [-.12, .2, 'fist', 0, 'front', undefined, .7], R: [.2, .93, 'relax'] };
   Z('3.Aber', 'SR.t_quer', k => {
     const m = k.at('3.wartet'); k.prop('a_regel_halt', { welt: Q(k, 4.0, 1.15) });
     const f = A(k, 'haltestelle', Q(k, 3.3, .25), bl(k, -30), { emo: [[0, 'neutral'], [m, 'annoyed']], arms: UHR, pitch: [[0, .6], [m, .6], [m + .3, 0]], look: [[0, -.3, .8], [m, -.3, .8], [m + .2, -.9, .1]] });
-    H.schnur(k, ['links', 760], [f, 'rechts'], { farbe: 'rot', dick: [[0, .35], ['3.mehr', .5], [m + .15, 1.25]], zug: [[0, 0], [m, .3], [m + .3, .8]], enden: ['leer', 'schlaufe'] }); k.sfx('tick', .15, .3); k.sfx('tick', .65, .3); k.sfx('tick', 1.15, .3);
+    H.schnur(k, ['links', 760], [f, 'rechts'], { farbe: 'rot', dick: [[0, .5], ['3.mehr', .6], [m + .15, 1.25]], zug: [[0, 0], [m, .3], [m + .3, .8]], enden: ['leer', 'schlaufe'] }); k.sfx('tick', .15, .3); k.sfx('tick', .65, .3); k.sfx('tick', 1.15, .3);
   }, { weg: .5, cam: [960, 520, 1.15] });
   Z('3.dicker', 'SR.t_quer', k => {
     const g = .12 * k.d; k.prop('a_regel_halt', { welt: Q(k, 4.6, 2.05) });
@@ -122,8 +127,8 @@ module.exports = (S, T) => {
 
   // ==================== 12, 13 Der Dackel ====================
   Z('4', 'SR.t_lang', k => {
-    const X0 = LX(.5, 4.6), x = X0 - 1.3 + 1.7 * k.t, m = A(k, 'leser', [x, .8, 0], bl(k, 40), { emo: 'neutral', legs: 'stand', lean: -11, arms: { L: [-.02, .22, 'grip', 0, 'front', undefined, .75], R: [.98, .12, 'fist', 0, 'mid', undefined, 0] }, look: [-.5, .5], pitch: .5 });
-    vorn(m, 'R'); H.schnur(k, [m, 'links'], ['rechts', 640], { farbe: 'rot', dick: 2.45, zug: 1, boden: 0 }); H.an(k, m, 'rechts', 'e10_zeitung', { gross: 1.25, dx: 20, dy: -30 }); k.sfx('skid', 0, .3);
+    const X0 = LX(.5, 4.6), x = X0 - 1.3 + 1.7 * k.t, m = A(k, 'leser', [x, .8, 0], bl(k, 40), { emo: 'neutral', legs: 'stand', lean: -11, arms: { L: [.12, .24, 'grip', 0, 'front', undefined, .75], R: [.98, .12, 'fist', 0, 'mid', undefined, 0] }, look: [-.5, .5], pitch: .5 });
+    vorn(m, 'R'); H.schnur(k, [m, 'links'], ['rechts', 640], { farbe: 'rot', dick: 2.45, zug: 1, boden: 0 }); H.an(k, m, 'rechts', 'e10_zeitung', { gross: 1.25, dx: 112, dy: -34 }); H.schicht(k, [{ x: m.handL[0], y: m.handL[1], r: .3 * m.ppm, z: m.z - .25 }], c => T.hand(c, 'fist', m.handL[0] + .01 * m.ppm, m.handL[1], m.gel.L.ang, 1, m.gel.L.aw / 48, '#f0c9a8')); k.sfx('skid', 0, .3);
   }, { weg: [.5, .56, 'lin'], cam: [960, 542, 1.1] });
   Z('4.niemals', 'SR.t_tuer1', k => {
     tuer(k); const w = Q(k, 3.3, .36), pf = k.p3(w[0], w[1], .1), g = k.at('4.gleich'), z = 1.35;
@@ -131,7 +136,7 @@ module.exports = (S, T) => {
     const x = pf.x - 52 * z * pf.ppm / 400, y = k.p3(w[0], w[1], 0).y - 84 * z * pf.ppm / 400, m = k.q3 ? H.SN.zurueck(k.q3.kam, x, y, pf.z - .06) : w;
     H.schnur(k, Q(k, 2.7, -2.6, .75), m, { farbe: 'rot', dick: 2.4, zug: .97, enden: ['leer', 'leer'], boden: null, schatten: 0 });
     H.schicht(k, [{ x, y, r: 260, z: pf.z - .3 }], c => { c.translate(x, y); H.kringel(c, 'schlaufe', 'rot', 2, 26, 50, {}); }); k.sfx('bark', g, .2);
-  }, { weg: .5, cam: [960, 625, 1.2] });
+  }, { weg: .5, cam: [1118, 625, 1.2] });
 
   // ==================== 14 bis 16 Loswerden: halten oder erlassen ====================
   Z('5', 'SR.t_quer', k => {
@@ -168,23 +173,22 @@ module.exports = (S, T) => {
 
   // ==================== 21 bis 27 Herr Rohrbach ====================
   Z('8', 'SR.t_haus', k => {
-    const w = Q(k, 4.7, -.25); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 });
+    staender(k); const w = Q(k, 4.7, -.25); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 });
     const r = rohrbach(k, w, { emo: 'deadpan', look: [[0, 0, 0], [.55 * k.d, 0, 0], [.6 * k.d, -.7, 0], [.85 * k.d, .7, 0]], w: -8 }); sieben(k, r, { weit: 46 });
   }, { weg: [0, .5], mood: 'neugierig', cam: [960, 540, 1.1] });
   H.bild('8.Sieben', k => { const K = k.at('8.Knoten'); k.sfx('click', .05, .3); const q = i => { const X = -26 - i * 65; return { farbe: 'gelb', dick: 1.3, zug: 1, ende: 'knoten', pfad: [[X, 40], [X - 26, 150], [X - 70, 205 + i * 6], [X - 160, 238 + i * 4], [-1500, 560 - i * 95]] }; }; H.voll(k, 'e10_gelenk', { wer: 'rohrbach', beide: { L: [0, 1, 2].map(q), R: [0, 1, 2, 3].map(q) }, ort: 'strasse', s: [[0, 1], [k.d, 1.05, 'lin']], tt: k.t }); }, { grund: 'creme' });
   Z('8.Links', 'SR.t_quer', k => {
     const re = k.at('8.rechts'), zieh = [[0, 0], [.25, -5], [re - .1, -5], [re + .2, 6]], x = [[0, -.32], [.3, -.42], [re, -.42], [re + .35, -.27]].reduce((v, q, i, L) => kf(L, k.t), 0);
     const K = (n, d, s, w) => A(k, n, Q(k, d, s), bl(k, w), { arms: 'crossed', emo: 'annoyed', phase: d });
-    const R4 = [['ku5', 5.5, 2.95, -50], ['ku6', 5.4, 1.72, -48], ['ku7', 4.7, 2.04, -50], ['ku4', 4.9, .98, -46]].map(q => K(...q)), L3 = [['ku3', 4.8, -1.27, 46], ['ku2', 4.3, -1.68, 50], ['ku1', 3.8, -2.0, 50]].map(q => K(...q));
+    const R4 = [['ku5', 4.2, 2.21, -50], ['ku6', 5.0, 1.55, -48], ['ku7', 4.6, 1.93, -50], ['ku4', 5.1, .99, -46]].map(q => K(...q)), L3 = [['ku3', 4.8, -1.27, 46], ['ku2', 4.3, -1.68, 50], ['ku1', 3.8, -2.0, 50]].map(q => K(...q));
     const r = rohrbach(k, Q(k, 4.5, x), { arms: { L: [.8, .14, 'fist', 0, 'mid', undefined, .1], R: [.8, .14, 'fist', 0, 'mid', undefined, .1] }, lean: zieh, noblink: true, look: [[0, -.8, 0], [re - .1, -.8, 0], [re + .1, .8, 0]] }); sieben(k, r, { links: L3, rechts: R4, dick: 1.4 }); k.sfx('streng', .1, .2); k.sfx('streng', re, .2);
   }, { weg: .5 });
-  const BROT = (k, d, s) => ({ brot: { nach: [...Q(k, d + .1, s - 2.6), .01], ueber: [[...Q(k, d + .05, s - .35), .012], [...Q(k, d + .16, s - 1.4), .012]], verliert: .5, enden: ['knoten', 'leer'], boden: 0 } });
+  const BROT = (k, d, s) => ({ brot: { nach: [...Q(k, d + .1, s - 4.5), .01], ueber: [[...Q(k, d + .05, s - .35), .012], [...Q(k, d + .16, s - 1.4), .012]], enden: ['knoten', 'leer'], boden: 0 } });
   // rutscht: x-Verlauf in der Welt
   const spur = (k, w, von, y0 = w[1]) => k.draw(c => { for (const s of [-.12, .12]) { const a = k.p3(von, y0 - .02 + s * .9, 0), b = k.p3(w[0] + s * .4, w[1] - .02 + s * .9, 0); c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(70,52,60,.42)'; c.lineWidth = .05 * b.ppm; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.restore(); } });
   Z('8.rutscht', 'SR.t_haus', k => {
     const x = lerp(7.35, 8.6, clamp(k.t / k.d)), w = [x, 1.3, 0]; 
-    k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 });
-    spur(k, w, 6.4); const r = rohrbach(k, w, { lean: 5, look: [[0, 0, 0], [.6 * k.d, 0, 0], [.65 * k.d, .5, .5]], noblink: true }); sieben(k, r, { weit: 46 }); k.sfx('creak', .05, .35);
+    staender(k); spur(k, w, 6.4); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); const r = rohrbach(k, w, { lean: 5, look: [[0, 0, 0], [.6 * k.d, 0, 0], [.65 * k.d, .5, .5]], noblink: true }); sieben(k, r, { weit: 46 }); k.sfx('creak', .05, .35);
     const b = vorn(A(k, 'blumenmann', Q(k, 5.3, -2.0), bl(k, 25), { emo: 'worried', arms: H.BEIDE(.42, .7) }), 'L', 'R'); for (let i = 0; i < 7; i++) for (const s of ['links', 'rechts']) H.schnur(k, [b, s], ['links', b.gel.L.y + (i - 3) * 13 + 40 + (s === 'links' ? 6 : 0)], { farbe: ['rot', 'gelb', 'blau', 'orange'][(i + (s === 'links' ? 2 : 0)) % 4], dick: .7, zug: .4, nr: i * .6, schatten: 0, vorn: 1, randz: 4 }); H.an(k, b, 'links', 'a_regel_blumenberg', { s: .85, dx: 50, dy: 20, gross: .9 });
   }, { weg: .5, cam: [960, 550, 1.12] });
   Z('9', 'SR.t_quer', k => {
@@ -196,9 +200,9 @@ module.exports = (S, T) => {
     H.du(k, Q(k, 3.3, s - .75), bl(k, 48), { legs: 'walk', freq: 1.1, emo: 'deadpan', arms: 'down', look: [.6, -.4], kopf: 0, schnuere: BROT(k, 3.3, s - .75) });
   }, { weg: .5, cam: [960, 520, 1.06] });
   Z('10.Schnur', 'SR.t_haus', k => {
-    k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); // bleibt allein zurueck
     const weg = Math.max(.7, k.d - .65), sp = Math.min(4, 1.2 + 1.85 * k.t / weg), w = [...Q(k, 5.6, sp), 0], v0 = Q(k, 5.6, .5); // gleitet hinaus, die letzten .6 s ist DU allein
-    spur(k, w, v0[0], v0[1]); { const r = rohrbach(k, w, { emo: 'deadpan', noblink: true, lean: 5 }); sieben(k, r, { weit: 46, ohneRechts: r.gel.R.x > 1900 }); }
+    staender(k); spur(k, w, v0[0], v0[1]); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); // der Kasten bleibt allein zurueck
+    { const r = rohrbach(k, w, { emo: 'deadpan', noblink: true, lean: 5 }); sieben(k, r, { weit: 46, ohneRechts: r.gel.R.x > 1900 }); }
     H.du(k, Q(k, 4.3, -.55), bl(k, 58), { emo: 'deadpan', noblink: true, look: [.5, 0], schnuere: BROT(k, 4.3, -.55) }); k.sfx('creak', .1, .2);
   }, { weg: .5, cam: [860, 550, 1.14] });
 };
