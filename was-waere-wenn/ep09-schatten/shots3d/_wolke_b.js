@@ -71,7 +71,7 @@ module.exports = (S, T) => {
   Z([25, 'weggehen'], 'FW.b_du', k => { nahdu(k, { wiebke: { x: .92 }, du: { emo: 'd22_horcht', noblink: true } }); }, { weg: [.1, .3, 'lin'], cam: [1070, 555, 1.08] });
   Z(26, 'FW.b_du', k => { const m = k.w('Am'); nahdu(k, { du: { emo: 'd22_klein', look: [[0, -.4, -.4], [m - .15, -.4, -.4], [m + .1, -.1, .5]], pitch: [[0, -.2], [m - .15, -.2], [m + .15, .1]] } }); }, { weg: .4, mood: 'keine', cam: [1120, 530, 1.2] });
   // DU zupft am Jackenaermel
-  Z(27, 'FW.b_du', k => { const w = Math.max(0, Math.sin(k.t * 7)) * .07; nahdu(k, { du: { emo: 'd22_horcht', look: [[0, -.1, .6], [.9, -.1, .6], [1.15, -.4, -.4]], pitch: [[0, .15], [.9, .15], [1.2, -.2]], arms: { L: F(-.2, .52 - w, .6, 'grip'), R: F(-.05, .6, .55, 'relax') } } }); }, { weg: [.4, .6, 'lin'], cam: [1100, 560, 1.12] });
+  Z(27, 'FW.b_zwei', k => { const w = Math.max(0, Math.sin(k.t * 7)) * .07; zwei(k, { du: { emo: 'd22_horcht', look: [[0, -.1, .6], [.9, -.1, .6], [1.15, -.4, -.4]], pitch: [[0, .15], [.9, .15], [1.2, -.2]], arms: { L: F(-.2, .52 - w, .6, 'grip'), R: F(-.05, .6, .55, 'relax') } } }); }, { weg: [.1, .3, 'lin'] });   // Groessensprung nach der Nahaufnahme von 26: beide ganz im Bild
   Z(28, 'FW.b_wiebke', k => { nahw(k, { wiebke: { noblink: true } }); }, { weg: .5, cam: [850, 540, 1.18] });
 
   // ---------- 29 bis 31 Hinter der Fahnenstange ----------
