@@ -30,7 +30,7 @@ def s1(t):          # the sheet rattles out, jams on "Schwarz"; the display asks
     ruetteln(D['g'], lambda f: 1 if f < sw else 1.8*math.exp(-abs(f-sw-6)/6)+1.6*math.exp(-abs(f-dk-5)/5), (0, -.02, .741), N=t.N)
     for f in range(1, t.N+1): D['walzen'].rotation_euler = (min(f, sw+12)*.35, 0, 0); D['walzen'].keyframe_insert('rotation_euler', frame=f)
     Mo.set_pose(h, 'haende_tisch', 0, table=.74); Mo.set_pose(h, 'haende_tisch', bl-6, 8, table=.74, lean=9); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', sw+4); Mo.emotion(h, 'geschockt', bl+1, 1.6); Mo.look(h, (0, -.17, .84), 0); Mo.look(h, (.03, -3, e[2]), bl+7)
-    kamera([(1, (.15, -.80, 1.10), (.0, -.17, .800)), (sw+4, (.12, -.72, 1.07), (.0, -.17, .810)), (dk, (.09, -.74, 1.07), (0, -.15, .835)), (bl-2, (.04, -1.06, 1.11), (0, .01, .960)), (t.N, (.02, -.98, 1.11), (0, .02, .985))], 50)
+    kamera([(1, (.15, -.80, 1.10), (.0, -.17, .800)), (sw+4, (.12, -.72, 1.07), (.0, -.17, .810)), (dk, (.09, -.74, 1.07), (0, -.15, .835)), (bl-2, (.04, -1.33, 1.12), (0, .01, .895)), (t.N, (.02, -1.23, 1.12), (0, .02, .908))], 50)
 # ================================================================= money
 def muenzen_(n, r=.30, h=.075): return teilt(muenze_netz(r, h), n, 'muenze')
 def s2(t):          # scales: four cartridges with coins outweigh the printer
@@ -45,7 +45,7 @@ def s2(t):          # scales: four cartridges with coins outweigh the printer
     def bew(f):
         a = math.radians(neig(f)); bg.rotation_euler = (0, -a, 0); c, s = math.cos(a)*A, math.sin(a)*A
         for q, sg in ((L, -1), (R, 1)): q.location = (sg*c, 0, H-1.94+sg*s)
-        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.010; q.rotation_euler = (0, sg*0-v, 0)
+        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.010; q.rotation_euler = (0, -v, 0); q.location = (sg*c+1.94*math.sin(v), 0, H+sg*s-1.94*math.cos(v))
         D['g'].location.z = .05+.22*max(0, math.sin((f-me-4)/9*pi) if me+4 < f < me+13 else 0)
     jedesbild(bew); M_ = muenzen_(12, .19, .05); C = []; PL = [(-.50, .16), (-.17, .02), (.17, .16), (.50, .02)]
     for i, fa in enumerate(('schwarz', 'blau', 'rot', 'gelb')):
@@ -98,15 +98,15 @@ def s6(t):          # the printer is the bait
     studio(s=1.1, mitte=(0, -.1, 1.75), key=.85, fuell=.8); tr, ko = t.wort('Trick'), t.wort('Köder'); import motion as Mo; from actors import eyes
     D = drucker(ablage=False); g = D['g']; bpy.context.view_layer.update(); H = angelhaken(); a = Matrix.Translation((0, 0, 0)); K = math.radians(9)
     g.rotation_euler = (K, 0, 0); S = Matrix.Rotation(K, 3, 'X') @ E_((0, -1.72, .52)); H.location = (0, 0, 0); g.location = E_((0, .36, -.02))-S; sn = schlauch([(0, 0, 2.42), (0, 0, 14)], .018, mat('schnur', '#ffffff', .4, leucht=.3)); G = gruppe([H, g, sn], (0, 0, 0), 'angel'); G.scale = (.1,)*3
-    h = mensch('karim', None, loc=(0, .16)); Mo.idle(h, 0, t.N, seed=4); e = eyes(h); gesichtslicht(e, .9); zi = E_((0, -.10, 2.05))
+    h = mensch('karim', None, loc=(-.065, .16)); Mo.idle(h, 0, t.N, seed=4); e = eyes(h); gesichtslicht(e, .9); zi = E_((0, -.10, 2.05))
     def bew(f):
         z = 1.885+.55*(1-rampe(f, -8, 13))+.05*feder(f, 13, 6, .6)+.03*math.sin(f*.21); 
         if f > ko+2: z += .075*rampe(f, ko+2, ko+5)+.035*feder(f, ko+5, 4, 1.5)
         P_ = E_((0, -.12, z)); sw = math.radians(7)*math.sin(f*.24)*(1-.6*rampe(f, ko, ko+4)); G.rotation_euler = (0, sw, math.radians(12)*math.sin(f*.13+.6)); G.location = P_
     jedesbild(bew); sp = lambda q, z: dict(space='sh', at=(q, -.22, z), dir=(-.12, -.30, 1), palm=(-1, -.1, .1), pole=(.8, -.2, -.6), curl=(14, 18, 22, 26), thumb=(8, 12, 14), thumb_in=6, joints=(1., 1.1, .8), spread=4)
-    Mo.set_pose(h, 'steht', 0, head=(-16, 0, 0)); Mo.set_pose(h, 'steht', ko-3, 6, head=(-20, 0, 0), arm_L=sp(.045, .455), arm_R=sp(.045, .455)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', tr+8, 1.3); Mo.look(h, (0, -.25, 1.95), 0)
+    Mo.set_pose(h, 'steht', 0, head=(-16, 0, 0)); Mo.set_pose(h, 'steht', ko-3, 6, head=(-20, 0, 0), arm_L=sp(.0, .455), arm_R=sp(.0, .415)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', tr+8, 1.3); Mo.look(h, (0, -.25, 1.95), 0)
     z0 = h.rig.location.z; key(h.rig, 'location', [(1, z0), (ko-4, z0), (ko-1, z0-.03), (ko+4, z0+.06), (t.N, z0+.05)], 'weich', 2)
-    kamera([(1, (.10, -2.05, 1.72), (0, 0, 1.70)), (ko-2, (.06, -1.95, 1.72), (0, 0, 1.70)), (t.N, (-.04, -1.85, 1.74), (0, 0, 1.74))], 62)
+    kamera([(1, (.10, -2.05, 1.72), (0, 0, 1.70)), (ko-2, (.06, -1.95, 1.72), (0, 0, 1.70)), (t.N, (-.04, -1.98, 1.74), (0, 0, 1.735))], 62)
 def s7(t):          # cheap, sometimes at a loss: it spits out coins
     studio(s=2.6, mitte=(0, -.5, .6), key=.7, fuell=.7); bi, ve = t.wort('billig'), t.wort('Verlust'); ho = mat('regal', '#e7b273', .45, relief=.12, korn=1.2, fleck=.3, lack=.1); box((9, 3.7, .22), (0, -.15, -.11), ho, .03); box((9, .12, 9), (0, 1.75, 1.), mat('regalwand', '#8fd0ee', .8), 0); box((9, 3.7, .22), (0, -.15, 3.6), ho, .03)
     D = drucker(ablage=False); g = D['g']; g.location = (0, .15, 0); ro = mat('schildrot', '#e3182d', .45); ws = mat('schildweiss', '#ffffff', .5); sz = -1.12; sy = -2.09
@@ -149,7 +149,7 @@ def s8(t):          # conveyor feeds the printer, every bite pays
         o = 0.
         for k in range(-1, 6): fb = ank(k)+2; o = max(o, rampe(f, fb-9, fb-3)*(1-rampe(f, fb+3, fb+5)))
         D['deckel'].rotation_euler = (-math.radians(34*o+4), 0, 0); sq = sum(feder(f, ank(k)+7, 4, 1.4) for k in range(-1, 5) if f >= ank(k)+7 and f < ank(k)+17); D['g'].scale = (1+.012*sq, 1+.012*sq, 1-.028*sq)
-    jedesbild(bew); gx, gy, gz = 1.55, -2.95, -1.09; gl = dreh([(0, 0), (.62, 0), (.68, .06), (.68, 1.05), (.60, 1.18), (.60, 1.32), (.65, 1.36), (.60, 1.38), (.55, 1.32), (.55, 1.16), (.63, 1.03), (.63, .08), (0, .06)], klar('glas', '#f6fcff', .06, .95, '#8fb3c4'), 72, loc=(gx, gy, gz))
+    jedesbild(bew); gx, gy, gz = 1.55, -2.95, -1.09; gl = dreh([(0, 0), (.62, 0), (.68, .06), (.68, 1.05), (.60, 1.18), (.60, 1.32), (.65, 1.36), (.60, 1.38), (.55, 1.32), (.55, 1.16), (.63, 1.03), (.63, .08), (0, .06)], klar('glas', '#fdfeff', .03, .9, '#cfe3ee'), 72, loc=(gx, gy, gz))
     C = muenzen_(17, .25, .07); rg = random.Random(4); R = [(gx+rg.uniform(-.3, .3), gy+rg.uniform(-.3, .3), gz+.08+.052*i, rg.uniform(-.35, .35), rg.uniform(-.35, .35), rg.uniform(0, 6)) for i in range(17)]; st = [-1]*11+[p1-4, p1+4, p1+7, p2+3, p2+5, p2+7]
     def mz(f):
         for c, q, s in zip(C, R, st):
