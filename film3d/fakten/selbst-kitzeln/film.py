@@ -327,8 +327,8 @@ def s8(t):
     p, q = map(Vector, KAM8); kamera([(1, p, q), (N+4, p+Vector((.012, .025, -.018)), q)], 48)
 def s9(t):
     N = t.N; X = labor(t); m = t.wort('viel')+4; sp = t.wort('spät'); T_ = 8; roh = lambda f: math.sin((f-1)*.40) if f > 0 else 0.; ph = lambda f: roh(f) if f < m+2 else roh(m+2); u_ = lambda f: E3(f, m+2, m+7) if f > m+2 else 0; fo = lambda f: roh(f-T_)*(1-u_(f))+(.85+.14*math.sin(f*.9))*u_(f)          # after the twitch the foam hovers clear of the fingertips
-    z = lambda f: 0 if f < m-1 else (E3(f, m-1, m+3)*(.78+.22*math.sin((f-m)*1.3))); v = lambda f: 0 if f < m-1 else E3(f, m-1, m+4)
-    versuch(X, N, ph, fo, lambda f: .042*v(f), lambda f: {i: (.10*math.sin(f*.9+i) if sp-2 < f < m-1 else 0)+(.62+.05*i)*z(f) for i in range(2, 6)}, lambda f: (-.036*v(f)+.004*math.sin(f*2.1)*v(f), .010*v(f)+.004*math.sin(f*1.7)*v(f)), auge=lambda f: 1.0+.25*v(f), schief=lambda f: .22*E3(f, sp, sp+4)*(1-v(f)), ant=lambda f: .10*math.sin((f-T_)*.40)+.5*v(f)*math.sin(f*1.4), wippe=lambda f: .03*math.sin((f-T_)*.40), blick=lambda f: .4)
+    z = lambda f: 0 if f < m+1 else (E3(f, m+1, m+5)*(.78+.22*math.sin((f-m)*1.3))); v = lambda f: 0 if f < m-1 else E3(f, m-1, m+4); hb = lambda f: E3(f, m-4, m+1) if f > m-4 else 0; vh = lambda f: E3(f, m, m+5) if f > m else 0          # the foam lifts off first, then the hand pulls away under it
+    versuch(X, N, ph, fo, lambda f: .042*hb(f), lambda f: {i: (.10*math.sin(f*.9+i) if sp-2 < f < m-1 else 0)+(.62+.05*i)*z(f) for i in range(2, 6)}, lambda f: (-.036*vh(f)+.004*math.sin(f*2.1)*vh(f), .010*vh(f)+.004*math.sin(f*1.7)*vh(f)), auge=lambda f: 1.0+.25*v(f), schief=lambda f: .22*E3(f, sp, sp+4)*(1-v(f)), ant=lambda f: .10*math.sin((f-T_)*.40)+.5*v(f)*math.sin(f*1.4), wippe=lambda f: .03*math.sin((f-T_)*.40), blick=lambda f: .4)
     p, q = map(Vector, KAM8); r_ = Vector((.068, .125, .050)); kamera([(1, p, q), (m-2, p+Vector((.010, .015, -.01)), q), (m+4, r_+Vector((-.03, -.36, .29)), r_), (N+6, r_+Vector((-.02, -.35, .28)), r_)], 48)
 # ------------------------------------------------------------------ s11: robot with bad reception
 def s11(t):

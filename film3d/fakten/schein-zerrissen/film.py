@@ -348,20 +348,23 @@ def ohne_spiegel(L):
     for o in L: o.visible_glossy = False
 def viktor(t, y=.42):
     import motion as Mo; from actors import eyes; h = mensch('viktor', None, loc=(0, y), dreh=0); Mo.idle(h, 0, t.N, seed=3); return h, eyes(h), Mo
-def s5(t):
-    ohne_spiegel(studio(s=.8, mitte=(0, .0, 1.35), key=.42, fuell=.7, kante=.7)); schalter(); h, e, Mo = viktor(t, .60); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (0, -.1, ZT), 0); v = t.wort('vollen'); b = t.wort('Bundesbank'); Mo.emotion(h, 'strahlt', v); Mo.look(h, (0, -2, e[2]-.05), v); gesichtslicht((e[0], e[1], e[2]), .7)
-    A = Blatt('gross'); N = Blatt('ganz', glanz=True); G = handschuhe(); e0 = t.wort('ersetzt')
-    zieh = lambda f: .10*float(glatt(12, 18, f)) if f < 26 else .10*(1-float(glatt(25, v-3, f)))       # way of both gloves
-    ab_ = lambda y: -.14*glatt(.285, .36, y)                                                    # drawer behind the counter
-    def al(f, x, y):       # the piece slides through the slot under the finger tips, is pulled in and drops into the drawer
-        q = float(glatt(-3, 11, f)); w = -.150+.222*q+zieh(f)+.26*float(glatt(16, 21, f))+(y-MITTE); return x-.098, w, ZT+.0012+.0012*np.sin(x*60+y*40+1)+.0010+ab_(w)
-    A.lauf(al)
-    def ne(f, x, y):
-        q = 1-float(glatt(19, 25, f)); r = float(glatt(v-2, v+10, f)); sp = (f-v)*.06; u = x-NB/2; w = y-MITTE; a = math.radians(1+75*r); bi = .010*r*np.cos(u*20+.4)*math.cos((f-v)*.25); dY = w*math.cos(a)+bi; dZ = w*math.sin(a); g = math.radians(-9*r+7*r*math.sin(sp*1.6)); X, dY = u*math.cos(g)-dY*math.sin(g), u*math.sin(g)+dY*math.cos(g); Y = .072+zieh(f)*(f >= 19)+.10*(f < 19)+.26*q-.22*r+dY; return X, Y, ZT+.0030+.0008*np.sin(x*50)+(.105*r)+dZ+ab_(Y)
-    N.lauf(ne)
-    for f in range(1, t.N+1):
-        for g in G: g.location = (0, zieh(f), .010*float(1-glatt(1, 9, f))+.004*float(glatt(v-3, v+3, f))); g.keyframe_insert('location', frame=f)
-    kamera([(1, (.06, -.76, ZT+.42), (0, .10, ZT+.195)), (b, (.03, -.78, ZT+.38), (0, .10, ZT+.195)), (v, (.02, -.80, ZT+.32), (0, .10, ZT+.20)), (t.N, (.0, -.76, ZT+.30), (0, .10, ZT+.195))], 46)
+VY, HZ_ = .50, .040; DAUM = dict(thumb=(-7, 1, 4), thumb_in=-2); FLACH = __import__('_poses').FLAT          # clerk's place behind the counter
+def s5(t):          # his own right hand: pulls the piece in, goes over to the new note that lies ready and slides it out under the glass. Both lie flat all the time
+    import motion as Mo; from actors import eyes; ohne_spiegel(studio(s=.8, mitte=(0, .0, 1.35), key=.42, fuell=.7, kante=.7)); schalter(); v = t.wort('vollen'); b = t.wort('Bundesbank')
+    h = mensch('viktor', None, loc=(0, VY), dreh=0); Mo.idle(h, 0, t.N, seed=3); e = eyes(h); K = Mo._measure(h)['arm']; s = bpy.context.scene
+    hand = lambda x, y, z=HZ_: dict(space='table', at=(-x/K, (y-VY)/K, z), dir=(.10, -1, -.03), palm=(0, .02, -1), pole=(.9, .45, -.5), **FLACH | DAUM)
+    with Mo.batch(h):
+        def ort(f): u = float(glatt(2, 12, f)); w = float(glatt(12, 21, f)); q = float(glatt(21, v+1, f)); return -.02-.085*u+.143*w-.038*q, .150+.070*u-.070*q, HZ_-.0014*(u-q)+.028*math.sin(math.pi*w)
+        for f in [0]+list(range(2, v+4, 2)): Mo.set_pose(h, 'steht_frei', f, blend=2, table=ZT, arm_R=hand(*ort(f+1 if f else 0)))       # many small steps: the path stays flat on the counter
+        Mo.emotion(h, 'freundlich', 0); Mo.look(h, (0, .05, ZT), 0); Mo.emotion(h, 'strahlt', v-1); Mo.look(h, (0, -2, e[2]-.05), v+2)
+    W = {}
+    for f in range(1, t.N+1): s.frame_set(f); bpy.context.view_layer.update(); W[f] = np.array((h.rig.matrix_world @ h.rig.pose.bones['finger3-3.R'].tail)[:]); print('SPITZE', f, W[f].round(4), flush=True) if f % 6 == 1 else 0
+    A = Blatt('gross'); N = Blatt('ganz', glanz=True); wo = lambda f, a, b_: W[int(np.clip(f, a, b_))]
+    lage = lambda x, y, z: ZT+z+.0005*(1+np.sin(x*60+y*40+1))
+    A.lauf(lambda f, x, y: (lambda q: (x-.098+q[0], y-.047+q[1], lage(x, y, .0008)))(wo(f, 1, 12)))
+    N.lauf(lambda f, x, y: (lambda q: (x-NB/2+q[0], y-.047+q[1], lage(x, y, .0022)))(wo(f, 21, t.N)))
+    gesichtslicht((e[0], e[1], e[2]), .7)
+    kamera([(1, (.05, -1.12, ZT+.66), (0, .10, ZT+.165)), (b, (.03, -1.11, ZT+.65), (0, .10, ZT+.165)), (v, (.02, -1.09, ZT+.63), (0, .10, ZT+.165)), (t.N, (.0, -1.07, ZT+.62), (0, .10, ZT+.165))], 44)
 def fetzen(kohle=False):       # small scrap of the note
     b = Blatt('gross', nx=26, ny=60); return b
 def s8(t):

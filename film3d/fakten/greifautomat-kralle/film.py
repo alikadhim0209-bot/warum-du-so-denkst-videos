@@ -178,7 +178,7 @@ def s2(t):                             # nose on the pane, both palms flat on it
     h, Mo = lena_da(t, .55, 0, (('traurig', 0), ('misstrauisch', di-3))); e = Vector(eyes(h)); y = e.y-.040
     Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0)); hd = lambda x, z: dict({f'arm_{s}': griffarm(h, s, (v*x-.028, y+.016, e.z+z), (v*.10, 0, 1), (0, -1, 0), (v*.9, .3, -1), curl=(2, 2, 2, 3), thumb=(4, 4, 4), thumb_in=-14, joints=(.4, .5, .4), spread=9) for s, v in (('L', 1), ('R', -1))})
     Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0), **hd(.130, -.078)); Mo.set_pose(h, 'steht', li, blend=24, lean=3, head=(-3, 0, 0), **hd(.116, -.205)); Mo.look(h, tuple(B(.03, .05, .30)), 0, head=.2); Mo.look(h, (.02, .10, e.z+.32), di-4, head=.35, blend=6)
-    gesichtslicht((0, y, e.z), .55); glanzstreifen(y-.004, e.z); beschlag((-.050, y-.003, e.z-.088), (.075, .055), [(1, .5), (li+4, 1.35), (di-4, .7), (N, .9)])
+    gesichtslicht((0, y, e.z), .55); glanzstreifen(y-.004, e.z); beschlag((-.050, y-.003, e.z-.088), (.075, .055), [(1, .15), (li+4, .45), (di-4, .22), (N, .12)])
     F = Tier(haare=60000)
     def bild(f): F.forme(lambda P: biegen(P, ohr=.22*math.sin(f*.23))); F.e.location = (.066, y-.30, e.z-.235+.002*math.sin(f*.2)); F.e.rotation_euler = (-.05, .10+.03*math.sin(f*.17), .25)
     jedes_bild(bild); bild(1); K = Kralle(False, .5); K.g.location = (-.04, y-.12, e.z+.205); jedes_bild(lambda f: K.stelle(.12+.05*math.sin(f*.3)) or setattr(K.g, 'rotation_euler', (0, .07*math.sin(f*.19), 0)))
@@ -198,15 +198,16 @@ def tafel():                           # back door of the machine: board, two di
         for i in range(11): a = math.radians(-135+27*i); u = (math.sin(a), math.cos(a)); b = box((.0022, .0016, .0085 if i % 5 else .013), (.066+u[0]*.0335, .0002, z+u[1]*.0335), mat('strich', '#1d2a44', .5) if i < 7 else mat('strichrot', '#e8303a', .4), .0004); b.rotation_euler = (0, a, 0); L.append(b)
         k = drehknopf('plastik_rot' if z > 0 else 'plastik_blau'); k.rotation_euler = (math.pi/2, 0, 0); k.location = (.066, .001, z); kn.append(k); L.append(k)
     return L, kn
-def schraubenzieher():                 # tip at the origin, handle along +z
-    return [zyl(.0024, .085, (0, 0, .046), 'stahl', 'z'), box((.0070, .0013, .010), (0, 0, .004), 'stahl', .0004)]+[dreh([(0, .085), (.0060, .086), (.0085, .092), (.0070, .100), (.0110, .112), (.0115, .126), (.0095, .136), (.004, .139), (0, .139)], mat('griffgelb', '#ffc21f', .25, lack=.6), 8)]
+def schraubenzieher():                 # tip at the origin, handle along +z, long enough for the whole fist
+    return [zyl(.0026, .095, (0, 0, .050), 'stahl', 'z'), box((.0070, .0013, .010), (0, 0, .004), 'stahl', .0004)]+[dreh([(0, .080), (.0075, .081), (.0110, .087), (.0095, .097), (.0125, .110), (.0140, .135), (.0135, .165), (.0110, .178), (.005, .183), (0, .183)], mat('griffgelb', '#ffc21f', .25, lack=.6), 10)]
 def s7(t):                             # the operator turns the strength down; hand, screwdriver and dial roll together; the coil beside it gets darker
     be, kr, N = t.wort('Betreiber'), t.wort('Kraft'), t.N; zt = 1.; import props_hand as ph
-    studio(s=.40, mitte=(0, 0, zt), key=.48, kante=.5, fuell=.62); L, kn = tafel(); T = gruppe(L); T.scale = (.82,)*3; T.location = (-.065, 0, zt); T.rotation_euler = (0, 0, math.radians(16)); bpy.context.view_layer.update(); kp = T.matrix_world @ Vector((.066, -.021, .060)); n = (T.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
+    studio(s=.40, mitte=(0, 0, zt), key=.48, kante=.5, fuell=.62); L, kn = tafel(); T = gruppe(L); T.scale = (.82,)*3; T.location = (-.065, 0, zt+.022); T.rotation_euler = (0, 0, math.radians(16)); bpy.context.view_layer.update(); kp = T.matrix_world @ Vector((.066, -.021, .060)); n = (T.matrix_world.to_3x3() @ Vector((0, -1, 0))).normalized()
     ax = (n+Vector((1.0, 0, -.10))).normalized(); S = gruppe(schraubenzieher()); S.rotation_mode = 'QUATERNION'; q0 = ax.to_track_quat('Z', 'Y'); mitte = math.radians(55)
-    dreh_ = lambda f: mitte+math.radians(28-108*ein(f, kr-6, kr+13)); weg = lambda f: 1-ein(f, be-12, be+2); da = lambda f: (ax*.045+Vector((.05, 0, .01)))*weg(f)
-    auf = (Vector((0, 0, 1))-ax*ax.z).normalized(); vor = ax.cross(auf); vor = vor if vor.y < 0 else -vor; g = lambda z, u, v, r=.0185: tuple(kp+ax*z+(auf*u+vor*v).normalized()*r)   # points on the handle: along the axis, up, towards the camera
-    alt = set(bpy.data.objects); ph.hand({1: g(.112, -.75, .75), 2: g(.106, .95, .30), 3: g(.110, .93, -.36)}, tuple(kp+ax*.215+auf*.030-vor*.004), tuple(-ax), tuple(-auf*.85-vor*.15), side='R', curl={4: (0, 52, 62, 36), 5: (0, 58, 66, 38)}, who='mann', skin_kw=dict(brightness=1.12, tone='light'), sleeve='#24304a', arm=.30); HD = gruppe([o for o in bpy.data.objects if o not in alt and o.parent is None]); HD.rotation_mode = 'QUATERNION'
+    dreh_ = lambda f: mitte+math.radians(28-54*ein(f, kr-6, kr+13)); weg = lambda f: 1-ein(f, be-12, be+2); da = lambda f: (ax*.045+Vector((.05, 0, .01)))*weg(f)
+    auf = (Vector((0, 0, 1))-ax*ax.z).normalized(); vor = ax.cross(auf); vor = vor if vor.y < 0 else -vor
+    alt = set(bpy.data.objects); S.location = kp; S.rotation_quaternion = q0 @ Matrix.Rotation(mitte, 3, 'Z').to_quaternion(); bpy.context.view_layer.update(); al = math.radians(60); fr = -ax*math.cos(al)-auf*math.sin(al)   # palm behind the handle and open to the camera, fingers come round from below, thumb on the neck, forearm to the upper right
+    HA = ph.hand({1: tuple(kp+ax*.091+(auf*.7+vor*.72)*.0125)}, tuple(kp+ax*.124-vor*.036-fr*.080), tuple(fr), tuple(vor), side='R', curl={2: (0, 45, 55, 30), 3: (0, 48, 58, 32), 4: (0, 50, 60, 34), 5: (0, 52, 60, 34)}, who='mann', skin_kw=dict(brightness=1.12, tone='light'), sleeve='#4a7fc0', arm=.30, wander=False); ph.greifen(HA, S, finger=(1, 2, 3, 4, 5), weit=60.); HD = gruppe([o for o in bpy.data.objects if o not in alt and o.parent is None]); HD.rotation_mode = 'QUATERNION'
     def bild(f):
         w = dreh_(f); kn[0].rotation_euler = (math.pi/2, w, 0); S.location = kp+da(f); S.rotation_quaternion = q0 @ Matrix.Rotation(w, 3, 'Z').to_quaternion(); R = Matrix.Rotation(w-mitte, 3, ax); HD.rotation_quaternion = R.to_quaternion(); HD.location = kp+da(f)-R @ kp
     jedes_bild(bild); bild(1)
@@ -254,9 +255,11 @@ def s9(t):                             # eighteen small machines: one claw light
     x0 = -.0425; z1 = .3175; kamera([(1, (x0+.03, -.62, .335), (x0, 0, .322)), (an, (x0+.03, -.70, .335), (x0, 0, .318)), (ei+3, (x0*.7+.02, -.98, .32), (x0*.7, 0, .285)), (ac+8, (.015, -1.70, .28), (0, 0, .232)), (N, (.0, -1.76, .28), (0, 0, .230))], 62)
 def s10(t):                            # perfect aim, weak grip: only a bit of fluff comes up; the hand drops off the stick
     innenlicht(1.05); sc, zi, wn, N = t.wort('schwachem'), t.wort('Zielen'), t.wort('wenig'), t.N; automat(46, frei=((.0, .02, .118), (-.12, .30, .17), (-.03, -.16, .10)), schacht=False, seed=21); K = Kralle(True, .5); F = Tier(haare=90000); x0, y0 = .0, .02; zf = .150
-    pult = box((.66, .20, .03), B(0, YG+.16, .045), mat('pult', '#ff9ac4', .3, lack=.5), .008); zyl(.004, .060, B(-.10, YG+.09, .085), 'stahl'); kn = kugel(.019, B(-.10, YG+.09, .124), 'plastik_rot'); zyl(.026, .008, B(-.10, YG+.09, .062), 'plastik_schwarz'); zyl(.022, .012, B(.09, YG+.09, .064), 'plastik_gelb')
+    pult = box((.66, .20, .03), B(0, YG+.16, .045), mat('pult', '#ff9ac4', .3, lack=.5), .008); st = zyl(.0030, .060, (0, 0, .030), 'stahl'); st = gruppe([st]); st.rotation_mode = 'QUATERNION'; kn = kugel(.0155, (0, 0, 0), 'plastik_rot'); fuss = Vector(B(-.088, YG+.110, .064)); ruh = Vector(B(-.088, YG+.110, .133)); zyl(.026, .008, tuple(fuss-Vector((0, 0, .002))), 'plastik_schwarz'); zyl(.022, .012, B(.09, YG+.09, .064), 'plastik_gelb')
     h, Mo = lena_da(t, .93, -.02, (('freundlich', 0), ('genervt', wn-2))); hand = dict(curl=(38, 44, 50, 54), thumb=(20, 22, 22), thumb_in=30, joints=(.9, 1.1, .8), spread=3); stab = Vector(B(-.10, YG+.105, .146))
-    Mo.set_pose(h, 'steht', 0); A = griffarm(h, 'R', stab, (.06, -.9, -.42), (.05, .42, -1), (-.6, .5, -1), **hand); A2 = griffarm(h, 'R', stab+Vector((-.055, .0, -.050)), (.0, -.95, -.25), (0, .2, -1), (-.6, .5, -1), curl=(8, 10, 12, 14), thumb=(4, 4, 4), thumb_in=6, joints=(.6, .8, .6), spread=5); Mo.set_pose(h, 'steht', 0, arm_R=A); Mo.set_pose(h, 'steht', wn+1, blend=7, arm_R=A2); Mo.look(h, tuple(B(0, 0, .2)), 0); leicht(h)
+    Mo.set_pose(h, 'steht', 0); A = griffarm(h, 'R', stab, (.06, -.9, -.42), (.05, .42, -1), (-.6, .5, -1), **hand); A2 = griffarm(h, 'R', stab+Vector((-.055, .0, -.034)), (.0, -.95, -.25), (0, .2, -1), (-.6, .5, -1), curl=(8, 10, 12, 14), thumb=(4, 4, 4), thumb_in=6, joints=(.6, .8, .6), spread=5); Mo.set_pose(h, 'steht', 0, arm_R=A); auf = lambda v: griffarm(h, 'R', stab+Vector(v), (.03, -.95, -.30), (.02, .3, -1), (-.6, .5, -1), curl=(24, 28, 32, 34), thumb=(6, 6, 6), thumb_in=10, joints=(.7, .9, .7), spread=5)
+    for q, bl, a in ((1, 3, auf((0, 0, .055))), (4, 4, auf((-.070, -.005, .040))), (8, 5, A2)): Mo.set_pose(h, 'steht', wn+q, blend=bl, arm_R=a)     # up, aside, down: never through the ball
+    Mo.look(h, tuple(B(0, 0, .2)), 0); leicht(h)
     Z = lambda f: float(kurve([(1, .40), (3, .395), (zi-9, zf+.0615), (zi+3, zf+.0615), (N+3, .42)], f)[0]); T = [offen(q) for q in np.linspace(0, 14, 57)]
     def zu(f):
         if f < zi-9: return .12+.05*math.sin(f*.3)
@@ -267,6 +270,9 @@ def s10(t):                            # perfect aim, weak grip: only a bit of f
     def extra(f):
         v = ein(f, zi, zi+4)*0+float(f > zi+6); FL.location = K.g.location+Vector((0, 0, -.092)); FL.scale = (v*1.25,)*3; FL.rotation_euler = (0, .2*math.sin(f*.4), f*.05); s = (1+.12*math.sin(f*.6))*(1-ein(f, zi+1, zi+5))*ein(f, 0, 5); zl.scale = (max(s, .001),)*3; u(f)
     u = lichtpunkte(K, [(1, .35), (N, .3)], 9); wert(kupfer(), 'strom', [(1, .06), (N, .03)])
+    def hebel(f):                      # the stick follows the small movements of the hand, springs back when it is let go
+        v = Vector(kurve([(1, (-.0057, .0013, -.0044)), (13, (-.0035, .0017, -.0028)), (29, (0, 0, 0)), (45, (.0007, -.0022, .0005)), (wn+1, (-.0003, -.0030, -.0014))], f)); u = ein(f, wn+3, wn+5); q = ruh+v*(1-u)+Vector((federn(f, wn+4, .006, 1.5, 3), 0, 0)); a = q-fuss; kn.location = q; st.location = fuss; st.rotation_quaternion = a.to_track_quat('Z', 'Y'); st.scale = (1, 1, (a.length-.006)/.060)
+    jedes_bild(hebel); hebel(1)
     def fuchs(f): w = ein(f, zi+2, zi+8); return dict(welt=B(x0, y0, zf+.002*w*(1-ein(f, zi+10, zi+16))), dreh=(-16-3*w*math.cos(f*.4), 6*w*math.sin(f*.45), 3), ohr=.35*w*math.sin(f*.45), raus=0)
     Spiel(K, F, lambda f: (B(x0, y0, Z(f)), (0, .03*math.sin(f*.22)*(1-ein(f, zi-12, zi-4)))), zu, fuchs, extra)
     def cam(f): z = kurve([(1, .285), (zi-6, .20), (zi+4, .20), (N, .315)], f)[0]; return B(-.035, -.47, z+.36), B(-.012, .040, z-.052), B(0, 0, z)
