@@ -1,0 +1,4 @@
+glb/*, tex/{grey-oak,walnut,terrazzo,leather}_* : Poly Haven (polyhaven.com), CC0 1.0, from npm package fitout-assets 1.2.0 (Meshopt-decoded, textures unpacked)
+tex/{Carpet011,OfficeCeiling001,Fabric019}_* : ambientCG.com, CC0 1.0, from npm package com.mavrodiev.asset-library 1.4.0
+tex/aussicht_*.exr : own renders (make_aussicht.py) of the procedural houses of lib/world.py
+gen/* : own drawings (make_tex.py), invented texts; lettering drawn with Inter, Carlito, Caladea and Caveat (SIL OFL fonts, font files not included)
