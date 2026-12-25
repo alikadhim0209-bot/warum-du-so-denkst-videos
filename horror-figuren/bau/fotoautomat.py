@@ -68,7 +68,7 @@ def bob(f, farbe, seed=9):
 
 def oberteil(f, farbe, dick, falten, hals=-.02, mu=None, bis=1.90):
     def m(V):
-        ok = region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.45) & (V[:, 1] > f.g('Hips')[1] - .75) | region(f, 'Arm', ab=.55)
+        ok = region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', ab=.45) & (V[:, 1] > f.g('Hips')[1] - .30) | region(f, 'Arm', ab=.55)
         for s in ('Left', 'Right'): e, h = f.g(s + 'ForeArm'), f.g(s + 'Hand'); u = h - e; ok |= region(f, s + 'Arm', s + 'ForeArm', ab=.5) & ((V - e) @ u/(u @ u) < bis - 1)
         return ok & (V[:, 1] < f.g('Neck')[1] + hals)
     f.huelle(m, lambda P: dick + .12*stufe(-P[:, 1], -f.g('Hips')[1] - .4, -f.g('Hips')[1] + .5), farbe, glatt=6, falten=falten, mu=mu); return f.teile['kleidung'][-1]
@@ -105,6 +105,25 @@ def naht(f):   # Hals ohne Loch: am Kragenrand nichts weglassen, Kopf- und Rumpf
         S = W.copy(); n = np.ones(len(W)); np.add.at(S, E[:, 0], W[E[:, 1]]); np.add.at(S, E[:, 1], W[E[:, 0]]); np.add.at(n, E.ravel(), 1); W[m] = (S/n[:, None])[m]
     f.W = W
     return f
+def haende(f):
+    """Haende als eigenes, zweimal gerundetes Netz (Loop): glatte Finger statt Ecken, die Naegel sitzen auf der gerundeten Haut"""
+    from figur import koerper, nagelplatte, nagelflaechen
+    from scipy.sparse import csr_matrix
+    T0 = koerper(); ix = [i for i, n in enumerate(f.names) if 'Hand' in n or 'ForeArm' in n]; w = f.W0[:, ix].sum(1); weg = np.zeros(len(f.V), bool); weg[list(f.weg)] = True; m = (w > .5)[T0].all(1) & ~weg[T0].all(1); alt = getattr(f, 'falsch', np.zeros(len(T0), bool)); m &= ~alt; f.falsch = alt | m
+    u, inv = np.unique(T0[m], return_inverse=True); T = inv.reshape(-1, 3); V, W, C = f.V[u], f.W[u], f.hautfarbe[u]; n0 = len(u)
+    for _ in range(2):
+        n = len(V); E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); e, iv, z = np.unique(E, axis=0, return_inverse=True, return_counts=True); iv = iv.ravel(); k = len(T); geg = np.concatenate([T[:, 2], T[:, 0], T[:, 1]]); rand = z == 1; rv = np.zeros(n, bool); rv[e[rand].ravel()] = True
+        A = np.zeros((n, 0)); val = np.zeros(n); np.add.at(val, e.ravel(), 1); be = 1/val*(.625 - (.375 + .25*np.cos(2*np.pi/val))**2); I, J, X = [], [], []
+        dazu = lambda i, j, x: (I.append(np.asarray(i)), J.append(np.asarray(j)), X.append(np.broadcast_to(x, len(np.asarray(i))).astype(float)))
+        inn = np.arange(n)[~rv]; dazu(inn, inn, 1 - (val*be)[inn]); dazu(np.where(rv)[0], np.where(rv)[0], 1.)
+        for a, b in ((0, 1), (1, 0)): q = ~rv[e[:, a]]; dazu(e[q, a], e[q, b], be[e[q, a]])
+        ee = np.arange(len(e)) + n; g = np.where(rand, .5, .375); dazu(ee, e[:, 0], g); dazu(ee, e[:, 1], g); q = ~rand[iv]; dazu(iv[q] + n, geg[q], .125)
+        S = csr_matrix((np.concatenate(X), (np.concatenate(I), np.concatenate(J))), shape=(n + len(e), n)); V, W, C = S @ V, S @ W, S @ C; a, b, c = iv[:k] + n, iv[k:2*k] + n, iv[2*k:] + n; i, j, q = T.T; T = np.vstack([np.stack(x, 1) for x in ((i, a, c), (a, j, b), (c, b, q), (a, b, c))])
+    N = normalen(V, T); N /= np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); f.dazu('haende', Teil(V, T, C, W, N=N, kante=1)); wo = {x: i for i, x in enumerate(u.tolist())}
+    for _, I, q in nagelflaechen():
+        if not all(x in wo for x in I.tolist()): continue
+        i = [wo[x] for x in I.tolist()]; f.dazu('naegel', nagelplatte(V[i], N[i], W[i], q, hexc(f.f['nagel']), hexc(f.f['nagelrand'])))
+    return f
 def fein(t):   # jedes Dreieck in vier teilen
     E = np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1); u, inv = np.unique(E, axis=0, return_inverse=True); inv = inv.ravel(); n = len(t.V); m = len(t.T); a, b, c = inv[:m] + n, inv[m:2*m] + n, inv[2*m:] + n; i, j, q = t.T.T
     for k_ in ('V', 'C', 'W', 'N'):
@@ -119,12 +138,12 @@ def ringel(f, t, farbe, weit=.40):
     for s in ('Left', 'Right'):
         a, e, h = f.g(s + 'Arm'), f.g(s + 'ForeArm'), f.g(s + 'Hand'); arm = t.W[:, [f.kn.index('mixamorig:' + s + x) for x in ('Arm', 'ForeArm')]].sum(1) > .55; u = (e - a)/np.linalg.norm(e - a); v = (h - e)/np.linalg.norm(h - e); q = (t.V - a) @ u; r = np.linalg.norm(e - a) + (t.V - e) @ v; w = np.where(arm, np.where(q < np.linalg.norm(e - a), q, r)/weit, w)
     t.C[np.mod(w, 1) < .40] = hexc(farbe)
-def hose(f, farbe, dick=.09): f.huelle(lambda V: region(f, 'UpLeg', 'Leg', 'Hips', ab=.6) & (V[:, 1] > V[:, 1].min() + .95) & (V[:, 1] < f.g('Hips')[1] + .05), lambda P: dick + .07*stufe(-P[:, 1], -5, -1.5), farbe, falten=.035, glatt=5); bund(f, f.teile['kleidung'][-1], farbe, .035); return f
+def hose(f, farbe, dick=.09): f.huelle(lambda V: region(f, 'UpLeg', 'Leg', 'Hips', ab=.6) & (V[:, 1] > V[:, 1].min() + .95) & (V[:, 1] < f.g('Hips')[1] + .45), lambda P: dick + .07*stufe(-P[:, 1], -5, -1.5), farbe, falten=.035, glatt=5); bund(f, f.teile['kleidung'][-1], farbe, .035); return f
 
 def turnschuh(f, farbe, sohle, kappe, senkel, hoch=.95):
     """Stoffturnschuh: Schaft folgt dem Fuss, Gummisohle mit Streifen, Zehenkappe, Schnuerung"""
     for s in ('Left', 'Right'):
-        V0 = f.V; m = region(f, s + 'Foot', s + 'ToeBase', s + 'Leg', ab=.5); ymin = V0[m, 1].min(); f.huelle(lambda V: region(f, s + 'Foot', s + 'ToeBase', s + 'Leg', ab=.5) & (V[:, 1] < ymin + hoch), .085, farbe, glatt=9, name='schuh'); t = f.teile['schuh'][-1]; bund(f, t, farbe, .035); P = t.V; zv = P[:, 2].max()
+        V0 = f.V; m = region(f, s + 'Foot', s + 'ToeBase', s + 'Leg', ab=.5); ymin = V0[m, 1].min(); f.huelle(lambda V: region(f, s + 'Foot', s + 'ToeBase', s + 'Leg', ab=.5) & (V[:, 1] < ymin + hoch), .10, farbe, glatt=16, name='schuh'); t = f.teile['schuh'][-1]; bund(f, t, farbe, .035); P = t.V; zv = P[:, 2].max()
         q = stufe(P[:, 2], zv - .55, zv - .45)*(P[:, 1] < ymin + .62); t.C = t.C*(1 - q[:, None]) + hexc(kappe)*q[:, None]
         U = P[P[:, 1] < ymin + .42]; c = np.array([U[:, 0].mean(), (U[:, 2].min() + U[:, 2].max())/2]); n = 56; R = []; Fw = np.array([f.W[m & (V0[:, 1] < ymin + .5)].mean(0)])   # Umriss der Sohle
         for i in range(n): a = 2*np.pi*i/n; d = np.array([np.sin(a), np.cos(a)]); R.append(((U[:, [0, 2]] - c) @ d).max())
@@ -137,10 +156,20 @@ def turnschuh(f, farbe, sohle, kappe, senkel, hoch=.95):
             for i in range(n): a, b = j*n + i, j*n + (i + 1) % n; TT += [(a, b, a + n), (b, b + n, a + n)]
         o = len(VV); VV.append((mi[0], yb, mi[1])); CC.append(hexc(sohle)); TT += [(o, (i + 1) % n, i) for i in range(n)]
         VV = np.array(VV); W = np.zeros((len(VV), len(f.kn))); toe = f.g(s + 'ToeBase')[2]; g = stufe(VV[:, 2], toe - .15, toe + .15); W[:, f.kn.index('mixamorig:' + s + 'Foot')] = 1 - g; W[:, f.kn.index('mixamorig:' + s + 'ToeBase')] = g; f.dazu('schuh', Teil(VV, np.array(TT), np.array(CC), W, kante=.9)); 
+        # Zehenkappe: glatte Gummikuppel ueber dem vorderen Schuh, darunter verschwinden die Zehen
+        z0 = zv - .88; cx = mi[0]; vorn = [q_ for q_ in X if q_[1] >= z0]; vorn = np.array(sorted(vorn, key=lambda q_: np.arctan2(q_[0] - cx, q_[1] - z0))); vorn = np.vstack([[vorn[0][0], z0], vorn, [vorn[-1][0], z0]]); hz = np.linspace(z0, zv, 7); hh = np.array([P[abs(P[:, 2] - h_) < .12][:, 1].max() if (abs(P[:, 2] - h_) < .12).any() else ymin + .3 for h_ in hz]); hh = np.maximum.accumulate(hh[::-1])[::-1] + .065; KV = []; KT = []; nk = len(vorn); mk = 11
+        for j in range(mk):
+            w_ = np.pi/2*j/(mk - 1); g_ = np.cos(w_)**.55 if j < mk - 1 else 0.
+            for q_ in vorn: xz = np.array([cx, z0]) + (q_ - [cx, z0])*g_*1.012; KV.append((xz[0], yb + .24 + (np.interp(xz[1], hz, hh) - yb - .24)*np.sin(w_)**.8, xz[1]))
+        for j in range(mk - 1):
+            for i in range(nk - 1): a = j*nk + i; KT += [(a, a + 1, a + nk), (a + 1, a + nk + 1, a + nk)]
+        KV = np.array(KV); KT = np.array(KT); KN = normalen(KV, KT)
+        if (KN*(KV - [cx, yb, z0])).sum() < 0: KT = KT[:, ::-1]
+        KW = np.zeros((len(KV), len(f.kn))); g = stufe(KV[:, 2], toe - .15, toe + .15); KW[:, f.kn.index('mixamorig:' + s + 'Foot')] = 1 - g; KW[:, f.kn.index('mixamorig:' + s + 'ToeBase')] = g; f.dazu('schuh', Teil(KV, KT, np.tile(hexc(kappe), (len(KV), 1)), KW, kante=.7))
         for i in range(6):   # Schnuerung quer ueber den Spann
-            z = zv - .80 - i*.17; q = P[(abs(P[:, 2] - z) < .10)]; x0 = q[np.argmax(q[:, 1]), 0]; pts = []
-            for dx in np.linspace(-.20, .20, 9): r = q[abs(q[:, 0] - x0 - dx) < .07]; pts.append((x0 + dx, (r[:, 1].max() if len(r) else np.nan), z + (dx*.35 if i % 2 else -dx*.35)))
-            pts = np.array(pts); g = ~np.isnan(pts[:, 1]); pts[:, 1] = np.interp(pts[:, 0], pts[g, 0], pts[g, 1]) + .028; v, tt = rohr(pts, .026, 6); w = np.array([t.W[np.argmin(((t.V - p)**2).sum(1))] for p in v]); f.dazu('schuh', Teil(v, tt, np.tile(hexc(senkel), (len(v), 1)), w, kante=.5))
+            z = zv - .98 - i*.15; q = P[(abs(P[:, 2] - z) < .10)]; x0 = q[np.argmax(q[:, 1]), 0]; pts = []
+            for dx in np.linspace(-.13, .13, 9): r = q[abs(q[:, 0] - x0 - dx) < .07]; pts.append((x0 + dx, (r[:, 1].max() if len(r) else np.nan), z + (dx*.35 if i % 2 else -dx*.35)))
+            pts = np.array(pts); g = ~np.isnan(pts[:, 1]); pts[:, 1] = np.interp(pts[:, 0], pts[g, 0], pts[g, 1]) + .012; pts[:, 1] = np.convolve(np.pad(pts[:, 1], 1, 'edge'), [.25, .5, .25], 'valid'); v, tt = rohr(pts, .026, 6); w = np.array([t.W[np.argmin(((t.V - p)**2).sum(1))] for p in v]); f.dazu('schuh', Teil(v, tt, np.tile(hexc(senkel), (len(v), 1)), w, kante=.5))
     return f
 
 @sf
@@ -162,13 +191,14 @@ REISS = [.05, .10, .17, .15]   # so weit gehen die vier Muender zusaetzlich auf 
 def reissen(v):
     x, y, z = v.T; d = np.zeros(len(v))
     for i, yy in enumerate(YM): a = AUF[i]; b = [.20, .27, .30, .30][i]; ym = yy - .30 - a*.55 + [.05, .10, .07, 0][i]*np.minimum(abs(x)/b, 1.2)**2; w = .012 + .36*np.clip(abs(x)/(b*1.05), 0, 1.15)**3 + .30*stufe(-z, -.62, -.2); d -= REISS[i]*2*stufe(ym - y, -w, w)
-    return np.stack([0*d, d, 0*d], 1)
+    return np.stack([0*d, d*np.clip((y - 3.0)/1.7, 0, 1), 0*d], 1)
 def gestaltkopf(f):
     from skimage.measure import marching_cubes
-    g = .026; xs = np.arange(-1.12, 1.13, g); ys = np.arange(3.95, 9.95, g); zs = np.arange(-.75, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
+    g = .026; xs = np.arange(-1.12, 1.13, g); ys = np.arange(2.9, 9.95, g); zs = np.arange(-1.45, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
     sm = lambda a, b, r: (lambda h: b*(1 - h) + a*h - r*h*(1 - h))(np.clip(.5 + .5*(b - a)/r, 0, 1)); sx = lambda a, b, r: -sm(-a, -b, r)
     el = lambda cx, cy, cz, rx, ry, rz, xx=X: (lambda q: (q - 1)*min(rx, ry, rz))(np.sqrt(((xx - cx)/rx)**2 + ((Y - cy)/ry)**2 + ((Z - cz)/rz)**2))
     t = (Y - 5.10)/(9.65 - 5.10); br = np.interp(t, [0, .12, .5, .9, 1], [.50, .66, .70, .70, .60]).astype(np.float32); q = np.sqrt((X/br)**2 + ((Z - .35)/(br*1.22))**2); yk = np.maximum(np.maximum(4.75 - Y, Y - 9.25), 0); d = np.sqrt(np.maximum(q - 0, 0)**2 + (yk/.50)**2)*br - br   # langer Schaedel, oben und unten rund
+    hv = np.clip((4.95 - Y)/1.9, 0, 1); d = sm(d, np.maximum(np.sqrt((X/(.50 + .10*hv))**2 + ((Z - .42 + 1.15*hv)/(.56 - .06*hv))**2)*.52 - .52, np.maximum(Y - 4.9, 3.0 - Y)), .22)   # Kehle: das Kinn geht in den Hals ueber
     d += .012*np.sin(X*9 + Y*5 + Z*4)*np.sin(Y*7 - X*4)
     for i, y in enumerate(YM):
         s = 1 + .10*i; zf = .98 if i < 3 else .95
@@ -232,14 +262,14 @@ def gestaltkopf(f):
 @sf
 def gestalt():
     f = Figur(dict(name='Die Gestalt', id='fotoautomat.gestalt', makro=dict(gender=.7, age=.8, muscle=.2, weight=.10, height=.88), strecken=dict(Neck=1.1, ForeArm=1.30, HandIndex1=1.35, HandIndex2=1.55, HandIndex3=1.35, HandMiddle1=1.35, HandMiddle2=1.6, HandMiddle3=1.35, HandRing1=1.35, HandRing2=1.55, HandRing3=1.35, HandPinky1=1.35, HandPinky2=1.55, HandPinky3=1.35, HandThumb2=1.4, HandThumb3=1.3), farben=dict(haut='#cfccb6', ringstark=0, nagel='#6b5a34', nagelrand='#4a3b22')))
-    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where(((f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')] > .25) & (f.V[:, 1] > f.g('Neck')[1] - .35)) | ((f.V[:, 1] > f.g('Neck')[1] - .55) & (abs(f.V[:, 0]) < 1.7)))[0]; f.weg |= set(hd.tolist())
+    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where(((f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')] > .25) & (f.V[:, 1] > f.g('Neck')[1] - .35)) | ((f.V[:, 1] > f.g('Neck')[1] - .55) & (abs(f.V[:, 0]) < 1.7)))[0]; f.weg |= set(hd.tolist()); from figur import koerper; f.falsch = np.isin(koerper(), hd).any(1)
     v = f.V; h = f.g('Head'); np.set_printoptions(precision=2); print('Kopfgelenk', h, 'Auge', f.kf.auge)
     f._vers = np.array([0, h[1] - 5.06, h[2] + .36]); n0 = set(f.teile); gestaltkopf(f)
     for n in set(f.teile) - n0:
         for t in f.teile[n]: t.V = t.V + f._vers
-    mantel(f, '#2a2e33', .16, 1.6, .22, mu=['schmutz', '#14120d', 4.0]); return f.kleid('shoes03', ['#121014'])
+    mantel(f, '#2a2e33', .16, 1.6, .22, mu=['schmutz', '#14120d', 4.0]); f.teile.pop('kragen', None); return f.kleid('shoes03', ['#121014'])
 
-def baum(n): p = AUS + 'fa-' + n + '.glb'; SF[n]().fertig(p); return n, os.path.getsize(p)//1024
+def baum(n): p = AUS + 'fa-' + n + '.glb'; haende(SF[n]()).fertig(p); return n, os.path.getsize(p)//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex:
