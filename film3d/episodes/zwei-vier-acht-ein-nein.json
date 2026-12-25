@@ -177,7 +177,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -363,7 +363,7 @@
    ],
    "type": "insert",
    "pause": 0.4,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -603,7 +603,7 @@
    ],
    "type": "insert",
    "pause": 0.8,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -740,7 +740,7 @@
    ],
    "type": "insert",
    "pause": 0.3,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -914,7 +914,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
