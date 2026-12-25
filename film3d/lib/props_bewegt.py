@@ -153,7 +153,7 @@ def _(S, d, rec):
     """a hand pulls the envelope out of the torn lining"""
     U = fest([o for k, L in rec if k == 'kuvert' for o in L]); c = U[0][1].translation; H = schiebehand(c.x+.052, c.y-.040, c.z+.006, 'lena', 24)
     def set_(f):
-        k = 1-aus(f, 0, 27); T = Matrix.Translation((-.003*k, .012*k, -.009*k)) @ um(c, dreh(5*k, (0, 0, 1))); setze(U, T); g = ein(f, 30, 52); setze(H, Matrix.Translation((.075*g, -.150*g, .030*math.sin(min(1, g*2.2)*math.pi/2))) @ T)
+        k = 1-aus(f, 0, 27); T = Matrix.Translation((-.003*k, .012*k, -.006*k)) @ um(c, dreh(5*k, (0, 0, 1))); setze(U, T); g = ein(f, 30, 52); setze(H, Matrix.Translation((.075*g, -.150*g, .030*math.sin(min(1, g*2.2)*math.pi/2))) @ T)
     return schritte((0, 30, 3), *weg(30)), set_, None
 @bew(Q.ZV+'s1')
 def _(S, d, rec):

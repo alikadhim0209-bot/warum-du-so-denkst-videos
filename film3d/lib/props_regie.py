@@ -255,7 +255,7 @@ def mantel(S, d, slit=True): return D.ding('mantel_offen')
 @rez(M+'s1', M+'s22')
 def _(S, d):
     D.ding('mantel_offen')
-    if d.get('inhalt') == 'umschlag': img = graphic('karte', text='An den, der\ndiesen Mantel\nkauft', stil='alt', w=1500, h=950, farbe='#e6d3a6', rand=False); u = D.ding('kuvert', img=img, w=.158, h=.100, dick=.003, farbe='#e6d3a6', knick=.5); u.matrix_world = Matrix.Translation((.004, -.028, .0290)) @ Matrix.Rotation(math.radians(-6), 4, 'Z') @ Matrix.Rotation(math.radians(5), 4, 'X')
+    if d.get('inhalt') == 'umschlag': img = graphic('karte', text='An den, der\ndiesen Mantel\nkauft', stil='alt', w=1500, h=950, farbe='#e6d3a6', rand=False); u = D.ding('kuvert', img=img, w=.158, h=.100, dick=.003, farbe='#e6d3a6', knick=.5); u.matrix_world = Matrix.Translation((.004, -.030, .0245)) @ Matrix.Rotation(math.radians(-6), 4, 'Z')
     else: auflegen(D.ding('schluessel_nr', nummer='47'), .004, -.070, yaw=38)
     kam(S, (.042, -.030, .028), .268, 62, 0, 85, .06)
 @rez(M+'s2')
