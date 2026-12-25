@@ -270,7 +270,7 @@ def s10(t):                            # perfect aim, weak grip: only a bit of f
         v = ein(f, zi, zi+4)*0+float(f > zi+6); FL.location = K.g.location+Vector((0, 0, -.092)); FL.scale = (v*1.25,)*3; FL.rotation_euler = (0, .2*math.sin(f*.4), f*.05); s = (1+.12*math.sin(f*.6))*(1-ein(f, zi+1, zi+5))*ein(f, 0, 5); zl.scale = (max(s, .001),)*3; u(f)
     u = lichtpunkte(K, [(1, .35), (N, .3)], 9); wert(kupfer(), 'strom', [(1, .06), (N, .03)])
     def hebel(f):                      # the stick follows the small movements of the hand, springs back when it is let go
-        v = Vector(kurve([(1, (-.0057, .0013, -.0044)), (13, (-.0035, .0017, -.0028)), (29, (0, 0, 0)), (45, (.0007, -.0022, .0005)), (wn+1, (-.0003, -.0030, -.0014))], f)); u = ein(f, wn+2, wn+4); q = ruh+v*(1-u)+Vector((federn(f, wn+3, .006, 1.5, 3), 0, 0)); a = q-fuss; kn.location = q; st.location = fuss; st.rotation_quaternion = a.to_track_quat('Z', 'Y'); st.scale = (1, 1, (a.length-.006)/.060)
+        v = Vector(kurve([(1, (-.0057, .0013, -.0044)), (13, (-.0035, .0017, -.0028)), (29, (0, 0, 0)), (45, (.0007, -.0022, .0005)), (wn+1, (-.0003, -.0030, -.0014))], f)); u = ein(f, wn+3, wn+5); q = ruh+v*(1-u)+Vector((federn(f, wn+4, .006, 1.5, 3), 0, 0)); a = q-fuss; kn.location = q; st.location = fuss; st.rotation_quaternion = a.to_track_quat('Z', 'Y'); st.scale = (1, 1, (a.length-.006)/.060)
     jedes_bild(hebel); hebel(1)
     def fuchs(f): w = ein(f, zi+2, zi+8); return dict(welt=B(x0, y0, zf+.002*w*(1-ein(f, zi+10, zi+16))), dreh=(-16-3*w*math.cos(f*.4), 6*w*math.sin(f*.45), 3), ohr=.35*w*math.sin(f*.45), raus=0)
     Spiel(K, F, lambda f: (B(x0, y0, Z(f)), (0, .03*math.sin(f*.22)*(1-ein(f, zi-12, zi-4)))), zu, fuchs, extra)
