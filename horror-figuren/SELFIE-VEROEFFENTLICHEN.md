@@ -1,6 +1,6 @@
 # „Sie schläft doch neben dir“ (`selfie.mp4`): fertig zum Einplanen
 
-Kurzer Film (1:32), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Noch nichts eingeplant oder hochgeladen.
+Kurzer Film (1:38), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Noch nichts eingeplant oder hochgeladen.
 
 ## Titelbild (Bild ohne Text, zwei Vorschläge)
 1. `titelbilder/selfie-1.jpg`: Das Handy leuchtet um 3:17 Uhr mit Jules Foto, dahinter schläft Jule. **Empfehlung**, weil der Widerspruch sofort zu sehen ist.

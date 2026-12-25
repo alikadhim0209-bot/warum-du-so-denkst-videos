@@ -86,13 +86,15 @@ S(a('E3', -.40), 'stoff', .05, .1, von=.3, bis=1.3, ein=.30, aus=.4, hi=4000); S
 S(a('NICHTS', -.42), 'stoff', .030, .1, von=.9, bis=1.6, ein=.30, aus=.3, hi=2500); S(a('NICHTS', .72), 'atem_frau', .035, .3, von=.35, bis=1.2, ein=.35, aus=.4, hi=2400)
 S(a('SCHNITTE', -.10), 'stoff', .11, .1, 'decke', von=.3, bis=1.5, ein=.20, aus=.4, hi=3500); S(a('SCHNITTE', .10), 'atem_frau', .085, .2, 'decke', von=.35, bis=1.3, ein=.15, aus=.3, hi=3000); S(a('SCHNITTE', 1.0), 'atem_frau', .075, .2, 'decke', von=2.6, bis=3.7, ein=.15, aus=.3, hi=3000)
 # ---- Dein Foto
-for q in (w('J1', 3, -.10), w('J1', 9, -.10)): schlag(q, .30)
+schlag(w('S0', 6, -.18), .24); schlag(w('S0', 12, -.05), .34); S(w('S0', 12, .05), 'turm_eisen_knarrt', .035, 0, von=.4, bis=1.0, tempo=.8, hi=2600); S(a('S1', -.20), 'stoff', .10, .2, von=.2, bis=1.4, aus=.3)
 schlag(a('GESICHT', -.08), .85); S(a('GESICHT', -.10), 'schreck', .24, 0, None, von=0, bis=1.25, aus=.10); S(a('GESICHT', .05), 'turm_eisen_knarrt', .05, 0, None, von=.4, bis=1.2, tempo=.7, hi=3000)
-summen(b('GESICHT', .84), .22); S(b('GESICHT', 1.15), 'atem_frau', .05, .3, von=0, bis=1.75, hi=2500, ein=.35, aus=.5)   # leiser Atem traegt in den Anfang zurueck
+S(b('S2', .02), 'atem_frau', .05, .2, von=2.6, bis=3.3, hi=2500, ein=.12, aus=.2)
+schlag(a('BODEN', -.02), .60); S(a('BODEN', .60), 'diele_knarrt', .045, -.2, von=.2, bis=1.4, tempo=.8, hi=2400, ein=.1, aus=.4); S(a('BODEN', 1.7), 'atem_frau', .035, -.2, von=0, bis=2.3, hi=2200, ein=.5, aus=.5)   # unter dem Bett
+summen(b('BODEN', .10), .22); S(b('BODEN', -.05), 'atem_frau', .04, .3, von=0, bis=.85, hi=2500, ein=.3, aus=.3)   # leiser Atem traegt in den Anfang zurueck
 def herz(t0, t1, s0, s1, g0, g1):
     t = t0
     while t < t1 - .1: u = (t - t0)/(t1 - t0); g = g0 + (g1 - g0)*u; S(t, 'herzschlag', g, 0, None, von=0, bis=.26, hi=400, ein=.05); S(t + .20, 'herzschlag', g*.7, 0, None, von=.30, bis=.75, hi=400, ein=.04, aus=.15); t += s0 + (s1 - s0)*u
-herz(a('TIPPT', -.3), VIB[2], .95, .85, .10, .18); herz(a('NICHTS'), LI - .1, .80, .70, .14, .26); herz(a('E8', 2), a('J1', -.2), 1.0, .85, .08, .16); herz(a('J1', 2.3), a('GESICHT', -.2), .82, .66, .12, .24)
+herz(a('TIPPT', -.3), VIB[2], .95, .85, .10, .18); herz(a('NICHTS'), LI - .1, .80, .70, .14, .26); herz(a('E8', 2), a('S0', -.2), 1.0, .85, .08, .16); herz(w('S0', 6), a('GESICHT', -.2), .82, .66, .12, .24); herz(a('S2', .7), b('BODEN', -.5), .95, 1.05, .14, .16)
 # ---- Flaechen und Musik: sehr leise, reisst an den wichtigen Stellen ab
 def flaeche(n, t0, t1, g, ein=.6, aus=.6, **k):
     x = K(n, **k); L = int((t1 - t0)*SR); u = int(.8*SR); y = np.zeros(L + len(x) + u, F4); i = 0; q = raute(x, .8, .8)
@@ -100,11 +102,12 @@ def flaeche(n, t0, t1, g, ein=.6, aus=.6, **k):
     leg(bett, t0, raute(y[:L], ein, aus), g)
 flaeche('drone_dunkel', a('VIB1'), a('E3', -.3), .030, 1.5, .4, hi=420); flaeche('drone_dunkel', a('PINSEL', -.12), a('J0', 1.), .05, .7, 1.2, hi=420)
 flaeche('spannung_steigt', w('E2', 10, -.1), a('E3', -.3), .035, 1., .08, hi=2200); flaeche('drone_dunkel', a('D0'), STILLE, .034, 1.5, .1, hi=420)
-flaeche('spannung_steigt', a('J1', 2.4), a('GESICHT', -.1), .06, 1.2, .03, hi=2600); flaeche('drone_dunkel', a('DREHT'), a('GESICHT', -.08), .035, 1.5, .03, hi=420)
+flaeche('spannung_steigt', w('S0', 6), a('GESICHT', -.1), .06, 1.2, .03, hi=2600); flaeche('drone_dunkel', a('DREHT'), a('GESICHT', -.08), .035, 1.5, .03, hi=420)
+flaeche('drone_dunkel', a('S2', -.05), b('BODEN', .1), .045, .5, .5, hi=420)
 def stueck(n, von, t0, t1, g, ein, aus):
     m = musik(n, von, t1 - t0 + .1); m = filt(m, 45, 5000); h = np.sqrt(oaconvolve((m**2).mean(1), np.hanning(2*SR)/SR, 'same').clip(1e-7)); m = m*((h/np.median(h))**-.6)[:, None]; m /= np.sqrt((m**2).mean()) + 1e-9; L = int((t1 - t0)*SR); m = np.array(m[:L], F4); q, r = int(ein*SR), int(aus*SR); m[:q] *= np.linspace(0, 1, q)[:, None]; m[-r:] *= np.linspace(1, 0, r)[:, None]; i = int(t0*SR); m = m[:N - i]; mus[i:i + len(m)] += m*g
 U = 'The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe.mp3'; G = 'Doppelg_nger__Dark__Unsettling_Horror_Music__Copyright_Safe.mp3'
-stueck(U, 4, .5, a('E2', -.3), .010, 4, .4); stueck(G, 40, a('E2'), a('E3', -.28), .015, 2, .25); stueck(G, 255, a('VIB2', .5), a('GELESEN', .2), .016, 2, .3); stueck(U, 62, a('N2'), STILLE, .017, 1.5, .08); stueck(G, 290, a('SCHNITTE'), a('GESICHT', -.1), .017, 2, .04)
+stueck(U, 4, .5, a('E2', -.3), .010, 4, .4); stueck(G, 40, a('E2'), a('E3', -.28), .015, 2, .25); stueck(G, 255, a('VIB2', .5), a('GELESEN', .2), .016, 2, .3); stueck(U, 62, a('N2'), STILLE, .017, 1.5, .08); stueck(G, 290, a('SCHNITTE'), a('GESICHT', -.1), .017, 2, .04); stueck(U, 62, a('BODEN'), b('BODEN', .3), .016, .6, .5)
 # ---- Mischung: Musik und Raum im Satz weit unter der Stimme, Geraeusche mindestens 9 dB
 sb = lambda x: filt(x.mean(1), 300, 4000); q = lambda x: 20*np.log10(rms(x)); T = np.arange(N)/SR; s1 = sb(st); im = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
 def senke(x, ziel, tief):

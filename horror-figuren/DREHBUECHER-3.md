@@ -130,7 +130,7 @@ Vorlage: nächtliches Schlafzimmer in Blau, Freundin auf dem Boden, Selfie von i
 - *Sie hält dir ihr Handy mit beiden Händen entgegen. Dein Foto füllt das Bild, zuerst nur die Hand. Die Kamera fährt über die Nägel: rot, rot, rot, rot, rot*
 - **Jule:** [whispers] Ich hab dir fünf Nägel lackiert. Und dann war da noch ein Finger.
 - *Genau auf „noch ein Finger“: der sechste, ohne Lack. Er krümmt sich als einziger nach hinten. Die Kamera rutscht vom Finger auf dein lächelndes Gesicht dahinter, eine Sekunde, ohne Ton. Harter Schnitt*
-- *Letztes Bild = erstes Bild: deine Hand am Handy, Jules Selfie, dahinter Jule. Jetzt sieht man die sechs Finger sofort. Schlusstafel höchstens 3 Sekunden, dann Vibration, Schleife*
+- **Schluss seit 25.12. (klarer, Aufnahme `selfie-schluss`):** Nach „noch ein Finger“ sagt Jule, an die Wand gerückt, direkt in die Kamera: „Du bist nicht meine Freundin.“ Dann stumm dein lächelndes Gesicht im Foto. „Wo ist sie?“, ihr Blick rutscht unter dein Bett. Dort die stille Hand im senfgelben Ärmel, fünf Finger, kein Lack, darüber die Schlusstafel. Kurz das erste Bild für die Schleife
 
 Schlusstafel: „Und wo ist die echte?“
 
