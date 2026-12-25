@@ -1,0 +1,4149 @@
+[
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s2",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Meine Bank",
+"zeit": "00:04",
+"status": "verbunden"
+}
+},
+"data": {}
+},
+"note": "Auf dem Display steht 'Meine Bank'. Die Männerstimme kommt aus dem Handy. 'Noch mal' ist der versteckte Hinweis auf den ersten Anruf."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s4",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Angezeigte Nummer",
+"zeilen": [
+"Bank, Filiale am Markt"
+]
+}
+},
+"data": {}
+},
+"note": "Der Laptop des Anrufers: Er legt selbst fest, welche Nummer bei Ruth erscheint. Weil Ruth die Nummer gespeichert hat, zeigt ihr Handy „Meine Bank“. Neutrale Oberfläche, keine echte Bank, kein echtes Programm."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s7",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Ihre TAN",
+"zeilen": [
+"••• •••"
+]
+}
+},
+"data": {}
+},
+"note": "Ruths Banking-App: Die TAN ist da, die Ziffern sind verdeckt. Genau die will er haben."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s8",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Überweisung FREIGEBEN",
+"zeilen": [
+"2.900,00 €",
+"TAN: ••• •••"
+]
+}
+},
+"data": {}
+},
+"note": "Dieselbe App, näher dran: Jetzt liest man, wofür die TAN wirklich ist. Überweisung freigeben, 2.900 Euro. FREIGEBEN muss sofort lesbar sein."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s12",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Herr SANDNER\nKundenberatung"
+}
+},
+"data": {}
+},
+"note": "Der Beweis: das Namensschild auf dem Schreibtisch. Kein Logo, kein Bankname."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s14",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Anrufe heute",
+"zeilen": [
+"10:05  Meine Bank",
+"09:10  Meine Bank"
+]
+}
+},
+"data": {}
+},
+"note": "Die Anrufliste zeigt es: zwei Anrufe von 'Meine Bank' an einem Vormittag."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s16",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Meine Bank",
+"zeit": "01:26",
+"status": "Lautsprecher an"
+}
+},
+"data": {}
+},
+"note": "Das Handy liegt auf dem Schreibtisch, Lautsprecher an. Gleich hört er sie beide."
+},
+{
+"slug": "bank-anruf-schreibtisch",
+"shot": "s20",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Meine Bank",
+"zeit": "10:09",
+"status": "ruft an"
+}
+},
+"data": {}
+},
+"note": "Sandner sagt gerade, dass die es wieder versuchen, da leuchtet das Handy auf dem Schreibtisch auf: „Meine Bank“ ruft an. Dabei sitzt die echte Bank direkt daneben."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s2",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "kueche",
+"data": {
+"zustand": "offen"
+},
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "PLATZ 1 in London",
+"zeilen": [
+"Der Schuppen",
+"AUSGEBUCHT"
+]
+}
+}
+},
+"note": "Der stumme Beweis zum ersten Satz: Der Schuppen steht auf Platz 1 und ist ausgebucht. Kein Logo, kein Portalname."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s3",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"size": "a4",
+"beilage": "stift"
+},
+"graphic": {
+"kind": "rechnung",
+"data": {
+"items": [
+[
+"Bewertung ★★★★★",
+"10 £"
+],
+[
+"Bewertung ★★★★★",
+"10 £"
+],
+[
+"Bewertung ★★★★★",
+"10 £"
+]
+],
+"summe": "30 £"
+}
+}
+},
+"note": "Rückblende: Er hat Lob gegen Geld geschrieben. Jede erfundene Bewertung zehn Pfund."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s5",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"finger": "tippt auf hochladen"
+},
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "alter schmaler Gartenschuppen aus dunklem Holz, schiefe Tür, daneben Gießkanne und zwei Klappstühle, grüner Garten, graues Tageslicht, keine Person, keine Schrift"
+}
+}
+},
+"note": "Das soll ein Restaurant sein: ein alter Holzschuppen im Garten."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s6",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "kueche",
+"data": {
+"zustand": "offen"
+},
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "PLATZ 18.149",
+"zeilen": [
+"Der Schuppen",
+"von 18.149"
+]
+}
+}
+},
+"note": "Erste Stufe der Rangleiter: ganz unten, Platz 18.149."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s7",
+"insert": {
+"kind": "teller_salat",
+"variant": "rasierschaum",
+"surface": "kueche",
+"data": {
+"inhalt": "kleines braunes Törtchen mit hoher weißer Schaumhaube und einem Minzblatt, kein Salat",
+"daneben": "schlichte weiße Sprühdose ohne Marke, Etikett zeigt die Grafik",
+"hand": "jonas"
+},
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "RASIERSCHAUM"
+}
+}
+},
+"note": "Kein Salat! Schicker Teller mit braunem Törtchen und weißer Haube, direkt daneben die Dose: Die Sahne ist Rasierschaum."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s8",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"finger": "scrollt"
+},
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Der Schuppen ★★★★★",
+"zeilen": [
+"„Dieses Törtchen!“",
+"„Ein Traum!“"
+]
+}
+}
+},
+"note": "Erfundenes Lob von Freunden, groß lesbar. Fünf Sterne für ein Essen, das es nie gab."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s9",
+"insert": {
+"kind": "handy",
+"variant": "altes Tastenhandy",
+"surface": "holztisch",
+"data": {
+"vibriert": true
+},
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Unbekannt",
+"zeit": "11:02",
+"status": "ruft an"
+}
+}
+},
+"note": "Das billige Tastenhandy leuchtet auf und klingelt. Zum ersten Mal ruft jemand Fremdes an."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s13",
+"insert": {
+"kind": "papier",
+"variant": "notizblock",
+"surface": "holztisch",
+"data": {
+"size": "zettel",
+"beilage": "stift",
+"daneben": "altes Tastenhandy"
+},
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Fr: AUSGEBUCHT\nSa: AUSGEBUCHT\nSo: AUSGEBUCHT"
+}
+}
+},
+"note": "Jeder Tag ist angeblich voll. Der Stift streicht, das Telefon klingelt weiter."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s14",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "kueche",
+"data": {
+"zustand": "offen"
+},
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "PLATZ 156",
+"zeilen": [
+"Der Schuppen",
+"AUSGEBUCHT"
+]
+}
+}
+},
+"note": "Zweite Stufe der Rangleiter, exakt gleicher Bildausschnitt wie bei Platz 18.149."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s15",
+"insert": {
+"kind": "laptop",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"zustand": "offen"
+},
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "PLATZ 1 in London",
+"zeilen": [
+"Der Schuppen",
+"AUSGEBUCHT"
+]
+}
+}
+},
+"note": "Letzte Stufe, gleicher Bildausschnitt: Platz 1. Das Abendlicht zeigt, dass Zeit vergangen ist."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s18",
+"insert": {
+"kind": "paket",
+"variant": "fertiggericht",
+"surface": "kueche",
+"data": {
+"zustand": "flache aufgerissene Pappschachtel mit leerer Plastikschale, ohne Marke",
+"daneben": "feiner weißer Teller mit Nudeln und Kräuterblatt"
+},
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "FERTIGGERICHT 1 £"
+}
+}
+},
+"note": "Die Wahrheit hinter der Küchentür: aufgerissene Pappschachtel ohne Marke, daneben der schön angerichtete Teller."
+},
+{
+"slug": "bestes-restaurant-gibt-es-nicht",
+"shot": "s20",
+"insert": {
+"kind": "laptop",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"zustand": "offen",
+"daneben": "Kopfhörer und kleines Mischpult ohne Marke"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "▶ RESTAURANT-GERÄUSCHE",
+"zeilen": [
+"Besteck",
+"Gläser",
+"Stimmen"
+],
+"name": "DJ"
+}
+}
+},
+"note": "Der DJ übertönt die Mikrowelle: Auf seinem Laptop läuft kein Lied, sondern Restaurantlärm."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s5",
+"insert": {
+"kind": "bilderrahmen",
+"variant": "an_der_wand",
+"surface": "wand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen"
+}
+},
+"data": {}
+},
+"note": "Das Bild allein an der Wand: schlicht, kein Preisschild. Der Zuschauer muss es später wiedererkennen."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s7",
+"insert": {
+"kind": "geld",
+"variant": "scheine",
+"surface": "cafetisch",
+"data": {
+"betrag": 500,
+"daneben": "Kakao-Tasse"
+}
+},
+"note": "Leiter, Stufe eins: fünf Hunderter auf dem Cafétisch, daneben die Kakao-Tasse. Dieser Bildausschnitt kommt dreimal, der Stapel wächst."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s9",
+"insert": {
+"kind": "geld",
+"variant": "scheine",
+"surface": "cafetisch",
+"data": {
+"betrag": 2000,
+"daneben": "Kakao-Tasse"
+}
+},
+"note": "Leiter, Stufe zwei: gleicher Ausschnitt, deutlich mehr Scheine."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s11",
+"insert": {
+"kind": "geld",
+"variant": "scheine",
+"surface": "cafetisch",
+"data": {
+"betrag": 4000,
+"daneben": "Kakao-Tasse"
+}
+},
+"note": "Leiter, Stufe drei: gleicher Ausschnitt, der Stapel ist jetzt dick. Wir sind wieder beim Anfang."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s13",
+"insert": {
+"kind": "bilderrahmen",
+"variant": "klo",
+"surface": "wand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen"
+}
+},
+"data": {
+"wand": "alte rosa Fliesen",
+"daneben": "Klopapierrolle am Halter, gehäkelter Klorollenhut"
+}
+},
+"note": "Genau dasselbe Bild an gekachelter Wand, direkt daneben ein Halter mit Klopapierrolle. Der Witz muss ohne Ton sitzen."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s15",
+"insert": {
+"kind": "bilderrahmen",
+"variant": "rueckseite",
+"surface": "cafetisch",
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "9,99 €"
+}
+},
+"data": {}
+},
+"note": "Beweis: Rückseite des Rahmens, brauner Karton, groß darauf ein Aufkleber mit 9,99 €. Kein Händlername."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s18",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "app_depot",
+"data": {
+"gewinn": "+700 %",
+"datum": "heute",
+"zeilen": [
+"Start: 500 €",
+"Jetzt: 4.000 €",
+"Wert dahinter: 9,99 €"
+]
+}
+},
+"data": {}
+},
+"note": "Übertragung auf die Börse: steigende Kurve auf einem Handy, 500 auf 4.000. Nur ein Bild, kein echter Wert, kein Name."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s19",
+"insert": {
+"kind": "bilderrahmen",
+"variant": "museum",
+"surface": "wand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "anderer abstrakter Druck, selbst gestaltet: bunte weiche Farbflächen, schmaler weißer Rahmen"
+}
+},
+"data": {
+"schild": "Arnhem, 2015",
+"licht": "Museumsstrahler"
+}
+},
+"note": "Ein anderer, neutraler Druck (nicht das Original zeigen) an weißer Museumswand unter einem Strahler, daneben ein kleines Schild: Arnhem, 2015."
+},
+{
+"slug": "bild-ueber-dem-klo",
+"shot": "s20",
+"insert": {
+"kind": "schild",
+"variant": "museumsschild",
+"surface": "wand",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Schätzung eines Besuchers: 2.500.000 €"
+}
+},
+"data": {}
+},
+"note": "Die Zahl groß zum Mitlesen: Schätzung eines einzelnen Besuchers, kein Gebot und kein Kaufpreis."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s1",
+"insert": {
+"kind": "mantel",
+"variant": "",
+"surface": "holztisch",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "An den, der diesen Mantel kauft",
+"handschrift": true
+}
+},
+"data": {
+"farbe": "dunkelgruen",
+"futter_offen": true,
+"inhalt": "umschlag"
+}
+},
+"note": "Alter dunkelgrüner Wollmantel liegt offen, die Futternaht ist ein Stück aufgetrennt, ein vergilbter Umschlag schaut heraus. Gleicher Bildausschnitt wie im letzten Bild (Schleife)."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s2",
+"insert": {
+"kind": "preisschild",
+"variant": "",
+"surface": "holztisch",
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "12 €"
+}
+},
+"data": {
+"hintergrund": "dunkelgruener Wollstoff"
+}
+},
+"note": "Preisschild am Mantelärmel: 12 Euro. Der Mantel ist gebraucht und billig."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s4",
+"insert": {
+"kind": "geld",
+"variant": "",
+"surface": "holztisch",
+"data": {
+"betrag": 500,
+"neben": "umschlag"
+}
+},
+"note": "Der offene Umschlag, daneben zehn Fünfzig-Euro-Scheine aufgefächert auf dem Mantelstoff."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s5",
+"insert": {
+"kind": "schluessel",
+"variant": "",
+"surface": "holztisch",
+"data": {
+"nummer": "47",
+"neben": "brief"
+}
+},
+"note": "Ein einzelner kleiner Schließfachschlüssel mit Nummer 47, daneben der gefaltete Brief. Den Schlüssel muss man sich merken."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "",
+"surface": "holztisch",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+"handschrift": true
+}
+}
+},
+"note": "Vorderseite des Briefs, zittrige Handschrift. Der Sohn hat den Mantel weggegeben, seine Adresse steht darunter."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s10",
+"insert": {
+"kind": "umschlag",
+"variant": "",
+"surface": "holztisch",
+"data": {
+"inhalt": "geld",
+"betrag": 500
+}
+},
+"note": "Das Geld steckt wieder halb im Umschlag, der Schlüssel liegt daneben. Niemand würde etwas merken."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s11",
+"insert": {
+"kind": "klingel",
+"variant": "",
+"surface": "wand",
+"data": {
+"name": "J. Brandt",
+"finger": true
+}
+},
+"note": "Finger auf der Türklingel, Namensschild Brandt. Lena geht trotzdem zu ihm."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s16",
+"insert": {
+"kind": "schluessel",
+"variant": "",
+"surface": "hand",
+"data": {
+"nummer": "47",
+"hintergrund": "dunkelgruener Mantel, Tuer unscharf"
+}
+},
+"note": "Lenas offene Hand mit dem kleinen Schlüssel, Nummer 47 lesbar, dahinter unscharf der grüne Mantel. Kurz ganz still."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s20",
+"insert": {
+"kind": "papier",
+"variant": "",
+"surface": "hand",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "Nimmt er ihn jetzt in den Arm, geben Sie ihm den Schlüssel. Sagt er aber:",
+"handschrift": true
+}
+}
+},
+"note": "Rückseite des Briefs, gleiche Handschrift. Unten bricht der Text beim Wort \"aber\" ab, der Daumen verdeckt den Rest."
+},
+{
+"slug": "brief-im-mantelfutter",
+"shot": "s22",
+"insert": {
+"kind": "mantel",
+"variant": "",
+"surface": "holztisch",
+"data": {
+"farbe": "dunkelgruen",
+"futter_offen": true,
+"inhalt": "schluessel",
+"nummer": "47"
+}
+},
+"note": "Der Mantel liegt wieder da wie im ersten Bild, auf dem offenen Futter jetzt der kleine Schlüssel. Bleibt offen, was Lena tut. Gleicher Ausschnitt wie Bild 1, damit der Film rund läuft."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s4",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+}
+},
+"data": {
+"striche": 24,
+"stil": "bleistift",
+"hand_mit_stift": true
+}
+},
+"note": "Wandkalender mit vier Reihen kleiner Bleistiftstriche. Ruths Hand mit Bleistift setzt gerade den letzten. Offene Frage: Was zählt sie da?"
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s6",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "AUGENARZT",
+"zeilen": [
+"Termin für: Ruth",
+"Grund: Sieht Vögel,",
+"wo keine sind"
+]
+}
+},
+"data": {}
+},
+"note": "Viktors Handy: Terminanfrage beim Augenarzt für Ruth. Verstehen: Er glaubt, mit ihren Augen stimmt etwas nicht."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s10",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "Blick aus einem Küchenfenster auf eine glatte graue Hauswand, Tageslicht, kein Baum, kein Vogel, keine Person"
+}
+},
+"data": {}
+},
+"note": "Der Beweis: Emil hat aus dem Fenster fotografiert. Auf seinem Handy nur eine graue Hauswand. Kein Baum, kein Ast, kein Vogel."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s15",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+}
+},
+"data": {
+"striche": 24,
+"stil": "bleistift"
+}
+},
+"note": "Der Kalender, jetzt ganz nah: vierundzwanzig Striche. Jeder steht für einen Morgen, an dem Viktor nur Mhm gesagt hat. Dazu Ruths Stimme."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s17",
+"insert": {
+"kind": "tassenreihe",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"anzahl": 2,
+"voll": true,
+"farbe": "weiss"
+}
+},
+"note": "Zwei Tassen Kaffee stehen sich auf dem Tisch gegenüber. Stille. Sie hat aufgegeben."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s18",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"display_unten": true
+}
+},
+"note": "Viktors Handy liegt mit dem Display nach unten auf dem Holztisch, daneben seine Hand. Die kleine Geste, die alles dreht."
+},
+{
+"slug": "da-ist-kein-vogel",
+"shot": "s22",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "MÄRZ\n| | | | | |\n| | | | | |\n| | | | | |\n| | | | | |"
+}
+},
+"data": {
+"striche": 24,
+"stil": "bleistift",
+"zeichnung": "kleiner Vogel, einfache Bleistiftzeichnung, unten rechts, groß erkennbar"
+}
+},
+"note": "Derselbe Kalender: vierundzwanzig Striche, dahinter ein kleiner, mit Bleistift gezeichneter Vogel, groß erkennbar. Schleife: Danach zeigt Ruth wieder auf einen Vogel."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s2",
+"insert": {
+"kind": "keksdose",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"offen": true,
+"inhalt": "geldscheine",
+"fuellung": "voll",
+"deko": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 1
+}
+}
+},
+"note": "Ergebnis zuerst: offene, alte Blechdose, randvoll mit Geldscheinen. Daneben auf dem leeren Holztisch ein einziger blauer Schal. Das Schild ist hier NICHT zu sehen."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s4",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"material": "pappe",
+"lehnt_an": "schalstapel",
+"deko": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 30
+}
+},
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "Schals 10 €"
+}
+}
+},
+"note": "Das alte Schild vor vollen Stapeln: viele Schals, alle im gleichen Blau, leicht verschiedene Muster. Nur Ware und Preis."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s9",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"material": "pappe",
+"seite": "rueckseite",
+"lage": "flach",
+"beilage": "filzstift",
+"schrift": "verdeckt",
+"hand": "schreibt"
+}
+},
+"note": "Die leere Rückseite der Pappe liegt auf dem Tisch, ein dicker schwarzer Filzstift setzt gerade an. Was geschrieben wird, bleibt durch Hand und Unschärfe unlesbar."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s10",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"material": "pappe",
+"steht": true,
+"blick": "von_hinter_dem_stand",
+"hintergrund": "gasse_unscharf",
+"deko": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 30
+}
+},
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "Schals 10 €"
+}
+}
+},
+"note": "Ruths Blick von hinter dem Stand: Auf ihrer Seite steht noch immer 'Schals 10 €'. Die neue Schrift zeigt zur Straße, wir sehen sie nicht."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s12",
+"insert": {
+"kind": "geld",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"betrag": 20,
+"scheine": 1,
+"deko": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 29
+}
+}
+},
+"note": "Karims Hand reicht einen einzelnen Zwanziger über die blauen Schals. Man sieht sofort: doppelt so viel wie der Preis."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s15",
+"insert": {
+"kind": "keksdose",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"offen": true,
+"inhalt": "geldscheine",
+"fuellung": "halb",
+"deko": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 8
+}
+}
+},
+"note": "Die Blechdose füllt sich mit Zwanzigern, daneben sind die Stapel deutlich kleiner geworden."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s16",
+"insert": {
+"kind": "mantel",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 1,
+"muster": "einfach_etwas_schief",
+"tisch": "leer"
+}
+},
+"note": "Leerer Holztisch, nur noch ein blauer Schal, sichtbar älter und etwas schief gestrickt. KEIN Mantel: das Textil im Bild ist der gefaltete Schal."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s19",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"material": "pappe",
+"seite": "vorderseite_neu",
+"schrift": "filzstift_handschrift"
+},
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "30 Winter, 30 Schals für meinen Mann.\nBlau wie seine Augen.\nEr friert nicht mehr.\nAber Sie vielleicht."
+}
+}
+},
+"note": "Die Auflösung: Ruth hat das Schild umgedreht, wir lesen den neuen Text groß und vollständig in Filzstift. Ruths Stimme liest ihn vor."
+},
+{
+"slug": "das-schild-am-schalstand",
+"shot": "s22",
+"insert": {
+"kind": "mantel",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"art": "schal_gestrickt_gefaltet",
+"farbe": "dunkelblau",
+"anzahl": 1,
+"muster": "einfach_etwas_schief",
+"nahaufnahme": "schiefe_maschen",
+"hand": "ruth_liegt_auf"
+}
+},
+"note": "Ganz nah am letzten Schal: schiefe Maschen, ein Anfängerstück, deshalb blieb er liegen. Ruths Hand liegt darauf. KEIN Mantel, sondern der Schal."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s2",
+"insert": {
+"kind": "klingel",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeilen": [
+"Lena",
+"Karim",
+"Ruth",
+"Viktor"
+],
+"finger": "kind"
+}
+},
+"note": "Kinderfinger am Klingelbrett mit vier Namen. Verstehen: Er klingelt bei jedem im Haus."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s5",
+"insert": {
+"kind": "schulheft",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Freund gesucht?\nLena: nein\nKarim: nein\nRuth: JA!\nViktor: ???"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Kinderhandschrift, groß lesbar. Hinter Ruth steht JA, hinter Viktor nur Fragezeichen. Kamera gleitet von Ruth zu Viktor."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s6",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "BITTE NICHT KLINGELN!\nViktor"
+}
+}
+},
+"note": "Zettel an Viktors geschlossener Tür. Zwischen den beiden Sätzen klingelt es, dann geht das Schloss."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s14",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "KARTEN\nViktor: 58 Siege\nHelga: 61 Siege"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Der leise Beweis: Spielstand in Handschrift. Helga führt, obwohl sie nicht mehr da ist. Kamera fährt auf Helgas Zahl."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s16",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "16:00"
+}
+},
+"note": "Wanduhr genau auf vier Uhr. Verstehen: neuer Tag, gleiche Zeit."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s21",
+"insert": {
+"kind": "schulheft",
+"variant": "abend",
+"surface": "holztisch",
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Viktor + Ruth ✓\n\nMorgen:\nHaus Nr. 9"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Haken hinter Viktor und Ruth, darunter schon das nächste Ziel: das Nachbarhaus."
+},
+{
+"slug": "der-junge-der-klingelt",
+"shot": "s22",
+"insert": {
+"kind": "klingel",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeilen": [
+"Kern",
+"Vogt",
+"Aydin"
+],
+"finger": "kind"
+}
+},
+"note": "Anderes Klingelbrett mit neuen Namen, also ein anderes Haus. Kinderfinger kurz vor dem Knopf. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s3",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"size": "a4",
+"stift": true
+},
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "LAGER UMGERÄUMT\nJonas: 200 Kartons\nLena: 200 Kartons"
+}
+}
+},
+"note": "Der Beweis für später: gleiche Arbeit, gleiche Zahl. Jonas 200, Lena 200."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s5",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Jonas\n500 €"
+}
+},
+"data": {
+"inhalt": "geld",
+"betrag": 500,
+"hand": "viktor"
+}
+},
+"note": "Viktors Hand schiebt einen Umschlag über den Tisch. Groß lesbar: Jonas, 500 €. Scheine schauen heraus."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s8",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Lena\n1.500 €"
+}
+},
+"data": {
+"inhalt": "geld",
+"betrag": 1500,
+"hand": "lena"
+}
+},
+"note": "Lenas Umschlag, deutlich dicker. Groß lesbar: Lena, 1.500 €. Dreimal so viel wie bei Jonas."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s9",
+"insert": {
+"kind": "uhr",
+"variant": "stoppuhr",
+"surface": "schreibtisch",
+"data": {
+"art": "digital",
+"zeit": "00:11"
+}
+},
+"note": "Eine Stoppuhr bleibt bei 00:11 stehen. So lange dauerte die Freude."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s13",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"anzahl": 2,
+"inhalt": "geld",
+"beschriftung": [
+"Jonas 500 €",
+"Lena 1.500 €"
+],
+"anordnung": "nebeneinander"
+}
+},
+"note": "Beide Umschläge liegen wieder beim Chef, nebeneinander: Jonas 500 €, Lena 1.500 €. Auch Lena will ihr Geld so nicht."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s14",
+"insert": {
+"kind": "teller_salat",
+"variant": "tag",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "AFFE 1"
+}
+},
+"data": {
+"inhalt": [
+"eine Gurkenscheibe"
+],
+"daneben": "kleiner grauer Stein",
+"teller": "klein, weiss"
+}
+},
+"note": "Kleiner Teller mit Schildchen AFFE 1: ein grauer Stein, dafür eine Scheibe Gurke. Ein einfacher Tausch."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s15",
+"insert": {
+"kind": "teller_salat",
+"variant": "tag",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "AFFE 2"
+}
+},
+"data": {
+"inhalt": [
+"eine grüne Weintraube"
+],
+"daneben": "kleiner grauer Stein",
+"teller": "klein, weiss"
+}
+},
+"note": "Gleicher Teller, gleicher Stein, Schildchen AFFE 2: Hier liegt eine Weintraube."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s16",
+"insert": {
+"kind": "teller_salat",
+"variant": "tag",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "AFFE 1"
+}
+},
+"data": {
+"inhalt": [
+"eine Gurkenscheibe"
+],
+"zustand": "Teller weggeschoben, Gurke liegt daneben auf dem Tisch",
+"teller": "klein, weiss"
+}
+},
+"note": "Wieder AFFE 1: Die Gurke liegt verschmäht neben dem Teller."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s17",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"anzahl": 2,
+"inhalt": "geld",
+"beschriftung": [
+"Jonas 500 €",
+"Lena 1.500 €"
+],
+"anordnung": "nebeneinander",
+"daneben": [
+"eine Gurkenscheibe",
+"eine grüne Weintraube"
+]
+}
+},
+"note": "Der Vergleich in einem Bild: Neben Jonas' Umschlag liegt die Gurkenscheibe, neben Lenas die Weintraube. Gleiches Gefühl, gleicher Grund."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s18",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {},
+"graphic": {
+"kind": "email",
+"data": {
+"von": "Zentrale",
+"betreff": "Bonus Filialleiter",
+"text": "Viktor: 5.000 €",
+"zeit": "10:42"
+}
+}
+},
+"note": "Viktors Bildschirm: Jetzt bekommt er selbst einen Bonus. Groß lesbar: Viktor, 5.000 €."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s20",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"ausschnitt": "nah"
+},
+"graphic": {
+"kind": "email",
+"data": {
+"von": "Zentrale",
+"betreff": "Bonus Filialleiter",
+"text": "Viktor: 5.000 €\nBrandt: 15.000 €",
+"zeit": "10:42"
+}
+}
+},
+"note": "Dieselbe Mail, weiter unten: Kollege Brandt bekommt 15.000 €. Wieder dreimal so viel, wie vorhin bei Jonas und Lena."
+},
+{
+"slug": "elf-sekunden-bonus",
+"shot": "s22",
+"insert": {
+"kind": "uhr",
+"variant": "stoppuhr",
+"surface": "schreibtisch",
+"data": {
+"art": "digital",
+"zeit": "00:11"
+}
+},
+"note": "Dieselbe Stoppuhr, wieder 00:11. Harter Schnitt zurück auf Jonas mit dem Umschlag."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s1",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Unbekannte Nummer",
+"zeit": "00:41",
+"status": "verbunden"
+}
+},
+"data": {}
+},
+"note": "Großaufnahme in Ruths Hand: Im Display steht 'Unbekannte Nummer', die Stimme nennt sich Kommissar und fragt, ob sie allein ist. Sofort unheimlich."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s4",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
+}
+},
+"data": {}
+},
+"note": "Ruths eigene Notiz: 18.000 Euro abheben, niemandem etwas sagen, oben der Name des Kommissars. Genau diesen Zettel liest später der Fremde."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s8",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Unbekannte Nummer",
+"zeit": "52:12",
+"status": "verbunden"
+}
+},
+"data": {}
+},
+"note": "Der Beweis in ihrer Hand: Der Anruf läuft seit fast einer Stunde, der Kommissar hört mit."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s9",
+"insert": {
+"kind": "geld",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"betrag": 18000
+}
+},
+"note": "Die Geldbündel liegen schon auf dem Tisch. Gleich ist alles weg."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s11",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
+}
+},
+"data": {}
+},
+"note": "Sein Blick über ihre Schulter: derselbe Zettel wie in s4, jetzt halb zerknittert in Ruths linker Hand (das Handy hält sie rechts). Der Name 'Kommissar Demir' ist groß lesbar."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s16",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Unbekannte Nummer",
+"zeit": "54:03",
+"status": "Lautsprecher an"
+}
+},
+"data": {}
+},
+"note": "Das Handy liegt jetzt laut gestellt auf dem Tisch, alle hören mit. Der Anrufer nennt selbst seinen Namen."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s19",
+"insert": {
+"kind": "ausweis",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "DIENSTAUSWEIS\nKriminalpolizei\nKarim Demir"
+}
+},
+"data": {}
+},
+"note": "Der Beweis: Karims Dienstausweis mit demselben Namen, daneben das Handy. Neutral, ohne Wappen und Logo."
+},
+{
+"slug": "falscher-kommissar-zimmer-214",
+"shot": "s20",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Unbekannte Nummer",
+"zeit": "54:19",
+"status": "Lautsprecher an"
+}
+},
+"data": {}
+},
+"note": "Der Anruf läuft weiter, aber der Betrüger sagt nichts mehr."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s1",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Mehl\nKochsalz\nEier",
+"fotos": [
+{
+"produkt": "Mehl",
+"bild": "weiße Papierpackung Mehl ohne Marke",
+"notiz": "DAS!"
+},
+{
+"produkt": "Kochsalz",
+"bild": "schlichte Packung Kochsalz ohne Marke",
+"notiz": "DAS!"
+},
+{
+"produkt": "Eier",
+"bild": "Eierkarton ohne Marke",
+"notiz": "10 Stück"
+}
+],
+"handschrift": "lena"
+}
+},
+"data": {
+"daneben": "Klebestift und Papierschnipsel"
+}
+},
+"note": "Lenas Einkaufszettel: neben jedem Wort klebt ein ausgeschnittenes Produktfoto, dazu \"DAS!\". Eine Einkaufsliste wie für ein Kind, sofort verständlich, auch ohne Ton."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s6",
+"insert": {
+"kind": "paket",
+"variant": "packung",
+"surface": "kueche",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "SPÜLMASCHINENSALZ"
+}
+},
+"data": {
+"form": "Karton ohne Marke",
+"dahinter": "Topf mit Wasser, unscharf"
+}
+},
+"note": "Zweiter Fehlkauf auf der Arbeitsplatte: eine große Packung mit dem Wort SPÜLMASCHINENSALZ, dahinter unscharf ein Topf Nudelwasser."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s7",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Mehl\nRegal 3, unten links\nNICHT Puderzucker!",
+"fotos": [
+{
+"produkt": "Mehl",
+"bild": "weiße Papierpackung Mehl ohne Marke",
+"notiz": "DAS!"
+}
+],
+"handschrift": "lena"
+}
+},
+"data": {}
+},
+"note": "Nah auf einen Eintrag des Zettels: Foto vom Mehl, daneben die genaue Wegbeschreibung. Wichtig als Vergleich: Später sagt Karim selbst Regalnummern auf."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s9",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Lager",
+"zeit": "",
+"status": "ruft an ..."
+}
+},
+"data": {
+"hintergrund": "Kassenband, unscharf"
+}
+},
+"note": "Karims Handy klingelt, groß lesbar: Lager. Die Arbeit ruft an."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s14",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "kassenband",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "",
+"rueckseite": true
+}
+},
+"data": {
+"darauf": "ein Kugelschreiber"
+}
+},
+"note": "Der Zettel liegt umgedreht auf dem Kassenband: leere Rückseite, quer darüber ein Stift. Die Fotos schimmern ganz leicht durch."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s16",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "holztisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "1.",
+"handschrift": "karim"
+}
+},
+"data": {
+"daneben": "ein Kugelschreiber"
+}
+},
+"note": "Das Blatt auf dem Küchentisch. Darauf steht nur \"1.\" und sonst nichts, der Stift liegt daneben."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s20",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "kuechenschrank",
+"surface": "kueche",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "MEHL"
+}
+},
+"data": {
+"inhalt": "leeres Vorratsglas mit Etikett MEHL, daneben Dosen ohne Marke"
+}
+},
+"note": "Offener Küchenschrank: vorne ein leeres Vorratsglas mit dem Etikett MEHL, nur ein Rest Staub am Boden. Das hat bisher nur Lena gesehen."
+},
+{
+"slug": "fotos-auf-dem-einkaufszettel",
+"shot": "s22",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "1. Mehl\nBestand: 0",
+"fotos": [
+{
+"produkt": "Mehl",
+"bild": "leeres Vorratsglas mit Etikett MEHL",
+"notiz": ""
+}
+],
+"handschrift": "karim"
+}
+},
+"data": {}
+},
+"note": "Spiegelbild von Bild 1: gleicher Ausschnitt, aber andere, kantige Handschrift. Aufgeklebt ist ein Foto vom leeren Mehlglas, daneben groß \"Bestand: 0\". Karim macht zu Hause, was er im Lager kann. Harter Schnitt zurück auf Lenas Zettel."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s4",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "cafetisch",
+"graphic": {
+"kind": "rechnung",
+"data": {
+"items": [
+[
+"Salat",
+"12 €"
+],
+[
+"Wasser",
+"4 €"
+],
+[
+"Steak",
+"49 €"
+],
+[
+"Wein",
+"9 €"
+]
+],
+"summe": "74 €"
+}
+}
+},
+"note": "Beweis 1: Salat und Wasser klein, Steak und Wein groß. Summe 74 €."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s5",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "taschenrechner",
+"data": {
+"zeile": "37 − 16",
+"ergebnis": "21 € zu viel"
+}
+}
+},
+"note": "Taschenrechner in Jonas' Hand unter der Tischkante: 37 bezahlt, 16 verbraucht, 21 zu viel."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s8",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "FREITAG\nX  X  X\nX  X  X"
+}
+}
+},
+"note": "Kalender mit sechs angekreuzten Freitagen: Es ist sechsmal passiert."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s13",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Bitte erst zum Schluss bringen!"
+}
+},
+"data": {
+"hintergrund": "aufgeklappte Speisekarte"
+}
+},
+"note": "In Lenas Hand: Der Zettel lag in der Speisekarte, Karim hat nichts gemerkt. Nur diese Zeile ist zu lesen, der Rest ist weggeknickt: Was soll sie bringen?"
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s14",
+"insert": {
+"kind": "papiertuete",
+"variant": "abend",
+"surface": "cafetisch",
+"data": {
+"inhalt": "sechs Essensboxen",
+"anzahl": 6
+}
+},
+"note": "Große Papiertüte wird neben dem leeren Salatteller abgestellt, oben schauen Boxen heraus. Daneben die umgedrehte Rechnung."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s16",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "cafetisch",
+"graphic": {
+"kind": "rechnung",
+"data": {
+"items": [
+[
+"Salat",
+"12 €"
+],
+[
+"Wasser",
+"4 €"
+],
+[
+"Steak",
+"49 €"
+],
+[
+"Wein",
+"9 €"
+],
+[
+"6 × Steak zum Mitnehmen",
+"294 €"
+]
+],
+"summe": "368 €"
+}
+}
+},
+"note": "Beweis 2: dieselbe Rechnung wie immer, nur eine Zeile mehr. Summe 368 €."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s19",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "6 Freitage × 21 € = 126 €"
+}
+}
+},
+"note": "Jonas' kleiner handgeschriebener Zettel neben der Tüte: Sechs Steaks waren keine Laune, die Zahl ist genau ausgerechnet."
+},
+{
+"slug": "halbe-halbe-sechs-steaks",
+"shot": "s20",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "taschenrechner",
+"data": {
+"zeile": "184 − 58",
+"ergebnis": "126 €"
+}
+}
+},
+"note": "Karim rechnet auf seinem Handy nach: 184 zahlt er, 58 hatte er selbst. Dieselbe Zahl wie auf dem Zettel."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s2",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Bruder Karim",
+"zeit": "07:00",
+"status": "ruft an"
+}
+},
+"data": {}
+},
+"note": "Display formatfüllend: Bruder Karim ruft an. Kein zweites, laufendes Gespräch auf dem Display. Ohne Ton verständlich: Der Bruder kann nicht schon dran sein."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s3",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "07:00"
+}
+},
+"note": "Küchenuhr an der Wand, genau sieben Uhr: ein festes Ritual."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "karte",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Gute Besserung fürs Knie, Karim! Deine Lena"
+}
+},
+"data": {}
+},
+"note": "Lenas Genesungskarte, handschriftlich, groß lesbar. Sie glaubt jedes Wort."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s7",
+"insert": {
+"kind": "klingel",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeilen": [
+"Lena + Jonas",
+"Ruth",
+"Viktor"
+],
+"finger": "erwachsen"
+}
+},
+"note": "Finger drückt am Hauseingang den Klingelknopf mit dem Schild \"Lena + Jonas\": Besuch."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s11",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Für meinen Bruder Jonas"
+}
+},
+"data": {
+"zustand": "zerknickt, oft in der Hand gehalten"
+}
+},
+"note": "Zerknickter Umschlag in Karims Hand, von Hand beschriftet: Für meinen Bruder Jonas. Beweis, wer er ist. Karim spricht aus dem Off dieses Bildes."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s14",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "06:59"
+}
+},
+"note": "Dieselbe Küchenuhr, eine Minute vor sieben. Wir warten auf den Anruf."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s19",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "tag",
+"surface": "kueche",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Gute Besserung fürs Knie, Karim! Deine Lena"
+}
+},
+"data": {
+"offen": "halb",
+"inhalt": [
+"karte"
+]
+}
+},
+"note": "Offene Küchenschublade: Darin liegt Lenas Karte. Jonas hat sie nie abgeschickt."
+},
+{
+"slug": "handy-klingelt-am-ohr",
+"shot": "s21",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Bruder Karim",
+"zeit": "04:12",
+"status": "verbunden"
+}
+},
+"data": {}
+},
+"note": "Dasselbe Display wie am Anfang, aber jetzt mit laufendem Gespräch: verbunden, vier Minuten."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s1",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+}
+},
+"data": {}
+},
+"note": "Ein Handyfoto füllt das Bild: ein leeres Bett, sonst nichts. Frage: Was ist daran schlimm?"
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s3",
+"insert": {
+"kind": "uhr",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"zeit": "21:07"
+}
+},
+"note": "Lenas eigene Wanduhr zeigt klar 9 Uhr 7 (kleiner Zeiger kurz nach 9, großer kurz nach 1)."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s4",
+"insert": {
+"kind": "kuckucksuhr",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"zeit": "21:00",
+"kuckuck": "draussen"
+}
+},
+"note": "Der Kuckuck ist draußen, das Zifferblatt zeigt genau 9 Uhr, er ruft neunmal (wir hören einen Ausschnitt). Die Uhr geht sieben Minuten nach. Andere Wandfarbe als bei Lena."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s6",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "chat",
+"data": {
+"name": "Jonas",
+"messages": [
+{
+"von": "er",
+"text": "Foto: Hotelzimmer",
+"zeit": "21:08"
+},
+{
+"von": "er",
+"text": "Mein Hotelzimmer, gerade eben. Du fehlst mir.",
+"zeit": "21:08"
+}
+]
+}
+},
+"data": {}
+},
+"note": "Chat mit Jonas, 21:08 Uhr: das Foto und seine Nachricht, seine Stimme liest sie. 'Gerade eben' ist wichtig: Das Foto entstand, während nebenan der Kuckuck rief."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s8",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild, leicht verwackelt wie ein kurzer Film"
+}
+},
+"data": {
+"finger": "auf_bild"
+}
+},
+"note": "Der Finger liegt auf dem Foto, das Bild ruckelt leicht. Zu sehen ist weiter nur das Bett."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s9",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild, naeher heran, leicht verwackelt"
+}
+},
+"data": {
+"finger": "auf_bild"
+}
+},
+"note": "Ganz nah am Handy. Musik weg, erst nach den Worten kommt aus dem Lautsprecher deutlich: Kuckuck."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s12",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "chat",
+"data": {
+"name": "Jonas",
+"messages": [
+{
+"von": "ich",
+"text": "Na? Schön ruhig in deinem Hotel?",
+"zeit": "21:10"
+},
+{
+"von": "er",
+"text": "Totenstill. Ich schlafe gleich ein.",
+"zeit": "21:10"
+}
+]
+}
+},
+"data": {}
+},
+"note": "Lena testet ihn: ihre Stimme liest die Frage, seine die Antwort. Die Lüge schwarz auf weiß."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s13",
+"insert": {
+"kind": "paket",
+"variant": "abend",
+"surface": "holztisch",
+"data": {
+"aufschrift": "JONAS",
+"zustand": "zugeklebter Karton, handbeschriftet"
+}
+},
+"note": "Ein Karton mit seinen Sachen, groß mit JONAS beschriftet."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s15",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "chat",
+"data": {
+"name": "Jonas",
+"messages": [
+{
+"von": "ich",
+"text": "Überraschung, Zimmerservice! Geh mal an die Tür.",
+"zeit": "21:36"
+}
+]
+}
+},
+"data": {}
+},
+"note": "Lenas Nachricht an Jonas, 21:36 Uhr. Die Falle."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s17",
+"insert": {
+"kind": "klingel",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"name": "S. Keller",
+"finger": true
+}
+},
+"note": "Lenas Finger auf der Klingel der Nachbarin (Namensschild S. Keller). Die Nachbarin ist im Bad, deshalb geht er selbst an die Tür."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s20",
+"insert": {
+"kind": "kuckucksuhr",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"zeit": "21:30",
+"kuckuck": "draussen"
+}
+},
+"note": "Die Uhr fällt ihm ins Wort: zur halben Stunde ein einziger Ruf. Zifferblatt halb zehn, in Wahrheit ist es 21:37, wieder sieben Minuten zu spät."
+},
+{
+"slug": "kuckuck-im-hotelfoto",
+"shot": "s22",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "foto",
+"data": {
+"beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild"
+}
+},
+"data": {}
+},
+"note": "Genau dasselbe Bild wie in Einstellung 1, damit der Film nahtlos von vorn beginnt."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s2",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"offen": "halb",
+"inhalt": [
+"laptop"
+],
+"schluessel": "steckt",
+"anhaenger": "rot"
+}
+},
+"note": "Die Schreibtischschublade mit Schloss, darin gut sichtbar ein flacher Laptop ohne Logo. Im Schloss steckt der Schlüssel mit rotem Anhänger. Wer den Schlüssel behält, sagt der Erzähler hier bewusst NICHT: Man sieht es in Bild eins und liest es auf dem Regelblatt."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s4",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"size": "a4"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "NEUE REGEL",
+"zeilen": [
+"Laptops bleiben im Büro.",
+"Ausnahmslos.",
+"Schlüssel nur beim Chef."
+]
+}
+}
+},
+"note": "Die Regel schwarz auf weiß. Auch ohne Ton lesbar."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s7",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "18:00"
+}
+},
+"note": "Bürouhr zeigt genau 18:00. Das Schloss klickt aus dem Off."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s8",
+"insert": {
+"kind": "handy",
+"variant": "abend",
+"surface": "holztisch",
+"data": {
+"beilage": "tasse"
+},
+"graphic": {
+"kind": "anruf",
+"data": {
+"name": "Chef",
+"zeit": "21:40",
+"status": "ruft an"
+}
+}
+},
+"note": "Lenas Handy auf dem Wohnzimmertisch neben einer Teetasse: Anruf vom Chef, 21:40."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s11",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "abend",
+"surface": "schreibtisch",
+"data": {
+"offen": "zu",
+"schluessel": "abgezogen",
+"ausschnitt": "schloss"
+}
+},
+"note": "Die verschlossene Schublade, das leere Schloss ganz groß. Viktors Stimme kommt aus dem Off."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s14",
+"insert": {
+"kind": "tasse",
+"variant": "abend",
+"surface": "holztisch",
+"data": {
+"inhalt": "tee",
+"dampf": true,
+"hand": "lena_stellt_ab"
+}
+},
+"note": "Stille in der Leitung. Lena stellt in aller Ruhe ihre Teetasse ab (dieselbe Tasse wie neben dem Handy bei 21:40). Das Handy bleibt an ihrem Ohr, deshalb nur die Tasse im Bild."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s15",
+"insert": {
+"kind": "schluessel",
+"variant": "abend",
+"surface": "hand",
+"data": {
+"anhaenger": "rot",
+"hintergrund": "sakko"
+}
+},
+"note": "Auf Viktors offener Hand, vor dem dunklen Sakko: der Schlüssel mit dem roten Anhänger aus Bild eins."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s17",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "abend",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "Für morgen. Alles fertig. Schönen Feierabend! Lena"
+}
+},
+"data": {
+"offen": "ganz",
+"inhalt": [
+"laptop",
+"praesentation",
+"zettel"
+],
+"schluessel": "steckt",
+"anhaenger": "rot"
+}
+},
+"note": "Schublade offen, der rote Schlüssel steckt. Auf dem Laptop liegt die ausgedruckte Präsentation, obendrauf groß lesbar Lenas handgeschriebener Zettel. Sie hatte längst alles erledigt."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s19",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"zustand": "zu",
+"aufkleber": "gelber Klebezettel"
+},
+"graphic": {
+"kind": "notiz",
+"data": {
+"text": "Bitte mitnehmen! Viktor"
+}
+}
+},
+"note": "Lenas zugeklappter Laptop, darauf ein gelber Klebezettel in Viktors Schrift."
+},
+{
+"slug": "laptop-bleibt-im-buero",
+"shot": "s20",
+"insert": {
+"kind": "schrank_schublade",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"offen": "halb",
+"inhalt": [
+"laptop"
+],
+"schluessel": "steckt",
+"anhaenger": "rot",
+"hand": "lena",
+"aufkleber": "gelber Klebezettel"
+}
+},
+"note": "Wieder die Schublade: Lenas Hand am roten Schlüssel, der Laptop liegt drin, der gelbe Zettel klebt noch drauf. Diesmal ist es ihre Entscheidung."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s1",
+"insert": {
+"kind": "laptop",
+"variant": "abend",
+"surface": "schreibtisch",
+"data": {
+"zustand": "offen",
+"hand": "viktor"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "Mehr Bestellungen",
+"zeilen": [
+"Der neue Plan"
+],
+"name": "Lena"
+}
+}
+},
+"note": "Hook: Laptop im dunklen Büro, Titelfolie groß lesbar mit dem Namen Lena. Eine Männerhand im Anzugärmel liegt an der Tastatur."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s3",
+"insert": {
+"kind": "laptop",
+"variant": "abend",
+"surface": "schreibtisch",
+"data": {
+"zustand": "offen"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "Mehr Bestellungen",
+"zeilen": [
+"Der neue Plan"
+],
+"name": "Viktor"
+}
+}
+},
+"note": "Genau dasselbe Bild wie s1, nur steht jetzt Viktor statt Lena auf der Folie. Vorher und nachher, auch ohne Ton klar."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"size": "a4",
+"beilage": "stift"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "GROSSES PROJEKT",
+"zeilen": [
+"Leitung:",
+"____________"
+]
+}
+}
+},
+"note": "Karims Blatt: Das Feld für die Leitung ist noch leer, ein Stift liegt bereit. Das steht auf dem Spiel."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s10",
+"insert": {
+"kind": "monitor",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"hervorheben": "März: 900"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "Bestellungen",
+"zeilen": [
+"Februar: 4.100",
+"März: 900",
+"April: 4.300"
+]
+}
+}
+},
+"note": "Die Folie an der Wand: Februar 4.100, März nur 900, April wieder 4.300. Der Einbruch springt ins Auge."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s14",
+"insert": {
+"kind": "laptop",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"zustand": "offen",
+"ausschnitt": "tastatur",
+"hand": "lena"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "Bestellungen",
+"zeilen": [
+"Februar: 4.100",
+"März: 900",
+"April: 4.300"
+]
+}
+}
+},
+"note": "Lenas Finger auf einer einzigen Taste ihres Laptops, der Bildschirm mit den Bestellungen dahinter unscharf."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s15",
+"insert": {
+"kind": "monitor",
+"variant": "tag",
+"surface": "wand",
+"data": {},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "März: Lager 3 Wochen zu",
+"zeilen": [
+"Fragen?",
+"Lena, Zimmer 12"
+]
+}
+}
+},
+"note": "Der Beweis: die letzte Folie, groß lesbar, mit der richtigen Antwort und Lenas Namen. Karim liest sie aus dem Off vor."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s18",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"size": "a4",
+"beilage": "stift",
+"schrift": "Name handgeschrieben"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "GROSSES PROJEKT",
+"zeilen": [
+"Leitung:",
+"Lena"
+]
+}
+}
+},
+"note": "Dasselbe Blatt wie in s6. Im leeren Feld steht jetzt handgeschrieben: Lena."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s21",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"size": "karte"
+},
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Kryptomnesie: Fremde Idee, ehrlich für die eigene gehalten"
+}
+}
+},
+"note": "Der Effekt auf einer Karte, groß lesbar. Den Ausdruck gibt es wirklich."
+},
+{
+"slug": "letzter-klick-chef",
+"shot": "s22",
+"insert": {
+"kind": "laptop",
+"variant": "abend",
+"surface": "schreibtisch",
+"data": {
+"zustand": "offen",
+"hand": "lena"
+},
+"graphic": {
+"kind": "folie",
+"data": {
+"titel": "Mehr Bestellungen",
+"zeilen": [
+"Der neue Plan"
+],
+"name": "Lena"
+}
+}
+},
+"note": "Exakt der Bildausschnitt von s1: Die Titelfolie trägt wieder den Namen Lena, diesmal liegt ihre eigene Hand an der Tastatur. Schleife in den Anfang."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s2",
+"insert": {
+"kind": "umschlag",
+"variant": "tag",
+"surface": "kueche",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Miete Oktober 780 €"
+}
+},
+"data": {
+"inhalt": "geld",
+"betrag": 780
+}
+},
+"note": "Lenas Umschlag auf dem Küchentisch, Scheine schauen heraus, gut lesbar: 'Miete Oktober 780 €'. Um diese Summe geht es."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s7",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "webseite",
+"data": {
+"titel": "Miete bar gezahlt?",
+"zeilen": [
+"Im Streit muss in der Regel",
+"der Mieter die Zahlung beweisen."
+]
+}
+}
+},
+"note": "Der Haken in groß auf einem Handy: Bar gezahlt? Der Mieter muss es beweisen. Auch ohne Ton verständlich."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s11",
+"insert": {
+"kind": "klingel",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"name": "Lena Berg",
+"finger": true,
+"aermel": "dunkler Anzug"
+}
+},
+"note": "Abendlicht im Flur, Viktors Finger an der Klingel mit dem Namen 'Lena Berg'. Jetzt will er das Geld."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s14",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "5. Oktober. Miete nicht bekommen. V. Falk",
+"handschrift": true
+}
+},
+"data": {
+"neben": "stift",
+"unterschrift": "V. Falk",
+"unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift"
+}
+},
+"note": "Der Stift zieht gerade die Unterschrift: großer Schwung am V, sehr langer Strich. Text lesbar: 'Miete nicht bekommen.' Diese Form muss man sich merken."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s15",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
+"handschrift": true
+}
+},
+"data": {
+"unterschrift": "V. Falk",
+"unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift",
+"hintergrund": "Viktor unscharf"
+}
+},
+"note": "Lena hält die Quittung vom 1. Oktober hoch: 780 € bar erhalten, darunter Viktors Unterschrift. Sie hatte den Beweis die ganze Zeit."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s18",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "wand",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
+"handschrift": true
+}
+},
+"data": {
+"unterschrift": "V. Falk",
+"unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift",
+"neben": "papier",
+"zweites_papier": {
+"kind": "brief",
+"data": {
+"text": "5. Oktober. Miete nicht bekommen. V. Falk",
+"handschrift": true
+}
+}
+}
+},
+"note": "Der Beweis: Lena hält beide Blätter flach an die Wand neben der Tür. Links die Quittung '780 € bar erhalten', rechts der frische Zettel 'nicht bekommen'. Beide Unterschriften liegen auf gleicher Höhe und sind genau gleich. Kamera fährt auf die beiden langen Striche."
+},
+{
+"slug": "miete-nie-angekommen",
+"shot": "s20",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "hand",
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "QUITTUNG, 2. März. Miete 640 € bar erhalten. V. Falk",
+"handschrift": true
+}
+},
+"data": {
+"unterschrift": "V. Falk",
+"unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift"
+}
+},
+"note": "Ruths Quittung: 2. März, 640 € bar erhalten, wieder dieselbe Unterschrift mit dem langen Strich."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s1",
+"insert": {
+"kind": "schulheft",
+"variant": "abend",
+"surface": "kueche",
+"data": {},
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Mein Papa lügt.\nJeden Tag."
+}
+}
+},
+"note": "Kinderschrift, groß und sofort lesbar: Mein Papa lügt. Jeden Tag. Der Text steht vom ersten Bild an vollständig da."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s4",
+"insert": {
+"kind": "mantel",
+"variant": "abend",
+"surface": "wand",
+"data": {
+"farbe": "anthrazit",
+"zustand": "trocken, haengt am Haken",
+"daneben": "gelbe Kinder-Regenjacke, tropfnass, Wassertropfen und kleine Pfuetze"
+}
+},
+"note": "Beweis eins: links Emils tropfnasse gelbe Regenjacke, rechts daneben Papas dunkler Mantel, völlig trocken."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s9",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"size": "a4",
+"neben": "aufgerissener Umschlag"
+},
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "KÜNDIGUNG\nWir beenden Ihr Arbeitsverhältnis.",
+"handschrift": false
+}
+}
+},
+"note": "Der wahre Grund: ein Kündigungsschreiben. Das große Wort KÜNDIGUNG ist das Erste, was man liest."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s11",
+"insert": {
+"kind": "schulheft",
+"variant": "abend",
+"surface": "kueche",
+"data": {},
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Ich lüge auch."
+}
+}
+},
+"note": "Die Wendung, nächste Heftseite. Nur drei Wörter, riesig."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s13",
+"insert": {
+"kind": "teller_salat",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"inhalt": "Nudeln mit Tomatensosse",
+"fuellung": "halb",
+"hand": "emil, schiebt den Teller",
+"gabel": 1
+}
+},
+"note": "Emils Teller ist genau zur Hälfte leer gegessen, die andere Hälfte sauber aufgehoben. Eine Kinderhand schiebt ihn zu einem leeren Platz hinüber."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s18",
+"insert": {
+"kind": "teller_salat",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"inhalt": "Nudeln mit Tomatensosse",
+"fuellung": "voll",
+"anzahl": 2,
+"dampf": true,
+"neben": "aufgefalteter Brief mit dem Wort KÜNDIGUNG"
+}
+},
+"note": "Gegenbild zum halben Teller: zwei volle, dampfende Teller Nudeln nebeneinander. Dazwischen liegt offen der Kündigungsbrief, nicht mehr versteckt."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s20",
+"insert": {
+"kind": "teller_salat",
+"variant": "abend",
+"surface": "kueche",
+"data": {
+"inhalt": "leer gegessen, Sossenreste",
+"fuellung": "leer",
+"anzahl": 2,
+"gabel": 2,
+"neben": "geschlossenes Schulheft"
+}
+},
+"note": "Zwei leer gegessene Teller, zwei Gabeln, das Schulheft liegt daneben. Heute ist hier niemand mehr hungrig."
+},
+{
+"slug": "papa-luegt-jeden-tag",
+"shot": "s22",
+"insert": {
+"kind": "schulheft",
+"variant": "tag",
+"surface": "kueche",
+"data": {},
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Mein Papa log.\nJeden Tag.",
+"durchgestrichen": "lügt",
+"neu": "log"
+}
+}
+},
+"note": "Gleicher Bildausschnitt wie die erste Einstellung, jetzt im Morgenlicht: lügt ist durchgestrichen, darüber steht log. Schleife zum Anfang."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s2",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"quer": true
+},
+"graphic": {
+"kind": "taschenrechner",
+"data": {
+"zeile": "Jonas besitzt",
+"ergebnis": "1.000.000.000.000 €"
+}
+}
+},
+"note": "Das absurde Ergebnis: eine Eins mit zwölf Nullen. Die Zahl füllt die ganze Breite, das Handy darf dafür quer liegen."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"size": "a4",
+"schrift": "selbst gebastelt, dicker Filzstift",
+"betont": "10.000.000.000"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "1 AKTIE",
+"zeilen": [
+"Nr. 1 von",
+"10.000.000.000"
+]
+}
+}
+},
+"note": "Die Aktie in Groß: 'Nr. 1 von 10.000.000.000'. Es gibt zehn Milliarden davon, das ist der ganze Trick. Dazu nennt Jonas den Preis für eine."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s9",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"quer": true,
+"ergebnis_ab": {
+"line": "l11",
+"word": 0
+}
+},
+"graphic": {
+"kind": "taschenrechner",
+"data": {
+"zeile": "100 € × 10.000.000.000",
+"ergebnis": "1.000.000.000.000 €"
+}
+}
+},
+"note": "Der Zuschauer rechnet mit: hundert mal zehn Milliarden. Erst die Zeile, das Ergebnis erscheint bei l11."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s11",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"size": "karte"
+},
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "WIRKLICH PASSIERT\nLondon: 1 Aktie für 50 Pfund\nauf dem Papier: 500 Mrd. Pfund"
+}
+}
+},
+"note": "Kurzer Beleg auf einer Karteikarte: Das Vorbild gab es wirklich. Kein Name, kein Logo."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s16",
+"insert": {
+"kind": "geld",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"betrag": 10,
+"scheine": 1,
+"liegt_auf": "Aktie",
+"hand": "ältere Frauenhand nimmt den Schein"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "1 AKTIE",
+"zeilen": [
+"Nr. 1 von",
+"10.000.000.000"
+]
+}
+}
+},
+"note": "Ein Zehner liegt auf der Aktie, Ruths Hand nimmt ihn: Das ist jetzt der letzte Preis, die Aktie gehört wieder Jonas. Der Schein deckt den Titel nicht ab."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s17",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {
+"quer": true
+},
+"graphic": {
+"kind": "taschenrechner",
+"data": {
+"zeile": "10 € × 10.000.000.000",
+"ergebnis": "100.000.000.000 €"
+}
+}
+},
+"note": "Dieselbe Rechnung, nur mit zehn statt hundert. Eine Null weniger. Gleicher Ausschnitt wie vorher."
+},
+{
+"slug": "reichster-mann-eine-aktie",
+"shot": "s21",
+"insert": {
+"kind": "schild",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"material": "pappe"
+},
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "letzter Preis\n× Zahl der Aktien\n= Börsenwert"
+}
+}
+},
+"note": "Die ganze Regel auf einem Pappschild, drei kurze Zeilen. Daraus folgt der Schluss: Ein neuer Käufer genügt, und die Milliarden sind wieder da."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s1",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {},
+"graphic": {
+"kind": "app_depot",
+"data": {
+"gewinn": "+8.740 €",
+"datum": "1. Mai 2026",
+"zeilen": [
+"Deutsche Aktie, Xetra",
+"Kauf 10:14 Uhr",
+"Verkauf 10:25 Uhr"
+]
+}
+}
+},
+"note": "Suchbild vom ersten Bild an: großes grünes Plus, darunter klar lesbar das Datum 1. Mai und Xetra. Erfundene Handelsansicht ohne Logo."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s4",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {
+"daneben": "Stift ohne Kappe"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "TRADING-COACHING",
+"zeilen": [
+"Preis: 1.990 €",
+"Unterschrift:",
+"________________"
+]
+}
+}
+},
+"note": "Der Einsatz: ein Vertrag über 1.990 Euro, die Unterschrift fehlt noch."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s9",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"data": {},
+"graphic": {
+"kind": "app_depot",
+"data": {
+"gewinn": "+8.740 €",
+"datum": "1. Mai 2026",
+"zeilen": [
+"Deutsche Aktie, Xetra",
+"Kauf 10:14 Uhr",
+"Verkauf 10:25 Uhr"
+]
+}
+}
+},
+"note": "Der angebliche Beweis ganz nah: dieselbe Ansicht wie im ersten Bild, Kamera fährt auf „1. Mai 2026“ und „10:14 Uhr“. Jonas hält Karim das Handy hin."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s11",
+"insert": {
+"kind": "stift",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {
+"zustand": "Kappe ab, Spitze auf der Unterschriftenzeile"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "1.990 €",
+"zeilen": [
+"Unterschrift:",
+"________________"
+]
+}
+}
+},
+"note": "Gefahr: Die Stiftspitze steht schon auf der leeren Unterschriftenzeile."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s14",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {
+"daneben": "Handy mit grünem Plus und dem Datum 1. Mai"
+},
+"graphic": {
+"kind": "kalenderblatt",
+"data": {
+"tag": "1",
+"monat": "Mai",
+"wochentag": "Freitag, Feiertag"
+}
+}
+},
+"note": "Der Beweis: Taschenkalender neben dem Handy. Auf beiden steht der 1. Mai, im Kalender ist er ein Feiertag."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s17",
+"insert": {
+"kind": "stift",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {
+"zustand": "Kappe drauf, liegt quer auf dem Vertrag"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "1.990 €",
+"zeilen": [
+"Unterschrift:",
+"________________"
+]
+}
+}
+},
+"note": "Ohne Worte: Die Kappe sitzt wieder auf dem Stift. Die Unterschriftenzeile ist leer."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s19",
+"insert": {
+"kind": "kalender",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {},
+"graphic": {
+"kind": "kalenderblatt",
+"data": {
+"tag": "2",
+"monat": "Mai",
+"wochentag": "Samstag"
+}
+}
+},
+"note": "Zweiter Treffer: Der Tag danach war ein Samstag. Auch da wird an der Börse nicht gehandelt."
+},
+{
+"slug": "trading-guru-erster-mai",
+"shot": "s22",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "cafetisch",
+"data": {
+"daneben": "Kassenbon: 2 Kaffee, 7,60 €"
+},
+"graphic": {
+"kind": "app_depot",
+"data": {
+"gewinn": "+8.740 €",
+"datum": "1. Mai 2026",
+"zeilen": [
+"Deutsche Aktie, Xetra",
+"Kauf 10:14 Uhr",
+"Verkauf 10:25 Uhr"
+]
+}
+}
+},
+"note": "Schleife: dasselbe Handy im selben Ausschnitt wie im ersten Bild, daneben jetzt der Kassenbon über zwei Kaffees, 7,60 Euro."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s2",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "kueche",
+"data": {
+"size": "a4",
+"neben": "aufgerissener Umschlag"
+},
+"graphic": {
+"kind": "brief",
+"data": {
+"text": "Liebe Frau Sommer,\nIHRE WOHNUNG WURDE VERKAUFT.\nDer neue Eigentümer kommt am Montag.",
+"handschrift": false
+}
+}
+},
+"note": "Der Brief erklärt ohne Ton, wer der Mann ist: Ruths Vermieter hat verkauft, der neue Eigentümer kommt."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "bon",
+"surface": "holztisch",
+"data": {
+"size": "bon",
+"zustand": "alt, vergilbt, sehr klein gefaltet gewesen, viele Knicke, Druck blass, Handschrift mit blauem Kugelschreiber kräftig",
+"kopf": "Es bediente Sie: Ruth Sommer",
+"hand": "Mann, streicht den Bon glatt"
+},
+"graphic": {
+"kind": "bon",
+"data": {
+"items": [
+[
+"Brot",
+"1,90"
+],
+[
+"Milch",
+"0,70"
+],
+[
+"Kuchen",
+"5,40"
+]
+],
+"summe": "8,00",
+"notiz": "Offen: 4,80\nHat Zeit."
+}
+}
+},
+"note": "Der Beweis: ein uralter Kassenbon. Groß lesbar die blaue Handschrift 'Offen: 4,80 / Hat Zeit.', oben 'Es bediente Sie: Ruth Sommer'."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s9",
+"insert": {
+"kind": "paket",
+"variant": "tag",
+"surface": "kassenband",
+"data": {
+"form": "Kuchenschachtel mit Sichtfenster, darin ein kleiner Schokoladenkuchen",
+"daneben": "Brot, Milch und ein Häufchen Münzen, ohne Marken",
+"schrift": "Kinderhandschrift"
+},
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Alles Gute, MAMA!"
+}
+}
+},
+"note": "Der Kuchen auf dem Kassenband, darauf eine selbst gemalte Karte 'Alles Gute, MAMA!'. Daneben das bisschen Geld des Jungen."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s11",
+"insert": {
+"kind": "kasse",
+"variant": "tag",
+"surface": "kassenband",
+"data": {
+"lade": "offen",
+"hand": "Frau, Strickärmel, legt Münzen in die Lade",
+"daneben": "ihr eigenes kleines Portemonnaie, aufgeklappt"
+},
+"graphic": {
+"kind": "preisschild",
+"data": {
+"text": "FEHLT: 4,80 €"
+}
+}
+},
+"note": "Nur Ruths Hände: Aus dem eigenen Portemonnaie wandert Geld in die Kasse. Auf der Anzeige steht 'FEHLT: 4,80 €'."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s12",
+"insert": {
+"kind": "papier",
+"variant": "bon",
+"surface": "kassenband",
+"data": {
+"size": "bon",
+"zustand": "neu, weiß",
+"kopf": "Es bediente Sie: Ruth Sommer",
+"stift": true,
+"hand": "Frau schreibt mit blauem Kugelschreiber"
+},
+"graphic": {
+"kind": "bon",
+"data": {
+"items": [
+[
+"Brot",
+"1,90"
+],
+[
+"Milch",
+"0,70"
+],
+[
+"Kuchen",
+"5,40"
+]
+],
+"summe": "8,00",
+"notiz": "Offen: 4,80\nHat Zeit."
+}
+}
+},
+"note": "Derselbe Bon, jetzt neu und weiß. Die Hand schreibt gerade 'Hat Zeit.' Verstehen: Das ist der alte Zettel von eben."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s14",
+"insert": {
+"kind": "geld",
+"variant": "muenzen",
+"surface": "holztisch",
+"data": {
+"betrag": 4.8,
+"muenzen": [
+"2 €",
+"2 €",
+"50 ct",
+"20 ct",
+"10 ct"
+],
+"neben": "der vergilbte Bon",
+"hand": "Mann, legt die letzte Münze ab"
+}
+},
+"note": "Fünf Münzen in einer Reihe, genau 4,80 Euro, direkt neben dem alten Bon. Die Rechnung ist bezahlt."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s19",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"size": "a4",
+"neben": "die Münzen und der vergilbte Bon",
+"schrift": "die Zeile 'Die Miete bleibt gleich!' ist mit blauem Stift von Hand ergänzt"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "MIETVERTRAG",
+"zeilen": [
+"Mieterin: Ruth Sommer",
+"Gilt weiter.",
+"Die Miete bleibt gleich! Jonas"
+]
+}
+}
+},
+"note": "Ruths Mietvertrag mit ihrem Namen, so hat Jonas sie gefunden. Von Hand ergänzt: 'Die Miete bleibt gleich!' Erst Gesetz, dann Geschenk."
+},
+{
+"slug": "vier-euro-achtzig",
+"shot": "s21",
+"insert": {
+"kind": "klingel",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"name": "Ruth Sommer",
+"finger": "erwachsen"
+}
+},
+"note": "Ein Finger drückt auf die Klingel, auf dem Schild steht Ruth Sommer. Neuer Tag."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s4",
+"insert": {
+"kind": "keksdose",
+"variant": "offen",
+"surface": "cafetisch",
+"data": {
+"kekse": 4,
+"tassen": 1,
+"schild": "Rückseite, leer"
+}
+},
+"note": "Offene kleine Blechdose von schräg oben, genau vier runde Kekse gut zählbar. Faire Spur: nur eine Tasse und ein kleines Tischschild, von dem man nur die leere Rückseite sieht."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s6",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "chat",
+"data": {
+"name": "Renate",
+"messages": [
+{
+"von": "ich",
+"text": "Hier klaut einer meine Kekse!",
+"zeit": "15:12"
+},
+{
+"von": "er",
+"text": "Dann iss schneller.",
+"zeit": "15:12"
+}
+]
+}
+},
+"data": {}
+},
+"note": "Viktors Handy: Er hält den Fremden für einen Dieb. Die Antwort erscheint erst bei der Zeile der Frau."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s8",
+"insert": {
+"kind": "keksdose",
+"variant": "offen",
+"surface": "cafetisch",
+"data": {
+"kekse": 1,
+"hand": "nimmt gerade den dritten Keks"
+}
+},
+"note": "Dieselbe Dose von oben: Eine Hand hebt den dritten Keks heraus, einer bleibt liegen."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s10",
+"insert": {
+"kind": "keksdose",
+"variant": "offen",
+"surface": "cafetisch",
+"data": {
+"kekse": 0.5,
+"zustand": "eine Hälfte des letzten Kekses",
+"kruemel": true
+}
+},
+"note": "In der Dose liegt nur noch eine Hälfte des letzten Kekses, dazu ein paar Krümel. Die andere Hälfte hat Karim behalten."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s14",
+"insert": {
+"kind": "papier",
+"variant": "bon",
+"surface": "hand",
+"graphic": {
+"kind": "bon",
+"data": {
+"items": [
+[
+"1 Espresso",
+"2,80"
+],
+[
+"4 Kekse",
+"3,60"
+]
+],
+"summe": "6,40",
+"notiz": "TISCH 7"
+}
+},
+"data": {}
+},
+"note": "Viktors Bon, er reicht ihn siegessicher hin. Groß lesbar: TISCH 7, vier Kekse. Viktors Stimme kommt aus dem Off."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s15",
+"insert": {
+"kind": "schild",
+"variant": "tischschild",
+"surface": "cafetisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "8"
+}
+},
+"data": {}
+},
+"note": "Das kleine Schild vom Tisch, jetzt mit der Vorderseite zu uns: eine große 8. Bon und Tisch passen nicht zusammen."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s16",
+"insert": {
+"kind": "schild",
+"variant": "tischschild",
+"surface": "cafetisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "7"
+}
+},
+"data": {}
+},
+"note": "Gleiches Schild auf dem Nebentisch: eine große 7."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s17",
+"insert": {
+"kind": "keksdose",
+"variant": "offen",
+"surface": "cafetisch",
+"data": {
+"kekse": 4,
+"tassen": 1,
+"schild": "7"
+}
+},
+"note": "Auf Tisch 7: volle Dose mit vier unberührten Keksen, daneben ein voller Espresso und das Schild 7. Viktor hat aus der fremden Dose gegessen."
+},
+{
+"slug": "vier-kekse-tisch-acht",
+"shot": "s22",
+"insert": {
+"kind": "handy",
+"variant": "tag",
+"surface": "hand",
+"graphic": {
+"kind": "chat",
+"data": {
+"name": "Renate",
+"messages": [
+{
+"von": "er",
+"text": "Hast du den Dieb?",
+"zeit": "15:31"
+},
+{
+"von": "ich",
+"text": "Ja. Er trägt meinen Anzug.",
+"zeit": "15:32"
+}
+]
+}
+},
+"data": {}
+},
+"note": "Pointe im selben Chat: Viktor gibt zu, dass er der Dieb war. Harter Schnitt zurück auf den Ruf vom Anfang."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s1",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "2   4   6"
+}
+},
+"data": {
+"beilage": "ein Hunderteuroschein liegt daneben, gut erkennbar",
+"stift": true
+}
+},
+"note": "Erstes Bild: ein Blatt mit riesigen Zahlen 2, 4, 6, daneben liegt ein Hunderteuroschein. Rätsel und Einsatz sind ohne Ton klar."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s4",
+"insert": {
+"kind": "geld",
+"variant": "schein",
+"surface": "cafetisch",
+"data": {
+"betrag": 100,
+"scheine": 1,
+"hand": "ältere Hand schiebt den Schein in die Tischmitte"
+}
+},
+"note": "Der Einsatz: Viktors Hand schiebt den Hunderter in die Tischmitte. Es geht um echtes Geld und um nur einen Versuch."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s6",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "2  4  6\n8  10  12   JA\n100  102  104   JA"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Der Zettel mit Jonas' Versuchen, dahinter zweimal JA. Der Zuschauer rät jetzt selbst: plus zwei."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s8",
+"insert": {
+"kind": "geld",
+"variant": "schein",
+"surface": "cafetisch",
+"data": {
+"betrag": 100,
+"scheine": 1,
+"hand": "ältere Hand liegt flach auf dem Schein und hält ihn fest"
+}
+},
+"note": "Viktors Hand liegt flach auf dem Hunderter. Jonas bekommt ihn nicht."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s10",
+"insert": {
+"kind": "tassenreihe",
+"variant": "fuenf",
+"surface": "cafetisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "Experiment 1960\nauf Anhieb richtig:\netwa 1 von 5"
+}
+},
+"data": {
+"tassen": 5,
+"umgedreht": 4,
+"aufrecht": 1
+}
+},
+"note": "Kurzer Beleg: Das gab es wirklich. Fünf Tassen in einer Reihe, nur eine steht aufrecht, vier sind umgedreht. Die Karte davor sagt, worum es geht."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s13",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "2  4  6\n8  10  12   JA\n100  102  104   JA\n1  2  90   JA"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Derselbe Zettel wie vorher, unten ist eine Zeile dazugekommen: 1, 2, 90 und dahinter JA. Plus zwei ist damit sichtbar widerlegt."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s17",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "2  4  6\n8  10  12   JA\n100  102  104   JA\n1  2  90   JA\n3  2  1   NEIN"
+}
+},
+"data": {
+"eingekreist": "NEIN",
+"stift": true
+}
+},
+"note": "Der ganze Zettel: dreimal JA, unten 3, 2, 1 mit dick eingekreistem NEIN. Der Beweis auf einen Blick."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s19",
+"insert": {
+"kind": "schulheft",
+"variant": "offen",
+"surface": "cafetisch",
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Mathe\nEmil, 10"
+}
+},
+"data": {
+"beilage": "ein Hunderteuroschein liegt quer auf dem Heft, Text bleibt lesbar"
+}
+},
+"note": "Der Hunderter liegt auf Emils Schulheft. Er hat gewonnen. Man hört nur noch Jonas staunen."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s21",
+"insert": {
+"kind": "schulheft",
+"variant": "offen",
+"surface": "cafetisch",
+"graphic": {
+"kind": "schulheft",
+"data": {
+"text": "Bestätigungsfehler:\nnur das JA suchen"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Emils Heft erklärt den Begriff: Wer nur das Ja sucht, übersieht das Nein."
+},
+{
+"slug": "zwei-vier-acht-ein-nein",
+"shot": "s22",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "cafetisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "?   ?   ?"
+}
+},
+"data": {
+"stift": true
+}
+},
+"note": "Ein frisches Blatt mit drei Fragezeichen und dem Stift: Jetzt ist der Zuschauer dran. Gleicher Ausschnitt wie das erste Bild, damit der Schnitt zurück auf 2, 4, 6 nahtlos sitzt."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s3",
+"insert": {
+"kind": "bilderrahmen",
+"variant": "tag",
+"surface": "wand",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "DANKE, KARIM!\n20 Jahre dabei"
+}
+},
+"data": {}
+},
+"note": "Rückblende: gerahmte Urkunde im Büro. Karim ist seit Langem dabei, und die Firma hat sich dafür bedankt. Bereitet die Zwanzig-Jahre-Regel vor."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s7",
+"insert": {
+"kind": "ordner",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "FÜR LENA\nKunden\nListen\nTricks",
+"handschrift": "karim"
+}
+},
+"data": {
+"zustand": "dick gefüllt"
+}
+},
+"note": "Ein dicker, sorgfältig beschrifteter Ordner: Karim übergibt wirklich alles."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s8",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "AUFHEBUNGSVERTRAG",
+"zeilen": [
+"Karim: letzter Tag 31. Januar",
+"Abfindung: 2 Wochengehälter",
+"Unterschrift: ____________"
+]
+}
+},
+"data": {
+"size": "a4",
+"beilage": "stift"
+}
+},
+"note": "Der Dank dafür: der Aufhebungsvertrag mit leerer Unterschriftenzeile. Groß lesbar: letzter Tag und zwei Wochengehälter. Der Stift liegt schon bereit."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s11",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "16:45"
+}
+},
+"note": "Wanduhr über Viktors Tisch, 16:45. Viktors Stimme aus dem Off: Zeitdruck."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s15",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "ARBEITSVERTRAG",
+"zeilen": [
+"Karim",
+"Beginn: 1. Oktober 2004"
+]
+}
+},
+"data": {
+"size": "a4",
+"zustand": "vergilbt, Faltkanten",
+"finger": "unter dem Datum 1. Oktober 2004"
+}
+},
+"note": "Der Beweis: Karims Finger liegt auf dem Datum 1. Oktober 2004. Beide Stimmen aus dem Off, das Bild bleibt auf der Zahl."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s17",
+"insert": {
+"kind": "papier",
+"variant": "zettel",
+"surface": "schreibtisch",
+"graphic": {
+"kind": "zettel",
+"data": {
+"text": "Angebot: 2 WOCHEN\nGesetz: 7 MONATE",
+"handschrift": "karim"
+}
+},
+"data": {
+"stift": true,
+"eingekreist": "7 MONATE"
+}
+},
+"note": "Der Vergleich, auch ohne Ton klar: zwei Wochen gegen sieben Monate."
+},
+{
+"slug": "zweiundzwanzig-jahre",
+"shot": "s20",
+"insert": {
+"kind": "stift",
+"variant": "tag",
+"surface": "schreibtisch",
+"data": {
+"zustand": "Kappe drauf, liegt quer auf dem Vertrag"
+},
+"graphic": {
+"kind": "vertrag",
+"data": {
+"titel": "AUFHEBUNGSVERTRAG",
+"zeilen": [
+"Unterschrift:",
+"________________"
+]
+}
+}
+},
+"note": "Die Unterschriftenzeile ist leer geblieben, der Stift liegt mit Kappe quer darüber."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s1",
+"insert": {
+"kind": "tassenreihe",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"anzahl": 12,
+"voll": false,
+"farbe": "weiss"
+}
+},
+"note": "Zwölf weiße, leere Tassen in Reihe auf dem gedeckten Tisch. Sofort klar: Hier werden Gäste erwartet, und keiner ist da. Gleicher Bildausschnitt wie im letzten Bild (Schleife)."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s3",
+"insert": {
+"kind": "papier",
+"variant": "tag",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+}
+},
+"data": {
+"size": "karte",
+"stapel": 12
+}
+},
+"note": "Die Einladungskarte in Ruths Handschrift, groß lesbar: Samstag, 16 Uhr. Darunter liegt ein Stapel gleicher Karten."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s4",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "16:00"
+}
+},
+"note": "Ruths Wanduhr zeigt genau vier Uhr. Jetzt müsste es klingeln."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s7",
+"insert": {
+"kind": "uhr",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"zeit": "16:30"
+}
+},
+"note": "Dieselbe Wanduhr, jetzt halb fünf. Eine halbe Stunde, kein einziger Gast."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s8",
+"insert": {
+"kind": "tassenreihe",
+"variant": "tag",
+"surface": "holztisch",
+"data": {
+"anzahl": 10,
+"luecken": 2,
+"voll": false,
+"farbe": "weiss"
+}
+},
+"note": "Dieselbe Tassenreihe wie in Einstellung 1, aber vorne fehlen zwei Tassen, nur zehn stehen noch da. Die Hoffnung wird Tasse für Tasse kleiner."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s10",
+"insert": {
+"kind": "klingel",
+"variant": "tag",
+"surface": "wand",
+"data": {
+"name": "Ruth",
+"finger": true
+}
+},
+"note": "Der Finger eines Mannes drückt auf die Klingel, auf dem Schild steht Ruth. Endlich ist jemand da!"
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s18",
+"insert": {
+"kind": "papier",
+"variant": "abend",
+"surface": "holztisch",
+"graphic": {
+"kind": "karte",
+"data": {
+"text": "EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock"
+}
+},
+"data": {
+"size": "karte",
+"stapel": 12,
+"faecher": true,
+"geknickt": true
+}
+},
+"note": "Der Beweis: Alle zwölf Einladungskarten liegen wieder auf Ruths Tisch, leicht zerknickt vom Festhalten. Jeder hat seine mitgebracht."
+},
+{
+"slug": "zwoelf-tassen-niemand-kommt",
+"shot": "s20",
+"insert": {
+"kind": "tassenreihe",
+"variant": "abend",
+"surface": "holztisch",
+"data": {
+"anzahl": 12,
+"voll": true,
+"farbe": "weiss",
+"extra": "blauer Becher"
+}
+},
+"note": "Dieselbe Reihe wie im ersten Bild, jetzt alle zwölf weißen Tassen voll Kaffee, und am Ende steht als dreizehnte Emils blauer Becher. Dann springt der Film zurück zu den leeren Tassen."
+}
+]

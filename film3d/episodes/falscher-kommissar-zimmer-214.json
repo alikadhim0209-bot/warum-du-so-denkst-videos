@@ -32,7 +32,8 @@
    "id": "l1",
    "who": "viktor",
    "text": "[serious] Kommissar Demir, Kriminalpolizei. Sind Sie allein?",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l2",
@@ -43,13 +44,15 @@
    "id": "l3",
    "who": "viktor",
    "text": "[serious] Ihre Bank will Sie bestehlen. Heben Sie heute noch alles ab!",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l4",
    "who": "viktor",
    "text": "[whispers] Und kein Wort. Zu niemandem.",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l5",
@@ -120,7 +123,8 @@
    "id": "l18",
    "who": "viktor",
    "text": "[serious] Kommissar Demir, Kriminalpolizei. Und wer sind Sie?",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l19",
@@ -131,7 +135,8 @@
    "id": "l20",
    "who": "viktor",
    "text": "[serious] Zimmer zweihundertvierzehn. Und jetzt geben Sie mir Frau Winter!",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l21",

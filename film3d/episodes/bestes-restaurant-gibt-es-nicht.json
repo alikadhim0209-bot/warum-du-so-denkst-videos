@@ -92,17 +92,18 @@
    "id": "l13",
    "who": "jonas",
    "text": "[calm] Auch.",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l14",
    "who": "erzaehler",
-   "text": "Er sagt allen ab. Und es rufen immer mehr an."
+   "text": "Er sagt allen ab. Und immer mehr rufen an."
   },
   {
    "id": "l15",
    "who": "erzaehler",
-   "text": "Ende August: Platz hundertsechsundfünfzig."
+   "text": "Ende August zweitausendsiebzehn: Platz hundertsechsundfünfzig."
   },
   {
    "id": "l16",
@@ -739,7 +740,8 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor hat gerade gekostet und urteilt wie ein Kenner. Was ihn überzeugt, ist die Warteliste."
+   "note": "Viktor hat gerade gekostet und urteilt wie ein Kenner. Was ihn überzeugt, ist die Warteliste.",
+   "partner": "tisch1_a"
   },
   {
    "id": "s18",
@@ -807,7 +809,8 @@
     }
    ],
    "sfx": [],
-   "note": "Lena hat das Piepen gehört und schaut Richtung Küche. Fliegt jetzt alles auf?"
+   "note": "Lena hat das Piepen gehört und schaut Richtung Küche. Fliegt jetzt alles auf?",
+   "partner": "tisch1_b"
   },
   {
    "id": "s20",
@@ -917,7 +920,8 @@
     }
    ],
    "sfx": [],
-   "note": "Dieselben zwei Wörter, dasselbe höfliche Gesicht wie in der ersten Einstellung: Die Schleife schließt sich."
+   "note": "Dieselben zwei Wörter, dasselbe höfliche Gesicht wie in der ersten Einstellung: Die Schleife schließt sich.",
+   "partner": "tisch1_a"
   }
  ]
 }

@@ -23,7 +23,7 @@
   "beförderung übergangen",
   "kurzgeschichte deutsch"
  ],
- "first_comment": "Karims letzter Satz ist mein Liebling. Weißt du aus dem Kopf, welches Datum in deinem Arbeitsvertrag steht? Schreib mir das Jahr. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "first_comment": "Karims letzter Satz ist mein Liebling. Weißt du aus dem Kopf, welches Datum in deinem Arbeitsvertrag steht? Schreib mir das Jahr. Und wenn du Karim den Auftritt gönnst, lass gern ein Like und ein Abo da.",
  "cover_text": "SOFORT unterschreiben?",
  "source_note": "Fiktion mit wahrem Kern. Angeregt vom TikTok von Jennifer Schroeder (@theunobsolete): bei der Beförderung übergangen, sollte sie die 25-jährige Neue einarbeiten und lehnte ab. https://www.upworthy.com/woman-refuses-to-train-replacement/ . Figuren, Aufhebungsvertrag, Datum und Schluss sind erfunden. Recht: § 622 Abs. 2 Nr. 7 BGB, ab 20 Jahren sieben Monate zum Ende des Kalendermonats bei Kündigung durch den Arbeitgeber, https://www.gesetze-im-internet.de/bgb/__622.html ; Tarifverträge können abweichen (Abs. 4), fristlose Kündigung aus wichtigem Grund bleibt möglich (§ 626 BGB). Aufhebungsvertrag nur in Schriftform, § 623 BGB, https://www.gesetze-im-internet.de/bgb/__623.html . Kein Widerrufsrecht (BAG, 7.2.2019, 6 AZR 75/18). Ein Angebot nur zur sofortigen Annahme ist für sich allein nicht unfair und kann wirksam sein (BAG, 24.2.2022, 6 AZR 333/21), https://www.bundesarbeitsgericht.de/entscheidung/6-azr-333-21/ ; niemand muss es aber annehmen. Sperrzeit nach Arbeitsaufgabe in der Regel zwölf Wochen, § 159 SGB III, https://www.arbeitsagentur.de/datei/fw-sgb-iii-159_ba015166.pdf . Alle Quellen nur über Suchergebnisse geprüft, Seiten nicht direkt geöffnet. Der Film verspricht keine bestimmte Abfindung. Eintritt 1.10.2004: Die Angabe 22 Jahre stimmt für Handlungen vom 1.10.2026 bis 30.9.2027.",
  "music": "entschlossen",
@@ -36,7 +36,7 @@
   {
    "id": "l2",
    "who": "viktor",
-   "text": "[impatient] Unten rechts, bitte. Ich hab gleich Termin."
+   "text": "[impatient] Unten rechts, bitte. Ich habe gleich einen Termin."
   },
   {
    "id": "l3",
@@ -50,18 +50,18 @@
   },
   {
    "id": "l5",
-   "who": "erzaehler",
-   "text": "Lena ist neu. Karim soll seine eigene Chefin einarbeiten."
-  },
-  {
-   "id": "l6",
    "who": "karim",
    "text": "[calm] Gut. Ich zeige ihr alles."
   },
   {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Lena ist neu. Karim soll seine eigene Chefin einarbeiten."
+  },
+  {
    "id": "l7",
    "who": "erzaehler",
-   "text": "Und das macht er. Jeden Kunden, jede Liste, jeden Trick."
+   "text": "Und er zeigt ihr wirklich alles. Jeden Kunden, jede Liste, jeden Trick."
   },
   {
    "id": "l8",
@@ -81,8 +81,7 @@
   {
    "id": "l11",
    "who": "viktor",
-   "text": "[cold] Nein. Das Angebot gilt nur heute.",
-   "off": true
+   "text": "[cold] Nein. Das Angebot gilt nur heute."
   },
   {
    "id": "l12",
@@ -97,24 +96,22 @@
   {
    "id": "l14",
    "who": "erzaehler",
-   "text": "[curious] Dann holt er ein altes Blatt heraus. Seinen Arbeitsvertrag."
+   "text": "[curious] Aber Karim hat etwas mitgebracht. Seinen alten Arbeitsvertrag."
   },
   {
    "id": "l15",
    "who": "karim",
-   "text": "[calm] Hier. Erster Oktober zweitausendvier.",
-   "off": true
+   "text": "[calm] Hier. Erster Oktober zweitausendvier."
   },
   {
    "id": "l16",
    "who": "viktor",
-   "text": "[annoyed] Ja, und?",
-   "off": true
+   "text": "[annoyed] Ja, und?"
   },
   {
    "id": "l17",
    "who": "karim",
-   "text": "[serious] Nach zwanzig Jahren gilt: sieben Monate Kündigungsfrist. Laut Gesetz."
+   "text": "[serious] Wenn Sie mir kündigen: Nach zwanzig Jahren sind das sieben Monate Frist."
   },
   {
    "id": "l18",
@@ -134,7 +131,7 @@
   {
    "id": "l21",
    "who": "erzaehler",
-   "text": "Denn einen Aufhebungsvertrag muss niemand sofort unterschreiben."
+   "text": "Einen Aufhebungsvertrag muss niemand sofort unterschreiben."
   },
   {
    "id": "l22",
@@ -144,8 +141,7 @@
   {
    "id": "l23",
    "who": "viktor",
-   "text": "[angry] Lena!",
-   "off": true
+   "text": "[angry] Lena!"
   },
   {
    "id": "l24",
@@ -242,7 +238,8 @@
      "secs": 0.5
     }
    ],
-   "note": "Viktor drängt. Stift in der Hand, kurzer Blick zur Uhr an der Wand, wieder zu Karim."
+   "note": "Viktor drängt. Stift in der Hand, kurzer Blick zur Uhr an der Wand, wieder zu Karim.",
+   "partner": "gast"
   },
   {
    "id": "s3",
@@ -315,6 +312,42 @@
    "lines": [
     "l5"
    ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 1,
+       "emotion": "freundlich",
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim sitzt noch vor dem Schreibtisch, schluckt es herunter und antwortet Viktor freundlich. Dieser Satz kommt am Ende zurück.",
+   "partner": "chef"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
    "type": "totale",
    "pause": 0,
    "set": "buero",
@@ -343,42 +376,7 @@
     }
    ],
    "sfx": [],
-   "note": "Lena sitzt an ihrem neuen Schreibtisch, freundlich und etwas verlegen. Karim steht daneben und erklärt. Sofort klar: Der Ältere lernt die Neue an."
-  },
-  {
-   "id": "s6",
-   "lines": [
-    "l6"
-   ],
-   "type": "actor",
-   "pause": 0,
-   "set": "buero",
-   "variant": "buero",
-   "focus": "karim",
-   "size": "nah",
-   "angle": "front",
-   "height": "augen",
-   "move": "ruhig",
-   "actors": [
-    {
-     "key": "karim",
-     "outfit": "buero",
-     "mark": "steht",
-     "pose": "steht",
-     "emotion": "traurig",
-     "look": "boden",
-     "beats": [
-      {
-       "line": "l6",
-       "word": 1,
-       "emotion": "freundlich",
-       "look": "lena"
-      }
-     ]
-    }
-   ],
-   "sfx": [],
-   "note": "Karim schluckt es herunter und bleibt freundlich. Dieser Satz kommt am Ende zurück."
+   "note": "Kurz danach: Lena sitzt an ihrem neuen Schreibtisch, freundlich und etwas verlegen. Karim steht daneben und erklärt. Sofort klar: Der Ältere lernt die Neue an."
   },
   {
    "id": "s7",
@@ -485,7 +483,8 @@
     }
    ],
    "sfx": [],
-   "note": "Zurück im Gespräch vom Anfang. Viktor verkauft das Blatt als Geschenk."
+   "note": "Zurück im Gespräch vom Anfang. Viktor verkauft das Blatt als Geschenk.",
+   "partner": "gast"
   },
   {
    "id": "s10",
@@ -512,7 +511,8 @@
     }
    ],
    "sfx": [],
-   "note": "Karim fragt höflich, ohne Streit."
+   "note": "Karim fragt höflich, ohne Streit.",
+   "partner": "chef"
   },
   {
    "id": "s11",
@@ -566,7 +566,8 @@
     }
    ],
    "sfx": [],
-   "note": "Lena sitzt am zweiten Tisch und begreift, was hier mit Karim passiert."
+   "note": "Lena sitzt am zweiten Tisch und begreift, was hier mit Karim passiert.",
+   "partner": "gast"
   },
   {
    "id": "s13",
@@ -616,7 +617,8 @@
      "secs": 1.7
     }
    ],
-   "note": "Karim liest in aller Ruhe. Viktor muss warten."
+   "note": "Karim liest in aller Ruhe. Viktor muss warten.",
+   "partner": "chef"
   },
   {
    "id": "s14",
@@ -664,12 +666,13 @@
     {
      "name": "papier_alt",
      "line": "l14",
-     "word": 3,
+     "word": 5,
      "prompt": "old folded paper being unfolded slowly, close",
      "secs": 1.2
     }
    ],
-   "note": "Kleine Geste: Karim hält ein altes, gefaltetes, vergilbtes Blatt über den Tisch."
+   "note": "Kleine Geste: Karim hält ein altes, gefaltetes, vergilbtes Blatt über den Tisch.",
+   "partner": "chef"
   },
   {
    "id": "s15",
@@ -736,14 +739,15 @@
      "beats": [
       {
        "line": "l17",
-       "word": 7,
+       "word": 9,
        "emotion": "freundlich"
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Karim erklärt es ruhig und ohne Triumph."
+   "note": "Karim erklärt es ruhig und ohne Triumph. Es geht um die Frist, die der Arbeitgeber einhalten muss.",
+   "partner": "chef"
   },
   {
    "id": "s17",
@@ -813,7 +817,8 @@
     }
    ],
    "sfx": [],
-   "note": "Viktors Lächeln ist weg. Er wird kleinlaut."
+   "note": "Viktors Lächeln ist weg. Er wird kleinlaut.",
+   "partner": "gast"
   },
   {
    "id": "s19",
@@ -894,8 +899,7 @@
   {
    "id": "s21",
    "lines": [
-    "l22",
-    "l23"
+    "l22"
    ],
    "type": "actor",
    "pause": 0.3,
@@ -919,21 +923,18 @@
        "line": "l22",
        "word": 1,
        "emotion": "schmunzelt"
-      },
-      {
-       "line": "l23",
-       "word": 0,
-       "look": "viktor"
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Zweiter Dreh: Lena stellt sich leise auf Karims Seite. Viktors Ruf kommt aus dem Off, sie zuckt kurz mit dem Blick und bleibt dabei."
+   "note": "Zweiter Dreh: Lena stellt sich leise auf Karims Seite.",
+   "partner": "gast"
   },
   {
    "id": "s22",
    "lines": [
+    "l23",
     "l24"
    ],
    "type": "actor",
@@ -941,8 +942,8 @@
    "set": "buero",
    "variant": "buero",
    "focus": "karim",
-   "size": "nah",
-   "angle": "front",
+   "size": "halbnah",
+   "angle": "links",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -960,10 +961,30 @@
        "emotion": "schmunzelt"
       }
      ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "wuetend",
+     "look": "platz2",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 0,
+       "look": "karim"
+      },
+      {
+       "line": "l24",
+       "word": 4,
+       "emotion": "verlegen"
+      }
+     ]
     }
    ],
    "sfx": [],
-   "note": "Pointe: Karim gibt Viktor dessen eigenen Auftrag zurück. Trocken, freundlich. Danach direkt wieder zum Anfang."
+   "note": "Gleicher Ausschnitt wie im ersten Bild, nur hält Viktor keinen Stift mehr hin. Viktor fährt Lena an, sie sitzt am zweiten Tisch außerhalb des Bildes. Karim gibt ihm trocken seinen eigenen Auftrag zurück."
   }
  ]
 }

@@ -7,6 +7,7 @@
  "hashtags": [
   "#mietrecht",
   "#miete",
+  "#vermieter",
   "#kurzgeschichte",
   "#wohnung",
   "#shorts"
@@ -23,7 +24,7 @@
   "rührende geschichte",
   "geschichte mit wendung"
  ],
- "first_comment": "Bei „Hat der Kuchen geschmeckt?“ hatte ich beim Schreiben einen Kloß im Hals. Hat euch auch mal ein Fremder geholfen, bei dem ihr euch bis heute gern bedanken würdet? Erzählt es mir, und wenn euch Ruth ans Herz gewachsen ist, lasst gern ein Like und ein Abo da.",
+ "first_comment": "„Hat Zeit.“ Zwei Wörter auf einem Kassenbon, und Jonas hebt ihn einundzwanzig Jahre auf. Hat euch auch mal ein Fremder geholfen, bei dem ihr euch gern noch bedanken würdet? Erzählt es mir. Und wenn ihr Ruth mögt, lasst gern ein Like und ein Abo da.",
  "cover_text": "Offen: 4,80 €",
  "source_note": "Erfundene Geschichte, alle Figuren und Preise sind erfunden. Wahrer Kern: Wird vermieteter Wohnraum nach der Überlassung an den Mieter verkauft, tritt der Erwerber in die Rechte und Pflichten aus dem Mietverhältnis ein, der Mietvertrag läuft unverändert weiter (§ 566 BGB): https://www.gesetze-im-internet.de/bgb/__566.html , Kommentar: https://www.haufe.de/id/kommentar/kinneschachbieber-bgb-566-kauf-bricht-nicht-miete-HI1688954.html . Maßgeblich für den Wechsel ist die Eintragung im Grundbuch. Der Verkauf allein ist kein Kündigungsgrund, eine Kündigung nach den allgemeinen Regeln (z. B. Eigenbedarf) bleibt aber möglich; auch Mieterhöhungen sind im gesetzlichen Rahmen weiter erlaubt: https://www.berliner-zeitung.de/article/mietwohnung-wird-verkauft-diese-rechte-haben-mieter-2171880 , https://www.immobilienscout24.de/wissen/mieten/eigentuemerwechsel-rechte-mieter.html . Im Film ist 'Gar nicht' deshalb Jonas' eigene Zusage, Gesetz ist nur 'Ihr Mietvertrag gilt weiter', und die gleiche Miete ist ausdrücklich sein Geschenk. Alle Angaben über Suchergebnisse geprüft, Seiten nicht im Volltext geöffnet. Grundidee (eine kleine Hilfe kommt Jahre später zurück) nach dem Werbefilm 'Giving', Thailand 2013: https://thediplomat.com/2013/09/thai-tear-jerker-video-goes-viral ; Handlung, Figuren und Sätze sind eigenständig.",
  "music": "warm",
@@ -56,8 +57,7 @@
   {
    "id": "l6",
    "who": "jonas",
-   "text": "Vier Euro achtzig. Seit einundzwanzig Jahren offen.",
-   "off": true
+   "text": "Vier Euro achtzig. Seit einundzwanzig Jahren offen."
   },
   {
    "id": "l7",
@@ -72,8 +72,7 @@
   {
    "id": "l9",
    "who": "emil",
-   "text": "[excited] Der Kuchen ist für Mama. Sie hat Geburtstag!",
-   "off": true
+   "text": "[excited] Der Kuchen ist für Mama. Sie hat Geburtstag!"
   },
   {
    "id": "l10",
@@ -103,8 +102,7 @@
   {
    "id": "l15",
    "who": "jonas",
-   "text": "[warmly] Diesmal habe ich es passend.",
-   "off": true
+   "text": "[warmly] Diesmal habe ich es passend."
   },
   {
    "id": "l16",
@@ -114,7 +112,7 @@
   {
    "id": "l17",
    "who": "jonas",
-   "text": "[laughs softly] Mama redet heute noch davon."
+   "text": "[laughs softly] Mama redet heute noch davon. Und im Mietvertrag stand plötzlich Ihr Name."
   },
   {
    "id": "l18",
@@ -129,8 +127,7 @@
   {
    "id": "l20",
    "who": "jonas",
-   "text": "[warmly] Und die Miete bleibt gleich. Das ist von mir.",
-   "off": true
+   "text": "[warmly] Und die Miete bleibt gleich. Das ist von mir."
   },
   {
    "id": "l21",
@@ -340,7 +337,7 @@
     "data": {
      "size": "bon",
      "zustand": "alt, vergilbt, sehr klein gefaltet gewesen, viele Knicke, Druck blass, Handschrift mit blauem Kugelschreiber kräftig",
-     "kopf": "Kasse 2: Ruth Sommer",
+     "kopf": "Es bediente Sie: Ruth Sommer",
      "hand": "Mann, streicht den Bon glatt"
     },
     "graphic": {
@@ -374,7 +371,7 @@
      "secs": 1.2
     }
    ],
-   "note": "Der Beweis: ein uralter Kassenbon. Groß lesbar die blaue Handschrift 'Offen: 4,80 / Hat Zeit.', oben 'Kasse 2: Ruth Sommer'."
+   "note": "Der Beweis: ein uralter Kassenbon. Groß lesbar die blaue Handschrift 'Offen: 4,80 / Hat Zeit.', oben 'Es bediente Sie: Ruth Sommer'."
   },
   {
    "id": "s7",
@@ -429,7 +426,7 @@
    "variant": "tag",
    "focus": "emil",
    "size": "halbtotal",
-   "angle": "links",
+   "angle": "front",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -439,7 +436,7 @@
      "mark": "kunde",
      "pose": "steht",
      "emotion": "freundlich",
-     "look": "weg"
+     "look": "kamera"
     }
    ],
    "sfx": [
@@ -451,7 +448,7 @@
      "secs": 2.0
     }
    ],
-   "note": "Rückblende, etwas wärmeres Licht: ein Junge allein an der Kasse, er reicht kaum übers Band. Von der Kassiererin sieht man nichts."
+   "note": "Rückblende, etwas wärmeres Licht: Wir sitzen auf Ruths Platz an der Kasse. Vor uns steht ein Junge allein, er reicht kaum übers Band. Ruth selbst sieht man nicht."
   },
   {
    "id": "s9",
@@ -592,7 +589,7 @@
     "data": {
      "size": "bon",
      "zustand": "neu, weiß",
-     "kopf": "Kasse 2: Ruth Sommer",
+     "kopf": "Es bediente Sie: Ruth Sommer",
      "stift": true,
      "hand": "Frau schreibt mit blauem Kugelschreiber"
     },
@@ -740,7 +737,8 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth erkennt ihn. Sie sagt es nicht, sie fragt nach dem Kuchen."
+   "note": "Ruth erkennt ihn. Sie sagt es nicht, sie fragt nach dem Kuchen.",
+   "partner": "tisch_b"
   },
   {
    "id": "s16",
@@ -769,12 +767,18 @@
        "line": "l17",
        "word": 2,
        "emotion": "lacht"
+      },
+      {
+       "line": "l17",
+       "word": 5,
+       "emotion": "geruehrt"
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Jonas am Tisch gegenüber, gelöst, für einen Moment wieder der Junge."
+   "note": "Jonas am Tisch gegenüber, gelöst, für einen Moment wieder der Junge. Er erklärt, woran er sie erkannt hat: Ihr Name stand auf dem Bon und im Mietvertrag.",
+   "partner": "tisch_a"
   },
   {
    "id": "s17",
@@ -809,7 +813,8 @@
     }
    ],
    "sfx": [],
-   "note": "Ihr Blick geht kurz zu den Umzugskartons, dann fragt sie das, wovor sie Angst hat."
+   "note": "Ihr Blick geht kurz zu den Umzugskartons, dann fragt sie das, wovor sie Angst hat.",
+   "partner": "tisch_b"
   },
   {
    "id": "s18",
@@ -918,7 +923,8 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth blickt auf die fünf Münzen, dann trocken zu Jonas. Die Angst ist weg, der Witz ist da."
+   "note": "Ruth blickt auf die fünf Münzen, dann trocken zu Jonas. Die Angst ist weg, der Witz ist da.",
+   "partner": "tisch_b"
   },
   {
    "id": "s21",

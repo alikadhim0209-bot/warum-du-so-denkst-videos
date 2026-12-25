@@ -37,7 +37,8 @@
    "id": "l2",
    "who": "jonas",
    "text": "[serious] Frau Winter? Noch mal Sandner, von Ihrer Bank.",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l3",
@@ -63,7 +64,8 @@
    "id": "l7",
    "who": "jonas",
    "text": "[serious] Ich kann das stoppen. Mit der TAN aus Ihrer App.",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l8",

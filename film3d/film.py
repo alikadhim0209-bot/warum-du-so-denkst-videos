@@ -7,7 +7,7 @@
 Timing comes from episodes/<slug>.timing.json (edit.py timing), else it is estimated from the word count."""
 import sys, os, json, math, time, hashlib, re, importlib
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT+'/lib'); W = ROOT+'/cache/work'; FPS = 24
-SIZE = dict(gross=(.44, 85, 2.8), nah=(.66, 75, 2.8), halbnah=(1.05, 55, 3.2), halbtotal=(1.75, 40, 4.))      # frame height at the actor, lens, fstop
+SIZE = dict(gross=(.44, 85, 4.0), nah=(.66, 75, 4.0), halbnah=(1.05, 55, 4.0), halbtotal=(1.75, 40, 4.))      # frame height at the actor, lens, fstop
 EYE = dict(lena=(1.56, .72), karim=(1.67, .77), ruth=(1.50, .69), jonas=(1.71, .78), viktor=(1.66, .77), emil=(1.28, .60))   # eye height standing, above the seat; overwritten by cache/eyes.json
 if os.path.exists(ROOT+'/cache/eyes.json'): EYE.update({k: tuple(v) for k, v in json.load(open(ROOT+'/cache/eyes.json')).items()})
 def words(t): return re.sub(r'\[[^\]]*\]', '', t).split()
