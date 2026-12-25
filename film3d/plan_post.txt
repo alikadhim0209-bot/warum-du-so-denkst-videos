@@ -41,3 +41,4 @@
 2026-12-29 09:00 goat etikett-piept b99fbcb5e68128918fb0c3a47116c9aa8355cee2 fakt
 2026-12-29 15:00 goat goldbarren-kern 61d9f012a6c8faf67b1049e6c295be609a4f24ab fakt
 2026-12-30 09:00 goat drucker-tinte 9c8b013104de15f781ee22c85730546b7f4786cf fakt
+2026-12-30 15:00 goat automat-erkennt-muenze d07eef8b1a04a95e3c122fc685dfe21ecb12dbff fakt
