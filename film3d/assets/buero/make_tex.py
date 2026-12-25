@@ -12,10 +12,10 @@ def smooth(w, h, c, seed): g = np.random.default_rng(seed).random((h//c+3, w//c+
 W = Image.new('RGB', (2560, 640)); T = [('Rechnungen', 'Eingang', 'A – K'), ('Rechnungen', 'Eingang', 'L – Z'), ('Personal', '', ''), ('Verträge', 'Lieferanten', ''), ('Kunden', 'A – F', ''), ('Kunden', 'G – M', ''), ('Kunden', 'N – Z', ''), ('Bank', 'Auszüge', ''), ('Projekte', 'laufend', ''), ('Steuer', 'Belege', ''), ('Angebote', '1. Halbjahr', ''), ('Angebote', '2. Halbjahr', ''), ('Schriftverkehr', '', ''), ('Reisekosten', '', ''), ('Protokolle', 'Team', ''), ('Ablage', '', '')]
 COL = ['marb', 'marb', '#a3272a', '#25436e', 'marb', 'marb', 'marb', '#2f6b4a', '#c9992b', 'marb', '#25436e', '#25436e', '#3b3b3d', 'marb', '#7d2c4c', 'marb']
 for i, (t, c) in enumerate(zip(T, COL)):
-    if c == 'marb': a = (smooth(160, 640, 22, i)+.6*smooth(160, 640, 9, i+50))/1.6; v = np.where(a > .53, 205, np.where(a > .47, 130, 52))[..., None]*np.array([1, 1, 1.01]); s = Image.fromarray(np.clip(v, 0, 255).astype('u1')).filter(ImageFilter.GaussianBlur(1.6))
+    if c == 'marb': a = (smooth(160, 640, 22, i)+.6*smooth(160, 640, 9, i+50))/1.6; v = np.where(a > .60, 150, np.where(a > .52, 88, 30))[..., None]*np.array([1, 1, 1.01]); s = Image.fromarray(np.clip(v, 0, 255).astype('u1')).filter(ImageFilter.GaussianBlur(1.6))
     else: s = Image.new('RGB', (160, 640), c)
-    d = ImageDraw.Draw(s); d.rectangle((14, 60, 146, 440), fill='#efece3'); d.rectangle((14, 60, 146, 74), fill={'marb': '#8d8d8d'}.get(c, c)); y = 100; tx = Image.new('RGB', (360, 118), '#efece3'); q = ImageDraw.Draw(tx); hand = i % 3 == 1
-    q.text((6, 6), t[0], font=F(62 if hand else 46 if len(t[0]) < 11 else 40, 1, 'hand' if hand else 'carlito'), fill='#20304f' if hand else '#1a1a1a'); q.text((8, 66), ' '.join(t[1:]), font=F(46 if hand else 34, 0, 'hand' if hand else 'carlito'), fill='#20304f' if hand else '#333'); s.paste(tx.rotate(90, expand=True), (22, 78))
+    d = ImageDraw.Draw(s); d.rectangle((26, 96, 134, 420), fill='#e6e1d3'); d.rectangle((26, 96, 134, 108), fill={'marb': '#8d8d8d'}.get(c, c)); y = 100; tx = Image.new('RGB', (300, 100), '#e6e1d3'); q = ImageDraw.Draw(tx); hand = i % 3 == 1
+    q.text((6, 6), t[0], font=F(54 if hand else 42 if len(t[0]) < 11 else 36, 1, 'hand' if hand else 'carlito'), fill='#20304f' if hand else '#1a1a1a'); q.text((8, 54), ' '.join(t[1:]), font=F(40 if hand else 30, 0, 'hand' if hand else 'carlito'), fill='#20304f' if hand else '#333'); s.paste(tx.rotate(90, expand=True), (30, 112))
     d.ellipse((52, 500, 108, 556), fill='#0b0b0b', outline='#c9c9c9', width=7); d.line((0, 0, 0, 640), fill='#222', width=3); d.line((159, 0, 159, 640), fill='#1a1a1a', width=3); W.paste(s, (i*160, 0))
 save(grain(W, 4), 'ordner')
 # --- sheets of paper: 4 x 2 A4
