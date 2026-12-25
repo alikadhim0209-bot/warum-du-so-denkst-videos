@@ -1,0 +1,10 @@
+python3 sets/e10_garderobe.py --view a --fahrt t_erst --final
+python3 sets/e10_kita.py --view b --fahrt s_becker,s_oskar,s_sand --final
+python3 sets/e10_markt.py --view a --fahrt t_kiosk,t_rosi --final
+python3 sets/e10_markt.py --view c --fahrt f_linie,f_mama,f_pferd,f_tot,f_ueber,f_volk --final
+python3 sets/e10_see.py --view a --fahrt h_wiese --final
+python3 sets/e10_strasse.py --view a --fahrt t_ecke,t_haus,t_hof,t_hofn,t_lang,t_nah,t_quer --final
+python3 sets/e10_treppe.py --view a --fahrt t_boden,t_flug,t_haus,t_hausoffen,t_hauszu,t_knopf,t_ober,t_oberr,t_tot --final
+python3 sets/e10_tuer.py --view a --fahrt a_aussen --final
+python3 sets/e10_tuer.py --view b --fahrt s_hocker,s_links,s_rechts,s_schlitz,s_tot --final
+python3 sets/e10_tuer.py --view d --fahrt o_schuh,o_tuer --final
