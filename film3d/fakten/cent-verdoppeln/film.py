@@ -244,7 +244,7 @@ def huepf(o, a, b, f0, d=9, hoch=.016, dreh_=1):
     a, b = Vector(a), Vector(b); z0 = o.rotation_euler.z
     for f in [1]+list(range(max(1, f0-1), f0+d+7)):
         u = min(1, max(0, (f-f0)/d)); v = min(1, max(0, (f-f0-d)/5)); p = a.lerp(b, float(ss(u))); p.z += hoch*4*u*(1-u)+hoch*.18*4*v*(1-v); o.location = p; o.rotation_euler = (2*math.pi*dreh_*u, 0, z0+.5*u); o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
-        o.hide_render = f < f0; o.keyframe_insert('hide_render', frame=f)
+        o.hide_render = f <= f0; o.keyframe_insert('hide_render', frame=f)
 def s2(t):          # macro: a second coin jumps out of the first, the calendar turns
     neu(); studio(s=.16, mitte=(0, .02, .02), fuell=.85, key=.8); wand(.21, h=(-.4, 1)); tisch(0, (1.6, .42), (0, 0)); v = t.wort('verdoppelt'); d = t.wort('dreißig'); a = cent(0); b = bpy.data.objects.new('b', a.data); bpy.context.scene.collection.objects.link(b); [b.modifiers.new('k', 'EDGE_SPLIT')]; z = D/2
     a.rotation_euler = (0, 0, .15); key(a, 'location', [(1, (0, 0, z)), (v, (0, 0, z)), (v+8, (-.0098, 0, z)), (t.N, (-.0098, 0, z))], 'raus'); b.rotation_euler = (0, 0, -.35); huepf(b, (0, 0, z), (.0098, -.001, z), v, 11, .020)
@@ -384,7 +384,7 @@ def s8(t):          # the whole block copies itself: 1, 2, 4, 8 blocks
     neu(); studio(s=.32, mitte=(0, 0, .04), fuell=1.15); box((4, 4, .1), (0, 0, -.05), farbe('grund', '#a9dcf5', .6, leucht=.30), 0); p = [vorbild(1)]; g = np.random.default_rng(2); a = .0168; B = np.array([((i-1.5)*a+g.normal(0, .00016), (j-1.5)*a+g.normal(0, .00016), D*(k+.5)) for i in range(4) for j in range(4) for k in range(12)]); n = len(B); q1 = lambda: qachse(np.tile((0, 0, 1.), (n, 1)), g.uniform(0, 6.28, n)); QQ = np.concatenate([q1() for _ in range(8)]); L = 4*a+.010; f1, f2, f3 = t.wort('verdoppelt')+3, t.wort('ganze')-1, t.wort('Haufen'); hz = 12*D+.0004
     P0 = np.tile(B, (8, 1)); ix = np.repeat(np.arange(8), n); o = streu(P0, QQ, p); wl = np.tile(np.random.default_rng(5).uniform(0, 1, n), 8)
     def fn(f):
-        u1, u2, u3 = [float(feder(f, a_, 9, 1.2)) for a_ in (f1, f2, f3)]; bit = lambda b: ((ix >> b) & 1).astype(float); X = P0.copy(); X[:, 0] += L*(bit(0)*u1-.5*u1); X[:, 1] -= L*(bit(1)*u2-.5*u2)+2*L*(bit(2)*u3-.5*u3); X[:, 2] += 0; s = np.where((bit(0) > 0) & (f < f1) | (bit(1) > 0) & (f < f2) | (bit(2) > 0) & (f < f3), 0, 1); setze(o, X, QQ, s)
+        u1, u2, u3 = [float(feder(f, a_, 9, 1.2)) for a_ in (f1, f2, f3)]; bit = lambda b: ((ix >> b) & 1).astype(float); X = P0.copy(); X[:, 0] += L*(bit(0)*u1-.5*u1); X[:, 1] -= L*(bit(1)*u2-.5*u2)+2*L*(bit(2)*u3-.5*u3); X[:, 2] += .0004*sum(bit(b)*(b+1)*np.clip(1-u, 0, 1) for b, u in enumerate((u1, u2, u3))); s = np.where((bit(0) > 0) & (f <= f1) | (bit(1) > 0) & (f <= f2) | (bit(2) > 0) & (f <= f3), 0, 1)     # never exactly inside each other: coinciding faces render black; setze(o, X, QQ, s)
     jedes(fn); kamera([(1, (.07, -.170, .130), (0, 0, .002)), (f1, (.06, -.165, .125), (0, 0, .002)), (f1+8, (.10, -.275, .215), (0, 0, -.006)), (f2, (.10, -.275, .215), (0, 0, -.006)), (f2+8, (.12, -.33, .30), (0, 0, -.010)), (f3, (.12, -.325, .295), (0, 0, -.010)), (f3+8, (.13, -.42, .46), (0, 0, -.024)), (t.N, (.07, -.40, .43), (0, 0, -.024))], 44)
 def waage():
     """brass balance, beam 40 cm; returns (beam empty, [pan empties], pointer height)"""
