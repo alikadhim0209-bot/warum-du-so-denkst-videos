@@ -8,5 +8,5 @@ python3 sets/e8_klasse.py --view c --fahrt c_e2k2,c_e2k4,c_edda,c_fenster,c_tot 
 python3 sets/e8_klasse.py --view k --fahrt k_du,k_edda,k_tot --final
 python3 sets/e8_kueche.py --view t --fahrt t_du,t_e2k4,t_fenster,t_tisch --final
 python3 sets/e8_rummel.py --view d --fahrt d_gel --final
-python3 sets/e8_rummel.py --view t --fahrt t_einst,t_fern,t_gel,t_geln,t_hand,t_hebel,t_kasse,t_neben,t_platz,t_pult,t_pulth,t_rad,t_tot --final
+python3 sets/e8_rummel.py --view t --fahrt t_einst,t_fern,t_gel,t_geln,t_hand,t_hebel,t_kasse,t_neben,t_platz,t_pult,t_pulth,t_rad,t_stand,t_tot --final
 python3 sets/e8_rummel.py --view z --fahrt z_du,z_tot --final
