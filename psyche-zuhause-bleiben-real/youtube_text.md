@@ -2,7 +2,7 @@
 
 **Titel (bis 31.12.):** Silvester allein zu Hause? Das steckt WIRKLICH dahinter (7 Zeichen)
 **Titel (ab 1.1.):** Lieber allein zu Hause? Das steckt WIRKLICH dahinter (7 Zeichen)
-**Thumbnail:** `clickbait_silvester.png`, ab 1.1. `clickbait_ab_neujahr.png` (ruhigere Varianten: `thumbnail_*.png`)
+**Thumbnail:** `chat_silvester.png`, ab 1.1. `chat_ab_neujahr.png` (ältere Varianten: `clickbait_*.png`, `thumbnail_*.png`)
 
 ## Beschreibung
 
