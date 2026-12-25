@@ -34,7 +34,7 @@ def lampe(loc, name, r=.28):
     """status lamp in a steel ring, off = grey; returns material"""
     m = mat(name, '#5b6470', .25, lack=.6); kugel(r, loc, m, (1, .6, 1)); dreh([(r, -.05), (r+.10, -.05), (r+.10, .10), (r, .10)], 'stahl', 64, 'fassung', (loc[0], loc[1]+.05, loc[2]), 'y'); return m
 def schalten(m, f, farbe):
-    key_mat(m, 'Emission Color', [(1, (*rgb(farbe), 1))]); key_mat(m, 'Emission Strength', [(1, 0), (f-1, 0), (f+2, 1.8), (f+7, 1.0)]); key_mat(m, 'Base Color', [(f-1, (*rgb('#5b6470'), 1)), (f+1, (*rgb(farbe), 1))])
+    key_mat(m, 'Emission Color', [(1, (*rgb(farbe), 1))]); key_mat(m, 'Emission Strength', [(1, 0), (f-1, 0), (f+2, 1.5), (f+7, .7)]); key_mat(m, 'Base Color', [(f-1, (*rgb('#5b6470'), 1)), (f+1, (*rgb(farbe), 1))])
 S_ = 5.
 # ================================================================= inside
 def s3(t):          # the coin comes through the slot and rolls down the rail
@@ -103,11 +103,11 @@ def s11(t):         # first try wobbles, second runs straight
         F, O = feld((xs, -.24, zm(xs)), 8, ((1.35, 1.0), (2.2, 1.4)), .024); pulsieren(O, N); m = muenze(name=f'm{i}')
         neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o is not m]; G = gruppe(neu); G.location = (0, 0, z)
         if i == 0:
-            wob = lambda f: (.46*math.sin(f*.62)*min(1, max(.35, 1-(f-46)/30)), .13*math.sin(f*.62+1.)); P = fahre(m, W, [(1, T(-3.7)), (do-4, T(xs-.2)), (do+16, T(.9)), (N, T(1.35))], N, YM-.12, wob); schalten(lm, do+1, '#ff2a1c'); biege(O, [(1, 0), (do-12, .1), (do-7, 1), (do-3, .5), (do+1, 1), (do+6, .4), (do+12, 0)])
+            ruhe = lambda f: min(1, max(0, 1-(f-46)/16)); eng = lambda f: 1-.72*math.exp(-((f-do+4)/7)**2); wob = lambda f: (.17*(1+math.sin(f*.75))*ruhe(f)*eng(f), .16*math.sin(f*.75+1.)*ruhe(f)*eng(f)); P = fahre(m, W, [(1, T(-3.7)), (do-4, T(xs-.2)), (do+16, T(.9)), (N, T(1.35))], N, YM, wob); schalten(lm, do+1, '#ff1206'); biege(O, [(1, 0), (do-12, .1), (do-7, 1), (do-3, .5), (do+1, 1), (do+6, .4), (do+12, 0)])
             for f in range(do-6, do+10):                # the field flickers with the wobble
                 for o in O: o.rotation_euler = (.10*math.sin(f*1.1), 0, .10*math.cos(f*.9)); o.keyframe_insert('rotation_euler', frame=f)
         else: P = fahre(m, W, [(1, T(-4.5)), (zw-22, T(-4.3)), (zw+2, T(xs-.6)), (ve, T(xs+.35)), (N, T(1.3))], N); schalten(lm, ve, '#25e35a'); biege(O, [(1, 0), (zw-10, 0), (zw+1, 1), (ve+2, 1), (ve+8, 0)])
-        for f, (x, zz) in enumerate(P, 1): m.location.x, m.location.z = x, zz+z; m.location.y = (YM-.12+.05*math.sin(f*.62)) if i == 0 else YM; m.keyframe_insert('location', frame=f)
+        for f, (x, zz) in enumerate(P, 1): th = wob(f)[0] if i == 0 else 0; hop = .16*abs(math.sin(f*.375+.4))*ruhe(f)*eng(f) if i == 0 else 0; m.location = (x, YM-(.05*ruhe(f) if i == 0 else 0)-RM*math.sin(th), zz+z-RM*(1-math.cos(th))+hop); m.keyframe_insert('location', frame=f)
     kam([(1, (-2.0, -.3, 3.0), -30, 9, 6.0), (do+4, (-1.2, -.3, 2.3), -27, 8, 6.8), (zw-8, (-1.45, -.3, .95), -22, 7, 8.3), (N, (-1.3, -.3, .8), -14, 6, 7.9)])
 
 # ================================================================= outside, metres: machine front = plane y = 0, looks to -y
@@ -124,7 +124,7 @@ def lack():
     m = mat('lack', '#0b62dc', .30, lack=.6); nt = m.node_tree; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); L = nt.links.new; tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.vector_type = 'POINT'; k = 1/.22
     sx = nt.nodes.new('ShaderNodeSeparateXYZ'); cx = nt.nodes.new('ShaderNodeCombineXYZ'); geo = nt.nodes.new('ShaderNodeNewGeometry'); L(geo.outputs['Position'], sx.inputs[0]); L(sx.outputs[0], cx.inputs[0]); L(sx.outputs[2], cx.inputs[1]); mp.inputs['Scale'].default_value = (k, k, 1); mp.inputs['Location'].default_value = (.5-RUB.x*k, .5-RUB.z*k, 0); L(cx.outputs[0], mp.inputs[0])
     t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(kratzbild(), check_existing=True); t.image.colorspace_settings.name = 'Non-Color'; t.extension = 'CLIP'; L(mp.outputs[0], t.inputs[0])
-    x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[6].default_value = (*rgb('#0b62dc'), 1); x.inputs[7].default_value = (*rgb('#c3c8cd'), 1); L(t.outputs[0], x.inputs[0]); L(x.outputs[2], p.inputs['Base Color']); L(t.outputs[0], p.inputs['Metallic'])
+    x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.inputs[6].default_value = (*rgb('#0b62dc'), 1); x.inputs[7].default_value = (*rgb('#d3d8dc'), 1); L(t.outputs[0], x.inputs[0]); L(x.outputs[2], p.inputs['Base Color']); mm = nt.nodes.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'; mm.inputs[1].default_value = .45; L(t.outputs[0], mm.inputs[0]); L(mm.outputs[0], p.inputs['Metallic']); mr = nt.nodes.new('ShaderNodeMapRange'); L(t.outputs[0], mr.inputs[0]); mr.inputs[3].default_value = .30; mr.inputs[4].default_value = .48; L(mr.outputs[0], p.inputs['Roughness'])
     inv = nt.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1; L(t.outputs[0], inv.inputs[1]); c = nt.nodes.new('ShaderNodeMath'); c.operation = 'MULTIPLY'; c.inputs[1].default_value = .6; L(inv.outputs[0], c.inputs[0]); L(c.outputs[0], p.inputs['Coat Weight']); b = nt.nodes.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .6; b.inputs['Distance'].default_value = .0004; L(inv.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal']); return m
 def dm(farbe, loc, dreh_=0., s=.01): o = dose(farbe); o.scale = (s,)*3; o.location = loc; o.rotation_euler.z = dreh_; return o
 def automat(fenster=True):
@@ -145,9 +145,9 @@ def automat(fenster=True):
 def hand_reibt(m, C=RUB, who='kind', sleeve='#c8452f'):
     """hand that holds the coin m on edge against the plate; returns group with origin C"""
     import props_hand as ph; vor = set(bpy.data.objects); c = Vector(C)+Vector((0, -.0128, 0))
-    ph.hand({1: (c.x-.0085, c.y-.0110, c.z-.003), 2: (c.x+.0085, c.y-.0105, c.z+.002)}, (c.x+.030, c.y-.098, c.z-.030), (-.14, .95, .24), (-.80, -.05, -.55), side='R', curl={3: (0, 52, 66, 40), 4: (0, 60, 72, 42), 5: (0, 64, 74, 42)}, who=who, sleeve=sleeve)
+    ph.hand({1: (c.x-.0085, c.y-.0125, c.z+.0070), 2: (c.x+.0085, c.y-.0115, c.z+.0090)}, (c.x+.034, c.y-.100, c.z+.012), (-.16, .97, .02), (-.80, -.05, -.55), side='R', curl={3: (0, 52, 66, 40), 4: (0, 60, 72, 42), 5: (0, 64, 74, 42)}, who=who, sleeve=sleeve)
     m.scale = (.01,)*3; m.location = c; m.rotation_euler = (0, 0, math.pi/2); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None]; return gruppe(neu+[m], C, 'reibhand')
-KAM1 = ((-.235, -.150, 1.300), (-.030, -.030, 1.196)); L1 = 50
+KAM1 = ((-.232, -.132, 1.232), (-.034, -.026, 1.200)); L1 = 50
 def reiben(H, f0, f1, hub=.017, takt=8.):
     for f in range(f0, f1+1): w = 2*math.pi*(f-f0)/takt; H.location = RUB+Vector((.0035*math.sin(w*.37), 0, hub*math.sin(w))); H.rotation_euler = (math.radians(4)*math.sin(w+.8), 0, 0); H.keyframe_insert('location', frame=f); H.keyframe_insert('rotation_euler', frame=f)
 def licht_aussen(): studio(s=.16, mitte=(-.03, -.03, 1.21), key=1.2, fuell=1.0)
@@ -176,21 +176,26 @@ def s1(t):          # rubbing from the first picture on; on 'Rubbellos' Emil blo
     N = t.N; cut = t.wort('ein'); lo = t.wort('Rubbellos'); L, l1 = neue(licht_aussen); automat(False); m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); H = H; reiben(H, 1, cut); h1.append(m); [flocken(RUB, 7, 1+i*8, cut, i, .05, (-.3, -.6, -.6), .0008, 14) for i in range(6)]
     import common; l2 = neue(lambda: (common.area((-.9, -1.0, 1.9), (-.03, -.2, 1.22), .7, 16, (1, .96, .9)), common.area((-.8, -.05, 1.1), (-.03, -.25, 1.22), .4, 4, (.9, .96, 1))))[1]
     for o in l2: o.visible_camera = False
-    (h, e, Mo), h2 = neue(lambda: emil(t, (-.02, -.33), 180)); print('Augen', e); Mo.EMO['pustet'] = dict(_keep=0, _brow=.1, _blink=.5, **{'mouth-pursing': 1., 'mouth-protusion': .7, 'mouth-open': .06, 'eyebrows-left-down': .5, 'eyebrows-right-down': .5, 'eye-left-slit': .35, 'eye-right-slit': .35})
+    (h, e, Mo), h2 = neue(lambda: emil(t, (-.02, -.295), 180)); print('Augen', e); Mo.EMO['pustet'] = dict(_keep=0, _brow=.1, _blink=.5, **{'mouth-pursing': 1., 'mouth-protusion': .7, 'mouth-open': .06, 'eyebrows-left-down': .5, 'eyebrows-right-down': .5, 'eye-left-slit': .35, 'eye-right-slit': .35})
     Mo.emotion(h, 'pustet', 0); Mo.emotion(h, 'strahlt', lo+13, 1., 5); Mo.look(h, tuple(RUB), 0, head=.8); flocken(RUB, 60, lo-1, N, 9, .16, (-.3, -.5, .25), .0016, 16)
-    nur(h1+l1, 1, cut-1, N); nur(h2+l2, cut, N, N)
-    c = kamera([(1, *KAM1), (cut-1, (-.190, -.110, 1.262), (-.030, -.034, 1.200))], L1); sprung(c, cut, N, ((-.80, -.22, 1.275), (-.02, -.165, 1.195)), ((-.68, -.21, 1.27), (-.02, -.155, 1.200)), 50)
+    feinrelief(); nur(h1+l1, 1, cut-1, N); nur(h2+l2, cut, N, N)
+    c = kamera([(1, *KAM1), (cut-1, (-.205, -.105, 1.226), (-.038, -.026, 1.202))], L1); sprung(c, cut, N, ((-.74, -.215, 1.270), (-.02, -.148, 1.190)), ((-.62, -.205, 1.265), (-.02, -.138, 1.195)), 50)
 def s12(t):         # he wins a can and sees the scratch; then the next coin: first picture of s1
     N = t.N; ge, kr, cut = t.wort('Gewonnen'), t.wort('Kratzer'), t.wort('Automaten')+1; import motion as Mo_, common
-    l1 = neue(lambda: studio(s=1.1, mitte=(0, -.2, 1.25), key=.55, fuell=.9))[1]; automat()
-    (h, e, Mo), h2 = neue(lambda: emil(t, (.105, -.24), 8)); l1 += list(neue(lambda: gesichtslicht(e, .5))[1]); d = dose('#e23a2e'); d.scale = (.01,)*3; g = gruppe([d]); d.location = (0, 0, -.060); h2 += [d, g]
-    Mo.set_pose(h, 'haelt_hoch', 0, mirror=True); Mo.attach(h, g, 'L', 'becher'); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
+    l1 = neue(lambda: studio(s=1.1, mitte=(0, -.2, 1.25), key=.42, fuell=.55))[1]; automat()
+    (h, e, Mo), h2 = neue(lambda: emil(t, (.105, -.24), 8)); l1 += list(neue(lambda: gesichtslicht(e, .28))[1]); d = dose('#e23a2e'); d.scale = (.01,)*3; g = gruppe([d]); d.location = (0, 0, -.060); h2 += [d, g]
+    Mo.set_pose(h, 'haelt_hoch', 0, mirror=True, arm_R=dict(space='sh', at=(-.075, -.285, -.02), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(34, 38, 42, 46), thumb=(12, 14, 14), thumb_in=24, joints=(.8, 1.05, .7), spread=0)); Mo.set_pose(h, 'haelt_hoch', 6, blend=6, mirror=True, arm_R=dict(space='sh', at=(-.095, -.290, .09), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(34, 38, 42, 46), thumb=(12, 14, 14), thumb_in=24, joints=(.8, 1.05, .7), spread=0)); Mo.attach(h, g, 'L', 'becher'); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
     l2 = neue(licht_aussen)[1]; m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); h1.append(m); f1 = cut+13
     reiben(H, f1, N); p0 = H.location.copy()        # ends in the phase in which s1 begins
     for f in range(cut, N+1):
         w = 2*math.pi*(f-N-1)/8.; u = min(1, (f-cut)/(f1-cut)); u = 1-(1-u)**3; H.location = RUB+Vector((.0035*math.sin(w*.37)*u+.035*(1-u), -.075*(1-u), .017*math.sin(w)*u-.045*(1-u))); H.rotation_euler = (math.radians(4)*math.sin(w+.8)*u, 0, 0); H.keyframe_insert('location', frame=f); H.keyframe_insert('rotation_euler', frame=f)
-    nur(h2+l1, 1, cut-1, N); nur(h1+l2, cut, N, N)
-    c = kamera([(1, (-.10, -1.62, 1.33), (.045, -.15, 1.235)), (kr, (-.13, -1.42, 1.31), (.035, -.15, 1.230)), (cut-1, (-.16, -1.12, 1.28), (.0, -.10, 1.225))], 50); sprung(c, cut, N, ((-.200, -.125, 1.275), (-.034, -.026, 1.200)), KAM1, L1)
+    feinrelief(); nur(h2+l1, 1, cut-1, N); nur(h1+l2, cut, N, N)
+    c = kamera([(1, (-.04, -1.30, 1.31), (.085, -.18, 1.215)), (kr, (-.07, -1.24, 1.30), (.070, -.18, 1.215)), (cut-1, (-.14, -1.00, 1.27), (.015, -.12, 1.215))], 50); sprung(c, cut, N, ((-.212, -.112, 1.232), (-.040, -.022, 1.202)), KAM1, L1)
+def feinrelief(s=.01):                              # bump depth of the cm materials for scenes in metres
+    for n, m in kern._M.items():
+        if n != 'lack' and m.node_tree:
+            for b in m.node_tree.nodes:
+                if b.type == 'BUMP' and b.inputs['Distance'].default_value > .001: b.inputs['Distance'].default_value *= s
 def wurzel(obs, s=.01, loc=(0, 0, 0)):              # cm models into a scene in metres
     e = bpy.data.objects.new('wurzel', None); bpy.context.scene.collection.objects.link(e); e.scale = (s,)*3; e.location = loc
     for o in obs:
@@ -199,9 +204,10 @@ def wurzel(obs, s=.01, loc=(0, 0, 0)):              # cm models into a scene in 
 def s2(t):          # side wall opens, the camera dives to the little box, its lid opens
     N = t.N; studio(s=52, mitte=(20, 0, 0), key=1.1); dr, ni = t.wort('Drinnen'), t.wort('niemanden'); B = MM('blech'); pruefer(); tuer(); r = random.Random(4)
     z0, z1, x1, yb = -124., 60., 72., 45.
-    for a, b in ((11, z1), (z0, -9.0)): box((.6, 90, b-a), (-8.0, 0, (a+b)/2), B, .1)
-    for s in (-1, 1): box((.6, 41.5, 20), (-8.0, s*24.2, 1), B, .1)
-    box((x1+8, 1.2, z1-z0), ((x1-8)/2, yb, (z1+z0)/2), 'plastik_weiss', .3); box((x1+8, 90, 1.6), ((x1-8)/2, 0, z1), B, .5); box((x1+8, 90, 3), ((x1-8)/2, 0, z0), B, .5); box((1.2, 90, z1-z0), (x1, 0, (z1+z0)/2), B, .4)
+    T_ = __import__('mathutils').Matrix.Translation; hl = 47.5     # door, roof and floor are cut at y = -3; the near half swings away with the side wall
+    for a, b in ((11, z1), (z0, -9.0)): box((.8, 48.5, b-a), (-8.0, 21, (a+b)/2), B, .1)
+    box((.8, 41.5, 20.2), (-8.0, 24.4, 1), B, .1)
+    box((x1+8, 1.2, z1-z0), ((x1-8)/2, yb, (z1+z0)/2), 'plastik_weiss', .3); box((x1+8, 48, 1.6), ((x1-8)/2, 21, z1), B, .5); box((x1+8, 48, 3), ((x1-8)/2, 21, z0), B, .5); box((1.2, 48, z1-z0), (x1, 21, (z1+z0)/2), 'plastik_weiss', .4)
     F = ('#e23a2e', '#ffb400', '#1fa64a', '#f25c9a', '#ff7a12', '#7a3fd0'); D = [dose(q) for q in F]
     for j in range(6):
         z = 40-j*17.; box((46, 60, .8), (46, 14, z-.5), 'plastik_grau', .15)
@@ -209,40 +215,42 @@ def s2(t):          # side wall opens, the camera dives to the little box, its l
             for k in range(2): o = bpy.data.objects.new('d', D[(j+i//2) % 6].data); bpy.context.scene.collection.objects.link(o); o.location = (28+i*7.3, -9+k*8, z)
     for d in D: d.location = (0, 300, 0)
     box((14, 24, 40), (4, 22, 32), 'plastik_grau', .6); [box((10, 26, .8), (3, 6, 12+8*i), 'stahl_matt', .1) for i in range(3)]
-    for i in range(6): box((.8, 6, 3.4), (-8.6, -14, 14+5*i), 'plastik_weiss', .3)
-    w = box((x1+7.2, .8, z1-z0-2), (0, 0, 0), B, .4, 'seitenwand'); w.data.transform(__import__('mathutils').Matrix.Translation((-(x1+7.2)/2, 0, 0))); w.location = (x1, -yb, (z1+z0)/2); key(w, 'rotation_euler', [(1, (0, 0, math.radians(4))), (dr+15, (0, 0, math.radians(118)))], 'raus')
+    w = [box((x1+8.6, .8, z1-z0+1), ((x1-8.4)/2, -yb, (z1+z0)/2), B, .4), box((.8, 42, z1-z0+1), (-8.05, -24, (z1+z0)/2), B, .4), box((x1+8, 42, 1.6), ((x1-8)/2, -24, z1), B, .4)]+[box((.8, 6, 3.4), (-8.6, -16, 14+5*i), 'plastik_weiss', .3) for i in range(6)]
+    for o in w: o.location -= Vector((x1, -yb, 0))
+    G = gruppe(w); G.location = (x1, -yb, 0); key(G, 'rotation_euler', [(1, (0, 0, math.radians(5))), (dr+14, (0, 0, math.radians(125)))], 'raus')
+    from common import area; a = area((-34, -75, 40), (0, 0, 0), 36, 90000, (1, .97, .92)); a.visible_camera = False
     dk = box((10.9, .25, 10.9), (0, 0, 0), MM('gehaeuse'), .08, 'deckel'); dk.data.transform(__import__('mathutils').Matrix.Translation((5.45, 0, 0))); g = [box((.25, .10, 7.), (2.2+q*2.1, -.16, 0), MM('kern'), .04) for q in range(4)]+[zyl(.28, .10, (x, -.16, z), 'stahl', 'y') for x in (.6, 10.3) for z in (-4.8, 4.8)]; G = gruppe([dk]+g); G.location = (-5.3, -2.15, -.45)
     key(G, 'rotation_euler', [(1, (0, 0, 0)), (ni-2, (0, 0, 0)), (ni+8, (0, 0, math.radians(-128)))], 'federnd'); m = muenze(); key(m, 'location', [(1, (-10.2, YM, zm(-10.2))), (6, (-6.4, YM, zm(-6.4))), (ni, (-6.4, YM, zm(-6.4))), (N, (-4.3, YM, zm(-4.3)))], 'weich'); key(m, 'rotation_euler', [(1, (0, 0, 0)), (6, (0, 3, 0)), (ni, (0, 3, 0)), (N, (0, 4.8, 0))], 'weich')
-    kam([(1, (6, -10, -4), -44, 9, 78), (dr+13, (8, -4, -3), -30, 8, 62), (ni-1, (.2, -1, -1.4), -16, 7, 17), (N, (-.2, -1, -1.2), -12, 6, 12.5)], hand=.3)
+    kam([(1, (8, -10, -6), -42, 9, 84), (dr+12, (10, -2, -5), -30, 8, 66), (ni-1, (.2, -1, -1.6), -16, 7, 17), (N, (-.2, -1, -1.4), -12, 6, 12.8)], hand=.3)
 def s9(t):          # flap stays: the holiday coin slides back out, Emil waits at the tray
     N = t.N; ni, un, cut, ra = t.wort('nicht'), t.wort('unten'), t.wort('wieder'), t.wort('raus'); s = .01; l1 = neue(lambda: studio(s=S_*1.3*s, mitte=(0, 0, -.05)))[1]
     def innen():
-        pruefer(); tuer(); rueckgabe(); lm = lampe((3.6, -.2, 3.1), 'lampe9'); schalten(lm, ni, '#ff2a1c'); W = weg('rueck', 1.1); m = fremd(); T = lambda x: zeitpunkt(W, 'x', x); tf = zeitpunkt(W, 'z', -1.2, .3); tu = zeitpunkt(W, 'z', -7.4, .4); ta = float(W[(W[:, 0] > tu) & (W[:, 1] < -7.4), 0][0]); fahre(m, W, [(1, T(1.2)), (ni+2, tf), (t.wort('sie')-1, zeitpunkt(W, 'z', -4., .4)), (un, tu), (cut, ta), (N, ta+.05)], N)
+        pruefer(); tuer(); rueckgabe(); lm = lampe((3.6, -.2, 3.1), 'lampe9'); schalten(lm, ni, '#ff1206'); W = weg('rueck', 1.1); m = fremd(); T = lambda x: zeitpunkt(W, 'x', x); tf = zeitpunkt(W, 'z', -1.2, .3); tu = zeitpunkt(W, 'z', -7.4, .4); ta = float(W[(W[:, 0] > tu) & (W[:, 1] < -7.4), 0][0]); fahre(m, W, [(1, T(1.2)), (ni+2, tf), (t.wort('sie')-1, zeitpunkt(W, 'z', -4., .4)), (un, tu), (cut, ta), (N, ta+.05)], N)
     i1 = neue(innen)[1]; wurzel(i1)
     X = 4.; import common; ez = 1.255; w, hh, r_ = .064, .058, .012
     def mulde():
         P = [(sx*(w-r_)+r_*math.cos(a), sz*(hh-r_)+r_*math.sin(a)) for sx, sz, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)) for a in np.radians(np.linspace(a0, a0+90, 9))]
         def ring(P, k1, k2, y0, y1, m):         # rounded frame
             n = len(P); V = [(x*a, y, z*b) for a, b, y in ((k1, k1, y0), (k2, k2, y0), (k2, k2, y1), (k1, k1, y1)) for x, z in P]; F = [(i*n+j, i*n+(j+1) % n, ((i+1) % 4)*n+(j+1) % n, ((i+1) % 4)*n+j) for i in range(4) for j in range(n)]; o = kern._mesh('rahmen', V, F, m); b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(o.data); b.free(); e = o.modifiers.new('e', 'EDGE_SPLIT'); e.split_angle = .7; o.location = (X, 0, ez+.012); return o
-        ring(P, 1., 1.05, -.006, .150, 'stahl_matt'); ring(P, 1.0, 1.14, -.010, .004, 'stahl'); m = fremd(); m.scale = (s,)*3; zb = ez+.012-hh
-        for f, p, q in ((cut, (X-.02, .075, zb+.075), (.4, .8, .3)), (ra-1, (X-.004, .045, zb+.012), (.2, 1.5, .7)), (ra+2, (X+.004, .036, zb+.022), (-.7, 2.1, .5)), (ra+5, (X+.006, .030, zb+.0115), (-.95, 2.5, .4)), (ra+7, (X+.007, .029, zb+.0085), (-1.18, 2.6, .35)), (N, (X+.007, .029, zb+.0085), (-1.20, 2.6, .35))): m.location = p; m.rotation_euler = q; m.keyframe_insert('location', frame=f); m.keyframe_insert('rotation_euler', frame=f)
+        ring(P, 1., 1.05, -.006, .150, 'stahl_matt'); ring(P, 1.0, 1.14, -.010, .004, 'stahl'); m = fremd(); m.scale = (s,)*3; m.rotation_mode = 'YXZ'; zb = ez+.012-hh
+        for f, p, q in ((cut, (X-.02, .075, zb+.075), (.4, .8, .3)), (ra-1, (X-.004, .055, zb+.012), (.2, 1.5, .5)), (ra+2, (X+.004, .052, zb+.024), (.6, 2.1, .4)), (ra+5, (X+.006, .050, zb+.0085), (.95, 2.5, .3)), (ra+7, (X+.007, .049, zb+.0100), (1.0, 2.6, .28)), (ra+9, (X+.007, .049, zb+.0040), (1.40, 2.65, .28)), (N, (X+.007, .049, zb+.0040), (1.40, 2.65, .28))): m.location = p; m.rotation_euler = q; m.keyframe_insert('location', frame=f); m.keyframe_insert('rotation_euler', frame=f)
         L = [common.area((X-.5, -.35, 1.75), (X, -.25, 1.24), .5, 9, (1, .96, .9)), common.area((X+.10, .12, 1.36), (X, -.25, 1.22), .10, 1.1, (1, .97, .93)), common.area((X+.6, -.9, 1.6), (X, -.2, 1.25), .5, 7, (.88, .95, 1))]
         for l in L: l.visible_camera = False
-        h, e, Mo = emil(t, (X, -.40), 180); print('Augen', e); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (X, .03, zb), 0, head=.35); Mo.emotion(h, 'genervt', ra+2, 1.25, 5); Mo.EMO_BODY['genervt'] = (3, -6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0); Mo.look(h, (X, .16, ez), ra+8, head=.4)
-    i2 = neue(mulde)[1]; nur(i1+l1, 1, cut-1, N); nur(i2, cut, N, N); K = lambda z, az, el, b: (lambda d, a, e: (tuple(q*s for q in (z[0]+d*math.sin(a)*math.cos(e), z[1]-d*math.cos(a)*math.cos(e), z[2]+d*math.sin(e))), tuple(q*s for q in z)))(b/W50, math.radians(az), math.radians(el))
-    c = kamera([(1, *K((2.2, -.3, -2.2), -8, 7, 8.4)), (t.wort('fällt'), *K((1.5, -.3, -4.4), -10, 8, 8.2)), (un, *K((-.6, -.3, -8.6), -14, 9, 8.6)), (cut-1, *K((-5.6, -.3, -11.0), -22, 9, 8.6))], 50); sprung(c, cut, N, ((X, .245, ez+.034), (X, -.02, ez-.012)), ((X+.004, .215, ez+.030), (X, -.02, ez-.010)), 30)
+        h, e, Mo = emil(t, (X, -.36), 180); print('Augen', e); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (X, .03, zb), 0, head=.35); Mo.emotion(h, 'genervt', ra+2, 1.25, 5); Mo.EMO_BODY['genervt'] = (3, -6, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0); Mo.look(h, (X, .16, ez), ra+8, head=.4)
+    i2 = neue(mulde)[1]; feinrelief(); nur(i1+l1, 1, cut-1, N); nur(i2, cut, N, N); K = lambda z, az, el, b: (lambda d, a, e: (tuple(q*s for q in (z[0]+d*math.sin(a)*math.cos(e), z[1]-d*math.cos(a)*math.cos(e), z[2]+d*math.sin(e))), tuple(q*s for q in z)))(b/W50, math.radians(az), math.radians(el))
+    c = kamera([(1, *K((2.2, -.3, -2.2), -8, 7, 8.4)), (t.wort('fällt'), *K((1.5, -.3, -4.4), -10, 8, 8.2)), (un, *K((-.6, -.3, -8.6), -14, 9, 8.6)), (cut-1, *K((-5.6, -.3, -11.0), -22, 9, 8.6))], 50); sprung(c, cut, N, ((X, .235, ez+.040), (X, -.02, ez-.022)), ((X+.004, .200, ez+.036), (X, -.02, ez-.026)), 34)
 def s10(t):         # coin cut in half: rubbing only touches the skin of the metal
-    N = t.N; ru, ke, an, me = t.wort('Rubbeln'), t.wort('kein'), t.wort('anderes'), t.wort('Metall'); s = .01; studio(s=.030, mitte=(0, 0, 0), key=1.2); d = .34; h = d/2; q = RM*.70; O = []; M_ = {}
+    N = t.N; ru, ke, an, me = t.wort('Rubbeln'), t.wort('kein'), t.wort('anderes'), t.wort('Metall'); s = .01; studio(s=.030, mitte=(0, 0, 0), key=1.2); d = .48; h = d/2; q = RM*.70; O = []; M_ = {}
     for k, c in (('a', '#eef1f3'), ('b', '#8794a3'), ('c', '#eef1f3'), ('r', '#f4bd3a')): M_[k] = mat('schicht'+k, c, .42, .55, relief=.08, korn=9); next(p for p in M_[k].node_tree.nodes if p.type == 'BSDF_PRINCIPLED').inputs['Emission Color'].default_value = (*rgb(c), 1)
-    ring = dreh([(q, -h+.035), (RM-.13, -h+.035), (RM-.10, -h), (RM-.03, -h), (RM, -h+.03), (RM, h-.03), (RM-.03, h), (RM-.10, h), (RM-.13, h-.035), (q, h-.035)], MM('gold'), 192); schnitt(ring, (0, 0, 0), (0, -1, 0), M_['r'], 8); O.append(ring); z = (-h+.035, -.055, .055, h-.035)
+    ring = dreh([(q, -h+.035), (RM-.13, -h+.035), (RM-.10, -h), (RM-.03, -h), (RM, -h+.03), (RM, h-.03), (RM-.03, h), (RM-.10, h), (RM-.13, h-.035), (q, h-.035)], MM('gold'), 192); schnitt(ring, (0, 0, 0), (0, -1, 0), M_['r'], 8); O.append(ring); z = (-h+.035, -.075, .075, h-.035)
     for k, a, b in zip('abc', z, z[1:]): o = dreh([(0, a+.002), (q-.004, a+.002), (q-.004, b-.002), (0, b-.002)], MM('silber'), 192); schnitt(o, (0, 0, 0), (0, -1, 0), M_[k], 8); O.append(o)
     tx = text('1', 1.38*RM, .02, MM('gravur')); tx.location = (0, 0, h-.028); tx = mesh(tx); schnitt(tx, (0, 0, 0), (0, -1, 0), MM('gravur'), 8); O.append(tx)
     for i in range(28):
         w = 2*math.pi*(i+.5)/28; R = (q+RM-.13)/2
         if math.sin(w) > .06: O.append(kugel(.034, (R*math.cos(w), R*math.sin(w), h-.035), MM('gold'), sub=2))
     alle = [o for o in bpy.data.objects if o.type in ('MESH', 'FONT', 'CURVE') and o.parent is None]; wurzel(alle)
-    import props_hand as ph; p = Vector((.0025, .0062, h*s+.0068)); (_, H_) = neue(lambda: ph.hand({2: tuple(p)}, (.070, .085, .046), (-.62, -.72, -.32), (-.18, .20, -.95), side='R', curl={1: (0, 10, 25, 25), 3: (0, 62, 78, 46), 4: (0, 66, 80, 46), 5: (0, 68, 80, 46)}, who='kind', sleeve='#c8452f')); G = gruppe([o for o in H_ if o.parent is None])
-    for f in range(1, N+1): w = 2*math.pi*(f-1)/8.; a = 1. if f < ke+4 else max(.55, 1-(f-ke-4)/20); G.location = (.0042*math.sin(w)*a, .0012*math.sin(w)*a, .0002*math.cos(2*w)); G.keyframe_insert('location', frame=f)
+    import props_hand as ph; p = Vector((.0015, .0065, h*s+.0058)); (_, H_) = neue(lambda: ph.hand({}, (.02, .07, .16), (-.10, -.50, -.86), (.10, .85, -.50), side='R', curl={1: (0, 10, 25, 25), 2: (0, -4, 14, 8), 3: (0, 72, 92, 50), 4: (0, 76, 92, 50), 5: (0, 78, 92, 50)}, who='kind', sleeve='#c8452f')); G = gruppe([o for o in H_ if o.parent is None]); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); k_ = max((o for o in H_ if o.type == 'MESH'), key=lambda o: len(o.data.vertices)).evaluated_get(dg); V = np.array([k_.matrix_world @ v.co for v in k_.data.vertices]); tief = V[V[:, 2].argmin()]; print('Finger', tief, len(V)); G0 = Vector((.001-tief[0], .0058-tief[1], h*s-.0002-tief[2]))
+    for f in range(1, N+1): w = 2*math.pi*(f-1)/8.; a = 1. if f < ke+4 else max(.55, 1-(f-ke-4)/20); G.location = G0+Vector((.0042*math.sin(w)*a, .0012*math.sin(w)*a, 0)); G.keyframe_insert('location', frame=f)
     [flocken((.001, .004, h*s+.0008), 8, 2+i*9, N, 20+i, .012, (0, -.5, .5), .00022, 14) for i in range(5)]
     for k, f in (('c', ke), ('b', an), ('a', me), ('r', me+6)): key_mat(M_[k], 'Emission Strength', [(1, 0), (f-1, 0), (f+3, .75), (f+10, .12), (N, .10)])
-    c = kamera([(1, (-.016, -.068, .040), (.001, .002, -.0005)), (ke, (-.008, -.062, .027), (0, .001, -.0022)), (N, (.004, -.052, .0155), (0, 0, -.0026))], 50, hand=.3); c.data.clip_start = .001
+    feinrelief(); c = kamera([(1, (-.016, -.066, .042), (.001, .002, .0045)), (ke, (-.008, -.062, .030), (0, .001, .0040)), (N, (.004, -.057, .0195), (0, 0, .0032))], 50, hand=.3); c.data.clip_start = .001

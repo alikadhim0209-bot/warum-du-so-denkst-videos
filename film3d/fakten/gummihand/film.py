@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector, Quaternion
 A = np.array; sm = lambda a, b, x: (lambda u: u*u*(3-2*u))(np.clip((x-a)/(b-a), 0, 1))
 Z_ = kern.ROOT+'/cache/fakten/gummihand'; os.makedirs(Z_, exist_ok=True)
-TIPS = {1: (.066, -.088, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
+TIPS = {1: (.081, -.107, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
 def folge(P, f): return float(np.interp(f, [p[0] for p in P], [p[1] for p in P]))
 def jeden(fn):
     """fn(frame) after every frame change (meshes that are recomputed)"""
@@ -84,7 +84,7 @@ def gummimat(name='gummi_rosa', farbe='#ff6f9c'):
     """glossy pink rubber. node 'haut' 0..1 = turns into skin (s8)"""
     if name in _M: return _M[name]
     m = mat(name, farbe, .20, sss=.22, sss_farbe=(1, .32, .38), sss_r=.012, lack=1., relief=.10, korn=55); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); I = p.inputs
-    v = N('ShaderNodeValue'); v.name = 'haut'; v.outputs[0].default_value = 0; tc = N('ShaderNodeTexCoord'); n1 = N('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60; n1.inputs['Detail'].default_value = 6; L(tc.outputs['Object'], n1.inputs['Vector']); r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .35; r.color_ramp.elements[1].position = .68; r.color_ramp.elements[0].color = (*rgb('#d99a74'), 1); r.color_ramp.elements[1].color = (*rgb('#c37a5a'), 1); L(n1.outputs[0], r.inputs[0])
+    v = N('ShaderNodeValue'); v.name = 'haut'; v.outputs[0].default_value = 0; tc = N('ShaderNodeTexCoord'); n1 = N('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 60; n1.inputs['Detail'].default_value = 6; L(tc.outputs['Object'], n1.inputs['Vector']); r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = .35; r.color_ramp.elements[1].position = .68; r.color_ramp.elements[0].color = (*rgb('#d9a07c'), 1); r.color_ramp.elements[1].color = (*rgb('#c98a68'), 1); L(n1.outputs[0], r.inputs[0])
     mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; a, b = [q for q in mx.inputs if q.type == 'RGBA'][:2]; a.default_value = (*rgb(farbe), 1); L(r.outputs[0], b); L(v.outputs[0], mx.inputs[0]); L(next(q for q in mx.outputs if q.type == 'RGBA'), I['Base Color'])
     for s_, x, y in (('Roughness', .20, .48), ('Coat Weight', 1., .08)): q = N('ShaderNodeMapRange'); q.inputs[3].default_value = x; q.inputs[4].default_value = y; L(v.outputs[0], q.inputs[0]); L(q.outputs[0], I[s_])
     g = N('ShaderNodeValue'); g.name = 'glut'; g.outputs[0].default_value = 0; I['Emission Color'].default_value = (*rgb('#ff9a3c'), 1); L(g.outputs[0], I['Emission Strength']); return m
@@ -118,7 +118,7 @@ def treffer(f, T, stark=1.):
         if f <= f0+bl: a = min(1., .55+.45*(f-f0+1)); pl += a*stark; an = a*(1+.12*math.cos((f-f0)*1.4)*math.exp(-(f-f0)/5))
         else: an = 0.; pl += schwing(f, f0+bl, .55*stark, 4., 5.5, 1.1)*1.; ho += schwing(f, f0+bl+1, .16, 5, 5.5, math.pi)
         for i in range(1, 6):
-            z = {1: .55, 2: .80, 3: .72, 4: .82, 5: .95}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
+            z = {1: .16, 2: .34, 3: .30, 4: .34, 5: .38}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
             sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] += sp*an*stark if an else schwing(f, f0+bl, sp*.8, 8, 5+.3*i)
         nx += schwing(f, f0+bl+1, .22, 7, 6.3, 1.5)*(an == 0)
     return dict(platt=max(-.25, pl), k=k, q=q, neig=(nx, ny), hoch=ho)
@@ -182,7 +182,7 @@ def tisch(mehr=0.):
         m['f'] = 1; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); tc = N('ShaderNodeTexCoord'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.3, 17, 6); L(tc.outputs['Object'], mp.inputs[0]); nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.4; nz.inputs['Detail'].default_value = 7; nz.inputs['Distortion'].default_value = .7; L(mp.outputs[0], nz.inputs['Vector']); r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = .32; e[0].color = (*rgb('#c98f55'), 1); e[1].position = .66; e[1].color = (*rgb('#ecc592'), 1); L(nz.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color'])
     return box((1.5, .92+mehr, .035), (0, -.655+mehr/2, TZ-.0175), m, .007, 'tisch')
 def wand(hoch=.30):
-    m = mat('wandweiss', '#fbfbf8', .5, lack=.15); a = box((.010, .36, hoch), (0, 0, hoch/2+.004), m, .0035, 'trennwand'); f = [box((.085, .022, .012), (0, y, .006), mat('fuss', '#dfe3e8', .4), .003, 'fuss') for y in (-.145, .145)]; g = gruppe([a]+f, name='wand'); g.location = (WX, -.45, TZ); return g
+    m = mat('wandweiss', '#fbfbf8', .5, lack=.15); a = box((.010, .36, hoch), (0, 0, hoch/2+.004), m, .0035, 'trennwand'); f = [box((.085, .022, .012), (0, y, .006), mat('fuss', '#dfe3e8', .4), .003, 'fuss') for y in (-.145, .145)]; g = gruppe([a]+f, name='wand'); g.location = (WX, -.465, TZ); return g
 def tuch(x0=GH.x, breite=.21, vorn=-.392, hinten=-.193, seed=1):
     """dark blue cloth over the place where the forearm would be; hangs over the edge of the table"""
     r = np.random.default_rng(seed).uniform(0, 6, 8)
@@ -199,6 +199,9 @@ def lege(Mo, h, f=0, bl=8, lean=11, **kw):
 def reisse(Mo, h, f, bl=7, **kw):
     """right hand pulled to the chest"""
     Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.205, -.130), dir=(-.70, -.05, .72), palm=(-.25, 1, .15), pole=(.8, .3, -.6), curl=(26, 32, 38, 44), thumb=(10, 14, 14), thumb_in=14), **kw)
+def weg_(Mo, h, f):
+    """first part of the pull: straight back and up, so that the hand does not go through the partition"""
+    Mo.set_pose(h, 'sitzt', f, 5, table=TZ, lean=2, arm_L='schoss', chest=(-3, 0, 2), arm_R=dict(space='table', at=(.185, -.285, .215), dir=(.05, -.62, .78), palm=(-.1, -.7, -.7), pole=(.9, .5, -.3), curl=(16, 20, 24, 28), thumb=(6, 8, 8), thumb_in=6))
 AUF = Vector((-.002, -.070, 0))          # where the hammer lands on the hand
 PIV = .265
 def schlag(th, pl=None, yaw=-14, ver=None):
@@ -284,16 +287,16 @@ def hirnglut(k, paare, mitte=(6, 0, 6), radien=(12, 9, 9), farbe='#ffb347', st=.
             if q and q != m and 'glut' not in q.node_tree.nodes: hf.faerben(q, 'glut', mitte, radien, farbe, st, weich=.8, wellig=.05); hf.wert(q, 'glut', paare)
 def s3(t):
     hf = _hf(); cm = hf.cm; N = t.N; studio(s=1.5, mitte=cm(3, 0, -2)); k = hf.kopfschnitt(); hf.augen(); g, a = t.wort('Gehirn'), t.wort('adoptiert'); fa = t.wort('falsche'); hirnglut(k, [(1, 0), (g-1, 0), (g+7, .8), (g+18, .45), (a, .5), (a+8, .9), (N, .75)])
-    zug = lambda f: float(sm(a+1, N-4, f)); schw = lambda f: .10*math.sin(f*.13); H = lambda f: Vector(cm(-8.3+2.0*zug(f), -5.0, -9.5+.9*zug(f)))+Vector((0, 0, .06*math.sin(f*.13)))
-    G = Gummi(lambda f: dict(k={i: .10*math.sin(f*.2+i)+schwing(f, a+3, .30, 7, 6+.3*i) for i in range(1, 6)}), None); G.o.scale = (7.2,)*3; G.o.rotation_mode = 'XYZ'; ki = kissen(mat('kissen', '#2f57c9', .8, relief=.4, korn=60)); ki.location = (-.42, 0, -.235); e = gruppe([G.o, ki], name='traeger'); G.o.rotation_euler = (math.radians(14), 0, math.radians(-78))
+    zug = lambda f: float(sm(a+1, N-4, f)); schw = lambda f: .10*math.sin(f*.13); H = lambda f: Vector(cm(5.4+1.3*zug(f), -7.0, -14.6+1.6*zug(f)))+Vector((0, 0, .06*math.sin(f*.13)))
+    G = Gummi(lambda f: dict(k={i: .10*math.sin(f*.2+i)+schwing(f, a+3, .30, 7, 6+.3*i) for i in range(1, 6)}), None); G.o.scale = (7.2,)*3; G.o.rotation_mode = 'XYZ'; ki = kissen(mat('kissen', '#2f57c9', .8, relief=.4, korn=60)); ki.scale = (.84,)*3; ki.location = (-.50, 0, -.21); e = gruppe([G.o, ki], name='traeger'); G.o.rotation_euler = (math.radians(-5), 0, math.radians(-78))
     for f in range(1, N+1): e.location = H(f); e.rotation_mode = 'XYZ'; e.rotation_euler = (math.radians(12), math.radians(-6+3*math.sin(f*.11)), 0); e.keyframe_insert('location', frame=f); e.keyframe_insert('rotation_euler', frame=f)
     bpy.context.view_layer.update()
     def P(f):
-        h = H(f); w = h+Vector((-.02, -.02, .30)); enger = float(sm(a-4, a+4, f)); r = .36-.07*enger; Q = [Vector(cm(6.2, -.5, 9.6)), Vector(cm(5.0, -2.2, 11.6)), Vector(cm(.5, -4.2, 11.9)), Vector(cm(-5.2, -5.4, 7.4)), w.lerp(Vector(cm(-6.6, -6, 2)), .72)+Vector((-.10, 0, 0)), w+Vector((-.02, -.12, .62))]
-        for i in range(12): q = math.radians(90-i*48); Q.append(w+Vector((-.10+.022*i, -r*1.05*math.cos(q), r*.85*math.sin(q))))
+        h = H(f); w = h+Vector((.02, -.02, .26)); enger = float(sm(a-4, a+4, f)); r = .37-.07*enger; z = zug(f)*.1; Q = [Vector(cm(6.2, -.5, 9.6)), Vector(cm(4.4, -2.4, 12.3)), Vector(cm(-1.5, -4.4, 12.0)), Vector(cm(-6.0, -6.0, 6.6)), Vector(cm(-6.6+z*9, -7.6, -.6)), Vector(cm(-2.6+z*6, -9.2, -6.6)), w+Vector((-.30, -.24, .56))]
+        for i in range(12): q = math.radians(90-i*48); Q.append(w+Vector((-.12+.026*i, -r*1.05*math.cos(q), r*.85*math.sin(q))))
         return Q
     m = mat('nervgelb', '#ffcf1a', .28, sss=.15, sss_r=.02, lack=.7, leucht=.10); f0 = t.wort('falsche'); faden(P, .062, m, lambda f: float(sm(f0-6, a+3, f)))
-    kamera([(1, (.2, -7.6, .55), cm(4.4, 0, 1.0)), (fa, (.1, -8.6, .35), cm(2.4, 0, -.8)), (N, (-.1, -8.4, .1), cm(1.0, 0, -1.8))], 62)
+    kamera([(1, (.7, -6.6, .2), cm(6.2, 0, -.6)), (fa, (.4, -8.0, -.2), cm(4.6, 0, -6.4)), (N, (.2, -7.7, -.4), cm(4.2, 0, -7.4))], 60)
 # ================================================================= shots at the table
 TH1 = 34.                                       # raised angle of the hammer in the first and the last picture
 KAM0 = ((-.045, -1.03, 1.30), (-.012, -.36, .935))
@@ -301,19 +304,19 @@ def s1(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t); N = t.N; a, b, c = 9, t.wort('Gummihand')+3, t.wort('weg'); y = t.wort('reißt')-1; HT = [(a, 3), (b, 4), (c, 99)]
     Gummi(lambda f: treffer(f, HT), loc=GH); down = lambda f: max([1. if q <= f <= q+l else (.5 if f == q-1 else 0) for q, l in HT])
     schlag(bogenweg([(1, TH1), (a, 0, 'r'), (a+3, 0), (a+14, 44), (b-6, 48), (b, 0, 'r'), (b+4, 0), (b+17, 50), (c-7, 58), (c, 0, 'r'), (N+9, 0)]), down)
-    lege(Mo, h); reisse(Mo, h, y, 6); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', a, blend=3); Mo.emotion(h, 'geschockt', b, 1.15, blend=3); Mo.look(h, GH+Vector((0, -.08, .05)), 0); Mo.look(h, GH+Vector((.05, -.1, .3)), a+12, .4); Mo.look(h, GH+Vector((0, -.08, .05)), b-2)
-    gesichtslicht((0, -.15, 1.25), .62); kamera([(1, *KAM0), (b+4, (-.04, -1.00, 1.28), (-.01, -.36, .935)), (y+2, (-.03, -1.0, 1.27), (-.01, -.32, .96)), (y+11, (.05, -1.06, 1.20), (-.01, -.2, 1.06)), (N, (.03, -1.0, 1.21), (-.01, -.2, 1.075))], 38)
+    lege(Mo, h); weg_(Mo, h, y); reisse(Mo, h, y+5, 6); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', a, blend=3); Mo.emotion(h, 'aengstlich', b, 1.3, blend=3); Mo.emotion(h, 'geschockt', y, 1.7, blend=3); Mo.look(h, GH+Vector((0, -.08, .05)), 0); Mo.look(h, GH+Vector((.05, -.1, .3)), a+12, .4); Mo.look(h, GH+Vector((0, -.08, .05)), b-2)
+    gesichtslicht((0, -.15, 1.25), .62); kamera([(1, *KAM0), (b+4, (-.04, -1.00, 1.28), (-.01, -.36, .935)), (y+2, (-.03, -1.0, 1.27), (-.01, -.32, .96)), (y+11, (.06, -1.02, 1.22), (-.01, -.2, 1.05)), (N, (.085, -.93, 1.22), (-.005, -.2, 1.065))], 38)
 def s2(t):
     buehne(.85, (.03, -.45, .85)); tisch(); tuch(); g = t.wort('Gummi')-2; N = t.N; L_ = {2: 0, 3: 2, 4: 4, 5: 6, 1: 9}; u = 5
     def form(f):
         k = {}; q = {}; hz = sm(u, u+12, f)
         for i in range(1, 6):
-            z = {1: .62, 2: .95, 3: .86, 4: .98, 5: 1.1}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
+            z = {1: .16, 2: .30, 3: .26, 4: .30, 5: .34}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
         return dict(platt=1-.80*hz-.2*sm(g, g+5, f)+schwing(f, g+2, .16, 5, 5.5), k=k, q=q, neig=(schwing(f, g+3, .16, 7, 6, 1.5), 0))
     Gummi(form, loc=GH); schlag(bogenweg([(1, 0), (u, 0), (u+13, 40), (N, 52)]), lambda f: 1-sm(u-1, u+3, f)); kamera([(1, (-.10, -.86, .875), (.055, -.475, .775)), (N, (-.04, -.80, .885), (.060, -.48, .768))], 50)
 def paar(t, form=None, gm=None):
     """both hands lying next to each other, seen from Karim's side"""
-    h, g = echte_hand(EH, skin_kw=dict(brightness=1.12, tone='light', redness=.6)); return h, g, Gummi(form, gm, GH)
+    h, g = echte_hand(EH, skin_kw=dict(brightness=1.18, tone='light', redness=.7, saturation=1.12, warmth=.15)); return h, g, Gummi(form, gm, GH)
 MI = Vector(((GH.x+EH.x)/2+.004, -.475, TZ))
 def oben(t, wege, lens=50): kamera([(f, MI+Vector(p), MI+Vector(z)) for f, p, z in wege], lens)
 def fingerspiel(h, f0, a=.55):
@@ -323,21 +326,21 @@ def fingerspiel(h, f0, a=.55):
             pb = h.rig.pose.bones[f'finger{k}-{j}{S_}']; q0 = pb.rotation_quaternion.copy(); ax = pb.bone.matrix_local.to_3x3().inverted() @ quer
             for f in range(1, bpy.context.scene.frame_end+1): x = (f-f0-(k-2)*1.6)/15; an = -a*st*math.sin(math.pi*2*x)**2*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(ax, an); pb.keyframe_insert('rotation_quaternion', frame=f)
 def s4(t):
-    buehne(.95, (-.07, -.45, .80), .85); tisch(.4); h, g, G = paar(t); N = t.N; w = t.wort('Wand'); fingerspiel(h, t.wort('echte')-3); W_ = wand(); W_.scale = (1, 1, 1); key(W_, 'location', [(1, (WX, -.45, TZ+.75)), (w-15, (WX, -.45, TZ+.62)), (w+1, (WX, -.45, TZ))], 'rein')
+    buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); h, g, G = paar(t); N = t.N; w = t.wort('Wand'); fingerspiel(h, t.wort('echte')-3); W_ = wand(); W_.scale = (1, 1, 1); key(W_, 'location', [(1, (WX, -1.265, TZ+.05)), (w-20, (WX, -1.165, TZ+.05)), (w-5, (WX, -.465, TZ+.06)), (w+1, (WX, -.465, TZ))])
     c = tuch(); key(c, 'location', [(1, (.45, .10, .0)), (w+1, (.40, .08, 0)), (N-4, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
 def s5(t):
-    buehne(.95, (-.07, -.45, .80), .85); tisch(.4); wand(.16); tuch(); h, g, G = paar(t); T = t.wort('Takt'); f0 = T-1.64*22
+    buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); wand(.16); tuch(); h, g, G = paar(t); T = t.wort('Takt'); f0 = T-1.64*22
     for o, d in ((GH, -122), (EH, 122)): fuehre(o, lambda f: takt(f, f0, 22), d)
     for o in (GH, EH): x, y = strichweg(.97); lichtring(o+Vector((x, y, .024)), T)
     oben(t, [(1, (.03, .20, .80), (.0, .03, 0)), (t.N, (-.02, .17, .68), (0, .02, 0))])
 def s9(t):
-    buehne(.95, (-.07, -.45, .80), .85); tisch(.4); wand(.16); tuch(); m = gummimat(); k = t.wort('kaum'); v = t.wort('versetzt'); wert(m, 'haut', [(1, .75), (k-6, .75), (k+4, 0)]); wert(m, 'glut', [(1, .16), (k-6, .16), (k+4, 0)])
+    buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); wand(.16); tuch(); m = gummimat(); k = t.wort('kaum'); v = t.wort('versetzt'); wert(m, 'haut', [(1, .75), (k-6, .75), (k+4, 0)]); wert(m, 'glut', [(1, .16), (k-6, .16), (k+4, 0)])
     h, g, G = paar(t, lambda f: dict(k={i: schwing(f, k+6, .16, 7, 6+.3*i) for i in range(1, 6)}, neig=(schwing(f, k+6, .2, 6, 6, 1.5), 0)), m); key(G.o, 'rotation_euler', [(1, (0, 0, 0)), (k, (0, 0, 0)), (k+5, (0, math.radians(20), math.radians(5))), (k+9, (0, math.radians(13), math.radians(5)))], 'weich')
     a = lambda f: takt(f+14, 1, 20); b = lambda f: takt(f+14, 1, 20) if f < v-3 else takt(f+14+10*sm(v-3, v+5, f), 1, 20); fuehre(GH, a, -122); fuehre(EH, b, 122); oben(t, [(1, (-.02, .17, .70), (0, .02, 0)), (t.N, (.03, .19, .78), (0, .03, 0))])
 def s8(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 5); lege(Mo, h); m = gummimat(); s, g = t.wort('spüren'), t.wort('Gummi'); wert(m, 'haut', [(1, 0), (s, 0), (s+12, 1), (t.N, 1)]); wert(m, 'glut', [(1, 0), (s, 0), (s+8, .16), (s+22, .05), (t.N, .03)])
-    Gummi(None, m, GH); fuehre(GH, lambda f: takt(f+8, 1, 22), dreh_=-112, kipp=40); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'besorgt', s, .7); Mo.emotion(h, 'geschockt', g-4, .9, blend=5); Mo.look(h, GH+Vector((0, -.09, .04)), 0, .7); Mo.look(h, (.08, -1.4, 1.22), g-3, .6); gesichtslicht((0, -.15, 1.25), .62)
-    kamera([(1, (-.03, -.90, 1.14), (.035, -.44, .85)), (g-6, (-.03, -.96, 1.22), (.01, -.38, .915)), (t.N, (-.02, -.98, 1.26), (.0, -.32, .98))], 41)
+    Gummi(None, m, GH); fuehre(GH, lambda f: takt(f+8, 1, 22), dreh_=-112, kipp=40); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'besorgt', s, .7); Mo.emotion(h, 'geschockt', g-4, 1.3, blend=5); Mo.look(h, GH+Vector((0, -.09, .04)), 0, .7); Mo.look(h, (.08, -1.4, 1.22), g-3, .6); gesichtslicht((0, -.15, 1.25), .62)
+    kamera([(1, (-.04, -.98, 1.24), (.015, -.39, .925)), (g-6, (-.03, -.97, 1.22), (.01, -.38, .94)), (t.N, (-.02, -.98, 1.26), (.0, -.32, .995))], 35)
 def s10(t):
     buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 7); lege(Mo, h); N = t.N; d, z = t.wort('droht'), t.wort('Schwitzen'); Gummi(None, loc=GH); hb = bogenweg([(1, 0), (d-10, .05), (d+10, 1), (N, 1.1)]); schlag(bogenweg([(1, 10), (d-10, 14), (d+10, 44), (z, 38), (N, 46)]), yaw=-10, ver=lambda f: Vector((.015*hb(f), .02*hb(f), .13*hb(f))))
     from actors import eyes; Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'aengstlich', d, 1.1); Mo.look(h, GH+Vector((.02, -.05, .12)), 0, .6); Mo.look(h, GH+Vector((.10, -.05, .30)), d+2, .5, 10); Mo.look(h, GH+Vector((.12, -.05, .32)), z); gesichtslicht((0, -.15, 1.25), .62)
@@ -363,11 +366,11 @@ def schweiss(h, f0, N):
                 u = sm(f0+4, N+3, f)*(len(W_)-1); a = min(len(W_)-2, int(u)); p = W_[a][0].lerp(W_[a+1][0], u-a); n = W_[a][1].lerp(W_[a+1][1], u-a); s = .0068*sm(f0-6, f0+4, f)
             nw = (M_.to_3x3() @ n).normalized(); ob.location = M_ @ p+nw*s*.35; ob.scale = (s, s*.8, s*1.1); ob.keyframe_insert('location', frame=f); ob.keyframe_insert('scale', frame=f)
 def s11(t):
-    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); reisse(Mo, h, 0); Gummi(None, loc=GH)
-    c = schirm(None); c.location = GH+Vector((.052, -.082, .004)); c.rotation_mode = 'XYZ'
+    buehne(); tisch(); wand(); tuch(); h, Mo = karim(t, 9); N = t.N; e, g = t.wort('entspannt'), t.wort('Gummihand'); reisse(Mo, h, 0, lean=16); Gummi(None, loc=GH)
+    c = schirm(None); c.scale = (1.35,)*3; c.location = GH+Vector((.053, -.106, .0)); c.rotation_mode = 'XYZ'
     for f in range(1, N+1): w = schwing(f, e, .34, 14, 9, -1.57)+.03*math.sin(f*.35)+schwing(f, 6, .16, 9, 9, -1.57); c.rotation_euler = (-.30+.4*w, .34+w, .5*w); c.keyframe_insert('rotation_euler', frame=f)
-    schlag(bogenweg([(1, 88), (g-2, 88), (g+20, 60), (N-6, 58), (N+4, 0, 'r')])); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'misstrauisch', t.wort('völlig')); Mo.emotion(h, 'aengstlich', g+4); Mo.look(h, GH+Vector((0, -.09, .04)), 0); Mo.look(h, GH+Vector((.1, -.08, .32)), g+4, .4); gesichtslicht((0, -.15, 1.25), .62)
-    kamera([(1, (.06, -1.12, 1.17), (0, -.28, 1.0)), (e, (.06, -.93, 1.18), (.02, -.40, .88)), (g+4, (.03, -.95, 1.22), (.01, -.40, .89)), (N, *KAM0)], 38)
+    schlag(bogenweg([(1, 88), (g-2, 88), (g+20, 60), (N-6, 58), (N+4, 0, 'r')])); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'misstrauisch', t.wort('völlig')); Mo.emotion(h, 'aengstlich', g+4); Mo.look(h, GH+Vector((0, -.09, .04)), 0); Mo.look(h, GH+Vector((.1, -.08, .32)), g+2, .4); gesichtslicht((0, -.15, 1.25), .62)
+    kamera([(1, (-.03, -1.06, 1.27), (.0, -.33, .965)), (e, (-.02, -.97, 1.27), (.012, -.37, .94), 35), (g+4, (-.03, -.99, 1.28), (.005, -.36, .945), 35.5), (N, *KAM0)], 38)
 # ================================================================= eye and skin in section (1 unit = 1 cm for the eye, skin enlarged)
 def auge_schnitt(M0):
     """eye cut in the middle, looks to -x. radius 1.2"""
@@ -397,6 +400,13 @@ def hautblock(M0, druck):
     for i, r_ in enumerate((1., .84, .68, .52, .36)): z = kugel(1, tuple(Vector(M0)+kp+Vector((0, -.02*i, 0))), mat(f'koerper{i % 2}', '#fff1cf' if i % 2 else '#f3c98f', .25, lack=.6), (.62*r_, .10+.03*i, .40*r_), 5, 'koerper'); ring.append(z)
     kern_ = kugel(1, tuple(Vector(M0)+kp+Vector((.05, -.24, 0))), mat('fuehler', '#ffcf1a', .3, lack=.5, leucht=.15), (.24, .06, .055), 4); m = next(iter(kern_.data.materials)); ne = [(-.05, -.24, -1.25), (.35, -.24, -1.24), (.8, -.10, -1.32), (1.25, -.06, -1.75), (1.9, -.06, -1.98), (3.3, -.06, -2.05)]; schlauch([tuple(Vector(M0)+Vector(p)) for p in ne], .062, mat('nervgelb', '#ffcf1a', .28, sss=.15, sss_r=.02, lack=.7, leucht=.10), [.7, .8, 1, 1, 1, 1])
     for (x0, z, mm, dz) in ((-3.2, -1.95, 'ader_rot', .10), (-3.2, -2.12, 'ader_blau', .08)): schlauch([tuple(Vector(M0)+Vector((x0+i*.65, -.03, z+dz*math.sin(i*1.4)))) for i in range(11)], .055, mm)
+    g = random.Random(5)
+    for i in range(58):          # fat lobules in the cut face
+        u, v = g.uniform(-3.1, 3.1), g.uniform(-3.5, -2.5); kugel(1, tuple(Vector(M0)+Vector((u, .02, v))), mat(f'laepp{i % 3}', ('#ffd566', '#ffcb4c', '#ffdf85')[i % 3], .28, sss=.2, sss_farbe=(1, .7, .2), sss_r=.05, lack=.5), (g.uniform(.17, .30), .085, g.uniform(.13, .22)), 3, 'laeppchen').rotation_euler = (0, g.uniform(-.8, .8), 0)
+    for i in range(70):          # collagen strands
+        u, v, l, a_ = g.uniform(-3., 3.), g.uniform(-2.2, -.72), g.uniform(.3, .75), g.uniform(-.35, .35)
+        if abs(u-kp.x) < .95 and abs(v-kp.z) < .58: continue
+        schlauch([tuple(Vector(M0)+Vector((u+l*(q-.5), .004, v+a_*l*(q-.5)+.035*math.sin(q*7+i)))) for q in (0, .33, .66, 1)], .017, mat(f'faser{i % 3}', ('#f7a7a2', '#f9bab0', '#e2696f')[i % 3], .4, lack=.3), [.3, 1, 1, .3])
     def fn(f):
         x, d = druck(f)
         for o, V in obs: Q = V.copy(); Q[:, 2] -= d*np.exp(-((V[:, 0]-x)/.75)**2-(V[:, 1]/1.2)**2)*np.exp(V[:, 2]/1.5); o.data.vertices.foreach_set('co', Q.astype('f4').ravel()); o.data.update()
@@ -407,18 +417,18 @@ def punktlauf(P, r, m, f0, f1, schweif=6):
     """glowing dots along a path in scene units"""
     hf = _hf(); return hf.impuls([tuple(c/hf.C for c in p) for p in P], r/hf.C, m, f0, f1, schweif=schweif)
 def s6(t):
-    N = t.N; a, si, st, d, h, fu = (t.wort(q) for q in ('Auge', 'sieht', 'Strich', 'deine', 'Haut', 'fühlt')); studio(s=2.6, mitte=(0, 0, .6)); ME = (.62, 0, 2.75); MS = (0, 0, -1.55); auge_schnitt(ME)
+    N = t.N; a, si, st, d, h, fu = (t.wort(q) for q in ('Auge', 'sieht', 'Strich', 'deine', 'Haut', 'fühlt')); studio(s=2.6, mitte=(0, 0, .6)); ME = (.50, 0, 2.75); MS = (0, 0, -1.55); auge_schnitt(ME)
     blau = mat('licht_blau', '#39c8ff', .4, leucht=2.4); gelb = mat('licht_gelb2', '#fff02a', .4, leucht=2.6); weg = lambda f: -1.1+2.0*float(sm(h-9, N+6, f))
-    G = Gummi(None); G.o.scale = (9.5,)*3; G.o.rotation_euler = (math.radians(38), 0, math.radians(-160)); G.o.location = (-1.75, 1.2, 2.35); p = pinsel(lambda f: (-.8, .5)); p.scale = (8.,)*3; p.rotation_euler = (math.radians(-55), math.radians(12), math.radians(-20))
-    for f in range(1, N+1): q = (f % 26)/26; p.location = (-1.95+.25*q, .75, 2.75+.75*q); p.keyframe_insert('location', frame=f)
+    G = Gummi(None); G.o.scale = (8.2,)*3; G.o.rotation_euler = (math.radians(-90), 0, math.radians(172)); G.o.location = (-1.50, 1.2, 1.95); p = pinsel(lambda f: (-.8, .5)); p.scale = (8.,)*3; p.rotation_euler = (math.radians(62), math.radians(-14), 0)
+    for f in range(1, N+1): q = (f % 26)/26; v = min(1, q/.66); v = v*v*(3-2*v); lo = math.sin(math.pi*max(0, (q-.66)/.34)); p.location = (-1.46-.10*v*(q < .66)-.10*(q >= .66)*(1-(q-.66)/.34), .84-.35*lo, 2.45+.85*(v if q < .66 else 1-(q-.66)/.34)); p.keyframe_insert('location', frame=f)
     e = Vector(ME)
-    for i, f0 in enumerate((a-6, a+9, a+24)): punktlauf([(-1.75, .3, 3.1), tuple(e+Vector((-1.5, -.12, .12))), tuple(e+Vector((-.6, -.14, .03))), tuple(e+Vector((.3, -.12, -.02))), tuple(e+Vector((1.0, -.12, -.05))), tuple(e+Vector((1.6, -.20, -.15))), tuple(e+Vector((3.0, -.22, -.62)))], .085, blau, f0, f0+22)
-    dr = lambda f: (weg(f), .34*float(sm(h-9, h-2, f))); ne, kk = hautblock(MS, dr); b = pinsel(lambda f: (-.55-.35*float(sm(h-9, h-2, f)), .7*float(sm(h-9, h-2, f)))); b.scale = (52.,)*3
-    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(24), 0); b.location = (x+MS[0], .42, MS[2]+.03-dd*.92+1.6*(1-float(sm(h-20, h-8, f)))); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
+    for i, f0 in enumerate((a-6, a+9, a+24)): punktlauf([(-1.45, .5, 3.0), tuple(e+Vector((-1.5, -.12, .12))), tuple(e+Vector((-.6, -.14, .03))), tuple(e+Vector((.3, -.12, -.02))), tuple(e+Vector((1.0, -.12, -.05))), tuple(e+Vector((1.6, -.20, -.15))), tuple(e+Vector((3.0, -.22, -.62)))], .085, blau, f0, f0+22)
+    dr = lambda f: (weg(f), .34*float(sm(h-9, h-2, f))); ne, kk = hautblock(MS, dr); b = pinsel(lambda f: (-.55-.35*float(sm(h-9, h-2, f)), .7*float(sm(h-9, h-2, f)))); b.scale = (42.,)*3
+    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(15), 0); ho = 1-float(sm(h-16, h-6, f)); b.location = (x+MS[0]+5.*ho, .42, MS[2]-.05-dd*.92+1.2*ho); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
     m = kk.data.materials[0]; p_ = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']
     for f, v in ((1, .1), (h-1, .1), (h+3, 3.), (h+10, .8), (fu+2, 3.), (N, 1.)): p_.default_value = v; p_.keyframe_insert('default_value', frame=f)
     for f0 in (h, h+10, h+20): punktlauf([tuple(Vector(MS)+Vector(q)+Vector((0, -.09, 0))) for q in ne], .11, gelb, f0, f0+18)
-    kamera([(1, (.25, -11.2, 3.3), (-.02, 0, 2.45)), (st+3, (.1, -10.4, 3.0), (.05, 0, 2.35)), (h-2, (.1, -11.2, -.9), (.0, 0, -1.75)), (N, (-.1, -10.2, -1.1), (.05, 0, -1.85))], 74)
+    kamera([(1, (.25, -11.2, 3.3), (-.02, 0, 2.45)), (st+3, (.1, -10.4, 3.0), (.05, 0, 2.35)), (h-2, (.1, -11.2, -.9), (.0, 0, -1.75)), (N, (-.1, -10.2, -1.1), (.05, 0, -1.85))], 60)
 def s7(t):
     hf = _hf(); cm = hf.cm; N = t.N; studio(s=2.0, mitte=cm(4, 0, 4)); k = hf.kopfschnitt(); hf.augen(); p, e, ha = t.wort('passt'), t.wort('eine'), t.wort('Hand'); hirnglut(k, [(1, .1), (p, .1), (p+4, .7), (p+14, .3), (e, .35), (ha+6, .9), (N, .7)], (7.5, 0, 7.5), (5, 9, 4.6))
     blau = mat('licht_blau', '#39c8ff', .4, leucht=2.4); gelb = mat('licht_gelb2', '#fff02a', .4, leucht=2.6); weiss = M('licht_weiss'); Z0 = (7.6, -.55, 8.0)
@@ -426,11 +436,11 @@ def s7(t):
     schlauch([cm(*q) for q in PB[2:]], .010, mat('bahnblau', '#2aa7f0', .4, leucht=.5)); schlauch([cm(*q) for q in PG], .010, mat('bahngelb', '#f2c811', .4, leucht=.5)); fl = _halo('treff', '#ffffff', 2.2); o = kugel(1, cm(Z0[0], -.9, Z0[2]), fl, (.24, .10, .24)); an = p+4; paare = [(1, .15)]
     for i in range(5): ank = an+i*16; [hf.impuls(P, .55, m, ank-26, ank, schweif=5) for P, m in ((PB, blau), (PG, gelb))]; paare += [(ank-2, .15), (ank+1, 1.3), (ank+9, .3)]
     glimm(fl, paare); hoch = float(1.62); f1, f2 = e-2, ha+4
-    for s_, farbe, rand in ((-1, '#2fb8ff', '#d5f3ff'), (1, '#ffcf14', '#fff6c0')):
-        m = hf.geist('hand'+farbe, farbe, .42, .95, 1.4); q = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); q.inputs['Emission Color'].default_value = (*rgb(farbe), 1); q.inputs['Emission Strength'].default_value = .55; [setattr(q.inputs[c], 'default_value', v) for v, c in ((( *rgb(farbe), 1), 'Base Color'),)]; q.inputs['Base Color'].keyframe_insert('default_value', frame=f2-3); q.inputs['Emission Color'].keyframe_insert('default_value', frame=f2-3); q.inputs['Emission Strength'].keyframe_insert('default_value', frame=f2-3); q.inputs['Base Color'].default_value = q.inputs['Emission Color'].default_value = (1, 1, 1, 1); q.inputs['Emission Strength'].default_value = 1.1; q.inputs['Base Color'].keyframe_insert('default_value', frame=f2+2); q.inputs['Emission Color'].keyframe_insert('default_value', frame=f2+2); q.inputs['Emission Strength'].keyframe_insert('default_value', frame=f2+2)
-        G = Gummi(lambda f, s_=s_: dict(k={i: .10*math.sin(f*.22+i*.8) for i in range(1, 6)}), m, name='lichthand'); G.o.scale = (5.6,)*3; G.o.rotation_mode = 'XYZ'; x1 = .50
-        for f in range(1, N+1): u = float(sm(f1, f2, f)); auf = float(sm(-6, 8, f)); pu = 1+.10*schwing(f, f2, 1, 6, 8, -1.57); G.o.scale = (5.6*auf*pu,)*3; G.o.location = (x1+s_*.62*(1-u), -.5+s_*.004, 1.50+.03*math.sin(f*.16+s_)); G.o.rotation_euler = (math.radians(-90), 0, math.radians(180+s_*7*(1-u))); [G.o.keyframe_insert(w, frame=f) for w in ('location', 'scale', 'rotation_euler')]
-    kamera([(1, (.9, -10.4, .95), cm(4.6, 0, 4.6)), (N, (-.1, -9.4, .95), cm(4.8, 0, 5.4))], 62)
+    for s_, farbe, rand in ((-1, '#2fb8ff', '#d5f3ff'), (1, '#ffc400', '#fff6c0')):
+        m = hf.geist('hand'+farbe, farbe, .72, 1., 1.7); q = next(x for x in m.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'); q.inputs['Emission Color'].default_value = (*rgb(farbe), 1); q.inputs['Emission Strength'].default_value = .30; [setattr(q.inputs[c], 'default_value', v) for v, c in ((( *rgb(farbe), 1), 'Base Color'),)]; q.inputs['Base Color'].keyframe_insert('default_value', frame=f2-3); q.inputs['Emission Color'].keyframe_insert('default_value', frame=f2-3); q.inputs['Emission Strength'].keyframe_insert('default_value', frame=f2-3); q.inputs['Base Color'].default_value = q.inputs['Emission Color'].default_value = (1, 1, 1, 1); q.inputs['Emission Strength'].default_value = .45; q.inputs['Base Color'].keyframe_insert('default_value', frame=f2+2); q.inputs['Emission Color'].keyframe_insert('default_value', frame=f2+2); q.inputs['Emission Strength'].keyframe_insert('default_value', frame=f2+2)
+        G = Gummi(lambda f, s_=s_: dict(k={i: .10*math.sin(f*.22+i*.8) for i in range(1, 6)}), m, name='lichthand'); G.o.scale = (6.6,)*3; G.o.rotation_mode = 'XYZ'; x1 = .50
+        for f in range(1, N+1): u = float(sm(f1, f2, f)); auf = float(sm(-6, 8, f)); pu = 1+.10*schwing(f, f2, 1, 6, 8, -1.57); G.o.scale = (6.6*auf*pu,)*3; G.o.location = (x1+s_*.60*(1-u), -.5+s_*.004, 1.46+.03*math.sin(f*.16+s_)); G.o.rotation_euler = (math.radians(-90), 0, math.radians(180+s_*7*(1-u))); [G.o.keyframe_insert(w, frame=f) for w in ('location', 'scale', 'rotation_euler')]
+    kamera([(1, (1.1, -8.6, .85), cm(5.0, 0, 5.2)), (N, (-.1, -7.9, .95), cm(5.0, 0, 6.6))], 62)
 def _halo(name, farbe, k=3.):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; nt.nodes.remove(next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED')); out = next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL'); lw = N('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; i = N('ShaderNodeMath'); i.operation = 'SUBTRACT'; i.inputs[0].default_value = 1; L(lw.outputs['Facing'], i.inputs[1]); pw = N('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 3; L(i.outputs[0], pw.inputs[0]); v = N('ShaderNodeValue'); v.name = 'k'; mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.use_clamp = True; L(pw.outputs[0], mu.inputs[0]); L(v.outputs[0], mu.inputs[1])
     g = N('ShaderNodeNewGeometry'); nb = N('ShaderNodeMath'); nb.operation = 'MULTIPLY_ADD'; nb.inputs[1].default_value = -1; nb.inputs[2].default_value = 1; L(g.outputs['Backfacing'], nb.inputs[0]); m2 = N('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L(mu.outputs[0], m2.inputs[0]); L(nb.outputs[0], m2.inputs[1]); t = N('ShaderNodeBsdfTransparent'); e = N('ShaderNodeEmission'); e.inputs[0].default_value = (*rgb(farbe), 1); e.inputs[1].default_value = k; x = N('ShaderNodeMixShader'); L(m2.outputs[0], x.inputs[0]); L(t.outputs[0], x.inputs[1]); L(e.outputs[0], x.inputs[2]); L(x.outputs[0], out.inputs[0]); return m

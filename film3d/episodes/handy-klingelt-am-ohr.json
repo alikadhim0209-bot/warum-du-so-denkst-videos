@@ -244,7 +244,8 @@
      "at": 0
     }
    ],
-   "note": "Display formatfüllend: Bruder Karim ruft an. Kein zweites, laufendes Gespräch auf dem Display. Ohne Ton verständlich: Der Bruder kann nicht schon dran sein."
+   "note": "Display formatfüllend: Bruder Karim ruft an. Kein zweites, laufendes Gespräch auf dem Display. Ohne Ton verständlich: Der Bruder kann nicht schon dran sein.",
+   "text_y": 1090
   },
   {
    "id": "s3",
