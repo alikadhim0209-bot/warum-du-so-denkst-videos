@@ -9,7 +9,7 @@
 // R.stuehle  ab = Zeit, ab der die Stuehle rutschen (.05), dauer (1.6)
 // Zusaetzliche Werte je Figur: torwart, brandt, edda | mama, papa | du, eddaS, aerztin
 const P = require('../../engine/props'), { shape, ell } = require('../../engine/rig');
-P.reg('e8b_keks', c => { shape(c, ell(0, 0, 27, 25), '#d99a52', { lw: 5, shW: 8 }); for (const [x, y] of [[-10, -8], [8, -10], [-2, 6], [13, 7]]) shape(c, ell(x, y, 3.6, 3.2), '#5a3320', { lw: 0, sh: false }); }); // wie 21a_keks in Teil D
+P.reg('e8b_keks', (c, o) => { if (o.biss) shape(c, k => { k.arc(0, 0, 27, .35, 5.2); k.arc(20, -20, 14, 3.6, 1.5, true); k.closePath(); }, '#d99a52', { lw: 5, shW: 8 }); else shape(c, ell(0, 0, 27, 25), '#d99a52', { lw: 5, shW: 8 }); for (const [x, y] of [[-10, -8], [8, -10], [-2, 6], [13, 7]].filter(p => !(o.biss && p[0] === 8))) shape(c, ell(x, y, 3.6, 3.2), '#5a3320', { lw: 0, sh: false }); }); // wie 21a_keks in Teil D
 module.exports = H => {
   const { A, RE, LI, sitz, PL, halt } = H, RUHT = [.18, .93, 'relax'], cl = u => Math.max(0, Math.min(1, u)), g = u => { u = cl(u); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
   const WEG = { pfosten: [.1, .7, 'lin'], keks: [0, .7, 'lin'], stuehle: [0, .8, 'lin'] }, R = r => typeof r === 'object' ? r : {};
