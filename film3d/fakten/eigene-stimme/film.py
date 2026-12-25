@@ -320,11 +320,11 @@ def person(t, wer, seed=1, outfit='drinnen', pose='steht', loc=(0, 0), dreh=0., 
         Mo._face = neu
     h.zu = zu; Mo.idle(h, 0, t.N, seed=seed, blinks=blinks and zu is None); return h, Mo, eyes(h)
 import_h = lambda c, th=(10, 12, 14), tin=22, j=(.8, 1.05, .7): dict(curl=c, thumb=th, thumb_in=tin, joints=j, spread=0)
-PHONE = import_h((4, 5, 6, 8), (8, 10, 12), 10, (.8, 1., .8))
-AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(-.12, .12, .98), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
-WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.10, -.10, .98), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
+PHONE = import_h((4, 5, 6, 8), (10, 13, 15), 12, (.8, 1., .8))
+AM_OHR = dict(space='head', at=(.150, -.150, -.055), dir=(.20, .12, .97), palm=(-.72, -.69, -.05), pole=(.70, -.05, -1), **PHONE)
+WEG = dict(space='sh', at=(-.070, -.380, .020), dir=(-.35, -.10, .93), palm=(-.55, .82, .05), pole=(.65, .30, -1), **PHONE)
 def telefon(t, h, Mo, seed=1, laut=None):
-    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 0, 0), offset=(.03, .004, 0), fingers=False); return g
+    g, q = handy(False, t.N, laut, seed); g.scale = (.01,)*3; Mo.attach(h, g, 'R', 'phone', rot=(0, 20, 0), offset=(.018, .007, .026), fingers=False); return g
 def schallringe(quelle, richtung, f0, f1, alle=6, dauer=16, r=(.03, .15), weite=.26, dick=.045):
     """rings in metres that leave a small loudspeaker; quelle(f) -> point"""
     from mathutils import Vector; m = glanz('schall', BLAU, .85, rau=.2); d = A_(*richtung); d /= np.linalg.norm(d); j = f0
@@ -346,9 +346,9 @@ def s1(t):          # own voice message: what is that?
     klang(g, -14, w-3); klang(g, w+3, t.N+1)
     a = math.radians(S['marks']['sofa_l'][3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); set_wohnung.light_actor(tuple(e), S['marks']['sofa_l'][3], tuple(E+v*1.3), 'tag'); kamera([(1, tuple(E+v*1.04+r*.18+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13))), (w-2, tuple(E+v*.86+r*.15), tuple(E+A_(0, 0, -.08))), (w+4, tuple(E+v*1.40+r*.15), tuple(E+A_(0, 0, -.13))), (t.N, tuple(E+v*1.32+r*.12), tuple(E+A_(0, 0, -.12)))], 55)
 def s6(t):          # full and warm
-    studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); vo = t.wort('voll'); wa = t.wort('warm'); h, Mo, e = person(t, 'lena', 4, zu=lambda f: ez(f, wa-3, wa+2)); BR = dict(space='chest', at=(-.045, -.158, -.085), dir=(-.86, .12, .48), palm=(.10, 1, .02), pole=(.9, .0, -.75), still=1, **import_h((12, 14, 18, 22), (8, 10, 12), 8, (1, 1, .8))); AR = dict(space='sh', at=(.21, -.33, -.10), dir=(.35, -.75, .55), palm=(-.10, -.15, 1), pole=(.5, .6, -1), **import_h((9, 13, 17, 22), (4, 6, 8), 0, (1, 1.2, .8)))
+    studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); vo = t.wort('voll'); wa = t.wort('warm'); h, Mo, e = person(t, 'lena', 4, zu=lambda f: ez(f, wa-3, wa+2))
     h.extra = {'mouth-open': [(1, .05), (5, .22), (9, .06), (13, .26), (18, .08), (vo, .10), (vo+4, .40), (vo+12, .34), (wa, .20), (wa+4, .44), (t.N, .40)]}
-    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_R=BR, arm_L='haengt'); Mo.set_pose(h, 'steht', vo-4, blend=9, arm_R=BR, arm_L=AR, head=(-5, 3, 0), chest=(-3, 0, 0)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'geruehrt', vo)
+    with Mo.batch(h): Mo.set_pose(h, 'steht', 0, arm_R='haengt', arm_L='haengt'); Mo.set_pose(h, 'steht', vo-4, blend=9, arm_R='haengt', arm_L='haengt', head=(-5, 3, 0), chest=(-3, 0, 0)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'geruehrt', vo)
     E = A_(*e); gesichtslicht(e, 1.1, 1); og = glanz('band_o', ORANGE, .2, rau=.2); bl = glanz('band_b', BLAU, .7, rau=.2); go = glanz('gold', GOLD, .22, rau=.18); mx = lambda f: ez(f, vo-3, vo+3)
     def bahn_(ver): return lambda u, f: (lambda a: A_(E[0]+(.33+.02*math.sin(a*2))*math.cos(a), E[1]+.10+.30*math.sin(a), E[2]-.225+.15*(u-.5)+ver*(1-mx(f))*(.5+.5*math.sin(a*1.0+1))+.012*math.sin(a*5-f*.4)))(-3.6+u*5.2)
     lauf = lambda f, u: st(0, .06, ez(f, -22, vo+2)*1.12-u)*st(0, .05, u)
@@ -420,12 +420,11 @@ def s10(t):         # five stars for myself, three from the others
     gesichtslicht(ek, .7, -1); gesichtslicht(el, .7, 1); kamera([(1, (-.20, -1.95, 1.58), (-.03, -.3, 1.31)), (an-4, (-.08, -1.82, 1.56), (-.03, -.3, 1.32)), (t.N, (.14, -1.72, 1.56), (.0, -.3, 1.32))], 50)
 def s11(t):         # the others know that voice; last frame = first frame of s1
     import bpy, actors, set_wohnung; S = zimmer(); ha = t.wort('handy'); er = t.wort('ertragen'); ja = t.wort('jahren'); m = S['marks']['sofa_l']; h, Mo, e = person(t, 'lena', 3, pose='sitzt'); actors.place(h, m); j, _, ej = person(t, 'jonas', 9, pose='sitzt'); actors.place(j, (m[0]+.60, m[1], *m[2:])); bpy.context.view_layer.update(); e = actors.eyes(h); ej = actors.eyes(j); g = telefon(t, h, Mo)
-    HA = dict(space='sh', at=(.255, -.105, .030), dir=(.93, .22, -.10), palm=(-.10, .12, -1), pole=(.3, -.5, -1), **import_h((14, 17, 20, 24), (8, 10, 12), 6))
     with Mo.batch(h, j):
-        Mo.set_pose(h, 'sitzt', 0, arm_R=WEG, chest=(-3, 0, 0)); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), 0, head=.4); Mo.look(h, tuple(ej), er+5, head=.5); Mo.emotion(h, 'schmunzelt', er+8); Mo.look(h, None, ja-3); Mo.emotion(h, 'freundlich', ja); Mo.set_pose(h, 'sitzt', ja-4, blend=12, arm_R=AM_OHR, head=(0, -4, 0))
-        Mo.set_pose(j, 'sitzt', 0); Mo.emotion(j, 'neutral', 0); Mo.look(j, tuple(e), 0, head=.6); Mo.emotion(j, 'schmunzelt', er-4)
-        for i, a in enumerate((12, -3, 9, 0)): Mo.set_pose(j, 'sitzt', er-2+i*8, blend=8, arm_R=HA, head=(a, 0, 0), chest=(2, 0, 6))
-    klang(g, ha-10, ja-4); a = math.radians(m[3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); J = (E+A_(*ej))/2; set_wohnung.light_actor(tuple(e), m[3], tuple(E+v*1.3), 'tag'); gesichtslicht(ej, .35, 1)
+        Mo.set_pose(h, 'sitzt', 0, arm_R=WEG, chest=(-3, 0, 0)); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, tuple(A_(*e)+A_(-.10, -.45, -.16)), 0, head=.4); Mo.look(h, tuple(ej), er+9, head=.5); Mo.emotion(h, 'schmunzelt', er+16); Mo.look(h, None, ja-3); Mo.emotion(h, 'freundlich', ja); Mo.set_pose(h, 'sitzt', ja-4, blend=12, arm_R=AM_OHR, head=(0, -4, 0))
+        Mo.set_pose(j, 'sitzt', 0); Mo.emotion(j, 'neutral', 0); Mo.look(j, tuple(e), 0, head=.6); Mo.emotion(j, 'schmunzelt', er+14)
+        for i, a in enumerate((12, -3, 9, 0)): Mo.set_pose(j, 'sitzt', er-2+i*8, blend=8, head=(a, 0, 0)); Mo.look(j, (m[0]+.25, m[1]-2.2, ej[2]+.03), er+1, head=.75)
+    klang(g, ha-10, ja-4); klang(g, t.N-15, t.N+1); a = math.radians(m[3]); v = A_(math.sin(a), -math.cos(a), 0); r = A_(v[1], -v[0], 0); E = A_(*e); J = (E+A_(*ej))/2; set_wohnung.light_actor(tuple(e), m[3], tuple(E+v*1.3), 'tag'); gesichtslicht(ej, .35, 1)
     kamera([(1, tuple(J+v*2.35+A_(-.05, 0, .04)), tuple(J+A_(-.10, 0, -.20))), (er+14, tuple(J+v*2.2+A_(-.10, 0, .04)), tuple(J+A_(-.11, 0, -.18))), (ja+4, tuple(E+v*1.3+r*.20+A_(.05, 0, .02)), tuple(E+A_(.04, 0, -.13))), (t.N, tuple(E+v*1.04+r*.18+A_(0, 0, .02)), tuple(E+A_(0, 0, -.13)))], 55)
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[1] == 'foto':
     import bpy; reset(); t = type('T', (), dict(N=5))(); studio('#ffd27a', '#ffe9b8', s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.8); h, Mo, e = person(t, 'karim', 2, zu=lambda f: 0.); Mo.set_pose(h, 'steht', 0); Mo.emotion(h, 'strahlt', 0); gesichtslicht(e, 1.); kamera([(1, (e[0], e[1]-1.2, e[2]), (e[0], e[1], e[2]-.03))], 105, hand=0); einstellen(.5, 16); r = bpy.context.scene.render; r.resolution_x = r.resolution_y = 512; bpy.context.scene.frame_set(1); r.filepath = sys.argv[2]; bpy.ops.render.render(write_still=True)

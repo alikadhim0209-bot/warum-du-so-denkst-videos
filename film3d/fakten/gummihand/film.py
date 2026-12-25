@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector, Quaternion
 A = np.array; sm = lambda a, b, x: (lambda u: u*u*(3-2*u))(np.clip((x-a)/(b-a), 0, 1))
 Z_ = kern.ROOT+'/cache/fakten/gummihand'; os.makedirs(Z_, exist_ok=True)
-TIPS = {1: (.066, -.088, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
+TIPS = {1: (.081, -.107, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
 def folge(P, f): return float(np.interp(f, [p[0] for p in P], [p[1] for p in P]))
 def jeden(fn):
     """fn(frame) after every frame change (meshes that are recomputed)"""
@@ -118,7 +118,7 @@ def treffer(f, T, stark=1.):
         if f <= f0+bl: a = min(1., .55+.45*(f-f0+1)); pl += a*stark; an = a*(1+.12*math.cos((f-f0)*1.4)*math.exp(-(f-f0)/5))
         else: an = 0.; pl += schwing(f, f0+bl, .55*stark, 4., 5.5, 1.1)*1.; ho += schwing(f, f0+bl+1, .16, 5, 5.5, math.pi)
         for i in range(1, 6):
-            z = {1: .55, 2: .80, 3: .72, 4: .82, 5: .95}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
+            z = {1: .16, 2: .34, 3: .30, 4: .34, 5: .38}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
             sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] += sp*an*stark if an else schwing(f, f0+bl, sp*.8, 8, 5+.3*i)
         nx += schwing(f, f0+bl+1, .22, 7, 6.3, 1.5)*(an == 0)
     return dict(platt=max(-.25, pl), k=k, q=q, neig=(nx, ny), hoch=ho)
@@ -187,7 +187,7 @@ def tuch(x0=GH.x, breite=.21, vorn=-.392, hinten=-.193, seed=1):
     """dark blue cloth over the place where the forearm would be; hangs over the edge of the table"""
     r = np.random.default_rng(seed).uniform(0, 6, 8)
     def fn(u, v):
-        x = (u-.5)*breite; y = vorn+(hinten-vorn+.10)*v+.006*math.sin(u*9+r[0])*(1-v); ew = math.exp(-(x/.040)**4)*.055+.0035; fa = .0035*math.sin(x*95+r[1]+v*3)+.003*math.sin(y*70+x*40+r[2]); z = TZ+ew+fa*(.5+.5*math.exp(-(x/.07)**2))+.0025
+        x = -.072+(breite/2+.072)*u; y = vorn+(hinten-vorn+.10)*v+.006*math.sin(u*9+r[0])*(1-v); ew = math.exp(-(x/.040)**4)*.055+.0035; fa = .0035*math.sin(x*95+r[1]+v*3)+.003*math.sin(y*70+x*40+r[2]); z = TZ+ew+fa*(.5+.5*math.exp(-(x/.07)**2))+.0025
         if y > hinten: z = TZ+(z-TZ)*max(0, 1-(y-hinten)/.05)-(max(0, y-hinten)*1.6); y = hinten+.012*math.sin(min(1, (y-hinten)/.03)*1.57)+.004*math.sin(u*12+r[3])
         return (x0+x, y, z)
     o = flaeche(fn, 90, 80, mat('tuch', '#223a86', .85, relief=.5, korn=420, fleck=.2), 'tuch'); s = o.modifiers.new('d', 'SOLIDIFY'); s.thickness = .0025; s.offset = 1; return o
@@ -311,7 +311,7 @@ def s2(t):
     def form(f):
         k = {}; q = {}; hz = sm(u, u+12, f)
         for i in range(1, 6):
-            z = {1: .62, 2: .95, 3: .86, 4: .98, 5: 1.1}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
+            z = {1: .16, 2: .30, 3: .26, 4: .30, 5: .34}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
         return dict(platt=1-.80*hz-.2*sm(g, g+5, f)+schwing(f, g+2, .16, 5, 5.5), k=k, q=q, neig=(schwing(f, g+3, .16, 7, 6, 1.5), 0))
     Gummi(form, loc=GH); schlag(bogenweg([(1, 0), (u, 0), (u+13, 40), (N, 52)]), lambda f: 1-sm(u-1, u+3, f)); kamera([(1, (-.10, -.86, .875), (.055, -.475, .775)), (N, (-.04, -.80, .885), (.060, -.48, .768))], 50)
 def paar(t, form=None, gm=None):
@@ -327,7 +327,7 @@ def fingerspiel(h, f0, a=.55):
             for f in range(1, bpy.context.scene.frame_end+1): x = (f-f0-(k-2)*1.6)/15; an = -a*st*math.sin(math.pi*2*x)**2*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(ax, an); pb.keyframe_insert('rotation_quaternion', frame=f)
 def s4(t):
     buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); h, g, G = paar(t); N = t.N; w = t.wort('Wand'); fingerspiel(h, t.wort('echte')-3); W_ = wand(); W_.scale = (1, 1, 1); key(W_, 'location', [(1, (WX, -1.265, TZ+.05)), (w-20, (WX, -1.165, TZ+.05)), (w-5, (WX, -.465, TZ+.06)), (w+1, (WX, -.465, TZ))])
-    c = tuch(); key(c, 'location', [(1, (.45, .10, .0)), (w+1, (.40, .08, 0)), (N-4, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
+    c = tuch(); key(c, 'location', [(1, (.45, .08, .10)), (w-2, (.40, .06, .10)), (w+9, (0, .01, .10)), (N-3, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
 def s5(t):
     buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); wand(.16); tuch(); h, g, G = paar(t); T = t.wort('Takt'); f0 = T-1.64*22
     for o, d in ((GH, -122), (EH, 122)): fuehre(o, lambda f: takt(f, f0, 22), d)

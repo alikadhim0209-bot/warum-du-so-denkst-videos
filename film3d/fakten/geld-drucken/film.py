@@ -244,8 +244,15 @@ def flug(a, b, f0, f1, hoch=.12, vor=.16, dreh_=1., seed=0, klatsch=True):
         return p, r, s_
     return fn
 HAND = Vector((.36, .30, 2.02))         # pivot of the fan in the hand (s3, s6, s7)
+def rausflug(k, f0, f1, ziel, seed):      # out of the fan: first slides out along its own long side (never through thumb or neighbours), then an arc in front of everything
+    a = faecherpose(k, 10); w = math.radians(-(k-4.5)/9*118); aus = Vector((math.sin(w), 0, math.cos(w))); v = flug((a[0]+aus*NW*.62, a[1], a[2]), ziel, f0, f1, .05, .20, 1., seed)
+    def fn(f):
+        u = lin(f, f0, f1); q = min(1, u/.24)
+        if u < .24: return a[0]+aus*NW*.62*q*q+Vector((0, -.004*q, 0)), a[1], a[2]
+        return v(f0+(f1-f0)*(u-.24)/.76) if f < f1 else v(f)
+    return fn
 def faecherpose(k, n, c=HAND, offen=1., kipp=0., spann=118):   # note k of a fan of n around the pivot c, long side pointing outwards
-    a = math.radians((-(k-(n-1)/2)/(n-1)*spann)*offen+kipp); r = NW*.40; return (c+Vector((math.sin(a)*r, -.0014*k, math.cos(a)*r)), (PI/2, a-PI/2, 0), (1, 1, 1))
+    a = math.radians((-(k-(n-1)/2)/(n-1)*spann)*offen+kipp); r = NW*.40; return (c+Vector((math.sin(a)*r, -.0016*k, math.cos(a)*r)), (PI/2, a-PI/2, 0), (1, 1, 1))
 def hand_faecher(c=HAND):               # man's hand from the lower right holds the fan at its pivot; returns group with origin at c
     import props_hand as ph; vor = set(bpy.data.objects)
     ph.hand({1: tuple(c+Vector((-.002, -.022, .006))), 2: tuple(c+Vector((-.006, .012, .010))), 3: tuple(c+Vector((.006, .013, -.006)))}, tuple(c+Vector((.085, .020, -.115))), (-.52, .02, .85), (-.62, -.62, -.40), side='R', curl={4: (0, 48, 62, 34), 5: (0, 54, 66, 36)}, who='mann', sleeve='#0f7f8c')
@@ -260,8 +267,8 @@ def regalzeit(t, zweite):               # s3 / s7: ten notes leave the fan and s
         for i in range(10): o = note(i % 5, wehen=.4); p = steckplatz(i); an = f_an+(f_an2-f_an)*(PLATZ[i][0]+.4)/.8; fahre(o, lambda f, p=p, an=an: (p[0], (p[1][0]+.10*stoss(f, an, 3, 1.4), p[1][1], 0), p[2]), 1, N)
     rng = random.Random(5)
     for k in range(10):
-        ziel = k; x = PLATZ[k][0]; an = f_an+(f_an2-f_an)*((x+.4)/.8 if zweite else k/9); ab = f_los+(k*.55 if zweite else k*1.1); o = note(k % 5, wehen=.4)
-        base = flug(faecherpose(k, 10), steckplatz(ziel, zweite), ab, an, .10, .20, 1., k)
+        ziel = 9-k; x = PLATZ[ziel][0]; an = f_an+(f_an2-f_an)*((x+.4)/.8 if zweite else ziel/9); ab = f_los+(ziel*.55 if zweite else ziel*1.0); o = note(k % 5, wehen=.05)
+        base = rausflug(k, ab, an, steckplatz(ziel, zweite), k)
         def fn(f, k=k, ab=ab, base=base):
             if f >= ab: return base(f)
             p = faecherpose(k, 10, HAND+Vector((0, 0, .012*math.sin(f*.22))), .90+.10*math.sin(f*.3)+.12*stoss(f, 1, 4, 1.), 3*math.sin(f*.2)); return p
@@ -278,7 +285,7 @@ def s6(t):          # still ten loaves: travelling past the shelf
     ladenlicht(); B = regalwand(); N = t.N; z = t.wort('zehn'); huepf(B, z-3, z+12, N, .06); H = hand_faecher(HAND)
     for i in range(10): o = note(i % 5, wehen=.4); p = steckplatz(i); fahre(o, lambda f, p=p, i=i: (p[0], (p[1][0]+.05*math.sin(f*.3+i), p[1][1], 0), p[2]), 1, N)
     sink = lambda f: Vector((.10*st(f, z-14, z+8), 0, -.05*st(f, z-14, z+8)+.01*math.sin(f*.25)))
-    for k in range(10): fahre(note(k % 5, wehen=.4), lambda f, k=k: faecherpose(k, 10, HAND+sink(f), 1, 10*st(f, z-14, z+8)), 1, N)
+    for k in range(10): fahre(note(k % 5, wehen=.05), lambda f, k=k: faecherpose(k, 10, HAND+sink(f), 1, 10*st(f, z-14, z+8)), 1, N)
     fahre(H, lambda f: (HAND+sink(f), (0, .16*st(f, z-14, z+8), 0), 1), 1, N); rng = random.Random(8); r = t.wort('Regal')
     for k in range(16):      # last notes come down in front, the last one clears the view on "Regal"
         x, y, v, p = rng.uniform(-.62, .5), rng.uniform(-.35, .45), rng.uniform(.040, .055), rng.uniform(0, 6); z0 = 1.35+rng.uniform(0, .95)
@@ -333,37 +340,40 @@ def s2(t):          # the notes blow away, the doll house opens
     regalwand(hoch=2.62); F = haus(); theke_laden(); N = t.N; w, l = t.wort('winzigen'), t.wort('Laden')
     for i in range(10): p = steckplatz(i)
     for s_, g in zip((-1, 1), F): fahre(g, lambda f, s_=s_: ((0, 0, s_*math.radians(2+118*(st(f, w-5, w+6)+.05*stoss(f, w+6, 4, 1.)*(f >= w+6)))),), 1, N, ('rotation_euler',))
-    L = mensch('lena', 'kellnerin', loc=(-.78, .36), dreh=6, seed=3); bluse(L); haube(L, 6); J = mensch('jonas', 'drinnen', loc=(.74, -.12), dreh=-26, seed=5)
+    L = mensch('lena', 'kellnerin', loc=(-.64, .36), dreh=6, seed=3); bluse(L); haube(L, 6); J = mensch('jonas', 'drinnen', loc=(.74, -.12), dreh=-26, seed=5)
     for h, s_ in ((L, 1), (J, 2)): Mo.idle(h, 0, N, seed=s_); Mo.emotion(h, 'freundlich', 0)
     Mo.emotion(L, 'strahlt', l-4); WINK = dict(arm_R=dict(space='sh', at=(.10, -.20, .26), dir=(.10, -.10, 1), palm=(-.1, -1, 0), pole=(.8, .2, -1), curl=(5, 6, 8, 11), thumb=(4, 5, 6), thumb_in=0, joints=(1, 1, .8), spread=2)); Mo.set_pose(L, 'steht', 0)
     for k in range(4): d = (.55 if k % 2 else -.35); Mo.set_pose(L, 'steht', l-6+k*6, blend=6, arm_R=dict(WINK['arm_R'], dir=(d, -.10, 1), at=(.10+d*.10, -.20, .26)))
-    Mo.set_pose(J, 'steht', 0); Mo.set_pose(J, 'steht_hand_huefte', l-2); Mo.look(J, (-.4, -1.5, 1.6), 0); Mo.look(J, L, w+6); Mo.look(L, (.05, -5, 1.6), 0); gesichtslicht(eyes(L), .5); gesichtslicht(eyes(J), .5)
+    Mo.set_pose(J, 'steht', 0); Mo.look(J, (-.4, -1.5, 1.6), 0); Mo.look(J, L, w+6); Mo.look(L, (.05, -5, 1.6), 0); gesichtslicht(eyes(L), .5); gesichtslicht(eyes(J), .5)
     cam = lambda f: (mix((.18, -4.0, 1.75), (.10, -7.5, 1.95), st(f, -6, w+4)*.90+.10*lin(f, 1, N)), mix((0, 0, 1.45), (0, 0, 1.42), st(f, -4, w)))
     rng = random.Random(3)
     for k in range(26):
         c, z = map(Vector, cam(1)); v = (z-c).normalized(); x0, z0 = rng.uniform(-.5, .5), rng.uniform(-.85, .85); tief = rng.uniform(.8, 1.7); p0 = c+v*tief+Vector((x0*tief*.55, 0, z0*tief*.55)); s_ = 1 if x0 > 0 else -1; p = rng.uniform(0, 6); sp = rng.uniform(.9, 1.4)
         fahre(note(k % 5, sk=2.5), lambda f, p0=p0, s_=s_, p=p, sp=sp: (p0+Vector((s_*.012*f*f*sp*.5+s_*.02*f, .02*f, .02*f+.004*f*f*sp*.3)), (PI/2+.4*math.sin(p)+f*.13*sp, .5*math.sin(p*3)+f*.10*s_, .4*math.cos(p)), 2.5), 1, N)
     kam(N, cam, 50)
+def faechergriff():                      # like playing cards: loose fist, back of the hand to the viewer, the fan rises behind the fingers, thumb on the holder's side
+    import _poses as P, motion as Mo
+    Mo.GRIPS['faecher'] = P.GRIPS['faecher'] = dict(at=(.040, .020, .022), up=(.55, 0, .83), front=(0, -1, 0), **P._h((58, 62, 66, 70), (12, 14, 14), 20, (.8, 1.2, .8)))
 class Faecher:                           # fan as a hand prop: small core with n notes that can spread
-    def __init__(s, n=10): s.k = box((.012, .016, .03), (0, 0, 0), GM('band'), r=.003, name='faecher'); s.k.hide_render = True; s.n = [note(i % 5, wehen=.3) for i in range(n)]; s.k['prop'] = 'faecher'; [setattr(o, 'parent', s.k) for o in s.n]
+    def __init__(s, n=10): s.k = box((.012, .016, .03), (0, 0, 0), GM('band'), r=.003, name='faecher'); s.k.hide_render = True; s.n = [note(i % 5, wehen=.05) for i in range(n)]; s.k['prop'] = 'faecher'; [setattr(o, 'parent', s.k) for o in s.n]
     def bewege(s, N, offen, kipp=lambda f: 0, da=0):
         for i, o in enumerate(s.n): fahre(o, lambda f, i=i: (*faecherpose(i, len(s.n), Vector((0, 0, 0)), offen(f), kipp(f), 122)[:2], 1 if f >= da else 0), 1, N)
 def s5(t):          # ten become twenty, both cheer
     import motion as Mo; from actors import eyes
-    ladenlicht(.45); regalwand(hoch=3.4); N = t.N; z, j = t.wort('zwanzig'), t.wort('jubeln'); J = mensch('jonas', 'drinnen', loc=(.24, -.42), dreh=-6, seed=5); L = mensch('lena', 'kellnerin', loc=(-.27, -.56), dreh=8, seed=3); bluse(L); haube(L, 8)
-    halt = lambda dx, dz: dict(space='sh', at=(dx, -.300, dz), dir=(-.25, -.45, .85), palm=(-.50, -.80, -.10), pole=(.55, .45, -1), curl=(40, 44, 50, 54), thumb=(16, 18, 18), thumb_in=30, joints=(.8, 1.05, .7)); hoch = lambda dx=.06, dz=.23: dict(halt(dx, dz), at=(dx, -.27, dz), dir=(.05, -.25, 1), palm=(-.35, -.92, .1), pole=(1, .2, -.4))
+    ladenlicht(.36); regalwand(hoch=3.4); N = t.N; z, j = t.wort('zwanzig'), t.wort('jubeln'); J = mensch('jonas', 'drinnen', loc=(.24, -.42), dreh=-6, seed=5); L = mensch('lena', 'kellnerin', loc=(-.27, -.56), dreh=8, seed=3); bluse(L); haube(L, 8)
+    faechergriff(); halt = lambda dx, dz: dict(space='sh', at=(dx, -.300, dz), dir=(-.70, -.35, .55), palm=(-.35, .90, .10), pole=(.75, .35, -1)); hoch = lambda dx=.05, dz=.20: dict(halt(dx, dz), at=(dx, -.27, dz), dir=(-.38, -.22, .90), palm=(-.20, .95, .10), pole=(1, .2, -.5))
     fs = []
     for h, s_ in ((J, 1), (L, 4)):
-        Mo.idle(h, 0, N, seed=s_); a, b = Faecher(10), Faecher(10); fs.append((a, b)); Mo.set_pose(h, 'steht', 0, arm_R=halt(-.01, -.10), arm_L=halt(.0, -.20)); Mo.attach(h, a.k, 'R', 'karte'); Mo.attach(h, b.k, 'L', 'karte')
-        Mo.set_pose(h, 'steht', z-3, blend=5, arm_R=halt(.02, -.06), arm_L=halt(.02, -.06)); q = j-3+(0 if h is J else 2); Mo.set_pose(h, 'steht', q, blend=6, arm_R=hoch(), arm_L=hoch())
-        for k in range(1, 3): Mo.set_pose(h, 'steht', q+k*7, blend=6, arm_R=hoch(.07, .23-.08*(k % 2)), arm_L=hoch(.07, .23-.08*(k % 2)))
+        Mo.idle(h, 0, N, seed=s_); a, b = Faecher(10), Faecher(10); fs.append((a, b)); Mo.set_pose(h, 'steht', 0, arm_R=halt(-.01, -.10), arm_L=halt(.0, -.14)); Mo.attach(h, a.k, 'R', 'faecher'); Mo.attach(h, b.k, 'L', 'faecher')
+        Mo.set_pose(h, 'steht', z-8, blend=8, arm_R=halt(.0, -.08), arm_L=halt(.0, -.08)); q = j-3+(0 if h is J else 2); Mo.set_pose(h, 'steht', q, blend=6, arm_R=hoch(), arm_L=hoch())
+        for k in range(1, 3): Mo.set_pose(h, 'steht', q+k*7, blend=6, arm_R=hoch(.06, .20-.07*(k % 2)), arm_L=hoch(.06, .20-.07*(k % 2)))
         Mo.emotion(h, 'strahlt', 0, 1.2); Mo.emotion(h, 'geschockt', z-1, .9); Mo.emotion(h, 'lacht', j-6, 1.25)
         Mo.look(h, (h.rig.matrix_world.translation.x*.8-.15, -1.1, 1.38), 0); Mo.look(h, (h.rig.matrix_world.translation.x+.12, -1.1, 1.38), z-1); Mo.look(h, (.0, -3.2, 1.75), j-5)
-    for a, b in fs: a.bewege(N, lambda f: 1+.04*math.sin(f*.3)); b.bewege(N, lambda f: .03+.97*feder(f, z-1, 3., .9), da=z-2)
-    gesichtslicht(eyes(J), .55); gesichtslicht(eyes(L), .55, 1); rng = random.Random(2)
+    for a, b in fs: a.bewege(N, lambda f: 1+.04*math.sin(f*.3)); b.bewege(N, lambda f: .05+.95*feder(f, z-1, 3., .9))
+    gesichtslicht(eyes(J), .35); gesichtslicht(eyes(L), .30, 1); rng = random.Random(2)
     for k in range(34):
         x, y, p, v, d = rng.uniform(-.68, .68), rng.uniform(-.1, .5), rng.uniform(0, 6), rng.uniform(.030, .045), rng.uniform(-6, 26); y = y-1.0 if k % 4 == 0 and .5 < abs(x) else y; fahre(note(k % 5), lambda f, x=x, y=y, p=p, v=v, d=d: ((x+.05*math.sin(f*.3+p), y, 2.35-v*(f-j-d+14)), (1.0+.8*math.sin(f*.35+p), .7*math.cos(f*.3+p), p+f*.06), 0 if f < j+d-14 else 1), 1, N)
-    kam(N, lambda f: (mix((.05, -2.86, 1.52), (-.0, -2.66, 1.55), st(f, 1, N))+Vector((0, 0, .045*feder(f, j-2, 6, .6))), mix((0, -.4, 1.40), (0, -.4, 1.47), st(f, j-10, j+4))), 52)
+    kam(N, lambda f: (mix((.0, -3.20, 1.52), (-.03, -3.02, 1.55), st(f, 1, N))+Vector((0, 0, .045*feder(f, j-2, 6, .6))), mix((-.03, -.4, 1.40), (-.03, -.4, 1.47), st(f, j-10, j+4))), 52)
 # ================================================================= machine shots
 Z0 = .93; KM = ((.0, -1.66, Z0+.36), (0, -.05, Z0+.275))      # first picture = last picture
 def maschinenbild(t, laufen, lid=lambda f: .22, wack=lambda f: 1., freude=True):

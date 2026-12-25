@@ -373,8 +373,10 @@ def innenlicht(z=(3., 9.), e=60, x=4., m=1.):       # m = .01 when the machine i
 def maschine(t, sicht, ziel, lens=50, **k): pass
 def rotlicht(ort, f0, e=60, g=1.5):       # warning light that comes on at f0 and pulses
     from common import area; z = Vector(ort); a = area(z+Vector((-1.2, -2.4, 1.6)), z, g, 0, (1, .10, .06), 'warnung'); a.visible_camera = False; anim(lambda f: setattr(a.data, 'energy', 0 if f < f0 else e*(.62+.38*math.cos((f-f0)*.75)))); return a
+def locker():     # arm hangs clear of the coat, back of the hand to the front, fingers softly curled
+    import _poses; return dict(_poses.HANDS['haengt'], at=(.115, -.07, -.545), dir=(-.02, -.12, -1), palm=(-1, 1.4, 0), **_poses._h((7, 10, 14, 18), (8, 10, 12), 14))
 def karim(t, loc, dreh_, seed=4, pose='steht'):
-    import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=loc, dreh=dreh_); weg_ = [k for k, o in h.parts.items() if getattr(o, 'name', '').startswith('karim_cup')]; [bpy.data.objects.remove(h.parts.pop(k)) for k in weg_]; Mo.idle(h, 0, t.N, seed=seed); return h, eyes(h), Mo
+    import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=loc, dreh=dreh_); weg_ = [k for k, o in h.parts.items() if getattr(o, 'name', '').startswith('karim_cup')]; [bpy.data.objects.remove(h.parts.pop(k)) for k in weg_]; Mo.set_pose(h, 'steht', 0, arm_L=locker(), arm_R=locker()); Mo.idle(h, 0, t.N, seed=seed); return h, eyes(h), Mo
 HOCH = .52                               # close shots at the slot: the machine stands higher so that slot and face are together
 def am_schlitz(t, klappe, papier=None, g=None):
     studio(s=1.1, mitte=(-.1, 0, 1.5), key=.42, fuell=.62); D = automat(False, klappe=klappe, gesicht=g, papier=papier, schlitz_offen=False); return D
@@ -392,8 +394,8 @@ def nein(t, f1):    # pixel face shakes its head: (y, z, lid, mouth width, mouth
     return g
 def s2(t):          # the screen says no, then the side wall slides away and the camera dives in
     start(); d = t.wort('drinnen'); a = lauf([(d-7, 0), (d+9, 1)]); studio(s=1.4, mitte=(.4, 0, .8), key=.8); weg = lambda f: f*.09; D = automat(wand=lambda f: (9.6*a(f)**1.5, -.35*min(1, a(f)*6)), gesicht=nein(t, 17), weg=weg); innenlicht(m=.01)
-    G = in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.36, .20), 40); gesichtslicht(e, .7); Mo.look(h, (.02, .1, 1.27), 0); Mo.emotion(h, 'strahlt', 0, 1.1); Mo.emotion(h, 'besorgt', 10, 1.4); Mo.set_pose(h, 'achselzucken', 6); Mo.look(h, (.3, -.2, 1.0), d); Mo.emotion(h, 'geschockt', d, 1.3)
-    kamera([(1, (-1.10, -1.75, 1.62), (-.08, .05, 1.36)), (18, (-1.08, -1.9, 1.60), (-.05, .05, 1.30)), (d+3, (-.60, -3.0, 1.35), (.22, 0, .98)), (t.N, (-.05, -2.5, 1.12), (.40, 0, .84))], 50)
+    G = in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.50, .15), 40); gesichtslicht(e, .7); Mo.look(h, (.02, .1, 1.27), 0); Mo.emotion(h, 'strahlt', 0, 1.1); Mo.emotion(h, 'besorgt', 10, 1.4); Mo.set_pose(h, 'achselzucken', 6, arm_L=locker()); Mo.look(h, (.3, -.2, 1.0), d); Mo.emotion(h, 'geschockt', d, 1.3)
+    kamera([(1, (-1.15, -1.78, 1.62), (-.13, .05, 1.36)), (18, (-1.13, -1.95, 1.60), (-.10, .05, 1.30)), (d+3, (-.60, -3.0, 1.35), (.22, 0, .98)), (t.N, (-.05, -2.5, 1.12), (.40, 0, .84))], 50)
 def s3(t):          # ride up along the four cassettes: they light up one after the other, then the springs push the piles
     start(); k = t.wort('Kassetten'); s = t.wort('Scheine'); studio(s=8, mitte=(4, 0, 6)); hu = lambda f: -.32*(1-weich((f-s)/3))+feder_(f, s+3, .10, .9, 4); D = automat(druck=hu, weg=lambda f: f*.05); innenlicht((3., 6.5), 70)
     for i, c in D['kass'].items():
@@ -480,7 +482,7 @@ def s9(t):          # the pair sails into the compartment, the lid shuts
     ruck = lambda f: feder_(f, x_+5, .07, 1.6, 2.5)
     kamera([(1, (3.9, -7.2, 12.8), (2.85, -.1, 9.1)), (land, (3.6, -7.3, 11.8), (2.87, -.1, 8.45)), (x_+5, (3.4, -7.4, 11.3), (2.87, -.05, 8.40)), (t.N, (3.15, -5.9, 10.3), (2.87, -.05, 8.30))], 50)
 def griff(z=ZB):                         # man's right hand that takes the note at the slot: thumb on top, fingers below (machine units: 1 = 10 cm)
-    import props_hand; vor = set(bpy.data.objects); x = -.128; c = z/10; props_hand.hand({1: (x+.006, -.040, c+.007), 2: (x+.022, -.030, c-.008), 3: (x+.016, -.010, c-.009), 4: (x+.004, .008, c-.011)}, (x-.105, -.062, c-.040), (.95, .22, .22), (-.10, .72, .69), side='R', curl={5: (0, 34, 44, 28)}, who='mann', sleeve='#3b3634', wander=True)
+    import props_hand; vor = set(bpy.data.objects); c = z/10; x = -.1385; props_hand.hand({1: (x+.0069, -.0179, c+.0122), 2: (x+.0229, -.0079, c-.0103), 3: (x+.0169, .0121, c-.0113), 4: (x+.0049, .0301, c-.0133)}, (x-.1093, -.051, c-.0064), (.95, .1775, .0554), (-.05, .72, .7315), side='R', curl={5: (0, 34, 44, 28)}, who='mann', sleeve='#3b3634', wander=True)
     g = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], name='hand'); g.scale = (10, 10, 10); return g
 def s10(t):         # one ride with the new note: rollers, drum, gauge on green, flap down, slot, hand
     start(); z, e_ = t.wort('zieht'), t.wort('einen'); studio(s=9, mitte=(3, 0, 9)); i = 3; w = weg_kassette(i); s0 = NL/2; se = w.bei(x=-.80); sm = w.bei(x=MX); s = lauf([(1, s0), (z-2, s0+.12), (e_+3, se), (e_+9, se), (t.N+2, se+1.0)]); hub = hubkurve(w, [(s, HE)], auf=.12); auf = lauf([(e_-16, 1), (e_-11, 0)], 'raus'); D = automat(dazu=True, hub=hub, auf=auf, weg=s, klappe=lambda f: weich((f-e_+7)/4)); innenlicht((7., 10.), 60)
@@ -501,8 +503,8 @@ def s11(t):         # forgotten money: the belts pull three notes back, the flap
             B = np.stack([FACH[0]+(1.75, 1.35, 1.55)[q]-U*math.cos(a)-V*math.sin(a), -.08+V*math.cos(a)-U*math.sin(a), FACH[1]+.74+.045*q+.05*np.cos(U*4+q)+.06*(V/NB)**2+.03*max(0, feder_(f, g_+2, 1, 1.2, 3))], -1); return A*(1-m)+B*m
         schein(fn, (100, 20, 50)[q], q+1, .012)
     from common import area
-    in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.27, .42), -50); gesichtslicht(e, .8, 1); Mo.set_pose(h, 'handy_schauen', 0); telefon(h, Mo); Mo.emotion(h, 'schmunzelt', 0, 1.2); hd = (e[0]-.25, e[1]-.25, e[2]-.32); Mo.look(h, hd, 0); Mo.look(h, (-.02, -.05, .98), f1+1, head=.95, blend=4); Mo.emotion(h, 'geschockt', f1+3, 1.6, blend=4); print('TEILE', list(h.parts))
-    kamera([(1, (-.62, -1.18, 1.50), (-.135, .10, 1.265)), (f1, (-.56, -1.10, 1.47), (-.125, .08, 1.235)), (f1+9, (-.30, -1.02, 1.36), (.03, 0, 1.03)), (f2, (.10, -.88, 1.27), (.27, 0, .90)), (t.N, (.16, -.72, 1.17), (.285, 0, .845))], 47)
+    in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.33, .43), -50); gesichtslicht(e, .8, 1); Mo.set_pose(h, 'handy_schauen', 0, arm_L=locker()); telefon(h, Mo); Mo.emotion(h, 'schmunzelt', 0, 1.2); hd = (e[0]-.25, e[1]-.25, e[2]-.32); Mo.look(h, hd, 0); Mo.look(h, (-.02, -.05, .98), f1+1, head=.95, blend=4); Mo.emotion(h, 'geschockt', f1+3, 1.6, blend=4); print('TEILE', list(h.parts))
+    kamera([(1, (-.67, -1.22, 1.50), (-.190, .10, 1.265)), (f1, (-.58, -1.12, 1.47), (-.145, .08, 1.235)), (f1+9, (-.30, -1.02, 1.36), (.03, 0, 1.03)), (f2, (.10, -.88, 1.27), (.27, 0, .90)), (t.N, (.16, -.72, 1.17), (.285, 0, .845))], 47)
 def telefon(h, Mo):
     n = Netz(); n.strang(rund(.072, .150, .011), -.0042, .0042, mat('telefon', '#15171b', .25, lack=.6), .0015); n.strang(rund(.066, .144, .008), -.0052, -.004, mat('telefonlicht', '#bfe4ff', .2, leucht=1.6), 0); o = n.fertig('telefon')
     try: o['prop'] = 'phone'; Mo.attach(h, o, 'R', 'phone')

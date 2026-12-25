@@ -2,7 +2,7 @@
 Studio shots with the cut wheel: 1 unit = 10 cm, wheel axle at the origin (axis = y), cut plane y = 0, camera on the -y side, rolls to +x. Car park shots: metres."""
 from kern import *
 import kern, math, random
-from math import sin, cos, pi, exp, radians as rad
+from math import sin, cos, pi, exp, sqrt, radians as rad
 import numpy as np
 UNSCHAERFE = .35
 A_ = np.array
@@ -460,16 +460,26 @@ def schlosskasten():
 def s10(t):         # coin pushes the slider, the pin lifts, key and chain jump out
     import bpy, props_hand; studio(s=6.5, mitte=(0, 0, 0)); S = schlosskasten(); mu = t.wort('Münze')+1; hi = t.wort('hineingesteckt')+3; m = eine_muenze(); m.scale = (.1,)*3; m.rotation_euler = (pi/2, 0, 0); m.location = (0, 0, 0); vor = set(bpy.data.objects)
     props_hand.hand({2: (-.0150, -.001, -.0005)}, (-.165, .004, -.022), (1, -.03, .10), (.10, 1, -.10), side='R', curl={1: (10, 20, 30, 25), 3: (0, 62, 80, 50), 4: (0, 68, 84, 52), 5: (0, 72, 84, 52)}, who='mann', sleeve='#2f6f78', wander=True, skin_kw=dict(res=2048)); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]
-    H = gruppe(neu, name='hand'); H.scale = (100,)*3; A = gruppe([H, m], name='haelt'); x = lambda f: lin([(0, 0)], f)
-    X = lambda f: -7.6+2.10*st(f, -6, mu-2)+(0 if f < mu else 1.20*st(f, mu, hi)); bahn(A, 'location', lambda f: (X(f), .55, .012*sin(f*.7)*(f < mu)), t.N); d = lambda f: max(0, X(f)+5.50)
+    H = gruppe(neu, name='hand'); H.scale = (100,)*3
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); V = []      # fingertip on the rim of the coin, measured on the real skin
+    for o in [o for o in bpy.data.objects if o not in vor]:
+        if o.type == 'MESH': q = o.evaluated_get(dg); V += [tuple(q.matrix_world @ v.co) for v in q.data.vertices]
+    V = np.array(V); K = V[(abs(V[:, 1]) < .13) & (abs(V[:, 2]) < 1.1)]; dx = float(np.min(-np.sqrt(1.175**2-K[:, 2]**2)-K[:, 0]))+.03; H.location.x = dx; print('Finger an Muenze: verschoben cm', round(dx, 2), 'Spitze', V[V[:, 0].argmax()].round(2))
+    A = gruppe([H, m], name='haelt'); x = lambda f: lin([(0, 0)], f)
+    X = lambda f: -7.6+3.27*st(f, -6, mu-2)+(0 if f < mu else 1.20*st(f, mu, hi)); bahn(A, 'location', lambda f: (X(f), .55, max(0, -.93+sqrt(max(0, 1.175**2-max(0, abs(X(f)+6.8)-.12)**2)))), t.N); d = lambda f: max(0, X(f)+4.305)
     bahn(S['schieber'], 'location', lambda f: (d(f), 0, 0), t.N); hub = lambda f: .60*st(d(f), .72, 1.13); bahn(S['stift'], 'location', lambda f: (2.15, .50, hub(f)), t.N); bahn(S['stiftfeder'], 'scale', lambda f: (1, 1, .74-hub(f)), t.N)
     def raus(f): u = max(0, f-hi+1); return min(2.6, .8*u)-stoss(f, hi+3, .4, 4, 1.0) if u else 0
     bahn(S['schluessel'], 'location', lambda f: (raus(f), 0, 0), t.N); bahn(S['schluessel'], 'rotation_euler', lambda f: (stoss(f, hi, .10, 5, 1.2), stoss(f, hi+2, .05, 5, 1.3), 0), t.N); bahn(S['stoss'], 'location', lambda f: (.2+d(f), .47, 0), t.N); bahn(S['stoss'], 'scale', lambda f: (max(.12, min(1.9, 1.12+raus(f)-.2-d(f))) if f >= hi-1 else max(.12, .92-d(f)*.62), 1, 1), t.N)
     c = kamera([(1, (-11.5, -30, 9.0), (-6.8, 0, .3)), (mu, (-8, -30, 8.0), (-4.6, 0, .3)), (hi, (-1, -32, 7.0), (-.4, 0, .2)), (t.N, (8.5, -35, 6.5), (5.6, 0, -.8))], 62); ruck(c, lambda f: (0, 0, stoss(f, hi, .12, 3, 2.2)), t.N)
-GRIFF = lambda dz=0.: dict(space='table', at=(.165, -.385, .030+dz), dir=(-.06, -.80, -.55), palm=(-.05, .50, -.86), pole=(.75, .55, -.8), curl=(62, 66, 70, 74), joints=(1., 1.15, .8), spread=0, thumb=(22, 24, 24), thumb_in=34)
+GRIFF = lambda dz=0.: dict(space='table', at=(.148, -.385, .030+dz), dir=(-.06, -.80, -.55), palm=(-.05, .50, -.86), pole=(.75, .55, -.8), curl=(62, 66, 70, 74), joints=(1., 1.15, .8), spread=0, thumb=(22, 24, 24), thumb_in=34)
+OFFEN = lambda: {**GRIFF(.075), 'curl': (14, 16, 18, 20), 'thumb': (6, 8, 8), 'thumb_in': 10}      # hand opened and lifted off the handle
 JY = .50+.40                                                            # Jonas stands behind the handle
 def schieber(t, seed=2, detail='mid'):
-    import motion as Mo; from actors import eyes; h = mensch('jonas', 'drinnen', loc=(0, JY), detail=detail); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'haende_tisch', 0, table=1.018, arms=GRIFF()); return h, Mo, eyes(h)
+    import motion as Mo; from actors import eyes; h = mensch('jonas', 'drinnen', loc=(0, JY), detail=detail)
+    r0 = h.garments['top'].rest0; g = h.parts['top'].vertex_groups.get('shown'); hals = h.body_info.J['neck01'][2]                            # shirt under the jacket shoulders would poke out with both arms forward
+    if g: g.remove([int(i) for i in np.nonzero((abs(r0[:, 0]) > .14) & (r0[:, 2] > hals-.12))[0]])
+    else: print('Hemd ohne Maske')
+    Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'haende_tisch', 0, table=1.018, arms=GRIFF()); return h, Mo, eyes(h)
 def s2(t):          # he shakes the handle, nothing moves; then he looks at us
     parkplatz(x_linien=(-1.7,), hinten=7.); C = einkaufswagen(); E = einkauf(); h, Mo, e = schieber(t); be = t.wort('bewacht'); ni = t.wort('nicht'); inn = gruppe(list(E.values())); G = C['G']; inn.parent = G; inn.matrix_parent_inverse = G.matrix_world.inverted()
     Mo.emotion(h, 'wuetend', 0, .9); Mo.look(h, (.0, .1, .75), 0); Mo.emotion(h, 'besorgt', ni+4); Mo.emotion(h, 'geschockt', be-3, 1.25); Mo.look(h, (e[0]+.06, -3, e[2]-.08), be-7, head=.75, blend=7); Mo.set_pose(h, 'haende_tisch', be-4, 8, table=1.018, arms=GRIFF(), clav=(0, 14, 0)); gesichtslicht(e, 1.0)
@@ -480,7 +490,7 @@ def s11(t):         # looks at the coin in the lock, points at the line, pushes 
     sr = [box((30, .030, .010), (0, VA[1], .0005), ROT_M(), .001)]; sr[0].parent = B
     los = t.N-12; sto = lambda f: .10*sin(pi*max(0, min(1, (f-los)/7)))+stoss(f, los+7, .02, 3, 1.5); bahn(G, 'rotation_euler', lambda f: (sto(f), 0, 0), t.N); r0 = h.rig.location.copy(); bahn(h.rig, 'location', lambda f: (r0.x, r0.y-.12*sto(f), r0.z), t.N)
     Mo.emotion(h, 'besorgt', 0); Mo.look(h, (0, .50, 1.06), 0); Mo.emotion(h, 'genervt', t.wort('er'), 1.4); ZEIG = dict(space='sh', at=(.02, -.38, -.30), dir=(-.05, -.80, -.62), palm=(-.55, .0, -.84), pole=(.55, .35, -1), curl=(4, 68, 74, 76), thumb=(18, 26, 30), thumb_in=30, joints=(.95, 1.25, .8), spread=0)
-    Mo.look(h, (.15, -.6, 0), t.wort('gehört')+2, head=.7, blend=8); Mo.set_pose(h, 'haende_tisch', t.wort('gehört')+2, 9, table=1.018, arm_L=GRIFF(), arm_R=ZEIG); Mo.set_pose(h, 'haende_tisch', hi-2, 8, table=1.018, arms=GRIFF()); Mo.emotion(h, 'wuetend', hi, 1.1); gesichtslicht(e, 1.)
+    Mo.look(h, (.15, -.6, 0), t.wort('gehört')+2, head=.7, blend=8); ge = t.wort('gehört'); print('ge', ge, 'hi', hi); Mo.set_pose(h, 'haende_tisch', ge-1, 5, table=1.018, arm_L=GRIFF(), arm_R=OFFEN()); Mo.set_pose(h, 'haende_tisch', ge+4, 7, table=1.018, arm_L=GRIFF(), arm_R=ZEIG); Mo.set_pose(h, 'haende_tisch', hi-2, 6, table=1.018, arm_L=GRIFF(), arm_R=OFFEN()); Mo.set_pose(h, 'haende_tisch', hi+4, 5, table=1.018, arms=GRIFF()); Mo.emotion(h, 'wuetend', hi, 1.1); gesichtslicht(e, 1.)
     o = orange((.31, -.52, .039), w=2.); bahn(o, 'location', lambda f: (.33-.0030*max(0, f-30), -.40-.0065*max(0, f-30), .039), t.N); bahn(o, 'rotation_euler', lambda f: (.17*max(0, f-30), .3, 0), t.N)
     kamera([(1, (.62, -1.05, 1.50), (.02, .55, 1.15)), (eu+6, (.55, -.80, 1.52), (.02, .60, 1.18)), (t.wort('nur'), (.60, -1.10, 1.34), (.02, .45, 1.05)), (hi+1, (.66, -1.10, .34), (.13, -.39, .07)), (los-1, (.77, -1.36, .40), (.060, -.17, .425)), (t.N, KAM1[0], (.055, -.16, .435))], 40, fstop=5.6)
     import bpy; c = bpy.context.scene.camera; key(c.data, 'lens', [(1, 44), (eu+6, 46), (t.wort('nur'), 36), (hi+1, 40), (los-1, 29), (t.N, L1)])

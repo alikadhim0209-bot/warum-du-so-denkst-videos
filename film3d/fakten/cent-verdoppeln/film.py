@@ -217,16 +217,22 @@ def handmuenze(ort):
 FE = (-.78, 1.0, 1.02, 2.35)
 KS = ((-.33, -.10, TZ), .22)     # case on the table
 KAM_S = ((-.20, -.74, 1.19), (-.33, -.07, .895))      # first picture = last picture
-def s1(t):          # lid springs open over the money, he waves it away, the cent flashes in front of the lens
+def s1(t):          # lid springs open over the money, he has no eyes for it: a single cent drops in front of him and dances on its rim
     neu(); tischszene(t, fenster=FE); box((60, 40, .1), (0, 24, -.05), farbe('gras', '#4c9634', .9), 0); n = t.wort('Nein'); c = t.wort('Cent'); d = t.wort('diesen'); K = Koffer(loc=KS[0], dreh_=KS[1])
-    K.klappe([(1, -.55), (t.wort('Million')-2, -.95), (t.wort('Million')+5, -2.0), (t.wort('Million')+9, -1.78), (t.wort('Million')+13, -1.86), (t.N, -1.86)]); key(K.g, 'location', [(1, KS[0]), (n+2, KS[0]), (n+12, (KS[0][0]-.20, KS[0][1]+.03, TZ)), (t.N, (KS[0][0]-.205, KS[0][1]+.03, TZ))], 'raus')
+    K.klappe([(1, -.55), (t.wort('Million')-2, -.95), (t.wort('Million')+5, -2.0), (t.wort('Million')+9, -1.78), (t.wort('Million')+13, -1.86), (t.N, -1.86)])
     h, Mo = jonas('sitzt', loc=(.13, .74)); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'ueberheblich', 0); Mo.set_pose(h, 'sitzt', 0); Mo.emotion(h, 'strahlt', d, 1., 8); e = eyes_(h); gesichtslicht(e, .42)
-    Mo.look(h, (-.35, 0, .9), 0); Mo.look(h, (.05, -1.2, 1.12), n)
-    key(h.rig, 'location', [(1, (-.22, .53, 0)), (n-8, (-.22, .53, 0)), (n+6, (.13, .74, 0)), (t.N, (.13, .74, 0))])      # starts where s12 ends, leans over while the camera whips
-    ort = Vector((.055, -.34, 1.085)); H, m = handmuenze(ort); key(H, 'location', [(1, ort+Vector((.05, .08, -.42))), (n-4, ort+Vector((.05, .08, -.42))), (n+12, ort+Vector((0, .03, 0))), (c-3, ort+Vector((0, .02, .001))), (c+6, ort+Vector((-.002, -.030, .003))), (t.N, ort+Vector((-.002, -.033, .003)))]); key(H, 'rotation_euler', [(1, (0, 0, 0)), (d, (0, 0, -.32)), (c, (0, 0, .22)), (c+9, (0, 0, -.04)), (t.N, (0, 0, -.10))])
-    L = common.area(ort+Vector((-.25, -.40, .18)), ort, .10, .1, (1, .95, .85), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, .1), (c+1, .1), (c+5, 6.), (c+13, .7), (t.N, .7)])
-    kamera([(1, *KAM_S), (n-7, (-.24, -.60, 1.10), (-.335, -.08, .875)), (n+9, (.05, -.66, 1.110), (.053, 0, 1.095)), (d+4, (.055, -.55, 1.100), (.056, 0, 1.078)), (c+3, (.055, -.500, 1.094), (.057, 0, 1.070)), (t.N, (.055, -.486, 1.092), (.057, 0, 1.067))], 50, fstop=9, scharf=None)
-    cam = bpy.context.scene.camera; f = gruppe([], (-.33, -.07, .85), 'scharf'); key(f, 'location', [(1, (-.33, -.10, .85)), (n-5, (-.33, -.10, .85)), (n+8, ort), (t.N, ort+Vector((0, -.033, 0)))]); cam.data.dof.focus_object = f
+    Mo.look(h, (-.35, 0, .9), 0); Mo.look(h, (.055, -.30, .75), n)
+    key(h.rig, 'location', [(1, (-.22, .53, 0)), (n-8, (-.22, .53, 0)), (n+6, (.075, .64, -.30)), (t.N, (.075, .64, -.30))])      # starts where s12 ends, bends down to the table top while the camera whips
+    ort = Vector((.055, -.30, TZ)); m = cent(0); la = n+7
+    def fn(f):
+        u = f-la; hh = .010*4*(u/7)*(1-u/7) if 0 < u < 7 else (.0030*4*((u-7)/4)*(1-(u-7)/4) if 7 <= u < 11 else 0); hh = .22*(1-(max(0, f-la+7)/7)**2) if u <= 0 else hh
+        v = max(0, c+4-f); w = -.085*v-.0125*v*v+.16*math.sin((f-c)*.42)*math.exp(-max(0, f-c)/26); k = .14*math.exp(-max(0, u)/14)*math.sin(u*.9) if u > 0 else .5+.10*u
+        m.rotation_euler = (math.pi/2-k, 0, w); m.location = ort+Vector((0, 0, R+hh)); m.hide_render = f < n-2
+    jedes(fn)
+    L = common.area(ort+Vector((-.01, -.26, .035)), ort+Vector((0, 0, .01)), .12, .06, (1, .95, .85), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, .02), (c+1, .02), (c+5, .9), (c+13, .15), (t.N, .15)])
+    kamera([(1, *KAM_S), (n-7, (-.24, -.60, 1.10), (-.335, -.08, .875)), (n+7, (.040, -.450, .775), (.056, 0, .782)), (d+4, (.050, -.420, .762), (.057, 0, .776)), (c+3, (.055, -.392, .7565), (.058, 0, .778)), (t.N, (.057, -.384, .7555), (.058, 0, .778))], 50, fstop=9, scharf=None)
+    cam = bpy.context.scene.camera; f = gruppe([], (-.33, -.07, .85), 'scharf'); key(f, 'location', [(1, (-.33, -.10, .85)), (n-5, (-.33, -.10, .85)), (n+7, ort), (t.N, ort)]); cam.data.dof.focus_object = f
+    key(cam, 'data.dof.aperture_fstop', [(1, 9), (n-6, 9), (n+6, 20), (t.N, 20)])
 def eyes_(h): from actors import eyes; return Vector(eyes(h))
 def huepf(o, a, b, f0, d=9, hoch=.016, dreh_=1):
     """hop from a to b with a small second bounce, one full flip"""
