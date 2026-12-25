@@ -94,13 +94,13 @@
    "kamera": "Nah, Dreiviertelansicht aus der Kabine, Gesicht und Loch zugleich im Bild, auf 'Loch' schneller Schub auf das Loch",
    "sfx": [
     {
-     "name": "stirn",
+     "name": "dumpf_weich",
      "wort": 3,
      "sekunden": 0.4,
      "prompt": "soft dull bump of a forehead against plastic window"
     },
     {
-     "name": "kabine",
+     "name": "flugzeug_kabine",
      "wort": 0,
      "sekunden": 3.0,
      "prompt": "airplane cabin interior hum at cruise, steady soft jet noise"
@@ -116,13 +116,13 @@
    "kamera": "Halbtotale seitlich, langsame Fahrt von draußen nach drinnen",
    "sfx": [
     {
-     "name": "wind_duenn",
+     "name": "luftstrahl_fein",
      "wort": 0,
      "sekunden": 1.2,
      "prompt": "thin high altitude wind whistle"
     },
     {
-     "name": "druck",
+     "name": "druck_welle",
      "wort": 6,
      "sekunden": 1.2,
      "prompt": "deep air pressure build up, low swelling whoosh"
@@ -138,7 +138,7 @@
    "kamera": "Schräg, halbe Umrundung von vorn zur Seite",
    "sfx": [
     {
-     "name": "scheiben",
+     "name": "ping_glas",
      "wort": 4,
      "sekunden": 1.0,
      "prompt": "three acrylic panes sliding apart, three soft glassy clicks"
@@ -154,7 +154,7 @@
    "kamera": "Nah von der Seite, Kamera folgt der Schlüsselspitze",
    "sfx": [
     {
-     "name": "kratzer",
+     "name": "kratzen",
      "wort": 5,
      "sekunden": 0.7,
      "prompt": "metal key scratching across plastic, short squeaky scrape"
@@ -170,7 +170,7 @@
    "kamera": "Schnelle Fahrt von der ganzen Scheibe bis dicht vor das Loch",
    "sfx": [
     {
-     "name": "fokus",
+     "name": "whoosh",
      "wort": 1,
      "sekunden": 0.6,
      "prompt": "quick camera whoosh ending in a soft glassy ping"
@@ -186,7 +186,7 @@
    "kamera": "Makro im Luftspalt, Kamera schwenkt mit dem Strom",
    "sfx": [
     {
-     "name": "luftstrom",
+     "name": "luftstrahl_fein",
      "wort": 2,
      "sekunden": 1.4,
      "prompt": "tiny air jet hissing through a small hole, back and forth"
@@ -202,7 +202,7 @@
    "kamera": "Halbnah, ruhige kleine Rückfahrt",
    "sfx": [
     {
-     "name": "ausgleich",
+     "name": "druck_welle",
      "wort": 4,
      "sekunden": 0.9,
      "prompt": "air pressure settling, soft descending whoosh and gentle pop"
@@ -218,7 +218,7 @@
    "kamera": "Nah, langsame Fahrt an der Scheibe entlang",
    "sfx": [
     {
-     "name": "last",
+     "name": "spannung_knarren",
      "wort": 7,
      "sekunden": 1.2,
      "prompt": "thick acrylic pane creaking under heavy pressure, deep strain"
@@ -234,13 +234,13 @@
    "kamera": "Halbnah von außen, Ruck beim Bruch, danach Ruhe",
    "sfx": [
     {
-     "name": "bruch",
+     "name": "glas_platzt",
      "wort": 0,
      "sekunden": 0.9,
      "prompt": "thick acrylic pane cracking and breaking apart, sharp snap"
     },
     {
-     "name": "halten",
+     "name": "dumpf_weich",
      "wort": 2,
      "sekunden": 0.8,
      "prompt": "firm thud of a pane taking load, thin air hiss"
@@ -256,7 +256,7 @@
    "kamera": "Nah frontal, langsamer Schub",
    "sfx": [
     {
-     "name": "feuchte",
+     "name": "luftstrahl_fein",
      "wort": 1,
      "sekunden": 1.5,
      "prompt": "soft moist vapor being drawn through a tiny hole, gentle airy suction"
@@ -272,13 +272,13 @@
    "kamera": "Nah, Dreiviertelansicht wie der Anfang von Einstellung eins, nahtlose Schleife",
    "sfx": [
     {
-     "name": "fleck",
+     "name": "quietschen",
      "wort": 3,
      "sekunden": 0.6,
      "prompt": "comic greasy squeak on a window"
     },
     {
-     "name": "kabine2",
+     "name": "flugzeug_kabine",
      "wort": 0,
      "sekunden": 2.5,
      "prompt": "airplane cabin interior hum at cruise, steady soft jet noise"

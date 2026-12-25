@@ -133,7 +133,7 @@
    "kamera": "Halbtotale Kopfansatz bis Becken, langsame Fahrt nach unten mit dem Kaugummi.",
    "sfx": [
     {
-     "name": "hinein",
+     "name": "whoosh",
      "wort": 0,
      "sekunden": 0.8,
      "prompt": "soft deep whoosh, camera diving into a body"
@@ -149,13 +149,13 @@
    "kamera": "Makro auf die Schnittfläche, Kamera fährt mit dem Kaugummi nach unten.",
    "sfx": [
     {
-     "name": "druecken",
+     "name": "nass_gleiten",
      "wort": 2,
      "sekunden": 1.0,
      "prompt": "wet rubbery squeeze sliding down a tube"
     },
     {
-     "name": "plumps",
+     "name": "blubb",
      "wort": 6,
      "sekunden": 0.5,
      "prompt": "small wet plop into liquid"
@@ -187,7 +187,7 @@
    "kamera": "Extremes Makro, langsame Kreisfahrt.",
    "sfx": [
     {
-     "name": "gummi_dehnen",
+     "name": "gummi_spannen",
      "wort": 3,
      "sekunden": 0.8,
      "prompt": "sticky rubber stretch then snap back, small"
@@ -203,7 +203,7 @@
    "kamera": "Fahrt zwischen den Fäden hindurch, geringe Tiefenschärfe.",
    "sfx": [
     {
-     "name": "abprallen",
+     "name": "boing",
      "wort": 3,
      "sekunden": 0.6,
      "prompt": "three soft rubbery boings, tiny objects bouncing off"
@@ -219,7 +219,7 @@
    "kamera": "Flach von der Seite auf Höhe des Schleimfilms, Kamera schwenkt mit.",
    "sfx": [
     {
-     "name": "rutschen",
+     "name": "nass_gleiten",
      "wort": 9,
      "sekunden": 0.8,
      "prompt": "fast slippery wet slide with a squeak"
@@ -235,7 +235,7 @@
    "kamera": "Nah auf den Pförtner, Kamera folgt durch die Öffnung.",
    "sfx": [
     {
-     "name": "ventil",
+     "name": "matsch_weich",
      "wort": 1,
      "sekunden": 0.9,
      "prompt": "wet muscular valve opening and closing, squelch"
@@ -251,7 +251,7 @@
    "kamera": "Kamera fliegt hinter der Kaumasse durch die Röhre.",
    "sfx": [
     {
-     "name": "tunnel",
+     "name": "nass_gleiten",
      "wort": 1,
      "sekunden": 1.4,
      "prompt": "wet tunnel ride whoosh, soft gurgles"
@@ -267,7 +267,7 @@
    "kamera": "Totale des Darms, leichte Fahrt zurück mit kleinem Bogen.",
    "sfx": [
     {
-     "name": "blubb",
+     "name": "bauch_knurren",
      "wort": 3,
      "sekunden": 0.9,
      "prompt": "low short belly gurgle, comedic"
@@ -283,7 +283,7 @@
    "kamera": "Seitlicher Querschnitt, Kamera folgt dem Klümpchen durch den Bogen.",
    "sfx": [
     {
-     "name": "spuelung",
+     "name": "klospuelung",
      "wort": 1,
      "sekunden": 2.0,
      "prompt": "clean toilet flush with gurgling siphon end"
@@ -299,13 +299,13 @@
    "kamera": "Halbnah, am Ende ein Stoß näher an die Kugel, rötliches Licht am Rand.",
    "sfx": [
     {
-     "name": "regen_gummi",
+     "name": "blubb",
      "wort": 1,
      "sekunden": 1.2,
      "prompt": "many soft rubber pieces dropping into liquid"
     },
     {
-     "name": "dumpf",
+     "name": "dumpf_weich",
      "wort": 7,
      "sekunden": 0.6,
      "prompt": "dull heavy rubber thud, stuck"
@@ -321,7 +321,7 @@
    "kamera": "Von unten, dann in einem Zug über die Tischkante auf Lenas Gesicht, Endausschnitt gleich dem Anfang von s1.",
    "sfx": [
     {
-     "name": "tippen",
+     "name": "tippen_handy",
      "wort": 2,
      "sekunden": 0.4,
      "prompt": "fingernail tapping rock hard old gum, two dry ticks"
