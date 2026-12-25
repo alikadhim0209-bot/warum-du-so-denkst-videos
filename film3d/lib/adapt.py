@@ -33,6 +33,7 @@ def _label(t): im = Image.new('RGB', (900, 420), (246, 243, 234)); d = ImageDraw
 def gfx(g):
     if not g: return None
     k = g['kind']; d = dict(g.get('data') or {})
+    if d.pop('direkt', 0) or (k == 'rechnung' and 'items' in d): return props.graphic(k, **d)      # same picture as in the close-ups (props_texte.py)
     if k == 'taschenrechner': return _png('calc', d, lambda: _calc(**d))
     if k == 'zettel' and d.get('fotos'): return _png('fotos', d, lambda: _photos(**d))
     if k in ('karte', 'notiz', 'zettel'): k = 'zettel'; d = dict(text=d.get('text', ''), farbe=d.get('farbe') if d.get('farbe') in ('gelb', 'rosa', 'blau', 'gruen') else 'weiss')
