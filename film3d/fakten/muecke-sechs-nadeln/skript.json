@@ -101,7 +101,7 @@
    "kamera": "Aufsicht, Halbnah, langsam heran auf die Augen.",
    "sfx": [
     {
-     "name": "muecke_summen",
+     "name": "muecke",
      "wort": 0,
      "sekunden": 2.6,
      "prompt": "single mosquito whine circling close to ear, stops abruptly"
@@ -117,7 +117,7 @@
    "kamera": "Tief und seitlich auf Hauthöhe, leichte Fahrt nach vorn.",
    "sfx": [
     {
-     "name": "landen",
+     "name": "ablegen_weich",
      "wort": 1,
      "sekunden": 0.4,
      "prompt": "tiny soft insect landing tap on skin"
@@ -133,7 +133,7 @@
    "kamera": "Kamera gleitet vom Auge am Rüssel entlang bis zur Spitze.",
    "sfx": [
     {
-     "name": "tupfen",
+     "name": "ablegen_leicht",
      "wort": 6,
      "sekunden": 0.3,
      "prompt": "very light double tap on soft skin"
@@ -149,7 +149,7 @@
    "kamera": "Makro schräg auf die Schnittfläche, kleine Drehung.",
    "sfx": [
     {
-     "name": "aufklappen",
+     "name": "klebeband",
      "wort": 5,
      "sekunden": 0.5,
      "prompt": "thin leathery sheath peeling open, small"
@@ -165,7 +165,7 @@
    "kamera": "Seitlicher Schnitt, Kamera sinkt mit dem Bündel bis auf Hauthöhe.",
    "sfx": [
     {
-     "name": "eindringen",
+     "name": "nass_gleiten",
      "wort": 4,
      "sekunden": 0.8,
      "prompt": "fine needle sliding into soft tissue, subtle, no gore"
@@ -181,7 +181,7 @@
    "kamera": "Frontal, kurzer Zug zurück, bis alle sechs im Bild sind.",
    "sfx": [
     {
-     "name": "faecher_klicks",
+     "name": "klick_reihe",
      "wort": 2,
      "sekunden": 1.0,
      "prompt": "six tiny quick metallic clicks fanning out"
@@ -197,7 +197,7 @@
    "kamera": "Sehr nah an der Zahnreihe, Kamera geht mit in die Tiefe.",
    "sfx": [
     {
-     "name": "saegen_fein",
+     "name": "kratzen",
      "wort": 1,
      "sekunden": 1.6,
      "prompt": "microscopic fast sawing, soft and dry, rhythmic"
@@ -213,7 +213,7 @@
    "kamera": "Frontaler Schnitt, langsam in die Lücke hinein.",
    "sfx": [
     {
-     "name": "gewebe_spreizen",
+     "name": "gummi_spannen",
      "wort": 4,
      "sekunden": 0.7,
      "prompt": "soft elastic stretching, gentle"
@@ -229,13 +229,13 @@
    "kamera": "Seitlicher Schnitt, Kamera folgt der Spitze und fährt dann am Rohr nach oben.",
    "sfx": [
     {
-     "name": "ader_treffer",
+     "name": "plopp_hohl",
      "wort": 4,
      "sekunden": 0.4,
      "prompt": "tiny soft puncture pop"
     },
     {
-     "name": "trinken",
+     "name": "schluck",
      "wort": 6,
      "sekunden": 1.1,
      "prompt": "tiny straw sipping, muted, slightly comic"
@@ -251,7 +251,7 @@
    "kamera": "Makro auf die Spitze, leichter Bogen um das Bündel.",
    "sfx": [
     {
-     "name": "speichel",
+     "name": "blubb",
      "wort": 2,
      "sekunden": 0.8,
      "prompt": "three tiny wet droplets squirting, small and comic"
@@ -267,13 +267,13 @@
    "kamera": "Beginnt im Gewebe und steigt durch die Haut nach oben auf die Quaddel.",
    "sfx": [
     {
-     "name": "schwellen",
+     "name": "gummi_spannen",
      "wort": 5,
      "sekunden": 0.9,
      "prompt": "soft rubbery swelling rise"
     },
     {
-     "name": "juckreiz",
+     "name": "schimmer",
      "wort": 8,
      "sekunden": 0.5,
      "prompt": "tingling nervous sparkle"
@@ -295,7 +295,7 @@
      "prompt": "fingernails scratching dry skin, short"
     },
     {
-     "name": "muecke_summen",
+     "name": "muecke",
      "wort": 4,
      "sekunden": 2.4,
      "prompt": "single mosquito whine approaching ear"
