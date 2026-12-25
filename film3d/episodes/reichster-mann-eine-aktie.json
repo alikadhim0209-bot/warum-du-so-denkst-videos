@@ -311,7 +311,7 @@
    ],
    "sfx": [],
    "note": "Straße in der Altstadt: Jonas mit seinem Blatt, vor ihm Ruth, eine ältere Frau im Mantel. Käuferin und Verkäufer sind klar.",
-   "licht": 0.8
+   "lichtstaerke": 0.8
   },
   {
    "id": "s4",
@@ -354,7 +354,7 @@
    ],
    "sfx": [],
    "note": "Ruth will wissen, was sie da kaufen soll. Blick über Jonas' Schulter.",
-   "ueber": [
+   "schulter": [
     0.75,
     0.31,
     -0.17
@@ -395,7 +395,7 @@
    "sfx": [],
    "note": "Jonas ist völlig ehrlich und stolz darauf: Die Firma ist leer. Kleines, ruhiges Achselzucken.",
    "partner": "paar_r",
-   "licht": 0.35
+   "lichtstaerke": 0.35
   },
   {
    "id": "s6",
@@ -722,7 +722,7 @@
     }
    ],
    "note": "Wendung: Ruth hält ihm dasselbe Blatt wieder hin. Sie will verkaufen.",
-   "ueber": [
+   "schulter": [
     0.75,
     0.31,
     -0.17
@@ -762,7 +762,7 @@
    "sfx": [],
    "note": "Jonas sieht von oben herab auf Ruth und ihr Blatt, das er selbst gebastelt hat, und nennt den neuen Preis. Er merkt nicht, was er da sagt.",
    "partner": "paar_r",
-   "licht": 0.35
+   "lichtstaerke": 0.35
   },
   {
    "id": "s15",
@@ -806,7 +806,7 @@
    ],
    "sfx": [],
    "note": "Ruth gibt ihm eine letzte Chance, Jonas ist nur von hinten angeschnitten. Ihr Lächeln verrät: Sie weiß, was jetzt passiert.",
-   "ueber": [
+   "schulter": [
     0.75,
     0.31,
     -0.17
@@ -973,7 +973,7 @@
    "sfx": [],
    "note": "Jonas sucht das Geld fast auf dem Boden, dann schaut er hilflos zu Ruth.",
    "partner": "paar_r",
-   "licht": 0.35
+   "lichtstaerke": 0.35
   },
   {
    "id": "s20",
@@ -1017,7 +1017,7 @@
    ],
    "sfx": [],
    "note": "Ruth antwortet warm, ohne Spott. Jonas nur von hinten.",
-   "ueber": [
+   "schulter": [
     0.75,
     0.31,
     -0.17
