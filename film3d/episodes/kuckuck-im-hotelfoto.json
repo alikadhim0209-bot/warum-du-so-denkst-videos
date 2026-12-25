@@ -343,7 +343,7 @@
    "focus": "lena",
    "size": "nah",
    "angle": "front",
-   "height": "augen",
+   "height": "unten",
    "move": "rein",
    "actors": [
     {
@@ -436,7 +436,7 @@
    "focus": "lena",
    "size": "gross",
    "angle": "front",
-   "height": "augen",
+   "height": "unten",
    "move": "rein",
    "actors": [
     {
@@ -485,7 +485,8 @@
    "move": "rein",
    "actors": [],
    "sfx": [],
-   "note": "Langsame Fahrt auf Lenas leere Wohnzimmerwand. Dahinter ist er."
+   "note": "Langsame Fahrt auf Lenas leere Wohnzimmerwand. Dahinter ist er.",
+   "cam": "wand"
   },
   {
    "id": "s12",
@@ -805,7 +806,7 @@
    "variant": "abend",
    "door": "offen",
    "focus": "lena",
-   "size": "gross",
+   "size": "nah",
    "angle": "rechts",
    "height": "augen",
    "move": "rein",
@@ -832,7 +833,8 @@
     }
    ],
    "sfx": [],
-   "note": "Lena horcht erst zur Uhr, dann schaut sie Jonas an (außerhalb des Bildes). Ruhig, nur ein kleines, müdes Lächeln."
+   "note": "Lena horcht erst zur Uhr, dann schaut sie Jonas an (außerhalb des Bildes). Ruhig, nur ein kleines, müdes Lächeln.",
+   "partner": "offen"
   },
   {
    "id": "s22",

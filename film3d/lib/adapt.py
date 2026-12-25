@@ -45,7 +45,8 @@ def gfx(g):
     if k == 'vertrag':
         z = d.pop('zeilen', None)
         if z: d['absaetze'] = ['!'+z[0]]+list(z[1:])
-    if k == 'foto': d.pop('beschreibung', None)
+    if k == 'foto' and 'beschreibung' in d:
+        import props_texte; t = d.pop('beschreibung'); d.setdefault('img', props_texte.foto_fuer(t)); d.setdefault('uhr', '21:08' if 'bett' in t.lower() else '09:12')
     if k == 'folie':
         for a, b in (('titel', 'title'), ('zeilen', 'lines')):
             if a in d: d[b] = d.pop(a)
