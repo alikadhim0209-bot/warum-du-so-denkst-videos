@@ -16,3 +16,4 @@ Sekunden = Entwurfsvideos mit Platzhalterstimmen.
 
 **07 regnet**
 - 27,5: Die Fahrerscheibe des Lasters füllt für etwa ein Bild den ganzen Schirm.
+- 7,6 bis 19,8: DUs Schatten an der Haltestelle ist klein und teils von Wiebke verdeckt. Beides so abgenommen.
