@@ -1,0 +1,14 @@
+# glocke: Abnahme (Commit 7bfbd27)
+
+Prüfer: senden. Zeiten in Sekunden.
+
+## Verständlichkeit
+
+- mittel, **62.1–64.1 s:** Neu entstanden: In der Einstellung mit der läutenden Glocke von unten führt die Schnur vom Hebel senkrecht nach oben aus dem Bild, als hinge sie vom Himmel. In allen anderen Einstellungen läuft sie nach unten ins Rohr. Das Rohr steht hier sichtbar ohne Schnur daneben. *Behebung:* Die Schnur in dieser Einstellung vom Hebel nach unten ins Rohr führen oder ganz ausblenden und nur diese 2 Sekunden neu rechnen.
+- mittel, **50.6–51.1 s:** Beim Freiwischen versinken Antons Hände in der Erde. Bei 50,92 s ist die vordere Hand ganz weg, der Ärmel endet leer, und zwei Fingerspitzen schauen getrennt davon ein Stück weiter aus dem Boden. Bei 50,75-50,8 s ist nur ein Handrest zu sehen. Es dauert nur wenige Bilder. *Behebung:* Die Hände in dieser halben Sekunde etwas höher über die Erde führen oder den Schnitt auf etwa 51,2 s legen, wenn beide Hände frei auf dem Sarg liegen.
+- klein, **49.3–51.1 s:** Der Sarg springt in zwei Bildern (49,29-49,33 s) als großes sauberes Stück aus der Erde. Nach dem Schnitt bei 50,58 s ist er fast ganz wieder mit Erde bedeckt, nur ein kleiner runder Fleck ist frei. Das passt nicht zusammen. *Behebung:* In der zweiten Einstellung mit dem schon freigelegten Stück beginnen, also den Anfang bis etwa 51,1 s kürzen.
+- klein, **46.2–47.3 s:** Der Finger am Rohr hat jetzt Leichenfarbe und Wunden und ist beim Hochkommen gut erkennbar. Sobald er sich krümmt, sieht er aus wie ein Klumpen mit einem braunen Holzspan. Der Nagel ist zu groß und steht ab. *Behebung:* Den Finger weniger stark krümmen, den Nagel kleiner und flacher aufsetzen.
+- klein, **11.6–14.4 s:** Nicht behoben: Die Schnurwicklung schneidet eckig durch den toten Finger, oben sieht man eine rechteckige Kante. Der Finger wirkt dadurch wie ein flaches Brett. Bei 13,5 s ist er beim Zucken kurz ohne Nagel. *Behebung:* Die Wicklung etwas weiter um den Finger legen, sodass sie ihn ganz umschließt, und das Zucken kleiner machen.
+- klein, **88.3–95.4 s:** Neben der kleinen Glocke des Läuters schwebt links ein weißes Kügelchen. Es sieht aus wie ein Klöppel, der außen neben der Glocke hängt. Bei 94,8 s ist es deutlich von der Glocke getrennt. *Behebung:* Den Klöppel in die Glocke setzen, dunkel einfärben oder ausblenden.
+- klein, **88.25–88.7 s:** Anschlussfehler: Bis 88,2 s schielt Anton entsetzt zum Läuter hinter sich. Nach dem Schnitt schaut er erst nach links unten von ihm weg und dreht sich dann um. *Behebung:* Die ersten etwa 10 Bilder der Einstellung weglassen, sodass er schon in der Drehung ist.
+- klein, **93.7–94 s:** Anschlussfehler beim Griff: Bis 93,8 s hält Anton die Hand schützend vor das Gesicht, im nächsten Bild hängt der Arm unten. *Behebung:* Den Arm in der Nahaufnahme noch oben lassen oder ihn am Ende der Totalen sinken lassen.
