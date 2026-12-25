@@ -1,5 +1,6 @@
 // HINWEISE aus Teil B: (1) DUs Schatten wirkt als Klecks? Flachere sonne quer zur Kamera nehmen. (2) Wandschatten (24 KS.wand): wird H.schatten ein Klumpen, den Umriss mit H.inwelt flach auf die Wand zeichnen.
 // (3) H.einrasten braucht .85 s bis zum Schnitt. (4) Ente mit { zu: 1 } ist fast unsichtbar: eigene Requisite mit P.draw. (5) Kein gleicher Bildaufbau laenger als etwa 4 s, ausser die Pause ist die Pointe. Plaetze und Requisiten ueber Schnitte gleich halten.
+// (6) Festwiese: Schatten anderer Figuren, die hinter DUs Beinen durchlaufen, sehen wie DUs Schatten aus: Plaetze so waehlen, dass das nicht passiert. k.prop braucht dort z .4 von Hand.
 // Folge 9, Teil D (21 bis 24): gemeinsame Bausteine. In der Kapiteldatei:  const H = require('./_h')(S, T, 21), D = require('./_teil_d')(H, T);
 //   D.at(k, zeile, 'Wort', n)   Zeitpunkt im Shot, auch wenn er VOR dem Shot liegt (negativ). Ohne Wort = Zeilenanfang.
 //   D.uhr(k)                    grosse Uhr in Kapitel 21: ein letzter Strich, laeuft an Papas Zahlen leer, ist bei "klingelt" (Z18) aus und verschwindet dann
