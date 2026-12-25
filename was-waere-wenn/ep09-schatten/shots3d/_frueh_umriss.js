@@ -13,6 +13,7 @@ const POSE = {
   geduckt: { lean: 44, nick: 26, bein: [[112, -22], [98, -34]], arm: [[176, 92], [188, 104]], armL: 2.05 },
   zeigt: { lean: -4, nick: -6, bein: [[8, 2], [-10, -6]], arm: [[96, 168], [-38, 30]], armL: 1.35, finger: 1 },
   holtluft: { lean: -16, nick: -14, bein: [[10, 2], [-12, -6]], arm: [[-30, 16], [-46, -4]], mund: .3 }, pustet: { lean: 34, nick: -30, bein: [[10, 2], [-14, -8]], arm: [[-44, -8], [-62, -24]], mund: 1 },
+  imbett: { lean: -6, nick: 2, bein: [[90, 88], [86, 88]], arm: [[42, 74], [20, 60]] }, bettgaehnt: { lean: -16, nick: -20, bein: [[90, 88], [86, 88]], arm: [[138, 176], [214, 184]], armL: 1.6, maul: 1 }, bettlampe: { lean: 14, nick: 0, bein: [[90, 88], [86, 88]], arm: [[62, 78], [20, 60]], armL: 1.45 },
   gaehnt: { lean: -12, nick: -20, bein: [[8, 2], [-12, -6]], arm: [[138, 176], [214, 184]], armL: 1.6, maul: 1 } };
 const kapsel = (c, a, b, w0, w1 = w0) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6, n = 10; for (let i = 0; i <= n; i++) { const u = i / n; c.beginPath(); c.arc(lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(w0, w1, u) / 2, 0, 7); c.fill(); } c.lineWidth = Math.min(w0, w1); c.lineCap = 'round'; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); };
 const vor = (p, w, l) => [p[0] + Math.sin(w * D) * l, p[1] + Math.cos(w * D) * l];
@@ -21,6 +22,7 @@ function male(c, q, o = {}) {
   const B = q.bein.map(b => { const k = vor([0, 0], b[0], OS), f = vor(k, b[1], US); return { k, f }; }), tief = Math.max(...B.map(b => b.f[1])), xm = o.fuss === undefined ? Math.max(...B.filter(b => b.f[1] > tief - .02).map(b => b.f[0])) : o.fuss; c.translate(-xm * (o.fest === 0 ? 0 : 1), -tief - .045);
   for (const { k, f } of B) { kapsel(c, [0, 0], k, .16, .13); kapsel(c, k, f, .13, .1); c.beginPath(); c.ellipse(f[0] + .055, f[1] + .008, .115, .05, 0, 0, 7); c.fill(); }
   const hals = vor([0, 0], 180 - q.lean, RU), sch = vor([0, 0], 180 - q.lean, RU - .07); kapsel(c, [0, -.02], hals, .24, .2);
+  if (o.ranzen) { c.save(); c.rotate(q.lean * D); c.fillRect(-.36, -.35, .27, .3); c.fillRect(-.4, -.37, .31, .09); c.restore(); }
   const kw = q.lean + q.nick, ko = vor(hals, 180 - (q.lean + q.nick * .6), KR * .82);
   c.save(); c.translate(ko[0], ko[1]); c.rotate(kw * D); c.beginPath(); c.ellipse(0, 0, KR, KR * .98, 0, 0, 7); c.fill();
   c.beginPath(); c.ellipse(KR * 1.0, .03, .05, .042, 0, 0, 7); c.fill();                                                            // Nase
