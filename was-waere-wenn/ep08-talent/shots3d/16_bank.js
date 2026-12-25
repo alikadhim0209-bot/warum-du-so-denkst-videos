@@ -6,9 +6,9 @@ module.exports = (S, T) => {
   const S3 = [-.02, .72, 'relax', 0, 'front', undefined, .5];
   const tasche = k => k.prop('e8_aktentasche', { welt: [.62, 1.42, 0] });
   // MANN: wach (Uhr), geneigt (an DUs Schulter, 62 Grad mit dem Kopf), liegt. kipp: [t, dauer]
-  const NEIGT = { lean: 14, tilt: 31 }, LIEGT = { lean: 74, tilt: 16 };
+  const NEIGT = { lean: 14, tilt: 31 }, LIEGT = { lean: 48, tilt: 46 }, KISSEN = { L: [-.3, .66, 'relax', 0, 'front', undefined, .4], R: [.2, -.3, 'relax', 0, 'back', undefined, .1] }; // Endhaltung wie in Kapitel 5, eine Hand unter der Wange
   const mann = (k, o = {}) => { const { von = NEIGT, nach, t = 0, dauer = .5 } = o, u = nach ? clamp((k.wt - t) / dauer) : 0, e = u < .8 ? Math.pow(u / .8, 2.2) : 1 - Math.sin((u - .8) / .2 * Math.PI) * .05, mi = n => von[n] + ((nach || von)[n] - von[n]) * e, at = Math.sin(k.wt * 1.7);
-    return H.sitz(k, 'mann', PL.MANN, { talk: false, noblink: true, emo: 'sleep', dick: .9, arms: SCHOSS, lean: mi('lean') + at * .5, tilt: mi('tilt') + at * .8, pitch: .2 }); };
+    return H.sitz(k, 'mann', PL.MANN, { talk: false, noblink: true, emo: 'sleep', dick: .9, arms: nach ? [[0, SCHOSS], [t + .2, KISSEN]] : von === LIEGT ? KISSEN : SCHOSS, lean: mi('lean') + at * .5, tilt: mi('tilt') + at * .8, pitch: .2 }); };
   const du = (k, o = {}) => H.sitz(k, 'du14', PL.DU, { arms: SCHOSS, dick: .6, ...o });
   const edda = (k, o = {}) => H.sitz(k, 'eddaf', PL.EDDA, { arms: { L: S3, R: S3 }, dick: .6, ...o });
   // hingehen und hinsetzen: a Start, p Platz, t0..t1 gehen, dann .45 s setzen
@@ -39,9 +39,9 @@ module.exports = (S, T) => {
   // 8 Danebensitzen. Stille
   Z(6, 'BU.d_banknah', k => { du(k, { blick: -58, kopf: 16, emo: 'happy', look: [.7, .05], noblink: true }); mann(k); const e = k.we('Danebensitzen'); edda(k, { noblink: true, blick: -104, kopf: [[0, 0], [.35, -16, 'io']], look: [-.6, 0], emo: [[0, 'neutral'], [e + .5, 'smile']], squash: .006 * Math.sin(k.t * 2) }); }, { mood: 'pause', cam: [[0, 1090, 530, 1.14], [2.7, 1095, 525, 1.17, 'lin']], scharf: [3, 4] });
   // 9 Das Laecheln wartet auf den Rest und geht dann
-  Z(7, 'BU.d_bank', k => { const w = k.w('nicht'); du(k, { blick: -62, kopf: 12, noblink: true, emo: [[0, 'happy'], [Math.max(.3, w - .1), 'neutral'], [w + .45, 'annoyed']], look: [.7, .05] }); mann(k); edda(k, { blick: -100, kopf: -14, look: [-.6, 0], emo: 'neutral' }); }, { cam: [1010, 545, 1.12], scharf: [3.6, 4], weg: [.5, .8, 'lin'] });
+  Z(7, 'BU.d_bank', k => { const w = k.w('nicht'); du(k, { blick: -62, kopf: 12, noblink: true, emo: [[0, 'happy'], [Math.max(.3, w - .1), 'neutral'], [w + .45, 'deadpan']], look: [.7, .05] }); mann(k); edda(k, { blick: -100, kopf: -14, look: [-.6, 0], emo: 'neutral' }); }, { cam: [1010, 545, 1.12], scharf: [3.6, 4], weg: [.5, .8, 'lin'] });
   // 10 War kein Witz
-  Z(8, 'BU.d_banknah', k => { du(k, { blick: -62, kopf: 12, emo: 'annoyed', look: [.7, .05] }); mann(k); k.sfx('snore', .9, .2); edda(k, { noblink: true, blick: -104, kopf: -16, emo: [[0, 'neutral'], [k.d * .72, 'smile']], look: [-.55, 0], tilt: [[0, 0], [k.d * .7, -3, 'io']] }); }, { cam: [1085, 535, 1.12], scharf: [3, 4] });
+  Z(8, 'BU.d_banknah', k => { du(k, { blick: -62, kopf: 12, emo: 'sad', look: [.7, .05] }); mann(k); k.sfx('snore', .9, .2); edda(k, { noblink: true, blick: -104, kopf: -16, emo: [[0, 'neutral'], [k.d * .72, 'smile']], look: [-.55, 0], tilt: [[0, 0], [k.d * .7, -3, 'io']] }); }, { cam: [1085, 535, 1.12], scharf: [3, 4] });
   // 11 DU verletzt
   Z(9, 'BU.d_banknah', k => { const w = k.w('jeder'); edda(k, { blick: -100, kopf: -12, emo: [[0, 'neutral'], [w + .2, 'sad']], look: [-.5, .1] }); du(k, { blick: [[0, -66], [w, -90, 'io']], kopf: [[0, 14], [w, -8, 'io']], emo: [[0, 'angry'], [w + .25, 'sad']], look: [k.t < w ? .7 : -.4, k.t < w ? 0 : .3], arms: [[0, SCHOSS], [.15, { L: S3, R: [.4, .45, 'palm', 0, 'front', undefined, .6] }], [w + .2, SCHOSS]] }); mann(k); }, { cam: [880, 530, 1.14], scharf: [3, 4] });
   // 12 DU steht auf, MANN kippt um
@@ -56,12 +56,15 @@ module.exports = (S, T) => {
   // ---------- Bus ----------
   // Eigene Zeichnung statt k.prop: die Seite liegt perspektivisch laengs der Strasse (senkrechte Streifen, jeder an seinem Weltpunkt), Raeder auf der Fahrbahn.
   const BY = -2.2, BZ = -.12, HALT = -2.35, TUER = 890, TB = 480; // Bus haelt mit der Tuer (Ursprung + 2,82 m) vor der Kamera
-  const OX = 1900, OY = 1300; let blatt;
-  const bus = (k, x, o = {}) => { const { auf = 0, fuss, ...q } = o;
+  const EK = [2.0, -.55, 0], OX = 1900, OY = 1300; let blatt;
+  const bus = (k, x, o = {}) => { const { auf = 0, fuss, edda, ...q } = o;
     k.draw((c, t) => {
       const b = blatt || (blatt = H.leinwand(3800, 1360)), z = b.getContext('2d'); z.setTransform(1, 0, 0, 1, 0, 0); z.clearRect(0, 0, 3800, 1360); z.translate(OX, OY);
       P.draw(z, 'e8_bus', { leute: ['m3', undefined, 'm12', undefined, undefined], fahrer: 'busfahrer', nacht: 1, boden: 0, auf, ...q }, t);
-      if (fuss && auf > .02) { const u = auf * auf * (3 - 2 * auf) * TB * .47, m = TUER + TB / 2; z.save(); z.beginPath(); z.rect(m - u + 4, -1126, 2 * u - 8, 912); z.clip(); H.insasse(z, 'du14', fuss.x, fuss.y, fuss.dreh, t, { seat: undefined, emo: 'sad', look: [.4, .3], noblink: true, ...fuss.o }); z.restore(); }
+      // durch die offene Tuer: EDDA dahinter am Bordstein, davor DU im Bus
+      if (auf > .02 && (fuss || edda)) { const u = auf * auf * (3 - 2 * auf) * TB * .47, m = TUER + TB / 2; z.save(); z.beginPath(); z.rect(m - u + 4, -1126, 2 * u - 8, 912); z.clip();
+        if (edda) { z.save(); z.beginPath(); z.rect(TUER, -1130, TB, 828); z.clip(); H.insasse(z, 'eddaf', m - 20, -610, edda.dreh, t, { s: 1.12, seat: undefined, legs: 'stand', noblink: true, ...edda.o }); z.restore(); } // steht draussen auf dem Gehweg, der Einstieg verdeckt ihre Beine
+        if (fuss) H.insasse(z, 'du14', fuss.x, fuss.y, fuss.dreh, t, { seat: undefined, emo: 'sad', look: [.4, .3], noblink: true, ...fuss.o }); z.restore(); }
       // Schatten auf der Fahrbahn, dunkel an den Raedern
       const flaeche = (x0, x1, y0, y1, a) => { c.beginPath(); let an = 0; for (const [ya, d] of [[y0, 1], [y1, -1]]) for (let i = 0; i <= 24; i++) { const u = d > 0 ? i / 24 : 1 - i / 24, p = k.p3(x0 + (x1 - x0) * u, ya, BZ); if (p.z < .25) continue; an ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); an = 1; } c.closePath(); c.fillStyle = `rgba(24,12,48,${a})`; c.fill(); };
       flaeche(x - 4.6, x + 4.6, BY - .22, BY + 1.0, .32); flaeche(x - 4.4, x + 4.4, BY - .08, BY + .8, .3); for (const r of [-3, 1.6]) flaeche(x + r - .42, x + r + .42, BY - .1, BY + .3, .6);
@@ -69,19 +72,22 @@ module.exports = (S, T) => {
       const pk = i => k.p3(x + (i - OX) / 400, BY, BZ); let a = pk(0), i = 0;
       while (i < 3800) { const n = a.z > .3 && a.ppm > 330 ? 2 : a.z > .3 && a.ppm > 230 ? 4 : 8, e = pk(i + n), A0 = a, i0 = i; a = e; i += n; if (A0.z < .3 || e.z < .3 || Math.max(A0.x, e.x) < -20 || Math.min(A0.x, e.x) > 1940) continue; const m = (A0.ppm + e.ppm) / 800; const v = n + 1.6 / Math.max(.05, (e.x - A0.x) / n); c.save(); c.transform((e.x - A0.x) / n, (e.y - A0.y) / n, 0, m, A0.x, A0.y); c.drawImage(b, i0, 0, v, 1360, 0, -OY, v, 1360); c.restore(); }
     }); };
-  // 14 Der Bus steht mit offener Tuer da, DU steigt ein, ohne sich umzudrehen
-  Z(12, 'BU.d_tot', k => { const g = Math.min(.62, k.d * .55), u = clamp(k.t / g), e = u * u * (3 - 2 * u); k.sfx('engine', 0, .25); k.sfx('door', Math.max(.55, k.d - .4), .3); mann(k, { von: LIEGT });
-    bus(k, HALT, { auf: k.kf([[k.d - .32, 1], [k.d - .06, 0, 'io']]), fuss: { x: TUER - 20 + 250 * e, y: -640 - 150 * Math.min(1, e * 1.5), dreh: 78, o: { legs: u < 1 ? 'walk' : 'stand', arms: u < 1 ? 'walk' : 'down', freq: 1.7 } } }); }, { weg: .4, tint: '#e6e0f2' });
-  // 15 Er faehrt los, genau vor EDDAS Nase: Das Heck gibt sie frei
-  Z([12, 'Der'], 'BU.d_tot', k => { const w = k.w('Nase'); tasche(k); mann(k, { von: LIEGT }); k.sfx('hiss', 0, .25); k.sfx('engine', .1, .35);
+  const EARM = { [RE]: [-.05, .1, 'palm', 0, 'front', undefined, .55], [LI]: RUHT };
+  // 14 Der Bus rollt vor, die Tuer geht auf, DU steigt ein, ohne sich umzudrehen; EDDA bleibt draussen vor der Tuer stehen
+  Z(12, 'BU.d_tot', k => { const o = k.d * .3, g = clamp((k.t - o * .9) / (k.d - o)), e = g * .4 + g * g * .6; k.sfx('engine', 0, .25); k.sfx('hiss', o * .8, .3); mann(k, { von: LIEGT });
+    bus(k, k.kf([[0, HALT - 1.2], [o, HALT, 'out']]), { auf: k.kf([[o * .7, 0], [o * 1.5, 1, 'io']]), rad: k.kf([[0, -2.6], [o, 0, 'out']]), edda: { dreh: 34, o: { emo: 'neutral', look: [.6, 0], arms: 'down' } }, fuss: { x: TUER + 190 + 420 * e, y: -700 - 90 * Math.min(1, g * 2.5), dreh: 74, o: { legs: 'walk', arms: 'walk', freq: 1.7 } } });
+    k.cam([1080, 500, 1.12]); }, { weg: .4, tint: '#e6e0f2' });
+  // 15 Die Tuer schliesst genau vor EDDAS Nase, der Bus faehrt los, das Heck gibt sie frei
+  Z([12, 'Der'], 'BU.d_tot', k => { const w = k.w('Nase'), zu = Math.min(.5, w * .26); tasche(k); mann(k, { von: LIEGT }); k.sfx('door', zu - .04, .35); k.sfx('engine', zu + .1, .35);
     const we = Math.sin(clamp((k.t - w + .1) / .5) * Math.PI);
-    A(k, 'eddaf', [1.55, -.55, 0], -122, { emo: [[0, 'neutral'], [w + .15, 'sad']], look: [k.t < w + .2 ? -.1 : .9, 0], kopf: [[w + .2, 0], [w + .7, 34, 'io']], arms: [[0, { [RE]: [-.05, .1, 'palm', 0, 'front', undefined, .55], [LI]: RUHT }], [w + .45, 'down']], lean: -5 * we, noblink: true });
+    A(k, 'eddaf', EK, -122, { emo: [[0, 'neutral'], [w + .15, 'sad']], look: [k.t < w + .2 ? -.1 : .9, 0], kopf: [[w + .2, 0], [w + .7, 34, 'io']], arms: [[0, EARM], [w + .45, 'down']], lean: -5 * we, noblink: true });
     // bei "Nase" ist das Heck (Ursprung - 4,5 m) fuer die Kamera gerade an EDDA vorbei
-    const weg = Math.max(0, k.t - .15), a = (.62 + 4.5 - HALT) / Math.pow(Math.max(.6, w - .15), 2), m = a * weg * weg; bus(k, HALT + m, { rad: m / .4625 });
-    k.cam([[0, 960, 540, 1], [w - .1, 960, 540, 1], [k.d, 1090, 600, 1.2, 'io']]);
+    const t0 = zu + .15, weg = Math.max(0, k.t - t0), a = (.85 + 4.5 - HALT) / Math.pow(Math.max(.5, w - t0), 2), m = a * weg * weg;
+    bus(k, HALT + m, { rad: m / .4625, auf: k.kf([[.12, 1], [zu, 0, 'in']]), edda: { dreh: 14, o: { emo: k.t > zu - .12 ? 'surprised' : 'neutral', look: [.2, 0], arms: EARM } } });
+    k.cam([[0, 1110, 470, 1.2], [t0, 1110, 470, 1.2], [w - .05, 960, 540, 1, 'io'], [k.d, 1110, 590, 1.2, 'io']]);
   }, { weg: .4, tint: '#e6e0f2' });
   // 16 Aus der Heckscheibe: Die Bank wird kleiner
-  Z(13, 'BU.d_heck', k => { k.sfx('engine', 0, .15); tasche(k); mann(k, { von: LIEGT }); H.sitz(k, 'eddaf', { ...PL.EDDA, welt: [2.8, 1.7, 0] }, { arms: { L: S3, R: S3 }, dick: .9, noblink: true, emo: 'sad', look: [.6, 0], kopf: 20 }); H.voll(k, 'e8_heck', { zoom: 1.14, y: [[0, 540], [.3, 543], [.6, 538], [.9, 542], [1.3, 540], [3, 540]] }); }, { weg: [0, .1, 'lin'], cam: [[0, 1010, 560, 1.2], [1.8, 960, 540, 1, 'lin']] });
+  Z(13, 'BU.d_heck', k => { k.sfx('engine', 0, .15); tasche(k); mann(k, { von: LIEGT }); A(k, 'eddaf', [[.12, 2.8, 1.2, 0], [.55, 2.8, 1.7, 0, 'io']], -90, { legs: [[0, 'stand'], [.18, 'sit']], seat: H.sitzhoehe('eddaf', .49), arms: [[0, 'down'], [.25, { L: S3, R: S3 }]], dick: .9, noblink: true, emo: 'sad', look: [.6, 0], kopf: 20 }); H.voll(k, 'e8_heck', { zoom: 1.14, y: [[0, 540], [.3, 543], [.6, 538], [.9, 542], [1.3, 540], [3, 540]] }); }, { weg: [0, .1, 'lin'], cam: [[0, 1010, 560, 1.2], [1.8, 960, 540, 1, 'lin']] });
   // 17 Zehn Finger durch die beschlagene Scheibe
   H.bild([13, 'Zehn'], k => H.finger(k, { wer: 'edda', kante: 'bank', n: 10, zaehler: true, scheibe: 1, licht: 'abend', ton: 0 }), { grund: 'abend', mood: 'pause', cam: [[0, 960, 540, 1.05], [2, 960, 540, 1, 'lin']] });
 };
