@@ -1,7 +1,7 @@
 // Kapitel 15 "zaun" (Teil C): Do 16:15 bis 16:35. EDDA traegt DUs Talent (Ruhekreis um sie), DU traegt Gruen und ruft es ueber den Platz.
 module.exports = (S, T) => {
   const H = require('./_h')(S, T, 15), { Z, A, RE, LI, PL } = H, C = require('./_teil_c')(H, T), { P, shape, line, ell, smooth, clamp } = T;
-  const gl = u => { u = clamp(u); return u * u * (3 - 2 * u); }, RUHT = [.18, .93, 'relax'], E0 = [-2.25, 2.95], GEL = { L: [.1, -.02, 'grip', 0, 'front', undefined, .55], R: [.1, -.02, 'grip', 0, 'front', undefined, .55] };
+  const gl = u => { u = clamp(u); return u * u * (3 - 2 * u); }, RUHT = [.18, .93, 'relax'], E0 = [-2.25, 2.95], GEL = { L: [.1, -.16, 'grip', 0, 'front', undefined, .55], R: [.1, -.16, 'grip', 0, 'front', undefined, .55] };
   // Schiebermuetze in der Hand (WELT, Ursprung = Schirm)
   P.reg('e8c_muetze', c => { shape(c, smooth([[-8, 0], [-30, 14], [-92, 18], [-118, -6], [-96, -40], [-40, -46], [-4, -22]]), '#5a4a3a', { lw: 7, shW: 14 }); shape(c, smooth([[-34, 12], [4, 4], [24, 12], [0, 20], [-30, 20]]), '#4a3c2e', { lw: 6, sh: false }); });
 
@@ -15,7 +15,7 @@ module.exports = (S, T) => {
   // ---------- Leute: feste Plaetze im ganzen Kapitel ----------
   // Die elf (Halbkreis um EDDA, ELF aus sets/fahrten/e8_rummel.py), alle in 2,40 m
   // je [Name, d, e, Startzahl]: d nach rechts, e nach hinten, gesehen vom Zaun (t_fern): so stehen elf Koepfe nebeneinander, Dutt und Krone nicht hinter EDDA
-  const ELF = [['m9', -2.25, -.45, 13], ['m17', -1.95, 1.0, 9], ['m3', -1.6, .1, 3], ['m11', -1.27, 1.5, 6], ['m20', -.92, .5, 2], ['m2', -.6, 1.78, 4], ['m22', .36, 1.85, 16], ['m5', .9, 1.98, 11], ['m12', .85, .6, 1], ['m8', 1.48, 1.82, 5], ['m6', 1.6, .72, 10]].map(([n, d, e, saat]) => { const x = E0[0] + .9 * d + .43 * e, y = E0[1] - .43 * d + .9 * e; return { n, d, welt: [x, y, y > 3.9 && x > -2.2 ? .3 : 0], blick: d < 0 ? -102 - 22 * d : -90 - 24 * d, saat }; }); // hinten auf dem Podest (z .3) schauen sie ueber die vorderen
+  const ELF = [['m9', -2.25, -.45, 13], ['m17', -1.95, 1.0, 9], ['m3', -1.6, .1, 3], ['m11', -1.27, 1.5, 6], ['m20', -.92, .5, 2], ['m2', -.6, 1.78, 4], ['m22', .36, 1.85, 16], ['m5', .9, 1.98, 11], ['m12', .85, .6, 1], ['m8', 1.48, 1.82, 5], ['m6', 1.4, .74, 10]].map(([n, d, e, saat]) => { const x = E0[0] + .9 * d + .43 * e, y = E0[1] - .43 * d + .9 * e; return { n, d, welt: [x, y, y > 3.9 && x > -2.2 ? .3 : 0], blick: d < 0 ? -102 - 22 * d : -90 - 24 * d, saat }; }); // hinten auf dem Podest (z .3) schauen sie ueber die vorderen
   // zweite Schlange vor dem Mandelstand, weit draussen: dort wird geschubst
   const STAND = [['m1', 4.9, 3.1, 70], ['m7', 4.1, 2.75, 40], ['m10', 5.3, 2.2, 95], ['m13', 4.2, 1.7, 60], ['m16', 5.6, 1.25, 110], ['m19', 4.5, .75, 70], ['m23', 5.9, .2, 100]].map(([n, x, y, blick], i) => ({ n, welt: [x + .05 * Math.sin(i * 9), y, 0], blick, saat: i * 3 + 2 }));
   const schubs = (k, L) => L.map((e, i) => { const s = Math.max(0, Math.sin(k.wt * 3.1 + i * 1.7)); return { ...e, welt: [e.welt[0] + .1 * s, e.welt[1] + .13 * s, 0], lean: 7 * s }; });
@@ -23,7 +23,7 @@ module.exports = (S, T) => {
   // Finger vorn ueber dem gelben Rohr (Rohr y 2.6, Oberkante z 1.05): die Rig-Hand liegt dahinter
   const finger = (k, f) => { const a = k.p3(-3, 2.6, 1.02), b = k.p3(-1.5, 2.6, 1.02); for (const [seite, haut] of [['rechts', H.GRAU], ['links', '#7a4a2e']]) { const x = f[seite][0], u = (x - a.x) / (b.x - a.x), y = a.y + (b.y - a.y) * u, m = (a.ppm + b.ppm) / 2 / 400; k.draw(c => { c.save(); c.translate(x, y); c.rotate(Math.atan2(b.y - a.y, b.x - a.x)); c.scale(m, m); shape(c, T.rr(-42, -36, 84, 30, 14), haut, { lw: 4.5, shW: 4 }); for (let i = 0; i < 4; i++) shape(c, T.rr(-40 + i * 20, -27, 21, 42 - Math.abs(i - 1.5) * 4, 10), haut, { lw: 4, shW: 3 }); c.restore(); }); } };
   const menge = (k, L, o = {}, ed = {}) => { let r; H.ruhe(k, L.map(e => ({ ...e, ...o })), E0, { vorn: [{ welt: [...E0, 0], fn: q => (r = edda(q, ed)) }] }); return r; };
-  const leer = (k, buegel = 1) => H.gondel(k, [0, 5, .3], [], { lampe: 'gruen', buegel });
+  const leer = (k, buegel = 1) => H.gondel(k, [.35, 5, .3], [], { lampe: 'gruen', buegel });
   const koschel = (k, o = {}) => A(k, 'koschel', PL.RU.KOSCHEL.welt, -110, { emo: 'smile', arms: { [RE]: [.3, .5, 'open', 0, 'front', undefined, .5], [LI]: RUHT }, ...o });
 
   // ---------- 1 ----------
@@ -56,8 +56,8 @@ module.exports = (S, T) => {
   // ---------- 6 ----------
   P.reg('e8c_buegel', (c, o) => { const { x, y } = o, l = Math.hypot(x, y); c.rotate(Math.atan2(y, x)); line(c, [[0, 0], [l, 0]], 34); line(c, [[0, 0], [l, 0]], 20, '#fff6dc'); for (let i = 40; i < l - 40; i += 100) line(c, [[i, 0], [i + 44, 0]], 20, '#e2453a'); });
   Z(6, 'RU.t_einst', k => { leer(k, NaN); const w = .5, L = ELF.map(e => { const z = blickZu(e); const d = ((e.blick - z + 540) % 360) - 180; return { ...e, blick: [[0, z], [w, z], [w + .7, z + d, 'io']], emo: [[0, 'curious'], [w + .15, 'doest']], arms: 'down', hold: undefined, pitch: 0, tilt: 0, talk: false, noblink: k.t < w }; }); menge(k, L, { schlag: .07 }, { schlag: .07, emo: 'sad', look: [.2, .3] });
-    const r = A(k, 'koscheloben', [1.3, 3.95, 0], 190, { talk: false, emo: [[0, 'smile'], [k.d * .55, 'curious']], arms: { [RE]: [-.1, .12, 'grip', 0, 'front', undefined, .92], [LI]: [.62, .42, 'grip', 0, 'front', undefined, .35] }, hold: { [LI]: H.halt('koschel', 'e8c_muetze', { x: 0, y: 8, s: 1.1 }) }, look: [-.3, 0], lean: [[0, 0], [k.d * .7, -5, 'io']] });
-    const h = k.p3(.45, 4.6, .92), m = h.ppm / 400; k.draw((c, t) => { c.save(); c.translate(h.x, h.y); c.scale(m, m); P.draw(c, 'e8c_buegel', { x: (r.rechts[0] - h.x) / m, y: (r.rechts[1] - h.y) / m }, t); c.restore(); }); // Buegel aufgeschwenkt, liegt in Koschels Hand
+    const r = A(k, 'koscheloben', [1.64, 3.95, 0], 190, { talk: false, emo: [[0, 'smile'], [k.d * .55, 'curious']], arms: { [RE]: [-.1, .12, 'grip', 0, 'front', undefined, .92], [LI]: [.62, .42, 'grip', 0, 'front', undefined, .35] }, hold: { [LI]: H.halt('koschel', 'e8c_muetze', { x: 0, y: 8, s: 1.1 }) }, look: [-.3, 0], lean: [[0, 0], [k.d * .7, -5, 'io']] });
+    const h = k.p3(.8, 4.6, .92), m = h.ppm / 400; k.draw((c, t) => { c.save(); c.translate(h.x, h.y); c.scale(m, m); P.draw(c, 'e8c_buegel', { x: (r.rechts[0] - h.x) / m, y: (r.rechts[1] - h.y) / m }, t); c.restore(); }); // Buegel aufgeschwenkt, liegt in Koschels Hand
   }, { mood: 'spannung', cam: [820, 560, 1.15], off: .2 });
   Z([6, 'Edda'], 'RU.t_geln', k => { const L = ELF.map(e => ({ ...e })), s = k.w('schüttelt'); menge(k, L, {}, { griff: 1, emo: [[0, 'worried'], [s, 'sad']], look: [.5, .1], noblink: true, kopf: 23 * Math.sin(Math.max(0, k.t - s + .1) * 9) * clamp((k.t - s + .1) / .15) * clamp((k.d - k.t) / .3) }); }, { weg: [.3, .8, 'lin'], scharf: [2.6, 4] });
 
@@ -73,7 +73,7 @@ module.exports = (S, T) => {
   Z([7, 'Du'], 'RU.z_du', k => { zaunDu(k, { leucht: undefined, emo: 'sad', look: [k.kf([[0, .5], [.12, -.5], [.28, .4], [.45, -.2], [.7, 0]]), .1], noblink: true, pitch: [[0, -.1], [k.d * .8, .18, 'io']], arms: [[0, { [RE]: LATTE.L, [LI]: RUHT }], [k.d * .45, 'down']] }); k.cam([[0, 960, 510, 1.16], [k.d, 960, 510, 1.2, 'lin']]); abend(k, 1, 1); }, { weg: .55 });
 
   // ---------- 8: leer ----------
-  Z(8, 'RU.d_gel', k => { const D = Math.max(1, k.d); [['m8', -.3, 5.6, .5, .4], ['m12', -4.4, 5.0, -.55, .42], ['m6', -3.4, 5.9, -.3, .55]].forEach(([n, x, y, vx, vy]) => A(k, n, [[0, x, y, 0], [D, x + vx * D, y + vy * D, 0, 'lin']], Math.atan2(vy, vx) * 180 / Math.PI, { talk: false, legs: 'walk', arms: 'walk' })); const q = k.p3(-2.5, 2.6, 1.02); // ein Blatt weht dicht ueber das leere Gelaender
-    k.draw((c, t) => { const u = t / D, x = q.x + (-.75 + 1.5 * u) * q.ppm, y = q.y + (.1 * u - .13 - .07 * Math.sin(t * 4)) * q.ppm; c.save(); c.translate(x, y); c.rotate(t * 2.4); c.scale(q.ppm / 420, q.ppm / 420 * (.4 + .6 * Math.abs(Math.sin(t * 3)))); shape(c, smooth([[-26, 0], [-8, -14], [14, -10], [28, 2], [10, 13], [-10, 11]]), '#c9762e', { lw: 5, sh: false }); c.restore(); });
+  Z(8, 'RU.d_gel', k => { const D = Math.max(1, k.d); [['m8', -.3, 5.6, .5, .4], ['m12', -4.3, 4.7, -.75, .03], ['m6', -3.2, 4.9, -.62, .04]].forEach(([n, x, y, vx, vy]) => A(k, n, [[0, x, y, 0], [D, x + vx * D, y + vy * D, 0, 'lin']], Math.atan2(vy, vx) * 180 / Math.PI, { talk: false, legs: 'walk', arms: 'walk' })); const q = k.p3(-2.5, 2.6, 1.02); // ein Blatt weht dicht ueber das leere Gelaender
+    k.draw((c, t) => { const u = t / D, x = q.x + (-.05 + 1.15 * u) * q.ppm, y = q.y + (.1 * u - .13 - .07 * Math.sin(t * 4)) * q.ppm; c.save(); c.translate(x, y); c.rotate(t * 2.4); c.scale(q.ppm / 420, q.ppm / 420 * (.4 + .6 * Math.abs(Math.sin(t * 3)))); shape(c, smooth([[-26, 0], [-8, -14], [14, -10], [28, 2], [10, 13], [-10, 11]]), '#c9762e', { lw: 5, sh: false }); c.restore(); });
   }, { mood: 'pause', weg: [.2, .6, 'lin'] });
 };
