@@ -46,6 +46,8 @@ module.exports = (H, T) => {
     for (let i = 0; i < 24; i++) { const a = (180 + i * 15 + grad) * Math.PI / 180, q = k.p3(Math.sin(a) * 20.5, 6.9, 22 + Math.cos(a) * 20.5), g = lade(`e8_rad_${v}_gondel_${GF(i, v)}.png`); if (!g) continue; const b = 3.6 * q.ppm, h = b * g.height / g.width; c.drawImage(g, q.x - b / 2, q.y - h / 2 + 1.0 * q.ppm, b, h); } });
   // Figur hinter einer Fensterbank: was unter der Linie a-b (Weltpunkte) liegt, wird wieder von der Kulisse verdeckt
   let kopie = null; const hinterBank = (k, a, b, fn) => { k.draw(c => { const w = c.canvas.width, h = c.canvas.height; if (!kopie || kopie.width !== w || kopie.height !== h) kopie = createCanvas(w, h); const e = kopie.getContext('2d'); e.clearRect(0, 0, w, h); e.drawImage(c.canvas, 0, 0); }); const r = fn(); k.draw(c => { const p = k.p3(...a), q = k.p3(...b); c.save(); c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.lineTo(q.x, q.y + 600); c.lineTo(p.x, p.y + 600); c.closePath(); c.clip(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(kopie, 0, 0); c.restore(); }); return r; };
+  // rote Hundeleine von der Hand einer Figur zu einem Bildpunkt (dx, dy in m von der Hand aus)
+  const schnur = (k, r, seite = 'links', dx = .5, dy = .9) => k.draw(c => { const h = r[seite], m = r.ppm; for (const [d, f] of [[.03, '#2a1468'], [.016, '#e2453a']]) { c.beginPath(); c.moveTo(...h); c.quadraticCurveTo(h[0] + dx * .2 * m, h[1] + dy * .8 * m, h[0] + dx * m, h[1] + dy * m); c.lineWidth = d * m; c.lineCap = 'round'; c.strokeStyle = f; c.stroke(); } });
   const BRILLE = { dx: 62, dy: 8, r: 46, ox: -31 };
-  return { BRILLE, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
+  return { BRILLE, schnur, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
 };
