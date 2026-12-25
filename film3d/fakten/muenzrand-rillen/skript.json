@@ -211,12 +211,6 @@
      "wort": 1,
      "sekunden": 0.4,
      "prompt": "silver coin put on wooden board"
-    },
-    {
-     "name": "klick_trocken",
-     "wort": 3,
-     "sekunden": 0.3,
-     "prompt": "tooth on metal click"
     }
    ]
   },
@@ -229,10 +223,10 @@
    "kamera": "Seitlich, Kamera fährt am Band entlang",
    "sfx": [
     {
-     "name": "papier_schieben",
+     "name": "muenze_rollt",
      "wort": 1,
-     "sekunden": 0.7,
-     "prompt": "thin metal band unrolling"
+     "sekunden": 0.8,
+     "prompt": "coin turning slowly on its edge"
     },
     {
      "name": "boing",
@@ -343,12 +337,6 @@
      "wort": 3,
      "sekunden": 1.0,
      "prompt": "very soft fingertip ticking over ridges"
-    },
-    {
-     "name": "muenze",
-     "wort": 6,
-     "sekunden": 0.4,
-     "prompt": "coin placed on table"
     }
    ]
   },
