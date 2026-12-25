@@ -125,7 +125,7 @@
    "kamera": "Nah von schräg oben, kleiner Ruck beim Hupen",
    "sfx": [
     {
-     "name": "hupe",
+     "name": "autohupe",
      "wort": 1,
      "sekunden": 0.7,
      "prompt": "short friendly car horn honk, clean, close"
@@ -141,13 +141,13 @@
    "kamera": "Schnelle Fahrt vom Handrücken nach unten in den Querschnitt",
    "sfx": [
     {
-     "name": "aufschnitt",
+     "name": "whoosh",
      "wort": 1,
      "sekunden": 0.6,
      "prompt": "smooth mechanical slice open whoosh"
     },
     {
-     "name": "metall_dose",
+     "name": "klick_trocken",
      "wort": 6,
      "sekunden": 0.5,
      "prompt": "small metal canister settling with a light ominous tick"
@@ -163,7 +163,7 @@
    "kamera": "Seitliche Totale, Kamera stoppt hart mit dem Auto",
    "sfx": [
     {
-     "name": "aufprall",
+     "name": "auto_aufprall",
      "wort": 1,
      "sekunden": 1.2,
      "prompt": "car front crumple impact, heavy metal crunch, no screams"
@@ -179,13 +179,13 @@
    "kamera": "Makro auf den Sensor, dann Mitfahrt mit dem Lichtpunkt",
    "sfx": [
     {
-     "name": "sensor_tick",
+     "name": "klick_trocken",
      "wort": 4,
      "sekunden": 0.3,
      "prompt": "tiny precise electronic tick"
     },
     {
-     "name": "strom_lauf",
+     "name": "nerv_zap",
      "wort": 7,
      "sekunden": 0.7,
      "prompt": "fast electric zip along wire"
@@ -201,13 +201,13 @@
    "kamera": "Makro frontal auf den Schnitt, langsam näher",
    "sfx": [
     {
-     "name": "zuendung",
+     "name": "airbag_knall",
      "wort": 2,
      "sekunden": 0.4,
      "prompt": "sharp small pyrotechnic snap"
     },
     {
-     "name": "abbrand",
+     "name": "gas_strahl",
      "wort": 5,
      "sekunden": 0.9,
      "prompt": "rapid intense fizzing burn inside metal can, muffled"
@@ -223,7 +223,7 @@
    "kamera": "Kamera fliegt mit dem Gas durch das Sieb nach oben",
    "sfx": [
     {
-     "name": "gas_stroemt",
+     "name": "gas_strahl",
      "wort": 2,
      "sekunden": 1.2,
      "prompt": "high pressure gas rushing through metal mesh, bright hiss"
@@ -239,7 +239,7 @@
    "kamera": "Nah frontal, Kamera weicht zurück",
    "sfx": [
     {
-     "name": "abdeckung_riss",
+     "name": "naht_reissen",
      "wort": 2,
      "sekunden": 0.6,
      "prompt": "plastic cover tearing open with a punchy snap and fabric burst"
@@ -255,13 +255,13 @@
    "kamera": "Seitlich, Kamera zieht mit dem wachsenden Sack zurück",
    "sfx": [
     {
-     "name": "airbag_fuellt",
+     "name": "airbag_knall",
      "wort": 0,
      "sekunden": 1.3,
      "prompt": "slow motion airbag inflating, deep fabric whoomp"
     },
     {
-     "name": "uhr_ping",
+     "name": "klick_trocken",
      "wort": 7,
      "sekunden": 0.3,
      "prompt": "stopwatch click ping"
@@ -277,13 +277,13 @@
    "kamera": "Extreme Nahaufnahme, ganz leichte Fahrt",
    "sfx": [
     {
-     "name": "lid_zeitlupe",
+     "name": "matsch_weich",
      "wort": 1,
      "sekunden": 1.0,
      "prompt": "slow motion eyelid blink, soft comic squish"
     },
     {
-     "name": "uhr_ende",
+     "name": "ping_glas",
      "wort": 4,
      "sekunden": 0.3,
      "prompt": "stopwatch ding"
@@ -299,13 +299,13 @@
    "kamera": "Halbe Umkreisung von der Fahrerseite nach hinten, Stopp auf den Löchern",
    "sfx": [
     {
-     "name": "umkreisung",
+     "name": "whoosh",
      "wort": 0,
      "sekunden": 0.6,
      "prompt": "smooth camera whoosh"
     },
     {
-     "name": "gas_loecher",
+     "name": "gas_strahl",
      "wort": 4,
      "sekunden": 0.8,
      "prompt": "two small vents releasing air, soft double hiss"
@@ -321,13 +321,13 @@
    "kamera": "Seitlich halbnah in Zeitlupe",
    "sfx": [
     {
-     "name": "kopf_auf_stoff",
+     "name": "dumpf_weich",
      "wort": 3,
      "sekunden": 0.6,
      "prompt": "soft heavy thud into inflated fabric cushion, slow motion"
     },
     {
-     "name": "gas_raus",
+     "name": "gas_strahl",
      "wort": 8,
      "sekunden": 1.0,
      "prompt": "air rushing out of cushion, strong exhale"
@@ -343,13 +343,13 @@
    "kamera": "Langsames Heranfahren auf Kopf und Stoff",
    "sfx": [
     {
-     "name": "einsinken",
+     "name": "druck_welle",
      "wort": 1,
      "sekunden": 0.9,
      "prompt": "cushion slowly deflating under weight, soft"
     },
     {
-     "name": "abprall_boing",
+     "name": "boing",
      "wort": 8,
      "sekunden": 0.5,
      "prompt": "light comic rubber boing, distant"
@@ -365,7 +365,7 @@
    "kamera": "Halbnah, dann schnelle Fahrt auf die Hand, gleicher Ausschnitt wie s1",
    "sfx": [
     {
-     "name": "sack_pfft",
+     "name": "quietschen",
      "wort": 6,
      "sekunden": 0.8,
      "prompt": "flat airbag squeezed, tiny sad deflating squeak, comic"

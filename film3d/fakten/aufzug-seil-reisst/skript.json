@@ -94,13 +94,13 @@
    "kamera": "Halbtotale, Lena und Seile gleichzeitig im Bild, langsam heran; auf 'reißt' schneller Schub nach oben zum Seil",
    "sfx": [
     {
-     "name": "taste",
+     "name": "taste_klick",
      "wort": 4,
      "sekunden": 0.4,
      "prompt": "single elevator button click with soft chime, close"
     },
     {
-     "name": "seilriss",
+     "name": "seil_reisst",
      "wort": 8,
      "sekunden": 1.0,
      "prompt": "thick steel cable snapping under tension with metallic whip crack"
@@ -116,7 +116,7 @@
    "kamera": "Nah, langsame Fahrt an den Seilen entlang",
    "sfx": [
     {
-     "name": "saiten",
+     "name": "spannung_knarren",
      "wort": 7,
      "sekunden": 1.0,
      "prompt": "four taut steel cables humming one after another, low metallic twang"
@@ -132,13 +132,13 @@
    "kamera": "Totale, Kamera fällt etwas verzögert mit",
    "sfx": [
     {
-     "name": "vier_risse",
+     "name": "seil_reisst",
      "wort": 1,
      "sekunden": 0.8,
      "prompt": "four steel cables snapping almost at once, sharp metallic cracks"
     },
     {
-     "name": "fall",
+     "name": "aufzug_faellt",
      "wort": 2,
      "sekunden": 1.4,
      "prompt": "heavy elevator cabin dropping, rushing air whoosh and rail rattle"
@@ -154,7 +154,7 @@
    "kamera": "Startet unten an der Kabine, wo das Seil am Hebel sitzt, fährt am Seil hoch bis zum Rad",
    "sfx": [
     {
-     "name": "rad_dreht",
+     "name": "rad_surrt",
      "wort": 3,
      "sekunden": 1.6,
      "prompt": "small metal pulley wheel spinning faster and faster, rising whir"
@@ -170,13 +170,13 @@
    "kamera": "Makro frontal, kleiner Ruck beim Einrasten",
    "sfx": [
     {
-     "name": "gewichte",
+     "name": "whoosh",
      "wort": 4,
      "sekunden": 0.5,
      "prompt": "two metal weights swinging outward, quick metallic swish"
     },
     {
-     "name": "einrasten",
+     "name": "stahl_schlag",
      "wort": 8,
      "sekunden": 0.6,
      "prompt": "heavy ratchet locking hard, loud steel clunk"
@@ -192,13 +192,13 @@
    "kamera": "Halbnah, Kamera bleibt auf Höhe der Seilmarkierung stehen",
    "sfx": [
     {
-     "name": "seil_straff",
+     "name": "spannung_knarren",
      "wort": 2,
      "sekunden": 0.6,
      "prompt": "thin steel rope pulled taut, creaking tension"
     },
     {
-     "name": "rutschen",
+     "name": "aufzug_faellt",
      "wort": 5,
      "sekunden": 1.0,
      "prompt": "metal cabin sliding down guide rails, rumbling"
@@ -214,7 +214,7 @@
    "kamera": "Nah, leichte Bewegung mit dem Hebel nach oben",
    "sfx": [
     {
-     "name": "hebel",
+     "name": "stahl_schlag",
      "wort": 4,
      "sekunden": 0.5,
      "prompt": "solid steel lever swinging up with a mechanical clack"
@@ -230,7 +230,7 @@
    "kamera": "Makro-Schnittbild, langsam näher, beim Stopp kurzes Wackeln",
    "sfx": [
     {
-     "name": "bremse",
+     "name": "metall_bremse",
      "wort": 2,
      "sekunden": 1.5,
      "prompt": "steel wedges clamping onto rail, screeching metal brake ending in a heavy stop"
@@ -246,7 +246,7 @@
    "kamera": "Untersicht, langsame Fahrt nach oben",
    "sfx": [
     {
-     "name": "halle",
+     "name": "amb_cafe",
      "wort": 0,
      "sekunden": 2.5,
      "prompt": "large 19th century exhibition hall ambience, murmuring crowd, creaking wooden hoist"
@@ -262,7 +262,7 @@
    "kamera": "Ganz nah, kurzer Ruck beim Schlag",
    "sfx": [
     {
-     "name": "axt",
+     "name": "seil_reisst",
      "wort": 4,
      "sekunden": 0.7,
      "prompt": "axe chopping through thick taut rope, fibers snapping"
@@ -278,7 +278,7 @@
    "kamera": "Halbtotale, fällt mit der Plattform mit und stoppt hart, danach kleiner Schub auf Federende und Zähne",
    "sfx": [
     {
-     "name": "feder",
+     "name": "stahl_schlag",
      "wort": 1,
      "sekunden": 0.6,
      "prompt": "leaf spring releasing and iron pawls catching wooden ratchet teeth, loud clack"

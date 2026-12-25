@@ -102,13 +102,13 @@
    "kamera": "Nah auf Gesicht und Eis, auf 'sticht' kurzer Schub nach vorn.",
    "sfx": [
     {
-     "name": "biss",
+     "name": "eis_biss",
      "wort": 1,
      "sekunden": 0.5,
      "prompt": "crisp bite into soft ice cream, close up"
     },
     {
-     "name": "stich",
+     "name": "ping_glas",
      "wort": 6,
      "sekunden": 0.5,
      "prompt": "short sharp comedic icy sting, high glassy ping"
@@ -124,13 +124,13 @@
    "kamera": "Fahrt vom ganzen Kopf in den Mundraum.",
    "sfx": [
     {
-     "name": "schnitt_auf",
+     "name": "whoosh",
      "wort": 0,
      "sekunden": 0.6,
      "prompt": "soft satisfying slice and slide open whoosh"
     },
     {
-     "name": "frost",
+     "name": "schimmer",
      "wort": 5,
      "sekunden": 0.9,
      "prompt": "ice crackling softly as frost spreads"
@@ -146,7 +146,7 @@
    "kamera": "Makro, langsame Seitwärtsfahrt am Hauptgefäß entlang.",
    "sfx": [
     {
-     "name": "zuziehen",
+     "name": "gummi_spannen",
      "wort": 1,
      "sekunden": 0.9,
      "prompt": "rubber tube squeezing tight, low creak"
@@ -162,7 +162,7 @@
    "kamera": "Blick ins Gefäß hinein, kurzer Ruck zurück beim Aufspringen.",
    "sfx": [
     {
-     "name": "aufspringen",
+     "name": "plopp_hohl",
      "wort": 2,
      "sekunden": 0.7,
      "prompt": "sudden elastic pop followed by fast liquid rush"
@@ -178,7 +178,7 @@
    "kamera": "Nah am Nerv, die Kamera folgt dem ersten Impuls.",
    "sfx": [
     {
-     "name": "nervenimpuls",
+     "name": "nerv_zap",
      "wort": 4,
      "sekunden": 0.8,
      "prompt": "electric zap pulses travelling along a wire, cartoonish"
@@ -194,13 +194,13 @@
    "kamera": "Halbnah, langsame Drehung um etwa zwanzig Grad.",
    "sfx": [
     {
-     "name": "leuchten_eins",
+     "name": "ping_glas",
      "wort": 6,
      "sekunden": 0.4,
      "prompt": "soft glowing blip, low note"
     },
     {
-     "name": "leuchten_zwei",
+     "name": "ping_glas",
      "wort": 10,
      "sekunden": 0.4,
      "prompt": "soft glowing blip, higher note"
@@ -216,7 +216,7 @@
    "kamera": "Kamera fährt mit dem Impuls auf den Knoten zu.",
    "sfx": [
     {
-     "name": "impuls_ankunft",
+     "name": "nerv_zap",
      "wort": 1,
      "sekunden": 0.6,
      "prompt": "fast zip into a soft thud"
@@ -232,7 +232,7 @@
    "kamera": "Kopf im Profil, auf 'Adresse' schneller Schwenk vom Gaumen zur Stirn.",
    "sfx": [
     {
-     "name": "falscher_stempel",
+     "name": "handy_ablegen",
      "wort": 3,
      "sekunden": 0.5,
      "prompt": "rubber stamp hitting paper, slightly wrong comedic tone"
@@ -248,13 +248,13 @@
    "kamera": "Mundraum groß, leichte Fahrt von unten.",
    "sfx": [
     {
-     "name": "zunge_druck",
+     "name": "matsch_weich",
      "wort": 5,
      "sekunden": 0.5,
      "prompt": "soft wet squish press"
     },
     {
-     "name": "aufwaermen",
+     "name": "schimmer",
      "wort": 7,
      "sekunden": 0.9,
      "prompt": "gentle warm shimmer rising"
@@ -286,7 +286,7 @@
    "kamera": "Leichte Aufsicht, Fahrt von links nach rechts.",
    "sfx": [
     {
-     "name": "zaehlen",
+     "name": "klick_reihe",
      "wort": 3,
      "sekunden": 1.6,
      "prompt": "rapid soft wooden ticks counting up"
@@ -302,7 +302,7 @@
    "kamera": "Gleicher Ausschnitt wie Einstellung eins, langsame Fahrt nach vorn.",
    "sfx": [
     {
-     "name": "naechster_bissen",
+     "name": "einatmen",
      "wort": 5,
      "sekunden": 0.6,
      "prompt": "anticipating inhale and tiny cartoon riser"

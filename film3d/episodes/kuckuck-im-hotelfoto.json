@@ -646,15 +646,7 @@
      ]
     }
    ],
-   "sfx": [
-    {
-     "name": "tuerklingel",
-     "line": "l18",
-     "word": 1,
-     "prompt": "apartment door bell, single ding dong, from the next room",
-     "secs": 1.4
-    }
-   ],
+   "sfx": [],
    "note": "Jonas in der Wohnung der Nachbarin, eng und dunkel gefilmt, damit sie nicht wie Lenas Wohnung aussieht. Nach dem letzten Wort klingelt es, sein Lächeln kippt."
   },
   {
@@ -674,6 +666,12 @@
     }
    },
    "sfx": [
+    {
+     "name": "tuerklingel",
+     "at": 0.6,
+     "prompt": "apartment door bell, single ding dong, from the next room",
+     "secs": 1.4
+    },
     {
      "name": "tuer_auf",
      "line": "l19",
