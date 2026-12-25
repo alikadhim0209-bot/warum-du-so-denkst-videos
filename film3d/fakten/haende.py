@@ -7,7 +7,7 @@ How hands are found: (1) meshes with the finger bones of the kit as vertex group
 What is ignored: the arm's own sleeve, things completely inside a hand (bones of a glass hand), glow / air / gas, objects with  o['durch'] = 1  (things that MAY go through a hand, e.g. a needle).
 What the numbers mean (mm at the size of a real hand, whatever the scale of the scene):
  TIEFE   how far skin is inside a thing or a thing inside the skin. up to 2 = pressed on, fine; 2-4 = look at it; above 4 = visible, repair it.
- eigen   the same against the own body, own clothes and own other hand (soft: above 8 = look).
+ eigen   the same against the own body, own clothes and own other hand (soft: above 12 = look; hands resting beside a coat measure up to 11).
  SPALT   for a thing that is held (attached with motion.attach, or thumb and a finger next to it): air under the closest finger / the thumb. above 3 = the thing floats.
 Repair: lib/props_hand.py greifen(..) and motion.attach close the fingers onto the surface by themselves, see docs in those files."""
 import sys, os, json, math, subprocess, time, re, traceback
@@ -15,7 +15,7 @@ HIER = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HIER);
 for p in (HIER, ROOT, ROOT+'/lib'):
     if p not in sys.path: sys.path.insert(0, p)
 import numpy as np
-SOLL, ROT, EIGEN, LUFT = 2., 4., 8., 3.                 # limits in mm
+SOLL, ROT, EIGEN, LUFT = 2., 4., 12., 3.                 # limits in mm
 FN = {1: 'Daumen', 2: 'Zeige', 3: 'Mittel', 4: 'Ring', 5: 'Klein', 0: 'Handteller'}
 RX = re.compile(r'^(finger[1-5]-[1-3]|wrist|metacarpal[1-4])\.([LR])$'); ARM = ('finger', 'wrist', 'metacarpal', 'lowerarm', 'upperarm', 'clavicle', 'shoulder')
 NAME = re.compile(r'^(l_|r_|linke_?|rechte_?)?(hand|finger|daumen|faust)(?!y|tuch|lauf|tasche|griff|schrift|werk|muenz|hut|abdruck|ring)', re.I)
