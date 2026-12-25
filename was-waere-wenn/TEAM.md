@@ -1,6 +1,7 @@
 # Arbeiten im Team: mehrere Chats bauen eine Folge
 
 Ali schaut nicht zu: keine Rückfragen, selbst entscheiden, Deutsch, kurze Meldungen.
+Bleibt doch eine Frage offen: erst die Leitung fragen, die Leitung den Hauptchat, nie Ali direkt. Nur was allein Ali erlauben kann (Geld, Veröffentlichen, Löschen, Zugänge), sammelt der Hauptchat und fragt ihn in einer kurzen Nachricht. Ohne sein Ja bleibt es liegen.
 
 ## Rollen
 - **Leitung (Teil A)** je Folge: Skript, Stimmen, `timeline.json`, `cast.js`, gemeinsame Kulissen, eigene Kapitel, am Ende Ton, Thumbnails, Texte und Schlusskontrolle.
