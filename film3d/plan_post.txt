@@ -50,3 +50,5 @@
 2027-01-01 15:00 goat greifautomat-kralle 0fd2c33d4bf0a094e8bbdc081aeb860284c6acaf fakt
 2026-12-31 08:00 psyche gummihand 87aa5cbf8b1d599884735fc9b5cba6e7ef092f78 fakt
 2027-01-02 09:00 goat cent-verdoppeln 8cad35a9d393ba28274955326205e54c5767dc87 fakt
+2027-01-02 15:00 goat muenzrand-rillen 8d0f16e1e5e4a7edd0f7c2564f1ae5da438e587d fakt
+2027-01-03 09:00 goat leerverkauf-fahrrad f066877007119d1fff7faa0902d19e01ba53c7ac fakt
