@@ -29,6 +29,7 @@ def build_set(s):
     if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
     scr = s.get('screen')
     if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
+    if s.get('names') and 'name' in inspect.signature(m.build).parameters: k['name'], k['name2'] = s['names']      # door plates of the set 'flur'
     return m, m.build(s['variant'], **k)
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
@@ -66,7 +67,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]], sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else []), sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
@@ -100,7 +101,7 @@ def plates(e, only, res=720, spp=24):
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
         k = key_of(s)
         if os.path.exists(f'{W}/plates/{k}.json') and not FORCE: continue
-        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen'))), {})[k] = s
+        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ()), {})[k] = s
     for g, D in G.items():
         common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
         exp = grade(sc, next(iter(D.values())), S.get('exposure', 0)); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
