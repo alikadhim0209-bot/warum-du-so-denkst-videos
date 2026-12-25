@@ -22,6 +22,13 @@ def durchsicht():
             o.visible_camera = False
 
 
+def freie_seite():                                       # Moebel dicht vor der Kamera rechts (nur fuer die Kamera weg)
+    bpy.context.view_layer.update()
+    for o in bpy.context.scene.objects:
+        if o.type in ('MESH', 'CURVE', 'FONT') and grenzen(o)[0][0] > 1.7:
+            o.visible_camera = False
+
+
 if AN9:
     F('l_tot', (2.7, -2.9, 1.65), (-1.4, .9, 1.05), 26, .5, 0, _l)
     F('l_wand', (.6, -.9, 1.45), (-3.4, .7, 1.2), 28, None, 0, ())
@@ -30,4 +37,5 @@ else:
     F('f_sofa', (.7, -1.6, 1.2), (-.8, 1.9, .95), 30, .4, 0, _f[:1])
     F('f_film', (-.95, -1.15, 1.2), (-.02, -3.57, .98), 34, .2, 0, ())
     F('f_prof', (3.25, -.6, 1.35), (-.6, -.9, 1.0), 22, .3, 1, _f)
+    F('f_e9b_prof', (3.25, -1.0, 1.35), (-.6, -1.25, 1.0), 22, None, 0, _f, freie_seite)          # allein rechnen! 10 Z10 bis 12: wie f_prof, aber der ganze Fernseher im Bild (Teil B)
     F('f_tv', (-.45, 3.2, 1.5), (0, -3.5, .95), 34, .3, 1, [_f[0], P(WIEBKE, -.3, -.6)], durchsicht)          # zuletzt: Rueckwand fuer die Kamera unsichtbar
