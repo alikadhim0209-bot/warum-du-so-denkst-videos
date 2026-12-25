@@ -188,7 +188,7 @@ def rahmenmat(name):
     if name in kern._M: return kern._M[name]
     m = mat(name, '#e4eaf0', .32, lack=.4); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; tc = N('ShaderNodeTexCoord'); sp = N('ShaderNodeSeparateXYZ'); L(tc.outputs['Object'], sp.inputs[0]); g = regler(m, 'glut'); h = regler(m, 'hoehe', .8); s = N('ShaderNodeMath'); s.operation = 'SUBTRACT'; L(sp.outputs[2], s.inputs[0]); L(h.outputs[0], s.inputs[1]); a = N('ShaderNodeMath'); a.operation = 'ABSOLUTE'; L(s.outputs[0], a.inputs[0]); r = N('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'; r.inputs[1].default_value = .0; r.inputs[2].default_value = .17; r.inputs[3].default_value = 1; r.inputs[4].default_value = 0; L(a.outputs[0], r.inputs[0]); u = N('ShaderNodeMath'); u.operation = 'MULTIPLY'; L(r.outputs[0], u.inputs[0]); L(g.outputs[0], u.inputs[1]); u2 = N('ShaderNodeMath'); u2.operation = 'MULTIPLY'; u2.inputs[1].default_value = .55; L(u.outputs[0], u2.inputs[0]); L(u2.outputs[0], pb(m).inputs['Emission Strength']); pb(m).inputs['Emission Color'].default_value = (*rgb('#ff7208'), 1); gm = N('ShaderNodeMix'); gm.data_type = 'RGBA'; gm.inputs[6].default_value = (*rgb('#e4eaf0'), 1); gm.inputs[7].default_value = (*rgb('#e04a00'), 1); L(u.outputs[0], gm.inputs[0]); L(gm.outputs[2], pb(m).inputs['Base Color']); return m
 def rotlicht(name):
-    m = mat(name, '#c80d14', .14, lack=.8); pb(m).inputs['Emission Color'].default_value = (*rgb('#ff1208'), 1); g = regler(m, 'an', .05); m.node_tree.links.new(g.outputs[0], pb(m).inputs['Emission Strength']); return m
+    m = mat(name, '#7a070c', .14, lack=.6); pb(m).inputs['Emission Color'].default_value = (*rgb('#ff1208'), 1); g = regler(m, 'an', .05); m.node_tree.links.new(g.outputs[0], pb(m).inputs['Emission Strength']); return m
 def schranke(x=0., y=0., dreh_=0., offen=0, name='a'):
     """offen: +1 / -1 = side (x) on which the cover can come off; returns dict g (group), deckel, kupfer (material), rahmen (material), rot (material)"""
     P = ring(.39, .075, 1.57, .05, .13); rm = rahmenmat('rahmen_'+name); O = []; w = .030; t = .025; i = .0065; s = offen or 1; R = {}
@@ -205,7 +205,7 @@ def schranke(x=0., y=0., dreh_=0., offen=0, name='a'):
 def alarm(S, f0, N, takt=9, licht=None, stark=.80):
     """the red lamps blink from f0 on"""
     L = []
-    for s in S: regle(s['rot'], 'an', [(1, .05)]+[(f0+i*takt//2, stark if i % 2 == 0 else .3) for i in range(int((N-f0)*2/takt)+2)], 'ruck')
+    for s in S: regle(s['rot'], 'an', [(1, .02)]+[(f0+i*takt//2, stark if i % 2 == 0 else .02) for i in range(int((N-f0)*2/takt)+2)], 'ruck')
     if licht: key(licht.data, 'energy', [(1, 0.)]+[(f0+i*takt//2, licht['e'] if i % 2 == 0 else 0.) for i in range(int((N-f0)*2/takt)+2)], 'ruck')
 # ------------------------------------------------------------------ waves
 def wellenmat(name, farbe, rand='#ffffff', fuell=.22, k=1.6):
