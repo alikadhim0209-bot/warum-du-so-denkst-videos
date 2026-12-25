@@ -1030,7 +1030,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "schild",
     "variant": "tag",
