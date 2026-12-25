@@ -354,7 +354,7 @@
     }
    ],
    "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena. Es geht um ihr ganzes Geld.",
-   "camera": [
+   "kamera": [
     [
      -1.95,
      -1.55,
@@ -365,7 +365,7 @@
      -0.24,
      0.95
     ],
-    30,
+    2.091,
     5.6
    ]
   },
@@ -450,7 +450,7 @@
     }
    ],
    "note": "Ruth lügt schlecht: Beim Antworten wandert ihr Blick hinunter zum Handy.",
-   "camera": [
+   "kamera": [
     [
      0.15,
      0.45,
@@ -461,7 +461,7 @@
      -0.98,
      1.08
     ],
-    72,
+    0.692,
     4
    ]
   },
@@ -672,7 +672,7 @@
     }
    ],
    "note": "Die leise Geste, die alles kippt: Der Fremde steht neben Ruth, Handfläche nach oben, ohne ein Wort.",
-   "camera": [
+   "kamera": [
     [
      0.05,
      0.52,
@@ -683,7 +683,7 @@
      -1.08,
      1.13
     ],
-    31,
+    2.177,
     4
    ]
   },
@@ -733,7 +733,7 @@
     }
    ],
    "note": "Ruth ringt mit sich. Dann reicht sie dem Fremden das Handy.",
-   "camera": [
+   "kamera": [
     [
      -1.0,
      0.42,
@@ -744,7 +744,7 @@
      -0.88,
      0.97
     ],
-    42,
+    1.21,
     4
    ]
   },
@@ -962,7 +962,11 @@
      "look": "karim",
      "prop": {
       "kind": "geld",
-      "hand": "R"
+      "hand": "R",
+      "data": {
+       "betrag": 100,
+       "scheine": 9
+      }
      },
      "beats": [
       {
@@ -1008,7 +1012,25 @@
        "emotion": "geruehrt",
        "look": "karim"
       }
-     ]
+     ],
+     "prop": {
+      "kind": "handy",
+      "hand": "tisch",
+      "at": [
+       0.0,
+       0.7
+      ],
+      "dreh": 0,
+      "flach": 1,
+      "graphic": {
+       "kind": "anruf",
+       "data": {
+        "name": "Unbekannte Nummer",
+        "zeit": "54:19",
+        "status": "Lautsprecher an"
+       }
+      }
+     }
     },
     {
      "key": "karim",
@@ -1040,7 +1062,7 @@
     }
    ],
    "note": "Ruth antwortet dem Betrüger auf seine allererste Frage. Zuerst Blick zum Handy, dann hoch zu Karim, der neben ihr steht. Schleife zu Bild 1.",
-   "camera": [
+   "kamera": [
     [
      -1.0,
      1.0,
@@ -1051,7 +1073,7 @@
      -1.05,
      1.13
     ],
-    31,
+    2.249,
     4
    ]
   }
