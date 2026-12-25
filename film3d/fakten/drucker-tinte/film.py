@@ -95,6 +95,7 @@ def s5(t):          # one litre against a tower of coins
     jedesbild(turm)
     kamera([(1, (.3, -5.9, 2.4), (X+.10, 0, .52)), (li, (.45, -7.2, 2.6), (-.12, 0, .72)), (ta, (.45, -8.2, 2.9), (.02, 0, .95)), (t.N, (.40, -9.6, 3.2), (.05, 0, 1.55))], 58)
 def s6(t):          # the printer is the bait
+    CL = eval(os.environ.get('CL', '(0, -14, 0)')); AZ = float(os.environ.get('AZ', '.13'))      # height of the reaching hands
     studio(s=1.1, mitte=(0, -.1, 1.75), key=.85, fuell=.8); tr, ko = t.wort('Trick'), t.wort('Köder'); import motion as Mo; from actors import eyes
     D = drucker(ablage=False); g = D['g']; bpy.context.view_layer.update(); H = angelhaken(); a = Matrix.Translation((0, 0, 0)); K = math.radians(9)
     g.rotation_euler = (K, 0, 0); S = Matrix.Rotation(K, 3, 'X') @ E_((0, -1.72, .52)); H.location = (0, 0, 0); g.location = E_((0, .36, -.02))-S; sn = schlauch([(0, 0, 2.42), (0, 0, 14)], .018, mat('schnur', '#ffffff', .4, leucht=.3)); G = gruppe([H, g, sn], (0, 0, 0), 'angel'); G.scale = (.1,)*3
@@ -103,8 +104,9 @@ def s6(t):          # the printer is the bait
         z = 1.885+.55*(1-rampe(f, -8, 13))+.05*feder(f, 13, 6, .6)+.03*math.sin(f*.21); 
         if f > ko+2: z += .150*rampe(f, ko, ko+4)+.030*feder(f, ko+4, 4, 1.5)
         P_ = E_((0, -.12, z)); sw = math.radians(7)*math.sin(f*.24)*(1-.6*rampe(f, ko, ko+4)); G.rotation_euler = (0, sw, math.radians(12)*math.sin(f*.13+.6)); G.location = P_
-    jedesbild(bew); sp = lambda q, z: dict(space='sh', at=(q, -.22, z), dir=(-.12, -.30, 1), palm=(-1, -.1, .1), pole=(.8, -.2, -.6), curl=(20, 26, 32, 38), thumb=(8, 14, 16), thumb_in=10, joints=(1., 1.1, .8), spread=1)
-    Mo.set_pose(h, 'steht', 0, head=(-16, 0, 0)); Mo.set_pose(h, 'steht', ko-3, 6, head=(-20, 0, 0), arm_L=sp(.0, .315), arm_R=sp(.0, .300)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', tr+8, 1.3); Mo.look(h, (0, -.25, 1.95), 0)
+    kr = h.parts['shirtcollar']; kr.hide_render = kr.hide_viewport = True      # raised arms push the shirt collar into the neck: pullover only in this shot
+    jedesbild(bew); sp = lambda q, z: dict(space='sh', at=(q, -.30, z), dir=(-.10, -.38, 1), palm=(-1, -.1, .1), pole=(.8, -.2, -.6), curl=(20, 26, 32, 38), thumb=(8, 14, 16), thumb_in=10, joints=(1., 1.1, .8), spread=1)
+    Mo.set_pose(h, 'steht', 0, head=(-16, 0, 0)); Mo.set_pose(h, 'steht', ko-3, 6, head=(-20, 0, 0), clav=CL, arm_L=sp(.02, AZ), arm_R=sp(.02, AZ-.012)); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', tr+8, 1.3); Mo.look(h, (0, -.25, 1.95), 0)
     z0 = h.rig.location.z; key(h.rig, 'location', [(1, z0), (ko-4, z0), (ko-1, z0-.03), (ko+4, z0+.06), (t.N, z0+.05)], 'weich', 2)
     kamera([(1, (.10, -2.05, 1.72), (0, 0, 1.70)), (ko-2, (.06, -1.95, 1.72), (0, 0, 1.70)), (t.N, (-.04, -1.98, 1.74), (0, 0, 1.735))], 62)
 def s7(t):          # cheap, sometimes at a loss: it spits out coins
@@ -202,7 +204,7 @@ def griffhand(x, y, z):       # Karim's right index finger pushes the cartridge 
     return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'hand')
 def s11(t):         # blue goes in, now yellow is missing; last picture leads back to the first one
     import motion as Mo; from _poses import POSES
-    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); LE = eval(os.environ.get('LE', '(37, 4, -7)')); zimmer(); raum = set(bpy.data.objects)
+    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); OF = eval(os.environ.get('OF', '(-.004, -.0150, 0)')); AT = eval(os.environ.get('AT', '(-.055, -.330, .015)')); LE = eval(os.environ.get('LE', '(37, 4, -7)')); zimmer(); raum = set(bpy.data.objects)
     aus = ruckweise([(1, 1.55), (dr+3, 1.55), (dr+10, 1.85), (200, 1.85)]); D = tischdrucker([(1, 'blau'), (dr+1, 'druckt'), (ge, 'gelb')], aus, schacht=True); L0 = E_((0, -.02, .741))
     kl = [box((.270, .190, .0012), (0, .006, .9013), hell(), .002), box((.06, .005, .003), (0, -.082, .9015), hell(), .0012)]; zeigen(kl, [(1, True), (C, False), (Z, True)])
     kp = [box((.270, .190, .004), (0, .108, .996), hell(), .002)]; kp[0].rotation_euler = (math.radians(82), 0, 0); X = [-.078, -.026, .026, .078]; py = L0.y-.040; zt = .741+.171
@@ -212,7 +214,7 @@ def s11(t):         # blue goes in, now yellow is missing; last picture leads ba
     zeigen(kp+hs, [(1, False), (C, True), (Z, False)])
     ruetteln(D['g'], lambda f: 1. if dr+3 < f < dr+10 else 2.2*feder(f, ge+10, 3, 1.) if f >= ge+10 else 0, L0, .0016, t.N)
     if not OHNE:
-        vor = set(bpy.data.objects); h, e, Mo = karim_sitzt(t, .42); p = patrone('blau'); p.data.transform(Matrix.Rotation(pi, 4, 'Z') @ Matrix.Translation((0, 0, -.42))); p.scale = (.125,)*3; Mo.attach(h, p, 'R', 'klein'); a = {**POSES['haelt_hoch']['arm_R'], 'at': (-.055, -.300, .070)}
+        vor = set(bpy.data.objects); h, e, Mo = karim_sitzt(t, .42); p = patrone('blau'); p.data.transform(Matrix.Translation((0, 0, -min(v.co.z for v in p.data.vertices)))); p.scale = (.125,)*3; Mo.attach(h, p, 'R', 'offen', fingers=False, offset=OF); a = {**POSES['hand_offen']['arm_R'], 'at': AT, 'dir': (.10, -.97, .06), 'palm': (0, .06, 1), 'curl': (6, 7, 9, 12), 'spread': 2}      # stands on the open palm
         Mo.set_pose(h, 'haelt_hoch', 0, arm_R=a, head=(-3, 0, 5)); Mo.set_pose(h, 'haende_tisch', C+2, 4, table=.74); Mo.set_pose(h, 'haende_tisch', ge+3, 8, table=.74, lean=LE[0], neck=(LE[1], 0, 0), head=(LE[2], 0, 0)); Mo.emotion(h, 'strahlt', 0, 1.25); Mo.emotion(h, 'geschockt', Z-3, 1.2); Mo.emotion(h, 'traurig', ge+6, 1.2); Mo.look(h, (0, -3, e[2]), 0); Mo.look(h, (0, -.2, .86), Z-4); Mo.look(h, None, ge+4)
         k = [o for o in bpy.data.objects if o not in vor and o.type != 'EMPTY' and not o.hide_render]; zeigen(k, [(1, True), (C, False), (Z, True)]); zeigen(p, [(1, True), (C, False)])
     cam = kamera([(1, (.05, -.98, 1.20), (-.035, .02, 1.10)), (C-1, (.03, -.86, 1.19), (-.035, .02, 1.11))], 50, hand=.3); sprung(cam, C, Z-1, ((.13, -.62, 1.22), (-.012, -.075, .885)), 50, ((.09, -.56, 1.16), (-.005, -.09, .865))); sprung(cam, Z, t.N, ((.05, -1.05, 1.02), (0, .0, .955)), 50, ((.10, -.94, .930), (0, -.08, .885)))

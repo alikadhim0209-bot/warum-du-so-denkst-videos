@@ -178,7 +178,7 @@ def s2(t):                             # nose on the pane, both palms flat on it
     h, Mo = lena_da(t, .55, 0, (('traurig', 0), ('misstrauisch', di-3))); e = Vector(eyes(h)); y = e.y-.040
     Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0)); hd = lambda x, z: dict({f'arm_{s}': griffarm(h, s, (v*x-.028, y+.016, e.z+z), (v*.10, 0, 1), (0, -1, 0), (v*.9, .3, -1), curl=(2, 2, 2, 3), thumb=(4, 4, 4), thumb_in=-14, joints=(.4, .5, .4), spread=9) for s, v in (('L', 1), ('R', -1))})
     Mo.set_pose(h, 'steht', 0, lean=3, head=(-3, 0, 0), **hd(.130, -.078)); Mo.set_pose(h, 'steht', li, blend=24, lean=3, head=(-3, 0, 0), **hd(.116, -.205)); Mo.look(h, tuple(B(.03, .05, .30)), 0, head=.2); Mo.look(h, (.02, .10, e.z+.32), di-4, head=.35, blend=6)
-    gesichtslicht((0, y, e.z), .55); glanzstreifen(y-.004, e.z); beschlag((-.050, y-.003, e.z-.088), (.075, .055), [(1, .5), (li+4, 1.35), (di-4, .7), (N, .9)])
+    gesichtslicht((0, y, e.z), .55); glanzstreifen(y-.004, e.z); beschlag((-.050, y-.003, e.z-.088), (.075, .055), [(1, .15), (li+4, .45), (di-4, .22), (N, .12)])
     F = Tier(haare=60000)
     def bild(f): F.forme(lambda P: biegen(P, ohr=.22*math.sin(f*.23))); F.e.location = (.066, y-.30, e.z-.235+.002*math.sin(f*.2)); F.e.rotation_euler = (-.05, .10+.03*math.sin(f*.17), .25)
     jedes_bild(bild); bild(1); K = Kralle(False, .5); K.g.location = (-.04, y-.12, e.z+.205); jedes_bild(lambda f: K.stelle(.12+.05*math.sin(f*.3)) or setattr(K.g, 'rotation_euler', (0, .07*math.sin(f*.19), 0)))
