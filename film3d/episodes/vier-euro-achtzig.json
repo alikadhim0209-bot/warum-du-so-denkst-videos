@@ -171,7 +171,27 @@
      "look": "kamera",
      "prop": {
       "kind": "ordner",
-      "hand": "L"
+      "hand": "L",
+      "rot": [
+       0,
+       0,
+       -16
+      ],
+      "offset": [
+       0,
+       0.03,
+       0
+      ]
+     },
+     "over": {
+      "arm_L": {
+       "base": "papier_lesen",
+       "at": [
+        -0.1,
+        -0.29,
+        -0.17
+       ]
+      }
      }
     }
    ],
@@ -180,6 +200,20 @@
    "names": [
     "Sommer",
     "S. Keller"
+   ],
+   "kamera": [
+    [
+     -0.36,
+     1.95,
+     1.62
+    ],
+    [
+     -0.3,
+     0.13,
+     1.525
+    ],
+    1.08,
+    4.0
    ]
   },
   {
@@ -236,13 +270,81 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "aengstlich",
-     "look": "weg"
+     "look": [
+      -0.8,
+      1.1,
+      -0.3
+     ]
     }
    ],
    "sfx": [],
-   "note": "Ruth allein am Küchentisch, neben ihr drei zugeklebte Umzugskartons, die Wände schon leer. Auf dem Spiel steht ihr Zuhause."
+   "note": "Ruth allein am Küchentisch, neben ihr drei zugeklebte Umzugskartons, die Wände schon leer. Auf dem Spiel steht ihr Zuhause.",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ],
+   "kamera": [
+    [
+     2.75,
+     -2.35,
+     1.38
+    ],
+    [
+     0.93,
+     -0.33,
+     0.9
+    ],
+    1.95,
+    5.6
+   ]
   },
   {
    "id": "s4",
@@ -332,6 +434,20 @@
    "names": [
     "Sommer",
     "S. Keller"
+   ],
+   "kamera": [
+    [
+     0.0,
+     1.95,
+     1.62
+    ],
+    [
+     -0.25,
+     0.13,
+     1.57
+    ],
+    0.66,
+    3.2
    ]
   },
   {
@@ -421,11 +537,70 @@
        "word": 3,
        "emotion": "geschockt"
       }
-     ]
+     ],
+     "over": {
+      "arms": {
+       "at": [
+        -0.06,
+        -0.33,
+        -0.115
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Ruth hält den alten Bon und erkennt ihre eigene Handschrift. Hier muss der Zuschauer wissen wollen, was damals war."
+   "note": "Ruth hält den alten Bon und erkennt ihre eigene Handschrift. Hier muss der Zuschauer wissen wollen, was damals war.",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s8",
@@ -460,7 +635,41 @@
      "secs": 2.0
     }
    ],
-   "note": "Rückblende, etwas wärmeres Licht: Wir sitzen auf Ruths Platz an der Kasse. Vor uns steht ein Junge allein, er reicht kaum übers Band. Ruth selbst sieht man nicht."
+   "note": "Rückblende, etwas wärmeres Licht: Wir sitzen auf Ruths Platz an der Kasse. Vor uns steht ein Junge allein, er reicht kaum übers Band. Ruth selbst sieht man nicht.",
+   "kamera": [
+    [
+     0.8,
+     0.1,
+     1.34
+    ],
+    [
+     -0.74,
+     -0.02,
+     1.03
+    ],
+    1.24,
+    4.0
+   ],
+   "dinge": [
+    {
+     "kind": "kuchenschachtel",
+     "ort": [
+      -0.04,
+      0.03,
+      0.877
+     ],
+     "dreh": 80
+    },
+    {
+     "kind": "milch",
+     "ort": [
+      -0.12,
+      -0.17,
+      0.877
+     ],
+     "dreh": 100
+    }
+   ]
   },
   {
    "id": "s9",
@@ -537,7 +746,16 @@
        "word": 3,
        "look": "boden"
       }
-     ]
+     ],
+     "over": {
+      "arm_R": {
+       "at": [
+        0.02,
+        -0.33,
+        -0.11
+       ]
+      }
+     }
     }
    ],
    "sfx": [
@@ -549,7 +767,24 @@
      "secs": 1.0
     }
    ],
-   "note": "Blick der Kassiererin auf den Jungen: ein paar Münzen auf der Hand, es reicht nicht. Er gibt den Kuchen auf."
+   "note": "Blick der Kassiererin auf den Jungen: ein paar Münzen auf der Hand, es reicht nicht. Er gibt den Kuchen auf.",
+   "kamera": [
+    [
+     0.46,
+     -0.1,
+     1.6
+    ],
+    [
+     -0.66,
+     -0.02,
+     1.17
+    ],
+    0.86,
+    3.2
+   ],
+   "weg": [
+    "kassentechnik"
+   ]
   },
   {
    "id": "s11",
@@ -675,11 +910,37 @@
        "emotion": "strahlt",
        "look": "kamera"
       }
-     ]
+     ],
+     "over": {
+      "arms": {
+       "at": [
+        -0.05,
+        -0.3,
+        -0.09
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Der Junge liest den Bon und strahlt. Beim Namen Jonas ist klar: Das ist der Mann von der Tür. Harter Schnitt in die Gegenwart."
+   "note": "Der Junge liest den Bon und strahlt. Beim Namen Jonas ist klar: Das ist der Mann von der Tür. Harter Schnitt in die Gegenwart.",
+   "kamera": [
+    [
+     0.33,
+     -0.36,
+     1.33
+    ],
+    [
+     -0.63,
+     -0.04,
+     1.235
+    ],
+    0.52,
+    2.8
+   ],
+   "weg": [
+    "kassentechnik"
+   ]
   },
   {
    "id": "s14",
@@ -750,7 +1011,57 @@
    ],
    "sfx": [],
    "note": "Ruth erkennt ihn. Sie sagt es nicht, sie fragt nach dem Kuchen.",
-   "partner": "tisch_b"
+   "partner": "tisch_b",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s16",
@@ -790,7 +1101,57 @@
    ],
    "sfx": [],
    "note": "Jonas am Tisch gegenüber, gelöst, für einen Moment wieder der Junge. Er erklärt, woran er sie erkannt hat: Ihr Name stand auf dem Bon und im Mietvertrag.",
-   "partner": "tisch_a"
+   "partner": "tisch_a",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s17",
@@ -803,7 +1164,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -826,7 +1187,57 @@
    ],
    "sfx": [],
    "note": "Ihr Blick geht kurz zu den Umzugskartons, dann fragt sie das, wovor sie Angst hat.",
-   "partner": "tisch_b"
+   "partner": "tisch_b",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s18",
@@ -868,7 +1279,57 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas ruhig und klar. Der Mietvertrag endet nicht durch den Verkauf. Ruth nur von hinten angeschnitten."
+   "note": "Jonas ruhig und klar. Der Mietvertrag endet nicht durch den Verkauf. Ruth nur von hinten angeschnitten.",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s19",
@@ -936,7 +1397,57 @@
    ],
    "sfx": [],
    "note": "Ruth blickt auf die fünf Münzen, dann trocken zu Jonas. Die Angst ist weg, der Witz ist da.",
-   "partner": "tisch_b"
+   "partner": "tisch_b",
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Küche",
+      "w": 0.52,
+      "h": 0.36,
+      "d": 0.38
+     },
+     "ort": [
+      0.02,
+      -0.08,
+      0
+     ],
+     "dreh": 44
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Bücher",
+      "w": 0.46,
+      "h": 0.32,
+      "d": 0.36
+     },
+     "ort": [
+      0.04,
+      -0.1,
+      0.365
+     ],
+     "dreh": 48
+    },
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Fotos",
+      "w": 0.44,
+      "h": 0.32,
+      "d": 0.34
+     },
+     "ort": [
+      0.66,
+      -0.92,
+      0
+     ],
+     "dreh": 30
+    }
+   ],
+   "weg": [
+    "tisch_dinge"
+   ]
   },
   {
    "id": "s21",
@@ -1000,7 +1511,13 @@
       },
       "data": {
        "inhalt": "Kuchenschachtel mit kleinem Schokoladenkuchen, schaut oben heraus"
-      }
+      },
+      "als": "paket",
+      "offset": [
+       0,
+       -0.03,
+       -0.07
+      ]
      },
      "beats": [
       {
@@ -1016,6 +1533,20 @@
    "names": [
     "Sommer",
     "S. Keller"
+   ],
+   "kamera": [
+    [
+     -0.36,
+     1.95,
+     1.62
+    ],
+    [
+     -0.3,
+     0.13,
+     1.525
+    ],
+    1.08,
+    4.0
    ]
   }
  ]
