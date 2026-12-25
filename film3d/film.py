@@ -72,7 +72,8 @@ def solve_cam(s, S):
         if abs(ax.dot(fw)) < .5: n = fw*.9+sd*sg*.3                                   # side by side people: from the front
         n = n.normalized(); T = mid-up*.12*H; loc = mid+n*d; two = True
     elif ot and ang == 'schulter':
-        loc = oe-(e-oe).normalized()*.55+sd*sg*.34+up*.04; n = None; d = (loc-e).length; lens = max(35, min(85, d*36/max(H, .8))); T = e-up*.10*max(H, .8)
+        ub, us, uz = s.get('schulter') or (.55, .34, .04); loc = oe-(e-oe).normalized()*ub+sd*sg*us+up*uz      # schulter: [behind, beside, above] the partner's eyes in m
+        n = None; d = (loc-e).length; lens = max(35, min(85, d*36/max(H, .8))); T = e-up*(.15 if s.get('schulter') else .10)*max(H, .8)
     else:
         a = dict(front=14, links=38, rechts=-38, schulter=24)[ang]*(1 if not look else 1)
         base = fw if not look or fw.dot(ax) < .3 else (fw+ax).normalized(); r = Matrix.Rotation(math.radians(a if ang != 'front' else 14), 3, 'Z')
@@ -83,7 +84,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['wandbild']] if s.get('wandbild') else []), sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['wandbild']] if s.get('wandbild') else [])+([s['schulter']] if s.get('schulter') else []), sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
@@ -227,7 +228,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         for k, h in H.items():
             a = next(a for a in s['actors'] if a['key'] == k)
             if k == s.get('focus') or len(H) > 1 or s.get('licht'):      # licht = 1: also in a wide shot with one person
-                m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'])
+                m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'], **(dict(strength=s['lichtstaerke']) if 'lichtstaerke' in s else {}))
         grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
         for q, f in enumerate(todo):

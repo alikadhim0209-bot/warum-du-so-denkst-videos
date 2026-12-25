@@ -27,10 +27,11 @@ All calls only record events and re-bake the sum, so order does not matter. 120 
 | `clear(h, what=None)` | forget everything, props too, or one of `'pose','emo','look','talk','idle','att'` |
 | `batch(*hs)`, `bake(h, step=1)`, `eye_point(h, frame)` | helpers; `eye_point` for close-up cameras |
 
-**Poses:** steht, steht_frei, steht_arme_verschraenkt, steht_hand_huefte, sitzt, telefon_ohr, handy_schauen, papier_lesen, reicht, zeigt, hand_offen, haende_tisch, tippt, trinkt, hand_mund, achselzucken, abwehr, klingelt.
+**Poses:** steht, steht_frei, steht_arme_verschraenkt, steht_hand_huefte, sitzt, telefon_ohr, handy_schauen, papier_lesen, zeigt_blatt, zeigt_blatt_tief, zeigt_schein, reicht, zeigt, hand_offen, haende_tisch, tippt, trinkt, hand_mund, achselzucken, abwehr, klingelt.
 All of them work standing and seated. With `actors.actor` the build decides (`pose='steht'|'sitzt'`), because the clothes are simulated for one of the two; the pose name only moves the upper body.
 **Emotions:** neutral, freundlich, strahlt, lacht, besorgt, aengstlich, geschockt, wuetend, genervt, ueberheblich, traurig, geruehrt, misstrauisch, verlegen, erleichtert, schmunzelt.
-**Grips:** phone, papier, tasse, becher, karte, klein, tuete. The arm adapts to the held prop (`prop['prop']` of props.py): a cup stays upright, a parcel gets both hands, a wide sheet is held at both corners in `papier_lesen`.
+**Showing something:** pose `zeigt_blatt` + grip `zeigen` = wide sheet at the chest, writing towards the viewer (`_tief` = lower, looking at it); pose `zeigt_schein` + grip `schein` = one banknote held up.
+**Grips:** phone, papier, zeigen, schein, tasse, becher, karte, klein, tuete. The arm adapts to the held prop (`prop['prop']` of props.py): a cup stays upright, a parcel gets both hands, a wide sheet is held at both corners in `papier_lesen`.
 
 ## Limits
 - Standing up / sitting down in the shot is not possible with actors.py people (clothes are baked). Cut instead.

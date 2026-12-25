@@ -136,11 +136,11 @@ def belt(h, W, B, G, color=(.012, .009, .008), width=.034, n=160, m=7):
     F = [(a*8+b, ((a+1) % 48)*8+b, ((a+1) % 48)*8+(b+1) % 8, a*8+(b+1) % 8) for a in range(48) for b in range(8)]; bk = W._attach(h, tr, 'buckle', _np.array(ring), F, sub=1, rigid=True); W.set_mat(bk, W.metal_mat(h.name+'_buckle', color=(.55, .54, .52), rough=.30)); return ob
 def tie(h, W, B, g, mat, z_end, top=-.030, knot=.040, width=.082, n=96, m=11):
     """tie with a small half-windsor knot lying on the shirt front"""
-    loop = W.neck_loop(g, B); r = g.rest0[loop]; f = r[:, 1] < B.J['neck01'][1]; j = _np.argmin(_np.abs(r[f][:, 0])); zt = r[f][j, 2]+.024; C = []; Nn = []; Xs = []; ups = []
-    for i in range(n): p, X, up, nr = g.at((0, -.2, min(zt-.024, zt+(z_end-zt)*i/(n-1)))); C.append(p+up*max(0, zt+(z_end-zt)*i/(n-1)-zt+.024)); Nn.append(nr); Xs.append(X); ups.append(up)
+    loop = W.neck_loop(g, B); r = g.rest0[loop]; f = r[:, 1] < B.J['neck01'][1]; j = _np.argmin(_np.abs(r[f][:, 0])); rise = .051; zt = r[f][j, 2]+rise; C = []; Nn = []; Xs = []; ups = []
+    for i in range(n): p, X, up, nr = g.at((0, -.2, min(zt-rise, zt+(z_end-zt)*i/(n-1)))); C.append(p+up*max(0, (z_end-zt)*i/(n-1)+rise)); Nn.append(nr); Xs.append(X); ups.append(up)
     C = W._smooth1(C, 60); Nn = W._smooth1(Nn, 60); Xs = W._smooth1(Xs, 60); s = _np.concatenate([[0], _np.cumsum(_np.linalg.norm(_np.diff(C, axis=0), axis=1))]); T = s[-1]; V = []; uv = []; hd = []; tip = .045
     for i in range(n):
-        a = s[i]; k = W._ss(knot-.004, knot+.004, a); w = (.036-.011*a/knot)*(1-k)+k*(.030+(width-.030)*min(1, (a-knot)/(T*.80))**.9 if a > knot else .025); X = Xs[i]/_np.linalg.norm(Xs[i]); N = Nn[i]/_np.linalg.norm(Nn[i]); th = .0135*(1-k)+k*(.0050+.0035*_np.exp(-max(0, a-knot)/.02))
+        a = s[i]; k = W._ss(knot-.004, knot+.004, a); w = (.036-.011*a/knot)*(1-k)+k*(.030+(width-.030)*min(1, (a-knot)/(T*.80))**.9 if a > knot else .025); X = Xs[i]/_np.linalg.norm(Xs[i]); N = Nn[i]/_np.linalg.norm(Nn[i]); th = .0165*(1-k)+k*(.0050+.0035*_np.exp(-max(0, a-knot)/.02))
         for q in range(m):
             u = q/(m-1)*2-1; drop = 0
             if T-a < tip: w2 = width*max(.02, (T-a)/tip); w = min(w, w2)
