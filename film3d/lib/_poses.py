@@ -44,6 +44,7 @@ GRIPS = {
  'phone': dict(at=(.012, .018, .005), up=(.62, 0, .78), front=(0, 1, 0), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7))),
  'papier': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))),
  'tasse': dict(at=(.030, .026, .004), up=(.12, 0, 1), front=(1, 0, 0), hand_x=1, **_h((54, 60, 66, 70), (14, 20, 22), 30, (.75, 1.3, .8))),
+ 'brief': dict(at=(.0451, .0477, -.0245), up=(.769, .372, .520), front=(-.484, .870, .094), **_h((18.5, 20.9, 22.9, 23.9), (11.8, 11.7, 3.2), -8, (.91, .84, .83), 2.4)),      # envelope (22 x 11 cm): fingers flat behind its lower corner, thumb in front; needs "als": "brief" at the prop
  'becher': dict(at=(.012, .036, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
  'zeigen': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6))),      # wide sheet, writing away from the body: poses zeigt_blatt, zeigt_blatt_tief
  'schein': dict(at=(.075, .022, .030), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),      # banknote held up, its face towards the other person: pose zeigt_schein
