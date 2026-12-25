@@ -91,7 +91,7 @@
    "kamera": "Halbnah auf Gesicht und Stift, langsam heran bis zum Mund.",
    "sfx": [
     {
-     "name": "kauen_plastik",
+     "name": "kauen",
      "wort": 4,
      "sekunden": 1.2,
      "prompt": "soft teeth nibbling on hard plastic pen cap, close, dry"
@@ -107,13 +107,13 @@
    "kamera": "Kurzer Ruck heran auf \"weg\", Stiftende im Vordergrund scharf.",
    "sfx": [
     {
-     "name": "einatmen_kurz",
+     "name": "einatmen",
      "wort": 4,
      "sekunden": 0.7,
      "prompt": "short sharp inhale through mouth, close"
     },
     {
-     "name": "plopp",
+     "name": "plopp_hohl",
      "wort": 5,
      "sekunden": 0.4,
      "prompt": "small comic hollow pop"
@@ -129,7 +129,7 @@
    "kamera": "Seitlicher Querschnitt, Kamera fährt mit der Kappe nach unten.",
    "sfx": [
     {
-     "name": "rutschen",
+     "name": "nass_gleiten",
      "wort": 8,
      "sekunden": 0.9,
      "prompt": "small plastic object sliding down a soft wet tube, subtle"
@@ -145,7 +145,7 @@
    "kamera": "Ganz nah, leichter Schwenk um dreißig Grad um die Luftröhre.",
    "sfx": [
     {
-     "name": "korken_ruck",
+     "name": "quietschen",
      "wort": 1,
      "sekunden": 0.5,
      "prompt": "tight cork squeak and stop, small, close"
@@ -161,7 +161,7 @@
    "kamera": "Feststehender Längsschnitt, langsam heran auf den Kappenboden.",
    "sfx": [
     {
-     "name": "luft_stau",
+     "name": "luftstrahl_fein",
      "wort": 4,
      "sekunden": 1.0,
      "prompt": "muffled air pressure blocked in a small tube, dull hiss"
@@ -177,7 +177,7 @@
    "kamera": "Makro frontal, Fahrt auf das Loch zu und auf dem letzten Wort hinein.",
    "sfx": [
     {
-     "name": "drehen_klick",
+     "name": "klick_trocken",
      "wort": 7,
      "sekunden": 0.4,
      "prompt": "tiny clean plastic click with soft shimmer"
@@ -193,13 +193,13 @@
    "kamera": "Kamera folgt dem Luftstrahl durch das Loch nach unten, dann zurück auf beide Lungen.",
    "sfx": [
     {
-     "name": "luftstrahl",
+     "name": "luftstrahl_fein",
      "wort": 3,
      "sekunden": 1.2,
      "prompt": "thin stream of air whistling softly through a small hole, airy"
     },
     {
-     "name": "lunge_auf",
+     "name": "einatmen",
      "wort": 7,
      "sekunden": 0.9,
      "prompt": "soft deep breath filling, warm"
@@ -215,7 +215,7 @@
    "kamera": "Seitlich, Fahrt an den Würfeln entlang.",
    "sfx": [
     {
-     "name": "durchfluss",
+     "name": "luftstrahl_fein",
      "wort": 3,
      "sekunden": 1.4,
      "prompt": "air flow meter, steady light hiss with eight soft rising ticks"
@@ -231,7 +231,7 @@
    "kamera": "Halbnah frontal, sehr langsam heran.",
    "sfx": [
     {
-     "name": "ruhiger_atem",
+     "name": "einatmen",
      "wort": 3,
      "sekunden": 1.6,
      "prompt": "one calm slow breath in, close and soft"
@@ -247,13 +247,13 @@
    "kamera": "Makro, Kamera fährt mit der Kappe nach oben.",
    "sfx": [
     {
-     "name": "zange",
+     "name": "loeffel_ab",
      "wort": 9,
      "sekunden": 0.5,
      "prompt": "small surgical forceps metal click"
     },
     {
-     "name": "rausziehen",
+     "name": "plopp_hohl",
      "wort": 10,
      "sekunden": 0.7,
      "prompt": "soft wet pull and light pop"
@@ -269,7 +269,7 @@
    "kamera": "Gleicher Ausschnitt wie das Ende von s1, winziger Schritt zurück, damit die Schleife schließt.",
    "sfx": [
     {
-     "name": "kauen_plastik",
+     "name": "kauen",
      "wort": 2,
      "sekunden": 1.0,
      "prompt": "soft teeth nibbling on hard plastic pen cap, close, dry"
