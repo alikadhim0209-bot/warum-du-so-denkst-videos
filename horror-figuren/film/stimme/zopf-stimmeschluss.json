@@ -1,0 +1,74 @@
+[
+ {
+  "text": "Ab",
+  "type": "word",
+  "start": 0.08,
+  "end": 0.32
+ },
+ {
+  "text": "heute",
+  "type": "word",
+  "start": 0.36,
+  "end": 0.64
+ },
+ {
+  "text": "bin",
+  "type": "word",
+  "start": 0.8,
+  "end": 0.96
+ },
+ {
+  "text": "ich",
+  "type": "word",
+  "start": 1.04,
+  "end": 1.28
+ },
+ {
+  "text": "das",
+  "type": "word",
+  "start": 1.4,
+  "end": 1.52
+ },
+ {
+  "text": "Gesicht.",
+  "type": "word",
+  "start": 1.56,
+  "end": 2.12
+ },
+ {
+  "text": "pause]",
+  "type": "word",
+  "start": 2.8,
+  "end": 3.36
+ },
+ {
+  "text": "Und",
+  "type": "word",
+  "start": 3.64,
+  "end": 3.68
+ },
+ {
+  "text": "du",
+  "type": "word",
+  "start": 3.76,
+  "end": 3.92
+ },
+ {
+  "text": "bist",
+  "type": "word",
+  "start": 4.24,
+  "end": 4.4
+ },
+ {
+  "text": "der",
+  "type": "word",
+  "start": 4.48,
+  "end": 4.56
+ },
+ {
+  "text": "Hinterkopf.",
+  "type": "word",
+  "start": 4.6,
+  "end": 5.5
+ }
+]
