@@ -46,7 +46,7 @@ module.exports = (S, T) => {
 
   // 1 DU rennt hinterm Zaun auf die Umkleide zu und ist beim Schnitt noch im Lauf; die Ente huepft hinterher, bei jedem Satz sieht man sie ueber den Latten. Kirchturm 14:12, dann uebernimmt die grosse Uhr
   Z(1, 'FW.kabine', k => { const d = k.d, e = d + .12, v = .3, W = 2.9 / 4.35; ballons(k);
-    turm(k, 14, 12, .97, -1, .2); H.uhr(k, 48, { ein: 1, t0: d * .42 }); k.sfx('tick', .3, .15); k.sfx('tick', .8, .12); for (let i = 0; i < 7; i++) k.sfx('step', .1 + i * .32, .12);
+    turm(k, 14, 12, .97, -1, .2); H.uhr(k, 48, { ein: 1, t0: d * .42 }); k.sfx('tick', .3, .15); k.sfx('tick', .8, .12);
     H.du(k, [[0, -13.3, 9.05, 'lin'], [e * W, -16.2, 9.05, 'lin'], [e, -15.7, 10.3, 'lin']], [[0, 178], [e * W - .2, 178], [e * W + .2, 80]], { legs: 'run', arms: 'run', emo: 'determined', look: [0, 0], pitch: 0, talk: false });
     const t = k.wt, P0 = .46, hin = t < P0 * Math.floor((v + e * W * .9) / P0), s = hin ? Math.abs(Math.sin(Math.PI * t / P0)) : 0; H.ente(k, [[0, -12.75, 9.0, 'lin'], [v + e * W, -16.2, 9.0, 'lin'], [v + e, -15.75, 10.2, 'lin']], [[0, 178], [v + e * W - .1, 178], [v + e * W + .2, 80]], { hoch: .95 * s, ...(s > .25 ? { mode: 'fluegel' } : {}) }); }, { weg: [0, .7, 'lin'], mood: 'schleich' });
   // 2 Dunkel. DU schluepft herein, setzt sich. Die Ente huepft daneben

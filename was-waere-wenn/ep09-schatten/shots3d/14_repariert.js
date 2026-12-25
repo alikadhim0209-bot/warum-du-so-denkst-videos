@@ -91,7 +91,7 @@ module.exports = (S, T) => {
   // 15 Freitag. Der Kratzer liegt unberuehrt neben dem Teller
   const stuhlschatten = (k, wo = [.9, .3, 0], so = [-1, 0, -.58]) => H.schatten(k, wo, { sonne: so, karte: false, dreh: 12, legs: 'wide', arms: { L: [.5, .7, 'open'], R: [.5, .7, 'open'] } });
   const uhrKU = k => k.prop('e9c_wanduhr', { welt: [1.89, 2.42, 2.47], s: .56, schatten: 0 });
-  Z(7, 'KU.e2k7', k => { uhrKU(k); for (let i = 0; i < 4; i++) k.sfx('tick', .15 + i * .5, .2); H.sitz(k, 'wiebke', PL.KU.WIEBKE, { noblink: true, look: [[0, 0, .3], [k.d - 1.1, 0, .3], [k.d - .8, .35, .75]] }); stuhlschatten(k, [.7, .32, 0], [-1, .3, -.8]); fruehstueck(k, 0); H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(.0, .3, .7) }, toast: 1 }); }, { weg: [0, .4, 'lin'] });
+  Z(7, 'KU.e2k7', k => { uhrKU(k); for (let i = 0; i < 4; i++) k.sfx('tick', .15 + i * .5, .2); H.sitz(k, 'wiebke', PL.KU.WIEBKE, { noblink: true, look: [[0, 0, .3], [k.d - 1.1, 0, .3], [k.d - .8, .35, .75]] }); stuhlschatten(k, [.7, .4, 0], [-1, .4, -1.15]); fruehstueck(k, 0); H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(.0, .3, .7) }, toast: 1 }); }, { weg: [0, .4, 'lin'] });
   // 16 Neben DUs Stuhl: der Schatten, ganz ruhig
   Z([7, 'guckt'], 'KU.e2k3', k => { const d = H.sitz(k, 'du', PL.KU.DU, { arms: { L: F(-.02, .5, .6, 'relax'), R: F(0, .22, .7) }, toast: 1 }); stuhlschatten(k); fruehstueck(k, .4); H.schulter(k, 'wiebke', 1, { look: [-.4, .5], dist: 1.12, weit: .66 }); }, { weg: .5 });
   // 17 Der Toast wird kalt. DU greift daran vorbei zur Marmelade
