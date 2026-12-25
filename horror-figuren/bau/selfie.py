@@ -118,9 +118,9 @@ def ziel(f, V):
 def sechster(f):
     P = [f.kn.index(f'mixamorig:LeftHandPinky{i}') for i in (1, 2, 3)]; S6 = [f.kn.index(f'LeftHandSechs{i}') for i in (1, 2, 3)]
     for i in (1, 2, 3): f.J[f'LeftHandSechs{i}'] = [ziel(f, np.array([f.g(f'LeftHandPinky{i}', k)]))[0] for k in (0, 1)]
-    w = f.W[:, P].sum(1); T = koerper(); T = T[(w[T] > .02).all(1) & (w[T].max(1) > .10)]; u, inv = np.unique(T, return_inverse=True); rg = f.W[u][:, [f.kn.index(f'mixamorig:LeftHandRing{i}') for i in (1, 2, 3)]].sum(1); g = (glattstufe(w[u], .02, .62)*(1 - glattstufe(rg, .03, .22)))[:, None]; V0 = f.V[u]; V = V0*(1 - g) + ziel(f, V0)*g
+    w = f.W[:, P].sum(1); T = koerper(); T = T[(w[T] > .02).all(1) & (w[T].max(1) > .10)]; u, inv = np.unique(T, return_inverse=True); rg = f.W[u][:, [f.kn.index(f'mixamorig:LeftHandRing{i}') for i in (1, 2, 3)]].sum(1); g = (glattstufe(w[u], .02, .62)*(1 - glattstufe(rg, .03, .22)))[:, None]; D3 = inv.reshape(-1, 3); q, c = np.unique(np.sort(np.vstack([D3[:, [0, 1]], D3[:, [1, 2]], D3[:, [2, 0]]]), 1), axis=0, return_counts=True); rand = np.zeros(len(u)); rand[np.unique(q[c == 1])] = 1; nah = rand.copy(); nah[D3[rand[D3].max(1) > 0].ravel()] = 1; g = g*(1 - rand)[:, None]*(1 - .35*(nah - rand))[:, None]; V0 = f.V[u]; V = V0*(1 - g) + ziel(f, V0)*g
     a, b = f.g('LeftHandPinky1'), f.g('LeftHandPinky2'); W = f.W[u].copy(); W[:, S6] = W[:, P]; W[:, P] = 0
-    k = f.J['LeftHandSechs1'][0]; n = f.Nk[u]; V = V + n*(.028*np.exp(-((V - k)**2).sum(1)/.012)*g[:, 0] - .016*(1 - glattstufe(g[:, 0], .05, .55)))[:, None]   # eigener Knoechel, Rand der Kopie liegt unter der Haut
+    k = f.J['LeftHandSechs1'][0]; n = f.Nk[u]; V = V + n*(.028*np.exp(-((V - k)**2).sum(1)/.012)*g[:, 0] - .014*(1 - glattstufe(g[:, 0], .0, .16)))[:, None]   # eigener Knoechel, Rand der Kopie liegt unter der Haut
     t = Teil(V, inv.reshape(-1, 3), f.hautfarbe[u], W); f.dazu('sechster', t)
     NF = nagelflaechen(); Tn, I, q = NF[8]; H = f.hautfarbe[I].mean(0); c = np.clip(H*[1.08, .94, .96] + [.09, .06, .075], 0, 1); e = np.clip(H*.35 + .65*np.array([.97, .95, .91]), 0, 1); Wn = f.W[I].copy(); Wn[:, S6] = Wn[:, P]; Wn[:, P] = 0; Vn = ziel(f, f.V[I]); d = f.dazu('naegel', nagelplatte(Vn, f.Nk[I], Wn, q, c, e)); return f
 
