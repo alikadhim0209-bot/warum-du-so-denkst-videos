@@ -233,6 +233,10 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 import adapt; ob = adapt.prop(p)
                 if ob and p.get('als'): ob['prop'] = p['als']      # held like another thing: 'paket' = both hands at the sides
                 if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
+        for d in s.get('deko', []):          # things that lie or hang in the shot: prop fields + at = [x, y, z], yaw, flat = 1 (sheet on a table)
+            import adapt, props; ob = adapt.prop(d)
+            if ob and d.get('flat'): props.lay(ob, *d['at'], yaw=d.get('yaw', 0))
+            elif ob: ob.matrix_world = Matrix.Translation(d['at']) @ Matrix.Rotation(math.radians(d.get('yaw', 0)), 4, 'Z') @ Matrix.Rotation(math.radians(d.get('lift', 0)), 4, 'X')
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
@@ -253,7 +257,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         for k, h in H.items():
             a = next(a for a in s['actors'] if a['key'] == k)
             if k == s.get('focus') or len(H) > 1 or s.get('licht'):      # licht = 1: also in a wide shot with one person
-                m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'], **(dict(strength=s['lichtstaerke']) if 'lichtstaerke' in s else {}))
+                for l in m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'], **(dict(strength=s['lichtstaerke']) if 'lichtstaerke' in s else {})) or []: l.data.energy *= s.get('hell', 1.)      # shot['hell'] = 1.5: brighter light on the people, works in every set
         grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
         for q, f in enumerate(todo):
