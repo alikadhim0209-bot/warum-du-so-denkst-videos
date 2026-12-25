@@ -79,9 +79,9 @@ class Seil:
     def v(s, P, a=0., w=0.):
         P = np.asarray(P, float); T, N, B = rahmen(P); q = np.clip((s.S-(s.L-s.Lf))/s.Lf, 0, 1); V = []; w = np.broadcast_to(np.asarray(w, float), (s.nw,)); c = np.linspace(0, 2*pi, 8, endpoint=False); C = []
         def ring(M_, e1, e2, r): return (M_[:, None]+r[:, None, None]*(np.cos(c)[None, :, None]*e1[:, None]+np.sin(c)[None, :, None]*e2[:, None])).reshape(-1, 3)
-        tap = 1-.55*q**2*min(1, a*1.5)
+        a = np.broadcast_to(np.asarray(a, float), (s.m,)); tap = 1-.55*q**2*min(1, a.mean()*1.5)
         for k in range(s.m):
-            f = 2*pi*k/s.m+2*pi*s.S/s.sp*(1-.35*a*q); e1 = np.cos(f)[:, None]*N+np.sin(f)[:, None]*B; e2 = -np.sin(f)[:, None]*N+np.cos(f)[:, None]*B; M_ = P+e1*(s.ro+a*s.sl[k]*q**1.6*s.Lf*.30*s.weit)[:, None]; C.append((M_, e1, e2)); V.append(ring(M_, e1, e2, s.rl*1.03*tap))
+            f = 2*pi*k/s.m+2*pi*s.S/s.sp*(1-.35*a[k]*q); e1 = np.cos(f)[:, None]*N+np.sin(f)[:, None]*B; e2 = -np.sin(f)[:, None]*N+np.cos(f)[:, None]*B; M_ = P+e1*(s.ro+a[k]*s.sl[k]*q**1.6*s.Lf*.30*s.weit)[:, None]; C.append((M_, e1, e2)); V.append(ring(M_, e1, e2, s.rl*1.03*tap))
         if s.k: V.append(ring(P, N, B, np.full(s.n, s.rl)*tap))
         i0 = np.searchsorted(s.S, s.L-s.Lf)
         for j in range(s.nw):
@@ -97,7 +97,9 @@ class Seil:
         ls = np.empty(len(ob.data.polygons), int); ob.data.polygons.foreach_get('loop_start', ls); lt = np.empty(len(ls), int); ob.data.polygons.foreach_get('loop_total', lt); q = X.reshape(-1, 2); 
         for a0, n in zip(ls, lt):
             if n == 4 and q[a0:a0+4, 0].max()-q[a0:a0+4, 0].min() > .5: z = q[a0:a0+4, 0]; z[z < .5] += 1
-        uv.data.foreach_set('uv', q.ravel().astype('f4')); return ob
+        uv.data.foreach_set('uv', q.ravel().astype('f4'))
+        if m == 'seilstahl' and s.nw: ob.data.materials.append(M('draht')); nv = (s.m+s.k)*s.n*8; ob.data.polygons.foreach_set('material_index', [int(I[a0] >= nv) for a0 in ls])
+        return ob
 def streifen(name, farbe, dunkel, rau, metall, sp, litzen=8, tiefe=.4, abst=.001, marke=0., mfarbe='#ffffff', mlen=.05, wert='off', schief=1.):
     """material for round things with uv (angle, length): twisted strands as stripes + relief; node `off` (length) lets the pattern run along; marke = distance of white marks"""
     if name in kern._M: return kern._M[name]
@@ -128,8 +130,8 @@ def biegen(p0, L, n, th, ph=0., auf=1):
     """inextensible rope: th(u) = angle to the vertical along the length, ph = plane of the bend, auf 1 = standing, -1 = hanging"""
     u = np.linspace(0, 1, n); t = th(u); d = L/(n-1); x = np.concatenate([[0], np.cumsum(np.sin((t[1:]+t[:-1])/2))])*d; z = np.concatenate([[0], np.cumsum(np.cos((t[1:]+t[:-1])/2))])*d; return A_(p0)+np.stack([x*cos(ph), x*sin(ph), z*auf], 1)
 # ================================================================= rails, cabin
-FERTIG.update(kabine_aussen=dict(farbe='#e9edf0', rau=.38, lack=.3), rahmen=dict(farbe='#33475c', rau=.38, metall=.25, lack=.35), blech=dict(farbe='#cfd6dc', rau=.30, metall=.9), holz_warm=dict(farbe='#d98a45', rau=.42, lack=.35, relief=.12, korn=7, fleck=.35, fleck_farbe='#b9682c'), gelb_tief=dict(farbe='#e08a00', rau=.4, lack=.3), schnittflaeche=dict(farbe='#a7b4c1', rau=.42, metall=.35, relief=.10, korn=300), wand_creme=dict(farbe='#fbf0dc', rau=.45, lack=.15), boden=dict(farbe='#3b4149', rau=.6, relief=.3, korn=120), gelb=dict(farbe='#ffc21a', rau=.33, lack=.4), rot=dict(farbe='#e3241f', rau=.33, lack=.45), orange=dict(farbe='#ff7a12', rau=.35, lack=.3),
-    knopf=dict(farbe='#eef1f3', rau=.3, metall=.3), led=dict(farbe='#fff6e2', leucht=2.6), daemm=dict(farbe='#ffd76a', rau=.9, relief=.5, korn=60), beton_hell=dict(farbe='#cfd2d2', rau=.85, relief=.35, korn=14, fleck=.12), beton_schnitt=dict(farbe='#a9b0b6', rau=.9, relief=.4, korn=30, fleck=.35), tuer=dict(farbe='#8fa3b5', rau=.34, metall=.75), schwarz=dict(farbe='#1c1f24', rau=.45), schiene=dict(farbe='#b9c0c8', rau=.30, metall=1., relief=.05, korn=60), seilstahl=dict(), hanf=dict())
+FERTIG.update(kabine_aussen=dict(farbe='#e9edf0', rau=.38, lack=.3), rahmen=dict(farbe='#33475c', rau=.38, metall=.25, lack=.35), blech=dict(farbe='#cfd6dc', rau=.30, metall=.9), holz_warm=dict(farbe='#d98a45', rau=.42, lack=.35, relief=.12, korn=7, fleck=.35, fleck_farbe='#b9682c'), gelb_tief=dict(farbe='#e08a00', rau=.4, lack=.3), schnittflaeche=dict(farbe='#a7b4c1', rau=.42, metall=.35, relief=.10, korn=300), wand_creme=dict(farbe='#f1dcb8', rau=.45, lack=.15), boden=dict(farbe='#3b4149', rau=.6, relief=.3, korn=120), gelb=dict(farbe='#ffc21a', rau=.33, lack=.4), rot=dict(farbe='#e3241f', rau=.33, lack=.45), orange=dict(farbe='#ff7a12', rau=.35, lack=.3),
+    knopf=dict(farbe='#eef1f3', rau=.3, metall=.3), led=dict(farbe='#fff6e2', leucht=1.8), daemm=dict(farbe='#ffd76a', rau=.9, relief=.5, korn=60), beton_hell=dict(farbe='#cfd2d2', rau=.85, relief=.35, korn=14, fleck=.12), beton_schnitt=dict(farbe='#a9b0b6', rau=.9, relief=.4, korn=30, fleck=.35), tuer=dict(farbe='#8fa3b5', rau=.34, metall=.75), schwarz=dict(farbe='#1c1f24', rau=.45), schiene=dict(farbe='#b9c0c8', rau=.30, metall=1., relief=.05, korn=60), seilstahl=dict(), draht=dict(farbe='#f4f7fa', rau=.35, metall=.3, leucht=.25), hanf=dict())
 farben = seilfarben
 def schiene(x, z0, z1, richtung=1, y=0.):
     """T guide rail: blade 16 mm points to the cabin (direction +1 = to the right), foot 89 mm"""
@@ -189,9 +191,9 @@ def summen(o, s, x, f0, N, a=.012, z1=4.2, z0=Z0):
     for f in range(f0, min(N+2, f0+26)):
         k = a*exp(-(f-f0)/8)*sin((f-f0+.5)*2.1); S.append((f, s.v(np.stack([x+k*np.sin((Z-z0)/(z1-z0)*pi*3), 0*Z+.4*k*np.sin((Z-z0)/(z1-z0)*pi*3+.4), Z], 1))))
     S.insert(1, (f0-1, S[0][1])); return morph(o, S)
-def rissseil(x, zb, N, fr, draht, z1=4.2, seite=1, start=None, ende=None):
+def rissseil(x, zb, N, fr, draht, z1=4.2, seite=1, start=None, litze=None, gross=1.):
     """rope that breaks at height zb in frame fr (None = holds). draht(f) -> spread of the single wires before the break"""
-    unten = Seil(110, zb-Z0, RS, draehte=7, frans=.15, seed=3, dick=.34, weit=1.25); oben = Seil(300, z1-zb, RS, draehte=7, frans=.15, seed=5, dick=.34, weit=1.25); R = []
+    unten = Seil(110, zb-Z0, RS, draehte=7, frans=.17*gross**.7, seed=3, dick=.36*gross, weit=1.35); oben = Seil(300, z1-zb, RS, draehte=7, frans=.17*gross**.7, seed=5, dick=.36*gross, weit=1.35); R = []
     def pu(f):
         if fr is None or f < fr: return biegen((x, 0, Z0), zb-Z0, 110, lambda u: 0*u)
         t = f-fr+.6; return biegen((x, 0, Z0), zb-Z0, 110, lambda u: seite*(1.0*u**1.3*(1-exp(-t/3))+1.3*u*exp(-t/9)*np.sin(t*1.15-2.2*u)), .35)
@@ -202,7 +204,7 @@ def rissseil(x, zb, N, fr, draht, z1=4.2, seite=1, start=None, ende=None):
         g = np.random.default_rng(z); wu = g.uniform(.6, 1, s.nw)
         def zust(f):
             if fr is not None and f >= fr: q = 1-exp(-(f-fr+1)/1.5); return s.v(p(f), .75*q, np.maximum(draht(f, s.nw, z), wu*q))
-            return s.v(p(f), 0, draht(f, s.nw, z))
+            d_ = draht(f, s.nw, z); return s.v(p(f), litze(f, s.m, z) if litze else 0, d_)
         fs = start if start else list(range(1, N+2)); V = [(f, zust(f)) for f in fs]; o = s.bau(p(fs[0]), 0, 0); o.data.vertices.foreach_set('co', V[0][1].astype('f4').ravel())
         if len(V) > 1: morph(o, V)
         R.append(o)
@@ -230,27 +232,37 @@ def faerben(h, teil, farbe):
             else: x.inputs[6].default_value = i.default_value
             nt.links.new(x.outputs[2], i)
 def innenlicht(staerke=1.):
-    from common import area; from mathutils import Vector; l = area(Vector((0, -.1, 2.12)), Vector((0, -.1, 0)), .8, 16*staerke, (1, .95, .86), 'decke'); l.visible_camera = False; return l
+    from common import area; from mathutils import Vector; l = area(Vector((0, -.1, 2.12)), Vector((0, -.1, 0)), .8, 10*staerke, (1, .95, .86), 'decke'); l.visible_camera = False; return l
 def lena(**k):
     h = mensch('lena', 'drinnen', loc=(-.17, .10), dreh=22, **k); faerben(h, 'top', '#ffb21e'); return h
-KAM_A = ((.10, -4.95, 1.98), (0, 0, 1.93))          # first picture of the film = last picture
+KAM_A = ((.10, -4.78, 2.08), (0, 0, 2.02))          # first picture of the film = last picture
 # ================================================================= shots 1, 2, 12
 def s1(t):
-    import motion as Mo; studio(s=1.5, mitte=(0, 0, 1.8), key=.9); O, X = kabine(); fr = t.wort('reißt'); fz = t.wort('Zehn'); [schiene(s*.81, -.5, 4.4, -s) for s in (-1, 1)]
+    import motion as Mo; studio(s=1.5, mitte=(0, 0, 1.8), key=.9); O, X = kabine(); fr = t.wort('reißt'); fz = t.wort('Zehn'); fu = t.wort('und')-1; [schiene(s*.81, -.5, 4.4, -s) for s in (-1, 1)]
     g = gruppe(O); h = lena(); h.rig.parent = g; innenlicht(); ZB = 2.98
     for i in (0, 1, 3, 4): s, o = ganzseil(SX[i]); summen(o, s, SX[i], fr, t.N, .010*(1 if i % 2 else -1))
-    rissseil(SX[2], ZB, t.N, fr, einzeln_springen(DRAHT0+[(6, 3), (12, 4), (18, 5), (25, 6), (31, 7), (35, 8), (39, 9), (42, 10), (45, 11), (47, 12), (49, 13), (51, 14), (53, 15)]))
+    rissseil(SX[2], ZB, t.N, fr, einzeln_springen(DRAHT0+[(6, 3), (12, 4), (18, 5), (25, 6), (31, 7), (35, 8), (39, 9), (42, 10), (45, 11), (47, 12), (49, 13), (51, 14), (53, 15)]), litze=litzen(LITZE0+[(12, 1), (31, 4), (47, 2)]), gross=1.6)
     bahn(g, 'location', lambda f: (stoss(f, fr, .012, 8, 1.5), 0, stoss(f, fr, -.030, 9, 1.1)), t.N); bahn(g, 'rotation_euler', lambda f: (0, stoss(f, fr, .012, 10, .8), 0), t.N)
-    druck(t, h, X, fz); w = X['zehn_w']; Mo.look(h, tuple(w), 0, head=.6); Mo.look(h, (0, -.35, 3.2), fr-14, head=.9, blend=8); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'besorgt', fr-14); Mo.emotion(h, 'geschockt', fr-1, 1.2, blend=3); Mo.idle(h, 0, t.N, seed=2)
-    Mo.set_pose(h, 'steht_frei', fr-6, blend=10, head=(-12, 0, 0)); gesichtslicht((-.1, -.05, 1.58), 1.1)
+    for q in (2, 12, 25, 35, 45, 51): funken([(0, ZB)], q, t.N, .28, -.03, 7, q, 7)
+    funken([(0, ZB)], fr, t.N, .6, -.03, 30, 9, 12); druck(t, h, X, fz); w = X['zehn_w']; Mo.look(h, tuple(w), 0, head=.3); Mo.look(h, (0, -.35, 3.2), fu, head=.9, blend=6); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'besorgt', fu); Mo.emotion(h, 'geschockt', fr-5, 1.3, blend=4); Mo.idle(h, 0, t.N, seed=2)
+    Mo.set_pose(h, 'abwehr', fu+2, blend=8, head=(-10, 0, 0)); gesichtslicht((-.1, -.05, 1.58), 1.1)
     a, b = map(A_, KAM_A)
     def cam(f):
-        u = st(f, fr-2, fr+7); v = (f-1)/t.N; p = a*(1-u)+A_((.42, -2.75, 3.02))*u; z = b*(1-u)+A_((.0, 0, 2.86))*u; return p+(0, .35*v*(1-u)+.004*max(0, f-fr-7), .02*v)+hand(f, 1), z+hand(f+40, .8)+(stoss(f, fr, .02, 5, 2.3), 0, stoss(f, fr, .03, 5, 1.9))
+        u = st(f, fr, fr+9); v = (f-1)/t.N; p = a*(1-u)+A_((.42, -2.75, 3.02))*u; z = b*(1-u)+A_((.0, 0, 2.86))*u; return p+(0, .35*v*(1-u)+.004*max(0, f-fr-7), .02*v)+hand(f, 1), z+hand(f+40, .8)+(stoss(f, fr, .02, 5, 2.3), 0, stoss(f, fr, .03, 5, 1.9))
     fahrt(t.N, cam)
-DRAHT0 = [(-9, 0), (-9, 1), (-9, 2)]
+def litzen(zeiten):
+    """whole strands that snap and spring outwards: list of (frame, number of the strand)"""
+    def d(f, m, z):
+        a = np.zeros(m)
+        for f0, i in zeiten:
+            if f >= f0: a[(i+(z == 11)*2) % m] = (1.15 if z == 7 else .95)*(1-exp(-(f-f0+1)/1.2))*(1+.45*exp(-(f-f0)/5)*sin((f-f0)*1.5))
+        return a
+    return d
+LITZE0 = [(-9, 0), (-9, 3)]
+DRAHT0 = [(-9, 0), (-9, 1), (-9, 2), (-9, 20), (-9, 21)]
 def druck(t, h, X, fz, ende=False):
     """finger moves to button 10 (s1) / is raised to the first position (s12, ende=True)"""
-    import motion as Mo; w = X['zehn_w']; Mo.set_pose(h, 'steht_frei', 0) if ende else None; bereit = zeigen(h, 'L', w, .045) if hasattr(h, '_mo') else None
+    import motion as Mo; w = A_(X['zehn_w'])+(.045, 0, .035); Mo.set_pose(h, 'steht_frei', 0) if ende else None; bereit = zeigen(h, 'L', w, .045) if hasattr(h, '_mo') else None
     if not hasattr(h, '_mo'): Mo.set_pose(h, 'steht_frei', 0); bereit = zeigen(h, 'L', w, .045)
     if ende: Mo.set_pose(h, 'steht_frei', fz, blend=14, arm_L=bereit); return
     Mo.clear(h, 'pose'); Mo.set_pose(h, 'steht_frei', 0, arm_L=bereit); Mo.set_pose(h, 'steht_frei', fz-5, blend=5, arm_L=zeigen(h, 'L', w, -.006)); Mo.set_pose(h, 'steht_frei', fz+6, blend=8, arm_L=zeigen(h, 'L', w, .07))
@@ -272,13 +284,13 @@ def note(loc, gr, m, doppelt=False):
 def s12(t):
     import motion as Mo; studio(s=1.5, mitte=(0, 0, 1.8), key=.9); O, X = kabine(); fm = t.wort('Fahrstuhlmusik'); fn = t.wort('nichts'); [schiene(s*.81, -.5, 4.4, -s) for s in (-1, 1)]; g = gruppe(O); h = lena(); innenlicht()
     for i in (0, 1, 3, 4): ganzseil(SX[i])
-    rissseil(SX[2], 2.98, t.N, None, einzeln_springen([(t.N-9, 0), (t.N-6, 1), (t.N-3, 2)]))
-    Mo.set_pose(h, 'steht_frei', 0); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'neutral', 0); Mo.look(h, (.1, -4, 1.6), 0); Mo.look(h, (-.36, .3, 1.95), fm-3, head=.7, blend=7); Mo.emotion(h, 'genervt', fm+3, 1.2); Mo.look(h, (.1, -4.5, 1.65), fm+22, head=.8, blend=6)
-    druck(t, h, X, fn-6, True); Mo.look(h, tuple(X['zehn_w']), fn-4, head=.6, blend=8); Mo.emotion(h, 'freundlich', t.N-12); gesichtslicht((-.1, -.05, 1.58), 1.1); L = X['laut']; rng = random.Random(4)
+    rissseil(SX[2], 2.98, t.N, None, einzeln_springen([(t.N-11, 0), (t.N-9, 1), (t.N-7, 2), (t.N-5, 20), (t.N-3, 21)]), litze=litzen([(t.N-14, 0), (t.N-9, 3)]), gross=1.6)
+    Mo.set_pose(h, 'steht_frei', 0); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'neutral', 0); Mo.look(h, (.1, -4, 1.6), 0); Mo.look(h, (-.36, .3, 1.95), fm-3, head=.7, blend=7); Mo.emotion(h, 'genervt', fm+3, 1.5); Mo.look(h, (.1, -4.5, 1.65), fm+22, head=.8, blend=6)
+    druck(t, h, X, fn-6, True); Mo.look(h, tuple(X['zehn_w']), fn-4, head=.3, blend=8); Mo.emotion(h, 'freundlich', t.N-12); gesichtslicht((-.1, -.05, 1.58), 1.1); L = X['laut']; rng = random.Random(4)
     for i in range(9):
-        f0 = fm-2+i*6; n = note((0, 0, 0), .040, mat(('noteA', 'noteB', 'noteC')[i % 3], ('#e3241f', '#ffffff', '#ffb21e')[i % 3], .3, lack=.4), i % 2 == 0); dx = rng.uniform(.10, .55); dz = rng.uniform(-.25, .12)
+        f0 = fm-2+i*6; n = note((0, 0, 0), .058, mat(('noteA', 'noteB', 'noteC')[i % 3], ('#c0100c', '#17191d', '#c0100c')[i % 3], .3, lack=.4), i % 2 == 0); dx = rng.uniform(.10, .55); dz = rng.uniform(-.25, .12)
         def ort(f, f0=f0, dx=dx, dz=dz, i=i): u = max(0, (f-f0)/44); return (L[0]+dx*u*1.2+.035*sin(u*9+i), L[1]-.10-.75*u, L[2]+dz*u+.05*sin(u*11))
-        bahn(n, 'location', ort, t.N); bahn(n, 'rotation_euler', lambda f, i=i: (0, .35*sin(f*.25+i), 0), t.N); bahn(n, 'scale', lambda f, f0=f0: (.040*st(f, f0, f0+5)*(1-st(f, f0+36, f0+44))+1e-5,)*3, t.N)
+        bahn(n, 'location', ort, t.N); bahn(n, 'rotation_euler', lambda f, i=i: (0, .35*sin(f*.25+i), 0), t.N); bahn(n, 'scale', lambda f, f0=f0: (.058*st(f, f0, f0+5)*(1-st(f, f0+36, f0+44))+1e-5,)*3, t.N)
     a, b = map(A_, KAM_A); fahrt(t.N, lambda f: (a+A_((0, .30, 0))*(1-st(f, 1, t.N))+hand(f, 1)*(1-st(f, t.N-20, t.N))+hand(1, 1)*st(f, t.N-20, t.N), b+A_((0, 0, -.06))*(1-st(f, 1, t.N))+hand(41, .8)))
 
 # ================================================================= shot 3: the shaft
@@ -342,7 +354,7 @@ def s5(t):
     for g in G['gewichte']: bahn(g, 'rotation_euler', lambda f: (0, AUF*(st(f, fk, fk+9)*.86+.14*st(f, fb-3, fb)+.04*stoss(f, fk+9, 1, 4, 1.3)) if f > fk-1 else AUF*.02*sin(f), 0), t.N)
     funken([(pol(.70, (ende+tip+i*pi)))[0:2] for i in range(2)], fb, t.N, .9, -.2)
     bahn(G['fest'], 'rotation_euler', lambda f: (0, stoss(f, fb, .012, 4, 2.4), 0), t.N)
-    fahrt(t.N, lambda f: (A_((1.3, -7.6, .75))*(1-(q := st(f, 1, fb)))+A_((-.35, -6.35, .30))*q+hand(f, 3)+(stoss(f, fb, .06, 4, 2.3), 0, stoss(f, fb, .07, 4, 1.8)), A_((0, 0, -.42+.08*q))+hand(f+30, 2)+(stoss(f, fb, .03, 4, 2.), 0, stoss(f, fb, .04, 4, 2.5))), 62)
+    fahrt(t.N, lambda f: (A_((1.3, -7.6, .75))*(1-(q := st(f, 1, fb)))+A_((-.35, -6.75, .30))*q+hand(f, 3)+(stoss(f, fb, .06, 4, 2.3), 0, stoss(f, fb, .07, 4, 1.8)), A_((0, 0, -.42+.08*q))+hand(f+30, 2)+(stoss(f, fb, .03, 4, 2.), 0, stoss(f, fb, .04, 4, 2.5))), 62)
 def funken(orte, f0, N, gr=1., y=0., n=26, seed=3, dauer=11, richtung=None, je=0):
     """glowing sparks that fly off from points (x, z); je = keep spraying for so many frames"""
     import bpy; FERTIG['funke'] = dict(farbe='#ffb52e', leucht=9.); g = random.Random(seed); p = kugel(.012*gr, (0, 0, 0), 'funke', sub=1); me = p.data; bpy.data.objects.remove(p)
@@ -374,7 +386,7 @@ def fang(offen=True, fuss=False, z0=-1.6, z1=1.8, wand=True, breit=(-.235, .62))
     for z in (-.036, .256): [H.append(box((.120, .092, .010), (s*.103, 0, z), 'rahmen', .002)) for s in (-1, 1)]
     if wand:            # cabin frame and wall behind
         x0, x1 = breit; H.append(box((x1-x0, .02, .66), ((x0+x1)/2, .075, .08), 'traeger', .006)); [H.append(box((x1-x0, .05, .022), ((x0+x1)/2, .055, z), 'traeger', .005)) for z in (.40, -.24)]; [H.append(schraube((x, .064, z), .012)) for x in (x0+.05, -.21, .25, x1-.05) for z in (.34, -.19) if x0 < x < x1]
-        H.append(box((x1-x0, .03, 2.4), ((x0+x1)/2, .10, 1.63), 'kabine_aussen', .006)); [H.append(box((.05, .02, 2.36), (x, .078, 1.63), 'kabine_aussen', .008)) for x in np.arange(x0+.10, x1, .22)]; H.append(box((x1-x0, .012, .05), ((x0+x1)/2, .066, .47), 'orange', .004))
+        H.append(box((x1-x0, .03, 2.46), ((x0+x1)/2, .10, 1.60), 'kabine_aussen', .006)); [H.append(box((.05, .02, 2.36), (x, .078, 1.63), 'kabine_aussen', .008)) for x in np.arange(x0+.10, x1, .22)]; H.append(box((x1-x0, .012, .05), ((x0+x1)/2, .066, .47), 'orange', .004))
     # yoke, rod, lever
     J = [platte([rund([(s*.018, -.050), (s*.075, -.050), (s*.075, -.027), (s*.018, -.027)][::s], .004)], -.034, .034, 'gelb', .002) for s in (-1, 1)]+[box((.150, .012, .024), (0, -.056, -.0385), 'gelb', .003)]+[box((.018, .03, .022), (s*.062, -.045, -.0385), 'gelb', .002) for s in (-1, 1)]; J += [zyl(.0075, .125, (0, -.060, -.108), 'stahl', n=32), zyl(.013, .012, (0, -.060, -.058), 'stahl', n=6), box((.030, .030, .034), (0, -.062, -.168), 'stahl_matt', .005)]
     D['joch'] = gruppe(J); hz = -.170; D['hz'] = hz
@@ -410,7 +422,7 @@ def s6(t):
     st_ = box((.30, .012, .062), (-.085, .070, mz), 'rot', .004); st2 = box((.30, .012, .036), (-.085, .066, mz), 'plastik_weiss', .004)
     for q in (st_, st2): q.parent = g; q.matrix_parent_inverse = g.matrix_world.inverted()
     [box((.26, .05, .07), (0, .0, z), 'rahmen', .006) for z in np.arange(-5, 4, .75)]
-    zc = hin(f0); p = pfeil((.27, -.30, zc+.86), (.27, -.30, zc+.42), .026); bahn(p, 'scale', lambda f: (1e-4 if f < f0+8 else 1, 1e-4 if f < f0+8 else 1, max(1e-4, st(f, f0+8, f0+16))), t.N); bahn(p, 'location', lambda f: (.27, -.30, zc+.86-.20*st(f, f0+8, t.N)-.03*abs(sin((f-f0)*.35))), t.N)
+    zc = hin(f0); p = pfeil((.27, -.30, zc+.86), (.27, -.30, zc+.42), .028, 'rot'); bahn(p, 'scale', lambda f: (1e-4 if f < f0+8 else 1, 1e-4 if f < f0+8 else 1, max(1e-4, st(f, f0+8, f0+16))), t.N); bahn(p, 'location', lambda f: (.27, -.30, zc+.86-.20*st(f, f0+8, t.N)-.03*abs(sin((f-f0)*.35))), t.N)
     def cam(f): z = hin(f-1.5 if f < f0 else f); u = st(f, f0, t.N); return A_((-.25, -3.25+.35*u, .30+z))+hand(f, .8)+(0, 0, stoss(f, f0, .02, 4, 2)), A_((.02, 0, .13+z))+hand(f+11, .8)
     fahrt(t.N, cam, 60)
 def s7(t):
@@ -419,14 +431,14 @@ def s7(t):
     p = pfeil((SEILX-.0, -.13, -.02), (SEILX, -.13, .15), .011); bahn(p, 'scale', lambda f: (1e-4 if f < f0-3 else 1, 1e-4 if f < f0-3 else 1, max(1e-4, st(f, f0-3, f0+4))), t.N); bahn(p, 'location', lambda f: (SEILX, -.13, .0+zs(f)*.9), t.N)
     fahrt(t.N, lambda f: (A_((-.55, -1.95, .42))*(1-(q := st(f, 1, t.N)))+A_((-.40, -1.75, .33))*q+hand(f, .4), A_((-.085, 0, -.115))*(1-q)+A_((-.085, 0, -.075))*q+hand(f+8, .3)), 60)
 def s8(t):
-    f1 = t.wort('klemmen')+3; fe = t.wort('Schienen')+4; studio(s=.35, mitte=(0, 0, .1), key=1.15); D = fang(True, False, -3, 3); wink = lambda f: math.asin(min(.999, HUB*(.42+.18*st(f, 1, f1-9)+.40*st(f, f1-9, f1))/PIV)); fang_stellen(D, wink, t.N)
+    f1 = t.wort('klemmen')+3; fe = t.wort('Schienen')+7; studio(s=.35, mitte=(0, 0, .1), key=1.15); D = fang(True, False, -3, 3); wink = lambda f: math.asin(min(.999, HUB*(.42+.18*st(f, 1, f1-9)+.40*st(f, f1-9, f1))/PIV)); fang_stellen(D, wink, t.N)
     v = lambda f: 1.4*(1 if f < f1 else max(0, 1-(f-f1)/(fe-f1))**1.2); W = np.cumsum([0]+[v(f)/24 for f in range(1, t.N+4)]); laufen(D['schiene_m'], lambda f: float(W[f]), t.N); ex, m = extraseil([(SEILX, -.060, z) for z in np.linspace(-2, 2, 60)], .0085, .24, .035)
     for s in (-1, 1): funken([(s*.016, .10+q*.045) for q in range(3)], f1, t.N, .16, -.05, 16, 5+s, 9, pi/2, fe-f1-2)
     r = lambda f, k: .006*sin(f*k)*(st(f, f1-1, f1+1)*(1-st(f, fe-2, fe+1)))+stoss(f, fe, .008, 4, 2.2)
-    fahrt(t.N, lambda f: (A_((.10, -.86, .20))*(1-(q := st(f, 1, fe)))+A_((-.035, -.66, .150))*q+hand(f, .25)+(r(f, 2.7), 0, r(f, 2.1)), A_((0, 0, .060))*(1-q)+A_((0, 0, .075))*q+hand(f+8, .2)+(r(f, 2.3)*.7, 0, r(f, 1.9))), 60)
+    fahrt(t.N, lambda f: (A_((.10, -.86, .20))*(1-(q := st(f, 1, t.N+6)))+A_((-.035, -.62, .150))*q+hand(f, .25)+(r(f, 2.7), 0, r(f, 2.1)), A_((0, 0, .060))*(1-q)+A_((0, 0, .075))*q+hand(f+8, .2)+(r(f, 2.3)*.7, 0, r(f, 1.9))), 60)
 
 # ================================================================= Elisha Otis 1854
-FERTIG.update(balken=dict(farbe='#b97a3f', rau=.6, relief=.45, korn=8, fleck=.5, fleck_farbe='#8f5526'), bohle=dict(farbe='#d29a5c', rau=.6, relief=.4, korn=10, fleck=.45, fleck_farbe='#b07a3e'), eisen=dict(farbe='#3a4048', rau=.45, metall=.85, relief=.12, korn=50), federstahl=dict(farbe='#6f8296', rau=.28, metall=1.), zylinder=dict(farbe='#15161c', rau=.22, lack=.6), hutband=dict(farbe='#7a1420', rau=.45), halle=dict(farbe='#e9f3f1', rau=.6), halle2=dict(farbe='#cfe6ea', rau=.7), gold=dict(farbe='#e6b24a', rau=.25, metall=1.), beil=dict(farbe='#dfe5ea', rau=.18, metall=1.))
+FERTIG.update(balken=dict(farbe='#b97a3f', rau=.6, relief=.45, korn=8, fleck=.5, fleck_farbe='#8f5526'), bohle=dict(farbe='#d29a5c', rau=.6, relief=.4, korn=10, fleck=.45, fleck_farbe='#b07a3e'), eisen=dict(farbe='#3a4048', rau=.45, metall=.85, relief=.12, korn=50), federstahl=dict(farbe='#6f8296', rau=.28, metall=1.), zylinder=dict(farbe='#15161c', rau=.22, lack=.6), hutband=dict(farbe='#7a1420', rau=.45), halle=dict(farbe='#e9f3f1', rau=.6), halle2=dict(farbe='#cfe6ea', rau=.7), gold=dict(farbe='#e6b24a', rau=.25, metall=1.), beil=dict(farbe='#b4c0cc', rau=.32, metall=1.))
 def halle():
     """bright exhibition hall: iron arches, glass bars, far away and pale"""
     farben(); studio('#7cc4ea', '#f3efe0', s=1.7, mitte=(0, 0, 1.6), key=1.1)
@@ -501,21 +513,21 @@ def s10(t):
         V = [(f, zust(f)) for f in range(1, t.N+2)]; o.data.vertices.foreach_set('co', V[0][1].astype('f4').ravel()); morph(o, V)
     # felling axe: head with wedge shape, ash handle
     def kopf(u, v): a = 2*pi*u; return 0, 0, 0
-    pr = [(-.205, .0, .115), (-.19, .004, .112), (-.10, .013, .070), (-.02, .024, .046), (.05, .026, .044), (.085, .024, .046)]; V = []; F = []          # x, half thickness (z), half width (y)
+    pr = [(-.150, .008, .093), (-.10, .013, .070), (-.02, .024, .046), (.05, .026, .044), (.085, .024, .046)]; V = []; F = []          # x, half thickness (z), half width (y)
     for q, d, w in pr: V += [(q, -w, -d), (q, w, -d), (q, w, d), (q, -w, d)]
     for i in range(len(pr)-1): F += [(i*4+j, i*4+4+j, i*4+4+(j+1) % 4, i*4+(j+1) % 4) for j in range(4)]
     F += [(0, 1, 2, 3), (len(pr)*4-1, len(pr)*4-2, len(pr)*4-3, len(pr)*4-4)]; kp = kern._mesh('axt', V, F, 'rot', False); import bmesh; b = bmesh.new(); b.from_mesh(kp.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(kp.data); b.free(); fase(kp, .003, 3)
-    schneide = kern._mesh('schneide', [(-.2065, -.116, 0), (-.2065, .116, 0)]+[(-.135, y, z) for z in (-.0118, .0118) for y in (-.090, .090)], [(0, 1, 3, 2), (1, 0, 4, 5), (0, 2, 4), (1, 5, 3), (2, 3, 5, 4)], 'beil', False)
+    schneide = kern._mesh('schneide', [(-.2065, -.116, 0), (-.2065, .116, 0)]+[(-.150, y, z) for z in (-.008, .008) for y in (-.093, .093)], [(0, 1, 3, 2), (1, 0, 4, 5), (0, 2, 4), (1, 5, 3), (2, 3, 5, 4)], 'beil', False)
     st_ = schlauch([(.035, .12, 0), (.035, .0, 0), (.036, -.15, .0), (.042, -.35, .0), (.040, -.60, .0), (.050, -.80, 0)], .019, 'bohle', [.8, 1, .95, .9, 1, 1.2]); a = gruppe([kp, schneide, st_]); a.rotation_mode = 'XYZ'
     def ort(f):
-        if f < fk-4: q = st(f, 1, fk-5); return .30+.09*q
-        if f <= fk+1: q = (f-fk+4)/5; return .39-.47*q**1.6
+        if f < fk-4: q = st(f, 1, fk-5); return .29+.04*q
+        if f <= fk+1: q = (f-fk+4)/5; return .33-.41*q**1.6
         return -.08-.05*(1-exp(-(f-fk-1)/2))
     bahn(a, 'location', lambda f: (ort(f), 0, .015+.10*max(0, ort(f))), t.N); bahn(a, 'rotation_euler', lambda f: (rad(56), rad(-10)*max(0, ort(f))/.39-rad(2), 0), t.N)
     bahn_ = [(.0, 0)]; FERTIG['faser'] = dict(farbe='#e8c88c', rau=.8); g = random.Random(8)
     for i in range(46):
         ln = g.uniform(.012, .035); o = schlauch([(0, 0, 0), (ln*.5, .004, ln*.2), (ln, 0, 0)], .0009, 'faser'); v = A_([-g.uniform(-.6, 1.6), -g.uniform(.0, 1.), g.uniform(-.5, 1.2)])*.022; bahn(o, 'location', lambda f, v=v: tuple(v*max(0, f-fk)*(1-.02*max(0, f-fk))+A_([0, -.01, -.0009*max(0, f-fk)**2])), t.N); bahn(o, 'scale', lambda f: (1,)*3 if f >= fk else (1e-5,)*3, t.N); bahn(o, 'rotation_euler', lambda f, i=i: (f*.3+i, f*.4*(i % 3), i), t.N)
-    fahrt(t.N, lambda f: (A_((.16, -1.12+.10*st(f, 1, fk), .10))+hand(f, .5)+(-stoss(f, fk, .022, 3, 2.2), 0, stoss(f, fk, .012, 3, 2.)), A_((.055, 0, -.075))+hand(f+4, .3)+(-stoss(f, fk, .016, 3, 2.4), 0, 0)), 60)
+    fahrt(t.N, lambda f: (A_((.16, -1.12+.10*st(f, 1, fk), .10))+hand(f, .5)+(-stoss(f, fk, .022, 3, 2.2), 0, stoss(f, fk, .012, 3, 2.)), A_((.025, 0, -.075))+hand(f+4, .3)+(-stoss(f, fk, .016, 3, 2.4), 0, 0)), 60)
 def s11(t):
     import motion as Mo; halle(); zahnschiene(); ff = t.wort('fiel')-1; fh = ff+5; O = buehne(); b = lambda f: 1 if f < ff else max(0, 1-(f-ff+1)/2.5) if f < ff+3 else .06*exp(-(f-ff-3)/4)*abs(sin((f-ff)*1.4)); O += blatt(b, t.N, list(range(ff-1, min(t.N, ff+20)))); h, hut = otis(); O.append(h.rig)
     s = Seil(80, .62, .022, litzen=3, draehte=16, frans=.13, steig=6.5, seed=6, kern_=False, dick=.13, weit=1.1); P = lambda f: biegen((0, 0, 2.525+.225*(b(f)-0)), .62, 80, lambda u: (1.6+1.35*st(f, 1, ff+10))*u**.9+.25*np.sin(f*.5-3*u)*u*exp(-f/22), .35); w = np.random.default_rng(1).uniform(.5, 1, s.nw); V = [(f, s.v(P(f), .8, w)) for f in range(1, t.N+2)]; o = s.bau(P(1), .8, w, 'hanf'); morph(o, V); O.append(o); g = gruppe(O)
@@ -525,4 +537,4 @@ def s11(t):
     z0 = hut.location.copy(); T_ = 17
     bahn(hut, 'location', lambda f: (z0.x, z0.y, z0.z+(0 if f < fh-3 or f > fh+T_-3 else .17*4*(q := (f-fh+3)/T_)*(1-q))+stoss(f, fh+T_-3, .012, 3, 1.8)), t.N); bahn(hut, 'rotation_euler', lambda f: (0, rad(13)*st(f, fh-3, fh+T_-3)+rad(4)*stoss(f, fh+T_-3, 1, 4, 1.7), 0), t.N)
     for s_ in (-1, 1): funken([(s_*BX, 2.434+ende)], fh, t.N, .5, -.09, 12, 5+s_, 8)
-    fahrt(t.N, lambda f: (A_((.55, -4.75+.6*st(f, fh, t.N), 1.55+sinkt(f-1)*.8))+hand(f, 1.1), A_((0, 0, 1.52+.10*st(f, fh, t.N)+sinkt(f-1)*.8))+hand(f+9)+(stoss(f, fh, .02, 4, 2), 0, stoss(f, fh, .05, 4, 2.1))), 60)
+    fahrt(t.N, lambda f: (A_((.60, -5.35+.35*st(f, fh, t.N), 1.60+sinkt(f-1)*.8))+hand(f, 1.1), A_((0, 0, 1.60+.06*st(f, fh, t.N)+sinkt(f-1)*.8))+hand(f+9)+(stoss(f, fh, .02, 4, 2), 0, stoss(f, fh, .05, 4, 2.1))), 60)

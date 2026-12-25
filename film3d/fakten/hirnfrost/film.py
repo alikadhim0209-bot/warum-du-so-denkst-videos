@@ -121,7 +121,7 @@ def eisstueck():
     if not os.path.exists(f):
         ax = K.achsen(.03, (-1.7, 1.7, -.3, 1.3, -1.0, 1.0)); X, Y, Zz = ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]; r = np.random.default_rng(5); n = K.nd.gaussian_filter(r.standard_normal((114, 54, 67)).astype('f4'), 4.5); n /= n.std(); n2 = K.nd.gaussian_filter(r.standard_normal((114, 54, 67)).astype('f4'), 1.6); n2 /= n2.std()
         d = ((np.abs(X/1.32)**2.2+np.abs(Y/1.1)**2.2+np.abs((Zz)/.66)**2.2)**(1/2.2)-1)*.65; K.netz(d+.07*n[:len(ax[0]), :len(ax[1]), :len(ax[2])]+.014*n2[:len(ax[0]), :len(ax[1]), :len(ax[2])], ax, 'eis')
-    AUSSEN['eis'] = dict(farbe='#fffaf0', rau=.32, sss=.35, sss_farbe=(.7, .85, 1), sss_r=.05, lack=.45, relief=.55, korn=5); return teil('eis', kappe=mat('eis_kappe', '#f3efe2', .5, sss=.3, sss_farbe=(.7, .85, 1), sss_r=.04, lack=.25, relief=.9, korn=7, fleck=.5, fleck_farbe='#d3e6f2'))
+    AUSSEN['eis'] = dict(farbe='#efe6d3', rau=.34, sss=.3, sss_farbe=(.7, .85, 1), sss_r=.04, lack=.5, relief=.6, korn=5); return teil('eis', kappe=mat('eis_kappe', '#f1e8d2', .45, sss=.3, sss_farbe=(.7, .85, 1), sss_r=.04, lack=.3, relief=.5, korn=9, fleck=.14, fleck_farbe='#e2dccb'))
 def kaelte(k, kalt=None, stirn=None):
     """colour patches: cold palate (light blue), aching forehead (red)"""
     for m in (k['gewebe'].data.materials[0], k['gewebe'].data.materials[1]):
@@ -132,7 +132,7 @@ def reif(f0, dauer=14, n=46, weg=None, seed=2):
     """frost needles growing from the palate"""
     rng = random.Random(seed); m = mat('reif', '#e9fbff', .08, lack=1., leucht=.12, sss=.2, sss_farbe=(.6, .85, 1), sss_r=.03); aus = []
     for i in range(n):
-        x = rng.uniform(.75, 3.9); y = rng.uniform(.04, 1.9)**1.0; z = gaumen_z(x, y)+.04; h = rng.uniform(.14, .42); a = rng.uniform(0, 6.28); o = dreh([(.0, 0), (.055, 0), (.075, -.35*h), (0, -h)][::-1], m, 6, 'reif'); o.location = cm(x, y, z); o.rotation_euler = (rng.uniform(-.5, .5), rng.uniform(-.5, .5), a); d = abs(x-2.3)*3; s = C
+        x = rng.uniform(.75, 3.9); y = rng.uniform(.03, 1.15)**1.4; z = gaumen_z(x, y)+.05; h = rng.uniform(.18, .50)*(1-.35*y); a = rng.uniform(0, 6.28); o = dreh([(.0, 0), (.055, 0), (.075, -.35*h), (0, -h)][::-1], m, 6, 'reif'); o.location = cm(x, y, z); o.rotation_euler = (rng.uniform(-.5, .5), rng.uniform(-.5, .5), a); d = abs(x-2.3)*3; s = C
         paare = [(1, (0, 0, 0)), (f0+d, (0, 0, 0)), (f0+d+dauer*rng.uniform(.5, 1), (s, s, s))]
         if weg: paare += [(weg+rng.uniform(0, 8), (s, s, s)), (weg+10+rng.uniform(0, 8), (0, 0, 0))]
         key(o, 'scale', paare, 'raus'); aus.append(o)
@@ -165,12 +165,12 @@ def aufleuchten(n, namen, paare, farbe=None, staerke=.3):
         if I.is_linked: L(I.links[0].from_socket, A)
         else: A.default_value = I.default_value
         c = (*rgb(farbe or '#ffd21c'), 1); B.default_value = c; L(v.outputs[0], mx.inputs[0]); L(next(o for o in mx.outputs if o.type == 'RGBA'), I); e = N('ShaderNodeMath'); e.operation = 'MULTIPLY'; e.inputs[1].default_value = staerke; L(v.outputs[0], e.inputs[0]); p.inputs['Emission Color'].default_value = c; L(e.outputs[0], p.inputs['Emission Strength']); wert(m, 'an', paare)
-def schmerz(f0, bis=None, mitte=(-2.15, -.3, 3.4), n=5, r0=.8, laenge=2.3):
+def schmerz(f0, bis=None, mitte=(-2.15, -.3, 3.4), n=5, r0=.8, laenge=2.3, schritt=31, start=180):
     """red bolts that jump out of the forehead"""
-    import bpy; aus = []; m = mat('schmerz', '#e50f06', .3, lack=.6, leucht=.3)
+    import bpy; aus = []; m = mat('schmerz', '#d90400', .35, lack=.4, leucht=.18)
     for i in range(n):
-        a = math.radians(180+(i-(n-1)/2)*31); L_ = laenge*(1.0 if i % 2 == 0 else .72); w = .27; pf = [(0, -w*.55), (.42*L_, -w), (.40*L_, -w*.05), (L_, 0), (.50*L_, w*1.5), (.52*L_, w*.45), (0, w*.55)]; k = len(pf); v = [(x, y, z) for y in (-.07, .07) for x, z in pf]; o = kern._mesh('blitz', v, [tuple(range(k))[::-1], tuple(range(k, 2*k))]+[(q, (q+1) % k, k+(q+1) % k, k+q) for q in range(k)], m, False); fase(o, .03, 2)
-        o.location = cm(mitte[0]+r0*math.cos(a), mitte[1], mitte[2]-.35*math.cos(a)*0+r0*1.5*math.sin(a)); o.rotation_euler = (0, -a, 0); P = [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+4+i % 2, (C, C, C))]; q = f0+9
+        a = math.radians(start+(i-(n-1)/2)*schritt); L_ = laenge*(1.0 if i % 2 == 0 else .72); w = .27; pf = [(0, -w*.55), (.42*L_, -w), (.40*L_, -w*.05), (L_, 0), (.50*L_, w*1.5), (.52*L_, w*.45), (0, w*.55)]; k = len(pf); v = [(x, y, z) for y in (-.07, .07) for x, z in pf]; o = kern._mesh('blitz', v, [tuple(range(k))[::-1], tuple(range(k, 2*k))]+[(q, (q+1) % k, k+(q+1) % k, k+q) for q in range(k)], m, False); fase(o, .03, 2)
+        o.location = cm(mitte[0]+r0*math.cos(a), mitte[1], mitte[2]-.35*math.cos(a)*0+r0*(1.5 if schritt == 31 else 1)*math.sin(a)); o.rotation_euler = (0, -a, 0); P = [(1, (0, 0, 0)), (f0, (0, 0, 0)), (f0+4+i % 2, (C, C, C))]; q = f0+9
         while q < (bis or 400): P += [(q, (C*.72, C, C*.9)), (q+4, (C*1.08, C, C))]; q += 9
         if bis: P += [(bis+5, (0, 0, 0))]
         key(o, 'scale', P, 'weich'); aus.append(o)
@@ -187,11 +187,15 @@ def schluckkoerper(m, stufen):
     F = [(i*nr+j, i*nr+j+1, (i+1)*nr+j+1, (i+1)*nr+j) for i in range(ns-1) for j in range(nr-1)]+[(i*nr, (i+1)*nr, (i+1)*nr+nr-1, i*nr+nr-1) for i in range(ns-1)]; o = kern._mesh('schluck', form(*stufen[0][1:]), F, m); o.scale = (C, C, C); e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = 1.; o.shape_key_add(name='Basis'); fr = [q[0] for q in stufen]
     for i, (f, a, b) in enumerate(stufen[1:], 1): k = o.shape_key_add(name=f'stufe{i}'); k.data.foreach_set('co', form(a, b).astype('f4').ravel()); skey(k, [(fr[i-1], 0.), (f, 1.)]+([(fr[i+1], 0.)] if i+1 < len(fr) else []), 'linear')
     return o
-def tasse(s):
-    """white cup, cut open like the head, tilted at the lips"""
-    c = dreh([(0, 0), (2.3, 0), (2.75, .35), (3.6, 3.0), (3.9, 6.3), (3.78, 6.42), (3.62, 6.3), (3.32, 3.1), (2.5, .75), (0, .6)], mat('porzellan', '#ffffff', .12, lack=.8)); schnitt(c, (0, .02, 0), (0, -1, 0), mat('scherben', '#f0e6d6', .6)); import bpy; h = bpy.context.scene.objects[-1] if False else None
-    t = kern._mesh('teespiegel', [(-3.4, .03, 3.7), (3.66, .03, 6.15), (3.2, .03, 2.5), (2.45, .03, .85), (0, .03, .62), (-2.45, .03, .85)], [(0, 5, 4, 3, 2, 1)], 'plastik_rot' if False else mat('tee', '#e08a1e'), False)
-    g = gruppe([c, t], cm(-6.35, 0, -9.9)); g.scale = (C, C, C); key(g, 'rotation_euler', [(1, (0, .52, 0)), (s, (0, .60, 0)), (s+12, (0, .34, 0))]); key(g, 'location', [(1, cm(-6.9, 0, -11.2)), (s, cm(-7.1, 0, -11.0)), (s+14, cm(-9.4, 0, -12.4))]); return g
+def tasse(s, th=.88, ort=(-9.05, -8.0)):
+    """white cup, cut open like the head, held to the lower lip; the tea stays level"""
+    c = dreh([(0, 0), (2.3, 0), (2.75, .35), (3.6, 3.0), (3.9, 6.3), (3.78, 6.42), (3.62, 6.3), (3.32, 3.1), (2.5, .75), (0, .6)], mat('porzellan', '#ffffff', .12, lack=.8)); schnitt(c, (0, .02, 0), (0, -1, 0), mat('scherben', '#e9d9c0', .6)); c.scale = (C, C, C); c.location = cm(ort[0], 0, ort[1]); c.rotation_euler = (0, th, 0)
+    I = [(-3.62, 6.3), (-3.32, 3.1), (-2.5, .75), (0, .61), (2.5, .75), (3.32, 3.1), (3.62, 6.3)]; Q = [(ort[0]+x*math.cos(th)+z*math.sin(th), ort[1]-x*math.sin(th)+z*math.cos(th)) for x, z in I]; hoch = -7.02; V = []
+    for (x0, z0), (x1, z1) in zip(Q, Q[1:]+Q[:1]):
+        if z0 < hoch: V.append((x0, z0))
+        if (z0-hoch)*(z1-hoch) < 0: u = (hoch-z0)/(z1-z0); V.append((x0+(x1-x0)*u, hoch))
+    te = kern._mesh('tee_tasse', [(x, y, z) for y in (.03, 2.6) for x, z in V], [tuple(range(len(V)))]+[(k, (k+1) % len(V), len(V)+(k+1) % len(V), len(V)+k) for k in range(len(V))], mat('tee', '#d07a12'), False); te.scale = (C, C, C)
+    g = gruppe([c, te]); key(g, 'location', [(1, cm(-.25, 0, -.25)), (s, cm(0, 0, 0)), (s+8, cm(0, 0, 0)), (s+20, cm(-2.6, 0, -1.0))]); return g
 # ================================================================== shots inside the head
 def s2(t):          # the ice is lifted against the palate, the spot freezes
     studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = kopfschnitt(); g = t.wort('gaumen'); f = g-3; z = zungenformen(k['zunge']); skey(z['heben'], [(1, 0.), (max(6, f-22), .0), (f, 1.)], 'weich'); e = eisstueck()
@@ -201,12 +205,12 @@ def s9(t):          # ice out, tongue up, the palate gets warm again
     studio(s=1.1, mitte=cm(3, 0, -4)); k = kopfschnitt(); z = zungenformen(k['zunge']); w = t.wort('weg'); g = t.wort('gaumen'); a = t.wort('wärme'); e = eisstueck(); skey(z['heben'], [(1, .75), (w, .5), (w+8, 0.)]); skey(z['flach'], [(1, 0.), (t.wort('zunge')+3, 0.), (g+3, 1.), (g+8, .93), (g+13, 1.), (a+10, .95), (a+20, 1.)])
     key(e, 'location', [(1, cm(2.2, .02, -5.35)), (w-2, cm(1.8, .02, -5.6)), (w+3, cm(-.7, .02, -6.75)), (w+10, cm(-9.5, .02, -7.9))], 'linear'); key(e, 'scale', [(1, (C, C, C)), (w-3, (C, C, C)), (w+2, (1.08*C, C, .74*C)), (w+10, (C, C, .85*C))]); key(e, 'rotation_euler', [(1, (0, .05, 0)), (w+2, (0, -.2, 0)), (w+10, (0, -.9, 0))])
     kaelte(k, [(1, 1.), (a, 1.), (a+16, 0.)]); reif(-30, 6, weg=a-4); glut = mat('warm', '#ff9a3c', leucht=1.4)
-    for i in range(3): p = pfeil(cm(1.4+i*1.15, -.25, -7.6), cm(1.4+i*1.15, -.25, -5.9), .15*C, mat('waermepfeil', '#ff8a2a', .3, leucht=.9, lack=.4)); key(p, 'scale', [(1, (0, 0, 0)), (a+i*3, (0, 0, 0)), (a+i*3+7, (1, 1, 1))], 'federnd'); wackeln(p, 'location', .008, 2.2, i)
+    for i in range(3): p = pfeil(cm(2.1+i*1.2, -.3, -7.9), cm(2.1+i*1.2, -.3, -6.0), .15*C, mat('waermepfeil', '#ff8a2a', .3, leucht=.9, lack=.4)); key(p, 'scale', [(1, (0, 0, 0)), (a+i*3, (0, 0, 0)), (a+i*3+7, (1, 1, 1))], 'federnd'); wackeln(p, 'location', .008, 2.2, i)
     kamera([(1, cm(-1.2, -21, -7.6), cm(1.7, 0, -5.8)), (w+10, cm(-1.0, -22, -8.0), cm(1.6, 0, -5.7)), (t.N, cm(1.2, -19, -8.2), cm(2.7, 0, -5.7))], 62)
 def s10(t):         # a warm sip runs along the palate, the red spot fades
-    studio(s=1.35, mitte=cm(5, 0, -1.5)); k = kopfschnitt(); z = zungenformen(k['zunge']); a = t.wort('auch'); s = t.wort('schluck'); tee = mat('tee', '#e08a1e', .05, lack=1., sss=.25, sss_farbe=(1, .5, .1), sss_r=.04, leucht=.25); skey(z['schluck'], [(1, 0.), (s, 0.), (s+7, .9), (s+13, .5)]); skey(z['welle'], [(1, 0.), (s+4, 0.), (s+11, .9), (s+18, .2)])
+    studio(s=1.35, mitte=cm(5, 0, -1.5)); k = kopfschnitt(); z = zungenformen(k['zunge']); a = t.wort('auch'); s = t.wort('schluck'); tee = mat('tee', '#d07a12', .06, lack=1., sss=.3, sss_farbe=(1, .5, .1), sss_r=.05); skey(z['schluck'], [(1, 0.), (s, 0.), (s+7, .9), (s+13, .5)]); skey(z['welle'], [(1, 0.), (s+4, 0.), (s+11, .9), (s+18, .2)])
     schluckkoerper(tee, [(1, .0, .30), (s, .04, .42), (s+5, .16, .52), (s+10, .34, .66), (s+15, .50, .82), (s+22, .70, .97)]); tasse(s); kaelte(k, stirn=[(1, 1.), (a-1, .95), (a+9, 0.)]); schmerz(-20, a+1)
-    kamera([(1, cm(-1.0, -30, -5.5), cm(1.6, 0, -3.2)), (t.N, cm(0, -42, -2.5), cm(3.6, 0, -1.6))], 62)
+    kamera([(1, cm(-5.0, -40, -7.0), cm(-1.3, 0, -4.4)), (s, cm(-5, -41, -6), cm(-.9, 0, -3.8)), (t.N, cm(-3, -47, -2.5), cm(1.9, 0, -1.6))], 62)
 # ================================================================== the nerve in front of the cut head
 def nahhaut():
     """glass-like skin of the near half"""
@@ -221,10 +225,10 @@ def nervenkopf(haut=True):
 def lauf(name, r=.05):
     return [(x, -y, z) for x, y, z in NERV[name][0]], max(NERV[name][1])+r
 def s6(t):          # one branch lights up down to the palate, the other one up to the forehead
-    studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = nervenkopf(); g = t.wort('gaumen'); s = t.wort('stirn'); blau = mat('glut_blau', '#12a8ff', .25, leucht=.35, lack=.6); gelb = mat('glut_gelb', '#ffd000', .25, leucht=.4, lack=.6)
+    studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = nervenkopf(); g = t.wort('gaumen'); s = t.wort('stirn'); blau = mat('glut_blau', '#12a8ff', .25, leucht=.35, lack=.6); gelb = mat('glut_orange', '#ff4a08', .25, leucht=.3, lack=.6)
     for n, f, m in (('ast2', g-9, blau), ('ast1', s-10, gelb)):
         p, r = lauf(n); o = schlauch([cm(*q) for q in p], C, m, [q+.045 for q in NERV[n][1]], 'glut'); d = o.data; d.bevel_factor_mapping_end = 'SPLINE'; key(o, 'data.bevel_factor_end', [(1, 0.), (f, 0.), (f+12, 1.)], 'weich'); o.hide_render = True; o.keyframe_insert('hide_render', frame=1); o.hide_render = False; o.keyframe_insert('hide_render', frame=f)
-        aufleuchten(None, [n], [(1, 0.), (f+4, 0.), (f+14, 1.)], '#12a8ff' if n == 'ast2' else '#ffcf00')
+        aufleuchten(None, [n], [(1, 0.), (f+4, 0.), (f+14, 1.)], '#12a8ff' if n == 'ast2' else '#ff4a08')
     aufleuchten(None, ['knoten'], [(1, 0.), (t.wort('ast'), .0), (t.wort('ast')+4, 1.), (t.wort('ast')+12, .25), (g-8, .25), (g-4, .9), (g+4, .2), (s-9, .2), (s-5, .9), (s+4, .3)], '#ffe000', .5); kaelte(k, [(1, 0.), (g+1, 0.), (g+8, 1.)])
     kamera([(1, cm(-1, -50, 2), cm(5.0, 0, -1.2)), (g, cm(-6, -44, 0), cm(3.6, 0, -1.6)), (t.N, cm(-13, -43, 3), cm(2.9, 0, .8))], 62)
 def s7(t):          # macro: both signals run into the ganglion
@@ -236,23 +240,23 @@ def s7(t):          # macro: both signals run into the ganglion
             a0 = i/(N_-1)*6.283*(N_-1)/N_; rr = 0 if i == N_-1 else .62; q = []
             for j in range(len(P)*3-2):
                 u = j/3; a = int(min(len(P)-2, u)); w = P[a]*(1-(u-a))+P[a+1]*(u-a); ang = a0+u*.8; R0 = (1.25 if n == 'wurzel' else 1.)*r[min(a, len(r)-1)]*rr; q.append(cm(w[0]+.25*R0*math.sin(ang), w[1]+R0*math.cos(ang), w[2]+R0*math.sin(ang)))
-            schlauch(q, .085*C*(1.2 if n == 'wurzel' else 1), mat('faser_blass' if blass else 'faser_'+n, '#e3c878' if blass else rng.choice(['#ffd21c', '#ffc71a']), .28, sss=.2, sss_r=.01, lack=.7), None, 'faser')
+            schlauch(q, .085*C*(1.2 if n == 'wurzel' else 1), mat('faser_blass' if blass else 'faser_'+n, '#e3c878' if blass else {'ast2': '#1aa0f5', 'ast1': '#ff6a1e'}.get(n, '#ffd21c'), .28, sss=.2, sss_r=.01, lack=.7), None, 'faser')
     b = knoten(-1, mat('nerv_knoten', '#ffbf1c', .3, sss=.2, sss_r=.02, lack=.6, relief=.35, korn=16)); b.scale = tuple(1.12*q for q in b.scale); b = mesh(b); schnitt(b, cm(6.55, -2.72, -.45), (0, -1, 0), mat('knoten_schnitt', '#ffd86a', .4, sss=.2, sss_r=.02, lack=.4, relief=.4, korn=26, fleck=.35, fleck_farbe='#f4a93a')); zl = mat('nervenzelle', '#ff9a3d', .22, sss=.3, sss_r=.02, lack=.8); zk = mat('zellkern', '#a63a1c', .25, lack=.8); zellen = []
     for _ in range(900):
         x, z = rng.uniform(-1, 1), rng.uniform(-1, 1); r = rng.uniform(.075, .115); px, pz = 6.55+x*.86, -.45+z*.48; ca, sa = math.cos(.49), math.sin(.49); wx, wz = 6.55+x*.86*ca+z*.48*sa, -.45-x*.86*sa+z*.48*ca
         if x*x+z*z < .86 and all((wx-c[0])**2+(wz-c[1])**2 > (r+c[2]+.018)**2 for c in zellen): zellen.append((wx, wz, r))
     for i, (x, z, r) in enumerate(zellen): kugel(r*C, cm(x, -2.72, z), zl, (1, .55, 1), 3); kugel(r*.36*C, cm(x, -2.72-r*.5, z), zk, (1, .5, 1), 2)
-    rot = mat('impuls_rot', '#f01408', .2, leucht=.55, lack=.7); hell = mat('impuls_hell', '#fff27a', .2, leucht=.8, lack=.7); Q2 = [q for q in lauf('ast2')[0]][:4][::-1]+[(6.45, -2.85, -.5)]; Q1 = [q for q in lauf('ast1')[0]][:4][::-1]+[(6.4, -2.85, -.35)]
-    for d in (0, 9, 18): impuls(Q2, .30, rot, max(1, f-10+d), f+6+d, .22)
-    for d in (4, 14): impuls(Q1, .27, hell, max(1, f-10+d), f+6+d, .22)
+    rot = mat('impuls_rot', '#f01408', .2, leucht=.55, lack=.7); hell = mat('impuls_hell', '#ff2a08', .2, leucht=.5, lack=.7); Q2 = [q for q in lauf('ast2')[0]][:4][::-1]+[(6.3, -2.9, -.66)]; Q1 = [q for q in lauf('ast1')[0]][:4][::-1]+[(6.4, -2.9, -.16)]
+    for d in (0, 11, 22): impuls(Q2, .26, mat('impuls_blau', '#0a62e6', .2, leucht=.5, lack=.7), max(1, f-10+d), f+7+d, None, 4)
+    for d in (0, 11, 22): impuls(Q1, .31, hell, max(1, f-10+d), f+7+d, None, 4)
     for m in (zl, kern._M['knoten_schnitt']):
         v = regler(m.node_tree, 'blink'); p = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); p.inputs['Emission Color'].default_value = (*rgb('#ff4a1c'), 1); m.node_tree.links.new(v.outputs[0], p.inputs['Emission Strength']); wert(m, 'blink', [(1, 0.), (f+5, 0.), (f+8, .9), (f+13, .15), (kn, .2), (kn+3, 1.3), (kn+9, .3), (kn+13, 1.1)])
-    kamera([(1, cm(1.0, -13, 2.2), cm(5.0, -2.4, -.55)), (kn, cm(4.2, -9.2, .5), cm(6.2, -2.6, -.55)), (t.N, cm(4.6, -8.5, .4), cm(6.3, -2.6, -.55))], 62, 5.6, cm(6.3, -2.7, -.45))
+    kamera([(1, cm(3.0, -12.6, 1.9), cm(5.75, -2.4, -.55)), (kn, cm(4.8, -10.0, .5), cm(6.35, -2.6, -.6)), (t.N, cm(5.3, -9.1, .4), cm(6.5, -2.6, -.6))], 62, 5.6, cm(6.3, -2.7, -.45))
 def s8(t):          # the signal goes on to the brain, which looks at the forehead
     studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = nervenkopf(); v = t.wort('verwechselt'); a = t.wort('adresse'); rot = mat('impuls_rot', '#f01408', .2, leucht=.55, lack=.7); W = [(6.4, -2.5, -.4), (7.4, -1.8, -.25), (8.2, -.5, -.1), (8.4, -.12, 1.6), (7.6, -.12, 3.4), (6.6, -.12, 6.0), (6.3, -.12, 8.2), (6.0, -.12, 9.2)]
     for d in (-6, 0, 6): impuls(W, .24, rot, max(1, v-12+d), v+2+d, .2)
     aufleuchten(None, ['ast2'], [(1, 1.)], '#12a8ff'); aufleuchten(None, ['ast1'], [(1, 0.), (v, 0.), (v+5, 1.)], '#f01208', .4); kaelte(k, [(1, 1.), (t.N, 1.)], [(1, 0.), (v+2, 0.), (v+5, 1.2), (v+9, .8), (a, 1.), (a+5, 1.4), (t.N, 1.)]); schmerz(v+3); reif(-30, 6)
-    kamera([(1, cm(0, -36, -4.5), cm(4.2, 0, -2.6)), (v, cm(-1, -38, -1.5), cm(4.2, 0, -.2)), (a, cm(-6, -31, 2.5), cm(1.3, 0, 2.3)), (t.N, cm(-6.5, -28.5, 2.8), cm(.9, 0, 2.4))], 62)
+    kamera([(1, cm(0, -36, -4.5), cm(4.2, 0, -2.6)), (v, cm(-3, -40, -1.5), cm(3.0, 0, -.2)), (v+8, cm(-5.5, -38, 1.0), cm(1.7, 0, 1.4)), (a, cm(-6, -31, 2.5), cm(1.3, 0, 2.3)), (t.N, cm(-6.5, -28.5, 2.8), cm(.9, 0, 2.4))], 62)
 # ================================================================== tissue of the palate (1 unit = 4 mm)
 BX, BZ = 6., 3.; ZC = lambda x: .10*math.sin(1.3*x+.4)
 def malen_block():
@@ -291,7 +295,7 @@ def zellstrom(n, lage, radius, x0, x1, m, seed=3, gr=1., N=60):
     """red blood cells: lage(f) = way run until frame f, radius(f) = free radius"""
     rng = random.Random(seed); me = blutzelle(m).data; import bpy; bpy.data.objects.remove(bpy.data.objects['zelle']); L_ = x1-x0
     for i in range(n):
-        o = bpy.data.objects.new('zelle_', me); bpy.context.scene.collection.objects.link(o); s0 = (i+rng.uniform(-.3, .3))/n*L_; g = rng.uniform(0, math.pi); q = rng.uniform(.0, .80)**.6; d0 = [rng.uniform(-1, 1) for _ in range(3)]; w = rng.uniform(.5, 1.4); vorher = None
+        o = bpy.data.objects.new('zelle_', me); bpy.context.scene.collection.objects.link(o); s0 = (i+rng.uniform(-.3, .3))/n*L_; g = rng.uniform(0, math.pi); q = rng.uniform(.08, .95)**.5; d0 = [rng.uniform(-1, 1) for _ in range(3)]; w = rng.uniform(.5, 1.4); vorher = None
         for f in range(0, N+2):
             sx = s0+lage(f)*rng.uniform(1, 1); u = sx % L_; R = max(.0, radius(f)-.10*gr); x = x0+u; e = min(1, u/.25, (L_-u)/.25); o.location = (x, .05+q*R*math.sin(g), ZC(x)+q*R*math.cos(g)); o.rotation_euler = (d0[0]*1.2+w*.05*f*0, 1.2+d0[1]*.7+w*lage(f)*.9, d0[2]*.8); k = gr*max(.001, e)*min(1, .62+.7*radius(f)); o.scale = (k, k, k); neu = int(sx//L_)
             for p in ('location', 'rotation_euler', 'scale'): o.keyframe_insert(p, frame=f)
@@ -311,8 +315,8 @@ def block3(x0=-1.45, x1=1.45, tiefe=1.0):
     return u
 def s3(t):          # the fine vessels of the palate tighten from front to back, ice below
     studio(s=1.5); f = t.wort('ziehen'); u = block3(); haut = u.data.materials[0]; faerben(haut, 'kalt', (-.1, .4, -1.2), (1.7, 1.6, .8), '#a9e6ff', .1, weich=.6); wert(haut, 'kalt', [(1, 1.)]); m = mat('arterie', '#d4141f', .2, sss=.15, sss_r=.04, lack=.8, relief=.18, korn=22); rng = random.Random(6)
-    xs = np.linspace(-1.52, 1.52, 13); h = ader([(x, -.02, ZC(x)) for x in xs], .235, m); warten = lambda x: f+(x+1.5)/3*20
-    for i, x in enumerate(xs): radius_key(h, i, [(1, 1.), (max(2, warten(x)-6), 1.03), (warten(x)+7, .46), (t.N, .42)])
+    xs = np.linspace(-1.52, 1.52, 13); h = ader([(x, -.02, ZC(x)) for x in xs], .29, m); warten = lambda x: f+(x+1.5)/3*20
+    for i, x in enumerate(xs): radius_key(h, i, [(1, 1.), (max(2, warten(x)-6), 1.03), (warten(x)+7, .40), (t.N, .36)])
     for k in range(9):                                   # side branches down to the surface, a few up to the bone
         x = -1.3+k*.33+rng.uniform(-.05, .05); d = -1 if k % 4 != 3 else 1; dx = rng.uniform(.16, .34); P = [(x, -.02, ZC(x)+d*.05), (x+dx*.35, -.03, ZC(x)+d*.34), (x+dx*.8, -.02, d*.58), (x+dx*1.0, -.02, d*.80)]; q = ader(P, .095, m, [1.1, 1., .8, .5])
         for i, g in enumerate((1.1, 1., .8, .5)): radius_key(q, i, [(1, g), (warten(x)-3, g*1.02), (warten(x)+9, g*.45), (t.N, g*.42)])
@@ -327,7 +331,7 @@ def s4(t):          # inside the vessel: it snaps open, the cells shoot through
     studio(s=1.6); f = t.wort('schlagartig')+1; w = wand(-2.6, 2.6, (.20, .52), (.56, .74)); P = [(1, 0.), (f-1, -.04), (f+3, 1.18), (f+7, .90), (f+11, 1.07), (f+15, .98), (f+20, 1.), (f+28, 1.05), (t.N, .99)]
     for o, k in w: skey(k, P)
     fr = [q[0] for q in P]; va = [q[1] for q in P]; radius = lambda x: .20+.36*float(np.interp(x, fr, va)); lage = lambda x: .012*x if x < f else .012*f+.02*(x-f)+.16*max(0, x-f-1)-.045*max(0, x-f-14)
-    zellstrom(64, lage, radius, -2.5, 2.5, mat('blutzelle', '#d3101b', .22, sss=.2, sss_r=.03, lack=.7), N=t.N)
+    zellstrom(84, lage, radius, -2.5, 2.5, mat('blutzelle', '#d3101b', .22, sss=.2, sss_r=.03, lack=.7), gr=1.2, N=t.N)
     for s in (1, -1):
         for x in (-.55, .75): p = pfeil((x, -.16, ZC(x)+s*.80), (x, -.16, ZC(x)+s*1.26), .034, mat('weiss', '#ffffff', .35, leucht=.35)); key(p, 'scale', [(1, (0, 0, 0)), (f, (0, 0, 0)), (f+5, (1, 1, 1))], 'federnd')
     kamera([(1, (-1.3, -3.9, .35), (-.1, .1, .02)), (f, (-.9, -3.5, .28), (-.05, .1, .0)), (f+4, (-.75, -4.7, .33), (0, .1, .0)), (t.N, (.5, -4.4, .30), (.1, .1, .0))], 50)
@@ -345,9 +349,100 @@ def s5(t):          # nerve endings around the wide vessel raise the alarm
         x = -1.75+k*.40; p = np.array((x-.18, -.10, .42+.03*math.sin(x*3))); z = ZA(x); R = .455
         P = [tuple(p), (x-.06, -.24, z+R*.95)]+[(x+.05*math.sin(q*3+k), .05-R*math.cos(q), z+R*math.sin(q)) for q in (.75, .25, -.25, -.70)]; schlauch(P, .040, rot, [1.4, 1.1, .95, .8, .65, .55], 'ende'); enden.append(P[-1]); b = kugel(.062, P[-1], rot, sub=3); key(b, 'scale', [(1, (1, 1, 1)), (a-2, (1, 1, 1)), (a+4+k % 3, (1.6, 1.6, 1.6)), (a+9, (1.2, 1.2, 1.2)), (t.N, (1.5, 1.5, 1.5))])
         for s in (-1, 1): Q = [P[2], (P[2][0]+s*.10, P[3][1]-.01, P[3][2]+.06), (P[2][0]+s*.15, P[4][1]-.0, P[4][2]+.04)]; schlauch(Q, .026, rot, [1, .8, .5], 'ende'); kugel(.04, Q[-1], rot, sub=2)
-    p = next(q for q in rot.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); v = regler(rot.node_tree, 'alarm'); mx = rot.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; A, B = [i for i in mx.inputs if i.type == 'RGBA'][:2]; A.default_value = (*rgb('#ffd84a'), 1); B.default_value = (*rgb('#ff1408'), 1); L = rot.node_tree.links.new; L(v.outputs[0], mx.inputs[0]); L(next(o for o in mx.outputs if o.type == 'RGBA'), p.inputs['Base Color']); p.inputs['Emission Color'].default_value = (*rgb('#ff1408'), 1); e = rot.node_tree.nodes.new('ShaderNodeMath'); e.operation = 'MULTIPLY'; e.inputs[1].default_value = .6; L(v.outputs[0], e.inputs[0]); L(e.outputs[0], p.inputs['Emission Strength']); wert(rot, 'alarm', [(1, 0.), (n_, .0), (a-3, .35), (a+1, 1.), (a+5, .55), (a+9, 1.), (a+13, .55), (t.N+2, 1.)])
+    p = next(q for q in rot.node_tree.nodes if q.type == 'BSDF_PRINCIPLED'); v = regler(rot.node_tree, 'alarm'); mx = rot.node_tree.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; A, B = [i for i in mx.inputs if i.type == 'RGBA'][:2]; A.default_value = (*rgb('#ffd84a'), 1); B.default_value = (*rgb('#ff3a08'), 1); L = rot.node_tree.links.new; L(v.outputs[0], mx.inputs[0]); L(next(o for o in mx.outputs if o.type == 'RGBA'), p.inputs['Base Color']); p.inputs['Emission Color'].default_value = (*rgb('#ff1408'), 1); e = rot.node_tree.nodes.new('ShaderNodeMath'); e.operation = 'MULTIPLY'; e.inputs[1].default_value = .6; L(v.outputs[0], e.inputs[0]); L(e.outputs[0], p.inputs['Emission Strength']); wert(rot, 'alarm', [(1, 0.), (n_, .0), (a-3, .3), (a+1, 1.4), (a+5, .7), (a+9, 1.4), (a+13, .7), (t.N+2, 1.4)])
     ir = mat('impuls_rot', '#f01408', .2, leucht=.55, lack=.7); NP2 = [(x/C, (y-.09)/C, z/C) for x, y, z in NP]
     for d in range(0, 60, 9): n_-2+d < t.N and impuls(NP2, .155/C, ir, n_-2+d, n_+24+d)
     kamera([(1, (-1.7, -4.6, .5), (-.75, 0, -.12)), (n_, (-1.3, -4.3, .5), (-.45, 0, -.08)), (t.N, (.9, -4.3, .75), (.75, 0, .10))], 50)
 _B5 = {}
 def bahn_5(P): k = tuple(P); _B5[k] = _B5.get(k) or bahn(P); return _B5[k]
+# ================================================================== the count: out of a hundred
+def schnecke(loc, gr, m1='#c98a4a'):
+    """small snail"""
+    P = []; ob = []
+    for i in range(46): a = i*.42; r_ = .5*math.exp(-i*.052); P.append((r_*math.cos(a), .16*(1-r_*2)*-1, .62+r_*math.sin(a)))
+    ob.append(schlauch(P, .26, mat('haus', m1, .3, lack=.6, relief=.3, korn=9, fleck=.5, fleck_farbe='#8a4a20'), [max(.08, math.exp(-i*.055)) for i in range(46)], 'haus')); h = mat('schnecke', '#e8c79a', .35, sss=.3, sss_r=.05, lack=.5, relief=.3, korn=14)
+    ob.append(schlauch([(1.25, 0, .06), (.7, 0, .13), (0, 0, .17), (-.6, 0, .19), (-.95, 0, .34), (-1.12, 0, .62)], .19, h, [.25, .8, 1., 1., .95, .8], 'leib')); ob.append(kugel(.19, (-1.15, 0, .68), h, (1, .95, .95), 4))
+    for s in (-1, 1): ob.append(schlauch([(-1.17, .06*s, .78), (-1.25, .11*s, 1.0), (-1.30, .15*s, 1.16)], .035, h, [1.2, .9, .8], 'fuehler')); ob.append(kugel(.066, (-1.31, .15*s, 1.18), mat('sauge', '#ffffff', .1, lack=1.), sub=3)); ob.append(kugel(.036, (-1.35, .13*s-.02, 1.19), mat('spupille', '#101014', .1), sub=2))
+    g = gruppe(ob); g.location = loc; g.scale = (gr,)*3; return g
+def figur(m):
+    """pawn as one mesh"""
+    o = dreh([(0, 0), (.30, 0), (.33, .05), (.30, .11), (.20, .20), (.13, .42), (.115, .56), (.16, .60), (.115, .64), (0, .64)], m, 28, 'figur'); return o
+def brett(y0, z0, zahl, treffer, seed, breite=4.7):
+    """board with 10 x 10 pawns; `treffer` = frames at which heads turn red"""
+    import bpy; b = box((breite+.25, breite*.72, .22), (0, y0, z0-.11), mat('brett', '#f7f3ea', .35, lack=.4), .09); ks = mat('koerper', '#2f7fd6', .3, lack=.5); ko = mat('kopf', '#f1bd98', .35, sss=.2, sss_r=.04, lack=.3); kr = mat('kopf_rot', '#e8130a', .25, lack=.6, leucht=.25); K_ = figur(ks).data; H1 = kugel(.17, (0, 0, 0), ko, sub=3, name='k1').data; H2 = kugel(.17, (0, 0, 0), kr, sub=3, name='k2').data
+    for n in ('figur', 'k1', 'k2'): bpy.data.objects.remove(bpy.data.objects[n])
+    def neu(me, loc): o = bpy.data.objects.new('stein', me); bpy.context.scene.collection.objects.link(o); o.location = loc; return o
+    rng = random.Random(seed); pl = [(i, j) for i in range(10) for j in range(10)]; rot = {}; fr = [(i, j) for i, j in pl if 1 <= i <= 8 or rng.random() < .4]; rng.shuffle(fr); fr = sorted(fr[:len(treffer)], key=lambda q: (q[1], q[0]))
+    for q, f in zip(fr, treffer): rot[q] = f
+    for i, j in pl:
+        x = (i-4.5)*breite/10; y = y0+(4.5-j)*breite*.70/10; neu(K_, (x, y, z0)); f = rot.get((i, j)); h = neu(H1, (x, y, z0+.78))
+        if f:
+            h2 = neu(H2, (x, y, z0+.78)); h.scale = (1, 1, 1); key(h, 'scale', [(1, (1, 1, 1)), (f+1, (.01, .01, .01))], 'ruck'); key(h2, 'scale', [(1, (0, 0, 0)), (f-2, (.0, .0, .0)), (f+3, (1.75, 1.75, 1.75)), (f+7, (1.32, 1.32, 1.32))], 'weich'); key(h2, 'location', [(f, (x, y, z0+.78)), (f+3, (x, y, z0+1.08)), (f+7, (x, y, z0+.85))], 'weich')
+    return b
+def s11(t):         # 13 of 100 slow eaters, 27 of 100 fast ones
+    studio(s=4.2, mitte=(0, 0, 1)); h = t.wort('halb'); a = t.wort('versuch'); z1 = [round(a+i*(h-a)/12) for i in range(13)]; z2 = [round(a+i*(t.N-16-a)/26) for i in range(27)]
+    brett(2.95, 0., 100, z1, 4); brett(-2.35, 0., 100, z2, 9); sn = schnecke((0, 0, 0), 1.5); key(sn, 'location', [(1, (1.7, 5.45, -.05)), (t.N, (.0, 5.45, -.05))], 'linear'); g = eistuete(True, 18.); g.location = (.9, .32, .45); g.rotation_mode = 'ZYX'; g.rotation_euler = (0, -1.35, 1.45); wackeln(g, 'rotation_euler', .03, 1.6)
+    kamera([(1, (-1.4, -11.5, 17.5), (0, .55, .2)), (t.N, (1.2, -10.6, 16.6), (0, .55, .2))], 62)
+# ================================================================== Lena and her ice
+def eistuete(biss=False, gr=1.):
+    """waffle cone (10.5 cm) with a scoop (6 cm), origin = where the hand holds it, metres x gr"""
+    from skimage.measure import marching_cubes; import bpy; f = f'{Z}/kugel_{int(biss)}.npz'
+    if not os.path.exists(f):
+        ax = K.achsen(.055, (-3.7, 3.7, -3.7, 3.7, -2.4, 3.6)); X, Y, Zz = ax[0][:, None, None], ax[1][None, :, None], ax[2][None, None, :]; r = np.random.default_rng(8); sh = (len(ax[0]), len(ax[1]), len(ax[2])); rs = lambda q: (lambda a: a/a.std())(K.nd.gaussian_filter(r.standard_normal(sh).astype('f4'), q)); n = rs(9); n2 = rs(3.2); w = np.arctan2(Y, X)
+        d = np.sqrt(X**2+Y**2+Zz**2)-3.0; kr = np.sqrt((np.sqrt(X**2+Y**2)-2.75-.22*np.sin(w*5+1))**2+((Zz+1.35-.16*np.sin(w*7))/.75)**2)-.52; d = K.smin(d, kr, .35)+.07*n+.045*n2
+        if biss:
+            for m, q in (((0, -2.55, 1.9), 1.55), ((1.25, -2.2, 1.75), 1.25), ((-1.25, -2.2, 1.75), 1.25), ((0, -1.55, 2.75), 1.45)): d = K.smax(d, -(np.sqrt((X-m[0])**2+(Y-m[1])**2+(Zz-m[2])**2)-q+.06*n2), .16)
+        d = np.maximum(d, -2.2-Zz); v, q, _, _ = marching_cubes(np.pad(d, 1, constant_values=1.), 0.); np.savez(f, v=((v-1)*.055+[-3.7, -3.7, -2.4]).astype('f4'), t=q[:, ::-1].astype('i4'))
+    R = np.load(f); m = .01*gr; me = mat('eiscreme'+str(gr), '#fff3dc', .38, sss=.3, sss_farbe=(1, .85, .65), sss_r=.008*gr, lack=.25, relief=.45, korn=260/gr, fleck=.12, fleck_farbe='#f6e2bd'); ku = kern._mesh('kugel', R['v']*m+np.array([0, 0, .076*gr]), R['t'], me)
+    def wf(u, v): w = u*2*math.pi; z = -.060+.112*v; r_ = (.0045+.0225*v**.92); g = max(math.cos((u*15+v*7)*2*math.pi), math.cos((u*15-v*7)*2*math.pi)); r_ += .0011*max(0, (g-.55)/.45)**.6*min(1, v*6); return (r_*math.cos(w)*gr, r_*math.sin(w)*gr, z*gr)
+    wa = flaeche(wf, 420, 220, mat('waffel'+str(gr), '#d9964a', .5, sss=.1, sss_r=.005*gr, relief=.2, korn=300/gr, fleck=.4, fleck_farbe='#b8702a'), 'waffel', zu_u=True); so = wa.modifiers.new('d', 'SOLIDIFY'); so.thickness = .0015*gr; wa.parent = ku; wa['prop'] = ku['prop'] = 'becher'; return ku
+def lena(t, seed=3, extra=None):
+    """Lena with own poses (arm close to the mouth) and faces; extra = {face channel: [(frame, value), ..]} on top of the emotions (eyes shut tight, chewing)"""
+    import _poses as Q, motion as Mo
+    H = Q._h((50, 54, 58, 62), (16, 20, 22), 34, (.8, 1.15, .85)); arm = lambda at: dict(space='head', at=at, dir=(-.50, -.80, .28), palm=(-.86, .50, 0), pole=(.75, .05, -1), **H)
+    Q.POSES.update(eis_nah=dict(head=(-3, 0, 0), neck=(4, 0, 0), chest=(3, 0, 0), arm_R=arm((.030, -.180, -.122))), eis_biss=dict(head=(4, 0, 0), neck=(7, 0, 0), chest=(4, 0, 0), arm_R=arm((.024, -.166, -.118))), eis_ab=dict(head=(-3, 0, -3), arm_R=arm((.052, -.190, -.180))),
+     eis_stich=dict(head=(9, 5, 4), neck=(5, 0, 0), clav=(0, -12, -6), chest=(3, 0, 0), arm_R=arm((.085, -.205, -.215))), eis_zucken=dict(head=(-2, 9, 3), neck=(2, 0, 0), clav=(0, -13, -3), arm_R=arm((.075, -.200, -.165)), arm_L=dict(space='sh', at=(.105, -.285, -.180), dir=(.50, -.70, .35), palm=(.05, -.25, 1), pole=(.35, .7, -1), **Q.OPEN)))
+    Q.EMO.update(biss_auf=Q._e(op=.92, pa=.25, up=.45, inn=.2, wide=.25, _keep=0, _brow=.1, _blink=.3), biss_zu=Q._e(op=.16, pu=.25, slit=.35, inn=.1, _keep=0, _blink=.3), kaut=Q._e(puller=.55, cp=.30, slit=.32, up=.16, _keep=.2), stutzt=Q._e(op=.05, pa=.3, up=.75, inn=.5, wide=.8, _keep=0, _brow=0),
+     stich=Q._e(op=.22, pa=.8, rt=.9, dr=.55, ur=.35, down=(.5, 1.), inn=(.0, .3), up=(.4, 0), nel=(.7, .9), plat=.8, _keep=0, _brow=0, _blink=0.), grinst=Q._e(puller=.80, ur=.30, cp=.05, slit=.30, up=(.05, .40), pa=.25, _keep=.1, _blink=.5))
+    for n, b in (('biss_auf', 'freundlich'), ('biss_zu', 'freundlich'), ('kaut', 'freundlich'), ('stutzt', 'neutral'), ('stich', 'neutral'), ('grinst', 'schmunzelt')): Q.EMO_BODY[n] = Q.EMO_BODY.get(b, (0,)*12)
+    if not hasattr(Mo, '_face0'):
+        Mo._face0 = Mo._face
+        def face(h, frames, sp, gz):
+            ch = Mo._face0(h, frames, sp, gz)
+            for u, k in getattr(h, 'extra', {}).items(): v = np.interp(frames, [q[0] for q in k], [q[1] for q in k]); ch[u] = np.maximum(ch[u], v) if 'closure' in u else ch[u]+v
+            return ch
+        Mo._face = face
+    h = mensch('lena', 'drinnen', detail='mid'); h.extra = extra or {}; Mo.idle(h, 0, t.N, seed=seed, blinks=False); return h, Mo
+def stirnrot(h, paare):
+    """red glow in the skin of the forehead, tied to the resting shape of the body"""
+    n = len(h.body.data.vertices); v = np.empty(n*3, 'f4'); h.body.data.vertices.foreach_get('co', v); a = h.body.data.attributes.new('ruhe', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', v*100); m = h.body.data.materials[0]; nt = m.node_tree; alt = set(nt.nodes); faerben(m, 'stirn', (-1.0, -14.2, 158.6), (2.9, 5., 2.0), '#d00800', .10, weich=.8, wellig=.05, korn=.8); v = v.reshape(-1, 3)*100; o = v[v[:, 2].argmax()]; print('scheitel', o); faerben(m, 'kopfhaut', (0., o[1]-2.5, o[2]), (4.2, 8.6, 4.4), '#1d1512', weich=.35, wellig=.05, korn=.8); wert(m, 'kopfhaut', [(1, 1.)])
+    r = nt.nodes.new('ShaderNodeAttribute'); r.attribute_name = 'ruhe'
+    for q in set(nt.nodes)-alt:
+        if q.type == 'TEX_COORD':
+            for l in list(q.outputs['Object'].links): nt.links.new(r.outputs['Vector'], l.to_socket)
+    wert(m, 'stirn', paare, 'linear')
+def halten(h, Mo, o, dreh=-35): Mo.attach(h, o, 'R', 'becher', rot=(0, 0, dreh))
+def sichtbar(o, paare):
+    for q in [o]+list(o.children):
+        for f, v in paare: q.hide_render = not v; q.keyframe_insert('hide_render', frame=f)
+        for c in kurven(q):
+            if c.data_path == 'hide_render':
+                for k in c.keyframe_points: k.interpolation = 'CONSTANT'
+NAH = lambda e: ((.50, e[1]-.60, e[2]-.085), (-.004, e[1]-.058, e[2]-.075))      # framing shared by the first and the last picture (loop)
+def s1(t):          # bite, then the sting in the forehead
+    studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); from actors import eyes
+    b = t.wort('beißt'); s = t.wort('sticht'); kau = [(b+9, 0.)]+[(b+12+i*3, (.10 if i % 2 else .0)) for i in range(9)]+[(b+42, 0.)]
+    h, Mo = lena(t, 3, {'eye-left-closure': [(s-1, 0), (s+2, .95), (s+20, .95), (s+23, .10)], 'eye-right-closure': [(s-1, 0), (s+2, .95), (t.N+9, .92)], 'eye-left-slit': [(s-1, 0), (s+2, .8), (s+20, .8), (s+23, .1)], 'eye-right-slit': [(s-1, 0), (s+2, .8)], 'mouth-open': kau+[(s, 0.), (s+4, .06), (s+9, 0.), (s+14, .07), (s+20, 0.), (s+26, .06)]}); ganz, an = eistuete(False), eistuete(True); e = eyes(h)
+    with Mo.batch(h):
+        Mo.set_pose(h, 'eis_nah', 0); Mo.set_pose(h, 'eis_biss', 2, blend=5); Mo.set_pose(h, 'eis_ab', b+7, blend=9); Mo.set_pose(h, 'eis_stich', s, blend=4)
+        Mo.emotion(h, 'biss_auf', 0); Mo.emotion(h, 'biss_zu', b, blend=4); Mo.emotion(h, 'kaut', b+10); Mo.emotion(h, 'stutzt', t.wort('plötzlich'), blend=5); Mo.emotion(h, 'stich', s, blend=3)
+        halten(h, Mo, ganz); halten(h, Mo, an, -100); Mo.look(h, (e[0]+.12, -1.6, e[2]-.05), 0); Mo.look(h, (e[0]+.55, -1.4, e[2]-.02), b+12); Mo.look(h, (e[0]+.3, -1.4, e[2]+.35), s+20)
+    sichtbar(ganz, [(1, True), (b+4, False)]); sichtbar(an, [(1, False), (b+4, True)]); stirnrot(h, [(1, 0.), (s, 0.), (s+3, 1.), (s+8, .6), (s+13, 1.), (s+18, .65), (s+23, 1.), (s+28, .65), (s+33, 1.)]); gesichtslicht(e, 1.1, 1); A, B = NAH(e)
+    g = gruppe(schmerz(s+1, mitte=(0, 0, 0), n=5, r0=2.4, laenge=2.6, schritt=33, start=146)); g.scale = (.15,)*3; g.rotation_euler = (0, 0, .70); p = Mo.eye_point(h, s+10); g.location = (p[0]+.012, p[1]-.075, p[2]+.047)
+    kamera([(1, A, B), (b+10, (.47, e[1]-.68, e[2]-.07), (-.01, e[1]-.05, e[2]-.07)), (s-3, (.44, e[1]-.70, e[2]-.05), (-.01, e[1]-.04, e[2]-.055)), (s+5, (.40, e[1]-.56, e[2]-.04), (-.012, e[1]-.06, e[2]-.035)), (t.N, (.36, e[1]-.53, e[2]-.03), (-.012, e[1]-.06, e[2]-.03))], 62)
+def s12(t):         # and yet: the big bite again (ends where the first picture starts)
+    studio(s=.55, mitte=(0, 0, 1.5), key=.8, fuell=.7); from actors import eyes
+    z = t.wort('trotzdem'); g = t.wort('großen'); h, Mo = lena(t, 3); stirnrot(h, [(1, 0.)]); o = eistuete(False); e = eyes(h)
+    with Mo.batch(h):
+        Mo.set_pose(h, 'eis_ab', 0); Mo.set_pose(h, 'eis_zucken', max(3, z-4), blend=7); Mo.set_pose(h, 'eis_ab', z+15, blend=8); Mo.set_pose(h, 'eis_nah', g+6, blend=12); Mo.emotion(h, 'grinst', 0); Mo.emotion(h, 'biss_auf', g+4, blend=12); halten(h, Mo, o); Mo.look(h, (.50, e[1]-.62, e[2]-.05), 0, head=.35); Mo.look(h, (e[0]+.12, -1.6, e[2]-.05), g-3)
+    gesichtslicht(e, 1.1, 1); A, B = NAH(e); kamera([(1, (.44, e[1]-.74, e[2]-.05), (-.005, e[1]-.04, e[2]-.075)), (t.N, A, B)], 62)
