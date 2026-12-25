@@ -83,7 +83,7 @@ def b_handy(S, d):
             for s, sd in ((1, 'R'), (-1, 'L')): hand({1: e(s*.0705, .004, .0095), 2: e(s*.052, .030, -.0135), 3: e(s*.046, .010, -.0140), 4: e(s*.048, -.012, -.0135)}, e(s*.128, -.080, -.018), tuple(R3 @ Vector((-s*.58, .10, .80))), tuple(R3 @ Vector((-s*.45, -.90, .0))), w, side=sd, curl={5: (0, 40, 50, 30)})
             I._deko(S, .12, .1); kam(S, c, .172, 24, 0, 70, .10); return
         o.matrix_world = Matrix.Translation((0, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); q = lambda x, y, z: tuple(M @ Vector((x, y, z))); R3 = M.to_3x3(); v = lambda *a: tuple(R3 @ Vector(a))
-        hand({1: q(.0405, -.0105, .012), 2: q(-.0425, -.0035, .030), 3: q(-.0430, -.0040, .008), 4: q(-.0425, -.0035, -.014), 5: q(-.0400, -.0020, -.034)}, q(.048, .038, -.082), v(-.62, -.02, .78), v(-.30, -1, .0), w)
+        I._hold_phone(S, o, w)
         if f: hand({2: q(*dict(auf_bild=(-.006, -.0125, .004)).get(f, (.002, -.0125, -.040)))}, q(-.070, -.070, -.150), v(.42, .48, .77), v(.10, .90, -.35), w, side='L', curl={2: (0, 18, 18, 8), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)})
         I._deko(S, .12, .1); kam(S, q(0, 0, -.004 if not f else .004), .104, 24, 0, 70, .16); return
     handy_liegt(S, d); n = str(d.get('daneben') or d.get('beilage') or '')
