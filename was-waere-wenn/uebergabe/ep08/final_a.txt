@@ -1,4 +1,4 @@
-python3 sets/e8_stadion.py --view a --fahrt bande,brandt,e8a_ball,e8a_rang,pfosten,reihe,reihen,tor,tot,weg --final
+python3 sets/e8_stadion.py --view a --fahrt bande,brandt,e8a_ball,e8a_netz,e8a_rang,pfosten,reihe,reihen,tor,tot,weg --final
 python3 sets/e8_kueche.py --view t --fahrt t_becker,t_e8a_du,t_e8a_weich,t_ganz,t_tisch --final
 python3 sets/e8_kueche.py --view t --fahrt t_e2k8 --final
 python3 sets/e8_klasse.py --view b --fahrt b_edda,b_fenster,b_rad,b_tot --final
