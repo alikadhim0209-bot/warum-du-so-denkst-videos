@@ -10,7 +10,7 @@ Zeichen: ✅ in Metricool eingeplant · 🔧 wird repariert · 🎙 Stimmen fert
 | So 27.12. | ✅ Sein Klopfen | ✅ Ankunft in 47 Minuten | ✅ Fenster Teil 1 |
 | Mo 28.12. | ✅ Fenster Teil 2 | ✅ Fenster Teil 3 | ✅ Fenster ganz (TikTok) |
 | Di 29.12. | ✅ Klassentreffen Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
-| Mi 30.12. | ✅ Klassentreffen ganz | 🔧 Frisch geflochten | ✅🔧 Sie schläft doch neben dir (Datei wird getauscht) |
+| Mi 30.12. | ✅ Klassentreffen ganz | 🔧 Frisch geflochten (Abgabe 28.12. abends) | ✅ Sie schläft doch neben dir (neuer Schluss drin, id 485090845; letzte kleine Runde bis 29.12. abends, dann Datei erneut tauschen) |
 | Do 31.12. | 🔧 Leuchtturm Teil 1 | 🔧 Teil 2 | 🔧 Teil 3 |
 | Fr 01.01. | 🔧 Leuchtturm ganz | 🎙 Drei Personen | 🎙 Der Fotoautomat |
 | Sa 02.01. | ✅ Station vier Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
