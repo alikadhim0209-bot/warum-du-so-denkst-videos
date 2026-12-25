@@ -15,7 +15,7 @@ module.exports = (H, D, T, S) => {
     H.faden(k, d, m, { schatten: 0 });
     if (o.nach) { H.duSchnuere(k, d, k._du.find(e => e.fig === d).o); o.nach(k, m); } return { d, m }; }; // Schnuere sonst am Ende des Shots von selbst
 
-  Z('13', 'TU.s_schlitz', k => { paar(k, { du: { hoch: 5, emo: [[0, 'worried'], ['13.mir', 'neutral']], look: [[.1, -.3, -1], ['13.du', 0, -.8]] }, mama: { emo: 'neutral', look: [['13.mir', -.4, 0], ['13.doch', -.2, 1], ['13.nach', -.2, 1], ['13.nach+.35', -.4, 0]], pitch: [['13.mir', 0], ['13.doch', .4], ['13.nach', .4], ['13.nach+.35', 0]].map(([a, v]) => [k.at(a), v]) } }); }, { weg: [.14, 0, 'lin'], cam: [842, 494, 1.14] });
+  Z('13', 'TU.s_schlitz', k => { paar(k, { du: { hoch: 5, emo: [[0, 'worried'], ['13.mir', 'neutral']], look: [[.1, -.3, -1], ['13.du', 0, -.8]] }, mama: { emo: 'neutral', look: [['13.mir', -.4, 0], ['13.doch', -.2, 1], ['13.nach', -.2, 1], ['13.nach+.35', -.4, 0]], pitch: [['13.mir', 0], ['13.doch', .4], ['13.nach', .4], ['13.nach+.35', 0]].map(([a, v]) => [k.at(a), v]) } }); }, { weg: [.08, 0, 'lin'], cam: [924, 519, 1.04] });
   Z('14', 'TU.s_rechts', k => { const hoch = { L: [.06, .62, 'open', 0, 'front', undefined, .55], R: [.06, .62, 'open', 0, 'front', undefined, .55] }; // kleines Schulterzucken
     paar(k, { mama: { emo: [[0, 'neutral'], ['14.dich', 'smile']], arms: [[0, RUHT], ['14.schleichst', hoch], ['14.auch', RUHT]], dy: [['14.schleichst', 0], ['14.schleichst+.25', -9], ['14.auch', -9], ['14.auch+.3', 0]] } }); }, { weg: [.2, .6, 'lin'] });
   Z('14.nicht', 'TU.s_schlitz', k => { paar(k, { du: { emo: 'neutral', look: [[.7, 0, -.7], [1, .6, -.1]] }, mama: { emo: 'neutral', look: [[.4, -.4, 0], [.7, -.3, .6]] } }); }, { weg: [0, .25, 'lin'] });
