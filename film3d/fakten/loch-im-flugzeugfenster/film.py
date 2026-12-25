@@ -81,8 +81,12 @@ def scheibe(X, farbe, halb=True, d=.02, loch=False, name='scheibe', nr=12, lochr
 def biegen(o, paare, art='weich'):
     k = o.data.shape_keys.key_blocks['bogen']; k.slider_min = -2; k.slider_max = 2
     for f, v in paare: k.value = v; k.keyframe_insert('value', frame=f)
-    ip, ea = dict(weich=('SINE', 'EASE_IN_OUT'), federnd=('BACK', 'EASE_OUT'), ruck=('ELASTIC', 'EASE_OUT'))[art]
-    for c in kurven(o.data.shape_keys):
+    ip, ea = dict(weich=('SINE', 'EASE_IN_OUT'), federnd=('BACK', 'EASE_OUT'), ruck=('ELASTIC', 'EASE_OUT'))[art]; kv = kurven(o.data.shape_keys)
+    if 'loch' in o.modifiers:         # der Bohrer wandert mit der Woelbung
+        c = o.modifiers['loch'].object; x0 = c.location.x; sl = -ZL/(B+.02); g = (1-sl*sl)*(1-.25*sl*sl)
+        for f, v in paare: c.location.x = x0+v*g; c.keyframe_insert('location', index=0, frame=f)
+        kv += kurven(c)
+    for c in kv:
         for q in c.keyframe_points: q.interpolation = ip; q.easing = ea
 def verschmelzen(teile, m, name='teile'):
     """viele kleine (V, F) zu einem Netz"""
@@ -195,8 +199,8 @@ def fenster_frei(halb=False, blende=True):
     r = wand(False, innen=False, aussen=False); return i, m, a, b, [r['rahmen'], r['dichtung']]
 def s3(t):          # drei Scheiben fahren auseinander, gestaffelt vom Vordergrund unten nach hinten oben
     studio(s=2.6); i, m, a, b, r = fenster_frei(); f = t.wort('drei'); E = eis(X_M[0], .24); g = gruppe([m, E]); m.modifiers['loch'].object.parent = g; ra = gruppe(r)
-    for o, p, d in ((b, (-8., -2., -6.5), -7), (i, (-1.7, 0, -1.2), -2), (g, (-.2, 0, -.05), 3), (a, (1.2, 0, 1.1), 8), (ra, (14, -4, 7), 1)): key(o, 'location', [(1, (0, 0, 0)), (f+d-4, (0, 0, 0)), (f+d+6, p)], 'weich' if o in (b, ra) else 'federnd')
-    softbox((-11.6, -8.6, 1.7), -1, (1.6, 9), 900, 1.2); kamera([(1, (-9.6, -4.6, 1.3), (0, 0, -.35)), (f-3, (-9.4, -5.8, 1.4), (-.1, 0, -.35)), (t.N, (-10.6, -7.9, 1.6), (-.2, .1, -.62))], 62)
+    for o, p, d in ((b, (-8., -2., -6.5), -7), (i, (-1.35, 0, -.95), -2), (g, (-.2, 0, -.05), 3), (a, (1.0, 0, .95), 8), (ra, (14, -4, 7), 1)): key(o, 'location', [(1, (0, 0, 0)), (f+d-4, (0, 0, 0)), (f+d+6, p)], 'weich' if o in (b, ra) else 'federnd')
+    softbox((-11.6, -8.6, 1.7), -1, (1.6, 9), 900, 1.2); kamera([(1, (-9.6, -4.6, 1.3), (0, 0, -.35)), (f-3, (-9.4, -5.8, 1.4), (-.1, 0, -.35)), (t.N, (-10.6, -7.9, 1.6), (-.2, .08, -.72))], 62)
 def s4(t):          # eine Hand zieht den Schluessel ueber die innere Scheibe
     from props_hand import hand
     studio(s=2.); i = scheibe(X_I, GELB, False); m = scheibe((.35, .53), GRUEN, False, name='mitte'); f = t.wort('Kratzer'); x = X_I[0]; n = 24
@@ -281,7 +285,7 @@ def nebel(x, f0, f1):
     T = N('ShaderNodeBsdfTransparent'); D = N('ShaderNodeEmission'); D.inputs[0].default_value = (*rgb('#e6f1f8'), 1); D.inputs[1].default_value = .95; mx = N('ShaderNodeMixShader'); o = N('ShaderNodeOutputMaterial'); L(mr.outputs[0], mx.inputs[0]); L(T.outputs[0], mx.inputs[1]); L(D.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0])
     for f, v in ((1, 4.6), (f0, 4.4), (f1, .95)): R_.outputs[0].default_value = v; R_.outputs[0].keyframe_insert('default_value', frame=f)
     U = umriss(0, False); return K._mesh('nebel', [(x+woelb(z), y, z) for y, z in U], [tuple(range(len(U)))], m)
-def tropfenmat(): return mat('tropfen', '#bfe4f7', rau=.08, leucht=.25, lack=1.)
+def tropfenmat(): return mat('tropfen', '#86c2e8', rau=.08, leucht=.25, lack=1.)
 def fluegel():
     """Tragflaeche mit Winglet, vom Fenster aus gesehen"""
     P = [(6, -4, -7.5, 9, 1.1), (30, 2.5, -4.8, 5.2, .55), (44, 6.3, -3.4, 3., .3), (46.2, 7.2, -2.2, 2.4, .2), (47.4, 8.4, 1.6, 1.4, .12)]; V = []; F = []; n = 24
@@ -289,9 +293,12 @@ def fluegel():
         for a in np.linspace(0, 2*math.pi, n, endpoint=False): q = math.cos(a); V.append((x, y+c*.5*q, z+d*math.sin(a)*(.65-.35*q)))
     for k in range(len(P)-1):
         for i in range(n): w = (i+1) % n; F.append((k*n+i, k*n+w, (k+1)*n+w, (k+1)*n+i))
-    F += [tuple(range(n)), tuple(range(len(V)-1, len(V)-n-1, -1))]; o = K._mesh('fluegel', V, F, mat('fluegel', '#dfe6ec', .35, lack=.4)); e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = .7; return o
+    F += [tuple(range(n)), tuple(range(len(V)-1, len(V)-n-1, -1))]; o = K._mesh('fluegel', V, F, mat('fluegel', '#aab6c2', .35, lack=.4)); o.data.materials.append(mat('winglet', '#1766c4', .3, lack=.5))
+    for q in o.data.polygons: q.material_index = int(q.center.x > 45)
+    for a, b in (((8, -5.6), (43.5, 5.1)), ((14, -1.6), (30, 1.6))): schlauch([(a[0], a[1], -7.5+(a[0]-6)/9.3+.75), (b[0], b[1], -7.5+(b[0]-6)/9.3+.42)], .05, mat('fuge', '#5a6672', .6))
+    e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = .7; return o
 def s10(t):         # Beschlag zieht durch das Loch ab, Sicht wird klar
-    studio(s=2.6, fuell=1.); W = wand(False, W=3.4, H=4.4); scheibe(X_I, GELB, False, klarmat=klar('klar2', (.97, .99, 1), .5, .02, .02)); scheibe(X_M, GRUEN, False, loch=True, klarmat=klar('klar2')); scheibe(X_A, BLAU, False, klarmat=klar('klar2')); eis(X_M[0], .30); f = t.wort('entweicht'); fe = t.wort('weniger'); nebel(.13, f, fe+4); H, mp = himmel()
+    studio(s=2.6, fuell=1.); W = wand(False, W=3.4, H=4.4); scheibe(X_I, GELB, False, klarmat=klar('klar2', (.985, .995, 1), .25, .02, 0.)); scheibe(X_M, GRUEN, False, loch=True, klarmat=klar('klar2')); scheibe(X_A, BLAU, False, klarmat=klar('klar2')); eis(X_M[0], .30); f = t.wort('entweicht'); fe = t.wort('weniger'); nebel(.13, f, fe+4); H, mp = himmel()
     for fr, v in ((1, 0), (t.N, .05)): mp.inputs['Location'].default_value[1] = v; mp.inputs['Location'].keyframe_insert('default_value', frame=fr)
     g = random.Random(4); fl = fluegel(); licht((-5, -5, 5), (0, 0, 0), 4, 900, (1, .97, .92)); licht((20, -10, 40), (30, 15, -5), 20, 60000)
     for q in range(75):
@@ -299,32 +306,35 @@ def s10(t):         # Beschlag zieht durch das Loch ab, Sicht wird klar
         if l < .25: continue
         d = kugel(r, (X_M[1]+.01+woelb(z), y, z), tropfenmat(), (.55, 1, 1.12), 3); s = f+int(l*9)+g.randint(0, 6); p0 = d.location.copy(); hx = X_M[1]+woelb(ZL)
         key(d, 'location', [(1, p0), (s, p0+Vector((0, 0, -.03))), (s+16, (hx, 0, ZL)), (s+22, (X_M[0]-.35+woelb(ZL), g.uniform(-.1, .1), ZL+g.uniform(0, .25)))], 'rein'); key(d, 'scale', [(1, (.55, 1, 1.12)), (s+8, (.55, 1, 1.3)), (s+16, (.5, .5, .5)), (s+22, (.02,)*3)], 'weich')
-    kamera([(1, (-9.8, -2.2, .5), (0, 0, -.12)), (t.N, (-7.6, -1.1, .15), (0, 0, -.22))], 62)
+    kamera([(1, (-8.9, -2.2, .5), (0, 0, -.18)), (t.N, (-7.6, -1.1, .15), (0, 0, -.22))], 62)
 # ------------------------------------------------------------------ Karim am Fenster, von draussen gesehen
 def fleck(name, mitte, gr, staerke, x, korn=8, farbe='#ffffff', rillen=False):
     """weicher Fleck auf der Scheibe (Hauch, Fettabdruck): Flaeche in Metern mit ovalem, verrauschtem Rand; gibt den Deckungs-Knoten zurueck"""
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = nt.nodes.new; L = nt.links.new; tc = N('ShaderNodeTexCoord'); ln = N('ShaderNodeVectorMath'); ln.operation = 'LENGTH'; L(tc.outputs['Object'], ln.inputs[0])
     nz = N('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = korn*.25; nz.inputs['Detail'].default_value = 5; L(tc.outputs['Object'], nz.inputs['Vector']); w = N('ShaderNodeMath'); w.operation = 'MULTIPLY_ADD'; w.inputs[1].default_value = .55; L(nz.outputs[0], w.inputs[0]); L(ln.outputs['Value'], w.inputs[2])
-    mr = N('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs[1].default_value = 1.05; mr.inputs[2].default_value = .80 if rillen else .35; L(w.outputs[0], mr.inputs[0]); q = mr.outputs[0]
+    mr = N('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs[1].default_value = 1.05; mr.inputs[2].default_value = .45 if rillen else .35; L(w.outputs[0], mr.inputs[0]); q = mr.outputs[0]
     if rillen:                # Hautfalten: waagrechte, leicht gewellte Streifen
         wv = N('ShaderNodeTexWave'); wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 1.5; wv.inputs['Distortion'].default_value = 5.5; wv.inputs['Detail'].default_value = 3; wv.inputs['Detail Scale'].default_value = 1.6; L(tc.outputs['Object'], wv.inputs['Vector'])
-        a = N('ShaderNodeMapRange'); a.inputs[1].default_value = .1; a.inputs[2].default_value = .6; a.inputs[3].default_value = .62; L(wv.outputs['Fac'], a.inputs[0]); b = N('ShaderNodeMath'); b.operation = 'MULTIPLY'; L(q, b.inputs[0]); L(a.outputs[0], b.inputs[1]); q = b.outputs[0]
+        a = N('ShaderNodeMapRange'); a.inputs[1].default_value = .1; a.inputs[2].default_value = .6; a.inputs[3].default_value = .45; L(wv.outputs['Fac'], a.inputs[0]); b = N('ShaderNodeMath'); b.operation = 'MULTIPLY'; L(q, b.inputs[0]); L(a.outputs[0], b.inputs[1]); q = b.outputs[0]
     k = N('ShaderNodeMath'); k.operation = 'MULTIPLY'; k.inputs[1].default_value = staerke; L(q, k.inputs[0]); T = N('ShaderNodeBsdfTransparent'); D = N('ShaderNodeEmission'); D.inputs[0].default_value = (*rgb(farbe), 1); D.inputs[1].default_value = .9; mx = N('ShaderNodeMixShader'); o = N('ShaderNodeOutputMaterial'); L(k.outputs[0], mx.inputs[0]); L(T.outputs[0], mx.inputs[1]); L(D.outputs[0], mx.inputs[2]); L(mx.outputs[0], o.inputs[0])
-    p = K._mesh(name, [(0, -1.1, -1.1), (0, 1.1, -1.1), (0, 1.1, 1.1), (0, -1.1, 1.1)], [(0, 1, 2, 3)], m); p.location = (x, *mitte); p.scale = (1, *gr); return p, k.inputs[1]
+    p = K._mesh(name, [(0, -1.1, -1.1), (0, 1.1, -1.1), (0, 1.1, 1.1), (0, -1.1, 1.1)], [(0, 1, 2, 3)], m); p.location = (x, *mitte); p.scale = (1, *gr); p.visible_shadow = p.visible_diffuse = False; return p, k.inputs[1]
 def knoten(s, paare):
     for f, v in paare: s.default_value = v; s.keyframe_insert('default_value', frame=f)
 ZF = 1.605                                                 # Fenstermitte ueber dem Boden (m)
-def sitzplatz(t, kopf):
+def sitzplatz(t, kopf, seite=((1, .062),)):
     """Karim schaut heraus (+x), von draussen gesehen. Fenster in Metern (Modell x .1). kopf = [(Bild, Abstand 0 = Stirn an der Scheibe .. 1 = zurueckgelehnt)]"""
     import motion as Mo; h = mensch('karim', 'drinnen', loc=(0, 0), dreh=90, detail='mid'); hf = bpy.data.objects.new('huefte', None); bpy.context.scene.collection.objects.link(hf); hf.location = (0, 0, .95); bpy.context.view_layer.update(); h.rig.parent = hf; h.rig.matrix_parent_inverse = hf.matrix_world.inverted()
     vor = set(bpy.data.objects); wand(False, W=5.2, H=6.5); k3 = klar('k3', (.99, .997, 1), .25, .02, 0.)
-    for X, c, l in ((X_I, '#8fa3b3', 0), (X_M, '#5d6f7d', 1), (X_A, '#55656f', 0)): scheibe(X, c, False, loch=bool(l), klarmat=k3)
+    for X, c, l in ((X_I, '#8fa3b3', 0), (X_M, '#5d6f7d', 1), (X_A, '#55656f', 0)): 
+        q = scheibe(X, c, False, loch=bool(l), klarmat=k3); q.visible_shadow = False
+        if not l:             # nur die Kante: spart durchsichtige Schichten vor den Augen (Grenze 8)
+            b = bmesh.new(); b.from_mesh(q.data); bmesh.ops.delete(b, geom=[f for f in b.faces if f.material_index == 0], context='FACES_ONLY'); b.to_mesh(q.data); b.free()
     eis(X_M[1], .27, 1); g = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], name='fenster'); g.scale = (.1,)*3; g.location = (0, 0, ZF)
     # Kabine dahinter: Rueckenlehne, gegenueberliegende Wand mit zwei hellen Fenstern
-    st = M('stoff_blau', farbe='#2f5fae'); box((.12, .50, .85), (-.55, 0, 1.25), st, .05); box((.13, .30, .20), (-.53, 0, 1.74), M('stoff_blau', farbe='#e8edf3'), .05); box((.05, 6, 3), (-2.6, 0, 1.6), mat('kabine', '#d9dde0', .7), 0)
+    st = M('stoff_blau', farbe='#2f5fae'); box((.12, .50, .85), (-.68, 0, 1.25), st, .05); box((.13, .30, .20), (-.66, 0, 1.74), M('stoff_blau', farbe='#3f74c4'), .05); box((.05, 6, 3), (-2.6, 0, 1.6), mat('kabine', '#d9dde0', .7), 0)
     for y in (-.62, .62): kugel(.16, (-2.56, y, 1.72), mat('fensterhell', '#eaf7ff', leucht=1.3), (.05, 1, 1.45))
-    F0 = -.200; key(hf, 'location', [(f, (F0-.13*d, .035, .95)) for f, d in kopf]); key(hf, 'rotation_euler', [(f, (0, .13-.13*d, 0)) for f, d in kopf])
-    Mo.idle(h, 0, t.N+2, seed=2, amount=.6); licht((1.5, -.55, ZF+.75), (0, 0, ZF), .45, 30, (1, .97, .92)); licht((.3, 1.5, ZF+.9), (0, 0, ZF-.1), .3, 9, (1, .95, .88)); licht((-.08, -.30, ZF+.22), (-.17, 0, ZF), .16, 1.7, (1, .95, .88)); licht((-.10, .30, ZF+.05), (-.17, 0, ZF-.02), .16, .9, (.9, .95, 1)); licht((-.45, .35, 2.25), (-.2, 0, ZF+.1), .3, 3, (1, .92, .82))
+    F0 = -.322; key(hf, 'location', [(f, (F0-.13*d, float(np.interp(f, *zip(*seite))), .962)) for f, d in kopf]); key(hf, 'rotation_euler', [(f, (0, .13-.13*d, 0)) for f, d in kopf])
+    Mo.idle(h, 0, t.N+2, seed=2, amount=.6); licht((1.5, -.42, ZF+.30), (-.12, 0, ZF), .40, 26, (1, .97, .92)); licht((-.09, -.24, ZF+.24), (-.24, .02, ZF), .16, 2.4, (1, .95, .88)); licht((-.45, .35, 2.25), (-.25, 0, ZF+.1), .3, 4, (.92, .96, 1))
     return h, Mo
 def schwaden(t, seed=1, n=5):
     """Wolkenfetzen, die zwischen Kamera und Rumpf nach links vorbeiziehen"""
@@ -332,15 +342,17 @@ def schwaden(t, seed=1, n=5):
     for i in range(n): p, s = fleck('schwade', (0, 0), (.30*g.uniform(.8, 1.5), .06*g.uniform(.7, 1.4)), .55, .16+.05*i, 7); z = ZF+(-.21-.03*g.random() if i % 2 else .20+.03*g.random()); f0 = -10+i*22+g.randint(-4, 4); key(p, 'location', [(f0, (.16+.05*i, 1.1, z)), (f0+26, (.16+.05*i, -1.1, z))], 'linear')
 KAM = [((1.02, -.10, ZF+.03), (0, 0, ZF-.060)), ((.94, -.07, ZF+.02), (0, 0, ZF-.056))]
 def s1(t):          # Stirn an die Scheibe, dann der Blick auf das Loch
-    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, l = t.wort('Stirn'), t.wort('Loch'); h, Mo = sitzplatz(t, [(1, .8), (5, .75), (a, 0), (a+4, .10), (a+8, 0), (t.N, 0)])
-    Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'steht', a-9, head=(11, 0, 0), blend=9); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'neutral', a+3); Mo.emotion(h, 'geschockt', l-3, blend=5)
-    Mo.look(h, (3, -.5, ZF+.2), 0, head=0); Mo.look(h, (3, .6, ZF+.1), 40, head=0); Mo.look(h, (.02, .0, ZF-.135), l-12, head=0)
+    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, l = t.wort('Stirn'), t.wort('Loch'); h, Mo = sitzplatz(t, [(1, .50), (5, .45), (a, 0), (a+4, .08), (a+8, 0), (t.N, 0)])
+    Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'steht', a-9, head=(8, 0, 0), blend=9); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'neutral', a+3); Mo.emotion(h, 'geschockt', l-3, 1.25, blend=5)
+    Mo.look(h, (3, -.4, ZF+.05), 0, head=0); Mo.look(h, (3, .5, ZF+.05), 40, head=0); Mo.look(h, (.12, .0, ZF-.10), l-10, head=0)
     p, s = fleck('hauch', (0, ZF-.075), (.055, .040), 0, -.058); knoten(s, [(1, 0), (a+2, 0), (a+10, .55), (a+26, .25), (a+36, .55), (a+54, .2), (l-2, .4), (t.N, .15)])
-    q, s2_ = fleck('druck', (0, ZF+.052), (.046, .024), 0, -.057, 5, '#ffe3d2'); knoten(s2_, [(1, 0), (a-1, 0), (a+1, .5), (t.N, .5)]); schwaden(t)
+    q, s2_ = fleck('druck', (0, ZF+.050), (.036, .019), 0, -.057, 5, '#ffe3d2'); knoten(s2_, [(1, 0), (a-1, 0), (a+1, .5), (t.N, .5)]); schwaden(t)
     kamera([(1, *KAM[0]), (l-3, *KAM[1]), (l+9, (.42, -.05, ZF-.075), (0, 0, ZF-.118)), (t.N, (.40, -.045, ZF-.08), (0, 0, ZF-.118))], 62)
 def s11(t):         # fettiger Stirnabdruck, Ekel, Schulterzucken, wieder nach vorn (= Anfang von s1)
-    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, n = t.wort('Stirnabdruck'), t.wort('nicht'); h, Mo = sitzplatz(t, [(1, .55), (a, .55), (a+8, 1.15), (n, 1.1), (t.N, .8)])
-    Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'achselzucken', n-14, blend=8); Mo.set_pose(h, 'steht', n+8, head=(4, 0, 0), blend=10); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', 4); Mo.emotion(h, 'geschockt', a+2); Mo.emotion(h, 'genervt', a+20); Mo.emotion(h, 'freundlich', n+4)
-    Mo.look(h, (-.05, 0, ZF+.05), 0, head=0); Mo.look(h, (3, -.5, ZF+.2), n+6, head=0)
-    p, s = fleck('abdruck', (0, ZF+.052), (.050, .030), 0, -.057, 6, '#fff3dc', True); knoten(s, [(1, .25), (a-1, .3), (a+5, .95), (t.N-14, .9), (t.N, .25)]); schwaden(t, 3)
+    studio(s=.9, mitte=(0, 0, ZF), key=.0, kante=.0, fuell=.75); a, n = t.wort('Stirnabdruck'), t.wort('nicht'); h, Mo = sitzplatz(t, [(1, .25), (a, .25), (a+8, .75), (n, .75), (t.N, .50)], ((1, -.012), (n, -.012), (t.N, .062)))
+    Mo.set_pose(h, 'steht', 0, head=(4, 0, 0)); Mo.set_pose(h, 'achselzucken', n-14, blend=8); Mo.set_pose(h, 'steht', n+8, head=(4, 0, 0), blend=10); Mo.emotion(h, 'neutral', 0); Mo.emotion(h, 'misstrauisch', 4); Mo.emotion(h, 'geschockt', a+2, 1.2); Mo.emotion(h, 'genervt', a+20); Mo.emotion(h, 'freundlich', n+4)
+    Mo.look(h, (.02, .05, ZF+.06), 0, head=.3); Mo.look(h, (3, -.4, ZF+.05), n+6, head=0)
+    for nm, mi, gr, k in (('abdruck', (.050, ZF+.070), (.054, .038), 1.), ('nase', (.050, ZF+.018), (.013, .019), .9)):       # Stirn und Nase des Vorgaengers
+        p, s = fleck(nm, mi, gr, 0, -.057, 6, '#fff0cf', nm == 'abdruck'); knoten(s, [(1, .35*k), (a-1, .4*k), (a+5, .92*k), (t.N-12, .85*k), (t.N, 0)])
+    schwaden(t, 3)
     kamera([(1, (.86, .08, ZF+.03), (0, 0, ZF-.05)), (a+4, (.70, .05, ZF+.03), (0, 0, ZF-.036)), (n-12, (.74, .02, ZF+.03), (0, 0, ZF-.040)), (t.N, *KAM[0])], 62)
