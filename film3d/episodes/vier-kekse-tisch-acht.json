@@ -220,6 +220,11 @@
     ],
     2.45,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -251,7 +256,11 @@
     }
    ],
    "sfx": [],
-   "note": "Rückblende: Viktor steht abgelenkt an der Cafétür, Handy am Ohr."
+   "note": "Rückblende: Viktor steht abgelenkt an der Cafétür, Handy am Ohr.",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s3",
@@ -327,7 +336,11 @@
     3.6,
     8.0
    ],
-   "licht": 1
+   "licht": 1,
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s4",
@@ -402,16 +415,21 @@
    "kamera": [
     [
      0.55,
-     -1.0,
+     -1.05,
      1.5
     ],
     [
-     -0.3,
+     -0.38,
      0,
      1.0
     ],
-    1.25,
+    1.42,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -471,7 +489,7 @@
    "size": "nah",
    "angle": "links",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -514,16 +532,21 @@
    "kamera": [
     [
      -0.55,
-     -1.0,
+     -1.05,
      1.5
     ],
     [
-     0.3,
+     0.38,
      0,
      1.0
     ],
-    1.25,
+    1.42,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -615,6 +638,10 @@
     ],
     2.6,
     4.0
+   ],
+   "figur": [
+    0.75,
+    0.05
    ]
   },
   {
@@ -668,15 +695,20 @@
      "pose": "reicht",
      "emotion": "freundlich",
      "look": "viktor",
-     "prop": {
-      "kind": "blechdose",
-      "hand": "R",
-      "data": {
-       "kekse": 0.5,
-       "deckel": false
-      },
-      "als": "paket"
-     }
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
+      }
+     ]
     }
    ],
    "sfx": [],
@@ -684,16 +716,21 @@
    "kamera": [
     [
      0.55,
-     -1.0,
+     -1.05,
      1.5
     ],
     [
-     -0.3,
+     -0.38,
      0,
      1.0
     ],
-    1.25,
+    1.42,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -748,7 +785,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor platzt der Kragen. Wir sind wieder beim ersten Bild."
+   "note": "Viktor platzt der Kragen. Wir sind wieder beim ersten Bild.",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s13",
@@ -818,6 +859,11 @@
     ],
     2.55,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -988,7 +1034,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor begreift: Der Dieb war er selbst. Er schaut Karim beschämt an."
+   "note": "Viktor begreift: Der Dieb war er selbst. Er schaut Karim beschämt an.",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s19",
@@ -1029,7 +1079,11 @@
     }
    ],
    "sfx": [],
-   "note": "Karim ist nicht böse. Er meint es freundlich, mit einem kleinen Schmunzeln."
+   "note": "Karim ist nicht böse. Er meint es freundlich, mit einem kleinen Schmunzeln.",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s20",
@@ -1054,20 +1108,25 @@
      "pose": "reicht",
      "emotion": "verlegen",
      "look": "karim",
-     "prop": {
-      "kind": "blechdose",
-      "hand": "R",
-      "data": {
-       "kekse": 4,
-       "deckel": false
-      },
-      "als": "paket"
-     },
      "beats": [
       {
        "line": "l22",
        "word": 0,
        "emotion": "freundlich"
+      }
+     ],
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.8
+       ],
+       "data": {
+        "kekse": 4,
+        "deckel": false
+       }
       }
      ]
     },
@@ -1095,6 +1154,11 @@
     ],
     2.45,
     4.0
+   ],
+   "rand": 1.03,
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -1155,6 +1219,10 @@
     ],
     1.15,
     4.0
+   ],
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
