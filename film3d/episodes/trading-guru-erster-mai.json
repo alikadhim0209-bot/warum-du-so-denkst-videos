@@ -399,7 +399,8 @@
     }
    ],
    "note": "Überblick über das Café: Karim und Jonas sitzen sich am Tisch gegenüber, zwischen ihnen Vertrag, Handy und zwei Kaffeetassen. Dicht daneben der Nebentisch mit einer weiteren Tasse.",
-   "cam": "tisch1_zwei"
+   "cam": "tisch1_zwei",
+   "licht": 1
   },
   {
    "id": "s8",
@@ -909,7 +910,8 @@
     }
    ],
    "note": "Jonas sitzt allein am Tisch. Der Stuhl gegenüber ist leer, vor ihm stehen zwei Kaffeetassen.",
-   "cam": "tisch1_zwei"
+   "cam": "tisch1_zwei",
+   "licht": 1
   },
   {
    "id": "s22",
