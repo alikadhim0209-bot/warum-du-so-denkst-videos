@@ -486,7 +486,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena, eine echte Anruferin, unterwegs in der Stadt. Sie will unbedingt einen Tisch."
+   "note": "Lena, eine echte Anruferin, unterwegs in der Stadt. Sie will unbedingt einen Tisch.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s11",
@@ -558,7 +562,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena hofft noch, dann hört sie seine Absage aus dem Telefon. Jetzt will sie erst recht hin."
+   "note": "Lena hofft noch, dann hört sie seine Absage aus dem Telefon. Jetzt will sie erst recht hin.",
+   "figur": [
+    0.8,
+    0.05
+   ]
   },
   {
    "id": "s13",
@@ -705,7 +713,8 @@
      "word": 0
     }
    ],
-   "note": "Der eine Abend: warmes Licht, wenige Tische. Lena hat endlich ihren Tisch, gegenüber sitzt Viktor im Anzug."
+   "note": "Der eine Abend: warmes Licht, wenige Tische. Lena hat endlich ihren Tisch, gegenüber sitzt Viktor im Anzug.",
+   "cam": "tisch1_zwei"
   },
   {
    "id": "s17",
@@ -718,7 +727,7 @@
    "variant": "abend",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -788,7 +797,7 @@
    "variant": "abend",
    "focus": "lena",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -885,7 +894,12 @@
     }
    ],
    "sfx": [],
-   "note": "Lena ist begeistert und will gleich noch einmal kommen. Jonas steht als Gastgeber im Hemd an ihrem Tisch."
+   "note": "Lena ist begeistert und will gleich noch einmal kommen. Jonas steht als Gastgeber im Hemd an ihrem Tisch.",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.17
+   ]
   },
   {
    "id": "s22",

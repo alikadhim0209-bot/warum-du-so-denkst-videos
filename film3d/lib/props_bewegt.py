@@ -153,7 +153,7 @@ def _(S, d, rec):
     """a hand pulls the envelope out of the torn lining"""
     U = fest([o for k, L in rec if k == 'kuvert' for o in L]); c = U[0][1].translation; H = schiebehand(c.x+.052, c.y-.040, c.z+.006, 'lena', 24)
     def set_(f):
-        k = 1-aus(f, 0, 27); T = Matrix.Translation((-.003*k, .012*k, -.009*k)) @ um(c, dreh(5*k, (0, 0, 1))); setze(U, T); g = ein(f, 30, 52); setze(H, Matrix.Translation((.075*g, -.150*g, .030*math.sin(min(1, g*2.2)*math.pi/2))) @ T)
+        k = 1-aus(f, 0, 27); T = Matrix.Translation((-.003*k, .012*k, -.006*k)) @ um(c, dreh(5*k, (0, 0, 1))); setze(U, T); g = ein(f, 30, 52); setze(H, Matrix.Translation((.075*g, -.150*g, .030*math.sin(min(1, g*2.2)*math.pi/2))) @ T)
     return schritte((0, 30, 3), *weg(30)), set_, None
 @bew(Q.ZV+'s1')
 def _(S, d, rec):
@@ -231,12 +231,14 @@ def _(S, d, rec):
     m = G.meta(d['img'])['data']; t = max(6, einsatz(d['_id'], 1)[0]-3); vor = Q.neu(d['img'], messages=m['messages'][:-1])
     def set_(f): bild(d['img'], vor if f < t else d['img']); return f >= t
     return [0, t-1, t], set_, None
-@bew(Q.E+'s9')
+@bew(Q.E+'s9', Q.E+'s22')
 def _(S, d, rec):
-    """the stop watch runs to 00:11 and stops"""
+    """the stop watch runs 00:09, 00:10, 00:11 and is stopped with a finger on the red button"""
     B_ = [n.image.filepath for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'stoppuhr' in n.image.filepath]; alt = os.path.abspath(bpy.path.abspath(B_[0])); im = {z: graphic('stoppuhr', zeit=z) for z in ('00:09', '00:10')}; im['00:11'] = alt
-    def set_(f): z = '00:09' if f < 5 else '00:10' if f < 29 else '00:11'; bild(alt, im[z]); return z
-    return [0, 4, 5, 28, 29], set_, None
+    bpy.context.view_layer.update(); o = next(L for k, L in rec if k == "stoppuhr")[0]; t = o.matrix_world @ Vector((-.022, -.0058, .0345))
+    H, _h = neue(lambda: Q.hand({2: tuple(t)}, (t.x-.128, t.y+.030, t.z+.052), (.93, -.22, -.30), (-.18, .05, -.98), Q.WER['jonas'], curl={3: (.1, 52, 70, 40), 4: (.1, 58, 72, 40), 5: (.1, 60, 72, 40)})); F = fest(H)
+    def set_(f): z = '00:09' if f < 5 else '00:10' if f < 29 else '00:11'; bild(alt, im[z]); k = 1-ein(f, 17, 29); setze(F, Matrix.Translation((-.004*k, .001*k, .011*k))); return z, round(k, 3)
+    return [0, 4, 5, 17, 20, 23, 25, 27, 28, 29], set_, None
 @bew(Q.PA+'s13')
 def _(S, d, rec):
     """the child's hand pushes the half full plate over"""
@@ -269,3 +271,15 @@ def _(S, d, rec):
     def set_(f):
         u = max(.02, .62*weich(f, 6, 22)); g = 1-weich(f, 0, 6); im = graphic('strichkalender', n=d.get('striche', 24), voegel=False, letzter=round(u, 3)) if u < .619 else alt; bild(alt, im); l = Vector(G.meta(im)['letzter'])-l1; setze(H, Matrix.Translation((l.x*.297+.008*g, -.012*g, -l.y*.42)))
     return schritte((0, 24, 2)), set_, None
+@bew(Q.HH+'s5', Q.HH+'s20')
+def _(S, d, rec):
+    """the calculator shows its result when it is spoken"""
+    t = 46 if d['_id'].endswith('s5') else 8; vor = Q.neu(d['img'], ergebnis='')
+    def set_(f): bild(d['img'], vor if f < t else d['img']); return f >= t
+    return [0, t-1, t], set_, None
+@bew(Q.HH+'s13')
+def _(S, d, rec):
+    """the note is pulled up out of the menu"""
+    F = fest(gruppe(rec, 'hand')+[o for o in bpy.data.objects if 'bw' in o]); r, u, n = achsen(S)
+    def set_(f): k = 1-aus(f, 0, 24); setze(F, Matrix.Translation(u*(-.045*k)+r*(.012*k)))
+    return schritte((0, 24, 3)), set_, None

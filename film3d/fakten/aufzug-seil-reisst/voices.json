@@ -1,0 +1,453 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "drückst",
+    "start": 0.2,
+    "end": 0.48
+   },
+   {
+    "text": "auf",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "die",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "Zehn,",
+    "start": 0.88,
+    "end": 1.44
+   },
+   {
+    "text": "und",
+    "start": 1.56,
+    "end": 1.68
+   },
+   {
+    "text": "über",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "dir",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "reißt",
+    "start": 2.4,
+    "end": 2.76
+   },
+   {
+    "text": "ein",
+    "start": 2.8,
+    "end": 2.96
+   },
+   {
+    "text": "Seil.",
+    "start": 3.04,
+    "end": 3.84
+   },
+   {
+    "text": "Zum",
+    "start": 3.88,
+    "end": 4
+   },
+   {
+    "text": "Glück",
+    "start": 4.08,
+    "end": 4.32
+   },
+   {
+    "text": "hängt",
+    "start": 4.373,
+    "end": 4.52
+   },
+   {
+    "text": "deine",
+    "start": 4.56,
+    "end": 4.72
+   },
+   {
+    "text": "Kabine",
+    "start": 4.8,
+    "end": 5.2
+   },
+   {
+    "text": "meist",
+    "start": 5.24,
+    "end": 5.52
+   },
+   {
+    "text": "an",
+    "start": 5.6,
+    "end": 5.68
+   },
+   {
+    "text": "mehreren.",
+    "start": 5.72,
+    "end": 6.64
+   },
+   {
+    "text": "Reißen",
+    "start": 6.72,
+    "end": 7.04
+   },
+   {
+    "text": "alle,",
+    "start": 7.12,
+    "end": 7.6
+   },
+   {
+    "text": "sackt",
+    "start": 7.64,
+    "end": 7.92
+   },
+   {
+    "text": "sie",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "ab.",
+    "start": 8.2,
+    "end": 8.72
+   },
+   {
+    "text": "Ein",
+    "start": 8.8,
+    "end": 8.88
+   },
+   {
+    "text": "dünnes",
+    "start": 8.96,
+    "end": 9.28
+   },
+   {
+    "text": "Extraseil",
+    "start": 9.36,
+    "end": 10.08
+   },
+   {
+    "text": "dreht",
+    "start": 10.16,
+    "end": 10.4
+   },
+   {
+    "text": "dabei",
+    "start": 10.507,
+    "end": 10.72
+   },
+   {
+    "text": "oben",
+    "start": 10.8,
+    "end": 11.04
+   },
+   {
+    "text": "ein",
+    "start": 11.12,
+    "end": 11.2
+   },
+   {
+    "text": "Rad.",
+    "start": 11.28,
+    "end": 11.92
+   },
+   {
+    "text": "Läuft",
+    "start": 11.96,
+    "end": 12.16
+   },
+   {
+    "text": "es",
+    "start": 12.24,
+    "end": 12.32
+   },
+   {
+    "text": "zu",
+    "start": 12.4,
+    "end": 12.48
+   },
+   {
+    "text": "schnell,",
+    "start": 12.56,
+    "end": 13.04
+   },
+   {
+    "text": "klappen",
+    "start": 13.08,
+    "end": 13.36
+   },
+   {
+    "text": "Gewichte",
+    "start": 13.44,
+    "end": 13.84
+   },
+   {
+    "text": "heraus",
+    "start": 13.96,
+    "end": 14.32
+   },
+   {
+    "text": "und",
+    "start": 14.4,
+    "end": 14.48
+   },
+   {
+    "text": "blockieren",
+    "start": 14.6,
+    "end": 15.04
+   },
+   {
+    "text": "es.",
+    "start": 15.16,
+    "end": 15.6
+   },
+   {
+    "text": "Das",
+    "start": 15.68,
+    "end": 15.76
+   },
+   {
+    "text": "Extraseil",
+    "start": 15.84,
+    "end": 16.48
+   },
+   {
+    "text": "steht,",
+    "start": 16.6,
+    "end": 17.12
+   },
+   {
+    "text": "die",
+    "start": 17.16,
+    "end": 17.2
+   },
+   {
+    "text": "Kabine",
+    "start": 17.28,
+    "end": 17.68
+   },
+   {
+    "text": "fällt",
+    "start": 17.76,
+    "end": 18
+   },
+   {
+    "text": "weiter.",
+    "start": 18.08,
+    "end": 18.72
+   },
+   {
+    "text": "So",
+    "start": 18.8,
+    "end": 18.96
+   },
+   {
+    "text": "zieht",
+    "start": 19.04,
+    "end": 19.28
+   },
+   {
+    "text": "es",
+    "start": 19.36,
+    "end": 19.44
+   },
+   {
+    "text": "einen",
+    "start": 19.52,
+    "end": 19.68
+   },
+   {
+    "text": "Hebel",
+    "start": 19.76,
+    "end": 20.08
+   },
+   {
+    "text": "hoch,",
+    "start": 20.16,
+    "end": 20.56
+   },
+   {
+    "text": "und",
+    "start": 20.64,
+    "end": 20.72
+   },
+   {
+    "text": "Stahlkeile",
+    "start": 20.8,
+    "end": 21.52
+   },
+   {
+    "text": "klemmen",
+    "start": 21.6,
+    "end": 21.92
+   },
+   {
+    "text": "sich",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "an",
+    "start": 22.2,
+    "end": 22.24
+   },
+   {
+    "text": "die",
+    "start": 22.32,
+    "end": 22.4
+   },
+   {
+    "text": "Schienen.",
+    "start": 22.48,
+    "end": 23.36
+   },
+   {
+    "text": "Achtzehnhundertvierundfünfzig",
+    "start": 23.44,
+    "end": 24.8
+   },
+   {
+    "text": "zeigte",
+    "start": 25.04,
+    "end": 25.44
+   },
+   {
+    "text": "Elisha",
+    "start": 25.52,
+    "end": 26
+   },
+   {
+    "text": "Otis",
+    "start": 26.08,
+    "end": 26.48
+   },
+   {
+    "text": "in",
+    "start": 26.56,
+    "end": 26.64
+   },
+   {
+    "text": "New",
+    "start": 26.72,
+    "end": 26.8
+   },
+   {
+    "text": "York",
+    "start": 26.88,
+    "end": 27.12
+   },
+   {
+    "text": "seine",
+    "start": 27.2,
+    "end": 27.36
+   },
+   {
+    "text": "Fangbremse.",
+    "start": 27.52,
+    "end": 28.24
+   },
+   {
+    "text": "Er",
+    "start": 28.56,
+    "end": 28.64
+   },
+   {
+    "text": "ließ",
+    "start": 28.72,
+    "end": 28.88
+   },
+   {
+    "text": "das",
+    "start": 28.96,
+    "end": 29.12
+   },
+   {
+    "text": "Seil",
+    "start": 29.16,
+    "end": 29.44
+   },
+   {
+    "text": "kappen",
+    "start": 29.48,
+    "end": 29.84
+   },
+   {
+    "text": "und",
+    "start": 29.92,
+    "end": 30.08
+   },
+   {
+    "text": "fiel",
+    "start": 30.16,
+    "end": 30.4
+   },
+   {
+    "text": "nur",
+    "start": 30.453,
+    "end": 30.56
+   },
+   {
+    "text": "ein",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "paar",
+    "start": 30.8,
+    "end": 30.96
+   },
+   {
+    "text": "Zentimeter.",
+    "start": 31.04,
+    "end": 31.88
+   },
+   {
+    "text": "Nur",
+    "start": 32.08,
+    "end": 32.24
+   },
+   {
+    "text": "gegen",
+    "start": 32.32,
+    "end": 32.56
+   },
+   {
+    "text": "Fahrstuhlmusik",
+    "start": 32.64,
+    "end": 33.68
+   },
+   {
+    "text": "hilft",
+    "start": 33.76,
+    "end": 34.08
+   },
+   {
+    "text": "bis",
+    "start": 34.2,
+    "end": 34.32
+   },
+   {
+    "text": "heute",
+    "start": 34.36,
+    "end": 34.64
+   },
+   {
+    "text": "nichts.",
+    "start": 34.68,
+    "end": 35.36
+   }
+  ]
+ }
+]

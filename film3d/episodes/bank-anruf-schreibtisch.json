@@ -234,7 +234,8 @@
      "data": {
       "name": "Meine Bank",
       "zeit": "00:04",
-      "status": "verbunden"
+      "status": "verbunden",
+      "uhr": "10:05"
      }
     },
     "data": {}
@@ -414,7 +415,8 @@
       "titel": "Ihre TAN",
       "zeilen": [
        "••• •••"
-      ]
+      ],
+      "uhr": "10:05"
      }
     },
     "data": {}
@@ -449,7 +451,8 @@
       "zeilen": [
        "2.900,00 €",
        "TAN: ••• •••"
-      ]
+      ],
+      "uhr": "10:05"
      }
     },
     "data": {}
@@ -731,7 +734,8 @@
       "zeilen": [
        "10:05  Meine Bank",
        "09:10  Meine Bank"
-      ]
+      ],
+      "uhr": "10:06"
      }
     },
     "data": {}
@@ -785,7 +789,8 @@
      "data": {
       "name": "Meine Bank",
       "zeit": "01:26",
-      "status": "Lautsprecher an"
+      "status": "Lautsprecher an",
+      "uhr": "10:06"
      }
     },
     "data": {}
@@ -1007,7 +1012,8 @@
      "data": {
       "name": "Meine Bank",
       "zeit": "10:09",
-      "status": "ruft an"
+      "status": "ruft an",
+      "uhr": "10:09"
      }
     },
     "data": {}

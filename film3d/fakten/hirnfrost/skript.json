@@ -1,0 +1,332 @@
+{
+ "slug": "hirnfrost",
+ "title": "Warum Eis plötzlich in der Stirn sticht",
+ "question": "Warum tut beim Eisessen die Stirn weh, obwohl die Kälte am Gaumen sitzt?",
+ "description": "Die Kälte sitzt am Gaumen, trotzdem sticht es in der Stirn. Ein Blick in den aufgeschnittenen Kopf zeigt, was dabei vermutlich passiert und was helfen kann.",
+ "hashtags": [
+  "#Hirnfrost",
+  "#Eis",
+  "#Körper",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "hirnfrost",
+  "kältekopfschmerz",
+  "eis kopfschmerzen",
+  "brain freeze",
+  "trigeminusnerv",
+  "gaumen",
+  "körper 3d animation",
+  "warum sticht eis im kopf"
+ ],
+ "first_comment": "Beißt du ins Eis oder leckst du? Und wer von euch bekommt nie Hirnfrost?",
+ "cover_text": "Eis sticht im Kopf",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why You Get Brain Freeze 🥶 (and how to fix it)",
+   "views": 24878080,
+   "url": "https://www.youtube.com/watch?v=tZMSO9Im3f0"
+  },
+  {
+   "title": "Why Do We Get a Brain Freeze? 🥶",
+   "views": 3520721,
+   "url": "https://www.youtube.com/watch?v=uIRFAYpXmGU"
+  },
+  {
+   "title": "How Spicy Food and Ice Cream Affect Your Body | WebMD",
+   "views": 364484,
+   "url": "https://www.youtube.com/watch?v=yHkpPaceryc"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Der Schmerz sitzt an Stirn oder Schläfen, der Kältereiz an Gaumen oder Rachen.",
+   "url": "https://ichd-3.org/other-primary-headache-disorders/4-5-cold-stimulus-headache/4-5-2-headache-attributed-to-ingestion-or-inhalation-of-a-cold-stimulus/",
+   "zitat": "short-lasting frontal or temporal pain (Auszug aus der Definition, ICHD-3, 4.5.2)"
+  },
+  {
+   "aussage": "Kälte am Gaumen reizt den Trigeminusnerv, der Schmerz wird an Stirn oder Schläfe wahrgenommen (übertragener Schmerz).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10144624/",
+   "zitat": "The activation of trigeminal nociceptors in the palate or posterior pharyngeal wall by a cold stimulus results in pain referred to the frontal or temporal area."
+  },
+  {
+   "aussage": "Die Gefäße am Gaumen verengen sich und gehen plötzlich wieder auf (gängige Erklärung).",
+   "url": "https://www.hopkinsmedicine.org/health/expert-qa/how-to-ease-brain-freeze",
+   "zitat": "tightening and relaxing suddenly (über die Muskeln um die Gaumengefäße, Johns Hopkins)"
+  },
+  {
+   "aussage": "Der genaue Mechanismus ist nicht endgültig geklärt, deshalb steht 'vermutlich' im Text.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10144624/",
+   "zitat": "The pathogenetic mechanism of CSH is not completely understood yet."
+  },
+  {
+   "aussage": "Der große Gaumennerv kommt aus dem zweiten Ast des Trigeminus und versorgt die Schleimhaut des harten Gaumens.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542277/",
+   "zitat": "innervates the mucosa and glands of the hard palate"
+  },
+  {
+   "aussage": "Die Stirn gehört zum ersten Ast (Nervus supraorbitalis).",
+   "url": "https://www.kenhub.com/en/library/anatomy/superficial-nerves-of-the-face-and-scalp",
+   "zitat": "skin of the forehead as far back as the middle of the scalp"
+  },
+  {
+   "aussage": "Die Äste des Trigeminus laufen in einem gemeinsamen Knoten (Ganglion trigeminale) zusammen, das erklärt den Schmerzort.",
+   "url": "https://www.brainfacts.org/thinking-sensing-and-behaving/diet-and-lifestyle/2019/what-causes-brain-freeze-071819",
+   "zitat": "sinngemäß: Die Äste laufen in einer Ansammlung zusammen, darum spürt man den Schmerz in der Stirn."
+  },
+  {
+   "aussage": "Zunge oder Daumen an den Gaumen drücken oder etwas Warmes beziehungsweise Zimmerwarmes trinken kann helfen; vorher das Kalte weglassen.",
+   "url": "https://my.clevelandclinic.org/health/diseases/21478-brain-freeze",
+   "zitat": "sinngemäß: Kaltes weglassen, etwas Warmes oder Zimmerwarmes trinken, Zunge oder Daumen an den Gaumen drücken."
+  },
+  {
+   "aussage": "In einem Schulversuch bekamen schnelle Esser etwa doppelt so oft Kopfschmerzen wie langsame (27 gegen 13 Prozent).",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC139031/",
+   "zitat": "Twenty (27%) of 73 students in the accelerated eating group reported ice cream headache compared with 9 (13%) of 72 students in the cautious eating group"
+  },
+  {
+   "aussage": "Gefäße am Gaumen verengen sich und öffnen sich schnell wieder, das meldet der Trigeminusnerv.",
+   "url": "https://www.hopkinsmedicine.org/health/expert-qa/how-to-ease-brain-freeze",
+   "zitat": "This rebound dilation sends a pain signal to the brain through a nerve called the trigeminal nerve, whose upper branch extends into the midface and forehead."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du beißt ins Eis, und plötzlich sticht es in der Stirn.",
+   "ort": "studio",
+   "bild": "Lena, Brustbild, hält eine Waffel mit einer weißen Eiskugel (6 cm). Zu Beginn ist die Kugel ganz und der Mund schon weit offen davor, nach dem Biss fehlt ein großes Stück. Ab 'sticht' ein kleiner rot glühender Fleck auf der Stirn.",
+   "bewegung": "Auf 'beißt' schließt sich der Mund um das Eis. Auf 'sticht' reißt sie die Augen auf, zieht die Schultern hoch, kneift ein Auge zu; der Fleck leuchtet auf.",
+   "kamera": "Nah auf Gesicht und Eis, auf 'sticht' kurzer Schub nach vorn.",
+   "sfx": [
+    {
+     "name": "biss",
+     "wort": 1,
+     "sekunden": 0.5,
+     "prompt": "crisp bite into soft ice cream, close up"
+    },
+    {
+     "name": "stich",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "short sharp comedic icy sting, high glassy ping"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Die Kälte sitzt aber am Gaumen.",
+   "ort": "studio",
+   "bild": "Kopfmodell im Längsschnitt genau in der Mitte, Blick nach links. Zu sehen: Zunge, weißes Eisstück (2,5 cm) auf der Zunge, harter Gaumen als heller Knochen mit rosa Schleimhaut, darüber die Nasenhöhle, oben das Gehirn.",
+   "bewegung": "Die Zunge hebt das Eis nach oben, auf 'Gaumen' berührt es die Schleimhaut, die Stelle färbt sich von Rosa zu Hellblau.",
+   "kamera": "Fahrt vom ganzen Kopf in den Mundraum.",
+   "sfx": [
+    {
+     "name": "schnitt_auf",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "soft satisfying slice and slide open whoosh"
+    },
+    {
+     "name": "frost",
+     "wort": 5,
+     "sekunden": 0.9,
+     "prompt": "ice crackling softly as frost spreads"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Vermutlich ziehen sich dort feine Blutgefäße zusammen",
+   "ort": "studio",
+   "bild": "Makro in den Gaumen von schräg unten, Schleimhaut als Block aufgeschnitten: unten rosa Deckschicht, darin rote Gefäße (in echt etwa ein Millimeter und dünner, hier stark vergrößert), darüber der helle Knochen.",
+   "bewegung": "Auf 'ziehen' schrumpfen die Gefäße von vorn nach hinten auf etwa halben Durchmesser, wenige rote Blutzellen quetschen sich langsam durch.",
+   "kamera": "Makro, langsame Seitwärtsfahrt am Hauptgefäß entlang.",
+   "sfx": [
+    {
+     "name": "zuziehen",
+     "wort": 1,
+     "sekunden": 0.9,
+     "prompt": "rubber tube squeezing tight, low creak"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "und gehen schlagartig wieder auf.",
+   "ort": "studio",
+   "bild": "Gleicher Block, ein Gefäß längs aufgeschnitten: dicke rote Wand, innen freie Bahn mit scheibenförmigen Blutzellen.",
+   "bewegung": "Auf 'schlagartig' springt das Gefäß auf gut den normalen Durchmesser, die Blutzellen schießen hindurch, die Wand federt zweimal nach.",
+   "kamera": "Blick ins Gefäß hinein, kurzer Ruck zurück beim Aufspringen.",
+   "sfx": [
+    {
+     "name": "aufspringen",
+     "wort": 2,
+     "sekunden": 0.7,
+     "prompt": "sudden elastic pop followed by fast liquid rush"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Da schlägt der Trigeminusnerv Alarm.",
+   "ort": "studio",
+   "bild": "Gleiches Gewebe, neben dem geweiteten Gefäß liegt der gelbe Gaumennerv mit feinen Endigungen.",
+   "bewegung": "Die Gefäßwand drückt gegen die Endigungen, auf 'Alarm' leuchten sie rot, helle Impulse laufen im Nerv nach hinten oben weg.",
+   "kamera": "Nah am Nerv, die Kamera folgt dem ersten Impuls.",
+   "sfx": [
+    {
+     "name": "nervenimpuls",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "electric zap pulses travelling along a wire, cartoonish"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Ein Ast von ihm führt zum Gaumen, ein anderer zur Stirn.",
+   "ort": "studio",
+   "bild": "Kopf von der Seite, Haut und Knochen halb durchsichtig, der gelbe Nerv deutlich: vom Knoten vor dem Ohr läuft ein Ast oben durch die Augenhöhle zur Stirn, einer durch den Oberkiefer hinab zum Gaumen. Der dritte Ast zum Unterkiefer bleibt blass.",
+   "bewegung": "Auf 'Gaumen' leuchtet der mittlere Ast hellblau auf, auf 'Stirn' der obere gelb.",
+   "kamera": "Halbnah, langsame Drehung um etwa zwanzig Grad.",
+   "sfx": [
+    {
+     "name": "leuchten_eins",
+     "wort": 6,
+     "sekunden": 0.4,
+     "prompt": "soft glowing blip, low note"
+    },
+    {
+     "name": "leuchten_zwei",
+     "wort": 10,
+     "sekunden": 0.4,
+     "prompt": "soft glowing blip, higher note"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Beide treffen sich im selben Knoten,",
+   "ort": "studio",
+   "bild": "Makro auf den Trigeminusknoten: bohnenförmig, gelb, etwa zwei Zentimeter breit, vorn drei Äste, hinten ein dicker Strang zum Hirnstamm.",
+   "bewegung": "Auf 'treffen' kommt der rote Impuls aus dem mittleren Ast an und verschwindet im Knoten, der Knoten blinkt.",
+   "kamera": "Kamera fährt mit dem Impuls auf den Knoten zu.",
+   "sfx": [
+    {
+     "name": "impuls_ankunft",
+     "wort": 1,
+     "sekunden": 0.6,
+     "prompt": "fast zip into a soft thud"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "und dein Kopf verwechselt die Adresse.",
+   "ort": "studio",
+   "bild": "Gleiches Kopfmodell. Am Gaumen liegt der hellblaue Kältefleck, an der Stirn entsteht ein roter Fleck.",
+   "bewegung": "Impuls läuft vom Knoten nach hinten in den Hirnstamm und ins Gehirn, auf 'verwechselt' springt an der Stirn der rote Fleck auf, der Gaumen bleibt ohne Rot.",
+   "kamera": "Kopf im Profil, auf 'Adresse' schneller Schwenk vom Gaumen zur Stirn.",
+   "sfx": [
+    {
+     "name": "falscher_stempel",
+     "wort": 3,
+     "sekunden": 0.5,
+     "prompt": "rubber stamp hitting paper, slightly wrong comedic tone"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Eis weg, Zunge an den Gaumen: Die Wärme kann helfen.",
+   "ort": "studio",
+   "bild": "Kopfschnitt wie in Einstellung zwei, Mund jetzt ohne Eis. Breite rosa Zunge, hellblauer Gaumen.",
+   "bewegung": "Auf 'weg' gleitet das Eisstück nach vorn aus dem Mund. Auf 'Gaumen' drückt sich die Zunge flach an, auf 'Wärme' wandert die Farbe des Gaumens von Hellblau zu Rosa zurück.",
+   "kamera": "Mundraum groß, leichte Fahrt von unten.",
+   "sfx": [
+    {
+     "name": "zunge_druck",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "soft wet squish press"
+    },
+    {
+     "name": "aufwaermen",
+     "wort": 7,
+     "sekunden": 0.9,
+     "prompt": "gentle warm shimmer rising"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Ein lauwarmer Schluck auch.",
+   "ort": "studio",
+   "bild": "Gleicher Schnitt, ein heller bernsteinfarbener Schluck Tee zwischen Zunge und Gaumen, ein paar warme Schwaden.",
+   "bewegung": "Flüssigkeit schwappt von vorn nach hinten am Gaumen entlang, auf 'auch' verblasst der rote Fleck an der Stirn.",
+   "kamera": "Kopf im Profil, langsamer Zug zurück bis die Stirn im Bild ist.",
+   "sfx": [
+    {
+     "name": "schluck",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "small gulp of warm tea, close up"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "In einem Versuch traf es langsame Esser nur etwa halb so oft.",
+   "ort": "studio",
+   "bild": "Zwei Tafeln nebeneinander, jede mit zehn mal zehn kleinen Eiskugeln in Mulden. Links steht ein kaum angebissenes Eis, rechts eins mit Riesenbissen. Links sind dreizehn Kugeln rot, rechts siebenundzwanzig.",
+   "bewegung": "Die Kugeln springen reihenweise auf Rot, die linke Tafel hört auf 'halb' bei dreizehn auf, rechts läuft es bis siebenundzwanzig weiter.",
+   "kamera": "Leichte Aufsicht, Fahrt von links nach rechts.",
+   "sfx": [
+    {
+     "name": "zaehlen",
+     "wort": 3,
+     "sekunden": 1.6,
+     "prompt": "rapid soft wooden ticks counting up"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Du nimmst trotzdem wieder den großen Bissen.",
+   "ort": "studio",
+   "bild": "Lena wie in Einstellung eins, frische weiße Kugel in der Waffel, zufriedenes Grinsen, kein roter Fleck.",
+   "bewegung": "Sie schaut kurz in die Kamera, zuckt mit den Schultern, öffnet auf 'großen' den Mund weit und führt das Eis heran. Endet einen Moment vor dem Biss, dort setzt Einstellung eins an.",
+   "kamera": "Gleicher Ausschnitt wie Einstellung eins, langsame Fahrt nach vorn.",
+   "sfx": [
+    {
+     "name": "naechster_bissen",
+     "wort": 5,
+     "sekunden": 0.6,
+     "prompt": "anticipating inhale and tiny cartoon riser"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kopf im Längsschnitt (Schnittebene genau in der Körpermitte), Höhe Kinn bis Scheitel 23 cm, Tiefe Stirn bis Hinterkopf 19 cm: Haut 3 bis 5 mm, Schädel an der Stirn 6 bis 7 mm, Großhirn, Kleinhirn, Hirnstamm, Nasenhöhle, Unterkiefer, oberer und unterer Schneidezahn.",
+  "Harter Gaumen: Knochenplatte etwa 4 mm dick, vorn hinter den Schneidezähnen beginnend, Länge mit weichem Gaumen etwa 8 cm (harter Teil etwa 5 cm), Schleimhaut darunter 3 mm. Reihenfolge von unten: Mundraum, Schleimhaut mit Gefäßen und Nerv, Knochen, Nasenhöhle. Die Nasenhöhle liegt zwischen Gaumen und Gehirn; das Gehirn berührt den Gaumen nicht.",
+  "Zunge: Länge im Mund etwa 7 cm, Breite 5 cm, verformbar mit drei Shape Keys (liegend, mit Eis angehoben, flach an den Gaumen gedrückt).",
+  "Eisstück 2,5 cm, dazu Waffeltüte 12 cm hoch mit Kugel 6 cm, zweimal: ganz und mit Bissen (Boolean aus drei Kugeln).",
+  "Gewebeblock vom Gaumen: 20 x 12 x 7 mm, ein Hauptgefäß (große Gaumenarterie, etwa 1,5 mm, Verlauf von hinten nach vorn), Seitenäste 0,3 bis 0,8 mm, Durchmesser animierbar über Kurven-Bevel; Blutzellen als Scheiben mit Delle, in echt 0,008 mm, stark vergrößert dargestellt; aufgeschnittenes Gefäß als halbes Rohr mit Wanddicke.",
+  "Trigeminusnerv als gelbe Kurven, paarig, gezeigt wird die dem Betrachter zugewandte Seite: Knoten bohnenförmig etwa 20 x 10 x 5 mm, an der Schädelbasis vor dem Ohr, etwa 2,5 cm neben der Mitte. Erster Ast nach vorn durch die Augenhöhle und über den oberen Augenhöhlenrand zur Stirn, zweiter Ast nach vorn zum Oberkiefer und von dort durch einen Knochenkanal hinab zum hinteren Gaumen, dann nach vorn; dritter Ast nach unten zum Unterkiefer. Dicker Strang vom Knoten nach hinten zum Hirnstamm (Brücke).",
+  "Halb durchsichtige Außenhaut des Kopfs für Einstellung sechs bis acht, gleicher Kopf wie der Schnitt.",
+  "Kältefleck (hellblau) und Schmerzfleck (rot, etwa 3 cm) als weiche Farbmasken im Material.",
+  "Zähltafel 20 x 20 cm mit zehn mal zehn Mulden und Kugeln 1,4 cm, zweimal (Instanzen).",
+  "Figur: lena, Mimik Augen auf, Zusammenkneifen, Grinsen, Schulterzucken."
+ ],
+ "offene_punkte": [
+  "Zitate stammen aus Suchauszügen der jeweiligen Seite (WebFetch war im Netz der Sitzung gesperrt); mit 'sinngemäß' markierte sind Zusammenfassungen, keine wörtlichen Zitate.",
+  "Die Abfolge 'Gefäße eng, dann weit, dann Schmerz' ist die gängige Erklärung (unter anderem Johns Hopkins), aber nicht bewiesen; neuere Deutungen stellen den Nerv selbst in den Vordergrund. 'Vermutlich' steht deshalb jetzt am Anfang der Gefäßstelle (Einstellung drei) und darf beim Kürzen nicht wegfallen.",
+  "Im Schulversuch waren es 20 von 73 schnellen und 9 von 72 langsamen Essern, ohne Verblindung und mit Selbstauskunft; die Tafeln zeigen die Prozentwerte.",
+  "Der rote Stirnfleck steht für das Gefühl. An der Stirn darf keine Verletzung zu sehen sein.",
+  "Prüfung 25.12.2026: Seiten selbst waren weiter gesperrt (WebFetch), alle Aussagen wurden über neue Websuchen gegengeprüft."
+ ]
+}

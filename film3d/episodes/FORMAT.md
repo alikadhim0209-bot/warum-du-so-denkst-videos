@@ -21,7 +21,7 @@ Ein Film = 45-60 s, 9:16, Deutsch. Prüfen mit `python3 check_episode.py episode
    "actors":[{"key":"ruth","outfit":"strasse","mark":"kunde","pose":"telefon_ohr","emotion":"aengstlich","look":"kamera|<key>|boden|hand|weg","prop":{"kind":"handy","hand":"R","graphic":{"kind":"anruf","data":{}}},
               "beats":[{"line":"l1","word":3,"pose":"","emotion":"","look":""}]}],
    "insert":{"kind":"handy","variant":"tag","surface":"holztisch|schreibtisch|kueche|kassenband|cafetisch|hand|wand","graphic":{"kind":"chat","data":{}},"data":{}},
-   "sfx":[{"name":"tuerklingel","line":"l1","word":0,"prompt":"english sound description, short","secs":1.5}],
+   "sfx":[{"name":"tuerklingel","line":"l1","word":0,"prompt":"english sound description, short","secs":1.5}],      optional "at": 1.2 = Geräusch genau 1,2 s nach Beginn der Einstellung statt auf dem Wort
    "note":"was der Zuschauer in dieser Einstellung verstehen muss"
  }]
 }

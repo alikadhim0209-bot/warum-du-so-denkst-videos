@@ -1,0 +1,527 @@
+{
+"dur": 31.067,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.093
+},
+{
+"word": "denkst",
+"start": 0.112,
+"end": 0.411
+},
+{
+"word": "nach",
+"start": 0.486,
+"end": 0.76
+},
+{
+"word": "und",
+"start": 0.86,
+"end": 1.159
+},
+{
+"word": "kaust",
+"start": 1.234,
+"end": 1.533
+},
+{
+"word": "auf",
+"start": 1.607,
+"end": 1.682
+},
+{
+"word": "deiner",
+"start": 1.757,
+"end": 1.981
+},
+{
+"word": "Kulikappe.",
+"start": 2.056,
+"end": 2.729
+}
+],
+"end": 2.903
+},
+{
+"id": "s2",
+"start": 2.903,
+"words": [
+{
+"word": "Einmal",
+"start": 2.953,
+"end": 3.178
+},
+{
+"word": "lachen,",
+"start": 3.252,
+"end": 3.85
+},
+{
+"word": "einmal",
+"start": 3.963,
+"end": 4.15
+},
+{
+"word": "Luft",
+"start": 4.224,
+"end": 4.449
+},
+{
+"word": "holen,",
+"start": 4.523,
+"end": 4.972
+},
+{
+"word": "weg",
+"start": 5.047,
+"end": 5.196
+},
+{
+"word": "ist",
+"start": 5.271,
+"end": 5.421
+},
+{
+"word": "sie.",
+"start": 5.495,
+"end": 5.72
+}
+],
+"end": 5.894
+},
+{
+"id": "s3",
+"start": 5.894,
+"words": [
+{
+"word": "Vor",
+"start": 5.944,
+"end": 6.019
+},
+{
+"word": "allem",
+"start": 6.093,
+"end": 6.243
+},
+{
+"word": "bei",
+"start": 6.318,
+"end": 6.393
+},
+{
+"word": "Kindern",
+"start": 6.467,
+"end": 6.916
+},
+{
+"word": "kann",
+"start": 6.991,
+"end": 7.14
+},
+{
+"word": "sie",
+"start": 7.215,
+"end": 7.29
+},
+{
+"word": "in",
+"start": 7.327,
+"end": 7.364
+},
+{
+"word": "die",
+"start": 7.402,
+"end": 7.439
+},
+{
+"word": "Luftröhre",
+"start": 7.514,
+"end": 8.037
+},
+{
+"word": "rutschen.",
+"start": 8.112,
+"end": 8.635
+}
+],
+"end": 8.735
+},
+{
+"id": "s4",
+"start": 8.735,
+"words": [
+{
+"word": "Dort",
+"start": 8.785,
+"end": 9.009
+},
+{
+"word": "steckt",
+"start": 9.084,
+"end": 9.308
+},
+{
+"word": "sie",
+"start": 9.383,
+"end": 9.458
+},
+{
+"word": "wie",
+"start": 9.533,
+"end": 9.757
+},
+{
+"word": "ein",
+"start": 9.832,
+"end": 9.907
+},
+{
+"word": "Korken.",
+"start": 9.981,
+"end": 10.729
+}
+],
+"end": 10.790999999999999
+},
+{
+"id": "s5",
+"start": 10.790999999999999,
+"words": [
+{
+"word": "Eine",
+"start": 10.841,
+"end": 10.953
+},
+{
+"word": "dichte",
+"start": 11.028,
+"end": 11.327
+},
+{
+"word": "Kappe",
+"start": 11.402,
+"end": 11.701
+},
+{
+"word": "lässt",
+"start": 11.738,
+"end": 12.0
+},
+{
+"word": "kaum",
+"start": 12.037,
+"end": 12.224
+},
+{
+"word": "noch",
+"start": 12.299,
+"end": 12.374
+},
+{
+"word": "Luft",
+"start": 12.449,
+"end": 12.673
+},
+{
+"word": "durch.",
+"start": 12.71,
+"end": 13.346
+}
+],
+"end": 13.408
+},
+{
+"id": "s6",
+"start": 13.408,
+"words": [
+{
+"word": "Darum",
+"start": 13.458,
+"end": 13.72
+},
+{
+"word": "haben",
+"start": 13.794,
+"end": 13.944
+},
+{
+"word": "viele",
+"start": 14.019,
+"end": 14.243
+},
+{
+"word": "Kappen",
+"start": 14.318,
+"end": 14.692
+},
+{
+"word": "oben",
+"start": 14.766,
+"end": 14.991
+},
+{
+"word": "ein",
+"start": 15.065,
+"end": 15.215
+},
+{
+"word": "kleines",
+"start": 15.29,
+"end": 15.589
+},
+{
+"word": "Loch.",
+"start": 15.664,
+"end": 16.187
+}
+],
+"end": 16.212
+},
+{
+"id": "s7",
+"start": 16.212,
+"words": [
+{
+"word": "So",
+"start": 16.262,
+"end": 16.336
+},
+{
+"word": "kommt",
+"start": 16.411,
+"end": 16.561
+},
+{
+"word": "noch",
+"start": 16.635,
+"end": 16.785
+},
+{
+"word": "Luft",
+"start": 16.822,
+"end": 17.084
+},
+{
+"word": "bis",
+"start": 17.196,
+"end": 17.308
+},
+{
+"word": "in",
+"start": 17.346,
+"end": 17.383
+},
+{
+"word": "die",
+"start": 17.458,
+"end": 17.533
+},
+{
+"word": "Lunge.",
+"start": 17.57,
+"end": 17.981
+}
+],
+"end": 18.081
+},
+{
+"id": "s8",
+"start": 18.081,
+"words": [
+{
+"word": "Laut",
+"start": 18.131,
+"end": 18.355
+},
+{
+"word": "Norm",
+"start": 18.43,
+"end": 18.729
+},
+{
+"word": "müssen",
+"start": 18.766,
+"end": 19.028
+},
+{
+"word": "mindestens",
+"start": 19.103,
+"end": 19.551
+},
+{
+"word": "acht",
+"start": 19.701,
+"end": 19.85
+},
+{
+"word": "Liter",
+"start": 19.925,
+"end": 20.224
+},
+{
+"word": "pro",
+"start": 20.299,
+"end": 20.449
+},
+{
+"word": "Minute",
+"start": 20.523,
+"end": 20.822
+},
+{
+"word": "durchpassen.",
+"start": 20.897,
+"end": 21.72
+}
+],
+"end": 21.744
+},
+{
+"id": "s9",
+"start": 21.744,
+"words": [
+{
+"word": "Ungefähr",
+"start": 21.794,
+"end": 22.168
+},
+{
+"word": "so",
+"start": 22.243,
+"end": 22.393
+},
+{
+"word": "viel",
+"start": 22.467,
+"end": 22.692
+},
+{
+"word": "atmet",
+"start": 22.766,
+"end": 23.065
+},
+{
+"word": "ein",
+"start": 23.14,
+"end": 23.215
+},
+{
+"word": "Erwachsener",
+"start": 23.29,
+"end": 23.738
+},
+{
+"word": "im",
+"start": 23.813,
+"end": 23.888
+},
+{
+"word": "Sitzen.",
+"start": 23.963,
+"end": 24.635
+}
+],
+"end": 24.66
+},
+{
+"id": "s10",
+"start": 24.66,
+"words": [
+{
+"word": "Aber",
+"start": 24.71,
+"end": 25.009
+},
+{
+"word": "das",
+"start": 25.084,
+"end": 25.234
+},
+{
+"word": "verschafft",
+"start": 25.308,
+"end": 25.607
+},
+{
+"word": "nur",
+"start": 25.682,
+"end": 25.832
+},
+{
+"word": "Zeit:",
+"start": 25.907,
+"end": 26.505
+},
+{
+"word": "Im",
+"start": 26.579,
+"end": 26.654
+},
+{
+"word": "Krankenhaus",
+"start": 26.729,
+"end": 27.327
+},
+{
+"word": "muss",
+"start": 27.402,
+"end": 27.551
+},
+{
+"word": "die",
+"start": 27.589,
+"end": 27.626
+},
+{
+"word": "Kappe",
+"start": 27.701,
+"end": 27.925
+},
+{
+"word": "raus.",
+"start": 28.0,
+"end": 28.374
+}
+],
+"end": 28.548
+},
+{
+"id": "s11",
+"start": 28.548,
+"words": [
+{
+"word": "Und",
+"start": 28.598,
+"end": 28.673
+},
+{
+"word": "du?",
+"start": 28.748,
+"end": 29.196
+},
+{
+"word": "Kaust",
+"start": 29.421,
+"end": 29.794
+},
+{
+"word": "schon",
+"start": 29.832,
+"end": 29.944
+},
+{
+"word": "wieder.",
+"start": 30.019,
+"end": 30.617
+}
+],
+"end": 31.067
+}
+]
+}

@@ -363,7 +363,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "front",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -371,9 +371,13 @@
      "key": "ruth",
      "outfit": "strasse",
      "mark": "stand",
-     "pose": "haende_tisch",
+     "pose": "steht",
      "emotion": "traurig",
-     "look": "boden"
+     "look": [
+      0,
+      1,
+      -0.5
+     ]
     }
    ],
    "sfx": [],
@@ -382,6 +386,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     1.13,
+     1.5,
+     1.5
+    ],
+    [
+     1.39,
+     3.55,
+     1.24
+    ],
+    1.15,
+    4.0
    ]
   },
   {
@@ -422,6 +440,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     2.275,
+     4.699,
+     1.632
+    ],
+    [
+     1.149,
+     2.334,
+     1.364
+    ],
+    1.285,
+    4.0
    ]
   },
   {
@@ -521,8 +553,22 @@
    "partner": "stand",
    "ware": "schild",
    "figur": [
-    0.8,
-    0.05
+    0.95,
+    0.02
+   ],
+   "kamera": [
+    [
+     2.344,
+     3.13,
+     1.512
+    ],
+    [
+     1.309,
+     2.224,
+     1.443
+    ],
+    0.659,
+    4.0
    ]
   },
   {
@@ -629,11 +675,7 @@
    "sfx": [],
    "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand.",
    "partner": "stand",
-   "ware": "schals",
-   "figur": [
-    0.8,
-    0.05
-   ]
+   "ware": "schals"
   },
   {
    "id": "s12",
@@ -728,9 +770,19 @@
    "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück.",
    "partner": "stand",
    "ware": "schals",
-   "figur": [
-    0.8,
-    0.05
+   "kamera": [
+    [
+     0.705,
+     3.192,
+     1.604
+    ],
+    [
+     1.179,
+     2.268,
+     1.564
+    ],
+    0.439,
+    4.0
    ]
   },
   {
@@ -842,6 +894,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     1.51,
+     1.25,
+     1.63
+    ],
+    [
+     1.392,
+     3.694,
+     1.31
+    ],
+    1.3,
+    4.0
    ]
   },
   {
@@ -880,8 +946,22 @@
    "partner": "stand",
    "ware": "leer",
    "figur": [
-    0.8,
-    0.05
+    0.95,
+    0.02
+   ],
+   "kamera": [
+    [
+     1.893,
+     3.514,
+     1.512
+    ],
+    [
+     1.316,
+     2.266,
+     1.443
+    ],
+    0.659,
+    4.0
    ]
   },
   {
@@ -941,12 +1021,17 @@
      "mark": "stand",
      "pose": "steht",
      "emotion": "traurig",
-     "look": "boden",
+     "look": [
+      0,
+      1.1,
+      -0.4
+     ],
      "beats": [
       {
        "line": "l22",
        "word": 5,
-       "emotion": "geruehrt"
+       "emotion": "geruehrt",
+       "look": "lena"
       }
      ]
     }
@@ -958,6 +1043,20 @@
    "figur": [
     0.8,
     0.05
+   ],
+   "kamera": [
+    [
+     1.506,
+     2.658,
+     1.241
+    ],
+    [
+     1.448,
+     3.695,
+     1.422
+    ],
+    0.505,
+    4.0
    ]
   },
   {
@@ -989,8 +1088,22 @@
    "partner": "stand",
    "ware": "leer",
    "figur": [
-    0.8,
-    0.05
+    0.95,
+    0.02
+   ],
+   "kamera": [
+    [
+     2.331,
+     3.145,
+     1.512
+    ],
+    [
+     1.296,
+     2.239,
+     1.443
+    ],
+    0.659,
+    4.0
    ]
   },
   {
@@ -1028,7 +1141,7 @@
    "variant": "tag",
    "focus": "ruth",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "front",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -1036,7 +1149,7 @@
      "key": "ruth",
      "outfit": "strasse",
      "mark": "stand",
-     "pose": "hand_offen",
+     "pose": "steht",
      "emotion": "freundlich",
      "look": "lena",
      "beats": [
@@ -1046,14 +1159,6 @@
        "emotion": "strahlt"
       }
      ]
-    },
-    {
-     "key": "lena",
-     "outfit": "strasse",
-     "mark": "kunde",
-     "pose": "steht",
-     "emotion": "geruehrt",
-     "look": "ruth"
     }
    ],
    "sfx": [],
@@ -1061,22 +1166,23 @@
    "ware": "leer",
    "kamera": [
     [
-     0.72,
-     1.25,
+     0.35,
+     1.6,
      1.72
     ],
     [
-     1.5,
-     3.3,
+     1.657,
+     3.613,
      1.08
     ],
-    1.5,
+    1.6,
     4.0
    ],
    "figur": [
     0.8,
     0.05
-   ]
+   ],
+   "partner": "kunde"
   }
  ]
 }

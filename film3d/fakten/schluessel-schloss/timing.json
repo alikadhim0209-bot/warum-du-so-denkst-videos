@@ -1,0 +1,539 @@
+{
+"dur": 35.403,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.037,
+"end": 0.187
+},
+{
+"word": "steckst",
+"start": 0.262,
+"end": 0.486
+},
+{
+"word": "den",
+"start": 0.561,
+"end": 0.636
+},
+{
+"word": "Schlüssel",
+"start": 0.71,
+"end": 1.009
+},
+{
+"word": "ins",
+"start": 1.121,
+"end": 1.234
+},
+{
+"word": "Schloss,",
+"start": 1.271,
+"end": 1.907
+},
+{
+"word": "drehst,",
+"start": 1.944,
+"end": 2.692
+},
+{
+"word": "und",
+"start": 2.879,
+"end": 3.103
+},
+{
+"word": "nichts",
+"start": 3.178,
+"end": 3.477
+},
+{
+"word": "passiert.",
+"start": 3.551,
+"end": 4.374
+}
+],
+"end": 4.399
+},
+{
+"id": "s2",
+"start": 4.399,
+"words": [
+{
+"word": "Er",
+"start": 4.449,
+"end": 4.523
+},
+{
+"word": "passt",
+"start": 4.598,
+"end": 4.822
+},
+{
+"word": "rein,",
+"start": 4.897,
+"end": 5.421
+},
+{
+"word": "ist",
+"start": 5.533,
+"end": 5.645
+},
+{
+"word": "aber",
+"start": 5.72,
+"end": 5.794
+},
+{
+"word": "der",
+"start": 5.869,
+"end": 5.944
+},
+{
+"word": "falsche.",
+"start": 6.019,
+"end": 6.692
+}
+],
+"end": 6.8660000000000005
+},
+{
+"id": "s3",
+"start": 6.8660000000000005,
+"words": [
+{
+"word": "Innen",
+"start": 6.916,
+"end": 7.215
+},
+{
+"word": "steckt",
+"start": 7.29,
+"end": 7.589
+},
+{
+"word": "ein",
+"start": 7.664,
+"end": 7.738
+},
+{
+"word": "drehbarer",
+"start": 7.776,
+"end": 8.336
+},
+{
+"word": "Kern.",
+"start": 8.411,
+"end": 9.159
+}
+],
+"end": 9.184
+},
+{
+"id": "s4",
+"start": 9.184,
+"words": [
+{
+"word": "Sechs",
+"start": 9.234,
+"end": 9.458
+},
+{
+"word": "Stiftpaare",
+"start": 9.533,
+"end": 10.206
+},
+{
+"word": "halten",
+"start": 10.355,
+"end": 10.505
+},
+{
+"word": "ihn",
+"start": 10.579,
+"end": 10.654
+},
+{
+"word": "fest,",
+"start": 10.729,
+"end": 11.252
+},
+{
+"word": "jedes",
+"start": 11.327,
+"end": 11.701
+},
+{
+"word": "auf",
+"start": 11.776,
+"end": 11.925
+},
+{
+"word": "einer",
+"start": 12.0,
+"end": 12.15
+},
+{
+"word": "Feder.",
+"start": 12.224,
+"end": 12.785
+}
+],
+"end": 12.921999999999999
+},
+{
+"id": "s5",
+"start": 12.921999999999999,
+"words": [
+{
+"word": "Die",
+"start": 12.972,
+"end": 13.047
+},
+{
+"word": "oberen",
+"start": 13.121,
+"end": 13.421
+},
+{
+"word": "Stifte",
+"start": 13.495,
+"end": 13.794
+},
+{
+"word": "sind",
+"start": 13.869,
+"end": 14.019
+},
+{
+"word": "verschieden",
+"start": 14.131,
+"end": 14.467
+},
+{
+"word": "lang.",
+"start": 14.542,
+"end": 14.991
+}
+],
+"end": 15.09
+},
+{
+"id": "s6",
+"start": 15.09,
+"words": [
+{
+"word": "Beim",
+"start": 15.14,
+"end": 15.29
+},
+{
+"word": "falschen",
+"start": 15.364,
+"end": 15.738
+},
+{
+"word": "Schlüssel",
+"start": 15.776,
+"end": 16.112
+},
+{
+"word": "ragen",
+"start": 16.187,
+"end": 16.486
+},
+{
+"word": "Stifte",
+"start": 16.561,
+"end": 16.86
+},
+{
+"word": "über",
+"start": 16.972,
+"end": 17.084
+},
+{
+"word": "den",
+"start": 17.159,
+"end": 17.234
+},
+{
+"word": "Rand,",
+"start": 17.308,
+"end": 17.757
+},
+{
+"word": "der",
+"start": 17.832,
+"end": 17.907
+},
+{
+"word": "Kern",
+"start": 17.981,
+"end": 18.206
+},
+{
+"word": "klemmt.",
+"start": 18.28,
+"end": 18.729
+}
+],
+"end": 18.903
+},
+{
+"id": "s7",
+"start": 18.903,
+"words": [
+{
+"word": "Beim",
+"start": 18.953,
+"end": 19.103
+},
+{
+"word": "richtigen",
+"start": 19.178,
+"end": 19.626
+},
+{
+"word": "drückt",
+"start": 19.776,
+"end": 20.075
+},
+{
+"word": "jede",
+"start": 20.112,
+"end": 20.299
+},
+{
+"word": "Kerbe",
+"start": 20.449,
+"end": 20.748
+},
+{
+"word": "ihr",
+"start": 20.785,
+"end": 20.897
+},
+{
+"word": "Paar",
+"start": 20.972,
+"end": 21.196
+},
+{
+"word": "genau",
+"start": 21.308,
+"end": 21.57
+},
+{
+"word": "so",
+"start": 21.645,
+"end": 21.794
+},
+{
+"word": "tief,",
+"start": 21.944,
+"end": 22.393
+}
+],
+"end": 22.38
+},
+{
+"id": "s8",
+"start": 22.38,
+"words": [
+{
+"word": "dass",
+"start": 22.43,
+"end": 22.617
+},
+{
+"word": "alle",
+"start": 22.692,
+"end": 22.841
+},
+{
+"word": "Trennstellen",
+"start": 22.916,
+"end": 23.514
+},
+{
+"word": "am",
+"start": 23.589,
+"end": 23.664
+},
+{
+"word": "Rand",
+"start": 23.738,
+"end": 23.963
+},
+{
+"word": "liegen.",
+"start": 24.037,
+"end": 24.636
+}
+],
+"end": 24.66
+},
+{
+"id": "s9",
+"start": 24.66,
+"words": [
+{
+"word": "Jetzt",
+"start": 24.71,
+"end": 25.009
+},
+{
+"word": "dreht",
+"start": 25.084,
+"end": 25.308
+},
+{
+"word": "sich",
+"start": 25.383,
+"end": 25.533
+},
+{
+"word": "der",
+"start": 25.57,
+"end": 25.607
+},
+{
+"word": "Kern,",
+"start": 25.682,
+"end": 26.206
+}
+],
+"end": 26.23
+},
+{
+"id": "s10",
+"start": 26.23,
+"words": [
+{
+"word": "und",
+"start": 26.28,
+"end": 26.355
+},
+{
+"word": "der",
+"start": 26.393,
+"end": 26.43
+},
+{
+"word": "Riegel",
+"start": 26.505,
+"end": 26.879
+},
+{
+"word": "gleitet",
+"start": 26.953,
+"end": 27.327
+},
+{
+"word": "zurück.",
+"start": 27.402,
+"end": 28.15
+}
+],
+"end": 28.174
+},
+{
+"id": "s11",
+"start": 28.174,
+"words": [
+{
+"word": "Sechs",
+"start": 28.224,
+"end": 28.449
+},
+{
+"word": "Paare",
+"start": 28.523,
+"end": 28.897
+},
+{
+"word": "reichen",
+"start": 28.972,
+"end": 29.271
+},
+{
+"word": "für",
+"start": 29.346,
+"end": 29.57
+},
+{
+"word": "Zehntausende",
+"start": 29.645,
+"end": 30.393
+},
+{
+"word": "verschiedene",
+"start": 30.467,
+"end": 30.916
+},
+{
+"word": "Schlüssel.",
+"start": 30.991,
+"end": 31.664
+}
+],
+"end": 31.688
+},
+{
+"id": "s12",
+"start": 31.688,
+"words": [
+{
+"word": "Von",
+"start": 31.738,
+"end": 31.813
+},
+{
+"word": "deinen",
+"start": 31.888,
+"end": 32.187
+},
+{
+"word": "acht",
+"start": 32.262,
+"end": 32.561
+},
+{
+"word": "erwischst",
+"start": 32.71,
+"end": 33.009
+},
+{
+"word": "du",
+"start": 33.121,
+"end": 33.234
+},
+{
+"word": "immer",
+"start": 33.383,
+"end": 33.533
+},
+{
+"word": "zuerst",
+"start": 33.607,
+"end": 34.056
+},
+{
+"word": "den",
+"start": 34.131,
+"end": 34.206
+},
+{
+"word": "falschen.",
+"start": 34.28,
+"end": 34.953
+}
+],
+"end": 35.403000000000006
+}
+]
+}

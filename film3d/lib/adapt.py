@@ -60,6 +60,7 @@ def prop(p):
     k = p['kind']; d = dict(p.get('data') or {}); g = p.get('graphic')
     if d.get('farbe') in COL: d['farbe'] = COL[d['farbe']]
     if isinstance(d.get('anhaenger'), str) and d['anhaenger'] in COL: d['anhaenger'] = COL[d['anhaenger']] if False else d['anhaenger']
+    if k == 'schluessel' and d.get('anhaenger') == 'rot': import props_dinge as D; return D.schluessel_rot()      # same key as in the close-ups
     if k == 'geld' and d.get('form') == 'buendel':          # banded bundle, held at one short end (grip karte)
         import props_dinge as D; b = props.MB(1); D.buendel(b, d.get('schein', 50), (0, 0, 0), 0, int(d.get('n', 80)), 2); o = props.done(b, 'geldbuendel', (0, 0, 0)); from mathutils import Matrix
         o.data.transform(Matrix.Translation((0, 0, .035)) @ Matrix(((0, 1, 0, 0), (0, 0, -1, 0), (-1, 0, 0, 0), (0, 0, 0, 1)))); return o

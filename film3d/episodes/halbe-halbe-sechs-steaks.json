@@ -232,11 +232,11 @@
      1.54
     ],
     [
-     0.1,
+     0.06,
      0,
      0.86
     ],
-    2.36,
+    2.8,
     4.0
    ],
    "ohne": [
@@ -426,7 +426,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -801,7 +801,6 @@
       {
        "line": "l12",
        "word": 4,
-       "pose": "reicht",
        "emotion": "schmunzelt",
        "staerke": 0.8
       }
@@ -951,16 +950,17 @@
      1.3
     ],
     [
-     -0.12,
+     -0.2,
      0.05,
      0.98
     ],
-    1.45,
+    1.72,
     3.2
    ],
    "ohne": [
     "tisch1_tassen"
-   ]
+   ],
+   "licht": 1
   },
   {
    "id": "s15",
@@ -988,7 +988,6 @@
       {
        "line": "l15",
        "word": 5,
-       "pose": "reicht",
        "look": "jonas",
        "emotion": "schmunzelt",
        "staerke": 0.8
@@ -1039,7 +1038,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "abend",
@@ -1330,7 +1329,7 @@
    "size": "halbnah",
    "angle": "links",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -1372,15 +1371,18 @@
      1.54
     ],
     [
-     0.1,
+     0.06,
      0,
      0.86
     ],
-    2.36,
+    2.8,
     4.0
    ],
    "ohne": [
     "tisch1_tassen"
+   ],
+   "weg": [
+    "tische_dinge"
    ]
   }
  ]

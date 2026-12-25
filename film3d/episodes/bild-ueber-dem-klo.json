@@ -320,7 +320,11 @@
     3.1,
     4
    ],
-   "rand": 1.03
+   "rand": 1.03,
+   "figur": [
+    0.68,
+    0.03
+   ]
   },
   {
    "id": "s4",
@@ -706,7 +710,11 @@
    "sfx": [],
    "note": "Der eine Satz. Emil sagt ihn ganz ruhig und ernst. Danach kurz Stille auf seinem Gesicht.",
    "partner": "tisch1_b",
-   "wandbild": "kreis"
+   "wandbild": "kreis",
+   "figur": [
+    0.92,
+    0.05
+   ]
   },
   {
    "id": "s13",
@@ -944,7 +952,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Übertragung auf die Börse: steigende Kurve auf einem Handy, 500 auf 4.000. Nur ein Bild, kein echter Wert, kein Name."
+   "note": "Übertragung auf die Börse: steigende Kurve auf einem Handy, 500 auf 4.000. Nur ein Bild, kein echter Wert, kein Name.",
+   "text_y": 1495
   },
   {
    "id": "s19",
@@ -953,7 +962,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "bilderrahmen",
     "variant": "museum",
