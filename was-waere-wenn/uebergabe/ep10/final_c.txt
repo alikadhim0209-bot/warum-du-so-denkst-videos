@@ -1,0 +1,13 @@
+python3 sets/e10_bahnhof.py --view a --fahrt t_knoten,t_laden,t_weg --final
+python3 sets/e10_garderobe.py --view b --fahrt a_du,a_gasse,a_mama,a_tot,a_ueber --final
+python3 sets/e10_kita.py --view b --fahrt s_becker,s_oskar,s_rutsche,s_tot,s_weg --final
+python3 sets/e10_strasse.py --view a --fahrt t_ecke,t_haus,t_lang,t_nah,t_tuer1,t_tuer2,t_tuer3 --final
+python3 sets/e10_strasse.py --view a --fahrt t_tuer4,t_tuer5,t_tuer6,t_tuer7,t_tuer8 --final
+python3 sets/e10_treppe.py --view a --fahrt t_haus,t_hausoffen,t_knopf,t_ober,t_oberr,t_tot --final
+python3 sets/e10_tuer.py --view a --fahrt a_aussen,a_flur,a_innen --final
+python3 sets/e10_tuer.py --view b --fahrt s_links --final
+python3 sets/e10_tuer.py --view c --fahrt n_du,n_spalt,n_tot --final
+python3 sets/e10_tuer.py --view c --fahrt n_du0,n_spalt0,n_tot0 --final
+python3 sets/e4b_kindergarten.py --view a --fahrt k1 --final
+python3 sets/e7_kueche.py --view a --fahrt du,e10c_kocher,e10c_ueber,tisch,tot --final
+python3 sets/kindergarten.py --view a --fahrt sto4,sto7 --final
