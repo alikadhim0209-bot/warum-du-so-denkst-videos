@@ -359,22 +359,24 @@ def noten(ort, f0, f1, richt=(.05, -.10, .22), takt=9, seed=2, gr=1.):
         for k in range(5): u = k/4; P.append((f+L*u, tuple(e+d*u*1.0+np.array([s*.030*math.sin(u*6), 0, 0]))))
         key(g, 'location', P, 'linear'); key(g, 'scale', [(1, (0, 0, 0)), (f-.5, (0, 0, 0)), (f+5, (q,)*3), (f+L-6, (q,)*3), (f+L, (0, 0, 0))], 'weich'); key(g, 'rotation_euler', [(f, (0, -.3*s, 0)), (f+L/2, (0, .3*s, 0)), (f+L, (0, -.3*s, 0))], 'weich'); i += 1; f += takt
 # ----------------------------------------------------------------- driver at the wheel
-def fahren(h, Mo, winkel, N, kopfneig=None, blick=None, schritt=7):
-    """both hands hold the rim at nine and three o'clock and follow the wheel angle (degrees, + = left turn)"""
-    import bpy; from mathutils import Vector; g, hal = lenkrad(); a = math.radians(24); n = Vector((0, math.cos(a), math.sin(a))); u = Vector((0, -math.sin(a), math.cos(a))); K = Mo._mo(h).k['arm']; B = h.rig.pose.bones; bpy.context.view_layer.update(); Q = __import__('_poses'); kor = {1: Vector(), -1: Vector()}; F = list(range(0, N+schritt, schritt)); basis = Vector(h.rig.location)
-    def ziel(s, w): w = math.radians(w); x = Vector((1, 0, 0)); r = (x*math.cos(w)+u*(-math.sin(w)))*s; return RAD+r*.200+n*.016
-    sh = {s: h.rig.matrix_world @ B['upperarm01.'+('L' if s > 0 else 'R')].head for s in (1, -1)}; griff = Q._h((58, 62, 66, 68), (14, 20, 22), 26, (.85, 1.2, .8))
+GRIFF = dict(curl=(43, 66, 67, 48), joints=(.35, 1.5, .9), thumb=(23, 4, 42), thumb_in=60, spread=0)          # searched on the real wheel: skin at most 2 mm in the leather, fingers round the rim
+def fahren(h, Mo, winkel, N, kopfneig=None, blick=None, schritt=4):
+    """both hands grip the rim just above the spokes and follow the wheel angle (degrees, + = left turn): palm from outside, fingers round the far side, thumb inside"""
+    import bpy; from mathutils import Vector; g, hal = lenkrad(); a = math.radians(24); n = Vector((0, math.cos(a), math.sin(a))); u = Vector((0, -math.sin(a), math.cos(a))); K = Mo._mo(h).k['arm']; B = h.rig.pose.bones; bpy.context.view_layer.update(); F = list(range(2, N+2*schritt, schritt))          # a pose starts at its frame and has arrived `blend` later: keyed one step early
+    kopf_ = lambda b: h.rig.matrix_world @ B[b].head; S_ = ((1, 'L'), (-1, 'R')); sh = {s: kopf_('upperarm01.'+q).copy() for s, q in S_}; kor = {(s, f): Vector() for s, _ in S_ for f in F}; ZIEL = {}; ki, ro = math.radians(16.5), math.radians(-10.7)
+    def arm_(s, f):
+        p = math.radians(26-s*winkel(f)); r = Vector((s*math.cos(p), 0, 0))+u*math.sin(p); m = RAD+r*.185; tg = (-n).cross(r).normalized(); tg = tg*s*(1 if ((-n).cross(Vector((s, 0, 0)))*s).z > 0 else -1); d = -n*math.cos(ki)+tg*math.sin(ki); pa = -r*math.cos(ro)-n*math.sin(ro); pa = (pa-d*(pa @ d)).normalized()
+        z = m-pa*.0383+d*.0293; ZIEL[s, f] = z; q = (z-d*.085-sh[s]+kor[s, f])/K; return dict(space='sh', at=(q[0]*s, q[1], q[2]), dir=(d[0]*s, d[1], d[2]), palm=(pa[0]*s, pa[1], pa[2]), pole=(.55, .35, -1), **GRIFF)
     def posen():
       Mo.clear(h, 'pose')
       with Mo.batch(h):
+        for f in F: kn = kopfneig(f) if kopfneig else 0; Mo.set_pose(h, 'zeigt', f-schritt if f > 2 else 0, blend=schritt, chest=(1, .3*kn, 0), head=(-1, .75*kn, 0), neck=(1, .5*kn, 0), arm_L=arm_(1, f), arm_R=arm_(-1, f))
+    for lauf in range(4):
+        posen(); w = 0.
         for f in F:
-            w = winkel(f); arm = {}
-            for s, nm in ((1, 'arm_L'), (-1, 'arm_R')): d = (ziel(s, w)-sh[s]+kor[s])/K; arm[nm] = dict(space='sh', at=(d[0]*s, d[1], d[2]), dir=(-.42, -.74, .52), palm=(-.86, -.40, -.22), pole=(.55, .35, -1), **griff)
-            kn = kopfneig(f) if kopfneig else 0; Mo.set_pose(h, 'zeigt', f, blend=schritt, chest=(1, .3*kn, 0), head=(-1, .75*kn, 0), neck=(1, .5*kn, 0), **arm)
-    for _ in range(3):
-        posen(); bpy.context.scene.frame_set(F[len(F)//2]); bpy.context.view_layer.update(); w = winkel(F[len(F)//2])
-        for s, nm in ((1, 'L'), (-1, 'R')): p = h.rig.matrix_world @ ((B['wrist.'+nm].head+B['finger3-1.'+nm].head)*.5); d = ziel(s, w)+Vector((s*.012, 0, 0))+n*.020-p; kor[s] = kor[s]+d
-    print('Hände daneben', [tuple(round(x, 3) for x in kor[s]) for s in kor]); posen(); je_bild(g, 'rotation_euler', lambda f: (0, 0, math.radians(winkel(f))), N); gurt_um(h, 1); return g
+            bpy.context.scene.frame_set(f); bpy.context.view_layer.update()
+            for s, q in S_: d = ZIEL[s, f]-kopf_('finger3-1.'+q); w = max(w, d.length); kor[s, f] = kor[s, f]+d
+    posen(); print('Hände am Rad: größte Abweichung mm', round(w*1000, 1)); je_bild(g, 'rotation_euler', lambda f: (0, 0, math.radians(winkel(f))), N); gurt_um(h, 1); return g
 def gurt_um(h, aussen, frame=1):
     """three-point belt laid onto the clothes: rays from inside the body outwards find the cloth, the band rides on the chest bone. aussen = side of the door (+1/-1 in x)"""
     import bpy; from mathutils import Vector; sc = bpy.context.scene; K = [o for o in bpy.data.objects if o.type == 'MESH' and o.name.split('.')[0] in [f'{h.key}_{n}' for n in ('top', 'coat', 'trousers')]]
