@@ -145,7 +145,7 @@ def print_wall(col, M, what):
     import props_texte; x0, x1, y, t = -.86, 1.50, 2.0, .22; b = MB(50); f = Frame(b, (x0, y, 0), (1, 0, 0), (0, -1, 0)); w = x1-x0; wall_sheet(b, f.o, (1, 0, 0), w, H, [], M['wall'], nrm=(0, -1, 0)); wainscot(f, 0, w, 1.05, M['panel'])
     wall_sheet(b, (x0, y+t, 0), (1, 0, 0), w, H, [], M['wall'], nrm=(0, 1, 0)); [wall_sheet(b, (x, y, 0), (0, 1, 0), t, H, [], M['wall'], nrm=(s, 0, 0)) for x, s in ((x0, -1), (x1, 1))]
     pw, ph, r = .50, .65, .018; u, v = .62-x0-pw/2, 1.36
-    if what == 'nagel': f.tube([(u+pw/2, v+ph-.03, 0), (u+pw/2, v+ph-.024, .022)], .0022, M['steel'], 8)
+    if what == 'nagel': f.tube([(u+pw/2, v+ph-.03, 0), (u+pw/2, v+ph-.020, .034)], .0045, M['black'], 10)
     else:
         M['druck'] = picture('druck', props_texte.druck_kreis(), .4); f.pic(u, v, pw, ph, .012, M['druck'])
         for a, c, d, e in ((u-r, u+pw+r, v-r, v), (u-r, u+pw+r, v+ph, v+ph+r), (u-r, u, v, v+ph), (u+pw, u+pw+r, v, v+ph)): f.box(a, c, d, e, 0, .026, M['black'], .002)
