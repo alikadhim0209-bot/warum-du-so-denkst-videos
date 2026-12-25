@@ -19,7 +19,7 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'bu
 X0, X1, Y0, Y1, H, YG = -5.0, 3.5, -8.0, 9.5, 2.85, 2.75
 Rz = lambda a: np.array(Matrix.Rotation(a, 3, 'Z')); Rx = lambda a: np.array(Matrix.Rotation(a, 3, 'X')); Ry = lambda a: np.array(Matrix.Rotation(a, 3, 'Y'))
 
-MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), platz2=(.75, 5.25, .47, 0, 'sit'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
+MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), platz2=(.75, 5.25, .47, 0, 'sit'), kollege=(1.98, 4.92, 0, 300, 'stand'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
 CAMS = dict(totale=((-2.35, -4.15, 1.42), (.22, .9, 1.02), 27, 5.6), chef=((.42, -1.75, 1.30), (0, .74, 1.10), 50, 2.8), gast=((.48, 1.62, 1.34), (-.32, -.95, 1.10), 50, 2.8), steht=((-.72, -2.35, 1.52), (-1.40, .42, 1.36), 50, 2.8), platz2=((1.25, 2.55, 1.32), (.76, 5.2, 1.10), 50, 2.8),
     schlange=((-.95, .10, 1.55), (-1.54, -2.52, 1.40), 50, 2.8), beamer=((-2.15, -2.35, 1.45), (-2.72, 2.2, 1.38), 34, 4.0), zwei=((-2.55, -.35, 1.25), (.05, -.08, 1.02), 30, 4.0), schulter_chef=((-.02, 1.75, 1.42), (-.34, -.95, 1.12), 42, 2.8), schulter_gast=((-.80, -1.95, 1.38), (.0, .76, 1.12), 45, 2.8))
 

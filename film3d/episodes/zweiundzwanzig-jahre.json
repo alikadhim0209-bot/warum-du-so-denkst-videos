@@ -161,7 +161,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "schulter",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -200,7 +200,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -275,7 +275,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -294,18 +294,11 @@
        "emotion": "ueberheblich"
       }
      ]
-    },
-    {
-     "key": "karim",
-     "outfit": "buero",
-     "mark": "gast",
-     "pose": "sitzt",
-     "emotion": "verlegen",
-     "look": "viktor"
     }
    ],
    "sfx": [],
-   "note": "Drei Monate vorher: Viktor steht neben dem Schreibtisch und teilt Karim die Entscheidung mit, als wäre es eine Kleinigkeit. Karim im Anschnitt."
+   "note": "Drei Monate vorher: Viktor steht neben dem Schreibtisch und teilt Karim die Entscheidung mit, als wäre es eine Kleinigkeit. Karim im Anschnitt.",
+   "partner": "gast"
   },
   {
    "id": "s5",
@@ -354,7 +347,7 @@
    "variant": "buero",
    "focus": "lena",
    "size": "halbtotal",
-   "angle": "links",
+   "angle": "front",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -369,7 +362,7 @@
     {
      "key": "karim",
      "outfit": "buero",
-     "mark": "steht",
+     "mark": "kollege",
      "pose": "steht",
      "emotion": "neutral",
      "look": "lena"
@@ -552,7 +545,7 @@
    "variant": "buero",
    "focus": "lena",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -795,7 +788,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -831,7 +824,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "schulter",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -907,7 +900,7 @@
    "variant": "buero",
    "focus": "lena",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -943,7 +936,7 @@
    "variant": "buero",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "schulter",
    "height": "augen",
    "move": "rein",
    "actors": [

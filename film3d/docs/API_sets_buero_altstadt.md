@@ -23,6 +23,7 @@ Varianten: `buero` (Tag), `abend` (Schreibtischlampe, Blick auf beleuchtete Häu
 | `gast` | sitzt | Besucherstuhl gegenüber |
 | `steht` | steht | neben dem Tisch (in `bank`: hinter dem Schalter) |
 | `platz2` | sitzt | zweiter Arbeitsplatz hinter der Glaswand |
+| `kollege` | steht | neben dem Schreibtisch von `platz2`, schräg zur Kamera |
 | `schlange` | steht | vor der Eingangstür (in `bank`: Warteschlange) |
 | `beamer` | steht | vor dem Wandbildschirm |
 

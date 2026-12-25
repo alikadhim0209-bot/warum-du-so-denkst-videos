@@ -1,5 +1,5 @@
 import json,sys,re
-SETS=dict(supermarkt=('tag abend','kunde kunde2 kassierer leiter regal'),cafe=('tag abend','tisch1_a tisch1_b tisch2 steht theke tuer'),buero=('buero abend bank','chef gast steht platz2 schlange beamer'),wohnung=('tag abend nacht','sofa_l sofa_r tisch_a tisch_b kueche wand raum'),flur=('tag abend','davor kind offen nachbar treppe'),altstadt=('tag daemmerung','kunde mitte links rechts stand bank'))
+SETS=dict(supermarkt=('tag abend','kunde kunde2 kassierer leiter regal'),cafe=('tag abend','tisch1_a tisch1_b tisch2 steht theke tuer'),buero=('buero abend bank','chef gast steht platz2 kollege schlange beamer'),wohnung=('tag abend nacht','sofa_l sofa_r tisch_a tisch_b kueche wand raum'),flur=('tag abend','davor kind offen nachbar treppe'),altstadt=('tag daemmerung','kunde mitte links rechts stand bank'))
 SIT='kassierer tisch1_a tisch1_b tisch2 chef gast platz2 sofa_l sofa_r tisch_a tisch_b bank'.split()
 OUT=dict(lena='strasse drinnen buero kellnerin',karim='strasse drinnen buero',ruth='strasse drinnen',jonas='drinnen buero strasse',viktor='anzug drinnen',emil='drinnen strasse')
 POSE='steht steht_arme_verschraenkt steht_hand_huefte sitzt telefon_ohr handy_schauen papier_lesen reicht zeigt hand_offen haende_tisch tippt trinkt hand_mund achselzucken abwehr klingelt'.split()
