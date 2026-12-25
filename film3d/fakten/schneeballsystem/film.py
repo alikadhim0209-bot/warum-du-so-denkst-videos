@@ -302,9 +302,9 @@ def s12(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(r=.92, y=-.32); au, se = t.wort('Außerirdische'), t.wort('sechs'); import motion as Mo; zwinkern(Mo, 900, 901); h, Mo, e = viktor(t, se, None)
     with Mo.batch(h):
         Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15, **AUFLAGE); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
-    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.445, -.150, TZ]); g.scale = (1.12,)*3
+    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.500, -.150, TZ]); g.scale = (1.12,)*3
     def fn(f):
         z = .018*abs(math.sin(f*.22)); g.location = al+A([0, 0, 0]); g.rotation_euler = (0, 0, -.50); k = float(ez(f, au, au+7)); kg.rotation_euler = (.10*math.sin(f*.15), .42*k+.04*math.sin(f*.3), -.35*math.sin(ez(f, 1, 12)*PI)-.30*k); b = max(math.sin(np.clip((f-q)/6, 0, 1)*PI) for q in (4, au+3, au+13))
         for l in L: l.location.z = .098+.044*(1-b); l.location.y = -.080+.036*(1-b); l.scale = (.95*(.45+.55*b), .68*(.35+.65*b), 1.20*(.25+.75*b))
     takt(fn); sechs(se); roter(lambda f: ([ROT+A([0, 0, .012*abs(math.sin(f*.3))])], HT*1.06, [.45*(1-ez(f, se-6, se))]))
-    kamera([(1, (.12, -1.12, 1.42), (.445, -.15, 1.24)), (t.wort('jetzt'), (.15, -1.16, 1.43), (.435, -.15, 1.24)), (au+10, (.13, -1.36, 1.46), (.32, -.1, 1.195)), (se-1, (.05, -1.60, 1.50), (.02, 0, 1.210)), (t.N, *KS1)], 50)
+    kamera([(1, (.175, -1.12, 1.42), (.500, -.15, 1.235)), (t.wort('jetzt'), (.205, -1.16, 1.43), (.490, -.15, 1.235)), (au+10, (.14, -1.38, 1.46), (.335, -.1, 1.208)), (se-1, (.05, -1.60, 1.50), (.02, 0, 1.210)), (t.N, *KS1)], 50)
