@@ -96,12 +96,12 @@ def plates(e, only, res=720, spp=40):
         bpy.data.libraries.write(nf, set(near), fake_user=True) if near else None
         for k, s in D.items():
             c = solve_cam(s, S); hid = []; dg = bpy.context.evaluated_depsgraph_get()
-            tg = [c[4]+Vector((0, 0, z)) for z in (.05, -.25, -.5)]
+            tg = [c[4]+Vector((0, 0, z)) for z in (.05, -.25, -.5)] if s.get('focus') else []
             for tp in tg:                                       # take walls away that stand between camera and actor
                 for _ in range(8):
                     d = c[0]-tp; hit, p, n, i, ob, mx = sc.ray_cast(dg, tp+d.normalized()*.25, d.normalized(), distance=max(.05, d.length-.2))
                     if not hit: break
-                    if ob.get('near'): break
+                    if ob.get('near') or ob.name not in sc.collection.all_objects or not ob.visible_get(): break      # scattered goods are not walls
                     ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
             for o in near: o.hide_render = bool(s.get('actors')) and is_near(o, s)
             cam = cam_obj(c); t = time.time(); common.render(f'{W}/plates/{k}.png', res, res*16//9, spp, 0, exposure=exp); print('plate', s['id'], k, round(time.time()-t), 's', flush=True)
