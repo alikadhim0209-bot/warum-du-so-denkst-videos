@@ -16,6 +16,8 @@ module.exports = (S, T) => {
   const amNetz = (k, d, o = {}) => { const tor = /s_tor$/.test(k.shot.opt.fahrt);
     const { arms = WEIT, arm = 1.7, grad = tor ? -5 : 119, lang = tor ? 1.5 : 1.45 } = o, f = H.fuss(k, d), a = grad * Math.PI / 180, u = [Math.cos(a), Math.sin(a)], q = [u[1], -u[0]], sp = { ...H.mass('duschal').sp, ...SCHMAL(arm) }, g = 1.48 / T.unitsTall(SCHMAL(arm).dims), h = 1.48 * lang * 1.5, w = 3, e = (x, y) => [f[0] + u[0] * y + q[0] * x, f[1] + u[1] * y + q[1] * x, .012];
     H.inwelt(k, [e(-w / 2, h), e(w / 2, h), e(-w / 2, -.2)], w, h + .2, c => { const v = createCanvas(Math.ceil(w * 460), Math.ceil((h + .2) * 460)), x = v.getContext('2d'); x.scale(460, 460); x.translate(w / 2, h); x.scale(g, g * lang); R2.drawChar(x, sp, { dreh: 0, arms, legs: 'stand', emo: 'neutral', ruhig: true, noidle: true }, 0); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgb(18,38,152)'; x.fillRect(0, 0, v.width, v.height); c.drawImage(v, 0, 0, w, h + .2); }, { alpha: .62, spiel: .04 }); };
+  // Ab 20:20 zeigen die Bodenschatten schon 21:20 (nach dem Streit): Umriss im Profil, Kopf haengt, Arme haengen
+  const TRUEB = { dreh: 80, lean: 10, tilt: 52, arms: { L: [.05, .95, 'relax', 0, 'front', undefined, .3], R: [.05, .95, 'relax', 0, 'front', undefined, .22] }, arm: 1.1, lang: 1.2 };
   // ---------- Anzeigetafel ----------
   const tafel = (k, s) => H.inwelt(k, [[5.3, 34.3, 8.7], [10.7, 34.3, 8.7], [5.3, 34.3, 6.5]], 5.4, 2.2, c => { c.font = '1.9px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffd23e'; c.fillText(s, 2.7, 1.14); }, { spiel: .5 });
   const wiebke = (k, w, b, o = {}) => H.wiebke(k, w, b, { emo: 'deadpan', talk: false, ...o });
@@ -27,20 +29,20 @@ module.exports = (S, T) => {
   const wurstArm = { L: JUB.L, R: [.86, -.66, 'grip', 0, 'front', undefined, .1] };
 
   // 1 Mast fuer Mast geht an
-  Z(1, 'SN.s_tot', k => {
-    const e = Math.min(k.d - .5, k.w('stehen')), st = [.35, .35 + (e - .35) / 3, .35 + (e - .35) * 2 / 3, e], n = st.filter(t => k.t >= t).length; wiebke(k, WIEBKE, 90);
+  Z(1, 'SN.s_tot', k => { jacke(k);
+    const e = Math.min(k.d - .5, k.w('stehen')), st = [.35, .35 + (e - .35) / 3, .35 + (e - .35) * 2 / 3, e], n = st.filter(t => k.t >= t).length; wiebke(k, STEHT, 90);
     k.draw(c => { const a = [.8, .62, .42, .2, 0][n]; if (!a) return; c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = a; c.fillStyle = '#1c2358'; c.fillRect(-300, -300, 2520, 1680); c.restore(); });
     st.forEach(t => k.sfx('click', t, .3)); k.sfx('applause', .6, .12);
   }, { mood: 'spannung', weg: [0, .3, 'lin'] });
   // 2 Vier Schatten wie ein Kreuz; ab "Zwanzig nach sieben" steht die Uhrzeit daneben, alle vier stehen noch still
-  Z([1, 'Also'], 'SN.s_boden', k => { const a = k.l(2); const d = H.du(k, DU, -108, { emo: [[0, 'curious'], [a, 'neutral']], look: [[0, -.6, .8], [.8, -.6, .8], [1.0, .6, .8], [a, .6, .8], [a + .15, .1, .9]], pitch: .3 }); vier(k, d, { uhr: '20:20', uhrab: a + .1, uhrbei: [2.0, 2.6, 0] }); }, { weg: .5 });
+  Z([1, 'Also'], 'SN.s_boden', k => { wiebke(k, STEHT, 90); const a = k.l(2); const d = H.du(k, DU, -108, { emo: [[0, 'curious'], [a, 'neutral']], look: [[0, -.6, .8], [.8, -.6, .8], [1.0, .6, .8], [a, .6, .8], [a + .15, .1, .9]], pitch: .3 }); vier(k, d, { uhr: '20:20', uhrab: a + .1, uhrbei: [2.0, 2.6, 0] }); }, { weg: .5 });
   // 4 Alle vier reissen die Arme hoch
-  Z([2, 'reißen'], 'SN.s_boden', k => {
+  Z([2, 'reißen'], 'SN.s_boden', k => { wiebke(k, STEHT, 90);
     const h = k.t > .3 ? -26 * Math.abs(Math.sin((k.t - .3) * 7.5)) : 0, d = H.du(k, DU, -108, { emo: [[0, 'neutral'], [.3, 'surprised']], look: [.3, .8], pitch: .25, noblink: true });
     vier(k, d, { arms: [[0, 'down'], [.08, JUB]], arm: lerp(1, 1.55, io((k.t - .08) / .3)), dy: h }); k.sfx('whoosh', .05, .3);
   }, { weg: .5 });
   // 5 Hinters Tor
-  Z(3, 'SN.s_tot', k => { jacke(k); wiebke(k, WIEBKE, 90); const d = H.gang(k, 'du', [2.6, 1.1], [-.9, 4.1], -.2, k.d + .25, { lauf: 'run', emo: 'determined' }); vier(k, d, { legs: 'walk', arms: 'walk', dreh: 80 }); }, { weg: [.3, .6, 'lin'], cam: [1080, 600, 1.2] });
+  Z(3, 'SN.s_tot', k => { jacke(k); wiebke(k, STEHT, 90); const d = H.gang(k, 'du', [2.6, 1.1], [-.9, 4.1], -.2, k.d + .25, { lauf: 'run', emo: 'determined' }); vier(k, d, { legs: 'walk', arms: 'walk', dreh: 80 }); }, { weg: [.3, .6, 'lin'], cam: [1080, 600, 1.2] });
   // 6 Wiebke! Ihr gewinnt! Viermal!
   Z(4, 'SN.s_tornah', k => {
     const v = Math.max(.3, k.w('Viermal') - .2); jacke(k); amNetz(k, NETZ, { grad: 94, lang: 1.6 }); wiebke(k, WIEBKE, 92, { kopf: [[0, 0], [.45, 0], [.9, 62, 'io']], look: [[0, 0, 0], [.5, .4, .3]] });
@@ -60,10 +62,10 @@ module.exports = (S, T) => {
     const v = .04 * Math.sin(k.t * 11); jacke(k); amNetz(k, NETZ); H.du(k, NETZ, 34, { emo: 'awkward', look: [.5, .5], pitch: .12, talk: false });
     H.wiebke(k, ANNETZ, 100, { emo: 'strain', lean: -5, arms: [[0, 'down'], [.12, { L: [-.02 + v, .1 + v * 1.4, 'open', 0, 'back', 'oben', -.42], R: REL }]] });
   }, { weg: .5, cam: [980, 540, 1.12] });
-  // 10 Mit Torwarthandschuhen geht es nicht: der dicke Handschuh gross vor dem Netz
+  // 10 Mit Torwarthandschuhen geht es nicht: sie bleibt abgewandt, nur der Kopf kommt ueber die Schulter, der dicke Handschuh geht hoch
   Z([7, 'Torwarthandschuhen'], 'SN.s_tor', k => {
     jacke(k); amNetz(k, [-.35, 4.5]); H.du(k, [-.35, 4.5], 65, { emo: 'neutral', talk: false }); const w = .03 * Math.sin(k.t * 7), BW = H.mass('wiebketor').B;
-    H.wiebke(k, [-1.0, 5.75], -122, { emo: 'deadpan', look: [.35, .1], kopf: 0, extra: { dims: { ...BW, aw: BW.aw * 1.25 } }, arms: { L: REL, R: [.72, -.36 + w, 'open', 0, 'front', undefined, .5] } });
+    H.wiebke(k, [-.86, 5.75], 40, { emo: 'deadpan', schlag: 0, look: [.3, .1], kopf: [[0, 0], [.1, 0], [.45, -98, 'io']], extra: { dims: { ...BW, aw: BW.aw * 1.25 } }, arms: { L: [.8, -.42 + w, 'open', 0, 'back', undefined, -.25], R: REL } });
     k.sfx('squeak', .2, .12);
   }, { weg: .5, cam: [960, 540, 1.06] });
   // 11 Nach dem Spiel: DU guckt schon zum Stand
@@ -93,7 +95,7 @@ module.exports = (S, T) => {
   const platz = s => { if (s <= 0) return [9.8 - s * 1.5, 2.2 + s * .28]; const i = Math.min(8, Math.floor(s)), u = s - i; return mix2(SCHL[i], SCHL[i + 1], Math.min(1, u)); };   // s < 0: zieht langsam nach rechts ab
   const reihe = (k, v, duO) => { const geht = v !== Math.floor(v), all = [...NAM.map((n, i) => ({ n, s: i - v })).filter(q => q.s > -2.6), { s: 9 - v }].map(q => ({ ...q, w: platz(q.s) })).sort((a, b) => k.p3(b.w[0], b.w[1], 0).z - k.p3(a.w[0], a.w[1], 0).z); let d;
     for (const { s, n, w } of all) { if (!n) { d = H.du(k, w, s > .4 ? -32 : lerp(100, -32, s / .4), duO); vier(k, d); continue; }
-      const weg = s < 0; H.A(k, n, w, s > .1 ? -25 : s > -.2 ? 80 : -14, { emo: weg ? 'happy' : 'neutral', legs: geht || weg ? 'walk' : 'stand', freq: 2.6, talk: false, arms: weg ? { L: REL, R: [.5, -.5, 'grip', 0, 'front', undefined, .5] } : 'down', ...(weg ? { hold: { R: { p: 'e9_pommes', s: H.mass(n).U * 2.1, y: -18 } } } : {}) }); } return d; };
+      const weg = s < 0; H.A(k, n, w, s > .1 ? -25 : s > -.2 ? 80 : -14, { emo: weg ? 'happy' : 'neutral', legs: geht || weg ? 'walk' : 'stand', freq: 2.6, talk: false, arms: weg ? { L: F(.3, .3, .8), R: REL } : 'down', ...(weg ? { hold: { L: { p: 'e9_pommes', s: H.mass(n).U * 1.7, y: -14 } } } : {}) }); } return d; };
   const STAND = [9.2, 4.3, .3];
   // 15 Vor dir warten neun Leute: DU macht sich lang, die Fuesse bleiben am Boden
   Z([9, 'Vor'], 'SN.s_stand', k => { const u = k.kf([[0, 0], [.35, 0], [.6, 1, 'out'], [k.d - .3, 1], [k.d - .08, 0, 'io']]), B2 = { ...B, leg: B.leg * (1 + .2 * u), th: B.th * (1 + .05 * u) }; uhr(k, 8, 10); H.A(k, 'becker', STAND, -100, { talk: false }); wurstFlach(k);
@@ -112,15 +114,17 @@ module.exports = (S, T) => {
   }, { weg: .5, cam: [1150, 590, 1.3] });
   // 18 Du reisst die Arme hoch und jubelst: dasselbe Bild wie bei der Vorhersage, jetzt mit Wurst
   const jubelt = (k, o = {}) => H.du(k, DU, -108, { emo: 'joy', look: [.1, .1], pitch: -.05, arms: wurstArm, wurst: { s: 1.2, x: 34 }, talk: false, ...o });
-  Z([10, 'reißt'], 'SN.s_boden', k => {
+  // 17b mit der Wurst vom Stand auf den Rasen
+  Z([10, 'Wurst'], 'SN.s_stand', k => { uhr(k, 8, 20); H.A(k, 'becker', [9.2, 4.25, .3], -170, { emo: 'proud', talk: false }); const d = H.gang(k, 'du', [8.6, 2.5], [6.3, 4.0], -.12, k.d + .12, { lauf: 'run', emo: 'joy', look: [.2, .1], pitch: 0, arms: { L: [.3, .6, 'fist'], R: F(.05, -.3, 1) }, wurst: { s: 1.2 }, talk: false }); vier(k, d, { ...TRUEB, legs: 'walk' }); }, { weg: .5, off: .1 });
+  Z([10, 'reißt'], 'SN.s_boden', k => { wiebke(k, STEHT, 90);
     const h = k.t > .3 ? Math.abs(Math.sin((k.t - .3) * 7.5)) * Math.max(0, 1 - Math.max(0, k.t - 1.1) * 3) : 0, d = jubelt(k, { arms: [[0, { L: F(-.1, 0, .8, 'open'), R: F(-.1, -.02, .8) }], [.1, wurstArm]], dy: -26 * h, emo: [[0, 'star'], [.15, 'joy']] });
-    vier(k, d, { arms: [[0, 'down'], [.1, JUB]], arm: lerp(1, 1.55, io((k.t - .1) / .3)), dy: -20 * h }); H.einrasten(k, d, .45);
+    vier(k, d, TRUEB); H.einrasten(k, d, .45);
   }, { weg: .5 });
   // 19 Sonst jubelt keiner: der Ball rollt ins Netz, die Tafel springt um, dann Stille
   Z(11, 'SN.s_tot', k => { const u = 1 - Math.pow(1 - clamp(k.t / .5), 2); jacke(k); wiebke(k, STEHT, -78); tafel(k, k.t < .42 ? '2 : 2' : '2 : 3'); k.prop('ball', { welt: [lerp(-.9, BALL[0], u), lerp(10.5, BALL[1], u), 0], rot: -900 * u, s: 1.25 });
-    const d = jubelt(k, { noblink: true, noidle: true, tilt: [[0, 0], [.9, 0], [1.3, -4, 'io']] }); vier(k, d, { arms: JUB }); }, { mood: 'keine', weg: .5, cam: [960, 560, 1.12] });
+    const d = jubelt(k, { noblink: true, noidle: true, tilt: [[0, 0], [.9, 0], [1.3, -4, 'io']] }); vier(k, d, TRUEB); }, { mood: 'keine', weg: .5, cam: [960, 560, 1.12] });
   // 20 Arme bleiben oben, der Kopf dreht sich langsam zum Ball
-  Z(12, 'SN.s_boden', k => { wiebke(k, STEHT, -78); k.prop('ball', { welt: BALL }); const d = jubelt(k, { noblink: true, emo: [[0, 'joy'], [.4, 'awkward']], kopf: [[0, 0], [.15, 0], [Math.max(.8, k.d - .15), -80, 'io']], look: [[0, .1, .1], [.2, -.6, .85]], pitch: [[0, -.05], [.2, -.05], [.8, .3, 'io']] }); vier(k, d, { arms: JUB }); }, { weg: .5, cam: [880, 491, 1.1] });
+  Z(12, 'SN.s_boden', k => { wiebke(k, STEHT, -78); k.prop('ball', { welt: BALL }); const d = jubelt(k, { noblink: true, emo: [[0, 'joy'], [.4, 'awkward']], kopf: [[0, 0], [.15, 0], [Math.max(.8, k.d - .15), -80, 'io']], look: [[0, .1, .1], [.2, -.6, .85]], pitch: [[0, -.05], [.2, -.05], [.8, .3, 'io']] }); vier(k, d, TRUEB); }, { weg: .5, cam: [880, 491, 1.1] });
   // 21 Der Ball liegt im Netz und kippt nur noch aus, 2 : 3
   Z([12, 'Der'], 'SN.s_tor', k => { jacke(k); tafel(k, '2 : 3'); wiebke(k, STEHT, -78, { noblink: true }); k.prop('ball', { welt: BALL, dx: 5 * Math.exp(-k.t * 4) * Math.cos(k.t * 11), rot: 16 * Math.exp(-k.t * 4) * Math.cos(k.t * 11), breit: .14 }); k.sfx('plopp', .1, .2); }, { weg: .5 });
   // 22 Wiebke guckt nicht zum Ball, sie guckt zu DU
