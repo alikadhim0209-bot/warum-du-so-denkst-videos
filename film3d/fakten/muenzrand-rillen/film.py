@@ -337,14 +337,20 @@ def s3(t):                             # section through the edge, 1 unit = 1 mm
     m = spanmat(); rg = random.Random(2); Pz = [-13+i*s for i in range(int(L/s))]; SP_ = []
     for i, zz in enumerate(Pz[4:24]):
         V, Q = spanform(rg.uniform(1.2, 1.9), .09, rg.uniform(.24, .34), rg.uniform(.45, .7), .022, rg.uniform(.03, .10), 70, i); q = netz('locke', V, Q, m); q['z'] = zz+s*.02; q['i'] = i; SP_.append((q, rg.uniform(-.2, .7), rg.uniform(-.25, .25), rg.uniform(.8, 1.15)))
-    frei = {}
+    S0, SP_ = SP_, []                  # every stroke has its own curls, so the old ones go on falling
+    for cyc in range(int((N-1)/per)+1):
+        f_c = 1+cyc*per; Z_ = [(g, weg_z(g)) for g in np.arange(f_c, f_c+per*.735, .25)]
+        for q, *r in S0:
+            ein = next((g for g, z in Z_ if z+q['z'] < 1.35), None)
+            if ein is None or weg_z(f_c)+q['z'] < -1.3: continue
+            p = q.copy(); bpy.context.scene.collection.objects.link(p); p['ein'] = float(ein); p['los'] = float(next((g for g, z in Z_ if z+q['z'] < -1.6), Z_[-1][0])); SP_.append((p, *r))
+    weg(*[q for q, *_ in S0])
     def locken(f):
         for n_, (q, y, kipp, gr) in enumerate(SP_):
-            zf = weg_z(f)+q['z']; cyc = int((f-1)/per); u = ((f-1)/per) % 1; f_c = 1+cyc*per; ein = next((g for g in np.arange(f_c, f_c+per*.74, .25) if weg_z(g)+q['z'] < 1.35), None); raus = next((g for g in np.arange(f_c, f_c+per*.74, .25) if weg_z(g)+q['z'] < -1.6), None)
-            if ein is None or f < ein: a, los = 0., None
-            else: a = min(1, (f-ein)/3.2); los = raus
+            zf = weg_z(f)+q['z']; ein, los = q['ein'], q['los']; a = min(1, max(0, (f-ein)/3.2))
+            if a <= 0 or f-los > 34: q.scale = (.001,)*3; q.location = (0, 50, 0); continue
             x = -d(f)-.10+.02; p = Vector((x, y-.45, zf+.16))
-            if los is not None and f > los: v = f-los; p = Vector((-d(los)-.08-.035*v*(1+n_ % 3), y-.55-.05*v, weg_z(los)+q['z']+.16-.09*v-.010*v*v))
+            if f > los: v = f-los; p = Vector((-d(los)-.08-.035*v*(1+n_ % 3), y-.55-.05*v, weg_z(los)+q['z']+.16-.09*v-.010*v*v))
             q.scale = (max(.001, a)*gr,)*3; q.location = p; q.rotation_euler = (pi/2, kipp+.18*(f-(los or f)), .15*(n_ % 3))
     jedes(locken); z0 = [(-15+15.0*math.cos(q)*1., -.02, 0) for q in (0,)]; ln = [(-.9, -.12, 1.50), (-.22, -.12, 1.46), (-.02, -.12, 1.22), (.0, -.12, 0), (-.02, -.12, -1.22), (-.22, -.12, -1.46), (-.9, -.12, -1.50)]; schlauch([(x, y, z) for x, y, z in ln[:3]]+[(0, -.12, z) for z in (.8, .4, 0, -.4, -.8)]+ln[4:], .035, mat('linie', '#ffffff', .6, leucht=1.2))
     c = kamera([(1, (-2.6, -14.5, 2.6), (-1.05, 0, -.75)), (N, (-1.9, -12.2, 1.9), (-.95, 0, -.65))], 60); stoss(c, [1+per*(i+.1) for i in range(4)]+[1+per*(i+.4) for i in range(4)], .035, (.4, 0, 1))
