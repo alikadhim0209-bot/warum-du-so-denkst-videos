@@ -10,7 +10,7 @@ Stand 25.12.2026 · Kanal Ani.Verse · Format: Lebensgeschichte (wie ruffyleben0
 - **Botschaft in einem Satz:** Ob du es wert bist zu leben, entscheidet nicht dein Blut, sondern wer dich liebt.
 - **Umfang:** 133 Sätze, drei Akte. Jeder Akt ist ein Teil von höchstens 3 Minuten.
 - **Form:** Du-Form. Der Zuschauer ist Ace.
-- **Sprecher:** Erzähler. Dazu eigene Stimmen für Ace (Kind und erwachsen), Garp, Ruffy (Kind und 17), Whitebeard, Marco, Akainu, ein Mann in der Stadt. 15 von 133 Sätzen sprechen die Figuren selbst.
+- **Sprecher:** Erzähler. Dazu eigene Stimmen für Ace (Kind und erwachsen), Garp, Ruffy (Kind und 17), Whitebeard, Marco, Akainu, ein Mann in der Stadt. 16 von 133 Sätzen sprechen die Figuren selbst.
 - **Offene Fäden (früh gesetzt, spät aufgelöst):**
 
 | Faden | gesetzt | aufgelöst |

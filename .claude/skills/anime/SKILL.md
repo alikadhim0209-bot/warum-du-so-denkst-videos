@@ -67,6 +67,16 @@ Für alle: Titel als Frage, die das Ende nicht verrät. Loop immer. Endfrage und
 
 Die Pflichtregeln für das Bild (Heft 03, Abschnitt 13) in einem Satz: Hauptfiguren 45–65 % der Bildhöhe, alle 2–3 s etwas Neues, nur harte Schnitte beim Zoom, kein Stillstand, Hintergrund lebt (mindestens 3 bewegte Dinge), nichts bewegt sich ohne Hand, Untertitel nie auf Gesichtern, messen statt schätzen.
 
+## 4a. Arbeit verteilen, damit es schneller geht
+
+Ali hat beim Ace-Film (25.12.2026) Ja dazu gesagt, die Arbeit auf mehrere Helfer zu verteilen. So geht es ohne Durcheinander:
+
+- **Schon ohne Code-Paket, gleichzeitig:** Steckbriefe für neue Figuren, Steckbriefe für neue Orte, Sprecher-Blöcke, Tonliste, Upload-Texte mit Thumbnail-Ideen, Gegenprüfung von Skript und Bauplan gegen Hefte und Katalog.
+- **Mit Code-Paket, gleichzeitig:** je neue Figur ein Helfer, je neuer Ort ein Helfer. Sobald Ali die Blätter abgenommen hat: je Abschnitt des Bauplans (A, B, C …) ein Helfer für die Szenen-Datei.
+- **Jeder Helfer schreibt nur seine eigenen Dateien.** Gemeinsame Dateien (`szene.js`, `daten/zeiten.json`, Zeichner, Baukästen) ändert nur der Hauptchat.
+- **Jede Arbeit prüft ein zweiter, frischer Helfer,** der sie nicht selbst gebaut hat.
+- **Nacheinander bleibt:** Alis „passt“ zu Skript und Figurenblättern, die echte Stimme, das Rendern (nie zwei Renders gleichzeitig).
+
 ## 5. Bewegung: natürlich, nicht verdreht (Alis Ansage)
 
 Ali hat an den bisherigen Filmen zwei Dinge bemängelt. Beide bei jeder Szene beachten und am Einzelbild in voller Größe prüfen. Einzelheiten und Prüfpunkte stehen in `references/alis-zusatzregeln.md`.
