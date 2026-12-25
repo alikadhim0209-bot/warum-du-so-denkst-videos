@@ -375,7 +375,7 @@ GRIFF = dict(dir=(-.90, -.08, .30), palm=(.05, 1, .10), pole=(.55, .30, -1), cur
 HOCH = dict(arm_R=dict(GRIFF, space='sh', at=(-.045, -.345, -.020)))
 FAECHER = ((.018457, .091202, -.036627, .053548), (.091014, -.001796, .041392, .134335), (.037092, -.040976, -.083338, -.009147), (0, 0, 0, 1))
 SCHEIN = ((.014505, .094501, -.029312, .045862), (.09083, -.00097, .04182, .134549), (.039236, -.03269, -.085976, -.016509), (0, 0, 0, 1))
-ZU = dict(curl=(20, 15, 24, 28), thumb_in=14); ZU9 = dict(curl=(22, 16, 18, 22), thumb_in=14)      # fingers closed until the skin touches the paper (solved numerically for FAECHER / SCHEIN)
+ZU = dict(curl=(19, 14, 23, 28), thumb_in=34); ZU9 = dict(curl=(22, 14, 18, 22))      # fingers closed until the skin touches the paper (solved numerically for FAECHER / SCHEIN)
 def am_griff(h, o, ref=1, dreh_=0., versatz=(0, -.009, 0), fest=None):      # fest = solved place of the notes relative to the wrist; puts the notes between fingers and thumb and keeps them fixed to the hand. Call the returned function after every frame change
     P = h.rig.pose.bones; mw = lambda n: h.rig.matrix_world @ P[n].matrix; sc = bpy.context.scene; M0 = [Matrix(fest)] if fest else []
     def fn(f=None):
