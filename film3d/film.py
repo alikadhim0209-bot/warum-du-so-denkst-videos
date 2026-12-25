@@ -1,7 +1,7 @@
 """Render engine. Episode json -> frames.
  python3 film.py info   <slug>                      timeline + needed plates
  python3 film.py plates <slug> [shot ids..]         background plate + panorama per shot (once, cached in cache/work/plates)
- python3 film.py actors <slug> [shot ids..]         animated actor layer (every 2nd frame of 24 fps)   opts: res=540 spp=8 step=2 frames=a,b
+ python3 film.py actors <slug> [shot ids..]         animated actor layer (every 2nd frame of 24 fps)   opts: res=720 spp=12 step=2 frames=a,b
  python3 film.py inserts <slug> [shot ids..]        close-up stills
  python3 film.py still  <slug> <shot> [frame]       quick composite check -> out/<slug>/check_<shot>.png
 Timing comes from episodes/<slug>.timing.json (edit.py timing), else it is estimated from the word count."""
@@ -75,6 +75,10 @@ def post_off(sc):
     if hasattr(sc, 'use_nodes'):
         try: sc.use_nodes = False
         except Exception: pass
+GRADE = dict(abend=(4600, .85), nacht=(4800, .85), daemmerung=(5200, .2), bank=(6200, 0.), buero=(6200, 0.), tag=(5900, .1))      # variant -> white balance (K), extra exposure
+def grade(sc, s, exp):
+    k, x = S_GRADE.get((s['set'], s['variant'])) or GRADE.get(s['variant'], (6500, 0)); v = sc.view_settings; v.use_white_balance = True; v.white_balance_temperature = k; v.white_balance_tint = 10; return exp+x
+S_GRADE = {}
 # ---------------------------------------------------------------- plates
 def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
 def plates(e, only, res=720, spp=40):
@@ -86,7 +90,7 @@ def plates(e, only, res=720, spp=40):
         G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen'))), {})[k] = s
     for g, D in G.items():
         common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
-        exp = S.get('exposure', 0); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
+        exp = grade(sc, next(iter(D.values())), S.get('exposure', 0)); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
         nk = hashlib.md5(json.dumps(g).encode()).hexdigest()[:10]; nf = f'{W}/plates/near_{nk}.blend'
         for o in near: o['mw'] = [x for r in o.matrix_world for x in r]
         bpy.data.libraries.write(nf, set(near), fake_user=True) if near else None
@@ -108,7 +112,7 @@ def plates(e, only, res=720, spp=40):
                     try: pc.panorama_type = 'EQUIRECTANGULAR'
                     except Exception: pc.cycles.panorama_type = 'EQUIRECTANGULAR'
                     for o in near: o.hide_render = False
-                    r = sc.render; sc.camera = po; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 1024, 512; sc.cycles.samples = 32; r.filepath = f'{W}/plates/pano_{pk}.exr'
+                    r = sc.render; sc.camera = po; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGB'; r.resolution_x, r.resolution_y = 768, 384; sc.cycles.samples = 24; r.filepath = f'{W}/plates/pano_{pk}.exr'
                     t = time.time(); bpy.ops.render.render(write_still=True); r.image_settings.file_format = 'PNG'; sc.camera = cam; print('pano', round(time.time()-t), 's', flush=True)
             json.dump(dict(cam=[list(c[0]), list(c[1]), c[2], c[3], list(c[4])], exposure=exp, near=near and nf or None, marks={n: list(v) for n, v in S['marks'].items()}, pano=pano_key(s)), open(f'{W}/plates/{k}.json', 'w'))
             for o in hid: o.visible_camera = True; o.hide_viewport = False
@@ -117,12 +121,12 @@ def actor_blend(a, sit, close):
     """Dressed actor at the origin, cached as .blend (built in a child process)."""
     f = f"{W}/actors/{a['key']}_{a['outfit']}_{'sit' if sit else 'steh'}_{'close' if close else 'mid'}.blend"; os.makedirs(W+'/actors', exist_ok=True)
     return f
-def actors(e, only, res=540, spp=8, step=2, fr=None, out=None):
+def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
     import bpy, common, numpy as np; from mathutils import Vector, Matrix; import actors as AC, motion, hair
     for s in e['shots']:
         if s['type'] == 'insert' or not s.get('actors') or (only and s['id'] not in only): continue
         P = json.load(open(f'{W}/plates/{key_of(s)}.json')); od = out or f"{W}/{e['slug']}/{s['id']}"; os.makedirs(od, exist_ok=True); f0, f1 = frames(e, s); N = f1-f0
-        todo = fr if fr is not None else list(range(0, N+step, step)); 
+        st = 6 if s['type'] == 'totale' else step; todo = fr if fr is not None else list(range(0, N+st, st)); 
         if fr is None and not FORCE: todo = [f for f in todo if not os.path.exists(f'{od}/{f:04d}.png')]
         if not todo: continue
         t = time.time(); common.reset(); sc = bpy.context.scene; sc.render.fps = FPS; H = {}; M = {k: tuple(v) for k, v in P['marks'].items()}
@@ -135,7 +139,7 @@ def actors(e, only, res=540, spp=8, step=2, fr=None, out=None):
             if lk == 'kamera': return Vector(c[0])
             if lk in H: return AC.eyes(H[lk])
             if lk == 'boden': return ey+fw*.9-Vector((0, 0, .75))
-            if lk == 'hand': return ey+fw*.38-Vector((0, 0, .34))
+            if lk == 'hand': return ey+fw*.52-Vector((0, 0, .30))
             if lk == 'weg': return ey+Matrix.Rotation(.6, 3, 'Z') @ fw*2-Vector((0, 0, .1))
             if lk in M: return Vector(M[lk][:3])+Vector((0, 0, EYE['lena'][0 if M[lk][4] == 'stand' else 1]))
             if s.get('partner'): return Vector(M[s['partner']][:3])+Vector((0, 0, 1.55 if M[s['partner']][4] == 'stand' else .74))
@@ -165,7 +169,7 @@ def actors(e, only, res=540, spp=8, step=2, fr=None, out=None):
         for k, h in H.items():
             a = next(a for a in s['actors'] if a['key'] == k)
             if k == s.get('focus') or len(H) > 1: m.light_actor(AC.eyes(h)-Vector((0, 0, .08)), M[a['mark']][3], Vector(c[0]), s['variant'])
-        hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
+        grade(sc, s, 0); hair.setup_render(); r = sc.render; r.film_transparent = True; r.image_settings.color_mode = 'RGBA'; r.use_persistent_data = True; sc.cycles.denoising_prefilter = 'FAST'; sc.cycles.max_bounces = 6; sc.cycles.transparent_max_bounces = 12; post_off(sc)
         print(s['id'], 'ready', round(time.time()-t), 's,', len(todo), 'frames', flush=True)
         for q, f in enumerate(todo):
             t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'FAST'

@@ -1,0 +1,1458 @@
+[
+ {
+  "slug": "bank-anruf-schreibtisch",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l4",
+     "l8",
+     "l11",
+     "l12",
+     "l13",
+     "l14",
+     "l15",
+     "l16",
+     "l18"
+    ],
+    "prompt": "[curious] Ein Betrüger ruft Ruth an. Und sie lächelt.\n\nAuf Ruths Handy steht wirklich ihre Bank. Aber Nummern kann man fälschen.\n\n[serious] Gelogen. Eine TAN stoppt nichts. Sie gibt das Geld frei.\n\n[whispers] Falsch. Aus dieser Tasse trinkt gerade jemand anders.\n\nDer echte Herr Sandner.\n\n[curious] Und vor ihm sitzt Ruth. Mitten in der Filiale.\n\nDenn das ist schon der zweite Anruf heute.\n\nNach dem ersten hat Ruth aufgelegt und ist hergekommen.\n\nJetzt stellt sie auf laut.\n\n[whispers] Stille. Dann legt er auf."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l2",
+     "l3",
+     "l6",
+     "l7",
+     "l10"
+    ],
+    "prompt": "[serious] Frau Winter? Noch mal Sandner, von Ihrer Bank.\n\n[serious] Von Ihrem Konto verschwinden gleich zweitausendneunhundert Euro!\n\nNatürlich. Filiale am Markt, an meinem Schreibtisch.\n\n[serious] Ich kann das stoppen. Mit der TAN aus Ihrer App.\n\n[annoyed] Ja, ja! Die steht direkt vor mir. Und jetzt die TAN!"
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l5",
+     "l9",
+     "l21"
+    ],
+    "prompt": "[surprised] Ach herrje! Sitzen Sie gerade in der Bank?\n\n[curious] Moment. Ist das der Schreibtisch mit der blauen Tasse?\n\n[whispers] Moment, Herr Sandner. [laughs softly] Meine Bank ruft an."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l17",
+     "l19",
+     "l20"
+    ],
+    "prompt": "[serious] Sandner, guten Tag. Ich trinke gerade aus Ihrer Tasse.\n\nKeine echte Bank ruft an und fragt nach einer TAN.\n\nAlso: auflegen, uns selbst anrufen. Die versuchen's nämlich wieder."
+   }
+  ]
+ },
+ {
+  "slug": "bestes-restaurant-gibt-es-nicht",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l3",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l14",
+     "l15",
+     "l16",
+     "l17",
+     "l19",
+     "l21"
+    ],
+    "prompt": "[curious] Das beste Restaurant von London gibt es gar nicht.\n\n[curious] Früher hat dieser Mann Restaurantbewertungen erfunden. Zehn Pfund pro Stück.\n\nAlso meldet er seinen Gartenschuppen auf einem Bewertungsportal an.\n\nLetzter Platz. Von über achtzehntausend Restaurants.\n\nFürs Foto macht er ein Törtchen. Die Sahne ist Rasierschaum.\n\nFreunde schwärmen im Netz vom Essen. Gegessen hat hier noch niemand.\n\n[whispers] Und dann klingelt das Telefon.\n\nEr sagt allen ab. Und immer mehr rufen an.\n\nEnde August zweitausendsiebzehn: Platz hundertsechsundfünfzig.\n\n[surprised] Am ersten November: Platz eins. In ganz London.\n\n[whispers] Jetzt macht er wirklich auf. Für einen einzigen Abend.\n\n[amused] Was man da schmeckt? Ein Fertiggericht für ein Pfund.\n\n[amused] Genau dafür hat er einen DJ. Der spielt Restaurantgeräusche."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l2",
+     "l4",
+     "l11",
+     "l13",
+     "l23"
+    ],
+    "prompt": "[calm] Leider ausgebucht.\n\n[curious] Wenn die Bewertung erfunden sein kann, warum nicht gleich das ganze Restaurant?\n\n[calm] Leider ausgebucht.\n\n[calm] Auch.\n\n[calm] Leider ausgebucht."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l10",
+     "l12",
+     "l20",
+     "l22"
+    ],
+    "prompt": "[excited] Hallo! Haben Sie am Samstag noch einen Tisch für zwei?\n\n[hopeful] Und in drei Wochen?\n\n[curious] Hat da gerade eine Mikrowelle gepiept?\n\n[excited] Das war großartig! Dürfen wir wiederkommen?"
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l18"
+    ],
+    "prompt": "[impressed] Wochenlang ausgebucht. Das schmeckt man sofort!"
+   }
+  ]
+ },
+ {
+  "slug": "bild-ueber-dem-klo",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l1",
+     "l4",
+     "l5",
+     "l8",
+     "l10",
+     "l12",
+     "l14",
+     "l21"
+    ],
+    "prompt": "[firmly] Viertausend Euro. Für dieses Bild. Bar!\n\n[proud] Siehst du das Bild, Emil? So sieht eine Wertanlage aus.\n\nWas soll das kosten?\n\n[confident] Fünfhundert.\n\n[firmly] Zweitausend!\n\n[whispers] Jetzt nicht, Emil. Papa verhandelt.\n\n[firmly] Viertausend! Bar!\n\n[quietly] Niemand."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l3",
+     "l7",
+     "l13",
+     "l17",
+     "l18",
+     "l22",
+     "l23",
+     "l24",
+     "l25"
+    ],
+    "prompt": "[curious] Gleich sagt sein Sohn einen Satz. Und der Deal platzt.\n\nDabei wollte er Emil nur zeigen, wie man Wert erkennt.\n\nViktor hört nur: wertvoll.\n\n[serious] Die Wirtin schweigt. Also legt er noch drauf.\n\nLangsam wandert das Geld zurück.\n\nDie Wirtin dreht das Bild um. Neun Euro neunundneunzig.\n\n[serious] So kann ein Hype entstehen. Auch an der Börse.\n\n[curious] Echt passiert: Für ein Video hing so ein Zehn-Euro-Druck im Museum Arnhem.\n\n[surprised] Angeblich von einem Starkünstler. Ein Besucher schätzte: zweieinhalb Millionen!\n\nAm nächsten Tag fragt ein Gast: Was kostet das Bild?"
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l6",
+     "l9",
+     "l19",
+     "l26"
+    ],
+    "prompt": "[surprised] Das ist eigentlich nicht zu verkaufen.\n\n[hesitant] Nein, das ist wirklich nur ...\n\n[embarrassed] Wollt ich ja sagen. War nur für die leere Wand.\n\n[playful] Das ist eigentlich nicht zu verkaufen."
+   },
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l11",
+     "l15",
+     "l16",
+     "l20"
+    ],
+    "prompt": "Papa, das Bild kenn ich.\n\n[calm] Papa. Das hängt bei Oma auf dem Klo.\n\n[matter-of-fact] Da sagst du immer, es ist hässlich.\n\n[curious] Papa? Wer wollte das Bild denn noch?"
+   }
+  ]
+ },
+ {
+  "slug": "brief-im-mantelfutter",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l4",
+     "l5",
+     "l9",
+     "l10",
+     "l11"
+    ],
+    "prompt": "[curious] In diesem Mantel steckt Post von einer Toten.\n\nLena hat ihn gebraucht gekauft, für zwölf Euro.\n\nUnterm Futter: fünfhundert Euro.\n\nEin kleiner Schlüssel. Und ein Brief.\n\n[curious] Die Rückseite behält Lena erst mal für sich.\n\nSie könnte jetzt einfach alles behalten.\n\nStattdessen klingelt sie beim Sohn."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l3",
+     "l12",
+     "l14",
+     "l16",
+     "l18"
+    ],
+    "prompt": "[surprised] Moment. Da knistert doch was.\n\nHallo. Ich glaube, der Mantel gehörte Ihrer Mutter.\n\n[serious] Sicher? Mit allem, was drin ist?\n\nDas hier.\n\nDann lesen Sie das hier. Die Rückseite."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l6",
+     "l7",
+     "l8",
+     "l19",
+     "l20",
+     "l21",
+     "l22"
+    ],
+    "prompt": "[serious] Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben.\n\nZwanzig Winter hab ich ihn getragen, damit Jonas studieren konnte.\n\nDas Geld ist für Sie. Nur eine Bitte: Bringen Sie ihm den Mantel zurück.\n\n[sad] Hätte er den Mantel noch einmal in den Arm genommen, hätte es geknistert.\n\nNimmt er ihn jetzt in den Arm, geben Sie ihm den Schlüssel.\n\n[serious] Sagt er aber: Behalten Sie ihn …\n\nDann behalten Sie ihn. Mit allem, was drin ist."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l13",
+     "l15",
+     "l17"
+    ],
+    "prompt": "[annoyed] Der alte Fetzen? Den hab ich weggegeben. Behalten Sie ihn.\n\n[laughs softly] Was soll da schon drin sein?\n\n[surprised] Mamas Schließfachschlüssel! Den such ich seit Monaten!"
+   }
+  ]
+ },
+ {
+  "slug": "da-ist-kein-vogel",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l11",
+     "l16",
+     "l19",
+     "l20",
+     "l21",
+     "l24",
+     "l25",
+     "l26"
+    ],
+    "prompt": "[curious] Ruth zeigt auf einen Vogel. Da ist keiner.\n\nIhr Mann schaut nicht mal hoch. Jeden Morgen.\n\nDanach macht Ruth einen Strich in den Kalender.\n\nViktor weiß: Vor dem Fenster ist nur eine graue Wand.\n\nAlso sucht er für Ruth einen Augenarzt.\n\nDann ist Enkel Emil zu Besuch.\n\nRuth strahlt. Und Viktor verpasst es.\n\n[serious] Da schaut Viktor hoch.\n\n[serious] Ihre Augen sind gut. Weggeschaut hat er.\n\nAm nächsten Morgen sagt Ruth nichts mehr.\n\nViktor legt das Handy weg. Display nach unten.\n\nDer Paarforscher John Gottman nennt das ein Kontaktangebot.\n\nEigentlich hat Ruth gefragt: Bist du gerade bei mir?\n\n[warm] Und im Kalender? Heute kein Strich. Ein Vogel."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l2",
+     "l9",
+     "l13",
+     "l15",
+     "l18",
+     "l23"
+    ],
+    "prompt": "[warmly] Schau mal, Viktor. Ein Vogel.\n\n[warmly] Schau mal, Emil. Ein Vogel.\n\n[whispers] Ich weiß.\n\n[softly] Damit sich mal einer umdreht.\n\n[softly] Jeder Strich ist ein Mhm von dir.\n\n[warmly] Welche Farbe?"
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l3",
+     "l17",
+     "l22"
+    ],
+    "prompt": "[distracted] Mhm.\n\n[quietly] Ruth, was sind das für Striche?\n\n[softly] Ruth. Schau mal, ein Vogel."
+   },
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l10",
+     "l12",
+     "l14"
+    ],
+    "prompt": "[excited] Wo? Welche Farbe?\n\n[confused] Oma, da ist gar kein Vogel.\n\n[curious] Warum sagst du es dann?"
+   }
+  ]
+ },
+ {
+  "slug": "das-schild-am-schalstand",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l7",
+     "l8",
+     "l10",
+     "l11",
+     "l12",
+     "l16",
+     "l17"
+    ],
+    "prompt": "[curious] Lena nimmt einer alten Frau das Schild weg.\n\nEine Stunde später ist fast alles verkauft.\n\nDabei wollte den ganzen Vormittag niemand Ruths Schals.\n\nDreißig Stück, alle blau, je zehn Euro.\n\nWas heute liegen bleibt, kommt in die Altkleider.\n\nDas hat heute noch keiner gefragt.\n\n[whispers] Ruths Antwort hört nur Lena.\n\nSie dreht es um, schreibt etwas drauf und geht.\n\nRuth sieht von hinten nur den alten Preis.\n\nDann bleibt ein Mann stehen. Und liest.\n\nDann kommt die Nächste. Und noch einer. Keiner will Wechselgeld.\n\nAls Lena zurückkommt, liegt nur noch ein Schal da."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l6",
+     "l9",
+     "l19",
+     "l23"
+    ],
+    "prompt": "[curious] Warum sind die eigentlich alle blau?\n\n[softly] Darf ich mal Ihr Schild haben?\n\n[softly] Nur, was Sie mir erzählt haben.\n\n[softly] Den letzten nehme ich."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l13",
+     "l15"
+    ],
+    "prompt": "[softly] Einen Schal, bitte.\n\n[serious] Nein. Zehn reichen nicht."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l14",
+     "l18",
+     "l20",
+     "l21",
+     "l22",
+     "l24",
+     "l25"
+    ],
+    "prompt": "[surprised] Das sind ja zwanzig! Zehn reichen.\n\n[curious] Was haben Sie da bloß draufgeschrieben?\n\n[sad] Dreißig Winter, dreißig Schals für meinen Mann.\n\nBlau wie seine Augen.\n\n[softly] Er friert nicht mehr. Aber Sie vielleicht.\n\n[laughs softly] Ausgerechnet der? Das war mein allererster. Ganz schief.\n\n[warm] Den schenke ich Ihnen. Sie haben als Einzige gefragt."
+   }
+  ]
+ },
+ {
+  "slug": "der-junge-der-klingelt",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l1",
+     "l10",
+     "l11",
+     "l13",
+     "l14",
+     "l15"
+    ],
+    "prompt": "[curious] Entschuldigung, suchen Sie einen Freund?\n\n[softly] Der Freund ist nicht für mich.\n\n[softly] Der ist für Sie.\n\nIch wohne nebenan. Die Wand ist dünn.\n\n[softly] Jeden Abend höre ich Sie sagen: Du bist dran.\n\n[whispers] Und dann antwortet niemand."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l3",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l16",
+     "l17",
+     "l18",
+     "l19",
+     "l20",
+     "l21",
+     "l23",
+     "l26",
+     "l27"
+    ],
+    "prompt": "Jeden Tag um vier klingelt Emil bei den Nachbarn.\n\nAlle denken: Der arme Junge ist einsam.\n\nEmil antwortet nicht. Er notiert nur: Ruth, ja.\n\nNur bei Viktor fehlt die Antwort.\n\nDenn der macht nie auf.\n\n[serious] Bis heute.\n\n[serious] Viktor spielt abends Karten. Gegen einen leeren Stuhl.\n\n[sad] Dort saß früher seine Frau Helga.\n\nEr spielt für sie mit. Und lässt sie gewinnen.\n\nViktor macht die Tür zu. Ohne ein Wort.\n\n[curious] Am nächsten Tag um vier klingelt es.\n\n[surprised] Es ist Ruth von oben.\n\nAbends lauscht Emil an der Wand.\n\nEmil macht einen Haken.\n\n[curious] Morgen um vier ist das nächste Haus dran."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l4",
+     "l22",
+     "l25"
+    ],
+    "prompt": "[warmly] Ach, einer wäre schön. [sad] Bist du so allein?\n\n[warmly] Der Junge sagt, Ihnen fehlt ein Mitspieler.\n\n[laughs softly] Ich weiß. Drängeln Sie nicht!"
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l9",
+     "l12",
+     "l24"
+    ],
+    "prompt": "[angry] Schluss jetzt! Such dir Freunde in deinem Alter!\n\n[coldly] Ich brauche niemanden.\n\nSie sind dran."
+   }
+  ]
+ },
+ {
+  "slug": "elf-sekunden-bonus",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l9",
+     "l12",
+     "l14",
+     "l16",
+     "l17",
+     "l18",
+     "l19",
+     "l20",
+     "l21",
+     "l21b",
+     "l23",
+     "l25"
+    ],
+    "prompt": "[curious] Jonas gibt fünfhundert Euro zurück. Freiwillig.\n\nDabei war er eben noch überglücklich. Elf Sekunden lang.\n\nEr und Lena haben das Lager umgeräumt. Jeder genau zweihundert Kartons.\n\nChef Viktor zahlt dafür heute einen Bonus.\n\n[serious] Stopp. Länger hat das Glück nicht gehalten.\n\nStimmt. Trotzdem fühlt sich das Geld jetzt an wie eine Ohrfeige.\n\nUnd Lena legt ihren daneben.\n\n[curious] Kennt man aus dem Labor: Kapuzineraffen tauschen Steinchen gegen Gurke.\n\nDann bekommt der Affe nebenan eine Weintraube. Fürs gleiche Steinchen.\n\n[amused] Und plötzlich wollen sie die Gurke oft nicht mehr.\n\nBei Menschen heißt das Ungleichheitsaversion:\n\nEs zählt auch, was der andere bekommt.\n\n[curious] Viktor findet das kindisch.\n\nDann kommt sein eigener Bonus.\n\nDann scrollt er runter. Bis zum Kollegen Brandt.\n\n[amused] Elf Sekunden."
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l5",
+     "l7",
+     "l11",
+     "l15",
+     "l22",
+     "l24"
+    ],
+    "prompt": "[warm] Jonas, das ist für dich.\n\n[warm] Und Lena, das ist für dich.\n\n[annoyed] Freu dich doch! Ich nehm dir ja nichts weg.\n\n[surprised] Zweitausend Euro, und keiner freut sich?\n\n[excited] Fünftausend Euro? Wahnsinn!\n\n[angry] Fünfzehntausend? Der macht doch genau das Gleiche!"
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l6",
+     "l10",
+     "l13"
+    ],
+    "prompt": "[excited] Fünfhundert Euro? Wahnsinn! Damit hab ich nie gerechnet!\n\n[serious] Wir haben doch genau das Gleiche gemacht.\n\n[calm] Weißt du was? Behalt's."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l8"
+    ],
+    "prompt": "[whispers] Fünfzehnhundert?"
+   }
+  ]
+ },
+ {
+  "slug": "falscher-kommissar-zimmer-214",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l1",
+     "l3",
+     "l4",
+     "l18",
+     "l20"
+    ],
+    "prompt": "[serious] Kommissar Demir, Kriminalpolizei. Sind Sie allein?\n\n[serious] Ihre Bank will Sie bestehlen. Heben Sie heute noch alles ab!\n\n[whispers] Und kein Wort. Zu niemandem.\n\n[serious] Kommissar Demir, Kriminalpolizei. Und wer sind Sie?\n\n[serious] Zimmer zweihundertvierzehn. Und jetzt geben Sie mir Frau Winter!"
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l2",
+     "l8",
+     "l25",
+     "l26"
+    ],
+    "prompt": "[sad] Ja. Schon lange.\n\n[sad] Ja. Das ist für eine neue Küche.\n\n[serious] Sie wollten wissen, ob ich allein bin.\n\nNein. Jetzt nicht mehr."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l5",
+     "l6",
+     "l9",
+     "l10",
+     "l11",
+     "l12",
+     "l13",
+     "l14",
+     "l15",
+     "l16",
+     "l23",
+     "l24"
+    ],
+    "prompt": "[serious] Keine Stunde später sitzt Ruth in der Bank.\n\nAchtzehntausend Euro. Alles, was sie hat.\n\n[whispers] Gelogen. Denn der Anruf läuft noch.\n\nDer Kommissar hört jedes Wort mit.\n\nAlso zählt Lena das Geld auf den Tisch.\n\n[curious] Hinter Ruth wartet ein Mann.\n\nEr liest den Zettel in ihrer Hand.\n\n[whispers] Und wird ganz still.\n\nDann hält er wortlos die Hand auf.\n\nRuth zögert. Aber sie gibt ihm das Handy.\n\n[whispers] Auf einmal hat er keine Fragen mehr.\n\nLena zieht das Geld zurück."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l7"
+    ],
+    "prompt": "[curious] So viel Bargeld? Frau Winter, ist alles in Ordnung?"
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l17",
+     "l19",
+     "l21",
+     "l22"
+    ],
+    "prompt": "[curious] Guten Tag. Mit wem spreche ich?\n\n[curious] Welches Zimmer, Herr Kommissar?\n\n[serious] Komisch. In Zimmer zweihundertvierzehn sitze ich.\n\n[serious] Und Demir heiße ich auch."
+   }
+  ]
+ },
+ {
+  "slug": "fotos-auf-dem-einkaufszettel",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l12",
+     "l14",
+     "l16",
+     "l19",
+     "l20",
+     "l21",
+     "l22"
+    ],
+    "prompt": "[curious] Diese Frau klebt ihrem Mann Fotos auf den Einkaufszettel.\n\nKarim ist fünfundvierzig. Und leitet ein ganzes Lager.\n\nNeulich sollte er Mehl mitbringen.\n\nDann soll er Salz holen. Er bringt Spülmaschinensalz.\n\nAlso klebt Lena jetzt Fotos auf. Dazu: Regal drei, unten links.\n\n[serious] Jede Woche denkt sie mehr mit. Und er weniger.\n\n[curious] An der Kasse klingelt sein Handy. Die Firma.\n\n[whispers] Alles auswendig. Nur eins vergisst er: Lena ist heute dabei.\n\nSie sagt nichts. Sie dreht den Zettel um.\n\nZu Hause schreibt Karim eine Eins. Weiter kommt er nicht.\n\n[serious] Forscher nennen das kognitive Hausarbeit: merken, planen, entscheiden, dranbleiben.\n\nSie passiert im Kopf. Deshalb sieht sie oft keiner.\n\n[curious] Am Samstag klebt wieder ein Foto auf dem Zettel.\n\n[warm] Vom leeren Mehlglas. Daneben, in Karims Schrift: Bestand null."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l4",
+     "l15",
+     "l18"
+    ],
+    "prompt": "[annoyed] Karim? Das ist Puderzucker.\n\n[calm] Nächste Woche schreibst du ihn.\n\n[softly] Das rauszufinden, das ist die Arbeit."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l5",
+     "l10",
+     "l11",
+     "l13",
+     "l17"
+    ],
+    "prompt": "[casual] Sieht doch gleich aus! Ich kann das halt nicht so wie du.\n\n[confident] Die blauen Dichtungen? Regal vierzehn, drittes Fach. Noch zweihundertsechzig Stück.\n\n[confident] Und bestell Schrauben! Die sind Montag alle.\n\n[embarrassed] Was denn?\n\n[uncertain] Lena? Was fehlt uns denn?"
+   }
+  ]
+ },
+ {
+  "slug": "halbe-halbe-sechs-steaks",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l4",
+     "l5",
+     "l8",
+     "l9",
+     "l13",
+     "l14",
+     "l16",
+     "l19",
+     "l20"
+    ],
+    "prompt": "[curious] Jonas isst Salat. Und zahlt Karims Steak mit.\n\nDenn jeden Freitag, wenn die Rechnung kommt, sagt Karim denselben Satz:\n\nSalat und Wasser: sechzehn Euro. Steak und Wein: achtundfünfzig.\n\nJonas zahlt siebenunddreißig. Einundzwanzig Euro zu viel.\n\n[serious] Also zahlt Jonas. Sechs Freitage lang.\n\n[curious] Am siebten Freitag fragt Jonas schon vor dem Bestellen:\n\n[whispers] Und in der Speisekarte steckt ein Zettel für die Kellnerin.\n\nNach dem Essen kommt die Rechnung. Und eine riesige Tüte.\n\n[surprised] Dreihundertachtundsechzig Euro. Halbe-halbe macht hundertvierundachtzig für jeden.\n\nAber Jonas hat gerechnet. Sechs Freitage, je einundzwanzig Euro: hundertsechsundzwanzig.\n\nGenau so viel zahlt Karim heute zu viel."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l3",
+     "l7",
+     "l11",
+     "l17",
+     "l21"
+    ],
+    "prompt": "[excited] Komm, wir machen halbe-halbe. Ist einfacher!\n\n[laughs softly] Ach komm! Unter Freunden rechnet man nicht.\n\n[excited] Klar! Wie immer!\n\n[surprised] Moment! Ich hatte doch nur ein Steak!\n\nNächsten Freitag zahlen wir getrennt, oder?"
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l6",
+     "l10",
+     "l12",
+     "l18",
+     "l22"
+    ],
+    "prompt": "Karim, ich hatte doch nur Salat.\n\nHeute wieder halbe-halbe? Egal, was auf der Rechnung steht?\n\nFür mich bitte nur den Salat.\n\nAch komm. Unter Freunden rechnet man nicht.\n\nWieso? Halbe-halbe ist doch einfacher."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l15"
+    ],
+    "prompt": "So, sechs Steaks zum Mitnehmen. Für den Herrn mit dem Salat."
+   }
+  ]
+ },
+ {
+  "slug": "handy-klingelt-am-ohr",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l5",
+     "l6",
+     "l7",
+     "l12",
+     "l14",
+     "l16",
+     "l20",
+     "l21",
+     "l22",
+     "l23"
+    ],
+    "prompt": "[curious] Jonas telefoniert mit seinem Bruder.\n\n[surprised] Da ruft genau dieser Bruder an.\n\n[curious] Jonas macht das jeden Morgen. Punkt sieben, seit zwei Jahren.\n\nSeine Freundin Lena kennt den nur vom Zuhören.\n\nFür sein Knie schreibt sie ihm sogar eine Karte.\n\n[serious] Dann klingelt es. Jonas ist nicht da.\n\n[whispers] Mit wem telefoniert Jonas dann jeden Morgen?\n\nAm nächsten Morgen.\n\n[whispers] Da klingelt das Handy. An seinem Ohr.\n\n[curious] Die Karte ging nie raus. Warum hat Lena nie gezweifelt?\n\nDer Effekt heißt Truth-Default: Wir glauben anderen, bis uns etwas stutzig macht.\n\n[warm] Jonas telefoniert immer noch jeden Morgen.\n\nNur ist jetzt jemand dran."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l4",
+     "l15",
+     "l18"
+    ],
+    "prompt": "[laughs] Nein, echt? Der Hund schon wieder? Und dein Knie?\n\n[laughs] Echt, Karim? Mit dem Knie aufs Fahrrad?\n\n[sad] Ich wollte ihn jeden Morgen anrufen. Ich hab mich nie getraut."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l8",
+     "l10",
+     "l11",
+     "l19"
+    ],
+    "prompt": "[warm] Hallo. Ich bin Karim. Der Bruder von Jonas.\n\n[surprised] Welches Knie?\n\n[serious] Wir haben seit sechs Jahren kein Wort geredet.\n\n[warm] Sag mal, seit wann hab ich einen Hund?"
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l9",
+     "l13",
+     "l17"
+    ],
+    "prompt": "[excited] Karim! Endlich! Was macht dein Knie?\n\n[serious] Karim, ruf ihn an. Morgen früh, Punkt sieben.\n\n[calm] Geh ran. Er steht vor der Tür."
+   }
+  ]
+ },
+ {
+  "slug": "kuckuck-im-hotelfoto",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l6",
+     "l8",
+     "l9",
+     "l10",
+     "l12",
+     "l15",
+     "l16",
+     "l19",
+     "l23"
+    ],
+    "prompt": "[serious] Dieses leere Bett beendet gerade eine Ehe.\n\nLenas Mann Jonas ist im Hotel, vierhundert Kilometer weg. Sagt er.\n\nUm sieben nach neun ruft ein Kuckuck durch die Wand.\n\nDie Kuckucksuhr der neuen Nachbarin.\n\nEine Minute später schickt Jonas ein Foto.\n\nLena lächelt und legt den Finger auf das Foto.\n\nDa bewegt es sich. Manche Handys filmen bei Fotos kurz mit.\n\n[whispers] Mit Ton.\n\n[serious] Vierhundert Kilometer? Jonas ist vier Meter weg. Hinter dieser Wand.\n\nSchlaf gut, schreibt Lena. Dann packt sie.\n\nEine halbe Stunde später steht sie nebenan vor der Tür.\n\nEs klingelt. Die Nachbarin duscht. Also macht Jonas auf.\n\nUnd auf dem Foto? Nur ein leeres Bett."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l5",
+     "l11",
+     "l13",
+     "l17",
+     "l20",
+     "l22"
+    ],
+    "prompt": "[annoyed] Schon wieder sieben Minuten zu spät.\n\n[whispers] Sieben nach neun. Das ist die Uhr von nebenan.\n\n[calm] Na? Schön ruhig in deinem Hotel?\n\n[excited] Überraschung, Zimmerservice! Geh mal an die Tür.\n\n[calm] Zimmerservice.\n\n[calm] Zu spät, Jonas. Sieben Minuten."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l7",
+     "l14",
+     "l18",
+     "l21"
+    ],
+    "prompt": "[tired] Mein Hotelzimmer, gerade eben. Du fehlst mir.\n\n[whispers] Totenstill. Ich schlafe gleich ein.\n\n[laughs softly] Zimmerservice? Hier?\n\n[nervous] Lena! Ich... ich kann das erklären."
+   }
+  ]
+ },
+ {
+  "slug": "laptop-bleibt-im-buero",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l4",
+     "l7",
+     "l8",
+     "l14",
+     "l16",
+     "l17",
+     "l18"
+    ],
+    "prompt": "[curious] Lenas Chef schließt ihren Laptop ein. Persönlich.\n\nDas wird er heute noch bereuen.\n\nDenn Viktor traut keinem. Nicht mal Lena, nach sechs Jahren.\n\nPunkt achtzehn Uhr schließt er ab.\n\n[serious] Aber um einundzwanzig Uhr vierzig klingelt Lenas Handy.\n\n[whispers] Dann greift er in seine Jackentasche.\n\nIn der Schublade liegt die fertige Präsentation. Mit einem Zettel von Lena.\n\nAm nächsten Morgen klebt auf ihrem Laptop ein Zettel vom Chef.\n\nAber Punkt achtzehn Uhr schließt Lena ihn selbst wieder ein."
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l3",
+     "l6",
+     "l9",
+     "l11",
+     "l13",
+     "l19"
+    ],
+    "prompt": "[serious] Der Laptop bleibt im Büro. Ausnahmslos.\n\nDann hat das Zeit bis morgen. Regel ist Regel.\n\n[nervous] Lena! Morgen um acht kommt unser größter Kunde! Wo ist die Präsentation?\n\n[angry] Die ist abgeschlossen!\n\n[angry] Und wer hat den Schlüssel?\n\n[embarrassed] Nehmen Sie ihn doch mit nach Hause!"
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l5",
+     "l10",
+     "l12",
+     "l15",
+     "l20"
+    ],
+    "prompt": "Und wenn abends mal was Dringendes ist?\n\nIn der Schublade. Beim Laptop.\n\n[calm] Ja. Ausnahmslos.\n\n[amused] Gefunden?\n\n[amused] Nein, danke. Der Laptop bleibt im Büro. Ausnahmslos."
+   }
+  ]
+ },
+ {
+  "slug": "letzter-klick-chef",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l7",
+     "l8",
+     "l9",
+     "l13",
+     "l19",
+     "l20",
+     "l21"
+    ],
+    "prompt": "[serious] Dieser Chef löscht Lenas Namen aus ihrer Präsentation.\n\nUnd schreibt seinen eigenen hin.\n\nZwei Wochen lang hat Lena jeden Abend daran gesessen.\n\nAm nächsten Morgen sitzt hier Karim vom Vorstand.\n\nEr entscheidet heute, wer das größte Projekt der Firma leitet.\n\nLena darf nur noch die Folien weiterklicken.\n\n[whispers] Sie sagt nichts. Denn nur sie kennt die letzte Folie.\n\n[curious] Dann bleibt Karim an einer Zahl hängen.\n\nDa klickt Lena ein letztes Mal weiter.\n\n[curious] Das gibt es wirklich: Kryptomnesie.\n\nMan hält eine fremde Idee ehrlich für die eigene.\n\n[serious] Aber einen Namen löscht niemand aus Versehen."
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l6",
+     "l11",
+     "l18"
+    ],
+    "prompt": "[proud] Der Plan ist komplett von mir. Jede einzelne Zahl.\n\n[nervous] Im März? Das war... das Wetter.\n\n[embarrassed] Ich dachte wirklich, das wäre meine Idee!"
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l10",
+     "l12",
+     "l14",
+     "l15",
+     "l16"
+    ],
+    "prompt": "[curious] Moment. Warum brechen die Bestellungen im März so ein?\n\n[deadpan] Das Wetter?\n\n[serious] Im März war das Lager drei Wochen zu. Fragen? Lena, Zimmer zwölf.\n\n[serious] Sie kennen Ihre eigene letzte Folie nicht?\n\n[calm] Lena, das Projekt leiten Sie."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l17"
+    ],
+    "prompt": "[calm] Gern. Dann fange ich bei Folie eins an."
+   }
+  ]
+ },
+ {
+  "slug": "miete-nie-angekommen",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l7",
+     "l8",
+     "l10",
+     "l11",
+     "l14",
+     "l15",
+     "l17",
+     "l18",
+     "l20"
+    ],
+    "prompt": "[serious] Dieser Vermieter steckt die Miete ein. Und behauptet: nie bekommen.\n\nLena zahlt bar. Vermieter Viktor will das so.\n\nVier Tage später klingelt er.\n\nUnd tatsächlich: Im Streit muss in der Regel der Mieter die Zahlung beweisen.\n\n[curious] Viktor geht. Nebenan öffnet Nachbarin Ruth die Tür.\n\n[whispers] Und sie weiß, was er heute Abend sagen wird.\n\nAm Abend klingelt er wieder.\n\nEr schreibt. Und unterschreibt mit viel Schwung.\n\n[curious] Erst jetzt zeigt Lena ihre Quittung. Denn wer bar zahlt, darf eine verlangen.\n\n[whispers] Genau diesen Satz hat Ruth vorhergesagt.\n\nLena hält den neuen Zettel daneben. Derselbe Schwung. Derselbe Strich.\n\n[serious] Ruth hat damals zweimal gezahlt."
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l4",
+     "l6",
+     "l13",
+     "l16",
+     "l21"
+    ],
+    "prompt": "[serious] Ihre Miete ist nie angekommen.\n\nBeweisen Sie das. Sonst zahlen Sie heute Abend noch mal.\n\n[laughs softly] Wenn's Ihnen hilft. Gern.\n\nDas ist nicht meine Unterschrift.\n\n[sighs] Na gut. Sie bekommen Ihr Geld zurück."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l5",
+     "l12"
+    ],
+    "prompt": "[surprised] Die hab ich Ihnen doch gegeben! Ich hab sogar …\n\nSchreiben Sie mir bitte auf: Miete nicht bekommen. Mit Unterschrift."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l9",
+     "l19",
+     "l22"
+    ],
+    "prompt": "[whispers] Das hat er im März auch bei mir gemacht.\n\nUnd die auf meiner Quittung vom März? Auch nicht Ihre?\n\nSchön. Aber bitte schriftlich. Mit Unterschrift."
+   }
+  ]
+ },
+ {
+  "slug": "papa-luegt-jeden-tag",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l1",
+     "l3",
+     "l4",
+     "l6",
+     "l7",
+     "l8",
+     "l11",
+     "l12",
+     "l13",
+     "l14",
+     "l16",
+     "l21"
+    ],
+    "prompt": "[serious] Mein Papa lügt. Jeden Tag.\n\nEr sagt, er kommt von der Arbeit.\n\nAber draußen regnet es. Und sein Mantel ist trocken.\n\nAber sein Bauch knurrt. Lauter als der Kühlschrank.\n\nBin satt, Papa. Willst du den Rest?\n\nEr sagt: Alles gut. Das sagt er nur, wenn gar nichts gut ist.\n\n[quietly] Ich lüge auch.\n\n[quietly] Ich sage immer, ich bin satt.\n\n[quietly] Dann bleibt für Papa was übrig.\n\n[quietly] Bist du jetzt böse?\n\n[relieved] Ich auch.\n\n[warm] Mein Papa log. Jeden Tag."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l9",
+     "l10",
+     "l17",
+     "l18",
+     "l19",
+     "l20"
+    ],
+    "prompt": "[curious] Das schreibt Emil in seinem Aufsatz. Und sein Papa liest es gerade.\n\n[serious] Karim hat nämlich seine Arbeit verloren. Jetzt spart er am eigenen Essen.\n\nEmil sollte nichts davon merken. Dann blättert Karim um.\n\n[warm] An dem Abend gibt es zwei volle Teller. Und die ganze Wahrheit.\n\nGefühle verstecken heißt in der Psychologie Emotionsunterdrückung.\n\nIm Versuch gingen Eltern und Kinder dann weniger herzlich miteinander um.\n\n[curious] Am Morgen ändert Emil im Aufsatz ein einziges Wort."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l5",
+     "l15"
+    ],
+    "prompt": "[cheerful] Iss ruhig. In der Kantine gab's Schnitzel.\n\n[softly] Nein. Ich hab Hunger, Emil."
+   }
+  ]
+ },
+ {
+  "slug": "reichster-mann-eine-aktie",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l6",
+     "l9",
+     "l13",
+     "l14",
+     "l20",
+     "l23",
+     "l26",
+     "l27"
+    ],
+    "prompt": "[curious] Jonas verkauft eine einzige Aktie.\n\n[surprised] Und ist plötzlich Billionär.\n\nDie Käuferin heißt Ruth.\n\nAber sie hat zehn Milliarden Aktien. Alle gehören Jonas.\n\nSein Buchhalter Viktor rechnet sofort nach.\n\n[amused] Auf dem Papier stimmt das sogar.\n\n[curious] In London hat das ein YouTuber wirklich ausprobiert.\n\nRuth nimmt den Zehner.\n\nUm neunzig Euro zu sparen.\n\n[serious] So rechnet man auch an der Börse: letzter Preis mal Anzahl der Aktien.\n\n[curious] Jetzt braucht Jonas nur wieder einen Käufer."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l4",
+     "l8",
+     "l16",
+     "l18",
+     "l25"
+    ],
+    "prompt": "[curious] Was macht Ihre Firma denn?\n\n[amused] Das will ich sehen.\n\n[calm] Ich möchte meine Aktie wieder verkaufen.\n\n[curious] Zehn? Sind Sie ganz sicher?\n\n[warm] Nirgendwohin. Die waren nie da."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l5",
+     "l7",
+     "l12",
+     "l15",
+     "l17",
+     "l19",
+     "l24",
+     "l28"
+    ],
+    "prompt": "[cheerful] Nichts. Sie hat nichts und verdient nichts.\n\nEine davon kostet hundert Euro.\n\n[excited] Dann bin ich der reichste Mann der Welt!\n\n[confident] Viktor, was kostet diese Straße?\n\n[amused] Das Stück Papier? Höchstens zehn Euro.\n\n[confident] Ganz sicher.\n\n[surprised] Weg? Wohin denn?\n\n[excited] Eine Aktie! Nur hundert Euro!"
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l10",
+     "l11",
+     "l21",
+     "l22"
+    ],
+    "prompt": "Hundert Euro mal zehn Milliarden Aktien ...\n\n[surprised] Chef, das sind tausend Milliarden. Eine Billion.\n\n[nervous] Zehn Euro mal zehn Milliarden ...\n\n[whispers] Chef, neunhundert Milliarden sind weg."
+   }
+  ]
+ },
+ {
+  "slug": "trading-guru-erster-mai",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l4",
+     "l7",
+     "l10",
+     "l11",
+     "l14",
+     "l19",
+     "l21",
+     "l22"
+    ],
+    "prompt": "[curious] Siehst du die Lüge auf diesem Handy?\n\nKarim sieht nur das Plus: über achttausend Euro Gewinn.\n\n[serious] Kosten: fast zweitausend Euro. Karims ganzes Urlaubsgeld.\n\nMit jeder Frage wird Jonas genauer.\n\n[curious] Am Nebentisch hört Lena auf, ihren Kaffee umzurühren.\n\nAber Karim glaubt es jetzt. Er setzt den Stift an.\n\n[curious] Lena legt wortlos ihren Kalender daneben.\n\n[serious] Einen Gewinn kann man fälschen. Einen Feiertag nicht.\n\nJonas bleibt auf zwei Kaffees sitzen.\n\n[amused] Nur auf seinem Handy ist er noch im Plus."
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l3",
+     "l6",
+     "l9",
+     "l13",
+     "l17"
+    ],
+    "prompt": "[confident] In elf Minuten. Das bring ich dir bei.\n\n[confident] Klar. Deutsche Aktie, über Xetra, Börse Frankfurt.\n\n[proud] Dann schau aufs Datum: Erster Mai, zehn Uhr vierzehn.\n\n[smug] Erster Mai. Steht doch da.\n\n[nervous] Dann … dann war's eben der zweite."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l5",
+     "l8",
+     "l20"
+    ],
+    "prompt": "[skeptical] Und der Gewinn ist echt?\n\n[skeptical] Das kann ja jeder sagen.\n\n[relieved] Ich fahr dann doch in den Urlaub."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l12",
+     "l15",
+     "l16",
+     "l18"
+    ],
+    "prompt": "[calm] Entschuldigung. Welcher Tag war das noch mal?\n\n[calm] Ich arbeite an der Börse. Am ersten Mai hab ich frei.\n\n[calm] Da ist die Börse nämlich zu.\n\n[amused] Das war ein Samstag. Auch zu."
+   }
+  ]
+ },
+ {
+  "slug": "vier-euro-achtzig",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l1",
+     "l5",
+     "l6",
+     "l15",
+     "l17",
+     "l19",
+     "l20",
+     "l23"
+    ],
+    "prompt": "[serious] Frau Sommer? Es geht um eine offene Rechnung.\n\n[softly] Nicht Ihre Rechnung. Meine.\n\nVier Euro achtzig. Seit einundzwanzig Jahren offen.\n\n[warmly] Diesmal habe ich es passend.\n\n[laughs softly] Mama redet heute noch davon. Und im Mietvertrag stand plötzlich Ihr Name.\n\n[calm] Gar nicht. Ihr Mietvertrag gilt weiter. Das ist Gesetz.\n\n[warmly] Und die Miete bleibt gleich. Das ist von mir.\n\n[serious] Frau Sommer? Es geht um die Zinsen."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l3",
+     "l8",
+     "l10",
+     "l12",
+     "l13",
+     "l14",
+     "l22"
+    ],
+    "prompt": "[serious] Dieser Mann hat gerade Ruths Mietwohnung gekauft.\n\nSie glaubt, sie muss raus. Die Kisten sind schon gepackt.\n\n[curious] Damals sitzt Ruth an der Supermarktkasse. Vor ihr steht ein Junge.\n\nAber ihm fehlen vier Euro achtzig.\n\n[softly] Ruth sagt nichts. Sie legt ihr eigenes Geld in die Kasse.\n\nUnd auf seinen Bon schreibt sie: Hat Zeit.\n\n[softly] Der Junge heißt Jonas.\n\n[curious] Am nächsten Tag klingelt es wieder."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l4",
+     "l7",
+     "l16",
+     "l18",
+     "l21"
+    ],
+    "prompt": "[nervous] Ich habe meine Miete immer bezahlt!\n\n[whispers] Das ist ja meine Schrift.\n\n[warmly] Und? Hat der Kuchen geschmeckt?\n\n[nervous] Und wann muss ich hier raus?\n\n[amused] Dann fehlen ja nur noch die Zinsen."
+   },
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l9",
+     "l11"
+    ],
+    "prompt": "[excited] Der Kuchen ist für Mama. Sie hat Geburtstag!\n\n[sad] Dann ohne den Kuchen."
+   }
+  ]
+ },
+ {
+  "slug": "vier-kekse-tisch-acht",
+  "channel": "ali",
+  "jobs": [
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l1",
+     "l13",
+     "l15",
+     "l19",
+     "l22"
+    ],
+    "prompt": "[angry] Bedienung! Dieser Mann isst meine Kekse!\n\n[angry] Teilen? Das sind meine! Bedienung!\n\n[annoyed] Tisch sieben. Hier, bitte!\n\n[embarrassed] Das waren Ihre? Warum haben Sie denn nichts gesagt?\n\n[softly] Teilen wir?"
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l3",
+     "l4",
+     "l5",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l10",
+     "l11",
+     "l16",
+     "l17",
+     "l18",
+     "l21",
+     "l23",
+     "l24"
+    ],
+    "prompt": "[curious] Dabei war Viktor nur kurz vor der Tür, telefonieren.\n\nAls er zurückkommt, sitzt ein Fremder am Tisch.\n\nViktor setzt sich dazu. Zwischen ihnen: eine Dose mit vier Keksen.\n\nDer Fremde nickt. Und nimmt sich den ersten.\n\n[serious] Viktor schreibt seiner Frau: Hier klaut einer meine Kekse!\n\nSie antwortet: Dann iss schneller.\n\n[serious] Also nimmt Viktor den zweiten. Ganz langsam. Mit Blickkontakt.\n\nDer Fremde lächelt nur. Und nimmt den dritten.\n\n[whispers] Jetzt ist noch einer da.\n\nDer Fremde nimmt ihn. Bricht ihn durch. Und lässt Viktor die Hälfte übrig.\n\n[curious] Da dreht sie das Tischschild um. Acht.\n\nTisch sieben steht nebenan.\n\nMit Viktors Espresso. Und vier Keksen. Keiner fehlt.\n\nDa holt Viktor seine volle Dose rüber.\n\n[curious] Später fragt seine Frau: Hast du den Dieb?\n\nViktor schreibt: Ja. Er trägt meinen Anzug."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l12",
+     "l20"
+    ],
+    "prompt": "[warm] Teilen wir?\n\n[warm] Sie sahen hungrig aus."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l14"
+    ],
+    "prompt": "[calm] Moment. Darf ich mal Ihren Bon sehen?"
+   }
+  ]
+ },
+ {
+  "slug": "zwei-vier-acht-ein-nein",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l1",
+     "l3",
+     "l4",
+     "l7",
+     "l9",
+     "l12",
+     "l17",
+     "l20",
+     "l23"
+    ],
+    "prompt": "[curious] Zwei, vier, sechs. Welche Regel steckt dahinter?\n\nNenn mir drei andere Zahlen. Passen sie zur Regel, sage ich Ja.\n\n[serious] Aber raten darfst du nur einmal.\n\nJa.\n\n[calm] Ja.\n\n[serious] Falsch.\n\nJa.\n\n[warm] Nein.\n\n[warm] Richtig."
+   },
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l2",
+     "l5",
+     "l10",
+     "l14",
+     "l15",
+     "l21",
+     "l26",
+     "l27",
+     "l28"
+    ],
+    "prompt": "Errät Jonas sie, kriegt er Viktors Hunderter.\n\n[curious] Jonas grinst. Jonas ist Mathelehrer.\n\n[curious] Du hast die Regel jetzt auch, oder?\n\nIm echten Experiment fand nur etwa jeder Fünfte die Regel auf Anhieb.\n\n[curious] Am Nebentisch sitzt Emil, Jonas' Sohn. Er ist zehn.\n\n[whispers] Das erste Nein.\n\n[serious] Das ist der Bestätigungsfehler: Wir suchen vor allem, was zu unserer Idee passt.\n\nUnd übersehen leicht, was dagegen spricht.\n\n[curious] Und du? Welche drei Zahlen hättest du gefragt?"
+   },
+   {
+    "who": "jonas",
+    "file": "jonas.mp3",
+    "voice_id": "aTTiK3YzK3dXETpuDE2h",
+    "lines": [
+     "l6",
+     "l8",
+     "l11",
+     "l13",
+     "l18",
+     "l24"
+    ],
+    "prompt": "[confident] Acht, zehn, zwölf?\n\nHundert, hundertzwei, hundertvier?\n\n[excited] Immer plus zwei!\n\n[surprised] Was? Es hat doch jedes Mal gepasst!\n\n[surprised] Hä? Das ist doch nicht plus zwei!\n\nWie bist du denn darauf gekommen?"
+   },
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l16",
+     "l19",
+     "l22",
+     "l25"
+    ],
+    "prompt": "Opa, darf ich mal? Eins, zwei, neunzig?\n\n[curious] Drei, zwei, eins?\n\n[excited] Dann weiß ich's! Die Zahlen müssen nur größer werden.\n\n[warm] Du hast immer nur das Ja gesucht, Papa. Ich das Nein."
+   }
+  ]
+ },
+ {
+  "slug": "zweiundzwanzig-jahre",
+  "channel": "goat",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l3",
+     "l6",
+     "l7",
+     "l8",
+     "l12",
+     "l13",
+     "l14",
+     "l18",
+     "l21"
+    ],
+    "prompt": "[serious] Eine Unterschrift, und Karim ist raus.\n\nZweiundzwanzig Jahre ist er hier. Vor drei Monaten wollte er Teamleiter werden.\n\nLena ist neu. Karim soll seine eigene Chefin einarbeiten.\n\nUnd er zeigt ihr wirklich alles. Jeden Kunden, jede Liste, jeden Trick.\n\nDann weiß Lena alles. Und Karim bekommt dieses Blatt.\n\nLena sitzt als Zeugin daneben. Ganz still.\n\nKarim liest. Zeile für Zeile.\n\n[curious] Aber Karim hat etwas mitgebracht. Seinen alten Arbeitsvertrag.\n\nSieben Monate. Viktor bietet zwei Wochen.\n\nEinen Aufhebungsvertrag muss niemand sofort unterschreiben."
+   },
+   {
+    "who": "viktor",
+    "file": "viktor.mp3",
+    "voice_id": "yR6YPi6ytQSGBZ0uKFQl",
+    "lines": [
+     "l2",
+     "l4",
+     "l9",
+     "l11",
+     "l16",
+     "l19",
+     "l23"
+    ],
+    "prompt": "[impatient] Unten rechts, bitte. Ich habe gleich einen Termin.\n\nDas Team leitet jetzt Lena. Sie zeigen ihr bitte alles.\n\nEin Aufhebungsvertrag. Zwei Wochengehälter für Sie. Das ist großzügig.\n\n[cold] Nein. Das Angebot gilt nur heute.\n\n[annoyed] Ja, und?\n\n[nervous] Das war nur ein erstes Angebot.\n\n[angry] Lena!"
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l5",
+     "l10",
+     "l15",
+     "l17",
+     "l20",
+     "l24"
+    ],
+    "prompt": "[calm] Gut. Ich zeige ihr alles.\n\n[calm] Kann ich eine Nacht drüber schlafen?\n\n[calm] Hier. Erster Oktober zweitausendvier.\n\n[serious] Wenn Sie mir kündigen: Nach zwanzig Jahren sind das sieben Monate Frist.\n\n[calm] Dann lasse ich das prüfen.\n\n[amused] Wieso? Ich soll ihr doch alles zeigen."
+   },
+   {
+    "who": "lena",
+    "file": "lena.mp3",
+    "voice_id": "I592VybgtSQDGgm2P1db",
+    "lines": [
+     "l22"
+    ],
+    "prompt": "[curious] Karim? Zeigst du mir, wie man so was liest?"
+   }
+  ]
+ },
+ {
+  "slug": "zwoelf-tassen-niemand-kommt",
+  "channel": "psyche",
+  "jobs": [
+   {
+    "who": "erzaehler",
+    "file": "erzaehler.mp3",
+    "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+    "lines": [
+     "l1",
+     "l2",
+     "l3",
+     "l4",
+     "l6",
+     "l7",
+     "l8",
+     "l9",
+     "l11",
+     "l16",
+     "l19",
+     "l20",
+     "l21",
+     "l22",
+     "l23"
+    ],
+    "prompt": "[curious] Zwölf Einladungen, zwölf Tassen. Und niemand klingelt.\n\nRuth wohnt seit elf Jahren hier. Und kennt niemanden.\n\nDeshalb hängt an jeder Tür eine Einladung.\n\nSamstag, vier Uhr. Der Kaffee ist heiß.\n\nViertel nach vier. Im Flur knarrt es.\n\n[softly] Ruth macht auf. Der Flur ist leer.\n\n[serious] Halb fünf. Immer noch niemand.\n\nAlso räumt Ruth die erste Tasse weg. Dann die zweite.\n\n[curious] Bei der dritten klingelt es.\n\nDa geht nebenan die Tür auf.\n\n[warm] Dann noch eine Tür. Und noch eine.\n\nDas ganze Haus hat gewartet. Jeder hinter seiner Tür.\n\n[serious] Psychologen nennen das pluralistische Ignoranz:\n\nJeder will. Aber jeder glaubt, die anderen wollen nicht.\n\n[warm] Und die zwölf Tassen? Haben nicht gereicht."
+   },
+   {
+    "who": "ruth",
+    "file": "ruth.mp3",
+    "voice_id": "p2Wol3C7j3rHbfOrbL18",
+    "lines": [
+     "l5",
+     "l10",
+     "l13",
+     "l15"
+    ],
+    "prompt": "[warmly] Die kommen bestimmt gleich.\n\n[sad] Na ja. Dann eben nicht.\n\n[surprised] Seit vier? Warum klingeln Sie dann erst jetzt?\n\n[softly] Das dachte ich von Ihnen. Elf Jahre lang."
+   },
+   {
+    "who": "karim",
+    "file": "karim.mp3",
+    "voice_id": "K8Fi559G4NntrHtqsKhK",
+    "lines": [
+     "l12",
+     "l14"
+    ],
+    "prompt": "[nervous] Karim, von gegenüber. Ich stehe seit vier Uhr hinter meiner Tür.\n\nEs kam ja sonst keiner. [softly] Und ich dachte immer, Sie wollen Ihre Ruhe."
+   },
+   {
+    "who": "emil",
+    "file": "emil.mp3",
+    "voice_id": "NE7AIW5DoJ7lUosXV2KR",
+    "lines": [
+     "l17",
+     "l18"
+    ],
+    "prompt": "[excited] Mama! Einer hat geklingelt! Jetzt dürfen wir!\n\n[proudly] Ich hab meine eigene Tasse mit."
+   }
+  ]
+ }
+]

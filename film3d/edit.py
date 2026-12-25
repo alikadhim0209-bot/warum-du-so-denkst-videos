@@ -12,8 +12,8 @@ def rd(p, extra=''):
     return np.frombuffer(b.stdout, 'f4').copy()
 def wr(p, x):
     x = np.clip(x, -1, 1); w = wave.open(p, 'wb'); w.setnchannels(1 if x.ndim == 1 else 2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
-TEMPO = dict(erzaehler=1.10); GAP_SAME, GAP_OTHER = .09, .16
-def timing(slug):
+TEMPO = dict(erzaehler=1.10); PITCH = dict(emil=1.19); GAP_SAME, GAP_OTHER = .09, .16
+def timing(slug, fac=1.):
     tp = f'{ROOT}/episodes/{slug}.timing.json'
     if os.path.exists(tp): os.remove(tp)
     e = load(slug); A = f'{ROOT}/audio/{slug}'; seg = {}
@@ -24,7 +24,7 @@ def timing(slug):
             if t.startswith('['): inside = True
             if ']' in t: inside = False
             if not tag: toks.append(q)
-        k = 0; tempo = TEMPO.get(v['who'], 1.04)*v.get('tempo', 1.)
+        k = 0; tempo = TEMPO.get(v['who'], 1.04)*v.get('tempo', 1.)*fac
         for li in v['lines']:
             ws = film.words(e['L'][li]['text']); q = toks[k:k+len(ws)]; got = [z['text'] for z in q]
             if [re.sub(r'\W', '', a).lower() for a in ws] != [re.sub(r'\W', '', a).lower() for a in got]: raise SystemExit(f'{slug} {li}: Wörter passen nicht: {ws} / {got}')
@@ -40,7 +40,7 @@ def timing(slug):
                 i0 = max(0, nz[0]-int(.02*SR)) if len(nz) else 0; i1 = min(len(y), nz[-1]+int(.05*SR)) if len(nz) else len(y); y = y[i0:i1]; f = int(.008*SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
                 for z in c: tw.append(dict(word=z['text'], start=pos+max(0, z['start']-a-i0/SR), end=pos+max(.03, z['end']-a-i0/SR)))
                 out.append(y); pos += len(y)/SR+.12; out.append(np.zeros(int(.12*SR), 'f4'))
-            y = np.concatenate(out[:-1]); wr('/tmp/_seg.wav', y); y = rd('/tmp/_seg.wav', f'-af atempo={tempo:.3f}'); rms = np.sqrt((y[np.abs(y) > .01]**2).mean()) if (np.abs(y) > .01).any() else .1; y *= .13/rms
+            y = np.concatenate(out[:-1]); sg = f'/tmp/_seg_{os.getpid()}.wav'; wr(sg, y); pi = v.get('pitch', PITCH.get(v['who'], 1.)); y = rd(sg, f'-af asetrate={int(SR*pi)},aresample={SR},atempo={tempo/pi:.4f}'); rms = np.sqrt((y[np.abs(y) > .01]**2).mean()) if (np.abs(y) > .01).any() else .1; y *= .13/rms
             for z in tw: z['start'] /= tempo; z['end'] = min(z['end']/tempo, len(y)/SR)
             seg[li] = (y, tw)
     t = .0; T = dict(lines={}, shots={}); Y = []; last = None; first = True
@@ -50,6 +50,7 @@ def timing(slug):
             y, tw = seg[li]; g = 0 if first else (GAP_SAME if e['L'][li]['who'] == last else GAP_OTHER); first = False
             t += g; T['lines'][li] = dict(start=t, end=t+len(y)/SR, words=[dict(word=z['word'], start=round(t+z['start'], 3), end=round(t+z['end'], 3)) for z in tw]); Y.append((t, y, e['L'][li].get('phone'))); t += len(y)/SR; last = e['L'][li]['who']
         t += pz; T['shots'][s['id']] = [round(a, 3), round(t, 3)]
+    if t > 59.5 and fac == 1.: return timing(slug, min(1.055, t/59.))
     T['dur'] = round(t+.25, 3); T['shots'][e['shots'][-1]['id']][1] = T['dur']; X = np.zeros(int((T['dur']+.5)*SR), 'f4')
     for t0, y, off in Y:
         if off:       # through a phone
@@ -134,13 +135,15 @@ def final(slug, strict=True):
     import music; from scipy.signal import butter, sosfilt, sosfiltfilt
     e = load(slug); T = e['T']; D = T['dur']; n = int(D*SR); o = f'{ROOT}/out/{slug}'; os.makedirs(o, exist_ok=True); v = rd(f'{ROOT}/audio/{slug}/voice.wav')[:n]; v = np.pad(v, (0, n-len(v))); v = sosfilt(butter(2, 85, 'hp', fs=SR, output='sos'), v); v = np.tanh(v*1.7)/1.7*1.25
     env = np.sqrt(sosfiltfilt(butter(1, 3, fs=SR, output='sos'), v**2).clip(0)); duck = 1-.45*np.clip(env/.06, 0, 1); m = music.bed(e['music'], D, SR, seed=len(slug)); fo = int(.5*SR); m[-fo:] *= np.linspace(1, .25, fo)[:, None]; m *= .105*duck[:, None]/.13*.55
-    X = np.stack([v, v], 1)+m; SF = f'{ROOT}/audio/sfx'; pr = None
+    X = np.stack([v, v], 1)+m; SF = f'{ROOT}/audio/sfx'; pr = None; MP = json.load(open(SF+'/map.json')) if os.path.exists(SF+'/map.json') else {}
     for s in e['shots']:
         a, b = T['shots'][s['id']]; k = AMB.get(s.get('set'), pr) if s['type'] != 'insert' else pr; pr = k
         if k and os.path.exists(f'{SF}/{k}.mp3'):
             y = rd(f'{SF}/{k}.mp3'); y = y/(np.sqrt((y**2).mean())+1e-6)*.0105; i, j = int(a*SR), min(n, int(b*SR)); r = np.resize(y, j-i).copy(); f = min(len(r)//4, int(.08*SR)); r[:f] *= np.linspace(0, 1, f); r[-f:] *= np.linspace(1, 0, f); X[i:j] += r[:, None]
         for q in s.get('sfx', []):
-            fp = f"{SF}/{q['name']}.mp3"
+            nm = MP.get(f"{slug}/{q['name']}", MP.get(q['name'], q['name']))
+            if not nm: continue
+            fp = f"{SF}/{nm}.mp3"
             if not os.path.exists(fp): print('Geräusch fehlt:', q['name']); continue
             y = rd(fp); y = y/(np.abs(y).max()+1e-6)*.34*q.get('gain', 1.); w = T['lines'][q['line']]['words'] if q.get('line') else None; t = w[min(q.get('word', 0) or 0, len(w)-1)]['start'] if w else a+.05; mx = int(max(q.get('secs', 2), .4)*SR*1.3); y = y[:mx].copy(); f = min(len(y)//3, int(.15*SR)); y[-f:] *= np.linspace(1, 0, f); i = int(t*SR); y = y[:max(0, n-i)]; X[i:i+len(y)] += y[:, None]
     wr(f'{W}/{slug}/mix.wav', X/max(1, np.abs(X).max()*1.02)); pic = f'{W}/{slug}/pic.mp4'; mp = f'{o}/{slug}.mp4'
