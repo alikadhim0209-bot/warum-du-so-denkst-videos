@@ -8,9 +8,8 @@ module.exports = (S, T) => {
 
   // ---------- Rueckblenden: pfosten, keks, stuehle aus _rueck_b.js (Teil B), hand aus _rueck_c.js (Teil C). Zusatzwerte nur hier ----------
   const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H), B = require('./_teil_b')(H, T);
-  const FREI = { [RE]: [.62, -.95, 'pointup', 0, 'front'], [LI]: RUHT }; // Zeigefinger frei neben dem Pfosten
   const rueck = {
-    pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { arms: [[-1, FREI], [ab, { L: RUHT, R: RUHT }]], emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { welt: [1.35, 1.78, .4], look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
+    pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { welt: [1.35, 1.78, .4], look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
     keks: k => { B.abend(k, 0); K21.zone(k, [2.85, .7]); return RB.keks(k, { ab: 0 }); }, // Abendrot im Fenster wie in Kapitel 09
     stuehle: k => { K21.zone(k, [3.0, 1.5]); return RB.stuehle(k, { ab: .05, dauer: Math.min(1.6, k.d - .3) }); },
     hand: k => { K21.zone(k, [.1 + .16 * Math.min(k.wt, 1.1) + 1.24, 3.98], { breit: 18, dunkel: .26 }); return RC.hand(k); } };

@@ -9,7 +9,7 @@
 // R.stuehle  ab = Zeit, ab der die Stuehle rutschen (.05), dauer (1.6)
 // Zusaetzliche Werte je Figur: torwart, brandt, edda | mama, papa | du, eddaS, aerztin
 const P = require('../../engine/props'), { shape, ell } = require('../../engine/rig');
-P.reg('e8b_keks', c => { shape(c, ell(0, 0, 27, 25), '#d99a52', { lw: 5, shW: 8 }); for (const [x, y] of [[-10, -8], [8, -10], [-2, 6], [13, 7]]) shape(c, ell(x, y, 3.6, 3.2), '#5a3320', { lw: 0, sh: false }); }); // wie 21a_keks in Teil D
+P.reg('e8b_keks', (c, o) => { if (o.biss) shape(c, k => { k.arc(0, 0, 27, .35, 5.2); k.arc(20, -20, 14, 3.6, 1.5, true); k.closePath(); }, '#d99a52', { lw: 5, shW: 8 }); else shape(c, ell(0, 0, 27, 25), '#d99a52', { lw: 5, shW: 8 }); for (const [x, y] of [[-10, -8], [8, -10], [-2, 6], [13, 7]].filter(p => !(o.biss && p[0] === 8))) shape(c, ell(x, y, 3.6, 3.2), '#5a3320', { lw: 0, sh: false }); }); // wie 21a_keks in Teil D
 module.exports = H => {
   const { A, RE, LI, sitz, PL, halt } = H, RUHT = [.18, .93, 'relax'], cl = u => Math.max(0, Math.min(1, u)), g = u => { u = cl(u); return u * u * (3 - 2 * u); }, mix = (a, b, u) => a + (b - a) * u;
   const WEG = { pfosten: [.1, .7, 'lin'], keks: [0, .7, 'lin'], stuehle: [0, .8, 'lin'] }, R = r => typeof r === 'object' ? r : {};
@@ -17,9 +17,9 @@ module.exports = H => {
   const pfosten = (k, o = {}) => { const { ab = .35, ring } = o; if (ring) H.ring(k, [-.4, 0], R(ring));
     A(k, 'edda', [1.35, 1.78, .4], -100, { emo: 'neutral', look: [-.3, .1], arms: { [RE]: [.02, .4, 'grip', 0, 'front', undefined, .6], [LI]: [.02, .44, 'grip', 0, 'front', undefined, .6] }, hold: { [LI]: halt('edda', 'e8_heftzu') }, talk: false, ...(o.edda || {}) });
     const t = A(k, 'torwart', [-.4, 0], -100, { emo: 'calm', look: [.5, 0], lean: 3, grau: 1, talk: false, arms: { [RE]: RUHT, [LI]: RUHT }, ...(o.torwart || {}) });
-    const b = A(k, 'brandt', [.6, .3], -120, { emo: [[-1, 'confused'], [ab + .3, 'calm']], look: [[0, -.5, -.35], [ab + .2, -.5, -.35], [ab + .6, -.3, .1]], arms: [[-1, FINGER], [ab, { L: RUHT, R: RUHT }]], talk: false, ...(o.brandt || {}) });
+    const b = A(k, 'brandt', [.6, .3], -120, { emo: [[-1, 'confused'], [ab + .3, 'calm']], look: [[0, .85, -.35], [ab + .2, .85, -.35], [ab + .6, -.3, .1]], arms: [[-1, FINGER], [ab, { L: RUHT, R: RUHT }]], talk: false, ...(o.brandt || {}) });
     return { torwart: t, brandt: b, mitte: [-.4, 0] }; };
-  const FINGER = { [RE]: [.5, -.62, 'pointup', 0, 'back'], [LI]: RUHT };
+  const FINGER = { [LI]: [.66, -.5, 'pointup', 0, 'front', undefined, .1], [RE]: RUHT };
 
   const keks = (k, o = {}) => { const { ab = .1, ring, ton = 1 } = o, t = k.wt, M = PL.KU.MAMA, P = PL.KU.PAPA; if (ring) H.ring(k, [2.85, .7], R(ring));
     if (ton) k.sfx('munch', ab + 1.7, .35);
