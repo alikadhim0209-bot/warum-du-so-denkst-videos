@@ -301,7 +301,8 @@
     "data": {
      "betrag": 100,
      "scheine": 1,
-     "hand": "ältere Hand schiebt den Schein in die Tischmitte"
+     "hand": "ältere Hand schiebt den Schein in die Tischmitte",
+     "aermel": "#2c4a48"
     }
    },
    "sfx": [
@@ -471,7 +472,8 @@
     "data": {
      "betrag": 100,
      "scheine": 1,
-     "hand": "ältere Hand liegt flach auf dem Schein und hält ihn fest"
+     "hand": "ältere Hand liegt flach auf dem Schein und hält ihn fest",
+     "aermel": "#2c4a48"
     }
    },
    "sfx": [
@@ -528,7 +530,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rechts",
+   "move": "ruhig",
    "insert": {
     "kind": "tassenreihe",
     "variant": "fuenf",
@@ -766,8 +768,8 @@
       {
        "line": "l20",
        "word": 0,
-       "emotion": "strahlt",
-       "staerke": 0.8
+       "emotion": "schmunzelt",
+       "staerke": 1.6
       }
      ],
      "staerke": 1.4
@@ -950,7 +952,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "schulheft",
     "variant": "offen",

@@ -328,7 +328,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rechts",
+   "move": "ruhig",
    "insert": {
     "kind": "schild",
     "variant": "tag",
@@ -1143,7 +1143,7 @@
    "size": "halbnah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "ruth",
