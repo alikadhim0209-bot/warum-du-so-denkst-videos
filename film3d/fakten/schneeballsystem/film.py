@@ -8,14 +8,13 @@ HT = .100                                       # pawn height on the table
 # ================================================================= Viktor behind the table (s1 = end of s12)
 def tisch(z=TZ, r=.60, y=0., x=0., fein=3.4):
     h = holz('tisch', '#efcd98', '#ddb173', fein, (1, 11, 1), .38, .5); o = dreh([(0, z-.034), (r-.012, z-.034), (r, z-.024), (r, z-.010), (r-.010, z), (0, z)], h, 160, 'tisch', (x, y, 0)); f = dreh([(0, z-.7), (.05, z-.7), (.045, z-.10), (.14, z-.034), (0, z-.034)], M('plastik_weiss'), 48, 'fuss', (x, y, 0)); return [o, f]
-def reibe(k):                                   # thumb rubs over the first two fingers, hand at shoulder height, palm towards the viewer
-    return dict(space='sh', at=(.030, -.330, -.035+.004*k), dir=(-.22, -.30, .93), palm=(-.50, -.72, .20), pole=(.55, .45, -1), curl=(46+9*k, 48+9*k, 30, 26), thumb=(20-5*k, 26-6*k, 24), thumb_in=34, joints=(.9, 1.1, .8), spread=1.)
+_hd = dict(space='table', at=(.085, -.385, .0215), dir=(-.50, -.86, -.045), palm=(-.06, .03, -1), pole=(.65, .5, -1), curl=(7, 8, 9, 11), thumb=(4, 6, 8), thumb_in=4, joints=(.9, 1.1, .9), spread=2.); AUFLAGE = dict(arms=_hd)      # hands lie relaxed on the table top
 def viktor(t, ab, wort_, schief=False):
     """ab = frame from which he acts as in s1"""
     import motion as Mo, _poses as PO; from actors import eyes; Mo.EMO['grinst'] = PO._e(puller=.80, rt=.22, pa=.20, ur=.16, slit=(.30, .14), up=(.05, .42), inn=.05, _keep=.1, _blink=.6); PO.EMO_BODY['grinst'] = (1, 4, 2, 0, 0, 0, 1.5, 1, 0, 0, 0, .1); h = mensch('viktor', 'anzug', loc=(0, .50)); N = t.N
     with Mo.batch(h):
         Mo.idle(h, 0, N, seed=3, blinks=False); Mo.look(h, (0, -2.2, 1.52), 0, head=.5); Mo.emotion(h, 'grinst', 0)
-        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=15)
+        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=15, **AUFLAGE)
     return h, Mo, eyes(h)
 def zwinkern(Mo, a, b):
     """only the left eye closes from frame a to b"""
@@ -31,7 +30,7 @@ def sechs(ab, d=1.7, hoch=.42):
     schwarm(figur('blau'), 6, fn)
 def roter(fn): schwarm(figur('rot'), 1, fn)
 def muenzregen(ab, n=46, seed=2):
-    g = np.random.default_rng(seed); X0 = np.stack([g.normal(0, .17, n), g.uniform(-.44, -.10, n), g.uniform(TZ+.55, TZ+.95, n)], 1); st = ab+g.uniform(-6, 10, n); W0 = g.uniform(-.5, .5, (n, 3)); yaw = g.uniform(0, 6, n); r = .019
+    g = np.random.default_rng(seed); X0 = np.stack([g.normal(0, .17, n), g.uniform(-.46, -.17, n), g.uniform(TZ+.55, TZ+.95, n)], 1); st = ab+g.uniform(-6, 10, n); W0 = g.uniform(-.5, .5, (n, 3)); yaw = g.uniform(0, 6, n); r = .019
     def fn(f):
         s = np.maximum(0, f-st)/24; z = X0[:, 2]-4.6*s*s; tl = np.sqrt((X0[:, 2]-TZ)/4.6); b = np.clip((s-tl)/.30, 0, 1); lz = .055*np.sin(b*PI)*(s > tl)+.0025; b2 = np.clip((s-tl-.30)/.18, 0, 1); lz = lz+.015*np.sin(b2*PI)*(b2 > 0); P = X0.copy(); P[:, 2] = np.where(s > tl, TZ+lz, z); P[:, :2] += W0[:, :2]*.12*np.minimum(1.6, b*1.2+b2*.4)[:, None]
         ru = b >= 1; ro = np.where(s > tl, (1-b)*2.5, 6*s)[:, None]*W0*2.4; ro[:, 2] = yaw+f*.1*(1-b); return P, r*(f >= st), ro
@@ -40,8 +39,8 @@ KS1 = ((.045, -1.38, 1.495), (.0, 0, 1.345))    # last picture of s12 = first pi
 def s1(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(); se, re = t.wort('sechs'), t.wort('reich'); zwinkern_da = (re+1, re+10); import motion as Mo; zwinkern(Mo, *zwinkern_da); h, Mo, e = viktor(t, 1, None)
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', se-9, blend=6, table=TZ, lean=19); Mo.set_pose(h, 'haende_tisch', se+16, blend=9, table=TZ, lean=16)
-        for i, f in enumerate(range(re-9, t.N, 4)): Mo.set_pose(h, 'haende_tisch', f, blend=8 if not i else 4, table=TZ, lean=14, arm_R=reibe(1 if i % 2 else 0))
+        Mo.set_pose(h, 'haende_tisch', se-9, blend=6, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+16, blend=9, table=TZ, lean=16, **AUFLAGE)
+        Mo.set_pose(h, 'haende_tisch', re-6, blend=9, table=TZ, lean=21, **AUFLAGE)
         Mo.emotion(h, 'schmunzelt', t.wort('sagt'), 1.2); Mo.emotion(h, 'grinst', re-6, 1.12); Mo.look(h, (0, -.35, TZ), max(1, se-8), head=.25); Mo.look(h, (0, -2.2, 1.50), se+15, head=.5)
     gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); sechs(se-3)
     def rot(f): u = np.clip((f+1)/7, 0, 1); p = ROT.copy(); p[2] += .26*(1-u*u)+.03*abs(math.sin((f-re)*.6))*(f > re); return [p], HT*1.06, [.25*math.sin(f*.12)+(1-u)*2.2]
@@ -281,18 +280,17 @@ def weich(P, k):
 def stempel():
     rh = holz('stempel', '#d42a22', '#a81712', 14., (4, 4, 1), .25, .9); o = dreh(weich([(0, .034), (.088, .034), (.094, .040), (.094, .066), (.086, .076), (.050, .088), (.026, .110), (.020, .140), (.026, .165), (.044, .185), (.050, .210), (.044, .234), (.024, .248), (0, .251)], 5), rh, 96, 'stempel'); g = zyl(.090, .020, (0, 0, .024), M('gummi'), kante=.002); r = zyl(.084, .014, (0, 0, .0075), mat('gummirot', '#8e0d10', .5), kante=.001); me = dreh([(.0945, .046), (.0965, .048), (.0965, .058), (.0945, .060)], M('messing'), 96, 'reif'); return gruppe([o, g, r, me], name='stempelg')
 def s11(t):
-    import props_hand; anfang(); studio(s=.42, mitte=(0, 0, .08), key=.62, fuell=.70); ve = t.wort('verboten')+2; tisch(0., .75, .08, fein=8.); P = gruppe([prospekt()], name='pg'); vor = set(bpy.data.objects); z = .007
-    props_hand.hand({2: (.118, .040, z), 3: (.108, .012, z), 4: (.110, -.018, z), 5: (.120, -.046, z), 1: (.150, -.070, z)}, (.232, -.030, .062), (-1, .12, -.22), (.05, 0, -1), who='opa', sleeve='#23262e', arm=.30); hd = gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None and o.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')], name='hand')
+    anfang(); studio(s=.42, mitte=(0, 0, .08), key=.62, fuell=.70); ve = t.wort('verboten')+2; tisch(0., .75, .08, fein=8.); P = gruppe([prospekt()], name='pg')      # the flyer slides in alone, no hand
     V = verbot(); S = stempel(); V.location = (-.012, 0, 0)
     def fn(f):
-        u = float(ez(f, -9, 9)); x = .22*(1-u); P.location = (x, -.05*(1-u), 0); P.rotation_euler = (0, 0, -.05-.12*(1-u)); z_ = float(np.clip((f-ve-1)/4, 0, 1)); hd.location = (x+.16*(z_*(2-z_)), -.05*(1-u)-.03*z_, .055*math.sin(z_*PI/2)); hd.rotation_euler = (0, .18*z_, .02*math.sin(f*.5)*(1-z_)+.05*math.sin(f*2.6)*z_)
+        u = 1-(1-float(np.clip((f+5)/(ve-2), 0, 1)))**3; st = float(np.clip((f-ve)/7, 0, 1)); P.location = (.34*(1-u), -.08*(1-u), .004*math.sin(st*PI)); P.rotation_euler = (0, 0, -.05-.42*(1-u)+.03*math.sin(st*PI*2)*(1-st))
         a, b = ve-6, ve; w = float(np.clip((f-a)/(b-a), 0, 1))**2; auf_ = float(ez(f, ve+4, ve+11)); S.location = (-.012+.05*auf_, .02*auf_, .0056+.62*(1-w)+.60*auf_+.02*math.sin(f*.3)*(1-w)); S.rotation_euler = (.25*(1-w)-.15*auf_, .12*(1-w)+.2*auf_, 0); q = 1-.10*math.sin(np.clip((f-ve)/4, 0, 1)*PI); S.scale = (2-q, 2-q, q); V.hide_render = False; V.scale = (1, 1, 1) if f >= ve else (.001,)*3
     takt(fn); c = kamera([(1, (-.10, -.60, .64), (.015, -.045, .03)), (ve, (-.05, -.53, .57), (.005, -.035, .035)), (t.N, (0, -.45, .55), (.0, -.04, .01))], 48); g = c
     takt(lambda f: setattr(c, 'delta_location', (0, 0, .018*math.exp(-(f-ve)/2.5)*math.cos((f-ve)*2.6) if f >= ve else 0)))
 def ausserirdischer():
     """friendly green comic creature, upper body, .40 high, looks to -y. Returns (group, head group, lids)"""
     ha = mat('alien', '#5fd236', .32, sss=.15, sss_farbe=(.3, 1, .2), sss_r=.02, lack=.6, relief=.10, korn=60, fleck=.25, fleck_farbe='#3fae2a'); du = mat('alien2', '#2f9a2a', .35, lack=.5); hell = mat('alien3', '#c9f59a', .4, lack=.4)
-    ko = dreh([(0, 0), (.085, 0), (.098, .02), (.100, .06), (.088, .11), (.060, .15), (.040, .170), (0, .172)], ha, 64, 'leib'); ba = kugel(.075, (0, -.040, .062), hell, (.85, .75, .95)); ar = [schlauch([(s*.045, .0, .128), (s*.125, -.045, .085), (s*.105, -.115, .030), (s*.075, -.150, .022)], .019, ha, [1, .9, .8, .9]) for s in (-1, 1)]; fi = [kugel(.013, (s*.075+dx, -.165, .016), ha, (.9, 1.5, .85), 3) for s in (-1, 1) for dx in (-.017, 0, .017)]
+    ko = dreh([(0, 0), (.085, 0), (.098, .02), (.100, .06), (.088, .11), (.060, .15), (.040, .170), (0, .172)], ha, 64, 'leib'); ba = kugel(.075, (0, -.040, .062), hell, (.85, .75, .95)); ar = [schlauch([(s*.045, .0, .128), (s*.125, -.045, .085), (s*.105, -.115, .030), (s*.075, -.150, .022)], .019, ha, [1, .9, .8, .9]) for s in (-1, 1)]; fi = [kugel(.0125, (s*.075+dx, -.176+abs(dx)*.35, .0115), ha, (.9, 1.75, .9), 4) for s in (-1, 1) for dx in (-.019, 0, .019)]+[kugel(.027, (s*.075, -.149, .019), ha, (1.12, .95, .72), 5) for s in (-1, 1)]+[kugel(.0115, (s*.047, -.150, .0110), ha, (1.5, 1.1, .9), 4) for s in (-1, 1)]
     K = [kugel(.112, (0, 0, .085), ha, (1.14, .95, .93), 5)]; au = mat('alienauge', '#07080c', .05, lack=1.); gl = mat('glanz', '#ffffff', .3, leucht=.9); L = []
     for s in (-1, 1):
         e = kugel(.044, (s*.050, -.080, .098), au, (.92, .62, 1.18), 5); e.rotation_euler = (.05, s*-.28, s*.38); K.append(e); K += [kugel(.0085, (s*.050+.014, -.1075, .122), gl, (1, .5, 1), 3), kugel(.0045, (s*.050-.010, -.110, .083), gl, (1, .5, 1), 3)]
@@ -303,10 +301,10 @@ def ausserirdischer():
 def s12(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(); au, se = t.wort('Außerirdische'), t.wort('sechs'); import motion as Mo; zwinkern(Mo, 900, 901); h, Mo, e = viktor(t, se, None)
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
-    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.47, -.20, TZ]); g.scale = (1.12,)*3
+        Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15, **AUFLAGE); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
+    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.445, -.150, TZ]); g.scale = (1.12,)*3
     def fn(f):
         z = .018*abs(math.sin(f*.22)); g.location = al+A([0, 0, 0]); g.rotation_euler = (0, 0, -.50); k = float(ez(f, au, au+7)); kg.rotation_euler = (.10*math.sin(f*.15), .42*k+.04*math.sin(f*.3), -.35*math.sin(ez(f, 1, 12)*PI)-.30*k); b = max(math.sin(np.clip((f-q)/6, 0, 1)*PI) for q in (4, au+3, au+13))
-        for l in L: l.location.z = .098+.044*(1-b); l.location.y = -.080+.036*(1-b); l.scale = (.95, .68, 1.20*(.25+.75*b))
+        for l in L: l.location.z = .098+.044*(1-b); l.location.y = -.080+.036*(1-b); l.scale = (.95*(.45+.55*b), .68*(.35+.65*b), 1.20*(.25+.75*b))
     takt(fn); sechs(se); roter(lambda f: ([ROT+A([0, 0, .012*abs(math.sin(f*.3))])], HT*1.06, [.45*(1-ez(f, se-6, se))]))
     kamera([(1, (.12, -1.12, 1.42), (.445, -.15, 1.24)), (t.wort('jetzt'), (.15, -1.16, 1.43), (.435, -.15, 1.24)), (au+10, (.13, -1.24, 1.45), (.32, -.1, 1.28)), (se-1, (.05, -1.45, 1.495), (.02, 0, 1.345)), (t.N, *KS1)], 50)
