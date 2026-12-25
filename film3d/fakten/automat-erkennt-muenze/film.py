@@ -158,7 +158,20 @@ def reiben(H, f0, f1, hub=.017, takt=8., ph=0.):
 def licht_aussen(): studio(s=.16, mitte=(-.03, -.03, 1.21), key=1.2, fuell=1.0)
 
 def emil(t, loc, dr, seed=3, **k):
-    import motion as Mo; from actors import eyes; h = mensch('emil', 'drinnen', loc=loc, dreh=dr, **k); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'steht_frei', 0); bpy.context.view_layer.update(); return h, eyes(h), Mo
+    import motion as Mo; from actors import eyes; h = mensch('emil', 'drinnen', loc=loc, dreh=dr, **k); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'steht_frei', 0); bpy.context.view_layer.update(); kopfhaut(); return h, eyes(h), Mo
+def kopfhaut():
+    """scalp between the roots matt and dark like the hair (it shone through at the crown); only where hair grows on all sides, the hairline stays as it is"""
+    from scipy.spatial import cKDTree
+    b, c = bpy.data.objects['emil_body'], bpy.data.objects['emil_hair']; n = len(b.data.vertices); V = np.empty(n*3, 'f4'); b.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); P = np.empty(len(c.data.points)*3, 'f4'); c.data.points.foreach_get('position', P); P = P.reshape(-1, 3)
+    R = P[[q.first_point_index for q in c.data.curves]]; T = cKDTree(R); w = np.zeros(n)
+    for i, ix in enumerate(T.query_ball_point(V, .014)):
+        if len(ix) > 25: w[i] = np.clip((.0062-np.linalg.norm(R[ix].mean(0)-V[i]))/.0025, 0, 1)
+    a = b.data.attributes.new('kopfhaut', 'FLOAT', 'POINT'); a.data.foreach_set('value', w.astype('f4')); print('Kopfhaut: Punkte', int((w > .5).sum()))
+    t = b.data.materials[0].node_tree; L = t.links; s = next(q for q in t.nodes if q.type == 'BSDF_PRINCIPLED'); at = t.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'kopfhaut'
+    for name, ziel in (('Base Color', (.030, .019, .010, 1)), ('Roughness', 1.), ('Specular IOR Level', 0.), ('Coat Weight', 0.), ('Subsurface Weight', 0.)):
+        e = s.inputs[name]; m = t.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA' if name == 'Base Color' else 'FLOAT'; A, B = [q for q in m.inputs if q.enabled and q.name in 'AB']; O = next(q for q in m.outputs if q.enabled); A.default_value = e.default_value; B.default_value = ziel
+        if e.is_linked: L.new(e.links[0].from_socket, A)
+        L.new(at.outputs['Fac'], next(q for q in m.inputs if q.enabled and q.name == 'Factor')); L.new(O, e)
 def flocken(c, n, f0, N, seed=1, weit=.10, richtung=(-.5, -.6, .3), r=.0011, dauer=20):
     """crumbs of paint that fly off"""
     g = random.Random(seed); ms = [mat('flocke0', '#0b62dc', .4), mat('flocke1', '#d7dce0', .3, 1.), mat('flocke2', '#2f86f5', .4)]
@@ -192,7 +205,7 @@ def s12(t):         # he wins a can and sees the scratch; then the next coin: fi
     # grip fitted by measurement: every finger segment and the palm lie on the can (radius 3.33 cm), thumb opposite
     G = lambda x, z: dict(space='sh', at=(x, -.290, z), dir=(-.48, -.87, .12), palm=(-.87, .48, .04), pole=(.45, .35, -1), curl=(33.9, 42.8, 31., 3.), thumb=(-35.4, 38.3, 41.5), thumb_in=70.6, joints=(.38, .52, .62), spread=0)
     for f, x, z, b in ((0, -.075, -.02, 0), (6, -.095, .09, 6), (15, -.092, .068, 6), (22, -.095, .092, 5), (30, -.092, .072, 6), (40, -.095, .085, 7)): Mo.set_pose(h, 'haelt_hoch', f, mirror=True, arm_R=G(x, z), **(dict(blend=b) if b else {}))
-    Mo.attach(h, g, 'L', 'becher', offset=(-.0055, .0043, 0)); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
+    Mo.attach(h, g, 'L', 'becher', offset=(-.0055, .0043, 0), fingers=False); Mo.emotion(h, 'strahlt', 0); Mo.look(h, (.0, -2, 1.3), 0); Mo.look(h, tuple(RUB+Vector((0, -.03, 0))), kr-3, head=.9, blend=6); Mo.emotion(h, 'verlegen', kr+4, 1., 6)
     l2 = neue(licht_aussen)[1]; m = muenze(); H, h1 = neue(lambda: hand_reibt(m)); h1.append(m)
     reiben(H, cut, N, ph=-2*math.pi*(N+1-cut)/8.)         # ends in the phase in which s1 begins
     feinrelief(); nur(h2+l1, 1, cut-1, N); nur(h1+l2, cut, N, N)
