@@ -207,7 +207,7 @@ def karim(t, seed=2, detail='mid'):
     import motion as Mo; h = mensch('karim', 'drinnen', 'sitzt', detail=detail); buendchen(); Mo.idle(h, 0, t.N, seed=seed); return h, Mo
 def lege(Mo, h, f=0, bl=8, lean=11, **kw):
     """right hand flat on the table behind the partition, left hand in the lap"""
-    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, lean=lean, arm_L='schoss', arm_R=dict(space='table', at=(-EH.x, EH.y-.085, .026), dir=(-.05, -1, -.03), palm=(0, 0, -1), pole=(.8, .5, -.3), curl=(9, 10, 12, 15), thumb=(4, 5, 6), thumb_in=2, joints=(1, 1, .8), spread=2.5), **kw)
+    Mo.set_pose(h, 'sitzt', f, bl, table=TZ, lean=lean, arm_L='schoss', arm_R=dict(space='table', at=(-EH.x, EH.y-.085, .030), dir=(-.05, -1, -.03), palm=(0, 0, -1), pole=(.8, .5, -.3), curl=(2, 2, 5, 9), thumb=(4, 5, 6), thumb_in=-19.5, joints=(1, 1, .8), spread=2.5), **kw)
 def reisse(Mo, h, f, bl=7, **kw):
     """right hand pulled to the chest"""
     Mo.set_pose(h, 'sitzt', f, bl, table=TZ, arm_L='schoss', chest=(-7, 0, 5), arm_R=dict(space='chest', at=(.010, -.172, -.115), dir=(-.80, .04, .60), palm=(-.08, 1, .05), pole=(.8, .3, -.6), curl=(10, 12, 14, 17), thumb=(6, 8, 8), thumb_in=6, spread=2), **kw)
@@ -336,7 +336,7 @@ def fingerspiel(h, f0, a=.26):
     for k in range(2, 6):
         for j, st in ((1, 1.), (2, .55)):
             pb = h.rig.pose.bones[f'finger{k}-{j}{S_}']; q0 = pb.rotation_quaternion.copy(); ax = pb.bone.matrix_local.to_3x3().inverted() @ quer
-            for f in range(1, bpy.context.scene.frame_end+1): x = (f-f0-(k-2)*1.6)/15; an = -a*st*math.sin(math.pi*2*x)**2*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(ax, an); pb.keyframe_insert('rotation_quaternion', frame=f)
+            for f in range(1, bpy.context.scene.frame_end+1): x = (f-f0-(k-2)*1.6)/15; an = a*st*math.sin(math.pi*2*x)**2*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(ax, an); pb.keyframe_insert('rotation_quaternion', frame=f)
 def s4(t):
     buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); h, g, G = paar(t); N = t.N; w = t.wort('Wand'); fingerspiel(h, t.wort('echte')-3); W_ = wand(); W_.scale = (1, 1, 1); key(W_, 'location', [(1, (WX, -1.265, TZ+.05)), (w-20, (WX, -1.165, TZ+.05)), (w-5, (WX, -.465, TZ+.06)), (w+1, (WX, -.465, TZ))])
     c = tuch(); key(c, 'location', [(1, (.45, .08, .10)), (w-2, (.40, .06, .10)), (w+9, (0, .01, .10)), (N-3, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
