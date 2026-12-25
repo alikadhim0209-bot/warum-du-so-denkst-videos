@@ -397,7 +397,7 @@ Witz: Das Gegenmittel (Fenster zu) sperrt die Ente ein. Der Schatten hatte recht
 | 7 | KS.wand | Neben DUs Stuhl sitzt die Ente und guckt nach vorn wie alle. **Halten 0,6 s** | `quack` leise |
 | 8 | KS.tafel | Brandt, Kreide in der Hand, zeigt auf die Ente. Kein Zorn, eine Feststellung in Lautstärke zehn | — |
 | 9 | KS.du | Von rechts ragt Brandts ausgestreckter Arm ins Bild, die Trillerpfeife schwingt. DU und Ente gucken sich an. Beide gucken weg | `whistle` kurz |
-| 10 | HO.t_tot | DU rennt von rechts hinten über den Hof, Ente unterm Arm, Pose `rennEnte`. Schatten: gerade keiner nötig, es ist genau 9:12, **Einrasten** auf „Ente“ | mood `froehlich`; `flap`; auf „Ente“ `click` + `tock` |
+| 10 | HO.t_tot | DU rennt von rechts hinten über den Hof, Ente unterm Arm, Pose `rennEnte`. Schatten liegt am Boden und zeigt ruhig 10:12, es ist genau 9:12, **Einrasten** auf „Ente“ (nur DU trägt den Umriss) | mood `froehlich`; `flap`; auf „Ente“ `click` + `tock` |
 | 10.Mit | HO.t_seite | DU rennt am Bild vorbei, die Ente guckt nach hinten, sehr ruhig | `hop` |
 | 10.mitten | HO.t_tot | Mitten auf dem hellen Hof steht Wiebke, Hände in den Taschen, langer normaler Schatten nach rechts | — |
 | 10.deine | HO.t_ruecken | Hinter Wiebkes grünem Rücken bremst DU, winzig. Ihr Kopf ist oben aus dem Bild | `skid` leise |
