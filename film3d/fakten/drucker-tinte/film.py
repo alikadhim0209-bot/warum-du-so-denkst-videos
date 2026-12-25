@@ -45,7 +45,7 @@ def s2(t):          # scales: four cartridges with coins outweigh the printer
     def bew(f):
         a = math.radians(neig(f)); bg.rotation_euler = (0, -a, 0); c, s = math.cos(a)*A, math.sin(a)*A
         for q, sg in ((L, -1), (R, 1)): q.location = (sg*c, 0, H-1.94+sg*s)
-        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.010; q.rotation_euler = (0, -v, 0); q.location = (sg*c+1.94*math.sin(v), 0, H+sg*s-1.94*math.cos(v))
+        for q, sg in ((L, -1), (R, 1)): v = (neig(f+1)-neig(f-1))*.004; q.rotation_euler = (0, -v, 0); q.location = (sg*c+1.94*math.sin(v), 0, H+sg*s-1.94*math.cos(v))
         D['g'].location.z = .05+.22*max(0, math.sin((f-me-4)/9*pi) if me+4 < f < me+13 else 0)
     jedesbild(bew); M_ = muenzen_(12, .19, .05); C = []; PL = [(-.50, .16), (-.17, .02), (.17, .16), (.50, .02)]
     for i, fa in enumerate(('schwarz', 'blau', 'rot', 'gelb')):
