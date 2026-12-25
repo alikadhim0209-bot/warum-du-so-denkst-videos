@@ -637,15 +637,15 @@
    "variant": "tag",
    "height": "augen",
    "focus": "jonas",
-   "size": "halbnah",
+   "size": "nah",
    "angle": "links",
-   "move": "ruhig", "figur": [0.8, 0.05],
+   "kamera": [[1.222, -0.728, 1.756], [0.024, -0.054, 1.687], 0.58, 4.0], "move": "ruhig", "figur": [0.7, 0.07],
    "actors": [
     {
      "key": "jonas",
      "outfit": "strasse",
      "mark": "mitte",
-     "pose": "steht_hand_huefte",
+     "pose": "steht",
      "emotion": "ueberheblich",
      "look": "weg",
      "beats": [
