@@ -202,7 +202,7 @@ def griffhand(x, y, z):       # Karim's right index finger pushes the cartridge 
     return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'hand')
 def s11(t):         # blue goes in, now yellow is missing; last picture leads back to the first one
     import motion as Mo; from _poses import POSES
-    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); LE = eval(os.environ.get('LE', '(38, 5, -4)')); zimmer(); raum = set(bpy.data.objects)
+    bl, je, ge = t.wort('Blau'), t.wort('Jetzt'), t.wort('Gelb'); C = bl-1; Z = ge-1; dr = bl+7; OHNE = os.environ.get('OHNE'); LE = eval(os.environ.get('LE', '(37, 4, -7)')); zimmer(); raum = set(bpy.data.objects)
     aus = ruckweise([(1, 1.55), (dr+3, 1.55), (dr+10, 1.85), (200, 1.85)]); D = tischdrucker([(1, 'blau'), (dr+1, 'druckt'), (ge, 'gelb')], aus, schacht=True); L0 = E_((0, -.02, .741))
     kl = [box((.270, .190, .0012), (0, .006, .9013), hell(), .002), box((.06, .005, .003), (0, -.082, .9015), hell(), .0012)]; zeigen(kl, [(1, True), (C, False), (Z, True)])
     kp = [box((.270, .190, .004), (0, .108, .996), hell(), .002)]; kp[0].rotation_euler = (math.radians(82), 0, 0); X = [-.078, -.026, .026, .078]; py = L0.y-.040; zt = .741+.171
@@ -215,4 +215,4 @@ def s11(t):         # blue goes in, now yellow is missing; last picture leads ba
         vor = set(bpy.data.objects); h, e, Mo = karim_sitzt(t, .42); p = patrone('blau'); p.data.transform(Matrix.Rotation(pi, 4, 'Z') @ Matrix.Translation((0, 0, -.42))); p.scale = (.125,)*3; Mo.attach(h, p, 'R', 'klein'); a = {**POSES['haelt_hoch']['arm_R'], 'at': (-.055, -.300, .070)}
         Mo.set_pose(h, 'haelt_hoch', 0, arm_R=a, head=(-3, 0, 5)); Mo.set_pose(h, 'haende_tisch', C+2, 4, table=.74); Mo.set_pose(h, 'haende_tisch', ge+3, 8, table=.74, lean=LE[0], neck=(LE[1], 0, 0), head=(LE[2], 0, 0)); Mo.emotion(h, 'strahlt', 0, 1.25); Mo.emotion(h, 'geschockt', Z-3, 1.2); Mo.emotion(h, 'traurig', ge+6, 1.2); Mo.look(h, (0, -3, e[2]), 0); Mo.look(h, (0, -.2, .86), Z-4); Mo.look(h, None, ge+4)
         k = [o for o in bpy.data.objects if o not in vor and o.type != 'EMPTY' and not o.hide_render]; zeigen(k, [(1, True), (C, False), (Z, True)]); zeigen(p, [(1, True), (C, False)])
-    cam = kamera([(1, (.05, -.98, 1.20), (-.035, .02, 1.10)), (C-1, (.03, -.86, 1.19), (-.035, .02, 1.11))], 50, hand=.3); sprung(cam, C, Z-1, ((.13, -.62, 1.22), (-.012, -.075, .885)), 50, ((.09, -.56, 1.16), (-.005, -.09, .865))); sprung(cam, Z, t.N, ((.05, -1.05, 1.12), (0, .0, .960)), 50, ((.10, -.90, 1.03), (0, -.08, .885)))
+    cam = kamera([(1, (.05, -.98, 1.20), (-.035, .02, 1.10)), (C-1, (.03, -.86, 1.19), (-.035, .02, 1.11))], 50, hand=.3); sprung(cam, C, Z-1, ((.13, -.62, 1.22), (-.012, -.075, .885)), 50, ((.09, -.56, 1.16), (-.005, -.09, .865))); sprung(cam, Z, t.N, ((.05, -1.05, 1.02), (0, .0, .955)), 50, ((.10, -.94, .930), (0, -.08, .885)))
