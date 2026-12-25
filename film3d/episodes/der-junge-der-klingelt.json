@@ -248,7 +248,8 @@
       "Viktor"
      ],
      "finger": "kind",
-     "schraeg": true
+     "schraeg": true,
+     "arm": 1.0
     }
    },
    "sfx": [
@@ -1269,7 +1270,8 @@
       "Aydin"
      ],
      "finger": "kind",
-     "schraeg": true
+     "schraeg": true,
+     "arm": 1.0
     }
    },
    "sfx": [],
