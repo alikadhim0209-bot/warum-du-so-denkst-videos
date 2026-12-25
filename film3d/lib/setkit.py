@@ -67,10 +67,10 @@ def tiles(name, col, w=.15, h=.075, grout='#b9b2a4', rough=.12, spread=.10, offs
 def brick(name, tintc=(1, 1, 1), kind='red', scale=.75):
     m, n = new_mat('k_'+name); v = n.scale(uvn(n), scale); ps = posn(n); c = n.mix(1, n.img(f'brick-{kind}_col.png', v), n.rgb(tintc), 'MULTIPLY'); c = n.mix(n.ramp(n.noise(ps, 1.6, 5), .4, .75, 0, .5), c, n.mix(1, c, (.66, .6, .55), 'MULTIPLY'))
     finish(n, P(n, Base_Color=c, Roughness=.8, Normal=n.nmap(f'brick-{kind}_nor.png', v, 1.3))); return m
-def metal(name, col, rough=.28, brushed=0.0, dirt=.25):
-    m, n = new_mat('k_'+name); ps = posn(n); t = n.noise(ps, 13, 5, .65); r = n.ramp(t, .3, .72, max(.03, rough-.05), rough+.12*dirt*4)
+def metal(name, col, rough=.28, brushed=0.0, dirt=.12):
+    m, n = new_mat('k_'+name); ps = posn(n); t = n.noise(ps, 5, 6, .7); r = n.ramp(t, .15, .9, max(.03, rough-.03), rough+.04+.3*dirt)
     kw = dict(Normal=n.bump(n.noise(n.scale(uvn(n), (2, 420, 1)), 1, 2), .0004, .5*brushed)) if brushed else {}
-    finish(n, P(n, Base_Color=n.mix(n.ramp(t, .45, .8, 0, dirt), col, [c*.55 for c in col[:3]]), Metallic=1.0, Roughness=r, **kw)); return m
+    finish(n, P(n, Base_Color=n.mix(n.ramp(t, .35, .85, 0, dirt), col, [c*.6 for c in col[:3]]), Metallic=1.0, Roughness=r, **kw)); return m
 def fabric(name, col, col2=None, scale=6, stripe=0.0):
     m, n = new_mat('k_'+name); uv = uvn(n); ps = posn(n); c = n.rgb(col)
     if col2 is not None: x = n('ShaderNodeSeparateXYZ', None, _0=uv).outputs[0]; c = n.mix(n.m('GREATER_THAN', n.m('FRACT', n.m('DIVIDE', x, stripe or .08)), .62), c, n.rgb(col2))
@@ -80,13 +80,37 @@ def clear(name, col=(.96, .98, .97), rough=.02, k=1.5):
     """thin clear or coloured glass / plastic: tint + fresnel reflection, no refraction noise, lets shadow rays pass"""
     m, n = new_mat('k_'+name); f = n('ShaderNodeLayerWeight', None, Blend=.5).outputs[1]; fr = n.m('MULTIPLY', n.m('ADD', .045, n.m('MULTIPLY', .85, n.m('POWER', f, 4))), k, clamp=True)
     tr = n('ShaderNodeBsdfTransparent', None, Color=n.mix(n.ramp(f, .3, 1.0), col, [c**2.0*.93 for c in col[:3]])); finish(n, n('ShaderNodeMixShader', None, _0=n.m('MULTIPLY', fr, n.m('SUBTRACT', 1, n('ShaderNodeLightPath').outputs['Is Shadow Ray'])), _1=tr, _2=n('ShaderNodeBsdfGlossy', None, Color=(1, 1, 1, 1), Roughness=rough))); return m
+def lacquer(name, col, rough=.34, chips=.12):
+    """brushed satin paint on wood: faint brush marks, dust in the lower corners, few worn spots"""
+    m, n = new_mat('k_'+name); uv = uvn(n); ps = posn(n); br = n.noise(n.scale(uv, (4, 90, 1)), 1, 3, .5); big = n.noise(ps, 1.1, 3); c = n.mix(big, n.rgb([q*.90 for q in col[:3]]), n.rgb([min(1, q*1.08) for q in col[:3]])); z = n('ShaderNodeSeparateXYZ', None, _0=ps).outputs[2]
+    c = n.mix(n.m('MULTIPLY', n.ramp(z, .35, .0), n.ramp(n.noise(ps, 9, 5, .7), .35, .7, .1, .5)), c, n.mix(.6, c, (.25, .20, .15, 1))); w = n.m('MULTIPLY', n.ramp(n.noise(ps, 23, 6, .75), .70, .74), chips); c = n.mix(w, c, n.mix(.5, c, (.5, .42, .32, 1)))
+    finish(n, P(n, Base_Color=c, Roughness=n.ramp(n.noise(ps, 6, 5, .65), .3, .7, rough-.05, rough+.10), Normal=n.bump(br, .0005, .45))); return m
 def plain(name, col, rough=.4, var=.2, **k):
     """painted / plastic part with a little unevenness; per-part tint possible"""
-    m, n = new_mat('k_'+name); ps = posn(n); t = n.noise(ps, 14, 4, .6); finish(n, P(n, Base_Color=tint(n, n.mix(n.ramp(t, .4, .8, 0, var), col, [c*.7 for c in col[:3]])), Roughness=n.ramp(t, .3, .7, max(.03, rough-.06), min(1, rough+.1)), **k)); return m
+    m, n = new_mat('k_'+name); ps = posn(n); t = n.noise(ps, 14, 4, .6); finish(n, P(n, Base_Color=tint(n, n.mix(n.ramp(t, .4, .8, 0, var*.45), col, [c*.7 for c in col[:3]])), Roughness=n.ramp(t, .3, .7, max(.03, rough-.06), min(1, rough+.1)), **k)); return m
 def picture(name, file, rough=.5, emit=0.0, ext='EXTEND'):
     m, n = new_mat('k_'+name); c = n.img(file, uvn(n), ext=ext); kw = dict(Emission_Color=c, Emission_Strength=emit) if emit else {}; finish(n, P(n, Base_Color=c, Roughness=rough, **kw))
     if emit: m.cycles.emission_sampling = 'NONE'
     return m
+def label_sheet(file, seed=4, n=(6, 4), px=(256, 256), words=None):
+    """atlas of invented product labels (PIL): plain German product words, no brands"""
+    from PIL import Image, ImageDraw
+    rng = np.random.default_rng(seed); W = words or ['Rotwein', 'Riesling', 'Himbeere', 'Holunder', 'Olivenöl', 'Apfelsaft', 'Kaffee', 'Schwarztee', 'Pfefferminz', 'Kakao', 'Zucker', 'Honig', 'Kamille', 'Birne', 'Rhabarber', 'Traube', 'Zitrone', 'Vanille', 'Zimt', 'Mandel', 'Quitte', 'Kirsche', 'Espresso', 'Ingwer']; im = Image.new('RGB', (n[0]*px[0], n[1]*px[1])); d = ImageDraw.Draw(im); pal = [('#efe6d0', '#6b2a22'), ('#f3efe4', '#2f4a3c'), ('#2d2a2c', '#d9b872'), ('#e9d9b4', '#3b3a44'), ('#7a2c26', '#f0e2c4'), ('#33504a', '#eadfc4'), ('#f2ead8', '#8a5a1f'), ('#d7a64a', '#3a2418'), ('#3c4d66', '#efe6d2')]
+    for i in range(n[0]*n[1]):
+        x, y = (i % n[0])*px[0], (i//n[0])*px[1]; w, h = px; bg, fg = pal[rng.integers(len(pal))]; s = int(rng.integers(5)); d.rectangle((x, y, x+w, y+h), fill=bg); t = W[i % len(W)]; f = font(int(min(46, 1.65*w*.8/len(t))), ('Caladea', 'Carlito')[int(rng.integers(2))], True, bool(rng.integers(2))); c = pal[rng.integers(len(pal))][int(rng.integers(2))]
+        if s == 0: d.rectangle((x+10, y+10, x+w-10, y+h-10), outline=fg, width=3); d.ellipse((x+w/2-42, y+36, x+w/2+42, y+120), fill=c)
+        elif s == 1: d.rectangle((x, y+h*.62, x+w, y+h), fill=c); d.polygon([(x+w*.2, y+h*.55), (x+w*.5, y+h*.16), (x+w*.8, y+h*.55)], fill=fg)
+        elif s == 2: d.rectangle((x, y, x+w, y+h*.16), fill=c); d.rectangle((x, y+h*.88, x+w, y+h), fill=c); [d.rectangle((x+w*(.26+.18*k)-9, y+62, x+w*(.26+.18*k)+9, y+118+14*(k % 2)), fill=fg) for k in range(4)]
+        elif s == 3: [d.line((x+w/2, y+130, x+w/2+80*math.cos(a), y+130-90*math.sin(a)), fill=fg, width=7) for a in np.linspace(.3, 2.84, 7)]
+        else: d.rectangle((x+18, y+28, x+w-18, y+h*.45), fill=c); d.line((x+18, y+h*.52, x+w-18, y+h*.52), fill=fg, width=4)
+        ty = y+h*.70; tw = d.textlength(t, font=f); d.rectangle((x+w/2-tw/2-10, ty-26, x+w/2+tw/2+10, ty+26), fill=bg); d.text((x+w/2, ty), t, font=f, fill=fg, anchor='mm'); d.text((x+w/2, y+h*.88), rng.choice(['750 ml', '0,5 l', '250 g', '500 g', '1 l', '125 g']), font=font(20, 'Carlito'), fill=fg, anchor='mm')
+    im.save(file, quality=90)
+def wrap(b, c, r, z0, z1, mat, cell, n=(6, 4), turn=0.0, reps=2, seg=20):
+    """printed label round a bottle / tin; cell = index in the label atlas"""
+    ix, iy = cell % n[0], n[1]-1-(cell//n[0]) % n[1]; k = 1/n[0], 1/n[1]
+    for j in range(reps): th = -math.pi/2+turn+(np.linspace(0, 1, seg//reps+1)+j-.5)*2*np.pi/reps; A, Z = np.meshgrid(th, [z0, z1], indexing='ij'); U = np.stack([(ix+np.clip(np.linspace(0, 1, len(th)), .01, .99))*k[0], 0*th], 1)[:, None]+np.array([[0, (iy+.01)*k[1]], [0, (iy+.99)*k[1]]])[None]; b.grid(np.stack([r*np.cos(A), r*np.sin(A), Z], -1)+np.asarray(c, float), mat, U)
+def sticker(b, p, mat, cell, n=(6, 4)):
+    ix, iy = cell % n[0], n[1]-1-(cell//n[0]) % n[1]; a, c, d, e = (ix+.01)/n[0], (ix+.99)/n[0], (iy+.01)/n[1], (iy+.99)/n[1]; b.quad(p, mat, [(a, d), (c, d), (c, e), (a, e)])
 def cutout(name, file, rough=.5):
     m, n = new_mat('k_'+name); im = bpy.data.images.load(file, check_existing=True); t = n('ShaderNodeTexImage', dict(image=im, extension='EXTEND')); n.set(t, 'Vector', uvn(n)); finish(n, n('ShaderNodeMixShader', None, _0=t.outputs[1], _1=n('ShaderNodeBsdfTransparent'), _2=P(n, Base_Color=t.outputs[0], Roughness=rough))); return m
 def glow(name, col, k): return world_emit(name, col, k)
@@ -214,8 +238,12 @@ def bottle(b, c, r, h, glassm, capm, label=None, neck=.32, liquid=None, shoulder
     """bottle with separate cap and label"""
     rn = r*neck; b.lathe([(.001, 0), (r*.92, 0), (r, .006), (r, h*shoulder), (r*.86, h*(shoulder+.07)), (rn*1.15, h*(shoulder+.18)), (rn, h*.88), (rn*1.12, h*.93), (rn*1.12, h*.945), (.001, h*.945)], c, glassm, 20); b.lathe([(rn*1.2, h*.915), (rn*1.22, h), (.001, h*1.002)], c, capm, 14)
     if liquid: b.lathe([(.001, .008), (r*.93, .008), (r*.93, h*(shoulder-.05)), (.001, h*(shoulder-.05))], c, liquid, 16)
-    if label is not None: b.lathe([(r*1.006, h*.14), (r*1.006, h*(shoulder-.10))], c, label, 20)
+    if isinstance(label, tuple): wrap(b, c, r*1.008, h*.14, h*(shoulder-.10), *label, turn=float(b.rng.normal()*.35))
+    elif label is not None: b.lathe([(r*1.006, h*.14), (r*1.006, h*(shoulder-.10))], c, label, 20)
 def jar(b, c, r, h, glassm, fill, lid, level=.8): b.lathe([(.001, 0), (r*.95, 0), (r, .006), (r, h*.82), (r*.86, h*.9), (r*.86, h*.93)], c, glassm, 20); b.lathe([(.001, .005), (r*.94, .005), (r*.94, h*.80*level), (r*.4, h*.82*level), (.001, h*.84*level)], c, fill, 18); b.lathe([(r*.92, h*.90), (r*.93, h), (.001, h*1.005)], c, lid, 18)
+
+def croissant(b, mat, c, rot, s=1.0, rng=None):
+    t = np.linspace(-1, 1, 25); a = t*1.25; P = np.stack([.075*np.sin(a), .055*(1-np.cos(a)), .024+0*a], 1)*s @ Rz(rot).T+np.asarray(c, float); r = .029*(1-np.abs(t)**1.8)**.7*(1+.10*np.sign(np.sin(t*15))*np.abs(np.sin(t*15))**.5)+.004; b.tube(P, r*s, mat, 12, glow=np.array(srgb('#b9742f')[:3])*(rng.uniform(.8, 1.15) if rng is not None else 1))
 
 # ------------------------------------------------------------------ light for actors
 def rig(target, cam, src, k=1.0, key=(80, 5600), fill=(14, 6500), rim=(50, 3200), ref=5000, size=(1.2, 1.5), dist=1.9, side=None, up=.55, col='SET_ACTOR_LIGHT'):
@@ -224,6 +252,6 @@ def rig(target, cam, src, k=1.0, key=(80, 5600), fill=(14, 6500), rim=(50, 3200)
     C = bpy.data.collections.get(col) or bpy.data.collections.new(col); sc = bpy.context.scene
     if col not in sc.collection.children: sc.collection.children.link(C)
     for o in list(C.objects): bpy.data.objects.remove(o)
-    T_ = Vector(target); a = Vector(cam)-T_; a.z = 0; a.normalize(); r = Vector((-a.y, a.x, 0)); s = Vector(src)-T_; s.z = 0; sg = side or (1 if s.dot(r) >= 0 else -1); r = r*sg; f = max(-.2, min(1, s.normalized().dot(a))) if s.length > .01 else .5; th = math.radians(56-14*max(0, f))
+    T_ = Vector(target); a = Vector(cam)-T_; a.z = 0; a.normalize(); r = Vector((-a.y, a.x, 0)); s = Vector(src)-T_; s.z = 0; sg = side or (1 if s.dot(r) >= 0 else -1); r = r*sg; f = max(-.2, min(1, s.normalized().dot(a))) if s.length > .01 else .5; th = math.radians(62-14*max(0, f))
     kd = a*math.cos(th)+r*math.sin(th); K = area(C, T_+kd*dist+Vector((0, 0, up)), T_, size[0], size[1], key[0]*k, wb(key[1], ref), 'key'); F = area(C, T_+(a*.85-r*.6)*2.4+Vector((0, 0, .5)), T_, 2.6, 2.0, fill[0]*k, wb(fill[1], ref), 'fill', False)
     B = area(C, T_+(-a*1.15-r*.75)*1.7+Vector((0, 0, .95)), T_, .5, .7, rim[0]*k, wb(rim[1], ref), 'rim', False); return [K, F, B]
