@@ -161,7 +161,11 @@
      "mark": "gast",
      "pose": "handy_schauen",
      "emotion": "neutral",
-     "look": "hand",
+     "look": [
+      0.05,
+      0.6,
+      -0.15
+     ],
      "prop": {
       "kind": "handy",
       "hand": "R",
@@ -177,10 +181,14 @@
      "beats": [
       {
        "line": "l1",
-       "word": 5,
+       "word": 4,
        "pose": "",
-       "emotion": "schmunzelt",
-       "look": "hand"
+       "emotion": "strahlt",
+       "look": [
+        0.05,
+        0.6,
+        -0.15
+       ]
       }
      ]
     }
@@ -197,17 +205,17 @@
    "note": "Ruth, um die 70, im Mantel, ganz nah. Das Handy klingelt in ihrer Hand, und sie lächelt. Hintergrund völlig unscharf: Der Ort darf NICHT erkennbar sein, kein Schreibtisch, keine zweite Person im Bild.",
    "kamera": [
     [
-     0.55,
+     0.3,
      0.12,
-     1.2
+     1.1
     ],
     [
      -0.33,
-     -0.9,
+     -0.92,
      1.08
     ],
-    0.52,
-    2.8
+    0.58,
+    2.0
    ]
   },
   {
@@ -692,16 +700,16 @@
    "note": "Die Auflösung in einem Bild: Ruth mit Handy am Ohr sitzt genau an diesem Schreibtisch, ihr gegenüber der echte Herr Sandner, zwischen ihnen Namensschild und blaue Tasse. Kamera zieht auf.",
    "kamera": [
     [
-     -1.95,
-     -1.55,
-     1.5
+     0.95,
+     1.75,
+     1.62
     ],
     [
-     -0.06,
-     -0.24,
+     -0.33,
+     -0.45,
      0.95
     ],
-    2.09,
+    1.75,
     5.6
    ]
   },
@@ -830,17 +838,49 @@
        "kind": "tasse",
        "hand": "tisch",
        "at": [
-        -0.12,
-        0.62
+        -0.25,
+        0.44
        ],
        "data": {
         "farbe": "blau"
+       }
+      },
+      {
+       "kind": "handy",
+       "hand": "tisch",
+       "flach": 1,
+       "at": [
+        -0.03,
+        0.6
+       ],
+       "dreh": 170,
+       "graphic": {
+        "kind": "anruf",
+        "data": {
+         "name": "Meine Bank",
+         "zeit": "01:31",
+         "status": "Lautsprecher an"
+        }
        }
       }
      ]
     }
    ],
-   "note": "Der echte Sandner beugt sich zum Handy und spricht höflich mit seinem Doppelgänger. Die blaue Tasse steht vor ihm."
+   "note": "Der echte Sandner beugt sich zum Handy und spricht höflich mit seinem Doppelgänger. Die blaue Tasse steht vor ihm.",
+   "kamera": [
+    [
+     -0.45,
+     -0.75,
+     1.38
+    ],
+    [
+     0.02,
+     0.62,
+     0.98
+    ],
+    0.98,
+    4
+   ]
   },
   {
    "id": "s18",
@@ -938,13 +978,13 @@
    "note": "Sandner sagt Ruth in einem Satz, worauf es ankommt. Das Handy liegt still auf dem Tisch.",
    "kamera": [
     [
-     -1.45,
-     -1.75,
-     1.5
+     -1.15,
+     -2.05,
+     1.52
     ],
     [
-     -0.1,
-     0.15,
+     -0.12,
+     0.1,
      1.05
     ],
     1.55,
@@ -1024,7 +1064,11 @@
        "word": 4,
        "pose": "",
        "emotion": "strahlt",
-       "look": "hand"
+       "look": [
+        0.05,
+        0.6,
+        -0.15
+       ]
       }
      ]
     }
@@ -1033,17 +1077,17 @@
    "partner": "chef",
    "kamera": [
     [
-     0.35,
-     0.42,
-     1.24
+     0.28,
+     0.18,
+     1.13
     ],
     [
-     -0.34,
-     -0.95,
+     -0.33,
+     -0.92,
      1.05
     ],
-    0.72,
-    2.8
+    0.64,
+    2.0
    ]
   }
  ]
