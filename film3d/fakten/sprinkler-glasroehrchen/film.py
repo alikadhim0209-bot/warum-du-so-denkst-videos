@@ -1,6 +1,7 @@
 """Sprinkler: a small glass bulb holds the water back. Sprinkler units: 1 = 1 cm, origin = centre of the valve seat, z up."""
 from kern import *
 import kern, bpy
+import os
 from mathutils import Vector, Matrix, Euler, noise
 pi = math.pi
 # ================================================================= tools
@@ -68,7 +69,7 @@ stahl_schnitt = lambda: mat('stahl_schnitt', '#8f9ba6', .38, .55, relief=.08, ko
 glas = lambda: klar('glas_k', '#f4fcff', glanz=.07, rand=.95, rfarbe='#9fc4d2', exp=.3)
 wasser = lambda: klar('wasser_k', '#7cc9ff', .62, '#1387e8', glanz=.06, rand=.6, leucht=.22, exp=.3)
 strahl_m = lambda: klar('strahl_k', '#a9e0ff', .42, '#3fa9f5', glanz=.10, rand=.95, leucht=.25, exp=.4, rfarbe='#2b86d8')
-tropfen_m = lambda: klar('tropfen_k', '#dff4ff', .55, '#c4e9ff', glanz=.16, rand=1., leucht=.55, exp=.45, rfarbe='#1f74c8')
+tropfen_m = lambda: klar('tropfen_k', '#d3efff', .34, '#9fdcff', glanz=.16, rand=1., leucht=.5, exp=.45, rfarbe='#1f74c8')
 rot = lambda: klar('rot_k', '#ff2a22', .72, '#ee0d12', glanz=.03, rand=.35, leucht=.45, exp=.3)
 luft_m = lambda: _blase()
 def _blase():
@@ -144,7 +145,7 @@ def strahl(f0, dauer=8, z0=3.2, z1=-3.3, r=.56, m=None, n=64, k=60, unten=None, 
 def wurf(R0=1.45, z0=-3.6, v=.33, g=.0125, hoch=.0):
     """ballistic path of the spray: radius and height after tau frames"""
     return (lambda tau, k=1.: R0+v*k*tau), (lambda tau, k=1.: z0+hoch*tau-g*tau*tau/2)
-def film(f0, z=-3.47, R=1.45, zacken=12, m=None, tau=9., v=.33, g=.0125, wachs=7):
+def film(f0, z=-3.47, R=1.45, zacken=12, m=None, tau=5., v=.33, g=.0125, wachs=7):
     """thin sheet over the deflector that leaves the edge in fingers between the teeth"""
     n = zacken*20; k = 34; A = np.linspace(0, 2*pi, n, endpoint=False); o = netz([[(math.cos(a)*(.3+j*.1), math.sin(a)*(.3+j*.1), z) for a in A] for j in range(k)], m or strahl_m(), False, 'film', 80); rz, zz_ = wurf(R, z, v, g)
     def neu(f):
@@ -152,7 +153,7 @@ def film(f0, z=-3.47, R=1.45, zacken=12, m=None, tau=9., v=.33, g=.0125, wachs=7
         t = np.clip((r-R)/v, 0, None); z_ = z+.07-.10*np.clip(r/R, 0, 1)**2-g*t*t/2+.028*np.sin(r*9-f*1.5+2*np.sin(3*A)[None])*np.clip(r/R, .3, 1)+.03*np.cos(zacken*A+pi)[None]*np.clip(r-R*.7, 0, .8)
         o.data.vertices.foreach_set('co', np.stack([r*np.cos(A)[None], r*np.sin(A)[None], z_], 2).reshape(-1).astype('f4')); o.data.update(); o.hide_render = f < f0
     jedesbild(neu); return o
-def regen(n, f0, z=-3.55, R=1.45, zacken=12, v=.33, g=.0125, leben=26, gr=.075, m=None, seed=1, streu=.35, lang=1.7, eintakt=0., boden=None, zentren=((0, 0, 0),), stopp=None):
+def regen(n, f0, z=-3.55, R=1.45, zacken=12, v=.33, g=.0125, leben=26, gr=.075, m=None, seed=1, streu=.35, lang=1.7, eintakt=0., boden=None, zentren=((0, 0, 0),), stopp=None, grenze=None):
     """drops thrown off the deflector: umbrella of ballistic drops; several umbrellas (zentren) in one mesh"""
     rg = np.random.RandomState(seed); C = np.array(zentren, float); ci = np.arange(n) % len(C); a = (rg.randint(0, zacken, n)+.5)*2*pi/zacken+rg.normal(0, .075, n); kv = np.clip(rg.normal(.85, streu*.5, n), .12, 1.4); ph = rg.uniform(0, 1, n); s = gr*rg.uniform(.45, 1.25, n); hz = rg.normal(0, .02, n)*v/.33; d = np.stack([np.cos(a), np.sin(a), 0*a], 1)
     p = kugel(1, (0, 0, 0), sub=2)
@@ -161,6 +162,7 @@ def regen(n, f0, z=-3.55, R=1.45, zacken=12, v=.33, g=.0125, leben=26, gr=.075, 
         if stopp is not None: ok &= (f-tau) < stopp
         r = R*.93+v*kv*tau; zz = z+hz*tau-g*tau*tau/2; P = d*r[:, None]; P[:, 2] = zz; V = d*(v*kv)[:, None]; V[:, 2] = hz-g*tau; sp = np.linalg.norm(V, axis=1)/v
         if boden is not None: ok &= zz > boden
+        if grenze is not None: ok &= (np.abs(P[:, 0]) < grenze[0]) & (P[:, 1] > grenze[1])
         S = s*ok*np.clip(tau/2, 0, 1); return P+C[ci], richt(V), np.stack([S, S, S*(1+(lang-1)*np.clip(sp, .3, 2.2))], 1)
     return schwarm(p, n, fn, m or tropfen_m(), 'regen')
 def flamme_m():
@@ -173,13 +175,13 @@ def feuer(loc, hoehe=.32, r=.10, n=9, staerke=lambda f: 1., seed=1, licht=6.):
     """tongues of flame, height follows staerke(f)"""
     rg = random.Random(seed); K = 22; N = 18; A = np.linspace(0, 2*pi, N, endpoint=False); U = np.linspace(0, 1, K); P = []; F = []; H = []
     for i in range(n): F += [(i*K*N+j*N+q, i*K*N+j*N+(q+1) % N, i*K*N+(j+1)*N+(q+1) % N, i*K*N+(j+1)*N+q) for j in range(K-1) for q in range(N)]; H += [u for u in U for _ in range(N)]
-    Q = [((0, 0) if i == 0 else (r*.75*math.cos(i*2.4), r*.75*math.sin(i*2.4)), rg.uniform(.55, .85) if i else 1., rg.uniform(0, 9), rg.uniform(.75, 1.1)) for i in range(n)]; o = kern._mesh('feuer', [(0, 0, 0)]*(n*K*N), F, None); o.data.materials.append(flamme_m()); at = o.data.attributes.new('h', 'FLOAT', 'POINT'); at.data.foreach_set('value', H); o.location = loc
+    Q = [((0, 0) if i == 0 else (r*.80*math.cos(i*2.4), r*.80*math.sin(i*2.4)), (.92, .55, .72, .45)[i % 4]*rg.uniform(.9, 1.1) if i else 1., rg.uniform(0, 9), rg.uniform(.75, 1.1)) for i in range(n)]; o = kern._mesh('feuer', [(0, 0, 0)]*(n*K*N), F, None); o.data.materials.append(flamme_m()); at = o.data.attributes.new('h', 'FLOAT', 'POINT'); at.data.foreach_set('value', H); o.location = loc
     me0 = o.data
     l = bpy.data.lights.new('feuerlicht', 'POINT'); l.color = (1, .55, .2); l.shadow_soft_size = r; lo = bpy.data.objects.new('feuerlicht', l); bpy.context.scene.collection.objects.link(lo); lo.location = Vector(loc)+Vector((0, 0, hoehe*.6))
     def neu(f):
         s = staerke(f); X = []
         for (x, y), h, ph, w in Q:
-            hh = hoehe*h*s*(1+.22*math.sin(f*.55+ph*3)+.13*math.sin(f*1.13+ph)); b = r*.62*w*(.35+.65*min(1, s*1.3))*(1 if s > .02 else 0); prof = np.sqrt(np.clip(U*6, 0, 1))*(1-U)**.85*(1+.5*np.sin(U*3)); sw = U**1.4
+            hh = hoehe*h*s*(1+.22*math.sin(f*.55+ph*3)+.13*math.sin(f*1.13+ph)); b = r*.47*w*(.35+.65*min(1, s*1.3))*(1 if s > .02 else 0); prof = np.sqrt(np.clip(U*6, 0, 1))*(1-U)**.95*(1+.75*np.sin(U*2.9)); sw = U**1.4
             dx = r*sw*(.75*np.sin(U*5-f*.62+ph)+.4*np.sin(U*9-f*1.05+ph*2)); dy = r*sw*(.6*np.cos(U*4.4-f*.57+ph*1.7)); zu = 1-.75*U*.6
             rr = (b*prof)[:, None]*(1+.16*np.sin(3*A[None]+U[:, None]*7-f*.7+ph)); X.append(np.stack([(x*zu+dx)[:, None]+rr*np.cos(A)[None], (y*zu+dy)[:, None]+rr*np.sin(A)[None], np.repeat((U*hh)[:, None], N, 1)], 2))
         o.data.vertices.foreach_set('co', np.array(X).reshape(-1).astype('f4')); o.data.update(); o.hide_render = s <= .02; l.energy = licht*s*(1+.18*math.sin(f*1.3)+.12*math.sin(f*2.1+1))
@@ -201,7 +203,7 @@ def splitter(loc, f0, m=None, n=46, seed=3, riss=7, kraft=1.):
             k = G[j, i]; c = [(j, i), (j, i+1), (j+1, i+1), (j+1, i)]; F.append([pt(k, a, b, 0) for a, b in c]); F.append([pt(k, a, b, 1) for a, b in c][::-1])
             for (a, b), nb in (((c[0], c[1]), G[j-1, i] if j else -1), ((c[1], c[2]), G[j, (i+1) % NA]), ((c[2], c[3]), G[j+1, i] if j+2 < NZ else -1), ((c[3], c[0]), G[j, i-1])):
                 if nb != k: F.append([pt(k, *a, 0), pt(k, *a, 1), pt(k, *b, 1), pt(k, *b, 0)])
-    V = np.array(V); own = np.array(own); o = kern._mesh('splitter', V, F, m or klar('scherbe', '#e4f6ff', .22, '#dff3ff', glanz=.28, rand=1., leucht=.25, rfarbe='#7fb4cc', exp=.5), False); o.location = loc; d = o.data; C = np.array([V[own == k].mean(0) if (own == k).any() else (0, 0, 0) for k in range(n)]); aus = C.copy(); aus[:, 2] = (C[:, 2]-1.)*.35; aus[:, :2] /= np.linalg.norm(aus[:, :2], axis=1)[:, None]+.03; vel = aus*rg.uniform(.7, 1.5, n)[:, None]+rg.normal(0, .18, (n, 3)); ax = rg.normal(0, 1, (n, 3)); om = rg.uniform(.6, 2.2, n)
+    V = np.array(V); own = np.array(own); o = kern._mesh('splitter', V, F, m or klar('scherbe', '#f2fbff', .13, '#dff3ff', glanz=.28, rand=1., leucht=.25, rfarbe='#7fb4cc', exp=.5), False); o.location = loc; d = o.data; C = np.array([V[own == k].mean(0) if (own == k).any() else (0, 0, 0) for k in range(n)]); aus = C.copy(); aus[:, 2] = (C[:, 2]-1.)*.35; aus[:, :2] /= np.linalg.norm(aus[:, :2], axis=1)[:, None]+.03; vel = aus*rg.uniform(.7, 1.5, n)[:, None]+rg.normal(0, .18, (n, 3)); ax = rg.normal(0, 1, (n, 3)); om = rg.uniform(.6, 2.2, n)
     if len(d.vertices) != len(V): raise RuntimeError('splitter')
     def neu(f):
         q = f-f0; sp = .010*rampe(f, f0-riss, f0-1); e = kraft*(1.25*(1-math.exp(-max(0, q)/2.6))+.040*max(0, q)); X = V+(C*np.array([1, 1, .25])*sp*4)[own]
@@ -263,7 +265,7 @@ def s6(t):          # heat: the liquid swells, the bubble is squeezed away, then
     kamera([(1, (.9, -3.5, -1.0), (0, 0, -1.25)), (t.N, (-.35, -3.0, -1.35), (0, 0, -1.40))], 60, fstop=.28, scharf=(0, -.2, -1.4))
 def hitze_m():
     if 'hitze' in kern._M: return kern._M['hitze']
-    m = bpy.data.materials.new('hitze'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); n = nt.nodes.new; L = nt.links.new; out = n('ShaderNodeOutputMaterial'); at = n('ShaderNodeAttribute'); at.attribute_name = 'h'; em = n('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb('#ff6a08'), 1); em.inputs[1].default_value = 1.3; tr = n('ShaderNodeBsdfTransparent'); mx = n('ShaderNodeMixShader'); L(at.outputs['Fac'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); kern._M['hitze'] = m; return m
+    m = bpy.data.materials.new('hitze'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); n = nt.nodes.new; L = nt.links.new; out = n('ShaderNodeOutputMaterial'); at = n('ShaderNodeAttribute'); at.attribute_name = 'h'; em = n('ShaderNodeEmission'); em.inputs[0].default_value = (*rgb('#ff7d1a'), 1); em.inputs[1].default_value = 1.35; tr = n('ShaderNodeBsdfTransparent'); mx = n('ShaderNodeMixShader'); L(at.outputs['Fac'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); kern._M['hitze'] = m; return m
 def _hitze(t, pfad, b=.1, seed=1, f0=-99, dauer=10, tempo=.35, n=70, stark=.95):
     """ribbon of hot air that flows along a path: soft edges, stripes running with the flow; its front starts at frame f0"""
     P = [Vector(p) for p in pfad]; Q = []
@@ -300,17 +302,17 @@ def s7(t):          # the thermometer reaches 68, the glass bursts
     S = gruppe(D['stopfenteile']); key(S, 'location', [(1, (0, 0, 0)), (p, (0, 0, 0))]+[(p+i, (.01*(-1)**i, 0, -.006*i)) for i in range(1, t.N-p, 1)], 'linear')
     kamera([(1, (-.3, -15.6, -.7), (-.78, 0, -1.05)), (p-2, (-.6, -14.4, -.9), (-.78, 0, -1.10)), (p+3, (-.3, -11.4, -1.2), (-.10, 0, -1.25)), (t.N, (.5, -9.8, -1.5), (0, 0, -1.45))], 60)
 def s8(t):          # plug tumbles out, the jet follows
-    studio(s=3.4, mitte=(0, 0, -1.4)); fl, w = t.wort('fliegt'), t.wort('Wasser'); D = sprinkler(0., amp=False); S = gruppe(D['stopfenteile'], (0, 0, -.2)); f = fl-2
-    key(S, 'location', [(1, (0, 0, -.2)), (f, (0, 0, -.2)), (f+3, (.05, -.15, -.75)), (f+8, (.25, -.8, -1.5)), (f+15, (.75, -2.0, -2.7)), (f+24, (1.7, -3.8, -5.6)), (f+32, (2.6, -5.6, -9.5))], 'linear'); key(S, 'rotation_euler', [(1, (0, 0, 0)), (f, (0, 0, 0)), (f+30, (9.5, 3.5, 2.))], 'linear')
+    studio(s=3.4, mitte=(0, 0, -1.4)); fl, w = t.wort('fliegt'), t.wort('Wasser'); D = sprinkler(0., amp=False); S = gruppe(D['stopfenteile'], (0, 0, -.2)); f = fl
+    key(S, 'location', [(1, (0, 0, -.2)), (f, (0, 0, -.2)), (f+3, (.05, -.15, -.75)), (f+8, (.25, -.8, -1.4)), (f+16, (.75, -2.0, -2.6)), (f+25, (1.7, -3.8, -5.4)), (f+33, (2.6, -5.6, -9.5))], 'linear'); key(S, 'rotation_euler', [(1, (0, 0, 0)), (f, (0, 0, 0)), (f+30, (9.5, 3.5, 2.))], 'linear')
     st = zyl(.6, 4.2, (0, 0, 2.4), wasser(), kante=.002); halbieren([st], .03, wasser_schnitt())
-    b = kugel(.61, (0, .0, .28), wasser(), (1, 1, .2)); key(b, 'scale', [(1, (1, 1, .2)), (f, (1, 1, .2)), (w-2, (1, 1, .9)), (w, (1, 1, 1.2)), (w+4, (.5, .5, .5))])
-    strahl(w-1, 6, .4, -3.36); film(w+5); regen(420, w+5, seed=3)
+    b = kugel(.61, (0, .0, .28), wasser(), (1, 1, .2)); key(b, 'scale', [(1, (1, 1, .2)), (f, (1, 1, .2)), (w-6, (1, 1, .55)), (w-3, (.96, .96, .9)), (w, (.4, .4, .4))])
+    strahl(w-4, 6, .4, -3.36); film(w+2); regen(1100, w+2, seed=3, gr=.06, lang=2.2)
     rg = np.random.RandomState(8); n = 40; a = rg.uniform(0, 2*pi, n); v = rg.uniform(.02, .07, n); f1 = rg.randint(f, w+8, n); s = rg.uniform(.03, .08, n)
     def fn(q): tau = np.clip(q-f1, 0, 99); P = np.stack([(.55+v*tau)*np.cos(a), (.55+v*tau)*np.sin(a), -.1-.02*tau-.009*tau**2], 1); return P, richt(np.stack([v*np.cos(a), v*np.sin(a), -.02-.018*tau], 1)), np.stack([s, s, s*1.7], 1)*(tau > 0)[:, None]
     schwarm(kugel(1, sub=2), n, fn, tropfen_m())
     kamera([(1, (2.6, -10.2, 1.4), (0, 0, -.35)), (f+4, (2.0, -10.6, .8), (.1, 0, -.9)), (w+8, (.6, -12.2, -.6), (0, 0, -1.7)), (t.N, (-.8, -13.2, -.8), (0, 0, -2.0))], 60)
 def s9(t):          # the deflector turns the jet into rain
-    studio('#1a86cf', '#86cdf2', s=4.5, mitte=(0, 0, -3)); tl, r = t.wort('Teller'), t.wort('Regen'); D = sprinkler(amp=False, stopfen=False); strahl(tl-8, 8, .3, -3.36); film(tl, wachs=8); regen(2300, tl+2, seed=4, leben=30, gr=.10, streu=.5)
+    studio('#1a86cf', '#86cdf2', s=4.5, mitte=(0, 0, -3)); tl, r = t.wort('Teller'), t.wort('Regen'); D = sprinkler(amp=False, stopfen=False); strahl(tl-8, 8, .3, -3.36); film(tl, wachs=8); regen(3200, tl+2, seed=4, leben=30, gr=.068, streu=.55, lang=2.4)
     kamera([(1, (1.5, -8.0, .8), (0, 0, -2.75)), (tl+2, (1.2, -8.2, -.6), (0, 0, -3.0)), (r, (.6, -13, -3.0), (0, 0, -3.3)), (t.N, (-.4, -18.5, -5.0), (0, 0, -4.0))], 60)
 # ----------------------------------------------------------------- the doll's house hotel (1 = 10 cm)
 RB, RH, RT = 3.0, 2.95, 2.5
@@ -370,23 +372,23 @@ def nass(z0fn, x0, x1, y0, y1, m=None, hz=.05, n=40):
     jedesbild(neu); return o
 def schwall(f0, x0, x1, z0, y0=-RT/2, dauer=9, tief=.09, weit=1.5):
     """water that spills over the front edge of a floor and runs over the ground"""
-    K = 34; N = 60; xx = np.linspace(x0, x1, N); o = kern._mesh('schwall', [(0, 0, 0)]*(K*N), [(j*N+i, j*N+i+1, (j+1)*N+i+1, (j+1)*N+i) for j in range(K-1) for i in range(N-1)], strahl_m()); fall = z0-tief
+    K = 34; N = 60; xx = np.linspace(x0, x1, N); o = kern._mesh('schwall', [(0, 0, 0)]*(K*N), [(j*N+i, j*N+i+1, (j+1)*N+i+1, (j+1)*N+i) for j in range(K-1) for i in range(N-1)], strahl_m()); fall = z0-tief; xm = (x0+x1)/2; rand = 1. if x1-x0 < 4 else .0
     def neu(f):
         w = max(.001, min(1, (f-f0)/dauer))**.8; rnd = 1+.16*np.sin(xx*2.3+1)+.10*np.sin(xx*5.1+f*.4); L_ = (fall*1.15+weit)*w*rnd; s = np.linspace(0, 1, K)[:, None]*L_[None]; hinaus = .34*np.clip(s/(fall*1.15), 0, 1)**.55; y = y0-hinaus-np.clip(s-fall*1.15, 0, None); z = np.where(s < fall*1.15, z0-fall*(s/(fall*1.15))**1.7, tief)+.045*np.sin(xx[None]*7+s*5-f*1.1)+.03*np.sin(xx[None]*15-s*8+f*1.5); e = np.clip((L_[None]-s)/.18, 0, 1); z = np.where(s > fall*1.15, .02+(z-.02)*np.sqrt(e), z)
-        o.data.vertices.foreach_set('co', np.stack([np.repeat(xx[None], K, 0), y, z], 2).reshape(-1).astype('f4')); o.data.update(); o.hide_render = f < f0
+        o.data.vertices.foreach_set('co', np.stack([xm+(xx[None]-xm)*(1+rand*(.16*np.sin(s*6-f*.8)+.10*np.sin(s*13-f*1.3+1)-.30*np.clip(s/(fall*1.15), 0, 1))), y, z], 2).reshape(-1).astype('f4')); o.data.update(); o.hide_render = f < f0
     jedesbild(neu); return o
 def _hauslicht():
     studio(s=8, mitte=(0, 0, 4.4), key=.8); from common import area
     a = area(Vector((0, -13, 6)), Vector((0, 0, 4.4)), 6, 900, (1, .97, .92), 'front'); a.visible_camera = False
 def s10(t):         # film version: every sprinkler in the hotel goes off
     _hauslicht(); d, h = t.wort('duscht'), t.wort('Hotel'); P = haus(lambda f: 1.-.45*rampe(f, d+4, t.N), [True]*9)
-    regen(1500, d, z=0, R=.17, v=.085, g=.0105, leben=22, gr=.030, zentren=[(x, y, z-.46) for x, y, z in P], boden=-2.05, streu=.7, lang=2.6, seed=6)
+    regen(2600, d, z=0, R=.17, v=.085, g=.0105, leben=22, gr=.021, grenze=(1.36, -.90), zentren=[(x, y, z-.46) for x, y, z in P], boden=-2.05, streu=.7, lang=3.0, seed=6)
     for j in range(3): nass(lambda f, j=j: None if f < d+5 else j*RH+.14+.30*rampe(f, d+5, h+4), -1.5*RB+.09, 1.5*RB-.09, -RT/2-.02, RT/2-.12, hz=.035, n=60)
     schwall(h-3, -1.5*RB, 1.5*RB, .40); schwall(h+1, -.9*RB, -.55*RB, RH+.42, dauer=14, tief=.05, weit=.1); schwall(h-1, .75*RB, 1.2*RB, 2*RH+.42, dauer=16, tief=.05, weit=.1)
     kamera([(1, (.5, -13.5, 4.6), (-.2, 0, 4.35)), (d+2, (.6, -17, 4.8), (0, 0, 4.4)), (d+13, (1.6, -31, 5.6), (0, 0, 4.15)), (t.N, (.9, -32.5, 5.6), (0, 0, 4.05))], 60)
 def s11(t):         # reality: only the one above the fire
     _hauslicht(); e, f_ = t.wort('eine'), t.wort('Feuer'); sp = t.wort('sprüht')+2; P = haus(lambda f: 1.-.72*rampe(f, sp+8, f_)-.28*rampe(f, f_, f_+11), [k == 4 for k in range(9)])
-    regen(520, sp, z=0, R=.17, v=.080, g=.0105, leben=22, gr=.030, zentren=[(P[4][0], P[4][1], P[4][2]-.46)], boden=-2.05, streu=.75, lang=2.6, seed=6)
+    regen(900, sp, z=0, R=.17, v=.080, g=.0105, leben=22, gr=.021, grenze=(1.36, -.90), zentren=[(P[4][0], P[4][1], P[4][2]-.46)], boden=-2.05, streu=.75, lang=3.0, seed=6)
     nass(lambda f: None if f < sp+14 else RH+.12+.05*rampe(f, sp+14, t.N), -.5*RB+.09, .5*RB-.09, -RT/2, RT/2-.12, hz=.015); dampf((-1.0, -.75, RH+.9), f_-6, t.N)
     kamera([(1, (-.9, -32, 5.6), (0, 0, 4.1)), (sp, (-.5, -29, 5.4), (0, 0, 4.15)), (f_+2, (.1, -13.0, 4.7), (-.15, 0, 4.25)), (t.N, (.2, -11.4, 4.6), (-.2, 0, 4.2))], 60)
 def dampf(loc, f0, f1, n=26, gr=.16, hoch=.055, seed=2):
@@ -395,3 +397,134 @@ def dampf(loc, f0, f1, n=26, gr=.16, hoch=.055, seed=2):
     nt = m.node_tree; k = nt.nodes['koerper']; lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = .34; mr.inputs['To Max'].default_value = 0.; nt.links.new(lw.outputs['Facing'], mr.inputs['Value']); nt.links.new(mr.outputs[0], k.inputs[0])
     def fn(f): zy = np.floor((f-f0)/leb-ph*.8); u = (f-f0)/leb-ph*.8-zy; ok = (f >= f0) & (zy >= 0); r = gr*(.5+1.6*u); P = np.stack([r*np.cos(a+u*2), r*np.sin(a+u*2), hoch*leb*u], 1)+np.array(loc); return P, None, s*ok*(.5+1.7*u)*np.clip((1-u)*4, 0, 1)
     o = schwarm(kugel(1, sub=3), n, fn, m, 'dampf'); o.visible_shadow = False; return o
+# ----------------------------------------------------------------- the hotel room (metres)
+HD = 2.16; SPR = Vector((0, 0, HD)); SK = .024                  # ceiling height, sprinkler position, sprinkler scale
+AUF = Vector((-.66, .0, -2.42))                                   # where the hook rests on the frame arm (sprinkler units)
+def _raum(lampe=True):
+    """ceiling, back wall with panelling, headboard, lamp, picture: simple and bright"""
+    from common import hdri, area
+    w = hdri('monochrome_studio_02_1k.hdr', .45, 30); wa = mat('wand', '#8fc7d6', .85, relief=.05, korn=20); ws = mat('weiss', '#fbfaf6', .55)
+    box((7, 6.4, .1), (0, -.7, HD+.05), mat('zimmerdecke', '#fdfcf8', .9), 0); box((7, .1, 3), (0, 1.75, HD-1.5), wa, 0); box((7, .06, .12), (0, 1.68, HD-.06), ws, .02); box((7, .03, .05), (0, 1.69, HD-.16), ws, .01); box((.1, 6, 3), (-2.3, 0, HD-1.5), wa, 0)
+    ho = mat('kopfteil', '#8c5a34', .5, relief=.2, korn=8, fleck=.4); box((1.9, .09, 1.0), (.95, 1.62, .72), ho, .03)
+    for i in range(5): box((.34, .06, .74), (.27+i*.36, 1.58, .74), mat('polster', '#d9674a', .85, relief=.2, korn=60), .05)
+    box((1.8, 2., .5), (.95, .6, .28), mat('bettdecke', '#fbfbf9', .85, relief=.2, korn=3), .12); 
+    if lampe: box((.46, .40, .52), (-.42, 1.45, .26), ho, .02); zyl(.022, .34, (-.42, 1.45, .69), messing()); dreh([(.16, .82), (.10, 1.08), (.095, 1.08), (.155, .82)], mat('schirm', '#ffe9bd', .6, leucht=1.2), 48, loc=(-.42, 1.45, 0))
+    else: box((7, .05, .16), (0, 1.69, .08), ws, .012); [box((.62, .03, .62), (-1.75+.78*i, 1.70, .52), wa, .02) for i in range(3)]; box((7, .04, .05), (0, 1.69, .92), ws, .012)
+    box((.60, .035, .44), (.85, 1.68, 1.62), mat('rahmen', '#5a3b24', .4), .01); box((.50, .02, .34), (.85, 1.655, 1.62), mat('bild', '#f5b545', .7), 0); kugel(.075, (.76, 1.645, 1.64), mat('sonne', '#e2553f', .7), (1, .1, 1)); kugel(.2, (.95, 1.645, 1.47), mat('huegel', '#2d7f8c', .7), (1, .05, .3))
+    box((7, 6.4, .1), (0, -.7, -.05), mat('teppich', '#c9b79c', .95, relief=.4, korn=60), 0)
+    a = area(Vector((-2.0, -1.5, 1.75)), Vector((0, 0, 1.75)), 1.1, 40, (1, .96, .90), 'fenster'); b = area(Vector((1.7, -1.2, .7)), Vector((0, 0, 2.0)), 1.2, 6, (.92, .96, 1), 'fuell'); c = area(Vector((.6, 1.1, 2.0)), Vector((0, 0, 1.9)), .6, 8, (1, .9, .75), 'kante'); d = area(Vector((0, -.6, .15)), Vector((0, .3, 3)), 2.4, 15, (1, .97, .93), 'decke')
+    for q in (a, b, c, d): q.visible_camera = False
+def hemd_m(nass_=False):
+    n = 'hemd_nass' if nass_ else 'hemd'
+    if n in kern._M: return kern._M[n]
+    m = mat(n, '#3b78bd' if nass_ else '#6fb0ea', .42 if nass_ else .85, lack=.12 if nass_ else 0.); nt = m.node_tree; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); N_ = nt.nodes.new; L = nt.links.new
+    tc = N_('ShaderNodeAttribute'); tc.attribute_name = 'bahn'; a = N_('ShaderNodeMath'); a.operation = 'PINGPONG'; a.inputs[1].default_value = .0055; r = N_('ShaderNodeMapRange'); r.inputs['From Min'].default_value = .0009; r.inputs['From Max'].default_value = .0014; mx = N_('ShaderNodeMix'); mx.data_type = 'RGBA'; c = [q for q in mx.inputs if q.type == 'RGBA']; c[0].default_value = (*rgb('#9cc4ea' if nass_ else '#f4f9ff'), 1); c[1].default_value = (*rgb('#3b78bd' if nass_ else '#6fb0ea'), 1)   # fine white stripes
+    L(tc.outputs['Fac'], a.inputs[0]); L(a.outputs[0], r.inputs['Value']); L(r.outputs[0], mx.inputs[0]); L(next(q for q in mx.outputs if q.type == 'RGBA'), p.inputs['Base Color'])
+    if not nass_: p.inputs['Sheen Weight'].default_value = .25
+    return m
+def bahn(o, werte):
+    """cloth coordinate across the stripes, one value per vertex (metres)"""
+    a = o.data.attributes.new('bahn', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.asarray(werte, 'f4')); return o
+def hemd(nass_=False):
+    """long-sleeved shirt with collar, placket and buttons on a wooden hanger; origin = the point of the hook that rests on the sprinkler. returns (group, [cloth objects])"""
+    k = SK; H = haken(lang=2.35); H.scale = (k,)*3; T = [H]; zb = -(1.85+(1.85+.17)*2.35)*k; m = hemd_m(nass_); hz = mat('buegel', '#a8662f', .38, relief=.12, korn=22, fleck=.4, lack=.4)
+    sch = lambda x: zb-.012-.40*abs(x)-.55*max(0, abs(x)-.05)**2                # shoulder line of the hanger
+    bg = leiste([(x, sch(x)-.012) for x in np.linspace(-.205, .205, 15)], .030, .022, hz, 'buegel', .7); hu = dreh([(0, zb-.004), (.009, zb-.004), (.010, zb+.004), (.006, zb+.012), (0, zb+.012)], messing(), 32, 'huelse'); T += [bg, hu]
+    N, K = 220, 90; A = np.linspace(0, 2*pi, N, endpoint=False); L = .78; eng = 1. if not nass_ else .86; rg = np.random.RandomState(3); ph = rg.uniform(0, 6, 12)
+    def koerper(a, v):
+        c, s = np.cos(a), np.sin(a); w = .212+.036*np.clip(v/.16, 0, 1)-.010*np.sin(v*pi)+.012*v; w = w*(eng+(1-eng)*np.clip(1-v*5, 0, 1)); x = w*np.sign(c)*np.abs(c)**.75; d = .019+(.058 if not nass_ else .036)*np.clip(v/.30, 0, 1)**.8; y = d*np.sign(s)*np.abs(s)**.8
+        z0 = zb-.004-.40*np.sqrt(x*x+.0004)-.55*np.clip(np.abs(x)-.05, 0, None)**2; hals = np.clip(1-(x/.070)**2, 0, 1)**.5; z0 = z0-hals*np.where(s < 0, .072, .012)*np.clip(1-v*1.0, 0, 1); z = z0+(zb-L-z0)*v
+        f = np.clip(v*2.4, 0, 1); st = 1.35 if nass_ else 1.; fa = .0165*st*f*np.sin(x*34+ph[0]+2.2*np.sin(v*3+ph[1]))+.008*st*f*np.sin(x*63+ph[2]+v*4)+.012*st*np.exp(-((np.abs(x)-.19+.10*v)/.05)**2)*np.sin(v*26+np.sign(x)*2+np.abs(x)*30)*np.clip(v*6, 0, 1)*np.clip(1.4-v*2.2, 0, 1)+.004*np.sin(v*31+x*22+ph[4])*np.clip(v*3, 0, 1)
+        lei = np.exp(-(x/.022)**4)*(s < 0)                       # placket stays calmer
+        y = y+np.sign(s)*fa*(1-.7*lei)+.010*v*np.sin(x*9+ph[5]); return x, y, z
+    P = [[tuple(map(float, koerper(np.float64(a), np.float64(v)))) for a in A] for v in np.linspace(0, 1, K)]; hf = lambda x: min(1, max(0, (abs(x)-.058)/.02)); P = [[(x*(1-.004*hf(x)), y*(1-.96*hf(x)), z+.007*hf(x)) for x, y, z in P[0]]]+P
+    ko = kern._mesh('hemdkoerper', [q for r in P for q in r], [(j*N+i, j*N+(i+1) % N, (j+1)*N+(i+1) % N, (j+1)*N+i) for j in range(K) for i in range(N)], m); rf = [(x, y) for x, y, z in P[30]]; bl = np.cumsum([0]+[math.dist(a, b) for a, b in zip(rf, rf[1:])]); bahn(ko, np.tile(bl, K+1)); T.append(ko); ST = [ko]
+    # placket and buttons follow the front surface
+    def vorn(x, v): a = -pi/2+math.asin(max(-1, min(1, x/.25)))*.9; lo, hi = -pi/2-1.2, -pi/2+1.2
+    def front(x, v):
+        lo, hi = -pi+.05, -.05
+        for _ in range(26):
+            mi = (lo+hi)/2
+            if koerper(np.float64(mi), np.float64(v))[0] < x: lo = mi
+            else: hi = mi
+        return Vector(tuple(map(float, koerper(np.float64(mi), np.float64(v)))))
+    pl = flaeche(lambda u, v: tuple(front(-.017+.034*u, .0+.985*v)+Vector((0, -.0035-.0012*math.sin(u*pi), 0))), 7, 70, m, 'leiste'); bahn(pl, [.0055+.034*i/6 for _ in range(70) for i in range(7)]); T.append(pl); ST.append(pl); kn = mat('knopf', '#fdfdfb', .25, lack=.6)
+    for v in (.02, .17, .32, .47, .62, .77): q = front(0, v); b = dreh([(0, 0), (.0062, 0), (.0068, .0010), (.0062, .0022), (.0048, .0016), (0, .0016)], kn, 28, 'knopf', q+Vector((0, -.0085, 0)), 'z'); b.rotation_euler = (pi/2, 0, 0); T.append(b)
+    # chest pocket
+    ta = flaeche(lambda u, v: tuple(front(.055+.085*u, .235+(.135+.018*(1-abs(2*u-1)))*v)+Vector((0, -.0030, 0))), 14, 14, m, 'tasche'); bahn(ta, [.085*i/13 for _ in range(14) for i in range(14)]); T.append(ta); ST.append(ta)
+    # collar: stand and turned-down leaf, open at the front
+    def rand(q):          # q -1..1 runs from the left front over the back to the right front
+        w = pi*(.5+q*.965); x = .062*math.sin(q*pi*.965)*1.05; y = .020*math.cos(q*pi*.965)*1.; tief = .5-.5*math.cos(q*pi*.965); return Vector((x, y-.006*tief, zb-.004-.40*math.sqrt(x*x+.0004)-.012-.060*tief**2.2))
+    kr = [];
+    for q in np.linspace(-1, 1, 61):
+        c = rand(q); aus = Vector((math.sin(q*pi*.965), math.cos(q*pi*.965)*.8, 0)).normalized(); vo = max(0, abs(q)-.55)/.45; h = .030-.010*vo; b_ = .040+.030*vo**1.5; kr.append([c-Vector((0, 0, .006)), c+aus*.002+Vector((0, 0, h*.55)), c+aus*.003+Vector((0, 0, h)), c+aus*.0075+Vector((0, 0, h+.0025)), c+aus*.0125+Vector((0, 0, h-.004)), c+aus*(.016+.004*vo)+Vector((0, -.003*vo, h-b_*.55)), c+aus*(.019+.010*vo)+Vector((-math.copysign(.004, q)*vo, -.006*vo, h-b_))])
+    ko2 = kern._mesh('kragen', [p for r in kr for p in r], [(i*7+j, i*7+j+1, (i+1)*7+j+1, (i+1)*7+j) for i in range(60) for j in range(6)], m); bahn(ko2, [i*.0045 for i in range(61) for j in range(7)]); T.append(ko2); ST.append(ko2)
+    # sleeves with cuffs
+    zs = lambda x: zb-.004-.40*x
+    for q in (-1, 1):
+        W = [Vector(p) for p in ((.150, 0, zs(.15)-.062), (.196, 0, zs(.196)-.070), (.232, .002, zs(.232)-.118), (.247, .006, zb-.32), (.252, .0, zb-.50), (.262, -.012, zb-.74))]; Wq = []
+        for i in range(len(W)-1):
+            a_, b_, c_, d_ = W[max(0, i-1)], W[i], W[i+1], W[min(len(W)-1, i+2)]
+            for u in np.linspace(0, 1, 16, endpoint=False): Wq.append(.5*((2*b_)+(c_-a_)*u+(2*a_-5*b_+4*c_-d_)*u*u+(3*b_-a_-3*c_+d_)*u**3))
+        Wq.append(W[-1]); LL = np.cumsum([0]+[(b_-a_).length for a_, b_ in zip(Wq, Wq[1:])]); LL /= LL[-1]
+        def arm(u, v, q=q, mehr=0.):
+            i = min(len(Wq)-2, max(0, int(np.searchsorted(LL, v, 'right')-1))); c = Wq[i].lerp(Wq[i+1], (v-LL[i])/(LL[i+1]-LL[i]+1e-9)); T_ = (Wq[min(len(Wq)-1, i+3)]-Wq[max(0, i-3)]).normalized(); N_ = Vector((-T_.z, 0, T_.x)); a = 2*pi*u
+            r = (.060+.012*min(1, v*5)-.024*v)*(1 if not nass_ else .84); fl = .46+.10*math.sin(v*6+q); knit = .11*math.sin(v*40+3*math.cos(a)+q)*math.exp(-((v-.40)/.11)**2)+.07*math.sin(v*55+2*math.cos(a+1))*math.exp(-((v-.80)/.07)**2)+.06*math.sin(5*a+v*9+q*2)+.03*math.sin(9*a-v*13)
+            if v > .90: knit *= max(0, 1-(v-.90)/.02); r = .044+.004*(v-.9)
+            e = c+N_*((r+mehr)*(1+knit)*math.cos(a))+Vector((0, 1, 0))*((r*fl+mehr)*(1+1.5*knit)*math.sin(a)); return (q*e.x, e.y, e.z)
+        ar = flaeche(arm, 64, 96, m, 'aermel', True); bahn(ar, [.011*32*i/64 for _ in range(96) for i in range(64)]); T.append(ar); ST.append(ar)
+        man = flaeche(lambda u, v, q=q: arm(u, .905+.095*v, q, .003), 48, 8, m, 'manschette', True); bahn(man, [.05*j/7 for j in range(8) for i in range(48)]); T.append(man); ST.append(man)
+    for o in ST:
+        so = o.modifiers.new('dicke', 'SOLIDIFY'); so.thickness = .0016; so.offset = 1
+        o.shape_key_add(name='Basis'); 
+        for nm, fn in (('schwung', lambda c, t_: Vector((.10*t_*t_, 0, .012*t_*t_))), ('drall', lambda c, t_: Vector((-c.y*.0, .09*t_*t_*(1 if c.x > 0 else -1)*min(1, abs(c.x)/.2), 0)))):
+            sk = o.shape_key_add(name=nm); sk.slider_min = -1.5; sk.slider_max = 1.5
+            for i, v in enumerate(o.data.vertices): t_ = max(0, zb-v.co.z)/L; sk.data[i].co = v.co+fn(v.co, t_)
+    return gruppe(T, name='hemd'), ST
+def schwung(ST, paare, name='schwung'):
+    for o in ST: b = o.data.shape_keys.key_blocks[name]; [(setattr(b, 'value', v), b.keyframe_insert('value', frame=f)) for f, v in paare]
+def _spr(**k):
+    D = sprinkler_raum(SPR, SK, **k); D['g'].rotation_euler = (0, 0, math.radians(-14)); bpy.context.view_layer.update(); D['ruhe'] = Matrix.Rotation(math.radians(-14), 4, 'Z') @ (AUF*SK)+D['g'].location; return D
+def _greif(at, **k): from _poses import _h; return {**dict(space='sh', at=at, dir=(-.25, -.35, 1), palm=(-.75, -.55, .1), pole=(.8, -.35, -.7)), **_h((62, 66, 70, 74), (16, 20, 26), 30, (.8, 1.2, .75)), **k}
+GIER = math.radians(-52)
+def s1(t):          # Jonas hangs his shirt on the sprinkler
+    import motion as Mo; from actors import eyes
+    _raum(); D = _spr(); h_, sp = t.wort('hängst'), t.wort('Sprinkler'); G, ST = hemd(); z = D['ruhe']; w = GIER; a = h_-1; g0 = math.radians(-14)
+    key(G, 'location', [(1, z+Vector((-.05, -.05, -.004))), (a, z+Vector((-.045, -.03, .022))), (a+5, z+Vector((.0, 0, .014))), (a+8, z), (t.N, z)]); key(G, 'rotation_euler', [(1, (.05, -.06, w)), (a+5, (-.02, .04, w)), (sp-2, (0, 0, w)), (sp+4, (.0, .07, w+.06)), (sp+12, (0, -.05, w-.04)), (sp+20, (0, .03, w)), (t.N, (0, -.01, w))])
+    schwung(ST, [(1, -.3), (a+4, .5), (a+12, -.4), (sp, .1), (sp+7, .8), (sp+15, -.6), (sp+24, .4), (t.N, -.1)]); key(D['g'], 'rotation_euler', [(1, (0, 0, g0)), (sp-1, (0, 0, g0)), (sp+2, (.0, .07, g0)), (sp+5, (0, -.04, g0)), (sp+8, (0, 0, g0))])
+    kamera([(1, (.22, -2.05, 1.66), (-.085, 0, 1.735)), (sp, (.14, -1.78, 1.74), (-.08, 0, 1.80)), (t.N, (.08, -1.50, 1.82), (-.065, 0, 1.880))], 60, fstop=3.2, scharf=(0, -.05, 2.0))
+    if os.environ.get('OHNE'): return
+    h = _jonas(t); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.02, -.20, .415))); Mo.set_pose(h, 'steht', a, 7, arm_L=_greif((.055, -.16, .44))); Mo.set_pose(h, 'steht', sp-6, 12, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', sp-3); Mo.look(h, tuple(z), 0)
+def _jonas(t):
+    import motion as Mo; from actors import eyes
+    h = mensch('jonas', 'drinnen', loc=(-.27, .12), dreh=16); Mo.idle(h, 0, t.N, seed=2); gesichtslicht(eyes(h), .55); print('Augen', eyes(h)); return h
+def s5(t):          # the waste basket burns, hot air climbs to the ceiling and flows around the sprinkler
+    _raum(False); from common import area; q = area(Vector((-1.4, -1.6, 1.5)), Vector((-.36, .3, .3)), .9, 26, (1, .97, .92), 'korblicht'); q.visible_camera = False; D = _spr(); br, hi, st = t.wort('brennt'), t.wort('Hitze'), t.wort('steigt'); G, ST = hemd(); G.location = D['ruhe']; G.rotation_euler = (0, 0, GIER+.25); x = Vector((-.36, -.12, 0))
+    schwung(ST, [(1, 0), (st, .1), (st+10, .45), (t.N, .25)]); _korb(x, .1); feuer(x+Vector((0, 0, .235)), .42, .105, 13, lambda f: .16+.84*rampe(f, br-3, br+6), licht=9)
+    for q, y, sd in ((-.075, .10, 1), (-.03, -.10, 2.5), (.02, .12, 4), (.06, -.05, 5.2), (.10, .14, 7)): _hitze(t, [x+Vector((q, 0, .50)), x+Vector((q*1.5, y*.4, 1.0)), x+Vector((q+.03, y*.6, 1.5)), x+Vector((q+.11, y, 1.92)), Vector((-.13+q*.3, abs(y)+.06, HD-.06-abs(q)*.3)), Vector((.12, abs(y)*1.4+.06, HD-.04-abs(q)*.4)), Vector((.46, abs(y)*1.6+.06, HD-.03-abs(q)*.5))], .042, sd, hi-4+abs(q)*30, st+5-hi, .55, 90, .62)
+    rg = np.random.RandomState(3); n = 46; ph = rg.uniform(0, 1, n); r = rg.uniform(.01, .11, n); a = rg.uniform(0, 6.3, n)
+    def fn(f): zy = f/30-ph; u = zy-np.floor(zy); P = np.stack([x.x+r*np.cos(a+u*4)*(1+u), x.y+r*np.sin(a+u*4), .45+1.3*u**1.2], 1); return P, None, .0035*(zy > 0)*(f > br)*np.clip((1-u)*3, 0, 1)
+    schwarm(kugel(1, sub=1), n, fn, mat('funke', '#ff8a1f', leucht=4.))
+    kamera([(1, (-.16, -1.55, .66), (-.35, 0, .40)), (br+6, (-.17, -1.62, .64), (-.34, 0, .47)), (hi-2, (-.14, -1.50, .66), (-.31, 0, .52)), (st+12, (.02, -1.75, 1.62), (-.08, 0, 1.80)), (t.N, (.0, -1.60, 1.72), (-.05, 0, 1.87))], 60)
+def s12(t):         # and that is where the shirt hangs
+    import motion as Mo; from actors import eyes
+    _raum(); D = _spr(amp=False, stopfen=False); hg, he = t.wort('hängt'), t.wort('Hemd'); g = D['g']; G, ST = hemd(True); z = D['ruhe']; w = GIER
+    key(G, 'location', [(1, z), (t.N-11, z), (t.N-5, z+Vector((-.03, -.02, .022))), (t.N, z+Vector((-.05, -.05, .004)))]); key(G, 'rotation_euler', [(1, (.02, 0, w)), (14, (-.02, .03, w)), (28, (.02, -.025, w)), (44, (0, .02, w)), (t.N, (.02, -.02, w))]); schwung(ST, [(1, .15), (14, -.2), (28, .2), (44, -.15), (t.N, .1)])
+    for o in (strahl(-20, 5, .4, -3.36), film(-20), regen(1900, -60, v=1.15, g=.20, leben=22, gr=.085, streu=.6, lang=3.6, seed=7, boden=-60, grenze=(60, -46))): o.parent = g
+    kamera([(1, (.08, -1.62, 1.78), (-.115, 0, 1.83)), (hg, (.14, -1.75, 1.74), (-.08, 0, 1.80)), (t.N, (.22, -2.05, 1.66), (-.085, 0, 1.735))], 60, fstop=3.2, scharf=(-.1, -.05, 1.9))
+    # drops that fall off hem and sleeves; the big one lands on the forehead
+    if os.environ.get('OHNE'): return
+    h = _jonas(t); e = eyes(h); Mo.emotion(h, 'genervt', 0); Mo.emotion(h, 'traurig', he-2); Mo.look(h, (.5, -2., 1.5), 0); Mo.look(h, tuple(z-Vector((0, 0, .05))), hg-2, .7, 7); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.set_pose(h, 'steht', he-5, 11, arm_L=_greif((.055, -.14, .44))); Mo.set_pose(h, 'steht', t.N-10, 9, arm_L=_greif((.02, -.20, .415)))
+    st = Vector((e[0]+.03, e[1]-.03, e[2]+.055)); T = kugel(.013, st, tropfen_m(), (1, 1, 1.35), 4, 'tropfen'); f = he+3; key(T, 'location', [(1, st+Vector((0, 0, .26))), (f-5, st+Vector((0, 0, .26))), (f, st)], 'rein'); key(T, 'scale', [(1, (0, 0, 0)), (f-6, (0, 0, 0)), (f-4, (1, 1, 1.4)), (f, (1, 1, 1.3)), (f+1, (0, 0, 0))], 'linear')
+    rg = np.random.RandomState(3); n = 22; a = rg.uniform(0, 6.3, n); v = rg.uniform(.004, .013, n); vz = rg.uniform(.004, .014, n); s = rg.uniform(.0015, .0036, n)
+    def fn(q): tau = np.clip(q-f, 0, 99); return np.stack([st.x+v*np.cos(a)*tau, st.y-.01+v*np.sin(a)*tau*.8-.002*tau, st.z+vz*tau-.0011*tau**2], 1), None, s*(tau > 0)*(tau < 16)
+    schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h)
+def _nassmachen(h):
+    """wet look: skin, hair and clothes shine"""
+    for o in bpy.data.objects:
+        if not any(k in o.name.lower() for k in ('jonas', 'body', 'skin', 'haut')) and o.parent is None: continue
+        for sl in o.material_slots:
+            m = sl.material
+            if m is None or not m.use_nodes or m.name in kern._M: continue
+            for q in m.node_tree.nodes:
+                if q.type == 'BSDF_PRINCIPLED': q.inputs['Coat Weight'].default_value = .55; q.inputs['Coat Roughness'].default_value = .12
