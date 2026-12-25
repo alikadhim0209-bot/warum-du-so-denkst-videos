@@ -15,13 +15,14 @@ FOLGE = [
   ('GRAB1', 0, .10),
   ('anton', 4, .10),      # Da erstickt ein Mensch!
   ('uwe', 3, .45),        # In Grab zwoelf liegt niemand. Noch nicht.
-  ('GRAB2', 0, .30),
+  ('GRAB2', 0, .80),
   ('stimme', 1, .10),     # Schneller. Bitte.
   ('GRAB3', 0, .10),
   ('HOLZ', 0, 0),
   ('DECKEL', 0, .10),
   ('LEER', 0, 0),
   ('anton', 5, .10),      # Leer. Uwe, der Sarg ist leer.
+  ('OBEN', 0, .10),      # oben laeutet die Glocke, die Schnur wird von oben gezogen
   ('uwe', 4, .60),        # Lies mir den Stein vor.
   ('STEIN', 0, .10),
   ('anton', 6, .10),      # Da ist Moos drauf. Warte.
@@ -37,11 +38,11 @@ FOLGE = [
   ('HINTER', 0, 0),       # die Glocke laeutet direkt hinter ihm
   ('DREHT', 0, 0),
   ('stimme', 2, .15),     # Danke fuers Graben.
-  ('HAND', 0, .10),
+  ('HAND', 0, .60),
   ('SCHWARZ', 0, 0),
   ('NACHHER', 0, 0),
 ]
-EXTRA = {'LAEUTEN': 2.7, 'WINDSTILL': 1.7, 'ROHR': .7, 'GRAB1': 3.2, 'GRAB2': 6.0, 'GRAB3': 1.8, 'HOLZ': 1.4, 'DECKEL': 5.6, 'LEER': 2.2, 'STEIN': 1.4, 'MOOS': 2.6, 'NAME': 2.6, 'DATUM': 2.8, 'HEUTE': 2.4, 'STILLE': 1.5, 'HINTER': 2.2, 'DREHT': 2.0, 'HAND': 3.4, 'SCHWARZ': .9, 'NACHHER': 4.0}
+EXTRA = {'LAEUTEN': 2.7, 'WINDSTILL': 1.7, 'ROHR': .7, 'GRAB1': 3.2, 'GRAB2': 6.0, 'GRAB3': 1.8, 'HOLZ': 1.4, 'DECKEL': 5.6, 'LEER': 2.2, 'OBEN': 2.4, 'STEIN': 1.4, 'MOOS': 2.6, 'NAME': 2.6, 'DATUM': 2.8, 'HEUTE': 2.4, 'STILLE': 1.5, 'HINTER': 2.2, 'DREHT': 2.0, 'HAND': 3.4, 'SCHWARZ': 1.4, 'NACHHER': 4.0}
 FILTER = {'anton': 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2', 'uwe': 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2', 'stimme': 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'}
 NACH = .2
 PRAE = 'glocke-'

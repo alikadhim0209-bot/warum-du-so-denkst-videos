@@ -91,7 +91,7 @@ def anton():     # Totengraeber, Anfang 50: rotblondes kurzes Haar, Sommerspross
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.6) & (V[:, 1] > hy - .95), lambda P: .21 + .07*np.clip((hy + 1.6 - P[:, 1])/2.2, 0, 1), '#d4622a', glatt=8, falten=.035); t = f.teile['kleidung'][-1]; rand_glatt(t, hy - .80, welle=.03)
     ringband(f, t, hy + .55, hy + .95, '#e9ecec'); ringband(f, t, hy + .43, hy + .55, '#f0d83a', ab=.028); ringband(f, t, hy + .95, hy + 1.07, '#f0d83a', ab=.028)
     for s in ('Left', 'Right'): armband(f, t, s, .30, .46, '#e9ecec'); armband(f, t, s, .84, .97, '#38404a', .05)
-    leiste(f, t, '#38404a', -.10, .10, hy - .85, ny - .42); kragenring(f, '#38404a', .44, 0, .56, .70); schulter(f, '#d4622a', 1.0); c = f.g('Neck'); q = (f.V[:, 1] < ny + .35) & (f.W0[:, f.names.index('mixamorig:Head')] < .02) & (np.hypot(f.V[:, 0], f.V[:, 2] - c[2]) > .62) & (f.V[:, 1] > hy) & (abs(f.V[:, 0]) < 2.6); f.hautfarbe[q] = hexc('#38404a'); return f
+    leiste(f, t, '#38404a', -.10, .10, hy - .85, ny - .42); kragenring(f, '#38404a', .44, 0, .56, .70); schulter(f, '#d4622a', 1.0); c = f.g('Neck'); q = (f.V[:, 1] < ny + .35) & (f.W0[:, f.names.index('mixamorig:Head')] < .02) & (np.hypot(f.V[:, 0], f.V[:, 2] - c[2]) > .62) & (f.V[:, 1] > hy) & (abs(f.V[:, 0]) < 2.6); f.hautfarbe[q] = hexc('#38404a'); f.hautfarbe[q & (np.hypot(f.V[:, 0], f.V[:, 2] - c[2]) > .80)] = hexc('#d4622a'); return f
 
 @figur
 def uwe():       # Kollege, Mitte 60: langes schmales Gesicht, silbernes Haar nach hinten, eckige Brille, brauner Strickpulli mit Hemdkragen
@@ -178,6 +178,13 @@ def laeuter():
     for i in range(30):
         a = np.radians(rng.choice([-1, 1])*rng.uniform(28, 172)); e = np.radians(rng.uniform(36, 78)); lg = rng.uniform(.8, 2.1)*S; P = [K.p(a, e*(1 - u) + np.radians(-4)*u, .035) for u in np.linspace(0, 1, 9)]; aus = K.richt(a, 0)
         P += [P[-1] + np.array([.03*np.sin(q*5 + i), -lg*q, 0]) + aus*.06*np.sin(q*3) for q in np.linspace(.12, 1, 8)]; V, T, C = _rohr(P, S*.020*np.linspace(1.2, .5, len(P)), hexc(['#55503f', '#3b362a', '#6b6650'][i % 3]), 5); f.an('Head', (V, T, C), name='haare', kante=.3)
+    # Hinterkopf: dunkel, erdig, verfilzte Straehnen
+    for i in range(46):
+        a = np.radians(rng.choice([-1, 1])*rng.uniform(74, 180)); e = np.radians(rng.uniform(30, 84)); lg = rng.uniform(.5, 1.5)*S; P = [K.p(a, e*(1 - u) + np.radians(-14)*u, .030) for u in np.linspace(0, 1, 9)]; aus = K.richt(a, 0)
+        P += [P[-1] + np.array([.04*np.sin(q*6 + i), -lg*q, 0]) + aus*.05*np.sin(q*3) for q in np.linspace(.12, 1, 8)]; V, T, C = _rohr(P, S*.030*np.linspace(1.2, .4, len(P)), hexc(['#2b251a', '#1f1a13', '#3a3122'][i % 3]), 5); f.an('Head', (V, T, C), name='haare', kante=.3)
+    w = f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')]; k = w > .5; kz, ky = f.V[k][:, 2], f.V[k][:, 1].max(); u = (f.V[:, 2] - kz.min())/(kz.max() - kz.min()); ho = np.clip((f.V[:, 1] - (ky - .55*S))/(.3*S), 0, 1)
+    hin = np.clip((.64 + .10*ho + .07*rauschen(f.V, 4., 2) - u)/.16, 0, 1)*(w > .3); m = (np.clip(.85 + .4*rauschen(f.V, 3.4, 5), .5, 1)*hin)[:, None]; fl = (np.clip(rauschen(f.V, 5.5, 9)*2 - .3, 0, 1)*hin)[:, None]*.7
+    f.hautfarbe[:] = f.hautfarbe*(1 - .94*m) + hexc('#1c160d')*.94*m; f.hautfarbe[:] = f.hautfarbe*(1 - fl) + hexc('#080503')*fl
     # Grabanzug, verfault
     f.kleid('toigo_suit_with_dinner_jacket', ['#3a3540', '#a8a184'], 2, lift=.02); saum_riss(f, 0, f.V[:, 1].min() + .9, 5, .56); f.weg = set(); return f
 

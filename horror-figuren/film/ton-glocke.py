@@ -49,6 +49,7 @@ def glocke(t, db, pan=0, v=.86, n=1, d=2.6, nachhall=.35, hell=6500):
     x = klang(f'glocke_{n}', 0, None, db, v=v, ein=.001, aus=.5); x = np.stack([hall(filt(lang(x[:, c], d), None, hell), d, 3400, nachhall) for c in (0, 1)], 1); x[-int(1.2*SR):] *= np.linspace(1, 0, int(1.2*SR))[:, None]; leg(t + .10, x*np.array([np.sqrt((1 - pan)/2), np.sqrt((1 + pan)/2)])*1.414)
 for i, t in enumerate((.35, 1.05, 1.80)): glocke(t, (-14, -15, -14)[i], .15, .86, (1, 3, 2)[i])
 for i, t in enumerate((17.45, 18.05)): glocke(t, -15, 0, .86, (1, 3)[i])
+for i, q in enumerate((.10, .95, 1.65)): glocke(a('OBEN', q), (-15, -13, -14)[i], -.35, .86, (1, 3, 2)[i], 2.2, .3)   # oben laeutet es, waehrend der Sarg leer ist
 HI = [a('HINTER', q) for q in (.12, .90, 1.62)]; 
 for i, t in enumerate(HI): glocke(t, (-21, -15, -9)[i], (.5, .35, .1)[i], (.84, .82, .78)[i], (1, 3, 1)[i], 2.6, (.6, .4, .2)[i], (2600, 4500, 9000)[i])
 for t, db in ((a('DREHT', .75), -21), (a('HAND', .55), -23)): glocke(t, db, .2, .78, 2, 1.8, .2)
@@ -82,7 +83,7 @@ TH, TO = a('DECKEL', 2.75), a('DECKEL', 3.75); K_(TH - .45, 'kratzen_1', 5.9, 6.
 K_(TO + .40, 'koerper_faellt_1', .36, None, -14, -.4, v=.75, ein=.002); K_(TO + .41, 'schaufel_holz_2', 0, None, -20, -.4, v=.55, ein=.002)
 K_(a('DECKEL') + .4, 'spannung_steigt', 1.6, 5.0, -29, 0, ein=.8, aus=.12)
 schlag_(a('LEER', -.02), .60); atem(a('LEER', .7), 1, -35, 1.05)
-schlag_(a('U4', -.12), .34); schlag_(a('STEIN'), .28)
+K_(a('OBEN', .12), 'atem_mann', 2.0, 2.8, -29, 0, v=1.25, ein=.03, aus=.2); K_(a('OBEN', .95), 'kratzen_1', .5, 1.4, -35, -.3, v=.6, ein=.05, aus=.3); schlag_(a('OBEN', .82), .5); schlag_(a('U4', -.12), .34); schlag_(a('STEIN'), .28)
 # ---- Moos wischen: sechs Zuege
 for k, d, l in (('MOOS', .22, .73), ('MOOS', 1.12, .73), ('NAME', .12, .68), ('NAME', .92, .58), ('DATUM', .25, .73), ('DATUM', 1.12, .63)): K_(a(k, d), 'stoff', 1.0, 1.0 + l*.9, -21, .1, v=.92, ein=.04, aus=.2); K_(a(k, d + l*.6), 'schaufel_erde_2', .12, .6, -37, .1, v=1.3, ein=.05, aus=.3)
 schlag_(W('A7', 'Anton', -.05), .52); schlag_(a('NAME', 1.52), .60); schlag_(a('A8', -.10), .45); schlag_(a('DATUM', 1.78), .50); schlag_(a('HEUTE', .05), .42); schlag_(a('A9', -.1), .56)
@@ -95,14 +96,14 @@ schreck_(HI[2] + .02, -17, .9); schlag_(HI[2], .85); atem(a('HINTER', .3), 3, -3
 schlag_(a('S2', -.12), .6); K_(a('S2', -.1), 'kratzen_1', 2.2, 3.6, -38, 0, v=.45, ein=.2, aus=.5); K_(e('S2', .1), 'fluestern_3', 5.8, 9.2, -33, 0, v=.8, ein=.6, aus=.4)
 schlag_(a('HAND', -.02), .55); K_(a('HAND', .4), 'kratzen_1', .5, 1.4, -34, -.1, v=.5, ein=.2, aus=.3); K_(a('HAND', 1.45), 'stoff', 1.0, 1.5, -24, 0, v=.75, aus=.2); schreck_(a('HAND', 1.9), -20, .8); schlag_(a('HAND', 1.85), .7); atem(a('HAND', 2.1), 1, -28, 1.35)
 K_(a('SCHWARZ', -2.2), 'spannung_steigt', 2.4, 4.6, -25, 0, ein=.6, aus=.05)
-x = klang('schaufel_erde_1', 0, .9, -13, v=.72, ein=.001, aus=.3); leg(a('SCHWARZ', .22), np.stack([hall(filt(x[:, c], None, 1500), .5, 1000, .3) for c in (0, 1)], 1))   # im Schwarz: Erde faellt auf den Deckel
+x = klang('schaufel_erde_1', 0, .9, -13, v=.72, ein=.001, aus=.3); K_(a('SCHWARZ', .12), 'koerper_faellt_1', .36, None, -13, 0, v=.72, ein=.002); K_(a('SCHWARZ', .13), 'schaufel_holz_2', 0, None, -18, 0, v=.5, ein=.002); leg(a('SCHWARZ', .66), np.stack([hall(filt(x[:, c], None, 1500), .5, 1000, .3) for c in (0, 1)], 1))   # im Schwarz: der Deckel schlaegt zu, dann faellt Erde darauf
 # ---- Nacht draussen: leise, bei "kein Wind" voellig still, im Pfoertnerhaus fast weg
 def naechte():
     g = np.ones(N)*.8
     for k in ('U0', 'U1', 'U2', 'U3', 'U4', 'U5'): g[int(a(k, -.12)*SR):int(e(k, .1)*SR)] = .18
     for v, b, q in ((a('WINDSTILL'), a('ROHR'), 0), (a('ROHR'), e('S0'), .3), (a('LEER'), e('LEER'), .3), (a('STILLE'), a('HINTER'), 0), (a('SCHWARZ', -.02), a('NACHHER', -.05), 0)): g[int(v*SR):int(b*SR)] = q
     return glatt(g, 160)
-r = teppich('friedhof_2', 1, 29, 3)*(naechte()*10**(-46/20))[:, None]; wi = kurve([[0, 0], [2.7, .8], [8, 1], [16.5, 1], [17.05, 0], [30, 0], [31, .8], [48, 1], [50, .2], [62, .5], [80, .5], [81.5, 0], [92.9, 0], [94, .8], [D, .8]]); r += teppich('wind', 5, 24, 5)*(wi*naechte()*10**(-47/20))[:, None]; r = np.stack([filt(r[:, c], 60, 2200) for c in (0, 1)], 1)
+r = teppich('friedhof_2', 1, 29, 3)*(naechte()*10**(-46/20))[:, None]; wi = kurve([[0, 0], [2.7, .8], [8, 1], [16.5, 1], [17.05, 0], [30, 0], [31, .8], [a('HOLZ'), 1], [a('DECKEL'), .2], [a('STEIN'), .5], [a('A9', -.5), .5], [a('STILLE'), 0], [a('NACHHER', .1), 0], [a('NACHHER', 1.2), .8], [D, .8]]); r += teppich('wind', 5, 24, 5)*(wi*naechte()*10**(-47/20))[:, None]; r = np.stack([filt(r[:, c], 60, 2200) for c in (0, 1)], 1)
 # ---- Musik: nur Stuecke des Nutzers (n9 = Sound From Below, n3 = Doppelgaenger, n8 = Rising Horror)
 def stueck(t0, t1, name, ab, db, ein=2., aus=2.):
     """Musik von t0 bis t1 ab Sekunde ab, Lautheit geglaettet und auf db (Mittel) gesetzt"""
