@@ -491,7 +491,7 @@ def s10(t):         # one ride with the new note: rollers, drum, gauge on green,
     def f_(f): r = weich((f-e_+14)/16); p = np.mean([w(float(s(f+d))) for d in range(-7, 9)], axis=0); v = weich((p[1]-8.2)/1.2); c.location = (p[0]+3.4-2.4*v-2.6*r, -6.1-.1*v-.3*r, p[1]+1.5+2.2*v-1.2*r); z_.location = (p[0]-.1-.35*r, 0, p[1]+.0-.2*r)
     anim(f_)
 def s11(t):         # forgotten money: the belts pull three notes back, the flap goes up, they drop into the same compartment; Karim turns round too late
-    start(); v, g_ = t.wort('vergessenes'), t.wort('Geld'); studio('#8fd0f4', '#eaf7ff', s=1.6, mitte=(.1, 0, 1.0), key=.75); w = weg_gerade(); w2 = weg_unten(); xb = WX+1.45; f1 = v-16; f2 = v+2; xs = lauf([(1, -.42), (f1, -.42), (f1+3, -.50), (f2, xb)]); sb = lauf([(f2, w2.bei(x=xb)), (g_+2, w2.bei(z=8.75))]); auf = lauf([(f2-3, 0), (f2+1, 1)], 'raus')
+    start(); v, g_ = t.wort('vergessenes'), t.wort('Geld'); studio('#8fd0f4', '#eaf7ff', s=1.6, mitte=(.1, 0, 1.0), key=.75); w = weg_gerade(); w2 = weg_unten(); xb = WX+1.45; f1 = v-17; f2 = v+3; xs = lauf([(1, -.34), (4, -.36), (7, -.56), (11, -.46), (14, -.46), (17, -.62), (f1-1, -.58), (f1+2, -.66), (f1+6, .55), (f2, xb)]); sb = lauf([(f2, w2.bei(x=xb)), (g_+2, w2.bei(z=8.75))]); auf = lauf([(f2-3, 0), (f2+1, 1)], 'raus')
     D = automat(dazu=True, auf=auf, weg=lambda f: -xs(f) if f < f2 else -xb+sb(f)-sb(f2), klappe=lambda f: 1. if f < f1+8 else max(0, 1-(f-f1-8)/3)); innenlicht((8., 9.), 60, 2.5, .01)
     for q in range(3):
         def fn(f, q=q):
@@ -501,8 +501,8 @@ def s11(t):         # forgotten money: the belts pull three notes back, the flap
             B = np.stack([FACH[0]+(1.75, 1.35, 1.55)[q]-U*math.cos(a)-V*math.sin(a), -.08+V*math.cos(a)-U*math.sin(a), FACH[1]+.74+.045*q+.05*np.cos(U*4+q)+.06*(V/NB)**2+.03*max(0, feder_(f, g_+2, 1, 1.2, 3))], -1); return A*(1-m)+B*m
         schein(fn, (100, 20, 50)[q], q+1, .012)
     from common import area
-    in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.27, .42), -50); gesichtslicht(e, .8, 1); Mo.set_pose(h, 'handy_schauen', 0); telefon(h, Mo); Mo.emotion(h, 'schmunzelt', 0, 1.2); hd = (e[0]-.25, e[1]-.25, e[2]-.32); Mo.look(h, hd, 0); Mo.look(h, (.0, -.35, 1.05), g_-2, head=.9, blend=5); Mo.emotion(h, 'geschockt', g_+1, 1.5, blend=4)
-    kamera([(1, (-.65, -2.35, 1.90), (-.10, 0, 1.27)), (f1, (-.55, -2.3, 1.88), (-.07, 0, 1.24)), (f2, (-.40, -2.2, 1.82), (-.03, 0, 1.19)), (t.N, (-.25, -2.0, 1.74), (.03, 0, 1.15))], 47)
+    in_metern([o for o in bpy.data.objects if o.parent is None and not (o.type == 'LIGHT' and o.name[:3] in ('key', 'rim'))]); h, e, Mo = karim(t, (-.27, .42), -50); gesichtslicht(e, .8, 1); Mo.set_pose(h, 'handy_schauen', 0); telefon(h, Mo); Mo.emotion(h, 'schmunzelt', 0, 1.2); hd = (e[0]-.25, e[1]-.25, e[2]-.32); Mo.look(h, hd, 0); Mo.look(h, (-.02, -.05, .98), f1+1, head=.95, blend=4); Mo.emotion(h, 'geschockt', f1+3, 1.6, blend=4); print('TEILE', list(h.parts))
+    kamera([(1, (-.62, -1.18, 1.50), (-.135, .10, 1.265)), (f1, (-.56, -1.10, 1.47), (-.125, .08, 1.235)), (f1+9, (-.30, -1.02, 1.36), (.03, 0, 1.03)), (f2, (.10, -.88, 1.27), (.27, 0, .90)), (t.N, (.16, -.72, 1.17), (.285, 0, .845))], 47)
 def telefon(h, Mo):
     n = Netz(); n.strang(rund(.072, .150, .011), -.0042, .0042, mat('telefon', '#15171b', .25, lack=.6), .0015); n.strang(rund(.066, .144, .008), -.0052, -.004, mat('telefonlicht', '#bfe4ff', .2, leucht=1.6), 0); o = n.fertig('telefon')
     try: o['prop'] = 'phone'; Mo.attach(h, o, 'R', 'phone')
