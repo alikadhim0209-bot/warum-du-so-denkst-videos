@@ -1,9 +1,9 @@
 {
  "slug": "kuckuck-im-hotelfoto",
  "channel": "ali",
- "title": "Sie tippt auf sein Hotelfoto und HÖRT etwas",
+ "title": "Er schickt ihr ein leeres Hotelbett. Dann HÖRT sie genau hin",
  "question": "Was verrät ein Foto, auf dem nur ein leeres Bett zu sehen ist?",
- "description": "Jonas schickt seiner Frau ein Foto aus dem Hotel: nur ein leeres Bett. Dann legt Lena den Finger darauf und hört die Uhr von nebenan. (Erfundene Geschichte, die Handyfunktion ist echt: Bewegte Fotos können kurze Momente vor und nach dem Auslösen speichern, je nach Gerät und Einstellung mit Ton.)",
+ "description": "Jonas schickt seiner Frau ein Foto aus dem Hotel: nur ein leeres Bett. Dann legt Lena den Finger darauf und hört etwas, das dort nicht hingehört. (Erfundene Geschichte, die Handyfunktion ist echt: Bewegte Fotos können kurze Momente vor und nach dem Auslösen speichern, je nach Gerät und Einstellung mit Ton.)",
  "hashtags": [
   "#kurzgeschichte",
   "#beziehung",
@@ -22,9 +22,9 @@
   "nachbarin",
   "kurzfilm deutsch"
  ],
- "first_comment": "Ich habe danach erst mal meine eigenen Fotos angetippt und war überrascht, was da alles zu hören ist. An welcher Stelle hast du die Uhr erkannt? Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "first_comment": "Legt mal den Finger auf eure eigenen Fotos: Bei manchen Handys ist wirklich der Ton mit drauf. Habt ihr es vor Lena gemerkt, und wenn ja, an welcher Stelle? Wenn euch die Geschichte gefallen hat, freue ich mich über ein Like oder ein Abo.",
  "cover_text": "Hör GENAU hin",
- "source_note": "Erfundene Geschichte, eigene Figuren und Einzelheiten. Wahrer Kern: Bewegte Handyfotos speichern bei manchen Geräten je 1,5 Sekunden vor und nach dem Auslösen, auch den Ton; abgespielt wird durch Gedrückthalten: https://support.apple.com/en-us/104966 und https://support.apple.com/guide/iphone/take-live-photos-iph17471d6de/ios (über Suchauszüge geprüft, Seiten nicht direkt geöffnet). Ob Bewegung und Ton beim Verschicken erhalten bleiben, hängt von Handy und Messenger ab, Beispiel mit Ton: https://www.macrumors.com/2025/09/30/whatsapp-ios-supports-live-photos/ . Viele Kuckucksuhren rufen zur vollen und zur halben Stunde: https://dewiki.de/Lexikon/Kuckucksuhr und https://www.hausder1000uhren.de/images/content/downloads/betriebsanleitung_mechanische_kuckucksuhren.pdf . Erzählidee angelehnt an einen viralen Clip von 2021, dessen Echtheit nicht belegt ist.",
+ "source_note": "Erfundene Geschichte, eigene Figuren und Einzelheiten. Wahrer Kern: Bewegte Handyfotos speichern bei manchen Geräten je 1,5 Sekunden vor und nach dem Auslösen, auch den Ton; abgespielt wird durch Gedrückthalten: https://support.apple.com/en-us/104966 und https://support.apple.com/guide/iphone/take-live-photos-iph17471d6de/ios (über Suchauszüge geprüft, Seiten nicht direkt geöffnet). Ob Bewegung und Ton beim Verschicken erhalten bleiben, hängt von Handy und Messenger ab, Beispiel mit Ton: https://www.macrumors.com/2025/09/30/whatsapp-ios-supports-live-photos/ . Viele Kuckucksuhren rufen zur vollen Stunde so oft, wie es die Stunde anzeigt, und zur halben Stunde einmal: https://dewiki.de/Lexikon/Kuckucksuhr und https://www.hausder1000uhren.de/images/content/downloads/betriebsanleitung_mechanische_kuckucksuhren.pdf . Erzählidee angelehnt an einen viralen Clip von 2021, dessen Echtheit nicht belegt ist.",
  "music": "spannung",
  "lines": [
   {
@@ -35,12 +35,12 @@
   {
    "id": "l2",
    "who": "erzaehler",
-   "text": "Das ist Lena. Ihr Mann Jonas ist im Hotel, vierhundert Kilometer weg. Sagt er."
+   "text": "Lenas Mann Jonas ist im Hotel, vierhundert Kilometer weg. Sagt er."
   },
   {
    "id": "l3",
    "who": "erzaehler",
-   "text": "Sieben nach neun ruft es durch die Wand."
+   "text": "Um sieben nach neun ruft ein Kuckuck durch die Wand."
   },
   {
    "id": "l4",
@@ -60,7 +60,7 @@
   {
    "id": "l7",
    "who": "jonas",
-   "text": "[tired] Nur ein leeres Hotelzimmer. Du fehlst mir.",
+   "text": "[tired] Mein Hotelzimmer, gerade eben. Du fehlst mir.",
    "off": true
   },
   {
@@ -81,7 +81,7 @@
   {
    "id": "l11",
    "who": "lena",
-   "text": "[whispers] Das ist doch die Uhr von nebenan."
+   "text": "[whispers] Sieben nach neun. Das ist die Uhr von nebenan."
   },
   {
    "id": "l12",
@@ -103,17 +103,17 @@
   {
    "id": "l15",
    "who": "erzaehler",
-   "text": "Lena schreit nicht. Sie packt."
+   "text": "Schlaf gut, schreibt Lena. Dann packt sie."
   },
   {
    "id": "l16",
    "who": "erzaehler",
-   "text": "Eine halbe Stunde später steht sie vor der Tür der Nachbarin."
+   "text": "Eine halbe Stunde später steht sie nebenan vor der Tür."
   },
   {
    "id": "l17",
    "who": "lena",
-   "text": "[excited] Überraschung! Zimmerservice für dich. Geh mal an die Tür!",
+   "text": "[excited] Überraschung, Zimmerservice! Geh mal an die Tür.",
    "off": true
   },
   {
@@ -124,7 +124,7 @@
   {
    "id": "l19",
    "who": "erzaehler",
-   "text": "Es klingelt. Und Jonas macht wirklich auf."
+   "text": "Es klingelt. Die Nachbarin duscht. Also macht Jonas auf."
   },
   {
    "id": "l20",
@@ -168,7 +168,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Ein Handyfoto füllt das Bild: ein leeres Bett, sonst nichts. Frage: Was ist daran schlimm?"
+   "note": "Ein Handyfoto füllt das Bild: ein leeres Bett, sonst nichts. Frage: Was ist daran schlimm?",
+   "move": "rein"
   },
   {
    "id": "s2",
@@ -215,13 +216,14 @@
    "sfx": [
     {
      "name": "kuckuck_wand",
-     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, muffled through an apartment wall",
+     "prompt": "cuckoo clock calling several times in a row, middle of a long series, wooden mechanical cuckoo, muffled through an apartment wall",
      "secs": 1.6,
      "line": "l3",
-     "word": 4
+     "word": 6
     }
    ],
-   "note": "Lenas eigene Wanduhr zeigt klar 9 Uhr 7 (kleiner Zeiger kurz nach 9, großer kurz nach 1)."
+   "note": "Lenas eigene Wanduhr zeigt klar 9 Uhr 7 (kleiner Zeiger kurz nach 9, großer kurz nach 1).",
+   "move": "ruhig"
   },
   {
    "id": "s4",
@@ -242,13 +244,14 @@
    "sfx": [
     {
      "name": "kuckuck",
-     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, close and clear",
+     "prompt": "cuckoo clock calling several times in a row, middle of a long series, wooden mechanical cuckoo, close and clear",
      "secs": 1.6,
      "line": "l4",
      "word": 1
     }
    ],
-   "note": "Der Kuckuck ist draußen, das Zifferblatt zeigt genau 9 Uhr. Die Uhr geht also sieben Minuten nach. Andere Wandfarbe als bei Lena."
+   "note": "Der Kuckuck ist draußen, das Zifferblatt zeigt genau 9 Uhr, er ruft neunmal (wir hören einen Ausschnitt). Die Uhr geht sieben Minuten nach. Andere Wandfarbe als bei Lena.",
+   "move": "rein"
   },
   {
    "id": "s5",
@@ -308,7 +311,7 @@
        },
        {
         "von": "er",
-        "text": "Nur ein leeres Hotelzimmer. Du fehlst mir.",
+        "text": "Mein Hotelzimmer, gerade eben. Du fehlst mir.",
         "zeit": "21:08"
        }
       ]
@@ -325,7 +328,8 @@
      "secs": 0.8
     }
    ],
-   "note": "Chat mit Jonas, 21:08 Uhr: das Foto und seine Nachricht, seine Stimme liest sie. Das Bett kennt man aus Einstellung 1 und sieht es gleich wieder groß."
+   "note": "Chat mit Jonas, 21:08 Uhr: das Foto und seine Nachricht, seine Stimme liest sie. 'Gerade eben' ist wichtig: Das Foto entstand, während nebenan der Kuckuck rief.",
+   "move": "ruhig"
   },
   {
    "id": "s7",
@@ -386,7 +390,8 @@
     }
    },
    "sfx": [],
-   "note": "Der Finger liegt auf dem Foto, das Bild ruckelt leicht. Zu sehen ist weiter nur das Bett."
+   "note": "Der Finger liegt auf dem Foto, das Bild ruckelt leicht. Zu sehen ist weiter nur das Bett.",
+   "move": "ruhig"
   },
   {
    "id": "s9",
@@ -394,27 +399,30 @@
    "lines": [
     "l10"
    ],
-   "pause": 1.5,
+   "pause": 1.3,
    "insert": {
     "kind": "handy",
-    "variant": "nacht",
-    "surface": "cafetisch",
+    "variant": "abend",
+    "surface": "hand",
     "graphic": {
      "kind": "foto",
      "data": {
       "beschreibung": "leeres, frisch gemachtes Doppelbett mit weisser Bettwaesche, eine Nachttischlampe an, warmes Licht, dunkler Hintergrund, keine Person, keine Uhr im Bild, naeher heran, leicht verwackelt"
      }
     },
-    "data": {}
+    "data": {
+     "finger": "auf_bild"
+    }
    },
    "sfx": [
     {
      "name": "kuckuck_handy",
-     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, through a small phone speaker",
+     "prompt": "cuckoo clock calling twice, cut out of a longer series, wooden mechanical cuckoo, through a small phone speaker",
      "secs": 1.5
     }
    ],
-   "note": "Ganz nah am Handy. Musik weg, erst nach den Worten kommt aus dem Lautsprecher deutlich: Kuckuck."
+   "note": "Ganz nah am Handy. Musik weg, erst nach den Worten kommt aus dem Lautsprecher deutlich: Kuckuck.",
+   "move": "rein"
   },
   {
    "id": "s10",
@@ -451,15 +459,19 @@
      "beats": [
       {
        "line": "l11",
+       "word": 0,
+       "emotion": "geschockt"
+      },
+      {
+       "line": "l11",
        "word": 3,
-       "emotion": "geschockt",
        "look": "weg"
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Das Lächeln verschwindet. Ihr Blick geht vom Handy zur Wand."
+   "note": "Das Lächeln verschwindet. Um sieben nach neun ruft nur eine Uhr. Ihr Blick geht vom Handy zur Wand."
   },
   {
    "id": "s11",
@@ -508,7 +520,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Lena testet ihn: ihre Stimme liest die Frage, seine die Antwort. Die Lüge schwarz auf weiß."
+   "note": "Lena testet ihn: ihre Stimme liest die Frage, seine die Antwort. Die Lüge schwarz auf weiß.",
+   "move": "rein"
   },
   {
    "id": "s13",
@@ -530,12 +543,13 @@
     {
      "name": "klebeband",
      "line": "l15",
-     "word": 3,
+     "word": 5,
      "prompt": "packing tape pulled across a cardboard box, one strip",
      "secs": 1.2
     }
    ],
-   "note": "Ein Karton mit seinen Sachen, groß mit JONAS beschriftet."
+   "note": "Ein Karton mit seinen Sachen, groß mit JONAS beschriftet.",
+   "move": "raus"
   },
   {
    "id": "s14",
@@ -583,7 +597,7 @@
       "messages": [
        {
         "von": "ich",
-        "text": "Überraschung! Zimmerservice für dich. Geh mal an die Tür!",
+        "text": "Überraschung, Zimmerservice! Geh mal an die Tür.",
         "zeit": "21:36"
        }
       ]
@@ -592,7 +606,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Lenas Nachricht an Jonas, 21:36 Uhr. Die Falle."
+   "note": "Lenas Nachricht an Jonas, 21:36 Uhr. Die Falle.",
+   "move": "ruhig"
   },
   {
    "id": "s16",
@@ -600,7 +615,7 @@
    "lines": [
     "l18"
    ],
-   "pause": 0.7,
+   "pause": 0.5,
    "set": "wohnung",
    "variant": "nacht",
    "focus": "jonas",
@@ -653,7 +668,7 @@
     "variant": "abend",
     "surface": "wand",
     "data": {
-     "name": "S. Brandt",
+     "name": "S. Keller",
      "finger": true
     }
    },
@@ -661,12 +676,13 @@
     {
      "name": "tuer_auf",
      "line": "l19",
-     "word": 5,
+     "word": 7,
      "prompt": "apartment door lock clicks and door opens slowly",
      "secs": 1.2
     }
    ],
-   "note": "Lenas Finger auf der Klingel der Nachbarin (Namensschild S. Brandt)."
+   "note": "Lenas Finger auf der Klingel der Nachbarin (Namensschild S. Keller). Die Nachbarin ist im Bad, deshalb geht er selbst an die Tür.",
+   "move": "ruhig"
   },
   {
    "id": "s18",
@@ -674,7 +690,7 @@
    "lines": [
     "l20"
    ],
-   "pause": 1.1,
+   "pause": 0.7,
    "set": "flur",
    "variant": "abend",
    "door": "offen",
@@ -690,7 +706,7 @@
      "mark": "davor",
      "pose": "reicht",
      "emotion": "neutral",
-     "look": "weg",
+     "look": "kamera",
      "prop": {
       "kind": "paket",
       "hand": "R",
@@ -701,7 +717,7 @@
     }
    ],
    "sfx": [],
-   "note": "Blick aus der offenen Tür auf Lena. Sie hält ihm ruhig den Karton JONAS hin."
+   "note": "Jonas' Blick aus der offenen Tür auf Lena. Sie schaut ihn (Kamera) an und hält ihm ruhig den Karton JONAS hin."
   },
   {
    "id": "s19",
@@ -739,13 +755,20 @@
      "key": "lena",
      "outfit": "drinnen",
      "mark": "davor",
-     "pose": "steht",
+     "pose": "reicht",
      "emotion": "neutral",
-     "look": "jonas"
+     "look": "jonas",
+     "prop": {
+      "kind": "paket",
+      "hand": "R",
+      "data": {
+       "aufschrift": "JONAS"
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Über Lenas Schulter: Jonas steht in der Tür der Nachbarin. Ertappt."
+   "note": "Über Lenas Schulter, sie hält den Karton noch: Jonas steht in der Tür der Nachbarin. Ertappt."
   },
   {
    "id": "s20",
@@ -764,11 +787,12 @@
    "sfx": [
     {
      "name": "kuckuck",
-     "prompt": "cuckoo clock calling twice, wooden mechanical cuckoo, close and clear",
+     "prompt": "cuckoo clock calling exactly once, wooden mechanical cuckoo, close and clear",
      "secs": 1.3
     }
    ],
-   "note": "Die Uhr fällt ihm ins Wort. Zifferblatt halb zehn, in Wahrheit ist es 21:37, wieder sieben Minuten zu spät."
+   "note": "Die Uhr fällt ihm ins Wort: zur halben Stunde ein einziger Ruf. Zifferblatt halb zehn, in Wahrheit ist es 21:37, wieder sieben Minuten zu spät.",
+   "move": "rein"
   },
   {
    "id": "s21",
@@ -796,6 +820,11 @@
      "beats": [
       {
        "line": "l22",
+       "word": 2,
+       "look": "jonas"
+      },
+      {
+       "line": "l22",
        "word": 3,
        "emotion": "schmunzelt"
       }
@@ -803,7 +832,7 @@
     }
    ],
    "sfx": [],
-   "note": "Lena bleibt ruhig. Nur ein kleines, müdes Lächeln."
+   "note": "Lena horcht erst zur Uhr, dann schaut sie Jonas an (außerhalb des Bildes). Ruhig, nur ein kleines, müdes Lächeln."
   },
   {
    "id": "s22",
@@ -825,7 +854,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Genau dasselbe Bild wie in Einstellung 1, damit der Film nahtlos von vorn beginnt."
+   "note": "Genau dasselbe Bild wie in Einstellung 1, damit der Film nahtlos von vorn beginnt.",
+   "move": "rein"
   }
  ]
 }

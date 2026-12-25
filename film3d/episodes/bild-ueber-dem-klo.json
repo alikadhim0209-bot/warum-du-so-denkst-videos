@@ -1,0 +1,915 @@
+{
+ "slug": "bild-ueber-dem-klo",
+ "channel": "goat",
+ "title": "4.000 Euro für dieses Bild. Dann sagt sein Sohn EINEN Satz",
+ "question": "Wie wird aus einem Bild für 9,99 Euro ein Bild für 4.000 Euro?",
+ "description": "Viktor will seinem Sohn zeigen, wie man Wert erkennt, und bietet immer mehr für ein Bild im Café. Bis Emil verrät, woher er es kennt. (Erfundene Geschichte, der Museumstest ist echt: 2015 hing ein Druck für etwa 10 Euro in einem Museum in Arnhem, angeblich von einem berühmten Künstler. Ein Besucher schätzte ihn auf 2,5 Millionen Euro. Es war eine Videoaktion, bezahlt vom Händler des Drucks.) Keine Anlageberatung.",
+ "hashtags": [
+  "#geld",
+  "#wert",
+  "#hype",
+  "#psychologie",
+  "#shorts"
+ ],
+ "tags": [
+  "preis und wert",
+  "hype",
+  "geld verstehen",
+  "börse einfach erklärt",
+  "verhandeln",
+  "kunst preis",
+  "museum arnhem",
+  "kurzgeschichte",
+  "kurzfilm deutsch",
+  "vater und sohn"
+ ],
+ "first_comment": "Ich hätte bei Emils Satz meinen Kakao über den Tisch geprustet. Wofür hast du mal viel zu viel bezahlt, nur weil es besonders klang? Schreib es mir. Und wenn du lachen musstest, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "4.000 € DAFÜR?",
+ "source_note": "Rahmenhandlung erfunden. Wahrer Kern: Videoaktion der niederländischen Gruppe LifeHunters im Museum Arnhem, März 2015: Druck für etwa 10 Euro, als Werk eines erfundenen Künstlers gezeigt; ein Besucher nennt 2,5 Millionen Euro. Das war eine einzelne Schätzung, kein Gebot und kein Gutachten. The World berichtet nach einem Interview mit einem der Macher, dass der Händler das Video bezahlt hat; darum im Film 'für ein Video' und kein Markenname. Nur über Suchauszüge geprüft, die Seiten selbst waren nicht abrufbar: https://www.dutchnews.nl/features/2015/03/video-dutch-pranksters-show-ikea-art-to-art-experts/ ; https://slate.com/culture/2015/03/lifehunters-pranks-dutch-museumgoers-into-thinking-an-ikea-painting-is-worth-millions.html ; https://theworld.org/stories/2015/03/23/prank-involving-ikea-art-shows-art-world-just-you-think-it . Der Börsenvergleich ist nur ein Bild und keine Aussage zu einem bestimmten Wert.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "viktor",
+   "text": "[firmly] Viertausend Euro. Für dieses Bild. Bar!"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[curious] Gleich sagt sein Sohn einen Satz. Und der Deal platzt."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Dabei wollte er Emil nur zeigen, wie man Wert erkennt."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[proud] Siehst du das Bild, Emil? So sieht eine Wertanlage aus."
+  },
+  {
+   "id": "l5",
+   "who": "viktor",
+   "text": "Was soll das kosten?",
+   "off": true
+  },
+  {
+   "id": "l6",
+   "who": "lena",
+   "text": "[surprised] Das ist eigentlich nicht zu verkaufen."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Viktor hört nur: wertvoll."
+  },
+  {
+   "id": "l8",
+   "who": "viktor",
+   "text": "[confident] Fünfhundert.",
+   "off": true
+  },
+  {
+   "id": "l9",
+   "who": "lena",
+   "text": "[hesitant] Nein, das ist wirklich nur ..."
+  },
+  {
+   "id": "l10",
+   "who": "viktor",
+   "text": "[firmly] Zweitausend!",
+   "off": true
+  },
+  {
+   "id": "l11",
+   "who": "emil",
+   "text": "Papa, das Bild kenn ich."
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[whispers] Jetzt nicht, Emil. Papa verhandelt."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[serious] Die Wirtin schweigt. Also legt er noch drauf."
+  },
+  {
+   "id": "l14",
+   "who": "viktor",
+   "text": "[firmly] Viertausend! Bar!",
+   "off": true
+  },
+  {
+   "id": "l15",
+   "who": "emil",
+   "text": "[calm] Papa. Das hängt bei Oma auf dem Klo."
+  },
+  {
+   "id": "l16",
+   "who": "emil",
+   "text": "[matter-of-fact] Da sagst du immer, es ist hässlich.",
+   "off": true
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "Langsam wandert das Geld zurück."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Die Wirtin dreht das Bild um. Neun Euro neunundneunzig."
+  },
+  {
+   "id": "l19",
+   "who": "lena",
+   "text": "[embarrassed] Wollt ich ja sagen. War nur für die leere Wand."
+  },
+  {
+   "id": "l20",
+   "who": "emil",
+   "text": "[curious] Papa? Wer wollte das Bild denn noch?"
+  },
+  {
+   "id": "l21",
+   "who": "viktor",
+   "text": "[quietly] Niemand."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[serious] So kann ein Hype entstehen. Auch an der Börse."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[curious] Echt passiert: Für ein Video hing so ein Zehn-Euro-Druck im Museum Arnhem."
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "[surprised] Angeblich von einem Starkünstler. Ein Besucher schätzte: zweieinhalb Millionen!"
+  },
+  {
+   "id": "l25",
+   "who": "erzaehler",
+   "text": "Am nächsten Tag fragt ein Gast: Was kostet das Bild?"
+  },
+  {
+   "id": "l26",
+   "who": "lena",
+   "text": "[playful] Das ist eigentlich nicht zu verkaufen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "reicht",
+     "emotion": "ueberheblich",
+     "look": "lena",
+     "prop": {
+      "kind": "geld",
+      "hand": "R",
+      "data": {
+       "betrag": 4000
+      }
+     }
+    },
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "cafe_atmo",
+     "line": "l1",
+     "word": 0,
+     "prompt": "quiet cafe ambience, soft murmur and cups",
+     "secs": 3.0
+    }
+   ],
+   "note": "Mann im Anzug hält der Wirtin ein Geldbündel hin. Hinter ihr an der Wand gut sichtbar das Bild (in allen Einstellungen dasselbe): abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l2",
+       "word": 6,
+       "look": "viktor",
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der Sohn: ein Junge mit Kakao-Tasse vor sich. Er schaut hoch zum Bild an der Wand, dann zu seinem Vater. Er weiß etwas.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Ein paar Minuten früher: Vater im Anzug und Sohn am Cafétisch, das Bild hängt gut sichtbar über ihnen an der sonst leeren Wand. Noch kein Geld auf dem Tisch."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 3,
+       "pose": "zeigt",
+       "look": "weg"
+      }
+     ]
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor belehrt seinen Sohn und zeigt auf das Bild an der Wand."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "an_der_wand",
+    "surface": "wand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Das Bild allein an der Wand: schlicht, kein Preisschild. Der Zuschauer muss es später wiedererkennen."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 1,
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Die Wirtin mit Schürze ist überrascht: Damit hat sie nicht gerechnet.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7",
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "scheine",
+    "surface": "cafetisch",
+    "data": {
+     "betrag": 500,
+     "daneben": "Kakao-Tasse"
+    }
+   },
+   "sfx": [
+    {
+     "name": "geld_eins",
+     "line": "l8",
+     "word": 0,
+     "prompt": "stack of paper banknotes put down on wooden table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Leiter, Stufe eins: fünf Hunderter auf dem Cafétisch, daneben die Kakao-Tasse. Dieser Bildausschnitt kommt dreimal, der Stapel wächst."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 1,
+       "pose": "hand_offen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Die Wirtin will die Sache ehrlich aufklären, kommt aber nicht zu Wort.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "scheine",
+    "surface": "cafetisch",
+    "data": {
+     "betrag": 2000,
+     "daneben": "Kakao-Tasse"
+    }
+   },
+   "sfx": [
+    {
+     "name": "geld_zwei",
+     "line": "l10",
+     "word": 0,
+     "prompt": "stack of paper banknotes put down on wooden table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Leiter, Stufe zwei: gleicher Ausschnitt, deutlich mehr Scheine."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l11",
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 0,
+       "emotion": "verlegen"
+      }
+     ]
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 0,
+       "pose": "abwehr",
+       "emotion": "genervt"
+      },
+      {
+       "line": "l12",
+       "word": 3,
+       "pose": "haende_tisch",
+       "look": "weg",
+       "emotion": "ueberheblich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emil will etwas Wichtiges sagen. Der Vater bremst ihn mit ruhiger Hand, ohne richtig hinzusehen."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l13",
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "scheine",
+    "surface": "cafetisch",
+    "data": {
+     "betrag": 4000,
+     "daneben": "Kakao-Tasse"
+    }
+   },
+   "sfx": [
+    {
+     "name": "geld_drei",
+     "line": "l14",
+     "word": 0,
+     "prompt": "stack of paper banknotes put down on wooden table",
+     "secs": 0.7
+    }
+   ],
+   "note": "Leiter, Stufe drei: gleicher Ausschnitt, der Stapel ist jetzt dick. Wir sind wieder beim Anfang."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Der eine Satz. Emil sagt ihn ganz ruhig und ernst. Danach kurz Stille auf seinem Gesicht.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "klo",
+    "surface": "wand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "abstrakter Druck: großer blauer Kreis, darunter ein schiefer ockerfarbener Strich, cremefarbener Grund, schmaler schwarzer Rahmen"
+     }
+    },
+    "data": {
+     "wand": "alte rosa Fliesen",
+     "daneben": "Klopapierrolle am Halter, gehäkelter Klorollenhut"
+    }
+   },
+   "sfx": [],
+   "note": "Genau dasselbe Bild an gekachelter Wand, direkt daneben ein Halter mit Klopapierrolle. Der Witz muss ohne Ton sitzen."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 0,
+       "look": "hand",
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor ist sprachlos. Sein Blick geht zum Geld, er zieht den Stapel langsam zu sich.",
+   "partner": "tisch1_a"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "rueckseite",
+    "surface": "cafetisch",
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "9,99 €"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "rahmen",
+     "line": "l18",
+     "word": 3,
+     "prompt": "light wooden picture frame set down on table",
+     "secs": 0.6
+    }
+   ],
+   "note": "Beweis: Rückseite des Rahmens, brauner Karton, groß darauf ein Aufkleber mit 9,99 €. Kein Händlername."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 4,
+       "pose": "achselzucken",
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Die Wirtin ist ehrlich und ein bisschen verlegen. Hinter ihr die leere Wand mit einem Nagel.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l20",
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l20",
+       "word": 1,
+       "look": "emil"
+      },
+      {
+       "line": "l21",
+       "word": 0,
+       "look": "boden"
+      }
+     ]
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil fragt ganz unschuldig. Viktor begreift: Er hat die ganze Zeit nur gegen sich selbst geboten."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "app_depot",
+     "data": {
+      "gewinn": "+700 %",
+      "datum": "heute",
+      "zeilen": [
+       "Start: 500 €",
+       "Jetzt: 4.000 €",
+       "Wert dahinter: 9,99 €"
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Übertragung auf die Börse: steigende Kurve auf einem Handy, 500 auf 4.000. Nur ein Bild, kein echter Wert, kein Name."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "museum",
+    "surface": "wand",
+    "graphic": {
+     "kind": "foto",
+     "data": {
+      "beschreibung": "anderer abstrakter Druck, selbst gestaltet: bunte weiche Farbflächen, schmaler weißer Rahmen"
+     }
+    },
+    "data": {
+     "schild": "Arnhem, 2015",
+     "licht": "Museumsstrahler"
+    }
+   },
+   "sfx": [],
+   "note": "Ein anderer, neutraler Druck (nicht das Original zeigen) an weißer Museumswand unter einem Strahler, daneben ein kleines Schild: Arnhem, 2015."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "museumsschild",
+    "surface": "wand",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Schätzung eines Besuchers: 2.500.000 €"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Die Zahl groß zum Mitlesen: Schätzung eines einzelnen Besuchers, kein Gebot und kein Kaufpreis."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l25"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_b",
+     "pose": "sitzt",
+     "emotion": "misstrauisch",
+     "look": "weg"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l25",
+     "word": 0,
+     "prompt": "small shop door bell, single soft ring",
+     "secs": 1.2
+    }
+   ],
+   "note": "Nächster Tag, gleiches Café, gleicher Tisch: Das Bild hängt wieder. Ein neuer Gast sitzt davor und schaut es interessiert an. Es geht von vorn los."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l26"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "kellnerin",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l26",
+       "word": 1,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Gleiche Einstellung und gleicher Satz wie beim ersten Mal, nur schmunzelt sie jetzt. Harter Schnitt auf das Geldbündel vom Anfang.",
+   "partner": "tisch1_b"
+  }
+ ]
+}

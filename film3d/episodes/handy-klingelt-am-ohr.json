@@ -1,0 +1,935 @@
+{
+ "slug": "handy-klingelt-am-ohr",
+ "channel": "psyche",
+ "title": "Er telefoniert mit seinem Bruder … warum ruft der ihn GERADE an?",
+ "question": "Warum ruft ihn der Bruder an, mit dem er gerade telefoniert?",
+ "description": "Jeden Morgen um sieben telefoniert Jonas mit seinem Bruder. Dann steht der Bruder vor der Tür und weiß von nichts. (Erfundene Geschichte, der Truth-Default ist echt: Ohne Anlass zum Zweifel halten wir andere erst einmal für ehrlich. Theorie von Timothy Levine, 2014.)",
+ "hashtags": [
+  "#psychologie",
+  "#lügen",
+  "#beziehung",
+  "#brüder",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "truth default",
+  "truth default theorie",
+  "lügen erkennen",
+  "warum wir lügen glauben",
+  "vertrauen beziehung",
+  "bruder",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Ich hätte Jonas das mit dem Knie auch geglaubt. Gibt es jemanden, den du schon lange anrufen willst? Schreib es mir. Und wenn dich die Geschichte erwischt hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "WER ist da dran?",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Truth-Default-Theorie (Timothy R. Levine, 2014, Journal of Language and Social Psychology 33(4), 378-392, DOI 10.1177/0261927X14535916): Wir gehen passiv von Ehrlichkeit aus, solange kein Auslöser Verdacht weckt. Per Websuche bestätigt (Suchauszüge, Volltext nicht gelesen): https://www.gwern.net/doc/psychology/2014-levine.pdf . Nur Hintergrund, im Film nicht genannt: Bond und DePaulo 2006, im Schnitt 54 Prozent richtige Urteile über Lüge und Wahrheit: https://pubmed.ncbi.nlm.nih.gov/16859438/ . Die Motive der Figuren (Scham, Karte fürs Knie) sind erfunden und kein Studienergebnis.",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Jonas telefoniert mit seinem Bruder."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[surprised] Da ruft genau dieser Bruder an."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "[curious] Jonas macht das jeden Morgen. Punkt sieben, seit zwei Jahren."
+  },
+  {
+   "id": "l4",
+   "who": "jonas",
+   "text": "[laughs] Nein, echt? Der Hund schon wieder? Und dein Knie?"
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Seine Freundin Lena kennt den nur vom Zuhören."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Für sein Knie schreibt sie ihm sogar eine Karte."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[serious] Dann klingelt es. Jonas ist nicht da."
+  },
+  {
+   "id": "l8",
+   "who": "karim",
+   "text": "[warm] Hallo. Ich bin Karim. Der Bruder von Jonas."
+  },
+  {
+   "id": "l9",
+   "who": "lena",
+   "text": "[excited] Karim! Endlich! Was macht dein Knie?"
+  },
+  {
+   "id": "l10",
+   "who": "karim",
+   "text": "[surprised] Welches Knie?"
+  },
+  {
+   "id": "l11",
+   "who": "karim",
+   "text": "[serious] Wir haben seit sechs Jahren kein Wort geredet."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[whispers] Mit wem telefoniert Jonas dann jeden Morgen?"
+  },
+  {
+   "id": "l13",
+   "who": "lena",
+   "text": "[serious] Karim, ruf ihn an. Morgen früh, Punkt sieben."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Am nächsten Morgen."
+  },
+  {
+   "id": "l15",
+   "who": "jonas",
+   "text": "[laughs] Echt, Karim? Mit dem Knie aufs Fahrrad?"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[whispers] Da klingelt das Handy. An seinem Ohr."
+  },
+  {
+   "id": "l17",
+   "who": "lena",
+   "text": "[calm] Geh ran. Er steht vor der Tür."
+  },
+  {
+   "id": "l18",
+   "who": "jonas",
+   "text": "[sad] Ich wollte ihn jeden Morgen anrufen. Ich hab mich nie getraut."
+  },
+  {
+   "id": "l19",
+   "who": "karim",
+   "text": "[warm] Sag mal, seit wann hab ich einen Hund?"
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[curious] Die Karte ging nie raus. Warum hat Lena nie gezweifelt?"
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Der Effekt heißt Truth-Default: Wir glauben anderen, bis uns etwas stutzig macht."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[warm] Jonas telefoniert immer noch jeden Morgen."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "Nur ist jetzt jemand dran."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "telefon_ohr",
+     "emotion": "lacht",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "word": 3,
+       "emotion": "geschockt",
+       "look": "hand",
+       "line": "l1"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "klingelton",
+     "line": "l1",
+     "word": 2,
+     "prompt": "generic smartphone ringtone, bright and close",
+     "secs": 1.6
+    }
+   ],
+   "note": "Mann in der Küche, Handy am Ohr, lacht ins Gespräch. Noch im Satz klingelt genau dieses Handy, sein Lachen friert ein."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Bruder Karim",
+      "zeit": "07:00",
+      "status": "ruft an"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "klingelton",
+     "line": "l2",
+     "word": 0,
+     "prompt": "generic smartphone ringtone, bright and close",
+     "secs": 2.0
+    }
+   ],
+   "note": "Display formatfüllend: Bruder Karim ruft an. Kein zweites, laufendes Gespräch auf dem Display. Ohne Ton verständlich: Der Bruder kann nicht schon dran sein."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "07:00"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l3",
+     "word": 0,
+     "prompt": "quiet kitchen wall clock ticking",
+     "secs": 2.5
+    }
+   ],
+   "note": "Küchenuhr an der Wand, genau sieben Uhr: ein festes Ritual."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "telefon_ohr",
+     "emotion": "lacht",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "word": 6,
+       "emotion": "besorgt",
+       "line": "l4"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas plaudert völlig glaubwürdig: lacht, hört zu, fragt mitfühlend nach. Dieselbe Küche, ein früherer Morgen."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "telefon_ohr",
+     "emotion": "lacht",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Überblick: Lena sitzt am Küchentisch und hört lächelnd zu, Jonas steht hinten mit dem Handy am Ohr. Ein Paar, ein normaler Morgen."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "karte",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Gute Besserung fürs Knie, Karim! Deine Lena"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l6",
+     "word": 1,
+     "prompt": "pen writing softly on a card",
+     "secs": 1.2
+    }
+   ],
+   "note": "Lenas Genesungskarte, handschriftlich, groß lesbar. Sie glaubt jedes Wort."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Lena + Jonas",
+      "Ruth",
+      "Viktor"
+     ],
+     "finger": "erwachsen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l7",
+     "word": 1,
+     "prompt": "apartment door bell, single ring",
+     "secs": 1.2
+    }
+   ],
+   "note": "Finger drückt am Hauseingang den Klingelknopf mit dem Schild \"Lena + Jonas\": Besuch."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "lena",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "L"
+     }
+    },
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Über Lenas Schulter: ein fremder Mann im Mantel vor der offenen Wohnungstür, Briefumschlag in der Hand. Das ist der echte Bruder."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": "karim",
+     "beats": [
+      {
+       "word": 3,
+       "emotion": "besorgt",
+       "look": "karim",
+       "line": "l9"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena strahlt, als würde sie ihn seit Jahren kennen, und fragt fürsorglich nach dem Knie.",
+   "partner": "davor"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.8,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "lena",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Karim versteht die Frage nicht. Kurze Stille: Hier kippt die Geschichte.",
+   "partner": "offen"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Für meinen Bruder Jonas"
+     }
+    },
+    "data": {
+     "zustand": "zerknickt, oft in der Hand gehalten"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l11",
+     "word": 0,
+     "prompt": "paper envelope handled softly",
+     "secs": 0.6
+    }
+   ],
+   "note": "Zerknickter Umschlag in Karims Hand, von Hand beschriftet: Für meinen Bruder Jonas. Beweis, wer er ist. Karim spricht aus dem Off dieses Bildes."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "lena",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tiefer_ton",
+     "line": "l12",
+     "word": 0,
+     "prompt": "low subtle suspense tone",
+     "secs": 2.0
+    }
+   ],
+   "note": "Lena und Karim stehen sich stumm im Hausflur gegenüber. Beide begreifen: Da war nie jemand dran."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena ist nicht laut, sie hat einen Plan.",
+   "partner": "davor"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "rein",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "06:59"
+    }
+   },
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l14",
+     "word": 0,
+     "prompt": "quiet kitchen wall clock ticking",
+     "secs": 1.6
+    }
+   ],
+   "note": "Dieselbe Küchenuhr, eine Minute vor sieben. Wir warten auf den Anruf."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15",
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "telefon_ohr",
+     "emotion": "lacht",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "word": 1,
+       "emotion": "geschockt",
+       "line": "l16"
+      },
+      {
+       "word": 5,
+       "pose": "handy_schauen",
+       "look": "hand",
+       "line": "l16"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "klingelton",
+     "line": "l16",
+     "word": 0,
+     "prompt": "generic smartphone ringtone, bright and close",
+     "secs": 2.6
+    }
+   ],
+   "note": "Wieder das erste Bild: Jonas spielt sein Gespräch wie immer. Dann klingelt das Handy an seinem Ohr, das Lachen friert ein, er nimmt es langsam herunter."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "klingelton",
+     "line": "l17",
+     "word": 0,
+     "prompt": "smartphone ringtone, a few steps away",
+     "secs": 1.6
+    }
+   ],
+   "note": "Lena steht im Raum und schaut ihn ruhig an. Kein Geschrei: Sie weiß alles.",
+   "partner": "kueche"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "boden",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "word": 6,
+       "emotion": "traurig",
+       "look": "lena",
+       "line": "l18"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas gibt es zu. Aus dem Lügner wird ein Mann, der seinen Bruder vermisst.",
+   "partner": "raum"
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "jonas",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "word": 5,
+       "emotion": "schmunzelt",
+       "line": "l19"
+      }
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Die Tür ist offen, die Brüder stehen sich gegenüber. Karim macht den ersten Schritt mit einem Schmunzeln."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "schrank_schublade",
+    "variant": "tag",
+    "surface": "kueche",
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Gute Besserung fürs Knie, Karim! Deine Lena"
+     }
+    },
+    "data": {
+     "offen": "halb",
+     "inhalt": [
+      "karte"
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "name": "schublade",
+     "line": "l20",
+     "word": 0,
+     "prompt": "wooden kitchen drawer sliding open",
+     "secs": 0.8
+    }
+   ],
+   "note": "Offene Küchenschublade: Darin liegt Lenas Karte. Jonas hat sie nie abgeschickt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "erleichtert",
+     "look": "karim"
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Beide Brüder sitzen zusammen am Küchentisch und reden wirklich miteinander. Dazu die Erklärung des Effekts."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "anruf",
+     "data": {
+      "name": "Bruder Karim",
+      "zeit": "04:12",
+      "status": "verbunden"
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Dasselbe Display wie am Anfang, aber jetzt mit laufendem Gespräch: verbunden, vier Minuten."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "telefon_ohr",
+     "emotion": "lacht",
+     "look": "weg",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Gleicher Bildausschnitt wie die erste Einstellung: Jonas, Handy am Ohr, lacht. Diesmal echt. Geht nahtlos in den Anfang über."
+  }
+ ]
+}

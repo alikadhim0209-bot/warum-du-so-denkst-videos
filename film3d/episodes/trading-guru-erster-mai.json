@@ -1,0 +1,944 @@
+{
+ "slug": "trading-guru-erster-mai",
+ "channel": "goat",
+ "title": "+8.740 Euro in 11 Minuten. Dann fragt sie nach dem DATUM",
+ "question": "Warum fliegt der Trading-Verkäufer durch ein einziges Datum auf?",
+ "description": "Jonas verkauft Karim ein Trading-Coaching. Sein Beweis ist ein Gewinn auf dem Handy, samt Datum und Uhrzeit. Am Nebentisch sitzt eine Frau, die diesen Tag genau kennt. (Erfundene Geschichte, der handelsfreie 1. Mai an Xetra und der Börse Frankfurt ist echt.) Keine Anlageberatung.",
+ "hashtags": [
+  "#börse",
+  "#trading",
+  "#finanzwissen",
+  "#betrug",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "trading coaching",
+  "trading betrug",
+  "fake gewinne",
+  "screenshot gefälscht",
+  "börse feiertag",
+  "xetra 1. mai",
+  "börse frankfurt",
+  "finanzwissen",
+  "abzocke erkennen",
+  "kurzfilm deutsch"
+ ],
+ "first_comment": "Ehrlich: Hättest du das Datum im ersten Bild bemerkt? Die Geschichte ist erfunden, aber am 1. Mai wird an Xetra und der Börse Frankfurt wirklich nicht gehandelt. Andere Handelsplätze können offen sein. Wenn du die Lüge vor Lena gefunden hast, lass gern ein Like oder ein Abo da. Keine Anlageberatung.",
+ "cover_text": "Findest du die LÜGE?",
+ "source_note": "Geschichte, Figuren, Handelsansicht und Beträge erfunden. Wahrer Kern: Xetra und Börse Frankfurt handeln montags bis freitags, der 1. Mai ist handelsfrei; der 1. Mai 2026 war ein Freitag, der 2. Mai 2026 ein Samstag. Quellen: Xetra-Handelskalender 2026 der Deutschen Börse, https://www.cashmarket.deutsche-boerse.com/resource/blob/4580828/2e493c7db2f5da3c0506456173d96dea/data/Xetra-Handelskalender-2026.pdf ; https://live.deutsche-boerse.com/handeln/handelszeiten-und-kalender . Die Aussage gilt nur für Xetra/Frankfurt, deshalb nennt Jonas den Handelsplatz ausdrücklich; andere Handelsplätze, Broker oder Krypto können an dem Tag handeln. Vorgetäuschte Gewinne: Verbraucherzentrale beschreibt falsche Trading-Portale, auf denen Gewinne nur simuliert sind, https://www.verbraucherzentrale.de/wissen/geld-versicherungen/sparen-und-anlegen/onlinehandel-unserioese-tradingplattformen-erkennen-31474 ; Warnung zu Trading-Coaches: https://www.verbraucherzentrale.de/warnungen/trading-coaches-vorsicht-vor-haltlosen-versprechen-85893 . Alles nur über Suchauszüge geprüft, die Seiten selbst waren nicht abrufbar.",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Siehst du die Lüge auf diesem Handy?"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Karim sieht nur das Plus: über achttausend Euro Gewinn."
+  },
+  {
+   "id": "l3",
+   "who": "jonas",
+   "text": "[confident] In elf Minuten. Das bring ich dir bei."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "[serious] Kosten: fast zweitausend Euro. Karims ganzes Urlaubsgeld."
+  },
+  {
+   "id": "l5",
+   "who": "karim",
+   "text": "[skeptical] Und der Gewinn ist echt?"
+  },
+  {
+   "id": "l6",
+   "who": "jonas",
+   "text": "[confident] Klar. Deutsche Aktie, über Xetra, Börse Frankfurt."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Mit jeder Frage wird Jonas genauer."
+  },
+  {
+   "id": "l8",
+   "who": "karim",
+   "text": "[skeptical] Das kann ja jeder sagen."
+  },
+  {
+   "id": "l9",
+   "who": "jonas",
+   "text": "[proud] Dann schau aufs Datum: Erster Mai, zehn Uhr vierzehn.",
+   "off": true
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[curious] Am Nebentisch hört Lena auf, ihren Kaffee umzurühren."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Aber Karim glaubt es jetzt. Er setzt den Stift an."
+  },
+  {
+   "id": "l12",
+   "who": "lena",
+   "text": "[calm] Entschuldigung. Welcher Tag war das noch mal?"
+  },
+  {
+   "id": "l13",
+   "who": "jonas",
+   "text": "[smug] Erster Mai. Steht doch da."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[curious] Lena legt wortlos ihren Kalender daneben."
+  },
+  {
+   "id": "l15",
+   "who": "lena",
+   "text": "[calm] Ich arbeite an der Börse. Am ersten Mai hab ich frei."
+  },
+  {
+   "id": "l16",
+   "who": "lena",
+   "text": "[calm] Da ist die Börse nämlich zu.",
+   "off": true
+  },
+  {
+   "id": "l17",
+   "who": "jonas",
+   "text": "[nervous] Dann … dann war's eben der zweite."
+  },
+  {
+   "id": "l18",
+   "who": "lena",
+   "text": "[amused] Das war ein Samstag. Auch zu.",
+   "off": true
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "[serious] Einen Gewinn kann man fälschen. Einen Feiertag nicht."
+  },
+  {
+   "id": "l20",
+   "who": "karim",
+   "text": "[relieved] Ich fahr dann doch in den Urlaub."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Jonas bleibt auf zwei Kaffees sitzen."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[amused] Nur auf seinem Handy ist er noch im Plus."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {},
+    "graphic": {
+     "kind": "app_depot",
+     "data": {
+      "gewinn": "+8.740 €",
+      "datum": "1. Mai 2026",
+      "zeilen": [
+       "Deutsche Aktie, Xetra",
+       "Kauf 10:14 Uhr",
+       "Verkauf 10:25 Uhr"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Suchbild vom ersten Bild an: großes grünes Plus, darunter klar lesbar das Datum 1. Mai und Xetra. Erfundene Handelsansicht ohne Logo."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "app_depot",
+       "data": {
+        "gewinn": "+8.740 €",
+        "datum": "1. Mai 2026",
+        "zeilen": [
+         "Deutsche Aktie, Xetra",
+         "Kauf 10:14 Uhr",
+         "Verkauf 10:25 Uhr"
+        ]
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l2",
+       "word": 5,
+       "emotion": "geschockt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim hält das Handy von Jonas und staunt über die grüne Zahl. Er ist der, dem etwas verkauft wird.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l3",
+       "word": 3,
+       "pose": "hand_offen",
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Gegenüber sitzt Jonas, der Verkäufer: glatt, selbstsicher, offene Hand.",
+   "partner": "tisch1_a"
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {
+     "daneben": "Stift ohne Kappe"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "TRADING-COACHING",
+      "zeilen": [
+       "Preis: 1.990 €",
+       "Unterschrift:",
+       "________________"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "line": "l4",
+     "word": 0,
+     "prompt": "a sheet of paper sliding across a wooden table, short",
+     "secs": 1.0
+    }
+   ],
+   "note": "Der Einsatz: ein Vertrag über 1.990 Euro, die Unterschrift fehlt noch."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim zweifelt und schaut Jonas direkt an.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 1,
+       "pose": "hand_offen"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas antwortet sofort und legt noch eine Angabe drauf.",
+   "partner": "tisch1_a"
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "karim"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "kaffee_ruehren",
+     "line": "l7",
+     "word": 0,
+     "prompt": "metal teaspoon slowly stirring in a ceramic coffee cup, close, quiet cafe",
+     "secs": 2.2
+    }
+   ],
+   "note": "Überblick über das Café: Karim und Jonas sitzen sich am Tisch gegenüber, zwischen ihnen Vertrag, Handy und zwei Kaffeetassen. Dicht daneben der Nebentisch mit einer weiteren Tasse."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 2,
+       "pose": "achselzucken"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim ist noch nicht überzeugt.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {},
+    "graphic": {
+     "kind": "app_depot",
+     "data": {
+      "gewinn": "+8.740 €",
+      "datum": "1. Mai 2026",
+      "zeilen": [
+       "Deutsche Aktie, Xetra",
+       "Kauf 10:14 Uhr",
+       "Verkauf 10:25 Uhr"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "kaffee_ruehren_nah",
+     "line": "l9",
+     "word": 0,
+     "prompt": "metal teaspoon slowly stirring in a ceramic coffee cup, close, quiet cafe",
+     "secs": 3.0
+    }
+   ],
+   "note": "Der angebliche Beweis ganz nah: dieselbe Ansicht wie im ersten Bild, Kamera fährt auf „1. Mai 2026“ und „10:14 Uhr“. Jonas hält Karim das Handy hin."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "tisch2",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "tasse",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l10",
+       "word": 4,
+       "emotion": "misstrauisch",
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "loeffel_abgelegt",
+     "line": "l10",
+     "word": 3,
+     "prompt": "a teaspoon gently placed on a saucer, single soft clink, then silence",
+     "secs": 1.0
+    }
+   ],
+   "note": "Neue Figur: Lena sitzt allein am Nebentisch im Blazer. Sie hat alles gehört und hält plötzlich still.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "stift",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {
+     "zustand": "Kappe ab, Spitze auf der Unterschriftenzeile"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "1.990 €",
+      "zeilen": [
+       "Unterschrift:",
+       "________________"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Gefahr: Die Stiftspitze steht schon auf der leeren Unterschriftenzeile."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "tisch2",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena mischt sich ruhig und höflich ein. Eine einzige Frage.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 2,
+       "pose": "zeigt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas ahnt nichts und wiederholt stolz seinen Fehler.",
+   "partner": "tisch2"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {
+     "daneben": "Handy mit grünem Plus und dem Datum 1. Mai"
+    },
+    "graphic": {
+     "kind": "kalenderblatt",
+     "data": {
+      "tag": "1",
+      "monat": "Mai",
+      "wochentag": "Freitag, Feiertag"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "kalender_ablegen",
+     "line": "l14",
+     "word": 1,
+     "prompt": "a small pocket calendar placed on a wooden table, soft thud",
+     "secs": 0.8
+    }
+   ],
+   "note": "Der Beweis: Taschenkalender neben dem Handy. Auf beiden steht der 1. Mai, im Kalender ist er ein Feiertag."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "ueberheblich",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 6,
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena steht jetzt am Tisch, Jonas sitzt vor ihr. Sein Grinsen verschwindet."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 5,
+       "emotion": "geschockt",
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Nur Jonas im Bild: In diesem Moment begreift er, dass er aufgeflogen ist.",
+   "partner": "steht"
+  },
+  {
+   "id": "s17",
+   "lines": [],
+   "type": "insert",
+   "pause": 1.1,
+   "move": "ruhig",
+   "insert": {
+    "kind": "stift",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {
+     "zustand": "Kappe drauf, liegt quer auf dem Vertrag"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "1.990 €",
+      "zeilen": [
+       "Unterschrift:",
+       "________________"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "kappe_klick",
+     "prompt": "a pen cap clicking shut, single crisp click, close",
+     "secs": 0.6
+    }
+   ],
+   "note": "Ohne Worte: Die Kappe sitzt wieder auf dem Stift. Die Unterschriftenzeile ist leer."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 2,
+       "pose": "achselzucken",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas sucht eine Ausrede und wählt einfach den nächsten Tag.",
+   "partner": "steht"
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "kalender",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {},
+    "graphic": {
+     "kind": "kalenderblatt",
+     "data": {
+      "tag": "2",
+      "monat": "Mai",
+      "wochentag": "Samstag"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "blatt_umschlagen",
+     "line": "l18",
+     "word": 0,
+     "prompt": "one small calendar page turning, crisp paper",
+     "secs": 0.7
+    }
+   ],
+   "note": "Zweiter Treffer: Der Tag danach war ein Samstag. Auch da wird an der Börse nicht gehandelt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l19",
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "reicht",
+     "emotion": "neutral",
+     "look": "jonas",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "TRADING-COACHING",
+        "zeilen": [
+         "1.990 €",
+         "Unterschrift: ______"
+        ]
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l20",
+       "word": 0,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim gibt den Vertrag ohne Unterschrift zurück. Das Urlaubsgeld bleibt bei der Familie.",
+   "partner": "tisch1_b"
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "cafe",
+   "variant": "tag",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "boden"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerglocke",
+     "line": "l21",
+     "word": 0,
+     "prompt": "small cafe door bell as someone leaves, distant",
+     "secs": 1.2
+    }
+   ],
+   "note": "Jonas sitzt allein am Tisch. Der Stuhl gegenüber ist leer, vor ihm stehen zwei Kaffeetassen."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "cafetisch",
+    "data": {
+     "daneben": "Kassenbon: 2 Kaffee, 7,60 €"
+    },
+    "graphic": {
+     "kind": "app_depot",
+     "data": {
+      "gewinn": "+8.740 €",
+      "datum": "1. Mai 2026",
+      "zeilen": [
+       "Deutsche Aktie, Xetra",
+       "Kauf 10:14 Uhr",
+       "Verkauf 10:25 Uhr"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Schleife: dasselbe Handy im selben Ausschnitt wie im ersten Bild, daneben jetzt der Kassenbon über zwei Kaffees, 7,60 Euro."
+  }
+ ]
+}

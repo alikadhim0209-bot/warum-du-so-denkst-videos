@@ -1,9 +1,9 @@
 {
  "slug": "der-junge-der-klingelt",
  "channel": "ali",
- "title": "Er klingelt bei ALLEN und sucht einen Freund. Aber für wen?",
- "question": "Für wen sucht Emil einen Freund?",
- "description": "Jeden Tag um vier klingelt Emil im ganzen Haus und fragt, ob jemand einen Freund sucht. Alle halten ihn für einsam, bis Viktor die Tür aufreißt. (Erfundene Geschichte, die Einsamkeit dahinter ist echt: Laut Einsamkeitsbarometer waren 2021 in Deutschland 11,3 Prozent der Erwachsenen einsam.)",
+ "title": "Alle haben Mitleid mit dem Jungen. Bis EINER die Tür aufreißt",
+ "question": "Warum fragt Emil im ganzen Haus nach einem Freund?",
+ "description": "Jeden Tag um vier klingelt Emil bei den Nachbarn und fragt, ob jemand einen Freund sucht. Alle halten ihn für einsam, bis Viktor die Tür aufreißt. (Erfundene Geschichte, die Einsamkeit dahinter ist echt: Laut Einsamkeitsbarometer waren 2021 in Deutschland 11,3 Prozent der Erwachsenen einsam.)",
  "hashtags": [
   "#kurzgeschichte",
   "#nachbarn",
@@ -22,7 +22,7 @@
   "kurzfilm deutsch",
   "herz geschichte"
  ],
- "first_comment": "Beim Satz mit dem leeren Stuhl musste ich selbst schlucken. Bei wem würdet ihr morgen um vier klingeln? Wenn euch Emil berührt hat, lasst gern ein Like und ein Abo da.",
+ "first_comment": "Ich hätte Emil am Anfang genauso falsch verstanden wie alle im Haus. Bei wem würdet ihr morgen um vier klingeln? Wenn ihr Emil mögt, lasst gern ein Like und ein Abo da.",
  "cover_text": "Freund gesucht?",
  "source_note": "Erfundene Geschichte. Anregung: ein Türklingel-Video aus Texas (Juli 2023), in dem ein Junge einen Nachbarn nach Freunden fragt, https://ksat.com/news/texas/2023/07/11/community-rallies-around-bullied-texas-boy-who-knocked-on-neighbors-door-to-look-for-friends (Name und Aussehen bewusst nicht verwendet). Wahrer Kern, nur in der Beschreibung: Einsamkeitsbelastung ab 18 Jahren 28,2 Prozent (2020) und 11,3 Prozent (2021), Einsamkeitsbarometer 2024, https://www.bmbfsfj.bund.de/bmbfsfj/aktuelles/alle-meldungen/erstes-einsamkeitsbarometer-fuer-deutschland-veroeffentlicht-240202",
  "music": "warm",
@@ -35,12 +35,12 @@
   {
    "id": "l2",
    "who": "erzaehler",
-   "text": "Jeden Tag um vier klingelt Emil bei allen Nachbarn."
+   "text": "Jeden Tag um vier klingelt Emil bei den Nachbarn."
   },
   {
    "id": "l3",
    "who": "erzaehler",
-   "text": "Alle denken: Der arme Junge hat keine Freunde."
+   "text": "Alle denken: Der arme Junge ist einsam."
   },
   {
    "id": "l4",
@@ -50,7 +50,7 @@
   {
    "id": "l5",
    "who": "erzaehler",
-   "text": "Emil antwortet nicht. Er schreibt es auf."
+   "text": "Emil antwortet nicht. Er notiert nur: Ruth, ja."
   },
   {
    "id": "l6",
@@ -162,7 +162,7 @@
   {
    "id": "l27",
    "who": "erzaehler",
-   "text": "[curious] Morgen um vier ist die nächste Tür dran."
+   "text": "[curious] Morgen um vier ist das nächste Haus dran."
   }
  ],
  "shots": [
@@ -354,7 +354,7 @@
     "l8"
    ],
    "type": "insert",
-   "pause": 0.5,
+   "pause": 0.4,
    "move": "rein",
    "insert": {
     "kind": "schild",
@@ -477,7 +477,7 @@
     "l12"
    ],
    "type": "actor",
-   "pause": 0.4,
+   "pause": 0.2,
    "set": "flur",
    "variant": "tag",
    "door": "offen",
@@ -577,7 +577,11 @@
      "mark": "davor",
      "pose": "steht",
      "emotion": "besorgt",
-     "look": "viktor"
+     "look": "viktor",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "L"
+     }
     }
    ],
    "sfx": [],
@@ -589,7 +593,7 @@
     "l15"
    ],
    "type": "actor",
-   "pause": 0.6,
+   "pause": 0.5,
    "set": "flur",
    "variant": "tag",
    "door": "offen",
@@ -929,7 +933,7 @@
     "graphic": {
      "kind": "schulheft",
      "data": {
-      "text": "Viktor + Ruth ✓\n\nMorgen:\nHerr Kern ???"
+      "text": "Viktor + Ruth ✓\n\nMorgen:\nHaus Nr. 9"
      }
     },
     "data": {
@@ -945,7 +949,7 @@
      "secs": 0.6
     }
    ],
-   "note": "Haken hinter Viktor und Ruth, darunter schon der nächste Name."
+   "note": "Haken hinter Viktor und Ruth, darunter schon das nächste Ziel: das Nachbarhaus."
   },
   {
    "id": "s22",
@@ -961,13 +965,15 @@
     "surface": "wand",
     "data": {
      "zeilen": [
-      "Kern"
+      "Kern",
+      "Vogt",
+      "Aydin"
      ],
      "finger": "kind"
     }
    },
    "sfx": [],
-   "note": "Kinderfinger kurz vor dem Klingelknopf mit dem neuen Namen. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife."
+   "note": "Anderes Klingelbrett mit neuen Namen, also ein anderes Haus. Kinderfinger kurz vor dem Knopf. Schnitt genau vor dem Drücken: Das Klingeln am Filmanfang schließt die Schleife."
   }
  ]
 }

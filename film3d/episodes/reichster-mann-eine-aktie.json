@@ -1,0 +1,1088 @@
+{
+ "slug": "reichster-mann-eine-aktie",
+ "channel": "goat",
+ "title": "Mit EINER Aktie wird er Billionär. Dann gibt die Käuferin sie zurück",
+ "question": "Wie wird man mit einer einzigen Aktie Billionär?",
+ "description": "Jonas' Firma macht nichts, hat nichts und verdient nichts. Trotzdem ist er nach einem einzigen Verkauf auf dem Papier Billionär, bis Ruth ihre Aktie zurückgeben will. (Erfundene Geschichte nach einem echten Vorbild aus London, bekannt seit Februar 2022. Die Rechnung hinter dem Börsenwert ist echt: letzter Preis mal Anzahl der Aktien.) Keine Anlageberatung.",
+ "hashtags": [
+  "#börse",
+  "#aktien",
+  "#börsenwert",
+  "#finanzwissen",
+  "#wirtschaft",
+  "#shorts"
+ ],
+ "tags": [
+  "börsenwert",
+  "marktkapitalisierung",
+  "aktien einfach erklärt",
+  "börse für anfänger",
+  "reichster mann der welt",
+  "billionär",
+  "eine aktie",
+  "finanzwissen deutsch",
+  "geld erklärt"
+ ],
+ "first_comment": "Ruth hat neunzig Euro bezahlt, nur um dieses Gesicht zu sehen. Hättest du die Aktie zurückgegeben oder gerahmt an die Wand gehängt? Schreib's mir. Und wenn du mitgerechnet hast, lass gern ein Like und ein Abo da.",
+ "cover_text": "1 Aktie = BILLIONÄR?",
+ "source_note": "Geschichte, Figuren, Preise und Rückkauf sind erfunden. Wahrer Kern: Der britische YouTuber Max Fosh gründete eine Firma mit 10 Milliarden Aktien, verkaufte in London eine davon für 50 Pfund und kam so rechnerisch auf 500 Milliarden Pfund; die Firma wurde danach wieder aufgelöst (Berichte vom Februar 2022): https://www.businesstoday.in/latest/trends/story/heres-how-a-youtube-prankster-became-worlds-richest-man-for-7-mins-323093-2022-02-18 , https://popcrush.com/youtuber-becomes-richest-man-world-briefly/ , https://pinneytalfourd.co.uk/?p=2303 . Den Grund der Auflösung nennt der Film nicht. Formel Börsenwert = Kurs mal Anzahl der Aktien: https://www.boerse.de/boersenlexikon/Boersenwert , https://www.vr.de/privatkunden/themenwelten/finanzen/investieren-anlegen/marktkapitalisierung.html . Rechnung: 100 x 10 Mrd. = 1.000 Mrd. = 1 Billion; 10 x 10 Mrd. = 100 Mrd.; Differenz 900 Mrd.; Bargeld 100 - 10 = 90 Euro. Genau genommen gehört Jonas nach dem Verkauf eine Aktie weniger, der Unterschied (100 Euro) ist für das Ergebnis egal. Warum 100 statt 50 Euro: Mit 500 Milliarden wäre man Ende 2026 nicht mehr der reichste Mensch; der Spitzenplatz lag am 22.12.2026 bei rund 944 Milliarden Dollar ( https://www.litefinance.org/blog/for-beginners/richest-man-in-the-world/ ), eine Billion Euro sind beim Kurs von 1,0690 (22.12.2026, https://www.finanzen.at/nachrichten/devisen/devisen-ezb-richtwerte-euro-referenzkurs-bei-1-0690-us-dollar-1036850732 ) rund 1.069 Milliarden Dollar. Forbes nannte am 1.12.2026 rund 890 Milliarden Dollar für Platz 1 ( https://www.forbes.com.au/news/billionaires/the-top-10-richest-people-in-the-world-june-2026/ ). Den Satz sagt nur Jonas, der Erzähler schränkt ein: auf dem Papier. Jonas' Firma ist nicht börsennotiert, deshalb 'so rechnet man auch an der Börse'. Eine deutsche AG mit so vielen Aktien bräuchte mindestens 10 Mrd. Euro Grundkapital (Paragraf 8 AktG, https://www.gesetze-im-internet.de/aktg/__8.html ), der Film gibt keine Anleitung. Alles über Suchauszüge geprüft, die Seiten selbst waren nicht abrufbar.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Jonas verkauft eine einzige Aktie."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[surprised] Und ist plötzlich Billionär."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Die Käuferin heißt Ruth."
+  },
+  {
+   "id": "l4",
+   "who": "ruth",
+   "text": "[curious] Was macht Ihre Firma denn?"
+  },
+  {
+   "id": "l5",
+   "who": "jonas",
+   "text": "[cheerful] Nichts. Sie hat nichts und verdient nichts."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "Aber sie hat zehn Milliarden Aktien. Alle gehören Jonas."
+  },
+  {
+   "id": "l7",
+   "who": "jonas",
+   "text": "Eine davon kostet hundert Euro."
+  },
+  {
+   "id": "l8",
+   "who": "ruth",
+   "text": "[amused] Das will ich sehen."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "Sein Buchhalter Viktor rechnet sofort nach."
+  },
+  {
+   "id": "l10",
+   "who": "viktor",
+   "text": "Hundert Euro mal zehn Milliarden Aktien ..."
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[surprised] Chef, das sind tausend Milliarden. Eine Billion."
+  },
+  {
+   "id": "l12",
+   "who": "jonas",
+   "text": "[excited] Dann bin ich der reichste Mann der Welt!"
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[amused] Auf dem Papier stimmt das sogar."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[curious] In London hat das ein YouTuber wirklich ausprobiert."
+  },
+  {
+   "id": "l15",
+   "who": "jonas",
+   "text": "[confident] Viktor, was kostet diese Straße?"
+  },
+  {
+   "id": "l16",
+   "who": "ruth",
+   "text": "[calm] Ich möchte meine Aktie wieder verkaufen."
+  },
+  {
+   "id": "l17",
+   "who": "jonas",
+   "text": "[amused] Das Stück Papier? Höchstens zehn Euro."
+  },
+  {
+   "id": "l18",
+   "who": "ruth",
+   "text": "[curious] Zehn? Sind Sie ganz sicher?"
+  },
+  {
+   "id": "l19",
+   "who": "jonas",
+   "text": "[confident] Ganz sicher."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Ruth nimmt den Zehner."
+  },
+  {
+   "id": "l21",
+   "who": "viktor",
+   "text": "[nervous] Zehn Euro mal zehn Milliarden ..."
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[whispers] Chef, neunhundert Milliarden sind weg."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "Um neunzig Euro zu sparen."
+  },
+  {
+   "id": "l24",
+   "who": "jonas",
+   "text": "[surprised] Weg? Wohin denn?"
+  },
+  {
+   "id": "l25",
+   "who": "ruth",
+   "text": "[warm] Nirgendwohin. Die waren nie da."
+  },
+  {
+   "id": "l26",
+   "who": "erzaehler",
+   "text": "[serious] So rechnet man auch an der Börse: letzter Preis mal Anzahl der Aktien."
+  },
+  {
+   "id": "l27",
+   "who": "erzaehler",
+   "text": "[curious] Jetzt braucht Jonas nur wieder einen Käufer."
+  },
+  {
+   "id": "l28",
+   "who": "jonas",
+   "text": "[excited] Eine Aktie! Nur hundert Euro!"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "reicht",
+     "emotion": "strahlt",
+     "look": "kamera",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "a4",
+       "schrift": "selbst gebastelt, dicker Filzstift"
+      },
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "1 AKTIE",
+        "zeilen": [
+         "Nr. 1 von",
+         "10.000.000.000"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "gasse",
+     "line": "l1",
+     "word": 0,
+     "prompt": "calm old town street ambience, distant footsteps and pigeons",
+     "secs": 3.0
+    }
+   ],
+   "note": "Erstes Bild: Jonas hält uns auf der Straße ein selbst gebasteltes Blatt hin, groß darauf '1 AKTIE'. Gleicher Ausschnitt wie das letzte Bild."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "quer": true
+    },
+    "graphic": {
+     "kind": "taschenrechner",
+     "data": {
+      "zeile": "Jonas besitzt",
+      "ergebnis": "1.000.000.000.000 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "kasse",
+     "line": "l2",
+     "word": 0,
+     "prompt": "bright cash register bell, single ring",
+     "secs": 0.8
+    }
+   ],
+   "note": "Das absurde Ergebnis: eine Eins mit zwölf Nullen. Die Zahl füllt die ganze Breite, das Handy darf dafür quer liegen."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0.3,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "a4",
+       "schrift": "selbst gebastelt, dicker Filzstift"
+      },
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "1 AKTIE",
+        "zeilen": [
+         "Nr. 1 von",
+         "10.000.000.000"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "jonas"
+    }
+   ],
+   "sfx": [],
+   "note": "Straße in der Altstadt: Jonas mit seinem Blatt, vor ihm Ruth, eine ältere Frau im Mantel. Käuferin und Verkäufer sind klar."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "schulter",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth will wissen, was sie da kaufen soll. Blick über Jonas' Schulter."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 1,
+       "pose": "achselzucken",
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas ist völlig ehrlich und stolz darauf: Die Firma ist leer. Kleines, ruhiges Achselzucken.",
+   "partner": "rechts"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6",
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "size": "a4",
+     "schrift": "selbst gebastelt, dicker Filzstift",
+     "betont": "10.000.000.000"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "1 AKTIE",
+      "zeilen": [
+       "Nr. 1 von",
+       "10.000.000.000"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Die Aktie in Groß: 'Nr. 1 von 10.000.000.000'. Es gibt zehn Milliarden davon, das ist der ganze Trick. Dazu nennt Jonas den Preis für eine."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "front",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "reicht",
+     "emotion": "misstrauisch",
+     "look": "jonas",
+     "prop": {
+      "kind": "geld",
+      "hand": "R",
+      "data": {
+       "betrag": 100,
+       "scheine": 1
+      }
+     },
+     "beats": [
+      {
+       "line": "l8",
+       "word": 1,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "schein",
+     "line": "l8",
+     "word": 0,
+     "prompt": "single banknote pulled out of a wallet, soft rustle",
+     "secs": 0.7
+    }
+   ],
+   "note": "Ruth hält ihm einen Hunderter hin. Sie kauft nicht aus Gier, sie ist neugierig.",
+   "partner": "mitte"
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l9"
+   ],
+   "type": "totale",
+   "pause": 0.2,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "bank",
+     "pose": "handy_schauen",
+     "emotion": "neutral",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "taschenrechner",
+       "data": {
+        "zeile": "100 × 10.000.000.000",
+        "ergebnis": "="
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Neue Figur: Viktor im Anzug sitzt auf der Bank daneben und tippt auf seinem Handy. Er ist der, der rechnet."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "quer": true,
+     "ergebnis_ab": {
+      "line": "l11",
+      "word": 0
+     }
+    },
+    "graphic": {
+     "kind": "taschenrechner",
+     "data": {
+      "zeile": "100 € × 10.000.000.000",
+      "ergebnis": "1.000.000.000.000 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tippen",
+     "line": "l10",
+     "word": 0,
+     "prompt": "four quick soft phone screen taps",
+     "secs": 1.0
+    }
+   ],
+   "note": "Der Zuschauer rechnet mit: hundert mal zehn Milliarden. Erst die Zeile, das Ergebnis erscheint bei l11."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l12",
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 2,
+       "emotion": "strahlt"
+      },
+      {
+       "line": "l13",
+       "word": 0,
+       "pose": "steht_hand_huefte",
+       "emotion": "ueberheblich",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas begreift es und strahlt. Bei 'Auf dem Papier' richtet er sich auf und wird ein anderer Mensch: Kinn hoch, Hand an der Hüfte.",
+   "partner": "bank"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "size": "karte"
+    },
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "WIRKLICH PASSIERT\nLondon: 1 Aktie für 50 Pfund\nauf dem Papier: 500 Mrd. Pfund"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Kurzer Beleg auf einer Karteikarte: Das Vorbild gab es wirklich. Kein Name, kein Logo."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "links",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht_arme_verschraenkt",
+     "emotion": "ueberheblich",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 3,
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas redet jetzt wie ein Konzernchef und mustert die Häuser, als gehörten sie ihm.",
+   "partner": "bank"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "schulter",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "reicht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "a4",
+       "schrift": "selbst gebastelt, dicker Filzstift"
+      },
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "1 AKTIE",
+        "zeilen": [
+         "Nr. 1 von",
+         "10.000.000.000"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l16",
+     "word": 0,
+     "prompt": "sheet of thick paper held out, short rustle",
+     "secs": 0.6
+    }
+   ],
+   "note": "Wendung: Ruth hält ihm dasselbe Blatt wieder hin. Sie will verkaufen."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas sieht von oben herab auf Ruth und ihr Blatt, das er selbst gebastelt hat, und nennt den neuen Preis. Er merkt nicht, was er da sagt.",
+   "partner": "rechts"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l18",
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "schulter",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 2,
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth gibt ihm eine letzte Chance, Jonas ist nur von hinten angeschnitten. Ihr Lächeln verrät: Sie weiß, was jetzt passiert."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "geld",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "betrag": 10,
+     "scheine": 1,
+     "liegt_auf": "Aktie",
+     "hand": "ältere Frauenhand nimmt den Schein"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "1 AKTIE",
+      "zeilen": [
+       "Nr. 1 von",
+       "10.000.000.000"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "schein2",
+     "line": "l20",
+     "word": 2,
+     "prompt": "single banknote sliding over paper",
+     "secs": 0.6
+    }
+   ],
+   "note": "Ein Zehner liegt auf der Aktie, Ruths Hand nimmt ihn: Das ist jetzt der letzte Preis, die Aktie gehört wieder Jonas. Der Schein deckt den Titel nicht ab."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "quer": true
+    },
+    "graphic": {
+     "kind": "taschenrechner",
+     "data": {
+      "zeile": "10 € × 10.000.000.000",
+      "ergebnis": "100.000.000.000 €"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tippen",
+     "line": "l21",
+     "word": 0,
+     "prompt": "four quick soft phone screen taps",
+     "secs": 1.0
+    }
+   ],
+   "note": "Dieselbe Rechnung, nur mit zehn statt hundert. Eine Null weniger. Gleicher Ausschnitt wie vorher."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l22",
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "bank",
+     "pose": "handy_schauen",
+     "emotion": "geschockt",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R",
+      "graphic": {
+       "kind": "taschenrechner",
+       "data": {
+        "zeile": "10 × 10.000.000.000",
+        "ergebnis": "100.000.000.000 €"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l22",
+       "word": 0,
+       "look": "jonas"
+      },
+      {
+       "line": "l23",
+       "word": 0,
+       "emotion": "besorgt",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor ist blass. Er bringt es seinem Chef leise bei: neunhundert Milliarden weg, um neunzig Euro zu sparen.",
+   "partner": "mitte"
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l24"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 1,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas sucht das Geld fast auf dem Boden, dann schaut er hilflos zu Ruth.",
+   "partner": "rechts"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l25"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "schulter",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "rechts",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l25",
+       "word": 0,
+       "emotion": "schmunzelt"
+      }
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "ruth",
+     "beats": []
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth antwortet warm, ohne Spott. Jonas nur von hinten."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l26"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "schild",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "material": "pappe"
+    },
+    "graphic": {
+     "kind": "preisschild",
+     "data": {
+      "text": "letzter Preis\n× Zahl der Aktien\n= Börsenwert"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Die ganze Regel auf einem Pappschild, drei kurze Zeilen. Daraus folgt der Schluss: Ein neuer Käufer genügt, und die Milliarden sind wieder da."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l27",
+    "l28"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "altstadt",
+   "variant": "tag",
+   "height": "augen",
+   "focus": "jonas",
+   "size": "halbnah",
+   "angle": "front",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "mitte",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "data": {
+       "size": "a4",
+       "schrift": "selbst gebastelt, dicker Filzstift"
+      },
+      "graphic": {
+       "kind": "vertrag",
+       "data": {
+        "titel": "1 AKTIE",
+        "zeilen": [
+         "Nr. 1 von",
+         "10.000.000.000"
+        ]
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l27",
+       "word": 4,
+       "emotion": "schmunzelt"
+      },
+      {
+       "line": "l27",
+       "word": 6,
+       "pose": "reicht",
+       "look": "kamera"
+      },
+      {
+       "line": "l28",
+       "word": 0,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas betrachtet sein Blatt, dann hält er es uns wieder hin. Endet genau in Haltung und Ausschnitt von s1: Zahlt wieder jemand hundert, ist er wieder Billionär."
+  }
+ ]
+}

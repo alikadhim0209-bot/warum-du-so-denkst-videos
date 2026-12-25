@@ -1,0 +1,933 @@
+{
+ "slug": "letzter-klick-chef",
+ "channel": "psyche",
+ "title": "Der Chef löscht ihren Namen. Die LETZTE Folie kennt er nicht",
+ "question": "Kann man eine fremde Idee ehrlich für die eigene halten?",
+ "description": "Viktor gibt Lenas Präsentation als seine aus. Dann stellt der Vorstand eine einfache Frage. Den Effekt, auf den er sich am Ende herausredet, gibt es wirklich: Kryptomnesie. (Erfundene Geschichte, der Effekt ist echt.)",
+ "hashtags": [
+  "#psychologie",
+  "#büro",
+  "#chef",
+  "#ideenklau",
+  "#kryptomnesie",
+  "#shorts"
+ ],
+ "tags": [
+  "kryptomnesie",
+  "psychologie",
+  "ideenklau",
+  "chef klaut idee",
+  "büro geschichte",
+  "präsentation",
+  "psychologische effekte",
+  "gedächtnis",
+  "kollegen",
+  "arbeitsalltag",
+  "kurzgeschichte deutsch"
+ ],
+ "first_comment": "Bei \"Das war das Wetter\" war es für mich vorbei. Hat schon mal jemand deine Idee als seine verkauft, und glaubst du, er hat es gemerkt? Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Die LETZTE Folie",
+ "source_note": "Erfundene Geschichte, der Effekt ist echt. Angeregt vom TikTok von Cristina Sevcenco (Anfang 2022, laut Presse über 3,7 Mio. Aufrufe): Auf ihren Folien stand der Name ihrer Vorgesetzten, danach versah sie ihre Arbeiten mit einem versteckten Wasserzeichen. https://www.yahoo.com/lifestyle/womans-boss-kept-taking-her-072635017.html . Reales Nachspiel laut Urheberin: Sie sollte das Wasserzeichen entfernen, ihre Laufbahn dort stockte; der Film ist daher kein Karrieretipp. Figuren, Folien, Zahlen und Schluss sind erfunden. Effekt: Kryptomnesie, eine fremde Idee wird ohne Täuschungsabsicht für die eigene gehalten. Brown & Murphy 1989, J. Exp. Psychol. Learn. Mem. Cogn. 15(3), 432-442. https://www.apa.org/monitor/feb02/glitch und https://en.wikipedia.org/wiki/Cryptomnesia . Alle Quellen nur über Suchergebnisse geprüft, Seiten und Original nicht geöffnet. Quellen widersprechen sich bei der Gruppengröße (drei oder vier), deshalb nennt der Film keine Studiendetails und keine Prozentzahl. Viktor handelt absichtlich und ist kein Beispiel für den Effekt: Er benutzt ihn nur als Ausrede, das sagt der letzte Satz.",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[serious] Dieser Chef löscht Lenas Namen aus ihrer Präsentation."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Und schreibt seinen eigenen hin."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Zwei Wochen lang hat Lena jeden Abend daran gesessen."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "Am nächsten Morgen sitzt hier Karim vom Vorstand."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "Er entscheidet heute, wer das größte Projekt der Firma leitet."
+  },
+  {
+   "id": "l6",
+   "who": "viktor",
+   "text": "[proud] Der Plan ist komplett von mir. Jede einzelne Zahl."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Lena darf nur noch die Folien weiterklicken."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[whispers] Sie sagt nichts. Denn nur sie kennt die letzte Folie."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[curious] Dann bleibt Karim an einer Zahl hängen."
+  },
+  {
+   "id": "l10",
+   "who": "karim",
+   "text": "[curious] Moment. Warum brechen die Bestellungen im März so ein?"
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[nervous] Im März? Das war... das Wetter."
+  },
+  {
+   "id": "l12",
+   "who": "karim",
+   "text": "[deadpan] Das Wetter?"
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "Da klickt Lena ein letztes Mal weiter."
+  },
+  {
+   "id": "l14",
+   "who": "karim",
+   "text": "[serious] Im März war das Lager drei Wochen zu. Fragen? Lena, Zimmer zwölf."
+  },
+  {
+   "id": "l15",
+   "who": "karim",
+   "text": "[serious] Sie kennen Ihre eigene letzte Folie nicht?"
+  },
+  {
+   "id": "l16",
+   "who": "karim",
+   "text": "[calm] Lena, das Projekt leiten Sie."
+  },
+  {
+   "id": "l17",
+   "who": "lena",
+   "text": "[calm] Gern. Dann fange ich bei Folie eins an."
+  },
+  {
+   "id": "l18",
+   "who": "viktor",
+   "text": "[embarrassed] Ich dachte wirklich, das wäre meine Idee!"
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "[curious] Das gibt es wirklich: Kryptomnesie."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "Man hält eine fremde Idee ehrlich für die eigene."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[serious] Aber einen Namen löscht niemand aus Versehen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "abend",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "offen",
+     "hand": "viktor"
+    },
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Mehr Bestellungen",
+      "zeilen": [
+       "Der neue Plan"
+      ],
+      "name": "Lena"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "loeschtaste",
+     "prompt": "laptop backspace key pressed four times, close, dry",
+     "secs": 0.9,
+     "line": "l1",
+     "word": 2
+    }
+   ],
+   "note": "Hook: Laptop im dunklen Büro, Titelfolie groß lesbar mit dem Namen Lena. Eine Männerhand im Anzugärmel liegt an der Tastatur."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "tippt",
+     "emotion": "ueberheblich",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l2",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tippen",
+     "prompt": "a few soft laptop keystrokes",
+     "secs": 1.0,
+     "line": "l2",
+     "word": 1
+    }
+   ],
+   "note": "Viktor abends allein am Schreibtisch, Bildschirmlicht im Gesicht. Er tippt und ist sehr zufrieden mit sich."
+  },
+  {
+   "id": "s3",
+   "lines": [],
+   "type": "insert",
+   "pause": 0.9,
+   "move": "ruhig",
+   "insert": {
+    "kind": "laptop",
+    "variant": "abend",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "offen"
+    },
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Mehr Bestellungen",
+      "zeilen": [
+       "Der neue Plan"
+      ],
+      "name": "Viktor"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "enter",
+     "prompt": "single firm enter key press",
+     "secs": 0.5
+    }
+   ],
+   "note": "Genau dasselbe Bild wie s1, nur steht jetzt Viktor statt Lena auf der Folie. Vorher und nachher, auch ohne Ton klar."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "buero",
+   "variant": "abend",
+   "move": "raus",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "tippt",
+     "emotion": "besorgt",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Rückblick: Lena ganz allein im abendlichen Büro am zweiten Schreibtisch, sie arbeitet noch. Es ist ihre Arbeit."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Derselbe Schreibtisch wie am Abend, jetzt heller Morgen. Auf Viktors Platz sitzt Karim und schaut zur Leinwand: Er ist hier der Wichtigste.",
+   "partner": "beamer"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "size": "a4",
+     "beilage": "stift"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "GROSSES PROJEKT",
+      "zeilen": [
+       "Leitung:",
+       "____________"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Karims Blatt: Das Feld für die Leitung ist noch leer, ein Stift liegt bereit. Das steht auf dem Spiel."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "screen": {
+    "kind": "folie",
+    "data": {
+     "titel": "Mehr Bestellungen",
+     "zeilen": [
+      "Der neue Plan"
+     ],
+     "name": "Viktor"
+    }
+   },
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "hand_offen",
+     "emotion": "ueberheblich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 6,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor steht stolz neben der Leinwand, auf der sein Name steht.",
+   "partner": "chef"
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "tippt",
+     "emotion": "traurig",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l7",
+       "word": 5,
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "klick",
+     "prompt": "single quiet laptop key click",
+     "secs": 0.4,
+     "line": "l7",
+     "word": 6
+    }
+   ],
+   "note": "Lena sitzt am zweiten Tisch und klickt für Viktor die Folien weiter. Sie ist zur Helferin gemacht worden."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 6,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lenas Gesicht ganz nah: erst regungslos, dann ein kaum sichtbares Lächeln. Sie weiß etwas, das Viktor nicht weiß.",
+   "partner": "beamer"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "monitor",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "hervorheben": "März: 900"
+    },
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Bestellungen",
+      "zeilen": [
+       "Februar: 4.100",
+       "März: 900",
+       "April: 4.300"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "klick2",
+     "prompt": "single quiet laptop key click",
+     "secs": 0.4,
+     "line": "l9",
+     "word": 0
+    }
+   ],
+   "note": "Die Folie an der Wand: Februar 4.100, März nur 900, April wieder 4.300. Der Einbruch springt ins Auge."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "zeigt",
+     "emotion": "misstrauisch",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim zeigt ruhig nach vorn auf die Folie. Eine ganz einfache Frage.",
+   "partner": "beamer"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "buero",
+   "screen": {
+    "kind": "folie",
+    "data": {
+     "titel": "Bestellungen",
+     "zeilen": [
+      "Februar: 4.100",
+      "März: 900",
+      "April: 4.300"
+     ]
+    }
+   },
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 2,
+       "emotion": "aengstlich",
+       "look": "boden"
+      },
+      {
+       "line": "l11",
+       "word": 4,
+       "emotion": "verlegen",
+       "look": "karim"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor sucht nach einer Antwort und erfindet eine. Hinter ihm steht die Zahl vom März.",
+   "partner": "chef"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "sitzt",
+     "emotion": "misstrauisch",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stille",
+     "prompt": "quiet office room tone with faint wall clock tick",
+     "secs": 1.2,
+     "line": "l12",
+     "word": 1
+    }
+   ],
+   "note": "Karim glaubt ihm kein Wort. Trocken, dann Stille.",
+   "partner": "beamer"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "offen",
+     "ausschnitt": "tastatur",
+     "hand": "lena"
+    },
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Bestellungen",
+      "zeilen": [
+       "Februar: 4.100",
+       "März: 900",
+       "April: 4.300"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "letzter_klick",
+     "prompt": "single clear key press, close, in a silent room",
+     "secs": 0.5,
+     "line": "l13",
+     "word": 5
+    }
+   ],
+   "note": "Lenas Finger auf einer einzigen Taste ihres Laptops, der Bildschirm mit den Bestellungen dahinter unscharf."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "monitor",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {},
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "März: Lager 3 Wochen zu",
+      "zeilen": [
+       "Fragen?",
+       "Lena, Zimmer 12"
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Beweis: die letzte Folie, groß lesbar, mit der richtigen Antwort und Lenas Namen. Karim liest sie aus dem Off vor."
+  },
+  {
+   "id": "s16",
+   "lines": [],
+   "type": "actor",
+   "pause": 0.9,
+   "set": "buero",
+   "variant": "buero",
+   "screen": {
+    "kind": "folie",
+    "data": {
+     "titel": "März: Lager 3 Wochen zu",
+     "zeilen": [
+      "Fragen?",
+      "Lena, Zimmer 12"
+     ]
+    }
+   },
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "steht",
+     "emotion": "geschockt",
+     "look": "weg"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor steht neben der letzten Folie und erstarrt. Kein Wort. Neben ihm Lenas Name.",
+   "partner": "chef"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l15",
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 0,
+       "emotion": "freundlich",
+       "look": "lena"
+      }
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim schaut erst streng zu Viktor. Dann dreht er den Kopf weg von ihm und hin zu Lena.",
+   "partner": "beamer"
+  },
+  {
+   "id": "s18",
+   "lines": [],
+   "type": "insert",
+   "pause": 1.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "size": "a4",
+     "beilage": "stift",
+     "schrift": "Name handgeschrieben"
+    },
+    "graphic": {
+     "kind": "vertrag",
+     "data": {
+      "titel": "GROSSES PROJEKT",
+      "zeilen": [
+       "Leitung:",
+       "Lena"
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "prompt": "pen writing one short word on paper",
+     "secs": 0.9
+    }
+   ],
+   "note": "Dasselbe Blatt wie in s6. Im leeren Feld steht jetzt handgeschrieben: Lena."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "sitzt",
+     "emotion": "erleichtert",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 5,
+       "emotion": "schmunzelt",
+       "look": "beamer"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena spricht zum ersten Mal, ruhig und freundlich. Bei Folie eins schaut sie kurz zu Viktor: Dort fehlt ihr Name.",
+   "partner": "chef"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "screen": {
+    "kind": "folie",
+    "data": {
+     "titel": "März: Lager 3 Wochen zu",
+     "zeilen": [
+      "Fragen?",
+      "Lena, Zimmer 12"
+     ]
+    }
+   },
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "hand_offen",
+     "emotion": "verlegen",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktors Ausrede, kleinlaut, eine Hand offen. Neben ihm immer noch Lenas Folie.",
+   "partner": "chef"
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l19",
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "size": "karte"
+    },
+    "graphic": {
+     "kind": "karte",
+     "data": {
+      "text": "Kryptomnesie: Fremde Idee, ehrlich für die eigene gehalten"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Effekt auf einer Karte, groß lesbar. Den Ausdruck gibt es wirklich."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "rein",
+   "insert": {
+    "kind": "laptop",
+    "variant": "abend",
+    "surface": "schreibtisch",
+    "data": {
+     "zustand": "offen",
+     "hand": "lena"
+    },
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Mehr Bestellungen",
+      "zeilen": [
+       "Der neue Plan"
+      ],
+      "name": "Lena"
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "tippen_ende",
+     "prompt": "four soft laptop keystrokes",
+     "secs": 0.9,
+     "line": "l21",
+     "word": 3
+    }
+   ],
+   "note": "Exakt der Bildausschnitt von s1: Die Titelfolie trägt wieder den Namen Lena, diesmal liegt ihre eigene Hand an der Tastatur. Schleife in den Anfang."
+  }
+ ]
+}

@@ -34,11 +34,11 @@ def _seg(v, stops):
     for (a, na), (b, nb) in zip(stops, stops[1:]):
         if v <= b: f = (v-a)/(b-a); return {na: 1-f, nb: f}
     return {stops[-1][1]: 1.0}
-def macro_shape(V, gender=.5, age=.5, muscle=.5, weight=.5, height=.5, proportions=.5, cupsize=.5, firmness=.5, race=None):
-    """age: .1875 child, .5 = 25 years, 1.0 = 90 years.  Keep age >= .5 (adults only)."""
+def macro_shape(V, gender=.5, age=.5, muscle=.5, weight=.5, height=.5, proportions=.5, cupsize=.5, firmness=.5, race=None, child=False):
+    """age: .1875 child, .5 = 25 years, 1.0 = 90 years.  Keep age >= .5 (adults only); child=True is only for people_b.emil, whose builder masks everything under the clothes."""
     race = race or dict(caucasian=1.0); s = sum(race.values())
     G = {'female': 1-gender, 'male': gender}
-    Ag = _seg(max(age, .5), [(.5, 'young'), (1., 'old')])
+    Ag = _seg(max(age, .1875), [(.1875, 'child'), (.5, 'young'), (1., 'old')]) if child else _seg(max(age, .5), [(.5, 'young'), (1., 'old')])
     M = _seg(muscle, [(0, 'minmuscle'), (.5, 'averagemuscle'), (1, 'maxmuscle')])
     W = _seg(weight, [(0, 'minweight'), (.5, 'averageweight'), (1, 'maxweight')])
     H = _seg(height, [(0, 'minheight'), (.5, ''), (1, 'maxheight')])

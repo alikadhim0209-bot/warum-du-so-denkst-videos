@@ -48,7 +48,7 @@ def timing(slug):
         a = t; pz = s.get('pause', 0) or 0
         for n, li in enumerate(s.get('lines', [])):
             y, tw = seg[li]; g = 0 if first else (GAP_SAME if e['L'][li]['who'] == last else GAP_OTHER); first = False
-            t += g; T['lines'][li] = dict(start=t, end=t+len(y)/SR, words=[dict(word=z['word'], start=round(t+z['start'], 3), end=round(t+z['end'], 3)) for z in tw]); Y.append((t, y, e['L'][li].get('off'))); t += len(y)/SR; last = e['L'][li]['who']
+            t += g; T['lines'][li] = dict(start=t, end=t+len(y)/SR, words=[dict(word=z['word'], start=round(t+z['start'], 3), end=round(t+z['end'], 3)) for z in tw]); Y.append((t, y, e['L'][li].get('phone'))); t += len(y)/SR; last = e['L'][li]['who']
         t += pz; T['shots'][s['id']] = [round(a, 3), round(t, 3)]
     T['dur'] = round(t+.25, 3); T['shots'][e['shots'][-1]['id']][1] = T['dur']; X = np.zeros(int((T['dur']+.5)*SR), 'f4')
     for t0, y, off in Y:

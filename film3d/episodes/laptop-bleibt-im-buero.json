@@ -3,13 +3,14 @@
  "channel": "ali",
  "title": "Ihr Chef sperrte den Laptop ein. Um 21:40 Uhr rief er PANISCH an",
  "question": "Was passiert, wenn du die Regel deines Chefs ganz genau befolgst?",
- "description": "Viktor schließt jeden Abend Lenas Laptop ein, ausnahmslos. Dann braucht er um 21:40 Uhr dringend etwas aus genau dieser Schublade. (Erfundene Geschichte, frei angeregt von einem Erlebnis, das eine Angestellte auf TikTok erzählt hat.)",
+ "description": "Neue Regel vom Chef: Lenas Laptop wird um 18 Uhr eingeschlossen, ausnahmslos. Um 21:40 Uhr braucht Viktor dringend etwas aus genau dieser Schublade. (Erfundene Geschichte, frei angeregt von einem Erlebnis, das eine Angestellte auf TikTok erzählt hat.)",
  "hashtags": [
   "#büro",
   "#chef",
   "#arbeit",
   "#feierabend",
-  "#kurzgeschichte"
+  "#kurzgeschichte",
+  "#shorts"
  ],
  "tags": [
   "chef geschichte",
@@ -31,12 +32,12 @@
   {
    "id": "l1",
    "who": "erzaehler",
-   "text": "[curious] Dieser Chef schließt jeden Abend Lenas Laptop ein."
+   "text": "[curious] Lenas Chef schließt ihren Laptop ein. Persönlich."
   },
   {
    "id": "l2",
    "who": "erzaehler",
-   "text": "Und den einzigen Schlüssel behält er."
+   "text": "Das wird er heute noch bereuen."
   },
   {
    "id": "l3",
@@ -66,7 +67,7 @@
   {
    "id": "l8",
    "who": "erzaehler",
-   "text": "[serious] Aber um einundzwanzig Uhr vierzig klingelt ihr Handy."
+   "text": "[serious] Aber um einundzwanzig Uhr vierzig klingelt Lenas Handy."
   },
   {
    "id": "l9",
@@ -112,7 +113,7 @@
   {
    "id": "l17",
    "who": "erzaehler",
-   "text": "Am nächsten Morgen klebt ein neuer Zettel auf ihrem Laptop."
+   "text": "Am nächsten Morgen klebt auf ihrem Laptop ein Zettel vom Chef."
   },
   {
    "id": "l18",
@@ -196,14 +197,14 @@
    },
    "sfx": [
     {
-     "name": "schloss",
+     "name": "schublade_zu",
      "line": "l2",
-     "word": 3,
-     "prompt": "small desk drawer lock turning and clicking shut",
-     "secs": 0.8
+     "word": 0,
+     "prompt": "small wooden desk drawer sliding shut, then lock click",
+     "secs": 1.0
     }
    ],
-   "note": "Die Schreibtischschublade mit Schloss, darin gut sichtbar ein flacher Laptop ohne Logo. Im Schloss steckt der Schlüssel mit rotem Anhänger."
+   "note": "Die Schreibtischschublade mit Schloss, darin gut sichtbar ein flacher Laptop ohne Logo. Im Schloss steckt der Schlüssel mit rotem Anhänger. Wer den Schlüssel behält, sagt der Erzähler hier bewusst NICHT: Man sieht es in Bild eins und liest es auf dem Regelblatt."
   },
   {
    "id": "s3",
@@ -337,7 +338,7 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor winkt nur mit dem Gesicht ab. Diesen Satz bekommt er am Abend zurück."
+   "note": "Viktor winkt nur mit dem Gesicht ab. Am Abend hat es dann doch keine Zeit bis morgen."
   },
   {
    "id": "s7",
@@ -579,37 +580,27 @@
   {
    "id": "s14",
    "lines": [],
-   "type": "actor",
+   "type": "insert",
    "pause": 1.2,
-   "set": "wohnung",
-   "variant": "abend",
-   "focus": "lena",
-   "size": "nah",
-   "angle": "links",
-   "height": "augen",
    "move": "ruhig",
-   "actors": [
-    {
-     "key": "lena",
-     "outfit": "drinnen",
-     "mark": "sofa_l",
-     "pose": "trinkt",
-     "emotion": "schmunzelt",
-     "look": "weg",
-     "prop": {
-      "kind": "tasse",
-      "hand": "R"
-     }
+   "insert": {
+    "kind": "tasse",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "inhalt": "tee",
+     "dampf": true,
+     "hand": "lena_stellt_ab"
     }
-   ],
+   },
    "sfx": [
     {
-     "name": "schluck",
-     "prompt": "one quiet sip of hot tea",
+     "name": "tasse_ab",
+     "prompt": "ceramic tea mug set down softly on a wooden table, quiet room",
      "secs": 0.8
     }
    ],
-   "note": "Lena trinkt in aller Ruhe einen Schluck Tee und wartet."
+   "note": "Stille in der Leitung. Lena stellt in aller Ruhe ihre Teetasse ab (dieselbe Tasse wie neben dem Handy bei 21:40). Das Handy bleibt an ihrem Ohr, deshalb nur die Tasse im Bild."
   },
   {
    "id": "s15",

@@ -1,0 +1,845 @@
+{
+ "slug": "papa-luegt-jeden-tag",
+ "channel": "psyche",
+ "title": "Im Schulheft steht: „Mein Papa LÜGT.“ Dann blättert der Vater um",
+ "question": "Was steht auf der nächsten Seite im Aufsatz seines Sohnes?",
+ "description": "Karim findet den Aufsatz seines Sohnes. Der erste Satz tut weh, die nächste Seite noch mehr. (Erfundene Geschichte, die Forschung zum Verstecken von Gefühlen in der Familie ist echt.)",
+ "hashtags": [
+  "#psychologie",
+  "#vaterundsohn",
+  "#familie",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "emotionsunterdrückung",
+  "gefühle verstecken",
+  "vater und sohn",
+  "familie",
+  "eltern und kinder",
+  "ehrlichkeit",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "berührende geschichte"
+ ],
+ "first_comment": "„Ich lüge auch“ ist für mich der härteste Satz im ganzen Heft. Was haben deine Eltern dir verschwiegen, obwohl du es längst gemerkt hast? Kurz zur Forschung: Im Versuch sollten Eltern ihren Stress vor dem Kind verbergen, um Alltagslügen ging es dort nicht. Wenn dich die Geschichte erreicht hat, freue ich mich über ein Like oder ein Abo.",
+ "cover_text": "Mein Papa LÜGT",
+ "source_note": "Geschichte erfunden. Wahrer Kern: Waters, Karnilowicz, West & Mendes (2020), 'Keep it to yourself? Parent emotion suppression influences physiological linkage and interaction behavior', Journal of Family Psychology 34(7), DOI 10.1037/fam0000664: 107 Eltern-Kind-Paare (47 % Väter, Kinder 7 bis 11 Jahre), Laborversuch. Paare, bei denen der Elternteil Gefühle unterdrücken sollte, wirkten weniger warm und weniger zugewandt als die Kontrollgruppe. Wichtig: Die Stressübertragung auf das Kind zeigte sich bei Müttern, NICHT bei Vätern; deshalb wird sie im Film nicht behauptet. Zu Vätern passt die getrennte Schwesterstudie 'Not in front of the kids' (Karnilowicz, Waters, Mendes): unterdrückende Väter waren weniger zugewandt und warm. Die Versuche zeigen nicht, dass Kinder Lügen erkennen, und keine Langzeitfolgen. Nur über Suchauszüge geprüft, Volltexte waren nicht abrufbar: https://news.wsu.edu/2020/04/23/everything-not-fine-kids-can-tell-parents-suppress-stress/ ; https://nyuscholars.nyu.edu/en/publications/keep-it-to-yourself-parent-emotion-suppression-influences-physiol ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6764913/",
+ "music": "traurig",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "emil",
+   "text": "[serious] Mein Papa lügt. Jeden Tag.",
+   "off": true
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[curious] Das schreibt Emil in seinem Aufsatz. Und sein Papa liest es gerade."
+  },
+  {
+   "id": "l3",
+   "who": "emil",
+   "text": "Er sagt, er kommt von der Arbeit.",
+   "off": true
+  },
+  {
+   "id": "l4",
+   "who": "emil",
+   "text": "Aber draußen regnet es. Und sein Mantel ist trocken.",
+   "off": true
+  },
+  {
+   "id": "l5",
+   "who": "karim",
+   "text": "[cheerful] Iss ruhig. In der Kantine gab's Schnitzel."
+  },
+  {
+   "id": "l6",
+   "who": "emil",
+   "text": "Aber sein Bauch knurrt. Lauter als der Kühlschrank.",
+   "off": true
+  },
+  {
+   "id": "l7",
+   "who": "emil",
+   "text": "Bin satt, Papa. Willst du den Rest?"
+  },
+  {
+   "id": "l8",
+   "who": "emil",
+   "text": "Er sagt: Alles gut. Das sagt er nur, wenn gar nichts gut ist.",
+   "off": true
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[serious] Karim hat nämlich seine Arbeit verloren. Jetzt spart er am eigenen Essen."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "Emil sollte nichts davon merken. Dann blättert Karim um."
+  },
+  {
+   "id": "l11",
+   "who": "emil",
+   "text": "[quietly] Ich lüge auch.",
+   "off": true
+  },
+  {
+   "id": "l12",
+   "who": "emil",
+   "text": "[quietly] Ich sage immer, ich bin satt.",
+   "off": true
+  },
+  {
+   "id": "l13",
+   "who": "emil",
+   "text": "[quietly] Dann bleibt für Papa was übrig.",
+   "off": true
+  },
+  {
+   "id": "l14",
+   "who": "emil",
+   "text": "[quietly] Bist du jetzt böse?"
+  },
+  {
+   "id": "l15",
+   "who": "karim",
+   "text": "[softly] Nein. Ich hab Hunger, Emil."
+  },
+  {
+   "id": "l16",
+   "who": "emil",
+   "text": "[relieved] Ich auch."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[warm] An dem Abend gibt es zwei volle Teller. Und die ganze Wahrheit."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Gefühle verstecken heißt in der Psychologie Emotionsunterdrückung."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Im Versuch gingen Eltern und Kinder dann weniger herzlich miteinander um."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[curious] Am Morgen ändert Emil im Aufsatz ein einziges Wort."
+  },
+  {
+   "id": "l21",
+   "who": "emil",
+   "text": "[warm] Mein Papa log. Jeden Tag.",
+   "off": true
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mein Papa lügt.\nJeden Tag."
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Kinderschrift, groß und sofort lesbar: Mein Papa lügt. Jeden Tag. Der Text steht vom ersten Bild an vollständig da."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "papier_lesen",
+     "emotion": "besorgt",
+     "look": "hand",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l2",
+       "word": 6,
+       "emotion": "geschockt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der Vater sitzt abends allein am Küchentisch und liest das Schulheft. Er ist gemeint."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "zu",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l3",
+       "word": 4,
+       "emotion": "strahlt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "regen_draussen",
+     "line": "l3",
+     "word": 0,
+     "prompt": "steady rain outside a stairwell window, muffled",
+     "secs": 3.0
+    }
+   ],
+   "note": "Rückblende: Karim steht im dunklen Mantel vor der eigenen Wohnungstür. Erst müde und traurig, dann setzt er sichtbar ein Lächeln auf."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rechts",
+   "insert": {
+    "kind": "mantel",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "farbe": "anthrazit",
+     "zustand": "trocken, haengt am Haken",
+     "daneben": "gelbe Kinder-Regenjacke, tropfnass, Wassertropfen und kleine Pfuetze"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tropfen",
+     "line": "l4",
+     "word": 0,
+     "prompt": "slow water drops falling on wooden floor, close",
+     "secs": 2.0
+    }
+   ],
+   "note": "Beweis eins: links Emils tropfnasse gelbe Regenjacke, rechts daneben Papas dunkler Mantel, völlig trocken."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "strahlt",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "sitzt",
+     "emotion": "neutral",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Abendessen: Der Vater lächelt, vor ihm steht kein Teller. Nur Emil hat Essen."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l6",
+       "word": 3,
+       "emotion": "verlegen",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "bauch_knurren",
+     "line": "l6",
+     "word": 2,
+     "prompt": "a single clear hungry stomach growl, close",
+     "secs": 1.4
+    }
+   ],
+   "note": "Beweis zwei: Der Bauch knurrt hörbar, Karims Lächeln verrutscht, er schaut an sich herunter."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil bietet seinem Vater den Rest an. Wirkt hier ganz harmlos, wird später zur Wendung."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "papier_lesen",
+     "emotion": "besorgt",
+     "look": "hand",
+     "prop": {
+      "kind": "papier",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l8",
+       "word": 2,
+       "emotion": "strahlt",
+       "look": "weg"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim steht an der Küchenzeile mit einem Brief. Sobald er merkt, dass Emil schaut, lächelt er wieder."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {
+     "size": "a4",
+     "neben": "aufgerissener Umschlag"
+    },
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "KÜNDIGUNG\nWir beenden Ihr Arbeitsverhältnis.",
+      "handschrift": false
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der wahre Grund: ein Kündigungsschreiben. Das große Wort KÜNDIGUNG ist das Erste, was man liest."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "papier_lesen",
+     "emotion": "traurig",
+     "look": "hand",
+     "prop": {
+      "kind": "schulheft",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "seite_umblaettern",
+     "line": "l10",
+     "word": 6,
+     "prompt": "single paper page turning, close, soft",
+     "secs": 0.9
+    }
+   ],
+   "note": "Zurück am Küchentisch: Karim ist beim Lesen ertappt und traurig, dann kommt die nächste Seite."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.5,
+   "move": "rein",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Ich lüge auch."
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Die Wendung, nächste Heftseite. Nur drei Wörter, riesig."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "emotion": "traurig",
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Derselbe Abend noch einmal, länger gezeigt: Emils Lächeln fällt weg, er schaut hungrig auf seinen Teller."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {
+     "inhalt": "Nudeln mit Tomatensosse",
+     "fuellung": "halb",
+     "hand": "emil, schiebt den Teller",
+     "gabel": 1
+    }
+   },
+   "sfx": [
+    {
+     "name": "teller_schieben",
+     "line": "l13",
+     "word": 2,
+     "prompt": "ceramic plate sliding slowly on a wooden table",
+     "secs": 1.2
+    }
+   ],
+   "note": "Emils Teller ist genau zur Hälfte leer gegessen, die andere Hälfte sauber aufgehoben. Eine Kinderhand schiebt ihn zu einem leeren Platz hinüber."
+  },
+  {
+   "id": "s14",
+   "lines": [],
+   "type": "actor",
+   "pause": 1.3,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "hand_mund",
+     "emotion": "geruehrt",
+     "look": "hand"
+    }
+   ],
+   "sfx": [],
+   "note": "Stille. Karim versteht: Sein Sohn hat für ihn gehungert. Feuchte Augen, Hand vor dem Mund."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "aengstlich",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil steht im Zimmer. Er hat gesehen, dass sein Vater das Heft gelesen hat.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 1,
+       "emotion": "erleichtert"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karims erster ehrlicher Satz. Das falsche Lächeln ist weg.",
+   "partner": "raum"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "erleichtert",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Emil atmet auf und lächelt zum ersten Mal echt.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "raus",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {
+     "inhalt": "Nudeln mit Tomatensosse",
+     "fuellung": "voll",
+     "anzahl": 2,
+     "dampf": true,
+     "neben": "aufgefalteter Brief mit dem Wort KÜNDIGUNG"
+    }
+   },
+   "sfx": [
+    {
+     "name": "teller_abstellen",
+     "line": "l17",
+     "word": 6,
+     "prompt": "two ceramic plates set down gently on a wooden table",
+     "secs": 1.4
+    }
+   ],
+   "note": "Gegenbild zum halben Teller: zwei volle, dampfende Teller Nudeln nebeneinander. Dazwischen liegt offen der Kündigungsbrief, nicht mehr versteckt."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l18"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "sitzt",
+     "emotion": "freundlich",
+     "look": "karim"
+    }
+   ],
+   "sfx": [],
+   "note": "Vater und Sohn sitzen sich im warmen Licht am Küchentisch gegenüber und reden. Ruhiges Bild für den Effekt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l19"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "links",
+   "insert": {
+    "kind": "teller_salat",
+    "variant": "abend",
+    "surface": "kueche",
+    "data": {
+     "inhalt": "leer gegessen, Sossenreste",
+     "fuellung": "leer",
+     "anzahl": 2,
+     "gabel": 2,
+     "neben": "geschlossenes Schulheft"
+    }
+   },
+   "sfx": [],
+   "note": "Zwei leer gegessene Teller, zwei Gabeln, das Schulheft liegt daneben. Heute ist hier niemand mehr hungrig."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "hand",
+     "prop": {
+      "kind": "stift",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "stift_schreibt",
+     "line": "l20",
+     "word": 3,
+     "prompt": "pencil crossing out and writing a word on paper, close",
+     "secs": 1.5
+    }
+   ],
+   "note": "Nächster Morgen, helles Licht: Emil sitzt mit Stift am Küchentisch und verbessert seinen Aufsatz."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "raus",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mein Papa log.\nJeden Tag.",
+      "durchgestrichen": "lügt",
+      "neu": "log"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Gleicher Bildausschnitt wie die erste Einstellung, jetzt im Morgenlicht: lügt ist durchgestrichen, darüber steht log. Schleife zum Anfang."
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
  "slug": "falscher-kommissar-zimmer-214",
  "channel": "ali",
- "title": "Der falsche Kommissar rief an. Dann hielt ein FREMDER die Hand auf",
+ "title": "Ein Kommissar rief Ruth an. Dann hielt ein FREMDER die Hand auf",
  "question": "Warum hält der Fremde in der Bank einfach die Hand auf?",
- "description": "Am Telefon ist ein Kommissar, und Ruth soll ihr ganzes Geld abheben. Dann liest ein Fremder in der Bank den Namen auf ihrem Display. (Erfundene Geschichte, die Betrugsmasche ist echt: Die Polizei verlangt am Telefon niemals Geld oder Wertsachen. Im Zweifel auflegen und selbst die 110 wählen.)",
+ "description": "Am Telefon ist ein Kommissar, und Ruth soll ihr ganzes Geld abheben. Dann liest ein Fremder in der Bank den Zettel in ihrer Hand. (Erfundene Geschichte, die Betrugsmasche ist echt: Die Polizei verlangt am Telefon niemals Geld oder Wertsachen. Im Zweifel auflegen und selbst die 110 wählen.)",
  "hashtags": [
   "#kurzgeschichte",
   "#gerechtigkeit",
@@ -23,16 +23,17 @@
   "Gerechtigkeit",
   "Bank Geschichte"
  ],
- "first_comment": "Bei „Ja. Schon lange.“ musste ich beim Schreiben selbst schlucken. Wurde bei euch in der Familie schon mal so angerufen? Schickt das Video gern euren Großeltern, und wenn euch Ruth gefällt, lasst ein Like oder Abo da.",
+ "first_comment": "„Ja. Schon lange.“ ist für mich der traurigste Satz im ganzen Film. Wurde bei euch in der Familie schon mal so angerufen? Schickt das Video gern euren Großeltern, und wenn euch Ruth gefällt, lasst ein Like oder Abo da.",
  "cover_text": "SIND SIE ALLEIN?",
- "source_note": "Erfundene Geschichte; Namen, Bank und Zimmernummer sind frei erfunden. Wahrer Kern: Betrugsmasche 'Falsche Polizeibeamte'. Die Polizei bittet niemals um Geld und fordert niemanden auf, Geld oder Wertsachen herauszugeben; angezeigte Rufnummern sind kein sicherer Beweis (Hinweise der Polizei NRW): https://polizei.nrw/sites/default/files/2021-01/LKA%20Dokument%20Pr%C3%A4ventionshinweis%20Falsche%20Amtstr%C3%A4ger.pdf . Der Vorwand, Mitarbeiter der eigenen Bank seien Täter, ist belegt (Polizei Bonn): https://bonn.polizei.nrw/sites/default/files/2021-06/Artikel%2001_2021.pdf . Bewusst keine 110 im Display: Laut Polizei Berlin lässt sie sich inzwischen nicht mehr fälschen: https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.1560623.php . Im Film ist der Anrufer als Kontakt gespeichert. Alle Angaben über Suchauszüge geprüft, Seiten nicht im Volltext geöffnet. Idee nach einem viralen Video aus Everett, USA (The Daily Herald, 9. Mai 2024): https://www.heraldnet.com/news/everett-officer-catches-phone-scammer-in-the-act-goes-viral-on-tiktok",
+ "source_note": "Erfundene Geschichte; Namen, Bank und Zimmernummer sind frei erfunden. Wahrer Kern: Betrugsmasche 'Falsche Polizeibeamte'. Die Polizei bittet niemals um Geld und fordert niemanden auf, Geld oder Wertsachen herauszugeben; angezeigte Rufnummern sind kein sicherer Beweis (Hinweise der Polizei NRW): https://polizei.nrw/sites/default/files/2021-01/LKA%20Dokument%20Pr%C3%A4ventionshinweis%20Falsche%20Amtstr%C3%A4ger.pdf . Der Vorwand, Mitarbeiter der eigenen Bank seien Täter, ist belegt (Polizei Bonn): https://bonn.polizei.nrw/sites/default/files/2021-06/Artikel%2001_2021.pdf . Bewusst keine 110 im Display: Laut Polizei Berlin lässt sie sich inzwischen nicht mehr fälschen, Nummern von Dienststellen und Banken aber schon: https://www.berlin.de/polizei/aufgaben/praevention/betrug/artikel.1560623.php . Im Film steht im Display 'Unbekannte Nummer'; den Namen des Kommissars hat Ruth auf ihrem Zettel notiert. Alle Angaben über Suchauszüge geprüft, Seiten nicht im Volltext geöffnet. Idee nach einem viralen Video aus Everett, USA (The Daily Herald, 9. Mai 2024): https://www.heraldnet.com/news/everett-officer-catches-phone-scammer-in-the-act-goes-viral-on-tiktok",
  "music": "spannung",
  "lines": [
   {
    "id": "l1",
    "who": "viktor",
    "text": "[serious] Kommissar Demir, Kriminalpolizei. Sind Sie allein?",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l2",
@@ -43,18 +44,20 @@
    "id": "l3",
    "who": "viktor",
    "text": "[serious] Ihre Bank will Sie bestehlen. Heben Sie heute noch alles ab!",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l4",
    "who": "viktor",
    "text": "[whispers] Und kein Wort. Zu niemandem.",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l5",
    "who": "erzaehler",
-   "text": "[serious] Eine Stunde später sitzt Ruth in der Bank."
+   "text": "[serious] Keine Stunde später sitzt Ruth in der Bank."
   },
   {
    "id": "l6",
@@ -74,7 +77,7 @@
   {
    "id": "l9",
    "who": "erzaehler",
-   "text": "[whispers] Gelogen. Denn ihr Handy ist noch an."
+   "text": "[whispers] Gelogen. Denn der Anruf läuft noch."
   },
   {
    "id": "l10",
@@ -94,7 +97,7 @@
   {
    "id": "l13",
    "who": "erzaehler",
-   "text": "Er liest den Namen auf dem Display."
+   "text": "Er liest den Zettel in ihrer Hand."
   },
   {
    "id": "l14",
@@ -120,7 +123,8 @@
    "id": "l18",
    "who": "viktor",
    "text": "[serious] Kommissar Demir, Kriminalpolizei. Und wer sind Sie?",
-   "off": true
+   "off": true,
+   "phone": true
   },
   {
    "id": "l19",
@@ -130,8 +134,9 @@
   {
    "id": "l20",
    "who": "viktor",
-   "text": "[annoyed] Zimmer zweihundertvierzehn. Und jetzt geben Sie mir Frau Winter!",
-   "off": true
+   "text": "[serious] Zimmer zweihundertvierzehn. Und jetzt geben Sie mir Frau Winter!",
+   "off": true,
+   "phone": true
   },
   {
    "id": "l21",
@@ -147,12 +152,12 @@
   {
    "id": "l23",
    "who": "erzaehler",
-   "text": "[whispers] Stille."
+   "text": "[whispers] Auf einmal hat er keine Fragen mehr."
   },
   {
    "id": "l24",
    "who": "erzaehler",
-   "text": "Lena nimmt das Geld wieder an sich."
+   "text": "Lena zieht das Geld zurück."
   },
   {
    "id": "l25",
@@ -162,7 +167,7 @@
   {
    "id": "l26",
    "who": "ruth",
-   "text": "[softly] Nein. Jetzt nicht mehr."
+   "text": "Nein. Jetzt nicht mehr."
   }
  ],
  "shots": [
@@ -180,7 +185,7 @@
     "graphic": {
      "kind": "anruf",
      "data": {
-      "name": "Kommissar Demir",
+      "name": "Unbekannte Nummer",
       "zeit": "00:41",
       "status": "verbunden"
      }
@@ -197,7 +202,7 @@
      "secs": 2.0
     }
    ],
-   "note": "Großaufnahme in Ruths Hand: Ein 'Kommissar Demir' ist am Telefon und fragt, ob sie allein ist. Sofort unheimlich."
+   "note": "Großaufnahme in Ruths Hand: Im Display steht 'Unbekannte Nummer', die Stimme nennt sich Kommissar und fragt, ob sie allein ist. Sofort unheimlich."
   },
   {
    "id": "s2",
@@ -205,7 +210,7 @@
     "l2"
    ],
    "type": "actor",
-   "pause": 0.0,
+   "pause": 0.4,
    "set": "wohnung",
    "variant": "tag",
    "focus": "ruth",
@@ -227,7 +232,7 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
+        "name": "Unbekannte Nummer",
         "zeit": "00:43",
         "status": "verbunden"
        }
@@ -265,7 +270,7 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
+        "name": "Unbekannte Nummer",
         "zeit": "00:47",
         "status": "verbunden"
        }
@@ -289,7 +294,7 @@
     "graphic": {
      "kind": "zettel",
      "data": {
-      "text": "Kommissar Demir:\nALLES ABHEBEN!\nKEIN WORT!"
+      "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
      }
     },
     "data": {}
@@ -304,12 +309,13 @@
      "secs": 1.5
     }
    ],
-   "note": "Ruths eigene Notiz zeigt den Befehl schwarz auf weiß: alles abheben, niemandem etwas sagen."
+   "note": "Ruths eigene Notiz: 18.000 Euro abheben, niemandem etwas sagen, oben der Name des Kommissars. Genau diesen Zettel liest später der Fremde."
   },
   {
    "id": "s5",
    "lines": [
-    "l5"
+    "l5",
+    "l6"
    ],
    "type": "totale",
    "pause": 0.0,
@@ -347,43 +353,10 @@
      "secs": 3.0
     }
    ],
-   "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena, dahinter wartet ein Mann."
+   "note": "Ortswechsel: Ruth im Mantel am Schreibtisch der Bankangestellten Lena. Es geht um ihr ganzes Geld."
   },
   {
    "id": "s6",
-   "lines": [
-    "l6"
-   ],
-   "type": "insert",
-   "pause": 0.0,
-   "insert": {
-    "kind": "papier",
-    "variant": "tag",
-    "surface": "schreibtisch",
-    "graphic": {
-     "kind": "kontoauszug",
-     "data": {
-      "rows": [
-       [
-        "heute",
-        "Auszahlung bar",
-        "-18.000,00 €"
-       ],
-       [
-        "heute",
-        "Rest",
-        "0,00 €"
-       ]
-      ]
-     }
-    },
-    "data": {}
-   },
-   "move": "rein",
-   "note": "Es geht um 18.000 Euro. Danach steht ihr Konto auf null."
-  },
-  {
-   "id": "s7",
    "lines": [
     "l7"
    ],
@@ -418,7 +391,7 @@
    "note": "Lena von der Bank merkt, dass etwas nicht stimmt, und fragt freundlich nach."
   },
   {
-   "id": "s8",
+   "id": "s7",
    "lines": [
     "l8"
    ],
@@ -445,8 +418,8 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
-        "zeit": "58:06",
+        "name": "Unbekannte Nummer",
+        "zeit": "52:06",
         "status": "verbunden"
        }
       }
@@ -465,7 +438,7 @@
    "note": "Ruth lügt schlecht: Beim Antworten wandert ihr Blick hinunter zum Handy."
   },
   {
-   "id": "s9",
+   "id": "s8",
    "lines": [
     "l9",
     "l10"
@@ -479,8 +452,8 @@
     "graphic": {
      "kind": "anruf",
      "data": {
-      "name": "Kommissar Demir",
-      "zeit": "58:12",
+      "name": "Unbekannte Nummer",
+      "zeit": "52:12",
       "status": "verbunden"
      }
     },
@@ -499,7 +472,7 @@
    "note": "Der Beweis in ihrer Hand: Der Anruf läuft seit fast einer Stunde, der Kommissar hört mit."
   },
   {
-   "id": "s10",
+   "id": "s9",
    "lines": [
     "l11"
    ],
@@ -526,7 +499,7 @@
    "note": "Die Geldbündel liegen schon auf dem Tisch. Gleich ist alles weg."
   },
   {
-   "id": "s11",
+   "id": "s10",
    "lines": [
     "l12"
    ],
@@ -553,7 +526,7 @@
        "word": 3,
        "pose": "",
        "emotion": "neutral",
-       "look": "hand"
+       "look": "ruth"
       }
      ]
     }
@@ -561,31 +534,29 @@
    "note": "Neu: ein stiller Mann im Mantel, der Nächste in der Reihe. Er schaut nach vorn zu Ruth."
   },
   {
-   "id": "s12",
+   "id": "s11",
    "lines": [
     "l13"
    ],
    "type": "insert",
    "pause": 0.0,
    "insert": {
-    "kind": "handy",
+    "kind": "papier",
     "variant": "tag",
     "surface": "hand",
     "graphic": {
-     "kind": "anruf",
+     "kind": "zettel",
      "data": {
-      "name": "Kommissar Demir",
-      "zeit": "59:31",
-      "status": "verbunden"
+      "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
      }
     },
     "data": {}
    },
    "move": "rein",
-   "note": "Sein Blick: der Name 'Kommissar Demir', groß und deutlich lesbar."
+   "note": "Sein Blick über ihre Schulter: derselbe Zettel wie in s4, jetzt halb zerknittert in Ruths linker Hand (das Handy hält sie rechts). Der Name 'Kommissar Demir' ist groß lesbar."
   },
   {
-   "id": "s13",
+   "id": "s12",
    "lines": [
     "l14"
    ],
@@ -617,10 +588,10 @@
      ]
     }
    ],
-   "note": "Sein Gesicht kippt. Dieser Name sagt ihm etwas. Der Zuschauer fragt sich: was?"
+   "note": "Sein Gesicht kippt. Der Name auf dem Zettel sagt ihm etwas. Der Zuschauer fragt sich: was?"
   },
   {
-   "id": "s14",
+   "id": "s13",
    "lines": [
     "l15"
    ],
@@ -664,8 +635,8 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
-        "zeit": "59:48",
+        "name": "Unbekannte Nummer",
+        "zeit": "53:48",
         "status": "verbunden"
        }
       }
@@ -675,7 +646,7 @@
    "note": "Die leise Geste, die alles kippt: Der Fremde steht neben Ruth, Handfläche nach oben, ohne ein Wort."
   },
   {
-   "id": "s15",
+   "id": "s14",
    "lines": [
     "l16"
    ],
@@ -702,8 +673,8 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
-        "zeit": "59:52",
+        "name": "Unbekannte Nummer",
+        "zeit": "53:52",
         "status": "verbunden"
        }
       }
@@ -722,7 +693,7 @@
    "note": "Ruth ringt mit sich. Dann reicht sie dem Fremden das Handy."
   },
   {
-   "id": "s16",
+   "id": "s15",
    "lines": [
     "l17"
    ],
@@ -749,8 +720,8 @@
       "graphic": {
        "kind": "anruf",
        "data": {
-        "name": "Kommissar Demir",
-        "zeit": "59:58",
+        "name": "Unbekannte Nummer",
+        "zeit": "53:58",
         "status": "Lautsprecher an"
        }
       }
@@ -760,7 +731,7 @@
    "note": "Der Mann spricht ruhig und höflich ins Handy, als wüsste er von nichts."
   },
   {
-   "id": "s17",
+   "id": "s16",
    "lines": [
     "l18"
    ],
@@ -773,8 +744,8 @@
     "graphic": {
      "kind": "anruf",
      "data": {
-      "name": "Kommissar Demir",
-      "zeit": "60:03",
+      "name": "Unbekannte Nummer",
+      "zeit": "54:03",
       "status": "Lautsprecher an"
      }
     },
@@ -793,7 +764,7 @@
    "note": "Das Handy liegt jetzt laut gestellt auf dem Tisch, alle hören mit. Der Anrufer nennt selbst seinen Namen."
   },
   {
-   "id": "s18",
+   "id": "s17",
    "lines": [
     "l19",
     "l20"
@@ -829,7 +800,7 @@
    "note": "Karim stellt eine harmlose Frage. Der Betrüger antwortet großspurig und läuft in die Falle; Karim schmunzelt."
   },
   {
-   "id": "s19",
+   "id": "s18",
    "lines": [
     "l21"
    ],
@@ -855,7 +826,7 @@
    "note": "Karim wird ernst: Er ist der, für den sich der Anrufer ausgibt."
   },
   {
-   "id": "s20",
+   "id": "s19",
    "lines": [
     "l22"
    ],
@@ -868,7 +839,7 @@
     "graphic": {
      "kind": "karte",
      "data": {
-      "text": "DIENSTAUSWEIS\nKriminalpolizei\nDEMIR\nZimmer 214"
+      "text": "DIENSTAUSWEIS\nKriminalpolizei\nKarim Demir"
      }
     },
     "data": {}
@@ -886,12 +857,12 @@
    "note": "Der Beweis: Karims Dienstausweis mit demselben Namen, daneben das Handy. Neutral, ohne Wappen und Logo."
   },
   {
-   "id": "s21",
+   "id": "s20",
    "lines": [
     "l23"
    ],
    "type": "insert",
-   "pause": 0.9,
+   "pause": 0.6,
    "insert": {
     "kind": "handy",
     "variant": "tag",
@@ -899,8 +870,8 @@
     "graphic": {
      "kind": "anruf",
      "data": {
-      "name": "Kommissar Demir",
-      "zeit": "60:19",
+      "name": "Unbekannte Nummer",
+      "zeit": "54:19",
       "status": "Lautsprecher an"
      }
     },
@@ -910,7 +881,7 @@
    "note": "Der Anruf läuft weiter, aber der Betrüger sagt nichts mehr."
   },
   {
-   "id": "s22",
+   "id": "s21",
    "lines": [
     "l24"
    ],
@@ -949,7 +920,7 @@
    "note": "Das Geld ist gerettet: Lena hält die Bündel wieder bei sich, erleichtert."
   },
   {
-   "id": "s23",
+   "id": "s22",
    "lines": [
     "l25",
     "l26"
@@ -959,7 +930,7 @@
    "set": "buero",
    "variant": "bank",
    "focus": "ruth",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "rechts",
    "height": "augen",
    "move": "rein",

@@ -67,8 +67,12 @@ def _soften_chest(h):
 
 def _fit_seat(h):
     """height of the hip joints above the seat so that the pelvis sinks about 1 cm into it"""
-    h.spec['hip_up'] = .105; cast.pose_member(h); ev = h.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear()
-    m = (np.abs(co[:, 0]) < .2) & (co[:, 1] > -.03) & (co[:, 1] < .06) & (co[:, 2] < h.spec['pose']['seat']+.3); h.spec['hip_up'] = round(.105-(float(co[m][:, 2].min())-h.spec['pose']['seat'])-.004, 3)
+    p = h.spec['pose'] = dict(h.spec['pose'], hip_up=.105); cast.pose_member(h); mk = h.body.modifiers.get('mask'); vis = mk and mk.show_viewport
+    if mk: mk.show_viewport = False                                                       # emil is masked under the clothes from the start, measure the full surface
+    ev = h.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); co = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear()
+    if mk: mk.show_viewport = vis
+    m = (np.abs(co[:, 0]) < .2) & (co[:, 1] > -.03) & (co[:, 1] < .06) & (co[:, 2] < p['seat']+.3)      # under the hip joints (the thighs slope down to the knees)
+    p['hip_up'] = round(.105-(float(co[m][:, 2].min())-p['seat'])-.004, 3)                # part of the pose, so it is part of the cloth cache key
 
 def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, clothes=True, keys=None):
     """dressed Human at the origin facing -Y.  pose 'steht'|'sitzt' (also 'stand'/'sit').  keys: expression dicts that get shape keys on the

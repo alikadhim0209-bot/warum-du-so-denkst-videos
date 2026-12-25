@@ -1,0 +1,5 @@
+All files here are CC0 1.0 (public domain) or made for this project; no attribution required.
+glb/*                      : Poly Haven (polyhaven.com), taken from npm package fitout-assets 1.2.0 (CC0-1.0), Meshopt-decoded
+tex/{fabric,floor,wall}.*  : Poly Haven, material maps from the same package (wool_boucle, rough_linen, velour_velvet, poly_wool_herringbone, oak_wood_planks, ...)
+tex/aussen_tag.jpg, tex/aussen_abend.jpg : own renders of lib/world.py (view out of the windows)
+cloth.npz                  : own cloth simulations (cushions, throw)

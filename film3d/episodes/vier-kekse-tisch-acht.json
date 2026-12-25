@@ -1,13 +1,15 @@
 {
  "slug": "vier-kekse-tisch-acht",
  "channel": "ali",
- "title": "Er hielt ihn für einen Keksdieb. Dann drehte sie das SCHILD um",
- "question": "Wer hat hier wem die Kekse geklaut?",
- "description": "Viktor kommt vom Telefonieren zurück, und ein Fremder nimmt sich vor seinen Augen einen Keks nach dem anderen. Dann dreht die Kellnerin das Tischschild um. (Erfundene Geschichte, frei nach einer alten Wanderlegende. Dass man Fremde zu schnell verurteilt, ist echt.)",
+ "title": "Ein Fremder isst SEINE Kekse. Die Kellnerin will nur den Bon sehen",
+ "question": "Warum isst der Fremde einfach Viktors Kekse?",
+ "description": "Viktor kommt vom Telefonieren zurück, und ein Fremder nimmt sich vor seinen Augen einen Keks nach dem anderen. Dann schaut die Kellnerin auf Viktors Bon. (Erfundene Geschichte, frei nach einer alten Wanderlegende, die in Großbritannien mindestens seit den 1970er-Jahren erzählt wird.)",
  "hashtags": [
   "#kurzgeschichte",
   "#wendung",
-  "#vorurteile",
+  "#kekse",
+  "#café",
+  "#humor",
   "#shorts"
  ],
  "tags": [
@@ -34,7 +36,7 @@
   {
    "id": "l2",
    "who": "erzaehler",
-   "text": "[curious] Dabei war Viktor nur kurz draußen, telefonieren."
+   "text": "[curious] Dabei war Viktor nur kurz vor der Tür, telefonieren."
   },
   {
    "id": "l3",
@@ -79,27 +81,28 @@
   {
    "id": "l11",
    "who": "erzaehler",
-   "text": "Der Fremde nimmt ihn. Bricht ihn durch. Und hält Viktor die Hälfte hin."
+   "text": "Der Fremde nimmt ihn. Bricht ihn durch. Und lässt Viktor die Hälfte übrig."
   },
   {
    "id": "l12",
    "who": "karim",
-   "text": "[warm] Halbe-halbe?"
+   "text": "[warm] Teilen wir?"
   },
   {
    "id": "l13",
    "who": "viktor",
-   "text": "[angry] Halbe-halbe? Das sind meine! Bedienung!"
+   "text": "[angry] Teilen? Das sind meine! Bedienung!"
   },
   {
    "id": "l14",
    "who": "lena",
-   "text": "[calm] Ihre Kekse sind noch alle da. Zeigen Sie mal Ihren Bon."
+   "text": "[calm] Moment. Darf ich mal Ihren Bon sehen?"
   },
   {
    "id": "l15",
    "who": "viktor",
-   "text": "[annoyed] Tisch sieben. Hier, bitte!"
+   "text": "[annoyed] Tisch sieben. Hier, bitte!",
+   "off": true
   },
   {
    "id": "l16",
@@ -134,7 +137,7 @@
   {
    "id": "l22",
    "who": "viktor",
-   "text": "[softly] Halbe-halbe?"
+   "text": "[softly] Teilen wir?"
   },
   {
    "id": "l23",
@@ -169,14 +172,7 @@
      "mark": "tisch1_b",
      "pose": "zeigt",
      "emotion": "wuetend",
-     "look": "karim",
-     "beats": [
-      {
-       "line": "l1",
-       "word": 1,
-       "look": "karim"
-      }
-     ]
+     "look": "karim"
     },
     {
      "key": "karim",
@@ -196,7 +192,7 @@
      "secs": 3.0
     }
    ],
-   "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene Keksdose zwischen beiden. Streit um Kekse, sofort klar."
+   "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene, fast leere Keksdose zwischen beiden. Streit um Kekse, sofort klar."
   },
   {
    "id": "s2",
@@ -471,8 +467,8 @@
     "variant": "offen",
     "surface": "cafetisch",
     "data": {
-     "kekse": 1,
-     "zustand": "in zwei Hälften gebrochen",
+     "kekse": 0.5,
+     "zustand": "eine Hälfte des letzten Kekses",
      "kruemel": true
     }
    },
@@ -485,7 +481,7 @@
      "secs": 0.5
     }
    ],
-   "note": "In der Dose liegen nur noch zwei Hälften des letzten Kekses und ein paar Krümel."
+   "note": "In der Dose liegt nur noch eine Hälfte des letzten Kekses, dazu ein paar Krümel. Die andere Hälfte hat Karim behalten."
   },
   {
    "id": "s11",
@@ -586,7 +582,7 @@
      "beats": [
       {
        "line": "l14",
-       "word": 7,
+       "word": 4,
        "pose": "hand_offen"
       }
      ]
@@ -601,7 +597,7 @@
     }
    ],
    "sfx": [],
-   "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin."
+   "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin. Sie verrät noch nichts."
   },
   {
    "id": "s14",
@@ -643,7 +639,7 @@
      "secs": 0.6
     }
    ],
-   "note": "Viktors Bon. Groß lesbar: TISCH 7, vier Kekse."
+   "note": "Viktors Bon, er reicht ihn siegessicher hin. Groß lesbar: TISCH 7, vier Kekse. Viktors Stimme kommt aus dem Off."
   },
   {
    "id": "s15",

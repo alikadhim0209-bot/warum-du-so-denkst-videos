@@ -1,0 +1,958 @@
+{
+ "slug": "miete-nie-angekommen",
+ "channel": "goat",
+ "title": "Er steckt ihre Miete ein und lügt. Sie will nur eine UNTERSCHRIFT",
+ "question": "Warum bittet Lena ihren Vermieter um eine Unterschrift?",
+ "description": "Lena zahlt ihre Miete bar, und ihr Vermieter behauptet: nie bekommen. Sie widerspricht nicht, sie bittet ihn nur um eine Unterschrift. (Erfundene Geschichte, der Rechtskern ist echt: Wer zahlt, kann nach § 368 BGB eine schriftliche Quittung verlangen, und im Streit muss grundsätzlich der Mieter die Zahlung beweisen. Allgemeine Information, keine Rechtsberatung.) Keine Anlageberatung.",
+ "hashtags": [
+  "#miete",
+  "#vermieter",
+  "#mietrecht",
+  "#quittung",
+  "#shorts"
+ ],
+ "tags": [
+  "miete bar zahlen",
+  "vermieter lügt",
+  "quittung miete",
+  "mietrecht",
+  "mieter gegen vermieter",
+  "§ 368 bgb",
+  "miete nicht angekommen",
+  "unterschrift",
+  "kurzgeschichte deutsch",
+  "kurzfilm"
+ ],
+ "first_comment": "Ich hätte Viktor die Quittung wohl sofort unter die Nase gehalten. Und du: gleich zeigen oder wie Lena erst die Unterschrift holen? Wenn dir Lenas Plan gefällt, lass gern ein Like und ein Abo da.",
+ "cover_text": "Nie bekommen?",
+ "source_note": "Handlung, Figuren, Namen und Beträge sind erfunden. Echter Kern 1: Wer eine Leistung erbringt, kann vom Gläubiger eine schriftliche Quittung verlangen (§ 368 BGB), Kommentar: https://www.haufe.de/id/kommentar/pruettingwegenweinreich-bgb-kommentar-bgb-368-bgb-quittung-HI16998156.html . Echter Kern 2: Im Streit muss grundsätzlich der Mieter darlegen und beweisen, dass er die Miete gezahlt hat (Erfüllung); allgemeiner Grundsatz aus BGH VIII ZR 369/04, NJW 2006, 300 (dort ein Kaufpreis), auf Miete angewendet in https://dejure.org/dienste/vernetzung/rechtsprechung?Text=19+C+52%2F15 ; ebenso Überschrift bei https://www.steuerzahler.de/aktuelles/detail/rechtstipp-mietrecht-der-mieter-muss-beweisen-dass-das-geld-beim-vermieter-eingegangen-ist-1/ . Beides über Websuche (Trefferauszüge) geprüft, Volltexte nicht geöffnet. Der Film behauptet nicht, dass ein Unterschriftenvergleich vor Gericht reicht; Viktor gibt in der Geschichte von selbst nach. Anstoß für das Thema: virales Video einer Mieterin über einen angeblich verlorenen Mietscheck, https://dailydot.com/tenant-catches-landlord-lying-about-rent-check",
+ "music": "spannung",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[serious] Dieser Vermieter steckt die Miete ein. Und behauptet: nie bekommen."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "Lena zahlt bar. Vermieter Viktor will das so."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "Vier Tage später klingelt er."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[serious] Ihre Miete ist nie angekommen."
+  },
+  {
+   "id": "l5",
+   "who": "lena",
+   "text": "[surprised] Die hab ich Ihnen doch gegeben! Ich hab sogar …"
+  },
+  {
+   "id": "l6",
+   "who": "viktor",
+   "text": "Beweisen Sie das. Sonst zahlen Sie heute Abend noch mal."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "Und tatsächlich: Im Streit muss in der Regel der Mieter die Zahlung beweisen."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[curious] Viktor geht. Nebenan öffnet Nachbarin Ruth die Tür."
+  },
+  {
+   "id": "l9",
+   "who": "ruth",
+   "text": "[whispers] Das hat er im März auch bei mir gemacht."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[whispers] Und sie weiß, was er heute Abend sagen wird."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "Am Abend klingelt er wieder."
+  },
+  {
+   "id": "l12",
+   "who": "lena",
+   "text": "Schreiben Sie mir bitte auf: Miete nicht bekommen. Mit Unterschrift."
+  },
+  {
+   "id": "l13",
+   "who": "viktor",
+   "text": "[laughs softly] Wenn's Ihnen hilft. Gern."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "Er schreibt. Und unterschreibt mit viel Schwung."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "[curious] Erst jetzt zeigt Lena ihre Quittung. Denn wer bar zahlt, darf eine verlangen."
+  },
+  {
+   "id": "l16",
+   "who": "viktor",
+   "text": "Das ist nicht meine Unterschrift."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[whispers] Genau diesen Satz hat Ruth vorhergesagt."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "Lena hält den neuen Zettel daneben. Derselbe Schwung. Derselbe Strich."
+  },
+  {
+   "id": "l19",
+   "who": "ruth",
+   "text": "Und die auf meiner Quittung vom März? Auch nicht Ihre?"
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[serious] Ruth hat damals zweimal gezahlt."
+  },
+  {
+   "id": "l21",
+   "who": "viktor",
+   "text": "[sighs] Na gut. Sie bekommen Ihr Geld zurück."
+  },
+  {
+   "id": "l22",
+   "who": "ruth",
+   "text": "Schön. Aber bitte schriftlich. Mit Unterschrift."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "hand",
+     "prop": {
+      "kind": "umschlag",
+      "hand": "R",
+      "graphic": {
+       "kind": "zettel",
+       "data": {
+        "text": "Miete Oktober"
+       }
+      }
+     },
+     "beats": [
+      {
+       "line": "l1",
+       "word": 6,
+       "emotion": "ueberheblich",
+       "look": "lena"
+      }
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Miete wird übergeben: Viktor im Anzug hält Lenas Umschlag mit der Aufschrift 'Miete Oktober' gut sichtbar vor der Brust und lächelt zufrieden. Lena steht in ihrer offenen Wohnungstür. Bei 'nie bekommen' schaut er sie unschuldig an. Sofort klar: Er hat das Geld."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "umschlag",
+    "variant": "tag",
+    "surface": "kueche",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Miete Oktober 780 €"
+     }
+    },
+    "data": {
+     "inhalt": "geld",
+     "betrag": 780
+    }
+   },
+   "sfx": [
+    {
+     "name": "scheine",
+     "line": "l2",
+     "word": 3,
+     "prompt": "banknotes sliding into a paper envelope",
+     "secs": 1.0
+    }
+   ],
+   "note": "Lenas Umschlag auf dem Küchentisch, Scheine schauen heraus, gut lesbar: 'Miete Oktober 780 €'. Um diese Summe geht es."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "zu",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "klingelt",
+     "emotion": "neutral",
+     "look": "weg",
+     "prop": {
+      "kind": "ordner",
+      "hand": "L"
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l3",
+     "word": 3,
+     "prompt": "short apartment doorbell buzz in a stairwell",
+     "secs": 1.2
+    }
+   ],
+   "note": "Einige Tage später: Der Hausflur mit zwei Wohnungstüren, beide zu. Viktor klingelt bei Lena, eine schmale Mappe in der Hand, der Umschlag ist weg."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "lena",
+     "prop": {
+      "kind": "ordner",
+      "hand": "L"
+     }
+    },
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor lügt ihr ruhig ins Gesicht. Kein Zorn, nur kühle Sicherheit."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "hand_offen",
+     "emotion": "geschockt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena in der Tür, überrascht, eine offene Hand. Sie will gerade etwas sagen (die Quittung), Viktor lässt sie nicht ausreden.",
+   "partner": "davor"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "lena",
+     "prop": {
+      "kind": "ordner",
+      "hand": "L"
+     },
+     "beats": [
+      {
+       "line": "l6",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor fällt ihr ins Wort und setzt sie unter Druck: Beweis oder noch mal zahlen, bis heute Abend. Bei „Sonst“ ein schmales Lächeln.",
+   "partner": "offen"
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "handy",
+    "variant": "tag",
+    "surface": "hand",
+    "graphic": {
+     "kind": "webseite",
+     "data": {
+      "titel": "Miete bar gezahlt?",
+      "zeilen": [
+       "Im Streit muss in der Regel",
+       "der Mieter die Zahlung beweisen."
+      ]
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Haken in groß auf einem Handy: Bar gezahlt? Der Mieter muss es beweisen. Auch ohne Ton verständlich."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "move": "rechts",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "nachbar",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "lena"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tuer",
+     "line": "l8",
+     "word": 2,
+     "prompt": "old apartment door opening slowly, soft creak",
+     "secs": 1.2
+    }
+   ],
+   "note": "Viktor ist weg. Lena steht ratlos in ihrer Tür, nebenan steht jetzt die Nachbarin Ruth in ihrer Tür."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "nachbar",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "weg",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 3,
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth flüstert, kurzer Blick Richtung Treppe, dann zu Lena. Sie ist eine Verbündete: Ihr ist dasselbe passiert.",
+   "partner": "offen"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l10",
+       "word": 6,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena hört Ruth zu. Man sieht in ihrem Gesicht, wie aus Sorge ein Plan wird. Was Ruth sagt, hören wir nicht.",
+   "partner": "nachbar"
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "klingel",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "name": "Lena Berg",
+     "finger": true,
+     "aermel": "dunkler Anzug"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l11",
+     "word": 0,
+     "prompt": "short apartment doorbell buzz in a stairwell",
+     "secs": 1.0
+    }
+   ],
+   "note": "Abendlicht im Flur, Viktors Finger an der Klingel mit dem Namen 'Lena Berg'. Jetzt will er das Geld."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "reicht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "prop": {
+      "kind": "papier",
+      "hand": "R"
+     }
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "lena"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena reicht ihm freundlich ein leeres Blatt Papier. Sie wirkt ganz ruhig, fast höflich. Warum will sie seine Unterschrift?"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "lena",
+     "prop": {
+      "kind": "papier",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l13",
+       "word": 3,
+       "look": "hand"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor hat Lenas leeres Blatt in der Hand und amüsiert sich über sie. Er ahnt nichts.",
+   "partner": "offen"
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "5. Oktober. Miete nicht bekommen. V. Falk",
+      "handschrift": true
+     }
+    },
+    "data": {
+     "neben": "stift",
+     "unterschrift": "V. Falk",
+     "unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift"
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l14",
+     "word": 0,
+     "prompt": "ballpoint pen writing quickly on paper, one long stroke",
+     "secs": 1.8
+    }
+   ],
+   "note": "Der Stift zieht gerade die Unterschrift: großer Schwung am V, sehr langer Strich. Text lesbar: 'Miete nicht bekommen.' Diese Form muss man sich merken."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
+      "handschrift": true
+     }
+    },
+    "data": {
+     "unterschrift": "V. Falk",
+     "unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift",
+     "hintergrund": "Viktor unscharf"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l15",
+     "word": 3,
+     "prompt": "a sheet of paper unfolding",
+     "secs": 0.8
+    }
+   ],
+   "note": "Lena hält die Quittung vom 1. Oktober hoch: 780 € bar erhalten, darunter Viktors Unterschrift. Sie hatte den Beweis die ganze Zeit."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "abwehr",
+     "emotion": "ueberheblich",
+     "look": "hand",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 2,
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor schaut auf die Quittung, dann kalt zu Lena und streitet alles ab. Kleine abwehrende Hand.",
+   "partner": "offen"
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "prop": {
+      "kind": "papier",
+      "hand": "L",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
+        "handschrift": true
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Lena ist kein bisschen überrascht. Ein leises Schmunzeln: Auf diesen Satz hat sie gewartet.",
+   "partner": "davor"
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "wand",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
+      "handschrift": true
+     }
+    },
+    "data": {
+     "unterschrift": "V. Falk",
+     "unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift",
+     "neben": "papier",
+     "zweites_papier": {
+      "kind": "brief",
+      "data": {
+       "text": "5. Oktober. Miete nicht bekommen. V. Falk",
+       "handschrift": true
+      }
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l18",
+     "word": 4,
+     "prompt": "a sheet of paper pressed flat against a wall",
+     "secs": 0.7
+    }
+   ],
+   "note": "Der Beweis: Lena hält beide Blätter flach an die Wand neben der Tür. Links die Quittung '780 € bar erhalten', rechts der frische Zettel 'nicht bekommen'. Beide Unterschriften liegen auf gleicher Höhe und sind genau gleich. Kamera fährt auf die beiden langen Striche."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "links",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "nachbar",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "viktor",
+     "prop": {
+      "kind": "papier",
+      "hand": "R",
+      "graphic": {
+       "kind": "brief",
+       "data": {
+        "text": "QUITTUNG, 2. März. Miete 640 € bar erhalten. V. Falk",
+        "handschrift": true
+       }
+      }
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth steht jetzt in ihrer weit offenen Tür und hält ruhig ihre eigene Quittung hoch. Sie traut sich.",
+   "partner": "davor"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "hand",
+    "graphic": {
+     "kind": "brief",
+     "data": {
+      "text": "QUITTUNG, 2. März. Miete 640 € bar erhalten. V. Falk",
+      "handschrift": true
+     }
+    },
+    "data": {
+     "unterschrift": "V. Falk",
+     "unterschrift_stil": "grosser Schwung am V, darunter ein sehr langer gerader Strich nach rechts, blaue Tinte; auf allen drei Papieren exakt dieselbe Unterschrift"
+    }
+   },
+   "sfx": [],
+   "note": "Ruths Quittung: 2. März, 640 € bar erhalten, wieder dieselbe Unterschrift mit dem langen Strich."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l21",
+       "word": 3,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor ist erwischt, die Hände leer, Blick zu Boden, dann zu Ruth: Ihr verspricht er das Geld.",
+   "partner": "nachbar"
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "abend",
+   "door": "offen",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "nachbar",
+     "pose": "reicht",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "prop": {
+      "kind": "papier",
+      "hand": "R"
+     }
+    },
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth reicht ihm mit feinem Lächeln ein leeres Blatt, genau wie Lena vorhin. Letztes Bild: Papier zwischen Mieterin und Vermieter, führt zurück zum Umschlag am Anfang."
+  }
+ ]
+}
