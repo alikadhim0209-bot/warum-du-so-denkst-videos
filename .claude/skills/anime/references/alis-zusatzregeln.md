@@ -1,0 +1,49 @@
+# Alis Zusatzregeln aus dem Chat
+
+Stand 25.12.2026. Diese Ansagen hat Ali selbst im Chat gemacht. Sie gehen den drei Heften und `START_HIER.md` vor („Bei Widerspruch gilt, was Ali im Chat sagt“). Neue Ansagen hier unten anfügen, mit Datum.
+
+## 1. Armbewegungen: natürlich, nicht überkreuzt (25.12.2026)
+
+Alis Worte: Die Armbewegung soll besser und natürlicher werden, „nicht so überkreuzt“.
+
+Was das für den Bau heißt:
+
+- **Jede Hand bleibt auf ihrer Körperseite.** Die rechte Hand geht nicht über die Körpermitte nach links, die linke nicht nach rechts. Ausnahme nur, wenn die Handlung es verlangt (Arme verschränken, etwas mit beiden Händen vor der Brust halten, jemanden umarmen).
+- **Unterarme kreuzen sich nicht.** Bewegen sich beide Arme, bleibt Platz zwischen ihnen.
+- **Über die Gelenkwinkel mischen, nicht über den Handpunkt.** Wird ein Handziel zwischen zwei Posen gemischt, klappt der Ellbogen unterwegs um oder wandert quer über die Brust (Heft 01, Abschnitt 13 und 16). Erst die Schulter, dann der Ellbogen, dann das Handgelenk.
+- **Ellbogen zeigt nach außen oder unten**, nie ins Gesicht und nie über die Brust. Stimmt die Beugeseite nicht: `knick` umdrehen (1 ↔ −1).
+- **Ruhe:** Arme hängen leicht angewinkelt neben dem Körper, Hände neben den Hüften, Finger locker (0,15).
+- **Bewegung in Bögen** mit kleinem Ausholen und Nachschwingen. Die Schulter geht mit. Linker und rechter Arm bewegen sich nicht spiegelgleich und nicht im selben Moment.
+- **Gesten klein halten:** Hand zwischen Hüfte und Schulter. Über den Kopf nur mit Grund (jubeln, Hut, winken).
+- **Arm vor dem Gesicht** nur mit Absicht (`zustand.arm = 'vor'`).
+
+Prüfen: von jeder größeren Armbewegung 3–5 Einzelbilder in voller Größe ansehen (Anfang, Mitte, Ende). Kreuzt ein Unterarm den anderen oder die Körpermitte ohne Grund, knickt ein Ellbogen falsch herum oder springt er zwischen zwei Bildern: neu bauen.
+
+## 2. Hinlegen und Liegen: Beine natürlich, nicht schräg (25.12.2026)
+
+Alis Worte: Wenn sich die Figuren hinlegen, soll es bei den Beinen „richtig natürlich aussehen und nicht so komisch schräg“.
+
+Was das für den Bau heißt:
+
+- **Der Körper liegt flach.** Kopf, Brust, Becken und Fersen liegen auf einer Bodenlinie. Die Figur liegt nicht als schräger Balken im Bild.
+- **Die Beine folgen dem Körper.** Vom Becken aus in Körperrichtung, nicht in einem eigenen Winkel abstehend. Kein Bein steil nach oben, keines quer über den Körper.
+- **Unterschenkel nicht gekreuzt.** Knie leicht angewinkelt, ein Knie etwas mehr als das andere. Füße fallen locker nach außen.
+- **Waden und Fersen berühren den Boden.** Nichts schwebt. Nach jeder Becken-Bewegung die Füße neu stellen (`fig.stelle(...)`).
+- **Arme dazu ruhig:** neben dem Körper oder eine Hand auf dem Bauch. Auch hier nichts überkreuzt.
+- **Hinlegen ist ein Ablauf**, kein Umkippen: in die Knie gehen → eine Hand stützt am Boden → Hüfte setzt auf → Oberkörper legt sich ab → Beine strecken sich aus. Aufstehen in umgekehrter Reihenfolge.
+- **Liegen ist kein Standbild:** Atem, Kopf bewegt sich leise, einzelne Gelenke leicht gedreht (Heft 03, Beispiel J11). Aber die leichte Drehung darf die Beine nicht schräg stellen.
+- Bei einer gestürzten oder bewusstlosen Figur gilt dasselbe: natürlich zusammengesackt, nicht verdreht.
+
+Prüfen: jede liegende Figur und jedes Hinlegen als Einzelbild in voller Größe ansehen (Heft 03 nennt Liegen ohnehin eine „schwere Szene“). Stehen die Beine in einem anderen Winkel als der Rumpf, kreuzen sie sich oder schwebt ein Fuß: neu bauen.
+
+## 3. Teile, Upload, Thumbnail (25.12.2026)
+
+Alis Worte: Das Video in 3 Teile schneiden, „also maximal 3 Minuten“. Geteilt hochladen, „jeden Tag 3 Videos, also jeden Tag ein Charakter“. Zum Schluss das lange Video auf TikTok und YouTube. Für YouTube zusätzlich „ein richtig geiles Thumbnail“.
+
+- **Drei Teile, jeder höchstens 3 Minuten.** Geschnitten wird nur in einer Satzpause an einer Szenengrenze, nie mitten im Satz. Jeder Teil endet mit einem Satz, der neugierig auf den nächsten macht. Darum schon das Skript in drei Akten planen.
+- **Jeden Tag ein Charakter:** die drei Teile einer Figur am selben Tag hochladen, über den Tag verteilt.
+- **Danach das lange Video** auf TikTok und auf YouTube.
+- **YouTube-Thumbnail extra bauen**, nicht einfach ein Filmbild nehmen: Figur groß mit starkem Gefühl im Gesicht, wenige große Wörter, kräftige Farben, auch klein am Handy lesbar. Im selben Zeichenstil aus dem Code gerendert. Ali zeigen.
+- **Texte je Upload:** Titel als Frage, die das Ende nicht verrät. Beschreibung mit den Hashtags zuerst. Erster Kommentar als Text dazu.
+- **Hochladen** über den verbundenen Upload-Dienst (Metricool). Vorher nachsehen, welche Konten verbunden sind. Ist keiner verbunden: die Dateien und Texte fertig liefern und sagen, dass der Upload offen ist.
+- Nicht festgelegt hat Ali die Uhrzeiten und auf welchen Kanälen die drei Teile laufen. Beim ersten Mal kurz fragen, dann hier eintragen.
