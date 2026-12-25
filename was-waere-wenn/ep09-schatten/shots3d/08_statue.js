@@ -3,12 +3,12 @@
 // Der blaue Schatten faellt von Hand etwas flacher und quer zur Kamera (Richtung 26 Grad), mit laengeren Beinen und schmalerem Rumpf wie bei tiefer Sonne: nur so liest man Verbeugung und Eis sofort.
 module.exports = (S, T) => {
   const H = require('./_h')(S, T, 8), { Z, PL, F } = H, { P, clamp, ell, rr, shape, line } = T, D = Math.PI / 180;
-  const DU = [.95, -4.5], ENTE = [.28, -3.74, .55], JULE = [2.25, -4.85], BECKER = [2.12, -4.74], WIEBKE = [.95, -7.35], UHR = [0, 7.8, 9.15];
+  const DU = [.95, -4.5], ENTE = [.28, -3.74, .55], JULE = [2.25, -4.85], BECKER = [2.45, -3.92], WIEBKE = [.95, -7.35], UHR = [0, 7.8, 9.15];
   const REL = [.18, .93, 'relax'], io = u => { u = clamp(u); return u * u * (3 - 2 * u); }, lerp = (a, b, u) => a + (b - a) * u;
 
   // ---------- der blaue Schatten ----------
   const B = H.mass('du').B, LANG = q => ({ dims: { ...B, leg: B.leg * q, th: B.th * 1.12, tw: B.tw * .78, hr: B.hr * .84, aw: B.aw * .85, lw: B.lw * .85, arm: B.arm.map(v => v * 1.25) } });
-  const SONNE = [Math.cos(26 * D), Math.sin(26 * D), -.4];
+  const SONNE = [Math.cos(26 * D), Math.sin(26 * D), -.4], FLACH = { sonne: [Math.cos(6 * D), Math.sin(6 * D), -.5], um: -1 };   // FLACH: Bilder mit Frau Becker in MB.nah, DUs Schatten laeuft dort vor ihren Fuessen vorbei und haengt sichtbar an DU
   const blau = (k, d, o = {}) => H.schatten(k, d, { sonne: SONNE, dreh: 82, legs: 'stand', arms: 'down', extra: LANG(1.5), ...o });
   const KNICKS = { L: F(-.2, .25, .25, 'relax'), R: [.1, -.12, 'open', 0, 'back', undefined, -.95] };
   // u 0..1 je Verbeugung, tief = Grad; Reihe [[Beginn, Ende, Tiefe], ...]
@@ -17,7 +17,7 @@ module.exports = (S, T) => {
   // Eis im Schatten: hohe Waffel, zwei runde Kugeln mit Kerbe; erst klar vom Kopf getrennt, geleckt wird mit einem Nicken nach vorn
   P.reg('e9b_eis', c => { shape(c, T.poly([[-30, -20], [30, -20], [0, 96]]), '#e8b060', { lw: 5, sh: false }); shape(c, ell(0, -50, 40, 36), '#fff3d0', { lw: 5, sh: false }); shape(c, ell(0, -116, 33, 33), '#ffc9da', { lw: 5, sh: false }); });
   const EISB = { dims: { ...LANG(1.35).dims, hr: B.hr * .74, arm: B.arm.map(v => v * 1.62) } };
-  const blauEis = (k, d, o = {}) => { const u = (k.t + (o.ab === undefined ? 0 : o.ab)) % 1.5, l = io((u - .75) / .22) * (1 - io((u - 1.15) / .22)), { ab, ...q } = o; return blau(k, d, { extra: EISB, hold: { R: H.halt('du', 'e9b_eis', { s: 1.5, y: -50 }) }, arms: { L: REL, R: F(.02, -.02, lerp(1, .9, l)) }, lean: 9 * l, tilt: 15 * l, ...q }); };
+  const blauEis = (k, d, o = {}) => { const u = (k.t + (o.ab === undefined ? 0 : o.ab)) % 1.5, l = io((u - .75) / .22) * (1 - io((u - 1.15) / .22)), { ab, um = 1, ...q } = o; return blau(k, d, { extra: EISB, hold: { R: H.halt('du', 'e9b_eis', { s: 1.5, y: -50 }) }, arms: { L: REL, R: F(.02, -.02, lerp(1, .84, l)) }, dreh: 82 * um, lean: 15 * l * um, tilt: 24 * l * um, ...q }); };
 
   // ---------- Leute, Ente, Taube ----------
   const VERGESSEN = { L: [.62, -.62, 'open', 0, 'front', undefined, .12], R: REL };           // ein Arm vergessen in der Luft
@@ -30,7 +30,7 @@ module.exports = (S, T) => {
   const NAMEN = Array.from({ length: 24 }, (_, i) => 'm' + (1 + i * 5 % 24)).filter(n => { const q = H.mass(n).sp; return !((q.stache || q.beard) && /pony|pig|long|bun|bob/.test(q.hair || '')); });
   const volk = (k, mit = true) => { // 22 Leute im Halbkreis; vor Wiebke bleibt eine Gasse, dort stehen die Kleinen
     const K = [1.9, -2.6], frei = (x, y) => { const u = (y - K[1]) / (WIEBKE[1] - K[1]), gx = K[0] + (WIEBKE[0] - K[0]) * u; return Math.hypot(x - WIEBKE[0], y - WIEBKE[1]) < 1.05 || y > WIEBKE[1] - .3 && Math.abs(x - gx) < .82 || y > -6.0 - .0 * x; };
-    H.leute(k, 8, 24, { art: NAMEN, x: [-3.4, 5.4], y: [-9.3, -6.5], blick: 88, streu: 14, abstand: .98, frei, talk: false, je: i => ({ s: .87, emo: ['smile', 'happy', 'joy', 'smile', 'touched'][i % 5], arms: mit ? klatsch(k.t, i * .37) : 'down' }) }); };
+    H.leute(k, 8, 24, { art: NAMEN, x: [-3.4, 5.4], y: [-9.3, -6.5], blick: 88, streu: 14, abstand: .98, frei, talk: false, je: (i, n) => ({ s: .87, ...(n === 'm3' ? { extra: { hair: 'bun', hairC: '#c9702b' } } : {}), emo: ['smile', 'happy', 'joy', 'smile', 'touched'][i % 5], arms: mit ? klatsch(k.t, i * .37) : 'down' }) }); };
 
   // 1 Der Schatten verbeugt sich, dreimal, jedes Mal tiefer
   Z(1, 'MB.boden', k => {
@@ -78,33 +78,33 @@ module.exports = (S, T) => {
   // 10 Frau Becker bleibt stehen, kneift die Augen zusammen
   const netz = { L: H.halt('becker', 'e9_einkaufsnetz', { s: .9 }) }, haengt = (k, f) => H.an(k, f, 'L', 'e9_stock', { dx: -34, dy: 14, rot: 6 }), BB = H.mass('becker').B, LARM = q => ({ dims: { ...BB, arm: BB.arm.map(v => v * q) } });   // Stock haengt am Unterarm neben dem Netz
   Z([4, 'Als'], 'MB.nah', k => {
-    const e = Math.min(k.w('stehen'), k.d - .5); ente(k); blauEis(k, statue(k));
-    haengt(k, H.gang(k, 'becker', [3.7, -5.0], BECKER, 0, e, { emo: [[0, 'neutral'], [e + .1, 'annoyed']], hold: netz, arms: [[0, { L: [.2, .9, 'grip'], R: REL }]], look: [-.8, 0], lean: [[0, 0], [e, 0], [e + .4, -10, 'io']], talk: false }));
+    const e = Math.min(k.w('stehen'), k.d - .5); ente(k); blauEis(k, statue(k), FLACH);
+    haengt(k, H.gang(k, 'becker', [4.1, -4.3], BECKER, 0, e, { emo: [[0, 'neutral'], [e + .1, 'annoyed']], hold: netz, arms: [[0, { L: [.2, .9, 'grip'], R: REL }]], look: [-.8, 0], lean: [[0, 0], [e, 0], [e + .4, -10, 'io']], talk: false }));
   }, { weg: [.2, .6, 'lin'] });
-  // 11 Sie tastet an der Nasenwurzel nach der Brille, auf und ab (DUs Schatten laege genau hinter ihr und saehe aus wie ihrer: hier und in 12 weggelassen)
+  // 11 Sie tastet an der Nasenwurzel nach der Brille, auf und ab
   Z([4, 'Ihre'], 'MB.nah', k => {
-    ente(k); statue(k); const a = io((k.t - .05) / .35), q = k.t < .4 ? 0 : Math.sin((k.t - .4) * 6.5);
+    ente(k); blauEis(k, statue(k), { ...FLACH, ab: .4 }); const a = io((k.t - .05) / .35), q = k.t < .4 ? 0 : Math.sin((k.t - .4) * 6.5);
     haengt(k, H.A(k, 'becker', BECKER, 170, { emo: 'confused', hold: netz, arms: { L: [.2, .9, 'grip'], R: F(-.12, lerp(.8, -.46, a) + .09 * q, lerp(.35, .74, a), 'relax') }, look: [-.3, .2], pitch: .05, talk: false }));
-  }, { weg: .6, cam: [1140, 520, 1.15] });
+  }, { weg: .6, cam: [1100, 620, 1.12] });
   // 12 Schoene Figur! Klopft wie an Stein
   Z(5, 'MB.nah', k => {
-    const t0 = .18 * k.d, p = .22 * k.d, i = Math.floor((k.t - t0) / p), v = (k.t - t0) / p - i, kl = i >= 0 && i < 3 ? Math.sin(v * Math.PI) : 0; ente(k); statue(k, { dx: -3 * kl });
-    haengt(k, H.A(k, 'becker', [1.85, -4.7], 172, { lean: -5, tilt: 7, tiefe: -.6, extra: LARM(1.42), emo: 'proud', hold: netz, arms: { L: [.2, .72, 'grip'], R: F(-.05, .3 - .02 * kl, .8 + .2 * kl, 'fist') }, look: [-.8, .1] }));
+    const t0 = .18 * k.d, p = .22 * k.d, i = Math.floor((k.t - t0) / p), v = (k.t - t0) / p - i, kl = i >= 0 && i < 3 ? Math.sin(v * Math.PI) : 0; ente(k); blauEis(k, statue(k, { dx: -3 * kl }), { ...FLACH, ab: .2 });
+    haengt(k, H.A(k, 'becker', [2.08, -4.3], 176, { lean: -5, tilt: 7, tiefe: -.6, extra: LARM(1.7), emo: 'proud', hold: netz, arms: { L: [.2, .72, 'grip'], R: F(-.05, .36 - .02 * kl, .78 + .22 * kl, 'fist') }, look: [-.8, .1] }));
     for (const j of [0, 1, 2]) k.sfx('knock', t0 + (j + .5) * p, .2);
-  }, { weg: .6 });
-  // 13 Aber der Schatten geht vor: der Stock tippt auf den Eisschatten (nur diese eine Geste, ihr eigener Schatten faellt immer hinter sie)
+  }, { weg: .6, cam: [1000, 620, 1.06] });
+  // 13 Aber der Schatten geht vor: der Stock tippt auf den Eisschatten (eine Geste; ihr eigener normaler Schatten liegt zum Vergleich rechts neben ihr)
   Z([5, 'Schatten'], 'MB.boden', k => {
-    const w = Math.max(k.w('Den') - .1, .9); ente(k); blauEis(k, statue(k));
+    const w = Math.max(k.w('Den') - .1, .9); ente(k); blauEis(k, statue(k), { sonne: [Math.cos(34 * D), Math.sin(34 * D), -.43] });
     const tipp = k.t > .5 && k.t < 1.3 || k.t > w + .5 && k.t < w + 1.1 ? Math.abs(Math.sin(k.t * 9)) : 0;
-    const f = H.A(k, 'becker', [3.2, -5.35], 160, { emo: [[0, 'annoyed'], [w, 'deadpan']], hold: netz, arms: { L: [.2, .9, 'grip'], R: F(.1, .45 - .05 * tipp, .8, 'grip') }, look: [[0, -.5, .8], [w, -.5, .8], [w + .15, -.9, 0]], pitch: [[0, .2], [w, .2], [w + .3, .02, 'io']] });
-    const z = k.p3(2.75, -4.05, 0), h = f.handR;
-    k.draw(c => { const g = f.ppm / 400, dx = z.x - h[0], dy = z.y - 26 * tipp - h[1], L = Math.hypot(dx, dy) || 1; c.save(); c.translate(h[0], h[1]); c.rotate(Math.atan2(-dx, dy)); c.scale(g, clamp(L / 270, g * .8, g * 1.5)); P.draw(c, 'e9_stock', {}, 0); c.restore(); });
+    const f = H.A(k, 'becker', [2.8, -5.3], 158, { umriss: { rgb: [40, 24, 58], kraft: .5, kante: 3.2, sonne: [Math.cos(12 * D), Math.sin(12 * D), -.86], karte: false, weit: 4 }, emo: [[0, 'annoyed'], [w, 'deadpan']], hold: netz, arms: { L: [.2, .9, 'grip'], R: F(.1, .45 - .05 * tipp, .8, 'grip') }, look: [[0, -.5, .8], [w, -.5, .8], [w + .15, -.9, 0]], pitch: [[0, .2], [w, .2], [w + .3, .02, 'io']] });
+    const z = k.p3(3.0, -4.12, 0), h = f.handR;   // Spitze knapp unter dem Eis, der Stock laeuft nicht darueber
+    k.draw(c => { const g = f.ppm / 400, dx = z.x - h[0], dy = z.y + 16 * tipp - h[1], L = Math.hypot(dx, dy) || 1; c.save(); c.translate(h[0], h[1]); c.rotate(Math.atan2(-dx, dy)); c.scale(g, clamp(L / 270, g * .8, g * 1.5)); P.draw(c, 'e9_stock', {}, 0); c.restore(); });
   }, { weg: .5 });
-  // 14 Den muss mal einer zurueckstellen: dreht an DUs Ohr, beim zweiten Klick ist das Eis aus dem Schatten weg
+  // 14 Den muss mal einer zurueckstellen: dreht an DUs Ohr
   Z([5, 'zurückstellen'], 'MB.nah', k => {
     const c1 = .2 * k.d, c2 = .45 * k.d, t1 = .62 * k.d, weg = io((k.t - t1) / .3), a = io((k.t - c1) / .12) * .5 + io((k.t - c2) / .12) * .5; ente(k);
-    const d = statue(k, { tilt: -5 * a * (1 - weg) }); if (k.t < c2 + .05) blauEis(k, d); else blau(k, d, { extra: LANG(1.35) });
-    haengt(k, H.A(k, 'becker', [1.85, -4.7], 172, { lean: [[0, -5], [t1, -5], [t1 + .3, 0, 'io']], tilt: 7, tiefe: -.6, extra: LARM(1.42), emo: [[0, 'curious'], [t1, 'proud']], hold: netz, arms: { L: [.2, .72, 'grip'], R: F(lerp(-.05, .15, weg), lerp(-.13 - .06 * a, .66, weg), lerp(.86, .2, weg), 'grip') }, pitch: [[0, 0], [t1, 0], [t1 + .15, .22, 'io'], [t1 + .35, 0, 'io']], look: [-.8, 0] }));
+    const d = statue(k, { tilt: -5 * a * (1 - weg) }); blauEis(k, d, FLACH);
+    haengt(k, H.A(k, 'becker', [2.2, -4.33], 176, { lean: [[0, -5], [t1, -5], [t1 + .3, 0, 'io']], tilt: 7, tiefe: -.6, extra: LARM(1.55), emo: [[0, 'curious'], [t1, 'proud']], hold: netz, arms: { L: [.2, .72, 'grip'], R: F(lerp(-.05, .15, weg), lerp(-.13 - .06 * a, .66, weg), lerp(.86, .2, weg), 'grip') }, pitch: [[0, 0], [t1, 0], [t1 + .15, .22, 'io'], [t1 + .35, 0, 'io']], look: [-.8, 0] }));
     k.sfx('click', c1, .3); k.sfx('click', c2, .3);
   }, { weg: .6, cam: [1000, 520, 1.12] });
   // 15 Turmuhr zwoelf
@@ -119,10 +119,10 @@ module.exports = (S, T) => {
   Z([6, 'klatschen'], 'MB.nah', k => { ente(k); blau(k, statue(k, { overHead: taube({ t: k.t }) })); }, { weg: .5, cam: [800, 540, 1.1], off: .15 });
   // 18 Rot, von unten nach oben; dann nur die Augen
   Z(7, 'MB.nah', k => {
-    const e = k.we('rot'), v = io((k.t - .1) / Math.max(.45, e - .1)), a = Math.max(e + .02, .5); ente(k);
+    const v = io((k.t - .02 * k.d) / (.48 * k.d)), a = .55 * k.d, b = .78 * k.d; ente(k);
     const w = io((v - .72) / .28), ton = '#' + HAUT.map((x, i) => Math.round(lerp(x, [234, 132, 104][i], w)).toString(16).padStart(2, '0')).join('');
     const rot = c => { if (v <= 0) return; const y = lerp(150, -120, v); c.save(); c.globalAlpha *= 1 - w; c.beginPath(); c.rect(-200, y, 400, 400); c.clip(); c.beginPath(); c.ellipse(4, 8, 143, 136, 0, 0, 7); c.clip(); c.globalCompositeOperation = 'multiply';  c.beginPath(); c.rect(-200, -200, 400, 400); for (const x of [-12, 88]) { c.moveTo(x + 36, 12); c.ellipse(x, 12, 36, 21, 0, 0, Math.PI * 2, true); } const g = c.createLinearGradient(0, y, 0, y + 60); g.addColorStop(0, 'rgba(255,189,194,0)'); g.addColorStop(1, '#ffbdc2'); c.fillStyle = g; c.fill('evenodd'); c.restore(); };
-    blau(k, statue(k, { extra: { skin: ton }, look: [[0, .1, .45], [a, .1, .45], [a + .08, -.9, .2, 'out'], [a + .3, -.9, .2], [a + .38, .9, .2, 'out']], overHead: c => { rot(c); taube({ t: k.t })(c); } }));
+    blau(k, statue(k, { extra: { skin: ton }, look: [[0, .1, .45], [a, .1, .45], [a + .06 * k.d, -1, .15, 'out'], [b, -1, .15], [b + .06 * k.d, 1, .15, 'out']], overHead: c => { rot(c); taube({ t: k.t })(c); } }));
   }, { weg: .5, cam: [800, 500, 1.2] });
   // 19 Erste Verbeugung, die Taube kippt mit
   const V = H.POSE.verbeugt, HOCH = { L: REL, R: REL };
@@ -138,12 +138,13 @@ module.exports = (S, T) => {
   // 21 Elf Euro vierzig
   Z(8, 'MB.nah', k => {
     const n = Math.floor(k.t / .32); ente(k, { mode: 'steht' }); blau(k, H.du(k, DU, -40, { emo: 'happy', eis: { rest: 1 }, arms: eisArm(k.t, 1), look: [.3, .4], pitch: .1, talk: false }));
-    H.jule(k, [2.3, -4.85], 170, { emo: [[0, 'curious'], [k.w('Fürs'), 'deadpan']], look: [[0, -.2, .95], [k.w('Fürs') - .1, -.2, .95], [k.w('Fürs'), -.9, 0]], pitch: [[0, .25], [k.w('Fürs'), .25], [k.w('Fürs') + .3, .02, 'io']], arms: { L: F(-.1, .5, .7, 'open'), R: F(-.1, .42 - .05 * Math.abs(Math.sin(k.t * 9)), .72, 'grip') }, hold: { L: H.halt('jule', 'e9_hut', { n: Math.min(12, 5 + n), y: 10 }) } });
+    H.jule(k, [2.3, -4.85], 170, { emo: [[0, 'curious'], [k.w('Fürs'), 'deadpan']], look: [[0, -.2, .95], [k.w('Fürs') - .1, -.2, .95], [k.w('Fürs'), -.9, 0]], pitch: [[0, .25], [k.w('Fürs'), .25], [k.w('Fürs') + .3, .02, 'io']], arms: { L: F(-.1, .5, .7, 'open'), R: F(.12, .2 - .05 * Math.abs(Math.sin(k.t * 9)), .72, 'grip') }, hold: { L: H.halt('jule', 'e9_hut', { n: Math.min(12, 5 + n), x: -88, y: 4 }) } });
     k.sfx('kasse', .15, .18);
   }, { mood: 'froehlich', weg: [.3, .6, 'lin'] });
   // 22 Leerer Platz, nur Wiebke
   Z(9, 'MB.volk', k => {
-    const f = H.wiebke(k, WIEBKE, 82, { emo: 'deadpan', arms: { L: [.0, .56, 'fist', 0, 'front', undefined, .16], R: [.0, .56, 'fist', 0, 'front', undefined, .16] }, look: [0, .1], noblink: true, tilt: [[0, 0], [k.le(9) + .05, 0], [k.le(9) + .4, 3, 'io']] }), g = f.ppm / 400;
-    k.draw(c => { for (const [h, m] of [[f.handL, -1], [f.handR, 1]]) { c.save(); c.translate(h[0], h[1]); c.scale(g, g); shape(c, rr(-34, -20, 68, 58, 10), '#8fd6b4', { lw: 8, shW: 10 }); line(c, [[-26, -8], [26, -8]], 5, '#5fa888'); c.restore(); } });   // Taschen der Jacke liegen ueber den Haenden
+    const arm = [-.02, .65, 'fist', 0, 'front', undefined, .2], f = H.wiebke(k, WIEBKE, 82, { emo: 'deadpan', arms: { L: arm, R: arm }, look: [0, .1], noblink: true, tilt: [[0, 0], [k.le(9) + .05, 0], [k.le(9) + .4, 3, 'io']] }), g = f.ppm / 400;
+    // Jackenstoff liegt ueber den Haenden: gleiche Farbe, kein dicker Rand, nur die schraege Eingriffskante und eine feine Naht
+    k.draw(c => { for (const [h, m] of [[f.handL, -1], [f.handR, 1]]) { c.save(); c.translate(h[0], h[1]); c.scale(g * m, g); c.beginPath(); c.moveTo(-55, -30); c.lineTo(15, -6); c.lineTo(15, 47); c.lineTo(-55, 47); c.closePath(); c.fillStyle = T.col('#8fd6b4'); c.fill(); line(c, [[15, -6], [15, 50]], 6.5, T.INK); line(c, [[-40, -26], [15, -6]], 5.5, T.INK); line(c, [[-40, -17], [9, 1]], 3.5, '#5fa888'); c.restore(); } });
   }, { weg: .5, cam: [900, 560, 1.15] });
 };
