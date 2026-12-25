@@ -59,6 +59,10 @@ module.exports = (H, T) => {
   const TRITT = .2;
   P.reg('e8b_tritt', c => { shape(c, k => k.rect(-150, -80, 300, 80), '#c98d55', { lw: 9, shW: 30 }); line(c, [[-150, -52], [150, -52]], 6, 'rgba(90,45,15,.45)'); shape(c, k => k.rect(-162, -92, 324, 26), '#dba56c', { lw: 9, shW: 8 }); });
   const tritt = (k, x = -2.25, y = 2.95) => k.prop('e8b_tritt', { welt: [x, y + .02, 0] });
+  // y-Wert der Arme, damit sich zwei Haende auf gleicher Hoehe treffen (wie in H.paar): [erste Figur, zweite Figur]
+  const treff = (n1, n2, tiefer = .3) => { const q = [n1, n2].map(n => { const { sp, B } = H.mass(n), h = (sp.h || B.h) / T.unitsTall(B); return { s: (B.leg + B.th * .93) * h, a: (B.arm[0] + B.arm[1]) * h }; }), z = (q[0].s - tiefer * q[0].a + q[1].s - tiefer * q[1].a) / 2; return q.map(e => clamp((e.s - z) / e.a, -.45, .8)); };
+  // offenes Heft mit Stift, der schreibt
+  P.reg('e8b_heftauf', (c, o, t) => { for (const d of [-1, 1]) { shape(c, poly([[0, -50], [d * 88, -62], [d * 92, 46], [0, 58]]), '#3c5a9a', { lw: 5, shW: 10 }); shape(c, poly([[0, -46], [d * 80, -56], [d * 84, 38], [0, 50]]), '#fffdf4', { lw: 3.4, sh: false }); for (let i = 0; i < 5; i++) line(c, [[d * 12, -30 + i * 15], [d * (70 - (i % 2) * 14), -36 + i * 15]], 3, 'rgba(60,70,120,.55)'); } const x = 34 + 16 * Math.sin(t * 9), y = 14 + 4 * Math.sin(t * 17); c.save(); c.translate(x, y); c.rotate(.6); shape(c, rr(-6, -84, 12, 76, 3), '#ffb52e', { lw: 4, sh: false }); shape(c, poly([[-6, -8], [6, -8], [0, 6]]), '#e9c48c', { lw: 3, sh: false }); c.restore(); });
   const BRILLE = { dx: 62, dy: 8, r: 46, ox: -31 };
-  return { TRITT, tritt, BRILLE, schnur, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
+  return { treff, TRITT, tritt, BRILLE, schnur, abend, hinterBank, rad, rot, misch, kappe, kappeHinten, mitspieler, karton, stuehle };
 };
