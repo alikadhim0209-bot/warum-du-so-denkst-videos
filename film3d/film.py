@@ -95,6 +95,13 @@ def ghost(key, mark):
     for c, r in B:
         bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12); o = bpy.context.object; o.matrix_world = R @ Matrix.Translation(c) @ Matrix.Diagonal((*r, 1)); o.name = 'ghost'; o.visible_camera = False; o.visible_glossy = False; out.append(o)
     return out
+def blocked(sc, dg, c):
+    """goods, shelves or furniture that cannot be hidden stand between camera and face or chest"""
+    from mathutils import Vector
+    for z in (.03, -.28):
+        tp = c[4]+Vector((0, 0, z)); d = c[0]-tp; hit, p, n, i, ob, mx = sc.ray_cast(dg, tp+d.normalized()*.3, d.normalized(), distance=max(.05, d.length-.2))
+        if hit and not ob.get('wild') and not ob.get('near') and (ob.name not in sc.collection.all_objects or not any(w in ob.name.lower() for w in ('wand', 'wall', 'decke', 'fenster', 'tuer', 'ceil'))): return True
+    return False
 def plates(e, only, res=720, spp=24):
     import bpy, common; from mathutils import Vector; os.makedirs(W+'/plates', exist_ok=True); G = {}
     for s in e['shots']:
@@ -110,11 +117,17 @@ def plates(e, only, res=720, spp=24):
         bpy.data.libraries.write(nf, set(near), fake_user=True) if near else None
         for k, s in D.items():
             c = solve_cam(s, S); hid = []; dg = bpy.context.evaluated_depsgraph_get()
-            tg = [c[4]+Vector((0, 0, z)) for z in (.05, -.25, -.5)] if s.get('focus') else []
+            if s.get('focus') and blocked(sc, dg, c):           # camera stands in a shelf or behind furniture: take the next free angle
+                for q in [dict(s, angle=x) for x in ('front', 'links', 'rechts')]+[dict(s, angle='front', size='halbnah')]:
+                    c2 = solve_cam(q, S)
+                    if not blocked(sc, dg, c2): c = c2; print('  KAMERA VERSTELLT', s['id'], q['angle'], q.get('size'), flush=True); break
+                else: print('  KAMERA VERDECKT', s['id'], flush=True)
+            tg = [c[4]+Vector((0, 0, z)) for z in (.05, -.25, -.5)] if s.get('focus') else [c[1]]
             for tp in tg:                                       # take walls away that stand between camera and actor
                 for _ in range(8):
                     d = c[0]-tp; hit, p, n, i, ob, mx = sc.ray_cast(dg, tp+d.normalized()*.25, d.normalized(), distance=max(.05, d.length-.2))
                     if not hit: break
+                    if not s.get('focus') and not ob.get('wild'): break
                     if ob.get('near') or ob.name not in sc.collection.all_objects or not ob.visible_get(): break      # scattered goods are not walls
                     ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
             for o in near: o.hide_render = False; o.visible_camera = not (bool(s.get('actors')) and is_near(o, s))      # unseen here (they are in the actor layer), but their shadows fall on the floor
