@@ -283,10 +283,10 @@ def _(S, d):
 def _(S, d): o = gehalten(S, d['img'], .185, d, std='lena', breite=.202, fokus=(.5, .5))
 # --- vogel
 @rez(V+'s17')
-def _(S, d): ding('tasse', -.030, -.045, yaw=215, farbe='#efece4'); ding('tasse', .030, .150, yaw=35, farbe='#efece4'); ding('stuhl', 0, 0) if False else None; kam(S, (0, .045, .035), .235, 34, 0, 85, .05)
+def _(S, d): ding('tasse', -.030, -.045, yaw=215, farbe='#d99a2b'); ding('tasse', .030, .150, yaw=35, farbe='#efece4'); ding('stuhl', 0, 0) if False else None; kam(S, (0, .045, .035), .235, 34, 0, 85, .05)
 @rez(V+'s18')
 def _(S, d):
-    o = make('handy'); M_ = Matrix.Translation((-.045, .02, .0090)) @ Matrix.Rotation(math.radians(14), 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Translation(Vector(o['mitte'])*-1); o.matrix_world = M_; bpy.context.view_layer.update(); V_ = p.bounds(o) @ np.array(o.matrix_world.to_3x3()).T+np.array(o.matrix_world.translation); o.location.z -= float(V_[:, 2].min()); flach(S, (.072, .0), wer(S, d, 'viktor')); kam(S, (.010, -.012, .012), .235, 48, 0, 85, .12)
+    o = make('handy'); M_ = Matrix.Translation((-.045, .02, .0090)) @ Matrix.Rotation(math.radians(14), 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Translation(Vector(o['mitte'])*-1); o.matrix_world = M_; bpy.context.view_layer.update(); V_ = p.bounds(o) @ np.array(o.matrix_world.to_3x3()).T+np.array(o.matrix_world.translation); o.location.z -= float(V_[:, 2].min()); flach(S, (.072, .0), ('opa', '#24473f')); kam(S, (.010, -.012, .012), .235, 48, 0, 85, .12)
 @rez(V+'s15')
 def _(S, d): b_kalender(S, dict(d, nah=(.5, .44)))
 # --- schal
