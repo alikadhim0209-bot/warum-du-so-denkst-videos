@@ -1,6 +1,6 @@
 // Kapitel 21 "kreis", Zeile 15 bis 28 (Teil D). Wird von 21_kreis.js geladen.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 21), D = require('./_teil_d')(H), { Z, A } = H, PL = H.PL.GO, LE = { leucht: 'koschel' }, B = D.b21(T), K21 = require('./_21h')(H, D, T);
+  const H = require('./_h')(S, T, 21), TC = require('./_teil_c')(H, T), D = require('./_teil_d')(H), { Z, A } = H, PL = H.PL.GO, LE = { leucht: 'koschel' }, B = D.b21(T), K21 = require('./_21h')(H, D, T);
   // Haltungen an der Stange. RE = rechte Hand (Rig L)
   const FRAGT = { [H.LI]: H.STANGE.R, [H.RE]: [.3, .5, 'palm', 0, 'front', undefined, .55] };
 
@@ -50,14 +50,8 @@ module.exports = (S, T) => {
   }, { weg: [0, .55, 'lin'], cam: [980, 510, 1.14] });
 
   // 21 Kantine
-  Z([21, 'Neun'], 'KL.k_edda', k => { k.sfx('munch', .1, .12);
-    const P = [['mit1', .1, 2.34], ['mit2', .7, 2.34], ['mit3', 1.8, 2.34], ['mit4', 2.32, 2.34], ['mit5', -.15, 1.42], ['mit6', 2.15, 1.42], ['mit7', 2.6, 1.42], ['mit8', 3.05, 1.42]];
-    P.slice(0, 2).forEach(([n, x, y], i) => H.sitz(k, n, { welt: [x, y, 0], blick: -90, z: .45 }, { talk: false, emo: 'calm', phase: i, look: [.4, .1] }));
-    H.sitz(k, 'mit4', { welt: [2.32, 2.34, 0], blick: -100, z: .45 }, { talk: false, emo: 'smile', look: [-.5, 0] });
-    H.sitz(k, 'mit3', { welt: [1.8, 2.34, 0], blick: -90, z: .45 }, { talk: false, emo: 'sleep', tilt: -16, lean: -10, noblink: true });
-    H.sitz(k, 'eddaf', H.PL.KL.KEDDA, { talk: false, emo: 'deadpan', look: [[0, -.5, 0], [.9, .5, 0]] });
-    P.slice(4).forEach(([n, x, y], i) => H.sitz(k, n, { welt: [x, y, 0], blick: 90, z: .45 }, { talk: false, emo: 'calm', phase: i }));
-  });
+  // derselbe volle Tisch wie in Kapitel 14, aus Teil C
+  Z([21, 'Neun'], 'KL.k_edda', k => { k.sfx('munch', .1, .12); TC.tisch(k, { pudding: 1, schlaf: 1, e: { talk: false, noblink: true, emo: [[0, 'neutral'], [k.d * .5, 'smile']], look: [[0, -.5, 0], [k.d * .55, .5, .1]] } }); }, { cam: [980, 550, 1.06] });
 
   // 21.Keiner EDDA weit weg, froh
   Z([21, 'Keiner'], 'GO.n_edda', k => {
