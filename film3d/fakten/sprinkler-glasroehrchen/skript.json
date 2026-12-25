@@ -130,13 +130,13 @@
    "kamera": "Halbnah leicht von unten, langsames Heranfahren auf Haken und Sprinkler",
    "sfx": [
     {
-     "name": "buegel_klick",
+     "name": "loeffel_ab",
      "wort": 1,
      "sekunden": 0.6,
      "prompt": "wooden clothes hanger hook clinks onto small brass fitting, close, dry"
     },
     {
-     "name": "stoff_schaukeln",
+     "name": "papier_leicht",
      "wort": 5,
      "sekunden": 0.8,
      "prompt": "cotton shirt swinging lightly, soft fabric rustle"
@@ -152,7 +152,7 @@
    "kamera": "Kamera fährt durch die Decke nach oben ins aufgeschnittene Rohr",
    "sfx": [
     {
-     "name": "wasser_druck",
+     "name": "druck_welle",
      "wort": 2,
      "sekunden": 1.2,
      "prompt": "deep muffled pressurized water hum inside steel pipe, low creak"
@@ -168,13 +168,13 @@
    "kamera": "Makro, langsame Viertelumkreisung",
    "sfx": [
     {
-     "name": "glas_ping",
+     "name": "ping_glas",
      "wort": 3,
      "sekunden": 0.5,
      "prompt": "tiny glass tube tapped once, bright delicate ping"
     },
     {
-     "name": "metall_spannung",
+     "name": "spannung_knarren",
      "wort": 6,
      "sekunden": 0.7,
      "prompt": "small metal part creaking under pressure, subtle"
@@ -190,7 +190,7 @@
    "kamera": "Extremes Makro, Kamera fährt am Röhrchen hoch bis zur Blase",
    "sfx": [
     {
-     "name": "blase_blubb",
+     "name": "blubb",
      "wort": 6,
      "sekunden": 0.5,
      "prompt": "single tiny bubble blip in small glass tube, cute"
@@ -212,7 +212,7 @@
      "prompt": "small paper fire igniting in wastebasket, soft whoomp and crackle"
     },
     {
-     "name": "hitze_steigt",
+     "name": "druck_welle",
      "wort": 5,
      "sekunden": 0.9,
      "prompt": "warm air rising whoosh, low and soft"
@@ -228,13 +228,13 @@
    "kamera": "Gleiches Makro wie s4, langsam näher",
    "sfx": [
     {
-     "name": "fluessigkeit_dehnt",
+     "name": "gummi_spannen",
      "wort": 2,
      "sekunden": 1.0,
      "prompt": "liquid swelling in tight glass, rising squeaky tension tone"
     },
     {
-     "name": "blase_weg",
+     "name": "plopp_hohl",
      "wort": 7,
      "sekunden": 0.3,
      "prompt": "tiny bubble pop, dry"
@@ -266,7 +266,7 @@
    "kamera": "Seitlich nah, Kamera fällt mit dem Wasser nach unten",
    "sfx": [
     {
-     "name": "stopfen_plopp",
+     "name": "plopp_hohl",
      "wort": 2,
      "sekunden": 0.4,
      "prompt": "metal plug popping out of pipe, hollow pop"
@@ -288,7 +288,7 @@
    "kamera": "Von schräg unten, langsames Zurückfahren, bis der ganze Schirm sichtbar ist",
    "sfx": [
     {
-     "name": "spruehregen",
+     "name": "sprinkler_regen",
      "wort": 5,
      "sekunden": 1.2,
      "prompt": "wide indoor water spray, dense droplets pattering"
@@ -304,7 +304,7 @@
    "kamera": "Frontal, schnelles Zurückfahren vom mittleren Zimmer auf das ganze Haus",
    "sfx": [
     {
-     "name": "alle_sprinkler",
+     "name": "sprinkler_regen",
      "wort": 2,
      "sekunden": 1.2,
      "prompt": "many sprinklers starting at once, comedic exaggerated downpour in building"
@@ -320,13 +320,13 @@
    "kamera": "Gleiche Totale wie s10, dann Fahrt ins mittlere Zimmer",
    "sfx": [
     {
-     "name": "ein_sprinkler",
+     "name": "sprinkler_regen",
      "wort": 6,
      "sekunden": 1.0,
      "prompt": "single sprinkler spray in small room, clear and close"
     },
     {
-     "name": "feuer_zisch",
+     "name": "gas_strahl",
      "wort": 9,
      "sekunden": 0.8,
      "prompt": "small fire extinguished by water, steam hiss"
@@ -342,7 +342,7 @@
    "kamera": "Gleicher Ausschnitt wie s1, damit die Schleife passt",
    "sfx": [
     {
-     "name": "hemd_tropft",
+     "name": "wassertropfen",
      "wort": 5,
      "sekunden": 0.8,
      "prompt": "soaked shirt dripping, single comic water plop on forehead"
