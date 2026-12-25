@@ -5,7 +5,7 @@
  python3 film.py inserts <slug> [shot ids..]        close-up stills
  python3 film.py still  <slug> <shot> [frame]       quick composite check -> out/<slug>/check_<shot>.png
 Timing comes from episodes/<slug>.timing.json (edit.py timing), else it is estimated from the word count."""
-import sys, os, json, math, time, hashlib, re, importlib
+import sys, os, json, math, time, hashlib, re, importlib, numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ROOT+'/lib'); W = ROOT+'/cache/work'; FPS = 24
 SIZE = dict(gross=(.44, 85, 4.0), nah=(.66, 75, 4.0), halbnah=(1.05, 55, 4.0), halbtotal=(1.75, 40, 4.))      # frame height at the actor, lens, fstop
 EYE = dict(lena=(1.56, .72), karim=(1.67, .77), ruth=(1.50, .69), jonas=(1.71, .78), viktor=(1.66, .77), emil=(1.28, .60))   # eye height standing, above the seat; overwritten by cache/eyes.json
@@ -195,6 +195,12 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         for q, f in enumerate(todo):
             t = time.time(); sc.frame_set(f); common.render(f'{od}/{f:04d}.png', res, res*16//9, spp, 0, exposure=P['exposure']); sc.cycles.denoising_prefilter = 'FAST'
             if q < 3 or q % 20 == 0: print(f"  {s['id']} frame {f} {time.time()-t:.1f} s ({q+1}/{len(todo)})", flush=True)
+def clean_layer(i):
+    """Actor layer (h, w, 4; 0-255, straight alpha) -> premultiplied float picture without the sampling noise of the alpha channel: only the soft edge is smoothed, stronger where it is wide (hair, out of focus)."""
+    import cv2; i = i.astype('f4'); s = i.shape[1]/720; a = i[..., 3]/255; pm = np.dstack([i[..., :3]*a[..., None], i[..., 3]]); e = ((a > .002) & (a < .985)).astype('f4')
+    if not e.any(): return pm
+    g = lambda x, q: cv2.GaussianBlur(x, (0, 0), q*s); w = np.maximum(np.clip((g(e, 3.5)-.16)/.30, 0, 1), np.clip(1.4-g(a, 2.)/.18, 0, 1))[..., None]; z = np.clip(g(cv2.dilate(e, np.ones((3, 3), 'u1')), 1.2)*2.2, 0, 1)[..., None]
+    return pm*(1-z)+(g(pm, .75)*(1-w)+g(pm, 2.3)*w)*z
 # ---------------------------------------------------------------- inserts
 def insert_path(slug, sid):
     """finished close-up: committed picture first, else own render in the cache"""

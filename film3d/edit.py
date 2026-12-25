@@ -70,7 +70,7 @@ def shot_frames(e, s, strict=False):
         fl = sorted(f for f in os.listdir(ld) if f.endswith('.png')) if os.path.isdir(ld) else []
         if not fl and strict: raise SystemExit('fehlt: '+ld)
         def rl(f):
-            i = cv2.imread(f'{ld}/{f}', -1).astype('f4'); a = i[..., 3:]/255; return np.concatenate([i[..., :3]*a, i[..., 3:]], 2)
+            return film.clean_layer(cv2.imread(f'{ld}/{f}', -1))
         layers = [(int(f[:-4]), f) for f in fl]
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); cache = {}
     def layer(f):
