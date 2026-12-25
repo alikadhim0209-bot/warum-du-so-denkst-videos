@@ -274,7 +274,7 @@ def kuli(mit_kappe=True):
     S = fase(_mesh('schaft', V, F, klar, False), .05, 2); O = [S, zyl(.15, 11.4, (0, 0, 7.3), tinte), dreh([(.36, 13.0), (.37, 13.05), (.20, 14.4), (.13, 14.5), (.13, 13.0)], M('messing')), dreh([(.0, 13.4), (.11, 13.4), (.11, 14.9), (.05, 15.35), (0, 15.4)], M('stahl')), dreh([(0, .55), (.30, .55), (.37, .62), (.37, 1.3), (0, 1.3)], mat('stopfen', '#1457d8', .25, lack=.5))]
     K = kappe(); g = gruppe(O+[K], name='kuli'); g.scale = (.01,)*3; return g, K
 import motion as Mo, _poses
-_poses.EMO['kau_zu'] = _poses._e(puller=.10, up=.20, inn=.25, pa=.35, op=.065, _keep=.05); _poses.EMO['kau_auf'] = _poses._e(puller=.06, up=.26, inn=.30, pa=.38, op=.15, _keep=.05)
+_poses.EMO['kau_zu'] = _poses._e(puller=.10, up=.20, inn=.25, pa=.35, op=.065, _keep=.05); _poses.EMO['kau_auf'] = _poses._e(puller=.06, up=.26, inn=.30, pa=.40, op=.23, _keep=.05)
 _poses.EMO['kau_lacht'] = _poses._e(puller=.55, ur=.42, dr=.15, el=.12, op=.09, pa=.3, slit=.42, clo=.05, nel=.08, inn=.12, _blink=.8); _poses.EMO['saugt'] = _poses._e(up=.55, inn=.4, wide=.35, op=.11, pu=.45, pa=.2, _keep=0, _brow=.1); _poses.EMO['ertappt'] = _poses._e(up=(.95, .95), inn=(.7, .7), down=(-.6, -.6), wide=(1.0, 1.0), pa=.32, op=.07, _keep=0, _brow=.1, _blink=.5); _poses.EMO['schock'] = _poses._e(up=(.95, .95), inn=(.9, .9), down=(-.7, -.7), wide=(1.25, 1.25), op=.30, pa=.3, el=.1, _keep=0, _brow=.1, _blink=.4)
 _poses.GRIPS['kuli'] = dict(at=(-.019, .050, .028), up=(1, 0, .12), front=(0, 1, 0), **_poses._h((50, 58, 64, 70), (16, 20, 20), 0, (1., .8, .5)))
 ACHSE = np.array([.66, .58, .48])/np.linalg.norm([.66, .58, .48])                    # from the hand to the mouth
@@ -292,13 +292,19 @@ def jonas(t, seed=2, blinzeln=True):
     h.arm_kau = arm_mund(at); return h, g, K, a
 # ================================================================= shots
 def kappe_sitzt(K): K.location = (0, .05, 0); return K
+def kauen(h, g, fr, zu='kau_zu'):
+    """bites at the frames `fr`: jaw drops, hand and pen dip, teeth close again"""
+    R = [(1, (math.pi, 0, math.radians(75)))]; at = np.array(h.arm_kau['at'])
+    for f in fr:
+        Mo.emotion(h, 'kau_auf', f, blend=3); Mo.emotion(h, zu, f+4, blend=3); Mo.set_pose(h, 'steht', f, blend=4, arm_R=arm_mund(at-[0, 0, .007])); Mo.set_pose(h, 'steht', f+4, blend=4, arm_R=h.arm_kau); R += [(f, R[0][1]), (f+4, (math.pi+math.radians(6), 0, math.radians(75))), (f+8, R[0][1])]
+    key(g, 'rotation_euler', R)
 def gesicht(h):
     from actors import eyes; e = eyes(h); gesichtslicht(e, 1.); return e
 def s1(t):          # thinks and chews
     studio(s=1.2, mitte=(0, 0, 1.5)); h, g, K, a = jonas(t); e = gesicht(h); k = t.wort('kaust')
     Mo.look(h, (e[0]+.9, -2.2, e[2]+.75), 0, head=.35)
-    for f in (4, 14, k, k+9, t.wort('Kulikappe'), t.wort('Kulikappe')+9): Mo.emotion(h, 'kau_auf', f, blend=3); Mo.emotion(h, 'kau_zu', f+4, blend=3)
-    kamera([(1, (-.14, e[1]-.88, e[2]-.05), (e[0]-.035, e[1], e[2]-.09)), (t.N, (-.10, e[1]-.70, e[2]-.07), (e[0]-.035, e[1], e[2]-.075))], 62)
+    kauen(h, g, (1, 11, 21, k, k+10, t.wort('Kulikappe')+1, t.wort('Kulikappe')+11))
+    kamera([(1, (-.14, e[1]-.86, e[2]-.05), (e[0]-.035, e[1], e[2]-.09)), (t.N, (-.10, e[1]-.62, e[2]-.08), (e[0]-.035, e[1], e[2]-.075))], 62)
 def s2(t):          # laughs, breathes in, the cap is gone
     import bpy; studio(s=1.2, mitte=(0, 0, 1.5)); h, g, K, a = jonas(t, 2, False); e = gesicht(h); l, hol, w = t.wort('lachen'), t.wort('holen'), t.wort('weg'); m = mund(h)
     Mo.look(h, (e[0]+.15, -3, e[2]), 0, head=.4); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'kau_lacht', l-2, blend=5); Mo.emotion(h, 'saugt', t.wort('Luft'), blend=5); Mo.emotion(h, 'schock', w+2, blend=4)
@@ -393,4 +399,4 @@ def s11(t):         # caught, and chews on
     Mo.look(h, (e[0]+.9, -2.2, e[2]+.75), 0, head=.35); Mo.look(h, C, d, head=.75, blend=4); Mo.emotion(h, 'kau_auf', 0); Mo.emotion(h, 'kau_zu', 2, blend=3); Mo.emotion(h, 'ertappt', d+1, blend=3); Mo.emotion(h, 'schmunzelt', w-5, blend=5)
     Mo.set_pose(h, 'steht', w-2, blend=6, arm_R=h.arm_kau, clav=(0, -11, -3), head=(-1, 8, 0)); Mo.set_pose(h, 'steht', w+11, blend=7, arm_R=h.arm_kau); Mo.look(h, (e[0]+.9, -2.2, e[2]+.75), w+15, head=.35, blend=5)
     for f in (k, k+8, w+9, w+17): Mo.emotion(h, 'kau_auf', f, blend=3); Mo.emotion(h, 'kau_zu' if f != k+8 else 'schmunzelt', f+4, blend=3)
-    kamera([(1, (-.10, e[1]-.68, e[2]-.07), (e[0]-.035, e[1], e[2]-.085)), (t.N, (-.14, e[1]-.95, e[2]-.05), (e[0]-.035, e[1], e[2]-.09))], 62)
+    kamera([(1, (-.10, e[1]-.66, e[2]-.08), (e[0]-.035, e[1], e[2]-.075)), (t.N, (-.14, e[1]-.86, e[2]-.05), (e[0]-.035, e[1], e[2]-.09))], 62)
