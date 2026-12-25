@@ -11,16 +11,16 @@ module.exports = (S, T) => {
   const blau = (k, m, f, o = {}) => H.schnur(k, [m, 'rechts'], [f, 'rechts'], { farbe: 'blau', dick: 1, schatten: 0, ...o });
   const mann = (k, dx, o = {}) => { const s = k.p3(.5 + dx, 2.1, .84).y; return B.oben(k, s, () => H.fenster(k, 'zugmann', [.5 + dx, 1.95, 1.22], -115, { tiefe: -.7, ...o })); };
 
+  const warten = k => { A(k, 'zugfrau', FR, 180, { look: [0, -.6] }); A(k, 'reisender', [2.0, -1.15], 165, { look: [0, -.7], emo: 'neutral' }); };
   Z('1', 'BH.t_tot', k => {
     k.sfx('flap', .1, .35); tafel(k, .15); uhr(k, 4);
-    A(k, 'reisender', [-1.3, -.3], 30, { look: [0, -.7], emo: 'neutral' }); A(k, 'zugfrau', FR, 180, { look: [0, -.6] });
-    A(k, 'm4', [3.4, .2], 200, { look: [0, -.4] });
+    warten(k);
   }, { mood: 'neugierig' });
 
   H.bild('1.voraussichtlich', k => { for (let i = 0; i < 4; i++) k.sfx('click', .08 + i * .22, .3); H.voll(k, 'e10_anzeige', { klapp: .05, s: [[0, 1], [2, 1.04, 'lin']] }); }, { grund: 'blau' });
 
   Z('1.Die', 'BH.t_tot', k => {
-    tafel(k); uhr(k, 4);
+    tafel(k); uhr(k, 4); warten(k);
     A(k, 'schaffner', [[0, -3.7, -2.6], ['1.keine', -2.75, -2.6, 'lin']], [[0, 0], ['1.keine', 0], ['1.keine+.45', -105]], { legs: [[0, 'walk'], ['1.keine', 'stand']], arms: [[0, 'walk'], ['1.keine', { L: [.72, -.12, 'open', 0, 'front', undefined, .2], R: [.72, -.12, 'open', 0, 'front', undefined, .2] }]], emo: [[0, 'neutral'], ['1.keine', 'proud']], noblink: true, front: (c, i) => { for (const a of [i.aL, i.aR]) { if (!a || /^hinten/.test(a.eb)) continue; const p = v => [lerp(a.k[0], a.h[0], v), lerp(a.k[1], a.h[1], v)], w = i.B.aw * .72; line(c, [p(.42), p(.96)], w + 13); line(c, [p(.42), p(1.03)], w, '#f0c9a8'); } } });
   }, { weg: .8, cam: [800, 575, 1.05] });
 
@@ -40,11 +40,14 @@ module.exports = (S, T) => {
     blau(k, m, f, { zug: .1 });
   }, { weg: .6 });
 
+  const seite = (k, x) => k.draw(c => { const q = (a, z) => { const p = k.p3(x + a, .8, z); return [p.x, p.y]; }, f = (a, b, u, o, farbe, lw) => { const L = [q(a, o), q(b, o), q(b, u), q(a, u)]; c.beginPath(); L.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fillStyle = col(farbe); c.fill(); if (lw) { c.lineWidth = lw; c.lineJoin = 'round'; c.strokeStyle = col(T.INK); c.stroke(); } };
+    f(0, 24, .02, 2.5, '#3f7a93', 4); f(0, 24, .72, .86, '#d9cdb2'); for (let i = 0; i < 6; i++) f(1.2 + i * 3.8, 3.8 + i * 3.8, 1.05, 2.0, i ? '#6a7f94' : '#2f3350', 2.5); });
   Z('3', 'BH.t_fern', k => {
     k.sfx('engine', .05, .22); H.einblend(k, '100 m', '3.hundert');
     const x = k.kf([[0, 17], [Math.max(1, k.d), 34, 'lin']]);
-    H.schnur(k, [8.6, .75, .72], [x + 1.6, .95, 1.0], { farbe: 'blau', dick: 1, zug: [[0, .35], ['3.Metern', .97]], enden: ['leer', 'leer'], boden: 0 });
+    seite(k, x);
     k.prop('e10b_zugende', { welt: [x, 2.18, -.8], schatten: 0, weit: 2, gross: 4, mann: 0 });
+    H.schnur(k, [8.6, .75, .72], [x + 2.6, .7, 1.3], { farbe: 'blau', dick: 1, dickE: .6, zug: [[0, .35], ['3.Metern', .97]], enden: ['leer', 'leer'], boden: 0, vorn: 1 });
   }, { weg: .5, cam: [815, 455, 1.19] });
 
   // Er bleibt in der Luft stehen, der Sitz faehrt weg
@@ -69,7 +72,7 @@ module.exports = (S, T) => {
     const kx = 940, ky = m.head[1] + n * 14;
     k.draw(c => { const q = c.createRadialGradient(kx, ky + 40, 40, kx, ky + 40, 420); for (const d of [-1, 1]) { c.beginPath(); c.ellipse(kx + d * 205, ky + 105, 98, 78, 0, 0, 7); c.fillStyle = 'rgba(255,214,190,.75)'; c.fill(); c.lineWidth = 6; c.strokeStyle = 'rgba(190,110,80,.55)'; c.stroke(); } q.addColorStop(0, 'rgba(240,248,255,.22)'); q.addColorStop(1, 'rgba(240,248,255,0)'); c.fillStyle = q; c.fillRect(400, 100, 1100, 700); });
     if (o.wahl) k.draw(c => { c.save(); c.translate(1376, 500 + n * 5); c.rotate(.1); c.scale(3.2, 3.6); T.P.draw(c, 'e10_handyklein', { hinten: 1 }); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(1306, 430 + i * 42 + n * 5, 92, 44, 22), '#e8b48c', { lw: 8, shW: 8 }); }); // Telefon am Ohr
-    else k.draw(c => { c.save(); c.translate(1335, 690); c.rotate(.2); c.scale(3, 3); T.P.draw(c, 'e10_handyklein', {}); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(1375 - i * 7, 630 + i * 38, 74, 40, 20), '#e8b48c', { lw: 7, shW: 8 }); });
+    else k.draw(c => { c.save(); c.translate(1335, 690); c.rotate(.2); c.scale(3, 3); T.P.draw(c, 'e10_handyklein', { hinten: 1 }); c.restore(); for (let i = 0; i < 4; i++) shape(c, rr(1375 - i * 7, 630 + i * 38, 74, 40, 20), '#e8b48c', { lw: 7, shW: 8 }); });
     H.voll(k, 'e10b_heck', { teil: 'vorn' }); return m; };
   H.bild('4.klebt', k => { k.sfx('splat', .05, .25); heck(k); }, { cam: [[0, 960, 540, 1.14], [.14, 960, 540, 1.0], [3, 960, 540, 1.05, 'lin']] });
 
@@ -85,17 +88,17 @@ module.exports = (S, T) => {
 
   H.bild('5', k => { k.sfx('click', .2, .3); k.sfx('click', .6, .3); heck(k, { wahl: 1 }); }, { cam: [[0, 990, 500, 1.14], [2, 1000, 500, 1.2, 'lin']] });
   Z('5.Fensterplatz', 'BH.t_fern', k => {
-    const x = k.kf([[0, 38], [Math.max(1.2, k.d), 41, 'lin']]); k.prop('e10b_zugende', { welt: [x, 2.18, -.8], schatten: 0, weit: 2, gross: 4 }); H.schnur(k, [8.6, .75, .95], [x - .1, 1.45, .95], { farbe: 'blau', dick: 1, dickE: .55, zug: 1, enden: ['leer', 'leer'], boden: null });
+    const x = k.kf([[0, 38], [Math.max(1.2, k.d), 41, 'lin']]); seite(k, x); k.prop('e10b_zugende', { welt: [x, 2.18, -.8], schatten: 0, weit: 2, gross: 4 }); H.schnur(k, [8.6, .75, .95], [x - .1, 1.45, .95], { farbe: 'blau', dick: 1, dickE: .55, zug: 1, enden: ['leer', 'leer'], boden: null });
   }, { weg: .5, cam: [[0, 815, 470, 1.19], [2, 850, 480, 1.3, 'lin']] });
 
   Z('6', 'BH.t_saeule', k => {
-    const f = A(k, 'zugfrau', [2.95, -.05], -60, { emo: 'neutral', arms: { L: [-.02, -.42, 'phone', 0, 'front', undefined, .3], R: [.25, -.62, 'relax', .3, 'front', undefined, .2] }, hold: { L: H.halt('zugfrau', 'e10_handyklein') } }); H.schnur(k, 'rechts', [f, 'rechts'], { farbe: 'blau', dick: 1, zug: .2, ...H.flutsch(k, '6.Flutsch+.1') });
+    const f = A(k, 'zugfrau', [2.95, -.05], -60, { emo: 'neutral', arms: { L: [.42, -.4, 'phone', 0, 'front', undefined, .1], R: [.2, .85, 'relax'] }, hold: { L: H.halt('zugfrau', 'e10_handyklein', { s: 1.9, y: -14, hinten: 1 }) } }); H.schnur(k, 'rechts', [f, 'rechts'], { farbe: 'blau', dick: 1, zug: .2, schatten: 0, ...H.flutsch(k, '6.Flutsch+.1') });
   }, { weg: .5, cam: [1060, 540, 1.1] });
 
   Z('7', 'BH.t_zwei', k => { zweie(k, { emo: 'neutral' }, { emo: 'deadpan', pitch: .3, look: [0, .6] }); }, { mood: 'gemuetlich' });
   Z('7.Warum', 'BH.t_zwei', k => { zweie(k, { emo: 'deadpan' }, { blick: -35, emo: 'confused', tilt: [[0, 0], [.5, 5]] }); }, { weg: .5, cam: [820, 500, 1.15] });
   Z('8', 'BH.t_zwei', k => { zweie(k, { blick: 215, emo: 'smug', kopf: [[0, 0], [.35, 14], [.7, -12], [1.05, 10], [1.4, 0]] }, { emo: 'deadpan' }); }, { weg: .8, cam: [1080, 480, 1.2] });
   H.bild('9', k => { H.handgelenke(k, { n: 1, wer: 'du', eis: 1 }); }, { grund: 'holz' });
-  Z('9.deinen', 'BH.t_zwei', k => { k.sfx('munch', .85, .2); const E = v => [v ? -.36 : .05, v ? -.27 : .34, 'grip', 0, 'front', undefined, v ? .5 : .7];
-    zweie(k, { emo: 'deadpan', noblink: true, blick: [[0, 205], [.7, 232]], arms: [[0, { R: [.18, .93, 'relax'], L: E(0) }], [.15, { R: [.0, .62, 'fist', 0, 'back', undefined, -.7], L: E(0) }], [.6, { R: [.0, .62, 'fist', 0, 'back', undefined, -.7], L: E(1) }]] }, { emo: 'deadpan', look: [.7, 1], pitch: .5, kopf: 8, noblink: true }); }, { weg: .5 });
+  Z('9.deinen', 'BH.t_zwei', k => { k.sfx('munch', .85, .2); const E = v => [v ? .02 : .05, v ? .1 : .34, 'grip', 0, 'front', undefined, v ? .62 : .7];
+    zweie(k, { emo: 'deadpan', noblink: true, pitch: [[0, 0], [.55, 0], [.85, .75]], look: [-.2, .5], schnuere: { faden: { nach: [-2.8, -.72, .5] } }, blick: 208, arms: [[0, { R: [.18, .93, 'relax'], L: E(0) }], [.15, { R: [.0, .62, 'fist', 0, 'back', undefined, -.7], L: E(0) }], [.6, { R: [.0, .62, 'fist', 0, 'back', undefined, -.7], L: E(1) }]] }, { emo: 'deadpan', look: [.7, 1], pitch: .5, kopf: 8, noblink: true }); }, { weg: .5 });
 };
