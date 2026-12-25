@@ -6,7 +6,7 @@ from alle import *
 import koepfe
 k = koepfe.k
 koepfe.KOEPFE.update({
- 'fotoautomat.jana': k(dict(kopf=('oval', .35), kiefer=('weich', .5), augen=[('gross', .60), ('hochsitzend', .2)], nase=[('gerade', .4), ('winzig', .3)], mund=[('voll', .35), ('hoch', .35)], ohr=('klein', .5), wange=('hoch', .4), koerper=('langbeinig', .5)),
+ 'fotoautomat.jana': k(dict(kopf=('oval', .35), kiefer=('weich', .5), augen=[('gross', .60), ('hochsitzend', .2)], nase=[('gerade', .4), ('winzig', .3)], mund=('voll', .35), ohr=('klein', .5), wange=('hoch', .4), koerper=('langbeinig', .5)),
     dict(jung=1, form='normal', brauen=.050, braue='#7a4324', lidform='normal', nase='stups', wimpern=4, ecken=0, kinn=0, unter=0), dict(haut='#f0c8ab', lippe='#c4605c', wange='#ebaa92', ringstark=0), augen=dict(rp=.14, ri=.44, iris='#4c7a4a')),
  'fotoautomat.pia': k(dict(kopf=('rund', .35), kiefer=[('kurz', .3), ('spitz', .3)], augen=[('mandel', .7), ('weit', .4), ('gross', .5)], nase=[('kurz', .5), ('breit', .25)], mund=('voll', .7), ohr=('rund', .5), wange=('pausbacken', .25), koerper=('schmal', .4)),
     dict(jung=1, form='gerade', brauen=.055, braue='#1b1315', lidform='mandel', nase='breit', wimpern=5, ecken=0, kinn=0, unter=0), dict(haut='#c98f68', lippe='#9c3f45', wange='#c9704f', ringstark=0), augen=dict(rp=.14, ri=.45, iris='#5a3216')),
@@ -148,17 +148,17 @@ HO = .98                       # Hoehe eines Gesichts (dm)
 YM = [9.02, 8.04, 7.06, 6.02]  # Mitten der vier Gesichter, von oben
 AUF = [.0, .035, .115, .27]    # halbe Mundoeffnung
 LID = [.02, .10, .20, .33]     # Augenoeffnung
-REISS = [.05, .10, .17, .26]   # so weit gehen die vier Muender zusaetzlich auf (Form 'reissen'), der Kopf wird dabei laenger
+REISS = [.05, .10, .17, .15]   # so weit gehen die vier Muender zusaetzlich auf (Form 'reissen'), der Kopf wird dabei laenger
 def reissen(v):
     x, y, z = v.T; d = np.zeros(len(v))
     for i, yy in enumerate(YM): a = AUF[i]; b = [.20, .27, .30, .30][i]; ym = yy - .30 - a*.55 + [.05, .10, .07, 0][i]*np.minimum(abs(x)/b, 1.2)**2; w = .012 + .36*np.clip(abs(x)/(b*1.05), 0, 1.15)**3 + .30*stufe(-z, -.62, -.2); d -= REISS[i]*2*stufe(ym - y, -w, w)
     return np.stack([0*d, d, 0*d], 1)
 def gestaltkopf(f):
     from skimage.measure import marching_cubes
-    g = .026; xs = np.arange(-1.12, 1.13, g); ys = np.arange(4.72, 9.95, g); zs = np.arange(-.75, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
+    g = .026; xs = np.arange(-1.12, 1.13, g); ys = np.arange(3.95, 9.95, g); zs = np.arange(-.75, 1.75, g); X, Y, Z = np.meshgrid(xs, ys, zs, indexing='ij'); X = X.astype(np.float32); Y = Y.astype(np.float32); Z = Z.astype(np.float32); A = abs(X)
     sm = lambda a, b, r: (lambda h: b*(1 - h) + a*h - r*h*(1 - h))(np.clip(.5 + .5*(b - a)/r, 0, 1)); sx = lambda a, b, r: -sm(-a, -b, r)
     el = lambda cx, cy, cz, rx, ry, rz, xx=X: (lambda q: (q - 1)*min(rx, ry, rz))(np.sqrt(((xx - cx)/rx)**2 + ((Y - cy)/ry)**2 + ((Z - cz)/rz)**2))
-    t = (Y - 5.10)/(9.65 - 5.10); br = np.interp(t, [0, .12, .5, .9, 1], [.50, .66, .70, .70, .60]).astype(np.float32); q = np.sqrt((X/br)**2 + ((Z - .35)/(br*1.22))**2); yk = np.maximum(np.maximum(5.62 - Y, Y - 9.25), 0); d = np.sqrt(np.maximum(q - 0, 0)**2 + (yk/.50)**2)*br - br   # langer Schaedel, oben und unten rund
+    t = (Y - 5.10)/(9.65 - 5.10); br = np.interp(t, [0, .12, .5, .9, 1], [.50, .66, .70, .70, .60]).astype(np.float32); q = np.sqrt((X/br)**2 + ((Z - .35)/(br*1.22))**2); yk = np.maximum(np.maximum(4.75 - Y, Y - 9.25), 0); d = np.sqrt(np.maximum(q - 0, 0)**2 + (yk/.50)**2)*br - br   # langer Schaedel, oben und unten rund
     d += .012*np.sin(X*9 + Y*5 + Z*4)*np.sin(Y*7 - X*4)
     for i, y in enumerate(YM):
         s = 1 + .10*i; zf = .98 if i < 3 else .95
@@ -179,9 +179,10 @@ def gestaltkopf(f):
     v, tr, n, _ = marching_cubes(d, 0, spacing=(g, g, g)); v = v + [xs[0], ys[0], zs[0]]; tr = tr[:, ::-1]
     N = normalen(v, tr)
     if ((v - v.mean(0))*N).sum() < 0: tr = tr[:, ::-1]; N = -N
-    K_ = (v - [0, 0, .35])/np.array([.70, 1e9, .86]); yk = np.where(v[:, 1] < 5.6, (v[:, 1] - 5.6)/.5, np.where(v[:, 1] > 9.25, (v[:, 1] - 9.25)/.5, 0)); K_[:, 1] = yk; K_ /= np.maximum(np.linalg.norm(K_, axis=1, keepdims=True), 1e-9); N = .55*N + .45*K_; N /= np.linalg.norm(N, axis=1, keepdims=True)   # ruhiger Schatten statt Zacken
+    K_ = (v - [0, 0, .35])/np.array([.70, 1e9, .86]); yk = np.where(v[:, 1] < 4.75, (v[:, 1] - 4.75)/.5, np.where(v[:, 1] > 9.25, (v[:, 1] - 9.25)/.5, 0)); K_[:, 1] = yk; K_ /= np.maximum(np.linalg.norm(K_, axis=1, keepdims=True), 1e-9); N = .55*N + .45*K_; N /= np.linalg.norm(N, axis=1, keepdims=True)   # ruhiger Schatten statt Zacken
     x, y, z = v.T; ax = abs(x); c0 = np.array(hexc('#cfccb6')); C = np.tile(c0, (len(v), 1)); mi = lambda C, f_, a: C*(1 - np.clip(a, 0, 1)[:, None]) + hexc(f_)*np.clip(a, 0, 1)[:, None]
     fl = np.sin(x*7 + y*3.1 + 2*np.sin(y*2.3 + z*4))*np.sin(y*5.7 - z*3 + 1.5*np.sin(x*5)); C = mi(C, '#a9ae9a', stufe(fl, .15, .8)*.7); C = mi(C, '#b59a8a', stufe(-fl, .35, .9)*.5)
+    ad = abs(np.sin(x*5.5 + 1.9*np.sin(y*3.7 + z*2) + .8*np.sin(y*11)) + .55*np.sin(y*6.1 - x*4 + 1.3*np.sin(x*9 + z*5))); C = mi(C, '#6a6280', np.exp(-(ad/.055)**2)*.75*(ax + .15*np.sin(y*5) > .30)); kr_ = np.sin(x*31 + 3*np.sin(y*13))*np.sin(y*27 + 2*np.sin(z*17)); C = mi(C, '#8f8a5e', stufe(kr_, .80, .95)*.6)   # Adern und Stockflecken
     for i, yy in enumerate(YM):
         zf = .98
         for sg in (1, -1): e = np.sqrt(((x - sg*.255)/.21)**2 + ((y - yy - .08)/.19)**2); C = mi(C, '#6b4a55', (1.35 - e)*1.3*(z > .6)); C = mi(C, '#3a1c26', (1 - np.sqrt(((x - sg*.255)/.155)**2 + ((y - yy - .10)/(LID[i]*.16 + .035))**2))*3*(z > .8))
@@ -221,9 +222,9 @@ def gestaltkopf(f):
 @sf
 def gestalt():
     f = Figur(dict(name='Die Gestalt', id='fotoautomat.gestalt', makro=dict(gender=.7, age=.8, muscle=.2, weight=.10, height=.88), strecken=dict(Neck=1.1, ForeArm=1.30, HandIndex1=1.35, HandIndex2=1.55, HandIndex3=1.35, HandMiddle1=1.35, HandMiddle2=1.6, HandMiddle3=1.35, HandRing1=1.35, HandRing2=1.55, HandRing3=1.35, HandPinky1=1.35, HandPinky2=1.55, HandPinky3=1.35, HandThumb2=1.4, HandThumb3=1.3), farben=dict(haut='#cfccb6', ringstark=0, nagel='#6b5a34', nagelrand='#4a3b22')))
-    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where((f.W0[:, f.names.index('mixamorig:Head')] > .5) & (f.V[:, 1] > f.g('Head')[1] + .05))[0]; f.weg |= set(hd.tolist())
+    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where((f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')] > .25) & (f.V[:, 1] > f.g('Neck')[1] - .35))[0]; f.weg |= set(hd.tolist())
     v = f.V; h = f.g('Head'); np.set_printoptions(precision=2); print('Kopfgelenk', h, 'Auge', f.kf.auge)
-    f._vers = np.array([0, h[1] - 5.20, h[2] + .16]); n0 = set(f.teile); gestaltkopf(f)
+    f._vers = np.array([0, h[1] - 5.06, h[2] + .20]); n0 = set(f.teile); gestaltkopf(f)
     for n in set(f.teile) - n0:
         for t in f.teile[n]: t.V = t.V + f._vers
     mantel(f, '#2a2e33', .16, 1.6, .22, mu=['schmutz', '#14120d', 4.0]); return f.kleid('shoes03', ['#121014'])
