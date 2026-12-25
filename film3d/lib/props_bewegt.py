@@ -231,12 +231,14 @@ def _(S, d, rec):
     m = G.meta(d['img'])['data']; t = max(6, einsatz(d['_id'], 1)[0]-3); vor = Q.neu(d['img'], messages=m['messages'][:-1])
     def set_(f): bild(d['img'], vor if f < t else d['img']); return f >= t
     return [0, t-1, t], set_, None
-@bew(Q.E+'s9')
+@bew(Q.E+'s9', Q.E+'s22')
 def _(S, d, rec):
-    """the stop watch runs to 00:11 and stops"""
+    """the stop watch runs 00:09, 00:10, 00:11 and is stopped with a finger on the red button"""
     B_ = [n.image.filepath for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'stoppuhr' in n.image.filepath]; alt = os.path.abspath(bpy.path.abspath(B_[0])); im = {z: graphic('stoppuhr', zeit=z) for z in ('00:09', '00:10')}; im['00:11'] = alt
-    def set_(f): z = '00:09' if f < 5 else '00:10' if f < 29 else '00:11'; bild(alt, im[z]); return z
-    return [0, 4, 5, 28, 29], set_, None
+    bpy.context.view_layer.update(); o = next(L for k, L in rec if k == "stoppuhr")[0]; t = o.matrix_world @ Vector((-.022, -.0058, .0345))
+    H, _h = neue(lambda: Q.hand({2: tuple(t)}, (t.x-.128, t.y+.030, t.z+.052), (.93, -.22, -.30), (-.18, .05, -.98), Q.WER['jonas'], curl={3: (.1, 52, 70, 40), 4: (.1, 58, 72, 40), 5: (.1, 60, 72, 40)})); F = fest(H)
+    def set_(f): z = '00:09' if f < 5 else '00:10' if f < 29 else '00:11'; bild(alt, im[z]); k = 1-ein(f, 17, 29); setze(F, Matrix.Translation((-.004*k, .001*k, .011*k))); return z, round(k, 3)
+    return [0, 4, 5, 17, 20, 23, 25, 27, 28, 29], set_, None
 @bew(Q.PA+'s13')
 def _(S, d, rec):
     """the child's hand pushes the half full plate over"""
