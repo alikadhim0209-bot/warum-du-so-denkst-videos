@@ -53,3 +53,4 @@
 2027-01-02 15:00 goat muenzrand-rillen 8d0f16e1e5e4a7edd0f7c2564f1ae5da438e587d fakt
 2027-01-03 09:00 goat leerverkauf-fahrrad f066877007119d1fff7faa0902d19e01ba53c7ac fakt
 2027-01-01 08:00 psyche eigene-stimme b49f829d0a8f40dc8a399d64d0abd194b755d741 fakt
+2027-01-03 20:00 psyche handy-klingelt-am-ohr 9c1ba77d80018062519fc81982ba191a6d52197e
