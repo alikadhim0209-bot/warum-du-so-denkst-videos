@@ -275,7 +275,7 @@ def kuli(mit_kappe=True):
     K = kappe(); g = gruppe(O+[K], name='kuli'); g.scale = (.01,)*3; return g, K
 import motion as Mo, _poses
 _poses.EMO['kau_zu'] = _poses._e(puller=.10, up=.20, inn=.25, pa=.35, op=.065, _keep=.05); _poses.EMO['kau_auf'] = _poses._e(puller=.06, up=.26, inn=.30, pa=.38, op=.15, _keep=.05)
-_poses.EMO['kau_lacht'] = _poses._e(puller=.55, ur=.42, dr=.15, el=.12, op=.09, pa=.3, slit=.42, clo=.05, nel=.08, inn=.12, _blink=.8); _poses.EMO['saugt'] = _poses._e(up=.55, inn=.4, wide=.35, op=.11, pu=.45, pa=.2, _keep=0, _brow=.1); _poses.EMO['ertappt'] = _poses._e(up=.75, inn=.35, wide=.55, pa=.32, op=.04, _keep=0, _brow=.1, _blink=.5)
+_poses.EMO['kau_lacht'] = _poses._e(puller=.55, ur=.42, dr=.15, el=.12, op=.09, pa=.3, slit=.42, clo=.05, nel=.08, inn=.12, _blink=.8); _poses.EMO['saugt'] = _poses._e(up=.55, inn=.4, wide=.35, op=.11, pu=.45, pa=.2, _keep=0, _brow=.1); _poses.EMO['ertappt'] = _poses._e(up=(.95, .95), inn=(.7, .7), down=(-.6, -.6), wide=(1.0, 1.0), pa=.32, op=.07, _keep=0, _brow=.1, _blink=.5); _poses.EMO['schock'] = _poses._e(up=(.95, .95), inn=(.9, .9), down=(-.7, -.7), wide=(1.25, 1.25), op=.30, pa=.3, el=.1, _keep=0, _brow=.1, _blink=.4)
 _poses.GRIPS['kuli'] = dict(at=(-.019, .050, .028), up=(1, 0, .12), front=(0, 1, 0), **_poses._h((50, 58, 64, 70), (16, 20, 20), 0, (1., .8, .5)))
 ACHSE = np.array([.66, .58, .48])/np.linalg.norm([.66, .58, .48])                    # from the hand to the mouth
 def arm_mund(at): f = ACHSE; return dict(space='head', at=tuple(at), dir=(-f[0], f[1], f[2]), palm=(-.35, .55, .75), pole=(.55, .15, -1), **{k: v for k, v in _poses.GRIPS['kuli'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
@@ -300,16 +300,20 @@ def s1(t):          # thinks and chews
     for f in (4, 14, k, k+9, t.wort('Kulikappe'), t.wort('Kulikappe')+9): Mo.emotion(h, 'kau_auf', f, blend=3); Mo.emotion(h, 'kau_zu', f+4, blend=3)
     kamera([(1, (-.14, e[1]-.88, e[2]-.05), (e[0]-.035, e[1], e[2]-.09)), (t.N, (-.10, e[1]-.70, e[2]-.07), (e[0]-.035, e[1], e[2]-.075))], 62)
 def s2(t):          # laughs, breathes in, the cap is gone
-    import bpy; studio(s=1.2, mitte=(0, 0, 1.5)); h, g, K, a = jonas(t); e = gesicht(h); l, hol, w = t.wort('lachen'), t.wort('holen'), t.wort('weg'); m = mund(h)
-    Mo.look(h, (e[0]+.15, -3, e[2]), 0, head=.4); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'kau_lacht', l-2, blend=5); Mo.emotion(h, 'saugt', t.wort('Luft'), blend=5); Mo.emotion(h, 'geschockt', w+3, 1.35, blend=4)
-    arm = dict(space='sh', at=(-.060, -.300, .110), dir=(-.62, -.10, .78), palm=(-.10, .98, .10), pole=(.55, .30, -1), **{k: v for k, v in _poses.GRIPS['kuli'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
+    import bpy; studio(s=1.2, mitte=(0, 0, 1.5)); h, g, K, a = jonas(t, 2, False); e = gesicht(h); l, hol, w = t.wort('lachen'), t.wort('holen'), t.wort('weg'); m = mund(h)
+    Mo.look(h, (e[0]+.15, -3, e[2]), 0, head=.4); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'kau_lacht', l-2, blend=5); Mo.emotion(h, 'saugt', t.wort('Luft'), blend=5); Mo.emotion(h, 'schock', w+2, blend=4)
+    arm = dict(space='sh', at=(-.108, -.300, .150), dir=(-.62, -.10, .78), palm=(-.10, .98, .10), pole=(.55, .30, -1), **{k: v for k, v in _poses.GRIPS['kuli'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
     Mo.set_pose(h, 'steht', hol+4, blend=11, arm_R=arm); Mo.look(h, (e[0]-.13, e[1]-.33, e[2]+.03), w+1, head=.5); Mo.look(h, (0, e[1]-.9, e[2]+.01), w+12, head=.6)
     K2 = kappe(); bpy.context.scene.frame_set(hol+3); bpy.context.view_layer.update(); W = K.matrix_world.copy(); K2.matrix_world = W; v = W.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); p0 = W.translation.copy(); f = hol+4
     for q, i in ((K, 0), (K2, 1)): 
         for c in q.children: key(c, 'hide_render', [(1, bool(i)), (f-1, bool(i)), (f, not i)]+([(w+1, True)] if i else []), 'ruck')
     key(K2, 'location', [(f, p0), (w-1, p0+v*.016), (w+1, p0+v*.045)], 'rein'); key(K2, 'scale', [(f, (.01,)*3), (w-1, (.0095,)*3), (w+1, (.004,)*3)])
     z = np.array(m)
-    for sd, ps in enumerate((((.13, -.24, -.035), (.05, -.12, -.012)), ((.05, -.30, -.07), (.02, -.14, -.025)), ((-.03, -.30, .015), (-.01, -.14, .008)))): strom([z+ps[0], z+ps[1], z+(0, -.012, 0)], 22, .0022, 'luft', t.wort('Luft'), w, 9, .010, 'tropfen', seed=sd)
+    lu = t.wort('Luft'); st = mat('luftstrich', '#a8ecff', leucht=.9, alpha=.62)
+    for i, (x, y, c, v) in enumerate(((.17, -.13, -.05, 0), (.13, -.20, .035, 3), (.15, -.10, .085, 5), (.10, -.22, -.075, 2), (.19, -.05, .01, 7), (.12, -.16, .0, 9), (.16, -.18, .06, 1), (.18, -.09, -.02, 4), (.09, -.26, -.03, 6), (.14, -.24, -.055, 8), (.17, -.16, .02, 3), (.13, -.12, .06, 9))):
+        q = schlauch([z+(x, y, c), z+(x*.62, y*.75, c*.62+.012*math.sin(i*2)), z+(x*.28, y*.5, c*.2-.006*math.sin(i)), z+(.010, -.013, -.006), z+(.006, .03, -.004)], .0013, st, [.1, .7, 1, .8, .5], 'luftstrich')
+        for d, dn in (('data.bevel_factor_end', 0), ('data.bevel_factor_start', 6)): key(q, d, [(lu+v-2+dn, .0), (lu+v+7+dn, 1.)], 'linear')
+        for hv in ((1, True), (lu+v-2, False), (lu+v+13, True)): key(q, 'hide_render', [hv], 'ruck')
     kamera([(1, (-.10, e[1]-.72, e[2]-.07), (e[0]-.035, e[1], e[2]-.085)), (hol, (-.08, e[1]-.80, e[2]-.05), (e[0]-.03, e[1], e[2]-.085)), (w+3, (-.05, e[1]-.95, e[2]-.03), (e[0]-.04, e[1], e[2]-.07)), (t.N, (-.05, e[1]-.88, e[2]-.03), (e[0]-.04, e[1], e[2]-.07))], 62)
 def s3(t):          # the cap slides past the open epiglottis into the windpipe
     studio(s=11, mitte=(-4, 0, 46), dreh=60); kopfschnitt(); K = kappe(); f = t.wort('rutschen'); w = t.wort('Kindern'); F = [(1, 42.9), (w, 42.7), (w+12, 41.8), (f-6, 41.0), (f-1, 40.6), (f+5, 35.0), (f+9, 32.2), (f+11, 32.4), (t.N, 32.3)]
@@ -321,11 +325,11 @@ def s4(t):          # the cap jams like a cork
     studio(s=2.6, mitte=(0, 0, 2.6), dreh=60); o, form, _ = luftroehre(ai=weit); neue_form(o, form(eng), 'eng'); K = kappe(); a, b = t.wort('steckt'), t.wort('Korken')
     fkey(o, 'eng', [(1, .0), (a-1, .1), (a+4, 1.25), (a+8, .92), (a+12, 1), (b, 1), (b+3, 1.12), (b+6, .97), (b+9, 1.08), (b+13, 1)]); key(K, 'location', [(1, (0, .05, 1.9)), (a, (0, .05, .05)), (a+2, (0, .05, -.10)), (a+5, (0, .05, .03)), (a+9, (0, .05, 0)), (b, (0, .05, 0)), (b+2, (0, .05, -.10)), (b+5, (0, .05, .05)), (b+8, (0, .05, -.05)), (b+12, (0, .05, 0))])
     kamera([(1, (3.0, -11.6, 6.0), (0, 0, 2.9)), (a+3, (1.6, -11.4, 4.8), (0, 0, 2.5)), (t.N, (-3.0, -9.6, 4.6), (0, 0, 2.7))], 62)
-def staubecken(N, n=440, r=.090, vor=36, kaum=31, seed=3):
+def staubecken(N, n=500, r=.092, vor=38, kaum=31, seed=3):
     """beads of air pour into a cap without a hole, pile up and swirl (small position based simulation)"""
     g = np.random.default_rng(seed); ri = lambda z: np.interp(z, [0, L_K, L_K+.35, L_K+1.0], [.31, .40, .44, .52]); X = np.zeros((n, 3)); V = np.zeros((n, 3)); X[:, 0] = g.uniform(-.28, .28, n); X[:, 1] = g.uniform(-.02, .3, n); X[:, 2] = np.sort(g.uniform(0, 1, n))*25+4.0; S = g.uniform(.75, 1.1, n); P = np.zeros((N, n, 4))
     for f in range(-vor, N):
-        w = .05+.10*math.exp(-((f-kaum-4)/7)**2); Q = X.copy(); V[:, 2] += -.05; V += g.normal(size=(n, 3))*w*np.clip((5.2-X[:, 2])/2, 0, 1)[:, None]*[.8, .5, .9]; X += V
+        w = .10+.10*math.exp(-((f-kaum-4)/7)**2); Q = X.copy(); V[:, 2] += -.05; V += g.normal(size=(n, 3))*w*np.clip((5.2-X[:, 2])/2, 0, 1)[:, None]*[.8, .5, .9]; X += V
         for _ in range(8):
             D = X[:, None]-X[None]; d = np.linalg.norm(D, axis=2)+np.eye(n)*9; R = r*(S[:, None]+S[None]); o = np.clip(R-d, 0, None); q = (D/d[..., None]*o[..., None]*.42).sum(1); X += np.clip(q, -.09, .09)
             rr = ri(X[:, 2])-r*S; h = np.hypot(X[:, 0], X[:, 1]); k = np.where(h > rr, rr/np.maximum(h, 1e-6), 1); X[:, :2] *= k[:, None]; X[:, 1] = np.maximum(X[:, 1], -.03); u = X[:, 2] < .16+r*S; X[u, 2] = (.16+r*S)[u]
@@ -340,11 +344,11 @@ def s6(t):          # the hole
     import bpy; studio(s=2.2); K = kappe(); K.location = (0, 0, -L_K/2); e = gruppe([K], name='dreh'); f = t.wort('Loch'); o = t.wort('oben')
     key(e, 'rotation_euler', [(1, (math.radians(-12), math.radians(-24), math.radians(-60))), (o, (math.radians(-50), math.radians(-14), math.radians(-25))), (f-2, (math.radians(-90), 0, 0))])
     d = bpy.data.lights.new('innen', 'POINT'); d.shadow_soft_size = .1; d.color = (.75, .93, 1); q = bpy.data.objects.new('innen', d); bpy.context.scene.collection.objects.link(q); q.parent = K; q.location = (0, 0, 1.0); key(d, 'energy', [(1, 5), (f-4, 10), (f, 260)])
-    R = dreh([(R_LOCH+.012, -.012), (R_LOCH+.045, -.012), (R_LOCH+.045, .01), (R_LOCH+.012, .01)], mat('lochrand', '#bfeeff', leucht=3.), 64, 'lochrand'); R.parent = K; key(R, 'scale', [(1, (0, 0, 0)), (f-4, (0, 0, 0)), (f+2, (1.12, 1.12, 1)), (f+7, (1, 1, 1))])
-    g = np.random.default_rng(1); n = 26; P = np.zeros((t.N, n, 4)); u0 = (np.arange(n)+g.uniform(0, .8, n))/n; w = g.uniform(0, 2*np.pi, n); q = g.uniform(.12, .75, n)
-    for i in range(t.N): x = np.clip((i+1-(f-3))/13., 0, 9); u = (x-u0) % 1; an = (x >= u0); y = 1.2-6.2*u; v = np.clip((-y-2.45)/2.6, 0, None); P[i] = np.stack([(.05+v*q)*np.cos(w), y, (.05+v*q)*np.sin(w), g.uniform(1, 1)*(.6+.5*q)*an*np.clip((1-u)/.1, 0, 1)*np.clip(u/.05, 0, 1)], 1)
-    perlen(P, .05, sub=4)
-    kamera([(1, (.6, -9.6, 1), (0, 0, 0)), (o, (.4, -8.6, .6), (0, 0, 0)), (t.N, (0, -5.4, 0), (0, 0, -.06))], 62)
+    R = dreh([(R_LOCH+.012, -.012), (R_LOCH+.045, -.012), (R_LOCH+.045, .01), (R_LOCH+.012, .01)], mat('lochrand', '#bfeeff', leucht=3.), 64, 'lochrand'); R.parent = K; key(R, 'scale', [(1, (0, 0, 0)), (f-4, (0, 0, 0)), (f+2, (1.10, 1.10, 1)), (f+6, (1, 1, 1))])
+    g = np.random.default_rng(1); n = 60; P = np.zeros((t.N, n, 4)); u0 = (np.arange(n)+g.uniform(0, .8, n))/n; w = g.uniform(0, 2*np.pi, n); q = g.uniform(.12, .75, n)
+    for i in range(t.N): x = np.clip((i+1-(f-5))/11., 0, 9); u = (x-u0) % 1; an = (x >= u0); y = 1.2-6.2*u; v = np.clip((-y-2.45)/2.6, 0, None); P[i] = np.stack([(.05+v*q)*np.cos(w), y, (.05+v*q)*np.sin(w), g.uniform(1, 1)*(.6+.5*q)*an*np.clip((1-u)/.1, 0, 1)*np.clip(u/.05, 0, 1)], 1)
+    perlen(P, .042, sub=4)
+    kamera([(1, (.6, -9.6, 1), (0, 0, 0)), (o, (.4, -8.6, .6), (0, 0, 0)), (t.N, (0, -4.9, 0), (0, 0, -.06))], 62)
 def s7(t):          # air goes through the hole down into the lungs
     studio(s=9, mitte=(0, 0, -5), dreh=60); luftroehre(ai=eng, z0=-3.2); kappe_sitzt(kappe(schnittbild=True)); f, l = t.wort('Luft'), t.wort('Lunge')
     m = welle('bronchien', '#fbe3da'); o, tips = bronchien(m); bl = blaeschen(tips, m); front(m, [(1, -1), (f+2, .5), (l+3, 13.), (t.N, 24)])
@@ -364,7 +368,7 @@ def s9(t):          # a sitting adult breathes about as much
     f = t.wort('atmet'); m = welle('bronchien', '#fbe3da'); o, tips = bronchien(m); bl = blaeschen(tips, m); front(m, [(1, -1), (f+5, -1), (f+22, 13), (t.N, 22)]); L = []; pl = mat('lunge9', '#f07f8a', .3, lack=.6, relief=.12, korn=3, fleck=.25)
     for s in (-1, 1): r = halb([lunge(s, pl)], mat('lungenschnitt', '#f7a3a6', .5, lack=.25, relief=.5, korn=7, fleck=.45, fleck_farbe='#e9808a'), .02)[0]; r.location = (s*3.85, 0, -10.2); L.append(r); key(r, 'scale', [(1, (1, 1, 1)), (f, (1, 1, 1)), (f+24, (1.13, 1.1, 1.12)), (t.N, (1.13, 1.1, 1.12))])
     dom = lambda x: 1.7*np.exp(-((x-3.9)/2.5)**2)+1.9*np.exp(-((x+3.9)/2.5)**2)
-    zw = flaeche(lambda u, v: ((14.0*u-7.0)*(1-.25*v*v), 5.5*v, -15.75+float(dom(14.0*u-7.0))-3.0*abs(2*u-1)**6-2.2*v*v), 90, 24, mat('zwerchfell', '#c96a62', .4, lack=.5, relief=.4, korn=3), 'zwerchfell'); e = zw.modifiers.new('d', 'SOLIDIFY'); e.thickness = .42; key(zw, 'scale', [(1, (1, 1, 1)), (f, (1, 1, 1)), (f+24, (1.04, 1, 1.07)), (t.N, (1.04, 1, 1.07))])
+    zw = flaeche(lambda u, v: ((13.0*u-6.5)*(1-.3*v*v), 4.2*v, -15.75+float(dom(13.0*u-6.5))-3.0*abs(2*u-1)**6-2.2*v*v), 90, 24, mat('zwerchfell', '#c96a62', .4, lack=.5, relief=.4, korn=3), 'zwerchfell'); e = zw.modifiers.new('d', 'SOLIDIFY'); e.thickness = .42; key(zw, 'scale', [(1, (1, 1, 1)), (f, (1, 1, 1)), (f+24, (1.04, 1, 1.07)), (t.N, (1.04, 1, 1.07))])
     luft = rohr(1.0, .9, 7, (0, 0, .4), m); G = gruppe([o, bl, zw, luft]+L, name='brust'); G.scale = (.0200,)*3; G.location = (0, -.015, 1.115)
     x0 = .33; i = 0; W = []
     for z in range(4):
@@ -380,7 +384,7 @@ def s10(t):         # rigid tube and forceps take the cap out
         if b.name.startswith('band'): sg = b['s']; key(b, 'location', [(6, (0, 0, 0)), (18, (sg*.17, 0, 0)), (k, (sg*.17, 0, 0)), (k+5, (sg*.33, 0, 0))])
     G, Z, J = bronchoskop(); G.location = (.12, .06, 12); hub = [(k-1, 0.), (k+3, .15), (x+4, 6.5), (t.N, 11.)]
     key(G, 'location', [(1, (.10, .06, 10.0)), (z+4, (.14, .06, 6.75)), (k-1, (.14, .06, 6.75))]+[(f, (.14, .06, 6.75+h)) for f, h in hub[1:]]); key(K, 'location', [(1, (0, .05, 0))]+[(f, (0, .05, h)) for f, h in hub])
-    key(Z, 'location', [(1, (0, 0, 1.6)), (z+4, (0, 0, 1.6)), (p-3, (0, 0, .0)), (t.N, (0, 0, .0))])
+    key(Z, 'location', [(1, (0, 0, 1.6)), (z+4, (0, 0, 1.6)), (p-3, (0, 0, -.62)), (t.N, (0, 0, -.62))])
     for q, j in zip((-1, 1), J): key(j, 'rotation_euler', [(1, (0, 0, 0)), (z+10, (0, 0, 0)), (z+22, (0, -q*.30, 0)), (p-1, (0, -q*.30, 0)), (p+3, (0, q*.02, 0))])
     import bpy; d = bpy.data.lights.new('spitze', 'SPOT'); d.energy = 260; d.spot_size = 1.5; d.shadow_soft_size = .15; d.color = (1, .95, .8); q = bpy.data.objects.new('spitze', d); bpy.context.scene.collection.objects.link(q); q.parent = G; q.location = (0, -.1, -.1)
     kamera([(1, (2.5, -13.5, 10.5), (0, 0, 8.4)), (p-14, (1.6, -9.0, 7.0), (.1, 0, 5.4)), (k, (1.2, -7.2, 6.6), (.1, 0, 5.1)), (t.N, (-.6, -12.5, 9.6), (0, 0, 8.4))], 62)
