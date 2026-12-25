@@ -27,6 +27,7 @@ POSES = {
  'zeigt_blatt_tief': dict(chest=(2, 0, 0), head=(6, 0, 0), neck=(5, 0, 0), arms=dict(space='mid', at=(.100, -.305, -.255), dir=(-.62, .02, .78), palm=(-.10, -.99, -.03), pole=(.55, .5, -1), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6)))),
  'zeigt_schein': dict(chest=(2, 0, 3), arm_R=dict(space='sh', at=(-.050, -.340, -.150), dir=(-.35, -.62, .70), palm=(-.66, -.42, -.30), pole=(.40, .55, -1), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7)))),      # one hand holds a small note up (grip 'schein')
  'reicht': dict(chest=(5, 0, 5), arm_R=dict(space='sh', at=(-.075, -.445, -.185), dir=(-.12, -.98, .12), palm=(-.62, .05, .78), pole=(.45, .6, -1), **_h((34, 38, 42, 46), (12, 14, 14), 24, (.8, 1.05, .7)))),
+ 'haelt_hoch': dict(chest=(1, 0, 4), arm_R=dict(space='sh', at=(-.030, -.330, .060), dir=(-.30, -.35, .88), palm=(-.45, .75, .10), pole=(.45, .45, -1), **_h((34, 38, 42, 46), (12, 14, 14), 24, (.8, 1.05, .7)))),      # shows a small thing to the camera at shoulder height
  'zeigt': dict(chest=(3, 0, 6), arm_R=dict(space='sh', at=(-.035, -.490, -.050), dir=(-.10, -1, .04), palm=(-.55, .0, -.84), pole=(.55, .35, -1), **POINT)),
  'hand_offen': dict(chest=(3, 0, 3), arm_R=dict(space='sh', at=(.005, -.365, -.255), dir=(.02, -.97, .10), palm=(-.30, .12, .95), pole=(.40, .6, -1), **OPEN)),
  'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.070, -.400, .028), dir=(-.66, -.75, -.03), palm=(-.14, 0, -1), pole=(.55, .55, -1), **_h((14, 18, 22, 26), (6, 8, 10), 8))),

@@ -142,7 +142,7 @@
    "set": "buero",
    "variant": "buero",
    "focus": "viktor",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "front",
    "height": "augen",
    "move": "rein",
@@ -151,7 +151,7 @@
      "key": "viktor",
      "outfit": "anzug",
      "mark": "steht",
-     "pose": "reicht",
+     "pose": "haelt_hoch",
      "emotion": "ueberheblich",
      "look": "kamera",
      "prop": {
@@ -730,7 +730,10 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor ganz allein im dunklen, leeren Büro, den Zettel in der Hand. Er schämt sich. Kein Wort."
+   "note": "Viktor ganz allein im dunklen, leeren Büro, den Zettel in der Hand. Er schämt sich. Kein Wort.",
+   "focus": "viktor",
+   "size": "halbtotal",
+   "angle": "links"
   },
   {
    "id": "s19",
@@ -837,7 +840,7 @@
    "set": "buero",
    "variant": "buero",
    "focus": "lena",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "front",
    "height": "augen",
    "move": "rein",
@@ -846,7 +849,7 @@
      "key": "lena",
      "outfit": "buero",
      "mark": "steht",
-     "pose": "reicht",
+     "pose": "haelt_hoch",
      "emotion": "schmunzelt",
      "look": "viktor",
      "prop": {

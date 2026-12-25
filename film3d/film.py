@@ -95,7 +95,7 @@ def post_off(sc):
         except Exception: pass
 GRADE = dict(abend=(4600, .85), nacht=(4800, 1.75), daemmerung=(5200, .2), bank=(6200, 0.), buero=(6200, 0.), tag=(5900, .1))      # variant -> white balance (K), extra exposure
 def grade(sc, s, exp):
-    k, x = S_GRADE.get((s['set'], s['variant'])) or GRADE.get(s['variant'], (6500, 0)); v = sc.view_settings; v.use_white_balance = True; v.white_balance_temperature = k; v.white_balance_tint = 10; return exp+x
+    k, x = s.get('grade') or S_GRADE.get((s['set'], s['variant'])) or GRADE.get(s['variant'], (6500, 0)); v = sc.view_settings; v.use_white_balance = True; v.white_balance_temperature = k; v.white_balance_tint = 10; return exp+x
 S_GRADE = {('supermarkt', 'abend'): (5900, .1)}
 # ---------------------------------------------------------------- plates
 def see_through(o):
@@ -103,7 +103,7 @@ def see_through(o):
     ms = [m.material for m in o.material_slots if m.material] if hasattr(o, 'material_slots') else []
     def g(m): return any((n.type == 'BSDF_PRINCIPLED' and n.inputs['Transmission Weight'].default_value > .4) or n.type in ('BSDF_GLASS', 'BSDF_TRANSPARENT') for n in m.node_tree.nodes) if m.node_tree else False
     return bool(ms) and all(g(m) for m in ms)
-def is_near(o, s): return not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', []))     # obj['marks']: near only for these marks
+def is_near(o, s): return o.name not in s.get('ohne', []) and (not o.get('marks') or any(a['mark'] in o['marks'].split(',') for a in s.get('actors', [])))     # obj['marks']: near only for these marks; shot['ohne'] = names of near objects that are left out
 def ghost(key, mark):
     """rough invisible body that throws the actor's shadow into the plate"""
     import bpy; from mathutils import Matrix, Vector; x, y, z, hd, kind = mark; st, si = EYE[key]; k = st/1.6; R = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(math.radians(hd), 4, 'Z'); out = []
@@ -148,7 +148,7 @@ def plates(e, only, res=720, spp=24):
                     if not s.get('focus') and not ob.get('wild'): break
                     if ob.get('near') or ob.name not in sc.collection.all_objects or not ob.visible_get(): break      # scattered goods are not walls
                     ob.visible_camera = False; ob.hide_viewport = True; hid.append(ob); dg = bpy.context.evaluated_depsgraph_get(); print('  hidden for camera:', ob.name, '' if ob.get('wild') else '(NOT marked wild)', flush=True)
-            for o in near: o.hide_render = False; o.visible_camera = not (bool(s.get('actors')) and is_near(o, s))      # unseen here (they are in the actor layer), but their shadows fall on the floor
+            for o in near: o.hide_render = o.name in s.get('ohne', []); o.visible_camera = not (bool(s.get('actors')) and is_near(o, s))      # unseen here (they are in the actor layer), but their shadows fall on the floor
             ghosts = [g for a in s.get('actors', []) for g in ghost(a['key'], S['marks'][a['mark']])]
             cam = cam_obj(c); t = time.time(); common.render(f'{W}/plates/{k}.png', res, res*16//9, spp, 0, exposure=exp); print('plate', s['id'], k, round(time.time()-t), 's', flush=True)
             if s.get('actors'):
@@ -170,6 +170,18 @@ def pose_over(a):
     from _poses import POSES; P = POSES[a.get('pose') or 'steht']; tu = lambda v: tuple(tu(x) for x in v) if isinstance(v, list) else {k: tu(x) for k, x in v.items()} if isinstance(v, dict) else v; out = {}
     for k, v in (a.get('over') or {}).items(): v = dict(v) if isinstance(v, dict) else v; B = POSES[v.pop('base')] if isinstance(v, dict) and 'base' in v else P; b = B.get(k) or B.get('arms') or B.get('arm_R'); out[k] = {**b, **tu(v)} if isinstance(v, dict) and k.startswith('arm') and isinstance(b, dict) else tu(v)
     return out
+def on_table(sc, p, mark):
+    """prop (or entry of 'props') with 'hand': 'tisch': stands on the table, at=[to his left, forward] metres from the mark, dreh = degrees, flach = lies on its back"""
+    import bpy, adapt; from mathutils import Matrix, Vector; ob = adapt.prop(p)
+    if not ob: return
+    h = math.radians(mark[3]); x, y = p.get('at', (0, .46)); X = Vector((mark[0]+math.cos(h)*x+math.sin(h)*y, mark[1]+math.sin(h)*x-math.cos(h)*y, 0)); bpy.context.view_layer.update(); z = 0.
+    for o in sc.objects:
+        if o.type != 'MESH' or not o.get('near') or o == ob or o.get('prop') or o.name.endswith('dinge'): continue
+        i = o.matrix_world.inverted(); ok, q, n, _ = o.ray_cast(i @ Vector((X.x, X.y, 1.25)), i.to_3x3() @ Vector((0, 0, -1)))
+        if ok: z = max(z, (o.matrix_world @ q).z)
+    if p.get('flach'): ob.data.transform(Matrix.Rotation(math.radians(-90), 4, 'X'))
+    bpy.context.view_layer.update(); B = [Vector(c) for c in ob.bound_box]; lo = Vector([min(c[k] for c in B) for k in range(3)]); hi = Vector([max(c[k] for c in B) for k in range(3)])
+    ob.matrix_world = Matrix.Translation((X.x, X.y, z+.001)) @ Matrix.Rotation(h+math.radians(p.get('dreh', 0)), 4, 'Z') @ Matrix.Translation((-(lo.x+hi.x)/2, -(lo.y+hi.y)/2, -lo.z)); print('  auf dem Tisch:', p['kind'], 'z', round(z, 3), flush=True)
 def actor_blend(a, sit, close):
     """Dressed actor at the origin, cached as .blend (built in a child process)."""
     f = f"{W}/actors/{a['key']}_{a['outfit']}_{'sit' if sit else 'steh'}_{'close' if close else 'mid'}.blend"; os.makedirs(W+'/actors', exist_ok=True)
@@ -200,16 +212,17 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             return ey+fw*2
         for i, a in enumerate(s['actors']):
             h = H[a['key']]; motion.idle(h, 0, N+8, seed=int(hashlib.md5((e['slug']+s['id']+a['key']).encode()).hexdigest()[:4], 16))
-            motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0, **pose_over(a)); motion.emotion(h, a.get('emotion') or 'neutral', 0, blend=0); motion.look(h, tgt(a, None), 0, blend=0)
+            motion.set_pose(h, a.get('pose') or 'steht', 0, blend=0, **pose_over(a)); motion.emotion(h, a.get('emotion') or 'neutral', 0, a.get('staerke', 1.), blend=0); motion.look(h, tgt(a, None), 0, blend=0)
             for b in a.get('beats', []):
                 l = T['lines'][b['line']]; w = l['words']; fb = round(w[min(b.get('word', 0), len(w)-1)]['start']*FPS)-f0 if w else round(l['start']*FPS)-f0; fb = max(1, fb-4)
                 if b.get('pose'): motion.set_pose(h, b['pose'], fb, **pose_over(b))
-                if b.get('emotion'): motion.emotion(h, b['emotion'], fb)
+                if b.get('emotion'): motion.emotion(h, b['emotion'], fb, b.get('staerke', 1.))
                 if b.get('look'): motion.look(h, tgt(a, b['look']), fb)
             for li in s.get('lines', []):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
             for p in ([a['prop']] if a.get('prop') else [])+a.get('props', []):      # props: more things, e.g. a coat over the other arm
+                if p.get('hand') == 'tisch': continue
                 import adapt; ob = adapt.prop(p)
                 if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
         if P['near']:
@@ -217,6 +230,8 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             for o in dst.objects:
                 if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
+        for a in s['actors']:
+            for p in [q for q in [a.get('prop') or {}]+a.get('props', []) if q.get('hand') == 'tisch']: on_table(sc, p, M[a['mark']])
         if s['type'] == 'totale' or s.get('size') == 'halbtotal' or s.get('verdeckt'):       # shot['verdeckt'] = 1 (somebody stands in a doorway): furniture between camera and actor cuts him out (camera only, no influence on the light)
             old = set(sc.objects); build_set(s)
             for o in list(sc.objects):
