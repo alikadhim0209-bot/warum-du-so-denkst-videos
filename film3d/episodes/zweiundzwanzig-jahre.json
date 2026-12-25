@@ -255,7 +255,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "bilderrahmen",
     "variant": "tag",
@@ -269,7 +269,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Rückblende: gerahmte Urkunde im Büro. Karim ist seit Langem dabei, und die Firma hat sich dafür bedankt. Bereitet die Zwanzig-Jahre-Regel vor."
+   "note": "Rückblende: gerahmte Urkunde im Büro. Karim ist seit Langem dabei, und die Firma hat sich dafür bedankt. Bereitet die Zwanzig-Jahre-Regel vor.",
+   "text_y": 1490
   },
   {
    "id": "s4",
@@ -423,7 +424,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -453,7 +454,8 @@
      "secs": 0.8
     }
    ],
-   "note": "Der Dank dafür: der Aufhebungsvertrag mit leerer Unterschriftenzeile. Groß lesbar: letzter Tag und zwei Wochengehälter. Der Stift liegt schon bereit."
+   "note": "Der Dank dafür: der Aufhebungsvertrag mit leerer Unterschriftenzeile. Groß lesbar: letzter Tag und zwei Wochengehälter. Der Stift liegt schon bereit.",
+   "text_y": 1490
   },
   {
    "id": "s9",
@@ -525,7 +527,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "uhr",
     "variant": "tag",
@@ -543,7 +545,8 @@
      "secs": 2
     }
    ],
-   "note": "Wanduhr über Viktors Tisch, 16:45. Viktors Stimme aus dem Off: Zeitdruck."
+   "note": "Wanduhr über Viktors Tisch, 16:45. Viktors Stimme aus dem Off: Zeitdruck.",
+   "text_y": 1490
   },
   {
    "id": "s12",
@@ -760,7 +763,7 @@
    ],
    "type": "insert",
    "pause": 0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "zettel",
@@ -786,7 +789,8 @@
      "secs": 0.7
     }
    ],
-   "note": "Der Vergleich, auch ohne Ton klar: zwei Wochen gegen sieben Monate."
+   "note": "Der Vergleich, auch ohne Ton klar: zwei Wochen gegen sieben Monate.",
+   "text_y": 1490
   },
   {
    "id": "s18",
