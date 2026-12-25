@@ -59,6 +59,10 @@ def solve_cam(s, S):
         if pm: look = (Vector(M[pm][:3])+up*(e.z-M[pm][2])-e).normalized()
     ax = look or fw; ax = Vector((ax.x, ax.y, 0)).normalized(); sd = Vector((-ax.y, ax.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1     # stay on the side of the wide shot camera (180 degree rule)
     d = H*lens/36
+    if ot and ang == 'ueber':                                                          # over the shoulder with the other one really in the picture: head, shoulder and arm at the edge, face of the focus person beside it
+        v = Vector((e.x-oe.x, e.y-oe.y, 0)).normalized(); sd = Vector((-v.y, v.x, 0)); sg = 1 if (tot-e).dot(sd) >= 0 else -1; loc = Vector((oe.x, oe.y, max(oe.z, e.z)+.10))-v*1.15+sd*sg*.36
+        x = e-loc; o_ = Vector((oe.x-loc.x, oe.y-loc.y, 0)); a1 = math.atan2(x.y, x.x); a2 = math.atan2(o_.y, o_.x); df = (a2-a1+math.pi) % (2*math.pi)-math.pi; am = a1+df*.44; hw = abs(df)*.5+.055
+        d = x.length; lens = max(35, min(85, 36*9/16/2/math.tan(hw))); H = d*36/lens; T = loc+Vector((math.cos(am)*d, math.sin(am)*d, e.z-loc.z-.13*H)); return loc, T, lens, fs, e
     if ot and s.get('size') in ('halbnah', 'halbtotal') and ang != 'schulter':       # two shot
         mid = (e+oe)/2; span = (e-oe).length; H = max(H, (span+.62)*16/9*.98); lens = min(lens, 45); d = min(H*lens/36, 3.3); lens = d*36/H
         n = sd*sg*.94+ax*(-.34 if ang == 'links' else .34 if ang == 'rechts' else 0)

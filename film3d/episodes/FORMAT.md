@@ -16,7 +16,7 @@ Ein Film = 45-60 s, 9:16, Deutsch. Prüfen mit `python3 check_episode.py episode
  "shots": [{
    "id":"s1", "lines":["l1"], "type":"actor|totale|insert", "pause":0.0,
    "set":"supermarkt|cafe|buero|wohnung|flur|altstadt", "variant":"", "door":"zu|offen",
-   "focus":"ruth", "size":"gross|nah|halbnah|halbtotal", "angle":"front|links|rechts|schulter", "height":"augen|unten|oben",
+   "focus":"ruth", "size":"gross|nah|halbnah|halbtotal", "angle":"front|links|rechts|schulter|ueber (über die Schulter, beide im Bild; braucht zwei Figuren)", "height":"augen|unten|oben",
    "move":"rein|raus|links|rechts|ruhig",
    "actors":[{"key":"ruth","outfit":"strasse","mark":"kunde","pose":"telefon_ohr","emotion":"aengstlich","look":"kamera|<key>|boden|hand|weg","prop":{"kind":"handy","hand":"R","graphic":{"kind":"anruf","data":{}}},
               "beats":[{"line":"l1","word":3,"pose":"","emotion":"","look":""}]}],
