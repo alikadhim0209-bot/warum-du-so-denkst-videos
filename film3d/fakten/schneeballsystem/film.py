@@ -36,7 +36,7 @@ def muenzregen(ab, n=46, seed=2):
         s = np.maximum(0, f-st)/24; z = X0[:, 2]-4.6*s*s; tl = np.sqrt((X0[:, 2]-TZ)/4.6); b = np.clip((s-tl)/.30, 0, 1); lz = .055*np.sin(b*PI)*(s > tl)+.0025; b2 = np.clip((s-tl-.30)/.18, 0, 1); lz = lz+.015*np.sin(b2*PI)*(b2 > 0); P = X0.copy(); P[:, 2] = np.where(s > tl, TZ+lz, z); P[:, :2] += W0[:, :2]*.12*np.minimum(1.6, b*1.2+b2*.4)[:, None]
         ru = b >= 1; ro = np.where(s > tl, (1-b)*2.5, 6*s)[:, None]*W0*2.4; ro[:, 2] = yaw+f*.1*(1-b); return P, r*(f >= st), ro
     schwarm(muenze(), n, fn)
-KS1 = ((.045, -1.46, 1.500), (.0, 0, 1.345))    # last picture of s12 = first picture of s1
+KS1 = ((.045, -1.38, 1.495), (.0, 0, 1.345))    # last picture of s12 = first picture of s1
 def s1(t):
     anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(); se, re = t.wort('sechs'), t.wort('reich'); zwinkern_da = (re+1, re+10); import motion as Mo; zwinkern(Mo, *zwinkern_da); h, Mo, e = viktor(t, 1, None)
     with Mo.batch(h):
@@ -105,7 +105,7 @@ def s3(t):
     schwarm(muenze(), n, hf)
     def rt(f): w = ez(f, wa+4, t.N); return [(0, 0, OBEN+.015*abs(math.sin(f*.5))*w)], HO['rot'], np.stack([[0], [.07*math.sin(f*.45)*w], [.3*math.sin(f*.10)]], 1)
     roter(rt)
-    kamera([(1, (-1.75, -3.7, 1.95), (-.70, 0, .42)), (za+8, (-1.45, -3.6, 1.75), (-.62, 0, .40)), (wa+4, (-.40, -6.3, 2.60), (0, 0, .92)), (t.N, (.25, -4.5, 2.75), (0, 0, 1.55))], 56)
+    kamera([(1, (-1.75, -3.7, 1.95), (-.70, 0, .42)), (za+8, (-1.45, -3.6, 1.75), (-.62, 0, .40)), (wa+4, (-.40, -6.9, 2.75), (0, 0, 1.02)), (t.N, (.25, -4.5, 2.75), (0, 0, 1.55))], 56)
 def truemmer(T, D, f0, dy=0., rohrglas=True, frei=-99.):
     """pieces, pawns, coins and pipes follow the computed collapse; f0 = frame of the crack"""
     L, Q = D['L'], D['Q']; nt, nf, nm = int(D['nt']), int(D['nf']), int(D['nm']); K = lambda f: min(len(L)-1., max(0., f-f0)); d = A([0, dy, 0])
@@ -144,7 +144,7 @@ def s8(t):
     for f in range(1, t.N+1, 2): sb.rotation_euler = (0, -.36*f, .2); sb.keyframe_insert('rotation_euler', frame=f)
     Q, s = C[0]; v0 = 1.55
     def mz(f): u = max(.0, v0-max(0, f-8)*.0185*(1+(f-8)*.045)); q = auf(Q, s, A([max(u, .33)])); return q, .042, np.array([[PI/2+f*.12, 0, .6*math.sin(f*.4)]])
-    schwarm(muenze(), 1, mz); kamera([(1, (-2.35, -2.85, .72), (-1.36, -.25, .17)), (ni, (-2.25, -2.75, .70), (-1.42, -.25, .15)), (t.N, (-2.08, -2.40, .66), (-1.47, -.3, .15))], 44)
+    schwarm(muenze(), 1, mz); kamera([(1, (-2.28, -2.55, .68), (-1.38, -.25, .20)), (ni, (-2.18, -2.42, .66), (-1.44, -.25, .19)), (t.N, (-2.04, -2.12, .62), (-1.48, -.3, .19))], 44)
 def s9(t):
     anfang(); turmlicht(); kr, zu = t.wort('kracht'), t.wort('zusammen'); podest(); T = turmteile(); C, L = leitungen(); D = einsturz(); truemmer(T, D, kr)
     def weg_(f):
@@ -164,7 +164,7 @@ def s9(t):
 # ================================================================= living room, 7776 pawns
 TX, TY = -.62, -.10                              # coffee table, start of the wave
 def zimmer():
-    import innen; from props import MB; wand = mat('wand', '#f6ead6', .8); bo = holz('parkett', '#d9a66b', '#b9824a', 1.6, (1.2, 14, 1), .4, .3); box((4.3, 5.2, .1), (0, -.3, -.05), bo, 0); box((4.3, .12, 4.2), (0, 2.21, 2.1), wand, 0); box((.12, 5.2, 4.2), (-2.21, -.3, 2.1), wand, 0); box((.12, 5.2, 4.2), (2.21, -.3, 2.1), wand, 0)
+    import innen; from props import MB; wand = mat('wand', '#f6ead6', .8); bo = holz('parkett', '#d9a66b', '#b9824a', 1.6, (1.2, 14, 1), .4, .3); box((4.3, 5.2, .1), (0, -.3, -.05), bo, 0); box((4.3, .12, 4.2), (0, 2.21, 2.1), wand, 0); [setattr(box((.12, 5.2, 4.2), (x, -.3, 2.1), wand, 0), 'visible_shadow', False) for x in (-2.21, 2.21)]
     w = M('plastik_weiss'); [box(s, p, w, .008) for s, p in (((4.18, .02, .10), (0, 2.14, .05)), ((.02, 4, .10), (-2.14, .2, .05)), ((.02, 4, .10), (2.14, .2, .05)))]
     b = MB(12); innen.sofa(b, dict(sofa=innen.fabric('sofa', '#2f86c9', 'floor.carpet-wool', 2.6, .9, .9, .3, .35, .8), eiche=M('holz')), w=1.95, seed=4); so = b.obj('sofa', bpy.context.scene.collection); so.location = (-.95, 1.62, 0)
     he = mat('himmel', '#bfe6ff', 1., leucht=1.1); box((1.30, .02, 1.10), (-.95, 2.146, 1.85), he, 0); [box(s, p, w, .010) for s, p in (((1.42, .06, .07), (-.95, 2.12, 2.42)), ((.07, .05, 1.10), (-1.62, 2.124, 1.83)), ((.07, .05, 1.10), (-.28, 2.124, 1.83)), ((.045, .05, 1.1), (-.95, 2.12, 1.85)), ((1.62, .24, .045), (-.95, 2.04, 1.275)))]
@@ -177,7 +177,7 @@ def zimmer():
 def flaechen(so):
     """7776 places: floor, carpet, sofa, table, window sill, shelf"""
     a = .0455; X_, Y_ = np.meshgrid(np.arange(-2.1, 2.1, a), np.arange(-2.8, 2.1, a*.866), indexing='ij'); X_ = X_+(np.arange(X_.shape[1]) % 2)*a/2; P = np.stack([X_.ravel(), Y_.ravel(), 0*X_.ravel()], 1); g = np.random.default_rng(3); P[:, :2] += g.normal(0, .0035, (len(P), 2)); im = lambda x0, x1, y0, y1: (P[:, 0] > x0) & (P[:, 0] < x1) & (P[:, 1] > y0) & (P[:, 1] < y1)
-    P = P[~(im(-1.98, .08, 1.12, 2.2) | im(.58, 1.96, 1.78, 2.2) | (np.hypot(P[:, 0]-.42, P[:, 1]-.78) < .19) | (np.hypot(P[:, 0]-TX, P[:, 1]-TY) < .15))]
+    P = P[~(im(-1.98, .08, 1.12, 2.2) | im(.58, 1.96, 1.78, 2.2) | (np.hypot(P[:, 0]-.42, P[:, 1]-.78) < .135) | (np.hypot(P[:, 0]-TX, P[:, 1]-TY) < .15))]
     dg = bpy.context.evaluated_depsgraph_get(); sc = bpy.context.scene; S = []
     for x in np.arange(-1.88, -.02, .05):
         for y in np.arange(1.18, 2.02, .05):
