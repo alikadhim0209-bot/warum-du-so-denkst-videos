@@ -18,7 +18,7 @@ module.exports = (S, T) => {
 
   // linker Arm so, dass die Knoten vor dem Koerper liegen; Runden laeuft hinter DU nach links weg
   const VORN = { L: [.16, .95, 'relax'], R: [.42, .82, 'relax', 0, 'front', undefined, .25] };
-  const weg = (V, d, s) => ({ nach: V(d + .55, s - 2.4, .01), ueber: [V(d + .2, s + .3, .01), V(d + .42, s - .5, .01), V(d + .5, s - 1.4, .01)], enden: ['knoten', 'leer'], hang: .6, verliert: .3 });
+  const weg = (V, d, s) => ({ nach: V(d + .55, s - 2.4, .01), ueber: [V(d + .1, s + .47, .13), V(d + .24, s + .36, .02), V(d + .38, s - .1, .01), V(d + .47, s - .7, .01), V(d + .52, s - 1.5, .01)], enden: ['knoten', 'leer'], hang: .25, rund: .6, verliert: .3 });
   // gemaltes Pony, Ursprung = Mitte der Oberkante, 200 breit; die Daumen malt der Shot
   P.reg('a_oskar_pony', c => {
     const st = (q, w, f) => { c.beginPath(); T.smooth(q, false)(c); c.lineWidth = w; c.lineCap = 'round'; c.strokeStyle = T.col(f); c.stroke(); }, fl = (q, f) => { c.beginPath(); q(c); c.fillStyle = T.col(f); c.fill(); }, BR = '#c98a5a', DU_ = '#4a2f2a';
@@ -36,17 +36,17 @@ module.exports = (S, T) => {
     const kind = (i, wo, d, q) => { K[i] = A(k, 'nk' + i, wo, bl(d), { phase: i * .37, ...q }); return K[i]; };
     const v = A(k, 'vater', w(0, 0), bl(o.dreh || 0), { emo: 'deadpan', noblink: true, arms: { L: [.93, -.34, 'fist', 0, 'front', undefined, .1], R: [.93, -.34, 'fist', 0, 'front', undefined, .1] }, sp: { dims: { arm: [142, 134] } }, ...(o.vater || {}) });
     // auf den Armen: 6 schlaeft an seinem Kopf, 7 schaut sich um
-    kind(6, w(-.62, .02, 1.2), 14, { ...sitz('nk6'), emo: 'sleep', tilt: 13 + s(1.2, 1.4, 0), arms: { L: [.1, .6, 'relax', 0, 'front', undefined, .4], R: [.1, .6, 'relax', 0, 'front', undefined, .4] } });
+    kind(6, w(-.62, .02, 1.2), 14, { ...sitz('nk6'), emo: 'sleep', tilt: 13 + s(1.2, 1.4, 0) + 5 * (o.ruck || 0), arms: { L: [.1, .6, 'relax', 0, 'front', undefined, .4], R: [.1, .6, 'relax', 0, 'front', undefined, .4] } });
     kind(7, w(.62, .02, 1.2), -20, { ...sitz('nk7'), emo: 'happy', kopf: [[0, 20], [1.1, 20], [1.5, -18, 'io']], arms: { L: [.3, .55, 'fist', 0, 'front', undefined, .3], R: [.5, -.3, 'open', 6, 'front', undefined, .3] }, ...(o.zupf || {}) });
     // auf dem Kopf
-    kind(1, w(0, .12, 1.7), 0, { ...sitz('nk1'), sp: { glasses: undefined }, emo: 'smile', arms: { L: [.12, .8, 'relax', 0, 'front', undefined, .5], R: [.12, .8, 'relax', 0, 'front', undefined, .5] }, ...(o.oben || {}) });
+    kind(1, w(0, .12, 1.7), 0, { ...sitz('nk1'), sp: { glasses: undefined }, rot: 5 * (o.ruck || 0), emo: 'smile', arms: { L: [.12, .8, 'relax', 0, 'front', undefined, .5], R: [.12, .8, 'relax', 0, 'front', undefined, .5] }, ...(o.oben || {}) });
     // an den Armen haengend
     kind(3, w(-1.06, .16, .26), 18, { ...still, legs: 'baumelt', emo: 'joy', arms: an, rot: s(3, 2.1, 0) }); kind(9, w(1.02, .16, .16), -16, { ...still, legs: 'baumelt', emo: 'determined', arms: an, rot: s(3, 2.4, 1) });
     // auf den Schuhen, Arme ums Bein
     kind(2, w(-.4, .3), 22, { legs: 'sitfloor', emo: 'smile', arms: { L: [.86, .3, 'fist', 0, 'front', undefined, .3], R: [-.1, .3, 'open', 0, 'front', undefined, .5] } }); kind(8, w(.42, .3), -22, { legs: 'sitfloor', emo: 'neutral', look: [[0, 0, -.6], [1.4, 0, -.6], [1.7, .4, 0]], arms: { L: [-.1, .3, 'open', 0, 'front', undefined, .5], R: [.86, .3, 'fist', 0, 'front', undefined, .3] } });
     // links und rechts daneben, ziehen an ihrer Schnur
     kind(4, w(-1.6, .02), 42, { emo: 'annoyed', lean: -9 + s(2, 3.1, 0), legs: 'wide', arms: { L: [.3, .8, 'relax'], R: [.75, .1, 'fist', 0, 'front', undefined, .5] } }); kind(5, w(...(o.fuenf || [1.65, .1])), -40, { emo: 'laugh', dy: -Math.abs(s(.045, 5, 0)) * k.p3(...w(1.65, .1)).ppm, arms: { L: [.2, -.2, 'open', 5, 'front', undefined, .4], R: [.4, .6, 'open'] } });
-    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'links', 0], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(.36, -.2, 1.62)], hang: .3 } : i === 4 ? { ueber: [w(-1.08, -.2, .7)], hang: .3 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
+    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'links', 0], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 7, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(.36, -.2, 1.62)], hang: .3 } : i === 4 ? { ueber: [w(-1.08, -.2, .7)], hang: .3 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
     return { v, K, w };
   };
 
@@ -151,8 +151,9 @@ module.exports = (S, T) => {
 
   // 17 Oskars Vater
   Z('11', 'KG.t_rutsche', k => { // ein Kind zupft ihm dreimal am Ohr. Er bewegt sich nicht
-    const n = Math.min(k.at('11.bewegt'), k.d - 1.6), z = kf([[n - .3, 0], [n, 1, 'io'], [n + .2, .25, 'io'], [n + .4, 1, 'io'], [n + .6, .25, 'io'], [n + .8, 1, 'io'], [n + 1.15, 0, 'io']], k.t);
-    baum(k, H.vor(k, 5.3, -1.52), AZ.rutsche, { fuenf: [1.88, 1.62], zupf: { noblink: true, kopf: [[0, 20], [n - .4, 20], [n, -34, 'io']], look: [[0, 0, 0], [n - .4, 0, 0], [n - .2, -.6, .1]], lean: z * -8, arms: { L: [.3 + z * .75, .55 - z * .75, 'fist', 0, 'front', undefined, .3], R: [.5, -.3, 'open', 6, 'front', undefined, .3] } } }); }, { weg: [0, .5, 'lin'], cam: [857, 500, 1.12] });
+    const n = Math.min(k.at('11.bewegt'), k.d - 1.75), g = kf([[n - .45, 0], [n - .1, 1, 'io'], [n + 1.35, 1], [n + 1.7, 0, 'io']], k.t), z = kf([[n, 0], [n + .16, 1, 'out'], [n + .4, 0, 'io'], [n + .46, 0], [n + .62, 1, 'out'], [n + .86, 0, 'io'], [n + .92, 0], [n + 1.08, 1, 'out'], [n + 1.35, 0, 'io']], k.t); // g = greift, z = zieht
+    baum(k, H.vor(k, 5.3, -1.52), AZ.rutsche, { fuenf: [1.88, 1.62], ruck: z, vater: { tilt: z * 8 }, zupf: { noblink: true, emo: [[0, 'happy'], [n - .1, 'determined'], [n + 1.4, 'smile']], kopf: [[0, 20], [n - .5, 20], [n - .1, -34, 'io']], look: [[0, 0, 0], [n - .5, 0, 0], [n - .3, -.6, .3]], lean: g * -5 + z * 15, arms: { L: [.3 + g * .5 - z * .1, .55 - g * .55, 'fist', 0, 'front', undefined, .3], R: [.5, -.3, 'open', 6, 'front', undefined, .3] } } });
+  }, { weg: [0, .5, 'lin'], cam: [857, 500, 1.12] });
   // 18 neun Kinder
   Z('11.neun', 'KG.t_rutsche', k => { k.sfx('laugh', .1, .18); const { K } = baum(k, H.vor(k, 4.25, -.7), AZ.rutsche, { fuenf: [1.6, .55], vater: { noblink: false, zwinker: kf([[.4 * k.d, 0], [.4 * k.d + .08, 1], [.4 * k.d + .2, 1], [.4 * k.d + .3, 0]], k.t) } }); const h = K[6].head; k.fx('zzz', { x: h[0] - 90, y: h[1] - 120 }); }, { weg: .5, cam: [889, 500, 1.08] });
 
@@ -165,9 +166,11 @@ module.exports = (S, T) => {
 
   // 20 "gibt's ein Pony"
   Z('11.Nächstes', 'KG.t_rutsche', k => {
-    const t = Math.min(k.at('11.Pony') - .3, .55 * k.d); k.sfx('paper', t, .35);
-    const { K, v } = baum(k, H.vor(k, 4.15, -.7), AZ.rutsche, { fuenf: [1.6, .55], oben: { emo: 'happy', noblink: true, sp: { glasses: undefined, dims: { arm: [76, 72] } }, arms: [[0, { L: [.5, -.2, 'fist', 0, 'front', undefined, .3], R: [.5, -.2, 'fist', 0, 'front', undefined, .3] }], [t, { L: [.46, .86, 'fist', 0, 'front', undefined, .3], R: [.46, .86, 'fist', 0, 'front', undefined, .3] }]], pitch: [[0, 0], [t, 0], [t + .3, .8, 'io']] } });
-    k.draw(c => { const a = K[1].handL, d = K[1].handR, s = (d[0] - a[0]) / 196; c.save(); c.translate((a[0] + d[0]) / 2, (a[1] + d[1]) / 2); c.scale(s, s); P.draw(c, 'a_oskar_pony', {}, k.t); for (const x of [-1, 1]) for (const y of [-7, 7, 21]) shape(c, ell(x * 96, y, 15, 9), '#f3cdb0', { lw: 5, sh: false }); c.restore(); }, true);
+    // Das Bild kippt vors Gesicht (auf "ein Pony"), rutscht aus den Haenden und bleibt auf den Koepfen der zwei unten stehen. Darueber die Augen des Vaters: unveraendert
+    const t = Math.min(k.at('11.Pony') - .3, k.d - 1.25), e = Math.min(k.at('11.Pony') + .25, k.d - .8), u = kf([[t - .05, 0], [t + .25, 1, 'io']], k.t), v = kf([[e, 0], [e + .38, 1, 'in']], k.t), h = kf([[e, 0], [e + .3, 1, 'io']], k.t), kipp = kf([[e, 0], [e + .3, -3], [e + .46, 2, 'io'], [e + .6, 0, 'io']], k.t);
+    const hd = [.5 - u * .04 - h * .1, -.2 + u * 1.06 - h * .3, h > .5 ? 'relax' : 'fist', 0, 'front', undefined, .3]; k.sfx('paper', t, .35); k.sfx('paper', e, .2);
+    const { K, v: va, w } = baum(k, H.vor(k, 4.15, -.7), AZ.rutsche, { fuenf: [1.6, .55], vater: { look: [0, 0] }, oben: { emo: 'happy', noblink: true, sp: { glasses: undefined, dims: { arm: [76, 72] } }, arms: { L: hd, R: hd }, pitch: u * .8 } });
+    k.draw(c => { const a = K[1].handL, d = K[1].handR, q = k.p3(...w(.02, .3, 1.31)), s = va.ppm * .0032, x = (a[0] + d[0]) / 2, y = (a[1] + d[1]) / 2; c.save(); c.translate(x + (q.x - x) * v, y + (q.y - y) * v); c.rotate(kipp * D); c.scale(s, s); P.draw(c, 'a_oskar_pony', {}, k.t); if (h < .1) for (const x of [-1, 1]) for (const y of [-7, 7, 21]) shape(c, ell(x * 96, y, 15, 9), '#f3cdb0', { lw: 5, sh: false }); c.restore(); }, true);
   }, { weg: .5, cam: [800, 450, 1.2] });
 
   // 21 Totale: vorn DU mit einem Kind an der Schnur, hinten der Vater mit neun (steht)
