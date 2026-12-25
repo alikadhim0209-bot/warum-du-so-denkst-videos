@@ -306,8 +306,8 @@
    "note": "Jonas plaudert völlig glaubwürdig: lacht, hört zu, fragt mitfühlend nach. Dieselbe Küche, ein früherer Morgen.",
    "kamera": [
     [
-     0.95,
-     1.1,
+     1.32,
+     1.02,
      1.68
     ],
     [
@@ -336,7 +336,11 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "jonas"
+     "look": [
+      -0.25,
+      1.0,
+      -0.12
+     ]
     },
     {
      "key": "jonas",
@@ -355,16 +359,16 @@
    "note": "Überblick: Lena sitzt am Küchentisch und hört lächelnd zu, Jonas steht hinten mit dem Handy am Ohr. Ein Paar, ein normaler Morgen.",
    "kamera": [
     [
-     0.85,
-     -2.7,
-     1.5
+     2.25,
+     -2.95,
+     1.45
     ],
     [
-     1.48,
-     1.2,
+     1.38,
+     0.6,
      1.12
     ],
-    2.6,
+    3.2,
     5.6
    ],
    "licht": 1
@@ -452,14 +456,24 @@
      "key": "karim",
      "outfit": "strasse",
      "mark": "davor",
-     "pose": "steht",
+     "pose": "steht_frei",
      "emotion": "freundlich",
      "look": "lena",
      "prop": {
       "kind": "umschlag",
       "hand": "L"
      },
-     "empty": "R"
+     "empty": "R",
+     "over": {
+      "arm_L": {
+       "base": "papier_lesen",
+       "at": [
+        -0.05,
+        -0.29,
+        -0.24
+       ]
+      }
+     }
     },
     {
      "key": "lena",
@@ -530,14 +544,24 @@
      "key": "karim",
      "outfit": "strasse",
      "mark": "davor",
-     "pose": "steht",
+     "pose": "steht_frei",
      "emotion": "misstrauisch",
      "look": "lena",
      "prop": {
       "kind": "umschlag",
       "hand": "L"
      },
-     "empty": "R"
+     "empty": "R",
+     "over": {
+      "arm_L": {
+       "base": "papier_lesen",
+       "at": [
+        -0.05,
+        -0.29,
+        -0.24
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
@@ -606,7 +630,7 @@
      "key": "karim",
      "outfit": "strasse",
      "mark": "davor",
-     "pose": "steht",
+     "pose": "steht_frei",
      "emotion": "besorgt",
      "look": "lena",
      "prop": {
@@ -618,7 +642,17 @@
       0,
       0.15,
       0
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "base": "papier_lesen",
+       "at": [
+        -0.05,
+        -0.29,
+        -0.3
+       ]
+      }
+     }
     }
    ],
    "sfx": [
@@ -888,7 +922,7 @@
      "key": "karim",
      "outfit": "strasse",
      "mark": "davor",
-     "pose": "steht",
+     "pose": "steht_frei",
      "emotion": "geruehrt",
      "look": "jonas",
      "prop": {
@@ -902,7 +936,17 @@
        "line": "l19"
       }
      ],
-     "empty": "R"
+     "empty": "R",
+     "over": {
+      "arm_L": {
+       "base": "papier_lesen",
+       "at": [
+        -0.05,
+        -0.29,
+        -0.24
+       ]
+      }
+     }
     },
     {
      "key": "jonas",
