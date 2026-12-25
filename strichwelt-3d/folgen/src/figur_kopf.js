@@ -787,14 +787,14 @@ function dutt(c, K, ton, w, f) {
   pinsel(c, [[x - 0.24, y - 0.08], [x - 0.12, y - 0.21], [x + 0.03, y - 0.24]], 0.035, ton.glanz, { a: 0.8 });
 }
 function schwanz(c, K, ton, w, f) {
-  const seite = Math.abs(Math.sin(K.gier)) > 0.12 ? -Math.sign(Math.sin(K.gier)) : 1, wi = K.wind || 0, q = Math.sin(K.t * 4.2) * 0.05 * (1 + 2 * Math.abs(wi)) + wi * 0.5, h = Math.cos(K.gier) < -0.2;
+  const seite = Math.abs(Math.sin(K.gier)) > 0.12 ? -Math.sign(Math.sin(K.gier)) : 1, wi = K.wind || 0, q = Math.sin(K.t * 4.2) * 0.05 * (1 + 2 * Math.abs(wi)) + wi * 0.5, h = false; // auch von hinten seitlich: mittig sah der Zopf unverstaendlich aus
   const x0 = h ? 0 : seite * 0.62, y0 = h ? -0.35 : -0.72, sx = h ? 0 : seite;
   const P = h
     ? [[-0.12, y0], [-0.26 + q * 0.5, y0 + 0.45], [-0.22 + q, y0 + 1.0], [0.02 + q * 1.4, y0 + 1.42], [0.22 + q, y0 + 1.0], [0.25 + q * 0.5, y0 + 0.45], [0.12, y0]]
     : [[x0, y0 - 0.1], [x0 + sx * 0.42 + q * 0.6, y0 - 0.2], [x0 + sx * 0.78 + q, y0 + 0.18], [x0 + sx * 0.8 + q * 1.4, y0 + 0.75], [x0 + sx * 0.62 + q * 1.8, y0 + 1.25], [x0 + sx * 0.5 + q, y0 + 0.7], [x0 + sx * 0.36 + q * 0.5, y0 + 0.3], [x0, y0 + 0.22]];
   flaeche(c, P, f, w, { ecke: 1.0 });
   if (!h) for (let i = 0; i < 3; i++) pinsel(c, [[x0 + sx * 0.28, y0 - 0.04 + i * 0.07], [x0 + sx * (0.6 - i * 0.03) + q, y0 + 0.24 + i * 0.05], [x0 + sx * (0.68 - i * 0.05) + q * 1.4, y0 + 0.8]], 0.018, ton.strich, { a: 0.7 });
-  kreis(c, x0 + sx * 0.08, y0 + 0.03, 0.1, '#e0475c', 0.13, w * 0.5);
+  kreis(c, x0 + sx * 0.08, y0 + 0.03, 0.1, farbe(ton.dunkel), 0.13, w * 0.5);
 }
 
 export function malKopf(c, K, look) {
