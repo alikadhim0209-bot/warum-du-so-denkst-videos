@@ -191,8 +191,20 @@ def tuch(x0=GH.x, breite=.21, vorn=-.392, hinten=-.193, seed=1):
         if y > hinten: z = TZ+(z-TZ)*max(0, 1-(y-hinten)/.05)-(max(0, y-hinten)*1.6); y = hinten+.012*math.sin(min(1, (y-hinten)/.03)*1.57)+.004*math.sin(u*12+r[3])
         return (x0+x, y, z)
     o = flaeche(fn, 90, 80, mat('tuch', '#223a86', .85, relief=.5, korn=420, fleck=.2), 'tuch'); s = o.modifiers.new('d', 'SOLIDIFY'); s.thickness = .0025; s.offset = 1; return o
+def buendchen(r0=.0365):
+    """right cuff of the sweater: ends just behind the wrist joint and lies round the arm (it used to gape when the hand bends and let the skin through)"""
+    o = bpy.data.objects['karim_top']; rig = bpy.data.objects['karim_rig']; T = o.matrix_world.inverted() @ rig.matrix_world; B = rig.data.bones; a = T @ B['lowerarm02.R'].head_local; w = T @ B['wrist.R'].head_local; k = o.matrix_world.to_scale().x; ax = (w-a).normalized()
+    names = {g.index: g.name for g in o.vertex_groups}; ziel = o.vertex_groups['lowerarm02.R']; n = 0; rh = {v.index for v in o.data.vertices if sum(g.weight for g in v.groups if names[g.group].endswith('.R') and names[g.group].startswith(('lowerarm', 'wrist', 'metacarpal', 'finger'))) > .5}
+    for i in rh:
+        v = o.data.vertices[i]; d = v.co-w; u = d.dot(ax)*k; q = d-ax*d.dot(ax)
+        if u < -.085: continue
+        m = float(sm(-.085, -.045, u)); un = -.085+(u+.085)*(.080/.115) if u < .03 else -.005; r = q.length*k; v.co = w+ax*(un/k)+q.normalized()*((r+(r0-r)*m)/k); n += 1
+        if un > -.055:
+            for g in [g.group for g in v.groups]: o.vertex_groups[g].remove([i])
+            ziel.add([i], 1., 'REPLACE')
+    print('buendchen', n, 'k', k)
 def karim(t, seed=2, detail='mid'):
-    import motion as Mo; h = mensch('karim', 'drinnen', 'sitzt', detail=detail); Mo.idle(h, 0, t.N, seed=seed); return h, Mo
+    import motion as Mo; h = mensch('karim', 'drinnen', 'sitzt', detail=detail); buendchen(); Mo.idle(h, 0, t.N, seed=seed); return h, Mo
 def lege(Mo, h, f=0, bl=8, lean=11, **kw):
     """right hand flat on the table behind the partition, left hand in the lap"""
     Mo.set_pose(h, 'sitzt', f, bl, table=TZ, lean=lean, arm_L='schoss', arm_R=dict(space='table', at=(-EH.x, EH.y-.085, .026), dir=(-.05, -1, -.03), palm=(0, 0, -1), pole=(.8, .5, -.3), curl=(9, 10, 12, 15), thumb=(4, 5, 6), thumb_in=2, joints=(1, 1, .8), spread=2.5), **kw)

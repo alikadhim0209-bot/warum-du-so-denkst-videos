@@ -129,10 +129,10 @@ def jonas(t):
 def s1(t):          # he walks out, waves the receipt, the gates go off
     A, B = laden(); h, Mo, pa, bo, e = jonas(t); be, ti, pi_, N = t.wort('bezahlt'), t.wort('Ladentür'), t.wort('piept'), t.N
     with Mo.batch(h):
-        Mo.idle(h, 0, N, seed=2); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'strahlt', be); Mo.emotion(h, 'geschockt', pi_, 1.6, blend=3); R = pa((-.05, -.33, -.12)); Mo.set_pose(h, 'steht_frei', 0, arm_R=R, arm_L=bo((-.03, -.33, -.05)))
+        Mo.idle(h, 0, N, seed=2); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'strahlt', be); Mo.emotion(h, 'geschockt', pi_, .95, blend=3); R = pa((-.05, -.33, -.12)); Mo.set_pose(h, 'steht_frei', 0, arm_R=R, arm_L=bo((-.03, -.33, -.05)))
         for i in range(8): f = 2+i*5; Mo.set_pose(h, 'steht_frei', f, blend=5, arm_R=R, arm_L=bo((-.05+(.05 if i % 2 else -.045), -.33, -.06+.03*(i % 2)), (-.18+(.5 if i % 2 else -.35), -.42, .90)))
-        Mo.set_pose(h, 'steht_frei', pi_, blend=4, clav=(0, -14, -4), chest=(-5, 0, 0), head=(-3, 0, 0), arm_R=pa((-.05, -.32, -.03)), arm_L=bo((-.02, -.31, -.05)))
-        Mo.look(h, (e[0]+.05, -3, e[2]), 0); Mo.look(h, (.8, -1.4, 1.48), pi_+3, head=.45, blend=5); Mo.look(h, (-.8, -1.3, 1.48), pi_+16, head=.5, blend=6)
+        Mo.set_pose(h, 'steht_frei', pi_, blend=4, clav=(0, -7, -2), chest=(-5, 0, 0), head=(-3, 0, 0), arm_R=pa((-.05, -.32, -.03)), arm_L=bo((-.02, -.31, -.05)))
+        Mo.look(h, (e[0]+.05, -3, e[2]), 0); Mo.look(h, (.8, -1.4, 1.60), pi_+3, head=.45, blend=5); Mo.look(h, (-.8, -1.3, 1.48), pi_+16, head=.5, blend=6)
     bahn(h.rig, 'location', lambda f: (0, .34*(1-ss((f+6)/(pi_+6))), .012*abs(sin(f*.27))*(f < pi_)), N); L = [lampe((s*.33, .06, 1.63), '#ff1408', None, .06) for s in (-1, 1)]
     schall(pi_, N, 8)
     for l in L: l['e'] = 5.; alarm([A, B], pi_, N, 8, l)
