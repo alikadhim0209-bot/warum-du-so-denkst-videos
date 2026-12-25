@@ -2,7 +2,7 @@
 Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 
 - **13 hell**: ABGENOMMEN 25.12. (Teil C).
-- **14 repariert**: Korrekturen eingebaut, Video neu (01:33), Nachprüfung fehlt. Prüfen: blauer Schatten an Bank und Haltestelle; Shot 1 auf HO.t_aboden mit TA.hof; Fleck und Spritzer auf dem Rücken; Wiebkes Arm am Tisch nicht abgeschnitten.
+- **14 repariert**: FERTIG 25.12. (Teil C); Leitung vergleicht Bank- und Haltestellenbild mit 01 und 07.
 - **15 zwei**: ABGENOMMEN 25.12. Klein: Schatten mitten in der Drehung .2 s ein Klumpen; Entenschatten in #27 links angeschnitten.
 - **16 sonne**: ABGENOMMEN 25.12. Klein: Papas ausgeschnittener Schatten ist wegen der flachen Kamera breit.
 - **17 umkleide**: ABGENOMMEN 25.12. (Teil C). Klein: 43,7–44,1 läuft das hintere Kind hinter dem orangen Ballon durch; in FW.haus fehlt auf dem winzigen Waffeltisch die Schüssel (auch in 20).
