@@ -74,6 +74,12 @@ def _fit_seat(h):
     m = (np.abs(co[:, 0]) < .2) & (co[:, 1] > -.03) & (co[:, 1] < .06) & (co[:, 2] < p['seat']+.3)      # under the hip joints (the thighs slope down to the knees)
     p['hip_up'] = round(.105-(float(co[m][:, 2].min())-p['seat'])-.004, 3)                # part of the pose, so it is part of the cloth cache key
 
+def _hide_collar_back(h, edge=.010):
+    """shirt under a jacket: the back of its collar further than `edge` below the upper edge of the jacket collar is never visible, but pokes through when he leans forward"""
+    import wardrobe as W
+    c = h.parts['shirtcollar']; q = W._co(c.data); l = W._co(h.parts['lapels'].data); N = h.body_info.J['neck01']; an = lambda p: np.arctan2(p[:, 0], p[:, 1]-N[1]); al, aq = an(l), an(q)      # 0 = straight back
+    top = np.array([l[np.abs(al-a) < .12, 2].max() if (np.abs(al-a) < .12).any() else -9. for a in np.linspace(-1.2, 1.2, 49)]); z = np.interp(aq, np.linspace(-1.2, 1.2, 49), np.minimum.reduce([top, np.roll(top, 2), np.roll(top, -2)]))
+    m = (np.abs(aq) < .95) & (q[:, 2] < z-edge); W.mask_part(c, m); print('  collar back hidden', int(m.sum()), 'of', len(m))
 def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, clothes=True, keys=None):
     """dressed Human at the origin facing -Y.  pose 'steht'|'sitzt' (also 'stand'/'sit').  keys: expression dicts that get shape keys on the
     lashes (default cast.IDLE_KEYS).  hair=False / clothes=False: quick previews."""
@@ -85,6 +91,7 @@ def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, cloth
     if sit: _fit_seat(h)
     if clothes:
         b = C['outfits'][outfit]; dress_with(h, b) if isinstance(b, dict) else b(h, sit)
+    if 'shirtcollar' in h.parts and 'lapels' in h.parts: _hide_collar_back(h)
     cast.pose_member(h); s = h.spec
     skin.apply_skin(h, s['skin'], res=D['res'], subdiv=D['subdiv'], **L['skin']); skin.apply_eyes(h, **dict(dict(color='brown' if s['eyes'] == 'darkbrown' else s['eyes']), **L.get('eyes', {}))); skin.apply_mouth(h); HA.setup_render()
     for q in ('brows', 'lashes'):
