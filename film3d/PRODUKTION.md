@@ -51,3 +51,4 @@ Long commands: run in the background with a log file and look at it now and then
 - Actor looks at an off-camera partner more than ~60 degrees to the side: turn the body with `"shift": [0,0,<degrees>]` and set `partner`, otherwise only the neck twists.
 - `gross` shots after a turn can sit off-centre: take the camera from cache/work/plates/<key>.json, move it sideways a few cm and set it as `kamera` (frame height .50).
 - Bright wide shots in the supermarket `abend` before d25a400: `force=1`.
+- edit.py: close-ups now have a clear camera move, and those over 2.6 s get a second, closer framing (1.22x) on a word. Keep important text of a close-up inside the middle 80 % of the width. `"move": "ruhig"` switches the second framing off.

@@ -83,9 +83,15 @@ def shot_frames(e, s, strict=False):
         pa = cv2.remap(A, X-F[..., 0]*t, Y-F[..., 1]*t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); pb = cv2.remap(B, X+F[..., 0]*(1-t), Y+F[..., 1]*(1-t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return pa*(1-t)+pb*t
     def warp(im, z, dx, dy, inter): h, w = im.shape[:2]; k = OW/w*z; return cv2.warpAffine(im, np.float32([[k, 0, OW/2-w/2*k+dx], [0, k, OH*.42-h*.42*k+dy]]), (OW, OH), flags=inter, borderMode=cv2.BORDER_REPLICATE)
     yy, xx = np.mgrid[0:OH, 0:OW].astype('f4'); vig = (1-.20*np.clip(((xx/OW-.5)**2*1.5+(yy/OH-.5)**2)*2.0, 0, 1))[..., None]
+    ins = s['type'] == 'insert'; tc = None          # close-ups: clear camera move, long ones get a second, closer framing on a word
+    if ins and N/FPS > 2.6 and mv != 'ruhig':
+        ws = [w['start'] for l in s.get('lines', []) for w in e['T']['lines'][l]['words']]; ws = [w for w in ws if f0+N*.36 < w*FPS < f0+N*.68]; tc = min(ws, key=lambda w: abs(w*FPS-f0-N/2))*FPS-f0 if ws else N*.5
     for f in range(N):
         u = f/max(1, N-1); u2 = u; amp = min(1, .55+N/FPS/6)
         zf, zb, px = dict(rein=(1+.075*u2*amp, 1+.045*u2*amp, 0), raus=(1+.075*(1-u2)*amp, 1+.045*(1-u2)*amp, 0), links=(1.045, 1.03, (u2-.5)*2), rechts=(1.045, 1.03, -(u2-.5)*2), ruhig=(1.015, 1.01, 0)).get(mv, (1, 1, 0)); tt = f/FPS+ph[0]
+        if ins:
+            v = f/max(1, N-1) if tc is None else (f/tc if f < tc else (f-tc)/max(1, N-1-tc)); v = v*v*(3-2*v)*.6+v*.4; st = .03*max(0, 1-f/5)**2; zb = dict(rein=1+.10*v, raus=1.11-.10*v, ruhig=1.01+.05*v).get(mv, 1.10)+st; px = px*2.4 if mv in ('links', 'rechts') else 0
+            if tc is not None and f >= tc: zb = (1.17+.05*v if mv != 'raus' else 1.22-.05*v)+.03*max(0, 1-(f-tc)/5)**2
         hx = 2.6*math.sin(tt*1.1+ph[1])+1.5*math.sin(tt*2.3+ph[2]); hy = 2.2*math.sin(tt*.9+ph[3])+1.4*math.sin(tt*2.0+ph[4])
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
@@ -103,6 +109,9 @@ def captions(e):
             if last or len(cur) == 3 or len(tx) > 13 or re.search(r'[.,!?:…]$', q['word']) or len(tx)+len(w[i+1]['word']) > 17: G.append([cur[0]['start'], q['end'], tx, l['who']]); cur = []
     for a, b in zip(G, G[1:]): a[1] = b[0] if b[0]-a[1] < .45 else a[1]+.15
     if G: G[-1][1] += .2
+    for g in G:                                     # a caption does not reach into the next shot
+        for x, y in e['T']['shots'].values():
+            if x <= g[0] < y-.2: g[1] = min(g[1], y)
     return G
 _cc = {}
 def cap_img(tx, who):
