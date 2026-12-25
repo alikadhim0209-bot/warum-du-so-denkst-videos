@@ -18,7 +18,9 @@ def run(mod, name, argv, ROOT):
     A = [a for a in argv if '=' not in a]; O = dict(a.split('=', 1) for a in argv if '=' in a); var = A[0]; cams = A[1].split(','); w, hh, sp = int(O.get('w', 540)), int(O.get('h', 960)), int(O.get('spp', 16)); out = O.get('out', f'{ROOT}/out/{name}'); os.makedirs(out, exist_ok=True)
     reset(); S = mod.build(var); mk, cm = S['marks'], S['cams']; bpy.context.scene.render.use_persistent_data = True
     if cams == ['all']: cams = ['totale']+[m for m in mk]
-    F = {k: standin(k, m, i) for i, (k, m) in enumerate(mk.items())} if int(O.get('who', 1)) else {}
+    F = {k: standin(k, m, i) for i, (k, m) in enumerate(mk.items()) if k != O.get('at')} if int(O.get('who', 1)) else {}
+    if 'at' in O:                                                     # real cast member (standing) on one mark: at=theke cast=karim
+        import shot; m = mk[O['at']]; F[O['at']] = shot.person(O.get('cast', 'karim'), (m[0], m[1], m[3]), dens=.5, res=1024, subdiv=2, cam=tuple(Vector(cm[O['at']][0])-Vector((m[0], m[1], 1.6)))); import hair; hair.setup_render()
     groups = S.get('test_groups') or {}
     for c in cams:
         loc, tg, lens, fs = cm.get(c) or cm['totale']; loc, tg = Vector(loc), Vector(tg)
