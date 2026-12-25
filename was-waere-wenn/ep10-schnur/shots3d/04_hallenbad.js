@@ -68,7 +68,7 @@ module.exports = (S, T) => {
     H.leute(k, 10, 3, { x: [-7, -4.6], y: [2, 4.5], blick: -120, streu: 40 });
     k.prop('a_hallenbad_wickel', { welt: [[0, a[0] + v[0], a[1] + v[1]], [k.d, b[0] + v[0], b[1] + v[1], 'lin']], s: 1.5, w: -k.t * .5, griff: 222, breit: .8, tiefe: -.8 });
     const b0 = A(k, 'bm', [[0, ...a], [k.d, ...b, 'lin']], 229, { legs: 'walk', arms: SCHIEB, tiefe: -.9, lean: -7, emo: [[0, 'strain'], [.6 * k.d, 'smile']], kopf: [[.55 * k.d, 0], [.8 * k.d, 40]] });
-    { const u = clamp(k.t / k.d), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), n = (s, d, z = 0) => [x + .649 * s + .757 * d, y + .757 * s - .649 * d, z]; tau(k, n(-1.35, -.35, .1), [b0, 'rechts'], { ueber: [n(-1.1, .1, 0), n(-.75, .3, 0), n(-.42, .3, .2)], lang: 1.0, r: .11, duenn: .045, vorn: 1, vor: 1.05 }); }
+    { const u = clamp(k.t / k.d), x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u), n = (s, d, z = 0) => [x + .649 * s + .757 * d, y + .757 * s - .649 * d, z]; tau(k, n(-1.35, -.35, .1), [b0, 'rechts'], { ueber: [n(-1.1, .1, 0), n(-.75, .3, 0), n(-.42, .3, .2)], lang: 1.0, r: .11, duenn: .045, vorn: 1, vor: 1.5 }); }
     k.sfx('squeak', .15, .3); k.sfx('squeak', .5 * k.d, .26);
   }, { mood: 'kapelle', cam: [1010, 560, 1.06] });
 
@@ -96,7 +96,7 @@ module.exports = (S, T) => {
   }, { cam: [[0, 960, 560, 1.22], [1.5, 960, 545, 1.3]] });
 
   Z('2', 'MA.t_kiosk', k => {
-    H.gang(k, 'm20', [9.3, 1.1], [7.9, 1.9], 0, k.d + .6); H.gang(k, 'm8', [10.5, .4], [9.1, 1.2], 0, k.d + .6);
+    H.gang(k, 'm20', [9.3, 1.1], [7.9, 1.9], 0, k.d + .6); H.gang(k, 'm8', [10.5, .4], [9.1, 1.2], 0, k.d + .6); ringkind(k, 7.3, .5, 185);
     k.prop('a_hallenbad_wickel', { welt: [4.6, .75, 0], s: 2.3, breit: 1.1, ende: 0 });
     const b = A(k, 'bm', [2.75, .2, 0], -68, { arms: { L: [.55, .5, 'fist', 0, 'front', undefined, .35], R: [.42, .52, 'fist', 0, 'mid'] }, emo: 'smile', noblink: true });
     tau(k, [4.9, 1.05, .4], [b, 'rechts'], { ueber: [[4.4, .55, .06], [3.6, -.2, 0], [2.7, -.45, 0], [2.15, -.15, .1]], lang: 1.0, duenn: .055, vorn: 1 });
