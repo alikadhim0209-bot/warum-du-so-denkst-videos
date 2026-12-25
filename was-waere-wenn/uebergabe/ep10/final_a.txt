@@ -1,0 +1,12 @@
+# Folge 10, Teil A: alle benutzten Fahrten. Jede Zeile einzeln (flock /tmp/ww-schwer1 oder 2), vorher je Kulisse einmal --view ohne --fahrt.
+# kueche und sportplatz bleiben geteilt: Licht und Umbauten haengen vom Anfang des Fahrtnamens ab. t_boden wird nicht mehr gebraucht (ersetzt durch t_e10a_boden).
+python3 sets/e10_markt.py --view a --fahrt t_e10a_boden,t_e10a_schuh,t_flug,t_hoch,t_kiosk,t_mitte,t_nahl,t_nahr --final
+python3 sets/e10_markt.py --view a --fahrt t_rat,t_ratauf,t_reihe,t_rosi,t_treppe,t_volk --final
+python3 sets/e10_strasse.py --view a --fahrt t_ecke,t_haus,t_hof,t_lang,t_quer,t_tuer1 --final
+python3 sets/e10_kita.py --view a --fahrt t_becker,t_oskar,t_rutsche,t_tot --final
+python3 sets/e10_garderobe.py --view a --fahrt t_knopf,t_tot --final
+python3 sets/kueche.py --view a --fahrt e2k1,e2k2,e2k3,e2k5,e2k7,e2k8 --final
+python3 sets/kueche.py --view a --fahrt n2 --final
+python3 sets/sportplatz.py --view a --fahrt e2p1,e2p2 --final
+python3 sets/sportplatz.py --view a --fahrt hoo2,hoo8 --final
+python3 sets/sportplatz.py --view a --fahrt hoo9 --final
