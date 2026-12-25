@@ -1461,7 +1461,9 @@
 "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
 }
 },
-"data": {}
+"data": {
+"hoch": 0.095
+}
 },
 "note": "Ruths eigene Notiz: 18.000 Euro abheben, niemandem etwas sagen, oben der Name des Kommissars. Genau diesen Zettel liest später der Fremde."
 },
@@ -1510,7 +1512,9 @@
 "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
 }
 },
-"data": {}
+"data": {
+"hoch": 0.125
+}
 },
 "note": "Sein Blick über ihre Schulter: derselbe Zettel wie in s4, jetzt halb zerknittert in Ruths linker Hand (das Handy hält sie rechts). Der Name 'Kommissar Demir' ist groß lesbar."
 },
@@ -1546,7 +1550,9 @@
 "text": "DIENSTAUSWEIS\nKriminalpolizei\nKarim Demir"
 }
 },
-"data": {}
+"data": {
+"hoch": 0.09
+}
 },
 "note": "Der Beweis: Karims Dienstausweis mit demselben Namen, daneben das Handy. Neutral, ohne Wappen und Logo."
 },

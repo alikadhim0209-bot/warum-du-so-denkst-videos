@@ -297,7 +297,9 @@
       "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
      }
     },
-    "data": {}
+    "data": {
+     "hoch": 0.095
+    }
    },
    "move": "ruhig",
    "sfx": [
@@ -578,7 +580,9 @@
       "text": "Kommissar Demir:\n18.000 € ABHEBEN!\nKEIN WORT!"
      }
     },
-    "data": {}
+    "data": {
+     "hoch": 0.125
+    }
    },
    "move": "rein",
    "note": "Sein Blick über ihre Schulter: derselbe Zettel wie in s4, jetzt halb zerknittert in Ruths linker Hand (das Handy hält sie rechts). Der Name 'Kommissar Demir' ist groß lesbar."
@@ -904,7 +908,9 @@
       "text": "DIENSTAUSWEIS\nKriminalpolizei\nKarim Demir"
      }
     },
-    "data": {}
+    "data": {
+     "hoch": 0.09
+    }
    },
    "move": "rein",
    "sfx": [
