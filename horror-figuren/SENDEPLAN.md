@@ -54,6 +54,6 @@ Abstand halten: tunnel, nachtwache und stausee haben alle einen falschen freundl
 | Klassentreffen T1, T2, T3, ganz YouTube, ganz TikTok | 485056834, 485056978, 485057125, 485057231, 485057308 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
 | Station vier T1, T2, T3, ganz YouTube, TikTok-Fassung | 485059628, 485059734, 485059860, 485060033, 485060166 | 58682beba5a2bf0438fd1b01a77541557e57e64e |
 
-**Fertig, noch nicht eingeplant (Freigabe in Metricool offen):** Frisch geflochten, 30.12. 14 Uhr, Datei `zopf.mp4` in Commit 999f8ee8c1a7e597ae80add7bff0339bbfbcdb55, Texte in `zopf-texte.md`.
+**Fertig, noch nicht eingeplant (Freigabe in Metricool offen):** Frisch geflochten, 30.12. 14 Uhr, Datei `zopf.mp4` in Commit 999f8ee8c1a7e597ae80add7bff0339bbfbcdb55, Texte in `zopf-texte.md`. Grab zwölf, 3.1. 14 Uhr, Datei `glocke.mp4` in Commit a9b6a534c87ca3c2f2212b7dcf8af97a0815ef89, Texte in `glocke-texte.md`.
 
-**In letzter Runde:** Drei Personen und Der Fotoautomat (bis 30.12. abends), Grab zwölf (bis 31.12. abends). Fundlisten in `pruefung/`. Danach prüfen, dem Nutzer schicken, einplanen.
+**In letzter Runde:** Drei Personen und Der Fotoautomat (bis 30.12. abends). Fundlisten in `pruefung/`. Danach prüfen, dem Nutzer schicken, einplanen.
