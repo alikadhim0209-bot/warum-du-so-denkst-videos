@@ -1,0 +1,104 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.35,
+ "saetze": [
+  {
+   "text": "Er brettert mit siebzig durch eine ruhige Straße, und alle Briefkästen fliegen durch die Luft.",
+   "enno": "[excited] [fast] Er brettert mit SIEBZIG durch eine ruhige Straße, und alle Briefkästen fliegen durch die Luft!"
+  },
+  {
+   "text": "Eine Stunde später steht er mit Krawatte da und verkauft Briefkästen, denn bei siebzig erkennt keiner den Fahrer.",
+   "enno": "[mischievously] Eine Stunde später steht er mit Krawatte da und verkauft BRIEFKÄSTEN, denn bei siebzig erkennt keiner den Fahrer!"
+  },
+  {
+   "text": "Er verkauft alle acht, und eine Frau backt ihm einen Kuchen, weil er so schnell da war.",
+   "enno": "[excited] [fast] Er verkauft alle ACHT, und eine Frau backt ihm einen Kuchen, weil er so schnell da war!"
+  },
+  {
+   "text": "Die Woche drauf sind es Mülltonnen, Gartenzwerge und ein sehr langer Zaun.",
+   "enno": "[amused] Die Woche drauf sind es Mülltonnen, Gartenzwerge und ein SEHR langer Zaun!"
+  },
+  {
+   "text": "Bald kostet eine ruhige Woche fünfzig Dollar, und wenn du nicht zahlst, verfährt er sich in deiner Straße.",
+   "enno": "[mischievously] Bald kostet eine ruhige Woche fünfzig Dollar, und wenn du nicht zahlst, verfährt er sich in DEINER Straße!"
+  },
+  {
+   "text": "Die ganze Nacht.",
+   "enno": "[gleefully] Die GANZE Nacht!"
+  },
+  {
+   "text": "Das Geschäft läuft so gut, dass er den Auspuff abschraubt und für die Ruhe noch mehr verlangt.",
+   "enno": "[excited] [fast] Das Geschäft läuft so gut, dass er den Auspuff abschraubt und für die Ruhe noch MEHR verlangt!"
+  },
+  {
+   "text": "Die Nachbarn stellen ein Schild auf, dann ein größeres, dann einen Polizisten.",
+   "enno": "[energetic] Die Nachbarn stellen ein Schild auf, dann ein größeres, dann einen POLIZISTEN!"
+  },
+  {
+   "text": "Auf dem Schild steht zwanzig.",
+   "enno": "[stern] Auf dem Schild steht zwanzig."
+  },
+  {
+   "text": "Ich dachte, das ist die Hausnummer.",
+   "enno": "[innocently] Ich dachte, das ist die Hausnummer."
+  },
+  {
+   "text": "Aber ein Strafzettel kostet vierzig Dollar, ein Briefkasten achtzig, und rechnen kann er.",
+   "enno": "[excited] [fast] Aber ein Strafzettel kostet vierzig Dollar, ein Briefkasten achtzig, und rechnen KANN er!"
+  },
+  {
+   "text": "An einem nebligen Abend klingelt er an der letzten Tür.",
+   "enno": "[dramatically] An einem nebligen Abend klingelt er an der letzten Tür!"
+  },
+  {
+   "text": "Ein ruhiger Typ macht auf und will gar keinen Briefkasten.",
+   "enno": "[curious] Ein ruhiger Typ macht auf und will gar KEINEN Briefkasten!"
+  },
+  {
+   "text": "Er fragt nur, wie schnell das Auto fährt.",
+   "enno": "[excited] Er fragt nur, wie schnell das Auto fährt!"
+  },
+  {
+   "text": "Neunzig.",
+   "enno": "[proudly] NEUNZIG!"
+  },
+  {
+   "text": "Der Typ schreibt es auf.",
+   "enno": "[suspenseful] Der Typ schreibt es auf."
+  },
+  {
+   "text": "Rechnen kann er nämlich auch.",
+   "enno": "[mischievously] Rechnen kann er nämlich auch!"
+  },
+  {
+   "text": "Er hat den Nobelpreis für Physik.",
+   "enno": "[excited] Er hat den NOBELPREIS für Physik!"
+  },
+  {
+   "text": "Am Morgen liegt ein kleiner Buckel quer über der Straße, nicht höher als eine Kaffeetasse.",
+   "enno": "[excited] [fast] Am Morgen liegt ein kleiner Buckel quer über der Straße, nicht höher als eine Kaffeetasse!"
+  },
+  {
+   "text": "Der ruhige Typ rollt mit zwanzig drüber und verschüttet keinen Tropfen.",
+   "enno": "[amused] Der ruhige Typ rollt mit zwanzig drüber und verschüttet keinen Tropfen!"
+  },
+  {
+   "text": "Aber bei fünfzig, steht in seinen Notizen, heben die Räder ab.",
+   "enno": "[suspenseful] Aber bei fünfzig, steht in seinen Notizen, heben die Räder AB!"
+  },
+  {
+   "text": "Er kommt mit neunzig.",
+   "enno": "[excited] Er kommt mit NEUNZIG!"
+  },
+  {
+   "text": "Diesmal bleiben die Briefkästen stehen, und er fliegt.",
+   "enno": "[excited] [fast] Diesmal bleiben die Briefkästen stehen, und ER fliegt!"
+  },
+  {
+   "text": "Und so wurde die Bremsschwelle erfunden.",
+   "enno": "[triumphantly] Und SO wurde die Bremsschwelle erfunden!"
+  }
+ ]
+}

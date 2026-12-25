@@ -1,0 +1,88 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.35,
+ "saetze": [
+  {
+   "text": "Er dreht bei einem halbtoten Taxi den Tacho zurück, verkauft es, und an der ersten Ecke fällt der Motor raus.",
+   "enno": "[excited] [fast] Er dreht bei einem halbtoten Taxi den Tacho zurück, verkauft es, und an der ersten Ecke fällt der MOTOR raus!"
+  },
+  {
+   "text": "Die Käuferin stürmt zurück, also tippt er auf den Tacho.",
+   "enno": "[energetic] Die Käuferin stürmt zurück, also tippt er auf den Tacho!"
+  },
+  {
+   "text": "Neuntausend steht da, und ein Auto kann ja nicht reden.",
+   "enno": "[mischievously] NEUNTAUSEND steht da, und ein Auto kann ja nicht reden!"
+  },
+  {
+   "text": "Sie zahlt das Auto, das Abschleppen und eine Strafe für den Motor auf der Straße.",
+   "enno": "[outraged] Sie zahlt das Auto, das Abschleppen und eine STRAFE für den Motor auf der Straße!"
+  },
+  {
+   "text": "Bis Freitag hat er noch sechs Autos lackiert und ein Schild aufgehängt: Von Oma gepflegt, nur zur Kirche gefahren.",
+   "enno": "[excited] [fast] Bis Freitag hat er noch SECHS Autos lackiert und ein Schild aufgehängt: [sweetly] Von Oma gepflegt, nur zur Kirche gefahren!"
+  },
+  {
+   "text": "Er liebt müde Krankenschwestern, junge Väter und Männer, die gegen einen Reifen treten und nicken.",
+   "enno": "[amused] Er liebt müde Krankenschwestern, junge Väter und Männer, die gegen einen Reifen treten und NICKEN!"
+  },
+  {
+   "text": "Er mietet sogar eine Oma, die zum Abschied die Haube küsst, damit du dich schämst, drunter zu gucken.",
+   "enno": "[excited] [fast] Er mietet sogar eine OMA, die zum Abschied die Haube küsst, damit du dich schämst, drunter zu gucken!"
+  },
+  {
+   "text": "Er kauft sich einen nagelneuen Sportwagen und dreht den Tacho aus Gewohnheit unter null.",
+   "enno": "[laughing] Er kauft sich einen nagelneuen Sportwagen und dreht den Tacho aus Gewohnheit unter NULL!"
+  },
+  {
+   "text": "Dann ruft die Zulassungsstelle an.",
+   "enno": "[dramatically] Dann ruft die Zulassungsstelle an!"
+  },
+  {
+   "text": "Das sind vierzig Autos von derselben Oma.",
+   "enno": "[stern] Das sind VIERZIG Autos von derselben Oma."
+  },
+  {
+   "text": "Sie ist sehr gläubig.",
+   "enno": "[innocently] Sie ist sehr gläubig."
+  },
+  {
+   "text": "Aber der einzige Zeuge ist der Tacho, und der Tacho arbeitet für ihn.",
+   "enno": "[excited] [fast] Aber der einzige Zeuge ist der Tacho, und der Tacho arbeitet für IHN!"
+  },
+  {
+   "text": "An einem nassen Montag hält ein alter Kombi, und ein ruhiger Mann steigt aus.",
+   "enno": "[suspenseful] An einem nassen Montag hält ein alter Kombi, und ein ruhiger Mann steigt aus!"
+  },
+  {
+   "text": "Oma küsst die Motorhaube.",
+   "enno": "[amused] Oma küsst die Motorhaube!"
+  },
+  {
+   "text": "Der Mann guckt den Tacho gar nicht an.",
+   "enno": "[excited] Der Mann guckt den Tacho GAR nicht an!"
+  },
+  {
+   "text": "Er schreibt die Fahrgestellnummer ab und schiebt sie in ein Faxgerät in seinem Kofferraum.",
+   "enno": "[curious] [fast] Er schreibt die Fahrgestellnummer ab und schiebt sie in ein FAXGERÄT in seinem Kofferraum!"
+  },
+  {
+   "text": "Heraus kommt das ganze Leben des Autos, denn bei jeder Inspektion schrieb jemand den Kilometerstand auf.",
+   "enno": "[excited] [fast] Heraus kommt das GANZE Leben des Autos, denn bei jeder Inspektion schrieb jemand den Kilometerstand auf!"
+  },
+  {
+   "text": "Elf Jahre lang klettern die Zahlen, kommen bei ihm an und stürzen eine Klippe runter.",
+   "enno": "[excited] Elf Jahre lang klettern die Zahlen, kommen bei ihm an und stürzen eine KLIPPE runter!"
+  },
+  {
+   "text": "Oma fuhr also dreihunderttausend Kilometer, meistens zum Flughafen.",
+   "enno": "[mischievously] Oma fuhr also dreihunderttausend Kilometer, meistens zum FLUGHAFEN!"
+  },
+  {
+   "text": "Und so wurde der Fahrzeugbericht erfunden.",
+   "enno": "[triumphantly] Und SO wurde der Fahrzeugbericht erfunden!"
+  }
+ ]
+}

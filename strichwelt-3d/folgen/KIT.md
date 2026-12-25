@@ -1,9 +1,9 @@
 # Baukasten fuer vier neue Folgen im Stil des viralen Dashcam-Videos
-(Pfade mit /tmp/... und v4/ meinen die alte Arbeitsumgebung: Quellen liegen in src/, Vorbilder in stand/ und im Stilbuch-PDF. Neue Folge anlegen: werkzeug/neue_folge.sh.)
-Ziel: Ein Zuschauer des Kanals soll glauben, die neuen Folgen kaemen aus derselben Produktion wie das Original. Das Original ist die Messlatte: Bilder unter /tmp/claude-0/s/368286664060/scratchpad/v4/alle/s_%04d.jpg (5 je Sekunde, Bild n = (n-1)/5 s), Uebersichten v4/b_1.jpg..b_4.jpg, Bauplan v4/FORMAT.md. Deutsch in Kommentaren und Dateinamen, Bildtexte Englisch.
+(Quellen liegen in src/, fertige Folgen in stand/, das Vorbild im Paket unter vorbild/. Neue Folge anlegen: werkzeug/neue_folge.sh.)
+Ziel: Ein Zuschauer des Kanals soll glauben, die neuen Folgen kaemen aus derselben Produktion wie das Original. Das Original ist die Messlatte: Uebersichten vorbild/bogen_1.jpg..bogen_4.jpg, Bauplan FORMAT.md. Deutsch in Kommentaren und Dateinamen, Bildtexte in der Sprache der Folge.
 
 ## Technik
-Three.js 0.170 in Headless-Chromium (SwiftShader, 4 CPU-Kerne, wird geteilt). Quellen: /tmp/claude-0/s/368286664060/scratchpad/f/src. Koordinaten in Metern, y oben, Autos zeigen nach +x.
+Three.js 0.170 in Headless-Chromium (SwiftShader, 4 CPU-Kerne, wird geteilt). Quellen: src/. Koordinaten in Metern, y oben, Autos zeigen nach +x.
 - engine.js: Renderer mit Tuschelinien (ID/Normalen/Tiefe), Bloom, Farbkorrektur, Schaerfe; Helfer mat(), glow(), mesh(geo, mat, {p,r,oid,kind}), canvasTex(w,h,malen), rng, newId. Transparente Netze bekommen keine Tuschelinie. NICHT veraendern, ausser ein Fehler verlangt es.
 - world.js: MOODS (day, dusk, rain), sky(scene, mood, renderer, opts) -> {M, focus,...}, highway(mood), house(), forest(), grass(), station(), rain(), Smoke.
 - car.js: makeCar(typ, farbe, {lights, plate}) mit TYPES coupe, rover, box80, sedan...; rollWheels(car, strecke).

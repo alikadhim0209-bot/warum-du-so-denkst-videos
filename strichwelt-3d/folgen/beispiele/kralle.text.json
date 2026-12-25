@@ -1,0 +1,96 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.35,
+ "saetze": [
+  {
+   "text": "Er parkt direkt vor einem Hydranten, also schlägt die Feuerwehr seine Scheiben ein und zieht den Schlauch quer durchs Auto.",
+   "enno": "[excited] [fast] Er parkt direkt vor einem HYDRANTEN, also schlägt die Feuerwehr seine Scheiben ein und zieht den Schlauch quer durchs Auto!"
+  },
+  {
+   "text": "Mit dem Strafzettel wischt er sich den Mund ab und fährt weiter, denn Papier hält kein Auto auf.",
+   "enno": "[mischievously] Mit dem Strafzettel wischt er sich den Mund ab und fährt weiter, denn Papier hält kein Auto auf!"
+  },
+  {
+   "text": "Die Woche drauf blockiert er die Feuerwache, dann den Gehweg, dann eine Bushaltestelle samt Leuten.",
+   "enno": "[excited] [fast] Die Woche drauf blockiert er die Feuerwache, dann den Gehweg, dann eine Bushaltestelle SAMT Leuten!"
+  },
+  {
+   "text": "Dann ist es deine Einfahrt, und du fehlst im Job, während er brunchen geht.",
+   "enno": "[outraged] Dann ist es DEINE Einfahrt, und du fehlst im Job, während er brunchen geht!"
+  },
+  {
+   "text": "Im Juni ist sein Wohnzimmer mit Strafzetteln tapeziert.",
+   "enno": "[amused] Im Juni ist sein Wohnzimmer mit Strafzetteln tapeziert!"
+  },
+  {
+   "text": "Also schleppt die Stadt sein Auto ab.",
+   "enno": "[energetic] Also schleppt die Stadt sein Auto ab!"
+  },
+  {
+   "text": "Er holt es wieder ab, macht den leeren Kofferraum auf und fragt, wo sein Fernseher ist.",
+   "enno": "[mischievously] Er holt es wieder ab, macht den leeren Kofferraum auf und fragt, wo sein FERNSEHER ist!"
+  },
+  {
+   "text": "Das Gegenteil kann keiner beweisen, also kriegt er einen Fernseher.",
+   "enno": "[excited] Das Gegenteil kann keiner beweisen, also kriegt er einen Fernseher!"
+  },
+  {
+   "text": "Beim nächsten Mal ist es eine Golduhr.",
+   "enno": "[laughing] Beim nächsten Mal ist es eine GOLDUHR!"
+  },
+  {
+   "text": "Bald ruft er den Abschleppwagen selbst.",
+   "enno": "[excited] Bald ruft er den Abschleppwagen SELBST!"
+  },
+  {
+   "text": "Das Rathaus bestellt ihn ein.",
+   "enno": "[energetic] Das Rathaus bestellt ihn ein!"
+  },
+  {
+   "text": "Ihnen fehlt ein Konzertflügel. Aus dem Kofferraum.",
+   "enno": "[stern] Ihnen fehlt ein Konzertflügel. [suspicious] Aus dem Kofferraum?"
+  },
+  {
+   "text": "Es war ein kleiner.",
+   "enno": "[innocently] Es war ein kleiner."
+  },
+  {
+   "text": "Gegen einen leeren Kofferraum kommt keiner an, also hört das Abschleppen auf.",
+   "enno": "[excited] [fast] Gegen einen leeren Kofferraum kommt keiner an, also hört das Abschleppen auf!"
+  },
+  {
+   "text": "Eines Nachts, im strömenden Regen, blockiert er das Konzerthaus, und ein ruhiger Mann kommt raus, mit einem Geigenkasten.",
+   "enno": "[dramatically] Eines Nachts, im strömenden Regen, blockiert er das KONZERTHAUS, und ein ruhiger Mann kommt raus, mit einem Geigenkasten!"
+  },
+  {
+   "text": "Der Mann sagt nichts, kniet sich ans Vorderrad und öffnet den Kasten.",
+   "enno": "[suspenseful] Der Mann sagt nichts, kniet sich ans Vorderrad und öffnet den Kasten!"
+  },
+  {
+   "text": "Da ist keine Geige drin, nur eine Kralle aus Stahl, und die schnappt am Reifen zu.",
+   "enno": "[excited] Da ist keine Geige drin, nur eine Kralle aus STAHL, und die schnappt am Reifen zu!"
+  },
+  {
+   "text": "Er springt ins Auto, gibt Vollgas und kommt nicht vom Fleck.",
+   "enno": "[excited] [fast] Er springt ins Auto, gibt VOLLGAS und kommt nicht vom Fleck!"
+  },
+  {
+   "text": "Er will das Rad wechseln, aber die Kralle verdeckt die Schrauben.",
+   "enno": "[amused] Er will das Rad wechseln, aber die Kralle verdeckt die Schrauben!"
+  },
+  {
+   "text": "Abgeschleppt wurde nichts, also fehlt auch nichts.",
+   "enno": "[mischievously] Abgeschleppt wurde nichts, also fehlt auch nichts!"
+  },
+  {
+   "text": "Das Auto bleibt genau da stehen, bis er seine Tapete bezahlt.",
+   "enno": "[excited] Das Auto bleibt genau da stehen, bis er seine Tapete BEZAHLT!"
+  },
+  {
+   "text": "Und so wurde die Parkkralle erfunden.",
+   "enno": "[triumphantly] Und SO wurde die Parkkralle erfunden!"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 0.35,
+ "saetze": [
+  {
+   "text": "Er rast so schnell an der Polizei vorbei, dass dem Beamten der Hut in den Baum fliegt.",
+   "enno": "[excited] [fast] Er rast so SCHNELL an der Polizei vorbei, dass dem Beamten der Hut in den Baum fliegt!"
+  },
+  {
+   "text": "Bis die Stoppuhr draußen ist, fährt er brav dreißig, denn ohne Messung war keiner zu schnell.",
+   "enno": "[mischievously] Bis die Stoppuhr draußen ist, fährt er brav dreißig, denn ohne Messung war keiner zu schnell!"
+  },
+  {
+   "text": "Auf dem Papier ist er der sicherste Fahrer im ganzen Land, also kriegt er eine Medaille.",
+   "enno": "[excited] Auf dem Papier ist er der SICHERSTE Fahrer im ganzen Land, also kriegt er eine Medaille!"
+  },
+  {
+   "text": "Die Woche drauf fährt er Leute, die zu spät dran sind: eine Braut, einen Arzt und einen Typen, dessen Flieger schon weg ist.",
+   "enno": "[energetic] [fast] Die Woche drauf fährt er Leute, die zu spät dran sind: eine Braut, einen Arzt und einen Typen, dessen Flieger schon WEG ist!"
+  },
+  {
+   "text": "Ein Kumpel gibt Lichthupe, wenn vorne Polizei steht.",
+   "enno": "[mischievously] Ein Kumpel gibt Lichthupe, wenn vorne Polizei steht!"
+  },
+  {
+   "text": "Du zahlst das Doppelte und bist da, bevor dein Gurt einrastet.",
+   "enno": "[excited] [fast] Du zahlst das DOPPELTE und bist da, bevor dein Gurt einrastet!"
+  },
+  {
+   "text": "Dann holt er sich ein schnelleres Auto, und der Typ kriegt seinen Flieger doch noch.",
+   "enno": "[excited] Dann holt er sich ein SCHNELLERES Auto, und der Typ kriegt seinen Flieger doch noch!"
+  },
+  {
+   "text": "Mitten im Flug.",
+   "enno": "[laughing] Mitten im FLUG!"
+  },
+  {
+   "text": "Die Polizei zerrt ihn vor Gericht.",
+   "enno": "[dramatically] Die Polizei zerrt ihn vor Gericht!"
+  },
+  {
+   "text": "Neun Polizisten haben Sie rasen sehen.",
+   "enno": "[stern] NEUN Polizisten haben Sie rasen sehen."
+  },
+  {
+   "text": "Euer Ehren, dann gehen neun Uhren nach.",
+   "enno": "[innocently] Euer Ehren, dann gehen neun Uhren nach."
+  },
+  {
+   "text": "Neun Stoppuhren gegen eine Medaille, also darf er gehen.",
+   "enno": "[excited] [fast] Neun Stoppuhren gegen eine Medaille, also darf er gehen!"
+  },
+  {
+   "text": "Nach vier Minuten ist er daheim.",
+   "enno": "[amused] Nach VIER Minuten ist er daheim!"
+  },
+  {
+   "text": "Eines Morgens steht da keine Polizei, nur ein ruhiger Typ auf einem Klappstuhl und zwei Gummischläuche quer über der Straße.",
+   "enno": "[suspenseful] Eines Morgens steht da KEINE Polizei, nur ein ruhiger Typ auf einem Klappstuhl und zwei Gummischläuche quer über der Straße!"
+  },
+  {
+   "text": "Also gibt er Vollgas, und irgendwas blitzt.",
+   "enno": "[excited] [fast] Also gibt er VOLLGAS, und irgendwas blitzt!"
+  },
+  {
+   "text": "Er setzt zurück und schwört, er ist dreißig gefahren.",
+   "enno": "[mischievously] Er setzt zurück und schwört, er ist DREIßIG gefahren!"
+  },
+  {
+   "text": "Der Typ nickt und gibt ihm ein Foto.",
+   "enno": "[amused] Der Typ nickt und gibt ihm ein FOTO!"
+  },
+  {
+   "text": "Der erste Schlauch startet eine Uhr, der zweite stoppt sie, und eine Kamera macht das Bild.",
+   "enno": "[excited] [fast] Der erste Schlauch startet eine Uhr, der zweite stoppt sie, und eine Kamera macht das Bild!"
+  },
+  {
+   "text": "Der Typ ist Rennfahrer und wollte nur wissen, wie schnell er durch die Kurven kommt.",
+   "enno": "[excited] Der Typ ist RENNFAHRER und wollte nur wissen, wie schnell er durch die Kurven kommt!"
+  },
+  {
+   "text": "Die Polizei will sehen, ob das klappt, also rast er selbst durch und kriegt auch einen Strafzettel.",
+   "enno": "[excited] [fast] Die Polizei will sehen, ob das klappt, also rast er SELBST durch und kriegt AUCH einen Strafzettel!"
+  },
+  {
+   "text": "Und so wurde der Blitzer erfunden.",
+   "enno": "[triumphantly] Und SO wurde der Blitzer erfunden!"
+  }
+ ]
+}

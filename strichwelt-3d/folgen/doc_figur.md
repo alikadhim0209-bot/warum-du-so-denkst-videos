@@ -134,6 +134,13 @@ hut.zeige({ dreh: t * 5, gross: 1 }, cam, t);          // auch sichtbar, deckung
 - Blitzer: `rennfahrer rennfahrerHelm polizistOhneHut polizist2..9` (gebraeunt, blasser Streifen wo der Hut sass) `kumpel fahrgast kunde richterin fotograf`
 - Hintergrund: `PASSANTEN` (Liste) bzw. `passant1..10`
 
+**Eigene Besetzung je Folge.** `LOOKS.dale` ist immer die Hauptfigur der laufenden Folge, das gelbe Hemd nur die Vorgabe. Aussehen neuer Folgen in `KURZ.text.json`:
+```json
+"held": { "besetzung": { "held": { "haar": "lockig", "haarfarbe": "#3a2620", "kleidung": "hemd", "farbe": "#19bdb4", "brille": { "art": "sonne", "farbe": "#ff8a3c" } },
+                         "polizist": { "farbe": "#3f5a94" }, "dreh": 40, "haar": 3 } }
+```
+`held` ueberschreibt `LOOKS.dale` (alle Aufzuege `daleBrille`, `dalePelz` ... folgen), `polizist` den Beamten, `dreh` (Grad im Farbkreis) und `haar` (0-9) faerben die Passanten um. Ansehen: `werkzeug/neue_folge.sh KURZ figuren`. Muster: `src/figur_besetzung.js`.
+
 Abwandeln: `variante(LOOKS.dale, { kleidung: 'regenmantel', farbe: '#d9b23a' })`. Wichtige Felder:
 `haar` (`dale kid slick seite lockig dutt pferdeschwanz lang glatze zottel kurz grau tuft ohne`), `haarfarbe`, `kleidung` (`hemd tshirt warnweste hoodie anzug frack uniform overall latzhose kittel strickjacke kleid robe bademantel regenmantel pelzmantel`), `farbe`, `innen`, `hose`, `guertel` (`null` = keiner), `knoepfe`, `streifen`, `karo`, `muster: 'punkte'|'blumen'`, `krawatte`, `fliege`, `schuerze`, `aermel` (Farbe = weite Aermel), `schuhe: 'haus'`, `brille: { art: 'sonne'|'pilot'|'rund'|'eckig'|'halb', farbe, glas }` mit `brillensitz: 'auf'|'hoch'|'nase'|'weg'`, `bart: 'klebe'|'schnauzer'|'voll'|'stoppel'`, `hut: { art: 'polizei'|'kappe'|'bauhelm'|'feuerwehr'|'rennhelm'|'haartuch'|'zipfel'|'stroh'|'zylinder'|'schwester'|'briefkasten'|'toupet', farbe, text }`, `uhr: 'l'|'r'`, `goldkette`, `augenringe`, `wimpern`, `schlaefen` (graue Schlaefen), `fleck`, `tragetuch`, `rueckentext` (Schrift auf dem Ruecken), `groesse`, `bein` (Beinlaenge), `statur: { breit, bauch }`, `gesicht` (Grundmiene).
 

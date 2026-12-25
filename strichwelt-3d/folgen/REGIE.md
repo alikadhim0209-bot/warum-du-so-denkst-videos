@@ -1,9 +1,9 @@
 # Regieanweisung fuer neue Folgen
-Stand: KAMERA.md geht vor. Verweise auf v4/, f/ und scratchpad/ meinen die alte Arbeitsumgebung, diese Vorbilder liegen nicht im Projekt; als Vorbild dienen die fertigen Folgen in stand/ und die Bilder im Stilbuch.
-Messlatte: Das virale Dashcam-Original (v4/FORMAT.md, Uebersichten v4/b_1.jpg..b_4.jpg, Einzelbilder v4/alle/s_%04d.jpg = 5 je Sekunde). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
+Stand: KAMERA.md geht vor. Als Vorbild dienen vorbild/ (nur im Paket) und die fertigen Folgen in stand/.
+Messlatte: Das virale Dashcam-Original (FORMAT.md, Uebersichten vorbild/bogen_1.jpg..bogen_4.jpg). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
 
 ## Grundlagen
-Lies KIT.md, doc_figur.md, doc_auto.md, doc_aussen.md, doc_innen.md, doc_wirk.md (alle in f/) GANZ, bevor du baust. Drehbuch: f/geschichten.json (deine Folge nach "kurz"). Sprecher ist aufgenommen: f/ton/<folge>.stimme.wav, Wortzeiten src/<folge>.zeit.json, Untertitel src/<folge>.untertitel.json (nicht aendern; das Textfeld liegt bei 71 % der Bildhoehe, Mitte: dort nichts Wichtiges zeigen).
+Lies KIT.md, doc_figur.md, doc_auto.md, doc_aussen.md, doc_innen.md, doc_wirk.md GANZ, bevor du baust. Drehbuch: <folge>.text.json (Felder ort, bild, kamera je Satz; Muster beispiele/ und geschichten.json). Sprecher: ElevenLabs, Stimme Enno (ton/stimme_el.py), bis dahin der Platzhalter aus ton/stimme.py. Wortzeiten src/<folge>.zeit.json, Untertitel src/<folge>.untertitel.json (nicht aendern; das Textfeld liegt bei 71 % der Bildhoehe, Mitte: dort nichts Wichtiges zeigen).
 
 ## Aufbau
 - src/<folge>.js exportiert build(R, plan, q) und nutzt folge(R, plan, [...]). Einstellungen auf eigene Dateien verteilen: src/<folge>_1.js, _2.js ... (je 3-5 Einstellungen), damit alles lesbar bleibt. Zeiten NIE als Zahl aus dem Drehbuch uebernehmen, sondern an Woerter haengen: plan.an('smash'), plan.ende('bumper').
@@ -19,7 +19,7 @@ Lies KIT.md, doc_figur.md, doc_auto.md, doc_aussen.md, doc_innen.md, doc_wirk.md
 - Satte Farben, klare Lichtrichtung, Schatten. Tageszeit wechselt wie im Drehbuch.
 - Uebergaenge abwechseln: harter Schnitt, Reissschwenk, Blende, Gegenstand wischt durchs Bild, Durchfahrt. Hoechstens zwei gleiche hintereinander.
 - Die Gags aus dem Drehbuch muessen ohne Ton verstaendlich sein: Schilder gross genug, Pause zum Lesen (mind. 0,5 s).
-- Anschluss: Rote Limousine, gelbes Hemd, Sonnenbrille usw. bleiben von Einstellung zu Einstellung gleich.
+- Anschluss: Kleidung, Haare, Brille der Hauptfigur (je Folge eigene Besetzung in src/figur_besetzung.js) und ihr Auto bleiben von Einstellung zu Einstellung gleich.
 - Physik glaubhaft: Raeder drehen sich passend zur Strecke, Autos nicken beim Bremsen, Fuesse rutschen nicht, nichts schwebt oder steckt ineinander.
 - Texte auf Schildern in der Sprache der Folge (die ersten vier wurden englisch gebaut und ueber schilder_de.json uebersetzt), keine echten Marken/Personen. Kein Portraet des wirklichen Erfinders.
 

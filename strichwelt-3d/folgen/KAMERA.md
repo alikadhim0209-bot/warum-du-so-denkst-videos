@@ -1,5 +1,5 @@
 # KAMERA – neue Leitlinie fuer alle vier Folgen (geht vor, wo sie REGIE.md widerspricht)
-(Verweise auf scratchpad/ und v4/ meinen die alte Arbeitsumgebung und liegen nicht im Projekt. Bilder: Stilbuch-PDF, Beispiele: stand/.)
+(Bilder des Vorbilds liegen im Paket unter vorbild/, nicht im oeffentlichen Projekt. Gebaute Beispiele: stand/.)
 Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kamerafahrten sind [im Original] mehr weltlich, dass man eine grosse, schoene Welt sieht in diesem Stickman-Stil."
 
 ## Messung Original gegen unsere Vorschauen
@@ -11,7 +11,7 @@ Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kame
 | unruhige Bilder (Ruettelzoom, Blitz, Speedlines) | 5 % | 24-31 % |
 Der Fehler stand in REGIE.md ("Figur 35-60 %"): GILT NICHT MEHR. Unsere Welt ist gross und schoen, man sieht sie nur nie, weil die Kamera an Gesichtern vor Waenden klebt.
 
-## So filmt das Original (Bilder ansehen: scratchpad/welt/orig_0.jpg, orig_1.jpg, orig_fahrten.jpg; einzeln v4/alle/s_%04d.jpg, 5 je Sekunde)
+## So filmt das Original (Bilder ansehen: vorbild/bogen_1.jpg bis bogen_4.jpg, zwei je Sekunde)
 - EINE Kamera je Satz oder Satzpaar, die in einem Schwung faehrt. Neues kommt ins Bild, weil die Kamera weiterfaehrt oder jemand hereinkommt, nicht durch Schnitt. 18,7-27,6 s ist eine einzige Fahrt: frontal vor dem roten Wagen, dann langsam herum, Verfolger rueckt auf, Kumpel schiebt sich daneben, dahinter ziehen Baeume und Haeuser vorbei.
 - Immer Tiefe: Strasse laeuft bis zum Horizont, dahinter Baumreihe, Haeuser, Wolken. Figur im Mittelgrund, etwas Grosses im Vordergrund (Auto, Geldhaufen), Welt dahinter. Horizont etwa auf halber Hoehe, oberes Drittel Himmel mit Wolken/Baumkronen/Giebeln.
 - Aussen fast immer 3/4-Sicht aus 1,5-2,5 m Hoehe; dazu hohe Blicke ueber die Einfahrt auf Strasse und Nachbarschaft (29,5-32,5 s).
@@ -24,14 +24,14 @@ Der Fehler stand in REGIE.md ("Figur 35-60 %"): GILT NICHT MEHR. Unsere Welt ist
 - je Folge mindestens 4 grosse Weltmomente (Kran hoch ueber Strasse/Dach, Flug die Strasse entlang, lange Mitfahrt mit vorbeiziehender Landschaft), davon einer in den ersten 5 s und einer am Schluss
 - draussen: in mindestens 80 % der Bilder Horizont oder Strassenflucht sichtbar; keine flache Wand als ganzer Hintergrund
 
-## Werkzeug: src/fahrten.js (ansehen: scratchpad/f/tmp_fa.jpg oben unsere Fahrt, unten Original; tmp_fb.jpg Kran in Vorstadt und Stadt; Beispiel src/fahrten_probe.js)
+## Werkzeug: src/fahrten.js (Beispiel zum Rendern: src/fahrten_probe.js)
 `cam.stelle` haelt an jedem Schluesselbild an (stop and go). Benutze stattdessen:
 - `fliege(cam, [[t,[pos],[ziel],fov], ...], t)` weiche Bahn durch alle Punkte, faehrt schon beim ersten Bild und noch beim letzten (`{ruheAn:true}`/`{ruheAus:true}` zum Abbremsen)
 - `anAuto(cam, {p:[x,0,z], r}, [[t,[vor,hoch,rechts],[vor,hoch,rechts],fov], ...], t)` Kamera faehrt mit; `ORIGINAL.vorndrauf(t0,laenge)`, `.seite`, `.ankunft` sind am Original abgemessen
 - `umkreise(cam, [x,z], [[t,winkel,abstand,hoehe,zielhoehe,fov,seitversatz], ...], t)`
 - `kran(cam, [x,y,z], t, {t0,t1,richtung,dreh,nah,weit,tief,hoch,blickweit:60,rueckwaerts})` (blickweit 60 bis 90, sonst schaut er am Ende steil nach unten) von der Figur hinauf, die Welt geht auf (rueckwaerts: aus der Hoehe hinab zur Figur). Endblick pruefen: keine Baumkrone im Vordergrund, sonst richtung/dreh aendern.
 3-5 Punkte je Fahrt, grosszuegige Wege (6-40 m), Dauer 3-9 s. Faustregel Abstand: ganze Figur 35 % der Bildhoehe = Kamera ca. 5,5 m entfernt bei fov 50.
-Alles Aussenleben, das neu dazukommt: `src/fernwelt.js`, `src/leben.js` (entstehen gerade parallel, Anleitung doc_welt.md; in den letzten Runden einbauen, wenn vorhanden).
+Alles Aussenleben, das neu dazukommt: `src/fernwelt.js`, `src/leben.js` (Anleitung doc_welt.md).
 
 ## Was bleibt
 Text, Sprecher, Untertitel, Wortzeiten, Gags, Figuren, Requisiten, Geraeusche. Vorhandene Szenen wiederverwenden und zusammenlegen: aufeinanderfolgende Einstellungen am selben Ort werden EINE Szene mit EINER Fahrt; die Handlung spielt sich vor der fahrenden Kamera ab. Die Pointen muessen trotzdem lesbar bleiben (Schild gross, Figur dreht sich zur Kamera). Speedlines, Ruettelzoom und Blitzschnitte fast ganz streichen.

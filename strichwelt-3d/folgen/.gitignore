@@ -1,1 +1,5 @@
 arbeit/
+__pycache__/
+*.pyc
+neue_geschichten/
+vorbild/

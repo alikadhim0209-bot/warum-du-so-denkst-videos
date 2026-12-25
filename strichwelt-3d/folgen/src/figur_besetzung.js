@@ -26,10 +26,10 @@ export const BESETZUNG = {
     dreh: 290, haar: 2,
   },
 };
-export function besetzung() {
-  const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search), n = q.get('besetzung') || (q.get('scene') || '').split('_')[0];
-  return BESETZUNG[n] || {};
-}
+// Neue Folgen brauchen hier keinen Eintrag: steht in FOLGE.text.json ein Feld "held": { "besetzung": { held, polizist, dreh, haar } }, gilt das.
+const FOLGE = (() => { const q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search); return q.get('besetzung') || (q.get('scene') || '').split('_')[0]; })();
+const EIGENE = FOLGE && !BESETZUNG[FOLGE] && typeof fetch !== 'undefined' ? await fetch(`./${FOLGE}.text.json`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.held?.besetzung).catch(() => null) : null;
+export const besetzung = () => BESETZUNG[FOLGE] || EIGENE || {};
 const HAARE = ['#2c2024', '#5a3a26', '#8a5230', '#c2622e', '#d8a24a', '#e8c878', '#3f3a48', '#a4552a', '#7a4a2a', '#cfcbca'];
 // Farbton einer Hexfarbe um grad drehen (Saettigung und Helligkeit bleiben)
 export function drehfarbe(hex, grad) {
