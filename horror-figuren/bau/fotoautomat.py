@@ -95,6 +95,16 @@ def bund(f, t, farbe, r):
         V = np.array(V); T = np.array(T); N = normalen(V, T)
         if ((V - np.repeat(P, K, 0))*N).sum() < 0: T = T[:, ::-1]
         f.dazu('kleidung', Teil(V, T, np.tile(hexc(farbe), (len(V), 1)), np.array(W), kante=.7))
+def naht(f):   # Hals ohne Loch: am Kragenrand nichts weglassen, Kopf- und Rumpfnetz bleiben auch beim Schlucken verbunden
+    from figur import koerper
+    g = f.g('Neck')[1]; f.weg = {i for i in f.weg if not (f.V[i, 1] > g - .32 and abs(f.V[i, 0]) < 1.05)}; T = koerper(); hd = np.isin(T, np.where(f.W0[:, f.names.index('mixamorig:Head')] > .3)[0]).any(1); r = np.intersect1d(T[hd], T[~hd])
+    for k in f.M: f.M[k] = f.M[k].copy(); f.M[k][r] = 0
+    # Gewichte zwischen Hals und Kopf glaetten, sonst klappt beim Drehen ein Hautdreieck um
+    m = (f.V[:, 1] > g - .15) & (f.V[:, 1] < g + 1.15) & (f.V[:, 2] < .95); m[list(f.hinten)] = False; E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); W = f.W.copy()
+    for _ in range(14):
+        S = W.copy(); n = np.ones(len(W)); np.add.at(S, E[:, 0], W[E[:, 1]]); np.add.at(S, E[:, 1], W[E[:, 0]]); np.add.at(n, E.ravel(), 1); W[m] = (S/n[:, None])[m]
+    f.W = W
+    return f
 def fein(t):   # jedes Dreieck in vier teilen
     E = np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1); u, inv = np.unique(E, axis=0, return_inverse=True); inv = inv.ravel(); n = len(t.V); m = len(t.T); a, b, c = inv[:m] + n, inv[m:2*m] + n, inv[2*m:] + n; i, j, q = t.T.T
     for k_ in ('V', 'C', 'W', 'N'):
@@ -136,12 +146,12 @@ def turnschuh(f, farbe, sohle, kappe, senkel, hoch=.95):
 @sf
 def jana():      # Mitte 20, rotbrauner Pferdeschwanz, rostroter Strickpullover, helle Jeans, weisse Turnschuhe
     f = Figur(dict(name='Jana', makro=dict(gender=0, age=.46, muscle=.44, weight=.36, height=.55), farben=dict(nagel='#f0c4b4', nagelrand='#fbf2ea'))); f.striche_gesicht(jung=1).augen().mund(zahn='#f8f4ea')
-    f.haar(dict(pony=33, seite=8, hinten=-30, farbe='#6e3a22', wild=.05, dicke=.03, stirn=34)); zopfhaar(f, '#8f4a2a'); t = oberteil(f, '#b5482f', .10, .04); bund(f, t, '#a03d27', .075); hose(f, '#8fa9c4'); return turnschuh(f, '#f1eee6', '#fbfaf5', '#fbfaf5', '#d8d2c4')
+    f.haar(dict(pony=33, seite=8, hinten=-30, farbe='#6e3a22', wild=.05, dicke=.03, stirn=34)); zopfhaar(f, '#8f4a2a'); t = oberteil(f, '#b5482f', .10, .04); bund(f, t, '#a03d27', .075); hose(f, '#8fa9c4'); return turnschuh(naht(f), '#f1eee6', '#fbfaf5', '#fbfaf5', '#d8d2c4')
 @sf
 def pia():       # Mitte 20, schwarzer Bob mit Pony, blau-weisses Ringelshirt, schwarze Hose, rote Turnschuhe
     f = Figur(dict(name='Pia', makro=dict(gender=0, age=.45, muscle=.42, weight=.46, height=.46), farben=dict(nagel='#2f6f73', nagelrand='#3d8488'))); f.striche_gesicht(jung=1).augen().mund(zahn='#f8f4ea')
     f.haar(dict(pony=26, seite=0, hinten=-28, farbe='#1d1719', wild=.05, dicke=.04, stirn=30)); bob(f, '#2b2227'); t = oberteil(f, '#f0ece2', .085, .03); bund(f, t, '#24406e', .045)
-    ringel(f, t, '#24406e'); hose(f, '#2b2c33', .07); return turnschuh(f, '#c42a2c', '#f4f0e6', '#f4f0e6', '#f4f0e6')
+    ringel(f, t, '#24406e'); hose(f, '#2b2c33', .07); return turnschuh(naht(f), '#c42a2c', '#f4f0e6', '#f4f0e6', '#f4f0e6')
 
 # ------------------------------------------------------------------ die Gestalt
 HO = .98                       # Hoehe eines Gesichts (dm)
@@ -222,9 +232,9 @@ def gestaltkopf(f):
 @sf
 def gestalt():
     f = Figur(dict(name='Die Gestalt', id='fotoautomat.gestalt', makro=dict(gender=.7, age=.8, muscle=.2, weight=.10, height=.88), strecken=dict(Neck=1.1, ForeArm=1.30, HandIndex1=1.35, HandIndex2=1.55, HandIndex3=1.35, HandMiddle1=1.35, HandMiddle2=1.6, HandMiddle3=1.35, HandRing1=1.35, HandRing2=1.55, HandRing3=1.35, HandPinky1=1.35, HandPinky2=1.55, HandPinky3=1.35, HandThumb2=1.4, HandThumb3=1.3), farben=dict(haut='#cfccb6', ringstark=0, nagel='#6b5a34', nagelrand='#4a3b22')))
-    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where((f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')] > .25) & (f.V[:, 1] > f.g('Neck')[1] - .35))[0]; f.weg |= set(hd.tolist())
+    f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where(((f.W0[:, f.names.index('mixamorig:Head')] + f.W0[:, f.names.index('mixamorig:Neck')] > .25) & (f.V[:, 1] > f.g('Neck')[1] - .35)) | ((f.V[:, 1] > f.g('Neck')[1] - .55) & (abs(f.V[:, 0]) < 1.7)))[0]; f.weg |= set(hd.tolist())
     v = f.V; h = f.g('Head'); np.set_printoptions(precision=2); print('Kopfgelenk', h, 'Auge', f.kf.auge)
-    f._vers = np.array([0, h[1] - 5.06, h[2] + .20]); n0 = set(f.teile); gestaltkopf(f)
+    f._vers = np.array([0, h[1] - 5.06, h[2] + .36]); n0 = set(f.teile); gestaltkopf(f)
     for n in set(f.teile) - n0:
         for t in f.teile[n]: t.V = t.V + f._vers
     mantel(f, '#2a2e33', .16, 1.6, .22, mu=['schmutz', '#14120d', 4.0]); return f.kleid('shoes03', ['#121014'])
