@@ -1,0 +1,472 @@
+"""Acting for the cast: poses, emotions, gaze, German lip sync, idle life, props in hands.
+Every call only records an event on the Human and re-bakes the sum of all events, so calls can come in any order.
+
+    import motion as M
+    actors.place(h, mark)                 # place first: look() converts world points with the rig matrix of that moment
+    with M.batch(h):                      # optional, bakes once at the end (faster)
+        M.idle(h, 1, 120, seed=3)
+        M.set_pose(h, 'sitzt', 1, seat=.46)
+        M.emotion(h, 'freundlich', 1); M.emotion(h, 'geschockt', 60)
+        M.look(h, other, 1)               # world point, object or other Human
+        M.talk(h, [{'word':'Hallo','start':.4,'end':.8}])
+        M.attach(h, phone, 'R', 'handy'); M.set_pose(h, 'telefon_ohr', 40)
+Frame rule: a change starts at `frame` and has arrived at frame+blend.  Events at frame <= 1 hold from the start.  Details: docs/API_motion.md"""
+import math, contextlib
+import numpy as np, bpy
+from mathutils import Matrix, Vector, Quaternion, Euler
+import human as H, cast
+from cast import _frame, _eul, _axis
+import _facerig as F, _speech as S
+from _poses import POSES, HANDS, EMO, EMO_BODY, GRIPS, DEFAULT_SIT, ALIAS
+
+FPS = 24
+SIDES = ('L', 'R'); SGN = {'L': 1, 'R': -1}
+
+# ================================================================== event store
+class _Mo:
+    def __init__(s, h):
+        s.pose = []; s.emo = []; s.look = []; s.talk = []; s.idle = []; s.att = []; s.hold = 0; s.lower = {}; s.k = _measure(h)
+def _mo(h):
+    if not hasattr(h, '_mo'): h._mo = _Mo(h); F.rig_face(h); _tw0(h)
+    return h._mo
+@contextlib.contextmanager
+def batch(*hs):
+    """collect several calls and bake once"""
+    for h in hs: _mo(h).hold += 1
+    try: yield
+    finally:
+        for h in hs:
+            h._mo.hold -= 1
+            if not h._mo.hold: bake(h)
+def clear(h, what=None):
+    """forget all events (or only 'pose','emo','look','talk','idle','att')"""
+    m = _mo(h)
+    for k in ([what] if what else ('pose', 'emo', 'look', 'talk', 'idle')): setattr(m, k, [])
+def _changed(h):
+    if not _mo(h).hold: bake(h)
+def _measure(h):
+    b = h.rig.data.bones; p = lambda n: b[n].head_local
+    arm = (p('lowerarm01.L')-p('upperarm01.L')).length+(p('wrist.L')-p('lowerarm01.L')).length
+    leg = (p('lowerleg01.L')-p('upperleg01.L')).length; shin = (p('foot.L')-p('lowerleg01.L')).length
+    e = (p('eye.L')+p('eye.R'))/2-p('head'); hd = e.length/.0823; hand = (p('finger3-1.L')-p('wrist.L')).length/.0943
+    return dict(arm=arm/.467, a=arm, thigh=leg, shin=shin, head=hd, hand=hand, eye=e, coat='coat' in h.parts or bool(getattr(h, 'spec', {}).get('outfit', {}).get('coat')))
+
+# ================================================================== public calls
+def set_pose(h, name, frame=1, blend=10, seat=None, table=None, mirror=False, sit=None, lean=0., **over):
+    """name: see POSES.  Sitting: 'sitzt', or any pose with sit=True, or after 'sitzt' (stays seated until a 'steht...' pose).
+    The rig origin is on the floor under the seat point; seat = seat height (default h.seat or .46), table = table top height for haende_tisch / tippt / papier (.74 sitting, .95 standing).
+    mirror: swap hands.  lean: extra degrees forward.  over: any key of the pose dictionary (arm_R=dict(...), chest=(rx,ry,rz) ...)."""
+    m = _mo(h); n = name
+    if n.startswith('sitzt_'): sit = True; n = n[6:]
+    n = ALIAS.get(n, n)
+    if n not in POSES: raise KeyError(f'pose {name}: {sorted(POSES)}')
+    m.pose = [e for e in m.pose if e['f'] != frame]; m.pose.append(dict(name=n, f=frame, bl=max(1, blend), seat=seat, table=table, mir=mirror, sit=sit, lean=lean, over=over)); m.pose.sort(key=lambda e: e['f']); m.lower = {}; _changed(h)
+def emotion(h, name, frame=1, strength=1., blend=6):
+    if name not in EMO: raise KeyError(f'emotion {name}: {sorted(EMO)}')
+    m = _mo(h); m.emo = [e for e in m.emo if e['f'] != frame]; m.emo.append(dict(name=name, f=frame, s=strength, bl=max(1, blend))); m.emo.sort(key=lambda e: e['f']); _changed(h)
+def look(h, target, frame=1, head=.5, blend=4):
+    """target: world point, object, other Human (its eyes) or None (gaze straight ahead).  head = share of the turn done by head and neck (0..1). Eyes jump first, the head follows softly and the eyes compensate."""
+    m = _mo(h); bpy.context.view_layer.update()
+    if isinstance(target, H.Human): target = eye_point(target, frame)
+    elif isinstance(target, bpy.types.Object): target = target.matrix_world.translation.copy()
+    T = None if target is None else h.rig.matrix_world.inverted() @ Vector(target)
+    m.look = [e for e in m.look if e['f'] != frame]; m.look.append(dict(T=T, f=frame, head=head, bl=max(1, blend))); m.look.sort(key=lambda e: e['f']); _changed(h)
+def talk(h, words, fps=24, loud=1., energy=1., offset=0.):
+    """words = [{'word','start','end'}] in seconds from the start of the shot (frame 1 = 0 s); offset (s) is added.  loud: jaw amount, energy: nods, brows and small hand beats."""
+    m = _mo(h); W = [dict(word=w['word'], start=float(w['start'])+offset, end=float(w['end'])+offset) for w in words if str(w.get('word', '')).strip()]
+    if W: m.talk.append(dict(words=W, fps=fps, loud=loud, en=energy)); _changed(h)
+def idle(h, f0, f1, seed=1, amount=1., blinks=True):
+    """breathing, weight shift, small head drift, saccades, blinks between the frames.  Call it for the whole shot."""
+    m = _mo(h); m.idle = [dict(f0=f0, f1=f1, seed=seed, a=amount, bl=blinks)]; _changed(h)
+def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0, 0), rot=(0, 0, 0), fingers=True):
+    """Put a prop (origin = grip point, front -Y, up +Z) into the hand.  frame / until: pick up / let go (outside of that the prop stays where it stands in the scene, so hand-overs work:
+    attach(a, p, until=40); attach(b, p, frame=38)).  offset in metres along (fingers, palm normal, thumb side), rot in degrees about the prop's own axes."""
+    if grip not in GRIPS: raise KeyError(f'grip {grip}: {sorted(GRIPS)}')
+    m = _mo(h)
+    if frame is None: _empty(h, hand)
+    g = GRIPS[grip]; b = h.rig.data.bones['wrist.'+hand]; f, p, a, c = _hand_axes(h, hand); k = m.k['hand']
+    up = (f*g['up'][0]+p*g['up'][1]+a*g['up'][2]).normalized(); fr = f*g['front'][0]+p*g['front'][1]+a*g['front'][2]; fr = (fr-up*fr.dot(up)).normalized()
+    R = Matrix(((-fr).cross(up), -fr, up)).transposed()                                      # prop axes: +X, +Y (= -front), +Z
+    o = Vector(g['at'])+Vector(offset); T = c+(f*o.x+p*o.y+a*o.z)*k; M = Matrix.Translation(T) @ (R @ _eul(rot)).to_4x4()
+    con = prop.constraints.new('CHILD_OF'); con.name = f'hand_{h.name}_{hand}'; con.target = h.rig; con.subtarget = b.name
+    bpy.context.view_layer.update(); con.inverse_matrix = b.matrix_local.inverted() @ M @ _noscale(prop.matrix_basis).inverted()
+    if frame is not None or until is not None:
+        path = f'constraints["{con.name}"].influence'; K = []
+        if frame is not None: K += [(frame-3, 0.), (frame, 1.)]
+        if until is not None: K += ([(frame if frame is not None else 0, 1.)] if frame is None else [])+[(until, 1.), (until+3, 0.)]
+        F.put(prop, path, 0, [x[0] for x in K], [x[1] for x in K])
+    m.att.append(dict(prop=prop.name, hand=hand, grip=grip, f=frame, u=until, fing=fingers)); prop['near'] = 1; _changed(h); return con
+def _empty(h, hand, off=True):
+    """hide the cup / bag of the street outfits when that hand is needed"""
+    for q, o in h.parts.items():
+        if q.split('_')[0] in ('bag', 'cup') and o.parent_type == 'BONE' and o.parent_bone.endswith('.'+hand): o.hide_render = o.hide_viewport = off
+def _noscale(M): l, r, _ = M.decompose(); return Matrix.Translation(l) @ r.to_matrix().to_4x4()
+def eye_point(h, frame=1):
+    """world position between the eyes in the baked pose at this frame"""
+    P = _solve(h, frame) if hasattr(h, '_mo') else None
+    if P is None: pb = h.rig.pose.bones; return h.rig.matrix_world @ ((pb['eye.L'].head+pb['eye.R'].head)/2)
+    return h.rig.matrix_world @ ((P.pos('eye.L')+P.pos('eye.R'))/2)
+
+# ================================================================== helpers
+def _ez(x): x = min(1., max(0., x)); return x*x*x*(x*(6*x-15)+10)                 # minimum jerk
+def _lerp(a, b, t): return a+(b-a)*t
+def _tl(a, b, t): return tuple(x+(y-x)*t for x, y in zip(a, b))
+class _Noise:
+    def __init__(s, rng, n=5, lo=.06, hi=.34): s.f = rng.uniform(lo, hi, n); s.p = rng.uniform(0, 6.28, n); a = 1/(1+np.arange(n)*.5); s.a = a/a.sum()*1.6
+    def __call__(s, t): return float(np.sum(s.a*np.sin(2*np.pi*s.f*t+s.p)))
+class Poser(cast.Poser):
+    """cast.Poser with cached joint positions"""
+    def __init__(s, h):
+        s.h = h; s.b = h.rig.data.bones; s.D = {}; s.local = {}; s.root_loc = Vector((0, 0, 0)); s.C = {}; s._p = {}
+        if not hasattr(h, '_order'):
+            o = []
+            def rec(b): o.append(b.name); [rec(c) for c in b.children]
+            [rec(b) for b in s.b if b.parent is None]; h._order = o; h._hd = {b.name: b.head_local.copy() for b in s.b}; h._par = {b.name: b.parent.name if b.parent else None for b in s.b}
+        s.order = h._order; s.hd = h._hd; s.par = h._par
+    def head(s, n): return s.hd[n].copy()
+    def parentD(s, n): p = s.par[n]; return s.Dof(p) if p else Matrix.Identity(3)
+    def Dof(s, n):
+        if n in s.D: return s.D[n]
+        if n in s.C: return s.C[n]
+        d = s.parentD(n); l = s.local.get(n); d = d @ l if l is not None else d; s.C[n] = d; return d
+    def pos(s, n):
+        if n in s._p: return s._p[n].copy()
+        q = s.par[n]; r = s.hd[n]+s.root_loc if q is None else s.pos(q)+s.Dof(q) @ (s.hd[n]-s.hd[q]); s._p[n] = r; return r.copy()
+    def flush(s): s.C = {}; s._p = {}
+_AX = {}
+def _hand_axes(h, side):
+    """rest axes of a hand: finger direction, palm normal, thumb side, palm centre"""
+    k = (h.name, side, id(h))
+    if k in _AX: return _AX[k]
+    q = '.'+side; b = h.rig.data.bones; p = lambda n: b[n+q].head_local; w = p('wrist'); f = (p('finger3-1')-w).normalized(); ac = (p('finger2-1')-p('finger5-1')).normalized()
+    pl = f.cross(ac).normalized(); tip = b['finger3-3'+q].tail_local-p('finger3-1')
+    if (tip-f*tip.dot(f)).dot(pl) < 0: pl = -pl
+    a = (ac-f*ac.dot(f)-pl*ac.dot(pl)).normalized(); c = w+f*.078*_scale_hand(h)+pl*.018*_scale_hand(h); _AX[k] = (f, pl, a, c); return _AX[k]
+def _scale_hand(h): b = h.rig.data.bones; return (b['finger3-1.L'].head_local-b['wrist.L'].head_local).length/.0943
+def _twist(R, ax): q = R.to_quaternion(); t = 2*math.atan2(Vector((q.x, q.y, q.z)).dot(ax), q.w); return (t+math.pi) % (2*math.pi)-math.pi
+def _tw0(h):
+    """upper-arm twist of the pose in which the clothes were simulated: only the difference to it is spread along the sleeve"""
+    P = Poser(h); base = dict(h.spec['pose']) if getattr(h, 'spec', None) else None; h._t0 = {'L': 0., 'R': 0.}
+    if base is None: return
+    Q = cast.solve_pose(h, base)
+    for s in SIDES:
+        n = 'upperarm01.'+s; u = (Q.head('lowerarm01.'+s)-Q.head(n)).normalized(); h._t0[s] = _twist(Q.parentD(n).transposed() @ Q.Dof(n), u)
+
+# ================================================================== poses -> resolved body
+def _is_sit(m, i):
+    for e in reversed(m.pose[:i+1]):
+        if e['sit'] is not None: return e['sit']
+        if e['name'] == 'sitzt': return True
+        if e['name'].startswith('steht'): return False
+    return None
+def _params(h, i):
+    """complete parameter set of pose event i (-1 = pose from the outfit)"""
+    m = h._mo; k = ('p', i)
+    if k in m.lower: return m.lower[k]
+    base = dict(getattr(h, 'spec', {}).get('pose') or cast.POSES['lena']); e = m.pose[i] if i >= 0 else dict(name='steht', seat=None, table=None, mir=False, sit=None, lean=0, over={})
+    sit = _is_sit(m, i) if i >= 0 else None
+    if sit is None: sit = bool(getattr(h, 'sitting', False) or h.rig.get('sit', 0) or base.get('sit'))
+    p = dict(POSES[e['name']]); p.update(e['over'])
+    if sit: q = dict(DEFAULT_SIT); q.update(p.get('sit_', {})); lap = {s: q['arm_'+s] for s in SIDES}
+    else: q = {k_: base[k_] for k_ in base}; lap = {s: dict(space='sh', pt='wrist', raw=True, at=base['arm_'+s]['target'], pole=base['arm_'+s].get('pole', (.3*SGN[s], 1, -.2)), **base['arm_'+s].get('hand', {})) for s in SIDES}
+    if e['name'] == 'steht' and i >= 0 and not sit and e['over'].get('arme') == 'frei': lap = {s: HANDS['haengt'] for s in SIDES}
+    arms = {}
+    for s in SIDES:
+        a = p.get('arm_'+({'L': 'R', 'R': 'L'}[s] if e['mir'] else s)); a = p.get('arms') if a is None and 'arms' in p else a
+        if isinstance(a, str): a = HANDS[a]
+        arms[s] = a or lap[s]
+    mx = -1 if e['mir'] else 1; add = lambda k_: tuple(x+y*z for x, y, z in zip(q.get(k_, (0, 0, 0)), p.get(k_, (0, 0, 0)), (1, mx, mx)))
+    hk = p.get('head_keep', 1.)
+    r = dict(sit=sit, arms=arms, chest=add('chest'), neck=tuple(x*hk for x in q.get('neck', (0, 0, 0))), head=tuple(x*hk for x in q.get('head', (0, 0, 0))), eyes=q.get('eyes', (0, 0)), dyn=p.get('dyn'), q=q)
+    r['neck'] = tuple(x+y*z for x, y, z in zip(r['neck'], p.get('neck', (0, 0, 0)), (1, mx, mx))); r['head'] = tuple(x+y*z for x, y, z in zip(r['head'], p.get('head', (0, 0, 0)), (1, mx, mx)))
+    r['chest'] = (r['chest'][0]+e['lean'], *r['chest'][1:])
+    for s in SIDES:
+        c = p.get('clav_'+({'L': 'R', 'R': 'L'}[s] if e['mir'] else s), p.get('clav')); r['clav_'+s] = tuple(q.get('clav_'+s, (0, 4*SGN[s], 0))) if c is None else (c[0], c[1]*SGN[s], c[2]*SGN[s])
+    r['table'] = e['table'] or getattr(h, 'table', None) or (.74 if sit else .95); seat = e['seat'] or getattr(h, 'seat', None) or h.rig.get('seat') or .46
+    _lower(h, r, q, seat); m.lower[k] = r; return r
+def _lower(h, r, q, seat):
+    """pelvis position / angles and feet of one pose"""
+    k = h._mo.k; P = Poser(h); sole = h.spec.get('sole', .022); hd = P.head; r['feet'] = {}
+    if not r['sit']:
+        st = '.'+q.get('stance', 'L'); sg = 1 if st == '.L' else -1; hr = q.get('hip_roll', 4)*sg; r['hip'] = (q.get('hip_pitch', 0), -hr, q.get('hip_yaw', 0)); r['undo'] = (-q.get('hip_pitch', 0), hr*1.35, -q.get('hip_yaw', 0)*.6)
+        P.D['root'] = _eul(r['hip'])
+        for S_ in SIDES: x, y, yaw = q['foot_'+S_]; z = hd('foot.'+S_).z+sole; r['feet'][S_] = (Vector((x, y, z)), _axis('Z', yaw).to_quaternion(), Vector((0, -1, .02)))
+        full = ((hd('lowerleg01'+st)-hd('upperleg01'+st)).length+(hd('foot'+st)-hd('lowerleg01'+st)).length)*q.get('stretch', .994); T = r['feet'][st[1]][0]
+        w = Vector((T.x-sg*q.get('over', .045), T.y+.015, 0)); w.z = T.z+math.sqrt(full*full-(w.x-T.x)**2-(w.y-T.y)**2); r['root'] = w-P.pos('upperleg01'+st); r['stance'] = 1.
+    else:
+        r['hip'] = (q.get('hip_pitch', -10), 0, q.get('hip_yaw', 0)); r['undo'] = tuple(-x for x in r['hip']); P.D['root'] = _eul(r['hip']); j = (P.pos('upperleg01.L')+P.pos('upperleg01.R'))/2
+        hz = seat+q.get('butt', .088)*k['arm']; r['root'] = Vector((-j.x, .015-j.y, hz-j.z)); r['stance'] = 0.
+        for S_ in SIDES:
+            x, y, yaw = q['foot_'+S_]; fz = hd('foot.'+S_).z+sole; a = Vector((x*k['arm'], .015-k['thigh']*1.02+y*k['arm'], fz)); free = hz-k['shin']*.97+.02
+            pitch = 0.
+            if free > fz+.03: a.z = free; pitch = 18.                                                  # short legs on a high seat: feet hang
+            r['feet'][S_] = (a, (_axis('Z', yaw) @ _axis('X', pitch)).to_quaternion(), Vector((x*.35, -1, .9)))
+def _torso(P, pr):
+    P.root_loc = pr['root']; P.D['root'] = _eul(pr['hip']); ch = Vector(pr['chest'])+Vector(pr['undo'])
+    for n, k in (('spine05', .1), ('spine04', .25), ('spine03', .25), ('spine02', .25), ('spine01', .15)): P.local[n] = _eul(ch*k)
+    nk = Vector(pr['neck']); P.local['neck01'] = _eul(nk*.3); P.local['neck02'] = P.local['neck03'] = _eul(nk*.35); P.local['head'] = _eul(pr['head'])
+    for s in SIDES: P.local['clavicle.'+s] = _eul(pr['clav_'+s])
+    P.flush()
+def _arm_goal(h, P, s, a, pr):
+    """arm spec -> (wrist position, hand rotation as quaternion, pole vector) in rig space"""
+    k = h._mo.k; g = SGN[s]; raw = a.get('raw'); mx = (lambda v: Vector(v)) if raw else (lambda v: Vector((v[0]*g, v[1], v[2]))); sp = a.get('space', 'sh'); at = mx(a['at']); K = k['arm']; R = None
+    if sp == 'sh': o = P.pos('upperarm01.'+s); at = at*(1 if raw else K)
+    elif sp == 'chest': R = P.Dof('spine01'); o = (P.pos('upperarm01.L')+P.pos('upperarm01.R'))/2; at = R @ (at*K)
+    elif sp == 'head': R = P.Dof('head'); o = P.pos('head'); at = R @ (at*k['head'])
+    elif sp == 'hip': R = P.Dof('root'); o = P.pos('upperleg01.'+s); at = R @ (at*K)
+    elif sp == 'thigh': o = _knee(h, P, s, pr); u = P.pos('upperleg01.'+s)-o; u.normalize(); R = _frame(-u, Vector((1, 0, 0))) @ _frame(Vector((0, -1, 0)), Vector((1, 0, 0))).transposed(); at = R @ (at*K)
+    elif sp == 'table': o = Vector((0, 0, pr['table'])); at = Vector((at.x*K, at.y*K, at.z))
+    if k['coat'] and 'coat' in a: at = at+(R @ mx(a['coat']) if R else mx(a['coat']))
+    d, pl = mx(a['dir']).normalized(), mx(a['palm'])
+    if R and sp != 'thigh' and not a.get('world'): d, pl = R @ d, R @ pl
+    elif sp == 'thigh': d, pl = R @ d, R @ pl
+    f, p0, ax, c = _hand_axes(h, s); D = _frame(d, pl) @ _frame(f, p0).transposed(); pt = o+at
+    if a.get('pt') != 'wrist': pt = pt-D @ (c-P.head('wrist.'+s))
+    return pt, D.to_quaternion(), mx(a.get('pole', (.35, 1, -.3))).normalized()
+def _knee(h, P, s, pr):
+    T, _, pole = pr['feet'][s]; A = P.pos('upperleg01.'+s); k = h._mo.k; t = T-A; d = min(t.length, (k['thigh']+k['shin'])*.999); td = t.normalized(); ca = (k['thigh']**2+d*d-k['shin']**2)/(2*k['thigh']*d); p = (pole-td*pole.dot(td)).normalized(); return A+td*k['thigh']*ca+p*k['thigh']*math.sqrt(max(0, 1-ca*ca))
+_CURL = dict(curl=(14, 20, 25, 30), joints=(1., 1.25, .8), spread=0., thumb=(8, 12, 14), thumb_in=10.)
+def _fing(a):
+    a = HANDS.get(a.get('hand'), {}) | a if isinstance(a.get('hand'), str) else a
+    return np.array([*a.get('curl', _CURL['curl']), *a.get('joints', _CURL['joints']), a.get('spread', 0.), *a.get('thumb', _CURL['thumb']), a.get('thumb_in', 12.)], 'f8')
+def _apply_arm(h, P, s, goal, fi, tips=None):
+    q = '.'+s; pos, Dq, pole = goal; n1, n2, l1, l2, w = ['upperarm01'+q, 'upperarm02'+q, 'lowerarm01'+q, 'lowerarm02'+q, 'wrist'+q]
+    P.two_bone(n1, l1, w, pos, pole); Df = P.D[n1]; Dl = P.D[l1]; u = (P.head(l1)-P.head(n1)).normalized(); pD = P.parentD(n1); R = pD.transposed() @ Df; tw = _twist(R, u); ex = (tw-h._t0[s]+math.pi) % (2*math.pi)-math.pi
+    P.D[n1] = Df @ Matrix.Rotation(-ex*.55, 3, u); P.D[n2] = Df
+    ax = (P.head(w)-P.head(l1)).normalized(); rel = Dl.to_quaternion().inverted() @ Dq; tw = 2*math.atan2(Vector((rel.x, rel.y, rel.z)).dot(ax), rel.w); tw = (tw+math.pi) % (2*math.pi)-math.pi
+    qt = Quaternion(ax, tw); sw = rel @ qt.inverted(); sw = sw if sw.w >= 0 else -sw; an = sw.angle; lim = math.radians(68)
+    if an > lim: sw = Quaternion(sw.axis, lim+(an-lim)*.25)                                                # soft wrist limit
+    P.D[l1] = Dl @ Matrix.Rotation(tw*.22, 3, ax); P.D[l2] = P.D[l1] @ Matrix.Rotation(tw*.42, 3, ax); P.D[w] = Dl @ (sw @ qt).to_matrix()
+    f, palm, across, _ = _hand_axes(h, s); c, jn, sp, th, ti = fi[:4], fi[4:7], fi[7], fi[8:11], fi[11]; F_ = _finger_axes(h, s)
+    for i in range(4):
+        for j in range(3):
+            n = f'finger{i+2}-{j+1}{q}'; R = Matrix.Rotation(math.radians(c[i]*jn[j]+(tips[i]*(1., .6, .3)[j] if tips is not None else 0)), 3, F_[n])
+            if j == 0: R = Matrix.Rotation(math.radians(sp*(i-1.5))*(1 if s == 'R' else -1)*-1, 3, palm) @ R
+            P.local[n] = R
+    for j in range(3):
+        n = f'finger1-{j+1}{q}'; R = Matrix.Rotation(math.radians(th[j]), 3, F_[n]); P.local[n] = Matrix.Rotation(math.radians(ti), 3, F_['in']) @ R if j == 0 else R
+def _finger_axes(h, s):
+    k = '_fa'+s
+    if hasattr(h, k): return getattr(h, k)
+    f, palm, across, _ = _hand_axes(h, s); o = {}; b = h.rig.data.bones; q = '.'+s
+    for i in range(1, 6):
+        for j in range(1, 4):
+            n = f'finger{i}-{j}{q}'; d = (b[n].tail_local-b[n].head_local).normalized(); o[n] = d.cross(palm if i > 1 else (palm*.45-across).normalized()).normalized()
+            if i == 1 and j == 1: o['in'] = d.cross(palm).normalized()
+    setattr(h, k, o); return o
+
+# ================================================================== per-frame evaluation
+def _start(m): return max([1]+[e['f0'] for e in m.idle])
+def _xfade(ev, f, m, lag=0., stretch=1.):
+    """[(event index or -1, weight)] : cascade of eased cross-fades"""
+    st = _start(m); w = [(-1, 1.)]
+    for i, e in enumerate(ev):
+        if e['f'] > f and e['f'] > st: break
+        a = 1. if e['f'] <= st else _ez((f-e['f']-lag)/(e['bl']*stretch)); w = [(j, x*(1-a)) for j, x in w if x*(1-a) > 1e-5]+([(i, a)] if a > 0 else [])
+    return w
+def _idle_state(m, f):
+    if not m.idle: return None
+    e = m.idle[0]
+    if 'N' not in e:
+        rng = np.random.default_rng(e['seed']*7919+13); e['N'] = [_Noise(rng) for _ in range(14)]; e['per'] = rng.uniform(3.7, 4.7); e['ph'] = rng.uniform(0, 1); T = (e['f1']-e['f0'])/FPS; g = []; t = -.2
+        while t < T+1: g.append((t, rng.normal(0, 1), rng.normal(0, 1))); t += rng.choice([rng.uniform(.35, .9), rng.uniform(.9, 2.6)])
+        e['sac'] = g; e['rng'] = rng
+    f = min(max(f, e['f0']), e['f1']); t = (f-e['f0'])/FPS; c = (t/e['per']+e['ph']) % 1; br = .5-.5*math.cos(math.pi*c/.42) if c < .42 else .5+.5*math.cos(math.pi*min(1, (c-.42)/.5)); sx = sy = 0.
+    for i, (a, x, y) in enumerate(e['sac']):
+        if t >= a: r = min(1, (t-a)*FPS/1.5); px, py = e['sac'][i-1][1:] if i else (0, 0); sx, sy = px+(x-px)*r, py+(y-py)*r
+    return dict(t=t, br=br, N=e['N'], a=e['a'], sac=(sx, sy))
+def _speech(h, frames):
+    """sum of all talk events on these frames, plus body accents"""
+    m = h._mo; n = len(frames); R = dict(ch={c: np.zeros(n) for c in S.CH}, act=np.zeros(n), close=np.zeros(n), nod=np.zeros(n), brow=np.zeros(n), yaw=np.zeros(n), roll=np.zeros(n), beat=np.zeros(n), breath=np.zeros(n), blinks=[]); fr = np.asarray(frames, 'f8')
+    for i, e in enumerate(m.talk):
+        fps = e['fps']; T = S.track(e['words'], fr-1, fps, e['loud']); t = (fr-1)/fps; rng = np.random.default_rng(len(e['words'])*31+i)
+        for c in S.CH: R['ch'][c] = np.where(T['act'] > R['act'], T['ch'][c], R['ch'][c]) if i else T['ch'][c]
+        R['close'] = np.maximum(R['close'], T['close']); g = lambda c, a, b: np.where(t < c, np.exp(-((t-c)/a)**2), np.exp(-((t-c)/b)**2)); last = -9; side = 1.
+        for k, (ts, st, end, qu, b) in enumerate(T['info']):
+            if st > .75 and ts-last > .45 or end and ts-last > .3:
+                last = ts; A = e['en']*st*rng.uniform(.75, 1.2); side = -side if rng.random() < .6 else side
+                if qu and end: R['nod'] += -2.2*A*g(ts+.1, .18, .5); R['brow'] += .55*A*g(ts, .2, .5); R['roll'] += 1.6*side*A*g(ts+.1, .25, .6)
+                else: R['nod'] += 2.3*A*g(ts+.03, .11, .22)-.8*A*g(ts-.20, .10, .12); R['brow'] += (.30 if rng.random() < .65 else .08)*A*g(ts-.03, .12, .30)
+                R['yaw'] += 1.5*side*A*g(ts+.05, .25, .45); R['beat'] += A*g(ts, .13, .28)
+            if end and rng.random() < .75: R['blinks'].append(int(round((b+.06)*fps))+1)
+        R['act'] = np.maximum(R['act'], T['act']); R['breath'] = np.maximum(R['breath'], np.exp(-((t-(T['t0']-.28))/.16)**2)*(T['t0'] > .35))
+    return R
+def _emo_body(m, f):
+    v = np.zeros(12)
+    for i, w in _xfade(m.emo, f, m, 1., 1.8):
+        if i < 0: continue
+        b = EMO_BODY.get(m.emo[i]['name']); v += w*m.emo[i]['s']*np.array(b) if b else 0
+    return v                                                    # head xyz, neck xyz, chest x, shoulders up, shoulders forward, eye yaw, eye pitch, breath
+def _solve(h, f, sp=None, fi=0, want=None):
+    """full body at frame f -> Poser (rest-space rotations, root location)"""
+    m = _mo(h); P = Poser(h); st = _start(m); I = _idle_state(m, f); eb = _emo_body(m, f); lau = _laugh(m, f)
+    W = _xfade(m.pose, f, m); Wa = _xfade(m.pose, f, m, .7, 1.12); Wh = _xfade(m.pose, f, m, 1.5, 1.15); pp = {i: _params(h, i) for i in {i for i, _ in W+Wa+Wh}}
+    mix = lambda k_: tuple(sum(w*pp[i][k_][j] for i, w in W) for j in range(3))
+    pr = {k_: mix(k_) for k_ in ('chest', 'neck', 'head', 'hip', 'undo', 'clav_L', 'clav_R')}; pr['root'] = Vector(mix('root')); pr['feet'] = {}; pr['table'] = sum(w*pp[i]['table'] for i, w in W)
+    sitw = sum(w for i, w in W if pp[i]['sit']); rise = 4*sitw*(1-sitw); pr['chest'] = (pr['chest'][0]+26*rise, *pr['chest'][1:]); pr['root'].y -= .07*rise
+    for s in SIDES:
+        T = Vector((0, 0, 0)); pole = Vector((0, 0, 0)); q = None; acc = 0
+        for i, w in W:
+            t_, q_, p_ = pp[i]['feet'][s]; T += t_*w; pole += p_*w; acc += w; q = q_.copy() if q is None else q.slerp(q_, w/acc)
+        if len(W) > 1: a, b = pp[W[-2][0]]['feet'][s][0], pp[W[-1][0]]['feet'][s][0]; T.z += min(.06, (a-b).length*.35)*4*W[-1][1]*(1-W[-1][1])      # a moving foot is lifted
+        pr['feet'][s] = (T, q, pole)
+    # --- idle, emotion, speech on top
+    hd, nk, ch = np.array(pr['head'], 'f8'), np.array(pr['neck'], 'f8'), np.array(pr['chest'], 'f8'); br = 0.
+    if I:
+        N, t, a, br = I['N'], I['t'], I['a'], I['br']*I['a']; stn = 1-sitw; pr['root'] = pr['root']+Vector((a*.0050*N[0](t*.8)*(stn+.2), 0, 0)); pr['hip'] = (pr['hip'][0], pr['hip'][1]+a*.35*N[2](t)*stn, pr['hip'][2]+a*.5*N[1](t)*stn)
+        ch += (-.9*br+a*.5*N[3](t), a*.45*N[4](t), a*.7*N[1](t+1)); nk += (.5*br+a*.8*N[5](t), a*.5*N[6](t), a*1.1*N[7](t)); hd += (a*1.0*N[5](t+.4), a*.9*N[6](t+.3), a*1.5*N[7](t+.25))
+    hd += eb[0:3]; nk += eb[3:6]; ch[0] += eb[6]; beat = act = 0.
+    if sp is not None: act = sp['act'][fi]; beat = sp['beat'][fi]; br = max(br*(1-.4*act), sp['breath'][fi]*.9); hd += (sp['nod'][fi]*.65, sp['roll'][fi], sp['yaw'][fi]*.6); nk += (sp['nod'][fi]*.45, 0, sp['yaw'][fi]*.5); ch[0] += sp['nod'][fi]*.18
+    hd[0] += lau*2.5; ch[0] += lau*2.2; br = br+eb[11]
+    pr['head'], pr['neck'], pr['chest'] = tuple(hd), tuple(nk), tuple(ch)
+    for s in SIDES: c = pr['clav_'+s]; g = SGN[s]; pr['clav_'+s] = (c[0], c[1]-g*(.8*br+eb[7]+2.2*lau), c[2]-g*eb[8])
+    P.br = br; _torso(P, pr)
+    # --- gaze: head part first, then arms (phone at the ear follows the head)
+    L = _gaze(h, P, m, f, pr, I, eb, act)
+    for s in SIDES:
+        T, q, pole = pr['feet'][s]; D = q.to_matrix(); fwd = D @ Vector((0, -1, 0)); a = P.head('lowerleg01.'+s)-P.head('upperleg01.'+s); po = Vector((pole.x+fwd.x*(1 if abs(pole.x) < 1e-6 else .3), pole.y if pole.z > .1 else fwd.y, pole.z))
+        P.two_bone('upperleg01.'+s, 'lowerleg01.'+s, 'foot.'+s, T, po, rest_hinge=Vector((0, -1, 0)).cross(a.normalized())); P.D['foot.'+s] = D
+        G = None; acc = 0
+        for i, w in Wa:
+            g = _arm_goal(h, P, s, pp[i]['arms'][s], pp[i] | dict(feet=pr['feet'], table=pr['table'])); acc += w; G = g if G is None else (G[0].lerp(g[0], w/acc), G[1].slerp(g[1] if G[1].dot(g[1]) >= 0 else -g[1], w/acc), (G[2]*(1-w/acc)+g[2]*w/acc))
+        if len(Wa) > 1:                                                                                    # hands travel on an arc in front of the body
+            w = Wa[-1][1]; a, b = (_arm_goal(h, P, s, pp[i]['arms'][s], pp[i] | dict(feet=pr['feet'], table=pr['table']))[0] for i in (Wa[-2][0], Wa[-1][0])); G[0].y -= min(.09, (a-b).length*.22)*4*w*(1-w); G[0].x += SGN[s]*min(.03, (a-b).length*.08)*4*w*(1-w)
+        fi_ = sum(w*_fing(pp[i]['arms'][s]) for i, w in Wh); fr_ = sum(w for i, w in Wa if pp[i]['arms'][s].get('space', 'sh') in ('sh', 'chest') and not pp[i]['arms'][s].get('still')); g = SGN[s]; tips = None
+        if beat and fr_ > 0: b_ = beat*fr_*(1. if s == 'R' else .45); G[0].z += .016*b_; G[0].y -= .012*b_; G = (G[0], G[1] @ Quaternion((1, 0, 0), math.radians(-3.5*b_)), G[2])
+        if I and fr_ > 0: G[0].x += .0025*I['N'][8](I['t'])*I['a']*fr_; G[0].z += .002*I['N'][9](I['t'])*I['a']*fr_; fi_[:4] += 2.*I['N'][10](I['t'])*I['a']*fr_
+        ty = sum(w for i, w in Wa if pp[i]['dyn'] == 'tippt')
+        if ty > .5: tips, dx = _typing(f, s); G[0].x += dx*ty; tips = tips*ty
+        gw = _grip_w(m, s, f)
+        for gn, w in gw: fi_ = fi_*(1-w)+_fing(GRIPS[gn])*w
+        _apply_arm(h, P, s, (G[0], G[1], G[2]), fi_, tips)
+    P.C = {}; P._p = {}; _eyes(h, P, L); return P
+def _grip_w(m, s, f):
+    o = []
+    for a in m.att:
+        if a['hand'] != s or not a['fing']: continue
+        w = 1. if a['f'] is None else _ez((f-a['f']+5)/6)
+        if a['u'] is not None: w *= 1-_ez((f-a['u'])/6)
+        if w > 0: o.append((a['grip'], w))
+    return o
+def _typing(f, s):
+    k = f/3.+(.5 if s == 'L' else 0); r = [math.sin(k*(1.7+.37*i)+i*2.1+(1 if s == 'L' else 0)) for i in range(4)]; return np.array([16*max(0, x)**2-5 for x in r]), .008*math.sin(k*.45)
+def _laugh(m, f):
+    v = 0.
+    for i, w in _xfade(m.emo, f, m):
+        if i >= 0 and m.emo[i]['name'] == 'lacht': t = max(0, f-m.emo[i]['f'])/FPS; v += w*m.emo[i]['s']*(.55+.45*math.exp(-t/1.6))*(.5+.5*math.sin(2*math.pi*3.1*t-1.2))*(.75+.25*math.sin(2*math.pi*.43*t))
+    return v
+
+# ================================================================== gaze
+def _ang(d): return math.degrees(math.atan2(d.x, -d.y)), math.degrees(math.asin(max(-1, min(1, d.normalized().z))))
+def _wrap(a): return (a+180) % 360-180
+def _gaze(h, P, m, f, pr, I, eb, act):
+    """turn neck + head towards the target; returns the wanted eye direction per blend state"""
+    D0 = P.Dof('head'); e0 = P.pos('head')+D0 @ h._mo.k['eye']; fw = D0 @ Vector((0, -1, 0)); yh, ph = _ang(fw); yc, pc = _ang(P.Dof('spine01') @ Vector((0, -1, 0)))
+    tilt = {}; ty = tp = 0.
+    for i, w in _xfade([dict(e, bl=max(9, e['bl']*2.6)) for e in m.look], f, m, .8):
+        if i < 0 or m.look[i]['T'] is None: continue
+        e = m.look[i]; y, p = _ang(e['T']-e0); dy = _wrap(y-yh); dp = p-ph; hs = e['head']; need = max(0., abs(dy)-24)                  # the eyes stay inside a comfortable cone
+        sy = math.copysign(max(abs(dy)*hs, need), dy); sp_ = dp*hs*.8; sy = max(-68-_wrap(yh-yc), min(68-_wrap(yh-yc), sy)); sp_ = max(-34, min(26, sp_)); ty += w*sy; tp += w*sp_
+    if ty or tp:
+        for n, k in (('neck01', .14), ('neck02', .16), ('neck03', .18), ('head', .52)): P.local[n] = P.local[n] @ _eul((-tp*k, 0, 0)); 
+        nk = P.Dof('spine01'); up = Vector((0, 0, 1)); acc = Matrix.Identity(3)
+        for n, k in (('neck01', .16), ('neck02', .17), ('neck03', .19), ('head', .48)): P.local[n] = Matrix.Rotation(math.radians(ty*k), 3, 'Z') @ P.local[n]
+        P.flush()
+    return dict(m=m, f=f, I=I, eb=eb, act=act)
+def _eyes(h, P, L):
+    m, f, I = L['m'], L['f'], L['I']; D = P.Dof('head'); fw0 = D @ Vector((0, -1, 0)); base = None; W = _xfade(m.look, f, m, 0., 1.); act = [(i, w) for i, w in W]; pit = 0
+    for s in SIDES:
+        n = 'eye.'+s; o = P.pos(n); d = None; acc = 0; lk = 0.
+        for i, w in act:
+            if i < 0 or m.look[i]['T'] is None:
+                b = h.spec['pose'].get('eyes', (0, 0)) if i < 0 and not m.look and not h._mo.pose else (0, 0); v = D @ (_eul((b[0], 0, b[1])) @ Vector((0, -1, 0)))
+            else: v = (m.look[i]['T']-o).normalized(); lk += w
+            acc += w; d = v if d is None else d.slerp(v, w/acc) if d.angle(v) > 1e-4 else v
+        l = D.transposed() @ d; y, p = _ang(l); y += L['eb'][9]*(1-.75*lk); p += L['eb'][10]*(1-.75*lk)
+        if I: y += I['sac'][0]*(1.5-.7*lk)*I['a']; p += I['sac'][1]*(.8-.3*lk)*I['a']
+        y = 30*math.tanh(y/30) if abs(y) > 18 else y; p = max(-26, min(20, p)); r = _eul((-p, 0, 0)); P.local[n] = Matrix.Rotation(math.radians(y), 3, 'Z') @ r; P.D.pop(n, None)
+        for bn, k in (('orbicularis03.'+s, .55), ('orbicularis04.'+s, .28)):
+            if bn in P.hd: P.local[bn] = _eul((-p*k, 0, 0))
+    P.C = {}; P._p = {}
+
+# ================================================================== face
+def _face(h, frames, sp, gz):
+    m = h._mo; n = len(frames); bk = getattr(h, 'spec', {}).get('expression', {}) or {}; ch = {u: np.zeros(n) for u in F.CHANNELS}; age = getattr(h, 'spec', {}).get('age', 30); I = m.idle[0] if m.idle else None
+    for j, f in enumerate(frames):
+        a = sp['act'][j]; lau = _laugh(m, f); nz = 1+(.05*I['N'][11](f/FPS) if I and 'N' in I else 0)
+        for i, w in _xfade(m.emo, f, m):
+            if i < 0: T = bk; k = 1.
+            else: e = m.emo[i]; T = _emo_target(bk, e['name'], e['s'], nz)
+            for u, v in T.items(): ch[u][j] += w*v
+        if lau: ch['mouth-open'][j] += .10*lau; ch['eye-left-slit'][j] += .12*lau; ch['eye-right-slit'][j] += .12*lau
+    act, cl = sp['act'], sp['close']; keep = {'mouth-corner-puller': .52, 'mouth-depression': .55, 'mouth-retraction': .55, 'mouth-upward-retraction': .45, 'mouth-elevation': .45, 'mouth-compression': .15}
+    for u in ch:
+        if u.startswith('mouth'): v = ch[u]*(1-act*(1-keep.get(u, .10))); v = v*(1-cl) if u in ('mouth-open', 'mouth-parling', 'mouth-depression-retraction', 'mouth-upward-retraction', 'mouth-elevation', 'mouth-part-later', 'mouth-protusion') else v; ch[u] = v
+        if u in sp['ch']: ch[u] = ch[u]+sp['ch'][u]
+    for s in ('left', 'right'):
+        ch[f'eyebrows-{s}-up'] += .55*sp['brow']; ch[f'eyebrows-{s}-inner-up'] += .25*sp['brow']
+    bl = np.zeros(n); fr = np.asarray(frames, 'f8')
+    for b in _blinks(h, frames, sp, gz):
+        x = fr-b; bl = np.maximum(bl, np.interp(x, [-.6, 1, 2, 3, 4, 5, 6.5, 8], [0, .62, 1, 1, .72, .38, .10, 0]))
+    for s in ('left', 'right'):
+        c = f'eye-{s}-closure'; ch[c] = np.clip(ch[c], 0, .9)*(1-bl)+.95*bl; ch[f'eye-{s}-opened-up'] *= 1-bl; ch[f'eye-{s}-slit'] *= 1-.55*bl
+    for u, v in bk.items(): ch[u] = ch[u]-v
+    return ch
+def _emo_target(bk, name, s, nz=1.):
+    """absolute unit weights: the personal resting face fades out, the emotion fades in"""
+    T = {}; E = EMO[name]; g = E.get('_keep', .25)
+    for u, v in bk.items(): k = g if u.startswith('mouth') else .45 if u.startswith('eye-') else E.get('_brow', .5); T[u] = v*(1-min(1, s)*(1-k))
+    for u, v in E.items():
+        if u[0] == '_': continue
+        T[u] = T.get(u, 0)+v*s*nz
+    return T
+def _blinks(h, frames, sp, gz):
+    m = h._mo; o = []
+    if m.idle and m.idle[0]['bl']:
+        e = m.idle[0]; rng = np.random.default_rng(e['seed']*101+7); f = e['f0']+rng.uniform(.5, 2.)*FPS
+        while f < e['f1']-6:
+            q = [i for i, w in _xfade(m.emo, f, m) if w > .5 and i >= 0]; nm = m.emo[q[0]]['name'] if q else ''; k = EMO.get(nm, {}).get('_blink', 1.); o.append(round(f)); f += rng.gamma(4., .85)*FPS/k
+            if rng.random() < .10: o.append(round(o[-1]+9))
+        o += [b for b in sp['blinks'] if e['f0'] < b < e['f1']-6]
+    o += gz; o.sort(); r = []
+    for b in o:
+        if not r or b-r[-1] >= 9: r.append(b)
+    sh = [e['f'] for e in m.emo if e['name'] in ('geschockt', 'aengstlich')]                                    # eyes stay wide right after a shock
+    return [b for b in r if not any(-2 <= b-x < 26 for x in sh)]
+
+# ================================================================== bake
+def _range(m):
+    a = min([1]+[e['f'] for e in m.pose+m.emo+m.look]+[e['f0'] for e in m.idle]); z = [a+1]
+    z += [e['f']+int(e['bl']*1.3)+4 for e in m.pose]+[e['f']+int(e['bl']*2)+4 for e in m.emo]+[e['f']+int(max(9, e['bl']*2.6))+4 for e in m.look]+[e['f1'] for e in m.idle]+[x[k]+8 for x in m.att for k in 'fu' if x[k] is not None]
+    z += [int(t['words'][-1]['end']*t['fps'])+30 for t in m.talk]
+    if m.idle: z = [max(a+1, m.idle[0]['f1'])]+[x for x in z]
+    return a, max(z)
+def bake(h, step=1):
+    """write all F-curves from the recorded events (called automatically)"""
+    m = _mo(h); a, b = _range(m); frames = list(range(a, b+1, step)); sp = _speech(h, frames); rig = h.rig; names = None; Q = {}; L = []; SC = []
+    for j, f in enumerate(frames):
+        P = _solve(h, f, sp, j)
+        if names is None: names = _written(h, P); B = {n: rig.data.bones[n].matrix_local.to_3x3() for n in names}; Bt = {n: B[n].transposed() for n in names}
+        for n in names: R = P.parentD(n).transposed() @ P.Dof(n); Q.setdefault(n, []).append((Bt[n] @ R @ B[n]).to_quaternion())
+        L.append(rig.data.bones['root'].matrix_local.to_3x3().transposed() @ P.root_loc); SC.append(P.br)
+    pb = rig.pose.bones
+    for n in names:
+        q = np.array([tuple(x) for x in Q[n]]); d = np.sign((q[1:]*q[:-1]).sum(1)); d[d == 0] = 1; q[1:] *= np.cumprod(d)[:, None]; q *= np.sign(q[0, 0]) or 1; pb[n].rotation_mode = 'QUATERNION'
+        for c in range(4): F.put(rig, f'pose.bones["{n}"].rotation_quaternion', c, frames, q[:, c], 1e-6)
+    L = np.array([tuple(x) for x in L]); pb['eye.L'].location = pb['eye.R'].location = (0, 0, 0)
+    for c in range(3):
+        F.put(rig, 'pose.bones["root"].location', c, frames, L[:, c], 1e-6)
+    br = np.array(SC)
+    for n, k in (('spine01', .010), ('spine02', .007)):
+        for c in rig.data.bones[n].children: c.inherit_scale = 'NONE'
+        for c, q in ((0, k), (1, 0), (2, 1.8*k)): F.put(rig, f'pose.bones["{n}"].scale', c, frames, 1+q*br, 1e-6)
+    gz = []
+    for i, e in enumerate(m.look):                                                                        # large gaze shifts come with a blink
+        if i and e['f'] > _start(m) and m.look[i-1]['T'] is not None and e['T'] is not None:
+            o = Vector((0, 0, h.rig.data.bones['eye.L'].head_local.z))
+            if math.degrees((m.look[i-1]['T']-o).angle(e['T']-o)) > 22 and i % 2: gz.append(e['f'])
+    F.write(h, frames, _face(h, frames, sp, gz)); h.rig['motion_range'] = (a, b)
+    for s in SIDES: _empty(h, s, any(not _params(h, i)['arms'][s].get('raw') for i in range(len(m.pose))) or any(x['hand'] == s and x['f'] is None for x in m.att))
+    f = bpy.context.scene.frame_current; bpy.context.scene.frame_set(f); return a, b
+def _written(h, P):
+    k = ('root', 'spine', 'neck', 'clavicle', 'upperarm', 'lowerarm', 'wrist', 'finger', 'upperleg01', 'lowerleg01', 'foot', 'eye', 'orbicularis'); return [n for n in P.order if n.startswith(k) or n == 'head']

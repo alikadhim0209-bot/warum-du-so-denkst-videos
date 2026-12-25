@@ -1,0 +1,80 @@
+"""Data for motion.py.  Arm specs are written for either hand: x = outwards (away from the body's middle), y = backwards (front is negative), z = up.  Metres for a 1.70 m person, scaled by arm length.
+at = centre of the palm (pt='wrist': wrist joint) in the given space: sh (shoulder joint), chest (between the shoulders, turns with the chest), head (skull joint, turns with the head), hip (hip joint),
+thigh (knee, y runs along the thigh towards the hip), table (table top in front of the body).  dir = finger direction, palm = where the palm looks, pole = where the elbow points."""
+def _h(curl, thumb=(8, 12, 14), tin=10, joints=(1., 1.25, .8), spread=0): return dict(curl=curl, thumb=thumb, thumb_in=tin, joints=joints, spread=spread)
+RELAX = _h((14, 20, 26, 32)); FLAT = _h((5, 6, 8, 11), (4, 5, 6), 6, (1, 1, .8), 1.5); POINT = _h((4, 68, 74, 76), (18, 26, 30), 30, (.95, 1.25, .8)); FIST = _h((66, 70, 72, 74), (18, 26, 30), 30)
+OPEN = _h((9, 13, 17, 22), (4, 6, 8), 0, (1, 1.2, .8), 3.)
+HANDS = dict(
+ relaxed=RELAX, flat=FLAT, point=POINT, fist=FIST, open=OPEN,
+ haengt=dict(space='sh', at=(.085, -.090, -.545), dir=(-.02, -.26, -1), palm=(-1, .10, 0), pole=(.35, 1, 0), **RELAX),
+ schoss=dict(space='thigh', at=(-.015, .150, .078), dir=(-.42, -.90, -.05), palm=(.05, 0, -1), pole=(.8, .7, -.2), **_h((13, 16, 20, 25), (6, 8, 10), 8)),
+)
+_lap2 = dict(HANDS['schoss'], at=(-.020, .165, .078), dir=(-.50, -.86, -.05))
+DEFAULT_SIT = dict(hip_pitch=-9, hip_yaw=0, chest=(3, 0, 0), neck=(3, 0, 0), head=(-1, 0, 0), eyes=(0, 0), foot_L=(.125, .015, 7), foot_R=(-.115, -.035, -9), clav_L=(0, 3, 0), clav_R=(0, -3, 0), arm_L=HANDS['schoss'], arm_R=_lap2)
+POSES = {
+ 'steht': dict(),
+ 'steht_frei': dict(arm_L='haengt', arm_R='haengt'),
+ 'sitzt': dict(),
+ 'steht_arme_verschraenkt': dict(chest=(-1.5, 0, 0), clav=(0, 1, -5),
+   arm_R=dict(space='chest', at=(-.085, -.190, -.215), coat=(0, -.012, 0), dir=(-.92, .22, .34), palm=(.10, 1, .05), pole=(.9, .0, -.75), still=1, **_h((16, 18, 22, 26), (8, 10, 12), 6)),
+   arm_L=dict(space='chest', at=(-.075, -.135, -.255), coat=(0, -.010, 0), dir=(-.98, .16, .02), palm=(.05, 1, .1), pole=(.9, .0, -.75), still=1, **_h((20, 24, 28, 32), (8, 10, 12), 10))),
+ 'steht_hand_huefte': dict(chest=(0, 1.5, 0), arm_R=dict(space='hip', at=(.082, -.020, .120), coat=(.030, -.005, .01), dir=(-.22, -.80, -.52), palm=(-1, .10, -.12), pole=(1, .55, .05), **_h((16, 22, 28, 34), (4, 6, 8), -8))),
+ 'telefon_ohr': dict(head=(0, -3, 0), arm_R=dict(space='head', at=(.112, -.050, -.030), dir=(-.10, .32, .92), palm=(-1, -.16, .02), pole=(.55, -.35, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
+ 'handy_schauen': dict(head=(9, 0, -2), neck=(8, 0, -2), chest=(2, 0, 0), arm_R=dict(space='sh', at=(-.075, -.300, -.165), dir=(-.40, -.52, .62), palm=(-.12, .74, .62), pole=(.55, .55, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
+ 'papier_lesen': dict(head=(9, 0, 0), neck=(8, 0, 0), chest=(2, 0, 0), arms=dict(space='sh', at=(-.060, -.330, -.175), dir=(-.42, -.62, .55), palm=(-.70, .35, .52), pole=(.65, .45, -1), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7)))),
+ 'reicht': dict(chest=(5, 0, 5), arm_R=dict(space='sh', at=(-.075, -.445, -.185), dir=(-.12, -.98, .12), palm=(-.62, .05, .78), pole=(.45, .6, -1), **_h((34, 38, 42, 46), (12, 14, 14), 24, (.8, 1.05, .7)))),
+ 'zeigt': dict(chest=(3, 0, 6), arm_R=dict(space='sh', at=(-.035, -.490, -.050), dir=(-.10, -1, .04), palm=(-.55, .0, -.84), pole=(.55, .35, -1), **POINT)),
+ 'hand_offen': dict(chest=(3, 0, 3), arm_R=dict(space='sh', at=(.005, -.365, -.255), dir=(.02, -.97, .10), palm=(-.30, .12, .95), pole=(.40, .6, -1), **OPEN)),
+ 'haende_tisch': dict(chest=(4, 0, 0), arms=dict(space='table', at=(.075, -.385, .030), dir=(-.62, -.78, -.03), palm=(-.10, 0, -1), pole=(.9, .45, -.4), **_h((14, 18, 22, 26), (6, 8, 10), 8))),
+ 'tippt': dict(chest=(5, 0, 0), neck=(5, 0, 0), head=(4, 0, 0), dyn='tippt', arms=dict(space='table', at=(.075, -.375, .062), dir=(-.24, -.96, -.14), palm=(-.10, .05, -1), pole=(.8, .55, -.6), **_h((22, 25, 26, 25), (8, 10, 12), 10, (.7, 1.2, .8)))),
+ 'trinkt': dict(head=(-7, 0, 0), neck=(-2, 0, 0), arm_R=dict(space='head', at=(.052, -.148, -.068), dir=(-.42, -.62, .42), palm=(-.88, -.10, -.28), pole=(.75, .05, -1), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8)))),
+ 'hand_mund': dict(chest=(-3, 0, 0), head=(2, 0, 0), arm_R=dict(space='head', at=(.030, -.150, -.080), dir=(-.62, .20, .72), palm=(-.10, 1, .12), pole=(.6, .0, -1), **_h((12, 14, 18, 24), (6, 10, 12), 4))),
+ 'achselzucken': dict(chest=(-1, 0, 0), head=(-1, 7, 0), neck=(2, 0, 0), clav=(0, -9, -3), arms=dict(space='sh', at=(.125, -.265, -.235), dir=(.58, -.78, .12), palm=(.05, -.10, 1), pole=(.35, .7, -1), **OPEN)),
+ 'abwehr': dict(chest=(-5, 0, 0), head=(-2, 0, 0), arms=dict(space='sh', at=(.005, -.345, -.090), dir=(-.06, -.22, 1), palm=(-.08, -1, -.18), pole=(.65, .3, -1), **OPEN)),
+ 'klingelt': dict(chest=(3, 0, 7), arm_R=dict(space='sh', at=(-.060, -.440, -.070), dir=(-.10, -.99, .10), palm=(-.35, .0, -.94), pole=(.6, .35, -1), **POINT)),
+}
+ALIAS = {'telefon': 'telefon_ohr', 'handy': 'handy_schauen', 'arme_verschraenkt': 'steht_arme_verschraenkt', 'hand_huefte': 'steht_hand_huefte', 'papier': 'papier_lesen'}
+# grips: finger shape plus where the prop sits in the hand: at / up / front in hand axes (fingers, palm normal, thumb side)
+GRIPS = {
+ 'phone': dict(at=(.012, .018, .005), up=(.62, 0, .78), front=(0, 1, 0), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7))),
+ 'papier': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))),
+ 'tasse': dict(at=(.010, .040, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
+ 'karte': dict(at=(.050, .020, .035), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),
+ 'klein': dict(at=(.052, .026, .030), up=(.4, 0, 1), front=(0, 1, 0), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
+ 'tuete': dict(at=(.020, .024, .0), up=(-1, 0, 0), front=(0, 1, 0), **_h((62, 66, 70, 74), (16, 20, 26), 22, (.75, 1.35, .75))),
+}
+# ---------------------------------------------------------------- emotions
+_U = {'puller': 'mouth-corner-puller', 'depr': 'mouth-depression', 'dr': 'mouth-depression-retraction', 'ur': 'mouth-upward-retraction', 'el': 'mouth-elevation', 'cp': 'mouth-compression', 'op': 'mouth-open', 'pa': 'mouth-parling', 'rt': 'mouth-retraction', 'pl': 'mouth-part-later', 'pu': 'mouth-pursing', 'ev': 'mouth-eversion', 'pr': 'mouth-protusion', 'plat': 'neck-platysma', 'ncomp': 'nose-compression', 'ndep': 'nose-depression',
+      'pullerx': None}
+_B = {'down': 'eyebrows-{}-down', 'ext': 'eyebrows-{}-extern-up', 'inn': 'eyebrows-{}-inner-up', 'up': 'eyebrows-{}-up', 'clo': 'eye-{}-closure', 'wide': 'eye-{}-opened-up', 'slit': 'eye-{}-slit', 'nel': 'nose-{}-elevation', 'ndil': 'nose-{}-dilatation'}
+def _e(_keep=.25, _brow=.5, _blink=1., **k):
+    o = dict(_keep=_keep, _brow=_brow, _blink=_blink)
+    for a, v in k.items():
+        if a in _B: l, r = v if isinstance(v, tuple) else (v, v*.92); o[_B[a].format('left')] = l; o[_B[a].format('right')] = r
+        else: o[_U[a]] = v
+    return o
+EMO = {
+ 'neutral': _e(),
+ 'freundlich': _e(puller=.55, rt=.10, slit=.16, inn=.12, pa=.10),
+ 'strahlt': _e(puller=.52, ur=.42, dr=.22, el=.18, pa=.25, slit=.34, up=.16, inn=.12, rt=.10),
+ 'lacht': _e(puller=.50, ur=.45, dr=.12, el=.15, op=.17, slit=.50, clo=.08, nel=.10, inn=.12, _blink=.8),
+ 'schmunzelt': _e(puller=.42, cp=.28, slit=.20, up=(.05, .22), _keep=.2),
+ 'besorgt': _e(inn=.95, down=.18, up=.08, depr=.17, cp=.10, pa=.10, slit=.06, _brow=.2, _keep=.05),
+ 'aengstlich': _e(inn=.85, up=.35, wide=.55, rt=.30, pa=.45, op=.045, depr=.18, plat=.25, _keep=0, _brow=.2, _blink=1.7),
+ 'geschockt': _e(up=.80, inn=.70, ext=.10, wide=.85, op=.23, pa=.35, el=.12, _keep=0, _brow=.1, _blink=.5),
+ 'wuetend': _e(down=1., slit=.42, cp=.35, ndil=.55, nel=.18, depr=.25, _keep=0, _brow=0, _blink=.6),
+ 'genervt': _e(up=(.10, .28), clo=.24, slit=.10, cp=.32, depr=.22, rt=.25, _keep=0, _brow=.1, _blink=.9),
+ 'ueberheblich': _e(up=(.12, .50), clo=.20, puller=.18, depr=.18, el=.05, cp=.12, _keep=.1, _brow=.1, _blink=.6),
+ 'traurig': _e(inn=1.05, depr=.34, clo=.16, down=.05, cp=.05, el=.03, _keep=0, _brow=.1, _blink=.9),
+ 'geruehrt': _e(inn=.75, puller=.40, cp=.22, slit=.24, clo=.05, depr=.10, _keep=.1, _brow=.2, _blink=1.6),
+ 'misstrauisch': _e(down=(.62, .30), up=(.0, .22), slit=(.55, .42), cp=.14, depr=.14, _keep=0, _brow=.1, _blink=.6),
+ 'verlegen': _e(puller=.40, cp=.38, inn=.42, slit=.10, clo=.08, rt=.12, _keep=.1, _brow=.3, _blink=1.7),
+ 'erleichtert': _e(puller=.40, pa=.40, op=.05, inn=.35, up=.12, clo=.14, slit=.08, _keep=.15, _brow=.3),
+}
+# head xyz, neck xyz (degrees, x = down), chest forward, shoulders up, shoulders forward, eyes yaw, eyes pitch, extra breath
+EMO_BODY = {
+ 'freundlich': (0, 1.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 'strahlt': (-2, 2, 0, -1, 0, 0, -1, 1, 0, 0, 0, .15), 'lacht': (-4, 2, 0, -1, 0, 0, 1, 2, 0, 0, 0, .3), 'schmunzelt': (1, 2.5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+ 'besorgt': (2, 2.5, 0, 2, 0, 0, 1.5, 1, 1, 0, 0, 0), 'aengstlich': (-1, 0, 0, -3, 0, 0, -2, 5, 3, 0, 0, .3), 'geschockt': (-3, 0, 0, -4, 0, 0, -3, 4, 0, 0, 0, .7), 'wuetend': (4, 0, 0, 3, 0, 0, 3, 1.5, 1, 0, 0, .3),
+ 'genervt': (-2, -3, 2, 0, 0, 0, 0, -1, 0, 5, 4, 0), 'ueberheblich': (-5, -2, 1, -2, 0, 0, -2.5, 0, -3, 0, -3, 0), 'traurig': (5, 2, 0, 5, 0, 0, 3.5, -2.5, 3, 0, -7, 0), 'geruehrt': (0, 4, 0, 2, 0, 0, 0, 1.5, 1, 0, 0, .15),
+ 'misstrauisch': (2, -2.5, 5, 0, 0, 0, -1.5, 0, 0, -5, 0, 0), 'verlegen': (6, 3, 3, 4, 0, 0, 2, 2, 3, 6, -9, 0), 'erleichtert': (-2, 2, 0, -2, 0, 0, 0, -3.5, -1, 0, 0, -.2),
+}
