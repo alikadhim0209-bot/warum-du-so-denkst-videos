@@ -1,0 +1,29 @@
+# glocke: Abnahme (Commit 17bc561)
+
+Beide Prüfer: senden / senden. Zeiten in Sekunden.
+
+## Verständlichkeit
+
+- mittel, **22.3–24.2 s:** "Ich bekomme keine Luft" läuft über Antons Bild, und sein Mund steht dabei offen. Ohne Ton wirkt es, als bekäme Anton keine Luft. Nur die leicht grünliche Schrift zeigt, dass es die Stimme aus dem Grab ist. *Behebung:* Das Bild mit dem Rohr bis zum Ende des Satzes stehen lassen und erst danach auf Anton schneiden. Oder Antons Mund in dieser Einstellung geschlossen halten.
+- mittel, **45–60.5 s:** Bei 45 s kommt ein Finger aus dem Rohr, bei 55 s ist der Sarg darunter leer. Der Tote taucht später draußen hinter Anton auf. Man fragt sich, wie er herausgekommen ist oder ob er je darin lag. *Behebung:* Beim leeren Sarg für etwa eine Sekunde die Glocke oben kräftig läuten lassen und Anton hochschauen lassen. Dann ist klar: Er ist nicht unten, sondern oben.
+- klein, **87.3–88.4 s:** "Danke fürs Graben" ist mit gut einer Sekunde sehr kurz für den wichtigsten Satz. Man kann ihn auch so verstehen, dass Anton den Toten befreit hat, statt sein eigenes Grab geschaufelt zu haben. *Behebung:* Das Bild etwa eine halbe bis ganze Sekunde länger stehen lassen. Noch klarer wäre der Satz "Danke fürs Graben. Es ist deins."
+- klein, **91.9–93.6 s:** Nach dem Griff kommt knapp eine Sekunde Schwarz, dann ist das Grab schon zu. Dass Anton jetzt darin liegt, muss man sich aus Funkgerät und Glocke erschließen. *Behebung:* Im Schwarz einen Sargdeckel zuschlagen und Erde darauf fallen lassen, dazu ganz leise und dumpf Antons "Hilfe".
+- klein, **93.8–97 s:** Die Schrift "Hättest du gegraben?" verdeckt das Funkgerät auf der Erde teilweise. Das ist aber der Beweis, dass Anton hier liegt. *Behebung:* Die Schrift etwas tiefer auf die dunkle Erde setzen oder das Funkgerät weiter nach links unten legen.
+- klein, **61.2–75.3 s:** Erst ruft Uwe entsetzt "Nicht graben", dann fragt er ganz ruhig nach Stein und Datum. Es bleibt unklar, ob er mit drinsteckt oder sich nur bestätigen lässt, was er fürchtet. *Behebung:* Uwe bei "Und das Datum?" sichtbar erschrocken zeigen, mit weiten Augen und Zögern. Soll er schuldig sein, stattdessen sein leises Lächeln länger halten.
+- klein, **37–38.4 s:** Das Buch sagt "12 FREI", aber auf dem Grab steht ein alter, bemooster Stein mit "Hier ruht". "Noch nicht" ist als Untertitel nur etwa eine halbe Sekunde zu lesen, und der Finger verdeckt teils das Wort FREI. *Behebung:* Das Bild etwa eine halbe Sekunde länger halten und den Finger unter die Zeile legen, sodass FREI ganz zu lesen ist.
+- klein, **50.3–51 s:** Der Sarg erscheint beim Freiwischen als sauberer runder Fleck in der Erde und ist einen Moment später fast ganz frei. Das sieht nach Trick aus. *Behebung:* Den Rand des Flecks unregelmäßig machen oder ein paar Bilder früher auf den freigelegten Sarg schneiden.
+- klein, **19–80 s:** Das Funkgerät zeigt am Anfang und nach dem Ausheben des ganzen Grabes dieselbe Uhrzeit, 23:51. Das bemerken nur genaue Zuschauer. *Behebung:* Am Stein eine spätere Zeit vor Mitternacht zeigen, zum Beispiel 23:59. Am Anfang dafür eine frühere Uhrzeit nehmen, etwa 22:10.
+
+## Bild
+
+- mittel, **30.25–42.9 s:** Der linke Unterarm versinkt beim Graben mehrmals kurz in der Jacke (vergrößert gesehen bei 30,35, 33,8, 38,8, 40,75 und 42,75 s). Die Hand am Spatengriff sitzt dann ohne Arm vor der Brust, bei 33,8 s schwebt dazu ein Stück blaue Manschette allein. *Behebung:* Griff und Ellbogen am oberen Punkt der Bewegung weiter nach vorn setzen, damit der Unterarm immer vor dem Körper bleibt.
+- mittel, **85.25–87.3 s:** Anton und der Läuter stecken in der vorderen Kante der Grube. Jackensaum und Hosenbein enden rund auf der Erde, beide wirken unten abgeschnitten. *Behebung:* Figuren weiter in die Grube zurücksetzen oder den vorderen Rand höher ziehen, sodass er sie sauber verdeckt.
+- mittel, **45–46.75 s:** Der Finger aus dem Rohr sieht aus wie ein weißes Plastikrohr mit Gelenkringen, der Nagel sitzt wie ein Plättchen an der Spitze. *Behebung:* Leichenfarbe und Erde auf die Haut, Gelenke glatt verbinden, Nagel fest auf die Oberseite setzen.
+- klein, **90.4–91.9 s:** Die Hand des Läuters hängt schlaff wie ein Handschuh über der Schulter, nur zwei bis drei Finger sind zu sehen. Sie packt nicht zu. *Behebung:* Finger spreizen und in die Jacke krallen lassen.
+- klein, **85.25–87.3 s:** Die Hand des Läuters ist flach ausgestreckt, die Glockenschnur läuft hindurch, ohne gehalten zu werden. *Behebung:* Finger um die Schnur schließen.
+- klein, **88.5–89.6 s:** Der Arm des Läuters ist stark geknickt und wirkt gummiartig, der Hinterkopf ist hell und fast kahl. Das nimmt dem Griff etwas Schrecken. *Behebung:* Arm gerader führen, Hinterkopf und Arm dunkler und schmutziger machen.
+- klein, **11.6–14.6 s:** Die Schnurwicklung schneidet zackig durch den toten Finger. Beim Zucken um 14 s wird der Finger kurz zu einem Stummel. *Behebung:* Wicklung etwas weiter außen um den Finger legen und den Finger weniger stark zur Kamera beugen.
+- klein, **3–26.8 s:** In den Bildern mit dem Funkgerät in der Hand (3 bis 6 s und 24,3 bis 26,8 s) wird es nur mit den Fingerspitzen unten berührt, nicht richtig gehalten. *Behebung:* Finger um das Gehäuse schließen.
+- klein, **47–61 s:** Ein kleines blaues Stück Kragen ragt durch die Schulter der Jacke, am Hals ist teils eine Lücke zu sehen. Auch bei 81,5 bis 85 s sichtbar. *Behebung:* Kragen unter die Jacke schieben und die Lücke am Hals schließen.
+- klein, **3–97 s:** Die Uhr am Funkgerät zeigt durchgehend 23:51, auch nachdem das ganze Grab ausgehoben ist. *Behebung:* Uhrzeit nach dem Graben vorrücken, zum Beispiel auf 23:58.
+- klein, **81.54–81.67 s:** Der Untertitel "Heute." bleibt drei Bilder in die nächste Einstellung stehen und liegt dort am Kinn. Ebenso bleibt "Danke fürs Graben." bei 88,5 s kurz stehen. *Behebung:* Untertitel genau am Schnitt enden lassen.
