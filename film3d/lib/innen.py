@@ -68,9 +68,10 @@ def tiles(name, col, w, h, grout=(.55, .53, .5), rough=.12, vary=.22, wall=True,
     hh = n.m('ADD', n.ramp(d, 0, gw*3), n.m('ADD', n.m('MULTIPLY', til, tilt*4), n.m('MULTIPLY', n.noise(ps, 18, 2), .35))); finish(n, P(n, Base_Color=n.mix(g, gc, c), Roughness=n.m('ADD', n.m('MULTIPLY', n.m('SUBTRACT', 1, g), .5), n.ramp(w1, .3, .7, rough, rough+.12)), Normal=n.bump(hh, .0014, .8))); return m
 def emit(name, col, k, cam=1.):
     m, n = new_mat('i_'+name); e = n('ShaderNodeEmission', None, Color=col if hasattr(col, '__len__') else wb(col), Strength=k); finish(n, e); m.cycles.emission_sampling = 'NONE'; return m
-def picture(name, path, k=0., rough=.35, tint=(1, 1, 1), gloss=.5):
+def picture(name, path, k=0., rough=.35, tint=(1, 1, 1), gloss=.5, haze=0.):
     """image on UV 0..1; k = own glow (screens, view outside)"""
     m, n = new_mat('i_'+name); c = n.mix(1, n.img(os.path.abspath(path), uvn(n), ext='EXTEND'), tint, 'MULTIPLY')
+    if haze: c = n.mix(haze, c, (.62, .66, .70))
     if k > 0: e = n('ShaderNodeEmission', None, Color=c, Strength=k); finish(n, e); m.cycles.emission_sampling = 'NONE'
     else: finish(n, P(n, Base_Color=c, Roughness=rough, Specular_IOR_Level=gloss))
     return m
@@ -83,7 +84,7 @@ def base_materials(warm=1.):
     m, n = new_mat('i_vcol'); c = n('ShaderNodeAttribute', dict(attribute_name='glow')).outputs[0]; ps = posn(n); finish(n, P(n, Base_Color=n.mix(n.m('MULTIPLY', n.ramp(n.noise(ps, 30, 4, .7), .45, .7), .25), c, n.mix(1, c, (.65, .6, .55), 'MULTIPLY')), Roughness=.55, Normal=n.bump(n.noise(ps, 400, 2), .0003, .3))); M['vcol'] = m     # colour from MB glow=
     m, n = new_mat('i_papier'); finish(n, P(n, Base_Color=n.mix(n.ramp(n.noise(n.scale(posn(n), (1, 1, 1)), 300, 1), .4, .6), srgb('#e3d8bf'), srgb('#cfc2a5')), Roughness=.9)); M['papier'] = m
     m, n = new_mat('i_glas'); fr = n('ShaderNodeFresnel', None, IOR=1.5).outputs[0]; lp = n('ShaderNodeLightPath'); s = n('ShaderNodeMixShader', None, _0=n.m('MULTIPLY', n.m('MULTIPLY', fr, 1.3, clamp=True), n.m('SUBTRACT', 1, lp.outputs['Is Shadow Ray'])), _1=n('ShaderNodeBsdfTransparent', None, Color=(.95, .97, .96)), _2=n('ShaderNodeBsdfGlossy', None, Roughness=.01, Normal=n.bump(n.noise(posn(n), 3, 2), .002, .35))); finish(n, s); M['glas'] = m
-    m, n = new_mat('i_trinkglas'); lp = n('ShaderNodeLightPath'); lw = n('ShaderNodeLayerWeight', None, Blend=.25).outputs[1]; s = n('ShaderNodeMixShader', None, _0=n.ramp(lw, .2, 1., .06, .75), _1=n('ShaderNodeBsdfTransparent', None, Color=(.93, .96, .95)), _2=n('ShaderNodeBsdfGlossy', None, Roughness=.02)); finish(n, n('ShaderNodeMixShader', None, _0=lp.outputs['Is Shadow Ray'], _1=s, _2=n('ShaderNodeBsdfTransparent', None, Color=(.85, .88, .87)))); M['trinkglas'] = m
+    m, n = new_mat('i_trinkglas'); lp = n('ShaderNodeLightPath'); lw = n('ShaderNodeLayerWeight', None, Blend=.25).outputs[1]; s = n('ShaderNodeMixShader', None, _0=n.ramp(lw, .35, 1., .04, .55), _1=n('ShaderNodeBsdfTransparent', None, Color=(.975, .985, .98)), _2=n('ShaderNodeBsdfGlossy', None, Roughness=.02)); finish(n, n('ShaderNodeMixShader', None, _0=lp.outputs['Is Shadow Ray'], _1=s, _2=n('ShaderNodeBsdfTransparent', None, Color=(.85, .88, .87)))); M['trinkglas'] = m
     m, n = new_mat('i_spiegel'); finish(n, n('ShaderNodeBsdfGlossy', None, Color=(.86, .88, .87), Roughness=.015)); M['spiegel'] = m
     m, n = new_mat('i_ofenglas'); finish(n, P(n, Base_Color=(.008, .008, .009), Roughness=.06, Coat_Weight=.5)); M['ofenglas'] = m
     return M
@@ -190,8 +191,8 @@ def door(b, M, w, h, mat, leaf_mat=None, ang=0., panels=((.12, .80), (.92, 1.86)
     """door in an opening x -w/2..w/2; ang = opening angle in degrees (swings to +y, away from the viewer side)"""
     f = M[mat]; lm = M[leaf_mat or mat]
     if frame:
-        for s in (-1, 1): b.box((s*(w/2+.035), -.012, h/2+.035), (.09, .024, h+.07), f, bevel=.006); b.box((s*(w/2-.012), th/2, h/2), (.024, th, h), f)
-        b.box((0, -.012, h+.045), (w+.16, .026, .09), f, bevel=.006); b.box((0, th/2, h-.012), (w, th, .024), f)
+        for s in (-1, 1): b.box((s*(w/2+.035), -.012, h/2), (.09, .024, h), f, bevel=.003); b.box((s*(w/2-.012), th/2, (h-.024)/2), (.024, th-.002, h-.024), f, bevel=.001)
+        b.box((0, -.0125, h+.045), (w+.18, .027, .092), f, bevel=.005); b.box((0, th/2, h-.012), (w-.001, th-.002, .024), f, bevel=.001)
     R = rz(math.radians(-ang*hinge)); O = np.array([hinge*(w/2-.026), y+.03, 0]); lw = w-.052; q = lambda x, yy, z: O+R @ np.array([-hinge*x, yy, z]); r = .11
     def bx(x0, x1, z0, z1, y0, y1, m=lm, bv=.004): b.box(q((x0+x1)/2, (y0+y1)/2, (z0+z1)/2), (x1-x0, y1-y0, z1-z0), m, R, bv)
     H = h-.03; bx(0, r, .008, H, 0, thick); bx(lw-r, lw, .008, H, 0, thick); zs = [.008]+[v for p in panels for v in p]+[H]
@@ -343,9 +344,9 @@ def sofa(b, M, w=2.25, mat='sofa', legs='eiche', seat=.45, d=.92, seats=2, seed=
         for y in (yf+.08, yb-.08): b.lathe([(.001, 0), (.014, 0), (.023, z0+.01), (.001, z0+.01)], (x, y, 0), M[legs], 14)
 
 # ------------------------------------------------------------------ outside, scene settings, actor light
-def backdrop(col, X, img, k, w=11., h=8.25, dist=6., z=1.4, tint=(1, 1, 1)):
+def backdrop(col, X, img, k, w=11., h=8.25, dist=6., z=1.4, tint=(1, 1, 1), haze=0.):
     """glowing photo of the street behind a window (X = wall frame); lets sun and shadow rays through"""
-    b = MB(3); b.quad([(-w/2, dist, z-h/2), (w/2, dist, z-h/2), (w/2, dist, z+h/2), (-w/2, dist, z+h/2)], picture('aussen', img, k, tint=tint), [(0, 0), (1, 0), (1, 1), (0, 1)]); o = b.obj('aussen', col, X); o.visible_shadow = False; o.visible_diffuse = False; return o
+    b = MB(3); b.quad([(-w/2, dist, z-h/2), (w/2, dist, z-h/2), (w/2, dist, z+h/2), (-w/2, dist, z+h/2)], picture('aussen', img, k, tint=tint, haze=haze), [(0, 0), (1, 0), (1, 1), (0, 1)]); o = b.obj('aussen', col, X); o.visible_shadow = False; o.visible_diffuse = False; return o
 def sun(col, d, power, k=5200, angle=.8, name='sonne'):
     l = bpy.data.lights.new(name, 'SUN'); l.energy = power; l.color = wb(k); l.angle = math.radians(angle); o = bpy.data.objects.new(name, l); col.objects.link(o); o.rotation_euler = Vector(d).to_track_quat('-Z', 'Y').to_euler(); return o
 def cycles_setup(world_col=(.02, .022, .026), k=1., bounces=6):

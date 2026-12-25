@@ -1,4 +1,5 @@
 """python3 test_set_wohnung.py <variant> <cam[,cam..]|all> <outdir> [w h spp] [dummy=1|0] [who=lena]
+cam = a name from S['cams'], or mark:size:angle (e.g. tisch_a:nah:links) = the camera that film.py would choose.
 renders the set cameras; dummy=1 puts a plain grey body on every mark that is in use (who=... puts a real person on the mark instead)"""
 import sys, os, time; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lib')); from common import *; import numpy as np
 def main(modname):
@@ -11,19 +12,24 @@ def main(modname):
         for q in (-1, 1): b.tube([(q*.19, 0, o+.50), (q*.23, .02, o+.24), (q*.2, -.18, o+.10)], [.05, .045, .035], grey, 12); b.tube([(q*.09, 0, o+.06), (q*.11, -.45, o+.03), (q*.11, -.45, .06)] if s else [(q*.09, 0, .95), (q*.1, 0, .06)], .065, grey, 12); b.box((q*.11, (-.5 if s else -.05), .045), (.09, .25, .09), grey, bevel=.02)
         return b.obj('dummy', bpy.context.scene.collection, innen.F(x, y, 0, hd)), Vector((x, y, eye))
     for nm in names:
-        L, T, f, fs = S['cams'][nm]; tmp = []; mk = [k for k in S['marks'] if k == nm] or ([k for k in S['marks'] if k.startswith(nm) or nm == 'totale'] if nm in ('sofa', 'tisch', 'totale') else [])
-        for o in S['col'].objects: o.hide_render = False
+        tmp = []; tag = nm.replace(':', '-')
+        if ':' in nm:
+            import film; mk_, size, ang = nm.split(':'); two = '+' in mk_; ms = mk_.split('+'); s = dict(type='actor', focus='lena', size=size, angle=ang, actors=[dict(key=k, mark=m) for k, m in zip(('lena', 'karim'), ms)]); L, T, f, fs, _ = film.solve_cam(s, S); L, T = tuple(L), tuple(T); mk = ms
+        else: L, T, f, fs = S['cams'][nm]
+        if ':' not in nm: mk = [k for k in S['marks'] if k == nm] or ([k for k in S['marks'] if k.startswith(nm) or nm == 'totale'] if nm in ('sofa', 'tisch', 'totale') else [])
         c = camera(L, T, f, fs)
         if K.get('dummy', '1') == '1':
             for k in mk:
-                o, e = body(S['marks'][k]); tmp.append(o); tmp += mod.light_actor(e, S['marks'][k][3], Vector(L), var) if len(mk) < 3 else []
+                o, e = body(S['marks'][k]); tmp.append(o); tmp += mod.light_actor(e, S['marks'][k][3], Vector(L), var) if len(mk) < 4 else []
         if 'who' in K and nm in S['marks']: import shot; m = S['marks'][nm]; h_ = shot.person(K['who'], (m[0], m[1], m[3]), dens=.5, res=1024, subdiv=1); e = shot.eyes(h_); mod.light_actor(e, m[3], Vector(L), var)
-        for o in S['col'].objects:                                                                              # hide wild objects between camera and target (same idea as the engine)
-            if o.get('wild') and o.type == 'MESH':
-                P_ = np.array([o.matrix_world @ Vector(q) for q in o.bound_box]); a, b_ = P_.min(0)-.05, P_.max(0)+.05; p, d = np.array(L), np.array(T)-np.array(L)
-                with np.errstate(divide='ignore', invalid='ignore'): t0, t1 = (a-p)/d, (b_-p)/d
-                lo, hi = np.nanmax(np.minimum(t0, t1)), np.nanmin(np.maximum(t0, t1)); inside = (p > a).all() and (p < b_).all()
-                if (lo < hi and hi > 0 and lo < .92) or inside: o.hide_render = True; print(nm, 'hides', o.name)
-        t = time.time(); render(f'{out}/{nm}_{var}.png', w, h, sp, 0, exposure=S['exposure']+float(K.get('exp', 0))); print(nm, 'render', round(time.time()-t), 's', flush=True)
+        for o in S['col'].objects: o.visible_camera = o.type != 'LIGHT'; o.hide_viewport = False
+        bpy.context.view_layer.update()
+        for z in (.05, -.25, -.5):                                                                              # hide what stands between camera and target (as film.py does)
+            tp = Vector(T)+Vector((0, 0, z))
+            for _ in range(10):
+                d = Vector(L)-tp; hit, p, n, i, ob, mx = bpy.context.scene.ray_cast(bpy.context.evaluated_depsgraph_get(), tp+d.normalized()*.3, d.normalized(), distance=max(.05, d.length-.3))
+                if not hit or ob.get('near') or ob in tmp: break
+                ob.visible_camera = False; ob.hide_viewport = True; print(nm, 'hides', ob.name, '' if ob.get('wild') else '(not wild!)')
+        t = time.time(); render(f'{out}/{tag}_{var}.png', w, h, sp, 0, exposure=S['exposure']+float(K.get('exp', 0))); print(nm, 'render', round(time.time()-t), 's', flush=True)
         for o in tmp: bpy.data.objects.remove(o)
 if __name__ == '__main__': main('set_wohnung')
