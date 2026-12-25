@@ -1,10 +1,9 @@
-# Folge 9 Teil A: offene Punkte (Stand 25.12.2026, 01:40 UTC)
-Alle sechs Kapitel liegen als Entwurf in `entwurf/`. 06 ist von der Leitung abgenommen. Die letzte Runde wurde durch ein Nutzungslimit unterbrochen (frei ab 28.12., 16 Uhr UTC).
-Der Code von 01, 04 und 05 kann neuer sein als das Video und ist dann noch nicht angesehen. `events_a.json` passt zu diesem Code und muss nach der letzten Runde neu erzeugt werden.
-
-- **01 hook** (letzte Runde im Code begonnen, Ergebnis ungeprueft): Wiebkes Abgang im Gehen, Schatten neben der Treppe vor und nach dem Einrasten, kein erkennbarer Ball bei Pock, Wiebke schon in der ersten Totalen, Ente immer im selben Arm, Wiebke mit Gesicht (28,8), DUs Schatten auf freiem Pflaster (37,4), Ballfleck rund und dunkler, Fenster in Stufen zu, erstes Bild ohne drittes Bein. Achtung: Fensterstufe nur 0,22 s lang.
-- **02 frueh** (noch nicht begonnen): blauer Schatten 24,0 bis 29,6 und grauer Koerperschatten von du6 aus (auch 22,5); Babyschatten 3,0 bis 4,0 deutlicher; DU sitzt statt steht 24,0 bis 26,9; Streuer auf die Platte 27,8 bis 29,6; schwarzer Spalt am Durchgang 31,5 bis 35,1; Schuh auf Huefthoehe im Hochstuhl 5,0 bis 8,1 und 10,5 bis 12,9. Kann: sitzend gaehnen 33,0; Schattenrand 38,2; Waeschekorb 46,9; Pflaster bei du6 weg.
-- **03 armlehne** (nicht begonnen): Kopf in der Tuer abgeschnitten 2,0 bis 2,9; leerer Stuhl 15,5 bis 16,9; Brett frei in der Luft und leerer Tisch 27,4 bis 29,1; Papas Uhr ans Handgelenk und Blick nach unten 41,8 bis 43,5; Tisch leer beim Entenbett 18,7; Kartoffel an die Schnabelspitze 16,1; Loeffel zum Mund 23,6 und 26,0; Klecks bleibt 24,2 bis 26,0; echte Brusttasche wackelt 43,5; Loeffel in den Becher 49,5 bis Ende; Wiebkes Schatten ueber DU und Tisch ab 21,0. Kann: Glas immer auf derselben Seite, Erbsen ab 6,75.
-- **04 kissen** (letzte Runde im Code, Ergebnis ungeprueft): blauer Schatten 29,2 bis 33,8; Reihe hinten nicht abgeschnitten; Haustuer statt Wand; Kissen auf dem Laeufer 13,4 bis 20,6; Bodenstreifen 5,6; Buch groesser 13,4; Fuss in die Luecke 22,7; Schatten auf die Dielen 9,5; Ente ab 29,2.
-- **05 popcorn** (letzte Runde im Code, Ergebnis ungeprueft): Stulle im Wandschatten eindeutig und am Mund 41,0 bis Ende; Wanduhr 8:55 ohne abgeschnittenen Zeiger; Jules Schatten auf dem Hof; Brandts Haende am Stapel 29,7; schwarzer Streifen ueber der Tuer 16,0. Kann: Filmrolle, Sonnenfleck.
-- **06 foto**: abgenommen. Fuer die Schlussrechnung: Brandts Faeuste bei 13,2 tiefer an die Achseln.
+# Folge 9 Teil A: fuer die Schlussrechnung mit den echten Stimmen
+Alle sechs Kapitel liegen als gepruefter Entwurf in `entwurf/`. Fahrten: `final_a.txt`. Geraeusche: `events_a.json` (mit den echten Stimmen neu erzeugen).
+Noch zu erledigen, bevor fertig gerechnet wird:
+- **01 hook**, 30,0 bis 31,4: Wiebke stemmt von hinten die Arme in die Seite, ab 31,5 haelt sie die Haende vorn zusammen. Beide Bilder gleiche Haltung.
+- **01 hook**, Fenster: zwei Zwischenstufen sind mit Absicht nur je 0,22 s lang (gleiche Kamera, kein sichtbarer Schnitt).
+- **02 frueh**, 28,2 bis 28,6: DUs Kopf verdeckt den Streuer teilweise, wenn der Deckel faellt. DU etwas nach rechts.
+- **04 kissen**, 16,5: feine helle Laengslinien im Schattenstreifen auf dem Boden, Teile ueberlappen lassen.
+- **06 foto**, 13,2: Brandts Faeuste tiefer an die Achseln.
+Fund fuer alle Teile: Wiebke fast genau von hinten gesehen kann einen dunklen Strich ueber dem rechten Ohr zeigen (Ursache nicht nachgewiesen, `rig2.js` unveraendert); mit etwa 8 Grad Drehung ist er weg.

@@ -14,6 +14,7 @@ flock /tmp/ww-schwer1 python3 sets/flur.py --view a --fahrt n1,n2 --final
 flock /tmp/ww-schwer1 python3 sets/flur.py --view a --fahrt e9a_wand,e9a_wandnah --final
 flock /tmp/ww-schwer1 python3 sets/e7_kueche.py --view a --fahrt du,tisch,tot,ueber,e9a_tuer,e9a_fenster,e9a_bett,e9a_prof,e9a_brust --final
 flock /tmp/ww-schwer1 python3 sets/e9_sportnacht.py --view a --fahrt s_tor --final
-flock /tmp/ww-schwer1 python3 sets/kueche.py --view a --fahrt e2k1,e2k3,e2k7,a_ofen,a_tresen --final
+flock /tmp/ww-schwer1 python3 sets/kueche.py --view a --fahrt e2k1,e2k3,e2k7 --final
+flock /tmp/ww-schwer1 python3 sets/kueche.py --view a --fahrt a_ofen,a_tresen --final
 flock /tmp/ww-schwer1 python3 sets/kinderzimmer.py --view b --fahrt e2b1,e2b4 --final
 flock /tmp/ww-schwer1 python3 sets/wohnzimmer.py --view a --fahrt woh4 --final
