@@ -92,7 +92,7 @@
    "id": "s1",
    "text": "Der Dieb hat das Geld. Nur ist es plötzlich lila.",
    "ort": "studio",
-   "bild": "Ganz nah: Viktors Hände halten einen dicken Packen Scheine (14 x 7,5 cm, 3 cm hoch) zur Kamera. Die Scheine sind frei erfunden, hellgrün mit Kreis und zwei Balken, von den Rändern her nass lila. Dahinter unscharf sein Gesicht, normale dunkle Kleidung, keine Maske, keine Waffe.",
+   "bild": "Viktor zeigt einen Fächer aus frei erfundenen grünen Scheinen, die Ränder schon nass lila. Gesicht und Geld im selben Bild.",
    "bewegung": "Schon im ersten Bild tropft Lila. Auf 'Geld' fächert er den Packen auf, auf 'lila' ist jeder Schein bunt, ein Tropfen läuft über seinen Daumen. Sein Grinsen kippt.",
    "kamera": "Makro auf die Scheine, auf 'lila' Schärfe auf sein Gesicht.",
    "sfx": [
@@ -107,6 +107,13 @@
      "wort": 9,
      "sekunden": 0.6,
      "prompt": "thick ink drip"
+    },
+    {
+     "name": "nass_gleiten",
+     "wort": 9,
+     "sekunden": 0.7,
+     "gain": 0.7,
+     "prompt": "ink spreading"
     }
    ]
   },
@@ -201,6 +208,14 @@
    "kamera": "Seitlich, Kamera fährt mit der Farbfront durch den Stapel. Wichtigste Einstellung des Films.",
    "sfx": [
     {
+     "name": "glas_platzt",
+     "wort": 1,
+     "sekunden": 0.8,
+     "versatz": -0.12,
+     "gain": 0.7,
+     "prompt": "thin plastic shatters"
+    },
+    {
      "name": "gas_strahl",
      "wort": 1,
      "sekunden": 1.0,
@@ -211,6 +226,12 @@
      "wort": 4,
      "sekunden": 1.0,
      "prompt": "thick ink running between paper sheets"
+    },
+    {
+     "name": "blubb",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "thick liquid"
     }
    ]
   },
@@ -262,8 +283,8 @@
    "id": "s9",
    "text": "So einen Schein solltest du nicht annehmen.",
    "ort": "einfacher heller Kiosk: Tresen, helle Wand",
-   "bild": "Ruth steht frontal hinter dem Tresen. Vor ihr liegt ein fleckiger lila Schein.",
-   "bewegung": "Auf 'Schein' schiebt sie ihn mit einem Finger zurück, auf 'nicht' schüttelt sie den Kopf und hebt eine Augenbraue.",
+   "bild": "Ruth steht hinter dem Tresen und hält einen lila-fleckigen Schein hoch.",
+   "bewegung": "Auf 'Schein' streckt sie ihn zurück, auf 'nicht' schüttelt sie den Kopf.",
    "kamera": "Brustbild, leichter Schub auf ihr Gesicht.",
    "sfx": [
     {
