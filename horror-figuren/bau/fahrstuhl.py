@@ -143,7 +143,7 @@ def ben():
         n = np.maximum(r, soll); P[:, [0, 2]] = c + d*((1-u) + u*n/np.maximum(r, 1e-6))[:, None]; return P
     f.huelle(lambda V: (armmaske(f, V, 1.93) | rumpf(f, V)) & (V[:, 1] < ny + .05), .16, '#d99a26', glatt=6, falten=.05); t = f.teile['kleidung'][-1]; leib = (t.W[:, [f.kn.index('mixamorig:' + q) for q in ('LeftArm', 'RightArm', 'LeftForeArm', 'RightForeArm')]].sum(1) < .25)
     t.V[leib] = form(t.V[leib]); brust_glatt(t, leib, ny); t.N = np.asarray(_fig.normalen(t.V, t.T)); u = ny - t.V[:, 1]; g = (.85*leib*glattstufe(u, .7, 1.3)*(1 - glattstufe(u, 3.2, 3.9))*np.clip(t.N[:, 2]*3, 0, 1))[:, None]; N = t.N*(1 - g) + np.stack([t.V[:, 0]*.42, 0*u + .08, 0*u + 1], 1)*g; t.N = N/np.linalg.norm(N, axis=1)[:, None]; borte(f, t, hexc('#8a5c14'), .07)
-    leiste(f, '#5c3d10', hy - .45, ny - .35); kapuze(f, '#c98a1e', '#8a5c14', unten=True); return f
+    leiste(f, '#5c3d10', t.V[leib & (abs(t.V[:, 0]) < .4)][:, 1].min() + .10, ny - .35); kapuze(f, '#c98a1e', '#8a5c14', unten=True); return f
 
 def brust_glatt(t, leib, ny):   # Jacke vorn ohne Falte unter der Brust (gab im Spiegelbild einen dunklen Strich)
     T = np.asarray(t.T); E = np.unique(np.sort(np.concatenate([T[:, [i, (i+1) % T.shape[1]]] for i in range(T.shape[1])]), 1), axis=0); n = len(t.V); gr = np.bincount(E.ravel(), minlength=n); u = ny - t.V[:, 1]
@@ -210,6 +210,15 @@ def finger(f, h, nr, P, r, farbe, na):
         for j in range(6): p = a*7 + j; NT += [(p, p+1, p+7), (p+1, p+8, p+7)]
     N = np.array(N); f.dazu('finger', Teil(N, np.array(NT), np.array(NC), np.tile(kw, (len(N), 1)), {f'griff{nr}': beug(N, np.repeat(ku, 7)) - N}, kante=.3))
 
+def flicken(t):   # ein kleines Loch bleibt im Netz: schmaler Streifen gleicher Farbe direkt dahinter
+    V = np.asarray(t.V); y0, y1 = V[:, 1].min(), V[:, 1].max(); ys = np.linspace(y0 + .25*(y1 - y0), y1 - .16*(y1 - y0), 40); nv = []; nt = []; ix = []; n = len(V)
+    for i, y in enumerate(ys):
+        for x in (-.09, 0, .09):
+            k = int(np.argmin((V[:, 0] - x)**2 + (V[:, 1] - y)**2 - .15*V[:, 2])); nv.append((x, y, V[k, 2] - .012)); ix.append(k)
+        if i: a = n + 3*i; nt += [(a - 3, a - 2, a), (a - 2, a + 1, a), (a - 2, a - 1, a + 1), (a - 1, a + 2, a + 1)]
+    t.V = np.vstack([V, nv]); t.T = np.vstack([np.asarray(t.T), nt]); t.C = np.vstack([np.asarray(t.C), np.asarray(t.C)[ix]]); t.W = np.vstack([np.asarray(t.W), np.asarray(t.W)[ix]])
+    if t.N is not None: t.N = np.vstack([np.asarray(t.N), np.asarray(t.N)[ix]])
+
 def schlips(f):   # Krawatte ohne Innenlinien, etwas vor dem Hemd; kleine Loecher im Netz schliessen
     for t in f.teile['kleidung']:
         C = np.asarray(t.C); rot = (C[:, 0] > C[:, 1]*1.8) & (C[:, 0] > C[:, 2]*1.6)
@@ -226,7 +235,7 @@ def schlips(f):   # Krawatte ohne Innenlinien, etwas vor dem Hemd; kleine Loeche
                 if not n: break
                 L.append(n[0]); da.add(n[0])
             if 3 <= len(L) <= 40 and s0 in rand.get(L[-1], []) and np.ptp(t.V[erst[L]][:, 1]) < .9: neu += [(erst[L[0]], erst[L[k]], erst[L[k + 1]]) for k in range(1, len(L) - 1)]
-        print('Krawatte: geschlossen', len(neu)); t.T = np.vstack([T, neu]) if neu else T; t.V = t.V + [0, 0, .035]; t.kante = 0
+        print('Krawatte: geschlossen', len(neu)); t.T = np.vstack([T, neu]) if neu else T; t.V = t.V + [0, 0, .035]; t.kante = 0; flicken(t)
 
 @fa
 def dritter():
@@ -240,7 +249,7 @@ def dritter():
         U = np.linspace(0, 1, 16); G = [K.p(np.radians(a0 + (a1 - a0)*u), np.radians(e0 + (4 - e0)*u), .022 + .012*np.sin(u*9 + i)) for u in U]; q = G[-1]; ri = K.richt(np.radians(a1), 0); G += [q + np.array([.04*np.sin(u*5 + i), -fall*u, 0])*hs + ri*hs*(.05*np.sin(u*3) - .02) for u in np.linspace(.08, 1, 12)]
         v, t = rohr(G, hs*rng.uniform(.014, .030)*np.r_[np.linspace(.4, 1, 6), np.ones(14), np.linspace(1, .15, 8)], 5); HV.append(v); HT.append(t + o); HC.append(np.tile(hexc('#2b2723')*rng.uniform(.7, 1.3), (len(v), 1))); o += len(v)
     f.an('Head', (np.vstack(HV), np.vstack(HT), np.vstack(HC)), name='haare', kante=.2)
-    f.kleid('toigo_male_suit_tie_and_jacket', ['#22242b', '#5a1f24', '#d6d2c4'], 3); schlips(f); f.kleid('shoes03', ['#0f0e11'])
+    f.kleid('toigo_male_suit_tie_and_jacket', ['#22242b', '#5a1f24', '#a9b4c4'], 3); schlips(f); f.kleid('shoes03', ['#0f0e11'])
     # Nase eingefallen: Haut darueber glattgezogen
     V0 = _fig.base()[0]; g = np.clip(1.6 - np.sqrt((V0[:, 0]/.17)**2 + ((V0[:, 1] - 6.98)/.16)**2), 0, 1)*(V0[:, 2] > 1.0); TT = _fig.koerper(); E_ = np.unique(np.sort(np.vstack([TT[:, [0, 1]], TT[:, [1, 2]], TT[:, [2, 0]]]), 1), axis=0); dg = np.zeros(len(V0)); np.add.at(dg, E_.ravel(), 1)
     for _ in range(160): A = np.zeros_like(f.V); np.add.at(A, E_[:, 0], f.V[E_[:, 1]]); np.add.at(A, E_[:, 1], f.V[E_[:, 0]]); f.V = f.V + (A/np.maximum(dg, 1)[:, None] - f.V)*(g*.8)[:, None]

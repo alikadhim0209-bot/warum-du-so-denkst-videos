@@ -109,7 +109,7 @@ for ph, pan, s in ((0, .28, 1.0), (.27, -.28, 1.12)):
             if u < .25: continue
             if u > SCHW - END - .05: break
             nah = 1.35 if (2.15 < u < 3.10 and pan < 0) or (3.10 <= u < 4.05 and pan > 0) else .8
-            G(END + u, glas*(.9 + .2*R.random()), .20*nah, pan, .8); G(END + u, K('faust_tuer_%d' % (1 + n % 3), 0, .5, hi=700, aus=.2, tempo=s), .16*nah, pan, .5)
+            G(END + u, glas*(.9 + .2*R.random()), .20*nah, pan, .8); G(END + u, K('faust_tuer_%d' % (1 + n % 3), 0, .5, hi=700, aus=.2, tempo=s), .30*nah, pan, .5)
 G(END + 2.10, K('erschrecken_3', 0, 1.6, hi=1300, aus=.4), .16, -.2, 1.4); G(END + 3.05, K('erschrecken_2', 0, 1.6, hi=1100, aus=.4), .12, .2, 1.4)   # dumpf hinter dem Glas
 G(SCHW, schlag(32, 2.6, .5), .60); G(SCHW, K('aufzug_ding_1', 0, 2.5, aus=1.5), .10, 0, 1.2)
 # ---------------------------------------------------------------- Musik: nur Stuecke des Nutzers, dazu ein Herzschlag aus der Aufnahme
