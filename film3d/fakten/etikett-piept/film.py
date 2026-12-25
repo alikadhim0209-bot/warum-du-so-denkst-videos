@@ -31,7 +31,7 @@ def s5(t):          # the spiral glides into the field and answers
     kamera([(1, (1.95, -2.35, 1.35), (.12, -.15, .84)), (k, (1.50, -1.70, 1.10), (.03, -.02, .86)), (N, (1.40, -1.52, 1.05), (.07, 0, .87))], 47)
 def s6(t):          # the right gate notices it
     grund(mitte=(.5, 0, 1.2), s=.8); B = schranke(.60, 0, 0, 0, 'b'); mk, al, N = t.wort('merkt'), t.wort('Alarm'), t.N; wellenzug(wellenform(.36, .36, .18, .07, ANTW()), (-.15, 0, .95), (.575, 0, .95), -8, al-14, 15, 8, .8, 1.35, ende=.05)
-    regle(B['rahmen'], 'hoehe', [(1, .92), (mk+6, .97), (al-2, 1.58)]); regle(B['rahmen'], 'glut', [(1, .2), (mk, .5), (mk+3, 1.), (al-1, 1.), (al+3, 0)]); L = lampe((.52, -.16, 1.68), '#ff1408', None, .05); L['e'] = 5.; alarm([B], al, N, 6, L); ro = wellenform(.30, .30, .15, .0, wellenmat('schall', '#ff1a10', '#ff3a22', .0, .85)); wellenzug(ro, (.60, .03, 1.65), (.60, .03, 1.65), al, N, 12, 6, .35, 1.7, dreh_=(0, 0, -pi/2+.35), ende=.6)
+    regle(B['rahmen'], 'hoehe', [(1, .92), (mk+6, .97), (al-2, 1.58)]); regle(B['rahmen'], 'glut', [(1, .2), (mk, .5), (mk+3, 1.), (al-1, 1.), (al+3, 0)]); L = lampe((.46, -.34, 1.50), '#ff1408', None, .05); L['e'] = 4.; alarm([B], al, N, 6, L); ro = wellenform(.30, .30, .15, .0, wellenmat('schall', '#ff1a10', '#ff3a22', .0, .85)); wellenzug(ro, (.60, .03, 1.65), (.60, .03, 1.65), al, N, 12, 6, .35, 1.7, dreh_=(0, 0, -2.34), ende=.6)
     bahn(B['g'], 'location', lambda f: (.60+(.006*sin(f*2.7) if f >= al else .003*sin(f*2.4)*(mk <= f < mk+7)), 0, 0), N)
     kamera([(1, (-.45, -1.45, 1.10), (.42, 0, 1.0)), (mk+7, (-.42, -1.30, 1.15), (.46, 0, 1.08)), (al-2, (-.18, -.85, 1.62), (.59, 0, 1.52)), (N, (-.10, -.72, 1.66), (.60, 0, 1.55))], 47)
 def s2(t):          # pack turns round, the sticker comes close
@@ -41,7 +41,7 @@ def s2(t):          # pack turns round, the sticker comes close
     kamera([(1, (1.0, -44, 7), (0, 0, 0)), (a-3, (-1.2, -38, 4), (-1.0, 0, 1.2)), (w, (-3.2, -17., 2.4), (-2.9, 0, 1.0)), (N, (-3.7, -15.2, 1.4), (-3.0, 0, .9))], 47)
 def tisch(b=3.2, th=1.1):
     """bright counter with scanner window and grey pad; z = 0 is the top. metres"""
-    T = box((b, th, .06), (0, .08, -.030), mat('platte_hell', '#7fa3bb', .42, lack=.25), .012, 'tisch'); F = box((b, .04, .8), (0, -.42, -.46), mat('front', '#ffffff', .4), .008, 'front')
+    T = box((b, th, .06), (0, .08, -.030), mat('platte_hell', '#7fa3bb', .42, lack=.25), .012, 'tisch'); F = box((b, .04, .8), (0, -.42, -.46), mat('front', '#54788f', .5), .008, 'front')
     r = box((.17, .21, .010), (-.235, 0, .003), mat('scanrahmen', '#30363d', .35, .4), .006, 'scan'); gl = box((.135, .175, .004), (-.235, 0, .0085), mat('scanglas', '#0b1116', .05, lack=1.), .003, 'glas'); lm = mat('laser', '#ff1a10', .5); g = regler(lm, 'an', .15); lm.node_tree.links.new(g.outputs[0], pb(lm).inputs['Emission Strength'])
     L = [box((.115, .0022, .0012), (-.235, 0, .0112), lm, 0, 'laser') for _ in range(3)]
     for o, a in zip(L, (0, 55, -55)): o.rotation_euler = (0, 0, math.radians(a))
@@ -49,7 +49,7 @@ def tisch(b=3.2, th=1.1):
 IMPULS = lambda: wellenmat('impuls', '#1238ff', '#7fb2ff', .30, 1.15)
 def impuls(f0, f1, takt=6, hoch=.20, dauer=17, s1_=1.25, x=.10, voll=1.): return wellenzug(wellenform(.24, .24, .12, .035, IMPULS()), (x, 0, .025), (x, 0, hoch), f0, f1, dauer, takt, .55, s1_, voll, dreh_=(0, -pi/2, 0), ende=.35)
 def s8(t):          # cut through the two plates, spark; then the whole spiral goes dark
-    studio(s=3.4, mitte=(0, 0, 0), key=.9); netz_licht((0, 0, 0), 3.4); la, C, st_, N = t.wort('lahm'), t.wort('der', 1)-1, t.wort('stumm'), t.N; m = alumat('alu_schnitt'); regle(m, 'glut', [(1, .85), (la-6, .95), (la, 1.), (la+3, 0), (N, 0)])
+    studio(s=3.4, mitte=(0, 0, 0), key=.9); netz_licht((0, 0, 0), 3.4); la, C, st_, N = t.wort('lahm'), t.wort('der', 1)-1, t.wort('stumm'), t.N; m = alumat('alu_schnitt'); pb(m).inputs['Metallic'].default_value = .35; regle(m, 'glut', [(1, .85), (la-6, .95), (la, 1.), (la+3, 0), (N, 0)])
     def lage(z0, z1, a0, a1, mm, se, n=60):          # slab with slightly wavy faces, cut face at y = 0
         h = lambda x, y, k: .025*sin(1.3*x+se+k)+.018*sin(2.9*x+y*1.7+se*2+k); V = []; F = []; X = [(a0+(a1-a0)*i/(n-1), 3.4*j/19) for j in range(20) for i in range(n)]; k = len(X); V = [(x, y, z1+h(x, y, 0)) for x, y in X]+[(x, y, z0+h(x, y, 2)) for x, y in X]
         for j in range(19):
@@ -86,7 +86,7 @@ def s10(t):         # the sticker as a small figure in front of the receipt
     kamera([(1, (-1.2, -18.5, 3.6), (.05, 0, 2.55)), (be, (.0, -16.8, 3.1), (.10, 0, 2.3)), (N, (.6, -13.6, 2.6), (-1.0, 0, 1.35))], 47)
 def s7(t):          # over the scanner and over the pad: the strong pulse
     import props_hand; studio(s=.30, mitte=(.1, 0, .08), key=.95, oben='#cfe9f8', unten='#f3fafe'); T = tisch(); ka, au, sta, N = t.wort('Kasse'), t.wort('Aufkleber'), t.wort('starken'), t.N; g, p = packung(mitte=(-2.6, 0)); g.scale = (.01,)*3; m = kern._M['etikettdruck']
-    vor = set(bpy.data.objects); K = {1: (.040, -.0365, .0), 2: (.022, .0365, .002), 3: (.044, .0375, .0), 4: (.066, .037, .0), 5: (.087, .0355, .002)}
+    vor = set(bpy.data.objects); K = {1: (.044, -.0375, .002), 2: (.036, .041, .006), 3: (.053, .042, .003), 4: (.070, .041, .003), 5: (.086, .040, .006)}
     props_hand.hand(K, (.125, -.012, .062), (-.80, .12, -.42), (-.25, -.05, -1), side='R', who='frau', sleeve='#d9503f', wander=True); neu = [o for o in bpy.data.objects if o not in vor and o.parent is None]; H = gruppe(neu); G = gruppe([g, H])
     x = lambda f: np.interp(f, [0, ka+2, au-4, au+12, N+2], [.10, -.20, -.16, .13, .125]); bahn(G, 'location', lambda f: (sum(x(f+q) for q in range(-4, 5))/9, -.02, .062+.012*sin(f*.18)+.012*(f >= sta)*exp(-(f-sta)/8)*sin((f-sta)*.9)), N); bahn(G, 'rotation_euler', lambda f: (-.92+.03*sin(f*.21), .03*sin(f*.15), 0), N)
     regle(T['laser'], 'an', [(1, .35), (ka-1, .35), (ka+1, 1.), (ka+5, .35), (N, .3)], 'linear'); zl = lampe((-.235, 0, .05), '#ff2010', [(1, .1), (ka-1, .1), (ka+1, 1.2), (ka+6, .1)], .03)
@@ -105,7 +105,7 @@ def faerben(h, teil, farbe):
 # ------------------------------------------------------------------ shop exit
 def laden():
     """bright shop behind the gates: floor, wall, shelves with plain coloured goods, aluminium door frame"""
-    studio(s=1.1, mitte=(0, 0, 1.4), key=.75, fuell=.85, oben='#dff1fb', unten='#f3f7fa'); box((12, 12, .1), (0, 3, -.05), mat('boden', '#c7d3dc', .35, lack=.2), 0); box((12, .1, 5), (0, 5.2, 2.5), mat('wand', '#cfe6f4', .8), 0); rg = random.Random(4)
+    studio(s=1.1, mitte=(0, 0, 1.4), key=.75, fuell=.85, oben='#dff1fb', unten='#f3f7fa'); box((12, 12, .1), (0, 3, -.05), mat('boden', '#c7d3dc', .35, lack=.2), 0); box((12, .1, 5), (0, 5.2, 2.5), mat('wand', '#7fc0ea', .8), 0); rg = random.Random(4)
     F = ['#ff6b57', '#ffc93c', '#2f9fe0', '#35b98a', '#ffffff', '#8a63d2', '#ff9ec0']; W_ = [mat('ware'+c, c, .45, lack=.2) for c in F]; rw = mat('regal', '#f4f7f9', .4)
     for x0 in (-1.75, 1.75):
         box((2.3, .04, 2.3), (x0, 4.32, 1.15), rw, .01); [box((.05, .5, 2.3), (x0+q, 4.1, 1.15), rw, .01) for q in (-1.15, 1.15)]
@@ -126,13 +126,16 @@ def jonas(t):
 def s1(t):          # he walks out, waves the receipt, the gates go off
     A, B = laden(); h, Mo, pa, bo, e = jonas(t); be, ti, pi_, N = t.wort('bezahlt'), t.wort('Ladentür'), t.wort('piept'), t.N
     with Mo.batch(h):
-        Mo.idle(h, 0, N, seed=2); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'strahlt', be); Mo.emotion(h, 'geschockt', pi_, 1.3, blend=3); R = pa((-.05, -.33, -.12)); Mo.set_pose(h, 'steht_frei', 0, arm_R=R, arm_L=bo((-.03, -.33, -.05)))
+        Mo.idle(h, 0, N, seed=2); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'strahlt', be); Mo.emotion(h, 'geschockt', pi_, 1.6, blend=3); R = pa((-.05, -.33, -.12)); Mo.set_pose(h, 'steht_frei', 0, arm_R=R, arm_L=bo((-.03, -.33, -.05)))
         for i in range(8): f = 2+i*5; Mo.set_pose(h, 'steht_frei', f, blend=5, arm_R=R, arm_L=bo((-.05+(.05 if i % 2 else -.045), -.33, -.06+.03*(i % 2)), (-.18+(.5 if i % 2 else -.35), -.42, .90)))
         Mo.set_pose(h, 'steht_frei', pi_, blend=4, clav=(0, -14, -4), chest=(-5, 0, 0), head=(-3, 0, 0), arm_R=pa((-.05, -.32, -.03)), arm_L=bo((-.02, -.31, -.05)))
-        Mo.look(h, (e[0]+.05, -3, e[2]), 0); Mo.look(h, (.7, -1.1, 1.62), pi_+3, head=.45, blend=5); Mo.look(h, (-.7, -1.0, 1.62), pi_+16, head=.5, blend=6)
-    bahn(h.rig, 'location', lambda f: (0, .34*(1-ss((f+6)/(pi_+6))), .012*abs(sin(f*.27))*(f < pi_)), N); L = [lampe((s*.36, .18, 1.67), '#ff1408', None, .06) for s in (-1, 1)]
+        Mo.look(h, (e[0]+.05, -3, e[2]), 0); Mo.look(h, (.8, -1.4, 1.48), pi_+3, head=.45, blend=5); Mo.look(h, (-.8, -1.3, 1.48), pi_+16, head=.5, blend=6)
+    bahn(h.rig, 'location', lambda f: (0, .34*(1-ss((f+6)/(pi_+6))), .012*abs(sin(f*.27))*(f < pi_)), N); L = [lampe((s*.33, .06, 1.63), '#ff1408', None, .06) for s in (-1, 1)]
+    schall(pi_, N, 8)
     for l in L: l['e'] = 5.; alarm([A, B], pi_, N, 8, l)
-    gesichtslicht((e[0], e[1], e[2]), .55); kamera([(1, (.14, -1.98, 1.50), (.01, 0, 1.40)), (pi_-2, (.05, -2.25, 1.50), (.0, 0, 1.36)), (pi_+5, (.02, -1.80, 1.56), (0, 0, 1.43)), (N, (-.02, -1.70, 1.56), (0, 0, 1.44))], 47, fstop=5, scharf=(0, -.08, 1.6))
+    gesichtslicht((e[0], e[1], e[2]), .55); kamera([(1, (.14, -1.78, 1.50), (.01, 0, 1.42)), (pi_-2, (.05, -2.25, 1.50), (.0, 0, 1.36)), (pi_+5, (.02, -1.80, 1.56), (0, 0, 1.43)), (N, (-.02, -1.70, 1.56), (0, 0, 1.44))], 47, fstop=5, scharf=(0, -.08, 1.6))
+def schall(f0, N, takt):
+    ro = wellenform(.30, .30, .15, .0, wellenmat('schall', '#ff1a10', '#ff3a22', .0, .85)); [wellenzug(ro, (x, .30, 1.65), (x, .30, 1.65), f0, N, 13, takt, .35, 1.9, dreh_=(0, 0, -pi/2), ende=.6) for x in (-.43, .43)]
 def s11(t):         # standing there like a thief
     A, B = laden(); h, Mo, pa, bo, e = jonas(t); di, za, N = t.wort('Dieb'), t.wort('Zahnbürste'), t.N; we = t.wort('Wegen'); L_ = mensch('lena', 'drinnen', loc=(.36, .62), dreh=-30, seed=3); faerben(L_, 'top', '#ff4a3a'); from actors import eyes; el = eyes(L_)
     with Mo.batch(h, L_):
@@ -140,6 +143,7 @@ def s11(t):         # standing there like a thief
         Mo.set_pose(h, 'steht_frei', 14, blend=20, clav=(0, -10, 0), arm_R=pa((-.01, -.30, -.02)), arm_L=bo((-.03, -.30, -.12))); Mo.set_pose(h, 'steht_frei', we+4, blend=14, clav=(0, -5, 0), chest=(3, 0, 5), arm_R=pa((-.10, -.38, .02)), arm_L=bo((-.02, -.30, -.20)))
         Mo.look(h, (-.7, -1.1, 1.6), 0, head=.4); Mo.look(h, (1.2, -.75, 1.6), di-8, head=.55); Mo.look(h, (0, -3, 1.6), we+4)
         Mo.idle(L_, 0, N, seed=7); Mo.set_pose(L_, 'steht', 0); Mo.set_pose(L_, 'steht_arme_verschraenkt', 3, blend=12); Mo.emotion(L_, 'neutral', 0); Mo.look(L_, (1.4, -2, 1.5), 0); Mo.look(L_, tuple(e), di-6, head=.7, blend=8); Mo.emotion(L_, 'ueberheblich', di-2, 1.5)
-    L = [lampe((s*.36, .18, 1.67), '#ff1408', None, .06) for s in (-1, 1)]
+    L = [lampe((s*.33, .06, 1.63), '#ff1408', None, .06) for s in (-1, 1)]
+    schall(1, N, 12)
     for l in L: l['e'] = 6.; alarm([A, B], 1, N, 12, l)
-    gesichtslicht(e, .55); kamera([(1, (.10, -2.50, 1.54), (.08, 0, 1.37)), (di+8, (.08, -2.3, 1.54), (.09, 0, 1.39)), (we+16, (.10, -2.05, 1.52), (.01, 0, 1.40)), (N, (.14, -1.98, 1.50), (.01, 0, 1.40))], 47, fstop=4.5, scharf=(0, -.08, 1.6))
+    gesichtslicht(e, .55); kamera([(1, (.10, -2.50, 1.54), (.08, 0, 1.37)), (di+8, (.08, -2.3, 1.54), (.09, 0, 1.39)), (we+16, (.10, -1.95, 1.52), (.01, 0, 1.41)), (N, (.14, -1.78, 1.50), (.01, 0, 1.42))], 47, fstop=4.5, scharf=(0, -.08, 1.6))
