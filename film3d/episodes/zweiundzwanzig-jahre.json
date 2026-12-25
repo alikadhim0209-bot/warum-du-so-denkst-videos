@@ -328,7 +328,11 @@
      "mark": "gast",
      "pose": "sitzt",
      "emotion": "traurig",
-     "look": "boden",
+     "look": [
+      0.05,
+      0.9,
+      -0.42
+     ],
      "beats": [
       {
        "line": "l5",

@@ -33,12 +33,13 @@ def build_set(s):
     if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
     if s.get('names') and 'name' in inspect.signature(m.build).parameters: k['name'], k['name2'] = s['names']      # door plates of the set 'flur'
     S = m.build(s['variant'], **k)
+    for o in [o for o in __import__('bpy').data.objects if o.name in (s.get('weg') or [])]: __import__('bpy').data.objects.remove(o)      # "weg": names of set objects that are not wanted
     for i, q in enumerate(s.get('dinge') or []):       # extra things in the set: {"kind", "data", "ort": [x, y, z], "dreh": degrees}
-        import props; o = props.make(q['kind'], **(q.get('data') or {})); o.name = f'ding_{i}'; o['near'] = int(q.get('nah', 0)); o.location = q['ort']; o.rotation_euler = (0, 0, math.radians(q.get('dreh', 0)))
+        import props, props_dinge as PD; o = (props.make if q['kind'] in props.MAKE else PD.ding)(q['kind'], **(q.get('data') or {})); o.name = f'ding_{i}'; o['near'] = int(q.get('nah', 0)); o.location = q['ort']; o.rotation_euler = (0, 0, math.radians(q.get('dreh', 0)))
     return m, S
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
-    return Vector((x, y, z+(st if k == 'stand' else si)))+fw*(.11 if k == 'stand' else .18), fw
+    return Vector((x, y, z+(st if k == 'stand' else si)))+(fw*.11+Vector((-fw.y, fw.x, 0))*.028*st if k == 'stand' else fw*.13), fw          # standing: weight on one leg, head 4-5 cm to the side
 def shifted(s, marks):
     """actor['shift'] = [dx, dy, turn]: moved on his mark (metres along his left hand side / backwards, degrees); for this shot only"""
     M = dict(marks)
@@ -85,7 +86,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['wandbild']] if s.get('wandbild') else [])+([s['schulter']] if s.get('schulter') else [])+([s['ware']] if s.get('ware') else []), sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['weg']] if s.get('weg') else [])+([s['wandbild']] if s.get('wandbild') else [])+([s['schulter']] if s.get('schulter') else [])+([s['ware']] if s.get('ware') else []), sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
@@ -126,7 +127,7 @@ def plates(e, only, res=720, spp=24):
         if s['type'] == 'insert' or (only and s['id'] not in only): continue
         k = key_of(s)
         if os.path.exists(f'{W}/plates/{k}.json') and not FORCE: continue
-        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ())+((json.dumps(s['dinge']),) if s.get('dinge') else ())+((s['wandbild'],) if s.get('wandbild') else ()), {})[k] = s
+        G.setdefault((s['set'], s['variant'], s.get('door') or 'zu', json.dumps(s.get('screen')))+((json.dumps(s['names']),) if s.get('names') else ())+((json.dumps(s['dinge']),) if s.get('dinge') else ())+((json.dumps(s['weg']),) if s.get('weg') else ())+((s['wandbild'],) if s.get('wandbild') else ()), {})[k] = s
     for g, D in G.items():
         common.reset(); t = time.time(); m, S = build_set(next(iter(D.values()))); sc = bpy.context.scene; print('SET', g, round(time.time()-t), 's', flush=True)
         exp = grade(sc, next(iter(D.values())), S.get('exposure', 0)); near = [o for o in sc.objects if o.get('near')]; post_off(sc); sc.render.use_persistent_data = True; bpy.context.view_layer.update()
@@ -200,6 +201,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             h = AC.actor(a['key'], a['outfit'], pose='sitzt' if M[a['mark']][4] == 'sit' else 'steht', seed=1+i, detail='close' if s.get('size') == 'gross' and a['key'] == s['focus'] else 'mid'); AC.place(h, M[a['mark']]); H[a['key']] = h
         bpy.context.view_layer.update(); print(s['id'], 'actors built', round(time.time()-t), 's', flush=True)
         c = P['cam']; foc = AC.eyes(H[s['focus']]) if s.get('focus') else Vector(c[4]); cam = cam_obj((Vector(c[0]), Vector(c[1]), c[2], c[3], foc)); T = e['T']
+        for a in s['actors']: d = AC.eyes(H[a['key']])-eye_of(a['key'], M[a['mark']])[0]; print(f"  eyes {a['key']} {a['mark']}: off by {d.x:.3f} {d.y:.3f} {d.z:.3f} m", flush=True)
         def tgt(a, lk):
             lk = lk or a.get('look') or 'kamera'; h = H[a['key']]; ey = AC.eyes(h); m = M[a['mark']]; hd = math.radians(m[3]); fw = Vector((math.sin(hd), -math.cos(hd), 0))
             if isinstance(lk, list): return ey+Vector((fw.y*-lk[0], fw.x*lk[0], 0))+fw*lk[1]+Vector((0, 0, lk[2]))      # [to his left, forward, up] in metres from the eyes
@@ -209,6 +211,9 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             if lk == 'hand': return ey+fw*.52-Vector((0, 0, .30))
             if lk == 'weg': return ey+Matrix.Rotation(.6, 3, 'Z') @ fw*2-Vector((0, 0, .1))
             if lk in M: return Vector(M[lk][:3])+Vector((0, 0, EYE['lena'][0 if M[lk][4] == 'stand' else 1]))
+            if lk in EYE:                                                   # somebody who is not in this picture: look to the place where he is in the nearest shot of this set
+                I = e['shots'].index(s); q = [(abs(j-I), j, b['mark']) for j, r in enumerate(e['shots']) if r.get('set') == s['set'] for b in r.get('actors', []) if b['key'] == lk and b['mark'] in M and b['mark'] != a['mark']]
+                if q: return eye_of(lk, M[min(q)[2]])[0]
             if s.get('partner'): return Vector(M[s['partner']][:3])+Vector((0, 0, 1.55 if M[s['partner']][4] == 'stand' else .74))
             return ey+fw*2
         for i, a in enumerate(s['actors']):
@@ -222,14 +227,18 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
             for li in s.get('lines', []):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
+            for q in a.get('empty', ''): motion._empty(h, q)                 # "empty": "R" = no coffee cup / bag of the street outfit in this hand
             for p in ([a['prop']] if a.get('prop') else [])+a.get('props', []):      # props: more things, e.g. a coat over the other arm
                 if p.get('hand') == 'tisch': continue
                 import adapt; ob = adapt.prop(p)
+                if ob and p.get('als'): ob['prop'] = p['als']      # held like another thing: 'paket' = both hands at the sides
                 if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
                 if 'mw' not in o or not is_near(o, s): continue          # without mw: prototypes of scattered goods
+                q = Matrix([list(o['mw'])[z:z+4] for z in (0, 4, 8, 12)]); bb = [q @ Vector(z) for z in o.bound_box]; lo = Vector([min(z[i] for z in bb) for i in range(3)]); hi = Vector([max(z[i] for z in bb) for i in range(3)]); cl = Vector(c[0])
+                if max(hi-lo) < .75 and (Vector([min(max(cl[i], lo[i]), hi[i]) for i in range(3)])-cl).length < .42: print('  too close to the lens, left out:', o.name, flush=True); continue
                 sc.collection.objects.link(o); o.parent = None; v = list(o['mw']); o.matrix_world = Matrix([v[q:q+4] for q in (0, 4, 8, 12)])
         for a in s['actors']:
             for p in [q for q in [a.get('prop') or {}]+a.get('props', []) if q.get('hand') == 'tisch']: on_table(sc, p, M[a['mark']])

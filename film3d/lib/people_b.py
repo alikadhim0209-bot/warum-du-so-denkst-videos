@@ -204,7 +204,7 @@ EMIL = dict(age=10, sex='male', height=1.40,
     expression={'mouth-corner-puller': .55, 'mouth-parling': .15, 'eye-left-slit': .08, 'eye-right-slit': .10, 'eyebrows-left-inner-up': .30, 'eyebrows-right-inner-up': .35, 'eyebrows-left-up': .15, 'eyebrows-right-up': .15},
     skin='young_caucasian_male', eyes='blue', brows='eyebrow002', lashes='eyelashes01', skin_notes='fair child skin, few freckles, no beard shadow')
 EMIL_LOOK = dict(skin=dict(tone='fair', freckles=.35, redness=.55, oiliness=.22, stubble=0., scalp_stubble=.2, age_wrinkles=0., under_eye=.12, pores=.12, moles=.2, blotches=.3, bump=.6, seed=21),
-    hair=dict(style='short_side', color=(.62, .09), seed=5, sweep=1, top=.058, side=.028, fade=0., back=-.7, tex=1.3, vol=1.0, hairline='female', radius=1.25), brows=dict(color=(.60, .10), density=.6, thickness=.6), lashes=dict(length=.85), fuzz=0)
+    hair=dict(style='short_side', color=(.62, .09), density=1.6, seed=5, sweep=1, top=.058, side=.028, fade=0., back=-.7, tex=1.3, vol=1.0, hairline='female', radius=1.25), brows=dict(color=(.60, .10), density=.6, thickness=.6), lashes=dict(length=.85), fuzz=0)
 _E = 1.40/1.70
 EMIL['pose'] = base_pose(_E, .100)
 EMIL['pose_sit'] = dict(foot_L=(.105, -.39, 10), foot_R=(-.105, -.36, -12), arm_L=dict(target=(-.030, -.265, -.275), pole=(.75, .8, -.25), hand=dict(dir=(-.22, -.96, -.16), palm=(-.10, .0, -1), curl=(14, 18, 22, 26), thumb=(8, 10, 12), thumb_in=6)),
@@ -218,6 +218,11 @@ def emil_drinnen(h, sit=False): return _wear(h, 'drinnen', EMIL_IN, sit, k=_E)
 
 def emil_strasse(h, sit=False):
     _wear(h, 'strasse', EMIL_OUT, sit, k=_E)
+    if not sit: _school_bag(h)
+    return _finish(h)
+def emil_strasse_glatt(h, sit=False):
+    """like 'strasse', plain jumper without the hood: clean neckline in close-ups"""
+    _wear(h, 'strasse_glatt', {k: v for k, v in EMIL_OUT.items() if k != 'hood'}, sit, k=_E)
     if not sit: _school_bag(h)
     return _finish(h)
 EMIL_OUT = dict(copy.deepcopy(EMIL_IN), outer=dict(front=(.050, .010, .078), break_=.20, fabric='twill', over=dict(bend=6., damp=8), rib=False, cuff_shrink=0., cuff_show=.030, spec=dict(below=.085, flare=.010, extra=.014, ease_t=.040, ease_a=.028, cuff=-.004, neck=(.010, .52), voxel=.0092), thick=.0040,
@@ -257,6 +262,6 @@ KARIM_OFF = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_mat(_T('karim')
      pockets=((.135, -.010, .145, .046, 4, .0015), (-.135, -.010, .145, .046, -4, .0015)), buttons=(-.020, .175, .10, 2, .0110)))
 def karim_buero(h, sit=False): return _wear(h, 'buero', KARIM_OFF, sit, k=1.05)
 
-OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
+OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('emil', 'strasse_glatt'): emil_strasse_glatt, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
     ('lena', 'drinnen'): lena_drinnen, ('karim', 'drinnen'): karim_drinnen}
 CAST_EXTRA = {'emil': dict(build=EMIL, look=EMIL_LOOK, default='drinnen')}

@@ -47,6 +47,7 @@ GRIPS = {
  'becher': dict(at=(.012, .036, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
  'zeigen': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6))),      # wide sheet, writing away from the body: poses zeigt_blatt, zeigt_blatt_tief
  'schein': dict(at=(.075, .022, .030), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),      # banknote held up, its face towards the other person: pose zeigt_schein
+ 'offen': dict(at=(.018, .016, .004), up=(0, 1, 0), front=(1, 0, 0), **_h((20, 22, 25, 30), (8, 10, 12), 10)),      # coins on the open palm: pose hand_offen
  'karte': dict(at=(.050, .020, .035), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),
  'klein': dict(at=(.052, .026, .030), up=(.4, 0, 1), front=(0, 1, 0), **_h((44, 48, 54, 58), (16, 20, 20), 32, (.8, 1.1, .7))),
  'mantel': dict(at=(0, 0, 0), up=(0, 1, 0), front=(0, 0, 1), **_h((30, 34, 38, 42), (12, 14, 16), 20)),

@@ -8,7 +8,7 @@
 
 Room: x -5..3.5 (window front at +X), y -8..9.5, ceiling 2.85.  Main desk at the origin, glass partition at y=2.75, second office behind it,
 entrance / copier / lounge zone at y < -3.  'bank': advisor desk plus a 1.05 m service counter, cash machine, waiting seats.
-Flags: obj['near']=1 desk, things on it and marked chairs, obj['marks']='chef,gast,steht' = near only when somebody acts on one of these marks (else part of the plate); obj['wild']=1 + obj['gruppe'].
+Flags: obj['near']=1 desk, things on it and marked chairs, obj['marks']='chef,gast,steht,neben' = near only when somebody acts on one of these marks (else part of the plate); obj['wild']=1 + obj['gruppe'].
 Assets: assets/buero (CC0 or drawn by make_tex.py / rendered by make_aussicht.py) and assets/world."""
 import bpy, os, math, time as _time
 import numpy as np
@@ -19,7 +19,7 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'bu
 X0, X1, Y0, Y1, H, YG = -5.0, 3.5, -8.0, 9.5, 2.85, 2.75
 Rz = lambda a: np.array(Matrix.Rotation(a, 3, 'Z')); Rx = lambda a: np.array(Matrix.Rotation(a, 3, 'X')); Ry = lambda a: np.array(Matrix.Rotation(a, 3, 'Y'))
 
-MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), platz2=(.75, 5.25, .47, 0, 'sit'), kollege=(1.98, 4.92, 0, 300, 'stand'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
+MARKS = dict(chef=(0, .78, .47, 0, 'sit'), gast=(-.34, -.98, .47, 180, 'sit'), steht=(-1.42, .42, 0, 14, 'stand'), neben=(-1.06, -1.16, 0, 122, 'stand'), platz2=(.75, 5.25, .47, 0, 'sit'), kollege=(1.98, 4.92, 0, 300, 'stand'), schlange=(-1.55, -2.55, 0, 152, 'stand'), beamer=(-1.95, 2.0, 0, 340, 'stand'))
 CAMS = dict(totale=((-2.35, -4.15, 1.42), (.22, .9, 1.02), 27, 5.6), chef=((.42, -1.75, 1.30), (0, .74, 1.10), 50, 2.8), gast=((.48, 1.62, 1.34), (-.32, -.95, 1.10), 50, 2.8), steht=((-.72, -2.35, 1.52), (-1.40, .42, 1.36), 50, 2.8), platz2=((1.25, 2.55, 1.32), (.76, 5.2, 1.10), 50, 2.8),
     schlange=((-.95, .10, 1.55), (-1.54, -2.52, 1.40), 50, 2.8), beamer=((-2.15, -2.35, 1.45), (-2.72, 2.2, 1.38), 34, 4.0), zwei=((-2.55, -.35, 1.25), (.05, -.08, 1.02), 30, 4.0), schulter_chef=((-.02, 1.75, 1.42), (-.34, -.95, 1.12), 42, 2.8), schulter_gast=((-.80, -1.95, 1.38), (.0, .76, 1.12), 45, 2.8))
 
@@ -242,7 +242,7 @@ class Set:
     def __init__(self, variant): self.col = bpy.data.collections.new('SET'); bpy.context.scene.collection.children.link(self.col); self.M = materials(variant); self.P = Parts(self.M); self.me = {}; self.tmp = bpy.data.collections.new('b_tmp')
     def tag(self, o, near=0, wild=None, zone=None):
         if near: o['near'] = 1
-        if near and zone: o['marks'] = dict(chef='chef,gast,steht', platz2='platz2', theke='steht,beamer')[zone]   # near only in shots with somebody on one of these marks
+        if near and zone: o['marks'] = dict(chef='chef,gast,steht,neben', platz2='platz2', theke='steht,beamer')[zone]   # near only in shots with somebody on one of these marks
         if wild: o['wild'] = 1; o['gruppe'] = wild
         return o
     def put(self, kind, loc, rot=0, near=0, wild=None, zone=None, **k):
