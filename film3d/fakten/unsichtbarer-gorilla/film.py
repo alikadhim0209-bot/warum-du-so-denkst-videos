@@ -171,7 +171,11 @@ def fernseher(loc, gr=.1):
     for i in range(7): g.append(box((.62, .05, .05), (2.14, -.07, 2.35-.15*i), mat('schlitz', '#4b463d', .6), .015, 'schlitz'))
     for s in (-1, 1): g.append(schlauch([(0, 2., 4.68), (.95*s, 2.1, 6.2)], .028, 'stahl', [1.3, .8])); g.append(kugel(.07, (.95*s, 2.1, 6.2), 'stahl', sub=3)); [g.append(kern.dreh([(0, 0), (.12, 0), (.18, .3), (0, .3)], holz, 24, 'fuss', (2.1*s, y, -.02))) for y in (.6, 2.8)]
     g.append(kern.dreh([(0, 4.68), (.38, 4.68), (.34, 4.82), (0, 4.86)], mat('blende2', '#26272b', .3), 32, 'sockel', (0, 2, 0))); e = gruppe(g); e.scale = (gr,)*3; e.location = loc; return e
+def genau():
+    # skin next to the fine lines of the screen kept its grain with the FAST prefilter
+    if not getattr(kern.einstellen, 'genau', 0): f = kern.einstellen; kern.einstellen = lambda *a, **k: (f(*a, **k), setattr(__import__('bpy').context.scene.cycles, 'denoising_prefilter', 'ACCURATE')); kern.einstellen.genau = 1
 def s6(t):
+    genau()
     if not os.path.exists(TV+'/0073.png'): import subprocess; subprocess.check_call([sys.executable, __file__, 'tv'])
     studio(s=.8, mitte=(0, .9, 1.15), key=.8); import motion as Mo, _poses as Q; from actors import eyes; P = dict(space='sh', dir=(-.10, -.42, .95), palm=(-.30, -.92, .1), pole=(.15, .3, -1), **Q.POINT); Q.POSES.update(zz_hoch=dict(chest=(2, 0, 0), arm_R=dict(P, at=(.040, -.300, .045))), zz_tipp=dict(chest=(2, 0, 0), head=(3, 0, 0), arm_R=dict(P, at=(.035, -.335, -.020), dir=(-.10, -.55, .83))))
     H = [mensch('karim', None, 'sitzt', (-.315, 0), 180, seed=2), mensch('lena', None, 'sitzt', (.335, .03), 180, seed=3)]; z = t.wort('zählten'); fernseher((.02, 1.18, .80), .125); box((.95, .55, .07), (.02, 1.45, .765), 'plastik_weiss', .02); [box((.05, .05, .74), (.02+x, 1.45+y, .37), 'plastik_weiss', .01) for x in (-.4, .4) for y in (-.2, .2)]
@@ -289,6 +293,7 @@ def kuechenbild():
     for x in (0, 250, 690, 880): R_(x+8, 90, 225 if x != 880 else 110, 420, (.42, .66, .66)); R_(x+20, 104, 200 if x != 880 else 90, 392, (.50, .74, .73)); R_(x+190 if x != 880 else x+90, 420, 10, 50, (.9, .75, .4))
     R_(475, 110, 215, 400, (.80, .93, 1.)); R_(575, 110, 12, 400, (1, 1, 1)); R_(475, 300, 215, 10, (1, 1, 1)); R_(0, 780, w, 40, (.70, .48, .28)); R_(0, 820, w, 600, (.45, .69, .68)); [R_(x, 820, 8, 600, (.33, .55, .55)) for x in range(0, w, 240)]; R_(120, 690, 70, 90, (.86, .35, .22)); R_(230, 660, 40, 120, (.95, .80, .35)); im = cv2.GaussianBlur(im, (0, 0), 19); cv2.imwrite(p, (np.clip(im, 0, 1)[..., ::-1]*255).astype('u1')); return p
 def s11(t):
+    genau()
     import bpy, motion as Mo; from actors import eyes; from common import hdri, area; from mathutils import Vector; hdri('monochrome_studio_02_1k.hdr', .34, 30); su, bu, ku = t.wort('suchst'), t.wort('Butter'), t.wort('Kühlschrank')
     h = mensch('jonas', 'drinnen', loc=(0, 0), seed=1); e = Vector(eyes(h)); Z0 = e.z-.235; Y0 = e.y-.40; bf = bildflaeche(kuechenbild(), 3.0, 4.2, (0, 2.4, e.z-.1), 'kueche', .85); bf.visible_diffuse = False
     with Mo.batch(h):
@@ -307,7 +312,7 @@ def s11(t):
     bd = [box((1.55, .95, .07), (0, 0, .045), mat('schale', '#ffffff', .15, lack=.9), .034), box((1.12, .58, .40), (0, 0, .28), mat('butter', '#ffe27a', .42, sss=.25, sss_r=.05, lack=.25, relief=.10, korn=5), .035)]; bd.append(box((.10, .59, .41), (.42, 0, .28), mat('butterschnitt', '#fff0a8', .5), .02)); ha = fase(box((1.34, .80, .60), (0, 0, .38), mat('haube', '#eafaff', .02, lack=1., alpha=.24), 0), .10, 5); bd += [ha, kugel(.11, (0, 0, .77), mat('schale', ''), (1, 1, .85), 4), zyl(.045, .08, (0, 0, .695), mat('schale', ''))]; bg = gruppe(bd); key(bg, 'location', [(1, (-.42, -.35, 0)), (bu-2, (-.42, -.35, 0)), (bu+4, (-.50, .30, 0)), (t.N, (-.50, .34, 0))]); key(bg, 'rotation_euler', [(1, (0, 0, .10)), (bu-2, (0, 0, .10)), (bu+4, (0, 0, -.10))]); k.append(bg)
     g = Gorilla(.80); g.wurzel.parent = None
     for b in range(1, t.N+2):
-        u = st(bu-6, bu-1, b); v = st(bu-2, bu+4, b); z = st(ku-3, ku+4, b); g.pose(b, (.98, -.50+.18*v, -.36), gier=-62+34*z, nick=3+9*v, heb=.0, kopf=(4, 0, -26+8*math.sin(b*.15)+20*z), beinl=(-86, -10, 0), beinr=(-86, 10, 0), armr=(-22-34*u+4*v, 10, 0), ur=(-46*u-22+34*v, 0, 0), arml=(-26, -10, 0), ul=(-20, 0, 0), roll=2*math.sin(b*.2))
+        u = st(bu-6, bu-1, b); v = st(bu-2, bu+4, b); z = st(ku-3, ku+4, b); g.pose(b, (1.20, -.50+.18*v, -.255), gier=-62+34*z, nick=3+9*v, heb=.0, kopf=(4, 0, -26+8*math.sin(b*.15)+20*z), beinl=(-86, -10, 0), beinr=(-86, 10, 0), armr=(-22-34*u+4*v, 10, 0), ur=(-46*u-22+34*v, 0, 0), arml=(-26, -10, 0), ul=(-20, 0, 0), roll=2*math.sin(b*.2))
     g.fertig(); k.append(g.wurzel); r = ball('#e30606', .30, 'rot'); rollen(r, range(1, t.N+2), [(-3.1+4.9*max(0, (b-ku+4)/(t.N-ku+4)), -1.25, .30) for b in range(1, t.N+2)], .30); k.append(r); G = gruppe([]); G.scale = (.1,)*3; G.location = (0, Y0, Z0)
     for o in k: o.parent = G
     c = Vector((0, Y0, Z0)); q = area(c+Vector((0, .02, .44)), c+Vector((0, .1, 0)), .42, 2.2, (.93, .98, 1), 'kuehllicht'); q.visible_camera = False; q2 = area(c+Vector((.1, -.55, .35)), Vector(e), .5, 4.5, (.95, .98, 1), 'kuehl2'); q2.visible_camera = False; gesichtslicht(e, .20, -1)
