@@ -5,7 +5,7 @@ import numpy as np, bpy
 import props as p, props_gfx as G, props_texte as X
 from props import MB, pbr, texmat, lathe, slab, plane_img, imgmat, sheet, sph, rx, ry, rz, done, steel, brass, china, black, graphic, noise2, food, _steak_piece, _plate, cardboard, wood
 from world import srgb
-GRUEN = '#33503c'; BLAU = '#243a5e'
+GRUEN = '#33453a'; BLAU = '#243a5e'
 def karte_img(text, w=1500, h=1000, **k): return graphic('karte', text=text, w=w, h=h, **k)
 def tischschild(img=None, w=.090, h=.066, leer=False, **k):
     """tent sign: printed front, plain back; leer=True shows the blank side"""
@@ -31,7 +31,7 @@ def blechdose(kekse=4, geld=None, farbe='#7d8f86', kruemel=False, r=.088, h=.050
     if geld:
         n = 34; lo = {'voll': .052, 'halb': .012}.get(geld, .05)
         for i in range(n):
-            v = 20 if i % 6 else 10; w_, h_ = [x/1000 for x in G.NOTE[v][2:]]; mt = imgmat(graphic('geldschein', betrag=v, seed=i % 5+1)); a = g.random()*360; q = .040*math.sqrt(g.random()); lift = lo+(.034 if geld == 'voll' else .020)*i/n; T = rz(a) @ rx(-90+g.normal(0, 16)) @ rz(g.normal(0, 10)); nb = MB(i); sheet(b, w_, h_, mt, mt, curl=.020+.016*g.random(), wave=.010, crumple=.004, seed=i+4, n=44, c=(q*math.cos(a), q*math.sin(a), lift), rot=T)
+            v = 20 if i % 6 else 10; w_, h_ = [x/1000 for x in G.NOTE[v][2:]]; mt = imgmat(graphic('geldschein', betrag=v, seed=i % 5+1)); a = g.random()*360; q = .040*math.sqrt(g.random()); lift = lo+(.034 if geld == 'voll' else .020)*i/n; T = rz(a) @ rx(-90+g.normal(0, 11)) @ rz(g.normal(0, 5)); nb = MB(i); sheet(b, w_, h_, mt, mt, curl=.006+.008*g.random(), wave=.0028, crumple=.0007, seed=i+4, n=44, c=(q*math.cos(a), q*math.sin(a), lift), rot=T)
     else:
         pap = pbr('backpapier', '#e6dcc8', .6, bump=.3); t = np.linspace(0, 2*math.pi, 200); Y = np.stack([np.stack([(r-.0025-.0045*q)*np.cos(t)*(1+.02*np.sin(t*23)), (r-.0025-.0045*q)*np.sin(t)*(1+.02*np.sin(t*23)), h*.12+(1-q)*(h*.62+.004*np.sin(t*19)+.003*np.sin(t*7))], -1) for q in np.linspace(0, 1, 6)]); Y[..., :2] *= np.minimum(1, (r-.0018)/np.hypot(Y[..., 0], Y[..., 1]))[..., None]; b.grid(Y, pap, None, True); lathe(b, [(0, .0056), (r*.55, .0060), (r-.006, .0062)], (0, 0, 0), pap, 96, 2)
         P = {4: ((-.034, .034), (.036, .032), (-.032, -.035), (.035, -.036)), 3: ((-.034, .030), (.036, .030), (.0, -.036)), 2: ((-.034, 0), (.036, 0)), 1: ((.030, .010),)}.get(int(kekse) if kekse >= 1 else 0, ((0, 0),))
@@ -71,26 +71,29 @@ def schalstapel(anzahl=8, farbe=BLAU, je=6, **k):
 def wolle(farbe=GRUEN):
     import wardrobe as W; return W.fabric_mat('p_wolle'+farbe, 'wool', srgb(farbe)[:3], seams=False, vary=.16)
 def _tuch(b, x0, x1, y0, y1, mat, z=.004, amp=.010, n=110, seed=1, f=None, uvs=1.):
-    x, y = np.meshgrid(np.linspace(x0, x1, n), np.linspace(y0, y1, n), indexing='ij'); Z = z+amp*(.55*noise2((n, n), 34, seed)+.30*noise2((n, n), 15, seed+3)+.55); 
+    x, y = np.meshgrid(np.linspace(x0, x1, n), np.linspace(y0, y1, n), indexing='ij'); c = n/120 if n > 150 else 1; Z = z+amp*(.55*noise2((n, n), 34*c, seed)+.30*noise2((n, n), 15*c, seed+3)+.55); 
     if f: x, y, Z = f(x, y, Z)
     b.grid(np.stack([x, y, Z], -1), mat, np.stack([x, y], -1)*uvs, True); return x, y, Z
-def mantel_offen(farbe=GRUEN, futter='#8a6f45', **k):
+def mantel_offen(farbe=GRUEN, futter='#3d2227', **k):
     """lying open coat: wool at the left and right, satin lining with a seam that is undone; z of the opening ~ .012, opening centre = origin, things slide out towards -Y"""
-    b = MB(2); wo = wolle(farbe); m, nt = None, None; st = pbr('futter'+futter, futter, .30, var=.10, bump=.25, bscale=1800, rvar=.06, spec=.7)
+    b = MB(2); wo = wolle(farbe); m, nt = None, None; st = pbr('futter'+futter, futter, .44, .06, var=.10, bump=.12, bscale=2200, rvar=.05, spec=.5)
+    def falten(x, y): w = lambda a, k, s: (.5+.5*np.sin((x*math.cos(a)+y*math.sin(a)+.010*np.sin(y*9+s))*k+s))**2; return .0030*w(.22, 48, 1.)*(.4+.6*np.sin(y*7+1)**2)+.0016*w(-.30, 71, 2.4)*(.5+.5*np.sin(y*6+x*8+4))
     _tuch(b, -.55, .55, -.55, .60, wo, .001, .007, 130, 3)
     sl = lambda x: .012*np.sin(x*22+.5)      # seam line
-    def lower(x, y, Z): return x, y, Z+.004*np.exp(-((y+.03)/.05)**2)*0
-    _tuch(b, -.17, .215, -.40, .05, st, .010, .008, 120, 7, lower)
+    def lower(x, y, Z): return x, y, Z+falten(x, y)*np.clip((.02-y)/.05, 0, 1)
+    _tuch(b, -.135, .150, -.40, .05, st, .010, .008, 260, 7, lower)
     def upper(x, y, Z):     # flap: front edge follows the seam and gapes in the middle
-        t = (y-y.min())/(y.max()-y.min()); gap = np.exp(-(x/.090)**4); y2 = sl(x)+t*(.46-sl(x)); edge = np.exp(-(t/.10)); return x, y2+.018*gap*edge, Z+.004+gap*edge*.021+.0022*np.sin(x*150+2*np.sin(x*30))*edge
-    _tuch(b, -.17, .215, 0, .46, st, .012, .008, 150, 12, upper); g = np.random.default_rng(5)
-    for s, x0 in ((-1, -.165), (1, .212)):       # wool facing (lapels) over the lining edges
-        def facing(x, y, Z, s=s, x0=x0): u = (x-x.min())/(x.max()-x.min()); u = u if s > 0 else 1-u; return x0+s*(.004+u*.40)+.010*np.sin(y*9+s), y, .021+.006*np.sin(math.pi*np.clip(u*4, 0, 1))+Z*.8-.016*np.clip(u*1.6-.4, 0, 1)
-        _tuch(b, 0, 1, -.50, .60, wo, .004, .010, 110, 20+s, facing)
-        for i in range(42): y = -.46+i*.024; xx = x0+s*.012+.010*math.sin(y*9+s); b.tube([(xx, y, .0335), (xx+s*.002, y+.005, .0345), (xx, y+.010, .0335)], .0006, pbr('naht_h', '#c9b98e', .7), 6)
+        t = (y-y.min())/(y.max()-y.min()); gap = np.exp(-(x/.090)**4); y2 = sl(x)+t*(.46-sl(x)); edge = np.exp(-(t/.10)); return x, y2+.018*gap*edge, Z+.004+gap*edge*.021+.0022*np.sin(x*150+2*np.sin(x*30))*edge+falten(x, y2+.3)*np.clip(t*7, 0, 1)
+    _tuch(b, -.135, .150, 0, .46, st, .012, .008, 260, 12, upper); g = np.random.default_rng(5)
+    for s, x0 in ((-1, -.122), (1, .136)):       # wool facing (lapels) over the lining edges
+        def facing(x, y, Z, s=s, x0=x0): u = (x-x.min())/(x.max()-x.min()); u = u if s > 0 else 1-u; return x0+s*(.004+u*.40)+.010*np.sin(y*9+s), y, .021+.006*np.sin(math.pi*np.clip(u*4, 0, 1))+Z*.8-.016*np.clip(u*1.6-.4, 0, 1)-.013*np.exp(-u*70)
+        X, Y, H = _tuch(b, 0, 1, -.50, .60, wo, .004, .010, 260, 20+s, facing); P = np.stack([X, Y, H], -1).reshape(-1, 3); from scipy.spatial import cKDTree; tr = cKDTree(P[:, :2]); garn = pbr('naht_ton', '#43574a', .75)
+        def auf(x, y): dd, ii = tr.query((x, y), 4); return float((P[ii, 2]/(dd+1e-5)).sum()/(1/(dd+1e-5)).sum())
+        for i in range(120):   # tone-on-tone top stitching, pulled into the cloth
+            y = -.46+i*.0078; q = np.linspace(0, 1, 5); yy = y+.0056*q; xx = x0+s*.011+.010*np.sin(yy*9+s); b.tube(np.c_[xx, yy, [auf(u_, v_) for u_, v_ in zip(xx, yy)]+.0003*np.sin(math.pi*q)-.0001], .00042, garn, 6)
     for i in range(15):       # torn threads at the opening
         x = g.uniform(-.10, .10); L = g.uniform(.008, .024); q = np.linspace(0, 1, 8); a = g.normal(-1.5, .7); zz = .034-.013*q+.004*np.sin(q*5+i); b.tube(np.c_[x+L*q*np.cos(a)+.002*np.sin(q*7+i), sl(x)+.016+L*q*np.sin(a), zz], .00035, pbr('naht_h', '#c9b98e', .7), 5)
-    for i, yy in enumerate((-.24, .10)): lathe(b, [(0, .0045), (.006, .004), (.0095, .005), (.0110, .003), (.0112, 0)], (.262, yy, .034), pbr('knopf', '#2a1c12', .25, coat=.5), 48)
+    for i, yy in enumerate((-.24, .10)): lathe(b, [(0, .0045), (.006, .004), (.0095, .005), (.0110, .003), (.0112, 0)], (.170, yy, .036), pbr('knopf', '#2a1c12', .25, coat=.5), 48)
     return done(b, 'mantel_offen', (0, 0, 0))
 def mantel_haengend(farbe='#2f3135', kapuze=False, nass=False, L=1.0, B=.44, kind='wool', knoepfe=True, **k):
     """garment hanging on a hook at the origin, back at y=0, hanging down"""
@@ -146,7 +149,7 @@ def scheine(b, v, c, rot, seed=1, curl=.0035, wave=.003, crumple=.0014, n=50): w
 def geldstapel(betrag=2000, v=100, seed=1, **k):
     """loose pile of notes of one value, exact number of notes"""
     b = MB(1); g = np.random.default_rng(seed); n = int(betrag/v)
-    for i in range(n): scheine(b, v, (g.normal(0, .0045), g.normal(0, .0035), .0002+i*.00062), rz(g.normal(0, 4.5)) @ rx(-90), i+1, curl=.0022, wave=.0016, crumple=.0007, n=26)
+    for i in range(n): scheine(b, v, (g.normal(0, .0045), g.normal(0, .0035), .0002+i*.00062), rz(g.normal(0, 4.5)) @ rx(-90), 3, curl=.0016, wave=.0005, crumple=.00012, n=26)
     return done(b, 'geldstapel', (0, 0, 0), h=n*.00062)
 def buendel(b, v, c, yaw=0, n=50, seed=1):
     """banded bundle of notes"""
@@ -160,10 +163,10 @@ def geldbuendel(betrag=18000, **k):
     return done(b, 'geldbuendel', (0, 0, 0))
 def kuvert(img=None, w=.22, h=.135, farbe='#ece6d6', geld=0, dick=.004, scheinwert=50, knick=0., offen=False, seed=1, raus=.045, **k):
     """envelope lying, writing side up (img fills the front), notes stick out at the top edge"""
-    b = MB(2); m = pbr('kuvert'+farbe, farbe, .7, bump=.2, var=.06); g = np.random.default_rng(seed); th = dick; n = 70; u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n), indexing='ij'); pil = (np.clip(1-np.abs(u)**4, 0, 1)*(np.clip(1-np.abs(v)**4, 0, 1) if not geld else np.where(v < 0, np.clip(1-np.abs(v)**4, 0, 1), 1)))**.5; cr = knick*(.0016*noise2((n, n), 11, seed)+.0014*np.abs(noise2((n, n), 6, seed+2))); Z = .0006+th*pil+.0008*noise2((n, n), 20, seed+4)*pil+cr; q = np.stack([u*w/2, v*h/2, Z], -1); b.grid(q, imgmat(img, 'papier') if img else m, np.stack([u*.5+.5, v*.5+.5], -1), True); b.grid(np.stack([u*w/2, v*h/2, np.full_like(u, .0003)], -1), m, None, False, flip=True)
+    b = MB(2); m = pbr('kuvert'+farbe, farbe, .7, bump=.2, var=.06); g = np.random.default_rng(seed); th = dick; n = 70; u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(-1, 1, n), indexing='ij'); pil = (np.clip(1-np.abs(u)**4, 0, 1)*(np.clip(1-np.abs(v)**4, 0, 1) if not geld else np.where(v < 0, np.clip(1-np.abs(v)**4, 0, 1), 1)))**.5; cr = knick*(.0016*noise2((n, n), 11, seed)+.0014*np.abs(noise2((n, n), 6, seed+2))); Z = .0006+(.0016 if geld else 0)+th*pil+.0008*noise2((n, n), 20, seed+4)*pil+cr; q = np.stack([u*w/2, v*h/2, Z], -1); b.grid(q, imgmat(img, 'papier') if img else m, np.stack([u*.5+.5, v*.5+.5], -1), True); b.grid(np.stack([u*w/2, v*h/2, np.full_like(u, .0003)], -1), m, None, False, flip=True)
     if geld:
         k_ = min(14, int(geld)); hw = min(G.NOTE[scheinwert][2]/1000, w*.86)
-        for i in range(k_): scheine(b, scheinwert, (g.normal(0, .006)+(i-(k_-1)/2)*.0016, h/2-.036+raus+g.normal(0, .004), .0007+i*th*.62/k_), rz(g.normal(0, 3.2)) @ rx(-90), i+seed, curl=.0012, wave=.0010, crumple=.0006, n=30)
+        for i in range(k_): scheine(b, scheinwert, (g.normal(0, .006)+(i-(k_-1)/2)*.0016, h/2-.036+raus+g.normal(0, .004), .0007+i*th*.62/k_), rz(g.normal(0, 3.2)) @ rx(-90), seed, curl=.0008, wave=.0004, crumple=.0001, n=30)
         b.grid(np.array([[(x*w/2, h/2+.0002, z) for z in (0, .0006)] for x in np.linspace(-1, 1, 30)]), m)
     if offen: b.raw(np.array([(-w/2, h/2, .001), (w/2, h/2, .001), (0, h/2+.060, .010)]), [[0, 1, 2]], m, np.zeros((3, 2))); b.raw(np.array([(-w/2, h/2, .0009), (w/2, h/2, .0009), (0, h/2+.060, .0099)]), [[2, 1, 0]], m, np.zeros((3, 2)))
     return done(b, 'kuvert', (0, 0, 0), w=w, h=h, mitte=(0, 0, th))
@@ -194,7 +197,7 @@ def schluessel_im_schloss(**k):
     """key sticking in a lock at the origin (pointing +Y), red tag hanging down"""
     b = MB(1); s = steel(); b.box((0, -.010, 0), (.0022, .022, .0070), s, bevel=.0003); o = np.linspace(0, 2*math.pi, 41); R_, r = .0118, .0042; pr = [(r, -.0011), (R_, -.0011), (R_, .0011), (r, .0011), (r, -.0011)]
     b.grid(np.array([np.c_[np.full(41, x), -.031+q*np.cos(o), q*np.sin(o)] for q, x in pr]), s, None, True); rg = np.linspace(0, 2*math.pi, 40); b.tube(np.c_[.0095*np.cos(rg), -.033+0*rg, -.0140+.0095*np.sin(rg)], .0008, s, 10, caps=False); rot = pbr('anhrot', '#c0201c', .32, coat=.4, var=.05); slab(b, .022, .046, .0035, .006, .0012, rot, rot, rot, c=(0, -.034, -.0445), rot=rx(3) @ ry(4)); return done(b, 'schluessel_s', (0, 0, 0))
-def geschlossen_laptop(w=.325, d=.225, **k): b = MB(2); al = pbr('alu', '#a9abb0', .34, 1., var=.05, bump=.08, bscale=3000); slab(b, w, d, .0165, .011, .0045, al, al, al, c=(0, 0, .0085), rot=rx(-90)); return done(b, 'laptop_zu', (0, 0, 0), h=.0168)
+def geschlossen_laptop(w=.325, d=.225, **k): b = MB(2); al = pbr('alu', '#a9abb0', .42, 1., var=0, rvar=0, bump=.05, bscale=3000); slab(b, w, d, .0165, .011, .0045, al, al, al, c=(0, 0, .0085), rot=rx(-90)); return done(b, 'laptop_zu', (0, 0, 0), h=.0168)
 def kasse(img=None, **k):
     """open cash drawer with compartments and coins, display behind; drawer centre = origin"""
     b = MB(2); m = pbr('kassenlack', '#2b2e33', .45, coat=.2, bump=.15, bscale=1500); i_ = pbr('ladeneinsatz', '#43474e', .55, bump=.1); W, D = .40, .26; b.box((0, 0, .004), (W, D, .008), i_, bevel=.002); [b.box((s*W/2, 0, .025), (.008, D, .05), m, bevel=.002) for s in (-1, 1)]; [b.box((0, s*D/2, .025), (W, .008, .05), m, bevel=.002) for s in (-1, 1)]; b.box((0, -.02, .022), (W, .005, .036), i_, bevel=.001); g = np.random.default_rng(5)
@@ -251,7 +254,7 @@ def nudeln(fuellung='voll', kraut=False, seed=1, r=.135, **k):
     if half: [_steak_piece(b, (x, y, z-.0007), a, b_, .0005, pbr('sosse_duenn', '#b23c1c', .2, coat=.6, var=.4), i, rz(i*50)) for i, (x, y, a, b_) in enumerate(((.035, .03, .012, .003), (.05, -.025, .008, .003), (.028, -.045, .010, .0025)))]
     mi = p.leafmat('basil', '#3a7a2c', '#8fbf6a'); [p._leaf(b, (c[0]+.004, -.004, z+H+.004), .028, .018, mi, rz(a) @ rx(16), i+5, .1, .4, .6) for i, a in enumerate((200, 80) if not half else ())]; return done(b, 'nudeln', (0, 0, 0))
 def gabel(**k):
-    b = MB(1); m = steel(); y = np.linspace(-.095, .02, 20); b.grid(np.array([[(s*(.0045+.0035*np.clip((-q-.02)/.075, 0, 1)), q, .0035) for q in y] for s in (-1, 1)]), m); b.box((0, -.035, .0024), (.012, .12, .0030), m, bevel=.0012); b.tube([(0, .02, .003), (0, .035, .004), (0, .045, .005)], [.004, .0032, .006], m, 16)
+    b = MB(1); m = pbr('stahl_glatt', '#b9babd', .22, 1., var=0, rvar=.03); y = np.linspace(-.095, .02, 20); b.grid(np.array([[(s*(.0045+.0035*np.clip((-q-.02)/.075, 0, 1)), q, .0035) for q in y] for s in (-1, 1)]), m); b.box((0, -.035, .0024), (.012, .12, .0030), m, bevel=.0012); b.tube([(0, .02, .003), (0, .035, .004), (0, .045, .005)], [.004, .0032, .006], m, 16)
     for i in range(4): u = (i-1.5)*.0062; b.tube([((i-1.5)*.003, .043, .005), (u, .055, .0045), (u, .085, .0070), (u, .096, .0090)], [.0018, .0015, .0012, .0007], m, 10)
     return done(b, 'gabel', (0, 0, 0))
 def gurke(b, c, r=.022, rot=None): cu = p.graphic_cucumber(); slab(b, 2*r, 2*r, .0042, r*.995, .0005, imgmat(cu, 'plastik'), pbr('gurke', '#274a1a', .3), c=c, rot=(np.eye(3) if rot is None else rot) @ rx(-90), k=16)

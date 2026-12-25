@@ -232,7 +232,7 @@
       "Ruth",
       "Viktor"
      ],
-     "finger": "kind"
+     "finger": "kind", "schraeg": true
     }
    },
    "sfx": [
@@ -276,7 +276,25 @@
     }
    ],
    "sfx": [],
-   "note": "Kleiner Junge ganz allein im langen Flur vor einer geschlossenen Tür. Der Zuschauer soll denken: Er ist einsam."
+   "note": "Kleiner Junge ganz allein im langen Flur vor einer geschlossenen Tür. Der Zuschauer soll denken: Er ist einsam.",
+   "kamera": [
+    [
+     0.95,
+     -1.75,
+     1.25
+    ],
+    [
+     -0.32,
+     0.25,
+     0.98
+    ],
+    2.0,
+    4.0
+   ],
+   "names": [
+    "Karim",
+    "Lena"
+   ]
   },
   {
    "id": "s4",
@@ -423,7 +441,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor füllt wütend den Türrahmen, von unten mit Emils Augen gesehen. Eine kurze abwehrende Geste, dann Ruhe."
+   "note": "Viktor füllt wütend den Türrahmen, von unten mit Emils Augen gesehen. Eine kurze abwehrende Geste, dann Ruhe.",
+   "names": [
+    "Viktor",
+    "Emil"
+   ]
   },
   {
    "id": "s8",
@@ -509,7 +531,11 @@
     }
    ],
    "sfx": [],
-   "note": "Über Emils Schulter: Viktor verschränkt die Arme. Beide zusammen im Bild, Größenunterschied sichtbar."
+   "note": "Über Emils Schulter: Viktor verschränkt die Arme. Beide zusammen im Bild, Größenunterschied sichtbar.",
+   "names": [
+    "Viktor",
+    "Emil"
+   ]
   },
   {
    "id": "s10",
@@ -523,7 +549,7 @@
    "door": "offen",
    "focus": "emil",
    "size": "halbnah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -621,7 +647,11 @@
     }
    ],
    "sfx": [],
-   "note": "Emils Stimme aus dem Off, wir sehen nur Viktors Gesicht: Die Wut fällt weg, er ist ertappt."
+   "note": "Emils Stimme aus dem Off, wir sehen nur Viktors Gesicht: Die Wut fällt weg, er ist ertappt.",
+   "names": [
+    "Viktor",
+    "Emil"
+   ]
   },
   {
    "id": "s13",
@@ -718,6 +748,11 @@
        "emotion": "schmunzelt",
        "look": "hand"
       }
+     ],
+     "shift": [
+      0,
+      0.0,
+      150
      ]
     }
    ],
@@ -730,7 +765,25 @@
      "secs": 1.0
     }
    ],
-   "note": "Emil allein vor der wieder geschlossenen Tür. Es wirkt gescheitert, dann schaut er ins Heft und hat eine Idee."
+   "note": "Emil allein vor der wieder geschlossenen Tür. Es wirkt gescheitert, dann schaut er ins Heft und hat eine Idee.",
+   "kamera": [
+    [
+     0.12,
+     -1.6,
+     1.22
+    ],
+    [
+     -0.3,
+     0.1,
+     1.08
+    ],
+    1.15,
+    4.0
+   ],
+   "names": [
+    "Viktor",
+    "Emil"
+   ]
   },
   {
    "id": "s16",
@@ -793,7 +846,11 @@
     }
    ],
    "sfx": [],
-   "note": "Viktor öffnet und schaut nach unten, wo sonst Emil steht. Dann hebt er überrascht den Blick."
+   "note": "Viktor öffnet und schaut nach unten, wo sonst Emil steht. Dann hebt er überrascht den Blick.",
+   "names": [
+    "Viktor",
+    "Emil"
+   ]
   },
   {
    "id": "s18",
@@ -969,7 +1026,7 @@
       "Vogt",
       "Aydin"
      ],
-     "finger": "kind"
+     "finger": "kind", "schraeg": true
     }
    },
    "sfx": [],

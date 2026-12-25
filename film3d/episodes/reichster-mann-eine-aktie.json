@@ -189,7 +189,7 @@
      "key": "jonas",
      "outfit": "strasse",
      "mark": "mitte",
-     "pose": "reicht",
+     "pose": "zeigt_blatt",
      "emotion": "strahlt",
      "look": "kamera",
      "prop": {
@@ -208,7 +208,8 @@
          "10.000.000.000"
         ]
        }
-      }
+      },
+      "grip": "zeigen"
      }
     }
    ],
@@ -267,7 +268,7 @@
    "set": "altstadt",
    "variant": "tag",
    "height": "augen",
-   "focus": "ruth",
+   "focus": "jonas",
    "size": "halbtotal",
    "angle": "front",
    "move": "rein",
@@ -275,8 +276,8 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
-     "pose": "steht",
+     "mark": "paar_l",
+     "pose": "zeigt_blatt",
      "emotion": "freundlich",
      "look": "ruth",
      "prop": {
@@ -295,20 +296,22 @@
          "10.000.000.000"
         ]
        }
-      }
+      },
+      "grip": "zeigen"
      }
     },
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
+     "mark": "paar_r",
      "pose": "steht",
      "emotion": "misstrauisch",
      "look": "jonas"
     }
    ],
    "sfx": [],
-   "note": "Straße in der Altstadt: Jonas mit seinem Blatt, vor ihm Ruth, eine ältere Frau im Mantel. Käuferin und Verkäufer sind klar."
+   "note": "Straße in der Altstadt: Jonas mit seinem Blatt, vor ihm Ruth, eine ältere Frau im Mantel. Käuferin und Verkäufer sind klar.",
+   "lichtstaerke": 0.8
   },
   {
    "id": "s4",
@@ -328,7 +331,7 @@
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
+     "mark": "paar_r",
      "pose": "steht",
      "emotion": "misstrauisch",
      "look": "jonas",
@@ -343,14 +346,19 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "ruth"
     }
    ],
    "sfx": [],
-   "note": "Ruth will wissen, was sie da kaufen soll. Blick über Jonas' Schulter."
+   "note": "Ruth will wissen, was sie da kaufen soll. Blick über Jonas' Schulter.",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.17
+   ]
   },
   {
    "id": "s5",
@@ -370,7 +378,7 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "ruth",
@@ -386,7 +394,8 @@
    ],
    "sfx": [],
    "note": "Jonas ist völlig ehrlich und stolz darauf: Die Firma ist leer. Kleines, ruhiges Achselzucken.",
-   "partner": "rechts"
+   "partner": "paar_r",
+   "lichtstaerke": 0.35
   },
   {
    "id": "s6",
@@ -438,8 +447,8 @@
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
-     "pose": "reicht",
+     "mark": "paar_r",
+     "pose": "zeigt_schein",
      "emotion": "misstrauisch",
      "look": "jonas",
      "prop": {
@@ -448,7 +457,8 @@
       "data": {
        "betrag": 100,
        "scheine": 1
-      }
+      },
+      "grip": "schein"
      },
      "beats": [
       {
@@ -469,7 +479,7 @@
     }
    ],
    "note": "Ruth hält ihm einen Hunderter hin. Sie kauft nicht aus Gier, sie ist neugierig.",
-   "partner": "mitte"
+   "partner": "paar_l"
   },
   {
    "id": "s8",
@@ -669,8 +679,8 @@
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
-     "pose": "reicht",
+     "mark": "paar_r",
+     "pose": "zeigt_blatt",
      "emotion": "freundlich",
      "look": "jonas",
      "prop": {
@@ -689,13 +699,14 @@
          "10.000.000.000"
         ]
        }
-      }
+      },
+      "grip": "zeigen"
      }
     },
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "ueberheblich",
      "look": "ruth"
@@ -710,7 +721,12 @@
      "secs": 0.6
     }
    ],
-   "note": "Wendung: Ruth hält ihm dasselbe Blatt wieder hin. Sie will verkaufen."
+   "note": "Wendung: Ruth hält ihm dasselbe Blatt wieder hin. Sie will verkaufen.",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.17
+   ]
   },
   {
    "id": "s14",
@@ -730,7 +746,7 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "ueberheblich",
      "look": "ruth",
@@ -745,7 +761,8 @@
    ],
    "sfx": [],
    "note": "Jonas sieht von oben herab auf Ruth und ihr Blatt, das er selbst gebastelt hat, und nennt den neuen Preis. Er merkt nicht, was er da sagt.",
-   "partner": "rechts"
+   "partner": "paar_r",
+   "lichtstaerke": 0.35
   },
   {
    "id": "s15",
@@ -766,7 +783,7 @@
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
+     "mark": "paar_r",
      "pose": "steht",
      "emotion": "neutral",
      "look": "jonas",
@@ -781,14 +798,19 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "ueberheblich",
      "look": "ruth"
     }
    ],
    "sfx": [],
-   "note": "Ruth gibt ihm eine letzte Chance, Jonas ist nur von hinten angeschnitten. Ihr Lächeln verrät: Sie weiß, was jetzt passiert."
+   "note": "Ruth gibt ihm eine letzte Chance, Jonas ist nur von hinten angeschnitten. Ihr Lächeln verrät: Sie weiß, was jetzt passiert.",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.17
+   ]
   },
   {
    "id": "s16",
@@ -902,7 +924,7 @@
       {
        "line": "l22",
        "word": 0,
-       "look": "jonas"
+       "look": "vor_bank"
       },
       {
        "line": "l23",
@@ -915,7 +937,7 @@
    ],
    "sfx": [],
    "note": "Viktor ist blass. Er bringt es seinem Chef leise bei: neunhundert Milliarden weg, um neunzig Euro zu sparen.",
-   "partner": "mitte"
+   "partner": "vor_bank"
   },
   {
    "id": "s19",
@@ -935,7 +957,7 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "geschockt",
      "look": "boden",
@@ -950,7 +972,8 @@
    ],
    "sfx": [],
    "note": "Jonas sucht das Geld fast auf dem Boden, dann schaut er hilflos zu Ruth.",
-   "partner": "rechts"
+   "partner": "paar_r",
+   "lichtstaerke": 0.35
   },
   {
    "id": "s20",
@@ -970,7 +993,7 @@
     {
      "key": "ruth",
      "outfit": "strasse",
-     "mark": "rechts",
+     "mark": "paar_r",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "jonas",
@@ -985,7 +1008,7 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "mitte",
+     "mark": "paar_l",
      "pose": "steht",
      "emotion": "verlegen",
      "look": "ruth",
@@ -993,7 +1016,12 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth antwortet warm, ohne Spott. Jonas nur von hinten."
+   "note": "Ruth antwortet warm, ohne Spott. Jonas nur von hinten.",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.17
+   ]
   },
   {
    "id": "s21",
@@ -1040,7 +1068,7 @@
      "key": "jonas",
      "outfit": "strasse",
      "mark": "mitte",
-     "pose": "steht",
+     "pose": "zeigt_blatt_tief",
      "emotion": "verlegen",
      "look": "hand",
      "prop": {
@@ -1059,7 +1087,8 @@
          "10.000.000.000"
         ]
        }
-      }
+      },
+      "grip": "zeigen"
      },
      "beats": [
       {
@@ -1070,7 +1099,7 @@
       {
        "line": "l27",
        "word": 6,
-       "pose": "reicht",
+       "pose": "zeigt_blatt",
        "look": "kamera"
       },
       {

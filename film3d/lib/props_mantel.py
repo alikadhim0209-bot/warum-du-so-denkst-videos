@@ -1,14 +1,14 @@
-"""Old wool coat (dark green, brown satin lining) as a prop: folded lengthwise and draped over a forearm ('arm') or over a chair back ('stuhl').
-Real cloth simulation, once, saved in assets/props/mantel_<form>.npz.   Bake again:  python3 lib/props_mantel.py arm|stuhl
-make: props.make('mantel', farbe='#2f4a38', form='arm').   'arm': origin = middle of the forearm, forearm along X (elbow at +X), front -Y, up +Z.
-'stuhl': origin = middle of the upper edge of the chair back (width along X), front = -Y."""
+"""Old wool coat (dark green, brown satin lining) as a prop: folded lengthwise and draped over a forearm ('arm'), or hung over a chair back ('stuhl').
+'arm' = real cloth simulation, once, saved in assets/props/mantel_arm.npz.   Bake again:  python3 lib/props_mantel.py arm
+make: props.make('mantel', farbe='dunkelgruen', form='arm').   'arm': origin = middle of the forearm, forearm along X (elbow at +X), front -Y, up +Z.
+'stuhl': origin = middle of the upper edge of the chair back (width along X), the coat front looks to -Y (outer side of the chair)."""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy
 from mathutils import Vector
 AS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'props')
 # arm: rod radius, half length, coat length, folded width, gathered width, length hanging in front (collar side)
-FORM = dict(arm=dict(r=.056, L=1.02, B=.38, g=.62, vorn=.44, stange=.30), stuhl=dict(r=.018, L=1.02, B=.46, g=.90, vorn=.40, stange=.215))
+FORM = dict(arm=dict(r=.056, L=1.02, B=.38, g=.62, vorn=.44, stange=.30))
 NS, NQ, NT, NK = 84, 76, 40, 28
 def _mesh(name, V, wrap=False):
     n, m = V.shape[:2]; F = [(i*m+j, i*m+(j+1) % m, (i+1)*m+(j+1) % m, (i+1)*m+j) for i in range(n-1) for j in range(m if wrap else m-1)]
@@ -55,6 +55,8 @@ def _nor(V, wrap=False):
 def mantel(farbe='#38493b', futter='#7a5f3c', form='arm', **k):
     import props as p, props_dinge as D
     if farbe in ('dunkelgruen', '#2f4a38'): farbe = '#38493b'          # worn, a bit greyer than mantel_offen
+    if form == 'stuhl':
+        import bmesh; o = D.mantel_haengend(farbe=farbe, L=.80, B=.47); m = bmesh.new(); m.from_mesh(o.data); st = [i for i, x in enumerate(o.data.materials) if x and 'stahl' in x.name]; bmesh.ops.delete(m, geom=[q for q in m.faces if q.material_index in st], context='FACES'); m.to_mesh(o.data); m.free(); return o          # without the hook
     f = f'{AS}/mantel_{form}.npz'; d = np.load(f); M = _up(d['m'].astype('f8')); A = _up(d['a'].astype('f8'), wrap=True); wo = D.wolle(farbe); st = p.pbr('futter'+futter, futter, .30, var=.10, bump=.25, bscale=1800, rvar=.06, spec=.7); b = p.MB(1); n, m = M.shape[:2]
     N = _nor(M); mid = M[:, m//2-6:m//2+6].mean((0, 1)); c = M.mean((0, 1)); fold = N[:, m//2-4:m//2+4].mean((0, 1)); N = N*(1 if fold @ (mid-c) > 0 else -1)          # outside of the fold points away from the middle
     s = np.linspace(0, d['s'][-1], n); q = np.linspace(-1, 1, m); w = np.interp(s, d['s'], d['w'][:, 0])[:, None]; uv = np.stack([w*q[None], np.broadcast_to(s[:, None], (n, m))], -1); T = .0022

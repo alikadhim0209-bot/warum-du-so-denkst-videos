@@ -27,6 +27,7 @@ def hand(contacts, wrist, dir, palm, side='R', curl=None, who='frau', sleeve='#6
         for k in tg:
             T = inv(tg[k]); fk = FK[k][0]; a0 = A[k] if k in curl else np.array([0, .4, .5, .35] if k > 1 else [0, .1, .2, .2]); lo = [-.30, -.20, 0, 0] if k > 1 else [-.8, -.7, -.2, -.25]; hi = [.30, 1.6, 1.8, 1.2] if k > 1 else [.8, .8, .9, 1.1]
             r = minimize(lambda q: np.sum((fk(q)-T)**2)*1e4+(.012 if k not in curl else .5)*np.sum((q-a0)**2)+(.05*(q[3]-.62*q[2])**2 if k > 1 else 0), np.clip(A[k], lo, hi), bounds=list(zip(lo, hi)), method='L-BFGS-B'); A[k] = r.x; res[k] = R @ (T-fk(r.x))
+        if not res: break
         e = np.mean(list(res.values()), 0)
         if np.linalg.norm(e) < 2e-4: break
         t = t+e*(1 if wander else 0)
@@ -38,7 +39,7 @@ def hand(contacts, wrist, dir, palm, side='R', curl=None, who='frau', sleeve='#6
     M = Matrix(R.tolist()).to_4x4(); M.translation = Vector(t); h.rig.matrix_world = M
     # keep hand and forearm only
     W = h.W[:13380]; ix = [i for i, b in enumerate(h.bones) if b.endswith(S) and any(q in b for q in ('finger', 'wrist', 'metacarpal', 'lowerarm'))]; h.hide(np.nonzero(W[:, ix].sum(1) < .5)[0])
-    kw = dict(frau=dict(skin='young_caucasian_female', tone='light'), mann=dict(skin='middleage_caucasian_male', tone='olive'), oma=dict(skin='old_caucasian_female', tone='fair', age_wrinkles=.85), opa=dict(skin='old_caucasian_male', tone='light', age_wrinkles=.7), kind=dict(skin='young_caucasian_male', tone='fair'))[who]; skin.apply_skin(h, **{**dict(res=1024, subdiv=3, oiliness=.3, redness=.5, seed=seed, seal=False), **kw, **(skin_kw or {})})
+    kw = dict(brightness=.84, **dict(frau=dict(skin='young_caucasian_female', tone='light'), mann=dict(skin='middleage_caucasian_male', tone='olive'), oma=dict(skin='old_caucasian_female', tone='light', age_wrinkles=.85), opa=dict(skin='old_caucasian_male', tone='light', age_wrinkles=.7), kind=dict(skin='young_caucasian_male', tone='light'))[who]); skin.apply_skin(h, **{**dict(res=1024, subdiv=3, oiliness=.3, redness=.5, seed=seed, seal=False), **kw, **(skin_kw or {})})
     # sleeve round the forearm
     e = pt('lowerarm01'); A = w-e; L = np.linalg.norm(A); A /= L; V = np.array([x for x in h.bl(h.V0)[:13380]]); fa = W[:, [i for i, b in enumerate(h.bones) if b in ('lowerarm02'+S, 'lowerarm01'+S)]].sum(1) > .5; Q = V[fa]; s = (Q-e) @ A; rad = np.linalg.norm(Q-e-s[:, None]*A, axis=1); u = np.cross(A, pn); u /= np.linalg.norm(u); v = np.cross(A, u); th = np.linspace(0, 2*math.pi, 97); g = np.random.default_rng(seed); rows = []; a1 = L-.035
     for i, q in enumerate(np.linspace(a1, a1-arm-.06, 90)):

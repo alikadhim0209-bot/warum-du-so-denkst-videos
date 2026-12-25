@@ -33,6 +33,7 @@ def _label(t): im = Image.new('RGB', (900, 420), (246, 243, 234)); d = ImageDraw
 def gfx(g):
     if not g: return None
     k = g['kind']; d = dict(g.get('data') or {})
+    if d.pop('direkt', 0) or (k == 'rechnung' and 'items' in d): return props.graphic(k, **d)      # same picture as in the close-ups (props_texte.py)
     if k == 'taschenrechner': return _png('calc', d, lambda: _calc(**d))
     if k == 'zettel' and d.get('fotos'): return _png('fotos', d, lambda: _photos(**d))
     if k in ('karte', 'notiz', 'zettel'): k = 'zettel'; d = dict(text=d.get('text', ''), farbe=d.get('farbe') if d.get('farbe') in ('gelb', 'rosa', 'blau', 'gruen') else 'weiss')
@@ -50,6 +51,7 @@ def gfx(g):
     if k == 'folie':
         for a, b in (('titel', 'title'), ('zeilen', 'lines')):
             if a in d: d[b] = d.pop(a)
+    if k == 'brief' and ('unterschrift' in d or 'form' in d): return props.graphic(k, **d)      # same signed sheet as in the inserts
     if k not in G.KINDS: print('adapt: Bild unbekannt:', k); return None
     ok = inspect.signature(G.KINDS[k]).parameters
     for q in [q for q in d if q not in ok]: print(f'adapt: {k}.{q} entfällt'); d.pop(q)
@@ -85,7 +87,8 @@ def prop(p):
     if im: d['screen' if k in ('handy', 'laptop', 'monitor') else 'img'] = im
     elif k == 'handy': d['screen'] = props.graphic('sperrbildschirm', nachrichten=())
     elif k == 'papier' and d.get('size') == 'bon': d['img'] = props.graphic('bon')
-    if k not in props.MAKE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
+    import props_dinge
+    if k not in props.MAKE and k not in props_dinge.DINGE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
     try: return props.make(k, **d)
     except Exception as e: print('adapt:', k, d, 'geht nicht:', repr(e), '-> Standard'); return props.make(k)
 GRIP = dict(handy='phone', papier='papier', umschlag='papier', schulheft='papier', schild='papier', ordner='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier')

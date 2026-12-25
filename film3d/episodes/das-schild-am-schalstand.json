@@ -179,9 +179,9 @@
      "key": "lena",
      "outfit": "strasse",
      "mark": "kunde",
-     "pose": "reicht",
+     "pose": "zeigt_blatt",
      "emotion": "neutral",
-     "look": "hand",
+     "look": "kamera",
      "prop": {
       "kind": "schild",
       "hand": "R",
@@ -193,8 +193,14 @@
        "data": {
         "text": "Schals 10 €"
        }
-      }
-     }
+      },
+      "grip": "zeigen"
+     },
+     "shift": [
+      0.26,
+      0.485,
+      -162
+     ]
     },
     {
      "key": "ruth",
@@ -214,7 +220,22 @@
      "secs": 0.7
     }
    ],
-   "note": "Hook: Lena hält das Pappschild vom Schalstand in der Hand, Schrift 'Schals 10 €' zur Kamera. Hinter dem Stand schaut Ruth ihr verdutzt nach. Ruhige Haltung, kein Gezerre."
+   "note": "Hook: Lena hält das Pappschild vom Schalstand in der Hand, Schrift 'Schals 10 €' zur Kamera. Hinter dem Stand schaut Ruth ihr verdutzt nach. Ruhige Haltung, kein Gezerre.",
+   "ware": "schals",
+   "kamera": [
+    [
+     1.15,
+     -0.35,
+     1.5
+    ],
+    [
+     1.07,
+     2.0,
+     1.2
+    ],
+    1.4,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -275,7 +296,22 @@
      "secs": 2.5
     }
    ],
-   "note": "Zurück zum Vormittag: Ruth allein hinter ihrem kleinen Stand, davor hohe Stapel blauer Schals, leere Gasse. Niemand da. Am Stand lehnt das Schild 'Schals 10 €'."
+   "note": "Zurück zum Vormittag: Ruth allein hinter ihrem kleinen Stand, davor hohe Stapel blauer Schals, leere Gasse. Niemand da. Am Stand lehnt das Schild 'Schals 10 €'.",
+   "ware": "schild",
+   "kamera": [
+    [
+     0.2,
+     -0.4,
+     1.5
+    ],
+    [
+     1.36,
+     3.3,
+     1.25
+    ],
+    3.6,
+    5.6
+   ]
   },
   {
    "id": "s4",
@@ -333,7 +369,8 @@
     }
    ],
    "sfx": [],
-   "note": "Näher an Ruth: Hände ruhig auf den Schals, Blick nach unten. Es geht ihr um mehr als Geld."
+   "note": "Näher an Ruth: Hände ruhig auf den Schals, Blick nach unten. Es geht ihr um mehr als Geld.",
+   "ware": "schild"
   },
   {
    "id": "s6",
@@ -368,7 +405,13 @@
     }
    ],
    "sfx": [],
-   "note": "Lena bleibt als Erste stehen und fragt, ehrlich neugierig. Über Ruths Schulter gesehen, blaue Schals zwischen beiden."
+   "note": "Lena bleibt als Erste stehen und fragt, ehrlich neugierig. Über Ruths Schulter gesehen, blaue Schals zwischen beiden.",
+   "ware": "schild",
+   "schulter": [
+    0.75,
+    0.31,
+    -0.05
+   ]
   },
   {
    "id": "s7",
@@ -403,7 +446,8 @@
    ],
    "sfx": [],
    "note": "Ruth ist überrascht, dann wird ihr Gesicht weich. Mit dieser Frage hat sie nicht gerechnet.",
-   "partner": "kunde"
+   "partner": "kunde",
+   "ware": "schild"
   },
   {
    "id": "s8",
@@ -445,7 +489,8 @@
    ],
    "sfx": [],
    "note": "Wir hören Ruths Antwort nicht, wir sehen sie nur auf Lenas Gesicht: Neugier wird Rührung. Dann öffnet Lena ruhig eine Hand und bittet um das Schild.",
-   "partner": "stand"
+   "partner": "stand",
+   "ware": "schild"
   },
   {
    "id": "s9",
@@ -550,7 +595,8 @@
    ],
    "sfx": [],
    "note": "Karim will vorbei, bleibt stehen, liest nach unten auf das Schild. Sein Gesicht wird ernst und weich. Das Schild selbst bleibt unter dem Bildrand.",
-   "partner": "stand"
+   "partner": "stand",
+   "ware": "schals"
   },
   {
    "id": "s12",
@@ -610,7 +656,13 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth versteht nicht, warum er zu viel gibt. Blick über Karims Schulter."
+   "note": "Ruth versteht nicht, warum er zu viel gibt. Blick über Karims Schulter.",
+   "ware": "schals",
+   "schulter": [
+    0.75,
+    0.31,
+    0.04
+   ]
   },
   {
    "id": "s14",
@@ -638,7 +690,8 @@
    ],
    "sfx": [],
    "note": "Karim sagt es leise und freundlich, er nimmt das Geld nicht zurück.",
-   "partner": "stand"
+   "partner": "stand",
+   "ware": "schals"
   },
   {
    "id": "s15",
@@ -744,7 +797,13 @@
     }
    ],
    "sfx": [],
-   "note": "Lena ist zurück. Ruth fragt sie fassungslos, was auf dem Schild steht."
+   "note": "Lena ist zurück. Ruth fragt sie fassungslos, was auf dem Schild steht.",
+   "ware": "leer",
+   "schulter": [
+    0.75,
+    0.31,
+    0.04
+   ]
   },
   {
    "id": "s18",
@@ -779,7 +838,8 @@
    ],
    "sfx": [],
    "note": "Lena bleibt ganz bescheiden: Es ist Ruths eigene Geschichte.",
-   "partner": "stand"
+   "partner": "stand",
+   "ware": "leer"
   },
   {
    "id": "s19",
@@ -850,7 +910,8 @@
    ],
    "sfx": [],
    "note": "Ruth liest zu Ende. Der letzte Satz ist von Lena, er bringt sie zum Lächeln. Kein Weinen, nur feuchte Augen.",
-   "partner": "kunde"
+   "partner": "kunde",
+   "ware": "leer"
   },
   {
    "id": "s21",
@@ -878,7 +939,8 @@
    ],
    "sfx": [],
    "note": "Lena möchte den letzten Schal kaufen, den keiner wollte.",
-   "partner": "stand"
+   "partner": "stand",
+   "ware": "leer"
   },
   {
    "id": "s22",
@@ -944,7 +1006,22 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth schenkt Lena den Schal, der zwischen beiden auf dem leeren Tisch liegt. Gleiche Anordnung wie in s1: dort nimmt Lena das Schild, hier bekommt sie den Schal. So schließt sich die Schleife."
+   "note": "Ruth schenkt Lena den Schal, der zwischen beiden auf dem leeren Tisch liegt. Gleiche Anordnung wie in s1: dort nimmt Lena das Schild, hier bekommt sie den Schal. So schließt sich die Schleife.",
+   "ware": "leer",
+   "kamera": [
+    [
+     0.72,
+     1.25,
+     1.72
+    ],
+    [
+     1.5,
+     3.3,
+     1.08
+    ],
+    1.5,
+    4.0
+   ]
   }
  ]
 }

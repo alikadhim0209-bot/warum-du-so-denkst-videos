@@ -139,7 +139,8 @@ def build(variant='tag', **kw):
     b = MB(41); [bottle(b, M, (1.55, .02, .803), 'trinkglas', .2, .04) for _ in range(1)]; b.lathe([(.001, 0), (.055, .001), (.07, .11), (.066, .11), (.055, .01), (.001, .01)], (3.15, .03, .803), M['keramik'], 26); leaf_plant(b, (3.15, .03, .90), M['blatt'], np.random.default_rng(6), 20, .34, .011, 1.0); b.lathe([(.001, 0), (.06, .001), (.075, .12), (.071, .12), (.06, .01), (.001, .01)], (5.75, .03, .803), M['terrakotta'], 26); leaf_plant(b, (5.75, .03, .91), M['blatt'], np.random.default_rng(8), 16, .36, .022, 1.35, .5); out(b, 'fensterbank_dinge', LEFT, wild=1); b = MB(42); b.lathe([(.001, 0), (.05, .001), (.062, .10), (.058, .10), (.05, .01), (.001, .01)], (5.55, .03, 1.122), M['keramik_ocker'], 24); leaf_plant(b, (5.55, .03, 1.21), M['blatt'], np.random.default_rng(9), 18, .24, .010, 1.2); bottle(b, M, (6.12, .04, 1.122), 'gruen', .24, .035); out(b, 'kuechenfenster_dinge', BACK, wild=1)
     # ---- outside and light
     img = ti('aussen_tag.jpg' if day else 'aussen_abend.jpg'); kb = dict(tag=5., abend=.75, nacht=.10)[v]; tn = dict(tag=(1, 1, 1.02), abend=(.75, .9, 1.25), nacht=(.45, .65, 1.2))[v]
-    backdrop(col, LEFT @ F(3.0, 0), img, kb, tint=tn, haze=.3*day); backdrop(col, BACK @ F(7.6, 0), img, kb, 15, 11.25, 10., 2.2, tint=tn, haze=.3*day)
+    backdrop(col, LEFT @ F(3.0, 0), img, kb, tint=tn, haze=.3*day); [backdrop(col, LEFT @ F(3.0+q, 0), img, kb, -11, tint=tn, haze=.3*day) for q in (-11, 11)];      # mirrored neighbours for oblique views
+    backdrop(col, BACK @ F(7.6, 0), img, kb, 15, 11.25, 10., 2.2, tint=tn, haze=.3*day)
     def pane(X, x0, x1, z0, z1, e, k, nm): q = lambda y: X @ Vector(((x0+x1)/2, y, (z0+z1)/2)); o = world.area(col, q(.03), q(-1.), (x1-x0)*.9, (z1-z0)*.9, e, k, nm); o.visible_glossy = False; return o
     E, K = dict(tag=(75, 4950), abend=(3.2, 9500), nacht=(3.2, 9500))[v]
     for i, (a, c) in enumerate(WIN): pane(LEFT, a, c, .82, 2.36, E, K, f'fenster{i}')

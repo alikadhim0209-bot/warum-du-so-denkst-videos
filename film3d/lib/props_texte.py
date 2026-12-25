@@ -66,7 +66,7 @@ def info(im, **k):
     return im
 def circled(im, ls, B, word, n, s, col=(196, 30, 34)):
     for l, b in zip(ls, B):
-        if word and word in l: x0 = b[0]+_w(l[:l.index(word)], F(n, s))*1.03; w = _w(word, F(n, s))*1.05; G.pen_circle(im, (x0+w/2, (b[1]+b[3])/2+s*.10), w/2+s*.30, s*.62, col, max(8, s*.07), 3); return
+        if word and word in l: x0 = b[0]+_w(l[:l.index(word)], F(n, s))*1.075; w = _w(word, F(n, s))*1.05; G.pen_circle(im, (x0+w/2, (b[1]+b[3])/2+s*.10), w/2+s*.30, s*.62, col, max(8, s*.07), 3); return
 # ------------------------------------------------------------------ screens
 def _zeile_card(d, im, x0, y, x1, h, t, f, fill=(22, 26, 34), bg=(255, 255, 255), anchor='l'): rr(d, (x0, y, x1, y+h), 34, fill=bg); T(d, x0+46 if anchor == 'l' else (x0+x1)/2, y+h/2, t, f, fill, 'lm' if anchor == 'l' else 'mm')
 def webseite(titel='', zeilen=(), form='handy', farbe='#23405c', uhr='14:32', **k):
@@ -206,7 +206,7 @@ def zettel2(text='', fotos=(), handschrift='lena', rueckseite=False, eingekreist
         f = fotos[0]; ph = 560; _sticker(im, foto_fuer(f.get('bild', '') if 'leer' in f.get('bild', '') else f.get('produkt', '')), (w-80-ph*.95, 80, w-80, 80+ph), 1, -3); W = w-130-ph*.95-mg; s = Fit(ls[0], n, 330, W).size; hand_lines(im, ls[:1], mg, 190, n, s, col, seed=2, bold=1); t = f.get('notiz', '')
         if t: hand_lines(im, [t], mg+10, 430, n, 200, (196, 30, 34), seed=8, bold=1)
         s, L = block('\n'.join(ls[1:]), n, w-2*mg, h-ph-220, 330, lead, brk=False); hand_lines(im, L, mg, ph+170, n, s, col, lead, 3, bold=1); return im
-    s, L = block(text, n, w-2*mg, h-2*mg, 520 if len(text) > 6 else 430, lead, brk=not re.match(r'^[\d?]+\s{2}', text)); B = hand_lines(im, L, mg, max(mg*.7, (h-len(L)*s*lead)/2-s*.05) if len(text) > 3 else 110, n, s, col, lead, 3, bold=1)
+    s, L = block(text, n, w-2*mg, h-2*mg, 520 if len(text) > 6 else 430, lead, brk=not re.match(r'^[\d?]+\s+[\d?]', text)); B = hand_lines(im, L, mg, max(mg*.7, (h-len(L)*s*lead)/2-s*.05) if len(text) > 3 else 110, n, s, col, lead, 3, bold=1)
     if eingekreist: circled(im, L, B, eingekreist, n, s)
     return im
 def signatur(im, x, y, s=150, text='V. Falk', col=(26, 48, 150), seed=4):
@@ -325,7 +325,7 @@ def heft(text='', durchgestrichen='', neu='', handschrift='emil', **k):
     if durchgestrichen and neu:
         i = next(i for i, l in enumerate(L) if neu in l); a, _, b = L[i].partition(neu); s = min(s, Fit(a+durchgestrichen+b, 'kind', 330, w-230).size); L2 = list(L); L2[i] = a+durchgestrichen+b; B = hand_lines(im, L2, 70, y0, 'kind', s, tinte, lh/s, 2, bold=1); d = ImageDraw.Draw(im); x0 = B[i][0]+tw(a, F('kind', s))*1.03; x1 = x0+tw(durchgestrichen, F('kind', s))*1.04; ym = B[i][1]+s*.66
         for q in (-.07, .06): d.line([(x0-24, ym+s*q+10), (x1+24, ym+s*q-14)], fill=(200, 34, 36), width=15)
-        hand_lines(im, [neu], x0-10, B[i][1]-s*.92, 'kind', s*1.05, (200, 34, 36), seed=9, bold=2); return im
+        hand_lines(im, [neu], x1+s*.42, B[i][1]-s*.30, 'kind', s*1.05, (200, 34, 36), seed=9, bold=2); return im
     hand_lines(im, L, 70, y0, 'kind', s, tinte, lh/s, 2, bold=1, wob=1.2); return im
 def kassenanzeige(text='FEHLT: 4,80 €', **k):
     im = Image.new('RGB', (1500, 560), (10, 26, 30)); d = ImageDraw.Draw(im); a, _, b = text.partition(': '); T(d, 80, 140, a+':', F('inter7', 170), (120, 236, 190)); T(d, 1420, 380, b, Fit(b, 'inter9', 330, 1340), (150, 255, 214), 'rm'); return im
@@ -366,8 +366,8 @@ def druck_farben():
     def f():
         w, h = 1300, 1000; g = np.random.default_rng(12); im = Image.new('RGB', (w, h), (240, 226, 200)); d = ImageDraw.Draw(im); C = ((214, 92, 70), (240, 178, 62), (66, 128, 150), (128, 170, 116), (222, 150, 160), (72, 76, 120))
         for i in range(15): x, y = g.uniform(0, w), g.uniform(0, h); r = g.uniform(130, 330); t = np.linspace(0, 6.28, 40); k = 1+.25*np.sin(t*2+g.random()*6)+.15*np.sin(t*3+g.random()*6); d.polygon([*zip(x+r*k*np.cos(t), y+r*.8*k*np.sin(t))], fill=C[i % 6])
-        a = np.asarray(im.filter(ImageFilter.GaussianBlur(26)), 'f4'); return Image.fromarray((a*(1+.035*G.fbm(h, w, 9, 3, 3))[..., None]).clip(0, 255).astype('u1'))
-    return _druck('druck_farben', f)
+        a = np.asarray(im.filter(ImageFilter.GaussianBlur(5)), 'f4'); return Image.fromarray((a*(1+.035*G.fbm(h, w, 9, 3, 3))[..., None]).clip(0, 255).astype('u1'))
+    return _druck('druck_farben2', f)
 def fotoapp(beschreibung='', img=None, uhr='21:08', **k):
     p = img or foto_fuer(beschreibung); im = G.foto(p, uhr); return im
 # ------------------------------------------------------------------ dispatch

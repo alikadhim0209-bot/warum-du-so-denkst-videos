@@ -179,7 +179,12 @@
       ],
       "data": {
        "marke": false
-      }
+      },
+      "offset": [
+       -0.03,
+       0,
+       0
+      ]
      },
      "beats": [
       {
@@ -217,7 +222,7 @@
    ],
    "kamera": [
     [
-     0.25,
+     0.0,
      1.95,
      1.6
     ],
@@ -288,8 +293,8 @@
       "hand": "L"
      },
      "shift": [
-      -0.15,
-      -0.63,
+      -0.27,
+      -0.66,
       -40
      ],
      "over": {
@@ -322,7 +327,21 @@
     "Berg",
     "R. Anders"
    ],
-   "licht": 1
+   "licht": 1,
+   "kamera": [
+    [
+     0.25,
+     -3.1,
+     1.45
+    ],
+    [
+     0.12,
+     1.0,
+     1.18
+    ],
+    2.5,
+    5.6
+   ]
   },
   {
    "id": "s4",
@@ -369,7 +388,7 @@
    ],
    "kamera": [
     [
-     0.22,
+     0.0,
      1.95,
      1.6
     ],
@@ -394,7 +413,7 @@
    "door": "offen",
    "focus": "lena",
    "size": "nah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -427,7 +446,7 @@
    "door": "offen",
    "focus": "viktor",
    "size": "nah",
-   "angle": "links",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -527,6 +546,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     -1.5,
+     -0.95,
+     1.45
+    ],
+    [
+     0.27,
+     0.9,
+     1.12
+    ],
+    3.3,
+    5.6
    ]
   },
   {
@@ -558,6 +591,11 @@
        "word": 3,
        "look": "lena"
       }
+     ],
+     "shift": [
+      0,
+      -0.15,
+      -35
      ]
     }
    ],
@@ -567,6 +605,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.19,
+     -0.48,
+     1.47
+    ],
+    [
+     1.27,
+     0.46,
+     1.425
+    ],
+    0.62,
+    3.5
    ]
   },
   {
@@ -598,6 +650,11 @@
        "word": 6,
        "emotion": "schmunzelt"
       }
+     ],
+     "shift": [
+      0,
+      -0.35,
+      45
      ]
     }
    ],
@@ -607,6 +664,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.75,
+     -0.2,
+     1.54
+    ],
+    [
+     -0.205,
+     0.73,
+     1.515
+    ],
+    0.48,
+    3.5
    ]
   },
   {
@@ -658,12 +729,35 @@
      "key": "lena",
      "outfit": "drinnen",
      "mark": "offen",
-     "pose": "reicht",
+     "pose": "steht",
      "emotion": "freundlich",
      "look": "viktor",
      "prop": {
       "kind": "papier",
-      "hand": "R"
+      "hand": "L",
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       45,
+       0,
+       0
+      ]
+     },
+     "over": {
+      "arm_L": {
+       "base": "reicht",
+       "at": [
+        -0.06,
+        -0.43,
+        -0.09
+       ]
+      },
+      "chest": [
+       4,
+       0,
+       -4
+      ]
      }
     },
     {
@@ -680,6 +774,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.17,
+     -0.75,
+     1.6
+    ],
+    [
+     -0.27,
+     1.05,
+     1.4
+    ],
+    0.95,
+    4.0
    ]
   },
   {
@@ -693,8 +801,8 @@
    "variant": "abend",
    "door": "offen",
    "focus": "viktor",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -707,7 +815,10 @@
      "look": "lena",
      "prop": {
       "kind": "papier",
-      "hand": "R"
+      "hand": "R",
+      "data": {
+       "size": "a5"
+      }
      },
      "beats": [
       {
@@ -715,7 +826,17 @@
        "word": 3,
        "look": "hand"
       }
-     ]
+     ],
+     "over": {
+      "arm_R": {
+       "base": "papier_lesen",
+       "at": [
+        -0.03,
+        -0.32,
+        -0.15
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
@@ -867,10 +988,22 @@
       "graphic": {
        "kind": "brief",
        "data": {
-        "text": "QUITTUNG, 1. Oktober. Miete 780 € bar erhalten. V. Falk",
-        "handschrift": true
+        "text": "QUITTUNG\n1. Oktober\nMiete 780 €\nbar erhalten.",
+        "handschrift": true,
+        "unterschrift": "V. Falk",
+        "form": "hoch"
        }
-      }
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "offset": [
+       -0.03,
+       0,
+       0
+      ]
      }
     }
    ],
@@ -954,9 +1087,36 @@
       "graphic": {
        "kind": "brief",
        "data": {
-        "text": "QUITTUNG, 2. März. Miete 640 € bar erhalten. V. Falk",
-        "handschrift": true
+        "text": "QUITTUNG\n2. März\nMiete 640 €\nbar erhalten.",
+        "handschrift": true,
+        "unterschrift": "V. Falk",
+        "form": "hoch"
        }
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ],
+      "offset": [
+       -0.03,
+       0,
+       0
+      ]
+     },
+     "shift": [
+      0,
+      -0.15,
+      -40
+     ],
+     "over": {
+      "arm_R": {
+       "base": "papier_lesen",
+       "at": [
+        -0.14,
+        -0.33,
+        -0.12
+       ]
       }
      }
     }
@@ -967,6 +1127,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.03,
+     -0.67,
+     1.46
+    ],
+    [
+     1.26,
+     0.46,
+     1.345
+    ],
+    0.95,
+    4.0
    ]
   },
   {
@@ -1025,6 +1199,11 @@
        "word": 3,
        "look": "ruth"
       }
+     ],
+     "shift": [
+      0,
+      0,
+      -65
      ]
     }
    ],
@@ -1034,6 +1213,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     1.2,
+     -0.42,
+     1.6
+    ],
+    [
+     -0.19,
+     0.06,
+     1.575
+    ],
+    0.66,
+    3.5
    ]
   },
   {
@@ -1056,12 +1249,40 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "nachbar",
-     "pose": "reicht",
+     "pose": "steht",
      "emotion": "schmunzelt",
      "look": "viktor",
      "prop": {
       "kind": "papier",
-      "hand": "R"
+      "hand": "L",
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       45,
+       0,
+       0
+      ]
+     },
+     "shift": [
+      0,
+      0,
+      -46
+     ],
+     "over": {
+      "arm_L": {
+       "base": "reicht",
+       "at": [
+        -0.06,
+        -0.42,
+        -0.09
+       ]
+      },
+      "chest": [
+       4,
+       0,
+       -4
+      ]
      }
     },
     {
@@ -1070,7 +1291,12 @@
      "mark": "davor",
      "pose": "steht",
      "emotion": "verlegen",
-     "look": "ruth"
+     "look": "ruth",
+     "shift": [
+      -0.75,
+      -0.28,
+      -70
+     ]
     }
    ],
    "sfx": [],
@@ -1078,6 +1304,20 @@
    "names": [
     "Berg",
     "R. Anders"
+   ],
+   "kamera": [
+    [
+     0.02,
+     -0.36,
+     1.58
+    ],
+    [
+     1.32,
+     0.62,
+     1.36
+    ],
+    0.95,
+    4.0
    ]
   }
  ]

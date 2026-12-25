@@ -62,3 +62,5 @@ python3 test_set_altstadt.py tag stand,bank 324 576 10 who=lena
 Dafür muss `cache/_<who>_steht.blend` oder `cache/_<who>_sitzt.blend` vorhanden sein.
 
 Alle Texte und Firmen sind erfunden. Herkunft der Dateien: `assets/buero/LICENSES.txt`.
+
+Altstadt marks for two people talking: `paar_l` / `paar_r` (1.1 m apart, facing each other, half turned to the camera), `vor_bank` = standing in front of the person on `bank`. Day exposure is now 1.65 with a weaker actor light: render old day plates again (`force=1`).

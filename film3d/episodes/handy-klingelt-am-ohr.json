@@ -191,7 +191,21 @@
      "secs": 1.6
     }
    ],
-   "note": "Mann in der Küche, Handy am Ohr, lacht ins Gespräch. Noch im Satz klingelt genau dieses Handy, sein Lachen friert ein."
+   "note": "Mann in der Küche, Handy am Ohr, lacht ins Gespräch. Noch im Satz klingelt genau dieses Handy, sein Lachen friert ein.",
+   "kamera": [
+    [
+     1.66,
+     0.9,
+     1.68
+    ],
+    [
+     1.7,
+     2.55,
+     1.63
+    ],
+    0.8,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -289,7 +303,21 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas plaudert völlig glaubwürdig: lacht, hört zu, fragt mitfühlend nach. Dieselbe Küche, ein früherer Morgen."
+   "note": "Jonas plaudert völlig glaubwürdig: lacht, hört zu, fragt mitfühlend nach. Dieselbe Küche, ein früherer Morgen.",
+   "kamera": [
+    [
+     0.95,
+     1.1,
+     1.68
+    ],
+    [
+     1.72,
+     2.55,
+     1.54
+    ],
+    1.12,
+    4.0
+   ]
   },
   {
    "id": "s5",
@@ -324,7 +352,22 @@
     }
    ],
    "sfx": [],
-   "note": "Überblick: Lena sitzt am Küchentisch und hört lächelnd zu, Jonas steht hinten mit dem Handy am Ohr. Ein Paar, ein normaler Morgen."
+   "note": "Überblick: Lena sitzt am Küchentisch und hört lächelnd zu, Jonas steht hinten mit dem Handy am Ohr. Ein Paar, ein normaler Morgen.",
+   "kamera": [
+    [
+     0.85,
+     -2.7,
+     1.5
+    ],
+    [
+     1.48,
+     1.2,
+     1.12
+    ],
+    2.6,
+    5.6
+   ],
+   "licht": 1
   },
   {
    "id": "s6",
@@ -401,7 +444,7 @@
    "door": "offen",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -415,7 +458,8 @@
      "prop": {
       "kind": "umschlag",
       "hand": "L"
-     }
+     },
+     "empty": "R"
     },
     {
      "key": "lena",
@@ -492,7 +536,8 @@
      "prop": {
       "kind": "umschlag",
       "hand": "L"
-     }
+     },
+     "empty": "R"
     }
    ],
    "sfx": [],
@@ -550,7 +595,12 @@
      "mark": "offen",
      "pose": "steht",
      "emotion": "geschockt",
-     "look": "karim"
+     "look": "karim",
+     "shift": [
+      0,
+      -0.38,
+      0
+     ]
     },
     {
      "key": "karim",
@@ -562,7 +612,13 @@
      "prop": {
       "kind": "umschlag",
       "hand": "L"
-     }
+     },
+     "empty": "R",
+     "shift": [
+      0,
+      0.15,
+      0
+     ]
     }
    ],
    "sfx": [
@@ -574,7 +630,21 @@
      "secs": 2.0
     }
    ],
-   "note": "Lena und Karim stehen sich stumm im Hausflur gegenüber. Beide begreifen: Da war nie jemand dran."
+   "note": "Lena und Karim stehen sich stumm im Hausflur gegenüber. Beide begreifen: Da war nie jemand dran.",
+   "kamera": [
+    [
+     1.45,
+     -0.62,
+     1.5
+    ],
+    [
+     -0.25,
+     0.36,
+     1.18
+    ],
+    2.4,
+    5.6
+   ]
   },
   {
    "id": "s13",
@@ -683,7 +753,21 @@
      "secs": 2.6
     }
    ],
-   "note": "Wieder das erste Bild: Jonas spielt sein Gespräch wie immer. Dann klingelt das Handy an seinem Ohr, das Lachen friert ein, er nimmt es langsam herunter."
+   "note": "Wieder das erste Bild: Jonas spielt sein Gespräch wie immer. Dann klingelt das Handy an seinem Ohr, das Lachen friert ein, er nimmt es langsam herunter.",
+   "kamera": [
+    [
+     1.66,
+     0.9,
+     1.68
+    ],
+    [
+     1.71,
+     2.55,
+     1.6
+    ],
+    0.9,
+    4.0
+   ]
   },
   {
    "id": "s16",
@@ -706,7 +790,12 @@
      "mark": "raum",
      "pose": "steht",
      "emotion": "traurig",
-     "look": "jonas"
+     "look": "jonas",
+     "shift": [
+      0,
+      0,
+      150
+     ]
     }
    ],
    "sfx": [
@@ -742,7 +831,11 @@
      "mark": "kueche",
      "pose": "steht",
      "emotion": "verlegen",
-     "look": "boden",
+     "look": [
+      0.1,
+      0.8,
+      -0.42
+     ],
      "prop": {
       "kind": "handy",
       "hand": "R"
@@ -759,7 +852,21 @@
    ],
    "sfx": [],
    "note": "Jonas gibt es zu. Aus dem Lügner wird ein Mann, der seinen Bruder vermisst.",
-   "partner": "raum"
+   "partner": "raum",
+   "kamera": [
+    [
+     1.3,
+     1.35,
+     1.68
+    ],
+    [
+     1.78,
+     2.55,
+     1.63
+    ],
+    0.55,
+    4.0
+   ]
   },
   {
    "id": "s18",
@@ -773,7 +880,7 @@
    "door": "offen",
    "focus": "karim",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -794,7 +901,8 @@
        "emotion": "schmunzelt",
        "line": "l19"
       }
-     ]
+     ],
+     "empty": "R"
     },
     {
      "key": "jonas",
@@ -873,7 +981,21 @@
     }
    ],
    "sfx": [],
-   "note": "Beide Brüder sitzen zusammen am Küchentisch und reden wirklich miteinander. Dazu die Erklärung des Effekts."
+   "note": "Beide Brüder sitzen zusammen am Küchentisch und reden wirklich miteinander. Dazu die Erklärung des Effekts.",
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.35,
+    5.6
+   ]
   },
   {
    "id": "s21",
@@ -929,7 +1051,21 @@
     }
    ],
    "sfx": [],
-   "note": "Gleicher Bildausschnitt wie die erste Einstellung: Jonas, Handy am Ohr, lacht. Diesmal echt. Geht nahtlos in den Anfang über."
+   "note": "Gleicher Bildausschnitt wie die erste Einstellung: Jonas, Handy am Ohr, lacht. Diesmal echt. Geht nahtlos in den Anfang über.",
+   "kamera": [
+    [
+     1.66,
+     0.9,
+     1.68
+    ],
+    [
+     1.7,
+     2.55,
+     1.63
+    ],
+    0.8,
+    4.0
+   ]
   }
  ]
 }

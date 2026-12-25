@@ -172,7 +172,21 @@
      "mark": "tisch1_b",
      "pose": "zeigt",
      "emotion": "wuetend",
-     "look": "karim"
+     "look": "karim",
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
+      }
+     ]
     },
     {
      "key": "karim",
@@ -192,7 +206,21 @@
      "secs": 3.0
     }
    ],
-   "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene, fast leere Keksdose zwischen beiden. Streit um Kekse, sofort klar."
+   "note": "Mann im Anzug zeigt empört auf den ruhigen Mann gegenüber. Offene, fast leere Keksdose zwischen beiden. Streit um Kekse, sofort klar.",
+   "kamera": [
+    [
+     -1.5,
+     -1.4,
+     1.42
+    ],
+    [
+     0,
+     0,
+     1.02
+    ],
+    1.95,
+    4.0
+   ]
   },
   {
    "id": "s2",
@@ -242,7 +270,21 @@
      "mark": "tisch1_a",
      "pose": "sitzt",
      "emotion": "neutral",
-     "look": "weg"
+     "look": "weg",
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 4,
+        "deckel": false
+       }
+      }
+     ]
     }
    ],
    "sfx": [
@@ -254,7 +296,37 @@
      "secs": 1.2
     }
    ],
-   "note": "Viktors Blick von der Tür: zwei fast gleiche Tische nebeneinander. An einem sitzt Karim mit Keksdose, der andere (tisch2) ist leer. Faire Spur: dort stehen schon Tasse und Dose, unscharf."
+   "note": "Viktors Blick von der Tür: zwei fast gleiche Tische nebeneinander. An einem sitzt Karim mit Keksdose, der andere (tisch2) ist leer. Faire Spur: dort stehen schon Tasse und Dose, unscharf.",
+   "cam": "totale",
+   "dinge": [
+    {
+     "kind": "blechdose",
+     "data": {
+      "kekse": 4,
+      "deckel": false
+     },
+     "ort": [
+      1.84,
+      1.1,
+      0.751
+     ],
+     "dreh": 20
+    }
+   ],
+   "kamera": [
+    [
+     -1.9,
+     -2.9,
+     1.75
+    ],
+    [
+     0.5,
+     0.5,
+     0.9
+    ],
+    3.6,
+    8.0
+   ]
   },
   {
    "id": "s4",
@@ -288,7 +360,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -305,6 +377,20 @@
        "word": 4,
        "look": "hand",
        "emotion": "schmunzelt"
+      }
+     ],
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 4,
+        "deckel": false
+       }
       }
      ]
     }
@@ -367,7 +453,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -384,6 +470,20 @@
        "word": 5,
        "emotion": "ueberheblich",
        "look": "karim"
+      }
+     ],
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 3,
+        "deckel": false
+       }
       }
      ]
     }
@@ -430,7 +530,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "halbnah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -440,7 +540,21 @@
      "mark": "tisch1_b",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
-     "look": "hand"
+     "look": "hand",
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 1,
+        "deckel": false
+       }
+      }
+     ]
     },
     {
      "key": "karim",
@@ -452,7 +566,21 @@
     }
    ],
    "sfx": [],
-   "note": "Beide sitzen still und schauen auf den letzten Keks in der Dose zwischen ihnen."
+   "note": "Beide sitzen still und schauen auf den letzten Keks in der Dose zwischen ihnen.",
+   "kamera": [
+    [
+     0.45,
+     -2.3,
+     1.62
+    ],
+    [
+     0,
+     0,
+     0.95
+    ],
+    2.6,
+    4.0
+   ]
   },
   {
    "id": "s10",
@@ -494,7 +622,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -506,10 +634,11 @@
      "emotion": "freundlich",
      "look": "viktor",
      "prop": {
-      "kind": "keksdose",
+      "kind": "blechdose",
       "hand": "R",
       "data": {
-       "kekse": 0.5
+       "kekse": 0.5,
+       "deckel": false
       }
      }
     }
@@ -528,7 +657,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "nah",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -550,6 +679,20 @@
        "word": 4,
        "pose": "zeigt",
        "look": "weg"
+      }
+     ],
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
       }
      ]
     }
@@ -593,11 +736,39 @@
      "mark": "tisch1_b",
      "pose": "haende_tisch",
      "emotion": "genervt",
-     "look": "lena"
+     "look": "lena",
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
+      }
+     ]
     }
    ],
    "sfx": [],
-   "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin. Sie verrät noch nichts."
+   "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin. Sie verrät noch nichts.",
+   "kamera": [
+    [
+     -0.75,
+     -2.1,
+     1.45
+    ],
+    [
+     0.34,
+     0.35,
+     1.12
+    ],
+    2.3,
+    4.0
+   ]
   },
   {
    "id": "s14",
@@ -727,7 +898,7 @@
    "variant": "tag",
    "focus": "viktor",
    "size": "gross",
-   "angle": "front",
+   "angle": "links",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -749,6 +920,20 @@
        "word": 3,
        "emotion": "verlegen"
       }
+     ],
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
+      }
      ]
     }
    ],
@@ -766,7 +951,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "gross",
-   "angle": "front",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -776,7 +961,21 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
-     "look": "viktor"
+     "look": "viktor",
+     "props": [
+      {
+       "kind": "blechdose",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.71
+       ],
+       "data": {
+        "kekse": 0.5,
+        "deckel": false
+       }
+      }
+     ]
     }
    ],
    "sfx": [],
@@ -806,10 +1005,11 @@
      "emotion": "verlegen",
      "look": "karim",
      "prop": {
-      "kind": "keksdose",
+      "kind": "blechdose",
       "hand": "R",
       "data": {
-       "kekse": 4
+       "kekse": 4,
+       "deckel": false
       }
      },
      "beats": [
@@ -830,7 +1030,21 @@
     }
    ],
    "sfx": [],
-   "note": "Spiegelbild von vorhin: Jetzt hält Viktor Karim seine volle Dose hin."
+   "note": "Spiegelbild von vorhin: Jetzt hält Viktor Karim seine volle Dose hin.",
+   "kamera": [
+    [
+     -1.5,
+     -1.4,
+     1.42
+    ],
+    [
+     0,
+     0,
+     1.02
+    ],
+    1.95,
+    4.0
+   ]
   },
   {
    "id": "s21",

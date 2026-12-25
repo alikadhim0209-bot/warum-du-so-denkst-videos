@@ -142,7 +142,7 @@ def handy(screen_img=None, strength=1.5, case=None, **k):
     return done(b, 'handy', (0, 0, -.018), mitte=(0, 0, .018))
 def laptop(screen_img=None, winkel=108, strength=1.5, **k):
     """notebook; origin = centre of the bottom, screen faces -Y"""
-    img = k.get('screen', screen_img) or graphic('folie'); b = MB(2); w, dp = .325, .225; al = pbr('alu', '#a9abb0', .34, 1., var=.05, bump=.08, bscale=3000); key = pbr('taste', '#17181b', .5, bump=.1); kb = pbr('tastfeld', '#26282c', .6)
+    img = k.get('screen', screen_img) or graphic('folie'); b = MB(2); w, dp = .325, .225; al = pbr('alu', '#a9abb0', .42, 1., var=0, rvar=0, bump=.05, bscale=3000); key = pbr('taste', '#17181b', .5, bump=.1); kb = pbr('tastfeld', '#26282c', .6)
     slab(b, w, dp, .013, .010, .003, al, al, al, c=(0, 0, .0075), rot=rx(-90)); slab(b, w-.045, .100, .0006, .003, .0002, kb, c=(0, .035, .0141), rot=rx(-90))
     for r in range(5):
         n = 13; q = (w-.055)/n
@@ -154,7 +154,7 @@ def laptop(screen_img=None, winkel=108, strength=1.5, **k):
 def monitor(screen_img=None, strength=1.5, **k):
     """desktop screen; origin = foot, screen faces -Y"""
     img = k.get('screen', screen_img) or graphic('monitor_depot'); b = MB(3); w, h = .56, .36; pl = black(); z = .33
-    slab(b, w, h, .018, .008, .004, pl, pl, pl, c=(0, 0, z)); plane_img(b, w-.014, h-.020, .001, screen(img, strength, True), (0, -.0092, z+.003)); al = pbr('alu', '#a9abb0', .34, 1., var=.05); b.box((0, .035, .17), (.055, .02, .30), al, bevel=.004); slab(b, .24, .19, .008, .02, .003, al, c=(0, .03, .004), rot=rx(-90)); b.box((.25, -.0095, z-h/2+.006), (.004, .001, .001), pbr('led', '#7dffb0', .3), bevel=.0002)
+    slab(b, w, h, .018, .008, .004, pl, pl, pl, c=(0, 0, z)); plane_img(b, w-.014, h-.020, .001, screen(img, strength, True), (0, -.0092, z+.003)); al = pbr('alu', '#a9abb0', .42, 1., var=0, rvar=0); b.box((0, .035, .17), (.055, .02, .30), al, bevel=.004); slab(b, .24, .19, .008, .02, .003, al, c=(0, .03, .004), rot=rx(-90)); b.box((.25, -.0095, z-h/2+.006), (.004, .001, .001), pbr('led', '#7dffb0', .3), bevel=.0002)
     return done(b, 'monitor', (0, 0, 0), mitte=(0, -.0092, z+.003))
 # ------------------------------------------------------------------ paper
 SIZES = dict(a4=(.210, .297), brief=(.176, .250), bon=(.058, None), zettel=(.076, .076), karte=(.105, .148), quer=(.210, .149), a5=(.148, .210), bild=(None, None))
@@ -338,8 +338,8 @@ def schluessel(anhaenger=None, n=2, **k):
     if anhaenger:
         p = graphic('klingelschild', name=anhaenger, hand=True, w=900, h=420); Q = ry(-52); c0 = Q @ np.array((0, 0, -.0400)); c0[1] = .004; slab(b, .024, .052, .0022, .005, .0009, pbr('anh', '#2d5d8f', .35, coat=.3), c=c0, rot=Q); plane_img(b, .044, .0185, .001, imgmat(p, 'karte'), c0+(0, -.00115, 0), Q @ ry(90))
     return done(b, 'schluessel', (0, 0, 0), mitte=(0, 0, -.03))
-def paket(an='Lena Berger', strasse='Lindenweg 4', ort='12345 Lindental', w=.30, h=.16, d=.22, etikett=None, hinweis=None, beschaedigt=False, **k):
-    """parcel: label on top; origin = centre of the bottom"""
+def paket(an='Lena Berger', strasse='Lindenweg 4', ort='12345 Lindental', w=.30, h=.16, d=.22, etikett=None, hinweis=None, beschaedigt=False, filzstift=None, **k):
+    """parcel: label on top; origin = centre of the bottom.  filzstift='Küche': moving box, felt pen on all four sides instead of the label"""
     b = MB(1); m = cardboard(); n = 34; g = noise2((n+1, n+1), 9, 4)
     def face(o, u, v, uw, vw):
         s = np.linspace(0, 1, n+1); S, T = np.meshgrid(s, s, indexing='ij'); e = np.minimum(np.minimum(S, 1-S)*uw, np.minimum(T, 1-T)*vw); rd = .0035; dn = np.where(e < rd, rd-np.sqrt(np.clip(rd**2-(rd-e)**2, 0, None)), 0); nr = np.cross(u, v); bl = (.0035+(.010 if beschaedigt else 0))*np.sin(S*math.pi)*np.sin(T*math.pi)*(.5+.5*g)
@@ -348,6 +348,12 @@ def paket(an='Lena Berger', strasse='Lindenweg 4', ort='12345 Lindental', w=.30,
     seam = pbr('naht', '#3a2a1a', .9)
     for s in (-1, 1): face((-x, -y if s < 0 else .0006, h), (1, 0, 0), (0, 1, 0), w, y-.0006)
     b.box((0, 0, h-.004), (w-.01, .003, .004), seam, bevel=.0002); tp = pbr('klebeband', '#a87b45', .16, coat=.9, var=.12, rvar=.05, vscale=140); q = np.linspace(-x-.0004, x+.0004, 60); zz = h+.0044+.0004*np.sin(q*160); path = np.c_[np.r_[[-x-.0008]*8, q, [x+.0008]*8], np.r_[np.linspace(h-.06, h-.003, 8), zz, np.linspace(h-.003, h-.06, 8)]]; path[8:12, 1] -= np.array((.0036, .0018, .0008, .0002)); path[-12:-8, 1] -= np.array((.0002, .0008, .0018, .0036)); Y = np.linspace(-tw_/2, tw_/2, 9); X = np.stack([np.broadcast_to(path[:, :1], (len(path), 9)), np.broadcast_to(Y, (len(path), 9)), np.broadcast_to(path[:, 1:], (len(path), 9))], -1); b.grid(X, tp, None, True)
+    if filzstift:
+        q = os.path.join(OUT, f"filz_{G.hashlib.md5(filzstift.encode()).hexdigest()[:10]}.png")
+        if not os.path.exists(q): im = G.Image.new('RGB', (900, 420), (255, 255, 255)); G.handwrite(im, (70, 20), filzstift, 'hand', min(300, int(1700/len(filzstift))), (20, 20, 24), None, 1., 3); a = im.convert('L').point(lambda v: 255-v); o = G.Image.new('RGBA', im.size, (24, 22, 22, 0)); o.putalpha(a); os.makedirs(OUT, exist_ok=True); o.save(q)
+        fm = bpy.data.materials.new('filzstift'); fm.use_nodes = True; nt = fm.node_tree; bs = next(x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED'); ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(q); ti.extension = 'CLIP'; nt.links.new(ti.outputs['Alpha'], bs.inputs['Alpha']); bs.inputs['Base Color'].default_value = (.012, .011, .012, 1); bs.inputs['Roughness'].default_value = .6
+        for a, L_, o_ in ((0, w, y), (180, w, y), (90, d, x), (-90, d, x)): c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); W_ = L_*.72; H_ = W_*.467; b.quad([(c*u+s*(o_+.008), s*u-c*(o_+.008), v) for u, v in ((-W_/2, h*.52-H_/2), (W_/2, h*.52-H_/2), (W_/2, h*.52+H_/2), (-W_/2, h*.52+H_/2))], fm, [(0, 0), (1, 0), (1, 1), (0, 1)])
+        return done(b, 'paket', (0, 0, 0))
     p = etikett or graphic('etikett', an=an, strasse=strasse, ort=ort, hinweis=hinweis); L = .15 if w > .22 else w*.6; sheet(b, L, L*2/3, imgmat(p, 'aufkleber'), None, wave=.0004, c=(w*.10, -d*.27, h+.0052), rot=rz(-3) @ rx(-90), n=40)
     return done(b, 'paket', (0, 0, 0), etik=(w*.10, -d*.27, h+.005))
 def papiertuete(w=.26, h=.34, d=.12, aufdruck=None, farbe='#b98f61', **k):
@@ -484,6 +490,10 @@ MAKE = dict(mantel=mantel, handy=handy, papier=papier, umschlag=umschlag, tasse=
             bilderrahmen=bilderrahmen, uhr=uhr, kuckucksuhr=kuckucksuhr, klingel=klingel, ausweis=ausweis, preisschild=preisschild, schulheft=schulheft, buch=buch, pflanze=pflanze, ware=_dose, zettel=zettel, bon=bon)
 def make(kind, **data):
     """prop as one mesh object in collection PROPS (flag near=1).  Origin = grip point, front faces -Y"""
+    if kind not in MAKE:
+        import props_dinge as D         # extra objects of the scripts: mantel, tastenhandy, blechdose, kuvert ...
+        if kind == 'mantel': data.pop('stoff', None); return D.ding('mantel_haengend', **{'L': .95, **data})
+        if kind in D.DINGE: return D.ding(kind, **data)
     if kind not in MAKE: raise KeyError(f'make {kind!r}: unknown, use one of {sorted(MAKE)}')
     return MAKE[kind](**data)
 if __name__ == '__main__':

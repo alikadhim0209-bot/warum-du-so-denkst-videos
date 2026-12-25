@@ -194,7 +194,21 @@
      "secs": 1.4
     }
    ],
-   "note": "Ruth, um die 70, im Mantel, ganz nah. Das Handy klingelt in ihrer Hand, und sie lächelt. Hintergrund völlig unscharf: Der Ort darf NICHT erkennbar sein, kein Schreibtisch, keine zweite Person im Bild."
+   "note": "Ruth, um die 70, im Mantel, ganz nah. Das Handy klingelt in ihrer Hand, und sie lächelt. Hintergrund völlig unscharf: Der Ort darf NICHT erkennbar sein, kein Schreibtisch, keine zweite Person im Bild.",
+   "kamera": [
+    [
+     0.55,
+     0.12,
+     1.2
+    ],
+    [
+     -0.33,
+     -0.9,
+     1.08
+    ],
+    0.52,
+    2.8
+   ]
   },
   {
    "id": "s2",
@@ -329,7 +343,21 @@
      ]
     }
    ],
-   "note": "Ruth klingt erschrocken, fragt dann aber ganz harmlos nach. Wieder eng, Hintergrund unscharf, Ort nicht erkennbar."
+   "note": "Ruth klingt erschrocken, fragt dann aber ganz harmlos nach. Wieder eng, Hintergrund unscharf, Ort nicht erkennbar.",
+   "kamera": [
+    [
+     0.75,
+     0.12,
+     1.24
+    ],
+    [
+     -0.33,
+     -0.9,
+     1.08
+    ],
+    0.68,
+    2.8
+   ]
   },
   {
    "id": "s6",
@@ -466,7 +494,21 @@
      ]
     }
    ],
-   "note": "Die Falle: Ruth schaut knapp an der Kamera vorbei auf etwas, das wir noch nicht sehen, und beschreibt es."
+   "note": "Die Falle: Ruth schaut knapp an der Kamera vorbei auf etwas, das wir noch nicht sehen, und beschreibt es.",
+   "kamera": [
+    [
+     0.75,
+     0.12,
+     1.24
+    ],
+    [
+     -0.33,
+     -0.9,
+     1.08
+    ],
+    0.68,
+    2.8
+   ]
   },
   {
    "id": "s10",
@@ -622,7 +664,20 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
-     "look": "ruth"
+     "look": "ruth",
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        -0.12,
+        0.62
+       ],
+       "data": {
+        "farbe": "blau"
+       }
+      }
+     ]
     }
    ],
    "sfx": [
@@ -634,7 +689,21 @@
      "secs": 3.0
     }
    ],
-   "note": "Die Auflösung in einem Bild: Ruth mit Handy am Ohr sitzt genau an diesem Schreibtisch, ihr gegenüber der echte Herr Sandner, zwischen ihnen Namensschild und blaue Tasse. Kamera zieht auf."
+   "note": "Die Auflösung in einem Bild: Ruth mit Handy am Ohr sitzt genau an diesem Schreibtisch, ihr gegenüber der echte Herr Sandner, zwischen ihnen Namensschild und blaue Tasse. Kamera zieht auf.",
+   "kamera": [
+    [
+     -1.95,
+     -1.55,
+     1.5
+    ],
+    [
+     -0.06,
+     -0.24,
+     0.95
+    ],
+    2.09,
+    5.6
+   ]
   },
   {
    "id": "s14",
@@ -755,6 +824,19 @@
        "emotion": "schmunzelt",
        "look": "hand"
       }
+     ],
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        -0.12,
+        0.62
+       ],
+       "data": {
+        "farbe": "blau"
+       }
+      }
      ]
     }
    ],
@@ -829,7 +911,20 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "ruth"
+     "look": "ruth",
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        -0.12,
+        0.62
+       ],
+       "data": {
+        "farbe": "blau"
+       }
+      }
+     ]
     },
     {
      "key": "ruth",
@@ -840,7 +935,21 @@
      "look": "karim"
     }
    ],
-   "note": "Sandner sagt Ruth in einem Satz, worauf es ankommt. Das Handy liegt still auf dem Tisch."
+   "note": "Sandner sagt Ruth in einem Satz, worauf es ankommt. Das Handy liegt still auf dem Tisch.",
+   "kamera": [
+    [
+     -1.45,
+     -1.75,
+     1.5
+    ],
+    [
+     -0.1,
+     0.15,
+     1.05
+    ],
+    1.55,
+    4
+   ]
   },
   {
    "id": "s20",
@@ -921,7 +1030,21 @@
     }
    ],
    "note": "Ruth nimmt das klingelnde Handy, schaut kurz zu Sandner und lächelt dann aufs Display. Gleiche Haltung wie im ersten Bild: Schleife.",
-   "partner": "chef"
+   "partner": "chef",
+   "kamera": [
+    [
+     0.35,
+     0.42,
+     1.24
+    ],
+    [
+     -0.34,
+     -0.95,
+     1.05
+    ],
+    0.72,
+    2.8
+   ]
   }
  ]
 }

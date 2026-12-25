@@ -19,7 +19,7 @@ BX, BY, BA = 1.50, -1.45, -18                                     # bench
 def _fw(a): h = math.radians(a); return Vector((math.sin(h), -math.cos(h), 0))
 def gz(x, y): return float(w.ground_height(np.array([float(x)]), np.array([float(y)]))[0])
 def _marks():
-    f = _fw(SA); s = (SX-f.x*.78, SY-f.y*.78); m = dict(mitte=(0, .1, 0, 0, 'stand'), links=(-.72, .08, 0, 14, 'stand'), rechts=(.70, .0, 0, -16, 'stand')); m['stand'] = (s[0], s[1], gz(*s), SA, 'stand'); m['kunde'] = (SX+f.x*.88, SY+f.y*.88, gz(SX+f.x*.88, SY+f.y*.88), SA+180, 'stand'); m['bank'] = (BX, BY, gz(BX, BY)+.455, BA, 'sit'); return m
+    f = _fw(SA); s = (SX-f.x*.78, SY-f.y*.78); m = dict(mitte=(0, .1, 0, 0, 'stand'), links=(-.72, .08, 0, 14, 'stand'), rechts=(.70, .0, 0, -16, 'stand')); m['stand'] = (s[0], s[1], gz(*s), SA, 'stand'); m['kunde'] = (SX+f.x*.88, SY+f.y*.88, gz(SX+f.x*.88, SY+f.y*.88), SA+180, 'stand'); m['paar_l'] = (-.52, .05, 0, 58, 'stand'); m['paar_r'] = (.56, .05, 0, -58, 'stand'); m['vor_bank'] = (.42, -2.75, 0, 140, 'stand'); m['bank'] = (BX, BY, gz(BX, BY)+.455, BA, 'sit'); return m
 CAMS = dict(totale=((-.10, -6.6, 1.55), (.22, 0, 1.52), 42, 5.6), mitte=((.12, -2.75, 1.58), (0, .1, 1.45), 60, 2.8), links=((-.20, -2.65, 1.58), (-.72, .08, 1.45), 60, 2.8), rechts=((.05, -2.70, 1.58), (.70, 0, 1.45), 60, 2.8), stand=((1.72, .55, 1.56), (1.54, 3.80, 1.36), 45, 2.8), kunde=((1.86, 5.15, 1.62), (1.30, 2.2, 1.40), 48, 2.8), bank=((1.05, -4.15, 1.20), (1.48, -1.45, .98), 45, 2.8), stand_total=((-.35, -1.35, 1.5), (1.25, 3.2, 1.12), 34, 4.0))
 
 def materials(M, day):
@@ -53,7 +53,7 @@ def scarf_hang(b, x, y, z, wd, L, mat, seed, fringe=None):
 def tag(b, K, col, X, p, s, rot=0, tilt=-.35, wd=.13, size=.042):
     R = Rz(rot) @ Rx(tilt); b.box(p, (wd, .002, wd*.62), K['papier'], R, .0004); q = np.array(p)+R @ np.array([0, -.0016, 0]); ls = s.split('\n'); f = '/usr/share/fonts'
     for i, l in enumerate(ls): m = np.eye(4); m[:3, :3] = R @ Rx(math.pi/2); m[:3, 3] = q+R @ np.array([0, 0, ((len(ls)-1)/2-i)*size*1.05]); o = text(l, size, K['tinte'], col, X @ Matrix(m), bold=True, depth=.0003); o['_mit'] = 1
-def stall(col, M, K, day):
+def stall(col, M, K, day, ware=None):
     """1.9 m trestle table with canopy; local frame: customer side -Y, seller at y=+.78"""
     X = Matrix.Translation((SX, SY, 0)) @ Matrix.Rotation(math.radians(SA), 4, 'Z'); z0 = min(gz(SX+a, SY+c) for a in (-.9, 0, .9) for c in (-.5, 0, .5)); g = np.random.default_rng(3); before = set(o.name for o in col.objects); L, D, H = 1.90, .84, .80; b = MB(301)
     for k in range(6): b.box((0, -D/2+.07+k*.14, H-.012), (L, .134, .022), K['holz'], bevel=.003)
@@ -69,6 +69,7 @@ def stall(col, M, K, day):
     b.obj('stand_gestell', col, X); b = MB(302)                                   # cloth: top and front drop with folds
     u = np.linspace(-L/2-.012, L/2+.012, 90); v = np.linspace(0, 1, 24); U, V = np.meshgrid(u, v, indexing='ij'); dz = V*.60; f = np.clip(dz/.1, 0, 1); Y = -D/2-.012-f*(.018+.020*np.sin(U*17+1.2*np.sin(U*5))*(.4+dz)+.010*np.sin(U*41)*dz); b.grid(np.stack([U, Y, H+.004-dz-.006*np.sin(U*9)*V], -1), K['tuch'], np.stack([U, dz], -1), flip=False); y = np.linspace(-D/2-.012, D/2, 12); U, Yy = np.meshgrid(u, y, indexing='ij'); b.grid(np.stack([U, Yy, H+.004+.0015*np.sin(U*13+Yy*9)], -1), K['tuch'], np.stack([U, Yy], -1)); b.obj('stand_tuch', col, X)
     b = MB(303); u = np.linspace(-L/2-.14, L/2+.14, 70); v = np.linspace(0, 1, 16); U, V = np.meshgrid(u, v, indexing='ij'); sag = -.028*np.sin(np.pi*V)*np.abs(np.sin((U+L/2)*np.pi/(L/2)))-.012*np.sin(U*3); b.grid(np.stack([U, -D/2-.16+V*(D+.30), 2.175+V*.255+.02+sag], -1), K['dach'], np.stack([U, V*1.1], -1)); vr = np.linspace(0, 1, 5); u = np.linspace(-L/2-.14, L/2+.14, 160); U, Q = np.meshgrid(u, vr, indexing='ij'); dr = .11+.03*np.abs(np.cos(U*np.pi/.32)); b.grid(np.stack([U, -D/2-.16-.012*np.sin(U*9)*Q, 2.19-dr*Q], -1), K['dach'], np.stack([U, Q*.12], -1)); b.obj('stand_dach', col, X)
+    if ware: return stall_schals(col, M, K, X, H, D, L, ware, before)
     b = MB(304); cs = list('0123456789'); N_ = ['creme', 'senf', 'beere', 'petrol', 'grau', 'rost', 'tanne', 'rosa', 'blau', 'natur']      # goods: folded jumpers in stacks, scarves, caps, basket with gloves
     for i, (x, y, n, w_) in enumerate(((-.72, .10, 4, .30), (-.36, .12, 3, .29), (.02, .14, 5, .30), (-.60, -.24, 6, .28), (-.17, -.22, 8, .27))):
         z = H+.006; r = g.normal()*.04
@@ -101,6 +102,26 @@ def stall(col, M, K, day):
     obs = [o for o in col.objects if o.name not in before]
     for o in obs: o['near'] = 1; o['marks'] = 'stand,kunde'
     return obs, X
+def stall_schals(col, M, K, X, H, D, L, ware, before):
+    """the stall sells nothing but blue scarves: 'schals' = about 30 in stacks, 'schild' = the same with the cardboard sign, 'wenig' = 7 left, 'leer' = only the last, crooked one"""
+    b = MB(304); g = np.random.default_rng(9); S_ = {'schals': (6, 5, 6, 5, 6), 'schild': (6, 5, 3, 5, 6), 'wenig': (0, 3, 0, 4, 0), 'leer': ()}[ware]
+    def fr(cx, y, z, h, w_, m_, r):
+        c, s = math.cos(r), math.sin(r); P = lambda a, q, zz: (cx+a*c-q*s, y+a*s+q*c, zz)
+        [b.tube([P(q, -.098, z+h*.6), P(q+g.normal()*.002, -.116, z+h*.45), P(q+g.normal()*.004, -.123, z-.010-g.random()*.010)], [.0028, .0024, .0016], m_, 5) for q in np.linspace(-w_*.40, w_*.40, 17)]
+    for i, n in enumerate(S_):
+        x = -.72+.36*i; y = -.17+(.02 if i % 2 else 0); z = H+.006; r = g.normal()*.05
+        for k in range(n):
+            h = g.uniform(.030, .038); cx = x+g.normal()*.007; folded(b, (cx, y+g.normal()*.006, z), (.28, .22, h), K['blau'], r, i*10+k)
+            if k % 2 == 0: fr(cx, y, z, h, .28, K['blau'], r)
+            z += h*.93
+    if ware == 'leer': folded(b, (.02, -.12, H+.006), (.285, .225, .036), K['blau'], .13, 77); fr(.02, -.12, H+.006, .036, .285, K['blau'], .13)
+    b.obj('stand_ware', col, X)
+    if ware == 'schild':
+        import adapt; o = adapt.prop(dict(kind='schild', data=dict(material='pappe'), graphic=dict(kind='preisschild', data=dict(text='Schals 10 €')))); [c.objects.unlink(o) for c in list(o.users_collection)]; col.objects.link(o); o.name = 'stand_pappschild'; o.matrix_world = X @ Matrix.Translation((0, -.335, H+.012-min(v.co.z for v in o.data.vertices))) @ Matrix.Rotation(-.16, 4, 'X')
+    b = MB(305); b.box((0, -D/2-.05, 2.02), (.92, .016, .15), K['latte'], bevel=.004); b.obj('stand_brett', col, X); m = np.eye(4); m[:3, :3] = Rx(math.pi/2); m[:3, 3] = (0, -D/2-.0595, 2.02); text('Handgestricktes', .098, M['cream'], col, X @ Matrix(m), bold=True, depth=.001)
+    obs = [o for o in col.objects if o.name not in before]
+    for o in obs: o['near'] = 1; o['marks'] = 'stand,kunde'
+    return obs, X
 def bench(col, M, K):
     """street bench: cast-iron sides, wooden slats; seat top .455 m, sitter faces local -Y, pelvis at the origin"""
     z0 = gz(BX, BY); X = Matrix.Translation((BX, BY, z0)) @ Matrix.Rotation(math.radians(BA), 4, 'Z'); b = MB(320); I = K['eisen']; W = 1.62; g = np.random.default_rng(6)
@@ -120,14 +141,14 @@ def back_walk(col, M):
         for x in np.arange(-8.8+.45*(j % 2), 8.8, .9): b.box((x, y-.38-j*.6, .062+g.normal()*.0015), (.892, .592, .08), M['stone_grey'], Rz(g.normal()*.002), .006)
     b.obj('gehweg_hinten', col)
 
-def build(variant='daemmerung', people=True, quality='final'):
-    t0 = _time.time(); day = variant == 'tag'; W = w.build_world(quality, 'day' if day else 'dusk', people=people, post=False, wet=.09 if day else None); col = W['collection']; col.name = 'SET'; M = W['materials']; K = materials(M, day); obs, X = stall(col, M, K, day); bench(col, M, K); back_walk(col, M)
+def build(variant='daemmerung', people=True, quality='final', ware=None):
+    t0 = _time.time(); day = variant == 'tag'; W = w.build_world(quality, 'day' if day else 'dusk', people=people, post=False, wet=.09 if day else None); col = W['collection']; col.name = 'SET'; M = W['materials']; K = materials(M, day); obs, X = stall(col, M, K, day, ware); bench(col, M, K); back_walk(col, M)
     for o in col.objects:
         if o.type == 'MESH' and not o.get('near') and (o.name[:1] in 'LR' and o.name[1:2].isdigit() or o.name.startswith('back')): o['wild'] = 1; o['gruppe'] = o.name.split('.')[0]
     if day: daylight(W, M)
     else:                                                                          # lamps of the stall
         a = area(col, X @ Vector((0, -.18, 2.08)), X @ Vector((0, 0, .8)), 1.6, .25, 26, 2600, 'stand_licht', False); a.data.spread = math.radians(140); W['lights']['stand'] = a
-    bpy.context.view_layer.update(); print(f'set_altstadt {variant}: {_time.time()-t0:.1f}s'); return dict(col=col, marks=_marks(), cams=dict(CAMS), exposure=.35 if not day else 1.3, world=W, variant=variant)
+    bpy.context.view_layer.update(); print(f'set_altstadt {variant}: {_time.time()-t0:.1f}s'); return dict(col=col, marks=_marks(), cams=dict(CAMS), exposure=.35 if not day else 1.65, world=W, variant=variant)
 def daylight(W, M):
     """turns the sky so that its sun stands over the far end of the street, dims lamps that nobody would notice by day"""
     for n in W['sky'].node_tree.nodes:
@@ -151,6 +172,6 @@ def light_actor(target, heading, cam, variant='daemmerung', strength=1.2):
     st = (T_-Vector((SX, SY, T_.z))).length < 1.25 and v.dot(_fw(SA)) > 0; kz = lambda z: .10 if st else z; ks = 1.5 if st else 1.0                    # under the canopy: key from eye level, it would hit the sign otherwise
     if variant == 'tag':
         s = 1 if (R @ Vector((1, 0, 0))).y < 0 else -1; q = math.radians(SUN_AZ); sun = Vector((math.cos(q)*.67, math.sin(q)*.67, .74)); fr = float(np.clip(.6-1.1*v.normalized().dot(Vector((math.cos(q), math.sin(q), 0))), .06, 1))     # fr: the sun is a rim light only while it stands behind the actor
-        return [area(c, at(-1.5, -1.7, kz(.95)), T_, 1.7, 1.7, 27*k*(1+(ks-1)*.35), 5300, 'a_key'), area(c, at(1.9, -2.0, .5), T_, 2.0, 2.0, 9*k, 4300, 'a_fill', False), area(c, T_+sun*3.2, T_, .30, .30, 175*k*fr, 4000, 'a_rim', False)]
+        return [area(c, at(-1.5, -1.7, kz(.95)), T_, 1.7, 1.7, 13*k*(1+(ks-1)*.35), 5300, 'a_key'), area(c, at(1.9, -2.0, .5), T_, 2.0, 2.0, 4.5*k, 4300, 'a_fill', False), area(c, T_+sun*3.2, T_, .30, .30, 120*k*fr, 4000, 'a_rim', False)]
     return [area(c, at(-2.3*f, -1.75*f, kz(.55*f)), T_, 1.1, 1.5, 74*k*ks, 3100, 'a_key'), area(c, at(1.8, -2.6, 2.2), T_, 3.0, 2.2, 17*k, 7200, 'a_fill', False), area(c, at(1.5, 2.3, 1.35), T_, .45, .6, 80*k, 2700, 'a_rim', False)]
 def hide_wild(cam, target, col=None): return _hide(cam, target, col)

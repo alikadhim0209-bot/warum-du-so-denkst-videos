@@ -101,6 +101,10 @@ def attach(h, prop, hand='R', grip='klein', frame=None, until=None, offset=(0, 0
         q, rel = _box_arm(rec); R, T = canon(q, Vector((0, 0, 1)), Vector((0, -1, 0)), Vector((-X*rel.x, -rel.y, -rel.z)))
     elif mode == 'mantel': q = HOLD['mantel', 'neutral']; d_ = Vector((q['dir'][0]*X, q['dir'][1], 0)).normalized(); R, T = canon(q, Vector((0, 0, 1)), Vector((-d_.y*X, d_.x*X, 0)) if d_.x*X < 0 else Vector((d_.y*X, -d_.x*X, 0)), -d_*.205+Vector((0, 0, -.004)))          # over the middle of the forearm
     elif mode == 'folder': R, T = canon(HOLD['folder', 'neutral'], Vector((0, 0, 1)), Vector((0, -1, 0)), Vector((-X*(.004+max(-B[0].x, B[1].x)), 0, -B[0].z-.052)))
+    elif grip == 'zeigen' and wd >= .17:                                                     # sheet shown to somebody: palms behind the lower corners, writing away from the body
+        q = POSES['zeigt_blatt']['arms']; R, T = canon(q, Vector((0, .14, .99)), Vector((0, -.99, .14)), Vector((-X*(wd/2-.014), -.036, .040)))
+    elif grip == 'schein':                                                                   # note held up by its lower corner, face to the front
+        q = POSES['zeigt_schein']['arm_R']; R, T = canon(q, Vector((0, .10, .99)), Vector((0, -.99, .10)), Vector((-X*.050, -.050, .022)))
     elif mode == 'papier' and wd >= .17:                                                     # wide sheet: this hand holds the lower corner so that in 'papier_lesen' the other hand meets the other corner
         q = POSES['papier_lesen']['arms']; R, T = canon(q, Vector((0, -.60, .80)), Vector((0, .80, .60)), Vector((-X*(wd/2-.022), 0, 0))); T = T+p*.012+f*.055
     else:

@@ -157,20 +157,34 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "verlegen",
      "look": "hand",
      "prop": {
       "kind": "teller_salat",
-      "hand": "R"
+      "hand": "tisch",
+      "at": [
+       0,
+       0.42
+      ]
      },
      "beats": [
       {
        "line": "l1",
        "word": 5,
        "look": "karim"
+      }
+     ],
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        0.2,
+        0.46
+       ],
+       "hand": "tisch"
       }
      ]
     },
@@ -183,8 +197,22 @@
      "look": "hand",
      "prop": {
       "kind": "teller_steak",
-      "hand": "R"
-     }
+      "hand": "tisch",
+      "at": [
+       0,
+       0.42
+      ]
+     },
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        -0.2,
+        0.46
+       ],
+       "hand": "tisch"
+      }
+     ]
     }
    ],
    "sfx": [
@@ -196,7 +224,24 @@
      "secs": 2.0
     }
    ],
-   "note": "Zwei Freunde am Tisch: links Jonas mit kleinem Salat, rechts Karim mit großem Steak. Beide Teller stehen auf dem Tisch und sind sofort zu erkennen. Der Unterschied ist die ganze Geschichte."
+   "note": "Zwei Freunde am Tisch: links Jonas mit kleinem Salat, rechts Karim mit großem Steak. Beide Teller stehen auf dem Tisch und sind sofort zu erkennen. Der Unterschied ist die ganze Geschichte.",
+   "kamera": [
+    [
+     0.76,
+     -1.82,
+     1.54
+    ],
+    [
+     0.1,
+     0,
+     0.86
+    ],
+    2.36,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s2",
@@ -211,11 +256,29 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "sitzt",
      "emotion": "neutral",
-     "look": "karim"
+     "look": "karim",
+     "prop": {
+      "kind": "teller_salat",
+      "hand": "tisch",
+      "at": [
+       0,
+       0.42
+      ]
+     },
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        0.2,
+        0.46
+       ],
+       "hand": "tisch"
+      }
+     ]
     },
     {
      "key": "karim",
@@ -223,11 +286,46 @@
      "mark": "tisch1_b",
      "pose": "sitzt",
      "emotion": "freundlich",
-     "look": "jonas"
+     "look": "jonas",
+     "prop": {
+      "kind": "teller_steak",
+      "hand": "tisch",
+      "at": [
+       0,
+       0.42
+      ]
+     },
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        -0.2,
+        0.46
+       ],
+       "hand": "tisch"
+      }
+     ]
     }
    ],
    "sfx": [],
-   "note": "Das Lokal, die beiden am immer gleichen Tisch: Das ist ihr fester Freitag."
+   "note": "Das Lokal, die beiden am immer gleichen Tisch: Das ist ihr fester Freitag.",
+   "kamera": [
+    [
+     0.1,
+     -2.75,
+     1.42
+    ],
+    [
+     0,
+     0.1,
+     1.02
+    ],
+    3.14,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s3",
@@ -240,17 +338,35 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "sitzt",
      "emotion": "neutral",
-     "look": "karim"
+     "look": "karim",
+     "prop": {
+      "kind": "teller_salat",
+      "hand": "tisch",
+      "at": [
+       0,
+       0.42
+      ]
+     },
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        0.2,
+        0.46
+       ],
+       "hand": "tisch"
+      }
+     ]
     },
     {
      "key": "karim",
@@ -263,13 +379,45 @@
       {
        "line": "l3",
        "word": 4,
-       "emotion": "lacht"
+       "emotion": "lacht",
+       "staerke": 1.2
       }
-     ]
+     ],
+     "prop": {
+      "kind": "teller_steak",
+      "hand": "tisch",
+      "at": [
+       0.1,
+       0.34
+      ]
+     },
+     "props": [
+      {
+       "kind": "glas",
+       "at": [
+        -0.24,
+        0.4
+       ],
+       "hand": "tisch"
+      }
+     ],
+     "over": {
+      "arm_R": {
+       "at": [
+        0.005,
+        -0.365,
+        -0.125
+       ]
+      }
+     },
+     "staerke": 1.15
     }
    ],
    "sfx": [],
-   "note": "Karim sagt seinen Satz, charmant und selbstverständlich, eine offene Handfläche. Er meint es nicht böse, er denkt nur nie nach."
+   "note": "Karim sagt seinen Satz, charmant und selbstverständlich, eine offene Handfläche. Er meint es nicht böse, er denkt nur nie nach.",
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s4",
@@ -306,6 +454,9 @@
       ],
       "summe": "74 €"
      }
+    },
+    "data": {
+     "hoch": 0.05
     }
    },
    "sfx": [
@@ -367,15 +518,19 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
-     "emotion": "verlegen",
-     "look": "karim"
+     "emotion": "freundlich",
+     "look": "karim",
+     "staerke": 0.8
     }
    ],
    "sfx": [],
-   "note": "Jonas versucht es leise und freundlich. Hände ruhig auf dem Tisch."
+   "note": "Jonas versucht es leise und freundlich. Hände ruhig auf dem Tisch.",
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s7",
@@ -404,13 +559,18 @@
        "line": "l7",
        "word": 2,
        "pose": "haende_tisch",
-       "emotion": "ueberheblich"
+       "emotion": "lacht",
+       "staerke": 1.2
       }
-     ]
+     ],
+     "staerke": 0.8
     }
    ],
    "sfx": [],
-   "note": "Karim wischt es mit einer kleinen Geste weg. Diesen Satz muss man sich merken, er kommt zurück."
+   "note": "Karim wischt es mit einer kleinen Geste weg. Diesen Satz muss man sich merken, er kommt zurück.",
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s8",
@@ -455,7 +615,7 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "sitzt",
      "emotion": "freundlich",
@@ -479,7 +639,28 @@
      "secs": 1.5
     }
    ],
-   "note": "Neuer Freitag, Abendlicht, Karim im Jackett. Der Tisch ist noch leer: Es wurde noch nichts bestellt."
+   "note": "Neuer Freitag, Abendlicht, Karim im Jackett. Der Tisch ist noch leer: Es wurde noch nichts bestellt.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "kamera": [
+    [
+     -0.75,
+     -2.65,
+     1.45
+    ],
+    [
+     0,
+     0.1,
+     1.02
+    ],
+    3.14,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s10",
@@ -498,7 +679,7 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
@@ -507,13 +688,21 @@
       {
        "line": "l10",
        "word": 3,
-       "emotion": "schmunzelt"
+       "emotion": "schmunzelt",
+       "staerke": 0.8
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Jonas fragt freundlich und fast zu ruhig. Der Zuschauer ahnt: Er hat etwas vor."
+   "note": "Jonas fragt freundlich und fast zu ruhig. Der Zuschauer ahnt: Er hat etwas vor.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s11",
@@ -542,13 +731,30 @@
        "line": "l11",
        "word": 0,
        "pose": "hand_offen",
-       "emotion": "lacht"
+       "emotion": "lacht",
+       "staerke": 0.8,
+       "over": {
+        "arm_R": {
+         "at": [
+          0.005,
+          -0.365,
+          -0.135
+         ]
+        }
+       }
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Karim sagt sofort zu, mit derselben offenen Hand wie in s3. Der Tisch ist noch leer, bestellt wird erst danach. Jetzt gilt die Abmachung."
+   "note": "Karim sagt sofort zu, mit derselben offenen Hand wie in s3. Der Tisch ist noch leer, bestellt wird erst danach. Jetzt gilt die Abmachung.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s12",
@@ -567,7 +773,7 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
@@ -578,16 +784,26 @@
       "graphic": {
        "kind": "karte",
        "data": {
-        "text": "SPEISEKARTE"
+        "direkt": 1,
+        "text": "SPEISE-\nKARTE",
+        "w": 1000,
+        "h": 1400,
+        "farbe": "#efe6d0"
        }
-      }
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
      },
      "beats": [
       {
        "line": "l12",
        "word": 4,
        "pose": "reicht",
-       "emotion": "schmunzelt"
+       "emotion": "schmunzelt",
+       "staerke": 0.8
       }
      ]
     },
@@ -605,7 +821,28 @@
     }
    ],
    "sfx": [],
-   "note": "Kellnerin Lena nimmt die Bestellung auf. Jonas bestellt wieder nur Salat und reicht ihr die Speisekarte zurück. Karim ist nicht im Bild."
+   "note": "Kellnerin Lena nimmt die Bestellung auf. Jonas bestellt wieder nur Salat und reicht ihr die Speisekarte zurück. Karim ist nicht im Bild.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "kamera": [
+    [
+     1.25,
+     -1.45,
+     1.38
+    ],
+    [
+     -0.36,
+     0.33,
+     0.95
+    ],
+    2.03,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s13",
@@ -626,7 +863,10 @@
      }
     },
     "data": {
-     "hintergrund": "aufgeklappte Speisekarte"
+     "hintergrund": "aufgeklappte Speisekarte",
+     "hoch": 0.085,
+     "zoom": 0.95,
+     "hell": 0.35
     }
    },
    "sfx": [
@@ -645,18 +885,9 @@
    "lines": [
     "l14"
    ],
-   "type": "insert",
+   "type": "totale",
    "pause": 0.0,
    "move": "raus",
-   "insert": {
-    "kind": "papiertuete",
-    "variant": "abend",
-    "surface": "cafetisch",
-    "data": {
-     "inhalt": "sechs Essensboxen",
-     "anzahl": 6
-    }
-   },
    "sfx": [
     {
      "name": "tuete",
@@ -666,7 +897,70 @@
      "secs": 1.0
     }
    ],
-   "note": "Große Papiertüte wird neben dem leeren Salatteller abgestellt, oben schauen Boxen heraus. Daneben die umgedrehte Rechnung."
+   "note": "Große Papiertüte wird neben dem leeren Salatteller abgestellt, oben schauen Boxen heraus. Daneben die umgedrehte Rechnung.",
+   "set": "cafe",
+   "variant": "abend",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "buero",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "tisch1_b",
+     "prop": {
+      "kind": "papiertuete",
+      "hand": "tisch",
+      "at": [
+       -0.02,
+       0.6
+      ],
+      "dreh": 20,
+      "data": {
+       "w": 0.3,
+       "h": 0.34,
+       "d": 0.17
+      }
+     },
+     "staerke": 0.8,
+     "props": [
+      {
+       "kind": "papier",
+       "at": [
+        -0.26,
+        0.55
+       ],
+       "dreh": -15,
+       "data": {
+        "size": "karte"
+       },
+       "flach": 1,
+       "hand": "tisch"
+      }
+     ]
+    }
+   ],
+   "grade": [
+    5400,
+    0.3
+   ],
+   "kamera": [
+    [
+     0.62,
+     -1.35,
+     1.3
+    ],
+    [
+     -0.12,
+     0.05,
+     0.98
+    ],
+    1.45,
+    3.2
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s15",
@@ -696,7 +990,8 @@
        "word": 5,
        "pose": "reicht",
        "look": "jonas",
-       "emotion": "schmunzelt"
+       "emotion": "schmunzelt",
+       "staerke": 0.8
       }
      ],
      "prop": {
@@ -714,7 +1009,28 @@
     }
    ],
    "sfx": [],
-   "note": "Lena hat die Tüte noch am Griff und schiebt sie beim zweiten Satz zu Jonas (außerhalb des Bildes). Sie sagt höflich, was drin ist. Karim versteht noch nicht."
+   "note": "Lena hat die Tüte noch am Griff und schiebt sie beim zweiten Satz zu Jonas (außerhalb des Bildes). Sie sagt höflich, was drin ist. Karim versteht noch nicht.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "kamera": [
+    [
+     -1.25,
+     -1.45,
+     1.42
+    ],
+    [
+     0.19,
+     0.47,
+     1.0
+    ],
+    2.43,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s16",
@@ -755,6 +1071,10 @@
       ],
       "summe": "368 €"
      }
+    },
+    "data": {
+     "hoch": 0.115,
+     "hell": 0.45
     }
    },
    "sfx": [
@@ -778,21 +1098,58 @@
    "set": "cafe",
    "variant": "abend",
    "focus": "karim",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "links",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {
      "key": "karim",
      "outfit": "buero",
      "mark": "tisch1_b",
-     "pose": "papier_lesen",
+     "pose": "haende_tisch",
      "emotion": "geschockt",
      "look": "hand",
      "prop": {
       "kind": "papier",
-      "hand": "R"
+      "hand": "tisch",
+      "graphic": {
+       "kind": "rechnung",
+       "data": {
+        "items": [
+         [
+          "Salat",
+          "12 €"
+         ],
+         [
+          "Wasser",
+          "4 €"
+         ],
+         [
+          "Steak",
+          "49 €"
+         ],
+         [
+          "Wein",
+          "9 €"
+         ],
+         [
+          "6 × Steak zum Mitnehmen",
+          "294 €"
+         ]
+        ],
+        "summe": "368 €"
+       }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "flach": 1,
+      "at": [
+       0,
+       0.5
+      ],
+      "dreh": 186
      },
      "beats": [
       {
@@ -804,7 +1161,14 @@
     }
    ],
    "sfx": [],
-   "note": "Karims Lächeln ist weg. Er sagt jetzt genau das, was Jonas damals gesagt hat."
+   "note": "Karims Lächeln ist weg. Er sagt jetzt genau das, was Jonas damals gesagt hat.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s18",
@@ -823,7 +1187,7 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
@@ -832,13 +1196,21 @@
       {
        "line": "l18",
        "word": 2,
-       "emotion": "schmunzelt"
+       "emotion": "schmunzelt",
+       "staerke": 1.1
       }
      ]
     }
    ],
    "sfx": [],
-   "note": "Jonas gibt ihm seinen eigenen Satz zurück, Wort für Wort, ganz ruhig. Lacher und Höhepunkt."
+   "note": "Jonas gibt ihm seinen eigenen Satz zurück, Wort für Wort, ganz ruhig. Lacher und Höhepunkt.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s19",
@@ -857,6 +1229,9 @@
      "data": {
       "text": "6 Freitage × 21 € = 126 €"
      }
+    },
+    "data": {
+     "hell": 0.8
     }
    },
    "sfx": [
@@ -933,7 +1308,14 @@
     }
    ],
    "sfx": [],
-   "note": "Karim hat verstanden, kleinlaut, aber nicht böse. Die beiden bleiben Freunde."
+   "note": "Karim hat verstanden, kleinlaut, aber nicht böse. Die beiden bleiben Freunde.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   },
   {
    "id": "s22",
@@ -952,15 +1334,21 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
      "look": "karim",
      "prop": {
       "kind": "papiertuete",
-      "hand": "R"
-     }
+      "hand": "tisch",
+      "at": [
+       0.12,
+       0.4
+      ],
+      "dreh": 12
+     },
+     "staerke": 1.25
     },
     {
      "key": "karim",
@@ -972,7 +1360,28 @@
     }
    ],
    "sfx": [],
-   "note": "Gleicher Bildaufbau wie die erste Einstellung, aber vor Jonas steht jetzt die große Tüte statt des Salats, und er schmunzelt. Karims Lieblingssatz ist der Schluss und führt direkt in den Anfang zurück."
+   "note": "Gleicher Bildaufbau wie die erste Einstellung, aber vor Jonas steht jetzt die große Tüte statt des Salats, und er schmunzelt. Karims Lieblingssatz ist der Schluss und führt direkt in den Anfang zurück.",
+   "grade": [
+    5400,
+    0.3
+   ],
+   "kamera": [
+    [
+     0.76,
+     -1.82,
+     1.54
+    ],
+    [
+     0.1,
+     0,
+     0.86
+    ],
+    2.36,
+    4.0
+   ],
+   "ohne": [
+    "tisch1_tassen"
+   ]
   }
  ]
 }

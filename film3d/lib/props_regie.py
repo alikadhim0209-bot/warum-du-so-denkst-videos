@@ -20,10 +20,10 @@ def flach(S, t, w, z=0., side='R', spread=1., k=1., dy=0.):
 def zeigen(S, t, w, side='R', druck=True, von=(.075, -.140, .062)):
     """index finger on t (lying surface)"""
     s = 1 if side == 'R' else -1; return hand({2: tuple(t)}, (t[0]+s*von[0], t[1]+von[1], t[2]+von[2]), (-.36*s, .86, -.34), (-.15*s, -.34, -.92), w, side=side, curl={2: (0, 22, 20, 10), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)})
-def _stifthand(S, t, ax, w, ab=.042, r=.0135, k=1.):
+def _stifthand(S, t, ax, w, ab=.042, r=.0135, k=1., wand=False):
     """hand holding a pen of axis ax whose tip is at t: thumb and index at the sides, middle finger below"""
-    pa = Vector((-.55, -.50, -.70)).normalized(); di = Vector((-.70, .68, .05)).normalized(); a = t+ax*ab; rad = di.cross(pa).normalized(); rad = rad if rad.z > 0 else -rad; q = lambda d: (d-ax*d.dot(ax)).normalized()
-    return hand({1: a+q(pa+rad*.25)*r+ax*.004, 2: a+q(-pa*.35+rad)*r-ax*.002, 3: a+q(-pa-rad*.15)*r-ax*.006}, tuple(t+Vector((.115, -.095, .030))*k), tuple(di), tuple(pa), w, curl={4: (0, 58, 66, 36), 5: (0, 62, 66, 38)})
+    F = (lambda v: Vector((v[0], -v[2], v[1]))) if wand else Vector; pa = F((-.55, -.50, -.70)).normalized(); di = F((-.70, .68, .05)).normalized(); a = t+ax*ab; rad = di.cross(pa).normalized(); rad = rad if (-rad.y if wand else rad.z) > 0 else -rad; q = lambda d: (d-ax*d.dot(ax)).normalized()
+    return hand({1: a+q(pa+rad*.25)*r+ax*.004, 2: a+q(-pa*.35+rad)*r-ax*.002, 3: a+q(-pa-rad*.15)*r-ax*.006}, tuple(t+F((.115, -.095, .030))*k), tuple(di), tuple(pa), w, curl={4: (0, 58, 66, 36), 5: (0, 62, 66, 38)})
 def schreiben(S, t, w, stift='blau'):
     """right hand with a pen, tip exactly at t"""
     t = Vector(t); ax = Vector((.50, .10, .86)).normalized(); o = D.ding('bleistift') if stift == 'bleistift' else make('stift', farbe=dict(blau='#1d3a9a', schwarz='#1a1a1e').get(stift, stift)); o.matrix_world = Matrix.Translation(t+ax*(.030 if stift == 'bleistift' else .028)) @ Vector((0, 0, 1)).rotation_difference(ax).to_matrix().to_4x4(); bpy.context.view_layer.update(); return _stifthand(S, t, ax, w)
@@ -54,10 +54,11 @@ def blatt(S, img, w=.21, d={}, yaw=-3, pitch=62, breite=None, y=0., z=.0002, fol
     return o
 def ecke(o, u, v): return onpt(o, u, v, o['bw'], o['bh'])
 def stift(x, y, z=0., yaw=-20, kappe=False, dick=False, farbe='#1d3a7a'): return ding('stift_liegend', x, y, z, yaw=yaw, kappe=kappe, dick=dick, farbe=farbe)
-def gehalten(S, img, w, d, breite=None, uv=(.86, .84), std='lena', crumple=0., fokus=(.5, .5), neig=-16, fold=None, deko=True):
+def gehalten(S, img, w, d, breite=None, uv=None, std='lena', crumple=0., fokus=(.5, .5), neig=-16, fold=None, deko=True):
     """sheet held up in one hand"""
-    import props_insert as I; sz = groesse(img, w); o = p.papier(img, sz, curl=.004, wave=.0016, crumple=crumple, fold=fold); o['bw'], o['bh'] = sz; o.matrix_world = Matrix.Translation((0, -.06, .20)) @ Matrix.Rotation(math.radians(neig), 4, 'X') @ Matrix.Rotation(math.radians(3), 4, 'Y'); bpy.context.view_layer.update(); R3 = o.matrix_world.to_3x3(); w_ = wer(S, d, std); t = ecke(o, *uv); n = R3 @ Vector((0, -1, 0)); up = R3 @ Vector((0, 0, 1)); r = up.cross(n).normalized(); q = lambda a, b, c: tuple(t+r*a+up*b+n*c)
-    hand({1: q(0, 0, .0085), 2: q(-.004, .010, -.0105), 3: q(.002, -.009, -.011)}, q(.105, -.075, -.045), tuple(-r*.80+up*.58+n*.18), tuple(r*.15+n), w_, curl={4: (0, 40, 58, 30), 5: (0, 48, 60, 34)})
+    import props_insert as I; sz = groesse(img, w); o = p.papier(img, sz, curl=.004, wave=.0016, crumple=crumple, fold=fold); o['bw'], o['bh'] = sz; o.matrix_world = Matrix.Translation((0, -.06, .20)) @ Matrix.Rotation(math.radians(neig), 4, 'X') @ Matrix.Rotation(math.radians(3), 4, 'Y'); bpy.context.view_layer.update(); R3 = o.matrix_world.to_3x3(); w_ = wer(S, d, std); t = ecke(o, *(uv or (1-.030/sz[0], 1-.012/sz[1]))); n = R3 @ Vector((0, -1, 0)); up = R3 @ Vector((0, 0, 1)); r = up.cross(n).normalized(); q = lambda a, b, c: tuple(t+r*a+up*b+n*c)
+    hand({1: q(0, 0, .0095), 2: q(-.010, .016, -.0115), 3: q(-.004, -.004, -.0125), 4: q(.006, -.022, -.0135)}, q(.112, -.082, .012), tuple(-r*.80+up*.58-n*.12), tuple(r*.25+n-up*.1), w_, curl={5: (0, 48, 60, 34)})
+    S.exp += .32
     if deko: I._deko(S, .14, .1)
     kam(S, ecke(o, *fokus), breite or w*1.10, 17, 0., 80, .14); return o
 def b_papier(S, d):
@@ -77,7 +78,7 @@ def b_handy(S, d):
     if d.get('surface') == 'hand':
         w = wer(S, d, 'lena'); o = make('handy', screen=d['img'], strength=.62 if S.tag else .52); quer = d.get('quer'); f = str(d.get('finger') or '')
         if quer:
-            o.matrix_world = Matrix.Translation((-.012, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(-90), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); R3 = Matrix.Rotation(math.radians(-24), 3, 'X'); c = M.translation; e = lambda a, b, n: tuple(c+R3 @ Vector((a, -n, b)))
+            o.matrix_world = Matrix.Translation((-.012, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(90), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); R3 = Matrix.Rotation(math.radians(-24), 3, 'X'); c = M.translation; e = lambda a, b, n: tuple(c+R3 @ Vector((a, -n, b)))
             for s, sd in ((1, 'R'), (-1, 'L')): hand({1: e(s*.0705, .004, .0095), 2: e(s*.052, .030, -.0135), 3: e(s*.046, .010, -.0140), 4: e(s*.048, -.012, -.0135)}, e(s*.128, -.080, -.018), tuple(R3 @ Vector((-s*.58, .10, .80))), tuple(R3 @ Vector((-s*.45, -.90, .0))), w, side=sd, curl={5: (0, 40, 50, 30)})
             I._deko(S, .12, .1); kam(S, c, .172, 24, 0, 70, .10); return
         o.matrix_world = Matrix.Translation((0, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); q = lambda x, y, z: tuple(M @ Vector((x, y, z))); R3 = M.to_3x3(); v = lambda *a: tuple(R3 @ Vector(a))
@@ -92,7 +93,7 @@ def b_laptop(S, d):
     elif not d.get('hand'): ding('tasse', .10, -.16, yaw=200, farbe='#d9d5cb')
     I._deko(S, .33, .3); h = d.get('hand')
     if h:
-        w = wer(S, d, 'viktor'); T = o.matrix_world; k = lambda x, y, z=.018: tuple(T @ Vector((x, y, z))); hand({2: k(.028, .012), 3: k(.048, .020), 4: k(.066, .016), 5: k(.084, -.002), 1: k(.004, -.022)}, k(.075, -.130, .046), (-.12, 1, -.16), (0, -.05, -1), w, curl={i: (0, 26, 28, 14) for i in (2, 3, 4, 5)})
+        w = wer(S, d, 'viktor'); T = o.matrix_world; k = lambda x, y, z=.018: tuple(T @ Vector((x, y, z))); hand({2: k(.028, .012), 3: k(.048, .020), 4: k(.066, .016), 5: k(.084, -.002), 1: k(.004, -.022)}, k(.090, -.128, .046), (-.12, 1, -.16), (0, -.05, -1), w, curl={i: (0, 26, 28, 14) for i in (2, 3, 4, 5)}, arm=.36)
     kam(S, t+Vector((0, -.02, -.030)), .336, 17, 0, 60, .06)
 def b_monitor(S, d): 
     b = MB(1); w, h = .96, .54; b.box((0, -.012, 0), (w+.03, .024, h+.03), p.black(), bevel=.004); p.plane_img(b, w, h, .001, p.screen(d['img'], .80, True), (0, -.0245, 0)); b.obj('wandschirm', S.col); kam(S, (0, -.02, 0), w*1.04, -4, -5, 70, .02)
@@ -101,11 +102,11 @@ def b_uhr(S, d):
     import props_insert as I
     if d.get('art') == 'digital' or S.variante == 'stoppuhr': ding('stoppuhr', 0, 0, yaw=-7, flat=True, zeit=d.get('zeit', '00:11')); I._deko(S, .10, .1); return kam(S, (0, 0, .010), .098, 58, 0, 85, .22)
     I.i_uhr(S, dict(zeit=d.get('zeit', '16:00'), stil=d.get('stil', 'modern')))
-def b_kuckuck(S, d): import props_insert as I; I.i_kuckucksuhr(S, dict(zeit=d.get('zeit', '21:00'), kuckuck=True))
+def b_kuckuck(S, d): import props_insert as I; S.exp += .7; I.i_kuckucksuhr(S, dict(zeit=d.get('zeit', '21:00'), kuckuck=True))
 def b_klingel(S, d):
     n = d.get('zeilen') or ([d['name']]); f = d.get('fokus', 0); n = list(n); std = dict(kind='emil').get(str(d.get('finger')), 'jonas'); w = wer(S, d, d.get('wer') or std)
     if len(n) == 1: n = n+d.get('andere', ['Vogt', 'Aydin'] if 'Brandt' not in n[0] else ['Lorenz', 'Yilmaz'])
-    dr = d.get('druck', True); o = make('klingel', namen=n, gedrueckt=f if dr else None); o.location = (0, -.0005, 0); bpy.context.view_layer.update(); z = o['H']/2-.056-f*o['p']; t = (.042, -.0125 if dr else -.034, z); k = .8 if w[0] == 'kind' else 1.; hand({2: t}, (t[0]+.060*k, t[1]-.150*k, t[2]-.072*k), (-.42, .86, .30), (-.35, .15, -.92), w, curl={2: (0, 14, 16, 8), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)}); m = len(n)*o['p']/2; kam(S, (.004, -.01, o['H']/2-.056-(len(n)-1)*o['p']/2*(1 if len(n) > 3 else .6)), .128, 6, -14, 85, .16)
+    dr = d.get('druck', True); o = make('klingel', namen=n, gedrueckt=f if dr else None); o.location = (0, -.0005, 0); bpy.context.view_layer.update(); z = o['H']/2-.056-f*o['p']; t = (.042, -.0125 if dr else -.034, z); k = .8 if w[0] == 'kind' else 1.; schraeg = d.get('schraeg'); hand({2: t}, (t[0]+.118*k, t[1]-.102*k, t[2]-.070*k) if schraeg else (t[0]+.060*k, t[1]-.150*k, t[2]-.072*k), (-.70, .58, .41) if schraeg else (-.42, .86, .30), (-.28, .30, -.91) if schraeg else (-.35, .15, -.92), w, curl={2: (0, 14, 16, 8), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)}); m = len(n)*o['p']/2; kam(S, (.013, -.01, o['H']/2-.056-(len(n)-1)*o['p']/2*(1 if len(n) > 3 else .6)), .142, 6, -14, 85, .07)
 def b_bild(S, d):
     """framed picture on the wall"""
     img = d['img']; S.exp += .25 if S.tag else .8; w = d.get('w', .30); sz = groesse(img, w); o = make('bilderrahmen', img=img, w=sz[0]+.030, h=sz[1]+.034, holz=d.get('rahmen', '#17181a'), steht=False); o.location = (0, -.012, 0); bpy.context.view_layer.update(); lay(o, 0, 0, -.5, flat=False); V = p.bounds(o); o.matrix_world = Matrix.Translation((0, -.012, -float(V[:, 2].min()+V[:, 2].max())/2)); return o
@@ -118,14 +119,14 @@ def b_kalender(S, d):
     if S.ort == 'wand':
         o = make('kalender', img=img); o.location = (0, -.002, 0); bpy.context.view_layer.update(); W, H = .297, .42; pt = lambda u, v: Vector(((u-.5)*W, -.0062, (.5-v)*H)); l = G.meta(img).get('letzter')
         if d.get('hand_mit_stift') and l:
-            t = pt(*l); s = D.ding('bleistift'); ax = Vector((.55, -.70, -.28)).normalized(); s.matrix_world = Matrix.Translation(t+ax*.030) @ Vector((0, 0, 1)).rotation_difference(ax).to_matrix().to_4x4(); bpy.context.view_layer.update(); a = t+ax*.036; u = ax.cross(Vector((0, 1, 0))).normalized(); v = ax.cross(u).normalized(); r = .0125
-            hand({1: a-u*r*.8+v*r*.3+ax*.005, 2: a+u*r*.6-v*r*.5, 3: a+u*r*.4+v*r*.9-ax*.003}, tuple(t+Vector((.088, -.058, -.082))), (-.60, .34, .72), (-.58, .80, .10), wer(S, d, 'ruth'), curl={4: (0, 50, 62, 34), 5: (0, 54, 62, 36)})
-        nah = d.get('nah'); return kam(S, pt(*(nah or (.5, .47))), .20 if nah else .305, 3, -5, 85, .08)
+            t = pt(*l); s = D.ding('bleistift'); ax = Vector((.50, -.86, .10)).normalized(); s.matrix_world = Matrix.Translation(t+ax*.030) @ Vector((0, 0, 1)).rotation_difference(ax).to_matrix().to_4x4(); bpy.context.view_layer.update(); _stifthand(S, t, ax, wer(S, d, 'ruth'), wand=True)
+        nah = d.get('nah'); return kam(S, pt(*(nah or (.5 if not d.get('hand_mit_stift') else .56, .47))), .272 if nah else .305 if not d.get('hand_mit_stift') else .345, 3, -5, 85, .08)
     o = blatt(S, img, .11, d, yaw=-5, breite=.135)
 def b_schulheft(S, d):
-    img = d['img']
+    img = d['img']; t_ = str(G.meta(img)['data'].get('text') or '')
+    if t_.startswith('Bestätigungsfehler:'): img = neu(img, text='Bestätigungs-\nfehler:\nnur das JA\nsuchen')
     if d.get('surface') == 'hand':
-        w = wer(S, d, 'emil'); o = make('schulheft', img=img); o.matrix_world = Matrix.Translation((-.066, -.06, .20)) @ Matrix.Rotation(math.radians(-22), 4, 'X'); bpy.context.view_layer.update(); R3 = o.matrix_world.to_3x3(); T = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: T(.132, -.016, -.078), 2: T(.140, .010, -.040), 3: T(.134, .010, -.062), 4: T(.130, .010, -.084)}, T(.190, .030, -.150), v(-.60, -.05, .78), v(-.35, -1, .1), w); import props_insert as I; I._deko(S, .14, .1); return kam(S, T(.074, 0, .0), .168, 20, 0, 80, .12)
+        w = wer(S, d, 'emil'); o = make('schulheft', img=img); o.matrix_world = Matrix.Translation((-.066, -.06, .20)) @ Matrix.Rotation(math.radians(-22), 4, 'X'); bpy.context.view_layer.update(); R3 = o.matrix_world.to_3x3(); T = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: T(.128, -.0175, -.070), 2: T(.118, .015, -.050), 3: T(.120, .016, -.070), 4: T(.126, .017, -.088)}, T(.236, -.022, -.150), v(-.80, .14, .58), v(.25, -1, 0), w, curl={5: (0, 44, 60, 34)}); import props_insert as I; S.exp += .32; I._deko(S, .14, .1); return kam(S, T(.074, 0, .0), .168, 20, 0, 80, .12)
     o = make('schulheft', img=img); lay(o, 0, 0, yaw=-3); import props_insert as I; I._deko(S, .145, .15); kam(S, (.074, -.002, .004), .165, 62, 0, 85, .15)
     if d.get('stift'): stift(.03, -.125, yaw=6, farbe='#c9a028')
     return o
@@ -153,7 +154,7 @@ def rez(*ids):
         return fn
     return f
 B = 'bank-anruf-schreibtisch/'; Q = 'bestes-restaurant-gibt-es-nicht/'; K = 'bild-ueber-dem-klo/'; M = 'brief-im-mantelfutter/'; V = 'da-ist-kein-vogel/'; SC = 'das-schild-am-schalstand/'; J = 'der-junge-der-klingelt/'; E = 'elf-sekunden-bonus/'; FK = 'falscher-kommissar-zimmer-214/'; FO = 'fotos-auf-dem-einkaufszettel/'; HH = 'halbe-halbe-sechs-steaks/'; HK = 'handy-klingelt-am-ohr/'; KU = 'kuckuck-im-hotelfoto/'; LA = 'laptop-bleibt-im-buero/'; LK = 'letzter-klick-chef/'; MI = 'miete-nie-angekommen/'; PA = 'papa-luegt-jeden-tag/'; RM = 'reichster-mann-eine-aktie/'; TG = 'trading-guru-erster-mai/'; VE = 'vier-euro-achtzig/'; VK = 'vier-kekse-tisch-acht/'; ZV = 'zwei-vier-acht-ein-nein/'; ZW = 'zweiundzwanzig-jahre/'; ZT = 'zwoelf-tassen-niemand-kommt/'
-WERS = {B: 'ruth', Q: 'jonas', K+'s18': 'viktor', V+'s6': 'viktor', V+'s10': 'emil', FK: 'ruth', FO+'s9': 'karim', HH+'s5': 'jonas', HH+'s13': 'lena', HH+'s20': 'karim', HK+'s2': 'lena', HK+'s21': 'lena', HK+'s11': 'karim', KU: 'lena', MI+'s7': 'lena', MI+'s11': 'viktor', MI+'s15': 'lena', MI+'s20': 'ruth', RM: 'jonas', TG+'s9': 'jonas', VK: 'viktor', J+'s5': 'emil', M: 'lena', LK+'s1': 'viktor', LK+'s14': 'lena', LK+'s22': 'lena', HK+'s7': 'lena', VE+'s21': 'jonas', ZT+'s10': 'karim', KU+'s17': 'lena', M+'s11': 'lena'}
+WERS = {B: 'ruth', Q: 'jonas', K+'s18': 'viktor', V+'s6': 'viktor', V+'s10': 'emil', FK: 'ruth', FO+'s9': 'karim', HH+'s5': 'jonas', HH+'s13': 'lena', HH+'s20': 'karim', HK+'s2': 'lena', HK+'s21': 'lena', HK+'s11': 'karim', KU: 'lena', MI+'s7': 'lena', MI+'s11': 'viktor', MI+'s15': 'lena', MI+'s20': 'ruth', RM: 'jonas', TG+'s9': 'jonas', VK: 'viktor', J+'s5': 'emil', M: 'lena', LK+'s1': 'viktor', LK+'s3': 'viktor', LK+'s14': 'lena', LK+'s22': 'lena', HK+'s7': 'lena', VE+'s21': 'jonas', ZT+'s10': 'karim', KU+'s17': 'lena', M+'s11': 'lena'}
 # --- vier-kekse
 @rez(VK+'s4', VK+'s8', VK+'s10', VK+'s17')
 def _(S, d):
@@ -163,7 +164,7 @@ def _(S, d):
         import props_dinge as DD; b = MB(1); c = np.array((.012, .004, .092)); T = rz(20) @ rx(28); DD.keks(b, c, seed=3, rot=T); b.obj('keks3', S.col); e = T @ np.array((1, 0, 0)); f = T @ np.array((0, 1, 0)); up = T @ np.array((0, 0, 1)); m = c+up*.003
         greifen(S, m-f*.029+e*.012-(0, 0, .002), m+f*.026+e*.016, wer(S, d, 'karim'), von=(.125, -.055, .070), palm=(-.35, .15, -.9), mitte=m+f*.010+e*.029)
     if n == .5: return kam(S, (0, 0, .015), .205, 60, 0, 85, .12)
-    kam(S, (0, .050 if d.get('tassen') else .012, .025), .285 if d.get('tassen') else .215, 50 if d.get('tassen') else 58, 0, 85, .06)
+    kam(S, (0, .050 if d.get('tassen') else .012, .025), .285 if d.get('tassen') else .215, 55 if d.get('tassen') else 58, 0, 85, .06)
 @rez(VK+'s14')
 def _(S, d): gehalten(S, d['img'], .080, d, std='viktor', breite=.094, uv=(.80, .90))
 @rez(VK+'s15', VK+'s16')
@@ -196,7 +197,7 @@ def schrank(S):
 def vertrag_kurz(img): return img
 @rez(TG+'s1', TG+'s22')
 def _(S, d):
-    handy_liegt(S, d, breite=.130, deko=False, yaw=-4, x=-.026, y=0, pitch=62); ding('tasse', -.105, .185, yaw=200, untertasse=True); ding('glas', .085, .20)
+    handy_liegt(S, d, breite=.136, deko=False, yaw=-4, x=-.0255, y=0, pitch=62); ding('tasse', -.105, .185, yaw=200, untertasse=True); ding('glas', .085, .20)
     if d.get('daneben'): bn = graphic('bon', items=[['2 Kaffee', '7,60']], summe='7,60', kopf=''); o = p.papier(bn, (.050, groesse(bn, .050)[1])); lay(o, .0395, -.012, .0002, yaw=-5); 
 @rez(TG+'s4')
 def _(S, d): o = blatt(S, d['img'], .21, d, yaw=-2, fold=None, deko=False, breite=.222, fokus=(.5, .42), curl=.001); s = G.meta(d['img'])['sign']; t = ecke(o, .60, s[1]+.10); stift(t.x-.05, t.y, .003, yaw=14, farbe='#1a1a1e')
@@ -218,20 +219,21 @@ def _(S, d): ding('tischschild', 0, 0, yaw=-7, img=graphic('karte', text='Herr\n
 @rez(Q+'s3')
 def _(S, d): o = blatt(S, d['img'], .21, d, yaw=-3, fold=[(.5, 7)]); b = ecke(o, .5, 1); stift(b.x-.05, b.y-.030, yaw=7)
 @rez(Q+'s7')
-def _(S, d): ding('toertchen', -.022, 0); ding('spruehdose', .072, .070, yaw=-6, img=graphic('karte', text='RASIER-\nSCHAUM', w=1000, h=1360, marge=.21, rand=False)); kam(S, (.010, .03, .066), .245, 20, 0, 85, .10)
+def _(S, d): ding('toertchen', -.022, 0); ding('spruehdose', .072, .070, yaw=-6, img=graphic('karte', text='RASIER-\nSCHAUM', w=1000, h=1360, marge=.21, rand=False)); kam(S, (.002, .03, .066), .285, 20, 0, 85, .10)
 @rez(Q+'s9')
 def _(S, d): n = G.meta(d['img'])['data']['name']; ding('tastenhandy', 0, 0, yaw=-9, flat=True, img=graphic('tastendisplay', name=n)); import props_insert as I; I._deko(S, .10, .1); kam(S, (0, .012, .010), .078, 56, 0, 85, .24)
 @rez(Q+'s13')
 def _(S, d): o = blatt(S, d['img'], .15, d, yaw=-3, breite=.170, deko=False, fokus=(.5, .42)); a = ecke(o, .5, 0); ding('tastenhandy', a.x+.02, a.y+.055, yaw=-24, flat=True); b = ecke(o, .5, 1); stift(b.x-.045, b.y-.020, yaw=8)
 @rez(Q+'s18')
-def _(S, d): ding('fertiggericht', -.035, -.070, yaw=5, img=graphic('karte', text='FERTIG-\nGERICHT\n1 £', w=1500, h=1125, rand=False, farbe='#f0dfae')); ding('nudeln', .03, .165, r=.12); kam(S, (-.02, .035, .02), .30, 42, 0, 85, .05)
+def _(S, d): ding('fertiggericht', -.035, -.070, yaw=5, img=graphic('karte', text='FERTIG-\nGERICHT\n1 £', w=1500, h=1125, rand=False, farbe='#f0dfae')); ding('nudeln', .03, .165, r=.12); kam(S, (-.030, .030, .02), .345, 42, 0, 85, .05)
 # --- bild ueber dem klo
 @rez(K+'s5')
-def _(S, d): b_bild(S, dict(d, img=X.druck_kreis())); kam(S, (0, -.02, 0), .50, 2, -10, 70, .03)
+def _(S, d): S.exp += .8; b_bild(S, dict(d, img=X.druck_kreis())); kam(S, (0, -.02, 0), .50, 2, -10, 70, .03)
 @rez(K+'s7', K+'s9', K+'s11')
 def _(S, d): ding('geldstapel', 0, -.025, yaw=-6, betrag=d['betrag'], v=100 if d['betrag'] < 900 else 50, seed=2); ding('tasse', .058, .115, yaw=330, untertasse=True, drink='milchkaffee'); kam(S, (.004, .020, .014), .215, 40, 0, 85, .12)
 @rez(K+'s13')
 def _(S, d):
+    S.exp += .4
     for o in list(S.col.objects):
         if o.name.startswith('wand'): bpy.data.objects.remove(o)
     b = MB(3); g = np.random.default_rng(3); fu = p.pbr('fuge', '#cfc6bd', .9); b.quad([(-1.5, .004, -1.6), (1.5, .004, -1.6), (1.5, .004, 1.6), (-1.5, .004, 1.6)], fu); T = [p.pbr(f'fliese{i}', c, .10, coat=.6, var=.05, rvar=.04) for i, c in enumerate(('#dba7a6', '#d59d9d', '#dfb0ad'))]
@@ -244,7 +246,7 @@ def _(S, d):
     for s in (-1, 1): [b.box((s*(w/2-.018), q, .0135), (.020, .007, .0012), p.steel(), bevel=.0004) for q in (-.07, .07)]
     b.tube([(-.012, h/2-.014, .013), (0, h/2-.008, .016), (.012, h/2-.014, .013)], .0012, p.steel(), 10); o = b.obj('rueck', S.col); o.rotation_euler[2] = math.radians(-4); im = graphic('karte', text='9,99 €', w=1500, h=900, farbe='#f3cf3a', rand=False); q = MB(2); p.sheet(q, .130, .078, p.imgmat(im, 'aufkleber'), None, wave=.0004, c=(0, -.008, .0128), rot=rz(-7) @ rx(-90), n=40); q.obj('kleber', S.col); ding('tasse', .09, .22, yaw=330, untertasse=True, drink='milchkaffee'); kam(S, (0, 0, .012), .215, 62, 0, 85, .14)
 @rez(K+'s19')
-def _(S, d): S.exp -= .15; o = b_bild(S, dict(d, img=X.druck_farben(), w=.34, rahmen='#f2f1ed')); o.location.x -= .055; l = bpy.data.lights.new('spot', 'SPOT'); l.energy = 16; l.spot_size = math.radians(38); l.spot_blend = .55; l.shadow_soft_size = .03; l.color = (1, .93, .82); q = bpy.data.objects.new('spot', l); q.location = (-.05, -1.25, 1.45); q.rotation_euler = (Vector((-.055, 0, -.02))-q.location).to_track_quat('-Z', 'Y').to_euler(); S.col.objects.link(q); m = D.ding('museumslabel', img=graphic('karte', text='Arnhem,\n2015', w=1500, h=1000, rand=False), w=.120, h=.080); m.location = (.205, -.001, -.095); kam(S, (.015, -.02, -.0), .60, 2, 8, 70, .02)
+def _(S, d): S.exp -= .15; o = b_bild(S, dict(d, img=X.druck_farben(), w=.34, rahmen='#f2f1ed')); o.location.x -= .055; l = bpy.data.lights.new('spot', 'SPOT'); l.energy = 16; l.spot_size = math.radians(38); l.spot_blend = .55; l.shadow_soft_size = .03; l.color = (1, .93, .82); q = bpy.data.objects.new('spot', l); q.location = (-.05, -1.25, 1.45); q.rotation_euler = (Vector((-.055, 0, -.02))-q.location).to_track_quat('-Z', 'Y').to_euler(); S.col.objects.link(q); m = D.ding('museumslabel', img=graphic('karte', text='Arnhem,\n2015', w=1500, h=1000, rand=False), w=.120, h=.080); m.location = (.225, -.001, -.090); kam(S, (.030, -.02, -.0), .59, 2, 8, 70, .02)
 @rez(K+'s20')
 def _(S, d): m = D.ding('museumslabel', img=graphic('karte', text='Schätzung\neines Besuchers:\n2.500.000 €', w=1500, h=1100, rand=False), w=.21, h=.154); kam(S, (0, -.005, 0), .232, 2, -9, 85, .08)
 # --- mantel
@@ -254,30 +256,31 @@ def _(S, d):
     D.ding('mantel_offen')
     if d.get('inhalt') == 'umschlag': img = graphic('karte', text='An den, der\ndiesen Mantel\nkauft', stil='alt', w=1500, h=950, farbe='#e6d3a6', rand=False); u = D.ding('kuvert', img=img, w=.158, h=.100, dick=.003, farbe='#e6d3a6', knick=.5); u.matrix_world = Matrix.Translation((.004, -.028, .0290)) @ Matrix.Rotation(math.radians(-6), 4, 'Z') @ Matrix.Rotation(math.radians(5), 4, 'X')
     else: auflegen(D.ding('schluessel_nr', nummer='47'), .004, -.070, yaw=38)
-    kam(S, (.012, -.022, .03), .36, 62, 0, 85, .06)
+    kam(S, (.042, -.030, .028), .268, 62, 0, 85, .06)
 @rez(M+'s2')
 def _(S, d):
-    b = MB(1); D._tuch(b, -.3, .3, -.3, .35, D.wolle(), .02, .020, 130, 5); b.obj('wolle', S.col); q = MB(2); t = np.linspace(-.3, .3, 60); q.tube(np.c_[-.02+.012*np.sin(t*9), t, .020+.010*np.sin(t*11)], .060, D.wolle(), 48); o = q.obj('aermel', S.col); o.scale = (1, 1, .55); auflegen(make('preisschild', img=d['img'], w=.072), .012, -.020, yaw=-7); kam(S, (.012, -.012, .050), .100, 62, 0, 85, .14)
+    b = MB(1); D._tuch(b, -.3, .3, -.3, .35, D.wolle(), .02, .020, 130, 5); b.obj('wolle', S.col); q = MB(2); t = np.linspace(-.3, .3, 60); q.tube(np.c_[-.02+.012*np.sin(t*9), t, .020+.010*np.sin(t*11)], .060, D.wolle(), 48); o = q.obj('aermel', S.col); o.scale = (1, 1, .55); auflegen(make('preisschild', img=d['img'], w=.072), .012, -.020, yaw=-7); kam(S, (.012, -.020, .050), .128, 62, 0, 85, .14)
 @rez(M+'s4')
 def _(S, d):
     b = MB(1); D._tuch(b, -.4, .4, -.35, .4, D.wolle(), .002, .010, 130, 6); b.obj('wolle', S.col); b = MB(2)
     for i in range(10): a = (i-4.5)*7.5; r = .150; c = np.array((r*math.sin(math.radians(a)), -.165+r*math.cos(math.radians(a)), .0175+i*.0011)); D.scheine(b, 50, c, rz(-a) @ rz(90) @ rx(-90), i+1, curl=.0012, wave=.0014, crumple=.0006, n=40)
     b.obj('faecher', S.col); u = D.ding('kuvert', img=None, w=.17, h=.105, dick=.0035, farbe='#e6d3a6', knick=.6, offen=True); u.matrix_world = Matrix.Translation((-.008, .118, .021)) @ Matrix.Rotation(math.radians(8), 4, 'Z'); kam(S, (0, .025, .02), .300, 60, 0, 85, .08)
 @rez(M+'s5')
-def _(S, d): lay(D.ding('schluessel_nr', nummer='47'), -.022, -.030, yaw=30); im = graphic('brief', text='', handschrift=True, form='hoch'); o = p.papier(graphic('blatt', text=' ', farbe='#efe2bd', form='quadrat'), (.10, .10), fold=[(.5, 16)], curl=.002); lay(o, .040, .072, .0002, yaw=-18); kam(S, (-.008, -.004, .003), .112, 54, 0, 100, .16)
+def _(S, d): lay(D.ding('schluessel_nr', nummer='47'), -.022, -.030, yaw=30); im = graphic('brief', text='', handschrift=True, form='hoch'); o = p.papier(graphic('blatt', text=' ', farbe='#efe2bd', form='quadrat'), (.10, .10), fold=[(.5, 16)], curl=.002); lay(o, .040, .072, .0002, yaw=-18); kam(S, (-.012, .002, .003), .128, 54, 0, 100, .16)
 @rez(M+'s6')
-def _(S, d): o = blatt(S, d['img'], .19, d, yaw=-3, fold=[(.5, 9)], fokus=(.5, .47), breite=.200)
+def _(S, d): o = blatt(S, d['img'], .19, d, yaw=-3, fold=[(.5, 9)], fokus=(.5, .52), breite=.200, blur=.05)
 @rez(M+'s10')
-def _(S, d): u = ding('kuvert', 0, .005, yaw=-6, w=.18, h=.112, dick=.006, farbe='#e6d3a6', geld=10, scheinwert=50, knick=.6, raus=.055); lay(D.ding('schluessel_nr', nummer='47'), .050, -.095, yaw=50); import props_insert as I; I._deko(S, .14, .2); kam(S, (.004, -.012, .004), .215, 58, 0, 85, .14)
+def _(S, d): u = ding('kuvert', 0, .005, yaw=-6, w=.18, h=.112, dick=.006, farbe='#e6d3a6', geld=10, scheinwert=50, knick=.6, raus=.055); lay(D.ding('schluessel_nr', nummer='47'), .020, -.092, yaw=82); import props_insert as I; I._deko(S, .14, .2); kam(S, (.0, -.016, .004), .222, 58, 0, 85, .14)
 def offene_hand(S, w, z=.0):
     """palm up, fingers pointing away from the camera"""
     hand({}, (.012, -.115, .10), (-.05, 1, .10), (.0, -.22, 1), w, curl={1: (.25, 5, 12, 10), 2: (.04, 12, 16, 10), 3: (0, 14, 18, 12), 4: (-.04, 16, 20, 12), 5: (-.10, 20, 24, 14)}, wander=False)
 @rez(M+'s16', LA+'s15')
 def _(S, d):
-    rot = d.get('anhaenger'); offene_hand(S, wer(S, d, 'viktor' if rot else 'lena')); auflegen(D.ding('schluessel_rot') if rot else D.ding('schluessel_nr', nummer='47'), -.002, -.018, yaw=24); b = MB(1); m = D.wolle('#1f222a' if rot else D.GRUEN)
-    x, z = np.meshgrid(np.linspace(-.5, .5, 60), np.linspace(-.3, .7, 60), indexing='ij'); b.grid(np.stack([x, .30+.03*np.sin(x*14+z*2)+.012*np.sin(x*31), z], -1), m, np.stack([x, z], -1), True); b.obj('stoff', S.col); S.exp += .2; kam(S, (.0, -.030, .115), .185, 50, 0, 85, .12)
+    rot = d.get('anhaenger'); offene_hand(S, wer(S, d, 'viktor' if rot else 'lena')); auflegen(D.ding('schluessel_rot') if rot else D.ding('schluessel_nr', nummer='47'), *((-.004, -.066) if rot else (.006, -.074)), yaw=24 if rot else -14); b = MB(1); m = D.wolle('#1f222a' if rot else D.GRUEN)
+    if not rot: D._tuch(b, -.5, .5, -.45, .5, m, .004, .035, 130, 9)      # coat below and behind the hand
+    x, z = np.meshgrid(np.linspace(-.5, .5, 60), np.linspace(-.3, .7, 60), indexing='ij'); b.grid(np.stack([x, .30+.03*np.sin(x*14+z*2)+.012*np.sin(x*31), z], -1), m, np.stack([x, z], -1), True); b.obj('stoff', S.col); S.exp -= .15; kam(S, (.0, -.040, .115), .185, 50, 0, 85, .12)
 @rez(M+'s20')
-def _(S, d): o = gehalten(S, d['img'], .185, d, std='lena', breite=.202, uv=(.72, .90), fokus=(.5, .5))
+def _(S, d): o = gehalten(S, d['img'], .185, d, std='lena', breite=.202, fokus=(.5, .5))
 # --- vogel
 @rez(V+'s17')
 def _(S, d): ding('tasse', -.030, -.045, yaw=215, farbe='#efece4'); ding('tasse', .030, .150, yaw=35, farbe='#efece4'); ding('stuhl', 0, 0) if False else None; kam(S, (0, .045, .035), .235, 34, 0, 85, .05)
@@ -285,7 +288,7 @@ def _(S, d): ding('tasse', -.030, -.045, yaw=215, farbe='#efece4'); ding('tasse'
 def _(S, d):
     o = make('handy'); M_ = Matrix.Translation((-.045, .02, .0090)) @ Matrix.Rotation(math.radians(14), 4, 'Z') @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Translation(Vector(o['mitte'])*-1); o.matrix_world = M_; bpy.context.view_layer.update(); V_ = p.bounds(o) @ np.array(o.matrix_world.to_3x3()).T+np.array(o.matrix_world.translation); o.location.z -= float(V_[:, 2].min()); flach(S, (.072, .0), wer(S, d, 'viktor')); kam(S, (.010, -.012, .012), .235, 48, 0, 85, .12)
 @rez(V+'s15')
-def _(S, d): b_kalender(S, dict(d, nah=(.46, .48)))
+def _(S, d): b_kalender(S, dict(d, nah=(.5, .44)))
 # --- schal
 def schale(S, n, x=0., y=0., je=6, z=0.):
     for a, b, c, yw, f, s in D.schalstapel(n, je=je): o = lay(D.ding('schal', farbe=f, seed=s), x+a, y+b, z+c, flat=False, yaw=yw)
@@ -312,7 +315,7 @@ def _(S, d): lay(D.ding('schal', seed=2, schief=1., farbe='#2a4468'), 0, .01, fl
 @rez(SC+'s19')
 def _(S, d): img = graphic('pappschild', text='30 Winter, 30 Schals\nfür meinen Mann.\nBlau wie seine Augen.\nEr friert nicht mehr.\nAber Sie vielleicht.', w=1500, h=1500, handschrift='ruth'); gehalten_schild(S, img, .30, d)
 def gehalten_schild(S, img, w, d):
-    sz = groesse(img, w); o = make('schild', img=img, w=sz[0], h=sz[1]); o.matrix_world = Matrix.Translation((0, -.02, .16)) @ Matrix.Rotation(math.radians(-10), 4, 'X'); bpy.context.view_layer.update(); W_ = wer(S, d, 'ruth'); R3 = o.matrix_world.to_3x3(); g = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: g(.088, -.014, .000), 2: g(.080, .014, .030), 3: g(.100, .014, .032), 4: g(.118, .014, .026)}, g(.128, .012, -.105), v(-.22, 0, 1), v(-.25, -1, .1), W_, curl={5: (0, 40, 50, 30)}); import props_insert as I; schale(S, 6, 0, .28, je=2); t = g(0, -.005, sz[1]/2-.045); kam(S, t, w*1.06, 12, 0, 70, .08)
+    sz = groesse(img, w); o = make('schild', img=img, w=sz[0], h=sz[1]); o.matrix_world = Matrix.Translation((0, -.02, .16)) @ Matrix.Rotation(math.radians(-10), 4, 'X'); bpy.context.view_layer.update(); W_ = wer(S, d, 'ruth'); R3 = o.matrix_world.to_3x3(); g = lambda x, y, z: tuple(o.matrix_world @ Vector((x, y, z))); v = lambda *a: tuple(R3 @ Vector(a)); hand({1: g(.088, -.020, -.004), 2: g(.080, .014, .030), 3: g(.100, .014, .032), 4: g(.118, .014, .026)}, g(.128, -.006, -.110), v(-.22, 0, 1), v(-.25, -1, .1), W_, curl={5: (0, 40, 50, 30)}); import props_insert as I; schale(S, 6, 0, .28, je=2); t = g(0, -.005, sz[1]/2-.045); kam(S, t, w*1.06, 12, 0, 70, .08)
 @rez(SC+'s22')
 def _(S, d): lay(D.ding('schal', seed=2, schief=1., farbe='#2a4468', tile=.055), 0, .01, flat=False, yaw=-5); flach(S, (.030, .020), wer(S, d, 'ruth'), z=.036); kam(S, (-.010, .008, .036), .180, 52, 0, 85, .10)
 # --- junge
@@ -327,17 +330,17 @@ def _(S, d): o = blatt(S, d['img'], .15, d, yaw=-3); b = ecke(o, .5, 1); stift(b
 # --- elf sekunden
 @rez(E+'s5', E+'s8')
 def _(S, d):
-    b = d['betrag']; t = 'Jonas\n500 €' if b == 500 else 'Lena\n1.500 €'; o = karte_kuvert(S, t, 5 if b == 500 else 14, .005 if b == 500 else .015, 100, w=.19, y=.028); w = wer(S, d, 'viktor'); z = .010 if b == 500 else .018; hand({2: (.050, -.036, z), 3: (.070, -.034, z), 4: (.087, -.040, z), 1: (.030, -.072, .008)}, (.090, -.168, .045), (-.14, 1, -.18), (-.05, -.1, -1), w, curl={5: (0, 24, 26, 14)}); import props_insert as I; I._deko(S, .16, .2); kam(S, (0, .010, .006), .215, 58, 0, 85, .16)
+    b = d['betrag']; t = 'Jonas\n500 €' if b == 500 else 'Lena\n1.500 €'; o = karte_kuvert(S, t, 5 if b == 500 else 14, .005 if b == 500 else .015, 100, w=.19, y=.028); w = wer(S, d, 'viktor'); z = .010 if b == 500 else .018; hand({2: (.064, -.044, z), 3: (.084, -.040, z), 4: (.101, -.046, z), 1: (.044, -.080, .008)}, (.104, -.176, .045), (-.14, 1, -.18), (-.05, -.1, -1), w, curl={5: (0, 24, 26, 14)}); import props_insert as I; I._deko(S, .16, .2); kam(S, (0, .010, .006), .215, 58, 0, 85, .16)
 @rez(E+'s13', E+'s17')
 def _(S, d):
-    q = bool(d.get('daneben')); karte_kuvert(S, 'Jonas\n500 €', 5, .005, 100, w=.150, x=-.080, yaw=2); karte_kuvert(S, 'Lena\n1.500 €', 14, .014, 100, w=.150, x=.080, yaw=-2)
+    q = bool(d.get('daneben')); karte_kuvert(S, 'Jonas\n500 €', 5, .005, 100, w=.154, x=-.0815, yaw=1); karte_kuvert(S, 'Lena\n1.500 €', 14, .014, 100, w=.154, x=.0815, yaw=-1)
     if q: ding('einzeln', -.080, -.090, was='gurke'); ding('einzeln', .080, -.090, was='traube')
-    import props_insert as I; I._deko(S, .15, .2); kam(S, (0, -.012 if q else .008, .006), .325, 58, 0, 85, .10)
+    import props_insert as I; I._deko(S, .15, .2); kam(S, (0, -.012 if q else .008, .006), .335, 58, 0, 85, .10)
 @rez(E+'s14', E+'s15', E+'s16')
 def _(S, d):
-    t = G.meta(d['img'])['data']['text']; tr = 'traube' in str(d['inhalt']).lower(); weg = 'weggeschoben' in str(d.get('zustand')); ding('affenteller', .0 if not weg else .030, 0 if not weg else .035, inhalt='traube' if tr else (None if weg else 'gurke'), stein=not weg)
+    t = G.meta(d['img'])['data']['text']; tr = 'traube' in str(d['inhalt']).lower(); weg = 'weggeschoben' in str(d.get('zustand')); ding('affenteller', .0 if not weg else .030, 0 if not weg else .010, inhalt='traube' if tr else (None if weg else 'gurke'), stein=not weg)
     if weg: ding('einzeln', -.048, -.055, was='gurke', yaw=30)
-    ding('tischschild', .005, .118, yaw=3, img=graphic('karte', text=t, w=1500, h=900), w=.110, h=.066); kam(S, (-.004, .022, .018), .225, 38, 0, 85, .08)
+    ding('tischschild', -.012, .128, yaw=3, img=graphic('karte', text=t, w=1500, h=900), w=.110, h=.066); kam(S, (-.004, .022, .018), .225, 38, 0, 85, .08)
 # --- falscher kommissar
 @rez(FK+'s4')
 def _(S, d): o = blatt(S, d['img'], .15, d, yaw=-3, corner=.005); b = ecke(o, .5, 1); stift(b.x-.04, b.y-.022, yaw=6)
@@ -355,16 +358,17 @@ def _(S, d): b = MB(1); m = p.texmat('karteleder', 'leather_col.jpg', 'leather_n
 @rez(HH+'s14')
 def _(S, d):
     ding('papiertuete', .0, .075, yaw=-8); g = np.random.default_rng(2)
-    for i in range(6): ding('essensbox', -.055+.110*(i % 2)+g.normal(0, .003), .075+(.0 if i % 2 else .004), .345+(i//2-1)*.054-.040, yaw=-8+g.normal(0, 3))
-    D.ding; b = MB(1); p._plate(b, (0, 0, 0), .080); b.obj('leerteller', S.col).location = (-.105, -.115, 0); o = p.papier(graphic('blatt', text=' '), (.10, .14)); lay(o, .100, -.105, yaw=-14); kam(S, (0, .02, .20), .46, 20, 0, 70, .03)
+    S.exp += .55
+    for i in range(6): ding('essensbox', -.050+.108*(i % 2)+g.normal(0, .004), .075+(.0 if i % 2 else .004), .345+(i//2-1)*.054, yaw=-8+g.normal(0, 7))
+    D.ding; b = MB(1); p._plate(b, (0, 0, 0), .080); b.obj('leerteller', S.col).location = (-.105, -.115, 0); o = p.papier(graphic('blatt', text=' '), (.10, .14)); lay(o, .100, -.105, yaw=-14); kam(S, (0, .02, .215), .46, 24, 0, 70, .03)
 @rez(HH+'s19')
-def _(S, d): img = graphic('blatt', text='6 Freitage\n× 21 €\n= 126 €', handschrift='jonas', form='quadrat'); o = blatt(S, img, .105, d, yaw=-4, breite=.120, deko=False, corner=.004); ding('papiertuete', -.02, .20, yaw=6)
+def _(S, d): img = graphic('blatt', text='6 Freitage\n× 21 €\n= 126 €', handschrift='jonas', form='quadrat'); o = blatt(S, img, .105, d, yaw=-4, breite=.120, deko=False, corner=.004); S.exp += .3; ding('papiertuete', -.02, .20, yaw=6)
 # --- handy klingelt
 @rez(HK+'s6')
 def _(S, d): im = graphic('karte', text='Gute Besserung\nfürs Knie, Karim!\nDeine Lena', stil='lena', w=1500, h=1200, farbe='#f7efd9'); o = blatt(S, im, .17, d, yaw=-3, wave=.0006, curl=.001); b = ecke(o, .5, 1); stift(b.x-.05, b.y-.026, yaw=6)
 @rez(HK+'s11')
 def _(S, d):
-    im = graphic('karte', text='Für meinen\nBruder Jonas', stil='karim', w=1500, h=950, farbe='#ece6d6', rand=False); sz = (.205, .130); o = p.papier(im, sz, curl=.003, wave=.003, crumple=.007, fold=[(.5, 6)]); o['bw'], o['bh'] = sz; o.matrix_world = Matrix.Translation((0, -.06, .20)) @ Matrix.Rotation(math.radians(-18), 4, 'X') @ Matrix.Rotation(math.radians(2), 4, 'Y'); bpy.context.view_layer.update(); n = o.matrix_world.to_3x3() @ Vector((0, -1, 0)); up = o.matrix_world.to_3x3() @ Vector((0, 0, 1)); r = up.cross(n); t = ecke(o, .88, .82); q = lambda a, b, c: tuple(t+r*a+up*b+n*c); hand({1: q(0, 0, .012), 2: q(-.004, .012, -.013), 3: q(.002, -.009, -.013)}, q(.105, -.075, -.045), tuple(-r*.80+up*.58+n*.18), tuple(r*.15+n), wer(S, d, 'karim'), curl={4: (0, 40, 58, 30), 5: (0, 48, 60, 34)}); import props_insert as I; I._deko(S, .14, .1); kam(S, ecke(o, .5, .5), .222, 17, 0, 80, .12)
+    im = graphic('karte', text='Für meinen\nBruder Jonas', stil='karim', w=1500, h=950, farbe='#ece6d6', rand=False); sz = (.205, .130); o = p.papier(im, sz, curl=.003, wave=.003, crumple=.007, fold=[(.5, 6)]); o['bw'], o['bh'] = sz; o.matrix_world = Matrix.Translation((0, -.06, .20)) @ Matrix.Rotation(math.radians(-18), 4, 'X') @ Matrix.Rotation(math.radians(2), 4, 'Y'); bpy.context.view_layer.update(); n = o.matrix_world.to_3x3() @ Vector((0, -1, 0)); up = o.matrix_world.to_3x3() @ Vector((0, 0, 1)); r = up.cross(n); S.exp += .3; t = ecke(o, .86, .90); q = lambda a, b, c: tuple(t+r*a+up*b+n*c); hand({1: q(0, 0, .0115), 2: q(-.010, .016, -.0135), 3: q(-.004, -.004, -.0145), 4: q(.006, -.022, -.0145)}, q(.112, -.082, .012), tuple(-r*.80+up*.58-n*.12), tuple(r*.25+n-up*.1), wer(S, d, 'karim'), curl={5: (0, 48, 60, 34)}); import props_insert as I; I._deko(S, .14, .1); kam(S, ecke(o, .5, .5), .222, 17, 0, 80, .12)
 # --- schubladen
 def lade(S, inhalt=(), schl=True, zettel=None, w_hand=None, offen=.27, karte=None):
     """desk drawer from above; everything of the table stage is replaced"""
@@ -373,7 +377,7 @@ def lade(S, inhalt=(), schl=True, zettel=None, w_hand=None, offen=.27, karte=Non
     D.ding('schublade', offen=offen); f = -offen; z = .012
     if 'laptop' in inhalt: l = D.ding('laptop_zu') if False else D.ding('geschlossen_laptop'); l.matrix_world = Matrix.Translation((0, f+.155, z)) @ Matrix.Rotation(math.radians(2), 4, 'Z'); z += .0172
     if 'praesentation' in inhalt: im = graphic('folie', titel='Mehr Bestellungen', zeilen=['Der neue Plan'], name='Lena'); o = p.papier(im, (.25, .1406), wave=.0008, curl=.0008); lay(o, .012, f+.120, z+.0005, yaw=-3); z += .0030
-    if zettel: o = p.papier(zettel, groesse(zettel, .115 if 'praesentation' in inhalt else .080), corner=.004); lay(o, -.015 if 'praesentation' in inhalt else .075, f+.112 if 'praesentation' in inhalt else f+.130, z+.0006, yaw=-5)
+    if zettel: o = p.papier(zettel, groesse(zettel, .125 if 'praesentation' in inhalt else .110), corner=.004); lay(o, -.015 if 'praesentation' in inhalt else .055, f+.120 if 'praesentation' in inhalt else f+.140, z+.0006, yaw=-5)
     if karte: o = p.papier(karte, groesse(karte, .20), wave=.0010, curl=.0010); lay(o, 0, f+.130, .012, yaw=-5)
     if schl: k = D.ding('schluessel_im_schloss'); k.location = (0, f-.0225, .135*.62)
     return f
@@ -384,11 +388,11 @@ def _(S, d):
     if s20: z = graphic('blatt', text='Bitte mitnehmen!\nViktor', handschrift='viktor', farbe='#fae262', form='quadrat')
     f = lade(S, d['inhalt'], True, z)
     if s20: k = Vector((0, f-.0225, .135*.62)); greifen(S, k+Vector((-.009, -.030, .0)), k+Vector((.009, -.030, .002)), wer(S, d, 'lena'), von=(.080, -.120, .040), palm=(-.7, .2, -.6))
-    kam(S, (0, f+.055, .05), .40 if not ganz else .37, 58, 0, 70, .03)
+    kam(S, (0, f+.075, .04), .36 if not ganz else .315, 68, 0, 70, .03)
 @rez(LA+'s11')
 def _(S, d): lade(S, (), False, offen=.0); kam(S, (0, -.022, .135*.62), .105, 6, -10, 85, .20)
 @rez(HK+'s19')
-def _(S, d): lade(S, (), False, karte=graphic('karte', text='Gute Besserung\nfürs Knie, Karim!\nDeine Lena', stil='lena', w=1500, h=1200, farbe='#f7efd9')); kam(S, (0, -.27+.115, .02), .30, 62, 0, 70, .03)
+def _(S, d): lade(S, (), False, karte=graphic('karte', text='Gute Besserung\nfürs Knie, Karim!\nDeine Lena', stil='lena', w=1500, h=1200, farbe='#f7efd9')); kam(S, (0, -.27+.115, .02), .30, 74, 0, 70, .03)
 @rez(LA+'s8')
 def _(S, d): handy_liegt(S, d, breite=.120, deko=False, x=-.012); teetasse(S, .062, .118); kam(S, (.004, .016, .008), .125, 58, 0, 85, .10)
 def teetasse(S, x, y, z=0., yaw=30): return ding('tasse', x, y, z, yaw=yaw, farbe='#7f9c96', drink='tee')
@@ -398,9 +402,11 @@ def _(S, d):
 @rez(LA+'s19')
 def _(S, d): ding('geschlossen_laptop', 0, 0, yaw=-3); z = graphic('blatt', text='Bitte\nmitnehmen!\nViktor', handschrift='viktor', farbe='#fae262', form='quadrat'); o = p.papier(z, (.105, .105), corner=.009, curl=.001); lay(o, .0, -.005, .0175, yaw=-5); import props_insert as I; I._deko(S, .20, .2); kam(S, (0, 0, .018), .245, 58, 0, 85, .10)
 # --- letzter klick
+@rez(LK+'s1', LK+'s3', LK+'s22')
+def _(S, d): d['hand'] = d.get('hand') or 'Viktors Hand'; b_laptop(S, d)
 @rez(LK+'s14')
 def _(S, d): 
-    o = lay(make('laptop', screen=d['img'], strength=.7), 0, .06, yaw=-3, flat=False); T = o.matrix_world; t = T @ Vector((.030, .038, .0163)); hand({2: tuple(t)}, tuple(T @ Vector((.070, -.110, .058))), (-.22, .95, -.30), (-.10, -.30, -.95), wer(S, d, 'lena'), curl={2: (0, 24, 24, 12), 1: (.0, 25, 35, 30), 3: (0, 50, 70, 40), 4: (0, 58, 76, 42), 5: (0, 62, 78, 44)}); kam(S, t+Vector((0, .010, .020)), .235, 30, 0, 70, .10)
+    o = lay(make('laptop', screen=d['img'], strength=.7), 0, .06, yaw=-3, flat=False); T = o.matrix_world; t = T @ Vector((-.010, .038, .0190)); hand({2: tuple(t), 1: tuple(t+Vector((-.006, -.048, .016)))}, tuple(T @ Vector((.062, -.108, .056))), (-.42, .88, -.22), (-.30, -.20, -.93), wer(S, d, 'lena'), arm=.36, curl={2: (0, 24, 24, 12), 3: (0, 26, 42, 26), 4: (0, 32, 48, 28), 5: (0, 36, 50, 30)}); kam(S, t+Vector((0, .010, .020)), .235, 30, 0, 70, .10)
 @rez(LK+'s18', LK+'s6')
 def _(S, d): im = neu(d['img'], hand=['Lena'], betont='Lena') if 'Lena' in str(G.meta(d['img'])['data']['zeilen']) else d['img']; o = blatt(S, im, .21, d, yaw=-3, fold=None); b = ecke(o, .5, .80); stift(b.x-.04, b.y, .003, yaw=10)
 @rez(LK+'s21')
@@ -413,36 +419,62 @@ QT = dict(okt='QUITTUNG\n1. Oktober\nMiete 780 €\nbar erhalten.', maerz='QUITT
 @rez(MI+'s14')
 def _(S, d): o = blatt(S, quittung(QT['nein']), .15, d, yaw=-3, deko=False, breite=.170, curl=0, wave=0); t = ecke(o, .905, .955); t = ecke(o, .20+.12*4.75*1.06, .885); t.z = .001; schreiben(S, t, wer(S, d, 'viktor'))
 @rez(MI+'s15')
-def _(S, d): gehalten(S, quittung(QT['okt']), .15, d, std='lena', breite=.166, uv=(.88, .62))
+def _(S, d): gehalten(S, quittung(QT['okt']), .15, d, std='lena', breite=.166)
 @rez(MI+'s20')
-def _(S, d): gehalten(S, quittung(QT['maerz']), .15, d, std='ruth', breite=.166, uv=(.88, .62))
+def _(S, d): gehalten(S, quittung(QT['maerz']), .15, d, std='ruth', breite=.166)
 @rez(MI+'s18')
 def _(S, d):
     for im, x, sd in ((quittung(QT['okt']), -.080, 'L'), (quittung(QT['nein']), .080, 'R')):
-        sz = groesse(im, .150); o = p.papier(im, sz, curl=.0, wave=.0012); o.matrix_world = Matrix.Translation((x, -.004, 0)) @ Matrix.Rotation(math.radians(1 if x < 0 else -1), 4, 'Y'); o['bw'], o['bh'] = sz; bpy.context.view_layer.update(); o.matrix_world.translation.z -= ecke(o, .5, .5).z; bpy.context.view_layer.update(); s = 1 if sd == 'R' else -1; c = ecke(o, .5+s*.36, .20); q = lambda a, b: (c.x+s*a, -.0125, c.z+b); hand({2: q(-.006, .016), 3: q(.014, .022), 4: q(.033, .014), 1: q(-.018, -.034)}, (c.x+s*.052, -.050, c.z-.135), (-s*.16, .12, 1), (0, 1, .1), wer(S, d, 'lena'), side=sd, curl={5: (0, 16, 18, 10)})
+        sz = groesse(im, .150); o = p.papier(im, sz, curl=.0, wave=.0012); o.matrix_world = Matrix.Translation((x, -.004, 0)) @ Matrix.Rotation(math.radians(1 if x < 0 else -1), 4, 'Y'); o['bw'], o['bh'] = sz; bpy.context.view_layer.update(); o.matrix_world.translation.z -= ecke(o, .5, .5).z; bpy.context.view_layer.update(); s = 1 if sd == 'R' else -1; c = ecke(o, .5+s*.18, 1.02); q = lambda a, b: (c.x+s*a, -.0125, c.z+b); hand({2: q(-.006, .016), 3: q(.014, .022), 4: q(.033, .014), 1: q(-.018, -.034)}, (c.x+s*.052, -.050, c.z-.135), (-s*.16, .12, 1), (0, 1, .1), wer(S, d, 'lena'), side=sd, arm=.34, curl={5: (0, 16, 18, 10)})
     kam(S, (0, -.01, -.002), .335, 2, -4, 80, .03)
 # --- papa
+def echter_mantel(S, key, teile, haken, farbe=None, breit=.86, tief=.50, dreh=0.):
+    """the simulated street coat of an actor without the actor, arms hanging, pressed flat against the wall (y=0); haken = where the collar hangs"""
+    import actors, cast, motion; C = actors.CAST[key]; alt = set(bpy.data.objects); h = cast.build_body(key); h.key, h.outfit, h.sit, h.seat, h.cloth_fuzz = key, 'strasse', False, .46, 0.; o = C['outfits']['strasse']
+    if callable(o): o(h, False)
+    else: actors.dress_with(h, o)
+    cast.pose_member(h); motion.set_pose(h, 'steht_frei', 1); bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); neu = []
+    for q in [q for q in bpy.data.objects if q not in alt and q.type == 'MESH' and any(q.name.startswith(key+'_'+t) for t in teile)]:
+        e = q.evaluated_get(dg); m = bpy.data.meshes.new_from_object(e, preserve_all_data_layers=True, depsgraph=dg); m.transform(e.matrix_world); neu.append(bpy.data.objects.new('haengt_'+q.name, m))
+    for q in [q for q in bpy.data.objects if q not in alt and q not in neu]: bpy.data.objects.remove(q)
+    V = np.concatenate([p.bounds(q) if False else np.array([v.co for v in q.data.vertices]) for q in neu]); hals = V[V[:, 2] > V[:, 2].max()-.05]; cx = (hals[:, 0].min()+hals[:, 0].max())/2; top = V[:, 2].max(); T = Matrix.Translation(haken) @ Matrix.Rotation(math.radians(dreh), 4, 'Y') @ Matrix.Diagonal((breit, tief, 1, 1)) @ Matrix.Translation((-cx, -V[:, 1].max(), -top))
+    for q in neu:
+        S.col.objects.link(q); q.data.transform(T)
+        if farbe and 'coat' in q.name or farbe and 'pocket' in q.name or farbe and 'hood' in q.name: q.data.materials.clear(); q.data.materials.append(farbe)
+    print('Mantel', key, [q.name for q in neu], flush=True); return neu
+def _haken(S, x, z):
+    b = MB(1); st = D.steel(); D.sph(b, (x, -.024, z+.016), .011, st); b.tube([(x, 0, z), (x, -.022, z-.004), (x, -.032, z+.004), (x, -.030, z+.018)], .0045, st, 14); D.lathe(b, [(0, .0), (.016, 0), (.016, .004), (0, .005)], (x, -.021, z), st); b.obj('haken', S.col)
+def gross_tisch(S):
+    """deeper table top: no dark edge at the upper border of the picture"""
+    for o in [o for o in S.col.objects if o.name.startswith('tisch')]: bpy.data.objects.remove(o)
+    getattr(S, 'o_'+S.ort)(1.1)
 @rez(PA+'s4')
-def _(S, d): a = D.ding('mantel_haengend', farbe='#e3b51e', kapuze=True, nass=True, L=.60, B=.36, kind='regen'); a.location = (-.215, -.002, .34); m = D.ding('mantel_haengend', L=.92, B=.46); m.location = (.185, -.002, .40); b = MB(1); b.box((0, -.010, .36), (.95, .02, .09), p.wood('eiche'), bevel=.004); b.obj('leiste', S.col); a.location.y -= .02; m.location.y -= .02; kam(S, (-.01, -.05, .015), .86, 2, -7, 60, .02)
+def _(S, d):
+    gelb = p.pbr('regenjacke', '#e0ac12', .20, coat=.8, var=.05, rvar=.05, bump=.06, bscale=90)
+    a = echter_mantel(S, 'emil', ('coat', 'pocket', 'band', 'buttons', 'zip', 'collar_coat'), (-.235, -.022, .315), gelb, breit=.92, dreh=1.5); echter_mantel(S, 'karim', ('coat', 'lapels', 'pocket', 'buttons'), (.185, -.022, .385), breit=.80, dreh=-1.)
+    b = MB(1); b.box((0, -.010, .36), (1.4, .02, .09), p.wood('eiche'), bevel=.004); b.obj('leiste', S.col); _haken(S, -.235, .330); _haken(S, .185, .395)
+    k = next(q for q in a if 'coat' in q.name); g = np.random.default_rng(4); n = [v for v in k.data.vertices if v.normal.y < -.25]; dr = p.glass('tropfen', (1, 1, 1)); b = MB(1)
+    for i in g.choice(len(n), min(len(n), 330), replace=False): v = n[i]; r = .0011+.0030*g.random()**2.5; D.sph(b, tuple(v.co+v.normal*r*.25), r, dr, 12, 8, sq=(1, .6, 1.3))
+    b.obj('tropfen', S.col); kam(S, (-.01, -.05, -.03), .97, 2, -7, 60, .02)
 @rez(PA+'s9', VE+'s2')
 def _(S, d): im = neu(d['img']); o = blatt(S, im, .21, d, yaw=-3, fold=[(.34, 9), (.67, 9)], deko=False); a = ecke(o, .5, 0); u = D.ding('kuvert', w=.20, h=.10, knick=.8, offen=True); lay(u, a.x+.015, a.y+.050, 0, yaw=9, flat=False)
 @rez(PA+'s13')
-def _(S, d): ding('nudeln', -.010, .03, fuellung='halb', yaw=0); ding('gabel', -.135, .02, .012, yaw=-12); hand({1: (.098, -.062, .026), 2: (.126, -.018, .012), 3: (.122, -.036, .008), 4: (.110, -.052, .006)}, (.170, -.150, .040), (-.45, .88, -.10), (-.62, .10, -.75), wer(S, d, 'emil'), curl={5: (0, 40, 50, 30)}); kam(S, (.0, .005, .012), .325, 52, 0, 85, .06)
+def _(S, d): gross_tisch(S); ding('nudeln', -.010, .03, fuellung='halb', yaw=0); ding('gabel', -.135, .02, .012, yaw=-12); hand({1: (.098, -.062, .026), 2: (.126, -.018, .012), 3: (.122, -.036, .008), 4: (.110, -.052, .006)}, (.170, -.150, .040), (-.45, .88, -.10), (-.62, .10, -.75), wer(S, d, 'emil'), curl={5: (0, 40, 50, 30)}); kam(S, (.0, .005, .012), .325, 52, 0, 85, .06)
 @rez(PA+'s18')
-def _(S, d): ding('nudeln', -.150, .03); ding('nudeln', .150, .03, seed=2); im = graphic('brief', text='KÜNDIGUNG\nWir beenden Ihr\nArbeitsverhältnis.', handschrift=False); o = p.papier(im, groesse(im, .155), fold=[(.34, 9), (.67, 9)]); lay(o, .0, -.195, yaw=-3); dampf(S, ((-.15, .03), (.15, .03))); kam(S, (0, -.045, .012), .49, 55, 0, 70, .02)
+def _(S, d): gross_tisch(S); ding('nudeln', -.150, .10); ding('nudeln', .150, .10, seed=2); im = graphic('brief', text='KÜNDIGUNG\nWir beenden Ihr\nArbeitsverhältnis.', handschrift=False); o = p.papier(im, groesse(im, .215), fold=[(.34, 9), (.67, 9)]); lay(o, .0, -.235, yaw=-3); dampf(S, ((-.15, .03), (.15, .03))); kam(S, (0, -.085, .012), .49, 55, 0, 70, .02)
 def dampf(S, pt): return
 @rez(PA+'s20')
-def _(S, d): ding('nudeln', -.142, .06, fuellung='leer'); ding('nudeln', .142, .06, fuellung='leer', seed=2); ding('gabel', -.120, .055, .012, yaw=28); ding('gabel', .165, .055, .012, yaw=-22); b = MB(1); p.slab(b, .148, .21, .006, .003, .001, p.pbr('heft', '#2f6aa0', .5), c=(0, -.165, .003), rot=rz(-6) @ rx(-90)); im = graphic('karte', text='Deutsch\nEmil', stil='kind', w=1500, h=900, rand=False); p.plane_img(b, .10, .060, .002, p.imgmat(im, 'karte'), (.003, -.130, .0064), rz(-6) @ rx(-90)); b.obj('heft', S.col); kam(S, (0, -.030, .012), .47, 55, 0, 70, .02)
+def _(S, d): gross_tisch(S); ding('nudeln', -.142, .06, fuellung='leer'); ding('nudeln', .142, .06, fuellung='leer', seed=2); ding('gabel', -.120, .055, .012, yaw=28); ding('gabel', .165, .055, .012, yaw=-22); b = MB(1); p.slab(b, .148, .21, .006, .003, .001, p.pbr('heft', '#2f6aa0', .5), c=(0, -.165, .003), rot=rz(-6) @ rx(-90)); im = graphic('karte', text='Deutsch\nEmil', stil='kind', w=1500, h=900, rand=False); p.plane_img(b, .10, .060, .002, p.imgmat(im, 'karte'), (.003, -.130, .0064), rz(-6) @ rx(-90)); b.obj('heft', S.col); kam(S, (0, -.030, .012), .47, 55, 0, 70, .02)
 @rez(PA+'s1', PA+'s11', PA+'s22')
 def _(S, d): b_schulheft(S, d)
 # --- reichster mann
-AKT = dict(titel='1 AKTIE', zeilen=['Nr. 1 von', '10.000.000.000'], selbst=True)
+AKT = dict(titel='1 AKTIE', zeilen=['Nr. 1 von', '10.000.000.000'])
 @rez(RM+'s6')
-def _(S, d): o = blatt(S, graphic('vertrag', **AKT), .21, d, yaw=-3); b = ecke(o, .5, .85); stift(b.x-.03, b.y, .003, yaw=14, dick=True, farbe='#1a1a1e')
+def _(S, d): o = blatt(S, graphic('bastelblatt', **AKT), .21, d, yaw=-3); b = ecke(o, .5, .85); stift(b.x-.03, b.y, .003, yaw=14, dick=True, farbe='#1a1a1e')
 @rez(RM+'s11')
 def _(S, d): im = graphic('karte', text='WIRKLICH PASSIERT\nLondon: 1 Aktie\nfür 50 Pfund\nauf dem Papier:\n500 Mrd. Pfund', w=1500, h=1350); blatt(S, im, .16, d, yaw=-3, wave=.0006, curl=.001)
 @rez(RM+'s16')
-def _(S, d): o = blatt(S, graphic('vertrag', **AKT), .21, d, yaw=-3, wave=0, curl=0, fokus=(.52, .46)); c = ecke(o, .50, .74); s = MB(1); D.scheine(s, 10, (c.x, c.y, .0035), rz(-8) @ rx(-90), 1, curl=.001, wave=.001); s.obj('zehner', S.col); greifen(S, (c.x+.052, c.y-.026, .010), (c.x+.050, c.y+.012, .012), wer(S, d, 'ruth'), von=(.095, -.105, .040), palm=(-.3, .1, -.95), mitte=(c.x+.064, c.y+.004, .012))
+def _(S, d): o = blatt(S, graphic('bastelblatt', **AKT), .21, d, yaw=-3, wave=0, curl=0, fokus=(.52, .50)); c = ecke(o, .47, .955); s = MB(1); D.scheine(s, 10, (c.x, c.y, .0035), rz(-8) @ rx(-90), 1, curl=.001, wave=.001); s.obj('zehner', S.col); greifen(S, (c.x+.052, c.y-.026, .010), (c.x+.050, c.y+.012, .012), wer(S, d, 'ruth'), von=(.095, -.105, .040), palm=(-.3, .1, -.95), mitte=(c.x+.064, c.y+.004, .012))
 @rez(RM+'s21')
 def _(S, d): im = graphic('pappschild', text='letzter Preis\n× Zahl der Aktien\n= Börsenwert', w=1500, h=1150); o = make('schild', img=im, w=.36, h=.276); lay(o, 0, .06, flat=False, yaw=-4, lift=-11); import props_insert as I; I._deko(S, .16, .4); kam(S, (0, .05, .138), .385, 8, 0, 70, .08)
 # --- vier euro achtzig
@@ -452,7 +484,7 @@ def _(S, d): o = altbon(S, w=.095); w = wer(S, d, 'jonas'); b = ecke(o, .95, .60
 @rez(VE+'s12')
 def _(S, d): im = graphic('bon', items=[['Brot', '1,90'], ['Milch', '0,70'], ['Kuchen', '5,40']], summe='8,00', notiz='Offen: 4,80\nHat Zeit.', kopf='Es bediente Sie: Ruth Sommer', geschrieben=.93); m = G.meta(im); o = blatt(S, im, .095, d, yaw=-3, breite=.112, deko=False, curl=0, wave=0, fokus=(.55, .55)); t = ecke(o, *m['stift']); t.z = .001; schreiben(S, t, wer(S, d, 'ruth'))
 @rez(VE+'s9')
-def _(S, d): o = ding('kuchenschachtel', -.01, .05, yaw=-10); c = graphic('karte', text='Alles Gute,\nMAMA!', stil='kind', w=1500, h=1050, farbe='#fdf6d8'); k = p.papier(c, (.150, .105), wave=.001, curl=.002); lay(k, .0, -.075, .004, flat=False, yaw=-5, lift=-24); ding('milch', .155, .12, yaw=-14); ding('brot', -.17, .20, yaw=24); ding('muenzen', .118, -.075, werte=(20, 10, 50, 20, 10, 100, 100), haufen=True); kam(S, (.0, .015, .060), .29, 26, 0, 85, .05)
+def _(S, d): o = ding('kuchenschachtel', -.01, .05, yaw=-10); c = graphic('karte', text='Alles Gute,\nMAMA!', stil='kind', w=1500, h=1050, farbe='#fdf6d8'); k = p.papier(c, (.150, .105), wave=.001, curl=.002); lay(k, .0, -.075, .004, flat=False, yaw=-5, lift=-24); ding('milch', .155, .12, yaw=-14); ding('brot', -.17, .20, yaw=24); ding('muenzen', .118, -.075, werte=(20, 10, 50, 20, 10, 100, 100), haufen=True); kam(S, (.018, .015, .055), .335, 28, 0, 85, .05)
 @rez(VE+'s11')
 def _(S, d):
     D.ding('kasse', img=graphic('kassenanzeige', text='FEHLT: 4,80 €')); m = MB(1); c = np.array((-.040, -.075, .080)); D.muenze(m, 200, c, rz(20) @ rx(55)); m.obj('muenzehand', S.col); greifen(S, c+(.004, -.013, -.002), c+(.004, .013, .012), wer(S, d, 'ruth'), von=(.105, -.115, .065), palm=(-.5, .2, -.85)); ding('geldboerse', -.115, -.205, .0, yaw=10); kam(S, (.0, .045, .07), .40, 42, 0, 70, .03)
@@ -462,7 +494,7 @@ def _(S, d):
     for i, v in enumerate(W_): D.muenze(m, v, ((i-2)*.0285, 0, .0001), rz((-6, 5, -3, 8)[i]))
     c = np.array((2*.0285, 0, .007)); D.muenze(m, 10, c, rz(4) @ rx(9)); m.obj('reihe', S.col); greifen(S, c+(.004, -.011, .002), c+(.004, .010, .003), wer(S, d, 'jonas'), von=(.085, -.115, .055), palm=(-.4, .1, -.9)); kam(S, (.004, .034, .003), .172, 56, 0, 85, .10)
 @rez(VE+'s19')
-def _(S, d): im = graphic('vertrag', titel='MIETVERTRAG', zeilen=['Mieterin:', 'Ruth Sommer', 'Gilt weiter.', 'Die Miete bleibt gleich! Jonas'], hand=['Die Miete']); o = blatt(S, im, .21, d, yaw=-2, fokus=(.5, .47)); b = ecke(o, .0, 1); altbon(S, b.x+.052, b.y-.030, .072, yaw=12); ding('muenzen', b.x+.150, b.y-.030, yaw=6)
+def _(S, d): im = graphic('vertrag', titel='MIETVERTRAG', zeilen=['Mieterin:', 'Ruth Sommer', 'Gilt weiter.', 'Die Miete bleibt gleich! Jonas'], hand=['Die Miete']); o = blatt(S, im, .21, d, yaw=-2, fokus=(.5, .47)); b = ecke(o, .0, 1); altbon(S, b.x+.034, b.y-.054, .054, yaw=5); ding('muenzen', b.x+.136, b.y-.030, yaw=4)
 # --- zwei vier acht
 def hunderter(S, x, y, z=.0004, yaw=-6): b = MB(1); D.scheine(b, 100, (0, 0, 0), rx(-90), 1, curl=.0015, wave=.0016, crumple=.0006); o = b.obj('hunderter', S.col); o.location = (x, y, z); o.rotation_euler[2] = math.radians(yaw); bpy.context.view_layer.update(); return o
 @rez(ZV+'s1', ZV+'s22')
@@ -477,14 +509,14 @@ def _(S, d):
     ding('tasse', -.075, .20, yaw=200, untertasse=True); kam(S, (.004, .012, .008), .205, 46, 0, 85, .14)
 @rez(ZV+'s6', ZV+'s13', ZV+'s17')
 def _(S, d):
-    t = re.sub(r'  +', '  ', G.meta(d['img'])['data']['text']); im = graphic('blatt', text=t, form='hoch', eingekreist=d.get('eingekreist', '')); o = blatt(S, im, .15, d, yaw=-3, deko=False, breite=.162); b = ecke(o, .5, 1); stift(b.x-.04, b.y-.020, yaw=6); ding('tasse', .03, .22, yaw=200, untertasse=True)
+    t = re.sub(r' +(?=[JN])', '   ', re.sub(r'  +', ' ', G.meta(d['img'])['data']['text'])); im = graphic('blatt', text=t, form='hoch', eingekreist=d.get('eingekreist', '')); o = blatt(S, im, .15, d, yaw=-3, deko=False, breite=.162); b = ecke(o, .5, 1); stift(b.x-.04, b.y-.020, yaw=6); ding('tasse', .03, .22, yaw=200, untertasse=True)
 @rez(ZV+'s10')
 def _(S, d):
     for i in range(5):
         x, y = -.128+i*.064, .055+.0; o = make('tasse', farbe='#efece4', drink=None)
         if i != 2: lay(o, x, y+(.0 if i % 2 else .045), flat=False, yaw=80, lift=180)
         else: lay(o, x, y+.045, flat=False, yaw=300)
-    im = graphic('karte', text='Experiment 1960\nauf Anhieb richtig:\netwa 1 von 5', w=1500, h=900); ding('tischschild', 0, -.075, yaw=0, img=im, w=.215, h=.129); kam(S, (0, .0, .055), .315, 25, 0, 85, .03)
+    im = graphic('karte', text='Experiment 1960\nauf Anhieb richtig:\netwa 1 von 5', w=1500, h=900); ding('tischschild', 0, -.120, yaw=0, img=im, w=.215, h=.129); kam(S, (0, -.02, .050), .365, 40, 0, 85, .03)
 @rez(ZV+'s19')
 def _(S, d): o = b_schulheft(S, d); h = hunderter(S, .070, -.052, .0125, yaw=8)
 # --- zweiundzwanzig jahre
@@ -509,8 +541,10 @@ EINL = 'EINLADUNG\nSamstag, 16 Uhr\nKaffee und Kuchen\nRuth, 2. Stock'
 def _(S, d):
     im = graphic('karte', text=EINL, stil='ruth', w=1500, h=1150, farbe='#fbf4e2'); f = d.get('faecher'); g = np.random.default_rng(4); sz = (.150, .115)
     for i in range(12):
-        o = p.papier(im, sz, wave=.0010, curl=.001, crumple=.0032 if f else 0, seed=i+1); l = i == 11; x, y, a = (0, -.010, -4) if l else ((i % 4-1.5)*.050+g.normal(0, .006), .115-(i//4)*.040+g.normal(0, .006), g.normal(0, 14)) if f else (g.normal(0, .0012), g.normal(0, .0012), -4+g.normal(0, 1.4)); lay(o, x, y, .0004+i*(.0016 if f else .0007), yaw=a)
-    b_ = None if f else __import__('props_insert')._deko(S, .10, .15); kam(S, (0, .012 if f else 0, .008), .180 if f else .163, 60, 0, 85, .10)
+        o = p.papier(im, sz, wave=.0010, curl=.001, crumple=.0010 if f else 0, seed=i+1); l = i == 11; x, y, a = (0, -.010, -4) if l else ((i % 4-1.5)*.050+g.normal(0, .006), .115-(i//4)*.040+g.normal(0, .006), g.normal(0, 14)) if f else (g.normal(0, .0012), g.normal(0, .0012), -4+g.normal(0, 1.4)); lay(o, x, y, .0004+i*(.0024 if f else .0007), yaw=a)
+    b_ = None if f else __import__('props_insert')._deko(S, .10, .15); kam(S, (0, .020 if f else 0, .022 if f else .008), .215 if f else .163, 60, 0, 85, .10)
+@rez(ZT+'s10')
+def _(S, d): b_klingel(S, d); kam(S, (.020, -.012, .004), .172, 4, -24, 85, .07)
 # ------------------------------------------------------------------ dispatch
 def b_schild(S, d):
     im = graphic('pappschild', text=G.meta(d['img'])['data'].get('text', '')) if d.get('img') else graphic('pappschild', text=' '); o = make('schild', img=im, w=.36, h=.24); lay(o, 0, .06, flat=False, yaw=-4, lift=-11); kam(S, (0, .05, .125), .385, 8, 0, 70, .08)

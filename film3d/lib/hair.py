@@ -214,7 +214,30 @@ def _curves(human, key, P, R, mel, red, mat, ash=0.):
     def put(nm, v):
         a = c.attributes.get(nm) or c.attributes.new(nm, 'FLOAT', 'POINT'); a.data.foreach_set('value', np.broadcast_to(np.asarray(v, 'f4').reshape(n, -1) if np.ndim(v) else np.full((1, 1), v, 'f4'), (n, k)).astype('f4').ravel())
     put('radius', R); put('hair_mel', mel); put('hair_red', red); put('hair_ash', ash); c.materials.append(mat); c.update_tag()
-    ob = bpy.data.objects.new(c.name, c); human.col.objects.link(ob); human.parts[key] = ob; return _attach(human, ob)
+    ob = bpy.data.objects.new(c.name, c); human.col.objects.link(ob); human.parts[key] = ob; _attach(human, ob)
+    if key == 'hair': _follow_nape(human, ob, P)
+    return ob
+def _follow_nape(human, ob, P, longest=.06):
+    """the hair hangs rigidly on the head bone, but the skin of the nape bends with the neck: short strands there follow their skin
+    (otherwise they vanish inside the neck when the head bows)"""
+    from mathutils.kdtree import KDTree
+    b = human.parts['body']; g = b.vertex_groups.get('head'); n, k, _ = P.shape
+    if g is None: return
+    nv = len(b.data.vertices); co = np.empty(nv*3, 'f4'); b.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); hw = np.array([next((q.weight for q in v.groups if q.group == g.index), 0.) for v in b.data.vertices], 'f4')
+    kd = KDTree(nv); [kd.insert(p, i) for i, p in enumerate(co.tolist())]; kd.balance(); R = P[:, 0].astype('f4'); w = np.zeros(n, 'f4'); L = np.linalg.norm(np.diff(P, axis=1), axis=2).sum(1)
+    for i in np.nonzero((L < longest) & (R[:, 2] < np.percentile(R[:, 2], 60)))[0]: w[i] = 1.-min(1., np.mean([hw[j] for _, j, _ in kd.find_n(R[i].tolist(), 3)]))
+    w = np.where(w > .01, 1., 0.).astype('f4')
+    if not w.any(): return
+    c = ob.data; a = c.attributes.new('nape_root', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', np.repeat(R, k, 0).ravel()); a = c.attributes.new('nape', 'FLOAT', 'POINT'); a.data.foreach_set('value', np.repeat(w, k))
+    t = bpy.data.node_groups.new(ob.name+'_nape', 'GeometryNodeTree'); t.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); t.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry'); N = t.nodes; lk = t.links.new
+    i, o, s = N.new('NodeGroupInput'), N.new('NodeGroupOutput'), N.new('GeometryNodeSetPosition'); oi = N.new('GeometryNodeObjectInfo'); oi.transform_space = 'RELATIVE'; oi.inputs['Object'].default_value = b
+    r = N.new('GeometryNodeInputNamedAttribute'); r.data_type = 'FLOAT_VECTOR'; r.inputs['Name'].default_value = 'nape_root'; m = N.new('GeometryNodeInputNamedAttribute'); m.data_type = 'FLOAT'; m.inputs['Name'].default_value = 'nape'
+    pr = N.new('GeometryNodeProximity'); pr.target_element = 'FACES'; lk(oi.outputs['Geometry'], pr.inputs[0]); src = next(q for q in pr.inputs if q.name in ('Sample Position', 'Source Position')); lk(r.outputs['Attribute'], src)
+    def vm(op): q = N.new('ShaderNodeVectorMath'); q.operation = op; return q
+    def ma(op, x, y): q = N.new('ShaderNodeMath'); q.operation = op; lk(x, q.inputs[0]); q.inputs[1].default_value = y; return q.outputs[0]
+    d = vm('SUBTRACT'); lk(pr.outputs['Position'], d.inputs[0]); lk(r.outputs['Attribute'], d.inputs[1]); u = vm('NORMALIZE'); lk(d.outputs[0], u.inputs[0]); e = vm('SCALE'); lk(u.outputs[0], e.inputs[0]); dist = ma('SUBTRACT', pr.outputs['Distance'], .0008); lk(ma('MAXIMUM', dist, 0.), e.inputs['Scale'])
+    q = N.new('FunctionNodeBooleanMath'); q.operation = 'AND'; lk(ma('GREATER_THAN', m.outputs['Attribute'], .5), q.inputs[0]); lk(ma('LESS_THAN', pr.outputs['Distance'], .035), q.inputs[1])
+    lk(i.outputs[0], s.inputs['Geometry']); lk(q.outputs[0], s.inputs['Selection']); lk(e.outputs[0], s.inputs['Offset']); lk(s.outputs[0], o.inputs[0]); mo = ob.modifiers.new('nape', 'NODES'); mo.node_group = t; print('  nape strands', int(w.sum()), 'of', n)
 def setup_render(scene=None, shape='RIBBONS', subdiv=2, bounces=8):
     """curve + path settings that suit the grooms (use bounces=12 for blond/white hair in stills). Hair is sub-pixel detail: use at
     least 96-128 samples and adaptive_threshold <= .01 for finals, otherwise the denoiser paints the strands into smears."""

@@ -218,7 +218,7 @@
    "set": "wohnung",
    "variant": "tag",
    "focus": "lena",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "links",
    "height": "augen",
    "move": "rein",
@@ -229,7 +229,11 @@
      "mark": "raum",
      "pose": "steht",
      "emotion": "neutral",
-     "look": "hand",
+     "look": [
+      0.12,
+      0.32,
+      -0.4
+     ],
      "prop": {
       "kind": "mantel",
       "hand": "L",
@@ -243,9 +247,63 @@
        "line": "l3",
        "word": 1,
        "emotion": "misstrauisch",
-       "look": "hand"
+       "look": [
+        0.12,
+        0.32,
+        -0.4
+       ]
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "space": "sh",
+       "at": [
+        -0.165,
+        -0.3,
+        -0.215
+       ],
+       "dir": [
+        -0.86,
+        -0.5,
+        0.06
+       ],
+       "palm": [
+        0.1,
+        0.25,
+        -1
+       ],
+       "pole": [
+        0.6,
+        0.5,
+        -1
+       ],
+       "still": 1
+      },
+      "arm_R": {
+       "space": "sh",
+       "at": [
+        -0.315,
+        -0.365,
+        -0.175
+       ],
+       "dir": [
+        -0.8,
+        -0.45,
+        -0.3
+       ],
+       "palm": [
+        0,
+        0.1,
+        -1
+       ],
+       "pole": [
+        0.6,
+        0.5,
+        -1
+       ],
+       "still": 1
+      }
+     }
     }
    ],
    "sfx": [
@@ -375,7 +433,56 @@
      "secs": 3.0
     }
    ],
-   "note": "Rückblende: Ruth, die Mutter, schreibt abends allein am Küchentisch den Brief. Der dunkelgrüne Mantel hängt über dem freien Stuhl gegenüber. Wärmeres Licht als bei Lena."
+   "note": "Rückblende: Ruth, die Mutter, schreibt abends allein am Küchentisch den Brief. Der dunkelgrüne Mantel hängt über dem freien Stuhl gegenüber. Wärmeres Licht als bei Lena.",
+   "kamera": [
+    [
+     4.3,
+     -1.05,
+     1.35
+    ],
+    [
+     1.83,
+     -0.34,
+     1.02
+    ],
+    2.0,
+    4.0
+   ],
+   "deko": [
+    {
+     "kind": "mantel",
+     "data": {
+      "farbe": "dunkelgruen",
+      "form": "stuhl"
+     },
+     "at": [
+      2.69,
+      -0.35,
+      0.875
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "papier",
+     "graphic": {
+      "kind": "brief",
+      "data": {
+       "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+       "handschrift": true
+      }
+     },
+     "data": {
+      "size": "a5"
+     },
+     "at": [
+      1.56,
+      -0.4,
+      0.7545
+     ],
+     "yaw": -90,
+     "flat": 1
+    }
+   ]
   },
   {
    "id": "s8",
@@ -414,7 +521,29 @@
     }
    ],
    "sfx": [],
-   "note": "Ruth spricht ihren Brief leise mit und schaut bei der Bitte kurz zu uns. Wir mögen sie sofort."
+   "note": "Ruth spricht ihren Brief leise mit und schaut bei der Bitte kurz zu uns. Wir mögen sie sofort.",
+   "deko": [
+    {
+     "kind": "papier",
+     "graphic": {
+      "kind": "brief",
+      "data": {
+       "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
+       "handschrift": true
+      }
+     },
+     "data": {
+      "size": "a5"
+     },
+     "at": [
+      1.56,
+      -0.4,
+      0.7545
+     ],
+     "yaw": -90,
+     "flat": 1
+    }
+   ]
   },
   {
    "id": "s9",
@@ -437,7 +566,11 @@
      "mark": "raum",
      "pose": "papier_lesen",
      "emotion": "neutral",
-     "look": "hand",
+     "look": [
+      -0.05,
+      0.34,
+      -0.36
+     ],
      "prop": {
       "kind": "papier",
       "hand": "R",
@@ -447,7 +580,15 @@
         "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
         "handschrift": true
        }
-      }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
      },
      "beats": [
       {
@@ -461,7 +602,16 @@
        "emotion": "besorgt",
        "look": "weg"
       }
-     ]
+     ],
+     "over": {
+      "arm_R": {
+       "at": [
+        -0.15,
+        -0.33,
+        -0.19
+       ]
+      }
+     }
     }
    ],
    "sfx": [
@@ -508,7 +658,7 @@
     "surface": "wand",
     "data": {
      "name": "J. Brandt",
-     "finger": true
+     "finger": true, "schraeg": true
     }
    },
    "move": "rein",
@@ -579,7 +729,7 @@
    "door": "offen",
    "focus": "jonas",
    "size": "nah",
-   "angle": "rechts",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -620,8 +770,8 @@
    "variant": "tag",
    "door": "offen",
    "focus": "lena",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "rechts",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -656,8 +806,8 @@
    "variant": "tag",
    "door": "offen",
    "focus": "jonas",
-   "size": "nah",
-   "angle": "rechts",
+   "size": "halbnah",
+   "angle": "links",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -736,7 +886,22 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas erkennt den Schlüssel, das Grinsen ist weg. Er hält die Hand auf."
+   "note": "Jonas erkennt den Schlüssel, das Grinsen ist weg. Er hält die Hand auf.",
+   "kamera": [
+    [
+     -0.02,
+     0.04,
+     1.7
+    ],
+    [
+     -0.348,
+     1.05,
+     1.625
+    ],
+    0.5,
+    4.0
+   ],
+   "hell": 1.6
   },
   {
    "id": "s18",
@@ -749,8 +914,8 @@
    "variant": "tag",
    "door": "offen",
    "focus": "lena",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "rechts",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -770,8 +935,26 @@
         "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
         "handschrift": true
        }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
+     },
+     "props": [
+      {
+       "kind": "mantel",
+       "hand": "L",
+       "data": {
+        "farbe": "dunkelgruen",
+        "stoff": "wolle, abgetragen"
+       }
       }
-     }
+     ]
     }
    ],
    "sfx": [],
@@ -788,9 +971,9 @@
    "variant": "tag",
    "door": "offen",
    "focus": "jonas",
-   "size": "nah",
+   "size": "halbnah",
    "angle": "front",
-   "height": "augen",
+   "height": "unten",
    "move": "rein",
    "actors": [
     {
@@ -799,7 +982,7 @@
      "mark": "offen",
      "pose": "papier_lesen",
      "emotion": "besorgt",
-     "look": "hand",
+     "over": {"arm_R": {"at": [-0.15, -0.33, -0.19]}}, "look": [-0.04, 0.36, -0.30],
      "prop": {
       "kind": "papier",
       "hand": "R",
@@ -809,7 +992,15 @@
         "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
         "handschrift": true
        }
-      }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
      },
      "beats": [
       {
@@ -821,7 +1012,8 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas liest die Rückseite (wir sehen die Vorderseite), dazu die Stimme seiner Mutter. Er begreift, dass eine einzige Umarmung gereicht hätte."
+   "note": "Jonas liest die Rückseite (wir sehen die Vorderseite), dazu die Stimme seiner Mutter. Er begreift, dass eine einzige Umarmung gereicht hätte.",
+   "hell": 1.35
   },
   {
    "id": "s20",
@@ -878,7 +1070,15 @@
         "text": "Wenn Sie das lesen, hat mein Sohn meinen Mantel weggegeben. Bitte bringen Sie ihn zurück: Jonas Brandt, Lindenweg 4",
         "handschrift": true
        }
-      }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
      },
      "beats": [
       {
@@ -891,7 +1091,22 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas liest seinen eigenen Satz und schaut langsam auf."
+   "note": "Jonas liest seinen eigenen Satz und schaut langsam auf.",
+   "kamera": [
+    [
+     -0.02,
+     0.04,
+     1.7
+    ],
+    [
+     -0.348,
+     1.05,
+     1.625
+    ],
+    0.5,
+    4.0
+   ],
+   "hell": 1.6
   },
   {
    "id": "s22",
