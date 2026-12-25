@@ -4,8 +4,8 @@ module.exports = (S, T) => {
   const H = require('./_h')(S, T, 23), { Z } = H, { P, shape, rr, tube, clamp, ARMS, line, shade, EMO } = T, { A3 } = require('../../engine/rig2'), cast = require('../cast.js'), PL = H.PL.FW;
   const V = (a, u, v, h = 'open') => [a, u, h, 0, 'front', undefined, v], HAENGT = [.18, .93, 'relax'], B = H.mass('du').B, LANG = { dims: { ...(cast.du.dims || {}), arm: B.arm.map(v => v * 1.2) } };
   const WEIT = { dims: { ...LANG.dims, arm: B.arm.map(v => v * 1.5) }, handS: 1.7 };   // nur im Schatten: Arme und Haende groesser, sonst liest man im flachen Blick keinen Umriss
-  // Eine Hand vor den Augen, zwei Finger gespreizt: dazwischen guckt ein Auge durch
-  ARMS.baer_lug = { L: [.1, -.5, 'peace', 0, 'front'], R: [.1, -.5, 'peace', 0, 'front'] }; A3.baer_lug = { k: [56, 32] };
+  // Eine Hand vor den Augen, zwei Finger gespreizt: dazwischen guckt ein Auge durch. Der andere Arm haengt, der Ellenbogen geht nach aussen: der Mund bleibt frei
+  const LUG = (a = -.02, u = -.6) => ({ L: HAENGT, R: [a, u, 'peace', 0, 'front', 1, .5] });
 
   // ---------- Kratzen: ein Takt fuer DU und den Schatten, laeuft ueber alle Schnitte weiter ----------
   const takt = k => Math.sin((k.shot.t0 + k.wt - k.shot.ch.lines[7].t0) * 2 * Math.PI * 1.7);
@@ -33,18 +33,29 @@ module.exports = (S, T) => {
     c.globalAlpha = a0; c.globalCompositeOperation = 'lighter'; let g = c.createRadialGradient(x, y, 30 * e, x, y, 150); g.addColorStop(0, 'rgba(255,95,40,.5)'); g.addColorStop(.35, 'rgba(255,90,40,.2)'); g.addColorStop(1, 'rgba(255,90,40,0)'); c.fillStyle = g; c.beginPath(); c.rect(x - 160, y - 160, 320, 320); c.ellipse(x, y, 27 * e + 3, 37 * e + 3, 0, 0, 7); c.fill('evenodd');
     c.beginPath(); c.ellipse(x, y, 27 * e - 4, 37 * e - 4, 0, 0, 7); c.globalCompositeOperation = 'multiply'; g = c.createRadialGradient(x, y + 4, 4, x, y, 36 * e); g.addColorStop(0, 'rgba(214,66,60,.62)'); g.addColorStop(.6, 'rgba(255,104,72,.5)'); g.addColorStop(1, 'rgba(255,190,130,.35)'); c.fillStyle = g; c.fill();
     c.globalCompositeOperation = 'lighter'; c.lineWidth = 9; c.strokeStyle = 'rgba(255,150,70,.38)'; c.beginPath(); c.ellipse(x, y, 27 * e - 9, 37 * e - 9, 0, 0, 7); c.stroke(); c.restore(); } } });
-  const kirche = (k, h, m) => { const u = k.q3.F.anker && k.q3.F.anker.uhr_kirche; if (u) H.zeiger(k, u, h, m, 1.28, { breit2: .8 }); };
 
+  // Papas Jacke liegt seit dem Aufstehen flach im Gras, links hinter DU, neben dem blauen Schatten. In allen Einstellungen derselbe Platz; ZUERST aufrufen
+  const ABEND = '#ffd9b0', JACKE = { m: [-5.55, .2], b: 1.35, h: 1.3, rot: -14 };
+  const jacke = k => { const ti = k.shot.opt.tint, f = x => ti ? '#' + [1, 3, 5].map(i => Math.round(parseInt(x.slice(i, i + 2), 16) * parseInt(ti.slice(i, i + 2), 16) / 255).toString(16).padStart(2, '0')).join('') : x, { m, b, h, rot } = JACKE, a = rot * Math.PI / 180, e = (x, y) => [m[0] + Math.cos(a) * x - Math.sin(a) * y, m[1] + Math.sin(a) * x + Math.cos(a) * y, .43], B = f('#2c3a6b'), ST = f('#e9f0b8');
+    H.inwelt(k, [e(-b / 2, h / 2), e(b / 2, h / 2), e(-b / 2, -h / 2)], b, h, c => { c.translate(b / 2, h / 2); c.scale(.0023, .0028); const fl = (d, p) => { c.save(); c.translate(...d); c.fillStyle = 'rgba(12,34,40,.38)'; c.beginPath(); T.smooth(p)(c); c.fill(); c.restore(); };
+      const aerm = d => [[d * 84, -176], [d * 150, -150], [d * 262, 52], [d * 268, 96], [d * 196, 122], [d * 168, 84], [d * 96, -40]], rumpf = [[-112, -168], [-46, -196], [46, -196], [112, -168], [126, -20], [138, 176], [60, 194], [-60, 194], [-138, 176], [-126, -20]];
+      for (const p of [aerm(-1), aerm(1), rumpf]) fl([10, 16], p);
+      for (const d of [-1, 1]) { shape(c, T.smooth(aerm(d)), B, { lw: 13, shW: 24 }); line(c, [[d * 150, 28], [d * 226, -16]], 30, ST); }
+      shape(c, T.smooth(rumpf), B, { lw: 13, shW: 34 }); for (const y of [34, 104]) line(c, [[-122, y], [0, y + 8], [124, y]], 30, ST); line(c, [[0, -150], [0, 188]], 6, f('#1b2447'));
+      shape(c, T.smooth([[-58, -190], [0, -204], [58, -190], [44, -146], [0, -132], [-44, -146]]), f('#36467f'), { lw: 10, shW: 8 }); }, { spiel: .12 }); };
+
+  // Zuschauer stehen weit hinten: m8, m11 und m14 kommen in keiner spaeteren Einstellung ins Bild, m3 steht in c_schatten bis 16 Uhr am selben Platz
+  const M3 = [6, 5.6, -130], gast = (k, n, [x, y, b]) => H.A(k, n, [x, y], b, { talk: false, look: [.2, .3] });
   // 1 Die Wolke zieht ab: die Schatten gehen von links nach rechts an wie Lampen
   Z(1, 'FW.c_an', k => { const a = .25, b = k.d - .4;
     H.wolkenkante(k, [[0, .86], [a, .86], [b, .02, 'lin']], { richtung: -1, horizont: 400 });
     const wann = (x, y, z = .4) => { const p = k.p3(x, y, z), v = clamp((2420 - p.x - (p.y - 400) * .35) / 2600, .02, .86); return a + (b - a) * (.86 - v) / .84; }, an = (...q) => clamp((k.t - wann(...q)) / .06);
-    const L = [['m3', 4.6, 3.7, -110], ['m8', -3.4, 3.0, -60], ['m14', 5.0, -4.0, 150], ['m11', -3.9, -2.5, 75]];
+    const L = [['m3', ...M3], ['m8', 9, 3.0, -165], ['m14', 12, -4.1, 160], ['m11', 9, -1.9, 170]];
     for (const [n, x, y, bl] of L.sort((p, q) => q[1] - p[1])) { const w = wann(x, y); H.A(k, n, [x, y], bl, { schatten: an(x, y), emo: 'neutral', look: [[0, 0, 0], [w + .1, 0, 0], [w + .25, .2, .7]] }); }
     H.sitz(k, 'wiebke', PL.WIEBKE22, { lean: -24, schatten: an(.5, -.55), extra: { papajacke: 1 } }); H.sitz(k, 'du', PL.DU22, { extra: { papajacke: -1 }, lean: 8 });
     H.ente(k, PL.ENTE22.welt, 160, { schatten: an(0, -.05, 0) });
-    for (const [x, y, v] of [[-3.4, 3.0, .3], [0, -.05, .36], [-3.9, -2.5, .3], [5.0, -4.0, .3]]) k.sfx('tock', wann(x, y), v);
-  }, { weg: [0, .5, 'lin'], mood: 'spannung' });
+    for (const [x, y, v] of [[M3[0], M3[1], .3], [9, 3.0, .3], [0, -.05, .36], [12, -4.1, .3]]) k.sfx('tock', wann(x, y), v);
+  }, { weg: [0, .5, 'lin'], mood: 'spannung', cam: [1130, 500, 1.18] });
 
   // DU traut sich nicht zu gucken (noch ohne Schatten)
   const paar = (k, o, w) => { H.zeiger(k, [17.76, -25.65, 8.1], 16, 0, .85); H.sitz(k, 'wiebke', PL.WIEBKE22, { flecken: 5, nass: 1, extra: { papajacke: 1 }, noblink: true, tiefe: -.22, ...w }); H.sitz(k, 'du', PL.DU22, { blick: 66, kopf: 24, extra: { papajacke: -1 }, tiefe: -.22, ...o }); H.ente(k, PL.ENTE22.welt, 70, { tiefe: -.1 }); };
@@ -56,7 +67,7 @@ module.exports = (S, T) => {
   const braue = u => ({ browW: 1.2 + 11 * u, kopfteil: (c, vorn, i) => { if (vorn && u > .3) { const g = i.g(150), x = 54, y = i.ey; g.save(); g.beginPath(); g.rect(x - 60, y - 70, 120, 66); g.clip(); g.beginPath(); g.ellipse(x, y, 38, 39, 0, 0, 7); g.fillStyle = shade(cast.wiebke.skin, -.13); g.fill(); g.restore(); line(g, [[x - 36, y - 3], [x, y - 7], [x + 36, y - 3]], 9); } cast.wiebke.kopfteil(c, vorn, i); } });
 
   // 3 Als Letzter geht DUs Schatten an. DU dreht ihm den Ruecken zu, WIEBKE guckt an DU vorbei darauf
-  const steht = (k, o = {}, w = {}) => { const d = H.du(k, DUK, -92, { arms: 'face', emo: 'sleep', look: [0, 0], pitch: .1, ...o }); wiebke(k, 168, { welt: WIEBKE16, nass: 1, kopf: 25, noblink: true, ...w }); return d; };
+  const steht = (k, o = {}, w = {}) => { gast(k, 'm3', M3); jacke(k); const d = H.du(k, DUK, -92, { arms: 'face', emo: 'sleep', look: [0, 0], pitch: .1, ...o }); wiebke(k, 168, { welt: WIEBKE16, nass: 1, kopf: 25, noblink: true, ...w }); return d; };
   Z(3, 'FW.c_schatten', k => { const an = Math.min(.05, Math.max(0, k.l(3) - .4)); k.sfx('tock', an, .4);
     const d = steht(k, {}, { look: [[0, -.2, 0], [an + .15, -.2, 0], [an + .28, -.75, -.1]], emo: [[0, 'neutral'], [.95, 'think']] });
     H.schatten(k, d, { an: [[-9, 0], [an, 0, 'lin'], [an + .02, 1, 'lin'], [an + .07, 1, 'lin'], [an + .09, 0, 'lin'], [an + .13, 0, 'lin'], [an + .15, 1, 'lin']], legs: 'stand', arms: 'down', dreh: 88 });
@@ -65,9 +76,9 @@ module.exports = (S, T) => {
     const d = steht(k, {}, { look: [-.75, -.1], emo: 'think' });
     const g = k.p01(t + .05, t + .35);
     schatten(k, d, { uhr: '17:00', uhrab: .1, ...(k.t < t + .15 ? { kratzer: 0 } : {}), extra: { handS: 1 + .7 * g, dims: { ...LANG.dims, arm: B.arm.map(v => v * (1 + .5 * g)) } }, lean: [[0, 0], [t, 0], [t + .4, 4]], arms: [[0, 'down'], [t, krallen(k, k.p01(u - .2, u), 1)]] });
-  }, { weg: [.3, .6, 'lin'], cam: [[0, 850, 510, 1.12], [1.2, 840, 500, 1.18]] });
-  Z(5, 'FW.c_paar', k => { kirche(k, 16, 2); wiebke(k, 165, { welt: WIEBKE16, nass: 1, weich: 2, look: [-.5, .2] }); const d = H.du(k, DUK, -40, { arms: [[0, 'face'], [.25, 'baer_lugL']], emo: [[0, 'sleep'], [.35, 'surprised']], look: [[0, 0, 0], [.55, 0, 0], [.75, -.9, 0]], pitch: 0, noblink: true }); schatten(k, d); }, { weg: [0, .4, 'lin'], cam: [870, 560, 1.04] });
-  Z(6, 'FW.c_gegen', k => { const d = H.du(k, DUK, -10, { arms: 'baer_lugL', emo: 'surprised', look: [0, .3], pitch: 0, noblink: true }); schatten(k, d); wiebke(k, 122, { welt: WIEBKE16, nass: 1, emo: [[0, 'deadpan'], [.22, 'baer_braue']], tilt: [[0, 0], [.2, 0], [.45, 5]], look: [.4, .3], noblink: true, extra: braue(k.p01(.24, .4)) }); }, { weg: .5, cam: [[0, 860, 500, 1.08], [1, 850, 495, 1.12]] });
+  }, { weg: [.3, .6, 'lin'], cam: [[0, 850, 484, 1.12], [1.2, 846, 474, 1.17]] });
+  Z(5, 'FW.c_paar', k => { jacke(k); wiebke(k, 165, { welt: WIEBKE16, nass: 1, weich: 2, look: [-.5, .2] }); const d = H.du(k, DUK, -84, { kopf: 26, arms: [[0, 'face'], [.15, LUG(.25, -.64)]], emo: [[0, 'sleep'], [.3, 'surprised']], look: [[0, 0, 0], [.55, 0, 0], [.75, -.9, 0]], pitch: 0, noblink: true }); schatten(k, d); }, { weg: [0, .4, 'lin'], cam: [870, 568, 1.06] });
+  Z(6, 'FW.c_gegen', k => { jacke(k); const d = H.du(k, DUK, -10, { arms: LUG(), emo: 'surprised', look: [0, .3], pitch: 0, noblink: true }); schatten(k, d); wiebke(k, 122, { welt: WIEBKE16, nass: 1, emo: [[0, 'deadpan'], [.22, 'baer_braue']], tilt: [[0, 0], [.2, 0], [.45, 5]], look: [.4, .3], noblink: true, extra: braue(k.p01(.24, .4)) }); }, { weg: .5, cam: [[0, 860, 500, 1.08], [1, 850, 495, 1.12]] });
 
   // 7 Eine Stunde fuer die Ente: Wiebkes Hand zieht auf und stellt ab
   const arm = (c, x, y, z, von, hd, ang, seite) => { c.save(); c.translate(x, y); c.scale(z, z); const w = cast.wiebke.dims.aw * 1.05, a = Math.atan2(von[1], von[0]), r = 30; tube(c, von, [von[0] * .5 + r * .6, von[1] * .5], [Math.cos(a) * r, Math.sin(a) * r], w, cast.wiebke.top); c.save(); c.translate(Math.cos(a) * r, Math.sin(a) * r); c.rotate(a); shape(c, rr(-18, -w * .56, 22, w * 1.12, 7), cast.wiebke.cuff, { lw: 7, shW: 8 }); c.restore(); T.hand(c, hd, 0, 0, ang, seite, 1.05, cast.wiebke.skin); c.restore(); };
@@ -82,16 +93,16 @@ module.exports = (S, T) => {
   }, { weg: .5, cam: [[0, 830, 610, 1.14], [1.7, 850, 640, 1.2, 'lin']] });
 
   // 8 Um fuenf: DU auf Zehenspitzen, Aermel hoch
-  Z(8, 'FW.c_paar', k => { kirche(k, 17, 0); wiebke(k, 0, { noblink: true, tiefe: .1 }); const t = k.w('kratzt'), d = duKratzt(k); schatten(k, d); H.einrasten(k, d, t); }, { weg: [.4, 1, 'lin'] });
-  const gegen = (k, o = {}, w = {}) => { const d = duKratzt(k, { kratzer: kr(-1), tiefe: .1, kopf: 14, lean: 3, arms: krallen(k, 1, 0, .2), ...o }); schatten(k, d); return wiebke(k, 0, { emo: 'calm', ...w }); };
+  Z(8, 'FW.c_paar', k => { jacke(k); wiebke(k, 0, { noblink: true, tiefe: .1 }); const t = Math.min(k.w('kratzt') - .05, k.d - .95), d = duKratzt(k); schatten(k, d); H.einrasten(k, d, t); }, { weg: [.4, 1, 'lin'], tint: ABEND, cam: [930, 575, 1.08] });
+  const gegen = (k, o = {}, w = {}) => { jacke(k); const d = duKratzt(k, { kratzer: kr(-1), tiefe: .1, kopf: 14, lean: 3, arms: krallen(k, 1, 0, .2), ...o }); schatten(k, d); return wiebke(k, 0, { emo: 'calm', ...w }); };
   Z(9, 'FW.c_gegen', k => { const da = k.l(10), l = k.w('Links'), u = k.kf([[0, 0], [da, 0], [da + .3, 1, 'io']]); k.sfx('swish', .12, .12); k.sfx('swish', l - .1, .12);
-    gegen(k, {}, { arms: [[0, { L: V(.1, .1, .95, 'pointup'), R: HAENGT }], [.12, { L: V(.1, -.42, .98, 'pointup'), R: HAENGT }], [l - .1, { L: V(.1, .06, .99, 'point'), R: HAENGT }], [da, 'down']], crouch: .12 * u, extra: { dims: { ...cast.wiebke.dims, th: 224 - 24 * u } }, pitch: .3 * u }); }, { weg: [0, .5, 'lin'] });
+    gegen(k, {}, { arms: [[0, { L: V(.1, .1, .95, 'pointup'), R: HAENGT }], [.12, { L: V(.1, -.42, .98, 'pointup'), R: HAENGT }], [l - .1, { L: V(.1, .06, .99, 'point'), R: HAENGT }], [da, 'down']], crouch: .12 * u, extra: { dims: { ...cast.wiebke.dims, th: 224 - 24 * u } }, pitch: .3 * u }); }, { weg: [0, .5, 'lin'], tint: ABEND });
   const SITZT = { crouch: .12, pitch: .3 }, TIEF = { dims: { ...cast.wiebke.dims, th: 200 } };
-  Z(11, 'FW.c_gegen', k => { k.sfx('rumble', k.w('brummt') - .05, .16); const u = k.kf([[0, 0], [.35, 1]]); gegen(k, {}, { ...SITZT, dx: Math.sin(k.t * 60) * 1.4 * k.p01(k.w('brummt') - .1, k.w('brummt') + .1), extra: { ...TIEF, ...gluehen(u) } }); }, { weg: [.5, 1, 'lin'], mood: 'froehlich', cam: [800, 470, 1.18] });
+  Z(11, 'FW.c_gegen', k => { k.sfx('rumble', k.w('brummt') - .05, .16); const u = k.kf([[0, 0], [.35, 1]]); gegen(k, {}, { ...SITZT, dx: Math.sin(k.t * 60) * 1.4 * k.p01(k.w('brummt') - .1, k.w('brummt') + .1), extra: { ...TIEF, ...gluehen(u) } }); }, { weg: [.5, 1, 'lin'], mood: 'froehlich', tint: ABEND, cam: [800, 470, 1.18] });
 
   // 12 Der Schatten kratzt mit, dann im selben Takt
-  Z(12, 'FW.c_schatten', k => { wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k); schatten(k, d, { uhr: '18:00' }); }, { weg: [.2, .5, 'lin'] });
-  Z([12, 'Genau'], 'FW.c_schatten', k => { wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k, { noblink: true }); schatten(k, d); }, { weg: .5, cam: [820, 500, 1.18] });
-  Z(13, 'FW.c_paar', k => { kirche(k, 17, 1); wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k, { emo: 'tired', kopf: -30, look: [.1, -.1] }); schatten(k, d); }, { weg: [0, .3, 'lin'] });
-  Z(14, 'FW.c_gegen', k => { gegen(k, { noblink: true, emo: 'tired' }, { ...SITZT, noblink: true, extra: TIEF, arms: [[0, 'down'], [.15, { L: V(.1, .06, .99, 'point'), R: HAENGT }]] }); }, { weg: 1, cam: [860, 510, 1.1] });
+  Z(12, 'FW.c_schatten', k => { jacke(k); wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k); schatten(k, d, { uhr: '18:00' }); }, { weg: [.2, .5, 'lin'], tint: ABEND });
+  Z([12, 'Genau'], 'FW.c_schatten', k => { jacke(k); wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k, { noblink: true }); schatten(k, d); }, { weg: .5, tint: ABEND, cam: [820, 500, 1.18] });
+  Z(13, 'FW.c_paar', k => { jacke(k); wiebke(k, 0, { emo: 'calm', tiefe: .1, ...SITZT, extra: TIEF }); const d = duKratzt(k, { emo: 'tired', kopf: -30, look: [.1, -.1] }); schatten(k, d); }, { weg: [0, .3, 'lin'], tint: ABEND, cam: [900, 575, 1.08] });
+  Z(14, 'FW.c_gegen', k => { gegen(k, { noblink: true, emo: 'tired' }, { ...SITZT, noblink: true, extra: TIEF, arms: [[0, 'down'], [.15, { L: V(.1, .06, .99, 'point'), R: HAENGT }]] }); }, { weg: 1, tint: ABEND, cam: [860, 510, 1.1] });
 };
