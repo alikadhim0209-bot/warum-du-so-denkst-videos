@@ -200,7 +200,7 @@ EMIL = dict(age=10, sex='male', height=1.40,
     macro=dict(child=True, gender=.85, age=.215, muscle=.42, weight=.47, height=.50, proportions=.50, race=dict(caucasian=1.)),
     detail={'head/head-oval': .20, 'head/head-round': .22, 'head/head-fat': .10, 'chin/chin-width': -.10, 'chin/chin-height': -.10, 'cheek/l-cheek-volume': .25, 'cheek/r-cheek-volume': .30, 'cheek/l-cheek-bones': .05,
       'nose/nose-point': .12, 'nose/nose-scale-vert': -.05, 'nose/nose-width3': .05, 'nose/nose-hump': -.10, 'eyes/l-eye-scale': .05, 'eyes/r-eye-scale': .07, 'eyes/r-eye-height2': .05, 'mouth/mouth-scale-horiz': .10, 'mouth/mouth-upperlip-volume': .05,
-      'ears/l-ear-wing': .25, 'ears/r-ear-wing': .35, 'ears/l-ear-scale': .05, 'ears/r-ear-scale': .05},
+      'ears/l-ear-wing': -.46, 'ears/r-ear-wing': -.38, 'ears/l-ear-scale': .05, 'ears/r-ear-scale': .05},
     expression={'mouth-corner-puller': .55, 'mouth-parling': .15, 'eye-left-slit': .08, 'eye-right-slit': .10, 'eyebrows-left-inner-up': .30, 'eyebrows-right-inner-up': .35, 'eyebrows-left-up': .15, 'eyebrows-right-up': .15},
     skin='young_caucasian_male', eyes='blue', brows='eyebrow002', lashes='eyelashes01', skin_notes='fair child skin, few freckles, no beard shadow')
 EMIL_LOOK = dict(skin=dict(tone='fair', freckles=.35, redness=.55, oiliness=.22, stubble=0., scalp_stubble=2.6, age_wrinkles=0., under_eye=.12, pores=.12, moles=.2, blotches=.3, bump=.6, seed=21),
