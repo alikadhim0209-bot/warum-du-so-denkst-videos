@@ -55,3 +55,4 @@ Long commands: run in the background with a log file and look at it now and then
 - Check an early, a late and the last frame of each shot too (`frames=2,40,80 res=360 spp=8`), not only frames=mid: poses change on beats and heads leave the picture.
 - `zeigt` at a table: the far hand can sink into the table; `achselzucken`/`zeigt` lean forward (use angle front). Look at somebody standing right beside a seated person: look "kamera" is safer.
 - edit.py: a single-person shot over 3.4 s also gets a second framing (1.13x) on a word; `"move": "ruhig"` switches it off.
+- Moving close-ups: if the folder `inserts/<slug>/<shot>/` exists with `0000.jpg, 0003.jpg, 0006.jpg ...` (number = frame at 24 fps, 720x1280), edit.py plays them with in-between frames, then holds the last one. The still `inserts/<slug>/<shot>.jpg` must exist as well. The props session renders them for the opening shots; pull before `comp`.

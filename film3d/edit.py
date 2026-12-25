@@ -81,6 +81,17 @@ def shot_frames(e, s, strict=False):
         if a == b: return cache[a]
         A, B = cache[a], cache[b]; g = lambda x: cv2.cvtColor(np.clip(x[..., :3]+(255-x[..., 3:])*.4, 0, 255).astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = dis.calc(g(A), g(B), None); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
         pa = cv2.remap(A, X-F[..., 0]*t, Y-F[..., 1]*t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); pb = cv2.remap(B, X+F[..., 0]*(1-t), Y+F[..., 1]*(1-t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return pa*(1-t)+pb*t
+    # moving close-up: inserts/<slug>/<shot>/NNNN.jpg (frame number at 24 fps, e.g. every 2nd or 3rd); plays once, then holds
+    sd = os.path.splitext(bgp)[0]; seq = sorted((int(q[:-4]), f'{sd}/{q}') for q in os.listdir(sd) if q[:-4].isdigit()) if s['type'] == 'insert' and os.path.isdir(sd) else []; sc = {}
+    def moving(f):
+        ks = [k for k, _ in seq]; a = max([k for k in ks if k <= f], default=ks[0]); b = min([k for k in ks if k >= f], default=ks[-1])
+        for k in [k for k in sc if k < a]: del sc[k]
+        for k, n in seq:
+            if k in (a, b) and k not in sc: sc[k] = cv2.imread(n).astype('f4')
+        A, B = sc[a], sc[b]
+        if a == b or f > ks[-1]: return B
+        g = lambda x: cv2.cvtColor(x.astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = dis.calc(g(A), g(B), None); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
+        return cv2.remap(A, X-F[..., 0]*t, Y-F[..., 1]*t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)*(1-t)+cv2.remap(B, X+F[..., 0]*(1-t), Y+F[..., 1]*(1-t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)*t
     def warp(im, z, dx, dy, inter): h, w = im.shape[:2]; k = OW/w*z; return cv2.warpAffine(im, np.float32([[k, 0, OW/2-w/2*k+dx], [0, k, OH*.42-h*.42*k+dy]]), (OW, OH), flags=inter, borderMode=cv2.BORDER_REPLICATE)
     yy, xx = np.mgrid[0:OH, 0:OW].astype('f4'); vig = (1-.20*np.clip(((xx/OW-.5)**2*1.5+(yy/OH-.5)**2)*2.0, 0, 1))[..., None]
     ins = s['type'] == 'insert'; tc = None          # close-ups: clear camera move, long ones get a second, closer framing on a word
@@ -94,6 +105,7 @@ def shot_frames(e, s, strict=False):
             if tc is not None and f >= tc: zb = (1.17+.05*v if mv != 'raus' else 1.22-.05*v)+.03*max(0, 1-(f-tc)/5)**2
         if not ins and tc is not None and f >= tc: zf *= 1.13; zb *= 1.13
         hx = 2.6*math.sin(tt*1.1+ph[1])+1.5*math.sin(tt*2.3+ph[2]); hy = 2.2*math.sin(tt*.9+ph[3])+1.4*math.sin(tt*2.0+ph[4])
+        if seq: bg = moving(f)
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
             l = warp(layer(f), base*zf if layers else 1, hx*1.25+px*22*amp, hy*1.25, cv2.INTER_CUBIC); l[l[..., 3] < 1] = 0; al = np.clip(l[..., 3:]/255, 0, 1); im = im*(1-al)+l[..., :3]
