@@ -84,7 +84,7 @@ def shot_frames(e, s, strict=False):
     def warp(im, z, dx, dy, inter): h, w = im.shape[:2]; k = OW/w*z; return cv2.warpAffine(im, np.float32([[k, 0, OW/2-w/2*k+dx], [0, k, OH*.42-h*.42*k+dy]]), (OW, OH), flags=inter, borderMode=cv2.BORDER_REPLICATE)
     yy, xx = np.mgrid[0:OH, 0:OW].astype('f4'); vig = (1-.20*np.clip(((xx/OW-.5)**2*1.5+(yy/OH-.5)**2)*2.0, 0, 1))[..., None]
     ins = s['type'] == 'insert'; tc = None          # close-ups: clear camera move, long ones get a second, closer framing on a word
-    if ins and N/FPS > 2.6 and mv != 'ruhig':
+    if mv != 'ruhig' and (N/FPS > 2.6 if ins else N/FPS > 3.4 and len(s.get('actors') or []) == 1 and s.get('size') in ('halbnah', 'nah', 'gross')):
         ws = [w['start'] for l in s.get('lines', []) for w in e['T']['lines'][l]['words']]; ws = [w for w in ws if f0+N*.36 < w*FPS < f0+N*.68]; tc = min(ws, key=lambda w: abs(w*FPS-f0-N/2))*FPS-f0 if ws else N*.5
     for f in range(N):
         u = f/max(1, N-1); u2 = u; amp = min(1, .55+N/FPS/6)
@@ -92,6 +92,7 @@ def shot_frames(e, s, strict=False):
         if ins:
             v = f/max(1, N-1) if tc is None else (f/tc if f < tc else (f-tc)/max(1, N-1-tc)); v = v*v*(3-2*v)*.6+v*.4; st = .03*max(0, 1-f/5)**2; zb = dict(rein=1+.10*v, raus=1.11-.10*v, ruhig=1.01+.05*v).get(mv, 1.10)+st; px = px*2.4 if mv in ('links', 'rechts') else 0
             if tc is not None and f >= tc: zb = (1.17+.05*v if mv != 'raus' else 1.22-.05*v)+.03*max(0, 1-(f-tc)/5)**2
+        if not ins and tc is not None and f >= tc: zf *= 1.13; zb *= 1.13
         hx = 2.6*math.sin(tt*1.1+ph[1])+1.5*math.sin(tt*2.3+ph[2]); hy = 2.2*math.sin(tt*.9+ph[3])+1.4*math.sin(tt*2.0+ph[4])
         im = warp(bg, base*zb, hx+px*17*amp, hy, cv2.INTER_CUBIC)
         if layers:
