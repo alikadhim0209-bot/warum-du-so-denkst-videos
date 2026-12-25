@@ -346,5 +346,9 @@ Danach: zusammenfuegen, zwei Durchgaenge auf unter 95 MB, Ton film/station4-mix.
 Der ganze Film ist nach der Fundliste der Bildprüfung am 25.12. in einem Zug neu gerechnet, ohne Nahtstellen zwischen Teilen.
 Bauen: `FILM=station4 node film/render.js <ordner> <von> <bis>`, dann `python3 film/zusammenbau-station4.py <ordner>/bilder <tonquelle.mp4> <ziel.mp4>`.
 Geprüft: Bildzahl, Länge, Ton bitgleich, Sprungsuche über alle Bilder und Schnitte, zwei Durchsichten durch einen Prüfer, der nichts gebaut hat.
+Zweite Abnahme, mittlere Punkte behoben (neu gerechnet: 44,1–45,6 · 72,1–73,9 · 203,0–205,6 · 223,0–223,7 · 259,0–263,1 · 277,3–281,2 · 286,3–291,1 · 303,8–306,4 · 334,1–337,3 · 366,9–376,1 · 455,9–457,5 s): Kinnfleck, Hand an den Päckchen, Füße im Türspalt, Augen am Telefon, Spindtür, Streifen am Schrank, Handgelenk am Türknauf.
+
+Noch offen (klein bis mittel): 45–45,5 s Mund und gestreckter Hals, 306–307 s Hörer etwas neben dem Ohr, 335–337 s Hörer dicht am Mund, 204–205,5 s Päckchen gleiten als Block.
+
 Offen (klein): dunkle Flecken auf Lenas Kittelrücken am Telefon (300–302 s), Licht springt kurz bei 291,1 s, feine Punktlinien für einzelne Bilder (259,6 s, 480,9 s), Lenas Augen in der Totalen bei 104 s sehr dunkel, Etiketten der Flaschen, Wasser auf hellem Becken.
 Bekannt: Das Foto von Ines trägt nur in den Nahaufnahmen (ab Bild 8496) das hellblaue Kleid; klein im Hintergrund früherer Szenen ist es noch cremefarben.
