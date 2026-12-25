@@ -49,7 +49,8 @@ def kleid(h, name, m, art):
                 if k < soll[i]: P[i] += A(nn)*(soll[i]-k)
         wa = np.clip(sm('upperarm', 'lowerarm')[idx]*1.3, 0, 1)*(P[:, 0] > 0)+np.clip(sm('upperarm', 'lowerarm')[idx]*1.3, 0, 1)*(P[:, 0] <= 0); wa = wa*wa*(3-2*wa); s = np.abs(P[:, 0])*(1-wa)+wa*(s0[0]+t[idx]*np.linalg.norm(e0-s0)); r1 = rausch(5, 7, 14, 50); r2 = rausch(9, 7, 9, 40); P += (P-A([T.find_nearest(Vector(q))[0][:] for q in P]))*(.35*r1(P[:, 2:3]+.5*P[:, :1])+.35*r2(P[:, :1]*1.4-P[:, 2:3]*.4)); np.savez(p_, P=P, f=f, idx=idx, s=s)
     D = np.load(p_); f_ = D['f']; Ek = np.sort(np.concatenate([f_[:, [0, 1]], f_[:, [1, 2]], f_[:, [2, 3]], f_[:, [3, 0]]]), 1); Ek, c_ = np.unique(Ek, axis=0, return_counts=True); rn = np.zeros(len(D['P']), bool); rn[Ek[c_ == 1].ravel()] = True
-    for _ in range(3): rn[Ek[rn[Ek].any(1)].ravel()] = True
+    hals_ = (art == 'hemd')*(np.abs(D['P'][:, 0]) < .17)*(D['P'][:, 2] > J('spine01')[2]); rn[Ek[rn[Ek].any(1)].ravel()] = True
+    for _ in range(2): r2_ = rn.copy(); r2_[Ek[rn[Ek].any(1)].ravel()] = True; rn = rn | (r2_ & ~hals_.astype(bool))
     h.hide(D['idx'][~rn]); o = _netz(name, D['P'], D['f'], m); att(o, 'streifen', D['s']); gr = {}
     for new, old in enumerate(D['idx']):
         for g in b.data.vertices[int(old)].groups:
@@ -60,8 +61,9 @@ def kleid(h, name, m, art):
     a = o.modifiers.new('rig', 'ARMATURE'); a.object = h.rig; so = o.modifiers.new('d', 'SOLIDIFY'); so.thickness = .0035; so.offset = 1; su = o.modifiers.new('s', 'SUBSURF'); su.levels = 0; su.render_levels = 1; o.parent = h.rig; return o
 def emos():
     import _poses as Po
-    Po.EMO['schlaeft'] = Po._e(clo=1.08, inn=.75, up=.35, puller=.22, op=.05, _blink=0, _keep=0, _brow=0); Po.EMO['offen'] = Po._e(clo=1.08, op=.16, inn=.10, _blink=0, _keep=0, _brow=0); Po.EMO['schrei'] = Po._e(up=1.5, inn=1.7, ext=.3, wide=1.05, op=.85, pa=.3, el=.2, _blink=0, _keep=0, _brow=0); Po.EMO['wach'] = Po._e(up=1.5, inn=1.6, ext=.25, wide=1.4, op=.34, pa=.35, el=.15, _blink=0, _keep=0, _brow=0)
-    for k in ('schlaeft', 'offen', 'schrei', 'wach'): Po.EMO_BODY[k] = (0,)*12
+    Po.EMO['schlaeft'] = Po._e(clo=1.08, inn=1.0, up=.9, puller=.22, op=.05, _blink=0, _keep=0, _brow=0); Po.EMO['offen'] = Po._e(clo=1.08, op=.16, inn=.10, _blink=0, _keep=0, _brow=0); Po.EMO['schrei'] = Po._e(up=1.5, inn=1.7, ext=.3, wide=1.05, op=.85, pa=.3, el=.2, _blink=0, _keep=0, _brow=0); Po.EMO['wach'] = Po._e(up=1.5, inn=1.6, ext=.25, wide=1.4, op=.34, pa=.35, el=.15, _blink=0, _keep=0, _brow=0)
+    Po.EMO['fragend'] = Po._e(up=1.0, inn=1.35, wide=.35, puller=.12, pa=.18, _blink=.6, _keep=0, _brow=0); Po.EMO['beruhigt'] = Po._e(up=.75, inn=1.0, puller=.62, pa=.35, rt=.10, _blink=.5, _keep=0, _brow=0)
+    for k in ('schlaeft', 'offen', 'schrei', 'wach', 'fragend', 'beruhigt'): Po.EMO_BODY[k] = (0,)*12
 def jonas(pose='steht', detail='mid', hose=True):
     import motion as Mo, actors; emos(); h = actors.actor('jonas', None, pose=pose, seed=1, detail=detail, clothes=False); m = stoff_mat('pyjama', '#fff1df', '#ef5a3c', .021)
     h.kleider = [kleid(h, 'hemd', m, 'hemd')]+([kleid(h, 'hose', m, 'hose')] if hose else []); return h, Mo
