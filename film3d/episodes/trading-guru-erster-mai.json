@@ -222,7 +222,11 @@
    ],
    "sfx": [],
    "note": "Karim hält das Handy von Jonas und staunt über die grüne Zahl. Er ist der, dem etwas verkauft wird.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s3",
@@ -258,7 +262,11 @@
    ],
    "sfx": [],
    "note": "Gegenüber sitzt Jonas, der Verkäufer: glatt, selbstsicher, offene Hand.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s4",
@@ -267,7 +275,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "papier",
     "variant": "tag",
@@ -324,7 +332,11 @@
    ],
    "sfx": [],
    "note": "Karim zweifelt und schaut Jonas direkt an.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s6",
@@ -359,7 +371,11 @@
    ],
    "sfx": [],
    "note": "Jonas antwortet sofort und legt noch eine Angabe drauf.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s7",
@@ -400,7 +416,11 @@
    ],
    "note": "Überblick über das Café: Karim und Jonas sitzen sich am Tisch gegenüber, zwischen ihnen Vertrag, Handy und zwei Kaffeetassen. Dicht daneben der Nebentisch mit einer weiteren Tasse.",
    "cam": "tisch1_zwei",
-   "licht": 1
+   "licht": 1,
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s8",
@@ -435,7 +455,11 @@
    ],
    "sfx": [],
    "note": "Karim ist noch nicht überzeugt.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s9",
@@ -520,7 +544,11 @@
     }
    ],
    "note": "Neue Figur: Lena sitzt allein am Nebentisch im Blazer. Sie hat alles gehört und hält plötzlich still.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s11",
@@ -577,7 +605,11 @@
    ],
    "sfx": [],
    "note": "Lena mischt sich ruhig und höflich ein. Eine einzige Frage.",
-   "partner": "tisch1_b"
+   "partner": "tisch1_b",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s13",
@@ -619,6 +651,10 @@
     ],
     0.76,
     4.0
+   ],
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -696,7 +732,11 @@
     }
    ],
    "sfx": [],
-   "note": "Lena steht jetzt am Tisch, Jonas sitzt vor ihr. Sein Grinsen verschwindet."
+   "note": "Lena steht jetzt am Tisch, Jonas sitzt vor ihr. Sein Grinsen verschwindet.",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s16",
@@ -732,7 +772,11 @@
    ],
    "sfx": [],
    "note": "Nur Jonas im Bild: In diesem Moment begreift er, dass er aufgeflogen ist.",
-   "partner": "steht"
+   "partner": "steht",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s17",
@@ -801,7 +845,11 @@
    ],
    "sfx": [],
    "note": "Jonas sucht eine Ausrede und wählt einfach den nächsten Tag.",
-   "partner": "steht"
+   "partner": "steht",
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s19",
@@ -810,7 +858,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "kalender",
     "variant": "tag",
@@ -898,6 +946,10 @@
     ],
     1.14,
     4.0
+   ],
+   "figur": [
+    0.87,
+    0.05
    ]
   },
   {
@@ -931,7 +983,11 @@
    ],
    "note": "Jonas sitzt allein am Tisch. Der Stuhl gegenüber ist leer, vor ihm stehen zwei Kaffeetassen.",
    "cam": "tisch1_zwei",
-   "licht": 1
+   "licht": 1,
+   "figur": [
+    0.87,
+    0.05
+   ]
   },
   {
    "id": "s22",
@@ -940,7 +996,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "rein",
+   "move": "ruhig",
    "insert": {
     "kind": "handy",
     "variant": "tag",
