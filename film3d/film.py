@@ -28,7 +28,7 @@ def build_set(s):
     m = importlib.import_module('set_'+s['set']); import inspect; k = {}
     if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
     scr = s.get('screen')
-    if scr and 'screen' in inspect.signature(m.build).parameters: import props; k['screen'] = props.graphic(scr['kind'], **scr.get('data', {}))
+    if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
     return m, m.build(s['variant'], **k)
 def eye_of(key, mark):
     from mathutils import Vector; x, y, z, hd, k = mark; h = math.radians(hd); fw = Vector((math.sin(h), -math.cos(h), 0)); st, si = EYE[key]
@@ -156,9 +156,8 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 l = e['L'][li]
                 if l['who'] == a['key'] and not l.get('off'): motion.talk(h, [dict(w, start=w['start']-f0/FPS, end=w['end']-f0/FPS) for w in T['lines'][li]['words']], fps=FPS)
             if a.get('prop'):
-                import props; p = a['prop']; d = dict(p.get('data', {})); g = p.get('graphic')
-                if g: d['screen' if p['kind'] in ('handy', 'laptop', 'monitor') else 'img'] = props.graphic(g['kind'], **g.get('data', {}))
-                ob = props.make(p['kind'], **d); motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or dict(handy='phone', papier='papier', umschlag='papier', tasse='tasse', glas='tasse', papiertuete='tuete', ausweis='karte', geld='papier').get(p['kind'], 'klein'))
+                import adapt; p = a['prop']; ob = adapt.prop(p)
+                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'))
         if P['near']:
             with bpy.data.libraries.load(P['near']) as (src, dst): dst.objects = src.objects
             for o in dst.objects:
@@ -186,10 +185,10 @@ def inserts(e, only, res=1080, spp=40):
         if s['type'] != 'insert' or (only and s['id'] not in only): continue
         o = f"{W}/{e['slug']}/{s['id']}.png"; os.makedirs(os.path.dirname(o), exist_ok=True)
         if os.path.exists(insert_path(e['slug'], s['id'])) and not FORCE: continue
-        i = s['insert']; d = dict(i.get('data', {}))
+        i = s['insert']; d = dict(i.get('data', {})); import adapt
         if i.get('surface'): d['surface'] = i['surface']
         g = i.get('graphic')
-        if g: d['img'] = props.graphic(g['kind'], **g.get('data', {}))
+        if g: d['img'] = adapt.gfx(g)
         t = time.time(); props.insert(i['kind'], i.get('variant') or 'tag', o, res*2//3, res*2//3*16//9, spp, **d); print('insert', s['id'], round(time.time()-t), 's', flush=True)
 FORCE = False
 if __name__ == '__main__':
