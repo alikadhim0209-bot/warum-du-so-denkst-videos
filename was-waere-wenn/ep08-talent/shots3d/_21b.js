@@ -2,6 +2,8 @@
 module.exports = (S, T) => {
   const H = require('./_h')(S, T, 21), TC = require('./_teil_c')(H, T), D = require('./_teil_d')(H), { Z, A } = H, PL = H.PL.GO, LE = { leucht: 'koschel' }, B = D.b21(T), K21 = require('./_21h')(H, D, T);
   // Haltungen an der Stange. RE = rechte Hand (Rig L)
+  const OFFEN = { [H.RE]: [.3, .62, 'palm', 0, 'front', undefined, .5], [H.LI]: [.3, .62, 'palm', 0, 'front', undefined, .5] }; // offene Haende, ohne EDDA zu beruehren
+  const DUHAND = { ...LE, talk: false, welt: [.94, .02, 0], armlang: 1.5, emo: 'worried', look: [-.7, .1] }; // steht rechts ausserhalb, nur die rosa Hand liegt an der Stange
   const FRAGT = { [H.LI]: H.STANGE.R, [H.RE]: [.3, .5, 'palm', 0, 'front', undefined, .55] };
 
   // 15 DU ganz leise
@@ -11,7 +13,7 @@ module.exports = (S, T) => {
 
   // 16 EDDA sieht DU an, ohne Vorwurf
   Z([16, 'Hat'], 'GO.n_edda', k => { B.sonne(k);
-    K21.stange(k, { du: false, edda: { blick: -48, emo: [[0, 'neutral'], [k.w('Da') - .05, 'smile']], look: [[0, .7, .05], [k.w('Da'), .75, 0]], tilt: [[0, 0], [k.w('Da'), -5]] } });
+    K21.stange(k, { du: DUHAND, edda: { blick: -48, emo: [[0, 'neutral'], [k.w('Da') - .05, 'smile']], look: [[0, .7, .05], [k.w('Da'), .75, 0]], tilt: [[0, 0], [k.w('Da'), -5]] } });
   }, { cam: [860, 560, 1.12] });
 
   // 16.Bus aus der Heckscheibe
@@ -28,7 +30,7 @@ module.exports = (S, T) => {
 
   // 18 EDDA minimal verlegen
   Z([18, 'Davor'], 'GO.n_edda', k => { const g = k.we('gemessen'); B.sonne(k);
-    K21.stange(k, { du: false, edda: { blick: -100, emo: [[0, 'neutral'], [g + .05, 'smile']], sp: { blush: .55 }, look: [[0, -.6, .3], [g + .1, -.7, .35], [g + .45, .8, .1]], pitch: .12, noblink: true } });
+    K21.stange(k, { du: DUHAND, edda: { blick: -100, emo: [[0, 'neutral'], [g + .05, 'smile']], sp: { blush: .55 }, look: [[0, -.6, .3], [g + .1, -.7, .35], [g + .45, .8, .1]], pitch: .12, noblink: true } });
   }, { weg: .4, cam: [[0, 760, 520, 1.16], [2, 775, 515, 1.2]] });
 
   // 19 Gondel gegen die Sonne
@@ -55,12 +57,12 @@ module.exports = (S, T) => {
 
   // 21.Keiner EDDA weit weg, froh
   Z([21, 'Keiner'], 'GO.n_edda', k => {
-    B.sonne(k); K21.stange(k, { du: false, edda: { welt: [-.54, .05, 0], blick: -34, emo: [[0, 'smile'], [k.w('übersehen'), 'touched']], look: [.4, -.5], pitch: -.12 } });
+    B.sonne(k); K21.stange(k, { du: { ...DUHAND, welt: [1.1, .02, 0], armlang: 1.7 }, edda: { welt: [-.54, .05, 0], blick: -34, emo: [[0, 'smile'], [k.w('übersehen'), 'touched']], look: [.4, -.5], pitch: -.12 } });
   }, { weg: [.1, .9, 'lin'], cam: [930, 545, 1.02] });
 
   // 22 Fleck
   Z([22, 'Einer'], 'GO.n_edda', k => {
-    B.sonne(k); K21.stange(k, { du: false, edda: { blick: -75, hoch: [.6, .4], emo: [[0, 'neutral'], [k.we('gesabbert'), 'smile']], look: [[0, .5, .9], [k.we('gesabbert') + .1, .5, 1]], pitch: .4, tilt: 7, noblink: true } });
+    B.sonne(k); K21.stange(k, { du: DUHAND, edda: { blick: -75, hoch: [.6, .4], emo: [[0, 'neutral'], [k.we('gesabbert'), 'smile']], look: [[0, .5, .9], [k.we('gesabbert') + .1, .5, 1]], pitch: .4, tilt: 7, noblink: true } });
   }, { weg: .6, cam: [[0, 800, 640, 1.15], [2, 805, 660, 1.2]] });
 
   // 23 Boe
@@ -81,7 +83,7 @@ module.exports = (S, T) => {
 
   // 24 EDDA, Lippen blau
   Z([24, 'Ich'], 'GO.n_edda', k => { k.mood('pause');
-    B.sonne(k); K21.stange(k, { du: false, edda: { blick: -50, sp: { lips: '#6d86d0' }, emo: [[0, 'worried'], [k.w('Zählt'), 'deadpan']], look: [[0, .5, .8], [k.w('Zählt'), .8, -.1]], pitch: [[0, .25], [k.w('Zählt'), 0]] } });
+    B.sonne(k); K21.stange(k, { du: DUHAND, edda: { blick: -50, sp: { lips: '#6d86d0' }, emo: [[0, 'worried'], [k.w('Zählt'), 'deadpan']], look: [[0, .5, .8], [k.w('Zählt'), .8, -.1]], pitch: [[0, .25], [k.w('Zählt'), 0]] } });
   }, { weg: [0, .6, 'lin'], cam: [880, 550, 1.06] });
 
   // 25 DU
@@ -91,7 +93,7 @@ module.exports = (S, T) => {
 
   // 26 EDDA enttaeuscht
   Z([26, 'Schade'], 'GO.n_edda', k => {
-    B.sonne(k); K21.stange(k, { du: false, edda: { blick: -82, sp: { lips: '#6d86d0' }, emo: [[0, 'deadpan'], [k.we('Schade'), 'sad']], look: [[0, .3, 0], [k.we('Schade'), 0, .7]], pitch: [[0, 0], [k.we('Schade') + .2, .3]], noblink: true } });
+    B.sonne(k); K21.stange(k, { du: DUHAND, edda: { blick: -82, sp: { lips: '#6d86d0' }, emo: [[0, 'deadpan'], [k.we('Schade'), 'sad']], look: [[0, .3, 0], [k.we('Schade'), 0, .7]], pitch: [[0, 0], [k.we('Schade') + .2, .3]], noblink: true } });
   }, { weg: .2, cam: [[0, 790, 560, 1.18], [1, 790, 566, 1.2]] });
 
   // 27 Zaehlwerk 10 auf 9
@@ -106,11 +108,11 @@ module.exports = (S, T) => {
   // 28 DU hilflos
   Z([28, 'Du'], 'GO.n_paar', k => { k.sfx('wind', 0, .25);
     const z = Math.sin(k.t * 34) * .006;
-    K21.stange(k, { edda: { talk: false, welt: [-.44 + z, .05, 0], sp: { lips: '#6d86d0' }, emo: [[0, 'worried'], [k.w('hilft'), 'sad']], look: [.3, .6], pitch: .2 }, du: { ...LE, welt: [.72, .02, 0], blick: -140, arms: H.BITTE, emo: [[0, 'worried'], [k.w('überhaupt'), 'sad']], look: [[0, -.7, .1], [k.w('hilft'), 0, .8], [k.w('überhaupt'), -.7, .1]] } });
+    K21.stange(k, { edda: { talk: false, welt: [-.44 + z, .05, 0], sp: { lips: '#6d86d0' }, emo: [[0, 'worried'], [k.w('hilft'), 'sad']], look: [.3, .6], pitch: .2 }, du: { ...LE, welt: [.72, .02, 0], blick: -140, arms: OFFEN, emo: [[0, 'worried'], [k.w('überhaupt'), 'sad']], look: [[0, -.7, .1], [k.w('hilft'), 0, .8], [k.w('überhaupt'), -.7, .1]] } });
   }, { weg: [.3, .9, 'lin'], cam: [960, 510, 1.06] });
 
   // 28.Du#2 von aussen
   Z([28, 'Du', 2], 'GO.n_tot', k => { B.sonne(k); const s = k.w('trotzdem');
-    K21.stange(k, { edda: { talk: false, emo: [[0, 'worried'], [s + .6, 'sad']], look: [[0, 0, .6], [s + .6, .6, 0]] }, du: { ...LE, welt: [[0, .78, .0, 0], [s, .78, 0, 0], [s + .5, .5, .02, 0]], blick: -160, legs: [[0, 'stand'], [s, 'walk'], [s + .5, 'stand']], emo: [[0, 'worried'], [s, 'determined'], [s + .9, 'neutral']], arms: [[0, 'down'], [s + .5, H.STANGE]], look: [-.6, 0] } });
+    K21.stange(k, { edda: { talk: false, emo: [[0, 'worried'], [s + .6, 'sad']], look: [[0, 0, .6], [s + .6, .6, 0]] }, du: { ...LE, welt: [[0, .78, .0, 0], [s, .78, 0, 0], [s + .5, .5, .02, 0]], blick: -160, legs: [[0, 'stand'], [s, 'walk'], [s + .5, 'stand']], emo: [[0, 'worried'], [s, 'determined'], [s + .9, 'neutral']], arms: [[0, OFFEN], [s + .5, H.STANGE]], look: [-.6, 0] } });
   }, { weg: [0, .8, 'lin'] });
 };

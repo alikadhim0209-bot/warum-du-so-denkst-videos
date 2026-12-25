@@ -10,7 +10,12 @@ module.exports = (S, T) => {
   const RB = require('./_rueck_b')(H), RC = require('./_rueck_c')(H), B = require('./_teil_b')(H, T);
   const rueck = {
     pfosten: k => { const ab = Math.min(.7, k.d * .25); K21.zone(k, [-.4, 0]); return RB.pfosten(k, { ab, brandt: { emo: [[-1, 'annoyed'], [ab + .3, 'calm'], [ab + 1.2, 'doest']] }, edda: { welt: [1.35, 1.78, .4], look: [[0, -.5, 0], [ab + .7, -.2, .6]] } }); },
-    keks: k => { B.abend(k, 0); K21.zone(k, [2.85, .7]); return RB.keks(k, { ab: 0 }); }, // Abendrot im Fenster wie in Kapitel 09
+    keks: k => { B.abend(k, 0); K21.zone(k, [2.85, .7]); // Abendrot im Fenster und Stand wie in Kapitel 09 kurz vor dem Schnitt: beide haben schon abgebissen und kauen
+      const hin = Math.max(0, Math.min(1, (k.wt - .15) / .3)), arms = { [RE]: [-.24, .2 + .14 * hin, 'grip', 0, 'front', undefined, .6], [LI]: [-.02, .74, 'relax', 0, 'front', undefined, .5] }, kaut = .025 * Math.sin(k.wt * 13), keks = n => ({ hold: { [RE]: H.halt(n, 'e8b_keks', { y: -44, s: 1.25, biss: 1 }) } });
+      const M = PL.KU.MAMA, PA = PL.KU.PAPA, emo = [[0, 'kaut'], [1.3, 'smile']];
+      H.sitz(k, 'mama', M, { emo, look: [.6, 0], squash: kaut, arms, ...keks('mama') });
+      const p = H.sitz(k, 'papa', PA, { emo, look: [-.5, 0], squash: -kaut, grau: 1, arms, ...keks('papa') });
+      k.prop('e8_teller', { welt: [2.15, .6, .75], kekse: 3, schatten: 0 }); return p; },
     stuehle: k => { K21.zone(k, [3.0, 1.5]); return RB.stuehle(k, { ab: .05, dauer: Math.min(1.6, k.d - .3) }); },
     hand: k => { K21.zone(k, [.1 + .16 * Math.min(k.wt, 1.1) + 1.24, 3.98], { breit: 18, dunkel: .26 }); return RC.hand(k); } };
 
@@ -24,7 +29,7 @@ module.exports = (S, T) => {
   const koschel = (k, o = {}) => { const h = Math.abs(Math.sin(k.wt * 5.4)); return A(k, 'koschel', [...KO, 0], -100, { talk: ruf(k), grau: 1, emo: 'shocked', dy: -62 * h, look: [.1, -.8], pitch: -.3, legs: h > .25 ? 'jump' : 'stand', arms: Math.sin(k.wt * 5.4 / 2) > 0 ? { L: [.72, -.42, 'open', 0, 'back'], R: [.86, .1, 'open', 0, 'back'] } : { L: [.86, .1, 'open', 0, 'back'], R: [.72, -.42, 'open', 0, 'back'] }, ...o }); };
   // Standbesetzung: wer im Kreis steht, kaut; wer draussen ist, rennt und zeigt hoch
   const stand = (k, vorn = [], o = {}) => { const t = k.wt, L = [
-    { n: 'm3', welt: [4.5, 5.0], blick: -100, emo: 'smile', arms: 'down', hold: undefined },
+    { n: 'm3', welt: [4.5, 4.62], blick: -100, emo: 'smile', arms: 'down', hold: undefined },
     { n: 'm7', welt: [4.36, 3.47], blick: -105, arms: ESSEN, emo: 'kaut', talk: mampf(k), hold: TUETE('m7') },
     { n: 'm9', welt: [[-1, -4 + (o.v || 0) * .4, 8.5], [6, 9 + (o.v || 0) * .4, 8.5, 'lin']], blick: 0, legs: 'run', arms: 'cheer', emo: 'scared' },
     { n: 'm15', welt: [6.1, 2.95], blick: -150, emo: 'scared', arms: { L: RUHT, R: [.55, -.6, 'point', 0, 'back'] }, look: [-.2, -.9] }].filter(e => !(o.ohne || []).includes(e.n));
@@ -38,8 +43,8 @@ module.exports = (S, T) => {
     H.ruhe(k, [0, 1, 2, 3, 4].map(i => ({ n: 'm' + (4 + i * 3), welt: [[-1, ...H.vor(k, 11 + i * 1.3, -7 + i * 1.6).slice(0, 2)], [5, ...H.vor(k, 11 + i * 1.3, -1 + i * 2.2).slice(0, 2), 'lin']], blick: -40, legs: 'run', arms: i % 2 ? 'cheer' : 'run', emo: 'scared' })), KO);
     A(k, 'feuerwehrmann', [[p, a[0], a[1], .75], [p + .22, (a[0] + z[0]) / 2, (a[1] + z[1]) / 2, 1.0, 'out'], [b, z[0], z[1], 0, 'in'], [k.d + .3, w[0], w[1], 0, 'lin']], [[0, -110], [b, -130]], { talk: false, emo: 'determined', legs: [[0, 'stand'], [p, 'jump'], [b, 'run']], arms: { [RE]: [.6, -.2, 'fist', 0, 'back'], [LI]: RUHT }, hold: { [RE]: H.halt('feuerwehrmann', 'e8_beil') } }); k.sfx('thud', b, .45); });
   const FEU = { hold: { [RE]: H.halt('feuerwehrmann', 'e8_beil') } }, HOCH = { [RE]: [.05, .2, 'fist', 0, 'front', undefined, .92], [LI]: [.3, .6, 'fist', 0, 'front'] }, TIEF = { [RE]: [.24, .9, 'fist', 0, 'mid'], [LI]: RUHT };
-  Z([1, 'stürmt'], 'RU.t_stand', k => { stand(k, [{ welt: [6, 2.2, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.7, 1.8], [k.d, 5.3, 2.35, 'lin']], 162, { talk: false, emo: 'furious', legs: 'run', arms: HOCH, ...FEU }) }], { ohne: ['m15'] }); k.sfx('drum', 0, .3); });
-  Z(2, 'RU.t_stand', k => { const g = Math.max(.6, k.w('wird')), e = k.d; stand(k, [{ welt: [5, 2.6, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.0, 2.2], [g, 5.15, 2.5, 'lin'], [e + .4, 4.85, 3.05, 'lin']], 158, { talk: false, emo: [[0, 'furious'], [g, 'surprised'], [g + .5, 'doest']], legs: [[0, 'run'], [g, 'walk']], arms: [[0, HOCH], [g, TIEF]], ...FEU }) }], { v: 2, ohne: ['m15'] }); k.sfx('skid', g, .25); }, { cam: [[0, 1180, 560, 1.18], [2.2, 1080, 560, 1.22]] });
+  Z([1, 'stürmt'], 'RU.t_stand', k => { stand(k, [{ welt: [6, 2.2, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.7, 1.8], [k.d, 5.3, 2.35, 'lin']], 162, { talk: false, emo: 'furious', legs: 'run', arms: HOCH, ...FEU }) }], { ohne: ['m7'] }); k.sfx('drum', 0, .3); });
+  Z(2, 'RU.t_stand', k => { const g = Math.max(.6, k.w('wird')), e = k.d; stand(k, [{ welt: [5, 2.6, 0], fn: q => A(q, 'feuerwehrmann', [[0, 6.0, 2.2], [g, 5.15, 2.5, 'lin'], [e + .4, 4.85, 3.05, 'lin']], 158, { talk: false, emo: [[0, 'furious'], [g, 'surprised'], [g + .5, 'doest']], legs: [[0, 'run'], [g, 'walk']], arms: [[0, HOCH], [g, TIEF]], ...FEU }) }], { v: 2, ohne: ['m7'] }); k.sfx('skid', g, .25); }, { cam: [[0, 1180, 560, 1.18], [2.2, 1080, 560, 1.22]] });
   Z(3, 'RU.t_stand', k => { const m = k.w('Mandeln'); stand(k, [{ welt: [4.75, 3.15, 0], fn: q => A(q, 'feuerwehrmann', [4.75, 3.15, 0], [[0, 130], [m - .05, 130], [m + .5, 255]], { talk: q.t > m + .5 ? mampf(q) : false, emo: [[0, 'neutral'], [m + .3, 'kaut']], legs: 'stand', arms: [[0, { [RE]: [-.05, .3, 'grip', 0, 'front', undefined, .92], [LI]: RUHT }], [m + .1, ESSEN]], hold: q.t > m - .05 ? TUETE('feuerwehrmann') : {}, noblink: true }) }], { v: 4, ohne: ['m7'] }); k.sfx('kasse', m, .3); }, { cam: [1150, 560, 1.3] });
 
   // ==================== Zeile 4: Mama ====================
