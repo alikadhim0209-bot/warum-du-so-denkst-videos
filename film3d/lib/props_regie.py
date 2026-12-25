@@ -255,7 +255,7 @@ def _(S, d):
     D.ding('mantel_offen')
     if d.get('inhalt') == 'umschlag': img = graphic('karte', text='An den, der\ndiesen Mantel\nkauft', stil='alt', w=1500, h=950, farbe='#e6d3a6', rand=False); u = D.ding('kuvert', img=img, w=.158, h=.100, dick=.003, farbe='#e6d3a6', knick=.5); u.matrix_world = Matrix.Translation((.004, -.028, .0290)) @ Matrix.Rotation(math.radians(-6), 4, 'Z') @ Matrix.Rotation(math.radians(5), 4, 'X')
     else: auflegen(D.ding('schluessel_nr', nummer='47'), .004, -.070, yaw=38)
-    kam(S, (.012, -.022, .03), .36, 62, 0, 85, .06)
+    kam(S, (.042, -.030, .028), .268, 62, 0, 85, .06)
 @rez(M+'s2')
 def _(S, d):
     b = MB(1); D._tuch(b, -.3, .3, -.3, .35, D.wolle(), .02, .020, 130, 5); b.obj('wolle', S.col); q = MB(2); t = np.linspace(-.3, .3, 60); q.tube(np.c_[-.02+.012*np.sin(t*9), t, .020+.010*np.sin(t*11)], .060, D.wolle(), 48); o = q.obj('aermel', S.col); o.scale = (1, 1, .55); auflegen(make('preisschild', img=d['img'], w=.072), .012, -.020, yaw=-7); kam(S, (.012, -.020, .050), .128, 62, 0, 85, .14)
@@ -267,7 +267,7 @@ def _(S, d):
 @rez(M+'s5')
 def _(S, d): lay(D.ding('schluessel_nr', nummer='47'), -.022, -.030, yaw=30); im = graphic('brief', text='', handschrift=True, form='hoch'); o = p.papier(graphic('blatt', text=' ', farbe='#efe2bd', form='quadrat'), (.10, .10), fold=[(.5, 16)], curl=.002); lay(o, .040, .072, .0002, yaw=-18); kam(S, (-.012, .002, .003), .128, 54, 0, 100, .16)
 @rez(M+'s6')
-def _(S, d): o = blatt(S, d['img'], .19, d, yaw=-3, fold=[(.5, 9)], fokus=(.5, .47), breite=.200)
+def _(S, d): o = blatt(S, d['img'], .19, d, yaw=-3, fold=[(.5, 9)], fokus=(.5, .52), breite=.200, blur=.05)
 @rez(M+'s10')
 def _(S, d): u = ding('kuvert', 0, .005, yaw=-6, w=.18, h=.112, dick=.006, farbe='#e6d3a6', geld=10, scheinwert=50, knick=.6, raus=.055); lay(D.ding('schluessel_nr', nummer='47'), .020, -.092, yaw=82); import props_insert as I; I._deko(S, .14, .2); kam(S, (.0, -.016, .004), .222, 58, 0, 85, .14)
 def offene_hand(S, w, z=.0):
