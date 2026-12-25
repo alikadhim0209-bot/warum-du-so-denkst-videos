@@ -209,12 +209,12 @@ def zettel2(text='', fotos=(), handschrift='lena', rueckseite=False, eingekreist
     s, L = block(text, n, w-2*mg, h-2*mg, 520 if len(text) > 6 else 430, lead, brk=not re.match(r'^[\d?]+\s+[\d?]', text)); B = hand_lines(im, L, mg, max(mg*.7, (h-len(L)*s*lead)/2-s*.05) if len(text) > 3 else 110, n, s, col, lead, 3, bold=1)
     if eingekreist: circled(im, L, B, eingekreist, n, s)
     return im
-def signatur(im, x, y, s=150, text='V. Falk', col=(26, 48, 150), seed=4):
+def signatur(im, x, y, s=150, text='V. Falk', col=(26, 48, 150), seed=4, zug=1.):
     """always the same signature: big swing on the V, long straight stroke below"""
     d = ImageDraw.Draw(im); w = max(5, int(s*.055)); P = lambda q: [(x+a*s, y+b*s) for a, b in q]; t = np.linspace(0, 1, 40)
     d.line(P([(-.35+.62*a, .10-.38*math.sin(a*2.6)) for a in t]), fill=col, width=w, joint='curve'); d.line(P([(.27+.10*a, -.09+1.05*a) for a in t]), fill=col, width=w, joint='curve'); d.line(P([(.37+.85*a**.8, .96-1.55*a+.18*math.sin(a*3)) for a in t]), fill=col, width=w, joint='curve')
-    handwrite(im, (int(x+s*.86), int(y+s*.04)), '. Falk' if text.startswith('V') else text, 'hand7', int(s*1.02), col, None, seed=seed, wobble=.5); d = ImageDraw.Draw(im); d.line(P([(-.15, 1.30), (4.75, 1.17)]), fill=col, width=w); return im
-def brief2(text='', handschrift=True, unterschrift=None, form=None, stil=None, **k):
+    handwrite(im, (int(x+s*.86), int(y+s*.04)), '. Falk' if text.startswith('V') else text, 'hand7', int(s*1.02), col, None, seed=seed, wobble=.5); d = ImageDraw.Draw(im); zug > 0 and d.line(P([(-.15, 1.30), (-.15+4.90*zug, 1.30-.13*zug)]), fill=col, width=w); return im
+def brief2(text='', handschrift=True, unterschrift=None, form=None, stil=None, zug=1., **k):
     if handschrift and unterschrift is None and text.rstrip().endswith('V. Falk'): unterschrift = 'V. Falk'
     if unterschrift and text.rstrip().endswith(unterschrift): text = text.rstrip()[:-len(unterschrift)].rstrip()
     if not handschrift:
@@ -228,7 +228,7 @@ def brief2(text='', handschrift=True, unterschrift=None, form=None, stil=None, *
     w, h = dict(quer=(1500, 1060), hoch=(1200, 1560), umschlag=(1760, 880), a5=(1080, 1530), quittung=(1500, 1150))[form or ('quer' if len(text) < 60 else 'hoch')]; im = paper(w, h, (246, 238, 214) if unterschrift is None else (250, 247, 236), 5, 1.4); n = stil or ('kalam' if unterschrift is None else 'hand7'); lead = 1.18 if n == 'kalam' else 1.02; low = 330 if unterschrift else 0
     if unterschrift: text = re.sub(r'(?<!\d)\. ', '.\n', text).replace('QUITTUNG, ', 'QUITTUNG, ').replace('Oktober.\n', 'Oktober.\n').strip()
     s, L = block(text, n, w-200, h-150-low, 330, lead); hand_lines(im, L, 100, (h-low-len(L)*s*lead)/2, n, s, (30, 44, 100) if unterschrift is None else (34, 36, 44), lead, 3, slope=-.006, wob=1.5 if unterschrift is None else .9)
-    if unterschrift: signatur(im, 330, h-345, 190); info(im, sign=[.22, (h-300)/h])
+    if unterschrift: signatur(im, 330, h-345, 190, zug=zug); info(im, sign=[.22, (h-300)/h])
     return im
 def vertrag2(titel='', zeilen=(), hand=(), betont='', selbst=False, vergilbt=False, unterstrichen='', **k):
     """contract with few, large lines; '____' = empty line; hand = lines written by hand (index or beginning)"""
@@ -386,7 +386,7 @@ def adapt(kind, data):
     if kind == 'vertrag' and h('zeilen'): return vertrag2, d
     if kind == 'rechnung' and h('items', 'summe'): return rechnung2, d
     if kind == 'bon' and h('summe', 'notiz', 'kopf'): return bon2, d
-    if kind == 'brief' and h('unterschrift', 'form') or kind == 'brief' and set(d) <= {'text', 'handschrift'} and d: return brief2, d
+    if kind == 'brief' and h('unterschrift', 'form') or kind == 'brief' and set(d) <= {'text', 'handschrift', 'zug'} and d: return brief2, d
     if kind == 'schulheft' and set(d) <= {'text', 'durchgestrichen', 'neu', 'handschrift'} and d: return heft, d
     if kind == 'preisschild' and set(d) <= {'text', 'form'} and d: return tag, d
     if kind == 'kalenderblatt' and h('tag', 'wochentag'): return tagesblatt, d

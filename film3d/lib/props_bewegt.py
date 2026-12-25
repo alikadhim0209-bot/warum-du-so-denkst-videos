@@ -2,7 +2,7 @@
 @bew('slug/shot') fn(S, d, rec) -> (frame numbers, setter(frame), border or None).  The scene is the one of the still (props_regie);
 rec = [(kind, objects)] in the order they were made.  border = (x0, x1, y0, y1) from the lower left, 0..1: only this part is rendered again.
 python3 inserts.py <slug> <shot> film=1 [spp=16] [w=720] [nur=0,12,24]"""
-import os, math, re, glob, time
+import os, math, re, glob, time, json, shutil
 import numpy as np, bpy, cv2
 from mathutils import Vector, Matrix
 import props as p, props_gfx as G, props_texte as X, props_dinge as D, props_regie as Q, props_insert as I
@@ -53,8 +53,11 @@ def film(e, out, w=720, spp=16, nur=None):
         alt_fertig = alt['fertig']; fr, setter, bord = B[id](S, d, rec); os.makedirs(out, exist_ok=True); r = sc.render; tmp = f'{out}/.{os.getpid()}.png'; full = None; os.path.exists(tmp) and os.remove(tmp)
         c = sc.cycles; c.max_bounces = 6; c.diffuse_bounces = 2; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 10; c.caustics_reflective = c.caustics_refractive = False; c.sample_clamp_indirect = 4; c.sample_clamp_direct = 30; c.blur_glossy = .5; c.seed = 0; r.use_persistent_data = True
         if nur is None: [os.remove(q) for q in glob.glob(f'{out}/[0-9]*.jpg')]
+        schon = {}
         for f in fr if nur is None else nur:
-            t0 = time.time(); setter(f); bpy.context.view_layer.update(); part = bord and full is not None
+            t0 = time.time(); key = setter(f)           # setter may return a key: same key = same picture
+            if key is not None and key in schon: shutil.copy(schon[key], f'{out}/{f:04d}.jpg'); continue
+            schon[key] = f'{out}/{f:04d}.jpg'; bpy.context.view_layer.update(); part = bord and full is not None
             r.use_border = bool(part); r.use_crop_to_border = False
             if part: r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = bord
             I._render(tmp, w, h, spp, .95+S.exp+bel, warm=not S.tag and S.ort in ('holz', 'nuss', 'cafe', 'wand')); im = cv2.imread(tmp)
@@ -169,12 +172,12 @@ def _(S, d, rec):
 def klingelt(dauer=30, um_=3):
     def fn(S, d, rec):
         """phone starts to buzz: tiny quick turns and shifts, in bursts"""
-        L = gruppe(rec, 'handy'); F = fest(L+(gruppe(rec, 'hand') if d.get('surface') == 'hand' else [])); M = F[0][1]; c = M.translation; n = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); r = (M.to_3x3() @ Vector((1, 0, 0))).normalized(); amp = .5 if d.get('surface') == 'hand' else 1.
+        L = gruppe(rec, 'handy', 'tastenhandy'); F = fest(L+(gruppe(rec, 'hand') if d.get('surface') == 'hand' else [])); M = F[0][1]; c = M.translation; n = (M.to_3x3() @ Vector((0, 1, 0))).normalized(); r = (M.to_3x3() @ Vector((1, 0, 0))).normalized(); amp = .5 if d.get('surface') == 'hand' else 1.
         def set_(f):
-            i = f//2; an = f < dauer and (f % 24) < 17; s = (1 if i % 2 else -1)*amp if an else 0; setze(F, Matrix.Translation(r*.0007*s) @ um(c, dreh(.55*s, n)))
+            i = f//2; an = f < dauer and (f % 24) < 17; s = (1 if i % 2 else -1)*amp if an else 0; setze(F, Matrix.Translation(r*.0007*s) @ um(c, dreh(.55*s, n))); return s
         return schritte((0, dauer, 2)), set_, None
     return fn
-bew(Q.FO+'s9', Q.HK+'s2', Q.LA+'s8', Q.B+'s20')(klingelt())
+bew(Q.FO+'s9', Q.HK+'s2', Q.LA+'s8', Q.B+'s20', Q.Q+'s9')(klingelt())
 @bew(Q.ZV+'s4', Q.E+'s5')
 def _(S, d, rec):
     """a hand slides money or an envelope across the table"""
@@ -219,3 +222,50 @@ def _(S, d, rec):
     def set_(f):
         k = 1-weich(f, -5, 24); T = um((c[0], c[1], 0), dreh(150*k, (0, 0, 1))); setze(F, T); g = ein(f, 28, 50); setze(H, Matrix.Translation((.150*g, -.010*g, .012*g)) @ T)
     return schritte((0, 24, 1), *weg(28)), set_, None
+def einsatz(id, i):
+    """(frame in the shot at which its i-th spoken line starts, length of the shot)"""
+    slug, shot = id.split('/'); R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/episodes/'; T = json.load(open(R+slug+'.timing.json')); E_ = json.load(open(R+slug+'.json')); a, b = T['shots'][shot]; l = next(q for q in E_['shots'] if q['id'] == shot)['lines'][i]; return round((T['lines'][l]['start']-a)*24), round((b-a)*24)
+@bew(Q.VK+'s6', Q.KU+'s6', Q.KU+'s12')
+def _(S, d, rec):
+    """the answer pops up when it is spoken"""
+    m = G.meta(d['img'])['data']; t = max(6, einsatz(d['_id'], 1)[0]-3); vor = Q.neu(d['img'], messages=m['messages'][:-1])
+    def set_(f): bild(d['img'], vor if f < t else d['img']); return f >= t
+    return [0, t-1, t], set_, None
+@bew(Q.E+'s9')
+def _(S, d, rec):
+    """the stop watch runs to 00:11 and stops"""
+    B_ = [n.image.filepath for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'stoppuhr' in n.image.filepath]; alt = os.path.abspath(bpy.path.abspath(B_[0])); im = {z: graphic('stoppuhr', zeit=z) for z in ('00:09', '00:10')}; im['00:11'] = alt
+    def set_(f): z = '00:09' if f < 5 else '00:10' if f < 29 else '00:11'; bild(alt, im[z]); return z
+    return [0, 4, 5, 28, 29], set_, None
+@bew(Q.PA+'s13')
+def _(S, d, rec):
+    """the child's hand pushes the half full plate over"""
+    F = fest(gruppe(rec, 'nudeln', 'gabel', 'hand'))
+    def set_(f): k = 1-aus(f, 0, 27); setze(F, Matrix.Translation((.040*k, -.070*k, 0)) @ um((0, .03, 0), dreh(-8*k, (0, 0, 1))))
+    return schritte((0, 27, 3)), set_, None
+@bew(Q.SC+'s9')
+def _(S, d, rec):
+    """the thick pen comes down on the cardboard"""
+    F = fest(gruppe(rec, 'stift_liegend', 'hand'))
+    def set_(f): k = 1-weich(f, 0, 18); setze(F, Matrix.Translation((.050*k, -.030*k, .030*k)))
+    return schritte((0, 18, 3)), set_, None
+@bew(Q.VE+'s12')
+def _(S, d, rec):
+    """the note is written letter by letter"""
+    o = next(q for q in gruppe(rec, 'blatt') if 'bw' in q); im = [n.image.filepath for m in o.data.materials if m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image and 'bon_' in n.image.filepath][0]; alt = os.path.abspath(bpy.path.abspath(im)); m = G.meta(alt); N = len(m['data']['notiz']); z = round(m['data']['geschrieben']*N); t0 = Q.ecke(o, *m['stift']); H = fest(gruppe(rec, 'hand', 'stift', 'stift_liegend')); a = m['data']['notiz'].index('Hat')+1; K = list(range(a, z+1)); B_ = {k: (Q.neu(alt, geschrieben=(k+.001)/N) if k < z else alt) for k in K}; P_ = [Q.ecke(o, *G.meta(B_[k])['stift'])-t0 for k in K]; e = 5*(len(K)-1)
+    def set_(f): u = f/5; i = min(int(u), len(K)-2); v = u-i; q = P_[i]*(1-v)+P_[i+1]*v; bild(alt, B_[K[min(int(u+.35), len(K)-1)]]); setze(H, Matrix.Translation(q+Vector((0, .0022*math.sin(f*2.1)*(f < e), 0))))
+    return schritte((0, e, 1)), set_, None
+@bew(Q.MI+'s14')
+def _(S, d, rec):
+    """the long stroke under the signature is drawn"""
+    o = next(q for q in gruppe(rec, 'blatt') if 'bw' in q); alt = os.path.abspath(Q.quittung(Q.QT['nein'])); H = fest(gruppe(rec, 'hand', 'stift', 'stift_liegend')); w, h = 1200, 1560
+    t0 = Q.ecke(o, .20+.12*4.75*1.06, .885); z1 = ((.20+.12*4.75*1.06)*w-330)/190/4.90+.15/4.90
+    def set_(f): u = max(.02, weich(f, 0, 26))*z1; bild(alt, Q.neu(alt, zug=round(u, 3))); setze(H, Matrix.Translation(Q.ecke(o, (330+190*(-.15+4.90*u))/w, (h-345+190*(1.30-.13*u))/h)-t0))
+    return schritte((0, 26, 2)), set_, None
+@bew(Q.V+'s4')
+def _(S, d, rec):
+    """the last pencil stroke is drawn"""
+    alt = os.path.abspath(graphic('strichkalender', n=d.get('striche', 24), voegel=False, letzter=.62)); l1 = Vector(G.meta(alt)['letzter']); H = fest(gruppe(rec, 'hand', 'bleistift'))
+    def set_(f):
+        u = max(.02, .62*weich(f, 6, 22)); g = 1-weich(f, 0, 6); im = graphic('strichkalender', n=d.get('striche', 24), voegel=False, letzter=round(u, 3)) if u < .619 else alt; bild(alt, im); l = Vector(G.meta(im)['letzter'])-l1; setze(H, Matrix.Translation((l.x*.297+.008*g, -.012*g, -l.y*.42)))
+    return schritte((0, 24, 2)), set_, None
