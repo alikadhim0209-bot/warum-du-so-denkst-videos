@@ -72,13 +72,13 @@ CAST_EXTRA = dict(jonas=dict(build=_JONAS, look=_JONAS_LOOK, default='drinnen'),
 _JEANS = dict(fabric='denim', spec=dict(hem=.024, hem_r=.078, knee_r=.080, ease_t=.015, ease_w=.007, waist=.080, voxel=.0098), mat=dict(kind='denim', color=(.012, .022, .055), color2=(.09, .11, .16), wash=.18, stitch=(.012, .019), stitch_color=(.30, .16, .06), sheen=.12))
 _SHOE_J = ('shoes01', (.060, .034, .020), dict(rough=.42)); _SHOE_V = ('shoes01', (.012, .009, .008), dict(rough=.24))
 _COL_V = dict(on_neck=True, raise_=.014, stand=.030, fall=.040, spread=.014, lean=.10, thick=.0011, close=.0004, tuck=True)
-JONAS_DRINNEN = dict(neck_dz=-.040, shoes=_SHOE_J, trousers=_JEANS,                                      # white-grey t-shirt, open blue-green overshirt
-   top=dict(hide_sleeves=True, fabric='fine', rib=.018, shrink=.10, grow=.03, over=dict(bend=.25), sim=dict(f_pose=24, f_end=54), spec=dict(length=.085, cuff=.0, ease_t=.018, ease_a=.010, neck=(.000, .52), voxel=.0095), collar=dict(height=.013, gap=.004), mat=dict(kind='poplin', color=(.46, .46, .45), color2=(.52, .52, .51), tile=.013, depth=.00025, sheen=.2, seams=False)),
-   coat=dict(back_y=.06, lapel=dict(lapel=.050, gorge=.030, tip=.040, fall=.050, stand=.022, thick=.0014, slope=.42), front=(.060, .010, .088), break_=.30, free_sleeve=True, arm_infl=.004, limit=(.0011, .0030, 25), over=dict(friction=4., bend=1.6, mass=.32), spec=dict(hem=.820, flare=.010, extra=.018, ease_t=.030, ease_a=.018, cuff=-.004, neck=(.014, .50), voxel=.0098), sim=dict(f_pose=30, f_end=62),
+JONAS_DRINNEN = dict(neck_dz=-.085, shoes=_SHOE_J, trousers=_JEANS,                                      # white-grey t-shirt, open blue-green overshirt
+   top=dict(hide_sleeves=.82, fabric='fine', rib=.018, shrink=.10, grow=.03, over=dict(bend=.25), sim=dict(f_pose=24, f_end=54), spec=dict(length=.085, cuff=.0, ease_t=.018, ease_a=.010, neck=(.000, .52), voxel=.0095), collar=dict(height=.011, gap=.002, thick=.0018), mat=dict(kind='poplin', color=(.46, .46, .45), color2=(.52, .52, .51), tile=.013, depth=.00025, sheen=.2, seams=False)),
+   coat=dict(back_y=.06, keep_x=.159, lapel=dict(lapel=.050, gorge=.030, tip=.040, fall=.050, stand=.022, thick=.0014, slope=.42), front=(.060, .010, .088), break_=.30, free_sleeve=True, arm_infl=.004, limit=(.0011, .0030, 25), over=dict(friction=4., bend=1.6, mass=.32), spec=dict(hem=.820, flare=.010, extra=.018, ease_t=.030, ease_a=.018, cuff=-.004, neck=(.014, .50), voxel=.0098), sim=dict(f_pose=30, f_end=62),
      mat=dict(kind='twill', color=(.050, .085, .098), color2=(.030, .050, .060), stitch=(.003, .009), sheen=.22), pockets=((.115, .315, .125, .145, 2),), buttons=(.066, .30, .095, 4, .0062), horn=(.09, .07, .05)))
 JONAS_STRASSE = dict(shoes=_SHOE_J, trousers=_JEANS,                                      # olive field jacket over a grey jumper
    top=dict(fabric='fine', rib=.045, cuff_pin=.5, shrink=.16, grow=.045, over=dict(bend=.5), sim=dict(f_pose=24, f_end=58), spec=dict(length=.090, cuff=.022, ease_t=.024, ease_a=.012, neck=(.004, .54), voxel=.0095), collar=dict(height=.022, gap=.007), mat=dict(kind='knit', color=(.235, .235, .240), color2=(.33, .33, .33), tile=.028, depth=.0010, melange=.55, sheen=.35)),
-   coat=dict(lapel=dict(lapel=.062, gorge=.036, tip=.046, fall=.068, stand=.032, thick=.0026, slope=.35), front=(.030, .012, .084), break_=.24, free_sleeve=True, arm_infl=.006, limit=(.0010, .0028, 40), over=dict(friction=4., bend=7.), spec=dict(hem=.745, flare=.020, extra=.024, ease_t=.040, ease_a=.024, cuff=.004, neck=(.018, .50), voxel=.0102), sim=dict(f_pose=34, f_end=66, quality=7),
+   coat=dict(lapel=dict(lapel=.062, gorge=.036, tip=.046, fall=.068, stand=.032, thick=.0026, slope=.35), front=(.030, .012, .084), break_=.24, free_sleeve=True, arm_infl=.006, limit=(.0010, .0028, 40), over=dict(friction=4., bend=7.), spec=dict(hem=.765, flare=.014, extra=.018, ease_t=.031, ease_a=.017, cuff=.002, neck=(.026, .50), voxel=.0102), sim=dict(f_pose=34, f_end=66, quality=7),
      mat=dict(kind='twill', color=(.078, .080, .046), color2=(.045, .046, .028), tile=.034, stitch=(.004, .011), sheen=.18), pockets=((.150, -.02, .160, .175, 3), (-.150, -.02, .160, .175, -3), (.120, .335, .125, .130, 2), (-.120, .335, .125, .130, -2)), buttons=(-.045, .24, .10, 4, .0095), horn=(.05, .045, .035)))
 VIKTOR_DRINNEN = dict(shoes=('shoes01', (.050, .026, .014), dict(rough=.34)),            # bottle-green jumper over a white shirt collar, brown-grey trousers
    trousers=dict(fabric='twill', spec=dict(hem=.030, hem_r=.080, knee_r=.082, ease_t=.017, ease_w=.009, waist=.08, voxel=.0104), mat=dict(kind='twill', color=(.120, .100, .080), color2=(.075, .064, .052), stitch=(.03,), sheen=.2)),
@@ -136,8 +136,8 @@ def belt(h, W, B, G, color=(.012, .009, .008), width=.034, n=160, m=7):
     F = [(a*8+b, ((a+1) % 48)*8+b, ((a+1) % 48)*8+(b+1) % 8, a*8+(b+1) % 8) for a in range(48) for b in range(8)]; bk = W._attach(h, tr, 'buckle', _np.array(ring), F, sub=1, rigid=True); W.set_mat(bk, W.metal_mat(h.name+'_buckle', color=(.55, .54, .52), rough=.30)); return ob
 def tie(h, W, B, g, mat, z_end, top=-.030, knot=.040, width=.082, n=96, m=11):
     """tie with a small half-windsor knot lying on the shirt front"""
-    loop = W.neck_loop(g, B); r = g.rest0[loop]; f = r[:, 1] < B.J['neck01'][1]; j = _np.argmin(_np.abs(r[f][:, 0])); zt = r[f][j, 2]+.012; C = []; Nn = []; Xs = []; ups = []
-    for i in range(n): p, X, up, nr = g.at((0, -.2, min(zt-.012, zt+(z_end-zt)*i/(n-1)))); C.append(p+up*max(0, zt+(z_end-zt)*i/(n-1)-zt+.012)); Nn.append(nr); Xs.append(X); ups.append(up)
+    loop = W.neck_loop(g, B); r = g.rest0[loop]; f = r[:, 1] < B.J['neck01'][1]; j = _np.argmin(_np.abs(r[f][:, 0])); zt = r[f][j, 2]+.024; C = []; Nn = []; Xs = []; ups = []
+    for i in range(n): p, X, up, nr = g.at((0, -.2, min(zt-.024, zt+(z_end-zt)*i/(n-1)))); C.append(p+up*max(0, zt+(z_end-zt)*i/(n-1)-zt+.024)); Nn.append(nr); Xs.append(X); ups.append(up)
     C = W._smooth1(C, 60); Nn = W._smooth1(Nn, 60); Xs = W._smooth1(Xs, 60); s = _np.concatenate([[0], _np.cumsum(_np.linalg.norm(_np.diff(C, axis=0), axis=1))]); T = s[-1]; V = []; uv = []; hd = []; tip = .045
     for i in range(n):
         a = s[i]; k = W._ss(knot-.004, knot+.004, a); w = (.036-.011*a/knot)*(1-k)+k*(.030+(width-.030)*min(1, (a-knot)/(T*.80))**.9 if a > knot else .025); X = Xs[i]/_np.linalg.norm(Xs[i]); N = Nn[i]/_np.linalg.norm(Nn[i]); th = .0135*(1-k)+k*(.0050+.0035*_np.exp(-max(0, a-knot)/.02))
@@ -165,6 +165,8 @@ def jacket(h, W, B, G, body0, hz, t, inner):
     G['coat'] = g = W.make_garment(h, B, 'coat', lambda **k: W.top_shell(h, B, 'coat', h.col, skirt=sk, front=front, **k), sp, col, 'coat',
         pin=lambda co, hd: _np.maximum.reduce([W._ss(.05, .015, hd)*(co[:, 2] > N0[2]-.055)*(_np.abs(co[:, 0]) < .15)*(co[:, 1] > N0[1]-.035), .55*_np.exp(-((co[:, 2]-zb)/.022)**2)*(_np.abs(co[:, 0]) < .045)*(co[:, 1] < N0[1]), sleeve(co)*(.10+.50*W._ss(.07, .02, hd)), (wa_at(co) > .5)*.05]), pin_k=8.,
         inner=[G['top'].trunk, body0, G['trousers'].bvh], margin=.0055, fabric_over=dict(dict(bend=14., damp=10, friction=4.), **t.get('over', {})), smooth=3, limit=t.get('limit', (.0009, .0026, 50)), spread=60, wfix=wfix, tag=['suit3', sk, t['front'], t['break_'], t.get('arm_infl')], **t.get('sim', dict(f_pose=36, f_end=68, quality=8)))
+    # shoulder pads and canvas: no pinched armhole seams, no steps on the upper sleeve
+    r = g.rest0; ax = _np.abs(r[:, 0]); sd = W._get(g.ob.data, 'seam_d'); hd = W._get(g.ob.data, 'hem_d'); up = W._ss(N0[2]-.34, N0[2]-.24, r[:, 2])*W._ss(.10, .14, ax)*W._ss(.03, .07, hd); w = up*_np.maximum(W._ss(.07, .015, sd), .5*W._ss(.17, .22, ax)*W._ss(el+.06, el-.02, ax)); q = W.laplace(g.posed, g.E, 40, .5, w); _move(h, W, g, W.push_out(q, g.E, [body0], .009, 3, mask=w > .02))
     tp = G['top']; ta = tp.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('upperarm01', 'upperarm02', 'lowerarm01', 'lowerarm02', 'wrist')]].sum(1); tr = tp.rest0; wd = _np.min([_np.linalg.norm(tr-B.J['wrist'+S], axis=1) for S in ('.L', '.R')], 0); back = (ta < .6) & (tr[:, 2] < N0[2]-.09) & (tr[:, 1] > .02)
     W.mask_part(tp.ob, ((ta > .6) & (wd > .07)) | back | (W.poking(tp.posed, tp.E, g, edge=.05, grow=1) & (wd > .05)))
     W.finish_cloth(h, g.ob, .0026, .028, hem_factor=1.3); mc = W.fabric_mat(h.name+'_coat', **t['mat']); W.set_mat(g.ob, mc); W.set_mat(W.tailored_collar(h, g, B, front, zb, N0[2], inner, **t['lapel']), mc)
@@ -179,9 +181,9 @@ JONAS_BUERO = dict(shoes=('shoes01', (.045, .022, .012), dict(rough=.32)),      
      mat=dict(kind='poplin', color=(.27, .40, .62), color2=(.50, .60, .74), stitch=(.004,), sheen=.08, seams=False)))
 VIKTOR_ANZUG = dict(shoes=_SHOE_V, trousers=dict(fabric='twill', spec=dict(hem=.026, hem_r=.080, knee_r=.082, ease_t=.017, ease_w=.009, waist=.08, voxel=.0104), mat=dict(kind='twill', color=(.030, .034, .046), color2=(.018, .020, .029), tile=.020, stitch=(), sheen=.25)),
    shirt=dict(spec=dict(length=-.058, cuff=.034, ease_t=.022, ease_a=.012, neck=(.004, .55), voxel=.0098), grow=.02, collar=dict(on_neck=False, raise_=.0, stand=.030, fall=.044, spread=.055, lean=.30, hug=.9, thick=.0013, close=.002), nbuttons=0,
-     mat=dict(kind='poplin', color=(.76, .78, .82), color2=(.84, .85, .87), stitch=(.004,), sheen=.05, seams=False)),
+     mat=dict(kind='poplin', color=(.60, .62, .66), color2=(.70, .71, .74), stitch=(.004,), sheen=.05, seams=False)),
    tie=dict(color=(.085, .010, .018), color2=(.30, .22, .15), tile=.0105),
-   coat=dict(front=(.004, .020, .066), break_=.455, spec=dict(hem=.760, flare=.012, extra=.020, ease_t=.030, ease_a=.020, cuff=.014, neck=(.026, .50), voxel=.0104), lapel=dict(lapel=.088, gorge=.050, tip=.036, fall=.056, stand=.024, thick=.0024),
+   coat=dict(front=(.001, .010, .050), break_=.440, spec=dict(hem=.760, flare=.012, extra=.020, ease_t=.030, ease_a=.020, cuff=.014, neck=(.026, .50), voxel=.0104), lapel=dict(lapel=.088, gorge=.050, tip=.036, fall=.056, stand=.024, thick=.0024),
      mat=dict(kind='twill', color=(.030, .034, .046), color2=(.018, .020, .029), tile=.020, stitch=(), sheen=.25), pockets=((.155, -.005, .150, .050, 4), (-.155, -.005, .150, .050, -4), (.118, .345, .100, .024, 8))))
 def jonas_buero(h, sit):
     O = JONAS_BUERO; W, B, G, body0, hz = begin(h, O); shirt(h, W, B, G, body0, hz, O['shirt']); belt(h, W, B, G, (.050, .024, .012)); finish(h, B, G)
@@ -189,4 +191,11 @@ def viktor_anzug(h, sit):
     O = VIKTOR_ANZUG; W, B, G, body0, hz = begin(h, O); g = shirt(h, W, B, G, body0, hz, O['shirt']); belt(h, W, B, G)
     tie(h, W, B, g, silk_mat(h.name+'_tie', **O['tie']), hz+.055); jacket(h, W, B, G, body0, hz, O['coat'], [body0, W.bvh_posed(h, h.parts['shirtcollar'])]); finish(h, B, G)
 
-OUTFITS_EXTRA = {('jonas', 'drinnen'): JONAS_DRINNEN, ('jonas', 'strasse'): JONAS_STRASSE, ('jonas', 'buero'): jonas_buero, ('viktor', 'drinnen'): VIKTOR_DRINNEN, ('viktor', 'anzug'): viktor_anzug}
+def _by_dict(O):
+    """outfit dict -> builder; sitting gets a longer jumper (the back rides up) and slightly longer trouser legs"""
+    def b(h, sit):
+        import actors, copy; o = copy.deepcopy(O)
+        if sit: o['top']['spec']['length'] += .055; o['trousers']['spec']['hem'] = .004
+        actors.dress_with(h, o)
+    return b
+OUTFITS_EXTRA = {('jonas', 'drinnen'): _by_dict(JONAS_DRINNEN), ('jonas', 'strasse'): _by_dict(JONAS_STRASSE), ('jonas', 'buero'): jonas_buero, ('viktor', 'drinnen'): _by_dict(VIKTOR_DRINNEN), ('viktor', 'anzug'): viktor_anzug}

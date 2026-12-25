@@ -491,6 +491,7 @@ class Garment:
     def __init__(self, ob, rest0, posed, W): self.ob = ob; self.rest0 = rest0; self.posed = posed; self.W = W; self.E = _edges(ob.data); self.faces = [tuple(p.vertices) for p in ob.data.polygons]; self._rebvh()
     def _rebvh(self):
         self.bvh = BVHTree.FromPolygons(self.posed.tolist(), self.faces); self.kd0 = None; me = self.ob.data; pid = np.empty(len(me.polygons), 'i4'); me.attributes['panel'].data.foreach_get('value', pid)
+        if self.ob.name.endswith(('top', 'coat')): xm = np.abs(self.rest0[:, 0]).max()*.66; pid = np.array([2 if abs(self.rest0[f[0]][0]) > xm else p for f, p in zip(self.faces, pid)])      # cuffs may carry a body panel id
         self.trunk = BVHTree.FromPolygons(self.posed.tolist(), [f for f, p in zip(self.faces, pid) if p not in (2, 3)]) if self.ob.name.endswith(('top', 'coat')) else self.bvh; self.sleeve_v = np.zeros(len(self.posed), bool)
         if self.trunk is not self.bvh:
             for f, p in zip(self.faces, pid):
@@ -502,6 +503,14 @@ class Garment:
         U, _, Vt = np.linalg.svd(A.T @ Q); R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T; loc, n, _, _ = self.trunk.find_nearest(Vector(p)); n = np.array(n)
         up = R @ [0, 0, 1.]; up -= n*(up @ n); up /= np.linalg.norm(up); return np.array(loc), np.cross(up, n), up, n
 
+def trunk_weights(B, me, co, W, E):
+    """body panels below the armpit must not follow the arms (hems near the hands would spike when an arm is lifted)"""
+    pid = np.empty(len(me.polygons), 'i4'); me.attributes['panel'].data.foreach_get('value', pid); sl = np.zeros(len(co), bool)
+    for f, p in zip(me.polygons, pid):
+        if p in (2, 3): sl[list(f.vertices)] = True
+    sl |= np.abs(co[:, 0]) > abs(B.J['lowerarm01.L'][0])-.03                              # cuffs count as sleeve whatever their panel id is
+    a = [i for b, i in B.ix.items() if b.startswith(('upperarm', 'lowerarm', 'wrist', 'finger', 'metacarpal', 'hand'))]; z = B.J['upperarm01.L'][2]; k = _ss(z-.13, z-.24, co[:, 2])*~sl; k = np.where(sl, 0, k)
+    W = W.copy(); W[:, a] *= (1-k)[:, None]; s = W.sum(1); bad = s < 1e-3; W[bad, B.ix['root']] = 1; return W/W.sum(1, keepdims=True)
 def make_garment(h, B, key, shell_fn, spec, colliders, fabric, inner=(), pin=None, pin_k=1., shrink=None, shrink_max=.1, grow=0., self_col=True, f_pose=24, f_end=42, quality=5, margin=.004, fabric_over=None, smooth=1, wfix=None, cache=True, tag=None, hem_smooth=30, limit=None, spread=0):
     """shell_fn(**spec) -> object in rest pose; pin/shrink: functions (rest co, hem_d) -> weights; inner: list of BVHTree the cloth must stay outside of"""
     from cast import pose_member
@@ -525,7 +534,9 @@ def make_garment(h, B, key, shell_fn, spec, colliders, fabric, inner=(), pin=Non
     if inner: q = soft_push(q, E, list(inner), margin, spread=spread) if spread else push_out(q, E, list(inner), margin)
     if limit and inner: q = push_out(limit_curvature(q, ob.data, *limit[:2], 8), E, list(inner), margin*.8)
     if key in ('top', 'coat'): relax_uv(ob.data, q, it=700)                                # weave / knit scale follows the finished cloth surface
-    rest0 = _co(ob.data); g = Garment(ob, rest0, q, W); _set(ob.data, undeform(h, W, q)); h._skin(ob, W); h.parts[key] = ob; return g
+    rest0 = _co(ob.data)
+    if key in ('top', 'coat'): W = trunk_weights(B, ob.data, rest0, W, E)
+    g = Garment(ob, rest0, q, W); _set(ob.data, undeform(h, W, q)); h._skin(ob, W); h.parts[key] = ob; return g
 
 def finish_cloth(h, ob, thick=.0022, hem_w=.022, levels=1, hem_factor=2.0):
     """subsurf + solidify, hems are doubled (vertex group 'thick')"""
@@ -538,7 +549,8 @@ def _attach(h, g, name, V, F, uv=None, mats=None, attrs=None, sub=1, solid=None,
     """V: posed world points lying on garment g -> object following the rig (weights copied from the nearest garment vertices)"""
     V = np.asarray(V, float)
     if g is None: W = Body(h).weights_at(undeform_guess(h, V)) if False else None
-    k = _kd(g.posed) if not hasattr(g, '_kdp') else g._kdp; g._kdp = k
+    k = _kd(np.where(g.sleeve_v[:, None], 99., g.posed)) if not hasattr(g, '_kdp') else g._kdp      # never the sleeve hanging beside a pocket
+    g._kdp = k
     W = np.zeros((len(V), len(h.bones)))
     if rigid: r = k.find_n(V.mean(0), 6); W[:] = g.W[[j for _, j, _ in r]].mean(0)
     else:
