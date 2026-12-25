@@ -207,6 +207,11 @@ def wand(y, c='#6fbbe8', fenster=None, h=(-.5, 3.2), b=3.):
     O.append(box((x1-x0+.2, .16, .03), ((x0+x1)/2, y-.04, z0-.035), w, .006)); return O
 def jonas(pose='steht', **k): 
     import motion as Mo; h = mensch('jonas', 'drinnen', pose, **k); return h, Mo
+# hands clasped behind the back: no hand in the picture (crossed arms and hand on hip of the shared poses float beside the body)
+RUECKEN = dict(arms=dict(space='hip', at=(-.075, .150, .085), dir=(-.82, .12, -.50), palm=(0, 1, .1), pole=(1, .75, -.1), still=1, curl=(24, 28, 32, 36), thumb=(8, 10, 12), thumb_in=8, joints=(1., 1.25, .8), spread=0))
+HAENGT = dict(arm_L='haengt', arm_R='haengt')        # seated behind the table with the arms down: sleeves stay clear of the table top
+AUFLEGEN = dict(arms=dict(space='table', at=(.100, -.450, .034), dir=(-.55, -.83, 0), palm=(-.04, 0, -1), pole=(.75, .55, -.6), curl=(2, 3, 4, 6), thumb=(0, 0, 0), thumb_in=-10, joints=(1, 1, .8), spread=2))        # flat hands on the lid, measured: pads 1-2 mm above it, nothing inside
+ZURUECK = dict(arms=dict(space='sh', at=(.185, -.170, -.235), dir=(-.12, -.95, .05), palm=(-.6, 0, -1), pole=(.35, 1, -.2), curl=(14, 18, 22, 28), thumb=(6, 8, 10), thumb_in=8, joints=(1., 1.25, .8), spread=0))        # on the way down: back over the table edge first
 TZ = .74                       # table top in the shots with Jonas
 def tischszene(t, fenster=None, kal=None, s=.7): studio(s=s, mitte=(0, .1, 1.05), fuell=.62, key=.62); O = wand(1.35, fenster=fenster); tisch(TZ, (1.7, .85), (0, -.07)); return O
 def handmuenze(ort):
@@ -220,9 +225,9 @@ KAM_S = ((-.20, -.74, 1.19), (-.33, -.07, .895))      # first picture = last pic
 def s1(t):          # lid springs open over the money, he has no eyes for it: a single cent drops in front of him and dances on its rim
     neu(); tischszene(t, fenster=FE); box((60, 40, .1), (0, 24, -.05), farbe('gras', '#4c9634', .9), 0); n = t.wort('Nein'); c = t.wort('Cent'); d = t.wort('diesen'); K = Koffer(loc=KS[0], dreh_=KS[1])
     K.klappe([(1, -.55), (t.wort('Million')-2, -.95), (t.wort('Million')+5, -2.0), (t.wort('Million')+9, -1.78), (t.wort('Million')+13, -1.86), (t.N, -1.86)])
-    h, Mo = jonas('sitzt', loc=(.13, .74)); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'ueberheblich', 0); Mo.set_pose(h, 'sitzt', 0); Mo.emotion(h, 'strahlt', d, 1., 8); e = eyes_(h); gesichtslicht(e, .42)
+    h, Mo = jonas('sitzt', loc=(.13, .74)); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'ueberheblich', 0); Mo.set_pose(h, 'sitzt', 0, **HAENGT); Mo.emotion(h, 'strahlt', d, 1., 8); e = eyes_(h); gesichtslicht(e, .42)
     Mo.look(h, (-.35, 0, .9), 0); Mo.look(h, (.055, -.30, .75), n)
-    key(h.rig, 'location', [(1, (-.22, .53, 0)), (n-8, (-.22, .53, 0)), (n+6, (.075, .64, -.30)), (t.N, (.075, .64, -.30))])      # starts where s12 ends, bends down to the table top while the camera whips
+    key(h.rig, 'location', [(1, (-.22, .53, 0)), (n-8, (-.22, .53, 0)), (n+6, (.075, .64, -.385)), (t.N, (.075, .64, -.385))])      # starts where s12 ends, bends down to the table top while the camera whips
     ort = Vector((.055, -.30, TZ)); m = cent(0); la = n+7
     def fn(f):
         u = f-la; hh = .010*4*(u/7)*(1-u/7) if 0 < u < 7 else (.0030*4*((u-7)/4)*(1-(u-7)/4) if 7 <= u < 11 else 0); hh = .22*(1-(max(0, f-la+7)/7)**2) if u <= 0 else hh
@@ -230,7 +235,7 @@ def s1(t):          # lid springs open over the money, he has no eyes for it: a 
         m.rotation_euler = (math.pi/2-k, 0, w); m.location = ort+Vector((0, 0, R+hh)); m.hide_render = f < n-2
     jedes(fn)
     L = common.area(ort+Vector((-.01, -.26, .035)), ort+Vector((0, 0, .01)), .12, .06, (1, .95, .85), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, .02), (c+1, .02), (c+5, .9), (c+13, .15), (t.N, .15)])
-    kamera([(1, *KAM_S), (n-7, (-.24, -.60, 1.10), (-.335, -.08, .875)), (n+7, (.040, -.450, .775), (.056, 0, .782)), (d+4, (.050, -.420, .762), (.057, 0, .776)), (c+3, (.055, -.392, .7565), (.058, 0, .778)), (t.N, (.057, -.384, .7555), (.058, 0, .778))], 50, fstop=9, scharf=None)
+    kamera([(1, *KAM_S), (n-7, (-.24, -.60, 1.10), (-.335, -.08, .875)), (n+7, (.040, -.450, .775), (.056, 0, .744)), (d+4, (.050, -.420, .762), (.057, 0, .738)), (c+3, (.055, -.392, .7565), (.058, 0, .740)), (t.N, (.057, -.384, .7555), (.058, 0, .740))], 50, fstop=9, scharf=None)
     cam = bpy.context.scene.camera; f = gruppe([], (-.33, -.07, .85), 'scharf'); key(f, 'location', [(1, (-.33, -.10, .85)), (n-5, (-.33, -.10, .85)), (n+7, ort), (t.N, ort)]); cam.data.dof.focus_object = f
     key(cam, 'data.dof.aperture_fstop', [(1, 9), (n-6, 9), (n+6, 20), (t.N, 20)])
 def eyes_(h): from actors import eyes; return Vector(eyes(h))
@@ -239,7 +244,7 @@ def huepf(o, a, b, f0, d=9, hoch=.016, dreh_=1):
     a, b = Vector(a), Vector(b); z0 = o.rotation_euler.z
     for f in [1]+list(range(max(1, f0-1), f0+d+7)):
         u = min(1, max(0, (f-f0)/d)); v = min(1, max(0, (f-f0-d)/5)); p = a.lerp(b, float(ss(u))); p.z += hoch*4*u*(1-u)+hoch*.18*4*v*(1-v); o.location = p; o.rotation_euler = (2*math.pi*dreh_*u, 0, z0+.5*u); o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_euler', frame=f)
-        o.hide_render = f < f0; o.keyframe_insert('hide_render', frame=f)
+        o.hide_render = f <= f0; o.keyframe_insert('hide_render', frame=f)
 def s2(t):          # macro: a second coin jumps out of the first, the calendar turns
     neu(); studio(s=.16, mitte=(0, .02, .02), fuell=.85, key=.8); wand(.21, h=(-.4, 1)); tisch(0, (1.6, .42), (0, 0)); v = t.wort('verdoppelt'); d = t.wort('dreißig'); a = cent(0); b = bpy.data.objects.new('b', a.data); bpy.context.scene.collection.objects.link(b); [b.modifiers.new('k', 'EDGE_SPLIT')]; z = D/2
     a.rotation_euler = (0, 0, .15); key(a, 'location', [(1, (0, 0, z)), (v, (0, 0, z)), (v+8, (-.0098, 0, z)), (t.N, (-.0098, 0, z))], 'raus'); b.rotation_euler = (0, 0, -.35); huepf(b, (0, 0, z), (.0098, -.001, z), v, 11, .020)
@@ -249,7 +254,7 @@ def s2(t):          # macro: a second coin jumps out of the first, the calendar 
     kamera([(1, (.012, -.098, .058), (0, .03, .0085)), (v+6, (.004, -.108, .060), (0, .03, .0105)), (t.N, (-.006, -.094, .054), (0, .03, .0120))], 33, fstop=16, scharf=(0, -.002, 0))
 def finger(ort, sleeve='#2f6f78'):
     """hand from the right with a stretched index finger, tip at ort"""
-    import props_hand as ph; vor = set(bpy.data.objects); c = Vector(ort); ph.hand({2: tuple(c)}, (c.x+.105, c.y+.095, c.z+.085), (-.66, -.58, -.42), (-.30, -.20, -.93), side='L', curl={1: (0, 30, 30, 20), 3: (0, 66, 80, 45), 4: (0, 72, 84, 45), 5: (0, 74, 84, 45)}, who='mann', sleeve=sleeve, wander=True); return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], ort, 'finger')
+    import props_hand as ph; vor = set(bpy.data.objects); c = Vector(ort); ph.hand({2: tuple(c)}, (c.x+.105, c.y+.095, c.z+.100), (-.66, -.58, -.52), (-.30, -.20, -.93), side='L', curl={1: (0, 30, 30, 20), 3: (0, 66, 80, 45), 4: (0, 72, 84, 45), 5: (0, 74, 84, 45)}, who='mann', sleeve=sleeve, wander=True); return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], ort, 'finger')
 def s3(t):          # two, four, eight: copies hop out, a finger pats them
     neu(); studio(s=.2, mitte=(0, .10, .02), fuell=1.15, key=1.3); wand(.78, h=(-.4, 1)); tisch(0, (1.6, 1.45), (0, .05)); K = Koffer(loc=(.07, .345, 0), dreh_=-.16); z = D/2; g = .0095; p = cent(0); G = []
     X = [(-g, 0), (g, 0)]; f0 = [-20, t.wort('Zwei')+1, t.wort('vier'), t.wort('acht')]; O = []; rng = random.Random(1)
@@ -259,8 +264,8 @@ def s3(t):          # two, four, eight: copies hop out, a finger pats them
     p.hide_render = True; neu_(None, X[0], 0); neu_(X[0], X[1], f0[1])
     for q in list(X): neu_(q, (q[0], -.0195), f0[2]+(1 if q[0] > 0 else 0)); X.append((q[0], -.0195))
     for q in list(X): b = (q[0]+(4*g if q[0] > 0 else -4*g)*.5, q[1]); neu_(q, b, f0[3]+rng.randint(0, 2)); X.append(b)
-    w = t.wort('süß'); F = finger((0, 0, 0)); Z = .0085; k = [(1, (.16, .12, .10)), (f0[3]+9, (.16, .12, .10)), (w-3, (.030, -.008, .018))]
-    for i, x in enumerate((.028, .010, -.009, -.027)): k += [(w-1+i*4, (x, -.008, Z)), (w+1+i*4, (x, -.008, .015))]
+    w = t.wort('süß'); F = finger((0, 0, 0)); Z = .0018; k = [(1, (.16, .12, .10)), (f0[3]+9, (.16, .12, .10)), (w-3, (.030, -.008, .018))]
+    for i, x in enumerate((.028, .010, -.009, -.027)): k += [(w-1+i*4, (x, -.008, Z)), (w+i*4, (x, -.008, Z))]+([(w+2+i*4-.5, (x-.008, -.008, .0095))] if i < 3 else [(t.N, (x, -.008, Z))])     # the pad touches the coin (measured), the last pat stays
     key(F, 'location', k); k2 = [(1, (0, 0, 0))]
     kamera([(1, (.004, -.088, .076), (0, .018, .006)), (f0[2]-1, (.004, -.091, .078), (0, .018, .010)), (f0[2]+4, (.002, -.110, .098), (0, .024, .012)), (f0[3]-1, (.002, -.112, .099), (0, .024, .012)), (f0[3]+4, (-.006, -.140, .128), (.002, .036, .019)), (t.N, (-.010, -.130, .118), (.002, .034, .018))], 37, fstop=14, scharf=(0, -.01, 0))
 def kreisel(o, m, f0, ende, r=R, D_=D):
@@ -289,7 +294,7 @@ def wachshaufen(rad, ho, f0, seed=3, k0=.794, dauer=9, regen=700, lod=2, hoch=1.
     jedes(fn); return kf
 def s5(t):          # knee-high heap, then the case laughs with its lid
     neu(); studio(s=1.3, mitte=(0, 0, .8), fuell=.75, key=.72, kante=.6); K = zimmer([20], 1.35); z = t.wort('zwanzig'); la = t.wort('lacht'); de = t.wort('Der'); wachshaufen(.75, .5, z, 3)
-    h, Mo = jonas('steht', loc=(.34, .80), dreh=-.1); Mo.idle(h, 0, t.N, seed=4); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', z, 1., 5); Mo.set_pose(h, 'steht_hand_huefte', 0); Mo.look(h, (0, 0, .4), 0, head=.9); Mo.look(h, (.05, -1.2, .3), de+2, head=.9); Mo.emotion(h, 'genervt', la-2, 1., 6); Mo.set_pose(h, 'steht_arme_verschraenkt', la-6); e = eyes_(h); gesichtslicht(e, .5)
+    h, Mo = jonas('steht', loc=(.34, .80), dreh=-.1); Mo.idle(h, 0, t.N, seed=4); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', z, 1., 5); Mo.set_pose(h, 'steht', 0, **RUECKEN); Mo.look(h, (0, 0, .4), 0, head=.9); Mo.look(h, (.05, -1.2, .3), de+2, head=.9); Mo.emotion(h, 'genervt', la-2, 1., 6); e = eyes_(h); gesichtslicht(e, .5)
     C = Koffer(loc=(-.42, -1.00, 0), dreh_=.06); auf = -1.85; C.klappe([(1, auf), (de+3, auf), (de+8, auf-.12), (la-3, auf)]+[(la-3+4*i+(0 if i % 2 else 0), (-.28, -1.35)[i % 2]) for i in range(1, 7)]+[(t.N, -1.0)]); k = [(1, (0, 0, .06)), (la-2, (0, 0, .06))]+[(la-2+4*i, (-.10 if i % 2 else .05, 0, .06+.05*(-1)**i)) for i in range(1, 6)]+[(t.N, (-.02, 0, .06))]; key(C.g, 'rotation_euler', k); key(C.g, 'location', [(1, (-.44, -.92, 0)), (de, (-.44, -.92, 0)), (la-3, (-.02, -1.27, 0))]+[(la-3+2*i, (-.02, -1.27, .028*(i % 2))) for i in range(1, 12)])
     kamera([(1, (-.10, -3.0, 1.20), (.02, .1, .60)), (z+8, (-.06, -3.05, 1.12), (.02, .1, .60)), (de-3, (-.04, -2.95, 1.05), (.03, .1, .60)), (la-4, (-.12, -2.55, .52), (.03, 0, .47)), (t.N, (-.10, -2.40, .46), (.03, 0, .47))], 38)
 # ================================================================= the doll's house room: 3 x 4.5 x 3 m inside; 2^26 coins = 38.7 m3 -> 2.87 m deep
@@ -342,7 +347,7 @@ def raumlicht(): l = common.area((0, 2.2, RH-.05), (0, 2.2, 0), 1.6, 50, (1, .96
 def s6(t):          # day 27: the room fills up to a hand below the ceiling
     neu(); studio(s=2.4, mitte=(0, 0, 1.4), fuell=1.05); boden(); puppenhaus(); raumlicht(); g, k = scheibe(); z = t.wort('siebenundzwanzig'); mi = t.wort('Million'); fuellung(lambda f: PEGEL*(.5+.5*float(feder(f, z, 13, .25))), (z-9, z+8)); key(k, 'value', [(1, .0), (z+3, .0), (z+14, .42), (z+20, .34), (mi, .40), (mi+6, .36), (t.N, .46)])
     KL = Kalender([26, 27], (0, -.09, RH+.38), 3.4); KL.reiss(0, z-3, 14)
-    h, Mo = jonas('steht', loc=(.62, -1.0), dreh=-.25); Mo.idle(h, 0, t.N, seed=6); Mo.emotion(h, 'freundlich', 0); Mo.set_pose(h, 'steht_arme_verschraenkt', 0); Mo.look(h, (0, -.2, 3.2), 0, head=.9); Mo.emotion(h, 'genervt', z+6, 1., 6); Mo.look(h, (-.35, -2.2, .2), mi-4, head=.9); gesichtslicht(eyes_(h), .7)
+    h, Mo = jonas('steht', loc=(.62, -1.0), dreh=-.25); Mo.idle(h, 0, t.N, seed=6); Mo.emotion(h, 'freundlich', 0); Mo.set_pose(h, 'steht', 0, **RUECKEN); Mo.look(h, (0, -.2, 3.2), 0, head=.9); Mo.emotion(h, 'genervt', z+6, 1., 6); Mo.look(h, (-.35, -2.2, .2), mi-4, head=.9); gesichtslicht(eyes_(h), .7)
     a = Vector((-.60, -1.35, -.12)); C = Koffer(loc=a, dreh_=.12); key(C.g, 'location', [(1, a), (mi-2, a), (mi+7, a+Vector((.10, -.62, 0))), (t.N, a+Vector((.10, -.64, 0)))], 'raus'); L = common.area(a+Vector((.3, -1.6, 1.4)), a+Vector((0, -.5, .2)), .5, .1, (1, .97, .9), 'blitz'); L.visible_camera = False; key(L, 'data.energy', [(1, 1), (mi+2, 1), (mi+6, 60), (mi+14, 18), (t.N, 18)])
     kamera([(1, (-.20, -5.0, 1.95), (-.02, 0, 1.72)), (z+4, (-.25, -5.2, 1.95), (-.05, 0, 1.70)), (mi-2, (-.12, -6.9, 1.85), (0, 0, 1.42)), (t.N, (-.10, -7.15, 1.80), (0, 0, 1.36))], 43)
 def flut(t0, tempo=2.05, H0=PEGEL, drin=RT):
@@ -379,7 +384,7 @@ def s8(t):          # the whole block copies itself: 1, 2, 4, 8 blocks
     neu(); studio(s=.32, mitte=(0, 0, .04), fuell=1.15); box((4, 4, .1), (0, 0, -.05), farbe('grund', '#a9dcf5', .6, leucht=.30), 0); p = [vorbild(1)]; g = np.random.default_rng(2); a = .0168; B = np.array([((i-1.5)*a+g.normal(0, .00016), (j-1.5)*a+g.normal(0, .00016), D*(k+.5)) for i in range(4) for j in range(4) for k in range(12)]); n = len(B); q1 = lambda: qachse(np.tile((0, 0, 1.), (n, 1)), g.uniform(0, 6.28, n)); QQ = np.concatenate([q1() for _ in range(8)]); L = 4*a+.010; f1, f2, f3 = t.wort('verdoppelt')+3, t.wort('ganze')-1, t.wort('Haufen'); hz = 12*D+.0004
     P0 = np.tile(B, (8, 1)); ix = np.repeat(np.arange(8), n); o = streu(P0, QQ, p); wl = np.tile(np.random.default_rng(5).uniform(0, 1, n), 8)
     def fn(f):
-        u1, u2, u3 = [float(feder(f, a_, 9, 1.2)) for a_ in (f1, f2, f3)]; bit = lambda b: ((ix >> b) & 1).astype(float); X = P0.copy(); X[:, 0] += L*(bit(0)*u1-.5*u1); X[:, 1] -= L*(bit(1)*u2-.5*u2)+2*L*(bit(2)*u3-.5*u3); X[:, 2] += 0; s = np.where((bit(0) > 0) & (f < f1) | (bit(1) > 0) & (f < f2) | (bit(2) > 0) & (f < f3), 0, 1); setze(o, X, QQ, s)
+        u1, u2, u3 = [float(feder(f, a_, 9, 1.2)) for a_ in (f1, f2, f3)]; bit = lambda b: ((ix >> b) & 1).astype(float); X = P0.copy(); X[:, 0] += L*(bit(0)*u1-.5*u1); X[:, 1] -= L*(bit(1)*u2-.5*u2)+2*L*(bit(2)*u3-.5*u3); X[:, 2] += .0004*sum(bit(b)*(b+1)*np.clip(1-u, 0, 1) for b, u in enumerate((u1, u2, u3))); s = np.where((bit(0) > 0) & (f <= f1) | (bit(1) > 0) & (f <= f2) | (bit(2) > 0) & (f <= f3), 0, 1)     # never exactly inside each other: coinciding faces render black; setze(o, X, QQ, s)
     jedes(fn); kamera([(1, (.07, -.170, .130), (0, 0, .002)), (f1, (.06, -.165, .125), (0, 0, .002)), (f1+8, (.10, -.275, .215), (0, 0, -.006)), (f2, (.10, -.275, .215), (0, 0, -.006)), (f2+8, (.12, -.33, .30), (0, 0, -.010)), (f3, (.12, -.325, .295), (0, 0, -.010)), (f3+8, (.13, -.42, .46), (0, 0, -.024)), (t.N, (.07, -.40, .43), (0, 0, -.024))], 44)
 def waage():
     """brass balance, beam 40 cm; returns (beam empty, [pan empties], pointer height)"""
@@ -476,5 +481,5 @@ def s12(t):         # he hugs the case, sees the mountain outside, the smile fal
     neu(); tischszene(t, fenster=FE); si = t.wort('siebenundzwanzig'); ge = t.wort('getauscht'); K = Koffer(loc=KS[0], dreh_=KS[1]); K.klappe([(1, 0), (ge+4, 0), (ge+9, -.34), (t.N, -.55)])
     h_ = berg(9., 3.65); m0 = Vector((1.5, 13.5, 0)); P, Q = kachelberg(h_, -9.4, 9.4, -9.4, 2.5, lambda x, y: h_(x, y) > .3); o = streu(P, Q, grosskachel(1), np.full(len(P), 2.6), np.random.default_rng(1).integers(TEIL*TEIL, size=len(P))); c = feldnetz(h_, -9.4, 9.4, -9.4, 9.4, 120, .03); o.location = c.location = m0; box((60, 40, .1), (0, 24, -.05), farbe('gras', '#4c9634', .9), 0); common.area((-6, 3, 9), (1.5, 11, 1), 5, 5200, (1, .96, .88), 'sonne').visible_camera = False
     m = cent(1); m.location = (.03, -.34, TZ+D/2); m.rotation_euler = (0, 0, .2)
-    h, Mo = jonas('sitzt', loc=(-.22, .53), detail='close'); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'strahlt', 0); Mo.set_pose(h, 'haende_tisch', 0, table=TZ+.146); Mo.set_pose(h, 'sitzt', ge, blend=8); Mo.look(h, (.0, -1.4, 1.2), 0); Mo.look(h, (1.1, 1.6, 1.45), si-2, head=.95, blend=12); Mo.emotion(h, 'traurig', si+9, 1., 7); Mo.look(h, (.12, -.3, .8), ge+3, head=.8, blend=8); e = eyes_(h); gesichtslicht(e, .42)
+    h, Mo = jonas('sitzt', loc=(-.22, .53), detail='close'); Mo.idle(h, 0, t.N, seed=2); Mo.emotion(h, 'strahlt', 0); Mo.set_pose(h, 'haende_tisch', 0, table=TZ+.140, **AUFLEGEN); Mo.set_pose(h, 'haende_tisch', ge-9, blend=4, table=TZ+.140, arms=dict(AUFLEGEN['arms'], at=(.150, -.400, .095), dir=(-.40, -.90, .10))); Mo.set_pose(h, 'haende_tisch', ge-5, blend=6, table=TZ+.140, **ZURUECK); Mo.set_pose(h, 'sitzt', ge+2, blend=6, **HAENGT); Mo.look(h, (.0, -1.4, 1.2), 0); Mo.look(h, (1.1, 1.6, 1.45), si-2, head=.95, blend=12); Mo.emotion(h, 'traurig', si+9, 1., 7); Mo.look(h, (.12, -.3, .8), ge+3, head=.8, blend=8); e = eyes_(h); gesichtslicht(e, .42)
     kamera([(1, (-.10, -1.02, 1.24), (-.13, .3, 1.09)), (si+8, (-.08, -.88, 1.25), (-.11, .3, 1.12)), (ge+2, (-.08, -.86, 1.25), (-.11, .3, 1.11)), (t.N, *KAM_S)], 50, fstop=9); f = gruppe([], e, 'scharf'); key(f, 'location', [(1, e), (ge+2, e), (t.N, (-.33, -.10, .85))]); bpy.context.scene.camera.data.dof.focus_object = f

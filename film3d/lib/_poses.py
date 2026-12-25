@@ -20,8 +20,8 @@ POSES = {
    arm_R=dict(space='chest', at=(-.095, -.205, -.175), coat=(0, -.014, 0), dir=(-.90, .30, .30), palm=(.10, 1, .05), pole=(.9, .0, -.75), still=1, **_h((16, 18, 22, 26), (8, 10, 12), 6)),
    arm_L=dict(space='chest', at=(-.075, -.165, -.228), coat=(0, -.012, 0), dir=(-.96, .26, .06), palm=(.05, 1, .1), pole=(.9, .0, -.75), still=1, **_h((20, 24, 28, 32), (8, 10, 12), 10))),
  'steht_hand_huefte': dict(chest=(0, 1.5, 0), arm_R=dict(space='hip', at=(.082, -.020, .120), coat=(.030, -.005, .01), dir=(-.22, -.80, -.52), palm=(-1, .10, -.12), pole=(1, .55, .05), **_h((16, 22, 28, 34), (4, 6, 8), -8))),
- 'telefon_ohr': dict(head=(0, -3, 0), arm_R=dict(space='head', at=(.112, -.050, -.030), dir=(-.10, .32, .92), palm=(-1, -.16, .02), pole=(.55, -.35, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
- 'handy_schauen': dict(head=(9, 0, -2), neck=(8, 0, -2), chest=(2, 0, 0), arm_R=dict(space='sh', at=(-.075, -.300, -.165), dir=(-.40, -.52, .62), palm=(-.12, .74, .62), pole=(.55, .55, -1), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)))),
+ 'telefon_ohr': dict(head=(0, -3, 0), arm_R=dict(space='head', at=(.103, -.039, -.080), dir=(.075, -.237, .968), palm=(-.715, .664, .218), pole=(.55, -.35, -1), **_h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81)))),
+ 'handy_schauen': dict(head=(9, 0, -2), neck=(8, 0, -2), chest=(2, 0, 0), arm_R=dict(space='sh', at=(-.075, -.300, -.165), dir=(-.40, -.52, .62), palm=(-.12, .74, .62), pole=(.55, .55, -1), **_h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81)))),
  'papier_lesen': dict(head=(9, 0, 0), neck=(8, 0, 0), chest=(2, 0, 0), arms=dict(space='sh', at=(-.060, -.330, -.175), dir=(-.42, -.62, .55), palm=(-.70, .35, .52), pole=(.65, .45, -1), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7)))),
  'zeigt_blatt': dict(chest=(-1, 0, 0), arms=dict(space='mid', at=(.100, -.290, -.150), dir=(-.62, .10, .78), palm=(-.10, -.99, .05), pole=(.55, .45, -1), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6)))),      # sheet at the chest, writing towards the viewer (grip 'zeigen')
  'zeigt_blatt_tief': dict(chest=(2, 0, 0), head=(6, 0, 0), neck=(5, 0, 0), arms=dict(space='mid', at=(.100, -.305, -.255), dir=(-.62, .02, .78), palm=(-.10, -.99, -.03), pole=(.55, .5, -1), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6)))),
@@ -41,9 +41,10 @@ POSES = {
 ALIAS = {'telefon': 'telefon_ohr', 'handy': 'handy_schauen', 'arme_verschraenkt': 'steht_arme_verschraenkt', 'hand_huefte': 'steht_hand_huefte', 'papier': 'papier_lesen'}
 # grips: finger shape plus where the prop sits in the hand: at / up / front in hand axes (fingers, palm normal, thumb side)
 GRIPS = {
- 'phone': dict(at=(.012, .018, .005), up=(.62, 0, .78), front=(0, 1, 0), **_h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7))),
+ 'phone': dict(at=(.0338, .0404, .0030), up=(.791, 0, .611), front=(.128, .978, -.165), **_h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81))),      # thumb on one long edge, finger tips on the other; fitted for all adults together (at most 0.5 mm inside the phone)
  'papier': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))),
  'tasse': dict(at=(.030, .026, .004), up=(.12, 0, 1), front=(1, 0, 0), hand_x=1, **_h((54, 60, 66, 70), (14, 20, 22), 30, (.75, 1.3, .8))),
+ 'brief': dict(at=(.0451, .0477, -.0245), up=(.769, .372, .520), front=(-.484, .870, .094), **_h((18.5, 20.9, 22.9, 23.9), (11.8, 11.7, 3.2), -8, (.91, .84, .83), 2.4)),      # envelope (22 x 11 cm): fingers flat behind its lower corner, thumb in front; needs "als": "brief" at the prop
  'becher': dict(at=(.012, .036, .000), up=(0, 0, 1), front=(-1, 0, 0), **_h((40, 42, 44, 46), (14, 16, 18), 34, (.75, 1.05, .8))),
  'zeigen': dict(at=(.030, .022, .045), up=(.55, 0, .84), front=(0, 1, 0), **_h((5, 6, 7, 8), (10, 14, 16), 26, (1., .8, .6))),      # wide sheet, writing away from the body: poses zeigt_blatt, zeigt_blatt_tief
  'schein': dict(at=(.075, .022, .030), up=(1, 0, .1), front=(0, 1, 0), **_h((40, 44, 50, 54), (16, 18, 18), 30, (.8, 1.05, .7))),      # banknote held up, its face towards the other person: pose zeigt_schein
@@ -89,7 +90,7 @@ EMO_BODY = {
  'misstrauisch': (2, -2.5, 5, 0, 0, 0, -1.5, 0, 0, -5, 0, 0), 'verlegen': (6, 3, 3, 4, 0, 0, 2, 2, 3, 6, -9, 0), 'erleichtert': (-2, 2, 0, -2, 0, 0, 0, -3.5, -1, 0, 0, -.2),
 }
 # ---------------------------------------------------------------- how the arm carries a prop when the pose itself says nothing about it (steht, sitzt, haende_tisch ...)
-_PG = _h((34, 36, 40, 46), (10, 12, 14), 22, (.8, 1.05, .7)); _SG = _h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))
+_PG = _h((17.2, 9.3, 19.3, 29.9), (20.3, 11.5, 15.7), -11.6, (.46, .82, .81)); _SG = _h((38, 42, 46, 50), (14, 16, 16), 26, (.8, 1.05, .7))
 _RD = dict(dir=(-.42, -.62, .55), palm=(-.70, .35, .52)); _ph = dict(dir=(-.40, -.60, .52), palm=(-.20, .68, .70)); _cu = dict(dir=(-.48, -.87, .06), palm=(-.87, .48, .08))
 HOLD = {
  ('phone', 'neutral'): dict(space='sh', at=(-.055, -.275, -.285), pole=(.45, .7, -1), **_ph, **_PG), ('phone', 'table'): dict(space='table', at=(.070, -.340, .115), pole=(.6, .6, -1), **_ph, **_PG),

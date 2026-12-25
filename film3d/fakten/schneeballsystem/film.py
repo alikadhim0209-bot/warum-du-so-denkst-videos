@@ -35,16 +35,16 @@ def muenzregen(ab, n=46, seed=2):
         s = np.maximum(0, f-st)/24; z = X0[:, 2]-4.6*s*s; tl = np.sqrt((X0[:, 2]-TZ)/4.6); b = np.clip((s-tl)/.30, 0, 1); lz = .055*np.sin(b*PI)*(s > tl)+.0025; b2 = np.clip((s-tl-.30)/.18, 0, 1); lz = lz+.015*np.sin(b2*PI)*(b2 > 0); P = X0.copy(); P[:, 2] = np.where(s > tl, TZ+lz, z); P[:, :2] += W0[:, :2]*.12*np.minimum(1.6, b*1.2+b2*.4)[:, None]
         ru = b >= 1; ro = np.where(s > tl, (1-b)*2.5, 6*s)[:, None]*W0*2.4; ro[:, 2] = yaw+f*.1*(1-b); return P, r*(f >= st), ro
     schwarm(muenze(), n, fn)
-KS1 = ((.045, -1.38, 1.495), (.0, 0, 1.345))    # last picture of s12 = first picture of s1
+KS1 = ((.045, -1.55, 1.50), (.0, 0, 1.210))    # last picture of s12 = first picture of s1
 def s1(t):
-    anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(); se, re = t.wort('sechs'), t.wort('reich'); zwinkern_da = (re+1, re+10); import motion as Mo; zwinkern(Mo, *zwinkern_da); h, Mo, e = viktor(t, 1, None)
+    anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(r=.92, y=-.32); se, re = t.wort('sechs'), t.wort('reich'); zwinkern_da = (re+1, re+10); import motion as Mo; zwinkern(Mo, *zwinkern_da); h, Mo, e = viktor(t, 1, None)
     with Mo.batch(h):
         Mo.set_pose(h, 'haende_tisch', se-9, blend=6, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+16, blend=9, table=TZ, lean=16, **AUFLAGE)
         Mo.set_pose(h, 'haende_tisch', re-6, blend=9, table=TZ, lean=21, **AUFLAGE)
         Mo.emotion(h, 'schmunzelt', t.wort('sagt'), 1.2); Mo.emotion(h, 'grinst', re-6, 1.12); Mo.look(h, (0, -.35, TZ), max(1, se-8), head=.25); Mo.look(h, (0, -2.2, 1.50), se+15, head=.5)
     gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); sechs(se-3)
     def rot(f): u = np.clip((f+1)/7, 0, 1); p = ROT.copy(); p[2] += .26*(1-u*u)+.03*abs(math.sin((f-re)*.6))*(f > re); return [p], HT*1.06, [.25*math.sin(f*.12)+(1-u)*2.2]
-    roter(rot); muenzregen(re); kamera([(1, *KS1), (se+8, (.03, -1.33, 1.47), (0, 0, 1.325)), (t.wort('dann'), (-.05, -1.36, 1.48), (0, 0, 1.335)), (t.N, (-.02, -1.27, 1.49), (0, 0, 1.345))], 50)
+    roter(rot); muenzregen(re); kamera([(1, *KS1), (se+8, (.03, -1.51, 1.48), (0, 0, 1.200)), (t.wort('dann'), (-.05, -1.55, 1.49), (0, 0, 1.208)), (t.N, (-.02, -1.49, 1.495), (0, 0, 1.206))], 50)
 # ================================================================= table from above: 1, 6, 36, 216
 def ringe():
     B = A([(.150*math.cos(a), .150*math.sin(a), 0) for a in (PI/6+PI/3*np.arange(6))]); G_ = []; H = []
@@ -291,20 +291,21 @@ def ausserirdischer():
     """friendly green comic creature, upper body, .40 high, looks to -y. Returns (group, head group, lids)"""
     ha = mat('alien', '#5fd236', .32, sss=.15, sss_farbe=(.3, 1, .2), sss_r=.02, lack=.6, relief=.10, korn=60, fleck=.25, fleck_farbe='#3fae2a'); du = mat('alien2', '#2f9a2a', .35, lack=.5); hell = mat('alien3', '#c9f59a', .4, lack=.4)
     ko = dreh([(0, 0), (.085, 0), (.098, .02), (.100, .06), (.088, .11), (.060, .15), (.040, .170), (0, .172)], ha, 64, 'leib'); ba = kugel(.075, (0, -.040, .062), hell, (.85, .75, .95)); ar = [schlauch([(s*.045, .0, .128), (s*.125, -.045, .085), (s*.105, -.115, .030), (s*.075, -.150, .022)], .019, ha, [1, .9, .8, .9]) for s in (-1, 1)]; fi = [kugel(.0125, (s*.075+dx, -.176+abs(dx)*.35, .0115), ha, (.9, 1.75, .9), 4) for s in (-1, 1) for dx in (-.019, 0, .019)]+[kugel(.027, (s*.075, -.149, .019), ha, (1.12, .95, .72), 5) for s in (-1, 1)]+[kugel(.0115, (s*.047, -.150, .0110), ha, (1.5, 1.1, .9), 4) for s in (-1, 1)]
-    K = [kugel(.112, (0, 0, .085), ha, (1.14, .95, .93), 5)]; au = mat('alienauge', '#07080c', .05, lack=1.); gl = mat('glanz', '#ffffff', .3, leucht=.9); L = []
+    K = [kugel(.112, (0, 0, .085), ha, (1.14, .95, .93), 5)]; au = mat('alienauge', '#07080c', .05, lack=1.); gl = mat('glanz', '#ffffff', .3, leucht=.9); L = []; GL = ausserirdischer.glanz = []
     for s in (-1, 1):
-        e = kugel(.044, (s*.050, -.080, .098), au, (.92, .62, 1.18), 5); e.rotation_euler = (.05, s*-.28, s*.38); K.append(e); K += [kugel(.0085, (s*.050+.014, -.1075, .122), gl, (1, .5, 1), 3), kugel(.0045, (s*.050-.010, -.110, .083), gl, (1, .5, 1), 3)]
+        e = kugel(.044, (s*.050, -.080, .098), au, (.92, .62, 1.18), 5); e.rotation_euler = (.05, s*-.28, s*.38); K.append(e); gk = [kugel(.0085, (0, 0, 0), gl, (1, .5, 1), 3), kugel(.0045, (0, 0, 0), gl, (1, .5, 1), 3)]; gk[0].location = (s*.050+.014, -.1075, .122); gk[1].location = (s*.050-.010, -.110, .083); K += gk; GL += gk
         l = kugel(.0475, (0, 0, 0), ha, (.95, .68, 1.20), 5); l.location = (s*.050, -.080, .098); l.rotation_euler = (.05, s*-.28, s*.38); L.append(l); K.append(l)
         K.append(schlauch([(s*.045, 0, .175), (s*.060, .004, .225), (s*.088, -.004, .262)], .0065, ha)); K.append(kugel(.019, (s*.090, -.005, .270), mat('kugelgelb', '#ffd21f', .2, lack=.8, leucht=.25), sub=4)); K.append(kugel(.012, (s*.092, -.066, .045), mat('wange', '#ff8f7a', .5), (1.2, .4, .8), 3))
     K.append(schlauch([(-.028, -.0985, .036), (-.012, -.104, .028), (.012, -.104, .028), (.028, -.0985, .036)], .0035, du)); K += [kugel(.0045, (s*.0, -.105, .062), du, sub=2) for s in (1,)]
     kg = gruppe(K, (0, 0, 0), 'alienkopf'); g = gruppe([ko, ba]+ar+fi, name='alien'); kg.parent = g; kg.location = (0, -.005, .165); return g, kg, L
 def s12(t):
-    anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(); au, se = t.wort('Außerirdische'), t.wort('sechs'); import motion as Mo; zwinkern(Mo, 900, 901); h, Mo, e = viktor(t, se, None)
+    anfang(); studio(s=1.0, mitte=(0, .1, 1.45), key=.55, fuell=.62); tisch(r=.92, y=-.32); au, se = t.wort('Außerirdische'), t.wort('sechs'); import motion as Mo; zwinkern(Mo, 900, 901); h, Mo, e = viktor(t, se, None)
     with Mo.batch(h):
         Mo.set_pose(h, 'haende_tisch', 0, table=TZ, lean=17, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se-8, blend=8, table=TZ, lean=19, **AUFLAGE); Mo.set_pose(h, 'haende_tisch', se+12, blend=9, table=TZ, lean=15, **AUFLAGE); Mo.look(h, (.36, -.10, TZ+.25), 0, head=.8); Mo.look(h, (0, -.35, TZ), se-8, head=.25); Mo.look(h, (0, -2.2, 1.52), se+10, head=.5); Mo.emotion(h, 'schmunzelt', 0, 1.2); Mo.emotion(h, 'grinst', se-6)
-    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.445, -.150, TZ]); g.scale = (1.12,)*3
+    gesichtslicht((e[0], e[1]-.12, e[2]-.06), .42); g, kg, L = ausserirdischer(); al = A([.500, -.150, TZ]); g.scale = (1.12,)*3
     def fn(f):
         z = .018*abs(math.sin(f*.22)); g.location = al+A([0, 0, 0]); g.rotation_euler = (0, 0, -.50); k = float(ez(f, au, au+7)); kg.rotation_euler = (.10*math.sin(f*.15), .42*k+.04*math.sin(f*.3), -.35*math.sin(ez(f, 1, 12)*PI)-.30*k); b = max(math.sin(np.clip((f-q)/6, 0, 1)*PI) for q in (4, au+3, au+13))
+        for q in ausserirdischer.glanz: q.scale = (float(np.clip(1-3*b, .001, 1)),)*3      # no highlight on a closed lid
         for l in L: l.location.z = .098+.044*(1-b); l.location.y = -.080+.036*(1-b); l.scale = (.95*(.45+.55*b), .68*(.35+.65*b), 1.20*(.25+.75*b))
     takt(fn); sechs(se); roter(lambda f: ([ROT+A([0, 0, .012*abs(math.sin(f*.3))])], HT*1.06, [.45*(1-ez(f, se-6, se))]))
-    kamera([(1, (.12, -1.12, 1.42), (.445, -.15, 1.24)), (t.wort('jetzt'), (.15, -1.16, 1.43), (.435, -.15, 1.24)), (au+10, (.13, -1.24, 1.45), (.32, -.1, 1.28)), (se-1, (.05, -1.45, 1.495), (.02, 0, 1.345)), (t.N, *KS1)], 50)
+    kamera([(1, (.175, -1.12, 1.42), (.500, -.15, 1.235)), (t.wort('jetzt'), (.205, -1.16, 1.43), (.490, -.15, 1.235)), (au+10, (.14, -1.38, 1.46), (.335, -.1, 1.208)), (se-1, (.05, -1.60, 1.50), (.02, 0, 1.210)), (t.N, *KS1)], 50)
