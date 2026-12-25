@@ -196,7 +196,7 @@ def schrank(S):
 def vertrag_kurz(img): return img
 @rez(TG+'s1', TG+'s22')
 def _(S, d):
-    handy_liegt(S, d, breite=.130, deko=False, yaw=-4, x=-.026, y=0, pitch=62); ding('tasse', -.105, .185, yaw=200, untertasse=True); ding('glas', .085, .20)
+    handy_liegt(S, d, breite=.136, deko=False, yaw=-4, x=-.0255, y=0, pitch=62); ding('tasse', -.105, .185, yaw=200, untertasse=True); ding('glas', .085, .20)
     if d.get('daneben'): bn = graphic('bon', items=[['2 Kaffee', '7,60']], summe='7,60', kopf=''); o = p.papier(bn, (.050, groesse(bn, .050)[1])); lay(o, .0395, -.012, .0002, yaw=-5); 
 @rez(TG+'s4')
 def _(S, d): o = blatt(S, d['img'], .21, d, yaw=-2, fold=None, deko=False, breite=.222, fokus=(.5, .42), curl=.001); s = G.meta(d['img'])['sign']; t = ecke(o, .60, s[1]+.10); stift(t.x-.05, t.y, .003, yaw=14, farbe='#1a1a1e')
