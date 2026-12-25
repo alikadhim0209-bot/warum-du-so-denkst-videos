@@ -188,8 +188,8 @@ def _(S, d, rec):
 def _(S, d, rec):
     """the ten euro note is taken away"""
     H = fest(gruppe(rec, 'hand')+[o for o in S.col.objects if o.name.startswith('zehner')])
-    def set_(f): k = ein(f, 10, 44); setze(H, Matrix.Translation((.170*k, -.110*k, .050*k)) @ um((0, 0, 0), dreh(-10*k, (0, 0, 1))))
-    return [0]+schritte((10, 44, 2)), set_, None
+    def set_(f): k = ein(f, 4, 32); setze(H, Matrix.Translation((.170*k, -.110*k, .050*k)) @ um((0, 0, 0), dreh(-10*k, (0, 0, 1))))
+    return [0]+schritte((4, 12, 2), (13, 32, 1)), set_, None
 @bew(Q.VK+'s8')
 def _(S, d, rec):
     """the third biscuit is lifted out of the tin"""
