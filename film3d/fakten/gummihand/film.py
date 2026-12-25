@@ -6,7 +6,7 @@ import bpy
 from mathutils import Matrix, Vector, Quaternion
 A = np.array; sm = lambda a, b, x: (lambda u: u*u*(3-2*u))(np.clip((x-a)/(b-a), 0, 1))
 Z_ = kern.ROOT+'/cache/fakten/gummihand'; os.makedirs(Z_, exist_ok=True)
-TIPS = {1: (.066, -.088, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
+TIPS = {1: (.081, -.107, .010), 2: (.032, -.170, .0085), 3: (.006, -.181, .0085), 4: (-.020, -.172, .0085), 5: (-.045, -.146, .008)}          # finger tips of the flat relaxed hand (wrist joint at x = y = 0)
 def folge(P, f): return float(np.interp(f, [p[0] for p in P], [p[1] for p in P]))
 def jeden(fn):
     """fn(frame) after every frame change (meshes that are recomputed)"""
@@ -118,7 +118,7 @@ def treffer(f, T, stark=1.):
         if f <= f0+bl: a = min(1., .55+.45*(f-f0+1)); pl += a*stark; an = a*(1+.12*math.cos((f-f0)*1.4)*math.exp(-(f-f0)/5))
         else: an = 0.; pl += schwing(f, f0+bl, .55*stark, 4., 5.5, 1.1)*1.; ho += schwing(f, f0+bl+1, .16, 5, 5.5, math.pi)
         for i in range(1, 6):
-            z = {1: .55, 2: .80, 3: .72, 4: .82, 5: .95}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
+            z = {1: .16, 2: .34, 3: .30, 4: .34, 5: .38}[i]*stark; k[i] += z*an if an else schwing(f, f0+bl+(i-2)*.6, z, 8., 5.6+.35*i)
             sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] += sp*an*stark if an else schwing(f, f0+bl, sp*.8, 8, 5+.3*i)
         nx += schwing(f, f0+bl+1, .22, 7, 6.3, 1.5)*(an == 0)
     return dict(platt=max(-.25, pl), k=k, q=q, neig=(nx, ny), hoch=ho)
@@ -311,7 +311,7 @@ def s2(t):
     def form(f):
         k = {}; q = {}; hz = sm(u, u+12, f)
         for i in range(1, 6):
-            z = {1: .62, 2: .95, 3: .86, 4: .98, 5: 1.1}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
+            z = {1: .16, 2: .30, 3: .26, 4: .30, 5: .34}[i]; f0 = g+L_[i]; k[i] = z*(1-.10*hz) if f < f0 else schwing(f, f0, z*.9, 6.5, 5.4+.3*i); sp = {1: -.35, 2: -.16, 3: 0, 4: .14, 5: .32}[i]; q[i] = sp if f < f0 else schwing(f, f0, sp, 7, 5.)
         return dict(platt=1-.80*hz-.2*sm(g, g+5, f)+schwing(f, g+2, .16, 5, 5.5), k=k, q=q, neig=(schwing(f, g+3, .16, 7, 6, 1.5), 0))
     Gummi(form, loc=GH); schlag(bogenweg([(1, 0), (u, 0), (u+13, 40), (N, 52)]), lambda f: 1-sm(u-1, u+3, f)); kamera([(1, (-.10, -.86, .875), (.055, -.475, .775)), (N, (-.04, -.80, .885), (.060, -.48, .768))], 50)
 def paar(t, form=None, gm=None):
