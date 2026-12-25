@@ -120,12 +120,13 @@ def key(o, was, paare, art='weich', i=-1):
         elif i >= 0: getattr(o, was)[i] = v
         else: setattr(o, was, v)
         o.keyframe_insert(was, index=i, frame=f)
+    pf = was if hasattr(o, 'animation_data') else o.path_from_id(was)
     for fc in kurven(o):
-        if fc.data_path == was and (i < 0 or fc.array_index == i):
+        if fc.data_path == pf and (i < 0 or fc.array_index == i):
             for k in fc.keyframe_points: k.interpolation = ip; k.easing = ea
     return o
 def kurven(o):
-    a = o.animation_data.action
+    a = (o if hasattr(o, 'animation_data') else o.id_data).animation_data.action  # shape keys, sockets: curves sit on the owner
     try: return list(a.fcurves)
     except AttributeError: return [c for l in a.layers for s in l.strips for b in s.channelbags for c in b.fcurves]
 def wackeln(o, was='location', staerke=.01, tempo=1., seed=0):
