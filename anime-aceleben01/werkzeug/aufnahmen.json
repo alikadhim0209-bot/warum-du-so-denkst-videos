@@ -1,0 +1,232 @@
+[
+ {
+  "id": "01-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Du bist zehn Jahre alt und stellst jedem Fremden dieselbe Frage. [pause] [serious] Die Männer lachen. [pause] [angry] Du schlägst zu, jedes Mal."
+ },
+ {
+  "id": "01-R2",
+  "sprecher": "Ace Kind",
+  "text": "[serious] Was wäre, wenn der Piratenkönig einen Sohn hätte?"
+ },
+ {
+  "id": "01-R4",
+  "sprecher": "Mann",
+  "text": "[sarcastic] Der dürfte gar nicht leben!"
+ },
+ {
+  "id": "02-E",
+  "sprecher": "Erzähler",
+  "text": "[dramatically] Denn dieser Sohn bist du. [serious] Dein Vater ist Gol D. Roger, der Piratenkönig. [sad] Er stirbt, bevor du geboren wirst. [nervous] Die Marine sucht sein Kind auf jeder Insel."
+ },
+ {
+  "id": "03-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Deine Mutter trägt dich zwanzig Monate im Bauch, damit dich niemand findet. [sad] Sie bringt dich zur Welt, gibt dir ihren Namen und stirbt. [serious] Du heißt Portgas D. Ace. [whispers] Merk dir das."
+ },
+ {
+  "id": "04-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Ein Marine-Held namens Garp versteckt dich bei Räubern in den Bergen. [excited] Du wächst wild auf, zwischen Müll, Wölfen und Dieben. [softly] Eines Abends fragst du Garp, ob du überhaupt hättest geboren werden sollen. [pause] [softly] Du verstehst die Antwort nicht. [whispers] Merk dir das."
+ },
+ {
+  "id": "04-R16",
+  "sprecher": "Garp",
+  "text": "[serious] Das weißt du erst, wenn du gelebt hast."
+ },
+ {
+  "id": "05-E",
+  "sprecher": "Erzähler",
+  "text": "[warmly] Dein einziger Freund heißt Sabo. [mischievously] Zusammen stehlt ihr Geld für ein Piratenschiff und versteckt es in einem Baum. [curious] Dann bringt Garp einen kleinen Jungen mit Strohhut auf den Berg. [happy] Er heißt Ruffy und läuft dir jeden Tag hinterher. [angry] Du spuckst ihn an und hängst ihn im Wald ab. [surprised] Drei Monate lang gibt er nicht auf."
+ },
+ {
+  "id": "06-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Dann schnappen ihn Piraten und wollen wissen, wo euer Schatz liegt. [serious] Ruffy sagt kein Wort. [curious] Ihr holt ihn raus, und du fragst ihn, warum er nicht geredet hat. [pause] [warmly] In diesem Moment hast du einen kleinen Bruder."
+ },
+ {
+  "id": "06-R27",
+  "sprecher": "Ruffy Kind",
+  "text": "[sad] [trembling voice] Allein sein ist schlimmer als Schmerzen."
+ },
+ {
+  "id": "07-E",
+  "sprecher": "Erzähler",
+  "text": "[mischievously] Du klaust eine Flasche Sake und drei Schalen. [pause] [happy] Ihr stoßt an, und ab jetzt seid ihr drei. [serious] Doch Sabo ist der Sohn von Adligen, und sein Vater holt ihn zurück."
+ },
+ {
+  "id": "07-R30",
+  "sprecher": "Ace Kind",
+  "text": "[excited] Wer zusammen trinkt, wird zu Brüdern."
+ },
+ {
+  "id": "08-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Kurz darauf brennt der Müllberg, und du rennst nicht weg. [shocked] Du schreist die Piraten an, und sie fallen um, ohne dass du sie berührst. [curious] Du weißt nicht, was das war."
+ },
+ {
+  "id": "09-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Sabo flieht allein aufs Meer, mit seiner eigenen Piratenflagge. [shocked] Ein Schiff der Weltadligen schießt sein Boot in Stücke. [sad] Für dich ist Sabo tot. [whispers] Merk dir das."
+ },
+ {
+  "id": "10-E",
+  "sprecher": "Erzähler",
+  "text": "[sad] Ruffy weint tagelang. [serious] Du stellst dich vor ihn und versprichst ihm etwas. [pause] [whispers] Merk dir auch das. [excited] Mit siebzehn stichst du in See. [dramatically] Du willst einen Namen, der lauter ist als der deines Vaters."
+ },
+ {
+  "id": "10-R41",
+  "sprecher": "Ace Kind",
+  "text": "[serious] Ich werde nicht sterben. Ich kann so einen schwachen Bruder nicht allein lassen."
+ },
+ {
+  "id": "11-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Du gründest deine eigene Bande, die Spade-Piraten. [curious] Unterwegs isst du eine Frucht, die deinen Körper zu Feuer macht. [dramatically] Klingen gehen durch dich hindurch, und deine Faust brennt Schiffe nieder. [excited] Bald nennt dich die ganze Welt „Feuerfaust Ace“."
+ },
+ {
+  "id": "12-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Die Weltregierung bietet dir einen Platz bei den Sieben Samurai an. [serious] Du lehnst ab. [serious] Du willst nur eines: den stärksten Mann der Welt besiegen. [dramatically] Er heißt Whitebeard. [serious] Auf dem Weg zu ihm stellt sich dir der Fischmensch Jinbe entgegen. [tired] Ihr kämpft fünf Tage lang, und keiner gewinnt."
+ },
+ {
+  "id": "13-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Dann kommt Whitebeard selbst. [shocked] Ein einziger Schlag, und du liegst am Boden. [dramatically] Du ziehst eine Wand aus Feuer hoch, damit deine Leute fliehen können. [surprised] Whitebeard lacht und streckt dir die Hand hin."
+ },
+ {
+  "id": "13-R59",
+  "sprecher": "Whitebeard",
+  "text": "[excited] [deep voice] Werde mein Sohn!"
+ },
+ {
+  "id": "14-E",
+  "sprecher": "Erzähler",
+  "text": "[surprised] Du wachst auf seinem Schiff auf und bist frei. [curious] Niemand fesselt dich. [angry] Also greifst du ihn an, im Schlaf, beim Essen, mit Messer und mit Feuer. [mischievously] Über hundert Mal. [happy] Jedes Mal fliegst du über Bord, und jedes Mal fischen sie dich wieder raus."
+ },
+ {
+  "id": "15-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Du fragst seinen Kommandanten Marco, warum alle diesen Mann Vater nennen. [pause] [serious] Du kniest vor Whitebeard nieder. [excited] Sein Zeichen lässt du dir groß auf den Rücken stechen. [happy] Du wirst Kommandant der zweiten Division."
+ },
+ {
+  "id": "15-R66",
+  "sprecher": "Marco",
+  "text": "[warmly] Weil er uns Söhne nennt. Die Welt hasst uns, aber dieses Wort macht uns glücklich."
+ },
+ {
+  "id": "16-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Aber ein Geheimnis frisst dich auf. [softly] Eines Nachts sagst du es ihm: Dein Vater war Roger, sein größter Feind. [surprised] Whitebeard lacht nur. [pause] [softly] Zum ersten Mal ist dein Blut jemandem egal. [warmly] Du hast eine Familie."
+ },
+ {
+  "id": "16-R73",
+  "sprecher": "Whitebeard",
+  "text": "[warmly] [deep voice] Ist doch egal, wer dein Vater war. Wir sind alle Kinder des Meeres."
+ },
+ {
+  "id": "17-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] In deiner Division dient ein Mann namens Teach. [curious] Er ist seit Jahrzehnten an Bord, lacht viel und will nie nach oben. [excited] Eines Tages findet dein Freund Thatch eine Teufelsfrucht. [nervous] Es ist genau die Frucht, auf die Teach sein Leben lang gewartet hat. [shocked] In der Nacht tötet er Thatch und flieht mit der Frucht."
+ },
+ {
+  "id": "18-E",
+  "sprecher": "Erzähler",
+  "text": "[sad] Er war dein Mann, also ist es für dich deine Schuld. [serious] Whitebeard hält dich fest. [pause] [angry] Du hörst nicht auf ihn."
+ },
+ {
+  "id": "18-R83",
+  "sprecher": "Whitebeard",
+  "text": "[serious] [deep voice] Lass ihn laufen. Diesmal habe ich ein schlechtes Gefühl."
+ },
+ {
+  "id": "18-R85",
+  "sprecher": "Ace erwachsen",
+  "text": "[angry] Er hat den Namen meines Vaters beschmutzt!"
+ },
+ {
+  "id": "19-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Du springst in ein kleines Boot, das dein Feuer antreibt. [softly] Du fährst allein los. [dramatically] Es ist die Entscheidung, die alles zerstört."
+ },
+ {
+  "id": "20-E",
+  "sprecher": "Erzähler",
+  "text": "[angry] Du jagst Teach über das halbe Meer. [happy] In der Wüste von Alabasta triffst du nach drei Jahren deinen kleinen Bruder wieder. [warmly] Ruffy hat jetzt seine eigene Crew."
+ },
+ {
+  "id": "21-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Du verbeugst dich vor ihnen und bittest sie, auf ihn aufzupassen. [curious] Dann gibst du ihm einen kleinen weißen Zettel. [pause] [whispers] Merk dir den Zettel."
+ },
+ {
+  "id": "21-R94",
+  "sprecher": "Ace erwachsen",
+  "text": "[warmly] Dieser Zettel führt uns wieder zusammen."
+ },
+ {
+  "id": "22-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Auf der Insel Banaro findest du Teach. [nervous] Er nennt sich jetzt Blackbeard und beherrscht die Finsternis. [cautiously] Er will, dass du dich ihm anschließt. [serious] Du sagst Nein. [dramatically] Dein Feuer steht wie eine Sonne am Himmel, seine Finsternis schluckt alles. [sad] Du verlierst."
+ },
+ {
+  "id": "23-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Blackbeard liefert dich an die Marine aus. [sad] Du sitzt angekettet im tiefsten Stockwerk des Gefängnisses Impel Down. [surprised] Neben dir sitzt Jinbe, dein alter Gegner. [serious] Garp besucht dich, und du sagst ihm nur einen Satz."
+ },
+ {
+  "id": "23-R106",
+  "sprecher": "Ace erwachsen",
+  "text": "[serious] Mein Vater ist Whitebeard. Nur er."
+ },
+ {
+  "id": "24-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Die Marine bringt dich nach Marineford, auf ein Gerüst hoch über dem Platz. [shocked] Dort verrät ihr Chef der ganzen Welt, wessen Sohn du bist. [softly] Den Namen deiner Mutter trägst du, weil du den deines Vaters nie wolltest."
+ },
+ {
+  "id": "25-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Dann taucht Whitebeard mit seiner ganzen Flotte aus dem Meer auf. [surprised] Und vom Himmel fällt ein Kriegsschiff, mit Ruffy an Bord. [angry] Du schreist sie an, sie sollen verschwinden."
+ },
+ {
+  "id": "25-R113",
+  "sprecher": "Ruffy 17",
+  "text": "[shouting] Ich bin dein Bruder!"
+ },
+ {
+  "id": "26-E",
+  "sprecher": "Erzähler",
+  "text": "[sad] Tausende kämpfen und fallen, nur für dich. [sad] Du weinst. [softly] Zum ersten Mal willst du leben."
+ },
+ {
+  "id": "27-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Ruffy erreicht das Gerüst und öffnet deine Ketten. [happy] Ihr rennt Seite an Seite, Feuer und Gummi. [breathless] Die Schiffe sind schon nah. [nervous] Da ruft Admiral Akainu dir etwas hinterher. [pause] [serious] Du bleibst stehen."
+ },
+ {
+  "id": "27-R121",
+  "sprecher": "Akainu",
+  "text": "[sarcastic] Whitebeard ist nur ein Versager aus einer alten Zeit!"
+ },
+ {
+  "id": "28-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Ruffy sinkt vor Erschöpfung auf die Knie und sucht deinen Zettel am Boden. [shocked] Akainu holt aus, auf ihn. [serious] Du stellst dich dazwischen. [sad] Dein Versprechen kannst du nicht halten."
+ },
+ {
+  "id": "29-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Du fällst Ruffy in die Arme, und der Zettel verbrennt zu Asche. [warmly] Und endlich kennst du die Antwort auf deine Frage. [pause] [sad] Du stirbst mit einem Lächeln."
+ },
+ {
+  "id": "29-R129",
+  "sprecher": "Ace erwachsen",
+  "text": "[softly] [warmly] Danke, dass ihr mich geliebt habt."
+ },
+ {
+  "id": "30-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Zwei Jahre später isst ein Mann deine Feuerfrucht: [surprised] Sabo, er lebt. [warmly] Ob du es wert bist zu leben, entscheidet nicht dein Blut, sondern wer dich liebt. [curious] Und angefangen hat das alles mit einem Jungen, der jedem Fremden dieselbe Frage stellte."
+ }
+]

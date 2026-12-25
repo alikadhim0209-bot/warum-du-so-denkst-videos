@@ -58,3 +58,11 @@ Ali: „Rendern darf parallel laufen. Jeder Chat kann alleine rendern.“ Das ge
 ## 5. Alles in der Cloud, ohne PC (25.12.2026)
 
 Ali: „Du kannst es mittlerweile alles digital machen, ohne PC. Du brauchst keinen PC dafür.“ Also nicht darum bitten, dass ein Chat am PC etwas schiebt oder erledigt. Fehlt etwas (zum Beispiel das Code-Paket), einen Weg suchen, der ohne PC geht, und Ali höchstens um eine Freigabe bitten, die er am Handy geben kann.
+
+## 6. Stimme: Guthaben zuerst prüfen (25.12.2026)
+
+- Eine volle Stimm-Runde für einen Film von ca. 6 Minuten kostet bei ElevenLabs (`eleven_v4`, über den Connector) rund 4.200 Credits (ca. 0,53 Credits je Zeichen mit Marken).
+- Vor der ersten Aufnahme `account_get_usage` aufrufen. Reicht das Guthaben nicht für alle drei Teile: Teil 1 zuerst aufnehmen, die anderen Teile mit geschätzten Zeiten bauen und Ali (und der Videozentrale) sofort sagen, wie viele Credits fehlen.
+- Der Erzähler ist nur bei ElevenLabs zu haben (KonradKlar, `NlRO8ABjJNJNYaRaLiPJ`). vidIQ hat diese Stimme nicht.
+- Die Antwort von `creative_get_flow_run_status` enthält die Wortzeiten (`media[0].words`). Daraus entsteht `daten/zeiten.json` (Werkzeug: `anime-aceleben01/werkzeug/baue_stimme.py`). Die MP3 über die Adresse auf `storage.googleapis.com` laden, die andere ist vom Netz gesperrt.
+- Namen, die die Stimme falsch lesen würde, als Lautschrift zwischen Schrägstrichen senden (z. B. `/eɪs/` für Ace).

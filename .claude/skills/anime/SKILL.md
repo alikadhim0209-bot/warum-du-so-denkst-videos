@@ -14,8 +14,8 @@ Mit Ali: Deutsch, kurze einfache Sätze, Stichpunkte, kein Fachchinesisch. Er ar
 
 Der Stil ist Code. Ohne das Paket `anime_tusche_plus` lässt sich nichts rendern.
 
-1. Im Repository suchen: `anime_tusche_plus/` (darin `code/`, `doku/`, `beispiel_ruffyleben01/`, `bilder/`). Auch in den anderen Branches nachsehen.
-2. Liegt es da: `code/LIESMICH.md` folgen (installieren, Schnelltest, ein Figurenbild und ein Filmbild rendern).
+1. Im Repository suchen: `anime_tusche_plus/` (darin `code/`, `doku/`, `beispiel_ruffyleben01/`, `bilder/`). Seit dem 25.12.2026 liegt es im Repository `warum-du-so-denkst-videos` (Branch `claude/kind-gauss-m0vvxt`, ohne die PDFs). Auch in den anderen Branches nachsehen.
+2. Liegt es da: `code/LIESMICH.md` folgen (installieren, Schnelltest, ein Figurenbild und ein Filmbild rendern). In der Cloud: `cd anime_tusche_plus/code && npm install && export RENDER_NO_SANDBOX=1`, dann rendert es mit dem vorhandenen Chrome. Gemessen am 25.12.2026 (4 Kerne): ein Einzelbild 5 bis 20 s, volle Qualität 0,34 Bilder/s je Prozess, vier Prozesse zugleich zusammen ca. 1,1 Bilder/s. Ein Film von 6 Minuten braucht so rund 3 Stunden reines Rendern; auf mehrere Chats verteilt geht es schneller.
 3. Liegt es nicht da: Es liegt in Alis Google Drive im Ordner **„Anime_Stil_Paket“** als `anime_tusche_plus_v2.zip` (ca. 109 MB). Der Drive-Zugriff lädt nur Dateien bis 10 MB. Ali nicht bitten, etwas am PC zu tun (`references/alis-zusatzregeln.md`, Abschnitt 5). Weg ohne PC: die Umgebung für `drive.google.com` und `drive.usercontent.google.com` freigeben lassen, Ali fragen, ob die ZIP für „jeder mit dem Link“ lesbar sein darf, dann direkt laden, entpacken und den Code (ohne Videos) ins Repository legen, damit er in jeder späteren Sitzung da ist.
 4. **Den Zeichner, die Figuren oder den Film-Motor nicht aus dem Gedächtnis oder aus den Heften nachbauen.** Das ergäbe einen zweiten, abweichenden Stil neben Alis echten Filmen. Bis das Paket da ist, nur die Schritte machen, die keinen Code brauchen: Skript, Bauplan, Stimmen-Blöcke, Geräuschliste, Titel, Thumbnail-Idee.
 

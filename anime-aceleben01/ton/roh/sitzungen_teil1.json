@@ -1,0 +1,181 @@
+{
+ "flow_id": "4OgDccMVH9iRzPToxN7I",
+ "aufnahmen": [
+  {
+   "id": "01-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "2AB6EOxgtcAltqnn1eS1",
+   "skript_text": "[curious] Du bist zehn Jahre alt und stellst jedem Fremden dieselbe Frage. [pause] [serious] Die Männer lachen. [pause] [angry] Du schlägst zu, jedes Mal.",
+   "sende_text": "[curious] Du bist zehn Jahre alt und stellst jedem Fremden dieselbe Frage. [pause] [serious] Die Männer lachen. [pause] [angry] Du schlägst zu, jedes Mal."
+  },
+  {
+   "id": "02-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "0I785J7aIt0pPW5Bxyhc",
+   "skript_text": "[dramatically] Denn dieser Sohn bist du. [serious] Dein Vater ist Gol D. Roger, der Piratenkönig. [sad] Er stirbt, bevor du geboren wirst. [nervous] Die Marine sucht sein Kind auf jeder Insel.",
+   "sende_text": "[dramatically] Denn dieser Sohn bist du. [serious] Dein Vater ist Gol /diː/ /ˈʁɔdʒɐ/, der Piratenkönig. [sad] Er stirbt, bevor du geboren wirst. [nervous] Die Marine sucht sein Kind auf jeder Insel."
+  },
+  {
+   "id": "03-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "ypYJHKzrp4fyZPqXeprs",
+   "skript_text": "[softly] Deine Mutter trägt dich zwanzig Monate im Bauch, damit dich niemand findet. [sad] Sie bringt dich zur Welt, gibt dir ihren Namen und stirbt. [serious] Du heißt Portgas D. Ace. [whispers] Merk dir das.",
+   "sende_text": "[softly] Deine Mutter trägt dich zwanzig Monate im Bauch, damit dich niemand findet. [sad] Sie bringt dich zur Welt, gibt dir ihren Namen und stirbt. [serious] Du heißt Portgas /diː/ /eɪs/. [whispers] Merk dir das."
+  },
+  {
+   "id": "04-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "ubim10abFQ0a0l5yeT9x",
+   "skript_text": "[serious] Ein Marine-Held namens Garp versteckt dich bei Räubern in den Bergen. [excited] Du wächst wild auf, zwischen Müll, Wölfen und Dieben. [softly] Eines Abends fragst du Garp, ob du überhaupt hättest geboren werden sollen. [pause] [softly] Du verstehst die Antwort nicht. [whispers] Merk dir das.",
+   "sende_text": "[serious] Ein Marine-Held namens Garp versteckt dich bei Räubern in den Bergen. [excited] Du wächst wild auf, zwischen Müll, Wölfen und Dieben. [softly] Eines Abends fragst du Garp, ob du überhaupt hättest geboren werden sollen. [pause] [softly] Du verstehst die Antwort nicht. [whispers] Merk dir das."
+  },
+  {
+   "id": "05-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "ZVy90M8HjVBBxaWeeRTW",
+   "skript_text": "[warmly] Dein einziger Freund heißt Sabo. [mischievously] Zusammen stehlt ihr Geld für ein Piratenschiff und versteckt es in einem Baum. [curious] Dann bringt Garp einen kleinen Jungen mit Strohhut auf den Berg. [happy] Er heißt Ruffy und läuft dir jeden Tag hinterher. [angry] Du spuckst ihn an und hängst ihn im Wald ab. [surprised] Drei Monate lang gibt er nicht auf.",
+   "sende_text": "[warmly] Dein einziger Freund heißt Sabo. [mischievously] Zusammen stehlt ihr Geld für ein Piratenschiff und versteckt es in einem Baum. [curious] Dann bringt Garp einen kleinen Jungen mit Strohhut auf den Berg. [happy] Er heißt Ruffy und läuft dir jeden Tag hinterher. [angry] Du spuckst ihn an und hängst ihn im Wald ab. [surprised] Drei Monate lang gibt er nicht auf."
+  },
+  {
+   "id": "06-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "Tq8ivg4c0fHOgjtaKWOT",
+   "skript_text": "[nervous] Dann schnappen ihn Piraten und wollen wissen, wo euer Schatz liegt. [serious] Ruffy sagt kein Wort. [curious] Ihr holt ihn raus, und du fragst ihn, warum er nicht geredet hat. [pause] [warmly] In diesem Moment hast du einen kleinen Bruder.",
+   "sende_text": "[nervous] Dann schnappen ihn Piraten und wollen wissen, wo euer Schatz liegt. [serious] Ruffy sagt kein Wort. [curious] Ihr holt ihn raus, und du fragst ihn, warum er nicht geredet hat. [pause] [warmly] In diesem Moment hast du einen kleinen Bruder."
+  },
+  {
+   "id": "07-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "b3tRt8wxvmtT20oumEIb",
+   "skript_text": "[mischievously] Du klaust eine Flasche Sake und drei Schalen. [pause] [happy] Ihr stoßt an, und ab jetzt seid ihr drei. [serious] Doch Sabo ist der Sohn von Adligen, und sein Vater holt ihn zurück.",
+   "sende_text": "[mischievously] Du klaust eine Flasche Sake und drei Schalen. [pause] [happy] Ihr stoßt an, und ab jetzt seid ihr drei. [serious] Doch Sabo ist der Sohn von Adligen, und sein Vater holt ihn zurück."
+  },
+  {
+   "id": "08-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "9yJrL4iJHhlIwG6u5lOG",
+   "skript_text": "[nervous] Kurz darauf brennt der Müllberg, und du rennst nicht weg. [shocked] Du schreist die Piraten an, und sie fallen um, ohne dass du sie berührst. [curious] Du weißt nicht, was das war.",
+   "sende_text": "[nervous] Kurz darauf brennt der Müllberg, und du rennst nicht weg. [shocked] Du schreist die Piraten an, und sie fallen um, ohne dass du sie berührst. [curious] Du weißt nicht, was das war."
+  },
+  {
+   "id": "09-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "uDrrKrj5tDWoPIVMhkST",
+   "skript_text": "[excited] Sabo flieht allein aufs Meer, mit seiner eigenen Piratenflagge. [shocked] Ein Schiff der Weltadligen schießt sein Boot in Stücke. [sad] Für dich ist Sabo tot. [whispers] Merk dir das.",
+   "sende_text": "[excited] Sabo flieht allein aufs Meer, mit seiner eigenen Piratenflagge. [shocked] Ein Schiff der Weltadligen schießt sein Boot in Stücke. [sad] Für dich ist Sabo tot. [whispers] Merk dir das."
+  },
+  {
+   "id": "10-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "yonRiXnXMjeDJLabkhOy",
+   "skript_text": "[sad] Ruffy weint tagelang. [serious] Du stellst dich vor ihn und versprichst ihm etwas. [pause] [whispers] Merk dir auch das. [excited] Mit siebzehn stichst du in See. [dramatically] Du willst einen Namen, der lauter ist als der deines Vaters.",
+   "sende_text": "[sad] Ruffy weint tagelang. [serious] Du stellst dich vor ihn und versprichst ihm etwas. [pause] [whispers] Merk dir auch das. [excited] Mit siebzehn stichst du in See. [dramatically] Du willst einen Namen, der lauter ist als der deines Vaters."
+  },
+  {
+   "id": "01-R2",
+   "sprecher": "Ace Kind",
+   "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+   "voice_name": "Lotte - Cheeky and Spirited",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "BGYNapVtuAKkHvbrGloo",
+   "skript_text": "[serious] Was wäre, wenn der Piratenkönig einen Sohn hätte?",
+   "sende_text": "[serious] Was wäre, wenn der Piratenkönig einen Sohn hätte?"
+  },
+  {
+   "id": "07-R30",
+   "sprecher": "Ace Kind",
+   "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+   "voice_name": "Lotte - Cheeky and Spirited",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "ihENCvmYEdLXv4yR43Ai",
+   "skript_text": "[excited] Wer zusammen trinkt, wird zu Brüdern.",
+   "sende_text": "[excited] Wer zusammen trinkt, wird zu Brüdern."
+  },
+  {
+   "id": "10-R41",
+   "sprecher": "Ace Kind",
+   "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+   "voice_name": "Lotte - Cheeky and Spirited",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "B38MgxsKq6lEilr1XfVn",
+   "skript_text": "[serious] Ich werde nicht sterben. Ich kann so einen schwachen Bruder nicht allein lassen.",
+   "sende_text": "[serious] Ich werde nicht sterben. Ich kann so einen schwachen Bruder nicht allein lassen."
+  },
+  {
+   "id": "01-R4",
+   "sprecher": "Mann",
+   "voice_id": "LvlM6UD7pLIgPGDeuuxU",
+   "voice_name": "Kalle - Raspy & Energetic",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "Nbfvf2gSQU740J7ekG5S",
+   "skript_text": "[sarcastic] Der dürfte gar nicht leben!",
+   "sende_text": "[sarcastic] Der dürfte gar nicht leben!"
+  },
+  {
+   "id": "04-R16",
+   "sprecher": "Garp",
+   "voice_id": "5KvpaGteYkNayiswuX2h",
+   "voice_name": "Wayne Steele",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "oJlD7aNcarhkA47koX94",
+   "skript_text": "[serious] Das weißt du erst, wenn du gelebt hast.",
+   "sende_text": "[serious] Das weißt du erst, wenn du gelebt hast."
+  },
+  {
+   "id": "06-R27",
+   "sprecher": "Ruffy Kind",
+   "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+   "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "cToXyU19DkGLKdp4zf7A",
+   "skript_text": "[sad] [trembling voice] Allein sein ist schlimmer als Schmerzen.",
+   "sende_text": "[sad] [trembling voice] Allein sein ist schlimmer als Schmerzen."
+  }
+ ]
+}
