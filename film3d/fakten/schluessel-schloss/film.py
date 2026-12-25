@@ -33,8 +33,8 @@ def MM(n):
     if n == 'silber': return _streifen(mat(n, '#cfd5dc', .27, .62, relief=.10, korn=26, lack=.35), (.1, 1, 1))
     if n == 'schluesselstahl': return _streifen(mat(n, '#a9b1ba', .3, .85, relief=.14, korn=26, lack=.2), (.1, 1, 1))
     if n == 'bundstahl': return _streifen(mat(n, '#7d858f', .34, .9, relief=.14, korn=26), (.1, 1, 1))
-    if n == 'rot': return _streifen(mat(n, '#e3202a', .27, .45, relief=.08, korn=26, lack=.7), (.1, 1, 1))
-    if n == 'gruen': return _streifen(mat(n, '#17b04a', .27, .45, relief=.08, korn=26, lack=.7), (.1, 1, 1))
+    if n == 'rot': return _streifen(mat(n, '#e3202a', .34, .55, relief=.30, korn=30, lack=.5), (.1, 1, 1))
+    if n == 'gruen': return _streifen(mat(n, '#17b04a', .34, .55, relief=.30, korn=30, lack=.5), (.1, 1, 1))
     if n.startswith('linie_') and n not in kern._M:       # light only, no reflections: keeps its colour
         m = mat(n, dict(linie_gruen='#08e03c', linie_rot='#ff0d08')[n], .9, leucht=1.15); next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value = (0, 0, 0, 1); return m
     if n == 'linie_gruen': return mat(n, '#12e048', leucht=1.5)
@@ -170,7 +170,7 @@ def s4(t):                            # six pairs hold the core, each on a sprin
         o.location.z = -RK; an(o, fh+i); 
     kamera([(1, (-1.4, -8.2, .55), (1.05, 0, -1.12)), (t.N, (2.3, -9.3, .1), (1.52, 0, -1.30))], 62)
 def s5(t):                            # the brass pins come out: different lengths
-    licht(); g, k, p, _ = laengs(); p.fahrt(t.N, lambda f: 0, None); fv = t.wort('verschieden'); a = 2
+    licht(); g, k, p, _ = laengs(bart=False); p.fahrt(t.N, lambda f: 0, None); fv = t.wort('verschieden'); a = 2
     for i in range(6):
         o = p.k[i]; o.animation_data_clear(); z0 = ANSCHLAG; q = (PX[i]-1.5)*1.04+1.5; g_ = 1.08; z1 = -.95+LANG[i]*g_; h = fv+i*2     # out together, tips level; then all stand on one line and the lengths show
         key(o, 'location', [(1, (PX[i], -.05, z0)), (a+10, (q, -1.3, z0)), (fv-7, (q, -1.5, z0-.02)), (fv, (q, -1.5, z1)), (h+1, (q, -1.5, z1)), (h+4, (q, -1.62, z1+.13)), (h+8, (q, -1.5, z1)), (t.N, (q, -1.5, z1))]); key(o, 'scale', [(1, (1, 1, 1)), (a+10, (g_,)*3)])
@@ -243,7 +243,7 @@ def s10(t):                           # mortise lock, open side: the cam nose pu
     kamera([(1, (5.2, -32, 6.0), (3.0, 0, -.6)), (fg, (3.6, -30, 5.2), (2.8, 0, -.5)), (t.N, (.6, -27, 4.2), (2.1, 0, -.3))], 62)
 def s11(t):                           # field of keys, rows flip up from the front to the back
     studio(s=16, mitte=(0, 6, 1), key=.8); f0 = t.wort('Zehntausende'); rng = random.Random(4)
-    boden = box((400, 700, .2), (0, 250, -.1), mat('boden', '#5cb3e8', .5, lack=.2), r=0); V = []
+    boden = box((400, 700, .2), (0, 250, -.1), mat('boden', '#5cb3e8', .85), r=0); V = []
     from mathutils import Matrix
     def steh(o): o.data.transform(Matrix.Translation((0, 0, 2.86)) @ Matrix.Rotation(-math.pi/2, 4, 'Y')); return o
     for i in range(12):
@@ -253,13 +253,13 @@ def s11(t):                           # field of keys, rows flip up from the fro
         o = steh(schluessel(K, 'silber', i % 3)); V.append(o.data); bpy.data.objects.remove(o)
     g = steh(schluessel(RICHTIG, 'gruen')); key(g, 'rotation_euler', [(1, (0, 0, .75)), (f0, (0, 0, -.05)), (t.N, (0, 0, .12))]); 
     for r_ in range(74):
-        e = bpy.data.objects.new('reihe', None); bpy.context.scene.collection.objects.link(e); y = r_*2.5+(2.5 if r_ else 0); n = 5+int(r_*.62)
+        e = bpy.data.objects.new('reihe', None); bpy.context.scene.collection.objects.link(e); y = r_*2.5+(2.5 if r_ else 0); n = 12+int(r_*.5)
         for c in range(-n, n+1):
             if r_ == 0 and c == 0: continue
             o = bpy.data.objects.new('k', rng.choice(V)); bpy.context.scene.collection.objects.link(o); o.parent = e; o.location = (c*3.1+(1.55 if r_ % 2 else 0), rng.uniform(-.1, .1), 0); o.rotation_euler.z = rng.uniform(-.16, .16)
         e.location = (0, y if r_ else 0, .13); fa = 2+r_*8 if r_ < 4 else f0-7+(r_-4)*1.15 if r_ < 16 else f0+6.8+(r_-16)*.5
         key(e, 'rotation_euler', [(1, (-math.pi/2, 0, 0)), (max(2, fa), (-math.pi/2, 0, 0)), (max(2, fa)+9, (0, 0, 0))], 'federnd')
-    kamera([(1, (1.6, -13.2, 8.8), (0, 0, 2.0)), (f0-3, (.8, -13.5, 10.0), (0, .6, 1.3)), (t.N-8, (0, -27, 31), (0, 2.6, 0)), (t.N, (0, -28, 32.5), (0, 2.7, 0))], 60)
+    kamera([(1, (1.6, -13.2, 8.8), (0, 0, 2.0)), (f0-3, (.8, -13.5, 10.0), (0, .6, 1.3)), (t.N-6, (0, -35, 45), (0, 9, 0), 42), (t.N, (0, -36, 47), (0, 9.3, 0), 42)], 60)
 # ================================================================= door scenes (metres)
 SCHLOSS = Vector((0, -.010, 1.05))
 def tuer(nah=True):
