@@ -36,15 +36,19 @@ def _druck(feld=None):
     if feld:
         from PIL import Image, ImageDraw, ImageFont; I = Image.fromarray(im.clip(0, 255).astype('u1')); d = ImageDraw.Draw(I); d.rounded_rectangle([250*k, 985*k, 750*k, 1205*k], 34*k, fill=(255, 255, 255), outline=(226, 35, 26), width=8*k); d.text((500*k, 1093*k), feld, font=ImageFont.truetype(FONT, 142*k), fill=(25, 25, 28), anchor='mm'); im = np.array(I).astype('f4')
     cv2.imwrite(p, im[..., ::-1].clip(0, 255).astype('u1')); return p
+def _knitter():
+    """height map of the fine creases (facets of a warped point pattern), as a picture because it renders much faster than nodes"""
+    import cv2; from scipy.spatial import cKDTree; from scipy.ndimage import gaussian_filter; p = F.C+'/knitter.png'
+    if os.path.exists(p): return p
+    g = np.random.default_rng(2); w, h = 1000, 1500; y, x = np.mgrid[0:h, 0:w]/500.; n = [gaussian_filter(g.normal(0, 1, (h, w)), 60) for _ in range(2)]; n = [q/q.std()*.05 for q in n]; P = g.uniform((-.3, -.3), (2.3, 3.3), (90, 2)); d = cKDTree(P).query(np.stack([x+n[0], y+n[1]], -1).reshape(-1, 2))[0].reshape(h, w); d = gaussian_filter(d, 5); cv2.imwrite(p, (d/d.max()*65535).astype('u2')); return p
 def folienmat(innen=False, druck=True, name=None, feld=None):
     """outside: glossy printed film; inside: aluminium. Fine creases, ribs of the crimped seams (from uv)"""
     n_ = name or f'folie{innen}{druck}{feld}'
     if n_ in kern._M: return kern._M[n_]
     m = mat(n_, '#ffd800' if not innen else '#dfe4ea', .27 if not innen else .24, 0. if not innen else 1., lack=.6 if not innen else 0.); nt = m.node_tree; N = nt.nodes; L = nt.links.new; p = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); uv = N.new('ShaderNodeUVMap'); uv.uv_map = 'uv'
     if druck and not innen: im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(_druck(feld)); L(uv.outputs[0], im.inputs[0]); L(im.outputs[0], p.inputs['Base Color'])
-    mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (2, 3, 1); L(uv.outputs[0], mp.inputs[0]); vo = N.new('ShaderNodeTexVoronoi'); vo.feature = 'SMOOTH_F1'; vo.inputs['Scale'].default_value = 3.2; no = N.new('ShaderNodeTexNoise'); no.inputs['Scale'].default_value = 2.; mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[0].default_value = .25
-    L(mp.outputs[0], no.inputs['Vector']); L(mp.outputs[0], mx.inputs[6]); L(no.outputs['Color'], mx.inputs[7]); L(mx.outputs[2], vo.inputs['Vector'])
-    b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .30 if innen else .16; b.inputs['Distance'].default_value = .05; L(vo.outputs['Distance'], b.inputs['Height'])
+    kn = N.new('ShaderNodeTexImage'); kn.image = bpy.data.images.load(_knitter()); kn.image.colorspace_settings.name = 'Non-Color'; L(uv.outputs[0], kn.inputs[0])
+    b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .30 if innen else .16; b.inputs['Distance'].default_value = .05; L(kn.outputs[0], b.inputs['Height'])
     sp = N.new('ShaderNodeSeparateXYZ'); L(uv.outputs[0], sp.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 2*pi*34; L(sp.outputs[0], mu.inputs[0]); si = N.new('ShaderNodeMath'); si.operation = 'SINE'; L(mu.outputs[0], si.inputs[0])
     ab = N.new('ShaderNodeMath'); ab.operation = 'PINGPONG'; ab.inputs[1].default_value = .5; L(sp.outputs[1], ab.inputs[0]); lt = N.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = F.SAUM/F.H; L(ab.outputs[0], lt.inputs[0]); m2 = N.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; L(si.outputs[0], m2.inputs[0]); L(lt.outputs[0], m2.inputs[1])
     b2 = N.new('ShaderNodeBump'); b2.inputs['Strength'].default_value = .9; b2.inputs['Distance'].default_value = .012; L(m2.outputs[0], b2.inputs['Height']); L(b.outputs[0], b2.inputs['Normal']); L(b2.outputs[0], p.inputs['Normal']); L(b.outputs[0], p.inputs['Coat Normal']); return m
@@ -103,7 +107,7 @@ def chipnetz(seed, r=.225, name=None, m=None, nr=26, nw=96):
 def chipmat(name='chip', alt=False, glanz=.45):
     if name in kern._M: return kern._M[name]
     m = mat(name, '#f7b733', .38, sss=0., lack=glanz); nt = m.node_tree; N = nt.nodes; L = nt.links.new; p = next(q for q in N if q.type == 'BSDF_PRINCIPLED'); tc = N.new('ShaderNodeTexCoord'); oi = N.new('ShaderNodeObjectInfo'); at = N.new('ShaderNodeAttribute'); at.attribute_name = 'rad'
-    def noise(sc, det=4): n = N.new('ShaderNodeTexNoise'); n.noise_dimensions = '4D'; n.inputs['Scale'].default_value = sc; n.inputs['Detail'].default_value = det; L(tc.outputs['Object'], n.inputs['Vector']); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 30; L(oi.outputs['Random'], mu.inputs[0]); L(mu.outputs[0], n.inputs['W']); return n
+    def noise(sc, det=1.5): n = N.new('ShaderNodeTexNoise'); n.noise_dimensions = '4D'; n.inputs['Scale'].default_value = sc; n.inputs['Detail'].default_value = det; L(tc.outputs['Object'], n.inputs['Vector']); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 30; L(oi.outputs['Random'], mu.inputs[0]); L(mu.outputs[0], n.inputs['W']); return n
     def math_(op, a, b): q = N.new('ShaderNodeMath'); q.operation = op; [L(v, q.inputs[i]) if hasattr(v, 'links') else setattr(q.inputs[i], 'default_value', v) for i, v in enumerate((a, b))]; return q.outputs[0]
     n1 = noise(9); r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = .30; e[0].color = (*rgb('#ffe898'), 1); e[1].position = .72; e[1].color = (*rgb('#f2b03c'), 1); q = e.new(.5); q.color = (*rgb('#ffd662'), 1); L(n1.outputs[0], r.inputs[0])
     bl = N.new('ShaderNodeAttribute'); bl.attribute_name = 'blase'; kante = math_('MAXIMUM', math_('MULTIPLY', math_('POWER', at.outputs['Fac'], 9.), math_('MULTIPLY', noise(14).outputs[0], 1.3)), math_('MULTIPLY', bl.outputs['Fac'], .42)); mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; L(kante, mx.inputs[0]); L(r.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*rgb('#b5601a'), 1); hs = N.new('ShaderNodeHueSaturation'); L(mx.outputs[2], hs.inputs['Color']); L(math_('ADD', math_('MULTIPLY', oi.outputs['Random'], .25), .88), hs.inputs['Value']); hs.inputs['Saturation'].default_value = 1.05; farbe = hs.outputs[0]
@@ -111,7 +115,7 @@ def chipmat(name='chip', alt=False, glanz=.45):
         v = N.new('ShaderNodeValue'); v.name = 'alt'; v.outputs[0].default_value = 0.; w = math_('ADD', math_('MULTIPLY', math_('SUBTRACT', 1., at.outputs['Fac']), 1.), math_('MULTIPLY', noise(7).outputs[0], .7)); k = N.new('ShaderNodeMapRange'); k.interpolation_type = 'SMOOTHSTEP'; L(math_('SUBTRACT', math_('MULTIPLY', v.outputs[0], 2.0), w), k.inputs[0]); k.inputs[1].default_value = -.25; k.inputs[2].default_value = .12
         d = N.new('ShaderNodeValToRGB'); d.color_ramp.elements[0].color = (*rgb('#a08a5c'), 1); d.color_ramp.elements[0].position = .35; d.color_ramp.elements[1].color = (*rgb('#74603f'), 1); d.color_ramp.elements[1].position = .65; L(noise(12).outputs[0], d.inputs[0]); m3 = N.new('ShaderNodeMix'); m3.data_type = 'RGBA'; L(k.outputs[0], m3.inputs[0]); L(farbe, m3.inputs[6]); L(d.outputs[0], m3.inputs[7]); farbe = m3.outputs[2]
         g_ = N.new('ShaderNodeValue'); g_.name = 'glanz'; g_.outputs[0].default_value = 1.; L(math_('MULTIPLY', g_.outputs[0], glanz), p.inputs['Coat Weight']); L(math_('SUBTRACT', .85, math_('MULTIPLY', g_.outputs[0], .5)), p.inputs['Roughness'])
-    L(farbe, p.inputs['Base Color']); b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .5; b.inputs['Distance'].default_value = .02; n3 = noise(30, 8); L(n3.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
+    L(farbe, p.inputs['Base Color']); b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .5; b.inputs['Distance'].default_value = .02; n3 = noise(34, 3); L(n3.outputs[0], b.inputs['Height']); L(b.outputs[0], p.inputs['Normal'])
     L(farbe, p.inputs['Emission Color']); p.inputs['Emission Strength'].default_value = .06; return m
 SORTEN = 6
 def chips(T, s=1., m=None, eltern=None, name='c'):
@@ -272,7 +276,7 @@ def haende(o=(0, 0, 0)):
     import props_hand as ph; G = []
     for s in (-1, 1):
         vor = set(bpy.data.objects); x = lambda q: s*q
-        ph.hand({1: (x(.0790), -.0085, .2620), 2: (x(.0700), .0140, .2560), 3: (x(.0690), .0155, .2370), 4: (x(.0715), .0190, .2180), 5: (x(.0770), .0220, .2010)}, (x(.1480), -.030, .176), (x(-.45), .34, .60), (x(-.62), -.78, .10), side='L' if s < 0 else 'R', who='frau', sleeve='#e2574c', arm=.20, skin_kw=dict(res=1024))
+        ph.hand({1: (x(.0790), -.0085, .2620), 2: (x(.0700), .0140, .2560), 3: (x(.0690), .0155, .2370), 4: (x(.0715), .0190, .2180), 5: (x(.0770), .0220, .2010)}, (x(.1480), -.030, .176), (x(-.45), .34, .60), (x(-.62), -.78, .10), side='L' if s < 0 else 'R', who='frau', sleeve='#e2574c', arm=.20, skin_kw=dict(res=1024, subdiv=1))
         neu = [q for q in bpy.data.objects if q not in vor and q.parent is None and q.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]; G.append(gruppe(neu, name=f'hand{s}'))
     return G
 def tuete_in_haenden(t, fr, n_auf=16, voll=False, k0=(0, -.60, .46)):
