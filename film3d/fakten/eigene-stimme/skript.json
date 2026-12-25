@@ -297,7 +297,7 @@
    "text": "Die Stimme aus dem Handy ertragen alle anderen seit Jahren.",
    "ort": "helles Wohnzimmer, einfache helle Wand, Sofa",
    "bild": "Lena wie in Einstellung eins auf dem Sofa mit Handy. Neben ihr sitzt Jonas mit gelassenem, leicht müdem Blick.",
-   "bewegung": "Auf 'Handy' kommen wieder blaue Ringe aus dem Gerät. Auf 'ertragen' nickt Jonas langsam und legt ihr tröstend die Hand auf die Schulter. Auf 'Jahren' hebt sie das Handy wieder ans Ohr, gleiche Haltung wie im ersten Bild (Schleife).",
+   "bewegung": "Auf 'Handy' kommen wieder blaue Ringe aus dem Gerät. Auf 'ertragen' nickt Jonas langsam und schaut trocken in die Kamera. Auf 'Jahren' hebt sie das Handy wieder ans Ohr, gleiche Haltung wie im ersten Bild (Schleife).",
    "kamera": "Von Jonas zu Lena, Endausschnitt gleich dem ersten",
    "sfx": [
     {
@@ -305,12 +305,6 @@
      "wort": 4,
      "sekunden": 0.6,
      "prompt": "phone message ping"
-    },
-    {
-     "name": "dumpf_weich",
-     "wort": 5,
-     "sekunden": 0.3,
-     "prompt": "gentle pat on a shoulder"
     }
    ]
   }
