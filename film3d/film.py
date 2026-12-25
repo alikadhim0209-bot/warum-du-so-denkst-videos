@@ -28,6 +28,7 @@ def build_set(s):
     m = importlib.import_module('set_'+s['set']); import inspect; k = {}
     if 'door' in inspect.signature(m.build).parameters: k['door'] = s.get('door') or 'zu'
     if s.get('wandbild') and 'wandbild' in inspect.signature(m.build).parameters: k['wandbild'] = s['wandbild']      # set 'cafe': wall with one print beside table 1
+    if s.get('ware') and 'ware' in inspect.signature(m.build).parameters: k['ware'] = s['ware']      # set 'altstadt': what lies on the stall
     scr = s.get('screen')
     if scr and 'screen' in inspect.signature(m.build).parameters: import adapt; k['screen'] = adapt.gfx(scr)
     if s.get('names') and 'name' in inspect.signature(m.build).parameters: k['name'], k['name2'] = s['names']      # door plates of the set 'flur'
@@ -84,7 +85,7 @@ def solve_cam(s, S):
 def cam_obj(c, extra=1.10):
     """The frame is rendered a bit wider (extra) so that the 2D move has room."""
     import common; loc, T, lens, fs, foc = c; o = common.camera(loc, T, lens/extra, fs); n = o.rotation_euler.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); o.data.dof.focus_distance = max(.2, (foc-loc).dot(n)-.02); return o
-def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['wandbild']] if s.get('wandbild') else [])+([s['schulter']] if s.get('schulter') else []), sort_keys=True).encode()).hexdigest()[:12]
+def key_of(s): return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), s.get('screen'), s['type'], s.get('cam'), s.get('partner'), s.get('focus'), s.get('size'), s.get('angle'), s.get('height'), [(a['key'], a['mark']) for a in s.get('actors', [])]]+([s['names']] if s.get('names') else [])+([s['kamera']] if s.get('kamera') else [])+[a['shift'] for a in s.get('actors', []) if a.get('shift')]+([s['dinge']] if s.get('dinge') else [])+([s['wandbild']] if s.get('wandbild') else [])+([s['schulter']] if s.get('schulter') else [])+([s['ware']] if s.get('ware') else []), sort_keys=True).encode()).hexdigest()[:12]
 def pano_key(s):
     f = next((a for a in s.get('actors', []) if a['key'] == s.get('focus')), None); return hashlib.md5(json.dumps([s['set'], s['variant'], s.get('door'), f and f['mark']]).encode()).hexdigest()[:10]
 def post_off(sc):
