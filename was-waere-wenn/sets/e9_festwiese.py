@@ -347,7 +347,13 @@ def liegend():
 LI = neu(liegend)
 
 
-def zustand(tuer_='zu', haus_=True, liegt=False):
+_WIRFT = {o.name: o.visible_shadow for o in HR + MZ + MA + IN}
+
+
+def zustand(tuer_='zu', haus_=True, liegt=False, wirft=True):
+    """wirft=False: das Haeuschen wirft keinen Schlagschatten (Fahrten quer ueber die Wiese: dort darf es keinen Schatten zum Verstecken geben)"""
+    for o in HR + MZ + MA + IN:
+        o.visible_shadow = _WIRFT[o.name] and wirft
     zeigen(HR + (MZ if tuer_ == 'zu' else MA + IN), haus_)
     zeigen(MA + IN if tuer_ == 'zu' else MZ, False)
     zeigen(LI, liegt)
