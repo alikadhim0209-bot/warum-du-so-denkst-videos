@@ -19,7 +19,7 @@ module.exports = (S, T) => {
   P.reg('c19_teller', (c, o, t) => { shape(c, smooth([[-84, -6], [0, -15], [84, -6], [52, 6], [-52, 6]]), '#ffffff', { lw: 7, shW: 6 }); c.translate(0, -48);
     for (let i = 0; i < 4; i++) { const u = (t * .5 + i / 4) % 1; c.save(); c.globalAlpha *= Math.sin(u * Math.PI) * .6; c.fillStyle = 'rgb(70,64,84)'; c.beginPath(); c.ellipse(6 - u * 58 + Math.sin(t * 1.7 + i * 2) * 7, -44 - u * 62, 9 + 13 * u, 9 + 12 * u, 0, 0, 7); c.fill(); c.restore(); }   // niedrig und nach links: nicht vor Schild und Kochloeffel
     P.draw(c, 'e9_waffel', { rauch: 0 }, t); });
-  const tisch = (k, kipp = 0) => { k.prop('c19_schuessel', { welt: [-5.4, 5.98, TZ], kipp, schatten: 0 }); k.prop('c19_teller', { welt: [-5.98, 5.86, TZ], s: 1.12, schatten: 0 }); if (kipp === 1) k.prop('e9_loeffel', { welt: [-6.25, 6.08, TZ + .02], s: 1.5, schatten: 0 }); };
+  const tisch = (k, kipp = 0, abgelegt = kipp === 1) => { k.prop('c19_schuessel', { welt: [-5.4, 5.98, TZ], kipp, schatten: 0 }); k.prop('c19_teller', { welt: [-5.98, 5.86, TZ], s: 1.12, schatten: 0 }); if (abgelegt) k.prop('e9_loeffel', { welt: [-6.25, 6.08, TZ + .02], s: 1.5, schatten: 0 }); };
   const unten = k => { k.prop('c19_teigfleck', { welt: [-4.95, 5.85, .4], breit: .1 }); k.prop('e9_schuerze', { welt: [-5.8, 6.0, .4], breit: .3 }); };
   // der Euro steckt halb im Gras; sein Schatten ist die Pointe von Z8 und faellt wie alle nach links hinten (von Hand, der gerechnete ist bei so kleinen Dingen kaum zu sehen)
   P.reg('c19_euro', (c, o, t) => { c.save(); c.rotate(.06); c.globalAlpha *= .62; c.fillStyle = 'rgb(6,40,36)'; c.beginPath(); c.moveTo(16, -4); c.bezierCurveTo(-20, -26, -60, -34, -104, -30); c.bezierCurveTo(-150, -26, -150, 4, -104, 8); c.bezierCurveTo(-60, 12, -20, 12, 16, 6); c.closePath(); c.fill(); c.restore(); c.translate(0, -24); P.draw(c, 'e9_muenze', { s2: 1.6 }, t); });
@@ -79,7 +79,7 @@ module.exports = (S, T) => {
   }, { weg: .3, cam: [[0, 960, 590, 1.05], [1.2, 955, 600, 1.09, 'lin']] });
   // 8 Der Loeffel im Teig kippt um
   Z([4, 'Mitten'], 'FW.standnah', k => {
-    const t1 = k.le(4) - .1; k.sfx('plopp', t1 + .42, .3); becker(k, TISCH, -112, { emo: 'annoyed', look: [-.1, .7], pitch: .25, arms: HAELT, hold: LOEFFEL }); tisch(k, k.kf([[.3, 0], [t1 - .1, .22, 'in'], [t1 + .4, 1, 'in']]));
+    const t1 = k.le(4) - .1; k.sfx('plopp', t1 + .42, .3); becker(k, TISCH, -112, { emo: 'annoyed', look: [-.1, .7], pitch: .25, arms: HAELT, hold: LOEFFEL }); tisch(k, k.kf([[.3, 0], [t1 - .1, .22, 'in'], [t1 + .4, 1, 'in']]), false);
   }, { weg: .6, cam: [820, 580, 1.2] });
   // 9 DU bleibt stehen, Finger noch bereit
   Z(5, 'FW.stand', k => {
