@@ -1,0 +1,14 @@
+flock /tmp/ww-schwer1 python3 sets/e7_flur.py --view a --fahrt reihe --final
+flock /tmp/ww-schwer1 python3 sets/e9_bushalt.py --view b --fahrt hinten,prof --final
+flock /tmp/ww-schwer1 python3 sets/e9_festwiese.py --view a --fahrt dach,gegenwiese,haus,kabine,kirche --final
+flock /tmp/ww-schwer1 python3 sets/e9_festwiese.py --view a --fahrt monika,rasen,stand,standnah,stange --final
+flock /tmp/ww-schwer1 python3 sets/e9_festwiese.py --view a --fahrt tuer,volk,wiese,wiesenah,zaun --final
+flock /tmp/ww-schwer1 python3 sets/e9_festwiese.py --view a --fahrt zaunnah --final
+flock /tmp/ww-schwer1 python3 sets/e9_festwiese.py --view a --fahrt tuerauf --final
+flock /tmp/ww-schwer1 python3 sets/e9_schulhof.py --view a --fahrt t_bank,t_banknah,t_aboden --final
+flock /tmp/ww-schwer1 python3 sets/e9_sportnacht.py --view a --fahrt r_du,r_prof,r_tot --final
+flock /tmp/ww-schwer1 python3 sets/e9_sportnacht.py --view a --fahrt r_tot1 --final
+flock /tmp/ww-schwer1 python3 sets/e9_umkleide.py --view a --fahrt d_ballons,d_du,d_ente,d_tot --final
+flock /tmp/ww-schwer1 python3 sets/e9_umkleide.py --view a --fahrt h_du,h_ente,h_tot,h_tuer --final
+flock /tmp/ww-schwer1 python3 sets/flur.py --view a --fahrt n1 --final
+flock /tmp/ww-schwer1 python3 sets/kueche.py --view a --fahrt e2k1,e2k3,e2k7,e2k8 --final

@@ -11,6 +11,7 @@ GEPRUEFTE STANDORTE (mit Testpuppen; x, y, z):
   b_zwei, b_du, b_wiebke, b_seite, b_ente, c_zwei: DU sitzt (-.5, -.55), WIEBKE sitzt (.5, -.55), Sitz z .4, Fuesse z 0; ENTE (0, -.05, 0)
   c_schatten, c_paar, c_gegen (Kapitel 23): DU (-4.6, -1.6, .4), WIEBKE (-3.65, -1.6, .4), beide blick 0. c_kratz, c_kratznah sind ueberholt (DU stuende in Wiebkes Schatten)
 Zifferblatt Kirche: Mitte (14.70, 28.70, 10.35 + Boden, genau in ANKER uhr_kirche), Halbmesser 1.28, zeigt nach (-1, -1), Neigung 0. In b_seite, c_an, c_kratz liegen die Tueren LINKS (Blick nach +x)."""
+_hell = lambda: zustand('zu', wirft=False)   # wiese, wiesenah, gegenwiese, stand, standnah: Haeuschen ohne Schlagschatten im Gras
 _D, _J, _W, _P, _B, _BR = DU, JULE, WIEBKE, PAPA, BECKER, BRANDT
 _zu, _auf, _ohne, _liegt = (lambda: zustand('zu')), (lambda: zustand('auf')), (lambda: zustand('zu', False)), (lambda: zustand('zu', False, True))
 _wiese = [P(_D, -7.0, 3.7, .4), P(_J, -7.0, 2.35, .4), P(_W, 12.25, 5.25, .4)]
@@ -36,12 +37,12 @@ if ANSICHT == 'a':
     F('rasen', (-16.4, 5.4, 2.15), (-14.0, 7.3, .5), 31, None, 0, _zaun[:1], _zu)
     F('kabine', (-17.8, 6.2, 1.85), (-15.6, 11, 1.6), 29, .5, 1, [P(_BR, -15.3, 10.4, .4)], _zu)
     F('kirche', (-10, 4, 2.0), (16, 30, 10.5), 45, None, 0, (), _zu)
-    F('wiese', (-10.4, 2.3, 2.0), (-6.6, 3.2, 1.5), 28, .5, 0, _wiese, _zu)
-    F('wiesenah', (-9.0, 2.6, 1.8), (-6.9, 3.5, 1.55), 32, .25, 0, _wiese, _zu)
-    F('gegenwiese', (-4.0, 1.9, 1.85), (-7.0, 3.4, 1.5), 30, -.4, 1, _wiese, _zu)
+    F('wiese', (-10.4, 2.3, 2.0), (-6.6, 3.2, 1.5), 28, .5, 0, _wiese, _hell)
+    F('wiesenah', (-9.0, 2.6, 1.8), (-6.9, 3.5, 1.55), 32, .25, 0, _wiese, _hell)
+    F('gegenwiese', (-4.0, 1.9, 1.85), (-7.0, 3.4, 1.5), 30, -.4, 1, _wiese, _hell)
     F('stange', (7.6, 1.2, 1.5), (12, 5.2, 2.6), 27, None, 0, [P(_W, 12.25, 5.25, .4)], _zu)
-    F('stand', (-9.6, 4.2, 1.95), (-5.6, 6.0, 1.5), 28, .6, 0, [P(_D, -6.4, 5.0, .4), P(_B, -5.2, 6.95, .4), P(_W, 12.25, 5.25, .4)], _zu)
-    F('standnah', (-7.9, 4.4, 1.75), (-5.8, 6.0, 1.5), 31, .25, 0, [P(_D, -6.4, 5.0, .4), P(_B, -5.2, 6.95, .4)], _zu)
+    F('stand', (-9.6, 4.2, 1.95), (-5.6, 6.0, 1.5), 28, .6, 0, [P(_D, -6.4, 5.0, .4), P(_B, -5.2, 6.95, .4), P(_W, 12.25, 5.25, .4)], _hell)
+    F('standnah', (-7.9, 4.4, 1.75), (-5.8, 6.0, 1.5), 31, .25, 0, [P(_D, -6.4, 5.0, .4), P(_B, -5.2, 6.95, .4)], _hell)
     F('haus', (-2.7, -8.3, 2.25), (.5, .4, 1.1), 26, .8, 0, _volk, _zu)
     F('tuer', (-2.1, -3.2, 1.75), (.1, -.1, .95), 30, .3, 0, [P(_D, .1, -.75, .4)], _zu)
     F('tuerauf', (-2.1, -3.2, 1.75), (.1, -.1, .95), 30, .3, 0, [ente_puppe(.1, .92, .03)], _auf)
