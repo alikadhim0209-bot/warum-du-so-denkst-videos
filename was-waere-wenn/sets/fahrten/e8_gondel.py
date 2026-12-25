@@ -21,8 +21,11 @@ _T = {
     'be': ([((.25, -1.05, 1.24), (-.5, .74, 1.1), 30), ((.16, -1.05, 1.24), (-.5, .74, 1.1), 30)], _ba),      # Teil C: Edda bzw. DU nah auf der Bank
     'bd': ([((-.25, -1.05, 1.28), (.5, .74, 1.18), 30), ((-.16, -1.05, 1.28), (.5, .74, 1.18), 30)], _ba),
     'rand': ([((-1.9, -2.9, 1.25), (.95, -.35, 1.35), 28), ((-1.7, -2.9, 1.25), (.95, -.35, 1.35), 28)], _ra, _aus(VORN_AUS + NACHBAR)),
+    'randnah': ([((.1, -2.75, 1.42), (.86, -.45, 1.34), 31), ((.25, -2.7, 1.42), (.86, -.45, 1.34), 31)], _ra, _aus(VORN_AUS + NACHBAR)),  # Teil D, 22: DU am Rand nah, beide Haende im Bild
+    'nahe': ([((-.1, -1.62, 1.28), (-.6, .66, 1.14), 31), ((-.2, -1.55, 1.28), (-.62, .66, 1.14), 31)], _ba),  # Teil D, 23: EDDA auf der Bank nah
+    'nahd': ([((.02, -1.62, 1.36), (.5, .74, 1.24), 31), ((.12, -1.55, 1.36), (.52, .74, 1.24), 31)], _ba),  # Teil D, 23: DU auf der Bank nah
     'blick': ([((.3, -1.65, 1.62), (1.1, 6, 1.2), 28), ((.42, -1.6, 1.62), (1.2, 6, 1.2), 28)], _ba),
     'turm': ([((0, 1.4, 1.6), (147, 330, -20), 120)], []),
 }
-_N = {'u': 'paar bank be bd', 'w': 'bank', 'n': 'tot paar edda du stange dach boden bank rand', 's': 'tot paar edda du stange dach bank rand', 'b': 'tot bank blick turm'}
+_N = {'u': 'paar bank be bd', 'w': 'bank', 'n': 'tot paar edda du stange dach boden bank rand', 's': 'tot paar edda du stange dach bank rand randnah', 'b': 'tot bank blick turm nahe nahd'}
 F('e8_gondel', {ANSICHT + '_' + k: _T[k] for k in _N[ANSICHT].split()})
