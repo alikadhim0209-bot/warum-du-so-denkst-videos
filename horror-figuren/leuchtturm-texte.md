@@ -1,6 +1,6 @@
 # „Das Logbuch“ – Texte zum Veröffentlichen (Leuchtturm)
 
-Langer Film (9:35). Do 31.12. Teil 1 bis 3 (10, 14, 18 Uhr) auf TikTok, Instagram, YouTube Shorts. Fr 01.01. 10 Uhr der ganze Film auf YouTube (Titelbild `titelbilder/leuchtturm.jpg`) und TikTok. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich.
+Langer Film (9:35). Do 31.12. Teil 1 bis 3 (10, 16, 22 Uhr) auf TikTok, Instagram, YouTube Shorts. Fr 01.01. 10 Uhr der ganze Film auf YouTube (Titelbild `titelbilder/leuchtturm.jpg`) und TikTok. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich.
 
 **Tags (YouTube, alle):** Leuchtturm Horror, Das Logbuch, Leuchtturm Geschichte, Leuchtturmwärter, verfluchtes Buch, Zeitschleife Horror, Horrorgeschichte, Horrorgeschichten deutsch, Gruselgeschichte, Geistergeschichte, Creepypasta deutsch, animierter Horrorfilm, Horror Kurzfilm deutsch, Mystery Geschichte, Dunkle Akte
 
@@ -12,25 +12,25 @@ An jeden ersten Kommentar kommt: „In diesem Film steckt richtig viel Arbeit. M
 #horror #gruselgeschichte #horrorstory #leuchtturm #dunkleakte
 
 TEIL 1. Jette folgt einem Funkspruch zu einem Leuchtturm. Ein Mann lässt sie herein und verschwindet mit ihrem Boot. Dann schlägt sie das Logbuch auf. 😨
-Teil 2 kommt heute um 14 Uhr.
+Teil 2 kommt heute um 16 Uhr.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Kommentar:** Hättest du das Logbuch gelesen oder lieber zugelassen? 😨
 
-## Teil 2 · 31.12. 14 Uhr · `leuchtturm-teil2.mp4`
+## Teil 2 · 31.12. 16 Uhr · `leuchtturm-teil2.mp4`
 **Titel:** Es klopft an der Tür. Aber die Schläge kommen von innen 😱 | TEIL 2
 
 #horror #gruselgeschichte #horrorstory #leuchtturm #dunkleakte
 
 TEIL 2. Im Logbuch steht: 01:30 Nasse Spuren auf der Treppe. 02:00 Es klopft. Jette flieht hinaus in den Sturm, und dann hämmert jemand gegen die Tür. 😨
-Teil 3 kommt heute um 18 Uhr.
+Teil 3 kommt heute um 22 Uhr.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Kommentar:** Draußen der Sturm, drinnen klopft es: Wohin würdest du gehen? 😨
 
-## Teil 3 · 31.12. 18 Uhr · `leuchtturm-teil3.mp4`
+## Teil 3 · 31.12. 22 Uhr · `leuchtturm-teil3.mp4`
 **Titel:** Um vier Uhr kommt der Nächste. Sie muss ihn warnen 😱 | TEIL 3
 
 #horror #gruselgeschichte #horrorstory #leuchtturm #dunkleakte

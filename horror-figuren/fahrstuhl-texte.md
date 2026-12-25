@@ -1,6 +1,6 @@
 # „Drei Personen“ (`fahrstuhl.mp4`): fertig zum Einplanen
 
-Kurzer Film (1:28), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. Sendetermin 01.01., 14 Uhr. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Noch nichts eingeplant oder hochgeladen.
+Kurzer Film (1:28), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. Sendetermin 01.01., 16 Uhr. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Eingeplant am 25.12.
 
 ## Titelbild (zwei Vorschläge)
 1. `titelbilder/fahrstuhl-1.jpg`: Der Mann steht im Spiegel hinter Ben, dazu „WIR SIND NUR ZWEI!“. **Empfehlung**, weil man den Widerspruch auf einen Blick versteht.

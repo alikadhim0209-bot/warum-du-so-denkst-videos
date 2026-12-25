@@ -1,6 +1,6 @@
 # Veröffentlichen: feste Regeln (Nutzer, 24.12., gelten immer)
 
-Kanal in Metricool: **Dunkle.Akte** (`blogId` 8356396), Zeitzone Europe/Berlin. Ziel bis 15.01.: **3 Videos am Tag um 10, 14 und 18 Uhr** (Nutzer, 25.12.), Belegung in `SENDEPLAN.md`. Vor jedem Einplanen in Metricool nachsehen, damit nichts doppelt läuft.
+Kanal in Metricool: **Dunkle.Akte** (`blogId` 8356396), Zeitzone Europe/Berlin. Ziel bis 15.01.: **3 Videos am Tag um 10, 16 und 22 Uhr** (Nutzer, 25.12.; vorher 14 und 18 Uhr), Belegung in `SENDEPLAN.md`. Vor jedem Einplanen in Metricool nachsehen, damit nichts doppelt läuft.
 
 Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Shorts es nicht annehmen, machst du bitte das als teilig, also 3 Teile am besten immer. Dann schreibst du auch Teil 1, 2 und 3. YouTube lädt Longformat hoch mit Thumbnail, aber richtig Clickbait-Thumbnail und richtig geile Titel jedes Mal. Die gute Beschreibung, Tags und alles drum und dran. In der Beschreibung oben Tags, die wichtig sind, bei YouTube Longformat nur. TikTok: wenn das Video passt, 3 Teile plus ein komplettes Video.“ – „Diese Regeln bitte auch für die Zukunft merken, das machst du immer so.“
 

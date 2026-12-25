@@ -1,6 +1,6 @@
 # „Der Fotoautomat“ (`fotoautomat.mp4`): fertig zum Einplanen
 
-Kurzer Film (1:30), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. Sendetermin 1.1. um 18 Uhr. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Noch nichts eingeplant oder hochgeladen.
+Kurzer Film (1:30), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. Sendetermin 1.1. um 22 Uhr. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Eingeplant am 25.12.
 
 ## Titelbild (Bild ohne Text, zwei Vorschläge)
 1. `titelbilder/fotoautomat-1.jpg`: Das Foto, auf dem die Gestalt mit den vier Gesichtern direkt zwischen Jana und Pia steht. **Empfehlung**, weil man sofort versteht, worum es geht.
