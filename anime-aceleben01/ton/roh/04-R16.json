@@ -1,0 +1,56 @@
+{
+ "id": "04-R16",
+ "session_id": "oJlD7aNcarhkA47koX94",
+ "generation_id": "P5cuEZUkOYyQtbN9njKW",
+ "voice_id": "5KvpaGteYkNayiswuX2h",
+ "voice_name": "Helmut - Distinctive and Authentic",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.64,
+ "words": [
+  {
+   "text": "[serious]",
+   "start": 0,
+   "end": 0.064
+  },
+  {
+   "text": "Das",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "weißt",
+   "start": 0.32,
+   "end": 0.533
+  },
+  {
+   "text": "du",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "text": "erst,",
+   "start": 0.72,
+   "end": 1.44
+  },
+  {
+   "text": "wenn",
+   "start": 1.493,
+   "end": 1.6
+  },
+  {
+   "text": "du",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "text": "gelebt",
+   "start": 1.76,
+   "end": 2.08
+  },
+  {
+   "text": "hast.",
+   "start": 2.16,
+   "end": 2.72
+  }
+ ]
+}

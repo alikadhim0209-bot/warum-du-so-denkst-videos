@@ -1,0 +1,186 @@
+{
+ "id": "03-E",
+ "session_id": "ypYJHKzrp4fyZPqXeprs",
+ "generation_id": "WdFgkJqkXCm6OJGWF79b",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 12.64,
+ "words": [
+  {
+   "text": "[softly]",
+   "start": 0,
+   "end": 0.067
+  },
+  {
+   "text": "Deine",
+   "start": 0.08,
+   "end": 0.32
+  },
+  {
+   "text": "Mutter",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "text": "trägt",
+   "start": 0.72,
+   "end": 0.96
+  },
+  {
+   "text": "dich",
+   "start": 1,
+   "end": 1.2
+  },
+  {
+   "text": "zwanzig",
+   "start": 1.28,
+   "end": 1.68
+  },
+  {
+   "text": "Monate",
+   "start": 1.76,
+   "end": 2.16
+  },
+  {
+   "text": "im",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "text": "Bauch,",
+   "start": 2.4,
+   "end": 2.88
+  },
+  {
+   "text": "damit",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "text": "dich",
+   "start": 3.2,
+   "end": 3.36
+  },
+  {
+   "text": "niemand",
+   "start": 3.4,
+   "end": 3.68
+  },
+  {
+   "text": "findet.",
+   "start": 3.8,
+   "end": 4.48
+  },
+  {
+   "text": "[sad]",
+   "start": 4.8,
+   "end": 4.896
+  },
+  {
+   "text": "Sie",
+   "start": 4.928,
+   "end": 4.96
+  },
+  {
+   "text": "bringt",
+   "start": 5,
+   "end": 5.2
+  },
+  {
+   "text": "dich",
+   "start": 5.24,
+   "end": 5.36
+  },
+  {
+   "text": "zur",
+   "start": 5.44,
+   "end": 5.52
+  },
+  {
+   "text": "Welt,",
+   "start": 5.6,
+   "end": 6.4
+  },
+  {
+   "text": "gibt",
+   "start": 6.44,
+   "end": 6.64
+  },
+  {
+   "text": "dir",
+   "start": 6.68,
+   "end": 6.72
+  },
+  {
+   "text": "ihren",
+   "start": 6.76,
+   "end": 7.04
+  },
+  {
+   "text": "Namen",
+   "start": 7.08,
+   "end": 7.44
+  },
+  {
+   "text": "und",
+   "start": 7.84,
+   "end": 8
+  },
+  {
+   "text": "stirbt.",
+   "start": 8.08,
+   "end": 8.8
+  },
+  {
+   "text": "[serious]",
+   "start": 9.04,
+   "end": 9.136
+  },
+  {
+   "text": "Du",
+   "start": 9.168,
+   "end": 9.2
+  },
+  {
+   "text": "heißt",
+   "start": 9.24,
+   "end": 9.6
+  },
+  {
+   "text": "Portgas",
+   "start": 9.84,
+   "end": 10.4
+  },
+  {
+   "text": "/diː/",
+   "start": 10.48,
+   "end": 10.613
+  },
+  {
+   "text": "/eɪs/.",
+   "start": 10.64,
+   "end": 11.12
+  },
+  {
+   "text": "[whispers]",
+   "start": 11.6,
+   "end": 11.664
+  },
+  {
+   "text": "Merk",
+   "start": 11.68,
+   "end": 11.84
+  },
+  {
+   "text": "dir",
+   "start": 11.92,
+   "end": 12
+  },
+  {
+   "text": "das.",
+   "start": 12.08,
+   "end": 12.72
+  }
+ ]
+}

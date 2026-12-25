@@ -1,0 +1,56 @@
+{
+ "id": "01-R2",
+ "session_id": "BGYNapVtuAKkHvbrGloo",
+ "generation_id": "aEd7b4bnFT4EgGpWmdCX",
+ "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+ "voice_name": "Lotte - Cheeky and Spirited",
+ "model_id": "eleven_v4",
+ "duration_secs": 3.76,
+ "words": [
+  {
+   "text": "[serious]",
+   "start": 0,
+   "end": 0.128
+  },
+  {
+   "text": "Was",
+   "start": 0.16,
+   "end": 0.4
+  },
+  {
+   "text": "wäre,",
+   "start": 0.48,
+   "end": 1.12
+  },
+  {
+   "text": "wenn",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "der",
+   "start": 1.36,
+   "end": 1.44
+  },
+  {
+   "text": "Piratenkönig",
+   "start": 1.52,
+   "end": 2.32
+  },
+  {
+   "text": "einen",
+   "start": 2.36,
+   "end": 2.56
+  },
+  {
+   "text": "Sohn",
+   "start": 2.72,
+   "end": 2.96
+  },
+  {
+   "text": "hätte?",
+   "start": 3,
+   "end": 3.76
+  }
+ ]
+}

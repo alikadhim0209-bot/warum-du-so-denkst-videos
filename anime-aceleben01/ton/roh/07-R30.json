@@ -1,0 +1,46 @@
+{
+ "id": "07-R30",
+ "session_id": "ihENCvmYEdLXv4yR43Ai",
+ "generation_id": "yZK9fCqcLSav6jZPzFwX",
+ "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+ "voice_name": "Lotte - Cheeky and Spirited",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.8,
+ "words": [
+  {
+   "text": "[excited]",
+   "start": 0,
+   "end": 0.133
+  },
+  {
+   "text": "Wer",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "zusammen",
+   "start": 0.4,
+   "end": 0.88
+  },
+  {
+   "text": "trinkt,",
+   "start": 0.96,
+   "end": 1.4
+  },
+  {
+   "text": "wird",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "zu",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "text": "Brüdern.",
+   "start": 1.92,
+   "end": 2.8
+  }
+ ]
+}

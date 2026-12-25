@@ -1,0 +1,56 @@
+{
+ "id": "06-R27",
+ "session_id": "cToXyU19DkGLKdp4zf7A",
+ "generation_id": "HO3FzZAPvoHvAjUWUcSZ",
+ "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+ "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.96,
+ "words": [
+  {
+   "text": "[sad]",
+   "start": 0,
+   "end": 0.112
+  },
+  {
+   "text": "[trembling",
+   "start": 0.128,
+   "end": 0.176
+  },
+  {
+   "text": "voice]",
+   "start": 0.192,
+   "end": 0.224
+  },
+  {
+   "text": "Allein",
+   "start": 0.24,
+   "end": 0.72
+  },
+  {
+   "text": "sein",
+   "start": 0.84,
+   "end": 0.96
+  },
+  {
+   "text": "ist",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "text": "schlimmer",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "als",
+   "start": 1.76,
+   "end": 1.92
+  },
+  {
+   "text": "Schmerzen.",
+   "start": 2,
+   "end": 2.96
+  }
+ ]
+}

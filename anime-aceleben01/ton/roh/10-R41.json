@@ -1,0 +1,81 @@
+{
+ "id": "10-R41",
+ "session_id": "B38MgxsKq6lEilr1XfVn",
+ "generation_id": "Um1yCwONZD4xuVs3NK9M",
+ "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+ "voice_name": "Lotte - Cheeky and Spirited",
+ "model_id": "eleven_v4",
+ "duration_secs": 4.64,
+ "words": [
+  {
+   "text": "[serious]",
+   "start": 0,
+   "end": 0.128
+  },
+  {
+   "text": "Ich",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "werde",
+   "start": 0.4,
+   "end": 0.64
+  },
+  {
+   "text": "nicht",
+   "start": 0.68,
+   "end": 0.96
+  },
+  {
+   "text": "sterben.",
+   "start": 1.08,
+   "end": 1.68
+  },
+  {
+   "text": "Ich",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "text": "kann",
+   "start": 2.133,
+   "end": 2.24
+  },
+  {
+   "text": "so",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "einen",
+   "start": 2.56,
+   "end": 2.8
+  },
+  {
+   "text": "schwachen",
+   "start": 2.84,
+   "end": 3.12
+  },
+  {
+   "text": "Bruder",
+   "start": 3.2,
+   "end": 3.52
+  },
+  {
+   "text": "nicht",
+   "start": 3.573,
+   "end": 3.68
+  },
+  {
+   "text": "allein",
+   "start": 3.76,
+   "end": 4.08
+  },
+  {
+   "text": "lassen.",
+   "start": 4.28,
+   "end": 4.72
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "01-R4",
+ "session_id": "Nbfvf2gSQU740J7ekG5S",
+ "generation_id": "soAWTEy2jufUt8VWQmDG",
+ "voice_id": "LvlM6UD7pLIgPGDeuuxU",
+ "voice_name": "Kalle - Raspy & Energetic",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.24,
+ "words": [
+  {
+   "text": "[sarcastic]",
+   "start": 0,
+   "end": 0.24
+  },
+  {
+   "text": "Der",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "text": "dürfte",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "gar",
+   "start": 0.92,
+   "end": 1.04
+  },
+  {
+   "text": "nicht",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "leben!",
+   "start": 1.44,
+   "end": 2.08
+  }
+ ]
+}

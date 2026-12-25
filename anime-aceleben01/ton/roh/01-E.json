@@ -1,0 +1,131 @@
+{
+ "id": "01-E",
+ "session_id": "2AB6EOxgtcAltqnn1eS1",
+ "generation_id": "YUyEsaYzqWA7QHcN1529",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 8.88,
+ "words": [
+  {
+   "text": "[curious]",
+   "start": 0,
+   "end": 0.064
+  },
+  {
+   "text": "Du",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "text": "bist",
+   "start": 0.24,
+   "end": 0.48
+  },
+  {
+   "text": "zehn",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "text": "Jahre",
+   "start": 0.96,
+   "end": 1.36
+  },
+  {
+   "text": "alt",
+   "start": 1.44,
+   "end": 1.6
+  },
+  {
+   "text": "und",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "text": "stellst",
+   "start": 1.92,
+   "end": 2.24
+  },
+  {
+   "text": "jedem",
+   "start": 2.32,
+   "end": 2.64
+  },
+  {
+   "text": "Fremden",
+   "start": 2.72,
+   "end": 3.12
+  },
+  {
+   "text": "dieselbe",
+   "start": 3.2,
+   "end": 3.68
+  },
+  {
+   "text": "Frage.",
+   "start": 3.84,
+   "end": 4.28
+  },
+  {
+   "text": "[pause]",
+   "start": 4.32,
+   "end": 4.92
+  },
+  {
+   "text": "[serious]",
+   "start": 4.96,
+   "end": 5.056
+  },
+  {
+   "text": "Die",
+   "start": 5.088,
+   "end": 5.12
+  },
+  {
+   "text": "Männer",
+   "start": 5.2,
+   "end": 5.52
+  },
+  {
+   "text": "lachen.",
+   "start": 5.6,
+   "end": 6.04
+  },
+  {
+   "text": "[pause]",
+   "start": 6.08,
+   "end": 6.651
+  },
+  {
+   "text": "[angry]",
+   "start": 6.663,
+   "end": 6.709
+  },
+  {
+   "text": "Du",
+   "start": 6.72,
+   "end": 6.88
+  },
+  {
+   "text": "schlägst",
+   "start": 7,
+   "end": 7.36
+  },
+  {
+   "text": "zu,",
+   "start": 7.44,
+   "end": 7.84
+  },
+  {
+   "text": "jedes",
+   "start": 8,
+   "end": 8.32
+  },
+  {
+   "text": "Mal.",
+   "start": 8.4,
+   "end": 8.96
+  }
+ ]
+}
