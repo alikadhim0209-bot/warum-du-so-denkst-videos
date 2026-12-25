@@ -227,14 +227,27 @@
      "mark": "davor",
      "pose": "steht",
      "emotion": "traurig",
-     "look": "boden",
+     "look": [
+      0.1,
+      1.3,
+      -0.55
+     ],
      "beats": [
       {
        "line": "l3",
        "word": 4,
        "emotion": "strahlt",
-       "look": "weg"
+       "look": [
+        0.5,
+        1.5,
+        0
+       ]
       }
+     ],
+     "shift": [
+      0,
+      0,
+      100
      ]
     }
    ],
@@ -247,7 +260,21 @@
      "secs": 3.0
     }
    ],
-   "note": "Rückblende: Karim steht im dunklen Mantel vor der eigenen Wohnungstür. Erst müde und traurig, dann setzt er sichtbar ein Lächeln auf."
+   "note": "Rückblende: Karim steht im dunklen Mantel vor der eigenen Wohnungstür. Erst müde und traurig, dann setzt er sichtbar ein Lächeln auf.",
+   "kamera": [
+    [
+     -1.06,
+     -1.13,
+     1.62
+    ],
+    [
+     -0.4,
+     0,
+     1.5
+    ],
+    0.95,
+    4.0
+   ]
   },
   {
    "id": "s4",
@@ -289,7 +316,7 @@
    "variant": "abend",
    "focus": "karim",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -298,7 +325,7 @@
      "outfit": "drinnen",
      "mark": "tisch_a",
      "pose": "haende_tisch",
-     "emotion": "strahlt",
+     "emotion": "freundlich",
      "look": "emil"
     },
     {
@@ -311,7 +338,40 @@
     }
    ],
    "sfx": [],
-   "note": "Abendessen: Der Vater lächelt, vor ihm steht kein Teller. Nur Emil hat Essen."
+   "note": "Abendessen: Der Vater lächelt, vor ihm steht kein Teller. Nur Emil hat Essen.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "deko": [
+    {
+     "kind": "nudeln",
+     "at": [
+      2.0,
+      -0.36,
+      0.752
+     ],
+     "data": {
+      "fuellung": "voll"
+     }
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      2.01,
+      -0.19,
+      0.753
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.8,
+      -0.14,
+      0.752
+     ]
+    }
+   ]
   },
   {
    "id": "s6",
@@ -354,7 +414,40 @@
      "secs": 1.4
     }
    ],
-   "note": "Beweis zwei: Der Bauch knurrt hörbar, Karims Lächeln verrutscht, er schaut an sich herunter."
+   "note": "Beweis zwei: Der Bauch knurrt hörbar, Karims Lächeln verrutscht, er schaut an sich herunter.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "deko": [
+    {
+     "kind": "nudeln",
+     "at": [
+      2.0,
+      -0.36,
+      0.752
+     ],
+     "data": {
+      "fuellung": "voll"
+     }
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      2.01,
+      -0.19,
+      0.753
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.8,
+      -0.14,
+      0.752
+     ]
+    }
+   ]
   },
   {
    "id": "s7",
@@ -377,11 +470,61 @@
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "karim"
+     "look": "karim",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.2,
+        -0.345,
+        0.028
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.2,
+        -0.345,
+        0.028
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Emil bietet seinem Vater den Rest an. Wirkt hier ganz harmlos, wird später zur Wendung."
+   "note": "Emil bietet seinem Vater den Rest an. Wirkt hier ganz harmlos, wird später zur Wendung.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "deko": [
+    {
+     "kind": "nudeln",
+     "at": [
+      1.955,
+      -0.35,
+      0.752
+     ],
+     "data": {
+      "fuellung": "halb"
+     },
+     "yaw": 180
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      1.9,
+      -0.165,
+      0.753
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.7,
+      -0.62,
+      0.752
+     ]
+    }
+   ]
   },
   {
    "id": "s8",
@@ -414,7 +557,7 @@
        "line": "l8",
        "word": 2,
        "emotion": "strahlt",
-       "look": "weg"
+       "look": "kamera"
       }
      ]
     }
@@ -540,11 +683,61 @@
        "emotion": "traurig",
        "look": "hand"
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.2,
+        -0.345,
+        0.028
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.2,
+        -0.345,
+        0.028
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
-   "note": "Derselbe Abend noch einmal, länger gezeigt: Emils Lächeln fällt weg, er schaut hungrig auf seinen Teller."
+   "note": "Derselbe Abend noch einmal, länger gezeigt: Emils Lächeln fällt weg, er schaut hungrig auf seinen Teller.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "deko": [
+    {
+     "kind": "nudeln",
+     "at": [
+      1.955,
+      -0.35,
+      0.752
+     ],
+     "data": {
+      "fuellung": "halb"
+     },
+     "yaw": 180
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      1.9,
+      -0.165,
+      0.753
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.7,
+      -0.62,
+      0.752
+     ]
+    }
+   ]
   },
   {
    "id": "s13",
@@ -595,7 +788,44 @@
      "mark": "tisch_a",
      "pose": "hand_mund",
      "emotion": "geruehrt",
-     "look": "hand"
+     "look": "hand",
+     "over": {
+      "arm_R": {
+       "at": [
+        0.04,
+        -0.138,
+        -0.088
+       ],
+       "dir": [
+        -0.9,
+        0.1,
+        0.42
+       ],
+       "palm": [
+        -0.05,
+        1,
+        0.1
+       ],
+       "curl": [
+        14,
+        16,
+        19,
+        23
+       ],
+       "thumb": [
+        20,
+        24,
+        24
+       ],
+       "thumb_in": 26,
+       "spread": 0,
+       "pole": [
+        0.8,
+        0.1,
+        -1
+       ]
+      }
+     }
     }
    ],
    "sfx": [],
@@ -622,12 +852,35 @@
      "mark": "raum",
      "pose": "steht",
      "emotion": "aengstlich",
-     "look": "karim"
+     "look": [
+      0.45,
+      1.4,
+      -0.03
+     ],
+     "shift": [
+      0,
+      0,
+      32
+     ]
     }
    ],
    "sfx": [],
    "note": "Emil steht im Zimmer. Er hat gesehen, dass sein Vater das Heft gelesen hat.",
-   "partner": "tisch_a"
+   "partner": "tisch_a",
+   "kamera": [
+    [
+     0.588,
+     -2.567,
+     1.271
+    ],
+    [
+     0.235,
+     -1.0,
+     1.149
+    ],
+    1.05,
+    4.0
+   ]
   },
   {
    "id": "s16",
@@ -650,7 +903,11 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
-     "look": "emil",
+     "look": [
+      -0.9,
+      1.6,
+      0.08
+     ],
      "beats": [
       {
        "line": "l15",
@@ -685,12 +942,35 @@
      "mark": "raum",
      "pose": "steht",
      "emotion": "erleichtert",
-     "look": "karim"
+     "look": [
+      0.45,
+      1.4,
+      -0.03
+     ],
+     "shift": [
+      0,
+      0,
+      32
+     ]
     }
    ],
    "sfx": [],
    "note": "Emil atmet auf und lächelt zum ersten Mal echt.",
-   "partner": "tisch_a"
+   "partner": "tisch_a",
+   "kamera": [
+    [
+     0.533,
+     -2.344,
+     1.271
+    ],
+    [
+     0.235,
+     -1.0,
+     1.202
+    ],
+    0.66,
+    4.0
+   ]
   },
   {
    "id": "s18",
@@ -752,7 +1032,83 @@
     }
    ],
    "sfx": [],
-   "note": "Vater und Sohn sitzen sich im warmen Licht am Küchentisch gegenüber und reden. Ruhiges Bild für den Effekt."
+   "note": "Vater und Sohn sitzen sich im warmen Licht am Küchentisch gegenüber und reden. Ruhiges Bild für den Effekt.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "kamera": [
+    [
+     1.0,
+     -4.2,
+     1.45
+    ],
+    [
+     1.75,
+     -0.35,
+     1.02
+    ],
+    3.4,
+    4.0
+   ],
+   "deko": [
+    {
+     "kind": "nudeln",
+     "at": [
+      2.0,
+      -0.36,
+      0.752
+     ],
+     "data": {
+      "fuellung": "voll"
+     }
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      2.01,
+      -0.19,
+      0.753
+     ],
+     "yaw": 90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.8,
+      -0.14,
+      0.752
+     ]
+    },
+    {
+     "kind": "nudeln",
+     "at": [
+      1.5,
+      -0.36,
+      0.752
+     ],
+     "data": {
+      "fuellung": "voll",
+      "seed": 2
+     }
+    },
+    {
+     "kind": "gabel",
+     "at": [
+      1.49,
+      -0.53,
+      0.753
+     ],
+     "yaw": -90
+    },
+    {
+     "kind": "glas",
+     "at": [
+      1.7,
+      -0.6,
+      0.752
+     ]
+    }
+   ]
   },
   {
    "id": "s20",
@@ -814,7 +1170,28 @@
      "secs": 1.5
     }
    ],
-   "note": "Nächster Morgen, helles Licht: Emil sitzt mit Stift am Küchentisch und verbessert seinen Aufsatz."
+   "note": "Nächster Morgen, helles Licht: Emil sitzt mit Stift am Küchentisch und verbessert seinen Aufsatz.",
+   "ohne": [
+    "tisch_dinge"
+   ],
+   "deko": [
+    {
+     "kind": "schulheft",
+     "at": [
+      2.02,
+      -0.36,
+      0.752
+     ],
+     "yaw": 90,
+     "flat": true,
+     "graphic": {
+      "kind": "schulheft",
+      "data": {
+       "text": "Mein Papa lügt.\nJeden Tag."
+      }
+     }
+    }
+   ]
   },
   {
    "id": "s22",

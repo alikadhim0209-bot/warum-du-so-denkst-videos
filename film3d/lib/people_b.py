@@ -203,7 +203,7 @@ EMIL = dict(age=10, sex='male', height=1.40,
       'ears/l-ear-wing': .25, 'ears/r-ear-wing': .35, 'ears/l-ear-scale': .05, 'ears/r-ear-scale': .05},
     expression={'mouth-corner-puller': .55, 'mouth-parling': .15, 'eye-left-slit': .08, 'eye-right-slit': .10, 'eyebrows-left-inner-up': .30, 'eyebrows-right-inner-up': .35, 'eyebrows-left-up': .15, 'eyebrows-right-up': .15},
     skin='young_caucasian_male', eyes='blue', brows='eyebrow002', lashes='eyelashes01', skin_notes='fair child skin, few freckles, no beard shadow')
-EMIL_LOOK = dict(skin=dict(tone='fair', freckles=.35, redness=.55, oiliness=.22, stubble=0., scalp_stubble=.2, age_wrinkles=0., under_eye=.12, pores=.12, moles=.2, blotches=.3, bump=.6, seed=21),
+EMIL_LOOK = dict(skin=dict(tone='fair', freckles=.35, redness=.55, oiliness=.22, stubble=0., scalp_stubble=.8, age_wrinkles=0., under_eye=.12, pores=.12, moles=.2, blotches=.3, bump=.6, seed=21),
     hair=dict(style='short_side', color=(.62, .09), density=1.6, seed=5, sweep=1, top=.058, side=.028, fade=0., back=-.7, tex=1.3, vol=1.0, hairline='female', radius=1.25), brows=dict(color=(.60, .10), density=.6, thickness=.6), lashes=dict(length=.85), fuzz=0)
 _E = 1.40/1.70
 EMIL['pose'] = base_pose(_E, .100)
