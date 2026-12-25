@@ -35,7 +35,10 @@ module.exports = (S, T) => {
 
   const HP = [1.92, .19, TZ], sachen = (k, an) => { heft(k); handy(k, HP, -78, an); }; // Heft und Handy liegen die ganze Szene ueber da
   // Abend: draussen vor dem Fenster (hinter Rahmen, Vorhang, Blumen) Abendrot, Wanduhr auf sieben. Vor den Figuren aufrufen
-  const abend = (k, n2) => { const x0 = -.6, x1 = .8, z0 = 1.1, z1 = 2.28, y = 2.72, st = []; for (let i = 0; i <= 14; i++) for (let j = 0; j <= 10; j++) { const p = k.p3(x0 + (x1 - x0) * i / 14, y, z0 + (z1 - z0) * j / 10); st.push({ x: p.x, y: p.y, r: .09 * p.ppm, z: p.z }); }
+  // Im Haus gibt es kein Brot: ueber die Laibe auf dem Kuehlschrank kommt ein Geschirrtuch
+  const brotWeg = k => { const E = []; for (const x of [-3.42, -2.82]) for (const y of [1.94, 2.36]) for (const z of [2.09, 2.31]) E.push(k.p3(x, y, z)); if (E.some(q => q.z < .5)) return; const x0 = Math.min(...E.map(q => q.x)), x1 = Math.max(...E.map(q => q.x)), y0 = Math.min(...E.map(q => q.y)), y1 = Math.max(...E.map(q => q.y)), w = x1 - x0, h = y1 - y0, P2 = (u, v) => [x0 + w * u, y0 + h * v];
+    H.schicht(k, [{ x: (x0 + x1) / 2, y: (y0 + y1) / 2, r: Math.hypot(w, h) * .62, z: Math.min(...E.map(q => q.z)) - .04 }], c => { const f = smooth([P2(-.03, .98), P2(.0, .42), P2(.14, .06), P2(.4, -.03), P2(.66, .02), P2(.9, .1), P2(1.0, .5), P2(1.03, 1.0), P2(.8, 1.12), P2(.62, 1.02), P2(.42, 1.14), P2(.2, 1.02)]), g = c.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#f2dcae'); g.addColorStop(1, '#d9b27c'); c.save(); c.beginPath(); f(c); c.fillStyle = g; c.fill(); c.clip(); for (const u of [.2, .5, .8]) { c.beginPath(); c.moveTo(...P2(u, -.1)); c.quadraticCurveTo(...P2(u + .06, .5), ...P2(u - .02, 1.2)); c.lineWidth = w * .06; c.strokeStyle = 'rgba(224,88,62,.85)'; c.stroke(); } c.restore(); }, { weich: 1.2 }); };
+  const abend = (k, n2) => { brotWeg(k); const x0 = -.6, x1 = .8, z0 = 1.1, z1 = 2.28, y = 2.72, st = []; for (let i = 0; i <= 14; i++) for (let j = 0; j <= 10; j++) { const p = k.p3(x0 + (x1 - x0) * i / 14, y, z0 + (z1 - z0) * j / 10); st.push({ x: p.x, y: p.y, r: .09 * p.ppm, z: p.z }); }
     const E = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([a, b]) => k.p3(a, y, b)), o = k.p3(.1, y, z1), u = k.p3(.1, y, z0); H.schicht(k, st, c => { const g = c.createLinearGradient(0, o.y, 0, u.y); g.addColorStop(0, 'rgba(96,84,160,.86)'); g.addColorStop(.45, 'rgba(240,130,96,.84)'); g.addColorStop(.7, 'rgba(255,176,84,.72)'); g.addColorStop(1, 'rgba(92,64,96,.72)'); c.fillStyle = g; c.beginPath(); E.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fill(); });
     const w = n2 ? [1.27, 2.4, 2.42] : [1.9, 2.4, 2.5], p = k.p3(...w), z = .155 * p.ppm / 420; H.schicht(k, [{ x: p.x, y: p.y, r: .2 * p.ppm, z: p.z }], c => { c.translate(p.x, p.y); c.scale(z, z); P.draw(c, 'e10_uhr', { h: 7, m: 0, f: '#f0604d' }, 0); }); };
 
@@ -52,8 +55,8 @@ module.exports = (S, T) => {
   const spuelt = (k, o = {}) => { const n2 = /n2$/.test(k.shot.opt.fahrt), a = k.t * 9, x = (n2 ? .5 : .62) + Math.cos(a) * .1, y = (n2 ? .08 : .28) + Math.sin(a) * .1; k.prop('a_faden_teller', { welt: [n2 ? .22 : .36, 1.96], hoch: 1.07, s: 1.5, schatten: 0 }); k.prop('a_faden_schaum', { welt: [.14, 1.92], hoch: .95, s: 1.25, schatten: 0 });
     for (let i = 0; i < 5; i++) { const u = (k.t * .45 + i * .21) % 1; k.prop('a_faden_blase', { welt: [.0 + i * .13 + Math.sin(k.t * 2 + i) * .02, 1.95], hoch: 1.05 + u * .5, s: .5 + (i % 3) * .2, alpha: 1 - u * u, schatten: 0 }); }
     const m = H.mama(k, n2 ? [-.2, 1.55, 0] : SPUEL, 104, { arms: { L: [x, y, 'grip', 0, 'front', undefined, .55], R: HOCH }, hold: { L: 'a_faden_schwamm' }, look: [.1, .6], ...o }); m.gel.R.eb = m.gel.L.eb = 'vorn'; return m; };
-  // Brot ohne DU im Bild: Schlaufe an Mamas linkem Gelenk, die Schnur laeuft am Boden nach vorn hinaus zu DU
-  const brotAb = (k, m) => { m.gel.R.eb = 'vorn'; H.schnur(k, [1.45, .1, .01], [m, 'links'], { farbe: 'gelb', dick: 1, nrB: 3, ueber: [[1.0, .75, .01], [.45, 1.12, .01]], enden: ['leer', 'schlaufe'], hang: .3 }); };
+  // KU.n2: DU sitzt hinter dem Tisch auf dem Stuhl, der dort in der Kulisse steht (rechts von Mama wie in der Totale)
+  const duN2 = (k, m, o = {}) => { const d = H.sitz(k, 'du12', { welt: [1.9, 1.4, 0], blick: -112, z: .46 }, { arms: TISCH, schnuere: false, talk: false, ...o }); m.gel.R.eb = 'vorn'; H.duSchnuere(k, d, { brot: { nach: [m, 'links'], nrB: 3, ueber: [[1.35, 1.25, .01], [.7, 1.05, .01], [.2, 1.15, .01]], hang: .3 } }); return d; };
   const zurSpuele = m => { m.gel.R.eb = 'vorn'; return { brot: { nach: [m, 'links'], nrB: 3, ueber: [[1.2, .1, .01], [.62, .5, .01], [.2, 1.05, .01]], hang: .3 } }; };
   const trocknet = (k, { blick = 48, ...o } = {}) => { const w = Math.sin(k.t * 7) * .07; return H.mama(k, SPUEL, blick, { arms: { L: [-.1 + w, .4 + w * .5, 'grip', 0, 'front', undefined, .72], R: [-.16, .4, 'grip', 0, 'front', undefined, .86] }, ...o }); };
   const UEBER = d => [[1.62, .46 - d, TZ + .012], [1.98, .36 - d, TZ + .012], [2.36, .46 - d, TZ + .012]]; // vor der Obstschale ueber die Tischplatte
@@ -92,12 +95,12 @@ module.exports = (S, T) => {
   Z('1.Sogar', 'KU.n2', k => {
     k.sfx('drip', .6, .22); k.sfx('drip', .6 * k.d, .2);
     abend(k, 1); sachen(k);
-    const m = spuelt(k, { kopf: [[0, 0], ['1.Nadelkissen', 0], [k.at('1.Nadelkissen') + .5, -30]] }); brotAb(k, m); kissen(k, m);
+    const m = spuelt(k, { kopf: [[0, 0], ['1.Nadelkissen', 0], [k.at('1.Nadelkissen') + .5, -30]] }); duN2(k, m, { look: [-.1, .8], pitch: .6 }); kissen(k, m);
   }, { weg: [0, .5, 'lin'] });
   Z('1.überall', 'KU.n2', k => {
     abend(k, 1); sachen(k);
-    const m = spuelt(k); brotAb(k, m); kissen(k, m);
-  }, { weg: .8, cam: [720, 520, 1.6], scharf: [4.4, 5] });
+    const m = spuelt(k); duN2(k, m, { look: [-.1, .8], pitch: .6 }); kissen(k, m);
+  }, { weg: .8, cam: [690, 520, 1.6], scharf: [4.4, 5] });
 
   // ==================== 2 Der Faden ====================
   Z('2', 'KU.e2k5', k => {
@@ -127,8 +130,8 @@ module.exports = (S, T) => {
   }, { mood: 'gemuetlich', weg: .2 });
   Z('5', 'KU.n2', k => {
     k.sfx('drip', .7 * k.d, .25);
-    abend(k, 1); sachen(k); const m = trocknet(k, { kopf: -22, hold: { R: { p: 'a_faden_teller', s: 1.35, y: -30 }, L: { p: 'a_faden_lappen', s: .8 } }, emo: 'neutral', noblink: true }); brotAb(k, m); kissen(k, m);
-  }, { weg: .5, cam: [800, 500, 1.15] });
+    abend(k, 1); sachen(k); const m = trocknet(k, { kopf: -22, hold: { R: { p: 'a_faden_teller', s: 1.35, y: -30 }, L: { p: 'a_faden_lappen', s: .8 } }, emo: 'neutral', noblink: true }); duN2(k, m, { kopf: -18, look: [-.7, 0] }); kissen(k, m);
+  }, { weg: .5, cam: [965, 500, 1.15] });
   Z('6', 'KU.e2k5', k => {
     abend(k); hinten(k); sachen(k);
     const d = du5(k, { schnuere: false, blick: -112, arms: { L: [.1, .6, 'relax', 0, 'front', undefined, .6], R: [.42, .3, 'open', 0, 'front', undefined, .6] }, emo: [[0, 'deadpan'], [.6 * k.d, 'annoyed']], tilt: [[0, 0], [.5 * k.d, -6]], look: [-.7, 0], kopf: -34 }); H.duSchnuere(k, d, runter(k, d));
@@ -136,7 +139,7 @@ module.exports = (S, T) => {
   Z('7', 'KU.n2', k => {
     k.sfx('squeak', .25, .2);
     const e = Math.max(.45, k.d - .32), a = clamp(k.t / e) * 4 * Math.PI, X = Math.sin(a) * .2, Y = (1 - Math.cos(a)) * .16; // zwei Wischkreise auf dem Teller, dann halten
-    abend(k, 1); sachen(k); const m = trocknet(k, { arms: { L: [-.1 - X * .3, .12 + Y, 'grip', 0, 'front', undefined, .74 + X], R: [-.16, .58, 'grip', 0, 'front', undefined, .74] }, kopf: 8, hold: { R: { p: 'a_faden_teller', s: 1.6, y: -86 } }, look: [0, .6], emo: 'deadpan', noblink: true }); brotAb(k, m); kissen(k, m);
+    abend(k, 1); sachen(k); const m = trocknet(k, { arms: { L: [-.1 - X * .3, .12 + Y, 'grip', 0, 'front', undefined, .74 + X], R: [-.16, .58, 'grip', 0, 'front', undefined, .74] }, kopf: 8, hold: { R: { p: 'a_faden_teller', s: 1.6, y: -86 } }, look: [0, .6], emo: 'deadpan', noblink: true }); duN2(k, m, { kopf: -18, look: [-.7, 0], emo: 'deadpan' }); kissen(k, m);
     const h = m.handL, z = m.ppm / 400; H.schicht(k, [{ x: h[0], y: h[1], r: 110 * z, z: m.z - .4 }], c => { c.translate(h[0], h[1] - 6 * z); c.rotate(Math.sin(a) * .35); c.scale(z * .95, z * .95); P.draw(c, 'a_faden_lappen', {}, 0); for (let i = 0; i < 4; i++) shape(c, rr(-24 + i * 12, -14, 12, 25, 6), '#e8ab80', { lw: 5, sh: false }); });
   }, { weg: .1 });
   Z('8', 'KU.e2k5', k => {
@@ -207,7 +210,8 @@ module.exports = (S, T) => {
     const w = x1 - x0, a = u * 100 * D, ca = Math.cos(a) * w, sa = Math.sin(a) * w, T0 = (q, z) => [x0 + ca * q, y - sa * q, z], fl = (q0, q1, a0, a1) => [T0(q0, a0), T0(q1, a0), T0(q1, a1), T0(q0, a1)]; viereck(k, fl(0, 1, z0, z1), TUER[0], .07); viereck(k, fl(.16, .84, z0 + .07, z1 - .07), TUER[1], .08); };
   Z('16', 'KU.n2', k => {
     k.sfx('creak', .05, .25); abend(k, 1); heft(k); schrank(k, .4 + .6 * clamp(k.t / .4));
-    const m = H.mama(k, [-.45, 1.55], 122, { arms: { R: [.62 + .2 * clamp((k.t - .4 * k.d) / .45), -.78 + .6 * clamp((k.t - .4 * k.d) / .45), 'grip', 0, 'front', undefined, .1], L: [.2, .8, 'relax'] }, hold: { R: { p: 'a_faden_paket', y: -20 } } }); brotAb(k, m); kissen(k, m);
+    const m = H.mama(k, [-.45, 1.55], 122, { arms: { R: [.62 + .2 * clamp((k.t - .4 * k.d) / .45), -.78 + .6 * clamp((k.t - .4 * k.d) / .45), 'grip', 0, 'front', undefined, .1], L: [.2, .8, 'relax'] }, hold: { R: { p: 'a_faden_paket', y: -20 } } }); const d = H.du(k, [-.42, .12], 62, { schnuere: false, arms: { L: [.05, .8, 'relax', 0, 'front', undefined, .3], R: [.15, .85, 'relax'] }, look: [.4, -.1], emo: 'neutral', tilt: [[0, 0], [.5 * k.d, 0], [.8 * k.d, 5]] });
+    m.gel.R.eb = 'vorn'; H.duSchnuere(k, d, { brot: { nach: [m, 'links'], nrB: 3, ueber: [[-.3, .5, .01], [-.35, 1.1, .01]], hang: .3 } }); kissen(k, m);
   }, { weg: .5 });
   Z('17', 'KU.e2k3', k => { // schon auf dem Weg zur Tuer; hinten am Schrank Mama mit dem Knaeckebrot
     H.flutsch(k, '17.Flutsch'); abend(k); heft(k);

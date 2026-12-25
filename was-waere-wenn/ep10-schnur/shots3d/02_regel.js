@@ -94,7 +94,7 @@ module.exports = (S, T) => {
     const g = [p.P[0], p.P[1]]; H.schnur(k, [p, 'links'], [X0 - 9, y1 + .1, .01], { farbe: 'rot', dick: 1.2, ueber: [[g[0] - .55, y1 + .02, .012], [g[0] - 1.6, y1 + .1, .012], [g[0] - 2.6, y1 + .02, .012]], enden: ['knoten', 'leer'], hang: .3 });
   }, { weg: [.6, .64, 'lin'] });
   Z('2.jede', 'SR.t_ecke', k => {
-    const d = k.d, p = vorn(H.gang(k, 'm8', [4.5, 4.2], [4.6, 4.2 + .7 * d], 0, d, { emo: 'neutral' }), 'R', 'L');
+    const d = k.d, p = vorn(H.gang(k, 'm8', [4.5, 3.75], [4.6, 5.25], 0, d, { emo: 'neutral' }), 'R', 'L');
     const heb = weich((k.t - .15) / .4), rx = 6.35 - .55 * k.t / d * 1.2, GR = [.1, .5, 'grip', 0, 'front', undefined, .85];
     const r = vorn(A(k, 'm11', [rx, 1.2, 0], bl(k, -62), { legs: 'walk', emo: [[0, 'neutral'], [.6 * d, 'deadpan']], arms: [[0, { L: GR, R: GR }], [.1, { L: GR, R: [.42, .0, 'grip', 0, 'front', undefined, .95] }]], look: [[0, -.5, .3], [.7 * d, -.5, -.1]] }), 'R');
     k.prop('e10_rad', { welt: [rx - .3, 1.75, 0], blick: bl(k, -90), weg: 6.35 - rx });
@@ -164,7 +164,7 @@ module.exports = (S, T) => {
 
   // ==================== 17, 18 Die Schublade ====================
   H.bild('6', k => { const s = k.at('6.Schublade'); H.voll(k, 'e10_schublade', { auf: [[0, .08], [s + .05, 1]] }); k.sfx('creak', .05, .15); k.sfx('metal', Math.max(.1, s - .4), .35); }, { grund: 'holz' });
-  H.bild('6.kaputter', k => { const z = .62 * k.d; H.voll(k, 'e10_schublade', { auf: [[0, 1], [z, 1], [z + .22, .72, 'in']], dazu: [[0, 0], [.45 * k.d, 1]], klemmt: [[0, 0], [z + .2, 0], [z + .21, 1]] }); k.sfx('metal', .42 * k.d, .3); k.sfx('knock', z + .2, .35); }, { grund: 'holz' });
+  H.bild('6.kaputter', k => { const z = .62 * k.d; H.voll(k, 'e10_schublade', { auf: [[0, 1], [z, 1], [z + .22, .72, 'in']], dazu: [[0, 0], [.45 * k.d, 1]], klemmt: [[0, 0], [z + .2, 0], [z + .21, 1]] }); const h = .45 * k.d, u = (k.t - h) / .2; if (u >= 0 && u < 1) k.draw(c => { const v = u * u * .6 + u * .4; c.save(); c.translate(960 + 100 + 900 * v, 540 - 30 - 640 * v); c.scale(1.25, -1.25); H.zeige(c, 'rohrbach'); c.restore(); }, true); /* Hand zieht sich zurueck */ k.sfx('metal', .42 * k.d, .3); k.sfx('knock', z + .2, .35); }, { grund: 'holz' });
 
   // ==================== 19, 20 Knoten, Schlaufe ====================
   const PAAR = { wer: 'neutral', wer2: 'haltestelle', farbe: 'orange', dick: 1.2, ort: 'strasse', uhr: 1, atmet: 1, s: 1.36 };

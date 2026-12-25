@@ -135,7 +135,7 @@ module.exports = (S, T) => {
   Z('3.Deshalb', 'MA.t_rat', k => { // am Fuss der Treppe, weiter reicht das Seil nicht
     const sch = Math.sin(k.t * 13) * .03, h = .5 * k.d, zur = [.1, .4, 'fist', 0, 'front', undefined, -.95], V1 = { L: zur, R: [.0, .16 + sch, 'fist', 0, 'front', undefined, .95] }, V2 = { L: zur, R: [.05, .11 + sch, 'fist', 0, 'front', undefined, -.95] };
     const reich = { L: KI.L, R: [.0, .74 + sch, 'fist', 0, 'front', undefined, .72] };
-    A(k, 'm12', [-8.76, -.22, 0], 228, { emo: 'smile', arms: arme(k, [[0, KI], [.3 * k.d, { ...KI, R: [.0, .46 + (k.t > h + .4 ? sch : 0), 'fist', 0, 'front', undefined, .9] }]]) });
+    A(k, 'm12', [-8.76, -.22, 0], 228, { emo: 'smile', arms: arme(k, [[0, KI], [.3 * k.d, { ...KI, R: [.0, .62 + (k.t > h + .4 ? sch : 0), 'fist', 0, 'front', undefined, .9] }]]) });
     A(k, 'm10', [-9.75, -2.95, .25], 50, { emo: 'happy', arms: arme(k, [[0, reich], [h, KI]]) });
     const b = A(k, 'bm', [-8.97, -2.0, 0], 228, { legs: 'walk', freq: 2.1, emo: 'happy', noblink: true, lean: -9, arms: arme(k, [[0, V1], [h, V2]]), kopf: [[h, 6], [h + .5, 70]] });
     tau(k, [b, 'rechts'], [-5.0, 2.6], { lang: .9, duenn: .06, vorn: 1, zitter: 1.3 });
@@ -153,8 +153,8 @@ module.exports = (S, T) => {
     menge(k, 6.5, 2.2, 22, { reihen: 3, saat: 7, fern: .2, ...q }); menge(k, 3.2, 1.2, 17, { reihen: 3, saat: 4, fern: .12, ...q }); menge(k, .8, .5, 14, { reihen: 3, saat: 11, fern: .05, ...q }); menge(k, -1.4, -.2, 11, { reihen: 3, saat: 16, ...q });
     const kopf = { pitch: senk * 1.8, look: [0, senk], noblink: true }, arm = mix(KI, { L: KI.L, R: [-.02, .42, 'relax', 0, 'front', undefined, .7] }, senk), brav = senk > .3 ? { emo: 'neutral' } : {};
     H.leute(k, 10, 13, { x: [-6.0, -2.8], y: [-4.2, 3.6], blick: 187, streu: 12, abstand: 1.0, arms: arm, ...kopf, ...brav });
-    A(k, 'jule12', [-7.1, -1.75, 0], 185, { emo: 'neutral', arms: arm, ...kopf }); H.du(k, [-7.0, -.7, 0], 190, { emo: senk > .3 ? 'neutral' : 'curious', arms: mix(KI, { L: [-.02, .42, 'relax', 0, 'front', undefined, .7], R: KI.R }, senk), ...kopf }); };
-  Z('4.verspreche', 'MA.t_volk', k => { volk(k, 0); const b = A(k, 'bm', H.PL.MA.REDNER.welt, 8, { arms: BREIT, emo: 'happy', tilt: [[0, 0], [.7, 5], [1.3, -4]] }); tau(k, [b, 'rechts'], [-11.6, -4.5, .75], { ueber: [[-11.2, -3.0, .75]], stufen: 1 }); });
+    A(k, 'jule12', [-7.0, -.7, 0], 185, { emo: 'neutral', arms: arm, ...kopf }); H.du(k, [-7.1, -1.75, 0], 190, { emo: senk > .3 ? 'neutral' : 'curious', arms: mix(KI, { L: [-.02, .42, 'relax', 0, 'front', undefined, .7], R: KI.R }, senk), ...kopf }); };
+  Z('4.verspreche', 'MA.t_volk', k => { volk(k, 0); const b = A(k, 'bm', H.PL.MA.REDNER.welt, 8, { arms: { L: BREIT.L, R: [1.0, -.08, 'open', 0, 'front', undefined, 0] }, emo: 'happy', tilt: [[0, 0], [.7, 5], [1.3, -4]] }); tau(k, [b, 'rechts'], [-11.6, -4.5, .75], { ueber: [[-11.2, -3.0, .75]], stufen: 1 }); });
   Z('5', 'MA.t_volk', k => { volk(k, gl((k.t - .28 * k.d) / (.3 * k.d))); }, { weg: .8, mood: 'pause', cam: [1010, 590, 1.2] });
 
   H.bild('5.Handgelenke', k => H.handgelenke(k, { n: 300 }));

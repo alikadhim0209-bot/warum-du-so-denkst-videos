@@ -47,7 +47,7 @@ module.exports = (S, T) => {
     kind(2, w(-.4, .3), 22, { legs: 'sitfloor', emo: 'smile', arms: { L: [.86, .3, 'fist', 0, 'front', undefined, .3], R: [-.1, .3, 'open', 0, 'front', undefined, .5] } }); kind(8, w(.42, .3), -22, { legs: 'sitfloor', emo: 'neutral', look: [[0, 0, -.6], [1.4, 0, -.6], [1.7, .4, 0]], arms: { L: [-.1, .3, 'open', 0, 'front', undefined, .5], R: [.86, .3, 'fist', 0, 'front', undefined, .3] } });
     // links und rechts daneben, ziehen an ihrer Schnur
     kind(4, w(-1.6, .02), 42, { emo: 'annoyed', lean: -9 + s(2, 3.1, 0), legs: 'wide', arms: { L: [.3, .8, 'relax'], R: [.75, .1, 'fist', 0, 'front', undefined, .5] } }); kind(5, w(...(o.fuenf || [1.65, .1])), -40, { emo: 'laugh', dy: -Math.abs(s(.045, 5, 0)) * k.p3(...w(1.65, .1)).ppm, arms: { L: [.2, -.2, 'open', 5, 'front', undefined, .4], R: [.4, .6, 'open'] } });
-    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'rechts', 4], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 7, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(-.52, .26, 1.3), w(-.36, .24, 1.56)], hang: .1 } : i === 4 ? { ueber: [w(-1.08, -.2, .7)], hang: .3 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
+    if (o.schnur !== 0) [[6, 'rechts', 0], [3, 'rechts', 1], [2, 'rechts', 2], [4, 'rechts', 3], [1, 'rechts', 4], [7, 'links', 1], [9, 'links', 2], [8, 'links', 3], [5, 'links', 4]].forEach(([i, s0, nr]) => H.schnur(k, [v, s0], [K[i], [3, 4, 7, 8].includes(i) ? 'links' : 'rechts'], { farbe: 'orange', dick: 1, nr, hang: .75, boden: null, phase: i, ...(i === 1 ? { ueber: [w(-.52, .26, 1.3), w(-.36, .24, 1.56)], hang: .1 } : i === 4 ? { ueber: [w(-.86, .4, .74), w(-1.0, .38, .6)], hang: .1 } : i === 2 || i === 8 ? { ueber: [w(i === 2 ? -.84 : .84, .52, .85)], hang: 0 } : {}) }));
     return { v, K, w };
   };
 
@@ -109,8 +109,8 @@ module.exports = (S, T) => {
 
   // 8 "Samstag um elf. Da war irgendwas."
   Z('3', 'KG.t_oskar', k => {
-    H.du(k, H.vor(k, 2.65, -.12), b('oskar', 24), { emo: [[0, 'neutral'], [.35 * k.d, 'confused']], look: [[0, .3, 0], [.3 * k.d, .3, 0], [.3 * k.d + .25, .75, -.85]], tilt: [[0, 0], [.35 * k.d, 0], [.35 * k.d + .4, 7, 'io']], arms: [[0, VORN], [.3 * k.d, 'thinkL']], noblink: k.t > .3 * k.d, schnuere: { runden: weg((d, s, z) => H.vor(k, d, s, z), 2.65, -.12, .4) } });
-  }, { weg: .5, scharf: [2.6, 6] });
+    H.du(k, H.vor(k, 2.8, -.26), b('oskar', 24), { emo: [[0, 'neutral'], [.35 * k.d, 'confused']], look: [[0, .3, 0], [.3 * k.d, .3, 0], [.3 * k.d + .25, .75, -.85]], tilt: [[0, 0], [.35 * k.d, 0], [.35 * k.d + .4, 7, 'io']], arms: [[0, VORN], [.3 * k.d, 'thinkL']], noblink: k.t > .3 * k.d, schnuere: { runden: weg((d, s, z) => H.vor(k, d, s, z), 2.8, -.26, .4) } });
+  }, { weg: .5, scharf: [2.6, 6], cam: [768, 432, 1.25] });
   // 9
   H.bild('3.irgendwas', k => H.voll(k, 'e10_denkblase', { grund: 0, zerfall: [[0, 0], [.45 * k.d, 0], [.86 * k.d, 1]], alpha: [[0, 1], [.76 * k.d, 1], [.88 * k.d, 0]] }), { mood: 'pause' });
 
@@ -133,9 +133,9 @@ module.exports = (S, T) => {
 
   // 14 "Er hat genickt." Er nickt noch. (steht)
   Z('8', 'KG.t_oskar', k => {
-    const n = k.at('8.genickt'), o = oskar(k, H.vor(k, 1.72, 0), b('oskar', -8), { arms: HAENGT, noblink: true, look: [-.15, -.35], nick: [.12, n + .02], seite: 1 });
+    const n = k.at('8.genickt'), o = oskar(k, H.vor(k, 1.93, -.17), b('oskar', -8), { arms: HAENGT, noblink: true, look: [-.15, -.35], nick: [.12, n + .02], seite: 1 });
     H.schnur(k, ['links', 760], [o, 'rechts'], { farbe: 'orange', dick: 1, boden: null, hang: .6 });
-  }, { weg: .8, scharf: [2, 7], cam: [960, 574, 1.07] });
+  }, { weg: .8, scharf: [2, 7], cam: [800, 610, 1.2] });
 
   // 15 "Muss es denn ein ganzes sein?" So? Oder nur so?
   Z('9', 'KG.t_becker', k => {
