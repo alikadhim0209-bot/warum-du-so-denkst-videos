@@ -223,9 +223,9 @@ def _school_bag(h):
     for s in (1, -1): box('ranzen_side'+'RL'[s > 0], .030, Y*.62, H*.36, (s*X*.50, yc, zt-H*.58), .012, M2)
     bpy.context.view_layer.update()
     for n, o in obs: W.follow(h, o, 'spine02'); h.parts[n] = o
-    A = lambda x, y, z: g.at((x, y, z))[0]; bv = [W.bvh_posed(h, g.ob)]
+    A = lambda x, y, z: g.at((x, y, z))[0]; bv = [g.trunk]
     for s, n in ((1, 'L'), (-1, 'R')):
-        xs = abs(B.J['upperarm01.L'][0]); P = [np.array([s*.070, yb+.010, zt-.030])]+[A(s*x, y, N0[2]+z) for x, y, z in ((xs*.74, .06, -.030), (xs*.80, .0, -.018), (xs*.84, -.06, -.045), (xs*.86, -.10, -.090), (xs*.88, -.12, -.140), (xs*.94, -.10, -.200), (xs*1.05, -.04, -.245))]+[np.array([s*.125, yb+.004, zt-H*.80])]
+        xs = abs(B.J['upperarm01.L'][0]); P = [np.array([s*.070, yb+.010, zt-.030])]+[A(s*x, y, N0[2]+z) for x, y, z in ((xs*.62, .06, -.030), (xs*.66, .0, -.018), (xs*.69, -.06, -.045), (xs*.71, -.10, -.090), (xs*.74, -.12, -.140), (xs*.82, -.10, -.200), (xs*.95, -.04, -.245))]+[np.array([s*.125, yb+.004, zt-H*.80])]
         _surf_ribbon(h, g, np.array(P), .040, .0085, 'strap'+n, strap, bv, m=7, thick=.0070, it=2)
 
 # ------------------------------------------------------------------ lena: waitress and office
