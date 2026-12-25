@@ -235,15 +235,15 @@ class Gelenk:
             if we: rr = np.hypot(X, Z-.9)+1e-6; am = we[1]*np.exp(-((rr-we[0])/.35)**2)*np.exp(-we[0]/4)*np.minimum(1, rr); X = X+am*X/rr; Z = Z+am*(Z-.9)/rr
             r = np.stack([X+w*q['g']*math.sin(b)+w*q['z'], v[:, 1], Z+w*q['g']*math.cos(b)], 1); o.data.vertices.foreach_set('co', r.astype('f4').ravel()); o.data.update()
 # ================================================================= real hands
-LINKS = dict(contacts={}, wrist=(0, 0, 0), dir=(.0, .0, 1), palm=(0, 1, .0), side='L', curl={1: (30, -14, 2, 2), 2: (9, 3, 8, 5), 3: (0, -2, 2, 1), 4: (-5, 5, 9, 6), 5: (-14, 8, 12, 8)}, who='mann', sleeve='#1f6f74', seed=4)
+LINKS = dict(contacts={}, wrist=(0, 0, 0), dir=(.0, .0, 1), palm=(0, 1, .0), side='L', curl={1: (30, -14, 2, 2), 2: (9, 3, 8, 5), 3: (0, -2, 2, 1), 4: (-5, 5, 9, 6), 5: (-14, 8, 12, 8)}, who='mann', sleeve='#1f6f74', seed=4, skin_kw=dict(res=2048, redness=.35))
 def linke(glas=False, **kw):
     from props_hand import hand; h = hand(**{**LINKS, **kw}); return h
 def rechte(**kw):
     from props_hand import hand
-    return hand(**{**dict(contacts={1: (-.018, -.040, .205)}, wander=False, wrist=(.088, .024, .180), dir=(-1, -.10, .02), palm=(.10, -1, 0), side='R', curl={1: (10, 20, 30, 25), 2: (0, 62, 88, 48), 3: (0, 66, 90, 50), 4: (0, 70, 92, 52), 5: (0, 74, 92, 52)}, who='mann', sleeve='#1f6f74', seed=4), **kw})
+    return hand(**{**dict(contacts={1: (-.018, -.040, .205)}, wander=False, wrist=(.088, .024, .180), dir=(-1, -.10, .02), palm=(.10, -1, 0), side='R', curl={1: (10, 20, 30, 25), 2: (0, 62, 88, 48), 3: (0, 66, 90, 50), 4: (0, 70, 92, 52), 5: (0, 74, 92, 52)}, who='mann', sleeve='#1f6f74', seed=4, skin_kw=dict(res=2048, redness=.35)), **kw})
 def nagelmat():
     if 'nagel' in _M: return _M['nagel']
-    m, nt, p, N, L = _nt('nagel'); a = N('ShaderNodeAttribute'); a.attribute_name = 'laenge'; r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#f4dcd0'), 1); e[1].position = .2; e[1].color = (*rgb('#d9a083'), 1); q = e.new(.90); q.color = (*rgb('#d89c80'), 1); q = e.new(.95); q.color = (*rgb('#f3e0d0'), 1); L(a.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .22; p.inputs['Coat Weight'].default_value = .6; _M['nagel'] = m; return m
+    m, nt, p, N, L = _nt('nagel'); a = N('ShaderNodeAttribute'); a.attribute_name = 'laenge'; r = N('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#f4dcd0'), 1); e[1].position = .2; e[1].color = (*rgb('#d9a083'), 1); q = e.new(.93); q.color = (*rgb('#d89c80'), 1); q = e.new(.97); q.color = (*rgb('#ecd6c4'), 1); L(a.outputs['Fac'], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .22; p.inputs['Coat Weight'].default_value = .6; _M['nagel'] = m; return m
 def naegel(h, side, wer=(1, 2, 3, 4, 5), skala=1.):
     """finger nails: curved plates laid onto the evaluated skin of the last joints, parented to the bones"""
     from mathutils.bvhtree import BVHTree; S = '.'+side; rig = h.rig; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ev = h.body.evaluated_get(dg); me = ev.to_mesh(); mw = h.body.matrix_world; bv = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]); ev.to_mesh_clear(); B = rig.data.bones; J = lambda n, t=False: Vector(B[n+S].tail_local if t else B[n+S].head_local); w = J('wrist'); f = (J('finger3-1')-w).normalized(); ac = J('finger2-1')-J('finger5-1'); pn = f.cross(ac); tip = J('finger3-3', True)-J('finger3-1'); pn = pn*(1 if (tip-f*tip.dot(f)).dot(pn) > 0 else -1); pn.normalize(); ac.normalize()
@@ -253,7 +253,7 @@ def naegel(h, side, wer=(1, 2, 3, 4, 5), skala=1.):
         for j in range(nv):
             for i in range(nu):
                 u, v = -1+2*i/(nu-1), j/(nv-1); wi = br*(.82+.18*math.sin(math.pi*min(1, v*1.1+.1)))*(1-.0*v); zz = l0+(l1-l0)*v-(.0028*u**2 if v > .5 else -.0016*u*u)*abs(2*v-1); o = A+E*zz+Q*wi*u+D*.02; hit = bv.ray_cast(o, -D, .04)
-                p = hit[0] if hit[0] is not None else (V[-1] if V else o-D*.012); V.append(p+D*(.00055+.0003*(v > .85)-.0006*abs(u)**4-.0005*(v < .05))); ls.append(v)
+                p = hit[0] if hit[0] is not None else (V[-1] if V else o-D*.012); V.append(p+D*(.00055+.0003*(v > .85)-.0010*abs(u)**4-.0008*(v < .05)-.0004*(v > .97))); ls.append(v)
         # smooth so that the plate is a clean arch
         P = np.array(V).reshape(nv, nu, 3)
         for _ in range(6): P[1:-1] = .5*P[1:-1]+.25*(P[2:]+P[:-2])
@@ -280,8 +280,13 @@ def s1(t):
     base = r.rig.matrix_world.copy(); lb = l.rig.matrix_world.copy(); pb = l.rig.pose.bones['finger3-1.L']; ax = (pb.bone.matrix_local.inverted().to_3x3() @ (Vector(l.rig.data.bones['finger3-1.L'].tail_local)-Vector(l.rig.data.bones['finger3-1.L'].head_local))).normalized()
     pb['x'] = 0
     def st(f):
-        zug = float(sm(2, 24, f))*.0035+float(sm(24, k-1, f))*.0025; sn = 0 if f < k else (1-math.exp(-(f-k+1)/1.2)*math.cos((f-k+1)*1.1)); z = zug+.0075*sn; zi = .00035*g[int(f)]*(sm(12, k-2, f) if f < k else 0); r.rig.matrix_world = Matrix.Translation((zi, 0, z+zi)) @ Matrix.Translation((.088, .02, .18)) @ Matrix.Rotation(-.05*float(sm(2, 24, f))-.05*sn, 4, 'Y') @ Matrix.Translation((-.088, -.02, -.18)) @ base; pb.location = ax*(z*.9); l.rig.matrix_world = Matrix.Translation((0, 0, z*.25-.003*sn)) @ lb
-    jedes(st); c = kamera([(1, (.05, -.53, .15), (.012, 0, .112)), (k-1, (.0, -.455, .14), (.008, 0, .122)), (N, (-.01, -.44, .14), (.008, 0, .124))], 58); ruck(c, k, .006)
+        zug = float(sm(2, 24, f))*.0035+float(sm(24, k-1, f))*.0025; sn = 0 if f < k else (1-math.exp(-(f-k+1)/1.2)*math.cos((f-k+1)*1.1)); z = zug+.0125*sn; zl = zug*.35+.0045*sn; zi = .00035*g[int(f)]*(sm(12, k-2, f) if f < k else 0); r.rig.matrix_world = Matrix.Translation((zi, 0, z+zi)) @ Matrix.Translation((.088, .02, .18)) @ Matrix.Rotation(-.05*float(sm(2, 24, f))-.05*sn, 4, 'Y') @ Matrix.Translation((-.088, -.02, -.18)) @ base; pb.location = ax*(z-zl); l.rig.matrix_world = Matrix.Translation((zi*.5, 0, zl)) @ Matrix.Rotation(.035*sn, 4, 'Y') @ lb
+    # short white dashes burst from the knuckle on "knackt"
+    kn = l.rig.matrix_world @ pb.bone.head_local; m = mat('strahl', '#ffffff', .4, leucht=1.3)
+    for i in range(9):
+        a = math.radians(-80+i*160/8)*1.0+math.pi*0; d = Vector((math.sin(a), 0, math.cos(a)*.9)); d = d if i % 2 == 0 else d*1.0; o = zyl(.0011, .012 if i % 2 else .017, (0, 0, 0), m, kante=.001, n=20); o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); c0 = Vector((kn.x+.002, -.034, kn.z+.006)); d.x *= 1.0
+        key(o, 'location', [(k-1, c0+d*.012), (k, c0+d*.018), (k+7, c0+d*.040)], 'raus'); key(o, 'scale', [(k-1, (0, 0, 0)), (k, (1, 1, .7)), (k+2, (1, 1, 1)), (k+7, (0, 0, 0))], 'linear')
+    jedes(st); c = kamera([(1, (.05, -.53, .15), (.012, 0, .112)), (k-1, (.0, -.455, .14), (.008, 0, .122)), (N, (-.01, -.44, .14), (.008, 0, .124))], 58); ruck(c, k, .010)
 def s2(t):
     studio(s=.13, mitte=(0, 0, .10)); h = linke(); g, gel = glashand(h); N = t.N; w = t.wort('nichts'); P = gelenkpunkt(h, gel, 3); m = halo('gluehen', '#ffae1a', 2.4); gelenklicht(h, gel, m, .013, [(3, 1)]); glimmen(m, [(1, 0), (6, .55), (10, .3), (15, .75), (w, .6), (N, .85)])
     base = h.rig.matrix_world.copy(); jedes(lambda f: setattr(h.rig, 'matrix_world', Matrix.Rotation(-.42*(1-folge([(1, 0), (N, 1)], f))+.10, 4, 'Z') @ base)); q = P

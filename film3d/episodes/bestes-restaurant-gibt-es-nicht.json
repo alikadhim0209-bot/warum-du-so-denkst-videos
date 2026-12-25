@@ -161,7 +161,7 @@
    "size": "nah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "jonas",
@@ -816,7 +816,11 @@
    ],
    "sfx": [],
    "note": "Viktor hat gerade gekostet und urteilt wie ein Kenner. Was ihn überzeugt, ist die Warteliste.",
-   "partner": "tisch1_a"
+   "partner": "tisch1_a",
+   "figur": [
+    0.9,
+    0.02
+   ]
   },
   {
    "id": "s18",
