@@ -1,4 +1,4 @@
-# Teil C, offene Punkte (Stand 25.12., 01:40 UTC)
+# Teil C, Stand 25.12.
 Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 
 - **13 hell**: ABGENOMMEN 25.12. (Teil C).
@@ -8,8 +8,7 @@ Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 - **17 umkleide**: ABGENOMMEN 25.12. (Teil C). Klein: 43,7–44,1 läuft das hintere Kind hinter dem orangen Ballon durch; in FW.haus fehlt auf dem winzigen Waffeltisch die Schüssel (auch in 20).
 - **18 fensterplatz**: ABGENOMMEN 25.12.
 - **19 waffeln**: ABGENOMMEN 25.12. (auch Leitung).
-- **20 sack**: Code nach der Prüfung geändert, Video (00:57) veraltet. Jules Schatten weg von DU (#1, #9), Plätze wie 16: DU (-7.0, 2.35), Jule (-6.95, 3.95); Waffeltisch wie 19; Megafon an den Mund; danach Anschlussplätze an Teil D melden.
-- Danach: Nachprüfung aller geänderten Kapitel, Dehnprobe, events_c.json neu.
+- **20 sack**: FERTIG 25.12. (Teil C). Klein: Klopfen auf den Sack in #4 liest sich als Reden mit der Hand.
 
 ## MERKLISTE für die Schlussrechnung
 - 15 zwei, etwa 15,9 bis 17,5 s (Z4 „hängt“): DUs blauer Schatten ist im Code ergänzt, das Entwurfsvideo zeigt ihn noch nicht. Beim Schlussrechnen ansehen, ebenso den Schnitt auf Z4 „Ganz“.
