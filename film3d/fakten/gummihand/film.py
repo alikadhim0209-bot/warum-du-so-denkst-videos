@@ -319,7 +319,7 @@ def paar(t, form=None, gm=None):
     h, g = echte_hand(EH, skin_kw=dict(brightness=1.18, tone='light', redness=.7, saturation=1.12, warmth=.15)); return h, g, Gummi(form, gm, GH)
 MI = Vector(((GH.x+EH.x)/2+.004, -.475, TZ))
 def oben(t, wege, lens=50): kamera([(f, MI+Vector(p), MI+Vector(z)) for f, p, z in wege], lens)
-def fingerspiel(h, f0, a=.55):
+def fingerspiel(h, f0, a=.26):
     S_ = '.R'; jv = lambda n: Vector(h.rig.data.bones[n+S_].head_local); quer = (jv('finger5-1')-jv('finger2-1')).normalized()
     for k in range(2, 6):
         for j, st in ((1, 1.), (2, .55)):
@@ -424,7 +424,7 @@ def s6(t):
     e = Vector(ME)
     for i, f0 in enumerate((a-6, a+9, a+24)): punktlauf([(-1.45, .5, 3.0), tuple(e+Vector((-1.5, -.12, .12))), tuple(e+Vector((-.6, -.14, .03))), tuple(e+Vector((.3, -.12, -.02))), tuple(e+Vector((1.0, -.12, -.05))), tuple(e+Vector((1.6, -.20, -.15))), tuple(e+Vector((3.0, -.22, -.62)))], .085, blau, f0, f0+22)
     dr = lambda f: (weg(f), .34*float(sm(h-9, h-2, f))); ne, kk = hautblock(MS, dr); b = pinsel(lambda f: (-.55-.35*float(sm(h-9, h-2, f)), .7*float(sm(h-9, h-2, f)))); b.scale = (42.,)*3
-    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(15), 0); ho = 1-float(sm(h-16, h-6, f)); b.location = (x+MS[0]+5.*ho, .42, MS[2]-.05-dd*.92+1.2*ho); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
+    for f in range(1, N+1): x, dd = dr(f); b.rotation_mode = 'XYZ'; b.rotation_euler = (0, math.radians(5), 0); ho = 1-float(sm(h-16, h-6, f)); b.location = (x+MS[0]+5.*ho, .42, MS[2]-.05-dd*1.45+1.2*ho); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
     m = kk.data.materials[0]; p_ = next(q for q in m.node_tree.nodes if q.type == 'BSDF_PRINCIPLED').inputs['Emission Strength']
     for f, v in ((1, .1), (h-1, .1), (h+3, 3.), (h+10, .8), (fu+2, 3.), (N, 1.)): p_.default_value = v; p_.keyframe_insert('default_value', frame=f)
     for f0 in (h, h+10, h+20): punktlauf([tuple(Vector(MS)+Vector(q)+Vector((0, -.09, 0))) for q in ne], .11, gelb, f0, f0+18)
