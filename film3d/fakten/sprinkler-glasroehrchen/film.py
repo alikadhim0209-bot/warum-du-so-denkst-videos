@@ -203,7 +203,7 @@ def splitter(loc, f0, m=None, n=46, seed=3, riss=7, kraft=1.):
             k = G[j, i]; c = [(j, i), (j, i+1), (j+1, i+1), (j+1, i)]; F.append([pt(k, a, b, 0) for a, b in c]); F.append([pt(k, a, b, 1) for a, b in c][::-1])
             for (a, b), nb in (((c[0], c[1]), G[j-1, i] if j else -1), ((c[1], c[2]), G[j, (i+1) % NA]), ((c[2], c[3]), G[j+1, i] if j+2 < NZ else -1), ((c[3], c[0]), G[j, i-1])):
                 if nb != k: F.append([pt(k, *a, 0), pt(k, *a, 1), pt(k, *b, 1), pt(k, *b, 0)])
-    V = np.array(V); own = np.array(own); o = kern._mesh('splitter', V, F, m or klar('scherbe', '#eefaff', .07, '#dff3ff', glanz=.28, rand=1., leucht=.25, rfarbe='#7fb4cc', exp=.5), False); o.location = loc; d = o.data; C = np.array([V[own == k].mean(0) if (own == k).any() else (0, 0, 0) for k in range(n)]); aus = C.copy(); aus[:, 2] = (C[:, 2]-1.)*.35; aus[:, :2] /= np.linalg.norm(aus[:, :2], axis=1)[:, None]+.03; vel = aus*rg.uniform(.7, 1.5, n)[:, None]+rg.normal(0, .18, (n, 3)); ax = rg.normal(0, 1, (n, 3)); om = rg.uniform(.6, 2.2, n)
+    V = np.array(V); own = np.array(own); o = kern._mesh('splitter', V, F, m or klar('scherbe', '#f2fbff', .13, '#dff3ff', glanz=.28, rand=1., leucht=.25, rfarbe='#7fb4cc', exp=.5), False); o.location = loc; d = o.data; C = np.array([V[own == k].mean(0) if (own == k).any() else (0, 0, 0) for k in range(n)]); aus = C.copy(); aus[:, 2] = (C[:, 2]-1.)*.35; aus[:, :2] /= np.linalg.norm(aus[:, :2], axis=1)[:, None]+.03; vel = aus*rg.uniform(.7, 1.5, n)[:, None]+rg.normal(0, .18, (n, 3)); ax = rg.normal(0, 1, (n, 3)); om = rg.uniform(.6, 2.2, n)
     if len(d.vertices) != len(V): raise RuntimeError('splitter')
     def neu(f):
         q = f-f0; sp = .010*rampe(f, f0-riss, f0-1); e = kraft*(1.25*(1-math.exp(-max(0, q)/2.6))+.040*max(0, q)); X = V+(C*np.array([1, 1, .25])*sp*4)[own]
@@ -494,7 +494,7 @@ def s1(t):          # Jonas hangs his shirt on the sprinkler
     schwung(ST, [(1, -.3), (a+4, .5), (a+12, -.4), (sp, .1), (sp+7, .8), (sp+15, -.6), (sp+24, .4), (t.N, -.1)]); key(D['g'], 'rotation_euler', [(1, (0, 0, g0)), (sp-1, (0, 0, g0)), (sp+2, (.0, .07, g0)), (sp+5, (0, -.04, g0)), (sp+8, (0, 0, g0))])
     kamera([(1, (.22, -2.05, 1.66), (-.085, 0, 1.735)), (sp, (.14, -1.78, 1.74), (-.08, 0, 1.80)), (t.N, (.08, -1.50, 1.82), (-.065, 0, 1.880))], 60, fstop=3.2, scharf=(0, -.05, 2.0))
     if os.environ.get('OHNE'): return
-    h = _jonas(t); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.02, -.20, .415))); Mo.set_pose(h, 'steht', a, 7, arm_L=_greif((.055, -.16, .44))); Mo.set_pose(h, 'steht', sp-6, 12, arm_L=_greif((.10, -.24, .22), dir=(.0, -.5, 1))); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', sp-3); Mo.look(h, tuple(z), 0)
+    h = _jonas(t); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.02, -.20, .415))); Mo.set_pose(h, 'steht', a, 7, arm_L=_greif((.055, -.16, .44))); Mo.set_pose(h, 'steht', sp-6, 12, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.emotion(h, 'freundlich', 0); Mo.emotion(h, 'strahlt', sp-3); Mo.look(h, tuple(z), 0)
 def _jonas(t):
     import motion as Mo; from actors import eyes
     h = mensch('jonas', 'drinnen', loc=(-.27, .12), dreh=16); Mo.idle(h, 0, t.N, seed=2); gesichtslicht(eyes(h), .55); print('Augen', eyes(h)); return h
@@ -511,11 +511,11 @@ def s12(t):         # and that is where the shirt hangs
     _raum(); D = _spr(amp=False, stopfen=False); hg, he = t.wort('hängt'), t.wort('Hemd'); g = D['g']; G, ST = hemd(True); z = D['ruhe']; w = GIER
     key(G, 'location', [(1, z), (t.N-11, z), (t.N-5, z+Vector((-.03, -.02, .022))), (t.N, z+Vector((-.05, -.05, .004)))]); key(G, 'rotation_euler', [(1, (.02, 0, w)), (14, (-.02, .03, w)), (28, (.02, -.025, w)), (44, (0, .02, w)), (t.N, (.02, -.02, w))]); schwung(ST, [(1, .15), (14, -.2), (28, .2), (44, -.15), (t.N, .1)])
     for o in (strahl(-20, 5, .4, -3.36), film(-20), regen(1900, -60, v=1.15, g=.20, leben=22, gr=.085, streu=.6, lang=3.6, seed=7, boden=-60, grenze=(60, -46))): o.parent = g
-    kamera([(1, (.08, -1.52, 1.80), (-.06, 0, 1.86)), (hg, (.14, -1.75, 1.74), (-.08, 0, 1.80)), (t.N, (.22, -2.05, 1.66), (-.085, 0, 1.735))], 60, fstop=3.2, scharf=(-.1, -.05, 1.9))
+    kamera([(1, (.08, -1.62, 1.78), (-.115, 0, 1.83)), (hg, (.14, -1.75, 1.74), (-.08, 0, 1.80)), (t.N, (.22, -2.05, 1.66), (-.085, 0, 1.735))], 60, fstop=3.2, scharf=(-.1, -.05, 1.9))
     # drops that fall off hem and sleeves; the big one lands on the forehead
     if os.environ.get('OHNE'): return
-    h = _jonas(t); e = eyes(h); Mo.emotion(h, 'genervt', 0); Mo.emotion(h, 'traurig', he-2); Mo.look(h, (.5, -2., 1.5), 0); Mo.look(h, tuple(z-Vector((0, 0, .05))), hg-2, .7, 7); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.10, -.24, .22), dir=(.0, -.5, 1))); Mo.set_pose(h, 'steht', he-5, 11, arm_L=_greif((.055, -.14, .44))); Mo.set_pose(h, 'steht', t.N-10, 9, arm_L=_greif((.02, -.20, .415)))
-    st = Vector((e[0]+.03, e[1]-.03, e[2]+.055)); T = kugel(.013, st, tropfen_m(), (1, 1, 1.35), 3, 'tropfen'); f = he+3; key(T, 'location', [(1, st+Vector((0, 0, .42))), (f-7, st+Vector((0, 0, .42))), (f, st)], 'rein'); key(T, 'scale', [(1, (0, 0, 0)), (f-10, (0, 0, 0)), (f-7, (1, 1, 1.4)), (f, (1, 1, 1.3)), (f+1, (0, 0, 0))], 'linear')
+    h = _jonas(t); e = eyes(h); Mo.emotion(h, 'genervt', 0); Mo.emotion(h, 'traurig', he-2); Mo.look(h, (.5, -2., 1.5), 0); Mo.look(h, tuple(z-Vector((0, 0, .05))), hg-2, .7, 7); Mo.set_pose(h, 'steht', 0, arm_L=_greif((.13, -.07, .20), dir=(.0, -.3, 1))); Mo.set_pose(h, 'steht', he-5, 11, arm_L=_greif((.055, -.14, .44))); Mo.set_pose(h, 'steht', t.N-10, 9, arm_L=_greif((.02, -.20, .415)))
+    st = Vector((e[0]+.03, e[1]-.03, e[2]+.055)); T = kugel(.013, st, tropfen_m(), (1, 1, 1.35), 4, 'tropfen'); f = he+3; key(T, 'location', [(1, st+Vector((0, 0, .26))), (f-5, st+Vector((0, 0, .26))), (f, st)], 'rein'); key(T, 'scale', [(1, (0, 0, 0)), (f-6, (0, 0, 0)), (f-4, (1, 1, 1.4)), (f, (1, 1, 1.3)), (f+1, (0, 0, 0))], 'linear')
     rg = np.random.RandomState(3); n = 22; a = rg.uniform(0, 6.3, n); v = rg.uniform(.004, .013, n); vz = rg.uniform(.004, .014, n); s = rg.uniform(.0015, .0036, n)
     def fn(q): tau = np.clip(q-f, 0, 99); return np.stack([st.x+v*np.cos(a)*tau, st.y-.01+v*np.sin(a)*tau*.8-.002*tau, st.z+vz*tau-.0011*tau**2], 1), None, s*(tau > 0)*(tau < 16)
     schwarm(kugel(1, sub=2), n, fn, tropfen_m()); _nassmachen(h)
