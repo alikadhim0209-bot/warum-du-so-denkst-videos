@@ -266,15 +266,26 @@ def feile_an(fe, c, r, x, z, wipp=0.): fe.location = c+FN*(r+.225+z)+FX*(x+.4); 
 TT = -3.                              # table top, low enough for the whole hand
 BL = (-1.5, 4.6, -4.6, .15)            # wooden block in front of the hand, top at z = 0
 def block(G, m): x0, x1, y0, y1 = BL; b = box((x1-x0, y1-y0, -TT), ((x0+x1)/2, (y0+y1)/2, TT/2), m, r=.12, name='block'); b.parent = G; return b
+def rundkuppe(h, S, k=2, ab=.5, st=.9, r=1.):      # the finger tip of the kit is angular in an extreme macro: draws the end of the last bone onto an ellipsoid
+    o = [q for q in bpy.data.objects if q.type == 'MESH' and q.name.startswith('hand'+S) and len(q.data.vertices) > 9000][0]; me = o.data; V = np.empty(len(me.vertices)*3, 'f4'); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3).astype(float)
+    g = o.vertex_groups[f'finger{k}-3.{S}'].index; w = np.zeros(len(V)); b = h.rig.data.bones[f'finger{k}-3.{S}']; a, e = np.array(b.head_local), np.array(b.tail_local); L = np.linalg.norm(e-a); d = (e-a)/L
+    for v in me.vertices:
+        for q in v.groups:
+            if q.group == g: w[v.index] = q.weight
+    t = (V-a) @ d; I = np.nonzero((w > .5) & (t > ab*L))[0]; X = V[I]; z = t[I]; ring = X[z < z.min()+.25*(z.max()-z.min())]; c = ring.mean(0); c = c+d*((a+d*z.min()-c) @ d); Y = X-c-np.outer((X-c) @ d, d); q, _, ax = np.linalg.svd(Y-Y.mean(0), full_matrices=False); u, v = ax[0], ax[1]
+    A = np.abs((ring-c) @ u).max()*r, np.abs((ring-c) @ v).max()*r, z.max()-z.min(); K = np.c_[(X-c) @ u/A[0], (X-c) @ v/A[1], np.maximum((X-c) @ d, 0)/A[2]]; l = np.linalg.norm(K, axis=1); m = np.clip(K[:, 2]/.25, 0, 1); m = st*m*m*(3-2*m); f = 1+m*(1/np.maximum(l, .2)-1)
+    print('kuppe mm', np.round(np.array(A)*1000, 1), len(I), 'f %.2f..%.2f' % (f.min(), f.max())); V[I] = c+(X-c)*f[:, None]; me.vertices.foreach_set('co', V.astype('f4').ravel()); me.update()
 def haltehand(R=1.5, oeffnen=None):
     c = C*.01; ax = Vector((math.sin(-GIER)*-1, -math.cos(GIER), 0)); ax = (Matrix.Rotation(GIER, 3, 'Z') @ Vector((0, -1, 0))); qu = Matrix.Rotation(GIER, 3, 'Z') @ Vector((1, 0, 0)); P = lambda u, z, d: tuple(c+qu*u*.01+Vector((0, 0, z*.01))+ax*d*.01)
-    r = R/1.5; return hand_('halt', contacts={1: P(-.88*(R+.50), -.47*(R+.50), .02), 2: P(.985*(R+.60), -.17*(R+.60), -.10), 3: P(.62*(R+.64), -.78*(R+.64), -.10)}, wrist=(-.095, .060, -.020), dir=(.80, -.10, .60), palm=(-.05, -.98, -.05), side='L', curl={1: (0, 10, 18, 20), 4: (0, 58, 74, 46), 5: (0, 62, 78, 48)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048))
+    r = R/1.5; h, H = hand_('halt', contacts={1: P(-.88*(R+.50), -.47*(R+.50), .02), 2: P(.985*(R+.60), -.17*(R+.60), -.10), 3: P(.62*(R+.64), -.78*(R+.64), -.10)}, wrist=(-.095, .060, -.020), dir=(.80, -.10, .60), palm=(-.05, -.98, -.05), side='L', curl={1: (0, 10, 18, 20), 4: (0, 58, 74, 46), 5: (0, 62, 78, 48)}, who='mann', sleeve='#6b6f76', skin_kw=dict(res=2048, blotches=.12, redness=.3, sss=.2, bump=.5, fold=.35, warmth=.25, brightness=.96)); rundkuppe(h, 'L', ab=.33)
+    pb = h.rig.pose.bones['finger2-3.L']; pb.rotation_quaternion = pb.rotation_quaternion @ Matrix.Rotation(math.radians(-85), 3, 'Y').to_quaternion()      # nail turned away from the camera
+    return h, H
 def hub(P):                            # P = [(frame, x of the file, height above the coin)]
     return bahn([(f, x) for f, x, _ in P]), bahn([(f, z) for f, _, z in P])
 def s1(t):                             # the file robs the coin, then the thumb flicks it up
     licht_bank(); G = leer(skala=.01); N = t.N; fb = t.wort('beklauen'); fu = t.wort('und'); fz = t.wort('bezahlen'); tisch_ = tisch(TT, 60, 30, y0=8, bretter=5)
     for o in tisch_: o.parent = G
-    block(G, HOLZ())
+    block(G, gestreckt('holzblock', '#a8703f', .5, 0, (.35, 5, 5), relief=.22, korn=2.4, fleck=.7, fleck_farbe='#7a4a26', lack=.15))
     tf = bahn([(1, .05), (fu, .15)], 'linear'); a = muenze(nr=200); a = stufen(a, befeilt(a, .03, kipp=KI), np.linspace(.05, .15, 9), tf, N); a.parent = G; a.location = C; a.rotation_euler = (pi/2, 0, GIER)
     h, H = haltehand(); fe, _ = feile(); fe.parent = G; X, Z = hub([(1, -1.0, 0), (9, 2.6, 0), (15, -2.2, .10), (16, -2.3, 0), (27, 2.7, 0), (33, -2.0, .10), (34, -2.1, 0), (fb+9, 2.6, 0), (fu, 3.4, .4), (fu+12, 15, 3.5)])
     def neu(f):

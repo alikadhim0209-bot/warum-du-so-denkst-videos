@@ -158,7 +158,20 @@ def reiben(H, f0, f1, hub=.017, takt=8., ph=0.):
 def licht_aussen(): studio(s=.16, mitte=(-.03, -.03, 1.21), key=1.2, fuell=1.0)
 
 def emil(t, loc, dr, seed=3, **k):
-    import motion as Mo; from actors import eyes; h = mensch('emil', 'drinnen', loc=loc, dreh=dr, **k); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'steht_frei', 0); bpy.context.view_layer.update(); return h, eyes(h), Mo
+    import motion as Mo; from actors import eyes; h = mensch('emil', 'drinnen', loc=loc, dreh=dr, **k); Mo.idle(h, 0, t.N, seed=seed); Mo.set_pose(h, 'steht_frei', 0); bpy.context.view_layer.update(); kopfhaut(); return h, eyes(h), Mo
+def kopfhaut():
+    """scalp between the roots matt and dark like the hair (it shone through at the crown); only where hair grows on all sides, the hairline stays as it is"""
+    from scipy.spatial import cKDTree
+    b, c = bpy.data.objects['emil_body'], bpy.data.objects['emil_hair']; n = len(b.data.vertices); V = np.empty(n*3, 'f4'); b.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); P = np.empty(len(c.data.points)*3, 'f4'); c.data.points.foreach_get('position', P); P = P.reshape(-1, 3)
+    R = P[[q.first_point_index for q in c.data.curves]]; T = cKDTree(R); w = np.zeros(n)
+    for i, ix in enumerate(T.query_ball_point(V, .014)):
+        if len(ix) > 25: w[i] = np.clip((.0062-np.linalg.norm(R[ix].mean(0)-V[i]))/.0025, 0, 1)
+    a = b.data.attributes.new('kopfhaut', 'FLOAT', 'POINT'); a.data.foreach_set('value', w.astype('f4')); print('Kopfhaut: Punkte', int((w > .5).sum()))
+    t = b.data.materials[0].node_tree; L = t.links; s = next(q for q in t.nodes if q.type == 'BSDF_PRINCIPLED'); at = t.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'kopfhaut'
+    for name, ziel in (('Base Color', (.030, .019, .010, 1)), ('Roughness', 1.), ('Specular IOR Level', 0.), ('Coat Weight', 0.), ('Subsurface Weight', 0.)):
+        e = s.inputs[name]; m = t.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA' if name == 'Base Color' else 'FLOAT'; A, B = [q for q in m.inputs if q.enabled and q.name in 'AB']; O = next(q for q in m.outputs if q.enabled); A.default_value = e.default_value; B.default_value = ziel
+        if e.is_linked: L.new(e.links[0].from_socket, A)
+        L.new(at.outputs['Fac'], next(q for q in m.inputs if q.enabled and q.name == 'Factor')); L.new(O, e)
 def flocken(c, n, f0, N, seed=1, weit=.10, richtung=(-.5, -.6, .3), r=.0011, dauer=20):
     """crumbs of paint that fly off"""
     g = random.Random(seed); ms = [mat('flocke0', '#0b62dc', .4), mat('flocke1', '#d7dce0', .3, 1.), mat('flocke2', '#2f86f5', .4)]
