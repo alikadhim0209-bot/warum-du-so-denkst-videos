@@ -1,6 +1,6 @@
 # Grab zwölf (`glocke`): Texte zum Hochladen
 
-Kurzer Film (1:37): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. Geplant: 3.1., 14 Uhr. Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich.
+Kurzer Film (1:41): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. Geplant: 3.1., 14 Uhr. Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich.
 
 **Titelbilder:** `titelbilder/glocke.jpg` (Empfehlung), `titelbilder/glocke-2.jpg`
 
