@@ -455,3 +455,14 @@ Keine Idee erzählt eines der 16 Videos aus Abschnitt 1.2 nach. Die übrigen 18 
 3. **Nr. 8 (Nein):** Regel-Stadt mit sofort verständlichem Verbot und günstigem Bildaufwand.
 
 Das ist eine begründete Einschätzung, keine Prognose für Aufrufe. Nr. 1 braucht ein sichtbares Zeichen für Lautstärke, etwa farbige Schallringe, damit sie auch ohne Ton funktioniert.
+
+## Nachtrag: Tipps aus einer fremden „Was wäre, wenn"-Analyse (ab Folge 11)
+
+Quelle: YouTube-Video GNQA_3R_V8E (nur Text ausgewertet, Zahlen sind Angaben des Videos). Vieles machen wir schon. Neu und zu prüfen:
+
+- [ ] **Eine unmögliche Sache mit einer Zahl** schon im Titel, so dass man den Film nach einer Zeile vor sich sieht.
+- [ ] **Ein wahrer Fakt** je Folge, der etwas Unmögliches erdet (echte Physik, echtes Alltagswissen).
+- [ ] **Geheimnis:** Das Publikum weiß etwas, das die Leute im Film nicht wissen. Jeder Spott ist dann ein Versprechen.
+- [ ] **Eine Lücke zum Diskutieren** bewusst offen lassen. Sie darf die Regel nicht brechen.
+- [ ] **Treffer:** langsam ausholen, Schlag in 2 Bildern, kurz alles anhalten, dann langsam fallen.
+- [ ] **Prüfregel mit Zahl** statt „sieht gut aus": Bewegen sich die Beine, muss sich auch der Körper bewegen.
