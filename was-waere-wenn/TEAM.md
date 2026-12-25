@@ -23,7 +23,7 @@ Mit vielen Agenten parallel arbeiten (Workflow oder Agent, ausdrücklich gewüns
 
 ## Bild
 - V2=1, `shots3d/`, drehbare Figuren, echte 3D-Kamerafahrten, Schatten. Vorhandene Kulissen zuerst wiederverwenden.
-- Einstellungen im Median rund 1,8 s, gemischt 0,8 bis 4 s, höchstens ein Viertel frontal, sonst Halbprofil, Profil, Rücken, über die Schulter, von oben, Totale.
+- Etwa die Hälfte der Einstellungen unter 1,5 s, gemischt 0,8 bis 4 s, nie zweimal dasselbe Bild (`LANGFILM.md`), höchstens ein Viertel frontal, sonst Halbprofil, Profil, Rücken, über die Schulter, von oben, Totale.
 - Trockenes, ruhiges Spiel, halb geschlossene Lider, kleine Gesten, nach jeder Pointe 0,5 bis 1 s stehen lassen. HUMOR.md gilt.
 - Bild hell und gut erkennbar, Figuren stehen auf dem Boden, Gesichter nicht verdeckt oder abgeschnitten, Gegenrichtungen ausgestattet.
 - Etwa 5 bis 6 Fahrten je Kapitel, mehrfach nutzen. Erst Entwürfe als Bogen ansehen, dann `--final`. Hintergründe in voller Auflösung.

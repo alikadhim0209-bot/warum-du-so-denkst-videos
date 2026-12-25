@@ -47,12 +47,12 @@ Frei zeichnen: `k.draw((c, tt) => {...})`.
 
 ## Werkzeug (`cd was-waere-wenn`)
 - `node engine/cli.js info ep01-ein-bein <kapitel>` Zeilen, Wortzeiten, Shots
-- `node engine/cli.js check ep01-ein-bein <kapitel>` Fehlertest
+- `node engine/cli.js check ep01-ein-bein <kapitel>` Fehlertest, danach die Bildregeln (`engine/regeln.js`: Laufen auf der Stelle, Schnitttempo, gleiches Bild). Ausnahmen: `aufDerStelle: 'Grund'` in `k.actor`, `wieder: 'Grund'` als Shot-Option
 - `node engine/cli.js sheet ep01-ein-bein <kapitel> --n 4 --shots 1-6 --w 480 --out <scratch>/x.jpg` Kontaktbogen → mit Read ANSEHEN
 - `node engine/cli.js still ep01-ein-bein 'kapitel#3@1.2' --out <scratch>/y.png`
 
 ## Bildregeln
-- Alle 2–5 s ein neuer Shot oder eine klare neue Aktion; in jedem Shot bewegt sich etwas (Kamera reicht nicht). Größen wechseln: Totale → Halbnah → Nah. Gesprochene Pointe = Nahaufnahme mit trockenem Blick (deadpan/smug), eine halbe Sekunde stehen lassen.
+- Etwa die Hälfte der Shots unter 1,5 s (`LANGFILM.md`), sonst spätestens alle 2–5 s ein neuer Shot oder eine klare neue Aktion; in jedem Shot bewegt sich etwas (Kamera reicht nicht). Größen wechseln: Totale → Halbnah → Nah. Gesprochene Pointe = Nahaufnahme mit trockenem Blick (deadpan/smug), eine halbe Sekunde stehen lassen.
 - Bild zeigt genau, wovon der Satz spricht – im Moment des Wortes (`k.w`). Gags sichtbar zu Ende spielen.
 - Figuren groß genug (Kopf mind. 1/6 der Bildhöhe, nah 1/2), nichts Wichtiges am Rand oder verdeckt, Füße auf dem Boden, keine Figur schwebt ungewollt, Hände/Requisiten passen zusammen.
 - Links/rechts-Kontinuität innerhalb einer Szene. DU ist geschlechtsneutral; Alter je Kapitel: du1, du5, du6, du9, du10, du12, du13, du14.

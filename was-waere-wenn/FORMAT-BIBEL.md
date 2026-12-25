@@ -1,5 +1,7 @@
 # Format-Bibel: animierte „Was wäre, wenn du …"-Geschichten auf Deutsch
 
+**Neue Folgen: zusätzlich `LANGFILM.md`.** Bei Widerspruch gilt `LANGFILM.md`.
+
 **Datenbasis**
 
 - 34 lange Videos des Kanals wurden katalogisiert (Titel, Länge, Aufrufe).
@@ -101,8 +103,8 @@ Wortbudget bei 175 Wörtern/min, Summe 2.625.
 
 | Zeit | % | Wörter | Aufgabe |
 |---|---|---|---|
-| 0:00–0:15 | 0–2 | 44 | **Hook.** Prämisse in einem Satz. Sofort in eine laufende, peinliche Notlage mit Zahl und Frist. Keine Begrüßung. |
-| 0:15–0:30 | 2–3 | 44 | **Mini-Auflösung.** Ein Zeuge reagiert völlig alltäglich. Erster Lacher spätestens hier. |
+| 0:00–0:15 | 0–2 | 44 | **Hook.** Prämisse in einem Satz. Sofort in den spannendsten Moment aus dem Höhepunkt, mit Zahl und Frist. Keine Begrüßung. |
+| 0:15–0:30 | 2–3 | 44 | **Erster Lacher, Rücksprung.** Ein Zeuge reagiert völlig alltäglich. Dann zurück an den Anfang („Drei Wochen vorher."). Die Gefahr bleibt offen. |
 | 0:30–1:30 | 3–10 | 175 | **Regel und Beziehung.** Herkunft in zwei Sätzen. Regel durch ein misslungenes Experiment. Eine Sperre nebenbei erwähnen. |
 | 1:30–2:30 | 10–17 | 175 | **Erster Spaß, Herz pflanzen.** Eine geliebte Person bittet um etwas Winziges. Das private Zeichen entsteht. Du sagst „morgen". Optional: Zuschauerfrage (max. 10 s). |
 | 2:30–5:00 | 17–33 | 438 | **Steigerung A.** 4–5 schnelle Szenen: Haus, Schule, Freunde, Stadt. Erstes Rätseldetail als Pointe getarnt. |
@@ -111,7 +113,7 @@ Wortbudget bei 175 Wörtern/min, Summe 2.625.
 | 8:00–9:00 | 53–60 | 175 | **Umschlag.** Ein schlichter Satz der anderen Person. Du hast keine Antwort. Gagdichte fällt fast auf null. |
 | 9:00–10:45 | 60–72 | 306 | **Preis und Suche.** Zwei bis drei Versuche, jeder scheitert aus einem anderen Grund. Falscher Ausweg. |
 | 10:45–11:30 | 72–77 | 131 | **Wahrheit.** Die Hinweise ergeben ein neues Bild. Zeigen, nicht erklären. |
-| 11:30–13:15 | 77–88 | 306 | **Höhepunkt, fast in Echtzeit.** Ein Ort. Die Sperre vom Anfang blockiert die Kraft. Lösung nur aus Dingen, die schon da waren. |
+| 11:30–13:15 | 77–88 | 306 | **Höhepunkt, fast in Echtzeit.** Das Bild vom Anfang kehrt wieder und löst sich auf. Ein Ort. Die Sperre vom Anfang blockiert die Kraft. Lösung nur aus Dingen, die schon da waren. |
 | 13:15–14:15 | 88–95 | 175 | **Emotionale Auflösung.** Das private Zeichen ersetzt die Rede. 3–5 Requisiten kehren schnell zurück. |
 | 14:15–15:00 | 95–100 | 131 | **Epilog.** Szene vom Anfang mit vertauschten Rollen. Letzter gesprochener Satz = Ende. Kein Outro. |
 
@@ -322,7 +324,8 @@ Unsere Serie sieht **absichtlich anders** aus als das Original. Wir übernehmen 
 
 **Idee**
 
-- [ ] Passt die Regel in einen Satz mit höchstens 15 Wörtern?
+- [ ] Sind alle Zeilen aus `LANGFILM.md` in `plan.md` ausgefüllt?
+- [ ] Passt die Regel in einen Satz mit höchstens 15 Wörtern, mit einer Zahl darin?
 - [ ] Weiß der Zuschauer in 3 Sekunden, was er selbst tun würde?
 - [ ] Ist die Wirkung ohne Ton sichtbar?
 - [ ] Gibt es genau eine Sperre, eine Nebenwirkung und einen Preis?
@@ -330,8 +333,8 @@ Unsere Serie sieht **absichtlich anders** aus als das Original. Wir übernehmen 
 
 **Hook**
 
-- [ ] Läuft nach dem ersten Satz sofort eine Szene mit Zahl und Frist?
-- [ ] Gibt es bis 0:30 eine vollständige kleine Auflösung mit Zeugen?
+- [ ] Beginnt der Film im spannendsten Moment aus dem Höhepunkt, mit Zahl und Frist?
+- [ ] Gibt es bis 0:30 einen Lacher mit Zeugen und den Rücksprung, ohne die Gefahr aufzulösen?
 - [ ] Kommt die Herkunft erst nach dem ersten Lacher?
 
 **Aufbau**
