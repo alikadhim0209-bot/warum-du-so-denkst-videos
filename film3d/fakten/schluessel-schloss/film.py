@@ -242,7 +242,7 @@ def s10(t):                           # mortise lock, open side: the cam nose pu
     F = [(-1.2, 8.75), (2.6, 8.75), (2.6, 8.15), (X1+1.0, 8.15), (X1+1.15, 8.3), (X1+1.15, 10.1), (X1+1.0, 10.25), (2.6, 10.25), (2.6, 9.65), (-1.2, 9.65)]; strang(F, -.6, .6, MM('nickel'), .04, 'y'); fe = feder(None, 2.3, 2.3, .62, .06, 7); fe.rotation_euler = (0, math.pi/2, 0); fe.location = (.25, 0, 9.2)
     nuss = zyl(.95, 1.2, (0, 0, 6.4), 'messing', 'y'); vk = box((.8, 3, .8), (0, 0, 6.4), MM('bohrung'), r=0); bohren(nuss, vk); box((.42, 1.1, 1.9), (-.62, .02, 7.65), 'messing', r=.06)
     for x, z in ((-3.1, 11.8), (4.5, 11.8), (-3.1, -3.4), (4.5, -3.4)): zyl(.22, 1.5, (x, 0, z), 'stahl', 'y')
-    kamera([(1, (5.2, -32, 6.0), (3.0, 0, -.6)), (fg, (3.6, -30, 5.2), (2.8, 0, -.5)), (t.N, (.6, -27, 4.2), (2.1, 0, -.3))], 62)
+    kamera([(1, (4.6, -31, 5.6), (3.05, 0, -.55)), (t.N, (2.6, -28.5, 4.6), (3.05, 0, -.45))], 62)       # nearly still, so that the way of the bolt is seen
 def s11(t):                           # field of keys, rows flip up from the front to the back
     studio(s=16, mitte=(0, 6, 1), key=.8); f0 = t.wort('Zehntausende'); rng = random.Random(4)
     boden = box((400, 700, .2), (0, 250, -.1), mat('boden', '#5cb3e8', .85), r=0); V = []
