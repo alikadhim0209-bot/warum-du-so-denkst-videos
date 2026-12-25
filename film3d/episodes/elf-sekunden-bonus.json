@@ -172,7 +172,7 @@
    "variant": "buero",
    "focus": "jonas",
    "size": "halbnah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "rein",
    "actors": [
@@ -180,7 +180,7 @@
      "key": "jonas",
      "outfit": "buero",
      "mark": "gast",
-     "pose": "reicht",
+     "pose": "zeigt_schein",
      "emotion": "traurig",
      "look": "viktor",
      "prop": {
@@ -191,6 +191,19 @@
        "data": {
         "text": "Jonas\n500 €"
        }
+      },
+      "grip": "schein",
+      "data": {
+       "marke": false
+      }
+     },
+     "over": {
+      "arm_R": {
+       "at": [
+        -0.03,
+        -0.42,
+        -0.1
+       ]
       }
      }
     },
@@ -235,7 +248,7 @@
      "mark": "gast",
      "pose": "haende_tisch",
      "emotion": "strahlt",
-     "look": "hand"
+     "look": "chef"
     }
    ],
    "sfx": [],
@@ -297,7 +310,21 @@
     }
    ],
    "sfx": [],
-   "note": "Überblick: Chef Viktor hinter dem Schreibtisch, Jonas davor. Alle gut gelaunt."
+   "note": "Überblick: Chef Viktor hinter dem Schreibtisch, Jonas davor. Alle gut gelaunt.",
+   "kamera": [
+    [
+     -1.75,
+     -3.55,
+     1.55
+    ],
+    [
+     -0.12,
+     0.05,
+     1.02
+    ],
+    2.3,
+    5.6
+   ]
   },
   {
    "id": "s5",
@@ -361,7 +388,8 @@
        "line": "l6",
        "word": 2,
        "emotion": "strahlt",
-       "look": "viktor"
+       "look": "viktor",
+       "staerke": 0.75
       }
      ]
     }
@@ -389,7 +417,7 @@
      "key": "viktor",
      "outfit": "anzug",
      "mark": "chef",
-     "pose": "reicht",
+     "pose": "zeigt_schein",
      "emotion": "freundlich",
      "look": "lena",
      "prop": {
@@ -400,6 +428,24 @@
        "data": {
         "text": "Lena"
        }
+      },
+      "grip": "schein",
+      "data": {
+       "marke": false
+      }
+     },
+     "shift": [
+      0,
+      0,
+      -28
+     ],
+     "over": {
+      "arm_R": {
+       "at": [
+        0.05,
+        -0.42,
+        -0.1
+       ]
       }
      }
     },
@@ -409,11 +455,30 @@
      "mark": "steht",
      "pose": "steht",
      "emotion": "freundlich",
-     "look": "viktor"
+     "look": "viktor",
+     "shift": [
+      0.4,
+      0.06,
+      42
+     ]
     }
    ],
    "sfx": [],
-   "note": "Viktor reicht Lena, die neben dem Tisch steht, den zweiten Umschlag."
+   "note": "Viktor reicht Lena, die neben dem Tisch steht, den zweiten Umschlag.",
+   "kamera": [
+    [
+     -0.4,
+     -1.45,
+     1.42
+    ],
+    [
+     -0.48,
+     0.7,
+     1.12
+    ],
+    2.3,
+    4.0
+   ]
   },
   {
    "id": "s8",
@@ -542,7 +607,8 @@
        "word": 3,
        "pose": "hand_offen"
       }
-     ]
+     ],
+     "staerke": 0.8
     }
    ],
    "sfx": [],
@@ -560,8 +626,8 @@
    "set": "buero",
    "variant": "buero",
    "focus": "jonas",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -569,16 +635,25 @@
      "key": "jonas",
      "outfit": "buero",
      "mark": "gast",
-     "pose": "haende_tisch",
+     "pose": "handy_schauen",
      "emotion": "traurig",
      "look": "hand",
      "beats": [
       {
        "line": "l13",
        "word": 3,
-       "pose": "reicht",
+       "pose": "zeigt_schein",
        "emotion": "neutral",
-       "look": "viktor"
+       "look": "viktor",
+       "over": {
+        "arm_R": {
+         "at": [
+          -0.03,
+          -0.42,
+          -0.1
+         ]
+        }
+       }
       }
      ],
      "prop": {
@@ -589,6 +664,10 @@
        "data": {
         "text": "Jonas\n500 €"
        }
+      },
+      "grip": "schein",
+      "data": {
+       "marke": false
       }
      }
     }
@@ -774,8 +853,8 @@
    "set": "buero",
    "variant": "buero",
    "focus": "viktor",
-   "size": "nah",
-   "angle": "links",
+   "size": "halbnah",
+   "angle": "front",
    "height": "augen",
    "move": "ruhig",
    "partner": "gast",
@@ -854,7 +933,11 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "geschockt",
-     "look": "hand",
+     "look": [
+      0.55,
+      0.6,
+      -0.22
+     ],
      "beats": [
       {
        "line": "l22",
@@ -924,7 +1007,11 @@
      "mark": "chef",
      "pose": "haende_tisch",
      "emotion": "geschockt",
-     "look": "hand",
+     "look": [
+      0.55,
+      0.6,
+      -0.22
+     ],
      "beats": [
       {
        "line": "l24",
