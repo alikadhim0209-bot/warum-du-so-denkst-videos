@@ -725,7 +725,7 @@ Witz: Vier Schatten jubeln, aber über eine Bratwurst. Öffentliches Missverstä
 | 9.Vor | SN.s_stand | DU am Ende einer Schlange, stellt sich auf Zehen · enger, `k.cam` 1,15 | — |
 | 9.Alle | SN.s_stand | Neun Leute bekommen neun Tüten Pommes, einer nach dem anderen gehen sie weg; die Wurst liegt immer noch da | `kasse` ×3 |
 | 10 | SN.s_wurst | Uhr am Stand 20:20, Beckers Zange, Wurst auf der Pappe, DU bekommt sie wie einen Pokal | `tick` |
-| 10.reißt | SN.s_wurst | Pose `jubel`, vier Schatten jubeln mit, **Einrasten** ×4 | `click` + `tock` |
+| 10.reißt | SN.s_boden | DU jubelt (Pose `jubel`), **Einrasten**. Die vier Schatten jubeln **nicht** mit, sie zeigen schon 21:20: stehen da und lassen den Kopf hängen, bis Kapitelende | `click` + `tock` |
 | 11 | SN.s_tot | Totenstilles Stadion, nur DU mit Wurst in der Luft. **Halten 0,8 s** | mood `keine` |
 | 12 | SN.s_wurst | DUs Arme bleiben oben, der Kopf dreht sich langsam | — |
 | 12.Der | SN.s_tor | Der Ball rollt im Netz aus, Tafel „**2 : 3**“ | `plopp` leise |

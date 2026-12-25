@@ -41,6 +41,7 @@ Ankunft immer auf die Minute genau, immer mit demselben Umriss. Ende September, 
 | Mo 20:15, Wohnzimmer (Lampe) | sitzt und isst Chips, acht Sekunden weg | 10 | Mo 21:15 (nur Fernseher) | Du darfst länger auf, Wiebke steht vor dem Fernseher. Papa haut gegen die Lampe und hält den Schatten für repariert |
 | Di 18:20, Aula (Lampe hinterm Laken) | hebt etwas hoch, beißt ab, kaut | 11 | Di 19:20 | Buffet, Frikadelle |
 | Mi 19:20, vier Flutlichter | alle vier reißen die Arme hoch und jubeln | 12 | Mi 20:20 | letzte Bratwurst, genau beim zwei zu drei |
+| Mi 20:20, Flutlicht | alle vier lassen den Kopf hängen | 12 | Mi 21:20 | nach dem Streit in 13 (nur Bild, passt zu „Sonst jubelt keiner“) |
 | Mi etwa 20:50, Fahrradständer | nichts | 13 | Mi 21:50 | Du liegst im Dunkeln. Kein Hinweis im Text nötig |
 | Do 9:00, Klassenzimmer | macht einen Satz nach vorn | 14 | Do 10:00 | Ball in den Rücken (nur Bild, du deutest es als Hüpfen) |
 | Do 15:05 (33°) | schüttelt sich wie die Ente | 14 | Do 16:05 (26°) | Pfütze, diesmal ohne Wiebke |
