@@ -2314,7 +2314,8 @@
 "laptop"
 ],
 "schluessel": "steckt",
-"anhaenger": "rot"
+"anhaenger": "rot",
+"hoch": 0.05
 }
 },
 "note": "Die Schreibtischschublade mit Schloss, darin gut sichtbar ein flacher Laptop ohne Logo. Im Schloss steckt der Schlüssel mit rotem Anhänger. Wer den Schlüssel behält, sagt der Erzähler hier bewusst NICHT: Man sieht es in Bild eins und liest es auf dem Regelblatt."
@@ -2371,7 +2372,8 @@
 "data": {
 "name": "Chef",
 "zeit": "21:40",
-"status": "ruft an"
+"status": "ruft an",
+"uhr": "21:40"
 }
 }
 },
@@ -2442,7 +2444,8 @@
 "zettel"
 ],
 "schluessel": "steckt",
-"anhaenger": "rot"
+"anhaenger": "rot",
+"hoch": 0.05
 }
 },
 "note": "Schublade offen, der rote Schlüssel steckt. Auf dem Laptop liegt die ausgedruckte Präsentation, obendrauf groß lesbar Lenas handgeschriebener Zettel. Sie hatte längst alles erledigt."
@@ -2482,7 +2485,9 @@
 "schluessel": "steckt",
 "anhaenger": "rot",
 "hand": "lena",
-"aufkleber": "gelber Klebezettel"
+"aufkleber": "gelber Klebezettel",
+"hoch": 0.05,
+"aermel": "#24416f"
 }
 },
 "note": "Wieder die Schublade: Lenas Hand am roten Schlüssel, der Laptop liegt drin, der gelbe Zettel klebt noch drauf. Diesmal ist es ihre Entscheidung."

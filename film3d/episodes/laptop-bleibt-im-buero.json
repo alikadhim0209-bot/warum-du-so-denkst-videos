@@ -152,15 +152,26 @@
      "outfit": "anzug",
      "mark": "steht",
      "pose": "haelt_hoch",
-     "emotion": "ueberheblich",
+     "emotion": "schmunzelt",
      "look": "kamera",
      "prop": {
       "kind": "schluessel",
       "hand": "R",
       "data": {
        "anhaenger": "rot"
-      }
-     }
+      },
+      "rot": [
+       0,
+       180,
+       0
+      ],
+      "offset": [
+       -0.05,
+       0,
+       0
+      ]
+     },
+     "staerke": 1.1
     }
    ],
    "sfx": [
@@ -192,7 +203,8 @@
       "laptop"
      ],
      "schluessel": "steckt",
-     "anhaenger": "rot"
+     "anhaenger": "rot",
+     "hoch": 0.05
     }
    },
    "sfx": [
@@ -292,7 +304,8 @@
      "mark": "gast",
      "pose": "sitzt",
      "emotion": "besorgt",
-     "look": "viktor"
+     "look": "viktor",
+     "staerke": 0.5
     },
     {
      "key": "viktor",
@@ -387,7 +400,8 @@
      "data": {
       "name": "Chef",
       "zeit": "21:40",
-      "status": "ruft an"
+      "status": "ruft an",
+      "uhr": "21:40"
      }
     }
    },
@@ -438,7 +452,11 @@
     }
    ],
    "sfx": [],
-   "note": "Nachts, das Büro ist leer: Viktor steht allein da, Handy am Ohr, in Panik. Einsatz klar: größter Kunde, morgen um acht, keine Präsentation."
+   "note": "Nachts, das Büro ist leer: Viktor steht allein da, Handy am Ohr, in Panik. Einsatz klar: größter Kunde, morgen um acht, keine Präsentation.",
+   "grade": [
+    5500,
+    0.0
+   ]
   },
   {
    "id": "s10",
@@ -575,7 +593,11 @@
     }
    ],
    "sfx": [],
-   "note": "Mitten in der eigenen Frage merkt er es. Das Gesicht kippt von wütend zu geschockt, dann Stille."
+   "note": "Mitten in der eigenen Frage merkt er es. Das Gesicht kippt von wütend zu geschockt, dann Stille.",
+   "grade": [
+    5500,
+    0.0
+   ]
   },
   {
    "id": "s14",
@@ -655,7 +677,8 @@
      "prop": {
       "kind": "handy",
       "hand": "R"
-     }
+     },
+     "staerke": 1.3
     }
    ],
    "sfx": [],
@@ -687,7 +710,8 @@
       "zettel"
      ],
      "schluessel": "steckt",
-     "anhaenger": "rot"
+     "anhaenger": "rot",
+     "hoch": 0.05
     }
    },
    "sfx": [
@@ -725,7 +749,15 @@
        "data": {
         "text": "Für morgen. Alles fertig. Schönen Feierabend! Lena"
        }
-      }
+      },
+      "data": {
+       "size": "a5"
+      },
+      "rot": [
+       0,
+       0,
+       65
+      ]
      }
     }
    ],
@@ -733,7 +765,14 @@
    "note": "Viktor ganz allein im dunklen, leeren Büro, den Zettel in der Hand. Er schämt sich. Kein Wort.",
    "focus": "viktor",
    "size": "halbtotal",
-   "angle": "links"
+   "angle": "links",
+   "grade": [
+    5500,
+    0.0
+   ],
+   "ohne": [
+    "b_lamp"
+   ]
   },
   {
    "id": "s19",
@@ -781,7 +820,9 @@
      "schluessel": "steckt",
      "anhaenger": "rot",
      "hand": "lena",
-     "aufkleber": "gelber Klebezettel"
+     "aufkleber": "gelber Klebezettel",
+     "hoch": 0.05,
+     "aermel": "#24416f"
     }
    },
    "sfx": [
@@ -821,14 +862,17 @@
     {
      "key": "lena",
      "outfit": "buero",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "steht",
      "emotion": "freundlich",
      "look": "viktor"
     }
    ],
    "sfx": [],
-   "note": "Viktor klein und verlegen hinter seinem Tisch, Lena steht jetzt über ihm."
+   "note": "Viktor klein und verlegen hinter seinem Tisch, Lena steht jetzt über ihm.",
+   "ohne": [
+    "b_lamp"
+   ]
   },
   {
    "id": "s22",
@@ -841,14 +885,14 @@
    "variant": "buero",
    "focus": "lena",
    "size": "halbnah",
-   "angle": "front",
+   "angle": "ueber",
    "height": "augen",
    "move": "rein",
    "actors": [
     {
      "key": "lena",
      "outfit": "buero",
-     "mark": "steht",
+     "mark": "neben",
      "pose": "haelt_hoch",
      "emotion": "schmunzelt",
      "look": "viktor",
@@ -857,7 +901,17 @@
       "hand": "R",
       "data": {
        "anhaenger": "rot"
-      }
+      },
+      "rot": [
+       0,
+       180,
+       0
+      ],
+      "offset": [
+       -0.05,
+       0,
+       0
+      ]
      },
      "beats": [
       {
@@ -866,7 +920,8 @@
        "emotion": "strahlt",
        "look": "kamera"
       }
-     ]
+     ],
+     "staerke": 1.4
     },
     {
      "key": "viktor",
@@ -878,7 +933,24 @@
     }
    ],
    "sfx": [],
-   "note": "Lena reicht ihm den roten Schlüssel zurück. Gleiche Haltung wie Viktor in Bild eins: Schleife."
+   "note": "Lena reicht ihm den roten Schlüssel zurück. Gleiche Haltung wie Viktor in Bild eins: Schleife.",
+   "ohne": [
+    "b_lamp"
+   ],
+   "kamera": [
+    [
+     0.9,
+     1.4,
+     1.6
+    ],
+    [
+     -0.99,
+     -1.21,
+     1.27
+    ],
+    1.42,
+    4.0
+   ]
   }
  ]
 }
