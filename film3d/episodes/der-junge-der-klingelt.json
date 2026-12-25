@@ -232,7 +232,7 @@
       "Ruth",
       "Viktor"
      ],
-     "finger": "kind"
+     "finger": "kind", "schraeg": true
     }
    },
    "sfx": [
@@ -1026,7 +1026,7 @@
       "Vogt",
       "Aydin"
      ],
-     "finger": "kind"
+     "finger": "kind", "schraeg": true
     }
    },
    "sfx": [],
