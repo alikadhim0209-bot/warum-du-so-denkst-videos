@@ -223,7 +223,7 @@ def gestalt():
     f = Figur(dict(name='Die Gestalt', id='fotoautomat.gestalt', makro=dict(gender=.7, age=.8, muscle=.2, weight=.10, height=.88), strecken=dict(Neck=1.1, ForeArm=1.30, HandIndex1=1.35, HandIndex2=1.55, HandIndex3=1.35, HandMiddle1=1.35, HandMiddle2=1.6, HandMiddle3=1.35, HandRing1=1.35, HandRing2=1.55, HandRing3=1.35, HandPinky1=1.35, HandPinky2=1.55, HandPinky3=1.35, HandThumb2=1.4, HandThumb3=1.3), farben=dict(haut='#cfccb6', ringstark=0, nagel='#6b5a34', nagelrand='#4a3b22')))
     f.haar(dict(pony=60, seite=40, hinten=20, farbe='#17150f', dicke=.02)); f.teile.pop('haare'); hd = np.where((f.W0[:, f.names.index('mixamorig:Head')] > .5) & (f.V[:, 1] > f.g('Head')[1] + .05))[0]; f.weg |= set(hd.tolist())
     v = f.V; h = f.g('Head'); np.set_printoptions(precision=2); print('Kopfgelenk', h, 'Auge', f.kf.auge)
-    f._vers = np.array([0, h[1] - 5.36, h[2] + .16]); n0 = set(f.teile); gestaltkopf(f)
+    f._vers = np.array([0, h[1] - 5.20, h[2] + .16]); n0 = set(f.teile); gestaltkopf(f)
     for n in set(f.teile) - n0:
         for t in f.teile[n]: t.V = t.V + f._vers
     mantel(f, '#2a2e33', .16, 1.6, .22, mu=['schmutz', '#14120d', 4.0]); return f.kleid('shoes03', ['#121014'])
