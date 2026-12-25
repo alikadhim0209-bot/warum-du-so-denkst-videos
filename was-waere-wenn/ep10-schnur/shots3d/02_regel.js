@@ -53,7 +53,7 @@ module.exports = (S, T) => {
     k.prop('a_regel_bus', { welt: [[0, ...Q(k, 4.7, 1.42), 0, 'lin'], [.22 * d, ...Q(k, 4.7, 1.62), 0, 'out']], weit: 9, gross: 4, schlaufe: k.t < z2 + .2 ? 1 : 0 });
     k.prop('e10_waeschekorb', { welt: Q(k, 5.0, -2.1), s: 1 });
     const lp = [15.4, 1.55, 1.9], rp = [18.8, 1.55, 1.9];
-    const brandt = A(k, 'brandt', ort(4.3, -1.58), bl(k, 42), { legs: 'sitfloor', emo: [[0, 'surprised'], [r + .2, 'deadpan']], arms: { L: [.55, .25, 'open', 0, 'front', undefined, .5], R: [.16, .9, 'relax'] }, dy: fall(.55), noblink: true });
+    const brandt = A(k, 'brandt', ort(4.3, -1.58), bl(k, 42), { legs: 'sitfloor', emo: [[0, 'surprised'], [r + .2, 'deadpan']], arms: { L: [.55, .25, 'open', 0, 'front', undefined, .5], R: [.62, .5, 'open', 0, 'front', undefined, .35] }, dy: fall(.55), noblink: true });
     const oskar = A(k, 'oskar', ort(3.9, 1.27), bl(k, -35), { legs: 'sitfloor', emo: [[0, 'joy'], [z1, 'happy']], arms: { L: [.6, .1, 'open', 0, 'front', undefined, .4], R: [.5, .4, 'open'] }, dy: fall(.6), noblink: true });
     const du = H.du(k, ort(3.8, -.08), bl(k, 6), { legs: 'sitfloor', emo: [[0, 'surprised'], [r + .2, 'confused'], [z3 + .25, 'deadpan']], look: [[0, 0, 0], [z1, .8, .1], [z3 - .05, .8, .1], [z3 + .1, -.8, .3]], arms: { L: [.86, .1, 'open', 0, 'mid', undefined, .15], R: [.86, .1, 'open', 0, 'mid', undefined, .15] }, dy: fall(.6), noblink: true,
       schnuere: { oskar: { nach: [oskar, 'rechts'], ab: z1, zug: 1 }, bus: { nach: BUSHAND(k), ab: z2, zug: 1, enden: ['knoten', 'leer'] }, brandt: { nach: [brandt, 'rechts'], ab: z3, zug: 1 }, faden: { ...GRAU, dick: .39, nach: [...Q(k, 3.6, -.5), .02], verliert: .15, hang: .4, boden: 0 }, brot: { nach: [...Q(k, 3.7, -.95), .02], hang: .5, verliert: .3, enden: ['knoten', 'leer'], boden: 0 } } });
@@ -196,6 +196,7 @@ module.exports = (S, T) => {
     H.du(k, Q(k, 3.3, s - .75), bl(k, 48), { legs: 'walk', freq: 1.1, emo: 'deadpan', arms: 'down', look: [.6, -.4], kopf: 0, schnuere: BROT(k, 3.3, s - .75) });
   }, { weg: .5, cam: [960, 520, 1.06] });
   Z('10.Schnur', 'SR.t_haus', k => {
+    k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); // bleibt allein zurueck
     const weg = Math.max(.7, k.d - .65), sp = Math.min(4, 1.2 + 1.85 * k.t / weg), w = [...Q(k, 5.6, sp), 0], v0 = Q(k, 5.6, .5); // gleitet hinaus, die letzten .6 s ist DU allein
     spur(k, w, v0[0], v0[1]); { const r = rohrbach(k, w, { emo: 'deadpan', noblink: true, lean: 5 }); sieben(k, r, { weit: 46, ohneRechts: r.gel.R.x > 1900 }); }
     H.du(k, Q(k, 4.3, -.55), bl(k, 58), { emo: 'deadpan', noblink: true, look: [.5, 0], schnuere: BROT(k, 4.3, -.55) }); k.sfx('creak', .1, .2);
