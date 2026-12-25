@@ -7,7 +7,7 @@ python3 sets/e8_rummel.py --view t --fahrt t_eimer,t_gel,t_geln,t_hebel,t_orgel,
 python3 sets/e8_stadion.py --view a --fahrt bande,brandt,pfosten,tor,tot,weg --final
 python3 sets/e8_strasse.py --view h --fahrt h_reihe,h_tot,h_tuer,h_zaun --final
 python3 sets/e8_strasse.py --view k --fahrt k_poli,k_stau,k_tot --final
-python3 sets/e8_treppe.py --view f --fahrt f_nase,f_quer --final
+python3 sets/e8_treppe.py --view f --fahrt f_e8b_nase,f_quer --final
 python3 sets/e8_wartezimmer.py --view a --fahrt aerztin,bank,boden,edda,tot --final
 # Zusaetzlich fuer das drehende Riesenrad (nicken 3 und 13, orgel 10): freigestellte Bilder in build/plates
 python3 sets/e8_rummel.py --view t --rad --final
