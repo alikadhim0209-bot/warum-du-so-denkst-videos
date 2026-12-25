@@ -76,7 +76,7 @@ def rand_glatt(t, y, unten=True, welle=.0, runden=6):
 
 def nase_zart(f, d=.009):
     """Nasenloecher duenner: von schraeg vorn wirkten sie wie ein schwarzer Fleck."""
-    alt = f.st.strich; f.st.strich = lambda P, dicke=.012, *a, **k: alt(P, d if dicke > d and all(6.86 < y < 6.93 for _, y in P) else dicke, *a, **k)
+    alt = f.st.strich; f.st.strich = lambda P, dicke=.012, *a, **k: alt(P, d if dicke > d and all(6.86 < y < 7.03 and abs(x) < .17 for x, y in P) else dicke, *a, **k)
 
 @figur
 def anton():     # Totengraeber, Anfang 50: rotblondes kurzes Haar, Sommersprossen, Koteletten, rostorange Arbeitsjacke mit Leuchtstreifen
