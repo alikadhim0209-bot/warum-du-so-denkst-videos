@@ -216,8 +216,8 @@
    "set": "buero",
    "variant": "buero",
    "focus": "viktor",
-   "size": "halbnah",
-   "angle": "schulter",
+   "size": "nah",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -806,7 +806,7 @@
    "variant": "buero",
    "focus": "viktor",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "oben",
    "move": "ruhig",
    "actors": [

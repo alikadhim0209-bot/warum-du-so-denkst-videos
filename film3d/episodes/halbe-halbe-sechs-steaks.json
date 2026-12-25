@@ -227,16 +227,16 @@
    "note": "Zwei Freunde am Tisch: links Jonas mit kleinem Salat, rechts Karim mit großem Steak. Beide Teller stehen auf dem Tisch und sind sofort zu erkennen. Der Unterschied ist die ganze Geschichte.",
    "kamera": [
     [
-     0.74,
-     -1.78,
+     0.76,
+     -1.82,
      1.54
     ],
     [
-     0.05,
+     0.1,
      0,
      0.86
     ],
-    2.22,
+    2.36,
     4.0
    ],
    "ohne": [
@@ -338,7 +338,7 @@
    "variant": "tag",
    "focus": "karim",
    "size": "nah",
-   "angle": "schulter",
+   "angle": "ueber",
    "height": "augen",
    "move": "ruhig",
    "actors": [
@@ -380,7 +380,7 @@
        "line": "l3",
        "word": 4,
        "emotion": "lacht",
-       "staerke": 0.55
+       "staerke": 1.2
       }
      ],
      "prop": {
@@ -409,7 +409,8 @@
         -0.125
        ]
       }
-     }
+     },
+     "staerke": 1.15
     }
    ],
    "sfx": [],
@@ -520,9 +521,9 @@
      "outfit": "buero",
      "mark": "tisch1_a",
      "pose": "haende_tisch",
-     "emotion": "besorgt",
+     "emotion": "freundlich",
      "look": "karim",
-     "staerke": 0.75
+     "staerke": 0.8
     }
    ],
    "sfx": [],
@@ -558,10 +559,11 @@
        "line": "l7",
        "word": 2,
        "pose": "haende_tisch",
-       "emotion": "ueberheblich"
+       "emotion": "lacht",
+       "staerke": 1.2
       }
      ],
-     "staerke": 0.55
+     "staerke": 0.8
     }
    ],
    "sfx": [],
@@ -730,7 +732,7 @@
        "word": 0,
        "pose": "hand_offen",
        "emotion": "lacht",
-       "staerke": 0.55,
+       "staerke": 0.8,
        "over": {
         "arm_R": {
          "at": [
@@ -782,9 +784,18 @@
       "graphic": {
        "kind": "karte",
        "data": {
-        "text": "SPEISEKARTE"
+        "direkt": 1,
+        "text": "SPEISE-\nKARTE",
+        "w": 1000,
+        "h": 1400,
+        "farbe": "#efe6d0"
        }
-      }
+      },
+      "rot": [
+       0,
+       0,
+       180
+      ]
      },
      "beats": [
       {
@@ -1089,19 +1100,19 @@
    "focus": "karim",
    "size": "halbnah",
    "angle": "links",
-   "height": "augen",
+   "height": "oben",
    "move": "rein",
    "actors": [
     {
      "key": "karim",
      "outfit": "buero",
      "mark": "tisch1_b",
-     "pose": "papier_lesen",
+     "pose": "haende_tisch",
      "emotion": "geschockt",
      "look": "hand",
      "prop": {
       "kind": "papier",
-      "hand": "R",
+      "hand": "tisch",
       "graphic": {
        "kind": "rechnung",
        "data": {
@@ -1132,7 +1143,13 @@
       },
       "data": {
        "size": "a5"
-      }
+      },
+      "flach": 1,
+      "at": [
+       0,
+       0.5
+      ],
+      "dreh": 186
      },
      "beats": [
       {
@@ -1140,16 +1157,7 @@
        "word": 1,
        "look": "jonas"
       }
-     ],
-     "over": {
-      "arms": {
-       "at": [
-        -0.06,
-        -0.33,
-        -0.045
-       ]
-      }
-     }
+     ]
     }
    ],
    "sfx": [],
@@ -1359,16 +1367,16 @@
    ],
    "kamera": [
     [
-     0.74,
-     -1.78,
+     0.76,
+     -1.82,
      1.54
     ],
     [
-     0.05,
+     0.1,
      0,
      0.86
     ],
-    2.22,
+    2.36,
     4.0
    ],
    "ohne": [
