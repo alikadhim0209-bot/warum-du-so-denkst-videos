@@ -187,7 +187,7 @@ def tuch(x0=GH.x, breite=.21, vorn=-.392, hinten=-.193, seed=1):
     """dark blue cloth over the place where the forearm would be; hangs over the edge of the table"""
     r = np.random.default_rng(seed).uniform(0, 6, 8)
     def fn(u, v):
-        x = (u-.5)*breite; y = vorn+(hinten-vorn+.10)*v+.006*math.sin(u*9+r[0])*(1-v); ew = math.exp(-(x/.040)**4)*.055+.0035; fa = .0035*math.sin(x*95+r[1]+v*3)+.003*math.sin(y*70+x*40+r[2]); z = TZ+ew+fa*(.5+.5*math.exp(-(x/.07)**2))+.0025
+        x = -.072+(breite/2+.072)*u; y = vorn+(hinten-vorn+.10)*v+.006*math.sin(u*9+r[0])*(1-v); ew = math.exp(-(x/.040)**4)*.055+.0035; fa = .0035*math.sin(x*95+r[1]+v*3)+.003*math.sin(y*70+x*40+r[2]); z = TZ+ew+fa*(.5+.5*math.exp(-(x/.07)**2))+.0025
         if y > hinten: z = TZ+(z-TZ)*max(0, 1-(y-hinten)/.05)-(max(0, y-hinten)*1.6); y = hinten+.012*math.sin(min(1, (y-hinten)/.03)*1.57)+.004*math.sin(u*12+r[3])
         return (x0+x, y, z)
     o = flaeche(fn, 90, 80, mat('tuch', '#223a86', .85, relief=.5, korn=420, fleck=.2), 'tuch'); s = o.modifiers.new('d', 'SOLIDIFY'); s.thickness = .0025; s.offset = 1; return o
@@ -327,7 +327,7 @@ def fingerspiel(h, f0, a=.55):
             for f in range(1, bpy.context.scene.frame_end+1): x = (f-f0-(k-2)*1.6)/15; an = -a*st*math.sin(math.pi*2*x)**2*(0 < x < 1); pb.rotation_quaternion = q0 @ Quaternion(ax, an); pb.keyframe_insert('rotation_quaternion', frame=f)
 def s4(t):
     buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); h, g, G = paar(t); N = t.N; w = t.wort('Wand'); fingerspiel(h, t.wort('echte')-3); W_ = wand(); W_.scale = (1, 1, 1); key(W_, 'location', [(1, (WX, -1.265, TZ+.05)), (w-20, (WX, -1.165, TZ+.05)), (w-5, (WX, -.465, TZ+.06)), (w+1, (WX, -.465, TZ))])
-    c = tuch(); key(c, 'location', [(1, (.45, .10, .0)), (w+1, (.40, .08, 0)), (N-4, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
+    c = tuch(); key(c, 'location', [(1, (.45, .08, .10)), (w-2, (.40, .06, .10)), (w+9, (0, .01, .10)), (N-3, (0, 0, 0))], 'raus'); oben(t, [(1, (.05, .20, .86), (.0, .035, 0)), (N, (-.04, .20, .80), (0, .03, 0))])
 def s5(t):
     buehne(1.35, (-.07, -.45, .80), 1.1); tisch(.4); wand(.16); tuch(); h, g, G = paar(t); T = t.wort('Takt'); f0 = T-1.64*22
     for o, d in ((GH, -122), (EH, 122)): fuehre(o, lambda f: takt(f, f0, 22), d)

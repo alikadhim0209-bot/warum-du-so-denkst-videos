@@ -279,15 +279,32 @@ def haende(o=(0, 0, 0)):
         ph.hand({1: (x(.0790), -.0085, .2620), 2: (x(.0700), .0140, .2560), 3: (x(.0690), .0155, .2370), 4: (x(.0715), .0190, .2180), 5: (x(.0770), .0220, .2010)}, (x(.1480), -.030, .176), (x(-.45), .34, .60), (x(-.62), -.78, .10), side='L' if s < 0 else 'R', who='frau', sleeve='#e2574c', arm=.20, skin_kw=dict(res=1024, subdiv=1))
         neu = [q for q in bpy.data.objects if q not in vor and q.parent is None and q.type in ('MESH', 'ARMATURE', 'CURVES', 'CURVE')]; G.append(gruppe(neu, name=f'hand{s}'))
     return G
+def handpunkte(s):
+    """skin points of one hand at rest in dm: (fingers 2-5, thumb)"""
+    bpy.context.view_layer.update(); n = 'handL_body' if s < 0 else 'handR_body'; o = bpy.data.objects[n]; e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()); m = e.data; P = np.array([o.matrix_world @ v.co for v in m.vertices])*10; nam = [q.name for q in o.vertex_groups]
+    w = [max(((g.weight, nam[g.group]) for g in v.groups if nam[g.group].startswith('finger') and g.weight > .4), default=(0, ''))[1] for v in m.vertices]; d = np.array([q.startswith('finger1') for q in w]); a = np.array([q.startswith('finger') for q in w]) & ~d; return P[a], P[d]
+def griff(Y, H, L):
+    """the foil gives way between thumb and fingers instead of running through them. Y in dm, H per hand (fingers, thumb), L per hand shift in dm"""
+    from scipy.spatial import cKDTree
+    nv, nu = Y.shape[:2]; h = nu//2; S = np.zeros((2, nv, nu)); sp = (np.r_[h:nu, 0], np.r_[0:h+1])
+    for (fi, da), l in zip(H, L):
+        for k, (P, sg) in enumerate(((fi, 1), (da, -1))):          # back sheet stays in front of the fingers, front sheet behind the thumb
+            P = P+l; B = Y[:, sp[k]].reshape(-1, 3); d, i = cKDTree(P[:, [0, 2]]).query(B[:, [0, 2]], k=24, distance_upper_bound=.05); yy = np.append(sg*P[:, 1], 9.)[i].min(1); e = np.where(yy < 5, np.maximum(0, sg*B[:, 1]-yy+.02), 0); S[k][:, sp[k]] = np.maximum(S[k][:, sp[k]], e.reshape(nv, -1))
+    if not S.any(): return Y
+    D = S.copy()
+    for _ in range(90): M = (np.roll(D, 1, 2)+np.roll(D, -1, 2)+np.concatenate([D[:, :1], D[:, :-1]], 1)+np.concatenate([D[:, 1:], D[:, -1:]], 1))/4; D = np.maximum(S, M*.992)
+    Y = Y.copy(); Y[:, 1:h, 1] += D[1][:, 1:h]; Y[:, h+1:, 1] -= D[0][:, h+1:]
+    v, r = Y[:, 1:h, 1], Y[:, :h:-1, 1]; q = np.minimum(np.arange(1, h), np.arange(h-1, 0, -1)); luft = np.minimum(.03, .008+.0025*q); k = r-v < luft; m = (v+r)/2; v = np.where(k, m-luft/2, v); r = np.where(k, m+luft/2, r); Y[:, 1:h, 1] = v; Y[:, :h:-1, 1] = r      # sheets never cross
+    Y[:, 0, 1] = (v[:, 0]+r[:, 0])/2; Y[:, h, 1] = (v[:, -1]+r[:, -1])/2; return Y                                                                                                                           # side fold runs along the middle
 def tuete_in_haenden(t, fr, n_auf=16, voll=False, k0=(0, -.60, .46)):
     """bag on the table, seam bursts at frame fr; hands follow the corners"""
-    X = aufreissen(); nu = X.shape[2]; T_ = folie(X[0], 'ganz', massstab=.1); G = haende(); zug = lambda f: (.55+.45*sin(f*1.15))*min(1, .45+.55*f/max(1, fr-2)) if f < fr else 0; j = 172
+    X = aufreissen(); nu = X.shape[2]; T_ = folie(X[0], 'ganz', massstab=.1); G = haende(); H = [handpunkte(s) for s in (-1, 1)]; zug = lambda f: (.55+.45*sin(f*1.15))*min(1, .45+.55*f/max(1, fr-2)) if f < fr else 0; j = 172
     def stell(f):
         q = min(len(X)-1, max(0, f-fr+1)); Y = X[q].copy(); z = zug(f)
         if z: w = np.clip((Y[..., 2]-1.6)/1.3, 0, 1)**2; Y[..., 0] *= 1+.030*z*w; Y[..., 2] += .035*z*w*np.cos(Y[..., 0]*2.2+f*.9); Y[..., 1] *= 1-.16*z*w
         if f >= fr: a = stoss(f, fr+3, .02, 5, 1.6); Y[..., 0] *= 1+a
-        stelle(T_, Y)
         for g, s, u in zip(G, (-1, 1), (0, nu//2)): d = (Y[j, u]-X[0][j, u])*.1; ex = stoss(f, fr, .010, 5, 1.) if f >= fr else 0; g.location = (d[0]*.8+s*(.0015*z+ex), d[1], d[2]*.6+(.0012*sin(f*1.4) if z else 0)+.0006*sin(f*.21))
+        stelle(T_, griff(Y, H, [A_(*g.location)*10 for g in G]))
     jedes(stell); return T_, G, X
 def s1(t):          # the hook: your own hands tear the bag open, the look inside goes a long way down
     zimmer(); fr = t.wort('reißt')+2; h = t.wort('und'); hb = t.wort('halb'); T_, G, X = tuete_in_haenden(t, fr); chips([r for r in pack('ganz') if r[3] < 1.55], .1)
@@ -300,13 +317,14 @@ def s1(t):          # the hook: your own hands tear the bag open, the look insid
     fahrt(cam, fstop=5.6, clip=(.01, 40))
 def s12(t):         # the same table, hands, bag: this one is full to the brim .. with crumbs
     zimmer(); fr = t.wort('Randvolle')+3; g0 = t.wort('gäbe'); pm = t.wort('Paniermehl'); T_, G, X = tuete_in_haenden(t, fr); g = np.random.default_rng(8); n = 5000; Q = gruppe([T_]+G, (0, -.02, 0), 'kipp'); X1 = X[-1]
-    ring = X1[-14]; a = g.uniform(0, 2*pi, n); r = np.sqrt(g.random(n)); bx, by = np.abs(ring[:, 0]).max()*.090, np.percentile(np.abs(ring[:, 1]), 80)*.078; L0 = np.stack([bx*r*np.cos(a), by*r*np.sin(a), .262+.030*(1-r**2)+g.uniform(-.002, .002, n)], 1)
-    berg = flaeche(lambda u, v: (bx*1.01*v*cos(2*pi*u), by*1.01*v*sin(2*pi*u),   .256+.028*(1-v*v)), 64, 20, mat('berg', '#eab04a', .8, relief=1., korn=300, fleck=.5, fleck_farbe='#f7cf6c'), zu_u=True); berg.parent = Q; berg.matrix_parent_inverse = Q.matrix_world.inverted()
+    ring = X1[-14]; a = g.uniform(0, 2*pi, n); r = np.sqrt(g.random(n)); bx, by = np.abs(ring[:, 0]).max()*.090, np.percentile(np.abs(ring[:, 1]), 80)*.078; eng = lambda x: 1-.75*np.clip((abs(x)-.036)/.022, 0, 1)          # narrower where the hands pinch the bag
+    L0 = np.stack([bx*r*np.cos(a), by*r*np.sin(a)*eng(bx*r*np.cos(a)), .262+.030*(1-r**2)+g.uniform(-.002, .002, n)], 1)
+    berg = flaeche(lambda u, v: (bx*1.01*v*cos(2*pi*u), by*1.01*v*sin(2*pi*u)*float(eng(bx*v*cos(2*pi*u))), .256+.028*(1-v*v)), 64, 20, mat('berg', '#eab04a', .8, relief=1., korn=300, fleck=.5, fleck_farbe='#f7cf6c'), zu_u=True); berg.parent = Q; berg.matrix_parent_inverse = Q.matrix_world.inverted()
     K = Teile(n, 'kruemel', .0023, kruemelmat(), 5); aus = pm-10+g.random(n)*(t.N-pm+4); ein = g.random(n) < .10; aus[ein] = g0+g.random(ein.sum())*(pm-g0-8); aus[g.random(n) < .30] = 999; order = np.argsort(L0[:, 1]); tx = g.normal(0, .052, n); ty = -.128+g.normal(0, .030, n); fall = 11+g.uniform(-1, 2, n); hoehe = lambda x, y, f: .040*st(f, pm, t.N+6)*np.exp(-((x/.062)**2+((y+.128)/.040)**2))
     def stell(f):
         k = .10*st(f, g0-2, g0+12)+.62*st(f, pm-14, pm+3)-.0*f; k += .02*sin(f*.9)*st(f, pm, pm+6); Q.rotation_euler = (k, 0, 0); Q.location = (0, -.02+.03*st(f, pm-14, pm+3), .030*st(f, pm-14, pm+3)); heb = st(f, fr, fr+5)*st(f, 1, 2); quell = raus(f, fr-1, fr+6)*(1+.12*sin(f*.35))
-        R = np.array(Euler((k, 0, 0)).to_matrix()); o = A_(*Q.location); zz = L0.copy(); zz[:, 2] += -.03*(1-quell)-.012*st(f, pm, t.N); W_ = zz @ R.T+o
-        lip = A_(0, -by*1.02, .287) @ R.T+o; d = f-aus; fl = (d > 0); q = np.clip(d/fall, 0, 1)[:, None]; zi = hoehe(tx, ty, f)+.002; s0 = np.stack([tx*.9, np.full(n, lip[1])+g_y, np.full(n, lip[2])+g_z], 1); Z_ = np.stack([tx, ty, zi], 1); W2 = s0*(1-q)+Z_*q; W2[:, 2] = s0[:, 2]+(zi-s0[:, 2])*q[:, 0]**2
+        R = np.array(Euler((k, 0, 0)).to_matrix()); o = A_(*Q.location); zz = L0+A_(0, .02, 0); zz[:, 2] += -.03*(1-quell)-.012*st(f, pm, t.N); W_ = zz @ R.T+o
+        lip = A_(0, .02-by*1.02, .287) @ R.T+o; d = f-aus; fl = (d > 0); q = np.clip(d/fall, 0, 1)[:, None]; zi = hoehe(tx, ty, f)+.002; s0 = np.stack([tx*.9, np.full(n, lip[1])+g_y, np.full(n, lip[2])+g_z], 1); Z_ = np.stack([tx, ty, zi], 1); W2 = s0*(1-q)+Z_*q; W2[:, 2] = s0[:, 2]+(zi-s0[:, 2])*q[:, 0]**2
         P = np.where(fl[:, None], W2, W_); K.setz(P, np.where(f >= fr, 1., 0.), dreh=0); berg.scale = (1, 1, 1) if f >= fr else (0, 0, 0); berg.location = (0, 0, -.03*(1-quell)-.012*st(f, pm, t.N))
     g_y, g_z = g.uniform(-.004, .003, n), g.uniform(-.004, .006, n); jedes(stell)
     def cam(f): b = st(f, fr, g0+8); c = st(f, pm-14, pm+6); return A_(.05, -.70+.05*st(f, 1, fr), .455)*(1-b)+A_(-.03, -.52, .56)*b+A_(.02, -.10, -.06)*c+zitter(f, .5), A_(0, 0, .215)*(1-b)+A_(0, -.01, .225)*b+A_(0, -.05, -.065)*c, 57+0*b
@@ -419,7 +437,7 @@ def s9(t):          # crisps pour on the scale, the display counts up to the wei
         k = st(f, g_-8, g_+2); O.location = (-1.30-1.6*k, .10, 4.55+1.3*k); O.rotation_euler = (0, pi*.70+.05*sin(f*1.1)*(1-k), 0); s = 1+.10*max(0, stoss(f, g_+1, 1, 5, .8)); s *= .88; Bg.scale = (s, s, s); LZ.default_value = 2.4+5*max(0, stoss(f, g_+1, 1, 6, 1.1))
     jedes(stell); fahrt(lambda f: (A_(-.5+.8*st(f, 1, t.N), -9.4+1.0*st(f, 1, t.N), 2.5)+zitter(f, 5), A_(.22+.10*st(f, 1, t.N), 0, 1.02-.05*st(f, 1, t.N)), 55+3*st(f, 1, t.N)), 55)
 def s10(t):         # the bag grows, the crisps do not. Lena is not amused
-    import motion as Mo; from actors import eyes; studio(s=1.25, mitte=(0, 0, .95)); p = t.wort('Packungen'); l = t.wort('leer'); v = t.wort('Verbraucherschützer'); h = mensch('lena', 'drinnen', loc=(.36, .02), dreh=-28); Mo.idle(h, 0, t.N, seed=3); Mo.set_pose(h, 'steht_arme_verschraenkt', 0); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'geschockt', p+8); Mo.emotion(h, 'genervt', v-3); e = eyes(h); gesichtslicht(e, .8)
+    import motion as Mo; from actors import eyes; studio(s=1.25, mitte=(0, 0, .95)); p = t.wort('Packungen'); l = t.wort('leer'); v = t.wort('Verbraucherschützer'); h = mensch('lena', 'drinnen', loc=(.36, .02), dreh=-28); Mo.idle(h, 0, t.N, seed=3); arm = dict(space='sh', at=(.108, -.060, -.550), dir=(-.02, -.10, -1), palm=(-1, .25, 0), pole=(.35, 1, 0), curl=(6, 9, 12, 15), thumb=(8, 12, 14), thumb_in=8, joints=(1., 1.1, .7), spread=0); Mo.set_pose(h, 'steht_frei', 0, arm_L=arm, arm_R=arm); Mo.emotion(h, 'misstrauisch', 0); Mo.emotion(h, 'geschockt', p+8); Mo.emotion(h, 'genervt', v-3); e = eyes(h); gesichtslicht(e, .8)
     zyl(1.15, .08, (0, .1, -.041), mat('podest', '#8fd0f0', .45), kante=.02); bx = -.30; X = steht('zu').astype('f8'); m = .21; B_ = folie(X, 'hinten', massstab=m); C = chips([r for r in pack('vorn') if r[3] < 1.42], m); G_ = gruppe([B_]+C, (0, 0, 0)); G_.location = (bx, .02, .01); ga = GasVorn(X, ZF, m=gasmat('gas10')); GG = gruppe(ga.O, (0, 0, 0)); GG.location = G_.location; GG.scale = [m]*3; P0 = raumpunkte(X, 130, ZF+.06, 2.8, 4); S = Schweben(P0, 5, .05); N2 = Teile(130, 'gas', .026, blau()); N2.o.parent = GG; q = X.shape[1]//2; za = X[..., 2]
     hoehe = lambda f: 3.0+(1.78/m-3.0)*(st(f, p-3, l)+.03*stoss(f, l, 1, 5, 1.)); streck = lambda z, H_: np.where(z < ZF, z, ZF+(z-ZF)*(H_-ZF)/(3.0-ZF))
     gk = [np.empty(len(o.data.vertices)*3, 'f4') for o in ga.O]; [o.data.vertices.foreach_get('co', k) for o, k in zip(ga.O, gk)]
@@ -429,7 +447,7 @@ def s10(t):         # the bag grows, the crisps do not. Lena is not amused
         gasstark(ga.m, .32+.12*st(f, l-6, l), f)
     jedes(stell); Mo.look(h, (bx, -.1, .45), 0, head=.6); Mo.look(h, (bx, -.1, 1.0), p+6, head=.7); Mo.look(h, (bx, -.1, 1.95), l-6, head=.8)
     for i, f in enumerate(range(v+2, t.N-2, 6)): Mo.look(h, (bx-.55+1.3*(i % 2), -.9, 1.62), f, head=.95)
-    def cam(f): a = st(f, p-2, l); b = st(f, v-8, v+8); return A_(-.12+.06*a+.06*b, -4.5, .70+.45*a+.35*b)+zitter(f, 2), A_(-.10+.13*a-.03*b, 0, .50+.22*a+.47*b), 88-23*a+38*b+3*st(f, v+8, t.N)
+    def cam(f): a = st(f, p-2, l); b = st(f, v-8, v+8); return A_(-.12+.06*a+.16*b, -4.5, .90+.25*a+.35*b)+zitter(f, 2), A_(.07-.04*a+.13*b, 0, .74+.02*a+.52*b), 70-5*a+17*b+3*st(f, v+8, t.N)
     fahrt(cam, 60)
 def schild(gross, klein, x, y, z):
     """price tag 7 x 4 cm (1.75 x 1.0 dm for the eye): big price, small price per kilo that grows out later"""

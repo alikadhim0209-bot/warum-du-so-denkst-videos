@@ -13,6 +13,9 @@ STILLE = {}
 def wer(S, d, std='lena'):
     n = d.get('wer') or next((k for k in WER if k in str(d.get('hand', '')).lower()), None) or std; w = (MANTEL if d.get('aussen') else WER)[n]; return (w[0], d['aermel']) if str(d.get('aermel')).startswith('#') else w      # data aermel = '#rrggbb': sleeve like the outfit in this episode
 def hand(c, wrist, dir, palm, w, **k): from props_hand import hand as H; return H(c, wrist, dir, palm, who=w[0], sleeve=w[1], **k)
+def kiste(o):
+    """the bounding box of a held thing for hand(..., box=...): finger pads touch its surface, no skin goes into it"""
+    V = np.array([tuple(q.co) for q in o.data.vertices]); return o.matrix_world.copy(), V.min(0), V.max(0)
 def ding(n, x=0., y=0., z=0., yaw=0., flat=False, lift=0., **k): return lay(D.ding(n, **k) if n in D.DINGE else make(n, **k), x, y, z, yaw=yaw, flat=flat, lift=lift)
 def kam(S, t, width, pitch, yaw=0., lens=85, blur=.16, roll=0.): S.cam([float(q) for q in t], width/S.z, S.o['winkel'] or pitch, S.o['dreh'] or yaw, lens, S.o['unsch'] or blur, roll=roll)
 def flach(S, t, w, z=0., side='R', spread=1., k=1., dy=0.):
@@ -32,7 +35,7 @@ def greifen(S, a, b, w, von=(.06, -.13, .06), dir=None, palm=(-.2, 0, -1), mitte
     """thumb at a, index (and middle) at b"""
     a, b = Vector(a), Vector(b); m = (a+b)/2; c = {1: tuple(a), 2: tuple(b)}
     if mitte is not None: c[3] = tuple(mitte)
-    wr = m+Vector(von); return hand(c, tuple(wr), dir or tuple((m-wr).normalized()), palm, w, side=side, curl={3: (0, 34, 46, 24), 4: (0, 44, 58, 30), 5: (0, 50, 60, 34)} if mitte is None else {4: (0, 44, 58, 30), 5: (0, 50, 60, 34)})
+    wr = m+Vector(von); return hand(c, tuple(wr), dir or tuple((m-wr).normalized()), palm, w, side=side, curl={3: (0, 56, 78, 42), 4: (0, 62, 82, 44), 5: (0, 64, 80, 44)} if mitte is None else {4: (0, 44, 58, 30), 5: (0, 50, 60, 34)})
 def teiler(S, z0=.2):      # highest point under (x, y)
     pass
 def auflegen(ob, x, y, clear=.0004, yaw=0., flat=True, lift=0.):
@@ -80,10 +83,10 @@ def b_handy(S, d):
         w = wer(S, d, 'lena'); o = make('handy', screen=d['img'], strength=.62 if S.tag else .52); quer = d.get('quer'); f = str(d.get('finger') or '')
         if quer:
             o.matrix_world = Matrix.Translation((-.012, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(90), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); R3 = Matrix.Rotation(math.radians(-24), 3, 'X'); c = M.translation; e = lambda a, b, n: tuple(c+R3 @ Vector((a, -n, b)))
-            for s, sd in ((1, 'R'), (-1, 'L')): hand({1: e(s*.0705, .004, .0095), 2: e(s*.052, .030, -.0135), 3: e(s*.046, .010, -.0140), 4: e(s*.048, -.012, -.0135)}, e(s*.128, -.080, -.018), tuple(R3 @ Vector((-s*.58, .10, .80))), tuple(R3 @ Vector((-s*.45, -.90, .0))), w, side=sd, curl={5: (0, 40, 50, 30)})
+            for s, sd in ((1, 'R'), (-1, 'L')): hand({1: e(s*.0705, .004, .0095), 2: e(s*.052, .030, -.0135), 3: e(s*.046, .010, -.0140), 4: e(s*.048, -.012, -.0135)}, e(s*.128, -.080, -.018), tuple(R3 @ Vector((-s*.58, .10, .80))), tuple(R3 @ Vector((-s*.45, -.90, .0))), w, side=sd, curl={5: (0, 40, 50, 30)}, box=kiste(o))
             I._deko(S, .12, .1); kam(S, c, .172, 24, 0, 70, .10); return
         o.matrix_world = Matrix.Translation((0, -.05, .16)) @ Matrix.Rotation(math.radians(-24), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y'); bpy.context.view_layer.update(); M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); q = lambda x, y, z: tuple(M @ Vector((x, y, z))); R3 = M.to_3x3(); v = lambda *a: tuple(R3 @ Vector(a))
-        hand({1: q(.0405, -.0105, .012), 2: q(-.0425, -.0035, .030), 3: q(-.0430, -.0040, .008), 4: q(-.0425, -.0035, -.014), 5: q(-.0400, -.0020, -.034)}, q(.048, .038, -.082), v(-.62, -.02, .78), v(-.30, -1, .0), w)
+        I._hold_phone(S, o, w)
         if f: hand({2: q(*dict(auf_bild=(-.006, -.0125, .004)).get(f, (.002, -.0125, -.040)))}, q(-.070, -.070, -.150), v(.42, .48, .77), v(.10, .90, -.35), w, side='L', curl={2: (0, 18, 18, 8), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)})
         I._deko(S, .12, .1); kam(S, q(0, 0, -.004 if not f else .004), .104, 24, 0, 70, .16); return
     handy_liegt(S, d); n = str(d.get('daneben') or d.get('beilage') or '')

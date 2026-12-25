@@ -113,10 +113,11 @@ def _post(path, korn=1., bloom=1., vig=1.):
     cv2.imwrite(path, (im.clip(0, 1)*255+np.random.default_rng(1).random(im.shape)-.5).clip(0, 255).astype('u1'))
 # ------------------------------------------------------------------ hands
 def _hold_phone(S, o, who):
-    """right hand behind the phone: finger tips on the left edge, thumb on the right one"""
+    """right hand round the phone: finger pads on the left edge, thumb along the right one, no skin inside the phone (props_hand._anlegen)"""
     from props_hand import hand
     M = o.matrix_world @ Matrix.Translation(Vector(o['mitte'])); q = lambda x, y, z: tuple(M @ Vector((x, y, z))); R3 = M.to_3x3(); v = lambda *a: tuple(R3 @ Vector(a))
-    return hand({1: q(.0405, -.0105, .012), 2: q(-.0425, -.0035, .030), 3: q(-.0430, -.0040, .008), 4: q(-.0425, -.0035, -.014), 5: q(-.0400, -.0020, -.034)}, q(.048, .038, -.082), v(-.62, -.02, .78), v(-.30, -1, .0), who=who)
+    b = np.array([tuple(c.co) for c in o.data.vertices])-np.array(o['mitte']); lo, hi = b.min(0), b.max(0); l, r = lo[0], hi[0]
+    return hand({1: q(r, -.001, .016), 2: q(l, .001, .030), 3: q(l, .000, .008), 4: q(l, .000, -.014), 5: q(l, .001, -.034)}, q(.048, .038, -.082), v(-.62, -.02, .78), v(-.30, -1, .0), box=(M, lo, hi), **(dict(who=who) if isinstance(who, str) else dict(who=who[0], sleeve=who[1])))
 def _press(S, t, who):
     from props_hand import hand
     return hand({2: t}, (t[0]+.060, t[1]-.150, t[2]-.072), (-.42, .86, .30), (-.35, .15, -.92), curl={2: (0, 14, 16, 8), 1: (.0, 25, 35, 30), 3: (0, 62, 88, 45), 4: (0, 68, 90, 48), 5: (0, 70, 88, 48)}, who=who)
