@@ -27,3 +27,38 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Titelbild, ohne Text**
 1. `zopf-titelbild-1.jpg`: das zweite Gesicht im Badspiegel (stärkster Schock, verrät aber den Höhepunkt)
 2. `zopf-titelbild-2.jpg`: das erste Bild des Films, die Zöpfe von hinten (verrät nichts, wer genau hinsieht, stutzt)
+
+## Alles Erzählte im Bild (Sekunde)
+- 0.0 s: Zöpfe, gerader Scheitel und Knopfleiste unter den Zöpfen
+- 0.8 s: Bett in der Wohnung, niemand sonst da
+- 4.2 s: Montag: krummer Zopf im Flurspiegel
+- 8.7 s: Dienstag: zwei Zöpfe, Scheitel, Haarwirbel
+- 13.7 s: Türkette wird vorgelegt
+- 15.5 s: Mittwoch: Kette hängt noch
+- 17.7 s: Haargummi mit eingerolltem Zettel
+- 19.9 s: Zettel auf dem Tisch, Einkaufsliste am Kühlschrank in derselben Schrift
+- 20.8 s: Zettel, Zeile 1
+- 22.6 s: Shampoo, Dusche
+- 24.5 s: Zettel, Zeile 2
+- 25.5 s: Sie schläft auf dem Rücken
+- 27.4 s: Zettel, Zeile 3
+- 28.6 s: Schnelles Umdrehen, Kette hängt noch
+- 30.8 s: Unter dem Bett: nur Staub
+- 33.3 s: Handy nimmt auf
+- 35.7 s: Nachtvideo 03:12
+- 37.5 s: Hinsetzen, Augen zu
+- 39.8 s: Eigene Hände flechten
+- 46.7 s: Anruf mit Mareike
+- 50.0 s: Mund im Video ist zu
+- 56.6 s: Handy wird ausgemacht, schwarzes Glas mit Spiegelung
+- 62.4 s: Leere Küche („Niemand“)
+- 63.6 s: Ihr Mund bleibt zu, die Stimme spricht
+- 66.5 s: Bad mit drei Spiegeln
+- 70.7 s: Haargummis fallen ins Becken
+- 71.8 s: Haar fällt über das zweite Gesicht
+- 75.9 s: Hände teilen das Haar
+- 77.9 s: Das zweite Gesicht
+- 82.5 s: Freitag: Zöpfe wie im ersten Bild
+- 85.7 s: Kinn und Hände: Es ist die Vorderseite
+- 88.1 s: Dunkler Spiegel, zweites Gesicht am Hinterkopf
+- 93.2 s: Zurück zum ersten Bild, Frage
