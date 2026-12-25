@@ -10,7 +10,7 @@ MOOD = dict(   # bpm, chords as midi triads (4 bars), pulse pattern, brightness
 def bed(mood, secs, sr=48000, seed=1):
     bpm, ch, pat, br = MOOD[mood]; rng = np.random.default_rng(seed); n = int(secs*sr)+sr*3; L = np.zeros(n); R = np.zeros(n); beat = 60/bpm; bar = beat*4
     def add(sig, at, pan=0., g=1.):
-        i = int(at*sr); k = min(len(sig), n-i)
+        i = max(0, int(at*sr)); k = min(len(sig), n-i)        # the first note may be shifted before the start
         if k > 0: L[i:i+k] += sig[:k]*g*np.cos((pan+1)*np.pi/4); R[i:i+k] += sig[:k]*g*np.sin((pan+1)*np.pi/4)
     def pluck(f, d, b):       # felt piano like
         t = np.arange(int(d*sr))/sr; s = sum(np.sin(2*np.pi*f*h*np.sqrt(1+.0004*h*h)*t+h)*np.exp(-t*(1.6+.9*h)*(f/260)**.4)*b**(h-1)/h for h in range(1, 8)); a = np.minimum(t/.006, 1); k = rng.standard_normal(len(t))*np.exp(-t*140)*.05; return (s*a+k)*np.minimum(1, (d-t)/.08)
