@@ -58,3 +58,6 @@ NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer 
 ## Fragen und Meldungen (Ali, 26.12.2026)
 - An Ali geht nur eine echte Frage, eine Freigabe oder etwas, das nur er tun kann. Alles andere geht ans Büro.
 - Jede Frage ist für sich verständlich: worum es geht (Kanal, Video), was er entscheiden soll, was passiert, wenn er nichts macht, dazu zwei bis vier kurze Antworten. Keine Fachwörter.
+
+## Regel 7: Kein schwarzes Schlussbild (Ali, 26.12.2026, alle Kanäle)
+Neue Videos enden direkt nach dem letzten starken Moment. Die Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Grund: Bei einem Horror-Short fiel die Zuschauerbindung dort von rund 60 auf etwa 20 %. Was online oder mit Termin geplant ist, bleibt unverändert.
