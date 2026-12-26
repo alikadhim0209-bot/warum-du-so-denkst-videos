@@ -25,12 +25,12 @@
 **Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden, auch die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien: Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft, Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Francis Flynn und Vanessa Lake 2008 dazu, wie oft Fremde helfen.)
 **Erster Kommentar:** Bei welcher Stunde bist du mit deinem besten Freund? ⏱️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, den du mal wieder anrufen solltest, und abonniere den Kanal.
 
-## freund, Clip 1 (Hochformat)
-**Titel:** Er hat HUNDERT Freunde bestellt!
-**Beschreibung:** Neu in der Stadt und kein Freund in Sicht. Also bestellt er hundert auf einmal. Warum das nicht klappt, siehst du hier. (Die Geschichte ist erfunden. Echt ist die Studie von Erica Boothby 2018: Andere mögen uns nach einem Gespräch mehr, als wir glauben.)
-**Erster Kommentar:** Würdest du dir Freunde bestellen? 😅 Schreib es in die Kommentare! Like, teilen, abonnieren, und Teil 2 nicht verpassen.
+## freund, Teil 1 von 2 (Hochformat, 2:31)
+**Titel:** Warum bestellt er HUNDERT Freunde? (Teil 1)
+**Beschreibung:** Neu in der Stadt, und niemand klingelt. Also bestellt er hundert Freunde auf einmal. Warum das nicht klappt und wie viele gemeinsame Stunden ein guter Freund wirklich braucht, siehst du hier. (Die Geschichte ist erfunden. Echt sind die Studien: Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft.)
+**Erster Kommentar:** Würdest du dir Freunde bestellen? 😅 Schreib es in die Kommentare! Like dalassen, teilen, abonnieren, dann verpasst du Teil 2 nicht.
 
-## freund, Clip 2 (Hochformat)
-**Titel:** So viele STUNDEN braucht ein guter Freund!
-**Beschreibung:** Jemand hat gezählt, wie viele gemeinsame Stunden aus einem Fremden einen guten Freund machen. Die Antwort sitzt nebenan auf einer wackligen Leiter. (Die Geschichte ist erfunden, die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien von Jeffrey Hall 2018 und von Francis Flynn und Vanessa Lake 2008.)
+## freund, Teil 2 von 2 (Hochformat, 0:55)
+**Titel:** Warum bestellt er HUNDERT Freunde? (Teil 2)
+**Beschreibung:** Er braucht ihre Säge, sie braucht sein Auto, und irgendwann braucht keiner mehr etwas. Trotzdem sitzen sie jeden Sonntag da. So entsteht Freundschaft. (Die Geschichte ist erfunden, die Zahlen auf den Schildern sind nur ein Beispiel. Echt ist die Studie von Francis Flynn und Vanessa Lake 2008: Fremde helfen viel öfter, als wir glauben.)
 **Erster Kommentar:** Mit wem bist du gerade bei Stunde zwölf? ☎️ Ruf an und schreib es in die Kommentare! Like, teilen und Abo nicht vergessen.
