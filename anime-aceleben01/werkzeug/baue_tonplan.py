@@ -319,6 +319,7 @@ NAMEN = {
 123 Ruffy ruinen_glut
 123 Knie knie_schutt
 123 Zettel zettel_ton bruechig
+124 Akainu herzrasen
 124 aus glut_schwillt_an
 125 dazwischen schlag_dumpf_wasser
 125 dazwischen wind_asche_still
@@ -569,6 +570,7 @@ TOENE = {
 'mann_schluchzer': ('Ein junger Mann schluchzt einmal auf, danach ein Schniefen. Nah, trocken.', ['man sob short', 'choked sob', 'male sniffle']),
 'brueder_lachen': ('Zwei junge Männer lachen erleichtert und herzlich auf. Kurz, nah.', ['two men laugh short', 'relieved laughter', 'hearty laugh']),
 'ruffy_schluchzt': ('Ein junger Mann schluchzt leise, zitternder Atem, Schniefen. Nah.', ['young man sobbing quiet', 'crying sniffle male', 'shaky breath sob']),
+'herzrasen': ('Lauter, tiefer Herzschlag, wird immer schneller. Nah, trocken.', ['fast heartbeat', 'heart beating fear', 'racing heartbeat']),
 'schluessel_schloss': ('Ein Schlüssel dreht im Schloss, ein Klick.', ['key turn lock', 'unlock click metal', 'padlock open']),
 'ketten_fallen': ('Ketten fallen schwer auf Holz und rasseln aus. Der hellste Ketten-Ton im Film.', ['chains drop on wood', 'heavy chain fall', 'chains hit floor']),
 'schritte_stein_schnell': ('Schnelle Schritte auf Stein, nah. Rennen. Auch für zwei Läufer.', ['running footsteps stone', 'fast footsteps concrete', 'running on pavement']),

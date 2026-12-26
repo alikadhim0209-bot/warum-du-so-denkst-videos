@@ -5097,7 +5097,7 @@
   },
   {
    "sound_id": "mann_schluchzer",
-   "art": "ereignis",
+   "art": "figur",
    "beschreibung_de": "Ein junger Mann schluchzt einmal auf, danach ein Schniefen. Nah, trocken.",
    "suche_en": [
     "man sob short",
@@ -5168,7 +5168,7 @@
   },
   {
    "sound_id": "brueder_lachen",
-   "art": "ereignis",
+   "art": "figur",
    "beschreibung_de": "Zwei junge Männer lachen erleichtert und herzlich auf. Kurz, nah.",
    "suche_en": [
     "two men laugh short",
@@ -5362,6 +5362,29 @@
    ]
   },
   {
+   "sound_id": "herzrasen",
+   "art": "figur",
+   "beschreibung_de": "Lauter, tiefer Herzschlag, wird immer schneller. Nah, trocken.",
+   "suche_en": [
+    "fast heartbeat",
+    "heart beating fear",
+    "racing heartbeat"
+   ],
+   "dauer_s": 3.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
    "sound_id": "glut_schwillt_an",
    "art": "ereignis",
    "beschreibung_de": "Glut schwillt an: Zischen und ein tiefes Grollen bauen sich auf. Nur das Ausholen, der Ton bricht ab.",
@@ -5382,8 +5405,8 @@
    "varianten": [],
    "weitere_arten": [],
    "lautstaerke_db_von_bis": [
-    -16.0,
-    -16.0
+    -20.0,
+    -20.0
    ]
   },
   {
@@ -5559,7 +5582,7 @@
   },
   {
    "sound_id": "ruffy_schluchzt",
-   "art": "ereignis",
+   "art": "figur",
    "beschreibung_de": "Ein junger Mann schluchzt leise, zitternder Atem, Schniefen. Nah.",
    "suche_en": [
     "young man sobbing quiet",

@@ -536,7 +536,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 114 | kämpfen | Klingen klirren nah, Rufe | Stimme der Menge | 2 s | −16 | Bei der Mitfahrt durch die Menge. |
 | 114 | kämpfen | Rüstungen und Körper fallen dumpf | Effekt | 1,2 s | −20 | W38. Versatz +0,6 s. Soldaten fallen um, keine Wunden. Ohne Schmerzschreie. |
 | 115 | weinst | Die Schlacht wird dumpf wie durch Watte. Ketten klirren leise, Ace atmet stockend. | Effekt | 2 s | −22 | W22. Atem ist Laut der Figur. |
-| 115 | weinst | Ace schluchzt einmal auf | Effekt | 1,6 s | −18 | Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs. |
+| 115 | weinst | Ace schluchzt einmal auf | Effekt | 1,6 s | −18 | Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs. Laut der Figur. |
 | 116 | leben | Ketten spannen sich, die Schlacht wird wieder klar | Effekt | 0,8 s | −20 | W22. Ace hebt den Kopf. |
 
 #### I01 · Sätze 117–119 · Marineford, Gerüst, Platz und Bucht · Ein: klinge
@@ -547,7 +547,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 117 | Ruffy | Schlacht, fern | Atmo | Schleife bis Ende S119 | −26 | W10. |
 | 117 | Ketten | Schlüssel dreht im Schloss, ein Klick | Effekt | 0,4 s | −16 | Beim Punch-in auf den Schlüssel. Der Bauplan zeigt ihn erst bei „Ketten“. |
 | 117 | Ketten | Ketten fallen schwer auf Holz und rasseln aus | Effekt | 1 s | −12 | W22. Versatz +0,4 s. Befreiung: der hellste Ketten-Ton im Film. |
-| 117 | Ketten | Ruffy und Ace lachen erleichtert auf | Effekt | 1,5 s | −17 | Versatz +0,6 s. Alis Regel: Lachen hört man. ElevenLabs. |
+| 117 | Ketten | Ruffy und Ace lachen erleichtert auf | Effekt | 1,5 s | −17 | Versatz +0,6 s. Alis Regel: Lachen hört man. ElevenLabs. Laut der Figur. |
 | 118 | Seite | Zwei Paar schnelle Schritte auf Stein | Effekt | 2 s | −18 | Läuft bis zum Satzende. „Seite“ steht zweimal in S118. Es gilt das erste. |
 | 118 | Seite | Feuerstoß | Effekt | 0,8 s | −14 | W14. Versatz +0,6 s. Feuerfaust. Der Bauplan zeigt Rennen, Feuer und Gummi-Arm bei „Seite“ (steht zweimal, es gilt das erste). |
 | 118 | Seite | Gummi dehnt sich und schnalzt zurück | Effekt | 0,8 s | −16 | Versatz +1,0 s. Ruffys Arm. „Seite“ steht zweimal, es gilt das erste. |
@@ -572,7 +572,8 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 123 | Ruffy | Ruinen mit Glut | Atmo | Schleife bis S125 „dazwischen“ | −28 | W11. |
 | 123 | Knie | Zwei Knie setzen auf Schutt auf, leise | Effekt | 0,5 s | −22 | W42. Erschöpfung, kein Sturz. |
 | 123 | Zettel | Zettel-Ton, dazu feines Glimmen | Effekt | 1 s | −22 | W21. Wie in G02, jetzt brüchig. Faden Hand-Aufsicht, glimmt. |
-| 124 | aus | Die Glut schwillt an: Zischen und ein tiefes Grollen bauen sich auf | Effekt | 1,2 s | −16 | W16. Nur das Ausholen. Der Ton bricht bei S125 ab. |
+| 124 | Akainu | Herzschlag, laut und immer schneller | Effekt | 3,4 s | −12 | Ruffys Angst. Laut der Figur. Alis Regel: Herzrasen im Vordergrund. Bricht mit dem Treffer in S125 ab. |
+| 124 | aus | Die Glut schwillt an: Zischen und ein tiefes Grollen bauen sich auf | Effekt | 1,2 s | −20 | W16. Nur das Ausholen. Der Ton bricht bei S125 ab. |
 | 125 | dazwischen | Ein einziger dumpfer, tiefer Schlag, leise, wie durch Wasser gehört | Effekt | 0,5 s | −22 | Kein Zischen auf einem Körper, kein Reißen, kein Schrei. Im selben Moment endet der Glut-Ton, und die Musik fällt auf ein einzelnes Klavier, siehe c). |
 | 125 | dazwischen | Fast Stille: nur Wind und fallende Asche | Atmo | Schleife bis Ende S127 | −32 | Stille-Stelle. Nie digitale Null. Die Ruinen-Atmo sinkt in 0,4 s auf diesen Rest, ohne Lücke. |
 | 127 | fällst | Ein Fuß gibt im Schutt leise nach | Effekt | 0,4 s | −26 | Ace sinkt nach vorn. Kein Aufprall. |
@@ -587,7 +588,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 128 | Und | Blinzel-Ton, sehr leise | Übergang | 0,6 s | −26 | W46. Versatz −0,45 s. |
 | 128 | Und | Fast Stille: Wind, Asche fällt | Atmo | Schleife bis Ende S130 | −32 | W11, stark ausgedünnt. Keine Schlacht, keine Glut. |
 | 128 | Antwort | Zwei ruhige Atemzüge | Effekt | 1,5 s | −26 | Laut der Figur. Ruhig, kein Röcheln, kein Husten. Endet vor Aces Zeile in S129. |
-| 128 | deine | Ruffy schluchzt leise | Effekt | 3 s | −24 | Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs. |
+| 128 | deine | Ruffy schluchzt leise | Effekt | 3 s | −24 | Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs. Laut der Figur. |
 | 130 | Lächeln | Die Hand rutscht von Ruffys Schulter, Stoff sinkt weich zur Seite | Effekt | 0,8 s | −26 | W37. Der Bauplan zeigt das Sinken erst bei „Lächeln“. Kein Aufprall. Der Atem hört einfach auf, ohne eigenen letzten Atemzug. Kein Hut im Bild und kein Hut-Ton: Der Hut liegt seit G03 auf Banaro (Bauplan v2). |
 | 130 | Lächeln | Eine Glocke schlägt einmal, fern, mit langem Ausklang | Effekt | 3 s | −24 | Versatz +0,8 s. Die Glocke pendelt im Hintergrund. Klingt in den Übergang zu I05 aus. |
 
@@ -886,4 +887,4 @@ Stand 25.12.2026. Angeglichen an `BAUPLAN.md` (Bauplan v2). Der Wortlaut der Skr
 - **Haken ohne eigenen Ton** (kein hörbares Ereignis im Bild, Atmo und Musik tragen): A01 S2 · B02 S17 „Du“ · B05 S24 „Schatz“ · B05 S28 „Moment“ · C05 S42 „Merk“ · D02 S49 „Samurai“ · D04 S59 · E02 S66 · E04 S73 · E04 S73 „Wir“ · F03 S81 „Schuld“ · F03 S83 · F03 S85 · G02 S94 · G03 S97 „Blackbeard“ · H01 S105 „sagst“ · H02 S109 „Vaters“ · H03 S113 · I02 S121 · I03 S126 „Versprechen“ · I04 S129 · I04 S130 „Du“ · I07 S133 „Jungen“ · I07 S133 „Frage“.
 - Offene Fragen des Bauplans (Abschnitt 7a) stehen mit derselben Empfehlung unter „Offene Punkte“, Punkte 14 bis 23. Die Punkte 1 bis 12 haben ihre Nummern behalten, Punkt 5 (Teilgrenzen), 7 und 8 sind neu gefasst, Punkt 13 ist neu.
 - **Zahlen:** 173 der 187 Wort-Haken haben einen Ton am selben Wort. Die 14 übrigen und 10 Sprechsatz-Anfänge stehen in der Zeile darüber. Sechs Stellen klingen ohne Haken und sind in der Bemerkung begründet: C04 (Boot), C06 (Wind am Schluss), F01 (Fässer), F03 (Rucksack), G03 (Schritte, Atmo-Abriss bei „alles“).
-- **Geprüft** mit dem Prüfskript am 25.12.2026: alle 40 Szenen da, 310 Töne, jede Satznummer im Satzbereich ihrer Szene, jedes Wort als Wortanfang im Satz des Skripts. 0 Fehler.
+- **Geprüft** mit dem Prüfskript am 25.12.2026: alle 40 Szenen da, 311 Töne, jede Satznummer im Satzbereich ihrer Szene, jedes Wort als Wortanfang im Satz des Skripts. 0 Fehler.

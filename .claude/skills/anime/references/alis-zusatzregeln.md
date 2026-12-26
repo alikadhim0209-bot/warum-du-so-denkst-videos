@@ -123,6 +123,8 @@ Alis Regel für alle Stile und Kanäle, von der Videozentrale geschickt (Volltex
 - **Mund:** passt zu jedem Wort, in Pausen zu. Nur wer spricht, bewegt ihn.
 - **Alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort.
 - **Geräusche:** Was man sieht, hört man auch. Weinen und Lachen haben einen hörbaren Laut. Sounds bei ElevenLabs machen, abspeichern und wiederverwenden.
+- **Umgebung hören:** Regen, Sturm, Wind, Autos, Züge leise im Hintergrund, sobald sie im Bild sind. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen klingt es gedämpft.
+- **Herzrasen:** Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach wieder ruhiger. Andere Geräusche dabei leiser. Sehr wichtig für Ali.
 - **Stimme:** klingt flüssig, nicht abgehackt. Ganze Absätze am Stück aufnehmen.
 
 So bauen wir es (aus dem Ace-Film gelernt):
