@@ -151,14 +151,16 @@ A(D('D10', -.15), (t, u, X) => nah(X.d, 8, mix(1.02, .90, u), .0, .09, 38), { we
 A(D('V13', -.15), (t, u, X) => { const k = weich(u), kw = w.kopfW; nah(X.w.clone().lerp(kw, .75 * k), 178, mix(1.55, .62, k), .0, mix(.20, .03, k), 38); }, { wer: 'v', tuer: 1 });
 A(DN, (t, u) => cam(V([.10, 1.60, -1.62], [-.12, 1.58, -1.55], weich(u)), V([-1.9, 1.20, -.46], [-2.3, 1.14, -.78], weich(u * 1.3)), 50), { wer: 'd', wand: 1 });
 A(DN + 2.35, (t, u) => cam(V([-1.02, 1.42, -.62], [-1.12, 1.34, -.70], u), V([-2.6, 1.42, -.80], [-2.6, 1.02, -.80], weich(u)), 50), { wer: '', wand: 1 });
-A(DE, (t, u, X) => cam(V([-2.32, 1.66, -1.02], [-2.26, 1.70, -1.04], weich(u)), V([-1.1, 1.70, -.74], [-1.1, 1.83, -.70], weich(u * 1.6)), 50, 1 + 3 * zw(t, DE + 1.1, DE + 1.3)), { wer: 'ds', ende: 1 });
+A(DE, (t, u, X) => cam(V([-2.32, 1.66, -1.02], [-2.26, 1.70, -1.04], weich(u)), V([-1.1, 1.70, -.74], [-1.1, 1.83, -.655], weich(u * 1.3)), 50, 1 + 3 * zw(t, DE + 1.1, DE + 1.3)), { wer: 'ds', ende: 1 });
 A(T_N, (t, u) => { papierkopf(t); const k = pmK, r = zw(t, T_R, T_R + .2); cam([k.x - mix(.92, .76, weich(u)), k.y - .07, k.z - .05], [k.x, k.y, k.z], 40, 1 + 3 * r); }, { wer: 's', ende: 1, nah: 1 });
 const SCHWARZ = B('ENDE'); SCH.push([SCHWARZ, null]); SCH.sort((x, y) => x[0] - y[0]);
 
 // ------------------------------------------------------------ Licht: k = Helligkeit der Birne
 const flack = (t) => { if (t > D('NAH', .2) && t < D('NAH', .6)) return ns(t * 21, 4) > 0 ? 1 : .55; if (t > DE + .95 && t < DE + 1.26) return ns(t * 23, 8) > .1 ? .8 : .12; if (t > B('ENDE') - .25) return .15; return 1 - .03 * Math.max(0, ns(t * 6, 3)); };
 const LOOK = { kontrast: 1.06, vig: .60, linie: 2.5, korn: .024 };
-function licht(t, o) { const l = wo_.l, k = flack(t), r = v(1, 0, 0).applyQuaternion(kam.quaternion), z = cam.z; l.birne.intensity = 13 * k; l.fuell.intensity = 3.0 * k; wo_.birneM.color.copy(wo_.birneM.userData.f0).multiplyScalar(mix(.12, 1, k)); wo_.halo.material.opacity = .5 * k; wo_.hemi.intensity = mix(.16, .55, k); l.flur.intensity = 4.0; l.haus.intensity = 5; l.mond.intensity = 5;
+// Daniels Hand im Gegenlicht am Fenster: dunkler Hautton statt schwarz
+const handHell = (t) => { const an = t >= D('HEFTIG', -.05) && t < B('HEFTIG', .3); for (const o of fD.netze) if (/^(koerper|naegel)/.test(o.name)) { o.receiveShadow = !an; o.material.emissive?.set(an ? '#8a5238' : '#000000'); } };
+function licht(t, o) { handHell(t); const l = wo_.l, k = flack(t), r = v(1, 0, 0).applyQuaternion(kam.quaternion), z = cam.z; l.birne.intensity = 13 * k; l.fuell.intensity = 3.0 * k; wo_.birneM.color.copy(wo_.birneM.userData.f0).multiplyScalar(mix(.12, 1, k)); wo_.halo.material.opacity = .5 * k; wo_.hemi.intensity = mix(.16, .55, k); l.flur.intensity = 4.0; l.haus.intensity = 5; l.mond.intensity = 5;
   const f = l.fuehr, s = o.lx ?? .75; f.position.copy(kam.position).addScaledVector(r, s).add(v(0, .55, 0)); f.target.position.copy(z); f.angle = .55; f.intensity = (o.boden ? 1.6 : o.weit ? 3.2 : o.wand ? 3 : o.schloss ? 3.2 : o.scheibe ? 3 : 2.7) * mix(.35, 1, k); f.target.updateMatrixWorld();
   if (o.wand) { f.position.set(-1.95, 2.35, t < DS ? 2.05 : -2.0 + .9); f.target.position.set(-2.4, 1.1, t < DS ? .4 : -.8); f.angle = .75; f.intensity = 6; if (t > DN) f.position.set(-1.1, 2.3, -.2); f.target.updateMatrixWorld(); } if (o.ende) { f.position.set(-2.25, 1.25, -1.25); f.target.position.set(-.9, 1.66, -.70); f.angle = .8; f.intensity = 4.5 * mix(.5, 1, k); f.target.updateMatrixWorld(); }
   if (o.nah) { l.birne.intensity *= .16; l.fuell.intensity *= .10; wo_.hemi.intensity *= .36; f.position.set(pmK.x - .62, pmK.y - .55, pmK.z - .42); f.target.position.copy(pmK); f.angle = .42; f.intensity = 3.4 * mix(.4, 1, k); f.target.updateMatrixWorld(); }

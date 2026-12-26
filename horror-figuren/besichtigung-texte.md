@@ -1,9 +1,9 @@
 # Die Besichtigung (`besichtigung.mp4`): Texte zum Hochladen
 
-Kurzer Film (1:30): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Noch nicht eingeplant**, der Film wird erst gezeigt. Beim Einplanen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen in `film/stimme/besichtigung-*`.
+Kurzer Film (1:32): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Noch nicht eingeplant**, der Film wird erst gezeigt. Beim Einplanen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen in `film/stimme/besichtigung-*`.
 
 ## Titelbilder
-1. `titelbilder/besichtigung-1.jpg`: Daniel schreit, hinter ihm der Mann mit der Tapete im Gesicht. **Empfehlung**, das stärkste Bild des Films.
+1. `titelbilder/besichtigung-1.jpg`: Daniel schreit, hinter ihm der Mann, dem das nasse Tapetengesicht aufreißt. **Empfehlung**, das stärkste Bild des Films.
 2. `titelbilder/besichtigung-2.jpg`: Das Lächeln der Vermieterin, die Schlüssel in der Hand.
 
 Falls Schrift dazu soll: „400 € WARM“ oder „NICHT EINZIEHEN“
