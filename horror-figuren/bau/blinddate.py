@@ -250,10 +250,29 @@ def kleid_lang(f, farbe, hals, dick=.07, bis=2.93, rockbis=5.0, weite=.16, falte
 def hemdkragen(f, farbe, h=.30, tief=.32): ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', 'LeftShoulder', 'RightShoulder', ab=.4) & (V[:, 1] > ny - tief) & (V[:, 1] < ny + .22), .03, farbe, glatt=3, weg=False, kante=0); return kragenring(f, farbe, h, 0, .52, .64)
 ohne_unten = lambda f: (lambda P: abs(P[:, 0].mean()) < .5 and P[:, 1].mean() < f.g('Hips')[1] + 1.4)
 
+def haut_muede(P, C):
+    """Zeichnung der Haut fuer Viktor: weiche, hautfarbene Schatten unter den Augen (links staerker), Bartschatten, etwas Roete an Nase und Wange, fleckige Stirn"""
+    x, y, z = P.T; g = lambda cx, cy, sx, sy: np.exp(-((x - cx)/sx)**2 - ((y - cy)/sy)**2); v = stufe(z, .55, .95); C = np.array(C, float)
+    def zu(C, farbe, a): a = np.clip(a, 0, 1)[:, None]; return C*(1 - a) + C*hexc(farbe)*a   # nur abdunkeln, Farbton der Haut bleibt
+    C = zu(C, '#a26e55', v*(.80*g(.29, 7.135, .150, .062) + .95*g(-.29, 7.125, .155, .068) + .35*(g(.17, 7.20, .06, .07) + g(-.17, 7.20, .06, .07))))
+    bart = stufe(z, .35, .9)*stufe(6.86 - .30*np.clip(np.abs(x) - .30, 0, 1)*-1 - y, 0, .16)*stufe(y, 6.02, 6.22); bart *= 1 - .75*g(0, 6.60, .26, .05); C = zu(C, '#b08d7c', .62*bart)
+    C = zu(C, '#ee9a88', v*(.60*g(.03, 6.95, .10, .08) + .35*g(-.50, 6.98, .13, .11))); return zu(C, '#dcae90', v*(.45*g(.26, 7.86, .12, .07) + .40*g(-.10, 7.95, .10, .06) + .35*g(-.55, 7.35, .07, .10)))
+def zeichnung_viktor(f):
+    rng = np.random.default_rng(11); st = f.st.strich
+    for x, y, d in ((.47, 6.86, .020), (-.36, 6.73, .015), (-.56, 7.10, .012), (.20, 7.80, .012)): st([(x - .006, y), (x, y + .003), (x + .006, y)], d, '#7a4836', 5, 'voll', heben=.008)   # Leberflecken
+    for i in range(170):   # kurze Bartstoppeln an Kinn und Kiefer
+        x = rng.uniform(-.52, .52); y = rng.uniform(6.24, 6.58) + .32*max(0, abs(x) - .30)
+        if abs(x) < .33 and y > 6.46: continue
+        st([(x, y), (x + rng.uniform(-.006, .006), y - .020)], .0060, '#8d6a5b', 3, 'ende', heben=.006)
+    for sx, k in ((1, 1.), (-1, 1.12)): st([(sx*.165, 7.165), (sx*.23, 7.085*1), (sx*.33, 7.060), (sx*.42, 7.095)], .0085*k, '#9c6350', 18, 'mitte', heben=.008)   # feine Falte unter dem Traenensack
+    for sx in (1, -1):
+        for a, b in ((.03, .035), (-.015, .010)): st([(sx*.545, 7.27 + a), (sx*.585, 7.275 + a + b), (sx*.62, 7.28 + a + 2*b)], .0075, '#9c6350', 8, 'mitte', heben=.008)
+    return f
+
 @bd
 def viktor():
     f = Figur(dict(name='Viktor', makro=dict(gender=1, age=.60, muscle=.62, weight=.36, height=.70), strecken=dict(Neck=1.10), farben=dict(nagel='#e9bfa6', nagelrand='#f6e6d8')))
-    f.striche_gesicht().augen().mund(zahn='#fbf8f0'); f.haar(dict(pony=52, seite=10, hinten=-28, stirn=38, farbe='#1c1718', wild=.05, dicke=.035, reihen=2))
+    f.striche_gesicht().augen().mund(zahn='#fbf8f0'); zeichnung_viktor(f); f.haar(dict(pony=52, seite=10, hinten=-28, stirn=38, farbe='#1c1718', wild=.05, dicke=.035, reihen=2))
     straehnen(f, '#33292a', dick=(.018, .030), ziel=lambda a, e: ri(np.sign(a)*(180 - (180 - abs(a))*.22), 6 if e > 25 else -24), weit=lambda a, e: 62 if e > 25 else 44, n=1000, hoehe=(.03, .09, .15), ab=lambda d: np.interp(d, [0, 26, 44, 58, 70, 80, 92, 120, 180], [31, 30, 28, 14, 5, -5, -14, -32, -40]), grau=lambda a, e: .75*stufe(abs((a + 180) % 360 - 180), 40, 62)*(1 - stufe(e, 6, 30)))
     f.huelle(lambda V: region(f, 'LeftShoulder', 'RightShoulder', 'LeftArm', 'RightArm', ab=.35) & (abs(V[:, 0]) > .85) & (V[:, 1] > f.g('Spine2')[1]), .012, '#3a3f4a', glatt=3, weg=False, kante=0).kleid('toigo_male_suit_3', ['#3a3f4a', '#e9ebee', '#6e1f2c'], 3, lift=.02).kleid('shoes03', ['#17130f']); return f
 @bd
@@ -401,6 +420,7 @@ def lippen(f, rand=.62):
     C = np.tile(hexc(f.f['haut']), (len(V0), 1))
     if f.f['wange']:
         for sx in (1, -1): a = np.clip(1.4 - np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1), 0, 1)[:, None]*.6; C = C*(1 - a) + hexc(f.f['wange'])*a
+    if getattr(f, 'haut_fn', None): C = f.haut_fn(V0, C)
     u, inv = np.unique(T0[q], return_inverse=True); T = inv.reshape(-1, 3); ks = list(f.M); D = np.hstack([V0[u], f.V[u], f.W[u], f.Ng[u], C[u], hin[u][:, None]] + [f.M[k_][u] for k_ in ks]); nW = f.W.shape[1]
     for _ in range(2):   # am Rand des Netzes keine neuen Punkte, sonst blitzen zwischen den Netzen feine Loecher auf
         E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); e, iv, z = np.unique(E, axis=0, return_inverse=True, return_counts=True); iv = iv.ravel(); nr = np.where(z == 1, -1, len(D) + np.cumsum(z != 1) - 1); k_ = len(T); X = []
@@ -444,6 +464,8 @@ SPRECHER = dict(clara=dict(zahn='#faf6ee'), viktor=dict(zahn='#fbf8f0', auf=.020
 def baum(n):
     p = AUS + 'bd-' + n + '.glb'; f = haende(BD[n]())
     if n == 'viktor':   # Haut unter dem Jackett weg, der Rand in Jackettfarbe: hebt er die Schulter, blitzt nichts durch
+        from figur import base
+        f.haut_fn = haut_muede; ko = f.W0[:, f.names.index('mixamorig:Head')] > .3; f.hautfarbe[ko] = haut_muede(base()[0][ko], f.hautfarbe[ko])
         ix = [i for i, k in enumerate(f.names) if 'Shoulder' in k or 'Spine' in k or k.endswith('Arm')]; f.hautfarbe[(f.W0[:, ix].sum(1) > .3) & (np.abs(f.V[:, 0]) > .36)] = hexc('#3a3f4a')
         from figur import koerper
         T0 = koerper(); iy = [i for i in ix if 'ForeArm' not in f.names[i]]; m = (f.W0[:, iy].sum(1) > .3) & (np.abs(f.V[:, 0]) > .38); f.falsch = getattr(f, 'falsch', np.zeros(len(T0), bool)) | m[T0].all(1)

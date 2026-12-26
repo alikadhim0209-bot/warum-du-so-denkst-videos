@@ -34,11 +34,11 @@ FOLGE = [
   ('MARKEN', 0, 0),         # Dienstmarken, gross
   ('viktor', 6, .10),       # Was wollen die alle?
   ('clara', 8, .50),        # Sie lassen eine Frau doch nie warten. Wir warten seit acht Monaten auf Sie.
-  ('ENDE', 0, .20),         # sein Handy leuchtet: Nr. 4 schreibt
+  ('ENDE', 0, .20),         # das neue Ende: Nr. 1, 2 und 3 sind wieder online, die Nachricht, das runde Fenster der Kuechentuer
 ]
-EXTRA = dict(LISTE=2.9, GEHT=3.3, TELLER=2.7, GIESST=2.0, NICKT=1.7, FOTO=2.1, SETZT=2.5, MAPPE=2.5, STARR=1.3, LEER=1.9, KLAPPT=2.1, KIPPT=3.6, ALLE=3.6, MARKEN=4.4, ENDE=3.4)
+EXTRA = dict(LISTE=2.9, GEHT=4.7, TELLER=2.7, GIESST=3.1, NICKT=1.7, FOTO=2.9, SETZT=3.3, MAPPE=3.3, STARR=1.3, LEER=1.9, KLAPPT=2.1, KIPPT=3.6, ALLE=3.6, MARKEN=4.4, ENDE=12.0)
 FILTER = {'viktor': 'highpass=f=70,equalizer=f=2900:t=q:w=1:g=2', 'clara': 'highpass=f=95,equalizer=f=3200:t=q:w=1:g=2', 'kellnerin': 'highpass=f=110,equalizer=f=3000:t=q:w=1:g=2.5'}
-NACH = 2.6
+NACH = 2.5
 PRAE = 'blinddate-'
 TEMPO = 1.0
 LAUT = {'K0': .9, 'K1': .9, 'V4': 1.05, 'V5': 1.05}

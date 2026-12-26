@@ -54,26 +54,25 @@ def T_(t, name, n, g, pan=0, merk=True, **k):
     if merk: E.append([round(float(t), 4), name])
 def schlag(t, g): S(t, 'schlag_tief', g, 0, None, von=None, bis=2.8, hi=500, aus=1.8)
 GEHT, SETZ, ALL, MK, KI, FT, MP, KP, EN = [a(k) for k in ('GEHT', 'SETZT', 'ALLE', 'MARKEN', 'KIPPT', 'FOTO', 'MAPPE', 'KLAPPT', 'ENDE')]
+FALL, ZU = FT + 1.12, (FT + 1.42, FT + 2.55); GI = a('GIESST'); GK = [GI + .25, GI + 1.30, GI + 2.10, GI + 2.95]; FL0, FL1 = GK[1] - .14, GK[2] + .20
 # ---- Anfang: Restaurant, sein Handy, das Glas
 S(.05, 'stoff', .03, .2, von=.3, bis=1.1, aus=.3); T_(a('V0', -.02), 'Glas wird gehoben', 'weinglas_4', .050, .15, von=None, bis=.5, aus=.2)
 SU = w('V1', 6, -.55); T_(SU + .02, 'Handy vibriert', 'handy_vibriert', .13, .1, von=None, bis=1.35, aus=.12)
 # ---- er steht auf und geht
-T_(GEHT + .16, 'Stuhl rueckt zurueck', 'stuhl_1', .13, .15, von=None, bis=.75, aus=.2); S(GEHT + .25, 'stoff', .06, .1, von=.5, bis=1.3, aus=.3)
+T_(GEHT + .52, 'Stuhl rueckt zurueck', 'stuhl_1', .15, .15, von=None, bis=1.0, tempo=.92, aus=.3); S(GEHT + .30, 'stoff', .06, .1, von=.5, bis=1.5, ein=.1, aus=.4); S(GEHT + 1.75, 'stoff', .035, .1, von=1.2, bis=2.0, ein=.05, aus=.3)
 SC = Schritte(KD); E += SC.setze(fx, json.load(open(B + '/schritte.json')), boden='absatz', laut=.060)
-weg = [[GEHT + 2.62 + .56*i, 'viktor', ('Left', 'Right')[i % 2], 'saal', 'gehen'] for i in range(3)]; her = [[SETZ - .98 + .54*i, 'viktor', ('Left', 'Right')[i % 2], 'saal', 'gehen'] for i in range(2)]
-for L, f in ((weg, lambda t, q: .62 - .16*(t - GEHT - 2.6)), (her, lambda t, q: .45 + .3*(t - SETZ + 1))): SC.setze(fx, L, boden='absatz', laut=.045, naehe=f)
 # ---- der Knopf im Ohr: ganz leises Funkknacken
 S(a('TELLER', 1.55), 'funk_1', .020, -.2, None, von=None, bis=.5, lo=900, hi=3400, aus=.1); S(a('NICKT', .75), 'funk_2', .024, .1, None, von=None, bis=.6, lo=900, hi=3400, aus=.1); S(a('NICKT', .05), 'stoff', .035, 0, von=.2, bis=.9, aus=.2)
 # ---- Wein
-T_(a('GIESST', .33), 'Wein laeuft', 'klassentreffen_wein_eingiessen', .10, -.1, von=None, bis=1.12, ein=.02, aus=.10)
+WL = FL0 + .06; T_(WL, 'Wein laeuft', 'klassentreffen_wein_eingiessen', .10, -.1, von=None, bis=FL1 - FL0 - .02, ein=.03, aus=.16); S(FL0 - 1.0, 'stoff', .025, -.1, von=.4, bis=1.2, ein=.1, aus=.4)
 S(a('K1', -.1), 'stoff', .025, .1, von=1.0, bis=1.8, aus=.3)
 # ---- Foto in die Mappe, Mappe zu
-S(FT - .03, 'papier', .28, -.1, 'nah', von=.08, bis=.62, aus=.2); T_(FT + .965, 'Foto liegt', 'papier', .075, -.1, von=3.09, bis=3.26, ein=.002, aus=.08); T_(FT + 1.83, 'Mappe zu', 'klassentreffen_buch_faellt', .055, 0, von=None, bis=.35, hi=5000, aus=.2)
+S(FT + .02, 'papier', .24, -.1, 'nah', von=.08, bis=.72, ein=.05, aus=.25); T_(FALL + .46, 'Foto liegt', 'papier', .060, -.1, von=3.09, bis=3.26, ein=.002, aus=.08); S(ZU[0] + .1, 'stoff', .03, -.1, 'nah', von=.2, bis=1.0, lo=500, ein=.1, aus=.3); T_(ZU[1] - .10, 'Mappe zu', 'klassentreffen_buch_faellt', .042, 0, von=None, bis=.35, hi=4200, aus=.2)
 # ---- er setzt sich
-T_(SETZ + .55, 'Stuhl ran', 'stuhl_4', .10, .15, von=None, bis=.8, aus=.25); S(SETZ + .9, 'stoff', .05, .1, von=1.2, bis=2.0, aus=.3)
-KS = w('V3', 5, -.06); T_(KS + .14, 'Schluessel rutscht', 'schluesselbund_2', .085, .1, von=None, bis=.55, aus=.2)
+T_(SETZ + 1.02, 'Stuhl ran', 'stuhl_4', .10, .15, von=None, bis=.9, aus=.3); S(SETZ + 1.55, 'stoff', .05, .1, von=1.0, bis=2.1, ein=.1, aus=.4)
+KS = w('V3', 5, -.06); T_(KS + .20, 'Schluessel rutscht', 'schluesselbund_2', .080, .1, von=None, bis=.80, ein=.02, aus=.3)
 # ---- Rechnung hinueber, auf
-S(MP + .25, 'stoff', .065, 0, 'nah', von=.2, bis=1.05, lo=500, ein=.08, aus=.25); S(MP + 1.35, 'papier', .20, .1, 'nah', von=.1, bis=.6, aus=.2); T_(MP + 1.90, 'Mappe faellt auf', 'klassentreffen_buch_faellt', .050, 0, von=None, bis=.35, hi=4500, aus=.2)
+S(MP + .24, 'stoff', .065, 0, 'nah', von=.2, bis=1.05, lo=500, ein=.10, aus=.25); S(MP + 1.62, 'papier', .15, .1, 'nah', von=.1, bis=.8, ein=.1, aus=.3); T_(MP + 2.68, 'Mappe liegt offen', 'klassentreffen_buch_faellt', .036, 0, von=None, bis=.35, hi=3800, aus=.2)
 schlag(a('STARR', .10), .26); schlag(a('C6', -.08), .14); schlag(w('C6', 6, .02), .20)
 # ---- das Foto wird aufgeklappt
 T_(KP + .45, 'Foto wird aufgeklappt', 'papier', .38, -.1, von=.0, bis=.78, ein=.01, aus=.2); schlag(KP + 1.15, .30)
@@ -81,15 +80,24 @@ T_(KP + .45, 'Foto wird aufgeklappt', 'papier', .38, -.1, von=.0, bis=.78, ein=.
 schlag(KI + .5, .22)
 for i, (n, v0, p) in enumerate((('stuhl_1', .20, -.5), ('stuhl_2', .19, .5), ('stuhl_3', .18, -.2), ('stuhl_4', .20, .3), ('stuhl_ruecken_1', .19, -.4), ('stuhl_1', .15, .1))): T_(ALL + .56 + .012*(i % 3), 'alle Stuehle', n, v0, p, merk=i == 0, von=None, bis=.95, tempo=1 + .05*(i - 2), aus=.3)
 schlag(ALL + .58, .60)
-for i in range(4): S(ALL + .7 + .12*i, 'stoff', .05, (-.4, .4, -.2, .2)[i], von=.2 + .5*i, bis=1.0 + .5*i, aus=.3)
+for i in range(4): S(ALL + .8 + .30*i, 'stoff', .05, (-.4, .4, -.2, .2)[i], von=.2 + .5*i, bis=1.0 + .5*i, aus=.3)
 # ---- Marken: Leder klappt auf
 S(MK, 'stoff', .08, 0, von=.4, bis=1.1, aus=.3)
 for i in range(6): T_(MK + .06 + .055*i, 'Marke auf', ('klassentreffen_klapphandy', 'gurt_1')[i % 2], .075, (-.4, .4, -.2, -.5, .1, .2)[i], merk=i == 0, von=None, bis=.16, hi=4200, tempo=.9 + .04*i, aus=.06)
 schlag(MK + .05, .55); schlag(MK + 1.72, .34); schlag(MK + 3.17, .30)
 T_(MK + 1.75, 'Marke gross', 'klassentreffen_klapphandy', .070, -.1, von=None, bis=.16, hi=4200, aus=.06); T_(MK + 3.20, 'zweite Marke gross', 'klassentreffen_klapphandy', .070, .1, von=None, bis=.16, hi=4200, tempo=.93, aus=.06)
-# ---- Handschellen klicken neben dem Tisch, dann die Nachricht
-S(EN + .04, 'handschellen_2', .13, .2, saal, von=None, bis=.8, aus=.2); T_(EN + .57, 'Nachricht', 'handy_vibriert', .12, 0, von=None, bis=.42, aus=.08)
-schlag(EN + 1.5, .26); KA = D - 2.75; schlag(KA + .02, .30)
+# ---- Schluss: das Handy summt auf dem Tisch, drei leise Toene (jeder tiefer), Nachricht, Stille, Fenster, Tuer
+ON, NACHR, GES, FEN, TUER, STILL = [EN + 1.70, EN + 2.30, EN + 2.90], EN + 3.65, EN + 6.60, EN + 8.35, EN + 11.05, 2.15; KA = D - 2.5
+S(EN + .02, 'handschellen_2', .10, .2, saal, von=None, bis=.7, aus=.2); S(EN + .02, 'stoff', .05, 0, von=.4, bis=1.1, aus=.3)
+for i in range(6): T_(EN + .30 + 1.05*i, 'Handy summt', 'handy_vibriert', (.12, .09, .07, .05, .05, .05)[i], .1, merk=i == 0, von=.1, bis=.65, ein=.06, aus=.12)
+for i, t in enumerate(ON): T_(t, 'online %d' % (i + 1), 'aufzug_ding_2', .060, (-.15, .15, 0)[i], von=None, bis=.95, tempo=(.84, .75, .63)[i], hi=3400, aus=.7); S(t, 'lichtschalter_2', .035, 0, None, von=None, bis=.16, hi=3000); schlag(t, .10 + .05*i)
+T_(NACHR + .02, 'Nachricht', 'aufzug_ding_2', .070, 0, von=None, bis=1.4, tempo=.50, hi=2600, aus=1.0); schlag(NACHR + 1.45, .24)
+S(GES + .30, 'keuchen_mann', .060, .1, 'nah', von=2.7, bis=3.6, ein=.10, aus=.25)
+S(FEN + .02, 'wassertropfen_2', .09, -.2, None, von=.18, bis=.75, aus=.3)
+for i, (x, n, v0, d, tp) in enumerate(((.22, 'kauen_nass_1', .25, .62, .55), (.78, 'kauen_nass_2', .10, .55, .50), (1.36, 'schluck_tief_1', .20, 1.3, 1.15))): S(FEN + x, n, .10 + .025*i, (-.35, .35, 0)[i], 'nah', von=v0, bis=v0 + d, tempo=tp, hi=2600, ein=.06, aus=.35); schlag(FEN + x + .22, .20 + .10*i)
+q0 = int((FEN + STILL)*SR); q1 = q0 + int(.09*SR); fx[q0:q1] *= np.linspace(1, 0, q1 - q0)[:, None]; fx[q1:] = 0   # eine halbe Sekunde alles still
+T_(TUER - .06, 'Tuer geht auf', 'turm_eisen_knarrt', .13, .2, von=.25, bis=1.7, tempo=1.05, hi=5200, ein=.05, aus=.35); schlag(TUER + .02, .60)
+for i, dt in enumerate((.06, .0, .05, .13, .18, .11, .15, .24)): S(TUER + .36 + dt, 'wassertropfen_1', .055, .1 + .05*(i % 3), 'nah', von=None, bis=.12, tempo=.60 + .04*i, hi=2400, aus=.08)
 def herz(t0, t1, s0, s1, g0, g1):
     t = t0
     while t < t1 - .1: u = (t - t0)/(t1 - t0); g = g0 + (g1 - g0)*u; S(t, 'herzschlag', g, 0, None, von=0, bis=.26, hi=400, ein=.05); S(t + .20, 'herzschlag', g*.7, 0, None, von=.30, bis=.75, hi=400, ein=.04, aus=.15); t += s0 + (s1 - s0)*u
@@ -97,14 +105,14 @@ def flaeche(n, t0, t1, g, ein=.6, aus=.6, **k):
     x = K(n, **k); L = int((t1 - t0)*SR); u = int(.8*SR); y = np.zeros(L + len(x) + u, F4); i = 0; q = raute(x, .8, .8)
     while i < L: y[i:i + len(q)] += q; i += len(q) - u
     leg(bett, t0, raute(y[:L], ein, aus), g)
-herz(a('C6'), a('KLAPPT', -.1), .95, .82, .06, .11); herz(KI + .2, ALL + .3, .95, .72, .14, .26)
+herz(a('C6'), a('KLAPPT', -.1), .95, .82, .06, .11); herz(KI + .2, ALL + .3, .95, .72, .14, .26); herz(NACHR + .5, FEN, .80, .60, .10, .26)
 # Raum: leises Restaurant, das nach und nach verstummt; ab dem Kippen ist es still
 flaeche('restaurant_1', 0, a('K0', -.2), .017, .4, .8, von=2, hi=5000); flaeche('restaurant_3', a('K0', -.9), a('NICKT', .3), .010, .8, .9, von=5, hi=3200); flaeche('restaurant_1', SETZ, a('C5', -.1), .013, .8, 1.2, von=14, hi=4200)
-flaeche('drone_dunkel', a('K1'), a('C3'), .030, 1., .8, hi=420); flaeche('drone_dunkel', a('C5'), a('KLAPPT', 1.), .036, 1.2, .5, hi=420); flaeche('spannung_steigt', KI + .4, ALL + .50, .060, 1.4, .03, hi=2600)
+flaeche('drone_dunkel', a('K1'), a('C3'), .030, 1., .8, hi=420); flaeche('drone_dunkel', a('C5'), a('KLAPPT', 1.), .036, 1.2, .5, hi=420); flaeche('spannung_steigt', NACHR + .8, FEN + STILL - .02, .050, 1.8, .02, hi=2400); flaeche('drone_dunkel', EN, FEN + STILL, .034, .8, .02, hi=420); flaeche('wasser_schiesst_1', TUER - .05, TUER + 1.05, .010, .1, .05, hi=900); flaeche('spannung_steigt', KI + .4, ALL + .50, .060, 1.4, .03, hi=2600)
 def stueck(n, von, t0, t1, g, ein, aus):
     m = musik(n, von, t1 - t0 + .1); m = filt(m, 45, 5000); h = np.sqrt(oaconvolve((m**2).mean(1), np.hanning(2*SR)/SR, 'same').clip(1e-7)); m = m*((h/np.median(h))**-.6)[:, None]; m /= np.sqrt((m**2).mean()) + 1e-9; L = int((t1 - t0)*SR); m = np.array(m[:L], F4); q, r = int(ein*SR), int(aus*SR); m[:q] *= np.linspace(0, 1, q)[:, None]; m[-r:] *= np.linspace(1, 0, r)[:, None]; i = int(t0*SR); m = m[:N - i]; mus[i:i + len(m)] += m*g
 U = 'The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe.mp3'; G = 'Doppelg_nger__Dark__Unsettling_Horror_Music__Copyright_Safe.mp3'
-stueck(U, 6, .0, a('TELLER'), .010, .6, .8); stueck(G, 38, a('TELLER', -.4), a('FOTO', .5), .013, 1., .8); stueck(U, 62, a('FOTO'), a('C5'), .012, 1., .6); stueck(G, 120, a('C5'), KI + .6, .015, 1.2, .8); stueck(G, 255, MK + .1, D, .017, .6, .8)
+stueck(U, 6, .0, a('TELLER'), .010, .6, .8); stueck(G, 38, a('TELLER', -.4), a('FOTO', .5), .013, 1., .8); stueck(U, 62, a('FOTO'), a('C5'), .012, 1., .6); stueck(G, 120, a('C5'), KI + .6, .015, 1.2, .8); stueck(G, 255, MK + .1, FEN + STILL, .017, .6, .03); stueck(G, 285, KA - .02, D, .015, .3, .8)
 # ---- Mischung: Musik und Raum im Satz weit unter der Stimme, Geraeusche mindestens 9 dB
 sb = lambda x: filt(x.mean(1), 300, 4000); q = lambda x: 20*np.log10(rms(x)); T = np.arange(N)/SR; s1 = sb(st); im = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
 def senke(x, ziel, tief):
