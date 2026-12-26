@@ -629,8 +629,8 @@ def neckband(h, g, B, name='collar', height=.03, gap=.004, thick=.0035, fold=0.,
         for j in range(1, m): o = V[i, j]-c; o -= ax*(o @ ax); o /= np.linalg.norm(o); V[i, j] += o*(.0016*math.sin(7*2*math.pi*i/n+ph[3]+T[j]*50)+.0012*math.sin(13*2*math.pi*i/n+ph[4]-T[j]*80))*_ss(0, .015, T[j])
     uv = np.stack([np.repeat(t, m), np.tile(T, n)], 1); hd = np.tile(np.minimum(T, tot-T), n)
     ob = _attach(h, g, name, V.reshape(-1, 3), _grid_faces(n, m, closed=True), uv, wrap=float(t[-1]+t[1]), attrs=dict(hem_d=hd*0+.01, seam_d=hd*0+9), sub=1, solid=-thick); return ob
-def shirt_collar(h, g, B, body_bvh, name='shirtcollar', stand=.030, fall=.045, spread=.055, open_=.012, n=90, thick=.0012, raise_=.0, on_neck=False, lean=.42, hug=1., over=None, close=None, under=None):
-    """pointed shirt collar around the neck, open at the front centre; g = garment that carries it"""
+def shirt_collar(h, g, B, body_bvh, name='shirtcollar', stand=.030, fall=.045, spread=.055, open_=.012, n=90, thick=.0012, raise_=.0, on_neck=False, lean=.42, hug=1., over=None, close=None, under=None, luft=.006):
+    """pointed shirt collar around the neck, open at the front centre; g = garment that carries it; luft = air between stand and skin (m)"""
     a, b = neck_axis(h); ax = (b-a)/np.linalg.norm(b-a); loop = neck_loop(g, B); P = _smooth1(g.posed[loop], 8, True); c = P.mean(0); fr = -np.array(h.rig.matrix_world.to_3x3() @ Vector((0, 1, 0))); fr -= ax*(fr @ ax); fr /= np.linalg.norm(fr); si = np.cross(ax, fr); si /= np.linalg.norm(si)
     ang = np.array([math.atan2((p-c) @ si, (p-c) @ fr) for p in P]); o = np.argsort(ang % (2*np.pi)); P = P[o]; ang = (ang % (2*np.pi))[o]; q, t = _resample(P[(ang > .02) & (ang < 2*np.pi-.02)], n); V = np.zeros((n, 20, 3)); L = t[-1]
     prof = np.concatenate([np.linspace(0, stand, 7), stand+np.linspace(.003, 1, 13)]); 
@@ -640,7 +640,7 @@ def shirt_collar(h, g, B, body_bvh, name='shirtcollar', stand=.030, fall=.045, s
         tan = si*(1 if t[i] < L/2 else -1)
         base0 = p+ax*raise_
         for j in range(20):
-            if j < 7: u = stand*j/6; r = body_bvh.find_nearest(Vector(base0+ax*u)); w = _ss(0, .02, u)*hug; s_ = (base0+ax*u)*(1-w)+np.array(r[0]+r[1]*.006)*w; V[i, j] = s_; top = s_
+            if j < 7: u = stand*j/6; r = body_bvh.find_nearest(Vector(base0+ax*u)); w = _ss(0, .02, u)*hug; s_ = (base0+ax*u)*(1-w)+np.array(r[0]+r[1]*luft)*w; V[i, j] = s_; top = s_
             else: f = (j-6)/13; d = f*fl; V[i, j] = top+o_*(.0045*math.sin(min(1, f*6)*math.pi/2)+d*lean)-ax*(d*.95-.002*math.sin(min(1, f*6)*math.pi))+tan*(-d*.25*k)
     for _ in range(8): V[1:-1] = V[1:-1]*.5+.25*(V[2:]+V[:-2])
     if close is not None:                                                                  # buttoned: both collar halves meet at the front centre
@@ -660,6 +660,10 @@ def shirt_collar(h, g, B, body_bvh, name='shirtcollar', stand=.030, fall=.045, s
         for j in range(18, 3, -1): dr[:, j] = np.minimum(dr[:, j], dr[:, j+1]*.62)
         for i in range(n):
             for j in range(4, 20): q_ = V[i, j]; a0 = c+ax*((q_-c) @ ax); o_ = q_-a0; V[i, j] = q_+o_/np.linalg.norm(o_)*dr[i, j]
+        for i in range(n):                                                                 # ... but never into the neck: the skin would show through the leaf
+            for j in range(4, 20):
+                r = body_bvh.find_nearest(Vector(V[i, j])); d_ = (V[i, j]-np.array(r[0])) @ np.array(r[1])
+                if d_ < .0055: V[i, j] += np.array(r[1])*(.0055-d_)
     uv = np.stack([np.repeat(t, 20), np.tile(np.linspace(0, stand+fall, 20), n)], 1); j = np.tile(np.arange(20), n); ii = np.repeat(t, 20)
     if over:
         F_ = _grid_faces(n, 20); E_ = np.unique(np.sort(np.array([[f[a_], f[(a_+1) % 4]] for f in F_ for a_ in range(4)]), 1), axis=0); V0_ = V.reshape(-1, 3); D_ = np.zeros_like(V0_)
