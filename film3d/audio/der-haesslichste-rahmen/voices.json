@@ -1,0 +1,957 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l1",
+   "l2",
+   "l3",
+   "l10",
+   "l13",
+   "l14",
+   "l15",
+   "l17",
+   "l18",
+   "l20",
+   "l23"
+  ],
+  "words": [
+   {
+    "text": "[curious]",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Der",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "hässlichste",
+    "start": 0.4,
+    "end": 0.96
+   },
+   {
+    "text": "Bilderrahmen",
+    "start": 1.12,
+    "end": 1.68
+   },
+   {
+    "text": "der",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "Welt",
+    "start": 2,
+    "end": 2.32
+   },
+   {
+    "text": "hängt",
+    "start": 2.36,
+    "end": 2.56
+   },
+   {
+    "text": "in",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "Ruths",
+    "start": 2.76,
+    "end": 3
+   },
+   {
+    "text": "Wohnzimmer.",
+    "start": 3.04,
+    "end": 3.76
+   },
+   {
+    "text": "[amused]",
+    "start": 3.92,
+    "end": 3.984
+   },
+   {
+    "text": "Schief,",
+    "start": 4,
+    "end": 4.56
+   },
+   {
+    "text": "voller",
+    "start": 4.72,
+    "end": 5.04
+   },
+   {
+    "text": "Kleber,",
+    "start": 5.12,
+    "end": 5.76
+   },
+   {
+    "text": "und",
+    "start": 5.92,
+    "end": 6.16
+   },
+   {
+    "text": "eine",
+    "start": 6.24,
+    "end": 6.4
+   },
+   {
+    "text": "Seite",
+    "start": 6.48,
+    "end": 6.72
+   },
+   {
+    "text": "ist",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "zu",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "kurz.",
+    "start": 7.2,
+    "end": 7.8
+   },
+   {
+    "text": "[mischievously]",
+    "start": 8,
+    "end": 8.06
+   },
+   {
+    "text": "Ihr",
+    "start": 8.07,
+    "end": 8.16
+   },
+   {
+    "text": "Nachbar",
+    "start": 8.24,
+    "end": 8.56
+   },
+   {
+    "text": "Viktor",
+    "start": 8.64,
+    "end": 9.04
+   },
+   {
+    "text": "liebt",
+    "start": 9.2,
+    "end": 9.52
+   },
+   {
+    "text": "Ordnung.",
+    "start": 9.6,
+    "end": 10.373
+   },
+   {
+    "text": "Er",
+    "start": 10.427,
+    "end": 10.48
+   },
+   {
+    "text": "hält",
+    "start": 10.6,
+    "end": 10.72
+   },
+   {
+    "text": "es",
+    "start": 10.8,
+    "end": 10.88
+   },
+   {
+    "text": "kaum",
+    "start": 10.96,
+    "end": 11.28
+   },
+   {
+    "text": "aus.",
+    "start": 11.36,
+    "end": 12.09
+   },
+   {
+    "text": "[surprised]",
+    "start": 12.1,
+    "end": 12.15
+   },
+   {
+    "text": "Zweihundert",
+    "start": 12.16,
+    "end": 12.88
+   },
+   {
+    "text": "Euro,",
+    "start": 13.12,
+    "end": 13.84
+   },
+   {
+    "text": "für",
+    "start": 13.92,
+    "end": 14
+   },
+   {
+    "text": "vier",
+    "start": 14.08,
+    "end": 14.32
+   },
+   {
+    "text": "krumme",
+    "start": 14.36,
+    "end": 14.56
+   },
+   {
+    "text": "Leisten.",
+    "start": 14.64,
+    "end": 15.6
+   },
+   {
+    "text": "Ruth",
+    "start": 15.68,
+    "end": 16
+   },
+   {
+    "text": "lächelt",
+    "start": 16.08,
+    "end": 16.48
+   },
+   {
+    "text": "nur.",
+    "start": 16.56,
+    "end": 17.16
+   },
+   {
+    "text": "[softly]",
+    "start": 17.2,
+    "end": 17.253
+   },
+   {
+    "text": "Ihr",
+    "start": 17.267,
+    "end": 17.36
+   },
+   {
+    "text": "Enkel",
+    "start": 17.44,
+    "end": 17.76
+   },
+   {
+    "text": "Emil.",
+    "start": 17.84,
+    "end": 18.68
+   },
+   {
+    "text": "Er",
+    "start": 18.72,
+    "end": 18.8
+   },
+   {
+    "text": "schaut",
+    "start": 18.88,
+    "end": 19.04
+   },
+   {
+    "text": "auf",
+    "start": 19.12,
+    "end": 19.2
+   },
+   {
+    "text": "den",
+    "start": 19.28,
+    "end": 19.44
+   },
+   {
+    "text": "Boden.",
+    "start": 19.48,
+    "end": 20.171
+   },
+   {
+    "text": "[quietly]",
+    "start": 20.183,
+    "end": 20.229
+   },
+   {
+    "text": "Da",
+    "start": 20.24,
+    "end": 20.32
+   },
+   {
+    "text": "nimmt",
+    "start": 20.4,
+    "end": 20.56
+   },
+   {
+    "text": "Ruth",
+    "start": 20.64,
+    "end": 20.8
+   },
+   {
+    "text": "den",
+    "start": 20.88,
+    "end": 20.96
+   },
+   {
+    "text": "Rahmen",
+    "start": 21.04,
+    "end": 21.36
+   },
+   {
+    "text": "ab",
+    "start": 21.44,
+    "end": 21.76
+   },
+   {
+    "text": "und",
+    "start": 21.84,
+    "end": 21.92
+   },
+   {
+    "text": "dreht",
+    "start": 22,
+    "end": 22.16
+   },
+   {
+    "text": "ihn",
+    "start": 22.24,
+    "end": 22.4
+   },
+   {
+    "text": "um.",
+    "start": 22.48,
+    "end": 23.05
+   },
+   {
+    "text": "[intrigued]",
+    "start": 23.06,
+    "end": 23.11
+   },
+   {
+    "text": "Hinten",
+    "start": 23.12,
+    "end": 23.52
+   },
+   {
+    "text": "steht",
+    "start": 23.6,
+    "end": 23.76
+   },
+   {
+    "text": "mit",
+    "start": 23.84,
+    "end": 23.92
+   },
+   {
+    "text": "Bleistift:",
+    "start": 24,
+    "end": 24.96
+   },
+   {
+    "text": "Kurze",
+    "start": 25.04,
+    "end": 25.36
+   },
+   {
+    "text": "Seite,",
+    "start": 25.44,
+    "end": 26.12
+   },
+   {
+    "text": "gesägt",
+    "start": 26.16,
+    "end": 26.64
+   },
+   {
+    "text": "von",
+    "start": 26.76,
+    "end": 26.88
+   },
+   {
+    "text": "Oma.",
+    "start": 26.96,
+    "end": 27.68
+   },
+   {
+    "text": "[serious]",
+    "start": 27.696,
+    "end": 27.744
+   },
+   {
+    "text": "Das",
+    "start": 27.76,
+    "end": 28
+   },
+   {
+    "text": "ist",
+    "start": 28.08,
+    "end": 28.24
+   },
+   {
+    "text": "der",
+    "start": 28.32,
+    "end": 28.4
+   },
+   {
+    "text": "IKEA-Effekt:",
+    "start": 28.48,
+    "end": 29.76
+   },
+   {
+    "text": "Selbstgebautes",
+    "start": 29.88,
+    "end": 30.72
+   },
+   {
+    "text": "ist",
+    "start": 30.8,
+    "end": 30.88
+   },
+   {
+    "text": "uns",
+    "start": 31,
+    "end": 31.12
+   },
+   {
+    "text": "mehr",
+    "start": 31.16,
+    "end": 31.36
+   },
+   {
+    "text": "wert,",
+    "start": 31.52,
+    "end": 32
+   },
+   {
+    "text": "auch",
+    "start": 32.04,
+    "end": 32.24
+   },
+   {
+    "text": "wenn",
+    "start": 32.293,
+    "end": 32.4
+   },
+   {
+    "text": "es",
+    "start": 32.44,
+    "end": 32.48
+   },
+   {
+    "text": "schief",
+    "start": 32.56,
+    "end": 32.8
+   },
+   {
+    "text": "ist.",
+    "start": 32.92,
+    "end": 33.44
+   },
+   {
+    "text": "[impressed]",
+    "start": 33.463,
+    "end": 33.554
+   },
+   {
+    "text": "In",
+    "start": 33.577,
+    "end": 33.6
+   },
+   {
+    "text": "einem",
+    "start": 33.68,
+    "end": 33.84
+   },
+   {
+    "text": "Versuch",
+    "start": 33.96,
+    "end": 34.24
+   },
+   {
+    "text": "boten",
+    "start": 34.32,
+    "end": 34.64
+   },
+   {
+    "text": "Bastler",
+    "start": 34.72,
+    "end": 35.12
+   },
+   {
+    "text": "für",
+    "start": 35.2,
+    "end": 35.28
+   },
+   {
+    "text": "ihr",
+    "start": 35.32,
+    "end": 35.52
+   },
+   {
+    "text": "eigenes",
+    "start": 35.56,
+    "end": 35.92
+   },
+   {
+    "text": "Origami",
+    "start": 36,
+    "end": 36.56
+   },
+   {
+    "text": "etwa",
+    "start": 36.64,
+    "end": 36.96
+   },
+   {
+    "text": "fünfmal",
+    "start": 37.04,
+    "end": 37.6
+   },
+   {
+    "text": "so",
+    "start": 37.72,
+    "end": 37.84
+   },
+   {
+    "text": "viel",
+    "start": 37.88,
+    "end": 38
+   },
+   {
+    "text": "wie",
+    "start": 38.08,
+    "end": 38.16
+   },
+   {
+    "text": "Fremde.",
+    "start": 38.24,
+    "end": 39.04
+   },
+   {
+    "text": "[curious]",
+    "start": 39.056,
+    "end": 39.104
+   },
+   {
+    "text": "Eine",
+    "start": 39.12,
+    "end": 39.28
+   },
+   {
+    "text": "Woche",
+    "start": 39.36,
+    "end": 39.52
+   },
+   {
+    "text": "später",
+    "start": 39.6,
+    "end": 40
+   },
+   {
+    "text": "besucht",
+    "start": 40.08,
+    "end": 40.4
+   },
+   {
+    "text": "Ruth",
+    "start": 40.48,
+    "end": 40.72
+   },
+   {
+    "text": "ihn",
+    "start": 40.8,
+    "end": 40.88
+   },
+   {
+    "text": "im",
+    "start": 40.96,
+    "end": 41.04
+   },
+   {
+    "text": "Büro.",
+    "start": 41.093,
+    "end": 41.76
+   },
+   {
+    "text": "[warmly]",
+    "start": 41.773,
+    "end": 41.827
+   },
+   {
+    "text": "Denn",
+    "start": 41.84,
+    "end": 41.92
+   },
+   {
+    "text": "der",
+    "start": 42,
+    "end": 42.16
+   },
+   {
+    "text": "hässlichste",
+    "start": 42.24,
+    "end": 42.8
+   },
+   {
+    "text": "Bilderrahmen",
+    "start": 42.88,
+    "end": 43.44
+   },
+   {
+    "text": "der",
+    "start": 43.52,
+    "end": 43.6
+   },
+   {
+    "text": "Welt",
+    "start": 43.64,
+    "end": 43.92
+   },
+   {
+    "text": "hängt",
+    "start": 44.08,
+    "end": 44.32
+   },
+   {
+    "text": "jetzt",
+    "start": 44.4,
+    "end": 44.64
+   },
+   {
+    "text": "bei",
+    "start": 44.72,
+    "end": 44.8
+   },
+   {
+    "text": "Viktor.",
+    "start": 44.88,
+    "end": 45.6
+   }
+  ]
+ },
+ {
+  "who": "viktor",
+  "file": "viktor.mp3",
+  "lines": [
+   "l4",
+   "l5",
+   "l7",
+   "l9",
+   "l11",
+   "l19",
+   "l22"
+  ],
+  "words": [
+   {
+    "text": "[pained]",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Frau",
+    "start": 0.2,
+    "end": 0.32
+   },
+   {
+    "text": "Ruth,",
+    "start": 0.48,
+    "end": 1
+   },
+   {
+    "text": "bitte!",
+    "start": 1.12,
+    "end": 1.76
+   },
+   {
+    "text": "Tauschen",
+    "start": 2,
+    "end": 2.4
+   },
+   {
+    "text": "Sie",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "mit",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "mir.",
+    "start": 2.8,
+    "end": 3.28
+   },
+   {
+    "text": "[proud]",
+    "start": 3.52,
+    "end": 3.58
+   },
+   {
+    "text": "Echte",
+    "start": 3.6,
+    "end": 3.92
+   },
+   {
+    "text": "Eiche.",
+    "start": 4,
+    "end": 4.56
+   },
+   {
+    "text": "Perfekte",
+    "start": 4.72,
+    "end": 5.36
+   },
+   {
+    "text": "Ecken.",
+    "start": 5.44,
+    "end": 5.88
+   },
+   {
+    "text": "[impatient]",
+    "start": 6,
+    "end": 6.16
+   },
+   {
+    "text": "Und",
+    "start": 6.2,
+    "end": 6.24
+   },
+   {
+    "text": "fünfzig",
+    "start": 6.32,
+    "end": 6.72
+   },
+   {
+    "text": "Euro",
+    "start": 6.8,
+    "end": 7.04
+   },
+   {
+    "text": "dazu!",
+    "start": 7.08,
+    "end": 7.76
+   },
+   {
+    "text": "[desperate]",
+    "start": 7.92,
+    "end": 7.973
+   },
+   {
+    "text": "Zweihundert!",
+    "start": 7.987,
+    "end": 9.04
+   },
+   {
+    "text": "[exasperated]",
+    "start": 9.2,
+    "end": 9.371
+   },
+   {
+    "text": "Wer",
+    "start": 9.406,
+    "end": 9.44
+   },
+   {
+    "text": "sägt",
+    "start": 9.52,
+    "end": 9.84
+   },
+   {
+    "text": "denn",
+    "start": 9.893,
+    "end": 10
+   },
+   {
+    "text": "bitte",
+    "start": 10.08,
+    "end": 10.24
+   },
+   {
+    "text": "so",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "etwas?",
+    "start": 10.48,
+    "end": 11.12
+   },
+   {
+    "text": "[hesitant]",
+    "start": 11.36,
+    "end": 11.424
+   },
+   {
+    "text": "Haben",
+    "start": 11.44,
+    "end": 11.6
+   },
+   {
+    "text": "Sie",
+    "start": 11.68,
+    "end": 11.76
+   },
+   {
+    "text": "noch",
+    "start": 11.84,
+    "end": 11.92
+   },
+   {
+    "text": "Leisten",
+    "start": 12,
+    "end": 12.32
+   },
+   {
+    "text": "übrig?",
+    "start": 12.4,
+    "end": 12.96
+   },
+   {
+    "text": "[proud]",
+    "start": 13.12,
+    "end": 13.18
+   },
+   {
+    "text": "Niemals!",
+    "start": 13.2,
+    "end": 14.16
+   }
+  ]
+ },
+ {
+  "who": "ruth",
+  "file": "ruth.mp3",
+  "lines": [
+   "l6",
+   "l8",
+   "l16",
+   "l21"
+  ],
+  "words": [
+   {
+    "text": "[calm]",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Nein.",
+    "start": 0.24,
+    "end": 0.84
+   },
+   {
+    "text": "[amused]",
+    "start": 1.04,
+    "end": 1.232
+   },
+   {
+    "text": "Nein.",
+    "start": 1.28,
+    "end": 2.04
+   },
+   {
+    "text": "[warmly]",
+    "start": 2.24,
+    "end": 2.304
+   },
+   {
+    "text": "Er",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "wollte",
+    "start": 2.48,
+    "end": 2.72
+   },
+   {
+    "text": "mich",
+    "start": 2.8,
+    "end": 2.96
+   },
+   {
+    "text": "nur",
+    "start": 3.04,
+    "end": 3.2
+   },
+   {
+    "text": "schützen.",
+    "start": 3.36,
+    "end": 3.92
+   },
+   {
+    "text": "[laughs",
+    "start": 4.08,
+    "end": 4.24
+   },
+   {
+    "text": "softly]",
+    "start": 4.48,
+    "end": 4.54
+   },
+   {
+    "text": "Das",
+    "start": 4.56,
+    "end": 4.72
+   },
+   {
+    "text": "war",
+    "start": 4.8,
+    "end": 4.96
+   },
+   {
+    "text": "ich.",
+    "start": 5.04,
+    "end": 5.48
+   },
+   {
+    "text": "[teasing]",
+    "start": 5.68,
+    "end": 5.744
+   },
+   {
+    "text": "Zweihundert",
+    "start": 5.76,
+    "end": 6.32
+   },
+   {
+    "text": "Euro",
+    "start": 6.48,
+    "end": 6.72
+   },
+   {
+    "text": "für",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "den",
+    "start": 7.04,
+    "end": 7.2
+   },
+   {
+    "text": "da?",
+    "start": 7.28,
+    "end": 7.84
+   }
+  ]
+ },
+ {
+  "who": "emil",
+  "file": "emil.mp3",
+  "lines": [
+   "l12"
+  ],
+  "words": [
+   {
+    "text": "[ashamed]",
+    "start": 0,
+    "end": 0.2
+   },
+   {
+    "text": "Ich.",
+    "start": 0.24,
+    "end": 1.12
+   }
+  ]
+ }
+]
