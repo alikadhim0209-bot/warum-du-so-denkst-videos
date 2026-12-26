@@ -1,27 +1,37 @@
 """Drehbuch "Er hat meine Schuhe" (DREHBUECHER-3.md). Geruest: Reihenfolge stimmt, Pausen und Bildstellen (EXTRA) setzt der Film-Chat."""
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
-  ('erz', 0, 0.45),   # Du liegst unter deinem Bett. Und oben setzt sich jemand hin.
-  ('erz', 1, 0.45),   # Dein Mann hält dir den Mund zu. Er hat dich gerade noch zu s
-  ('fluestern', 0, 0.45),   # Ganz still. Behalt seine Schuhe im Auge.
-  ('erz', 2, 0.45),   # Zeigen die Spitzen zur Tür, geht er wieder. Zeigen sie zu di
-  ('erz', 3, 0.45),   # Er ist nicht eingebrochen. Er hat aufgeschlossen. Ganz leise
-  ('fluestern', 1, 0.45),   # Er hat meinen Schlüssel.
-  ('erz', 4, 0.45),   # Dann siehst du den roten Schnürsenkel. Den hast du selbst ei
-  ('fluestern', 2, 0.45),   # Meine Schuhe hat er auch.
-  ('erz', 5, 0.45),   # Du ziehst dein Handy zu dir. Eins, eins …
-  ('fluestern', 3, 0.45),   # Mach das aus! Er sieht das Licht.
-  ('erz', 6, 0.45),   # Du drückst es in den Teppich. Dafür wird es oben hell. Er ru
-  ('erz', 7, 0.45),   # Und in deiner Hand fängt es an zu vibrieren.
-  ('erz', 8, 0.45),   # Auf dem Display steht: Jonas. Dein Mann.
-  ('fluestern', 4, 0.45),   # Mein Handy hat er auch.
-  ('erz', 9, 0.45),   # Er steht auf. Die Schuhspitzen drehen sich zu dir.
-  ('jonas', 0, 0.45),   # Nele? Mit wem flüsterst du da?
-  ('fluestern', 5, 0.45),   # Und meine Stimme.
-  ('erz', 10, 0.45),   # Dein echter Mann kniet vor dem Bett. Das hier unten hat drei
-  ('erz', 11, 0.45),   # Eine liegt auf deinem Mund. Eine hält deinen Arm. Und die dr
+  ('erz', 0, 0.12),
+  ('erz', 1, 0.35),
+  ('DREH', None, 0.05),
+  ('fluestern', 0, 0.05),
+  ('erz', 2, 0.35),
+  ('WIPP', None, 0.05),
+  ('erz', 3, 0.12),
+  ('fluestern', 1, 0.95),
+  ('erz', 4, 0.35),
+  ('GRIFF', None, 0.1),
+  ('fluestern', 2, 0.08),
+  ('erz', 5, 0.4),
+  ('fluestern', 3, 0.40),
+  ('erz', 6, 0.25),
+  ('TUT', None, 0.1),
+  ('erz', 7, 0.0),
+  ('WEND', None, 0.1),
+  ('erz', 8, 0.0),
+  ('AUG', None, 0.1),
+  ('fluestern', 4, 0.08),
+  ('erz', 9, 0.4),
+  ('KNIE', None, 0.35),
+  ('jonas', 0, 0.05),
+  ('WILL', None, 0.1),
+  ('fluestern', 5, 0.08),
+  ('STILL', None, 0.15),
+  ('erz', 10, 0.0),
+  ('erz', 11, 0.55),
+  ('MUND', None, 0.25),
 ]
-EXTRA = {}
+EXTRA = dict(DREH=1.15, WIPP=1.9, GRIFF=0.85, TUT=1.0, WEND=0.7, AUG=1.15, KNIE=1.9, WILL=1.0, STILL=1.9, MUND=2.6)   # stumme Bildstellen in Sekunden
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "fluestern": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "jonas": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 3.0
 PRAE = 'unterbett-'
