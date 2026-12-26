@@ -89,3 +89,18 @@ Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus
 „An beiden Türen“ (`familienwort`) ist nicht dabei: zwei gleiche Personen an zwei Türen und ein geheimes Wort, das ähnelt stark der Reihe „Papa, warum siehst du so aus?“ (21. bis 23.12. online). Vor dem Bau entscheiden.
 
 **Entwurf „Zwei Männer klopfen …“ (id 475679346, 20.12.) nicht einplanen:** frühere Fassung derselben Papa-Geschichte, endet mitten in der Handlung; die Reihe ist seit 23.12. ganz online.
+
+## Bestellung 26.12. nachmittags: acht Filme im neuen Stil (Vorrang vor den übrigen 🎙-Filmen)
+Bücher, Stimmen, Besetzung und Gerüste sind fertig (`buecher/STIMMEN.md`). Start je eigener Unterchat, sobald Korrekturplätze frei werden, höchstens etwa 4 gleichzeitig. **Erst zeigen, einplanen nur nach Ja.** Vorschlag: Sie übernehmen Plätze vom 8.1. bis 15.1.; die verdrängten Filme rücken hinter den 15.1.
+| Reihenfolge | Film | Neufassung von | Zweig |
+|---|---|---|---|
+| 1 | 🎙 `entweder`, die sich nicht entscheiden kann | „Mit wem streitet dieses Mädchen jede Nacht?“ | claude/kurz-entweder |
+| 2 | 🎙 `clown` | neu, nach viralem Muster | claude/kurz-clown |
+| 3 | 🎙 `kopfueber`, der Tanzende im Vorgarten | altes Tanz-Video | claude/kurz-kopfueber |
+| 4 | 🎙 `elfnaechte`, jemand liegt neben dir | „Er liegt seit 11 Nächten in deinem Bett“ | claude/kurz-elfnaechte |
+| 5 | 🎙 `nachtbus`, die Frau wird im Bett angerufen | „Mein Mann schrieb mir um 3 Uhr nachts“ | claude/kurz-nachtbus |
+| 6 | 🎙 `lacht`, Singen und Lachen | neu, nach viralem Muster | claude/kurz-lacht |
+| 7 | 🎙 `halbpapa` (lang, 3 Teile) | „Papa, warum siehst du so aus?“ | claude/langfilm-halbpapa |
+| 8 | 🎙 `holmichab` (lang, 3 Teile) | „HOL MICH AB“ | claude/langfilm-holmichab |
+
+**ElevenLabs 26.12.:** 75.515 von 131.000 verbraucht.
