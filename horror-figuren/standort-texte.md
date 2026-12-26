@@ -22,7 +22,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Hashtags (TikTok und Instagram):** #Horrorgeschichte #Gruselgeschichte #Standort #DunkleAkte
 
-**Erster Kommentar:** Hättest du der Kommissarin den Punkt gezeigt? Schreib mir die Sekunde, in der du es wusstest. Lass ein Like da, wenn dir das rote Band erst beim zweiten Mal aufgefallen ist, schick es jemandem, der immer seinen Standort teilt, und folg Dunkle Akte für den nächsten Fall.
+**Erster Kommentar:** Hättest du der Kommissarin den Punkt gezeigt? Schreib mir die Sekunde, in der du es wusstest. Lass ein Like da, wenn dir das rote Band erst beim zweiten Mal aufgefallen ist, schick es jemandem, der immer seinen Standort teilt, und abonnier Dunkle Akte für den nächsten Fall.
 
 **Titelbild, ohne Text**
 1. `titelbilder/standort-1.jpg`: das Handy über dem schwarzen See, „Noch 3 m“, davor steigen Blasen auf (verrät nichts vom Schluss)

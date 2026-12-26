@@ -123,7 +123,7 @@ export function armaturenbrett(ar) {
   setze(ar, dreh([[.048, 0], [.046, .012], [.034, .030], [.036, .038], [.022, .060], [.024, .068], [.011, .088]], 20), gummi, 0, .335, .55); setze(ar, rohrG([[0, .41, .55], [0, .46, .545], [0, .505, .53]], .007, 10), chrom); setze(ar, new THREE.SphereGeometry(.024, 18, 14), schw, 0, .522, .526);
 }
 export function lenkrad(lenk, LR) {
-  setze(lenk, new THREE.TorusGeometry(LR, .0125, 12, 56), glanz('#17181c', { s: 34, spec: '#4a4d54', map: lederT })); setze(lenk, rbox(.135, .092, .035, .014, .03, 4), plastD, 0, -.012, .014); setze(lenk, rbox(.085, .050, .008, .003, .02), plast, 0, -.010, -.006); setze(lenk, new THREE.TorusGeometry(.012, .0022, 6, 20), chrom, 0, -.010, -.0105);
+  setze(lenk, new THREE.TorusGeometry(LR, .0110, 14, 64), glanz('#17181c', { s: 34, spec: '#4a4d54', map: lederT })); setze(lenk, rbox(.135, .092, .035, .014, .03, 4), plastD, 0, -.012, .014); setze(lenk, rbox(.085, .050, .008, .003, .02), plast, 0, -.010, -.006); setze(lenk, new THREE.TorusGeometry(.012, .0022, 6, 20), chrom, 0, -.010, -.0105);
   for (const a of [.10, PI - .10, -PI / 2 - .32, -PI / 2 + .32]) { const p = [cos(a), sin(a)]; setze(lenk, rohrG([[p[0] * .045, p[1] * .035 - .01, .014], [p[0] * .105, p[1] * .10 - .004, .010], [p[0] * (LR - .004), p[1] * (LR - .004), .0]], .0095, 14, 8), plastD); } setze(lenk, new THREE.CylinderGeometry(.034, .040, .20, 20), plastD, 0, 0, .125, [PI / 2, 0, 0]);
   for (const s of [-1, 1]) { setze(lenk, rohrG([[s * .03, .012, .075], [s * .085, .022, .070], [s * .135, .030, .062]], .0052, 10), schw); setze(lenk, rbox(.040, .016, .012, .005), schw, s * .145, .032, .060, [0, 0, s * .12]); }
 }

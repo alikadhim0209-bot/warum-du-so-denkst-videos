@@ -340,15 +340,41 @@ def sack():
     ge = (kopf_ > .5); hand_ = region(f, 'Hand', 'Index1', 'Index2', 'Index3', 'Middle1', 'Middle2', 'Middle3', 'Ring1', 'Ring2', 'Ring3', 'Pinky1', 'Pinky2', 'Pinky3', 'Thumb1', 'Thumb2', 'Thumb3', ab=.5); P = f.V.copy(); k = np.unique(T0); d = np.where(hand_, .045, .15)*(1 - np.clip(kopf_*1.5, 0, 1)) + np.clip(kopf_, 0, 1)*0
     Q = glatt(P, T0, 10, .5, ge | hand_); P[k] = Q[k]; P[k] = (P + normalen(P, T0)*d[:, None])[k]; Q = glatt(P, T0, 6, .5, ge | hand_); P[k] = Q[k]
     Vg = base()[0]; wa = np.exp(-(((abs(Vg[:, 0]) - .52)/.26)**2 + ((Vg[:, 1] - 6.82)/.30)**2))*(Vg[:, 2] > .3) + .8*np.exp(-((Vg[:, 0]/.55)**2 + ((Vg[:, 1] - 6.02)/.22)**2))*(Vg[:, 2] > .2); P = P + normalen(P, T0)*(.07*wa*ge)[:, None]
+    li_ = np.where(Vg[:, 0] > 0, 1.0, .62); ha_ = np.exp(-(((abs(Vg[:, 0]) - .50)/.24)**2 + ((Vg[:, 1] - 6.58)/.30)**2))*(Vg[:, 2] > .2)*li_; ts_ = np.exp(-(((abs(Vg[:, 0]) - .33)/.15)**2 + ((Vg[:, 1] - 7.06)/.09)**2))*(Vg[:, 2] > .6); km_ = np.exp(-((Vg[:, 0]/.45)**2 + ((Vg[:, 1] - 5.98)/.20)**2))*(Vg[:, 2] > .0)
+    P = P + ge[:, None]*np.stack([np.sign(Vg[:, 0])*.05*ha_, -.24*ha_ - .055*ts_ - .16*km_, .10*ha_ + .035*ts_ + .06*km_], 1)
+    beu = np.sin(Vg[:, 0]*13 + 1.3*np.sin(Vg[:, 1]*7))*np.sin(Vg[:, 1]*11 + 2)*np.clip((abs(Vg[:, 0]) - .30)/.2, 0, 1); P = P + (normalen(P, T0)*(.030*beu*ge*(Vg[:, 2] > -.2))[:, None])
     bx = np.exp(-(P[:, 0]/1.25)**2 - ((P[:, 1] - 2.75)/1.25)**2)*(P[:, 2] > .3)*(1 - np.clip(kopf_*2, 0, 1))*~hand_; P = P + np.stack([P[:, 0]*.16*bx, -.12*bx, .62*bx], 1); Q = glatt(P, T0, 5, .5, ge | hand_); P[k] = Q[k]
-    f.V = P; f.Nk = normalen(f.V, T0); f.Ng = f.glatte_normalen(); f.hautfarbe[:] = hexc('#ffffff'); l_ = hexc('#cfc4b0'); V0 = Vg; q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75; u = 6.600 - .086*q**.80; kk = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u); a = (np.clip(kk/.016 + .6, 0, 1)*(q > 0)*(V0[:, 2] > 1.3))[:, None]; f.hautfarbe = f.hautfarbe*(1 - a) + l_*a; f.hautfarbe[f.hinten] = hexc('#1c2418')
+    f.V = P; f.Nk = normalen(f.V, T0); f.Ng = f.glatte_normalen(); f.hautfarbe[:] = hexc('#ffffff'); l_ = hexc('#cfc4b0'); V0 = Vg; q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75; u = 6.600 - .086*q**.80; kk = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u); a = (np.clip(kk/.016 + .6, 0, 1)*(q > 0)*(V0[:, 2] > 1.3))[:, None]; f.hautfarbe = f.hautfarbe*(1 - a) + l_*a; f.hautfarbe[f.hinten] = hexc('#060705')
     f.st = Striche()   # keine gezeichneten Falten: Haut aus einem Guss
     # Wasserkoerper unter der Haut (Kopf und Rumpf), traegt Pflanzen und Schnecken sichtbar davor
-    innen = np.setdiff1d(k, f.hinten); m = np.zeros(len(f.V), bool); m[innen] = True; auge = np.zeros(len(f.V), bool)
+    innen = np.setdiff1d(k[~ge[k]], f.hinten); m = np.zeros(len(f.V), bool); m[innen] = True; auge = np.zeros(len(f.V), bool)
     T = T0[m[T0].all(1)]; uq, inv = np.unique(T, return_inverse=True); t = inv.reshape(-1, 3); dd = np.where(hand_, .05, .17); dd = np.where(ge, .10, dd); PI = f.V - f.Nk*dd[:, None]; f.dazu('innen', Teil(PI[uq], t, np.tile(hexc('#ffffff'), (len(uq), 1)), f.W[uq], {q_: v[uq] for q_, v in f.M.items()}, f.Nk[uq], kante=0))
     rng = np.random.default_rng(12); B = np.unique(T0)
-    holgerhaar(f, '#2f2a20', pony=20, seite=-20, hinten=-46, dicke=.035, breite=4.2, wild=2.4, reihen=4); schnauz(f, ['#2e271b', '#3a3022', '#27201a'], n=120, nass=-1.1)
-    brauenhaar(f, [(.10, 7.60), (.22, 7.60), (.36, 7.57), (.52, 7.45)], ['#2f281c', '#3b3224', '#262017'], n=90, lang=.085, dick=.0095)
+    f.mund(zahn='#8d7f4c', fleisch='#1d1618', zunge='#2e2c24')
+    def klapp(M, V, hin=None):
+        K = M['kiefer']; w = np.clip(-K[:, 1]/.40, 0, 1.2); D_ = K*np.array([1.7, 2.9, 1.05]); D_[:, 0] += -.20*w + .10*w*(V[:, 1] - 7.3); D_[:, 1] += .16*w*V[:, 0]/.3*.5
+        if hin is not None: x = V[hin, 0]; D_[hin] += np.stack([-x*.25, 0*x, -(.16 + .3*abs(x))], 1)
+        M['klapp'] = D_
+    klapp(f.M, f.V, f.hinten)
+    for L_ in f.teile.values():
+        for t_ in L_:
+            if 'kiefer' in t_.M: klapp(t_.M, t_.V)
+    holgerhaar(f, '#2a261d', pony=30, seite=-26, hinten=-50, dicke=.028, breite=6.5, wild=3.2, reihen=2, stirn=50)
+    # Bart: nasse, verklebte Bueschel mit Loechern dazwischen; Brauen fast weg
+    rb = np.random.default_rng(31); LB = []; IB = []
+    for x_, n_, l_ in ((-.255, 7, .20), (-.215, 5, .12), (-.105, 6, .10), (-.075, 8, .23), (.085, 4, .09), (.165, 9, .27), (.205, 6, .17), (.275, 5, .24), (-.17, 1, .05), (.02, 1, .06)):
+        for _ in range(n_):
+            x0 = x_ + rb.normal(0, .017); y0 = 6.84 - .22*abs(x0)**1.5 + rb.uniform(-.05, .01); I, Bb = anheften([(x0, y0), (x_*1.05 + (x0 - x_)*.6, y0 - .10), (x_*1.08, 6.655 - .12*abs(x_))]); P_ = (f.V[I]*Bb[..., None]).sum(1); N_ = (f.Nk[I]*Bb[..., None]).sum(1); P_ = P_ + N_*np.array([[.004], [.035], [.030]]); P_ = np.vstack([P_, P_[-1] + np.array([x_*.12, -l_*rb.uniform(.6, 1.1), .012])]); v_, t_, c_ = rohr(kurve(P_, 9), np.array([.6, 1, 1, .95, .85, .7, .55, .35, .1])*.0135, ['#1d1912', '#29231a', '#18170f'][_ % 3], 5); LB.append((v_, t_, c_)); IB.append(np.full(len(v_), I[1][0]))
+    V, T, C = viele(LB); i_ = np.concatenate(IB); f.dazu('bart', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), {q_: v_[i_] for q_, v_ in f.M.items() if q_ != 'klapp'}, kante=.15))
+    brauenhaar(f, [(.12, 7.50), (.24, 7.555), (.38, 7.56), (.54, 7.47)], ['#2f281c', '#3b3224'], n=5, lang=.05, dick=.006)
+    # Hautlappen: oben angewachsen, unten frei, mit ausgefranstem Rand
+    def lappen(oben, laenge, seed, raus=.05, farbe='#8b8468'):
+        rl = np.random.default_rng(seed); Kp = kurve(np.array(oben, float), 15); I, Bb = anheften(Kp); A_ = (f.V[I]*Bb[..., None]).sum(1); N_ = (f.Nk[I]*Bb[..., None]).sum(1); N_ /= np.linalg.norm(N_, axis=1, keepdims=True); m_ = 13; zz = np.convolve(rl.uniform(.45, 1.15, 17), [.25, .5, .25], 'valid'); V_ = []; C_ = []
+        for i in range(15):
+            q = i/14; ll = laenge*zz[i]*np.sin(np.pi*(.10 + .80*q))**.6
+            for j in range(m_): u = j/(m_ - 1); d_ = raus*(np.sin(u*2.2)*.9 + .35*u*np.sin(q*9 + seed)); V_.append(A_[i] + N_[i]*(.004 + d_) + np.array([.02*np.sin(u*5 + q*7)*u, -ll*u, 0])); C_.append(hexc(farbe)*(1.05 - .45*u + .10*np.sin(q*23 + u*9)) if u < .93 else hexc('#b9b29a'))
+        T_ = np.array([[(i*m_ + j), (i*m_ + j + 1), ((i + 1)*m_ + j)] for i in range(14) for j in range(m_ - 1)] + [[(i*m_ + j + 1), ((i + 1)*m_ + j + 1), ((i + 1)*m_ + j)] for i in range(14) for j in range(m_ - 1)]); ix = np.repeat(I[:, 0], m_); f.dazu('lappen', Teil(np.array(V_), T_, np.array(C_), f.W[ix], {q_: v_[ix] for q_, v_ in f.M.items()}, kante=.35))
+    lappen([(.36, 6.98), (.46, 6.93), (.58, 6.97)], .42, 1); lappen([(-.33, 6.76), (-.43, 6.72), (-.55, 6.80)], .30, 2, .035); lappen([(.18, 6.34), (.30, 6.36), (.42, 6.45)], .40, 3, .04); lappen([(-.34, 6.32), (-.18, 6.24), (-.02, 6.22)], .34, 4, .04); lappen([(.20, 7.80), (.29, 7.76), (.38, 7.80)], .20, 5, .025)
     # Algen und Schlick im Haar: lange nasse Faeden, die am Kopf kleben und ueber Schlaefe und Stirn haengen
     K = kform(f); L = []; GR = ['#2c3a1c', '#39481f', '#1f2b18', '#4a4a24', '#2a2f1d']
     for i in range(46):
@@ -359,7 +385,7 @@ def sack():
     V, T, C = viele(L); f.dazu('algen', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), kante=.25))
     f.kleid('toigo_wool_pants', ['#35332a'], lift=.12); f.kleid('shoes05', ['#2b2620'])
     hemdjacke(f, '#6d3526', '#2a1c19', lambda y, a, b: np.interp(y, [a - 1, a + .3, b - 1.6, b - .4, b + .3], [.75, .95, .85, .45, .62]), ab=-.35, arm_=.30, d=.12)
-    BL = ('kiefer', 'spalt', 'offen', 'spitz', 'vor', 'press', 'lid_l', 'lid_r', 'auf_l', 'auf_r', 'b_innen_l', 'b_innen_r', 'b_runter_l', 'b_runter_r', 'ecke_runter_l', 'ecke_runter_r', 'breit_l', 'breit_r', 'unterlippe', 'oberlippe_l', 'oberlippe_r', 'kinn_hoch', 'traurig', 'stuelp'); alt = figur.glb
+    BL = ('klapp', 'kiefer', 'spalt', 'offen', 'spitz', 'vor', 'press', 'lid_l', 'lid_r', 'auf_l', 'auf_r', 'b_innen_l', 'b_innen_r', 'b_runter_l', 'b_runter_r', 'ecke_runter_l', 'ecke_runter_r', 'breit_l', 'breit_r', 'unterlippe', 'oberlippe_l', 'oberlippe_r', 'kinn_hoch', 'traurig', 'stuelp'); alt = figur.glb
     def fein(pfad, out, *a, **w):   # Haut aus einem Guss: Netz einmal unterteilen, nur gebrauchte Bewegungen behalten
         for nm, t, _ in out:
             t.M = {k_: q_ for k_, q_ in t.M.items() if k_ in BL}
