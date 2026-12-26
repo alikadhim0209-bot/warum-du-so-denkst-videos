@@ -1,27 +1,38 @@
-"""Drehbuch "Dein Mann teilt seinen Standort" (buecher/kurz-b-standort.md). Geruest: Reihenfolge stimmt, Pausen und Bildstellen (EXTRA) setzt der Film-Chat."""
+"""Drehbuch "Dein Mann teilt seinen Standort" (buecher/kurz-b-standort.md). Pausen und stille Bildstellen (EXTRA) nach dem Bild gesetzt."""
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
-  ('erz', 0, 0.45),   # Dein Mann ist seit fünf Tagen verschwunden. Gerade teilt er 
-  ('erz', 1, 0.45),   # Ein blauer Punkt. Mitten im Waldsee.
-  ('kommissarin', 0, 0.45),   # Sein Auto steht noch vor der Tür. Hat er sich gemeldet, Frau
-  ('du', 0, 0.45),   # Nein. Kein Wort.
-  ('erz', 2, 0.45),   # Du wartest, bis sie weg ist. Dann ziehst du die Stiefel an. 
-  ('erz', 3, 0.45),   # Auf dem Waldweg bewegt sich der Punkt. Ganz langsam. Richtun
-  ('du', 1, 0.45),   # Das geht nicht. Das geht doch gar nicht.
-  ('erz', 4, 0.45),   # Am Steg liegt das Boot. Noch genau so, wie du es festgebunde
-  ('erz', 5, 0.45),   # Das Wasser ist glatt. Da ist niemand. Zwölf Meter. Acht. Dre
-  ('kommissarin', 1, 0.45),   # Bleiben Sie stehen, Frau Brandt. Ich fahre Ihnen seit fünf T
-  ('kommissarin', 2, 0.45),   # Achtzehn Seen gibt es hier. Warum fahren Sie nachts genau an
-  ('du', 2, 0.45),   # Wegen Holger! Sein Handy schickt mir das!
-  ('kommissarin', 3, 0.45),   # Sein Handy ist seit fünf Tagen aus.
-  ('du', 3, 0.45),   # Natürlich ist es aus! Es liegt doch mit ihm da unten!
-  ('erz', 6, 0.45),   # Und jetzt weiß sie es: Du hast deinen Mann im See versenkt.
-  ('erz', 7, 0.45),   # Dann vibriert das Handy. Null Meter.
-  ('kommissarin', 4, 0.45),   # Drehen Sie sich nicht um.
-  ('holger', 0, 0.45),   # Hier bin ich.
-  ('erz', 8, 0.45),   # Er kam nicht zu dir. Er wollte nur gefunden werden.
+  ('erz', 0, 0.75),            # zwei Pulse im Schwarz, dann das Handy
+  ('erz', 1, 0.30),
+  ('kommissarin', 0, 0.45),
+  ('du', 0, 0.45),
+  ('erz', 2, 0.75),            # Spiegelbild im Fenster bleibt einen Moment stehen
+  ('erz', 3, 0.45),
+  ('du', 1, 0.45),
+  ('STEG', None, 0.25),        # sie geht auf den Steg
+  ('erz', 4, 0.0),
+  ('erz', 5, 0.40),
+  ('LICHT', None, 0.10),       # Lichtkegel von hinten, ihr Schatten auf dem Wasser
+  ('kommissarin', 1, 0.0),
+  ('SCHRITTE', None, 0.10),    # drei Schritte naeher
+  ('kommissarin', 2, 0.0),
+  ('du', 2, 0.35),
+  ('KOPF', None, 0.05),        # langsames Kopfschuetteln
+  ('kommissarin', 3, 0.0),
+  ('du', 3, 0.03),             # faellt ihr ins Wort
+  ('STILL', None, 0.0),        # zwei Sekunden nichts
+  ('BAND', None, 0.0),         # Licht: Handgelenk, Boot, Wasser
+  ('erz', 6, 0.0),
+  ('VIBR', None, 0.25),
+  ('erz', 7, 0.0),
+  ('LAMPE', None, 0.15),       # Licht rutscht an ihrem Gesicht vorbei nach oben
+  ('kommissarin', 4, 0.0),
+  ('HOLGER', None, 0.35),      # er steht da, Mund geht auf, Wasser laeuft ab
+  ('holger', 0, 0.0),
+  ('STARR', None, 0.10),
+  ('erz', 8, 0.0),
+  ('BAUCH', None, 0.05),       # in das Licht in seinem Bauch hinein
 ]
-EXTRA = {}
+EXTRA = {'STEG': 1.9, 'LICHT': 1.25, 'SCHRITTE': 1.9, 'KOPF': .75, 'STILL': 2.25, 'BAND': 2.3, 'VIBR': .95, 'LAMPE': .95, 'HOLGER': 3.2, 'STARR': 1.1, 'BAUCH': 1.3}
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "kommissarin": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "holger": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 3.0
 PRAE = 'standort-'
