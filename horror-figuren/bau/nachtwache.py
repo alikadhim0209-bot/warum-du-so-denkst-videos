@@ -47,7 +47,7 @@ def raender(T):   # offene Kanten als geordnete Schleifen
             offen.discard(n[0]); l.append(n[0])
         if len(l) > 7: L.append(l)
     return L
-def saum(f, t, farbe, r, flach=1.6, unten=True):
+def saum(f, t, farbe, r, flach=1.6, unten=True, name='kleidung'):
     """Saumrohr an allen offenen Kanten, folgt auch den Reglern des Stoffs"""
     for l in raender(t.T):
         if not unten and abs(t.V[l][:, 0].mean()) < .4 and t.V[l][:, 1].mean() < f.g('Spine')[1]: continue
@@ -59,7 +59,7 @@ def saum(f, t, farbe, r, flach=1.6, unten=True):
         V = rohr(t.V[l]); M = {k_: rohr((t.V + m)[l]) - V for k_, m in t.M.items()}; T = []
         for i in range(n):
             for k_ in range(K): a, b, c, d = i*K + k_, i*K + (k_+1) % K, ((i+1) % n)*K + k_, ((i+1) % n)*K + (k_+1) % K; T += [(a, b, c), (b, d, c)]
-        f.dazu('kleidung', Teil(V, np.array(T), hexc(farbe), np.repeat(w, K, 0), M, kante=.5))
+        f.dazu(name, Teil(V, np.array(T), hexc(farbe), np.repeat(w, K, 0), M, kante=.5))
 def aermel(f, P, W, lang, weit, ab=.25):
     """Aermel strecken: lang = Ende in Unterarmlaengen, weit = Mindestradius am Ende (damit die Hand hineinpasst)"""
     P = P.copy(); W = W.copy()
@@ -110,16 +110,16 @@ def tonihaar(f, farbe='#3a241a'):
 
 @nw
 def toni():
-    f = Figur(dict(name='Toni', makro=dict(gender=.12, age=.43, muscle=.42, weight=.30, height=.72), strecken=dict(Neck=1.05, ForeArm=1.05)))
+    f = Figur(dict(name='Toni', makro=dict(gender=.12, age=.43, muscle=.42, weight=.30, height=.50), strecken=dict(Neck=1.05, ForeArm=1.05)))
     f.striche_gesicht(jung=1).augen().mund(zahn='#f7f2e8'); tonihaar(f); ny, hy = f.g('Neck')[1], f.g('Hips')[1]
     f.huelle(lambda V: region(f, 'UpLeg', 'Leg', 'Hips', ab=.6) & (V[:, 1] > V[:, 1].min() + 1.05), .085, '#1c1c22', glatt=3); f.kleid('shoes05', ['#f2c313', '#f6f1e2'])
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'UpLeg', 'Shoulder', 'Neck', ab=.5) & (V[:, 1] > hy - .5) & (V[:, 1] < ny + .46), lambda P: .06 + .05*gs(P[:, 1], ny - .4, ny + .1), '#c6c8cb', glatt=2, weg=False); glatt_n(f.teile['kleidung'][-1]); saum(f, f.teile['kleidung'][-1], '#a9abb0', .045)
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'UpLeg', 'Shoulder', 'Neck', ab=.5) & (V[:, 1] > hy - .5) & (V[:, 1] < ny + .46) | armteil(f, V, .97), lambda P: .06 + .05*gs(P[:, 1], ny - .4, ny + .1), '#c6c8cb', glatt=2, weg=False); glatt_n(f.teile['kleidung'][-1]); saum(f, f.teile['kleidung'][-1], '#a9abb0', .045)
     mk = lambda V: rumpfmaske(f, V, .95) & (V[:, 1] < ny + .0) | armteil(f, V, .985)
     f.huelle(mk, lambda P: .20 + .16*gs(P[:, 1], ny - .8, ny - 2.2), '#26365c', glatt=8, falten=.03); t = f.teile['kleidung'].pop(); f.huelle(mk, .135, '#26365c', glatt=6); q = f.teile['kleidung'].pop()
     leib = (t.W[:, [i for i, n in enumerate(f.kn) if 'Arm' in n or 'Hand' in n]].sum(1) < .35); a = t.V.copy(); a[leib] = kasten(f, t.V, 1.72, 1.22, None, 0)[leib]; b = q.V.copy(); b[leib] = kasten(f, q.V, 1.42, .98, None, 0)[leib]
     lang, W = aermel(f, a, t.W, 1.70, .62); passt, _ = aermel(f, a, t.W, 1.0, 0); eng, _ = aermel(f, b, t.W, 1.0, 0)
     leib2 = leib[:, None]; M = {'eng': np.where(leib2, b - a, 0*a), 'kurz': np.where(leib2, 0*a, eng - lang)}
-    t = Teil(lang, t.T, t.C, W, M, kante=1.); glatt_n(t, 5); f.dazu('kleidung', t); saum(f, t, '#1a2745', .055)
+    t = Teil(lang, t.T, t.C, W, M, kante=1.); glatt_n(t, 5); f.dazu('jacke', t); saum(f, t, '#1a2745', .055, name='jacke')
     kragen(f, '#1f2d50', .24, .50, auf=15, r0=.60, r1=.68); leiste_jacke(f, t); return f
 def kragen(f, farbe, h, breit, auf=20, r0=.60, r1=.70, gew=(.65, .35)):
     """umgelegter Kragen: steht hinten hoch, faellt nach aussen, vorn zwei Spitzen"""
@@ -160,7 +160,7 @@ def langmantel(f, farbe, rand, bis, weite, ab, falten=.02, aerm=1.45, weitA=.60,
 
 @nw
 def radke():
-    f = Figur(dict(name='Radke', makro=dict(gender=.92, age=.80, muscle=.30, weight=.12, height=.92), strecken=dict(Neck=1.20), kopfform=(1.02, 1.12, 1.05))); schulterlos(f, .52, .30)
+    f = Figur(dict(name='Radke', makro=dict(gender=.92, age=.80, muscle=.30, weight=.12, height=.70), strecken=dict(Neck=1.20), kopfform=(1.02, 1.12, 1.05))); schulterlos(f, .52, .30)
     # schulterlos: Schultern fallen ab wie Stoff auf einem Buegel
     f.st.strich([(0, 8.06), (.004, 7.80), (0, 7.55), (.003, 7.30), (0, 7.12), (0, 6.96), (0, 6.86)], .015, '#b49c88', 60, 'voll', heben=.010); f.st.strich([(.016, 8.06), (.018, 7.80), (.015, 7.55), (.017, 7.30), (.014, 7.12), (.014, 6.98)], .010, '#f6eadb', 50, 'voll', heben=.011)
     f.st.strich([(0, 6.80), (0, 6.74), (0, 6.705)], .013, '#b49c88', 10, 'voll'); f.st.strich([(0, 6.49), (0, 6.40), (.002, 6.30), (0, 6.20)], .014, '#b49c88', 20, 'voll')
@@ -185,7 +185,7 @@ def leiste_jacke(f, t):   # Verschluss, Steppnaht und zwei Pattentaschen; machen
             for j in range(m): x, y = X[i, j], Y[i, j]; za, zb = auf(A, x, y), auf(B, x, y); V.append((x, y, za + h[i][j])); D.append((0, 0, zb - za)); W.append(t.W[np.argmin(((A - [x, y, za])**2).sum(1))])
         for i in range(n - 1):
             for j in range(m - 1): a = i*m + j; T += [(a, a+1, a+m), (a+1, a+m+1, a+m)]
-        f.dazu('kleidung', Teil(np.array(V), T, hexc(farbe), np.array(W), {'eng': np.array(D)}, kante=kante))
+        f.dazu('jacke', Teil(np.array(V), T, hexc(farbe), np.array(W), {'eng': np.array(D)}, kante=kante))
     ys = np.linspace(y0, y1, 44); xs = np.array([-.20, -.20, .10, .115, .115]); lage(np.tile(xs, (44, 1)), np.tile(ys[:, None], (1, 5)), '#2a3b64', np.tile([-.05, .055, .060, .05, -.05], (44, 1)), .7, 'leiste')
     for x in (-.155, .06): lage(np.tile([x - .006, x + .006], (44, 1)), np.tile(ys[:, None], (1, 2)), '#5f76ad', np.full((44, 2), .068), 0, 'naht')
     for sx in (1, -1):

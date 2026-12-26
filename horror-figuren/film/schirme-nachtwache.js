@@ -1,0 +1,3 @@
+// node film/schirme-nachtwache.js <build> [namen]: nimmt die Standbilder der neun Bildschirme aus dem Film selbst auf -> web/bilder/nw-*.jpg
+process.env.FILM = 'nachtwache'; const fs = require('fs'), path = require('path'), seite = require('./seite'), N = process.argv[3] ? process.argv[3].split(',') : ['c0', 'c1', 'c2', 'c3', 'c3s', 'c3g', 'c4', 'c5', 'c6', 'c7', 'c7s', 'n7', 'n7s', 'n6', 'n6w1', 'n6w2', 'nj1', 'nj2'];
+seite(process.argv[2], 1, async (p) => { for (const n of N) fs.writeFileSync(path.join(__dirname, '../web/bilder/nw-' + n + '.jpg'), Buffer.from(await p.evaluate((n) => window.schirmBild(n), n), 'base64')); console.log(N.length, 'Bilder'); });
