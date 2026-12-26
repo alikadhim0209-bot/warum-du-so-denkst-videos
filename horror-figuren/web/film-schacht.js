@@ -104,9 +104,9 @@ E(wz('E2', 15, .0), (t, u) => { HINAB(t, { dunst: .8, df: '#eef2f2' }); zeit('mo
 const tags = (t, o = {}) => { const l = wb.licht; l.h.intensity = 1.05; l.h.color.set('#b8c6d0'); l.fenster.intensity = 30; l.fenster.color.set('#e8efff'); l.lampe.intensity = 0; l.tuer.intensity = 5; wb.gang.color.set('#aeb9b4').multiplyScalar(.95); KAS.visible = BUE.visible = false; const p = [-.95 + (t - 22.2) * .58, .62 - (t - 23.6) * .52, -1.75 + (t - 24.5) * .80]; wb.leute.forEach((n, i) => { n.position.x = p[i] > .75 || p[i] < -2.0 ? 9 : p[i]; n.position.y = .93 + .018 * abs(sin(t * 5.2 + i)); }); wb.sessel.rotation.y = .18; };
 E(A('E3', -.05), (t, u) => { inRaum(wb); tags(t); cam([.42 - .10 * u, 1.42, 1.62 - .16 * u], [-.06, .92, -.95], 40); }, { raum: wb, sub: 1640 });
 E(wz('E3', 6, -.10), (t, u) => { inRaum(wb); tags(t); cam([-.72 + .06 * u, 1.20, .86], [-.42, .88, -.6], 40); }, { raum: wb, sub: 1640 });
-E(wz('E3', 10, -.10), (t, u) => { inRaum(wb); tags(t); cam([.51 - .02 * u, 1.27, .60 - .03 * u], [.52, .74, .05], 46); }, { raum: wb, sub: 1640 });
+E(wz('E3', 10, -.10), (t, u) => { inRaum(wb); tags(t); cam([.54 - .02 * u, 1.30, .60 - .03 * u], [.545, .74, .05], 46); }, { raum: wb, sub: 1640 });
 // Daemmerung: Jonas mit Kuchen
-const ABEND = (t, o = {}) => { zeit('daemmer'); nebelbank(t, .8); const q = J.kopfW || v(.62, 1.2, 2.9); licht({ h: .95, mond: [.85, [-5, 7, 8], null, '#b9bfe6'], kerze: [.62 * flacker(t) * (o.k ?? 1), [JO[0] + .16, JY - .34, JO[1] + .46], [JO[0], JY, JO[1]], '#ffc58a'], ...o.li }); };
+const ABEND = (t, o = {}) => { zeit('daemmer'); nebelbank(t, .8); const q = J.kopfW || v(.62, 1.2, 2.9); licht({ h: .95, mond: [.85, [-5, 7, 8], null, '#b9bfe6'], kerze: [.62 * flacker(t) * (o.k ?? 1), [JO[0] + .03, JY - .36, JO[1] + .62], [JO[0], JY, JO[1]], '#ffc58a'], ...o.li }); };
 const JY = EB + AYJ, kj = (x, y, z, zx, zy, f) => cam([JO[0] + x, JY - 1.15 + y, JO[1] + z], [JO[0] + zx, JY - 1.15 + zy, JO[1] + .05], f);
 E(A('E4', -.05), (t, u) => { SCH0.stell({ bis: 5 }); BO.visible = false; kj(.25 - .04 * u, 1.14, 1.95 - .10 * u, -.02, .98, 42); jonas(t); ABEND(t); }, { sub: 1640 });
 E(A('J0', -.12), (t, u) => { SCH0.stell({ bis: 5 }); BO.visible = false; kj(.12, 1.18, 1.32 - .05 * u, .02, 1.13, 38); jonas(t); ABEND(t); }, { sub: 1660 });
