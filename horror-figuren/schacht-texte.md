@@ -27,3 +27,39 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Titelbild, ohne Text**
 1. `titelbilder/schacht-1.jpg`: Jonas liegt unten im Laub und lächelt zu dir hoch (verrät den Schluss nicht)
 2. `titelbilder/schacht-2.jpg`: Jonas auf der Zunge, hinter ihm die Zähne (stärkster Schock, verrät aber den Schluss)
+
+## Alles Erzählte im Bild (Sekunde)
+- 0.0 s: Der Chef liegt unten im Schacht, Tafel „GESTERN“
+- 2.4 s: Gleicher Blick, nur noch der Abdruck im Laub, Tafel „HEUTE“
+- 4.0 s: Der Chef in der Bürotür, gelbe Brille
+- 5.0 s: Deine Hand nimmt Scheine aus der Kasse
+- 6.7 s: Das Haus bei Nacht, davor der Schacht
+- 9.0 s: Nur zwei Schatten auf den Steinen, einer kippt weg
+- 10.1 s: Die Brille fällt ins Gras, kein Aufprall
+- 11.5 s: Du lauschst, der Schacht atmet aus
+- 14.9 s: Die Matratze fällt hinein, von unten gesehen
+- 17.2 s: Der Kühlschrank fällt mit offener Tür auf dich zu
+- 19.3 s: Am Morgen ist alles leer
+- 22.3 s: Der leere Stuhl vom Chef, die Kollegen gehen hinter Glas vorbei
+- 24.8 s: Das stumme Telefon, dann das umgedrehte Foto seiner Frau
+- 28.1 s: Jonas mit dem Geburtstagskuchen im Garten
+- 35.9 s: Die gelbe Brille im Gras, Jonas hält sie am Bügel hoch
+- 41.2 s: Dein Schatten fällt über ihn, er lächelt weiter
+- 42.0 s: Der Kuchen im Gras, die Kerze geht aus
+- 49.2 s: Jonas liegt noch da, völlige Stille
+- 51.8 s: Dein Handy: 0 Anrufe, 0 Nachrichten, es wird Abend
+- 54.2 s: Im Wald gehen die Lampen an, erst eine, dann zwanzig
+- 58.5 s: Die Lichter der Suchenden am Schacht, „Jonas!“
+- 60.6 s: Das Seil am Baum spannt sich
+- 64.1 s: Du kletterst hinunter, in den Fugen hängen Stofffetzen und der Griff vom Kühlschrank
+- 65.9 s: Deine Stiefel sinken in den warmen Boden
+- 68.3 s: Jonas öffnet die Augen
+- 73.4 s: „Der Schacht nimmt nur, was keiner vermisst.“
+- 75.9 s: Die Steine werden zu Zähnen, die Fugen zu Zahnfleisch, Fäden ziehen sich
+- 82.1 s: Blick nach oben durch alle Zahnreihen
+- 88.1 s: Die Zunge schiebt Jonas nach oben, dich nicht
+- 91.6 s: Das Licht der Suchenden trifft nur Jonas
+- 94.5 s: Der Schacht schließt sich
+- 97.5 s: „Alles Gute zum Geburtstag“, dasselbe Lächeln wie am Anfang
+- 99.4 s: Schwarz, das Schlucken
+- 101.9 s: Schlusstafel „Wer ist schlimmer: DU oder JONAS?“, schließt an das erste Bild an
