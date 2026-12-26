@@ -48,7 +48,7 @@ def board(S, *was, cow=True):
     """the door; was = which of the changing notes hang there"""
     tuer(S)
     if cow: blatt(S, kuh_bild(), 0, 0, .112, 2.5, 0, magnet='#c23b30', seed=3, mx=-.046)
-    blatt(S, graphic('zettel', text='Brot\nKäse\nÄpfel\nNudeln', farbe='weiss', font='hand7', tinte=BL, seed=9, size=190), .078, -.088, .088, 3, 1, magnet='#e0a92c', seed=4)
+    blatt(S, graphic('zettel', text='Brot\nKäse\nReis\nNudeln', farbe='weiss', font='hand7', tinte=BL, seed=9, size=190), .078, -.088, .088, 3, 1, magnet='#e0a92c', seed=4)
     blatt(S, graphic('zettel', text='Müll: Do', farbe='rosa', font='gochi', tinte=SW, seed=12, size=230), -.076, -.082, .080, -4, 1, seed=5)
     N = dict(milch=(lambda: lena('Milch ist leer.', 'gelb', 1), -.056, .165, -3), kauf=(lambda: karim('Dann kauf welche.', 'blau', 2), .048, .158, 2.5), kaffee=(lambda: lena('Dein Kaffee ist kalt.', 'gruen', 3), -.111, .012, 2), duauch=(lambda: karim('Du auch.', 'rosa', 4), .008, .010, -4), danke=(lambda: lena('Die Kuh sagt danke.', 'gruen', 7), .101, .004, -3), milch_kuh=(milch_kuh, -.056, .165, -3))
     for i, n in enumerate(was): f, x, z, dr = N[n]; blatt(S, f(), x, z, .088, dr, 2 if n != 'duauch' else 3, curl=.005, magnet='#2c5fa8' if n == 'duauch' else None, seed=10+i, mx=.0)
