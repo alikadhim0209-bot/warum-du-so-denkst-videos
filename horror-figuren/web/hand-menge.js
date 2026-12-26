@@ -1,7 +1,8 @@
 // "Menge: null": Haende liegen auf den Dingen auf. Koerper zum Anfassen (Stab, Muschel, Flaeche) und das Eindruecken der Haut; Grundbausteine aus kontakt.js
-import * as M from '/maschine.js'; import { Haut, dreh } from '/kontakt.js';
+import * as M from '/maschine.js'; import { Haut, dreh as drehkoerper } from '/kontakt.js';
 const { THREE } = M, V3 = THREE.Vector3, { min, max, abs, hypot, log, exp } = Math, _o = new V3();
-export { dreh };
+// Profil ueber die Achse gespiegelt: sonst gilt die Achse selbst als Rand und tief steckende Punkte wuerden zu ihr hin statt nach aussen geschoben
+export const dreh = (obj, Q) => drehkoerper(obj, [...Q, ...Q.slice().reverse().map(([a, b]) => [-a, b])]);
 // Ebene mit Punkt p und Aussenrichtung n
 export const flaeche = (p, n) => ({ tief: (x, y, z) => -((x - p.x) * n.x + (y - p.y) * n.y + (z - p.z) * n.z), raus: (x, y, z, o) => o.copy(n) });
 // Haut beider Haende einer grossen Figur: am Ende jedes Bildes auf die Koerper gelegt, weich eingedrueckt; Naegel und Tuschelinien gehen mit
