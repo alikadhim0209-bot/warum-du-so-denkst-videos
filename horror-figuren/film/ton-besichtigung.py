@@ -75,7 +75,8 @@ VF = DN + 1.15; K_(VF - .02, 'vorhang_2', 1.0, 1.85, -21, 0, v=1.15, ein=.05, au
 schlag_(VF + .62, .30); schlag_(DN + 2.35, .40); K_(DN + 2.3, 'erschrecken_1', .66, 1.1, -31, 0, v=1.0, ein=.02, aus=.2); atem(DN + 2.9, 0, -30, 1.3); K_(DN + 1.9, 'spannung_steigt', 2.6, 5.3, -29, 0, ein=.9, aus=.10)
 # ---- Schluss: Haende auf den Schultern, das Papier vor dem Mund reisst
 tief(DE + .10, 3, -21, .75, .2); K_(DE + .25, 'stoff', .9, 1.7, -28, .2, ein=.1, aus=.2); E_(DE + 1.05, 'Haende auf Schultern', 'koerper_faellt_2', .17, .255, .6, -13, 0, v=1.05, ein=.01, aus=.2)
-K_(DE + .95, 'stromausfall_1', .08, .40, -36, 0, v=1.3, aus=.1); E1 = DE + 1.128; K_(DE + 1.18, 'erschrecken_3', .76, 1.4, -27, 0, ein=.01, aus=.2)
+K_(DE + .95, 'stromausfall_1', .08, .40, -36, 0, v=1.3, aus=.1); E1 = DE + 1.128; K_(E1 + .02, 'papier', 0, .7, -27, .2, v=.62, ein=.01, aus=.25);   # nasses Knistern unter dem Schlag
+K_(DE + 1.18, 'erschrecken_3', .76, 1.4, -27, 0, ein=.01, aus=.2)
 T_R, T_P = DE + 2.30, DE + 2.72   # wie in web/film-besichtigung.js: Kopf ruckt, Papier platzt
 K_(T_R + .01, 'knochen_brechen_1', .42, 1.05, -27, .1, ein=.01, aus=.2); tief(DE + 1.85, 1, -36, .7, .1)   # nur das Knacken des Ruckes und ein Atemzug in der Stille
 K_(e('ENDE', .35), 'schluesselbund_1', 1.0, 1.5, -28, .1, ein=.02, aus=.3); K_(e('ENDE', 1.05), 'schluessel_dreht', .95, 1.6, -26, 0, v=.9, ein=.02, aus=.3)
@@ -107,7 +108,7 @@ schlag(s1_, WS, [kl('schreck_schlag_2'), kl('geigen_reissen_2'), kl('schrei_verz
 schlag(s2_, T_P, [kl('schreck_schlag_1'), kl('schrei_verzerrt_1'), kl('geigen_reissen_1'), kl('knochen_brechen_1', 1.7), kl('turm_reissen_brennen', .25, .9)], [.75, 1.25, 1.6, 1.0, 1.0])
 for d_, n_, g_ in ((.62, 'turm_schrei', .8),): x = kl(n_, .2, 2.4); x = x/np.sqrt((x**2).mean())*.09*g_; q = np.arange(0, len(x) - 1, .55); x = np.stack([np.interp(q, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); x[:4800] *= np.linspace(0, 1, 4800)[:, None]; leg(T_P + d_, x, 1, 0, s2_)
 s2_ *= np.interp(T, [e('ENDE', -.05), e('ENDE', -.015)], [1, 0])[:, None]; satt = lambda x, k, g: np.stack([filt(np.tanh(x[:, c]*k/np.sqrt((x[int(np.argmax(np.abs(x).max(1))) - 9600:][:24000]**2).mean())), 32) for c in (0, 1)], 1)*g   # uebersteuert und dicht: laut auch auf dem Handy
-SCH = satt(s0_, 1.6, .74) + satt(s1_, 1.5, .74) + satt(s3_, 2.2, .553) + satt(s2_, 5., 1.)   # mit dem Schwarz reisst alles ab
+SCH = satt(s0_, 1.6, .74) + satt(s1_, 1.5, .74) + satt(s3_, 2.2, .54) + satt(s2_, 5., 1.)   # mit dem Schwarz reisst alles ab
 stille(mus, HS, .80, .1); stille(hz, HS, .80, .1); stille(mus, E1, .95, .15); stille(hz, E1, .95, .15); stille(fx, DE + .98, .80, .15, .16); stille(mus, WS, .95, .2); stille(fx, WS, .72, .12, .30); stille(hz, WS, .95, .2); stille(hz, T_P, 1.15, .15); stille(mus, T_P, 1.15, .15); g_ = np.interp(T, [T_R - .75, T_R - .5, T_R - .03, T_R], [1, .10, .10, 1]); fx *= g_[:, None]; g_ = np.interp(T, [T_R + .22, T_R + .30, T_P - .02, T_P], [1, .12, .12, 1]); fx *= g_[:, None]
 sf.write(B + '/schreck.wav', np.stack([filt(SCH[:, c], 28) for c in (0, 1)], 1), SR, subtype='FLOAT'); json.dump([[round(HS, 4), 'Kopf reisst herum'], [round(E1, 4), 'Papierkopf'], [round(WS, 4), 'Beule in der Wand'], [round(T_P, 4), 'Papier platzt']], open(B + '/schreck.json', 'w'))
 # ---- Mischung: je Satz Musik 22 dB und Geraeusche 13 dB unter die Stimme, Anfang ruhig eingeblendet
