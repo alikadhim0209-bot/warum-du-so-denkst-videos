@@ -2,6 +2,8 @@
 
 > **Veröffentlichen:** Welche Fassung auf welche Plattform kommt, Teile 1 bis 3, Titelbild, Titel und Beschreibung stehen in `VEROEFFENTLICHEN.md` (verbindlich).
 
+> **Zuerst lesen:** `REGELN-NATUERLICH.md`, die 18 Punkte des Nutzers vom 26.12. (Logik, Körper, Hände, Gefühl, Tempo, Geräusche, Stimme). Sie gehen vor, wenn etwas hier älter ist.
+
 Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abgabe jeden Punkt prüfen.
 
 ## Hände und Gegenstände
