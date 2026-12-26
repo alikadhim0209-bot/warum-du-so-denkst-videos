@@ -80,6 +80,6 @@ Schriften: Anton und Cinzel (SIL Open Font License).
 
 ## Narben-Wahl und Ton (Runde 7)
 
-- Gesicht 21: ein Tusche-Strich über die ganze Stirn, einer über das linke Auge. Körper 21 (A, Risse wachsen aus den Wunden) oder 22 (B, Wunden und Striche); eingestellt in `narben_wahl.json`.
-- `src/lebendig.py` setzt Lippen, Blinzeln, Blick und Kiefer schon beim Rendern. `src/gesicht_nach.py` rechnet bei älteren Bildern nur den Ausschnitt um Kopf und Narben nach.
+- Endgültig: Gesicht 21 (ein Strich über die ganze Stirn, einer über das linke Auge), Körper 24 (langer Strich quer über die Brust genäht, alle anderen Kratzer schwarz ohne Naht, nichts mehr unter der Brust). Eingestellt in `narben_wahl.json`.
+- `src/lebendig.py` setzt Lippen, Blinzeln, Blick und Kiefer schon beim Rendern. `src/gesicht_nach.py` rechnet bei älteren Bildern nur den Ausschnitt um Kopf und Narben nach (`src/nach_alle.sh` für alle Einstellungen).
 - `src/klang.py` legt die ElevenLabs-Geräusche aus `geraeusche/` auf den Kampf, `src/ton_kampf.py` mischt sie mit den Stimmen auf −14 LUFS. Errechnete Musik ist aus (`MUSIK=1` schaltet sie zum Vergleich ein).

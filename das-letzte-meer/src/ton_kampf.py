@@ -108,7 +108,7 @@ for m in (58,62,65,70,74): put(MU,chor(m,1.15,.05,.3,'a'),b+.05,.22,0,.7)
 for m in (46,53,58): put(MU,blech(m,1.1),b+.05,.2,0,.4)
 for i in range(6): put(MU,pauke(52,1.,.7),b+.18+i*B/2,.40-.03*i,(-.2,.2)[i%2],.3)
 # F11 Abgang
-a=F('F11'); x=feuer(2.6,97); put(FX,x*np.linspace(1,0,len(x))**1.5,a,.40,.2,.4); wi(a,4.2,19,.30); put(FX,kl('held_atem',1.9,1.,0,.3,.05),a+.35,.30,0,.1); put(FX,donner(3.,.5,16),a+1.5,.28,-.3,.5); put(FX,metall(392,3.,1.4,2),a+1.85,.12,0,.8)
+a=F('F11'); x=feuer(2.6,97); put(FX,x*np.linspace(1,0,len(x))**1.5,a,.40,.2,.4); wi(a,4.2,19,.30); put(FX,kl('held_atem',1.9,1.,0,.3,.05),a+.35,.30,0,.1); d_=DAUER-a-1.7; x=np.stack([np.tanh(kl('regen_offen',d_,1.,q,.05,.02)*6) for q in(0,2.7)],1); x*=np.minimum(1,np.arange(len(x))/sr/.75)[:,None]; put(FX,x,a+1.7,.17); put(FX,donner(3.,.5,16),a+1.5,.28,-.3,.5); put(FX,metall(392,3.,1.4,2),a+1.85,.12,0,.8)
 stimme('held2.mp3',a+2.15,8.52,9.80,1.15,.97,.95,.2)
 for k_,(u,o,me) in enumerate((((34,46,53),(62,65,70),77),((36,48,55),(64,67,72),79),((26,38,45,50),(62,66,69),81))):
     t=a+(0,1.05,2.1)[k_]; d=(1.05,1.05,2.0)[k_]

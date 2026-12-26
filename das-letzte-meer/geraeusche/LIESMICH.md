@@ -26,3 +26,4 @@ Einmal erzeugt am 26.12.2026, hier gespeichert und immer wieder verwendbar. Nich
 | sturmwind | Sturm über trockener Ebene (Schleife) | 12 s |
 | landung | Stiefel landen auf Geröll | 1 s |
 | trommel | einzelner Schlag einer Kriegstrommel | 2,5 s |
+| regen_offen | Regen auf offenem, steinigem Boden (Schleife) | 8 s |

@@ -137,8 +137,18 @@ def beides(F,P,w,seed=1,sp=(.12,.18),fal=9,k=3,kern=(.16,.80),**_):
 def k_wahl(F,art1,art2,w=.0092,arm=True):
     """alle Wunden aus Nummer 4, ein Teil davon in der zweiten Art"""
     W=[([(.196,1.478),(.120,1.425),(.030,1.335),(-.050,1.262),(-.146,1.142)],1.,4,(.12,.18),1,dict(fal=24,k=6)),([(-.180,1.425),(-.130,1.408),(-.078,1.420)],.75,41,(.2,.3),0,{}),([(-.150,1.352),(-.112,1.330),(-.080,1.296)],.7,42,(.2,.3),1,dict(k=2)),([(.190,1.398),(.140,1.376),(.082,1.392)],.7,43,(.2,.3),0,{}),([(-.150,1.262),(-.122,1.288),(-.084,1.300)],.6,44,(.2,.3),0,{}),([(.150,1.330),(.140,1.290),(.146,1.250)],.65,45,(.2,.3),1,dict(k=2)),([(.012,1.236),(.030,1.200),(.022,1.160)],.65,46,(.2,.3),0,{})]
+    W=[q for q in W if q[2] not in(41,43)]              # Wunsch: die zwei Querschnitte unter der Brust sind weg
     for P,g,sd,sp,zwei_,x in W: (art2 if zwei_ else art1)(F,P,w*g,sd,sp,**({'fal':9,**x}))
     if arm:
         for i,u in enumerate((.16,.44,.72)): t=(.05,-.05,.07)[i]; (art2 if i!=1 else art1)(F,[ARM(u+t,-.045),ARM(u+t*.2,.0),ARM(u-t,.045)],w*.80*(1,.8,1)[i],70+i,(.18,.25),fal=9,k=2)
 GES+=[(21,'Deine 9','Stirn und linkes Auge',lambda F: g_wahl(F,1),()),(22,'Deine 9','Stirn und anderes Auge',lambda F: g_wahl(F,-1),())]
 KOE+=[(21,'Schwarz aus den Wunden','Risse wachsen heraus',lambda F: k_wahl(F,tief,beides)),(22,'Halb Wunde, halb Tusche','Schwarze Striche dazwischen',lambda F: k_wahl(F,tief,lambda F,P,w,sd,sp,**k: tusche(F,P,w*1.12,sd,sp))),(23,'Wunden und schwarzer Arm','Arm und Schulter schwarz',lambda F: (k_schwarzarm(F),k_wahl(F,tief,tief,arm=False)))]
+def kratzer(F,P,w,seed=1,sp=(.2,.3),**_):
+    """schwarzer Kratzer ohne Naht: spitz auslaufender Strich, daneben ein kurzer duenner"""
+    C=pfad(P); n=len(C); f=form(n,*sp); N=normale(C); R=np.random.RandomState(seed+50); F.strich(C,w*2.3*f,'#b9654d',.28); F.strich(C[::6],(w*.86*f*zack(n,seed,9,.30))[::6],'#1a0b10')
+    q=R.choice([-1,1]); a,b=(int(x*n) for x in((.10,.52) if R.rand()<.5 else (.46,.90))); m=b-a; F.strich((C[a:b]+N[a:b]*q*w*1.45)[::6],(w*.34*form(m,.4,.5))[::6],'#1a0b10')
+def k_ende(F):
+    """Wahl des Nutzers: langer Strich genaeht, alle anderen Kratzer schwarz ohne Naht"""
+    def lang_oder_kurz(F,P,w,sd,sp,**_): (tusche(F,P,w*1.12,sd,sp) if len(P)==5 else kratzer(F,P,w*1.05,sd,sp))
+    k_wahl(F,lang_oder_kurz,lang_oder_kurz)
+KOE+=[(24,'Deine Wahl','lange Naht, schwarze Kratzer',k_ende)]

@@ -2,7 +2,9 @@
 _K={}
 def KL(name):
     if name not in _K:
-        o=f'/dev/shm/kl_{name}.wav'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{WD}/sounds/{name}.mp3','-ac','1','-ar','48000','-c:a','pcm_f32le',o],check=True); x=wavfile.read(o)[1].astype(np.float64); os.remove(o); y=np.abs(x); i=np.argmax(y>y.max()*.02); _K[name]=norm(x[max(0,i-240):])       # Stille am Anfang weg
+        o=f'/dev/shm/kl_{name}.wav'; subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{WD}/sounds/{name}.mp3','-ac','1','-ar','48000','-c:a','pcm_f32le',o],check=True); x=wavfile.read(o)[1].astype(np.float64); os.remove(o); y=np.abs(x); i=np.argmax(y>y.max()*.02); j=len(y)-np.argmax(y[::-1]>y.max()*.015); x=x[max(0,i-240):j]       # Stille vorn und hinten weg
+        if name=='mond_sog': e=np.convolve(np.abs(x),np.ones(4800)/4800,'same'); x=x[:len(e)-np.argmax(e[::-1]>e.max()*.75)]                # endet auf dem Hoehepunkt
+        _K[name]=norm(x)
     return _K[name]
 def kl(name,d=None,rate=1.,start=0.,aus=.12,ein_=.004,ende=False):
     """rate>1 = hoeher und kuerzer; ende=True: das letzte Stueck nehmen (Anstiege)"""
@@ -26,7 +28,8 @@ def metall(f=520,d=3,hart=1.,seed=1): return kl('ring_klang',min(d,2.4),float(np
 def kette(seed=0,k=5): return kl('kette',.9,_z(seed,.92,1.12),_z(seed+1,0,.25),.3)
 def gebruell(d=2.6,tief=46,seed=3): lang=d>=.95; return kl('monster_bruellt' if lang else 'monster_schmerz',max(d,1.1),float(np.clip((tief/54)**.5,.84,1.14))*_z(seed,.97,1.03),0,.3,.01)
 def donner(d=4.,nah=1.,seed=0): x=kl('donner',min(d,3.),_z(seed,.86,1.06),0 if nah>.7 else .5,.7,.004 if nah>.7 else .2); return x if nah>.7 else norm(lp(x,900))
-def sog(d,f0=1400,f1=120,seed=0): return kl('mond_sog',d,float(np.clip(2./d*.62,.8,1.5)),aus=.05,ein_=.05,ende=True)
-def anstieg(d,f0=80,f1=900): return norm(kl('aufladen',d,1.,aus=.015,ein_=.05,ende=True)+.55*kl('mond_sog',d,1.,aus=.015,ein_=.05,ende=True))
+def _steig(name,d,p=1.6): x=KL(name); y=kl(name,None,float(np.clip(len(x)/sr/d,.75,1.8)),aus=.02,ein_=.03); m=int(d*sr); y=y[-m:]; y=np.r_[np.zeros(m-len(y)),y]; return y*np.linspace(.03,1,m)**p
+def sog(d,f0=1400,f1=120,seed=0): return norm(lp(_steig('mond_sog',d,1.),5200)+.25*_steig('mond_sog',d,1.))
+def anstieg(d,f0=80,f1=900): return norm(lp(_steig('mond_sog',d,2.2),4200)+.35*lp(_steig('aufladen',d),5000))
 def summen(d,f=220,seed=0): return kl('summen',d,float(np.clip((f/170)**.35,.85,1.35)),_z(seed,0,1.5),.1,.04)
 def pauke(f=58,d=1.6,kl_=.6,h=1.): return kl('trommel',min(2.2,d*1.5),float(np.clip((f/52)**.6,.8,1.25)),aus=.4*d)*.9
