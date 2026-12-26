@@ -52,8 +52,8 @@ tr(KLACK, riegel, .50, 'Klack, zweiter Riegel auf'); s3 = nach(KLACK); leg(at, s
 # ---- Lampe an, Falten
 s5 = schn(a('LAMPE')); tr(s5 + .37, st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Lampe an'); leg(fx, s5, norm(filt(st('stoff', 1.0, 1.7, .08, .25), 300, 5200)), .07); leg(at, w('E5', 11, -.15) if len(Z['E5']['w']) > 11 else a('E5', 4), rand(atf[int(.05*SR):int(1.35*SR)], .1, .3), .045)
 # ---- Blitze
-for i, (t, n) in enumerate(zip(ZT['blitz'], ('blitz_4', 'blitz_1'))): tr(t, filt(k(n), 50, 9000), (.36, .30)[i], 'Blitz', (-.3, .2)[i]); leg(fx, t + .15, rand(filt(k('donner')[int(2.6*SR):int(6.6*SR)], 35, (1400, 700)[i]), .1, 1.6), (.085, .055)[i])
-tr(ZT['blitz'][1], norm(filt(k('schlag_tief'), 30, 700)), .34, 'x', pruef=False)
+for i, (t, n) in enumerate(zip(ZT['blitz'], ('blitz_4', 'blitz_1'))): tr(t, filt(k(n), 50, 9000), (.32, .24)[i], 'Blitz', (-.3, .2)[i]); leg(fx, t + .15, rand(filt(k('donner')[int(2.6*SR):int(6.6*SR)], 35, (1400, 700)[i]), .1, 1.6), (.085, .055)[i])
+tr(ZT['blitz'][1], norm(filt(k('schlag_tief')[:int(1.6*SR)]*np.linspace(1, 0, int(1.6*SR))**1.5, 30, 700)), .20, 'x', pruef=False)
 # ---- Ohr: nass, dreht sich nach
 nass = lambda n, t: norm(filt(rand(k(n)[int(max(0, t - .01)*SR):int((t + .20)*SR)], .003, .1), 180, 4200)); s7 = schn(w('E7', 8)); N1 = [nass('wassertropfen_1', anschlag(k('wassertropfen_1'))), nass('wassertropfen_2', anschlag(k('wassertropfen_2')))]
 schmatz = lambda t, g, pan=0.: [treffer(fx, t + d, N1[i % 2], g*q, pan, te) for i, (d, q, te) in enumerate(((0, .7, .55), (.13, 1, .48), (.30, .6, .62)))]
@@ -65,7 +65,7 @@ s0 = schn(w('E9', 4, .3)); leg(fx, s0 + .03, norm(filt(st('schluesselbund_2', 2.
 # ---- Decke, Tippen, Freiton, Klingeln, Abheben
 leg(fx, schn(w('E9', 7)) + .02, norm(filt(st('stoff', .2, .9, .08, .3), 280, 5000)), .08); tr(ZT['tipp'], st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Finger tippt aufs Handy')
 fr = rms(filt(k('freiton_1')[int(.5*SR):int(1.45*SR)], 300, 3000)); leg(fx, ZT['tipp'] + .35, rand(fr, .03, .05), .035)
-sk = schn(a('ANRUF', .62)); kling = rms(filt(k('telefon_klingelt'), 300, 9000)[int(.06*SR):]); n = int((a('K0', -.28) - sk)*SR); leg(fx, sk, rand(kling[:n], .004, .03), .085, .15); EV.append([round(sk + .02, 3), 'Telefon klingelt']); tr(a('K0', -.16), st('hoerer_ab', .85, 1.45, .005, .1), .24, 'Hoerer ab', -.1)
+sk = schn(a('ANRUF', .62)); kling = rms(filt(k('telefon_klingelt'), 300, 9000)[int(.06*SR):]); n = int((a('K0', -.28) - sk)*SR); leg(fx, sk, rand(kling[:n], .004, .03), .055, .15); EV.append([round(sk + .02, 3), 'Telefon klingelt']); tr(a('K0', -.16), st('hoerer_ab', .85, 1.45, .005, .1), .24, 'Hoerer ab', -.1)
 uh = filt(k('wanduhr'), 300, 7000)
 for q0, q1 in ((sk, schn(a('D0'))), (schn(a('K1')), schn(a('D1'))), (schn(a('K2')), schn(a('KLICK'))), (schn(a('K3')), schn(e('K3', -2.15))), (schn(w('K3', 6)), schn(a('STILL')))): leg(fx, q0, rand(uh[int((q0 % 5)*SR):int((q0 % 5 + q1 - q0)*SR)], .03, .05), .035, .4)
 leg(fx, schn(a('K1')) + .15, norm(filt(st('stoff', .95, 1.6, .08, .2), 300, 5000)), .05, .1); tr(schn(a('K2')) + .04, norm(filt(st('stuhl_1', .42, .85, .03, .15), 90, 5000)), .09, 'Krueger richtet sich auf', 0)
