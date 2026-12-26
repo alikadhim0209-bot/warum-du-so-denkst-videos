@@ -72,3 +72,4 @@ Ziel: von Anfang an richtig bauen, nicht mehr Reparaturrunden als bisher. Bei ec
 9. **Anschlüsse:** gleiche Kleidung, gleiche Hand, gleiche Uhrzeit, passende Größen, Blick zum Gegenüber.
 Ablauf: je Einstellung vorher festhalten: Körper, Hände (hält was wie?), Gesicht/Blick, was ist nach 3 s neu? Hände und Füße über IK. Gute Griffe, Gänge, Gesichter speichern. Vor dem Rendern kleine Vorschau, besonders jede Berührung. Zu schwierig: Einstellung einfacher planen.
 Gilt für die vorbereiteten Fälle (maryceleste, dahlie, borden, flight19, oetzi, isdal): Szenen vor dem Rendern daran prüfen.
+Technik dazu: `lars/mensch/a1.glb` hat Kiefer-, Augen- und Fingerknochen und 34 Gesichtsformen (Blinzeln, Brauen, Lächeln, 14 Laute `viseme_*`). `lars/halle.js` Zeile 39 löscht diese Formen beim Laden (`morphAttributes={}`). Für neue Filme behalten und ansteuern, vorher Speicher mit allen Figuren testen. Für die übrigen Figuren noch prüfen.
