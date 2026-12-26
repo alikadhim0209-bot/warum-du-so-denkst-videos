@@ -1,0 +1,95 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: U,PsycheUT,88,&H00FFFFFF,&H00FFFFFF,&H00100C0A,&H64000000,0,0,0,0,100,100,0,0,1,7,2,8,90,90,1285,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.13,0:00:03.34,U,,0,0,0,,{\fad(60,0)}kurz vor acht.
+Dialogue: 0,0:00:03.69,0:00:04.89,U,,0,0,0,,{\fad(60,0)}Dein Handy leuchtet:
+Dialogue: 0,0:00:04.89,0:00:05.96,U,,0,0,0,,{\fad(60,0)}„Wo bleibst du?
+Dialogue: 0,0:00:05.96,0:00:07.55,U,,0,0,0,,{\fad(60,0)}Alle sind schon da!“
+Dialogue: 0,0:00:07.55,0:00:08.36,U,,0,0,0,,{\fad(60,0)}Und du?
+Dialogue: 0,0:00:08.59,0:00:10.78,U,,0,0,0,,{\fad(60,0)}Du sitzt in deiner besten Jogginghose
+Dialogue: 0,0:00:10.78,0:00:13.28,U,,0,0,0,,{\fad(60,0)}auf dem Sofa und spürst nur eins:
+Dialogue: 0,0:00:13.28,0:00:14.57,U,,0,0,0,,{\fad(60,0)}Erleichterung.
+Dialogue: 0,0:00:14.57,0:00:15.48,U,,0,0,0,,{\fad(60,0)}Und direkt danach
+Dialogue: 0,0:00:15.48,0:00:17.01,U,,0,0,0,,{\fad(60,0)}das schlechte Gewissen.
+Dialogue: 0,0:00:17.65,0:00:19.28,U,,0,0,0,,{\fad(60,0)}Ist das noch normal?
+Dialogue: 0,0:00:19.28,0:00:20.41,U,,0,0,0,,{\fad(60,0)}Kurze Antwort:
+Dialogue: 0,0:00:20.65,0:00:21.52,U,,0,0,0,,{\fad(60,0)}ja.
+Dialogue: 0,0:00:21.52,0:00:23.73,U,,0,0,0,,{\fad(60,0)}Die lange ist viel spannender.
+Dialogue: 0,0:00:23.73,0:00:25.25,U,,0,0,0,,{\fad(60,0)}Denn es gibt sieben typische
+Dialogue: 0,0:00:25.25,0:00:26.29,U,,0,0,0,,{\fad(60,0)}Zeichen für Menschen,
+Dialogue: 0,0:00:26.29,0:00:28.16,U,,0,0,0,,{\fad(60,0)}die gerne zu Hause bleiben.
+Dialogue: 0,0:00:28.16,0:00:29.13,U,,0,0,0,,{\fad(60,0)}Zähl mit.
+Dialogue: 0,0:00:29.13,0:00:30.93,U,,0,0,0,,{\fad(60,0)}Zeichen fünf verwechseln
+Dialogue: 0,0:00:30.93,0:00:33.08,U,,0,0,0,,{\fad(60,0)}fast alle mit Arroganz.
+Dialogue: 0,0:00:33.08,0:00:35.21,U,,0,0,0,,{\fad(60,0)}Zuerst ein Experiment.
+Dialogue: 0,0:00:35.55,0:00:38.35,U,,0,0,0,,{\fad(60,0)}2014 setzten Forscher Menschen
+Dialogue: 0,0:00:38.35,0:00:40.15,U,,0,0,0,,{\fad(60,0)}allein in einen leeren Raum.
+Dialogue: 0,0:00:42.94,0:00:44.88,U,,0,0,0,,{\fad(60,0)}nur sie und ihre Gedanken.
+Dialogue: 0,0:00:44.88,0:00:46.55,U,,0,0,0,,{\fad(60,0)}Und ein Knopf.
+Dialogue: 0,0:00:46.55,0:00:47.43,U,,0,0,0,,{\fad(60,0)}Wer ihn drückte,
+Dialogue: 0,0:00:47.43,0:00:49.26,U,,0,0,0,,{\fad(60,0)}bekam einen Stromschlag.
+Dialogue: 0,0:00:49.26,0:00:51.73,U,,0,0,0,,{\fad(60,0)}Zwölf von achtzehn Männern drückten ihn.
+Dialogue: 0,0:00:51.73,0:00:52.83,U,,0,0,0,,{\fad(60,0)}Freiwillig.
+Dialogue: 0,0:00:52.83,0:00:54.76,U,,0,0,0,,{\fad(60,0)}Bei den Frauen war es jede vierte.
+Dialogue: 0,0:00:55.25,0:00:56.67,U,,0,0,0,,{\fad(60,0)}So schwer fällt es vielen,
+Dialogue: 0,0:00:56.67,0:00:58.28,U,,0,0,0,,{\fad(60,0)}mit sich allein zu sein.
+Dialogue: 0,0:00:58.28,0:00:59.42,U,,0,0,0,,{\fad(60,0)}Du nennst das:
+Dialogue: 0,0:01:04.59,0:01:06.66,U,,0,0,0,,{\fad(60,0)}Auf der Party bist du gut drauf.
+Dialogue: 0,0:01:06.66,0:01:08.12,U,,0,0,0,,{\fad(60,0)}Du redest, du lachst,
+Dialogue: 0,0:01:08.12,0:01:09.16,U,,0,0,0,,{\fad(60,0)}alles echt.
+Dialogue: 0,0:01:09.16,0:01:10.73,U,,0,0,0,,{\fad(60,0)}Aber ein paar Stunden danach
+Dialogue: 0,0:01:10.73,0:01:12.44,U,,0,0,0,,{\fad(60,0)}bist du platt.
+Dialogue: 0,0:01:12.44,0:01:14.86,U,,0,0,0,,{\fad(60,0)}Genau das fand eine finnische Studie:
+Dialogue: 0,0:01:15.11,0:01:16.07,U,,0,0,0,,{\fad(60,0)}Wer gesellig war,
+Dialogue: 0,0:01:16.07,0:01:17.75,U,,0,0,0,,{\fad(60,0)}fühlte sich im Moment besser,
+Dialogue: 0,0:01:17.75,0:01:20.28,U,,0,0,0,,{\fad(60,0)}und etwa drei Stunden später müder.
+Dialogue: 0,0:01:20.60,0:01:21.96,U,,0,0,0,,{\fad(60,0)}Und zwar Introvertierte
+Dialogue: 0,0:01:21.96,0:01:23.69,U,,0,0,0,,{\fad(60,0)}und Extravertierte.
+Dialogue: 0,0:01:23.69,0:01:25.73,U,,0,0,0,,{\fad(60,0)}Du bildest dir das also nicht ein.
+Dialogue: 0,0:01:25.73,0:01:27.11,U,,0,0,0,,{\fad(60,0)}Das ist eins.
+Dialogue: 0,0:01:30.63,0:01:31.90,U,,0,0,0,,{\fad(60,0)}Das Telefon klingelt.
+Dialogue: 0,0:01:31.90,0:01:34.14,U,,0,0,0,,{\fad(60,0)}„Du, ich schaffe es heute leider nicht.“
+Dialogue: 0,0:01:34.14,0:01:34.98,U,,0,0,0,,{\fad(60,0)}Du sagst:
+Dialogue: 0,0:01:34.98,0:01:36.48,U,,0,0,0,,{\fad(60,0)}„Ach, wie schade!“
+Dialogue: 0,0:01:36.69,0:01:37.73,U,,0,0,0,,{\fad(60,0)}Und innerlich tanzt du
+Dialogue: 0,0:01:37.73,0:01:39.48,U,,0,0,0,,{\fad(60,0)}Polonaise durchs Wohnzimmer.
+Dialogue: 0,0:01:39.48,0:01:40.07,U,,0,0,0,,{\fad(60,0)}Das heißt nicht,
+Dialogue: 0,0:01:40.07,0:01:41.83,U,,0,0,0,,{\fad(60,0)}dass du den Menschen nicht magst.
+Dialogue: 0,0:01:41.83,0:01:42.70,U,,0,0,0,,{\fad(60,0)}Du hast nur gerade
+Dialogue: 0,0:01:42.70,0:01:44.96,U,,0,0,0,,{\fad(60,0)}einen ganzen Abend zurückbekommen.
+Dialogue: 0,0:01:44.96,0:01:46.42,U,,0,0,0,,{\fad(60,0)}Das ist zwei.
+Dialogue: 0,0:01:51.47,0:01:53.06,U,,0,0,0,,{\fad(60,0)}Einsamkeit kennt jeder.
+Dialogue: 0,0:01:53.06,0:01:54.80,U,,0,0,0,,{\fad(60,0)}Aber es gibt auch das Gegenteil:
+Dialogue: 0,0:01:54.80,0:01:57.04,U,,0,0,0,,{\fad(60,0)}zu wenig Zeit für dich allein.
+Dialogue: 0,0:01:57.04,0:01:58.72,U,,0,0,0,,{\fad(60,0)}Der Psychologe Robert Coplan gab
+Dialogue: 0,0:01:58.72,0:02:01.51,U,,0,0,0,,{\fad(60,0)}diesem Gefühl 2019 sogar einen Namen:
+Dialogue: 0,0:02:02.83,0:02:04.24,U,,0,0,0,,{\fad(60,0)}Und je stärker es ist,
+Dialogue: 0,0:02:04.24,0:02:06.14,U,,0,0,0,,{\fad(60,0)}desto gestresster sind die Menschen.
+Dialogue: 0,0:02:06.14,0:02:07.14,U,,0,0,0,,{\fad(60,0)}Wenn du nach drei Tagen
+Dialogue: 0,0:02:07.14,0:02:08.95,U,,0,0,0,,{\fad(60,0)}Familienbesuch im Bad sitzt,
+Dialogue: 0,0:02:08.95,0:02:10.78,U,,0,0,0,,{\fad(60,0)}nur um kurz allein zu sein:
+Dialogue: 0,0:02:10.78,0:02:12.50,U,,0,0,0,,{\fad(60,0)}Das ist drei.
+Dialogue: 0,0:02:16.23,0:02:17.49,U,,0,0,0,,{\fad(60,0)}Nicht irgendeinen.
+Dialogue: 0,0:02:17.49,0:02:18.57,U,,0,0,0,,{\fad(60,0)}Deinen.
+Dialogue: 0,0:02:22.79,0:02:25.10,U,,0,0,0,,{\fad(60,0)}Draußen musst du ständig reagieren:
+Dialogue: 0,0:02:25.31,0:02:26.94,U,,0,0,0,,{\fad(60,0)}auf Lärm, auf Blicke,
+Dialogue: 0,0:02:26.94,0:02:28.28,U,,0,0,0,,{\fad(60,0)}auf Smalltalk.
+Dialogue: 0,0:02:28.28,0:02:30.41,U,,0,0,0,,{\fad(60,0)}Hier bestimmst du alles selbst.
+Dialogue: 0,0:02:30.41,0:02:31.69,U,,0,0,0,,{\fad(60,0)}Deshalb klingt der Satz
+Dialogue: 0,0:02:31.69,0:02:33.53,U,,0,0,0,,{\fad(60,0)}„Ich bin gerade in der Gegend“
+Dialogue: 0,0:02:33.53,0:02:35.28,U,,0,0,0,,{\fad(60,0)}für dich wie eine Drohung.
+Dialogue: 0,0:02:35.28,0:02:36.41,U,,0,0,0,,{\fad(60,0)}Das ist vier.
+Dialogue: 0,0:02:36.84,0:02:38.46,U,,0,0,0,,{\fad(60,0)}Das nächste Zeichen halten
+Dialogue: 0,0:02:38.46,0:02:40.31,U,,0,0,0,,{\fad(60,0)}fast alle für Arroganz.
+Dialogue: 0,0:02:40.42,0:02:42.24,U,,0,0,0,,{\fad(60,0)}Was wirklich dahintersteckt,
+Dialogue: 0,0:02:42.24,0:02:43.74,U,,0,0,0,,{\fad(60,0)}siehst du in Teil 2.
