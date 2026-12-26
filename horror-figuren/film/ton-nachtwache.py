@@ -55,7 +55,7 @@ for k, z in Z.items():
     elif n == 'funk': s = tele(s); ort, nass = 'wr', .5
     elif n in ('durchsage', 'ansage'): s = laut_sprecher(s); ort = 'halle'
     elif k in ('R12', 'R13'): ort, nass = 'gross', 1.2
-    p = PAN.get(n, 0); y = np.stack([s*(1 - p), s*(1 + p)], 1); leg(st, z['a'] - .05, hall(y, ort, nass), {'T10': .80, 'T21': .72}.get(k, 1.))   # zwei einzelne laute Ausrufe kurz vor einem Schreck etwas zurueck
+    p = PAN.get(n, 0); y = np.stack([s*(1 - p), s*(1 + p)], 1); leg(st, z['a'] - .05, hall(y, ort, nass), {'T10': .78, 'T21': .72, 'E10': .94, 'E23': .94, 'E25': .96}.get(k, 1.))   # zwei einzelne laute Ausrufe kurz vor einem Schreck etwas zurueck
 # Bild 11: hinter dem Funkfilter ganz kurz dieselbe Rolltreppe
 x = raute(tele(fahrt[8*SR:int(9.5*SR)]*.12), .25, .4); weichG('F8e-1.1', x, .16, 0, 'wr')
 # ---------------------------------------------------------------- Schritte, Atem
