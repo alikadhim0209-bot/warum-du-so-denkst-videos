@@ -34,7 +34,7 @@ export class Ich {
   // p, z = Punkt | Funktion(t) | Spur [[Zeit, Punkt, Dauer], ...]; gang = {ph, amp} ph = Schrittzahl bis t; koerper = Drehung des Rumpfs in Grad, neig = Rumpf vorgebeugt
   kopf(t, o) {
     const wert = (x) => (typeof x === 'function' ? v(x(t)) : Array.isArray(x[0]) ? spur(x, t, mV, .8, .02) : v(x)), za = o.zittern || 0, at = o.atem ?? .5, p0 = wert(o.p), z0 = wert(o.z); this.auge = p0.clone(); this.blick = z0.clone();
-    const d = z0.clone().sub(p0).normalize(); const r = v(-d.z, 0, d.x); if (r.lengthSq() < 1e-4) r.set(1, 0, 0); r.normalize(); const u = r.clone().cross(d).normalize();
+    const d = z0.clone().sub(p0).normalize(); const r = v(-d.z, 0, d.x); if (r.lengthSq() < 1e-4) r.set(1, 0, 0); r.normalize(); if (o.vorn) { r.set(-o.vorn.z, 0, o.vorn.x); r.addScaledVector(d, -r.dot(d)).normalize(); }   /* Blick steil nach oben: feste Blickrichtung, sonst kippt das Bild */ const u = r.clone().cross(d).normalize();
     const w = t * 2 * PI * (.24 + at * .22), g = o.gang, ga = g ? (g.amp ?? 1) : 0, ph = g ? g.ph : 0;
     const p = p0.clone().addScaledVector(v(0, 1, 0), sin(w) * .0062 * (.6 + at) - ga * Math.abs(cos(ph * PI)) * .034 + ga * .017 + ns(t * 13, 2) * .0022 * za).addScaledVector(r, ns(t * .5, 3) * .011 + ga * sin(ph * PI) * .017 + ns(t * 12, 4) * .0024 * za);
     const nick = sin(w + .7) * .42 * (.5 + at) + ns(t * .45, 5) * .8 + ns(t * 11, 6) * .22 * za + ga * cos(ph * 2 * PI) * .45, dreh = ns(t * .37, 7) * 1.1 + ns(t * 10, 8) * .24 * za + ga * sin(ph * PI) * .4, roll = (o.roll ? (typeof o.roll === 'function' ? o.roll(t) : o.roll) : 0) + ns(t * .3, 9) * .9 + ga * sin(ph * PI) * .7;
