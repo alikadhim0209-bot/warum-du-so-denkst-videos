@@ -198,6 +198,22 @@ RUTH_IN = dict(shoes=cast.OUTFITS['ruth']['shoes'], trousers=_T('ruth'),
    outer=dict(pad=.105, front=(.010, .010, .064), break_=.30, fabric='coat', over=dict(bend=8.), rib=True, cuff_shrink=.10, hem_free=True, free_hem=True, press=60, edge_pin=.35, sleeve_pin=(.10, .50), arm_pin=.05, hem_pin=0, sim=dict(f_pose=36, f_end=68, quality=8), spec=dict(below=.15, flare=.020, extra=.014, ease_t=.026, ease_a=.022, cuff=.004, neck=(.016, .52), voxel=.0100), band=dict(width=.030),
      mat=dict(kind='knit', color=(.115, .150, .135), color2=(.17, .21, .19), tile=.036, melange=.35, sheen=.4), buttons=(.004, .20, .085, 4, .0105), button_off=.0085, horn=(.10, .055, .025)))
 def ruth_drinnen(h, sit=False): _wear(h, 'drinnen', RUTH_IN, sit, k=.96); _soften(h, .43); return _finish(h)
+def ruth_drinnen_glatt(h, sit=False, r=.15):
+    """like 'drinnen'; the shoulders of the cardigan are smoothed after the pose (arms forward on a table: no edge behind the shoulder, no crumpled knit relief)"""
+    ruth_drinnen(h, sit); ob = h.parts['coat']; co = W._co(ob.data); b = h.rig.data.bones; w = np.zeros(len(co))
+    for S in 'LR':
+        c = np.array(b['upperarm01.'+S].head_local)*[1.06, 1, 1]-[0, 0, .015]; d = np.linalg.norm(co-c, axis=1)/r; w = np.maximum(w, np.clip((1.-d)/.45, 0, 1))
+    w = w*w*(3-2*w); W._vg(ob, 'schulter', w); W._attr(ob.data, 'schulter_g', w)
+    m = ob.modifiers.new('schulter', 'SMOOTH'); m.factor = .5; m.iterations = 45; m.vertex_group = 'schulter'
+    with bpy.context.temp_override(object=ob): bpy.ops.object.modifier_move_to_index(modifier='schulter', index=1)
+    for mt in ob.data.materials:
+        nt = mt and mt.node_tree
+        for q in [n for n in nt.nodes if n.type == 'BUMP'] if nt else []:
+            at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'schulter_g'; k = nt.nodes.new('ShaderNodeMath'); k.operation = 'MULTIPLY_ADD'; nt.links.new(at.outputs['Fac'], k.inputs[0]); k.inputs[1].default_value = -.9; k.inputs[2].default_value = 1.; nt.links.new(k.outputs[0], q.inputs['Strength'])
+            for p in [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED' and n.inputs['Base Color'].is_linked]:      # knit pattern (stretched there) fades into one tone
+                src = p.inputs['Base Color'].links[0].from_socket; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; f = nt.nodes.new('ShaderNodeMath'); f.operation = 'MULTIPLY'; nt.links.new(at.outputs['Fac'], f.inputs[0]); f.inputs[1].default_value = .85
+                nt.links.new(f.outputs[0], mx.inputs[0]); nt.links.new(src, mx.inputs[6]); mx.inputs[7].default_value = (*[x*.84 for x in RUTH_IN['outer']['mat']['color']], 1); nt.links.new(mx.outputs[2], p.inputs['Base Color'])
+    return h
 
 # ------------------------------------------------------------------ emil, 10 years, 1.40 m
 EMIL = dict(age=10, sex='male', height=1.40,
@@ -266,6 +282,6 @@ KARIM_OFF = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_mat(_T('karim')
      pockets=((.135, -.010, .145, .046, 4, .0015), (-.135, -.010, .145, .046, -4, .0015)), buttons=(-.020, .175, .10, 2, .0110)))
 def karim_buero(h, sit=False): return _wear(h, 'buero', KARIM_OFF, sit, k=1.05)
 
-OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('emil', 'strasse_glatt'): emil_strasse_glatt, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
+OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('ruth', 'drinnen_glatt'): ruth_drinnen_glatt, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('emil', 'strasse_glatt'): emil_strasse_glatt, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
     ('lena', 'drinnen'): lena_drinnen, ('karim', 'drinnen'): karim_drinnen, ('karim', 'pulli'): karim_pulli}
 CAST_EXTRA = {'emil': dict(build=EMIL, look=EMIL_LOOK, default='drinnen')}
