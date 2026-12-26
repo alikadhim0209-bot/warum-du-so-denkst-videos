@@ -62,6 +62,6 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 96.0 s: Der Schacht schließt sich
 - 99.0 s: „Alles Gute zum Geburtstag“, dasselbe Lächeln wie am Anfang
 - 100.9 s: Alle Zahnreihen schlagen zu
-- 101.4 s: Schwarz: Biss, dreimal Kauen, ein tiefer Schluck, Stille, zufriedenes Atmen
+- 101.4 s: Biss, 0,55 s Schwarz; ab 102.0 s sehr dunkel: Zahnreihen mahlen, ein Blatt wird zerdrückt (dreimal Kauen); ab 103.9 s läuft der Schluck als Welle durch die Wand, Stille, zufriedenes Atmen
 - 105.6 s: Das Laub ist glatt und wölbt sich einmal, eine Kirsche vom Kuchen rollt ins Loch
 - 108.0 s: Schlusstafel „Wer ist schlimmer: DU oder JONAS?“

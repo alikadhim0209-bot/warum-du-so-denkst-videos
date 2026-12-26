@@ -83,11 +83,12 @@ for d, (n, t0, t1), (n2, u0, u1), g, pan in ((.74, ('kauen_nass_3', .95, 1.47), 
     leg(es, TB + d, satt(ka(n, t0, t1), 6.), g*1.2, pan); leg(es, TB + d + .02, satt(ka(n2, u0, u1), 4.), g*.60, -pan); leg(es, TB + d + .06, tief(.4), .22)
 sl = k('schluck_tief_2'); leg(es, TB + 2.66, satt(rand(sl[int(1.08*SR):int(1.90*SR)], .03, .08), 1.8), .74); leg(es, TB + 2.66, rand(filt(sl[int(.34*SR):int(.80*SR)], 60, 3000), .02, .1), .8); leg(es, TB + 2.92, tief(.7), .5)
 at_ = k('atem_schacht_2'); leg(es, TB + 3.72, satt(rand(at_[:int(3.1*SR)], .05, 1.7), 1.3), .27)
-# ---- Zwei Schreckmomente: die Zaehne schnappen zu, und am Schluss (am staerksten) der Biss. Der Biss klingt schnell ab, damit das Kauen frei steht
+# ---- Drei Schreckmomente: die Zaehne schnappen zu, der Himmel schnappt zu, und am Schluss (am staerksten) der Biss. Der Biss klingt schnell ab, damit das Kauen frei steht
 TZ = T['T_ZAHN']; sch = np.zeros((N, 2)); s2 = np.zeros((N, 2)); EV.append([round(TZ, 3), 'Zaehne schnappen zu'])
-schlag(sch, TZ, [k(q) for q in ('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1')]); dicht = lambda x, q: np.tanh(np.stack([filt(x[:, c], 60) for c in (0, 1)], 1)/np.abs(x).max()*q)/np.tanh(q); sch = dicht(sch, 3.); sch *= np.interp(np.arange(N)/SR, [TZ + 1.2, TZ + 3.0], [1, 0])[:, None]
-schlag(s2, TB, [k(q) for q in ('schreck_schlag_2', 'schrei_verzerrt_2', 'geigen_reissen_2', 'knochen_brechen_2')], [.8, 1., .9, 1.2]); s2 = dicht(s2, 6.); s2 *= np.interp(np.arange(N)/SR, [TB + .38, TB + .72, TB + 1.6], [1, .10, 0])[:, None]
-hoch = lambda x, t0, t1: moment(x[int(t0*SR):int(t1*SR)]).max(); s2[:] = s2*10**(-hoch(s2, TB - .2, TB + 1)/20); sch *= 10**((-2.0 - hoch(sch, TZ - .2, TZ + 2))/20); es *= 10**((-6.5 - hoch(es, TB + .7, TB + 2.6))/20); s2 += sch
+schlag(sch, TZ, [k(q) for q in ('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1')]); dicht = lambda x, q: np.tanh(np.stack([filt(x[:, c], 60) for c in (0, 1)], 1)/np.abs(x).max()*q)/np.tanh(q); sch = dicht(sch, 3.); sch *= np.interp(np.arange(N)/SR, [TZ + 1.0, TZ + 2.6], [1, 0])[:, None]
+TH = T['T_HIM']; s3 = np.zeros((N, 2)); EV.append([round(TH, 3), 'Himmel schnappt zu']); schlag(s3, TH, [k('schreck_schlag_1'), k('knochen_brechen_2'), k('schrei_verzerrt_2'), norm(tempo(k('geigen_reissen_1'), .85))], [.8, 1.2, .8, .9]); s3 = dicht(np.stack([filt(s3[:, c], 140) for c in (0, 1)], 1), 6.); s3 *= np.interp(np.arange(N)/SR, [TH + .6, TH + 1.7], [1, 0])[:, None]**1.5
+schlag(s2, TB, [k(q) for q in ('schreck_schlag_2', 'schrei_verzerrt_2', 'geigen_reissen_2', 'knochen_brechen_2')], [.8, 1., .9, 1.2]); s2 = dicht(np.stack([filt(s2[:, c], 80) for c in (0, 1)], 1), 16.); s2 *= np.interp(np.arange(N)/SR, [TB + .38, TB + .72, TB + 1.6], [1, .10, 0])[:, None]
+hoch = lambda x, t0, t1: moment(x[int(t0*SR):int(t1*SR)]).max(); s2[:] = s2*10**(-hoch(s2, TB - .2, TB + 1)/20); sch *= 10**((-4.0 - hoch(sch, TZ - .2, TZ + 2))/20); es *= 10**((-6.5 - hoch(es, TB + .7, TB + 2.6))/20); s3 *= 10**((-5.52 - hoch(s3, TH - .2, TH + 1.5))/20); s2 += sch + s3
 # das Laub sinkt ein, die Kirsche faellt hinein
 kl = k('schluck_tief_4'); leg(fx, TE + .15, rand(filt(kl[int(.3*SR):int(1.5*SR)], 40, 900), .2, .4), .20); tr(T['T_KIR'], tropf[0], .34, 'Kirsche faellt hinein'); leg(fx, TE + .50, ab('schaufel_erde_2', .5, 500, 4500), .07, -.1); leg(fx, T['T_KIR'] + .12, schmatz(.5, .6), .22)
 leg(fx, T['T_KARTE'], tief(1.4), .20)
@@ -100,10 +101,10 @@ def lang(x, n):
     return y[:n]
 _f = glob.glob(os.path.join(os.path.dirname(KL), 'klaenge-nutzer', 'The_Sound_From_Below*'))[0]; un = lade(_f)[int(20*SR):int(75*SR)]; tm = np.arange(N)/SR
 hd = np.interp(tm, [0, .5, 3.9, 4.1, 9, 11.4, 11.6, 13, 19.1, 19.3, 28, tz, tz + .74, tz + .76, 47, STI0 - .1, STI0, STI1, 58, S0 - .1, S0, D], [0, .7, .7, .4, .9, .9, .3, .5, .8, .3, .35, .7, 1.4, .15, .3, .3, 0, 0, .5, .8, 0, 0])
-hb = np.interp(tm, [u2, u2 + 3, a('AUGEN'), a('J2'), a('SCHMATZ'), a('E10'), w('E10', 11), a('MAUL', 2), a('RUF2'), a('J3'), S0 - .15, S0, TE, TE + .6, D - .3, D], [0, .6, .8, .5, .7, .6, .9, 1.5, .8, .6, .7, 0, 0, .5, .5, 0])
+hb = np.interp(tm, [u2, u2 + 3, a('AUGEN'), a('J2'), a('SCHMATZ'), a('E10'), w('E10', 11), a('MAUL', 2), a('RUF2'), a('J3'), S0 - .15, S0, TE, TE + .6, D - .3, D], [0, .6, .8, .5, .7, .6, .9, 1.4, .55, .45, .5, 0, 0, .5, .5, 0])
 mus += (rms(lang(dr, N))*hd*.012 + rms(lang(filt(un, 35, 3500), N))*hb*.017)[:, None]
 # Spannung: Brummen, ein Herz, das schneller wird, und schiefe steigende Geigen; beides reisst vor dem Schreck ab
-tp = rms(lang(filt(k('spannung_teppich_1'), 40, 6000), N)); mus += (tp*np.interp(tm, [0, 13, 20, 27, 31, 43, 47, STI0 - .1, STI0, STI1, 60, a('AUGEN'), a('SCHMATZ'), e('E10'), TZ + 1, a('J3'), S0 - .1, S0, D], [0, 0, .5, .5, .3, .6, .4, .6, 0, .2, .8, .9, 1.1, 1.3, 1.0, 1.1, 1.3, 0, 0])*.012)[:, None]
+tp = rms(lang(filt(k('spannung_teppich_1'), 40, 6000), N)); mus += (tp*np.interp(tm, [0, 13, 20, 27, 31, 43, 47, STI0 - .1, STI0, STI1, 60, a('AUGEN'), a('SCHMATZ'), e('E10'), TZ + 1, a('J3'), S0 - .1, S0, D], [0, 0, .5, .5, .3, .6, .4, .6, 0, .2, .8, .9, 1.1, 1.3, 1.0, .9, 1.0, 0, 0])*.012)[:, None]
 for hz, gg, t1 in ((k('herz_schneller_1'), k('geigen_steigen_1'), e('E10', .06)), (k('herz_schneller_2'), k('geigen_steigen_2'), S0)):
     for x, g, d in ((rms(filt(hz, 35, 3000)), .013, 12.5), (rms(filt(gg, 120, 7000)), .009, 9.)):
         if t1 == S0: d = S0 - (TZ + 2.5)
@@ -114,10 +115,11 @@ ez, jo, ru = lo('erz'), lo('jonas'), lo('rufer'); jj = jo.copy(); grenze = int(a
 sp += (hall(filt(ez, 70), .22, 3600, .05)[:N]*1.0 + jj*1.12)[:, None]
 ruf = ru[int(a('R0', -.05)*SR):int(e('R0', .1)*SR)]; fern = hall(filt(ruf, 220, 3000), 1.6, 1700, .55); leg(sp, a('R0', -.05), fern, .55, -.25); tief = hall(filt(ruf, 150, 950), 1.4, 800, .7); leg(sp, a('RUF2', .02), tief, .62, .15)
 # einzelne herausknallende Woerter sanft auf die Hoehe der uebrigen holen
-Lm = moment(sp); gm = np.minimum(0, np.percentile(Lm[Lm > Lm.max() - 25], 96) - Lm); gm = np.convolve(np.pad(gm, 12, 'edge'), np.hanning(25)/np.hanning(25).sum(), 'valid'); sp *= 10**(np.interp(tm, np.arange(len(gm))/100, gm)/20)[:, None]; print('Woerter angeglichen, hoechstens', round(gm.min(), 1), 'dB')
+Lm = moment(sp); zl = np.percentile(Lm[Lm > Lm.max() - 25], 96)
+for _ in range(3): Lm = moment(sp); gm = np.minimum(0, zl - np.interp(np.arange(len(Lm))/100, [a('MAUL', 1.5), a('RUF2')], [0, 3.3]) - Lm); gm = np.convolve(np.pad(gm, 12, 'edge'), np.hanning(25)/np.hanning(25).sum(), 'valid'); sp *= 10**(np.interp(tm, np.arange(len(gm))/100, gm)/20)[:, None]; print('Woerter angeglichen, hoechstens', round(gm.min(), 1), 'dB')
 lange = np.hanning(9600)/np.hanning(9600).sum(); h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, lange, 'same'), 0, None)); duck = (1 - .55*np.clip(h/.05, 0, 1))[:, None]
 fxm = fx*(.45 + .55*duck) + at*duck + mus*(.4 + .6*duck)
-st_ = np.interp(tm, [STI0 - .25, STI0, STI1 - .02, STI1, S0 - .25, S0, S1, S1 + .1, e('J5'), e('J5', .1)], [1, 0, 0, 1, 1, 0, 0, .0, 0, 1])[:, None]; fxm *= st_   # die beiden Stellen voelliger Stille
+st_ = np.interp(tm, [STI0 - .25, STI0, STI1 - .02, STI1, S0 - .25, S0, S1, S1 + .1, e('J5'), e('J5', .1)], [1, 0, 0, 1, 1, 0, 0, .0, 0, 1])[:, None]; fxm *= st_; fxm *= np.interp(tm, [a('MAUL', 1.5), a('RUF2'), a('J3', -.2), a('J3'), S0, S1], [1, .75, .75, .55, .55, 1])[:, None]; fxm *= np.interp(tm, [Z['J4']['b'] - .1, Z['J4']['b'], S0, S1, S1 + .1], [1, .4, 0, 0, 1])[:, None]   # die beiden Stellen voelliger Stille
 zs = np.interp(tm, [Z['E10']['w'][-1]['b'] + .02, Z['E10']['w'][-1]['b'] + .08, TZ - .005, TZ], [1, 0, 0, 1])[:, None]; fxm *= zs; sp *= zs; sp *= np.interp(tm, [e('J5', .02), e('J5', .10), TB + .5, TB + .6], [1, 0, 0, 1])[:, None]; fxm *= np.interp(tm, [e('J5'), e('J5', .05), TB, TB + .1], [1, 0, 0, 1])[:, None]   # kurz vor beiden Schlaegen ganz still
 m = sp*.92 + fxm; es[-int(.02*SR):] *= np.linspace(1, 0, int(.02*SR))[:, None]; m[-int(.02*SR):] *= np.linspace(1, 0, int(.02*SR))[:, None]; es *= np.interp(np.arange(N)/SR, [TB + .3, TB + .6], [.35, 1])[:, None]; es = es + s2; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', es, SR, subtype='FLOAT'); FE = fx*st_*zs + es; sf.write(B + '/fx.wav', FE/max(1, np.abs(FE).max()), SR, subtype='FLOAT'); json.dump(EV, open(B + '/ereignisse.json', 'w'))
