@@ -94,6 +94,15 @@ for key, Z in G.items():
     S = [(i, w) for i, l in enumerate(Z) for w in l['text'].split()]
     r = legen([norm(w) for _, w in S], [norm(w[0]) for w in W])
     # Pausen (Luecken zwischen Stuecken) = moegliche Zeilengrenzen; beste Folge: lang, und gehoerte Woerter auf der richtigen Seite
+    # zwei Zeilen in einem Stueck (hoerbares Atmen dazwischen): an der leisesten Stelle trennen
+    for k in range(1, len(S)):
+        if S[k][0] == S[k - 1][0] or r[k] is None or r[k - 1] is None: continue
+        p, q = W[r[k - 1]][1:]; p, q = (p + q) / 2, W[r[k]][1] + .1
+        for i, (u, v) in enumerate(st):
+            if u + .05 < p and q < v - .05 and q - p > .12:
+                h = SR // 100; e = np.array([np.sqrt((x[j * h:(j + 5) * h] ** 2).mean()) for j in range(int(p * 100), int(q * 100) - 4)]); m = int(p * 100) + int(e.argmin()) + 2
+                if e.min() < .25 * np.sqrt((x[int(u * SR):int(v * SR)] ** 2).mean()): st[i:i + 1] = [(u, m / 100), (m / 100 + .01, v)]
+                break
     n = len(Z); K = [(st[i][1], st[i + 1][0]) for i in range(len(st) - 1)]
     T0 = [[W[r[k]][1] for k, (i, _) in enumerate(S) if i == z and r[k] is not None] for z in range(n)]; T1 = [[W[r[k]][2] for k, (i, _) in enumerate(S) if i == z and r[k] is not None] for z in range(n)]
     lens = np.array([len(l['text']) + 5 for l in Z], float); sp = np.r_[0, np.cumsum([b - a for a, b in st])]; rate = sp[-1] / lens.sum(); m = len(st); C = np.full((n + 1, m + 1), 1e9); C[0, 0] = 0; P = {}

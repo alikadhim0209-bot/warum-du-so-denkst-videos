@@ -6,6 +6,19 @@ Du baust einen Block Kapitel einer Folge, von der Szene bis zum geprüften stumm
 
 **Zuerst lesen:** SITZUNG.md (einrichten), HUMOR.md, ENGINE.md (Version 2), TEAM.md, `<folge>/plan.md`, `<folge>/REGIE.md` ganz (Einstellungsplan, Hinweise und Fallen, Fahrten-Befehle), `<folge>/cast.js`, `<folge>/shots3d/_*.js`. Muster für fertige V2-Szenen: `ep01-ein-bein/shots3d/`.
 
+## Schlussrunde (Folgen 8, 9 und 10: die echten Stimmen sind da)
+Ab jetzt gilt die Entwurfsrunde unten nicht mehr. `timeline.json` kommt aus den ElevenLabs-Aufnahmen und bleibt fest.
+1. `git fetch origin claude/nifty-bell-q7o6h4 && git merge --no-edit FETCH_HEAD`, dann `cp <folge>/timeline.json build/<folge>/`. Mehr ist fuer die Zeiten nicht noetig.
+2. `uebergabe/SCHLUSSRECHNUNG_8-10.md` und die Merkliste des eigenen Teils lesen und abarbeiten.
+3. Je Kapitel `check` und ein Bogen im Entwurf mit den neuen Zeiten. Stimmen die Bilder noch zu den Saetzen (Blick, Mund, Geste, Pointe auf dem Wort)? Nichts neu inszenieren, nur nachsetzen, was durch die neuen Zeiten verrutscht ist.
+4. Fahrten aus `final_<teil>.txt` rechnen, jede Zeile einzeln, hoechstens zwei schwere Rechnungen zugleich (`flock /tmp/ww-schwer1` und `/tmp/ww-schwer2`). Danach `check`: keine Meldung „Fahrt fehlt“.
+5. Jedes Kapitel wie unten in Schritt 4 rechnen, nach `uebergabe/<epNN>/<kapitel>.mp4`. Danach selbst ansehen: Bogen plus Einzelbilder an jedem Schnitt. Der Ordner `entwurf` bleibt unveraendert liegen.
+6. `events_<teil>.json` neu erzeugen (Zeiten haben sich geaendert).
+7. **Neu: `uebergabe/<epNN>/fokus_<teil>.json`** fuer die Hochformat-Clips. Eine Liste, je Einstellung `{"kap": "...", "t0": Sekunde im Film, "t1": ..., "x": 0 bis 1}`; `x` ist die Mitte des 9:16-Ausschnitts (Breite 0,316 des Bildes), so dass Gesicht oder Pointe drin ist. Wo das Wichtige breiter ist, `"ganz": true`, dann zeigt der Clip das ganze Bild auf unscharfem Grund.
+8. Jedes Kapitel sofort committen und pushen, nur auf den eigenen Branch.
+
+**Regeln des Kanalbetreibers:** Kein Video geht ohne ElevenLabs-Stimme raus, auch nicht als Uebergang. Jedes lange Video wird zusaetzlich in Hochformat-Clips von hoechstens 3 Minuten geschnitten, jeder mit eigenem Aufhaenger (das Schneiden macht die Leitung). Nichts hochladen. Fragen zuerst an die Leitung.
+
 ## Entwurfsrunde (gilt für die Folgen 8, 9 und 10)
 Die Stimmen in `timeline.json` sind **Platzhalter**. Mit den echten Stimmen verschiebt sich jede Zeile um 5 bis 15 Prozent. Diese Runde liefert deshalb fertig inszenierte, geprüfte Kapitel als Entwurf. Fertig gerechnet wird später. Dafür gilt hier abweichend vom Ablauf unten:
 - **Kein `--final`.** Alle Fahrten nur als Entwurf. Weiche Hintergründe sind in Ordnung, alles andere muss sitzen.
