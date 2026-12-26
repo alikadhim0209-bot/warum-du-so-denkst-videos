@@ -24,6 +24,11 @@ KP = [('klopfen', .64), ('klopfen', 1.27), ('klopfen', .03), ('turm_klopfen', .4
 for n, t in KP: x = k(n); i = int(max(0, t - .02)*SR); q = filt(x[i:i + int(.17*SR)], 130, 1900); q = rand(q, .002, .11); PR.append(q[int(max(0, anschlag(q) - .004)*SR):]/np.sqrt((q**2).sum()))
 TL = json.load(open(H + '/../web/modelle/dl-trommel.json')); spur = np.zeros((int(26*SR), 2)); r = np.random.default_rng(4); hoch = 1 + .34*(r.permutation(16)/15 - .35)
 for t, f, g in TL: treffer(spur, t, PR[f % len(PR)], g**1.5*(1.25 if t in (.25, 1.02, 1.34, 4.86, 5.69, 6.02) else 1), (f % 8 - 3.5)*.07, hoch[f])
+TR_ = []   # echte Wassertropfen ganz leise unter jedem dritten Schlag: am Abend klingt es nach Regen auf Kunststoff
+for n, L_ in (('wassertropfen_1', (.22, 1.91, 3.6, 4.69, 5.42)), ('wassertropfen_2', (1.06, 4.21, 6.12, 8.06)), ('taxi_wassertropfen', (.63, 3.98, 8.41, 10.4))):
+    for t in L_: q = k(n)[int((t - .03)*SR):int((t + .19)*SR)]; q = rand(filt(q, 300, 4200), .002, .12); TR_.append(q[int(max(0, anschlag(q) - .004)*SR):]/np.sqrt((q**2).sum()))
+for i, (t, f, g) in enumerate(TL):
+    if i % 3 == 1: treffer(spur, t, TR_[(i*5 + f) % len(TR_)], .30*g, (f % 8 - 3.5)*.07, 1 + .10*(i*7 % 5 - 2)/2)
 spur = np.stack([hall(spur[:, c], .16, 2400, .28)[:len(spur)] for c in (0, 1)], 1); spur /= np.abs(spur).max()
 def trommeln(t0, t1, g, blende=.02): n = min(int((t1 - t0)*SR), len(spur), N - int(t0*SR)); x = spur[:n]*g; o = int(blende*SR); x = x.copy(); x[-o:] *= np.linspace(1, 0, o)[:, None]; i = int(t0*SR); fx[i:i + n] += x
 trommeln(T1, T1E, .34); trommeln(T2, D, .36, .012)
