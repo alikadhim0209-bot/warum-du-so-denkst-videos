@@ -73,7 +73,7 @@ def s17(S, d):
 def s23(S, d): karton(S, 0, 0, 0, yaw=-6, voll={(i, j) for i in range(5) for j in range(2)}-{(3, 0)}, seed=4); I._deko(S, .24, .25) if False else None; Q.kam(S, (0, .012, .028), .315, 46, 0, 85, .06)
 def klingel(S, d):
     """bell board, no hand: the button is pressed in and its name plate glows"""
-    k = d['fokus']; o = p.make('klingel', namen=d['zeilen'], gedrueckt=k, leuchtet=k); o.location = (0, -.0005, 0); bpy.context.view_layer.update(); z = o['H']/2-.056-k*o['p']; Q.kam(S, (.004, -.01, z-.012), .118, 5, -13, 85, .07)
+    k = d['fokus']; o = p.make('klingel', namen=d['zeilen'], gedrueckt=k, leuchtet=k); o.location = (0, -.0005, 0); bpy.context.view_layer.update(); z = o['H']/2-.056-o['p']; Q.kam(S, (.004, -.01, z-.012), .118, 5, -13, 85, .07)
 EIGEN = dict(s6=klingel, s21=klingel, s2=s2, s3=s3, s9=s9, s10=s10, s13=s13, s16=s16, s17=s17, s23=s23)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); e = json.load(open(f'episodes/{SL}.json'))

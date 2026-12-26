@@ -843,9 +843,24 @@
     }
    ],
    "ohne": [
-    "tisch_glas"
+    "tisch_glas",
+    "tisch_dinge"
    ],
-   "note": "Lena am Küchentisch, ertappt und vergnügt."
+   "note": "Lena am Küchentisch, ertappt und vergnügt.",
+   "kamera": [
+    [
+     2.584,
+     -0.683,
+     1.215
+    ],
+    [
+     1.25,
+     -0.35,
+     1.17
+    ],
+    0.46,
+    4.0
+   ]
   },
   {
    "id": "s20",
@@ -904,7 +919,8 @@
    ],
    "rand": 1.03,
    "ohne": [
-    "tisch_glas"
+    "tisch_glas",
+    "tisch_dinge"
    ],
    "note": "Lena erklärt es Karim am Küchentisch. Dazu der Effekt."
   },
