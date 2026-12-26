@@ -4,7 +4,7 @@ import os, sys, math; R = os.path.dirname(os.path.dirname(os.path.abspath(__file
 import film, bpy, cv2, common, numpy as np, props_kaefig as K, props_dinge as D; from mathutils import Vector
 SL = 'papagei-verraet-jonas'; KO = (1.75, .06, .752)
 # loc, target, frame height, fstop, extra stops
-B = dict(s1=('nacht', (1.05, -1.75, 1.22), (1.75, .04, .985), .92, 3.2, -.35), s3=('nacht', (1.62, -.95, .98), (1.72, -.13, .800), .27, 9., -.2, -.2), s16=('nacht', (2.25, -.98, 1.02), (1.72, -.16, .815), .30, 9., -.2, -.2), s20=('abend', (1.40, -1.95, 1.24), (1.76, -.10, .935), .92, 3.2, 0.))
+B = dict(s1=('nacht', (1.05, -1.75, 1.22), (1.75, .04, .985), .92, 3.2, -.35), s3=('nacht', (1.62, -.95, .98), (1.72, -.13, .800), .27, 9., -.2, -.2), s16=('nacht', (2.25, -.98, 1.02), (1.675, -.185, .806), .30, 9., -.2, -.2), s20=('abend', (1.40, -1.95, 1.24), (1.80, -.10, .930), 1.08, 3.2, 0.))
 B['s22'] = B['s1']
 def szene(i, beule=0., phase=0.):
     v, l, t, h, fs, ex = B[i][:6]; fy = (B[i]+(-.12,))[6]; s = dict(id=i, set='wohnung', variant=v, type='totale', weg=['tisch_dinge', 'tisch_glas'], dinge=[]); common.reset(); m, S = film.build_set(s); sc = bpy.context.scene; exp = film.grade(sc, s, S.get('exposure', 0))+ex; film.post_off(sc)
