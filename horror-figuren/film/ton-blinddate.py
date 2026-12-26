@@ -96,7 +96,7 @@ S(GES + .30, 'keuchen_mann', .060, .1, 'nah', von=2.7, bis=3.6, ein=.10, aus=.25
 S(FEN + .02, 'wassertropfen_2', .09, -.2, None, von=.18, bis=.75, aus=.3)
 for i, (x, n, v0, d, tp) in enumerate(((.22, 'kauen_nass_1', .25, .62, .55), (.78, 'kauen_nass_2', .10, .55, .50), (1.36, 'schluck_tief_1', .20, 1.3, 1.15))): S(FEN + x, n, .10 + .025*i, (-.35, .35, 0)[i], 'nah', von=v0, bis=v0 + d, tempo=tp, hi=2600, ein=.06, aus=.35); schlag(FEN + x + .22, .20 + .10*i)
 q0 = int((FEN + STILL)*SR); q1 = q0 + int(.09*SR); fx[q0:q1] *= np.linspace(1, 0, q1 - q0)[:, None]; fx[q1:] = 0   # eine halbe Sekunde alles still
-T_(TUER - .06, 'Tuer geht auf', 'turm_eisen_knarrt', .13, .2, von=.25, bis=1.7, tempo=1.05, hi=5200, ein=.05, aus=.35); schlag(TUER + .02, .60)
+T_(TUER - .06, 'Tuer geht auf', 'turm_eisen_knarrt', .13, .2, merk=False, von=.25, bis=1.7, tempo=1.05, hi=5200, ein=.05, aus=.35); schlag(TUER + .02, .60)
 for i, dt in enumerate((.06, .0, .05, .13, .18, .11, .15, .24)): S(TUER + .36 + dt, 'wassertropfen_1', .055, .1 + .05*(i % 3), 'nah', von=None, bis=.12, tempo=.60 + .04*i, hi=2400, aus=.08)
 def herz(t0, t1, s0, s1, g0, g1):
     t = t0
