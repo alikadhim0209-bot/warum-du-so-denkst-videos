@@ -10,6 +10,7 @@ cd $A/quelle/src; [ -d node_modules/three ] || npm install --no-audit --no-fund 
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow --break-system-packages
 command -v ffmpeg >/dev/null || { apt-get update -qq; apt-get install -y -qq ffmpeg; }
 export W=1080 P=60 K A N; [ $ART = vorschau ] && W=540
+grep -q '"quer": *1' $Z/stand/$K/src/$K.text.json 2>/dev/null && { export Q="${Q:+$Q&}quer=1"; W=1920; [ $ART = vorschau ] && W=960; } # Querformat fuer lange Filme
 N=$(python3 -c "import json;print(round(json.load(open('${L:+$KL.json}' or '$K.zeit.json'))['dauer']*30))"); [ -n "${BIS:-}" ] && N=$BIS
 paket() { v=$1; b=$((v+P)); [ $b -gt $N ] && b=$N; for versuch in 1 2 3; do f=$v; while [ $f -lt $b ] && [ -s $A/bilder/f_$(printf %05d $f).jpg ]; do f=$((f+1)); done; [ $f -ge $b ] && break; timeout 1200 node render.js $K $A/bilder $f $b </dev/null 2>&1 | grep -v '^$' | sed "s/^/[$v] /" >> $A/protokoll.txt; done; echo "$(ls $A/bilder | wc -l) von $N Bildern" > $A/stand.txt; }
 export -f paket; T0=$SECONDS; seq 0 $P $((N-1)) | xargs -P 4 -I{} bash -c 'paket {}'

@@ -210,7 +210,7 @@ const holeFleck = () => {
   fleckTex = new THREE.CanvasTexture(cv);
   return fleckTex;
 };
-const bildhoehe = () => { if (Figur.bildhoehe) return Figur.bildhoehe; try { return Math.round(+(new URLSearchParams(location.search).get('w') || 1080) * (16 / 9)); } catch { return 1920; } };
+const bildhoehe = () => { if (Figur.bildhoehe) return Figur.bildhoehe; try { if (globalThis.BILDFORMAT > 1) return Math.round(+(new URLSearchParams(location.search).get('w') || 1920) / globalThis.BILDFORMAT); return Math.round(+(new URLSearchParams(location.search).get('w') || 1080) * (16 / 9)); } catch { return 1920; } };
 const geoE = new THREE.PlaneGeometry(1, 1);
 
 export class Figur {

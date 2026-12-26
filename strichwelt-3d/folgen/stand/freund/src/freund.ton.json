@@ -1,0 +1,2743 @@
+[
+{
+"name": "vogelzwitschern",
+"von": 0,
+"bis": 9.0,
+"laut": -23
+},
+{
+"t": 0,
+"name": "motor",
+"dauer": 2.4,
+"laut": -9,
+"optionen": {
+"art": "lkw",
+"drehzahl": [
+[
+0,
+1900
+],
+[
+2.2,
+600
+]
+]
+}
+},
+{
+"name": "gemurmel",
+"von": 1.5,
+"bis": 9.0,
+"laut": -17
+},
+{
+"t": 1.7,
+"name": "bremsen",
+"dauer": 0.8,
+"laut": -9,
+"optionen": {
+"art": "luft"
+}
+},
+{
+"t": 2.2,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 2.3,
+"name": "hupe",
+"laut": -13,
+"optionen": {
+"art": "lkw",
+"mal": 1
+}
+},
+{
+"t": 2.37,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 2.54,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 2.71,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 2.88,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.05,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.22,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.3,
+"name": "applaus",
+"dauer": 2.6,
+"laut": -14
+},
+{
+"t": 3.39,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.56,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.73,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 3.9,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.07,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.24,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.41,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.58,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.75,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 4.92,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 5.09,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -12,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 5.513,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 5.633,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 5.753,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 5.873,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 5.993,
+"name": "plopp",
+"laut": -12,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 7.606,
+"name": "tada",
+"laut": -12
+},
+{
+"name": "grillen",
+"von": 9.0,
+"bis": 12.72,
+"laut": -23
+},
+{
+"t": 9.004,
+"name": "wusch",
+"laut": -8
+},
+{
+"t": 9.004,
+"name": "bremsen",
+"dauer": 0.5,
+"laut": -12,
+"optionen": {
+"art": "luft"
+}
+},
+{
+"t": 9.104,
+"name": "motor",
+"dauer": 3.2,
+"laut": -9,
+"optionen": {
+"art": "lkw",
+"drehzahl": [
+[
+0,
+700
+],
+[
+3.2,
+2300
+]
+]
+}
+},
+{
+"t": 12.089,
+"name": "boing",
+"laut": -13,
+"optionen": {
+"hoehe": 0.5
+}
+},
+{
+"name": "vogelzwitschern",
+"von": 12.72,
+"bis": 34.71,
+"laut": -23
+},
+{
+"t": 12.722,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 12.722,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 13.142,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 13.562,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 13.982,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 14.402,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 14.822,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 15.242,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 15.662,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -15,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 16.275,
+"name": "wusch",
+"laut": -7
+},
+{
+"t": 16.775,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 16.905,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.035,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.165,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.295,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.425,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.555,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.685,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.815,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 17.945,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.075,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.205,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.335,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.465,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.595,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 18.725,
+"name": "klick",
+"laut": -15,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 19.405,
+"name": "klingeln",
+"laut": -11,
+"optionen": {
+"f": 1800,
+"n": 1
+}
+},
+{
+"t": 20.24,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 20.24,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 20.64,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 21.04,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 21.44,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 21.451,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 21.84,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 22.24,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 22.64,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 23.04,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 23.44,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 23.84,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 24.24,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 24.262,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 24.64,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 25.04,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 25.124,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 25.44,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 25.84,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 25.923,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 26.24,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 26.995,
+"name": "aufprall",
+"dauer": 0.5,
+"laut": -11,
+"optionen": {
+"art": "dumpf",
+"glas": 0
+}
+},
+{
+"t": 28.052,
+"name": "wind",
+"dauer": 1.4,
+"laut": -15
+},
+{
+"t": 28.052,
+"name": "wind",
+"dauer": 2.0,
+"laut": -14
+},
+{
+"t": 28.752,
+"name": "klick",
+"laut": -12
+},
+{
+"t": 28.789,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 29.109,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 29.429,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 29.749,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 30.069,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 34.019,
+"name": "plopp",
+"laut": -9,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"name": "grillen",
+"von": 34.71,
+"bis": 51.81,
+"laut": -20
+},
+{
+"t": 34.711,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 41.698,
+"name": "boing",
+"laut": -12,
+"optionen": {
+"hoehe": 0.5
+}
+},
+{
+"t": 42.894,
+"name": "klangteppich",
+"dauer": 1.2,
+"laut": -15
+},
+{
+"t": 44.45,
+"name": "wusch",
+"laut": -8
+},
+{
+"t": 45.25,
+"name": "boing",
+"laut": -13,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 50.247,
+"name": "klangteppich",
+"dauer": 1.2,
+"laut": -15
+},
+{
+"name": "vogelzwitschern",
+"von": 51.81,
+"bis": 65.46,
+"laut": -23
+},
+{
+"t": 51.811,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 55.967,
+"name": "papier",
+"dauer": 0.6,
+"laut": -13
+},
+{
+"t": 60.823,
+"name": "boing",
+"laut": -10,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 61.523,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 62.592,
+"name": "sturzpfeifen",
+"dauer": 0.5,
+"laut": -16
+},
+{
+"t": 63.192,
+"name": "tada",
+"laut": -12
+},
+{
+"name": "stadtbett",
+"von": 65.46,
+"bis": 75.8,
+"laut": -20
+},
+{
+"t": 65.463,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 65.563,
+"name": "motor",
+"dauer": 3.6,
+"laut": -8,
+"optionen": {
+"art": "sport",
+"drehzahl": [
+[
+0,
+5200
+],
+[
+2,
+3800
+],
+[
+3.6,
+900
+]
+]
+}
+},
+{
+"t": 68.965,
+"name": "reifenquietschen",
+"dauer": 0.6,
+"laut": -9
+},
+{
+"t": 70.165,
+"name": "tuer_zu",
+"laut": -10,
+"optionen": {
+"art": "auto"
+}
+},
+{
+"t": 70.765,
+"name": "hupe",
+"laut": -13,
+"optionen": {
+"art": "klein",
+"mal": 2
+}
+},
+{
+"name": "vogelzwitschern",
+"von": 75.8,
+"bis": 90.26,
+"laut": -22
+},
+{
+"t": 75.8,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 76.15,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 76.31,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 76.47,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 76.63,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 76.79,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 76.95,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.11,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.27,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.43,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.59,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.75,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 77.91,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 78.07,
+"name": "stempel",
+"dauer": 0.2,
+"laut": -14
+},
+{
+"t": 80.175,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 80.375,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 80.575,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 80.575,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 80.775,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 80.975,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 81.175,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 81.375,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 81.575,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 81.775,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 82.58,
+"name": "klingeln",
+"laut": -12,
+"optionen": {
+"f": 700,
+"n": 2
+}
+},
+{
+"t": 83.23,
+"name": "hupe",
+"laut": -9,
+"optionen": {
+"art": "lkw",
+"mal": 1
+}
+},
+{
+"t": 83.433,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 83.933,
+"name": "motor",
+"dauer": 4.2,
+"laut": -15,
+"optionen": {
+"art": "alt",
+"drehzahl": [
+[
+0,
+900
+],
+[
+4.2,
+1900
+]
+]
+}
+},
+{
+"t": 87.8,
+"name": "aufprall",
+"dauer": 0.6,
+"laut": -8,
+"optionen": {
+"art": "blech",
+"glas": 0
+}
+},
+{
+"t": 89.26,
+"name": "tada",
+"laut": -10
+},
+{
+"t": 90.257,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"name": "grillen",
+"von": 90.26,
+"bis": 98.64,
+"laut": -21
+},
+{
+"t": 90.642,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 91.027,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 91.273,
+"name": "sirene",
+"dauer": 1.8,
+"laut": -10,
+"optionen": {
+"art": "kurz"
+}
+},
+{
+"t": 91.412,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 91.797,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 92.182,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 92.567,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 92.952,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 93.337,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 93.507,
+"name": "tuer_zu",
+"laut": -11,
+"optionen": {
+"art": "auto"
+}
+},
+{
+"t": 93.722,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 94.107,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 94.492,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 94.877,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 95.262,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 95.647,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 95.809,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 96.032,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 98.016,
+"name": "klick",
+"laut": -5
+},
+{
+"t": 98.066,
+"name": "dampf",
+"dauer": 0.7,
+"laut": -11
+},
+{
+"name": "gemurmel",
+"von": 98.64,
+"bis": 108.06,
+"laut": -13
+},
+{
+"t": 98.642,
+"name": "wusch",
+"laut": -7
+},
+{
+"t": 98.742,
+"name": "applaus",
+"dauer": 3,
+"laut": -10
+},
+{
+"t": 102.681,
+"name": "applaus",
+"dauer": 2.4,
+"laut": -9
+},
+{
+"t": 104.547,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 105.138,
+"name": "tropfen",
+"laut": -11
+},
+{
+"t": 106.192,
+"name": "tropfen",
+"laut": -11
+},
+{
+"t": 106.772,
+"name": "kasse",
+"laut": -8
+},
+{
+"t": 108.055,
+"name": "wusch",
+"laut": -9
+},
+{
+"name": "wind",
+"von": 108.06,
+"bis": 119.31,
+"laut": -23
+},
+{
+"name": "grillen",
+"von": 108.06,
+"bis": 119.31,
+"laut": -25
+},
+{
+"t": 109.352,
+"name": "wind",
+"dauer": 2.2,
+"laut": -13
+},
+{
+"t": 111.605,
+"name": "klick",
+"laut": -14
+},
+{
+"t": 115.073,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 118.629,
+"name": "plopp",
+"laut": -7,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 118.779,
+"name": "stoppuhr",
+"dauer": 0.7,
+"laut": -11
+},
+{
+"t": 119.305,
+"name": "wusch",
+"laut": -9
+},
+{
+"name": "vogelzwitschern",
+"von": 119.31,
+"bis": 157.23,
+"laut": -23
+},
+{
+"t": 123.44,
+"name": "papier",
+"dauer": 0.5,
+"laut": -14
+},
+{
+"t": 126.729,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 126.849,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 126.969,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.089,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.209,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.329,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.449,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.569,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.689,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 127.979,
+"name": "klingeln",
+"laut": -11,
+"optionen": {
+"f": 2040,
+"n": 1
+}
+},
+{
+"t": 130.661,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 130.781,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 130.901,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 131.021,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 131.141,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 131.261,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 131.381,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 131.911,
+"name": "klingeln",
+"laut": -11,
+"optionen": {
+"f": 1920,
+"n": 1
+}
+},
+{
+"t": 135.674,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 135.794,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 135.914,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.034,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.154,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.274,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.394,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.514,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.634,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.754,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.874,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 136.924,
+"name": "klingeln",
+"laut": -11,
+"optionen": {
+"f": 2220,
+"n": 1
+}
+},
+{
+"t": 136.994,
+"name": "klick",
+"laut": -14,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 137.474,
+"name": "tada",
+"laut": -13
+},
+{
+"t": 138.114,
+"name": "wusch",
+"laut": -7
+},
+{
+"t": 138.514,
+"name": "boing",
+"laut": -12,
+"optionen": {
+"hoehe": 0.5
+}
+},
+{
+"t": 139.543,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 139.647,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.02
+}
+},
+{
+"t": 139.751,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.04
+}
+},
+{
+"t": 139.855,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.06
+}
+},
+{
+"t": 139.959,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.08
+}
+},
+{
+"t": 140.063,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 140.167,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.12
+}
+},
+{
+"t": 140.271,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.1400000000000001
+}
+},
+{
+"t": 140.375,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.16
+}
+},
+{
+"t": 140.479,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.18
+}
+},
+{
+"t": 140.583,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 140.687,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.22
+}
+},
+{
+"t": 140.791,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.24
+}
+},
+{
+"t": 140.895,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.26
+}
+},
+{
+"t": 140.999,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.28
+}
+},
+{
+"t": 141.103,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 141.207,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.32
+}
+},
+{
+"t": 141.311,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.34
+}
+},
+{
+"t": 141.415,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.3599999999999999
+}
+},
+{
+"t": 141.519,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.38
+}
+},
+{
+"t": 141.623,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 141.727,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.42
+}
+},
+{
+"t": 141.831,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.44
+}
+},
+{
+"t": 141.935,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.46
+}
+},
+{
+"t": 142.039,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.48
+}
+},
+{
+"t": 142.143,
+"name": "klick",
+"laut": -13,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 143.461,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 144.161,
+"name": "klick",
+"laut": -13
+},
+{
+"t": 146.722,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 148.889,
+"name": "klingeln",
+"laut": -14,
+"optionen": {
+"f": 1200,
+"n": 1
+}
+},
+{
+"t": 149.721,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 150.846,
+"name": "holzbruch",
+"laut": -15,
+"optionen": {}
+},
+{
+"t": 151.016,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 151.186,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 151.356,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 151.526,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 151.696,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 151.866,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 152.036,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.7
+}
+},
+{
+"t": 152.144,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 152.206,
+"name": "klick",
+"laut": -9,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 152.394,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 152.644,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 152.894,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 153.144,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 153.394,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 153.644,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 153.894,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 154.144,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 154.394,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 154.502,
+"name": "boing",
+"laut": -12,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 154.644,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 154.894,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 156.244,
+"name": "plopp",
+"laut": -13,
+"optionen": {
+"hoehe": 1
+}
+},
+{
+"t": 157.227,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 157.227,
+"name": "stoppuhr",
+"dauer": 0.35,
+"laut": -12
+},
+{
+"name": "grillen",
+"von": 157.23,
+"bis": 159.83,
+"laut": -22
+},
+{
+"t": 157.647,
+"name": "stoppuhr",
+"dauer": 0.35,
+"laut": -12
+},
+{
+"t": 158.067,
+"name": "stoppuhr",
+"dauer": 0.35,
+"laut": -12
+},
+{
+"t": 158.487,
+"name": "stoppuhr",
+"dauer": 0.35,
+"laut": -12
+},
+{
+"t": 158.894,
+"name": "boing",
+"laut": -12,
+"optionen": {
+"hoehe": 0.45
+}
+},
+{
+"name": "vogelzwitschern",
+"von": 159.83,
+"bis": 185.08,
+"laut": -23
+},
+{
+"t": 159.834,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 160.234,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 160.634,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 161.034,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 161.434,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 161.834,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 162.234,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 162.634,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 163.034,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -14,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 164.915,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 168.624,
+"name": "wusch",
+"laut": -12
+},
+{
+"t": 170.77,
+"name": "boing",
+"laut": -12,
+"optionen": {
+"hoehe": 0.5
+}
+},
+{
+"t": 172.08,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.0
+}
+},
+{
+"t": 172.28,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 172.28,
+"name": "applaus",
+"dauer": 1.8,
+"laut": -14
+},
+{
+"t": 172.48,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 172.68,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 172.88,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.4
+}
+},
+{
+"t": 173.08,
+"name": "plopp",
+"laut": -10,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 175.008,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 177.269,
+"name": "klingeln",
+"laut": -13,
+"optionen": {
+"f": 900,
+"n": 1
+}
+},
+{
+"t": 178.098,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 180.003,
+"name": "hupe",
+"laut": -12,
+"optionen": {
+"art": "pkw",
+"mal": 2
+}
+},
+{
+"t": 180.769,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 185.079,
+"name": "donner",
+"laut": -11
+},
+{
+"name": "regen",
+"von": 185.08,
+"bis": 187.18,
+"laut": -15
+},
+{
+"t": 187.175,
+"name": "wusch",
+"laut": -13
+},
+{
+"name": "wind",
+"von": 187.18,
+"bis": 189.56,
+"laut": -21
+},
+{
+"t": 189.559,
+"name": "wusch",
+"laut": -10
+},
+{
+"name": "vogelzwitschern",
+"von": 189.56,
+"bis": 201.38,
+"laut": -22
+},
+{
+"t": 191.215,
+"name": "plopp",
+"laut": -11,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 194.835,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 195.035,
+"name": "wusch",
+"laut": -9
+},
+{
+"t": 195.195,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 195.555,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 195.915,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 196.275,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 196.635,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 196.995,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 197.355,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 197.715,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 198.075,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 198.435,
+"name": "schritte",
+"dauer": 0.2,
+"laut": -13,
+"optionen": {
+"n": 1,
+"boden": "wiese"
+}
+},
+{
+"t": 199.763,
+"name": "tropfen",
+"laut": -11
+},
+{
+"t": 200.255,
+"name": "kasse",
+"laut": -15
+},
+{
+"t": 200.705,
+"name": "klingeln",
+"laut": -12,
+"optionen": {
+"f": 1700,
+"n": 1
+}
+},
+{
+"name": "grillen",
+"von": 201.38,
+"bis": "ende",
+"laut": -22
+},
+{
+"t": 201.383,
+"name": "wusch",
+"laut": -11
+},
+{
+"t": 206.925,
+"name": "kuss",
+"laut": -16
+},
+{
+"t": 210.28,
+"name": "tropfen",
+"laut": -14
+},
+{
+"t": 211.477,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 214.109,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 214.729,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 215.349,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 215.969,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 216.589,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 217.209,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 217.829,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 218.449,
+"name": "klick",
+"laut": -11,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 220.221,
+"name": "klingeln",
+"laut": -10,
+"optionen": {
+"f": 1900,
+"n": 3
+}
+},
+{
+"t": 222.93,
+"name": "kirchenglocke",
+"laut": -16,
+"fern": 0.7
+}
+]

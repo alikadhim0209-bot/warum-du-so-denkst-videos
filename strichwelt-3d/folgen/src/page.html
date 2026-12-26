@@ -3,7 +3,8 @@
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type=module>
 import {Engine} from './engine.js';import {Zeitplan} from './folge.js';
-const q=new URLSearchParams(location.search),w=+(q.get('w')||1080),h=Math.round(w*16/9),name=q.get('scene');
+const q=new URLSearchParams(location.search),QUER=q.get('quer')==='1',BW=QUER?1920:1080,BH=QUER?1080:1920,w=+(q.get('w')||BW),h=Math.round(w*BH/BW),name=q.get('scene');
+if(QUER){globalThis.BILDFORMAT=16/9;const c=document.getElementById('c');c.width=BW;c.height=BH;for(const e of [document.body,c]){e.style.width=BW+'px';e.style.height=BH+'px'}}
 await Promise.all([document.fonts.load('900 20px "Libre Franklin"'),document.fonts.load('700 20px "Libre Franklin"')]);
 const E=new Engine(w,h);let plan=null,caps=[];
 try{plan=new Zeitplan(await (await fetch(name+'.zeit.json')).json())}catch(e){}
@@ -19,13 +20,13 @@ const zieh=(cv,L,hoch)=>{ // Bewegungsunschaerfe: Verdoppeln und Mitteln
    // Rand fortsetzen, damit nichts dunkel hereinlaeuft
    if(!hoch){if(ox>0)g.drawImage(cv,0,0,1,cv.height,0,0,ox,cv.height);else g.drawImage(cv,cv.width-1,0,1,cv.height,cv.width+ox,0,-ox,cv.height)}
    else if(oy>0)g.drawImage(cv,0,0,cv.width,1,0,0,cv.width,oy);else g.drawImage(cv,0,cv.height-1,cv.width,1,0,cv.height+oy,cv.width,-oy)}cv=h}return cv};
-window.frame=(t,sub=true)=>{x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,1080,1920);x.imageSmoothingQuality='high';const f=zeit(t),F=M.frames(f);
- let z=x,cv=null;if(F[0].zieh){cv=document.createElement('canvas');cv.width=1080;cv.height=1920;z=cv.getContext('2d')}
- for(const b of F){const a=M.shot(b.szene,f);E.look(a.look||{});E.render(a.scene,a.cam);z.globalAlpha=b.alpha;z.drawImage(E.r.domElement,b.dx*1080,b.dy*1920,1080,1920)}
+window.frame=(t,sub=true)=>{x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,BW,BH);x.imageSmoothingQuality='high';const f=zeit(t),F=M.frames(f);
+ let z=x,cv=null;if(F[0].zieh){cv=document.createElement('canvas');cv.width=BW;cv.height=BH;z=cv.getContext('2d')}
+ for(const b of F){const a=M.shot(b.szene,f);E.look(a.look||{});E.render(a.scene,a.cam);z.globalAlpha=b.alpha;z.drawImage(E.r.domElement,b.dx*BW,b.dy*BH,BW,BH)}
  if(cv)x.drawImage(zieh(cv,F[0].zieh*(F[0].hoch?1100:700),F[0].hoch),0,0);
  x.globalAlpha=1;
  const k=sub&&caps.find(k=>t>=k.t&&t<k.e);if(k){
-  x.save();x.font='900 72.75px "Libre Franklin"';x.letterSpacing='2.25px';x.wordSpacing='3px';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='miter';x.miterLimit=3;const X=541,y=1376;
+  x.save();x.font='900 72.75px "Libre Franklin"';x.letterSpacing='2.25px';x.wordSpacing='3px';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='miter';x.miterLimit=3;const X=QUER?961:541,y=QUER?978:1376;
   x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=7;x.shadowOffsetX=2;x.shadowOffsetY=5;x.strokeStyle='#000';x.lineWidth=13;x.strokeText(k.s,X,y);x.restore();
   x.fillStyle='#fff';x.fillText(k.s,X,y);x.restore()}};
 window.pageReady=1;

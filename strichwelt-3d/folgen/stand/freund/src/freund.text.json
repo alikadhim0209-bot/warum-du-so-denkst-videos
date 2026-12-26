@@ -1,0 +1,142 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "kurz",
+    "haarfarbe": "#e0a23a",
+    "kleidung": "hoodie",
+    "farbe": "#e5432f",
+    "hose": "#2f4f8f",
+    "innen": "#fff8ea",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null
+   },
+   "polizist": {
+    "farbe": "#3f6f9a",
+    "hose": "#26304a"
+   },
+   "dreh": 150,
+   "haar": 5
+  }
+ },
+ "saetze": [
+  {
+   "text": "Er hat hundert Freunde bestellt. Sie kommen pünktlich um acht, in zwei Bussen. Auf jedem Namensschild steht: Dein bester Freund.",
+   "enno": "[amazed] Er hat HUNDERT Freunde BESTELLT! [laughs] Sie kommen pünktlich um ACHT, in ZWEI Bussen. Auf JEDEM Namensschild steht: Dein BESTER Freund!"
+  },
+  {
+   "text": "Um neun fahren sie wieder. Die Stunde war vorbei.",
+   "enno": "[dryly] Um NEUN fahren sie wieder. Die Stunde war vorbei."
+  },
+  {
+   "text": "Wie wird aus einem Fremden eigentlich ein Freund? Jemand hat die Stunden gezählt. Und die Zahl ist verrückt.",
+   "enno": "[curious] Wie wird aus einem FREMDEN eigentlich ein FREUND? [conspiratorially] Jemand hat die STUNDEN gezählt. Und die Zahl ist VERRÜCKT."
+  },
+  {
+   "text": "Drei Wochen vorher. Er zieht in eine neue Stadt. Neues Haus, neuer Job, neuer Briefkasten. Nur klingeln tut keiner.",
+   "enno": "[warmly] DREI Wochen vorher. Er zieht in eine neue Stadt. [excited] Neues HAUS, neuer JOB, neuer BRIEFKASTEN! [sadly] Nur klingeln tut KEINER."
+  },
+  {
+   "text": "Am ersten Abend steht eine Nachbarin im Garten. Sie reden zehn Minuten. Über Tomaten. Dann kann er die halbe Nacht nicht schlafen.",
+   "enno": "[hopeful] Am ERSTEN Abend steht eine Nachbarin im Garten. Sie reden zehn Minuten. [amused] Über TOMATEN. [worried] Dann kann er die HALBE Nacht nicht schlafen."
+  },
+  {
+   "text": "„Warum habe ich gesagt, dass Tomaten aussehen wie mein Onkel? Sie hält mich für verrückt!“",
+   "enno": "[desperate] „WARUM habe ich gesagt, dass Tomaten aussehen wie mein ONKEL? Sie hält mich für VERRÜCKT!“"
+  },
+  {
+   "text": "Drüben sitzt sie auch wach. „Warum habe ich so lange über Tomaten geredet? Er hält mich für langweilig!“",
+   "enno": "[surprised] DRÜBEN sitzt sie AUCH wach. [desperate] „Warum habe ich SO lange über Tomaten geredet? Er hält mich für LANGWEILIG!“"
+  },
+  {
+   "text": "Das passiert fast jedem. Forscher ließen Fremde miteinander reden und fragten danach beide: Wie sehr mag dich der andere? Im Schnitt tippten die Leute zu niedrig. Der andere mochte sie mehr, als sie dachten.",
+   "enno": "[knowingly] Das passiert FAST jedem. [curious] Forscher ließen FREMDE miteinander reden und fragten danach beide: Wie sehr MAG dich der andere? [surprised] Im Schnitt tippten die Leute ZU NIEDRIG. [warmly] Der andere mochte sie MEHR, als sie dachten."
+  },
+  {
+   "text": "Aber das weiß er nicht. Also will er Eindruck machen.",
+   "enno": "[mischievously] Aber das weiß er NICHT. Also will er EINDRUCK machen!"
+  },
+  {
+   "text": "Am Montag kommt er im Sportwagen zur Arbeit. Alle schauen. Keiner setzt sich neben ihn.",
+   "enno": "[excited] Am MONTAG kommt er im SPORTWAGEN zur Arbeit! ALLE schauen. [deflated] KEINER setzt sich neben ihn."
+  },
+  {
+   "text": "Am Dienstag hängt er Zettel auf: Freund gesucht, gute Bezahlung. Es melden sich drei Leute und eine Kuh.",
+   "enno": "[determined] Am DIENSTAG hängt er Zettel auf: FREUND gesucht, GUTE Bezahlung! [laughs] Es melden sich drei Leute und eine KUH."
+  },
+  {
+   "text": "Am Mittwoch stellt er ein Schild in den Garten. Acht Meter hoch. Darauf steht: Ich bin nett! Nachts blinkt es.",
+   "enno": "[building excitement] Am MITTWOCH stellt er ein SCHILD in den Garten. ACHT Meter hoch! Darauf steht: Ich bin NETT! [amused] Nachts BLINKT es."
+  },
+  {
+   "text": "Am Donnerstag kommt die Polizei. „Sind Sie wirklich nett?“ „Ja!“ „Dann machen Sie das Schild aus.“",
+   "enno": "[suspenseful] Am DONNERSTAG kommt die POLIZEI. [sternly] „Sind Sie WIRKLICH nett?“ [eagerly] „JA!“ [dryly] „Dann machen Sie das Schild AUS.“"
+  },
+  {
+   "text": "Und am Freitag kommen die hundert Freunde. Eine Stunde lang lachen sie über jeden Witz. Einer weint sogar vor Glück. Der kostet extra.",
+   "enno": "[thrilled] Und am FREITAG kommen die HUNDERT Freunde! Eine STUNDE lang lachen sie über JEDEN Witz! Einer WEINT sogar vor Glück. [dryly] Der kostet EXTRA."
+  },
+  {
+   "text": "Dann ist der Garten leer. Er sitzt zwischen hundert Pappbechern und denkt: Mit mir stimmt etwas nicht.",
+   "enno": "[softly] Dann ist der Garten LEER. [sadly] Er sitzt zwischen hundert Pappbechern und denkt: Mit MIR stimmt etwas nicht."
+  },
+  {
+   "text": "Doch mit ihm stimmt alles. Ihm fehlt nur eins: Zeit.",
+   "enno": "[tenderly] Doch mit ihm stimmt ALLES. Ihm fehlt nur EINS: [whispers] ZEIT."
+  },
+  {
+   "text": "Ein Forscher aus Kansas fragte Leute, die gerade umgezogen waren: Mit wem verbringst du wie viele Stunden?",
+   "enno": "[curious] Ein Forscher aus KANSAS fragte Leute, die gerade UMGEZOGEN waren: Mit WEM verbringst du WIE viele Stunden?"
+  },
+  {
+   "text": "Nach ungefähr fünfzig Stunden wurde aus einem Bekannten ein lockerer Freund. Nach neunzig Stunden ein Freund. Und für einen richtig guten Freund brauchte es mehr als zweihundert.",
+   "enno": "[building excitement] Nach ungefähr FÜNFZIG Stunden wurde aus einem Bekannten ein LOCKERER Freund. Nach NEUNZIG Stunden ein FREUND. [amazed] Und für einen RICHTIG guten Freund brauchte es MEHR als ZWEIHUNDERT!"
+  },
+  {
+   "text": "Zweihundert Stunden! Das ist ein ganzes Jahr lang jeden Sonntag vier Stunden. Nur nebeneinander arbeiten reicht dafür oft nicht. Es zählt die Zeit, die ihr euch aussucht.",
+   "enno": "[stunned] ZWEIHUNDERT Stunden! Das ist ein GANZES Jahr lang JEDEN Sonntag vier Stunden. [knowingly] Nur NEBENEINANDER arbeiten reicht dafür oft nicht. [warmly] Es zählt die Zeit, die ihr euch AUSSUCHT."
+  },
+  {
+   "text": "Am nächsten Morgen klappert es drüben. Die Nachbarin steht auf einer wackligen Leiter. „Können Sie die mal kurz halten?“",
+   "enno": "[curious] Am nächsten Morgen KLAPPERT es drüben. [alarmed] Die Nachbarin steht auf einer WACKLIGEN Leiter! [shyly] „Können Sie die mal KURZ halten?“"
+  },
+  {
+   "text": "Kurz. Es dauert vier Stunden.",
+   "enno": "[dryly] KURZ. [laughs] Es dauert VIER Stunden."
+  },
+  {
+   "text": "Sie hat sich lange nicht getraut, ihn zu fragen. Auch das ist typisch. In Versuchen sollten Leute Fremde um Hilfe bitten. Vorher dachten sie: Da sagt doch kaum jemand Ja. Es sagten viel mehr Ja, als sie dachten.",
+   "enno": "[softly] Sie hat sich LANGE nicht getraut, ihn zu fragen. Auch DAS ist typisch. [curious] In Versuchen sollten Leute FREMDE um Hilfe bitten. [doubtful] Vorher dachten sie: Da sagt doch KAUM jemand Ja. [delighted] Es sagten VIEL mehr Ja, als sie dachten!"
+  },
+  {
+   "text": "Am Sonntag darauf braucht er ihre Säge. Am nächsten Sonntag braucht sie sein Auto. Dann braucht keiner mehr etwas. Und sie sitzen trotzdem da.",
+   "enno": "[warmly] Am Sonntag darauf braucht ER ihre SÄGE. Am NÄCHSTEN Sonntag braucht SIE sein AUTO. [softly] Dann braucht KEINER mehr etwas. Und sie sitzen TROTZDEM da."
+  },
+  {
+   "text": "Es regnet. Sie sitzen da. Es ist neblig. Sie sitzen da. Die Tomaten sind längst aufgegessen. Sie reden immer noch über Tomaten.",
+   "enno": "[amused] Es REGNET. Sie sitzen da. Es ist NEBLIG. Sie sitzen da! Die Tomaten sind LÄNGST aufgegessen. [laughs] Sie reden IMMER noch über Tomaten."
+  },
+  {
+   "text": "Und einer der hundert Freunde kommt jetzt auch jeden Sonntag. Der, der immer weint. Umsonst.",
+   "enno": "[mischievously] Und EINER der hundert Freunde kommt jetzt AUCH jeden Sonntag. Der, der IMMER weint. [warmly] UMSONST."
+  },
+  {
+   "text": "Eines Abends sagt er: „Am ersten Tag dachte ich, Sie halten mich für verrückt.“ Sie lacht. „Habe ich auch. Deshalb bin ich ja wiedergekommen.“",
+   "enno": "[tenderly] Eines Abends sagt er: [shyly] „Am ERSTEN Tag dachte ich, Sie halten mich für VERRÜCKT.“ [laughs] Sie lacht. [warmly] „HABE ich auch. DESHALB bin ich ja WIEDERGEKOMMEN.“"
+  },
+  {
+   "text": "Freunde kann man nicht bestellen. Man sammelt Stunden.",
+   "enno": "[softly] Freunde kann man nicht BESTELLEN. Man sammelt STUNDEN."
+  },
+  {
+   "text": "Vielleicht gibt es bei dir auch jemanden, mit dem du gerade bei Stunde zwölf bist. Ruf an. Es fehlen nur noch hundertachtundachtzig.",
+   "enno": "[warmly] Vielleicht gibt es bei DIR auch jemanden, mit dem du gerade bei Stunde ZWÖLF bist. [encouragingly] RUF AN! [smiling] Es fehlen nur noch hundertachtundachtzig."
+  }
+ ],
+ "quer": 1
+}

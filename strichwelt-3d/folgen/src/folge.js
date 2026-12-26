@@ -37,7 +37,7 @@ export class Zeitplan {
 
 // Kamera: fahrt = [[t, [x,y,z], [zx,zy,zz], brennweitenwinkel, kurve?], ...]
 export class Kamera extends THREE.PerspectiveCamera {
-  constructor(fov = 45) { super(fov, 9 / 16, 0.05, 2000); this.ruhe = 0.012; }
+  constructor(fov = 45) { super(fov, globalThis.BILDFORMAT ?? 9 / 16, 0.05, 2000); this.ruhe = 0.012; }
   stelle(fahrt, t, { wackeln = this.ruhe, schlag = 0, rollen = 0 } = {}) {
     const p = spur(fahrt.map((k) => [k[0], k[1], k[4]]), t), z = spur(fahrt.map((k) => [k[0], k[2], k[4]]), t);
     this.fov = spur(fahrt.map((k) => [k[0], k[3] ?? 45, k[4]]), t);
