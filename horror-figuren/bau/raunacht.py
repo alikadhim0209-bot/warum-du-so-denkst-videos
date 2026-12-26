@@ -10,7 +10,7 @@ K_ = koepfe.k
 
 # ------------------------------------------------------------------ Resi, 23
 RH = '#ecc4a4'
-koepfe.KOEPFE['rn.resi'] = K_(dict(kopf=[('breit', .55), ('oval', .55)], kiefer=[('breit', .40), ('lang', .15)], augen=[('gross', .30), ('weit', .35)], nase=[('stups', .60)], mund=[('voll', .45), ('breit', .45)], ohr=('rund', .3), wange=[('hoch', .75)], koerper=('schmal', .35)),
+koepfe.KOEPFE['rn.resi'] = K_(dict(kopf=[('breit', .30), ('oval', .75)], kiefer=[('breit', .08), ('lang', .10)], augen=[('gross', .30), ('weit', .35)], nase=[('stups', .60)], mund=[('voll', .45), ('breit', .45)], ohr=('rund', .3), wange=[('hoch', .75)], koerper=('schmal', .35)),
     dict(jung=1, lidform='rund', form='gerade', brauen=.030, braue='#4a3218', nase='stups', wimpern=0, lid=.012, unter=0, ecken=0, kinn=0), dict(haut=RH, lippe='#b8645c', wange='#e0806c'), augen=dict(rp=.15, ri=.42, iris='#5b7f94', weiss='#f3eee6'))
 
 def fleck(f, x, y, r, farbe): f.st.flaeche([(x + r*np.cos(a), y + r*np.sin(a)*1.1) for a in np.linspace(0, 2*np.pi, 7)[:-1]], farbe, heben=.007)
@@ -50,11 +50,10 @@ def bob(f, farbe, seed=5):
         for q in range(3): d = n*.8 + np.array([0, hoch, 0]) + s*rng.uniform(-.5, .5); d /= np.linalg.norm(d); P = p + s*(q-1)*.05*S + u*l*S*d*rng.uniform(.7, 1.1) + u**2*np.array([0, -.30*S*l, 0]) + s*np.sin(u*3)*.05; V, T, C = _rohr(P, .045*S*np.sqrt(np.clip(1 - u[:, 0]**2, .02, 1)), c0*rng.uniform(.86, 1.1), 6); f.dazu('haare', Teil(V, T, C, np.tile(W, (len(V), 1)), art='stoff', kante=.55))
 
 def resi():
-    f = Figur(dict(id='rn.resi', name='Resi', kopf=1.0, makro=dict(gender=0, age=.54, muscle=.48, weight=.48, height=.46), farben=dict(ringstark=.42, ring='#9a6a7c')))
+    f = Figur(dict(id='rn.resi', name='Resi', kopf=1.0, makro=dict(gender=0, age=.50, muscle=.44, weight=.43, height=.46), farben=dict(ringstark=.42, ring='#9a6a7c')))
     haut_leben(f, 4, '#d98f7c', '#cda089'); lider(f); S = f.st; ink = '#8d5d55'
     S.strich([(.16, 7.150), (.24, 7.080), (.34, 7.058), (.44, 7.085), (.51, 7.135)], .0095, '#7a4c5c', 26, 'mitte', True, heben=.008); S.strich([(.21, 7.045), (.31, 7.012), (.42, 7.030)], .0055, ink, 18, 'mitte', True, heben=.008)
     fleck(f, -.105, 6.335, .017, '#5a3324'); fleck(f, -.045, 6.27, .013, '#5a3324')   # zwei Leberflecke am Kinn
-    S.strich([(.185, 6.86), (.235, 6.78), (.262, 6.69)], .0065, ink, 16, 'anfang', True, heben=.008)
     f.striche_gesicht().augen().mund(zahn='#f6f1e6'); bob(f, '#8b6b3e')
     zeh = np.concatenate([np.where(f.W0[:, f.names.index('mixamorig:' + s + 'ToeBase')] > .3)[0] for s in ('Left', 'Right')]); f.hautfarbe[zeh] = f.hautfarbe[zeh]*.45 + hexc('#d4604e')*.55
     fer = np.concatenate([np.where((f.W0[:, f.names.index('mixamorig:' + s + 'Foot')] > .6) & (f.V[:, 1] < f.V[:, 1].min() + .5))[0] for s in ('Left', 'Right')]); f.hautfarbe[fer] = f.hautfarbe[fer]*.7 + hexc('#d4604e')*.3
@@ -347,7 +346,7 @@ def hand(nm, id_, makro_, haut, roetung, links=False, nagel=None, form_=None, li
     for _, t, _ in out: t.W = t.W[:, pm]
     glb(AUS + nm + '.glb', out, bones, {'name': nm, 'gelenke': {x.split(':')[1]: [mv(J[x][0]).tolist(), mv(J[x][1]).tolist()] for x in order}}); print(nm, len(V), 'Handlaenge', np.linalg.norm(mv(J['mixamorig:RightHandMiddle3'][1])).round(3))
 
-M_RESI = dict(gender=0, age=.54, muscle=.48, weight=.48, height=.46); M_ALT = dict(gender=0, age=.95, muscle=.25, weight=.30, height=.25)
+M_RESI = dict(gender=0, age=.50, muscle=.44, weight=.43, height=.46); M_ALT = dict(gender=0, age=.95, muscle=.25, weight=.30, height=.25)
 ALLE = dict(resi=resi, oma=oma, **{f'z{i}': (lambda i=i: zug(i)) for i in ZUG}, hand=lambda: hand('hand', 'rn.resi', M_RESI, RH, '#dc8a72'), handl=lambda: hand('handl', 'rn.resi', M_RESI, RH, '#dc8a72', links=True), alt=lambda: hand('alt', 'rn.oma', M_ALT, '#cfa78c', '#a8685a', nagel='#b9a083', alt=True))
 if __name__ == '__main__':
     for x in sys.argv[1:] or ALLE: ALLE[x](); print(x, os.path.getsize(AUS + x + '.glb')//1024, 'KB', flush=True)
