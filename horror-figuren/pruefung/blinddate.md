@@ -7,7 +7,7 @@ Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. L
 - Geräusche: 16 von 16 am richtigen Bild, im Mittel 5 ms daneben, höchstens 35 ms.
 - Lautstärke am fertigen Video: −14,6 LUFS, Spitze −4,0 dB. Musik und Raum mindestens 23 dB unter den Stimmen.
 - Gehen bestanden, Hand am Handy: 71 Bilder, nichts geht hindurch, keine Köpfe ineinander.
-- Figuren: untereinander alle verschieden, mit den ähnlichsten 21 Figuren anderer Filme verglichen, keine Doppelten.
+- Figuren: untereinander alle verschieden, mit 30 Figuren der anderen Filme aus diesem Ordner verglichen, keine Doppelten. Figuren, die nur in den Arbeitszweigen anderer Film-Chats liegen, sind nicht verglichen.
 
 ## Angesehen
 Jedes dritte Bild des ganzen Films, jede Einstellung groß und das fertige Video noch einmal von vorn.
