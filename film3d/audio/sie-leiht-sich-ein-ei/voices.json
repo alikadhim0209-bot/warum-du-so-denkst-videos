@@ -1,0 +1,1028 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l1",
+   "l2",
+   "l3",
+   "l5",
+   "l6",
+   "l9",
+   "l10",
+   "l11",
+   "l13",
+   "l14",
+   "l16",
+   "l17",
+   "l20",
+   "l21",
+   "l23",
+   "l24"
+  ],
+  "words": [
+   {
+    "text": "[serious]",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Viktor",
+    "start": 0.08,
+    "end": 0.56
+   },
+   {
+    "text": "hasst",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "seine",
+    "start": 1.08,
+    "end": 1.36
+   },
+   {
+    "text": "Nachbarin",
+    "start": 1.44,
+    "end": 1.84
+   },
+   {
+    "text": "Lena.",
+    "start": 1.92,
+    "end": 2.52
+   },
+   {
+    "text": "[curious]",
+    "start": 2.72,
+    "end": 2.78
+   },
+   {
+    "text": "Ihre",
+    "start": 2.8,
+    "end": 2.96
+   },
+   {
+    "text": "Antwort?",
+    "start": 3.04,
+    "end": 3.76
+   },
+   {
+    "text": "Sie",
+    "start": 4,
+    "end": 4.08
+   },
+   {
+    "text": "leiht",
+    "start": 4.16,
+    "end": 4.32
+   },
+   {
+    "text": "sich",
+    "start": 4.36,
+    "end": 4.48
+   },
+   {
+    "text": "bei",
+    "start": 4.56,
+    "end": 4.64
+   },
+   {
+    "text": "ihm",
+    "start": 4.72,
+    "end": 4.8
+   },
+   {
+    "text": "ein",
+    "start": 4.88,
+    "end": 5.04
+   },
+   {
+    "text": "Ei.",
+    "start": 5.12,
+    "end": 5.56
+   },
+   {
+    "text": "[serious]",
+    "start": 5.76,
+    "end": 5.82
+   },
+   {
+    "text": "Jeden",
+    "start": 5.84,
+    "end": 6.16
+   },
+   {
+    "text": "Morgen",
+    "start": 6.2,
+    "end": 6.48
+   },
+   {
+    "text": "klebt",
+    "start": 6.56,
+    "end": 6.8
+   },
+   {
+    "text": "ein",
+    "start": 6.88,
+    "end": 6.96
+   },
+   {
+    "text": "Zettel",
+    "start": 7.04,
+    "end": 7.36
+   },
+   {
+    "text": "an",
+    "start": 7.44,
+    "end": 7.52
+   },
+   {
+    "text": "ihrer",
+    "start": 7.56,
+    "end": 7.84
+   },
+   {
+    "text": "Tür.",
+    "start": 7.96,
+    "end": 8.32
+   },
+   {
+    "text": "[calm]",
+    "start": 8.56,
+    "end": 8.624
+   },
+   {
+    "text": "Lena",
+    "start": 8.64,
+    "end": 8.96
+   },
+   {
+    "text": "entschuldigt",
+    "start": 9.04,
+    "end": 9.6
+   },
+   {
+    "text": "sich",
+    "start": 9.653,
+    "end": 9.76
+   },
+   {
+    "text": "nicht.",
+    "start": 9.84,
+    "end": 10.28
+   },
+   {
+    "text": "Sie",
+    "start": 10.48,
+    "end": 10.56
+   },
+   {
+    "text": "schenkt",
+    "start": 10.64,
+    "end": 10.88
+   },
+   {
+    "text": "ihm",
+    "start": 10.92,
+    "end": 11
+   },
+   {
+    "text": "auch",
+    "start": 11.04,
+    "end": 11.2
+   },
+   {
+    "text": "nichts.",
+    "start": 11.28,
+    "end": 11.72
+   },
+   {
+    "text": "[curious]",
+    "start": 11.92,
+    "end": 11.98
+   },
+   {
+    "text": "Sie",
+    "start": 12,
+    "end": 12.16
+   },
+   {
+    "text": "klingelt.",
+    "start": 12.2,
+    "end": 12.84
+   },
+   {
+    "text": "[whispers]",
+    "start": 13.04,
+    "end": 13.104
+   },
+   {
+    "text": "Stille.",
+    "start": 13.12,
+    "end": 13.8
+   },
+   {
+    "text": "Dann",
+    "start": 14.08,
+    "end": 14.32
+   },
+   {
+    "text": "holt",
+    "start": 14.373,
+    "end": 14.48
+   },
+   {
+    "text": "er",
+    "start": 14.56,
+    "end": 14.64
+   },
+   {
+    "text": "wirklich",
+    "start": 14.72,
+    "end": 15.12
+   },
+   {
+    "text": "eins.",
+    "start": 15.2,
+    "end": 15.72
+   },
+   {
+    "text": "[surprised]",
+    "start": 15.92,
+    "end": 16.034
+   },
+   {
+    "text": "Am",
+    "start": 16.057,
+    "end": 16.08
+   },
+   {
+    "text": "nächsten",
+    "start": 16.12,
+    "end": 16.48
+   },
+   {
+    "text": "Morgen",
+    "start": 16.52,
+    "end": 16.72
+   },
+   {
+    "text": "steht",
+    "start": 16.8,
+    "end": 16.96
+   },
+   {
+    "text": "auf",
+    "start": 17.04,
+    "end": 17.12
+   },
+   {
+    "text": "dem",
+    "start": 17.2,
+    "end": 17.28
+   },
+   {
+    "text": "Zettel",
+    "start": 17.36,
+    "end": 17.6
+   },
+   {
+    "text": "zum",
+    "start": 17.64,
+    "end": 17.84
+   },
+   {
+    "text": "ersten",
+    "start": 17.92,
+    "end": 18.24
+   },
+   {
+    "text": "Mal:",
+    "start": 18.32,
+    "end": 18.64
+   },
+   {
+    "text": "bitte.",
+    "start": 18.8,
+    "end": 19.32
+   },
+   {
+    "text": "[curious]",
+    "start": 19.52,
+    "end": 19.58
+   },
+   {
+    "text": "Eine",
+    "start": 19.6,
+    "end": 19.76
+   },
+   {
+    "text": "Woche",
+    "start": 19.84,
+    "end": 20.08
+   },
+   {
+    "text": "später",
+    "start": 20.16,
+    "end": 20.48
+   },
+   {
+    "text": "braucht",
+    "start": 20.56,
+    "end": 20.8
+   },
+   {
+    "text": "sie",
+    "start": 20.84,
+    "end": 20.88
+   },
+   {
+    "text": "einen",
+    "start": 20.96,
+    "end": 21.12
+   },
+   {
+    "text": "Schraubenzieher.",
+    "start": 21.2,
+    "end": 22.267
+   },
+   {
+    "text": "[laughs",
+    "start": 22.293,
+    "end": 22.56
+   },
+   {
+    "text": "softly]",
+    "start": 22.64,
+    "end": 22.72
+   },
+   {
+    "text": "Vor",
+    "start": 22.747,
+    "end": 22.8
+   },
+   {
+    "text": "ihrer",
+    "start": 22.88,
+    "end": 23.12
+   },
+   {
+    "text": "Tür",
+    "start": 23.2,
+    "end": 23.36
+   },
+   {
+    "text": "liegen",
+    "start": 23.44,
+    "end": 23.76
+   },
+   {
+    "text": "beide.",
+    "start": 23.84,
+    "end": 24.493
+   },
+   {
+    "text": "[curious]",
+    "start": 24.507,
+    "end": 24.547
+   },
+   {
+    "text": "In",
+    "start": 24.56,
+    "end": 24.64
+   },
+   {
+    "text": "der",
+    "start": 24.72,
+    "end": 24.8
+   },
+   {
+    "text": "dritten",
+    "start": 24.84,
+    "end": 25.12
+   },
+   {
+    "text": "Woche",
+    "start": 25.2,
+    "end": 25.44
+   },
+   {
+    "text": "will",
+    "start": 25.52,
+    "end": 25.68
+   },
+   {
+    "text": "sie",
+    "start": 25.76,
+    "end": 25.84
+   },
+   {
+    "text": "sein",
+    "start": 25.96,
+    "end": 26.08
+   },
+   {
+    "text": "Kuchenrezept.",
+    "start": 26.12,
+    "end": 27.2
+   },
+   {
+    "text": "[warm]",
+    "start": 27.216,
+    "end": 27.264
+   },
+   {
+    "text": "Der",
+    "start": 27.28,
+    "end": 27.36
+   },
+   {
+    "text": "nächste",
+    "start": 27.44,
+    "end": 27.76
+   },
+   {
+    "text": "Zettel",
+    "start": 27.84,
+    "end": 28.08
+   },
+   {
+    "text": "ist",
+    "start": 28.16,
+    "end": 28.24
+   },
+   {
+    "text": "das",
+    "start": 28.32,
+    "end": 28.4
+   },
+   {
+    "text": "Rezept.",
+    "start": 28.48,
+    "end": 29.253
+   },
+   {
+    "text": "Darunter",
+    "start": 29.307,
+    "end": 29.6
+   },
+   {
+    "text": "steht:",
+    "start": 29.68,
+    "end": 30.2
+   },
+   {
+    "text": "Klingeln",
+    "start": 30.24,
+    "end": 30.56
+   },
+   {
+    "text": "Sie",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "ruhig.",
+    "start": 30.8,
+    "end": 31.453
+   },
+   {
+    "text": "[curious]",
+    "start": 31.467,
+    "end": 31.507
+   },
+   {
+    "text": "Dann",
+    "start": 31.52,
+    "end": 31.76
+   },
+   {
+    "text": "öffnet",
+    "start": 31.84,
+    "end": 32.16
+   },
+   {
+    "text": "Karim",
+    "start": 32.28,
+    "end": 32.56
+   },
+   {
+    "text": "Lenas",
+    "start": 32.64,
+    "end": 33.04
+   },
+   {
+    "text": "Kühlschrank.",
+    "start": 33.08,
+    "end": 33.96
+   },
+   {
+    "text": "[calm]",
+    "start": 34,
+    "end": 34.16
+   },
+   {
+    "text": "Das",
+    "start": 34.2,
+    "end": 34.24
+   },
+   {
+    "text": "ist",
+    "start": 34.32,
+    "end": 34.4
+   },
+   {
+    "text": "der",
+    "start": 34.48,
+    "end": 34.64
+   },
+   {
+    "text": "Ben-Franklin-Effekt:",
+    "start": 34.76,
+    "end": 36.16
+   },
+   {
+    "text": "Wer",
+    "start": 36.2,
+    "end": 36.24
+   },
+   {
+    "text": "uns",
+    "start": 36.32,
+    "end": 36.4
+   },
+   {
+    "text": "einen",
+    "start": 36.48,
+    "end": 36.64
+   },
+   {
+    "text": "Gefallen",
+    "start": 36.72,
+    "end": 37.12
+   },
+   {
+    "text": "tut,",
+    "start": 37.16,
+    "end": 37.52
+   },
+   {
+    "text": "mag",
+    "start": 37.64,
+    "end": 37.76
+   },
+   {
+    "text": "uns",
+    "start": 37.84,
+    "end": 37.92
+   },
+   {
+    "text": "danach",
+    "start": 38,
+    "end": 38.32
+   },
+   {
+    "text": "oft",
+    "start": 38.4,
+    "end": 38.56
+   },
+   {
+    "text": "lieber.",
+    "start": 38.64,
+    "end": 39.213
+   },
+   {
+    "text": "[curious]",
+    "start": 39.227,
+    "end": 39.267
+   },
+   {
+    "text": "Am",
+    "start": 39.28,
+    "end": 39.44
+   },
+   {
+    "text": "Sonntag",
+    "start": 39.52,
+    "end": 39.92
+   },
+   {
+    "text": "klingelt",
+    "start": 40,
+    "end": 40.32
+   },
+   {
+    "text": "es",
+    "start": 40.4,
+    "end": 40.48
+   },
+   {
+    "text": "bei",
+    "start": 40.56,
+    "end": 40.64
+   },
+   {
+    "text": "Lena.",
+    "start": 40.68,
+    "end": 41.37
+   },
+   {
+    "text": "[whispers]",
+    "start": 41.38,
+    "end": 41.42
+   },
+   {
+    "text": "Dabei",
+    "start": 41.43,
+    "end": 41.68
+   },
+   {
+    "text": "hat",
+    "start": 41.76,
+    "end": 41.84
+   },
+   {
+    "text": "Viktor",
+    "start": 41.88,
+    "end": 42.24
+   },
+   {
+    "text": "selbst",
+    "start": 42.32,
+    "end": 42.56
+   },
+   {
+    "text": "noch",
+    "start": 42.68,
+    "end": 42.8
+   },
+   {
+    "text": "neun.",
+    "start": 42.88,
+    "end": 43.56
+   },
+   {
+    "text": "[laughs",
+    "start": 43.6,
+    "end": 44.16
+   },
+   {
+    "text": "softly]",
+    "start": 44.24,
+    "end": 44.3
+   },
+   {
+    "text": "Aber",
+    "start": 44.32,
+    "end": 44.48
+   },
+   {
+    "text": "offiziell",
+    "start": 44.56,
+    "end": 45.12
+   },
+   {
+    "text": "gilt",
+    "start": 45.2,
+    "end": 45.36
+   },
+   {
+    "text": "weiterhin:",
+    "start": 45.44,
+    "end": 46.4
+   }
+  ]
+ },
+ {
+  "who": "viktor",
+  "file": "viktor.mp3",
+  "lines": [
+   "l4",
+   "l7",
+   "l12",
+   "l15",
+   "l22"
+  ],
+  "words": [
+   {
+    "text": "[angry]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Sie",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "duschen",
+    "start": 0.32,
+    "end": 0.72
+   },
+   {
+    "text": "zu",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "laut!",
+    "start": 0.92,
+    "end": 1.44
+   },
+   {
+    "text": "Und",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "Ihr",
+    "start": 1.76,
+    "end": 1.92
+   },
+   {
+    "text": "Toast",
+    "start": 2.12,
+    "end": 2.32
+   },
+   {
+    "text": "stinkt!",
+    "start": 2.4,
+    "end": 3.12
+   },
+   {
+    "text": "[annoyed]",
+    "start": 3.36,
+    "end": 3.531
+   },
+   {
+    "text": "Was",
+    "start": 3.566,
+    "end": 3.6
+   },
+   {
+    "text": "wollen",
+    "start": 3.68,
+    "end": 3.92
+   },
+   {
+    "text": "Sie",
+    "start": 4,
+    "end": 4.16
+   },
+   {
+    "text": "denn?",
+    "start": 4.2,
+    "end": 4.56
+   },
+   {
+    "text": "[grumpy]",
+    "start": 4.88,
+    "end": 4.944
+   },
+   {
+    "text": "Kreuz",
+    "start": 4.96,
+    "end": 5.28
+   },
+   {
+    "text": "oder",
+    "start": 5.36,
+    "end": 5.44
+   },
+   {
+    "text": "Schlitz?",
+    "start": 5.52,
+    "end": 6
+   },
+   {
+    "text": "[touched]",
+    "start": 6.4,
+    "end": 6.496
+   },
+   {
+    "text": "Das",
+    "start": 6.528,
+    "end": 6.56
+   },
+   {
+    "text": "ist",
+    "start": 6.64,
+    "end": 6.72
+   },
+   {
+    "text": "von",
+    "start": 6.8,
+    "end": 6.88
+   },
+   {
+    "text": "meiner",
+    "start": 6.92,
+    "end": 7.12
+   },
+   {
+    "text": "Mutter.",
+    "start": 7.2,
+    "end": 7.6
+   },
+   {
+    "text": "Danach",
+    "start": 8,
+    "end": 8.32
+   },
+   {
+    "text": "hat",
+    "start": 8.36,
+    "end": 8.4
+   },
+   {
+    "text": "noch",
+    "start": 8.48,
+    "end": 8.64
+   },
+   {
+    "text": "nie",
+    "start": 8.72,
+    "end": 8.8
+   },
+   {
+    "text": "jemand",
+    "start": 8.84,
+    "end": 9.12
+   },
+   {
+    "text": "gefragt.",
+    "start": 9.2,
+    "end": 9.92
+   },
+   {
+    "text": "[embarrassed]",
+    "start": 10.16,
+    "end": 10.36
+   },
+   {
+    "text": "Hätten",
+    "start": 10.4,
+    "end": 10.64
+   },
+   {
+    "text": "Sie",
+    "start": 10.72,
+    "end": 10.8
+   },
+   {
+    "text": "vielleicht",
+    "start": 10.84,
+    "end": 11.2
+   },
+   {
+    "text": "ein",
+    "start": 11.28,
+    "end": 11.36
+   },
+   {
+    "text": "Ei",
+    "start": 11.52,
+    "end": 11.68
+   },
+   {
+    "text": "für",
+    "start": 11.76,
+    "end": 11.92
+   },
+   {
+    "text": "mich?",
+    "start": 12,
+    "end": 12.48
+   }
+  ]
+ },
+ {
+  "who": "lena",
+  "file": "lena.mp3",
+  "lines": [
+   "l8",
+   "l19"
+  ],
+  "words": [
+   {
+    "text": "[friendly]",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Hätten",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "Sie",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "vielleicht",
+    "start": 0.52,
+    "end": 0.88
+   },
+   {
+    "text": "ein",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "Ei",
+    "start": 1.16,
+    "end": 1.36
+   },
+   {
+    "text": "für",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "mich?",
+    "start": 1.627,
+    "end": 2.04
+   },
+   {
+    "text": "[laughs",
+    "start": 2.24,
+    "end": 2.48
+   },
+   {
+    "text": "softly]",
+    "start": 2.64,
+    "end": 3.013
+   },
+   {
+    "text": "Ich",
+    "start": 3.067,
+    "end": 3.12
+   },
+   {
+    "text": "hab",
+    "start": 3.24,
+    "end": 3.36
+   },
+   {
+    "text": "nie",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "eins",
+    "start": 3.64,
+    "end": 3.84
+   },
+   {
+    "text": "gebraucht.",
+    "start": 4,
+    "end": 4.72
+   }
+  ]
+ },
+ {
+  "who": "karim",
+  "file": "karim.mp3",
+  "lines": [
+   "l18"
+  ],
+  "words": [
+   {
+    "text": "[confused]",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Lena?",
+    "start": 0.2,
+    "end": 1.04
+   },
+   {
+    "text": "Warum",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "hast",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "du",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "dreißig",
+    "start": 1.76,
+    "end": 2.32
+   },
+   {
+    "text": "Eier?",
+    "start": 2.36,
+    "end": 3.12
+   }
+  ]
+ }
+]
