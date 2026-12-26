@@ -5,7 +5,8 @@ python3 engine/hochformat.py <folge> <film.mp4> <ton.wav> <uebergabe/epNN> <ziel
 Ausschnitte stehen in uebergabe/epNN/fokus_*.json: x = Mitte des Ausschnitts, "ganz" = fast ganzes Bild (1600 px) auf unscharfem Grund,
 flache Bilder (Kulisse *_bild) und "breit": true in voller Breite.
 Mit --teile: <folge>/teile.json, Liste { "von": "<erste zeilen-id>", "haken", "titel", "text", "kommentar" }. Die Teile schliessen lueckenlos an,
-jeder bis zum Anfang des naechsten; "Teil N" steht im Bild. Laenge 2:26 bis 2:58, nur der letzte darf kuerzer sein."""
+jeder bis zum Anfang des naechsten; "Teil N" steht im Bild. Laenge 2:26 bis 2:58, nur der letzte darf kuerzer sein.
+Gerechnet werden nur die ersten drei Teile (Vorgabe vom 26.12.2026); ein vierter Eintrag in teile.json setzt nur das Ende von Teil 3."""
 import sys, os, json, glob, re, subprocess, tempfile
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP, FILM, TON, U, Z = sys.argv[1:6]
 opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
@@ -56,7 +57,8 @@ if TEILE:  # Grenzen: Schnitt der Einstellung, die zur ersten Zeile gehoert, son
         c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert d <= 178.5 and (d >= 146 or c is LISTE[-1]), (c['name'], d)
 
 
-for c in LISTE:
+MAX = 3
+for c in LISTE[:MAX] if TEILE else LISTE:
     if opt('--nur') and c['name'] not in opt('--nur').split(','): continue
     i, j = ID[c['von']], ID[c['bis']] if not TEILE else ID[LISTE[c['nr']]['von']] - 1 if c['nr'] < len(LISTE) else len(L) - 1; a = max(0, rund(L[i]['t0'] - .2)); b = rund(min(L[j + 1]['t0'] - .24, L[j]['t1'] + 2.2) if j + 1 < len(L) else T['total'])
     if TEILE: a, b = c['a'], c['b']
@@ -81,7 +83,7 @@ for c in LISTE:
     if TEILE: ev.append(f"Dialogue: 1,{ts(0)},{ts(3.6)},Teil,,0,0,0,,{{\\fad(0,250)}}Teil {c['nr']}")
     ev.append(f"Dialogue: 1,{ts(0)},{ts(3.6)},Haken,,0,0,0,,{{\\fad(0,250)}}{c['haken']}")
     if TEILE:
-        if c['nr'] < len(LISTE): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.2)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}Weiter in Teil {c['nr'] + 1}")
+        if c['nr'] < len(LISTE): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.2)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}" + (f"Weiter in Teil {c['nr'] + 1}" if c['nr'] < MAX else 'Wie es weitergeht?\\NSieh dir das ganze Video an'))
     elif not opt('--bis'): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.6)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}Die ganze Geschichte\\Ngibt es auf dem Kanal")
     with tempfile.TemporaryDirectory() as d:
         open(d + '/u.ass', 'w', encoding='utf8').write(KOPF + '\n'.join(ev) + '\n')
