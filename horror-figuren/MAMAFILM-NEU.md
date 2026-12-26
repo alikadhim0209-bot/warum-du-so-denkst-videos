@@ -4,10 +4,12 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 
 ## Stand
 - [x] Neuer Kopf und langer Hals (`web/wesen-kopf.js`): roter Rachen, einzelne Zähne, Speichelfäden, Rinnsale, Falten, winzige Pupille folgt dem Kind, kein Blinzeln; Hals wächst aus der Haut (alter Halsansatz wird herausgeschnitten)
-- [x] Probe 1 (Commit 5c2aa6a) vom zentralen Chat geprüft, 9 Punkte zum Ändern; Probe 2 mit allen 9 Punkten: `mama-probe.mp4`, wartet auf Freigabe
+- [x] Probe 1 (Commit 5c2aa6a) vom zentralen Chat geprüft, 9 Punkte zum Ändern; Probe 2 mit allen 9 Punkten: `mama-probe.mp4`
 - [x] Kampf: Füße setzen nach, Hände greifen um den Hals, Tür wackelt (`beide` in `web/mama-teil1.js`, `nachsetzen` in `web/wesen-mama.js`)
 - [x] Küche, Zimmertür, Schrank, Garten, Wagen, Brücke, Feuer, Fluss überarbeitet (mehr Bewegung, Blitze, große Flammen, Polizisten davor)
-- [ ] Nach der Freigabe: ganzer Film, Durchsicht, drei Teile
+- [x] Probe 2 freigegeben; 5 Kleinigkeiten eingebaut, Kamerakippen bei 162 s, Autotür bei 232 s, letzter Schreck groß
+- [ ] Ganzer Film wird in 4 Abschnitten gerechnet (`mama-stueck.sh` 0..3), dann Durchsicht und drei Teile
+- Teile: 0 – 186,75 – 367,3 – 557,344 s, Tempo 1,07, lückenlos (`film/teile.py`, `"fps":30`); zweite Grenze früher 364,7 mit 2 s Lücke
 
 ## Befehle
 - Figuren bauen: `MH_DATA=<daten> python3 bau/mama.py falsch doppel`
