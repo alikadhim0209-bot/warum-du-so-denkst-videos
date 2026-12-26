@@ -22,5 +22,5 @@ for c in json.load(open(f'{Z}/stand/{K}/src/{K}.clips.json')):
     s=f"{A}/schild_{c['name']}.png"; subprocess.run(['node','-e',SCHILD,c['schild'],s],check=True,cwd=f'{A}/quelle/src')
     f[-1]=f[-1].replace('[v][a]','[w][a]'); f.append('[w][2:v]overlay=0:0[v]')
     aus=f"{Z}/filme/{K}_{c['name']}.{L}.mp4"
-    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{A}/bilder/f_%05d.jpg','-i',f'{Z}/stand/{K}/{K}.{L}.mix.m4a','-i',s,'-filter_complex',';'.join(f),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf','19','-maxrate','5500k','-bufsize','11M','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',aus],check=True); print(aus)
+    subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{A}/bilder/f_%05d.jpg','-i',f'{Z}/stand/{K}/{K}.{L}.mix.m4a','-i',s,'-filter_complex',';'.join(f),'-map','[v]','-map','[a]','-c:v','libx264','-preset','medium','-crf','19','-maxrate','4600k','-bufsize','9M','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-movflags','+faststart',aus],check=True); print(aus)
 P
