@@ -19,7 +19,7 @@ fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); EV = []
 def tr(t, x, g, name, pan=0., tempo=1., pruef=True): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if pruef else None
 def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 # ---- Schritte: Lagerhalle, Beton; von oben fern
-SCH = Schritte(KL); SL = json.load(open(B + '/schritte.json')); fern = lambda t, wer: .42 if a('E1', -.2) < t < schn(w('E1', 6)) else .72 if t < e('E1') else .85
+SCH = Schritte(KL); SL = json.load(open(B + '/schritte.json')); fern = lambda t, wer: .42 if a('E1', -.2) < t < schn(w('E1', 6)) else .72 if t < e('E1') else .62
 lauf = np.zeros((N, 2)); EV += SCH.setze(lauf, SL, 'stein', .050, naehe=fern); fx += np.stack([hall(lauf[:, c], .55, 2600, .22)[:N] for c in (0, 1)], 1)
 # ---- Ratte huscht: einzelne kurze Kratzer
 kr = filt(k('kratzen_1'), 500, 5200)
@@ -69,8 +69,8 @@ nr = k('neonroehre'); leg(fx, ZT['an'], norm(rand(nr[int(.55*SR):int(.76*SR)], .
 dr = rms(filt(k('drone_dunkel'), 34, 420)[2*SR:27*SR]); tiefm = rms(filt(k('The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe')[int(20*SR):int(60*SR)], 34, 900)); sts = filt(k('spannung_steigt'), 60, 5000)
 def flaeche(x, t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(x, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .02), g)
 flaeche(dr, 0, a('E1'), [(0, .8), (5, .6), (a('E1'), 0)], .013)
-flaeche(dr, a('S2'), e('M3', -.2), [(a('S2'), 0), (a('S2', 1.5), 1), (e('E3'), 1.1), (e('D2'), .9), (a('ATEM'), .3), (a('S3'), .2), (a('D3'), .8), (e('M3', -1), 1.1), (e('M3', -.2), 0)], .017)
-flaeche(tiefm, a('E5', 1.0), F['TAUS'], [(a('E5', 1.0), 0), (e('E5'), .5), (e('E6'), .9), (e('E7'), 1.1), (F['TK'][0], 1.6), (F['TG'], 3.0), (F['TAUS'], 3.4)], .017)
+flaeche(dr, a('S2'), e('M3', -.2), [(a('S2'), 0), (a('S2', 1.5), 1), (e('E3'), 1.1), (e('D2'), .9), (a('ATEM'), .3), (a('S3'), .2), (a('D3'), .8), (e('M3', -1), 1.1), (e('M3', -.2), 0)], .010)
+flaeche(tiefm, a('E5', 1.0), F['TAUS'], [(a('E5', 1.0), 0), (e('E5'), .5), (e('E6'), .9), (e('E7'), 1.1), (F['TK'][0], 1.6), (F['TG'], 3.0), (F['TAUS'], 3.9)], .013)
 n = min(len(sts), int((F['TG'] - a('FALTEN'))*SR)); leg(mus, F['TG'] - n/SR, rand(sts[-n:], .6, .03), .09)
 flaeche(dr, e('M4'), D, [(e('M4'), 0), (D - 1, 1), (D, .8)], .015)
 # ---- Stimmen: Zaehler und Marek kommen aus dem Kopfhoerer
