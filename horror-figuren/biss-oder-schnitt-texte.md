@@ -1,7 +1,7 @@
 # „Biss oder Schnitt?“ – Texte und Drehbuch (`biss-oder-schnitt.mp4`)
 
 Kanal „Was wählst du?“ (TikTok und YouTube), Folge 1, neue Fassung. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, bis Ali es für genau dieses Video erlaubt.** Die alte Fassung `wer-sich-meldet` bleibt liegen.
-Stand: gebaut, Vorschau in `biss-oder-schnitt-vorschau/`, noch nicht gerechnet. 105,5 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
+Stand: fertig gerechnet, `biss-oder-schnitt.mp4`. 106,6 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
 **Titel:** Biss oder nur ein Schnitt? Er will zu dir rein.
 
@@ -23,7 +23,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Hashtags (TikTok):** #WasWählstDu #Zombie #Horrorgeschichte #AoderB
 
-**Erster Kommentar:** Biss oder Schnitt? Schau dir die Sekunde an, in der die Scheibe bricht, und such den Hinweis. Schreibt A oder B und woran ihr es gesehen habt. Lasst ein Like da, wenn ihr Levin glaubt, und schickt das dem Menschen, den ihr trotzdem reinlassen würdet.
+**Erster Kommentar:** Biss oder Schnitt, woran habt ihr es gesehen? Schreibt A oder B.
 
 **Titelbild, ohne Text:** Sekunde 91, Levin weinend vor der Tür, Blut am hellen Ärmel, hinter ihm die anderen (verrät keinen Ausgang).
 
@@ -52,8 +52,8 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 | Sekunde | Bild | Text |
 |---|---|---|
 | 0,0 | Matheunterricht: zwei tuscheln, Romy und Levin sitzen über den Heften, Harms zieht an der Tafel einen Strich und dreht sich um | Harms: Kurz vorm Abi, und keiner weiß es? |
-| 2,4 | Levin beugt sich zu Romy. Im Flur rennt etwas heran, Schlüssel klirren | Levin: Ich auch nicht. |
-| **3,4** | **Schock:** Die hintere Tür fliegt auf, der Hausmeister rennt herein und prallt an Ennos Tisch | |
+| 2,4 | Romy schreibt, Levin beugt sich zu ihr. Im Flur rennt etwas heran, Schlüssel klirren | Levin: Ich auch nicht. |
+| **3,7** | **Schock:** Die hintere Tür fliegt auf, der Hausmeister rennt herein und prallt an Ennos Tisch. Enno weicht zurück und hebt die Hände | |
 | 4,7 | Er packt Ennos Arm und beißt in den Unterarm, Tropfen fallen | Enno: Ah! Der hat mich gebissen! |
 | 7,9 | Enno reißt sich los und tritt den Tisch weg, der Hausmeister stürzt und klemmt mit dem Bein darunter fest. Man hört ihn weiter zerren | |
 | 9,2 | Harms reißt die vordere Tür auf, die Mitschüler rennen hinaus | Harms: Raus hier! Alle raus! |
@@ -78,7 +78,7 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 | 65,9 | Ein Kopf nach dem anderen dreht sich, die Erste rennt los | |
 | 68,2 | Levin wirft die Tür zu und stemmt sich dagegen, Romy rennt | Levin: Geh rein! Ich halte sie auf! |
 | **71,6** | **Die Scheibe bricht,** zugleich schnappt ein Mund durch das Loch | Levin: Ah! |
-| 72,3 | Roter Splitter im Rahmen, Rot am Mund dahinter | |
+| 72,3 | Rot am Mund dahinter, die Hand greift nach ihm. An einer Glaskante läuft ein wenig Blut herunter | |
 | 74,0 | Levin rennt, die Tür springt auf | Romy: Levin! Komm jetzt! |
 | 77,9 | Er steht vor ihr | Levin: Romy? Warum guckst du so? |
 | 80,9 | Blut am hellen Ärmel, über die Hand, ein Tropfen | |
@@ -87,12 +87,12 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 | 90,9 | Hinter ihm kommen sie | |
 | 93,2 | Karten A und B erscheinen | Romy: Was soll ich tun? A: Tür zu? Oder B: Reinlassen? |
 | 97,7 | Sie sieht den Zuschauer an | Romy: Schreib A oder B! Schnell! |
-| 99,8 bis 105,5 | **Die Wahl:** Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Offenes Ende | |
+| 99,8 bis 106,6 | **Die Wahl:** Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Kurz fast still, dann stürzt die Vorderste mit offenem Mund auf Levin und die Kamera zu, Schwarz mitten im Schlag. Ob sie ihn erwischt, bleibt offen | |
 
 ## Hinweise für beide Seiten
 | Für A, es war ein Biss | Für B, es war das Glas |
 |---|---|
-| Der Zombie am Loch hat danach Rot am Mund | Im Rahmen steckt ein roter Splitter |
+| Der Zombie am Loch hat danach Rot am Mund | An einer Glaskante im Rahmen läuft Blut herunter |
 | Levin zittert vor der Tür wie Enno und Harms | Kleine Splitter glitzern noch in seinem Ärmel |
 | Auch Harms sagte: „Nur ein Kratzer“ | Er hat bis zum Schluss keine Adern am Hals |
 
@@ -113,8 +113,30 @@ Romy drückt die Tür zu. Draußen ruft Levin noch einmal, dann rennt er weiter.
 ## Fortsetzung B „Reinlassen“ (Skizze)
 Romy zieht Levin herein und verriegelt. Er schiebt den Ärmel hoch: ein langer, glatter Schnitt. Beide atmen auf. Dann setzt er sich, reibt sich die Arme und sagt: „Ist dir auch so kalt?“
 
-## Neue Geräusche
-18 Stück, mit ElevenLabs gemacht (https://elevenlabs.io/app/flows/1KcYAy74MOqCruQrWBJL): Hausmeister Angriff und leise, Enno Erwachen und leise, Harms Angriff und leise, vier leise Laute der 13 a, Angriff der 13 a, Biss, Schnappen, kurzer Schrei der Klasse, Schreie bei der Flucht, Klassenmurmeln, Zähneklappern, Schluchzen. Alles andere kommt aus der eigenen Sammlung.
+## Klang
+Alles kommt von ElevenLabs: Stimmen, Geräusche und Spannung (Klangteppiche und steigende Geigen aus der eigenen Sammlung). Romys und Levins Herzrasen liegt laut vorn und wird mit der Angst schneller. Regen nur leise, wo Fenster im Bild sind. Vier laute Schreckmomente bei 3,9 / 48,1 / 71,6 / 105,7 s, davor wird es still.
+
+**18 neue Geräusche** (alle hier: https://elevenlabs.io/app/flows/1KcYAy74MOqCruQrWBJL)
+
+| Name | Beschreibung |
+|---|---|
+| haus_angriff | Hausmeister, Angriffsschrei |
+| haus_leise | Hausmeister, leises Knurren |
+| enno_erwacht | Enno, erster Laut nach der Verwandlung |
+| enno_leise | Enno, leises Röcheln |
+| harms_angriff | Harms, Angriffslaut |
+| harms_leise | Harms, leiser Laut |
+| z1_leise, z2_leise, z3_leise, z4_leise | vier verschiedene leise Laute der 13 a |
+| z_angriff | Angriff der Ersten aus der 13 a |
+| biss | Biss |
+| schnappen | Zähne schnappen zu |
+| schreie_kurz | Klasse erschrickt |
+| schreie_flucht | Schreie bei der Flucht |
+| murmeln | Klasse murmelt |
+| zaehneklappern | Zähneklappern |
+| schluchzen | Schluchzen |
+
+**Stimmen-Dateien:** `film/stimme/biss-harms.mp3`, `biss-romy.mp3`, `biss-levin.mp3`, `biss-enno.mp3` (dazu je eine .json mit den Wortzeiten)
 
 ## Technik
 Zum Nachbauen: `bau/biss.py` (Figuren), `film/biss.py` mit `film/ml30.py plan` (Zeitplan), `web/film-biss.js`, `web/ort-biss.js`, `film/ton-biss.py`.
