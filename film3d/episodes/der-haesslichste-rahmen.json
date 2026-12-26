@@ -1,0 +1,1054 @@
+{
+ "slug": "der-haesslichste-rahmen",
+ "channel": "psyche",
+ "title": "Er bietet 200 Euro für den HÄSSLICHSTEN Rahmen der Welt",
+ "question": "Warum gibt Ruth den hässlichsten Bilderrahmen der Welt nicht her?",
+ "description": "Schief, voller Kleber, eine Seite zu kurz: Viktor will Ruth diesen Rahmen unbedingt abkaufen. Dann dreht sie ihn um. (Erfundene Geschichte, der IKEA-Effekt ist echt: Was wir selbst gebaut haben, ist uns oft mehr wert. Norton, Mochon und Ariely, 2012.)",
+ "hashtags": [
+  "#psychologie",
+  "#ikeaeffekt",
+  "#kurzfilm",
+  "#shorts"
+ ],
+ "tags": [
+  "Psychologie",
+  "IKEA-Effekt",
+  "Kurzfilm",
+  "Oma und Enkel",
+  "selbst gebaut",
+  "Verhalten",
+  "Dan Ariely",
+  "Die Psyche"
+ ],
+ "first_comment": "Was steht bei dir zu Hause, das schief ist und trotzdem niemals wegkommt, weil du es selbst gebaut hast? Schreib es gern hier drunter. Wenn dir die Geschichte gefallen hat, freue ich mich über einen Like und ein Abo.",
+ "cover_text": "Hässlich, aber unbezahlbar",
+ "source_note": "IKEA-Effekt: Norton, M. I., Mochon, D., Ariely, D. (2012): The IKEA effect: When labor leads to love. Journal of Consumer Psychology 22(3), 453-460. https://dash.harvard.edu/bitstream/handle/1/12136084/norton%20mochon%20ariely%20third%20round[1].pdf | Origami-Versuch: Wer selbst gefaltet hatte, bot im Schnitt etwa 23 Cent für sein Stück, Unbeteiligte etwa 5 Cent (US-Cent), also fast fünfmal so viel. Der Effekt zeigte sich nur bei fertig gebauten Dingen. Geschichte und Figuren erfunden.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Der hässlichste Bilderrahmen der Welt hängt in Ruths Wohnzimmer."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[amused] Schief, voller Kleber, und eine Seite ist zu kurz."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "[mischievously] Ihr Nachbar Viktor liebt Ordnung. Er hält es kaum aus."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[pained] Frau Ruth, bitte! Tauschen Sie mit mir."
+  },
+  {
+   "id": "l5",
+   "who": "viktor",
+   "text": "[proud] Echte Eiche. Perfekte Ecken."
+  },
+  {
+   "id": "l6",
+   "who": "ruth",
+   "text": "[calm] Nein."
+  },
+  {
+   "id": "l7",
+   "who": "viktor",
+   "text": "[impatient] Und fünfzig Euro dazu!"
+  },
+  {
+   "id": "l8",
+   "who": "ruth",
+   "text": "[amused] Nein."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[desperate] Zweihundert!"
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[surprised] Zweihundert Euro, für vier krumme Leisten. Ruth lächelt nur."
+  },
+  {
+   "id": "l11",
+   "who": "viktor",
+   "text": "[exasperated] Wer sägt denn bitte so etwas?"
+  },
+  {
+   "id": "l12",
+   "who": "emil",
+   "text": "[ashamed] Ich."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[softly] Ihr Enkel Emil. Er schaut auf den Boden."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[quietly] Da nimmt Ruth den Rahmen ab und dreht ihn um."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "[intrigued] Hinten steht mit Bleistift: Kurze Seite, gesägt von Oma."
+  },
+  {
+   "id": "l16",
+   "who": "ruth",
+   "text": "[warmly] Er wollte mich nur schützen. [laughs softly] Das war ich."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[serious] Das ist der IKEA-Effekt: Selbstgebautes ist uns mehr wert, auch wenn es schief ist."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[impressed] In einem Versuch boten Bastler für ihr eigenes Origami fast fünfmal so viel wie Fremde."
+  },
+  {
+   "id": "l19",
+   "who": "viktor",
+   "text": "[hesitant] Haben Sie noch Leisten übrig?"
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[curious] Eine Woche später besucht Ruth ihn im Büro."
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "[teasing] Zweihundert Euro für den da?"
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[proud] Niemals!"
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[warmly] Denn der hässlichste Bilderrahmen der Welt hängt jetzt bei Viktor."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {},
+    "data": {
+     "szene": "wand"
+    }
+   },
+   "sfx": [],
+   "note": "Der krumme Rahmen hängt allein an Ruths Wand, darin Emils Buntstiftbild von sich und Oma. Langsame Fahrt."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {},
+    "data": {
+     "szene": "ecke"
+    }
+   },
+   "sfx": [],
+   "note": "Sehr nah: Ecke mit Kleberknubbeln, Lücke, die kurze Leiste reicht nicht bis zur Ecke."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": [
+      3.4,
+      -1.6,
+      1.5
+     ]
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Viktor steht neben dem Rahmen und leidet still."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Viktor bittet Ruth."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {},
+    "data": {
+     "szene": "schoen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "rahmen",
+     "prompt": "wooden frame put on a table softly",
+     "secs": 0.8,
+     "at": 0.05
+    }
+   ],
+   "note": "Viktors makelloser Eichenrahmen liegt auf Ruths Tisch."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Ruth am Tisch, ganz ruhig: Nein."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {},
+    "data": {
+     "szene": "schoen",
+     "geld": 1
+    }
+   },
+   "sfx": [
+    {
+     "name": "schein_dose",
+     "prompt": "banknote put down on wood",
+     "secs": 0.7,
+     "at": 0.05
+    }
+   ],
+   "note": "Derselbe schöne Rahmen, jetzt liegt ein Fünfziger darauf."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "viktor"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Ruth, näher. Nein."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "aengstlich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Viktor, sehr nah, verzweifelt."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "viktor"
+    },
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Der ganze Raum: Ruth am Tisch, Viktor an der Wand, zwischen ihnen der krumme Rahmen."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": [
+      3.4,
+      -1.6,
+      1.5
+     ],
+     "beats": [
+      {
+       "line": "l11",
+       "word": 3,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Viktor schaut fassungslos auf den Rahmen, dann in den Raum."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12",
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l13",
+       "word": 0,
+       "look": "boden",
+       "emotion": "traurig"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Emil sitzt am Tisch, gibt es leise zu und schaut nach unten."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l14",
+       "word": 2,
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Ruth schaut Emil an. Sie versteht sofort, warum er das sagt. Dann entscheidet sie sich."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {},
+    "data": {
+     "szene": "rueckseite"
+    }
+   },
+   "sfx": [
+    {
+     "name": "rahmen",
+     "prompt": "wooden frame put on a table softly",
+     "secs": 0.8,
+     "at": 0.05
+    }
+   ],
+   "note": "Die Rückseite: Packpapier, Bleistift: Kurze Seite: gesägt von Oma. Geleimt von Emil.",
+   "text_y": 1490
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l16",
+       "word": 5,
+       "look": "viktor",
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Ruth gibt es warm und lachend zu."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "emil",
+   "size": "halbnah",
+   "angle": "schulter",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "erleichtert",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "strahlt",
+     "look": "emil"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Emil schaut Oma erleichtert an, beide lächeln."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "holztisch",
+    "graphic": {},
+    "data": {
+     "szene": "origami"
+    }
+   },
+   "sfx": [],
+   "note": "Krummer Papierkranich, zwei Zettel: FREMDE 5 Cent, SELBST GEFALTET 23 Cent.",
+   "text_y": 1490
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "wohnung",
+   "variant": "tag",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "weg": [
+    "tisch_glas",
+    "bilder_rechts"
+   ],
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "ruth"
+     },
+     "ort": [
+      3.485,
+      -1.62,
+      1.5
+     ],
+     "dreh": -90
+    }
+   ],
+   "note": "Viktor, plötzlich kleinlaut und neugierig."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "ruth"
+    },
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "schlange",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktors Büro: Neben ihm an der blauen Wand hängt etwas Schiefes. Ruth ist zu Besuch.",
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "viktor"
+     },
+     "ort": [
+      -2.6,
+      2.0,
+      1.5
+     ],
+     "dreh": 0
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "set": "buero",
+   "variant": "buero",
+   "door": "zu",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "strasse",
+     "mark": "schlange",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Ruth dreht den Spieß um.",
+   "partner": "beamer",
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "viktor"
+     },
+     "ort": [
+      -2.6,
+      2.0,
+      1.5
+     ],
+     "dreh": 0
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "buero",
+   "variant": "buero",
+   "door": "zu",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "beamer",
+     "pose": "steht",
+     "emotion": "ueberheblich",
+     "look": "ruth"
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor stolz neben seinem eigenen Rahmen, der noch schiefer ist.",
+   "dinge": [
+    {
+     "kind": "rahmen_krumm",
+     "data": {
+      "wer": "viktor"
+     },
+     "ort": [
+      -2.6,
+      2.0,
+      1.5
+     ],
+     "dreh": 0
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "rein",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "tag",
+    "surface": "wand",
+    "graphic": {},
+    "data": {
+     "szene": "wand_viktor"
+    }
+   },
+   "sfx": [],
+   "note": "Viktors Rahmen in Großaufnahme, noch schiefer, darin Emils Bild von Viktor mit Krawatte. Gleicher Ausschnitt wie s1: Schleife."
+  }
+ ]
+}
