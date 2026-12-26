@@ -1,0 +1,82 @@
+"""Ton fuer "Dein Mann teilt seinen Standort": Stimmen, dazu nur echte Aufnahmen aus klaenge/ im privaten Repo (Schnitt, Filter, Tonhoehe, Hall; nichts erzeugt).
+Der Punkt ist ein leises Gloeckchen (glocke_2), das schwere Wasser auf Holz ist station4_wasser_schiesst mit taxi_wassertropfen. Nach "mit ihm da unten" zwei Sekunden voellige Stille.
+KL=/pfad/klaenge python3 film/ton-standort.py <build>  ->  roh.wav, fx.wav, ereignisse.json   (vorher: laufpruefe.js -> schritte.json, st-zeiten.js -> zeiten.json)"""
+import json, os, sys, numpy as np, soundfile as sf
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+from scipy.signal import fftconvolve
+from schritte import lade, filt, treffer, anschlag, Schritte, SR
+B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
+a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
+schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
+def k(n):
+    if n not in _k: x = lade(f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
+    return _k[n]
+def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = max(1, int(ein*SR)), max(1, int(aus*SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
+st = lambda n, t0, t1, ein=.01, aus=.05: rand(k(n)[int(t0*SR):int(t1*SR)], ein, aus); norm = lambda x: x/np.abs(x).max(); rms = lambda x: x/np.sqrt((x**2).mean())
+def hall(x, d=.5, hell=2600, g=.2): r = np.random.default_rng(2).standard_normal(int(d*SR)); h = filt(r*np.exp(-np.arange(len(r))/SR*6.9/d), 160, hell); h /= np.sqrt((h**2).sum()); y = np.pad(x, (0, len(h))); return y + g*fftconvolve(y, h)[:len(y)]
+fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); EV = []
+def tr(t, x, g, name, pan=0., tempo=1., pruef=True): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if pruef else None
+def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
+# ---- Der Punkt: ein leises, helles Gloeckchen genau auf dem Puls
+GL = norm(hall(filt(rand(k('glocke_2'), .001, .5), 700, 6500), .7, 5000, .25)); PU = ZT['puls']
+def punkt(t0, t1, g, name=None):
+    for i in range(int(D/PU) + 1):
+        t = (i + .16)*PU
+        if t0 <= t < t1: tr(t, GL, g, 'Punkt', 0, 1.0, pruef=bool(name))
+punkt(0, a('E0'), .20, 1); punkt(a('E0'), schn(a('K0')), .055); s = schn(w('E3', 5)); punkt(s, schn(a('D1')), .05, None); s = schn(w('E5', 7)); punkt(s, schn(a('LICHT')), .05); punkt(schn(a('VIBR')), schn(a('LAMPE')), .045); punkt(schn(w('E8', 5)), a('BAUCH'), .05); punkt(a('BAUCH'), D - .3, .16, 1)
+# ---- Kueche: Uhr tickt leise, Hand legt sich auf das Handy
+uh = filt(k('wanduhr'), 300, 7000); t0, t1 = schn(a('K0')), schn(a('E2')); leg(fx, t0, rand(uh[int(1*SR):int((1 + t1 - t0)*SR)], .03, .05), .035, .3)
+leg(fx, ZT['leg'] - .55, norm(filt(st('stoff', .3, .85, .1, .2), 300, 5200)), .05); tr(ZT['leg'] - .06, norm(filt(st('koerper_faellt_4', 0, .32, .002, .16), 70, 900)), .15, 'Hand liegt auf dem Handy')
+# ---- Garderobe: Tuer zu, Fuss in den Stiefel
+tr(schn(a('E2')) + .32, norm(filt(k('tuer_zu')[:int(1.4*SR)], 60, 1500)), .11, 'Haustuer, draussen', .5, pruef=False)
+leg(fx, ZT['an'] - .75, norm(filt(st('stoff', .95, 1.75, .12, .12), 150, 3600)), .12); tr(ZT['an'] - .06, norm(filt(st('schritt_holz_2', max(0, anschlag(k('schritt_holz_2')) - .02), anschlag(k('schritt_holz_2')) + .25, .002, .12), 60, 1600)), .20, 'Fuss im Stiefel')
+# ---- Auto: von aussen faehrt es weg, innen gedaempft
+m0, m1 = ZT['fahr'], schn(a('E3')); mo = rms(filt(k('auto_innen'), 45, 1200)); n = int((m1 - m0)*SR); leg(fx, m0, rand(mo[int(9*SR):int(9*SR) + n]*np.linspace(1, .35, n), .03, .05), .026); tr(m0 + .05, norm(filt(st('taxi_reifen_kurve', 0, .5, .01, .3), 200, 3000)), .03, 'x', pruef=False)
+m2 = schn(a('STEG')); n = int((m2 - m1)*SR); inn = rms(filt(k('auto_innen'), 40, 420)); leg(fx, m1, rand(np.take(inn, np.arange(2*SR, 2*SR + n), mode='wrap'), .05, .06), .010)
+tr(ZT['aus'], norm(filt(st('schlag_tief', 0, 1.2, .001, 1.0), 30, 260)), .10, 'Lichter im Spiegel aus')
+# ---- Steg: jeder Schritt genau auf dem Bild; einmal schwappt das Wasser, das Boot stoesst an
+S = Schritte(KL); L = json.load(open(B + '/schritte.json')); EV += S.setze(fx, L, boden=dict.fromkeys({q[3] for q in L}, 'holz'), laut=.13)
+leg(fx, schn(a('STEG')) + .05, norm(filt(st('turm_welle', .3, 3.4, .3, 1.4), 120, 2400)), .055, -.3); sb = schn(w('E4', 5)); leg(fx, sb - .3, norm(filt(st('turm_welle', .55, 2.2, .1, .8), 150, 1800)), .035, .2); tr(sb + .42, norm(filt(st('schritt_holz_3', max(0, anschlag(k('schritt_holz_3')) - .02), anschlag(k('schritt_holz_3')) + .3, .002, .15), 50, 700)), .10, 'Boot stoesst an', .3, pruef=False)
+tro = []
+for n_, L_ in (('wassertropfen_1', (.22, 1.91, 4.69)), ('taxi_wassertropfen', (.21, 1.92, 3.98, 8.41, 10.4))):
+    for q in L_: x = k(n_)[int((q - .02)*SR):int((q + .2)*SR)]; tro.append(norm(rand(filt(x, 180, 4000), .002, .12)))
+for i, h in enumerate(ZT['haufen']):
+    for j in range(7): tr(h + .06 + j*.085 + .02*(j*7 % 3), tro[(i*3 + j) % len(tro)], (.055, .08, .12)[i]*(1 - .09*j), 'Blasen', (-.15, .1, 0)[i], .62 + .11*(j*5 % 4), pruef=j == 0)
+# ---- Taschenlampe, Herumfahren
+li = schn(a('LICHT')); tr(li + .03, st('lichtschalter_1', 0, .45, .001, .1), .30, 'Taschenlampe an'); tr(li + .03, norm(filt(st('schlag_tief', 0, 2.2, .001, 1.7), 30, 500)), .26, 'x', pruef=False); atf = filt(k('atem_frau'), 380, 3800); leg(at, ZT['dreh'] - .32, rand(atf[int(.05*SR):int(.62*SR)], .01, .15), .16); leg(fx, ZT['dreh'] + .08, norm(filt(st('stoff', .85, 1.7, .08, .25), 250, 5000)), .10)
+leg(at, e('K2', -1.0), rand(atf[int(1.45*SR):int(2.6*SR)], .1, .35), .05); leg(fx, a('D2', -.25), norm(filt(st('stoff', .1, .6, .05, .2), 300, 5000)), .06)
+# ---- nach der Stille: Licht wandert, Handy brummt, Wasser laeuft auf Holz
+stille = (e('D3', .10), e('D3', 2.10))
+leg(fx, schn(a('BAND')) + .05, norm(filt(st('stoff', .95, 1.5, .05, .25), 300, 5000)), .05); tr(schn(a('BAND', .82)) + .03, norm(filt(st('schlag_tief', 0, 1.4, .001, 1.1), 30, 420)), .17, 'x', pruef=False)
+leg(at, e('E6', -.35), rand(atf[int(3.15*SR):int(4.7*SR)], .05, .4), .06)
+vb = filt(k('handy_vibriert'), 60, 5000); tr(a('VIBR', .12), rand(vb[:int(1.3*SR)], .002, .06), .08, 'Handy brummt'); tr(a('VIBR', 1.55), rand(vb[int(1.0*SR):int(1.5*SR)], .002, .06), .04, 'x', pruef=False)
+la = a('LAMPE', -.10); ws = norm(filt(k('station4_wasser_schiesst'), 70, 1500)); x = np.concatenate([ws[int(.33*SR):int(6.4*SR)]]); n = min(len(x), int((a('E8') - la)*SR)); kurve = np.interp(np.arange(n)/SR + la, [la, la + .5, a('K4'), a('HOLGER'), a('HOLGER', 1.4), a('H0', -.1), a('H0'), a('E8')], [1, .7, .45, .6, .35, .2, .1, .03]); leg(fx, la, rand(x[:n]*kurve, .02, .3), .30, .15); EV.append([round(la + .05, 3), 'Wasser faellt schwer auf Holz'])
+fall = norm(hall(filt(st('koerper_faellt_2', 0, .9, .002, .5), 40, 800), .2, 1500, .2)); tr(la + .06, fall, .26, 'x', .15, .8, pruef=False)
+for j, t in enumerate(np.arange(a('HOLGER', .15), a('E8', .4), .37)): tr(t + .06*(j*5 % 3), tro[j % len(tro)], .07, 'x', .3*(j % 3 - 1), .55 + .1*(j % 3), pruef=False)
+hb = a('HOLGER', 2.66); pf = norm(filt(k('nadel_handy_pfuetze')[:int(1.2*SR)], 120, 5000)); tr(hb + .22, pf, .24, 'Mundwasser klatscht', 0, .8); leg(fx, hb - .1, norm(filt(st('stoff', 1.5, 2.1, .1, .2), 100, 1200)), .05)
+leg(at, a('HOLGER', .15), rand(filt(k('keuchen_frau'), 380, 4200)[int(4.55*SR):int(5.1*SR)], .02, .12), .08); leg(at, a('STARR', .1), rand(atf[int(.05*SR):int(.8*SR)], .02, .25), .15)
+for t in (w('E8', 5, .5), e('E8', .25), a('BAUCH', .9)): tr(t, tro[3], .06, 'x', 0, .5, pruef=False)
+# ---- Musik: ein tiefer Ton, nur an vier Stellen
+dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
+def flaeche(t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(dr, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .05), g)
+flaeche(.2, schn(a('K0')), [(.2, 0), (2.5, .8), (a('K0', -.8), 1), (a('K0', -.2), 0)], .012)
+flaeche(w('E2', 6), schn(a('STEG')), [(w('E2', 6), 0), (a('E3'), .6), (ZT['aus'], 1), (a('STEG', -.2), .4)], .013)
+flaeche(a('E5'), li, [(a('E5'), 0), (w('E5', 7), .8), (li, 1.5)], .015); flaeche(a('K2'), e('D3', -.35), [(a('K2'), 0), (a('D2'), .5), (a('D3'), 1.1), (e('D3', -.35), 0)], .012)
+flaeche(a('BAND', .1), a('BAUCH', 1.2), [(a('BAND', .1), 0), (a('E6'), .8), (a('VIBR'), .5), (a('LAMPE'), 1.4), (a('HOLGER', 1.4), 1.2), (a('STARR'), 1.3), (a('E8', 2), .9), (a('BAUCH', 1.1), 0)], .016)
+# ---- Stille: gar nichts
+i0, i1 = int(stille[0]*SR), int(stille[1]*SR); o = int(.08*SR); g = np.ones(N); g[i0:i1] = 0; g[i0 - o:i0] = np.linspace(1, 0, o); g[i1:i1 + o] = np.linspace(0, 1, o)
+for z in (fx, at, mus): z *= g[:, None]
+EV = [q for q in EV if not stille[0] < q[0] < stille[1]]
+# ---- Stimmen
+sp = np.zeros((N, 2)); lin = lambda t: np.interp(np.arange(N)/SR, [t - .02, t + .02], [0, 1]); drin = 1 - lin(m1)
+for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .05), ('holger', 1.12, 0)):
+    x = sf.read(f'{B}/spur_{n_}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 75 if n_ != 'holger' else 50)
+    if n_ in ('du', 'kommissarin'): y = hall(x, .32, 3000, .10)[:N]; x = y*drin + hall(x, .7, 1800, .035)[:N]*(1 - drin)
+    if n_ == 'erz': x = hall(x, .24, 3600, .05)[:N]
+    if n_ == 'holger': x = hall(x, .5, 1800, .16)[:N]
+    x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
+h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
+HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
+db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); jj = np.arange(N)/SR
+print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(HG[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Stille', [round(q, 2) for q in stille], f'{db(m[int((stille[0]+.3)*SR):int(stille[1]*SR)]):.0f} dB'); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))
