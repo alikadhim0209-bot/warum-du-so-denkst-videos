@@ -1,0 +1,2 @@
+# Kameraplan hund (Zeiten der Ersatzstimme)
+1 (0-8.6) torte: Teller, Hund, bruellender Mann. 2 (8.6-13.2) ermittelt: Lupe, Kamera hebt ab, Band ums Haus. 3 (13.2-21.8) fotos: drei Beweisfotos. 4 (21.8-45.9) garten: Polizei, Nachbarin, ganz nah ans Hundegesicht, hinauf zur Tuerkamera. 5 (45.9-52.5) nacht: Aufnahme der Tuerkamera. 6 (52.5-59) video: Handy, gleicher Blick wie der Hund, Umarmung. 7 (59-Ende) wache: Kuehlschrank mit Kette.

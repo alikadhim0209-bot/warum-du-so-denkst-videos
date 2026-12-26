@@ -1,0 +1,77 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lang",
+    "haarfarbe": "#3b2a4a",
+    "kleidung": "strickjacke",
+    "farbe": "#ff8a2a",
+    "hose": "#4a3f7a",
+    "innen": "#fff3d0",
+    "krawatte": null,
+    "fliege": null,
+    "bart": "schnauzer"
+   },
+   "polizist": {
+    "farbe": "#3f5f8a",
+    "hose": "#26304a"
+   },
+   "dreh": 80,
+   "haar": 6
+  }
+ },
+ "saetze": [
+  {
+   "text": "Die ganze Torte ist weg. Und der Hund guckt schuldig.",
+   "enno": "[shocked] Die GANZE Torte ist WEG! [suspiciously] Und der Hund guckt SCHULDIG."
+  },
+  {
+   "text": "„Du warst das!“, brüllt er. Der Hund macht sich ganz klein. Für den Mann ist das ein Geständnis.",
+   "enno": "[shouting] „DU warst das!“, [amused] brüllt er. [softly] Der Hund macht sich GANZ klein. [triumphantly] Für den Mann ist das ein GESTÄNDNIS!"
+  },
+  {
+   "text": "Also ermittelt er. Erst mit Lupe. Dann mit Absperrband, um das ganze Haus.",
+   "enno": "[determined] Also ERMITTELT er! Erst mit LUPE. [building excitement] Dann mit ABSPERRBAND, um das GANZE Haus!"
+  },
+  {
+   "text": "Er zeigt dem Hund Fotos. Die kaputte Vase: schuldiger Blick. Der platte Reifen: schuldiger Blick. Der Untergang der Titanic: sehr schuldiger Blick.",
+   "enno": "[conspiratorially] Er zeigt dem Hund FOTOS. Die kaputte VASE: schuldiger Blick. Der platte REIFEN: schuldiger Blick! [laughs] Der Untergang der TITANIC: SEHR schuldiger Blick!"
+  },
+  {
+   "text": "Bald steht die Polizei im Garten. „Hat er einen Anwalt?“ „Er hat alles gestanden!“",
+   "enno": "[excited] Bald steht die POLIZEI im Garten! [sternly] „Hat er einen ANWALT?“ [triumphantly] „Er hat ALLES gestanden!“"
+  },
+  {
+   "text": "Da kommt die alte Nachbarin dazu. Sie lächelt den Hund an. Und sofort wedelt er.",
+   "enno": "[calmly] Da kommt die alte Nachbarin dazu. [warmly] Sie LÄCHELT den Hund an. [delighted] Und SOFORT wedelt er."
+  },
+  {
+   "text": "„Jetzt schimpfen Sie mal“, sagt sie. Er schimpft. Und der Hund guckt wieder schuldig.",
+   "enno": "[mischievously] „Jetzt SCHIMPFEN Sie mal“, sagt sie. [angry] Er SCHIMPFT! [surprised] Und der Hund guckt WIEDER schuldig."
+  },
+  {
+   "text": "Denn dieser Blick heißt gar nicht: Ich war es. Er heißt: Du bist böse, bitte hör auf.",
+   "enno": "[softly] Denn dieser Blick heißt GAR nicht: ICH war es. [tenderly] Er heißt: DU bist böse, bitte hör auf."
+  },
+  {
+   "text": "„Und wer hat dann meine Torte?“ Sie zeigt auf die Kamera über der Tür.",
+   "enno": "[desperate] „Und WER hat dann meine TORTE?“ [suspenseful] Sie zeigt auf die KAMERA über der Tür."
+  },
+  {
+   "text": "Nachts um drei geht die Tür auf. Jemand kommt im Schlafanzug heraus. Die Augen zu. In der Hand eine Gabel.",
+   "enno": "[whispers] Nachts um DREI geht die Tür auf. Jemand kommt im SCHLAFANZUG heraus. Die Augen ZU. [stunned] In der Hand eine GABEL."
+  },
+  {
+   "text": "Er schaut sich das Video dreimal an. Dann guckt er den Hund an. Sehr schuldig.",
+   "enno": "[embarrassed] Er schaut sich das Video DREIMAL an. Dann guckt er den Hund an. [sheepishly] SEHR schuldig."
+  },
+  {
+   "text": "Der Hund verzeiht ihm sofort. Aber seitdem schläft er vor dem Kühlschrank.",
+   "enno": "[warmly] Der Hund verzeiht ihm SOFORT. [mischievously] Aber seitdem schläft er vor dem KÜHLSCHRANK!"
+  }
+ ]
+}
