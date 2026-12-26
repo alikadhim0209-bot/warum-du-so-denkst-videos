@@ -23,6 +23,12 @@ Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Sh
 - **Tags:** 10 bis 15, vom genauen Thema zum allgemeinen (Horrorgeschichte, Gruselgeschichte, Creepypasta deutsch, Dunkle Akte).
 - YouTube bekommt dafür einen eigenen Eintrag in Metricool, weil Beschreibung und Titelbild nur dort gelten.
 
+## Neue feste Regeln (Nutzer über die Videozentrale, 26.12., gehen älteren Anleitungen vor)
+- **Stimme belegen:** Vor jedem Einplanen prüfen, woher die Stimme kommt (Aufnahmen in `film/stimme/` bzw. `stimmen/` im privaten Repo). Ist ElevenLabs nicht belegt: nicht einplanen und nachfragen.
+- **Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten**, an sinnvollen Stellen, **jeder mit eigenem Aufhänger** in den ersten Sekunden. Bei uns sind das die Teile 1, 2, 3.
+- **Erster Kommentar** jedes Mal neu geschrieben, mit Bitte um Like, Teilen, Kommentar und Abo.
+- **Bestellungen aus der Videozentrale mit „zeigen“:** fertigen Film nur zeigen, nichts einplanen, bis der Nutzer Ja sagt.
+
 ## Gilt für alles
 - **Kein Video geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: fertig bauen, warten, bis der Nutzer nachgefüllt hat.
 - Kennzeichnung als KI-Inhalt überall einschalten, „nicht für Kinder“, öffentlich.

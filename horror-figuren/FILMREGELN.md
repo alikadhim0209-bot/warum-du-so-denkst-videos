@@ -170,3 +170,8 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Glas:** Hinter beschlagenem Glas keine Konturlinien, nur weiche Schatten.
 - **Untertitel:** liegen nie auf Augen oder Mund.
 - **Erzähltes sehen:** Was der Sprecher sagt (Wind, Klopfen, Aufhören, offene Tür), ist in genau diesem Moment zu sehen.
+
+## Dazu vom Nutzer (Videozentrale, 26.12.)
+- Haare glitzern nicht, Ohren sehen normal aus. Hände immer richtig, nie durch Gegenstände.
+- Alle sprechen mit Gefühl, jede Figur mit eigener Stimme.
+- Gesichter gezeichnet, mit schwarzen Linien und harten Schatten; dunkle Alltagsorte bei Nacht, trotzdem alles erkennbar.

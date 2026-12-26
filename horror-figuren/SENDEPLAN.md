@@ -72,3 +72,20 @@ Fundlisten in `pruefung/`.
 
 ## Für die Zusammenschnitte (7.1. und 13.1.)
 „Zimmer 13“ nur in der Fassung bb2a83c nehmen (Zweig claude/horrorfilm-hotel, echte Geräusche). Dort sind Musik, tiefe Akzente, Grundrauschen, Anstieg am Schluss und Besetztzeichen noch berechnet, bei „Der letzte Schaffner“ Streicher, Spieluhr, Gong und Telefontöne. Das vor dem Einbau durch ElevenLabs-Geräusche oder die Musik des Nutzers ersetzen (Regel: keine eigenen Geräusche).
+
+## Bestellung aus der Videozentrale, 26.12.: 7 kurze Filme und 1 langer
+Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus diesem Plan, deren Bücher und Stimmen schon fertig sind. **Nur zeigen, nicht einplanen, bis der Nutzer Ja sagt.** Höchstens 4 gleichzeitig.
+| Reihenfolge | Film | Zweig |
+|---|---|---|
+| lang, Gruppe 1 | Kamera neun (`nachtwache`) | claude/langfilm-nachtwache |
+| kurz 1, Gruppe 1 | Das vierte Date (`blinddate`) | claude/kurz-blinddate |
+| kurz 2, Gruppe 1 | Die Besichtigung (`besichtigung`) | claude/kurz-besichtigung |
+| kurz 3, Gruppe 1 | Er hat meine Schuhe (`unterbett`) | claude/kurz-unterbett |
+| kurz 4, Gruppe 2 | Wenn der Regen über dir verstummt (`dachluke`) | claude/kurz-dachluke |
+| kurz 5, Gruppe 2 | Der Schacht hinter deinem Haus (`schacht`) | claude/kurz-schacht |
+| kurz 6, Gruppe 2 | Dein Mann teilt seinen Standort (`standort`) | claude/kurz-standort |
+| kurz 7, Gruppe 2 | Menge: null (`menge`) | claude/kurz-menge |
+
+„An beiden Türen“ (`familienwort`) ist nicht dabei: zwei gleiche Personen an zwei Türen und ein geheimes Wort, das ähnelt stark der Reihe „Papa, warum siehst du so aus?“ (21. bis 23.12. online). Vor dem Bau entscheiden.
+
+**Entwurf „Zwei Männer klopfen …“ (id 475679346, 20.12.) nicht einplanen:** frühere Fassung derselben Papa-Geschichte, endet mitten in der Handlung; die Reihe ist seit 23.12. ganz online.
