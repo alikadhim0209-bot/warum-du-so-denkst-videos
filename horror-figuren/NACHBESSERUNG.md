@@ -52,3 +52,5 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 **Die Besichtigung**: Es gilt die Fassung mit vier Schlägen (Ton 4f6eb27a) plus Bild c9c8f761 plus Hautton 1:04 und 0:07, pinke Fläche 1:13.
 **Wenn der Regen über dir verstummt** (c4ca081d angesehen): Kombi, Wohnmobil, Krüger, Büro gut. Zurückgegeben: Hände auf der Decke, Schreckton an drei Stellen (43,3 s, ca. 1:36, Schluss), härterer Schluss, Standbilder 24,8 und 32,5 s, Hautton 23:09 gegen 3:12, Texte. Im Sendeplan steht bis dahin die alte Fassung (Mi 6.1., 16 Uhr).
 **Das vierte Date** (f1e3a6c geprüft): Bild, Hände, Flasche und Ende abgenommen. Offen nur Schreckton (ca. 1:18,6, 1:38,9, 1:40,8) und Viktors dunkles Kinn bei 1:36. Danach tauschen (Di 5.1., 22 Uhr, auch neue Titelbilder und Texte).
+**Der Schacht** (a9f8192f): FERTIG und abgenommen (Ton 83,80/96,93/101,44 s bestanden, Hände, Hautton, Rutschen, Kauen und Schlucken am Ende). Ali gezeigt am 26.12. abends. Austausch (Mi 6.1., 22 Uhr, id 486751241, neue Titelbilder und Texte) erst nach seinem Ja.
+**Regel 26.12.:** kein Austausch ohne Ja, gilt auch für Besichtigung, Das vierte Date, Dachluke.
