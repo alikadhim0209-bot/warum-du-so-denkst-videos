@@ -69,7 +69,7 @@ MUND.laecheln = { linie: [[-34, 52], [-16, 44], [6, 42], [28, 47], [40, 56]] };
 for (const m of Object.values(MUND)) for (const k of ['o', 'u', 'linie']) if (m[k]) m[k] = m[k].map(([a, b, e]) => [a * 0.88, b, e]);
 const GES = {
   standard: { mund: 'laecheln', auge: 'kreis', zorn: 0.25, hoch: 0, pupille: 1 }, neutral: { mund: 'zu', auge: 'kreis', zorn: 0, hoch: 0, pupille: 1 },
-  ernst: { mund: 'ernst', auge: 'kreis', zorn: 0.75, hoch: -0.3, pupille: 1 }, wut: { mund: 'wut', auge: 'kreis', zorn: 1.25, hoch: -0.4, pupille: 0.85 },
+  ernst: { mund: 'ernst', auge: 'kreis', zorn: 0.35, hoch: -0.1, pupille: 1 }, wut: { mund: 'wut', auge: 'kreis', zorn: 1.25, hoch: -0.4, pupille: 0.85 },
   traurig: { mund: 'traurig', auge: 'kreis', zorn: -1, hoch: 0.3, pupille: 1.1, traenen: 1 }, schreck: { mund: 'schreck', auge: 'weit', zorn: -0.4, hoch: 1, pupille: 0.55 },
   lachen: { mund: 'lachen', auge: 'bogen', zorn: 0, hoch: 0.7, pupille: 1 }, hohn: { mund: 'grinsen', auge: 'kreis', zorn: 0.6, hoch: 0.15, pupille: 1 },
   laecheln_traenen: { mund: 'laecheln', auge: 'kreis', zorn: -0.8, hoch: 0.55, pupille: 1.15, traenen: 0.5 },
@@ -326,7 +326,7 @@ export function erstelleAce(stil, { x = 540, y = 230, massstab = 1, ketten = fal
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.6 });
     T.clip(r, kurve(g([[cx - 30, cy + 40, 1], [cx + 30, cy + 40, 1], [cx + 27, cy + 17], [cx, cy + 20], [cx - 27, cy + 17]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 13, py = cy + Z.blick[1] * 13, pr = 8.6 * Z.pupille;
+    const px = cx + Z.blick[0] * 13, pr = 8.6 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, oL) - (zorn > 0 ? zorn * (7 + 9 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy + Z.blick[1] * 13, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.06)), TINTE); T.clip(r, g(ellipse(px - pr * 0.32, py + pr * 0.36, pr * 0.27, pr * 0.27)), 0xffffff);
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 7, TINTE, { a: 0.3, e: 0.3 });             // kräftiger Lidstrich
     if (Z.traenen > 0) {
@@ -506,7 +506,7 @@ export const POSEN = {
   dazwischen(fig, Z, K) {                                               // wirft sich mit weit ausgebreiteten Armen schützend dazwischen: breiter Ausfallschritt, Brust vor
     K.becken.position.set(0, 726, 0); K.becken.rotation.z = -0.03; K.bauch.rotation.z = 0.04; K.brust.rotation.z = 0.06; K.hals.rotation.z = -0.05; K.kopf.rotation.z = 0.04;
     fig.stelle('L', [215, 70]).stelle('R', [-200, 70]); Z.bein = { L: 1, R: 0 };
-    fig.greife('L', [380, 1090], 1.45, { knick: -1 }); fig.greife('R', [-380, 1090], -1.45, { knick: 1 }); sanft(K, 'L'); sanft(K, 'R');
+    fig.greife('L', [590, 1120], 1.5, { knick: -1 }); fig.greife('R', [-590, 1120], -1.5, { knick: 1 }); sanft(K, 'L'); sanft(K, 'R');
     Z.hand = { L: 'offen', R: 'offen' }; Z.arm = { L: 'vor', R: 'vor' };
   },
   sinken(fig, Z, K) {                                                   // sackt nach vorn zusammen: Knie geben nach, Oberkörper und Kopf sinken, Arme hängen schwer

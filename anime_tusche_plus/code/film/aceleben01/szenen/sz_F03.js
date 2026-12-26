@@ -15,7 +15,7 @@ export const szene = {
   id: 'F03', von: 81, bis: 85, ut: 'auto', stark: ['Schuld', 'fest', 'Gefühl', 'nicht', 'Vaters'], ein: { art: 'klinge' },
   baue(b) {
     const ort = legeOrt(b, baueWbDeck, { teil: 'deck', zeit: 'morgen', halbmast: true }), BO = ort.boden, AX = 330, WX = 800;
-    const crew = deckCrew(b, ort, { anzahl: 4, art: 'still' });
+    const crew = deckCrew(b, ort, { anzahl: 4, art: 'still', plaetze: [[45, BO + 36], [600, BO + 44], [-235, BO + 52], [1080, BO + 54]] });
     const ace = figur(b, erstelleAce, { x: AX, y: BO - 20, massstab: 0.45, ebene: 62, name: 'ace' }), wb = figur(b, erstelleWhitebeard, { x: WX, y: BO - 6, massstab: 0.45 * WBF, ebene: 64, name: 'whitebeard' });
     const sack = ding(b, erstelleRucksack, { massstab: 0.42, ebene: 66, punkt: 'griff' });
     const t1 = satz(81).start, tAlso = wort(81, 'also'), tSch = wort(81, 'deine'), tW = satz(82).start, tL = satz(83).start, tSl = wort(83, 'schlechtes'), tDu = satz(84).start, tNi = wort(84, 'nicht'), tEr = satz(85).start, tMei = wort(85, 'meines'), tE = satz(86).start;

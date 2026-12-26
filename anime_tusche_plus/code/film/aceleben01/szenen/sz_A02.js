@@ -119,8 +119,8 @@ export const szene = {
 
         // ---------------------------------------------------------------- Kamera, Untertitel
         kam(b, t, E, e === 'roger' ? {} : { ort });
-        // Detail der Faust: fester Ausschnitt ohne Kopf-Schutz (der Schattenriss von hinten hat kein Gesicht; der Kopf liegt ganz über dem Bildrand)
-        if (e === 'faeuste') b.schaue(pF[0] + 1.2 * Math.sin(t * 0.63 + 1), pF[1] - 8 + Math.sin(t * 0.81 + 2), 5, 0);
+        // Detail der Faust: fester Ausschnitt: Kopf und geballte Fäuste sind zusammen im Bild (nie ohne Kopf)
+        if (e === 'faeuste') { const zF = Math.min(5, 1920 / (3.1 * Math.abs(kS[1] - pF[1]))); b.schaue((kS[0] + pF[0]) / 2 + 1.2 * Math.sin(t * 0.63 + 1), (kS[1] + pF[1]) / 2 - 10 + Math.sin(t * 0.81 + 2), zF * (1 + 0.05 * weich(t, tBist, tDein)), 0); }
         autoUt(b, [sil, ace], { reihe: e === 'faden' || e === 'faeuste' || e === 'ende' ? ['oben', 'unten', 'mitte'] : ['unten', 'mitte', 'oben'] });
 
         // ---------------------------------------------------------------- Rogers Wolkenschatten (nach der Kamera: er steht fest im Bild)

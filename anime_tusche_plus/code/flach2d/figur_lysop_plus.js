@@ -392,7 +392,7 @@ export function erstelleLysop(stil, { x = 540, y = 230, massstab = 1 } = {}) {
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.4 });
     T.clip(r, kurve(g([[cx - 26, cy + 38, 1], [cx + 26, cy + 38, 1], [cx + 23, cy + 15], [cx, cy + 18], [cx - 23, cy + 15]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 10, py = cy + Z.blick[1] * 12, pr = 7.8 * Z.pupille;
+    const px = cx + Z.blick[0] * 10, pr = 7.8 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, off) - (zorn > 0 ? zorn * (8 + 10 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy + Z.blick[1] * 12, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.08)), TINTE); T.clip(r, g(ellipse(px - pr * 0.32, py + pr * 0.36, pr * 0.27, pr * 0.27)), 0xffffff);
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 6.5, TINTE, { a: 0.3, e: 0.3 });           // kräftiger Lidstrich
     for (const a of [0.42, 0.85, 1.25]) {                                                              // drei Wimpern außen oben

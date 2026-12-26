@@ -123,7 +123,7 @@ export const szene = {
       if (wach) {
         const k = weich(t, tWach + 0.35, tWach + 1.25), auf = weich(t, tWach + 0.05, tWach + 0.3);
         ruhe(ace, t, { seed: 6, x: A.liege_fuss[0], y: A.liege_fuss[1], staerke: 0.35 });
-        liegen(ace, 1, { richtung: 1 }); aufsetzen(t, k);
+        liegen(ace, 1, { richtung: 1, natur: 0 }); aufsetzen(t, k);
         const hk = weich(t, tFess - 0.2, tFess + 0.15);
         if (k > 0) {
           armZu(ace, 'L', ander('L', 150, -345), 0.6, k * (1 - hk), { knick: 1 }); armZu(ace, 'R', ander('R', 70, -330), null, k * (1 - hk), { knick: -1 });

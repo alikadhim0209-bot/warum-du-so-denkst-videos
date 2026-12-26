@@ -331,7 +331,7 @@ export function erstelleSabo(stil, { x = 540, y = 230, massstab = 1, ketten = fa
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.6 });
     T.clip(r, kurve(g([[cx - 30, cy + 40, 1], [cx + 30, cy + 40, 1], [cx + 27, cy + 17], [cx, cy + 20], [cx - 27, cy + 17]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 13, py = cy + Z.blick[1] * 13, pr = 8.6 * Z.pupille;
+    const px = cx + Z.blick[0] * 13, pr = 8.6 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, oL) - (zorn > 0 ? zorn * (7 + 9 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy + Z.blick[1] * 13, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.06)), TINTE); T.clip(r, g(ellipse(px - pr * 0.32, py + pr * 0.36, pr * 0.27, pr * 0.27)), 0xffffff);
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 7, TINTE, { a: 0.3, e: 0.3 });             // kräftiger Lidstrich
     if (Z.traenen > 0) {

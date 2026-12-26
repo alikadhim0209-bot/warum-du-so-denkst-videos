@@ -224,10 +224,9 @@ export const szene = {
           if (!f.liegt) {                                                    // fliegt: Arme rudern, Körper kippt in die Waagrechte
             for (const [X, s] of [['L', 1], ['R', -1]]) { K['oberarm_' + X].rotation.z += s * (1.9 + 0.3 * Math.sin((t - tTreff) * 24 + s + i)); K['unterarm_' + X].rotation.z += s * 0.45; Z.hand[X] = 'offen'; K['oberschenkel_' + X].rotation.z += s * 0.16 + 0.12 * Math.sin((t - tTreff) * 20 + s * 2 + i); }
             gefuehl(m, 'schreck'); Z.mundAuf = 0.7;
-            liegen(m, ease(f.k), { richtung: f.r });
-          } else {                                                           // liegt flach, Beine in Körperrichtung, Arme auf ihrer Seite
-            liegen(m, 1, { richtung: f.r });
-            { const M = masse(m); for (const [X, sx] of [['L', 1], ['R', -1]]) armZu(m, X, [sx * (Math.abs(M.schulter[X][0]) + (12 + 5 * i) * M.f), M.schulter[X][1] - (M.OA + M.UA) * (0.985 - 0.01 * i)], 0, 1, { knick: sx }); }   // Arme eng am Körper, jede Hand auf ihrer Seite
+            liegen(m, ease(f.k), { richtung: f.r, natur: [1, 0.72, 0.88][i] });
+          } else {                                                           // liegt locker: ein Knie angewinkelt, eine Hand auf dem Bauch
+            liegen(m, 1, { richtung: f.r, natur: [1, 0.72, 0.88][i] });
             Z.hand.L = Z.hand.R = 'locker';
             gefuehl(m, 'traurig'); Z.mundAuf = 0; m.lider?.(0.04); Z.blick = [0, 0];                    // benommen: Augen zu, Mund zu. Keine Wunde.
             const mm = Math.abs(m.wurzel.scale.y);

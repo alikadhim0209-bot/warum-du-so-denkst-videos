@@ -58,7 +58,7 @@ export const szene = {
       ruhe(marco, t, { seed: 5, x: MX, y: kiste.fussY, staerke: 0.5 }); pose(marco, 1, 'hocken', { fuesse: false }); gefuehl(marco, 'laecheln');
       marco.zustand.hand.L = 'locker';
       const reicht = weich(t, tMarco - 0.35, tMarco + 0.2) * (1 - weich(t, tWarum + 0.45, tWarum + 0.9));
-      const ml = punktWelt(marco, 'oberarm_L'), ar = punktWelt(ace, 'oberarm_R'), gibt = [ml[0] + 128, ml[1] - 118], hat = [ar[0] - 40, ar[1] - 162];   // Übergabe zwischen beiden · danach vor Aces rechter Seite über dem Knie
+      const ml = punktWelt(marco, 'oberarm_L'), ar = punktWelt(ace, 'oberarm_R'), gibt = [ml[0] + 128, ml[1] - 118], hat = [ar[0] + 6, ar[1] - 128];   // Übergabe zwischen beiden · danach vor Aces rechter Seite über dem Knie
       if (reicht > 0) { greifen(marco, 'L', gibt, reicht, { handWinkel: 1.5, knick: -1, hand: 'offen' }); if (reicht > 0.4) { marco.zustand.arm.L = 'vor'; } }
       if (t >= t66 - 0.2) rede(marco, t, 66, { geste: false, seed: 4 });
 

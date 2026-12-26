@@ -349,7 +349,7 @@ export function erstelleRuffyKindBerg(stil, { x = 540, y = 230, massstab = 1, na
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.6 });
     T.clip(r, kurve(g([[cx - 33, cy + 44, 1], [cx + 33, cy + 44, 1], [cx + 30, cy + 19], [cx, cy + 23], [cx - 30, cy + 19]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 14, py = cy + Z.blick[1] * 14, pr = 9.8 * Z.pupille;
+    const px = cx + Z.blick[0] * 14, pr = 9.8 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, off) - (zorn > 0 ? zorn * (9 + 11 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy + Z.blick[1] * 14, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.06)), TINTE); T.clip(r, g(ellipse(px - pr * 0.32, py + pr * 0.36, pr * 0.3, pr * 0.3)), 0xffffff);
     if (Z.traenen > 0) T.clip(r, kurve(g([[cx - 30, cy - 34, 1], [cx + 30, cy - 34, 1], [cx + 26, cy - 17], [cx, cy - 13], [cx - 26, cy - 17]])), F.traene);   // Tränen stehen im Auge
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 7, TINTE, { a: 0.3, e: 0.3 });             // kräftiger Lidstrich

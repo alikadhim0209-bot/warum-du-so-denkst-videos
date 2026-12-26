@@ -192,10 +192,10 @@ export function pose(fig, k, name, opt) { return k > 0 ? mitGewicht(fig, k, () =
  * hoch = sichtbarer Anteil der Oberschenkel (1 aufrecht, 0,75 Gesäß Richtung Fersen). k = 0…1. Nach ruhe(), vor fertig().
  * Für ein Knie am Boden (ein Fuß steht vorn): knien(fig, k, { bein: 'L' }) aus bewegung_plus.js.
  */
-export function knieSitz(fig, k = 1, { hoch = 0.85, weit = 66, fuss = [104, 44], knieY = -30 } = {}) {
+export function knieSitz(fig, k = 1, { hoch = 0.85, weit = 84, fuss = [56, 50], knieY = -30 } = {}) {
   return mitGewicht(fig, k, () => {
     const M = masse(fig), K = fig.knochen, f = M.f, ky = knieY * f;
-    K.becken.position.x = M.becken[0]; K.becken.position.y = ky + hoch * M.OS + (M.becken[1] - M.hueft.L[1]); K.becken.rotation.z = 0;
+    K.becken.position.x = M.becken[0]; K.becken.position.y = ky + 0.86 * hoch * M.OS + (M.becken[1] - M.hueft.L[1]); K.becken.rotation.z = 0;
     for (const [X, q] of [['L', 1], ['R', -1]]) { const knie = [q * weit * f, ky]; setzeBein(fig, X, knie, [knie[0] + q * fuss[0] * f, ky + fuss[1] * f], q * 0.8); }
     if (fig.zustand && 'knien' in fig.zustand) fig.zustand.knien = 0;
   }, { fuesse: false });

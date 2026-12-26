@@ -313,10 +313,10 @@ export function erstelleAceHut(stil, o = {}) {
  * Knien von vorn, klar lesbar: Knie vorn am Boden, Oberschenkel senkrecht (hoch = sichtbarer Anteil: 1 aufrecht, 0,75 Gesäß Richtung Fersen),
  * Unterschenkel liegen verkürzt nach hinten-außen flach am Boden, Füße/Stiefel hinter den Knien sichtbar. k = 0…1 (mit Gewicht aus der bisherigen Haltung).
  */
-export function knieSitz(fig, k = 1, { hoch = 0.85, weit = 66, fuss = [104, 44], knieY = -30 } = {}) {
+export function knieSitz(fig, k = 1, { hoch = 0.85, weit = 84, fuss = [56, 50], knieY = -30 } = {}) {
   return mitGewicht(fig, k, () => {
     const M = masse(fig), K = fig.knochen, f = M.f, ky = knieY * f;
-    K.becken.position.x = M.becken[0]; K.becken.position.y = ky + hoch * M.OS + (M.becken[1] - M.hueft.L[1]); K.becken.rotation.z = 0;
+    K.becken.position.x = M.becken[0]; K.becken.position.y = ky + 0.86 * hoch * M.OS + (M.becken[1] - M.hueft.L[1]); K.becken.rotation.z = 0;
     for (const [X, q] of [['L', 1], ['R', -1]]) { const knie = [q * weit * f, ky]; setzeBein(fig, X, knie, [knie[0] + q * fuss[0] * f, ky + fuss[1] * f], q * 0.8); }
     if (fig.zustand && 'knien' in fig.zustand) fig.zustand.knien = 0;
   }, { fuesse: false });

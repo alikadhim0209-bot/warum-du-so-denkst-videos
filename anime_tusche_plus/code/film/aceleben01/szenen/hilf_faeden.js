@@ -144,7 +144,7 @@ export function handAufsicht(b, { boden = 'deck', haut: hf = 0xf2c79a, kamera = 
   // Hand: Unterarm von unten, Handfläche, 4 Finger (je 3 Glieder) nach oben, Daumen links (2 Glieder)
   const hs = new THREE.Color(hf).multiplyScalar(0.8).getHex(), hh = new THREE.Color(hf).lerp(new THREE.Color(0xffffff), 0.25).getHex();
   const wurzel = new THREE.Object3D(); hand.add(wurzel); wurzel.position.set(cx, cy, 0);
-  wurzel.add(form(st, chaikin([[-150, -1300], [150, -1300], [168, -420], [-168, -420]], 1), hf, { ordnung: 0 }));                                   // Unterarm
+  wurzel.add(form(st, chaikin([[-176, -1300], [176, -1300], [170, -760], [168, -520], [172, -400], [178, -300], [-178, -300], [-172, -400], [-168, -520], [-170, -760]], 2), hf, { ordnung: 0 }));                                   // Unterarm
   wurzel.add(form(st, chaikin([[-250, -330], [-282, -40], [-262, 210], [-150, 300], [60, 318], [236, 270], [282, 60], [262, -250], [170, -420], [-170, -420]], 3), hf, { ordnung: 2 }));   // Handfläche
   wurzel.add(flaeche(st, chaikin([[-200, -300], [-120, -190], [-150, -40], [-236, 20], [-262, -120]], 2), hh, { ordnung: 3, alpha: 0.5 }));          // Daumenballen
   for (const q of [[[-200, 120], [-40, 60], [150, 110]], [[-190, -40], [-20, -110], [210, -60]], [[-110, -330], [-60, -160], [-150, 20]]]) wurzel.add(flaeche(st, chaikin([...q, ...q.slice().reverse().map(([x, y]) => [x, y - 7])], 2), hs, { ordnung: 4 }));   // Handlinien

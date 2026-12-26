@@ -43,7 +43,8 @@ export const szene = {
       const reicht = weich(t, tAn - 0.15, tAn + 0.35) * (1 - weich(t, tN + 0.3, tN + 0.9)), dk = weich(t, tU - 0.1, tU + 0.8), steht = t > tSe - 0.02;
       ruhe(bb, t, { seed: 7, x: A.sitz[0], y: A.sitz[1], staerke: steht ? 1 : 0.4 });
       if (!steht) { mitGewicht(bb, 1, () => bb.pose('sitzen'), { fuesse: false }); if (reicht > 0) mitGewicht(bb, reicht, () => bb.pose('sitzen_reichen'), { fuesse: false }); }
-      gefuehl(bb, n === 'gesicht' || n === 'hand' ? 'lachen' : 'hohn'); if (n === 'gesicht') bb.zustand.wackel = Math.sin(t * 14) * 0.6;
+      gefuehl(bb, n === 'gesicht' || n === 'hand' ? 'boese_lachen' : 'boese');   // Alis Regel: Böse sehen böse aus
+      if (n === 'gesicht') bb.zustand.wackel = Math.sin(t * 14) * 0.6;
       bb.zustand.dunkel = steht ? 1 : dk * 0.9; bb.zustand.dunkelHand = steht ? 'beide' : 'R'; bb.zustand.dunkelT = t; schauZu(bb, kopfPunkt(ace), 0.5);
       if (steht) { armZu(bb, 'R', [-560, 1250], -1.0, 1); armZu(bb, 'L', [560, 1250], 1.0, 1); bb.zustand.hand = { L: 'offen', R: 'offen' }; bb.zustand.arm = { L: 'vor', R: 'vor' }; }
       // Ace

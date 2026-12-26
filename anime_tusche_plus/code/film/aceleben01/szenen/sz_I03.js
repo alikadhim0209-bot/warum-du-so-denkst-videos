@@ -1,17 +1,18 @@
 // sz_I03.js – Szene I03 (Sätze 123–127): Ruffy kniet und sucht den Zettel, Akainu holt aus, Ace stellt sich dazwischen, fällt Ruffy in die Arme, der Zettel verbrennt.
-// BAUPLAN Abschnitt 5. Ruhig und würdig: kein Treffer im Bild, keine Wunde, kein Blut. Der Moment selbst ist nur Licht: der Glutschein hinter Ace wächst, dann ein Schnitt.
+// BAUPLAN Abschnitt 5. Der Glutschein hinter Ace wächst, beim Treffer spritzt Blut, dann ein Schnitt. Danach sieht man Blut an Aces Brust und am Boden (hilf_umarmung_ace.js).
 import { erstelleRuffy17x } from '/flach2d/figur_ruffy17x_plus.js';
 import { erstelleAce } from '/flach2d/figur_ace_plus.js';
 import { erstelleAdmiral } from '/flach2d/figur_admiral_plus.js';
 import { baue as baueMarine } from '../orte/marineford.js';
-import { form } from '../motor/effekte2d.js';
+import { form, blut } from '../motor/effekte2d.js';
 import { satz, wort, weich, anteil, klemme, mische, ease } from '../motor/zeit.js';
-import { ruhe, rennen, schauZu, greifen, gefuehl, erschrecken, mitGewicht, posenFolge, fertig, kopfPunkt, handPunkt } from '../motor/bewegung_plus.js';
+import { ruhe, rennen, schauZu, greifen, gefuehl, erschrecken, mitGewicht, posenFolge, fertig, kopfPunkt, handPunkt, punktWelt } from '../motor/bewegung_plus.js';
 import { legeOrt, figur, gruppe, autoUt } from './hilf_plus.js';
 import { einstellungen, zeig, zeigeOrt, fange } from './hilf_ace.js';
 import { handAufsicht } from './hilf_faeden.js';
 import { glut, flocken, schattenFigur, LAVA_HELL, glutSchein, schleier, rauchWolken, knieSitz, lavaFaust } from './hilf_IJ_ace.js';
 import { umarmung } from './hilf_umarmung_ace.js';
+import { blutFleck } from './hilf_blut_ace.js';
 
 export const szene = {
   id: 'I03', von: 123, bis: 127, ut: 'auto', utGruppe: { 'Du stellst': 'unten' }, stark: ['Knie', 'Akainu', 'dazwischen', 'Versprechen', 'Arme', 'Asche'], ein: { art: 'zoomPunkt', punkt: [540, 960] },
@@ -30,6 +31,8 @@ export const szene = {
     const t1 = satz(123).start, tSucht = wort(123, 'sucht'), tAk = satz(124).start, tHolt = wort(124, 'holt'), tAuf = wort(124, 'auf'), tDu = satz(125).start, tDaz = wort(125, 'dazwischen');
     const tVer = wort(126, 'Versprechen'), tNicht = wort(126, 'nicht'), tFall = satz(127).start, tZett = wort(127, 'und'), tAsche = wort(127, 'Asche'), tE = satz(128).start;
     const ZP = [RX + 96, RY + 4], hAk = akainu.hoehePx ?? 900, aSk = akainu.wurzel.scale.y;
+    const BL = [0.35, 1.2, 2.0, 2.8].map((w, i) => blut(b, { x: AX, y: AY + 400, t0: tFall - 0.3, winkel: w, anzahl: 7, seed: 41 + i, groesse: 5.5, dauer: 0.6, ebene: 73 }));
+    const fleckA = blutFleck(b, { ebene: 63.9, seed: 6, laeufe: 3 });                    // der Treffer: Blut auf der Brust
     const E = einstellungen('I03', [
       [t1, 'knie'], [tSucht, 'zettel'], [tAk, 'akainu'], [tAuf, 'ruffy'], [tDu, 'sprung', { weit: true }], [tDaz, 'davor'], [tVer, 'gesicht'], [tFall, 'fall'], [tZett, 'asche'],
     ], tE);
@@ -37,7 +40,7 @@ export const szene = {
       const e = E.bei(t), n = e.name, hand = n === 'asche', arme = n === 'fall';
       ha.zeige(hand); zeigeOrt(ort, !hand); um.zeig(arme);
       zeig(ruffy, !hand && !arme && ['knie', 'zettel', 'ruffy', 'sprung'].includes(n)); zeig(akainu, ['akainu', 'sprung', 'davor', 'gesicht'].includes(n)); zeig(ace, ['sprung', 'davor', 'gesicht'].includes(n));
-      zettel.visible = !hand && !arme && ruffy.wurzel.visible;
+      fleckA.gruppe.visible = false; zettel.visible = !hand && !arme && ruffy.wurzel.visible; for (const q of BL) { q.zeichne(t); q.gruppe.visible = n === 'gesicht'; }
       if (hand) {                                                          // der Zettel verbrennt in Ruffys Hand
         for (const q of [dunkel, schein, rauchH, rauchV, licht, funken, asche, lf]) q.gruppe.visible = false;
         ha.r.zeichne(t - tZett, klemme(anteil(t, tZett + 0.15, tAsche + 0.7))); b.schaue(540, 940, 1.12, 0); autoUt(b, [], { reihe: ['oben', 'unten'] });
@@ -71,6 +74,7 @@ export const szene = {
         ruhe(ace, t, { seed: 5, x: mische(RX + 190, AX, s), y: mische(AY - 40, AY, s), blick: false });
         mitGewicht(ace, weich(t, tDaz - 0.28, tDaz + 0.05), () => ace.pose('dazwischen'), { fuesse: false });
         gefuehl(ace, 'ernst'); ace.zustand.blick = [0, -0.15]; ace.zustand.lid = mische(0.92, 0.06, weich(t, tNicht + 0.05, tNicht + 0.5));   // er schließt ruhig die Augen
+        if (t > tFall - 0.32) { gefuehl(ace, 'schreck'); ace.zustand.lid = 1; ace.wurzel.position.x -= 14 * weich(t, tFall - 0.32, tFall - 0.2); }   // der Treffer
       }
       // ---- Licht: die Glut hinter Ace wächst
       const wachs = weich(t, tVer, tFall);
@@ -82,6 +86,7 @@ export const szene = {
       funken.zeichne(t, tAk, [nah ? AX : KX, BO + 200], { dauer: 1.8, breit: 700, hoch: 900, dauerhaft: true }); funken.gruppe.visible = !['knie', 'zettel'].includes(n);
       asche.zeichne(t, t1 - 1, [(RX + KX) / 2, BO + 350], { dauer: 14, weite: 900, hoch: 700 });
       fertig(ruffy); fertig(akainu); fertig(ace);
+      if (n === 'gesicht') fleckA.zeichne(punktWelt(ace, 'brust', [4, 60]), 0, 0.62, weich(t, tFall - 0.32, tFall + 0.5) * 0.9);
       schattenFigur(akainu, 0.55 * la, { hell: LAVA_HELL }); schattenFigur(ace, nah ? 0.12 : 0);
       zettel.position.set(ZP[0], ZP[1], 0); zettel.rotation.z = 0.2;
       const hP = handPunkt(akainu, 'R'); lf.zeichne(t, [hP[0], hP[1] + 20], akainu.wurzel.visible && !nah ? la * (0.4 + 0.4 * hol) : 0, 0.55 + 0.4 * hol);

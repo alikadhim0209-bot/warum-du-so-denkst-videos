@@ -89,7 +89,7 @@ export const szene = {
       // ---------- Rouge im Bett (Kopf links, flach, die Decke verdeckt Hüfte und Beine)
       const tot = weich(t, tUnd, tSinkt1);                                                  // der Atem wird still
       ruhe(rougeB, t, { seed: 4, x: A.bett_fuss[0], y: A.bett_fuss[1], staerke: 0.3 * (1 - 0.85 * tot) });
-      liegen(rougeB, 1, { richtung: -1 });
+      liegen(rougeB, 1, { richtung: -1, natur: 0 });
       rougeB.imBett(weich(t, tSinkt0, tSinkt1));                                            // 0 = Hand leicht gehoben, 1 = liegt offen auf dem Deckenrand
       gefuehl(rougeB, 'neutral');
       const ZB = rougeB.zustand;

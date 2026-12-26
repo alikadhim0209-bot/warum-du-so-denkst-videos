@@ -326,7 +326,7 @@ export function erstelleSanji(stil, { x = 540, y = 230, massstab = 1, rauch = tr
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.6 });
     T.clip(r, kurve(g([[cx - 32, cy + 40, 1], [cx + 32, cy + 40, 1], [cx + 28, cy + 9], [cx, cy + 12], [cx - 28, cy + 9]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 12, py = cy - 1 + Z.blick[1] * 9, pr = 8.2 * Z.pupille;
+    const px = cx + Z.blick[0] * 12, pr = 8.2 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, off) - (zorn > 0 ? zorn * (6 + 8 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy - 1 + Z.blick[1] * 9, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.06)), TINTE); T.clip(r, g(ellipse(px - pr * 0.32, py + pr * 0.36, pr * 0.27, pr * 0.27)), 0xffffff);
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 7, TINTE, { a: 0.3, e: 0.3 });             // kräftiger Lidstrich
     T.linie(g([[cx - 20, cy - ry - 3], [cx - 4, cy - ry - 6], [cx + 12, cy - ry - 4]]), 2.2, F.hautL); // Unterlid

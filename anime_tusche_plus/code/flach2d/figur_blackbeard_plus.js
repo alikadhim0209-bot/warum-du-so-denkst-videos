@@ -91,6 +91,8 @@ const MUND = {
   zu: { linie: [[-44, 60], [-20, 54], [8, 53], [40, 58]] },
   ernst: { linie: [[-38, 54], [0, 57], [38, 53]] },
   gier: { linie: [[-30, 56], [0, 55], [30, 57]] },
+  boese: { mund: 'hohn', auge: 'kreis', zorn: 1, hoch: -0.6, pupille: 0.5, schatten: 1 },
+  boese_lachen: { mund: 'lachen', auge: 'kreis', zorn: 1.1, hoch: -0.6, pupille: 0.45, schatten: 1 },
   hohn: { o: [[-64, 62, 1], [-36, 55], [0, 55], [40, 65], [80, 92, 1]], u: [[66, 62], [36, 37], [0, 27], [-34, 29], [-56, 43]], zahn: 'ganz', falten: 1 },
   wut: { o: [[-60, 51, 1], [-30, 61], [0, 62], [30, 61], [60, 51, 1]], u: [[64, 25, 1], [30, 19], [0, 18], [-30, 19], [-64, 25, 1]], zahn: 'ganz' },
   traurig: { linie: [[-38, 48], [-13, 56], [13, 56], [38, 48]] },
@@ -506,7 +508,7 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     }
     const r = T.flaeche([g(ps)], { farbe: 0xfffdf8, kontur: 3.6 });
     if (Z.gesichtSchatten < 0.5) T.clip(r, kurve(g([[cx - 22, cy + 30, 1], [cx + 22, cy + 30, 1], [cx + 19, cy + 11], [cx, cy + 13], [cx - 19, cy + 11]])), 0xcfd3e4);   // Lidschatten im Weiß
-    const px = cx + Z.blick[0] * 8.5, py = cy + Z.blick[1] * 8, pr = 8 * Z.pupille;
+    const px = cx + Z.blick[0] * 8.5, pr = 8 * Z.pupille, lidP = cy - ry + 2 * ry * Math.min(1, oL) - (zorn > 0 ? zorn * (5 + 6 * Math.max(0, (cx - px) * s / rx)) : 0), py = Math.min(cy + Z.blick[1] * 8, lidP - pr * 0.45);   // die Pupille rutscht nie unter das Lid (sonst weiße Augen)
     T.clip(r, g(ellipse(px, py, pr, pr * 1.06)), TINTE); T.clip(r, g(ellipse(px - pr * 0.3, py + pr * 0.34, pr * 0.3, pr * 0.3)), 0xffffff);
     T.linie(g(ps.filter((_, i) => i <= 20 && i % 4 === 0)), 6, TINTE, { a: 0.3, e: 0.3 });                 // Lidstrich
     T.linie(g([[cx - s * 14, cy - 21], [cx, cy - 25], [cx + s * 16, cy - 20]]), 2.8, C.haut.l, { ref: kopfRef, a: 0.2, e: 0.2 });   // Tränensack

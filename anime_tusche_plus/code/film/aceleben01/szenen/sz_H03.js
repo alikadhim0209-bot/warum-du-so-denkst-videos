@@ -53,7 +53,10 @@ export const szene = {
         const f = fall ? rKlein : ruffy, sch = fall ? kFern : kNah[0], q = anBord(f, sch, 'stand', t, { seed: 4 }); f.wurzel.rotation.z = q.a * 0.4; f.zustand.wind = 1;
         const spr1 = n === 'bruder'; gefuehl(f, spr1 ? 'schrei' : 'lachen');
         const zf = zuFigur(f, [q.p[0], q.p[1]]); void zf;
-        armZu(f, 'L', [250, 1120 + 18 * Math.sin(t * 13)], 1.3, 1, { knick: -1 }); armZu(f, 'R', [-250, 1080 + 18 * Math.sin(t * 13 + 1)], -1.3, 1, { knick: 1 }); f.zustand.arm = { L: 'vor', R: 'vor' }; f.zustand.hand = { L: 'offen', R: 'offen' };
+        const w1 = Math.sin(t * 13), w2 = Math.sin(t * 13 + 1);
+        if (spr1) { armZu(f, 'L', [262, 792 + 14 * w1], 0.25, 1, { knick: 1 }); armZu(f, 'R', [-262, 792 + 14 * w2], -0.25, 1, { knick: -1 }); f.zustand.hand = { L: 'faust', R: 'faust' }; }   // schreit mit geballten Fäusten
+        else { armZu(f, 'L', [400, 1440 + 20 * w1], 2.4, 1, { knick: -1 }); armZu(f, 'R', [-400, 1420 + 20 * w2], -2.4, 1, { knick: 1 }); f.zustand.hand = { L: 'offen', R: 'offen' }; }     // stürzt jubelnd herunter, Arme hoch
+        f.zustand.arm = { L: 'vor', R: 'vor' };
         if (spr1) rede(f, t, 113, { geste: false }); fertig(f);
         const k = kopfPunkt(f), K = fall ? [WX, y0 + 120, 1.0] : spr1 ? [k[0], k[1] - 110, 2.3] : [q.p[0] - 20, q.p[1] + 300, 1.55];
         striche.forEach((m, i) => { const h = 1500 / K[2], v = ((t * (2.2 + 0.3 * (i % 4)) + i * 0.37) % 1.4) / 1.4; m.position.set(K[0] + (((i * 0.618) % 1) - 0.5) * 1150 / K[2], K[1] - h * 0.8 + v * h * 1.6, 0); m.scale.setScalar(1.3 / K[2]); });

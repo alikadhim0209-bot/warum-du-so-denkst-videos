@@ -414,9 +414,10 @@ export function knien(fig, k = 1, { bein = 'R', haende = 'knie' } = {}) {
 }
 /**
  * Liegen: die Figur kippt um ihre Füße auf den Boden (k = 0 steht, 1 liegt). richtung +1 = Kopf nach rechts (+x), −1 = nach links.
- * Arme liegen am Körper, Beine locker. Der Standort bleibt der Fußpunkt.
+ * natur 0…1 (Standard 1): das obere Knie ist angewinkelt aufgestellt, die obere Hand liegt auf dem Bauch, der Kopf ist zur Seite gerollt –
+ * sonst wirkt der Liegende wie eine gekippte stehende Figur. natur: 0 = ganz gerade (Bett, eigene Beinhaltung danach). Der Standort bleibt der Fußpunkt.
  */
-export function liegen(fig, k = 1, { richtung = 1 } = {}) {
+export function liegen(fig, k = 1, { richtung = 1, natur = 1 } = {}) {
   if (k <= 0) return fig;
   const M = masse(fig), w = fig.wurzel, m = w.scale.x, r = richtung;
   mitGewicht(fig, Math.min(1, k * 1.3), () => {
@@ -426,6 +427,14 @@ export function liegen(fig, k = 1, { richtung = 1 } = {}) {
       beinZu(fig, X, [sg(X) * (Math.abs(M.hueft[X][0]) + 12 * M.f), M.knoechel]);
     }
     K.kopf.rotation.z = -r * 0.1;
+    if (natur > 0) {
+      const o = r > 0 ? 'R' : 'L', u = r > 0 ? 'L' : 'R', so = sg(o);                       // o = die Seite, die beim Liegen oben ist
+      beinZu(fig, o, [so * 14 * M.f, M.knoechel + 0.34 * M.OS * natur], 0, so);
+      armZu(fig, o, [so * 40 * M.f, M.becken[1] + 0.2 * M.OA + (1 - natur) * -0.5 * M.UA], -so * 0.9, natur, { knick: so });
+      armZu(fig, u, [-so * (Math.abs(M.schulter[u][0]) + 34 * M.f), M.schulter[u][1] - (M.OA + M.UA) * 0.9], null, natur, { knick: -so });
+      if (fig.zustand.arm) fig.zustand.arm[o] = 'vor'; if (fig.zustand.hand) fig.zustand.hand[o] = fig.zustand.hand[u] = 'locker';
+      K.kopf.rotation.z = -r * (0.1 + 0.12 * natur); K.brust.rotation.z += r * 0.03 * natur;
+    }
   }, { fuesse: false });
   const kk = klemme(k), phi = -r * (PI / 2) * kk, fw = (Math.abs(M.stand.L[0]) + 40 * M.f) * m, hw = (Math.abs(M.schulter.L[0]) + 62 * M.f) * m;
   const q = dr([-r * fw, 0], phi);
@@ -434,13 +443,13 @@ export function liegen(fig, k = 1, { richtung = 1 } = {}) {
   return fig;
 }
 /** Hinfallen ab t0: kippt mit Gewicht (erst langsam, dann schnell), Arme rudern, kurzer Aufprall. opt: richtung ±1, dauer. Danach liegt die Figur. Rückgabe k. */
-export function hinfallen(fig, t, t0, { richtung = 1, dauer = 0.55 } = {}) {
+export function hinfallen(fig, t, t0, { richtung = 1, dauer = 0.55, natur = 0 } = {}) {
   if (t <= t0) return 0;
   const u = anteil(t, t0, t0 + dauer), k = easeEin(u) * 0.9 + 0.1 * u, K = fig.knochen, Z = fig.zustand, m = fig.wurzel.scale.x;
   const ruder = huegel(t, t0, t0 + dauer, dauer * 0.35);
   for (const X of SEITEN) { K['oberarm_' + X].rotation.z += sg(X) * (1.1 + 0.5 * Math.sin((t - t0) * 26 + sg(X))) * ruder; K['unterarm_' + X].rotation.z += sg(X) * 0.5 * ruder; if (ruder > 0.3) Z.hand[X] = 'offen'; }
   if (u < 1) { gefuehl(fig, 'schreck'); Z.mundAuf = 0.7; }
-  liegen(fig, k, { richtung });
+  liegen(fig, k, { richtung, natur });
   const nach = t - t0 - dauer;
   if (nach > 0) fig.wurzel.position.y += 22 * m * Math.abs(Math.sin(nach * 13)) * Math.exp(-nach * 9);
   return k;
@@ -451,7 +460,7 @@ export function aufstehen(fig, t, t0, { richtung = 1, dauer = 1.5, bein = 'R' } 
   if (u >= 1) return 1;
   const a = ease(klemme(u / 0.5)), b = ease(klemme((u - 0.5) / 0.5));
   knien(fig, u < 0.5 ? a : 1 - b, { bein });
-  liegen(fig, 1 - a, { richtung });
+  liegen(fig, 1 - a, { richtung, natur: 0 });
   return u;
 }
 /** Jubeln: beide Fäuste hoch, hüpft vor Freude, lacht. k = 0…1. */

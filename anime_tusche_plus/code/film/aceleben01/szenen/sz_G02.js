@@ -33,7 +33,7 @@ export const szene = {
       const FX = (AX + RX) / 2, FY = BO + 470 + 6 * Math.sin(t * 9) * fa;
       if (fa > 0) { greifen(ace, 'L', [FX - 26, FY], fa, { hand: 'faust' }); greifen(ruffy, 'R', [FX + 26, FY], fa, { hand: 'faust' }); }
       schauZu(ace, bo > 0.2 ? [700, BO + 200] : kopfPunkt(ruffy), n === 'ace' ? 0 : 0.8); schauZu(ruffy, kopfPunkt(ace), 0.8);
-      if (bo > 0) { haltFuesse(ace, () => { const K = ace.knochen; K.becken.position.x -= 26 * bo; K.bauch.rotation.z -= 0.18 * bo; K.brust.rotation.z -= 0.3 * bo; K.hals.rotation.z -= 0.18 * bo; K.kopf.rotation.z -= 0.2 * bo; }); ace.zustand.lid = 1 - 0.9 * bo; }
+      if (bo > 0) { haltFuesse(ace, () => { const K = ace.knochen; K.becken.position.x -= 14 * bo; K.bauch.rotation.z -= 0.06 * bo; K.brust.rotation.z -= 0.08 * bo; K.brust.position.y -= 46 * bo; K.hals.position.y -= 70 * bo; K.kopf.position.y -= 74 * bo; K.kopf.rotation.z -= 0.1 * bo; }); ace.zustand.lid = 1 - 0.9 * bo; }
       if (n === 'sagt') { rede(ace, t, 94, { geste: 'L', seed: 3 }); ace.zustand.blick = [0.25, 0.1]; }
       const da = n === 'staunt';
       crew.forEach((c, i) => { ruhe(c, t, { seed: 21 + i, x: null, y: null }); gefuehl(c, da ? 'schreck' : ['ernst', 'lachen', 'lachen', 'lachen', 'lachen'][i]); if (da) c.zustand.mundAuf = 0; schauZu(c, kopfPunkt(ace), 0.7); });

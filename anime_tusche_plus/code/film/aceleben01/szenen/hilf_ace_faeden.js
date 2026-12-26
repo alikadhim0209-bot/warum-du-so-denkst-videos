@@ -311,7 +311,7 @@ export function handAufsichtAce(b, { boden = 'sand', haut = 0xf2c79a, hautAce = 
   // unter dem Zettel: die vier Finger
   baueFinger(wU, -104, -292, 47, [124, 88], 0.05); baueFinger(wU, -34, -312, 49, [134, 94], 0.02); baueFinger(wU, 38, -304, 47, [124, 88], -0.03); baueFinger(wU, 106, -276, 41, [100, 72], -0.08);
   // über dem Zettel: Unterarm, Handrücken, Log Port, Daumen
-  wO.add(form(st, chaikin([[-128, 1700], [128, 1700], [120, 60], [-120, 60]], 1), hautAce, { ordnung: 0 }));                         // Unterarm
+  wO.add(form(st, chaikin([[-140, 1700], [140, 1700], [128, 700], [120, 260], [120, 60], [122, -20], [-122, -20], [-120, 60], [-120, 260], [-128, 700]], 2), hautAce, { ordnung: 0 }));                         // Unterarm
   wO.add(flaeche(st, RE(40, 60, 120, 1700), hs, { ordnung: 0.7, alpha: 0.45 }));                                                    // Schattenseite
   wO.add(form(st, chaikin([[-124, 70], [-158, -110], [-156, -250], [-112, -316], [-36, -340], [40, -334], [112, -312], [152, -262], [150, -110], [124, 70]], 2), hautAce, { ordnung: 2 }));   // Handrücken
   for (const [x, y] of [[-104, -286], [-34, -306], [38, -298], [106, -270]]) wO.add(flaeche(st, chaikin([[x - 30, y + 26], [x, y + 40], [x + 30, y + 26], [x + 26, y + 20], [x, y + 32], [x - 26, y + 20]], 1), hs, { ordnung: 4 }));   // Knöchel

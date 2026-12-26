@@ -81,13 +81,13 @@ export function erstelleMenge(stil, { x = 540, y = 400, massstab = 0.3, anzahl =
     // ---- Beine
     const hipY = 860 * ho, L1 = 412 * ho, amp = (0.3 + 0.26 * rn) * m, bein = [];
     for (const s of [1, -1]) {
-      const off = s > 0 ? 0 : Math.PI, th = zi ? (s * d > 0 ? 0.3 : -0.24) : amp * Math.sin(ph + off) + sr * (s > 0 ? -0.12 : 0.1), fx = zi ? (s * d > 0 ? 0.1 : 0.3) : (0.16 * m + 0.95 * ren) * (0.5 - 0.5 * Math.cos(ph + off + 0.9));
+      const off = s > 0 ? 0 : Math.PI, th = (zi ? (s * d > 0 ? 0.3 : -0.24) : amp * Math.sin(ph + off) + sr * (s > 0 ? -0.12 : 0.1)) + ke * (s > 0 ? 0.25 + 0.6 * f.r1 : -0.1 + 0.3 * f.r2), fx = (zi ? (s * d > 0 ? 0.1 : 0.3) : (0.16 * m + 0.95 * ren) * (0.5 - 0.5 * Math.cos(ph + off + 0.9))) + ke * (s > 0 ? 0.5 + 1.1 * f.r1 : 0.15 + 0.5 * f.r2);
       const hp = [s * 44 * br, hipY], t1 = dirv(th), kn = [hp[0] + t1[0] * L1 * d + s * 8 * br, hp[1] + t1[1] * L1], t2 = dirv(th - fx), fu = [kn[0] + t2[0] * L1 * d + s * 10 * br, kn[1] + t2[1] * L1];
       bein.push({ s, hp, kn, fu, th });
     }
     const hop = j * Math.max(0, Math.sin(jph)) * 120, lift = 46 - Math.min(bein[0].fu[1], bein[1].fu[1]) + hop;
     // ---- Umfallen: ganze Figur dreht um die Fersen nach hinten (gegen die Blickrichtung) und bleibt liegen
-    const fa = d * 1.5 * Math.pow(ke, 1.4), cf = Math.cos(fa), sf = Math.sin(fa);
+    const fa = d * (f.r2 < 0.3 ? -1 : 1) * (1.44 + 0.1 * f.r1) * Math.pow(ke, 1.4), cf = Math.cos(fa), sf = Math.sin(fa);
     const W = ([px, py]) => { const yy = py + lift, qx = px * cf - yy * sf, qy = px * sf + yy * cf + 52 * ke; return [f.px + qx * sc, f.py + qy * sc]; };
     const lean = -(0.05 * m + 0.17 * ren + (zi ? 0.07 : 0) - sr * 0.16 - ke * 0.1) * d, cl = Math.cos(lean), sl = Math.sin(lean);
     const U = ([px, py]) => W([px * cl - py * ho * sl, hipY + px * sl + py * ho * cl]);                   // Oberkörper: Punkt relativ zur Hüftmitte

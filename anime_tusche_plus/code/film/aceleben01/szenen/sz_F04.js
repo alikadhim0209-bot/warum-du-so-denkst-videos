@@ -30,7 +30,7 @@ export const szene = {
         setzeSchiff(b1, { wiegen: t * 1.4, wind: t * 2, flagge: t * 5, flamme: weich(t, tL + 0.15, tL + 0.5), flammeT: t, gischt: 0.4 }, { y: BY - ruck });
         const z = schiffPunkt(b1[0], 'stand').p, x = mische(z[0] - 210, z[0], q), y = q < 1 ? mische(1010, z[1], q) + 330 * 4 * q * (1 - q) * 0.45 : z[1];
         ruhe(a1, t, { seed: 5, x, y }); gefuehl(a1, 'ernst'); a1.zustand.wind = 0.8;
-        const f = q < 1 ? Math.sin(Math.PI * q) : 0; if (f > 0) { armZu(a1, 'L', [360, 1250], 1.6, f, { knick: -1 }); armZu(a1, 'R', [-360, 1200], -1.6, f, { knick: 1 }); beinZu(a1, 'L', [150, 70 + 190 * f], 0.2); beinZu(a1, 'R', [-120, 70 + 90 * f], -0.2); }
+        const f = q < 1 ? Math.sin(Math.PI * q) : 0; if (f > 0) { armZu(a1, 'L', [470, 1330], 2.0, f, { knick: -1 }); armZu(a1, 'R', [-480, 1210], -1.7, f, { knick: 1 }); beinZu(a1, 'L', [mische(80, 104, f), 70 + 250 * f], 0.15); beinZu(a1, 'R', [mische(-80, -96, f), 70 + 40 * f], -0.1); }
         fertig(a1); direkt(b, [W[0] - 60, 900, 0.98], u, [0, -40]); autoUt(b, [a1]); return;
       }
       if (n === 'wb') { ruhe(wb, t, { seed: 3, x: 540, y: bord.boden }); gefuehl(wb, 'sorge'); wb.zustand.blick = [0.8, -0.2]; wb.zustand.mundAuf = 0; wb.zustand.wind = 0.6; fertig(wb); const k = kopfPunkt(wb); direkt(b, [k[0], k[1] - 150, 1.7], u); autoUt(b, [wb]); return; }
