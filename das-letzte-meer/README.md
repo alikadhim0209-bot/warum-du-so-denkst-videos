@@ -57,7 +57,8 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 1. `kf.sh sim "F1 F2 … F11"` – Kleidung und Kette berechnen
 2. `kf.sh test "F1:0,20 F4:41" bogen` – kleine Probebilder als Bogen
 3. `kampf_alles.sh` – alle Bilder rendern und den Look rechnen; `kampf_rest.sh` holt nur fehlende Bilder nach
-4. `ton_kampf.py`, `kampf_schnitt.py teil 0 1`, `kampf_schnitt.py film`
+4. `nach_alle.sh` – Gesicht und Narben in ältere Bilder einsetzen (nur nötig, wenn sich die Narben-Wahl ändert), `post_alle.sh` – Farben und Effekte
+5. `ton_kampf.py`, dann `schluss.sh` – Untertitel, Film und Prüfung (Bildzahl, Standbilder, Lautstärke); `t_fertig.py` zeigt Ausschnitte fertiger Bilder
 
 `kampf_lib.py` enthält Bewegungen, Monster und Effekte, `kampf_film.py` die elf Einstellungen, `kampf_post.py` den Bildlook. Die Stimmen kommen von ElevenLabs, alles andere ist selbst gebaut.
 

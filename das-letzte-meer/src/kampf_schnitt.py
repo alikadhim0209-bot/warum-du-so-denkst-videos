@@ -28,7 +28,7 @@ def bild(n):
     if nm=='F2': im=untertitel(im,['Dann hol ich es','mir zurück.'],t-.02,1.42,1500,66)
     if nm=='F4': im=ruf(im,'MOND!',t-.26,1.0,1600,300,'mond')
     if nm=='F7': im=ruf(im,'SONNE!',t-.62,1.05,1610,300,'sonne') if not(1.085<=t<1.2) else im
-    if nm=='F9': im=ruf(im,'FINSTERNIS!',t-1.48,1.32,1640,192,'beide',-.07)
+    if nm=='F9': im=untertitel(im,['Mond und Sonne.'],t-.04,1.40,1590,66); im=ruf(im,'FINSTERNIS!',t-1.48,1.32,1640,192,'beide',-.07)
     if nm=='F11':
         im=untertitel(im,['Das war erst','der Anfang.'],t-2.1,1.75,1500,66)
         if t>d-.45: im=(im*(1-.96*ez((t-d+.45)/.42))).astype(np.uint8)
