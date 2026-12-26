@@ -1,4 +1,4 @@
-"""Ton fuer "Biss oder Schnitt?": Stimmen, ElevenLabs-Geraeusche aus klaenge/ (privates Repo) und 18 neue ElevenLabs-Geraeusche (Laute, Biss, Schreie, Murmeln).
+"""Ton fuer "Biss oder Schnitt?": Stimmen, ElevenLabs-Geraeusche aus klaenge/ (privates Repo) und 19 neue ElevenLabs-Geraeusche (Laute, Biss, Schreie, Murmeln).
 KL=<klaenge> KE=<neue Geraeusche> python3 film/ton-biss.py <build>  ->  roh.wav, schreck.wav, fx.wav, ereignisse.json   (vorher: node film/bs-zeiten.js <build>, FILM=biss node film/laufpruefe.js <build>)"""
 import json, os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -25,7 +25,7 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 SCH = Schritte(KL); SL = json.load(open(B + '/schritte.json')); BEF = {'wart', 'p', 'q', 'r', 's', 'p2', 'q2', 'r2', 's2'}; ende = a('NAEHER')
 def nah(t, wer):
     if t >= ende: return .30 + .40*np.clip((t - ende)/(D - ende), 0, 1)
-    if wer in BEF or (wer == 'enno' and t > 20) or (wer == 'harms' and t > 45): return .9 if t < 9 else .75 if 66 < t < 70 else .45
+    if wer in BEF or (wer == 'enno' and t > 22) or (wer == 'harms' and t > 51): return .9 if t < 12 or 25 < t < 30 else .75 if 72.6 < t < 76.6 else .45
     return .55 if t < 3.3 else 1.
 lauf = np.zeros((N, 2)); PR = {}
 for wer in sorted({q[1] for q in SL}): x = np.zeros((N, 2)); E_ = SCH.setze(x, [q for q in SL if q[1] == wer], 'stein', .085, naehe=nah, seed=3 + sum(map(ord, wer))); lauf += x; PR['schritt_' + wer] = (x, E_)
@@ -34,7 +34,7 @@ F = lambda n, lo=70, hi=7000: norm(filt(k(n), lo, hi)); stoff = norm(filt(k('sto
 def st_(t, d, g, pan=0., ab_=.2): leg(fx, t, stueck(stoff, ab_, d, min(.1, d/3), min(.3, d/2)), g, pan)
 summ = rms(filt(k('neonroehre'), 90, 3800)[int(1.5*SR):int(7.4*SR)]); regen = rms(filt(k('regen_fenster'), 200, 6000)[SR:9*SR]); schleife = lambda x, d: np.take(x, np.arange(int(d*SR)), mode='wrap')
 def band(x, t0, t1, g, ein=.05, aus=.05, ziel=None): leg(fx if ziel is None else ziel, t0, rand(schleife(x, t1 - t0), ein, aus), g)
-band(summ, 0, a('TUERZU'), .0035); regen = rms(filt(k('regen_fenster'), 120, 1500)[SR:9*SR]); band(regen, 0, ZT['frei'], .0050, .02, .8); band(summ, a('TUERZU'), a('TUER13'), .0025); band(regen, a('L1', -.1), a('H3', -.3), .0040, .5, .8); band(regen, a('L4', -.2), ZT['rennt'], .0040, .5, .6)
+band(summ, 0, a('TUERZU'), .0035); regen = rms(filt(k('regen_fenster'), 120, 1500)[SR:9*SR]); band(regen, 0, a('TUERZU'), .0050, .02, .8); band(summ, a('TUERZU'), a('TUER13'), .0025); band(regen, a('L1', -.1), a('H3', -.3), .0040, .5, .8); band(regen, a('L4', -.2), ZT['rennt'], .0040, .5, .6)
 # Laute der Verwandelten: jeder nur seine eigene Aufnahme. laut(t, name, g, ab, dauer, pan, hoehe)
 LT = {}
 def laut(t, n, g, ab_=0., d=None, pan=0., q=1., wo='flur'):
@@ -56,12 +56,14 @@ st_(ZT['griff'] + .1, .5, .20); laut(ZT['griff'] + .15, 'haus_leise', .20, .3, .
 tr(ZT['biss'], norm(filt(k('biss'), 60, 7500)), .55, 'Biss', .05); laut(ZT['biss'] + .5, 'haus_leise', .22, 1.2, .9, .1, wo='klasse'); st_(ZT['los'] - .1, .5, .20)
 tp = [norm(filt(ab(f'wassertropfen_{i}', .22, .004, .12), 250, 6000)) for i in (1, 2)]
 treffer(fx, ZT['biss'] + .55, norm(filt(tp[0], 200, 2600)), .10); treffer(fx, ZT['biss'] + .9, norm(filt(tp[1], 200, 2600)), .10)
-# ---- Sturz und Festklemmen: im Hintergrund bis er frei ist
-s0 = ZT['sturz']; leg(fx, s0 - .1, stueck(F('klassentreffen_schrank_schrammt', 100, 4600), .4, .8, .03, .2), .32, .1); tr(s0 + .50, norm(filt(k('koerper_faellt_1'), 45, 4500)), .46, 'Sturz', .3); leg(fx, s0 + .52, bund[1], .14, .3); leg(fx, s0 + .3, F('stuhl_3', 100, 4600), .20, .2); laut(s0 + .35, 'haus_angriff', .22, .2, 1.2, .3, wo='klasse')
-leg(at, s0 + .1, norm(filt(k('schreie_flucht'), 200, 6500)), .10, -.3)
-for i, t in enumerate(np.arange(s0 + 2.2, ZT['frei'], 1.75)):
-    g = .55 if ZT['wandel'] < t else 1.; leg(fx, t, stueck(F('klassentreffen_schrank_schrammt', 120, 3000), .3 + .35*(i % 3), .35, .03, .12), .075*g, .35); treffer(fx, t + .3, bund[i % 3][:int(.3*SR)], .04*g, .35); laut(t + .5, 'haus_leise', .085*g, (.4 + .9*i) % 3.6, 1.1, .35, wo='klasse')
-leg(fx, ZT['frei'], stueck(F('stuhl_ruecken_1', 120, 4000), .1, .8), .14, .3)
+# ---- Levin schlaegt ihn mit dem Stuhl nieder: Ausholen, Treffer, Aufschlag, der Stuhl scheppert weg
+s0 = ZT['sturz']; laut(s0 - 1.35, 'haus_angriff', .30, .2, 1.1, .2, wo='klasse'); leg(fx, s0 - .95, stueck(F('stuhl_ruecken_1', 120, 4600), .1, .4, .02, .12), .16, -.1); leg(at, s0 - .42, stueck(norm(filt(k('keuchen_mann'), 150, 5200)), 1.0, .32, .03, .08), .12, -.1)
+wusch = norm(filt(k('sog_schnitt_1'), 250, 5000)); iw = int(np.argmax(np.abs(wusch))); leg(fx, s0 - .24, rand(wusch[max(0, iw - int(.2*SR)):iw + int(.12*SR)], .05, .08), .16)
+tr(s0, norm(filt(ab('klassentreffen_schlaege_schrank', .45), 70, 4200)), .52, 'Stuhl trifft', .05); treffer(fx, s0 + .005, norm(filt(ab('koerper_faellt_2', .4), 60, 2600)), .34); treffer(fx, s0 + .01, norm(filt(ab('stuhl_2', .4), 200, 6000)), .30, .1)
+laut(s0 + .06, 'haus_leise', .16, 1.6, .5, .1, wo='klasse'); leg(at, s0 + .1, norm(filt(k('schreie_flucht'), 200, 6500)), .10, -.3)
+tr(s0 + .50, norm(filt(k('koerper_faellt_1'), 45, 4500)), .52, 'Koerper schlaegt auf', .1); leg(fx, s0 + .52, bund[1], .14, .1)
+treffer(fx, s0 + .60, norm(filt(ab('stuhl_3', .6), 100, 5200)), .30, .4); treffer(fx, s0 + .80, norm(filt(ab('stuhl_1', .3), 100, 4500)), .13, .45)
+leg(at, s0 + 1.05, rand(norm(filt(k('keuchen_mann'), 150, 5200))[int(1.0*SR):int(1.9*SR)], .05, .2), .10, -.1)
 # ---- vordere Tuer, alle rennen
 tr(ZT['vorn'], norm(filt(ab('klinke_1', .3), 100, 6000)), .30, 'Klinke'); leg(fx, ZT['vorn'] + .1, stueck(F('tuer_knarrt', 120, 4200), .5, .5, .02, .2), .16); tr(ZT['vorn'] + .62, norm(filt(ab('tuer_zu', .5), 60, 3000)), .26, 'Tuer schlaegt an')
 for i, t in enumerate((a('H1', .15), a('H1', .45), a('RAUS', .1))): leg(fx, t, stueck(tief(F('stuhl_ruecken_1', 120, 4600), 1 + .1*i), .05, .55, .02, .15), .15, (-.5, .4, -.2)[i])
@@ -73,11 +75,17 @@ W0 = ZT['wandel']; knack = [norm(filt(ab(n, .10, .005, .07), 220, 5200)) for n i
 def gelenk(t, g, n=3, ab_=.075, pan=0.): [treffer(fx, t + i*ab_*(1 + .25*(i % 2)), knack[i % 2], g*(1 - .15*i), pan, .62 - .05*i) for i in range(n)]
 leg(at, W0 + .05, rand(norm(filt(k('keuchen_mann'), 150, 5200))[int(.4*SR):int(1.6*SR)], .05, .3), .09); gelenk(W0 + .55, .13, 3); gelenk(W0 + .80, .17, 3); gelenk(W0 + 1.28, .20, 4, .06); gelenk(W0 + 1.98, .17, 3)
 KN_ = norm(filt(tief(k('turm_eisen_knarrt')[int(.2*SR):int(1.65*SR)], .72), 90, 1900)); leg(fx, W0 + .9, rand(KN_[:int(1.2*SR)], .1, .4), .06)
-hb = norm(filt(rand(k('herzschlag')[:int(.75*SR)], .003, .2), 30, 600)); pass
+fr0 = ZT['frei']; [gelenk(fr0 + .02 + d, g, 3, .055, .1) for d, g in ((0, .22), (.20, .20), (.42, .16))]; laut(fr0 + .16, 'haus_angriff', .34, 0, 1.5, .1, wo='klasse'); leg(fx, fr0 + .30, bund[0], .13, .1); leg(at, fr0 + .75, rand(norm(filt(k('schreie_flucht'), 200, 6500))[int(2.2*SR):int(3.6*SR)], .05, .5), .11, .1)
+for i, d in enumerate((1.55, 2.35)): treffer(fx, fr0 + d, norm(filt(ab('stuhl_3', .5), 100, 4600)), .16, .3 - .5*i, .95 + .1*i)
+laut(fr0 + 2.1, 'haus_leise', .20, .5, 1.1, .2, wo='klasse'); hb = norm(filt(rand(k('herzschlag')[:int(.75*SR)], .003, .2), 30, 600)); pass
 laut(ZT['hebt'] + .12, 'enno_erwacht', .34, 0, 1.6, wo='klasse'); z0 = ZT['zieh']; st_(z0, .45, .20); laut(z0 + .3, 'enno_erwacht', .22, 1.2, 1.5, -.1, wo='klasse'); leg(at, z0 + .02, stueck(norm(filt(k('erschrecken_1'), 150, 5000)), .72, .43, .03, .1), .09)
 # ---- Tuer zu, Harms wird gebissen
-laut(ZT['schnapp'] - .75, 'haus_angriff', .30, .1, 1.0, -.1); tr(ZT['schnapp'], ab('schnappen', .5, .02, .2), .50, 'Schnappen'); st_(ZT['schnapp'] + .03, .5, .26); leg(at, ZT['schnapp'] + .10, stueck(norm(filt(k('erschrecken_2'), 120, 5200)), .5, .5, .02, .15), .17)
-tr(ZT['zu1'] + .05, FLUR(ab('tuer_knallt', .8, .01, .3)), .58, 'Tuer zu'); st_(ZT['zu1'] + .55, .6, .10)
+b0 = ZT['schnapp']; hl = ZT['hlos']; laut(b0 - .85, 'haus_angriff', .34, .1, .85, -.1); st_(b0 - .15, .35, .24)
+tr(b0, norm(filt(k('biss'), 60, 7500)), .58, 'Biss in den Arm'); treffer(fx, b0 + .005, ab('schnappen', .4, .02, .15), .34); treffer(fx, b0 + .05, norm(filt(ab('biss_knacken_1', .5), 100, 6000)), .30)
+harms_s = norm(filt(k('harms_schrei'), 110, 7500)); leg(at, b0 + .07, FLUR(rand(harms_s[int(.10*SR):int(2.32*SR)], .015, .12)), .30, .1)
+for i, d in enumerate((.30, .62, .95)): leg(fx, b0 + d, stueck(F('kauen_nass_1', 120, 5200), .2 + .35*i, .32, .02, .1), .13, -.1); st_(b0 + d, .30, .20)
+laut(b0 + .25, 'haus_leise', .26, .8, 1.05, -.1); leg(fx, hl - .03, stueck(norm(filt(k('stoff'), 500, 8000)), .2, .30, .005, .15), .30); treffer(fx, hl + .02, norm(filt(ab('koerper_faellt_4', .4), 60, 2400)), .30, -.2); laut(hl + .05, 'haus_angriff', .24, .3, .4, -.3); leg(at, hl + .95, rand(harms_s[int(3.36*SR):int(4.3*SR)], .04, .2), .13)
+tr(ZT['zu1'] + .05, FLUR(ab('tuer_knallt', .8, .01, .3)), .62, 'Tuer zu'); st_(ZT['zu1'] + .55, .6, .10)
 # Schlagen gegen die 13 b: weit weg, immer weiter, bis kurz vor Harms' Verwandlung
 fa = [norm(filt(ab(f'faust_tuer_{i}', .22), 50, 3200)) for i in (1, 3, 2)]; t = ZT['zu1'] + .5; i = 0; aus = ZT['hv'] - 1.1
 while t < aus: g = .30*np.interp(t, [ZT['zu1'], a('FLUCHT'), e('FLUCHT'), aus], [1, .8, .26, .20]); x = fa[i % 3] if t < a('FLUCHT', .8) else norm(filt(fa[i % 3], 50, 900)); tr(t, hall(x, 1.1, 1500, .35), g, 'Schlag gegen 13 b', .1, .85 + .06*(i % 3), pruef=t < a('FLUCHT')); t += (.42, .66, .38, 1.05, .55)[i % 5]; i += 1
@@ -122,8 +130,8 @@ for i, q in enumerate(ZT['greift']): st_(q - .10, .28, .16, -.1); laut(q, ('z_an
 S4 = ZT['schluss']; SW = ZT['schwarz']; schlag(sch, S4 + .03, [kurz(k('schreck_schlag_2'), 1.0), k('schrei_verzerrt_1'), k('geigen_reissen_2'), k('knochen_brechen_2')], [1.2, 1.4, 1.1, 1.1]); schlag(sch, SW - .02, [k('schreck_schlag_1'), k('schrei_verzerrt_2'), k('geigen_reissen_1'), k('knochen_brechen_1')], [1.7, 1.8, 1.4, 1.4]); leg(sch, S4 - .02, stueck(F('z_angriff', 60, 8000), 0, .95, .01, .1), .5)
 # ---- Herzrasen von Romy und Levin: laut vorn, mit der Angst schneller, alles andere geht dabei zurueck. (Zeit, Schlaege je Minute, Kraft)
 hz = np.zeros((N, 2)); hx = k('herzschlag')[:int(.75*SR)]; hx = norm(filt(hx, 32, 900)); hx = norm(np.tanh(3.2*hx)*.45 + hx*.55); hx = norm(filt(hx, 38, 1400)); zurueck = np.zeros(N)
-for st__ in ([(9.4, 125, .35), (13.0, 105, .42), (17.0, 115, .50), (20.4, 140, .65), (23.6, 150, .55)], [(26.2, 145, .75), (31., 112, .60), (34.7, 98, .45), (38.7, 100, .70), (40.6, 120, .85), (42.6, 112, .60), (45.4, 122, .75), (h + 1.55, 150, .95)],
-    [(f2, 155, .70), (54.0, 125, .70), (59.5, 116, .85), (62.9, 110, .70), (65.9, 135, .95), (68.6, 150, .80), (BR - .95, 155, .80)], [(74.1, 155, .80), (78.0, 128, .75), (80.2, 112, .95), (85.3, 102, .70), (90.9, 116, .90), (96.0, 128, 1.05), (99.8, 138, 1.25), (ZT['still'] - .05, 168, 1.55)]):
+for st__ in ([(9.9, 140, .40), (11.0, 125, .35), (15.3, 105, .42), (19.3, 115, .50), (22.7, 140, .65), (26.4, 150, .55)], [(31.3, 150, .75), (36.9, 112, .60), (40.6, 98, .45), (44.6, 100, .70), (46.5, 120, .85), (48.5, 112, .60), (51.3, 122, .75), (h + 1.55, 150, .95)],
+    [(f2, 155, .70), (60.6, 125, .70), (66.1, 116, .85), (69.5, 110, .70), (72.5, 135, .95), (75.2, 150, .80), (BR - .95, 155, .80)], [(80.7, 155, .80), (84.6, 128, .75), (86.8, 112, .95), (91.9, 102, .70), (97.5, 116, .90), (102.6, 128, 1.05), (106.4, 138, 1.25), (ZT['still'] - .05, 168, 1.55)]):
     T_, M_, G_ = zip(*st__); t = T_[0]
     while t < T_[-1]: b = 60/np.interp(t, T_, M_); g = np.interp(t, T_, G_); y = tief(hx, float(np.clip(.62/b, 1, 1.35))); leg(hz, t, rand(y[:int(b*1.05*SR)], .003, .12), .34*g); t += b
     n = np.arange(N)/SR; zurueck = np.maximum(zurueck, np.interp(n, [T_[0] - .3, *T_, T_[-1] + .4], [0, *G_, 0]))

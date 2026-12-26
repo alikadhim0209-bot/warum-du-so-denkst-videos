@@ -6,13 +6,13 @@ FOLGE = [
   ('levin', 0, -0.10),    # Ich auch nicht.
   ('TUER', 0, -0.32),     # hintere Tuer fliegt auf, Hausmeister rennt herein, prallt an den Tisch, packt Enno
   ('enno', 0, 0.0),       # Biss. Ah! Der hat mich gebissen!
-  ('WEG', 0, -0.25),      # Enno stoesst ihn weg, er stuerzt und klemmt fest
+  ('WEG', 0, -0.25),      # er will wieder zubeissen, Levin schlaegt ihn mit dem Stuhl nieder
   ('harms', 1, 0.0),      # Raus hier! Alle raus!
   ('RAUS', 0, 0.0),
   ('romy', 0, 0.0),       # Enno? Was ist mit deinem Arm?
   ('enno', 1, 0.30),      # Mir ist so kalt.
   ('WANDEL', 0, 0.0),
-  ('ZIEH', 0, 0.0),       # Levin zieht Romy weg, der Hausmeister kommt frei
+  ('ZIEH', 0, 0.0),       # der Hausmeister richtet sich auf, Levin reisst Romy weg, beide rennen
   ('TUERZU', 0, 0.0),     # Harms zieht die Tuer zu und wird gebissen
   ('FLUCHT', 0, 0.0),
   ('levin', 1, 0.0),      # Der hat ihn gebissen! ...
@@ -47,9 +47,9 @@ FOLGE = [
   ('romy', 7, 0.30),      # Schreib A oder B! Schnell!
   ('WAHL', 0, 0.0),
 ]
-EXTRA = {'START': .03, 'TUER': 2.35, 'WEG': 1.55, 'RAUS': 1.6, 'WANDEL': 4.4, 'ZIEH': 1.7, 'TUERZU': 3.0, 'FLUCHT': 1.9, 'TROPF': 1.7, 'HARMS': 3.8, 'FLUCHT2': 1.2, 'TUER13': 1.3, 'KLASSE': 3.4, 'KOEPFE': 2.6, 'SCHEIBE': 1.2, 'SPLITTER': 1.7, 'KOMMT': 2.4, 'BLUT': 2.4, 'NAEHER': 2.4, 'WAHL': 6.5}
+EXTRA = {'START': .03, 'TUER': 2.35, 'WEG': 3.15, 'RAUS': 2.3, 'WANDEL': 4.4, 'ZIEH': 3.3, 'TUERZU': 4.2, 'FLUCHT': 2.7, 'TROPF': 1.7, 'HARMS': 3.8, 'FLUCHT2': 1.9, 'TUER13': 1.3, 'KLASSE': 3.4, 'KOEPFE': 2.6, 'SCHEIBE': 1.2, 'SPLITTER': 1.7, 'KOMMT': 2.4, 'BLUT': 2.4, 'NAEHER': 2.4, 'WAHL': 6.5}
 FILTER = {n: "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2" for n in ('harms', 'romy', 'levin', 'enno')}
-NACH = .3
+NACH = .06   # kein Schwarz am Ende
 PRAE = 'biss-'
 TEMPO = 1.0
 LAUT = {'E0': 1.05, 'L0': .72, 'L7': .95}
