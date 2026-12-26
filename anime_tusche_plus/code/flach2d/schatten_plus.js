@@ -455,22 +455,22 @@ function pirat(stil, o) {
 //  ACE VON HINTEN  (E03): Hut mit breiter Krempe, Stachelhaar bis zum Nacken, breite Schultern, schmale Hüfte, knielange Shorts, Stiefel
 // =====================================================================================================================
 function aceRuecken(stil, o) {
-  const Z = { kopf: 0, wind: 0, atem: 0 }, S = opt(o, { farbe: 0x1a1622, deck: 0.965, nr: 1, ordnung: 40 });
+  const Z = { kopf: 0, wind: 0, atem: 0 }, S = opt(o, { farbe: 0x1a1622, deck: 1, nr: 1, ordnung: 40 });   // deckend (vorher 0,965: Mast und Reling schienen durch)
   return huelle(stil, 'ace_ruecken', o, Z, (T, Z, fig) => {
     const kp = ease(Z.kopf), w = kl(Z.wind, -1, 1), at = kl(Z.atem, -1, 1) * 4, p = [];
-    for (const s of [-1, 1]) p.push(kapsel([s * 96, 440], [s * 94, 62], 48, 40), kapsel([s * 72, 31], [s * 172, 28], 31, 24));     // Wade im Stiefel, Fuß
+    for (const s of [-1, 1]) p.push(kapsel([s * 84, 470], [s * 82, 62], 60, 48), kapsel([s * 66, 33], [s * 158, 30], 33, 27));     // Wade im Stiefel, Fuß
     const hw = w * 10;
-    p.push(kurve([[-114, 932, 1], [114, 932, 1], [150, 760], [202 + hw, 442], [198 + hw, 418, 1], [40 + hw * 0.5, 418, 1], [22, 640], [0, 738], [-22, 640], [-40 + hw * 0.5, 418, 1], [-198 + hw, 418, 1], [-202 + hw, 442], [-150, 760]]));   // knielange weite Shorts
+    p.push(kurve([[-114, 932, 1], [114, 932, 1], [148, 760], [160 + hw, 442], [156 + hw, 418, 1], [24 + hw * 0.5, 418, 1], [16, 640], [0, 738], [-16, 640], [-24 + hw * 0.5, 418, 1], [-156 + hw, 418, 1], [-160 + hw, 442], [-148, 760]]));   // knielange weite Shorts
     p.push(sym([[0, 1264 + at], [60, 1264 + at], [150, 1252 + at], [214, 1216 + at], [198, 1120], [132, 962], [114, 922, 1], [0, 916]]));   // Rücken: breite Schultern, schmale Hüfte
-    p.push(...kette([[188, 1188 + at], [272, 980], [200, 774]], [46, 38, 31]), faust(198, 738, 38));       // Arme leicht angewinkelt, Fäuste locker (nicht spiegelgleich)
-    p.push(...kette([[-188, 1188 + at], [-266, 990], [-206, 784]], [46, 38, 31]), faust(-206, 748, 38));
+    p.push(...kette([[188, 1188 + at], [272, 980], [200, 774]], [56, 48, 38]), faust(198, 738, 40));       // Arme leicht angewinkelt, Fäuste locker (nicht spiegelgleich)
+    p.push(...kette([[-188, 1188 + at], [-266, 990], [-206, 784]], [56, 48, 38]), faust(-206, 748, 40));
     const ky = at + 12 * kp;                                                                                 // Kopf hebt sich: Kopf, Haar und Hut rücken hoch, die Krempe senkt sich hinten
     p.push(kurve([[-42, 1240 + at, 1], [42, 1240 + at, 1], [40, 1330 + ky], [-40, 1330 + ky]]), ellipse(0, 1400 + ky, 98, 94, 0, 24));
     const sp = (x, y, i) => [x + w * 14 * (1 + 0.4 * Math.sin(i * 1.9)), y + ky, 1];                           // Haarspitzen wehen
     p.push(kurve([[-140, 1500 + ky], sp(-194, 1470, 0), [-138, 1450 + ky], sp(-188, 1408, 1), [-128, 1400 + ky], sp(-164, 1346, 2), [-106, 1356 + ky], sp(-112, 1302, 3), [-58, 1336 + ky], sp(-40, 1292, 4), [0, 1334 + ky], sp(46, 1292, 5),
       [62, 1338 + ky], sp(114, 1304, 6), [110, 1358 + ky], sp(166, 1350, 7), [132, 1402 + ky], sp(190, 1410, 8), [142, 1452 + ky], sp(196, 1472, 9), [140, 1502 + ky], [0, 1530 + ky]]));
     const hy = ky + 6 * kp, ku = 26 * kp;
-    p.push(kurve([[-264, 1548 + hy, 1], [-180, 1502 + hy - ku * 0.4], [0, 1480 + hy - ku], [176, 1504 + hy - ku * 0.4], [240, 1580 + hy, 1], [196, 1562 + hy], [0, 1544 + hy], [-200, 1556 + hy]]));   // breite Krempe, die Enden hochgebogen
+    p.push(kurve([[-282, 1572 + hy, 1], [-190, 1504 + hy - ku * 0.4], [0, 1478 + hy - ku], [190, 1504 + hy - ku * 0.4], [282, 1572 + hy, 1], [204, 1558 + hy], [0, 1544 + hy], [-204, 1558 + hy]]));   // breite Krempe, die Enden hochgebogen
     p.push(kurve([[-126, 1536 + hy, 1], [-136, 1620 + hy], [-118, 1692 + hy - 10 * kp], [-64, 1714 + hy - 12 * kp], [-4, 1684 + hy - 12 * kp], [58, 1714 + hy - 12 * kp], [110, 1692 + hy - 10 * kp], [124, 1620 + hy], [118, 1536 + hy, 1]]));   // Krone mit Delle
     male(T, p, S);
     fig.pt = { fuss: { p: [0, 0], a: 0 }, kopf: { p: [0, 1400 + ky], a: 0 }, oben: { p: [0, 1714 + hy], a: 0 }, ruecken: { p: [0, 1100], a: 0 }, hand_R: { p: [198, 738], a: 0 }, hand_L: { p: [-206, 748], a: 0 } };

@@ -25,9 +25,9 @@
 //           Feuer und Effekte der Szene, die leuchten sollen, auf Ebene 88 oder höher legen.
 //
 // MASSE: breite 3600 (x −1260 … 2340), hoehe 3200, y0 −500 (y −500 … 2700), boden = 400. Gemalt ist mehr: x −1900 … 2980, y −1700 … 5000.
-//   Platte: Oberseite von y 300 (vordere Kante) bis y 500 (hintere Kante), x −1900 … 1840. Das rechte Ende (x 1840) ist rund und im Bild.
+//   Platte: Oberseite von y 300 (vordere Kante) bis y 560 (hintere Kante), x −1900 … 1840. Das rechte Ende (x 1840) ist rund und im Bild.
 //   Nach links läuft die Platte aus dem Ort hinaus (dort flieht die Crew). Unter der vorderen Kante: Stirnseite, nasser Fuß, Wasser ab y ≈ 220.
-//   Frei und eben (keine Steine, keine Pfützen, nur feine Risse): x −250 … 1510 bei y 335 … 470.
+//   Frei und eben (keine Steine, keine Pfützen, nur feine Risse): x −250 … 1510 bei y 335 … 530.
 //   Liegeplatz für Ace: x 40 … 800 auf der Linie y 345 (vorn, damit der Liegende vor den Stehenden liegt). liegen() kippt über die Füße:
 //   Mit richtung −1 die Figur auf den Anker liege_fuss stellen, dann liegt der Kopf links bei liege_kopf. Mit richtung +1 umgekehrt.
 //   Figuren: Maßstab 0,40–0,50 auf y 340 … 470 (boden = 400). Weiter vorn = kleineres y und höhere Ebene.
@@ -36,7 +36,7 @@
 // EBENEN (Nr. · Parallaxe). Mit zyklus liegt jede Schicht dreimal übereinander: Tag auf Nr., Abend auf Nr. + 0,3, Nacht auf Nr. + 0,6.
 //   0 · 0,06 Himmel (0,9: Sterne) · 1 · 0,3 Sonne und Mond · 3 · 0,12 Wolken · 4 · 0,14 Möwen hoch · 6 · 0,3 Horizont, fernes Meer, drei ferne Klippen
 //   (Platz für ein fernes Schiff: eigene Gruppe auf Ebene 7 bis 9 mit Parallaxe 0,3 am Anker schiff_fern) · 10 · 0,42 zwei Wellenbänder
-//   · 14 · 0,62 zwei Wellenbänder, drei Felszacken mit Schaum · 16 · 0,62 Möwen tief über dem Wasser · 24 · 1 Wasser und Brandung an der hinteren Kante
+//   · 14 · 0,62 zwei Wellenbänder, drei Felszacken mit Schaum · 16,9 · 0,62 Möwen tief über dem Wasser · 24 · 1 Wasser und Brandung an der hinteren Kante
 //   · 26 · 1 Felsplatte (Oberseite, Stirnseite, nasser Fuß) · 30 · 1 Risse, Schichtlinien, Pfützen, Tang, Muscheln, Kiesel · 32 · 1 Felsbrocken an den Rändern
 //   · 46 · 1 Dampf hinter den Figuren · [Figuren 50–71] · 82 · 1 Wasser und Schaum vor der Stirnseite · 84 · 1,12 Vordergrund: Welle, dunkle Felsspitzen
 //   (nur y < 240) · 85 · 1,2 und 85,4 · 1,3 zwei große dunkle Wellen ganz vorn (y < −100, für die Totale) · 86 · 1,1 Gischt vorn
@@ -46,8 +46,8 @@
 //   · liege_fuss [770,345] und liege_kopf [80,345] (die beiden Enden des Liegeplatzes)
 //   · whitebeard [1250,410] · feuerwand [−120,400] (Fußlinie der Feuerwand, links hinter Ace) · flucht_start [−300,440] · flucht_ende [−1100,440]
 //   · kante_r [1840,400] (rechtes Ende der Platte) · kante_l [−1260,400] (linker Rand des Orts, die Platte geht dort weiter) · kante_vorn [540,300]
-//   · kante_hinten [540,500] · horizont [540,740] · gestirn [x,y] (Sonne bzw. Mond der gewählten zeit) · schiff_fern [1500,740] · brocken_l [−640,488]
-//   · brocken_r [1700,486].
+//   · kante_hinten [540,560] · horizont [540,740] · gestirn [x,y] (Sonne bzw. Mond der gewählten zeit) · schiff_fern [1500,740] · brocken_l [−640,546]
+//   · brocken_r [1700,544].
 // MEHR (am Ort): y0, teil, zeit, ton (Farbton des Felsens je Zeit), totale { x, y, zoom } (Vorschlag für die weite Einstellung), horizontY,
 //   platte { x0, x1, yVorn, yHinten }, liege { x0, x1, y }, tau(t) (Tageslauf: 0 Mittag, 0,5 Sonnenuntergang, 1 Mitternacht, 2 nächster Mittag),
 //   abend(t) und nacht(t) (0…1, wie stark Abend bzw. Nacht gerade ist), dampfK(t), gestirnWelt(kx, ky, t) → { sonne: [x, y], mond: [x, y] }.
@@ -84,7 +84,7 @@ const TANG = { grund: 0x4a6a4a, schatten: 0x34503a, hell: 0x6a8a5a, linie: 0x243
 // Dampf je Zeit: Grundton, Schatten, Linie
 const DAMPF = { tag: [0xfafcfe, 0xc3d0e2, 0x8394b0], abend: [0xfff1e2, 0xe6b8a8, 0xb07a70], nacht: [0xa9b9de, 0x6f84b4, 0x3c4c7c] };
 const TAU = { tag: 0, abend: 0.5, nacht: 1 };
-const HY = 740, VORN = 300, HINTEN = 500, ENDE_R = 1840;
+const HY = 740, VORN = 300, HINTEN = 560, ENDE_R = 1840;
 
 export function baue(b, opt = {}) {
   const zeit = ZEITEN[opt.zeit] ? opt.zeit : 'tag';
@@ -214,12 +214,13 @@ export function baue(b, opt = {}) {
     vorn.push([ENDE_R, VORN]);
     for (let x = X0 - 120; x < ENDE_R - 90; x += 140) hinten.push([x, HINTEN + 6 * Math.sin(x * 0.009 + 1) + (rz() - 0.5) * 6]);
     hinten.push([ENDE_R - 24, HINTEN]);
-    const kappe = [[ENDE_R + 58, VORN + 20], [ENDE_R + 92, VORN + 70], [ENDE_R + 76, VORN + 128], [ENDE_R + 30, VORN + 160]];
+    const kappe = [[ENDE_R + 58, VORN + 20], [ENDE_R + 92, VORN + 70], [ENDE_R + 76, VORN + 128], [ENDE_R + 34, VORN + 205]];
     const yV = (x) => { for (let i = 0; i < vorn.length - 1; i++) if (x >= vorn[i][0] && x <= vorn[i + 1][0]) { const u = (x - vorn[i][0]) / (vorn[i + 1][0] - vorn[i][0]); return vorn[i][1] + (vorn[i + 1][1] - vorn[i][1]) * u; } return VORN; };
-    // Stirnseite bis unter das Wasser, mit Seitenfläche am rechten Ende
-    m26.teil([[X0 - 120, 60], ...vorn, kappe[0], kappe[1], [ENDE_R + 100, 250], [ENDE_R + 84, 60]], FELS.stirn, {});
-    m26.flach([[ENDE_R, VORN], kappe[0], kappe[1], [ENDE_R + 100, 250], [ENDE_R + 84, 60], [ENDE_R - 20, 60]], FELS.stirnS);
-    m26.flach([[ENDE_R - 60, VORN - 44], [ENDE_R - 4, VORN - 2], [ENDE_R - 20, 60], [ENDE_R - 110, 60]], FELS.stirnS, { art: 2 });
+    // Stirnseite bis knapp unter die Welle von Ebene 82 (tiefer schiene sie im Zeitraffer durch), mit Seitenfläche am rechten Ende
+    const FUSS = 172;
+    m26.teil([[X0 - 120, FUSS], ...vorn, kappe[0], kappe[1], [ENDE_R + 100, 250], [ENDE_R + 94, FUSS]], FELS.stirn, {});
+    m26.flach([[ENDE_R, VORN], kappe[0], kappe[1], [ENDE_R + 100, 250], [ENDE_R + 94, FUSS], [ENDE_R - 14, FUSS]], FELS.stirnS);
+    m26.flach([[ENDE_R - 60, VORN - 44], [ENDE_R - 4, VORN - 2], [ENDE_R - 14, FUSS], [ENDE_R - 90, FUSS]], FELS.stirnS, { art: 2 });
     // dicke Platte: helleres Band unter der vorderen Kante (Plattenrand), darunter die dunklere Wand
     const rand = vorn.map(([x, y], i) => [x, y - 44 - 5 * Math.sin(i * 1.7)]);
     m26.flach([...vorn, ...rand.slice().reverse()], mische(FELS.oben, FELS.stirn, 0.45));
@@ -228,7 +229,7 @@ export function baue(b, opt = {}) {
     for (let x = X0 + 60; x < ENDE_R - 80; x += 260 + rz() * 300) { const w = 70 + rz() * 90; m26.flach([[x, yV(x) - 6], [x + w, yV(x + w) - 6], [x + w - 12, yV(x + w) - 40], [x + 14, yV(x) - 40]], FELS.stirnS, { art: 2 }); }
     // nasser Fuß mit Algenrand
     const nass = []; for (let x = X0 - 120; x <= ENDE_R + 100; x += 60) nass.push([x, 246 + (rz() - 0.5) * 14]);
-    m26.flach([[X0 - 120, 60], ...nass, [ENDE_R + 100, 60]], FELS.nass);
+    m26.flach([[X0 - 120, FUSS], ...nass, [ENDE_R + 100, FUSS]], FELS.nass);
     m26.linie(nass, 9, TANG.grund); m26.linie(nass.map(([x, y]) => [x, y - 6]), 3.5, TANG.schatten);
     // Oberseite
     const oben = [...vorn, ...kappe, ...hinten.slice().reverse()];
@@ -247,7 +248,7 @@ export function baue(b, opt = {}) {
     // ---------------- 30 Schichtlinien, Risse, Pfützen, Tang, Muscheln, Kiesel
     const s30 = sch(30, 1), m30 = s30.maler({ kontur: 3 });
     const fuge = mische(FELS.oben, FELS.riss, 0.42);
-    for (const y0 of [340, 392, 446]) for (let x = X0; x < ENDE_R - 80; ) { const len = 180 + rz() * 420, pl = []; for (let u = 0; u <= 1.001; u += 0.25) pl.push([x + len * u, y0 + 5 * Math.sin((x + len * u) * 0.007 + y0) + (rz() - 0.5) * 4]); m30.linie(pl, [2.6, 1.2], fuge); x += len + 90 + rz() * 260; }
+    for (const y0 of [340, 392, 446, 506]) for (let x = X0; x < ENDE_R - 80; ) { const len = 180 + rz() * 420, pl = []; for (let u = 0; u <= 1.001; u += 0.25) pl.push([x + len * u, y0 + 5 * Math.sin((x + len * u) * 0.007 + y0) + (rz() - 0.5) * 4]); m30.linie(pl, [2.6, 1.2], fuge); x += len + 90 + rz() * 260; }
     for (let i = 0; i < 20; i++) {
       const x = X0 + 80 + rz() * (ENDE_R - X0 - 200), ab = rz() > 0.5, n = 3 + Math.floor(rz() * 3), pl = [[x, ab ? HINTEN - 6 : 306]];
       for (let j = 1; j <= n; j++) pl.push([pl[j - 1][0] + (rz() - 0.35) * 110, pl[j - 1][1] + (ab ? -1 : 1) * (20 + rz() * 30)]);
@@ -255,7 +256,7 @@ export function baue(b, opt = {}) {
       if (rz() > 0.5) { const [qx, qy] = pl[Math.min(2, pl.length - 1)]; m30.linie([[qx, qy], [qx + 40 + rz() * 50, qy + (rz() - 0.5) * 22]], [3, 1], FELS.riss); }
     }
     // Pfützen: flach, spiegeln den Himmel, nur außerhalb der freien Fläche und ganz hinten
-    const PF = [[-560, 356, 150, 17], [-930, 386, 120, 13], [-1480, 352, 170, 18], [1690, 356, 96, 13], [-240, 318, 84, 8], [1330, 317, 100, 8], [160, 487, 110, 7], [1010, 488, 130, 7]];
+    const PF = [[-560, 356, 150, 17], [-930, 386, 120, 13], [-1480, 352, 170, 18], [1690, 356, 96, 13], [-240, 318, 84, 8], [1330, 317, 100, 8], [-190, 546, 110, 7], [1010, 547, 130, 7]];
     for (const [x, y, rx, ry] of PF) {
       m30.flach(ellipse(x, y, rx + 5, ry + 3.5, 0, 30), FELS.riss);
       m30.flach(ellipse(x, y - 1.5, rx, ry, 0, 30), P.pfuetze);
@@ -279,10 +280,11 @@ export function baue(b, opt = {}) {
       mt.flach(ellipse(xx - 8, yy + 8, 9, 3, 0, 10), TANG.hell);
     }
     // Muscheln, ein Seestern, Kiesel (nur Ränder)
-    for (const [x, y] of [[-470, 322], [-820, 482], [1580, 330], [1630, 476], [-1250, 330]]) { m30.teil([[x - 11, y], [x - 8, y + 9], [x, y + 13], [x + 8, y + 9], [x + 11, y], [x, y - 3]], 0xf0e2d0, { kontur: 2.2, glatt: 1 }); m30.linien([[[x, y - 1], [x, y + 11]], [[x, y - 1], [x - 6, y + 9]], [[x, y - 1], [x + 6, y + 9]]], 1.4, 0xb89a8a); }
+    for (const [x, y] of [[-470, 322], [-820, 540], [1580, 330], [1630, 534], [-1250, 330]]) { m30.teil([[x - 11, y], [x - 8, y + 9], [x, y + 13], [x + 8, y + 9], [x + 11, y], [x, y - 3]], 0xf0e2d0, { kontur: 2.2, glatt: 1 }); m30.linien([[[x, y - 1], [x, y + 11]], [[x, y - 1], [x - 6, y + 9]], [[x, y - 1], [x + 6, y + 9]]], 1.4, 0xb89a8a); }
     { const [x, y] = [1610, 372], st = []; for (let i = 0; i < 10; i++) { const a = (i / 10) * 6.283 + 0.3, r = i % 2 ? 7 : 19; st.push([x + Math.cos(a) * r, y + Math.sin(a) * r * 0.62]); } m30.teil(st, 0xe8804a, { kontur: 2.2 }); m30.flach(ellipse(x, y, 4, 2.6, 0, 8), 0xf7b27c); }
     for (let i = 0; i < 46; i++) {
       const x = X0 + 60 + rz() * (ENDE_R - X0 - 160), randStreifen = rz() > 0.5, y = randStreifen ? 306 + rz() * 22 : HINTEN - 26 + rz() * 20, w = 12 + rz() * 18;
+      if (!randStreifen && x > -100 && x < 870) continue;                    // Liegeplatz bleibt frei
       stein(m30, x, y, w, w * 0.55, i % 3 ? FELS.stirn : FELS.hell, { kontur: 2.4, seed: i + 5 });
     }
 
@@ -295,9 +297,9 @@ export function baue(b, opt = {}) {
       m32.linie([[x - w * 0.02, y + h * 0.5], [x + w * 0.1, y + h * 0.9]], [3, 1.5], FELS.riss);
       m32.linie([[x + w * 0.16, y + h * 0.18], [x + w * 0.05, y + h * 0.44], [x + w * 0.2, y + h * 0.62]], [3.5, 1.5], FELS.riss);
     };
-    brocken(-1330, 485, 310, 200, 21); brocken(-1130, 480, 120, 74, 22);
-    brocken(-640, 488, 250, 168, 23); brocken(-500, 480, 124, 78, 24); brocken(-430, 310, 92, 44, 25);
-    brocken(1700, 486, 232, 150, 26); brocken(1585, 480, 108, 70, 27); brocken(1760, 322, 84, 40, 28);
+    brocken(-1330, 543, 310, 200, 21); brocken(-1130, 538, 120, 74, 22);
+    brocken(-640, 546, 250, 168, 23); brocken(-500, 538, 124, 78, 24); brocken(-430, 310, 92, 44, 25);
+    brocken(1700, 544, 232, 150, 26); brocken(1585, 538, 108, 70, 27); brocken(1760, 322, 84, 40, 28);
 
     // ---------------- 82 Wasser und Schaum vor der Stirnseite, Gischt
     const s82 = sch(82, 1), mvs = s82.maler({ kontur: 3.5, ohneTon: true });
@@ -312,13 +314,15 @@ export function baue(b, opt = {}) {
     // ---------------- 84 Vordergrund: dunkle Felsspitzen und große Welle (nur y < 240)
     const s84 = sch(84, 1.12), m84 = s84.maler({ kontur: 5.5 });
     const SPITZEN = [[-1560, 300, 150], [-840, 240, 120], [-150, 330, 172], [1010, 280, 150], [1730, 320, 165], [2470, 260, 130]];
+    // Sockel endet hinter dem Schaum (y 80 bis 125). Tiefer schiene er im Zeitraffer als Rechteck durch die Welle.
+    const SOCKEL = 82;
     for (const [x, w, h] of SPITZEN) {
-      const r = zufall(x + 9), p = [[x - w * 0.56, -60], [x - w * 0.5, 40 + h * 0.3], [x - w * 0.3 + r() * 20, 40 + h * 0.74], [x - w * 0.06, 40 + h], [x + w * 0.14, 40 + h * 0.82 + r() * 14], [x + w * 0.36, 40 + h * 0.5], [x + w * 0.52, 40 + h * 0.16], [x + w * 0.58, -60]];
+      const r = zufall(x + 9), p = [[x - w * 0.51, SOCKEL], [x - w * 0.5, Math.max(SOCKEL, 40 + h * 0.3)], [x - w * 0.3 + r() * 20, 40 + h * 0.74], [x - w * 0.06, 40 + h], [x + w * 0.14, 40 + h * 0.82 + r() * 14], [x + w * 0.36, 40 + h * 0.5], [x + w * 0.52, Math.max(SOCKEL, 40 + h * 0.16)], [x + w * 0.54, SOCKEL]];
       m84.teil(p, FELS.stirnS, {});
-      m84.flach([p[1], p[2], p[3], [x - w * 0.1, 40 + h * 0.7], [x - w * 0.28, 40 + h * 0.42], [x - w * 0.36, 40 + h * 0.1]], FELS.stirn);
+      m84.flach([p[1], p[2], p[3], [x - w * 0.1, 40 + h * 0.7], [x - w * 0.28, 40 + h * 0.42], [x - w * 0.36, Math.max(SOCKEL, 40 + h * 0.1)]], FELS.stirn);
       m84.flach([p[2], p[3], [x - w * 0.12, 40 + h * 0.86], [x - w * 0.26, 40 + h * 0.66]], FELS.hell, { alpha: 0.8 });
-      m84.flach([p[3], p[4], p[5], p[6], [x + w * 0.3, 40 + h * 0.16], [x + w * 0.1, 40 + h * 0.5]], FELS.nass, { art: 2 });
-      m84.linie([[x + w * 0.02, 40 + h * 0.86], [x + w * 0.1, 40 + h * 0.52], [x + w * 0.02, 40 + h * 0.26]], [4, 1.5], FELS.riss);
+      m84.flach([p[3], p[4], p[5], p[6], [x + w * 0.3, Math.max(SOCKEL, 40 + h * 0.16)], [x + w * 0.1, 40 + h * 0.5]], FELS.nass, { art: 2 });
+      m84.linie([[x + w * 0.02, 40 + h * 0.86], [x + w * 0.1, 40 + h * 0.52], [x + w * 0.02, Math.max(SOCKEL, 40 + h * 0.26)]], [4, 1.5], FELS.riss);
     }
     const mvf = s84.maler({ kontur: 4, ohneTon: true });
     mvf.wiege((x, y) => [12, 8, x * 0.01, 1.7]);
@@ -434,7 +438,7 @@ export function baue(b, opt = {}) {
     mitte: [540, 400], ace: [300, 400], jinbe: [820, 405], kampf: [560, 400], liege: [420, 345], liege_fuss: [770, 345], liege_kopf: [80, 345], whitebeard: [1250, 410],
     feuerwand: [-120, 400], flucht_start: [-300, 440], flucht_ende: [-1100, 440],
     kante_r: [ENDE_R, 400], kante_l: [ort.x0, 400], kante_vorn: [540, VORN], kante_hinten: [540, HINTEN],
-    horizont: [540, HY], gestirn, schiff_fern: [1500, HY], brocken_l: [-640, 488], brocken_r: [1700, 486],
+    horizont: [540, HY], gestirn, schiff_fern: [1500, HY], brocken_l: [-640, 546], brocken_r: [1700, 544],
   }, {
     y0: -500, teil: 'platte', zeit, ton: ZEITEN[zeit].ton, totale: { x: 620, y: 1180, zoom: 0.62 }, horizontY: HY,
     platte: { x0: X0, x1: ENDE_R, yVorn: VORN, yHinten: HINTEN }, liege: { x0: 40, x1: 800, y: 345 },

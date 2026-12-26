@@ -436,7 +436,6 @@ TOENE = {
 'kiste_deckel_zu': ('Der Deckel einer Holzkiste klappt zu. Kurz, hölzern.', ['wooden chest close', 'wood box lid shut', 'treasure chest close']),
 'fuesse_aufsetzen_erde': ('Kleine Füße setzen sanft auf der Erde auf. Ein Kind wird abgesetzt.', ['small feet land dirt', 'soft landing footsteps', 'child jump land soft']),
 'kinderschritte_erde_weg': ('Kinderschritte entfernen sich auf Erde, drei Schritte.', ['child footsteps dirt', 'footsteps walking away', 'small steps ground']),
-'spucken': ('Jemand spuckt kurz aus. Nah, trocken.', ['spit sound', 'spitting short', 'human spit']),
 'stoff_wischt': ('Stoff wischt über eine Wange. Kurz, leise.', ['cloth wipe', 'sleeve wipe face', 'fabric rub short']),
 'seilbruecke_schritte': ('Eine Seilbrücke knarrt, Bretter klappern unter schnellen Schritten. Über einer Schlucht.', ['rope bridge creak', 'wooden bridge footsteps', 'planks rattle steps']),
 'blaetterwirbel': ('Effektton: ein Windhauch mit wirbelndem Laub. Etwa 1 s.', ['leaves swirl wind', 'autumn leaves gust', 'leaf rustle whoosh']),

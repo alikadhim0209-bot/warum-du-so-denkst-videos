@@ -7,7 +7,7 @@
 // Frei aus Formen gezeichnet. Kein Bild, kein Logo, kein Markenzeichen.
 //
 // Optionen:
-//   teil:     'ruine' (einzige Ansicht; alle Einstellungen sind nur Kamera, siehe mehr.kamera)
+//   teil:     'ruine' (einzige Ansicht; alle Einstellungen sind nur Kamera, siehe ort.kamera)
 //   zeit:     'nacht' (einzige Tageszeit)
 //   glut:     0 … 1 (Standard 0.6). Stärke der Glut in Rissen, Balken und Nestern, Zahl der Funken. 0 = keine Glut, kein Funke.
 //   sitzH:    Höhe der Sitzkante über dem Boden in Pixel (Standard SITZ_H = 188, erlaubt 120 … 320).
@@ -72,8 +72,8 @@ const KAMERA = {
 export function baue(b, opt = {}) {
   if (opt.teil && opt.teil !== 'ruine') console.warn('banaro.js: Ansicht "' + opt.teil + '" gibt es nicht. Es gilt "ruine".');
   if (opt.zeit && opt.zeit !== 'nacht') console.warn('banaro.js: Tageszeit "' + opt.zeit + '" gibt es nicht. Es gilt "nacht".');
-  const zahl = (v, d, a, e) => { const n = Number(v ?? d); return klemme(Number.isFinite(n) ? n : d, a, e); };
-  const G = zahl(opt.glut, 0.6, 0, 1), SH = zahl(opt.sitzH, SITZ_H, 120, 320), SV = zahl(opt.schleier, 0.08, 0, 0.3);
+  const zahl = (name, v, d, a, e) => { const n = Number(v ?? d), w = klemme(Number.isFinite(n) ? n : d, a, e); if (w !== n) console.warn('banaro.js: ' + name + ' = "' + v + '" geht nicht (erlaubt ' + a + ' … ' + e + '). Es gilt ' + w + '.'); return w; };
+  const G = zahl('glut', opt.glut, 0.6, 0, 1), SH = zahl('sitzH', opt.sitzH, SITZ_H, 120, 320), SV = zahl('schleier', opt.schleier, 0.08, 0, 0.3);
   const ort = new Ort(b, { breite: 3200, hoehe: 3400, y0: -500, boden: 400, ton: TON });
   const X0 = ort.x0 - 150, X1 = ort.x1 + 150, WY = 520, HY = 1000, S = 400 + SH, INK = ort.kf;
   const F = FARBEN, rz = zufall(53);
@@ -345,7 +345,7 @@ export function baue(b, opt = {}) {
   const KX = 640, KY = 352;
   mb.flach(ellipse(KX, KY, 96, 25, 0, 30), BF.r, { alpha: 0.5 }); mb.teil(ellipse(KX, KY - 1, 84, 20, 0, 30), BF.s, { kontur: 3 });
   mb.flach(ellipse(KX + 8, KY - 5, 62, 12, 0, 24), BF.l, { alpha: 0.75 }); mb.linie(ellipse(KX, KY - 1, 84, 20, 0, 30).slice(8, 22), 3, BF.g, { alpha: 0.7 });
-  for (const [dx, dy, w] of [[-112, 10, 34], [-70, 30, 26], [96, 22, 30], [116, -10, 24], [30, -34, 22]]) stein(mb, KX + dx, KY + dy, w, w * 0.5, BF.r, { kontur: 2.4, seed: dx });
+  for (const [dx, dy, w] of [[-112, 10, 34], [60, 38, 26], [96, 22, 30], [116, -10, 24], [30, -34, 22]]) stein(mb, KX + dx, KY + dy, w, w * 0.5, BF.r, { kontur: 2.4, seed: dx });
   // Risse: dunkle Spalte, darin Glut
   const RISSE = [[[716, 350], [800, 338], [862, 350], [936, 330], [1010, 336]], [[612, 334], [592, 298], [640, 262], [622, 214], [668, 170]], [[-600, 468], [-500, 432], [-400, 442], [-316, 400], [-250, 352]],
     [[1300, 330], [1404, 300], [1474, 252], [1604, 236]], [[1700, 470], [1790, 442], [1900, 454], [1990, 420]], [[40, 250], [140, 222], [226, 238], [330, 190]], [[890, 232], [990, 204], [1086, 222], [1170, 186]],

@@ -101,7 +101,7 @@ export function erstelleDunkleFrucht(stil, o = {}) {
       T.linie([m([-13, 6]), m([-16, -8]), m([-11, -18])], 3.4, DF.g, { ref, a: 0.3, e: 0.3 });
     });
     void koerper;
-    fig.pt = { griff: { p: [0, -62], a: 0 }, stiel: { p: r([14, 134]), a: Z.roll }, boden: { p: [0, -96], a: 0 }, mitte: { p: [0, 0], a: 0 } };
+    fig.pt = { griff: { p: [0, -62], a: 0 }, stiel: { p: r([14, 134]), a: Z.roll }, boden: { p: [0, Math.min(-96, ...[[-4, 135], [12, 141], [26, 128]].map((q) => r(q)[1]))], a: 0 }, mitte: { p: [0, 0], a: 0 } };
   });
 }
 
@@ -516,10 +516,12 @@ export function erstelleTrinkschale(stil, o = {}) {
 
 // =====================================================================================================================================
 //  DECKE  (E02: Ace sitzt nass an Deck, die Decke liegt um seine Schultern). Zwei Schichten: 'hinten' unter der Figur, 'vorn' über der Figur.
+//  Arme unter der Decke: Hände auf den Knien, zustand.schulter = halbe Schulterbreite + 40 (hängende Arme: + 70). Greift ein Arm nach vorn:
+//  zustand.armFrei = 'L' | 'R' (Hand der Figur, L = Bild rechts) → diese Bahn ist zurückgeschlagen, Arm und Hand sind frei zu sehen.
 // =====================================================================================================================================
 const WOLLE = satz(0x6f7f96, { s: 0x3f4a62, r: 0x5d6c84, l: 0x2a3246, g: 0xaab6cc }), WOLLE2 = satz(0x62728a, { s: 0x384258, r: 0x526078, l: 0x242c3e, g: 0x9aa6bc });
 export function erstelleDecke(stil, o = {}) {
-  const Z = { schulter: 190, laenge: 640, zu: 0.3, nass: 0, zeit: 0, wind: 0 }, schicht = o.schicht ?? 'beide';
+  const Z = { schulter: 190, laenge: 640, zu: 0.3, nass: 0, zeit: 0, wind: 0, armFrei: 0 }, schicht = o.schicht ?? 'beide';
   return huelle(stil, 'decke', o, Z, (T, Z, fig) => {
     const S = Z.schulter, L = Z.laenge, zu = kl(Z.zu), n = kl(Z.nass), wd = Math.sin(Z.wind) * 14, sw = (y) => wd * kl(-y / L) ** 2;
     const P = (pts) => pts.map(([x, y, e]) => (e ? [x + sw(y), y, 1] : [x + sw(y), y]));
@@ -532,6 +534,12 @@ export function erstelleDecke(stil, o = {}) {
     if (schicht !== 'hinten') {
       const gb = mi(S * 0.66, -34, zu), gm = mi(S * 0.6, -22, zu), gt = mi(S * 0.5, 8, zu);
       for (const s of [1, -1]) {                                                 // zwei Bahnen über den Schultern, hängen vorn herunter; bei zu = 1 liegt die linke über der rechten
+        if (Z.armFrei === (s > 0 ? 'L' : 'R')) {                                  // dieser Arm greift nach vorn: die Bahn ist zurückgeschlagen und bedeckt nur die Schulter, der Arm kommt darunter hervor
+          const k = T.form([kurve(P([[s * 46, 22], [s * S * 0.6, 40], [s * (S + 30), 8], [s * (S + 44), -90], [s * (S + 26), -168, 1], [s * S * 0.72, -146], [s * S * 0.5, -120], [s * 74, -78], [s * 40, -24]]))], WOLLE, { kontur: 6, d: 14 });
+          T.falte(k, P([[s * (S * 0.6), 18], [s * (S * 0.84), -50], [s * (S * 0.92), -130]]), 11, WOLLE); T.linie(P([[s * 62, 16], [s * S * 0.6, 28], [s * (S + 14), 4]]), 7, WOLLE.g, { ref: k, a: 0.3, e: 0.3 });
+          if (n > 0.02) T.clip(k, ellipse(s * S * 0.7, -10, 84, 34, 0, 16), WOLLE.s, { alpha: al(0.36 * n) });
+          continue;
+        }
         const fl = T.form([kurve(P([[s * 46, 22], [s * S * 0.6, 40], [s * (S + 30), 8], [s * (S + 60), -L * 0.4], [s * (S + 84), -L * 0.93, 1], [s * gb, -L * 0.87, 1], [s * gm, -L * 0.45], [s * gt, -150], [s * 40, -24]]))], WOLLE, { kontur: 6, d: 14 });
         streifen(fl);
         T.falte(fl, P([[s * (S * 0.75), 14], [s * (S * 0.82), -L * 0.3], [s * (S * 0.7), -L * 0.62]]), 13, WOLLE); T.falte(fl, P([[s * (S + 20), -40], [s * (S + 44), -L * 0.5], [s * (S + 50), -L * 0.86]]), 10, WOLLE);

@@ -50,7 +50,7 @@ export const szenen = [
         const hg = gruppe(b, 5); hg.add(flaeche(b.stil, R(-3000, -3000, 4000, 5000), 0xcfe3ee, { ordnung: 0 }));
         hg.add(flaeche(b.stil, R(-3000, -3000, 4000, 404), 0x5f95b4, { ordnung: 1 }));
         const n = num(o.s, 1), ms = num(o.ms, MS[n]);
-        const s = stelle(b, ERZ[n], { x: num(o.x, 540), y: 400 + HH[n] * ms, massstab: ms, ebene: 40, ...(o.sch ? { schicht: o.sch } : {}), ...(o.var ? { variante: o.var } : {}), zustand: { ansicht: o.an ?? 'seite', wasser: num(o.w, 1) } });
+        const s = stelle(b, ERZ[n], { x: num(o.x, 540), y: 400 + HH[n] * ms, massstab: ms, ebene: 40, ...(o.sch ? { schicht: o.sch } : {}), ...(o.var ? { variante: o.var } : {}), ...(o.str ? { strich: Number(o.str) } : {}), zustand: { ansicht: o.an ?? 'seite', wasser: num(o.w, 1) } });
         bild = (t) => {
           const z = { wiegen: t * 1.2, wind: t * 2, flagge: t * 4, flammeT: t, nassT: t, lichtT: t };
           for (const [k, name] of [['seg', 'segel'], ['hm', 'halbmast'], ['nass', 'nass'], ['au', 'auftauchen'], ['fl', 'flamme'], ['gi', 'gischt'], ['nei', n === 2 ? 'neigung' : 'neig'], ['br', 'bruch'], ['fe', 'segelFetzen']]) if (o[k] != null) z[name] = Number(o[k]);

@@ -12,6 +12,10 @@
 //   schicht 'alles' (Standard) | 'hinten' | 'vorn'   Für Figuren AN BORD das Schiff zweimal bauen: 'hinten' auf eine Ebene unter den Figuren (Masten, Segel, Flagge, ferne Bordwand),
 //           'vorn' auf eine Ebene über den Figuren (Rumpf, Reling, Aufbauten, Antrieb, Flamme, Wasser). Beide bekommen je Bild denselben zustand (Helfer setzeSchiff).
 //
+//   strich (Zahl, Standard 1)   Faktor für die Linienbreite. Zeigt man ein Schiff größer als im Film-Massstab, werden sonst die Linien zu dick: strich = Film-Massstab / massstab
+//           (z. B. S1 mit massstab 0,7 → strich 0,43). In 'hinten' und 'vorn' denselben Wert geben.
+//   In der Bugansicht sitzt das Segelzeichen auf dem vordersten Segel (am Hauptmast wäre es verdeckt).
+//
 // ZUSTAND (alle): ansicht 'seite' | 'bug', wiegen (Phase, rad; Rumpf schaukelt), wind (Phase; Segel, Flagge), segel 0..1 (eingerollt → gesetzt), flagge (Phase),
 //   wasser 1 | 0 (eigenes Wasserband mit Gischt vor dem Rumpf; 0, wenn die Szene eigenes Wasser davor hat, z. B. die vordere Welle von orte/meer.js), wasserFarbe.
 //   S1 zusätzlich: auftauchen 0..1 (0 = unter Wasser, nur Schatten und Blasen · 0,5 = der Bug bricht steil durch · 1 = liegt gerade), nass 0..1 (Wasser läuft in Bahnen ab),
@@ -303,10 +307,13 @@ function bugSicht(T, Z, S, G, W, lay) {
   const { balken, zweiton } = stift(Th), { L, F } = S, b = S.breite ?? L * 0.2, bR = S.bug ?? 260, FC = S.FC ?? 0, SC = S.SC ?? 0, zier = S.zier ?? GOLD, pt = {};
   const YT = F + bR * 0.8 + FC * 0.6, dip = 130, B2 = b * 1.2, YM = F + 60;
   const ms = [...S.masten].sort((a, c) => a.x - c.x);                    // Masten von hinten nach vorn
+  { const h = ms.findIndex((m) => m.haupt && m.zeichen), v = ms.length - 1;   // Zeichen aufs vorderste Segel: am Hauptmast würde es verdeckt
+    if (h >= 0 && h < v && ms[v].segel) { ms[v] = { ...ms[v], zeichen: ms[h].zeichen }; ms[h] = { ...ms[h], zeichen: null }; } }
   ms.forEach((m, i) => {
     const fd = ms.length > 1 ? 0.76 + 0.24 * i / (ms.length - 1) : 1, x = (ms.length > 1 ? (i - (ms.length - 1) / 2) * -90 : 0), yb = m.fuss != null ? m.fuss * 0.9 : YM - 40 + (1 - fd) * 260;
     const r = mastBau(Th, G, m, Z, [x, yb], B2 * 0.92 * fd, () => YM + 20, true, fd);
-    if (m.haupt || !pt.mast) { pt.mast = { p: r.top }; pt.nest = { p: r.nest }; pt.flagge = { p: r.flagge }; if (r.zeichen) pt.zeichen = { p: r.zeichen }; }
+    if (m.haupt || !pt.mast) { pt.mast = { p: r.top }; pt.nest = { p: r.nest }; pt.flagge = { p: r.flagge }; }
+    if (r.zeichen && (m.zeichen || !pt.zeichen)) pt.zeichen = { p: r.zeichen };
   });
   if (SC) {                                                             // Heckaufbau: Kajütenwand mit Tür und Fenstern
     const w = B2 * 0.8, y0 = YM - 20, y1 = YM + SC * 0.9, f = S.aufbau ?? S.hull, r = Th.form([[[-w, y0], [w, y0], [w, y1], [-w, y1]].map(G)], f, { kontur: KM, d: 22 * dq });
@@ -391,7 +398,7 @@ function schiff(stil, o, spec) {
   const Z = { ansicht: 'seite', wiegen: 0, wind: 0, segel: 1, flagge: 0, wasser: 1, wasserFarbe: 0x5f95b4, ...(spec.zustand || {}) };
   const schicht = o.schicht ?? 'alles', lay = { h: schicht !== 'vorn', v: schicht !== 'hinten' }, fern = o.variante === 'fern';
   const fig = huelle(stil, spec.name, o, Z, (T, Z, fig) => {
-    strich(spec.k ?? 1);
+    strich((spec.k ?? 1) * (o.strich ?? 1));
     const g = geo(spec), bugA = Z.ansicht === 'bug', au = spec.tauchen ? klemm(Z.auftauchen ?? 1) : 1, W = ([x, y]) => [x, y - spec.H];
     const wg = Math.sin(Z.wiegen) * 0.045 + (Z.neig ?? 0), hub = Math.cos(Z.wiegen * 1.3) * 14;
     // Auftauchen: von der Seite dreht das Schiff um das Heck (Bug zuerst), von vorn steigt es hoch und springt kurz über die Wasserlinie.

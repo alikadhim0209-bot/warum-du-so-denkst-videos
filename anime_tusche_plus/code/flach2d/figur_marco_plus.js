@@ -507,13 +507,13 @@ export const POSEN = {
   klopfen(fig, Z, K) {                                                  // die rechte Hand (Bild links) liegt außen in Schulterhöhe auf der Schulter des Nachbarn, die linke in der Hüfte
     K.becken.position.set(-6, 902, 0); K.brust.rotation.z = 0.035; K.kopf.rotation.z = 0.07;
     fig.stelle('R', [-84, B]).stelle('L', [110, B]);
-    fig.greife('R', [-420, 1262], -0.8, { knick: 1 }); sanft(K, 'R'); Z.hand.R = 'offen';
+    fig.greife('R', [-400, 1222], -1.1, { knick: 1 }); sanft(K, 'R'); Z.hand.R = 'offen';
     hueftHand(fig, Z, K, 'L');
   },
   klopfen_L(fig, Z, K) {                                                // dasselbe mit der linken Hand (Bild rechts), die rechte in der Hüfte
     K.becken.position.set(6, 902, 0); K.brust.rotation.z = -0.035; K.kopf.rotation.z = -0.07;
     fig.stelle('L', [84, B]).stelle('R', [-110, B]);
-    fig.greife('L', [420, 1262], 0.8, { knick: -1 }); sanft(K, 'L'); Z.hand.L = 'offen';
+    fig.greife('L', [400, 1222], 1.1, { knick: -1 }); sanft(K, 'L'); Z.hand.L = 'offen';
     hueftHand(fig, Z, K, 'R');
   },
 };

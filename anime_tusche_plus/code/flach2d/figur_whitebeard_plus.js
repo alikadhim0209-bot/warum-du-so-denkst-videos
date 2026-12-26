@@ -16,7 +16,7 @@
 //   schale 0/1 (große Trinkschale an der rechten Hand), nick 0…1 (Kopf im Nacken: Gesicht rückt hoch), bart (Bartspitzen wippen: −1…1), falten 0/1 (tiefe Stirnfalten),
 //   hand.L/R = 'locker' | 'offen' | 'faust', arm.L/R = 'hinter' | 'vor' | 'ganz_hinten', wind, windY (Mantel, Zipfel, Bart), atem, dreh, blick, lid, mundAuf.
 // GESICHTER: standard, neutral, ernst, wut, traurig, schreck, lachen, laecheln, sorge, schlaf.
-// POSEN: stehen (mit waffe: Stab steht neben ihm), waffe_hoch, ausholen, schlag, hand_reichen, hand_schulter, lachen_stehen, thronen, trinken, abwehr, lachen (sitzend).
+// POSEN: stehen (mit waffe: Stab steht neben ihm), waffe_hoch, ausholen, schlag, hand_reichen, hand_schulter, lachen_stehen, thronen, trinken, abwehr, lachen, schlafen (Kopf auf der Brust), trinken_abwehr (trinkt, linker Arm wehrt ab), halten_kopf (flache Hand auf dem Kopf eines Kleineren) – alle sitzend.
 //   Einseitige Posen nehmen den RECHTEN Arm (Bild links). Mit „_L“ am Namen gespiegelt: ausholen_L, schlag_L, hand_reichen_L, hand_schulter_L, abwehr_L.
 //   Sitz-Posen (thronen, trinken, abwehr, lachen): Sitzfläche 560 über dem Boden, Armlehnen oben bei 1010 (Bauraum; mal massstab × SK = Welt). Oberschenkel sind verkürzt (zeigen zur Kamera).
 // MASSE im Bauraum: Scheitel 2264, Schulter ±330 / 1800, Hüfte ±110 / 1060, Handgelenk hängt bei 1030, Bartspitzen ±296 (Kopf 360), mit Waffe am Boden bis rund 2520 hoch, mit erhobener Waffe bis rund 3150.
@@ -558,6 +558,16 @@ export const POSEN = {
     sitz(fig, Z, K); K.brust.rotation.z = -0.02; K.kopf.rotation.z = -0.03; Z.nick = 0.5; lehnen(fig, Z, K, 'L');
     fig.armPunkte('R', [-372, 1180], [-112, 1436], 2.86); Z.hand.R = 'locker'; Z.arm.R = 'vor'; Z.schale = 1;        // Ellbogen unten, der Unterarm steigt vor der rechten Brust zum Kinn
   },
+  schlafen(fig, Z, K) {                                                   // wie thronen, der Kopf ist auf die Brust gesunken (dazu gesicht('schlaf')); im Film atmet er über Z.atem
+    sitz(fig, Z, K, 716); K.brust.rotation.z = 0.03; K.hals.rotation.z = 0.05; K.kopf.rotation.z = 0.1; Z.nick = -1.4; lehnen(fig, Z, K);
+  },
+  trinken_abwehr(fig, Z, K) {                                             // trinkt weiter, der linke Arm (Bild rechts) hält nebenbei jemanden auf Abstand
+    POSEN.trinken(fig, Z, K); fig.armPunkte('L', [600, 1310], [860, 1440]); Z.hand.L = 'offen'; Z.arm.L = 'vor';
+  },
+  halten_kopf(fig, Z, K) {                                                // sitzend: der rechte Arm ist nach außen gestreckt, die flache Hand liegt oben auf einem Kopf neben ihm
+    sitz(fig, Z, K); K.brust.rotation.z = 0.03; K.kopf.rotation.z = 0.05; lehnen(fig, Z, K, 'L');
+    fig.armPunkte('R', [-610, 1420], [-900, 1560], -1.25); Z.hand.R = 'offen'; Z.arm.R = 'vor';
+  },
   abwehr(fig, Z, K) {                                                     // sitzend: der rechte Unterarm wischt auf seiner Seite nach außen
     sitz(fig, Z, K); K.brust.rotation.z = 0.04; K.kopf.rotation.z = 0.05; lehnen(fig, Z, K, 'L');
     fig.armPunkte('R', [-600, 1310], [-900, 1480]); Z.hand.R = 'offen'; Z.arm.R = 'vor';
@@ -567,6 +577,6 @@ export const POSEN = {
     fig.greife('R', [-300, 740], 0.25); sanft(K, 'R'); Z.hand.R = 'offen'; Z.arm.R = 'vor';
   },
 };
-for (const n of ['ausholen', 'schlag', 'hand_reichen', 'hand_schulter', 'abwehr']) POSEN[n + '_L'] = spiegel(POSEN[n]);
+for (const n of ['ausholen', 'schlag', 'hand_reichen', 'hand_schulter', 'abwehr', 'halten_kopf', 'trinken_abwehr']) POSEN[n + '_L'] = spiegel(POSEN[n]);
 /** Posen, in denen Glieder mit Absicht verkürzt sind (für die Skelett-Prüfung). */
-export const SITZ_POSEN = ['thronen', 'trinken', 'abwehr', 'abwehr_L', 'lachen'];
+export const SITZ_POSEN = ['thronen', 'trinken', 'abwehr', 'abwehr_L', 'lachen', 'schlafen', 'trinken_abwehr', 'halten_kopf', 'halten_kopf_L'];
