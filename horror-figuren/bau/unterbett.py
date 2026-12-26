@@ -47,9 +47,19 @@ def lider(f, d=.026):
     S = f.st; S.strich([(.155, 7.238 - d*.4), (.21, 7.318 - d), (.31, 7.362 - d), (.40, 7.352 - d), (.47, 7.312 - d*.8), (.535, 7.285 - d*.6)], .020, '#0b090c', 30, 'anfang', True, heben=.010)
     for x, y, dx, dy in [(.42, 7.342, .045, .050), (.47, 7.308, .060, .040), (.51, 7.288, .060, .022)]: S.strich([(x, y - d*.8), (x + dx*.6, y - d*.8 + dy*.4), (x + dx, y - d*.8 + dy)], .013, '#0b090c', 6, 'ende', True)
 
+def muede(f):
+    """Schlaeft schlecht: weiche Augenringe (Farbe) mit feiner Falte darunter, dazu etwas Zeichnung in der Haut (Wangenroete, Schraffur, Falte an Nase und Stirn)."""
+    rng = np.random.default_rng(4); V = f.V; C = f.hautfarbe; ink = '#8d5d55'; S = f.st
+    for q, st, d in [('#d98f7c', .16, .30), ('#c79a86', .10, .16)]:   # unregelmaessige Flecken
+        for i in range(26): x = rng.uniform(-.75, .75); y = rng.uniform(6.2, 7.0); g = np.exp(-((np.abs(V[:, 0] - x)/d)**2 + ((V[:, 1] - y)/d)**2))*(V[:, 2] > .2)*st; C[:] = C*(1 - g[:, None]) + hexc(q)*g[:, None]
+    S.strich([(.15, 7.160), (.23, 7.085), (.34, 7.058), (.45, 7.085), (.52, 7.135)], .0105, '#6b4152', 26, 'mitte', True, heben=.008)   # Rand des Augenrings
+    S.strich([(.21, 7.045), (.31, 7.012), (.42, 7.030)], .0062, ink, 18, 'mitte', True, heben=.008)
+    for k in range(4): S.strich([(.50 + k*.034, 6.90 - k*.012), (.475 + k*.034, 6.81 - k*.012)], .0055, ink, 8, 'mitte', True, heben=.008)   # Schraffur auf der Wange
+    S.strich([(.185, 6.86), (.235, 6.78), (.262, 6.69)], .0070, ink, 16, 'anfang', True, heben=.008)
+
 def nele():
-    f = Figur(dict(id='ub.nele', name='Nele (unter dem Bett)', kopf=1.05, makro=dict(gender=0, age=.52, muscle=.5, weight=.55, height=.3), farben=dict(ringstark=.05)))
-    sommersprossen(f); lider(f); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
+    f = Figur(dict(id='ub.nele', name='Nele (unter dem Bett)', kopf=1.05, makro=dict(gender=0, age=.52, muscle=.5, weight=.55, height=.3), farben=dict(ringstark=.62, ring='#8a5a70')))
+    muede(f); sommersprossen(f); lider(f); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
     f.haar(dict(pony=31, seite=6, hinten=-36, lang=0, dicke=.05, farbe='#6e4d28', breite=24, wild=.2, reihen=1, stirn=36)); locken(f)
     f.kleid('toigo_wool_pants', ['#5d7391'], mu={0: ['streifen', '#c9d3dd', 1.5]}).kleid('toigo_fisherman_sweater', ['#5d7391'], lift=.10, falten=.05, mu={0: ['streifen', '#7f93ad', 1.5]}); revers(f, '#5d7391', '#93a6bf'); f.fertig(AUS + 'nele.glb')
 
