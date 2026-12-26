@@ -31,9 +31,16 @@ for i, (t, f, g) in enumerate(TL):
     if i % 3 == 1: treffer(spur, t, TR_[(i*5 + f) % len(TR_)], .30*g, (f % 8 - 3.5)*.07, 1 + .10*(i*7 % 5 - 2)/2)
 spur = np.stack([hall(spur[:, c], .16, 2400, .28)[:len(spur)] for c in (0, 1)], 1); spur /= np.abs(spur).max()
 def trommeln(t0, t1, g, blende=.02): n = min(int((t1 - t0)*SR), len(spur), N - int(t0*SR)); x = spur[:n]*g; o = int(blende*SR); x = x.copy(); x[-o:] *= np.linspace(1, 0, o)[:, None]; i = int(t0*SR); fx[i:i + n] += x
-trommeln(T1, T1E, .34); trommeln(T2, D, .36, .012)
+AUS, AUSL = ZT['aus2']; SPA = ZT['spalt']   # am Schluss werden dieselben Schlaege langsamer und bleiben stehen
+trommeln(T1, T1E, .34); trommeln(T2, AUS, .36, .01)
+spaet = lambda t: None if t <= AUS - T2 or t - (AUS - T2) >= AUSL/2*.985 else AUS + AUSL*(1 - np.sqrt(1 - 2*(t - AUS + T2)/AUSL))
+sp2 = np.zeros((N, 2)); mx = None
+for i, (t, f, g) in enumerate(TL):
+    t1 = spaet(t)
+    if t1: q = spur[int((t - .006)*SR):int((t + .16)*SR)].copy(); o = int(.05*SR); q[-o:] *= np.linspace(1, 0, o)[:, None]; q[:int(.003*SR)] *= np.linspace(0, 1, int(.003*SR))[:, None]; j = int((t1 - .006)*SR); q = q[:N - j]; sp2[j:j + len(q)] += q*.36*(1 - .35*(t1 - AUS)/AUSL); EV.append([round(t1, 3), 'Trommeln wird langsamer']) if g >= .9 else None
+fx += sp2
 for t, f, g in TL:
-    for t0, t1 in ((T1, T1E), (T2, D)):
+    for t0, t1 in ((T1, T1E), (T2, AUS)):
         if g >= .9 and t0 + t < t1 - .1: EV.append([round(t0 + t, 3), 'Fingertrommeln'])
 # ---- Regen: nur in Bildern mit Regen
 RG = rms(filt(k('regen_fenster'), 180, 9000)); off = 0
@@ -45,7 +52,6 @@ s4 = schn(a('E4')); u4 = nach(s4); regen(s4, u4 + .62, .038, None, None, .04, .5
 s6 = schn(ZT['blitz'][0] + .1); regen(s6, schn(ZT['blitz'][1]), .026)
 s9 = schn(a('E9')); regen(s9, nach(s9), .026, None, 4200)
 for t0, t1, g, hi in ((schn(a('ANRUF', .62)), schn(a('D0')), .016, 2200), (schn(a('K1')), schn(a('D1')), .016, 2200), (schn(a('K2')), schn(a('KLICK')), .016, 2200), (schn(a('K3')), schn(e('K3', -2.15)), .016, 2200), (schn(e('K3', -2.15)), schn(w('K3', 6)), .038, 7000), (schn(w('K3', 6)), schn(a('STILL')), .016, 2200)): regen(t0, t1, g, None, hi)
-regen(TE, D, .013, None, 2400, .2, .012)
 # ---- Ankunft: Reifen auf Sand, steht; Riegel vier; Lampe aus
 t0 = schn(a('E1')); tx = filt(k('taxi_haelt'), 60, 2600); leg(fx, t0 + .85, rand(tx, .5, .4), .085, -.1); leg(fx, t0, rand(filt(k('auto_innen')[int(9*SR):int(12.2*SR)], 45, 700), .3, 1.4), .06, -.1)
 tr(t0 + 4.37, st('lichtschalter_2', 0, .3, .001, .15), .035, 'Scheinwerfer aus', -.3)
@@ -80,7 +86,15 @@ leg(fx, schn(a('K3')) + .45, norm(filt(st('stuhl_1', .5, 1.1, .1, .25), 90, 3500
 leg(at, a('STILL', .75), rand(atf[int(1.45*SR):int(2.3*SR)], .04, .18), .075)
 # ---- dritter Riegel: beinahe lautlos, Ohr rueckt naeher
 d0, d1 = ZT['dreh']; leg(fx, d0, norm(filt(st('stoff', 1.5, 2.3, .15, .3), 120, 1300)), .05, .3); tr(d1 - .04, norm(filt(riegel, 90, 1500)), .15, 'dritter Riegel, ganz leise', .3); schmatz(d1 + .05, .12, -.2)
-leg(at, a('MUEDE', .1), rand(atf[int(1.45*SR):int(2.95*SR)], .15, .5), .085); leg(at, a('E11', .2), rand(atf[int(3.15*SR):int(4.6*SR)], .1, .4), .045)
+leg(at, a('MUEDE', .1), rand(atf[int(1.45*SR):int(2.75*SR)], .15, .4), .085)
+# ---- Schluss: letzter Riegel, die Luke hebt sich, das Ohr legt sich nass an, der Finger tippt aufs Kissen; sie atmet ruhig weiter
+leg(fx, SPA['klack'] - .46, norm(filt(st('stoff', 1.5, 2.0, .1, .2), 120, 1300)), .05, .3); tr(SPA['klack'], riegel, .50, 'letzter Riegel auf', .2)
+h0, h1 = SPA['hub']; kn = filt(k('tuer_knarrt'), 120, 5000); eh = np.sqrt(np.convolve(kn**2, np.ones(int(.8*SR))/int(.8*SR), 'valid')[::480]); i0 = int(np.argmax(eh))*480; leg(fx, h0, norm(rand(kn[i0:i0 + int((h1 - h0 + .1)*SR)], .06, .22)), .15, .05); EV.append([round(h0, 3), 'Luke hebt sich'])
+leg(fx, SPA['ohr'] - .62, norm(filt(st('stoff', 1.5, 2.2, .15, .25), 120, 1500)), .08, -.1); schmatz(SPA['ohr'] - .12, .22, -.05); EV.append([round(SPA['ohr'] - .12, 3), 'Ohr legt sich an'])
+weichk = norm(filt(st('koerper_faellt_4', 0, .22, .002, .14), 60, 900))
+for i, t in enumerate(SPA['tapp']): tr(t, weichk, (.17, .15, .16)[i], 'Finger tippt aufs Kissen', .2, 1.25); treffer(fx, t, PR[i], .055, .2, .8)
+for i, t in enumerate((SPA['tapp'][0] - .55, SPA['tapp'][1] + .75)): leg(at, t, rand(atf[int((1.45, 3.15)[i]*SR):int((2.75, 4.5)[i]*SR)], .25, .5), .050)
+leg(at, a('E11', .2), rand(atf[int(3.15*SR):int(4.6*SR)], .1, .4), .045)
 # ---- Musik: ein tiefer Ton, nur an drei Stellen, am Schluss langsam mehr
 dr = filt(k('drone_dunkel'), 34, 420); tief = rms(filt(k('The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe')[int(20*SR):int(60*SR)], 34, 900))
 def flaeche(x, t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(x, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .02), g)
