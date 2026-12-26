@@ -18,4 +18,4 @@ Kopf oder Zahl? Schreib es rein, BEVOR sie wirft. Und dann schau dir die Münze 
 Links oder rechts: Auf wen hättest du gehört?
 Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken, der sich nie entscheiden kann, und den Kanal abonnieren. Die nächste Geschichte wartet schon.
 
-**Titelbilder:** `titelbilder/entweder-1.jpg` (Hana mit der Münze, verrät nichts vom Schluss), `titelbilder/entweder-2.jpg` (die Hände auf ihren Schultern)
+**Titelbilder:** `titelbilder/entweder-1.jpg` (Hanas Gesicht ganz nah mit den zwei Augenfarben, verrät nichts vom Schluss), `titelbilder/entweder-2.jpg` (die Hände auf ihren Schultern)
