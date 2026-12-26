@@ -41,7 +41,11 @@
   {
    "id": "l3",
    "who": "erzaehler",
-   "text": "[amused] Karim glaubt ihr das. Großer Fehler."
+   "text": "[amused] Karim glaubt ihr das. Großer Fehler.",
+   "vor": [
+    0.32,
+    0.25
+   ]
   },
   {
    "id": "l4",
@@ -51,7 +55,11 @@
   {
    "id": "l5",
    "who": "erzaehler",
-   "text": "[playful] Erstes Zeichen: die Tasse."
+   "text": "[playful] Erstes Zeichen: die Tasse.",
+   "vor": [
+    0.27,
+    0.2
+   ]
   },
   {
    "id": "l6",
@@ -76,12 +84,20 @@
   {
    "id": "l10",
    "who": "erzaehler",
-   "text": "[dry] Lässt sogar seinen Kaffee kalt werden. Der merkt gar nichts, denkt Lena."
+   "text": "[dry] Lässt sogar seinen Kaffee kalt werden. Der merkt gar nichts, denkt Lena.",
+   "vor": [
+    0.12,
+    0.06
+   ]
   },
   {
    "id": "l11",
    "who": "erzaehler",
-   "text": "[building tension] Nach einer Stunde platzt es aus ihr heraus."
+   "text": "[building tension] Nach einer Stunde platzt es aus ihr heraus.",
+   "vor": [
+    0.12,
+    0.06
+   ]
   },
   {
    "id": "l12",
@@ -91,7 +107,11 @@
   {
    "id": "l13",
    "who": "karim",
-   "text": "[startled, sorry] Oh nein. Warum sagst du denn nichts?"
+   "text": "[startled, sorry] Oh nein. Warum sagst du denn nichts?",
+   "vor": [
+    0.12,
+    0.06
+   ]
   },
   {
    "id": "l14",
@@ -111,12 +131,20 @@
   {
    "id": "l17",
    "who": "karim",
-   "text": "[barely audible, swallows] Heute war mein letzter."
+   "text": "[barely audible, swallows] Heute war mein letzter.",
+   "vor": [
+    0.5,
+    0
+   ]
   },
   {
    "id": "l18",
    "who": "erzaehler",
-   "text": "[softly] Der Karton mit seinen Sachen steht seit einer Stunde neben dem Tisch."
+   "text": "[softly] Der Karton mit seinen Sachen steht seit einer Stunde neben dem Tisch.",
+   "vor": [
+    0.12,
+    0.06
+   ]
   },
   {
    "id": "l19",
@@ -126,12 +154,20 @@
   {
    "id": "l20",
    "who": "karim",
-   "text": "[sad half laugh] Ich dachte, das steht mir im Gesicht."
+   "text": "[sad half laugh] Ich dachte, das steht mir im Gesicht.",
+   "vor": [
+    0.4,
+    0
+   ]
   },
   {
    "id": "l21",
    "who": "erzaehler",
-   "text": "[calm] Psychologen nennen das die Illusion der Transparenz: Wir überschätzen, wie gut andere uns unsere Gefühle ansehen."
+   "text": "[calm] Psychologen nennen das die Illusion der Transparenz: Wir überschätzen, wie gut andere uns unsere Gefühle ansehen.",
+   "vor": [
+    0.27,
+    0.2
+   ]
   },
   {
    "id": "l22",
@@ -146,7 +182,11 @@
   {
    "id": "l24",
    "who": "karim",
-   "text": "[exhales, relieved, close to tears] Alles."
+   "text": "[exhales, relieved, close to tears] Alles.",
+   "vor": [
+    0.98,
+    0.15
+   ]
   }
  ],
  "shots": [
@@ -172,7 +212,7 @@
      "pose": "haende_tisch",
      "emotion": "freundlich",
      "look": "lena",
-     "staerke": 0.7
+     "staerke": 0.45
     }
    ],
    "partner": "tisch1_a",
@@ -289,12 +329,13 @@
      "outfit": "pulli",
      "mark": "tisch1_b",
      "pose": "haende_tisch",
-     "emotion": "neutral",
+     "emotion": "traurig",
      "look": [
       0.05,
       0.9,
       -0.42
-     ]
+     ],
+     "staerke": 0.5
     }
    ],
    "kamera": [
@@ -322,9 +363,9 @@
      "kind": "paket",
      "data": {
       "filzstift": "Karim",
-      "w": 0.42,
-      "h": 0.3,
-      "d": 0.32
+      "w": 0.37,
+      "h": 0.28,
+      "d": 0.29
      },
      "ort": [
       0.4,
@@ -342,7 +383,7 @@
      "ort": [
       0.5,
       -0.58,
-      0.305
+      0.285
      ]
     }
    ],
@@ -972,9 +1013,9 @@
      0.95
     ],
     [
-     0.46,
+     0.44,
      -0.45,
-     0.3
+     0.19
     ],
     1.0,
     4.0
@@ -989,9 +1030,9 @@
      "kind": "paket",
      "data": {
       "filzstift": "Karim",
-      "w": 0.42,
-      "h": 0.3,
-      "d": 0.32
+      "w": 0.37,
+      "h": 0.28,
+      "d": 0.29
      },
      "ort": [
       0.4,
@@ -1009,7 +1050,7 @@
      "ort": [
       0.5,
       -0.58,
-      0.305
+      0.285
      ]
     }
    ],
@@ -1197,9 +1238,9 @@
      "kind": "paket",
      "data": {
       "filzstift": "Karim",
-      "w": 0.42,
-      "h": 0.3,
-      "d": 0.32
+      "w": 0.37,
+      "h": 0.28,
+      "d": 0.29
      },
      "ort": [
       0.4,
@@ -1217,7 +1258,7 @@
      "ort": [
       0.5,
       -0.58,
-      0.305
+      0.285
      ]
     }
    ],
@@ -1314,7 +1355,7 @@
    "set": "cafe",
    "variant": "abend",
    "focus": "karim",
-   "size": "gross",
+   "size": "nah",
    "angle": "links",
    "height": "augen",
    "move": "ruhig",
