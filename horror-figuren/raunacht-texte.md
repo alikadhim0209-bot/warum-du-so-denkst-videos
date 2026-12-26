@@ -1,6 +1,6 @@
 # „Mach kein Licht an“ – Texte zum Veröffentlichen (`raunacht.mp4`)
 
-Kurzer Film (1:37, Hochformat, 30 Bilder pro Sekunde): ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Teil 2 folgt.
+Kurzer Film (1:41, Hochformat, 30 Bilder pro Sekunde): ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Teil 2 folgt.
 **Noch nicht eingeplant.** Vorschlag: Mi 6.1., 10 Uhr, erst nach dem Ja des Nutzers.
 
 **Titel:** Letzte Raunacht: Sie sind immer zwölf. Heute sind es elf.
