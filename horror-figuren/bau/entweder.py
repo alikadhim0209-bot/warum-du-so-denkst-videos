@@ -70,7 +70,22 @@ def hanahaar(f, farbe='#1b1e2e', seed=2):
         for j in range(ne - 1): a, b = i*ne + j, ((i + 1) % na)*ne + j; T += [(a, b, a + 1), (b, b + 1, a + 1)]
     f.an('Head', (np.array(V), np.array(T), np.tile(col*.75, (len(V), 1))), name='haare', kante=0); return f
 def pullover(f, farbe, dick, falten, hals, bis, unten, r=.055, dunkel=.82, form=None):
-    t = oberteil(f, farbe, dick, falten, hals=hals, bis=bis, unten=unten); fein(t); form and form(f, t); h = hexc(farbe)*dunkel; bund(f, t, '#' + ''.join(f'{int(np.clip(x, 0, 1)**(1/2.2)*255):02x}' for x in h) if hexc('#808080')[0] < .4 else '#' + ''.join(f'{int(x*255):02x}' for x in h), r, ohne=ohne_unten(f) if unten > .4 else None); return t
+    t = oberteil(f, farbe, dick, falten, hals=hals, bis=bis, unten=unten); fein(t); form and form(f, t); -.5 < unten < 1 and ueber_hose(f, t); h = hexc(farbe)*dunkel; bund(f, t, '#' + ''.join(f'{int(np.clip(x, 0, 1)**(1/2.2)*255):02x}' for x in h) if hexc('#808080')[0] < .4 else '#' + ''.join(f'{int(x*255):02x}' for x in h), r, ohne=ohne_unten(f) if unten > .4 else None); return t
+def ueber_hose(f, t):   # Saum liegt ueberall ausserhalb der Hose; die Hose endet verdeckt ein Stueck darueber
+    c = f.g('Hips'); arm = sum(t.W[:, i] for i, n in enumerate(f.names) if 'Arm' in n or 'Hand' in n); pol = lambda V: (np.arctan2(V[:, 0] - c[0], V[:, 2] - c[2]), np.hypot(V[:, 0] - c[0], V[:, 2] - c[2]))
+    H = [q for q in f.teile['kleidung'] if q is not t and (np.abs(q.V[:, 1] - c[1]) < .5).sum() > 50]; P = np.vstack([q.V for q in H]); P = P[P[:, 1] > c[1] - .9]; ap, rp = pol(P); tr = cKDTree(np.c_[np.sin(ap)*1.0, np.cos(ap)*1.0, P[:, 1]])
+    a, r = pol(t.V); m = np.where((arm < .3) & (t.V[:, 1] < c[1] + 1.1))[0]; saum = np.array([t.V[m][:, 1].min()]*1)[0]; soll = r.copy()
+    for i in m:
+        q = tr.query_ball_point((np.sin(a[i]), np.cos(a[i]), t.V[i, 1]), .22)
+        if q: soll[i] = max(r[i], rp[q].max() + .085)
+    E_ = np.unique(np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1), axis=0); n_ = np.bincount(E_.ravel(), minlength=len(r)); y = t.V[:, 1] - c[1]   # Bauch glatt: kein Nabel durch den Stoff
+    g = stufe(y, .25, .6)*(1 - stufe(y, 1.5, 2.1))*(arm < .2)*(t.V[:, 2] > c[2])
+    for _ in range(40): z = np.stack([np.bincount(E_[:, 0], t.V[E_[:, 1], k], len(r)) + np.bincount(E_[:, 1], t.V[E_[:, 0], k], len(r)) for k in range(3)], 1)/np.maximum(n_, 1)[:, None]; t.V += (z - t.V)*(.6*g)[:, None]
+    a, r = pol(t.V); soll = np.maximum(soll, r)
+    dazu = np.zeros(len(r)); dazu[m] = soll[m] - r[m]; E = np.unique(np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1), axis=0); n = np.bincount(E.ravel(), minlength=len(r)); d = dazu.copy()
+    for _ in range(12): z = np.bincount(E[:, 0], d[E[:, 1]], len(r)) + np.bincount(E[:, 1], d[E[:, 0]], len(r)); d = np.maximum(z/np.maximum(n, 1), dazu)
+    d[arm > .3] = 0; t.V[:, 0] += np.sin(a)*d; t.V[:, 2] += np.cos(a)*d; t.N = normalen(t.V, t.T)
+    for q in H: q.T = q.T[~(q.V[q.T][:, :, 1] > saum + .42).all(1)]
 def haengt(f, t):   # viel zu grosser Pullover: faellt von der Brust gerade herab, keine Koerperform darunter
     V = t.V; ny = f.g('Neck')[1]; m = np.where((V[:, 2] > .05) & (np.abs(V[:, 0]) < 1.65) & (V[:, 1] < ny - .55) & (t.W[:, f.names.index('mixamorig:LeftArm')] + t.W[:, f.names.index('mixamorig:RightArm')] < .55))[0]; h = .08; x = np.arange(-1.8, 1.81, h); y = np.arange(ny - .4, V[m, 1].min() - .2, -h); Z = np.full((len(y), len(x)), np.nan); tr = cKDTree(V[V[:, 2] > .05][:, :2]); Q = V[V[:, 2] > .05]
     for i in range(len(y)):
@@ -122,7 +137,7 @@ def ken_(jacke):
     f = Figur(dict(id='en.ken', name='Ken', makro=dict(gender=1, age=.55, muscle=.60, weight=.50, height=.66), farben=dict(nagel='#dda588', nagelrand='#f0d8c6')))
     f.striche_gesicht(jung=1).augen().mund(zahn='#fbf8f0'); bart(f); f.haar(dict(pony=46, seite=14, hinten=-26, stirn=44, farbe='#2a1d16', wild=.0, dicke=.02, reihen=2))
     straehnen(f, '#38281e', dick=(.014, .022), ziel=lambda a, e: ri(np.sign(a)*(180 - (180 - abs(a))*.4), 20), weit=lambda a, e: 11, n=2600, hoehe=(.015, .04), ab=lambda d: np.interp(d, [0, 26, 44, 58, 70, 80, 92, 120, 180], [38, 37, 33, 16, 5, -5, -14, -32, -40]), glanz=.1)
-    f.kleid('toigo_wool_pants', ['#2b3040']).kleid('shoes03', ['#2a1b13']); pullover(f, '#4f6a80', .10 if not jacke else .06, .03, .0, 2.86 if not jacke else 2.6, .0, .05)
+    f.kleid('toigo_wool_pants', ['#2b3040']).kleid('shoes03', ['#2a1b13']); pullover(f, '#4f6a80', .10 if not jacke else .05, .03, .0 if not jacke else .06, 2.86 if not jacke else 2.4, .0 if not jacke else 1.9, .05)
     if jacke: mantel(f, '#3a2f2a', .24, 5.2, .16); knoepfe(f, '#151110', 4, .16, einreihig=True); buendchen(f, '#332924')
     uhr(f, 2.6) if not jacke else None; return naht(f) if not jacke else f
 @en
