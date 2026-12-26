@@ -735,7 +735,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "ruhig",
+   "move": "rein",
    "insert": {
     "kind": "tasse",
     "variant": "abend",
@@ -787,7 +787,7 @@
    "size": "nah",
    "angle": "rechts",
    "height": "augen",
-   "move": "ruhig",
+   "move": "rein",
    "actors": [
     {
      "key": "lena",
@@ -1265,7 +1265,16 @@
    "note": "Der Karton neben dem Tisch, Aufschrift Karim, darauf seine Topfpflanze; Karim sieht kurz zu ihm hinunter. Er stand schon in der ersten Totalen da.",
    "ohne": [
     "tisch1_tassen"
-   ]
+   ],
+   "naeher": {
+    "line": "l18",
+    "word": 6,
+    "faktor": 1.35,
+    "mitte": [
+     0.47,
+     0.57
+    ]
+   }
   },
   {
    "id": "s19",
@@ -1556,7 +1565,16 @@
     }
    ],
    "sfx": [],
-   "note": "Beide sehen sich zum ersten Mal an diesem Abend richtig an. Der Karton steht deutlich im Bild."
+   "note": "Beide sehen sich zum ersten Mal an diesem Abend richtig an. Der Karton steht deutlich im Bild.",
+   "naeher": {
+    "line": "l21",
+    "word": 7,
+    "faktor": 1.28,
+    "mitte": [
+     0.5,
+     0.42
+    ]
+   }
   },
   {
    "id": "s22",
@@ -1565,7 +1583,7 @@
    ],
    "type": "insert",
    "pause": 0.0,
-   "move": "ruhig",
+   "move": "rein",
    "insert": {
     "kind": "tasse",
     "variant": "abend",
