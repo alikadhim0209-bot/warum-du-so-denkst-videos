@@ -94,7 +94,12 @@ def _fuesse():
     """set_pose(.., foot_L=(x, y, turn), foot_R=..): own place of the feet for one pose"""
     import motion; P_, L_ = motion._params, motion._lower; cur = [{}]
     def params(h, i): cur[0] = h._mo.pose[i]['over'] if i >= 0 else {}; return P_(h, i)
-    def lower(h, r, q, seat): return L_(h, r, dict(q, **{k: v for k, v in cur[0].items() if k.startswith('foot_')}), seat)
+    def lower(h, r, q, seat): return L_(h, r, dict(q, **{k: v for k, v in cur[0].items() if k.startswith('foot_')}), seat) if not r['sit'] else sitz(h, r, dict(q, **{k: v for k, v in cur[0].items() if k.startswith('foot_')}), seat)
+    def sitz(h, r, q, seat):
+        L_(h, r, q, seat)
+        if h.key == 'lena':      # the kit lets short legs hang a little above the floor: here the soles stand on it
+            P = motion.Poser(h)
+            for S_ in 'LR': x, y, yaw = q['foot_'+S_]; r['feet'][S_] = (Vector((x, y, P.head('foot.'+S_).z+h.spec.get('sole', .022))), motion._axis('Z', yaw).to_quaternion(), r['feet'][S_][2])
     motion._params, motion._lower = params, lower
 _fuesse()
 _A = AC.actor
@@ -113,12 +118,12 @@ def szene(variant, leute, cam, exp=0., haar=False):
     l, t, hh, fs = cam; l, t = Vector(l), Vector(t); d = (t-l).length; common.camera(l, t, 36*d/hh, fs); film.post_off(sc); return S, H, film.grade(sc, s, S.get('exposure', 0))+exp
 def beinlicht(ziel, von, kraft=9, gr=.9, farbe=(1, .95, .88)): import common; o = common.area(Vector(ziel)+Vector(von), ziel, gr, kraft, farbe, 'bein'); o.visible_camera = False; return o
 SITZ = {}
-def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.13, -.98, .38), (-1.39, .33, .185), .68, 5.6))+([(-1.4, .36, .15)],)
+def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .185), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
 def b_s22():
-    q = szene('buero', [('lena', 'buero', (-2.30, -1.90, 0, 90, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.66, -1.90, 0, -90, 'stand'), 'steht', {})], ((-2.75, -3.45, .62), (-1.98, -1.90, .16), .98, 5.6)); return q+([(-1.98, -1.9, .15)],)
+    q = szene('buero', [('lena', 'buero', (-2.22, -1.90, 0, 10, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.76, -1.90, 0, -10, 'stand'), 'steht', {})], ((-1.99, -3.85, .74), (-1.99, -1.98, .27), 1.46, 5.6), exp=.45); return q+([(-1.99, -1.95, .15)],)
 def b_s4():
     """under the second desk: the brown shoe slides behind the black one"""
-    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.74, 4.66, .150), .56, 5.6)); import motion
+    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.74, 4.66, .150), .56, 5.6), exp=.6); import motion
     motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.030, -.24, 10)); return q+([(.75, 4.6, .15)],)
 def b_s16():
     """beside the big desk: Viktor's chair rolls back, the slippers come into the light"""
@@ -128,9 +133,9 @@ def b_s16():
         for f, d in ((0, 0), (16, 0), (22, .05), (30, .24), (38, .36), (44, .385)): o.location.y += d; o.keyframe_insert('location', frame=f); o.location.y -= d
     return q+([(0, .8, .15)],)
 def b_s20():
-    q = szene('buero', [('jonas', 'drinnen', (-1.42, .42, 0, 14, 'stand'), 'steht', {}), ('karim', 'buero', (-.25, 1.75, 0, 60, 'stand'), 'handy_schauen', {})], ((-1.22, -1.75, 1.42), (-1.36, .40, 1.36), .98, 4.), haar=True); import motion
+    q = szene('buero', [('jonas', 'drinnen', (-1.42, .42, 0, 14, 'stand'), 'steht', {}), ('karim', 'buero', (-.98, 1.75, 0, 40, 'stand'), 'handy_schauen', {})], ((-1.22, -1.75, 1.42), (-1.36, .40, 1.40), 1.06, 4.), haar=True); import motion
     h = q[1]['jonas']; motion.emotion(h, 'verlegen', 0, 1., blend=0); motion.look(h, AC.eyes(h)+Vector((.7, -1, -.15)), 0, blend=0); aufdruck(h)
-    S = importlib.import_module('set_buero'); S.light_actor(AC.eyes(h)-Vector((0, 0, .08)), 14, Vector((-1.22, -1.75, 1.42)), 'buero'); return q+([],)
+    S = importlib.import_module('set_buero'); S.light_actor(AC.eyes(h)-Vector((0, 0, .08)), 14, Vector((-1.22, -1.75, 1.42)), 'buero', strength=.65); return q+([],)
 def aufdruck(h):
     """a silly bear on the t-shirt, fixed to the rest shape of the cloth"""
     from PIL import Image, ImageDraw, ImageFont; p = f'{film.W}/{SLUG}/baer.png'; os.makedirs(os.path.dirname(p), exist_ok=True); im = Image.new('RGBA', (1000, 1000), (230, 90, 130, 0)); d = ImageDraw.Draw(im); br, he, sw = (150, 86, 40, 255), (232, 190, 140, 255), (35, 22, 16, 255)
