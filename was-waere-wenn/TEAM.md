@@ -53,6 +53,7 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
 - **Fertig heißt: bei „Ungeplant“ zu sehen.** Vorher nie „fertig“ an Ali. Teile legt die Leitung als Entwurf in Metricool ab, das reicht. Jedes andere fertige und geprüfte Video, auch eine verbesserte Fassung eines schon geplanten, meldet sie sofort der Videozentrale: Kanal, Titel, Short oder Long, fester Link mit Commit, dazu der Termin der alten Fassung. Unterchats melden ihrer Leitung. Proben und einzelne Kapitel nicht.
 - Einen Termin bekommt nur, was Ali auf der Seite der Videozentrale einplant. Teil 2 nie vor Teil 1.
+- **Kein schwarzes Schlussbild** (feste Regel vom 26.12.2026, für Folgen, Teile und Shorts): Das Video endet direkt nach dem letzten starken Moment. Eine Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf schwarzem oder stehendem Bild. Gilt für alles Neue und alles in Arbeit; was online oder geplant ist, bleibt.
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
 ## Alles natürlich, logisch und hochwertig (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
