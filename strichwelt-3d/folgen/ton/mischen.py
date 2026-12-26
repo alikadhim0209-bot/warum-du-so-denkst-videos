@@ -8,7 +8,8 @@ import numpy as np, soundfile as sf
 from scipy.signal import butter, sosfiltfilt, resample_poly
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
-from geraeusche import klang, kbew, lp, hall, N, SR, NAMEN
+from geraeusche import kbew, lp, hall, N, SR
+from sammlung import klang  # nur ElevenLabs-Aufnahmen (Regel 6, Punkt 17)
 # uebliche Lautheit in dB gegen die Stimme (0 = so laut wie die Stimme), wenn "laut" fehlt
 LAUT = dict(aufprall=1, krach=1, glasbruch=0, reifenquietschen=-4, quietschen=-4, stempel=0, hammer=-1, donner=-7, motor=-9, motorstart=-5, vorbeifahrt=-6, hupe=-4, sirene=-9, tuer_zu=-5, tuer_auf=-8, schritte=-10, wusch=-6, zack=-6, metallklaue=0, kasse=-3, telefon=-5, applaus=-6, tada=-4, kamerablitz=-3, kameraverschluss=-4, geldrascheln=-7, papier=-9, wasserstrahl=-9, funkgeraet=-8, faxgeraet=-8, drucker=-10, stoppuhr=-9, klick=-9, plopp=-5, boing=-4, vogelzwitschern=-17, grillen=-18, regen=-14, gemurmel=-14, stadtbett=-13, autobahnbett=-12, raumton=-16, fahrgeraeusch=-12, wind=-14, klangteppich=-25, hubbrummen=-10, wischer=-13)
 BETTEN = {'regen', 'gemurmel', 'stadtbett', 'stadt', 'autobahnbett', 'autobahn', 'raumton', 'vogelzwitschern', 'voegel', 'grillen', 'wind', 'klangteppich', 'fahrgeraeusch'}

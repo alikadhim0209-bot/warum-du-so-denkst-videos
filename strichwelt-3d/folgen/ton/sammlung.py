@@ -1,0 +1,47 @@
+"""Klaenge NUR aus ElevenLabs-Aufnahmen (Regel 6, Punkt 17). Ersetzt die selbst berechneten Klaenge aus geraeusche.py.
+klang(name, dauer, seed, **optionen) wie dort. Fehlt ein Klang: erst in zentrale/sounds (Claude-AI) nachsehen, sonst bei ElevenLabs machen,
+nach ton/sounds/ legen, in T eintragen und dem Buero melden. T: name[:art] -> Liste von (Datei, Anfang, Ende); mehrere = Varianten."""
+import os, subprocess
+import numpy as np
+from scipy.signal import resample_poly
+from geraeusche import SR, N, pegel
+O = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sounds')
+if not os.path.isdir(O): O = os.path.normpath(os.path.join(O, '..', '..', '..', '..', 'ton', 'sounds'))
+S = 'alltag-schritte_gras'
+T = {
+ 'schritte': [(S, 2.09, 2.42), (S, 4.01, 4.36), (S, 4.71, 5.06), (S, 6.13, 6.48), (S, 7.05, 7.4)],
+ 'plopp': [('effekt-plopp', .1, .48), ('effekt-plopp_2', .2, .48)], 'wusch': [('effekt-swish', .2, 1), ('effekt-whoosh2', .3, 1.3)],
+ 'klick': [('alltag-taste_klick', 0, .3), ('alltag-klick_trocken', .15, .31)], 'boing': [('effekt-boing', .12, 1)], 'tada': [('effekt-tada', 0, 1.76)],
+ 'klingeln': [('effekt-bell', .05, .66)], 'applaus': [('effekt-applause', .06, 3)], 'hupe': [('effekt-honk', .06, .5)], 'stempel': [('effekt-stempel', 0, .48)],
+ 'motor:lkw': [('effekt-engine', 0, 10)], 'motor:alt': [('effekt-engine', 2, 10)], 'motor:sport': [('alltag-sportwagen_kommt', .9, 4)], 'bremsen': [('effekt-luftbremse', 0, 1.48)],
+ 'aufprall:dumpf': [('effekt-thud', .67, 1.6)], 'aufprall:blech': [('effekt-crash', 3.2, 4.6)], 'papier': [('alltag-papier_leicht', .22, .88), ('alltag-papier_schieben', 0, .8)],
+ 'sturzpfeifen': [('effekt-sturzpfeifen', .01, .8)], 'reifenquietschen': [('effekt-skid', .36, 1.9)], 'tuer_zu:auto': [('alltag-autotuer_zu', 0, 1)], 'sirene': [('effekt-sirene_kurz', .27, 1.76)],
+ 'dampf': [('effekt-hiss', 0, 2)], 'tropfen': [('effekt-drip', .3, 1), ('alltag-wassertropfen', .89, 1.6)], 'kasse': [('effekt-kasse', .07, 2)], 'stoppuhr': [('alltag-uhr_tickt', 0, 4)],
+ 'holzbruch': [('effekt-crack', .62, 1.6)], 'donner': [('eigene-donnerschlag', .27, 2.48)], 'kuss': [('mensch-kuss', .3, .6)], 'kirchenglocke': [('effekt-kirchenglocke', .05, 4)], 'klangteppich': [('musik-warmer_klang', 0, 6)],
+ 'vogelzwitschern': [('raum-voegel_garten', 0, 20)], 'grillen': [('raum-grillen_nacht', 0, 20)], 'gemurmel': [('raum-menge_murmelt', 0, 10)], 'wind': [('effekt-wind', .5, 19.5)], 'raumton': [('effekt-wind', .5, 19.5)],
+ 'stadtbett': [('alltag-amb_altstadt', .2, 12.7)], 'regen': [('raum-regen_draussen', 0, 19.5)]}
+BETT = {'vogelzwitschern', 'grillen', 'gemurmel', 'wind', 'raumton', 'stadtbett', 'regen'}; FEST = {'schritte', 'stempel', 'plopp', 'klick', 'boing', 'klingeln'}; _D = {}
+def datei(f):
+    if f not in _D:
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{O}/{f}.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; _D[f] = np.frombuffer(r, np.float32).reshape(-1, 2).astype(float)
+    return _D[f]
+def rand(x, ein, aus):
+    x = x.copy(); a, b = min(len(x), N(ein)), min(len(x), N(aus)); x[:a] *= np.linspace(0, 1, a)[:, None]; x[-b:] *= (np.cos(np.linspace(0, np.pi / 2, b)) ** 2)[:, None]; return x
+def klang(name, dauer=None, seed=0, **o):
+    n = name.lower(); v = T.get(f"{n}:{o.get('art')}") or T.get(n)
+    if not v: raise KeyError(f'Klang "{name}" {o} fehlt in der ElevenLabs-Sammlung: in zentrale/sounds suchen oder bei ElevenLabs machen und in ton/sammlung.py eintragen')
+    f, a, b = v[seed % len(v)]; x = datei(f)[N(a):N(b)]
+    if n in BETT or (dauer and n in ('motor', 'stoppuhr') and dauer > len(x) / SR):
+        d = dauer or len(x) / SR; k = N(.8 if n in BETT else .03); r = np.sin(np.linspace(0, np.pi / 2, k))[:, None]; aus = np.roll(x, 0) if n not in BETT else x[N((seed * 2.7) % max(.1, len(x) / SR - 4)):]
+        while len(aus) < N(d): aus = np.concatenate([aus[:-k], aus[-k:] * r[::-1] + x[:k] * r, x[k:]])
+        return pegel(aus[:N(d)].copy())
+    h = o.get('hoehe', 1) if n != 'klingeln' else o.get('f', 1200) / 1200; h = min(2, max(.5, h * (1 + .03 * ((seed * 7) % 5 - 2) if n in ('schritte', 'klick', 'wusch') else 1)))
+    if abs(h - 1) > .004: x = resample_poly(x, 100, int(round(100 * h)), axis=0)
+    if dauer and n not in FEST and N(dauer) < len(x): x = rand(x[:N(dauer + .12)], .001, min(.25, dauer * .4))
+    else: x = rand(x, .001, .03)
+    m = int(o.get('mal', 1) if n == 'hupe' else o.get('n', 1) if n == 'klingeln' else 1)
+    if m > 1:
+        s = N(.32 if n == 'hupe' else .16); aus = np.zeros((s * (m - 1) + len(x), 2))
+        for i in range(m): aus[i * s:i * s + len(x)] += (rand(x[:s], .001, .05) if n == 'hupe' and i < m - 1 else x)[:len(aus) - i * s]  if not (n == 'hupe' and i < m - 1) else np.concatenate([rand(x[:s], .001, .05), np.zeros((len(x) - min(s, len(x)), 2))])
+        x = aus
+    return pegel(x)
