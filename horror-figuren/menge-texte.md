@@ -48,7 +48,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 68.8 s: Zwei Sekunden Stille, die Kamera fährt auf das Namensschild TIMO
 - 74.7 s: Er begreift es
 - 78.5 s: Im Griffloch atmet etwas
-- 82.0 s: Fünf Deckel gehen auf, 83.8 s: der erste Knick, es faltet sich auseinander, in Timos Weste
+- 82.0 s: Fünf Deckel gehen auf, 83.8 s: der erste Knick, 85.3 s: es schnellt hoch, in Timos Weste
 - 87.6 s: Das Gesicht klappt auf, 89.5 s: es steht über ihm
 - 90.4 s: Licht aus, der Kopfhörer liegt im roten Notlicht am Boden, Marek fragt: „Hallo?“ Lange Finger legen sich über den Kopfhörer
 - 93.7 s: Frage: Null oder eins, in welchen Gang gehst du? Dahinter steht es im Notlicht und kommt näher

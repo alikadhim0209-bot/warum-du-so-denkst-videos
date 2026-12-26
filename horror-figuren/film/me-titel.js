@@ -1,3 +1,3 @@
 // node me-titel.js <build>: zwei Titelbilder ohne Schrift -> titelbilder/menge-1.jpg, menge-2.jpg (Zeiten als weitere Argumente)
-process.env.FILM = 'menge'; const [, , B, a = 2.55, b = 89.3] = process.argv, fs = require('fs'), path = require('path');
+process.env.FILM = 'menge'; const [, , B, a = 2.55, b = 89.8] = process.argv, fs = require('fs'), path = require('path');
 require('./seite')(B, 1, async (p) => { for (const [i, t] of [[1, +a], [2, +b]]) { const x = await p.evaluate((t) => { window.ohneSchrift = true; return window.titelbild ? window.titelbild(t) : window.schau({ t }); }, t); fs.writeFileSync(path.join(__dirname, `../titelbilder/menge-${i}.jpg`), Buffer.from(x, 'base64')); } }).then(() => process.exit(0));

@@ -16,5 +16,7 @@ export function hautzeichnung(f) { for (const o of f.netze) { const kopf = o.nam
       { float m = 1.-smoothstep(.0011,.0016,length(p.xy-vec2(.0385,1.7475))); m = max(m, .8*(1.-smoothstep(.0006,.0010,length(p.xy-vec2(-.0245,1.7395))))); m = max(m, .7*(1.-smoothstep(.0006,.0010,length(p.xy-vec2(.0470,1.7690))))); k *= 1. - .55*m*v_; vec2 n = vec2((p.x+.0125-(p.y-1.690)*.35)/.0009, (p.y-1.690)/.0060); k *= 1. + .20*exp(-dot(n,n))*v_; vec2 g = vec2(p.x/.030, (p.y-1.838)/.013); k *= 1. + .05*exp(-dot(g,g)); }
       // zarte Stirnlinien, leicht schief
       { float l = exp(-pow((p.y-1.8345-.0012*sin(p.x*90.+1.))/.0006,2.)) + .7*exp(-pow((p.y-1.8425-.0010*sin(p.x*70.))/.0006,2.)); k *= 1. - .10*l*smoothstep(.034,.018,ax+.004*sin(p.x*300.))*v_; }` : ''}
-      diffuseColor.rgb *= k; }`); };
+      diffuseColor.rgb *= k; }`).replace('#include <opaque_fragment>', `// Haut im Schatten bleibt Haut: hoechstens etwa ein Drittel dunkler, gleicher Farbton
+    { vec3 q = diffuseColor.rgb; float haut = step(1.9, q.r/max(q.g, .001)) * step(q.r/max(q.g, .001), 4.) * step(q.r, .42) * step(.06, q.r); outgoingLight = max(outgoingLight, q*.58*haut); }
+    #include <opaque_fragment>`); };
   o.material.customProgramCacheKey = () => 'hautzeichnung' + kopf + key; o.material.needsUpdate = true; } }
