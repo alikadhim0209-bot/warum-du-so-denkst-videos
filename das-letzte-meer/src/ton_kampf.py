@@ -19,7 +19,7 @@ def sog(d,f0=1400,f1=120,seed=0):   # Mond: rueckwaerts gesogen
     n=int(d*sr); r=np.random.RandomState(seed); u=np.arange(n)/n; x=zisch(d,f0,f1,.4,seed)[:n]; y=np.sin(2*np.pi*np.cumsum(70+60*u)/sr)*u**2; m=min(len(x),n); return norm(x[:m]*u[:m]**1.5+y[:m]*.8)
 exec(compile(open('klang.py').read(),'klang','exec'),globals())        # ab hier: alle Geraeusche von ElevenLabs
 MUSIK=int(os.environ.get('MUSIK','0'))
-if not MUSIK: streich=chor=blech=lambda *a,**k: np.zeros(480)       # Regel: nur ElevenLabs; echte Musik kommt spaeter dazu
+if not MUSIK: streich=chor=blech=lambda *a,**k: np.zeros(480)       # Regel: nur ElevenLabs; die Musik kommt aus musik()
 VO=np.zeros((N,2),np.float32)
 def stimme(datei,t,a,b,g_=1.,tempo=1.,tief=1.,hall=.25):
     """Ausschnitt a..b der Aufnahme bei t; tief<1 = tiefer"""
@@ -28,7 +28,14 @@ def stimme(datei,t,a,b,g_=1.,tempo=1.,tief=1.,hall=.25):
     elif tempo!=1: f+=f',atempo={tempo:.4f}'
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{WD}/stimme/{datei}','-af',f,'-ac','1','-ar','48000','-c:a','pcm_f32le',out],check=True); x=wavfile.read(out)[1].astype(np.float32); os.remove(out); m=int(.012*sr); x[:m]*=np.linspace(0,1,m); x[-m:]*=np.linspace(1,0,m); x=norm(x); x=np.tanh(x*1.5)*.8; put(VO,x,t,g_,0,hall); return t,len(x)/sr
 SP=[]
-B=60/168                                        # Schlag
+B=1/3                                        # Schlag
+def musik(a,d,st=1,g=1.,tief=0.,hoch=0.,ab=0,drive=1.6,aus=.05):
+    """ElevenLabs-Musik aus der gemeinsamen Sammlung: Hauptschlag genau auf a, alle 1,0 s einer, Puls 1/3 s. st 1 treibend, 2 ruhig; tief/hoch = eine Oktave dazu"""
+    def q(name,rate,o): x=KL(name); i=int(max(0,o)*sr); n=int(d*sr); y=np.interp((i+np.arange(n)*rate)%(len(x)-1),np.arange(len(x)),x); e=int(.012*sr); y[:e]*=np.linspace(0,1,e); f=min(n,int(aus*sr)); y[-f:]*=np.linspace(1,0,f); return y
+    name=f'spannung_{st}'; ph=(.99 if st==1 else .35)+ab; x=q(name,1.,ph)
+    if tief: x=x+tief*lp(q(name,.5,ph),900)
+    if hoch: x=x+hoch*hp(q(name,2.,ph),500)
+    put(MU,norm(np.tanh(x/np.percentile(np.abs(x),99)*drive)),a,.62*g,0,.16)
 def takt(a,d,akk,laut=1.,chor_=True,trom=True,ost=(50,53,57,62,57,53),bl=True):
     """treibendes Stueck: Akkorde ueber d Sekunden, Achtel-Lauf, Trommeln"""
     n=len(akk); L=d/n
@@ -42,8 +49,8 @@ def takt(a,d,akk,laut=1.,chor_=True,trom=True,ost=(50,53,57,62,57,53),bl=True):
     for i in range(int(d/(B/2))): put(MU,streich(ost[i%len(ost)],.10,.008,.06,3400,4),a+i*B/2,.15*laut,(-.45,.45)[i%2],.2)
     if trom:
         for i in range(int(d/(B/2))):
-            w=(1,0,.45,.6,1,0,.55,.8)[i%8]
-            if w: put(MU,pauke(60 if i%4 else 46,1.0,.75),a+i*B/2,.44*w*laut,(-.25,.25)[i%2],.28)
+            w=(1,0,.5,.62,.8,.55)[i%6]
+            if w: put(MU,pauke(60 if i%6 else 46,1.0,.75),a+i*B/2,.44*w*laut,(-.25,.25)[i%2],.28)
 Dm,Bb,Gm,A_,C=((26,38,45,50),(62,65,69)),((22,34,46,50),(62,65,70)),((31,43,46,50),(62,67,70)),((21,33,45,49),(61,64,69)),((24,36,43,48),(60,64,67))
 def F(n): return s[n]
 F4_,F6_,F7_,F8_,F9_,F10_=[A[x] for x in('F4','F6','F7','F8','F9','F10')]
@@ -92,7 +99,7 @@ dd_=F8_.BUMM-F8_.REIN; put(FX,anstieg(dd_),a+F8_.REIN,.60,0,.3); x=summen(dd_,14
 a=F('F9'); h=a+F9_.TOT; wi(a,2.8,17,.35); put(FX,boom(3.,30),a,.55,0,.4); stimme('held2.mp3',a+.06,4.72,6.42,1.2,1.16,.95,.35); stimme('held2.mp3',h-.06,6.86,7.92,1.7,1.,.97,.6)
 for m in(26,38,45): put(MU,streich(m,1.5,.6,.05,700),a,.24,0,.3)
 for i,m in enumerate((62,63,68,69)): put(MU,streich(m,1.5-.2*i,.6,.05,3600),a+.2*i,.10,0,.6)
-for i in range(7): put(MU,pauke(42,.7,.25),a+i*.22,.22+.04*i,0,.4)
+for i in range(9): put(MU,pauke(42,.7,.25),a+i/6,.16+.045*i,0,.4)
 put(FX,sog(1.4,2600,60,7),a+.12,.55,0,.5); ein(h,1.2,71); put(FX,metall(294,3.2,1.8,5),h,.40,0,.8); x=summen(1.2,147,3); put(FX,x,h,.30,0,.4); put(FX,feuer(1.2,73),h,.35,0,.3)
 for m in Dm[0]+(62,): put(MU,blech(m+12,1.2),h,.14,0,.45)
 for m in Dm[1]+(74,77): put(MU,chor(m,1.25,.03,.08,'a'),h,.24,0,.7)
@@ -115,12 +122,28 @@ for k_,(u,o,me) in enumerate((((34,46,53),(62,65,70),77),((36,48,55),(64,67,72),
     for m in u: put(MU,streich(m,d,.05,.25 if k_<2 else 1.,1800),t,.16,0,.35)
     for m in o: put(MU,chor(m,d,.10,.25 if k_<2 else 1.,'a'),t,.17-.03*k_,0,.6)
     put(MU,streich(me,d,.10,.3 if k_<2 else 1.,6000),t,.10-.02*k_,-.1,.7); put(MU,pauke(48,1.6,.6),t,.55-.1*k_,0,.4)
+# Musik: ruhig, wo gesprochen wird, treibend im Kampf, Stille vor den grossen Treffern
+S_={k:F(k) for k in s}; hF4,hF7,hF8,hF9,hF10,bF10=F('F4')+F4_.HIT,F('F7')+F7_.HIT+.09,F('F8')+F8_.BUMM,F('F9')+F9_.TOT,F('F10')+F10_.HIT,F('F10')+F10_.BUMM
+musik(0,F('F2')+1.34,2,.60,aus=.03); musik(F('F2')+1.34,F('F3')-F('F2')-1.34,1,.85,.5)
+musik(F('F3'),F('F4')-F('F3'),1,.90,.5); musik(F('F4'),F4_.HIT-.06,1,1.,.5,.35); musik(hF4,F('F5')-hF4,1,.55,.8)
+musik(F('F5'),F('F6')-F('F5'),1,1.,.5,.4); musik(F('F6'),F('F7')-F('F6'),1,1.05,.5,.55); musik(F('F7'),hF7-F('F7')-.10,1,1.1,.5,.65); musik(hF7,F('F8')-hF7,1,.6,.8)
+musik(F('F8'),hF8-F('F8')-.05,1,1.1,.5,.65); musik(hF8,F('F9')-hF8,1,.7,.8); musik(F('F9'),hF9-F('F9')-.05,2,.75,.6); musik(hF9,F('F10')-hF9,1,1.15,.6,.7)
+musik(F('F10'),hF10-F('F10')-.02,1,1.15,.6,.8); musik(bF10,F('F11')-bF10,1,.65,.9,aus=.4); musik(F('F11')+.35,DAUER-F('F11')-.35,2,.50,aus=1.2)
 # Hall und Mischung: Musik weicht Stimme und Treffern
 nh=int(2.2*sr); th_=np.arange(nh)/sr; IR=np.stack([lp(rs.randn(nh),6500,1)*np.exp(-th_*2.9)*np.minimum(1,th_/.012) for _ in range(2)],1); IR=hp(IR.T,140,1).T; IR/=np.sqrt((IR**2).sum(0)); na=np.stack([sg.fftconvolve(HALL[:,c],IR[:,c])[:N] for c in range(2)],1)*.50
 e=np.abs(VO).max(1); w=int(.02*sr); e=np.convolve(e,np.ones(w)/w,'same'); e=sg.sosfiltfilt(sg.butter(2,6,'low',fs=sr,output='sos'),e).clip(0); e=np.minimum(1,e/.12); du=1-.62*e; dm=np.ones(N)
 for t,tief,dd in((F('F1')+1.93,.5,.8),(F('F4')+F4_.HIT,.35,.6),(F('F7')+F7_.HIT+.09,.45,.4),(F('F8')+F8_.BUMM,.4,.5),(F('F10')+F10_.HIT,.05,.65),(F('F10')+F10_.BUMM,.3,.8)): i=int(t*sr); m=int(dd*sr); dm[i:i+m]=np.minimum(dm[i:i+m],tief+(1-tief)*np.linspace(0,1,m)**2)
+P_=lambda x: round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1); print('Musik zu Geraeuschen je Einstellung (dB):',{k:(P_(MU[int(v*sr):int(v*sr)+int(1.6*sr)]),P_(FX[int(v*sr):int(v*sr)+int(1.6*sr)])) for k,v in s.items()})
 st=np.ones(N); i0,i1=int((F('F10')+F10_.HIT+.16)*sr),int((F('F10')+F10_.BUMM)*sr); st[i0:i1]=.42
 M=(FX*.92*(1-.45*e)[:,None]+MU*(du*dm)[:,None]*.95+na*(1-.3*e)[:,None])*st[:,None]; M=hp(M.T,28,2).T; M=M-.38*lp(M.T,95,1).T+.45*hp(M.T,1500,1).T; M=M/np.percentile(np.abs(M),99.7)*.60
-V_=hp(VO.T,85,2).T; V_=V_+.35*hp(V_.T,2200,1).T; V_=V_/np.percentile(np.abs(V_[np.abs(V_).max(1)>.02]),99)*.80; M=np.tanh((M+V_)*1.12)*.93; f=np.ones(N); j=int(.8*sr); e_=int(DAUER*sr); f[e_-j:e_]=np.linspace(1,0,j)**1.3; f[e_:]=0; M=(M*f[:,None])[:e_]
+V_=hp(VO.T,85,2).T; V_=V_+.35*hp(V_.T,2200,1).T; V_=V_/np.percentile(np.abs(V_[np.abs(V_).max(1)>.02]),99)*.80; 
+def band(x): return sg.sosfiltfilt(sg.butter(3,(300,4000),'band',fs=sr,output='sos'),x.mean(1))
+ve=np.convolve(np.abs(V_).max(1),np.ones(2880)/2880,'same'); an=np.convolve((ve>.018).astype(float),np.ones(4800),'same')>.5; gr=np.flatnonzero(np.diff(np.r_[0,an.astype(int),0])); vb,mb=band(V_),band(M); gv=np.ones(N); gm=np.ones(N); R=lambda x: 20*np.log10(np.sqrt((x**2).mean())+1e-9)
+q9=int((hF9-.06)*sr); GR=[w for i,j in zip(gr[::2],gr[1::2]) for w in ([(i,q9),(q9,j)] if i<q9<j else [(i,j)])]
+for i,j in GR:                 # jeder Satz liegt mindestens 9 dB ueber dem Rest (Sprachbereich)
+    if j-i<.2*sr: continue
+    ab=R(vb[i:j][np.abs(ve[i:j])>.018])-R(mb[i:j]); fehlt=max(0,9-ab); hv=min(5.,fehlt*.6,max(0,20*np.log10(.85/np.abs(V_[i:j]).max()))+2); hm=min(7.,fehlt-hv); gv[i:j]=10**(hv/20); gm[max(0,i-1500):j+1500]=10**(-hm/20); print(f'Satz {i/sr:.2f}-{j/sr:.2f}: Abstand {ab:.1f} dB, Stimme +{hv:.1f}, Rest -{hm:.1f}')
+gl=lambda g: np.convolve(np.pad(g,2400,mode='edge'),np.hanning(4801)/np.hanning(4801).sum(),'valid'); V_=V_*gl(gv)[:,None]; M=M*gl(gm)[:,None]
+M=np.tanh((M+V_)*1.12)*.93; f=np.ones(N); j=int(.8*sr); e_=int(DAUER*sr); f[e_-j:e_]=np.linspace(1,0,j)**1.3; f[e_:]=0; M=(M*f[:,None])[:e_]
 wavfile.write('/dev/shm/tk.wav',sr,M.astype(np.float32)); r_=subprocess.run(['ffmpeg','-hide_banner','-i','/dev/shm/tk.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr; L_=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r_)[-1]); gq=10**((-14-L_)/20); M=np.where(np.abs(M*gq)>.70,np.sign(M)*(.70+.19*np.tanh((np.abs(M*gq)-.70)/.19)),M*gq); print('LUFS vorher',L_,'Spitze',np.abs(M).max())
 wavfile.write('../ton_kampf.wav',sr,(np.clip(M,-1,1)*32767).astype(np.int16)); np.save('/dev/shm/vo.npy',V_[:e_:48]); print('Dauer',round(e_/sr,2),{k:round(v,2) for k,v in s.items()})

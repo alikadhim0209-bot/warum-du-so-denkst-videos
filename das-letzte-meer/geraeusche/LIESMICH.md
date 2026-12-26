@@ -27,3 +27,5 @@ Einmal erzeugt am 26.12.2026, hier gespeichert und immer wieder verwendbar. Nich
 | landung | Stiefel landen auf Geröll | 1 s |
 | trommel | einzelner Schlag einer Kriegstrommel | 2,5 s |
 | regen_offen | Regen auf offenem, steinigem Boden (Schleife) | 8 s |
+
+Musik im Kampf: „Spannung 1“ (treibender Streicherpuls) und „Spannung 2“ (ruhiger, mit Klaviertönen), je 30 s, ElevenLabs. Beide liegen in der privaten gemeinsamen Sammlung (`musik-spannung_1.mp3`, `musik-spannung_2.mp3`) und hier nicht; zum Mischen als `spannung_1.mp3` und `spannung_2.mp3` in diesen Ordner legen.
