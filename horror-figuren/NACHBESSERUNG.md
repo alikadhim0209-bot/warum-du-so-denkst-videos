@@ -43,3 +43,6 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 **Er hat meine Schuhe** (1bea70a): Hände, Schlüssel, Tür, Handy, Ton (33,43 / 61,48 / 82,52 s) und Titelbild gut. Offen nur: Hautton 1:12 bis 1:20, das flackernde Handylicht macht Nele abwechselnd kreideblass und braun. Danach dem Nutzer zeigen (erster Film mit neuem Schreckton, um Hör-Urteil bitten) und tauschen (Di 5.1., 16 Uhr, id 486751117, Video und Titelbild, Texte aus `unterbett-texte.md`).
 **Die Besichtigung** (15b69a4): Ton bestanden. Offen nur: Blinzeln 1:24,3, Hautton 1:14–1:16, Knistern 1:25,2.
 **Die Besichtigung** (4f6eb27a, 17:25 Uhr): Ton bestanden (35,99 / 67,01 / 85,33 / 86,92 s), Blinzeln und Schlusstafel gut. Offen nur noch: Daniels Haut im Schatten 1:04,4–1:05,4 und 0:07 zu dunkel, pinke Fläche 1:13,5, zwei Textstellen.
+
+**Er hat meine Schuhe: FERTIG** (365c057f, 17:22 Uhr): Hautton behoben, dem Nutzer gezeigt (erster Film mit neuem Schreckton, Hör-Urteil offen), im Sendeplan getauscht (Di 5.1., 16 Uhr, neue id 486965706).
+**Menge: null**: Nachbesserung am 26.12., 17:25 Uhr gestartet.
