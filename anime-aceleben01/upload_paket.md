@@ -136,7 +136,7 @@ Neue Fassung = neuer Name (`_v2`). Nichts überschreiben.
 **Stand 26.12.2026 (geht dem Rest dieser Datei vor):**
 
 - Alis Regel: Alles bleibt „Ungeplant“, bis er einen Termin erlaubt. Darum stehen in den Texten keine Uhrzeiten mehr. Der Tagesplan in Abschnitt 5 ist nur ein Vorschlag.
-- `[YT-NAME]` = der @-Name des YouTube-Kanals von Ani.Verse (Kanal-ID `UC53qtqK9WT-J1c4cAENmYIw`, Titel „Ani.Verse_“). Noch offen, YouTube ist von hier gesperrt. Nie raten: TikTok (`aniverse022`) und Instagram (`ani.verse022`) heißen unterschiedlich.
+- YouTube-Name von Ani.Verse: `@Ani.verse_22` (von Ali am 26.12.2026 über die Videozentrale). Am Kanal selbst nicht nachgeprüft, YouTube ist von hier gesperrt. TikTok (`aniverse022`) und Instagram (`ani.verse022`) heißen anders.
 - `[ab TT.MM.]` nur, solange das lange Video noch nicht online ist, sonst weglassen.
 
 Allgemein:
@@ -167,7 +167,7 @@ Variante 1 ist der zweite Titelvorschlag aus dem Skript. Der erste Titelvorschla
 ```
 #onepiece #ace #portgasdace #ruffy #anime
 Warum stellt ein Zehnjähriger jedem Fremden dieselbe Frage?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 folgen.
 ```
 
@@ -189,7 +189,7 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #portgasdace #ruffy
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 1 von 3: die Frage, der Berg, drei Brüder.
 Teil 2 und Teil 3 folgen auf diesem Kanal.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
@@ -206,7 +206,7 @@ Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen 
 ```
 #onepiece #ace #portgasdace #ruffy #anime
 Warum stellt ein Zehnjähriger jedem Fremden dieselbe Frage?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 folgen.
 ```
 
@@ -233,7 +233,7 @@ Die frühere Variante 1 („Wie wird der Sohn des Piratenkönigs zum Sohn seines
 ```
 #onepiece #ace #feuerfaust #whitebeard #anime
 Warum greift Ace denselben Mann über hundert Mal an?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 folgt.
 ```
 
@@ -255,7 +255,7 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #feuerfaust #whitebeard
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 2 von 3: Feuerfaust, ein Vater, der Verräter.
 Teil 1 ist schon auf diesem Kanal. Teil 3 folgt.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
@@ -272,7 +272,7 @@ Erster Kommentar:
 ```
 #onepiece #ace #feuerfaust #whitebeard #anime
 Warum greift Ace denselben Mann über hundert Mal an?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 folgt.
 ```
 
@@ -299,7 +299,7 @@ Keiner der drei Titel nennt den Ort, den Gegner oder den Ausgang.
 ```
 #onepiece #ace #feuerfaust #ruffy #anime
 Wohin führt der weiße Zettel, den Ace seinem Bruder gibt?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3. Teil 1 und Teil 2 sind auf dem Profil.
 ```
 
@@ -321,7 +321,7 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #feuerfaust #ruffy
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3: der Zettel, der Name, die Antwort.
 Teil 1 und Teil 2 sind schon auf diesem Kanal.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
@@ -338,7 +338,7 @@ Teil 1 und Teil 2 findest du auf dem Kanal. Wessen Leben sollen wir als Nächste
 ```
 #onepiece #ace #feuerfaust #ruffy #anime
 Wohin führt der weiße Zettel, den Ace seinem Bruder gibt?
-▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+▶ Das ganze Video am Stück: auf YouTube bei @Ani.verse_22 [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3. Teil 1 und Teil 2 sind auf dem Profil.
 ```
 
