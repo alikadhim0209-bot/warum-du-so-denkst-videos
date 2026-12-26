@@ -67,3 +67,4 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 
 **Kamera neun** (80387da2ba833e2b5ec19274c218fb97425e681d): FERTIG und abgenommen (neue Manteltaschen 376 bis 402 s, Ton an fünf Stellen bestanden, kein Standbild). Liegt bei „Nicht geplant“, Termin erst nach seinem Ja.
 **Mama-Film neu** (Probe 2, 2942664): abgenommen bis auf Kinnlinie, Halsfarbe, Schattenflecken, Haaransatz, Halsansatz im Kampf. Ganzer Film freigegeben, Tausch erst nach seinem Ja.
+**Entweder, oder** (806df5c8d85ff82af7f8a3a842908d51c2ceced6): FERTIG und abgenommen (Ton 5,64/81,61/130,73 s bestanden, Hände, Münze, Wesen, kein Standbild). Ali gezeigt am 26.12. abends. Liegt bei „Nicht geplant“, Termin erst nach seinem Ja.
