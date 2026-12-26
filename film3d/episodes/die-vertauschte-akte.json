@@ -241,8 +241,8 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0.05,
-        0.56
+        0,
+        0.6
        ],
        "dreh": 180,
        "data": {
@@ -251,18 +251,44 @@
        "graphic": {
         "kind": "vertrag",
         "data": {
-         "titel": "hochbegabt",
+         "titel": "Gutachten",
          "zeilen": [
-          "Gutachten"
+          "hochbegabt"
          ]
         }
        }
       }
-     ]
+     ],
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     }
    ],
    "note": "Ruth, die Lehrerin, sitzt am Schreibtisch, liest das Blatt vor sich und kann es kaum glauben.",
-   "sfx": []
+   "sfx": [],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
+   ]
   },
   {
    "id": "s4",
@@ -289,8 +315,8 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0.05,
-        0.56
+        0,
+        0.6
        ],
        "dreh": 180,
        "data": {
@@ -303,7 +329,28 @@
         }
        }
       }
-     ]
+     ],
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     },
     {
      "key": "emil",
@@ -329,6 +376,11 @@
     ],
     2.3,
     5.6
+   ],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
    ]
   },
   {
@@ -391,12 +443,38 @@
      "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "emil",
-     "staerke": 0.95
+     "staerke": 0.95,
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     }
    ],
    "note": "Ruth bleibt ruhig und freundlich. Sie wartet auf ihn.",
    "partner": "gast",
-   "sfx": []
+   "sfx": [],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
+   ]
   },
   {
    "id": "s7",
@@ -721,12 +799,38 @@
      "emotion": "strahlt",
      "look": "emil",
      "beats": [],
-     "staerke": 0.95
+     "staerke": 0.95,
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     }
    ],
    "note": "Ruth schaut Emil an, ganz selbstverständlich.",
    "partner": "neben",
-   "sfx": []
+   "sfx": [],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
+   ]
   },
   {
    "id": "s17",
@@ -753,8 +857,8 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0.05,
-        0.56
+        0,
+        0.6
        ],
        "dreh": 180,
        "data": {
@@ -767,7 +871,28 @@
         }
        }
       }
-     ]
+     ],
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     },
     {
      "key": "emil",
@@ -793,6 +918,11 @@
     ],
     1.75,
     5.6
+   ],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
    ]
   },
   {
@@ -871,11 +1001,37 @@
      "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "kamera",
-     "staerke": 0.95
+     "staerke": 0.95,
+     "shift": [
+      0,
+      -0.06,
+      0
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.46,
+        0.019
+       ]
+      }
+     }
     }
    ],
    "note": "Ruth schaut das neue Kind (die Kamera) freundlich an. Die Antwort ist der erste Satz des Films.",
-   "sfx": []
+   "sfx": [],
+   "ohne": [
+    "b_papers",
+    "b_mouse",
+    "b_kabel"
+   ]
   }
  ]
 }
