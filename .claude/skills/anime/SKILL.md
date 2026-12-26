@@ -38,7 +38,7 @@ Die Hefte mit Bildern liegen als PDF im Drive-Ordner „Anime_Stil_Paket“ und 
 - **Jedes Material hat fünf Töne** (Grundton, Schatten, Rücklicht, Innenlinie, Glanz). Innenlinien nie schwarz.
 - **Bekannte Figuren originalgetreu** (Kleidung, Farben, Frisur, Merkmale laut Wiki), aber als eigene Code-Zeichnung. Links und rechts beachten: „linkes Auge“ der Figur ist im Bild rechts.
 - **Wiederverwenden.** Rund 60 Figuren, Tiere, Schiffe, Dinge und über 60 Orte sind fertig. Erst im Katalog suchen, nichts doppelt bauen. Vorhandene Dateien nie ändern, neue Fassung = neue Datei (`_v2`).
-- **Rücksicht:** nie ein verletztes Kind zeigen, Blut nur dezent, ein Tod ohne Wunde im Detail (Licht, Reaktion), Licht nie überstrahlt.
+- **Rücksicht:** nie ein verletztes Kind zeigen, Licht nie überstrahlt. **Blut wird gezeigt**, wenn jemand erschossen, erstochen oder schwer getroffen wird (Alis Regel vom 26.12.2026, `references/alis-zusatzregeln.md` Abschnitt 10).
 
 ## 3. Die drei Formate
 

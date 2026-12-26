@@ -89,3 +89,21 @@ Ali: „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Das 
 - **Teile bleiben bei Ani.Verse:** langer Film plus Teile von höchstens 3 Minuten, mit „Teil 1/3“ im Bild und im Titel. Alis Ausnahme „One Piece … soll nicht Long Videos zu Short Videos machen“ (26.12.2026) meint laut Videozentrale den Kanal One Piece, nicht Ani.Verse.
 - **Erstes und letztes Bild jedes Teils einzeln ansehen:** Ein Teil kann ein Bild vor seinem ersten Satz anfangen, dann ist das erste Bild leeres Papier (hell, die Schwarzbild-Prüfung merkt das nicht). Das erste Bild ist oft auch das Vorschaubild.
 - **Texte je Teil:** „Teil 1“, „Teil 2“ … in Titel und Text. Dazu im Text (nicht im Bild) gut sichtbar der Hinweis auf das ganze Video auf YouTube mit dem @-Namen des Kanals; ist es noch nicht online, mit „ab TT.MM.“. Für Ani.Verse: `@Ani.verse_22` (von Ali am 26.12.2026 über die Videozentrale). Andere Kanäle nachsehen, nie raten.
+
+## 10. Figuren, Gesichter, Blut (26.12.2026)
+
+Ali: „Böse Charaktere sollen böse aussehen, gute Charaktere sollen gut aussehen und so weiter. Emotionen im Gesicht sollte normal sein. Wenn jemand erschossen wird oder ähnliches, sollte auch Blut liegen, man sollte es auch sehen. Und bitte nah an den echten Charakteren sich halten und nicht irgendwas selber erfinden.“ Danach: „Schreibt das bitte auch als Regel.“
+
+Das geht den Heften und dem alten Satz „Blut nur dezent, Tod ohne Wunde“ vor.
+
+- **Böse sieht böse aus, gut sieht gut aus.** Man erkennt es ohne Ton am Standbild.
+- **Normale Gefühle im Gesicht.** Der Ausdruck passt zum Satz, der gerade gesprochen wird.
+- **Blut ist zu sehen**, wenn jemand erschossen wird oder Ähnliches passiert: an der Figur und auf dem Boden.
+- **Nah am echten Charakter.** Aussehen, Kleidung, Frisur, Narben, Waffen und Handlung wie im Original. Nichts dazuerfinden. Im Zweifel nachsehen statt raten.
+
+So setzen wir es um (Vorschlag aus dem Bau, nicht Alis Worte):
+
+- Böse: schmale Augen, schräge Brauen, harter Mund oder kaltes Grinsen, Schatten im Gesicht. Kein fröhliches Lachen, außer die Figur lacht im Original gerade dann böse. Gut: offene Augen, weiche Brauen, warmes Lächeln.
+- Keine starren runden Glupschaugen und kein Riesengrinsen, wenn der Satz ernst ist.
+- Blut im Zeichenstil: dunkelrot mit Kontur, Fleck an der Figur, Lache am Boden. Keine offenen Wunden im Detail, keine Organe.
+- Weiter gilt: nie ein verletztes Kind zeigen.
