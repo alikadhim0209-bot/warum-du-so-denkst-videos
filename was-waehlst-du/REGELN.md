@@ -4,6 +4,7 @@ Metricool 8679770, TikTok und YouTube. Grusel zum Mitentscheiden, gezeichneter H
 
 - Diese Datei geht `horror-figuren/FILMREGELN.md`, `FILMAUFTRAG.md` und `VEROEFFENTLICHEN.md` vor, wo sie sich widersprechen. Alles andere dort gilt weiter.
 - **Kein Termin ohne Alis Ja für genau dieses Video** (26.12.). Fertige Videos meldet der Boss-Chat dem Büro für „Nicht geplant“.
+- **Fertig heißt: steht bei „Ungeplant“** (ungeplant23, 26.12.). Unterchats melden den fertigen Film dem Boss-Chat, der prüft ihn und meldet dem Büro Kanal, Titel, Short oder Long und raw-Link mit Commit. Erst wenn er dort steht, erfährt Ali „fertig“. Verbesserte Fassungen geplanter Videos ebenso, mit dem Termin der alten.
 - Höchstens 3 Videos am Tag, 6 Stunden Abstand, das letzte spätestens um 22 Uhr; nur ein Long darf als viertes dazu.
 - Nichts doppelt mit Horror Stories (8356396) oder früheren Folgen dieses Kanals: vorher in Metricool nachsehen.
 - Für jedes Video ein eigener Unterchat. Vor dem großen Rechnen zeigt er dem Boss-Chat Drehbuch und Vorschaubilder.
