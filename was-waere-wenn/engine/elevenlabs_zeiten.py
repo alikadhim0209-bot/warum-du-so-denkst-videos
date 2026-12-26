@@ -26,6 +26,7 @@ def parse():
 
 
 # leicht gestrafft (Tonhoehe bleibt): Ziel 165-185 Woerter/min
+# Nur die alten Folgen. Neue Folgen hier NICHT eintragen: DU (Ben) wird gleich zuegig aufgenommen, siehe audio/elevenlabs/README.md
 TEMPO = {'ep05-temperatur': 1.06, 'ep06-haus-zieht-um': 1.06, 'ep07-zeitung': 1.06, 'ep08-talent': 1.06, 'ep09-schatten': 1.06, 'ep10-schnur': 1.06}.get(EP, 1)
 def load(f):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, *(['-af', 'rubberband=tempo=%g' % TEMPO] if TEMPO != 1 else []), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)

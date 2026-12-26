@@ -2,7 +2,7 @@
  "_hinweis": "Feste ElevenLabs-Besetzung der Reihe. Modell eleven_v4. Fuer neue Folgen dieselben Stimmen nehmen.",
  "N":          {"name": "Enno",        "voice_id": "0ZCNS8ylUzwSNXteStas", "regie": "[dry, matter of fact, brisk pace]", "rolle": "Erzaehler"},
  "OPA":        {"name": "Cornelius",   "voice_id": "2baru8J0e15nxuG3bzXy", "rolle": "Opa / alter Mann"},
- "DU":         {"name": "Thomas",      "voice_id": "haNMapediI2iaNrQouti", "rolle": "Hauptfigur (Junge)"},
+ "DU":         {"name": "Ben",         "voice_id": "aTTiK3YzK3dXETpuDE2h", "rolle": "Hauptfigur (Junge), ab Folge 11", "hinweis": "Zuegig aufnehmen, nicht nachtraeglich schneller machen. Keine Anweisungen wie heiser, gehaucht, kippende Stimme. Folgen 5 bis 10 hatten Thomas: nicht mehr nehmen."},
  "MAMA":       {"name": "Sabine",      "voice_id": "X3pPkRqi74RbpbXMpacI", "rolle": "Mutter"},
  "PAPA":       {"name": "Christian",   "voice_id": "A3zVAMPSHAGDmSEDcIbz", "rolle": "Vater"},
  "BRANDT":     {"name": "Willy Lübke", "voice_id": "U2swAVvmpE98PJAkPUMP", "rolle": "Sportlehrer"},
