@@ -78,5 +78,6 @@ FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "kopie": "highpas
 NACH = 3.0
 PRAE = 'halbpapa-'
 TEMPO = 1.0
+FPS = 30   # feste Regel seit 26.12.
 LAUT = {}
 TELEFON = ['K0', 'D1', 'D6']   # diese Zeilen klingen durch Telefon, Radio oder Lautsprecher

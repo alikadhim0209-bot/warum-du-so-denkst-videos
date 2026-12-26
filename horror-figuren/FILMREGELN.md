@@ -221,3 +221,10 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Anzeigen auf dem Handy** groß genug zum Lesen und logisch richtig (wer anruft: „Anruf …“, nicht „ruft an“).
 - **Funkgerät und Telefon:** seitlich neben dem Kinn, die Antenne geht am Gesicht vorbei. Sie verdeckt oder berührt nie Mund, Nase oder Augen.
 - **Kleinigkeiten, die auffallen (26.12.):** Lichtpunkte sitzen auf dem Auge, nie daneben. Schrift auf Kartons, Schildern und Aufklebern ist nirgends gespiegelt. Kleidung auch von hinten ansehen: nichts scheint durch. Was aus einer Kiste kommt, kommt aus der Öffnung, nie durch die Wand. Glanz auf Haut und Haar hat nie hellblaue Splitter oder Schlieren. Nach jeder Änderung an den Lippen neu prüfen, ob der Mund bei jeder Silbe sichtbar aufgeht (Bildfolge mit 12 Bildern je Sekunde neben der Lautstärke), denn kleinere Lippen machen den Mund leicht stumm.
+
+## Keine Standbilder, 30 Bilder pro Sekunde (feste Regel des Nutzers über die Zentrale, 26.12.)
+„Darf keine Standbilder geben. Allgemein, Regel für alle, keine Standbilder. Es muss immer alles flüssig sein.“
+- In **jeder** Einstellung bewegt sich durchgehend etwas sichtbar: Figur (Atmen, Blinzeln, Gewicht verlagern), Umgebung (Schnee, Vorhang, Licht, Dampf) oder eine ruhige Kamerafahrt. Weich rein und raus, kein Ruckeln, kein Zappeln. Auch vor und nach dem Dialog, in Titeltafeln und Schlussbildern.
+- **Neue Filme mit mindestens 30 Bildern pro Sekunde:** `FPS = 30` im Drehbuch (`film/<name>.py`), plan.py, render.js, bau.sh und lippenpruefe.py richten sich danach. Jedes Bild wirklich rechnen, nie Bilder doppeln. Im eigenen Code nie eine feste 24 schreiben, immer `plan.fps`.
+- Filme, die vor dem 26.12. nachmittags begonnen wurden, bleiben bei 24 Bildern; in der Nachbesserung gilt trotzdem: kein Standbild.
+- Vor dem Abgeben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`, jede gemeldete Stelle ansehen und beheben.

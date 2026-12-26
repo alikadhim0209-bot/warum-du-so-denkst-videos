@@ -558,5 +558,27 @@
    "name": "Marek - Rough, Dry & Direct",
    "figur": "Papa, 52"
   }
+ },
+ "raunacht": {
+  "erzaehler": {
+   "voice_id": "18X2yBovneA0q06wd8E9",
+   "name": "Vincent Crowe - Dark & Haunting Tales",
+   "figur": "Erzähler"
+  },
+  "du": {
+   "voice_id": "Igbv47LyIpSi4uRxWzlV",
+   "name": "Trixi - Young Adult Heroine",
+   "figur": "Resi, 23"
+  },
+  "oma": {
+   "voice_id": "VNHNa6nN6yJdVF3YRyuF",
+   "name": "Oma Hilde - Es war einmal",
+   "figur": "die Oma in der Stube, nicht echt"
+  },
+  "kammer": {
+   "voice_id": "VNHNa6nN6yJdVF3YRyuF",
+   "name": "Oma Hilde - Es war einmal",
+   "figur": "die echte Oma hinter der Tür, absichtlich dieselbe Stimme"
+  }
  }
 }

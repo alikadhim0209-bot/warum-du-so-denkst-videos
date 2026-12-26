@@ -2,7 +2,7 @@
 Aufruf: python3 plan.py <build-ordner> [hawaii|kasse]   -> plan.json, stimme.wav (trocken), stimme_*.wav"""
 import json, sys, os, subprocess, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); B = sys.argv[1]; os.makedirs(B, exist_ok=True); SR = 48000; FPS = 24
-sys.path.insert(0, H); BUCH = __import__(sys.argv[2] if len(sys.argv) > 2 else 'hawaii'); FOLGE, EXTRA, FILTER, NACH, PRAE = BUCH.FOLGE, BUCH.EXTRA, BUCH.FILTER, getattr(BUCH, 'NACH', 4.8), getattr(BUCH, 'PRAE', ''); TEMPO = getattr(BUCH, 'TEMPO', 1.08)
+sys.path.insert(0, H); BUCH = __import__(sys.argv[2] if len(sys.argv) > 2 else 'hawaii'); FOLGE, EXTRA, FILTER, NACH, PRAE = BUCH.FOLGE, BUCH.EXTRA, BUCH.FILTER, getattr(BUCH, 'NACH', 4.8), getattr(BUCH, 'PRAE', ''); FPS = getattr(BUCH, 'FPS', 24); TEMPO = getattr(BUCH, 'TEMPO', 1.08)
 def zeilen(n):
     W = json.load(open(f'{H}/stimme/{PRAE}{n}.json')); L = []; c = []
     for w in W: w['start'] /= TEMPO; w['end'] /= TEMPO

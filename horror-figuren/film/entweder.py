@@ -34,4 +34,5 @@ FILTER = {"hana": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "ken": "highpass
 NACH = 3.0
 PRAE = 'entweder-'
 TEMPO = 1.0
+FPS = 30   # feste Regel seit 26.12.
 LAUT = {}

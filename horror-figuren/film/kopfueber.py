@@ -32,4 +32,5 @@ FILTER = {"notruf": "highpass=f=300,lowpass=f=3400", "mann": "highpass=f=80,equa
 NACH = 3.0
 PRAE = 'kopfueber-'
 TEMPO = 1.0
+FPS = 30   # feste Regel seit 26.12.
 LAUT = {}

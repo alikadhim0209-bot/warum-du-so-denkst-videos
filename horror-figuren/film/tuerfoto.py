@@ -25,4 +25,5 @@ FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "bruder": "highpa
 NACH = 3.0
 PRAE = 'tuerfoto-'
 TEMPO = 1.0
+FPS = 30   # feste Regel seit 26.12.
 LAUT = {}

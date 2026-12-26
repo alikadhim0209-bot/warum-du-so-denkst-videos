@@ -104,3 +104,6 @@ Bücher, Stimmen, Besetzung und Gerüste sind fertig (`buecher/STIMMEN.md`). Sta
 | 8 | 🎙 `holmichab` (lang, 3 Teile) | „HOL MICH AB“ | claude/langfilm-holmichab |
 
 **ElevenLabs 26.12.:** 75.515 von 131.000 verbraucht.
+
+## Raunächte-Film (Auftrag aus der Videozentrale, horrorreel1, 26.12.)
+🔧 `raunacht` („Mach kein Licht an“), rund 1:35, Teil 2 im Buch mitgedacht, Zweig claude/kurz-raunacht. Passt am besten in die letzte Raunacht: Vorschlag **Mi 6.1. 10 Uhr** (Platz ist frei). Erst zeigen, einplanen nur nach Ja.
