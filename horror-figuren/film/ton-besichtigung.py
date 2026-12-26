@@ -52,7 +52,7 @@ K_(L[2][0] + .20, 'diele_knarrt', .2, .75, -37, .1, v=.9, ein=.12, aus=.2); K_(L
 # ---- Tuer auf, spaeter leise zu (nicht im Bild), dann der Schluessel: zweimal
 E_(.05, 'Klinke', 'klinke_1', 0, .02, .5, -25, -.2, ein=.002); K_(.15, 'turm_tuer_auf', .25, 2.6, -27, 0, v=1.9, ein=.05, aus=.3); schlag_(0, .30)
 K_(DW + 4.42, 'tuer_zu', 0, .9, -27, -.2, v=.92, ein=.002, aus=.3); K_(DW + 4.40, 'klinke_1', .3, .7, -34, -.2, aus=.1)
-A_, B_, C_, D_, E0 = DS + .55, DS + 1.50, DS + 2.12, DS + 3.07, DS + 3.49
+A_, B_, C_, D_, E0 = DS + .55, DS + 1.45, DS + 1.85, DS + 2.75, DS + 3.05   # wie T_A..T_E in web/film-besichtigung.js; Klack = Drehbeginn + .55
 K_(DS + .02, 'schluesselbund_2', .55, 1.15, -29, .1, ein=.01, aus=.2)
 E_(A_ + .55, 'Schluessel 1', 'schluessel_dreht', .95, 1.10, 1.7, -17, 0, ein=.02, aus=.2); K_(A_ + .56, 'riegel_1', .86, None, -20, 0, v=.85, ein=.002, aus=.1); K_(A_ + .05, 'schluesselbund_4', .1, .75, -31, .1, ein=.05, aus=.2)
 E_(C_ + .55, 'Schluessel 2', 'schluessel_dreht', 1.9, 2.0, 2.7, -14, 0, ein=.02, aus=.2, v=.94); K_(C_ + .56, 'riegel_2', 1.04, None, -17, 0, v=.80, ein=.002, aus=.1); schlag_(C_ + .56, .55); K_(B_ + .18, 'schluesselbund_1', .85, 1.35, -32, .1, ein=.02, aus=.2)
