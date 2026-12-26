@@ -134,3 +134,12 @@ So bauen wir es (aus dem Ace-Film gelernt):
 - Knien mit `knieSitz` und den Standardwerten. Stiefel, die weit seitlich abstehen, sind ein Fehler.
 - Innere Teile einer Ebene als `THREE.Object3D` bauen, nicht als `THREE.Group`: Eine innere Group hat ihre eigene Ebene 0 und verschwindet hinter allem.
 - Vor dem großen Rendern alle Szenen mit `--bilder` als kleine Einzelbilder ansehen, bei Bewegungen jedes fünfte bis sechste Bild.
+
+## 12. Kein schwarzes Schlussbild (26.12.2026)
+
+Gilt für alle Kanäle, für neue Videos. Ali: „Sag das allen Kanälen.“
+
+- Der Film endet direkt nach dem letzten starken Moment, in der laufenden Szene.
+- Eine Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Ob es eine Endfrage im Film gibt, entscheidet weiter Ali. Das gilt auch für „Wärst du als … geboren“.
+- Grund: Bei einem Horror-Short fiel die Zuschauerbindung am schwarzen Bild mit der Frage von rund 60 auf etwa 20 %.
+- Was online ist oder einen Termin hat, bleibt, wie es ist.
