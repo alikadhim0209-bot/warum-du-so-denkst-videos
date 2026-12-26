@@ -23,7 +23,7 @@ def punkt(t0, t1, g, name=None):
     for i in range(int(D/PU) + 1):
         t = (i + .16)*PU
         if t0 <= t < t1: tr(t, GL, g, 'Punkt', 0, 1.0, pruef=bool(name))
-punkt(0, a('E0'), .20, 1); punkt(a('E0'), schn(a('K0')), .055); s = schn(w('E3', 5)); punkt(s, schn(a('D1')), .05, None); s = schn(w('E5', 7)); punkt(s, schn(a('LICHT')), .05); punkt(schn(a('VIBR')), schn(a('LAMPE')), .045); punkt(schn(w('E8', 5)), a('BAUCH'), .05); punkt(a('BAUCH'), D - .3, .16, 1)
+punkt(0, a('E0'), .20, 1); punkt(a('E0'), schn(a('K0')), .055); s = schn(w('E3', 5)); punkt(s, schn(a('D1')), .05, None); s = schn(w('E5', 7)); punkt(s, schn(a('LICHT')), .05); punkt(schn(a('VIBR')), schn(a('LAMPE')), .024); punkt(schn(w('E8', 5)), a('BAUCH'), .05); punkt(a('BAUCH'), D - .3, .16, 1)
 # ---- Kueche: Uhr tickt leise, Hand legt sich auf das Handy
 uh = filt(k('wanduhr'), 300, 7000); t0, t1 = schn(a('K0')), schn(a('E2')); leg(fx, t0, rand(uh[int(1*SR):int((1 + t1 - t0)*SR)], .03, .05), .035, .3)
 leg(fx, ZT['leg'] - .55, norm(filt(st('stoff', .3, .85, .1, .2), 300, 5200)), .05); tr(ZT['leg'] - .06, norm(filt(st('koerper_faellt_4', 0, .32, .002, .16), 70, 900)), .15, 'Hand liegt auf dem Handy')
@@ -49,7 +49,7 @@ leg(at, e('K2', -1.0), rand(atf[int(1.45*SR):int(2.6*SR)], .1, .35), .05); leg(f
 stille = (e('D3', .10), e('D3', 2.10))
 leg(fx, schn(a('BAND')) + .05, norm(filt(st('stoff', .95, 1.5, .05, .25), 300, 5000)), .05); tr(schn(a('BAND', .82)) + .03, norm(filt(st('schlag_tief', 0, 1.4, .001, 1.1), 30, 420)), .17, 'x', pruef=False)
 leg(at, e('E6', -.35), rand(atf[int(3.15*SR):int(4.7*SR)], .05, .4), .06)
-vb = filt(k('handy_vibriert'), 60, 5000); tr(a('VIBR', .12), rand(vb[:int(1.3*SR)], .002, .06), .08, 'Handy brummt'); tr(a('VIBR', 1.55), rand(vb[int(1.0*SR):int(1.5*SR)], .002, .06), .04, 'x', pruef=False)
+vb = filt(k('handy_vibriert'), 60, 5000); tr(a('VIBR', .12), rand(vb[:int(1.3*SR)], .002, .06), .055, 'Handy brummt'); tr(a('VIBR', 1.55), rand(vb[int(1.0*SR):int(1.5*SR)], .002, .06), .04, 'x', pruef=False)
 la = a('LAMPE', -.10); ws = norm(filt(k('station4_wasser_schiesst'), 70, 1500)); x = np.concatenate([ws[int(.33*SR):int(6.4*SR)]]); n = min(len(x), int((a('E8') - la)*SR)); kurve = np.interp(np.arange(n)/SR + la, [la, la + .5, a('K4'), a('HOLGER'), a('HOLGER', 1.4), a('H0', -.1), a('H0'), a('E8')], [1, .7, .45, .6, .35, .2, .1, .03]); leg(fx, la, rand(x[:n]*kurve, .02, .3), .30, .15); EV.append([round(la + .05, 3), 'Wasser faellt schwer auf Holz'])
 fall = norm(hall(filt(st('koerper_faellt_2', 0, .9, .002, .5), 40, 800), .2, 1500, .2)); tr(la + .06, fall, .26, 'x', .15, .8, pruef=False)
 for j, t in enumerate(np.arange(a('HOLGER', .15), a('E8', .4), .37)): tr(t + .06*(j*5 % 3), tro[j % len(tro)], .07, 'x', .3*(j % 3 - 1), .55 + .1*(j % 3), pruef=False)
