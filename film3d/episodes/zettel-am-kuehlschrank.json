@@ -173,7 +173,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "front"
     }
@@ -192,7 +192,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "milch"
     }
@@ -219,7 +219,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "kauf"
     }
@@ -308,7 +308,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "kaffee"
     }
@@ -335,7 +335,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "duauch"
     }
@@ -411,7 +411,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "kuh"
     }
@@ -509,7 +509,8 @@
      "secs": 0.6
     }
    ],
-   "note": "Volle Milchflasche auf der Arbeitsplatte, Zettel davor: Für die Kuh."
+   "note": "Volle Milchflasche auf der Arbeitsplatte, Zettel davor: Für die Kuh.",
+   "text_y": 1450
   },
   {
    "id": "s11",
@@ -580,7 +581,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "danke"
     }
@@ -749,7 +750,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "kuh_weit"
     }
@@ -768,7 +769,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "holztisch",
     "data": {
      "eigen": "boden"
     }
@@ -999,7 +1000,7 @@
    "insert": {
     "kind": "papier",
     "variant": "tag",
-    "surface": "kueche",
+    "surface": "wand",
     "data": {
      "eigen": "milch_neu"
     }
