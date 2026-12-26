@@ -299,9 +299,16 @@ def daniel():
     f = Figur(dict(name='Daniel', makro=dict(gender=1, age=.45, muscle=.52, weight=.42, height=.62))); nase_zart(f); f.striche_gesicht().augen().mund(zahn='#f6f1e4')
     f.haar(dict(pony=36, seite=4, hinten=-30, farbe='#241813', wild=.2, dicke=.05, stirn=38)); locken(f, '#33221a'); f.kleid('toigo_wool_pants', ['#3b3a3f']).kleid('shoes05', ['#8c4b2a', '#e8dcc4'], name2='schuhe'); schuhe_kurz(f)
     ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', 'Spine1', ab=.5) & (V[:, 1] > ny - 1.6) & (V[:, 1] < ny + .10), .05, '#ece7da', glatt=3, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#d8d2c2'), .035); jacke(f, '#4f7196', '#3d5a7c', '#e9dcc0'); buendchen(f, '#3d5a7c'); return naht(f)
+def lippen_zu(f, soll=-.030):   # Lippen im Ruhezustand ganz schliessen: Ober- und Unterlippe ruecken je zur Haelfte aufeinander zu, je Stelle gemessen
+    s = f.M['spalt'][:, 1]; V = f.V; B = _fig.base()[0]; vorn = (B[:, 2] > 1.2) & (np.abs(B[:, 0]) < .30) & (np.abs(B[:, 1] - 6.61) < .30); X = np.linspace(-.24, .24, 17); sk = f.ks[0]
+    o = vorn & (s > .012) & (np.abs(B[:, 1] - 6.61) < .035); u = vorn & (s < -.011) & (np.abs(B[:, 1] - 6.60) < .03)
+    def rand(m, fn): return np.array([fn(V[m & (np.abs(B[:, 0] - x) < .035), 1], default=np.nan) for x in X])
+    g = rand(o, lambda a, default: a.min() if len(a) else default) - rand(u, lambda a, default: a.max() if len(a) else default); ok = ~np.isnan(g); d = np.interp(B[:, 0], X[ok], np.maximum(g[ok] - soll, 0))/2; print('Lippenspalt', np.nanmax(g).round(3))
+    f.V = V + np.stack([0*d, np.where(vorn, -d*np.clip(s/.030, 0, 1) + d*np.clip(-s/.026, 0, 1), 0), 0*d], 1); return f
+
 @be
 def vermieterin():
-    f = Figur(dict(name='Vermieterin', makro=dict(gender=0, age=.72, muscle=.38, weight=.50, height=.44))); f.striche_gesicht().augen().mund(zahn='#f7f3ea')
+    f = Figur(dict(name='Vermieterin', makro=dict(gender=0, age=.72, muscle=.38, weight=.50, height=.44))); lippen_zu(f); f.striche_gesicht().augen().mund(zahn='#f7f3ea')
     f.haar(dict(pony=38, seite=10, hinten=-26, farbe='#cfcac2', wild=.05, dicke=.04, stirn=33)); knotenhaar(f, '#dcd8d0'); ny = f.g('Neck')[1]
     f.kleid('toigo_ballet_flats', ['#4a2028']); f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Foot', ab=.5) & (V[:, 1] < f.g('Hips')[1] - 2) & (V[:, 1] > V[:, 1].min() + .9), .02, '#c9a58c', glatt=2)
     f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', 'Spine1', ab=.5) & (V[:, 1] > ny - .75) & (V[:, 1] < ny + .22), .035, '#f3ecdd', glatt=3, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#e2d8c4'), .035)
