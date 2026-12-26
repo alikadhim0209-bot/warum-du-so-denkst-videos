@@ -12,7 +12,7 @@ import { einstellungen, knieSitz, ohneBlessuren } from './hilf_ace.js';
 import { erinnerungsBild } from './hilf_ace_faeden.js';
 
 export const szene = {
-  id: 'I06', von: 132, bis: 132, ut: 'auto', stark: ['leben', 'Blut', 'liebt'], ein: { art: 'vordergrund', sorte: 'wolke', richtung: 'links' },
+  id: 'I06', von: 132, bis: 132, ut: 'auto', utGruppe: { 'Blut sondern wer': 'tief', 'dich liebt': 'tief' }, stark: ['leben', 'Blut', 'liebt'], ein: { art: 'vordergrund', sorte: 'wolke', richtung: 'links' },
   baue(b) {
     const t1 = satz(132).start, tLeben = wort(132, 'leben'), tNicht = wort(132, 'nicht'), tSond = wort(132, 'sondern'), tLiebt = wort(132, 'liebt'), tE = satz(133).start;
     const tAb = tNicht + 0.55;

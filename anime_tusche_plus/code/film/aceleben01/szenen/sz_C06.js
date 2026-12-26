@@ -15,7 +15,7 @@ import { legeOrt, figur, autoUt } from './hilf_plus.js';
 import { einstellungen, kam, zeigeOrt, zeig, stelle, ohneBlessuren } from './hilf_ace.js';
 
 export const szene = {
-  id: 'C06', von: 43, bis: 44, ut: 'auto', stark: ['siebzehn', 'See', 'Namen', 'lauter', 'Vaters'], ein: { art: 'schub', richtung: 'rechts' },
+  id: 'C06', von: 43, bis: 44, ut: 'auto', utGruppe: { 'der deines Vaters': 'unten' }, stark: ['siebzehn', 'See', 'Namen', 'lauter', 'Vaters'], ein: { art: 'schub', richtung: 'rechts' },
   baue(b) {
     // ---------- 1. Orte
     const meer = legeOrt(b, baueMeer, { zeit: 'tag' }), WL = meer.anker.boot[1];

@@ -14,7 +14,7 @@ import { glut, flocken, schattenFigur, LAVA_HELL, glutSchein, schleier, rauchWol
 import { umarmung } from './hilf_umarmung_ace.js';
 
 export const szene = {
-  id: 'I03', von: 123, bis: 127, ut: 'auto', stark: ['Knie', 'Akainu', 'dazwischen', 'Versprechen', 'Arme', 'Asche'], ein: { art: 'zoomPunkt', punkt: [540, 960] },
+  id: 'I03', von: 123, bis: 127, ut: 'auto', utGruppe: { 'Du stellst': 'unten' }, stark: ['Knie', 'Akainu', 'dazwischen', 'Versprechen', 'Arme', 'Asche'], ein: { art: 'zoomPunkt', punkt: [540, 960] },
   baue(b) {
     const ort = legeOrt(b, baueMarine, { teil: 'ruinen' }), BO = ort.boden, RM = ort.anker.ruinen_mitte ?? [1400, 400];
     const ha = fange(b, () => handAufsicht(b, { boden: 'stein', kamera: false }));

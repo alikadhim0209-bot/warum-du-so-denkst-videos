@@ -10,7 +10,7 @@ import { saetze, ease, easeAus, klemme, mische } from './zeit.js';
 export const UT = {
   groesse: 86, stark: 1.3, weiss: '#ffffff', rot: '#e8242b', kontur: '#0b0a0c', konturBreite: 0.15,
   maxBreite: 780, mitteX: 495,                 // 105 … 885 px → links 105 frei, rechts 195 frei
-  lage: { oben: 425, mitte: 900, unten: 1275 }, // y von oben (Mitte des Textblocks); Block höchstens ± 125 px → 300 … 1400 (sichere Zone)
+  lage: { oben: 425, mitte: 900, unten: 1275, tief: 1410 }, // y von oben (Mitte des Textblocks); Block höchstens ± 125 px → 300 … 1400 (sichere Zone)
   auto: null,                                    // von autoUt() (hilf_plus.js) gewählte Lage für Szenen mit ut: 'auto'
   wortAbstand: 0.27, zeile: 1.14, dauer: 0.12, dauerStark: 0.2,
 };
@@ -63,7 +63,7 @@ export function erstelleUntertitel(sicht, einstellung = () => ({})) {
     raeume();
     aktNr = nr;
     if (nr < 0) return;
-    const g = alle[nr], e = einstellung(g.satz) ?? {};
+    const g = alle[nr], e = einstellung(g.satz, g.woerter.map((w) => w.text).join(' ')) ?? {};
     if (e.aus) return;
     const starkListe = (e.stark ?? []).map(nackt);
     const W = g.woerter.map((w) => ({ ...w, stark: istStarkAuto(w.w) || starkListe.includes(nackt(w.w)) }));
@@ -108,6 +108,12 @@ export function erstelleUntertitel(sicht, einstellung = () => ({})) {
     gruppeBei(t) { let a = 0, b = alle.length - 1, r = -1; while (a <= b) { const m = (a + b) >> 1; if (alle[m].start <= t + 1e-6) { r = m; a = m + 1; } else b = m - 1; } return r; },
     /** Anfang der Gruppe, die zur Zeit t steht, falls sie noch nicht gebaut ist – sonst null. */
     offenSeit(t) { const nr = this.gruppeBei(t); return nr >= 0 && nr !== aktNr ? alle[nr].start : null; },
+    /** Für Prüfungen: { nr, satz, start, text, zeilen: [[x0, y0, x1, y1], …] } der gebauten Gruppe (Bild-Pixel, y nach oben), nur sichtbare Wörter. */
+    kasten() {
+      if (aktNr < 0) return null;
+      return { nr: aktNr, satz: alle[aktNr].satz, start: alle[aktNr].start, text: alle[aktNr].woerter.map((w) => w.text).join(' '),
+        woerter: teile.filter((x) => x.halter.visible).map(({ halter: h, w }) => [h.position.x - w.b / 2, h.position.y - w.g * 0.42, h.position.x + w.b / 2, h.position.y + w.g * 0.42].map(Math.round)) };
+    },
     zeichne(t) {
       const nr = this.gruppeBei(t);
       if (nr !== aktNr) baue(nr);

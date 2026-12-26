@@ -54,10 +54,10 @@ function utLage(sz, nr) {
   const l = typeof sz.ut === 'object' && sz.ut ? sz.ut[nr] ?? sz.ut.std ?? 'unten' : sz.ut ?? 'unten';
   return l === 'auto' ? UT.auto ?? 'unten' : l;
 }
-const ut = b.o.ohneut ? null : erstelleUntertitel(ueber, (nr) => {
+const ut = b.o.ohneut ? null : erstelleUntertitel(ueber, (nr, text) => {
   const sz = satzSzene.get(nr);
   if (!sz) return { lage: 'unten' };
-  const lage = utLage(sz, nr);
+  const lage = sz.utGruppe?.[text] ?? utLage(sz, nr);        // utGruppe: { 'Du stellst': 'unten' } – feste Lage einer Gruppe, wenn die Kamera mitten in ihr wechselt
   return { lage, stark: sz.stark, aus: lage === 'aus' };
 });
 const ue = erstelleUebergaenge(b);
@@ -131,7 +131,9 @@ window.film = {
 // ---------- Messmodus (o=mess:von-bis-schritt): Kopf-/Figurenrahmen je Bild als Bericht (render.mjs --bild n --bericht datei) ----------
 if (b.o.mess) window.vqBericht = async () => {
   const [a0, a1, st] = String(b.o.mess).split('-').map(Number), aus = [];
+  const { kopfImBild } = await import('./szenen/hilf_plus.js');
   const sichtbar = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  const gesichtVon = (sicht, f) => { try { return kopfImBild(sicht, f).map(Math.round); } catch (e) { console.warn('mess: kein Gesicht bei ' + f.name + ': ' + e.message); return null; } };
   const rahmen = (sicht, wurzel) => {
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     wurzel.traverse((m) => {
@@ -150,14 +152,25 @@ if (b.o.mess) window.vqBericht = async () => {
     await sorgeFuer(t);
     const s = S.find((x) => t >= x.start - 1e-9 && t < x.ende - 1e-9);
     if (!s?.inst) continue;
+    let schrift = null;
+    if (ut) {                                               // Untertitel wie im Film: Lage gilt ab dem ersten Bild der Gruppe
+      const seit = ut.offenSeit(t), t0 = seit == null ? t : Math.ceil(seit * FPS - 1e-4) / FPS;
+      if (t0 < t - 1e-6) {
+        await sorgeFuer(t0);
+        for (const x of S) if (x.inst && t0 >= (x.ue ? x.ue.w0 : x.start) - 1e-9 && braucht(x, t0)) male(x, t0);
+        ut.zeichne(t0);
+        await sorgeFuer(t);
+      }
+    }
     s.sicht.__punch = null; male(s, t);
+    if (ut) { ut.zeichne(t); schrift = ut.kasten(t); }
     const figs = [];
     (s.sicht.__figs ?? []).forEach((f, i) => {
       if (!sichtbar(f.wurzel)) return;
       const g = rahmen(s.sicht, f.wurzel); if (!g || g[2] < 0 || g[0] > 1080 || g[3] < 0 || g[1] > 1920) return;
-      figs.push({ name: f.name || 'f' + i, kopf: f.knochen.kopf ? rahmen(s.sicht, f.knochen.kopf) : null, ganz: g });
+      figs.push({ name: f.name || 'f' + i, kopf: f.knochen.kopf ? rahmen(s.sicht, f.knochen.kopf) : null, gesicht: gesichtVon(s.sicht, f), ganz: g });
     });
-    aus.push({ n, id: s.sz.id, punch: s.sicht.__punch === t ? 1 : 0, zoom: +s.sicht.kamera.zoom.toFixed(3), figs });
+    aus.push({ n, schrift, id: s.sz.id, punch: s.sicht.__punch === t ? 1 : 0, zoom: +s.sicht.kamera.zoom.toFixed(3), figs });
   }
   return aus;
 };

@@ -19,14 +19,17 @@ def ersetze(liste, datei, erstes, a, b):
     for f, e, x, y in liste:
         if y < a or x > b: neu.append((f, e, x, y)); continue
         if x < a: neu.append((f, e, x, a - 1))
-        if x <= a <= y: neu.append((datei, erstes, a, b))
+        if x <= a <= y: neu.append((datei, erstes, a, b))      # reicht das neue Stück über mehrere alte, nur einmal einsetzen
         if y > b: neu.append((f, e, b + 1, y))
     return neu
 
 
+# Untertitel, die auf einem Gesicht lagen (utGruppe in sz_C06, sz_I03, sz_I06)
+T1 = ersetze(T1, 'naht/c6', 4352, 4356, 4419)
 T2 = ersetze(T2, 'naht/t2', 5837, 5842, 5850)
 T3 = ersetze(T3, 'naht/t3', 9744, 9749, 9756)
-LANG = ersetze(ersetze(T1 + T2 + T3, 'lang/u1b', 4405, 4407, 4431), 'lang/u2', 8642, 8674, 8699)
+T3 = ersetze(ersetze(T3, 'naht/i3', 11958, 11960, 11979), 'naht/i6', 12700, 12709, 12776)
+LANG = ersetze(ersetze(T1 + T2 + T3, 'lang/u1c', 4400, 4407, 4431), 'lang/u2', 8642, 8674, 8699)
 wahl, ziel = sys.argv[1], sys.argv[2]
 ton = sys.argv[3] if len(sys.argv) > 3 else None
 L = {'1': T1, '2': T2, '3': T3, 'lang': LANG}[wahl]
