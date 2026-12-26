@@ -189,10 +189,15 @@
      "name": "schnurren_dringend",
      "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
      "secs": 3.0,
-     "at": 0.0
+     "at": 0.0,
+     "gain": 0.9
     }
    ],
-   "note": "Fünf Uhr früh, dunkle Küche: Viktor ist wach und schaut genervt nach unten zur Katze, die wir nie sehen."
+   "note": "Fünf Uhr früh, dunkle Küche: Viktor ist wach und schaut genervt nach unten zur Katze, die wir nie sehen.",
+   "grade": [
+    1.2,
+    0.02
+   ]
   },
   {
    "id": "s2",
@@ -216,7 +221,8 @@
      "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
      "secs": 3.0,
      "line": "l2",
-     "word": 4
+     "word": 4,
+     "gain": 0.85
     }
    ],
    "note": "EIGENES BILD: leerer Napf mit dem Namen GRÄFIN auf dem Küchenboden, Nacht. Schnurren aus dem Off."
@@ -399,7 +405,8 @@
      "name": "schnurren_dringend",
      "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
      "secs": 3.0,
-     "at": 0.0
+     "at": 0.0,
+     "gain": 0.85
     }
    ],
    "note": "Die Uhr: genau fünf."
@@ -518,10 +525,15 @@
      "name": "schnurren_dringend",
      "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
      "secs": 3.0,
-     "at": 0.0
+     "at": 0.0,
+     "gain": 0.85
     }
    ],
-   "note": "Viktor spielt Lena die Aufnahme vor, das Handy liegt auf dem Tisch."
+   "note": "Viktor spielt Lena die Aufnahme vor, das Handy liegt auf dem Tisch.",
+   "grade": [
+    1.1,
+    0.02
+   ]
   },
   {
    "id": "s10",
@@ -631,7 +643,11 @@
     "tisch_glas"
    ],
    "sfx": [],
-   "note": "Lena hört hin, ihr Lächeln verschwindet: Dieses Schnurren kennt sie."
+   "note": "Lena hört hin, ihr Lächeln verschwindet: Dieses Schnurren kennt sie.",
+   "grade": [
+    1.1,
+    0.02
+   ]
   },
   {
    "id": "s11",
@@ -695,7 +711,11 @@
     "tisch_glas"
    ],
    "sfx": [],
-   "note": "Viktor ist sich ganz sicher."
+   "note": "Viktor ist sich ganz sicher.",
+   "grade": [
+    1.1,
+    0.02
+   ]
   },
   {
    "id": "s12",
@@ -782,7 +802,11 @@
     "tisch_glas"
    ],
    "sfx": [],
-   "note": "Der Dreh: Es ist Lenas Katze."
+   "note": "Der Dreh: Es ist Lenas Katze.",
+   "grade": [
+    1.1,
+    0.02
+   ]
   },
   {
    "id": "s13",
@@ -1008,7 +1032,8 @@
      "name": "schnurren_dringend",
      "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
      "secs": 3.0,
-     "at": 0.0
+     "at": 0.0,
+     "gain": 0.75
     }
    ],
    "note": "Beide am Tisch, zwischen ihnen das Handy mit dem Schnurren."
@@ -1221,7 +1246,11 @@
     4.0
    ],
    "sfx": [],
-   "note": "Dasselbe Bild wie am Anfang, aber niemand hat ihn geweckt: Er vermisst sie."
+   "note": "Dasselbe Bild wie am Anfang, aber niemand hat ihn geweckt: Er vermisst sie.",
+   "grade": [
+    1.2,
+    0.02
+   ]
   },
   {
    "id": "s23",
