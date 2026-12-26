@@ -74,3 +74,25 @@ Welt und Hintergründe: Hintergrund, Umgebung, Gebäude, Autos und andere Fahrze
 
 3. Ali: „Niemand darf gegen eine Wand laufen, wenn es nicht zur Handlung passt. Oder ein Auto fährt gegen die Wand, das darf alles nicht sein. Außer es passt zur Handlung.“
 Niemand läuft gegen eine Wand und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
+
+## Klang, 26.12.2026, wörtlich
+Aufträge klang23 und nurlabs23. Gehen älteren Ton-Regeln vor; auch die alte Musik in `klaenge-nutzer/` gilt für neue Folgen nicht mehr.
+
+Ergänzung von Ali zu den Sounds in der großen Regel (Punkt 16). Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige bleiben. Keine Rückmeldung an Ali nötig.
+
+Ali: „Wenn es regnet, Regengeräusche, Sturmgeräusche, Luftgeräusche, wenn es sein muss. Autogeräusche, wenn ein Auto fährt, Zuggeräusche, wenn ein Zug fährt, von den Rädern Geräusche, alles so ein bisschen leicht im Hintergrund. Herzrasen sehr wichtig, laut machen, wenn jemand Angst hat.“
+
+Umgebung hört man leicht im Hintergrund, sobald sie im Bild ist: Regen, Sturm, Wind und Luft, wenn es passt, Autos mit Motor und Reifen, Züge mit den Rädern auf den Schienen. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen klingt es gedämpft. HERZRASEN ist sehr wichtig: Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach wieder ruhiger. Andere Geräusche dabei leiser machen.
+
+Fertige Sounds dafür liegen in der gemeinsamen Sammlung (Repository Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/sounds, Liste index.json). Erst dort nachsehen, bevor du neue machst.
+
+Neue feste Regel von Ali für Sounds und Musik (Punkt 17 der großen Regel). Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige und geplante bleiben. Keine Rückmeldung an Ali nötig.
+
+NUR ELEVENLABS. Ali (26.12.2026): „Ab jetzt alle Geräusche, alle Soundtracks und alles nur mit 11 Labs. Kein anderer darf benutzt werden.“ „Und alle müssen abgespeichert werden.“ Keine Sounds oder Musik von Mixkit, Pixabay, YouTube, vidIQ oder anderen, keine selbst berechneten Töne. Jeder neue Sound und jede neue Musik wird gespeichert und an die gemeinsame Sammlung gegeben, nichts wird nur einmal benutzt und weggeworfen.
+
+Musik: Der normale ElevenLabs-Anschluss macht keine ganzen Musikstücke. Er macht aber Klangteppiche, Spannung, Klavier oder Rhythmus als Sound bis 30 Sekunden, auch nahtlos wiederholbar. Damit arbeiten. Geht es nicht gut genug, lieber nur Raumklang und Geräusche als fremde Musik.
+
+Hast du schon eigene ElevenLabs-Sounds, die nicht in der Sammlung sind, melde deinem Büro bitte, wo sie liegen, dann werden sie aufgenommen. Bei echten Aufnahmen (Streamer-Clips) bleibt der eigene Ton.
+
+## Schreckmomente
+Extrem laut und gruselig, davor Stille, der letzte ist der stärkste. Einzelheiten: `horror-figuren/FILMREGELN.md`, „Schreckmomente und Spannung“, und Pflichtprüfung `horror-figuren/film/schreckton.py`, beide auf dem neuesten Stand von `claude/affectionate-gates-2uiy6z`.
