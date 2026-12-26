@@ -3,7 +3,7 @@ Name: Zeit | [Beginn, Ende] | Liste. Bild (film-mama.js) und Ton (ton-mama.py) l
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__))
 E = dict(
- summen=[0.0, 38.3], pfanne=[[0.0, 80.4], [116.6, 124.0]], treppe_schritte=[10.8, 11.35, 11.9], vibrieren=[17.95, 18.75, 48.75, 49.35, 54.25], nachricht=[19.0, 49.95, 54.7], foto=55.3,
+ klopft=[82.35, 82.65, 84.9, 86.7, 90.75, 91.1], blitze=[222.4, 254.9, 284.6, 308.8, 313.4, 317.4, 330.3, 359.6, 386.6, 412.2, 446.6, 455.2, 474.9, 499.6, 530.9, 546.4, 549.4], summen=[0.0, 38.3], pfanne=[[0.0, 80.4], [116.6, 124.0]], treppe_schritte=[10.8, 11.35, 11.9], vibrieren=[17.95, 18.75, 48.75, 49.35, 54.25], nachricht=[19.0, 49.95, 54.7], foto=55.3,
  gesicht_dreht=[62.0, 63.4], maul1=[69.5, 73.3], ruck=74.25, rennt_los=74.8, kind_rennt=[75.9, 78.9], tuer_auf_kind=78.3, tuer_knall=79.35, klinke=[88.7, 90.2], kratzen=[91.8, 115.0],
  schrank_knarrt=[94.1, 95.4], hand_winkt=100.4, schrank_rein=[105.0, 106.6], schrank_zu_leise=107.0, herz=[107.6, 125.0], schritte_treppe_runter=[115.2, 115.6, 116.0, 116.4], haustuer_auf=119.4,
  hals=[137.35, 139.7], maul2=[139.3, 142.2], heraus_ruck=159.2, raus=143.5, schrank_knall=145.75, finger=[151.5, 153.4], stoesse=[154.6, 155.5, 156.5, 157.2], schrank_auf=157.3, sturz=157.9, klettert=[159.8, 163.4],

@@ -168,7 +168,7 @@ def muttergrund(name, haut, falsch=False, **o):   # id = Eintrag in koepfe.py
 def mutterkleid(f, zerrissen=False):
     hose(f, BLAU, .15, .95, umschlag=None); kasack(f, BLAU, .17, .78, .70, saum=SAUM, falten=.045); tasche(f, .70, 1.45, .62, .62, '#2b5b9d', SAUM); tasche(f, .82, 3.85, .88, .76, '#2b5b9d', SAUM); tasche(f, -.82, 3.85, .88, .76, '#2b5b9d', SAUM); return f
 HAAR = '#5b3823'
-def mutterhaar(f): f.haar(dict(pony=21, seite=-2, hinten=-10, langvorn=0, lang=0, farbe=HAAR, breite=20, wild=.9, dicke=.15, scheitel=24, stirn=40)); feinhaar(f, HAAR); return knoten(f, HAAR)
+def mutterhaar(f, weich=False): f.haar(dict(pony=16 if weich else 21, seite=-12 if weich else -2, hinten=-10, langvorn=.12 if weich else 0, lang=0, farbe=HAAR, breite=20, wild=.5 if weich else .9, dicke=.17 if weich else .15, scheitel=24, stirn=40)); feinhaar(f, HAAR); return knoten(f, HAAR)
 def feinhaar(f, farbe, seed=5):
     """weicher Haaransatz: feine, nach hinten gestrichene Straehnen wachsen spitz aus Stirn und Schlaefen und decken die gerade Kante"""
     K = f.kf; S = K.skal; rng = np.random.default_rng(seed); col = hexc(farbe); V = []; T = []; C = []; o = 0
@@ -342,11 +342,12 @@ def helm(f, farbe='#1a2136', visier=True):
     return f
 
 # ------------------------------------------------------------------ Figuren
+WARM = dict(jung=1, ringe=0, wimpern=3, form='bogen', brauen=.034, braue='#5b3a26', falten=0, nase='punkte', lid=.026, unter=.007, mund=.011, lidform='rund', kinn=0)
 @fig
 def mama():       # Ende 30, muede und warm, braune Haare lose hochgesteckt, blauer Pflegekittel, Ausweis, helle Turnschuhe
-    f = muttergrund('Mama', id='mama.mama', haut=dict(haut='#e6c2a8', lippe='#b8635f', wange='#d98f7c', ringstark=.55, ring='#94646c'))
-    f.striche_gesicht(ringe=2, wimpern=3, form='normal', brauen=.052, braue='#4a2c1c', falten=0).augen(rp=.13, ri=.40, iris='#6b4a2a').mund(zahn='#f2ebda')
-    mutterhaar(f); mutterkleid(f); turnschuhe(f, '#efeee8', '#c3c9d0'); return ausweis(f)
+    f = muttergrund('Mama', id='mama.mama', haut=dict(haut='#e8c3a6', lippe='#c0716a', wange='#dd9682', ringstark=.18, ring='#a87a74'), makro=dict(gender=0, age=.47, muscle=.38, weight=.44, height=.5))   # weich und jung genug, dass sie warm wirkt; keine harten Falten
+    f.striche_gesicht(**WARM).augen(rp=.15, ri=.44, iris='#6f4a28').mund(zahn='#f2ebda')
+    mutterhaar(f, weich=True); mutterkleid(f); turnschuhe(f, '#efeee8', '#c3c9d0'); return ausweis(f)
 
 @fig
 def falsch():     # die erste Falsche: gleiche Kleidung und Frisur, Gesicht zu lang, blass, Augen zu weit auseinander, Arme und Finger zu lang

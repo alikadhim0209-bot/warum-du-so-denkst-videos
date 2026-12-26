@@ -64,8 +64,8 @@ KOEPFE = {
  'fenster.frau': k(dict(kopf=('oval', .8), augen=['mittel', ('tiefsitzend', .8)], nase='kurz', mund=('voll', .5), ohr='klein'), dict(jung=1, form='duenn', brauen=.035, nase='fluegel', wimpern=3, ecken=0)),
  'fenster.du': k(dict(kopf=('breit', .5), kiefer='kurz', augen='schlupf', nase='kurz', mund=('breit', .5), ohr='rund'), dict(jung=1, form='bogen', brauen=.05, nase='fluegel', lidform='schlupf', ecken=0)),
  # ---- Mama, warum siehst du so aus (Mama, die Falsche und das Doppelwesen tragen absichtlich DASSELBE Gesicht)
- 'mama.mama': k(dict(kopf=('oval', .7), kiefer=[('weich', .6), ('kurz', .3)], augen=['gross', ('haengend', .5)], nase=[('stups', .5), ('breit', .4)], mund=('voll', .5), ohr=('klein', .6), wange=('hoch', .6), koerper=('birne', .5)),
-    dict(lidform='haengend', form='bogen', brauen=.050, braue='#4a2c1c', nase='fluegel', wimpern=3, ringe=1, ecken=0, kinn=0), dict(ringstark=.40)),
+ 'mama.mama': k(dict(kopf=('oval', .6), kiefer=[('weich', .7), ('kurz', .2)], augen=['gross', ('haengend', .15)], nase=[('stups', .7)], mund=('voll', .35), ohr=('klein', .6), wange=('hoch', .4), koerper=('birne', .5)),
+    dict(jung=1, lidform='rund', form='bogen', brauen=.034, braue='#5b3a26', nase='punkte', wimpern=3, ringe=0, ecken=0, kinn=0, unter=.007, lid=.026, mund=.011), dict(ringstark=.18)),
  'mama.falsch': k(dict(kopf=('oval', .9), kiefer=[('weich', .4), ('lang', .5)], augen=['gross', ('haengend', .5), ('weit', 1.2)], nase=[('stups', .5), ('breit', .4)], mund=[('voll', .5), ('breit', .5)], ohr=('klein', .6), wange=('hohl', .8), koerper=('schmal', .6), extra={'head/head-scale-vert-incr': .7}),
     dict(lidform='haengend', form='bogen', brauen=.034, braue='#4a2c1c', nase='fluegel', ringe=2, falten=0, mund=.008, ecken=0, kinn=0, hohl=.5), ekel=dict(art='maske', seed=1)),
  'mama.leib': k(dict(kopf=('oval', .9), kiefer=[('weich', .4), ('lang', .6)], augen=['gross', ('haengend', .5), ('weit', 1.4)], nase=[('stups', .5), ('breit', .4)], mund=[('voll', .5), ('breit', .6)], ohr=('klein', .6), wange=('hohl', 1.1), koerper=('schmal', .6), extra={'head/head-scale-vert-incr': .7}),
