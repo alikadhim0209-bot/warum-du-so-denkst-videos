@@ -27,10 +27,16 @@
 
 ## freund, Teil 1 von 2 (Hochformat, 2:31)
 **Titel:** Warum bestellt er HUNDERT Freunde? (Teil 1)
-**Beschreibung:** Neu in der Stadt, und niemand klingelt. Also bestellt er hundert Freunde auf einmal. Warum das nicht klappt und wie viele gemeinsame Stunden ein guter Freund wirklich braucht, siehst du hier. (Die Geschichte ist erfunden. Echt sind die Studien: Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft.)
+**Beschreibung:** Teil 1 von 2. ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
+
+Neu in der Stadt, und niemand klingelt. Also bestellt er hundert Freunde auf einmal. Warum das nicht klappt und wie viele gemeinsame Stunden ein guter Freund wirklich braucht, siehst du hier. (Die Geschichte ist erfunden. Echt sind die Studien: Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft.)
 **Erster Kommentar:** Würdest du dir Freunde bestellen? 😅 Schreib es in die Kommentare! Like dalassen, teilen, abonnieren, dann verpasst du Teil 2 nicht.
 
 ## freund, Teil 2 von 2 (Hochformat, 0:55)
 **Titel:** Warum bestellt er HUNDERT Freunde? (Teil 2)
-**Beschreibung:** Er braucht ihre Säge, sie braucht sein Auto, und irgendwann braucht keiner mehr etwas. Trotzdem sitzen sie jeden Sonntag da. So entsteht Freundschaft. (Die Geschichte ist erfunden, die Zahlen auf den Schildern sind nur ein Beispiel. Echt ist die Studie von Francis Flynn und Vanessa Lake 2008: Fremde helfen viel öfter, als wir glauben.)
+**Beschreibung:** Teil 2 von 2. ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
+
+Er braucht ihre Säge, sie braucht sein Auto, und irgendwann braucht keiner mehr etwas. Trotzdem sitzen sie jeden Sonntag da. So entsteht Freundschaft. (Die Geschichte ist erfunden, die Zahlen auf den Schildern sind nur ein Beispiel. Echt ist die Studie von Francis Flynn und Vanessa Lake 2008: Fremde helfen viel öfter, als wir glauben.)
 **Erster Kommentar:** Mit wem bist du gerade bei Stunde zwölf? ☎️ Ruf an und schreib es in die Kommentare! Like, teilen und Abo nicht vergessen.
+
+_Beim Einplanen: Ist das lange Video noch nicht online, hinter „@die.psyche_22“ noch „ab TT.MM.“ mit dem echten Datum schreiben. Der Hinweis steht nur im Text, nicht im Bild._
