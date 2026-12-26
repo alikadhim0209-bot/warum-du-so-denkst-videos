@@ -16,6 +16,7 @@ B. KÖRPER
 
 C. HÄNDE UND GEGENSTÄNDE
 9. Fünf Finger, richtige Seite. Jeder Gegenstand wird wirklich angefasst und richtig benutzt, Finger liegen außen herum: Tasse am Henkel, Schlüssel zwischen Daumen und Zeigefinger, Taschenlampe am Griff mit dem Licht nach vorn, Handy mit dem Bildschirm zum Gesicht. Nichts rutscht in der Hand.
+   - Stift und Schreiben (Alis Beispiel, hier passieren viele Fehler): Der Stift liegt vorn zwischen Daumen und Zeigefinger und ruht auf dem Mittelfinger, Ring- und kleiner Finger sind locker eingerollt. Er zeigt schräg nach hinten zur Schulter, die Spitze nach unten. Beim Schreiben liegt der Handballen auf dem Tisch, die Spitze berührt das Papier. Finger und Handgelenk machen kleine Striche auf und ab, die Hand wandert dabei die Zeile entlang, hebt zwischen Wörtern kurz ab und springt am Ende in die nächste Zeile. Die Schrift erscheint genau an der Spitze, im selben Tempo. Die andere Hand hält das Papier, der Blick folgt dem Stift, dazu das Kratzen auf dem Papier. An der Tafel: Arm gehoben, Kreide an der Tafel, die Bewegung kommt aus Arm und Schulter.
 10. Tränen, Blut, Schweiß, Wasser und Getränke sind flüssig: Sie entstehen, laufen nach unten, werden langsamer, tropfen und hören irgendwann auf. Nie ein aufgeklebter Fleck. Beim Weinen: Augen werden feucht, eine Träne löst sich, läuft über die Wange und fällt herunter, danach ist auch wieder Schluss.
 
 D. GESICHT UND GEFÜHL (ein Mensch, kein Roboter)
