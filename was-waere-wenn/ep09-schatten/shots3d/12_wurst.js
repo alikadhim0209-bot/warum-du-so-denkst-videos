@@ -42,7 +42,7 @@ module.exports = (S, T) => {
     vier(k, d, { arms: [[0, 'down'], [.08, JUB]], arm: lerp(1, 1.55, io((k.t - .08) / .3)), dy: h }); k.sfx('whoosh', .05, .3);
   }, { weg: .5 });
   // 5 Hinters Tor
-  Z(3, 'SN.s_tot', k => { jacke(k); wiebke(k, STEHT, 90); const d = H.gang(k, 'du', [2.6, 1.1], [-.9, 4.1], -.2, k.d + .25, { lauf: 'run', emo: 'determined' }); vier(k, d, { legs: 'walk', arms: 'walk', dreh: 80 }); }, { weg: [.3, .6, 'lin'], cam: [1080, 600, 1.2] });
+  Z(3, 'SN.s_tot', k => { jacke(k); wiebke(k, STEHT, 90); const d = H.gang(k, 'du', [2.6, 1.1], [-.9, 4.1], -.2, k.d + .25, { lauf: 'run', emo: 'determined' }); vier(k, d, { legs: 'walk', arms: JUB }); }, { weg: [.3, .6, 'lin'], cam: [1080, 600, 1.2] });
   // 6 Wiebke! Ihr gewinnt! Viermal!
   Z(4, 'SN.s_tornah', k => {
     const v = Math.max(.3, k.w('Viermal') - .2); jacke(k); amNetz(k, NETZ, { grad: 94, lang: 1.6 }); wiebke(k, WIEBKE, 92, { kopf: [[0, 0], [.45, 0], [.9, 62, 'io']], look: [[0, 0, 0], [.5, .4, .3]] });
@@ -65,7 +65,7 @@ module.exports = (S, T) => {
   // 10 Mit Torwarthandschuhen geht es nicht: sie bleibt abgewandt, nur der Kopf kommt ueber die Schulter, der dicke Handschuh geht hoch
   Z([7, 'Torwarthandschuhen'], 'SN.s_tor', k => {
     jacke(k); amNetz(k, [-.35, 4.5]); H.du(k, [-.35, 4.5], 65, { emo: 'neutral', talk: false }); const w = .03 * Math.sin(k.t * 7), BW = H.mass('wiebketor').B;
-    H.wiebke(k, [-.86, 5.75], 40, { emo: 'deadpan', schlag: 0, look: [.3, .1], kopf: [[0, 0], [.1, 0], [.45, -98, 'io']], extra: { dims: { ...BW, aw: BW.aw * 1.25 } }, arms: { L: [.8, -.42 + w, 'open', 0, 'back', undefined, -.25], R: REL } });
+    H.wiebke(k, [-1.0, 6.0], 40, { emo: 'deadpan', schlag: 0, look: [.3, .1], kopf: [[0, 0], [.1, 0], [.45, -98, 'io']], extra: { dims: { ...BW, aw: BW.aw * 1.25 } }, arms: { L: [.8, -.42 + w, 'open', 0, 'back', undefined, -.25], R: REL } });
     k.sfx('squeak', .2, .12);
   }, { weg: .5, cam: [960, 540, 1.06] });
   // 11 Nach dem Spiel: DU guckt schon zum Stand
@@ -94,7 +94,7 @@ module.exports = (S, T) => {
   const SCHL = [[9.8, 2.2], [9.3, 2.3], [8.82, 2.42], [8.4, 2.58], [8.02, 2.8], [7.68, 3.05], [7.37, 3.32], [7.08, 3.6], [6.81, 3.89], [6.55, 4.18]], NAM = [2, 5, 9, 12, 16, 7, 20, 3, 11].map(i => 'm' + i);
   const platz = s => { if (s <= 0) return [9.8 - s * 1.5, 2.2 + s * .28]; const i = Math.min(8, Math.floor(s)), u = s - i; return mix2(SCHL[i], SCHL[i + 1], Math.min(1, u)); };   // s < 0: zieht langsam nach rechts ab
   const reihe = (k, v, duO) => { const geht = v !== Math.floor(v), all = [...NAM.map((n, i) => ({ n, s: i - v })).filter(q => q.s > -2.6), { s: 9 - v }].map(q => ({ ...q, w: platz(q.s) })).sort((a, b) => k.p3(b.w[0], b.w[1], 0).z - k.p3(a.w[0], a.w[1], 0).z); let d;
-    for (const { s, n, w } of all) { if (!n) { d = H.du(k, w, s > .4 ? -32 : lerp(100, -32, s / .4), duO); vier(k, d); continue; }
+    for (const { s, n, w } of all) { if (!n) { d = H.du(k, w, s > .4 ? -32 : lerp(100, -32, s / .4), duO); vier(k, d, { lang: lerp(.62, 1.12, clamp((s - 1) / 4)) }); continue; }
       const weg = s < 0; H.A(k, n, w, s > .1 ? -25 : s > -.2 ? 80 : -14, { emo: weg ? 'happy' : 'neutral', legs: geht || weg ? 'walk' : 'stand', freq: 2.6, talk: false, arms: weg ? { L: F(.3, .3, .8), R: REL } : 'down', ...(weg ? { hold: { L: { p: 'e9_pommes', s: H.mass(n).U * 1.7, y: -14 } } } : {}) }); } return d; };
   const STAND = [9.2, 4.3, .3];
   // 15 Vor dir warten neun Leute: DU macht sich lang, die Fuesse bleiben am Boden
