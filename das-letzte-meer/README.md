@@ -32,6 +32,22 @@ Vierte Runde (kurzer Vollbart mit dichten Wangen, weniger Haare; Waffe „Sonnen
 - `auswahl4/2_held_bart_und_haare.jpg` – A flach gegelt, B Seiten kurz (`figuren.py` Nummer 81 und 82)
 - `auswahl4/3_sonnenfresser_1_bis_10.jpg`, `auswahl4/4_sonnenfresser_11_bis_20.jpg` – 20 Arten (`waffen3.py`, Bilder mit `P=waffen3.py L=x waffen.sh "1 2 3" gross`)
 
+Fünfte Runde (alte runde Form, etwas größer; Klingen = Mond, Kern = Sonne, Farben bleiben):
+
+- `auswahl5/1_waffe_mond_und_sonne.jpg` – A „Mond + Sonne“, B „Zwei Monde“ (`waffen4.py`, `waffe_held.py`)
+- `auswahl5/2_so_kaempft_man.jpg` – Kampfprinzip in sechs Bildern (`t_kampf.py`, `tafel2.py kampf`)
+
+## Kampf „Mond und Sonne“
+
+`kampf-mond-und-sonne.mp4` – Held gegen das Ungeheuer, 28,5 Sekunden, 9:16, 30 Bilder pro Sekunde. Mond-Angriffe: dunkel mit Silberrand. Sonnen-Angriffe: Gelb bis Rot.
+
+1. `kf.sh sim "F1 F2 … F11"` – Kleidung und Kette berechnen
+2. `kf.sh test "F1:0,20 F4:41" bogen` – kleine Probebilder als Bogen
+3. `kampf_alles.sh 0`, dann `kampf_alles.sh 1` – alle Bilder rendern und den Look rechnen
+4. `ton_kampf.py`, `kampf_schnitt.py teil 0 1`, `kampf_schnitt.py film`
+
+`kampf_lib.py` enthält Bewegungen, Monster und Effekte, `kampf_film.py` die elf Einstellungen, `kampf_post.py` den Bildlook. Die Stimmen kommen von ElevenLabs, alles andere ist selbst gebaut.
+
 Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
 
 ## Neu bauen

@@ -68,7 +68,10 @@ def finish(exr,W_,cam,campos,P,t):
     if P.get('pad'):   # Bild oben/unten verlaengern (Himmel), damit die Figur tiefer ruecken kann
         q=int(P['pad']*k); rgb=np.pad(rgb,((q,q),(0,0),(0,0))); a,e0,z,idc=[np.pad(v,((q,q),(0,0))) for v in (a,e0,z,idc)]; h=h+2*q
     P['_figur']=np.clip(a,0,1)*(z<P.get('figz',8))
-    a=np.clip(a,0,1); im=srgb(rgb/np.maximum(a,1e-4)[...,None]*(a>1e-3)[...,None]); hot=np.clip(im-1,0,4); im=np.clip(im,0,1); z=np.where(a>0.02,z,1e4)
+    if P.get('haar_dunkel') and P.get('haar'): rgb=rgb*(1-P['haar_dunkel']*cv2.GaussianBlur((np.abs(idc-0.35)<0.02).astype(np.float32),(0,0),.8))[...,None]
+    if P.get('haar_rand'):   # feine Lichtkante um die Haare, nur wo dahinter Ferne ist
+        m_=(np.abs(idc-0.35)<0.02).astype(np.uint8); m_=cv2.morphologyEx(m_,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8)); fern=((z>12)|(a<.02)).astype(np.uint8); b_=cv2.dilate(fern,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))*m_; b_=cv2.GaussianBlur(b_.astype(np.float32),(0,0),1.3)[...,None]*np.clip(a,0,1)[...,None]; rgb=rgb*(1-b_)+np.array(P['haar_rand'],np.float32)*b_
+    a=np.clip(a,0,1); im=srgb(rgb/np.maximum(a,1e-4)[...,None]*(a>1e-3)[...,None]); hot=np.clip(im-1,0,4); klar=P.get('klar',0)*cv2.GaussianBlur(P['_figur'].astype(np.float32),(0,0),1.2)[...,None]; hot=hot*(1-klar); im=np.clip(im,0,1); z=np.where(a>0.02,z,1e4)
     sk=sky_view(sky_plate(P['sky'],W_),h,w,cam,**P['skyp']) if P.get('sky') else np.zeros_like(im)+np.array(P.get('bg',(0,0,0)),np.float32); fl=P.get('flash',0)
     if fl: sk=np.clip(sk*(1+1.8*fl)+np.array(P.get('flashcol',(0.35,0.30,0.25)),np.float32)*fl*0.5,0,1.6)
     e=e0[...,None]; im=im*(1-e)+im*np.array((0.16,0.09,0.12),np.float32)*e
@@ -85,14 +88,14 @@ def finish(exr,W_,cam,campos,P,t):
         d=np.array(P['sun']['dir'],float); d/=np.linalg.norm(d); c=d@cam[0]
         if c[2]<-0.05:
             sx,sy=w/2+cam[1]*c[0]/-c[2],h/2-cam[1]*c[1]/-c[2]; col=np.array(P['sun']['col'],np.float32); X,Y=np.meshgrid(np.arange(w,dtype=np.float32)-sx,np.arange(h,dtype=np.float32)-sy); r=np.hypot(X,Y)/(h*0.5); src=(np.exp(-(r/P['sun'].get('r',0.22))**2)*(1-a)); src=src*sm(sk.max(-1),0.25,0.8)
-            g=rays(src.astype(np.float32),sx,sy,7,span=0.75); g2=np.exp(-r/0.35)*P['sun'].get('halo',0.22); im=1-(1-np.clip(im,0,1))*(1-np.clip((g*P['sun'].get('rays',1.0)+g2)[...,None]*col,0,0.97))
+            g=rays(src.astype(np.float32),sx,sy,7,span=0.75); g2=np.exp(-r/0.35)*P['sun'].get('halo',0.22); im=1-(1-np.clip(im,0,1))*(1-np.clip((g*P['sun'].get('rays',1.0)+g2)[...,None]*col,0,0.97)*(1-klar))
     for q in P.get('parts',[]): im=particles(im,z,cam,campos,t,**q)
-    br=np.clip(im-0.80,0,1)*1.0+hot*0.35; gl=blur(br,6*k)*0.6+blur(br,22*k)*0.65+blur(br,70*k)*0.55; im=1-(1-np.clip(im,0,1))*(1-np.clip(gl*P.get('bloom',1.0),0,1))
+    br=np.clip(im-0.80,0,1)*1.0+hot*0.35; gl=blur(br,6*k)*0.6+blur(br,22*k)*0.65+blur(br,70*k)*0.55; im=1-(1-np.clip(im,0,1))*(1-np.clip(gl*P.get('bloom',1.0),0,1)*(1-klar))
     # Farbabstimmung
     gr=P.get('grade',{}); lum=im@np.array([0.11,0.59,0.30],np.float32); sh=np.array(gr.get('sh',(0,0,0)),np.float32); hi=np.array(gr.get('hi',(0,0,0)),np.float32); im=im+sh*(1-sm(lum,0,0.5))[...,None]+hi*sm(lum,0.4,1)[...,None]; im=(im-0.5)*gr.get('con',1.06)+0.5+gr.get('br',0); lum=(im@np.array([0.11,0.59,0.30],np.float32))[...,None]; im=lum+(im-lum)*gr.get('sat',1.08)
     if P.get('speed'): im=speedlines(im,*P['speed'])
     Y,X=np.mgrid[0:h,0:w].astype(np.float32); v=((X/w-0.5)**2*1.1+(Y/h-0.5)**2*1.0); im=im*(1-P.get('vig',0.55)*sm(v,0.12,0.62))[...,None]
-    rs=np.random.RandomState(int(t*24)*7+3); g=rs.randn(h//2,w//2).astype(np.float32); g=cv2.resize(g,(w,h),interpolation=cv2.INTER_LINEAR); im=im+g[...,None]*0.011
+    rs=np.random.RandomState(int(round(t*30))*7+3); g=rs.randn(h//2,w//2).astype(np.float32); g=cv2.resize(g,(w,h),interpolation=cv2.INTER_LINEAR); im=im+g[...,None]*0.011
     return (np.clip(im,0,1)*255+0.5).astype(np.uint8)
 _nt=[None]
 def noise_tile():
