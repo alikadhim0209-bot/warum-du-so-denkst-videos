@@ -1,0 +1,1070 @@
+{
+ "slug": "zettel-am-kuehlschrank",
+ "channel": "psyche",
+ "title": "Sie reden seit Tagen nicht. Dann hängt da plötzlich eine KUH.",
+ "question": "Wer hat die Kuh an den Kühlschrank gehängt?",
+ "description": "Lena und Karim reden nur noch über Zettel am Kühlschrank. Dann hängt zwischen den kalten Sätzen eine krumme Kuh. (Erfundene Geschichte, der Reparaturversuch ist echt: So nennt der Paarforscher John Gottman kleine, auch alberne Gesten, die verhindern, dass ein Streit eskaliert.)",
+ "hashtags": [
+  "#psychologie",
+  "#beziehung",
+  "#streit",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "beziehung",
+  "streit in der beziehung",
+  "john gottman",
+  "reparaturversuch",
+  "paarpsychologie",
+  "versöhnung",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Wer macht bei euch nach einem Streit den ersten Schritt: du, der andere oder der Kühlschrank? Schreib es mir. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Nur noch ZETTEL",
+ "source_note": "Fiktion mit echtem Begriff; nicht als wahre Begebenheit ausgeben. Gottman (1999) definiert repair attempt als jede Aussage oder Handlung, albern oder nicht, die verhindert, dass Negativität außer Kontrolle gerät. Laut den Zusammenfassungen hängt der Erfolg nicht nur davon ab, wie der Versuch gemacht wird, sondern ob der andere ihn annehmen kann. Per Websuche über Zusammenfassungen geprüft, Originaltexte nicht gelesen: https://www.simplypsychology.com/articles/gottman-repair-attempts , https://www.yesmagazine.org/health-happiness/2019/12/31/repair-relationships-apology/ . Beobachtungsforschung an Paaren, deshalb im Film kein Versprechen und keine Prozentzahl. Im Film ist Karims Milch der Reparaturversuch, nicht die zufällig sichtbar gewordene Kuh.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Seit vier Tagen redet bei ihnen nur der Kühlschrank."
+  },
+  {
+   "id": "l2",
+   "who": "lena",
+   "text": "[cold] Milch ist leer.",
+   "off": true
+  },
+  {
+   "id": "l3",
+   "who": "karim",
+   "text": "[annoyed] Dann kauf welche.",
+   "off": true
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "[serious] Lena und Karim haben gestritten. Seitdem kein Wort, nur Zettel."
+  },
+  {
+   "id": "l5",
+   "who": "lena",
+   "text": "[irritated] Dein Kaffee ist kalt.",
+   "off": true
+  },
+  {
+   "id": "l6",
+   "who": "karim",
+   "text": "[cold] Du auch.",
+   "off": true
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[surprised] Am fünften Morgen hängt dort plötzlich eine Kuh."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[laughs softly] Krumm, fünf Beine. Karim hat sie beim Einzug gemalt."
+  },
+  {
+   "id": "l9",
+   "who": "karim",
+   "text": "[whispers, touched] Die hat sie aufgehoben?"
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[curious] Er könnte sie ignorieren. Stattdessen kauft er Milch."
+  },
+  {
+   "id": "l11",
+   "who": "karim",
+   "text": "[warm, a little shy] Für die Kuh.",
+   "off": true
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[warm] Lena liest das. Und muss grinsen."
+  },
+  {
+   "id": "l13",
+   "who": "lena",
+   "text": "[amused] Die Kuh sagt danke.",
+   "off": true
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[calm] Am Abend sagt Lena das erste Wort."
+  },
+  {
+   "id": "l15",
+   "who": "lena",
+   "text": "[softly, touched] Schön, dass du die Kuh aufgehängt hast."
+  },
+  {
+   "id": "l16",
+   "who": "karim",
+   "text": "[confused] Ich? Das warst doch du."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[whispers] Keiner von beiden. Die Kuh hing seit Jahren dort, unter den anderen Zetteln."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[laughs softly] Nur der gemeinste war abgefallen."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "[curious] Gestritten hatten sie darüber, wer immer den ersten Schritt macht."
+  },
+  {
+   "id": "l20",
+   "who": "karim",
+   "text": "[deadpan, then chuckles] Diesmal war es der Kühlschrank."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[calm] So eine Milch nennt der Paarforscher John Gottman einen Reparaturversuch: eine kleine Geste, die den Streit bremst."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[warm] Wichtig ist, dass der andere sie annimmt."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[curious] Am nächsten Morgen hängt da wieder ein Zettel."
+  },
+  {
+   "id": "l24",
+   "who": "lena",
+   "text": "[playful] Milch ist leer.",
+   "off": true
+  },
+  {
+   "id": "l25",
+   "who": "karim",
+   "text": "[cheerful, calling out] Ich geh ja schon!"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "front"
+    }
+   },
+   "sfx": [],
+   "note": "Kühlschranktür mit bunten Haftnotizen und Magneten. Unter dem rosa Zettel schaut schon ein vergilbtes Papier hervor."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "milch"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l2",
+     "word": 0,
+     "prompt": "paper pressed onto a metal fridge door",
+     "secs": 0.7
+    }
+   ],
+   "note": "Nahaufnahme gelber Zettel: Milch ist leer."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "kauf"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l3",
+     "word": 0,
+     "prompt": "paper pressed onto a metal fridge door",
+     "secs": 0.7
+    }
+   ],
+   "note": "Nahaufnahme blauer Zettel daneben: Dann kauf welche."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "weg",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "weg",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    }
+   ],
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.6,
+    5.6
+   ],
+   "rand": 1.03,
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "sfx": [],
+   "note": "Beide am Küchentisch, keiner sieht den anderen an."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "kaffee"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l5",
+     "word": 0,
+     "prompt": "paper pressed onto a metal fridge door",
+     "secs": 0.7
+    }
+   ],
+   "note": "Grüner Zettel: Dein Kaffee ist kalt."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "duauch"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l6",
+     "word": 0,
+     "prompt": "paper pressed onto a metal fridge door",
+     "secs": 0.7
+    }
+   ],
+   "note": "Rosa Zettel: Du auch. Darunter schauen vergilbtes Papier und ein Kuhbein hervor."
+  },
+  {
+   "id": "s7",
+   "lines": [],
+   "type": "actor",
+   "pause": 1.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": [
+      0,
+      1.0,
+      -0.1
+     ],
+     "empty": "RL",
+     "shift": [
+      1.22,
+      0.02,
+      180
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena liest den Zettel. Das hat gesessen.",
+   "kamera": [
+    [
+     3.02,
+     4.05,
+     1.52
+    ],
+    [
+     3.02,
+     2.68,
+     1.46
+    ],
+    0.62,
+    4.0
+   ]
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "kuh"
+    }
+   },
+   "sfx": [],
+   "note": "Dieselbe Stelle, der rosa Zettel ist weg: eine krumme Kuh mit fünf Beinen auf vergilbtem Papier."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": [
+      0,
+      1.0,
+      -0.1
+     ],
+     "empty": "RL",
+     "shift": [
+      1.22,
+      0.02,
+      180
+     ],
+     "beats": [
+      {
+       "line": "l8",
+       "word": 4,
+       "emotion": "schmunzelt"
+      },
+      {
+       "line": "l9",
+       "word": 0,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim steht vor dem Kühlschrank, erkennt seine Kuh und glaubt, Lena habe sie aufgehängt.",
+   "kamera": [
+    [
+     3.02,
+     4.05,
+     1.6
+    ],
+    [
+     3.02,
+     2.68,
+     1.55
+    ],
+    0.62,
+    4.0
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "glas",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "flasche"
+    }
+   },
+   "sfx": [
+    {
+     "name": "teller_abstellen",
+     "line": "l10",
+     "word": 6,
+     "prompt": "glass milk bottle put down",
+     "secs": 0.6
+    }
+   ],
+   "note": "Volle Milchflasche auf der Arbeitsplatte, Zettel davor: Für die Kuh."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": [
+      0,
+      1.0,
+      -0.1
+     ],
+     "empty": "RL",
+     "shift": [
+      1.22,
+      0.02,
+      180
+     ],
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena liest es und muss gegen ihren Willen grinsen.",
+   "kamera": [
+    [
+     3.02,
+     4.05,
+     1.52
+    ],
+    [
+     3.02,
+     2.68,
+     1.46
+    ],
+    0.62,
+    4.0
+   ]
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "danke"
+    }
+   },
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l13",
+     "word": 0,
+     "prompt": "pen writing on paper",
+     "secs": 1.0
+    }
+   ],
+   "note": "Zettel neben der Kuh: Die Kuh sagt danke."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "karim",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "lena",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    }
+   ],
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.6,
+    5.6
+   ],
+   "rand": 1.03,
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "sfx": [],
+   "note": "Abend. Beide am Tisch, zum ersten Mal sehen sie sich an."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "karim",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena spricht das erste Wort seit Tagen.",
+   "kamera": [
+    [
+     2.584,
+     -0.683,
+     1.215
+    ],
+    [
+     1.25,
+     -0.35,
+     1.17
+    ],
+    0.46,
+    4.0
+   ],
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "lena",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Karim ist ehrlich verwirrt.",
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "kuh_weit"
+    }
+   },
+   "sfx": [],
+   "note": "Kuh in der Mitte, rundherum überlappende Zettel, Postkarte, Einkaufsliste. Sie steckt unter allem."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "boden"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l18",
+     "word": 0,
+     "prompt": "small paper falls on floor",
+     "secs": 0.7
+    }
+   ],
+   "note": "Der rosa Zettel Du auch liegt mit dem Magneten auf dem Küchenboden vor dem Kühlschrank."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "karim",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 6,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Lena begreift, wie albern der Streit war.",
+   "kamera": [
+    [
+     2.584,
+     -0.683,
+     1.215
+    ],
+    [
+     1.25,
+     -0.35,
+     1.17
+    ],
+    0.46,
+    4.0
+   ],
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "lena",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l20",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim ganz trocken, dann muss er lachen.",
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "lena",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    }
+   ],
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.6,
+    5.6
+   ],
+   "rand": 1.03,
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "sfx": [],
+   "note": "Beide entspannt am Tisch. Dazu der Effekt."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Lena lächelt ihn an, sie hat die Geste angenommen.",
+   "kamera": [
+    [
+     2.584,
+     -0.683,
+     1.215
+    ],
+    [
+     1.25,
+     -0.35,
+     1.17
+    ],
+    0.46,
+    4.0
+   ],
+   "ohne": [
+    "tisch_glas",
+    "tisch_dinge"
+   ],
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l23",
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "milch_neu"
+    }
+   },
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l23",
+     "word": 0,
+     "prompt": "paper pressed onto a metal fridge door",
+     "secs": 0.7
+    }
+   ],
+   "note": "Dieselbe Stelle wie am Anfang: Milch ist leer. Diesmal mit winziger Kuh in der Ecke."
+  },
+  {
+   "id": "s23",
+   "lines": [
+    "l25"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": [
+      0,
+      1.0,
+      -0.1
+     ],
+     "empty": "RL",
+     "shift": [
+      1.22,
+      0.02,
+      180
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Karim antwortet laut. Kein Zettel mehr.",
+   "kamera": [
+    [
+     3.02,
+     4.05,
+     1.6
+    ],
+    [
+     3.02,
+     2.68,
+     1.55
+    ],
+    0.62,
+    4.0
+   ]
+  }
+ ]
+}
