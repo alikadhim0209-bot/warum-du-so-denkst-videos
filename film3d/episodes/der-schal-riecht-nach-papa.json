@@ -378,7 +378,8 @@
      0.5,
      0.55
     ]
-   }
+   },
+   "text_y": 1490
   },
   {
    "id": "s6",
@@ -787,7 +788,8 @@
      "secs": 0.7
     }
    ],
-   "note": "EIGENES BILD: blaue Glasflasche Rasierwasser neben dem Schal."
+   "note": "EIGENES BILD: blaue Glasflasche Rasierwasser neben dem Schal.",
+   "text_y": 1490
   },
   {
    "id": "s14",
@@ -813,7 +815,8 @@
      "secs": 0.7
     }
    ],
-   "note": "EIGENES BILD: dieselbe Flasche mit orangem Aufkleber ANGEBOT."
+   "note": "EIGENES BILD: dieselbe Flasche mit orangem Aufkleber ANGEBOT.",
+   "text_y": 1500
   },
   {
    "id": "s15",
@@ -1009,7 +1012,8 @@
      "secs": 1.2
     }
    ],
-   "note": "EIGENES BILD: Klingelbrett, der Knopf bei Jonas ist gedrückt, sein Schild leuchtet."
+   "note": "EIGENES BILD: Klingelbrett, der Knopf bei Jonas ist gedrückt, sein Schild leuchtet.",
+   "text_y": 1490
   },
   {
    "id": "s19",
