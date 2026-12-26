@@ -1,0 +1,10 @@
+[
+ {"name": "1_voraus", "von": "hook.1", "bis": "frueh.10", "haken": "Dein Schatten ist eine Stunde voraus", "titel": "Dein Schatten weiß, was du in einer Stunde tust"},
+ {"name": "2_igel", "von": "kissen.1", "bis": "popcorn.12", "haken": "Dein Schatten fällt hin. Du hast noch eine Stunde.", "titel": "14 Kissen gegen einen einzigen Sturz"},
+ {"name": "3_foto", "von": "foto.1", "bis": "statue.9", "haken": "Klassenfoto mit Ofenhandschuhen. Aus gutem Grund.", "titel": "Warum du auf dem Klassenfoto Ofenhandschuhe trägst"},
+ {"name": "4_monika", "von": "monika.1", "bis": "werbung.15", "haken": "Papa stellt eine Löschkanone in den Garten", "titel": "Papa, wie stellt man die wieder ab?"},
+ {"name": "5_tor", "von": "prinz.1", "bis": "hell.8", "haken": "Alle vier Schatten jubeln. Nur nicht über das Tor.", "titel": "Du jubelst. Als Einziger im ganzen Stadion."},
+ {"name": "6_weg", "von": "zwei.1", "bis": "umkleide.11", "haken": "Um zwei Uhr ist dein Schatten weg", "titel": "Dein Schatten ist weg. Was passiert in einer Stunde?"},
+ {"name": "7_drei", "von": "sack.1", "bis": "drei.33", "haken": "Noch drei Minuten. Dann passiert es.", "titel": "Dreitausend Liter, und du stehst davor"},
+ {"name": "8_schwester", "von": "wolke.1", "bis": "wolke.38", "haken": "Sie steht dir immer im Licht. Jetzt weißt du, warum.", "titel": "Warum deine Schwester dir immer im Licht steht"}
+]

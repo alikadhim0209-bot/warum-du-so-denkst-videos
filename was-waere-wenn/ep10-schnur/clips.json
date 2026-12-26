@@ -1,0 +1,9 @@
+[
+ {"name": "1_schnur", "von": "hook.1", "bis": "regel.10", "haken": "Jedes Versprechen hängt an einer Schnur", "titel": "Hier hängt jedes Versprechen an einer Schnur"},
+ {"name": "2_pferd", "von": "runden.1", "bis": "oskar.12", "haken": "Einmal „Mal gucken“ gesagt. Jetzt brauchst du ein Pferd.", "titel": "Du sagst „Mal gucken“. Er versteht: Pferd."},
+ {"name": "3_immer", "von": "zug.1", "bis": "hochzeit.8", "haken": "Er verspricht ihr, dass er anruft. Großer Fehler.", "titel": "Er hat ihr versprochen, sie IMMER auf Händen zu tragen"},
+ {"name": "4_dampfer", "von": "steg.1", "bis": "dampfer.11", "haken": "Zwei Minuten zu spät. Zum Glück.", "titel": "Zwei Minuten zu spät, und alle haben Glück"},
+ {"name": "5_maentel", "von": "maentel.1", "bis": "kueche.8", "haken": "Eine Schnur weniger! Nur welche?", "titel": "Eine Schnur ist abgegangen. Es war die falsche."},
+ {"name": "6_knoten", "von": "knoten.1", "bis": "zurueck.9", "haken": "Seit du denken kannst, hängt da dieser Faden", "titel": "Der Faden war gar kein Faden"},
+ {"name": "7_schlitz", "von": "schlitz.1", "bis": "loslassen.28", "haken": "„Mama, ist das deine Schnur?“", "titel": "Ein Versprechen, das du mit vier gegeben hast"}
+]

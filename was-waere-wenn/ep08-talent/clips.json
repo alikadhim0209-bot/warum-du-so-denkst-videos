@@ -1,0 +1,12 @@
+[
+ {"name": "1_torwart", "von": "hook.1", "bis": "gabel.16", "haken": "Ein Händedruck, und du hast sein Talent", "titel": "Du hast dem Torwart die Hand gegeben. Jetzt steht es 0:7."},
+ {"name": "2_neue", "von": "platz.1", "bis": "treppe.12", "haken": "Die Neue hat 53 Ängste. Alle aufgeschrieben.", "titel": "Die Neue hat 53 Ängste in einem Heft"},
+ {"name": "3_schleife", "von": "schulter.1", "bis": "tuer.5", "haken": "Was kann dein Sportlehrer am besten? Nicht Sport.", "titel": "Das geheime Talent von deinem Sportlehrer"},
+ {"name": "4_papa", "von": "nicken.1", "bis": "hochzeit.6", "haken": "Papa kann nur eins: aussehen, als ob er zuhört", "titel": "Papas größtes Talent fliegt auf"},
+ {"name": "5_stuehle", "von": "pfosten.1", "bis": "stuehle.11", "haken": "Warum rutschen alle von dir weg?", "titel": "Zwölf Stühle rutschen gleichzeitig weg"},
+ {"name": "6_orgel", "von": "orgel.1", "bis": "orgel.15", "haken": "Der Polizist kann etwas, das keiner ahnt", "titel": "Ein Polizist, vierhundert Leute und ein einziges Lied"},
+ {"name": "7_heft", "von": "heft.1", "bis": "bank.13", "haken": "Einen Tag lang siehst du alles. Und sagst es laut.", "titel": "Du siehst alles. Leider sagst du es auch."},
+ {"name": "8_oben", "von": "einstieg.1", "bis": "oben.16", "haken": "42 Meter hoch. Und das Rad bleibt stehen.", "titel": "Ganz oben bleibt das Riesenrad stehen"},
+ {"name": "9_kreis", "von": "kreis.1", "bis": "kreis.28", "haken": "Von oben siehst du es zum ersten Mal", "titel": "Erst von oben siehst du, was du kannst"},
+ {"name": "10_zehn", "von": "zehn.1", "bis": "zehn.36", "haken": "Zehn Finger. So viel Angst hat sie.", "titel": "Einen Finger nehm ich dir ab"}
+]
