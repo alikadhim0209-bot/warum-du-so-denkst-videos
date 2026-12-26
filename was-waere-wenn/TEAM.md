@@ -50,6 +50,7 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Keine Kurzclips mehr. Jede Folge wird lückenlos in Teile von 2:30 bis 2:58 geschnitten, nie über 3:00, nur der letzte darf kürzer sein. Getrennt wird mitten in der Spannung.
 - Schnittliste `<folge>/teile.json` (erste Zeile, Aufhänger im Bild, Titel, Text, erster Kommentar), gerechnet mit `python3 engine/hochformat.py <folge> <film> <mix.wav> uebergabe/<epNN> <ziel> --teile`. „Teil N“ steht im Bild, im Titel und im Text.
 - Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
+- **Fertig heißt: bei „Ungeplant“ zu sehen.** Vorher nie „fertig“ an Ali. Teile legt die Leitung als Entwurf in Metricool ab, das reicht. Jedes andere fertige und geprüfte Video, auch eine verbesserte Fassung eines schon geplanten, meldet sie sofort der Videozentrale: Kanal, Titel, Short oder Long, fester Link mit Commit, dazu der Termin der alten Fassung. Unterchats melden ihrer Leitung. Proben und einzelne Kapitel nicht.
 - Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
