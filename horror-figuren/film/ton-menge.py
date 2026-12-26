@@ -1,16 +1,17 @@
 """Ton fuer "Menge: null": Stimmen, dazu nur echte Aufnahmen aus klaenge/ und klaenge-nutzer/ im privaten Repo (nichts wird erzeugt, nur geschnitten, gefiltert, gestimmt).
-KL=/pfad/klaenge python3 film/ton-menge.py <build>  ->  roh.wav (alles ohne Schreck), schreck.wav, fx.wav, ereignisse.json, schreckzeiten.txt; danach film/schreckton.py misch   (vorher: node film/me-zeiten.js <build>, FILM=menge node film/laufpruefe.js <build>)"""
+KG = Ordner mit zentrale/sounds aus der gemeinsamen Sammlung (privates Repo, Zweig claude/bold-cerf-z1u105)
+KL=/pfad/klaenge KG=/pfad/sounds python3 film/ton-menge.py <build>  ->  roh.wav (alles ohne Schreck), schreck.wav, fx.wav, ereignisse.json, schreckzeiten.txt; danach film/schreckton.py misch   (vorher: node film/me-zeiten.js <build>, FILM=menge node film/laufpruefe.js <build>)"""
 import json, os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from scipy.signal import fftconvolve
 from schritte import Schritte, lade, filt, treffer, anschlag, SR
 from schreckton import schlag, stille
-B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KN = KL + '-nutzer'; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
+B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KN = KL + '-nutzer'; KG = os.environ['KG']; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
 schn = lambda t: min(SC, key=lambda q: abs(q - t))
 _k = {}
 def k(n):
-    if n not in _k: x = lade(f'{KN}/{n}.mp3' if os.path.exists(f'{KN}/{n}.mp3') else f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
+    if n not in _k: x = lade(f'{KG}/{n}.mp3' if os.path.exists(f'{KG}/{n}.mp3') else f'{KN}/{n}.mp3' if os.path.exists(f'{KN}/{n}.mp3') else f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
     return _k[n]
 def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = max(1, int(ein*SR)), max(1, int(aus*SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
 st = lambda n, t0, t1, ein=.01, aus=.05: rand(k(n)[int(t0*SR):int(t1*SR)], ein, aus)
@@ -93,14 +94,36 @@ T1_, T2_, T3_, T4_ = a('FUND', .51), F['TK'][2] + .09, F['TG'] + .13, D - .92 + 
 quiek = norm(filt(k('kratzen_1')[int(2*SR):int(2.6*SR)], 900, 9000)); ton = lambda n, d, aus=.3, **q: kurz(HS(n, **q), d, aus)
 schlag(sch, T1_, [ton('schreck_schlag_2', .55, .35), ton('geigen_reissen_2', .50, .25), ton('knochen_brechen_2', .4), kurz(quiek, .4)], [x*2.4 for x in (.7, 1.3, 1.2, .9)])
 schlag(sch, T2_, [ton('schreck_schlag_1', 1.6, 1.2), ton('knochen_brechen_1', 1.4, .8), ton('geigen_reissen_1', 1.2, .8), kurz(norm(kn[1]), .4)], [x*2.1 for x in (.8, 1.4, 1.3, .7)])
-schlag(sch, T3_, [ton('schreck_schlag_2', 2.6, 1.8), ton('schrei_verzerrt_1', 2.4, 1.2), ton('geigen_reissen_2', 2.0, 1.2), ton('knochen_brechen_2', 1.2), ton('schreck', 1.6, 1.)], [x*1.5 for x in (.9, 1.2, 1., 1., .6)])
-r_ = D - .21 - T4_; schlag(sch, T4_, [ton('schreck_schlag_1', r_, .10), ton('schrei_verzerrt_2', r_, .08), ton('schrei_verzerrt_1', r_, .08), ton('geigen_reissen_1', r_, .10), ton('knochen_brechen_1', r_, .15), ton('turm_schrei', r_, .1)], [x*1.7 for x in (1., 1.3, .9, 1.1, 1., .6)])
-for z_, r in ((mus, 0), (at, .3), (fx, .22)):
-    for t, d in ((T1_, .55), (T2_, .75), (T3_, .85), (T4_, 1.25)): stille(z_, t, d, .15, r)
+schlag(sch, T3_, [ton('schreck_schlag_2', 2.6, 1.8), ton('schrei_verzerrt_1', 2.4, 1.2), ton('geigen_reissen_2', 2.0, 1.2), ton('knochen_brechen_2', 1.2), kurz(norm(tief(k('monster-zombie_angriff'), .8)), 2.2, 1.), ton('schreck', 1.6, 1.)], [x*1.5 for x in (.9, 1.2, 1., 1., .9, .6)])
+r_ = D - .21 - T4_; schlag(sch, T4_, [ton('schreck_schlag_1', r_, .10), ton('schrei_verzerrt_2', r_, .08), ton('schrei_verzerrt_1', r_, .08), ton('geigen_reissen_1', r_, .10), ton('knochen_brechen_1', r_, .15), kurz(norm(tief(k('monster-zombie_angriff_2'), .8)), r_, .1), ton('turm_schrei', r_, .1)], [x*1.7 for x in (1., 1.3, .9, 1.1, 1., .9, .6)])
 open(B + '/schreckzeiten.txt', 'w').write(' '.join(f'{t:.2f}' for t in (T1_, T2_, T3_, T4_)))
 # ---- Finger tasten sich ueber den Kopfhoerer, im Notlicht atmet es
 for i, t in enumerate(a('M4', q) for q in (-.47, -.14, .21, .53, .96, 1.33)): leg(fx, t, norm(filt(rand(k('knochen_brechen_1')[int((.25 + .33*i)*SR):int((.25 + .33*i + .16)*SR)], .004, .1), 300, 5200)), .055, -.2 + .08*i); knist(t + .05, .3, .05, .3 + .2*i)
 leg(at, e('M4', .1), rand(hol[int(.4*SR):int(2.0*SR)], .2, .4), .16); schmatz(D - 2.47, .16)
+# ---- Alles Sichtbare ist zu hoeren. Raum: leises Lager, auch das Surren der Lampen; aus in der Stille, unter dem Schreck und im Dunkeln
+ra = rms(filt(k('klassentreffen_keller_raumton'), 60, 3000)); su = rms(filt(k('neonroehre')[int(1.0*SR):], 90, 2400)); n = len(su); su = np.concatenate([su[:n//2], su[:n//2][::-1]]); flaeche_ = lambda x, t0, t1, g: leg(at, t0, rand(np.take(x, np.arange(int((t1 - t0)*SR)), mode='wrap'), .4, .4), g)
+flaeche_(ra, 0, a('STILL'), .0075); flaeche_(ra, e('STILL'), D - .95, .0075); flaeche_(su, 0, schn(a('E1')), .0022); flaeche_(su, schn(a('E4', .5)), a('STILL'), .0022)
+# Ratte: kleine Kratzer auf dem Beton und hohes Fiepen beim Zittern
+fi = filt(k('schuhe_quietschen_1'), 900, 7000); i0 = anschlag(fi); fiep = lambda t, g, q=2.6, pan=.1: leg(fx, t, norm(rand(np.interp(np.arange(0, int(.42*SR), q), np.arange(int(.42*SR)), fi[int(max(0, i0 - .01)*SR):][:int(.42*SR)]), .006, .06)), g, pan)
+kratz_ = lambda t, g, i: leg(fx, t, norm(rand(kr[int((.5 + i*.37)*SR):int((.5 + i*.37 + .05)*SR)], .003, .03)), g, .1)
+fiep(.16, .035, 2.4, -.1)
+RB = schn(a('E3', .3))
+for i, d in enumerate((.35, .50, 1.00, 1.12, 1.75)): kratz_(T1_ + .45 + d, .030, i)
+for i, (d, q) in enumerate(((.55, 2.7), (1.25, 2.3), (1.75, 2.9))): fiep(RB + d, .032, q)
+for i in range(6): kratz_(RB + .3 + i*.31, .022, i)
+# Er: Stoff beim Drehen, Finger am Kopfhoerer, Atem, der mit der Angst schneller wird
+stf = lambda t, ab, d, g, pan=0.: leg(fx, t, norm(filt(st('stoff', ab, ab + d, .08, .2), 250, 4600)), g, pan)
+for t, ab in ((schn(a('D0')) + .05, .4), (schn(a('D2', 1.2)) + .05, .9), (schn(a('D1', 1.3)) + .05, .6), (schn(a('E6')) + .1, 1.1), (schn(a('M3', 2.)) + .1, .5)): stf(t, ab, .55, .038)
+for z in ('D0', 'D2'): leg(fx, schn(a(z, .1 if z == 'D0' else 1.2)) + .22, norm(filt(st('taste_rekorder_1', 0, .09, .001, .05), 300, 2400)), .025, .3)
+keu = norm(filt(k('keuchen_mann'), 150, 4200))
+def atmen(t0, t1, ab, g): leg(at, t0, rand(keu[int(ab*SR):int((ab + t1 - t0)*SR)], .5, .5), g)
+atmen(a('STILL', -3.5), a('STILL'), 1, .05); atmen(e('E5', -.2), schn(a('E7')), 4, .08); atmen(F['TDE'][0] - .4, F['TK'][2], 6, .16); atmen(F['TK'][3] - .1, F['TG'] - .1, 8.4, .20); atmen(F['TG'] + 1.85, F['TAUS'], 9.6, .20)
+# Das Wesen hat eine eigene Stimme: tiefes Roecheln, leise schon im Karton, beim Aufrichten, ueber ihm und im Dunkeln; beim Angriff ein Schrei
+roe = [norm(filt(tief(k(n), .72), 50, 3600)) for n in ('monster-zombie_ruhig', 'monster-zombie_ruhig_2')]; ang = [norm(filt(tief(k(n), .80), 60, 9000)) for n in ('monster-zombie_angriff', 'monster-zombie_angriff_2')]
+def stimme_(t0, t1, i, ab, g, pan=0.): leg(at, t0, hall(rand(roe[i][int(ab*SR):int((ab + t1 - t0)*SR)], .25, .3), .6, 2400, .25), g, pan)
+stimme_(a('E7', .2), e('E7', -.1), 0, .2, .07); stimme_(F['TK'][0] - .1, F['TK'][2] - .3, 1, .3, .16); stimme_(F['TK'][3] - .1, F['TG'] - .2, 0, 2.2, .20); stimme_(F['TG'] + 1.3, F['TAUS'], 1, 1.6, .26); stimme_(F['TAUS'] + .4, e('M4', .3), 0, .8, .10); stimme_(e('M4', .5), D - 2.3, 1, 3.6, .20)
+for z_, r in ((mus, 0), (at, .3), (fx, .22)):
+    for t, d in ((T1_, .55), (T2_, .75), (T3_, .85), (T4_, 1.25)): stille(z_, t, d, .15, r)
 # ---- Stimmen: Zaehler und Marek kommen aus dem Kopfhoerer
 sp = np.zeros((N, 2)); tel = lambda x, lo=260, hi=3800: filt(filt(filt(filt(x, lo), lo), None, hi), None, hi)*1.4
 for nme, g, pan in (('erz', 1., 0), ('stimme', 1.0, .06), ('du', 1., -.04), ('marek', 1.0, .10)):
