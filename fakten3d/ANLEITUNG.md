@@ -42,6 +42,7 @@ Der Film landet in `fertig/<id>.mp4`.
 - Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
 - **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
 - Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten.
+- **Höchstens 3 Videos am Tag je Kanal**, ein langes Video darf als viertes dazu (YouTube und TikTok zusammen zählen als eins, Entwürfe zählen nicht). 6 Stunden Abstand zwischen den Shorts, das letzte spätestens um 22 Uhr. Vor jedem Einplanen den Tag in Metricool ansehen, auch was schon online ist. Ist er voll, kommt der nächste freie Tag.
 
 ## Qualitätsregeln
 - **Hook:** Das stärkste Bild steht in den ersten 2 Sekunden. Bild 0,0 s zeigt die Sensation schon in Bewegung.
