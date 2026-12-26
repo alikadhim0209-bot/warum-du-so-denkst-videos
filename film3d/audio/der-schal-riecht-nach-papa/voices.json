@@ -1,0 +1,934 @@
+[
+ {
+  "who": "emil",
+  "file": "emil.mp3",
+  "lines": [
+   "l1",
+   "l4",
+   "l19"
+  ],
+  "words": [
+   {
+    "text": "[alarmed,",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "pleading]",
+    "start": 0.08,
+    "end": 0.14
+   },
+   {
+    "text": "Nicht",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "waschen!",
+    "start": 0.52,
+    "end": 1.04
+   },
+   {
+    "text": "Der",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "riecht",
+    "start": 1.4,
+    "end": 1.6
+   },
+   {
+    "text": "nach",
+    "start": 1.653,
+    "end": 1.76
+   },
+   {
+    "text": "Papa!",
+    "start": 1.84,
+    "end": 2.32
+   },
+   {
+    "text": "[quiet,",
+    "start": 2.4,
+    "end": 2.84
+   },
+   {
+    "text": "serious]",
+    "start": 2.88,
+    "end": 2.933
+   },
+   {
+    "text": "Und",
+    "start": 2.96,
+    "end": 3.12
+   },
+   {
+    "text": "am",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "Montag?",
+    "start": 3.44,
+    "end": 3.92
+   },
+   {
+    "text": "[sniffs,",
+    "start": 4,
+    "end": 4.44
+   },
+   {
+    "text": "astonished,",
+    "start": 4.48,
+    "end": 4.973
+   },
+   {
+    "text": "delighted]",
+    "start": 4.987,
+    "end": 5.027
+   },
+   {
+    "text": "Opa!",
+    "start": 5.04,
+    "end": 5.8
+   },
+   {
+    "text": "Du",
+    "start": 6,
+    "end": 6.08
+   },
+   {
+    "text": "riechst",
+    "start": 6.16,
+    "end": 6.4
+   },
+   {
+    "text": "ja",
+    "start": 6.44,
+    "end": 6.48
+   },
+   {
+    "text": "nach",
+    "start": 6.52,
+    "end": 6.72
+   },
+   {
+    "text": "Papa!",
+    "start": 6.76,
+    "end": 7.6
+   }
+  ]
+ },
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l2",
+   "l5",
+   "l6",
+   "l7",
+   "l8",
+   "l10",
+   "l11",
+   "l13",
+   "l14",
+   "l15",
+   "l16",
+   "l18"
+  ],
+  "words": [
+   {
+    "text": "[amused]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Dabei",
+    "start": 0.08,
+    "end": 0.48
+   },
+   {
+    "text": "steht",
+    "start": 0.56,
+    "end": 0.88
+   },
+   {
+    "text": "Papa",
+    "start": 0.92,
+    "end": 1.2
+   },
+   {
+    "text": "direkt",
+    "start": 1.28,
+    "end": 1.68
+   },
+   {
+    "text": "vor",
+    "start": 1.8,
+    "end": 1.92
+   },
+   {
+    "text": "ihm.",
+    "start": 2,
+    "end": 2.48
+   },
+   {
+    "text": "[calm]",
+    "start": 2.72,
+    "end": 2.784
+   },
+   {
+    "text": "Jeden",
+    "start": 2.8,
+    "end": 3.04
+   },
+   {
+    "text": "Montag",
+    "start": 3.2,
+    "end": 3.44
+   },
+   {
+    "text": "muss",
+    "start": 3.52,
+    "end": 3.68
+   },
+   {
+    "text": "Jonas",
+    "start": 3.8,
+    "end": 4.08
+   },
+   {
+    "text": "weg,",
+    "start": 4.24,
+    "end": 4.56
+   },
+   {
+    "text": "arbeiten.",
+    "start": 4.72,
+    "end": 5.44
+   },
+   {
+    "text": "Bis",
+    "start": 5.6,
+    "end": 5.76
+   },
+   {
+    "text": "Freitag.",
+    "start": 5.84,
+    "end": 6.56
+   },
+   {
+    "text": "[softly]",
+    "start": 6.8,
+    "end": 6.864
+   },
+   {
+    "text": "So",
+    "start": 6.88,
+    "end": 7.04
+   },
+   {
+    "text": "lange",
+    "start": 7.12,
+    "end": 7.36
+   },
+   {
+    "text": "schläft",
+    "start": 7.44,
+    "end": 7.76
+   },
+   {
+    "text": "sein",
+    "start": 7.84,
+    "end": 7.92
+   },
+   {
+    "text": "Schal",
+    "start": 8,
+    "end": 8.24
+   },
+   {
+    "text": "bei",
+    "start": 8.36,
+    "end": 8.48
+   },
+   {
+    "text": "Emil.",
+    "start": 8.56,
+    "end": 9.16
+   },
+   {
+    "text": "[curious]",
+    "start": 9.36,
+    "end": 9.42
+   },
+   {
+    "text": "Wonach",
+    "start": 9.44,
+    "end": 9.76
+   },
+   {
+    "text": "riecht",
+    "start": 9.8,
+    "end": 10.04
+   },
+   {
+    "text": "er",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "denn?",
+    "start": 10.2,
+    "end": 10.72
+   },
+   {
+    "text": "Jonas",
+    "start": 10.96,
+    "end": 11.36
+   },
+   {
+    "text": "legt",
+    "start": 11.44,
+    "end": 11.6
+   },
+   {
+    "text": "ihn",
+    "start": 11.68,
+    "end": 11.76
+   },
+   {
+    "text": "um.",
+    "start": 11.84,
+    "end": 12.28
+   },
+   {
+    "text": "[hushed]",
+    "start": 12.48,
+    "end": 12.54
+   },
+   {
+    "text": "Ein",
+    "start": 12.56,
+    "end": 12.72
+   },
+   {
+    "text": "Atemzug.",
+    "start": 12.88,
+    "end": 13.8
+   },
+   {
+    "text": "[whispers,",
+    "start": 14,
+    "end": 14.096
+   },
+   {
+    "text": "amazed]",
+    "start": 14.12,
+    "end": 14.192
+   },
+   {
+    "text": "Und",
+    "start": 14.216,
+    "end": 14.24
+   },
+   {
+    "text": "plötzlich",
+    "start": 14.32,
+    "end": 14.8
+   },
+   {
+    "text": "ist",
+    "start": 14.88,
+    "end": 14.96
+   },
+   {
+    "text": "er",
+    "start": 15.04,
+    "end": 15.12
+   },
+   {
+    "text": "wieder",
+    "start": 15.2,
+    "end": 15.36
+   },
+   {
+    "text": "sechs.",
+    "start": 15.44,
+    "end": 16.04
+   },
+   {
+    "text": "[hushed]",
+    "start": 16.24,
+    "end": 16.3
+   },
+   {
+    "text": "Sein",
+    "start": 16.32,
+    "end": 16.48
+   },
+   {
+    "text": "Vater,",
+    "start": 16.56,
+    "end": 17.227
+   },
+   {
+    "text": "an",
+    "start": 17.253,
+    "end": 17.28
+   },
+   {
+    "text": "der",
+    "start": 17.36,
+    "end": 17.52
+   },
+   {
+    "text": "Tür.",
+    "start": 17.84,
+    "end": 18.24
+   },
+   {
+    "text": "Auch",
+    "start": 18.32,
+    "end": 18.48
+   },
+   {
+    "text": "an",
+    "start": 18.56,
+    "end": 18.64
+   },
+   {
+    "text": "einem",
+    "start": 18.72,
+    "end": 18.88
+   },
+   {
+    "text": "Montag.",
+    "start": 18.96,
+    "end": 19.68
+   },
+   {
+    "text": "[softly]",
+    "start": 19.92,
+    "end": 20.027
+   },
+   {
+    "text": "An",
+    "start": 20.053,
+    "end": 20.08
+   },
+   {
+    "text": "diesen",
+    "start": 20.187,
+    "end": 20.4
+   },
+   {
+    "text": "Morgen",
+    "start": 20.48,
+    "end": 20.72
+   },
+   {
+    "text": "hat",
+    "start": 20.8,
+    "end": 20.88
+   },
+   {
+    "text": "Jonas",
+    "start": 20.96,
+    "end": 21.36
+   },
+   {
+    "text": "fünfundzwanzig",
+    "start": 21.44,
+    "end": 22.16
+   },
+   {
+    "text": "Jahre",
+    "start": 22.2,
+    "end": 22.48
+   },
+   {
+    "text": "nicht",
+    "start": 22.533,
+    "end": 22.64
+   },
+   {
+    "text": "gedacht.",
+    "start": 22.72,
+    "end": 23.36
+   },
+   {
+    "text": "[curious]",
+    "start": 23.6,
+    "end": 23.648
+   },
+   {
+    "text": "Rasierwasser,",
+    "start": 23.664,
+    "end": 24.773
+   },
+   {
+    "text": "in",
+    "start": 24.827,
+    "end": 24.88
+   },
+   {
+    "text": "Wolle.",
+    "start": 24.96,
+    "end": 25.52
+   },
+   {
+    "text": "Jonas",
+    "start": 25.76,
+    "end": 26.08
+   },
+   {
+    "text": "kauft",
+    "start": 26.16,
+    "end": 26.4
+   },
+   {
+    "text": "seit",
+    "start": 26.44,
+    "end": 26.64
+   },
+   {
+    "text": "Jahren",
+    "start": 26.68,
+    "end": 27.04
+   },
+   {
+    "text": "dieselbe",
+    "start": 27.147,
+    "end": 27.44
+   },
+   {
+    "text": "Flasche.",
+    "start": 27.52,
+    "end": 28.251
+   },
+   {
+    "text": "[amused]",
+    "start": 28.263,
+    "end": 28.309
+   },
+   {
+    "text": "Er",
+    "start": 28.32,
+    "end": 28.48
+   },
+   {
+    "text": "dachte,",
+    "start": 28.56,
+    "end": 28.84
+   },
+   {
+    "text": "weil",
+    "start": 28.88,
+    "end": 29.04
+   },
+   {
+    "text": "sie",
+    "start": 29.08,
+    "end": 29.12
+   },
+   {
+    "text": "im",
+    "start": 29.2,
+    "end": 29.28
+   },
+   {
+    "text": "Angebot",
+    "start": 29.36,
+    "end": 29.84
+   },
+   {
+    "text": "ist.",
+    "start": 29.92,
+    "end": 30.491
+   },
+   {
+    "text": "[calm]",
+    "start": 30.503,
+    "end": 30.549
+   },
+   {
+    "text": "Das",
+    "start": 30.56,
+    "end": 30.64
+   },
+   {
+    "text": "ist",
+    "start": 30.72,
+    "end": 30.8
+   },
+   {
+    "text": "der",
+    "start": 30.88,
+    "end": 31.04
+   },
+   {
+    "text": "Proust-Effekt:",
+    "start": 31.08,
+    "end": 32.16
+   },
+   {
+    "text": "Gerüche",
+    "start": 32.28,
+    "end": 32.64
+   },
+   {
+    "text": "wecken",
+    "start": 32.68,
+    "end": 32.96
+   },
+   {
+    "text": "oft",
+    "start": 33.08,
+    "end": 33.2
+   },
+   {
+    "text": "gefühlvollere",
+    "start": 33.28,
+    "end": 34
+   },
+   {
+    "text": "Erinnerungen",
+    "start": 34.08,
+    "end": 34.72
+   },
+   {
+    "text": "als",
+    "start": 34.8,
+    "end": 35.04
+   },
+   {
+    "text": "Bilder",
+    "start": 35.08,
+    "end": 35.36
+   },
+   {
+    "text": "oder",
+    "start": 35.44,
+    "end": 35.6
+   },
+   {
+    "text": "Wörter.",
+    "start": 35.68,
+    "end": 36.36
+   },
+   {
+    "text": "[warm]",
+    "start": 36.4,
+    "end": 36.448
+   },
+   {
+    "text": "Häufig",
+    "start": 36.464,
+    "end": 36.8
+   },
+   {
+    "text": "stammen",
+    "start": 36.88,
+    "end": 37.12
+   },
+   {
+    "text": "sie",
+    "start": 37.2,
+    "end": 37.28
+   },
+   {
+    "text": "aus",
+    "start": 37.36,
+    "end": 37.44
+   },
+   {
+    "text": "der",
+    "start": 37.52,
+    "end": 37.6
+   },
+   {
+    "text": "Kindheit.",
+    "start": 37.72,
+    "end": 38.52
+   },
+   {
+    "text": "[warm]",
+    "start": 38.56,
+    "end": 38.656
+   },
+   {
+    "text": "Am",
+    "start": 38.688,
+    "end": 38.72
+   },
+   {
+    "text": "Montag",
+    "start": 38.88,
+    "end": 39.2
+   },
+   {
+    "text": "ist",
+    "start": 39.28,
+    "end": 39.36
+   },
+   {
+    "text": "Jonas",
+    "start": 39.44,
+    "end": 39.76
+   },
+   {
+    "text": "weg.",
+    "start": 39.84,
+    "end": 40.44
+   },
+   {
+    "text": "Und",
+    "start": 40.48,
+    "end": 40.64
+   },
+   {
+    "text": "es",
+    "start": 40.72,
+    "end": 40.8
+   },
+   {
+    "text": "klingelt.",
+    "start": 40.88,
+    "end": 41.52
+   }
+  ]
+ },
+ {
+  "who": "jonas",
+  "file": "jonas.mp3",
+  "lines": [
+   "l3",
+   "l12",
+   "l17"
+  ],
+  "words": [
+   {
+    "text": "[laughs",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "softly]",
+    "start": 0.24,
+    "end": 0.6
+   },
+   {
+    "text": "Emil.",
+    "start": 0.72,
+    "end": 1.28
+   },
+   {
+    "text": "Ich",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "bin",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "doch",
+    "start": 2.12,
+    "end": 2.24
+   },
+   {
+    "text": "da.",
+    "start": 2.4,
+    "end": 2.72
+   },
+   {
+    "text": "[voice",
+    "start": 3.12,
+    "end": 3.164
+   },
+   {
+    "text": "breaking,",
+    "start": 3.185,
+    "end": 3.229
+   },
+   {
+    "text": "amazed]",
+    "start": 3.251,
+    "end": 3.316
+   },
+   {
+    "text": "Das",
+    "start": 3.338,
+    "end": 3.36
+   },
+   {
+    "text": "bin",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "nicht",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "ich.",
+    "start": 3.92,
+    "end": 4.44
+   },
+   {
+    "text": "So",
+    "start": 4.72,
+    "end": 4.8
+   },
+   {
+    "text": "riecht",
+    "start": 4.88,
+    "end": 5.08
+   },
+   {
+    "text": "mein",
+    "start": 5.12,
+    "end": 5.28
+   },
+   {
+    "text": "Papa.",
+    "start": 5.36,
+    "end": 6.04
+   },
+   {
+    "text": "[shy,",
+    "start": 6.32,
+    "end": 6.352
+   },
+   {
+    "text": "tender]",
+    "start": 6.36,
+    "end": 6.384
+   },
+   {
+    "text": "Papa?",
+    "start": 6.392,
+    "end": 7.04
+   },
+   {
+    "text": "Nur",
+    "start": 7.36,
+    "end": 7.52
+   },
+   {
+    "text": "so.",
+    "start": 7.6,
+    "end": 8.16
+   },
+   {
+    "text": "Was",
+    "start": 8.48,
+    "end": 8.64
+   },
+   {
+    "text": "machst",
+    "start": 8.68,
+    "end": 8.8
+   },
+   {
+    "text": "du",
+    "start": 8.84,
+    "end": 8.88
+   },
+   {
+    "text": "am",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "Montag?",
+    "start": 9.2,
+    "end": 9.76
+   }
+  ]
+ },
+ {
+  "who": "viktor",
+  "file": "viktor.mp3",
+  "lines": [
+   "l9",
+   "l20"
+  ],
+  "words": [
+   {
+    "text": "[warm,",
+    "start": 0,
+    "end": 0.092
+   },
+   {
+    "text": "in",
+    "start": 0.098,
+    "end": 0.105
+   },
+   {
+    "text": "a",
+    "start": 0.111,
+    "end": 0.117
+   },
+   {
+    "text": "hurry]",
+    "start": 0.123,
+    "end": 0.142
+   },
+   {
+    "text": "Bis",
+    "start": 0.148,
+    "end": 0.16
+   },
+   {
+    "text": "Freitag,",
+    "start": 0.24,
+    "end": 0.587
+   },
+   {
+    "text": "mein",
+    "start": 0.613,
+    "end": 0.72
+   },
+   {
+    "text": "Großer.",
+    "start": 0.8,
+    "end": 1.32
+   },
+   {
+    "text": "[deadpan,",
+    "start": 1.52,
+    "end": 1.556
+   },
+   {
+    "text": "amused]",
+    "start": 1.564,
+    "end": 1.591
+   },
+   {
+    "text": "Dann",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "bloß",
+    "start": 1.92,
+    "end": 2.24
+   },
+   {
+    "text": "nicht",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "waschen.",
+    "start": 2.56,
+    "end": 3.28
+   }
+  ]
+ }
+]
