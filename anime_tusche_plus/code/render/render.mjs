@@ -217,22 +217,45 @@ const auswerten = async (ausdruck) => {
 
 await cdp('Runtime.enable');
 await cdp('Page.enable');
-await cdp('Page.navigate', { url: `${SEITE}?render=1${VORSCHAU ? '&vorschau=1' : ''}${EXTRA ? '&' + EXTRA : ''}` });
 let bereit = false;
 const WARTE_S = Number(process.env.RENDER_WARTE_S || 180);
-for (let i = 0; i < WARTE_S * 10 && !bereit; i++) {
-  await warte(100);
-  try { bereit = await auswerten('window.bereit === true'); } catch {}
-  if (fehlerListe.length && !bereit && i > 20) break;
+async function ladeSeite() {
+  bereit = false; const vorher = fehlerListe.length;
+  await cdp('Page.navigate', { url: `${SEITE}?render=1${VORSCHAU ? '&vorschau=1' : ''}${EXTRA ? '&' + EXTRA : ''}` });
+  for (let i = 0; i < WARTE_S * 10 && !bereit; i++) {
+    await warte(100);
+    try { bereit = await auswerten('window.bereit === true'); } catch {}
+    if (fehlerListe.length > vorher && !bereit && i > 20) break;
+  }
+  // Verlust des Grafik-Kontexts mitzählen (Speichermangel): danach bliebe jedes weitere Bild schwarz.
+  if (bereit) await auswerten("(() => { const c = document.querySelector('canvas'); window.kontextWeg = 0; c.addEventListener('webglcontextlost', () => { window.kontextWeg++; }); return true; })()");
 }
+await ladeSeite();
 if (!bereit) { console.error('Seite nicht bereit (window.bereit fehlt). Fehler:', fehlerListe); aufraeumen(); process.exit(1); }
 const info = await auswerten('window.bildInfo');
 console.log(`Browser: ${path.basename(browserPfad)} | GPU: ${info.gpu} | ${info.breite}x${info.hoehe} @ ${FPS} fps`);
 if (/swiftshader/i.test(info.gpu)) console.log('  Hinweis: Software-Rendering (SwiftShader) – langsamer, Ergebnis gleich.');
 
-const holeBild = (n) => auswerten(
+const holeRoh = (n) => auswerten(
   `window.zeichneBild(${n}).then(() => document.querySelector('canvas').toDataURL('image/png'))`
 ).then((url) => Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+const kontextWeg = () => auswerten("(() => { const c = document.querySelector('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); return window.kontextWeg > 0 || !g || g.isContextLost(); })()");
+// Ein Bild holen. Ging der Grafik-Kontext verloren, Seite neu laden und genau dieses Bild noch einmal zeichnen (sonst schwarze Bilder bis zum Ende).
+async function holeBild(n) {
+  for (let versuch = 0; versuch < 6; versuch++) {
+    let png = null, weg = true;
+    try {
+      png = await holeRoh(n);
+      if (png.length < 60000) await warte(600);                       // fast leeres Bild: dem Verlust-Ereignis Zeit geben, anzukommen
+      weg = await kontextWeg();
+    } catch (e) { console.log(`\n  Bild ${n}: ${String(e && e.message || e).slice(0, 160)}`); }
+    if (png && !weg) return png;
+    console.log(`\n  Grafik-Kontext bei Bild ${n} verloren – Seite wird neu geladen (Versuch ${versuch + 1})`);
+    await warte(1500 * (versuch + 1));
+    await ladeSeite();
+  }
+  console.error(`Bild ${n}: Grafik-Kontext mehrmals verloren, Abbruch.`); aufraeumen(); process.exit(3);
+}
 
 // ---------- Einzelbild ----------
 if (EINZELBILD !== null && EINZELBILD !== true) {
