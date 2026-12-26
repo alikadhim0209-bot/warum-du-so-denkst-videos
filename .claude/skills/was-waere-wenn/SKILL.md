@@ -38,5 +38,10 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - Mindestens sechs Einstiege aufschreiben, dann den besten nehmen. Findet sich keiner, ist die Idee zu schwach.
 
 ## Shorts
-Nach jeder fertigen Folge drei Shorts schneiden: `was-waere-wenn/shorts/README.md`. Sie führen auf die ganze Folge und kosten kein ElevenLabs-Guthaben.
-Zusätzlich jede lange Folge in Clips von höchstens 3 Minuten schneiden, Hochformat, für TikTok, Instagram und YouTube Shorts, lückenlos Teil für Teil, je 2:30 bis 2:58, nur der letzte Teil darf kürzer sein. An spannenden Stellen trennen, jeder Teil beginnt mit eigenem Aufhänger. „Teil 1“, „Teil 2“ usw. steht im Bild und im Titel („Teil 1: …“). Im Text unter dem Video steht ebenfalls „Teil 1 von 6 aus …" mit dem Titel, den die Folge auf YouTube wirklich trägt, und in einer eigenen Zeile „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22" (nicht ins Bild). Ist die Folge beim Erscheinen des Teils noch nicht online, „ab TT.MM." dazuschreiben. Erst als Entwurf ablegen; nach Alis Ja der Reihe nach einplanen, nie Teil 2 vor Teil 1; andere Videos dürfen dazwischen liegen. Keine 40-Sekunden-Clips mehr (Regel von Ali, 26.12.).
+**Aus jeder langen Folge höchstens 3 Teile, nicht mehr die ganze Folge** (Regel von Ali, 26.12.: „zu viele kurze Videos vom Longformat-Video", ersetzt das lückenlose Zerschneiden). Hochformat, je rund 3 Minuten (2:30 bis 2:58), Teil 1 bis 3 der Reihe nach ab Anfang der Folge, für TikTok, Instagram und YouTube Shorts: `was-waere-wenn/shorts/README.md`. Keine zusätzlichen kurzen Clips aus der Folge.
+- An spannenden Stellen trennen, jeder Teil beginnt mit eigenem Aufhänger. „Teil 1", „Teil 2" steht im Bild und im Titel („Teil 1: …").
+- Teil 3 endet im Bild mit „GANZE FOLGE AUF YOUTUBE", nie mit „Weiter geht es in Teil 4".
+- Im Text unter dem Video steht ebenfalls „Teil 1 von 3 aus …" mit dem Titel, den die Folge auf YouTube wirklich trägt, und in einer eigenen Zeile „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22" (nicht ins Bild). Ist die Folge beim Erscheinen des Teils noch nicht online, „ab TT.MM." dazuschreiben.
+- Höchstens **1 Clip aus einer Folge am Tag**, nie Teil 2 vor Teil 1. Die anderen Plätze sind für eigene Shorts.
+- Erst als Entwurf ablegen. Einen Termin bekommt nur, was Ali auf seiner Seite einplant.
+- Bestand Folge 1 bis 4: Teil 1 bis 3 liegen bei „Ungeplant". Teil 4 und höher und die 12 alten Kurz-Shorts bleiben Entwurf: nicht einplanen, nicht löschen, nicht neu melden, keine neuen Teile dafür bauen.

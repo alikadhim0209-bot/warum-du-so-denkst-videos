@@ -19,6 +19,7 @@ for f,T,z1,z2 in C:
         if any(a<=471.833 and b>=505.9 for a,b in T):
             X=[q for q in X if not 471.8<q[0]<505.9]+[[t,{'s':lambda:x,'w':lambda:{'weit':x},'g':lambda:{'ganz':x}}[m]()] for t,m,x in Z]; X.sort(key=lambda q:q[0]); S=sorted([v for v in S if not 471.8<v<505.9]+[q[0] for q in Z])
     letzt=n==N[f]
+    # Ab Folge 5: nur Teil 1 bis 3 bauen (N[f]=3), dann steht "VON 3" und beim letzten der Hinweis auf die ganze Folge
     P={'film':f'f{f}.mp4','srt':f'f{f}.srt','titel':[z1,f'*{z2}*'],'teil':f'TEIL {n} VON {N[f]}','schluss':'GANZE FOLGE AUF DEM KANAL' if letzt else f'WEITER GEHT ES IN TEIL {n+1}','text_y':1455,'crf':21,'preset':'veryfast','teile':T,'schnitte':S,'x':X}
     json.dump(P,open(f'plan_f{f}_{n}.json','w'),ensure_ascii=False)
 print('Plaene fertig, Luecken:',fehler)
