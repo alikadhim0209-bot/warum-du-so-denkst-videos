@@ -51,14 +51,16 @@ hz = norm(filt(st('schritt_holz_2', max(0, anschlag(k('schritt_holz_2')) - .02),
 # ---- Kammertuer: Finger kratzen ueber die Diele
 kr = k('kratzen_1'); i0 = anschlag(kr); tr(ZT['hand'], norm(rand(filt(kr[int(max(0, i0 - .02)*SR):int((i0 + .80)*SR)], 250, 5200), .002, .12)), .13, 'Finger kratzen am Boden', .35)
 # ---- Haustuer geht auf: Knarren, Wind, die Glocken stehen davor
-kn = filt(k('tuer_knarrt'), 140, 4800); tr(ZT['tuer'] + .02, norm(hall(rand(kn[int(max(0, anschlag(kn) - .02)*SR):int((anschlag(kn) + 1.5)*SR)], .002, .35), .4, 2400, .15)), .20, 'Haustuer geht auf')
-e10 = schn(a('E10')); wd = rms(filt(k('wind'), 160, 1800)); teppich(fx, wd, ZT['tuer'] + .1, e10 + .5, [(ZT['tuer'], 0), (ZT['tuer'] + .7, 1), (e10, .7), (e10 + .5, 0)], .022, 3); tr(ZT['tuer'] + 1.45, hall(EIN[:int(1.3*SR)], .3, 3000, .1), .10, 'Glocke in der Tuer', .1)
+tw = ZT['wand']; auf = norm(filt(st('tuer_knallt', max(0, anschlag(k('tuer_knallt')) - .02), anschlag(k('tuer_knallt')) + .9, .002, .5), 60, 7000))
+nk = k('knochen_brechen_2'); tr(ZT['neig'], norm(filt(rand(nk[int(max(0, anschlag(nk) - .01)*SR):int((anschlag(nk) + .5)*SR)], .002, .2), 150, 7000)), .30, 'Alle Koepfe rucken zur Seite')
+sh = k('schritt_holz_3'); tr(ZT['tritt'], norm(filt(rand(sh[int(max(0, anschlag(sh) - .01)*SR):int((anschlag(sh) + .35)*SR)], .002, .2), 45, 1800, )), .42, 'Schwerer Schritt ueber die Schwelle')
+e10 = schn(a('E10')); wd = rms(filt(k('wind'), 160, 1800)); teppich(fx, wd, ZT['tuer'] + .1, e10 + .5, [(ZT['tuer'], 0), (ZT['tuer'] + .7, 1), (e10, .7), (e10 + .5, 0)], .022, 3); teppich(fx, ZUG, ZT['neig'], e10 + .2, [(ZT['neig'], .15), (ZT['tritt'], 1), (e10 + .2, .5)], .10, 1.0, 0, .02, .3); tr(ZT['tritt'] + .06, hall(EIN[:int(1.3*SR)], .3, 3000, .1), .22, None, .1)
 for i, t in enumerate((w('E9', 2, -.35), a('E10', 1.2), a('E10', 3.6), a('E10', 5.4), a('E10', 7.2))): tr(t, knack[(i + 2) % len(knack)], .045, None, (.4, -.4)[i % 2])
 teppich(fx, DUMPF, e10, schn(a('E11')), [(e10, .25), (a('E10', 4), .5), (a('E11'), .9)], .010, 7, 0, .4, .3)
 # ---- Schluss: kein Atem mehr, das Holz waechst, hinter ihr knarrt die Diele, dann Oma
 se = schn(a('SCHLUSS')); di = filt(k('diele_knarrt'), 200, 3400); i1 = anschlag(k('diele_knarrt')); di = norm(di[max(0, int((i1 - .03)*SR)):])
-for t, n, g in ((a('E11', 2.0), 0, .07), (a('E11', 2.9), 1, .09), (a('E11', 3.6), 2, .10), (se + .55, 3, .15), (se + 1.05, 4, .15), (se + 1.5, 5, .13)): tr(t, knack[n % len(knack)], g, None, -.25)
-tr(se - .80, rand(di[:int(.7*SR)], .002, .3), .055, None, .4); leg(fx, se + .02, norm(filt(st('stoff', 1.5, 2.1, .003, .3), 150, 2400)), .10, .4)
+for t, n, g in ((a('E11', 2.0), 0, .07), (a('E11', 2.9), 1, .08), (a('E11', 3.6), 2, .08), (se - 1.05, 3, .05), (se - .55, 4, .05), (se - .12, 5, .05), (se + .22, 1, .055), (se + .48, 3, .055), (se + .70, 0, .06), (se + .92, 4, .06), (se + 1.10, 2, .055)): tr(t, knack[n % len(knack)], g, None, -.25)
+tr(se - .80, rand(di[:int(.7*SR)], .002, .3), .04, None, .4)
 ta = schn(a('TAFEL')); teppich(fx, wd, ta - .1, D - .02, [(ta - .1, 0), (ta + .4, 1), (D - .5, .8), (D, 0)], .012, 9); tr(ta + .45, hall(filt(EIN[:int(2.0*SR)], 150, 5000), .8, 2600, .3), .12, 'Glocke auf der Schlusstafel', -.2)
 # ---- Atem: nur wo man ihn sieht (Wolken), nach der Treppe Keuchen
 ein, aus = AT.zerlege(lade(f'{KL}/keuchen_frau.ogg')); r = np.random.default_rng(4)
@@ -76,22 +78,22 @@ flaeche(.05, hs, [(.05, .5), (4.7, 1), (a('E1'), .66), (e('E1'), .9), (hs, 0)], 
 flaeche(ZT['hoch'], schn(a('E7')), [(ZT['hoch'], .6), (a('E6'), .9), (a('LAUF'), 1.5), (a('E7', -.1), 1.2), (a('E7'), .2)], .015); flaeche(a('E8', 1), schn(a('HEBT', .74)), [(a('E8', 1), 0), (a('E8', 3), .8), (a('HEBT', .74), 1.1)], .013)
 flaeche(a('K0'), tu, [(a('K0'), .4), (a('E9'), .9), (tu, 1.2)], .013); flaeche(e10, a('E11'), [(e10, .5), (a('E10', 5), 1), (a('E11', -.1), 1.4), (a('E11'), 0)], .013); flaeche(a('E11', 1.2), e('SCHLUSS'), [(a('E11', 1.2), 0), (se - 1.2, 1.2), (se - 1.1, 0), (e('SCHLUSS'), 0)], .017)
 # ---- Spannung den ganzen Film: Brummen, Herzschlag (wird schneller), schiefe steigende Geigen; vor jedem Schreck reisst alles ab
-T1, T2, T3, T4 = ZT['hoch'] + .06, ZT['innen'], ZT['tuer'] + .33, se
+T1, T2, T3, T4 = ZT['hoch'] + .06, ZT['innen'], tw, ZT['oma'] + .02; TA_ = se - 1.15   # ab TA_ fast still
 tp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; hz_ = [rms(filt(k(f'herz_schneller_{i}'), 40, 2500)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
 def bis(x, t0, t1, g, kurve=(.25, 1)): n = min(len(x), int((t1 - t0)*SR)); leg(mus, t1 - n/SR, rand(x[-n:]*np.linspace(*kurve, n), .8, .06), g)   # die Aufnahme endet genau dort, wo es still wird
-grund = [(0, 6, .010), (6, halt, .015), (a('E6'), T2 - 1.15, .015), (T2 + 2.2, T3 - 1.0, .017), (T3 + 1.6, T4 - 1.3, .020)]
+grund = [(0, 6, .010), (6, halt, .015), (a('E6'), T2 - 1.15, .015), (T2 + 2.2, T3 - 1.0, .017), (T3 + 1.6, TA_, .020)]
 for i, (t0, t1, g) in enumerate(grund): teppich(mus, tp[i % 2], t0, t1, [(t0, .4), (t0 + 1.5, .8), (t1, 1.3)], g, 2 + i, 0, .5, .10)
 bis(hz_[0], a('E3', 5), halt, .016); bis(ge[0], a('E4', -2), halt, .010); bis(hz_[1], a('E6', .1), a('E7', .3), .026, (.7, 1)); bis(ge[1], a('E6', 1), a('E7'), .014)
-bis(hz_[0], a('O0', 1), T2 - 1.15, .022); bis(ge[0], a('E8', -.5), T2 - 1.15, .015); bis(hz_[1], a('KRATZ'), T3 - 1.0, .022, (.5, 1)); bis(ge[1], a('E9', -1.5), T3 - 1.0, .015); bis(hz_[0], T3 + 1.6, T4 - 1.3, .028, (.35, 1)); bis(ge[0], a('E10', 1), T4 - 1.3, .020)
-for t, d in ((T1, 1.15), (T2, 1.1), (T3, .95), (T4, 1.25)): leer(mus, t, d, .06); leer(at, t, d, .10)
+bis(hz_[0], a('O0', 1), T2 - 1.15, .022); bis(ge[0], a('E8', -.5), T2 - 1.15, .015); bis(hz_[1], a('KRATZ'), T3 - 1.0, .022, (.5, 1)); bis(ge[1], a('E9', -1.5), T3 - 1.0, .015); bis(hz_[0], T3 + 1.6, TA_, .028, (.35, 1)); bis(ge[0], a('E10', 1), TA_, .020)
+for t, d in ((T1, 1.15), (T2, 1.1), (T3, .95), (T4, T4 - TA_)): leer(mus, t, d, .06); leer(at, t, d, .10)
 puste(T1 - .95, .5, .030)   # nur ein leiser Atemzug
 # ---- Schreckmomente: mehrere Aufnahmen uebereinander, genau auf dem Bild; der letzte ist der staerkste
 def schreck(t, L, g, halten, weg, laut=None):   # leicht uebersteuert: dichter, damit es auch am Handy laut ist
     z = np.zeros((N, 2)); schlag(z, t, [k(q) if isinstance(q, str) else q for q in L], laut or [.65] + [1]*(len(L) - 1)); z = np.tanh(z*3.2)*.32; q = np.arange(N)/SR; z *= np.interp(q, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
-fell = norm(filt(st('kauen_nass_2', .1, 1.6), 150, 5200))
+holz = norm(filt(st('fenster_tuer_splittert', max(0, anschlag(k('fenster_tuer_splittert')) - .02), min(len(k('fenster_tuer_splittert'))/SR, anschlag(k('fenster_tuer_splittert')) + 1.6), .002, .5), 120, 8000)); fell = norm(filt(st('kauen_nass_2', .1, 1.6), 150, 5200))
 schreck(T1, ['schreck_schlag_1', 'geigen_reissen_1', 'knochen_brechen_1', 'schrei_verzerrt_2'], .84, .75, 1.6); schreck(T2, ['schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', fell], .95, .50, .7)
-schreck(T3, ['schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1'], .82, 1.0, 1.4); schreck(T4, ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_2', 'schrei_verzerrt_2'], 1., 2.0, 1.2, [.65, 1.1, 1.1, 1, 1])
-for t, n in ((T1, 'Alle schauen hoch'), (T2, 'Blick in die Maske'), (T3, 'Die Gestalt in der Tuer'), (T4, 'Oma steht hinter ihr')): EV.append([round(t, 3), n])
+schreck(T3, ['schreck_schlag_1', auf, 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1'], .84, .55, 1.0); schreck(T4, ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_2', 'schrei_verzerrt_2', holz], 1., 1.3, 1.4, [.65, 1.1, 1.1, 1.2, 1, 1])
+for t, n in ((T1, 'Alle schauen hoch'), (T2, 'Blick in die Maske'), (T3, 'Haustuer knallt an die Wand'), (T4, 'Omas Laecheln reisst auf')): EV.append([round(t, 3), n])
 # ---- Fast Stille, wenn die Glocken schweigen: die letzte Glocke klingt aus, sonst nichts
 stille = (halt + 1.1, a('E5', -.02))
 # ---- Stimmen
