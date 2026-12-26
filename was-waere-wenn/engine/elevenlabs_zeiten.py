@@ -26,7 +26,7 @@ def parse():
 
 
 # leicht gestrafft (Tonhoehe bleibt): Ziel 165-185 Woerter/min
-TEMPO = {'ep05-temperatur': 1.06, 'ep06-haus-zieht-um': 1.06, 'ep07-zeitung': 1.06}.get(EP, 1)
+TEMPO = {'ep05-temperatur': 1.06, 'ep06-haus-zieht-um': 1.06, 'ep07-zeitung': 1.06, 'ep08-talent': 1.06, 'ep09-schatten': 1.06, 'ep10-schnur': 1.06}.get(EP, 1)
 def load(f):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, *(['-af', 'rubberband=tempo=%g' % TEMPO] if TEMPO != 1 else []), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True)
     return np.frombuffer(r.stdout, np.float32).copy()
@@ -38,6 +38,8 @@ MODEL = None
 def hoeren(key):
     global MODEL
     c = H + '/' + key + '.json'; f = os.path.join(SRC, key + '.mp3')
+    g = os.path.join(SRC, 'worte', key + '.json')  # genaue Wortzeiten von ElevenLabs (nur bei Texten bis etwa 900 Zeichen), sonst abhoeren
+    if os.path.exists(g): return [[w, a / TEMPO, b / TEMPO] for w, a, b in json.load(open(g, encoding='utf8'))]
     if not os.path.exists(c) or os.path.getmtime(c) < os.path.getmtime(f):
         if MODEL is None:
             from faster_whisper import WhisperModel; MODEL = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=int(os.environ.get('KERNE', 4)))
