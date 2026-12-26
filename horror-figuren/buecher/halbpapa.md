@@ -1,4 +1,4 @@
-# Papa, warum siehst du so aus? (`halbpapa`), Langfilm, rund 7 Minuten, drei Teile
+# Papa, warum siehst du so aus? (`halbpapa`), Langfilm, rund 8 Minuten, drei Teile
 
 **Kennwort:** `halbpapa` · **Neufassung von:** „Papa, warum siehst du so aus?“ (Spanien) · **Bestellung 26.12.** · 9:16, nach `FILMREGELN.md`, `LANGFILM.md`, `VEROEFFENTLICHEN.md`
 
@@ -8,11 +8,12 @@
 1. Etwas hat Papas Handy gestohlen. Es lernt Menschen auswendig: erst die Stimme, dann das Gesicht. Es besteht immer aus **zwei halben** Wesen, die zusammen einen Menschen ergeben. Es kann nur sagen, was es gehört hat. Licht zerstört es.
 2. Der echte Papa hat gemerkt, dass jemand sich als er meldet, und ist zurückgefahren. Er brüllt aus dem Keller: „Bleib in deinem Zimmer!“
 3. **Der echte Sohn tut genau das.** Er springt nie aus dem Fenster. Der Junge, der rennt, ist ab diesem Moment die Kopie. Sie hat ihn so gut gelernt, dass sie selbst glaubt, sie wäre er.
-4. Im Lkw ruft der echte Sohn an. Er sitzt sicher in seinem Zimmer.
+4. Am Lkw werden die zwei Hälften zu zwei halben Emils. Die draußen verbrennt im Licht. Die drinnen sitzt neben Papa, hält Papas gestohlenes Handy in der Hand und merkt es nicht.
+5. Dann ruft der echte Sohn an. Er sitzt sicher in seinem Zimmer.
 
 **Schnittpunkt der Wendung:** Zwischen „Du sagst nichts“ und „Dann rennst du“ liegt ein ganz kurzes Schwarz. Man sieht nie, wie er springt.
 
-**„Du“** = Emil, 17. Dem echten Emil passiert nichts, er sitzt am Ende sicher hinter seiner Tür.
+**„Du“** = Emil, 18. Dem echten Emil passiert nichts, er sitzt am Ende sicher hinter seiner Tür.
 
 ---
 ## TEIL 1
@@ -48,10 +49,11 @@
 - *Der Kopf dreht sich langsam ins Flurlicht. Das Gesicht hört in der Mitte auf, glatt wie ein durchgeschnittenes Foto. Dahinter sieht man die Tapete*
 - **Erzähler:** Dann dreht er den Kopf ins Licht. Und da ist keine zweite Hälfte.
 ### 4. Notruf, 3:07
+- **Erzähler:** Es lächelt. Es blinzelt nicht.
 - *Emil auf dem Boden, Rücken am Bett, Handy am Ohr*
 - **Notruf:** Notruf. Was ist passiert?
 - **Du:** [whispers, panicked] Da ist jemand im Haus. Er sieht aus wie mein Vater.
-- **Notruf:** Ist ein Erwachsener bei dir?
+- **Notruf:** Ist noch jemand bei dir?
 - **Kopie:** [warmly, through door] Alles gut. Papa ist da.
 - **Notruf:** [relieved] Na also. Dann gib ihn mir doch mal kurz.
 - **Du:** Das ist nicht mein Papa!
@@ -75,8 +77,14 @@
 ### 6. Der Arm, 3:12
 - *Unter der Tür schiebt sich etwas durch, flach wie Papier: eine Hand, ein Ärmel, noch ein Stück Ärmel. Sie klappt sich im Zimmer auf und tastet über den Teppich*
 - **Erzähler:** Da schiebt sich ein Arm unter der Tür durch. Flach wie Papier. Er wird immer länger.
+- *Emil weicht zurück, stößt sich das Knie am Schreibtisch*
+- **Kopie:** [softly] Hast du dir wehgetan? Papa pustet.
+- *Die Vorhänge bewegen sich. An der Tür bilden sich Eisblumen*
+- **Erzähler:** Unter der Tür pustet es. Der Atem ist eiskalt.
+- *Emil wählt mit zitterndem Daumen „Papa“*
+- **Erzähler:** Du rufst Papas Nummer an. Es klingelt. Aber nicht vor der Tür. Draußen.
 - *Emil reißt das Fenster auf, kalte Luft, unten das Dach des Carports, Rasen, Bewegungsmelder aus*
-- **Erzähler:** Du reißt das Fenster auf. Unten auf dem Rasen steht noch einer.
+- **Erzähler:** Du reißt das Fenster auf. Unten auf dem Rasen steht noch einer. Es sind zwei.
 - *Die Gestalt hebt Papas Handy. Das Display geht an und beleuchtet sie von unten*
 - **Erzähler:** Er hält Papas Handy hoch. Das Licht fällt ihm ins Gesicht.
 - *Halbes Gesicht, die fehlende Seite. An der Schnittkante sitzen dicht an dicht dunkle Klammern wie kleine Finger, sie greifen ins Leere*
@@ -101,53 +109,63 @@
 ---
 ## TEIL 3
 ### 8. Der Test, 3:19
-- *Emils Daumen über einer Sprachnachricht*
+- *Ein Daumen über einer Sprachnachricht. **Fairer Hinweis:** Das Handy in seiner Hand hat eine andere Hülle als vorher, Papas zerkratzte schwarze mit dem Lkw-Aufkleber*
 - **Erzähler:** Es kann nur, was es gehört hat. Also spielst du ihm etwas vor.
 - *Wiederholung der Aufnahme „Na, Großer? Kannst du nicht schlafen?“ aus dem Handy. Rechts bewegen sich die Lippen mit, Wort für Wort*
 - **Erzähler:** Rechts bewegen sich die Lippen mit.
+- *Er hält das leuchtende Display an die rechte Scheibe, den Arm weit weg vom eigenen Gesicht*
+- **Erzähler:** Du hältst das Display an die Scheibe. Das Licht fällt auf die andere Seite. Da ist keine. Nur Klammern. Sie greifen ins Leere.
+- *Die Gestalt klappt sich zusammen wie ein Buch und huscht seitwärts in den Schatten hinter dem Auflieger*
+- **Erzähler:** Es flieht vor dem Licht. Hinter den Auflieger. Ins Dunkle.
 - *Links sieht Papa ihn an, Tränen in den Augen*
 - **Papa:** [crying] Ich bin die ganze Nacht durchgefahren.
 - **Erzähler:** Das ist neu. Du machst links auf.
-- *Papa fällt ins Führerhaus, schlägt mit der flachen Hand auf den Schalter. Fernlicht, Arbeitsscheinwerfer, alles weiß*
-- **Papa:** Licht! Es verträgt kein Licht!
-- *Draußen rollt sich die Gestalt ein wie ein brennendes Foto, Ränder braun, dann Asche im Scheinwerfer. Die Klammern klappern auf den Asphalt*
-- **Erzähler:** Im Licht hält die Kopie nicht. Sie rollt sich ein wie ein brennendes Foto. Dann ist da nur noch Asche.
-### 9. Es ist vorbei, 3:22
-- *Innenraum wieder dämmrig. Papa atmet schwer, hält sich die Beule*
+- *Papa fällt ins Führerhaus, Tür zu, Knopf runter. Umarmung*
 - **Papa:** [breathless] Mein Handy ist seit zwei Tagen weg. Gestern hab ich es angerufen. Und ich bin selbst rangegangen.
 - **Papa:** Da hab ich gewendet.
+### 9. Weiter unten, 3:21
+- *Klopfen. Diesmal tiefer, unten an der Scheibe. Ein Junge zieht sich hoch: Emils Schlafanzug, Emils Sommersprossen, eine Hälfte im Schwarz*
+- **Erzähler:** Es klopft wieder. Weiter unten. Ein Junge zieht sich an der Scheibe hoch. Dein Schlafanzug. Deine Sommersprossen. Und nur eine Hälfte.
+- **Papa:** [frightened] Wie heißt unser Codewort?
+- *Der Junge draußen sagt nichts. Er lächelt mit dem halben Mund. Papa sieht ihn an. Dann den Jungen neben sich*
+- **Erzähler:** Er antwortet nicht. Papa sieht ihn an. Dann dich. Auch von dir sieht er nur die eine Hälfte.
+- **Du:** [desperate] Papa! Der da draußen bin ich nicht! Mach das Licht an!
+- **Erzähler:** Papa drückt. Fernlicht. Arbeitsscheinwerfer. Draußen gibt es keinen Schatten mehr.
+- *Draußen alles weiß, das Führerhaus bleibt dunkel. Der halbe Junge rollt sich ein wie ein brennendes Foto, Ränder braun, dann Asche. Klammern klappern auf den Asphalt. Drinnen hält sich Emil die Hand vor die Augen, als täte das Licht weh*
+- **Erzähler:** Im Licht hält die Kopie nicht. Sie rollt sich ein wie ein brennendes Foto. Dann ist da nur noch Asche.
+### 10. Es ist vorbei, 3:23
 - **Du:** [relieved] Papa? Ist es vorbei?
 - **Papa:** [tenderly] Ja, Großer. Es ist vorbei.
-- *Umarmung. Papas Hand auf Emils Rücken. Dann hält sie inne*
+- *Papas Hand auf Emils Rücken. Dann hält sie inne*
 - **Papa:** [confused] Warum bist du so kalt?
-- *Im Fußraum leuchtet ein Handy. Papas Handy. Auf dem Display: „Großer ruft an“ mit Emils Foto. Papa sieht auf das Display. Emil sitzt neben ihm, beide Hände leer im Schoß*
-- **Erzähler:** Im Fußraum klingelt Papas Handy. Auf dem Display steht: Großer.
-- *Papa nimmt ab, ohne Emil aus den Augen zu lassen*
+- *Das Handy in Emils Hand klingelt. Er sieht hin. Schwarze Hülle, Lkw-Aufkleber. Display: „Großer ruft an“, mit Emils Foto*
+- **Erzähler:** Das Handy in deiner Hand klingelt. Es ist Papas Handy. Und auf dem Display steht: Großer.
+- *Papa nimmt es ihm langsam aus der Hand, ohne ihn aus den Augen zu lassen*
 - **Du:** [whispers, through phone] Papa? Ich bin noch in meinem Zimmer. Ich hab nicht aufgemacht. Wo bist du?
 - *Papas Gesicht. Nichts bewegt sich darin*
-### 10. Drei Sekunden, 3:24
-- *Schnelle Rückblende: Fenster, Schwarz, Straße*
+### 11. Drei Sekunden, 3:24
+- *Schnelle Rückblende: Fenster, Schwarz, Straße. Im Schwarz jetzt ein Bild mehr: Emil bleibt oben am Fenster und zieht es zu*
 - **Erzähler:** Weißt du noch, wie du aus dem Fenster gesprungen bist? Nein. Weil du nie gesprungen bist.
-- *Emils Finger tasten an die eigene Schläfe, zur Nase, zur Mitte. Sie finden eine Kante. Darunter klicken Klammern*
+- *Emils Finger tasten zur Schläfe, zur Nase, zur Mitte. Sie finden eine Kante. Darunter klicken Klammern*
 - **Erzähler:** Du fasst dir ins Gesicht. Da ist eine Kante. Und Klammern.
 - **Erzähler:** Es hat dich so gut gelernt, dass es selbst geglaubt hat, es wäre du.
-- **Papa:** [trembling] Wie heißt unser Codewort?
-- *Emil öffnet den Mund. Er will „Kastanie“ sagen. Heraus kommt, mit Papas Stimme, die Wiederholung der Aufnahme „Na, Großer? Kannst du nicht schlafen?“. Seine Augen füllen sich mit Tränen, er hält sich den Mund zu*
-- *Papas Hand liegt auf dem Lichtschalter. Sie zittert. Durch die Frontscheibe weit hinten Blaulicht. Rechts an der Scheibe drückt sich die andere halbe Hälfte von Emil ans Glas und klopft*
-- **Erzähler:** Papas Hand liegt auf dem Lichtschalter. Neben ihm sitzt nicht sein Sohn. Und er hat drei Sekunden.
+- **Erzähler:** Draußen war nur die eine Hälfte. Die andere sitzt neben Papa.
+- *Er öffnet den Mund. Heraus kommt, mit Papas Stimme, die Wiederholung der Aufnahme „Alles gut. Papa ist da.“ Seine Augen füllen sich mit Tränen, er hält sich den Mund zu*
+- *Papas Hand schwebt über dem Schalter der Innenbeleuchtung. Sie zittert*
+- **Erzähler:** Papas Hand liegt auf dem Lichtschalter. Und er hat drei Sekunden.
 - *Klick. Weiß. Ende*
 
 **Schlusstafel:** „Ab wann warst du nicht mehr du?“
 
 ---
 ## Figuren
-1. **Emil** (Du), 17, schmal, viele Sommersprossen, helles Stoppelhaar mit Wirbel, große graublaue Augen, **leichte Augenringe**, Leberfleck am linken Ohr, blauer Schlafanzug mit weißer Paspel.
+1. **Emil** (Du), 18, schmal, viele Sommersprossen, helles Stoppelhaar mit Wirbel, große graublaue Augen, **leichte Augenringe**, Leberfleck am linken Ohr, blauer Schlafanzug mit weißer Paspel.
 2. **Papa**, 49, schwerer Mann, Glatze mit Sonnenflecken, breiter grauer Schnurrbart, dicke Brille mit Klebeband am Bügel, **tiefe Tränensäcke**, rissige Hände, blauer Overall mit Ölfleck in Form eines Herzens an der Brusttasche. **Den Fleck hat die Kopie an der falschen Seite.**
 3. **Die Kopie** (neue Art `halbling`): halber Mensch, senkrecht durchgeschnitten, die Schnittfläche nicht blutig, sondern wie dunkles Fotopapier, darauf Reihen von beweglichen, fingerartigen Klammern. Ein rotes, nasses Auge. Die Zähne laufen bis zum Ohr. Bewegt sich seitwärts wie eine Krabbe. Kann sich flach machen. Kopiert sie jemanden, bewegt sich das Gesicht wie eine Tonaufnahme: immer dieselbe Mimik zum selben Satz.
 4. **Notruf**: nur Stimme und Wellenlinie auf dem Display.
 
 ## Faire Hinweise
-Schwarz nach „Du sagst nichts“. Papa ruft „Bleib in deinem Zimmer“. Kein Atem beim Rennen. Halber Schatten, halbes Spiegelbild. „Warum bist du so kalt?“ Emil hat im Lkw nur Sätze gesagt, die er schon einmal gesagt hat oder die aus Wörtern davon bestehen.
+Schwarz nach „Du sagst nichts“. Papa ruft „Bleib in deinem Zimmer“. Kein Atem beim Rennen. Halber Schatten, halbes Spiegelbild. Nach dem Schwarz hat das Handy Papas Hülle. Er kneift im Scheinwerferlicht die Augen zu. Auch von ihm sieht man im Lkw immer nur eine Hälfte. „Warum bist du so kalt?“ 
 
 ## Heikle Stellen
 - Das halbe Gesicht muss wirklich enden: Man sieht die Wand dahinter. Kein schwarzer Schatten.

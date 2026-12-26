@@ -367,5 +367,196 @@
    "name": "Lea - Clear and Feminine",
    "figur": "Frauke, seine Tochter, Anfang vierzig, munter, am Handy"
   }
+ },
+ "kopfueber": {
+  "notruf": {
+   "voice_id": "oc0M07Py5aq6uqLaDMew",
+   "name": "Tessa Dorn",
+   "figur": "Notruf-Beamtin, 38"
+  },
+  "mann": {
+   "voice_id": "0gvc1SEskdch4DaM8mAA",
+   "name": "Matthias Sommer",
+   "figur": "Lorenz, 44"
+  },
+  "polizist": {
+   "voice_id": "Fftx7E5hQ0N8c7dfdNpd",
+   "name": "Erik Johannsen",
+   "figur": "Polizist, um 30, über Funk"
+  }
+ },
+ "elfnaechte": {
+  "erzaehler": {
+   "voice_id": "FTNCalFNG5bRnkkaP5Ug",
+   "name": "Otto - Casual and Normal",
+   "figur": "Erzähler"
+  },
+  "leitstelle": {
+   "voice_id": "KSCfwwaXLQsqVymGuS2M",
+   "name": "Auré Lia - warm & calm",
+   "figur": "Stimme am Notruf, in Wahrheit der von oben"
+  },
+  "fremder": {
+   "voice_id": "XSqtBhCcfQ9Pn4yLIHsk",
+   "name": "Fritz - Hushed & Mysterious",
+   "figur": "der Fremde im Bett"
+  }
+ },
+ "nachtbus": {
+  "erzaehler": {
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "name": "KonradKlar - Deep, Warm and",
+   "figur": "Erzähler"
+  },
+  "jan": {
+   "voice_id": "40ZpHw3WvIZZEtfxcgcy",
+   "name": "Joshua Jones - Natural Narrator",
+   "figur": "Jan, 39, am Telefon"
+  },
+  "du": {
+   "voice_id": "19XBIXVDTRBpMrO8uObd",
+   "name": "Katja - Young, Warm, Clear",
+   "figur": "Nina, 36"
+  },
+  "neben": {
+   "voice_id": "40ZpHw3WvIZZEtfxcgcy",
+   "name": "Joshua Jones - Natural Narrator",
+   "figur": "der im Bett, absichtlich dieselbe Stimme wie Jan"
+  },
+  "polizist": {
+   "voice_id": "bFv4VX9jlZxtKnEa6UWs",
+   "name": "Arthur Holm",
+   "figur": "Polizist, 58"
+  }
+ },
+ "clown": {
+  "erzaehler": {
+   "voice_id": "FFxOzjvwsscARJlhbn9n",
+   "name": "Philipp - Cinematic German Narrator",
+   "figur": "Erzähler"
+  },
+  "du": {
+   "voice_id": "YSsw6Xh8H4vnTOiBI2n5",
+   "name": "Fiona - raspy, charismatic",
+   "figur": "Haussitterin, 24"
+  },
+  "behrens": {
+   "voice_id": "gDQfVolj9RbmXgumLcOq",
+   "name": "Elinor",
+   "figur": "Frau Behrens, 61"
+  },
+  "clown": {
+   "voice_id": "g0tHfBSvEn2aMW4K9kAL",
+   "name": "Dr. Psycho - Maniacal & Eerie",
+   "figur": "Clown"
+  },
+  "neue": {
+   "voice_id": "Jpm0FNvrnzdW3k4rnWVH",
+   "name": "Rika Sturm",
+   "figur": "die Neue, 27"
+  }
+ },
+ "lacht": {
+  "saengerin": {
+   "voice_id": "BzlFz2ECxs3AuwflSpSK",
+   "name": "Maria - Warm Alto",
+   "figur": "die Singende"
+  },
+  "erzaehler": {
+   "voice_id": "gGjaVIGkCSfKUIBYtNT2",
+   "name": "Marc - Pleasant and Interesting",
+   "figur": "Erzähler"
+  },
+  "lene": {
+   "voice_id": "krYs4UGlOJ9RA8enVbqQ",
+   "name": "Laura - Friendly and calming",
+   "figur": "Lene, 33"
+  },
+  "du": {
+   "voice_id": "GpMEuRGYD0oLjmn4ptQZ",
+   "name": "Jonas Falk - Natural, young",
+   "figur": "Du, 29"
+  }
+ },
+ "entweder": {
+  "hana": {
+   "voice_id": "Hd5gIq4mVkoFXV4qmsRZ",
+   "name": "Lotte - Cheeky and Spirited",
+   "figur": "Hana, 20"
+  },
+  "ken": {
+   "voice_id": "ndyktyz9kUWVz5ifOP2H",
+   "name": "Christoph - Cold German precision",
+   "figur": "Ken, 34"
+  },
+  "erika": {
+   "voice_id": "hiv2DlqtkJatTcVHR6b8",
+   "name": "Carmen",
+   "figur": "Erika, Mutter, 55"
+  },
+  "mila": {
+   "voice_id": "nIIiKVVzpAdBxWNdOe60",
+   "name": "Mila - Warm, natürlich",
+   "figur": "Mila, 28"
+  },
+  "links": {
+   "voice_id": "B2PLHgg7b7k4ZcqeObL2",
+   "name": "Gunk - Raspy & Foul",
+   "figur": "Einflüsterer links"
+  },
+  "rechts": {
+   "voice_id": "ePq0nhpHQHo8zKNrjiFX",
+   "name": "Rupert - Impish and Animated",
+   "figur": "Einflüsterer rechts"
+  }
+ },
+ "halbpapa": {
+  "erzaehler": {
+   "voice_id": "JH302OKVzGGJc47f08ex",
+   "name": "Manuel - Profound, Deep and Strong",
+   "figur": "Erzähler"
+  },
+  "kopie": {
+   "voice_id": "3LE5xU7hhbe7q6eJpyFI",
+   "name": "Hobbs - Warm, Deep, Masculine",
+   "figur": "die Kopie, absichtlich dieselbe Stimme wie Papa"
+  },
+  "du": {
+   "voice_id": "smjqSjPUAZGM7nWgNEHZ",
+   "name": "Kevin - Young & Optimistic",
+   "figur": "Emil, 17"
+  },
+  "notruf": {
+   "voice_id": "P2ygBICzuOljdRNfs7RT",
+   "name": "Kerstin - Friendly and Lucid",
+   "figur": "Notruf"
+  },
+  "papa": {
+   "voice_id": "3LE5xU7hhbe7q6eJpyFI",
+   "name": "Hobbs - Warm, Deep, Masculine",
+   "figur": "Papa, 49"
+  }
+ },
+ "holmichab": {
+  "erzaehler": {
+   "voice_id": "vYm4B0DErmDBF04R0grX",
+   "name": "Konrad - Deep & Trustworthy",
+   "figur": "Erzähler"
+  },
+  "kopie": {
+   "voice_id": "VatflTWtrbEh3nBzvwpy",
+   "name": "Marek - Rough, Dry & Direct",
+   "figur": "die Kopie, absichtlich dieselbe Stimme wie Papa"
+  },
+  "du": {
+   "voice_id": "fICbqrKTrkIZ2rbILvQb",
+   "name": "Scarlett - Calm & Warm",
+   "figur": "Jule, 20"
+  },
+  "papa": {
+   "voice_id": "VatflTWtrbEh3nBzvwpy",
+   "name": "Marek - Rough, Dry & Direct",
+   "figur": "Papa, 52"
+  }
  }
 }

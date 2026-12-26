@@ -16,8 +16,8 @@
 - *Rückspiegel eines fahrenden Autos, Regen. Darin ein silberner Kombi mit Lichthupe, am Steuer Papa, er schreit. Kamera schwenkt nach links: Am Steuer neben dir sitzt auch Papa. Rote Mütze. Er lächelt nach vorn*
 - **Erzähler:** Papa holt dich ab. Silberner Kombi, rote Mütze. Aber hinter euch fährt noch ein silberner Kombi. Und da sitzt auch Papa drin.
 ### 2. Der Anruf, Uhr 0:40
-- *Jules Zimmer, dunkel, Regen am Fenster. Handy leuchtet: „Papa“*
-- **Erzähler:** Zwei Stunden vorher. Dein Handy klingelt.
+- *Jules Zimmer, dunkel, Regen am Fenster. Drei Klopfer an der Scheibe, dahinter nur Nacht. Dann leuchtet das Handy: „Papa“*
+- **Erzähler:** Zwei Stunden vorher. Es klopft an dein Fenster. Im dritten Stock. Dann klingelt dein Handy.
 - **Kopie:** [tired] Motte, ich bin's. Der Wagen ist liegen geblieben. Raststätte Hochheide. Holst du mich ab?
 - **Du:** [sleepy] Papa? Bist du nicht im Bett?
 - **Kopie:** [tired] Ich musste noch mal los. Mein Akku ist gleich leer.
@@ -31,8 +31,16 @@
 - *Flur: Papas Schlafzimmertür zu. An der Garderobe die rote Strickmütze mit Bommel. Sie nimmt sie mit*
 - **Erzähler:** An der Garderobe hängt seine rote Mütze. Die hast du ihm gestrickt. Du nimmst sie mit. Es ist kalt.
 ### 3. Die Fahrt, 0:58
+- *Flur. Papas Schlafzimmertür, sehr lang im Bild. Sie geht vorbei*
+- **Erzähler:** Papas Schlafzimmertür ist zu. Du siehst nicht nach.
+- *Straße, Regen, Jule am Auto. Sie sieht hoch: im dritten Stock ist ihr eigenes Fenster hell. Darin steht jemand, sehr groß, und winkt*
+- **Erzähler:** Unten drehst du dich noch einmal um. In deinem Zimmer brennt Licht. Jemand steht am Fenster. Und winkt.
+- **Du:** [scared] Wer steht da oben?
+- *Das Licht oben geht aus. Das Handy zeigt: „Beeil dich, Motte. Bitte.“ Sie steigt schnell ein und verriegelt*
 - *Kreuzung, Regen, Ampel rot. Mitten auf der Kreuzung steht jemand, sehr groß, sehr dünn, Arme zu lang. Der Wischer geht einmal darüber. Leer*
 - **Erzähler:** Achtunddreißig Kilometer. An der Ampel steht einer mitten auf der Kreuzung. Der Wischer geht einmal über die Scheibe. Weg.
+- *Das Radio geht von allein an*
+- **Kopie:** [gently, through radio] Fahr schneller, Motte. Mir ist kalt.
 - *Autobahn, Regen, Leitpfosten. Am Seitenstreifen steht die Gestalt. Dann noch einmal, dieselbe Haltung, einen Schritt näher an der Fahrbahn*
 - **Erzähler:** Auf der Autobahn steht er am Seitenstreifen. Einen Kilometer weiter steht er wieder da. Ein Stück näher.
 - *Tunnel. Lampen: hell, dunkel, hell. Bei Dunkel sitzt jemand hinten*
@@ -50,10 +58,13 @@
 - *Sie dreht sich zum Fenster: Auto allein im Regen. Zurück auf den Bildschirm: Der Mann hat jetzt die hintere Tür offen und hält etwas Rotes*
 - **Erzähler:** Du siehst raus. Da steht niemand.
 - *Gang zu den Toiletten, Licht flackert. Letzte Kabine zu, darunter Papas ausgetretene Schuhe. Zu eng nebeneinander*
+- **Erzähler:** Im Gang flackert das Licht. Dein Schatten geht mit. Einen Schritt zu spät.
 - **Erzähler:** Neue Nachricht: Bin hinten bei den Toiletten. Die letzte Kabine ist zu. Unten siehst du Papas Schuhe.
 - **Du:** Papa?
 - **Kopie:** [tired, close] Da bist du ja. Komm rein, Motte. Papa ist müde.
-- *Ihre Hand hebt sich zur Tür. Da klingelt ihr Handy. Videoanruf. Papa, im Schlafanzug, verwuschelt, hinter ihm sein Schlafzimmer*
+- *Ihre Hand hebt sich zur Tür. Links ein Waschbecken mit Spiegel*
+- **Erzähler:** Du siehst in den Spiegel. Im Spiegel steht die Kabinentür offen. Und es sieht dich schon an.
+- *Spiegelbild: offene Kabine, darin etwas, das viel zu groß für die Kabine ist, zusammengefaltet, der Kopf dreht sich langsam. Da klingelt ihr Handy. Videoanruf. Papa, im Schlafanzug, verwuschelt, hinter ihm sein Schlafzimmer*
 - **Papa:** [sleepy, worried] Jule? Wo bist du denn? Dein Bett ist leer.
 - ***Schnittstelle 1***
 ---
@@ -76,7 +87,7 @@
 - **Papa:** [firmly] Fahr weiter. Halt auf keinen Fall an.
 - *Der Mann steht auf. Und steht weiter auf. Der Kopf stößt durch das Dach des Häuschens, das Glas knackt*
 - **Erzähler:** Der Mann steht auf. Und er hört nicht auf, aufzustehen.
-- **Kopie:** [gently, through radio] Halt an. Ich bin's doch.
+- **Kopie:** [gently, through radio] Du hast mir meine Mütze mitgebracht. Halt an.
 - *Seitenspiegel: Auf allen vieren, Knie höher als der Rücken, rennt es neben dem Auto her. Tacho 80. Die Mütze sitzt fest*
 - **Erzähler:** Im Seitenspiegel läuft es neben dir her. Auf allen vieren. Du fährst achtzig.
 - **Kopie:** [sadly] Warum fährst du weg? Papa ist nicht böse.
@@ -104,7 +115,9 @@
 - *Papa sieht in die Kamera. Er versteht es auch. Bild friert ein. Verbindung weg*
 - *Außentreppe aus Metall, Reihe von Türen, alle zu. Nummer 7 steht offen. Sie schließt ab, klemmt den Stuhl unter die Klinke*
 - **Erzähler:** Zimmer sieben ist offen. Du schließt ab. Du klemmst den Stuhl unter die Klinke.
-- *Stille. Ein Fernseher ohne Bild. Dann die Metalltreppe: ein Schritt. Lange Pause. Ein Schritt*
+- *Ein Fernseher ohne Bild wirft graues Licht. An der Wand Jules Schatten*
+- **Erzähler:** Der Fernseher wirft deinen Schatten an die Wand. Dein Schatten dreht den Kopf. Du nicht.
+- *Stille. Dann die Metalltreppe: ein Schritt. Lange Pause. Ein Schritt*
 - **Erzähler:** Draußen knackt die Metalltreppe. Stufe für Stufe. Dann klopft es.
 - **Kopie:** [warmly] Ich bin's. Mach auf.
 - **Erzähler:** Papas Regel. Eine Frage.
@@ -128,7 +141,8 @@
 - **Papa:** [shouting, far away] Jule!
 - *Handy, 1 %: „Bin da. Wo bist du?“ Dann schwarz*
 - **Erzähler:** Die Stimme hat es vom Telefon. Das Auto hat es von Papa. Und die Mütze hat es von dir.
-- *Seine Finger liegen zweimal um das Lenkrad. Der Blinker tickt. Er biegt in den Wald ab. Hinter ihnen, wie im ersten Bild, der zweite Kombi mit Lichthupe. Der Kopf dreht sich zu ihr, weiter, als ein Kopf sich drehen kann. Die Hand geht hoch und tippt an die Bommel*
+- **Erzähler:** Er fährt nicht nach Hause. Er fährt in den Wald. Seine Finger liegen zweimal um das Lenkrad.
+- *Jule zieht am Türgriff. Der Blinker tickt. Er biegt in den Wald ab. Hinter ihnen, wie im ersten Bild, der zweite Kombi mit Lichthupe. Der Kopf dreht sich zu ihr, weiter, als ein Kopf sich drehen kann. Die Hand geht hoch und tippt an die Bommel*
 - **Kopie:** [very warmly] Die Mütze, Motte. Die rote Mütze.
 - *Jules Gesicht. Der Türknopf geht von allein nach unten. Klack*
 - **Kopie:** [whispers] Diesmal hol ich dich ab.

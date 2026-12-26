@@ -21,13 +21,16 @@ def zeilen(n):
         q = k[int(a*SR):int(b*SR)]; laut = np.where(q > max(1e-6, q.max()*2e-4))[0]; b = a + min(laut[-1]/SR + .06, b - a); a = a + max(0, laut[0]/SR - .05)
         s = x[int(a*SR):int(b*SR)].copy(); r = np.sqrt(np.mean(np.sort(s**2)[-len(s)//2:])); s *= .115/r; s = np.tanh(s*1.15)/1.15; f = min(480, len(s)//8); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f); out.append((s, a, l))
     return out
+def telefon(s):   # einzelne Zeilen durchs Telefon oder Radio: TELEFON = {'K3', 'D1'} im Drehbuch
+    from scipy.signal import butter, sosfilt
+    y = sosfilt(butter(3, [320, 3300], 'bandpass', fs=SR, output='sos'), s); r = lambda q: np.sqrt(np.mean(np.sort(q**2)[-len(q)//2:])); return np.tanh(y*r(s)/max(r(y), 1e-6)*1.1)/1.1
 Z = {n: zeilen(n) for n in FILTER}
 VOK = {'a': (1, 0), 'ä': (.85, .2), 'e': (.5, .35), 'i': (.28, .6), 'o': (.72, 0), 'ö': (.55, 0), 'u': (.36, 0), 'ü': (.33, 0), 'y': (.3, .3), 'm': (0, 0), 'b': (0, 0), 'p': (0, 0), 'f': (.1, .3), 'w': (.12, .3), 'v': (.1, .3)}
 t = 0; plan = dict(fps=FPS, zeilen={}, unter=[]); spur = {n: [] for n in FILTER}
 for n, i, p in FOLGE:
     t += p; key = f'{n[0].upper()}{i}' if n in Z else n
     if n not in Z: plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + EXTRA[n], 3)); t += EXTRA[n]; continue
-    s, a0, W = Z[n][i]; d = len(s)/SR; spur[n].append((t, np.tanh(s*getattr(BUCH, 'LAUT', {}).get(key, 1)*1.2)/1.2)); ws = [dict(t=w['text'], a=round(t + max(0, w['start'] - a0), 3), b=round(t + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']
+    s, a0, W = Z[n][i]; s = telefon(s) if key in getattr(BUCH, 'TELEFON', ()) else s; d = len(s)/SR; spur[n].append((t, np.tanh(s*getattr(BUCH, 'LAUT', {}).get(key, 1)*1.2)/1.2)); ws = [dict(t=w['text'], a=round(t + max(0, w['start'] - a0), 3), b=round(t + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']
     for w, x in zip(ws, ws[1:]):   # Zeitmarken der Stimme sind manchmal verdreht
         if w['b'] <= w['a']: w['b'] = x['a']
     plan['zeilen'][key] = dict(a=round(t, 3), b=round(t + d, 3), wer=n, w=ws)
