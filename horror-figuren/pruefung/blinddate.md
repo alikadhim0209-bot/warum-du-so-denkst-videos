@@ -17,23 +17,25 @@ Der Film ist in der Mitte gut 4 s länger geworden statt 1 bis 2 s, damit Aufste
 
 ## Gemessen
 - Stimmen und Untertitel unverändert. Lippen zu bei m/b/p 20 von 20, offen bei Selbstlauten 46 von 46.
-- Geräusche: 25 von 25 am richtigen Bild, im Mittel 4 ms daneben, höchstens 17 ms.
-- Lautstärke am fertigen Video: −16,2 LUFS, Spitze −1,1 dB (neue Schreckregel). Musik, Brummen und Raum mindestens 23 dB unter den Stimmen. In den Pausen kommt die Spannung bis auf 9 dB heran, gewollt nach der Schreckregel.
+- Geräusche: 26 von 26 am richtigen Bild, im Mittel 7 ms daneben, höchstens 42 ms (ein Bild).
+- Lautstärke am fertigen Video: −16,5 LUFS, Spitze unter −1 dB (neue Schreckregel). Musik, Brummen und Raum mindestens 23 dB unter den Stimmen. In den Pausen kommt die Spannung bis auf 9 dB heran, gewollt nach der Schreckregel.
 - Standbilder (`freezedetect`, −60 dB, 0,4 s): keine einzige Stelle.
 - Gehen bestanden (5 Schritte), Handy in der Hand: 71 Bilder ohne Durchdringung.
 
 ## Schreckmomente (`schreckton.py pruefe` am fertigen Video)
-Erster Schreck: alle Gäste stehen auf. Letzter und stärkster: die Finger legen sich um die Tür. Je vier Klänge übereinander (Schlag, Schrei, Geigen, Knochen), am Schluss sieben. Dazu Brummen, schneller werdender Herzschlag und steigende Geigen.
+A: Schnitt zu den Ausweisen, danach Totenstille. B: erstes Gesicht im Fenster. C: Finger an der Tür, der lauteste im Film. Je vier Klänge übereinander (Schlag, Schrei, Geigen, Knochen), bei C sieben. Dazu Brummen, schneller werdender Herzschlag und steigende Geigen. „Ihre Schwester.“ ist 1 dB leiser, sonst sind die Stimmen unverändert.
 ```
-75.53 s  Schlag   -7.5  lautestes davor  -12.6  (+5.1, Handy +5.2)  Stille davor 0.9 s   gut
- 101.01 s  Schlag   -6.9  lautestes davor  -15.6  (+8.7, Handy +20.1)  Stille davor 0.7 s   gut
-gesamt -16.2 LUFS, Spitze -1.1 dB
+78.58 s  Schlag   -8.4  lautestes davor  -13.6  (+5.1, Handy +5.6)  Stille davor 1.3 s   gut
+  98.89 s  Schlag   -9.0  lautestes davor  -16.0  (+7.0, Handy +9.4)  Stille davor 0.8 s   gut
+ 101.01 s  Schlag   -7.2  lautestes davor  -17.5  (+10.3, Handy +20.2)  Stille davor 1.2 s   gut
+gesamt -16.6 LUFS, Spitze -1.7 dB
 bestanden
 ```
 
 ## Hautton (aus jeder Einstellung Gesicht, Nacken und Hände verglichen)
 - Clara, Viktor und die Kellnerin sind überall gleich, der Schatten im Gesicht der Kellnerin ist rund 22 % dunkler als die Lichtseite.
 - Behoben: Der Beamte in Türkis war bei den Ausweisen orange, vorher dunkelbraun.
+- Behoben: Viktors Kinn wirkte bei 1:30 und 1:36 im Schatten wie ein Vollbart.
 - Der ältere Beamte steht bei 1:27 im dunklen Bildrand und ist dort bis zu 34 % dunkler als sonst (vorher 37 %).
 
 ## Winkelsprünge (ganzer Film)

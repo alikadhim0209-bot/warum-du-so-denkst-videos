@@ -46,7 +46,7 @@ saal = 'saal'; st, fx, bett, mus = [np.zeros((N, 2), F4) for _ in range(4)]; E =
 WER = ('viktor', 'clara', 'kellnerin'); SPUR = {q: sf.read(f'{B}/spur_{q}.wav', dtype='float32')[0] for q in WER}; rms = lambda x: np.sqrt((x**2).mean() + 1e-12); satz = [(k, z) for k, z in Z.items() if z.get('w')]
 SEITE = {'viktor': .10, 'clara': -.10, 'kellnerin': .04}
 for k, z in satz:
-    x = raute(SPUR[z['wer']][int((z['a'] - .04)*SR):int((z['b'] + .08)*SR)], .025, .05); leg(st, z['a'] - .04, x*((.105 if z['wer'] == 'kellnerin' else .115)/rms(x)), 1, SEITE[z['wer']], saal)
+    x = raute(SPUR[z['wer']][int((z['a'] - .04)*SR):int((z['b'] + .08)*SR)], .025, .05); leg(st, z['a'] - .04, x*((.105 if z['wer'] == 'kellnerin' else .103 if k == 'C7' else .115)/rms(x)), 1, SEITE[z['wer']], saal)
 S = lambda t, n, g, pan=0, ort=saal, nass=1, **k: leg(fx, t, K(n, **k), g, pan, ort, nass)
 def T_(t, name, n, g, pan=0, merk=True, **k):
     """Handlungsgeraeusch: der hoerbare Anschlag liegt genau auf t"""
@@ -79,11 +79,12 @@ T_(KP + .45, 'Foto wird aufgeklappt', 'papier', .38, -.1, von=.0, bis=.78, ein=.
 # ---- sein Gesicht kippt: nur Herzschlag, dann Stille. Dann alle Stuehle auf einmal
 schlag(KI + .5, .22)
 for i, (n, v0, p) in enumerate((('stuhl_1', .20, -.5), ('stuhl_2', .19, .5), ('stuhl_3', .18, -.2), ('stuhl_4', .20, .3), ('stuhl_ruecken_1', .19, -.4), ('stuhl_1', .15, .1))): T_(ALL + .56 + .012*(i % 3), 'alle Stuehle', n, v0, p, merk=i == 0, von=None, bis=.95, tempo=1 + .05*(i - 2), aus=.3)
+schlag(ALL + .58, .45)
 for i in range(4): S(ALL + .8 + .30*i, 'stoff', .05, (-.4, .4, -.2, .2)[i], von=.2 + .5*i, bis=1.0 + .5*i, aus=.3)
 # ---- Marken: Leder klappt auf
 S(MK, 'stoff', .08, 0, von=.4, bis=1.1, aus=.3)
 for i in range(6): T_(MK + .06 + .055*i, 'Marke auf', ('klassentreffen_klapphandy', 'gurt_1')[i % 2], .075, (-.4, .4, -.2, -.5, .1, .2)[i], merk=i == 0, von=None, bis=.16, hi=4200, tempo=.9 + .04*i, aus=.06)
-schlag(MK + .05, .55); schlag(MK + 1.72, .34); schlag(MK + 3.17, .30)
+schlag(MK + 1.72, .34); schlag(MK + 3.17, .30)
 T_(MK + 1.75, 'Marke gross', 'klassentreffen_klapphandy', .070, -.1, von=None, bis=.16, hi=4200, aus=.06); T_(MK + 3.20, 'zweite Marke gross', 'klassentreffen_klapphandy', .070, .1, von=None, bis=.16, hi=4200, tempo=.93, aus=.06)
 # ---- Schluss: das Handy summt auf dem Tisch, drei leise Toene (jeder tiefer), Nachricht, Stille, Fenster, Tuer
 ON, NACHR, GES, FEN, TUER, STILL = [EN + 1.70, EN + 2.30, EN + 2.90], EN + 3.65, EN + 6.60, EN + 8.35, EN + 11.05, 2.15; KA = D - 2.5
@@ -116,12 +117,16 @@ stueck(U, 6, .0, a('TELLER'), .010, .6, .8); stueck(G, 38, a('TELLER', -.4), a('
 flaeche('spannung_teppich_1', a('K0'), a('NICKT', .3), .10, 2., 1.2); flaeche('spannung_teppich_2', a('FOTO', .5), a('C5'), .10, 2., 1.2); flaeche('spannung_teppich_1', a('C5'), ALL, .15, 1.5, .1); flaeche('spannung_teppich_2', MK + 1., EN, .10, 1.5, .8); flaeche('spannung_teppich_1', EN, FEN + STILL, .20, 1., .05)
 flaeche('herz_schneller_1', a('C5'), KI + .3, .10, 1.5, .5); flaeche('herz_schneller_2', EN + .4, FEN + STILL, .22, 1., .03)
 flaeche('geigen_steigen_1', KI - .6, ALL + .1, .10, 1.8, .08); flaeche('geigen_steigen_2', NACHR + .4, FEN + STILL, .20, 2.4, .03)
-# ---- Schreck: erst fast still, dann mindestens vier Klaenge uebereinander genau auf dem Bild. Der letzte ist der staerkste
-sch = np.zeros((N, 2)); S1, S2 = ALL + .57, TUER + .22; kl = lambda *n: [K(x, aus=.4) for x in n]
-schreck(sch, S1, kl('schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2'), [.80, .80, .72, .38])
-schreck(sch, S2, kl('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), [.8, 1., .8, .9]); schreck(sch, S2 + .16, kl('knochen_brechen_2', 'schrei_verzerrt_2', 'geigen_reissen_2'), [.6, .5, .4])
-E += [[round(S2, 4), 'Schreck am Schluss']]   # der erste liegt auf 'alle Stuehle'
-for z in (bett, mus, fx): stille(z, S1 - .02, .75, .2, .06)
+# ---- Drei Schlaege: A auf dem Schnitt zu den Ausweisen, danach Totenstille; B das erste Gesicht im Fenster; C die Finger an der Tuer, der lauteste im ganzen Film. Davor immer fast still
+sch = np.zeros((N, 2)); SA, SB, SC_ = np.ceil(MK*24)/24, FEN + .80, TUER + .22; kl = lambda aus, *n: [K(x, bis=aus, aus=aus*.7) for x in n]
+schreck(sch, SA, kl(1.3, 'schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2'), [.90, .90, .82, .36])
+schreck(sch, SB, kl(1.2, 'schreck_schlag_2', 'geigen_reissen_1', 'schrei_verzerrt_2', 'knochen_brechen_2'), [.62, .60, .50, .50])
+schreck(sch, SC_, kl(2.7, 'schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), [.8, 1., .8, .9]); schreck(sch, SC_ + .16, kl(2.4, 'knochen_brechen_2', 'schrei_verzerrt_2', 'geigen_reissen_2'), [.6, .5, .4])
+E += [[round(SB, 4), 'Schlag B: erstes Gesicht'], [round(SC_, 4), 'Schlag C: Finger an der Tuer']]   # A liegt auf 'Marke auf'
+for z in (bett, mus, fx): stille(z, SA - .02, .75, .2, .06)
+for z in (bett, mus, fx): stille(z, SB - .02, .70, .2, .05)
+for z in (bett, mus): stille(z, MK + 1.68, MK + 1.68 - SA, .02, .0); stille(z, TUER, TUER - SB, .02, .0)
+fx[int((MK + .5)*SR):int((MK + 1.66)*SR)] *= .15; fx[int((SB + .9)*SR):int(TUER*SR)] *= .10
 stille(mus, KA, .9, .1)
 sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT')
 # ---- Mischung: Musik und Raum im Satz weit unter der Stimme, Geraeusche mindestens 9 dB
