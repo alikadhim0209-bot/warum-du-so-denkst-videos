@@ -133,6 +133,12 @@ Neue Fassung = neuer Name (`_v2`). Nichts überschreiben.
 
 ## 2. Texte für die drei Teile
 
+**Stand 26.12.2026 (geht dem Rest dieser Datei vor):**
+
+- Alis Regel: Alles bleibt „Ungeplant“, bis er einen Termin erlaubt. Darum stehen in den Texten keine Uhrzeiten mehr. Der Tagesplan in Abschnitt 5 ist nur ein Vorschlag.
+- `[YT-NAME]` = der @-Name des YouTube-Kanals von Ani.Verse (Kanal-ID `UC53qtqK9WT-J1c4cAENmYIw`, Titel „Ani.Verse_“). Noch offen, YouTube ist von hier gesperrt. Nie raten: TikTok (`aniverse022`) und Instagram (`ani.verse022`) heißen unterschiedlich.
+- `[ab TT.MM.]` nur, solange das lange Video noch nicht online ist, sonst weglassen.
+
 Allgemein:
 
 - Uhrzeiten in den Kommentaren folgen dem Tagesplan in Abschnitt 5. Wählt Ali andere Zeiten, hier anpassen. Das gilt auch für „kommt morgen“ beim langen Video (Frage 3).
@@ -161,13 +167,14 @@ Variante 1 ist der zweite Titelvorschlag aus dem Skript. Der erste Titelvorschla
 ```
 #onepiece #ace #portgasdace #ruffy #anime
 Warum stellt ein Zehnjähriger jedem Fremden dieselbe Frage?
-Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 kommen heute.
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 folgen.
 ```
 
 Erster Kommentar:
 
 ```
-Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt heute um 12 Uhr.
+Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt als Nächstes.
 ```
 
 **YouTube Shorts**
@@ -182,15 +189,16 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #portgasdace #ruffy
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 1 von 3: die Frage, der Berg, drei Brüder.
-Teil 2 und Teil 3 kommen heute auf diesem Kanal.
+Teil 2 und Teil 3 folgen auf diesem Kanal.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
 ```
 
 Erster Kommentar:
 
 ```
-Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt heute um 12 Uhr.
+Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt als Nächstes.
 ```
 
 **Instagram Reels**
@@ -198,13 +206,14 @@ Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen 
 ```
 #onepiece #ace #portgasdace #ruffy #anime
 Warum stellt ein Zehnjähriger jedem Fremden dieselbe Frage?
-Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 kommen heute.
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+Aces Leben der Reihe nach, Teil 1 von 3. Teil 2 und Teil 3 folgen.
 ```
 
 Erster Kommentar:
 
 ```
-Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt heute um 12 Uhr.
+Merk dir drei Dinge: den Namen seiner Mutter, Garps Antwort und das Versprechen an Ruffy. In Teil 3 brauchst du alle drei. Teil 2 kommt als Nächstes.
 ```
 
 **Titelbild für den Kurzteil (Cover):** A01, das Bild bei t = 0 (Startbild): Ace als Kind steht vor den drei Männern, das Rohr über der Schulter. Nicht erst bei „Fremden“: Dort zeigt der Bauplan v2 schon Aces Gesicht nah.
@@ -224,13 +233,14 @@ Die frühere Variante 1 („Wie wird der Sohn des Piratenkönigs zum Sohn seines
 ```
 #onepiece #ace #feuerfaust #whitebeard #anime
 Warum greift Ace denselben Mann über hundert Mal an?
-Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 kommt heute Abend.
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 folgt.
 ```
 
 Erster Kommentar:
 
 ```
-Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Profil. Teil 3 kommt heute um 18 Uhr.
+Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Profil. Teil 3 kommt als Nächstes.
 ```
 
 **YouTube Shorts**
@@ -245,15 +255,16 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #feuerfaust #whitebeard
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 2 von 3: Feuerfaust, ein Vater, der Verräter.
-Teil 1 ist schon auf diesem Kanal. Teil 3 kommt heute Abend.
+Teil 1 ist schon auf diesem Kanal. Teil 3 folgt.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
 ```
 
 Erster Kommentar:
 
 ```
-Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Kanal. Teil 3 kommt heute um 18 Uhr.
+Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Kanal. Teil 3 kommt als Nächstes.
 ```
 
 **Instagram Reels**
@@ -261,13 +272,14 @@ Erster Kommentar:
 ```
 #onepiece #ace #feuerfaust #whitebeard #anime
 Warum greift Ace denselben Mann über hundert Mal an?
-Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 kommt heute Abend.
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
+Aces Leben der Reihe nach, Teil 2 von 3. Teil 1 ist auf dem Profil, Teil 3 folgt.
 ```
 
 Erster Kommentar:
 
 ```
-Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Profil. Teil 3 kommt heute um 18 Uhr.
+Über hundert Angriffe. Und jedes Mal fischen sie ihn wieder aus dem Meer. Teil 1 ist auf dem Profil. Teil 3 kommt als Nächstes.
 ```
 
 **Titelbild für den Kurzteil (Cover):** D01, Satz 47, Wort „nieder“: Ace nah im Feuerschein, mit Hut, er grinst. Im Bauplan v2 ist das die Einstellung mit Ace groß im Bild. Bei „Feuer“ (Satz 46) wird seine Hand zur Flamme, dort ist aber nur die Hand nah. Nicht die Totale mit der Feuersäule bei „Faust“, dort ist Ace zu klein.
@@ -287,13 +299,14 @@ Keiner der drei Titel nennt den Ort, den Gegner oder den Ausgang.
 ```
 #onepiece #ace #feuerfaust #ruffy #anime
 Wohin führt der weiße Zettel, den Ace seinem Bruder gibt?
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3. Teil 1 und Teil 2 sind auf dem Profil.
 ```
 
 Erster Kommentar:
 
 ```
-Teil 1 und Teil 2 findest du auf dem Profil. Das ganze Video am Stück kommt morgen. Wessen Leben sollen wir als Nächstes erzählen?
+Teil 1 und Teil 2 findest du auf dem Profil. Wessen Leben sollen wir als Nächstes erzählen?
 ```
 
 **YouTube Shorts**
@@ -308,6 +321,7 @@ Beschreibung:
 
 ```
 #onepiece #ace #anime #feuerfaust #ruffy
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3: der Zettel, der Name, die Antwort.
 Teil 1 und Teil 2 sind schon auf diesem Kanal. Das ganze Video am Stück kommt morgen.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
@@ -316,7 +330,7 @@ Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, 
 Erster Kommentar:
 
 ```
-Teil 1 und Teil 2 findest du auf dem Kanal. Das ganze Video am Stück kommt morgen. Wessen Leben sollen wir als Nächstes erzählen?
+Teil 1 und Teil 2 findest du auf dem Kanal. Wessen Leben sollen wir als Nächstes erzählen?
 ```
 
 **Instagram Reels**
@@ -324,6 +338,7 @@ Teil 1 und Teil 2 findest du auf dem Kanal. Das ganze Video am Stück kommt morg
 ```
 #onepiece #ace #feuerfaust #ruffy #anime
 Wohin führt der weiße Zettel, den Ace seinem Bruder gibt?
+▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3. Teil 1 und Teil 2 sind auf dem Profil.
 ```
 
