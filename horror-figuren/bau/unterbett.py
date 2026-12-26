@@ -35,7 +35,7 @@ def revers(f, farbe, paspel):
         for i in range(nU):
             u = i/(nU-1); a = np.radians(180 - u*158)*sg; b = .34 + .50*u**1.4   # Breite nach vorn groesser
             for j in range(nV):
-                v = j/(nV-1); r = .70 + b*v; y = .34 - .30*u + .10*np.sin(v*np.pi) - .34*v**1.2 - (.12*u)*v; P.append(c + np.array([np.sin(a)*r*1.10, y, np.cos(a)*r*.98 + .10*u])); C.append(hexc(paspel) if v > .9 or i == nU-1 else hexc(farbe))
+                v = j/(nV-1); r = .70 + b*v; y = .34 - .30*u + .10*np.sin(v*np.pi) - .34*v**1.2 - (.12*u)*v; P.append(c + np.array([np.sin(a)*r*1.10, y, np.cos(a)*r*.98 + .10*u])); C.append(hexc(paspel) if v > .9 else hexc(farbe))
         T = []
         for i in range(nU-1):
             for j in range(nV-1): q = i*nV + j; T += [(q, q+nV, q+1), (q+1, q+nV, q+nV+1)]
@@ -51,7 +51,7 @@ def nele():
     f = Figur(dict(id='ub.nele', name='Nele (unter dem Bett)', kopf=1.05, makro=dict(gender=0, age=.52, muscle=.5, weight=.55, height=.3), farben=dict(ringstark=.05)))
     sommersprossen(f); lider(f); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
     f.haar(dict(pony=31, seite=6, hinten=-36, lang=0, dicke=.05, farbe='#6e4d28', breite=24, wild=.2, reihen=1, stirn=36)); locken(f)
-    f.kleid('toigo_wool_pants', ['#5d7391'], mu={0: ['streifen', '#c9d3dd', 1.5]}).kleid('toigo_fisherman_sweater', ['#5d7391'], lift=.10, falten=.05, mu={0: ['streifen', '#c9d3dd', 1.5]}); revers(f, '#5d7391', '#dfe5ea'); f.fertig(AUS + 'nele.glb')
+    f.kleid('toigo_wool_pants', ['#5d7391'], mu={0: ['streifen', '#c9d3dd', 1.5]}).kleid('toigo_fisherman_sweater', ['#5d7391'], lift=.10, falten=.05, mu={0: ['streifen', '#7f93ad', 1.5]}); revers(f, '#5d7391', '#93a6bf'); f.fertig(AUS + 'nele.glb')
 
 def teile2(V, T, *A):
     """Eine Loop-Unterteilung: Punkte glatt, uebrige Werte linear."""

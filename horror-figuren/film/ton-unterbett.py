@@ -15,7 +15,7 @@ def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = int(ein*SR), int(aus*SR); x[
 st = lambda n, t0, t1, ein=.01, aus=.05: rand(k(n)[int(t0*SR):int(t1*SR)], ein, aus)
 norm = lambda x: x/np.abs(x).max()
 def hall(x, d=.5, hell=2600, g=.2): r = np.random.default_rng(2).standard_normal(int(d*SR)); h = filt(r*np.exp(-np.arange(len(r))/SR*6.9/d), 160, hell); h /= np.sqrt((h**2).sum()); y = np.pad(x, (0, len(h))); return y + g*fftconvolve(y, h)[:len(y)]
-fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); EV = []
+fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); rg = np.zeros((N, 2)); EV = []
 def tr(t, x, g, name, pan=0., tempo=1., pruef=True): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if pruef else None
 def leg(z, t, x, g, pan=0.): i = int(t*SR); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 stoffe = [st('stoff', .85, 1.35, .06, .15), st('vorhang_2', .95, 1.5, .08, .2), st('stoff', 1.55, 2.0, .05, .15), st('vorhang_3', .60, 1.1, .05, .2), st('vorhang_4', .35, .85, .05, .2)]; stoffe = [norm(filt(x, 180, 5200)) for x in stoffe]
@@ -43,7 +43,7 @@ for x in L[1:]: f = np.linspace(0, 1, ub); br = np.concatenate([br[:-ub], br[-ub
 br = norm(np.resize(br, len(hk)) if len(br) < len(hk) else br[:len(hk)])*hk; fr = norm(k('freiton_1')[int(.5*SR):int(.5*SR) + len(hk)])*hk; TU = [t for t in ZT['t'] if t < TE - .2]; still0, still1 = schn(a('STILL')), a('E10')
 for t in TU:
     l = np.interp(t, [TU[0], a('E8'), a('E9'), still0, still0 + .1, a('E11'), TE], [.7, .8, .55, .8, 1.0, .9, 1.25]); n = int((TE - t)*SR)
-    leg(fx, t, filt(br, 70, 2600)[:n], .078*l, -.12); leg(fx, t, hall(filt(fr, 250, 1500), .5, 1500, .25)[:n], .036*l, .22); EV.append([round(t, 3), 'Klingelton und Surren'])
+    leg(rg, t, filt(br, 70, 2600)[:n], .078*l, -.12); leg(rg, t, hall(filt(fr, 250, 1500), .5, 1500, .25)[:n], .036*l, .22); EV.append([round(t, 3), 'Klingelton und Surren'])
 tr(schn(a('WEND')) + .30, stoffe[2], .10, 'Handy heben', -.1, pruef=False)
 # ---- Aufstehen, zwei Schritte im Stand, Knie
 t0 = schn(a('E9')); tr(t0 + .42, norm(filt(st('diele_knarrt', .78, 1.30, .01, .1), 90, 5000)), .30, 'Latten federn hoch', .1); leg(fx, t0 + .1, stoffe[1], .10)
@@ -70,7 +70,8 @@ for n, g in (('erz', 1.), ('fluestern', 1.25), ('jonas', 1.5)):
     if n == 'fluestern': x = filt(x, 90)
     sp += np.stack([x*np.sqrt((1 - PAN[n])/2), x*np.sqrt((1 + PAN[n])/2)], 1)*1.414*g
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .55*np.clip(h/.05, 0, 1)
-m = sp*.92 + fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m[int(TE*SR):int((TE + .24)*SR)] = 0; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'x'], open(B + '/ereignisse.json', 'w'))
-db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); H = fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None])
+m = sp*.92 + rg*(.1 + .9*duck[:, None]) + fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m[int(TE*SR):int((TE + .24)*SR)] = 0; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', (fx + rg)/max(1, np.abs(fx + rg).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'x'], open(B + '/ereignisse.json', 'w'))
+db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); H = rg*(.1 + .9*duck[:, None]) + fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None])
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(H[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w')))
+M = mus*(.4 + .6*duck[:, None]); print('Musik unter Stimme dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(M[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w') and z['a'] > TU[0]))
