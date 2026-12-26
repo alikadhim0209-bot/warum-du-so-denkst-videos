@@ -143,6 +143,25 @@ G('NEUER+.10', 'Tuer', K('tuer_zu', .3, .95), .14, -.3, bild=False); G('BLINZ+.4
 for i in range(3): G(D('WINKEND') + .12 + i*np.pi/6.0, 'Aermel winkt', stoff(.9), .05, .3, bild=False)
 # Schrecktoene: kurz und selten
 for t, g, q in (('E1+.02', .10, 1.), ('T10#3+.1', .12, 1.), ('D0-.1', .07, 1.), ('E23#8', .09, 1.), ('KLICK2+1.75', .09, .9), ('E33', .12, 1.), ('E34#13', .07, .9), ('E39', .20, .85), ('SCHLUEF+.95', .16, .8), ('BLINZ+.43', .14, .9)): weichG(t, K('schlag_tief', 0, 3.4, None, 900, ein=.002, aus=1.6, tempo=q), g, 0, 'gross')
+# ---------------------------------------------------------------- Radke hat eigene Laute (tiefer Atem, Schlucken, feuchte Falten); die sechs Wachen fluestern nur, wenn niemand spricht
+def laut_von(t, name, von, bis, laut, pan=0., ort=None, tempo=1., lo=45, hi=2600, ein=.25, aus=.5): weichG(t, K(name, von, bis, lo, hi, ein=ein, aus=aus, tempo=tempo), laut, pan, ort)
+for t, n, v, b, g, p, o, q in (('AUGENZU+.05', 2, 0, 1.0, .10, .1, None, .9), ('GEHT+.1', 1, 0, 1.3, .08, .2, None, .85), ('FUNKSTILL+1.3', 2, 0, 1.6, .075, -.3, None, .8), ('ABSTEIG+1.0', 2, 0, 1.0, .07, .5, 'vf', .8), ('KEGEL+.9', 1, 0, 1.5, .11, .3, 'vf', .8), ('SCHULTER+.0', 2, 0, .8, .09, .1, None, .9),
+    ('HOCKE+.5', 2, 0, 1.4, .10, .2, None, .8), ('FLACH-.05', 1, 0, .6, .10, .2, None, .8), ('KLAPP+.95', 2, 0, 1.0, .20, 0, 'gross', .7), ('TASCHEN+.0', 1, 0, 1.0, .20, 0, 'gross', .7), ('KOMMT+.5', 2, 0, 1.6, .13, .1, 'vf', .75), ('SCHLUEF+1.0', 2, 0, .8, .09, .1, 'vf', .8), ('NEUER+.15', 2, 0, .9, .07, .1, None, .9)): laut_von(t, f'atem_schacht_{n}', v, b, g, p, o, q)
+for t, n, g in (('AUGENZU+.10', 1, .10), ('KNOEPFE+.05', 2, .16), ('FEST+.2', 3, .22), ('BLINZ+.05', 1, .11), ('E35-.45', 2, .20)): laut_von(t, f'schluck_tief_{n}', .9, 2.1, g, 0, 'nah', 1., 45, 1800, .15, .3)
+for t, v, b, g, p in (('WINKT+.05', 5.6, 6.4, .035, .2), ('STREICH+.1', 2.6, 4.0, .045, -.2), ('SEGEL+.1', 7.2, 8.4, .045, -.2), ('TASCHEN+.1', 3.0, 3.8, .06, 0), ('FEST+.1', 5.4, 6.6, .06, 0), ('STEIG+.2', 2.6, 3.8, .035, 0)): laut_von(t, 'fluestern_3', v, b, g, p, None, 1., 250, 6000, .2, .4)
+# Tonis leiser Atem in den Pausen, Stuhl und Stoff bei jeder sichtbaren Bewegung
+tmp = np.zeros((N, 2)); atme(tmp, [[D(t), D(t) + .5, 'toni'] for t in ('FUNKSTILL+.35', 'SCHLUESSEL+.45', 'ETIKETT+.4', 'KNOPF+.5', 'ZEILE+.4', 'TUERZU+1.0', 'TUERZU+1.9', 'KLICK+.2', 'STREICH+.35', 'STREICH+1.2', 'SEGEL+.75', 'AUFSCH+.35', 'SCHULTER+.3', 'STUHL+.3', 'HOCKE+1.2', 'KNOEPFE+.5', 'NAHT+.15')], 'frau', .020, ordner=KD, saat=8); leg(fx, 0, tmp)
+G('E3+.45', 'Stuhl rueckt an den Tisch', K('stuhl_3', .45, 1.7, 70, 2400, aus=.2), .075, 0, bild=False); G('E9+.15', 'Stuhl knarrt', K('stuhl_1', .2, .9, 70, 2000, aus=.2), .035, 0, bild=False); G('E10#6+.35', 'reibt sich das Gesicht', stoff(.9), .06, .1, bild=False)
+for i, t in enumerate(('T6-.12', 'E8-.1', 'T12-.15', 'T14-.1', 'T15-.1', 'E16#5', 'T19-.12', 'E19-.1', 'E23#8+.2', 'T21-.05', 'E26#4', 'T22-.1', 'T23-.12', 'E31+.4', 'T24-.1', 'T25-.1', 'E37#12', 'E39+.4')): G(t, 'Jacke bewegt sich', stoff(.95 + .05*(i % 3)), .045, .08*(-1)**i, bild=False)
+# Raumklang je Ort, sehr leise und nur als Grund: Roehren im Wachraum, weiter Flur, Schrank. Vor jedem Schreck und in den Stillen reisst er ab
+def schleife(name, von, bis, lo, hi):
+    x = K(name, von, bis, lo, hi, ein=0, aus=0); u = int(1.0*SR); L_ = len(x) - u; w = np.sqrt(np.linspace(0, 1, u)); y = x[:L_].copy(); y[:u] = y[:u]*w + x[L_:]*w[::-1]; y = np.tile(y, N//L_ + 1)[:N]; return y/np.sqrt((y**2).mean())
+GRUND = {'wr': (schleife('neonroehre', 2.2, 7.5, 90, 2200), .0020), 'vf': (schleife('klinikflur_1', 1, 29, 60, 1100), .0024), 'sk': (schleife('klassentreffen_keller_raumton', 1, 29, 50, 900), .0027)}
+for o, (y, g) in GRUND.items():
+    h_ = np.zeros(N)
+    for i, q in enumerate(SZ):
+        if q[1] == o: h_[int(q[0]*SR):int((SZ[i + 1][0] if i + 1 < len(SZ) else DAUER)*SR)] = 1
+    n_ = int(.12*SR); h_ = oaconvolve(h_, np.hanning(n_)/np.hanning(n_).sum(), 'same'); fx += np.stack([y, np.roll(y, 900)], 1)*(h_*g)[:, None]
 # ---------------------------------------------------------------- Musik: erst ab Bild 5, sehr leise
 def stueck(name): x = lade(f'{ND}/{name}'); h = np.sqrt(np.convolve(x[::48]**2, np.hanning(2001)/1000, 'same') + 1e-6); return x*np.interp(np.arange(len(x)), np.arange(len(h))*48, .12/np.maximum(h, .02))   # Pegel ausgleichen
 DOP = stueck('Doppelg_nger__Dark__Unsettling_Horror_Music__Copyright_Safe.mp3'); JAGD = stueck('Horror_Chase_Music_-_Scary_Movie_Intense_Suspense_Instrumental_Royalty_Free.mp3'); STEIG = stueck('Suspense_Sound_Effect_-_Scary_Rising_Horror.mp3')
@@ -163,7 +182,7 @@ for i, t in enumerate(SCHRECK): z = t - RUHE[i]; musik(nah('herz_schneller_%d' %
 z = D('LEER4'); musik(nah('herz_schneller_1'), z - 14.6, z, .2, 1.0, 5, .1)
 sch = np.zeros((N, 2)); sk = lambda n: lade(f'{KD}/{n}.ogg')
 for i, t in enumerate(SCHRECK):
-    j = 1 + i % 2; kraft = (1.28, 1.16, 1.46, 1.25, 1.42)[i]; w = [sk(f'schreck_schlag_{j}'), sk(f'schrei_verzerrt_{j}'), sk(f'geigen_reissen_{j}'), sk(f'knochen_brechen_{j}')]
+    j = 1 + i % 2; kraft = (1.40, 1.20, 1.52, 1.25, 1.42)[i]; w = [sk(f'schreck_schlag_{j}'), sk(f'schrei_verzerrt_{j}'), sk(f'geigen_reissen_{j}'), sk(f'knochen_brechen_{j}')]
     w += [sk(f'schrei_verzerrt_{3 - j}'), sk(f'geigen_reissen_{3 - j}')]
     y = np.zeros((N, 2)); schlag(y, t, w, [kraft*g for g in (.8, 1., 1., .9, .7, .7)[:len(w)]]); a = int(t*SR); ab = (1.15, 1.15, 1.25, 1.1, 3.6)[i]; y *= np.interp(np.arange(N), [a, a + int(ab*.45*SR), a + int(ab*SR), N], [1, .7, 0, 0])[:, None]; sch += y   # vor dem naechsten Satz ausgeklungen
     stille(mus, t, RUHE[i], .12); stille(fx, t, RUHE[i], .12, .35 if i in (0, 4) else .10)   # davor nur ein leises Knarren oder Atem
