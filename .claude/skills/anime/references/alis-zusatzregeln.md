@@ -79,3 +79,11 @@ Ali: „Darf keine Standbilder geben. Allgemein, Regel für alle, keine Standbil
 
 - `ut: 'auto'` wählt die Lage nur im ersten Bild einer Untertitel-Gruppe. Wechselt die Kamera mitten in der Gruppe, kann die Schrift auf einem Gesicht landen. Prüfen mit `anime-aceleben01/werkzeug/pruefe_schrift_auf_gesicht.py`, beheben mit `utGruppe: { 'Text der Gruppe': 'unten' }` in der Szene.
 - Wird ein Film in Stücken gerendert: Bildpaare an jeder Nahtstelle ansehen.
+
+## 9. Erst „Ungeplant“, höchstens 3 Videos am Tag (26.12.2026)
+
+Ali: „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Das geht der Upload-Anleitung in Abschnitt 3 vor.
+
+- Fertige Videos nicht mit Termin einplanen, nur als „Nicht geplant“ melden oder als Entwurf in Metricool ablegen. Einen Termin bekommen sie erst nach Alis Erlaubnis. Was schon einen Termin hat, nicht anfassen.
+- Höchstens 3 Videos am Tag je Kanal; nur ein ganzes langes Video darf als viertes dazu.
+- **Teile bei One Piece klären:** Ali sagte am 26.12.2026 auch: „One Piece ist eine Ausnahme, der soll nicht Long Videos zu Short Videos machen.“ Am 25.12.2026 hatte er für Ace drei Teile bestellt (Abschnitt 3). Vor dem Schneiden eines neuen One-Piece-Films nachfragen, was gilt.
