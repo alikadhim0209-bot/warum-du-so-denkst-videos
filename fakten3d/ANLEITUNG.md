@@ -42,6 +42,7 @@ Der Film landet in `fertig/<id>.mp4`.
 - Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
 - **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
 - Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten.
+- **Nichts ohne Freigabe einplanen** (seit 26.12.2026, geht allem Älteren vor). Fertige Videos kommen in Metricool nur als Entwurf (`draft: true`) oder auf die Liste „Nicht geplant“ der Videozentrale. Einen Termin gibt es erst, wenn er für genau dieses Video erlaubt wurde. Was vorher schon geplant war, nicht anfassen.
 - **Höchstens 3 Videos am Tag je Kanal**, ein langes Video darf als viertes dazu (YouTube und TikTok zusammen zählen als eins, Entwürfe zählen nicht). 6 Stunden Abstand zwischen den Shorts, das letzte spätestens um 22 Uhr. Vor jedem Einplanen den Tag in Metricool ansehen, auch was schon online ist. Ist er voll, kommt der nächste freie Tag.
 
 ## Qualitätsregeln
