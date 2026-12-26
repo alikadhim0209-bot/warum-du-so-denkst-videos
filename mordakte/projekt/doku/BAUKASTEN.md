@@ -58,6 +58,7 @@ export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, O
 - 6 Stunden Abstand zwischen Shorts, das letzte spätestens um 22 Uhr.
 - **Nur Entwürfe:** Neue Videos in Metricool nur mit draft: true ablegen. Echter Termin erst, wenn Ali es für das Video klar erlaubt. Schon Geplantes nicht anfassen.
 - Lange Dokus nicht in Clips schneiden, nur eigene Shorts.
+- Fertig heißt: geprüft UND als Entwurf in Metricool (dann steht es bei Ali unter „Ungeplant“). Erst danach Ali „fertig“ melden. Neue Fassung eines geplanten Videos: ebenfalls Entwurf, mit Hinweis auf den alten Termin.
 
 ## Natürlich, logisch, guter Ton (nur neue Videos)
 **Vor jedem Bau `REGELN_NATUERLICH.md` ganz lesen** (Logik, Körper, Hände, Gesicht, Tempo, Welt, Sounds).
