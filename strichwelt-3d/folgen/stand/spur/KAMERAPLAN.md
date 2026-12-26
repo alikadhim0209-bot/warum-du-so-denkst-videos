@@ -1,0 +1,2 @@
+# Kameraplan spur (Zeiten der Ersatzstimme)
+1 (0-12.5) wechsel: eine Fahrt vor dem Wagen, rueber, zurueck, Oma mit Rollator. 2 (12.5-18.6) kind: Bus, Schild NR. 20. 3 (18.6-29.3) kopf: von oben herunter vor die Scheibe. 4 (29.3-34.1) wiese: Mitfahrt, Sprung ueber die Planke, Kuh. 5 (34.1-47.9) polizei: Gespraech, dann hinueber zum gelben Auto. 6 (47.9-59.6) ankunft: Heckendach, stiller Mann. 7 (59.6-Ende) wurst: zwei Schlangen, Kamera hinauf.

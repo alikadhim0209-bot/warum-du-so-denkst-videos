@@ -1,0 +1,85 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "slick",
+    "haarfarbe": "#c2622e",
+    "kleidung": "anzug",
+    "farbe": "#4a6be0",
+    "hose": "#33478f",
+    "innen": "#fff8ea",
+    "krawatte": "#ff4f3a",
+    "fliege": null,
+    "bart": null
+   },
+   "polizist": {
+    "farbe": "#4f7a4a",
+    "hose": "#30452e"
+   },
+   "dreh": 200,
+   "haar": 4
+  }
+ },
+ "saetze": [
+  {
+   "text": "Er wechselt die Spur, und in derselben Sekunde bleibt genau diese Spur stehen.",
+   "enno": "[excited] Er wechselt die Spur, und in DERSELBEN Sekunde bleibt genau DIESE Spur stehen!"
+  },
+  {
+   "text": "Drüben läuft es plötzlich. Also zieht er wieder rüber.",
+   "enno": "[amazed] DRÜBEN läuft es plötzlich. [determined] Also zieht er wieder RÜBER!"
+  },
+  {
+   "text": "Und wieder rollt alles an ihm vorbei. Sogar eine Oma mit Rollator.",
+   "enno": "[frustrated] Und WIEDER rollt alles an ihm vorbei. [laughs] Sogar eine OMA mit ROLLATOR!"
+  },
+  {
+   "text": "Beim zehnten Wechsel winkt ihm ein Kind aus dem Bus. Beim zwanzigsten hält es ein Schild hoch.",
+   "enno": "[amused] Beim ZEHNTEN Wechsel winkt ihm ein Kind aus dem Bus. [building excitement] Beim ZWANZIGSTEN hält es ein SCHILD hoch!"
+  },
+  {
+   "text": "Dabei sind beide Spuren gleich schnell.",
+   "enno": "[whispers] Dabei sind BEIDE Spuren GLEICH schnell."
+  },
+  {
+   "text": "Aber wen du überholst, den siehst du eine Sekunde. Wer dich überholt, den siehst du ewig. Und schon glaubst du, du stehst falsch.",
+   "enno": "[knowingly] Aber wen DU überholst, den siehst du EINE Sekunde. Wer DICH überholt, den siehst du EWIG. [dryly] Und schon glaubst du, DU stehst falsch."
+  },
+  {
+   "text": "Also nimmt er den Standstreifen. Dann die Wiese. Da überholt ihn eine Kuh.",
+   "enno": "[wild] Also nimmt er den STANDSTREIFEN! Dann die WIESE! [stunned] Da überholt ihn eine KUH."
+  },
+  {
+   "text": "Ein Polizist klopft an die Scheibe.",
+   "enno": "[suspenseful] Ein POLIZIST klopft an die Scheibe."
+  },
+  {
+   "text": "„Wohin so eilig?“ „In die schnellere Spur.“ „Welche ist das?“ „Immer die andere.“",
+   "enno": "[sternly] „Wohin so eilig?“ [breathless] „In die SCHNELLERE Spur!“ [confused] „Welche ist das?“ [desperate] „IMMER die ANDERE!“"
+  },
+  {
+   "text": "Neben ihm steht die ganze Zeit ein kleines gelbes Auto. Darin sitzt ein stiller Mann und isst ein Eis.",
+   "enno": "[calmly] Neben ihm steht die GANZE Zeit ein kleines gelbes Auto. [warmly] Darin sitzt ein stiller Mann und isst ein EIS."
+  },
+  {
+   "text": "Drei Stunden später kommt er an, klatschnass geschwitzt, mit einer halben Hecke auf dem Dach.",
+   "enno": "[exhausted] DREI Stunden später kommt er an, klatschnass geschwitzt, mit einer halben HECKE auf dem Dach."
+  },
+  {
+   "text": "Der stille Mann sitzt schon da. Mit Kaffee.",
+   "enno": "[surprised] Der stille Mann sitzt SCHON da. [amused] Mit KAFFEE."
+  },
+  {
+   "text": "„Wie haben Sie das geschafft?“ „Ich bin einfach stehen geblieben.“",
+   "enno": "[desperate] „WIE haben Sie das GESCHAFFT?“ [softly] „Ich bin einfach stehen geblieben.“"
+  },
+  {
+   "text": "Seitdem bleibt er in seiner Spur. Nur am Würstchenstand, da wechselt er noch die Schlange.",
+   "enno": "[relieved] Seitdem bleibt er in SEINER Spur. [mischievously] Nur am WÜRSTCHENSTAND, da wechselt er noch die SCHLANGE!"
+  }
+ ]
+}
