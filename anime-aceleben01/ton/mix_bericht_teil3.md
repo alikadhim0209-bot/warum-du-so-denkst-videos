@@ -10,7 +10,7 @@ Geschrieben von `werkzeug/mische_ton.py`. Nicht von Hand ändern, das Werkzeug �
 - Zum Anhören: `ton/mix_teil3_probe.mp3` (MP3, 192 kbit/s).
 - Stimme: ton/stimme.wav (ab Filmsekunde 0).
 - Töne: 106 Einträge im Plan für diesen Abschnitt, 105 gesetzt, 0 fehlen (0 Dateien), 0 entfallen, 1 laut Plan nur im langen Film.
-- Musik: mit `--ohne-musik` gemischt.
+- Musik Teil 3: **fehlt** (`ton/musik/teil3.wav` oder `.mp3`). Gemischt ohne Musik.
 - Szenengrenzen: BAUPLAN.md, Abschnitt 5 (Szenen) (40 Szenen).
 - Kurzteil: ohne die Übergangs-Töne, die nur im langen Film liegen.
 - Ende: Loop. Kein Ausklang, nur die Pflicht-Blende von 30 ms. Die Atmo schließt an Sekunde 0 an.
