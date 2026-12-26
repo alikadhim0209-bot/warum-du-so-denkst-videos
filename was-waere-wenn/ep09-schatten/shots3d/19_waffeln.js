@@ -55,7 +55,7 @@ module.exports = (S, T) => {
     du(k, { emo: 'determined', look: [.1, .7], pitch: .25, extra: { aermelhoch: 0 }, front: zieht, arms: eins ? { L: V, R: HINTEN } : { L: HINTEN, R: V } });
   }, { weg: [.6, 1, 'lin'], cam: [1130, 600, 1.2] });
   // 3 Finger spielen lassen
-  Z(2, 'FW.standnah', k => { uhr(k);
+  Z(2, 'FW.standnah', k => { // ohne grosse Uhr: DUs Haare im Eck
     const f = h => ({ L: [.4, -.02, h, .05, 'front', undefined, .7], R: [.4, -.02, h, .05, 'front', undefined, .7] }); becker(k, TISCH, -112, { talk: false, noblink: true, look: [.1, .7], pitch: .25, arms: H.BEIDE(.5, .7) }); tisch(k);
     du(k, { emo: 'smug', look: [-.35, .1], pitch: .05, arms: [[0, f('open')], [.35, f('grip')], [.6, f('open')], [.85, f('grip')], [1.1, f('open')]] });
   }, { weg: [.35, .6, 'lin'] });
