@@ -84,7 +84,7 @@ Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus
 | kurz 4, Gruppe 1 | ✅ Wenn der Regen über dir verstummt (`dachluke`), eingeplant am 26.12. nach dem Ja des Nutzers: Mi 6.1. 16 Uhr, id 486751205, TikTok, Instagram, YouTube, Commit c8697edac7bee1567ae37910bc25ed4db0903a46 | claude/kurz-dachluke |
 | kurz 5, gestartet 26.12. | ✅ Der Schacht hinter deinem Haus (`schacht`), eingeplant am 26.12. nach dem Ja des Nutzers: Mi 6.1. 22 Uhr, id 486751241, TikTok, Instagram, YouTube, Commit 892910df1ff96b303e05134f6b16769edfe292ad | claude/kurz-schacht |
 | kurz 6, gestartet 26.12. | 🎬 Dein Mann teilt seinen Standort (`standort`), fertig, geprüft und am 26.12. gezeigt, Commit 8283e763d29c2b633a81e40a6156ced2654f2239, ❓ Ja zum Einplanen fehlt (vorgesehen Do 7.1. 10 Uhr) | claude/kurz-standort |
-| kurz 7, 🔧 25672fc geprüft: Geschichte, Ton, Wesen gut; acht Stellen (Kopf durch Karton, Lippen, Rattenaugen, Weste hinten, blaue Schlieren, Handgelenk, Aufkleber, Lampenhand) werden ausgebessert | Menge: null (`menge`) | claude/kurz-menge |
+| kurz 7, gestartet 26.12. | 🔧 Menge: null (`menge`), 209408a geprüft: alle acht Punkte gut, aber der Mund geht beim Sprechen kaum auf (46, 35, 25, 62 s), wird ausgebessert | claude/kurz-menge |
 
 „An beiden Türen“ (`familienwort`) ist nicht dabei: zwei gleiche Personen an zwei Türen und ein geheimes Wort, das ähnelt stark der Reihe „Papa, warum siehst du so aus?“ (21. bis 23.12. online). Vor dem Bau entscheiden.
 
