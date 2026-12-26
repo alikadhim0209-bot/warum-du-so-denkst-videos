@@ -84,6 +84,7 @@ def treppe_bau():
 
 
 HAUSBLATT = []
+PFLANZE = []                                                       # steht hinter der offenen Tuer, ein Blatt stach durch
 
 
 def haustuer(winkel):
@@ -91,6 +92,8 @@ def haustuer(winkel):
     for o in HAUSBLATT:
         bpy.data.objects.remove(o)
     HAUSBLATT.clear()
+    for o in PFLANZE:
+        o.hide_render = winkel > 60
     b, m, m2 = HY1 - HY0 - .02, mat('#2c6076', .5, noise=.03), mat('#3f7f98', .5)
 
     def blatt():                                                   # Ebene x 0, Angel bei y 0, Blatt nach -y
@@ -99,9 +102,9 @@ def haustuer(winkel):
         g = mat('#d9eef8', .12, emit=.55)
         box(0, -b / 2, 1.08, .014, b - .34, .84, g, 0)
         for s in (-1, 1):
-            box(s * .03, -b / 2, 1.46, .016, b - .34, .045, m2, .005); box(s * .03, -b / 2, 1.08, .016, .045, .84, m2, .005)
-            for z0, z1, y0, y1 in ((1.04, 1.085, -b + .14, -.14), (1.915, 1.96, -b + .14, -.14), (1.04, 1.96, -b + .13, -b + .175), (1.04, 1.96, -.175, -.13)):
-                box(s * .03, (y0 + y1) / 2, z0, .018, y1 - y0, z1 - z0, m2, .005)
+            box(s * .03, -b / 2, 1.46, .016, b - .34, .045, m2, .005); box(s * .03, -b / 2, 1.08, .0184, .045, .84, m2, .005)   # Tiefen gestaffelt: gleiche Ebenen wurden bei geschlossener Tuer schwarz
+            for z0, z1, y0, y1, tf in ((1.04, 1.085, -b + .14, -.14, .0208), (1.915, 1.96, -b + .14, -.14, .0208), (1.04, 1.96, -b + .13, -b + .175, .0232), (1.04, 1.96, -.175, -.13, .0232)):
+                box(s * .03, (y0 + y1) / 2, z0, tf, y1 - y0, z1 - z0, m2, .005)
             for y0 in (-b + .1, -b / 2 + .04):
                 box(s * .028, y0 + (b / 2 - .14) / 2, .2, .016, b / 2 - .14, .62, m2, .007); box(s * .034, y0 + (b / 2 - .14) / 2, .25, .014, b / 2 - .24, .52, m, .006)
             br = mat(MESSING, .28, .7)
@@ -142,7 +145,7 @@ def ausstattung():
     for i in range(7):
         box(-2.9 + i * .13, B - .09, .14, .1, .08, .62, mat('#fbeed3', .5), .03)
     tube([(-2.98, B - .09, .2), (-2.02, B - .09, .2)], .02, mat('#fbeed3', .5)); tube([(-2.98, B - .09, .7), (-2.02, B - .09, .7)], .02, mat('#fbeed3', .5))
-    bau(lambda: plant(0, 0, .85, '#d9795c', '#5a9a80'), -3.72, .98)
+    PFLANZE.extend(bau(lambda: plant(0, 0, .85, '#d9795c', '#5a9a80'), -3.72, .98))
     cyl(-1.62, 1.0, 0, .1, .4, mat('#e8c98a', .5), r2=.12)
     for a, c in ((-6, '#d8432f'), (7, '#f2b63c')):
         cyl(-1.62 + a * .004, 1.0, .2, .033, .5, mat(c), rot=(0, a, 0), r2=.018); tube([(-1.62 + a * .009, 1.0, .68), (-1.62 + a * .011, 1.0, .82), (-1.58 + a * .013, 1.0, .86), (-1.55 + a * .012, 1.0, .81)], .011, '#8a4b2d')
