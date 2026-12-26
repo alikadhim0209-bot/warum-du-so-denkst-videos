@@ -12,7 +12,7 @@ const A = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, wz = (k, i, d 
 
 // ------------------------------------------------------------ Figuren, Haende, Wohnmobil, Wesen
 const [N, KR, h1, h2, w1, w2, w3, w4] = await Promise.all(['du', 'krueger', 'hand', 'handl', 'handl', 'handl', 'hand', 'hand'].map(lad));
-MU.lippenkante(N, '#ecc3a2', '#b0605c'); MU.lippenkante(KR, '#d9a486', '#a2625a'); MU.dunkel(N, .012, .032); MU.dunkel(KR, .14, .24);
+MU.lippenkante(N, '#ecc3a2', '#b0605c'); MU.lippenkante(KR, '#d9a486', '#a2625a'); MU.dunkel(N, 1.5, 2.3); MU.dunkel(KR, 3.6, 5.0);
 const hR = new Hand(h1), hL = new Hand(h2, true); for (const h of [hR, hL]) h.obj.scale.setScalar(1.02); const HAENDE = [hR, hL];
 const w = new Welt(), s = w.s; s.environment = umwelt; s.environmentIntensity = .6; w.nebel('#141c2b', 14, 60); s.fog.near = 12;
 const wm = O.wohnmobil(); s.add(wm); const platz = O.campingplatz(w); const lk = R.luke(); lk.position.set(0, DE, LZ); s.add(lk); const TR = R.trommler(16); TR.position.copy(lk.position); s.add(TR); const LF = R.langfinger(); LF.obj.position.copy(lk.position); s.add(LF.obj);
@@ -173,7 +173,7 @@ function tafel(t) { const u = t - T_ENDE, e = zw(u, .15, .5), a = zw(t, plan.dau
 const wo = (t) => { let i = 0; while (i + 1 < SCH.length && t >= SCH[i + 1][0] - 1e-6) i++; return i; };
 function bild(t) { leer(); const i = wo(t), [a, fn, o] = SCH[i], b = SCH[i + 1]?.[0] ?? plan.dauer; if (!fn) { G.globalAlpha = 1; G.fillStyle = '#000'; G.fillRect(0, 0, W, H); } else { fn(t, cl((t - a) / (b - a)), t - a); if (window.stumm) return i; zeichne(o.raum || s, t); } if (o.ab) { G.fillStyle = `rgba(0,0,0,${zw(t - a, ...o.ab)})`; G.fillRect(0, 0, W, H); } if (window.ohneSchrift) return i; if (o.tafel) tafel(t); if (o.uhr) uhr(o.uhr); unter(t, typeof o.sub === 'function' ? o.sub(t) : o.sub ?? 1600); return i; }
 window.bildAt = (nr) => bild(nr / plan.fps); window.jpg = () => document.getElementById('o').toDataURL('image/jpeg', .96).slice(23); window.schnitte = SCH.map((q) => q[0]); window.szenen = SCH.map((q) => [q[0], q[1] ? 'x' : 'schwarz']); window.masse = [W, H];
-window.spieler = { krueger: KP }; window.aufs = () => [N.auf, KR.auf]; window.geraetTief = (await import('/hoerer.js')).tief; window.probe = (nr) => bild(nr / plan.fps); window.T12 = [T1, T1E, T2, ZU, KL];
+window.spieler = { krueger: KP }; window.F_ = [N, KR]; window.aufs = () => [N.auf, KR.auf]; window.geraetTief = (await import('/hoerer.js')).tief; window.probe = (nr) => bild(nr / plan.fps); window.T12 = [T1, T1E, T2, ZU, KL];
 window.schau = async (x) => { leer(); if (x.t !== undefined) bild(x.t); else await eval('(async()=>{' + x.js + '})()'); return document.getElementById('o').toDataURL('image/jpeg', .92).split(',')[1]; };
 window.hoererLage = () => HO.visible ? { p: HO.getWorldPosition(v(0, 0, 0)), q: HO.getWorldQuaternion(new THREE.Quaternion()) } : null; window.leute = { krueger: [KR.obj, KP], du: [N.obj, null], hand: [hR.obj, null], tippt: [HDY, null] }; window.griffzeug = { THREE, h: hR };
 window.bereit = true;
