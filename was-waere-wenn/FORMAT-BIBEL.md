@@ -227,6 +227,7 @@ Gegner sind am besten Missverständnisse statt Bösewichte. Das erlaubt ein warm
 - Gefühl auflösen, dann 15–45 Sekunden Epilog.
 - Eine Nebenfigur kehrt zurück und beurteilt das Wunder mit banaler Logik.
 - Letzter Satz = Dialogzeile oder konkreter Gegenstand. Er wiederholt etwas aus dem ersten Drittel mit vertauschten Rollen.
+- Kein schwarzes Schlussbild, kein Ausblenden: Nach dem letzten Satz ist sofort Schluss (`NATUERLICH.md`, J).
 - Keine Moral, kein Abschied, kein Abo-Satz. Drei der 15 Videos sprechen ihre Lehre am Schluss aus; in den Analysen gilt das als Schwäche oder bestenfalls als unnötig.
 
 ---

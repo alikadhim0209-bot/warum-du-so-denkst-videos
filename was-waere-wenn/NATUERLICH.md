@@ -57,6 +57,12 @@ Fertige und geplante Videos (Folge 1 bis 4, die 26 Teile) bleiben, wie sie sind.
 25. Niemand läuft und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig.
 26. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
 
+## J. Ende (Ali, 26.12.: „Sag das allen Kanälen.")
+27. **Kein schwarzes Schlussbild.** Jedes Video, ob Folge, Teil oder Short, endet direkt nach dem letzten starken Moment, zum Beispiel der Auflösung oder dem letzten Satz des Epilogs. Kein Abspann, kein Ausblenden ins Schwarze.
+28. Die Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Dasselbe gilt für „GANZE FOLGE AUF YOUTUBE".
+29. Grund: Bei einem Horror-Short schauten kurz vor Schluss noch rund 60 % zu, beim schwarzen Bild mit der Frage nur noch etwa 20 %.
+30. Prüfen: `ffmpeg -sseof -10 -i VIDEO -vf blackdetect=d=0.1:pic_th=0.95 -an -f null -` darf nichts melden. Gilt für neue und laufende Arbeit; was online oder geplant ist, bleibt.
+
 ## So klappt es ohne Extra-Runden
 - Vor dem Bauen die Geschichte einmal auf Logik lesen: Warum passiert das? Was war davor? Fehlt ein Schritt?
 - Für jede Einstellung festhalten: Körper, Hände (was halten sie wie), Gesicht und Augen, was ist nach 3 Sekunden neu, welche Sounds.
