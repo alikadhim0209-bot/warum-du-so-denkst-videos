@@ -53,31 +53,61 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
-## Natürliche Bewegung (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
-Ziel: Alles sieht natürlich aus und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 bleiben, wie sie sind. Jeder Unterchat bekommt diesen Abschnitt.
+## Alles natürlich, logisch und hochwertig (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
+Ziel: Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 bleiben, wie sie sind. Jeder Unterchat bekommt diesen Abschnitt vollständig.
 
-1. **Skelett für jede Figur**, passend zum Körper: Ein Hund läuft wie ein Hund, eine Spinne wie eine Spinne. Gelenke beugen nur in die richtige Richtung. Beim Gehen, Rennen, Sitzen, Hinlegen, Greifen und Umdrehen gehen Hüfte, Schultern, Arme, Beine und Kopf mit.
-2. **Hände:** fünf Finger, richtige Seite, natürliche Haltung. Finger liegen um den Gegenstand herum, nie hindurch. Er hängt fest an der Hand und wird benutzt wie in echt: Taschenlampe am Griff mit Licht nach vorn, Handy mit dem Bildschirm zum Gesicht, Türklinke wirklich gedrückt.
-3. **Nichts geht durch etwas durch:** keine Möbel, Wände, Figuren, Kleidung, Haare oder Arme. Füße stehen fest auf dem Boden, sie schweben und rutschen nicht.
-4. **Mensch, kein Roboter:** Mimik, Blick und Gesten passen zum Satz. Neutral höchstens etwa 2 Sekunden. Wer zuhört, reagiert auch.
-   - Augen sehen etwas an, wandern in kleinen Sprüngen, blinzeln unregelmäßig. Erst die Augen, dann der Kopf, dann der Körper.
-   - Brauen, Lider, Wangen und Mund arbeiten zusammen.
-   - Atmen, Gewicht verlagern, Nebenbewegungen. Links und rechts nie genau gleich, nie alles im selben Moment oder Takt.
-5. **Mund passt zur Stimme:** Bei M, B und P sind die Lippen zu, bei O und U rund, bei A weit offen, bei F und W liegt die Unterlippe an den Zähnen. Die Lautzeiten kommen aus der fertigen Stimme, nicht aus der Lautstärke. In Pausen ist der Mund zu. Nur wer spricht, bewegt den Mund, beim Erzähler niemand.
-6. **Spätestens alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch. Das gilt auch innerhalb langer Fahrten.
-7. **Ganz flüssig:** weich an und aus, kein Ruckeln, Springen, Gleiten, kein Standbild. Hier 60 echte Bilder pro Sekunde.
-8. **Logisch und passend zum Skript.** Unnatürlich bewegt sich nur, was das Skript so verlangt.
-9. **Anschlüsse stimmen:** nach dem Schnitt gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Figuren sehen dorthin, wo ihr Gegenüber wirklich steht.
+**Logik**
+1. Alles hat einen Grund, den man sieht. Nichts passiert aus dem Nichts.
+2. Übertreibung ist als Stilmittel erlaubt, die Logik dahinter stimmt trotzdem.
+3. Handlungen ganz zeigen: hinlaufen, Klinke drücken, Tür öffnen, hinausrennen. Ein Schnitt darf die Kamera wechseln, aber keinen Schritt auslassen, den man vermisst.
+4. Anschlüsse stimmen: gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Blicke gehen dorthin, wo das Gegenüber steht.
+
+**Körper**
+5. Skelett für jede Figur, passend zum Körper, auch für Tiere. Gelenke beugen nur in die richtige Richtung. Gehen, Rennen, Sitzen, Hinlegen und Greifen bewegen den ganzen Körper.
+6. In Ruhe liegen Arme, Hände und Beine natürlich: auf dem Tisch, im Schoß, locker am Körper. Nie grundlos in der Luft.
+7. Nichts geht durch etwas durch, auch kein Arm durchs eigene Gesicht. Füße stehen fest, sie schweben und rutschen nicht. Niemand läuft und kein Auto fährt gegen eine Wand, außer es gehört zur Handlung; dann mit Aufprall, Reaktion, Schaden und Geräusch. Wege vorher planen, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig.
+8. Ganz flüssig: weich an und aus, kein Ruckeln, Springen, Gleiten, kein Standbild. Hier 60 echte Bilder pro Sekunde. Unnatürlich bewegt sich nur, was das Skript so verlangt.
+
+**Hände und Gegenstände**
+9. Fünf Finger, richtige Seite. Jeder Gegenstand wird wirklich angefasst, Finger liegen außen herum, nichts rutscht: Tasse am Henkel, Schlüssel zwischen Daumen und Zeigefinger, Taschenlampe am Griff mit Licht nach vorn, Handy mit dem Bildschirm zum Gesicht.
+   - **Stift:** vorn zwischen Daumen und Zeigefinger, ruht auf dem Mittelfinger, Ring- und kleiner Finger locker eingerollt. Er zeigt schräg nach hinten zur Schulter, Spitze nach unten.
+   - **Schreiben:** Handballen auf dem Tisch, Spitze auf dem Papier. Kleine Striche aus Fingern und Handgelenk, die Hand wandert die Zeile entlang, hebt zwischen Wörtern kurz ab und springt in die nächste Zeile. Die Schrift erscheint genau an der Spitze, im selben Tempo. Die andere Hand hält das Papier, der Blick folgt, dazu das Kratzen.
+   - **Tafel:** Arm gehoben, Kreide an der Tafel, die Bewegung kommt aus Arm und Schulter.
+10. Tränen, Schweiß, Blut, Wasser und Getränke sind flüssig: Sie entstehen, laufen nach unten, werden langsamer, tropfen und hören auf. Nie ein aufgeklebter Fleck. Beim Weinen werden erst die Augen feucht, dann löst sich eine Träne.
+
+**Gesicht und Gefühl**
+11. Gefühle sieht man in Gesicht und Körper zugleich. Sie bauen sich auf und klingen ab, sie springen nicht um.
+   - Angst: Brauen hoch und zusammen, Augen weit, Mund angespannt, Schultern hoch, weicht zurück, schneller Atem, Hände zittern.
+   - Wut: Brauen tief und zusammen, Augen schmal, Kiefer fest, Kopf nach vorn, Fäuste, harte Bewegungen.
+   - Freude: Wangen hoch, Fältchen an den Augen, offene Schultern, federnde Bewegungen.
+   - Trauer: Brauen innen hoch, Lider schwer, Mundwinkel unten, Schultern fallen, langsam, Atem stockt.
+12. Augen sehen etwas an und wandern in kleinen Sprüngen. Blinzeln unregelmäßig alle 2 bis 6 Sekunden, bei Angst öfter. Erst die Augen, dann der Kopf, dann der Körper.
+13. Gesicht und Gesten leben immer, auch beim Zuhören. Neutral höchstens etwa 2 Sekunden. Links und rechts nie genau gleich, nie alles im selben Takt.
+14. Mund passt zu jedem Wort: bei M, B, P Lippen zu, bei O und U rund, bei A weit offen, bei F und W Unterlippe an den Zähnen. Lautzeiten aus der fertigen Stimme, nicht aus der Lautstärke. In Pausen zu. Nur wer spricht, bewegt den Mund, beim Erzähler niemand.
+
+**Tempo und Welt**
+15. Spätestens alle 3 Sekunden etwas Neues: Kamera, Handlung, Reaktion, Gegenstand oder Ort. Auch in langen Fahrten, aber nicht hektisch.
+16. Hintergründe, Gebäude und Fahrzeuge sind sehr detailreich und schön, im Stil der Reihe: Gebrauchsspuren, passender Kleinkram, Vorder-, Mittel- und Hintergrund, Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Fahrzeuge haben Innenraum, spiegelnde Scheiben, Lichter, Kennzeichen, drehende und lenkende Räder und federn beim Bremsen. Figuren bleiben gut zu erkennen. Gute Orte und Fahrzeuge in `sets/` speichern und wiederverwenden.
+
+**Ton**
+17. Alles, was man sieht, hört man auch, genau auf dem Bild: Schritte, Türen, Stoff, Tassen, Atem, Stühle. Weinen, Lachen und Schmunzeln haben hörbare Laute. In jeder Szene der Klang des Raums. Die Stimme bleibt immer gut verständlich.
+18. Umgebung leicht im Hintergrund, sobald sie im Bild ist: Regen, Sturm, Wind, Autos mit Motor und Reifen, Züge mit Rädern auf Schienen. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen gedämpft.
+19. **Herzrasen:** Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach ruhiger. Andere Geräusche dabei leiser.
+20. **Nur ElevenLabs für alle Geräusche und jede Musik.** Nichts von Mixkit, Pixabay, YouTube, vidIQ oder anderen, keine selbst berechneten Töne. Für Musik Klangteppiche, Spannung, Klavier oder Rhythmus als Geräusch bis 30 Sekunden, nahtlos wiederholbar. Klingt das nicht gut genug, lieber nur Raumklang und Geräusche.
+21. Erst in der gemeinsamen Sammlung nachsehen (die Leitung holt die Dateien). Fehlt etwas, macht es die Leitung einmal gut, bei häufigen Lauten 2 bis 3 Varianten, speichert es in `audio/elevenlabs/geraeusche/` und meldet es an die Sammlung. Vorher das Guthaben ansehen, Stimmen gehen vor.
+22. Stimmen fließen: ganze Absätze am Stück aufnehmen, Satzzeichen wie gesprochen. Nie in ein Wort oder einen Atemzug schneiden, weich blenden, Pausen natürlich lassen, Tempo und Lautstärke gleich halten. Vor dem Bauen den ganzen Ton prüfen.
 
 **So klappt es ohne Extra-Runden**
-- Im Regieplan steht je Einstellung: Körper / Hände (was, wie gehalten) / Gesicht und Blick / Was ist nach 3 Sekunden neu?
+- Vor dem Bauen die Geschichte einmal nur auf Logik lesen: Warum passiert das? Was war davor? Fehlt ein Schritt?
+- Im Regieplan steht je Einstellung: Körper / Hände (was, wie gehalten) / Gesicht und Blick / Was ist nach 3 Sekunden neu? / Geräusche.
 - Gegenstände immer mit `hold` an die Hand, mit eigenem Griff je Gegenstand. Hände und Füße über Zielpunkte (IK). Gute Griffe, Gänge und Gesichter speichern und wiederverwenden.
-- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung, vor allem jeder Moment, in dem eine Hand etwas berührt. Zu schwierig? Einfacher planen, nicht später reparieren.
+- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Einfacher planen, nicht später reparieren.
 
 **Das kann die Engine noch nicht. Die Leitung baut es, bevor die Szenen von Folge 11 beginnen:**
 - `mouth()` in `engine/rig.js` öffnet den Mund nur nach Lautstärke. Es fehlen Mundformen je Laut und Lautzeiten in `timeline.json`.
-- `hand()` zeichnet je nach Haltung 3 oder 4 Finger statt 5. Es fehlen Griffe, bei denen die Finger vor und hinter dem Gegenstand liegen.
-- Skelette für Tiere, sobald eine Folge ein laufendes Tier braucht.
+- `hand()` zeichnet je nach Haltung 3 oder 4 Finger statt 5. Es fehlen Griffe mit Fingern vor und hinter dem Gegenstand, dazu Stift halten und Schreiben.
 - Blinzeln läuft je Figur in festem Takt und muss unregelmäßig werden.
+- Fließende Tränen und Tropfen, Skelette für Tiere und Fahrzeuge mit Federung, sobald eine Folge sie braucht.
+- Ton: 32 Geräusche aus `audio/sfx.py` und alle 11 Stücke aus `audio/musik.py` sind selbst berechnet und dürfen ab Folge 11 nicht mehr benutzt werden. Ersatz von ElevenLabs. Herzrasen und Umgebung mit Entfernung und Dämpfung fehlen im Mischer `engine/mix.py`.
 
 **Fragen an Ali** sind ohne Nachlesen verständlich: erst Kanal und Video, dann was zu entscheiden ist, dann was ohne Antwort passiert. Keine Fachwörter, zwei bis vier klare Antworten zur Auswahl, die Empfehlung dazu.

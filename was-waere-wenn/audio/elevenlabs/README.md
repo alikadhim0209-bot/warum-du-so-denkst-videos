@@ -34,3 +34,5 @@ Zeilen in Skript-Reihenfolge, getrennt durch ` [pause]` + Zeilenumbruch. Eine Fo
 
 Geräusche: Modell eleven_text_to_sound_v3, 8 Credits je Take. Kurz und laut beschreiben („Loud …, one short …“),
 Wörter wie „soft“ und „dry“ ergaben mehrmals fast stumme Dateien. Danach Pegel prüfen.
+
+**Ab Folge 11 nur noch ElevenLabs** für Geräusche und Musik, alles wird gespeichert. `audio/sfx.py` und `audio/musik.py` sind nur noch für die Folgen 1 bis 10 da (TEAM.md, Punkte 20 und 21).
