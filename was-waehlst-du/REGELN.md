@@ -60,3 +60,17 @@ SO KLAPPT ES OHNE EXTRA-RUNDEN
 - Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
 
 NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer Ali sagt es. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds.
+
+## Drei Ergänzungen von Ali, 26.12.2026, wörtlich
+Auftrag stift23 aus der Videozentrale: Stift und Schreiben, Welt und Hintergründe, Wände.
+
+Drei Ergänzungen von Ali zur großen Regel „alles natürlich“. Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige bleiben. Keine Rückmeldung an Ali nötig.
+
+1. Ali: „Die halten den Stift komisch. Und wenn die schreiben, ist das nicht richtig animiert.“
+Stift und Schreiben (Alis Beispiel, hier passieren viele Fehler): Der Stift liegt vorn zwischen Daumen und Zeigefinger und ruht auf dem Mittelfinger, Ring- und kleiner Finger sind locker eingerollt. Er zeigt schräg nach hinten zur Schulter, die Spitze nach unten. Beim Schreiben liegt der Handballen auf dem Tisch, die Spitze berührt das Papier. Finger und Handgelenk machen kleine Striche auf und ab, die Hand wandert dabei die Zeile entlang, hebt zwischen Wörtern kurz ab und springt am Ende in die nächste Zeile. Die Schrift erscheint genau an der Spitze, im selben Tempo. Die andere Hand hält das Papier, der Blick folgt dem Stift, dazu das Kratzen auf dem Papier. An der Tafel: Arm gehoben, Kreide an der Tafel, die Bewegung kommt aus Arm und Schulter.
+
+2. Ali: „Hintergründe, die Welt, Autos, Fahrzeuge, Umgebung, alles soll sehr detailreich sein und sehr schön aussehen.“
+Welt und Hintergründe: Hintergrund, Umgebung, Gebäude, Autos und andere Fahrzeuge sind sehr detailreich und sehen sehr schön aus, passend zum Stil des Kanals. Keine leeren Räume, keine glatten Klötze: echte Materialien mit Gebrauchsspuren, Kleinkram, der zum Ort passt, Tiefe aus Vorder-, Mittel- und Hintergrund, stimmungsvolles Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Fahrzeuge haben Innenraum, Scheiben mit Spiegelung, Lichter, Kennzeichen, drehende Räder, die lenken und auf der Straße stehen, und federn beim Bremsen. Figuren bleiben trotzdem gut zu erkennen. Gute Orte und Fahrzeuge speichern und wiederverwenden, dann kostet es nicht jedes Mal Zeit.
+
+3. Ali: „Niemand darf gegen eine Wand laufen, wenn es nicht zur Handlung passt. Oder ein Auto fährt gegen die Wand, das darf alles nicht sein. Außer es passt zur Handlung.“
+Niemand läuft gegen eine Wand und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
