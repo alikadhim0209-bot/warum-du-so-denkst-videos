@@ -129,7 +129,7 @@ G(e('schrank_rein'), K('stoff', 0, 1.6), .12); G(e('schrank_rein', 0, .6), K('vo
 _h = K('mensch-herzschlag_laut', 0, .62, hi=2600, ein=.01, aus=.16)
 def herz(a, b, g0, g1, bpm0, bpm1):   # echter Doppelschlag, wird lauter und schneller
     t = a
-    while t < b: q = (t - a)/(b - a); leg(hz, t, _h, g0 + (g1 - g0)*q); t += 60/(bpm0 + (bpm1 - bpm0)*q)
+    while t < b: q = (t - a)/(b - a); leg(hz, t, _h, 1.22*(g0 + (g1 - g0)*q)); t += 60/(bpm0 + (bpm1 - bpm0)*q)
 for h_ in ((49.5, 61.4, .10, .20, 70, 92), (61.8, 73.5, .20, .42, 92, 142), (74.9, 79.2, .34, .40, 150, 160), (79.7, 93.4, .38, .16, 138, 88), (93.8, 107, .16, .20, 88, 100), (107.4, 125, .34, .24, 118, 104), (125, 137, .22, .34, 104, 128), (137.1, 143.4, .34, .50, 128, 156), (143.6, 157.8, .40, .46, 150, 152), (159.9, 172.2, .44, .36, 146, 128), (172.6, 182.2, .38, .50, 134, 158), (186.9, 207.5, .34, .20, 132, 96), (208, 214.3, .22, .34, 96, 126), (215.2, 228, .40, .44, 140, 156), (244.4, 257, .18, .34, 100, 136), (258.2, 270.9, .36, .30, 146, 126), (271.8, 291, .36, .30, 146, 132), (291.6, 304, .32, .28, 140, 128), (311, 344, .20, .44, 88, 146), (345, 361, .44, .40, 146, 138), (361, 374, .38, .34, 150, 136), (416, 428, .16, .34, 100, 138), (453.7, 470, .22, .34, 104, 126), (470, 482, .34, .40, 126, 140), (498.6, 509.6, .30, .48, 128, 160), (514.6, 518.0, .34, .26, 118, 96), (529.6, 544.5, .30, .40, 130, 150)): herz(*h_)
 for a, von, g in ((-.4, .1, .05), (3.4, 2.9, .04), (6.6, 4.8, .045)): G(e('herz', 0, a), K('atem_frau', von, von + 1.1, 200, 4000, tempo=1.1), g, -.15, .3)
 for n, t in enumerate(alle('schritte_treppe_runter')): G(t, K('schritte_treppe', *((4.2, 4.6), (5.0, 5.4), (6.2, 6.7), (12.5, 12.95))[n % 4], hi=700, aus=.15), .20 - .02*n, -.2, 1.5, 'haus')
@@ -261,6 +261,12 @@ for q in [(za('e8') + 1, za('kind0') - .3, 'doppel', 122, -39, 3, .4), (e('foto'
           (za('e35'), e('springen', 0, -.1), 'unten', 22, -35, 1.5, .05), (e('springen'), e('aufprall'), 'jagd', 52, -29, .05, .04), (za('e45'), za('wesen8') + 3.2, 'horror', 0, -35, 1, 1), (e('doppel_rennt'), za('e48'), 'jagd', 64, -30, .1, .8), (za('e49'), za('cop11'), 'jagd', 84, -34, .3, 1.5), (za('e51'), e('dach_knall', 0, -.1), 'steigt', 52, -36, 2, .05),
           (e('schlingern'), e('deckenschuesse', 0, -.2), 'jagd', 104, -34, .3, .2), (za('e52') + 2.6, e('krallen'), 'steigt', 118, -36, 1, .03), (e('wesen_kommt'), za('e60'), 'doppel', 302, -39, 4, 2), (za('e61') + 1, za('e62') + 2, 'unten', 72, -38, 2, 2), (za('e63'), za('cop18'), 'doppel', 332, -38, 1.5, .3), (za('wesen15'), e('gas'), 'steigt', 66, -37, 2, .2),
           (za('e67'), za('notruf7') - .2, 'jagd', 112, -35, 2, 1), (za('e70') + 1, e('bremst2'), 'jagd', 128, -35, 1.5, .4), (za('mama5') + 1, za('cop31'), 'doppel', 402, -39, 3, 1), (e('bruecke_droehnt'), zb('cop32') + 1.5, 'horror', 40, -36, 1, 1.5), (e('kommt'), za('cop34'), 'jagd', 142, -34, .4, .5), (e('regt_sich'), za('e76') - .3, 'jagd', 30, -35, .1, .6), (e('klettert2'), e('faellt_fluss'), 'steigt', 100, -35, 1.5, .4), (za('mama9') - 1, D - .3, 'doppel', 560, -41, 2, 2.5)]: stueck(*q)
+# Klopfen an der Zimmertuer (genau auf den Stoessen im Bild), Kuehlschrank und Wohnung, Maentel im Schrank, Gewitter
+for n, t in enumerate(alle('klopft')): a = (.250, .500, .725, .975, 1.200, 1.450)[n]; G(t, K('faust_tuer_1', a + .012, a + .20, 60, 2600 if n % 2 else 3200, ein=.002, aus=.06), .46 if t < 90 else .30, 0, 1.1)
+flaeche(0, e('tuer_knall'), 'neonroehre', .020, 50, 900, .2, 1.0, .6); flaeche(0, e('tuer_knall'), 'alltag-amb_wohnung', .030, 80, 2500, .5, 1.0, .8)
+for n, a in enumerate(np.arange(e('schrank_rein') + 3.2, e('heraus_ruck') - 1.4, 3.7)): G(a + .5*np.sin(n*2.3), K(('alltag-stoff_jacke', 'stoff', 'alltag-stoff_jacke_2', 'alltag-stoff_wolle')[n % 4], .1, 1.2, 200, 3800, ein=.1, aus=.4), .075, .4*np.sin(n*1.7))
+G(e('hals', 0, .2), K('alltag-stoff_jacke_2', 0, 2.0, 150, 4200, ein=.2, aus=.6), .20, .15); G(e('hals', 0, 1.3), K('alltag-stoff_wolle', 0, 1.4, 150, 4200, ein=.1, aus=.5), .16, -.2)
+for n, t in enumerate(alle('blitze')): im_auto = 244 < t < 291 or 374 < t < 480; G(t + (.35, .8, .55, 1.0)[n % 4], K(('donner', 'effekt-donner', 'donner', 'raum-sturm')[n % 3], (0, .25, 2.0)[n % 3], (4.6, 3.0, 6.8)[n % 3], 35, 900 if im_auto else 2600, ein=.03, aus=1.4, tempo=(.9, .75, 1.0)[n % 3]), (.20, .16, .22)[n % 3]*(.7 if im_auto else 1), .5*np.sin(n*2.1))
 # ---------------------------------------------------------------- Mischung
 if os.environ.get('SPUREN'): [sf.write(f'{B}/bus_{n}.wav', x[::4].astype(F4), SR//4) for n, x in (('st', st), ('mus', mus), ('fx', fx), ('sum', sum_))]
 # Schreckmomente: davor fast still, dann mehrere Schichten genau auf dem Bild, der letzte am staerksten
@@ -278,7 +284,7 @@ def senke(x, ziel, tief):   # je Satz so weit absenken, dass die Stimme ziel dB 
         a, b = int(z['a']*SR), int(z['b']*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - ziel
         if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [z['a'] - .25, z['a'] - .02, z['b'], z['b'] + .4], [1, g, g, 1]))
     x *= hoch(gk)[:, None]
-senke(grund, 24, 14); senke(fx, 18, 16); senke(sum_, 16, 12); senke(hz, 11, 9); bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
+senke(grund, 24, 14); senke(fx, 18, 16); senke(sum_, 16, 12); senke(hz, 9, 7); bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 m = np.tanh(m*1.25)/1.25; n4 = int(.8*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m = m/max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sch[-n4:] *= np.linspace(1, 0, n4)[:, None]; sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([round(q[0], 3) for q in SCHRECK], open(B + '/schreck.json', 'w'))
 # ---------------------------------------------------------------- Pruefung

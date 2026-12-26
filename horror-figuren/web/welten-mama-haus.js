@@ -21,7 +21,7 @@
 import { Haus, THREE, S, V, PI, H, sin, cos, flaeche, stoff, seite, wand, zarge, kassetten, klinke, scharniere, steckdose, schalter, vorhang, kissen, decke, mantel, schuh, ladeDinge, leinwand, zufall, voll, korn, wolke, text, einmal } from './bauteile-mama-haus.js';
 export const OG = 2.8;
 await ladeDinge('ClassicNightstand_01 SchoolChair_01 alarm_clock_01 dirty_football rubber_duck_toy gamepad wall_clock hanging_picture_frame_01 hanging_picture_frame_02 jug_01 wooden_cutting_board food_apple_01 potted_plant_04 vintage_electric_kettle modern_ceiling_lamp_01 dining_chair_02 wooden_bowl_01 desk_lamp_arm_01 cardboard_box_01 metal_trash_can planter_box_01 street_lamp_01 garden_gnome garden_hose_wall_mounted_01 covered_car'.split(' '));
-const WEISS = () => S.lack('#e6e1d3', .4, 88), FRONT = () => S.lack('#7f9088', .42, 21), PLATTE = einmal(() => flaeche('wooden_floor_02', { gr: 1.6, rau: .55, farbe: '#d2b792' })), DIELE = einmal(() => flaeche('laminate_floor_02', { gr: 2.2, rau: .7, farbe: '#b08f6c' })), DECKE = einmal(() => S.wand('#cfc9ba', 12)), NUSS = () => S.holz('#7d5533', '#3c2614', .45);
+const WEISS = () => S.lack('#d3d9e0', .4, 88), FRONT = () => S.lack('#7f9088', .42, 21), PLATTE = einmal(() => flaeche('wooden_floor_02', { gr: 1.6, rau: .55, farbe: '#d2b792' })), DIELE = einmal(() => flaeche('laminate_floor_02', { gr: 2.2, rau: .7, farbe: '#b08f6c' })), DECKE = einmal(() => S.wand('#b9c2ce', 12)), NUSS = () => S.holz('#7d5533', '#3c2614', .45);
 const uvBoden = (n, x0, z0) => { const p = n.geometry.attributes.position, u = n.geometry.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) + x0, -p.getY(i) + z0); };
 
 // ---------------------------------------------------------------- Kinderzeichnungen und Bilder

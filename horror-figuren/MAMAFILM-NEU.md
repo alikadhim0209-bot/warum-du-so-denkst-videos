@@ -3,10 +3,11 @@
 Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und Ton neu, näher am Vorbild.
 
 ## Stand
-- [x] Neuer Kopf und langer Hals für das Wesen (`web/wesen-kopf.js`)
-- [x] Probeszenen 61–75, 137–143, 172–183 s fertig: `mama-probe.mp4` → wartet auf Freigabe vom zentralen Chat
-- [ ] Doppelwesen mit neuem Kopf (Versuch sieht gut aus), Licht in Garten, Wagen, Brücke kälter
-- [ ] Rest des Films, danach ganzer Film + drei Teile
+- [x] Neuer Kopf und langer Hals (`web/wesen-kopf.js`): roter Rachen, einzelne Zähne, Speichelfäden, Rinnsale, Falten, winzige Pupille folgt dem Kind, kein Blinzeln; Hals wächst aus der Haut (alter Halsansatz wird herausgeschnitten)
+- [x] Probe 1 (Commit 5c2aa6a) vom zentralen Chat geprüft, 9 Punkte zum Ändern; Probe 2 mit allen 9 Punkten: `mama-probe.mp4`, wartet auf Freigabe
+- [x] Kampf: Füße setzen nach, Hände greifen um den Hals, Tür wackelt (`beide` in `web/mama-teil1.js`, `nachsetzen` in `web/wesen-mama.js`)
+- [x] Küche, Zimmertür, Schrank, Garten, Wagen, Brücke, Feuer, Fluss überarbeitet (mehr Bewegung, Blitze, große Flammen, Polizisten davor)
+- [ ] Nach der Freigabe: ganzer Film, Durchsicht, drei Teile
 
 ## Befehle
 - Figuren bauen: `MH_DATA=<daten> python3 bau/mama.py falsch doppel`
@@ -20,4 +21,4 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 74,25 Kopf schießt vor · 159,2 springt aus dem Schrank · 215,02 Haustür · 271,74 Krallen im Dach · 518,6 regt sich im Feuer · 553,2 letzter Blick (der lauteste)
 
 ## Klänge
-Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt durch: drone_dunkel, spannung_teppich_1/2, geigen_steigen_1, musik-spannung_2. Neu dazu: mensch-herzschlag_laut, zombie_ruhig/_angriff, monster_bruellt, schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen. Klangdateien nie in dieses Repo.
+Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt durch: drone_dunkel, spannung_teppich_1/2, geigen_steigen_1, musik-spannung_2. Neu dazu: mensch-herzschlag_laut, zombie_ruhig/_angriff, monster_bruellt, schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen. Für Klopfen, Kühlschrank, Mäntel und Gewitter: faust_tuer_1, neonroehre (tief), alltag-amb_wohnung, alltag-stoff_jacke/_2, alltag-stoff_wolle, donner, effekt-donner, raum-sturm. Klangdateien nie in dieses Repo.

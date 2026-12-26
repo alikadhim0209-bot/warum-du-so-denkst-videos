@@ -64,7 +64,7 @@ function halskette(p, { lang = 0, ziel, k = 1, bogen = [0, 0, 0], roll = 0, max 
 }
 const F_ = (f, d, s) => ({ f, d, s });
 export const FINGER = { lang: F_([[6, 10, 8], [4, 12, 9], [6, 14, 10], [10, 18, 12]], [-10, 4], 9), klaue: F_([[-8, 44, 40], [-10, 46, 42], [-8, 46, 42], [-4, 44, 40]], [-14, 22], 10), boden: F_([[-6, 10, 4], [-8, 10, 4], [-6, 10, 4], [-2, 12, 6]], [-26, 6], 13), kante: F_([[58, 62, 34], [60, 64, 36], [62, 64, 36], [60, 62, 34]], [10, 20], 3), spitz: F_([[34, 34, 10], [38, 38, 14], [48, 50, 30], [54, 56, 34]], [26, 16], 0) };
-const zuck = (p, s, t, fi) => ({ ...fi, f: fi.f.map((x, i) => x.map((y, j) => y + 7 * ns(t * 1.7 + i * .6 + j * .2, p.s + (s === 'Left' ? 30 : 40) + i))) });   // Finger tasten einzeln
+const zuck = (p, s, t, fi) => ({ ...fi, f: fi.f.map((x, i) => x.map((y, j) => y + 8 * ns(t * 1.7 + i * .6 + j * .2, p.s + (s === 'Left' ? 30 : 40) + i) + (j ? 22 : 9) * Math.pow(Math.max(0, sin(t * 2.3 + i * 1.7 + p.s + (s === 'Left' ? 2 : 0))), 14))) });   // Finger tasten einzeln
 
 // ============================================================ Die Falsche
 // Zunge liegt beim Sprechen tiefer: der Mund der Wesen ist innen dunkel
@@ -88,7 +88,7 @@ class Falsch extends Spieler {
     else if (o.klettern) x = this.klettern(t, o, P, (h, b, m) => { hals = Math.max(hals, h); bogen = b; maul = Math.max(maul, m); k = 1; max = 120; });
     else if (o.weg && o.weg.gang === 'rennen') { w = weg({ an: .35, aus: .05, ...o.weg }); const s = w.s(t), q = w.pos(s); delete P.weg; P.ort = [q.x, q.y, w.grad(t)]; P.rumpf = o.rumpf || [[0, [16, 0, 0, 0, 0, 0]]]; k = Math.max(k, .8); }
     else if (o.weg && o.weg.gang === 'schleichen') { P.weg = { schritt: .50, breit: .9, ...o.weg }; P.rumpf = o.rumpf || [[0, [11, 0, 4, 0, -.035, 0]]]; k = Math.max(k, .85); }
-    super.koerper(t, P);
+    super.koerper(t, P); if (o.schritte && t > o.schritte.t0) this.nachsetzen(t, o.schritte);
     if (w) x = this.rennen(t, w, r); if (x?.nach) x.nach();
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
@@ -99,11 +99,16 @@ class Falsch extends Spieler {
     const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
     const l = p.lippen(t), zu = schluss(l, maul), m = (maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0)) * (1 - zu), alt = o.dazu;
     p.f = Object.create(f, { mimik: { value: (mm) => { mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); mm.ekel = o.ekel !== undefined ? wert(o.ekel, t) : ekelAus(m); mm.finger = o.finger !== undefined ? wert(o.finger, t) : fingerAus(m); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (q === 'press' ? mix(1 - cl(maul * 2), 1, zu) : 1 - cl(maul * 2)); f.mimik(mm); } } }); super.gesicht(t, { ...P, dazu: alt }); p.f = f;
-    { const e = wert(o.eng, t, cl(this.hals_ / .30)), ks = mix(1, .76, e); K.Head.scale.set(ks * mix(1, .90, e), ks, ks); f.obj.updateMatrixWorld(true); if (o.alt) this.lk.zeige(false); else this.lk.stelle({ t, maul: m, eng: e, blick: p.blickW, lid: wert(o.lid, t, this.lidschlag(t)), rutsch: wert(o.rutsch, t), boese: o.boese === undefined ? undefined : wert(o.boese, t), glut: o.glut, hell: o.hell, pupille: wert(o.pupille, t, 0), kiefer: wert(o.kiefer, t) }); }
+    { const e = wert(o.eng, t, cl(this.hals_ / .30)), ks = mix(1, .76, e); K.Head.scale.set(ks * mix(1, .90, e), ks, ks); f.obj.updateMatrixWorld(true); if (o.alt) this.lk.zeige(false); else this.lk.stelle({ t, maul: m, eng: e, blick: p.blickW, lid: wert(o.lid, t, 0), rutsch: wert(o.rutsch, t), boese: o.boese === undefined ? undefined : wert(o.boese, t), glut: o.glut, hell: o.hell, pupille: wert(o.pupille, t, .17), kiefer: wert(o.kiefer, t) }); }
     f.obj.updateMatrixWorld(true); return { ...r, kopf: p.kopfW, mund: p.mundP(), haende: ['Left', 'Right'].map((s) => pw(K[s + 'Hand'])), fuesse: ['Left', 'Right'].map((s) => pw(K[s + 'Foot'])), spieler: p };
   }
   // selten und langsam, beide Augen zusammen
   lidschlag(t) { const p = this.s * 3.1, T = 5.7, n = Math.floor((t + p) / T), a = (n + .3 + .5 * Math.abs(sin(n * 12.9))) * T - p; return zw(t, a, a + .10) * (1 - zw(t, a + .14, a + .30)); }
+  // Ringen: die Fuesse bleiben stehen und setzen einzeln nach, waehrend der Koerper sich ueber ihnen verschiebt. wo(t) = [x, z, Grad]
+  nachsetzen(t, { t0, takt = .56, wo, weit = .15 }) {
+    const p = this.p, an = zw(t, t0, t0 + .12), D = .20; p.f.obj.updateMatrixWorld(true);
+    for (const [sd, sg, off] of [['Left', 1, 0], ['Right', -1, .5]]) { const c = (t - t0) / takt - off, n = Math.floor(c), q = cl((c - n) * takt / D), k = weich(q), st = (m) => wo(Math.max(t0, t0 + (m + off + .55) * takt)), A = st(n - 1), B = st(n), g = A[2] + (((B[2] - A[2] + 540) % 360) - 180) * k, z = v(sg * (p.art.breit + .07), 0, sg * weit).applyAxisAngle(UP, g * G); z.x += mix(A[0], B[0], k); z.z += mix(A[1], B[1], k); const h = sin(PI * q); z.y = p.f.obj.position.y + p.w0[sd + 'Foot'].y + .07 * h; const jetzt = pw(p.k[sd + 'Foot']); p.kette(sd + 'UpLeg', sd + 'Leg', sd + 'Foot', jetzt.lerp(z, an), v(sg * .22, .1, 1).applyAxisAngle(UP, g * G)); p.fuss(sd, g + sg * 14, 16 * h + (sg < 0 ? 10 : 0)); }
+  }
   // Kleine Tritte auf der Stelle: jeder Fuss hebt ab, dreht, setzt auf; Gewicht geht vorher auf das andere Bein
   umtreten(t, u, d, dr) {
     const p = this.p, K = p.k, F = dr > 0 ? ['Left', 'Right'] : ['Right', 'Left'], n = Math.abs(dr) > 100 ? 4 : 2, W = n === 4 ? [.38, .62, .88, 1] : [.75, 1], a = u.t0 + d * .44, T = d * .52 / n, w = { Left: 0, Right: 0 }, h = { Left: 0, Right: 0 }; let last = 0;
