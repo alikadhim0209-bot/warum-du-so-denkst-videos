@@ -9,7 +9,7 @@ Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. L
 4. **Mappe:** sie schiebt mit flacher Hand, er führt den Deckel den ganzen Weg.
 5. **Foto einlegen:** der Deckel wird von ihrer Hand geführt.
 6. **Alle anderen Hände** nachgemessen und groß angesehen.
-7. **Flüssig:** größter Winkelsprung je Bild 18,8° (vorher 48,8°), 18 milde Stellen statt 72.
+7. **Flüssig:** größter Winkelsprung je Bild 18,8° (vorher 48,8°), 19 milde Stellen statt 72.
 8. **Neues Ende (1:29,7 bis 1:41,7):** Handy, Nachricht, sein Gesicht, drei Gesichter im Küchenfenster, Finger an der Tür. Danach die Schlusstafel, 2,5 s.
 9. **Haut:** Viktor hat müde Schatten, Bartschatten, Leberflecke und feine Linien. Clara bleibt makellos.
 
