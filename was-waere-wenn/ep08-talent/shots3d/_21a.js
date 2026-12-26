@@ -74,7 +74,7 @@ module.exports = (S, T) => {
   Z([10, 'rutschen'], 'RU.t_einst', k => rueck.hand(k), { off: .45, mood: 'pause', weg: RC.WEG, cam: [[0, 960, 600, 1.2], [1.4, 960, 600, 1.27]] });
 
   // ==================== Zeile 11: Referat an der Stange ====================
-  Z([11, 'Meter'], 'GO.n_edda', k => { eddaNah(k, { emo: [[0, 'deadpan']], look: [.6, 0] }, { emo: 'surprised', look: [-.6, 0] }); }, { cam: [900, 520, 1.1] });
+  Z([11, 'Meter'], 'GO.n_edda', k => { eddaNah(k, { emo: [[0, 'deadpan']], look: [.6, 0] }, { emo: 'surprised', look: [-.6, 0] }); }, { off: -.4, cam: [900, 520, 1.1] });
   Z([11, 'Da'], 'OB.t_kreis', k => { H.kreis(k, { rand: true }); rand(k); H.massband(k, [...KO, .02], [KO[0] + 2.4, KO[1], .02], { u: [[.05, 0], [.5, 1, 'out']], breit: .17 }); k.sfx('zip', .05, .35); }, { weg: [0, .5, 'lin'], cam: [1010, 540, 1.45] });
   Z([11, 'Da', 2], 'GO.n_edda', k => { const h = k.w('hab'); eddaNah(k, { emo: [[0, 'deadpan'], [k.we('Brandt') + .1, 'smug'], [h, 'deadpan']], look: [[0, .6, 0], [h - .1, -.1, .9]], pitch: [[0, 0], [h, .4]] }, { emo: [[0, 'surprised'], [.9, 'think']], look: [-.6, 0] }); });
   H.bild([11, 'zwölfmal'], k => { H.voll(k, 'e8_heft', { seite: 'zwoelf', u: [[0, .15], [Math.min(.8, k.d - .45), 1, 'lin']] }); [.1, .3, .5].forEach(t => k.sfx('tick', t, .25)); }, { grund: 'gelb', mood: 'pause', cam: [[0, 960, 540, 1], [1.4, 960, 540, 1.06]] });
