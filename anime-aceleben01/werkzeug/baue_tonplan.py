@@ -298,11 +298,13 @@ NAMEN = {
 114 kämpfen klingen_rufe_nah
 114 kämpfen koerper_ruestung_fallen
 115 weinst ketten_atem_stockend
+115 weinst mann_schluchzer
 116 leben ketten_spannen""",
 'I01': """117 Ruffy wisch_klinge
 117 Ruffy schlacht_fern
 117 Ketten schluessel_schloss
 117 Ketten ketten_fallen
+117 Ketten brueder_lachen
 118 Seite schritte_stein_schnell zwei_paar
 118 Seite feuerstoss
 118 Seite gummi_schnalzt
@@ -327,6 +329,7 @@ NAMEN = {
 'I04': """128 Und wisch_blinzeln
 128 Und wind_asche_still
 128 Antwort atemzuege_ruhig
+128 deine ruffy_schluchzt
 130 Lächeln stoff_sinkt_weich
 130 Lächeln glocke_fern""",
 'I05': """131 Zwei wirbel_feuer
@@ -563,6 +566,9 @@ TOENE = {
 'klingen_rufe_nah': ('Klingen klirren nah, Rufe von Kämpfern, ohne Wörter. Keine Schmerzschreie.', ['sword fight clash', 'swords clanging shouts', 'battle close combat']),
 'koerper_ruestung_fallen': ('Rüstungen und Körper fallen dumpf. Ohne Schmerzschreie.', ['armor fall thud', 'bodies collapse dirt', 'body fall armor']),
 'ketten_atem_stockend': ('Ketten klirren leise, ein junger Mann atmet stockend. Die Schlacht dahinter klingt dumpf wie durch Watte.', ['shaky breathing male', 'sobbing breath quiet', 'chain clink soft']),
+'mann_schluchzer': ('Ein junger Mann schluchzt einmal auf, danach ein Schniefen. Nah, trocken.', ['man sob short', 'choked sob', 'male sniffle']),
+'brueder_lachen': ('Zwei junge Männer lachen erleichtert und herzlich auf. Kurz, nah.', ['two men laugh short', 'relieved laughter', 'hearty laugh']),
+'ruffy_schluchzt': ('Ein junger Mann schluchzt leise, zitternder Atem, Schniefen. Nah.', ['young man sobbing quiet', 'crying sniffle male', 'shaky breath sob']),
 'schluessel_schloss': ('Ein Schlüssel dreht im Schloss, ein Klick.', ['key turn lock', 'unlock click metal', 'padlock open']),
 'ketten_fallen': ('Ketten fallen schwer auf Holz und rasseln aus. Der hellste Ketten-Ton im Film.', ['chains drop on wood', 'heavy chain fall', 'chains hit floor']),
 'schritte_stein_schnell': ('Schnelle Schritte auf Stein, nah. Rennen. Auch für zwei Läufer.', ['running footsteps stone', 'fast footsteps concrete', 'running on pavement']),

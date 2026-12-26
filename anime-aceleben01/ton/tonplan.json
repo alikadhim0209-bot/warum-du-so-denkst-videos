@@ -392,7 +392,7 @@
    "ort": "Marineford, Platz und Gerüst",
    "ein": "reissschwenk",
    "heikel": false,
-   "anzahl": 6
+   "anzahl": 7
   },
   {
    "szene": "I01",
@@ -402,7 +402,7 @@
    "ort": "Marineford, Gerüst, Platz und Bucht",
    "ein": "klinge",
    "heikel": false,
-   "anzahl": 8
+   "anzahl": 9
   },
   {
    "szene": "I02",
@@ -432,7 +432,7 @@
    "ort": "Marineford, Ruinen",
    "ein": "blinzeln",
    "heikel": true,
-   "anzahl": 5
+   "anzahl": 6
   },
   {
    "szene": "I05",
@@ -6278,6 +6278,28 @@
    "nr": 265,
    "teil": 3,
    "szene": "H04",
+   "satz": 115,
+   "wort": "weinst",
+   "vorkommen": 1,
+   "versatz_s": 0.5,
+   "sound_id": "mann_schluchzer",
+   "art": "ereignis",
+   "lautstaerke_db": -18.0,
+   "dauer_s": 1.6,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Ace schluchzt einmal auf",
+   "bemerkung": "Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 266,
+   "teil": 3,
+   "szene": "H04",
    "satz": 116,
    "wort": "leben",
    "vorkommen": 1,
@@ -6297,7 +6319,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 266,
+   "nr": 267,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6319,7 +6341,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 267,
+   "nr": 268,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6341,7 +6363,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 268,
+   "nr": 269,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6363,7 +6385,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 269,
+   "nr": 270,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6385,7 +6407,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 270,
+   "nr": 271,
+   "teil": 3,
+   "szene": "I01",
+   "satz": 117,
+   "wort": "Ketten",
+   "vorkommen": 1,
+   "versatz_s": 0.6,
+   "sound_id": "brueder_lachen",
+   "art": "ereignis",
+   "lautstaerke_db": -17.0,
+   "dauer_s": 1.5,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Ruffy und Ace lachen erleichtert auf",
+   "bemerkung": "Versatz +0,6 s. Alis Regel: Lachen hört man. ElevenLabs.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 272,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6407,7 +6451,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 271,
+   "nr": 273,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6429,7 +6473,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 272,
+   "nr": 274,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6451,7 +6495,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 273,
+   "nr": 275,
    "teil": 3,
    "szene": "I01",
    "satz": 119,
@@ -6473,7 +6517,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 274,
+   "nr": 276,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6495,7 +6539,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 275,
+   "nr": 277,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6517,7 +6561,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 276,
+   "nr": 278,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6539,7 +6583,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 277,
+   "nr": 279,
    "teil": 3,
    "szene": "I02",
    "satz": 121,
@@ -6561,7 +6605,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 278,
+   "nr": 280,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6583,7 +6627,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 279,
+   "nr": 281,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6605,7 +6649,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 280,
+   "nr": 282,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6627,7 +6671,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 281,
+   "nr": 283,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6649,7 +6693,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 282,
+   "nr": 284,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6671,7 +6715,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 283,
+   "nr": 285,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6693,7 +6737,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 284,
+   "nr": 286,
    "teil": 3,
    "szene": "I03",
    "satz": 124,
@@ -6715,7 +6759,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 285,
+   "nr": 287,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6737,7 +6781,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 286,
+   "nr": 288,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6759,7 +6803,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 287,
+   "nr": 289,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6781,7 +6825,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 288,
+   "nr": 290,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6803,7 +6847,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 289,
+   "nr": 291,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6825,7 +6869,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 290,
+   "nr": 292,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6847,7 +6891,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 291,
+   "nr": 293,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6869,7 +6913,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 292,
+   "nr": 294,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6891,7 +6935,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 293,
+   "nr": 295,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6913,7 +6957,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 294,
+   "nr": 296,
+   "teil": 3,
+   "szene": "I04",
+   "satz": 128,
+   "wort": "deine",
+   "vorkommen": 1,
+   "versatz_s": 0.5,
+   "sound_id": "ruffy_schluchzt",
+   "art": "ereignis",
+   "lautstaerke_db": -24.0,
+   "dauer_s": 3.0,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Ruffy schluchzt leise",
+   "bemerkung": "Versatz +0,5 s. Alis Regel: Weinen hört man. ElevenLabs.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 297,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -6935,7 +7001,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 295,
+   "nr": 298,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -6957,7 +7023,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 296,
+   "nr": 299,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -6979,7 +7045,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 297,
+   "nr": 300,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7001,7 +7067,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 298,
+   "nr": 301,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7023,7 +7089,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 299,
+   "nr": 302,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7045,7 +7111,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 300,
+   "nr": 303,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7067,7 +7133,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 301,
+   "nr": 304,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7089,7 +7155,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 302,
+   "nr": 305,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7111,7 +7177,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 303,
+   "nr": 306,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7133,7 +7199,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 304,
+   "nr": 307,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7155,7 +7221,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 305,
+   "nr": 308,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7177,7 +7243,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 306,
+   "nr": 309,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7199,7 +7265,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 307,
+   "nr": 310,
    "teil": 3,
    "szene": "I07",
    "satz": 133,

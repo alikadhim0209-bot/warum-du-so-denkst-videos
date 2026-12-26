@@ -6,10 +6,10 @@ Geschrieben von `werkzeug/mische_ton.py`. Nicht von Hand ändern, das Werkzeug �
 
 - **Alle Prüfungen bestanden.** Die Spur ist fertig.
 - Datei: `ton/mix_teil3.wav`, Sätze 89 bis 133, Bilder 8687 bis 12935 (4249 Bilder bei 30 Bildern je Sekunde), Länge 141.6333 s (2:21.63).
-- Prüfsumme (SHA-256): `6c21f2feee1d49fe9f3ef8fc6a2dbef46420bc6f8d511b84085574cdd2fbf25e`
+- Prüfsumme (SHA-256): `bae70fa941eb0d0b176771f1f90b77642022d2698cad147cfadaef5e25863942`
 - Zum Anhören: `ton/mix_teil3_probe.mp3` (MP3, 192 kbit/s).
 - Stimme: ton/stimme.wav (ab Filmsekunde 0).
-- Töne: 98 Einträge im Plan für diesen Abschnitt, 97 gesetzt, 0 fehlen (0 Dateien), 0 entfallen, 1 laut Plan nur im langen Film.
+- Töne: 101 Einträge im Plan für diesen Abschnitt, 100 gesetzt, 0 fehlen (0 Dateien), 0 entfallen, 1 laut Plan nur im langen Film.
 - Musik: mit `--ohne-musik` gemischt.
 - Szenengrenzen: BAUPLAN.md, Abschnitt 5 (Szenen) (40 Szenen).
 - Kurzteil: ohne die Übergangs-Töne, die nur im langen Film liegen.
@@ -132,49 +132,52 @@ Zeit = Beginn im Teil (hörbarer Anfang). Pegel = Abstand zur Stimme in dB, vor 
 | 262 | H04 | 114 | kämpfen | 1:18.77 | 368.335 | `klingen_rufe_nah` | figur | −16 | −22.4 dB | 2.27 s | nein |  |
 | 263 | H04 | 114 | kämpfen +0.60 s | 1:19.37 | 368.935 | `koerper_ruestung_fallen` | ereignis | −20 | −24.8 dB | 1.32 s | nein |  |
 | 264 | H04 | 115 | weinst | 1:22.05 | 371.615 | `ketten_atem_stockend` | figur | −22 | −29.0 dB | 2.20 s | nein |  |
-| 265 | H04 | 116 | leben | 1:24.77 | 374.335 | `ketten_spannen` | ereignis | −20 | −23.4 dB | 1.01 s | ja: klingt über die Szenengrenze aus |  |
-| 266 | I01 | 117 | Satzanfang −0.45 s | 1:25.23 | 374.795 | `wisch_klinge` | uebergang | −20 | −27.2 dB | 0.49 s | nein |  |
-| 267 | I01 | 117 | Satzanfang | 1:25.68 | 375.245 | `schlacht_fern` | atmo | −26 | −28.0 dB | 8.37 s | nein (Schleife) | Schleife: 8.3 s je Runde |
-| 268 | I01 | 117 | Ketten | 1:28.02 | 377.585 | `schluessel_schloss` | ereignis | −16 | −14.8 dB | 0.40 s | nein |  |
-| 269 | I01 | 117 | Ketten +0.40 s | 1:28.42 | 377.985 | `ketten_fallen` | ereignis | −12 | −15.3 dB | 1.32 s | ja: weicht dem nächsten Ton bei 1:29.34 |  |
-| 270 | I01 | 118 | Seite | 1:29.34 | 378.905 | `schritte_stein_schnell` | ereignis | −18 | −13.6 dB | 2.46 s | nein | Variante zwei_paar: zweites Paar 0,13 s später, etwas höher |
-| 271 | I01 | 118 | Seite +0.60 s | 1:29.94 | 379.505 | `feuerstoss` | ereignis | −14 | −21.0 dB | 1.10 s | ja: von 1.59 s auf 1.10 s |  |
-| 272 | I01 | 118 | Seite +1.00 s | 1:30.34 | 379.905 | `gummi_schnalzt` | ereignis | −16 | −18.2 dB | 1.10 s | ja: von 1.23 s auf 1.10 s |  |
-| 273 | I01 | 119 | Schiffe | 1:32.14 | 381.705 | `piraten_rufe_schiffe` | figur | −20 | −27.4 dB | 1.84 s | ja: klingt über die Szenengrenze aus |  |
-| 274 | I02 | 120 | Satzanfang −0.45 s | 1:33.20 | 382.765 | `wisch_flamme` | uebergang | −20 | −27.0 dB | 0.90 s | nein |  |
-| 275 | I02 | 120 | Satzanfang | 1:33.65 | 383.215 | `ruinen_glut_schlacht` | atmo | −27 | −30.9 dB | 8.90 s | nein (Schleife) | Schleife: 7.0 s je Runde |
-| 276 | I02 | 120 | Akainu | 1:34.54 | 384.105 | `magma_blubbert` | ereignis | −16 | −22.6 dB | 1.75 s | nein |  |
-| 277 | I02 | 121 | Versager | 1:37.90 | 387.465 | `schritte_stein_schnell` | ereignis | −20 | −13.5 dB | 1.10 s | ja: von 2.46 s auf 1.10 s |  |
-| 278 | I02 | 122 | stehen | 1:40.99 | 390.555 | `schritt_rutscht_kies` | ereignis | −16 | −18.4 dB | 0.42 s | nein |  |
-| 279 | I02 | 122 | stehen +0.40 s | 1:41.39 | 390.955 | `ruinen_glut` | ereignis | −28 | −32.7 dB | 1.16 s | ja: von 15.00 s auf 1.98 s, klingt über die Szenengrenze aus | Datei beginnt hart: 30 ms Blende im Ton |
-| 280 | I03 | 123 | Satzanfang −0.45 s | 1:41.70 | 391.265 | `wisch_sog` | uebergang | −24 | −30.2 dB | 0.57 s | nein | Variante als eigene Datei: wisch_sog__weich_kurz.wav |
-| 281 | I03 | 123 | Satzanfang | 1:42.15 | 391.715 | `ruinen_glut` | atmo | −28 | −32.1 dB | 8.14 s | nein (Schleife) |  |
-| 282 | I03 | 123 | Knie | 1:44.01 | 393.575 | `knie_schutt` | ereignis | −22 | −23.1 dB | 0.52 s | nein |  |
-| 283 | I03 | 123 | Zettel | 1:45.21 | 394.775 | `zettel_ton` | ereignis | −22 | −28.3 dB | 1.30 s | nein | Variante als eigene Datei: zettel_ton__bruechig.wav |
-| 284 | I03 | 124 | aus | 1:47.41 | 396.975 | `glut_schwillt_an` | ereignis | −16 | −21.2 dB | 1.24 s | nein |  |
-| 285 | I03 | 125 | dazwischen | 1:49.89 | 399.455 | `schlag_dumpf_wasser` | ereignis | −22 | −19.8 dB | 0.45 s | nein |  |
-| 286 | I03 | 125 | dazwischen | 1:49.89 | 399.455 | `wind_asche_still` | atmo | −32 | −36.5 dB | 8.34 s | nein (Schleife) | Schleife: 7.0 s je Runde |
-| 287 | I03 | 127 | fällst | 1:53.55 | 403.115 | `fuss_gibt_nach_schutt` | ereignis | −26 | −26.8 dB | 0.47 s | nein |  |
-| 288 | I03 | 127 | Arme | 1:54.59 | 404.155 | `stoff_an_stoff` | ereignis | −24 | −28.4 dB | 0.89 s | nein |  |
-| 289 | I03 | 127 | Zettel | 1:55.79 | 405.355 | `zettel_brennt` | ereignis | −22 | −18.7 dB | 1.02 s | nein |  |
-| 290 | I03 | 127 | Asche | 1:56.83 | 406.395 | `zettel_zerfaellt` | ereignis | −22 | −22.7 dB | 1.40 s | ja: klingt über die Szenengrenze aus |  |
-| 291 | I04 | 128 | Satzanfang −0.45 s | 1:57.38 | 406.945 | `wisch_blinzeln` | uebergang | −26 | −27.8 dB | 0.59 s | nein |  |
-| 292 | I04 | 128 | Satzanfang | 1:57.83 | 407.395 | `wind_asche_still` | atmo | −32 | −36.5 dB | 8.51 s | nein (Schleife) | Schleife: 7.0 s je Runde |
-| 293 | I04 | 128 | Antwort | 1:59.31 | 408.875 | `atemzuege_ruhig` | figur | −26 | −34.3 dB | 1.84 s | nein |  |
-| 294 | I04 | 130 | Lächeln | 2:04.87 | 414.435 | `stoff_sinkt_weich` | ereignis | −26 | −28.3 dB | 0.93 s | nein |  |
-| 295 | I04 | 130 | Lächeln +0.80 s | 2:05.67 | 415.235 | `glocke_fern` | ereignis | −24 | −31.9 dB | 0.67 s | ja: klingt über die Szenengrenze aus |  |
-| 296 | I05 | 131 | Satzanfang −0.45 s | 2:05.49 | 415.055 | `wirbel_feuer` | uebergang | −20 | −26.8 dB | 0.99 s | nein |  |
-| 297 | I05 | 131 | Satzanfang | 2:05.94 | 415.505 | `arena_publikum` | atmo | −28 | −29.6 dB | 5.78 s | nein (Schleife) |  |
-| 298 | I05 | 131 | Feuerfrucht | 2:08.30 | 417.865 | `frucht_biss` | ereignis | −18 | −19.5 dB | 0.56 s | nein |  |
-| 299 | I05 | 131 | lebt | 2:10.42 | 419.985 | `feuer_zuendet` | ereignis | −14 | −18.6 dB | 0.56 s | nein |  |
-| 300 | I05 | 131 | lebt +0.40 s | 2:10.82 | 420.385 | `publikum_braust_auf` | figur | −22 | −30.5 dB | 0.90 s | ja: klingt über die Szenengrenze aus |  |
-| 301 | I06 | 132 | Satzanfang −0.45 s | 2:10.87 | 420.435 | `wisch_wolke` | uebergang | −22 | −28.1 dB | 0.98 s | nein |  |
-| 302 | I06 | 132 | Satzanfang | 2:11.32 | 420.885 | `grab_wiese` | atmo | −27 | −29.9 dB | 5.32 s | nein (Schleife) |  |
-| 303 | I06 | 132 | leben | 2:12.62 | 422.185 | `windhauch_blaetter` | ereignis | −24 | −31.5 dB | 1.60 s | nein |  |
-| 304 | I06 | 132 | liebt | 2:15.58 | 425.145 | `schale_abstellen` | ereignis | −20 | −17.6 dB | 0.51 s | nein |  |
-| 305 | I07 | 133 | Satzanfang −0.45 s | 2:15.79 | 425.355 | `wisch_sog_keramik` | uebergang | −20 | −26.5 dB | 1.19 s | nein |  |
-| 306 | I07 | 133 | Satzanfang | 2:16.24 | 425.805 | `gasse_abend` | atmo | −27 | −22.8 dB | 5.39 s | nein (Schleife) | Loop: schließt an Sekunde 0 an |
-| 307 | I07 | 133 | Fremden | 2:19.34 | 428.905 | `stiefel_scharren_leder` | ereignis | −24 | −26.9 dB | 0.72 s | ja: von 0.79 s auf 0.72 s |  |
+| 265 | H04 | 115 | weinst +0.50 s | 1:22.55 | 372.115 | `mann_schluchzer` | ereignis | −18 | −6.9 dB | 1.41 s | nein |  |
+| 266 | H04 | 116 | leben | 1:24.77 | 374.335 | `ketten_spannen` | ereignis | −20 | −23.4 dB | 1.01 s | ja: klingt über die Szenengrenze aus |  |
+| 267 | I01 | 117 | Satzanfang −0.45 s | 1:25.23 | 374.795 | `wisch_klinge` | uebergang | −20 | −27.2 dB | 0.49 s | nein |  |
+| 268 | I01 | 117 | Satzanfang | 1:25.68 | 375.245 | `schlacht_fern` | atmo | −26 | −28.0 dB | 8.37 s | nein (Schleife) | Schleife: 8.3 s je Runde |
+| 269 | I01 | 117 | Ketten | 1:28.02 | 377.585 | `schluessel_schloss` | ereignis | −16 | −14.8 dB | 0.40 s | nein |  |
+| 270 | I01 | 117 | Ketten +0.40 s | 1:28.42 | 377.985 | `ketten_fallen` | ereignis | −12 | −15.3 dB | 1.32 s | ja: weicht dem nächsten Ton bei 1:29.34 |  |
+| 271 | I01 | 117 | Ketten +0.60 s | 1:28.62 | 378.185 | `brueder_lachen` | ereignis | −17 | −16.9 dB | 1.12 s | ja: weicht dem nächsten Ton bei 1:29.34 |  |
+| 272 | I01 | 118 | Seite | 1:29.34 | 378.905 | `schritte_stein_schnell` | ereignis | −18 | −13.6 dB | 2.46 s | nein | Variante zwei_paar: zweites Paar 0,13 s später, etwas höher |
+| 273 | I01 | 118 | Seite +0.60 s | 1:29.94 | 379.505 | `feuerstoss` | ereignis | −14 | −21.0 dB | 1.10 s | ja: von 1.59 s auf 1.10 s |  |
+| 274 | I01 | 118 | Seite +1.00 s | 1:30.34 | 379.905 | `gummi_schnalzt` | ereignis | −16 | −18.2 dB | 1.10 s | ja: von 1.23 s auf 1.10 s |  |
+| 275 | I01 | 119 | Schiffe | 1:32.14 | 381.705 | `piraten_rufe_schiffe` | figur | −20 | −27.4 dB | 1.84 s | ja: klingt über die Szenengrenze aus |  |
+| 276 | I02 | 120 | Satzanfang −0.45 s | 1:33.20 | 382.765 | `wisch_flamme` | uebergang | −20 | −27.0 dB | 0.90 s | nein |  |
+| 277 | I02 | 120 | Satzanfang | 1:33.65 | 383.215 | `ruinen_glut_schlacht` | atmo | −27 | −30.9 dB | 8.90 s | nein (Schleife) | Schleife: 7.0 s je Runde |
+| 278 | I02 | 120 | Akainu | 1:34.54 | 384.105 | `magma_blubbert` | ereignis | −16 | −22.6 dB | 1.75 s | nein |  |
+| 279 | I02 | 121 | Versager | 1:37.90 | 387.465 | `schritte_stein_schnell` | ereignis | −20 | −13.5 dB | 1.10 s | ja: von 2.46 s auf 1.10 s |  |
+| 280 | I02 | 122 | stehen | 1:40.99 | 390.555 | `schritt_rutscht_kies` | ereignis | −16 | −18.4 dB | 0.42 s | nein |  |
+| 281 | I02 | 122 | stehen +0.40 s | 1:41.39 | 390.955 | `ruinen_glut` | ereignis | −28 | −32.7 dB | 1.16 s | ja: von 15.00 s auf 1.98 s, klingt über die Szenengrenze aus | Datei beginnt hart: 30 ms Blende im Ton |
+| 282 | I03 | 123 | Satzanfang −0.45 s | 1:41.70 | 391.265 | `wisch_sog` | uebergang | −24 | −30.2 dB | 0.57 s | nein | Variante als eigene Datei: wisch_sog__weich_kurz.wav |
+| 283 | I03 | 123 | Satzanfang | 1:42.15 | 391.715 | `ruinen_glut` | atmo | −28 | −32.1 dB | 8.14 s | nein (Schleife) |  |
+| 284 | I03 | 123 | Knie | 1:44.01 | 393.575 | `knie_schutt` | ereignis | −22 | −23.1 dB | 0.52 s | nein |  |
+| 285 | I03 | 123 | Zettel | 1:45.21 | 394.775 | `zettel_ton` | ereignis | −22 | −28.3 dB | 1.30 s | nein | Variante als eigene Datei: zettel_ton__bruechig.wav |
+| 286 | I03 | 124 | aus | 1:47.41 | 396.975 | `glut_schwillt_an` | ereignis | −16 | −21.2 dB | 1.24 s | nein |  |
+| 287 | I03 | 125 | dazwischen | 1:49.89 | 399.455 | `schlag_dumpf_wasser` | ereignis | −22 | −19.8 dB | 0.45 s | nein |  |
+| 288 | I03 | 125 | dazwischen | 1:49.89 | 399.455 | `wind_asche_still` | atmo | −32 | −36.5 dB | 8.34 s | nein (Schleife) | Schleife: 7.0 s je Runde |
+| 289 | I03 | 127 | fällst | 1:53.55 | 403.115 | `fuss_gibt_nach_schutt` | ereignis | −26 | −26.8 dB | 0.47 s | nein |  |
+| 290 | I03 | 127 | Arme | 1:54.59 | 404.155 | `stoff_an_stoff` | ereignis | −24 | −28.4 dB | 0.89 s | nein |  |
+| 291 | I03 | 127 | Zettel | 1:55.79 | 405.355 | `zettel_brennt` | ereignis | −22 | −18.7 dB | 1.02 s | nein |  |
+| 292 | I03 | 127 | Asche | 1:56.83 | 406.395 | `zettel_zerfaellt` | ereignis | −22 | −22.7 dB | 1.40 s | ja: klingt über die Szenengrenze aus |  |
+| 293 | I04 | 128 | Satzanfang −0.45 s | 1:57.38 | 406.945 | `wisch_blinzeln` | uebergang | −26 | −27.8 dB | 0.59 s | nein |  |
+| 294 | I04 | 128 | Satzanfang | 1:57.83 | 407.395 | `wind_asche_still` | atmo | −32 | −36.5 dB | 8.51 s | nein (Schleife) | Schleife: 7.0 s je Runde |
+| 295 | I04 | 128 | Antwort | 1:59.31 | 408.875 | `atemzuege_ruhig` | figur | −26 | −34.3 dB | 1.84 s | nein |  |
+| 296 | I04 | 128 | deine +0.50 s | 2:00.37 | 409.935 | `ruffy_schluchzt` | ereignis | −24 | −12.4 dB | 2.90 s | nein |  |
+| 297 | I04 | 130 | Lächeln | 2:04.87 | 414.435 | `stoff_sinkt_weich` | ereignis | −26 | −28.3 dB | 0.93 s | nein |  |
+| 298 | I04 | 130 | Lächeln +0.80 s | 2:05.67 | 415.235 | `glocke_fern` | ereignis | −24 | −31.9 dB | 0.67 s | ja: klingt über die Szenengrenze aus |  |
+| 299 | I05 | 131 | Satzanfang −0.45 s | 2:05.49 | 415.055 | `wirbel_feuer` | uebergang | −20 | −26.8 dB | 0.99 s | nein |  |
+| 300 | I05 | 131 | Satzanfang | 2:05.94 | 415.505 | `arena_publikum` | atmo | −28 | −29.6 dB | 5.78 s | nein (Schleife) |  |
+| 301 | I05 | 131 | Feuerfrucht | 2:08.30 | 417.865 | `frucht_biss` | ereignis | −18 | −19.5 dB | 0.56 s | nein |  |
+| 302 | I05 | 131 | lebt | 2:10.42 | 419.985 | `feuer_zuendet` | ereignis | −14 | −18.6 dB | 0.56 s | nein |  |
+| 303 | I05 | 131 | lebt +0.40 s | 2:10.82 | 420.385 | `publikum_braust_auf` | figur | −22 | −30.5 dB | 0.90 s | ja: klingt über die Szenengrenze aus |  |
+| 304 | I06 | 132 | Satzanfang −0.45 s | 2:10.87 | 420.435 | `wisch_wolke` | uebergang | −22 | −28.1 dB | 0.98 s | nein |  |
+| 305 | I06 | 132 | Satzanfang | 2:11.32 | 420.885 | `grab_wiese` | atmo | −27 | −29.9 dB | 5.32 s | nein (Schleife) |  |
+| 306 | I06 | 132 | leben | 2:12.62 | 422.185 | `windhauch_blaetter` | ereignis | −24 | −31.5 dB | 1.60 s | nein |  |
+| 307 | I06 | 132 | liebt | 2:15.58 | 425.145 | `schale_abstellen` | ereignis | −20 | −17.6 dB | 0.51 s | nein |  |
+| 308 | I07 | 133 | Satzanfang −0.45 s | 2:15.79 | 425.355 | `wisch_sog_keramik` | uebergang | −20 | −26.5 dB | 1.19 s | nein |  |
+| 309 | I07 | 133 | Satzanfang | 2:16.24 | 425.805 | `gasse_abend` | atmo | −27 | −22.8 dB | 5.39 s | nein (Schleife) | Loop: schließt an Sekunde 0 an |
+| 310 | I07 | 133 | Fremden | 2:19.34 | 428.905 | `stiefel_scharren_leder` | ereignis | −24 | −26.9 dB | 0.72 s | ja: von 0.79 s auf 0.72 s |  |
 
 ## So wurde gemischt
 

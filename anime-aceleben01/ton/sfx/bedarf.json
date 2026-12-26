@@ -5096,6 +5096,29 @@
    ]
   },
   {
+   "sound_id": "mann_schluchzer",
+   "art": "ereignis",
+   "beschreibung_de": "Ein junger Mann schluchzt einmal auf, danach ein Schniefen. Nah, trocken.",
+   "suche_en": [
+    "man sob short",
+    "choked sob",
+    "male sniffle"
+   ],
+   "dauer_s": 1.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
    "sound_id": "schluessel_schloss",
    "art": "ereignis",
    "beschreibung_de": "Ein Schlüssel dreht im Schloss, ein Klick.",
@@ -5141,6 +5164,29 @@
    "lautstaerke_db_von_bis": [
     -12.0,
     -12.0
+   ]
+  },
+  {
+   "sound_id": "brueder_lachen",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei junge Männer lachen erleichtert und herzlich auf. Kurz, nah.",
+   "suche_en": [
+    "two men laugh short",
+    "relieved laughter",
+    "hearty laugh"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -17.0,
+    -17.0
    ]
   },
   {
@@ -5509,6 +5555,29 @@
    "lautstaerke_db_von_bis": [
     -26.0,
     -26.0
+   ]
+  },
+  {
+   "sound_id": "ruffy_schluchzt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein junger Mann schluchzt leise, zitternder Atem, Schniefen. Nah.",
+   "suche_en": [
+    "young man sobbing quiet",
+    "crying sniffle male",
+    "shaky breath sob"
+   ],
+   "dauer_s": 3.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
    ]
   },
   {
