@@ -4,13 +4,18 @@ H = os.path.dirname(os.path.abspath(__file__)); F = os.path.dirname(H); sys.path
 import inserts as N, props_regie as P
 from props_regie import *
 SL = 'die-vertauschte-akte'; I_ = lambda *a: P.rez(*[SL+'/'+q for q in a])
+def schild(t, w, h):
+    from PIL import ImageDraw; f = f"{G.R}/cache/gfx/akte_schild_{t.replace(' ', '_')}_{w}.png"; im = G.paper(w, h, (251, 250, 245), 3, .6); d = ImageDraw.Draw(im); q = 40
+    while d.textlength(t, font=G.F('kalam', q+8)) < w*.82 and q < h*.86: q += 8
+    d.text((w/2, h*.52), t, font=G.F('kalam', q), fill=(24, 40, 104), anchor='mm'); im.save(f); return f
 def mappe(S, name, yaw=-3, y=0., offen=True, x=0.):
     """manila folder, lying: back leaf with name tab, front leaf turned to the left when open"""
     b = MB(1); T = rz(yaw); m = p.pbr('mappe', '#d9b779', .75, bump=.25, bscale=700, var=.10); w, h = .235, .315; O = np.array((x, y, 0)); box = lambda c, s: b.box(O+T @ np.array(c), s, m, rot=T, bevel=.0004)
     box((0, 0, .0010), (w, h, .0016)); box((.062, h/2+.009, .0010), (.085, .022, .0016))
     if offen: box((-w-.004, 0, .0010), (w, h, .0016))
     else: box((0, -.004, .0060), (w, h-.008, .0016)); box((0, 0, .0034), (w-.02, h-.02, .0030))
-    if name: im = graphic('karte', text=name, w=1200, h=300, rand=False, farbe='#fbfaf5', marge=.05); p.plane_img(b, .074, .0185, .002, p.imgmat(im, 'reiter'), O+T @ np.array((.062, h/2+.009, .0024)), T @ rx(-90))
+    if name: p.plane_img(b, .074, .0185, .002, p.imgmat(schild(name, 1200, 300), 'karte'), O+T @ np.array((.062, h/2+.009, .0024)), T @ rx(-90))
+    if name and not offen: p.plane_img(b, .125, .052, .002, p.imgmat(schild(name, 1250, 520), 'karte'), O+T @ np.array((0, .070, .0074)), T @ rx(-90))
     b.obj('mappe', S.col); return T
 def bogen(text, wort=None, w=1240, h=1754):
     """typed form sheet: small head line, grey dummy lines, one big word"""
@@ -22,22 +27,26 @@ def bogen(text, wort=None, w=1240, h=1754):
         if y > h-160: break
         d.line([(110, y), (110+(w-220)*(.97, .91, .99, .62)[i % 4], y)], fill=(196, 199, 206), width=15); y += 62
     im.save(f); return f
-HOCH = lambda: bogen('Gutachten', (('hoch-', 300), ('begabt', 300))); SCHW = lambda: bogen('Gutachten  Emil', (('schwach', 250), ('Bitte nicht', 170), ('überfordern', 170)))
+HOCH = lambda: bogen('Gutachten', (('hoch-', 300), ('begabt', 300))); SCHW = lambda: bogen('Gutachten  Emil', (('schwach', 222), ('Bitte nicht', 170), ('überfordern', 170)))
+def heft(note):
+    from PIL import ImageDraw; f = f"{G.R}/cache/gfx/akte_heft{note}.png"; im = G.schulheft(text='Mathe\nEmil', size=235, lineatur='kariert', seed=2).copy()
+    G.handwrite(im, (640, 800), note, 'hand7', 560, (205, 30, 34), None, seed=9); G.pen_circle(im, (790, 1160), 290, 275, (205, 30, 34), 17, 9); im.save(f); return f
 @I_('s1', 's9', 's10')
 def _(S, d):
-    n = d['img'] and G.meta(d['img'])['data']['note']; img = graphic('schulheft', text='Mathe\nEmil', note=n, size=235, lineatur='kariert', seed=2); o = make('schulheft', img=img); lay(o, 0, 0, yaw=-3); import props_insert as I; I._deko(S, .145, .15); stift(.03, -.128, yaw=6, farbe='#b02a2a'); kam(S, (.074, .008, .004), .165, 62, 0, 85, .12)
+    o = make('schulheft', img=heft(G.meta(d['img'])['data']['note'])); lay(o, 0, 0, yaw=-3); import props_insert as I; I._deko(S, .145, .15); stift(.03, -.128, yaw=6, farbe='#b02a2a'); kam(S, (.074, .002, .004), .165, 62, 0, 85, .12)
 @I_('s2')
 def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, HOCH(), .200, d, yaw=-3, z=.0022, deko=False, breite=.245, fokus=(.5, .27), y=-.006, blur=.08)
 @I_('s13')
 def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, SCHW(), .200, d, yaw=-4, z=.0022, deko=False, breite=.236, fokus=(.5, .32), y=-.006, blur=.08)
 @I_('s15')
 def _(S, d):
-    im = graphic('brief', text='12 × (9 + 4)\n= ?', handschrift=True, form='hoch'); o = blatt(S, im, .19, d, yaw=-3, deko=False, breite=.225, fokus=(.5, .34), blur=.10); t = ecke(o, .60, .50); schreiben(S, (t.x, t.y, .0022), wer(S, d, 'ruth'))
+    from PIL import ImageDraw; import props_texte as X; f = f"{G.R}/cache/gfx/akte_aufgabe.png"; im = G.paper(1240, 1754, (250, 249, 244), 4, .8); X.hand_lines(im, ['9 × (8 + 5)', '= ?'], 120, 260, 'kalam', 215, (36, 56, 140), 1.35, 3, bold=1); im.save(f)
+    mappe(S, None); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .43, .415); schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth'))
 @I_('s18')
 def _(S, d):
     a = blatt(S, HOCH(), .125, d, yaw=2, x=-.069, kamera=False); b = blatt(S, SCHW(), .125, d, yaw=-3, x=.069, kamera=False); kam(S, (0, .022, .002), .280, 66, 0, 85, .08)
 @I_('s19')
-def _(S, d): mappe(S, 'Neu', offen=False); flach(S, (.030, -.030), wer(S, d, 'ruth'), z=.0068); kam(S, (.01, .035, .008), .285, 55, 0, 85, .10); import props_insert as I; I._deko(S, .20, .24)
+def _(S, d): mappe(S, 'Mia', offen=False); flach(S, (.030, -.045), wer(S, d, 'ruth'), z=.0068); kam(S, (.01, .035, .008), .285, 55, 0, 85, .10); import props_insert as I; I._deko(S, .20, .24)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); e = json.load(open(f'{H}/{SL}.json'))
     for s in e['shots']:
