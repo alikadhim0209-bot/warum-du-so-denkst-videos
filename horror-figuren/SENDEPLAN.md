@@ -80,9 +80,9 @@ Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus
 | lang, Gruppe 1 | Kamera neun (`nachtwache`) | claude/langfilm-nachtwache |
 | kurz 1, Gruppe 1 | Das vierte Date (`blinddate`) | claude/kurz-blinddate |
 | kurz 2, Gruppe 1 | 🎬 Die Besichtigung (`besichtigung`), fertig und am 26.12. gezeigt, Commit ccae397a10c7f40a9af3a81ab8eb67d5502e23f2, ❓ Ja zum Einplanen fehlt | claude/kurz-besichtigung |
-| kurz 3, Gruppe 1 | Er hat meine Schuhe (`unterbett`) | claude/kurz-unterbett |
+| kurz 3, Gruppe 1 | 🎬 Er hat meine Schuhe (`unterbett`), fertig und am 26.12. gezeigt, Commit 44b1e00620baf79e5987f31f050cedd6cc35e839, ❓ Ja zum Einplanen fehlt | claude/kurz-unterbett |
 | kurz 4, gestartet 26.12. | Wenn der Regen über dir verstummt (`dachluke`) | claude/kurz-dachluke |
-| kurz 5, Gruppe 2 | Der Schacht hinter deinem Haus (`schacht`) | claude/kurz-schacht |
+| kurz 5, gestartet 26.12. | Der Schacht hinter deinem Haus (`schacht`) | claude/kurz-schacht |
 | kurz 6, Gruppe 2 | Dein Mann teilt seinen Standort (`standort`) | claude/kurz-standort |
 | kurz 7, Gruppe 2 | Menge: null (`menge`) | claude/kurz-menge |
 
