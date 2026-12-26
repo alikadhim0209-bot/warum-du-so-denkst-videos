@@ -1,8 +1,5 @@
 # Folge 9 – Alles zum Hochladen
 
-## Vor dem Hochladen
-Die Kapitelzeiten stammen noch von den Platzhalterstimmen. Mit den echten Stimmen neu setzen.
-
 ## Titel
 **Favorit:** Was wäre, wenn dein SCHATTEN dir eine STUNDE voraus wäre?
 
@@ -30,28 +27,28 @@ Und dann ist Samstag, kurz vor zwei, und du guckst wieder nach unten.
 KAPITEL
 0:00 Ente: keine
 0:42 Zwei Wochen zu früh
-1:32 Ich bin keine Armlehne
-2:22 Vierzehn Kissen
-2:56 Wie viele Zähne hat ein Igel?
-3:41 Ofenhandschuhe fürs Klassenfoto
-4:14 Regen bei Sonnenschein
-4:50 Elf Euro vierzig fürs Rumstehen
-5:30 Monika muss man ausreden lassen
-6:23 Er isst schon Chips
-7:02 Der Prinz und die Frikadelle
-7:35 Vier Schatten
-8:19 Nur eine einzige Lampe
-8:51 Drei Euro, aus Holz
-9:24 Samstag, kurz vor zwei
-10:14 Kein Wölkchen
-10:35 Die Ente macht das Licht an
-11:23 Ein Fensterplatz wird frei
-11:42 Eine schwarze Waffel
-12:14 Kartoffel
-12:53 Zehn! Neun!
-14:33 Ein Auge auf
-16:08 Kampf mit einem Bären
-16:34 Es klopft ganz unten
+1:33 Ich bin keine Armlehne
+2:26 Vierzehn Kissen
+2:58 Wie viele Zähne hat ein Igel?
+3:44 Ofenhandschuhe fürs Klassenfoto
+4:19 Regen bei Sonnenschein
+4:56 Elf Euro vierzig fürs Rumstehen
+5:37 Monika muss man ausreden lassen
+6:31 Er isst schon Chips
+7:18 Der Prinz und die Frikadelle
+7:54 Vier Schatten
+8:41 Nur eine einzige Lampe
+9:15 Drei Euro, aus Holz
+9:51 Samstag, kurz vor zwei
+10:43 Kein Wölkchen
+11:05 Die Ente macht das Licht an
+11:51 Ein Fensterplatz wird frei
+12:10 Eine schwarze Waffel
+12:42 Kartoffel
+13:20 Zehn! Neun!
+15:03 Ein Auge auf
+16:41 Kampf mit einem Bären
+17:11 Es klopft ganz unten
 
 #waswärewenn #animation #schatten
 
