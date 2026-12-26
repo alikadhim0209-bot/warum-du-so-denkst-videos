@@ -256,7 +256,9 @@
      "line": "l3",
      "word": 0,
      "prompt": "parrot imitating a tired human sigh, small hoarse voice",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 1.13,
+     "gain": 1.6
     }
    ],
    "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen."
@@ -648,7 +650,9 @@
      "line": "l11",
      "word": 2,
      "prompt": "tired young man sighing deeply through the nose, close, sad",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 1.21,
+     "gain": 1.6
     }
    ],
    "note": "Jonas schaut weg und seufzt schwer.",
@@ -854,7 +858,8 @@
      "name": "seufzer_mann",
      "prompt": "tired young man sighing deeply through the nose, close, sad",
      "secs": 1.4,
-     "at": 0.0
+     "at": -0.17,
+     "gain": 1.5
     }
    ],
    "note": "Jonas allein im Dunkeln spricht zu seinem Vater.",
@@ -1165,7 +1170,9 @@
      "line": "l23",
      "word": 9,
      "prompt": "parrot imitating a tired human sigh, small hoarse voice",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 3.03,
+     "gain": 1.5
     }
    ],
    "note": "Dasselbe Bild wie am Anfang: der Käfig in der Nacht. Schleife."
