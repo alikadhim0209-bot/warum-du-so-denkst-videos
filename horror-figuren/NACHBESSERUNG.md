@@ -46,3 +46,7 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 
 **Er hat meine Schuhe: FERTIG** (365c057f, 17:22 Uhr): Hautton behoben, dem Nutzer gezeigt (erster Film mit neuem Schreckton, Hör-Urteil offen), im Sendeplan getauscht (Di 5.1., 16 Uhr, neue id 486965706).
 **Menge: null**: Nachbesserung am 26.12., 17:25 Uhr gestartet.
+
+## Stand 26.12., 17:35 Uhr
+**Dein Mann teilt seinen Standort** (63d45220 angesehen): Auto, Fahrt, Lenkrad, Kommissarin gut. Zurückgegeben: Hautton Karin/Kommissarin (läuft), Holger viel ekliger, Schreck 1:20 mit Kieferruck, Schluss mit Ruck nach hinten, Faust am Seil, Bäume am Seitenfenster, sichtbare Handstellen, Schlamm, Titelbilder. Einplanen nur nach Ja (Vorschlag Do 7.1., 10 Uhr).
+**Die Besichtigung**: Es gilt die Fassung mit vier Schlägen (Ton 4f6eb27a) plus Bild c9c8f761 plus Hautton 1:04 und 0:07, pinke Fläche 1:13.
