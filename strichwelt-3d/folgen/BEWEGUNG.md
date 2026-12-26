@@ -1,24 +1,9 @@
-# Regel 6: Natuerliche Bewegung (Ali, 26.12.2026)
-Gilt fuer jedes neue Video und geht aelteren Anleitungen vor. Auch jedem Unterchat geben. Quelle: zentrale/bewegung.md.
+# Regel 6 von Ali: natuerlich, logisch, hochwertig (erweiterte Fassung, 26.12.2026)
 
-**Ziel:** Alles sieht natürlich aus, und Ali sieht beim Anschauen keine Fehler. Nicht mit mehr Reparaturrunden: Es bleibt bei so vielen wie bisher. Es muss von Anfang an richtig gebaut werden.
-
-1. **Skelett für jede Figur.** Mensch, Tier und Monster bekommen ein eigenes Skelett, das zu ihrem Körper passt (ein Hund läuft wie ein Hund, eine Spinne wie eine Spinne). Gelenke beugen nur in die richtige Richtung. Gehen, Rennen, Sitzen, Hinlegen, Greifen und Umdrehen bewegen den ganzen Körper: Hüfte, Schultern, Arme, Beine und Kopf gehen mit.
-2. **Hände.** Fünf Finger, richtige Seite, natürliche Haltung. Jeder Gegenstand wird wirklich angefasst: Finger liegen außen herum, nie hindurch. Er hängt fest an der Hand und rutscht nicht. Er wird benutzt wie in echt: Taschenlampe am Griff und Licht nach vorn, Handy mit dem Bildschirm zum Gesicht, Türklinke wirklich gedrückt.
-3. **Nichts geht durch etwas durch.** Keine Figur läuft durch Möbel, Wände oder andere Figuren. Kleidung, Haare und Arme stecken nicht im Körper. Füße stehen fest auf dem Boden, sie schweben und rutschen nicht.
-4. **Wie ein echter Mensch, nicht wie ein Roboter.** Mimik, Blick und Gesten passen zu dem, was gerade gesagt wird oder passiert. Neutral ist kurz erlaubt, aber nicht länger als etwa 2 Sekunden. Wer zuhört, reagiert auch.
-   - Augen: Sie sehen etwas an, wandern in kleinen Sprüngen, blinzeln unregelmäßig. Erst gehen die Augen, dann der Kopf, dann der Körper. Kein starrer Blick.
-   - Gesicht: Augenbrauen, Lider, Wangen und Mund arbeiten zusammen, nicht nur der Mund.
-   - Körper: Atmen, Gewicht verlagern, kleine Nebenbewegungen. Links und rechts nie genau gleich, nie alles im selben Moment und nie im selben Takt.
-5. **Mund passt zur Stimme.** Bei jedem Wort formt der Mund genau diese Laute: bei M, B und P sind die Lippen zu, bei O und U rund, bei A weit offen, bei F und W liegt die Unterlippe an den Zähnen. Dafür die Zeiten der Laute aus der fertigen Stimme nehmen, nicht einfach auf und zu nach Lautstärke. In Pausen ist der Mund zu. Nur wer spricht, bewegt den Mund, beim Erzähler aus dem Off niemand.
-6. **Alle 3 Sekunden passiert etwas Neues.** Spätestens dann: neue Kamera, neue Handlung, neue Reaktion, neuer Gegenstand oder neuer Ort. Es muss zur Geschichte passen und darf nicht hektisch wirken.
-7. **100 % flüssig.** Jede Bewegung läuft weich an und aus. Kein Ruckeln, kein Springen, kein Gleiten, keine Standbilder, mindestens 30 echte Bilder pro Sekunde.
-8. **Logisch und passend zum Skript.** Unnatürliche Bewegungen nur, wenn das Skript sie verlangt (etwa ein verdrehtes Monster). Stickman darf weiter übertreiben, das ist gut und bleibt so. Auch dort bleiben Hände, Gegenstände und Flüssigkeit richtig.
-9. **Anschlüsse stimmen.** Nach einem Schnitt: gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Figuren sehen dorthin, wo ihr Gegenüber wirklich steht.
-
-## So klappt es ohne Extra-Runden
-- Schon beim Schreiben für jede Einstellung festhalten: Was tut der Körper? Was tun die Hände, und was halten sie wie? Was zeigt das Gesicht, wohin gehen die Augen? Was ist nach 3 Sekunden neu?
-- Gegenstände fest mit dem Handknochen verbinden, mit eigenem Griff je Gegenstand. Hände und Füße über Zielpunkte steuern (IK). Gute Griffe, Gänge und Gesichter speichern und wiederverwenden.
-- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem jeden Moment, in dem eine Hand etwas berührt. Zu schwierig? Dann die Einstellung einfacher planen, statt sie später zu reparieren.
-
-**Nicht anfassen:** Fertige und schon geplante Videos bleiben, wie sie sind. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen gelten nur Punkt 6, 7 und 8.
+WICHTIGE REGEL VON ALI' in o and 'cross-session-message>' in o: T=o
+elif isinstance(o,dict): [lauf(v) for v in o.values()]
+elif isinstance(o,list): [lauf(v) for v in o]
+for z in open('/root/.claude/projects/-home-user-warum-du-so-denkst-videos/cd351835-a6f5-581f-a012-87ac75fa6935.jsonl'):
+try: lauf(json.loads(z))
+except ValueError: pass
+t=T[T.index('    WICHTIGE REGEL VON ALI'):T.index('
