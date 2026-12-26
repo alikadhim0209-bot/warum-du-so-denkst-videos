@@ -25,7 +25,7 @@
 //   Masse: aufrecht 2,7 m, auf allen vieren Ruecken rund 1,6 m, Laenge rund 1,9 m. Ursprung (ort) liegt zwischen Haenden und Fuessen am Boden.
 // Rueckgabe: { kopf, kopf2, mund, haende, fuesse, tempo, auftritt }  (Welt; auftritt = Zahl der Bodenkontakte bisher, fuer Geraeusche)
 import * as M from '/maschine.js'; import * as THREE from 'three';
-import { Spieler, v, ns, cl, zug, spur, mix, weich } from './bewegung.js';
+import { Spieler, v, ns, cl, zug, spur, mix, weich } from './bewegung.js'; import { LangKopf } from '/wesen-kopf.js';
 const V3 = THREE.Vector3, Q = THREE.Quaternion, E3 = THREE.Euler, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, UP = new V3(0, 1, 0);
 const zw = (t, a, b) => weich((t - a) / (b - a)), eq = (x, y, z) => new Q().setFromEuler(new E3(x * G, y * G, z * G, 'YXZ')), qw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldQuaternion(new Q()); }, pw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldPosition(new V3()); };
 const lerpA = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k), istSpur = (x) => Array.isArray(x) && Array.isArray(x[0]);
@@ -75,7 +75,7 @@ const schluss = (l, maul) => (l ? cl(l.press * l.laut / .62) * (1 - weich((maul 
 const ekelAus = (m) => weich((m - .22) / .5), fingerAus = (m) => weich((m - .62) / .33);
 class Falsch extends Spieler {
   gebiss(k, m) { super.gebiss(k, m); zungeTief(this, k); }
-  constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; this.obj = f.obj; }
+  constructor(f, reden, art = {}) { super(f, { tempo: 1.25, atem: .16, blinzeln: 14, unruhe: .45, nick: .5, kopf: .5, breit: .10, ...art }, reden); this.p = this; this.obj = f.obj; this.lk = new LangKopf(f, { knochen: f.knochen, netze: f.netze, ruhe: this.ruhe, saat: art.saat || 0 }); }
   arme(t, L0, R0) { const p = this, x = this.lage_, eigen = (K) => K && !(K.length === 1 && K[0][1] === 'haengen'), h = (s, sg) => (tt) => { const a = pw(p.k[s + 'Arm']), y = p.f.obj.rotation.y, R = (...q) => v(...q).applyAxisAngle(UP, y), L = p.ruhe[s + 'ForeArm'].length() + p.ruhe[s + 'Hand'].length(), g = p.gang ? p.gang.arm * -sg * .28 : 0, w = g + .05 * ns(tt * .5, p.s + sg); return { p: a.add(R(sg * .07, -cos(w) * L * .972, sin(w) * L + .06)), F: R(-sg * .04, -1, .20 + w * .6), N: R(-sg, -.1, -.35), pol: R(sg * .5, 0, -1), fi: zuck(p, s, tt, FINGER.lang) }; };
     super.arme(t, eigen(L0) ? L0 : [[0, x?.L || h('Left', 1)]], eigen(R0) ? R0 : [[0, x?.R || h('Right', -1)]]); }
   wesen(t, o) { this.koerper(t, o); this.arme(t, o.arme?.L, o.arme?.R); return this.gesicht(t); }
@@ -93,14 +93,17 @@ class Falsch extends Spieler {
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
     const zitt = o.zittern ? (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern) : 0, kipp = o.neig && k ? wert(o.neig, t) : 0; this.lage_ = x;
-    halskette(p, { lang: hals * .60, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + kipp + 5 * ns(t * .23, p.s) * k, max, wellen: 1.6 + 5 * hals + zitt * 2, t }); if (ziel) p.blickW = ziel; this.g_ = { o, P, maul, r };
+    this.hals_ = hals; halskette(p, { lang: hals * .95, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + kipp + 5 * ns(t * .23, p.s) * k, max, wellen: 1.6 + 5 * hals + zitt * 2, t }); if (ziel) p.blickW = ziel; this.g_ = { o, P, maul, r };
   }
   gesicht(t) {
     const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
     const l = p.lippen(t), zu = schluss(l, maul), m = (maul + (l ? .22 * l.laut * l.kiefer * (maul > .05 ? 1 : .35) : 0) + (maul > .1 ? .035 * ns(t * 2.1, p.s) : 0)) * (1 - zu), alt = o.dazu;
     p.f = Object.create(f, { mimik: { value: (mm) => { mm.maul = cl(m); mm.rutsch = wert(o.rutsch, t); mm.ekel = o.ekel !== undefined ? wert(o.ekel, t) : ekelAus(m); mm.finger = o.finger !== undefined ? wert(o.finger, t) : fingerAus(m); if (maul > .15) for (const q of ['kiefer', 'spalt', 'press', 'spitz']) mm[q] = (mm[q] || 0) * (q === 'press' ? mix(1 - cl(maul * 2), 1, zu) : 1 - cl(maul * 2)); f.mimik(mm); } } }); super.gesicht(t, { ...P, dazu: alt }); p.f = f;
+    { const e = wert(o.eng, t, cl(this.hals_ / .30)), ks = mix(1, .76, e); K.Head.scale.set(ks * mix(1, .90, e), ks, ks); f.obj.updateMatrixWorld(true); if (o.alt) this.lk.zeige(false); else this.lk.stelle({ t, maul: m, eng: e, blick: p.blickW, lid: wert(o.lid, t, this.lidschlag(t)), rutsch: wert(o.rutsch, t), boese: o.boese === undefined ? undefined : wert(o.boese, t), glut: o.glut, hell: o.hell, pupille: wert(o.pupille, t, 0), kiefer: wert(o.kiefer, t) }); }
     f.obj.updateMatrixWorld(true); return { ...r, kopf: p.kopfW, mund: p.mundP(), haende: ['Left', 'Right'].map((s) => pw(K[s + 'Hand'])), fuesse: ['Left', 'Right'].map((s) => pw(K[s + 'Foot'])), spieler: p };
   }
+  // selten und langsam, beide Augen zusammen
+  lidschlag(t) { const p = this.s * 3.1, T = 5.7, n = Math.floor((t + p) / T), a = (n + .3 + .5 * Math.abs(sin(n * 12.9))) * T - p; return zw(t, a, a + .10) * (1 - zw(t, a + .14, a + .30)); }
   // Kleine Tritte auf der Stelle: jeder Fuss hebt ab, dreht, setzt auf; Gewicht geht vorher auf das andere Bein
   umtreten(t, u, d, dr) {
     const p = this.p, K = p.k, F = dr > 0 ? ['Left', 'Right'] : ['Right', 'Left'], n = Math.abs(dr) > 100 ? 4 : 2, W = n === 4 ? [.38, .62, .88, 1] : [.75, 1], a = u.t0 + d * .44, T = d * .52 / n, w = { Left: 0, Right: 0 }, h = { Left: 0, Right: 0 }; let last = 0;
