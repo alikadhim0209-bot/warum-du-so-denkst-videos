@@ -15,7 +15,9 @@ module.exports = (S, T) => {
   const HOLZ = ['#ffac62', '#fba75c'];
   const radFern = k => k.prop('e8a_rad', { welt: [-126, 86, -7], weit: 26, gross: 46, schatten: 0 });
   // Eddas blaues Heft liegt fest in der Kulisse: bevor sie sitzt, deckt Tischfarbe es zu (a = Deckkraft)
-  const ohneHeft = (k, a = 1) => a > 0 && k.draw(c => { const p = [[.37, -.23], [.64, -.23], [.64, .13], [.37, .13]].map(([x, y]) => k.p3(x, y, .707)); c.save(); c.globalAlpha *= a; const g = c.createLinearGradient(p[0].x, p[0].y, p[1].x, p[1].y); g.addColorStop(0, HOLZ[0]); g.addColorStop(1, HOLZ[1]); c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fillStyle = g; c.fill(); c.restore(); });
+  const ohneHeft = (k, a = 1) => a > 0 && k.draw(c => { const p = [[.37, -.23], [.64, -.23], [.645, .145], [.365, .145]].map(([x, y]) => k.p3(x, y, .707)); c.save(); c.globalAlpha *= a; const g = c.createLinearGradient(p[0].x, p[0].y, p[1].x, p[1].y); g.addColorStop(0, HOLZ[0]); g.addColorStop(1, HOLZ[1]); c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fillStyle = g; c.fill();
+    // Schatten der Lehne laeuft hinten ueber die Flaeche weiter
+    const s = [[.355, .15], [.63, .15], [.665, -.05], [.345, -.05]].map(([x, y]) => k.p3(x, y, .707)), dx = s[1].x - s[0].x, dy = s[1].y - s[0].y, l = dx * dx + dy * dy, w = ((s[3].y - s[0].y) * dx - (s[3].x - s[0].x) * dy) / l, h = c.createLinearGradient(s[0].x, s[0].y, s[0].x - dy * w, s[0].y + dx * w); [[0, 1], [.5, 1], [.62, .5], [.74, 0]].forEach(([u, v]) => h.addColorStop(u, `rgba(196,124,76,${v})`)); c.beginPath(); s.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.filter = "blur(4px)"; c.fillStyle = h; c.fill(); c.filter = "none"; c.restore(); });
 
   // ---------- Figuren ----------
   const AUFTISCH = { L: [-.06, .6, 'relax', 0, 'front', undefined, .72], R: [-.1, .6, 'relax', 0, 'front', undefined, .72] };
