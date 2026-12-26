@@ -42,7 +42,7 @@ module.exports = (S, T) => {
     k.sfx('wind', 0, .35); schiff(k, k.kf([[0, 3.4], [2, 5, 'lin']]), 24, { quer: [[0, .72], [1.3, 1]], schief: [[0, 0], [.8, 4], [1.8, 2]] });
     k.draw(c => { for (let i = 0; i < 6; i++) { const x = ((k.t * 900 + i * 430) % 2700) - 400, y = 210 + rnd(i) * 420; line(c, [[x, y], [x + 190, y - 6]], 5, 'rgba(255,255,255,.55)'); } });
   }, { cam: [1000, 520, 1.15] });
-  Z('2.auf#2', 'SE.h_fels', k => { schiff(k, k.kf([[0, -1.6], [2, -.4, 'lin']]), 17, { schief: [[0, 2], [1, -2]] }); fels(k, 4.2, 12.5, 1.1, { moewe: 0 }); fels(k, 3.6, 8.5, 1.15); fels(k, 5.6, 9.2, .9, { moewe: 0 }); });
+  Z('2.auf#2', 'SE.h_fels', k => { schiff(k, k.kf([[0, -1.6], [2, -.4, 'lin']]), 17, { schief: [[0, 2], [1, -2]] }); fels(k, 3.3, 12.5, 1.1, { moewe: 0 }); fels(k, 2.6, 8.5, 1.05); fels(k, 5.6, 9.2, .9, { moewe: 0 }); });
 
   const an = (k, n, x, ppm, y, o = {}) => A(k, n, undefined, undefined, { at: [x, y, ppm], shadow: 0, dreh: 0, ...o });
   H.bild('2.siebenundzwanzig', k => {

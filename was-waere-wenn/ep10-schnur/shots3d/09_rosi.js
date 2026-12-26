@@ -10,7 +10,7 @@ module.exports = (S, T) => {
   // ein Seilstueck ist fest um das dicke Seil geschlungen (nie ein freies Ende): drei Windungen bei (x, y)
   const bund = (k, x, y, w = 1.7) => { const p = k.p3(x, y, .17), q = k.p3(x + .12, y - .002, .17), a = Math.atan2(q.y - p.y, q.x - p.x), R = .185 * p.ppm, b = H.SN.breite(w, p.ppm); H.schicht(k, [{ x: p.x, y: p.y, r: R * 1.7, z: p.z - .32 }], c => { c.translate(p.x, p.y); c.rotate(a); for (const i of [-1, 0, 1]) H.strang(c, Array.from({ length: 9 }, (_, j) => { const v = j / 4 - 1; return [i * b * .95 + (1 - v * v) * R * .3 - R * .1, v * R]; }), { farbe: 'seil', dick: w, w: b }); }); };
   const seilstueck = (k, fig, hand, x, y, o = {}) => { bund(k, x, y); return H.schnur(k, [fig, hand], [x, y - .06, .33], { farbe: 'seil', dick: 1.7, enden: [o.ende || 'knoten', 'leer'], boden: null, hang: .5, ...o, ende: undefined }); };
-  const schlaufe = (k, r, d = 0) => seilstueck(k, r, 'links', 5.2, 1.98 + d, { ende: 'schlaufe' });
+  const schlaufe = (k, r, d = 0, x = 0) => seilstueck(k, r, 'links', 5.2 + x, 1.98 + d, { ende: 'schlaufe' });
   // DUs Schnuere laufen ueber den Bildrand: im Kiosk-Bild nach rechts, im Gegenschuss nach links
   const RECHTS = { runden: { nach: [12, -1.7, .01], ueber: [[5.3, -1.05, .01], [7.5, -1.2, .01]], verliert: 0 }, pferd: { nach: [12, -1.95, .01], ueber: [[5.4, -1.2, .01], [7.5, -1.4, .01]], verliert: 0 } };
   const LINKS = { runden: { nach: [2.6, -4, .01], ueber: [[3.45, .3, .01], [3.2, -1, .01]], verliert: 0 }, pferd: { nach: [2.3, -4, .01], ueber: [[3.3, .35, .01], [3.0, -1, .01]], verliert: 0 }, faden: { nach: [4.0, .5, .01], verliert: 0, boden: 0, enden: ['band', 'leer'] } };
@@ -36,7 +36,7 @@ module.exports = (S, T) => {
   Z('4.Kakao-.2', 'MA.t_rosi', k => { k.sfx('sip', .1, .25); H.seil(k, [-1, 2.2], [9, 1.7], { ueber: [[3, 2.6], [4.4, 2.44], [5.6, 2.46], [7, 2.3]], dick: 2.2, moos: 0 }); const r = A(k, 'rosi8', [5.0, 2.3, 0], -80, { legs: 'sit', seat: H.sitzhoehe('rosi8', .2), emo: 'happy', noblink: true, hold: { R: H.halt('rosi8', 'e10b_kakao') }, arms: { R: [-.05, .35, 'grip', 0, 'front', undefined, .7], L: [.2, .8, 'relax'] }, overHead: bart }); void r; papier(k); }, { weg: .5, cam: [900, 590, 1.18] });
 
   Z('5', 'MA.t_rosig', k => { duF(k, { emo: [[0, 'neutral'], ['5.brauchst', 'deadpan']], arms: [[0, 'down'], ['5.Das', { L: [.18, .93, 'relax'], R: [.42, .4, 'palm', 0, 'front', undefined, .6] }]] }); }, { mood: 'ruhig', weg: .5, cam: [[0, 990, 500, 1.12], [3, 990, 500, 1.18]] });
-  Z('6', 'MA.t_rosi', k => { k.sfx('creak', .35, .2); bank(k); const x = k.kf([[0, .45], [.25, .45], [.95, 0, 'io']]); schlaufe(k, rosi(k, { x, emo: 'neutral', look: [.3, .2], lean: [[0, 0], [.3, -4], [.95, 0]] })); }, { weg: .5 });
+  Z('6', 'MA.t_rosi', k => { k.sfx('creak', .35, .2); bank(k); const x = k.kf([[0, .45], [.25, .45], [.95, 0, 'io']]); schlaufe(k, rosi(k, { x, emo: 'neutral', look: [.3, .2], lean: [[0, 0], [.3, -4], [.95, 0]] }), 0, x); }, { weg: .5 });
   Z('6.neben', 'MA.t_kiosk', k => { bank(k); schlaufe(k, rosi(k, { emo: 'neutral', kopf: -25 })); const b = bmGeht(k, [1.95, 3.9], [2.4, 3.6], k.d + 1); seilstueck(k, b, 'rechts', 1.7, 2.14); duK(k, { kopf: 30 }); }, { weg: .6, cam: [900, 560, 1.12] });
   const still = (k, o = {}) => { bank(k); schlaufe(k, rosi(k, { emo: 'neutral', arms: { L: [-.5, .68, 'open', 0, 'front', undefined, .62], R: SCHOSS.R }, ...o })); };
   Z('7', 'MA.t_rosi', k => still(k, { kopf: [[0, -60], [.35, -60], [.9, -96]], look: [-.3, .2] }), { weg: .5, cam: [980, 560, 1.06] });
