@@ -4,6 +4,7 @@ Liest aus <build>: plan.json (Zeilen und "E" = Ereigniszeiten aus mama-ereigniss
 plan.json["ton"] darf einzelne Ereignisse ueberschreiben, dazu GALOPP = [Sekunden] fuer jeden Aufsatz des Doppelwesens (r.auftritt aus wesen-mama.js); ohne Angabe wird der Takt aus dem Gang geschaetzt.
 Leitgedanke: Mamas Summen. Es verstummt, und der Film bleibt danach leer; erst auf der letzten Zeile kommt es wieder. Zwischen den Ereignissen ist es still, kein Dauerrauschen."""
 import json, sys, os, subprocess, numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from schreckton import schlag as schreckschlag
 from scipy.signal import butter, sosfilt, oaconvolve
 B = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); SR = 48000; F4 = np.float32; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR)
 EV = {**(P.get('E') or json.load(open(H + '/mama-ereignisse.json'))), **P.get('ton', {})}; KD = os.environ.get('KLAENGE', '/home/user/claude-ai/klaenge:/home/user/klaenge-mama').split(':'); ND = os.environ.get('NUTZER', KD[0] + '-nutzer')
@@ -25,7 +26,7 @@ _k = {}; BENUTZT = set(); RUHIG = {'summen': (-24, .02), 'pfanne': (-23, .12)}  
 def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
     """Aufnahme, einkanalig, Spitze 1, Ausschnitt in Sekunden"""
     if name not in _k:
-        p = next((f'{d}/{n}.ogg' for d in KD for n in (name, 'klassentreffen_' + name, 'mama_' + name) if os.path.exists(f'{d}/{n}.ogg')), None)
+        p = next((f'{d}/{n}{x}' for d in KD for n in (name, 'klassentreffen_' + name, 'mama_' + name) for x in ('.ogg', '.mp3') if os.path.exists(f'{d}/{n}{x}')), None)
         if not p: raise SystemExit('Klang fehlt: ' + name)
         x, s = sf.read(p, dtype='float32'); x = x.mean(1) if x.ndim > 1 else x; BENUTZT.add(os.path.basename(p)[:-4])
         if s != SR: x = np.interp(np.arange(0, len(x), s/SR), np.arange(len(x)), x)
@@ -58,7 +59,8 @@ rms = lambda x: np.sqrt((x**2).mean() + 1e-12); nl = lambda x: 20*np.log10(rms(x
 def ton_hoehe(x, halb):   # Tonhoehe in Halbtoenen, Laenge bleibt
     f = 2**(halb/12); y = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR*f)},aresample={SR},atempo={1/f:.5f}', '-f', 'f32le', '-'], input=x.astype(F4).tobytes(), capture_output=True, check=True).stdout
     y = np.frombuffer(y, F4); return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
-st, fx, mus, sum_ = (np.zeros((N, 2), F4) for _ in range(4))   # sum_ = Mamas Summen, eigene Spur: gehoert zur Handlung und bleibt unter den Saetzen hoerbar
+st, fx, mus, sum_, sch, hz = (np.zeros((N, 2), F4) for _ in range(6))   # sch = Schreckmomente (eigene Datei), hz = Herzrasen und Atem des Kindes
+# sum_ = Mamas Summen, eigene Spur: gehoert zur Handlung und bleibt unter den Saetzen hoerbar
 # ---------------------------------------------------------------- Stimmen
 SPUR = {w: sf.read(f'{B}/spur_{w}.wav', dtype='float32')[0] for w in {z['wer'] for z in Z.values()}}; HOER = 'NOTRUF_HANDY HANDY_GRAS'.split()
 def schmal(x, lo, hi, d=2.2): y = filt(x/np.abs(x).max(), lo, hi, 3); y = np.tanh(y*d)/d; return y*rms(x)/rms(y)*.92
@@ -81,6 +83,8 @@ h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.
 # ---------------------------------------------------------------- Geraeusche
 def G(t, x, g, pan=0, nass=1, ort=None): leg(fx, t, x, g, pan, ort or wo(max(0, t)), nass)
 def schlag(f=44, d=1.4, hart=.3): return .75*K('schlag_tief', 0, d*f/42, hi=300 + 5000*hart, ein=.001, aus=min(.5, d*.4), tempo=f/42)
+def laut_w(t, name, g, von=0, d=None, tempo=1, hi=6000, pan=0, nass=1, aus=.5):   # Laute des Wesens (ElevenLabs), tiefer gelegt
+    G(t, K(name, von, None if d is None else von + d*tempo, 70, hi, ein=.03, aus=aus, tempo=tempo), g, pan, nass)
 _z = {}
 def V(name, n=4):   # naechste Variante, nie zweimal dieselbe
     i = _z[name] = _z.get(name, -1) + 1; return f'{name}_{i % n + 1}'
@@ -110,8 +114,9 @@ for n, t in enumerate(alle('treppe_schritte')): G(t, K('diele_knarrt', *((0, .7)
 for t in alle('vibrieren'): G(t, K('handy_vibriert', .1, .42, aus=.05), .26, .1, .4); G(t + .38, K('handy_vibriert', .55, .87, aus=.05), .24, .1, .4)
 G(e('foto', 0, -.05), K('sog_schnitt_2', 0, 2.2, hi=2500, aus=1), .09); G(e('foto'), schlag(46, 1.6, .05), .16)
 # Sie dreht sich, sie rennt
-G(e('gesicht_dreht', 0, .2), K('stoff', .4, 1.5), .09); G(e('gesicht_dreht', 1, -.3), K('koerper_faellt_4', 0, .3, 400, 4000, tempo=1.5), .05); schwelle(e('maul1'), e('maul1', 1), K('tuer_knarrt', .4, 4, 200, 2600, tempo=.72, aus=.4), .32); G(e('maul1', 0, .3), K('atem_frau', 3.0, 5.2, hi=3000, tempo=.7), .12)
-G(e('rennt_los'), K('schreck', aus=.4), .26); G(e('rennt_los', 0, -.05), schlag(42, 1.6, .3), .34)
+G(e('gesicht_dreht', 0, .2), K('stoff', .4, 1.5), .09); G(e('gesicht_dreht', 1, -.3), K('koerper_faellt_4', 0, .3, 400, 4000, tempo=1.5), .05); schwelle(65.6, 69.2, K('turm_eisen_knarrt', 0, 3, 120, 1800, tempo=.72, aus=.4), .13); schwelle(e('maul1'), e('maul1', 1), K('tuer_knarrt', .4, 4, 200, 2600, tempo=.72, aus=.4), .20); laut_w(66.9, 'monster-zombie_ruhig', .15, tempo=.86); laut_w(70.7, 'monster-zombie_ruhig_2', .22, tempo=.80, d=2.6)
+for n, t in enumerate((66.35, 67.5, 68.7, 69.85, 71.0, 72.1)): tritt(t, 'holz', .055 + .012*n, .05, 1500); G(t + .3, K('knochen_brechen_1', .05 + .3*(n % 3), .35 + .3*(n % 3), 200, 3500, tempo=.9, aus=.12), .05 + .012*n)
+G(e('rennt_los', 0, -.05), schlag(42, 1.6, .3), .34)
 for n in range(int((e('tuer_knall') - e('rennt_los'))/.21)): t = e('rennt_los') + .1 + n*.21; tritt(t, 'holz', .16 + .012*n, -.2, 2800)
 for n in range(int((e('kind_rennt', 1) - e('kind_rennt'))/.27)): tritt(e('kind_rennt') + n*.27, 'holz', .13, .05, 4000, .6)
 G(e('tuer_auf_kind'), K('klinke_1'), .22, .1); G(e('tuer_knall'), K('tuer_knallt'), .75, 0, 1.2); G(e('tuer_knall'), schlag(48, 1.2, .3), .36); G(e('tuer_knall', 0, .32), K('riegel_1'), .22, .1)
@@ -121,15 +126,18 @@ for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0,
 schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
 # Im Schrank
 G(e('schrank_rein'), K('stoff', 0, 1.6), .12); G(e('schrank_rein', 0, .6), K('vorhang_2', 0, 1.4, hi=3500), .08); G(e('schrank_zu_leise'), K('tuer_zu', hi=1800), .12)
-def herz(a, b, g0, g1, s0_, s1_):
-    t = a; i = 0
-    while t < b: q = (t - a)/(b - a); von = (0, 2.68, 5.6)[i % 3]; leg(mus, t, K('herzschlag', von, von + .62, hi=900, aus=.2), g0 + (g1 - g0)*q); t += s0_ + (s1_ - s0_)*q; i += 1
-herz(e('herz'), e('herz', 1), .13, .09, .62, .80); herz(e('hals', 0, -4), e('hals'), .09, .16, .85, .60)
+_h = K('mensch-herzschlag_laut', 0, .62, hi=2600, ein=.01, aus=.16)
+def herz(a, b, g0, g1, bpm0, bpm1):   # echter Doppelschlag, wird lauter und schneller
+    t = a
+    while t < b: q = (t - a)/(b - a); leg(hz, t, _h, g0 + (g1 - g0)*q); t += 60/(bpm0 + (bpm1 - bpm0)*q)
+for h_ in ((49.5, 61.4, .10, .20, 70, 92), (61.8, 73.5, .20, .42, 92, 142), (74.9, 79.2, .34, .40, 150, 160), (79.7, 93.4, .38, .16, 138, 88), (93.8, 107, .16, .20, 88, 100), (107.4, 125, .34, .24, 118, 104), (125, 137, .22, .34, 104, 128), (137.1, 143.4, .34, .50, 128, 156), (143.6, 157.8, .40, .46, 150, 152), (159.9, 172.2, .44, .36, 146, 128), (172.6, 182.2, .38, .50, 134, 158), (186.9, 207.5, .34, .20, 132, 96), (208, 214.3, .22, .34, 96, 126), (215.2, 228, .40, .44, 140, 156), (244.4, 257, .18, .34, 100, 136), (258.2, 270.9, .36, .30, 146, 126), (271.8, 291, .36, .30, 146, 132), (291.6, 304, .32, .28, 140, 128), (311, 344, .20, .44, 88, 146), (345, 361, .44, .40, 146, 138), (361, 374, .38, .34, 150, 136), (416, 428, .16, .34, 100, 138), (453.7, 470, .22, .34, 104, 126), (470, 482, .34, .40, 126, 140), (498.6, 509.6, .30, .48, 128, 160), (514.6, 518.0, .34, .26, 118, 96), (529.6, 544.5, .30, .40, 130, 150)): herz(*h_)
 for a, von, g in ((-.4, .1, .05), (3.4, 2.9, .04), (6.6, 4.8, .045)): G(e('herz', 0, a), K('atem_frau', von, von + 1.1, 200, 4000, tempo=1.1), g, -.15, .3)
 for n, t in enumerate(alle('schritte_treppe_runter')): G(t, K('schritte_treppe', *((4.2, 4.6), (5.0, 5.4), (6.2, 6.7), (12.5, 12.95))[n % 4], hi=700, aus=.15), .20 - .02*n, -.2, 1.5, 'haus')
 G(e('haustuer_auf'), K('tuer_knarrt', 2.5, 4.4, hi=900, aus=.4), .22, -.2, 1.5, 'haus'); G(e('haustuer_auf', 0, 1.5), K('tuer_zu', hi=700), .16, -.2, 1.5, 'haus')
-schwelle(e('hals'), e('hals', 1), K('turm_eisen_knarrt', 0, 2.4, 120, 1800, tempo=.8, aus=.3), .13, 0); G(e('hals', 0, .1), K('stoff', .8, 2.4, tempo=.9), .12); schwelle(e('maul2'), e('maul2', 1), K('tuer_knarrt', .3, 4, 200, 2400, tempo=.66, aus=.4), .36); G(e('maul2', 0, .5), K('atem_frau', 3.0, 5.2, hi=2600, tempo=.62), .16)
-G(e('raus'), K('schreck', aus=.4, tempo=.94), .22); G(e('raus', 0, .15), K('stoff', 0, 1.2), .14); G(e('raus', 0, .5), K('koerper_faellt_1'), .22)
+schwelle(e('hals'), e('hals', 1), K('turm_eisen_knarrt', 0, 2.4, 120, 1800, tempo=.8, aus=.3), .13, 0); G(e('hals', 0, .1), K('stoff', .8, 2.4, tempo=.9), .20); schwelle(e('maul2'), e('maul2', 1), K('tuer_knarrt', .3, 4, 200, 2400, tempo=.66, aus=.4), .26); laut_w(139.4, 'monster-zombie_ruhig', .24, tempo=.78, d=3.4)
+for n, t in enumerate((137.5, 137.95, 138.3, 138.75, 139.1, 139.5)): G(t, K('knochen_brechen_%d' % (n % 2 + 1), .05 + .35*(n % 3), .40 + .35*(n % 3), 150, 4200, aus=.15), .13, .1)
+G(141.3, K('schreck_schlag_1', .0, 2.2, aus=1.4), .20); G(141.3, K('schrei_verzerrt_2', 0, 1.6, 200, 4000, tempo=.8, aus=.8), .13)
+G(e('raus'), K('schrei_verzerrt_1', 0, 2.0, aus=.6), .30); G(e('raus'), K('geigen_reissen_2', 0, 1.8, aus=.7), .22); G(e('raus', 0, .15), K('stoff', 0, 1.2), .14); G(e('raus', 0, .5), K('koerper_faellt_1'), .22)
 G(e('schrank_knall'), K('tuer_knallt', tempo=1.12), .60); G(e('schrank_knall'), schlag(58, .9, .3), .26)
 for n in range(5): G(e('finger', 0, .1 + .33*n), K('kratzen_1', .4 + 1.3*n, .75 + 1.3*n, 300, 3500, ein=.02, aus=.12), .15, -.2 + .1*n); G(e('finger', 0, .14 + .33*n), K('diele_knarrt', .85, 1.2, tempo=1.3 + .06*n), .10, -.2 + .1*n)
 for n, t in enumerate(alle('stoesse')): G(t, K('schlaege_schrank', *((.8, 1.08), (1.1, 1.4), (1.4, 1.7), (1.8, 2.3))[n % 4], aus=.08), .34 + .07*n); G(t, schlag(60, .5, .2), .16 + .03*n)
@@ -138,7 +146,9 @@ k0, k1 = alle('klettert')
 for n, (f, nm, a, b, g) in enumerate(((0, 'diele_knarrt', .1, .75, .20), (.14, 'kratzen_1', 5.9, 6.9, .16), (.36, 'tuer_knarrt', 2.8, 4.2, .20), (.45, 'schritt_holz_1', 0, .5, .24), (.62, 'diele_knarrt', .85, 1.35, .20), (.80, 'schritt_holz_4', 0, .5, .26), (.86, 'stoff', .9, 2.2, .10))): G(k0 + f*(k1 - k0), K(nm, a, b, hi=3600, aus=.2), g, .1)
 G(k0 + .4, K('atem_mann', 0, 2.6, hi=2400, tempo=.7, aus=.6), .10); G(k1 - .6, K('atem_frau', 3.0, 5.0, hi=2600, tempo=.62, aus=.6), .13)
 for t in alle('zurueck_schritte'): tritt(t, 'holz', .10, 0, 3200, .5); tritt(t + .55, 'holz', .21, .1, 2200); G(t + .55, schlag(70, .3, .05), .07)
-G(e('zimmertuer_auf'), K('fluegeltuer_knallt', .38, 3, aus=.8), .60, -.3); G(e('zimmertuer_auf'), schlag(46, 1.3, .3), .28, -.2); G(e('zwaengt'), K('schrank_schrammt', .2, 1.8, hi=2600, aus=.3), .17, -.3); G(e('zwaengt', 0, .5), K('diele_knarrt', 0, .8), .16, -.3)
+G(e('zimmertuer_auf'), K('fluegeltuer_knallt', .38, 3, aus=.8), .60, -.3); G(e('zimmertuer_auf'), schlag(46, 1.3, .3), .40, -.2); G(e('zimmertuer_auf'), K('schreck_schlag_2', 0, 3, aus=1.5), .30); laut_w(174.3, 'monster-zombie_ruhig_2', .20, tempo=.84, pan=-.3); laut_w(177.6, 'monster-zombie_ruhig', .18, tempo=.72, pan=.3, d=2.6); laut_w(180.0, 'monster-zombie_ruhig_2', .22, tempo=1.0, pan=-.2, d=1.6); schwelle(e('springen', 0, -1.0), e('springen'), K('geigen_steigen_1', 8, 9.2, aus=.05), .16)
+for n, t in enumerate((176.2, 177.0, 177.7, 178.8, 179.95, 180.55, 181.2, 181.9)): G(t, K('knochen_brechen_%d' % (n % 2 + 1), .05 + .35*(n % 3), .38 + .35*(n % 3), 200, 4500, aus=.12), .10, -.3 + .6*(n % 2))
+G(e('springen'), K('monster-zombie_angriff'), .40, -.2); G(e('springen', 0, .1), K('monster-zombie_angriff_2', tempo=.9), .40, .2); G(e('springen'), K('schreck_schlag_1', 0, 2.5, aus=1.2), .30); G(e('zwaengt'), K('schrank_schrammt', .2, 1.8, hi=2600, aus=.3), .17, -.3); G(e('zwaengt', 0, .5), K('diele_knarrt', 0, .8), .16, -.3)
 # Kampf und Sprung aus dem Fenster
 BR = ((.15, 3.4), (3.95, 7.3))   # zwei Bruellen in der Aufnahme
 def bruell(t, i, g, hi=6000, tempo=1, d=None, pan=0, nass=1.4): a, b = BR[i % 2]; b = min(b, a + d*tempo) if d else b; G(t, K('bruellen', a, b, hi=hi, aus=.35, tempo=tempo), g, pan, nass)
@@ -157,7 +167,7 @@ schwelle(e('klingelt'), e('klingelt', 1), K('freiton_1', .2, 2.2, 350, 3100, aus
 # Das Doppelwesen kommt
 bruell(e('bruellen'), 0, .34, 1500, .80, e('bruellen', 1) - e('bruellen'), 0, 2.2)
 for n, t in enumerate(alle('poltern')): G(t, K('koerper_faellt_%d' % (1, 2, 4)[n % 3], hi=700), .30 + .05*n, 0, 1.8); G(t, schlag(48 + 3*(n % 2), .5, .05), .18 + .03*n)
-G(e('haustuer_knall'), K('fluegeltuer_knallt', .38, 4, aus=1), .75); G(e('haustuer_knall'), schlag(40, 2, .4), .42); G(e('haustuer_knall', 0, .06), K('glas_zerbricht_1'), .30, .2); G(e('haustuer_knall', 0, .5), K('schlaege_schrank', 1.4, 2.6, 200, 4000), .14, -.2)
+G(e('haustuer_knall', 0, .06), K('glas_zerbricht_1'), .30, .2); G(e('haustuer_knall', 0, .5), K('schlaege_schrank', 1.4, 2.6, 200, 4000), .14, -.2)
 for n, t in enumerate((1.6, 2.2, 2.9)): tritt(e('haustuer_knall', 0, t), 'stein', .20, 0, 1800)
 for n in range(3): G(e('haustuer_knall', 0, 4.6 + .35*n + .1*(n % 2)), K('kratzen_1', 1 + n, 1.3 + n, 500, 4500, ein=.02), .08, .1*n - .1)
 galopp(e('doppel_rennt'), e('doppel_rennt', 1), .46, .22, laut=lambda q: .45 + .75*q); bruell(e('doppel_rennt', 1, -1.6), 1, .22, 4500, .85, 1.8); G(e('handy_faellt', 0, -.2), K('stoff', 1.5, 2.1), .08); G(e('handy_liegt'), K('koerper_faellt_4', 0, .25, 300, 3500, tempo=1.7), .16)
@@ -236,28 +246,41 @@ G(e('platsch'), K('station4_wasser_schiesst', .28, 1.8, hi=2200, ein=.002, aus=1
 leg(fx, e('letzter_blick', 0, -.05), K('summen', 5.7, 8.2, 90, 2600, ein=.1, aus=.3, tempo=.88), .055, 0, 'bruecke', 2.6)   # das Summen kommt zurueck
 # Regen nur, wo das Bild ihn zeigt, kurz und leise
 for a, d, g in ((e('wagen_faehrt', 0, .6), 4.5, .010), (e('letzter_schuss', 0, .5), 4.0, .012), (e('bruecke_auf', 0, .1), 3.6, .009)): flaeche(a, a + d, 'regen_fenster', g, 350, 3200, 3 + a % 9, 1.2, 1.6)
-# ---------------------------------------------------------------- Musik des Nutzers: sparsam, mit echten Pausen
-STUECK = {k: next(os.path.join(ND, f) for f in sorted(os.listdir(ND)) if f.startswith(v)) for k, v in dict(doppel='Doppelg', unten='The_Sound_From', steigt='Suspense_Sound', horror='Horror_Music', jagd='Horror_Chase').items()}
-def stueck(a, b, name, ab, db, ein=2., aus=2.):
-    d = b - a; x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(ab), '-t', str(d), '-i', STUECK[name], '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, F4).reshape(-1, 2).copy()
-    assert len(x) > (d - .1)*SR, (name, ab, d); x = filt(x, 40, 5000); h = 480; k = len(x)//h; q = (x[:k*h]**2).mean(1).reshape(k, h).mean(1); f = np.hanning(401); f /= f.sum(); r = np.sqrt(np.convolve(np.pad(q, 200, mode='edge'), f, 'valid') + 1e-9)
-    gk = np.clip(10**(db/20)/r, 0, 8)**.8*(10**(db/20)/np.sqrt(q.mean() + 1e-9))**.2; x = x[:k*h]*np.interp(np.arange(k*h), np.arange(k)*h, gk)[:, None]; n1, n2 = int(ein*SR), int(aus*SR); x[:n1] *= np.linspace(0, 1, n1)[:, None]**1.5; x[-n2:] *= np.linspace(1, 0, n2)[:, None]**1.5; i = int(a*SR); x = x[:N - i]; mus[i:i + len(x)] += x.astype(F4)
-for q in [(za('e8') + 1, za('kind0') - .3, 'doppel', 122, -39, 3, .4), (e('foto'), zb('e17'), 'unten', 62, -36, .4, 1), (e('gesicht_dreht', 0, .3), e('rennt_los', 0, -.25), 'steigt', 92, -34, 2, .06), (e('rennt_los'), e('tuer_knall'), 'jagd', 24, -28, .05, .03), (za('e30'), e('raus', 0, -.05), 'steigt', 112, -34, 1.5, .05), (e('raus'), e('schrank_knall'), 'jagd', 40, -29, .05, .03),
+# ---------------------------------------------------------------- Klangteppiche: sparsam, mit echten Pausen
+STUECK = dict(doppel=('drone_dunkel', 40, 2200, 0), unten=('spannung_teppich_1', 40, 3500, 1), steigt=('geigen_steigen_1', 60, 5200, 2), horror=('spannung_teppich_2', 40, 3500, 1), jagd=('musik-spannung_2', 40, 4200, 5))
+def stueck(a, b, name, ab, db, ein=2., aus=2.):   # Klangteppich aus der Sammlung, nahtlos verlaengert; 'steigt' endet genau mit dem Bild
+    nm, lo, hi, dazu = STUECK[name]; d = b - a; n = int(d*SR); x = K(nm, lo=lo, hi=hi, ein=0, aus=0); x = x/rms(x)*10**((db + dazu)/20); u = int(1.2*SR)
+    if name == 'steigt' and len(x) >= n: y = x[len(x) - n:].copy() if nm == 'x' else x[:n].copy()
+    else:
+        y = np.zeros(n + len(x), F4); i = 0
+        while i < n: s_ = x.copy(); s_[:u] *= np.sqrt(np.linspace(0, 1, u)); s_[-u:] *= np.sqrt(np.linspace(1, 0, u)); y[i:i + len(s_)] += s_; i += len(s_) - u
+        y = y[:n]
+    if name == 'steigt': y = y*np.linspace(.35, 1.5, len(y))
+    y = raute(y, ein, aus); v = int(.017*SR); i = int(a*SR); m_ = min(len(y), N - i); mus[i:i + m_, 0] += y[:m_]; mus[i + v:i + m_, 1] += y[:m_ - v]
+for q in [(za('e8') + 1, za('kind0') - .3, 'doppel', 122, -39, 3, .4), (e('foto'), zb('e17'), 'unten', 62, -36, .4, 1), (e('gesicht_dreht', 0, .3), 73.45, 'steigt', 92, -31, 2, .12), (e('rennt_los'), e('tuer_knall'), 'jagd', 24, -28, .05, .03), (za('e30'), e('raus', 0, -.05), 'steigt', 112, -34, 1.5, .05), (e('raus'), e('schrank_knall'), 'jagd', 40, -29, .05, .03),
           (za('e35'), e('springen', 0, -.1), 'unten', 22, -35, 1.5, .05), (e('springen'), e('aufprall'), 'jagd', 52, -29, .05, .04), (za('e45'), za('wesen8') + 3.2, 'horror', 0, -35, 1, 1), (e('doppel_rennt'), za('e48'), 'jagd', 64, -30, .1, .8), (za('e49'), za('cop11'), 'jagd', 84, -34, .3, 1.5), (za('e51'), e('dach_knall', 0, -.1), 'steigt', 52, -36, 2, .05),
           (e('schlingern'), e('deckenschuesse', 0, -.2), 'jagd', 104, -34, .3, .2), (za('e52') + 2.6, e('krallen'), 'steigt', 118, -36, 1, .03), (e('wesen_kommt'), za('e60'), 'doppel', 302, -39, 4, 2), (za('e61') + 1, za('e62') + 2, 'unten', 72, -38, 2, 2), (za('e63'), za('cop18'), 'doppel', 332, -38, 1.5, .3), (za('wesen15'), e('gas'), 'steigt', 66, -37, 2, .2),
           (za('e67'), za('notruf7') - .2, 'jagd', 112, -35, 2, 1), (za('e70') + 1, e('bremst2'), 'jagd', 128, -35, 1.5, .4), (za('mama5') + 1, za('cop31'), 'doppel', 402, -39, 3, 1), (e('bruecke_droehnt'), zb('cop32') + 1.5, 'horror', 40, -36, 1, 1.5), (e('kommt'), za('cop34'), 'jagd', 142, -34, .4, .5), (e('regt_sich'), za('e76') - .3, 'jagd', 30, -35, .1, .6), (e('klettert2'), e('faellt_fluss'), 'steigt', 100, -35, 1.5, .4), (za('mama9') - 1, D - .3, 'doppel', 560, -41, 2, 2.5)]: stueck(*q)
 # ---------------------------------------------------------------- Mischung
 if os.environ.get('SPUREN'): [sf.write(f'{B}/bus_{n}.wav', x[::4].astype(F4), SR//4) for n, x in (('st', st), ('mus', mus), ('fx', fx), ('sum', sum_))]
-grund = mus*(.55 + .45*duck); fx *= .52 + .48*duck; b1 = lambda x: filt(x.mean(1), 300, 4000); q1 = b1(st); SATZ = sorted(Z.items(), key=lambda q: q[1]['a'])
+# Schreckmomente: davor fast still, dann mehrere Schichten genau auf dem Bild, der letzte am staerksten
+S3 = lambda *n: [K(q, aus=.4) for q in n]
+SCHRECK = [(e('ruck'), S3('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), 1.0, .62), (e('heraus_ruck'), S3('schreck_schlag_2', 'monster-zombie_angriff', 'geigen_reissen_2', 'schrei_verzerrt_2'), 1.0, .66), (e('haustuer_knall'), S3('schreck_schlag_1', 'fluegeltuer_knallt', 'monster-monster_bruellt', 'glas_zerbricht_1', 'geigen_reissen_1'), 1.0, .66),
+           (e('krallen'), S3('schreck_schlag_2', 'blech', 'schrei_verzerrt_1', 'geigen_reissen_2'), 1.02, .58), (e('regt_sich'), S3('schreck_schlag_1', 'monster-zombie_angriff_2', 'schrei_verzerrt_2', 'geigen_reissen_1', 'monster-monster_bruellt'), 1.05, 1.0), (e('letzter_blick'), S3('schreck_schlag_2', 'schreck_schlag_1', 'schrei_verzerrt_1', 'monster-zombie_angriff', 'geigen_reissen_2', 'monster-monster_bruellt'), 1.16, .95)]
+NACH = np.ones(N, F4)
+for t, L, g, w in SCHRECK:
+    y = np.zeros((int(6*SR), 2)); schreckschlag(y, .5, L); y = np.tanh(y*2.2)/2.2; y *= np.interp(np.arange(len(y))/SR, [0, 1.6, 2.6, 5.5, 6], [1, 1, .55, 0, 0])[:, None]; i = int((t - .5)*SR); m_ = min(len(y), N - i); sch[i:i + m_] += (y[:m_]*g).astype(F4)
+    T_ = np.arange(N)/SR; NACH = np.minimum(NACH, np.interp(T_, [t - w - .18, t - w, t - .02, t], [1, .02, .02, 1]).astype(F4))
+hz *= .62 + .38*duck; grund = mus*(.55 + .45*duck); fx *= .52 + .48*duck; b1 = lambda x: filt(x.mean(1), 300, 4000); q1 = b1(st); SATZ = sorted(Z.items(), key=lambda q: q[1]['a'])
 def senke(x, ziel, tief):   # je Satz so weit absenken, dass die Stimme ziel dB darueber liegt
     q2 = b1(x); gk = np.ones(N//480 + 1); tk = np.arange(len(gk))*.01
     for k, z in SATZ:
         a, b = int(z['a']*SR), int(z['b']*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - ziel
         if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [z['a'] - .25, z['a'] - .02, z['b'], z['b'] + .4], [1, g, g, 1]))
     x *= hoch(gk)[:, None]
-senke(grund, 24, 14); senke(fx, 18, 12); senke(sum_, 16, 12); bg = grund + fx + sum_; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
+senke(grund, 24, 14); senke(fx, 18, 16); senke(sum_, 16, 12); senke(hz, 11, 9); bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
-m = np.tanh(m*1.25)/1.25; n4 = int(.8*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m = m/max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT')
+m = np.tanh(m*1.25)/1.25; n4 = int(.8*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m = m/max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sch[-n4:] *= np.linspace(1, 0, n4)[:, None]; sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([round(q[0], 3) for q in SCHRECK], open(B + '/schreck.json', 'w'))
 # ---------------------------------------------------------------- Pruefung
 print('Stimme %.1f dB, Musik %.1f, Geraeusche %.1f, Spitze %.2f, Laenge %.2f' % (nl(st), nl(mus), nl(fx), np.abs(m).max(), len(m)/SR)); s2 = b1(bg); A = [(k, nl(q1[int(z['a']*SR):int(z['b']*SR)]) - nl(s2[int(z['a']*SR):int(z['b']*SR)]), z) for k, z in SATZ]
 print('Saetze mit weniger als 16 dB Abstand:', ' | '.join(f"{k} {d:.0f} dB ({z['a']:.0f}s)" for k, d, z in A if d < 16) or 'keine'); stimme = np.median([nl(st[int(z['a']*SR):int(z['b']*SR)]) for _, z in SATZ]); w = SR//2; frei = [(i/2, nl(bg[i*w:(i + 1)*w])) for i in range(N//w) if duck[i*w:(i + 1)*w].min() > .95]

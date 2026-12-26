@@ -36,10 +36,11 @@
 63.4
 ],
 "maul1": [
-69.9,
-73.4
+69.5,
+73.3
 ],
-"rennt_los": 75.1,
+"ruck": 74.25,
+"rennt_los": 74.8,
 "kind_rennt": [
 75.9,
 78.9
@@ -76,13 +77,14 @@
 ],
 "haustuer_auf": 119.4,
 "hals": [
-137.6,
-139.2
+137.35,
+139.7
 ],
 "maul2": [
-139.9,
-143.0
+139.3,
+142.2
 ],
+"heraus_ruck": 159.2,
 "raus": 143.5,
 "schrank_knall": 145.75,
 "finger": [
@@ -107,7 +109,7 @@
 169.8,
 171.1
 ],
-"zimmertuer_auf": 172.85,
+"zimmertuer_auf": 172.4,
 "zwaengt": [
 174.2,
 175.8
@@ -148,7 +150,7 @@
 213.9,
 214.4
 ],
-"haustuer_knall": 215.35,
+"haustuer_knall": 215.02,
 "doppel_rennt": [
 223.0,
 226.6
@@ -198,7 +200,7 @@
 267.9,
 268.4
 ],
-"krallen": 272.0,
+"krallen": 271.74,
 "dach_reisst": [
 275.6,
 276.8
@@ -370,7 +372,7 @@
 514.6,
 518.6
 ],
-"regt_sich": 518.8,
+"regt_sich": 518.6,
 "schuesse3": [
 519.6,
 520.0,
@@ -405,7 +407,7 @@
 ],
 "faellt_fluss": 544.4,
 "platsch": 545.6,
-"letzter_blick": 553.0,
+"letzter_blick": 553.2,
 "schwarz": 553.6,
 "ende_tafel": 554.0
 }
