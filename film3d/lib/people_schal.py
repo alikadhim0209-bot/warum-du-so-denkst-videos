@@ -27,10 +27,10 @@ _b['detail'].update({'head/head-age': 0., 'head/head-fat': .10, 'neck/neck-doubl
 _l = copy.deepcopy(PA.CAST_EXTRA['viktor']['look']); _l['skin'].update(age_wrinkles=.05, under_eye=.15, redness=.45, moles=.3, hair_color=(.05, .035, .025)); _l['hair'].update(grey=0., hairline='male', thin=0.); _l['brows'].update(grey=0.)
 VARIANTEN = {('viktor', 'schal_jung'): dict(build=_b, look=_l)}
 def jonas_aermel(h, sit=False):
-    """street outfit for wide shots from the side: the jumper sleeve stays visible 14 cm above the wrist, so that no bare forearm shows in the open coat cuff"""
-    PA.OUTFITS_EXTRA[('jonas', 'strasse')](h, sit); B = h.body_info; tp = h.garments['top']; tr = tp.rest0
-    ta = tp.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('lowerarm01', 'lowerarm02', 'wrist')]].sum(1); wd = np.min([np.linalg.norm(tr-B.J['wrist'+S], axis=1) for S in ('.L', '.R')], 0)
-    m = (ta > .6) & (wd < .14) & ~W.poking(tp.posed, tp.E, h.garments['coat'], edge=.055, grow=0); tp.ob.vertex_groups['shown'].add([int(i) for i in np.where(m)[0]], 1., 'REPLACE'); print('  jumper sleeve shown', int(m.sum()), 'of', int(((ta > .6) & (wd < .14)).sum()))
+    """street outfit with hanging arms seen from the side: motion.py shows 9 cm of forearm skin again (for raised arms), it would come through the open coat cuff; an own mask keeps it hidden"""
+    PA.OUTFITS_EXTRA[('jonas', 'strasse')](h, sit); B = h.body_info; m = np.zeros(len(B.co), bool)
+    for S, s in (('.L', 1), ('.R', -1)): E, w = B.J['lowerarm01'+S], B.J['wrist'+S]; m |= (s*B.co[:, 0] > 0) & (B.arm['.L']+B.arm['.R']+B.hand >= .3) & ((B.co-w) @ ((w-E)/np.linalg.norm(w-E)) < -.035)
+    W.mask_part(h.body, m, 'ohne_unterarm'); print('  forearm skin hidden', int(m.sum()))
 def jonas_telefon(h, sit=False):
     """indoor outfit for the phone shot (right arm raised): the short sleeve of the t-shirt under the overshirt is masked, so that no light strip shows at the shoulder"""
     PA.OUTFITS_EXTRA[('jonas', 'drinnen')](h, sit); B = h.body_info; tp = h.garments['top']; tr = tp.rest0; ta = tp.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('upperarm01', 'upperarm02')]].sum(1)

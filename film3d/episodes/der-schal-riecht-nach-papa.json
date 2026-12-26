@@ -369,7 +369,16 @@
      "secs": 0.9
     }
    ],
-   "note": "EIGENES BILD: Emils Wochenzettel in Kinderschrift: Montag Papa weg, Freitag Papa da!"
+   "note": "EIGENES BILD: Emils Wochenzettel in Kinderschrift: Montag Papa weg, Freitag Papa da!",
+   "naeher": {
+    "line": "l5",
+    "word": 5,
+    "faktor": 1.3,
+    "mitte": [
+     0.5,
+     0.55
+    ]
+   }
   },
   {
    "id": "s6",
