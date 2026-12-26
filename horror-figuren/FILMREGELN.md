@@ -7,7 +7,7 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 ## Hände und Gegenstände
 - **Taschenlampe gerade halten.** Lampe, Handgelenk und Unterarm bilden eine Linie, die Lampe zeigt dorthin, wo die Figur hinschaut, der Lichtkegel kommt sichtbar vorne heraus. Griff wie im echten Leben: locker neben der Hüfte oder auf Brusthöhe nach vorn, alternativ Obergriff neben der Schulter. Das Handgelenk darf nie abknicken. In „Einmal Hawaii“ (`lichtHand` in `web/film-hawaii.js`) hing sie schief: nicht übernehmen. Von vorn, von der Seite und in jeder Einstellung ansehen.
 - Dasselbe gilt für alles, was gehalten wird (Funkgerät, Schlüssel, Becher, Zapfhahn): gerade, mit geschlossenen Fingern, wie ein Mensch es hielte.
-- Handy richtig in der Hand, kein Finger geht hindurch (`film/griffpruefe.js`: 0 Bilder). Es geht nie durch Kopf oder Haare.
+- Handy richtig in der Hand, kein Finger geht hindurch (`film/griffpruefe.js`: 0 Bilder). Es geht nie durch Kopf oder Haare. In Nahaufnahmen von vorn legen sich die Finger um die Kante, die Kuppen liegen am Rand an, nichts steht gespreizt ab.
 - Freie Hände weg vom Handy, sonst wirken sie wie zusätzliche Finger. Handwechsel nur außerhalb des Bildes.
 - Hände versinken nicht in Schultern, Kleidung, Kartons oder Tischen.
 
