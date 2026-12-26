@@ -17,7 +17,7 @@ T3 = [(f'v2/t3_{i}', G3[i], G3[i], G3[i + 1] - 1) for i in range(10)]
 
 
 # Bilder, in denen die Kamera direkt nach einem Schnitt ein Bild lang zuckt (finde_zucker.py): sie zeigen das nächste Bild.
-ZUCKER = [1104, 3064, 3178, 4328, 4363, 5031, 6088, 6882]
+ZUCKER = [1104, 3064, 3178, 4328, 4363, 5031, 6882]
 
 
 def ohne_zucker(liste):
