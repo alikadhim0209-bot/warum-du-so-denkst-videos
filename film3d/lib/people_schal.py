@@ -15,6 +15,9 @@ def emil(h, sit=False): PB._wear(h, 'schal', copy.deepcopy(EMIL), sit, k=PB._E);
 def jonas(h, sit=False): PA.OUTFITS_EXTRA[('jonas', 'strasse')](h, sit); _schal(h, BLAU, rx=.122, ry=.158, height=.175, tail=(.026, .30, .125))
 def viktor(h, sit=False):
     PA.viktor_anzug(h, sit); _schal(h, GRAU, rx=.126, ry=.162, height=.185, tail=(.034, .30, .130)); z = W.neck_axis(h)[0][2]-.22
+    y, zn = W.neck_axis(h)[0][1]+.03, W.neck_axis(h)[0][2]-.10
+    for n, yn in (('shirtcollar', 9.), ('top', y), ('placket', y)):      # shirt collar and the shirt in front lie under the scarf: masked, so that nothing white pokes through
+        if n in h.parts: o = h.parts[n]; W.mask_part(o, np.array([(o.matrix_world @ v.co).y < yn and (o.matrix_world @ v.co).z > zn for v in o.data.vertices]), 'unter_schal')
     for n in ('tie', 'knot'):      # the scarf covers the upper part of the tie: masked, so that nothing red comes through the knit
         if n in h.parts: o = h.parts[n]; W.mask_part(o, np.array([(o.matrix_world @ v.co).z > z for v in o.data.vertices]))
 OUTFITS_EXTRA = {('emil', 'schal'): emil, ('jonas', 'schal'): jonas, ('viktor', 'schal'): viktor, ('viktor', 'schal_jung'): viktor}

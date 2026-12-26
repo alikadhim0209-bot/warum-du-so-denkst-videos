@@ -154,9 +154,9 @@
      "empty": "RL",
      "staerke": 0.7,
      "shift": [
-      1.45,
-      -0.35,
-      180
+      -0.65,
+      0,
+      90
      ]
     }
    ],
@@ -164,14 +164,14 @@
    "note": "Emil trägt Papas viel zu großen Schal und will ihn auf keinen Fall hergeben.",
    "kamera": [
     [
-     2.1,
-     0.35,
-     1.12
+     1.0,
+     -1.62,
+     1.22
     ],
     [
-     1.65,
-     -1.25,
-     1.19
+     -0.32,
+     -0.915,
+     1.185
     ],
     0.72,
     4.0
@@ -201,8 +201,8 @@
      "look": "jonas",
      "empty": "RL",
      "shift": [
-      -0.25,
-      -0.75,
+      -0.65,
+      0,
       90
      ]
     },
@@ -215,26 +215,27 @@
      "look": "emil",
      "empty": "RL",
      "shift": [
-      -2.05,
-      0.4,
+      -1.15,
+      -2.31,
       0
      ]
     }
    ],
    "sfx": [],
    "note": "Beide stehen sich im Wohnzimmer gegenüber: Papa ist gar nicht weg.",
+   "schritt": 2,
    "kamera": [
     [
-     0.45,
-     -4.35,
-     1.35
+     0.15,
+     -4.6,
+     1.32
     ],
     [
-     0.45,
-     -1.65,
+     0.15,
+     -0.9,
      1.02
     ],
-    2.3,
+    2.75,
     5.6
    ],
    "rand": 1.03
@@ -257,7 +258,7 @@
     {
      "key": "jonas",
      "outfit": "strasse",
-     "mark": "raum",
+     "mark": "wand",
      "pose": "steht",
      "emotion": "schmunzelt",
      "look": [
@@ -265,11 +266,30 @@
       1,
       -0.35
      ],
-     "empty": "RL"
+     "empty": "RL",
+     "shift": [
+      -1.15,
+      -2.31,
+      0
+     ]
     }
    ],
    "sfx": [],
-   "note": "Jonas versteht nicht, was der Junge hat."
+   "note": "Jonas versteht nicht, was der Junge hat.",
+   "kamera": [
+    [
+     -0.72,
+     -1.62,
+     1.68
+    ],
+    [
+     0.64,
+     -0.845,
+     1.64
+    ],
+    0.76,
+    4.0
+   ]
   },
   {
    "id": "s4",
@@ -296,9 +316,9 @@
      "empty": "RL",
      "staerke": 0.7,
      "shift": [
-      1.45,
-      -0.35,
-      180
+      -0.65,
+      0,
+      90
      ]
     }
    ],
@@ -306,16 +326,16 @@
    "note": "Der Satz trifft: Emil denkt schon an Montag.",
    "kamera": [
     [
-     2.05,
-     0.2,
-     1.14
+     1.0,
+     -1.62,
+     1.22
     ],
     [
-     1.65,
-     -1.25,
-     1.21
+     -0.32,
+     -0.915,
+     1.215
     ],
-    0.52,
+    0.54,
     4.0
    ]
   },
@@ -348,7 +368,7 @@
    "move": "rein",
    "insert": {
     "kind": "mantel",
-    "variant": "abend",
+    "variant": "tag",
     "surface": "holztisch",
     "data": {
      "eigen": "kissen"
@@ -383,7 +403,7 @@
     {
      "key": "jonas",
      "outfit": "schal",
-     "mark": "raum",
+     "mark": "wand",
      "pose": "steht",
      "emotion": "misstrauisch",
      "look": [
@@ -392,6 +412,11 @@
       -0.45
      ],
      "empty": "RL",
+     "shift": [
+      -1.15,
+      -2.31,
+      0
+     ],
      "staerke": 0.5,
      "beats": [
       {
@@ -405,13 +430,28 @@
    "sfx": [
     {
      "name": "einatmen_nase",
+     "gain": 0.55,
      "line": "l7",
      "word": 9,
      "prompt": "man slowly breathes in deeply through his nose, close, calm, single breath",
      "secs": 1.8
     }
    ],
-   "note": "Jonas trägt jetzt selbst den Schal. Nach dem Atemzug verändert sich sein Gesicht."
+   "note": "Jonas trägt jetzt selbst den Schal. Nach dem Atemzug verändert sich sein Gesicht.",
+   "kamera": [
+    [
+     -0.72,
+     -1.62,
+     1.68
+    ],
+    [
+     0.64,
+     -0.845,
+     1.64
+    ],
+    0.76,
+    4.0
+   ]
   },
   {
    "id": "s8",
@@ -431,7 +471,7 @@
     {
      "key": "jonas",
      "outfit": "schal",
-     "mark": "raum",
+     "mark": "wand",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": [
@@ -439,11 +479,30 @@
       1,
       0.02
      ],
-     "empty": "RL"
+     "empty": "RL",
+     "shift": [
+      -1.15,
+      -2.31,
+      0
+     ]
     }
    ],
    "sfx": [],
-   "note": "Er sieht durch das Zimmer hindurch, weit weg."
+   "note": "Er sieht durch das Zimmer hindurch, weit weg.",
+   "kamera": [
+    [
+     -0.72,
+     -1.62,
+     1.68
+    ],
+    [
+     0.64,
+     -0.845,
+     1.68
+    ],
+    0.56,
+    4.0
+   ]
   },
   {
    "id": "s9",
@@ -453,7 +512,7 @@
    "type": "actor",
    "pause": 0.0,
    "set": "flur",
-   "variant": "tag",
+   "variant": "abend",
    "focus": "viktor",
    "size": "nah",
    "angle": "front",
@@ -462,7 +521,7 @@
    "actors": [
     {
      "key": "viktor",
-     "outfit": "schal",
+     "outfit": "schal_jung",
      "mark": "davor",
      "pose": "steht",
      "emotion": "freundlich",
@@ -477,8 +536,9 @@
     "Viktor",
     "Jonas"
    ],
+   "licht": 1,
    "grade": [
-    4300,
+    6600,
     0.35
    ]
   },
@@ -490,7 +550,7 @@
    "type": "totale",
    "pause": 0.0,
    "set": "flur",
-   "variant": "tag",
+   "variant": "abend",
    "focus": "viktor",
    "size": "halbtotal",
    "angle": "front",
@@ -499,7 +559,7 @@
    "actors": [
     {
      "key": "viktor",
-     "outfit": "schal",
+     "outfit": "schal_jung",
      "mark": "davor",
      "pose": "steht",
      "emotion": "freundlich",
@@ -509,6 +569,7 @@
    ],
    "sfx": [],
    "note": "ERINNERUNG weiter: der Vater im Treppenhaus, bereit zu gehen.",
+   "schritt": 2,
    "door": "offen",
    "names": [
     "Viktor",
@@ -516,8 +577,22 @@
    ],
    "licht": 1,
    "grade": [
-    4300,
+    6600,
     0.35
+   ],
+   "kamera": [
+    [
+     0.123,
+     2.017,
+     1.62
+    ],
+    [
+     -0.33,
+     0.13,
+     1.5
+    ],
+    1.02,
+    4.0
    ]
   },
   {
@@ -538,7 +613,7 @@
     {
      "key": "jonas",
      "outfit": "schal",
-     "mark": "raum",
+     "mark": "wand",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": [
@@ -547,6 +622,11 @@
       -0.05
      ],
      "empty": "RL",
+     "shift": [
+      -1.15,
+      -2.31,
+      0
+     ],
      "beats": [
       {
        "line": "l11",
@@ -557,7 +637,21 @@
     }
    ],
    "sfx": [],
-   "note": "Jonas, überwältigt und glücklich zugleich."
+   "note": "Jonas, überwältigt und glücklich zugleich.",
+   "kamera": [
+    [
+     -0.72,
+     -1.62,
+     1.68
+    ],
+    [
+     0.64,
+     -0.845,
+     1.68
+    ],
+    0.56,
+    4.0
+   ]
   },
   {
    "id": "s12",
@@ -577,7 +671,7 @@
     {
      "key": "jonas",
      "outfit": "schal",
-     "mark": "raum",
+     "mark": "wand",
      "pose": "steht",
      "emotion": "geruehrt",
      "look": [
@@ -585,11 +679,30 @@
       1,
       -0.35
      ],
-     "empty": "RL"
+     "empty": "RL",
+     "shift": [
+      -1.15,
+      -2.31,
+      0
+     ]
     }
    ],
    "sfx": [],
-   "note": "Er sagt es Emil: Der Geruch gehört seinem Vater."
+   "note": "Er sagt es Emil: Der Geruch gehört seinem Vater.",
+   "kamera": [
+    [
+     -0.72,
+     -1.62,
+     1.68
+    ],
+    [
+     0.64,
+     -0.845,
+     1.64
+    ],
+    0.76,
+    4.0
+   ]
   },
   {
    "id": "s13",
@@ -653,8 +766,8 @@
      "look": "jonas",
      "empty": "RL",
      "shift": [
-      -0.25,
-      -0.75,
+      -0.65,
+      0,
       90
      ]
     },
@@ -667,26 +780,27 @@
      "look": "emil",
      "empty": "RL",
      "shift": [
-      -2.05,
-      0.4,
+      -1.15,
+      -2.31,
       0
      ]
     }
    ],
    "sfx": [],
    "note": "Beide zusammen, Emil hat den Schal zurück. Dazu der Effekt.",
+   "schritt": 2,
    "kamera": [
     [
-     0.45,
-     -4.35,
-     1.35
+     0.15,
+     -4.6,
+     1.32
     ],
     [
-     0.45,
-     -1.65,
+     0.15,
+     -0.9,
      1.02
     ],
-    2.3,
+    2.75,
     5.6
    ],
    "rand": 1.03
@@ -699,7 +813,7 @@
    "type": "actor",
    "pause": 0.0,
    "set": "flur",
-   "variant": "tag",
+   "variant": "abend",
    "focus": "viktor",
    "size": "nah",
    "angle": "front",
@@ -708,7 +822,7 @@
    "actors": [
     {
      "key": "viktor",
-     "outfit": "schal",
+     "outfit": "schal_jung",
      "mark": "davor",
      "pose": "steht",
      "emotion": "schmunzelt",
@@ -723,8 +837,9 @@
     "Viktor",
     "Jonas"
    ],
+   "licht": 1,
    "grade": [
-    4300,
+    6600,
     0.35
    ]
   },
@@ -758,7 +873,21 @@
     }
    ],
    "sfx": [],
-   "note": "Am Abend ruft Jonas seinen Vater an, einfach so."
+   "note": "Am Abend ruft Jonas seinen Vater an, einfach so.",
+   "kamera": [
+    [
+     -0.24,
+     -2.344,
+     1.716
+    ],
+    [
+     0.085,
+     -1.01,
+     1.675
+    ],
+    0.72,
+    4.0
+   ]
   },
   {
    "id": "s18",
@@ -826,9 +955,10 @@
    "sfx": [
     {
      "name": "kind_schnuppert",
-     "at": 0.1,
+     "gain": 0.4,
+     "at": 0.72,
      "prompt": "child sniffs twice quickly through the nose, curious, close",
-     "secs": 0.8
+     "secs": 0.4
     }
    ],
    "note": "Emil in der offenen Tür, wieder mit Schal, schnuppert und strahlt.",
@@ -859,16 +989,10 @@
      "outfit": "schal",
      "mark": "davor",
      "pose": "steht",
-     "emotion": "neutral",
+     "emotion": "schmunzelt",
      "look": "kamera",
      "empty": "RL",
-     "beats": [
-      {
-       "line": "l20",
-       "word": 2,
-       "emotion": "schmunzelt"
-      }
-     ]
+     "staerke": 1.0
     }
    ],
    "sfx": [],
