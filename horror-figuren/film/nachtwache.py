@@ -1,4 +1,4 @@
-"""Drehbuch "Kamera neun" (buecher/nachtwache.md). Geruest: Reihenfolge stimmt, Pausen und Bildstellen (EXTRA) setzt der Film-Chat.
+"""Drehbuch "Kamera neun" (buecher/nachtwache.md). Zeilen in fester Reihenfolge, darunter Pausen und stumme Bildstellen.
 radke und funk = derselbe Sprecher (funk = seine Zeilen am Funkgeraet, Szene 6 bis 11). hanne = gefluesterter Zettel, durchsage = ihre Lautsprecherdurchsagen.
 ansage = Tonis Durchsage am Schluss (dieselbe Sprecherin wie toni). toni 10: zwischen den beiden "Sechs" liegt die Pause aus dem Buch.
 Teil 1 = Szene 1 bis 5, Teil 2 = Szene 6 bis 11, Teil 3 = Szene 12 bis 18 (siehe TEILE).
@@ -133,10 +133,22 @@ FOLGE = [
   ('radke', 16, 0.45),   # Vierundfünfzig. Wie schön.
   ('ansage', 0, 0.45),   # Liebe Kundinnen und Kunden. Größe vierundfünfzig wird gebete
 ]
-TEILE = [0, 37, 73]   # Stelle in FOLGE, an der Teil 1, 2, 3 beginnt
-EXTRA = {}
+# Stumme Bildstellen: Name -> (vor welcher Zeile, Dauer). Pausen, die von 0,45 s abweichen, stehen in PAUSE.
+_STUMM = [('EINGANG', 'R0', 1.9), ('AUGENZU', 'R2', .7), ('JACKEAN', 'T2', 1.5), ('FLACKER', 'T5', 1.3), ('GEHT', 'R7', 1.2), ('KUGEL', 'E2', 1.3), ('RUNDE', 'E3', 1.6), ('GRIFF', 'E5', .9), ('RISS', 'E6', .9), ('ZAEHL', 'T8', .8), ('FUNKAN', 'T9', .7), ('FUNKSTILL', 'E8', 2.8),
+  ('LEER1', 'E12', 1.0), ('BUEGEL', 'E13', 1.7), ('LUECKE', 'E13', .5), ('SCHLUESSEL', 'E15', 1.8), ('WINKT', 'T14', .9), ('WINKT2', 'D0', 1.0), ('GONG', 'D0', 2.9), ('ETIKETT', 'E17', 2.0), ('KNOPF', 'T16', 1.2), ('TREPPE', 'E18', 1.4), ('ZEILE', 'T17', .8), ('LEER2', 'F5', 2.0), ('GONG2', 'D1', 1.5),
+  ('LAUF', 'E20', 2.4), ('ABSTEIG', 'E22', 1.9), ('KEGEL', 'E23', 2.6), ('DREHT', 'E24', 1.8), ('LAUF2', 'T20', 1.2), ('TUERZU', 'T20', 2.4), ('KLICK', 'E25', .9), ('KLICK2', 'T21', 2.5), ('STREICH', 'E27', 1.6),
+  ('POCH', 'E27', 1.3), ('SEGEL', 'R8', 1.3), ('KLOPF', 'R8', 1.5), ('AUFSCH', 'T23', 1.6), ('SCHULTER', 'E30', .7), ('STUHL', 'E31', .6), ('HOCKE', 'E31', 1.9), ('FLACH', 'R11', .5), ('KNOEPFE', 'E33', 1.0), ('KLAPP', 'E35', 1.6), ('TASCHEN', 'T25', .9), ('GONG3', 'D2', 1.5), ('FEST', 'E36', 1.4), ('RENN', 'E36', 2.8), ('STEIG', 'E37', 1.5),
+  ('HALT', 'E39', 1.3), ('NAHT', 'E40', .9), ('KOMMT', 'R14', 3.0), ('LEER4', 'R14', .8), ('SCHLUEF', 'E41', 1.6), ('NEUER', 'R15', 1.0), ('BLINZ', 'R16', .9), ('UHR512', 'A0', 2.5), ('WINKEND', None, 3.0)]
+PAUSE = {'E0': .30, 'E1': .30, 'T0': .30, 'T1': .30, 'R2': .10, 'T2': .10, 'T3': .35, 'R4': .30, 'T4': .55, 'E4': .30, 'H0': .35, 'H1': .40, 'E6': .10, 'E10': .30, 'E12': .10, 'F0': .35, 'E14': .30, 'E15': .20, 'F4': .35, 'F7': .40, 'E21': .35, 'E26': .35, 'E28': .35, 'E29': .30, 'T22': .30, 'R12': .60, 'E34': .30, 'E38': .30, 'T26': .30, 'R14': .10, 'N0': .55}
+_K = lambda q: f'{q[0][0].upper()}{q[1]}'; _teil = [_K(FOLGE[i]) for i in (0, 37, 73)]
+EXTRA = {n: d for n, _, d in _STUMM}
+_N = []
+for _q in FOLGE: _N += [(n, 0, 0.12) for n, vor, _ in _STUMM if vor == _K(_q)] + [(_q[0], _q[1], PAUSE.get(_K(_q), .45 if not any(v == _K(_q) for _, v, _ in _STUMM) else .12))]
+_N += [(n, 0, .15) for n, vor, _ in _STUMM if vor is None]
+FOLGE = _N
+TEILE = [0, [q[0] for q in FOLGE].index('LUECKE'), [q[0] for q in FOLGE].index('POCH')]   # Stelle in FOLGE, an der Teil 1, 2, 3 beginnt
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "toni": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "radke": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "funk": "highpass=f=300,lowpass=f=3400", "hanne": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "durchsage": "highpass=f=250,lowpass=f=5000", "ansage": "highpass=f=250,lowpass=f=5000", "neuer": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
-NACH = 3.0
+NACH = 2.8
 PRAE = 'nachtwache-'
 TEMPO = 1.0
 LAUT = {}
