@@ -3,7 +3,7 @@
 FOLGE = [
   ('START', 0, 0),
   ('harms', 0, 0.0),      # Kurz vorm Abi, und keiner weiss es?
-  ('harms', 1, 0.35),     # Ah. Enno!
+  ('harms', 1, 0.02),     # Ah.
   ('SCHOCK', 0, 0.0),     # der Arm schiesst hoch
   ('romy', 0, 0.0),       # Enno? Was ist mit deinem Arm?
   ('levin', 0, 0.30),     # Hoer auf. Das ist nicht witzig.
@@ -38,12 +38,13 @@ FOLGE = [
   ('romy', 7, 0.35),      # Schreib A oder B! Schnell!
   ('WAHL', 0, 0.0),
 ]
-EXTRA = {'START': .12, 'SCHOCK': 2.2, 'NOCHEINER': 2.6, 'FLUCHT': 3.6, 'ARM2': 2.0, 'ZIEHT': 2.2, 'FLUCHT2': 4.0, 'KLASSE': 3.2, 'KOEPFE': 2.6, 'HALTEN': 3.6, 'KOMMT': 2.2, 'ARM3': 2.6, 'NAEHER': 2.2, 'WAHL': 5.2}
+EXTRA = {'START': .03, 'SCHOCK': 2.3, 'NOCHEINER': 2.8, 'FLUCHT': 4.6, 'ARM2': 2.4, 'ZIEHT': 2.8, 'FLUCHT2': 4.8, 'KLASSE': 4.2, 'KOEPFE': 3.2, 'HALTEN': 4.6, 'KOMMT': 2.8, 'ARM3': 3.2, 'NAEHER': 3.0, 'WAHL': 5.8}
 FILTER = {n: "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2" for n in ('harms', 'romy', 'levin')}
 NACH = .3
 PRAE = 'melden-'
 TEMPO = 1.0
 LAUT = {}
+# 'Enno!' ist aus der ersten Zeile herausgeschnitten (der Schock kommt vorher), ebenso drei Sprechpausen davor
 TEXT = {
  'harms': ["Kurz vorm Abi, und keiner weiß es?", "Ah. Enno!", "[panicked] Raus hier! Alle raus!", "[out of breath] Ganz ruhig. Ich zähle euch durch. Eins, zwei …", "[frightened] Nein. Das mache ich nicht!"],
  'romy': ["[worried] Enno? Was ist mit deinem Arm?", "[out of breath] Und er wollte das nicht. Hast du sein Gesicht gesehen?", "[nervous] Herr Harms? Ihr Arm.", "[whispers] Leise. Guck auf ihre Arme.", "[whispers] Erst der Arm. Dann der Rest.", "[shouting] Levin! Komm jetzt!", "[desperate] Was soll ich tun? A: Tür zu? Oder B: Reinlassen?", "[panicked] Schreib A oder B! Schnell!"],
