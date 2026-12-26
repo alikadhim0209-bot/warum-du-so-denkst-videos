@@ -25,31 +25,30 @@ Und dann ist da Edda, die Neue mit der orangen Warnweste. Sie hat dreiundfünfzi
 🔔 Abonnieren geht ohne Händedruck. Dein Talent behältst du.
 
 KAPITEL
-(Die Zeiten stammen von den Platzhalterstimmen. Vor dem Hochladen mit den echten Stimmen neu setzen und diesen Hinweis löschen.)
 0:00 Null zu acht
-0:51 Eine Kuchengabel zum Geburtstag
-1:57 Dreiundfünfzig Ängste
-3:02 Zehn Finger am Geländer
-3:42 Der Mann mit der Aktentasche
-3:58 Alles mit Schleife
-4:36 Genau vor der Nase
-4:58 Viertausend Schrauben
-5:56 Seit der Hochzeit?!
-6:14 Drei Schritte vom Pfosten
-6:38 Zwölf Stühle
-7:16 Fünfzig Leute vor der Tür
-7:48 Fünf Drehorgeln, ein Lied
-8:48 Das ist kein Bart
-9:20 Elf Köpfe drehen sich um
-9:50 Zwei auf der Bank
-10:27 Links schüttelt rechts
-10:54 Was Opa am besten kann
-11:24 Letzte Fahrt
-12:23 Die rote Lampe
-13:12 Noch acht Minuten
-14:44 Sechzehn Uhr zweiunddreißig
-16:20 Neben dem Wasserturm
-17:00 Dreiundzwanzig Schleifen
+0:50 Eine Kuchengabel zum Geburtstag
+1:56 Dreiundfünfzig Ängste
+3:04 Zehn Finger am Geländer
+3:46 Der Mann mit der Aktentasche
+4:02 Alles mit Schleife
+4:39 Genau vor der Nase
+5:03 Viertausend Schrauben
+6:02 Seit der Hochzeit?!
+6:21 Drei Schritte vom Pfosten
+6:48 Zwölf Stühle
+7:27 Fünfzig Leute vor der Tür
+7:59 Fünf Drehorgeln, ein Lied
+9:02 Das ist kein Bart
+9:36 Elf Köpfe drehen sich um
+10:07 Zwei auf der Bank
+10:45 Links schüttelt rechts
+11:13 Was Opa am besten kann
+11:42 Letzte Fahrt
+12:44 Die rote Lampe
+13:34 Noch acht Minuten
+15:06 Sechzehn Uhr zweiunddreißig
+16:48 Neben dem Wasserturm
+17:28 Dreiundzwanzig Schleifen
 
 #waswärewenn #animation #talent
 

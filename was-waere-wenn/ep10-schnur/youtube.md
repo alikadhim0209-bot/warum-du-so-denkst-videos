@@ -1,7 +1,5 @@
 # Folge 10 – Alles zum Hochladen
 
-> **Vor dem Hochladen:** Die Kapitelzeiten unten stammen von Platzhalterstimmen. Mit den echten Stimmen neu setzen.
-
 ## Titel
 **Favorit:** Was wäre, wenn jedes VERSPRECHEN an einer SCHNUR hängt?
 
@@ -28,29 +26,29 @@ An dir hängt aber noch ein Faden. Ganz dünn, und schon da, seit du denken kann
 
 KAPITEL
 0:00 Eine Minute vor acht
-0:56 Vielleicht Dienstag
+0:52 Vielleicht Dienstag
 1:42 Mir schuldet einer ein Pferd
-2:38 Dreihundert Handgelenke
-3:22 Sollen wir andersrum?
-3:50 Mal gucken
+2:36 Dreihundert Handgelenke
+3:21 Sollen wir andersrum?
+3:49 Mal gucken
 4:30 Zwölf Sekunden
-5:04 Der Onkel an Haken siebzehn
-5:44 Kaffee auf dem Hallenbad
-6:18 Schöne Fliesen
+5:06 Der Onkel an Haken siebzehn
+5:46 Kaffee auf dem Hallenbad
+6:20 Schöne Fliesen
 6:54 Am dritten Morgen der Deckel
-7:20 Zwei Minuten zu spät
-8:00 Kein Verlass!
-8:33 Vorne oder hinten?
-9:22 Zwei Tassen
-9:48 Mit Uhrzeit
-10:06 Vier Meter Schweif
-11:00 Da zieht was
-11:30 Sieben Brezeln kommen mit
-12:10 Wer hält denn da zu?
-12:59 Ein Blick durch den Schlitz
-14:17 Zehn Uhr zweiundfünfzig
-15:31 Noch sechs Minuten
-16:39 Und die Haustür?
+7:21 Zwei Minuten zu spät
+8:01 Kein Verlass!
+8:36 Vorne oder hinten?
+9:27 Zwei Tassen
+9:53 Mit Uhrzeit
+10:11 Vier Meter Schweif
+11:04 Da zieht was
+11:36 Sieben Brezeln kommen mit
+12:16 Wer hält denn da zu?
+13:07 Ein Blick durch den Schlitz
+14:26 Zehn Uhr zweiundfünfzig
+15:40 Noch sechs Minuten
+16:52 Und die Haustür?
 
 #waswärewenn #animation #versprochen
 
