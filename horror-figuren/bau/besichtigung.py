@@ -294,11 +294,20 @@ def perlen(f, n=34):
         a = 2*np.pi*i/n; v = (1 + np.cos(a))/2; y = c[1] + .16 - .36*v; d = np.arctan2(P0[:, 0], P0[:, 2] - c[2]); q = (abs(np.angle(np.exp(1j*(d - a)))) < .2) & (abs(P0[:, 1] - y) < .12); r = np.hypot(P0[q][:, 0], P0[q][:, 2] - c[2]); R = (np.percentile(r, 96) if q.any() else .6) + .035
         f.dazu('perle', Teil(*dreh([(.066*np.sin(t), -.066*np.cos(t)) for t in np.linspace(0, np.pi, 8)], 12, p=[np.sin(a)*R, y, c[2] + np.cos(a)*R], farbe='#f1e9da'), np.tile(w, (168, 1)), kante=.35))
 
+def muede(f, ring, staerke=.6, fleck='#80543c'):   # weiche Augenringe (Mulde unter dem Auge, innen am dunkelsten), dazu ungleichmaessige Haut und ein paar Muttermale
+    V, C, B = f.V, f.hautfarbe, _fig.base()[0]; vorn = B[:, 2] > .75; misch = lambda c, a: C.__setitem__(slice(None), C*(1 - np.clip(a, 0, 1)[:, None]) + hexc(c)*np.clip(a, 0, 1)[:, None])
+    for sx, n in ((1, 'l'), (-1, 'r')):
+        ex = B[_fig.gruppe(f'helper-{n}-eye')].mean(0); x = (B[:, 0] - ex[0])*sx; y = B[:, 1] - ex[1]; bogen = -.135 + .30*(x + .02)**2 - .10*np.clip(-x, 0, .2)
+        misch(ring, staerke*np.exp(-((y - bogen)/.075)**2)*np.exp(-((x + .02)/.20)**4)*vorn); misch(ring, staerke*.45*np.exp(-((x + .17)/.055)**2 - ((y + .02)/.08)**2)*vorn)
+    misch(fleck, np.clip(rausch(V, 2.4, 11)*1.3 - .15, 0, .34)*vorn); misch('#b98a70', np.clip(rausch(V, 1.5, 4)*.8 - .1, 0, .2)*vorn)
+    f.st.strich([(.13, 7.165), (.22, 7.105), (.34, 7.088), (.46, 7.125)], .008, '#5e3230', 18, 'mitte', True)   # feine Linie unter der Mulde
+    return f
+
 @be
 def daniel():
     f = Figur(dict(name='Daniel', makro=dict(gender=1, age=.45, muscle=.52, weight=.42, height=.62))); nase_zart(f); f.striche_gesicht().augen().mund(zahn='#f6f1e4')
     f.haar(dict(pony=36, seite=4, hinten=-30, farbe='#241813', wild=.2, dicke=.05, stirn=38)); locken(f, '#33221a'); f.kleid('toigo_wool_pants', ['#3b3a3f']).kleid('shoes05', ['#8c4b2a', '#e8dcc4'], name2='schuhe'); schuhe_kurz(f)
-    ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', 'Spine1', ab=.5) & (V[:, 1] > ny - 1.6) & (V[:, 1] < ny + .10), .05, '#ece7da', glatt=3, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#d8d2c2'), .035); jacke(f, '#4f7196', '#3d5a7c', '#e9dcc0'); buendchen(f, '#3d5a7c'); return naht(f)
+    ny = f.g('Neck')[1]; f.huelle(lambda V: region(f, 'Spine2', 'Neck', 'Shoulder', 'Spine1', ab=.5) & (V[:, 1] > ny - 1.6) & (V[:, 1] < ny + .10), .05, '#ece7da', glatt=3, weg=False); borte(f, f.teile['kleidung'][-1], hexc('#d8d2c2'), .035); jacke(f, '#4f7196', '#3d5a7c', '#e9dcc0'); buendchen(f, '#3d5a7c'); muede(f, '#24121c', 1.0); return naht(f)
 def lippen_zu(f, soll=-.030):   # Lippen im Ruhezustand ganz schliessen: Ober- und Unterlippe ruecken je zur Haelfte aufeinander zu, je Stelle gemessen
     s = f.M['spalt'][:, 1]; V = f.V; B = _fig.base()[0]; vorn = (B[:, 2] > 1.2) & (np.abs(B[:, 0]) < .30) & (np.abs(B[:, 1] - 6.61) < .30); X = np.linspace(-.24, .24, 17); sk = f.ks[0]
     o = vorn & (s > .012) & (np.abs(B[:, 1] - 6.61) < .035); u = vorn & (s < -.011) & (np.abs(B[:, 1] - 6.60) < .03)

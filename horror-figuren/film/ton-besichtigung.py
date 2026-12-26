@@ -3,7 +3,7 @@ Schritte aus schritte.json (laufpruefe.js), Schluessel, Tuch und Haende genau au
 python3 ton-besichtigung.py <build> <klang-WAV-Ordner> <musik-WAV-Ordner> <klaenge-OGG-Ordner fuer Schritte> -> roh.wav, fx.wav, ereignisse.json"""
 import json, os, sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, fftconvolve
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from schritte import Schritte
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from schritte import Schritte; from schreckton import schlag, stille
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR; R = np.random.default_rng(12)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d
 def filt(x, lo=None, hi=None, o=2):
@@ -69,33 +69,51 @@ schlag_(a('V7', -.1), .32); schlag_(a('V10', -.05), .50)
 schlag_(a('NAH', -.03), .62); tief(a('NAH', .3), 3, -23, .7); K_(a('NAH', .2), 'stromausfall_1', .08, .30, -36, .2, v=1.4, aus=.1); K_(a('NAH', .5), 'papier', 0, .8, -30, 0, v=.7, ein=.05, aus=.2); K_(a('NAH', .5), 'fluestern_3', 5.8, 7.6, -34, 0, v=.75, ein=.4, aus=.4)
 schlag_(W('V12', 'nie', -.03), .62)
 # ---- Wand und Nische
-schlag_(DW, .34); tief(DW + 2.75, 2, -27, .62, -.1); schreck_(DW + 2.55, -27, .75); schlag_(DW + 2.55, .75); K_(DW + 2.9, 'papier', 0, .8, -31, -.1, v=.6, ein=.1, aus=.3); K_(DW + 2.7, 'kratzen_1', .5, 1.7, -39, -.1, v=.5, ein=.2, aus=.4); atem(DW + 2.3, 1, -33, 1.2)
+schlag_(DW, .34); tief(DW + 2.75, 2, -27, .62, -.1); K_(DW + 2.9, 'papier', 0, .8, -31, -.1, v=.6, ein=.1, aus=.3); K_(DW + 2.7, 'kratzen_1', .5, 1.7, -39, -.1, v=.5, ein=.2, aus=.4); atem(DW + 2.3, 1, -33, 1.2)
 VF = DN + 1.15; K_(VF - .02, 'vorhang_2', 1.0, 1.85, -21, 0, v=1.15, ein=.05, aus=.15); E_(VF + .56, 'Tuch faellt', 'koerper_faellt_2', .17, .228, .6, -20, 0, v=.8, ein=.01, aus=.25)
 schlag_(VF + .62, .70); schlag_(DN + 2.35, .60); K_(DN + 2.3, 'erschrecken_1', .66, 1.1, -31, 0, v=1.0, ein=.02, aus=.2); atem(DN + 2.9, 0, -30, 1.3); K_(DN + 1.9, 'spannung_steigt', 2.6, 5.3, -29, 0, ein=.9, aus=.10)
 # ---- Schluss: Haende auf den Schultern, das Papier vor dem Mund reisst
 tief(DE + .10, 3, -21, .75, .2); K_(DE + .25, 'stoff', .9, 1.7, -28, .2, ein=.1, aus=.2); E_(DE + 1.05, 'Haende auf Schultern', 'koerper_faellt_2', .17, .255, .6, -13, 0, v=1.05, ein=.01, aus=.2)
-K_(DE + .95, 'stromausfall_1', .08, .40, -36, 0, v=1.3, aus=.1); schreck_(DE + 1.19, -15, .85); schlag_(DE + 1.08, .85); K_(DE + 1.18, 'erschrecken_3', .76, 1.4, -19, 0, ein=.01, aus=.2)
-x = klang('turm_reissen_brennen', .25, .72, -17, v=.8, ein=.01, aus=.08); leg(DE + 2.66, x); x = klang('turm_schrei', .2, 2.3, -18, v=.55, ein=.05, aus=.3); q = int((e('ENDE', -.02) - DE - 2.74)*SR); x = np.stack([hall(filt(x[:, c], 90, 3200), .6, 2400, .3) for c in (0, 1)], 1)[:q]; x[-int(.03*SR):] *= np.linspace(1, 0, int(.03*SR))[:, None]; leg(DE + 2.74, x); schlag_(DE + 2.30, .85); K_(DE + 2.16, 'spannung_steigt', 3.2, 5.6, -24, 0, ein=.3, aus=.05)
+K_(DE + .95, 'stromausfall_1', .08, .40, -36, 0, v=1.3, aus=.1); schreck_(DE + 1.19, -21, .85); schlag_(DE + 1.08, .70); K_(DE + 1.18, 'erschrecken_3', .76, 1.4, -19, 0, ein=.01, aus=.2)
+T_R, T_P = DE + 2.30, DE + 2.72   # wie in web/film-besichtigung.js: Kopf ruckt, Papier platzt
+K_(T_R + .01, 'knochen_brechen_1', .42, 1.05, -27, .1, ein=.01, aus=.2); tief(DE + 1.85, 1, -36, .7, .1)   # nur das Knacken des Ruckes und ein Atemzug in der Stille
 K_(e('ENDE', .35), 'schluesselbund_1', 1.0, 1.5, -28, .1, ein=.02, aus=.3); K_(e('ENDE', 1.05), 'schluessel_dreht', .95, 1.6, -26, 0, v=.9, ein=.02, aus=.3)
+hz = np.zeros((N, 2))   # Herzschlag eigene Spur: gehoert zu keiner sichtbaren Bewegung
 def herz(v, b, s0, s1, g0, g1):
     t, k = v, 0
-    while t < b - .2: q = (t - v)/(b - v); c = (0, 2.74, 5.62)[k % 3]; g = 20*np.log10((g0 + (g1 - g0)*q)/.4) - 25; K_(t, 'herzschlag', c, c + .26, g, aus=.08); K_(t + .20, 'herzschlag', c + .30, c + .75, g - 3, aus=.15); t += s0 + (s1 - s0)*q; k += 1
-herz(a('D9'), DW + 2.4, .95, .80, .14, .30); herz(DS + .2, a('D10'), .78, .68, .22, .38); herz(DN, DE + .9, .66, .48, .28, .60)
+    while t < b - .2: q = (t - v)/(b - v); c = (0, 2.74, 5.62)[k % 3]; g = 20*np.log10((g0 + (g1 - g0)*q)/.4) - 25; K_(t, 'herzschlag', c, c + .26, g, aus=.08, ziel=hz); K_(t + .20, 'herzschlag', c + .30, c + .75, g - 3, aus=.15, ziel=hz); t += s0 + (s1 - s0)*q; k += 1
+herz(a('D9'), DW + 2.4, .95, .80, .14, .30); herz(DS + .2, a('D10'), .78, .68, .22, .38); herz(DN + .17, DE + 1.0, .62, .40, .22, .66)
 # ---- Musik: nur Stuecke des Nutzers (n9 = Sound From Below, n3 = Doppelgaenger, n8 = Rising Horror)
 def stueck(t0, t1, name, ab, db, ein=2., aus=2.):
     """Musik von t0 bis t1 ab Sekunde ab, Lautheit geglaettet und auf db (Mittel) gesetzt"""
     x = sf.read(f'{sys.argv[3]}/{name}.wav', start=int(ab*SR), frames=int((t1 - t0)*SR))[0]; assert len(x) >= int((t1 - t0)*SR) - 1, (name, ab, t1 - t0); x = np.stack([filt(x[:, c], 40, 5500) for c in (0, 1)], 1)
     h = np.sqrt(glatt((x**2).mean(1), 3000).clip(1e-9)); x *= ((h/np.median(h))**-.65)[:, None]; x *= 10**(db/20)/np.sqrt((x**2).mean()); n1, n2 = int(ein*SR), int(aus*SR); x[:n1] *= np.linspace(0, 1, n1)[:, None]**1.5; x[-n2:] *= np.linspace(1, 0, n2)[:, None]; leg(t0, x, 1, 0, mus)
 for q in [(.3, a('MANN', -.03), 'n9', 6, -38, 1.5, .1), (a('MANN'), a('SCHEIBE', .1), 'n3', 250, -36, 1.0, .4), (a('SCHEIBE', .15), a('HEFTIG', -.05), 'n3', 300, -35, .8, .05), (a('HEFTIG'), a('D5', -.05), 'n8', 98, -30, .05, .05), (a('D6'), a('STAUB', .05), 'n9', 40, -37, 1.0, .2),
-          (a('STAUB', .1), a('V7', -.2), 'n8', 84, -34, .5, .2), (a('V7', -.1), a('NAH', -.05), 'n3', 320, -37, .8, .1), (a('NAH'), W('V12', 'nie', -.05), 'n9', 70, -35, .5, .1), (DW + .2, DW + 2.5, 'n8', 60, -33, .6, .05), (DW + 2.6, DS + 2.65, 'n9', 96, -34, .8, .1), (a('D10'), DN + 1.6, 'n3', 360, -35, .8, .05), (DN + 2.35, DE + 1.1, 'n8', 104, -29, .4, .03), (DE + 1.12, e('ENDE', -.03), 'n8', 112, -26, .03, .03)]: stueck(*q)
+          (a('STAUB', .1), a('V7', -.2), 'n8', 84, -34, .5, .2), (a('V7', -.1), a('NAH', -.05), 'n3', 320, -37, .8, .1), (a('NAH'), W('V12', 'nie', -.05), 'n9', 70, -35, .5, .1), (DW + .2, DW + 2.5, 'n8', 60, -33, .6, .05), (DW + 2.6, DS + 2.65, 'n9', 96, -34, .8, .1), (a('D10'), DN + 1.6, 'n3', 360, -35, .8, .05), (DN + 2.35, DE + 1.1, 'n8', 104, -29, .4, .03), (T_P + .05, e('ENDE', -.03), 'n8', 112, -26, .03, .03)]: stueck(*q)
+def spannung(t0, n, von, dauer, db0, db1, ein, aus):   # Brummen, Herzschlag, schiefe Geigen: leise unter allem, zum Schreck hin dichter
+    x = klang(n, von, von + dauer, -20, ein=ein, aus=aus); x = x*(10**(np.linspace(db0 + 20, db1 + 20, len(x))/20))[:, None]; leg(t0, x, 1, 0, mus)
+WS = DW + 2.55
+spannung(.3, 'spannung_teppich_2', 0, 27.5, -41, -36, 3, 3); spannung(24.5, 'spannung_teppich_1', 0, 21, -37, -34, 3, 3); spannung(42.5, 'spannung_teppich_2', 2, WS - 1.0 - 42.5, -36, -31, 3, .3); spannung(WS + 1.2, 'spannung_teppich_1', 2, DE + 1.5 - WS - 1.2, -34, -28, 1.5, .3)
+spannung(a('D3'), 'herz_schneller_2', 0, 10, -40, -36, 2, 2); spannung(WS - 11.5, 'herz_schneller_1', 3, 10.4, -38, -31, 2, .2); spannung(WS - 1.15 - 8.0, 'geigen_steigen_1', 0, 8.0, -46, -29, .1, .08)
+spannung(DN - 2.9, 'geigen_steigen_2', 0, DE + 1.05 - DN + 2.9, -42, -25, .1, .06); spannung(a('SCHEIBE'), 'geigen_steigen_1', 1.5, 5.1, -46, -36, 1, .1)
 x = klang('klavier_ton', 0, 2.2, -29, v=.60, ein=.002, aus=1.0); leg(e('ENDE', .3), x, 1, 0, mus)
+# ---- Zwei Schreckmomente: eigene Spur, davor fast still. Kein Schlag dort, wo unmittelbar vorher gesprochen wird
+kl = lambda n, von=0, bis=None: (lambda x: x[int(von*SR):None if bis is None else int(bis*SR)])(sf.read(f'{sys.argv[2]}/{n}.wav')[0])
+s1_, s2_ = np.zeros((N, 2)), np.zeros((N, 2))
+schlag(s1_, WS, [kl('schreck_schlag_2'), kl('geigen_reissen_2'), kl('schrei_verzerrt_2'), kl('knochen_brechen_2')], [.55, .80, .80, .6]); s1_ *= np.interp(T, [WS + 1.3, WS + 2.7], [1, 0])[:, None]
+schlag(s2_, T_P, [kl('schreck_schlag_1'), kl('schrei_verzerrt_1'), kl('geigen_reissen_1'), kl('knochen_brechen_1', 1.7), kl('turm_reissen_brennen', .25, .9)], [.80, 1.25, 1.35, .9, 1.0])
+for d_, n_, g_ in ((.62, 'turm_schrei', .8),): x = kl(n_, .2, 2.4); x = x/np.sqrt((x**2).mean())*.09*g_; q = np.arange(0, len(x) - 1, .55); x = np.stack([np.interp(q, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1); x[:4800] *= np.linspace(0, 1, 4800)[:, None]; leg(T_P + d_, x, 1, 0, s2_)
+s2_ *= np.interp(T, [e('ENDE', -.05), e('ENDE', -.015)], [1, 0])[:, None]; satt = lambda x, k, g: np.stack([filt(np.tanh(x[:, c]*k/np.sqrt((x[int(np.argmax(np.abs(x).max(1))) - 9600:][:24000]**2).mean())), 32) for c in (0, 1)], 1)*g   # uebersteuert und dicht: laut auch auf dem Handy
+SCH = satt(s1_, 1.5, .74) + satt(s2_, 2.2, 1.)   # mit dem Schwarz reisst alles ab
+stille(mus, WS, .95, .2); stille(fx, WS, .72, .12, .30); stille(hz, WS, .95, .2); stille(hz, T_P, 1.15, .15); stille(mus, T_P, 1.15, .15); g_ = np.interp(T, [T_R - .75, T_R - .5, T_R - .03, T_R], [1, .10, .10, 1]); fx *= g_[:, None]; g_ = np.interp(T, [T_R + .22, T_R + .30, T_P - .02, T_P], [1, .12, .12, 1]); fx *= g_[:, None]
+sf.write(B + '/schreck.wav', np.stack([filt(SCH[:, c], 28) for c in (0, 1)], 1), SR, subtype='FLOAT'); json.dump([[round(WS, 4), 'Beule in der Wand'], [round(T_P, 4), 'Papier platzt']], open(B + '/schreck.json', 'w'))
 # ---- Mischung: je Satz Musik 22 dB und Geraeusche 13 dB unter die Stimme, Anfang ruhig eingeblendet
 q = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sb = lambda x: filt(filt(x.mean(1), 300), None, 4000); s1 = sb(st*.95); SATZ = [(k, z) for k, z in Z.items() if z.get('w')]; stueck_ = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
 def senke(x, ziel, tief):
     s2 = sb(x); g = np.ones(N)
     for k, z in SATZ: f = min(0, q(stueck_(s1, z)) - q(stueck_(s2, z)) - ziel); g = np.minimum(g, np.interp(T, [z['a'] - .3, z['a'] - .02, z['b'], z['b'] + .5], [1, 10**(max(f, -tief)/20), 10**(max(f, -tief)/20), 1]))
     x *= g[:, None]
-grund = mus*(.55 + .45*duck[:, None]) ; sf.write(B + '/fx.wav', fx, SR, subtype='FLOAT'); json.dump(sorted(EREIGNISSE), open(B + '/ereignisse.json', 'w')); fx *= (.55 + .45*duck[:, None]); laut = np.mean([q(stueck_(s1, z)) for _, z in SATZ]); hg = 10*np.log10(glatt(sb(grund)**2, 400).clip(1e-12)); grund *= glatt(10**(np.minimum(0, laut - 17 - hg)/20), 150)[:, None]   # auch in Pausen nie naeher als rund 15 dB
+grund = mus*(.55 + .45*duck[:, None]) ; sf.write(B + '/fx.wav', fx, SR, subtype='FLOAT'); fx += hz; json.dump(sorted(EREIGNISSE), open(B + '/ereignisse.json', 'w')); fx *= (.55 + .45*duck[:, None]); laut = np.mean([q(stueck_(s1, z)) for _, z in SATZ]); hg = 10*np.log10(glatt(sb(grund)**2, 400).clip(1e-12)); grund *= glatt(10**(np.minimum(0, laut - np.interp(T, [40, WS, DN, DE], [17, 14, 13, 10]) - hg)/20), 150)[:, None]   # auch in Pausen nie naeher als rund 15 dB
 senke(grund, 23, 16); senke(fx, 13, 8)
 m = st*.95 + grund + fx; m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.3*SR):] *= np.linspace(1, 0, int(.3*SR))[:, None]
 m = np.tanh(m*1.5)/1.5; assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m/max(1, np.abs(m).max()), SR, subtype='FLOAT')
