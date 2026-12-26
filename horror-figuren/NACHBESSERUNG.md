@@ -64,3 +64,6 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 **Menge: null** (89b2f7013de760397768e02a58264ee83d94d1c2): Ton, Ratte, Wagen, Gesicht, Schluss, Titelbilder abgenommen. Zurückgegeben nur: Lampe springt 0:32,67–0:33,0; zugeklappter Kopf 1:24,0–1:27,8 sieht unfreiwillig anstößig aus, soll kantiger Kartonkopf werden.
 **Mach kein Licht an** (353245341eb74dc1c7306c37e46f1afcf04a9105): Ton, Tür, Treppe, Hand unter der Tür, Schriften, Texte abgenommen. Zurückgegeben nur: Schlussgesicht 1:36,9–1:37,8 (Riss aus einem Stück, mittig, bis ins Schwarz), Hände an der Maske 1:05,4–1:09, Innenseite der Maske 1:06,3.
 **Menge: null** (54aa2962e18054bbc487543bc251953fdcbcf7d1): FERTIG und abgenommen (Ton 33,02/85,33/87,77/96,10 s bestanden, Lampe weich, Kartonkopf). Ali gezeigt am 26.12. abends. Liegt bei „Nicht geplant“; Vorschlag Do 7.1., 16 Uhr, erst nach seinem Ja.
+
+**Kamera neun** (80387da2ba833e2b5ec19274c218fb97425e681d): FERTIG und abgenommen (neue Manteltaschen 376 bis 402 s, Ton an fünf Stellen bestanden, kein Standbild). Liegt bei „Nicht geplant“, Termin erst nach seinem Ja.
+**Mama-Film neu** (Probe 2, 2942664): abgenommen bis auf Kinnlinie, Halsfarbe, Schattenflecken, Haaransatz, Halsansatz im Kampf. Ganzer Film freigegeben, Tausch erst nach seinem Ja.

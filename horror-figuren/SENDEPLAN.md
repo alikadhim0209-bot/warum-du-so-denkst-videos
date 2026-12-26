@@ -116,7 +116,21 @@ Bücher, Stimmen, Besetzung und Gerüste sind fertig (`buecher/STIMMEN.md`). Sta
 Alle geplanten Filme bis 6.1. bekommen neuen Ton (Schreck lauter, Stille davor, Herzrasen, fehlende Geräusche), nach Termin. Bild und Stimme bleiben. Tausch in Metricool: von der Sicherheitsprüfung gesperrt, Frage an den Nutzer läuft; nichts umgehen. Mama-Ton macht der Mama-Chat mit.
 | Film | neuer Ton | getauscht |
 |---|---|---|
-| Spiel mit | ✅ 7b7d1d09fa39f85d271b8a0e03534708124f377e `ton-neu/spielmit.mp4` | wartet auf Ja |
+| Spiel mit, 26.12. 22:00 | ✅ 7b7d1d09fa39f85d271b8a0e03534708124f377e `ton-neu/spielmit` | verpasst, alte Fassung lief |
+| Sein Klopfen, 27.12. 10:00 | ✅ 13a10184e2e71e5a405d58105f8dce95a67f2fd8 `ton-neu/klopfen` | freigegeben (amy4urv3a60rw), Metricool-Aufruf gesperrt |
+| Nachtflug, 27.12. 16:00 | ✅ 13a10184e2e71e5a405d58105f8dce95a67f2fd8 `ton-neu/nachtflug` | freigegeben (amy4urv3a60rw), Metricool-Aufruf gesperrt |
+| Fenster Teil 1 bis 3 und ganz, 27.12. bis 28.12. | ✅ 13a10184e2e71e5a405d58105f8dce95a67f2fd8 `ton-neu/fenster-teil1/2/3, fenster` | freigegeben (amy4urv3a60rw), Metricool-Aufruf gesperrt |
+| Klassentreffen Teil 1 bis 3 und ganz, 29.12. und 30.12. | ✅ a37838ab6ca2ec0f85dcdff4371690a7c4d1ad69 `ton-neu/klassentreffen-teil1/2/3, klassentreffen` | wartet auf Ja |
+| Sie schläft doch neben dir, 30.12. 18:00 | ✅ cc06445ddf10b5eef7725092263ceb6a621b1506 `ton-neu/schlaeft` | wartet auf Ja |
+| Du lebst allein, 30.12. 22:00 | ✅ cc06445ddf10b5eef7725092263ceb6a621b1506 `ton-neu/duallein` | wartet auf Ja |
+| Leuchtturm Teil 1 bis 3 und ganz, 31.12. und 1.1. | ✅ 200fec80fcb9c9868a9f37a592ffb57362ca1745 `ton-neu/leuchtturm-teil1/2/3, leuchtturm` | wartet auf Ja |
+| Aufzug zu zweit, 1.1. 16:00 | ✅ cc06445ddf10b5eef7725092263ceb6a621b1506 `ton-neu/aufzug` | wartet auf Ja |
+| Auf jedem Foto, 1.1. 22:00 | ✅ cc06445ddf10b5eef7725092263ceb6a621b1506 `ton-neu/fotos` | wartet auf Ja |
+| Station vier Teil 1 bis 3 und ganz, 2.1. und 3.1. | ✅ 6e90132fd20baecca7d693fb89b9bde9b6334e4d `ton-neu/station-teil1/2/3, station` | wartet auf Ja |
+| Friedhof Grab zwölf, 3.1. 16:00 | ✅ cc06445ddf10b5eef7725092263ceb6a621b1506 `ton-neu/grabzwoelf` | wartet auf Ja |
+| Er hat meine Schuhe, 5.1. 16:00 | ✅ geprüft, Ton war schon gut | nichts zu tauschen |
+| Besichtigung, Viertes Date, Dachluke, Schacht | ✅ geprüft, Ton der neuen Fassungen gut | freigegeben (amy4urv3a60rw), Metricool-Aufruf gesperrt |
+| Mama, 4.1. und 5.1. | macht der Mama-Chat mit dem neuen Film | |
 
 ## Neue Reihe SCP (horrorscp1, 26.12. abends), nach Ton-Auftrag und Mama-Film
 Ein Film zuerst: 1. SCP-096 (Der Scheue) – 2. eigenes Sirenen-Wesen (Nutzer sagte „Siren Head“; gehört Trevor Henderson, daher eigener Kopf und Name, Name „Siren Head“ nirgends) – 3. SCP-173 (eigenes Aussehen, nicht die Statue vom Foto) – 4. SCP-049 – 5. SCP-106 – 6. SCP-939, SCP-087. Je eigener Short.
