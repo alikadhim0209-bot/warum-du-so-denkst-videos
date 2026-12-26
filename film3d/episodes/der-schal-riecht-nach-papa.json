@@ -355,7 +355,20 @@
      "eigen": "woche"
     }
    },
-   "sfx": [],
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "gain": 0.3,
+     "at": 0.3,
+     "secs": 0.9
+    },
+    {
+     "name": "papier_leicht",
+     "gain": 0.22,
+     "at": 2.0,
+     "secs": 0.9
+    }
+   ],
    "note": "EIGENES BILD: Emils Wochenzettel in Kinderschrift: Montag Papa weg, Freitag Papa da!"
   },
   {
@@ -376,11 +389,16 @@
    },
    "sfx": [
     {
-     "name": "rahmen",
-     "line": "l6",
-     "word": 3,
-     "prompt": "soft wool scarf laid on a pillow",
-     "secs": 0.7
+     "name": "stoff_wolle",
+     "gain": 0.5,
+     "at": 0.02,
+     "secs": 1.1
+    },
+    {
+     "name": "ablegen_weich",
+     "gain": 0.45,
+     "at": 0.32,
+     "secs": 0.4
     }
    ],
    "note": "EIGENES BILD: Der blaue Strickschal liegt zusammengelegt auf Emils Kopfkissen."
@@ -428,6 +446,13 @@
     }
    ],
    "sfx": [
+    {
+     "name": "stoff_wolle",
+     "gain": 0.35,
+     "line": "l7",
+     "word": 5,
+     "secs": 0.8
+    },
     {
      "name": "einatmen_nase",
      "gain": 0.55,
@@ -654,7 +679,14 @@
      ]
     }
    ],
-   "sfx": [],
+   "sfx": [
+    {
+     "name": "atem_geruehrt",
+     "gain": 0.3,
+     "at": 0.0,
+     "secs": 1.7
+    }
+   ],
    "note": "Jonas, überwältigt und glücklich zugleich.",
    "kamera": [
     [
@@ -738,7 +770,14 @@
      "eigen": "flasche"
     }
    },
-   "sfx": [],
+   "sfx": [
+    {
+     "name": "flaeschchen",
+     "gain": 0.45,
+     "at": 0.0,
+     "secs": 0.7
+    }
+   ],
    "note": "EIGENES BILD: blaue Glasflasche Rasierwasser neben dem Schal."
   },
   {
@@ -757,7 +796,14 @@
      "eigen": "angebot"
     }
    },
-   "sfx": [],
+   "sfx": [
+    {
+     "name": "flaeschchen",
+     "gain": 0.35,
+     "at": 0.0,
+     "secs": 0.7
+    }
+   ],
    "note": "EIGENES BILD: dieselbe Flasche mit orangem Aufkleber ANGEBOT."
   },
   {
