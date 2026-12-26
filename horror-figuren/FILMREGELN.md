@@ -25,7 +25,16 @@ Anlass: „Er hat meine Schuhe“ und „Die Besichtigung“ gingen mit diesen F
 - **Boden und Teppich:** Die Hand liegt auf, Kuppen und Nägel bleiben frei. Fasern unter der Hand wegdrücken, keine kommt durch die Haut.
 - **Handy:** hat eine echte Dicke. Von vorn: Finger hinten herum, nur die Kuppen am Rand, Bildschirm frei. Liegt es unter der Hand, enden die Finger auf der Fläche. Kabel laufen zwischen den Fingern, nie durch die Hand.
 - **Hand im Gesicht, Festhalten am Arm:** Die Hand liegt außen auf der Haut oder um den Ärmel herum, Daumen gegenüber, leicht eingedrückt, mit Kontaktschatten. Keine Kuppe verschwindet in Wange, Kinn oder Stoff.
+- **Flasche, Glas, Tisch, Mappe:** Der Griff geht um den Gegenstand herum. Wer etwas über den Tisch schiebt, legt die Finger obenauf, alle Kuppen bleiben über der Platte. Deckel und Türen klappen nie von allein, die Hand führt sie den ganzen Weg.
 - **Abnahme:** Jede Einstellung, in der eine Hand etwas berührt, vergrößert als Bildfolge ansehen (mindestens 3 Bilder je Sekunde), nicht nur in der Übersicht. Dazu `film/handpruefe.js`, sobald es da ist (entsteht auf `claude/kurz-unterbett`).
+
+### Alles flüssig (feste Regel, Nutzer, 26.12.: „Immer alles flüssig machen“)
+- Aufstehen, Hinsetzen, Umdrehen, Losgehen, Einschenken und Greifen laufen in einer durchgehenden Bewegung mit weichem Anfang und Ende. Kein Schnitt mitten in der Bewegung, keine Haltung springt in weniger als 0,4 s in eine andere.
+- Reihenfolge wie beim Menschen: Blick, Kopf, Schultern, dann Hand oder Schritt. Danach kurz nachschwingen.
+- Fehlt die Zeit, wird die Einstellung länger, nicht die Bewegung schneller.
+
+### Nichts Lahmes (feste Regel, Nutzer, 26.12.)
+- Das Ende ist der gruseligste Moment des Films. Eine Auflösung mit Worten, Ausweis oder Textnachricht reicht nicht, danach kommt noch ein Bild, das man nicht vergisst.
 
 ## Umgebung und Requisiten: hochwertig wie im echten Leben (Nutzer, 24.12.)
 Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen und außen, Gebäude, Straßen, Möbel, Räume. **Kein Gegenstand aus nackten Kästen, Kugeln und Zylindern.** Die Figuren behalten ihren gezeichneten Stil; die Umgebung wird so detailliert und echt, dass sie daneben nicht billig wirkt.
