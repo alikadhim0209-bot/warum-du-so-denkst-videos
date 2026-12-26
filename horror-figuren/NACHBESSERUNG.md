@@ -31,3 +31,6 @@ Danach: Menge.
 - 1:00–1:04 Wagen: Hände enden vor der Stange. Soll: Fäuste um die Stange, Daumen unten.
 - 0:33 Ratte: Fell und Beine echter, Schwanz sichtbar.
 - Wesen: Zähne wie Spielsteine, Augen wie aufgeklebt. Soll: Zähne im Zahnfleisch, Augen tief in der Naht, Haut aus gespanntem Karton und Weste.
+
+## Kamera neun (`nachtwache`, geprüft 26.12. nachmittags, Commit 1f0a25f)
+Zwölf Punkte an den Film-Chat geschickt: Schlüsselhände 4:43 / 5:31 / 7:02, Knopf 3:27, Hautton 1:12 / 1:20 / 1:38 / 2:20 / 4:52 / 7:04, Linien 4:47 / 6:33, Augenringe, Auftritt 2:22, Standbilder 1:37 / 2:11 / 2:18 / 4:57 / 5:32 / 7:06 / Schluss, Titelbilder, Texte. Erst danach dem Nutzer zeigen, einplanen nur nach Ja.
