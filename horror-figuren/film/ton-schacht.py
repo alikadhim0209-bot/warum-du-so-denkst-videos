@@ -1,5 +1,5 @@
 """Ton fuer "Der Schacht hinter deinem Haus": Stimmen und nur Aufnahmen aus klaenge/ und klaenge-nutzer/ im privaten Repo. Der Schacht atmet leise und kommt bei jedem Blick naeher.
-Voellige Stille bei "Jonas ist noch da" und vor dem letzten Satz. Das Schlucken (lauteste Stelle) ist aus Sog, Wasser, Tuch und tiefem Schlag zusammengesetzt.
+Voellige Stille bei "Jonas ist noch da" und vor dem letzten Satz. Biss, Kauen und Schlucken (lauteste Stelle) liegen getrennt in essen.wav und werden von mix-schacht.sh dazugemischt.
 KL=/pfad/klaenge python3 film/ton-schacht.py <build>  ->  roh.wav, fx.wav, ereignisse.json   (zeiten.json = {s: window.schnitte, z: window.zeiten})"""
 import json, os, sys, glob, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +24,7 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 # ---- Atem des Schachts: tief gelegtes Ausatmen
 am = k('atem_mann'); hu = np.convolve(np.abs(am), np.ones(4800)/4800, 'same'); i0 = int(np.argmax(hu[:int(6*SR)])); am_ = am[max(0, i0 - int(.55*SR)):i0 + int(.8*SR)]
 hauch = norm(rand(hall(filt(tempo(am_, .52), 60, 900), 1.6, 900, .6), .5, 1.2))
-for t, g in ((w('E0', 6, .1), .12), (sn(a('LAUSCH')) + .1, .15), (sn(a('E2')) + .2, .09), (w('E2', 15, .5), .17), (sn(a('RAUCH')) - .05, .22), (sn(a('E9', 2.3)) + .1, .16), (a('AUGEN', -.1), .18), (TE + .1, .26)): leg(at, t, hauch, g)
+for t, g in ((w('E0', 6, .1), .12), (sn(a('LAUSCH')) + .1, .15), (sn(a('E2')) + .2, .09), (w('E2', 15, .5), .17), (sn(a('RAUCH')) - .05, .22), (sn(a('E9', 2.3)) + .1, .16), (a('AUGEN', -.1), .18)): leg(at, t, hauch, g)
 stoffe = [st('stoff', .85, 1.35, .05, .15, 180, 5200), st('vorhang_2', .95, 1.5, .08, .2, 180, 5200), st('vorhang_3', .60, 1.1, .05, .2, 180, 5000), st('vorhang_4', .35, .85, .05, .2, 180, 5000)]
 gras = [ab(f'schaufel_erde_{i}', .30, 500, 6500) for i in (1, 2, 3, 4)]; plump = [ab('koerper_faellt_1', .5, 35, 380), ab('koerper_faellt_2', .5, 35, 300), ab('koerper_faellt_4', .45, 40, 420)]
 tropf = [ab('wassertropfen_1', .22, 150, 5000, .7), ab('wassertropfen_2', .24, 150, 5000, .62), ab('taxi_wassertropfen', .24, 150, 4500, .55)]
@@ -68,13 +68,23 @@ t0 = sn(a('E10')); klack = [ab(f'schritt_stein_{i}', .16, 90, 1500, .7) for i in
 for i, d in enumerate((.35, .95, 1.45, 2.3, 3.0, 4.1, 5.0, 5.8, 6.9)): leg(fx, t0 + d, klack[i % 4], .12, .5*(-1)**i); leg(fx, t0 + d + .12, tropf[(i + 1) % 3], .13, -.4*(-1)**i)
 t0 = w('E10', 11); leg(fx, t0 + .5, schmatz(.38, 2.6), .20); leg(fx, a('MAUL', .3), norm(hall(filt(tempo(am_, .36), 40, 650), 1.8, 700, .7)), .42); leg(fx, a('MAUL', 1.6), schmatz(.33, 1.8, .4), .26)
 # ---- Zunge
-t0 = T['T_S']; leg(fx, t0 - .15, schmatz(.36, 1.5, .2), .42); leg(fx, t0, st('stoff', .1, 1.5, .2, .5, 60, 1200, .7), .20); tr(t0 + .25, plump[1], .22)
+t0 = T['T_S']
+for i, (d, g) in enumerate(((.12, .42), (1.05, .36), (1.98, .32))): leg(fx, t0 + d - .12, schmatz(.36 + .03*i, .9, .2 + .25*i), g); leg(fx, t0 + d, st('stoff', .1 + .3*i, .8 + .3*i, .15, .3, 60, 1400, .75), .22*(1 - .15*i)); leg(fx, t0 + d + .05, gras[i], .13); leg(fx, t0 + d + .20, plump[(1 + i) % 3], .20*(1 - .15*i))
 leg(fx, sn(a('LICHT')) + .1, st('sog_schnitt_4', 0, min(.8, len(k('sog_schnitt_4'))/SR - .01), .3, .3, 90, 1500), .07)
 S0, S1 = a('STILLE', .02), w('J5', 0, -.05)
-# ---- Das Schlucken
-ts = a('SCHLUCK', .55); sog = st('sog_schnitt_1', 0, min(1.2, len(k('sog_schnitt_1'))/SR - .01), .05, .02, 40, 900, .8); sog = sog*np.linspace(0, 1, len(sog))**2; leg(fx, ts - len(sog)/SR, norm(sog), .42)
-sl = norm(filt(k('schlag_tief'), 28, 300)); sl = sl[max(0, int((anschlag(sl) - .004)*SR)):]; tr(ts, rand(sl[:int(.9*SR)], .002, .6), .95, 'Schluck'); leg(fx, ts - .06, schmatz(.30, 1.0, .1), .85); leg(fx, ts + .05, norm(filt(plump[0], 30, 220)), .7); leg(fx, ts + .32, tropf[2], .45); leg(fx, ts + .42, schmatz(.45, .7, .7), .38)
-leg(fx, TE + .55, rand(sl[:int(1.4*SR)], .002, 1.), .16)
+# ---- Biss, Kauen, Schlucken, zufriedenes Atmen: eigene Spur, laeuft in mix-schacht.sh deutlich lauter als alles andere
+es = np.zeros((N, 2)); TB = T['T_BISS']; satt = lambda x, q: np.tanh(norm(x)*q)/np.tanh(q); tief = lambda d: norm(rand(filt(k('schlag_tief'), 28, 260)[max(0, int((anschlag(k('schlag_tief')) - .004)*SR)):][:int(d*SR)], .002, d*.7))
+bi = k('biss_knacken_4'); i = int((anschlag(bi) - .004)*SR); hb_ = np.convolve(bi**2, np.ones(960)/960, 'same'); i = int(np.argmax(hb_ > hb_.max()*.12)); bi = rand(bi[max(0, i - 100):i + int(.62*SR)], .001, .15); bi2 = k('biss_knacken_1'); hb_ = np.convolve(bi2**2, np.ones(960)/960, 'same'); i = int(np.argmax(hb_ > hb_.max()*.12)); bi2 = rand(tempo(bi2[max(0, i - 100):i + int(.45*SR)], .78), .001, .2)
+EV.append([round(TB, 3), 'Biss']); leg(es, TB, satt(bi, 5.), .95); leg(es, TB + .035, satt(bi2, 4.), .50, .15); leg(es, TB, tief(.6), .55)
+sog = st('sog_schnitt_1', 0, min(.6, len(k('sog_schnitt_1'))/SR - .01), .05, .01, 40, 1200, .8); sog = sog[-int(.42*SR):]*np.linspace(0, 1, int(.42*SR))**2; leg(es, TB - .42, sog, .16)
+ka = lambda n, t0, t1, q=.80: rand(tempo(k(n)[int(t0*SR):int(t1*SR)], q), .02, .10)
+for d, (n, t0, t1), (n2, u0, u1), g, pan in ((.74, ('kauen_nass_3', .95, 1.47), ('kauen_nass_1', .55, .95), .62, -.18), (1.36, ('kauen_nass_3', 1.95, 2.50), ('kauen_nass_2', .95, 1.30), .60, .18), (2.00, ('kauen_nass_1', 1.40, 1.92), ('kauen_nass_3', 1.0, 1.3), .56, -.06)):
+    leg(es, TB + d, satt(ka(n, t0, t1), 6.), g*1.2, pan); leg(es, TB + d + .02, satt(ka(n2, u0, u1), 4.), g*.60, -pan); leg(es, TB + d + .06, tief(.4), .22)
+sl = k('schluck_tief_2'); leg(es, TB + 2.66, satt(rand(sl[int(1.08*SR):int(1.90*SR)], .03, .08), 1.8), .74); leg(es, TB + 2.66, rand(filt(sl[int(.34*SR):int(.80*SR)], 60, 3000), .02, .1), .8); leg(es, TB + 2.92, tief(.7), .5)
+at_ = k('atem_schacht_2'); leg(es, TB + 3.72, satt(rand(at_[:int(3.1*SR)], .05, 1.7), 1.3), .27)
+# das Laub sinkt ein, die Kirsche faellt hinein
+kl = k('schluck_tief_4'); leg(fx, TE + .15, rand(filt(kl[int(.3*SR):int(1.5*SR)], 40, 900), .2, .4), .20); tr(T['T_KIR'], tropf[0], .34, 'Kirsche faellt hinein'); leg(fx, TE + .50, ab('schaufel_erde_2', .5, 500, 4500), .07, -.1); leg(fx, T['T_KIR'] + .12, schmatz(.5, .6), .22)
+leg(fx, T['T_KARTE'], tief(1.4), .20)
 fx = np.stack([hall(fx[:, c], .35, 1500, .10)[:N] for c in (0, 1)], 1)
 # ---- Musik: tiefer Ton, ab dem Seil die Klangflaeche "from below"
 dr = filt(k('drone_dunkel'), 32, 420); rms = lambda x: x/np.sqrt((x**2).mean())
@@ -94,7 +104,7 @@ ruf = ru[int(a('R0', -.05)*SR):int(e('R0', .1)*SR)]; fern = hall(filt(ruf, 220, 
 lange = np.hanning(9600)/np.hanning(9600).sum(); h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, lange, 'same'), 0, None)); duck = (1 - .55*np.clip(h/.05, 0, 1))[:, None]
 fxm = fx*(.45 + .55*duck) + at*duck + mus*(.4 + .6*duck)
 st_ = np.interp(tm, [STI0 - .25, STI0, STI1 - .02, STI1, S0 - .25, S0, S1, S1 + .1, e('J5'), e('J5', .1)], [1, 0, 0, 1, 1, 0, 0, .0, 0, 1])[:, None]; fxm *= st_   # die beiden Stellen voelliger Stille
-m = sp*.92 + fxm; m[-int(.02*SR):] *= np.linspace(1, 0, int(.02*SR))[:, None]; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx*st_/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(EV, open(B + '/ereignisse.json', 'w'))
+m = sp*.92 + fxm; es[-int(.02*SR):] *= np.linspace(1, 0, int(.02*SR))[:, None]; m[-int(.02*SR):] *= np.linspace(1, 0, int(.02*SR))[:, None]; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/essen.wav', es, SR, subtype='FLOAT'); FE = fx*st_ + es; sf.write(B + '/fx.wav', FE/max(1, np.abs(FE).max()), SR, subtype='FLOAT'); json.dump(EV, open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); q_ = lambda x, z: db(x[int(z['a']*SR):int(z['b']*SR)])
-print('Stimme minus Hintergrund dB:', ' '.join(f"{q}:{q_(sp, z) - q_(fxm, z):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{q_(sp, z):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel stumme Stellen', ' '.join(f"{q}:{q_(m, z):.0f}" for q, z in Z.items() if not z.get('w')), 'Schluck', round(db(m[int(ts*SR):int((ts + .4)*SR)]), 1))
+print('Stimme minus Hintergrund dB:', ' '.join(f"{q}:{q_(sp, z) - q_(fxm, z):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{q_(sp, z):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel stumme Stellen', ' '.join(f"{q}:{q_(m, z):.0f}" for q, z in Z.items() if not z.get('w'))); print('Essen Spitze', round(20*np.log10(np.abs(es).max()), 1))

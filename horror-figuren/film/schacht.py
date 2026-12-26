@@ -36,9 +36,9 @@ FOLGE = [
   ('jonas', 5, 0.10),   # Alles Gute zum Geburtstag.
   ('SCHLUCK', None, 0.25),
 ]
-EXTRA = dict(ATEM=.5, LAUSCH=1.5, LAUB=.9, BUERO=.5, HEBT=1.3, KERZE=2.5, RAUCH=1.1, STUMM=1.2, SEIL=1.1, AUGEN=1.7, SCHMATZ=2.6, MAUL=3.4, RUF2=2.7, LICHT=1.5, STILLE=3.0, SCHLUCK=2.4)   # Sekunden
+EXTRA = dict(ATEM=.5, LAUSCH=1.5, LAUB=.9, BUERO=.5, HEBT=1.3, KERZE=2.5, RAUCH=1.1, STUMM=1.2, SEIL=1.1, AUGEN=1.7, SCHMATZ=2.6, MAUL=3.4, RUF2=4.2, LICHT=1.5, STILLE=3.0, SCHLUCK=4.6)   # Sekunden
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "jonas": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "rufer": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
-NACH = 3.6
+NACH = 5.4
 PRAE = 'schacht-'
 TEMPO = 1.0
 LAUT = {}
