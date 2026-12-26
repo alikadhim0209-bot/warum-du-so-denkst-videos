@@ -37,6 +37,12 @@ Der Film landet in `fertig/<id>.mp4`.
 - Syntaxfehler kommen sofort mit Datei und Zeile, noch bevor der Browser startet. Fehler in einer Szene nennen Szene und Sekunde.
 - `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
+## Feste Regeln (gelten für jedes neue Video)
+- **Keine Standbilder.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar: Figur, Umgebung oder ruhige Kamerafahrt. Weich, ohne Ruckeln und Zappeln. Jedes Bild rechnen, mindestens 30 pro Sekunde, nie Bilder doppeln.
+- Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
+- **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
+- Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten.
+
 ## Qualitätsregeln
 - **Hook:** Das stärkste Bild steht in den ersten 2 Sekunden. Bild 0,0 s zeigt die Sensation schon in Bewegung.
 - Untertitel liegen bei 66 % Höhe. Gesichter, Hände und Erklärobjekt gehören ins **obere 60 %** (Kameraziel eher tief setzen). Eigene Schrift nur kurz (Zahl, Maß), nie im Untertitelband, nie abgeschnitten.
