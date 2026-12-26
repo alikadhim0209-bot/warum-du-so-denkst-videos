@@ -2,7 +2,7 @@
 KLAENGE=<ordner> python3 ton-blinddate.py <build> -> roh.wav, dazu nur-effekte.wav und ereignisse.json fuer tonpruefe.py. Zeiten aus plan.json wie in web/film-blinddate.js"""
 import json, sys, os, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, oaconvolve
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from schritte import Schritte, treffer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from schritte import Schritte, treffer; from schreckton import schlag as schreck, stille
 B = sys.argv[1]; SR = 48000; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR); F4 = np.float32
 KD = os.environ.get('KLAENGE', '/home/user/claude-ai/klaenge'); ND = KD + '-nutzer'
 a = lambda k, d=0: Z[k]['a'] + d; b = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][min(i, len(Z[k]['w']) - 1)]['a'] + d
@@ -79,7 +79,6 @@ T_(KP + .45, 'Foto wird aufgeklappt', 'papier', .38, -.1, von=.0, bis=.78, ein=.
 # ---- sein Gesicht kippt: nur Herzschlag, dann Stille. Dann alle Stuehle auf einmal
 schlag(KI + .5, .22)
 for i, (n, v0, p) in enumerate((('stuhl_1', .20, -.5), ('stuhl_2', .19, .5), ('stuhl_3', .18, -.2), ('stuhl_4', .20, .3), ('stuhl_ruecken_1', .19, -.4), ('stuhl_1', .15, .1))): T_(ALL + .56 + .012*(i % 3), 'alle Stuehle', n, v0, p, merk=i == 0, von=None, bis=.95, tempo=1 + .05*(i - 2), aus=.3)
-schlag(ALL + .58, .60)
 for i in range(4): S(ALL + .8 + .30*i, 'stoff', .05, (-.4, .4, -.2, .2)[i], von=.2 + .5*i, bis=1.0 + .5*i, aus=.3)
 # ---- Marken: Leder klappt auf
 S(MK, 'stoff', .08, 0, von=.4, bis=1.1, aus=.3)
@@ -96,7 +95,7 @@ S(GES + .30, 'keuchen_mann', .060, .1, 'nah', von=2.7, bis=3.6, ein=.10, aus=.25
 S(FEN + .02, 'wassertropfen_2', .09, -.2, None, von=.18, bis=.75, aus=.3)
 for i, (x, n, v0, d, tp) in enumerate(((.22, 'kauen_nass_1', .25, .62, .55), (.78, 'kauen_nass_2', .10, .55, .50), (1.36, 'schluck_tief_1', .20, 1.3, 1.15))): S(FEN + x, n, .10 + .025*i, (-.35, .35, 0)[i], 'nah', von=v0, bis=v0 + d, tempo=tp, hi=2600, ein=.06, aus=.35); schlag(FEN + x + .22, .20 + .10*i)
 q0 = int((FEN + STILL)*SR); q1 = q0 + int(.09*SR); fx[q0:q1] *= np.linspace(1, 0, q1 - q0)[:, None]; fx[q1:] = 0   # eine halbe Sekunde alles still
-T_(TUER - .06, 'Tuer geht auf', 'turm_eisen_knarrt', .13, .2, merk=False, von=.25, bis=1.7, tempo=1.05, hi=5200, ein=.05, aus=.35); schlag(TUER + .02, .60)
+T_(TUER - .06, 'Tuer geht auf', 'turm_eisen_knarrt', .022, .2, merk=False, von=.25, bis=1.7, tempo=1.05, hi=5200, ein=.05, aus=.35); 
 for i, dt in enumerate((.06, .0, .05, .13, .18, .11, .15, .24)): S(TUER + .36 + dt, 'wassertropfen_1', .055, .1 + .05*(i % 3), 'nah', von=None, bis=.12, tempo=.60 + .04*i, hi=2400, aus=.08)
 def herz(t0, t1, s0, s1, g0, g1):
     t = t0
@@ -113,13 +112,25 @@ def stueck(n, von, t0, t1, g, ein, aus):
     m = musik(n, von, t1 - t0 + .1); m = filt(m, 45, 5000); h = np.sqrt(oaconvolve((m**2).mean(1), np.hanning(2*SR)/SR, 'same').clip(1e-7)); m = m*((h/np.median(h))**-.6)[:, None]; m /= np.sqrt((m**2).mean()) + 1e-9; L = int((t1 - t0)*SR); m = np.array(m[:L], F4); q, r = int(ein*SR), int(aus*SR); m[:q] *= np.linspace(0, 1, q)[:, None]; m[-r:] *= np.linspace(1, 0, r)[:, None]; i = int(t0*SR); m = m[:N - i]; mus[i:i + len(m)] += m*g
 U = 'The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe.mp3'; G = 'Doppelg_nger__Dark__Unsettling_Horror_Music__Copyright_Safe.mp3'
 stueck(U, 6, .0, a('TELLER'), .010, .6, .8); stueck(G, 38, a('TELLER', -.4), a('FOTO', .5), .013, 1., .8); stueck(U, 62, a('FOTO'), a('C5'), .012, 1., .6); stueck(G, 120, a('C5'), KI + .6, .015, 1.2, .8); stueck(G, 255, MK + .1, FEN + STILL, .017, .6, .03); stueck(G, 285, KA - .02, D, .015, .3, .8)
+# ---- Spannung aus Angst: Brummen ab der Warnung, Herzschlag, der schneller wird, schiefe Geigen, die steigen
+flaeche('spannung_teppich_1', a('K0'), a('NICKT', .3), .10, 2., 1.2); flaeche('spannung_teppich_2', a('FOTO', .5), a('C5'), .10, 2., 1.2); flaeche('spannung_teppich_1', a('C5'), ALL, .15, 1.5, .1); flaeche('spannung_teppich_2', MK + 1., EN, .10, 1.5, .8); flaeche('spannung_teppich_1', EN, FEN + STILL, .20, 1., .05)
+flaeche('herz_schneller_1', a('C5'), KI + .3, .10, 1.5, .5); flaeche('herz_schneller_2', EN + .4, FEN + STILL, .22, 1., .03)
+flaeche('geigen_steigen_1', KI - .6, ALL + .1, .10, 1.8, .08); flaeche('geigen_steigen_2', NACHR + .4, FEN + STILL, .20, 2.4, .03)
+# ---- Schreck: erst fast still, dann mindestens vier Klaenge uebereinander genau auf dem Bild. Der letzte ist der staerkste
+sch = np.zeros((N, 2)); S1, S2 = ALL + .57, TUER + .22; kl = lambda *n: [K(x, aus=.4) for x in n]
+schreck(sch, S1, kl('schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2'), [.80, .80, .72, .38])
+schreck(sch, S2, kl('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), [.8, 1., .8, .9]); schreck(sch, S2 + .16, kl('knochen_brechen_2', 'schrei_verzerrt_2', 'geigen_reissen_2'), [.6, .5, .4])
+E += [[round(S2, 4), 'Schreck am Schluss']]   # der erste liegt auf 'alle Stuehle'
+for z in (bett, mus, fx): stille(z, S1 - .02, .75, .2, .06)
+stille(mus, KA, .9, .1)
+sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT')
 # ---- Mischung: Musik und Raum im Satz weit unter der Stimme, Geraeusche mindestens 9 dB
 sb = lambda x: filt(x.mean(1), 300, 4000); q = lambda x: 20*np.log10(rms(x)); T = np.arange(N)/SR; s1 = sb(st); im = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
 def senke(x, ziel, tief):
     s2 = sb(x); g = np.ones(N)
     for k, z in satz: f = min(0, q(im(s1, z)) - q(im(s2, z)) - ziel); g = np.minimum(g, np.interp(T, [z['a'] - .3, z['a'] - .02, z['b'], z['b'] + .5], [1, 10**(max(f, -tief)/20), 10**(max(f, -tief)/20), 1]))
     x *= g[:, None].astype(F4)
-sf.write(B + '/nur-effekte.wav', fx, SR, subtype='FLOAT'); json.dump(E, open(B + '/ereignisse.json', 'w'), ensure_ascii=False)
+sf.write(B + '/nur-effekte.wav', (fx + sch).astype(F4), SR, subtype='FLOAT'); json.dump(E, open(B + '/ereignisse.json', 'w'), ensure_ascii=False)
 grund = bett + mus; senke(grund, 23, 18); senke(fx, 11, 10)
 m = st + fx + grund; m = np.stack([filt(m[:, c], 28) for c in (0, 1)], 1); m[-int(.25*SR):] *= np.linspace(1, 0, int(.25*SR))[:, None]; m = np.tanh(m*1.3)/1.3
 assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT')

@@ -156,7 +156,8 @@ function gast(i, t, o = {}) { const p = GA[i], [x, z, g, s] = GS[i], u = AUF + .
   if (!steht) Object.assign(koer, { sitz: SITZ, knie: mix(.40, .15, k), auf: k }); const mz = MK0 - .55 + .05 * i - (i === 2 ? .22 : 0), tisch = (sd) => { const sig = g > 0 ? 1 : -1, zz = z + (sd === 'Left' ? -sig : sig) * .21; return liegt(x + sig * .36, zz, sig, (z - zz) * 1.6); };
   spiel(p, t, koer, o.L || [[0, tisch('Left')], [u - .05, loesen, 1.05], [u + 1.02, seitlich, 1.25], [u + 2.28, 'haengen', .9]], o.R || [[0, tisch('Right')], [u - .05, loesen, 1.05], [u + 1.02, seitlich, 1.25], [u + 2.28, 'haengen', .9], [mz, halte(markeLage(i), null, 0, .0045), .7]], []);
   const m = MK[i], an = t > mz + .32; m.visible = an; if (an) { const l = ausHand(p, 'Right', 0, .0045); m.quaternion.copy(l.q); m.position.copy(l.p).add(v(0, .1215, 0).applyQuaternion(l.q)); m.position.add(v(0, 0, 0)); m.updateMatrixWorld(true); } }
-const WAND = [[-2.02, -.36], [-1.70, -.56], [-2.12, .39], [-1.50, .52], [-2.46, -.05], [-1.46, .03]]; const gaeste = (t, nur = GP) => nur.forEach((i) => gast(i, t));
+const WAND = [[-2.02, -.36], [-1.70, -.56], [-2.12, .39], [-1.50, .52], [-2.46, -.05], [-1.46, .03]]; const hautTon = (p, k) => { for (const o of p.f.netze) if (/^(kopf|koerper|haende)$/.test(o.name)) o.material.color.setScalar(k); };   // gleicher Hautton in jeder Einstellung: der Mann in Tuerkis wirkte im hellen Licht orange, im Halbdunkel fast schwarz
+const gaeste = (t, nur = GP) => { nur.forEach((i) => gast(i, t)); hautTon(GA[2], t >= MK0 ? .72 : t >= ALL ? 1.14 : 1); hautTon(GA[0], t >= C8B && t < EN ? 2.2 : 1); };
 
 // Tisch: was liegt wo
 const RQ = (y) => new Q().setFromAxisAngle(v(0, 1, 0), y * RAD), legen = (o, x, z, ry, h = 0) => { rein(o, R); o.position.set(x, TH + .0015 + h, z); o.quaternion.copy(RQ(ry)); };
@@ -267,17 +268,17 @@ E(KI, (t, u) => nahV(t, weich(u), { nah: .80, rein: .24, y: -.045, fov: 42, lich
 // 14 alle stehen auf
 const viktorHinten = (t) => { viktor(t); legen(MA, ...MV1); MA.auf(OFFEN); KEYRUH(); handyFlach(...FV); };
 E(ALL, (t, u) => { R.stimmung({ von: [-.6, 2.3, 1.2], auf: [-2.4, 1.0, 0], key: 7, fern: 13, win: .95 }); viktorHinten(t); clara(t); gaeste(t); return cam(t, V([1.55, 1.62, .42], [1.38, 1.66, .38], weich(u)), [-2.2, 1.05, -.04], 56); });
-E(MK0, (t, u) => { R.stimmung({ von: [-.9, 2.2, .6], auf: [-2.4, 1.3, .3], key: 6.5, fern: 12, win: .95 }); clara(t); gaeste(t); for (const g of GA) { sanft(g, 1); hell(g); } return cam(t, V([.62, 1.62, .0], [.44, 1.60, .0], weich(u)), [-1.8, 1.22, 0], 60); });
+E(MK0, (t, u) => { R.stimmung({ von: [-.9, 2.2, .6], auf: [-2.4, 1.3, .3], key: 6.5, fern: 12, win: .95 }); clara(t); gaeste(t); for (const g of GA) { sanft(g, 1); hell(g); } hautTon(GA[2], .72); return cam(t, V([.62, 1.62, .0], [.44, 1.60, .0], weich(u)), [-1.8, 1.22, 0], 60); });
 const nahM = (i, nur) => (t, u) => { R.stimmung({ von: [-.9, 2.1, .3], auf: [WAND[i][0], 1.3, WAND[i][1]], key: 5.5, fern: 8 }); gaeste(t, nur); const m = MK[i].position, a = GA[i].f.obj.rotation.y, f = v(sin(a), 0, cos(a)); hell(GA[i]); sanft(GA[i], 1); const p = m.clone().addScaledVector(f, mix(.50, .46, u)); return cam(t, [p.x, p.y + .06, p.z], [m.x, m.y + .055, m.z], 46); };
 E(MK0 + 1.70, nahM(3, [3, 2, 4, 0]), { look: 'ding' });
 E(MK0 + 3.15, nahM(0, [0, 2, 3]), { look: 'ding' });
 E(D('V6', -.10), (t, u) => nahV(t, u, { nah: .80, licht: { key: 5.5 } }), { look: 'nah' });
 // 15 Clara, hinter ihr alle
 const C8 = D('C8', -.12);
-E(C8, (t, u) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t, [0, 2, 3, 4, 5]); sanft(kl, 1); return cam(t, V([.16, 1.26, .22], [.06, 1.25, .18], u), [CX + .02, 1.18, 0], 48); }, { look: 'nah' });
-E(w0('C8', 7, -.10), (t, u) => { R.stimmung({ von: [.6, 1.7, .4], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t, [0, 2, 3, 4, 5]); sanft(kl, 1); return cam(t, V([-.06, 1.23, -.03], [-.20, 1.23, .0], u), [CX + .02, 1.16, 0], 46); }, { look: 'nah' });
+E(C8, (t, u) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t, [0, 2, 3, 4, 5]); sanft(kl, 1); for (const g of GA) sanft(g, 1); return cam(t, V([.16, 1.26, .22], [.06, 1.25, .18], u), [CX + .02, 1.18, 0], 48); }, { look: 'nah' });
+E(w0('C8', 7, -.10), (t, u) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t, [0, 2, 3, 4, 5]); sanft(kl, 1); for (const g of GA) sanft(g, 1); return cam(t, V([-.06, 1.23, -.03], [-.20, 1.23, .0], u), [CX + .02, 1.16, 0], 46); }, { look: 'nah' });
 // 16 Schluss. a) zwei Beamte halten ihn, sein Handy summt; b) Nr. 1, 2, 3 kommen online, jedes Mal wird das Licht eine Stufe dunkler; c) Nachricht von Nr. 3; d) sein Laecheln faellt; e) die Gesichter im Fenster; f) die Tuer
-const EN = D('ENDE'), ON = [EN + 1.70, EN + 2.30, EN + 2.90], NACHR = EN + 3.65, GES = EN + 6.60, FEN = EN + 8.35, TUER = EN + 11.05, STILL = 2.15;
+const C8B = w0('C8', 7, -.10), EN = D('ENDE'), ON = [EN + 1.70, EN + 2.30, EN + 2.90], NACHR = EN + 3.65, GES = EN + 6.60, FEN = EN + 8.35, TUER = EN + 11.05, STILL = 2.15;
 const stufeL = (t) => { let k = 1; ON.forEach((a, i) => { const u = t - a; if (u > 0) k = mix([1, .74, .52][i], [.74, .52, .34][i], weich(u / .10)) * (u < .30 ? 1 - .35 * Math.pow(Math.abs(sin(u * 38)), 3) * (1 - u / .30) : 1); }); return k; };
 const lichtE = (t, o) => { const k = stufeL(t); R.stimmung({ ...o, k, grund: (o.grund ?? 1) * mix(.8, 1, k) }); R.glueh?.(k); };
 const surrt = (t) => { const u = (t - EN - .30) % 1.05, an = t > EN + .30 && u < .55 ? 1 : 0; return an * sin(PI * cl(u / .55)); };
@@ -291,7 +292,7 @@ const schulterGriff = (p, s, seite) => einmal('sch' + p.f.nm + s, () => { const 
   const x = schmiege(p, s, { P, F, N, ab, hoch: h, auf: [-6, 2, 2], zu: [62, 62, 40], art: 'glied', s: 6, daumen: { start: [10, 10, 10], fest: 500 } }); return { ...x, d: x.P.clone().sub(A), F, N }; });
 const haelt = (seite) => (t, s, p) => { const g = schulterGriff(p, s, seite); return { p: ANK(seite).add(g.d), F: g.F, N: g.N, pol: p.rd(p.hand[s].sg * .8, -.7, -.3), fi: g.fi, fest: true, geraet: true }; };
 const WACHE = [[0, .50, -128, 'Left', 'Left'], [2, -.50, -52, 'Right', 'Right']];
-const wache = (t) => { for (const [i, z, g, seite, s] of WACHE) { const p = GA[i], H_ = [[0, haelt(seite)]], X_ = [[0, (t, q, p) => { const x = seitlich(t, q, p); x.p.add(v(.16, 0, Math.sign(z) * .03)); return x; }]]; spiel(p, t, { ort: [1.06, z, g], emo: em('fest'), blick: bl(.83, 1.15, 0), rumpf: rp(i ? 18 : 7, 0, s === 'Left' ? 4 : -4) }, s === 'Left' ? H_ : X_, s === 'Right' ? H_ : X_, []); hell(p); } };
+const wache = (t) => { for (const [i, z, g, seite, s] of WACHE) { const p = GA[i], H_ = [[0, haelt(seite)]], X_ = [[0, (t, q, p) => { const x = seitlich(t, q, p); x.p.add(v(.16, 0, Math.sign(z) * .03)); return x; }]]; hautTon(p, i === 2 ? .9 : 1); spiel(p, t, { ort: [1.06, z, g], emo: em('fest'), blick: bl(.83, 1.15, 0), rumpf: rp(i ? 18 : 7, 0, s === 'Left' ? 4 : -4) }, s === 'Left' ? H_ : X_, s === 'Right' ? H_ : X_, []); hell(p); } };
 const tischE = () => { KEYRUH(); legen(MA, ...MV1); MA.auf(OFFEN); };
 E(EN, (t, u) => { lichtE(t, { von: [-.5, 2.1, 1.0], auf: [VX, 1.05, 0], key: 5.5 }); viktor(t, { L: [[0, VL]] }); wache(t); tischE(); handyE(t, 'liste2', 0); sanft(vi, 1); hell(vi); return cam(t, V([-.66, 1.46, .16], [-.56, 1.43, .15], weich(u)), [.86, 1.06, .02], 52); }, { look: 'warm' });
 const aufHandy = (t, a, b, d0, d1) => { const u = weich((t - a) / (b - a)), d = mix(d0, d1, u); return cam(t, [FV[0] + d * .34, TH + d * .94, FV[1] - d * .01], [FV[0] - .003, TH, FV[1]], 40); };

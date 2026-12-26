@@ -1,6 +1,6 @@
 # blinddate („Das vierte Date“): Prüfung der dritten Fassung
 
-Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. Länge 1:44 (vorher 1:31), 1080 × 1920, 68 MB, 2501 Bilder, alle neu gerechnet.
+Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. Länge 1:44 (vorher 1:31), 1080 × 1920, 67 MB, 2501 Bilder, alle neu gerechnet.
 
 ## Was neu ist
 1. **Flasche:** ganze Hand um den Bauch, Eingießen als eine Bewegung, Strahl trifft das Glas, der Spiegel steigt.
@@ -17,9 +17,24 @@ Der Film ist in der Mitte gut 4 s länger geworden statt 1 bis 2 s, damit Aufste
 
 ## Gemessen
 - Stimmen und Untertitel unverändert. Lippen zu bei m/b/p 20 von 20, offen bei Selbstlauten 46 von 46.
-- Geräusche: 24 von 24 am richtigen Bild, im Mittel 6 ms daneben, höchstens 35 ms.
-- Lautstärke am fertigen Video: −14,6 LUFS, Spitze −4,0 dB. Musik und Raum mindestens 23 dB unter den Stimmen. Vor der Tür eine halbe Sekunde Stille.
+- Geräusche: 25 von 25 am richtigen Bild, im Mittel 4 ms daneben, höchstens 17 ms.
+- Lautstärke am fertigen Video: −16,2 LUFS, Spitze −1,1 dB (neue Schreckregel). Musik, Brummen und Raum mindestens 23 dB unter den Stimmen. In den Pausen kommt die Spannung bis auf 9 dB heran, gewollt nach der Schreckregel.
+- Standbilder (`freezedetect`, −60 dB, 0,4 s): keine einzige Stelle.
 - Gehen bestanden (5 Schritte), Handy in der Hand: 71 Bilder ohne Durchdringung.
+
+## Schreckmomente (`schreckton.py pruefe` am fertigen Video)
+Erster Schreck: alle Gäste stehen auf. Letzter und stärkster: die Finger legen sich um die Tür. Je vier Klänge übereinander (Schlag, Schrei, Geigen, Knochen), am Schluss sieben. Dazu Brummen, schneller werdender Herzschlag und steigende Geigen.
+```
+75.53 s  Schlag   -7.5  lautestes davor  -12.6  (+5.1, Handy +5.2)  Stille davor 0.9 s   gut
+ 101.01 s  Schlag   -6.9  lautestes davor  -15.6  (+8.7, Handy +20.1)  Stille davor 0.7 s   gut
+gesamt -16.2 LUFS, Spitze -1.1 dB
+bestanden
+```
+
+## Hautton (aus jeder Einstellung Gesicht, Nacken und Hände verglichen)
+- Clara, Viktor und die Kellnerin sind überall gleich, der Schatten im Gesicht der Kellnerin ist rund 22 % dunkler als die Lichtseite.
+- Behoben: Der Beamte in Türkis war bei den Ausweisen orange, vorher dunkelbraun.
+- Der ältere Beamte steht bei 1:27 im dunklen Bildrand und ist dort bis zu 34 % dunkler als sonst (vorher 37 %).
 
 ## Winkelsprünge (ganzer Film)
 ```
@@ -59,9 +74,9 @@ Bilder geprueft 2501 | Stellen 7 | Bilder mit Durchdringung 32
 ```
 
 ## Gemeinsame Handprüfung (`handpruefe.js`, jedes 6. Bild, geänderte Stellen dichter)
-Sie meldet nicht „bestanden“, sondern 57 Stellen über 1 mm. Danach wurden drei davon behoben: Hand am Glas bei 76 s, Finger am Ohr bei 39 s, Hand an den Locken bei 78,6 s. Die beiden Stellen wurden neu gemessen und neu gerechnet, der ganze Film danach nicht noch einmal. Der Rest:
+Sie meldet nicht „bestanden“, sondern 56 Stellen über 1 mm. Drei echte Stellen sind behoben (Hand am Glas bei 76 s, Finger am Ohr bei 39 s, Hand an den Locken bei 78,6 s), danach wurde der ganze Film noch einmal gemessen. Der Rest:
 - **Fehlalarm:** immer gleiche 13,0 und 3,0 mm bei Gästen, deren Hände auf der Tischdecke liegen. 18,9 mm „Plane“ bei 54 s ist das Foto, das unter dem Deckel liegt.
-- **Echt, aber klein:** Hände der Gäste am Dienstausweis bis 2,3 mm, Hände an der Tischdecke 1,6 bis 2,4 mm, Finger am Ohr 2,5 mm (Griff), Gästehände an Gläsern im Hintergrund bei 76,2 s für wenige Bilder bis 4,9 mm.
+- **Echt, aber klein:** Hände der Gäste am Dienstausweis bis 2,3 mm, Hände an der Tischdecke 1,6 bis 2,4 mm, Finger am Ohr 2,5 mm (Griff), zwei Gästehände an Gläsern im Hintergrund bei 76,2 s für ein bis zwei Bilder (2 mm, in der dichteren Messung bis 4,9 mm).
 
 ## Bleibt (alles klein)
 - **76,2 s:** Zwei Gäste im Hintergrund nehmen die Arme beim Aufstehen etwas flott vom Tisch.
