@@ -47,7 +47,7 @@ S = Schritte(KL); L = [[t, 'resi', 'Left' if i % 2 else 'Right', 'treppe', 'jogg
 # ---- Stube: Glut im Kachelofen ganz leise, Tuch, Maske auf dem Tisch, Haende
 o0 = schn(a('E7')); tu = schn(a('TUER')); of = rms(filt(k('turm_ofen'), 180, 5200)); teppich(fx, of, o0, a('HEBT'), [(o0, 1), (a('D0'), .7), (a('HEBT'), .5)], .0050, 1, -.4, .3, .4)
 leg(fx, a('HEBT', .08), norm(filt(st('stoff', .1, .9, .1, .3), 200, 3800)), .065); m0 = schn(a('HEBT', .74)); m1 = schn(a('O1', -.12)); km = norm(rand(filt(k('kauen_nass_2')[int(.1*SR):int((.1 + m1 - m0)*SR)], 150, 5200), .02, .10)); leg(fx, m0, km, .10)
-hz = norm(filt(st('schritt_holz_2', max(0, anschlag(k('schritt_holz_2')) - .02), anschlag(k('schritt_holz_2')) + .22, .002, .12), 160, 2600)); tr(ZT['legen'] - .02, hz, .16, 'Maske liegt auf dem Tisch')
+hz = norm(filt(st('schritt_holz_2', max(0, anschlag(k('schritt_holz_2')) - .02), anschlag(k('schritt_holz_2')) + .22, .002, .12), 160, 2600)); tr(a('O1', .50) - .02, hz, .16, 'Maske liegt auf dem Tisch')
 # ---- Kammertuer: Finger kratzen ueber die Diele
 kr = k('kratzen_1'); i0 = anschlag(kr); tr(ZT['hand'], norm(rand(filt(kr[int(max(0, i0 - .02)*SR):int((i0 + .80)*SR)], 250, 5200), .002, .12)), .13, 'Finger kratzen am Boden', .35)
 # ---- Haustuer geht auf: Knarren, Wind, die Glocken stehen davor
@@ -62,14 +62,25 @@ se = schn(a('SCHLUSS')); di = filt(k('diele_knarrt'), 200, 3400); i1 = anschlag(
 for t, n, g in ((a('E11', 2.0), 0, .07), (a('E11', 2.9), 1, .08), (a('E11', 3.6), 2, .08), (se - 1.05, 3, .05), (se - .55, 4, .05), (se - .12, 5, .05), (se + .22, 1, .055), (se + .48, 3, .055), (se + .70, 0, .06), (se + .92, 4, .06), (se + 1.10, 2, .055)): tr(t, knack[n % len(knack)], g, None, -.25)
 tr(se - .80, rand(di[:int(.7*SR)], .002, .3), .04, None, .4)
 ta = schn(a('TAFEL')); teppich(fx, wd, ta - .1, D - .02, [(ta - .1, 0), (ta + .4, 1), (D - .5, .8), (D, 0)], .012, 9); tr(ta + .45, hall(filt(EIN[:int(2.0*SR)], 150, 5000), .8, 2600, .3), .12, 'Glocke auf der Schlusstafel', -.2)
+# ---- Jede Maske hat leise eigene Laute (GM = Ordner mit Klaengen der gemeinsamen Sammlung), beim Tueroeffnen und Kopfrucken naeher
+GM = os.environ['GM']; gm = lambda n: filt(lade(f'{GM}/{n}.mp3'), 70, 4200); wes = np.zeros((N, 2)); ZR = [rms(gm('monster-zombie_ruhig')), rms(gm('monster-zombie_ruhig_2')), rms(filt(k('atem_schacht_2')[:int(5*SR)], 60, 3000))]
+def tief(x, f): return np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x)   # langsamer = tiefer
+def laut_(t0, t1, i, f, g, ab=.3, pan=0.): x = tief(ZR[i], f)[int(ab*SR):]; n = min(len(x), int((t1 - t0)*SR)); leg(wes, t0, rand(x[:n], min(.25, (t1 - t0)*.3), min(.35, (t1 - t0)*.4)), g, pan)
+for t0, t1, i, f, g, ab, pan in ((.5, s2, 2, .70, .013, .2, .3), (s1, SC[3], 0, .74, .024, .2, 0), (SC[3], SC[4], 1, .62, .024, .4, 0), (SC[4], SC[5], 2, .60, .024, .2, 0), (SC[9], SC[10], 1, .92, .022, .6, .1), (SC[13], SC[14], 0, .60, .024, .8, 0), (SC[14], SC[15], 1, .70, .030, .2, 0), (SC[16], halt - .1, 0, .66, .022, 1.5, 0),
+    (ZT['hoch'] + 1.6, a('E6', -.1), 1, .58, .020, .3, 0), (ZT['neig'] - .25, ZT['tritt'] + .5, 0, .56, .050, .2, -.1), (ZT['neig'] + .05, e10 + .1, 1, .66, .036, .3, .4)): laut_(t0, t1, i, f, g, ab, pan)
+tk = rms(filt(k('wanduhr'), 250, 7000)); teppich(fx, tk, SC[6] - .5, SC[7] + .6, [(SC[6] - .5, .2), (SC[6], 1), (SC[7], 1), (SC[7] + .6, .2)], .022, .4)   # Wecker tickt
+sm = k('klassentreffen_schrank_schrammt'); m2 = a('O1', 1.35); tr(m2, norm(rand(filt(sm[int(1.2*SR):int(2.1*SR)], 220, 3200), .08, .2)), .085, 'Maske wird geschoben')
+leg(fx, a('O1', .95), norm(filt(st('stoff', .85, 1.4, .05, .25), 250, 3800)), .05); leg(fx, ZT['hand'] - .28, norm(filt(st('stoff', .9, 1.35, .05, .2), 250, 3200)), .045, .3)
+ol = lade(f'{GM}/mensch-lachen_leise_oma.mp3'); io = anschlag(ol/np.abs(ol).max()); leg(fx, e('O1', -.02), hall(norm(rand(filt(ol[max(0, int((io - .03)*SR)):][:int(.75*SR)], 160, 5000), .01, .35)), .32, 3000, .09), .075)   # Oma schmunzelt, waehrend an der Kammer schon gekratzt wird
 # ---- Atem: nur wo man ihn sieht (Wolken), nach der Treppe Keuchen
 ein, aus = AT.zerlege(lade(f'{KL}/keuchen_frau.ogg')); r = np.random.default_rng(4)
 def puste(t, d, g):
     s, m = aus[int(r.integers(len(aus)))]; s = filt(s, 350, 4200); leg(at, t + d*.45 - m/SR, s, g); s, m = ein[int(r.integers(len(ein)))]; s = filt(s, 400, 5000); leg(at, max(0, t - .32 - m/SR), s, g*.45)
-F = [(s2, s1, .035), (w('E2', 17), s3, .05), (wi, z5, .035), (s4, schn(w('E4', 13)), .045), (schn(a('E6')), schn(a('LAUF')), .045), (schn(a('LAUF')), o0, .085), (o0, o0 + 1.2, .05), (schn(a('E8')), schn(w('E8', 5)), .05), (schn(w('K0', 6)), tu, .04)]
+F = [(s2, s1, .035), (w('E2', 17), s3, .05), (wi, z5, .035), (s4, schn(w('E4', 13)), .060), (schn(a('E6')), schn(a('LAUF')), .080), (schn(a('LAUF')), o0, .11), (o0, o0 + 1.6, .075), (schn(a('E8')), schn(w('E8', 5)), .075), (schn(w('K0', 6)), tu, .07)]
 for t, d, _ in ZT['hauch']:
     for t0, t1, g in F:
         if t0 - .05 < t < t1 - .1 and not a('D0', -.4) < t < e('D0'): puste(t, d, g); break
+[puste(t, .5, g) for t, g in ((e('D0', .08), .075), (e('E9', .06), .06))]
 leg(at, a('E11', .02), norm(rand(filt(k('atem_frau'), 380, 3800)[int(.05*SR):int(.62*SR)], .01, .15)), .13)
 # ---- Musik: ein tiefer Ton, nur an wenigen Stellen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
@@ -108,7 +119,7 @@ h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600)
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
 md = 1 - .77*uniform_filter1d(np.clip(maximum_filter1d(h, int(.5*SR))/.03, 0, 1), int(.3*SR))   # Musik bleibt waehrend eines ganzen Satzes unten
 sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
-HG = fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*md[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+HG = fx*(.45 + .55*duck[:, None]) + wes*(1 - .62*uniform_filter1d(np.clip(maximum_filter1d(h, int(.25*SR))/.03, 0, 1), int(.2*SR)))[:, None] + at*duck[:, None] + mus*md[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(HG[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w')))
