@@ -172,16 +172,16 @@
    ],
    "kamera": [
     [
-     1.795,
+     1.875,
      1.175,
-     1.6
+     1.62
     ],
     [
-     1.765,
+     1.845,
      2.55,
      1.55
     ],
-    0.78,
+    0.74,
     4.0
    ],
    "sfx": [
@@ -272,7 +272,7 @@
     "graphic": {
      "kind": "zettel",
      "data": {
-      "text": "REGELN\nFutter erst um 8!\nKein Betteln!\nKeine Ausnahme!"
+      "text": "REGELN\nFutter um 8!\nKein Betteln!\nNiemals!"
      }
     }
    },
@@ -289,7 +289,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "papier",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "holztisch",
     "data": {
      "eigen": "ohrstoepsel"
@@ -328,7 +328,38 @@
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
      "look": "tisch_b",
-     "empty": "RL"
+     "empty": "RL",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_b",
@@ -357,7 +388,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "uhr",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "wand",
     "data": {
      "zeit": "5:00"
@@ -412,7 +443,7 @@
      "outfit": "drinnen",
      "mark": "tisch_a",
      "pose": "haende_tisch",
-     "emotion": "genervt",
+     "emotion": "misstrauisch",
      "look": "lena",
      "empty": "RL",
      "props": [
@@ -421,15 +452,63 @@
        "hand": "tisch",
        "at": [
         0,
-        0.6
+        0.63
        ],
        "flach": 1,
-       "dreh": 8
+       "dreh": 8,
+       "data": {
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
+       }
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_b",
+   "kamera": [
+    [
+     2.75,
+     -0.22,
+     1.42
+    ],
+    [
+     1.2,
+     -0.34,
+     1.03
+    ],
+    1.02,
+    4.0
+   ],
    "weg": [
     "tisch_dinge",
     "tisch_glas"
@@ -478,10 +557,13 @@
        "hand": "tisch",
        "at": [
         0,
-        0.6
+        0.63
        ],
        "flach": 1,
-       "dreh": 8
+       "dreh": 188,
+       "data": {
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
+       }
       }
      ],
      "beats": [
@@ -495,10 +577,55 @@
        "word": 0,
        "look": "viktor"
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_a",
+   "kamera": [
+    [
+     0.75,
+     -0.22,
+     1.4
+    ],
+    [
+     2.3,
+     -0.34,
+     1.01
+    ],
+    1.0,
+    4.0
+   ],
    "weg": [
     "tisch_dinge",
     "tisch_glas"
@@ -528,7 +655,38 @@
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
      "look": "lena",
-     "empty": "RL"
+     "empty": "RL",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_b",
@@ -569,10 +727,13 @@
        "hand": "tisch",
        "at": [
         0,
-        0.6
+        0.63
        ],
        "flach": 1,
-       "dreh": 8
+       "dreh": 188,
+       "data": {
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
+       }
       }
      ],
      "beats": [
@@ -581,7 +742,38 @@
        "word": 4,
        "emotion": "lacht"
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_a",
@@ -633,7 +825,38 @@
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
      "look": "viktor",
-     "empty": "RL"
+     "empty": "RL",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "partner": "tisch_a",
@@ -682,7 +905,38 @@
       0.06,
       0,
       0
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     },
     {
      "key": "lena",
@@ -703,12 +957,46 @@
        "hand": "tisch",
        "at": [
         0,
-        0.6
+        0.63
        ],
        "flach": 1,
-       "dreh": 8
+       "dreh": 188,
+       "data": {
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
+       }
       }
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.075,
+        -0.405,
+        0.019
+       ],
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -8,
+       10
+      ]
+     }
     }
    ],
    "weg": [
@@ -855,7 +1143,7 @@
     "graphic": {
      "kind": "zettel",
      "data": {
-      "text": "FRÜHSTÜCK\nnur bei Lena!\nViktor, Lena, Emil"
+      "text": "FRÜHSTÜCK\nnur bei\nLena!\nV. + L. + E."
      }
     }
    },
@@ -920,16 +1208,16 @@
    ],
    "kamera": [
     [
-     1.795,
+     1.875,
      1.175,
-     1.6
+     1.62
     ],
     [
-     1.765,
+     1.845,
      2.55,
      1.55
     ],
-    0.78,
+    0.74,
     4.0
    ],
    "sfx": [],
@@ -943,7 +1231,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "handy",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "holztisch",
     "data": {},
     "graphic": {

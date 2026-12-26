@@ -192,7 +192,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "haende_tisch",
+     "pose": "sitzt",
      "emotion": "aengstlich",
      "look": [
       0.42,
@@ -201,34 +201,87 @@
      ],
      "over": {
       "arm_L": {
+       "space": "thigh",
        "at": [
-        0.085,
-        -0.54,
-        0.031
+        -0.015,
+        0.3,
+        0.085
+       ],
+       "dir": [
+        -0.42,
+        -0.9,
+        -0.05
+       ],
+       "palm": [
+        0.05,
+        0,
+        -1
        ],
        "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
+        0.35,
+        1,
+        -0.3
+       ],
+       "curl": [
+        14,
+        20,
+        26,
+        32
+       ],
+       "thumb": [
+        8,
+        12,
+        14
+       ],
+       "thumb_in": 10,
+       "joints": [
+        1.0,
+        1.25,
+        0.8
+       ],
+       "spread": 0
       },
       "arm_R": {
+       "space": "thigh",
        "at": [
-        0.085,
-        -0.54,
-        0.031
+        -0.015,
+        0.3,
+        0.085
+       ],
+       "dir": [
+        -0.42,
+        -0.9,
+        -0.05
+       ],
+       "palm": [
+        0.05,
+        0,
+        -1
        ],
        "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "clav": [
-       0,
-       -20,
-       4
-      ]
+        0.35,
+        1,
+        -0.3
+       ],
+       "curl": [
+        14,
+        20,
+        26,
+        32
+       ],
+       "thumb": [
+        8,
+        12,
+        14
+       ],
+       "thumb_in": 10,
+       "joints": [
+        1.0,
+        1.25,
+        0.8
+       ],
+       "spread": 0
+      }
      }
     }
    ],
@@ -252,16 +305,16 @@
    "note": "Ruth sitzt nachts allein am Tisch und starrt den zugedeckten Käfig an.",
    "kamera": [
     [
-     2.55,
-     -0.1,
-     1.22
+     2.6,
+     0.06,
+     1.24
     ],
     [
      1.22,
-     -0.27,
-     1.02
+     -0.31,
+     1.03
     ],
-    1.05,
+    1.02,
     4.0
    ]
   },
@@ -305,7 +358,7 @@
    "set": "wohnung",
    "variant": "nacht",
    "focus": "ruth",
-   "size": "nah",
+   "size": "gross",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -320,38 +373,7 @@
       0.42,
       0.55,
       -0.15
-     ],
-     "over": {
-      "arm_L": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "arm_R": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "clav": [
-       0,
-       -20,
-       4
-      ]
-     }
+     ]
     }
    ],
    "dinge": [
@@ -374,16 +396,16 @@
    "note": "Ruth ärgert sich: Jemand spielt ihr einen Streich.",
    "kamera": [
     [
-     2.35,
-     -0.16,
-     1.22
+     2.3,
+     -0.22,
+     1.19
     ],
     [
      1.24,
-     -0.33,
-     1.06
+     -0.36,
+     1.125
     ],
-    0.66,
+    0.47,
     4.0
    ]
   },
@@ -477,7 +499,7 @@
    "set": "wohnung",
    "variant": "abend",
    "focus": "ruth",
-   "size": "nah",
+   "size": "gross",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -488,38 +510,7 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
-     "look": "jonas",
-     "over": {
-      "arm_L": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "arm_R": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "clav": [
-       0,
-       -20,
-       4
-      ]
-     }
+     "look": "jonas"
     }
    ],
    "dinge": [
@@ -1008,7 +999,7 @@
    "set": "wohnung",
    "variant": "abend",
    "focus": "ruth",
-   "size": "nah",
+   "size": "gross",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -1019,38 +1010,7 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
-     "look": "jonas",
-     "over": {
-      "arm_L": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "arm_R": {
-       "at": [
-        0.085,
-        -0.54,
-        0.031
-       ],
-       "pole": [
-        0.3,
-        0.3,
-        -1.0
-       ]
-      },
-      "clav": [
-       0,
-       -20,
-       4
-      ]
-     }
+     "look": "jonas"
     }
    ],
    "dinge": [

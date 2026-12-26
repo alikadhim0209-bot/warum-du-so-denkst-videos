@@ -87,7 +87,7 @@ def prop(p):
     if g and g['kind'] == 'vertrag' and 'gebastelt' in str(d.get('schrift', '')): g = dict(g, kind='bastelblatt')      # home-made share, felt pen
     im = gfx(g)
     if im: d['screen' if k in ('handy', 'laptop', 'monitor') else 'img'] = im
-    elif k == 'handy': d['screen'] = props.graphic('sperrbildschirm', nachrichten=())
+    elif k == 'handy' and not d.get('screen'): d['screen'] = props.graphic('sperrbildschirm', nachrichten=())
     elif k == 'papier' and d.get('size') == 'bon': d['img'] = props.graphic('bon')
     import props_dinge
     if k not in props.MAKE and k not in props_dinge.DINGE: print('adapt: Requisite unbekannt, Hand bleibt leer:', k); return None
