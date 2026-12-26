@@ -208,7 +208,7 @@
     },
     {
      "key": "jonas",
-     "outfit": "strasse",
+     "outfit": "strasse_aermel",
      "mark": "wand",
      "pose": "steht",
      "emotion": "schmunzelt",
@@ -773,7 +773,7 @@
     },
     {
      "key": "jonas",
-     "outfit": "strasse",
+     "outfit": "strasse_aermel",
      "mark": "wand",
      "pose": "steht",
      "emotion": "geruehrt",
@@ -860,7 +860,7 @@
    "actors": [
     {
      "key": "jonas",
-     "outfit": "drinnen",
+     "outfit": "drinnen_telefon",
      "mark": "raum",
      "pose": "telefon_ohr",
      "emotion": "verlegen",
