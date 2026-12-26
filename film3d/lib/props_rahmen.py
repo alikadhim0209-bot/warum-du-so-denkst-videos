@@ -107,11 +107,11 @@ def rahmen_krumm(wer='ruth', schief=3.2, **k):
     o = done(b, 'rahmen_krumm', (0, 0, 0)); o.data.transform(__import__('mathutils').Matrix.Rotation(math.radians(schief), 4, 'Y')); return o
 def kranich(gross=.075, seed=1, **k):
     """clumsy origami crane; z = 0 is the table"""
-    b = MB(1); s = gross; m = pbr('origami', '#c8473c', .72, bump=.35, bscale=1200, var=.05); m2 = pbr('origami_r', '#efe9dc', .75, bump=.3, bscale=1200, var=.03); P = dict(u=(0, .02, .0), v=(0, -.30, .30), h=(0, .32, .32), g=(0, 0, .62), l=(-.16, 0, .30), r=(.17, .01, .28), kn=(.02, -.72, .78), ko=(.03, -.98, .62), sw=(-.03, .92, .86), fl=(-1.02, -.10, .56), fr=(.98, .14, .40), fl2=(-.55, .22, .70), fr2=(.56, -.12, .64))
+    b = MB(1); s = gross; m = pbr('origami', '#c8473c', .72, bump=.35, bscale=1200, var=.05); m2 = pbr('origami_r', '#efe9dc', .75, bump=.3, bscale=1200, var=.03); P = dict(u=(.012, -.17, .0), w=(-.010, .21, .0), v=(0, -.30, .30), h=(0, .32, .32), g=(0, 0, .62), l=(-.16, 0, .30), r=(.17, .01, .28), kn=(.02, -.72, .78), ko=(.03, -.98, .62), sw=(-.03, .92, .86), fl=(-1.02, -.10, .56), fr=(.98, .14, .40), fl2=(-.55, .22, .70), fr2=(.56, -.12, .64))
     q = lambda *a: [np.array(P[i])*s*(1, 1, .92) for i in a]
     def tri(mm, *a, d=.0004):
         X = np.array(q(*a)); n = np.cross(X[1]-X[0], X[2]-X[0]); n = n/np.linalg.norm(n)*d; b.raw(X+n, [[0, 1, 2]], mm, [(0, 0), (1, 0), (0, 1)]); b.raw(X-n, [[2, 1, 0]], mm, [(0, 0), (1, 0), (0, 1)])
-    for t in (('v', 'l', 'u'), ('v', 'u', 'r'), ('h', 'u', 'l'), ('h', 'r', 'u'), ('v', 'g', 'l'), ('v', 'r', 'g'), ('h', 'l', 'g'), ('h', 'g', 'r')): tri(m, *t)
+    for t in (('v', 'l', 'u'), ('v', 'u', 'r'), ('h', 'w', 'l'), ('h', 'r', 'w'), ('l', 'w', 'u'), ('r', 'u', 'w'), ('v', 'g', 'l'), ('v', 'r', 'g'), ('h', 'l', 'g'), ('h', 'g', 'r')): tri(m, *t)
     for t in (('v', 'kn', 'l'), ('v', 'r', 'kn'), ('kn', 'ko', 'v'), ('h', 'l', 'sw'), ('h', 'sw', 'r')): tri(m, *t)
     for t in (('l', 'g', 'fl2'), ('l', 'fl2', 'fl'), ('v', 'l', 'fl'), ('r', 'fr2', 'g'), ('r', 'fr', 'fr2'), ('h', 'fr', 'r')): tri(m if t[0] != 'l' else m2, *t)
     return done(b, 'kranich', (0, 0, 0))

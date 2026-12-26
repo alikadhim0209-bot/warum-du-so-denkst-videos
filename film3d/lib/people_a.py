@@ -84,7 +84,7 @@ JONAS_STRASSE = dict(shoes=_SHOE_J, trousers=_JEANS,                            
 VIKTOR_DRINNEN = dict(shoes=('shoes01', (.050, .026, .014), dict(rough=.34)),            # bottle-green jumper over a white shirt collar, brown-grey trousers
    trousers=dict(fabric='twill', spec=dict(hem=.030, hem_r=.080, knee_r=.082, ease_t=.017, ease_w=.009, waist=.08, voxel=.0104), mat=dict(kind='twill', color=(.120, .100, .080), color2=(.075, .064, .052), stitch=(.03,), sheen=.2)),
    top=dict(fabric='fine', rib=.055, cuff_pin=.5, shrink=.16, grow=.045, over=dict(bend=.6), sim=dict(f_pose=24, f_end=58), spec=dict(length=.075, cuff=.022, ease_t=.020, ease_a=.012, neck=(.004, .55), voxel=.0102), collar=dict(height=.022, gap=.0165), mat=dict(kind='knit', color=(.030, .058, .046), color2=(.05, .085, .07), tile=.029, depth=.0011, melange=.4, sheen=.35)),
-   shirt=dict(spec=_COL_V, mat=dict(kind='poplin', color=(.74, .75, .77), color2=(.82, .83, .85), stitch=(.005,), sheen=.05, seams=False)))
+   shirt=dict(spec=dict(_COL_V, luft=.0075), mat=dict(kind='poplin', color=(.74, .75, .77), color2=(.82, .83, .85), stitch=(.005,), sheen=.05, seams=False)))
 
 # ------------------------------------------------------------------ shirt / tie / suit (own builders on top of wardrobe.py)
 def _move(h, W, g, q):

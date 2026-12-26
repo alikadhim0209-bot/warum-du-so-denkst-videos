@@ -1,0 +1,1021 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l1",
+   "l2",
+   "l4",
+   "l5",
+   "l7",
+   "l8",
+   "l10",
+   "l14",
+   "l16",
+   "l17",
+   "l18",
+   "l20",
+   "l21",
+   "l22"
+  ],
+  "words": [
+   {
+    "text": "[curious]",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Punkt",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "fünf",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "text": "steht",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "Viktor",
+    "start": 1.12,
+    "end": 1.52
+   },
+   {
+    "text": "auf.",
+    "start": 1.72,
+    "end": 2.12
+   },
+   {
+    "text": "Schon",
+    "start": 2.32,
+    "end": 2.56
+   },
+   {
+    "text": "wieder.",
+    "start": 2.64,
+    "end": 3.24
+   },
+   {
+    "text": "[whispers]",
+    "start": 3.44,
+    "end": 3.547
+   },
+   {
+    "text": "Die",
+    "start": 3.573,
+    "end": 3.6
+   },
+   {
+    "text": "Katze",
+    "start": 3.68,
+    "end": 4
+   },
+   {
+    "text": "will",
+    "start": 4.12,
+    "end": 4.24
+   },
+   {
+    "text": "Frühstück.",
+    "start": 4.32,
+    "end": 5.16
+   },
+   {
+    "text": "Sie",
+    "start": 5.36,
+    "end": 5.52
+   },
+   {
+    "text": "miaut",
+    "start": 5.64,
+    "end": 5.92
+   },
+   {
+    "text": "nicht.",
+    "start": 6,
+    "end": 6.4
+   },
+   {
+    "text": "Sie",
+    "start": 6.56,
+    "end": 6.64
+   },
+   {
+    "text": "schnurrt",
+    "start": 6.72,
+    "end": 7.12
+   },
+   {
+    "text": "nur.",
+    "start": 7.2,
+    "end": 7.64
+   },
+   {
+    "text": "[amused]",
+    "start": 7.84,
+    "end": 7.904
+   },
+   {
+    "text": "Das",
+    "start": 7.92,
+    "end": 8.16
+   },
+   {
+    "text": "schwört",
+    "start": 8.24,
+    "end": 8.64
+   },
+   {
+    "text": "er,",
+    "start": 8.72,
+    "end": 9.04
+   },
+   {
+    "text": "seit",
+    "start": 9.2,
+    "end": 9.36
+   },
+   {
+    "text": "ihm",
+    "start": 9.4,
+    "end": 9.52
+   },
+   {
+    "text": "die",
+    "start": 9.56,
+    "end": 9.6
+   },
+   {
+    "text": "Gräfin",
+    "start": 9.68,
+    "end": 10.08
+   },
+   {
+    "text": "zugelaufen",
+    "start": 10.2,
+    "end": 10.72
+   },
+   {
+    "text": "ist.",
+    "start": 10.8,
+    "end": 11.16
+   },
+   {
+    "text": "[serious]",
+    "start": 11.36,
+    "end": 11.42
+   },
+   {
+    "text": "Er",
+    "start": 11.44,
+    "end": 11.52
+   },
+   {
+    "text": "schließt",
+    "start": 11.56,
+    "end": 11.893
+   },
+   {
+    "text": "die",
+    "start": 11.947,
+    "end": 12
+   },
+   {
+    "text": "Tür.",
+    "start": 12.08,
+    "end": 12.76
+   },
+   {
+    "text": "Er",
+    "start": 12.8,
+    "end": 12.88
+   },
+   {
+    "text": "kauft",
+    "start": 12.92,
+    "end": 13.2
+   },
+   {
+    "text": "Ohrstöpsel.",
+    "start": 13.28,
+    "end": 14.08
+   },
+   {
+    "text": "[deadpan]",
+    "start": 14.32,
+    "end": 14.384
+   },
+   {
+    "text": "Punkt",
+    "start": 14.4,
+    "end": 14.64
+   },
+   {
+    "text": "fünf",
+    "start": 14.72,
+    "end": 15.04
+   },
+   {
+    "text": "steht",
+    "start": 15.12,
+    "end": 15.36
+   },
+   {
+    "text": "Viktor",
+    "start": 15.44,
+    "end": 15.76
+   },
+   {
+    "text": "auf.",
+    "start": 15.92,
+    "end": 16.4
+   },
+   {
+    "text": "[curious]",
+    "start": 16.56,
+    "end": 16.62
+   },
+   {
+    "text": "Also",
+    "start": 16.64,
+    "end": 16.96
+   },
+   {
+    "text": "nimmt",
+    "start": 17.04,
+    "end": 17.2
+   },
+   {
+    "text": "er",
+    "start": 17.24,
+    "end": 17.28
+   },
+   {
+    "text": "es",
+    "start": 17.36,
+    "end": 17.44
+   },
+   {
+    "text": "auf.",
+    "start": 17.52,
+    "end": 18.12
+   },
+   {
+    "text": "Für",
+    "start": 18.16,
+    "end": 18.24
+   },
+   {
+    "text": "Nachbarin",
+    "start": 18.32,
+    "end": 18.72
+   },
+   {
+    "text": "Lena.",
+    "start": 18.8,
+    "end": 19.56
+   },
+   {
+    "text": "[whispers]",
+    "start": 19.6,
+    "end": 19.664
+   },
+   {
+    "text": "Lena",
+    "start": 19.68,
+    "end": 20
+   },
+   {
+    "text": "hört",
+    "start": 20.08,
+    "end": 20.32
+   },
+   {
+    "text": "zu.",
+    "start": 20.4,
+    "end": 21.013
+   },
+   {
+    "text": "Und",
+    "start": 21.067,
+    "end": 21.12
+   },
+   {
+    "text": "wird",
+    "start": 21.2,
+    "end": 21.36
+   },
+   {
+    "text": "ganz",
+    "start": 21.4,
+    "end": 21.68
+   },
+   {
+    "text": "still.",
+    "start": 22.04,
+    "end": 22.423
+   },
+   {
+    "text": "[amused]",
+    "start": 22.446,
+    "end": 22.537
+   },
+   {
+    "text": "Zwei",
+    "start": 22.56,
+    "end": 22.88
+   },
+   {
+    "text": "Namen.",
+    "start": 22.96,
+    "end": 23.64
+   },
+   {
+    "text": "Zwei",
+    "start": 23.68,
+    "end": 23.92
+   },
+   {
+    "text": "Näpfe.",
+    "start": 24,
+    "end": 24.68
+   },
+   {
+    "text": "Zwei",
+    "start": 24.72,
+    "end": 24.96
+   },
+   {
+    "text": "Frühstücke.",
+    "start": 25.04,
+    "end": 26.011
+   },
+   {
+    "text": "[calm]",
+    "start": 26.023,
+    "end": 26.069
+   },
+   {
+    "text": "Wollen",
+    "start": 26.08,
+    "end": 26.32
+   },
+   {
+    "text": "Katzen",
+    "start": 26.4,
+    "end": 26.8
+   },
+   {
+    "text": "Futter,",
+    "start": 26.84,
+    "end": 27.32
+   },
+   {
+    "text": "kann",
+    "start": 27.36,
+    "end": 27.44
+   },
+   {
+    "text": "im",
+    "start": 27.52,
+    "end": 27.68
+   },
+   {
+    "text": "Schnurren",
+    "start": 27.76,
+    "end": 28.16
+   },
+   {
+    "text": "ein",
+    "start": 28.24,
+    "end": 28.4
+   },
+   {
+    "text": "hoher,",
+    "start": 28.48,
+    "end": 28.84
+   },
+   {
+    "text": "weinender",
+    "start": 28.88,
+    "end": 29.36
+   },
+   {
+    "text": "Ton",
+    "start": 29.44,
+    "end": 29.68
+   },
+   {
+    "text": "stecken.",
+    "start": 29.76,
+    "end": 30.491
+   },
+   {
+    "text": "[calm]",
+    "start": 30.503,
+    "end": 30.549
+   },
+   {
+    "text": "Im",
+    "start": 30.56,
+    "end": 30.64
+   },
+   {
+    "text": "Versuch",
+    "start": 30.72,
+    "end": 31.12
+   },
+   {
+    "text": "klang",
+    "start": 31.2,
+    "end": 31.36
+   },
+   {
+    "text": "das",
+    "start": 31.44,
+    "end": 31.52
+   },
+   {
+    "text": "sogar",
+    "start": 31.56,
+    "end": 31.76
+   },
+   {
+    "text": "für",
+    "start": 31.84,
+    "end": 31.92
+   },
+   {
+    "text": "Leute",
+    "start": 32,
+    "end": 32.32
+   },
+   {
+    "text": "ohne",
+    "start": 32.4,
+    "end": 32.64
+   },
+   {
+    "text": "Katze",
+    "start": 32.76,
+    "end": 32.96
+   },
+   {
+    "text": "dringender.",
+    "start": 33.04,
+    "end": 33.933
+   },
+   {
+    "text": "[curious]",
+    "start": 33.947,
+    "end": 33.987
+   },
+   {
+    "text": "Da",
+    "start": 34,
+    "end": 34.08
+   },
+   {
+    "text": "klingelt",
+    "start": 34.16,
+    "end": 34.48
+   },
+   {
+    "text": "es.",
+    "start": 34.56,
+    "end": 35.08
+   },
+   {
+    "text": "Emil",
+    "start": 35.12,
+    "end": 35.44
+   },
+   {
+    "text": "von",
+    "start": 35.52,
+    "end": 35.68
+   },
+   {
+    "text": "oben.",
+    "start": 35.76,
+    "end": 36.413
+   },
+   {
+    "text": "[serious]",
+    "start": 36.427,
+    "end": 36.467
+   },
+   {
+    "text": "Seitdem",
+    "start": 36.48,
+    "end": 36.88
+   },
+   {
+    "text": "gibt",
+    "start": 36.96,
+    "end": 37.12
+   },
+   {
+    "text": "es",
+    "start": 37.2,
+    "end": 37.28
+   },
+   {
+    "text": "Frühstück",
+    "start": 37.32,
+    "end": 37.76
+   },
+   {
+    "text": "nur",
+    "start": 37.84,
+    "end": 37.92
+   },
+   {
+    "text": "noch",
+    "start": 38,
+    "end": 38.16
+   },
+   {
+    "text": "bei",
+    "start": 38.24,
+    "end": 38.32
+   },
+   {
+    "text": "Lena.",
+    "start": 38.36,
+    "end": 39.051
+   },
+   {
+    "text": "[whispers]",
+    "start": 39.063,
+    "end": 39.109
+   },
+   {
+    "text": "Am",
+    "start": 39.12,
+    "end": 39.28
+   },
+   {
+    "text": "nächsten",
+    "start": 39.32,
+    "end": 39.68
+   },
+   {
+    "text": "Morgen",
+    "start": 39.72,
+    "end": 40
+   },
+   {
+    "text": "ist",
+    "start": 40.08,
+    "end": 40.16
+   },
+   {
+    "text": "es",
+    "start": 40.24,
+    "end": 40.32
+   },
+   {
+    "text": "still.",
+    "start": 40.4,
+    "end": 41.08
+   },
+   {
+    "text": "Kein",
+    "start": 41.12,
+    "end": 41.36
+   },
+   {
+    "text": "Schnurren.",
+    "start": 41.44,
+    "end": 42.173
+   },
+   {
+    "text": "[warm]",
+    "start": 42.187,
+    "end": 42.227
+   },
+   {
+    "text": "Punkt",
+    "start": 42.24,
+    "end": 42.48
+   },
+   {
+    "text": "fünf",
+    "start": 42.56,
+    "end": 42.88
+   },
+   {
+    "text": "steht",
+    "start": 42.96,
+    "end": 43.2
+   },
+   {
+    "text": "Viktor",
+    "start": 43.28,
+    "end": 43.68
+   },
+   {
+    "text": "auf.",
+    "start": 43.76,
+    "end": 44.32
+   }
+  ]
+ },
+ {
+  "who": "viktor",
+  "file": "viktor.mp3",
+  "lines": [
+   "l3",
+   "l6",
+   "l9",
+   "l12"
+  ],
+  "words": [
+   {
+    "text": "[stern]",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Morgen",
+    "start": 0.16,
+    "end": 0.48
+   },
+   {
+    "text": "bleibt",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "der",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "Napf",
+    "start": 0.92,
+    "end": 1.2
+   },
+   {
+    "text": "leer.",
+    "start": 1.28,
+    "end": 1.6
+   },
+   {
+    "text": "Bei",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "mir",
+    "start": 2.08,
+    "end": 2.24
+   },
+   {
+    "text": "gibt",
+    "start": 2.28,
+    "end": 2.4
+   },
+   {
+    "text": "es",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "klare",
+    "start": 2.72,
+    "end": 3.04
+   },
+   {
+    "text": "Regeln!",
+    "start": 3.12,
+    "end": 3.68
+   },
+   {
+    "text": "[stern]",
+    "start": 4.08,
+    "end": 4.187
+   },
+   {
+    "text": "Gräfin,",
+    "start": 4.213,
+    "end": 4.88
+   },
+   {
+    "text": "so",
+    "start": 5,
+    "end": 5.12
+   },
+   {
+    "text": "geht",
+    "start": 5.16,
+    "end": 5.28
+   },
+   {
+    "text": "das",
+    "start": 5.4,
+    "end": 5.52
+   },
+   {
+    "text": "nicht",
+    "start": 5.56,
+    "end": 5.76
+   },
+   {
+    "text": "weiter.",
+    "start": 5.84,
+    "end": 6.24
+   },
+   {
+    "text": "[indignant]",
+    "start": 6.56,
+    "end": 6.608
+   },
+   {
+    "text": "Hören",
+    "start": 6.624,
+    "end": 6.8
+   },
+   {
+    "text": "Sie?",
+    "start": 6.88,
+    "end": 7.12
+   },
+   {
+    "text": "Kein",
+    "start": 7.44,
+    "end": 7.68
+   },
+   {
+    "text": "Miauen!",
+    "start": 7.72,
+    "end": 8.48
+   },
+   {
+    "text": "Und",
+    "start": 8.56,
+    "end": 8.64
+   },
+   {
+    "text": "trotzdem",
+    "start": 8.72,
+    "end": 9.12
+   },
+   {
+    "text": "stehe",
+    "start": 9.2,
+    "end": 9.36
+   },
+   {
+    "text": "ich",
+    "start": 9.44,
+    "end": 9.6
+   },
+   {
+    "text": "auf.",
+    "start": 9.76,
+    "end": 10.08
+   },
+   {
+    "text": "[irritated]",
+    "start": 10.24,
+    "end": 10.411
+   },
+   {
+    "text": "Unsinn.",
+    "start": 10.446,
+    "end": 11.04
+   },
+   {
+    "text": "Das",
+    "start": 11.08,
+    "end": 11.12
+   },
+   {
+    "text": "ist",
+    "start": 11.2,
+    "end": 11.28
+   },
+   {
+    "text": "die",
+    "start": 11.36,
+    "end": 11.44
+   },
+   {
+    "text": "Gräfin.",
+    "start": 11.52,
+    "end": 12.32
+   }
+  ]
+ },
+ {
+  "who": "lena",
+  "file": "lena.mp3",
+  "lines": [
+   "l11",
+   "l13",
+   "l15"
+  ],
+  "words": [
+   {
+    "text": "[puzzled]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Das",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "ist",
+    "start": 0.44,
+    "end": 0.56
+   },
+   {
+    "text": "Mimi.",
+    "start": 0.72,
+    "end": 1.4
+   },
+   {
+    "text": "[laughs",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "in",
+    "start": 1.824,
+    "end": 1.888
+   },
+   {
+    "text": "disbelief]",
+    "start": 1.952,
+    "end": 2.133
+   },
+   {
+    "text": "Das",
+    "start": 2.187,
+    "end": 2.24
+   },
+   {
+    "text": "ist",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "meine",
+    "start": 2.52,
+    "end": 2.8
+   },
+   {
+    "text": "Katze!",
+    "start": 2.88,
+    "end": 3.64
+   },
+   {
+    "text": "Die",
+    "start": 3.84,
+    "end": 3.92
+   },
+   {
+    "text": "weckt",
+    "start": 3.96,
+    "end": 4.16
+   },
+   {
+    "text": "mich",
+    "start": 4.24,
+    "end": 4.4
+   },
+   {
+    "text": "jeden",
+    "start": 4.44,
+    "end": 4.72
+   },
+   {
+    "text": "Morgen",
+    "start": 4.8,
+    "end": 4.96
+   },
+   {
+    "text": "um",
+    "start": 5.04,
+    "end": 5.2
+   },
+   {
+    "text": "sechs.",
+    "start": 5.24,
+    "end": 5.92
+   },
+   {
+    "text": "[teasing]",
+    "start": 5.933,
+    "end": 5.987
+   },
+   {
+    "text": "Und",
+    "start": 6,
+    "end": 6.24
+   },
+   {
+    "text": "wer",
+    "start": 6.4,
+    "end": 6.56
+   },
+   {
+    "text": "macht",
+    "start": 6.64,
+    "end": 6.8
+   },
+   {
+    "text": "hier",
+    "start": 6.853,
+    "end": 6.96
+   },
+   {
+    "text": "die",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "Regeln?",
+    "start": 7.24,
+    "end": 7.84
+   }
+  ]
+ },
+ {
+  "who": "emil",
+  "file": "emil.mp3",
+  "lines": [
+   "l19"
+  ],
+  "words": [
+   {
+    "text": "[worried]",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "Haben",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "Sie",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "Tiger",
+    "start": 0.72,
+    "end": 1.04
+   },
+   {
+    "text": "gesehen?",
+    "start": 1.2,
+    "end": 1.76
+   },
+   {
+    "text": "Der",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "frühstückt",
+    "start": 2.2,
+    "end": 2.64
+   },
+   {
+    "text": "immer",
+    "start": 2.76,
+    "end": 2.88
+   },
+   {
+    "text": "um",
+    "start": 3,
+    "end": 3.12
+   },
+   {
+    "text": "vier",
+    "start": 3.24,
+    "end": 3.36
+   },
+   {
+    "text": "bei",
+    "start": 3.44,
+    "end": 3.52
+   },
+   {
+    "text": "mir.",
+    "start": 3.6,
+    "end": 4.16
+   }
+  ]
+ }
+]

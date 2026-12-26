@@ -196,7 +196,7 @@
    "size": "halbnah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -236,6 +236,7 @@
     }
    ],
    "note": "Viktor steht neben dem Rahmen und leidet still.",
+   "rand": 1.04,
    "kamera": [
     [
      0.9,
@@ -265,7 +266,7 @@
    "size": "nah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -301,6 +302,7 @@
     }
    ],
    "note": "Viktor bittet Ruth.",
+   "rand": 1.04,
    "kamera": [
     [
      1.0,
@@ -361,13 +363,13 @@
    "actors": [
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
      "look": "viktor",
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -376,7 +378,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -388,7 +390,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -485,13 +487,13 @@
    "actors": [
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
      "look": "viktor",
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -500,7 +502,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -512,7 +514,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -646,13 +648,13 @@
    "actors": [
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "neutral",
      "look": "viktor",
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -661,7 +663,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -673,7 +675,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -745,7 +747,7 @@
    "size": "halbnah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -792,6 +794,7 @@
     }
    ],
    "note": "Viktor schaut fassungslos auf den Rahmen, dann in den Raum.",
+   "rand": 1.04,
    "kamera": [
     [
      0.9,
@@ -899,7 +902,7 @@
    "actors": [
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
@@ -909,7 +912,7 @@
       0.1
      ],
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -918,7 +921,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -930,7 +933,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -1035,7 +1038,7 @@
    "actors": [
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
@@ -1045,7 +1048,7 @@
       0.1
      ],
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -1054,7 +1057,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -1066,7 +1069,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -1152,13 +1155,13 @@
     },
     {
      "key": "ruth",
-     "outfit": "drinnen",
+     "outfit": "drinnen_glatt",
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "emil",
      "shift": [
-      0,
+      0.08,
       -0.06,
       0
      ],
@@ -1167,7 +1170,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -1179,7 +1182,7 @@
        "at": [
         0.085,
         -0.46,
-        0.041
+        0.029
        ],
        "pole": [
         0.35,
@@ -1215,19 +1218,20 @@
     }
    ],
    "note": "Emil schaut Oma erleichtert an, beide lächeln.",
+   "rand": 1.04,
    "kamera": [
     [
-     1.75,
-     -3.45,
-     1.35
+     3.45,
+     -1.72,
+     1.42
     ],
     [
-     1.75,
-     -0.35,
-     0.98
+     1.8,
+     -0.36,
+     1.13
     ],
-    2.7,
-    4.0
+    1.42,
+    4.5
    ]
   },
   {
@@ -1265,7 +1269,7 @@
    "size": "nah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -1301,6 +1305,7 @@
     }
    ],
    "note": "Viktor, plötzlich kleinlaut und neugierig.",
+   "rand": 1.04,
    "kamera": [
     [
      1.0,
@@ -1330,7 +1335,7 @@
    "size": "halbtotal",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -1379,6 +1384,7 @@
    "weg": [
     "b_wandschirm"
    ],
+   "rand": 1.04,
    "kamera": [
     [
      -2.85,
@@ -1478,7 +1484,7 @@
    "size": "nah",
    "angle": "front",
    "height": "augen",
-   "move": "rein",
+   "move": "ruhig",
    "actors": [
     {
      "key": "viktor",
@@ -1487,14 +1493,14 @@
      "pose": "steht",
      "emotion": "ueberheblich",
      "look": [
-      -0.88,
-      0.88,
-      -0.08
+      -0.6,
+      1.0,
+      -0.05
      ],
      "shift": [
       -0.47,
       -0.07,
-      -25
+      0
      ]
     }
    ],
@@ -1517,6 +1523,7 @@
    "weg": [
     "b_wandschirm"
    ],
+   "rand": 1.04,
    "kamera": [
     [
      -2.1,

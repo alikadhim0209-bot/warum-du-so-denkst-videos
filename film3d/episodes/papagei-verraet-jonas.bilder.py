@@ -12,7 +12,7 @@ def szene(i, beule=0., phase=0.):
     if i != 's20': f = K.feder(); f.location = (1.70, -.205, .7522); f.rotation_euler = (0, 0, math.radians(-64))
     else:
         import props
-        for x, y, a in ((1.60, -.70, 200), (1.93, -.72, -20)): o = props.make('tasse'); V = props.bounds(o); o.location = (x, y, .752-V[:, 2].min()); o.rotation_euler = (0, 0, math.radians(a))
+        for x, y, a in ((1.60, -.70, 200), (1.755, -.63, -20)): o = props.make('tasse'); V = props.bounds(o); o.location = (x, y, .752-V[:, 2].min()); o.rotation_euler = (0, 0, math.radians(a))
     l, t = Vector(l), Vector(t)
     m.light_actor(Vector((1.75, .0, 1.0)), 0, l, v)
     film.cam_obj((l, t, 36*(t-l).length/h, fs, Vector((1.75, fy, t.z))), 1.); sc.render.use_persistent_data = True; return sc, exp

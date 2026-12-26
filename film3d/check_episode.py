@@ -1,7 +1,7 @@
 import json,sys,re
 SETS=dict(supermarkt=('tag abend','kunde kunde2 kassierer leiter regal'),cafe=('tag abend','tisch1_a tisch1_b tisch2 steht theke tuer'),buero=('buero abend bank','chef gast steht platz2 kollege neben schlange beamer'),wohnung=('tag abend nacht','sofa_l sofa_r tisch_a tisch_b kueche wand raum'),flur=('tag abend','davor kind offen nachbar treppe'),altstadt=('tag daemmerung','kunde mitte links rechts stand bank paar_l paar_r vor_bank'))
 SIT='kassierer tisch1_a tisch1_b tisch2 chef gast platz2 sofa_l sofa_r tisch_a tisch_b bank'.split()
-OUT=dict(lena='strasse drinnen buero kellnerin',karim='strasse drinnen buero pulli',ruth='strasse drinnen',jonas='drinnen buero strasse',viktor='anzug drinnen',emil='drinnen strasse strasse_glatt')
+OUT=dict(lena='strasse drinnen buero kellnerin',karim='strasse drinnen buero pulli',ruth='strasse drinnen drinnen_glatt',jonas='drinnen buero strasse',viktor='anzug drinnen',emil='drinnen strasse strasse_glatt')
 POSE='haelt_hoch zeigt_blatt zeigt_blatt_tief zeigt_schein steht steht_arme_verschraenkt steht_hand_huefte sitzt telefon_ohr handy_schauen papier_lesen reicht zeigt hand_offen haende_tisch tippt trinkt hand_mund achselzucken abwehr klingelt'.split()
 EMO='neutral freundlich strahlt lacht besorgt aengstlich geschockt wuetend genervt ueberheblich traurig geruehrt misstrauisch verlegen erleichtert schmunzelt'.split()
 KIND='handy papier umschlag tasse tablett geld schluessel paket papiertuete laptop monitor ordner stift kalender schild teller_steak teller_salat glas keksdose bilderrahmen mantel uhr kuckucksuhr tassenreihe klingel schulheft preisschild ausweis kasse mikro_garderobe schrank_schublade kaefig feder'.split()

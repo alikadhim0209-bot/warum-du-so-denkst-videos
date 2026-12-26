@@ -198,7 +198,38 @@
       0.42,
       0.55,
       -0.15
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -20,
+       4
+      ]
+     }
     }
    ],
    "dinge": [
@@ -256,10 +287,13 @@
      "line": "l3",
      "word": 0,
      "prompt": "parrot imitating a tired human sigh, small hoarse voice",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 1.13,
+     "gain": 1.6
     }
    ],
-   "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen."
+   "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen.",
+   "text_y": 1500
   },
   {
    "id": "s4",
@@ -286,7 +320,38 @@
       0.42,
       0.55,
       -0.15
-     ]
+     ],
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -20,
+       4
+      ]
+     }
     }
    ],
    "dinge": [
@@ -423,7 +488,38 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
-     "look": "jonas"
+     "look": "jonas",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -20,
+       4
+      ]
+     }
     }
    ],
    "dinge": [
@@ -592,7 +688,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Ruths Handy: immer dieselbe Antwort von Jonas."
+   "note": "Ruths Handy: immer dieselbe Antwort von Jonas.",
+   "text_y": 1500
   },
   {
    "id": "s11",
@@ -648,7 +745,9 @@
      "line": "l11",
      "word": 2,
      "prompt": "tired young man sighing deeply through the nose, close, sad",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 1.21,
+     "gain": 1.6
     }
    ],
    "note": "Jonas schaut weg und seufzt schwer.",
@@ -748,7 +847,8 @@
     }
    },
    "sfx": [],
-   "note": "Ruths Zettel vom Herbst."
+   "note": "Ruths Zettel vom Herbst.",
+   "text_y": 1500
   },
   {
    "id": "s14",
@@ -854,7 +954,8 @@
      "name": "seufzer_mann",
      "prompt": "tired young man sighing deeply through the nose, close, sad",
      "secs": 1.4,
-     "at": 0.0
+     "at": -0.17,
+     "gain": 1.5
     }
    ],
    "note": "Jonas allein im Dunkeln spricht zu seinem Vater.",
@@ -894,7 +995,8 @@
     }
    },
    "sfx": [],
-   "note": "Das Tuch, daneben die Feder. Er war nie ganz allein."
+   "note": "Das Tuch, daneben die Feder. Er war nie ganz allein.",
+   "text_y": 1500
   },
   {
    "id": "s17",
@@ -917,7 +1019,38 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
-     "look": "jonas"
+     "look": "jonas",
+     "over": {
+      "arm_L": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "at": [
+        0.085,
+        -0.54,
+        0.031
+       ],
+       "pole": [
+        0.3,
+        0.3,
+        -1.0
+       ]
+      },
+      "clav": [
+       0,
+       -20,
+       4
+      ]
+     }
     }
    ],
    "dinge": [
@@ -1165,7 +1298,9 @@
      "line": "l23",
      "word": 9,
      "prompt": "parrot imitating a tired human sigh, small hoarse voice",
-     "secs": 1.4
+     "secs": 1.4,
+     "at": 3.03,
+     "gain": 1.5
     }
    ],
    "note": "Dasselbe Bild wie am Anfang: der Käfig in der Nacht. Schleife."
