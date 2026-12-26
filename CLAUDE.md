@@ -1,7 +1,7 @@
 # Arbeitsregeln für dieses Projekt
 
 - Mit dem Nutzer Deutsch, kurz, ohne Fachbegriffe.
-- **Horrorfilme (Dunkle.Akte):** vor dem Bauen `horror-figuren/REGELN-NATUERLICH.md` (18 Punkte des Nutzers, 26.12., geht vor) und `horror-figuren/FILMREGELN.md` lesen, vor jedem Einplanen oder Hochladen `horror-figuren/VEROEFFENTLICHEN.md`. Beides ist verbindlich.
+- **Horrorfilme (Dunkle.Akte):** vor dem Bauen `horror-figuren/REGELN-NATUERLICH.md` (21 Punkte des Nutzers, 26.12., geht vor) und `horror-figuren/FILMREGELN.md` lesen, vor jedem Einplanen oder Hochladen `horror-figuren/VEROEFFENTLICHEN.md`. Beides ist verbindlich.
 - **Ton im Horrorfilm:** Schreckmomente extrem laut und gruselig, davor Stille, der letzte ist der stärkste (`FILMREGELN.md`, „Schreckmomente und Spannung“, Pflichtprüfung `film/schreckton.py`).
 - **NICHTS EINPLANEN OHNE ERLAUBNIS (Nutzer über die Zentrale, 26.12., geht jeder älteren Regel vor):** „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Fertige Videos kommen in die Liste „Nicht geplant“ (der Zentrale Kanal, Titel, Short oder Long und Link schicken) oder in Metricool als Entwurf. Ein Termin nur, wenn der Nutzer es für genau dieses Video erlaubt; Aufträge von vor dem 26.12., 17 Uhr zählen nicht. Was schon mit Termin drin liegt, nicht anfassen, auch nicht gegen bessere Fassungen tauschen, bis der Nutzer Ja sagt.
 - Höchstens 3 Videos am Tag je Kanal, nur ein langer Film darf als viertes dazu; 6 Stunden Abstand, das letzte spätestens 22 Uhr.
