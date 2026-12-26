@@ -44,7 +44,7 @@ def jonas():
 def chef():
     f = Figur(dict(id='sc.chef', name='Der Chef (Schacht)', kopf=1.02, makro=dict(gender=1, age=.82, muscle=.5, weight=.84, height=.34), farben=dict(ringstark=0)))
     f.striche_gesicht().augen().mund(zahn='#e0d4b4'); halbglatze(f, '#8b8378')
-    f.kleid('toigo_male_suit_tie_and_jacket', ['#d9cdb2', '#7b2f36', '#eef0ee', '#7b2f36'], teile=False, lift=.05, mu={1: ['streifen', '#e3c25a', 6.], 3: ['streifen', '#e3c25a', 6.]}).kleid('shoes03', ['#2a1d16']); rock(f, 3.2, .20, '#d9cdb2', falten=.6); brille(f, '#f2c30d'); f.fertig(AUS + 'chef.glb')
+    f.kleid('toigo_male_suit_tie_and_jacket', ['#d9cdb2', '#7b2f36', '#eef0ee', '#7b2f36'], teile=False, lift=.05, mu={1: ['streifen', '#e3c25a', 6.], 3: ['streifen', '#e3c25a', 6.]}).kleid('shoes03', ['#2a1d16']); brille(f, '#f2c30d'); f.fertig(AUS + 'chef.glb')
 
 def teile2(V, T, *A):
     """Eine Loop-Unterteilung: Punkte glatt, uebrige Werte linear."""
