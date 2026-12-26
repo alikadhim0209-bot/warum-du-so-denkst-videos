@@ -144,4 +144,8 @@ V2=1 node engine/cli.js fahrten ep01-ein-bein --aufraeumen   # loescht Zwischenb
 ```
 **Zeiten (4 Kerne):** Stuetzbild rund 25 s, ganze Fahrt mit Flicken 1,5-2 min; Zwischenbilder 2,6-2,9 je s und rund 0,55 MB je Bild; Engine .12-.15 s je Bild und Kern. Stehende Kamera (`k.weg(.5)`) spart beides.
 
+**60 Bilder pro Sekunde (ab Folge 11):** steht nur in `engine/bildrate.js` und `bildrate.py`: Folgen 1 bis 10 = 30, alles Neue = 60, zum Probieren `BILDRATE=30|60` davor. Auch die Kamerafahrten werden fuer jedes der 60 Bilder neu gerechnet, nie gedoppelt. Zeiten in Shots, Geraeuschen und Untertiteln sind Sekunden und bleiben gleich.
+- Gemessen (4 Kerne, 10 s Sportplatz): 466 s statt 230 s, Zwischenbilder etwa 430 statt 210 MB. **Kapitelweise** rendern (`--ch`) und danach die Zwischenbilder loeschen, sonst laeuft die Platte voll.
+- Vor dem Abgeben `python3 engine/standbild.py <folge> <video.mp4>`: jede gemeldete Stelle beheben.
+
 **Grenzen:** Figuren sind flache Tafeln: Kamera nicht steiler als etwa 35 Grad von oben. Fuesse, die zwischen Moebelbeinen stehen, koennen knapp angeschnitten wirken (`tiefe: -.1`). Spiegelungen und Glanz wandern nicht mit. Geht eine Figur durch ein Moebel, sieht man das: Weg um Moebel herum legen.

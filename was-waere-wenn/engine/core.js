@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
-const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = 30;
+const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate');
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Baloo');
 

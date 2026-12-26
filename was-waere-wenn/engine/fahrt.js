@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { spawnSync } = require('child_process');
 const { createCanvas, ImageData, loadImage } = require('@napi-rs/canvas');
 const ROOT = path.join(__dirname, '..'), DIR = process.env.FAHRTEN || path.join(ROOT, 'build/fahrten');
-const W = 1920, H = 1080, FPS = 30, GOP = 15, D = Math.PI / 180;
+const W = 1920, H = 1080, FPS = require('./bildrate'), GOP = 15, D = Math.PI / 180;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const isKf = v => Array.isArray(v) && Array.isArray(v[0]) && typeof v[0][0] === 'number';
 
@@ -44,7 +44,7 @@ function plan(s, C) { // -> { f0, n, u: [...], schaerfe, clip }
   const F = laden(s.opt.fahrt), rec = s.rec, f0 = Math.ceil(s.t0 * FPS - 1e-6), f1 = Math.max(f0 + 1, Math.ceil(s.t1 * FPS - 1e-6)), weg = rec.weg !== undefined ? rec.weg : s.opt.weg, sch = rec.schaerfe !== undefined ? rec.schaerfe : s.opt.schaerfe || null;
   let u = []; for (let f = f0; f < f1; f++) u.push(+cl(wegAn(weg, f / FPS - s.t0, s.d, C)).toFixed(5));
   if (u.every(v => v === u[0])) u = [u[0]];
-  return s.plan3d = { F, f0, u, schaerfe: sch, clip: 'c_' + hash([F.stand, u, sch]) };
+  return s.plan3d = { F, f0, u, schaerfe: sch, clip: 'c_' + hash(FPS === 30 || u.length === 1 ? [F.stand, u, sch] : [F.stand, u, sch, FPS]) };
 }
 const da = (F, clip) => fs.existsSync(path.join(F.dir, clip + '.json'));
 const einzel = (P, i) => 'c_' + hash([P.F.stand, [P.u[i]], P.schaerfe]);
@@ -52,7 +52,7 @@ function bildNr(P, T) { return cl(Math.floor(T * FPS + 1e-4) - P.f0, 0, P.u.leng
 function backen(auftraege) {
   const gesehen = new Set(), L = auftraege.filter(a => !gesehen.has(a.fahrt + a.clip) && gesehen.add(a.fahrt + a.clip)); if (!L.length) return;
   const f = path.join(DIR, `auftrag_${process.pid}.json`); fs.writeFileSync(f, JSON.stringify(L)); console.error(`Fahrten: ${L.length} Clips, ${L.reduce((n, a) => n + a.u.length, 0)} Bilder werden berechnet ...`);
-  const r = spawnSync('python3', [path.join(__dirname, 'fahrt.py'), f, '--jobs', process.env.JOBS || '4'], { stdio: ['ignore', 2, 2] }); fs.rmSync(f, { force: true }); if (r.status) throw new Error('fahrt.py ist gescheitert');
+  const r = spawnSync('python3', [path.join(__dirname, 'fahrt.py'), f, '--jobs', process.env.JOBS || '4'], { stdio: ['ignore', 2, 2], env: { ...process.env, BILDRATE: String(FPS) } }); fs.rmSync(f, { force: true }); if (r.status) throw new Error('fahrt.py ist gescheitert');
 }
 // Alle Bilder fuer diese Shots bereitstellen. zeiten (globale Sekunden): nur diese Einzelbilder (Kontaktbogen, Standbild).
 function vorbereiten(E, shots, C, zeiten) {

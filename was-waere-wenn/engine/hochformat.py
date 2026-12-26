@@ -7,7 +7,7 @@ flache Bilder (Kulisse *_bild) und "breit": true in voller Breite."""
 import sys, os, json, glob, re, subprocess, tempfile
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP, FILM, TON, U, Z = sys.argv[1:6]
 opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
-T = json.load(open(f'{W}/{EP}/timeline.json')); L = T['lines']; ID = {l['id']: i for i, l in enumerate(L)}; FPS = 30; rund = lambda t: int(t * FPS + .5)
+T = json.load(open(f'{W}/{EP}/timeline.json')); L = T['lines']; ID = {l['id']: i for i, l in enumerate(L)}; sys.path.insert(0, W + '/engine'); from bildrate import bildrate; FPS = bildrate(EP); rund = lambda t: int(t * FPS + .5)
 F = sorted((q for f in glob.glob(f'{U}/fokus_*.json') for q in json.load(open(f))), key=lambda q: q['t0'])
 os.makedirs(Z, exist_ok=True)
 ts = lambda t: '%d:%02d:%05.2f' % (t // 3600, t % 3600 // 60, t % 60)
@@ -47,7 +47,7 @@ for c in json.load(open(f'{W}/{EP}/clips.json')):
     i, j = ID[c['von']], ID[c['bis']]; a = max(0, rund(L[i]['t0'] - .2)); b = rund(min(L[j + 1]['t0'] - .24, L[j]['t1'] + 2.2) if j + 1 < len(L) else T['total'])
     if opt('--bis'): b = min(b, a + int(float(opt('--bis')) * FPS))
     # nicht mitten in einer Einstellung des vorigen Kapitels anfangen
-    s = [rund(q['t0']) for q in F if a - 12 <= rund(q['t0']) <= a + 4]; a = max(s) if s else a
+    s = [rund(q['t0']) for q in F if a - .4 * FPS <= rund(q['t0']) <= a + .134 * FPS]; a = max(s) if s else a
     n = b - a; assert n <= 180 * FPS, (c['name'], n / FPS)
     X, G, B, luecke, bisher = [], [], [], 0, a
     for q in F:
@@ -75,5 +75,5 @@ for c in json.load(open(f'{W}/{EP}/clips.json')):
              f"[1:a]afade=t=in:d=0.12,afade=t=out:st={n / FPS - .5:.3f}:d=0.5[t]"
         open(d + '/f.txt', 'w').write(fc); ziel = f"{Z}/{c['name']}.mp4"
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a / FPS:.5f}', '-i', FILM, '-ss', f'{a / FPS:.5f}', '-t', f'{n / FPS:.5f}', '-i', TON, '-filter_complex_script', d + '/f.txt', '-map', '[v]', '-map', '[t]', '-frames:v', str(n),
-                        '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', '20', '-maxrate', '8M', '-bufsize', '16M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel], check=True)
+                        '-c:v', 'libx264', '-preset', 'fast', '-tune', 'animation', '-crf', '20', '-maxrate', '8M' if FPS == 30 else '12M', '-bufsize', '16M' if FPS == 30 else '24M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', ziel], check=True)
     print(f"{c['name']:<14} {n / FPS:6.1f} s  {len(X)} nah, {len(G)} ganz, {len(B)} breit, {luecke} Bilder ohne Angabe  {os.path.getsize(ziel) / 1e6:.0f} MB", flush=True)
