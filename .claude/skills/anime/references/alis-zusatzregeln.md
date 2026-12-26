@@ -117,6 +117,8 @@ Alis Regel für alle Stile und Kanäle, von der Videozentrale geschickt (Volltex
 - **Hände:** Gegenstände werden wirklich angefasst und richtig benutzt, sie rutschen nicht.
 - **Stift und Schreiben:** Stift zwischen Daumen und Zeigefinger, er ruht auf dem Mittelfinger, die anderen Finger locker eingerollt, das Ende zeigt zur Schulter. Handballen auf dem Tisch, Spitze auf dem Papier. Kleine Striche aus Fingern und Handgelenk, die Hand wandert die Zeile entlang. Die Schrift erscheint genau an der Spitze im selben Tempo, die andere Hand hält das Papier, der Blick folgt, dazu das Kratzen. An der Tafel kommt die Bewegung aus Arm und Schulter.
 - **Flüssigkeiten:** Tränen, Blut und Wasser entstehen, laufen nach unten, werden langsamer und hören auf. Nie ein aufgeklebter Fleck.
+- **Wege:** Niemand läuft und kein Fahrzeug fährt gegen eine Wand, außer es gehört zur Handlung. Dann hat der Zusammenstoß eine Wirkung: Aufprall, Reaktion, Schaden, Geräusch.
+- **Welt:** Hintergründe, Umgebung, Gebäude und Fahrzeuge sehr detailreich und sehr schön, passend zum Stil. Keine leeren Räume: Vorder-, Mittel- und Hintergrund, Gebrauchsspuren, passender Kleinkram, Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen). Figuren bleiben gut zu erkennen. Gute Orte speichern und wiederverwenden.
 - **Gesicht:** Das Gefühl zeigt sich in Brauen, Augen, Mund, Schultern und Händen zugleich, baut sich auf und klingt ab. Neutral höchstens etwa 2 Sekunden. Unregelmäßig blinzeln, erst die Augen, dann der Kopf, dann der Körper.
 - **Mund:** passt zu jedem Wort, in Pausen zu. Nur wer spricht, bewegt ihn.
 - **Alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort.
