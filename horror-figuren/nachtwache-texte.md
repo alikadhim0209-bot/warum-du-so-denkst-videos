@@ -1,14 +1,16 @@
 # „Kamera neun“ – Texte zum Veröffentlichen (Nachtwache)
 
-Langer Film (7:53). **Noch nicht eingeplant:** Der Film wird erst gezeigt, Termine folgen nach dem Ja des Nutzers. Reihenfolge dann: Teil 1, 2, 3 (10, 16, 22 Uhr) auf TikTok, Instagram und YouTube Shorts, danach der ganze Film auf YouTube (Titelbild `titelbilder/nachtwache.jpg`, Ersatz `titelbilder/nachtwache-2.jpg`) und TikTok. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen im privaten Repo unter `stimmen/nachtwache-*`.
+Langer Film (7:53). **Noch nicht eingeplant:** Der Film wird erst gezeigt, Termine folgen erst, wenn der Nutzer sie für genau dieses Video erlaubt. Bis dahin bleibt „TT.MM.“ stehen. Reihenfolge dann: Teil 1, 2, 3 (10, 16, 22 Uhr) auf TikTok, Instagram und YouTube Shorts, danach der ganze Film auf YouTube (Titelbild `titelbilder/nachtwache.jpg`, Ersatz `titelbilder/nachtwache-2.jpg`) und TikTok. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen im privaten Repo unter `stimmen/nachtwache-*`.
 
 **Tags (YouTube, alle):** kamera 9, nachtschicht horror, allein im kaufhaus, nachtwache horrorgeschichte, regeln für die nachtschicht, schaufensterpuppen horror, überwachungskamera horror, horrorgeschichte, gruselgeschichte, horrorgeschichte deutsch, creepypasta deutsch, horror kurzfilm deutsch, animierte horrorgeschichte, dunkle akte
 
 ## Teil 1 · `nachtwache-teil1.mp4`
-**Titel:** Zähl die Mäntel. Es müssen sieben sein 😱 | TEIL 1
+**Titel:** Zähl die Mäntel. Es müssen sieben sein 😱 | Teil 1
 
-TEIL 1. Erste Nachtschicht im leeren Kaufhaus. Kamera neun zeigt einen Raum, den es nicht gibt, und eine Stange mit sieben Mänteln. Um fünf Uhr früh zählst du noch einmal. 😨
+Teil 1. Erste Nachtschicht im leeren Kaufhaus. Kamera neun zeigt einen Raum, den es nicht gibt, und eine Stange mit sieben Mänteln. Um fünf Uhr früh zählst du noch einmal. 😨
 Teil 2 um 16 Uhr.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab TT.MM.)
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
@@ -17,10 +19,12 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Kommentar:** Hättest du nach diesem Zettel noch weitergearbeitet? 😨 Schreib Ja oder Nein. Lass ein Like da, schick das Video jemandem, der nachts arbeitet, und hol dir mit einem Abo Teil 2. 🖤
 
 ## Teil 2 · `nachtwache-teil2.mp4`
-**Titel:** Die Durchsage um 5:20 gilt dir 😱 | TEIL 2
+**Titel:** Die Durchsage um 5:20 gilt dir 😱 | Teil 2
 
-TEIL 2. Ein Mantel fehlt. Das Kaufhaus ist leer, trotzdem kommt eine Durchsage: Größe achtunddreißig soll sofort das Haus verlassen. Das ist deine Größe. 😨
+Teil 2. Ein Mantel fehlt. Das Kaufhaus ist leer, trotzdem kommt eine Durchsage: Größe achtunddreißig soll sofort das Haus verlassen. Das ist deine Größe. 😨
 Teil 3 um 22 Uhr.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab TT.MM.)
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
@@ -29,9 +33,11 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Kommentar:** Wem glaubst du: Radke am Funkgerät oder der Durchsage? Schreib deinen Tipp, bevor Teil 3 kommt. 👇 Ein Like, wenn du auch gerannt wärst, teil es mit deinen Freunden, und mit einem Abo verpasst du das Ende nicht. 🖤
 
 ## Teil 3 · `nachtwache-teil3.mp4`
-**Titel:** Es klopft im Schrank. Von innen 😱 | TEIL 3
+**Titel:** Es klopft im Schrank. Von innen 😱 | Teil 3
 
-TEIL 3. Jetzt weißt du, wo der Raum von Kamera neun ist. Und an deiner Tür klopft jemand, der dir helfen will. Den Anfang findest du auf meinem Kanal. 😨
+Teil 3. Jetzt weißt du, wo der Raum von Kamera neun ist. Und an deiner Tür klopft jemand, der dir helfen will. Den Anfang findest du auf meinem Kanal. 😨
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab TT.MM.)
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
