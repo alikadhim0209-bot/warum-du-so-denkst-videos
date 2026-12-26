@@ -29,7 +29,7 @@ def s14(S, d):
 def zettel(S, t, x, y, yaw, w=.085):
     img = graphic('brief', text=t, handschrift=True, format='karte', font='hand7', size=330, seed=len(t), farbe=(30, 32, 40)); Q.blatt(S, img, w, {}, yaw=yaw, deko=False, kamera=False, x=x, y=y, curl=.001, wave=.0006)
 def s17(S, d):
-    S.exp += .1; o = K.kranich(.075); o.location = (.0, .105, .0002); o.rotation_euler = (0, 0, math.radians(-118)); zettel(S, 'Fremde', -.062, -.005, 4); zettel(S, 'Selbst\ngefaltet', .058, -.005, -4)
+    S.exp += .1; o = K.kranich(.075); o.location = (.0, .105, .0002); o.rotation_euler = (0, 0, math.radians(d.get('yaw', 60))); zettel(S, 'Fremde', -.062, -.005, 4); zettel(S, 'Selbst\ngefaltet', .058, -.005, -4)
     for x, n in ((-.062, 1), (.058, 5)):
         b = MB(1); [D.muenze(b, 50, (x+(.0012*((i*7) % 3-1)), -.075, .0012+.0024*i), rz(i*50), i+1) for i in range(n)]; b.obj('muenzen', S.col)
     Q.kam(S, (0, .018, .015), .265, 33, 0, 85, .06)
