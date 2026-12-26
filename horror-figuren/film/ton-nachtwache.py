@@ -5,6 +5,7 @@ from scipy.signal import oaconvolve
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schritte import Schritte, treffer, lade, filt, SR
 from atem import atme
+from schreckton import schlag, stille
 B = sys.argv[1]; KD = os.environ.get('KLAENGE', '/home/user/claude-ai/klaenge'); ND = KD + '-nutzer'
 P = json.load(open(B + '/plan.json')); Z = P['zeilen']; SZ = json.load(open(B + '/szenen.json')); DAUER = P['dauer']; N = int(DAUER*SR); F4 = np.float32
 def D(s):
@@ -54,7 +55,7 @@ for k, z in Z.items():
     elif n == 'funk': s = tele(s); ort, nass = 'wr', .5
     elif n in ('durchsage', 'ansage'): s = laut_sprecher(s); ort = 'halle'
     elif k in ('R12', 'R13'): ort, nass = 'gross', 1.2
-    p = PAN.get(n, 0); y = np.stack([s*(1 - p), s*(1 + p)], 1); leg(st, z['a'] - .05, hall(y, ort, nass))
+    p = PAN.get(n, 0); y = np.stack([s*(1 - p), s*(1 + p)], 1); leg(st, z['a'] - .05, hall(y, ort, nass), {'T10': .80, 'T21': .72}.get(k, 1.))   # zwei einzelne laute Ausrufe kurz vor einem Schreck etwas zurueck
 # Bild 11: hinter dem Funkfilter ganz kurz dieselbe Rolltreppe
 x = raute(tele(fahrt[8*SR:int(9.5*SR)]*.12), .25, .4); weichG('F8e-1.1', x, .16, 0, 'wr')
 # ---------------------------------------------------------------- Schritte, Atem
@@ -91,7 +92,7 @@ for i in range(3, 20):
     if D('WINKT2') < t < D('GONG') - .15: G(t, 'roter Aermel winkt schnell', stoff(1.3), .085, .15*(-1)**i, bild=False)
 def gong(t, laut, schief=0.):
     for i, q in enumerate((1., .84, .667)): x = K('aufzug_ding_4', 0, 1.02, 250, 5200, aus=.45, tempo=q*(1 - schief*[.0, .045, .09][i])); leg(fx, D(t) + i*.62, hall(np.stack([x, x], 1)*laut, 'halle', 1.1))
-gong('GONG+.10', .26); gong('GONG2+.02', .22, .4); gong('GONG3+.02', .42, .8); gong('UHR512+.62', .24, 1.)
+gong('GONG+.10', .26); gong('GONG2+.02', .22, .4); gong('GONG3+.02', .42, .8); gong('UHR512+.62', .20, 1.)
 G('E17#4', 'Zerren am Stoff', stoff(.95), .10, 0, bild=False)
 for i in range(6):
     if (z := D('E17') + .30 + .85*i) < D('KNOPF') - .2: G(z - .10, 'zieht am Knopf, Stoff spannt', stoff(1.15), .075, 0, bild=False)
@@ -139,21 +140,37 @@ G('KOMMT+2.25', 'streicht den Fussel ab', stoff(1.3), .05, .1, 'vf', bild=False)
 G('SCHLUEF+.36', 'Schluessel fallen auf die Fliesen', K('klassentreffen_schluessel_faellt', 1.1, 2.4, aus=.5), .40, 0, 'vf')
 G('E41+.10', 'Buegel', K('turm_eisen_knarrt', 1.2, 1.5, 500, 5200, aus=.1, tempo=1.7), .06, .1, 'sk', bild=False)
 G('NEUER+.10', 'Tuer', K('tuer_zu', .3, .95), .14, -.3, bild=False); G('BLINZ+.43', 'Knopf blinzelt nass', tropf(1, .6), .20, 0, 'nah')
-for i in range(5): G(D('WINKEND') + .12 + i*np.pi/6.0, 'Aermel winkt', stoff(.9), .05, .3, bild=False)
+for i in range(3): G(D('WINKEND') + .12 + i*np.pi/6.0, 'Aermel winkt', stoff(.9), .05, .3, bild=False)
 # Schrecktoene: kurz und selten
-for t, g, q in (('E1+.02', .10, 1.), ('T10#3+.1', .16, 1.), ('D0-.1', .07, 1.), ('E23#8', .24, 1.), ('KLICK2+1.75', .20, .9), ('E33', .12, 1.), ('E34#13', .20, .9), ('E39', .20, .85), ('SCHLUEF+.95', .16, .8), ('BLINZ+.43', .14, .9)): weichG(t, K('schlag_tief', 0, 3.4, None, 900, ein=.002, aus=1.6, tempo=q), g, 0, 'gross')
+for t, g, q in (('E1+.02', .10, 1.), ('T10#3+.1', .12, 1.), ('D0-.1', .07, 1.), ('E23#8', .09, 1.), ('KLICK2+1.75', .09, .9), ('E33', .12, 1.), ('E34#13', .07, .9), ('E39', .20, .85), ('SCHLUEF+.95', .16, .8), ('BLINZ+.43', .14, .9)): weichG(t, K('schlag_tief', 0, 3.4, None, 900, ein=.002, aus=1.6, tempo=q), g, 0, 'gross')
 # ---------------------------------------------------------------- Musik: erst ab Bild 5, sehr leise
 def stueck(name): x = lade(f'{ND}/{name}'); h = np.sqrt(np.convolve(x[::48]**2, np.hanning(2001)/1000, 'same') + 1e-6); return x*np.interp(np.arange(len(x)), np.arange(len(h))*48, .12/np.maximum(h, .02))   # Pegel ausgleichen
 DOP = stueck('Doppelg_nger__Dark__Unsettling_Horror_Music__Copyright_Safe.mp3'); JAGD = stueck('Horror_Chase_Music_-_Scary_Movie_Intense_Suspense_Instrumental_Royalty_Free.mp3'); STEIG = stueck('Suspense_Sound_Effect_-_Scary_Rising_Horror.mp3')
 mus = np.zeros((N, 2))
 def musik(q, t0, t1, ab, laut, ein=2., aus=2.): a, b = D(t0), D(t1); x = raute(filt(q[int(ab*SR):int((ab + b - a)*SR)], 45, 5200), ein, aus); leg(mus, a, np.stack([x, np.roll(x, 380)], 1), laut)
-musik(DOP, 'E9-.2', 'T10#3+.1', 20, .55, 5, .25); musik(DOP, 'LUECKE-.5', 'T17e+.12', 60, .75, 3, .3); musik(DOP, 'F5-.05', 'E19e', 150, .8, .8, .8)
+musik(DOP, 'E9-.2', 'T10#3+.1', 20, .36, 5, .25); musik(DOP, 'LUECKE+.9', 'T17e+.12', 60, .75, 3, .3); musik(DOP, 'F5-.05', 'E19e', 150, .8, .8, .8)
 musik(JAGD, 'E19#4', 'E20#3', 12, 1.0, .5, 1.2); musik(DOP, 'E20', 'E24#5', 210, .85, 1.5, .6); musik(JAGD, 'E24#5', 'TUERZU+.4', 40, 1.0, .4, .3); musik(DOP, 'T20', 'POCH-.05', 250, .8, 1.5, .25)
 musik(DOP, 'E27', 'KLOPF-.02', 300, .8, 1., .25); musik(DOP, 'R9', Z['H5']['w'][4]['b'], 340, .75, 3, .3); musik(DOP, 'E32', 'E34#3', 385, .85, .8, 1.); musik(STEIG, 'E34#2', 'GONG3', 20, .85, 1.5, .4)
 musik(JAGD, 'D2+.15', 'STEIG', 70, 1.1, .2, 1.5); musik(DOP, 'STEIG-.5', 'HALT+.3', 440, .8, 1.5, .4); musik(DOP, 'E39', 'KOMMTe', 480, .9, .8, .3); musik(DOP, 'E41', 'WINKENDe', 520, .7, 1.5, 1.5)
+# ---------------------------------------------------------------- Spannung aus Angst, in Wellen; reisst vor jedem Schreck ab (FILMREGELN: Schreckmomente und Spannung)
+SCHRECK = [D('BUEGEL+1.25'), D('DREHT+.73'), D('POCH+.14'), D('KLAPP+.60'), D('WINKEND+2.14')]; RUHE = [1.1, .75, .85, .60, 1.35]
+nah = lambda n: stueck('../' + os.path.basename(KD) + f'/{n}.ogg'); TEP = [nah('spannung_teppich_1'), nah('spannung_teppich_2')]; tz = [0]
+def teppich(t0, t1, laut):
+    a, b = D(t0), D(t1)
+    while a < b - 2: q = TEP[tz[0] % 2]; tz[0] += 1; e = min(b, a + len(q)/SR - .1); musik(q, a, e, 0, laut, 4 if e - a > 9 else 1.5, 4 if e < b else .4); a = e - 4 if e < b else b
+for a, b, g in (('E1', 'R0', .5), ('E3#6', 'T6e', .7), ('H4', 'T7', .7), ('T9e', 'E9', .8), ('E12', 'BUEGEL+1.2', .8), ('E15', 'T14', .8), ('GONG', 'E16e', .7), ('E18', 'LEER2', .7), ('E21', 'DREHT+.72', .8), ('T20', 'T21-.2', .8), ('E26', 'POCH', .7), ('E28', 'KLOPF', .7), ('E30', 'STUHL', .7), ('T24', 'KLAPP+.6', .8), ('E37#12', 'KOMMTe', .8), ('E41', 'WINKEND+2', .8)): teppich(a, b, g)
+for i, t in enumerate(SCHRECK): z = t - RUHE[i]; musik(nah('herz_schneller_%d' % (1 + i % 2)), z - 14.6, z, .2, (.9, .9, 1.0, 1.0, 1.2)[i], 5, .15); musik(nah('geigen_steigen_%d' % (1 + i % 2)), z - 14.6, z, .2, (.55, .6, .65, .65, .8)[i], 6, .12)
+z = D('LEER4'); musik(nah('herz_schneller_1'), z - 14.6, z, .2, 1.0, 5, .1)
+sch = np.zeros((N, 2)); sk = lambda n: lade(f'{KD}/{n}.ogg')
+for i, t in enumerate(SCHRECK):
+    j = 1 + i % 2; kraft = (1.28, 1.16, 1.46, 1.25, 1.42)[i]; w = [sk(f'schreck_schlag_{j}'), sk(f'schrei_verzerrt_{j}'), sk(f'geigen_reissen_{j}'), sk(f'knochen_brechen_{j}')]
+    w += [sk(f'schrei_verzerrt_{3 - j}'), sk(f'geigen_reissen_{3 - j}')]
+    y = np.zeros((N, 2)); schlag(y, t, w, [kraft*g for g in (.8, 1., 1., .9, .7, .7)[:len(w)]]); a = int(t*SR); ab = (1.15, 1.15, 1.25, 1.1, 3.6)[i]; y *= np.interp(np.arange(N), [a, a + int(ab*.45*SR), a + int(ab*SR), N], [1, .7, 0, 0])[:, None]; sch += y   # vor dem naechsten Satz ausgeklungen
+    stille(mus, t, RUHE[i], .12); stille(fx, t, RUHE[i], .12, .35 if i in (0, 4) else .10)   # davor nur ein leises Knarren oder Atem
+sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT')
 # ---------------------------------------------------------------- Mischen: Musik weicht der Stimme, vier voellige Stillen
 h = np.sqrt(np.convolve((st.mean(1)[::48])**2, np.hanning(161)/80, 'same')); duck = np.interp(np.arange(N), np.arange(len(h))*48, 1 - np.clip(h/.05, 0, 1))[:, None]
-m = mus*(.40 + .60*duck)*.124; still = np.ones(N)
+m = mus*(.24 + .76*duck)*.124; hm = np.sqrt(np.convolve((m.mean(1)[::48])**2, np.hanning(501)/250, 'same')); m *= np.interp(np.arange(N), np.arange(len(hm))*48, np.minimum(1, .0100/np.maximum(hm, 1e-6)))[:, None]; still = np.ones(N)
 w = Z['H5']['w']; na = next(i for i, q in enumerate(w) if q['t'].lower().startswith('nicht')); STILLE = [('LEER1', 'LEER1e'), ('LEER2', 'LEER2e'), (w[na - 1]['b'] + .06, w[na]['a'] - .03), ('LEER4', 'LEER4e')]
 for a, b in STILLE:
     a, b = int((D(a) + .02)*SR), int((D(b) - .02)*SR); n = int(.10*SR)
