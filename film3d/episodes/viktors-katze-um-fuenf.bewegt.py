@@ -52,7 +52,7 @@ def _(S, d, rec):
     bpy.context.view_layer.update(); F = fest([z]); W = p.bounds(z); far = W[np.hypot(W[:, 0], W[:, 2]).argmax()]; s0 = math.degrees(math.atan2(far[0], far[2]))
     a = common.area((0, -1.1, .35), (0, 0, 0), .10, 9., (.62, .76, 1.), 'auto'); a.visible_camera = False          # a car drives by outside: its light passes over the wall
     def set_(f):
-        setze(F, um((0, 0, 0), dreh(-s0-6*max(0, N-3-f)/24, (0, 1, 0)))); u = lin(f, 2, N-4); q = Vector((-1.3+2.6*u, -1.0, .30)); a.matrix_world = Matrix.Translation(q) @ (Vector((0, 0, 0))-q).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); a.data.energy = 1.5*math.sin(u*math.pi)**2+.001
+        setze(F, um((0, 0, 0), dreh(-s0-6*max(0, N-3-f)/24, (0, 1, 0)))); u = lin(f, 2, N-4); q = Vector((-1.3+2.6*u, -1.0, .30)); a.matrix_world = Matrix.Translation(q) @ (Vector((0, 0, 0))-q).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); a.data.energy = .35*math.sin(u*math.pi)**2+.001
     return schritte((0, N+1, 2)), set_, None
 def welle(d, x0, x1, y, amp, farbe, w, gap, lauf, schlag=0.):
     """bars that run to the left by `lauf` pixels; every bar keeps its height while it runs"""
