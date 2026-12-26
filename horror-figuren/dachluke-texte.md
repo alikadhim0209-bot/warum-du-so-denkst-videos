@@ -48,5 +48,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 85.1 s: Dasselbe Trommeln, jetzt sieht man die Finger
 - 90.9 s: Rückblick 23:08 Uhr: das Wesen liegt schon auf dem Dach, kein Regen
 - 93.5 s: Der dritte Riegel geht auf
-- 97.5 s: Sie wird wieder müde
-- 101.8 s: Frage: Losfahren oder schlafend stellen?
+- 97.5 s: Sie wird wieder müde, das Trommeln wird langsamer, ihre Augen fallen zu
+- 101.0 s: Der letzte Riegel klackt, die Luke hebt sich, das große Ohr schiebt sich an den Spalt
+- 103.2 s: Ein langer Finger kommt herunter und tippt neben ihrem Kopf auf das Kissen
+- 104.8 s: Frage: Losfahren oder schlafend stellen?
