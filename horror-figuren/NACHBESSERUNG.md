@@ -1,8 +1,8 @@
 # Nachbesserung der sieben Kurzfilme (Stand 26.12.)
 
 Anlass: Der Nutzer hat die Filme angesehen. Kein Austausch im Sendeplan ohne neue Prüfung.
-Läuft: Besichtigung, Er hat meine Schuhe, Das vierte Date, Wenn der Regen verstummt.
-Danach (höchstens vier gleichzeitig): die drei hier.
+Läuft: Besichtigung, Er hat meine Schuhe, Das vierte Date, Wenn der Regen verstummt, Der Schacht, Dein Mann teilt seinen Standort.
+Danach: Menge.
 
 ## Der Schacht hinter deinem Haus (claude/kurz-schacht)
 - 0:05–0:06 Geld greifen: Daumen unter der Hand, Finger eingerollt, Scheine hängen ohne Griff. Soll: Scheine zwischen Daumen und Fingern, linke Hand hält die Kante.
@@ -20,6 +20,7 @@ Danach (höchstens vier gleichzeitig): die drei hier.
 - 0:36 und 1:06 Knoten am Handgelenk: Hand verdreht, Handy steckt darin.
 - 0:55–0:57 Handy seitlich gehalten: Hand dunkel und geknickt, graue Schattenflecken auf der Weste.
 - 0:40, 1:13–1:15 Handy von vorn: nur Kuppen am Rand, Daumen fehlt. Soll: Griff nach Regel.
+- NUTZER 26.12.: „Das Auto fährt scheiße, Fahranimation viel besser machen. Auto viel detailreicher, Hände wieder komplett falsch. Und die Polizistin sieht manchmal komisch aus. Augenringe wieder einbauen, das ist alles zu glatt.“
 - Holger: Grün wirkt wie eine Comicfigur, Augenbrauen wie Zöpfe. Soll: fahl, aufgequollen, wächsern, Wasser läuft aus dem Mund, Lider fehlen, etwas bewegt sich unter der Haut.
 - Schluss: nach „Er kam nicht zu dir“ noch ein Bild, das sitzen bleibt.
 
