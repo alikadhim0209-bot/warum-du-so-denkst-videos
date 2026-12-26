@@ -83,7 +83,7 @@ Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus
 | kurz 3, Gruppe 1 | 🎬 Er hat meine Schuhe (`unterbett`), fertig und am 26.12. gezeigt, Commit 44b1e00620baf79e5987f31f050cedd6cc35e839, ❓ Ja zum Einplanen fehlt | claude/kurz-unterbett |
 | kurz 4, Gruppe 1 | 🎬 Wenn der Regen über dir verstummt (`dachluke`), fertig und am 26.12. gezeigt, Commit c8697edac7bee1567ae37910bc25ed4db0903a46, ❓ Ja zum Einplanen fehlt | claude/kurz-dachluke |
 | kurz 5, gestartet 26.12. | Der Schacht hinter deinem Haus (`schacht`) | claude/kurz-schacht |
-| kurz 6, Gruppe 2 | Dein Mann teilt seinen Standort (`standort`) | claude/kurz-standort |
+| kurz 6, gestartet 26.12. | Dein Mann teilt seinen Standort (`standort`) | claude/kurz-standort |
 | kurz 7, Gruppe 2 | Menge: null (`menge`) | claude/kurz-menge |
 
 „An beiden Türen“ (`familienwort`) ist nicht dabei: zwei gleiche Personen an zwei Türen und ein geheimes Wort, das ähnelt stark der Reihe „Papa, warum siehst du so aus?“ (21. bis 23.12. online). Vor dem Bau entscheiden.
