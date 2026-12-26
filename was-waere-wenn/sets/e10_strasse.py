@@ -394,8 +394,8 @@ def haus_eures():
     wm, sm_, tr = mat('#f5c08e', .92, noise=.07, noise_scale=1.4), mat('#c98f6a', .92, noise=.12, noise_scale=3), mat('#fff4df', .7, noise=.03)
     X0, X1, H_, Dx = 5.0, 14.0, 8.7, 8.6
     y = 3.0
-    for a, b in ((X0, Dx - .53), (Dx + .53, X1)):                            # Front mit Tueroeffnung
-        box((a + b) / 2, y + .12, 0, b - a, .24, H_, wm, 0); box((a + b) / 2, y + .08, 0, b - a, .24, .62, sm_, .012)
+    for a, b, d in ((X0, Dx - .53, -.004), (Dx + .53, X1, .004)):            # Front mit Tueroeffnung; Sockel d in der Laibung zurueck, gleiche Ebenen wurden dort schwarz
+        box((a + b) / 2, y + .12, 0, b - a, .24, H_, wm, 0); box((a + b) / 2 + d, y + .08, 0, b - a, .24, .62, sm_, .012)
     for x in (X0 - .012, X1 + .012):
         box(x, y + .09, 0, .06, .3, .612, sm_, .01)
     box(Dx, y + .12, 2.2, 1.06, .24, H_ - 2.2, wm, 0)
