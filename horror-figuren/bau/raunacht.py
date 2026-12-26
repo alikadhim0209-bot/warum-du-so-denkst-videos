@@ -11,7 +11,7 @@ K_ = koepfe.k
 # ------------------------------------------------------------------ Resi, 23
 RH = '#ecc4a4'
 koepfe.KOEPFE['rn.resi'] = K_(dict(kopf=[('breit', .55), ('oval', .55)], kiefer=[('breit', .40), ('lang', .15)], augen=[('gross', .30), ('weit', .35)], nase=[('stups', .60)], mund=[('voll', .45), ('breit', .45)], ohr=('rund', .3), wange=[('hoch', .75)], koerper=('schmal', .35)),
-    dict(jung=1, lidform='rund', form='gerade', brauen=.040, braue='#6b4c28', nase='stups', wimpern=0, lid=.012, unter=0, ecken=0, kinn=0), dict(haut=RH, lippe='#b8645c', wange='#e0806c'), augen=dict(rp=.15, ri=.42, iris='#5b7f94', weiss='#f3eee6'))
+    dict(jung=1, lidform='rund', form='gerade', brauen=.030, braue='#4a3218', nase='stups', wimpern=0, lid=.012, unter=0, ecken=0, kinn=0), dict(haut=RH, lippe='#b8645c', wange='#e0806c'), augen=dict(rp=.15, ri=.42, iris='#5b7f94', weiss='#f3eee6'))
 
 def fleck(f, x, y, r, farbe): f.st.flaeche([(x + r*np.cos(a), y + r*np.sin(a)*1.1) for a in np.linspace(0, 2*np.pi, 7)[:-1]], farbe, heben=.007)
 def lider(f, d=.022):
@@ -19,9 +19,9 @@ def lider(f, d=.022):
     for x, y, dx, dy in [(.42, 7.342, .045, .050), (.47, 7.308, .060, .040), (.51, 7.288, .060, .022)]: S.strich([(x, y - d*.8), (x + dx*.6, y - d*.8 + dy*.4), (x + dx, y - d*.8 + dy)], .013, '#0b090c', 6, 'ende', True)
 def haut_leben(f, seed, warm, matt, n=26, k=.15):
     """Unregelmaessige Flecken in der Haut."""
-    rng = np.random.default_rng(seed); V = base()[0]; C = f.hautfarbe
+    rng = np.random.default_rng(seed); V = base()[0]; C = f.hautfarbe; frei = 1 - np.exp(-((V[:, 0]/.40)**4 + ((V[:, 1] - 6.61)/.20)**4))*(V[:, 2] > .4); frei = np.where(frei < .35, 0, frei)   # die Lippen bleiben sauber
     for q, st, d in ((warm, k, .26), (matt, k*.7, .15)):
-        for _ in range(n): x = rng.uniform(-.8, .8); y = rng.uniform(6.2, 8.1); g = np.exp(-((np.abs(V[:, 0] - x)/d)**2 + ((V[:, 1] - y)/d)**2))*(V[:, 2] > .2)*st; C[:] = C*(1 - g[:, None]) + hexc(q)*g[:, None]
+        for _ in range(n): x = rng.uniform(-.8, .8); y = rng.uniform(6.2, 8.1); g = np.exp(-((np.abs(V[:, 0] - x)/d)**2 + ((V[:, 1] - y)/d)**2))*(V[:, 2] > .2)*st*frei; C[:] = C*(1 - g[:, None]) + hexc(q)*g[:, None]
 def revers(f, farbe, paspel):
     c = f.g('Neck').copy(); w = f.nur('Spine2')
     for sg in (1, -1):
@@ -72,8 +72,8 @@ def kopftuch(f, farbe, saum):
     for i in range(na):
         w = 2*np.pi*i/na; x, y = np.cos(w), np.sin(w); off = 56 + 6*abs(x) - 9*max(0, y) + 2*max(0, -y)   # Oeffnung ums Gesicht (Grad von vorn)
         for j in range(ns_ + 1):
-            s = j/ns_; th = np.radians(off + (180 - off)*s**1.1); d = np.array([np.sin(th)*x, np.sin(th)*y, np.cos(th)]); a, e = np.arctan2(d[0], d[2]), np.arcsin(np.clip(d[1], -1, 1)); r = K.r(a, max(e, np.radians(-52)))
-            falte = .018*np.sin(w*9 + s*5)*np.sin(s*np.pi) + .02*np.sin(w*5 - s*7)*s; dick = .21 + .03*np.exp(-(s/.05)**2) + .05*np.sin(s*np.pi) + falte
+            s = j/ns_; th = np.radians(off + (180 - off)*s**1.1); d = np.array([np.sin(th)*x, np.sin(th)*y, np.cos(th)]); a, e = np.arctan2(d[0], d[2]), np.arcsin(np.clip(d[1], -1, 1)); r = K.r(a + 2*np.pi + 1e-9, max(e, np.radians(-52)))
+            falte = .018*np.sin(w*9 + s*5)*np.sin(s*np.pi) + .02*np.sin(w*5 - s*7)*s; dick = .27 + .03*np.exp(-(s/.05)**2) + .05*np.sin(s*np.pi) + falte
             p = K.c + d*(r + dick*S); 
             if e < np.radians(-38): p[1] = max(p[1], K.c[1] - 1.42*S)
             V.append(p); fl = (abs(np.sin(w*7)*np.cos(s*22)) > .93); C.append(c1 if s < .10 or fl else c0)
@@ -96,7 +96,7 @@ def kopftuch(f, farbe, saum):
         f.dazu('tuch', Teil(np.array(V), T, np.array(C), np.tile(W2*.4 + f.nur('Spine2')*.6, (len(V), 1)), kante=1.))
     return f
 
-def ringfalten(f, n=5, farbe='#8f5a48'):
+def ringfalten(f, n=5, farbe='#7a4438'):
     """Falten der falschen Oma: laufen in Ringen wie Jahresringe um Wangen und Stirn."""
     S = f.st; rng = np.random.default_rng(2)
     for sg in (1, -1):
@@ -112,7 +112,7 @@ def ringfalten(f, n=5, farbe='#8f5a48'):
 def oma():
     f = Figur(dict(id='rn.oma', name='Oma (die falsche)', kopf=1.12, makro=dict(gender=0, age=.88, muscle=.35, weight=.72, height=.16), strecken=dict(Neck=.92)))
     haut_leben(f, 9, '#d07a66', '#c79a80', 20, .12); ringfalten(f); f.striche_gesicht().augen().mund(zahn='#efe7d0')
-    f.haar(dict(pony=34, seite=4, hinten=-30, farbe='#e9e6e0', dicke=.06, wild=.2, reihen=1, stirn=40, scheitel=0)); kopftuch(f, '#2f5f9c', '#e8e2cf')
+    f.haar(dict(pony=34, seite=4, hinten=-30, farbe='#e9e6e0', dicke=.045, wild=.1, reihen=1, stirn=40, scheitel=0)); kopftuch(f, '#2f5f9c', '#e8e2cf')
     f.kleid('toigo_ankle_boots_female', ['#33251d']).huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6) & (V[:, 1] > f.V[:, 1].min() + 1.6), .10, '#3a3230', glatt=3)
     mantel(f, '#2f4236', .20, 2.4, .20); strumpf(f, '#5a4a40'); knopfleiste2(f); f.fertig(AUS + 'oma.glb')
 def knopfleiste2(f):   # Hirschhornknoepfe am Lodenmantel
@@ -145,11 +145,11 @@ def horn(f, sx, fuss, P, r, farbe, rillen=9, spitze='#171210', wulst=1.55, flach
         for j in range(m2): A, B = k*m2+j, k*m2+(j+1) % m2; T += [(A, B, A+m2), (B, B+m2, A+m2)]
     f.dazu('wulst', Teil(np.array(V), T, np.array(C), np.tile(f.nur('Head'), (len(V), 1)), kante=.6))
 
-def zotteln(P, N, W, farbe, rng, lang=(1.3, 2.4), breit=(.10, .19), fall=.85, spitze=None, busch=4):
+def zotteln(P, N, W, farbe, rng, lang=(1.3, 2.4), breit=(.10, .19), fall=.85, spitze=None, busch=4, kurz=None, seit=None):
     """Verfilztes Fell: Bueschel aus duennen Straehnen, die sich zur Spitze hin verkleben; einzelne Klumpen dick und nass."""
     m = 5; V = []; T = []; C = []; WW = []; NN = []; c0 = hexc(farbe); c1 = hexc(spitze) if spitze else c0*1.5; o = 0; t = np.linspace(0, 1, m)
     for i in range(len(P)):
-        nn = N[i]; d0 = nn*(1 - fall) + np.array([0, -fall, 0]) + rng.normal(0, .14, 3); d0 -= nn*min(0, d0 @ nn - .10); d0 /= np.linalg.norm(d0); s0 = np.cross(d0, nn); s0 /= max(np.linalg.norm(s0), 1e-6); L0 = rng.uniform(*lang); B = rng.uniform(*breit); kr = rng.uniform(-.25, .25); g0 = rng.uniform(.55, 1.2); nass = rng.random() < .3; k_ = 1 if rng.random() < .10 else busch
+        nn = N[i]; d0 = nn*(1 - fall) + np.array([0, -fall, 0]) + rng.normal(0, .14, 3) + (seit[i] if seit is not None else 0); d0 -= nn*min(0, d0 @ nn - .10); d0 /= np.linalg.norm(d0); s0 = np.cross(d0, nn); s0 /= max(np.linalg.norm(s0), 1e-6); L0 = rng.uniform(*lang)*(kurz[i] if kurz is not None else 1); B = rng.uniform(*breit); kr = rng.uniform(-.25, .25); g0 = rng.uniform(.55, 1.2); nass = rng.random() < .3; k_ = 1 if rng.random() < .10 else busch
         for z in range(k_):
             q0 = (z - (k_-1)/2); L = L0*rng.uniform(.62, 1.08); b = B*(1.5 if k_ == 1 else rng.uniform(.35, .75)); g = g0*rng.uniform(.8, 1.2); h, hs = c0*g, c1*g*(.62 if nass else 1); ph = rng.uniform(0, 6.3)
             M = P[i] + s0*q0*B*.95 + nn*(.02 + rng.uniform(0, .05)) + np.outer(t*L, d0) + np.outer(np.sin(t*np.pi*.9)*(.13 + .05*rng.normal())*L, nn) + np.outer(t**2*kr*L + .07*L0*np.sin(t*7 + ph)*t - q0*B*(.75 if nass else .2)*t, s0); w = b*np.array([.6, 1., .85, .50, .05]); dk = b*.55*np.array([.3, 1, .9, .55, .05])
@@ -177,12 +177,12 @@ def pelz(f, farbe, seed, n=620, bis=2.2, spitze=None, lang=(1.2, 2.3), weite=.16
     N = np.array(N); N /= np.linalg.norm(N, axis=1, keepdims=True); f.dazu('fell', zotteln(np.array(P), N, np.tile(w2, (150, 1)), farbe, rng, (.9, 1.7), (.10, .19), .62, spitze))
 def maehne(f, farbe, seed, n=170, stirn=40, lang=(.8, 1.7), spitze=None, seite=4):
     if not hasattr(f, 'kf'): f.kf = Kopfform(f.V, f.J, f.kopf*f.masst())
-    K = f.kf; S = K.skal; rng = np.random.default_rng(seed+50); W = f.nur('Head'); P = []; N = []
+    K = f.kf; S = K.skal; rng = np.random.default_rng(seed+50); W = f.nur('Head'); P = []; N = []; KU = []; SE = []
     for i in range(n*3):
         y = 1 - (i + .5)/(n*3)*1.75; a = i*2.399963 % (2*np.pi); e = np.arcsin(np.clip(y, -1, 1)); d = abs((np.degrees(a) + 180) % 360 - 180); an = np.interp(d, [0, 35, 60, 82, 100, 125, 180], [stirn, stirn-2, stirn*.55, seite+6, -14, -34, -46])
         if np.degrees(e) < an + 2: continue
-        P.append(K.p(a, e, .03)); N.append(K.richt(a, e))
-    f.haar(dict(pony=stirn+4, seite=8, hinten=-38, farbe='#%02x%02x%02x' % tuple(int(255*min(1, x*.5)**(1/2.2)) for x in hexc(farbe)), dicke=.10, wild=.3, reihen=1, stirn=stirn+3)); N = np.array(N); f.dazu('fell', zotteln(np.array(P), N, np.tile(W, (len(P), 1)), farbe, rng, tuple(np.array(lang)*S), (.07*S, .13*S), .62, spitze, 3))
+        P.append(K.p(a, e, .03)); N.append(K.richt(a, e)); g = np.interp(d, [0, 55, 85, 110], [.34, .42, .62, 1]); KU.append(g if np.degrees(e) < 72 else max(g, .7)); sg = np.sign(np.sin(a)) or 1; SE.append(np.array([sg*1.1, .25, -.9])*(1 - g)*1.3)
+    f.haar(dict(pony=stirn+4, seite=8, hinten=-38, farbe='#%02x%02x%02x' % tuple(int(255*min(1, x*.5)**(1/2.2)) for x in hexc(farbe)), dicke=.10, wild=.3, reihen=1, stirn=stirn+3)); N = np.array(N); f.dazu('fell', zotteln(np.array(P), N, np.tile(W, (len(P), 1)), farbe, rng, tuple(np.array(lang)*S), (.07*S, .13*S), .62, spitze, 3, KU, SE))
 
 def rand(f, seed, harz='#8a4a14', n=15):
     """Rand der Maske: Rindensplitter, die aus der Haut stehen, dazu Harztropfen und Harzfaeden wie Eiter."""
