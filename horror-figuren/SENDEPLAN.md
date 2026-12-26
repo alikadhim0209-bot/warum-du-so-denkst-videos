@@ -136,3 +136,24 @@ Alle geplanten Filme bis 6.1. bekommen neuen Ton (Schreck lauter, Stille davor, 
 Ein Film zuerst: 1. SCP-096 (Der Scheue) – 2. eigenes Sirenen-Wesen (Nutzer sagte „Siren Head“; gehört Trevor Henderson, daher eigener Kopf und Name, Name „Siren Head“ nirgends) – 3. SCP-173 (eigenes Aussehen, nicht die Statue vom Foto) – 4. SCP-049 – 5. SCP-106 – 6. SCP-939, SCP-087. Je eigener Short.
 - Regeln, Verhalten, Nummer müssen stimmen (vorher auf der Seite der SCP Foundation lesen), Geschichte ist neu und von uns, keinen Text abschreiben, keine fremden Bilder/Modelle/Töne.
 - In JEDE Beschreibung: Name und Nummer, Autor, Link zur Originalseite, „SCP Foundation, CC BY-SA 3.0“ und dass dieses Video unter derselben Lizenz steht. Autor und Lizenz nachsehen, nicht raten.
+
+## Neue Enden ohne schwarzes Schlussbild (Auftrag ende20, 26./27.12.)
+Diese Fassungen lösen die älteren Ton-Fassungen ab. Tausch in Metricool nur nach Alis Ja.
+
+- klopfen: `f8df9f3c5a1af3ba1e947cdd90e190c45c5302e6/horror-figuren/ton-neu/klopfen.mp4`
+- nachtflug: `f8df9f3c5a1af3ba1e947cdd90e190c45c5302e6/horror-figuren/ton-neu/nachtflug.mp4`
+- aufzug: `492634bd37327f3fe4fb7dbbb39f05a1a9e219dc/horror-figuren/ton-neu/aufzug.mp4`
+- fenster-teil3: `492634bd37327f3fe4fb7dbbb39f05a1a9e219dc/horror-figuren/ton-neu/fenster-teil3.mp4`
+- fenster: `9d1efcaf5482c1662b675fd8e98ccd5f47a5bb9c/horror-figuren/ton-neu/fenster.mp4`
+- klassentreffen: `df5ae6f445d730727ff325c8199d4db353150fd6/horror-figuren/ton-neu/klassentreffen.mp4`
+- leuchtturm: `ac5eb2ff2bd8896c018f9e7a53cbe3436f0b117d/horror-figuren/ton-neu/leuchtturm.mp4`
+- leuchtturm-teil3: `4f8b6b8fb684c6b26b5a721485bf6b513bd33ef5/horror-figuren/ton-neu/leuchtturm-teil3.mp4`
+- klassentreffen-teil3: `4efe3978becb737c8e16959d0a3e66dc06084be3/horror-figuren/ton-neu/klassentreffen-teil3.mp4`
+- station-teil3: `c9b9e3ec770fc70a260d5d88a491bc29f55e9042/horror-figuren/ton-neu/station-teil3.mp4`
+- station: `d7c8a58c76d2e78d1186cc43a1368d3e4afcfc11/horror-figuren/ton-neu/station.mp4`
+- besichtigung: `013cfbbcf4924a8546787c4c534c577eee2159c9/horror-figuren/ton-neu/besichtigung.mp4`
+- dachluke: `013cfbbcf4924a8546787c4c534c577eee2159c9/horror-figuren/ton-neu/dachluke.mp4`
+- standort: `4171a5e07bd4779c4f576fddc1ae926a714495a2/horror-figuren/ton-neu/standort.mp4`
+- entweder: `4171a5e07bd4779c4f576fddc1ae926a714495a2/horror-figuren/ton-neu/entweder.mp4`
+- nachtwache: `af2f59917fe3ccc75c1fb6ddfafb677ecdfaa4ec/horror-figuren/ton-neu/nachtwache.mp4`
+- nachtwache-teil3: `98d46293c081efe7378c7652a0375ad8f3e95cc7/horror-figuren/ton-neu/nachtwache-teil3.mp4`

@@ -38,6 +38,13 @@ Anlass: „Er hat meine Schuhe“ und „Die Besichtigung“ gingen mit diesen F
 ### Nichts Lahmes (feste Regel, Nutzer, 26.12.)
 - Das Ende ist der gruseligste Moment des Films. Eine Auflösung mit Worten, Ausweis oder Textnachricht reicht nicht, danach kommt noch ein Bild, das man nicht vergisst.
 
+### Kein schwarzes Schlussbild (feste Regel, Nutzer über die Zentrale, 26.12.: „Sag das allen Kanälen.“)
+- Der Film endet direkt nach dem letzten starken Moment. Nie Schwarz, nie ein stehendes Bild, keine Schlusstafel.
+- Die Frage an die Zuschauer steht in den letzten 2 bis 3 Sekunden über der **laufenden** letzten Szene, möglichst unter dem Gesicht, oder nur im ersten Kommentar.
+- Das letzte Schreckbild bewegt sich weiter (Figur lebt, Kamera fährt heran), bis Schreckton und Stimme ausgeklungen sind. Nichts abschneiden.
+- Der letzte Schreckton liegt auf einem Schreckbild, nicht auf dem Schnitt ins Schwarze. Schild „TEIL 3“ bleibt bis zum Schluss.
+- Grund: Kurz vor Schluss schauen noch rund 60 % zu, beim schwarzen Bild nur noch etwa 20 %. Prüfen: `blackdetect` und `freezedetect` in den letzten 4 Sekunden ohne Treffer.
+
 ### Alles detailreich, Gesichter menschlich (feste Regel, Nutzer, 26.12.)
 Anlass: glattes gelbes Auto und zu gleichmäßige Gesichter in „Wenn der Regen verstummt“.
 - **Fahrzeuge** nie als glatter Klotz: Türfugen, Griffe, Spiegel, Scheibenrahmen, durchsichtige Scheiben mit Sitzen und Lenkrad dahinter, Wischer, Grill, Lampen mit Glas, Kennzeichen, Felgen, Profil, Schmutz, Kratzer, bei Regen Tropfen und Spiegelungen.
