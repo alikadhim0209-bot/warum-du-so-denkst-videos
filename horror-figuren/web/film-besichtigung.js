@@ -51,7 +51,7 @@ const zeigS = (t, s, q) => { const z = v(SO[0], 1.45, SO[1]), a = q.k[s + 'Arm']
 const zeigW = (t, s, q) => { const a = q.k[s + 'Arm'].getWorldPosition(new V3()), F = v(-1, .02, .62).normalize(); return { p: a.addScaledVector(F, .46 * q.gr), F, N: v(0, -1, .2), pol: v(0, -1, -.4), fi: 'zeigen' }; };
 const zeigTuer = (t, s, q) => ({ p: q.vorn(-.22, -.02, .34), F: v(-.4, .10, 1), N: v(.5, .8, 0), pol: q.rd(-.8, -1, -.2), fi: 'zeigen' });
 const mitBund = (t, s, q) => ({ p: q.vorn(-.13, -.06, .27), F: q.rd(.55, .55, .55), N: q.rd(.65, -.05, -.65), pol: q.rd(-.8, -1, -.1), fi: 'pinzette', takt: .6 });
-const aufSchulter = (sd, hoch) => (t, s, q) => { const a = d.k[(sd > 0 ? 'Left' : 'Right') + 'Arm'].getWorldPosition(new V3()), n = d.k.Neck.getWorldPosition(new V3()), m = a.lerp(n, .30); const k = zw(t, DE + .15, DE + 1.05); return { p: v(m.x + .125 + .22 * (1 - k), m.y + .085 + .25 * (1 - k), m.z), F: v(-1, -.12, 0), N: v(0, -1, 0), pol: v(.5, -.4, -sd), fi: { f: [[2, 34, 26], [4, 36, 28], [4, 36, 28], [6, 34, 26]], d: [2, 16, 0], s: 10 }, fw: 1 }; };
+const aufSchulter = (sd, hoch) => (t, s, q) => { const a = d.k[(sd > 0 ? 'Left' : 'Right') + 'Arm'].getWorldPosition(new V3()), n = d.k.Neck.getWorldPosition(new V3()), m = a.lerp(n, .30); const k = zw(t, DE + .15, DE + 1.05) * (q === S[3] && sd < 0 ? .80 : 1); /* S3: Hand bleibt oben auf der Schulter, erst S4 greift herum */ return { p: v(m.x + .125 + .22 * (1 - k), m.y + .085 + .25 * (1 - k), m.z), F: v(-1, -.12, 0), N: v(0, -1, 0), pol: v(.5, -.4, -sd), fi: { f: [[2, 34, 26], [4, 36, 28], [4, 36, 28], [6, 34, 26]], d: [2, 16, 0], s: 10 }, fw: 1 }; };
 const alle = [d, w, S[1], S[2], S[3], S[4]];
 function spiel(t) {
   const am = t >= DS - .01 && t < D('D10');
