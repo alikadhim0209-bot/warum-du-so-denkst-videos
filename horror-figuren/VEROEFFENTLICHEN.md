@@ -28,6 +28,9 @@ Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Sh
 - **Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten**, an sinnvollen Stellen, **jeder mit eigenem Aufhänger** in den ersten Sekunden. Bei uns sind das die Teile 1, 2, 3.
 - **Erster Kommentar** jedes Mal neu geschrieben, mit Bitte um Like, Teilen, Kommentar und Abo.
 - **Bestellungen aus der Videozentrale mit „zeigen“:** fertigen Film nur zeigen, nichts einplanen, bis der Nutzer Ja sagt.
+- **Höchstens 3 Videos am Tag je Kanal, nur ein langer Film darf als viertes dazu** („Mach bitte nur 3. Außer es ist so ein Long Video, dann darf das als 4. Video sein.“). Vor jedem Einplanen den Tag in Metricool ansehen, auch was schon online ist. Sind es schon 3, nächster freier Tag. Der ganze Film auf YouTube und TikTok zusammen zählt als ein langer Film, Entwürfe zählen nicht.
+- **Zwischen zwei Shorts 6 Stunden Abstand, das letzte spätestens um 22 Uhr.**
+- Jede ausgetauschte Fassung im Sendeplan der Zentrale melden.
 
 ## Gilt für alles
 - **Kein Video geht ohne ElevenLabs-Stimmen online.** Reicht das Guthaben nicht: fertig bauen, warten, bis der Nutzer nachgefüllt hat.

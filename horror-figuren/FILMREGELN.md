@@ -136,7 +136,7 @@ Wörtlich: „Achte bei den nächsten Videos drauf, dass wenn jemand zum Beispie
 - Ton rund −14 bis −16 LUFS, Spitze unter −1 dBTP, Sprache immer gut verständlich.
 - Ton im fertigen Video immer mit 320k speichern und die Spitze **am fertigen Video** messen, nicht nur an der Mischung: Mit 192 bis 256k übersteuerte „Zimmer 13“ bei harten Klangeinsätzen bis 0 dB (25.12.).
 - **Nur Klänge von ElevenLabs (`klaenge/`) oder aus den Dateien des Nutzers (`klaenge-nutzer/`), beide im privaten Repo.** Nichts selbst erzeugen: keine Sinustöne, kein Rauschen, keine berechnete Musik. Erlaubt ist nur Nachbearbeitung echter Aufnahmen (Hall, Filter, Blenden, Tonhöhe). Vorlage: `film/ton-klassentreffen.py`.
-- **Hintergrund leise:** Musik und Raum mindestens 18 dB unter den Stimmen, in Sprechpausen mindestens 14 dB darunter. Die ersten 15 Sekunden besonders ruhig und weich eingeblendet. Laut dürfen nur gewollte Schreckmomente sein.
+- **Hintergrund leise** (Spannungston und Schreck: siehe „Schreckmomente und Spannung“, geht vor)**:** Musik und Raum mindestens 18 dB unter den Stimmen, in Sprechpausen mindestens 14 dB darunter. Die ersten 15 Sekunden besonders ruhig und weich eingeblendet. Laut dürfen nur gewollte Schreckmomente sein.
 - **Kein durchlaufendes Rauschen:** Regen, Meer, Wind und Funk nur kurz und wenn das Bild sie zeigt, nicht als Teppich unter den Gesprächen.
 
 ## Abnahme
@@ -228,3 +228,12 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Neue Filme mit mindestens 30 Bildern pro Sekunde:** `FPS = 30` im Drehbuch (`film/<name>.py`), plan.py, render.js, bau.sh und lippenpruefe.py richten sich danach. Jedes Bild wirklich rechnen, nie Bilder doppeln. Im eigenen Code nie eine feste 24 schreiben, immer `plan.fps`.
 - Filme, die vor dem 26.12. nachmittags begonnen wurden, bleiben bei 24 Bildern; in der Nachbesserung gilt trotzdem: kein Standbild.
 - Vor dem Abgeben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`, jede gemeldete Stelle ansehen und beheben.
+
+## Schreckmomente und Spannung (feste Regel des Nutzers über die Zentrale, 26.12.)
+„Geräusche, wenn so Schreckmomente da sind, extrem gruselig und laut.“ Beim Film mit den vier Gesichtern waren die Bilder gut, das Ende war nur wegen des Tons nicht gruselig.
+- **Schlag:** extrem laut, mindestens drei Geräusche übereinander, genau auf dem Bild: tiefer Schlag, verzerrter Schrei, reißende Geigen, knackende Knochen. Nie ein einzelner braver Effekt. Fertig in der Sammlung: `schreck_schlag`, `schrei_verzerrt`, `geigen_reissen`, `knochen_brechen` (je _1 und _2, abwechseln), dazu Eigenes aus der Geschichte.
+- **Davor fast still:** 0,5 bis 2 Sekunden ohne Musik und Raum, nur Atem oder ein leises Knarren.
+- **Spannung den ganzen Film über, aus Angst, nicht aus Action:** tiefes Brummen (`spannung_teppich`, `drone_dunkel`), Herzschlag, der langsam schneller wird (`herz_schneller`), schiefe, steigende Geigen (`geigen_steigen`). Keine Trommeln, nichts Heldenhaftes. Unter den Stimmen leise, in den Pausen darf es kommen. Es wird zum Schreck hin dichter und reißt dann ab. Aufnahmen weich überblenden, nicht hörbar wiederholen.
+- **Der letzte Schreck am Ende ist der stärkste im ganzen Film.**
+- **Angleichen darf den Schreck nicht leise drücken:** Schreck getrennt ausgeben und mit `film/schreckton.py` mischen (`schlag`, `stille`, dann `misch`). Das ersetzt für neue Tonmischungen die Zeilen mit `acompressor` und `volume` in `bau.sh`. Der Film liegt dann bei rund −16 LUFS.
+- **Pflicht vor der Abgabe:** `python3 film/schreckton.py pruefe <video> <alle Schreckzeiten, der Schluss zuletzt>` am fertigen Video. Gemessen wird gegen die zehn Sekunden davor, einmal ganz und einmal nur mit Tönen über 500 Hz, denn Bass hört man auf dem Handy nicht. Ergebnis mitschicken.
