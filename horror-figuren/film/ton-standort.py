@@ -23,7 +23,7 @@ def punkt(t0, t1, g, name=None):
     for i in range(int(D/PU) + 1):
         t = (i + .16)*PU
         if t0 <= t < t1: tr(t, GL, g, 'Punkt', 0, 1.0, pruef=bool(name))
-punkt(0, a('E0'), .20, 1); punkt(a('E0'), schn(a('K0')), .055); s = schn(w('E3', 5)); punkt(s, schn(a('D1')), .05, None); s = schn(w('E5', 7)); punkt(s, schn(a('LICHT')), .05); punkt(schn(a('VIBR')), schn(a('LAMPE')), .024); punkt(schn(w('E8', 5)), a('BAUCH'), .05); punkt(a('BAUCH'), D - .3, .16, 1)
+punkt(0, a('E0'), .20, 1); punkt(a('E0'), schn(a('K0')), .055); s = schn(w('E3', 5)); punkt(s, schn(a('D1')), .05, None); s = schn(w('E5', 7)); punkt(s, schn(a('LICHT')), .05); punkt(schn(a('VIBR')), schn(a('LAMPE')), .024); punkt(schn(w('E8', 5)), a('BAUCH'), .05); punkt(a('BAUCH'), schn(a('SEIL')), .13, None); punkt(ZT['ende'] + .25, D - .3, .16, 1)
 # ---- Kueche: Uhr tickt leise, Hand legt sich auf das Handy
 uh = filt(k('wanduhr'), 300, 7000); t0, t1 = schn(a('K0')), schn(a('E2')); leg(fx, t0, rand(uh[int(1*SR):int((1 + t1 - t0)*SR)], .03, .05), .035, .3)
 leg(fx, ZT['leg'] - .55, norm(filt(st('stoff', .3, .85, .1, .2), 300, 5200)), .05); tr(ZT['leg'] - .06, norm(filt(st('koerper_faellt_4', 0, .32, .002, .16), 70, 900)), .15, 'Hand liegt auf dem Handy')
@@ -56,13 +56,19 @@ for j, t in enumerate(np.arange(a('HOLGER', .15), a('E8', .4), .37)): tr(t + .06
 hb = a('HOLGER', 2.66); pf = norm(filt(k('nadel_handy_pfuetze')[:int(1.2*SR)], 120, 5000)); tr(hb + .22, pf, .24, 'Mundwasser klatscht', 0, .8); leg(fx, hb - .1, norm(filt(st('stoff', 1.5, 2.1, .1, .2), 100, 1200)), .05)
 leg(at, a('HOLGER', .15), rand(filt(k('keuchen_frau'), 380, 4200)[int(4.55*SR):int(5.1*SR)], .02, .12), .08); leg(at, a('STARR', .1), rand(atf[int(.05*SR):int(.8*SR)], .02, .25), .15)
 for t in (w('E8', 5, .5), e('E8', .25), a('BAUCH', .9)): tr(t, tro[3], .06, 'x', 0, .5, pruef=False)
+# ---- Schlussbild: Wasser tropft, ihr Atem stockt, das Seil knarrt leise und strafft sich einmal; danach nur noch Schwarz
+se = lambda d: a('SEIL', d); kn = norm(filt(k('diele_knarrt'), 220, 3200)); i0 = anschlag(k('diele_knarrt')); kn = kn[max(0, int((i0 - .03)*SR)):]
+for t in (.35, 1.15, 1.9, 2.75, 3.3): tr(se(t), tro[int(t*10) % len(tro)], .065, 'x', -.3, .55, pruef=False)
+leg(at, se(.55), rand(atf[int(1.45*SR):int(2.5*SR)], .15, .4), .055); leg(at, se(2.1), rand(atf[int(3.15*SR):int(4.3*SR)], .1, .4), .07)
+leg(fx, se(1.1), norm(filt(st('stoff', .85, 1.6, .15, .3), 250, 4200)), .035); leg(fx, se(2.55), rand(kn[:int(.7*SR)], .12, .3), .035, -.2)
+tr(se(3.95), rand(kn[:int(.95*SR)], .004, .4), .20, 'Seil strafft sich', -.15, .72); tr(se(3.97), norm(filt(st('stoff', 1.5, 2.0, .004, .25), 180, 3000)), .16, 'x', pruef=False); tr(se(3.96), norm(filt(st('schlag_tief', 0, 2.2, .001, 1.7), 30, 420)), .30, 'x', pruef=False); leg(at, se(4.0), rand(atf[int(.05*SR):int(.62*SR)], .01, .12), .17)
 # ---- Musik: ein tiefer Ton, nur an vier Stellen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
 def flaeche(t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(dr, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .05), g)
 flaeche(.2, schn(a('K0')), [(.2, 0), (2.5, .8), (a('K0', -.8), 1), (a('K0', -.2), 0)], .012)
 flaeche(w('E2', 6), schn(a('STEG')), [(w('E2', 6), 0), (a('E3'), .6), (ZT['aus'], 1), (a('STEG', -.2), .4)], .013)
 flaeche(a('E5'), li, [(a('E5'), 0), (w('E5', 7), .8), (li, 1.5)], .015); flaeche(a('K2'), e('D3', -.35), [(a('K2'), 0), (a('D2'), .5), (a('D3'), 1.1), (e('D3', -.35), 0)], .012)
-flaeche(a('BAND', .1), a('BAUCH', 1.2), [(a('BAND', .1), 0), (a('E6'), .8), (a('VIBR'), .5), (a('LAMPE'), 1.4), (a('HOLGER', 1.4), 1.2), (a('STARR'), 1.3), (a('E8', 2), .9), (a('BAUCH', 1.1), 0)], .016)
+flaeche(a('BAND', .1), a('SEIL', 3.9), [(a('BAND', .1), 0), (a('E6'), .8), (a('VIBR'), .5), (a('LAMPE'), 1.4), (a('HOLGER', 1.4), 1.2), (a('STARR'), 1.3), (a('E8', 2), .9), (a('BAUCH', .9), 1.1), (a('SEIL', .3), .45), (a('SEIL', 2.4), .9), (a('SEIL', 3.55), 1.35), (a('SEIL', 3.8), 0)], .016)
 # ---- Stille: gar nichts
 i0, i1 = int(stille[0]*SR), int(stille[1]*SR); o = int(.08*SR); g = np.ones(N); g[i0:i1] = 0; g[i0 - o:i0] = np.linspace(1, 0, o); g[i1:i1 + o] = np.linspace(0, 1, o)
 for z in (fx, at, mus): z *= g[:, None]

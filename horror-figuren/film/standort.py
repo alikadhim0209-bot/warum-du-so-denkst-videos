@@ -31,8 +31,9 @@ FOLGE = [
   ('STARR', None, 0.10),
   ('erz', 8, 0.0),
   ('BAUCH', None, 0.05),       # in das Licht in seinem Bauch hinein
+  ('SEIL', None, 0.0),         # ihr Blick faellt auf ihr eigenes Handgelenk: dieselbe Leine, ihr Knoten, das andere Ende in seiner Hand
 ]
-EXTRA = {'STEG': 1.9, 'LICHT': 1.25, 'SCHRITTE': 1.9, 'KOPF': .75, 'STILL': 2.25, 'BAND': 2.3, 'VIBR': .95, 'LAMPE': .95, 'HOLGER': 3.2, 'STARR': 1.1, 'BAUCH': 1.3}
+EXTRA = {'STEG': 1.9, 'LICHT': 1.25, 'SCHRITTE': 1.9, 'KOPF': .75, 'STILL': 2.25, 'BAND': 2.3, 'VIBR': .95, 'LAMPE': .95, 'HOLGER': 3.2, 'STARR': 1.1, 'BAUCH': 1.0, 'SEIL': 5.0}
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "kommissarin": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "holger": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 3.0
 PRAE = 'standort-'

@@ -165,19 +165,19 @@ def karinhaar(f, farbe='#c3a878', grau='#cfcbc4'):
         P = [c0 + R*np.array([1.10*np.sin(w)*np.cos(ph + w*1.5), .95*np.sin(w)*np.sin(ph + w*1.5), -.86*np.cos(w)]) for w in np.linspace(.06, 1.75, 18)]; v, t, _ = rohr(P, np.interp(np.linspace(0, 1, 18), [0, .25, .8, 1], [.03, .075, .10, .05])*S, farbe, 7); L.append((v, t, np.tile(hexc(farbe)*rng.uniform(.88, 1.08), (len(v), 1))))
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=.30))
 
-def gelenkband(f, farbe='#b3141c'):
+def gelenkband(f, farbe='#b3141c', farbe2='#9c1018', seite='Left', r=.046, name='band'):
     """rote gedrehte Schnur um das linke Handgelenk, liegt eng an, mit Kreuzknoten und zwei kurzen Enden"""
-    h, a = f.g('LeftHand'), f.g('LeftForeArm'); ax = h - a; ax /= np.linalg.norm(ax); c = h - ax*.06; B = koerper(); u = np.unique(B); P = f.V[u]; e1 = np.cross(ax, [0, 0, 1.]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1); L = []
+    h, a = f.g(seite + 'Hand'), f.g(seite + 'ForeArm'); ax = h - a; ax /= np.linalg.norm(ax); c = h - ax*.06; B = koerper(); u = np.unique(B); P = f.V[u]; e1 = np.cross(ax, [0, 0, 1.]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1); L = []
     def ring(ver, ab, n=72):
         m = (abs((P - c) @ ax - ver) < .11) & (np.linalg.norm(P - c, axis=1) < .75); Q = P[m] - c; w = np.arctan2(Q @ e2, Q @ e1); r = np.linalg.norm(Q - (Q @ ax)[:, None]*ax, axis=1); R = np.array([(lambda d: (r*np.exp(-(d/.28)**2)).sum()/np.exp(-(d/.28)**2).sum())(abs((w - z + np.pi) % (2*np.pi) - np.pi)) for z in np.linspace(0, 2*np.pi, n, endpoint=False)]); return R + ab
     def schnur(K, r, zu=False):   # zwei umeinander gedrehte Litzen
         K = np.array(K); s_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(K, axis=0), axis=1))]); tg = np.gradient(K, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9); n1 = np.cross(tg, ax + .01*e1); n1 /= np.maximum(np.linalg.norm(n1, axis=1, keepdims=True), 1e-9); n2 = np.cross(tg, n1); w = s_/(r*7.5)*2*np.pi
         if zu: w = w*round(w[-1]/(2*np.pi))*2*np.pi/w[-1]
-        for k, fa in ((0, farbe), (np.pi, '#9c1018')): L.append(rohr(K + (n1*np.cos(w + k)[:, None] + n2*np.sin(w + k)[:, None])*r*.52, r*.66, fa, 7))
-    for ver in (-.095, 0, .095): R = ring(ver, .034); z = np.linspace(0, 2*np.pi, 73); X = c + ax*ver + (np.outer(np.cos(z), e1) + np.outer(np.sin(z), e2))*np.append(R, R[0])[:, None]; schnur(X, .046, True)
-    zk = 1.5*np.pi; R0 = ring(0, .034)[54]; o = np.cos(zk)*e1 + np.sin(zk)*e2; q = np.cross(ax, o); k0 = c + o*(R0 + .05); f.knoten = k0
-    for sg in (1, -1): schnur(kurve(np.array([k0 + q*sg*.17 - ax*.09*sg - o*.03, k0 + q*sg*.07 - ax*.09*sg + o*.045, k0 - q*sg*.02 + o*.075, k0 - q*sg*.08 + ax*.05*sg + o*.03, k0 - q*sg*.02 + ax*.10*sg, k0 + q*sg*.09 + ax*.07*sg + o*.03, k0 + q*sg*.22 + ax*.10*sg + o*.05, k0 + q*sg*.34 + ax*.17*sg + o*.02]), 40), .040)
-    f.an('LeftForeArm', viele(L), name='band', kante=.5)
+        for k, fa in ((0, farbe), (np.pi, farbe2)): L.append(rohr(K + (n1*np.cos(w + k)[:, None] + n2*np.sin(w + k)[:, None])*r*.52, r*.66, fa, 7))
+    for ver in (-2.07*r, 0, 2.07*r): R = ring(ver, r*.74); z = np.linspace(0, 2*np.pi, 73); X = c + ax*ver + (np.outer(np.cos(z), e1) + np.outer(np.sin(z), e2))*np.append(R, R[0])[:, None]; schnur(X, r, True)
+    zk = 1.5*np.pi; R0 = ring(0, r*.74)[54]; o = np.cos(zk)*e1 + np.sin(zk)*e2; q = np.cross(ax, o); k0 = c + o*(R0 + .05); f.knoten = k0
+    for sg in (1, -1): schnur(kurve(np.array([k0 + q*sg*.17 - ax*.09*sg - o*.03, k0 + q*sg*.07 - ax*.09*sg + o*.045, k0 - q*sg*.02 + o*.075, k0 - q*sg*.08 + ax*.05*sg + o*.03, k0 - q*sg*.02 + ax*.10*sg, k0 + q*sg*.09 + ax*.07*sg + o*.03, k0 + q*sg*.22 + ax*.10*sg + o*.05, k0 + q*sg*.34 + ax*.17*sg + o*.02]), 40), r*.87)
+    f.an(seite + 'ForeArm', viele(L), name=name, kante=.5)
 
 def rolli(f, farbe, dick=.10):
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; kp = f.g('Head')[1]; ha = f.g('LeftHand'); el = f.g('LeftForeArm'); ax = ha - el; L = np.linalg.norm(ax); ax /= L
@@ -232,7 +232,7 @@ def karin():
     f = Figur(dict(id='st.karin', name='Karin', kopf=1.02, makro=dict(gender=0, age=.60, muscle=.45, weight=.52, height=.42), farben=dict(ringstark=0)))
     zarte_striche(f, '#8d5a48').augen(adern=False).mund(zahn='#f1ebdc'); karinhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#80603c', '#94744a', '#6f5334'], n=95, lang=.058, dick=.0060)
     for s in (1, -1): p = lappen(f, s); f.an('Head', kugel(p + np.array([.055*s, -.03, .03]), .062, '#f3eee2', 8), name='perlen', kante=.7)
-    f.kleid('toigo_wool_pants', ['#2f3a52'], ueber=3.0); rolli(f, '#1f5140'); weste(f, '#d8c39c'); stiefel(f, '#5d4431'); gelenkband(f); f.fertig(AUS + 'karin.glb'); print('karin', f.g('Hips')[1])
+    f.kleid('toigo_wool_pants', ['#2f3a52'], ueber=3.0); rolli(f, '#1f5140'); weste(f, '#d8c39c'); stiefel(f, '#5d4431'); gelenkband(f); gelenkband(f, '#cdb98e', '#a68f66', 'Right', .066, 'leine'); f.fertig(AUS + 'karin.glb'); print('karin', f.g('Hips')[1])
 
 # ------------------------------------------------------------ Kommissarin
 def lockenhaar(f, farben=('#9c9893', '#b4b0aa', '#827e7a', '#c6c2bb')):
