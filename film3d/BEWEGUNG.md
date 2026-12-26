@@ -51,3 +51,6 @@ SO KLAPPT ES OHNE EXTRA-RUNDEN
 - Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
 
 NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer Ali sagt es. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds.
+
+KEIN SCHWARZES SCHLUSSBILD (feste Regel 7 von Ali, alle Kanäle, 26.12.2026)
+Neue Videos enden direkt nach dem letzten starken Moment. Die Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Grund: Bei einem Horror-Short fiel die Zuschauerbindung dort von rund 60 auf etwa 20 %.
