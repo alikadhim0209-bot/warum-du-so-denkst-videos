@@ -85,7 +85,7 @@ leg(at, MG + .62, fern(st('erschrecken_2', .2, 1.3, .02, .1)), .45, -.15)
 for i in range(4): tr(MG + 2.42 + i*.33, norm(fern(k('schritt_stein_4')[:int(.3*SR)])), .22*(1 - .2*i), 'Schritt weg', .1 + .05*i, pruef=False)
 SG = a('SPANGE'); klack = norm(filt(ab('taxi_gurt_klickt', 0, .5, d=.14), 700, 9000))
 for d, g in ((.30, .26), (.51, .14), (.61, .08)): tr(SG + d, klack, g, 'Spange auf dem Stein', .05, 1.25)
-for d in (.55, 1.12): tr(SG + d, norm(filt(k('schritt_stein_1')[:int(.32*SR)], 50, 2600)), .16, 'Schuh geht weg', .25, pruef=False)
+for d in (1.14, 1.55): tr(SG + d, norm(filt(k('schritt_stein_1')[:int(.32*SR)], 50, 2600)), .16, 'Schuh geht weg', .25)
 leg(at, a('H6', -.35), filt(st('keuchen_frau', 9.6, 10.6, .1, .3), 250, 5000), .08)
 # ---- Schreck 2 und danach: jeder auf seiner Seite
 S1, S2, S3 = w('H1', 0, .0), a('HAENDE', .28), a('FLIEGT', 1.12)
