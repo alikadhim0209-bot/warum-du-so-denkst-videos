@@ -37,3 +37,4 @@ Zwölf Punkte an den Film-Chat geschickt: Schlüsselhände 4:43 / 5:31 / 7:02, K
 
 ## Stand 26.12., 16:40 Uhr
 Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04c25e75): Bild geprüft und gut (Schlüssel, Schultergriff, neues Monster). Zurückgegeben für neuen Schreckton, Blinzeln 1:24, Hautton 1:14, bewegte Schlusstafel. Danach zeigen und im Sendeplan tauschen (So 3.1., 22 Uhr, id 486750664).
+**Der Schacht** (ad1d04c, 16:50 Uhr): Rutschen, Hände, Gesichter gut. Zurückgegeben: Schreckton, 4 s Schwarz mit Bildern füllen, Hautton (eigene Hände 1:33, Jonas oben/unten), Standbild 0:11, Handprüfung. Danach zeigen und tauschen (Mi 6.1., 22 Uhr, id 486751241, neue Titelbilder und Texte).
