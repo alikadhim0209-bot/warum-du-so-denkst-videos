@@ -26,12 +26,20 @@ def _finish(h, G=None): cast.pose_member(h); return h
 # ------------------------------------------------------------------ generic layered outfit (trousers, top, open or closed outer layer)
 def _put(h, ob, mat): W.set_mat(ob, mat); return ob
 def _bv(h, *names): return [W.bvh_posed(h, h.parts[n]) for n in names if n in h.parts]
+def _sit_hem(h, B, g, z):
+    """seated: a trouser leg that caught on the thigh and hangs too high is pulled down along the shin until its hem is at height z"""
+    q = g.posed.copy(); r = g.rest0; J = W.deform(h, np.eye(len(h.bones))[[B.ix['lowerleg01'+s] for s in ('.L', '.R')]+[B.ix['foot'+s] for s in ('.L', '.R')]], np.array([B.J[b+s] for b in ('lowerleg01', 'foot') for s in ('.L', '.R')]))
+    for i, s in enumerate((1, -1)):
+        leg = r[:, 0]*s > .01; zk = B.J['lowerleg01.L'][2]; zh = r[leg][:, 2].min(); hem = leg & (r[:, 2] < zh+.012); ax = J[i+2]-J[i]; ax /= np.linalg.norm(ax); d = (q[hem][:, 2].mean()-z)/max(-ax[2], .5)
+        if d > .012: u = np.clip((zk-r[:, 2])/(zk-zh), 0, 1)*leg; q += np.outer(u*d, ax); print(f'  hem {"LR"[i]} {d*100:.1f} cm down')
+    q = W.push_out(q, g.E, [W._body_bvh(h, B)[0]], .004); W._set(g.ob.data, W.undeform(h, g.W, q)); g.posed = q; g._rebvh()
 def dress(h, O):
     """O: shoes, trousers=dict(fabric, spec, mat), top=dict(kind 'knit'|'shirt'|'sweat', spec, mat, ...), outer=dict(front, break_, spec, mat, lapel|band|zip, ...)"""
     B = W.Body(h); hz = B.J['upperleg01.L'][2]; N0 = B.J['neck01']; k = h.spec.get('size', 1.); wa = B.arm['.L']+B.arm['.R']; torso = np.clip(1-B.headw-B.hand, 0, 1); G = {}; sit = bool(h.spec['pose'].get('sit')); nm = h.name+'_'+h.spec['outfit_name']
     sho = cast._shoes(h, W, *O['shoes'][:2], **O['shoes'][2]); mk = lambda *a, **q: W.make_garment(h, B, *a, **q); slow = dict(f_pose=34, f_end=66) if sit else {}
     t = O['trousers']; ztop = hz+t['spec'].get('waist', .075)
     G['trousers'] = g = mk('trousers', lambda **q: W.trouser_shell(h, B, 'trousers', h.col, **q), t['spec'], lambda: W.collider(h, B, extra=[sho]), t['fabric'], pin=lambda co, hd: W._ss(ztop-.06, ztop-.03, co[:, 2]), self_col=False, margin=.003, inner=[], fabric_over=t.get('over'))
+    if sit and t.get('sit_hem'): _sit_hem(h, B, g, t['sit_hem'])
     co = g.rest0; f1 = W._ss(.13, .02, np.abs(co[:, 2]-(hz-.17)))*(co[:, 1] < -.02); f2 = W._ss(.09, .0, np.abs(co[:, 2]-B.J['lowerleg01.L'][2]))*(co[:, 1] < -.04)*.7; W._attr(g.ob.data, 'fade', np.maximum(f1, f2)*.45); W.finish_cloth(h, g.ob, .0014, .022); _put(h, g.ob, W.fabric_mat(nm+'_trousers', **t['mat']))
     # --- top
     t = O['top']; body0 = W._body_bvh(h, B)[0]; kind = t.get('kind', 'knit'); rib = t.get('rib', .045); hemz = hz-t['spec']['length']; elb = abs(B.J['lowerarm01.L'][0]); sleeve = lambda co: np.abs(co[:, 0]) > elb; hemk = t.get('hem_shrink', 1.); csl = t.get('sleeve_pin', (.05, .55))
@@ -190,6 +198,7 @@ def karim_drinnen(h, sit=False): return _wear(h, 'drinnen', KARIM_IN, sit, k=1.0
 # crew neck jumper without a shirt, band close to the neck (outfit 'pulli')
 KARIM_PULLI = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_T('karim'),
    top=dict(fabric='fine', rib=.045, shrink=.13, grow=.02, over=dict(bend=.5), sim=dict(f_pose=24, f_end=54), spec=dict(length=.080, cuff=.006, ease_t=.020, ease_a=.013, neck=(.004, .55), voxel=.0095), collar=dict(height=.022, gap=.0075), mat=dict(kind='knit', color=(.115, .026, .028), color2=(.17, .045, .042), tile=.026, depth=.0009, melange=.35, sheen=.35)))
+KARIM_PULLI['trousers']['sit_hem'] = .110                                                  # seated: right leg stayed 7 cm too high
 KARIM_PULLI['trousers']['spec']['waist'] = .108                                            # closes the gap under the jumper when seated
 def karim_pulli(h, sit=False): return _wear(h, 'pulli', KARIM_PULLI, sit, k=1.05)
 
