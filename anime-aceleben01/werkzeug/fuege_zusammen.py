@@ -16,6 +16,22 @@ G3 = [8687 + 4249 * i // 10 for i in range(11)]
 T3 = [(f'v2/t3_{i}', G3[i], G3[i], G3[i + 1] - 1) for i in range(10)]
 
 
+# Bilder, in denen die Kamera direkt nach einem Schnitt ein Bild lang zuckt (finde_zucker.py): sie zeigen das nächste Bild.
+ZUCKER = [1104, 3064, 3178, 4328, 4363]
+
+
+def ohne_zucker(liste):
+    """(Datei, Dateianfang, von, bis, klon): klon = 1 heißt, vor dem Stück steht sein erstes Bild noch einmal."""
+    aus, klon = [], 0
+    for f, e, x, y in liste:
+        for n in [n for n in ZUCKER if x <= n <= y]:
+            if n > x: aus.append((f, e, x, n - 1, klon)); klon = 0
+            assert not klon, ('zwei Zucker direkt nacheinander', n)
+            x, klon = n + 1, 1
+        if x <= y: aus.append((f, e, x, y, klon)); klon = 0
+    return aus
+
+
 def ersetze(liste, datei, erstes, a, b):
     """Bilder a…b der Liste durch die aus datei ersetzen."""
     neu = []
@@ -39,10 +55,11 @@ wahl, ziel = sys.argv[1], sys.argv[2]
 ton = sys.argv[3] if len(sys.argv) > 3 else None
 L = {'1': T1, '2': T2, '3': T3, 'lang': LANG}[wahl]
 for (f, e, x, y), n in zip(L, L[1:]): assert n[2] == y + 1, (f, y, n)
+L = ohne_zucker(L)
 cmd, fk = ['ffmpeg', '-v', 'error', '-n'], ''
-for i, (f, e, x, y) in enumerate(L):
+for i, (f, e, x, y, klon) in enumerate(L):
     cmd += ['-i', V + f + '.mp4']
-    fk += f'[{i}:v]trim=start_frame={x - e}:end_frame={y - e + 1},setpts=PTS-STARTPTS[v{i}];'
+    fk += f'[{i}:v]trim=start_frame={x - e}:end_frame={y - e + 1},setpts=PTS-STARTPTS' + (',tpad=start=1:start_mode=clone' if klon else '') + f'[v{i}];'
 schild = sys.argv[4] if len(sys.argv) > 4 and wahl in '123' else None
 fk += ''.join(f'[v{i}]' for i in range(len(L))) + f'concat=n={len(L)}:v=1:a=0[r]'
 # Bild 4420 liegt 1,7 ms vor Satz 45: ohne den Übergang ist da noch keine Szene geladen (leeres Papier). Teil 2 zeigt dafür Bild 4421.
@@ -54,7 +71,7 @@ cmd += ['-filter_complex', fk, '-map', '[v]']
 if ton: cmd += ['-map', f'{len(L)}:a', '-af', 'alimiter=limit=0.84:level=false', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000']
 cmd += ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-maxrate', '12M', '-bufsize', '24M', '-r', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ziel]
 subprocess.run(cmd, check=True)
-soll = L[-1][3] - L[0][2] + 1
+soll = L[-1][3] - L[0][2] + L[0][4] + 1
 ist = int(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', ziel]).split(b',')[0])
 print(ziel, 'Bilder', ist, 'Soll', soll, 'OK' if ist == soll else 'FEHLER')
 sys.exit(ist != soll)
