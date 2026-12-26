@@ -261,7 +261,8 @@
      "gain": 1.6
     }
    ],
-   "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen."
+   "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen.",
+   "text_y": 1500
   },
   {
    "id": "s4",
@@ -594,7 +595,8 @@
     "data": {}
    },
    "sfx": [],
-   "note": "Ruths Handy: immer dieselbe Antwort von Jonas."
+   "note": "Ruths Handy: immer dieselbe Antwort von Jonas.",
+   "text_y": 1500
   },
   {
    "id": "s11",
@@ -752,7 +754,8 @@
     }
    },
    "sfx": [],
-   "note": "Ruths Zettel vom Herbst."
+   "note": "Ruths Zettel vom Herbst.",
+   "text_y": 1500
   },
   {
    "id": "s14",
@@ -899,7 +902,8 @@
     }
    },
    "sfx": [],
-   "note": "Das Tuch, daneben die Feder. Er war nie ganz allein."
+   "note": "Das Tuch, daneben die Feder. Er war nie ganz allein.",
+   "text_y": 1500
   },
   {
    "id": "s17",
