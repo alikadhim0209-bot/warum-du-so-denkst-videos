@@ -6,10 +6,10 @@ Geschrieben von `werkzeug/mische_ton.py`. Nicht von Hand ändern, das Werkzeug �
 
 - **Alle Prüfungen bestanden.** Die Spur ist fertig.
 - Datei: `ton/mix_teil2.wav`, Sätze 45 bis 88, Bilder 4420 bis 8686 (4267 Bilder bei 30 Bildern je Sekunde), Länge 142.2333 s (2:22.23).
-- Prüfsumme (SHA-256): `7ae9a806156465abe5e1130bb419864b940ebe4d7b4c2d6e4fef80d038465098`
+- Prüfsumme (SHA-256): `eac8e6a01f17e3a36507b3e890c39838cebbca2c8d35cd53ea760418927ff507`
 - Zum Anhören: `ton/mix_teil2_probe.mp3` (MP3, 192 kbit/s).
 - Stimme: ton/stimme.wav (ab Filmsekunde 0).
-- Töne: 99 Einträge im Plan für diesen Abschnitt, 98 gesetzt, 0 fehlen (0 Dateien), 0 entfallen, 1 laut Plan nur im langen Film.
+- Töne: 100 Einträge im Plan für diesen Abschnitt, 99 gesetzt, 0 fehlen (0 Dateien), 0 entfallen, 1 laut Plan nur im langen Film.
 - Musik: mit `--ohne-musik` gemischt.
 - Szenengrenzen: BAUPLAN.md, Abschnitt 5 (Szenen) (40 Szenen).
 - Kurzteil: ohne die Übergangs-Töne, die nur im langen Film liegen.
@@ -161,20 +161,21 @@ Zeit = Beginn im Teil (hörbarer Anfang). Pegel = Abstand zur Stimme in dB, vor 
 | 193 | F02 | 80 | Nacht +0.60 s | 1:56.99 | 264.325 | `schlag_dumpf_fern` | ereignis | −22 | −23.5 dB | 0.41 s | nein |  |
 | 194 | F02 | 80 | Thatch | 1:57.27 | 264.605 | `frucht_rollt` | ereignis | −20 | −23.6 dB | 0.96 s | ja: weicht dem nächsten Ton bei 1:57.83 |  |
 | 195 | F02 | 80 | flieht | 1:57.83 | 265.165 | `ruderschlaege` | ereignis | −22 | −28.2 dB | 1.75 s | ja: klingt über die Szenengrenze aus |  |
-| 196 | F03 | 81 | Satzanfang −0.45 s | 1:59.02 | 266.355 | `wisch_klinge` | uebergang | −20 | −27.2 dB | 0.49 s | nein |  |
-| 197 | F03 | 81 | Satzanfang | 1:59.47 | 266.805 | `deck_morgen_still` | atmo | −28 | −29.5 dB | 13.93 s | nein (Schleife) |  |
-| 198 | F03 | 81 | Satzanfang | 1:59.47 | 266.805 | `rucksack_packen` | ereignis | −22 | −19.6 dB | 1.27 s | nein |  |
-| 199 | F03 | 81 | dich | 2:01.70 | 269.035 | `riemen_schnalle` | ereignis | −20 | −23.9 dB | 0.78 s | nein |  |
-| 200 | F03 | 82 | Satzanfang | 2:03.12 | 270.455 | `schritt_schwer_mantel` | ereignis | −20 | −23.1 dB | 0.64 s | nein |  |
-| 201 | F03 | 82 | fest | 2:04.30 | 271.635 | `hand_auf_schulter` | ereignis | −20 | −19.4 dB | 0.48 s | nein |  |
-| 202 | F03 | 83 | schlechtes | 2:07.41 | 274.745 | `windboe_tau` | ereignis | −24 | −27.7 dB | 1.44 s | nein |  |
-| 203 | F03 | 84 | nicht | 2:09.37 | 276.705 | `stoffruck_schritte_planken` | ereignis | −20 | −24.6 dB | 1.22 s | nein |  |
-| 204 | F04 | 86 | Satzanfang −0.45 s | 2:12.55 | 279.885 | `wisch_schub` | uebergang | −20 | −24.7 dB | 0.96 s | nein | Variante als eigene Datei: wisch_schub__links.wav |
-| 205 | F04 | 86 | Satzanfang | 2:13.00 | 280.335 | `meer_abend_wind` | atmo | −27 | −30.9 dB | 9.62 s | nein (Schleife) |  |
-| 206 | F04 | 86 | Boot +0.30 s | 2:14.61 | 281.945 | `landung_boot` | ereignis | −18 | −23.0 dB | 0.85 s | ja: von 0.91 s auf 0.85 s |  |
-| 207 | F04 | 86 | Boot +0.80 s | 2:15.11 | 282.445 | `feuer_antrieb` | ereignis | −18 | −22.0 dB | 7.51 s | nein (Schleife) |  |
-| 208 | F04 | 87 | allein | 2:17.27 | 284.605 | `wind_mantel_flattert` | ereignis | −22 | −23.1 dB | 1.50 s | nein |  |
-| 209 | F04 | 88 | zerstört | 2:20.59 | 287.925 | `donner_fern` | ereignis | −18 | −25.1 dB | 2.03 s | ja: von 3.30 s auf 3.23 s, klingt über die Szenengrenze aus |  |
+| 196 | F02 | 80 | Nacht | 1:56.39 | 263.725 | `dunkles_grollen` | figur | −21 | −27.8 dB | 3.48 s | ja: von 9.99 s auf 3.60 s, klingt über die Szenengrenze aus |  |
+| 197 | F03 | 81 | Satzanfang −0.45 s | 1:59.02 | 266.355 | `wisch_klinge` | uebergang | −20 | −27.2 dB | 0.49 s | nein |  |
+| 198 | F03 | 81 | Satzanfang | 1:59.47 | 266.805 | `deck_morgen_still` | atmo | −28 | −29.5 dB | 13.93 s | nein (Schleife) |  |
+| 199 | F03 | 81 | Satzanfang | 1:59.47 | 266.805 | `rucksack_packen` | ereignis | −22 | −19.6 dB | 1.27 s | nein |  |
+| 200 | F03 | 81 | dich | 2:01.70 | 269.035 | `riemen_schnalle` | ereignis | −20 | −23.9 dB | 0.78 s | nein |  |
+| 201 | F03 | 82 | Satzanfang | 2:03.12 | 270.455 | `schritt_schwer_mantel` | ereignis | −20 | −23.1 dB | 0.64 s | nein |  |
+| 202 | F03 | 82 | fest | 2:04.30 | 271.635 | `hand_auf_schulter` | ereignis | −20 | −19.4 dB | 0.48 s | nein |  |
+| 203 | F03 | 83 | schlechtes | 2:07.41 | 274.745 | `windboe_tau` | ereignis | −24 | −27.7 dB | 1.44 s | nein |  |
+| 204 | F03 | 84 | nicht | 2:09.37 | 276.705 | `stoffruck_schritte_planken` | ereignis | −20 | −24.6 dB | 1.22 s | nein |  |
+| 205 | F04 | 86 | Satzanfang −0.45 s | 2:12.55 | 279.885 | `wisch_schub` | uebergang | −20 | −24.7 dB | 0.96 s | nein | Variante als eigene Datei: wisch_schub__links.wav |
+| 206 | F04 | 86 | Satzanfang | 2:13.00 | 280.335 | `meer_abend_wind` | atmo | −27 | −30.9 dB | 9.62 s | nein (Schleife) |  |
+| 207 | F04 | 86 | Boot +0.30 s | 2:14.61 | 281.945 | `landung_boot` | ereignis | −18 | −23.0 dB | 0.85 s | ja: von 0.91 s auf 0.85 s |  |
+| 208 | F04 | 86 | Boot +0.80 s | 2:15.11 | 282.445 | `feuer_antrieb` | ereignis | −18 | −22.0 dB | 7.51 s | nein (Schleife) |  |
+| 209 | F04 | 87 | allein | 2:17.27 | 284.605 | `wind_mantel_flattert` | ereignis | −22 | −23.1 dB | 1.50 s | nein |  |
+| 210 | F04 | 88 | zerstört | 2:20.59 | 287.925 | `donner_fern` | ereignis | −18 | −25.1 dB | 2.03 s | ja: von 3.30 s auf 3.23 s, klingt über die Szenengrenze aus |  |
 
 ## So wurde gemischt
 

@@ -3792,6 +3792,33 @@
    ]
   },
   {
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "beschreibung_de": "Tiefes, dunkles Grollen, schwillt langsam an, bedrohlich, keine Melodie.",
+   "suche_en": [
+    "low rumble",
+    "dark drone",
+    "ominous rumble"
+   ],
+   "dauer_s": 6.0,
+   "schleife": false,
+   "anzahl_einsaetze": 5,
+   "szenen": [
+    "F02",
+    "G03",
+    "H01",
+    "H02",
+    "I02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -21.0
+   ]
+  },
+  {
    "sound_id": "deck_morgen_still",
    "art": "atmo",
    "beschreibung_de": "Raumton auf dem Schiffsdeck am Morgen. Wind, Wellen, eine Flagge auf halbmast schlägt träge. Keine Stimmen, kein Feuer. Die Crew ist still.",

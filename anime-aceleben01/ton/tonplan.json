@@ -302,7 +302,7 @@
    "ort": "Whitebeards Deck, Tag, dann Wand bei Nacht im Nebel, kurz das Meer",
    "ein": "zoomPunkt (Teachs Auge)",
    "heikel": true,
-   "anzahl": 9
+   "anzahl": 10
   },
   {
    "szene": "F03",
@@ -352,7 +352,7 @@
    "ort": "Insel Banaro, Nacht",
    "ein": "vordergrund rauch",
    "heikel": false,
-   "anzahl": 12
+   "anzahl": 13
   },
   {
    "szene": "H01",
@@ -362,7 +362,7 @@
    "ort": "Impel Down, Zelle",
    "ein": "vordergrund mantel",
    "heikel": false,
-   "anzahl": 8
+   "anzahl": 9
   },
   {
    "szene": "H02",
@@ -372,7 +372,7 @@
    "ort": "Marineford, Gerüst",
    "ein": "schub hoch",
    "heikel": false,
-   "anzahl": 7
+   "anzahl": 8
   },
   {
    "szene": "H03",
@@ -412,7 +412,7 @@
    "ort": "Marineford, Ruinen",
    "ein": "vordergrund flamme",
    "heikel": false,
-   "anzahl": 6
+   "anzahl": 7
   },
   {
    "szene": "I03",
@@ -4759,6 +4759,28 @@
   {
    "nr": 196,
    "teil": 2,
+   "szene": "F02",
+   "satz": 80,
+   "wort": "Nacht",
+   "vorkommen": 1,
+   "versatz_s": 0.0,
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "lautstaerke_db": -21.0,
+   "dauer_s": 2.8,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Tiefes, dunkles Grollen, schwillt langsam an",
+   "bemerkung": "Mord an Thatch. Laut der Figur. Klangfläche von ElevenLabs statt Musik.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 197,
+   "teil": 2,
    "szene": "F03",
    "satz": 81,
    "wort": null,
@@ -4779,7 +4801,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 197,
+   "nr": 198,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4801,7 +4823,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 198,
+   "nr": 199,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4823,7 +4845,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 199,
+   "nr": 200,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4845,7 +4867,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 200,
+   "nr": 201,
    "teil": 2,
    "szene": "F03",
    "satz": 82,
@@ -4867,7 +4889,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 201,
+   "nr": 202,
    "teil": 2,
    "szene": "F03",
    "satz": 82,
@@ -4889,7 +4911,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 202,
+   "nr": 203,
    "teil": 2,
    "szene": "F03",
    "satz": 83,
@@ -4911,7 +4933,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 203,
+   "nr": 204,
    "teil": 2,
    "szene": "F03",
    "satz": 84,
@@ -4933,7 +4955,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 204,
+   "nr": 205,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -4955,7 +4977,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 205,
+   "nr": 206,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -4977,7 +4999,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 206,
+   "nr": 207,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -4999,7 +5021,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 207,
+   "nr": 208,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -5021,7 +5043,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 208,
+   "nr": 209,
    "teil": 2,
    "szene": "F04",
    "satz": 87,
@@ -5043,7 +5065,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 209,
+   "nr": 210,
    "teil": 2,
    "szene": "F04",
    "satz": 88,
@@ -5065,7 +5087,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 210,
+   "nr": 211,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5087,7 +5109,7 @@
    "nur_langfilm": true
   },
   {
-   "nr": 211,
+   "nr": 212,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5109,7 +5131,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 212,
+   "nr": 213,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5131,7 +5153,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 213,
+   "nr": 214,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5153,7 +5175,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 214,
+   "nr": 215,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5175,7 +5197,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 215,
+   "nr": 216,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5197,7 +5219,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 216,
+   "nr": 217,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5219,7 +5241,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 217,
+   "nr": 218,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5241,7 +5263,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 218,
+   "nr": 219,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5263,7 +5285,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 219,
+   "nr": 220,
    "teil": 3,
    "szene": "G02",
    "satz": 91,
@@ -5285,7 +5307,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 220,
+   "nr": 221,
    "teil": 3,
    "szene": "G02",
    "satz": 92,
@@ -5307,7 +5329,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 221,
+   "nr": 222,
    "teil": 3,
    "szene": "G02",
    "satz": 92,
@@ -5329,7 +5351,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 222,
+   "nr": 223,
    "teil": 3,
    "szene": "G02",
    "satz": 93,
@@ -5351,7 +5373,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 223,
+   "nr": 224,
    "teil": 3,
    "szene": "G02",
    "satz": 93,
@@ -5373,7 +5395,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 224,
+   "nr": 225,
    "teil": 3,
    "szene": "G02",
    "satz": 95,
@@ -5395,7 +5417,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 225,
+   "nr": 226,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5417,7 +5439,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 226,
+   "nr": 227,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5439,7 +5461,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 227,
+   "nr": 228,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5461,7 +5483,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 228,
+   "nr": 229,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5483,7 +5505,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 229,
+   "nr": 230,
    "teil": 3,
    "szene": "G03",
    "satz": 97,
@@ -5505,7 +5527,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 230,
+   "nr": 231,
+   "teil": 3,
+   "szene": "G03",
+   "satz": 97,
+   "wort": "beherrscht",
+   "vorkommen": 1,
+   "versatz_s": 0.0,
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "lautstaerke_db": -21.0,
+   "dauer_s": 5.0,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Tiefes, dunkles Grollen, schwillt langsam an",
+   "bemerkung": "Blackbeard und die Finsternis. Laut der Figur. Klangfläche von ElevenLabs statt Musik.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 232,
    "teil": 3,
    "szene": "G03",
    "satz": 98,
@@ -5527,7 +5571,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 231,
+   "nr": 233,
    "teil": 3,
    "szene": "G03",
    "satz": 99,
@@ -5549,7 +5593,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 232,
+   "nr": 234,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5571,7 +5615,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 233,
+   "nr": 235,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5593,7 +5637,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 234,
+   "nr": 236,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5615,7 +5659,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 235,
+   "nr": 237,
    "teil": 3,
    "szene": "G03",
    "satz": 101,
@@ -5637,7 +5681,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 236,
+   "nr": 238,
    "teil": 3,
    "szene": "G03",
    "satz": 101,
@@ -5659,7 +5703,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 237,
+   "nr": 239,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5681,7 +5725,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 238,
+   "nr": 240,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5703,7 +5747,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 239,
+   "nr": 241,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5725,7 +5769,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 240,
+   "nr": 242,
+   "teil": 3,
+   "szene": "H01",
+   "satz": 102,
+   "wort": "Marine",
+   "vorkommen": 1,
+   "versatz_s": 0.0,
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "lautstaerke_db": -22.0,
+   "dauer_s": 6.0,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Tiefes, dunkles Grollen, schwillt langsam an",
+   "bemerkung": "Kerker. Laut der Figur. Klangfläche von ElevenLabs statt Musik.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 243,
    "teil": 3,
    "szene": "H01",
    "satz": 103,
@@ -5747,7 +5813,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 241,
+   "nr": 244,
    "teil": 3,
    "szene": "H01",
    "satz": 104,
@@ -5769,7 +5835,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 242,
+   "nr": 245,
    "teil": 3,
    "szene": "H01",
    "satz": 104,
@@ -5791,7 +5857,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 243,
+   "nr": 246,
    "teil": 3,
    "szene": "H01",
    "satz": 105,
@@ -5813,7 +5879,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 244,
+   "nr": 247,
    "teil": 3,
    "szene": "H01",
    "satz": 106,
@@ -5835,7 +5901,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 245,
+   "nr": 248,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5857,7 +5923,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 246,
+   "nr": 249,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5879,7 +5945,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 247,
+   "nr": 250,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5901,7 +5967,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 248,
+   "nr": 251,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5923,7 +5989,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 249,
+   "nr": 252,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5945,7 +6011,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 250,
+   "nr": 253,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5967,7 +6033,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 251,
+   "nr": 254,
+   "teil": 3,
+   "szene": "H02",
+   "satz": 108,
+   "wort": "verrät",
+   "vorkommen": 1,
+   "versatz_s": 0.0,
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "lautstaerke_db": -22.0,
+   "dauer_s": 3.0,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Tiefes, dunkles Grollen, schwillt langsam an",
+   "bemerkung": "Der Verrat vor der ganzen Welt. Laut der Figur. Klangfläche von ElevenLabs statt Musik.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 255,
    "teil": 3,
    "szene": "H02",
    "satz": 109,
@@ -5989,7 +6077,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 252,
+   "nr": 256,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6011,7 +6099,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 253,
+   "nr": 257,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6033,7 +6121,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 254,
+   "nr": 258,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6055,7 +6143,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 255,
+   "nr": 259,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6077,7 +6165,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 256,
+   "nr": 260,
    "teil": 3,
    "szene": "H03",
    "satz": 111,
@@ -6099,7 +6187,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 257,
+   "nr": 261,
    "teil": 3,
    "szene": "H03",
    "satz": 111,
@@ -6121,7 +6209,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 258,
+   "nr": 262,
    "teil": 3,
    "szene": "H03",
    "satz": 112,
@@ -6143,7 +6231,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 259,
+   "nr": 263,
    "teil": 3,
    "szene": "H03",
    "satz": 112,
@@ -6165,7 +6253,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 260,
+   "nr": 264,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6187,7 +6275,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 261,
+   "nr": 265,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6209,7 +6297,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 262,
+   "nr": 266,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6231,7 +6319,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 263,
+   "nr": 267,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6253,7 +6341,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 264,
+   "nr": 268,
    "teil": 3,
    "szene": "H04",
    "satz": 115,
@@ -6275,7 +6363,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 265,
+   "nr": 269,
    "teil": 3,
    "szene": "H04",
    "satz": 115,
@@ -6297,7 +6385,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 266,
+   "nr": 270,
    "teil": 3,
    "szene": "H04",
    "satz": 116,
@@ -6319,7 +6407,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 267,
+   "nr": 271,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6341,7 +6429,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 268,
+   "nr": 272,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6363,7 +6451,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 269,
+   "nr": 273,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6385,7 +6473,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 270,
+   "nr": 274,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6407,7 +6495,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 271,
+   "nr": 275,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6429,7 +6517,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 272,
+   "nr": 276,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6451,7 +6539,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 273,
+   "nr": 277,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6473,7 +6561,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 274,
+   "nr": 278,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6495,7 +6583,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 275,
+   "nr": 279,
    "teil": 3,
    "szene": "I01",
    "satz": 119,
@@ -6517,7 +6605,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 276,
+   "nr": 280,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6539,7 +6627,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 277,
+   "nr": 281,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6561,7 +6649,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 278,
+   "nr": 282,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6583,7 +6671,29 @@
    "nur_langfilm": false
   },
   {
-   "nr": 279,
+   "nr": 283,
+   "teil": 3,
+   "szene": "I02",
+   "satz": 120,
+   "wort": "ruft",
+   "vorkommen": 1,
+   "versatz_s": 0.0,
+   "sound_id": "dunkles_grollen",
+   "art": "figur",
+   "lautstaerke_db": -21.0,
+   "dauer_s": 5.5,
+   "schleife": false,
+   "bis_satz": null,
+   "was": "Tiefes, dunkles Grollen, schwillt langsam an",
+   "bemerkung": "Akainu. Laut der Figur. Klangfläche von ElevenLabs statt Musik.",
+   "art_tabelle": "Effekt",
+   "bis_wort": null,
+   "variante": null,
+   "atmo_wechsel": false,
+   "nur_langfilm": false
+  },
+  {
+   "nr": 284,
    "teil": 3,
    "szene": "I02",
    "satz": 121,
@@ -6605,7 +6715,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 280,
+   "nr": 285,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6627,7 +6737,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 281,
+   "nr": 286,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6649,7 +6759,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 282,
+   "nr": 287,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6671,7 +6781,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 283,
+   "nr": 288,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6693,7 +6803,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 284,
+   "nr": 289,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6715,7 +6825,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 285,
+   "nr": 290,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6737,7 +6847,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 286,
+   "nr": 291,
    "teil": 3,
    "szene": "I03",
    "satz": 124,
@@ -6759,7 +6869,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 287,
+   "nr": 292,
    "teil": 3,
    "szene": "I03",
    "satz": 124,
@@ -6781,7 +6891,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 288,
+   "nr": 293,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6803,7 +6913,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 289,
+   "nr": 294,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6825,7 +6935,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 290,
+   "nr": 295,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6847,7 +6957,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 291,
+   "nr": 296,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6869,7 +6979,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 292,
+   "nr": 297,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6891,7 +7001,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 293,
+   "nr": 298,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6913,7 +7023,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 294,
+   "nr": 299,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6935,7 +7045,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 295,
+   "nr": 300,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6957,7 +7067,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 296,
+   "nr": 301,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6979,7 +7089,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 297,
+   "nr": 302,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -7001,7 +7111,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 298,
+   "nr": 303,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -7023,7 +7133,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 299,
+   "nr": 304,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -7045,7 +7155,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 300,
+   "nr": 305,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7067,7 +7177,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 301,
+   "nr": 306,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7089,7 +7199,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 302,
+   "nr": 307,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7111,7 +7221,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 303,
+   "nr": 308,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7133,7 +7243,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 304,
+   "nr": 309,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7155,7 +7265,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 305,
+   "nr": 310,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7177,7 +7287,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 306,
+   "nr": 311,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7199,7 +7309,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 307,
+   "nr": 312,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7221,7 +7331,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 308,
+   "nr": 313,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7243,7 +7353,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 309,
+   "nr": 314,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7265,7 +7375,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 310,
+   "nr": 315,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7287,7 +7397,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 311,
+   "nr": 316,
    "teil": 3,
    "szene": "I07",
    "satz": 133,

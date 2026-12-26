@@ -420,6 +420,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 80 | Nacht | Ein einziger dumpfer Schlag, leise, fern | Effekt | 0,3 s | −22 | Versatz +0,6 s: Der Schlag liegt etwa auf „tötet“, vor dem Schnitt auf die Frucht bei „Thatch“. Nur Schatten im Bild: Der große wächst hinter dem kleinen hoch. Keine Klinge, kein Schrei, kein Körper, der fällt. Danach bleibt nur die Laterne. |
 | 80 | Thatch | Die Frucht rollt über die Planken | Effekt | 1,5 s | −20 | Das Rollen erzählt, was passiert ist. |
 | 80 | flieht | Zwei Ruderschläge im Wasser, werden leiser | Effekt | 1,5 s | −22 | Das Ruderboot verschwindet in einer kurzen Totalen auf dem Meer. Dort ohne Laterne. |
+| 80 | Nacht | Tiefes, dunkles Grollen, schwillt langsam an | Effekt | 2,8 s | −21 | Mord an Thatch. Laut der Figur. Klangfläche von ElevenLabs statt Musik. |
 
 #### F03 · Sätze 81–85 · Whitebeards Deck, Morgen · Ein: klinge
 
@@ -481,6 +482,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 96 | Auf | Langsame Schritte auf Geröll | Effekt | 1,5 s | −22 | Satzanfang. Ab Szenenbeginn geht Ace durch die Trümmer. Endet bei „Teach“. |
 | 96 | Teach | Trümmer knirschen unter Gewicht | Effekt | 0,6 s | −22 | Blackbeard sitzt auf den Trümmern. |
 | 97 | Finsternis | Dunkel-Ton: tiefes Dröhnen mit Sog | Effekt | 2 s | −16 | W32. Wie in F02, jetzt größer. |
+| 97 | beherrscht | Tiefes, dunkles Grollen, schwillt langsam an | Effekt | 5 s | −21 | Blackbeard und die Finsternis. Laut der Figur. Klangfläche von ElevenLabs statt Musik. |
 | 98 | anschließt | Mantel-Stoff schwingt | Effekt | 0,5 s | −24 | W37. Er streckt die Hand aus. |
 | 99 | Nein | Zwei Fäuste zünden: zweimal „Wumpf“ | Effekt | 0,8 s | −14 | W13. |
 | 100 | Sonne | Große Feuerkugel: tiefes Brausen, schwillt an | Effekt | 2 s | −12 | Kein greller Knall. |
@@ -496,6 +498,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 102 | Blackbeard | Ein schwerer Mantel schwingt vorn durchs Bild: dunkles Stoff-Rauschen, endet mit Stein-Hall | Übergang | 0,9 s | −22 | W37, tief und schwer. Versatz −0,45 s. Muss anders klingen als der Rauch vor G03: Stoff, kein Fauchen. Nimmt der Bauplan für H01 den Ausweich `blinzeln`, gilt der Blinzel-Ton wie in C05. |
 | 102 | Blackbeard | Kerker: Tropfen mit Hall, fernes Rumoren | Atmo | Schleife bis Ende S106 | −28 | Fackeln knistern nur dazu, wenn die Zelle Fackeln hat (am Code prüfen). |
 | 102 | Marine | Handschellen rasten ein: Eisen, zweimal Klack | Effekt | 0,6 s | −14 | W22. Beim Punch-in auf die Ketten. |
+| 102 | Marine | Tiefes, dunkles Grollen, schwillt langsam an | Effekt | 6 s | −22 | Kerker. Laut der Figur. Klangfläche von ElevenLabs statt Musik. |
 | 103 | angekettet | Ketten spannen sich und rasseln kurz | Effekt | 0,8 s | −18 | W22. |
 | 104 | Neben | Schwerere Ketten rasseln daneben | Effekt | 0,8 s | −22 | W22. Satzanfang. Jinbe sitzt daneben. |
 | 104 | Jinbe | Jinbe atmet tief aus | Effekt | 0,8 s | −24 | Laut der Figur. Jinbe nah. |
@@ -512,6 +515,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 108 | verrät | Lautsprecher: Knacken, kurzes Pfeifen, dann Hall über dem Platz | Effekt | 1 s | −16 | Effektton für die Sprech-Schnecke. Ohne Wörter. |
 | 108 | Welt | Tausende raunen erschrocken | Stimme der Menge | 2 s | −18 | W39. Kurze Totale: die Menge unten. |
 | 108 | bist | Ketten klirren leise | Effekt | 0,5 s | −22 | W22. Ace nah, Kopf gesenkt. |
+| 108 | verrät | Tiefes, dunkles Grollen, schwillt langsam an | Effekt | 3 s | −22 | Der Verrat vor der ganzen Welt. Laut der Figur. Klangfläche von ElevenLabs statt Musik. |
 | 109 | Mutter | Blüten-Ton: ein einzelner heller, weicher Ton | Effekt | 1 s | −20 | W33. Wie in A03. Zum runden Erinnerungsbild. |
 
 #### H03 · Sätze 110–113 · Marineford, Bucht, für Ace das Gerüst · Ein: vordergrund nebel
@@ -560,6 +564,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 120 | Da | Flamme faucht quer durchs Bild | Übergang | 0,9 s | −20 | W49. Versatz −0,45 s. |
 | 120 | Da | Ruinen mit Glut: Glut knackt, Asche rieselt, Wind, die Schlacht sehr fern | Atmo | Schleife bis Ende S122 | −27 | W11, darunter W10 sehr leise. |
 | 120 | Akainu | Glut zischt, Magma blubbert an der Faust | Effekt | 1,5 s | −16 | W16. Läuft leise unter S121 weiter. |
+| 120 | ruft | Tiefes, dunkles Grollen, schwillt langsam an | Effekt | 5,5 s | −21 | Akainu. Laut der Figur. Klangfläche von ElevenLabs statt Musik. |
 | 121 | Versager | Schnelle Schritte auf Stein, nah | Effekt | 0,8 s | −20 | Ace im Laufen, nah, seine Augen werden schmal. Mund zu. Leise unter Akainus Zeile. |
 | 122 | stehen | Der letzte Schritt rutscht kurz auf Kies und stoppt | Effekt | 0,4 s | −16 | Aces Füße stoppen, er dreht den Kopf. |
 | 122 | stehen | Die ferne Schlacht fällt weg. Nur noch Wind und Glut. | Effekt | 1,5 s | −28 | Versatz +0,4 s. Die Welt wird eng. Bereitet I03 vor. |
@@ -887,4 +892,4 @@ Stand 25.12.2026. Angeglichen an `BAUPLAN.md` (Bauplan v2). Der Wortlaut der Skr
 - **Haken ohne eigenen Ton** (kein hörbares Ereignis im Bild, Atmo und Musik tragen): A01 S2 · B02 S17 „Du“ · B05 S24 „Schatz“ · B05 S28 „Moment“ · C05 S42 „Merk“ · D02 S49 „Samurai“ · D04 S59 · E02 S66 · E04 S73 · E04 S73 „Wir“ · F03 S81 „Schuld“ · F03 S83 · F03 S85 · G02 S94 · G03 S97 „Blackbeard“ · H01 S105 „sagst“ · H02 S109 „Vaters“ · H03 S113 · I02 S121 · I03 S126 „Versprechen“ · I04 S129 · I04 S130 „Du“ · I07 S133 „Jungen“ · I07 S133 „Frage“.
 - Offene Fragen des Bauplans (Abschnitt 7a) stehen mit derselben Empfehlung unter „Offene Punkte“, Punkte 14 bis 23. Die Punkte 1 bis 12 haben ihre Nummern behalten, Punkt 5 (Teilgrenzen), 7 und 8 sind neu gefasst, Punkt 13 ist neu.
 - **Zahlen:** 173 der 187 Wort-Haken haben einen Ton am selben Wort. Die 14 übrigen und 10 Sprechsatz-Anfänge stehen in der Zeile darüber. Sechs Stellen klingen ohne Haken und sind in der Bemerkung begründet: C04 (Boot), C06 (Wind am Schluss), F01 (Fässer), F03 (Rucksack), G03 (Schritte, Atmo-Abriss bei „alles“).
-- **Geprüft** mit dem Prüfskript am 25.12.2026: alle 40 Szenen da, 311 Töne, jede Satznummer im Satzbereich ihrer Szene, jedes Wort als Wortanfang im Satz des Skripts. 0 Fehler.
+- **Geprüft** mit dem Prüfskript am 25.12.2026: alle 40 Szenen da, 316 Töne, jede Satznummer im Satzbereich ihrer Szene, jedes Wort als Wortanfang im Satz des Skripts. 0 Fehler.

@@ -228,7 +228,8 @@ NAMEN = {
 80 Nacht deck_nacht_nebel
 80 Nacht schlag_dumpf_fern
 80 Thatch frucht_rollt
-80 flieht ruderschlaege""",
+80 flieht ruderschlaege
+80 Nacht dunkles_grollen""",
 'F03': """81 Er wisch_klinge
 81 Er deck_morgen_still
 81 Er rucksack_packen
@@ -263,6 +264,7 @@ NAMEN = {
 96 Auf schritte_geroell_langsam
 96 Teach truemmer_knirschen
 97 Finsternis dunkel_ton gross
+97 beherrscht dunkles_grollen
 98 anschließt mantel_schwingt
 99 Nein feuer_zuendet zweimal
 100 Sonne feuerkugel_brausen
@@ -273,6 +275,7 @@ NAMEN = {
 'H01': """102 Blackbeard wisch_mantel
 102 Blackbeard kerker
 102 Marine ketten_einrasten
+102 Marine dunkles_grollen
 103 angekettet ketten_spannen
 104 Neben ketten_schwer_rasseln
 104 Jinbe atem_tief_aus
@@ -284,6 +287,7 @@ NAMEN = {
 108 verrät lautsprecher_knacken
 108 Welt menge_raunt
 108 bist ketten_klirren_leise
+108 verrät dunkles_grollen
 109 Mutter blueten_ton""",
 'H03': """110 Dann wisch_wolke kalt
 110 Dann marineford_platz_eis
@@ -312,6 +316,7 @@ NAMEN = {
 'I02': """120 Da wisch_flamme
 120 Da ruinen_glut_schlacht
 120 Akainu magma_blubbert
+120 ruft dunkles_grollen
 121 Versager schritte_stein_schnell
 122 stehen schritt_rutscht_kies
 122 stehen ruinen_glut""",
@@ -570,6 +575,7 @@ TOENE = {
 'mann_schluchzer': ('Ein junger Mann schluchzt einmal auf, danach ein Schniefen. Nah, trocken.', ['man sob short', 'choked sob', 'male sniffle']),
 'brueder_lachen': ('Zwei junge Männer lachen erleichtert und herzlich auf. Kurz, nah.', ['two men laugh short', 'relieved laughter', 'hearty laugh']),
 'ruffy_schluchzt': ('Ein junger Mann schluchzt leise, zitternder Atem, Schniefen. Nah.', ['young man sobbing quiet', 'crying sniffle male', 'shaky breath sob']),
+'dunkles_grollen': ('Tiefes, dunkles Grollen, schwillt langsam an, bedrohlich, keine Melodie.', ['low rumble', 'dark drone', 'ominous rumble']),
 'herzrasen': ('Lauter, tiefer Herzschlag, wird immer schneller. Nah, trocken.', ['fast heartbeat', 'heart beating fear', 'racing heartbeat']),
 'schluessel_schloss': ('Ein Schlüssel dreht im Schloss, ein Klick.', ['key turn lock', 'unlock click metal', 'padlock open']),
 'ketten_fallen': ('Ketten fallen schwer auf Holz und rasseln aus. Der hellste Ketten-Ton im Film.', ['chains drop on wood', 'heavy chain fall', 'chains hit floor']),
