@@ -7,6 +7,14 @@ Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Klei
 - `web/` – drehbare 3D-Welt für den Browser (Three.js)
 - `src/` – alle Skripte
 
+## Neuer Held (Auswahl läuft)
+
+- `held2/1_gesichter_1_bis_10.jpg` – 10 Gesichter zur Auswahl
+- `held2/2_held_mit_schwert.jpg`, `held2/3_held_muskeln.jpg` – neuer, muskulöser Held (hier mit Gesicht 1)
+- `held2/4_schwert_letzte_flut.jpg` – neues Schwert „Letzte Flut“: In der Klinge schwappt das letzte Meer
+
+Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
+
 ## Neu bauen
 
 Blender 4.5 als Python-Modul (`bpy`), dazu numpy, opencv, scipy, Pillow, OpenEXR-Unterstützung über Blender und die Erweiterung MPFB2 (Körper-Grundform, CC0).

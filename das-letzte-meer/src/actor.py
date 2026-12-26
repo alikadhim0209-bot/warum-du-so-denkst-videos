@@ -103,3 +103,8 @@ def leap(h,k,turn=0.0):
     p.hold('r',o+ax*0.085,ax,f,D@V(-1,-0.35,-0.15)); p.hold('l',o-ax*0.075,ax,f,D@V(1,-0.35,-0.15))
     pd=p.D['pelvis']; p.aim('thigh_r',pd@V(-0.18,L(-0.95,-0.45),L(-0.45,-0.95))); p.aim('calf_r',pd@V(-0.05,L(0.70,0.65),L(-0.80,-0.80))); p.aim('foot_r',pd@V(-0.1,L(-0.35,-0.2),-1)); p.aim('thigh_l',pd@V(0.20,L(0.30,-0.65),-0.95)); p.aim('calf_l',pd@V(0.05,L(0.95,0.85),L(-0.45,-0.65))); p.aim('foot_l',pd@V(0.05,L(0.6,0.2),-0.9))
     return M
+def stand_power(h,br=0.0,head=(0,0,0)):
+    """Breitbeinig, das Riesenschwert einhaendig aufrecht neben sich, linke Faust geballt"""
+    p=h.p; p.reset(); p.loc=V(0.02,0,-0.045); p.calc(); p.rot('pelvis',Z,-6); p.rot('spine_01',X,2+br*.6); p.rot('spine_02',X,-3); p.rot('spine_03',X,-3+br); p.rot('spine_03',Z,4); p.rot('neck_01',X,3); p.rot('head',X,2+head[0]); p.rot('head',Z,-6+head[1]); p.rot('head',Y,head[2])
+    p.rot('clavicle_r',Y,6); p.rot('clavicle_l',Y,-3); o=V(-.52,-.30,1.06); ax=V(-.15,-.02,1).normalized(); h.weapon(weapon_matrix(o,ax,V(-.10,-1,0),0.0)); p.hold('r',o,ax,V(.55,-.83,0),V(-1,.55,-.35)); arm_hang(p,'l',.42,.06,.42,(74,92,58)); p.foot('l',V(.27,-.10,.082),V(.25,-1,0),0,20); p.foot('r',V(-.26,.08,.082),V(-.35,-1,0),0,-26)
+    M=weapon_matrix(o,ax,V(-.10,-1,0),0.0); return M

@@ -1,0 +1,155 @@
+"""Haare aus grossen, spitz zulaufenden Straehnen. Jede Straehne waechst schrittweise ueber den Schaedel (faellt, weht, steht ab)."""
+from kopf import *
+from mathutils import Matrix
+import random
+def vv(*a): return Vector(a)
+class Frisur:
+    def __init__(s,S,seed=1): s.S=S; s.r=random.Random(seed); s.V=[]; s.F=[]; s.A=[]; s.T=[]; s.K=[]; s.n=0
+    def tang(s,az,el):
+        p,n=s.S.at(az,el); up=Vector((0,0,1)); dn=-(up-n*up.dot(n)); dn=dn.normalized() if dn.length>.05 else Vector((0,1,0)); se=n.cross(dn).normalized(); return p,n,dn,se
+    def str(s,az,el,d,L,W,g=(0,0,-1.0),flach=.42,auf=.012,ab=.02,seg=12,krumm=0.0,tip=2.0,jit=.10,zacken=1,wurzel=.62,ton=0.0,dreh=0.0,bauch=.33,_neben=False,gzeit=1.0,kleb=0.0):
+        """az/el Wurzel; d: (Normale,abwaerts,seitlich) oder Vector; g: Zug (Schwerkraft/Wind) je Kopfhoehe; auf: Abstand am Ansatz, ab: Abstand an der Spitze"""
+        r=s.r; p,n,dn,se=s.tang(az,el); j=lambda k=jit: r.uniform(-k,k)
+        D=(n*d[0]+dn*d[1]+se*d[2]) if not isinstance(d,Vector) else d.copy(); D=(D.normalized()+vv(j(),j(),j())).normalized(); L*=r.uniform(.93,1.08); W*=r.uniform(.92,1.08); G=Vector(g); ds=L/seg; pts=[p+n*(auf*.3)]; nn=[n]; q=pts[0]; kr=krumm+j(.3)*jit*3
+        for i in range(1,seg+1):
+            t=i/seg; D=(D+G*ds*(t**(gzeit-1) if gzeit!=1 else 1)*2.2+D.cross(nn[-1])*kr*ds*4).normalized(); q=q+D*ds; q2=s.S.raus(q,auf+(ab-auf)*t); 
+            if t<kleb: c0,n0,_,_=s.S.b.find_nearest(q2); z0=c0+n0*(auf+(ab-auf)*t); q2=q2.lerp(z0,min(1,(1-t/kleb)*3))
+            if (q2-q).length>1e-6: D=((q2-pts[-1]).normalized()*.6+D*.4).normalized()
+            q=q2; pts.append(q); c,m,_,_=s.S.b.find_nearest(q); m=(nn[-1]*.72+m*.28); m=(m-D*m.dot(D)); nn.append(m.normalized() if m.length>.05 else nn[-1])
+        s.roh(pts,nn,W,flach,tip,wurzel,ton,dreh,bauch,L=L)
+        if zacken and not _neben:   # Nebenspitzen machen die Straehne lebendig
+            for z in range(zacken):
+                q=(-1)**(z+s.n)*r.uniform(.7,1.15); dd=(d[0],d[1],d[2]+q*.24) if not isinstance(d,Vector) else d+se*q*.20
+                s.str(az+q*W*26/max(.35,math.cos(math.radians(min(80,abs(el))))),el,dd,L*r.uniform(.62,.86),W*.62,g,flach,auf*.8,ab,max(8,seg-2),krumm,tip,jit,0,wurzel,ton,dreh,bauch,True,gzeit,kleb)
+    def roh(s,pts,nn,W,flach=.4,tip=2.0,wurzel=.62,ton=0.0,dreh=0.0,bauch=.33,L=None,zacken=0):
+        r=s.r; seg=len(pts)-1; L=L or sum((b-a).length for a,b in zip(pts,pts[1:])); k=8; ph=r.uniform(0,6.28); o=len(s.V)
+        for i in range(seg+1):
+            t=i/seg; tan=(pts[min(i+1,seg)]-pts[max(i-1,0)]).normalized(); m=nn[i]-tan*nn[i].dot(tan); m.normalize(); w=tan.cross(m)
+            if dreh: R=Matrix.Rotation(dreh*t,3,tan); w=R@w; m=R@m
+            pr=(wurzel+(1-wurzel)*math.sin(min(1,t/bauch)*math.pi/2))*max(0,1-max(0,(t-.12)/.88)**tip); wd=max(W*pr,.0006)
+            for a in range(k):
+                an=2*math.pi*a/k; ca,sa=math.cos(an),math.sin(an); h=(abs(sa)**1.25*math.copysign(1,sa)); s.V.append(pts[i]+w*(wd*.5*ca)+m*(wd*.5*flach*h*(1.25 if sa>0 else .55))); s.A.append((t,ph,L)); s.T.append(ton); s.K.append(min(1,wd/.045))
+        for i in range(seg):
+            for a in range(k): b=(a+1)%k; s.F.append((o+i*k+a,o+i*k+b,o+(i+1)*k+b,o+(i+1)*k+a))
+        s.F.append(tuple(o+a for a in range(k-1,-1,-1))); s.F.append(tuple(o+seg*k+a for a in range(k))); s.n+=1
+    def ring(s,K,R,r):
+        """Band um den Zopf: eine dicke, kurze Schlinge (dunkler Ton)"""
+        p,n=s.S.at(*K); c=p+n*.055; u=n.orthogonal().normalized(); v=n.cross(u); pts=[c+(u*math.cos(a)+v*math.sin(a))*R for a in [2*math.pi*i/20 for i in range(21)]]; s.roh(pts,[(q-c).normalized() for q in pts],r*2.2,.5,60,1.0,ton=1.0,bauch=.01)
+    def reihe(s,el,a0,a1,n,d,L,W,g=(0,0,-1.0),**k):
+        for i in range(n):
+            f=(i+.5)/n if n>1 else .5; az=a0+(a1-a0)*f+s.r.uniform(-1.5,1.5); u=(2*f-1); D=d(az,u) if callable(d) else d; Lg=L(az,u) if callable(L) else L; gg=g(az,u) if callable(g) else g; s.str(az,el+s.r.uniform(-2,2),D,Lg,W(az,u) if callable(W) else W,gg,**k)
+    def welt(s): return welt(np.array([tuple(v) for v in s.V])),s.F,[(t,ph,L*HOCH) for t,ph,L in s.A]
+sn=lambda a: math.sin(math.radians(a)); cs=lambda a: math.cos(math.radians(a))
+# Haaransatz: Winkel 0 = Stirnmitte, 180 = Nacken -> Hoehe
+ANSATZ={0:.715,18:.725,34:.70,48:.62,60:.52,72:.47,84:.50,100:.44,125:.33,150:.27,180:.25}
+def rand(f,az,plus=2,A=ANSATZ):
+    """Winkelhoehe des Haaransatzes in dieser Richtung"""
+    h=float(curve(A)(min(180,abs((az+180)%360-180)))); 
+    for el in range(-60,80,2):
+        p,_=f.S.at(az,el)
+        if p is not None and p.z>=h: return el+plus
+    return 20
+def zug(f,az,el,K,W,hoch=.0,auf=.012,ab=.02,flach=.24,seg=14,tip=9,bogen=.35,mitte=None,jit=.0,**k):
+    """Straehne straff vom Ansatz zu einem Punkt K=(az,el) ziehen (Zopf, zurueckgekaemmt)"""
+    C=f.S.C; p,n=f.S.at(az,el); kk,kn=f.S.at(K[0]+f.r.uniform(-jit,jit)*60,K[1]+f.r.uniform(-jit,jit)*40); u=(p-C).normalized(); v=(kk-C).normalized(); om=math.acos(max(-1,min(1,u.dot(v)))) or 1e-3; pts=[];nn=[]
+    for i in range(seg+1):
+        t=i/seg; d=(u*math.sin((1-t)*om)+v*math.sin(t*om))/math.sin(om) if mitte is None else u*(1-t)**2+Vector(mitte)*(2*t*(1-t))+v*t*t; d.normalize(); h=f.S.b.ray_cast(C+d*2,-d); off=auf+(ab-auf)*t+hoch*math.sin(math.pi*min(1,t/bogen)/2 if t<bogen else math.pi/2*(1-(t-bogen)/(1-bogen))**.8); q=h[0]+h[1]*off*.4+d*off*.6 if i else p+n*auf*.2; pts.append(q); nn.append(h[1])
+    f.roh(pts,nn,W,flach,tip,**k)
+def f_wild(f):
+    """1: wilde, nach hinten wehende Zacken; alles entspringt am Wirbel"""
+    f.reihe(-22,112,248,9,(.25,1,0),.42,.18,(0,.35,-.5)); f.reihe(-6,100,260,10,(.35,1,0),.48,.20,(0,.5,-.4)); f.reihe(12,92,268,11,(.5,.85,0),.54,.21,(0,.6,-.3)); f.reihe(30,86,274,11,(.6,.75,0),.58,.21,(0,.7,-.25)); f.reihe(48,80,280,10,(.65,.7,0),.62,.22,(0,.8,-.15)); f.reihe(66,70,290,9,(.7,.6,0),.66,.22,(0,.8,-.1)); f.reihe(39,110,250,8,(.42,.9,0),.40,.20,(0,.4,-.6)); f.reihe(57,100,260,7,(.45,.85,0),.44,.21,(0,.5,-.4))
+    for q in(1,-1): f.str(q*70,44,(.45,.9,0),.60,.14,(0,.05,-1.1),auf=.03); f.str(q*84,42,(.6,.8,0),.56,.16,(0,.45,-.6),auf=.03); f.str(q*60,24,(.30,1,0),.36,.10,(0,0,-1.2),auf=.02); f.str(q*98,34,(.5,.85,0),.50,.17,(0,.6,-.5))
+    f.reihe(80,-75,75,9,(.05,1,0),.52,.20,(0,0,-.3),auf=.012,ab=.02,kleb=1,flach=.2,zacken=0,jit=.02,tip=5)
+    for az,d,L,W in((-64,.10,.98,.15),(-50,.08,1.00,.16),(-36,.04,.96,.17),(-22,0,1.06,.16),(-9,-.10,.94,.155),(4,-.08,.86,.15),(17,-.08,.92,.16),(31,-.12,1.02,.17),(45,-.12,1.0,.16),(60,-.12,.96,.15)): f.str(az*1.35,80,(.10,1,d),L,W,(sn(az)*.10,.05,-.75),auf=.035,ab=.075,jit=.035,seg=16,kleb=.62)
+    for az,L,h in((-84,.50,.5),(-58,.48,.7),(-32,.50,.85),(-6,.46,.95),(20,.52,.9),(46,.48,.75),(74,.50,.55)): f.str(az*1.2,62,vv(sn(az)*.72,.0,h),L,.17,(sn(az)*.3,1.05,-.45),auf=.05,ab=.06)
+    for az in(-44,-16,14,42): f.str(az*1.1,46,vv(sn(az)*.6,-.15,.95),.40,.15,(sn(az)*.3,1.35,-.4),auf=.05,ab=.06)
+    f.reihe(84,0,360,6,(1,.5,0),.50,.19,(0,1.0,-.1),auf=.05)
+def f_samurai(f):
+    """2: streng nach hinten, langer Zopf, zwei lose Straehnen"""
+    K=(180,46)
+    for az in range(-174,180,10): zug(f,az,rand(f,az,3),K,.115,hoch=.018 if abs(az)<70 else 0,zacken=0)
+    for az in range(-170,180,20): zug(f,az,min(66,rand(f,az,24)),K,.12,hoch=.022,auf=.016,ab=.03,zacken=0)
+    for i in range(20): a=i*2*math.pi/20; f.str(180+math.cos(a)*7,46+math.sin(a)*7,vv(math.cos(a)*.32,.75,.62+math.sin(a)*.25),1.25+.14*math.sin(i*2.1),.13,(.18,.40,-1.05),auf=.05,ab=.20,seg=18,jit=.05,tip=2.6)
+    f.ring((180,47),.055,.030)
+    for q,L in((1,.80),(-1,.70)): f.str(q*17,24,vv(q*.45,-.75,.45),L,.070,(q*.42,-.05,-1.9),auf=.03,ab=.05,seg=16,jit=.02); f.str(q*10,24,vv(q*.35,-.8,.5),L*.55,.045,(q*.55,-.05,-1.9),auf=.03,ab=.045,seg=14,jit=.02)
+def f_kurz(f):
+    """3: Seiten kurz, oben dick nach oben-hinten gestellt"""
+    for el,n in((-20,9),(-6,10),(8,11),(20,11)): f.reihe(el,84,276,n,(.10,1,0),.18,.13,(0,.2,-.6),flach=.18,auf=.006,ab=.010,zacken=0,jit=.05)
+    for q in(1,-1):
+        for el in(-4,8,20,30): f.reihe(el,q*62 if el>5 else q*72,q*92,3,(.10,1,0),.15,.10,(0,.3,-.6),flach=.18,auf=.006,ab=.010,zacken=0,jit=.05)
+    f.reihe(34,78,282,10,(.55,.45,0),.22,.16,(0,.5,-.1)); f.reihe(48,66,294,9,(.75,.0,0),.28,.17,(0,.6,0)); f.reihe(64,40,320,8,(.85,-.1,0),.30,.18,(.05,.7,0)); f.reihe(80,0,360,6,(1,0,0),.30,.18,(.05,.8,0))
+    for az in(-54,-41,-28,-15,-2,11,24,37,51): f.str(az,21+.12*abs(az),vv(sn(az)*.45+.10,-.60,.80),.34-.0016*abs(az)+.05*math.sin(az*1.7),.135,(.10,1.9,.10),auf=.010,jit=.10,tip=2.6)
+    for az in(-46,-23,0,23,46): f.str(az,38,vv(sn(az)*.45+.10,-.30,.9),.33,.16,(.08,1.5,.05),auf=.02,jit=.10)
+    for az,L in((-20,.15),(8,.12)): f.str(az,23,vv(.25,-.8,.45),L,.05,(.6,-.2,-1.5),auf=.012,zacken=0)
+def f_maehne(f):
+    """4: Loewenmaehne, lang und feurig"""
+    for el,n,L in((-26,8,.80),(-10,9,.90),(8,10,.92),(26,9,.90),(44,8,.82)): f.reihe(el,96,264,n,(.70,.6,0),L,.21,lambda az,u:(sn(az)*.3,.55,-.75),seg=14,zacken=2)
+    f.reihe(62,60,300,8,(1,.0,0),.74,.21,(0,.9,-.35),zacken=2); f.reihe(80,0,360,5,(1,0,0),.66,.20,(0,1.0,-.3),zacken=2)
+    for az in(-60,-45,-30,-15,0,15,30,45,60): f.str(az,22+.12*abs(az),vv(sn(az)*.85,-.55,.95),.66,.135,(sn(az)*.8,1.35,-.55),auf=.015,ab=.06,seg=14,zacken=1)
+    for az in(-58,-34,-12,12,34,58): f.str(az,42,vv(sn(az)*.9,-.3,1),.74,.18,(sn(az)*.7,1.2,-.8),auf=.03,ab=.06,seg=14,zacken=2)
+    for q in(1,-1):
+        for el,L,o in((38,.66,.9),(26,.74,.8),(12,.72,.7)): f.str(q*78,el,vv(q*o,.05,.1),L,.16,(q*.2,.35,-1.1),seg=14,zacken=2)
+        f.str(q*62,24,vv(q*.8,-.30,.30),.60,.12,(q*.12,.05,-1.5),auf=.03,ab=.06,seg=14)
+    for az,L in((-24,.34),(-9,.40),(8,.30)): f.str(az,34,(.6,.8,-sn(az)*.3),L,.085,(sn(az)*.4,-.1,-1.2),auf=.03,ab=.035,jit=.05)
+def scheitel(f,L0,W=.15,seg=18,tip=2.8,weit=1.0):
+    R_=((180,50,.60),(180,63,.52),(180,76,.42),(180,88,.35),(0,79,.27),(0,70,.18),(0,61,.09),(0,53,.02),(0,46,-.05),(0,39,-.12),(0,33,-.18),(0,27,-.24),(0,21,-.30))
+    for q in(1,-1):
+        for i,(az,el,dy) in enumerate(R_):
+            for m,(sx,dz) in enumerate(((1.0,.20),(.85,.36))):
+                if m and i%2: continue
+                w=(-.4+m*1.2)/max(.12,cs(el)); f.str((az-q*w if az else q*w),el-m*2*(1 if az==0 else -1),vv(q*sx,dy-(.06 if m else 0),dz),L0*(1.06-.012*i)*(1 if m==0 else .92),W*(1 if i<11 else .8)*.92,(q*(.06 if i<10 else .20*weit),.04-.007*i,-2.0),auf=.028+.010*m,ab=.045+.015*m,seg=seg,jit=.020,tip=tip,flach=.34,wurzel=.42,bauch=.20)
+def f_scheitel(f):
+    """5: Mittelscheitel, weich fallend bis zum Kiefer"""
+    for el,n,L in((-22,8,.26),(-6,9,.38),(12,10,.50),(30,10,.62),(48,9,.72)): f.reihe(el,95,265,n,(.18,1,0),L,.19,(0,.12,-1.2),auf=.012,ab=.03,flach=.32,jit=.04)
+    for q in(1,-1): f.reihe(16,q*70,q*98,3,(.2,1,0),.36,.13,(0,0,-1.2),flach=.3,jit=.03); f.reihe(34,q*62,q*98,3,(.25,1,0),.50,.15,(0,0,-1.2),flach=.3,jit=.03)
+    scheitel(f,.98,.135)
+def f_dreads(f):
+    """6: dicke Zoepfe, nach hinten gebunden, einige fallen vor"""
+    K=(180,40); kw=dict(flach=.95,zacken=0,tip=9,wurzel=.85,jit=.05,seg=16)
+    for az in range(-172,180,12): zug(f,az,rand(f,az,3),K,.085,hoch=.02 if abs(az)<70 else .005,auf=.02,ab=.03,flach=.85,zacken=0)
+    for az in range(-166,180,18): zug(f,az,min(64,rand(f,az,22)),K,.09,hoch=.03,auf=.03,ab=.04,flach=.85,zacken=0)
+    for i in range(22): a=i*2*math.pi/22; r=1 if i%2 else .55; f.str(180+math.cos(a)*11*r,40+math.sin(a)*9*r,vv(math.cos(a)*.7,.8,.35+math.sin(a)*.4),.98+.18*math.sin(i*1.9),.085,(.1,.25,-1.35),auf=.06,ab=.18,**kw)
+    f.ring((180,41),.085,.034)
+    for az,L in((-40,.62),(-50,.78),(44,.70)): f.str(az,26,(.55,.9,0),L,.075,(sn(az)*.35,-.05,-2.2),auf=.05,ab=.07,**kw)
+def f_zurueck(f):
+    """7: grau meliert, streng zurueck, volle Tolle"""
+    for az in range(-70,71,7): zug(f,az,rand(f,az,2),(180-az*.8,-4),.105,hoch=.10*max(.22,cs(az*1.15)),auf=.012,ab=.025,flach=.36,bogen=.20,tip=4,seg=18,zacken=0,mitte=(sn(az)*.95,.10,1.05))
+    for az in range(-60,61,15): zug(f,az,rand(f,az,18),(180-az*.8,-12),.13,hoch=.085*max(.3,cs(az*1.1)),auf=.035,ab=.03,flach=.36,bogen=.2,tip=3.5,seg=18,zacken=0,mitte=(sn(az)*.9,.2,1.05))
+    for q in(1,-1):
+        for az in(78,90,104,120,138,158): zug(f,q*az,rand(f,q*az,3),(q*(150+az*.18),-24),.11,auf=.010,ab=.018,flach=.24,tip=4,zacken=0); zug(f,q*az,rand(f,q*az,20),(q*(150+az*.18),-22),.13,auf=.016,ab=.022,flach=.26,tip=4,zacken=0)
+    f.reihe(-22,140,220,6,(.2,1,0),.16,.12,(0,.2,-.7),flach=.25,auf=.012)
+    f.str(12,24,vv(-.05,-.85,.45),.38,.050,(-.50,0,-1.7),auf=.07,ab=.05,jit=.02); f.str(18,24,vv(.05,-.85,.45),.26,.035,(-.40,0,-1.7),auf=.07,ab=.05,jit=.02)
+def f_lang(f):
+    """8: glatt und sehr lang"""
+    for el,n,L in((2,10,1.30),(16,10,1.42),(32,10,1.50),(50,9,1.58)): f.reihe(el,92,268,n,(.15,1,0),L,.19,(0,.16,-1.4),seg=20,auf=.012,ab=.05,flach=.28,jit=.03,tip=4)
+    for q in(1,-1): f.reihe(14,q*68,q*96,3,(.2,1,0),1.35,.14,(q*.05,0,-1.4),seg=20,flach=.28,jit=.02,tip=4)
+    scheitel(f,1.70,.135,22,4,.6)
+    f.str(5,30,vv(-.12,-.85,.42),.66,.050,(-.10,-.05,-2.0),auf=.03,ab=.045,seg=16,jit=.02); f.str(-3,28,vv(.10,-.85,.42),.46,.035,(.10,-.05,-2.0),auf=.03,ab=.045,seg=14,jit=.02)
+def f_iro(f):
+    """9: rasierte Seiten, hoher wehender Kamm"""
+    for el,a in((22,0),(32,0),(44,0),(58,0),(72,0),(86,0),(74,180),(60,180),(46,180),(32,180),(18,180),(4,180),(-10,180)):
+        for dx in(-10,0,10): w=dx/max(.3,cs(el)); f.str(a+w,el,vv(dx*.030,(-.62+.006*el if a==0 else .5),.90 if a==0 else .35+.008*el),(.46+.0012*el) if a==0 else .44,.17,(.30,1.0 if a==0 else .5,-.15),auf=.02,seg=13,zacken=1,jit=.07)
+def f_jung(f):
+    """10: wuschelig, langer Pony ueber einem Auge; alles entspringt am Wirbel"""
+    f.reihe(-22,112,248,8,(.35,1,0),.30,.17,(0,.2,-.7)); f.reihe(-6,100,260,9,(.40,.95,0),.40,.19,(0,.3,-.7)); f.reihe(12,92,268,10,(.45,.9,0),.48,.20,(0,.3,-.7)); f.reihe(30,86,274,10,(.5,.85,0),.54,.21,(0,.35,-.7)); f.reihe(50,80,280,9,(.55,.8,0),.60,.21,(0,.35,-.6)); f.reihe(70,75,285,8,(.6,.75,0),.62,.21,(0,.3,-.6))
+    for q in(1,-1): f.str(q*88,40,(.40,1,0),.56,.16,(0,.1,-1.2)); f.str(q*76,42,(.40,1,0),.62,.14,(0,0,-1.3)); f.str(q*64,36,(.32,1,0),.56,.12,(q*.05,0,-1.3)); f.str(q*100,34,(.5,.9,0),.46,.17,(0,.3,-.9))
+    f.reihe(80,-80,80,9,(.05,1,0),.52,.20,(0,0,-.3),auf=.012,ab=.02,kleb=1,flach=.2,zacken=0,jit=.02,tip=5)
+    for az,L,W,d in((-68,1.06,.155,.06),(-55,1.12,.16,.04),(-42,1.18,.17,.0),(-29,1.20,.17,-.03),(-16,1.10,.165,-.07),(-3,.98,.155,-.10),(10,.92,.15,-.12),(23,.94,.155,-.14),(37,.98,.16,-.14),(51,1.0,.16,-.10),(65,1.02,.155,-.06)): f.str(az*1.3,81,(.10,1,d),L,W,(sn(az)*.05-.05,0,-.9),auf=.035,ab=.06,jit=.03,seg=17,kleb=.68)
+    for az,L in((-130,.38),(-70,.34),(-20,.32),(25,.36),(75,.34),(140,.40),(200,.36)): f.str(az,74,vv(sn(az)*.8,-cs(az)*.35+.25,.60),L,.15,(sn(az)*.3,.3,-1.1),auf=.045,ab=.06)
+    for q in(1,-1): f.str(q*58,40,(.6,.7,q*.1),.42,.14,(q*.2,.2,-1.1),auf=.045,ab=.07); f.str(q*30,50,(.55,.8,q*.1),.40,.14,(q*.15,.1,-1.0),auf=.05,ab=.07)
+    f.str(8,86,vv(.35,-.1,1),.22,.055,(.7,.3,-.9),zacken=0,auf=.05); f.str(-20,84,vv(-.3,.1,1),.18,.05,(-.6,.3,-.9),zacken=0,auf=.05)
+STIL=dict(wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung)
+def haar_mat(name,c,st=.35,glanz=0.0):
+    """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
+    def fn(n):
+        t=n.add('ShaderNodeAttribute',attribute_name='haart').outputs['Fac']; b=n.mix(n.step(t,.55,.0,0,.45),hexc(c[0]),hexc(c[1])); b=n.mix(n.add('ShaderNodeAttribute',attribute_name='haarton').outputs['Fac'],b,hexc(c[4] if len(c)>4 else c[2]))
+        if not glanz: return b
+        g=n.add('ShaderNodeAttribute',attribute_name='haarglanz').outputs['Fac']; return n.mix(n.math('MULTIPLY',n.step(g,.35,.45),glanz),b,hexc(c[3]))
+    return toon(name,c[0],c[1],c[2],t1=.40,t2=.10,soft=.02,brush=0,rim=st,base_fn=fn,line_id=.35)
+GLANZ=dict(samurai=.9,scheitel=.7,lang=.7,jung=.8,zurueck=.6)
+def strichstaerke(o,K):
+    g=o.vertex_groups.new(name='strich'); K=np.round(np.array(K),2)
+    for k in np.unique(K): g.add(np.where(K==k)[0].tolist(),float(k),'REPLACE')
+def baue_haare(S,stil,farben,seed=3,name='Haare'):
+    f=Frisur(S,seed); STIL[stil](f); V,F,A=f.welt(); o=mesh_ob(name,V,F); store_rest(o); strichstaerke(o,f.K); at=o.data.attributes.new('haart','FLOAT','POINT'); at.data.foreach_set('value',np.array([a[0] for a in A],np.float32)); at=o.data.attributes.new('haarton','FLOAT','POINT'); at.data.foreach_set('value',np.array(f.T,np.float32))
+    P=np.array([tuple(v) for v in f.V]); ph=np.array([a[1] for a in A]); zb=.845+.022*np.sin(ph*3); at=o.data.attributes.new('haarglanz','FLOAT','POINT'); at.data.foreach_set('value',(np.clip(1-np.abs(P[:,2]-zb)/.055,0,1)*np.clip(1-np.abs(P[:,1]+.2)/.45,0,1)**.5).astype(np.float32)); o.data.materials.append(haar_mat('Haar',farben,glanz=GLANZ.get(stil,0))); return o,A

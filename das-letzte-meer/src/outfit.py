@@ -25,14 +25,15 @@ def build_outfit(h):
     iron=metal('Eisen'); brass=metal('Messing','#b08a45','#5e4128','#2a1a1c',rust=0.15); mband=cloth_mat('Binde','#d9cdb8','#8d7c80','#4c3f55',2.5,0.4,0.62,0.45,'#a8937c')
     # Hemd und Hose
     torcond=lambda i,c: (D[i] in tors or (D[i].startswith('upperarm') and abs(c.x)<0.215)) and 0.98<c.z<1.605
-    C['shirt']=shell(sk,'Hemd',torcond,lambda c:0.007,2,0.004,7); C['shirt'].data.materials.append(mshirt)
+    nackt=h.get('nackt')
+    if not nackt: C['shirt']=shell(sk,'Hemd',torcond,lambda c:0.007,2,0.004,7); C['shirt'].data.materials.append(mshirt)
     def poff(c): return 0.010+0.016*sst(c.z,0.75,0.45)+0.010*sst(c.z,0.95,0.80)*sst(c.z,0.5,0.8)
     C['pants']=shell(sk,'Hose',lambda i,c: D[i] in legs and 0.33<c.z<1.10,poff,4,0.013,5.0,(1,1,0.55)); C['pants'].data.materials.append(mpant)
     # Mantel oben, vorne offen
-    def opened(c): return c.y<-0.02 and abs(c.x+0.01)<lerp(0.050,0.105,sst(c.z,1.12,1.55))
-    C['coat']=shell(sk,'Mantel',lambda i,c:(D[i] in tors or (D[i].startswith('upperarm') and abs(c.x)<0.235)) and 1.06<c.z<1.60 and not opened(c),lambda c:0.024+0.006*sst(c.z,1.3,1.1),6,0.007,6.0)
+    def opened(c): return c.y<-0.02 and abs(c.x+0.01)<(lerp(0.085,0.178,sst(c.z,1.10,1.44))-0.055*sst(c.z,1.50,1.62) if h.get('nackt') else lerp(0.050,0.105,sst(c.z,1.12,1.55)))
+    C['coat']=shell(sk,'Mantel',lambda i,c:(D[i] in tors or (D[i].startswith('upperarm') and abs(c.x)<(0.262 if nackt else 0.235))) and 1.06<c.z<(1.70 if nackt else 1.60) and not opened(c) and not(nackt and c.z>1.56 and abs(c.x)<0.112-0.35*max(0,c.y-0.03)),lambda c:0.024+0.006*sst(c.z,1.3,1.1),6,0.007,6.0)
     C['coat'].data.materials.append(mcoat)
-    tb=BVHTree.FromPolygons([v.co for v in C['coat'].data.vertices]+[c for c in sk.co],[tuple(p.vertices) for p in C['coat'].data.polygons]+[tuple(x+len(C['coat'].data.vertices) for x in p.vertices) for p in body.data.polygons if all(D[v] in tors for v in p.vertices)])
+    tb=BVHTree.FromPolygons([v.co for v in C['coat'].data.vertices]+[c for c in sk.co],[tuple(p.vertices) for p in C['coat'].data.polygons]+[tuple(x+len(C['coat'].data.vertices) for x in p.vertices) for p in body.data.polygons if all(D[v] in tors or (nackt and D[v].startswith(('upperarm','neck')) and abs(sk.co[v].x)<.27) for v in p.vertices)])
     # Mantelschoesse (werden simuliert)
     P,N,ax=ring_path(sk,(0,-0.015,1.09),(0,0,1),72,0.012,0.5,tb)
     order=sorted(range(72),key=lambda i: math.atan2(P[i].x,-(P[i].y+0.015)))   # -pi..pi, 0 = vorn
@@ -69,7 +70,8 @@ def build_outfit(h):
         for i in range(n):
             for j in range(k): F.append((i*k+j,((i+1)%n)*k+j,((i+1)%n)*k+(j+1)%k,i*k+(j+1)%k))
         return mesh_ob('Schlinge',V,F)
-    sc=join([loop((0,-0.012,1.655),0.088,0.092,0.22,0.030,0.036,0),loop((0,-0.022,1.615),0.112,0.112,0.34,0.034,0.038,1.8),loop((0.0,-0.040,1.575),0.120,0.112,0.62,0.026,0.036,3.1)],'Schal')
+    if h.get('nackt'): sc=join([loop((0,-0.006,1.632),0.112,0.108,0.20,0.028,0.030,0),loop((0,-0.026,1.600),0.142,0.130,0.36,0.033,0.036,1.8),loop((0.0,-0.064,1.572),0.146,0.130,0.62,0.030,0.036,3.1)],'Schal')
+    else: sc=join([loop((0,-0.012,1.655),0.088,0.092,0.22,0.030,0.036,0),loop((0,-0.022,1.615),0.112,0.112,0.34,0.034,0.038,1.8),loop((0.0,-0.040,1.575),0.120,0.112,0.62,0.026,0.036,3.1)],'Schal')
     sc.data.materials.append(mscarf); sk.bind(sc,fixed={'neck_01':0.35,'spine_03':0.65}); C['scarf']=sc
     st=[]
     for (x,w,L,z) in ((0.055,0.17,1.45,1.63),(-0.01,0.14,1.10,1.60)):
@@ -98,10 +100,10 @@ def build_outfit(h):
             G.append(box('Tasche',c,M,(0.085,0.105,0.045),leather,0.22)); G.append(box('Klappe',c+n*0.010+Vector((0,0,0.035)),M,(0.092,0.050,0.040),leatherD,0.25)); G.append(torus('Knopf',Matrix.Translation(c+n*0.033+Vector((0,0,0.018)))@M.to_4x4(),0.006,0.004,brass,1,1,10,6))
     gear=join(G,'Riemenzeug'); sk.bind(gear,only=['pelvis','spine_01','spine_02','spine_03','clavicle']); C['gear']=gear
     # Schulterpanzer links
-    J=Vector((0.225,-0.02,1.545)); a=Vector((0.62,0,-0.78)).normalized(); u=Vector((0.78,0,0.62)).normalized(); y=Vector((0,1,0)); PL=[]
+    gr=h.get('schulter',1.0); J=Vector((0.225+0.02*(gr>1),-0.02,1.545)); a=Vector((0.62,0,-0.78)).normalized(); u=Vector((0.78,0,0.62)).normalized(); y=Vector((0,1,0)); PL=[]
     lam=[(-0.115,-0.005,0.035,0.112),(-0.020,0.045,0.100,0.122),(0.028,0.092,0.104,0.124),(0.074,0.136,0.100,0.118)]
     for k,(s0,s1,r0,r1) in enumerate(lam):
-        V=[];F=[];nu,nv=22,7; amax=math.radians(118-6*k)
+        r0*=gr; r1*=gr; s0*=gr; s1*=gr; lam[k]=(s0,s1,r0,r1); V=[];F=[];nu,nv=22,7; amax=math.radians(118-6*k)
         for j in range(nv+1):
             t=j/nv; s=lerp(s0,s1,t); r=lerp(r0,r1,math.sin(t*math.pi/2) if k==0 else t**1.5)
             for i in range(nu+1):
@@ -123,12 +125,12 @@ def build_outfit(h):
     def spiral(s,t0,t1,turns,off,w,mat,wob=0.0,n=150,name='Binde'):
         A,B=bl['lowerarm_'+('l' if s>0 else 'r')],bl['hand_'+('l' if s>0 else 'r')]; ax=(B-A).normalized(); u=ax.orthogonal().normalized(); v=ax.cross(u); P=[];N=[]
         for i in range(n):
-            t=lerp(t0,t1,i/(n-1)); an=2*math.pi*turns*i/(n-1); d=u*math.cos(an)+v*math.sin(an); c=A.lerp(B,t); h_=sk.bvh.ray_cast(c+d*0.14,-d); p=(h_[0] if h_[0] and (h_[0]-c).length<0.1 else c+d*0.045)
+            t=lerp(t0,t1,i/(n-1)); an=2*math.pi*turns*i/(n-1); d=u*math.cos(an)+v*math.sin(an); c=A.lerp(B,t); h_=sk.bvh.ray_cast(c+d*(0.085 if nackt else 0.14),-d); p=(h_[0] if h_[0] and (h_[0]-c).length<0.1 else c+d*0.055)
             P.append(p+d*(off+wob*math.sin(i*2.3))); N.append(d)
         for _ in range(2): P=[P[0]]+[(P[i-1]+P[i]*2+P[i+1])/4 for i in range(1,n-1)]+[P[-1]]
         return P,N,ax
-    P,N,ax=spiral(-1,0.12,0.98,7.6,0.0025,0.036,mband,0.0004); o1=band('Bandage',P,N,ax,0.037,0.0022,False,mband)
-    P,N,ax=spiral(-1,0.90,0.20,3.1,0.0055,0.03,mband,0.0004,90); o2=band('Bandage2',P,N,ax,0.026,0.002,False,mband)
+    P,N,ax=spiral(-1,0.22 if nackt else 0.12,0.98,6.8 if nackt else 7.6,0.0025,0.036,mband,0.0004); o1=band('Bandage',P,N,ax,0.037,0.0022,False,mband)
+    P,N,ax=spiral(-1,0.90,0.30 if nackt else 0.20,2.7 if nackt else 3.1,0.0055,0.03,mband,0.0004,90); o2=band('Bandage2',P,N,ax,0.026,0.002,False,mband)
     bd=join([o1,o2],'Bandagen'); sk.bind(bd,only=['lowerarm_r','hand_r']); C['bandage']=bd
     C['bracer']=shell(sk,'Armschiene',lambda i,c: D[i]=='lowerarm_l' and 0.12<((c-bl['lowerarm_l']).dot((bl['hand_l']-bl['lowerarm_l']).normalized())/(bl['hand_l']-bl['lowerarm_l']).length)<0.93,lambda c:0.008,2); C['bracer'].data.materials.append(leatherD)
     P,N,ax=spiral(1,0.20,0.88,4.2,0.0165,0.03,iron,0,120); ch=chain('KetteArm',P,iron,0.034,0.024,0.0046); sk.bind(ch,only=['lowerarm_l']); C['armchain']=ch
@@ -163,7 +165,7 @@ def build_outfit(h):
             P,N,a_=ring_path(sk,(s*0.195,0.0 if z>0.15 else -0.015,z),(0,ti,1),36,0.002,0.13,bb); boots.append(band('Stiefelriemen',P,N,a_,0.024,0.006,True,leatherD)); i=min(range(36),key=lambda k:P[k].y); M=frame_from(N[i],(0,0,1)); boots.append(torus('Schn',Matrix.Translation(P[i]+N[i]*0.008)@M.to_4x4(),0.016,0.0038,brass,1,0.85,14,6))
     bt=join(boots,'Stiefel'); sk.bind(bt,only=['foot','ball','calf']); C['boots']=bt
     # verdeckte Haut entfernen
-    dele={i for i,c in enumerate(sk.co) if D[i] in ('thigh_l','thigh_r','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r') or (torcond(i,c) and c.z<1.54 and abs(c.x)<0.19)}
+    dele={i for i,c in enumerate(sk.co) if D[i] in ('thigh_l','thigh_r','calf_l','calf_r','foot_l','foot_r','ball_l','ball_r') or (not nackt and torcond(i,c) and c.z<1.54 and abs(c.x)<0.19)}
     bm=bmesh.new(); bm.from_mesh(body.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[f for f in bm.faces if all(v.index in dele for v in f.verts)],context='FACES'); bm.to_mesh(body.data); bm.free()
     for k in ('coat','tails','scarftails'): 
         store_rest(C[k])

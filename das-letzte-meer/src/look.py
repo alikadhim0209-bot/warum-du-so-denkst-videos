@@ -102,7 +102,7 @@ def outline(ob,th=0.0025,mat=None,vg=None):
     if vg: md.vertex_group=vg
     return md
 def sun(rot,energy,color='#ffffff',angle=0.15,name='Sonne'):
-    d=bpy.data.lights.new(name,'SUN'); d.energy=energy; d.color=hexc(color)[:3]; d.angle=math.radians(angle)
+    d=bpy.data.lights.new(name,'SUN'); d.energy=energy; d.color=hexc(color)[:3]; d.angle=math.radians(angle); d.shadow_maximum_resolution=0.0006
     o=bpy.data.objects.new(name,d); bpy.context.scene.collection.objects.link(o); o.rotation_euler=[math.radians(a) for a in rot]; return o
 def cam(loc,target,lens=50,name='Kamera'):
     d=bpy.data.cameras.new(name); d.lens=lens; d.clip_end=5000; d.clip_start=0.02
