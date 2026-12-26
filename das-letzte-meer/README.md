@@ -13,6 +13,13 @@ Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Klei
 - `held2/2_held_mit_schwert.jpg`, `held2/3_held_muskeln.jpg` – neuer, muskulöser Held (hier mit Gesicht 1)
 - `held2/4_schwert_letzte_flut.jpg` – neues Schwert „Letzte Flut“: In der Klinge schwappt das letzte Meer
 
+Zweite Runde (Gesichtsform von Nummer 6, etwas weniger Muskeln, Doppelwaffen):
+
+- `auswahl2/1_gesichter_A_bis_J.jpg` – 10 Versionen mit der Gesichtsform von Nummer 6 (in `figuren.py` Nummer 61 bis 70)
+- `auswahl2/2_waffen_1_bis_10.jpg`, `auswahl2/3_waffen_11_bis_20.jpg` – 20 Doppelwaffen (`waffen.py`, Bilder mit `waffen.sh "1 2 3" gross`)
+- `auswahl2/4_muskeln_vorher_jetzt.jpg` – Vergleich der Muskeln (Werte `KRAFT`, `EXTRA`, `ARM` in `held2.py`)
+- Tafeln: `tafel2.py gesichter | waffen1 | waffen2 | muskeln VORHER JETZT`
+
 Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
 
 ## Neu bauen

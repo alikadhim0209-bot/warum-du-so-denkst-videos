@@ -62,9 +62,10 @@ def gesichtslicht(haupt,rot,energie,farbe='#fff0dc'):
     """Gesicht bekommt ein eigenes, schoenes Licht ohne Haarschatten (wie im Anime); der Rest das Hauptlicht"""
     ge=[bpy.data.objects[n] for n in('Kopf','Auge_l','Auge_r')]; ha=[bpy.data.objects[n] for n in('Haare','Bart') if n in bpy.data.objects]
     haupt.light_linking.receiver_collection=_gruppe('OhneGesicht',ge,'EXCLUDE'); l=sun(rot,energie,farbe,name='Gesichtslicht'); l.light_linking.receiver_collection=_gruppe('NurGesicht',ge,'INCLUDE'); l.light_linking.blocker_collection=_gruppe('OhneHaarschatten',ha,'EXCLUDE'); return l
-KRAFT=1.32
+import os
+KRAFT=float(os.environ.get('KRAFT',.85)); EXTRA=float(os.environ.get('EXTRA',-.5)); ARM=float(os.environ.get('ARM',.2))
 def baue_held(sp,kleidung=True,schal=True,waffe=True):
-    src=muskel_koerper(.36); rig=HumanService.add_builtin_rig(src,'game_engine'); rig.name='Rig'; bones={b.name:tuple(b.head_local) for b in rig.data.bones}
+    src=muskel_koerper(EXTRA,ARM); rig=HumanService.add_builtin_rig(src,'game_engine'); rig.name='Rig'; bones={b.name:tuple(b.head_local) for b in rig.data.bones}
     vg={g.name:g.index for g in src.vertex_groups}; ids=[v.index for v in src.data.vertices if any(x.group==vg['body'] and x.weight>.5 for x in v.groups)]; lo=sub_mesh(src,'Koerper',ids); hals_formen(lo); cut_faces(lo,lambda c:c.z>1.762); brust_glatt(lo); roh=lo.copy(); roh.data=lo.data.copy(); bpy.context.scene.collection.objects.link(roh)
     aufsetzen(lo,bones,KRAFT,2); cols=sp.get('haut',HAUT); h=dict(rig=rig,parts=dict(body=lo),nackt=True,schulter=1.13); hm=koerper_haut(cols); lo.data.materials.append(hm); C={}
     if kleidung: C=h['C']=build_outfit(h)

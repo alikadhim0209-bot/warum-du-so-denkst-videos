@@ -6,8 +6,8 @@ T2={'torso/torso-vshape-incr':0.35,'torso/torso-muscle-dorsi-incr':0.35,'torso/t
  'legs/*-upperleg-muscle-incr':0.8,'legs/*-lowerleg-muscle-incr':0.8}
 def gebacken(m,t):
     ob=make_body(m,t); TargetService.bake_targets(ob); return ob,np.array([v.co for v in ob.data.vertices])
-def muskel_koerper(extra=0.30):
-    a,A=gebacken(M2,T2); b,B=gebacken({**M2,"muscle":0.5},{list(T2)[0]:0.0001}); bpy.data.objects.remove(b)
+def muskel_koerper(extra=0.30,arm=1.0):
+    a,A=gebacken(M2,{n:v*(arm if n.startswith('arms/') or 'shoulder' in n or 'vshape' in n else 1) for n,v in T2.items()}); b,B=gebacken({**M2,"muscle":0.5},{list(T2)[0]:0.0001}); bpy.data.objects.remove(b)
     D=A-B; z=A[:,2]; k=np.clip((z-A[:,2].min()-.15)/.5,0,1); D[:,2]*=.25; C=A+D*(extra*k)[:,None]; a.data.vertices.foreach_set('co',C.ravel()); a.data.update(); return a
 # ---- aufgesetzte Muskeln ----
 # vorn/hinten am Rumpf: (x,z,halbe Breite,halbe Hoehe,Drehung Grad,Dicke,Kantigkeit)
@@ -36,7 +36,7 @@ def muskeln(co,no,dom,bones,staerke=1.0):
             on=on&(rad<.16)
             for t0,lt,p0,lp,h,p in L: dp=(ph-p0+180)%360-180; d=np.maximum(d,np.where(on,h*kuppel(np.abs((t-t0)/lt)**2.2+np.abs(dp/lp)**2.2,p),0))
     # Trapez vom Hals zur Schulter
-    p0,p1=np.array([.045,.020,1.665]),np.array([.205,.000,1.580]); ax=p1-p0; ln=np.linalg.norm(ax); ax/=ln; r=np.stack([x,y,z],1)-p0; t=r@ax/ln; q=np.linalg.norm(r-np.outer(r@ax,ax),axis=1); d=np.maximum(d,tor*.030*np.clip(no[:,2]+.35,0,1)*kuppel(((t-.45)/.62)**2+(q/.075)**2,2.4))
+    p0,p1=np.array([.045,.020,1.665]),np.array([.205,.000,1.580]); ax=p1-p0; ln=np.linalg.norm(ax); ax/=ln; r=np.stack([x,y,z],1)-p0; t=r@ax/ln; q=np.linalg.norm(r-np.outer(r@ax,ax),axis=1); d=np.maximum(d,tor*.020*np.clip(no[:,2]+.35,0,1)*kuppel(((t-.45)/.62)**2+(q/.075)**2,2.4))
     def strang(a,b,rad,h,von=0,bis=1,p=2.4):   # laengliche Kuppel zwischen zwei Punkten
         a,b=np.array(a),np.array(b); ax=b-a; ln=np.linalg.norm(ax); ax=ax/ln; r=np.stack([x,y,z],1)-a; t=r@ax/ln; q=np.linalg.norm(r-np.outer(r@ax,ax),axis=1); return tor*h*kuppel((np.abs(t-.5)/.56)**4+(q/rad)**2,p)
     d=np.maximum(d,strang((.064,-.012,1.735),(.016,-.090,1.588),.019,.0075)); d=np.maximum(d,strang((.022,-.090,1.572),(.165,-.045,1.600),.013,.0055)); d=np.maximum(d,np.where(x<.02,tor*.0035*kuppel((x/.014)**2+((z-1.672)/.013)**2,2.2)*(y<-.05),0))
@@ -44,13 +44,13 @@ def muskeln(co,no,dom,bones,staerke=1.0):
 def hals_formen(o):
     """alten Kopf zu einem sauberen, kraeftigen Hals zusammenziehen, der im neuen Kopf verschwindet"""
     me=o.data; N=len(me.vertices); co=np.array([v.co for v in me.vertices]); e=np.empty(len(me.edges)*2,int); me.edges.foreach_get('vertices',e); e=e.reshape(-1,2); deg=np.bincount(e.ravel(),minlength=N).clip(1)[:,None]; cy=-.028
-    Z_=[1.60,1.625,1.64,1.655,1.67,1.69,1.72,1.80]; RX=[.30,.170,.128,.106,.087,.078,.074,.072]; RH=[.20,.080,.071,.069,.066,.063,.062,.062]; RV=[.30,.069,.065,.063,.062,.062,.062,.062]
+    Z_=[1.60,1.625,1.64,1.655,1.67,1.69,1.72,1.80]; RX=[.30,.165,.122,.099,.083,.075,.072,.071]; RH=[.20,.080,.071,.069,.066,.063,.062,.062]; RV=[.30,.069,.065,.063,.062,.062,.062,.062]
     def ein(c):
         x,y,z=c.T; rx=np.interp(z,Z_,RX); ry=np.where(y<cy,np.interp(z,Z_,RV),np.interp(z,Z_,RH)); r=np.sqrt((x/rx)**2+((y-cy)/ry)**2); f=np.where((z>1.605)&(np.abs(x)<.20),1/np.maximum(r,1),1); c=c.copy(); c[:,0]*=f; c[:,1]=cy+(y-cy)*f; return c
     co=ein(co); m=np.clip((co[:,2]-1.612)/.03,0,1)*(np.abs(co[:,0])<.12); m=m[:,None]*.6
     for _ in range(18): a=np.zeros((N,3)); np.add.at(a,e[:,0],co[e[:,1]]); np.add.at(a,e[:,1],co[e[:,0]]); co=co*(1-m)+m*a/deg
     # nach dem Glaetten wieder auf die Saeule legen
-    x,y,z=co.T; rx=np.interp(z,Z_,RX); ry=np.where(y<cy,np.interp(z,Z_,RV),np.interp(z,Z_,RH)); r=np.sqrt((x/rx)**2+((y-cy)/ry)**2); w=np.clip((z-1.665)/.02,0,1); f=1+w*(1/np.maximum(r,.05)-1); co[:,0]*=f; co[:,1]=cy+(y-cy)*f
+    x,y,z=co.T; rx=np.interp(z,Z_,RX); ry=np.where(y<cy,np.interp(z,Z_,RV),np.interp(z,Z_,RH)); r=np.sqrt((x/rx)**2+((y-cy)/ry)**2); w=np.clip((z-1.632)/.050,0,1); w=w*w*(3-2*w); f=1+w*(1/np.maximum(r,.05)-1); co[:,0]*=f; co[:,1]=cy+(y-cy)*f
     me.vertices.foreach_set('co',co.ravel()); me.update()
 def dichter(o,stufe=1):
     m=o.modifiers.new('fein','SUBSURF'); m.levels=m.render_levels=stufe; bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active=o; bpy.ops.object.modifier_apply(modifier='fein')

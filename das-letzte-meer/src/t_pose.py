@@ -1,7 +1,8 @@
 """t_pose.py [gross] : Held in Pose mit neuem Schwert in der Welt"""
 from scene import *
 import sys; big='gross' in sys.argv; nah='nah' in sys.argv
-bpy.ops.wm.open_mainfile(filepath=WD+'/blend/held2_1.blend')
+N_=([a[2:] for a in sys.argv if a.startswith('n=')] or ['1'])[0]; TG='' if N_=='1' else '_'+N_
+bpy.ops.wm.open_mainfile(filepath=WD+f'/blend/held2_{N_}.blend')
 from held2 import gesichtslicht; from schwert import wasser; from actor import *; from sets import *
 for o in list(bpy.data.objects):
     if o.type in ('LIGHT','CAMERA'): bpy.data.objects.remove(o)
@@ -14,6 +15,6 @@ P=dict(sky='gold',skyp=dict(yaw0=0.0,hspan=1.15,vh=0.60,vspan=1.30),fog=55,fog0=
 if nah:
     Q=dict(bg=(.36,.26,.22),bloom=.35,vig=.0,line=.8); s.render.resolution_x,s.render.resolution_y=(600,600)
     for n,(l,z,f) in dict(hand=((-1.1,-1.5,1.35),(-.50,-.28,1.10),75),hand2=((.35,-1.5,1.0),(-.48,-.28,1.10),75),faust=((.9,-1.6,1.0),(.42,-.15,1.0),70),kopf=((.35,-1.6,1.80),(0,-.05,1.76),85),brust=((.2,-2.4,1.45),(0,0,1.40),70)).items(): cam(l,z,f); frame(f'{WD}/out/p_{n}.jpg',Q,1.0)
-elif "brust" in sys.argv: cam((.55,-3.0,1.25),(-.02,0,1.50),66); frame(WD+'/out/brust'+('_g' if big else '')+'.jpg',P,1.0)
-else: cam((0.42,-4.1,0.42),(-0.23,0,1.62),36); frame(WD+'/out/pose'+('_g' if big else '')+'.jpg',P,1.0)
+elif "brust" in sys.argv: cam((.55,-3.0,1.25),(-.02,0,1.50),66); frame(WD+'/out/brust'+TG+('_g' if big else '')+'.jpg',P,1.0)
+else: cam((0.42,-4.1,0.42),(-0.23,0,1.62),36); frame(WD+'/out/pose'+TG+('_g' if big else '')+'.jpg',P,1.0)
 quit_()
