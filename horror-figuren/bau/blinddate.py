@@ -259,7 +259,7 @@ def viktor():
 @bd
 def clara():
     f = Figur(dict(name='Clara', makro=dict(gender=0, age=.50, muscle=.42, weight=.32, height=.56), farben=dict(nagel='#9c2733', nagelrand='#b23a44')))
-    f.striche_gesicht(jung=1).augen().mund(zahn='#faf6ee'); z = f.teile['mund'][0]; z.C = np.maximum(z.C, z.C.max(0)*.52)   # Backenzaehne hell genug, sonst wirken sie im breiten Mund wie eine Zahnluecke
+    f.striche_gesicht(jung=1).augen().mund(zahn='#faf6ee')
     f.haar(dict(pony=33, seite=6, hinten=-30, farbe='#4c2819', wild=.0, dicke=.0, stirn=34)); hochsteck(f, '#5c3020'); ohrstecker(f, '#e8d9a8', .04, .16)
     kleid_lang(f, '#8e1f2f', -.06); f.kleid('toigo_flats', ['#2a1418']); strumpf(f, '#4b3338', 'UpLeg'); return naht(f)
 @bd
@@ -352,8 +352,99 @@ def schnauz_rot(f):
         for j in range(24): x = .012 + .27*j/23; y = 6.805 - .04*(j/23)**2; f.st.strich([(sx*x, y + .03), (sx*(x + .025), y - .02), (sx*(x + .055), y - .075 - .02*(j/23))], .032, ['#b8602c', '#d07a40', '#9c4e22'][j % 3], 7, 'ende', heben=.028 + .008*(j % 3))
     return f
 
+def gebiss(f, zahn='#faf6ee', auf=.0):
+    """Festes, durchgehendes Gebiss: ein Bogen oben (bewegt sich nie), ein Bogen unten (starr mit dem Kiefer). Zaehne nur durch feine Linien getrennt, nach hinten laufen beide Reihen ins Dunkle."""
+    alt = f.teile['mund']; z = alt[0]; JK = z.M['kiefer']; un = np.abs(JK).sum(1) > 0; P0 = z.V; hm = hexc(f.f['mund']); kn = z.W[:1]
+    A = np.stack([np.ones(un.sum()), P0[un, 1], P0[un, 2]], 1); X = np.linalg.lstsq(A, JK[un, 1:], rcond=None)[0]   # starre Kieferdrehung aus dem alten Gebiss
+    def kie(P): J = np.zeros_like(P); J[:, 1:] = np.stack([np.ones(len(P)), P[:, 1], P[:, 2]], 1) @ X; return J
+    BR = np.array([.083, .064, .074, .068, .066, .095, .09]); G = np.r_[0, np.cumsum(BR)]
+    def reihe(u, art):   # art 1 = Zaehne, 0 = Zahnfleisch
+        m = P0[un == u]; a = np.abs(m[:, 0]).max()*(.94 if not u else .92); zf = m[:, 2].max() - (.006 if not u else .022); c = a*1.32; yk = np.percentile(m[np.abs(m[:, 0]) < .1][:, 1], 0 if not u else 100) - (.030 if u else 0)
+        th = np.linspace(0, np.pi/2, 200); s = np.r_[0, np.cumsum(np.hypot(np.diff(a*np.sin(th)), np.diff(c*np.cos(th))))]; g = G*(1 if not u else .88); L = s[-1] + .16
+        q = np.unique(np.concatenate([np.linspace(g[i], g[i + 1], 13) for i in range(len(BR))])); q = q[q <= L]; q = np.r_[-q[:0:-1], q]; t = np.interp(np.abs(q), s, th); hint = np.maximum(np.abs(q) - s[-1], 0)
+        x = np.sign(q)*a*np.sin(t); zz = zf - c*(1 - np.cos(t)) - hint; i = np.clip(np.searchsorted(g, np.abs(q), 'right') - 1, 0, len(BR) - 1); w = np.clip((np.abs(q) - g[i])/(g[i + 1] - g[i]), 0, 1); rand = np.abs(2*w - 1)
+        nx, nz = np.sin(t)*c, np.cos(t)*a; n = np.hypot(nx, nz); nx, nz = np.sign(q)*nx/n, nz/n; h = 1 - np.cos(t); sg = 1 if u else -1
+        y0 = yk + (0 if u else auf) - sg*.007*rand**4 + (.075*h if not u else -.045*h); hoch = .125 if not u else .100
+        prof = ([(0, .0), (.006, .06), (0, .5), (-.012, 1.0), (-.045, 1.0), (-.045, .02)] if art else [(-.010, .93), (-.004, 1.2), (-.03, 2.1)])   # (nach vorn, Hoehe)
+        n_ = len(q); V = np.concatenate([np.stack([x + nx*d, y0 - sg*hoch*k_, zz + nz*d], 1) for d, k_ in prof]); T = []; K = len(prof)
+        for j in range(K if art else K - 1):
+            j2 = (j + 1) % K
+            for e in range(n_ - 1): p, r, p2, r2 = j*n_ + e, j*n_ + e + 1, j2*n_ + e, j2*n_ + e + 1; T += [(p, r, p2), (r, r2, p2)]
+        T = np.array(T); N = np.tile(np.stack([nx*.75, 0*nx + .05, nz + .25], 1), (K, 1)); N /= np.linalg.norm(N, axis=1, keepdims=True)
+        fn = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); vorn = T[:2*(n_ - 1)]
+        if (fn[:2*(n_ - 1)]*N[vorn[:, 0]]).sum() < 0: T = T[:, ::-1]
+        dunkel = np.clip((np.abs(np.degrees(t)) + hint*400 - (24 if not u else 17))/(26 if not u else 22), 0, 1); dunkel = dunkel**2*(3 - 2*dunkel); D = np.tile(dunkel*.995, K); 
+        if art:
+            linie = np.clip((rand - .80)/.20, 0, 1)*.34; D = np.maximum(D, np.concatenate([linie + (.10 if k_ > .7 else 0) if d > -.04 else 0*linie + .99 for d, k_ in prof]))
+            C = np.tile(hexc(zahn), (len(V), 1))
+        else: D = np.maximum(D, .94); C = np.tile(hexc('#7c2f33'), (len(V), 1))
+        return V, T, C*(1 - D[:, None]) + hm*D[:, None], N, (kie(V) if u else 0*V)
+    stark = {'kiefer': 1., 'offen': .6, 'schrei': 1.35}; neu = []
+    for art in (1, 0):
+        R = [reihe(u, art) for u in (False, True)]; o = len(R[0][0]); J = np.vstack([r[4] for r in R])
+        neu.append(_fig.Teil(np.vstack([r[0] for r in R]), np.vstack([R[0][1], R[1][1] + o]), np.vstack([r[2] for r in R]), np.tile(kn, (len(J), 1)), {k_: J*v for k_, v in stark.items()}, np.vstack([r[3] for r in R]), kante=.0))
+    zu = alt[2]; zu.V = zu.V + np.array([0, -.030, -.050]); zu.C = zu.C*.05 + hm*.95; zu.kante = 0; J = kie(zu.V); zu.M = {k_: J*v for k_, v in stark.items()}
+    # dunkler Rachen: eine Wand hinter den Zaehnen, sonst sieht man schraeg an der Mundhoehle vorbei auf die Innenseite der Wange
+    b = np.abs(P0[:, 0]).max()*.99; zf = P0[:, 2].max(); y = np.percentile(P0[~un, 1], 2); w = np.linspace(-1, 1, 33)*np.pi/2; W_ = np.stack([b*1.10*np.sign(np.sin(w))*np.abs(np.sin(w))**.55, 0*w, zf - b*.48 - .45*np.cos(w)**.7], 1); H = [(.17, 1, -.05), (0, 1, 0), (-.13, .86, -.11), (-.30, .60, -.30)]; n = len(w)
+    V = np.concatenate([W_*[q, 1, 1] + np.array([0, y + h, d]) for h, q, d in H]); T = np.array([t for j in range(3) for e in range(n - 1) for t in ((j*n + e, j*n + e + 1, j*n + n + e), (j*n + e + 1, j*n + n + e + 1, j*n + n + e))])
+    g = neu[1]; o = len(g.V); g.V = np.vstack([g.V, V]); g.T = np.vstack([g.T, T + o]); g.C = np.vstack([g.C, np.tile(hm, (len(V), 1))]); g.N = np.vstack([g.N, np.tile([0, 0, 1.], (len(V), 1))]); g.W = np.tile(kn, (len(g.V), 1)); g.M = {k_: np.vstack([v, 0*V]) for k_, v in g.M.items()}
+    f.teile['mund'] = [neu[0], neu[1], zu]; return f
+_glb = _fig.glb   # Mundnetz heisst in der Datei wie der Kopf: gleiche Umrisslinie, gleich ruhiges Licht
+def _glb_id(pfad, out, *a, **k): return _glb(pfad, [('kopf', t, {**e, 'gid': 7}) if n == 'kopf2' else (n, t, e) for n, t, e in out], *a, **k)
+_fig.glb = _glb_id
+def lippen(f, rand=.62):
+    """Lippenrot mit klarer Kante: Netz um den Mund verfeinert und genau an der Lippenlinie geschnitten, innen ein feiner dunklerer Rand wie mit der Feder gezogen. Form und Mimik der Haut bleiben gleich."""
+    from figur import koerper, base
+    V0 = base()[0]; T0 = koerper(); hin = np.zeros(len(V0)); hin[f.hinten] = 1
+    r = (np.abs(V0[:, 0]) < .40) & (V0[:, 1] > 6.45) & (V0[:, 1] < 6.95) & (V0[:, 2] > .2) & (V0[:, 2] < 1.1) & (hin == 0); f.hautfarbe[r] = hexc(f.f['mund'])   # letzte helle Punkte tief im Rachen
+    m = (np.abs(V0[:, 0]) < .42) & (V0[:, 1] > 6.42) & (V0[:, 1] < 6.80) & (V0[:, 2] > 1.12); q = m[T0].all(1) & ~getattr(f, 'falsch', np.zeros(len(T0), bool)); f.falsch = getattr(f, 'falsch', np.zeros(len(T0), bool)) | q
+    C = np.tile(hexc(f.f['haut']), (len(V0), 1))
+    if f.f['wange']:
+        for sx in (1, -1): a = np.clip(1.4 - np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1), 0, 1)[:, None]*.6; C = C*(1 - a) + hexc(f.f['wange'])*a
+    u, inv = np.unique(T0[q], return_inverse=True); T = inv.reshape(-1, 3); ks = list(f.M); D = np.hstack([V0[u], f.V[u], f.W[u], f.Ng[u], C[u], hin[u][:, None]] + [f.M[k_][u] for k_ in ks]); nW = f.W.shape[1]
+    for _ in range(2):   # am Rand des Netzes keine neuen Punkte, sonst blitzen zwischen den Netzen feine Loecher auf
+        E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); e, iv, z = np.unique(E, axis=0, return_inverse=True, return_counts=True); iv = iv.ravel(); nr = np.where(z == 1, -1, len(D) + np.cumsum(z != 1) - 1); k_ = len(T); X = []
+        for t, (a, b, c) in zip(T.tolist(), nr[np.stack([iv[:k_], iv[k_:2*k_], iv[2*k_:]], 1)].tolist()):
+            for _r in range(3):   # so drehen, dass ungeteilte Kanten vorn liegen
+                if (a >= 0, b >= 0, c >= 0) in ((True,)*3, (False, True, True), (False, False, True), (False,)*3): break
+                t = [t[1], t[2], t[0]]; a, b, c = b, c, a
+            i, j, r = t; X += [(i, a, c), (a, j, b), (c, b, r), (a, b, c)] if a >= 0 else [(i, j, b), (i, b, c), (c, b, r)] if b >= 0 else [(i, j, c), (c, j, r)] if c >= 0 else [(i, j, r)]
+        g = z != 1; D = np.vstack([D, (D[e[g, 0]] + D[e[g, 1]])/2]); T = np.array(X)
+    def F(P):   # > 0 = auf der Lippe, Wert = Abstand zur Kante
+        x, y = P[:, 0], P[:, 1]; w = np.clip(1 - (x/.285)**2, 0, 1); o = 6.606 + .094*w**.80 - .013*np.exp(-(x/.036)**2); un = 6.606 - .092*w**.72; return np.where(w > 0, np.minimum(o - y, y - un), -(np.abs(x) - .285) - 1e-4)
+    for tiefe in (0., .0075):   # Schnitt erst an der Kante, dann am inneren Rand
+        s = F(D) - tiefe; s = np.where(np.abs(s) < 4e-4, np.where(s >= 0, 4e-4, -4e-4), s); neu = {}; X = []; n = len(D)
+        def schnitt(a, b):
+            if (a, b) not in neu and (b, a) not in neu:
+                l, h = 0., 1.; 
+                for _ in range(14):
+                    mi = (l + h)/2; w = F((D[a]*(1 - mi) + D[b]*mi)[None])[0] - tiefe
+                    if (w > 0) == (s[a] > 0): l = mi
+                    else: h = mi
+                neu[(a, b)] = n + len(X); X.append(D[a]*(1 - l) + D[b]*l)
+            return neu.get((a, b), neu.get((b, a)))
+        TT = []
+        for t in T.tolist():
+            p = [s[i] > 0 for i in t]
+            if all(p) or not any(p): TT.append(t); continue
+            k_ = next(i for i in range(3) if p[i] != p[(i + 1) % 3] and p[i] != p[(i + 2) % 3]); a, b, c = t[k_], t[(k_ + 1) % 3], t[(k_ + 2) % 3]; x, y = schnitt(a, b), schnitt(a, c); TT += [[a, x, y], [x, b, c], [x, c, y]]
+        D = np.vstack([D] + [np.array(X)]*(len(X) > 0)); T = np.array(TT)
+    mi = F(D[T].mean(1)); kl = np.where(mi > .0075, 2, np.where(mi > 0, 1, 0)); lip = hexc(f.f['lippe'])
+    c0 = D[T][:, :, :3]; fn = np.cross(c0[:, 1] - c0[:, 0], c0[:, 2] - c0[:, 0]); fn /= np.maximum(np.linalg.norm(fn, axis=1, keepdims=True), 1e-12); fn *= np.sign(fn[kl == 0, 2].sum()); c0 = c0.mean(1); dy = c0[:, 1] - 6.606
+    kl[(kl == 0) & (np.abs(c0[:, 0]) < .37) & (np.abs(dy) < .07) & ((fn[:, 1]*np.sign(dy) < -.45) | (fn[:, 2] < .05))] = 2   # Innenseite der Lippen im Mundwinkel ist Lippe, nicht Haut
+    Vs = []; Ts = []; Cs = []; o = 0
+    for w in (0, 1, 2):
+        u, inv = np.unique(T[kl == w], return_inverse=True); d = D[u]; h = d[:, 6 + nW + 6:6 + nW + 7]; c = [d[:, 6 + nW + 3:6 + nW + 6], np.tile(lip*rand, (len(d), 1)), np.tile(lip, (len(d), 1))][w]; Vs.append(d); Ts.append(inv.reshape(-1, 3) + o); g = np.clip(h*6, 0, 1); c = c*(1 - g) + lip*g; Cs.append(c*(1 - h) + hexc(f.f['mund'])*h); o += len(d)
+    u, inv = np.unique(T[kl == 0], return_inverse=True); d = D[u].copy(); q = d[:, 6 + nW:9 + nW]; d[:, 3:6] -= .014*q/np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9); Vs.append(d); Ts.append(inv.reshape(-1, 3) + o); Cs.append(np.tile(hexc(f.f['mund']), (len(d), 1)))   # dunkles Futter innen an der Wange: durch den Mundwinkel sieht man nie auf Haut
+    D = np.vstack(Vs); N = D[:, 6 + nW:9 + nW]; N = N/np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); z = 6 + nW + 7
+    f.dazu('kopf2', _fig.Teil(D[:, 3:6], np.vstack(Ts), np.vstack(Cs), D[:, 6:6 + nW], {k_: D[:, z + 3*i:z + 3*i + 3] for i, k_ in enumerate(ks)}, N, kante=1)); return f
+SPRECHER = dict(clara=dict(zahn='#faf6ee'), viktor=dict(zahn='#fbf8f0', auf=.020), kellnerin=dict(zahn='#f8f3e8'))
 def baum(n):
-    p = AUS + 'bd-' + n + '.glb'; f = haende(BD[n]()); f.fertig(p); return n, os.path.getsize(p)//1024
+    p = AUS + 'bd-' + n + '.glb'; f = haende(BD[n]())
+    if n in SPRECHER or n == 'marie':
+        f.f['mund'] = '#030101'; f.hautfarbe[f.hinten] = hexc(f.f['mund']); lippen(f)   # Mundhoehle ueberall gleich dunkel, sonst zeichnet das Licht harte Kanten hinein
+    if n in SPRECHER: gebiss(f, **SPRECHER[n])
+    f.fertig(p); return n, os.path.getsize(p)//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(4) as ex:
