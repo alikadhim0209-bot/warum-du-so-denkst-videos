@@ -88,7 +88,7 @@ def _karo(name):
     b = N.n('Bump'); b.inputs['Distance'].default_value = .0012; b.inputs['Strength'].default_value = .8; N.l(n.outputs[0], b.inputs['Height']); N.l(b.outputs[0], p.inputs['Normal']); N.l(col, p.inputs['Base Color']); p.inputs['Roughness'].default_value = .95; p.inputs['Sheen Weight'].default_value = .5; return m
 def viktor_hausschuhe(h):
     fe = _karo('filz_karo'); so = W.leather_mat('filz_sohle', (.050, .036, .024), rough=.85, grain=300, depth=.0002)
-    neue_schuhe(h, lambda s: dict(L=.300, form=FILZ, sohle=.0145, absatz=0, mats=(fe, so, _P['p']), socke=_P['s'], kragen=True)) if _P.update(p=_plusch('filz_kragen', (.62, .50, .34)), s=_socke('socke_viktor', (.020, .022, .030))) is None else 0
+    neue_schuhe(h, lambda s: dict(L=.300, form=FILZ, sohle=.0145, absatz=0, mats=(fe, so, _P['p']), socke=_P['s'], kragen=bool(h.sit))) if _P.update(p=_plusch('filz_kragen', (.62, .50, .34)), s=_socke('socke_viktor', (.020, .022, .030))) is None else 0
 _P = {}
 def _fuesse():
     """set_pose(.., foot_L=(x, y, turn), foot_R=..): own place of the feet for one pose"""
@@ -120,11 +120,11 @@ def beinlicht(ziel, von, kraft=9, gr=.9, farbe=(1, .95, .88)): import common; o 
 SITZ = {}
 def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .185), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
 def b_s22():
-    q = szene('buero', [('lena', 'buero', (-2.22, -1.90, 0, 10, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.76, -1.90, 0, -10, 'stand'), 'steht', {})], ((-1.99, -3.85, .74), (-1.99, -1.98, .27), 1.46, 5.6), exp=.45); return q+([(-1.99, -1.95, .15)],)
+    q = szene('buero', [('lena', 'buero', (-2.29, -1.90, 0, 82, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.66, -1.90, 0, -82, 'stand'), 'steht', {})], ((-2.32, -3.15, 1.12), (-1.98, -1.90, .10), 1.06, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
 def b_s4():
     """under the second desk: the brown shoe slides behind the black one"""
-    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.74, 4.66, .150), .56, 5.6), exp=.6); import motion
-    motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.030, -.24, 10)); return q+([(.75, 4.6, .15)],)
+    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.755, 4.66, .150), .65, 5.6), exp=.6); import motion
+    motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.045, -.33, 6)); return q+([(.75, 4.6, .15)],)
 def b_s16():
     """beside the big desk: Viktor's chair rolls back, the slippers come into the light"""
     q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .46), (-.02, .63, .25), .92, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
