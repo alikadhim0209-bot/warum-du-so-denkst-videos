@@ -180,9 +180,6 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim fragt freundlich, sieht dabei müde aus."
   },
@@ -211,16 +208,34 @@
       0.35,
       1,
       -0.12
-     ]
+     ],
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     }
     }
    ],
    "partner": "tisch1_b",
    "grade": [
     5400,
     0.3
-   ],
-   "ohne": [
-    "tisch1_tassen"
    ],
    "sfx": [],
    "note": "Lena: kurz und kalt, sieht weg."
@@ -246,7 +261,28 @@
       0.35,
       1,
       -0.12
-     ]
+     ],
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     }
     },
     {
      "key": "karim",
@@ -270,7 +306,7 @@
     [
      0,
      0.1,
-     0.92
+     0.72
     ],
     3.14,
     4.0
@@ -279,20 +315,19 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
+   "rand": 1.03,
+   "text_y": 1090,
    "dinge": [
     {
      "kind": "paket",
      "data": {
-      "filzstift": "Büro Karim",
+      "filzstift": "Karim",
       "w": 0.42,
       "h": 0.3,
       "d": 0.32
      },
      "ort": [
-      0.3,
+      0.4,
       -0.62,
       0
      ],
@@ -305,8 +340,8 @@
       "h": 0.2
      },
      "ort": [
-      0.36,
-      -0.6,
+      0.5,
+      -0.58,
       0.305
      ]
     }
@@ -336,6 +371,27 @@
      "pose": "haende_tisch",
      "emotion": "genervt",
      "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     },
      "beats": [
       {
        "line": "l4",
@@ -349,9 +405,6 @@
    "grade": [
     5400,
     0.3
-   ],
-   "ohne": [
-    "tisch1_tassen"
    ],
    "sfx": [],
    "note": "Lena ist überzeugt, dass man ihr alles ansieht."
@@ -367,7 +420,7 @@
    "insert": {
     "kind": "tasse",
     "variant": "abend",
-    "surface": "cafetisch",
+    "surface": "holztisch",
     "data": {
      "eigen": "tasse_laut"
     }
@@ -423,9 +476,6 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim sieht auf die Tasse, meint die Frage ernst."
   },
@@ -452,6 +502,27 @@
      "pose": "haende_tisch",
      "emotion": "wuetend",
      "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     },
      "staerke": 0.6
     }
    ],
@@ -459,9 +530,6 @@
    "grade": [
     5400,
     0.3
-   ],
-   "ohne": [
-    "tisch1_tassen"
    ],
    "sfx": [],
    "note": "Lenas Blick: eindeutiger geht es nicht, findet sie."
@@ -500,9 +568,6 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim starrt auf den Tisch. Lena hält das für Gleichgültigkeit, in Wahrheit trägt er etwas mit sich herum."
   },
@@ -517,7 +582,7 @@
    "insert": {
     "kind": "tasse",
     "variant": "abend",
-    "surface": "cafetisch",
+    "surface": "holztisch",
     "data": {
      "eigen": "tasse_voll"
     }
@@ -574,6 +639,27 @@
      "pose": "haende_tisch",
      "emotion": "wuetend",
      "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     },
      "beats": [
       {
        "line": "l12",
@@ -588,14 +674,28 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Jetzt bricht es aus ihr heraus, mehr verletzt als wütend."
   },
   {
    "id": "s12",
+   "lines": [],
+   "type": "insert",
+   "pause": 1.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "ausweis",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "ausweis"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: Lenas neuer Firmenausweis liegt neben ihrer Tasse: Neu im Team. Auch er lag den ganzen Abend offen da."
+  },
+  {
+   "id": "s13",
    "lines": [
     "l13"
    ],
@@ -631,14 +731,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim erschrickt: Er hat es vergessen."
   },
   {
-   "id": "s13",
+   "id": "s14",
    "lines": [
     "l14"
    ],
@@ -658,7 +755,28 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "genervt",
-     "look": "karim"
+     "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     }
     }
    ],
    "partner": "tisch1_b",
@@ -666,14 +784,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Lena kann nicht glauben, dass man es ihr nicht ansieht."
   },
   {
-   "id": "s14",
+   "id": "s15",
    "lines": [
     "l15"
    ],
@@ -719,14 +834,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim zögert, sieht auf den Tisch, dann zu ihr."
   },
   {
-   "id": "s15",
+   "id": "s16",
    "lines": [
     "l16"
    ],
@@ -747,6 +859,27 @@
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
      "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     },
      "beats": [
       {
        "line": "l16",
@@ -761,14 +894,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Lena wird unsicher."
   },
   {
-   "id": "s16",
+   "id": "s17",
    "lines": [
     "l17"
    ],
@@ -807,33 +937,88 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Der Satz, der alles dreht."
   },
   {
-   "id": "s17",
+   "id": "s18",
    "lines": [
     "l18"
    ],
-   "type": "insert",
+   "type": "totale",
    "pause": 0.0,
+   "set": "cafe",
+   "variant": "abend",
    "move": "rein",
-   "insert": {
-    "kind": "paket",
-    "variant": "abend",
-    "surface": "cafetisch",
-    "data": {
-     "eigen": "karton"
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "pulli",
+     "mark": "tisch1_b",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": [
+      0.05,
+      0.9,
+      -0.42
+     ]
     }
-   },
+   ],
+   "licht": 1,
+   "kamera": [
+    [
+     0.05,
+     -2.05,
+     0.95
+    ],
+    [
+     0.46,
+     -0.45,
+     0.3
+    ],
+    1.0,
+    4.0
+   ],
+   "grade": [
+    5400,
+    0.3
+   ],
+   "rand": 1.03,
+   "dinge": [
+    {
+     "kind": "paket",
+     "data": {
+      "filzstift": "Karim",
+      "w": 0.42,
+      "h": 0.3,
+      "d": 0.32
+     },
+     "ort": [
+      0.4,
+      -0.62,
+      0
+     ],
+     "dreh": -14
+    },
+    {
+     "kind": "pflanze",
+     "data": {
+      "seed": 5,
+      "h": 0.2
+     },
+     "ort": [
+      0.5,
+      -0.58,
+      0.305
+     ]
+    }
+   ],
    "sfx": [],
-   "note": "EIGENES BILD: der Umzugskarton neben dem Stuhl, Aufschrift Büro Karim, darauf Topfpflanze, Tasse und Bilderrahmen."
+   "text_y": 1450,
+   "note": "Der Karton neben dem Tisch, Aufschrift Karim, darauf seine Topfpflanze. Er stand schon in der ersten Totalen da."
   },
   {
-   "id": "s18",
+   "id": "s19",
    "lines": [
     "l19"
    ],
@@ -858,6 +1043,27 @@
       0.9,
       -0.5
      ],
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     },
      "staerke": 0.7,
      "beats": [
       {
@@ -874,14 +1080,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Lena sieht zum Karton hinunter und begreift."
   },
   {
-   "id": "s19",
+   "id": "s20",
    "lines": [
     "l20"
    ],
@@ -917,14 +1120,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Karim lächelt traurig über sich selbst."
   },
   {
-   "id": "s20",
+   "id": "s21",
    "lines": [
     "l21"
    ],
@@ -940,7 +1140,28 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
-     "look": "karim"
+     "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     }
     },
     {
      "key": "karim",
@@ -960,7 +1181,7 @@
     [
      0,
      0.1,
-     0.92
+     0.72
     ],
     3.14,
     4.0
@@ -969,20 +1190,19 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
+   "rand": 1.03,
+   "text_y": 1090,
    "dinge": [
     {
      "kind": "paket",
      "data": {
-      "filzstift": "Büro Karim",
+      "filzstift": "Karim",
       "w": 0.42,
       "h": 0.3,
       "d": 0.32
      },
      "ort": [
-      0.3,
+      0.4,
       -0.62,
       0
      ],
@@ -995,8 +1215,8 @@
       "h": 0.2
      },
      "ort": [
-      0.36,
-      -0.6,
+      0.5,
+      -0.58,
       0.305
      ]
     }
@@ -1005,7 +1225,7 @@
    "note": "Beide sehen sich zum ersten Mal an diesem Abend richtig an. Der Karton steht deutlich im Bild."
   },
   {
-   "id": "s21",
+   "id": "s22",
    "lines": [
     "l22"
    ],
@@ -1015,7 +1235,7 @@
    "insert": {
     "kind": "tasse",
     "variant": "abend",
-    "surface": "cafetisch",
+    "surface": "holztisch",
     "data": {
      "eigen": "tassen_beide"
     }
@@ -1032,7 +1252,7 @@
    "note": "EIGENES BILD: beide Tassen dicht nebeneinander."
   },
   {
-   "id": "s22",
+   "id": "s23",
    "lines": [
     "l23"
    ],
@@ -1052,7 +1272,28 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "geruehrt",
-     "look": "karim"
+     "look": "karim",
+     "over": {
+      "clav": [
+       0,
+       -8,
+       10
+      ],
+      "arm_L": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      },
+      "arm_R": {
+       "pole": [
+        0.35,
+        0.55,
+        -1.0
+       ]
+      }
+     }
     }
    ],
    "partner": "tisch1_b",
@@ -1060,14 +1301,11 @@
     5400,
     0.3
    ],
-   "ohne": [
-    "tisch1_tassen"
-   ],
    "sfx": [],
    "note": "Dieselbe Frage wie am Anfang, diesmal von ihr und ernst gemeint."
   },
   {
-   "id": "s23",
+   "id": "s24",
    "lines": [
     "l24"
    ],
@@ -1101,9 +1339,6 @@
    "grade": [
     5400,
     0.3
-   ],
-   "ohne": [
-    "tisch1_tassen"
    ],
    "sfx": [],
    "note": "Statt Nichts sagt er: Alles. Erleichtert. Schleife zum Anfang."
