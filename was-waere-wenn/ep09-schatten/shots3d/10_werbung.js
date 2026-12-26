@@ -76,7 +76,7 @@ module.exports = (S, T) => {
   // 12 Viertel nach neun, Gruselfilm
   Z(8, 'WZ.f_sofa', k => { const t = Math.max(.3, k.w('nach')); const d = sofa(k, { noblink: true }); H.bildschirmlicht(k); H.einrasten(k, d, t); }, { mood: 'spannung', weg: [0, .5, 'lin'] });
   // 13 Eine Tuer geht auf
-  Z([8, 'Sonst'], 'WZ.f_tv', k => { const g = Math.min(k.w('Film'), k.d * .62); bildflaeche(k, c => tuerbild(c, k.kf([[0, 0], [g, 0], [k.d - .2, .7]]), k.t)); const tv = k.p3(...W.TV); k.fx('glow', { x: tv.x, y: tv.y, r: 330, rgb: [150, 180, 255], a: .3 }); hinten(k); H.bildschirmlicht(k, { staerke: .7 }); k.sfx('creak', g, .3); }, { weg: [0, .6, 'lin'], cam: [[0, 960, 560, 1.05], [2.5, 930, 570, 1.2, 'lin']] });
+  Z([8, 'Sonst'], 'WZ.f_tv', k => { const g = Math.min(k.w('Film'), k.d * .62); bildflaeche(k, c => tuerbild(c, k.kf([[0, 0], [g, 0], [k.d - .2, .7]]), k.t)); const tv = k.p3(...W.TV); k.fx('glow', { x: tv.x, y: tv.y, r: 330, rgb: [150, 180, 255], a: .3 }); hinten(k); H.bildschirmlicht(k, { staerke: .7 }); k.sfx('creak', g, .3); }, { weg: [0, .6, 'lin'], cam: [[0, 960, 560, 1.05], [3.8, 930, 570, 1.2, 'lin']] });
   // 14 DU rutscht tiefer
   Z([8, 'langsam'], 'WZ.f_sofa', k => { sofa(k, { lean: [[0, 0], [.15, 0], [k.d - .1, 20, 'io']], dy: [[0, 0], [.15, 0], [k.d - .1, 62, 'io']], emo: 'worried', arms: { L: F(-.1, .42, .5), R: F(.12, -.2, .72, 'grip') }, noblink: true }); H.bildschirmlicht(k); }, { weg: .5, cam: [860, 470, 1.15] });
   // 15 Der Spalt, eine Hand
