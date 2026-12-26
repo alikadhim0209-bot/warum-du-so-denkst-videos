@@ -1,6 +1,8 @@
 from clips import C,N
 import datetime
-FT={1:"Was wäre, wenn du auf EINEM BEIN die ZEIT ANHALTEN kannst?",2:"Was wäre, wenn du jeden Morgen deine LAUTSTÄRKE wählen könntest?",3:"Was wäre, wenn du NIE WIEDER Nein sagen darfst?",4:"Was wäre, wenn deine GANZE STRASSE seit deiner Kindheit ein GEHEIMNIS vor dir hat?"}
+FT={1:"Was wäre, wenn du auf EINEM BEIN die ZEIT ANHALTEN kannst?",2:"Was wäre, wenn du jeden Morgen deine LAUTSTÄRKE wählen könntest?",3:"In dieser Stadt darf niemand NEIN sagen",4:"Was wäre, wenn deine GANZE STRASSE seit deiner Kindheit ein GEHEIMNIS vor dir hat?"}
+# Ist die Folge beim Erscheinen des Teils noch nicht online: " (ab TT.MM.)" anhaengen
+GANZ="▶️ Das ganze Video findest du auf YouTube: @alis.clips_22"
 HT={1:"#waswärewenn #animation #zeitanhalten",2:"#waswärewenn #animation #lautstärke",3:"#waswärewenn #animation #neinsagen",4:"#waswärewenn #animation #nachbarn"}
 T=[
 ("Bein hoch, und die Zeit steht","Der Ball hängt vor deinem Gesicht. Der Hund hängt in der Luft. Du auch bald."),
@@ -35,7 +37,7 @@ def liste():
     k={};L=[];d=datetime.datetime(2027,1,27,10)
     for i,(c,t) in enumerate(zip(C,T)):
         k[c[0]]=k.get(c[0],0)+1; n=k[c[0]]
-        L.append(dict(f=c[0],n=n,von=N[c[0]],titel=f"Teil {n}: {t[0]}",text=f"{t[1]}\n\nTeil {n} von {N[c[0]]} aus „{FT[c[0]]}“\n\n{HT[c[0]]}",band=c[2]+' '+c[3],laenge=sum(b-a for a,b in c[1]),termin=d+datetime.timedelta(hours=[0,6,12][i%3],days=i//3)))
+        L.append(dict(f=c[0],n=n,von=N[c[0]],titel=f"Teil {n}: {t[0]}",text=f"{t[1]}\n\nTeil {n} von {N[c[0]]} aus „{FT[c[0]]}“\n\n{GANZ}\n\n{HT[c[0]]}",band=c[2]+' '+c[3],laenge=sum(b-a for a,b in c[1]),termin=d+datetime.timedelta(hours=[0,6,12][i%3],days=i//3)))
     return L
 if __name__=='__main__':
     for q in liste(): print(q['termin'].strftime('%a %d.%m. %H:%M'),q['f'],q['n'],len(q['titel']),q['titel'])

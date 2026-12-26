@@ -30,6 +30,7 @@ Jede lange Folge erscheint zusätzlich lückenlos in Teilen von rund 3 Minuten (
 - Beispiel mit allen Hilfen (Folge 1 bis 4, 27 Clips): `plaene/clips/`. `AUFTRAG.md` erklärt die Ausschnitte, `bogen.py` und `pruef.py` zeigen sie, `plaene.py` baut daraus die Pläne, `texte.py` enthält Titel und Beschreibungen.
 - Prüfen: Länge unter 180 s, `freezedetect` ohne Meldung, Lautheit um −14 LUFS, Untertitel vollständig.
 - Fertige Teile zuerst als Entwurf in Metricool ablegen (`draft: true`, Titel „Teil 1: …“). Entwürfe brauchen dort ein Datum, das ist nur ein Platzhalter. Die 26 Teile aus Folge 1 bis 4 liegen seit 26.12. so dort (27.1. bis 4.2.).
+- Im Text unter dem Video steht ebenfalls „Teil 1 von 6 aus …" mit dem Titel, den die Folge auf YouTube wirklich trägt, und in einer eigenen Zeile „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22" (nicht ins Bild). Ist die Folge beim Erscheinen des Teils noch nicht online, „ab TT.MM." dazuschreiben.
 - Einplanen erst nach Alis Ja: höchstens 3 Videos am Tag auf dem Kanal (eine lange Folge darf als viertes dazu), 6 Stunden Abstand, letzter Termin 22 Uhr, jeder Clip nach seiner Folge.
 
 ## Hochladen (macht der Nutzer selbst)
