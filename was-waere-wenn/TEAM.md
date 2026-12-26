@@ -47,11 +47,12 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 
 ## Hochformat und Einplanen (gilt ab sofort, geht älteren Regeln vor)
 - Nichts einplanen, auch keine ganze Folge: Alles kommt als Entwurf nach „Nicht geplant“. Einen Termin gibt es erst mit Alis Erlaubnis. Das Datum am Entwurf ist nur ein Platzhalter.
-- Keine Kurzclips mehr. Jede Folge wird lückenlos in Teile von 2:30 bis 2:58 geschnitten, nie über 3:00, nur der letzte darf kürzer sein. Getrennt wird mitten in der Spannung.
+- **Höchstens 3 Teile je Folge** (Vorgabe vom 26.12.2026), nicht mehr die ganze Folge: Teil 1 bis 3 der Reihe nach ab Anfang, je 2:30 bis 2:58, nie über 3:00. Getrennt wird mitten in der Spannung. Höchstens 1 Teil aus einem Long am Tag, die anderen Plätze gehören eigenen Shorts.
+- Folgen 1 bis 10: Teil 4 und höher und die 36 älteren Kurzclips bleiben in Metricool Entwurf. Nicht einplanen, nicht löschen, nicht neu melden, nichts dafür nachbauen.
 - Schnittliste `<folge>/teile.json` (erste Zeile, Aufhänger im Bild, Titel, Text, erster Kommentar), gerechnet mit `python3 engine/hochformat.py <folge> <film> <mix.wav> uebergabe/<epNN> <ziel> --teile`. „Teil N“ steht im Bild, im Titel und im Text.
 - Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
 - **Fertig heißt: bei „Ungeplant“ zu sehen.** Vorher nie „fertig“ an Ali. Teile legt die Leitung als Entwurf in Metricool ab, das reicht. Jedes andere fertige und geprüfte Video, auch eine verbesserte Fassung eines schon geplanten, meldet sie sofort der Videozentrale: Kanal, Titel, Short oder Long, fester Link mit Commit, dazu der Termin der alten Fassung. Unterchats melden ihrer Leitung. Proben und einzelne Kapitel nicht.
-- Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
+- Einen Termin bekommt nur, was Ali auf der Seite der Videozentrale einplant. Teil 2 nie vor Teil 1.
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
 ## Alles natürlich, logisch und hochwertig (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
