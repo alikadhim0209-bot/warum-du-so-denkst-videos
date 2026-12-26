@@ -1,37 +1,68 @@
-"""Drehbuch "Entweder, oder" (buecher/kurz-d-entweder.md). Geruest: Reihenfolge stimmt, Pausen und Bildstellen (EXTRA) setzt der Film-Chat."""
+"""Drehbuch "Entweder, oder" (buecher/kurz-d-entweder.md). Grossbuchstaben = Bildstelle ohne Text (Dauer in EXTRA). Einstellungen: entweder-einstellungen.md"""
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
-  ('hana', 0, 0.45),   # Entweder du stirbst.
-  ('hana', 1, 0.45),   # Oder du stirbst!
-  ('ken', 0, 0.45),   # Hana. Bitte. Leg die Münze weg.
-  ('erika', 0, 0.45),   # Sechs Pflegerinnen. Keine hat eine Nacht geschafft.
-  ('mila', 0, 0.45),   # Dann bin ich die Erste.
-  ('links', 0, 0.45),   # Schmeiß sie raus.
-  ('rechts', 0, 0.45),   # Behalt sie! Behalt sie!
-  ('hana', 2, 0.45),   # Entweder sie geht. Oder sie bleibt. Geht. Bleibt. Geht. Blei
-  ('hana', 3, 0.45),   # Licht an. Licht aus. Tür auf. Tür zu. Mama. Oder ich. Mama. 
-  ('mila', 1, 0.45),   # Hör nicht auf die beiden. Hör nur auf mich.
-  ('hana', 4, 0.45),   # Du kannst sie sehen?
-  ('hana', 5, 0.45),   # Sie hat nicht geflüstert.
-  ('ken', 1, 0.45),   # Entweder du kommst jetzt mit. Oder du gehst nirgendwo mehr h
-  ('mila', 2, 0.45),   # Ich bleibe.
-  ('ken', 2, 0.45),   # Falsche Antwort.
-  ('hana', 6, 0.45),   # Sie ist tot. Sie ist nicht tot. Sie ist tot. Sie ist nicht t
-  ('links', 1, 0.45),   # Er wohnt nur drei Häuser weiter.
-  ('rechts', 1, 0.45),   # Wirf! Wirf! Wirf!
-  ('ken', 3, 0.45),   # Da ist auf beiden Seiten dasselbe drauf!
-  ('hana', 7, 0.45),   # Ich weiß.
-  ('erika', 1, 0.45),   # Hana? Wo warst du heute Nacht?
-  ('links', 2, 0.45),   # Jetzt Mama.
-  ('rechts', 2, 0.45),   # Mama! Mama!
-  ('mila', 3, 0.45),   # Hör nicht auf die beiden. Hör nur auf mich.
-  ('mila', 4, 0.45),   # Mama lassen wir leben. Nimm den, der zuguckt.
-  ('hana', 8, 0.45),   # Entweder du stirbst.
-  ('hana', 9, 0.45),   # Oder?
+  # 1 Kens Wohnzimmer, Mondlicht
+  ('KNOECHEL', 0, 0),     # Muenze wandert ueber zwei Knoechel, dahinter unscharf ihr Gesicht
+  ('hana', 0, 0),         # Entweder du stirbst.
+  ('WURF', 0, .10),       # Daumen, Flug, Landung auf dem Handruecken, sie sieht nach: fast still
+  ('hana', 1, .22),       # SCHRECK 1: Kopf kippt um. Oder du stirbst!
+  ('ken', 0, .40),        # Hana. Bitte. Leg die Muenze weg.
+  ('FERNSEHER', 0, .15),  # dunkle Scheibe: zwei lange Haende auf ihren Schultern
+  ('ZWEITAGE', 0, 0),     # Schwarz: Zwei Tage vorher
+  # 2 Hausflur, Treppe, Kueche nachts
+  ('ANKUNFT', 0, 0),      # Haustuer faellt zu, Mila mit Rucksack, Erika
+  ('erika', 0, 0),        # Sechs Pflegerinnen. Keine hat eine Nacht geschafft.
+  ('mila', 0, .30),       # Dann bin ich die Erste.
+  ('TREPPE', 0, .15),     # Hana sitzt oben im Halbdunkel, neben ihr das Bild
+  ('links', 0, .10),      # Schmeiss sie raus. (im Bilderglas)
+  ('rechts', 0, .15),     # Behalt sie! Behalt sie!
+  ('hana', 2, .30),       # Entweder sie geht. Oder sie bleibt. ...
+  ('hana', 3, .35),       # Licht an. Licht aus. Tuer auf. Tuer zu. Mama. Oder ich. ...
+  ('OHREN', 0, 0),        # sie presst die Haende auf die Ohren, die Stimmen draengen
+  ('NIMMT', 0, 0),        # Mila kniet, nimmt ihre Haende von den Ohren
+  ('mila', 1, .15),       # Hoer nicht auf die beiden. Hoer nur auf mich.
+  ('SCHEIBE', 0, .30),    # echte Stille; in der Fensterscheibe ziehen sich die Haende zurueck
+  ('hana', 4, .20),       # Du kannst sie sehen?
+  # 3 Abendessen, Haustuer, Treppe
+  ('ESSEN', 0, .80),      # Abendessen: Hana laechelt, Mila sieht aufs Handy: 23 verpasste Anrufe von Ken
+  ('hana', 5, 0),         # Sie hat nicht gefluestert.
+  ('HANDY', 0, .15),      # Milas Handy: Ken, 23 verpasste Anrufe; heller Streifen am Ringfinger
+  ('KLINGELT', 0, 0),     # Tuerklingel. Milas Laecheln verschwindet
+  ('ken', 1, .30),        # Entweder du kommst jetzt mit. Oder ...
+  ('mila', 2, .45),       # Ich bleibe.
+  ('ken', 2, .55),        # Falsche Antwort.
+  ('MILCHGLAS', 0, .25),  # Tuer faellt zu, zwei Schatten, dann einer
+  ('SPANGE', 0, 0),       # Haarspange faellt auf die Stufe
+  ('hana', 6, .55),       # Sie ist tot. Sie ist nicht tot. ...
+  ('HAENDE', 0, .25),     # SCHRECK 2: lange Haende, ohne Spiegel
+  ('links', 1, .30),      # Er wohnt nur drei Haeuser weiter.
+  ('rechts', 1, .20),     # Wirf! Wirf! Wirf!
+  ('WEG', 0, .15),        # barfuss durch die Nacht, drei Haeuser
+  ('KENTUER', 0, 0),      # seine Terrassentuer steht einen Spalt offen, sie schiebt sie auf
+  # 4 Kens Wohnzimmer
+  ('SEITEN', 0, 0),       # Muenze im Mondlicht: beide Seiten gleich
+  ('ken', 3, .10),        # Da ist auf beiden Seiten dasselbe drauf!
+  ('hana', 7, .45),       # Ich weiss.
+  ('STEIGT', 0, .20),     # Wurf, die Muenze steigt ins Dunkel
+  ('SCHATTEN', 0, 0),     # Wand: Sessel, Hana, zwei riesige Schatten
+  ('KREISELT', 0, 0),     # Muenze kreiselt auf dem Boden, liegt, Schwarz
+  # 5 Kueche morgens
+  ('MORGEN', 0, 0),       # Sonne, Obstschale, Spange im Haar, Sirenen fern
+  ('erika', 1, .10),      # Hana? Wo warst du heute Nacht?
+  ('KANNE', 0, .20),      # Kaffeekanne: drei stehen hinter ihr
+  ('links', 2, 0),        # Jetzt Mama.
+  ('rechts', 2, .15),     # Mama! Mama!
+  ('mila', 3, .35),       # Hoer nicht auf die beiden. Hoer nur auf mich.
+  ('mila', 4, .70),       # Mama lassen wir leben. Nimm den, der zuguckt.
+  ('DREHT', 0, .10),      # Augen auf, Kopf dreht sich langsam in die Kamera
+  ('hana', 8, 0),         # Entweder du stirbst.
+  ('FLIEGT', 0, .35),     # Pling. Die Muenze fliegt ins Bild, Gesicht oeffnet die Augen: SCHRECK 3
+  ('hana', 9, .75),       # Oder?
 ]
-EXTRA = {}
+EXTRA = dict(KNOECHEL=.9, WURF=2.7, FERNSEHER=2.2, ZWEITAGE=1.3, ANKUNFT=1.7, TREPPE=2.0, OHREN=2.5, NIMMT=2.6, SCHEIBE=2.9, ESSEN=2.3, HANDY=2.4, KLINGELT=2.0,
+  MILCHGLAS=3.8, SPANGE=1.7, HAENDE=1.7, WEG=4.6, KENTUER=2.7, SEITEN=2.5, STEIGT=1.5, SCHATTEN=3.0, KREISELT=2.8, MORGEN=2.4, KANNE=1.9, DREHT=2.2, FLIEGT=2.0)
 FILTER = {"hana": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "ken": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "erika": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "mila": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "links": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "rechts": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
-NACH = 3.0
+NACH = 2.8   # Schlusstafel "Kopf oder Zahl?"
 PRAE = 'entweder-'
 TEMPO = 1.0
 FPS = 30   # feste Regel seit 26.12.
