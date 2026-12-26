@@ -16,7 +16,7 @@ export function schrankInnen(w, eltern, o = {}) {
   // Platz 7: Radke auf links, blasses Steppfutter nach aussen, bodenlang
   { const e = T.platz[6]; e.m = mantel(w, e.s, { m: TUCH.futterM(), lang: 1.62, b: .205, weite: .27, tief: .082, tiefU: .12, stepp: 'karo', kragen: .05, kHoch: .07, taschen: false, leiste: false, seed: 23, aermel: .74, falten: .05 }); e.m.position.y = -.004; }
   // Platz 8: Tonis Jacke am Ende
-  { const e = T.platz[7]; e.m = jacke(w, e.s, .82); e.m.position.y = -.004; }
+  { const e = T.platz[7]; e.m = jacke(w, e.s, .82, { m: stoff('#3f74f0', { tx: 'stoff', sk: .12, gl: 9, sp: .03, k: .9 }), md: stoff('#2a52b8', { tx: 'stoff', sk: .12, gl: 9, sp: .03, k: .7 }) }); e.m.position.y = -.004; }
   // Mottenkugeln
   T.motte = w.kugel(.014, .10, .034, -.52, stoff('#f4f3ee', { gl: 20, sp: .1, k: .8 }), i); w.kugel(.013, -.34, .033, -.86, stoff('#f4f3ee', { gl: 20, sp: .1, k: .8 }), i);
   T.zahl = (sieben, jk) => { T.platz[6].m.visible = !!sieben; T.platz[7].m.visible = !!jk; }; T.schwing = (k, a) => { T.platz[k].s.rotation.z = a; T.platz[k].s.position.x = a * .10; }; return T;
