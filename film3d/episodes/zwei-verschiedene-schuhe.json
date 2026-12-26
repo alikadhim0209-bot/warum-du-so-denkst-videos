@@ -1,0 +1,867 @@
+{
+ "slug": "zwei-verschiedene-schuhe",
+ "channel": "psyche",
+ "title": "Zwei verschiedene Schuhe im Büro … hat es WIRKLICH jeder gesehen?",
+ "question": "Warum glauben wir, dass alle unsere Fehler sehen?",
+ "description": "Zwei verschiedene Schuhe, ausgerechnet am wichtigsten Tag im Büro. Lena versteckt sich, bis ihr strenger Chef den Stuhl zurückschiebt. (Erfundene Geschichte, der Spotlight-Effekt ist echt: Gilovich, Medvec und Savitsky, 2000.)",
+ "hashtags": [
+  "#psychologie",
+  "#spotlighteffekt",
+  "#büro",
+  "#selbstbewusstsein",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "spotlight effekt",
+  "spotlight effect",
+  "peinlich",
+  "selbstbewusstsein",
+  "was andere denken",
+  "büro geschichte",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Schwarz und braun oder Hausschuhe: Was wäre dir im Büro peinlicher? Schreib es in die Kommentare. Und wenn dich Viktor überrascht hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "SIEHT das jeder?",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Spotlight-Effekt: Gilovich, Medvec, Savitsky 2000, Journal of Personality and Social Psychology 78(2), 211-222, https://pubmed.ncbi.nlm.nih.gov/10707330/ . Personen in einem schmeichelhaften oder peinlichen T-Shirt überschätzten, wie viele Beobachter sich an das Motiv erinnern konnten. Per Websuche bestätigt (Suchauszüge, Volltext nicht gelesen). Prozentzahlen bewusst weggelassen, weil die gefundenen Sekundärquellen nur ungefähre Werte nennen. Der Aufdruck im Film ist erfunden (im Original ein Porträt von Barry Manilow).",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Lena trägt zwei verschiedene Schuhe."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[surprised] Einen schwarzen, einen braunen."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "[serious] Ausgerechnet heute, am Tag ihres großen Vortrags."
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "[whispers] Also versteckt sie die Füße unterm Tisch. Stundenlang."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[serious] Dann lacht Karim."
+  },
+  {
+   "id": "l6",
+   "who": "karim",
+   "text": "[laughs] Das gibt's doch nicht!"
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[whispers] Er lacht über sie. Ganz sicher."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[serious] Und Viktor, ihr strenger Chef, schaut ständig nach unten."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[stern] Lena. Sie sind dran."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[whispers] Lena bleibt sitzen. Eine Sekunde. Zwei. Drei."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[relieved] Dann steht sie doch auf. Und redet."
+  },
+  {
+   "id": "l12",
+   "who": "erzaehler",
+   "text": "[serious] Viktor bleibt danach einfach sitzen. Kein Händedruck, kein Wort."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[calm] Am Abend hält sie es nicht mehr aus."
+  },
+  {
+   "id": "l14",
+   "who": "lena",
+   "text": "[nervous] Es tut mir leid. Das mit meinen Schuhen."
+  },
+  {
+   "id": "l15",
+   "who": "viktor",
+   "text": "[confused] Was ist mit Ihren Schuhen?"
+  },
+  {
+   "id": "l16",
+   "who": "lena",
+   "text": "[surprised] Sie haben nichts gemerkt? Den ganzen Tag?"
+  },
+  {
+   "id": "l17",
+   "who": "viktor",
+   "text": "[sighs] Nein. Ich hatte andere Sorgen."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[curious] Dann schiebt er seinen Stuhl zurück."
+  },
+  {
+   "id": "l19",
+   "who": "viktor",
+   "text": "[embarrassed] Hausschuhe. Seit acht Uhr früh. Ich dachte, das sieht jeder."
+  },
+  {
+   "id": "l20",
+   "who": "lena",
+   "text": "[laughs] Deshalb sind Sie nie aufgestanden!"
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[warm] Das ist der Spotlight-Effekt: Wir überschätzen, wie sehr andere auf uns achten."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[calm] Selbst ein peinliches T-Shirt bemerkten im Versuch viel weniger Leute als gedacht."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[warm] Am nächsten Morgen trägt Lena zwei verschiedene Schuhe."
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "[laughs softly] Diesmal mit Absicht."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "EIGENES BILD (episodes/zwei-verschiedene-schuhe.py): Lenas Beine von vorn auf dem Büroboden, links ein schwarzer, rechts ein brauner Schuh. Sofort ohne Ton verständlich.",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "eigen": "schuhe_stehend"
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Lena am Schreibtisch hat gerade nach unten gesehen, hebt erschrocken den Blick.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "sitzt",
+     "emotion": "geschockt",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l2",
+       "word": 2,
+       "emotion": "aengstlich",
+       "look": "weg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Laptop mit ihrer ersten Folie: Mein Vortrag, heute 10 Uhr, Lena.",
+   "insert": {
+    "kind": "laptop",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "graphic": {
+     "kind": "folie",
+     "data": {
+      "titel": "Mein Vortrag",
+      "zeilen": [
+       "Heute, 10 Uhr"
+      ],
+      "name": "Lena"
+     }
+    },
+    "data": {}
+   }
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "EIGENES BILD, bewegt: unter dem Schreibtisch schiebt Lena den braunen Schuh hinter den schwarzen.",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "eigen": "schuhe_versteckt"
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5",
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Karim steht bei den Kollegen, schaut auf sein Handy und lacht. Der Zuschauer sieht: Er lacht über das Handy.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "karim",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "buero",
+     "mark": "kollege",
+     "pose": "handy_schauen",
+     "emotion": "schmunzelt",
+     "look": "hand",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     },
+     "beats": [
+      {
+       "line": "l6",
+       "word": 0,
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "rein",
+   "sfx": [],
+   "note": "Lena hört das Lachen und bezieht es auf sich.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "platz2",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "karim",
+     "beats": [
+      {
+       "line": "l7",
+       "word": 4,
+       "emotion": "verlegen",
+       "look": "boden"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l8",
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Viktor sitzt am Schreibtisch und schaut nach unten, wie auf Lenas Füße. In Wahrheit denkt er an seine eigenen. Dann ruft er sie auf.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l9",
+       "word": 0,
+       "look": "lena",
+       "emotion": "neutral"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l10"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "rein",
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l10",
+     "word": 3,
+     "prompt": "quiet wall clock ticking",
+     "secs": 2.4
+    }
+   ],
+   "note": "Lena sitzt vor seinem Tisch und kommt nicht hoch.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "aengstlich",
+     "look": "viktor",
+     "beats": [
+      {
+       "line": "l10",
+       "word": 3,
+       "look": "boden"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Lena steht vorn neben der Leinwand mit ihrer Folie und redet.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "beamer",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "kamera",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 5,
+       "pose": "hand_offen",
+       "emotion": "freundlich"
+      }
+     ]
+    }
+   ],
+   "screen": {
+    "kind": "folie",
+    "data": {
+     "titel": "Mein Vortrag",
+     "zeilen": [
+      "Heute, 10 Uhr"
+     ],
+     "name": "Lena"
+    }
+   },
+   "kamera": [
+    [
+     -0.9,
+     0.2,
+     1.5
+    ],
+    [
+     -2.195,
+     1.828,
+     1.33
+    ],
+    1.88,
+    4.0
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l12"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Nach dem Vortrag: Lena steht wartend vor dem Schreibtisch, Viktor bleibt sitzen. Man sieht Lenas zwei Schuhe, er sieht sie nicht.",
+   "set": "buero",
+   "variant": "buero",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "neutral",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "neben",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "viktor"
+    }
+   ],
+   "kamera": [
+    [
+     -1.75,
+     -3.55,
+     1.55
+    ],
+    [
+     -0.42,
+     -0.1,
+     0.98
+    ],
+    2.4,
+    5.6
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l13",
+     "word": 0,
+     "prompt": "quiet wall clock ticking",
+     "secs": 2.4
+    }
+   ],
+   "note": "Bürouhr am Abend, kurz vor sieben: Alle sind weg.",
+   "insert": {
+    "kind": "uhr",
+    "variant": "abend",
+    "surface": "wand",
+    "data": {
+     "zeit": "18:50"
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l14"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Abends im leeren Büro: Lena gesteht es ihrem Chef, kann ihn dabei kaum ansehen.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "verlegen",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l14",
+       "word": 2,
+       "look": "viktor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Viktor versteht wirklich nicht, wovon sie redet.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "lena"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Lena kann es nicht glauben.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "geschockt",
+     "look": "viktor"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "rein",
+   "sfx": [],
+   "note": "Viktor zögert, schaut nach unten: Jetzt ist er selbst verlegen.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "rechts",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 1,
+       "look": "boden",
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 1.0,
+   "move": "ruhig",
+   "sfx": [
+    {
+     "name": "stuhl_rollt",
+     "line": "l18",
+     "word": 2,
+     "prompt": "office chair rolling back slowly on carpet, soft wheels, close",
+     "secs": 1.6
+    }
+   ],
+   "note": "EIGENES BILD, bewegt: tiefer Blick neben den Schreibtisch. Viktors Stuhl rollt zurück, unter der Anzughose kommen karierte Hausschuhe zum Vorschein. Kurz stehen lassen.",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "eigen": "hausschuhe"
+    }
+   }
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Viktor gibt es zu, erst verlegen, dann mit einem kleinen Schmunzeln.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "rechts",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "lena",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 5,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Lena lacht zum ersten Mal an diesem Tag.",
+   "set": "buero",
+   "variant": "abend",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "links",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "lacht",
+     "look": "viktor"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l21"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Beide sitzen sich am Abend gegenüber und lachen, sie mit zwei verschiedenen Schuhen, er in Hausschuhen.",
+   "set": "buero",
+   "variant": "abend",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "lacht",
+     "look": "lena"
+    },
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "gast",
+     "pose": "sitzt",
+     "emotion": "lacht",
+     "look": "viktor"
+    }
+   ],
+   "kamera": [
+    [
+     -1.75,
+     -3.55,
+     1.55
+    ],
+    [
+     -0.12,
+     0.05,
+     1.02
+    ],
+    2.3,
+    5.6
+   ]
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l22"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "EIGENES BILD: Jonas im T-Shirt mit albernem Aufdruck, er schaut verlegen. Hinter ihm schaut niemand hin. Der Versuch mit dem T-Shirt.",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "eigen": "tshirt"
+    }
+   }
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l23"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "Nächster Morgen, helles Büro: Lena steht entspannt da und schmunzelt.",
+   "set": "buero",
+   "variant": "buero",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "kamera",
+     "beats": [
+      {
+       "line": "l23",
+       "word": 5,
+       "emotion": "schmunzelt",
+       "look": "boden"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l24"
+   ],
+   "type": "insert",
+   "pause": 0.8,
+   "move": "ruhig",
+   "sfx": [],
+   "note": "EIGENES BILD: Lenas zwei verschiedene Schuhe, ihr gegenüber Viktors karierte Hausschuhe. Leiser, warmer Schluss, führt ins erste Bild zurück.",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {
+     "eigen": "schuhe_beide"
+    }
+   }
+  }
+ ]
+}
