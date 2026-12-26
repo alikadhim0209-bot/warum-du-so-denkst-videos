@@ -115,6 +115,7 @@ Alis Regel für alle Stile und Kanäle, von der Videozentrale geschickt (Volltex
 - **Logik:** Alles hat einen sichtbaren Grund, nichts passiert aus dem Nichts. Handlungen ganz zeigen, keinen Schritt auslassen, den man vermisst. Nach einem Schnitt stimmen Kleidung, Gegenstand, Hand und Tageszeit.
 - **Körper:** In Ruhe liegen Arme, Hände und Beine natürlich, nie grundlos in der Luft. Kein Arm geht durchs Gesicht oder den Körper, niemand läuft durch Gegenstände. Füße stehen fest.
 - **Hände:** Gegenstände werden wirklich angefasst und richtig benutzt, sie rutschen nicht.
+- **Stift und Schreiben:** Stift zwischen Daumen und Zeigefinger, er ruht auf dem Mittelfinger, die anderen Finger locker eingerollt, das Ende zeigt zur Schulter. Handballen auf dem Tisch, Spitze auf dem Papier. Kleine Striche aus Fingern und Handgelenk, die Hand wandert die Zeile entlang. Die Schrift erscheint genau an der Spitze im selben Tempo, die andere Hand hält das Papier, der Blick folgt, dazu das Kratzen. An der Tafel kommt die Bewegung aus Arm und Schulter.
 - **Flüssigkeiten:** Tränen, Blut und Wasser entstehen, laufen nach unten, werden langsamer und hören auf. Nie ein aufgeklebter Fleck.
 - **Gesicht:** Das Gefühl zeigt sich in Brauen, Augen, Mund, Schultern und Händen zugleich, baut sich auf und klingt ab. Neutral höchstens etwa 2 Sekunden. Unregelmäßig blinzeln, erst die Augen, dann der Kopf, dann der Körper.
 - **Mund:** passt zu jedem Wort, in Pausen zu. Nur wer spricht, bewegt ihn.
