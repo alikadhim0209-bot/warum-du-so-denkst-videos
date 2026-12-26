@@ -31,7 +31,7 @@ for (const o of N.netze) if (/^mund/.test(o.name)) { o.receiveShadow = false; o.
 const P = new Spieler(N, { tempo: .92, atem: .28, unruhe: .85, blinzeln: 3.4 }, woerter(plan, 'du'));
 // Er spricht deutlicher: Kiefer und Lippenspalt weiter, Lippenschluss bei m b p bleibt
 { const alt = P.lippen.bind(P); P.lippen = (t) => { const l = alt(t); return l ? { ...l, kiefer: min(.42, l.kiefer * 1.2), spalt: min(.7, l.spalt * 1.2) } : l; }; }
-const kopfNetze = N.netze.filter((o) => /^(kopf|augen|mund|haare|zoepfe|hoerer|buegel|mikro|tusche|kapuze)/.test(o.name)), kopfAn = (x) => kopfNetze.forEach((o) => { o.visible = x; });
+const kopfNetze = N.netze.filter((o) => /^(kopf|augen|mund|haare|zoepfe|hoerer|buegel|mikro|tusche|kapuze)/.test(o.name)), kopfAn = (x) => { kopfNetze.forEach((o) => { o.visible = x; }); window.RAUM.visible = x; };
 const WG = R.wagen(); s.add(WG); const LA = R.lampe(); s.add(LA); const GE = R.geraet(); { const b = N.knochen.LeftForeArm, h = N.knochen.LeftHand.position.clone(), d = h.clone().normalize(), up = P.hand.Left.N.clone().negate(); up.addScaledVector(d, -up.dot(d)).normalize(); const x = new THREE.Vector3().crossVectors(up, d); GE.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, up, d)); GE.position.copy(d).multiplyScalar(h.length() - .058); b.add(GE); }
 const KI = [0, 1, 2, 3, 4].map((i) => { const k = R.kiste(i, { links: i > 0, rechts: i < 4 }); k.position.set((i - 2) * .503, ENDY + .006, ENDZ); s.add(k); return k; }); const ZI = R.westenzipfel(); KI[2].add(ZI);
 const RA = R.ratte(); s.add(RA); const HS = R.headset(); s.add(HS); const LK = R.kiste(1); s.add(LK);   // leerer Karton in Gang sieben
