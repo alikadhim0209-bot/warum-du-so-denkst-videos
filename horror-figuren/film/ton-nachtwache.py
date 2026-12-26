@@ -125,10 +125,17 @@ for r in range(4):   # nasses Blinzeln der Knoepfe: genau wenn sich das Knopfaug
     for i in range(5):
         t = D('KNOEPFE') + (np.pi/2 - .3 + .55*i + 2*np.pi*r)/3.4
         if t < D('E34') - .1: n += 1; G(t, f'Knopf {i + 1} blinzelt nass', tropf(n, .62 + .03*i), (.17 if r < 1 else .085), -.12 + .06*i, 'nah', bild=r < 1)
-G('E34#3+.10', 'nasser Stoff klafft auf', K('vorhang_4', .35, 1.6, 45, 1300, aus=.6, tempo=.5), .30, 0, 'gross', bild=False)
-for i in range(5): G(f'E34#3+{.12 + .4*i:.2f}', 'Knopf rutscht durch das nasse Loch', tropf(i + 2, .5 + .04*i), .20, 0, 'nah', bild=False)
+G('E34#3+.10', 'schwerer Stoff klafft auf', K('vorhang_4', .35, 1.6, 45, 1300, aus=.6, tempo=.5), .30, 0, 'gross', bild=False)
+for i in range(5): G(f'E34#3+{.12 + .4*i:.2f}', 'Knopf rutscht durch das Knopfloch', stoff(1.2, 3500), .17, 0, 'nah', bild=False)
 G('E34#8+.2', 'Kopf kippt weg', K('vorhang_2', .8, 1.9, 45, 1100, aus=.5, tempo=.55), .24, 0, 'gross', bild=False); G('E34#8+1.2', 'Haken', K('riegel_1', .85, 1.2, 400, None, tempo=1.3), .07, 0, 'nah', bild=False)
-for i in range(6): G(f'E35+{.5 + i*1.2:.2f}', 'feuchtes Futter', tropf(i, .42), .06, .1*(-1)**i, 'nah', bild=False)
+faden = lambda i, tempo=.6: K('reissverschluss_1', [.98, 1.60, 1.1, 1.75][i % 4], [.98, 1.60, 1.1, 1.75][i % 4] + .24, 100, 3200, aus=.12, tempo=tempo)
+for i, d in enumerate((.35, 1.3, 2.4)): G(f'E35+{d}', 'Futter spannt sich', stoff(.75, 2600), .06, .1*(-1)**i, 'nah', bild=False)
+for i in range(3): G(f'E35#10+{.27 + .13*i:.2f}', 'Faden am Auge reisst', faden(i, .9), .15, .1, 'nah', bild=i == 0)
+G('E35#14+.02', 'Klappe hebt sich', stoff(.7), .15, 0, 'nah'); G('E35#14+.30', 'Naht spreizt sich', K('turm_eisen_knarrt', 1.0, 1.75, 180, 3200, aus=.3, tempo=.8), .13, 0, 'nah', bild=False)
+for i in range(4): G(f'E35#14+{.36 + .16*i:.2f}', 'Stich fuer Stich', faden(i), .13, .1*(-1)**i, 'nah', bild=False)
+for i in range(3): G(f'TASCHEN+{.32 + .12*i:.2f}', 'Naht zieht sich zu', faden(i + 1, .8), .14, .1*(-1)**i, 'nah', bild=False)
+G('TASCHEN+.66', 'Klappe faellt zu', stoff(1.1), .18, 0, 'nah')
+for i, d in enumerate((.3, 1.5, 2.7)): G(f'R13+{d}', 'Naht knarzt', faden(i), .06, .1*(-1)**i, 'nah', bild=False)
 G('D2+.22', 'Schranktuer fliegt auf', K('tuer_knallt', .45, 1.4, aus=.4), .75, 0)
 for i, d in enumerate((.42, .60, .78)): G(f'D2+{d}', 'Aermel packen zu', stoff(1.2), .20, .3*(-1)**i, bild=False)
 for i in range(4): G(f'FEST+{.1 + .33*i:.2f}', 'Aermel halten fest', stoff(1.1, 3500), .19, .25*(-1)**i, bild=False)
@@ -146,8 +153,8 @@ for t, g, q in (('E1+.02', .10, 1.), ('T10#3+.1', .12, 1.), ('D0-.1', .07, 1.), 
 # ---------------------------------------------------------------- Radke hat eigene Laute (tiefer Atem, Schlucken, feuchte Falten); die sechs Wachen fluestern nur, wenn niemand spricht
 def laut_von(t, name, von, bis, laut, pan=0., ort=None, tempo=1., lo=45, hi=2600, ein=.25, aus=.5): weichG(t, K(name, von, bis, lo, hi, ein=ein, aus=aus, tempo=tempo), laut, pan, ort)
 for t, n, v, b, g, p, o, q in (('AUGENZU+.05', 2, 0, 1.0, .10, .1, None, .9), ('GEHT+.1', 1, 0, 1.3, .08, .2, None, .85), ('FUNKSTILL+1.3', 2, 0, 1.6, .075, -.3, None, .8), ('ABSTEIG+1.0', 2, 0, 1.0, .07, .5, 'vf', .8), ('KEGEL+.9', 1, 0, 1.5, .11, .3, 'vf', .8), ('SCHULTER+.0', 2, 0, .8, .09, .1, None, .9),
-    ('HOCKE+.5', 2, 0, 1.4, .10, .2, None, .8), ('FLACH-.05', 1, 0, .6, .10, .2, None, .8), ('KLAPP+.95', 2, 0, 1.0, .20, 0, 'gross', .7), ('TASCHEN+.0', 1, 0, 1.0, .20, 0, 'gross', .7), ('KOMMT+.5', 2, 0, 1.6, .13, .1, 'vf', .75), ('SCHLUEF+1.0', 2, 0, .8, .09, .1, 'vf', .8), ('NEUER+.15', 2, 0, .9, .07, .1, None, .9)): laut_von(t, f'atem_schacht_{n}', v, b, g, p, o, q)
-for t, n, g in (('AUGENZU+.10', 1, .10), ('KNOEPFE+.05', 2, .16), ('FEST+.2', 3, .22), ('BLINZ+.05', 1, .11), ('E35-.45', 2, .20)): laut_von(t, f'schluck_tief_{n}', .9, 2.1, g, 0, 'nah', 1., 45, 1800, .15, .3)
+    ('HOCKE+.5', 2, 0, 1.4, .10, .2, None, .8), ('FLACH-.05', 1, 0, .6, .10, .2, None, .8), ('KLAPP+.95', 2, 0, 1.0, .20, 0, 'gross', .7), ('TASCHEN+.0', 1, 0, 1.0, .20, 0, 'gross', .7), ('E35-.45', 1, 0, 1.2, .14, 0, 'gross', .75), ('FEST+.2', 2, 0, 1.2, .16, 0, None, .75), ('KOMMT+.5', 2, 0, 1.6, .13, .1, 'vf', .75), ('SCHLUEF+1.0', 2, 0, .8, .09, .1, 'vf', .8), ('NEUER+.15', 2, 0, .9, .07, .1, None, .9)): laut_von(t, f'atem_schacht_{n}', v, b, g, p, o, q)
+for t, n, g in (('AUGENZU+.10', 1, .10), ('KNOEPFE+.05', 2, .16), ('BLINZ+.05', 1, .11)): laut_von(t, f'schluck_tief_{n}', .9, 2.1, g, 0, 'nah', 1., 45, 1800, .15, .3)
 for t, v, b, g, p in (('WINKT+.05', 5.6, 6.4, .035, .2), ('STREICH+.1', 2.6, 4.0, .045, -.2), ('SEGEL+.1', 7.2, 8.4, .045, -.2), ('TASCHEN+.1', 3.0, 3.8, .06, 0), ('FEST+.1', 5.4, 6.6, .06, 0), ('STEIG+.2', 2.6, 3.8, .035, 0)): laut_von(t, 'fluestern_3', v, b, g, p, None, 1., 250, 6000, .2, .4)
 # Tonis leiser Atem in den Pausen, Stuhl und Stoff bei jeder sichtbaren Bewegung
 tmp = np.zeros((N, 2)); atme(tmp, [[D(t), D(t) + .5, 'toni'] for t in ('FUNKSTILL+.35', 'SCHLUESSEL+.45', 'ETIKETT+.4', 'KNOPF+.5', 'ZEILE+.4', 'TUERZU+1.0', 'TUERZU+1.9', 'KLICK+.2', 'STREICH+.35', 'STREICH+1.2', 'SEGEL+.75', 'AUFSCH+.35', 'SCHULTER+.3', 'STUHL+.3', 'HOCKE+1.2', 'KNOEPFE+.5', 'NAHT+.15')], 'frau', .020, ordner=KD, saat=8); leg(fx, 0, tmp)
