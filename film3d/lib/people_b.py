@@ -187,6 +187,10 @@ def lena_drinnen(h, sit=False):
 # ------------------------------------------------------------------ karim
 KARIM_IN = dict({k: copy.deepcopy(cast.OUTFITS['karim'][k]) for k in ('shoes', 'trousers', 'top', 'shirt')}); KARIM_IN['top'].update(shrink=.14, sim=dict(f_pose=24, f_end=52)); KARIM_IN['top']['spec']['length'] = .080
 def karim_drinnen(h, sit=False): return _wear(h, 'drinnen', KARIM_IN, sit, k=1.05)
+# crew neck jumper without a shirt, band close to the neck (outfit 'pulli')
+KARIM_PULLI = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_T('karim'),
+   top=dict(fabric='fine', rib=.045, shrink=.13, grow=.02, over=dict(bend=.5), sim=dict(f_pose=24, f_end=54), spec=dict(length=.080, cuff=.006, ease_t=.020, ease_a=.013, neck=(.004, .55), voxel=.0095), collar=dict(height=.022, gap=.003), mat=dict(kind='knit', color=(.115, .026, .028), color2=(.17, .045, .042), tile=.026, depth=.0009, melange=.35, sheen=.35)))
+def karim_pulli(h, sit=False): return _wear(h, 'pulli', KARIM_PULLI, sit, k=1.05)
 
 # ------------------------------------------------------------------ ruth: long knitted cardigan over a light fine-knit top
 RUTH_IN = dict(shoes=cast.OUTFITS['ruth']['shoes'], trousers=_T('ruth'),
@@ -263,5 +267,5 @@ KARIM_OFF = dict(shoes=cast.OUTFITS['karim']['shoes'], trousers=_mat(_T('karim')
 def karim_buero(h, sit=False): return _wear(h, 'buero', KARIM_OFF, sit, k=1.05)
 
 OUTFITS_EXTRA = {('ruth', 'drinnen'): ruth_drinnen, ('emil', 'drinnen'): emil_drinnen, ('emil', 'strasse'): emil_strasse, ('emil', 'strasse_glatt'): emil_strasse_glatt, ('lena', 'kellnerin'): lena_kellnerin, ('lena', 'buero'): lena_buero, ('karim', 'buero'): karim_buero,
-    ('lena', 'drinnen'): lena_drinnen, ('karim', 'drinnen'): karim_drinnen}
+    ('lena', 'drinnen'): lena_drinnen, ('karim', 'drinnen'): karim_drinnen, ('karim', 'pulli'): karim_pulli}
 CAST_EXTRA = {'emil': dict(build=EMIL, look=EMIL_LOOK, default='drinnen')}
