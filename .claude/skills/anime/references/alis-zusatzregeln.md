@@ -122,7 +122,7 @@ Alis Regel für alle Stile und Kanäle, von der Videozentrale geschickt (Volltex
 - **Gesicht:** Das Gefühl zeigt sich in Brauen, Augen, Mund, Schultern und Händen zugleich, baut sich auf und klingt ab. Neutral höchstens etwa 2 Sekunden. Unregelmäßig blinzeln, erst die Augen, dann der Kopf, dann der Körper.
 - **Mund:** passt zu jedem Wort, in Pausen zu. Nur wer spricht, bewegt ihn.
 - **Alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort.
-- **Geräusche:** Was man sieht, hört man auch. Weinen und Lachen haben einen hörbaren Laut. Sounds bei ElevenLabs machen, abspeichern und wiederverwenden.
+- **Geräusche:** Was man sieht, hört man auch. Weinen und Lachen haben einen hörbaren Laut. **Nur ElevenLabs** (Ali: „Ab jetzt alle Geräusche, alle Soundtracks und alles nur mit 11 Labs. Kein anderer darf benutzt werden. Und alle müssen abgespeichert werden.“): keine Töne oder Musik von vidIQ, Mixkit, Pixabay, YouTube und keine selbst berechneten. Zuerst in der gemeinsamen Sammlung nachsehen (Repository `Claude-AI`, Ordner `zentrale/sounds`), Neues dort melden. Das geht allen älteren Anleitungen vor, die vidIQ für Töne nennen.
 - **Umgebung hören:** Regen, Sturm, Wind, Autos, Züge leise im Hintergrund, sobald sie im Bild sind. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen klingt es gedämpft.
 - **Herzrasen:** Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach wieder ruhiger. Andere Geräusche dabei leiser. Sehr wichtig für Ali.
 - **Stimme:** klingt flüssig, nicht abgehackt. Ganze Absätze am Stück aufnehmen.
