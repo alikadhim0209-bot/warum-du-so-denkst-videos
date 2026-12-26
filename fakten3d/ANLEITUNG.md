@@ -38,6 +38,7 @@ Der Film landet in `fertig/<id>.mp4`.
 - `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
 ## Feste Regeln (gelten für jedes neue Video)
+- **Zuerst `REGELN_NATUERLICH.md` lesen** (Skelett, Hände, Mimik, Mund zur Stimme, alle 3 Sekunden etwas Neues). Sie geht dieser Anleitung vor.
 - **Keine Standbilder.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar: Figur, Umgebung oder ruhige Kamerafahrt. Weich, ohne Ruckeln und Zappeln. Jedes Bild rechnen, mindestens 30 pro Sekunde, nie Bilder doppeln.
 - Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
 - **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
