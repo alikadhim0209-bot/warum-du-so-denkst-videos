@@ -36,6 +36,12 @@ Anlass: „Er hat meine Schuhe“ und „Die Besichtigung“ gingen mit diesen F
 ### Nichts Lahmes (feste Regel, Nutzer, 26.12.)
 - Das Ende ist der gruseligste Moment des Films. Eine Auflösung mit Worten, Ausweis oder Textnachricht reicht nicht, danach kommt noch ein Bild, das man nicht vergisst.
 
+### Alles detailreich, Gesichter menschlich (feste Regel, Nutzer, 26.12.)
+Anlass: glattes gelbes Auto und zu gleichmäßige Gesichter in „Wenn der Regen verstummt“.
+- **Fahrzeuge** nie als glatter Klotz: Türfugen, Griffe, Spiegel, Scheibenrahmen, durchsichtige Scheiben mit Sitzen und Lenkrad dahinter, Wischer, Grill, Lampen mit Glas, Kennzeichen, Felgen, Profil, Schmutz, Kratzer, bei Regen Tropfen und Spiegelungen.
+- **Jeder Gegenstand, der groß im Bild ist,** hat Kanten, Fugen, Schrauben, Gebrauchsspuren und ein eigenes Material. Farbflächen ohne Zeichnung gibt es nicht. Räume enthalten die Kleinteile, die dort wirklich herumliegen.
+- **Gesichter:** beide Hälften leicht verschieden, Nase mit Rücken und Flügeln, Lippen mit weicher Kante, Falten, die mit der Mimik kommen und gehen, etwas Hautzeichnung (Sommersprossen, Muttermal, Rötung, Stoppeln, Altersflecken), Brauen und Haaransatz aus Haaren statt Balken und Haube. Bei jedem anders.
+
 ## Umgebung und Requisiten: hochwertig wie im echten Leben (Nutzer, 24.12.)
 Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen und außen, Gebäude, Straßen, Möbel, Räume. **Kein Gegenstand aus nackten Kästen, Kugeln und Zylindern.** Die Figuren behalten ihren gezeichneten Stil; die Umgebung wird so detailliert und echt, dass sie daneben nicht billig wirkt.
 
