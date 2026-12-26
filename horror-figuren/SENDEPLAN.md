@@ -14,10 +14,10 @@ Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant 
 | Do 31.12. | ✅ Leuchtturm Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
 | Fr 01.01. | ✅ Leuchtturm ganz | ✅ Drei Personen | ✅ Der Fotoautomat |
 | Sa 02.01. | ✅ Station vier Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
-| So 03.01. | ✅ Station vier ganz | ✅ Grab zwölf | 🎙 Das vierte Date |
+| So 03.01. | ✅ Station vier ganz | ✅ Grab zwölf | ✅ Die Besichtigung |
 | Mo 04.01. | ✅ Mama Teil 1 | ✅ Teil 2 | ✅ Teil 3 |
-| Di 05.01. | ✅ Mama ganz | 🎙 Die Besichtigung | 🎙 Er hat meine Schuhe |
-| Mi 06.01. | 🎙 Wenn der Regen verstummt | 🎙 An beiden Türen | 🎙 Der Schacht |
+| Di 05.01. | ✅ Mama ganz | ✅ Er hat meine Schuhe | ✅ Das vierte Date |
+| Mi 06.01. | frei (vorher An beiden Türen, noch zu entscheiden) | ✅ Wenn der Regen verstummt | ✅ Der Schacht |
 | Do 07.01. | 🎙 Dein Mann teilt seinen Standort | 🎙 Menge: null | Zusammenschnitt 1 (vorhandene Kurzfilme am Stück) |
 | Fr 08.01. | 🎙 Kamera neun (nachtwache) Teil 1 | 🎙 Teil 2 | 🎙 Teil 3 |
 | Sa 09.01. | 🎙 Kamera neun (nachtwache) ganz | 🎙 Gut geruht? (sauerteig) | 🎙 Der Schatten am Zelt |
@@ -78,11 +78,11 @@ Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus
 | Reihenfolge | Film | Zweig |
 |---|---|---|
 | lang, Gruppe 1 | 🔧 Kamera neun (`nachtwache`), f8543f1 geprüft: Ton, Schnitt, Teile gut, Bilder werden ausgebessert | claude/langfilm-nachtwache |
-| kurz 1, Gruppe 1 | 🎬 Das vierte Date (`blinddate`), fertig und am 26.12. gezeigt, Commit c885ad2687fa2090da6859c48f62fae1c96b7eed, ❓ Ja zum Einplanen fehlt | claude/kurz-blinddate |
-| kurz 2, Gruppe 1 | 🎬 Die Besichtigung (`besichtigung`), neue Fassung ohne Rucken fertig und am 26.12. gezeigt, Commit 53c0b3074f01d8e68be3ca7c4bd54aa0678be18a (ccae397a nicht mehr verwenden), Ja über die Zentrale am 26.12. 12:32 (amy4cajtxmwph) für So 3.1. 22 Uhr, TikTok, Instagram, YouTube; Einplanen von der Sicherheitsprüfung gesperrt, ❓ direktes Ja im Horror-Chat fehlt; Vorschaubild bei Sekunde 57 | claude/kurz-besichtigung |
-| kurz 3, Gruppe 1 | 🎬 Er hat meine Schuhe (`unterbett`), fertig und am 26.12. gezeigt, Commit 44b1e00620baf79e5987f31f050cedd6cc35e839, ❓ Ja zum Einplanen fehlt | claude/kurz-unterbett |
-| kurz 4, Gruppe 1 | 🎬 Wenn der Regen über dir verstummt (`dachluke`), fertig und am 26.12. gezeigt, Commit c8697edac7bee1567ae37910bc25ed4db0903a46, ❓ Ja zum Einplanen fehlt | claude/kurz-dachluke |
-| kurz 5, gestartet 26.12. | 🎬 Der Schacht hinter deinem Haus (`schacht`), fertig und gezeigt, Commit 892910df1ff96b303e05134f6b16769edfe292ad, ❓ Ja zum Einplanen fehlt | claude/kurz-schacht |
+| kurz 1, Gruppe 1 | ✅ Das vierte Date (`blinddate`), eingeplant am 26.12. nach dem Ja des Nutzers: Di 5.1. 22 Uhr, id 486751156, TikTok, Instagram, YouTube, Commit c885ad2687fa2090da6859c48f62fae1c96b7eed | claude/kurz-blinddate |
+| kurz 2, Gruppe 1 | ✅ Die Besichtigung (`besichtigung`), eingeplant am 26.12. nach dem Ja des Nutzers: So 3.1. 22 Uhr, id 486750664, TikTok, Instagram, YouTube, Commit 53c0b3074f01d8e68be3ca7c4bd54aa0678be18a | claude/kurz-besichtigung |
+| kurz 3, Gruppe 1 | ✅ Er hat meine Schuhe (`unterbett`), eingeplant am 26.12. nach dem Ja des Nutzers: Di 5.1. 16 Uhr, id 486751117, TikTok, Instagram, YouTube, Commit 44b1e00620baf79e5987f31f050cedd6cc35e839 | claude/kurz-unterbett |
+| kurz 4, Gruppe 1 | ✅ Wenn der Regen über dir verstummt (`dachluke`), eingeplant am 26.12. nach dem Ja des Nutzers: Mi 6.1. 16 Uhr, id 486751205, TikTok, Instagram, YouTube, Commit c8697edac7bee1567ae37910bc25ed4db0903a46 | claude/kurz-dachluke |
+| kurz 5, gestartet 26.12. | ✅ Der Schacht hinter deinem Haus (`schacht`), eingeplant am 26.12. nach dem Ja des Nutzers: Mi 6.1. 22 Uhr, id 486751241, TikTok, Instagram, YouTube, Commit 892910df1ff96b303e05134f6b16769edfe292ad | claude/kurz-schacht |
 | kurz 6, 🔧 e939165 geprüft: Geschichte, Ton, Mund gut; sechs Stellen (Hand am Handy, blaue Splitter im Haar, Tränen, Lippenkante, zwei dunkle Bilder, „werden.“) werden ausgebessert | Dein Mann teilt seinen Standort (`standort`) | claude/kurz-standort |
 | kurz 7, 🔧 25672fc geprüft: Geschichte, Ton, Wesen gut; acht Stellen (Kopf durch Karton, Lippen, Rattenaugen, Weste hinten, blaue Schlieren, Handgelenk, Aufkleber, Lampenhand) werden ausgebessert | Menge: null (`menge`) | claude/kurz-menge |
 
