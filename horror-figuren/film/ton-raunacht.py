@@ -71,7 +71,7 @@ leg(at, a('E11', .02), norm(rand(filt(k('atem_frau'), 380, 3800)[int(.05*SR):int
 # ---- Musik: ein tiefer Ton, nur an wenigen Stellen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
 def flaeche(t0, t1, kurve, g): teppich(mus, dr, t0, t1, kurve, g*.62, 0, 0, .3, .05)
-flaeche(.05, hs, [(.05, .5), (4.7, 1), (a('E1'), .8), (e('E1'), 1.1), (hs, 0)], .013); flaeche(a('E3', 5), halt, [(a('E3', 5), 0), (w('E3', 14), 1), (a('E4'), .6), (halt - .3, .9), (halt, 0)], .013)
+flaeche(.05, hs, [(.05, .5), (4.7, 1), (a('E1'), .66), (e('E1'), .9), (hs, 0)], .013); flaeche(a('E3', 5), halt, [(a('E3', 5), 0), (w('E3', 14), 1), (a('E4'), .6), (halt - .3, .9), (halt, 0)], .013)
 flaeche(ZT['hoch'], schn(a('E7')), [(ZT['hoch'], .6), (a('E6'), .9), (a('LAUF'), 1.5), (a('E7', -.1), 1.2), (a('E7'), .2)], .015); flaeche(a('E8', 1), schn(a('HEBT', .74)), [(a('E8', 1), 0), (a('E8', 3), .8), (a('HEBT', .74), 1.1)], .013)
 flaeche(a('K0'), tu, [(a('K0'), .4), (a('E9'), .9), (tu, 1.2)], .013); flaeche(e10, a('E11'), [(e10, .5), (a('E10', 5), 1), (a('E11', -.1), 1.4), (a('E11'), 0)], .013); flaeche(a('E11', 1.2), e('SCHLUSS'), [(a('E11', 1.2), 0), (se, 1.2), (e('SCHLUSS', -.3), 1.6), (e('SCHLUSS'), 0)], .017)
 # ---- Fast Stille, wenn die Glocken schweigen: die letzte Glocke klingt aus, sonst nichts
