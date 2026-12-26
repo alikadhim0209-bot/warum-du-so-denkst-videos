@@ -292,13 +292,13 @@ def sim(name):
     for i in range(s.nr()): x=schritt(i/FPS,1/FPS,6); st.append(h.cloth_state()); se.append(x.copy())
     np.savez(f'{EX}/{name}_stoff.npz',_seil=np.stack(se).astype(np.float32),**{k:np.stack([x[k] for x in st]).astype(np.float32) for k in st[0]}); print('SIM',name,len(st),f'{time.time()-t0:.0f}s',flush=True)
 def render(name,idx,res=RES,smp=SMP,out=None):
-    s=ALL[name](); s.start(); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; C=dict(np.load(f'{EX}/{name}_stoff.npz')) if os.path.exists(f'{EX}/{name}_stoff.npz') else None; print('BAU',name,flush=True)
+    s=ALL[name](); s.start(); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; C=dict(np.load(f'{EX}/{name}_stoff.npz')) if os.path.exists(f'{EX}/{name}_stoff.npz') else None; import lebendig as LB; LB.an(s,name); print('BAU',name,flush=True)
     for i in idx:
         dst=f'{out or EX}/{name}_{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
         t=i/FPS; t0=time.time(); s.kam(t); a=s.held(t); p=np.array(a['pos'])
         if C is not None: j=min(i,len(C['_seil'])-1); s.H.h.cloth_set({k:v[j]+p for k,v in C.items() if k!='_seil'}); s.H.seil_zeigen(C['_seil'][j]+p)
-        s.H.gesicht(a,t); s.fx(t); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=t),open(dst+'.json','w')); print(f'R {name} {i} {time.time()-t0:.1f}s bau {t1-t0:.1f}',flush=True)
+        s.t_=t; s.H.gesicht(a,t); s.fx(t); LB.setze(s,name,t,a); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); json.dump(dict(R=R.tolist(),f=f/res[1],p=cp.tolist(),t=t,neu=s.H.wahl),open(dst+'.json','w')); print(f'R {name} {i} {time.time()-t0:.1f}s bau {t1-t0:.1f}',flush=True)
 if __name__=='__main__':
     m=sys.argv[1]
     if m=='sim': [sim(n) for n in sys.argv[2:]]

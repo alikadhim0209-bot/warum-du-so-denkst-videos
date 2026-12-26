@@ -16,7 +16,7 @@ a0=sun((52,0,-36),2.7,'#fff0dc'); gesichtslicht(a0,(64,0,-30),2.7); sun((-60,0,-
 kopf=H.h.rig.matrix_world@H.h.rig.pose.bones['head'].matrix@H.h.rig.data.bones['head'].matrix_local.inverted()
 for nr in NR:
     if FEIN and os.path.exists(f"{WD}/out/n{ART[0]}{nr}g.jpg"): continue
-    if ART=='ges': NA.gesicht(nr); NA.koerper(0); q=[x for x in N.GES if x[0]==nr]; rechts=nr in(5,12,18,19); W_=(-9 if rechts else 13) if nr not in(2,4,7,10,11,16,20) else 2; c=kopf@Vector((0,-.05,1.772)); g=math.radians(W_); cam(c+Vector((math.sin(g)*2.1,-math.cos(g)*2.1,-.02)),c,lens=262)
+    if ART=='ges': NA.gesicht(nr); NA.koerper(0); q=[x for x in N.GES if x[0]==nr]; rechts=nr in(5,12,18,19); W_=(-9 if rechts else 13) if nr not in(2,4,7,10,11,16,20,21,22) else 2; c=kopf@Vector((0,-.05,1.772)); g=math.radians(W_); cam(c+Vector((math.sin(g)*2.1,-math.cos(g)*2.1,-.02)),c,lens=262)
     else: NA.gesicht(0); NA.koerper(nr); c=Vector((-.055,0,1.325)); g=math.radians(-9); cam(c+Vector((math.sin(g)*3.2,-math.cos(g)*3.2,.05)),c,lens=140)
     frame(f'{WD}/out/n{ART[0]}{nr}{"g" if FEIN else ""}.jpg',dict(bg=tuple((int(('2b2140','1f3a4c','4a2430','33402c','4c3420')[nr%5][i:i+2],16)/255)**1. for i in(4,2,0)),bloom=.25,vig=.0,line=.8),1.0)
 quit_()

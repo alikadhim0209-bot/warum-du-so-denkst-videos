@@ -35,7 +35,7 @@ def falten(F,C,w,seed,n,col='#8a4636',al=.70,lang=(.9,1.8)):
     for _ in range(n):
         i=int(R.uniform(.12,.88)*len(C)); q=R.choice([-1,1]); l=w[i]*R.uniform(*lang); T=np.gradient(C,axis=0)[i]; T/=np.linalg.norm(T)+1e-9; a=C[i]+N[i]*q*w[i]*.85; b=a+N[i]*q*l+T*l*R.uniform(-.55,.55); m=(a+b)/2+T*l*R.uniform(-.15,.15); F.strich(weich([a,m,b],14),w[i]*.42*np.linspace(1,.05,14),col,al)
 def mass_w(F,w): return w
-def tief(F,P,w,seed=1,sp=(.16,.22),eckig=False,fal=9):
+def tief(F,P,w,seed=1,sp=(.16,.22),eckig=False,fal=9,**_):
     """echte alte Wunde: eingesunken, dunkler Grund, Lichtkante unten, Falten zieht die Haut mit"""
     C=pfad(P,eckig=eckig); n=len(C); f=form(n,*sp); a=w*f*zack(n,seed,9,.34); b=w*f*zack(n,seed+1,11,.34); q=lichtseite(C); falten(F,C,w*f,seed,fal); r=feld(F,C,np.full(n,w*1.),4.2)
     if r is None: return
@@ -122,3 +122,23 @@ KOE=[(1,'Tiefer Hieb','Von der Schulter bis zur Hüfte',lambda F: k_hieb(F,tief,
  (9,'Tusche-Hieb','Schwarze Striche wie im Manga',lambda F: k_hieb(F,tusche,.0100,9)),(10,'Tusche-Kreuz','Über Brust und Bauch',lambda F: k_x(F,tusche,.0092)),(11,'Tusche-Krallen','Vier Risse',lambda F: k_krallen(F,tusche,.0076)),(12,'Tusche überall','Brust, Bauch und Arme',lambda F: k_alt(F,tusche,.0088)),
  (13,'Glühender Hieb','Wie ein Sonnenstrahl',lambda F: k_hieb(F,sonne,.0062,13)),(14,'Sonnenherz','Glühende Risse aus der Brust',lambda F: k_netz(F,sonne,(.085,1.400),.0058,.19,140,(-100,-150,-60,-190,20,-125,150))),(15,'Glühende Krallen','Vier Risse',lambda F: k_krallen(F,sonne,.0054)),(16,'Glühende Haut','Risse über Brust und Arm',lambda F: ([netz(F,sonne,p,math.radians(a),l,.0058,s,0) for p,a,l,s in ((ARM(.0),240,.16,161),(ARM(.3,.02),232,.14,162),((-.196,1.480),-50,.18,163),((-.170,1.400),-78,.20,164),((-.060,1.320),-95,.17,165))])),
  (17,'Mondherz','Schwarze Risse aus der Brust',lambda F: k_netz(F,mond,(.085,1.400),.0064,.19,170,(-100,-150,-60,-190,20,-125,150))),(18,'Schwarzer Arm','Zieht sich bis zur Brust',k_schwarzarm),(19,'Mondlicht-Hieb','Leuchtet silbern',lambda F: k_hieb(F,silber,.0064,19)),(20,'Mond und Sonne','Eine Seite schwarz, eine glüht',k_beide),(99,'Gitter','',gitter)]
+# ------------------------------------------------ Alis Wahl: Gesicht 9 mit Stirnstrich, Koerper 4 mit Schwarz gemischt
+def g_wahl(F,q=1,w=.0135):
+    """Tusche: ein Strich quer ueber die ganze Stirn, einer ueber das Auge (q=1: sein linkes)"""
+    luecke(F,[(q*.166,.548),(q*.158,.505),(q*.152,.484)],w*2.4)
+    tusche(F,[(-q*.236,.570),(-q*.120,.601),(-q*.055,.604),(q*.060,.634),(q*.128,.638),(q*.232,.668)],w*1.12,23,(.10,.10))
+    tusche(F,[(q*.178,.592),(q*.163,.535),(q*.155,.498),(q*.149,.458)],w,9,(.40,.20)); tusche(F,[(q*.146,.402),(q*.132,.360),(q*.136,.315),(q*.122,.258)],w*.95,16,(.16,.50))
+def beides(F,P,w,seed=1,sp=(.12,.18),fal=9,k=3,kern=(.16,.80),**_):
+    """tiefe Wunde, die innen schwarz wird; aus dem Rand wachsen schwarze Risse"""
+    C=pfad(P); n=len(C); R=np.random.RandomState(seed*7+3); T=np.gradient(C,axis=0); v=R.choice([-1,1])
+    for j in range(k):
+        u=(j+.55+R.uniform(-.2,.2))/k; i=int(np.clip(u,.10,.90)*(n-1)); v=-v; a=math.atan2(T[i,1],T[i,0])+v*R.uniform(.75,1.25); netz(F,mond,C[i],a,w*R.uniform(6.5,10.5),w*.50,seed*31+j*5,1,2,.55,.02)
+    tief(F,P,w,seed,sp,fal=fal); a,b=[int(x*(n-1)) for x in kern]; mond(F,C[a:b:18],w*.50,seed+5,(.22,.30))
+def k_wahl(F,art1,art2,w=.0092,arm=True):
+    """alle Wunden aus Nummer 4, ein Teil davon in der zweiten Art"""
+    W=[([(.196,1.478),(.120,1.425),(.030,1.335),(-.050,1.262),(-.146,1.142)],1.,4,(.12,.18),1,dict(fal=24,k=6)),([(-.180,1.425),(-.130,1.408),(-.078,1.420)],.75,41,(.2,.3),0,{}),([(-.150,1.352),(-.112,1.330),(-.080,1.296)],.7,42,(.2,.3),1,dict(k=2)),([(.190,1.398),(.140,1.376),(.082,1.392)],.7,43,(.2,.3),0,{}),([(-.150,1.262),(-.122,1.288),(-.084,1.300)],.6,44,(.2,.3),0,{}),([(.150,1.330),(.140,1.290),(.146,1.250)],.65,45,(.2,.3),1,dict(k=2)),([(.012,1.236),(.030,1.200),(.022,1.160)],.65,46,(.2,.3),0,{})]
+    for P,g,sd,sp,zwei_,x in W: (art2 if zwei_ else art1)(F,P,w*g,sd,sp,**({'fal':9,**x}))
+    if arm:
+        for i,u in enumerate((.16,.44,.72)): t=(.05,-.05,.07)[i]; (art2 if i!=1 else art1)(F,[ARM(u+t,-.045),ARM(u+t*.2,.0),ARM(u-t,.045)],w*.80*(1,.8,1)[i],70+i,(.18,.25),fal=9,k=2)
+GES+=[(21,'Deine 9','Stirn und linkes Auge',lambda F: g_wahl(F,1),()),(22,'Deine 9','Stirn und anderes Auge',lambda F: g_wahl(F,-1),())]
+KOE+=[(21,'Schwarz aus den Wunden','Risse wachsen heraus',lambda F: k_wahl(F,tief,beides)),(22,'Halb Wunde, halb Tusche','Schwarze Striche dazwischen',lambda F: k_wahl(F,tief,lambda F,P,w,sd,sp,**k: tusche(F,P,w*1.12,sd,sp))),(23,'Wunden und schwarzer Arm','Arm und Schulter schwarz',lambda F: (k_schwarzarm(F),k_wahl(F,tief,tief,arm=False)))]

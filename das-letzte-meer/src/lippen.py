@@ -41,6 +41,7 @@ def ausrichten(txt,datei,a,b,tempo):
     ev=[e for e in ev if e[1].strip()]; T=[float(f(t)) for t,_ in ev]+[float(i1/SR/tempo)]; return [(round(T[k],3),round(T[k+1],3),ev[k][1]) for k in range(len(ev))]
 if __name__=='__main__':
     S={'F2':[('Dann hol ich es mir zurück.','held2.mp3',.03,.05,1.56,1.12)],
+       'F4':[('Mond!','held2.mp3',.26,2.10,2.88,1.)],'F7':[('Sonne!','held2.mp3',.62,3.35,4.08,.98)],
        'F9':[('Mond und Sonne.','held2.mp3',.06,4.72,6.42,1.16),('Finsternis!','held2.mp3',1.55-.06,6.86,7.92,1.)],
        'F11':[('Das war erst der Anfang.','held2.mp3',2.15,8.52,9.80,.97)],
        'F1':[('Das Meer','monster.mp3',.10,.15,1.36,1.22),('gehört','monster.mp3',.10+1.21/1.22-.02,1.66,2.42,1.22),('mir!','monster.mp3',1.42,2.86,3.40,1.05)]}
@@ -48,4 +49,9 @@ if __name__=='__main__':
     for k,L in S.items():
         O[k]=[]
         for txt,d,t,a,b,te in L: z=ausrichten(txt,d,a,b,te); O[k]+=[(round(t+u,3),round(t+v,3),l) for u,v,l in z]; print(k,txt,' '.join(f'{l}:{t+u:.2f}-{t+v:.2f}' for u,v,l in z))
-    json.dump(O,open(WD+'/lippen.json','w'),ensure_ascii=False)
+    # Kraftschrei beim Feuerrad (F6): Mund offen, solange er laut ist
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'{WD}/sounds/held_kraft.mp3','-ac','1','-ar',str(SR),'-c:a','pcm_f32le','/dev/shm/lip.wav'],check=True); x=np.abs(wavfile.read('/dev/shm/lip.wav')[1]); x=x[max(0,np.argmax(x>x.max()*.02)-80):]; e=np.convolve(x,np.ones(640)/640,'same'); I=np.where(e>e.max()*.16)[0]/SR/.94; O['F6']=[]; u=v=I[0]
+    for t in list(I[1:])+[99.]:
+        if t-v>.05: O['F6']+=[(round(.30+u,3),round(.30+v,3),'a')]*(v-u>.04); u=t
+        v=t
+    print('F6',O['F6']); json.dump(O,open(WD+'/lippen.json','w'),ensure_ascii=False)

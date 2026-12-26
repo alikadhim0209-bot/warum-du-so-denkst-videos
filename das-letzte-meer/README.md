@@ -1,6 +1,6 @@
 # Das letzte Meer
 
-Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Kleidung, Waffe, Ungeheuer, Welt, Himmel, Ton und Musik sind eigene Arbeit; keine KI-Videogeneratoren.
+Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Kleidung, Waffe, Ungeheuer, Welt und Himmel sind eigene Arbeit; keine KI-Videogeneratoren. Stimmen und Geräusche kommen von ElevenLabs (`stimme/`, `geraeusche/`).
 
 - `das-letzte-meer-teaser.mp4` – Teaser, 9:16, 1080 × 1920, 24 Bilder/s
 - `poster.jpg` – Titelbild
@@ -56,7 +56,7 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 
 1. `kf.sh sim "F1 F2 … F11"` – Kleidung und Kette berechnen
 2. `kf.sh test "F1:0,20 F4:41" bogen` – kleine Probebilder als Bogen
-3. `kampf_alles.sh 0`, dann `kampf_alles.sh 1` – alle Bilder rendern und den Look rechnen
+3. `kampf_alles.sh` – alle Bilder rendern und den Look rechnen; `kampf_rest.sh` holt nur fehlende Bilder nach
 4. `ton_kampf.py`, `kampf_schnitt.py teil 0 1`, `kampf_schnitt.py film`
 
 `kampf_lib.py` enthält Bewegungen, Monster und Effekte, `kampf_film.py` die elf Einstellungen, `kampf_post.py` den Bildlook. Die Stimmen kommen von ElevenLabs, alles andere ist selbst gebaut.
@@ -77,3 +77,9 @@ Blender 4.5 als Python-Modul (`bpy`), dazu numpy, opencv, scipy, Pillow, OpenEXR
 `web_export.py` schreibt Figur und Welt für `web/`.
 
 Schriften: Anton und Cinzel (SIL Open Font License).
+
+## Narben-Wahl und Ton (Runde 7)
+
+- Gesicht 21: ein Tusche-Strich über die ganze Stirn, einer über das linke Auge. Körper 21 (A, Risse wachsen aus den Wunden) oder 22 (B, Wunden und Striche); eingestellt in `narben_wahl.json`.
+- `src/lebendig.py` setzt Lippen, Blinzeln, Blick und Kiefer schon beim Rendern. `src/gesicht_nach.py` rechnet bei älteren Bildern nur den Ausschnitt um Kopf und Narben nach.
+- `src/klang.py` legt die ElevenLabs-Geräusche aus `geraeusche/` auf den Kampf, `src/ton_kampf.py` mischt sie mit den Stimmen auf −14 LUFS. Errechnete Musik ist aus (`MUSIK=1` schaltet sie zum Vergleich ein).
