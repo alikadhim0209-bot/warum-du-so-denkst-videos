@@ -193,7 +193,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
     for s in e['shots']:
         if s['type'] == 'insert' or not s.get('actors') or (only and s['id'] not in only): continue
         P = json.load(open(f'{W}/plates/{key_of(s)}.json')); od = out or f"{W}/{e['slug']}/{s['id']}"; os.makedirs(od, exist_ok=True); f0, f1 = frames(e, s); N = f1-f0
-        st = 6 if s['type'] == 'totale' else step; todo = [N//2-N//2 % 2] if fr == 'mid' else fr if fr is not None else list(range(0, N+st, st)); 
+        st = s.get('schritt') or (6 if s['type'] == 'totale' else step); todo = [N//2-N//2 % 2] if fr == 'mid' else fr if fr is not None else list(range(0, N+st, st)); 
         if fr is None and not FORCE: todo = [f for f in todo if not os.path.exists(f'{od}/{f:04d}.png')]
         if not todo: continue
         t = time.time(); common.reset(); sc = bpy.context.scene; sc.render.fps = FPS; H = {}; M = {k: tuple(v) for k, v in P['marks'].items()}
