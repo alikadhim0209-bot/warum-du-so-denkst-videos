@@ -16,7 +16,12 @@ Zeilen in Skript-Reihenfolge, getrennt durch ` [pause]` + Zeilenumbruch. Eine Fo
 **Auf vorhandene Bilder legen** (Bildzeiten bleiben, Mund wird neu berechnet):
 `python3 engine/elevenlabs_stimme.py <folge> audio/elevenlabs/stimmen/<folge>`
 
-**Geräusche aktivieren** (nach `audio/sfx.py`, überschreibt die gleichnamigen erzeugten Klänge in `audio/sfx/`):
+**Neue Folgen: nur ElevenLabs** (Regel von Ali, 26.12.). `engine/mix.py` nimmt ab Folge 5 nur `audio/sfx_el/` und `audio/musik_el/` und bricht ab, wenn etwas fehlt.
+- `musik/<stimmung>.mp3` anlegen (Name wie in `k.mood(…)`), Klangteppiche bis 30 Sekunden, nahtlos wiederholbar.
+- Dauerklänge heißen `d_…` (`d_regen`, `d_auto`, `d_herzschlag`, `d_herzrasen`) und bleiben in voller Länge.
+- Ohne ElevenLabs-Fassung und deshalb für neue Folgen gesperrt: aww bass_drop bigthud boing brake bubbles click ding drum fail freeze glass horn magic plopp pop punch quack shiver slide_down slide_up snow spark streng suspense_hit tada tick tock unfreeze whistle whoosh zip, dazu alle bisherigen Musikstimmungen. Vor Folge 5 aus der Sammlung holen oder neu machen.
+
+**Geräusche aktivieren** (für Folge 1 bis 4 nach `audio/sfx.py`, überschreibt die gleichnamigen erzeugten Klänge in `audio/sfx/`):
 `python3 engine/elevenlabs_geraeusche.py audio/elevenlabs/geraeusche`
 
 Geräusche: Modell eleven_text_to_sound_v3, 8 Credits je Take. Kurz und laut beschreiben („Loud …, one short …“),

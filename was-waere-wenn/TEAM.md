@@ -44,4 +44,4 @@ Standbilder: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -` darf
 - Geräusche: `uebergabe/<ep..>/events_<teil>.json`
 - Meldung mit send_message an die Leitung, und am Ende eine an den Hauptchat: Kapitel, Bildzahl, was offen ist.
 
-Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein Pull Request. Nichts veröffentlichen. ElevenLabs benutzt nur die Leitung; jeder Aufruf genau einmal.
+Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein Pull Request. Nichts veröffentlichen. ElevenLabs benutzt nur die Leitung; jeder Aufruf genau einmal. Alle Geräusche und Musik nur von ElevenLabs, jeder neue Klang wird gespeichert (`NATUERLICH.md`, Punkt 17).

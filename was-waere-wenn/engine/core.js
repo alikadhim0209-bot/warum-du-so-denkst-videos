@@ -116,6 +116,8 @@ class K {
   blur(px) { if (this.rec) this.rec.blur = px; }
   tint(c, amb) { if (this.rec) { this.rec.tint = c; this.rec.amb = amb; } }
   sfx(name, t = 0, vol = 1, o = {}) { if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
+  raum(name, vol = .3, o = {}) { const t = o.t || 0; this.sfx(name, t, vol, { ...o, dauer: (o.bis ?? this.d) - t }); }  // Dauerklang (Regen, Strasse, Raum); laeuft ueber Schnitte durch, solange der naechste Shot ihn auch hat
+  herz(vol = 1, o = {}) { this.raum('d_herzrasen', vol, { vorn: true, ...o }); }  // Herzrasen im Vordergrund, alles andere wird leiser
   flash(t0, dur = .25, c = '#ffffff', a = .85) { if (this.rec) this.rec.flash.push([t0, dur, c, a]); }
   trans(kind, dur) { if (this.rec) this.rec.trans = [kind, dur || .3]; }
   mood(name) { if (this.rec) this.rec.mood = name; }

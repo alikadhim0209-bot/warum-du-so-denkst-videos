@@ -3,4 +3,6 @@ build/
 __pycache__/
 vorschau/*.mp4
 audio/sfx/
+audio/sfx_el/
 audio/musik/
+audio/musik_el/
