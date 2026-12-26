@@ -62,9 +62,13 @@ for t in (.35, 1.15, 1.9, 2.75, 3.3): tr(se(t), tro[int(t*10) % len(tro)], .065,
 leg(at, se(.55), rand(atf[int(1.45*SR):int(2.5*SR)], .15, .4), .055); leg(at, se(2.1), rand(atf[int(3.15*SR):int(4.3*SR)], .1, .4), .07)
 leg(fx, se(1.1), norm(filt(st('stoff', .85, 1.6, .15, .3), 250, 4200)), .035); leg(fx, se(2.55), rand(kn[:int(.7*SR)], .12, .3), .035, -.2)
 tr(se(3.95), rand(kn[:int(.95*SR)], .004, .4), .20, 'Seil strafft sich', -.15, .72); tr(se(3.97), norm(filt(st('stoff', 1.5, 2.0, .004, .25), 180, 3000)), .16, 'x', pruef=False); tr(se(3.96), norm(filt(st('schlag_tief', 0, 2.2, .001, 1.7), 30, 420)), .30, 'x', pruef=False); leg(at, se(4.0), rand(atf[int(.05*SR):int(.62*SR)], .01, .12), .17)
-# Handy schlaegt auf den Steg, huepft einmal nach; hinten faellt Schweres ins Wasser
-for q_, g_ in ((.385, .30), (.585, .12)): tr(se(3.95 + q_), norm(filt(st('schritt_holz_3', max(0, anschlag(k('schritt_holz_3')) - .01), anschlag(k('schritt_holz_3')) + .2, .002, .1), 200, 5200)), g_, 'Handy faellt auf den Steg' if g_ > .2 else 'x', 0, 1.5, pruef=g_ > .2)
-leg(fx, se(4.40), rand(norm(filt(k('station4_wasser_schiesst'), 60, 1800))[int(.33*SR):int(1.4*SR)]*np.linspace(1, .1, int(1.4*SR) - int(.33*SR)), .01, .3), .16)
+# Beide schlagen ins Wasser (Koerper, dann Wasserschwall und Welle), Spritzer prasseln herunter; danach schlaegt das Handy auf den Steg und huepft einmal nach
+pl = [norm(filt(k(n_)[max(0, int((anschlag(k(n_)) - .01)*SR)):], 45, h_)) for n_, h_ in (('station4_wasser_schiesst', 3600), ('wasser_schiesst_1', 4200))]; we_ = norm(filt(st('turm_welle', .55, 3.2, .01, 1.2), 70, 2600))
+for i, t in enumerate(ZT['platsch']):
+    x = pl[i][:int(1.5*SR)]; leg(fx, t - .01, rand(x*np.interp(np.arange(len(x))/SR, [0, .25, .7, 1.5], [1, .8, .35, .08]), .003, .4), (.62, .50)[i], (-.2, -.1)[i]); EV.append([round(t, 3), 'Platsch']); tr(t, norm(filt(st('koerper_faellt_2', 0, .8, .002, .4), 35, 500)), (.42, .32)[i], 'x', -.15, (.75, .9)[i], pruef=False)
+leg(fx, ZT['platsch'][0] - .02, we_, .30, -.15)
+for j in range(16): tr(ZT['platsch'][1] + .42 + .055*j + .02*(j*7 % 3), tro[(j*5) % len(tro)], .085*(1 - .045*j), 'x', .3*(j % 3 - 1), .6 + .12*(j*3 % 5), pruef=False)
+for q_, g_ in ((0, .42), (.17, .16)): tr(ZT['handy'] + q_, norm(filt(st('schritt_holz_3', max(0, anschlag(k('schritt_holz_3')) - .01), anschlag(k('schritt_holz_3')) + .2, .002, .1), 200, 5200)), g_, 'Handy faellt auf den Steg' if g_ > .2 else 'x', 0, 1.5, pruef=g_ > .2)
 # ---- Musik: ein tiefer Ton, nur an vier Stellen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
 def flaeche(t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(dr, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .05), g)
@@ -98,10 +102,10 @@ def schreck(t, namen, laut, kraft, huelle):
     z = np.zeros((N, 2)); schlag(z, t, [k(n) for n in namen], laut); z *= kraft*np.interp(SQ, [t + q for q, _ in huelle], [q for _, q in huelle])[:, None]; sch[:] += z; EV.append([round(t, 3), 'Schreck'])
 schreck(TS[0], ['schreck_schlag_1', 'geigen_reissen_1', 'knochen_brechen_1', 'schrei_verzerrt_2'], [.9, 1.2, 1.1, 1.2], 1.15, [(0, 1), (.55, 1), (1.15, .10), (1.6, 0)])
 schreck(TS[1], ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2'], [.7, 1.2, 1.1, 1.1], 1.08, [(0, 1), (.9, 1), (1.65, .12), (2.4, 0)])
-schreck(TS[2], ['schreck_schlag_1', 'schrei_verzerrt_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'geigen_reissen_2', 'knochen_brechen_1'], [1, 1.2, 1.1, 1.2, 1.1, 1.2], 1.2, [(0, 1), (.75, 1), (1.45, .45), (1.52, .22), (3.0, 0)])
+schreck(TS[2], ['schreck_schlag_1', 'schrei_verzerrt_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'geigen_reissen_2', 'knochen_brechen_1'], [1, 1.2, 1.1, 1.2, 1.1, 1.2], 1.2, [(0, 1), (.42, 1), (.60, .50), (1.15, .30), (1.5, .16), (3.0, 0)])
 for t, v in zip(TS, VOR):
     ruhe(mus, t, v, .06); ruhe(fx, t, v, .15, .22)
-for z in (mus, fx): z *= np.interp(SQ, [TS[2] + 1.5, TS[2] + 1.55], [1, .9])[:, None]
+for z in (mus, fx): z *= np.interp(SQ, [ZT['ende'] - .02, ZT['ende'] + .05], [1, .9])[:, None]
 leg(at, TS[1] - 1.0, rand(atf[int(3.15*SR):int(3.95*SR)], .1, .2), .055)
 # ---- Stille: gar nichts
 i0, i1 = int(stille[0]*SR), int(stille[1]*SR); o = int(.08*SR); g = np.ones(N); g[i0:i1] = 0; g[i0 - o:i0] = np.linspace(1, 0, o); g[i1:i1 + o] = np.linspace(0, 1, o)

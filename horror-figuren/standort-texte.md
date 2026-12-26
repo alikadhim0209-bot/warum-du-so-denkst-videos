@@ -49,4 +49,9 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 76.2 s: Die Kommissarin leuchtet hoch und weicht zurück
 - 78.9 s: Holger steht hinter ihr, das Handy leuchtet in seinem Bauch
 - 85.7 s: Er wollte nur gefunden werden
-- 87.5 s: Blauer Punkt in Schwarz, Frage: Ab wann wusstest du es?
+- 88.5 s: Karins Blick sinkt auf ihr Handgelenk: dieselbe Leine, ihr Knoten, das andere Ende in Holgers Faust
+- 91.8 s: Das Seil strafft sich
+- 92.5 s: Holger kippt rückwärts vom Steg und reißt Karin am Seil mit
+- 93.0 s: Beide schlagen ins schwarze Wasser, Fontäne und Wellenringe
+- 93.6 s: Ihr Handy schlägt auf den Steg, der Punkt wandert zurück in die Seemitte
+- 94.5 s: Blauer Punkt in Schwarz, Frage: Ab wann wusstest du es? (Ende 97.0 s)
