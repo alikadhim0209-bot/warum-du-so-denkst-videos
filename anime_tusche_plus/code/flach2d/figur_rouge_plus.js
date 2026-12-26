@@ -164,23 +164,28 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
     T.linie([[-24, -64], [20, -68], [72, -69]].map(fp), 2.4, C.schuh.l, { ref: sc, a: 0.8, e: 0.8 });
   }
 
-  // ---------- Rock: lang bis über die Knöchel, eine ruhige Form. Sie folgt beiden Beinen (auch beim Gehen und Sitzen). ----------
+  // ---------- Rock: lang bis über die Knöchel, eine ruhige Form. Sie folgt beiden Beinen (auch beim Gehen).
+  // Im Sitzen (beide Oberschenkel zeigen zur Kamera) liegt ein SCHOSS als zweite Form davor: von der Hüfte bis über die Knie, mit eigener Kontur.
+  // Der Rock fällt dann erst ab den Knien und liegt im Schatten des Schoßes.
   const R0 = 58, RK = 59, RS = 62;                                    // halbe Rockbreite je Bein an Hüfte, Knie, Saum
   function rock() {
     const B = {}, polys = [], wd = Z.wind * 9;
+    const kz = (X) => { const h = W['oberschenkel_' + X].p, k = W['unterschenkel_' + X].p; return klemme((0.8 - Math.hypot(k[0] - h[0], k[1] - h[1]) / MASSE.oberschenkel) / 0.4); };
+    const sz = weich(Math.min(kz('L'), kz('R'))), RKs = RK + 9 * sz;                                     // sz = 1: sie sitzt
     for (const X of ['R', 'L']) {
       const h = W['oberschenkel_' + X].p, k0 = W['unterschenkel_' + X].p, f = W['fuss_' + X].p;
       const lb = (f[0] - h[0]) ** 2 + (f[1] - h[1]) ** 2 || 1, tp = klemme(((k0[0] - h[0]) * (f[0] - h[0]) + (k0[1] - h[1]) * (f[1] - h[1])) / lb);
-      const k = mi(k0, mi(h, f, tp), 0.7);                                                             // der Stoff fällt ruhig: das Knie drückt ihn nur wenig heraus
+      const k = mi(mi(k0, mi(h, f, tp), 0.7), k0, sz);                                                 // im Stand fällt der Stoff ruhig (das Knie drückt ihn nur wenig heraus), im Sitzen liegt er auf dem Knie
       const lu = Math.hypot(f[0] - k[0], f[1] - k[1]) || 1, d = [(f[0] - k[0]) / lu, (f[1] - k[1]) / lu], n = [-d[1], d[0]], sl = Math.max(20, lu - 44);
       const hm = [k[0] + d[0] * sl + wd, k[1] + d[1] * sl], e = [hm[0] - d[0] * Math.min(sl, RS), hm[1] - d[1] * Math.min(sl, RS)];
       polys.push(kapsel(h, k, R0, RK), kapsel(k, e, RK, RS), [[e[0] + n[0] * RS, e[1] + n[1] * RS], [hm[0] + n[0] * (RS + 3), hm[1] + n[1] * (RS + 3)], [hm[0] - n[0] * (RS + 3), hm[1] - n[1] * (RS + 3)], [e[0] - n[0] * RS, e[1] - n[1] * RS]]);
-      B[X] = { h, k, e, hm, d, n, k0, kurz: Math.hypot(k0[0] - h[0], k0[1] - h[1]) / MASSE.oberschenkel };
+      B[X] = { h, k, e, hm, d, n };
     }
     for (const t of [0, 0.25, 0.5, 0.75, 1]) polys.push(kapsel(mi(B.R.h, B.R.k, t), mi(B.L.h, B.L.k, t), R0 + (RK - R0) * t, R0 + (RK - R0) * t));   // Stoff zwischen den Beinen
     for (const t of [0.25, 0.5, 0.75, 1]) polys.push(kapsel(mi(B.R.k, B.R.e, t), mi(B.L.k, B.L.e, t), RK + (RS - RK) * t, RK + (RS - RK) * t));
     if (Math.hypot(B.L.hm[0] - B.R.hm[0], B.L.hm[1] - B.R.hm[1]) > 6) polys.push([B.R.e, B.L.e, B.L.hm, B.R.hm]);
-    const r = T.form(polys, C.rock, { d: 15, schraff: false });
+    const CA = sz > 0.02 ? { ...C.rock, h: mixHex(C.rock.h, C.rock.s, 0.5 * sz) } : C.rock;             // im Sitzen: der hängende Teil ist dunkler
+    const r = T.form(polys, CA, { d: 15, schraff: false });
     const ml = (t) => mi(mi(B.R.h, B.R.k, t), mi(B.L.h, B.L.k, t), 0.5), mu = (t) => mi(mi(B.R.k, B.R.hm, t), mi(B.L.k, B.L.hm, t), 0.5);
     T.falte(r, [ml(0.35), ml(0.8), mu(0.3), mu(0.92)], 11, C.rock);                                     // Mittelfalte
     for (const X of ['R', 'L']) {
@@ -188,10 +193,23 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
       T.falte(r, [q(mi(b.h, b.k, 0.55), -s * 30), q(b.k, -s * 32), q(mi(b.k, b.hm, 0.5), -s * 36), q(mi(b.k, b.hm, 0.95), -s * 40)], 9, C.rock);
       T.falte(r, [q(mi(b.k, b.hm, 0.35), -s * 4), q(mi(b.k, b.hm, 0.7), -s * 8), q(mi(b.k, b.hm, 0.98), -s * 6)], 7, C.rock);
     }
-    for (const X of ['R', 'L']) { const b = B[X], st = klemme((0.8 - b.kurz) / 0.4); if (st > 0.05) T.falte(r, [[-44, 4], [-30, -28], [0, -40], [30, -28], [44, 4]].map(([u, v]) => [b.k0[0] + u, b.k0[1] + v]), 4 + 6 * st, C.rock); }   // Sitzen: runde Knie unter dem Stoff
     const sa = (b, w) => [b.hm[0] + b.n[0] * w - b.d[0] * 14, b.hm[1] + b.n[1] * w - b.d[1] * 14];
     T.linie([sa(B.R, -RS - 2), sa(B.R, 0), mi(sa(B.R, 0), sa(B.L, 0), 0.5), sa(B.L, 0), sa(B.L, RS + 2)], 2.6, C.rock.l, { ref: r, a: 0.8, e: 0.8 });   // Saumnaht
-    if (!GEGEN) { const b = B.R, q = (p, w) => [p[0] + b.n[0] * w, p[1] + b.n[1] * w]; T.linie([q(mi(b.h, b.k, 0.5), -34), q(b.k, -35), q(mi(b.k, b.hm, 0.6), -38)], 5, C.rock.g, { ref: r, alpha: 0.5 }); }
+    if (!GEGEN) { const b = B.R, q = (p, w) => [p[0] + b.n[0] * w, p[1] + b.n[1] * w]; T.linie([q(mi(b.h, b.k, 0.5), -34), q(b.k, -35), q(mi(b.k, b.hm, 0.6), -38)], 5, mixHex(CA.h, C.rock.g, 0.5), { ref: r }); }   // Glanz als Mischton, NIE mit alpha (durchsichtige Striche malt der Zeichner über alles, was davor liegt)
+    if (sz <= 0.02) return;
+    // ---- Schoß: Oberschenkel auf dem Sitz, runde Knie vorn, der Stoff sackt zwischen den Knien leicht durch
+    const pb = [], rm = (t) => (R0 + (RKs - R0) * t) * (1 - 0.3 * sz * klemme((t - 0.5) / 0.5));
+    for (const X of ['R', 'L']) pb.push(kapsel(B[X].h, B[X].k, R0, RKs));
+    for (const t of [0, 0.25, 0.5, 0.75, 1]) pb.push(kapsel(mi(B.R.h, B.R.k, t), mi(B.L.h, B.L.k, t), rm(t), rm(t)));
+    T.wurf(r, pb, C.rock.s, 5 * sz, -20 * sz);                                                         // Schatten des Schoßes auf dem hängenden Rock
+    const rb = T.form(pb, C.rock, { d: 13 * sz, kontur: 7 * klemme(sz * 1.6), schraff: false });
+    T.falte(rb, [ml(0.15), ml(0.6), [ml(1)[0], ml(1)[1] - RKs * 0.45]], 13 * sz, C.rock);              // Mulde zwischen den Oberschenkeln
+    for (const X of ['R', 'L']) {
+      const s = X === 'L' ? 1 : -1, b = B[X];
+      T.falte(rb, [[b.h[0] + s * 40, b.h[1] - 4], mi([b.h[0] + s * 40, b.h[1]], [b.k[0] + s * 46, b.k[1]], 0.6), [b.k[0] + s * 44, b.k[1] - 30]], 7 * sz, C.rock);   // Falte außen am Oberschenkel
+      T.linie([[b.k[0] - 34, b.k[1] - 44], [b.k[0], b.k[1] - 52], [b.k[0] + 34, b.k[1] - 44]], 3, C.rock.l, { ref: rb, a: 0.5, e: 0.5 });                              // Knie rundet sich
+      if (!GEGEN) T.linie([[b.k[0] - 30, b.k[1] + 26], [b.k[0] - 8, b.k[1] + 34], [b.k[0] + 16, b.k[1] + 30]], 5, mixHex(C.rock.h, C.rock.g, 0.5), { ref: rb });       // Glanz oben auf dem Knie
+    }
   }
 
   // ---------- Hals, Bluse mit Bauch, Kragen ----------
@@ -293,7 +311,7 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
       [-112, -342, 1], [-86, -304], [-58, -352, 1], [-30, -310], [-2, -358, 1], [28, -312], [56, -350, 1], [86, -304], [112, -340, 1], ...re.reverse()];
     const r = T.form([kurve(um, true, 3).map((p) => hg(p))], C.haar, { kontur: 6.5, d: 13 });
     for (const u0 of [-0.78, -0.5, -0.2, 0.12, 0.44, 0.76]) T.linie([120, 40, -40, -120, -200, -285].map((v) => hg([u0 * hb(v) + 9 * Math.sin((168 - v) / 15.5 + u0 * 3), v])), 3.2, C.haar.l, { ref: r });
-    if (!GEGEN) for (const s of [-1, 1]) T.linie([-20, -90, -160].map((v) => hg([s * (hb(v) - 30 + welle(v, s > 0 ? 0.9 : 0)), v])), 6, C.haar.g, { ref: r, alpha: 0.7 });
+    if (!GEGEN) for (const s of [-1, 1]) T.linie([-20, -90, -160].map((v) => hg([s * (hb(v) - 30 + welle(v, s > 0 ? 0.9 : 0)), v])), 6, mixHex(C.haar.h, C.haar.g, 0.7), { ref: r });   // Glanz als Mischton, ohne alpha (sonst übermalt er die Kontur der Ärmel davor)
   }
   const gf = (c) => mixHex(C.haut.h, c, Math.round(klemme(Z.gesicht) * 8) / 8);                         // Gesichtslinien blenden mit zustand.gesicht ein
   function gesichtZeichnen(r) {
@@ -343,11 +361,16 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
   function bluete(fall) {
     const k = klemme(Z.bluete), p0 = blueteOrt(), rr = 58;
     if (!fall) { hibiskus(T, ([u, v]) => { const q = dreh([u, v], kw - 0.25); return [p0[0] + q[0], p0[1] + q[1]]; }, rr, C.bluete, C.gold); return; }
+    const quer = zuF([1, 0]), ho = zuF([0, 1]), pr = (p) => p[0] * quer[0] + p[1] * quer[1], hh = (p) => p[0] * ho[0] + p[1] * ho[1];   // waagrecht und senkrecht in der Welt
     let ziel;
-    if (Array.isArray(Z.blueteZiel)) { const q = zuFig(Z.blueteZiel), h = zuF([0, 1]); ziel = [q[0] + h[0] * 16, q[1] + h[1] * 16]; }
+    if (Array.isArray(Z.blueteZiel)) { const q = zuFig(Z.blueteZiel); ziel = [q[0] + ho[0] * 16, q[1] + ho[1] * 16]; }
     else { const u = zuF([0.12, -1]); ziel = [p0[0] + u[0] * Z.blueteFall, p0[1] + u[1] * Z.blueteFall]; }
-    const los = weich(k / 0.14), e = klemme((k - 0.06) / 0.94) ** 1.7, quer = zuF([1, 0]), ho = zuF([0, 1]);
-    const sw = Math.sin(e * 9.4) * 46 * (1 - e) * los, c = [p0[0] + (ziel[0] - p0[0]) * e + quer[0] * sw + ho[0] * 14 * Math.sin(k * 3.14) * (1 - e), p0[1] + (ziel[1] - p0[1]) * e + quer[1] * sw + ho[1] * 14 * Math.sin(k * 3.14) * (1 - e)];
+    // Weg als BOGEN: erst vom Kopf weg nach außen (über den Rand der Haare hinaus), dann nach unten. So fällt sie nie über das Gesicht (auch im Liegen nicht).
+    const mk = P([0, 116]), so = pr(p0) - pr(mk) >= 0 ? 1 : -1, rand = Math.abs(quer[0]) * 128 + Math.abs(quer[1]) * 168;             // Kopfmitte, Seite der Blüte, halbe Kopfbreite mit Haar
+    const raus = so * Math.max(40, rand + rr * 0.8 - so * (pr(p0) - pr(mk))), gx = pr(ziel) - pr(p0), gy = hh(ziel) - hh(p0);
+    const los = weich(k / 0.14), u = weich(k / 0.36), e = klemme((k - 0.2) / 0.8) ** 1.8;
+    const sw = Math.sin(e * 9.4) * 40 * (1 - e) * weich(e / 0.3), dx = raus * u + (gx - raus) * weich((k - 0.3) / 0.7) + sw, dy = gy * e + 16 * Math.sin(Math.PI * u) * (1 - e);
+    const c = [p0[0] + quer[0] * dx + ho[0] * dy, p0[1] + quer[1] * dx + ho[1] * dy];
     const w = kw - 0.25 + los * (0.5 * Math.sin(e * 9.4 + 0.8) + 1.3 * e), fl = 1 - 0.42 * weich((k - 0.86) / 0.14);
     hibiskus(T, ([u, v]) => { const q = dreh([u, v], w), h = q[0] * ho[0] + q[1] * ho[1]; return [c[0] + q[0] - ho[0] * h * (1 - fl), c[1] + q[1] - ho[1] * h * (1 - fl)]; }, rr, C.bluete, C.gold);
   }
@@ -360,14 +383,15 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
     const merk = BEWEGT.map((n) => K[n].rotation.z); plus.dreh = 0; plus.offen = { L: null, R: null };
     if (Z.haltung === 'fenster') {
       const m = weich(Z.blickMeer), st = klemme(Z.streich, -1, 1);
-      K.hals.rotation.z += 0.07 * m; K.kopf.rotation.z += 0.2 * m; plus.dreh = 0.14 * m;
+      K.hals.rotation.z += 0.07 * m; K.kopf.rotation.z += 0.26 * m; plus.dreh = -0.46 * m;               // Kopf hebt sich und dreht nach Bild links: zur offenen Seite des Fensters, zum Meer
       if (st) fig.greife('R', [-8 + 15 * st, 905 - 5 * st], 1.58 + 0.05 * st, { knick: -1 });
-      if (Array.isArray(Z.rahmen)) { const q = zuFig(Z.rahmen); fig.greife('L', [q[0] - 5, q[1] - 34], 3.0, { knick: -1 }); sanft(K, 'L'); }   // Hand an den Fensterrahmen (Weltpunkt)
+      if (Array.isArray(Z.rahmen)) { const q = zuFig(Z.rahmen); fig.greife('L', [q[0] + RAHMEN[0], q[1] + RAHMEN[1]], RAHMEN[2], { knick: -1 }); sanft(K, 'L'); }   // Fingerspitzen an den Fensterrahmen (Weltpunkt)
     } else if (Z.haltung === 'bett') {                                                                 // linke Hand: erst leicht gehoben, dann offen auf der Decke
-      fk(); const e = weich(Z.handSinkt), sh = W.oberarm_L.p, T = Array.isArray(Z.bettHand) ? zuFig(Z.bettHand) : [150, 716];
-      const v = [T[0] - sh[0], T[1] - sh[1]], d = Math.hypot(v[0], v[1]) || 1, w = Math.min(d - 34, (MASSE.oberarm + MASSE.unterarm) * 0.95);   // Arm bleibt leicht gebeugt
-      fig.greife('L', [sh[0] + (v[0] / d) * (w - 26 * (1 - e)) + 92 * (1 - e), sh[1] + (v[1] / d) * (w - 26 * (1 - e))], null, { knick: -1 });   // der Ellbogen bleibt am Körper liegen
-      K.hand_L.rotation.z = -0.12 - 0.42 * (1 - e); plus.offen.L = 0.15 + 0.5 * e;                          // gehoben hängt die Hand locker aus dem Gelenk
+      fk(); const e = weich(Z.handSinkt), sh = W.oberarm_L.p, m = Array.isArray(Z.bettHand) ? zuFig(Z.bettHand) : BETT_HAND, LA = MASSE.oberarm + MASSE.unterarm;
+      const lg = [m[0] - 38 * Math.sin(HAND_LIEGT), m[1] + 38 * Math.cos(HAND_LIEGT)];                    // Handgelenk, wenn die Handfläche auf m liegt
+      const v = [lg[0] - sh[0], lg[1] - sh[1]], d = Math.hypot(v[0], v[1]) || 1, w = Math.min(d, LA * 0.93) / d;   // der Arm bleibt gebeugt: der Ellbogen sackt auf den Körper
+      fig.greife('L', [sh[0] + v[0] * w + 84 * (1 - e), sh[1] + v[1] * w + 30 * (1 - e)], HAND_LIEGT - 0.78 * (1 - e), { knick: -1 }); sanft(K, 'L');   // gehoben: Handgelenk höher, die Hand hängt locker aus dem Gelenk
+      plus.offen.L = 0.06 + 0.26 * e;                                                                     // die Finger öffnen sich leise, sie spreizen sich nicht
     }
     const r = fn();
     BEWEGT.forEach((n, i) => { K[n].rotation.z = merk[i]; });
@@ -445,8 +469,10 @@ export function erstelleRouge(stil, { x = 540, y = 230, massstab = 1, bauch = 1,
 function null0(fig, Z, K) {
   for (const n in K) K[n].rotation.z = 0; K.becken.position.set(0, 796, 0);
   Object.assign(Z, { arm: { L: 'hinter', R: 'hinter' }, handGr: { L: 1, R: 1 }, dehn: { L: 1, R: 1 }, fuss: { L: 1, R: 1 }, daumen: { L: 1, R: 1 }, hand: { L: 'locker', R: 'locker' }, bein: { L: 0, R: 0 },
-    haltung: 'stehen', bauchSeite: 0, buendel: 0, bettHand: null });
+    haltung: 'stehen', bauchSeite: 0, buendel: 0, bettHand: null, handBiegung: { L: 0, R: 0 } });
 }
+const BETT_HAND = [156, 716], HAND_LIEGT = 0.4;                          // Bett: Mitte der Handfläche (Figur-Koordinaten, = Anker bett_hand des Orts N2 bei Maßstab 0,45), Richtung der liegenden Hand (folgt dem Deckenrand)
+const RAHMEN = [-58, -112, 2.4];                                         // Hand am Fensterrahmen: Handgelenk [dx, dy] neben dem Rahmenpunkt (Brusthöhe), Richtung der Finger (schräg hoch zum Rahmen)
 const sanft = (K, X) => { const b = K['hand_' + X], r = Math.atan2(Math.sin(b.rotation.z), Math.cos(b.rotation.z)); b.rotation.z = Math.max(-1.05, Math.min(1.05, r)); };   // Handgelenk bleibt unter der Gelenkgrenze
 export const POSEN = {
   stehen(fig, Z, K) {                                                   // ruhig, Arme hängen locker (nicht spiegelgleich)
@@ -458,7 +484,7 @@ export const POSEN = {
     K.becken.position.set(4, 795, 0); K.becken.rotation.z = 0.02; K.brust.rotation.z = -0.03; K.hals.rotation.z = -0.09; K.kopf.rotation.z = -0.2;
     fig.stelle('L', [60, 70]).stelle('R', [-46, 70]);
     fig.greife('R', [-8, 905], 1.58, { knick: -1 }); sanft(K, 'R'); Z.hand.R = 'locker';
-    fig.greife('L', [285, 1090], 3.0, { knick: -1 }); sanft(K, 'L'); Z.hand.L = 'locker'; Z.arm.L = 'ganz_hinten';
+    fig.greife('L', [297 + RAHMEN[0], 1144 + RAHMEN[1]], RAHMEN[2], { knick: -1 }); sanft(K, 'L'); Z.hand.L = 'locker'; Z.arm.L = 'ganz_hinten'; Z.handBiegung.L = 0.7; Z.daumen.L = 0.75;
   },
   bett(fig, Z, K) {                                                     // flach auf dem Rücken: Beine in Körperrichtung, rechter Arm neben dem Körper,
     K.becken.position.set(0, 792, 0); K.hals.rotation.z = -0.02;        // linke Hand liegt offen auf der Decke (zustand.handSinkt). Drehen: fig.lege(…) oder liegen(…) + fig.imBett(…)

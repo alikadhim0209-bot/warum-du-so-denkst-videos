@@ -7,31 +7,42 @@
 // Optionen:
 //   teil:  'hang' (einzige Ansicht; die Totale ist nur Kamera, siehe mehr.totale)
 //   zeit:  'nacht' (Standard) | 'abend'
-//   feuer: 0 … 1 (Standard 1). 1 = alles brennt, der Schuppen ist ein brennendes Gerippe. 0,4 = es fängt an (Schuppen steht noch, Flammen am Dach, wenig Rauch).
+//   feuer: 0 … 1 (Standard 1). 1 = alles brennt, der Schuppen ist ausgebrannt (verkohlte Wand, Dach weg, Flammen schlagen oben heraus).
+//          0,4 = es fängt an (Schuppen steht noch, Flammen am Dach, wenig Rauch). Umschaltpunkt Schuppen: feuer >= 0,5.
 //          0 = kein Feuer, keine Glut, kein Feuerschein, nur dünner Müllrauch.
-//   leute: true (Standard) | false = ohne die fliehenden Schatten weit hinten (gibt es nur mit Feuer).
+//   leute: true (Standard) | false = ohne die fliehenden Leute weit hinten am Kamm (gibt es nur mit Feuer).
 //
 // Maße: breite 3000 (x −960 … 2040), hoehe 3200, y0 −500 (y −500 … 2700), boden 400. Bodenkante hinten (Horizont der Spielfläche): y 520.
-// Figuren: auf y 400 ± 60, Ebene 50–71. Kind Maßstab 0,55, Erwachsene 0,40–0,50.
+// Figuren: auf y 400 ± 60, Ebene 50–71. Kind Maßstab 0,55 (Haarspitzen bei y 1050), Erwachsene 0,40–0,50 (Kopf bis y 1280).
 //
-// Anker: mitte, ace [540,400] · ring [540,770] (Aces Brust, Mitte der Druckringe) · pirat_1 [860,410], pirat_2 [1040,385], pirat_3 [1220,420], pirat_4 [150,440]
-//   vor_schuppen [240,400] (Ace in B05), ruffy [520,400], sabo [−20,430], sabo_weg [760,400] (Sabo in C02) · bruchloch [−130,760] (Mitte des Lochs in der Schuppenwand)
-//   dadan_ein [−350,400], flucht [−850,400] (nur nach links) · feuer_gross [1500,750] · mauer [540,1500] (Oberkante) · haufen_l [−900,400], haufen_r [1650,400]
-//   karren [1470,400], pfuetze [930,235], schuppen_dach [−360,1350] · Schuppen: x −800 … 80, Wandfuß y 500, Traufe y 1210
-// mehr: feuer (0…1), nacht (true/false), ton, totale { x, y, zoom } (Vorschlag für die weite Einstellung).
+// Anker (Standplätze): mitte, ace [540,400] · pirat_1 [860,410], pirat_2 [1040,385], pirat_3 [1220,420], pirat_4 [150,440]
+//   vor_schuppen [240,400] (Ace in B05), ruffy [520,400], sabo [−20,430], sabo_weg [760,400] (Sabo in C02) · dadan_ein [−350,400], flucht [−850,400] (nur nach links)
+// Anker (nur Marken, KEIN Standplatz bei Feuer, dort brennt es): feuer_gross [1500,750] · karren [1470,400] · haufen_r [1650,400]
+// Anker (nur Marken): ring [540,770] (Aces Brust, Mitte der Druckringe) · bruchloch [−130,760] (Mitte des Lochs in der Schuppenwand; nur ohne Feuer zu sehen)
+//   mauer [540,1500] (Oberkante) · pfuetze [930,235] · schuppen_dach [−360,1350] · haufen_l [−900,400] (kein Haufen mehr: linke Schuppenecke mit Fass und Kiste)
+// Schuppen: x −800 … 80, Wandfuß y 500, Traufe y 1210.
+// mehr: feuer (0…1), nacht (true/false), ton, y0, totale { x, y, zoom } (Vorschlag für die weite Einstellung).
 //
-// Ebenen (Parallaxe): 0 Himmel (0,05) · 3 Rauchdecke bzw. Wolken (0,12) · 5 Krähen (0,2) · 6 Stadtmauer (0,2) · 10 Kamm des Müllbergs (0,35) · 12 Rauchsäulen (0,4)
-//   14 mittlere Haufen mit Hütten (0,55) · 15 fliehende Schatten (0,55) · 22 nahe Haufen (0,9) · 26 Boden (1) · 30 Schuppen und größte Flamme (1) · 32 Karren, Feuerinseln, Glut (1)
-//   34 hinter den Figuren: Funken, Asche bzw. Papier, Staub, Krähen (1) · VOR den Figuren: 84 Ecken unten (1,12; nur y < 260) · 86 wenige Funken und Flocken, nur unter y 760,
+// Ebenen (Parallaxe): 0 Himmel (0,05) · 3 Rauchballen bzw. Wolken (0,12) · 5 Krähen (0,2) · 6 Stadtmauer (0,2)
+//   10 Kamm des Müllbergs (0,35), darin von hinten nach vorn: Flammen, fliehende Leute (nur Feuer), der Kamm selbst · 12 Rauchsäulen (0,4) · 14 mittlere Haufen mit Hütten (0,55) · 22 nahe Haufen (0,9) · 23 Krähen auf den nahen Haufen (0,9; nur ohne Feuer)
+//   26 Boden (1) · 30 Schuppen und größte Flamme (1) · 32 Karren, Feuerinseln, Glut (1)
+//   34 hinter den Figuren: Funken, Asche bzw. Papier, Staub, Krähen (1) · VOR den Figuren: 84 Ecken unten (1,12; nur y < 260) und ganz unten ein Wall aus Schutt (y < −230, nur in weiten Einstellungen zu sehen) · 86 wenige Funken und Flocken, nur unter y 760,
 //   bzw. Papier und Staub unter y 420 (1,1) · 88 Feuerschein (1; höchstens 25 % Deckung)
 //
-// Bewegt mit Feuer: Flammen in vier Tiefen, Rauchsäulen, ziehende Rauchdecke, Funken steigen, Asche fällt, Feuerschein pulsiert, brennende Bretter stürzen ab (alle 5,2 s eines),
-//   Hitzeflimmern über dem Kamm, Krähen fliehen nach links, Schatten laufen weg, die Pfütze flackert, Glut glimmt.
+// Bewegt mit Feuer: Flammen in vier Tiefen, Rauchsäulen, ziehende Rauchballen, Funken steigen, Asche fällt, Feuerschein pulsiert, brennende Bretter stürzen ab
+//   (alle 5,2 s eines: Schuppen bei Ort-Zeit 0, Hütte auf dem Kamm x 930 bei 5,2 s, Hütte in der Mitte x 1010 bei 10,4 s; je Stelle alle 15,6 s),
+//   Hitzeflimmern über den Kamm-Flammen, Krähen fliehen nach links, kleine Leute laufen am Kamm weg, die Pfütze flackert, Glut glimmt (auch in den Ritzen des Schuppens).
 // Bewegt ohne Feuer: dünner Müllrauch, Wolken ziehen, Krähen kreisen und hüpfen auf den Haufen, Papierfetzen wehen, Fliegen kreisen, Staub treibt, Lampenschein im Bruchloch flackert.
 //
-// Rücksicht: Der Streifen x 100 … 950 ist auf der Spielebene frei von Feuer. Flammen liegen dahinter (bis Ebene 32) oder ganz vorn unten (Ebene 84, y < 260).
+// Rücksicht (Das Kind steht nie in den Flammen):
+//   · Der Streifen x 100 … 950 ist auf der Spielebene frei von Feuer. Flammen liegen dahinter (bis Ebene 32) oder ganz vorn unten (Ebene 84, y < 260).
+//   · Am Kamm (Ebene 10) steht bei x 250 … 800 keine Flamme. Die fliehenden Leute laufen nur rechts davon (Kamm-x 1700 → 900) und tauchen bei x 900 … 800
+//     hinter den Kamm ab. Links davon läuft niemand. So sitzt nichts auf dem Kopf des Kindes, und niemand läuft hinter ihm durch.
+//   · Vor dem Schuppen (x −800 … 80) steht eine Figur immer vor dunklem, verkohltem Holz. Flammen gibt es dort erst ab y 1150 (über der Wand).
+//     Unten vorn (Ebene 84) lodern aber Flammen vor dem Schuppen: Füße einer Figur dort nicht unter y 380 stellen.
+//   · An karren, haufen_r und feuer_gross brennt es: dort bei Feuer keine Figur hinstellen.
 // Feuer hat keinen weißen Kern (Kern 0xffd76a). Alles hängt nur an t.
-import { Ort, himmel, wolke, voegel, rauch, fass, kiste, stein, staub, sterne, dunkler, heller, mische, R, zufall, klemme } from './bau_ort.js';
+import { Ort, himmel, wolke, klumpen, voegel, rauch, fass, kiste, stein, staub, sterne, dunkler, heller, mische, R, zufall, klemme } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
 import { mod, sm } from './o1_teile.js';
 import { flamme } from './enies_raum.js';
@@ -75,19 +86,29 @@ export function baue(b, opt = {}) {
 
   // ================================================================ 3 Rauchdecke (Feuer) bzw. Abendwolken
   const s3 = ort.schicht(3, 0.12), lauf = ort.breite + 1300;
-  const zug = (liste, farbe, schatten, bauch) => {
+  const zug = (liste, farbe, schatten, bauch, rund = false) => {
     for (const w of liste) {
       const m = s3.maler({ kontur: 2.5 });
-      wolke(m, 0, 0, w.b, w.h, { seed: w.seed, farbe, schattenFarbe: schatten, kontur: 2.5 });
-      if (bauch) for (let k = 0; k < 5; k++) { const u = k / 5, x0 = -w.b * (0.4 - 0.5 * u) + w.b * 0.1 * Math.sin(k * 2.3 + w.seed), x1 = x0 + w.b * (0.16 + 0.08 * ((k * 7) % 3)); m.linie([[x0, w.h * 0.06 + (k % 2) * w.h * 0.07], [(x0 + x1) / 2, w.h * 0.1 + (k % 2) * w.h * 0.07], [x1, w.h * 0.06 + (k % 2) * w.h * 0.07]], [3, w.h * 0.07], bauch, { alpha: 0.55 }); }   // warme Streifen am Bauch
+      if (rund) {                                                                                   // Rauch: runde Ballen oben UND unten (ein flacher Bauch wirkt am Bildrand wie eine Platte)
+        const r = zufall(w.seed), n = 7, bw = w.b / n, ks = [];
+        for (let i = 0; i < n; i++) {
+          const u = (i + 0.5) / n, e = Math.sin(Math.PI * u), x = (u - 0.5) * w.b * 0.86 + (r() - 0.5) * bw * 0.2;
+          ks.push([x, w.h * (0.52 + 0.12 * e), bw * (0.8 + 0.25 * r()), w.h * (0.3 + 0.22 * e) * (0.85 + 0.3 * r())]);              // Buckel oben
+          ks.push([x + bw * 0.45, w.h * (0.27 - 0.1 * e + 0.08 * r()), bw * (0.62 + 0.2 * r()), w.h * (0.2 + 0.1 * e)]);            // Ballen unten
+        }
+        klumpen(m, ks, farbe, { kontur: 2.5, schatten: w.h * 0.045, schattenFarbe: schatten, schraffur: false, n: 26 });
+        if (bauch) ks.forEach(([x, y, rx, ry], i) => { if (i % 2) m.flach(ellipse(x - rx * 0.08, y - ry * 0.5, rx * (0.42 + 0.1 * (i % 3)), ry * 0.22, 0, 16), bauch, { alpha: 0.36 }); });   // Unterseite warm vom Feuer
+      } else wolke(m, 0, 0, w.b, w.h, { seed: w.seed, farbe, schattenFarbe: schatten, kontur: 2.5 });
+      if (bauch && !rund) for (let k = 0; k < 5; k++) { const u = k / 5, x0 = -w.b * (0.4 - 0.5 * u) + w.b * 0.1 * Math.sin(k * 2.3 + w.seed), x1 = x0 + w.b * (0.16 + 0.08 * ((k * 7) % 3)); m.linie([[x0, w.h * 0.06 + (k % 2) * w.h * 0.07], [(x0 + x1) / 2, w.h * 0.1 + (k % 2) * w.h * 0.07], [x1, w.h * 0.06 + (k % 2) * w.h * 0.07]], [3, w.h * 0.07], bauch, { alpha: 0.55 }); }   // warme Streifen am Bauch
       m.mesh.position.y = w.y;
       ort.jeBild((t) => { m.mesh.position.x = ort.x0 - 650 + mod(w.x - ort.x0 + 650 + w.v * t, lauf); });
     }
   };
   if (brennt) {
-    zug([{ x: -700, y: 2260, b: 900, h: 190, v: 16, seed: 2 }, { x: 300, y: 1960, b: 760, h: 160, v: 22, seed: 5 }, { x: 1300, y: 2400, b: 980, h: 200, v: 13, seed: 8 }, { x: 2100, y: 2080, b: 820, h: 170, v: 19, seed: 3 },
-      { x: 900, y: 2620, b: 1100, h: 210, v: 10, seed: 11 }, { x: -200, y: 2760, b: 900, h: 180, v: 14, seed: 6 }].slice(0, 3 + Math.round(3 * F)),
-    nacht ? 0x3a3038 : 0x6a5a62, nacht ? 0x241c26 : 0x4a3e4a, nacht ? 0xa84a26 : 0xe08a4a);
+    // Zwei Ballen ziehen tief (y 1790 und 1830: in der Totale ganz im Bild, bei Zoom 1 hängt ihr runder Bauch oben herein). Die anderen liegen über y 2080 (außerhalb).
+    zug([{ x: -700, y: 2120, b: 900, h: 190, v: 16, seed: 2 }, { x: 300, y: 1830, b: 760, h: 150, v: 22, seed: 5 }, { x: 1300, y: 2300, b: 980, h: 200, v: 13, seed: 8 }, { x: 2100, y: 1790, b: 820, h: 160, v: 19, seed: 3 },
+      { x: 900, y: 2520, b: 1100, h: 210, v: 10, seed: 11 }, { x: -200, y: 2700, b: 900, h: 180, v: 14, seed: 6 }].slice(0, 3 + Math.round(3 * F)),
+    nacht ? 0x3a3038 : 0x6a5a62, nacht ? 0x241c26 : 0x4a3e4a, nacht ? 0xa84a26 : 0xe08a4a, true);
   } else if (!nacht) {
     zug([{ x: -300, y: 2060, b: 520, h: 110, v: 10, seed: 2 }, { x: 800, y: 1840, b: 460, h: 96, v: 13, seed: 6 }, { x: 1700, y: 2240, b: 560, h: 120, v: 8, seed: 4 }, { x: 2500, y: 1960, b: 420, h: 90, v: 15, seed: 9 }, { x: 300, y: 2480, b: 620, h: 120, v: 11, seed: 12 }],
       0xf6c0a0, 0xc08a92, 0xffe2b0);
@@ -193,14 +214,57 @@ export function baue(b, opt = {}) {
     if (h > 220) m10.teil([[x + h * n * 0.7, y + h * 0.72], [x + h * n * 0.7 + 86, y + h * 0.66], [x + h * n * 0.72 + 64, y + h * 0.5], [x + h * n * 0.6, y + h * 0.56]], c(0x9a8a70), { kontur: 2.4 });
   }
   if (!brennt) rauch(ort, s10, 338, kamm(330) + 250, { n: 5, hoehe: 520, drift: 130, groesse: 1.5, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 10, dunst: [DU, 0.2] });
-  const flK = [[820, 150], [-560, 140], [1330, 130], [230, 120], [1820, 130], [-1000, 120], [600, 100], [1070, 120], [-240, 100], [1600, 110], [2090, 120], [-800, 100], [420, 90], [1200, 90], [-380, 90], [30, 110], [1960, 90], [960, 100]];   // Flammenzungen hinter dem Kamm (klein: weit weg)
-  if (brennt) flK.forEach(([x, g], i) => { if (nimm(i, flK.length)) fl(s10, x, kamm(x) - g * 0.42, g * gF, 60 + i * 1.7, { ...FLF, tempo: 0.8 }); });
-  haufen(m10, kamm, X0 - 300, X1 + 300, 300, KF, { kontur: 3, schatten: 12, seed: 21, striche: 110, fuss: 620, rl: brennt ? 0.6 : 0.4 });
-  for (const [x, r] of [[640, 70], [-420, 54], [1240, 60]]) { const y = kamm(x) - 34; m10.kreis(x, y, r, dunkler(KF, 0.3), { kontur: 3, n: 20 }); m10.kreis(x, y, r * 0.5, mische(KF, DU, 0.25), { kontur: 2.4, n: 14 }); }          // Reifen im Kamm
-  for (const [x, w, h] of [[930, 150, 110], [-760, 130, 90], [1480, 120, 84]]) huette(m10, x, kamm(x) - 26, w, h, { seed: x, gerippe: voll });
-  if (brennt) {                                                                                   // Hitzeflimmern über dem Kamm
-    const mf = s10.maler({ kontur: 0, ohneTon: true }); mf.wiege((x, y) => [14, 4, x * 0.021, 5.2]);
-    for (let i = 0; i < 14; i++) { const x = X0 + 100 + i * 235 + rz() * 80, y = kamm(x) + 120 + rz() * 200, w = 110 + rz() * 90, p = []; for (let k = 0; k <= 14; k++) p.push([x + w * k / 14, y + 5 * Math.sin(k * 0.9 + i)]); mf.linie(p, [1, 5], 0xffa860, { alpha: 0.1 + 0.08 * F }); }
+  const flK = [[820, 150], [-560, 140], [1330, 130], [170, 120], [1820, 130], [-1000, 120], [-130, 100], [1070, 120], [-240, 100], [1600, 110], [2090, 120], [-800, 100], [1450, 90], [1200, 90], [-380, 90], [30, 110], [1960, 90], [960, 100]];   // Flammenzungen am Kamm (klein: weit weg). KEINE bei x 250 … 800: dort steht vorn das Kind, eine Flamme säße sonst auf seinem Kopf
+  if (brennt) flK.forEach(([x, g], i) => { if (nimm(i, flK.length)) fl(s10, x, kamm(x) - g * 0.3, g * gF, 60 + i * 1.7, { ...FLF, tempo: 0.8 }); });   // Fuß steckt hinter dem Kamm
+  // Fliehende Leute: kleine dunkle Umrisse mit Kontur. Sie laufen hinter dem Kamm nach links, VOR den Flammen (dunkel vor Orange: gut zu sehen).
+  if (brennt && leute) {
+    const s9 = s10, SCH = nacht ? 0x1c1418 : 0x33262a, SCH2 = mische(SCH, RL, 0.2), mo = { kontur: 1.8, ohneTon: true, dunst: [DU, duK(0.2, 0.08)] };
+    // Sie kommen von rechts (Kamm-x 1700) und tauchen bei x 900 … 800 hinter den Kamm ab (sie laufen den Hang dahinter hinunter). Weiter links läuft niemand:
+    // Dort steht vorn das Kind, und links steht der Schuppen. Niemand läuft hinter Kopf oder Händen des Kindes durch.
+    // In der Halbtotale (Kamera x 540) sieht man sie am rechten Bildrand, in der Totale rechts oben auf dem Kamm.
+    const tauch = (x) => sm((900 - x) / 100);
+    const kammL = (x) => { const xa = X0 - 300, a = xa + Math.floor((x - xa) / 46) * 46, u = (x - a) / 46; return kamm(a) * (1 - u) + kamm(a + 46) * u; };   // die gezeichnete Kammlinie (Stützpunkte alle 46 px), ohne Sprünge
+    const glied = (eltern, px, py, len, w, hex, zusatz) => { const g = s9.knoten(eltern); g.position.set(px, py, 0); const m = s9.maler({ ...mo, eltern: g }); m.teil([[-w / 2, 0], [w / 2, 0], [w * 0.42, -len], [-w * 0.42, -len]], hex, { glatt: 1 }); if (zusatz) zusatz(m, len); return g; };
+    // [Höhe, Art, Startversatz, Tempo]. Art: 0 Mann · 1 trägt einen Sack · 2 Frau mit Rock und Tuch · 3 Kind. Vier kleine Gruppen, je Gruppe fast gleich schnell.
+    [[60, 0, 100, 170], [40, 3, 52, 170], [56, 2, -6, 168], [56, 1, 350, 156], [62, 0, 438, 160], [62, 2, 600, 166], [38, 3, 554, 166], [58, 0, 490, 169], [54, 1, 850, 152], [60, 0, 935, 158], [42, 3, 984, 158]].forEach(([h, art, x0, v], i) => {
+      const k = s9.knoten(), bl = h * 0.25, al = h * 0.16, hy = h * 0.5, kr = h * (art === 3 ? 0.125 : 0.095);
+      k.scale.x = -1;                                                                              // gebaut mit Blick nach rechts, gespiegelt: läuft nach links
+      const rumpf = s9.knoten(k); rumpf.position.set(0, hy, 0);
+      const bein = (hex) => { const o = glied(k, 0, hy, bl, h * 0.11, hex), u = glied(o, 0, -bl + h * 0.012, bl, h * 0.085, hex, (m, l) => m.teil([[-h * 0.04, -l + h * 0.022], [h * 0.1, -l + h * 0.022], [h * 0.1, -l - h * 0.022], [-h * 0.04, -l - h * 0.022]], hex, { glatt: 1 })); return { o, u }; };
+      const arm = (hex) => { const o = glied(rumpf, 0, h * 0.27, al, h * 0.075, hex), u = glied(o, 0, -al + h * 0.01, al, h * 0.065, hex); return { o, u }; };
+      const aH = arm(SCH), bH = bein(SCH), bV = bein(SCH2);                                         // hinterer Arm, beide Beine
+      const mr = s9.maler({ ...mo, eltern: rumpf });
+      if (art === 1) { mr.teil(ellipse(-h * 0.16, h * 0.2, h * 0.13, h * 0.17, 0.25, 14), mische(SCH, 0x7a5a3a, 0.3), {}); mr.linie([[-h * 0.27, h * 0.1], [-h * 0.29, h * 0.24], [-h * 0.22, h * 0.36]], 1.6, RL); }   // Sack auf dem Rücken
+      if (art === 2) mr.teil([[-h * 0.1, h * 0.04], [h * 0.1, h * 0.04], [h * 0.2, -h * 0.26], [-h * 0.2, -h * 0.22]], SCH2, { glatt: 1 });                                            // Rock
+      mr.teil([[-h * 0.1, -h * 0.03], [h * 0.1, -h * 0.03], [h * 0.12, h * 0.3], [-h * 0.12, h * 0.3]], SCH2, { glatt: 1 });                                                           // Rumpf
+      if (art !== 1) mr.linie([[-h * 0.105, h * 0.03], [-h * 0.118, h * 0.28]], 1.6, RL);                                                                                               // Rücklicht vom Feuer am Rücken
+      mr.kreis(h * 0.03, h * 0.41, kr, SCH2, { n: 14 });                                                                                                                              // Kopf
+      if (art === 2) mr.teil([[h * 0.11, h * 0.47], [h * 0.04, h * 0.53], [-h * 0.08, h * 0.5], [-h * 0.24, h * 0.36], [-h * 0.08, h * 0.38]], SCH, { kontur: 1.2, glatt: 1 });          // Kopftuch weht nach hinten
+      else mr.teil(ellipse(h * 0.015, h * 0.41 + kr * 0.42, kr * 1.06, kr * 0.72, 0, 12), SCH, { kontur: 1.2 });                                                                        // Haar
+      const bogen = []; for (let j = 0; j <= 6; j++) { const w = 1.75 + j * 0.25; bogen.push([h * 0.03 + Math.cos(w) * (kr - 0.9), h * 0.41 + Math.sin(w) * (kr - 0.9)]); }
+      mr.linie(bogen, 1.6, RL);                                                                                                                                                       // Rücklicht am Hinterkopf
+      const aV = arm(SCH2), tempo = 9.5 * Math.sqrt(60 / h), weg = 1000;                             // Laufstrecke x 1700 → 700 (ab x 800 ganz hinter dem Kamm)
+      ort.jeBild((t) => {
+        const x = 1700 - mod(x0 + v * t, weg), tk = tauch(x), a = t * tempo + i * 1.7;
+        k.visible = tk < 0.995; if (!k.visible) return;
+        k.position.set(x, kammL(x) - 8 - (h + 30) * tk + Math.abs(Math.sin(a)) * h * 0.05, 0);
+        rumpf.rotation.z = -0.3 + 0.05 * Math.sin(a * 2);
+        [bH, bV].forEach(({ o, u }, j) => { const p = a + j * Math.PI; o.rotation.z = 0.12 + 0.85 * Math.sin(p); u.rotation.z = -(0.2 + 1.15 * Math.max(0, Math.cos(p + 0.8))); });
+        [aH, aV].forEach(({ o, u }, j) => { const p = a + (1 - j) * Math.PI; if (art === 1 && j) { o.rotation.z = 0.55; u.rotation.z = 2.2; } else { o.rotation.z = 0.3 + 0.8 * Math.sin(p); u.rotation.z = 1.25 + 0.3 * Math.sin(p); } });
+      });
+    });
+  }
+  const m10b = s10.maler({ kontur: 3, dunst: [DU, duK(0.26, 0.14)] });                             // der Kamm selbst: liegt VOR Flammen und Leuten
+  haufen(m10b, kamm, X0 - 300, X1 + 300, 300, KF, { kontur: 3, schatten: 12, seed: 21, striche: 110, fuss: 620, rl: brennt ? 0.6 : 0.4 });
+  for (const [x, r] of [[640, 70], [-420, 54], [1240, 60]]) { const y = kamm(x) - 34; m10b.kreis(x, y, r, dunkler(KF, 0.3), { kontur: 3, n: 20 }); m10b.kreis(x, y, r * 0.5, mische(KF, DU, 0.25), { kontur: 2.4, n: 14 }); }          // Reifen im Kamm
+  for (const [x, w, h] of [[930, 150, 110], [-760, 130, 90], [1480, 120, 84]]) huette(m10b, x, kamm(x) - 26, w, h, { seed: x, gerippe: voll });
+  if (voll) sturz(s10, 930, kamm(930) + 130, kamm(930) - 30, 66, 5.2);                             // brennendes Brett stürzt von der Hütte auf dem Kamm
+  if (brennt) {                                                                                   // Hitzeflimmern: je drei kurze Wellen dicht über einer Kamm-Flamme (nicht einzeln vor der Mauer)
+    const mf = s10.maler({ kontur: 0, ohneTon: true }); mf.wiege((x, y) => [10, 3, x * 0.021, 5.2]);
+    flK.forEach(([x, g], i) => {
+      if (!nimm(i, flK.length) || i % 2) return;
+      for (let k = 0; k < 3; k++) { const w = g * (0.85 - 0.2 * k), y = kamm(x) + g * (1.3 * gF - 0.3) + 26 + k * 17, p = []; for (let j = 0; j <= 10; j++) p.push([x - w / 2 + w * j / 10, y + 4 * Math.sin(j * 1.25 + i + k)]); mf.linie(p, [1, 3.5], 0xffa860, { alpha: (0.13 - 0.03 * k) * (0.6 + 0.4 * F) }); }
+    });
     mf.wiege(null);
   }
 
@@ -213,13 +277,13 @@ export function baue(b, opt = {}) {
     if (voll) qualm(s12, 1640, 1120, { n: 9, hoehe: 1700, drift: 280, groesse: gr, farbe: RD, dauer: 11 });
   }
 
-  // ================================================================ 14 mittlere Haufen mit Hütten, 15 fliehende Schatten
+  // ================================================================ 14 mittlere Haufen mit Hütten
   const s14 = ort.schicht(14, 0.55), m14 = s14.maler({ kontur: 3.5, dunst: [DU, duK(0.1, 0.06)] });
   const mitte = (x) => 716 + 190 * Math.exp(-(((x + 420) / 400) ** 2)) + 230 * Math.exp(-(((x - 1400) / 450) ** 2)) + 150 * Math.exp(-(((x - 2300) / 300) ** 2)) + 140 * Math.exp(-(((x + 1300) / 300) ** 2)) + 26 * Math.sin(x * 0.017 + 2) + 14 * Math.sin(x * 0.047) + 9 * Math.sign(Math.sin(x * 0.083 + 1));
   const MF = pal('mitte'), HUT = [[-470, 190, 150, 3], [1330, 220, 170, 8], [40, 150, 120, 5], [1010, 150, 118, 11], [2020, 170, 130, 14], [-1040, 170, 130, 17]];
   const flM = [[-470, 220], [1330, 240], [40, 160], [1010, 160], [2020, 200], [-1040, 200], [-760, 150], [1660, 160]];                                                           // Flammen in und hinter den Hütten
   if (brennt) flM.forEach(([x, g], i) => { if (nimm(i, flM.length)) fl(s14, x, mitte(x) - 34, g * gF, 30 + i * 2.3, { tempo: 0.9 }); });
-  if (brennt) sturz(s14, 1330, mitte(1330) + 190, mitte(1330) - 20, 96, 5.2); if (voll) sturz(s14, -470, mitte(-470) + 170, mitte(-470) - 20, 84, 10.4);
+  if (brennt) sturz(s14, 1010, mitte(1010) + 150, mitte(1010) - 16, 80, 10.4);                    // brennendes Brett stürzt von der Hütte bei x 1010 (nicht hinter Karrenfeuer oder Schuppen versteckt)
   haufen(m14, mitte, X0 - 200, X1 + 200, 300, MF, { seed: 31, striche: 90, fuss: 560, rl: brennt ? 0.55 : 0.4 });
   HUT.forEach(([x, w, h, seed], i) => huette(m14, x, mitte(x) - 22, w, h, { seed, gerippe: brennt && nimm(i, HUT.length), schief: i % 2 ? -0.07 : 0.06 }));
   reifen(m14, 640, mitte(640) - 6, 46); reifen(m14, -130, mitte(-130) + 4, 52); reifen(m14, 1690, mitte(1690) - 4, 56); fass(m14, 400, mitte(400) - 26, 78, 100, { kontur: 3, holz: c(0x8a5a48) });
@@ -230,17 +294,6 @@ export function baue(b, opt = {}) {
   } else {
     const mg = s14.maler({ kontur: 0, ohneTon: true });                                                                           // Glutnester am Hang
     for (let i = 0; i < 26; i++) { const x = X0 + rz() * (X1 - X0), y = 590 + rz() * Math.max(10, mitte(x) - 640); mg.flach(ellipse(x, y, 16 + rz() * 20, 5 + rz() * 4, 0, 10), GLUT, { alpha: 0.75 * F }); }
-  }
-  if (brennt && leute) {                                                                          // fliehende Schatten, laufen nach links
-    const s15 = ort.schicht(15, 0.55), SCH = nacht ? 0x1e161c : 0x3a2c30;
-    for (let i = 0; i < 6; i++) {
-      const k = s15.knoten(), h = 78 + (i % 3) * 12, m = s15.maler({ eltern: k, kontur: 0, ohneTon: true });
-      m.flach([[-h * 0.13, h * 0.44], [h * 0.11, h * 0.44], [h * 0.06, h * 0.84], [-h * 0.2, h * 0.8]], SCH); m.flach(ellipse(-h * 0.14, h * 0.93, h * 0.1, h * 0.105, 0, 12), SCH);
-      if (i % 3 === 1) m.flach([[-h * 0.1, h * 0.86], [h * 0.34, h * 0.74], [h * 0.4, h * 1.0], [-h * 0.02, h * 1.04]], SCH);                                                    // trägt ein Bündel
-      const gl = [[-0.05, 0.46, 0.46, 0], [0.04, 0.46, 0.46, Math.PI], [-0.1, 0.8, 0.36, Math.PI], [0.0, 0.8, 0.36, 0]].map(([px, py, len, ph]) => { const g = s15.knoten(k); g.position.set(px * h, py * h, 0); const mm = s15.maler({ eltern: g, kontur: 0, ohneTon: true }); mm.flach([[-h * 0.05, 0], [h * 0.05, 0], [h * 0.04, -len * h], [-h * 0.04, -len * h]], SCH); return { g, ph }; });
-      const v = 250 + (i * 37) % 90, x0 = i * 590 + (i % 2) * 210, y = 588 + (i % 3) * 16, weg = ort.breite + 900;
-      ort.jeBild((t) => { k.position.set(ort.x1 + 400 - mod(x0 + v * t, weg), y + Math.abs(Math.sin(t * 9 + i)) * 7, 0); gl.forEach(({ g, ph }, j) => { g.rotation.z = Math.sin(t * 9 + i + ph) * (j < 2 ? 0.75 : 0.9) - (j < 2 ? 0 : 0.2); }); });
-    }
   }
 
   // ================================================================ 22 nahe Haufen links und rechts, flache Müllkante in der Mitte
@@ -349,25 +402,41 @@ export function baue(b, opt = {}) {
     fass(mw, -850, 470, 110, 150, { kontur: 3.5, holz: c(0x8a5a48) }); kiste(mw, -940, 478, 96, 84, { kontur: 3, holz: c(0x9a7a52) });
     if (brennt) { [[-550, 150], [-120, 130], [-350, 110]].forEach(([px, g], i) => fl(s30, px, ST + 236, g * gF, 51 + i * 2.7)); }                                                 // erste Flammen auf dem Dach
   } else {
-    // Gerippe: innen Flammen, davor verkohlte Pfosten, Balken und Wandreste
-    [[-650, 330, 566], [-450, 380, 566], [-190, 250, 900], [-20, 190, 900]].forEach(([px, g, py], i) => fl(s30, px, py, g * gF, 41 + i * 2.9));   // rechts nur über der Wand
-    sturz(s30, -350, ST + 60, 600, 120, 0);
+    // Ausgebrannter Schuppen: Die verkohlte Bretterwand steht noch fast in voller Höhe (Oberkante y 1140 … 1230). Das Blechdach ist weg, nur das Dachgerippe
+    // steht noch (Traufbalken y 1210, Sparren, hinterer Balken y 1450). Unten glimmt Glut durch die Ritzen. Flammen gibt es nur an zwei Stellen:
+    //   · links (x −830 … −455) schlagen zwei große Flammen über der Wand heraus (ab y 1150),
+    //   · auf dem hinteren Dachbalken sitzen kleine Flammen (ab y 1440), also weit über jedem Kopf.
+    // Vor der Wand von x −450 bis 80 steht eine Figur immer vor dunklem Holz: ein Kind (Haare bis y 1050) genauso wie Dadan (Haare bis y 1300).
+    const mi = s30.maler({ kontur: 0, ohneTon: true }); mi.flach(R(SA + 10, SY, SB - 10, ST - 30), 0x24130f);                                                                      // dunkles Innere
+    const glK = [0, 1].map((j) => { const m = s30.maler({ kontur: 0, ohneTon: true }); for (let x = SA + 30 + j * 44; x < SB - 30; x += 88) { const y = SY + 20 + rs() * 110, hh = 280 + rs() * 300; m.flach([[x - 32, y], [x + 32, y], [x + 24, y + hh * 0.7], [x, y + hh], [x - 24, y + hh * 0.7]], j ? 0xe8641e : 0x9a2e16, { alpha: j ? 0.75 : 0.9 }); } return m.mesh; });   // Glut hinter den Brettern (nur durch die Ritzen zu sehen)
+    ort.jeBild((t) => { const p = 0.82 + 0.14 * Math.sin(t * 6.1) + 0.07 * Math.sin(t * 14.3); glK[1].scale.y = p; glK[1].position.y = SY * (1 - p); });
+    [[-735, 190], [-600, 290]].forEach(([px, g], i) => fl(s30, px, 1150, g * gF, 41 + i * 2.9));                                                                                    // große Flammen schlagen links oben heraus
+    [[-455, 130], [-250, 150], [-90, 170], [40, 120]].forEach(([px, g], i) => fl(s30, px, ST + 232, g * gF, 47 + i * 2.3));                                                          // kleine Flammen auf dem hinteren Dachbalken
+    sturz(s30, -150, ST + 236, 1140, 110, 0);                                                                                                                                     // ein Brett fällt vom Dach ins Innere, Funken stieben über der Wand hoch
     const mg = s30.maler({ kontur: 3.5, ohneTon: true });
-    for (const [px, h, nei] of [[SA, 720, 0.02], [-550, 560, -0.05], [-260, 705, 0.03], [SB - 20, 640, -0.04]]) {
+    const xv = (u) => SA - 60 + u * (SB - SA + 126), xh = (u) => SA - 6 + u * (SB - SA + 12);                                                                                      // Dachkante vorn (Traufe) und hinten
+    mg.teil([[SA - 14, ST + 228], [-290, ST + 238], [-290, ST + 260], [SA - 14, ST + 250]], KOHLE2, {}); mg.linie([[SA - 6, ST + 233], [-296, ST + 243]], 3.5, 0xe8743a);            // hinterer Dachbalken, links
+    mg.teil([[-262, ST + 244], [SB + 8, ST + 204], [SB + 12, ST + 226], [-258, ST + 268]], KOHLE, {}); mg.linie([[-256, ST + 248], [SB + 4, ST + 209]], 3.5, GLUT);                  // … rechts: gebrochen, sackt ab
+    for (const [u, k] of [[0.03, 1], [0.16, 1], [0.29, 0.5], [0.42, 1], [0.55, 1], [0.68, 0.42], [0.81, 1], [0.95, 0.94]]) {                                                        // Sparren (zwei sind abgebrochen)
+      const x0 = xv(u), x1 = x0 + (xh(u) - x0) * k, y1 = ST + 24 + 214 * k;
+      mg.teil([[x0 - 8, ST + 22], [x0 + 8, ST + 22], [x1 + 8, y1], [x1 - 2, y1 + 12], [x1 - 8, y1 - 2]], KOHLE, {}); mg.linie([[x0 + 6, ST + 32], [x1 + 6, y1 - 10]], 3.5, GLUT);
+    }
+    let bx = SA + 20, bi = 0;
+    while (bx < SB - 44) {                                                                                                         // verkohlte Bretter, oben abgebrannt (gezackt, Glutkante)
+      const w = 56 + rs() * 16, luecke = bi === 3 || bi === 8 ? 22 : 5 + rs() * 8, h = 655 + rs() * 55, f = rs() > 0.5 ? KOHLE : KOHLE2, nei = (rs() - 0.5) * 10;
+      mg.teil([[bx, SY], [bx + w, SY], [bx + w + nei, SY + h - 10], [bx + w * 0.7 + nei, SY + h + 20], [bx + w * 0.45 + nei, SY + h - 16], [bx + w * 0.2 + nei, SY + h + 26], [bx + nei, SY + h]], f, { schatten: w * 0.14, schraffur: false, schattenFarbe: 0x1c1214 });
+      mg.linie([[bx + 3 + nei, SY + h - 2], [bx + w * 0.2 + nei, SY + h + 20], [bx + w * 0.45 + nei, SY + h - 14], [bx + w * 0.7 + nei, SY + h + 14], [bx + w - 3 + nei, SY + h - 10]], 4, bi % 3 ? GLUT : 0xe8743a);
+      for (let j = 0; j < 2; j++) { const yy = SY + 60 + rs() * (h - 180); mg.linie([[bx + 6, yy], [bx + w - 8, yy + (rs() - 0.5) * 14]], 2, 0x15101a); }
+      if (bi % 2) { const yy = SY + 120 + rs() * (h - 320); mg.linie([[bx + w * 0.5, yy], [bx + w * 0.42, yy + 40], [bx + w * 0.56, yy + 86]], 2.5, GLUT); }                         // Glutriss
+      bx += w + luecke; bi++;
+    }
+    for (const [px, h, nei] of [[SA, 720, 0.02], [-550, 700, -0.03], [-260, 705, 0.03], [SB - 20, 700, -0.03]]) {                                                                  // Pfosten
       mg.teil([[px - 18, SY], [px + 18, SY], [px + 15 + h * nei, SY + h], [px + 2 + h * nei, SY + h + 26], [px - 14 + h * nei, SY + h - 6]], KOHLE, {}); mg.linie([[px + 13, SY + 40], [px + 11 + h * nei, SY + h - 20]], 4, 0xe8743a);
     }
-    mg.teil([[SA - 30, ST - 14], [-230, ST - 4], [-230, ST + 26], [SA - 30, ST + 20]], KOHLE2, {}); mg.linie([[SA - 20, ST - 8], [-240, ST + 2]], 4, 0xe8743a);                    // Traufbalken links (hält noch)
-    mg.teil([[-260, ST - 6], [60, ST - 190], [70, ST - 160], [-252, ST + 26]], KOHLE, {}); mg.linie([[-250, ST], [60, ST - 180]], 4, GLUT);                                  // rechter Teil hängt herunter
-    for (const [xa, xb] of [[-770, -640], [-590, -480], [-410, -350]]) { mg.teil([[xa, ST + 22], [xa + 16, ST + 22], [xb + 16, ST + 220], [xb, ST + 226]], KOHLE, {}); mg.linie([[xa + 14, ST + 30], [xb + 14, ST + 210]], 3.5, GLUT); }   // Sparren
-    mg.rechteck(-330, SY, SB - 20 + 330, 420, 0x1e1416, { kontur: 0 });                                                           // dunkles Innere hinter der rechten Wand
-    for (let x = SA + 24; x < SB - 40; x += 78) {                                                                                 // verkohlte Wandreste
-      const w = 58 + rs() * 16, h = x < -330 ? 70 + rs() * 250 : 470 + rs() * 130, f = rs() > 0.5 ? KOHLE : KOHLE2;                 // rechts (x > −330) bis über Kinderkopf: dort geht Ace vorbei
-      mg.teil([[x, SY], [x + w, SY], [x + w, SY + h - 10], [x + w * 0.7, SY + h + 20], [x + w * 0.45, SY + h - 16], [x + w * 0.2, SY + h + 26], [x, SY + h]], f, {});
-      mg.linie([[x + 3, SY + h - 2], [x + w * 0.2, SY + h + 20], [x + w * 0.45, SY + h - 14], [x + w * 0.7, SY + h + 14], [x + w - 3, SY + h - 10]], 4, i3(x) ? 0xe8743a : GLUT);
-    }
-    [[-690, 140], [-430, 120], [-90, 110]].forEach(([px, g], i) => fl(s30, px, ST + (px > -240 ? -110 : 16), g * gF, 71 + i * 2.1));                                            // Flammen auf dem Balken
+    mg.teil([[SA - 30, ST - 14], [-236, ST - 4], [-236, ST + 26], [SA - 30, ST + 20]], KOHLE2, {}); mg.linie([[SA - 20, ST - 8], [-246, ST + 2]], 4, 0xe8743a);                    // Traufbalken links
+    mg.teil([[-262, ST - 2], [SB + 34, ST - 22], [SB + 36, ST + 8], [-258, ST + 28]], KOHLE, {}); mg.linie([[-252, ST + 4], [SB + 26, ST - 16]], 4, GLUT);                          // Traufbalken rechts: gebrochen, hängt leicht
+    fl(s30, -690, ST + 16, 120 * gF, 71);                                                                                                                                         // kleine Flamme vorn auf dem Balken (weit links)
   }
-  function i3(x) { return Math.round(x) % 3 === 0; }
   if (lampe) ort.jeBild((t) => { const f = 1 + 0.08 * Math.sin(t * 17) + 0.05 * Math.sin(t * 11); lampe.mesh.scale.set(f, f, 1); lampe.mesh.position.x = LX + 36 + Math.sin(t * 1.15) * 16; });
 
   // ================================================================ 32 Karren (umgestürzt), Feuerinseln und Glut hinter den Figuren
@@ -425,7 +494,7 @@ export function baue(b, opt = {}) {
   }
 
   // ================================================================ 84 Vordergrund unten (nur y < 260): mit Feuer Balken und Flammen, sonst dunkler Müll
-  const s84 = ort.schicht(84, 1.12), mv = s84.maler({ kontur: 4.5, ohneTon: true }), VD = nacht ? 0x1e1618 : 0x2a2018, VM = nacht ? 0x2a2428 : 0x4a3a2e;
+  const s84 = ort.schicht(84, 1.12), mv = s84.maler({ kontur: 4.5, ohneTon: true }), VD = nacht ? 0x1e1618 : 0x2a2018, VM = nacht ? 0x2a2428 : 0x4a3a2e, VR = mische(VD, VM, 0.65);
   const ECK = [[-1010, 1], [-470, -1], [-30, 1], [1110, -1], [1560, 1], [2060, -1]];              // Ecken: links und rechts vom freien Streifen, dazu weiter außen für Kamerafahrten
   for (const [x, d] of ECK) {
     if (brennt) {
@@ -435,13 +504,23 @@ export function baue(b, opt = {}) {
       mv.flach(ellipse(x, -96, 330, 34, 0, 26), 0x15121a, { alpha: 0.3 });
       mv.teil([[x - 270, -110], [x + 240, -110], [x + 200, -20], [x + 90, 30], [x - 60, 6], [x - 190, 44], [x - 250, -30]], VM, { glatt: 1 });                            // Müllhügel
       for (let j = 0; j < 5; j++) mv.linie([[x - 200 + j * 84, -70 + (j % 2) * 30], [x - 150 + j * 84, -64 + (j % 2) * 30]], 4, mische(VM, 0x8a7a64, 0.35));
-      mv.kreis(x - 60 * d, 14, 104, VD, { n: 24 }); mv.kreis(x - 60 * d, 14, 58, mische(VD, 0x6a6a72, 0.35), { kontur: 3.5, n: 18 }); mv.kreis(x - 60 * d, 14, 24, VD, { kontur: 0, n: 12 });   // Reifen
-      mv.linie([[x - 60 * d - 84, 30], [x - 60 * d - 56, 80]], 5, mische(VD, RL, 0.5));
+      mv.kreis(x - 60 * d, 14, 104, VR, { n: 24 }); mv.kreis(x - 60 * d, 14, 58, mische(VR, 0x6a6a72, 0.4), { kontur: 3.5, n: 18 }); mv.kreis(x - 60 * d, 14, 24, VD, { kontur: 0, n: 12 });   // Reifen (heller als der Sockel, damit er den Blick nicht nach unten zieht)
+      mv.linie([[x - 60 * d - 84, 30], [x - 60 * d - 56, 80]], 5, mische(VR, RL, 0.5));
       mv.teil([[x + 120 * d, 40], [x + 330 * d, 96], [x + 326 * d, 124], [x + 116 * d, 70]], mische(VD, 0x8a6a48, 0.3), { kontur: 3.5 });                    // Brett
     }
   }
   mv.rechteck(X0 - 300, -1900, X1 - X0 + 600, 1200, brennt ? KOHLE : VD, { kontur: 0 });                       // dunkler Sockel ganz unten (y < −700)
-  if (brennt) ECK.forEach(([x, d], i) => { fl(s84, x - 120 * d, -50, 200 * gF, 101 + i * 2.3); if (voll) fl(s84, x + 110 * d, -80, 150 * gF, 111 + i * 1.9); });
+  // Wall aus Schutt ganz unten (Oberkante y −340 … −230). Man sieht ihn nur in weiten Einstellungen (Zoom unter 0,8). Dort füllt er den leeren Boden unter den Ecken.
+  const wallY = (x) => -288 + 44 * Math.sin(x * 0.0113) + 28 * Math.sin(x * 0.037 + 1.3), wall = [];
+  for (let x = X1 + 300; x >= X0 - 300; x -= 60) wall.push([x, wallY(x)]);
+  mv.teil([[X0 - 300, -720], [X1 + 300, -720], ...wall], brennt ? KOHLE2 : VM, {});
+  for (let x = X0 - 240, j = 0; x < X1 + 240; x += 190, j++) {
+    if (brennt) mv.linie([[x, wallY(x) - 10], [x + 60, wallY(x + 60) - 10], [x + 120, wallY(x + 120) - 10]], 5, j % 2 ? GLUT : 0xe8743a);                                      // Glutkante
+    else mv.linie([[x, wallY(x) - 34], [x + 70, wallY(x + 70) - 30]], 4, mische(VM, 0x8a7a64, 0.35));
+    mv.teil([[x + 90, wallY(x + 90) - 60], [x + 150, wallY(x + 150) - 66], [x + 140, wallY(x + 150) + 26 + (j % 3) * 14], [x + 100, wallY(x + 90) + 14]], brennt ? KOHLE : mische(VD, 0x8a6a48, 0.3), { kontur: 3.5 });   // Brettstumpf
+  }
+  if (brennt) ECK.forEach(([x, d], i) => { fl(s84, x - 120 * d, -50, 200 * gF, 101 + i * 2.3); if (voll && i !== 1) fl(s84, x + 110 * d, -80, 150 * gF, 111 + i * 1.9); });   // i 1 (vor dem Schuppen): nur eine Flamme
+  if (voll) [-760, -240, 300, 820, 1340, 1820].forEach((x, i) => fl(s84, x, wallY(x) - 30, 140 * gF, 131 + i * 2.1));                                                         // kleine Flammen auf dem Wall
 
   // ================================================================ 86 Funken steigen, Asche fällt (vor den Figuren, klein)
   if (brennt) {
@@ -484,5 +563,5 @@ export function baue(b, opt = {}) {
     bruchloch: [LX, 760], dadan_ein: [-350, 400], flucht: [-850, 400],
     feuer_gross: [1500, 750], mauer: [540, MY], haufen_l: [-900, 400], haufen_r: [1650, 400],
     karren: [KX, 400], pfuetze: [930, 235], schuppen_dach: [(SA + SB) / 2, ST + 140],
-  }, { feuer: F, nacht, ton, y0: -500, totale: { x: 380, y: 1100, zoom: 0.62 } });
+  }, { feuer: F, nacht, ton, y0: -500, totale: { x: 380, y: 1200, zoom: 0.62 } });
 }

@@ -1,5 +1,6 @@
 // _pruef_orte.js – Prüfstand der Code-Prüfung (Paket code_pruefung): Orte, Figuren, Fäden und Dinge, die der Bauplan als „da“ nennt.
 // Aufruf: o=test:pruef_orte;ohneut:1;q:PREVIEW;fall:<name>   (dazu je nach Fall: zwei:1 = zweiter Ort/zweite Ansicht, sil:0 = ohne Schattenriss)
+// Nachbesserung 25.12., 21 Uhr: zelle (knie:1, ringe:1, arme:1, gef:0, staub:1), rundbild (erinnerungsBild), meerboot (ay), liegenboden (dy).
 // Eine einzige Szene über alle Sätze. Bild n = Sekunde n/30. Alles hängt nur an t.
 import * as THREE from 'three';
 import { erstelleAce } from '/flach2d/figur_ace_plus.js';
@@ -29,11 +30,13 @@ import { baue as baueMarine } from '../orte/marineford.js';
 import { baue as baueDressrosa } from '../orte/dressrosa.js';
 import { baue as baueHafen } from '../orte/fuschia_hafen.js';
 import { schriftMesh } from '../motor/buehne2d.js';
-import { flaeche } from '../motor/effekte2d.js';
+import { flaeche, form } from '../motor/effekte2d.js';
 import { ruhe, gefuehl, fertig, mitGewicht, liegen, aufstehen, knien, halten, kopfPunkt, sitzen, sitzHoehe } from '../motor/bewegung_plus.js';
 import { wort, satz } from '../motor/zeit.js';
 import { legeOrt, gruppe, figur, kamera, vignette, sitzKiste } from './hilf_plus.js';
 import { klippe, handAufsicht, zeitungsBild, ding } from './hilf_faeden.js';
+import { knieSitz } from './hilf_ace.js';
+import { erinnerungsBild } from './hilf_ace_faeden.js';
 
 /** Ort ein- oder ausschalten (im Vorbild: hilf_AB.js zeigeOrt). */
 const zeigeOrt = (ort, an) => { for (const s of ort.schichten) if (s.gruppe) s.gruppe.visible = !!an; };
@@ -47,6 +50,24 @@ function schattenriss(fig, k = 1, ton = 0x1a1016) {
 const grund = (b, farbe = 0xcfe3ee, boden = 0xe9dfc8, by = 400) => { const g = gruppe(b, 5); g.add(flaeche(b.stil, [[-1500, -900], [2600, -900], [2600, 2900], [-1500, 2900]], farbe)); g.add(flaeche(b.stil, [[-1500, -900], [2600, -900], [2600, by], [-1500, by]], boden, { ordnung: 1 })); };
 const schild = (b, text, y = 1820, gr = 40) => { const hud = new THREE.Group(); b.hudEbene(hud, 97); const m = schriftMesh(text, { groesse: gr, maxBreite: 1040 }); m.position.set(540, y, 0); hud.add(m); };
 const steh = (f, t, x, y, seed = 1) => { ruhe(f, t, { seed, x, y }); };
+const N = (v, d) => (v === undefined ? d : Number(v));
+/** Kreis als Punktliste. */
+const kreisPunkte = (r, n = 20) => Array.from({ length: n }, (_, k) => [Math.cos(Math.PI * 2 * k / n) * r, Math.sin(Math.PI * 2 * k / n) * r]);
+/**
+ * Zwei Wandringe für Aces Ketten (erstelleAce mit ketten: true). Die Ketten der Figur enden fest bei [±520, 800] im Maß der Figur
+ * (flach2d/figur_ace_plus.js, fesseln). In der Welt ist das [x ± 520 · massstab, y + 800 · massstab]. Dort sitzt je ein Ring an einer Platte.
+ * x, y, massstab = die Werte der Figur. ebene: hinter der Figur, vor der Wand. Einmal beim Bau rufen.
+ */
+function wandRinge(b, x, y, massstab, { ebene = 44, eisen = 0x4a4a54, hell = 0x8d929c } = {}) {
+  const g = gruppe(b, ebene), m = massstab;
+  for (const s of [1, -1]) {
+    const px = x + s * 520 * m, py = y + 800 * m;
+    const platte = form(b.stil, [[-34 * m, -34 * m], [34 * m, -34 * m], [34 * m, 34 * m], [-34 * m, 34 * m]], eisen, { kontur: 0.7, ordnung: 0 }); platte.position.set(px, py + 22 * m, 0); g.add(platte);
+    const ring = form(b.stil, kreisPunkte(34 * m), hell, { kontur: 0.6, ordnung: 1 }); ring.position.set(px, py - 6 * m, 0); g.add(ring);
+    const loch = form(b.stil, kreisPunkte(18 * m), eisen, { kontur: 0.5, ordnung: 2 }); loch.position.set(px, py - 6 * m, 0); g.add(loch);
+  }
+  return g;
+}
 
 const FAELLE = {
   // ---- Faden klippe(b) aus hilf_faeden.js (für C05)
@@ -62,19 +83,25 @@ const FAELLE = {
       if (sil) { const ok = schattenriss(ace, 1); if (garp) schattenriss(garp, 1); if (!ok && !b.__w) { b.__w = 1; console.warn('pruef: fig.zeichner.mat fehlt – Schattenriss geht so nicht'); } }
       kamera(b, t, [{ t: -1, x: 540, y: RY + 520, zoom: 1.0 }], { treib: 0 }); };
   },
-  // ---- Zelle Impel Down (H01): Ace in Ketten, Jinbe, Garp
+  // ---- Zelle Impel Down (H01): Ace in Ketten, Jinbe, Garp.
+  //      knie:1 = knieSitz aus hilf_ace.js (sonst die alte Pose knien_ketten allein, die als Stehen gelesen wird) · arme:1 = dazu die Arme aus knien_ketten
+  //      ringe:1 = Wandringe an den Kettenenden · gef:0 = ohne gemalten Gefangenen · staub:1 = Staub im Licht · ax, jx, gx, kx, ky, zoom
   zelle(b) {
-    const ort = legeOrt(b, baueGefaengnis, { teil: 'zelle', stock: 'blau' }), BO = ort.boden, MS = 0.36;
-    const AX = Number(b.o.ax ?? 560), JX = Number(b.o.jx ?? 250), GX = Number(b.o.gx ?? 880);
-    const ace = figur(b, erstelleAce, { x: AX, y: BO - 10, massstab: MS, ebene: 64, name: 'ace', ketten: true, hut: false });
+    const ort = legeOrt(b, baueGefaengnis, { teil: 'zelle', stock: 'blau', ...(b.o.gef === '0' ? { gefangener: false } : {}), ...(b.o.staub ? { staub: true } : {}) }), BO = ort.boden, MS = 0.36;
+    const AX = N(b.o.ax, 560), JX = N(b.o.jx, 250), GX = N(b.o.gx, 880), AY = BO - 10;
+    if (b.o.ringe) wandRinge(b, AX, AY, MS);
+    const ace = figur(b, erstelleAce, { x: AX, y: AY, massstab: MS, ebene: 64, name: 'ace', ketten: true, hut: false });
     const jinbe = figur(b, erstelleJinbe, { x: JX, y: BO - 4, massstab: MS, ebene: 62, name: 'jinbe' });
     const garp = figur(b, erstelleGarp, { x: GX, y: BO - 16, massstab: MS, ebene: 63, name: 'garp' });
-    schild(b, 'gefaengnis zelle blau · Ace Jinbe Garp · Massstab ' + MS + ' · Anker ' + JSON.stringify(ort.anker).slice(0, 110), 1840, 26);
+    schild(b, 'gefaengnis zelle blau · Massstab ' + MS + (b.o.knie ? ' · knieSitz hoch 0.8' : ' · nur Pose knien_ketten') + (b.o.arme ? ' + Arme knien_ketten' : '') + (b.o.ringe ? ' · Wandringe' : '') + (b.o.gef === '0' ? ' · gefangener: false' : '') + (b.o.staub ? ' · staub' : ''), 1840, 26);
     return (t) => { ort.zeichne(t);
-      ruhe(ace, t, { seed: 5, x: AX, y: BO - 10, staerke: 0.4 }); mitGewicht(ace, 1, () => ace.pose('knien_ketten'), { fuesse: false }); gefuehl(ace, 'ernst');
+      ruhe(ace, t, { seed: 5, x: AX, y: AY, staerke: 0.4 });
+      if (!b.o.knie || b.o.arme) mitGewicht(ace, 1, () => ace.pose('knien_ketten'), { fuesse: false });
+      if (b.o.knie) knieSitz(ace, 1, { hoch: 0.8 });
+      gefuehl(ace, 'ernst');
       steh(jinbe, t, JX, BO - 4, 2); steh(garp, t, GX, BO - 16, 3);
       fertig(jinbe); fertig(garp); fertig(ace);
-      kamera(b, t, [{ t: -1, x: Number(b.o.kx ?? 700), y: Number(b.o.ky ?? BO + 620), zoom: Number(b.o.zoom ?? 0.8) }], { treib: 0 }); };
+      kamera(b, t, [{ t: -1, x: N(b.o.kx, 700), y: N(b.o.ky, BO + 620), zoom: N(b.o.zoom, 0.8) }], { treib: 0 }); };
   },
   // ---- Grab (I06): Bodenhöhe
   grab(b) {
@@ -103,10 +130,10 @@ const FAELLE = {
   // ---- Meer mit Boot (C06): opt.boot des Orts und Ace darin
   meerboot(b) {
     const ort = legeOrt(b, baueMeer, { zeit: 'tag', boot: true }), bx = ort.anker.boot_sitz?.[0] ?? 540;
-    const ace = figur(b, erstelleAce, { x: bx, y: 372, massstab: 0.3, ebene: 62, name: 'ace', hut: false, schatten: false });
-    schild(b, 'meer zeit tag boot:true · ort.bootY ' + typeof ort.bootY + ' · boden ' + ort.boden + ' · breite ' + ort.breite, 1840, 28);
-    return (t) => { ort.zeichne(t); const y = 372 + (ort.bootY ? ort.bootY(t) : 0); ruhe(ace, t, { seed: 2, x: bx, y }); ace.zustand.hutAn = 0; gefuehl(ace, 'lachen'); if (ort.bootRot) ace.wurzel.rotation.z = ort.bootRot(t); fertig(ace);
-      kamera(b, t, [{ t: -1, x: 540, y: 760, zoom: 1.1 }], { treib: 0 }); };
+    const AY = N(b.o.ay, 372), ace = figur(b, erstelleAce, { x: bx, y: AY, massstab: 0.3, ebene: 62, name: 'ace', hut: false, schatten: false });
+    schild(b, 'meer zeit tag boot:true · Ace y = ' + AY + ' + bootY · boden ' + ort.boden + ' · breite ' + ort.breite, 1840, 28);
+    return (t) => { ort.zeichne(t); const y = AY + (ort.bootY ? ort.bootY(t) : 0); ruhe(ace, t, { seed: 2, x: bx, y }); ace.zustand.hutAn = 0; gefuehl(ace, 'lachen'); if (ort.bootRot) ace.wurzel.rotation.z = ort.bootRot(t); fertig(ace);
+      kamera(b, t, [{ t: -1, x: N(b.o.kx, 540), y: N(b.o.ky, 760), zoom: N(b.o.zoom, 1.1) }], { treib: 0 }); };
   },
   // ---- Ace: liegen, aufsetzen, stehen ohne Hut (D04, E01, I04)
   aceliegen(b) {
@@ -188,6 +215,27 @@ const FAELLE = {
     const f = b.o.fig === 'keine' ? null : figur(b, b.o.fig === 'kind' ? erstelleAceKind : b.o.fig === 'marine' ? erstelleMarine : b.o.fig === 'bandit' ? erstelleBandit : erstelleAce, { x: a[0], y: a[1], massstab: Number(b.o.ms ?? 0.45), ebene: 64, name: 'f', ...(b.o.nr !== undefined ? { nr: Number(b.o.nr) } : {}) });
     return (t) => { ort.zeichne(t); if (f) { steh(f, t, a[0], a[1], 2); if (b.o.pose) mitGewicht(f, 1, () => f.pose(b.o.pose)); if (b.o.ohnewaffe) f.zustand.waffe = null; fertig(f); }
       kamera(b, t, [{ t: -1, x: Number(b.o.kx ?? a[0]), y: Number(b.o.ky ?? a[1] + 440), zoom: Number(b.o.zoom ?? 1) }], { treib: 0 }); };
+  },
+  // ---- Liegen auf echtem Boden (I04, D04): marineford ruinen. dy = wie viel tiefer als ort.boden der Fußpunkt liegt (0 = auf der Bodenlinie).
+  liegenboden(b) {
+    const ort = legeOrt(b, baueMarine, { teil: 'ruinen' }), BO = ort.boden, dy = N(b.o.dy, 0), ri = N(b.o.ri, 1), MS = 0.38, AX = N(b.o.ax, 420);
+    const ace = figur(b, erstelleAce, { x: AX, y: BO + dy, massstab: MS, ebene: 62, name: 'ace', hut: false, ...(b.o.ohneschatten ? { schatten: false } : {}) });
+    schild(b, 'marineford ruinen · boden ' + BO + ' · liegen(ace, 1, { richtung: ' + ri + ' }) · Fußpunkt y = boden ' + (dy < 0 ? '− ' + -dy : '+ ' + dy), 1840, 26);
+    return (t) => { ort.zeichne(t); ruhe(ace, t, { seed: 1, x: AX, y: BO + dy }); liegen(ace, 1, { richtung: ri }); gefuehl(ace, 'ernst'); fertig(ace);
+      kamera(b, t, [{ t: -1, x: N(b.o.kx, 620), y: N(b.o.ky, BO + 330), zoom: N(b.o.zoom, 1.15) }], { treib: 0 }); };
+  },
+  // ---- Rundes Erinnerungsbild (H02, I06) mit erinnerungsBild aus hilf_ace_faeden.js: Hauptbild Marineford Gerüst, im Kreis Corvo Hütte mit Ace als Kind. k = Aufgehen 0…1.
+  rundbild(b) {
+    const haupt = legeOrt(b, baueMarine, { teil: 'geruest' }), P = haupt.anker.geruest_oben ?? [540, 780], K = N(b.o.k, 1);
+    const ace = figur(b, erstelleAce, { x: P[0], y: P[1], massstab: 0.34, ebene: 62, name: 'ace', ketten: true, hut: false });
+    const eb = erinnerungsBild(b, { radius: N(b.o.r, 300) });
+    const mem = legeOrt(eb.sicht, baueCorvo, { teil: 'huette' });
+    const kind = figur(eb.sicht, erstelleAceKind, { x: 900, y: mem.boden, massstab: 0.5, ebene: 63, name: 'kind' });
+    schild(b, 'erinnerungsBild(b, { radius: ' + N(b.o.r, 300) + ' }) · k = ' + K + ' · Hauptbild marineford geruest · im Kreis corvo huette', 1860, 24);
+    return (t) => { haupt.zeichne(t); ruhe(ace, t, { seed: 5, x: P[0], y: P[1], staerke: 0.4 }); knieSitz(ace, 1, { hoch: 0.8 }); gefuehl(ace, 'traurig'); fertig(ace);
+      kamera(b, t, [{ t: -1, x: P[0], y: P[1] + 420, zoom: 1.0 }], { treib: 0 });
+      mem.zeichne(t); steh(kind, t, 900, mem.boden, 2); fertig(kind); eb.sicht.schaue(900, mem.boden + 330, 1.15);
+      const kp = kopfPunkt(ace); eb.zeichne(t, { mitte: [540, 1420], k: K, zuWelt: kp }); };
   },
   // ---- wort(): dieselben drei Proben wie im Node-Skript, im Browser ausgegeben
   wort(b) {

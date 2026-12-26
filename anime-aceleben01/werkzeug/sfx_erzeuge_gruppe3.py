@@ -6,7 +6,11 @@ sfx_erzeuge_gruppe3.py  -  Geraeusche der Sammel-Gruppe 3 fuer den Film aceleben
 Was das Skript macht:
   - Es liest die unveraenderten Originale aus ton/sfx/original/ (vidIQ-Sammlung, kostenlos).
   - Es schneidet, schichtet und filtert sie. Was die Sammlung nicht hat, erzeugt es selbst
-    mit numpy (fester Seed je Ton, darum bei jedem Lauf dasselbe Ergebnis).
+    mit numpy (fester Seed je Ton, darum bei jedem Lauf dasselbe Ergebnis). Erzeugt sind nur noch
+    pfeifen_fall (ganz) und die feine Asche in ruinen_glut_schlacht und wind_asche_still. Dazu kommt der
+    Nachhall der fernen Schlacht (Faltung mit Rauschen) und das Bruechige in der Variante zettel_ton__bruechig.
+  - ruf_junge_kurz fehlt (die Sammlung hat keinen Ruf eines Jungen). Als Angebot liegt
+    ruf_junge_kurz__luftholen.wav daneben (echtes erschrockenes Luftholen). Die Mischung nimmt es nicht von selbst.
   - Es schreibt je Ton ton/sfx/<sound_id>.wav (48 kHz, 24 Bit, Spitze bei -3 dBFS).
   - Es misst jede Datei und schreibt ton/sfx/katalog_gruppe3.json.
 
@@ -143,14 +147,9 @@ def umtasten(x, faktor):
 
 
 def gleit_umtasten(x, f0, f1):
-    """Tonhoehe gleitet von Faktor f0 nach f1."""
-    pos, out = 0.0, []
-    n_grob = int(len(x) / min(f0, f1)) + 8
-    raten = np.linspace(f0, f1, n_grob)
-    lage = np.concatenate([[0.0], np.cumsum(raten)[:-1]])
-    lage = lage[lage < len(x) - 1]
-    # Raten so strecken, dass genau das ganze Signal durchlaufen wird
-    raten = np.linspace(f0, f1, len(lage))
+    """Tonhoehe gleitet von Faktor f0 nach f1 (ueber die ganze Laenge)."""
+    n = int(2.0 * len(x) / (f0 + f1))
+    raten = np.linspace(f0, f1, n)
     lage = np.concatenate([[0.0], np.cumsum(raten)[:-1]])
     lage = lage[lage < len(x) - 1]
     return np.interp(lage, np.arange(len(x)), x)
@@ -198,7 +197,7 @@ def kopf_weg(x, schwelle_db=-40.0, vorlauf=0.002):
 
 def fertig(x, aus=0.03, ein=0.003):
     """Ereignis-Ton fertig machen: Kopf weg, Blenden, Spitze auf -3 dBFS."""
-    x = x - np.mean(x)
+    x = filt(x - np.mean(x), hp=35, n=2)        # unter 35 Hz ist nichts zu hoeren, es kostet nur Pegel
     x = kopf_weg(x)
     return nspitze(blende(x, ein, aus), SPITZE_DB)
 
@@ -210,16 +209,6 @@ def huelle_exp(n, tau, anstieg=0.004):
     if a > 0:
         e[:a] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a) / a)
     return e
-
-
-def moden(dauer, freqs, taus, amps, rng=None):
-    """Summe gedaempfter Sinus-Toene (klingender Koerper)."""
-    t = np.arange(int(dauer * SR)) / SR
-    y = np.zeros_like(t)
-    for f, tau, a in zip(freqs, taus, amps):
-        ph = 0.0 if rng is None else rng.uniform(0, 2 * np.pi)
-        y += a * np.exp(-t / tau) * np.sin(2 * np.pi * f * t + ph)
-    return y
 
 
 def rausch_gleit(dauer, fc, okt, rng):
@@ -242,17 +231,32 @@ def rausch_gleit(dauer, fc, okt, rng):
     return y[N:N + n]
 
 
-def stoss_folge(dauer, zeiten, pegel_db, laenge, tau, hp, lp, rng, anstieg=0.006):
-    """Folge kurzer Rausch-Stoesse (Fluegel, Stoff, Flaggen)."""
-    n = int(dauer * SR)
-    y = np.zeros(n + int(laenge * SR) + 8)
-    for t, g in zip(zeiten, pegel_db):
-        m = int(laenge * SR)
-        s = rng.standard_normal(m) * huelle_exp(m, tau, anstieg)
-        a = int(t * SR)
-        if 0 <= a < n:
-            y[a:a + m] += s * lin(g)
-    return filt(y[:n], hp=hp, lp=lp, n=2)
+def band_heben(x, f1, f2, gewinn_db, flanke=0.5):
+    """Hebt (oder senkt) das Band f1..f2 weich an. Ueber FFT, ohne Phasenverschiebung. flanke in Oktaven."""
+    rand = int(0.08 * SR)
+    y = np.concatenate([np.zeros(rand), x, np.zeros(rand)])
+    X = np.fft.rfft(y)
+    f = np.fft.rfftfreq(len(y), 1.0 / SR)
+    f[0] = 1e-6
+    lf = np.log2(f)
+
+    def stufe(u):
+        return 1.0 / (1.0 + np.exp(-np.clip(u, -40.0, 40.0)))
+    fenster = stufe((lf - np.log2(f1)) * 4.0 / flanke) * stufe((np.log2(f2) - lf) * 4.0 / flanke)
+    return np.fft.irfft(X * 10.0 ** (gewinn_db * fenster / 20.0), len(y))[rand:rand + len(x)]
+
+
+def hall(x, t60, anteil, seed):
+    """Nachhall fuer Ferne: Faltung mit abklingendem Rauschen (fester Seed). Das Ergebnis ist um t60 laenger."""
+    rng = np.random.default_rng(seed)
+    n = int(t60 * SR)
+    h = filt(rng.standard_normal(n) * np.exp(-6.9 * np.arange(n) / n), hp=200, lp=3000, n=2)
+    m = len(x) + n
+    nass = np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(h, m), m)
+    nass *= np.sqrt(np.sum(x ** 2) / max(np.sum(nass ** 2), 1e-20))
+    y = np.zeros(m)
+    y[:len(x)] = x * (1.0 - anteil)
+    return y + nass * anteil
 
 
 # ---------------------------------------------------------------- Schleifen
@@ -260,8 +264,8 @@ def stoss_folge(dauer, zeiten, pegel_db, laenge, tau, hp, lp, rng, anstieg=0.006
 def ebne(x, staerke=0.6, fenster=0.8):
     """Macht den langsamen Pegelverlauf flacher (damit die Schleife nicht pumpt)."""
     w = int(fenster * SR)
-    k = np.ones(w) / w
-    p = np.convolve(np.pad(x ** 2, (w, w), mode='reflect'), k, mode='same')[w:-w]
+    c = np.cumsum(np.concatenate([[0.0], np.pad(x ** 2, (w, w), mode='reflect')]))
+    p = (c[w:] - c[:-w])[w // 2:w // 2 + len(x)] / w          # gleitender Mittelwert ueber das Fenster
     env = np.sqrt(np.maximum(p, 1e-12))
     g = (env / np.median(env)) ** (-staerke)
     return x * np.clip(g, 0.25, 4.0)
@@ -311,78 +315,94 @@ def atmo_fertig(y):
 # Jede Funktion gibt (signal, eintrag) zurueck. eintrag = Angaben fuer den Katalog.
 
 def t_stoff_rohr_verrutscht():
-    rng = np.random.default_rng(3001)
     stoff = filt(lade('foley-cloth-rustle-12317', 0.00, 0.34), hp=120)
     stoff = blende(stoff, 0.003, 0.06)
-    # Eisenrohr rutscht: kurzes Schaben, dann ein kleiner dumpfer Eisen-Ton
-    n = int(0.16 * SR)
-    schab = filt(rng.standard_normal(n), hp=1500, lp=5000) * huelle_exp(n, 0.05, 0.02)
-    ton = moden(0.30, [740, 1930, 3610], [0.09, 0.06, 0.04], [1.0, 0.5, 0.25], rng)
-    rohr = np.zeros(int(0.42 * SR))
-    rohr[:n] += 0.5 * nspitze(schab)
-    a = int(0.10 * SR)
-    rohr[a:a + len(ton)] += nspitze(ton)[:len(rohr) - a]
-    y = mische(0.52, [(stoff, 0.0, 0.0), (rohr, 0.08, -11.0)])
+    # Eisenrohr: ein einzelner kurzer, trockener Anschlag auf ein Metallrohr (der erste der Aufnahme)
+    rohr = blende(lade('foley-knuckle-tapping-a-metal-pipe-12006', 0.0, 0.30), 0.001, 0.12)
+    y = mische(0.52, [(stoff, 0.0, 0.0), (rohr, 0.10, -10.0)])
     return fertig(y, aus=0.08), dict(
-        quelle='vidiq:foley-cloth-rustle-12317 + erzeugt:' + SKRIPT + ' (Eisenrohr)',
+        quelle='vidiq:foley-cloth-rustle-12317 + vidiq:foley-knuckle-tapping-a-metal-pipe-12006',
         warum='Stoff: Sammlung „cloth rustle“, breites Rauschen ohne Ton, 0,34 s vom Anfang. '
-              'Das Eisenrohr hat die Sammlung nicht (nur Klopfen auf ein Rohr). Darum erzeugt: kurzes Schaben '
-              'und ein leiser, gedämpfter Eisen-Ton (740, 1930, 3610 Hz), 11 dB unter dem Stoff.',
-        sicherheit='mittel')
+              'Eisenrohr: der erste Anschlag aus „knuckle tapping a metal pipe“ (ein einzelner Einsatz, trocken, '
+              'in 0,1 s weg, Schwerpunkt 1,2 kHz), 0,1 s nach dem Stoff und 10 dB leiser. Nichts ist erzeugt.',
+        sicherheit='mittel',
+        hinweis='Das Rohr klingt hier als kurzes Antippen, nicht als Schaben. Ein Schaben von Eisen hat die Sammlung nicht.')
 
 
 def t_treffer_dumpf_staub():
     stoss = lade('foley-body-falling-11951', 0.0, 0.40)
     puff = filt(lade('fun-air-cannon-puff-0178', 0.0, 0.50), hp=300, lp=6000)
     puff = puff * huelle_exp(len(puff), 0.13, 0.012)
-    y = mische(0.52, [(stoss, 0.0, 0.0), (puff, 0.02, -13.0)])
+    koerper = filt(lade('boom-cardboard-box-slam-impact-soft-14139'), lp=600, n=2)
+    polster = lade('boom-padded-punch-13769', 0.057, None)       # nur der zweite, groessere Schlag der Aufnahme
+    y = mische(0.52, [(stoss, 0.0, 0.0), (koerper, 0.0, -6.0), (blende(polster, 0.001, 0.05), 0.0, -4.0),
+                      (puff, 0.02, -10.0)])
+    y = band_heben(y, 300, 1600, 6.0)
     return fertig(y, aus=0.10), dict(
-        quelle='vidiq:foley-body-falling-11951 + vidiq:fun-air-cannon-puff-0178',
+        quelle='vidiq:foley-body-falling-11951 + vidiq:boom-cardboard-box-slam-impact-soft-14139 + '
+               'vidiq:boom-padded-punch-13769 + vidiq:fun-air-cannon-puff-0178',
         warum='Treffer: „body falling“ ist ein einzelner dumpfer Schlag (Anschlag bei 0 ms, Schwerpunkt 88 Hz, '
-              'in 0,2 s weg). Kein heller Knack, also kein Knochen-Ton. Staub: „air cannon puff“ ist ein Rausch-Stoß, '
-              'hier ohne Bass, auf 0,45 s gekürzt, 13 dB leiser.',
+              'in 0,2 s weg). Dazu ein weicher, dumpfer Schlag („impact soft“, nur unter 600 Hz) und ein gepolsterter '
+              'Faustschlag („padded punch“). Das Band 300 bis 1600 Hz ist um 6 dB angehoben, damit der Treffer auch '
+              'auf dem Handy-Lautsprecher zu hören ist. Kein heller Knack, also kein Knochen-Ton. '
+              'Staub: „air cannon puff“ ist ein Rausch-Stoß, hier ohne Bass, auf 0,45 s gekürzt, 10 dB leiser.',
         sicherheit='mittel')
 
 
+def _laut(x, fenster=0.2):
+    """Groesster Pegel (RMS) in einem gleitenden Fenster."""
+    w = int(fenster * SR)
+    c = np.cumsum(np.concatenate([[0.0], x ** 2]))
+    return float(np.sqrt(np.max(c[w:] - c[:-w]) / w)) if len(x) > w else float(np.sqrt(np.mean(x ** 2)))
+
+
 def t_roger_ton_verweht():
-    rng = np.random.default_rng(3003)
-    d = 1.4
-    t = np.arange(int(d * SR)) / SR
-    # tiefer Schwellton, der ausduennt: der Grundton geht zuerst, die Obertoene wehen nach
-    ton = (1.0 * np.exp(-t / 0.30) * np.sin(2 * np.pi * 58 * t)
-           + 0.55 * np.exp(-t / 0.42) * np.sin(2 * np.pi * 87 * t * (1 + 0.004 * t))
-           + 0.30 * np.exp(-t / 0.55) * np.sin(2 * np.pi * 116 * t * (1 + 0.010 * t)))
-    ton *= 1.0 + 0.15 * np.sin(2 * np.pi * 5.5 * t) * (t / d)
-    # Windstoss: Band wandert nach oben, schwillt an und verweht
-    wind = rausch_gleit(d, lambda s: 380.0 * 2.0 ** (1.9 * s / d), 1.3, rng)
-    env = np.minimum(t / 0.40, 1.0) ** 1.5 * np.exp(-np.maximum(t - 0.40, 0) / 0.33)
-    wind = nspitze(wind * (0.12 + 0.88 * env))
-    y = nspitze(ton) * 1.0 + wind * 0.75
-    return fertig(y, aus=0.35, ein=0.006), dict(
-        quelle='erzeugt:' + SKRIPT,
-        warum='Sammlung hat keinen Ton, der in Wind übergeht. Erzeugt: tiefer Ton (58, 87, 116 Hz) klingt in 0,5 s ab, '
-              'dazu ein Windstoß, dessen Band von 380 auf 1400 Hz wandert, Höhepunkt bei 0,4 s. Kein Schlag, kein Schrei.',
+    # Der Ton selbst ist das Original von roger_ton (Gruppe 2): dieselbe Aufnahme, also dieselben Tonhoehen.
+    # Genommen ist der Teil ab dem Anschwellen: erst die Linie bei 144 Hz (im Original bei 0,65 bis 0,9 s),
+    # dann der Grundton bei 80 bis 87 Hz mit dem Ausklang.
+    ton = lade('horror-suspended-question-swell-16322', 0.52, 1.80)
+    t = np.arange(len(ton)) / SR
+    duenn = filt(ton, hp=125, n=2)                               # ohne den Grundton bei 80 Hz
+    u = np.clip((t - 0.45) / 0.45, 0.0, 1.0)                     # der Grundton geht zuerst: der Ton wird duenn
+    ton = ton * (1.0 - u) + duenn * u
+    weg = 0.5 + 0.5 * np.cos(np.pi * np.clip((t - 0.50) / 0.60, 0.0, 1.0))      # bei 1,1 s ist der Ton weg
+    ton = blende(ton * weg, 0.08, 0.01)                          # weich hinein: der Ton schwillt selbst 0,3 s an
+    # Echter Windstoss: sein Anschwellen (0,45 bis 1,12 s der Aufnahme), dann sein Abklingen (ab 2,0 s)
+    w1 = lade('nature-wind-gust-11972', 0.45, 1.12)
+    w2 = lade('nature-wind-gust-11972', 2.00, 2.75)
+    k = int(0.12 * SR)
+    b = np.linspace(0, np.pi / 2, k)
+    wind = np.concatenate([w1[:-k], w1[-k:] * np.cos(b) + w2[:k] * np.sin(b), w2[k:]])
+    wind = blende(wind, 0.06, 0.45)
+    y = np.zeros(max(len(ton), len(wind)))
+    y[:len(ton)] += ton / _laut(ton)
+    y[:len(wind)] += wind / _laut(wind) * lin(-6.0)
+    return fertig(y, aus=0.30, ein=0.01), dict(
+        quelle='vidiq:horror-suspended-question-swell-16322 + vidiq:nature-wind-gust-11972',
+        warum='Der Ton ist dieselbe Aufnahme wie roger_ton („suspended question swell“), also mit denselben Linien '
+              '(144 Hz und 80 bis 87 Hz). Genommen ist sein Höhepunkt mit Ausklang, weich eingeblendet (0,15 s). '
+              'Zuerst geht der Grundton, nach 0,85 s ist der Ton weg. Darüber ein echter Windstoß („wind gust“, '
+              '500 bis 900 Hz): Er schwillt an, hat den Höhepunkt bei 0,4 bis 0,5 s und verweht bis 1,15 s. '
+              'Nichts ist erzeugt. Kein Schlag, kein Schrei.',
         sicherheit='mittel',
-        hinweis='Die Tonhöhe des eigentlichen roger_ton (andere Gruppe) kenne ich nicht. Weicht sie stark von 58 Hz ab, '
-                'hier die Grundfrequenz anpassen.')
+        hinweis='Der Wind ist aus zwei Stücken derselben Aufnahme geblendet (Anschwellen und Abklingen), '
+                'weil der ganze Stoß 3 s dauert.')
 
 
 def t_welle_strand_vorhang():
-    rng = np.random.default_rng(3004)
     welle = filt(lade('nature-beach-foam-retreat-0717', 1.75, 4.35), hp=70, lp=3500)
     welle = blende(welle, 0.015, 0.9)
     n = len(welle)
-    t = np.arange(n) / SR
-    # Vorhang: weiches, tiefes Stoff-Wehen in zwei Schueben
-    vor = filt(rng.standard_normal(n), hp=200, lp=1200, n=2)
-    schub = np.exp(-0.5 * ((t - 0.35) / 0.16) ** 2) + 0.7 * np.exp(-0.5 * ((t - 1.0) / 0.22) ** 2)
-    vor *= schub * (1.0 + 0.35 * np.sin(2 * np.pi * 7.0 * t + 0.6))
-    y = mische(n / SR, [(welle, 0.0, 0.0), (vor, 0.0, -9.0)])
+    # Vorhang: echtes Tuch, das gezogen wird („canvas curtain drag“), ohne Bass und ohne die Hoehen
+    vor = filt(lade('whoosh-canvas-curtain-drag-whoosh-low-pass-14096'), hp=160, lp=3500, n=2)
+    vor = blende(vor, 0.05, 0.35)
+    y = mische(n / SR, [(welle, 0.0, 0.0), (vor, 0.22, -9.0)])
     return fertig(y, aus=0.5, ein=0.015), dict(
-        quelle='vidiq:nature-beach-foam-retreat-0717 + erzeugt:' + SKRIPT + ' (Vorhang)',
+        quelle='vidiq:nature-beach-foam-retreat-0717 + vidiq:whoosh-canvas-curtain-drag-whoosh-low-pass-14096',
         warum='Welle: „beach foam retreat“ ist genau das Auslaufen einer Welle. Genommen ist das Stück, in dem der Pegel '
               'fällt und der Schaum heller wird (1,75 bis 4,35 s). Über 3,5 kHz abgesenkt: von innen gehört. '
-              'Vorhang: nicht in der Sammlung, erzeugt als weiches Stoff-Wehen (200 bis 1200 Hz), 9 dB leiser.',
+              'Vorhang: „canvas curtain drag whoosh low pass“, ein weiches Tuch-Wehen von 1,2 s, hier ohne Bass, '
+              'ab 0,22 s und 9 dB leiser. Nichts ist erzeugt.',
         sicherheit='mittel')
 
 
@@ -396,15 +416,18 @@ def t_wisch_schub():
         warum='„low air displacement“: reiner Luft-Wisch ohne Anschlag. 0,96 s, Höhepunkt bei 0,5 s, also genau auf der '
               'Szenengrenze (Versatz −0,45 s). Schwerpunkt 550 Hz, kein Nachhall. Passt zu „trocken, kurz“.',
         sicherheit='hoch',
-        hinweis='Varianten liegen als eigene Dateien daneben: wisch_schub__hoch, __runter (Tonhöhe gleitet), '
-                '__links, __rechts (Stereo, wandert zur Seite).')
+        hinweis='Varianten liegen als eigene Dateien daneben: wisch_schub__hoch (Tonhöhe steigt), __runter (rückwärts '
+                'abgespielt und gleitend tiefer: die Tonhöhe fällt), __links, __rechts (Stereo, wandert zur Seite).')
 
 
 def varianten_wisch():
     b = _wisch_basis()
     aus = {}
-    aus['hoch'] = fertig(gleit_umtasten(b, 0.82, 1.30), aus=0.05, ein=0.004)
-    aus['runter'] = fertig(gleit_umtasten(b, 1.25, 0.80), aus=0.05, ein=0.004)
+    aus['hoch'] = fertig(gleit_umtasten(b, 0.80, 1.20), aus=0.05, ein=0.004)
+    # runter: Im Original steigt die Tonhoehe von selbst (Schwerpunkt 283 -> 756 Hz). Darum rueckwaerts
+    # abgespielt (ohne den leisen Anfang) und dazu gleitend tiefer.
+    rueck = blende(b[::-1][int(0.07 * SR):], 0.12, 0.05)
+    aus['runter'] = fertig(gleit_umtasten(rueck, 1.20, 0.75), aus=0.05, ein=0.004)
     m = fertig(b, aus=0.05, ein=0.004)
     lauf = np.linspace(0.0, 1.0, len(m))
     for name, vz in (('links', -1.0), ('rechts', 1.0)):
@@ -415,28 +438,27 @@ def varianten_wisch():
 
 
 def t_kraehen_auffliegen():
-    rng = np.random.default_rng(3006)
     ruf1 = lade('nature-crow-caw-0782', 0.00, 0.78)
     ruf3 = umtasten(lade('nature-crow-caw-0782', 1.67, 2.44), 1.06)
-    d = 1.7
-    fl = np.zeros(int(d * SR))
-    # drei Voegel, jeder mit eigener Schlagfolge (6 bis 7,5 Schlaege je Sekunde), sie werden leiser
-    for start, rate, zahl, g0 in ((0.00, 6.3, 9, 0.0), (0.07, 7.4, 10, -2.0), (0.19, 6.8, 8, -3.0)):
-        zeiten, pegel, t = [], [], start
-        for i in range(zahl):
-            zeiten.append(t)
-            pegel.append(g0 - 1.6 * i)
-            t += (1.0 / rate) * rng.uniform(0.88, 1.12)
-        fl += stoss_folge(d, zeiten, pegel, 0.085, 0.024, 180, 2200, rng, anstieg=0.010)
-    y = mische(d, [(ruf1, 0.04, 0.0), (ruf3, 0.80, -4.0), (fl, 0.0, -6.0)])
+    d = 1.6
+    # Fluegel: echte Fluegelschlaege („pigeon wings takeoff“), tiefer abgespielt (groesserer Vogel), zwei Voegel versetzt
+    q = lade('nature-pigeon-wings-takeoff-0785')
+    v1 = umtasten(q[:int(1.50 * SR)], 0.85)
+    v2 = umtasten(q[int(0.29 * SR):int(1.50 * SR)], 0.78)
+    fl = mische(d, [(v1, 0.0, 0.0), (v2, 0.13, -3.0)])
+    fl = fl * lin(-7.0 * np.arange(len(fl)) / len(fl))          # sie fliegen weg: wird leiser
+    y = mische(d, [(ruf1, 0.04, 0.0), (ruf3, 0.50, -4.0), (fl, 0.0, -4.0)])
     y = filt(y, lp=6500, n=2)
     return fertig(y, aus=0.25), dict(
-        quelle='vidiq:nature-crow-caw-0782 + erzeugt:' + SKRIPT + ' (Flügel)',
-        warum='Krächzen: „crow caw“, zwei der drei Rufe (je 0,75 s, tonhaltig um 600 bis 750 Hz). '
-              'Flügel: Die Treffer „crow wings flapping“ passen in der Messung nicht (11831 ist gleichmäßiges Rauschen '
-              'ohne Schläge, 11832 hat tonhaltige Stöße alle 0,5 s, das sind eher Rufe). Darum Flügelschlag erzeugt: '
-              'drei Vögel, 6 bis 7,5 dumpfe Luftschläge je Sekunde, werden leiser. Über 6,5 kHz abgesenkt: mittlere Entfernung.',
-        sicherheit='mittel')
+        quelle='vidiq:nature-crow-caw-0782 + vidiq:nature-pigeon-wings-takeoff-0785',
+        warum='Krächzen: „crow caw“, zwei der drei Rufe (je 0,75 s, tonhaltig um 600 bis 750 Hz), der zweite setzt '
+              'bei 0,5 s ein, damit er auch im kurzen Einsatz in C02 (0,8 s) zu hören ist. '
+              'Flügel: „pigeon wings takeoff“, echte Flügelschläge mit klaren Einsätzen. 15 und 22 % tiefer abgespielt '
+              '(größerer Vogel), zwei Vögel um 0,13 s versetzt, wird leiser. Die Treffer „crow wings flapping“ passen in '
+              'der Messung nicht (11831 ist gleichmäßiges Rauschen ohne Schläge, 11832 hat tonhaltige Stöße alle 0,5 s). '
+              'Über 6,5 kHz abgesenkt: mittlere Entfernung. Nichts ist erzeugt.',
+        sicherheit='mittel',
+        hinweis='Die Flügel sind von einer Taube, nicht von einer Krähe. Bitte anhören, ob sie tief genug klingen.')
 
 
 def t_wald_baumhaus():
@@ -453,8 +475,9 @@ def t_wald_baumhaus():
     return atmo_fertig(y), dict(
         quelle='vidiq:nature-autumn-woodland-rustle-0760 + vidiq:nature-crow-caw-0782 + vidiq:foley-rope-creak-12452',
         warum='Bett: „autumn woodland rustle“, gleichmäßiges Laub-Rauschen ohne Einzelereignis, Schwerpunkt 1,1 kHz. '
-              'Ruhig, keine Insekten, keine Affen. Darin zwei ferne Krähen (gedämpft, 24 und 28 dB unter Vollpegel) '
-              'und zweimal das Seil („rope creak“, tonhaltiges Knarren um 950 Hz). 8,0 s, Naht überblendet.',
+              'Ruhig, keine Insekten, keine Affen. Darin zwei ferne Krähen (gedämpft, Spitze auf Höhe des mittleren Laub-Pegels und 4 dB darunter) '
+              'und zweimal das Seil („rope creak“, tonhaltiges Knarren um 950 Hz, Spitze 7 und 3 dB über dem mittleren '
+              'Laub-Pegel). 8,0 s, Naht überblendet.',
         sicherheit='mittel',
         hinweis='wald_berg (andere Gruppe) kenne ich nicht. Klingt der Wechsel B01 → B03 fremd, das Bett von wald_berg '
                 'nehmen und nur Krähen und Seil von hier darüberlegen.')
@@ -463,13 +486,15 @@ def t_wald_baumhaus():
 def t_fuesse_aufsetzen_erde():
     s1 = umtasten(lade('foley-footsteps-on-dirt-11429', 0.04, 0.24), 1.18)
     s2 = umtasten(lade('foley-footsteps-on-dirt-11429', 0.89, 1.08), 1.18)
-    y = mische(0.46, [(blende(s1, 0.006, 0.03), 0.0, 0.0), (blende(s2, 0.006, 0.03), 0.075, -3.0)])
+    s3 = umtasten(lade('foley-footsteps-on-dirt-11429', 1.74, 1.93), 1.18)
+    y = mische(0.50, [(blende(s1, 0.006, 0.03), 0.0, 0.0), (blende(s2, 0.006, 0.03), 0.12, -3.0),
+                      (blende(s3, 0.010, 0.05), 0.27, -10.0)])
     y = filt(y, hp=80, lp=3200, n=2)
     return fertig(y, aus=0.06, ein=0.006), dict(
         quelle='vidiq:foley-footsteps-on-dirt-11429',
         warum='„footsteps on dirt“: klar getrennte Schritte auf Erde, je 0,15 s, Schwerpunkt 500 Hz. '
-              'Zwei Schritte 75 ms nacheinander (zwei Füße), 18 % höher umgetastet (klein, leicht), '
-              'Höhen über 3,2 kHz abgesenkt und weicher Anstieg: sanft.',
+              'Zwei Schritte 120 ms nacheinander (zwei Füße), danach ein dritter, 10 dB leiser '
+              '(das Kind fängt sich). 18 % höher umgetastet (klein, leicht), Höhen über 3,2 kHz abgesenkt, weicher Anstieg: sanft.',
         sicherheit='mittel')
 
 
@@ -487,31 +512,16 @@ def t_blaetterwirbel():
         sicherheit='hoch')
 
 
-def _blech(rng, zahl):
-    """Leises Blech-Klappern: ein paar kurze Schlaege auf duennes Blech."""
-    d = 0.12 * zahl + 0.3
-    y = np.zeros(int(d * SR))
-    t = 0.0
-    fr = np.sort(rng.uniform(600, 5200, 6))
-    for i in range(zahl):
-        ta = moden(0.25, fr * rng.uniform(0.985, 1.015, 6), rng.uniform(0.025, 0.08, 6),
-                   rng.uniform(0.4, 1.0, 6), rng)
-        kl = filt(rng.standard_normal(int(0.004 * SR)), hp=1500)
-        ta[:len(kl)] += 0.6 * nspitze(kl)
-        a = int(t * SR)
-        y[a:a + len(ta)] += ta[:len(y) - a] * lin(-3.0 * i * rng.uniform(0.5, 1.2))
-        t += rng.uniform(0.05, 0.12)
-    return y
-
-
 def t_muellberg_abend():
-    rng = np.random.default_rng(3010)
     d = 10.0
     wind = filt_kreis(schleife(ebne(lade('nature-desert-wind-0725'), 0.75), d, 1.5), hp=70, n=2)
     y = stereo_aus_schleife(nrms(wind, -24.0), 4.3)
-    lege(y, _blech(rng, 3), 1.6, -19.0, pan=0.35)
-    lege(y, _blech(rng, 4), 4.9, -17.0, pan=-0.3)
-    lege(y, _blech(rng, 2), 7.7, -21.0, pan=0.5)
+    # Blech: echte Aufnahmen („sheet metal rattling“), ueber 5 kHz abgesenkt (nicht direkt am Ohr)
+    b1 = filt(lade('foley-sheet-metal-rattling-12727'), lp=5000, n=2)
+    b2 = filt(lade('foley-sheet-metal-rattling-12728', 0.0, 1.45), lp=5000, n=2)
+    lege(y, blende(b1, 0.002, 0.15), 1.6, -19.0, pan=0.35)
+    lege(y, blende(b2, 0.002, 0.30), 4.9, -17.0, pan=-0.3)
+    lege(y, blende(umtasten(b1, 0.90), 0.002, 0.15), 7.7, -21.0, pan=0.5)
     p1 = filt(lade('foley-paper-rustle-11698', 1.70, 2.70), hp=800)
     p2 = filt(lade('foley-paper-rustle-11698', 0.28, 0.92), hp=800)
     lege(y, blende(p1, 0.05, 0.2), 3.0, -21.0, pan=0.6)
@@ -521,12 +531,13 @@ def t_muellberg_abend():
     lege(y, blende(k1, 0.02, 0.15), 6.2, -25.0, pan=-0.6)
     lege(y, blende(k2, 0.02, 0.15), 0.9, -28.0, pan=0.4)
     return atmo_fertig(y), dict(
-        quelle='vidiq:nature-desert-wind-0725 + vidiq:foley-paper-rustle-11698 + vidiq:nature-crow-caw-0782 + erzeugt:'
-               + SKRIPT + ' (Blech)',
+        quelle='vidiq:nature-desert-wind-0725 + vidiq:foley-paper-rustle-11698 + vidiq:nature-crow-caw-0782 + '
+               'vidiq:foley-sheet-metal-rattling-12727 + vidiq:foley-sheet-metal-rattling-12728',
         warum='Bett: „desert wind“, kahler Wind ohne Laub und ohne Wasser, Schwerpunkt 900 Hz, Pegelbogen geglättet. '
               'Darin: zwei ferne Krähen (gedämpft), zweimal Papier („paper rustle“, nur Höhen, leise) und dreimal '
-              'leises Blech-Klappern. Blech hat die Sammlung nicht („scrap metal“, „tin can rattle“: keine Treffer), '
-              'darum erzeugt. Kein Feuer. 10,0 s, Naht überblendet.',
+              'leises Blech-Klappern aus echten Aufnahmen („sheet metal rattling“: einmal das kurze Klappern von 0,5 s, '
+              'einmal das längere von 1,45 s, einmal das kurze 10 % tiefer). Nichts ist erzeugt. Kein Feuer. '
+              '10,0 s, Naht überblendet.',
         sicherheit='mittel')
 
 
@@ -543,12 +554,14 @@ def t_druckwelle():
     stoss = blende(lade('boom-double-low-thump-0176', 0.0, 0.40), 0.001, 0.06)
     luft = umtasten(lade('whoosh-low-air-displacement-0126'), 0.62)[:int(1.28 * SR)]
     luft = blende(luft, 0.01, 0.45)
-    y = mische(1.34, [(stoss, 0.0, 0.0), (luft, 0.03, -5.0)])
+    y = mische(1.34, [(stoss, 0.0, 0.0), (luft, 0.03, -3.0)])
+    y = band_heben(y, 300, 1500, 5.0)
     return fertig(y, aus=0.25), dict(
         quelle='vidiq:boom-double-low-thump-0176 + vidiq:whoosh-low-air-displacement-0126',
         warum='Stoß: der erste Schlag aus „double low thump“ (Anschlag bei 0 ms, Schwerpunkt 135 Hz). '
               'Luft: „low air displacement“, auf 62 % Tempo umgetastet (tiefer, 1,3 s lang), setzt 30 ms nach dem Stoß ein '
-              'und klingt aus. Zusammen: tiefer Stoß, dann dehnt sich die Luft aus.',
+              'und klingt aus. Zusammen: tiefer Stoß, dann dehnt sich die Luft aus. Das Band 300 bis 1500 Hz ist um '
+              '5 dB angehoben, damit auf dem Handy-Lautsprecher mehr als ein Rest bleibt.',
         sicherheit='mittel')
 
 
@@ -590,10 +603,10 @@ def t_wind_welle_bug():
 
 def t_saebel_durch_flamme():
     klinge = lade('whoosh-thin-blade-of-air-0108')
-    flamme = filt(lade('nature-fire-whoosh-12604', 0.42, 1.25), hp=60)
+    flamme = filt(lade('nature-fire-whoosh-12604', 0.42, 1.25), hp=80)
     zisch = lade('nature-campfire-crackle-burst-0791', 0.0, 0.6)
     zisch = zisch * huelle_exp(len(zisch), 0.16, 0.03)
-    y = mische(0.98, [(klinge, 0.0, 0.0), (blende(flamme, 0.02, 0.3), 0.10, -2.0), (zisch, 0.12, -10.0)])
+    y = mische(0.98, [(klinge, 0.0, 0.0), (blende(flamme, 0.02, 0.3), 0.10, -5.0), (zisch, 0.12, -8.0)])
     return fertig(y, aus=0.2), dict(
         quelle='vidiq:whoosh-thin-blade-of-air-0108 + vidiq:nature-fire-whoosh-12604 + vidiq:nature-campfire-crackle-burst-0791',
         warum='Säbel: „thin blade of air“, heller Luft-Zisch, 0,49 s, ohne Metall-Klang und ohne Treffer. '
@@ -603,39 +616,46 @@ def t_saebel_durch_flamme():
 
 
 def t_papier_verbrennt():
-    zuend = filt(lade('nature-fire-whoosh-12604', 0.50, 1.20), hp=200)
-    knack = lade('nature-fire-crackling-7320', 0.0, 1.55)
+    zuend = filt(lade('nature-fire-whoosh-12604', 0.50, 1.20), hp=300, n=4)
+    # Knistern ohne das tiefe Wummern der Aufnahme (Linie bei 82 Hz): ein Brief ist kein grosses Feuer
+    knack = filt(lade('nature-fire-crackling-7320', 0.0, 1.55), hp=250)
     # die Knackser sind sehr spitz: etwas einebnen, damit nicht nur der erste zaehlt
     knack = np.sign(knack) * np.abs(knack / np.abs(knack).max()) ** 0.6
+    knack = filt(knack, hp=250)
     papier = lade('foley-paper-crumpling-6221', 0.24, 1.50)
     papier = papier * np.exp(-np.arange(len(papier)) / SR / 0.6)
     y = mische(1.58, [(blende(zuend, 0.01, 0.3), 0.0, -5.0), (knack, 0.03, 0.0), (papier, 0.05, -9.0)])
     return fertig(y, aus=0.35), dict(
         quelle='vidiq:nature-fire-crackling-7320 + vidiq:nature-fire-whoosh-12604 + vidiq:foley-paper-crumpling-6221',
-        warum='Knistern: „fire crackling“, einzelne spitze Knackser (20 in 4 s). Aufflammen: „fire whoosh“ ohne Bass '
-              '(kleine Flamme), 5 dB leiser. Papier: „paper crumpling“, leise darunter, klingt aus: das Blatt rollt sich ein.',
+        warum='Knistern: „fire crackling“, einzelne spitze Knackser (20 in 4 s), erst ab 250 Hz durchgelassen: '
+              'Das tiefe Wummern der Aufnahme fehlt, es klingt nach kleiner Flamme. Aufflammen: „fire whoosh“ erst ab 300 Hz, '
+              '5 dB leiser. Papier: „paper crumpling“, leise darunter, klingt aus: das Blatt rollt sich ein.',
         sicherheit='mittel')
 
 
 def t_schritt_schwer_fels():
     stein = umtasten(lade('foley-footstep-on-stone-11949'), 0.85)
+    stiefel = lade('foley-heavy-boot-stomp-0631')
     nass = filt(lade('nature-puddle-splash-0742', 0.0, 0.42), hp=400)
     nass = nass * huelle_exp(len(nass), 0.09, 0.004)
-    y = mische(0.46, [(stein, 0.0, 0.0), (nass, 0.008, -9.0)])
+    y = mische(0.46, [(stiefel, 0.0, 0.0), (stein, 0.0, -2.0), (nass, 0.008, -12.0)])
+    y = band_heben(y, 300, 2000, 4.0)
     return fertig(y, aus=0.08), dict(
-        quelle='vidiq:foley-footstep-on-stone-11949 + vidiq:nature-puddle-splash-0742',
-        warum='Schritt: „footstep on stone“, ein einzelner dumpfer Tritt (Schwerpunkt 130 Hz), 15 % tiefer umgetastet: schwer. '
-              'Nass: der Anfang von „puddle splash“, auf 0,3 s gekürzt, ohne Bass, 9 dB leiser.',
+        quelle='vidiq:foley-heavy-boot-stomp-0631 + vidiq:foley-footstep-on-stone-11949 + vidiq:nature-puddle-splash-0742',
+        warum='Schritt: „heavy boot stomp“ (schwerer Tritt, 0,2 s, drei Viertel der Energie unter 300 Hz) und darauf '
+              '„footstep on stone“, 15 % tiefer umgetastet. Nass: der Anfang von „puddle splash“, auf 0,3 s gekürzt, '
+              'ohne Bass, 12 dB leiser: Der Tritt trägt, das Wasser ist nur Beiwerk. Das Band 300 bis 2000 Hz ist um 4 dB '
+              'angehoben (Handy-Lautsprecher).',
         sicherheit='mittel')
 
 
 def t_feuerwand_hoch():
-    fauch = lade('nature-fire-whoosh-12603')
+    fauch = filt(lade('nature-fire-whoosh-12603'), hp=40)
     zisch = lade('nature-campfire-crackle-burst-0791')
     prassel = lade('nature-fire-crackling-7320', 0.25, 2.85)
     prassel = np.sign(prassel) * np.abs(prassel / np.abs(prassel).max()) ** 0.6
-    y = mische(2.9, [(fauch, 0.0, 0.0), (blende(zisch, 0.05, 0.6), 0.12, -11.0),
-                     (blende(prassel, 0.25, 0.6), 0.45, -8.0)])
+    y = mische(2.9, [(fauch, 0.0, 0.0), (blende(zisch, 0.05, 0.6), 0.12, -8.0),
+                     (blende(prassel, 0.25, 0.6), 0.45, -5.0)])
     return fertig(y, aus=0.6), dict(
         quelle='vidiq:nature-fire-whoosh-12603 + vidiq:nature-fire-crackling-7320 + vidiq:nature-campfire-crackle-burst-0791',
         warum='Fauchen: „fire whoosh“, sofort da, 1,1 s laut und sehr tief (Schwerpunkt 94 Hz), also ein großes Feuer. '
@@ -645,12 +665,21 @@ def t_feuerwand_hoch():
 
 def t_schnarcher_abwehr():
     schnarch = blende(lade('reaction-snoring-12441', 0.09, 0.57), 0.004, 0.06)
+    mitte = blende(lade('fun-sleeping-beast-snoring-16177', 0.25, 0.73), 0.03, 0.06)
     stoss = umtasten(lade('foley-body-falling-11951', 0.0, 0.36), 1.12)
-    y = mische(0.80, [(schnarch, 0.0, 0.0), (stoss, 0.47, 0.0)])
+    koerper = filt(lade('boom-cardboard-box-slam-impact-soft-14139'), lp=600, n=2)
+    polster = blende(lade('boom-padded-punch-13769', 0.057, None), 0.001, 0.05)
+    y = mische(0.80, [(schnarch, 0.0, 0.0), (mitte, 0.0, -4.0), (stoss, 0.47, 0.0), (koerper, 0.47, -5.0),
+                      (polster, 0.47, -4.0)])
+    y = band_heben(y, 300, 1500, 5.0)
     return fertig(y, aus=0.06), dict(
-        quelle='vidiq:reaction-snoring-12441 + vidiq:foley-body-falling-11951',
+        quelle='vidiq:reaction-snoring-12441 + vidiq:fun-sleeping-beast-snoring-16177 + vidiq:foley-body-falling-11951 + '
+               'vidiq:boom-cardboard-box-slam-impact-soft-14139 + vidiq:boom-padded-punch-13769',
         warum='Schnarcher: „snoring“, der erste Zug, sehr tief (80 Hz), nach 0,47 s abgeschnitten. '
-              'Direkt danach der dumpfe Stoß („body falling“, 12 % höher als in A01). Zusammen 0,8 s.',
+              'Weil 80 Hz auf dem Handy kaum zu hören sind, liegt 4 dB leiser ein zweiter Schnarcher mit Mitten darüber '
+              '(„sleeping beast snoring“, um 550 Hz, Trickfilm-Art: passt zu „komisch“). Direkt danach der dumpfe Stoß '
+              '(„body falling“, 12 % höher als in A01, dazu „impact soft“ unter 600 Hz und „padded punch“). '
+              'Das Band 300 bis 1500 Hz ist um 5 dB angehoben (Handy-Lautsprecher). Zusammen 0,8 s.',
         sicherheit='mittel')
 
 
@@ -676,10 +705,10 @@ def t_stiefel_viele_planken():
     B = [lade(br, 0.68, 0.86), lade(br, 1.36, 1.58), lade(br, 1.93, 2.09), lade(br, 2.35, 2.57), lade(br, 2.99, 3.14)]
     D = [lade(st, 0.79, 1.10), lade(st, 2.09, 2.50), lade(st, 2.73, 3.05)]
     f = lambda s: blende(s, 0.002, 0.04)
-    plan = [(f(B[1]), 0.00, 0.0), (f(D[0]), 0.06, -3.0), (f(B[0]), 0.13, -4.0), (f(D[1]), 0.21, -2.0),
-            (f(B[3]), 0.27, -1.0), (f(B[2]), 0.36, -5.0), (f(D[2]), 0.44, -3.0), (f(B[4]), 0.52, -6.0),
-            (f(umtasten(B[1], 0.93)), 0.60, -4.0), (f(umtasten(D[0], 1.06)), 0.70, -7.0)]
-    y = filt(mische(1.1, plan), hp=60)
+    plan = [(f(B[1]), 0.00, 0.0), (f(D[0]), 0.06, -6.0), (f(B[0]), 0.13, -3.0), (f(D[1]), 0.21, -5.0),
+            (f(B[3]), 0.27, -1.0), (f(B[2]), 0.36, -4.0), (f(D[2]), 0.44, -6.0), (f(B[4]), 0.52, -5.0),
+            (f(umtasten(B[1], 0.93)), 0.60, -4.0), (f(umtasten(D[0], 1.06)), 0.70, -9.0)]
+    y = filt(mische(1.1, plan), hp=70)
     return fertig(y, aus=0.12), dict(
         quelle='vidiq:foley-footsteps-across-a-wooden-bridge-12627 + vidiq:foley-hollow-footsteps-on-a-wooden-dock-6206',
         warum='Zehn einzelne Tritte auf Holz aus zwei Aufnahmen („wooden bridge“, „hollow wooden dock“), dicht versetzt '
@@ -712,69 +741,65 @@ def t_kauen_schmatzen():
 
 
 def t_frucht_rollt():
-    rng = np.random.default_rng(3026)
-    d = 1.75
-    n = int(d * SR)
-    t = np.arange(n) / SR
-    # Die Frucht wird langsamer: Umdrehungen je Sekunde von 7 auf 2, bei 1,55 s bleibt sie liegen
-    stopp = 1.55
-    u = np.clip(1.0 - t / stopp, 0.0, 1.0)
-    dreh = 2.0 + 5.0 * u ** 0.8
-    phase = 2 * np.pi * np.cumsum(dreh) / SR
-    roll = filt(rng.standard_normal(n), hp=90, lp=700, n=2)
-    roll *= (0.55 + 0.45 * np.sin(phase)) * (0.25 + 0.75 * u ** 0.7) * (t < stopp)
-    # Holzboden schwingt mit
-    holz = moden(0.12, [170, 310, 520], [0.030, 0.022, 0.015], [1.0, 0.6, 0.35])
-    roll = np.convolve(roll, holz / np.abs(holz).sum())[:n]
-    # Fugen zwischen den Planken: dumpfes Tock, die Abstaende werden groesser
-    weg = np.cumsum(dreh * (t < stopp)) / SR
-    tock = np.zeros(n)
-    for k in np.arange(0.9, weg[-1], 1.25):
-        a = int(np.argmax(weg >= k))
-        s = moden(0.09, [150, 380, 910], [0.028, 0.016, 0.008], [1.0, 0.5, 0.2])
-        kl = filt(rng.standard_normal(int(0.003 * SR)), hp=800, lp=4000)
-        s[:len(kl)] += 0.35 * nspitze(kl)
-        staerke = 0.45 + 0.55 * u[a]
-        e = min(n, a + len(s))
-        tock[a:e] += staerke * nspitze(s)[:e - a]
-    y = nspitze(roll) + 0.6 * nspitze(tock)
+    # Echtes Rollen auf Holz: „wooden wheel steady rolling pass“. Der Pegelbogen der Vorbeifahrt wird geebnet,
+    # dann hoeher abgespielt (kleiner als ein Rad) und dabei langsamer: Tempo und Tonhoehe fallen von 145 auf 85 %.
+    rad = ebne(lade('foley-wooden-wheel-steady-rolling-pass-2161', 0.10, 1.85), 1.0, 0.15)
+    stopp = 1.50
+    roll = gleit_umtasten(rad, 1.45, 0.85)[:int(stopp * SR)]
+    t = np.arange(len(roll)) / SR
+    roll = blende(roll * lin(-14.0 * (t / stopp) ** 1.2), 0.02, 0.10)      # wird leiser und bleibt bei 1,5 s liegen
+    # Fugen zwischen den Planken: ein kleines hohles Holz-Tock, die Abstaende werden groesser
+    weg = np.cumsum(1.45 - 0.60 * t / stopp) / SR
+    tock = lade('fun-hollow-block-knock-0166')
+    teile = [(roll, 0.0, 0.0)]
+    for i, s in enumerate(np.arange(0.22, weg[-1], 0.36)):
+        a = int(np.argmax(weg >= s)) / SR
+        teile.append((umtasten(tock, 1.0 if i % 2 == 0 else 0.94), a, -9.0 - 6.0 * a / stopp))
+    y = mische(1.72, teile)
     return fertig(y, aus=0.15, ein=0.005), dict(
-        quelle='erzeugt:' + SKRIPT,
-        warum='Die Sammlung hat kein Rollen auf Holz („ball rolling wood“, „marble rolling“: keine Treffer; '
-              '„wooden wheel rolling pass“ ist ein Rad). Erzeugt: tiefes Roll-Rauschen (90 bis 700 Hz), das im Takt der '
-              'Umdrehung schwankt und von 7 auf 2 Umdrehungen je Sekunde langsamer wird, dazu ein dumpfes Tock an jeder '
-              'Plankenfuge. Bei 1,55 s bleibt die Frucht liegen.',
-        sicherheit='mittel')
+        quelle='vidiq:foley-wooden-wheel-steady-rolling-pass-2161 + vidiq:fun-hollow-block-knock-0166',
+        warum='Rollen: „wooden wheel steady rolling pass“, echtes Rollen auf Holz. Der Pegelbogen der Vorbeifahrt ist '
+              'geebnet. Abgespielt mit 145 % am Anfang bis 85 % am Ende (im Mittel 15 % höher: die Frucht ist kleiner '
+              'als ein Rad). So werden Tempo und Tonhöhe langsamer, der Pegel fällt um 14 dB, bei 1,5 s bleibt die Frucht '
+              'liegen. An fünf Plankenfugen ein kleines hohles Holz-Tock („hollow block knock“, 9 bis 15 dB leiser), '
+              'die Abstände werden größer. Nichts ist erzeugt.',
+        sicherheit='mittel',
+        hinweis='Heikle Stelle F02. Bitte anhören: Es soll nach einer festen Frucht klingen, nicht nach einem Wagenrad.')
 
 
 def t_hand_auf_schulter():
     x = lade('foley-cloth-rustle-12317', 0.325, 0.81)
-    y = x + 0.6 * filt(x, lp=200, n=2)
-    return fertig(filt(y, hp=40), aus=0.10), dict(
+    y = x + 0.25 * filt(x, lp=200, n=2)
+    y = band_heben(y, 300, 3000, 5.0)
+    return fertig(filt(y, hp=60, n=2), aus=0.10), dict(
         quelle='vidiq:foley-cloth-rustle-12317',
         warum='Der mittlere Teil von „cloth rustle“ (ab 0,33 s): dort liegt ein dumpfer Schlag im Stoff '
-              '(Schwerpunkt 170 bis 390 Hz, 10 dB über dem Rascheln davor). Die Tiefen unter 200 Hz sind angehoben: schwer.',
+              '(Schwerpunkt 170 bis 390 Hz, 10 dB über dem Rascheln davor). Die Tiefen unter 200 Hz sind nur leicht '
+              'angehoben (schwer), das Band 300 bis 3000 Hz um 5 dB, unter 60 Hz ist abgeschnitten: So bleibt mehr vom Stoff, '
+              'auch auf dem Handy.',
         sicherheit='mittel')
 
 
 def t_wind_mantel_flattert():
-    rng = np.random.default_rng(3028)
     d = 1.5
+    # Echtes flatterndes Tuch („tent canvas flapping in a snowstorm“, 14 Schlaege je Sekunde), mit 55 % Tempo
+    # abgespielt: ein grosser schwerer Mantel schlaegt langsamer und tiefer.
+    tuch = lade('foley-tent-canvas-flapping-in-a-snowstorm-16530', 0.50, 1.34)
+    mantel = umtasten(tuch, 0.55)[:int(d * SR)]
+    mantel = mantel * lin(-4.0 * np.arange(len(mantel)) / len(mantel))
     wind = lade('nature-wind-gust-11971', 1.20, 2.70)
     t = np.arange(len(wind)) / SR
     wind = wind * (0.7 + 0.3 * np.sin(np.pi * t / d))
-    zeiten = [0.015, 0.21, 0.37, 0.60, 0.78, 0.93, 1.16]
-    pegel = [0.0, -3.0, -1.0, -4.0, -2.0, -5.0, -6.0]
-    schlag = stoss_folge(d, zeiten, pegel, 0.20, 0.055, 120, 1400, rng, anstieg=0.006)
-    knall = stoss_folge(d, [z + 0.004 for z in zeiten], [p - 2.0 for p in pegel], 0.03, 0.006, 1800, 5000, rng,
-                        anstieg=0.001)
-    y = mische(d, [(schlag, 0.0, 0.0), (knall, 0.0, -13.0), (wind, 0.0, -7.0)])
+    y = mische(d, [(blende(mantel, 0.004, 0.2), 0.0, 0.0), (wind, 0.0, -7.0)])
     return fertig(y, aus=0.25), dict(
-        quelle='erzeugt:' + SKRIPT + ' (Mantel) + vidiq:nature-wind-gust-11971',
-        warum='Flatternden Stoff hat die Sammlung nicht („coat flapping“, „flag flapping“, „sail flapping“, '
-              '„cloth flapping“: keine Treffer). Erzeugt: sieben dumpfe Stoff-Schläge (120 bis 1400 Hz) in ungleichem '
-              'Abstand, etwa fünf je Sekunde, jeder mit kleinem hellem Knall. Darunter Wind aus der Sammlung („wind gust“).',
-        sicherheit='mittel')
+        quelle='vidiq:foley-tent-canvas-flapping-in-a-snowstorm-16530 + vidiq:nature-wind-gust-11971',
+        warum='Mantel: „tent canvas flapping in a snowstorm“, echtes Tuch, das im Wind schlägt. Genommen sind 0,84 s '
+              'aus dem lauten Teil (0,50 bis 1,34 s), mit 55 % Tempo abgespielt: aus 14 Schlägen je Sekunde werden etwa 8, '
+              'der Klang wird eine knappe Oktave tiefer (großer schwerer Mantel). Darunter Wind aus der Sammlung („wind gust“), '
+              '7 dB leiser. Nichts ist erzeugt.',
+        sicherheit='mittel',
+        hinweis='Dieselbe Aufnahme nutzen hut_flattert und flagge_flattert (andere Gruppen), dort andere Stellen und '
+                'schneller abgespielt.')
 
 
 def t_schritte_sand_stopp():
@@ -835,7 +860,7 @@ def t_sog_gross_verschluckt():
     grollen = lade('boom-explosive-impact-01')[::-1]
     grollen = umtasten(grollen, len(grollen) / n)[:n]
     grollen = np.pad(grollen, (0, n - len(grollen)))
-    y = nspitze(grollen) + lin(-3.0) * nspitze(sog)
+    y = lin(-3.0) * nspitze(filt(grollen, hp=45)) + nspitze(sog)
     # ploetzliches Ende: in 12 ms weg
     y = blende(y, 0.004, 0.012)
     y = kopf_weg(y - y.mean())
@@ -848,51 +873,38 @@ def t_sog_gross_verschluckt():
 
 
 def t_ketten_einrasten():
-    schloss = lade('click-lever-lock-slow-action-13454', 0.03, 0.47)
-    k1 = lade('foley-heavy-metal-rods-clanking-15807', 0.00, 0.25)
-    k2 = lade('foley-heavy-metal-rods-clanking-15807', 0.64, 0.86)
+    # Je Klack genau ein Einsatz: ein einzelner Klick des Hebel-Schlosses, ein einzelner Schlag der Eisenstangen
+    # (mit Nachklang) und ein dumpfer Eisen-Koerper. Alle drei setzen 5 ms nach Stueck-Anfang ein.
+    klick1 = blende(lade('click-lever-lock-slow-action-13454', 0.335, 0.50), 0.001, 0.04)
+    klick2 = blende(lade('click-lever-lock-slow-action-13454', 0.845, 0.92), 0.001, 0.02)
+    stange = blende(lade('foley-heavy-metal-rods-clanking-15807', 0.195, 0.45), 0.001, 0.08)
     dumpf = lade('foley-dull-metallic-thud-14246')
-    y = mische(0.72, [(schloss, 0.0, 0.0), (blende(k1, 0.001, 0.05), 0.018, -4.0),
-                      (blende(k2, 0.001, 0.05), 0.268, -4.0), (dumpf, 0.018, -6.0),
-                      (umtasten(dumpf, 0.94), 0.268, -6.0)])
+    kette = blende(lade('foley-chains-rattle-11941', 0.0, 0.45), 0.03, 0.2)
+    y = mische(0.74, [(klick1, 0.0, 0.0), (stange, 0.0, -4.0), (dumpf, 0.0, -6.0),
+                      (klick2, 0.27, 0.0), (umtasten(stange, 0.94), 0.27, -4.0), (umtasten(dumpf, 0.94), 0.27, -6.0),
+                      (kette, 0.34, -18.0)])
     return fertig(y, aus=0.10), dict(
         quelle='vidiq:click-lever-lock-slow-action-13454 + vidiq:foley-heavy-metal-rods-clanking-15807 + '
-               'vidiq:foley-dull-metallic-thud-14246',
+               'vidiq:foley-dull-metallic-thud-14246 + vidiq:foley-chains-rattle-11941',
         warum='Handschellen hat die Sammlung nicht („handcuffs“, „shackles“: keine Treffer). Gebaut aus Eisen: '
-              'zwei Klicks eines Hebel-Schlosses im Abstand von 0,25 s („lever lock“), auf jedem ein Schlag schwerer '
-              'Eisenstangen („heavy metal rods clanking“) und ein dumpfer Eisen-Körper („dull metallic thud“). '
-              'Zweimal Klack, zusammen 0,7 s.',
+              'zweimal Klack im Abstand von 0,27 s. Jeder Klack hat genau einen Einsatz: ein einzelner Klick eines '
+              'Hebel-Schlosses („lever lock“), ein einzelner Schlag schwerer Eisenstangen mit Nachklang („heavy metal rods '
+              'clanking“) und ein dumpfer Eisen-Körper („dull metallic thud“). Der zweite Klack ist 6 % tiefer. '
+              'Danach ein sehr leises Nachklirren der Kette („chains rattle“, 18 dB leiser). Zusammen 0,74 s.',
         sicherheit='mittel')
 
 
-def _flaggen(d, rng):
-    """Viele Flaggen im Wind, als Kreis gebaut (Ereignisse laufen ueber die Naht)."""
-    n = int(d * SR)
-    y = np.zeros((n, 2))
-    for i in range(6):
-        rate = rng.uniform(3.4, 6.2)
-        pan = rng.uniform(-0.9, 0.9)
-        staerke = rng.uniform(-6.0, 0.0)
-        phase = rng.uniform(0, 2 * np.pi)
-        zahl = int(round(rate * d))
-        m = np.zeros(n)
-        for k in range(zahl):
-            t = (k + rng.uniform(-0.18, 0.18)) * d / zahl
-            boe = 0.5 + 0.5 * np.sin(2 * np.pi * t / d * (1 + i % 2) + phase)   # ganze Wellen je Schleife
-            g = staerke - 9.0 * (1.0 - boe) + rng.uniform(-2.0, 2.0)
-            ln = int(0.11 * SR)
-            s = rng.standard_normal(ln) * huelle_exp(ln, rng.uniform(0.022, 0.04), 0.004) * lin(g)
-            idx = (int(t * SR) + np.arange(ln)) % n
-            np.add.at(m, idx, s)
-        m = filt_kreis(m, hp=250, lp=3000, n=2)
-        w = (pan + 1.0) * np.pi / 4.0
-        y[:, 0] += m * np.cos(w)
-        y[:, 1] += m * np.sin(w)
-    return y
+def _flaggen(d):
+    """Viele Flaggen im Wind: echtes flatterndes Tuch in zwei Lagen (verschieden schnell), als Kreis, Stereo."""
+    q = lade('foley-tent-canvas-flapping-in-a-snowstorm-16530')
+    a = filt_kreis(schleife(ebne(umtasten(q, 0.80), 0.7), d, 1.0), hp=220, lp=3000, n=2)
+    b = filt_kreis(schleife(ebne(umtasten(q[int(2.0 * SR):], 0.66), 0.7), d, 1.0), hp=220, lp=3000, n=2)
+    b = np.roll(b, int(3.7 * SR))
+    a, b = nrms(a, -30.0), nrms(b, -30.0)
+    return np.stack([a + 0.4 * b, 0.4 * a + b], axis=1)
 
 
 def t_marineford_platz():
-    rng = np.random.default_rng(3033)
     d = 12.0
     wind = filt_kreis(schleife(ebne(lade('nature-wind-under-bridge-0728'), 0.7), d, 1.5), hp=70, n=2)
     y = stereo_aus_schleife(nrms(wind, -24.0), 5.2)
@@ -900,17 +912,20 @@ def t_marineford_platz():
     y += stereo_aus_schleife(nrms(meer, -31.0), 2.7)
     menge = filt_kreis(schleife(lade('reaction-crowd-murmur-7291'), d, 1.5), hp=150, lp=1800, n=2)
     y += stereo_aus_schleife(nrms(menge, -34.0), 6.4)
-    fl = _flaggen(d, rng)
+    fl = _flaggen(d)
     y += fl * (lin(-30.0) / np.sqrt(np.mean(fl ** 2)))
     return atmo_fertig(y), dict(
         quelle='vidiq:nature-wind-under-bridge-0728 + vidiq:nature-ocean-waves-0711 + vidiq:reaction-crowd-murmur-7291 + '
-               'erzeugt:' + SKRIPT + ' (Flaggen)',
+               'vidiq:foley-tent-canvas-flapping-in-a-snowstorm-16530',
         warum='Wind: „wind under bridge“, weiter hohler Wind, geglättet. Meer fern: „ocean waves“, nur unter 900 Hz, '
               '7 dB unter dem Wind. Menge: „crowd murmur“, echtes Stimmen-Gemurmel ohne Wörter, gedämpft und 10 dB unter '
-              'dem Wind, also eine große Menge, die fast still ist. Flaggen hat die Sammlung nicht: sechs Flaggen erzeugt, '
-              'jede mit eigenem Takt (3,4 bis 6,2 Schläge je Sekunde), im Stereobild verteilt. 12,0 s, Naht überblendet.',
+              'dem Wind, also eine große Menge, die fast still ist. Flaggen: echtes flatterndes Tuch („tent canvas '
+              'flapping“), zwei Lagen mit 80 und 66 % Tempo (große Flaggen schlagen langsamer), links und rechts '
+              'verteilt, 6 dB unter dem Wind. Nichts ist erzeugt. 12,0 s, Naht überblendet.',
         sicherheit='mittel',
-        hinweis='Die Menge ist bewusst kaum zu hören. Soll sie ganz still sein, reicht es, sie hier wegzulassen.')
+        hinweis='Die Menge ist bewusst kaum zu hören. Soll sie ganz still sein, reicht es, sie hier wegzulassen. '
+                'Gegenüber marineford_platz_eis (Gruppe 1) ist dieser Ton bei 2 bis 8 kHz heller: den Wechsel H02 zu H03 '
+                'beim Mischen anhören.')
 
 
 def t_pfeifen_fall():
@@ -928,14 +943,17 @@ def t_pfeifen_fall():
     luft = nspitze(luft) * laut
     wucht = filt(rng.standard_normal(n), hp=55, lp=220, n=2)
     wucht = nspitze(wucht) * (t / d) ** 2
-    y = nspitze(pfeif) + 0.42 * luft + 0.5 * wucht
+    # Fahrtwind und Grollen sind 8 dB lauter als in der ersten Fassung: sonst klingt es wie ein Pruefton
+    y = nspitze(pfeif) + 1.05 * luft + 1.25 * wucht
     return fertig(y, aus=0.10, ein=0.012), dict(
         quelle='erzeugt:' + SKRIPT,
         warum='Die Treffer der Sammlung passen nicht: „descending whistle whoosh 16290“ steigt in der Messung erst '
               '(1955 → 2405 Hz) und bleibt dann auf 1300 Hz stehen. „fluttering whistle drop“ und „wobbly falling whistle“ '
               'fallen zwar, sind aber Trickfilm-Töne (Familie fun, flattern und wackeln). Erzeugt: Pfeifton fällt stetig '
-              'von 1900 auf 520 Hz, wird 12 dB lauter (kommt näher), dazu Fahrtwind und ein tiefes Grollen für das große Schiff.',
-        sicherheit='mittel')
+              'von 1900 auf 520 Hz, wird 12 dB lauter (kommt näher). Dazu deutlich Fahrtwind (Rauschen, das mit dem Ton '
+              'fällt) und ein tiefes Grollen, das anwächst: das große Schiff.',
+        sicherheit='mittel',
+        hinweis='Bitte anhören: Klingt der Pfeifton zu rein, den Faktor vor „pfeif“ im Skript senken.')
 
 
 def t_ketten_atem_stockend():
@@ -977,9 +995,13 @@ def _asche(d, rng, je_s=3.0):
     return y
 
 
-def t_ruinen_glut_schlacht():
+GETOESE_UNTER_BETT_DB = 11.5          # so viel leiser als das Glut-Bett ist das Getoese der fernen Schlacht (mittlerer Pegel).
+                                      # Rufe, Klingen und Kanonen haengen daran: sie werden mit lauter oder leiser.
+
+
+def _ruinen_bett(d):
+    """Glut, Knackser, Wind, Asche: das Bett wie in der ersten Fassung (passt im Klang zu ruinen_glut)."""
     rng = np.random.default_rng(3036)
-    d = 8.0
     glut = filt_kreis(schleife(lade('nature-smoldering-embers-ambience-foreground-13505'), d, 1.2), hp=80, n=2)
     y = stereo_aus_schleife(nrms(glut, -25.0), 2.9)
     wind = filt_kreis(schleife(ebne(lade('nature-desert-wind-0725'), 0.75), d, 1.2), hp=70, lp=1200, n=2)
@@ -990,28 +1012,55 @@ def t_ruinen_glut_schlacht():
     lege(y, blende(kn2, 0.05, 0.2), 4.55, -15.0, pan=0.35)
     a = _asche(d, rng, je_s=4.0)
     y += a * (lin(-28.0) / np.abs(a).max())
-    # Schlacht, sehr fern und sehr leise
-    kan = filt(lade('boom-cannon-fire-13977', 0.0, 2.6), lp=300, n=3)
-    lege(y, blende(kan, 0.03, 0.9), 1.15, -21.0, pan=0.5)
-    lege(y, blende(umtasten(kan, 0.88)[:int(2.4 * SR)], 0.03, 0.9), 5.35, -24.0, pan=-0.5)
-    klinge = filt(lade('foley-swords-clashing-12172'), hp=500, lp=3000, n=2)
-    lege(y, klinge, 3.10, -31.0, pan=0.4)
-    lege(y, klinge, 3.27, -37.0, pan=-0.2)          # Echo
-    lege(y, umtasten(klinge, 1.07), 6.70, -33.0, pan=-0.45)
-    ruf = filt(lade('reaction-team-victory-shout-in-unison-13280', 0.10, 1.60), hp=200, lp=1200, n=2)
-    lege(y, blende(ruf, 0.2, 0.5), 2.35, -31.0, pan=-0.35)
+    return y
+
+
+def _schlacht_schicht(d):
+    """Ferne Schlacht als Kreis (Stereo). Dieselben Aufnahmen wie schlacht_fern (Gruppe 6), nur ferner und
+    mit zornigen Rufen statt des Jubelrufs."""
+    menge = umtasten(lade('reaction-stadium-crowd-ambience-7288'), 0.8)
+    menge = filt_kreis(schleife(ebne(menge, 0.5), d, 1.2), hp=250, lp=900, n=4)      # Getoese: nur Mitten
+    s = stereo_aus_schleife(nrms(menge, 0.0), 3.3)                # Getoese: mittlerer Pegel 1, darauf bezieht sich alles
+    sp = db(np.abs(s).max())
+    ruf = filt(blende(lade('reaction-angry-crowd-12514', 0.20, 2.30), 0.15, 0.6), hp=250, lp=1500, n=2)
+    ruf = hall(ruf, 1.2, 0.45, 361)
+    lege(s, ruf, 2.2, sp + 5.0, pan=-0.35)
+    lege(s, umtasten(ruf, 0.92), 5.9, sp + 3.0, pan=0.3)
+    kl = lade('foley-swords-clashing-12172')
+    for start, tempo, pan, g in ((0.6, 0.85, 0.4, 9.0), (1.5, 1.0, -0.2, 7.0), (3.7, 1.12, 0.5, 7.0),
+                                 (4.6, 0.92, -0.45, 9.0), (7.2, 1.05, 0.2, 7.0)):
+        k = hall(filt(umtasten(kl, tempo), hp=600, lp=4500, n=2), 1.0, 0.35, 362)
+        lege(s, k, start, sp + g, pan=pan)
+    for sid, start, pan, g in (('boom-cannon-fire-13978', 1.1, 0.5, 5.0), ('boom-cannon-fire-13977', 5.3, -0.5, 3.0)):
+        kan = filt(blende(lade(sid, 0.0, 2.4), 0.02, 0.9), hp=35, lp=260, n=2)
+        lege(s, kan, start, sp + g, pan=pan)
+    return s
+
+
+def t_ruinen_glut_schlacht():
+    d = 8.0
+    y = _ruinen_bett(d)
+    s = _schlacht_schicht(d)
+    y += s * (np.sqrt(np.mean(y ** 2)) * lin(-GETOESE_UNTER_BETT_DB))
     return atmo_fertig(y), dict(
         quelle='vidiq:nature-smoldering-embers-ambience-foreground-13505 + vidiq:nature-fire-crackling-7320 + '
-               'vidiq:nature-desert-wind-0725 + vidiq:boom-cannon-fire-13977 + vidiq:foley-swords-clashing-12172 + '
-               'vidiq:reaction-team-victory-shout-in-unison-13280 + erzeugt:' + SKRIPT + ' (Asche)',
+               'vidiq:nature-desert-wind-0725 + vidiq:reaction-stadium-crowd-ambience-7288 + '
+               'vidiq:reaction-angry-crowd-12514 + vidiq:foley-swords-clashing-12172 + vidiq:boom-cannon-fire-13977 + '
+               'vidiq:boom-cannon-fire-13978 + erzeugt:' + SKRIPT + ' (Asche)',
         warum='Glut: „smoldering embers ambience“ ist in der Messung ein gleichmäßiges Schwelen ohne Knackser. '
-              'Die Knackser kommen aus „fire crackling“ (einzelne Spitzen), 10 dB leiser. Dazu gedämpfter Wind und feine '
-              'Asche (erzeugt). Darunter sehr leise die Schlacht: zwei dumpfe Kanonen (nur unter 300 Hz), drei Klingen '
-              '(28 bis 34 dB unter Vollpegel) und ein ferner Ruf einer Gruppe ohne Wörter (nur 200 bis 1200 Hz). '
-              'Keine Schmerzschreie. 8,0 s, Naht überblendet.',
+              'Die Knackser kommen aus „fire crackling“ (einzelne kurze Spitzen). Dazu gedämpfter Wind und feine '
+              'Asche (erzeugt). Dieses Bett ist unverändert und passt im Klang zu ruinen_glut. Darunter die ferne Schlacht, '
+              'jetzt messbar zu hören: ein Getöse aus einer großen Menge („stadium crowd ambience“, 20 % langsamer, nur '
+              '250 bis 900 Hz, 11,5 dB unter dem Bett), zweimal zornige Rufe einer Menge ohne Wörter („angry crowd“, '
+              'gedämpft, mit Hall, bei 2,2 und 5,9 s), fünf Klingen mit Hall und zwei dumpfe Kanonen (unter 260 Hz). '
+              'Gemessen gegen das Bett allein: Bei den Rufen steigt das Band 300 bis 1200 Hz um 3 bis 5 dB, bei den '
+              'Klingen das Band 1,5 bis 4,5 kHz um 3 bis 9 dB, bei den Kanonen das Band 40 bis 200 Hz um 4 bis 5 dB. '
+              'Die ganze Schlacht liegt 6 dB unter dem Bett. Kein Jubelruf mehr, keine Schmerzschreie. '
+              '8,0 s, Naht überblendet.',
         sicherheit='mittel',
-        hinweis='Eigener Bau, weil ruinen_glut und schlacht_fern von anderen Gruppen kommen. Die Tonliste erlaubt auch, '
-                'diese beiden zu mischen. Klingt der Wechsel zu ruinen_glut (I03) fremd, besser so mischen.')
+        hinweis='Eigener Bau, weil ruinen_glut und schlacht_fern von anderen Gruppen kommen. Die Schlacht nutzt dieselben '
+                'Aufnahmen wie schlacht_fern (Menge, Klingen, Kanonen), nur statt des Jubelrufs eine zornige Menge. '
+                'Ist die Schlacht zu laut oder zu leise: im Skript GETOESE_UNTER_BETT_DB ändern.')
 
 
 def t_wind_asche_still():
@@ -1025,7 +1074,7 @@ def t_wind_asche_still():
         quelle='vidiq:nature-canyon-rim-low-breeze-2542 + erzeugt:' + SKRIPT + ' (Asche)',
         warum='„canyon rim low breeze“: schwacher, gleichmäßiger Wind an einem leeren Ort, keine Ereignisse '
               '(Kurtosis 3, keine Spitzen). Über 1,4 kHz abgesenkt und geglättet: weich und leer. Darin feine Asche: '
-              '2 bis 3 winzige helle Tupfer je Sekunde, 21 dB unter dem Wind. Keine Glut, keine Schlacht, nie ganz still. '
+              '2 bis 3 winzige helle Tupfer je Sekunde, Spitze 6 dB unter dem mittleren Wind-Pegel. Keine Glut, keine Schlacht, nie ganz still. '
               '8,0 s, Naht überblendet.',
         sicherheit='mittel',
         hinweis='Die Datei ist wie alle auf −3 dBFS gesetzt. Leise wird sie erst durch den Plan-Pegel −32 dB.')
@@ -1104,14 +1153,26 @@ FEHLT = {
     'ruf_junge_kurz': dict(
         grund='Die Sammlung hat keinen kurzen Ruf eines Jungen. Gesucht in der Familie reaction mit: boy shout, '
               'child yell, kid shout, hey shout, shout, yell, whoa, call out, kid voice, boy, child, male shout short, '
-              'scream short, startled gasp, surprised yelp, gasp. Gefunden und geprüft: „short yelp pair 3400“ '
+              'scream short, startled gasp, surprised yelp, gasp. In der Nachbesserung noch einmal gesucht (boy shout short, '
+              'kid yell hey, child surprised shout, boy yelp startled, kid whoa exclaim, young boy call out, child scream short, '
+              'boy voice ah, teen boy shout, kid shout surprised, child yell, hey, exclaim, whoa, boy: keine Treffer; '
+              'shout, yell: nur Jubel und Sieg; kid: nur Gruppen von Kindern; scream: Frauen, Menge, Zischen). '
+              'Der Prüfer hat dasselbe gefunden. Gefunden und geprüft: „short yelp pair 3400“ '
               '(zwei Stimmen zugleich, 1 s lang, 230 bis 290 Hz), „joyous yell single viewer 3310“ (Jubel, falsches Gefühl), '
               '„team victory shout“ (Gruppe), „frightened child gasping 14428 / 14429“ (ein Kind, erschrocken, aber ein '
               'Luftholen und kein Ruf). Eine Stimme baue ich nicht künstlich nach.',
-        hinweis='Am nächsten dran ist „reaction-frightened-child-gasping-14428“ (0,54 s, erschrockenes Kind, ohne Wort). '
-                'Wenn Ali statt des Rufs ein erschrockenes Luftholen will, kann das genommen werden. '
-                'Sonst: aus der Rollenstimme von Ace (kostet Zeichen bei ElevenLabs, nur nach Alis Ja).'),
+        hinweis='Ali entscheidet. (a) Erschrockenes Luftholen statt Ruf: liegt fertig als Angebot bereit '
+                '(ton/sfx/ruf_junge_kurz__luftholen.wav, echte Aufnahme „frightened child gasping 14428“). Die Mischung '
+                'nimmt es nicht von selbst. Soll es gelten: im Tonplan bei Eintrag 80 die Variante „luftholen“ eintragen '
+                'oder die Datei in ruf_junge_kurz.wav umbenennen. (b) Ruf aus der Rollenstimme von Ace bei ElevenLabs: '
+                'kostet Zeichen, braucht Alis Ja, zurzeit ist das Guthaben leer. (c) Eintrag 80 streichen, das Bild '
+                'trägt die Stelle allein.'),
 }
+
+
+def ersatz_ruf_junge():
+    """Kein Ruf. Nur ein Angebot: erschrockenes Luftholen eines Kindes, echte Aufnahme, unveraendert bis auf Schnitt und Pegel."""
+    return fertig(lade('reaction-frightened-child-gasping-14428'), aus=0.04)
 
 
 # ---------------------------------------------------------------- Messen
@@ -1127,31 +1188,41 @@ def miss(y, schleife_):
     )
     grenze = np.abs(m).max() * lin(-40.0)
     aus['beginn_ms'] = round(1000.0 * int(np.argmax(np.abs(m) > grenze)) / SR, 1)
+    pegel = np.abs(m) > np.abs(m).max() * lin(-45.0)
+    aus['hoerbar_bis_s'] = round((len(m) - int(np.argmax(pegel[::-1]))) / SR, 3)
     if schleife_:
         k = int(0.1 * SR)
-        r_ende = np.sqrt(np.mean(y[-k:] ** 2))
-        r_anf = np.sqrt(np.mean(y[:k] ** 2))
         ch = y if y.ndim == 2 else y[:, None]
+        r_ende = np.sqrt(np.mean(ch[-k:] ** 2))
+        r_anf = np.sqrt(np.mean(ch[:k] ** 2))
         sprung = np.abs(ch[0] - ch[-1]).max()
         typisch = np.percentile(np.abs(np.diff(ch, axis=0)), 99.0)
-        # Spektrum 0,2 s vor und nach der Naht vergleichen (in 6 Baendern)
         q = int(0.2 * SR)
+        gr = [60, 150, 400, 1000, 2500, 6000, 16000]
+        fr = np.fft.rfftfreq(q, 1.0 / SR)
+        fen = np.hanning(q)
 
-        def baender(s):
-            S = np.abs(np.fft.rfft(s * np.hanning(len(s)))) ** 2
-            f = np.fft.rfftfreq(len(s), 1.0 / SR)
-            gr = [60, 150, 400, 1000, 2500, 6000, 16000]
-            return np.array([db(np.sqrt(S[(f >= a) & (f < b)].sum() + 1e-20)) for a, b in zip(gr[:-1], gr[1:])])
-        diff_b = np.abs(baender(m[-q:]) - baender(m[:q])).max()
-        # zum Vergleich: derselbe Unterschied an einer beliebigen Stelle mitten in der Datei
-        mitte = len(m) // 2
-        diff_m = np.abs(baender(m[mitte - q:mitte]) - baender(m[mitte:mitte + q])).max()
+        def baender(s_):
+            S = np.abs(np.fft.rfft(s_ * fen)) ** 2
+            return np.array([10 * np.log10(S[(fr >= a_) & (fr < b_)].sum() + 1e-20) for a_, b_ in zip(gr[:-1], gr[1:])])
+
+        naht_db, ueblich = 0.0, []
+        zuf = np.random.default_rng(7)
+        for c in range(ch.shape[1]):
+            mm = np.concatenate([ch[:, c], ch[:, c]])       # die Schleife zweimal hintereinander
+
+            def unterschied(pos):
+                return float(np.abs(baender(mm[pos - q:pos]) - baender(mm[pos:pos + q])).max())
+            naht_db = max(naht_db, unterschied(len(ch)))
+            ueblich += [unterschied(int(p)) for p in zuf.uniform(q + SR, len(ch) - q - SR, 150)]
+        p95 = float(np.percentile(ueblich, 95))
         aus['naht'] = dict(
             sprung_zu_typisch=round(float(sprung / max(typisch, 1e-12)), 2),
-            pegel_unterschied_db=round(abs(db(r_ende) - db(r_anf)), 2),
-            band_unterschied_db=round(float(diff_b), 1),
-            band_unterschied_mitte_db=round(float(diff_m), 1),
-            ohne_sprung=bool(sprung <= 2.0 * typisch),
+            pegel_unterschied_db=round(float(abs(db(r_ende) - db(r_anf))), 2),
+            band_unterschied_db=round(naht_db, 1),
+            band_unterschied_ueblich_db=round(float(np.median(ueblich)), 1),
+            band_unterschied_ueblich_95_db=round(p95, 1),
+            ohne_sprung=bool(sprung <= 2.0 * typisch and naht_db <= p95 + 3.0),
         )
     return aus
 
@@ -1174,6 +1245,16 @@ def main():
             e = dict(sound_id=sid, datei=None, quelle='fehlt', dauer_s=None, schleife=schl, spitze_dbfs=None,
                      rms_dbfs=None, warum_passt_es=None, sicherheit=None, fehlt=True)
             e.update(FEHLT[sid])
+            if sid == 'ruf_junge_kurz':
+                ers = ersatz_ruf_junge()
+                schreib_wav(os.path.join(SFX, 'ruf_junge_kurz__luftholen.wav'), ers)
+                me = miss(ers, False)
+                e['ersatz_angebot'] = dict(
+                    datei='ton/sfx/ruf_junge_kurz__luftholen.wav', quelle='vidiq:reaction-frightened-child-gasping-14428',
+                    dauer_s=me['dauer_s'], spitze_dbfs=me['spitze_dbfs'], rms_dbfs=me['rms_dbfs'], beginn_ms=me['beginn_ms'],
+                    was='Kein Ruf. Ein Kind holt erschrocken Luft, mit kurzem Stimmlaut (Tonhöhe um 540 Hz, 0,06 s), '
+                        'danach leises Ausatmen. Echte Aufnahme, ohne Wort, kein Schmerz. Gilt erst, wenn Ali es will.',
+                    sicherheit='niedrig')
             eintraege.append(e)
             print('%-24s FEHLT' % sid)
             continue
@@ -1184,7 +1265,7 @@ def main():
         e = dict(sound_id=sid, datei='ton/sfx/%s.wav' % sid, quelle=info['quelle'], dauer_s=m['dauer_s'],
                  schleife=schl, spitze_dbfs=m['spitze_dbfs'], rms_dbfs=m['rms_dbfs'],
                  warum_passt_es=info['warum'], sicherheit=info['sicherheit'],
-                 kanaele=m['kanaele'], beginn_ms=m['beginn_ms'], mindestdauer_s=soll,
+                 kanaele=m['kanaele'], beginn_ms=m['beginn_ms'], hoerbar_bis_s=m['hoerbar_bis_s'], mindestdauer_s=soll,
                  originale=sorted(set(q.split(' ')[0] for q in info['quelle'].replace('vidiq:', '\nvidiq:').split('\n')
                                       if q.startswith('vidiq:'))))
         e['originale'] = [o[len('vidiq:'):] for o in e['originale']]
@@ -1211,6 +1292,7 @@ def main():
             ('Naht %s  ' % m['naht']) if schl else '', 'ok' if ok else 'PRUEFEN'))
     katalog = dict(
         film='aceleben01', gruppe=3, erzeuger=SKRIPT,
+        fehlend=[e['sound_id'] for e in eintraege if e.get('fehlt')],
         format='WAV, 48 kHz, 24 Bit, Spitze −3 dBFS. Ereignisse mono, Raumtöne stereo.',
         hinweise=[
             'quelle: „vidiq:<soundEffectId>“ = aus der kostenlosen vidIQ-Sammlung, Original unverändert in ton/sfx/original/. '
@@ -1220,7 +1302,9 @@ def main():
             'beginn_ms: so früh liegt der erste Wert über −40 dB unter der Spitze. Soll höchstens 20 ms sein.',
             'naht (nur Schleifen): sprung_zu_typisch = Sprung vom letzten zum ersten Wert, geteilt durch einen üblichen Schritt '
             'zwischen zwei Werten (unter 2 = kein Knack). band_unterschied_db = größter Unterschied in sechs Frequenzbändern '
-            '0,2 s vor und nach der Naht; band_unterschied_mitte_db ist derselbe Wert mitten in der Datei zum Vergleich.',
+            '0,2 s vor und nach der Naht. band_unterschied_ueblich_db ist derselbe Wert an 150 beliebigen Stellen der Datei '
+            '(Median und 95-%-Wert). Liegt die Naht in diesem Bereich, fällt sie nicht auf.',
+            'hoerbar_bis_s: bis dahin liegt der Ton über −45 dB unter der Spitze. Danach kommt nur noch Ausklang oder Stille.',
             'varianten_dateien: fertige Varianten als Angebot. Der Plan (tonplan.json) nennt nur die sound_id und das Feld variante.',
         ],
         toene=eintraege)

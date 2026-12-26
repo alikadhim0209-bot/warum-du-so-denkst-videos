@@ -12,7 +12,7 @@
 //   glut:     0 … 1 (Standard 0.6). Stärke der Glut in Rissen, Balken und Nestern, Zahl der Funken. 0 = keine Glut, kein Funke.
 //   sitzH:    Höhe der Sitzkante über dem Boden in Pixel (Standard SITZ_H = 188, erlaubt 120 … 320).
 //             Für Blackbeard: sitzH = SITZ_HOEHE × SK × massstab = 672 × massstab (massstab = MS × FILM_MASSSTAB; bei MS 0,45 → 188).
-//   schleier: 0 … 0.3 (Standard 0.12). Blauer Nachtschleier über allem (Ebene 88, auch über den Figuren). 0 = aus.
+//   schleier: 0 … 0.3 (Standard 0.08). Blauer Nachtschleier über allem (Ebene 88, auch über den Figuren). 0 = aus.
 //
 // Maße: breite 3200 (x −1060 … 2140), hoehe 3400, y0 −500 (y −500 … 2900), boden 400. Hintere Bodenkante: y 520.
 // Figuren: auf y 400 ± 60, Ebene 50–79. Ace Maßstab 0,45. Blackbeard 0,45 × FILM_MASSSTAB (0,62) = 0,279.
@@ -23,7 +23,7 @@
 //   hut [480,400] freie, hellere Fläche für den Hut · krater [640,352] flacher Krater (x 556 … 724, y 332 … 372)
 //   sonne [250,1900] Mitte der Feuerkugel (nur Himmel dahinter) · finsternis [1150,1500] Mitte der schwarzen Wand
 //   pfosten [-40,400] Pfosten mit Schild und Stofffetzen · schild [70,845] · rad [1372,560] Wagenrad am Haufen
-//   horizont [540,1000] · mond [800,1620] · turm [1900,1300] · giebel [900,1640]
+//   horizont [540,1000] · mond [800,1700] · turm [1900,1300] · giebel [1000,1740]
 //   (horizont, mond, turm und giebel liegen auf fernen Ebenen. Die Punkte stimmen bei Kamera 540/960, sonst wandern sie mit der Parallaxe.)
 // mehr: glut, sitzH, sitzY (= 400 + sitzH), y0, ton, kamera { gk_ace, ht_blackbeard, gk_beide, unten_ace, totale, hut } (Vorschläge, je { x, y, zoom }).
 //
@@ -35,6 +35,9 @@
 //   34 hinter den Figuren: Staub, Funken, Asche (1) · VOR den Figuren: 84 Balken und Steine unten in den Ecken (1,12; nur y < 240,
 //   der Streifen x 150 … 950 bleibt frei) · 86 wenige Funken und Flocken (1,1; Funken nur unter y 760) · 87 Rauchfahnen unten (1,1; y < 300)
 //   88 Nachtschleier (1)
+//
+// Farben: 5 Töne je Material (FARBEN: mauer, fels, holz, boden, eisen, tuch). Mauer, Boden und Himmel sind etwas heller als im Steckbrief,
+//   der Ton [0x1c2a5c, 0.22] ist schwächer: so bleibt die Nacht lesbar (mittlere Helligkeit um 73 von 255, nichts ist reines Schwarz).
 //
 // Bewegt (alles nur aus t): Rauchsäulen steigen · Rauchschleier ziehen vor dem Mond · Sterne funkeln · Mondglanz auf dem Meer flimmert
 //   Dunst zieht · Glut flackert in Rissen, Balken und Nestern · Funken steigen · Asche fällt · Staub weht über den Boden
@@ -52,25 +55,25 @@ export const SITZ_H = 188;
 // je Material 5 Töne: h Grundton, s Schatten, r Rücklicht (Mond), l Linie, g Glanz
 const mk = (h, s, r, l, g) => ({ h, s, r, l, g });
 export const FARBEN = {
-  mauer: mk(0x625a6c, 0x3c3650, 0x8f88a2, 0x2c273c, 0xb4aec6),
-  fels: mk(0x2c2838, 0x1d1a28, 0x5a5884, 0x14121c, 0x7c7aa8),
+  mauer: mk(0x766e84, 0x4c4664, 0xa49eba, 0x2e2940, 0xc6c0d8),
+  fels: mk(0x36324e, 0x24213a, 0x6a68a0, 0x17152a, 0x8886b8),
   holz: mk(0x2a2024, 0x18121a, 0x54506a, 0x0e0a0e, 0x746c84),
-  boden: mk(0x4c4556, 0x322c3e, 0x6e6678, 0x241f2e, 0x8e8899),
+  boden: mk(0x5e576c, 0x413b54, 0x837b92, 0x2a2538, 0xa6a0b6),
   eisen: mk(0x3e3c4c, 0x25232f, 0x62627e, 0x16141c, 0x8c8ca8),
   tuch: mk(0x7c6c7c, 0x504456, 0x9c90a2, 0x32293c, 0xc2b8c8),
 };
-const SKY = [0x34295a, 0x2c2552, 0x252148, 0x1f1d40, 0x191a38, 0x141730, 0x10142a];      // von unten (Horizont) nach oben
-const GLUT = 0xc8421c, GLUT_H = 0xff8a2a, GLUT_K = 0xffc068, MOND = 0xd9d4c0, DU = 0x4a4680, TON = [0x1c2a5c, 0.3];
+const SKY = [0x40347a, 0x372e6e, 0x2f2a64, 0x282658, 0x22224e, 0x1c1e44, 0x181b3c];      // von unten (Horizont) nach oben
+const GLUT = 0xc8421c, GLUT_H = 0xff8a2a, GLUT_K = 0xffc068, MOND = 0xd9d4c0, DU = 0x4a4680, TON = [0x1c2a5c, 0.22];
 const KAMERA = {
   gk_ace: { x: 300, y: 860, zoom: 1.05 }, ht_blackbeard: { x: 980, y: 780, zoom: 1.1 }, gk_beide: { x: 640, y: 860, zoom: 0.9 },
-  unten_ace: { x: 300, y: 1330, zoom: 0.72 }, totale: { x: 640, y: 1300, zoom: 0.62 }, hut: { x: 480, y: 520, zoom: 1.9 },
+  unten_ace: { x: 300, y: 1330, zoom: 0.72 }, totale: { x: 640, y: 1300, zoom: 0.62 }, hut: { x: 480, y: 500, zoom: 1.9 },
 };
 
 export function baue(b, opt = {}) {
   if (opt.teil && opt.teil !== 'ruine') console.warn('banaro.js: Ansicht "' + opt.teil + '" gibt es nicht. Es gilt "ruine".');
   if (opt.zeit && opt.zeit !== 'nacht') console.warn('banaro.js: Tageszeit "' + opt.zeit + '" gibt es nicht. Es gilt "nacht".');
   const zahl = (v, d, a, e) => { const n = Number(v ?? d); return klemme(Number.isFinite(n) ? n : d, a, e); };
-  const G = zahl(opt.glut, 0.6, 0, 1), SH = zahl(opt.sitzH, SITZ_H, 120, 320), SV = zahl(opt.schleier, 0.12, 0, 0.3);
+  const G = zahl(opt.glut, 0.6, 0, 1), SH = zahl(opt.sitzH, SITZ_H, 120, 320), SV = zahl(opt.schleier, 0.08, 0, 0.3);
   const ort = new Ort(b, { breite: 3200, hoehe: 3400, y0: -500, boden: 400, ton: TON });
   const X0 = ort.x0 - 150, X1 = ort.x1 + 150, WY = 520, HY = 1000, S = 400 + SH, INK = ort.kf;
   const F = FARBEN, rz = zufall(53);
@@ -107,9 +110,9 @@ export function baue(b, opt = {}) {
   const s0 = ort.schicht(0, 0.05), m0 = s0.maler({ kontur: 0, ohneTon: true });
   himmel(m0, X0 - 400, X1 + 400, HY, 2500, SKY);
   m0.flach(R(X0 - 400, 2490, X1 + 400, 4700), SKY[6]);
-  weich(m0, 540, HY + 10, 2300, 360, 0x5a56a0, 0.34, 10);                                  // heller Dunst über dem Horizont (trennt die Schattenrisse vom Himmel)
-  const MX = 800, MY = 1620, MR = 96, MF = mische(MOND, SKY[2], 0.26);
-  weich(m0, MX, MY, 340, 340, 0x8088c4, 0.2, 9);                                           // Hof (matt)
+  weich(m0, 540, HY + 10, 2300, 360, 0x5a56a0, 0.34, 22);                                  // heller Dunst über dem Horizont (trennt die Schattenrisse vom Himmel)
+  const MX = 800, MY = 1700, MR = 96, MF = mische(MOND, SKY[2], 0.26);
+  weich(m0, MX, MY, 340, 340, 0x8088c4, 0.2, 26);                                           // Hof (matt)
   m0.flach(ellipse(MX, MY, MR + 3.5, MR + 3.5, 0, 48), 0x0d0b10);
   m0.flach(ellipse(MX, MY, MR, MR, 0, 48), MF);
   const aw = Math.atan2(-0.482, 0.876), sichel = [];
@@ -122,13 +125,13 @@ export function baue(b, opt = {}) {
   const s3 = ort.schicht(3, 0.12), m3 = s3.maler({ kontur: 0, ohneTon: true });
   sterne(m3, X0 - 200, 1280, X1 + 200, 3400, 120, { seed: 9, farbe: 0xc8d0f0 });
   const laufS = ort.breite + 1500;
-  for (const w of [{ x: 420, y: 1606, b: 900, h: 70, v: 15, seed: 3 }, { x: 1500, y: 1930, b: 760, h: 60, v: 11, seed: 6 }, { x: -700, y: 2200, b: 1000, h: 84, v: 9, seed: 8 },
+  for (const w of [{ x: 420, y: 1690, b: 900, h: 70, v: 15, seed: 3 }, { x: 1500, y: 1930, b: 760, h: 60, v: 11, seed: 6 }, { x: -700, y: 2200, b: 1000, h: 84, v: 9, seed: 8 },
     { x: 2300, y: 1420, b: 700, h: 54, v: 18, seed: 12 }, { x: -200, y: 1330, b: 620, h: 46, v: 13, seed: 15 }, { x: 900, y: 2520, b: 1100, h: 90, v: 7, seed: 19 }]) {
     const m = s3.maler({ kontur: 2.4, ohneTon: true }), r = zufall(w.seed), N = 28, top = [], bot = [], hi = [];
     for (let i = 0; i <= N; i++) { const u = i / N, env = Math.sin(Math.PI * u) ** 0.55, y = w.h * env * (0.5 + 0.28 * Math.sin(u * 11 + w.seed) + 0.22 * r()); top.push([(u - 0.5) * w.b, y]); if (i > 2 && i < N - 2) hi.push([(u - 0.5) * w.b, y - 7 - w.h * 0.08]); }
     for (let i = N; i >= 0; i--) { const u = i / N, env = Math.sin(Math.PI * u) ** 0.55; bot.push([(u - 0.5) * w.b, -w.h * 0.42 * env * (0.6 + 0.4 * Math.sin(u * 7 + w.seed * 2))]); }
-    m.teil([...top, ...bot], 0x34335c, { glatt: 1 });
-    m.linie(hi, [2, 5], 0x55588a, { alpha: 0.9 });                                         // Mondlicht auf dem Rücken
+    m.teil([...top, ...bot], 0x3c3b68, { glatt: 1 });
+    m.linie(hi, [2, 5], 0x62659a, { alpha: 0.9 });                                         // Mondlicht auf dem Rücken
     m.linie(bot.slice(4, -4).map(([x, y]) => [x, y + 6 + w.h * 0.06]), [5, 2], 0x24244a, { alpha: 0.9 });
     m.mesh.position.y = w.y;
     ort.jeBild((t) => { m.mesh.position.x = ort.x0 - 750 + mod(w.x - ort.x0 + 750 + w.v * t, laufS); m.mesh.scale.y = 1 + 0.06 * Math.sin(t * 0.5 + w.seed); });
@@ -136,7 +139,7 @@ export function baue(b, opt = {}) {
 
   // ================================================================ 6 Meer, Felsnadeln und Tafelberge (Schattenriss)
   const s6 = ort.schicht(6, 0.2), m6 = s6.maler({ kontur: 3, dunst: [DU, 0.3] });
-  const MEER = 0x343c74, FE = F.fels.h, FR = mische(F.fels.r, 0x8088c4, 0.3);
+  const MEER = 0x3e4888, FE = F.fels.h, FR = mische(F.fels.r, 0x8088c4, 0.3);
   m6.rechteck(X0 - 600, 100, X1 - X0 + 1200, HY - 100, MEER, { kontur: 0 });
   m6.linie([[X0 - 600, HY], [X1 + 600, HY]], 3, mische(MEER, 0xa8b0e0, 0.45));
   for (let i = 0; i < 46; i++) { const x = X0 - 400 + rz() * (X1 - X0 + 800), y = 820 + rz() * 165, w = 30 + rz() * 80; m6.linie([[x, y], [x + w, y]], 2.4, i % 3 ? dunkler(MEER, 0.25) : heller(MEER, 0.18)); }
@@ -171,6 +174,13 @@ export function baue(b, opt = {}) {
    * Ruinenwand: Sockel, Pfeiler mit echten Fensterlöchern dazwischen, darüber ein Band mit abgebrochener Oberkante.
    * pfeiler: [[xa, xb, hoch?], …] (Welt-x; hoch = eigene Höhe, wenn der Pfeiler abgebrochen ist) · oben: Linie der Bruchkante von links nach rechts (null = kein Band)
    */
+  /** Niedrigste Höhe der Bruchkante über dem Stück xa … xb (−1e9, wenn die Kante dort fehlt). */
+  const bandH = (oben, xa, xb) => {
+    if (xa < oben[0][0] - 1 || xb > oben[oben.length - 1][0] + 1) return -1e9;
+    let h = 1e9;
+    for (let i = 0; i <= 8; i++) { const x = xa + (xb - xa) * i / 8; for (let k = 0; k < oben.length - 1; k++) { const [x0, y0] = oben[k], [x1, y1] = oben[k + 1]; if (x >= x0 - 0.01 && x <= x1 + 0.01) { h = Math.min(h, x1 - x0 < 0.01 ? Math.min(y0, y1) : y0 + (y1 - y0) * (x - x0) / (x1 - x0)); } } }
+    return h;
+  };
   const wand = (m, y, ySockel, yFenster, pfeiler, oben, f, o = {}) => {
     const xa = pfeiler[0][0], xb = pfeiler[pfeiler.length - 1][1], polys = [R(xa, y, xb, ySockel)];
     for (const [pa, pb, hoch] of pfeiler) polys.push(hoch ? [[pa, ySockel - 2], [pb, ySockel - 2], [pb, hoch - 14], [pa + (pb - pa) * 0.55, hoch + 10], [pa + (pb - pa) * 0.3, hoch - 20], [pa, hoch]] : R(pa, ySockel - 2, pb, yFenster + 2));
@@ -181,7 +191,8 @@ export function baue(b, opt = {}) {
       const fa = pfeiler[i][1], fb = pfeiler[i + 1][0];
       m.rechteck(fa - 8, ySockel - 12, fb - fa + 16, 14, f.r, { kontur: m.kontur * 0.7 });
       m.linie([[fb + 4, ySockel + 6], [fb + 4, Math.min(yFenster, pfeiler[i + 1][2] ?? yFenster) - 8]], 3, f.r);
-      if (oben) m.flach([[fa + 6, yFenster + 4], [fb - 6, yFenster + 4], [fb - 22, yFenster + 60], [fa + (fb - fa) * 0.5, yFenster + 96], [fa + 18, yFenster + 54]], f.s, { alpha: 0.55 });
+      const ru = oben ? Math.min(96, bandH(oben, fa, fb) - yFenster - 14) : 0;                                                                // Ruß nur, wo Mauer über dem Fenster steht
+      if (ru > 34) m.flach([[fa + 6, yFenster + 4], [fb - 6, yFenster + 4], [fb - 22, yFenster + ru * 0.62], [fa + (fb - fa) * 0.5, yFenster + ru], [fa + 18, yFenster + ru * 0.56]], f.s, { alpha: 0.55 });
     }
     if (oben) m.linie(oben.map(([px, py]) => [px + 2, py - 5]), 3.2, f.r);
     m.linie([[xa + 5, y + 10], [xa + 5, (oben ? oben[0][1] : yFenster) - 8]], 3.2, f.r);
@@ -199,7 +210,7 @@ export function baue(b, opt = {}) {
   /** Rauchsäule: Ballen steigen, wachsen und ziehen nach rechts. Kühl, etwas heller als der Himmel. */
   const BALL = [[0, 0, 26, 20], [20, 9, 18, 15], [-19, 8, 17, 14], [3, 18, 18, 14], [-6, -8, 20, 12]];
   const saeule = (s, x, y, o = {}) => {
-    const n = o.n ?? 8, H = o.hoehe ?? 1500, dauer = o.dauer ?? 13, f = o.farbe ?? 0x4a4868, gr0 = o.groesse ?? 2.4;
+    const n = o.n ?? 13, H = o.hoehe ?? 1500, dauer = o.dauer ?? 13, f = o.farbe ?? 0x585678, gr0 = o.groesse ?? 2.4;
     for (let i = 0; i < n; i++) {
       const m = s.maler({ kontur: 0, ohneTon: true });
       for (const [kx, ky, rx, ry] of BALL) m.flach(ellipse(kx, ky, rx + 2.4 / gr0, ry + 2.4 / gr0, 0, 18), 0x0d0b10);
@@ -207,8 +218,8 @@ export function baue(b, opt = {}) {
       m.flach(ellipse(-6, 11, 16, 8, 0, 14), mische(f, 0x9aa0d4, 0.3)); m.flach(ellipse(-16, 9, 8, 5, 0, 10), mische(f, 0x9aa0d4, 0.3));     // Mondlicht links oben
       m.flach(ellipse(6, -8, 19, 6, 0, 14), mische(f, 0x14122a, 0.4)); m.flach(ellipse(19, 2, 8, 6, 0, 10), mische(f, 0x14122a, 0.3));       // Schatten unten rechts
       ort.jeBild((t) => {
-        const u = mod(t / dauer + i / n, 1), gr = gr0 * Math.sin(Math.PI * Math.min(1, u * 1.12)) ** 0.7 * (0.5 + u * 0.9);
-        m.mesh.position.set(x + (o.drift ?? 260) * u * u + Math.sin(u * 9 + i) * 10, y + H * u, 0); m.mesh.scale.set(gr, gr, 1); m.mesh.rotation.z = Math.sin(u * 3 + i) * 0.5;
+        const u = mod(t / dauer + i / n, 1), gr = gr0 * Math.min(1, u * 9) * Math.min(1, (1 - u) * 5) ** 0.8 * (0.62 + u * 1.0);
+        m.mesh.position.set(x + (o.drift ?? 260) * u * u + Math.sin(u * 9 + i) * 14 + (i % 2 ? 16 : -16) * gr0 * 0.4, y + H * u ** 0.92, 0); m.mesh.scale.set(gr, gr, 1); m.mesh.rotation.z = Math.sin(u * 3 + i) * 0.5;
       });
     }
   };
@@ -237,11 +248,11 @@ export function baue(b, opt = {}) {
 
   // ================================================================ 12 Rauchsäulen (hinter den mittleren Ruinen)
   const s12 = ort.schicht(12, 0.4);
-  saeule(s12, 700, 1250, { n: 9, hoehe: 1500, drift: 300, groesse: 2.6, dauer: 14 });                 // hinter der Giebelwand: steigt über dem Giebel auf
-  saeule(s12, -60, 800, { n: 8, hoehe: 1500, drift: 240, groesse: 2.2, dauer: 12, farbe: 0x444262 });
-  saeule(s12, 1640, 900, { n: 9, hoehe: 1600, drift: 320, groesse: 2.8, dauer: 15 });
-  saeule(s12, -1250, 860, { n: 8, hoehe: 1500, drift: 260, groesse: 2.4, dauer: 13, farbe: 0x444262 });
-  saeule(s12, 2560, 860, { n: 8, hoehe: 1500, drift: 220, groesse: 2.4, dauer: 12.5 });
+  saeule(s12, 1130, 1200, { n: 13, hoehe: 1500, drift: 300, groesse: 2.1, dauer: 14 });                // hinter der Giebelwand: steigt rechts vom Mond auf
+  saeule(s12, -150, 800, { n: 13, hoehe: 1500, drift: 240, groesse: 1.9, dauer: 12, farbe: 0x504e70 });
+  saeule(s12, 1700, 900, { n: 14, hoehe: 1600, drift: 320, groesse: 2.3, dauer: 15 });
+  saeule(s12, -1250, 860, { n: 13, hoehe: 1500, drift: 260, groesse: 2.0, dauer: 13, farbe: 0x504e70 });
+  saeule(s12, 2560, 860, { n: 13, hoehe: 1500, drift: 220, groesse: 2.0, dauer: 12.5 });
 
   // ================================================================ 14 mittlere Ruinen: Giebel ohne Dach (hinter Blackbeard), Haus und Schornstein links, Fronten rechts
   const s14 = ort.schicht(14, 0.5), m14 = s14.maler({ kontur: 3.5, dunst: [DU, 0.14] });
@@ -257,10 +268,10 @@ export function baue(b, opt = {}) {
   m14.linie([[-164, 894], [-110, 820], [-70, 844], [-20, 774], [20, 794], [70, 764]], 3.2, FM.r); fugen(m14, -160, 660, 60, 770, FM.l, 29, 0.5);
   // große Giebelwand ohne Dach (Anker giebel): ruhige, helle Fläche hinter Blackbeard, Fenster erst über Kopfhöhe
   const GA = 540, GB = 1250;
-  wand(m14, 640, 1200, 1360, [[GA, 650], [770, 880], [1000, 1105], [1200, GB, 1300]],
-    [[GA, 1430], [860, 1640], [900, 1612], [930, 1560], [982, 1578], [1012, 1504], [1062, 1470], [1078, 1404], [1105, 1384]], FM, { seed: 31, schatten: 14, dichte: 0.26 });
-  m14.teil(ellipse(800, 1486, 46, 46, 0, 26), FM.l, { kontur: 3 }); m14.linie(ellipse(800, 1486, 54, 54, 0, 26).slice(4, 17), 5, FM.r);        // Rundfenster im Giebel (dunkle Höhle)
-  m14.linie([[GA + 6, 1426], [858, 1634]], 5, FM.g, { alpha: 0.5 });                                                                            // Mondlicht am Giebelrand
+  wand(m14, 640, 1270, 1420, [[GA, 650], [770, 880], [1000, 1105], [1200, GB, 1340]],
+    [[GA, 1490], [1000, 1740], [1026, 1704], [1044, 1640], [1070, 1662], [1084, 1560], [1105, 1500]], FM, { seed: 31, schatten: 14, dichte: 0.26 });
+  m14.teil(ellipse(860, 1560, 46, 46, 0, 26), FM.l, { kontur: 3 }); m14.linie(ellipse(860, 1560, 54, 54, 0, 26).slice(4, 17), 5, FM.r);        // Rundfenster im Giebel (dunkle Höhle)
+  m14.linie([[GA + 6, 1486], [996, 1732]], 5, FM.g, { alpha: 0.5 });                                                                            // Mondlicht am Giebelrand
   for (const [x0, y0, x1, y1] of [[610, 1040, 700, 1130], [1060, 880, 1150, 800], [900, 1120, 960, 1180]]) m14.linie([[x0, y0], [(x0 + x1) / 2 + 12, (y0 + y1) / 2 - 8], [x1, y1]], 2.6, FM.l);   // Risse
   m14.flach([[640, 760], [800, 752], [830, 880], [700, 900], [630, 850]], FM.r, { alpha: 0.22 }); m14.flach([[980, 960], [1130, 950], [1160, 1080], [1010, 1100]], FM.r, { alpha: 0.18 });        // helle Putzflecken
   // Fronten rechts
@@ -424,7 +435,6 @@ export function baue(b, opt = {}) {
   // ================================================================ 34 hinter den Figuren: Staub weht, Funken steigen, Asche fällt. 86 dasselbe sparsam davor
   const s34 = ort.schicht(34, 1), s86 = ort.schicht(86, 1.1), rf = zufall(29);
   staub(ort, s34, { n: 6, y: 478, streu: 70, farbe: F.boden.r, v: 80, seed: 33 });
-  staub(ort, s86, { n: 3, y: 150, streu: 150, farbe: F.boden.r, v: 110, seed: 37 });
   const nF = Math.round(34 * G), nA = 30;
   for (let i = 0; i < nF; i++) {
     // 3 von 4 Funken steigen HINTER den Figuren (Ebene 34). Die vorderen (Ebene 86) bleiben unter y 760: kein Funke vor einem Gesicht.
@@ -450,7 +460,7 @@ export function baue(b, opt = {}) {
     mv.linie([[x - 262 * d, -64], [x + 206 * d, 60 + 40 * d]], 62, INK); mv.linie([[x - 256 * d, -64], [x + 200 * d, 60 + 40 * d]], 50, VD);                              // verkohlter Balken quer
     mv.linie([[x - 250 * d, -42], [x + 196 * d, 82 + 40 * d]], 5, VR, { alpha: 0.8 });
     mv.teil([[x + 80 * d, -120], [x + 220 * d, -120], [x + 206 * d, 20], [x + 150 * d, 70], [x + 96 * d, 30]], VM, {}); mv.linie([[x + 100 * d, 30], [x + 150 * d, 64]], 4, VR, { alpha: 0.8 });
-    if (G > 0.02) glimm(s84, [[x + 110 * d, 34 + 40 * d * 0.5], [x + 190 * d, 54 + 40 * d]], 12, x);
+    if (G > 0.02) glimm(s84, [[x - 150 * d, -30], [x - 60 * d, -4 + 16 * d]], 9, x);                                                              // Glut in einer Ritze des Balkens
   }
   mv.rechteck(X0 - 400, -2000, X1 - X0 + 800, 1280, VD, { kontur: 0 });                                                              // dunkler Sockel ganz unten (y < −720)
 
@@ -473,6 +483,6 @@ export function baue(b, opt = {}) {
     mitte: [540, 400], ace: [300, 400], sitz: [SX, 400], sitz_oben: [SX, S], block_l: [BA, 400], block_r: [BB, 400],
     hut: [480, 400], krater: [KX, KY], sonne: [250, 1900], finsternis: [1150, 1500],
     pfosten: [PX, 400], schild: [PX + 110, 845], rad: [RX, RY],
-    horizont: [540, HY], mond: [MX, MY], turm: [1900, 1300], giebel: [900, 1640],
+    horizont: [540, HY], mond: [MX, MY], turm: [1900, 1300], giebel: [1000, 1740],
   }, { glut: G, sitzH: SH, sitzY: S, y0: -500, ton: TON, kamera: KAMERA });
 }

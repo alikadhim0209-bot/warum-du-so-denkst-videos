@@ -10,9 +10,19 @@
 // boden = 400 (huette: Pfad steigt nach rechts, mehr.bodenY(x) liefert die Höhe; schlucht: Brücke 500).
 // Anker je Teil: huette: huette_tuer, feuer, mitte, hang, pfad_unten [-200,400], pfad_oben, wasche; wald: mitte, weg_anfang, weg_ende; schlucht: bruecke_links/mitte/rechts, fluss, wasserfall;
 //   fluss: ufer, wasser; baumhaus: ast, baumloch, plattform, leiter, stamm; lichtung: stumpf (Fuß), stumpf_oben [540,560], mitte; klippe: rand [540,400], sonne, horizont.
+// Zusatz für aceleben01. Ohne diese Optionen bleibt jedes Bild wie bisher:
+//   huette:  opt.schild: true        Holzschild mit dem Markenzeichen (geschnitzt) über Dadans Tür (B01). Neuer Anker: schild.
+//   klippe:  opt.sonne: [t0, t1]     Die Sonne sinkt von t0 bis t1 (B02). Sie steht vorher opt.sonneHub (Standard 240) px höher und endet genau in der alten Lage.
+//            opt.marine: true        Marine-Schiffe (Schiff S4, variante 'fern') als Schattenrisse am Horizont, Suchlichter schwenken (A02). Ebene 11, Parallaxe 0,25.
+//                                    Auch eine Sekunde (ab dann zu sehen) oder { ab, licht, farbe, schiffe: [{ x, massstab, richtung }] }. Neuer Anker: marine (mittleres Schiff).
+//            opt.zusatz: true        Baut NUR diese Zusätze, nicht die Klippe: für eine Szene, die die Klippe schon gelegt hat (Faden klippeAce aus hilf_ace_faeden.js reicht keine Optionen durch).
+//                                    const z = legeOrt(b, baueCorvo, { teil: 'klippe', zusatz: true, sonne: [t0, t1], marine: true });  je Bild: z.zeichne(t).
+//                                    Die sinkende Sonne liegt dann mit einem eigenen Stück Himmel auf Ebene 1 über der gemalten Sonne (unter den Wolken, Ebene 3).
 import { Ort, himmel, wolkenZug, voegel, huegel, grasKante, bueschel, baum, hausJP, rauch, treiben, stein, fass, kiste, wellen, weg, dunkler, heller, mische, R, zufall } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
 import { mann, mod, sm } from './o1_teile.js';
+import { zeichen } from '../motor/markenzeichen2d.js';
+import { sonneSinkt, marineFern } from './ace_zusatz.js';
 
 const ZEITEN = {
   tag: { h: [0xe6f0e0, 0xcfe6d6, 0xb4dcd8, 0x9acdd8, 0x86bed4], gras: 0x7ab062, fern: 0x7ea890, mitte: 0x5f9a6a, laub: [0x4f8a5a, 0x5a9a60, 0x6aa866], du: 0xc8dccc, wolke: 0xffffff, ws: undefined, ton: null },
@@ -25,11 +35,25 @@ export function baue(b, opt = {}) {
   const breite = teil === 'wald' ? 6400 : 3400;
   const ort = new Ort(b, { breite, hoehe: 2800, boden: 400, ton: Z.ton });
   const X0 = ort.x0 - 100, X1 = ort.x1 + 100, DU = Z.du, rz = zufall(53 + teil.length), BO = 400, leute = opt.leute !== false;
+  const sonneZeit = teil === 'klippe' && Array.isArray(opt.sonne) && opt.sonne.length === 2 ? opt.sonne.map(Number) : null;                          // aceleben01: Sonne sinkt
+  const marine = (anker) => {                                                                                                                         // aceleben01: Marine-Schiffe am Horizont (HY = 980)
+    if (teil !== 'klippe' || opt.marine == null || opt.marine === false) return;
+    const mo = typeof opt.marine === 'object' ? opt.marine : typeof opt.marine === 'number' ? { ab: opt.marine } : {};
+    const fl = marineFern(ort, b, { y: 980, ebene: 11, parallaxe: 0.25, farbe: mische(0x3a3a58, DU, 0.2), ...mo });
+    anker.marine = [fl.schiffe.length > 1 ? (mo.schiffe?.[1]?.x ?? 600) : (mo.schiffe?.[0]?.x ?? 600), 980];
+  };
+  if (teil === 'klippe' && opt.zusatz) {                                                                                                               // nur die Zusätze (liegen über einer schon gelegten Klippe)
+    const anker = { rand: [540, BO], sonne: [640, 880], horizont: [540, 980], mitte: [540, BO] };
+    if (sonneZeit) { const sz = ort.schicht(1, 0.08); himmel(sz.maler({ kontur: 0, ohneTon: true }), X0 - 200, X1 + 200, 800, 2800, Z.h); sonneSinkt(ort, sz, { x: 640, y: 880, r: 150, zeit: sonneZeit, hub: opt.sonneHub ?? 240, farbe: zeit === 'abend' ? 0xfff0c0 : 0xfffbe6 }); }
+    marine(anker);
+    return ort.fertig(anker, {});
+  }
   // ---------------------------------------------------------------- Himmel, Wolken, Vögel (alle Teile)
   const s0 = ort.schicht(0, 0.08), m0 = s0.maler({ kontur: 0, ohneTon: true });
   himmel(m0, X0 - 200, X1 + 200, 800, 2800, Z.h);
   const sonneX = teil === 'klippe' ? 640 : 2400, sonneY = teil === 'klippe' ? 880 : 2000, sr = teil === 'klippe' ? 150 : 80;
-  m0.flach(ellipse(sonneX, sonneY, sr * 1.9, sr * 1.9, 0, 40), 0xffffff, { alpha: 0.14 }); m0.flach(ellipse(sonneX, sonneY, sr, sr, 0, 40), zeit === 'abend' ? 0xfff0c0 : 0xfffbe6);
+  if (sonneZeit) sonneSinkt(ort, s0, { x: sonneX, y: sonneY, r: sr, zeit: sonneZeit, hub: opt.sonneHub ?? 240, farbe: zeit === 'abend' ? 0xfff0c0 : 0xfffbe6 });
+  else { m0.flach(ellipse(sonneX, sonneY, sr * 1.9, sr * 1.9, 0, 40), 0xffffff, { alpha: 0.14 }); m0.flach(ellipse(sonneX, sonneY, sr, sr, 0, 40), zeit === 'abend' ? 0xfff0c0 : 0xfffbe6); }
   wolkenZug(ort, ort.schicht(3, 0.14), [{ x: -100, y: 2000, b: 420, h: 100, v: 12, seed: 2 }, { x: 900, y: 1800, b: 480, h: 120, v: 16, seed: 5 }, { x: 1700, y: 2150, b: 380, h: 90, v: 11, seed: 7 }, { x: 2500, y: 1700, b: 440, h: 100, v: 14, seed: 9 }, { x: 3200, y: 2050, b: 360, h: 80, v: 18, seed: 3 }], { farbe: Z.wolke, schattenFarbe: Z.ws, kontur: 2.5 });
   voegel(ort, ort.schicht(6, 0.2), { n: 6, y0: 1500, y1: 1950, groesse: 24, v: 55, kontur: 2, seed: 12 });
   const anker = {}, mehr = {};
@@ -74,6 +98,15 @@ export function baue(b, opt = {}) {
     m3.teil([[TUX - 36, TUY + 380], [TUX + 36, TUY + 380], [TUX + 30, TUY + 470], [TUX - 30, TUY + 470]], 0x3a2a1c, { kontur: 3 });                // Türloch-Dunkel oben (Oberlicht)
     m3.kreis(TUX + 100, TUY + 380, 12, 0xd9b24a, { kontur: 3 }); m3.rechteck(TUX + 90, TUY + 330, 20, 50, 0x2a2a32, { kontur: 2.5 });                  // Klinke und Beschlag
     m3.rechteck(TUX - 150, gf(HX) - 2, 300, 22, 0x8a6a48, { kontur: 3 });                                                                               // Stufe
+    if (opt.schild) {                                                                                                                                   // aceleben01 (B01): Holzschild mit Markenzeichen über der Tür
+      const SY = TUY + 612, SW = 330, SH = 124, HZ = 0xa8763e;
+      m3.linien([[[TUX - SW * 0.36, SY + SH / 2], [TUX - SW * 0.36, SY + SH / 2 + 34]], [[TUX + SW * 0.36, SY + SH / 2], [TUX + SW * 0.36, SY + SH / 2 + 34]]], 6, 0x3a2a1c);   // zwei Haken am Balken
+      m3.teil([[TUX - SW / 2, SY - SH / 2 + 6], [TUX - SW / 2 + 10, SY + SH / 2], [TUX + SW / 2 - 6, SY + SH / 2 - 4], [TUX + SW / 2, SY - SH / 2], [TUX, SY - SH / 2 - 5]], HZ, { kontur: 4, schatten: 7, gleich: true });
+      for (const dy of [-34, 6, 40]) m3.linie([[TUX - SW / 2 + 14, SY + dy], [TUX + SW / 2 - 14, SY + dy + 3]], 2, dunkler(HZ, 0.28));
+      for (const sx of [-1, 1]) m3.kreis(TUX + sx * (SW / 2 - 20), SY, 5, 0x3a3a42, { kontur: 0, n: 8 });
+      s3.gruppe.add(zeichen(b, { art: 'geschnitzt', x: TUX, y: SY + 2, breite: 190, ordnung: 5000, dreh: -0.012 }));
+      anker.schild = [TUX, SY];
+    }
     for (const [bx, w] of [[HX - HB / 2 - 70, 70], [HX + HB / 2 + 70, 70]]) { m3.rechteck(bx - w / 2, gf(bx) - 4, w, 300, 0x8a6a48, { kontur: 3, schatten: 5, schraffur: false }); }
     // Holzstapel + Fässer + Kiste
     for (let r = 0; r < 4; r++) for (let i = 0; i < 6 - r; i++) m3.kreis(2480 + i * 52 + r * 26, gf(2600) + 22 + r * 44, 24, r % 2 ? 0xb88a54 : 0xc89a64, { kontur: 3, n: 12 });
@@ -265,6 +298,7 @@ export function baue(b, opt = {}) {
     const s5 = vordergrundGras((x) => -40 + 26 * Math.sin(x * 0.009), dunkler(Z.gras, 0.12));
     treiben(ort, ort.schicht(86, 1.1), { n: 8, bereich: [ort.x0, 100, ort.x1, 1200], farben: [0xd8b45a, 0xe89a5a, 0xa9c86a], groesse: 18, v: 70, fall: 25, seed: 4 });
     Object.assign(anker, { rand: [540, BO], sonne: [sonneX, sonneY], horizont: [540, HY], mitte: [540, BO] }); mehr.bodenY = rand;
+    marine(anker);
   }
   return ort.fertig(anker, mehr);
 }

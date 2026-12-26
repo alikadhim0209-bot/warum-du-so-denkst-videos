@@ -3,44 +3,52 @@
 //
 // OPTIONEN
 //   teil: 'zimmer' (Standard) | 'aussen'
-//   zeit: 'morgen' (Standard, einzige Tageszeit: blasses Gold, Sonne tief, Gegenlicht)
-//   striche: Zahl, Standard 20 – Striche an der Wand links (nur 'zimmer')
-//   belegt: false (Standard) = Bett leer, Decke flach  ·  true = Decke wölbt sich über einem Körper (beginnt an der Hüfte bei x 330)
+//   zeit: 'morgen' (Standard, einzige Tageszeit: blasses Gold, Sonne tief, Gegenlicht). Wird nicht ausgewertet.
+//   striche: Zahl, Standard 20 – Striche an der Wand links (nur 'zimmer'). 0 = keine Striche und keine Späne.
+//   belegt: false (Standard) = Bett leer, Decke flach  ·  true = Decke wölbt sich über einem Körper (beginnt an der Hüfte bei x 322)
 //           ·  Zahl t0 = ab Zeit t0 gewölbt  ·  [t0, t1] = nur in dieser Zeit gewölbt. t ist die Zeit, die die Szene an ort.zeichne(t) gibt.
 //           Der Wechsel ist hart, also im Schnitt umschalten.
 //   vase: false (Standard) | true = Tonvase mit Blütenzweig auf der Fensterbank bei x 610 (steht mitten vor der Sonne, darum Standard aus)
 //
 // MASSE (beide Teile): breite 3200 (x −1060 … 2140), hoehe 2600 (y −300 … 2300), boden = 400, ton [0xffd9a0, 0.18].
 //   Gemalt ist überall mehr (x −1560 … 2640, y −900 … 3200), damit bei Zoom 0,6 kein Rand entsteht.
-//   Figuren: Maßstab 0,40–0,50 (Kind 0,45–0,60) auf boden ± 60.
+//   Figuren: Maßstab 0,40–0,50 (Kind 0,45–0,60) auf boden ± 60. Rouge: 0,45 (rund 646 px).
 //
 // TEIL 'zimmer' – Zimmer von vorn. Das breite offene Fenster ist die Lichtquelle (Gegenlicht).
 //   Fenster-Öffnung: x 60 … 1120, y 630 … 1520. Horizont im Fenster y 860 (Schultern einer stehenden Figur), Sonne bei [640, 1000].
 //   Bett von der Seite unter dem Fenster: x −40 … 860, Kopf links, Liegefläche y 610. Tür rechts x 1500 … 1820.
 //   Ebenen: 0 Himmel + Sonne (Parallaxe 0,82) · 3 Wolken (0,84) · 6 Meer, Glitzern, ferne Insel (0,86) · 10 Blütenzweige vor dem Fenster (0,92)
 //           · 12 Blütenblätter treiben am Fenster vorbei (0,95) · 20 Wand, Fensterrahmen, Dielen, Tür, Decke · 22 Striche, Wandbrett mit Krug,
-//           Kräuter, Truhe, Waschtisch · 26 Vorhänge, Stange, (Vase mit Blütenzweig nur mit vase: true) · 44 Bett hinten: Pfosten, Matratze, Kissen (HINTER der Figur)
+//           Kräuter, Truhe, Waschtisch · 26 Vorhänge, Stange, (Vase mit Blütenzweig nur mit vase: true)
+//           · 43 Lichtkeil vom Fenster auf den Dielen (höchstens rund 13 %; liegt HINTER Bett, Figuren und Hocker)
+//           · 44 Bett hinten: Pfosten, Matratze, Kissen (HINTER der Figur)
 //           · 72 Bettdecke, vordere Bettkante, Bettbeine (VOR der Figur im Bett: Figur im Bett auf Ebene 50–71, wer vor dem Bett steht ab 73)
-//           · 84 Vordergrund: Hocker mit Schüssel unten links, Stoffband mit Bögen oben (1,12) · 86 Staub im Licht, Blütenblätter (1,1)
-//           · 88 Lichtkeil vom Fenster (höchstens rund 15 %).
+//           · 84 Vordergrund: Hocker mit Waschschüssel unten links, Stoffband mit Bögen oben (1,12) · 86 Staub im Licht, Blütenblätter (1,1).
 //   Anker: mitte [540,400] · fenster [590,1075] Mitte der Öffnung · fenster_steh [990,400] Stehplatz im Gegenlicht · fenster_rahmen [1120,900] Hand am Rahmen
-//          · bett [410,400] · bett_liege [410,610] Höhe der Liegefläche · bett_kopf [80,700] Kopfmitte über dem Kissen · bett_fuss [740,610] Fersen
-//            (so liegt eine Figur richtig: Fußpunkt auf bett_fuss, liegen(fig, 1, { richtung: -1 }), Kopf links, Ebene 50–71, schatten: false)
-//          · bett_hand [450,814] Hand oben auf der Wölbung der Decke · decke_rand [330,610] hier beginnt die gewölbte Decke (Hüfte) · striche [−420,1050] Mitte des Strich-Felds · garp_bett [1120,400] am Fußende (Ebene ab 73)
+//          · bett [410,400] · bett_liege [410,610] Höhe der Liegefläche · bett_fuss [740,610] Fersen · bett_kopf [120,683] Mitte von Rouges Gesicht
+//          · bett_hand [388,750] Rouges offene Hand: sie liegt an der oberen linken Ecke der Decke (dort liegt sie auch ohne Handpunkt)
+//          · decke_rand [322,610] hier beginnt die gewölbte Decke (Hüfte) · striche [−420,1050] Mitte des Strich-Felds · garp_bett [1120,400] am Fußende (Ebene ab 73)
 //          · garp [1420,400] an der Tür · tuer [1660,400] · bluete_boden [20,385] hier landet die Blüte · horizont [590,860] · sonne [640,1000]
 //          · vase [610,630] (nur mit vase: true belegt) · hocker [190,215] (Vordergrund, kein Sitzplatz).
+//   So liegt Rouge richtig (gemessen mit figur_rouge_plus.js, Maßstab 0,45): Figur auf Ebene 50–71, schatten: false, einmal b.ebene(rouge.vorn, 74).
+//     Je Bild: ruhe(rouge, t, { x: 740, y: 610, staerke: 0.3 }) → liegen(rouge, 1, { richtung: -1 }) → rouge.imBett(handSinkt, ort.anker.bett_hand) → fertig(rouge).
+//     Ihr Körper reicht dann von y rund 600 bis 755, der Scheitel liegt bei x 74, die Hüfte bei x 353.
 //   Dazu: ort.liegeY = 610 und ort.deckeY(x, belegt = true) = Oberkante der Decke bei x (was darunter liegt, verdeckt die Decke).
-//         Gewölbt: x 330 … 868, höchste Stelle y 810 bei x 450. Flach: x 228 … 868, rund y 640.
-//   Bewegt: Vorhänge wehen · Wellen wogen · Glitzern flimmert · Wolken ziehen · Blütenzweige nicken · Blütenblätter treiben
-//           · Kräuterbündel pendeln · Staub schwebt im Licht · Bögen am Stoffband oben wiegen · Lichtkeil atmet.
+//         Gewölbt: x 322 … 868, höchste Stelle y 764 bei x 520 (an Rouge angepasst). Flach: x 228 … 868, rund y 640.
+//   Bewegt: Vorhänge wehen · Wellen wogen · Glitzern flimmert · Wolken ziehen · Blütenzweige nicken · Blütenblätter treiben (am Fenster und links im Zimmer)
+//           · Kräuterbündel pendeln (eines hängt an langer Schnur links über den Strichen) · Staub schwebt (im Licht und vor den Strichen)
+//           · Bögen am Stoffband oben wiegen · Lichtkeil atmet.
 //
 // TEIL 'aussen' – Hütte mit Schilfdach am Hang über dem Strand. Für das runde Erinnerungsbild (H02): Kamera nah auf den Anker strauch.
+//   Hütte: Wand x 880 … 1830, Traufe y 1350, First y 1925, Tür x 1155 … 1530 bis y 1262 (862 hoch). Gezeichnet in eigenen Maßen, Knoten mit Maßstab 1,25.
 //   Ebenen: 0 Himmel + Sonne (0,08) · 3 Wolken (0,14) · 4 Möwen (0,2) · 6 Meer, Glitzern, ferne Inseln (0,22) · 14 Strandbogen mit Brandung, Hang mit
 //           Bäumen (0,55) · 24 Wasser links, Sand, Wiese, Pfad · 26 Hütte · 27 Rauch · 30 Gras und Steine vor der Hütte, Bank, Eimer
 //           · 32 Blütensträucher · 84 Blütenzweig vorn oben, Gras unten (1,12) · 86 Blütenblätter (1,1).
-//   Anker: mitte [540,400] · huette [1250,400] Türschwelle · strauch [250,400] Platz vor dem großen Blütenstrauch · bluete_nah [470,900] große Blüte rechts neben der Figur
+//   Anker: mitte [540,400] · huette [1343,400] Türschwelle (Mitte der Tür) · strauch [250,400] Platz vor dem großen Blütenstrauch
+//          · bluete_nah [470,900] große Blüte rechts neben der Figur
 //          · gestirn [560,1300] Sonne (liegt auf der Himmel-Ebene: bei Kamera nah am Strauch steht sie hinter der Figur) · strand [−400,370] Wasserkante
-//          · horizont [540,1000] · bank [1535,492] Sitzfläche der Bank · kamin [1447,1800] · fenster [992,890] Fenster der Hütte.
+//          · horizont [540,1000] · bank [1685,580] Sitzfläche der Bank (180 über dem Boden: sitzen(fig, ort.anker.bank[1]), Füße auf y 380)
+//          · kamin [1589,2150] · fenster [1020,1013] Fenster der Hütte.
 //   Bewegt: Brandung läuft auf den Strand · Wellen · Glitzern · Sträucher, Blüten und Gras wiegen · Blütenblätter treiben · Rauch aus dem Kamin
 //           · Möwen · Wolken · Vorhang im Hüttenfenster.
 import { Ort, himmel, wolkenZug, voegel, wellen, huegel, grasKante, bueschel, baum, stein, rauch, treiben, klumpen, blattForm, weg, glattOffen, wind, dunkler, heller, mische, R, zufall, klemme } from './bau_ort.js';
@@ -140,11 +148,11 @@ function meer(ort, s, X0, X1, hy, sx, o = {}) {
   const b = o.baender ?? [[hy - 50, 6, 110], [hy - 108, 9, 150], [hy - 170, 12, 200], [hy - 240, 16, 260]];
   const mw = s.maler({ kontur: 2, konturFarbe: dunkler(MEER, 0.4) });
   b.forEach(([y, amp, len], i) => wellen(mw, X0, X1, y, mische(MEER, 0x4a94a4, 0.12 + 0.2 * (i / b.length)), { amp, len, yU: i === b.length - 1 ? -1200 : b[i + 1][0] - 30, schaum: 0xfdf6e4, phase: i * 1.7, versatz: i * 37, seed: 5 + i }));
-  const mg = s.maler({ kontur: 0, ohneTon: true }), r = zufall(o.seed ?? 9), tief = o.tief ?? 250;       // Glitzern: kurze Striche, pulsieren in der Breite
-  for (let i = 0; i < (o.n ?? 60); i++) {
-    const d = r() * r() * tief + 6, y = hy - d, streu = (o.breit ?? 46) + d * 0.9, x = sx + (r() + r() - 1) * streu, w = 9 + r() * (14 + d * 0.16), ph = r() * 6.28, fq = 2.2 + r() * 3.4;
+  const mg = s.maler({ kontur: 0, ohneTon: true }), r = zufall(o.seed ?? 9), tief = o.tief ?? 250;       // Glitzern: schmale Rauten (spitze Enden), pulsieren in der Breite
+  for (let i = 0; i < (o.n ?? 44); i++) {
+    const d = r() * r() * tief + 8, y = hy - d, streu = (o.breit ?? 46) + d * 0.9, x = sx + (r() + r() - 1) * streu, w = 11 + r() * (13 + d * 0.14), th = 1.5 + r() * 1.1 + d * 0.004, ph = r() * 6.28, fq = 2.2 + r() * 3.4;
     mg.wiege((px) => [(px - x) * 0.6, 0, ph, fq]);
-    mg.linie([[x - w / 2, y], [x + w / 2, y]], 3 + r() * 2.5, GLITZER);
+    mg.flach([[x - w, y], [x, y + th], [x + w, y], [x, y - th]], GLITZER, { alpha: 0.92 });
   }
   mg.wiege(null);
   return m;
@@ -192,9 +200,10 @@ function stoffBand(xl, xr, yO, yU, n = 16, zipfel = 0) {
 // Teil 'zimmer'
 // =====================================================================================================
 const FX0 = 60, FX1 = 1120, FY0 = 630, FY1 = 1520, WY = 540, LY = 610, HYZ = 860;
-// Oberkante der Bettdecke: belegt (Körper darunter) und flach (leeres Bett). Belegt beginnt die Decke an der Hüfte (x 330) und steigt dort steil an.
-// Alles unter dieser Linie verdeckt die Decke. Die Hand liegt OBEN auf der Wölbung (Anker bett_hand), also knapp über der Linie.
-const DECKE_BELEGT = [[330, LY - 4], [336, 690], [350, 768], [384, 802], [450, 810], [540, 802], [620, 790], [690, 786], [730, 800], [762, 794], [798, 748], [834, 668], [868, LY - 14]];
+// Oberkante der Bettdecke: belegt (Körper darunter) und flach (leeres Bett). Belegt beginnt die Decke an der Hüfte (x 322) und steigt dort weich an.
+// Die Wölbung ist an der echten Rouge gemessen (Maßstab 0,45: Körper bis rund y 755). Alles unter dieser Linie verdeckt die Decke.
+// Die Hand liegt an der oberen linken Ecke der Decke (Anker bett_hand).
+const DECKE_BELEGT = [[322, LY - 4], [332, 664], [352, 716], [388, 746], [440, 760], [520, 764], [610, 758], [690, 752], [728, 760], [760, 756], [796, 720], [834, 656], [868, LY - 14]];
 const DECKE_FLACH = [[228, LY - 4], [246, 628], [280, 640], [400, 636], [540, 642], [680, 636], [790, 630], [840, 618], [868, LY - 14]];
 const linear = (P, x) => { if (x <= P[0][0] || x >= P[P.length - 1][0]) return LY; for (let i = 0; i < P.length - 1; i++) if (x <= P[i + 1][0]) { const [a, b] = [P[i], P[i + 1]]; return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0]); } return LY; };
 
@@ -212,7 +221,7 @@ function baueZimmer(b, opt) {
     { x: 2300, y: 1210, b: 340, h: 54, v: 17, seed: 17 }, { x: 2800, y: 1350, b: 300, h: 50, v: 21, seed: 19 },
   ], { farbe: 0xfff6e6, schattenFarbe: 0xf0c69c, kontur: 2 });
   const s6 = ort.schicht(6, 0.86);
-  meer(ort, s6, X0, X1, HYZ, SX, { tief: 240, n: 64 });
+  meer(ort, s6, X0, X1, HYZ, SX, { tief: 240, n: 46 });
   const mi = s6.maler({ kontur: 2, dunst: [0xfbe7c2, 0.45] });                                             // ferne Insel links am Horizont
   mi.teil([[150, HYZ - 2], [196, HYZ + 22], [262, HYZ + 44], [318, HYZ + 30], [372, HYZ + 40], [440, HYZ + 14], [476, HYZ - 2]], 0x7fa08a, { kontur: 2, glatt: 1 });
   const s10 = ort.schicht(10, 0.92);                                                                        // Blütenzweige ragen oben in die Fensterecken
@@ -238,8 +247,9 @@ function baueZimmer(b, opt) {
     }
   }
   // Licht um das Fenster, Schatten zu den Seiten und nach oben
-  for (const d of [150, 80]) for (const [a, c, e, f] of [[FX0 - d, FY0 - d, FX0, FY1 + d], [FX1, FY0 - d, FX1 + d, FY1 + d], [FX0, FY1, FX1, FY1 + d], [FX0, Math.max(WY, FY0 - d), FX1, FY0]]) mw.flach(R(a, Math.max(WY, c), e, f), 0xffd9a0, { alpha: 0.07 });
-  for (const [a, c, al] of [[X0, -780, 0.12], [X0, -1040, 0.12], [1460, X1, 0.1], [1880, X1, 0.12]])   // Kanten liegen außerhalb der Nahaufnahme der Striche mw.flach(R(a, WY, c, WO), 0x2a1c18, { alpha: al });
+  for (const [d, hex] of [[150, 0xf0a060], [80, 0xffd9a0]]) for (const [a, c, e, f] of [[FX0 - d, FY0 - d, FX0, FY1 + d], [FX1, FY0 - d, FX1 + d, FY1 + d], [FX0, FY1, FX1, FY1 + d], [FX0, Math.max(WY, FY0 - d), FX1, FY0]]) mw.flach(R(a, Math.max(WY, c), e, f), hex, { alpha: 0.07 });   // außen 0xf0a060 (wie Rouges Rücklicht), innen 0xffd9a0
+  // Seitenschatten der Wand. Die Kanten liegen hinter den Stützbalken (x −940 und 1900) und im Türrahmen (x 1480), außerhalb der Nahaufnahme der Striche.
+  for (const [a, c, al] of [[X0, -940, 0.14], [1480, X1, 0.1], [1900, X1, 0.12]]) mw.flach(R(a, WY, c, WO), 0x2a1c18, { alpha: al });
   mw.flach(R(X0, 1620, X1, WO), 0x2a1c18, { alpha: 0.1 });
   const md = s20.maler({ kontur: 4 });
   // Dachraum über dem Deckenbalken: dunkles Schilf mit Sparren
@@ -277,8 +287,11 @@ function baueZimmer(b, opt) {
 
   // ---------------------------------------------------------------- Dinge an der Wand: Striche, Wandbrett, Kräuter, Truhe, Waschtisch
   const s22 = ort.schicht(22, 1), m22 = s22.maler({ kontur: 3.5 });
-  strichliste(m22, -420, 1050, opt.striche ?? 20, { jeZeile: 4 });
-  for (const [x, y] of [[-628, 1004], [-204, 1012], [-560, 962]]) m22.linie([[x, y], [x + 10, y - 9]], 3, HO.g);       // Späne unter den Rillen
+  const nStr = Math.max(0, Math.round(opt.striche ?? 20)), feld = strichliste(m22, -420, 1050, nStr, { jeZeile: 4 });
+  if (nStr > 0) {                                                                                              // Späne unter den Rillen: unter der letzten Zeile, so breit wie diese Zeile
+    const bund = Math.ceil(nStr / 5), letzte = bund - (Math.ceil(bund / 4) - 1) * 4, fx0 = -420 - feld.breite / 2, fx1 = fx0 + letzte * 90 + (letzte - 1) * 20, fyU = 1050 - feld.hoehe / 2;
+    for (const [x, y] of [[fx0 + 2, fyU - 16], [fx1 + 6, fyU - 8], ...(letzte > 1 ? [[fx0 + 70, fyU - 58]] : [])]) m22.linie([[x, y], [x + 10, y - 9]], 3, HO.g);
+  }
   m22.rechteck(-940, 1300, 300, 22, 0x7d5a3a, { kontur: 3.5, schatten: 4 });                                   // Wandbrett
   for (const x of [-910, -680]) m22.teil([[x, 1300], [x + 26, 1300], [x, 1248]], 0x6a4a30, { kontur: 3 });
   m22.teil([[-900, 1322], [-826, 1322], [-812, 1380], [-830, 1440], [-846, 1462], [-842, 1486], [-884, 1486], [-880, 1462], [-896, 1440], [-914, 1380]], 0xb9744a, { kontur: 3.5, glatt: 1, schatten: 7, schattenFarbe: 0x7c4a2c });   // Krug
@@ -286,14 +299,14 @@ function baueZimmer(b, opt) {
   m22.teil([[-760, 1322], [-712, 1322], [-706, 1372], [-766, 1372]], 0xd9c8a8, { kontur: 3, schatten: 4 });                                   // Becher
   m22.teil([[-690, 1322], [-648, 1322], [-646, 1350], [-692, 1350]], ST.h, { kontur: 3, schatten: 3, schattenFarbe: ST.s }); m22.linie([[-688, 1336], [-650, 1336]], 2, ST.s);   // gefaltetes Tuch
   const kraut = [];
-  for (const [x, l, ph] of [[-250, 230, 0], [-160, 190, 1.7], [1320, 210, 3.1]]) {                               // Kräuterbündel am Deckenbalken (pendeln)
-    const k = s22.knoten(); k.position.set(x, WO, 0); const m = s22.maler({ eltern: k, kontur: 2.5 });
-    m.linie([[0, 0], [0, -l * 0.42]], 3, 0x8a7448);
-    for (let i = 0; i < 9; i++) { const a = -1.571 + (i - 4) * 0.085, len = l * (0.42 + 0.08 * (i % 3)), hex = [0x7a8a54, 0x9a9a62, 0x6a7a4c][i % 3]; m.teil(blattForm((i - 4) * 4, -l * 0.44, len, len * 0.085, a), hex, { kontur: 2.5 }); }
-    m.rechteck(-12, -l * 0.47, 24, 14, 0xb9744a, { kontur: 2 });
-    kraut.push([k, ph]);
+  for (const [x, l, ph, c = l * 0.42, amp = 0.035] of [[-250, 230, 0], [-160, 190, 1.7], [1320, 210, 3.1], [-585, 210, 4.4, 300, 0.03]]) {   // Kräuterbündel am Deckenbalken (pendeln). c = Länge der Schnur
+    const k = s22.knoten(); k.position.set(x, WO, 0); const m = s22.maler({ eltern: k, kontur: 2.5 });                 // Das vierte hängt an langer Schnur links über den Strichen (auch in der Nahaufnahme zu sehen).
+    m.linie([[0, 0], [0, -c]], 3, 0x8a7448);
+    for (let i = 0; i < 9; i++) { const a = -1.571 + (i - 4) * 0.085, len = l * (0.42 + 0.08 * (i % 3)), hex = [0x7a8a54, 0x9a9a62, 0x6a7a4c][i % 3]; m.teil(blattForm((i - 4) * 4, -c - l * 0.02, len, len * 0.085, a), hex, { kontur: 2.5 }); }
+    m.rechteck(-12, -c - l * 0.05, 24, 14, 0xb9744a, { kontur: 2 });
+    kraut.push([k, ph, amp]);
   }
-  ort.jeBild((t) => { for (const [k, ph] of kraut) k.rotation.z = 0.035 * Math.sin(t * 1.3 + ph) + 0.012 * Math.sin(t * 3.1 + ph); });
+  ort.jeBild((t) => { for (const [k, ph, amp] of kraut) k.rotation.z = amp * Math.sin(t * 1.3 + ph) + amp * 0.34 * Math.sin(t * 3.1 + ph); });
   m22.flach(ellipse(-880, 468, 150, 13, 0, 20), 0x2a1c14, { alpha: 0.25 });                                     // Truhe links
   m22.rechteck(-1010, 470, 260, 150, 0x7d5a3a, { kontur: 4, schatten: 8 }); m22.teil([[-1016, 620], [-744, 620], [-756, 676], [-1004, 676]], 0x8f6a46, { kontur: 4, schatten: 6 });
   for (const x of [-960, -800]) m22.rechteck(x - 12, 470, 24, 204, 0x3a3a44, { kontur: 2.5 }); m22.rechteck(-896, 590, 32, 40, 0x8a8e98, { kontur: 2.5 });
@@ -367,12 +380,17 @@ function baueZimmer(b, opt) {
 
   // ---------------------------------------------------------------- Vordergrund: Hocker unten links, Stoffsaum oben
   const s84 = ort.schicht(84, 1.12), m84 = s84.maler({ kontur: 5 }), HX = 190, HD = 0x5a3f28;
-  for (const dx of [-104, 104]) m84.teil([[HX + dx - 16, 190], [HX + dx + 16, 190], [HX + dx * 1.3 + 15, -620], [HX + dx * 1.3 - 15, -620]], 0x4a3524, { kontur: 5, schatten: 6 });
-  m84.linie([[HX - 122, -80], [HX + 122, -80]], 26, kf); m84.linie([[HX - 122, -80], [HX + 122, -80]], 16, 0x4a3524);
+  for (const dx of [-104, 104]) m84.teil([[HX + dx - 16, 190], [HX + dx + 16, 190], [HX + dx * 1.12 + 15, -200], [HX + dx * 1.12 - 15, -200]], 0x4a3524, { kontur: 5, schatten: 6 });   // Beine enden bei y −200
+  m84.linie([[HX - 112, -30], [HX + 112, -30]], 26, kf); m84.linie([[HX - 112, -30], [HX + 112, -30]], 16, 0x4a3524);
   m84.teil(ellipse(HX, 200, 150, 30, 0, 30), HD, { kontur: 5 }); m84.flach(ellipse(HX - 6, 206, 128, 20, 0, 26), 0x6a4a30); m84.teil([[HX - 150, 200], [HX + 150, 200], [HX + 146, 166], [HX - 146, 166]], HD, { kontur: 0 });
   m84.linie([[HX - 150, 166], [HX + 150, 166]], 5, kf); m84.linie([[HX - 150, 200], [HX - 150, 166]], 5, kf); m84.linie([[HX + 150, 200], [HX + 150, 166]], 5, kf);
-  m84.teil([[HX - 96, 226], [HX + 60, 226], [HX + 84, 300], [HX - 120, 300]], 0xd9c8a8, { kontur: 5, schatten: 8, schattenFarbe: 0xa8997c }); m84.linie([[HX - 112, 288], [HX + 78, 288]], 4, 0xfffaf0);   // Schüssel mit Tuch
-  m84.teil([[HX + 20, 300], [HX + 96, 296], [HX + 112, 236], [HX + 92, 196], [HX + 60, 226]], ST.h, { kontur: 5, glatt: 1, schatten: 6, schattenFarbe: ST.s, schraffur: false });
+  // Waschschüssel: runder Bauch, ovale Öffnung mit Wasser, Tuch hängt rechts über den Rand
+  const SX0 = HX - 14, SCH = 0xd9c8a8;
+  m84.teil([[SX0 - 104, 300], [SX0 - 92, 252], [SX0 - 62, 222], [SX0 + 62, 222], [SX0 + 92, 252], [SX0 + 104, 300]], SCH, { kontur: 5, glatt: 1, schatten: 9, schattenFarbe: 0xa8997c });
+  m84.teil(ellipse(SX0, 300, 106, 24, 0, 30), 0xefe2c6, { kontur: 5 });                                           // Rand
+  m84.teil(ellipse(SX0, 298, 88, 15, 0, 26), 0x9fbfc0, { kontur: 3 }); m84.flach(ellipse(SX0 - 24, 302, 40, 5, 0, 14), 0xdcebe8);   // Wasser mit Glanz
+  m84.teil([[SX0 + 34, 304], [SX0 + 70, 322], [SX0 + 108, 310], [SX0 + 126, 262], [SX0 + 120, 214], [SX0 + 96, 204], [SX0 + 88, 244], [SX0 + 66, 286]], ST.h, { kontur: 5, glatt: 1, schatten: 6, schattenFarbe: ST.s, schraffur: false });
+  m84.linie([[SX0 + 78, 306], [SX0 + 98, 262], [SX0 + 104, 222]], 3, ST.s);
   const ms = s84.maler({ kontur: 5 });
   ms.wiege((x, y) => (y < 1960 ? [7, 0, x * 0.006, 1.1] : null));
   for (let x = X0 - 200; x <= X1 + 200; x += 240) {                                                            // Bögen zwischen den Knöpfen
@@ -390,18 +408,27 @@ function baueZimmer(b, opt) {
     const x = -160 + rs() * 1500, y = 260 + rs() * 1240, g = 2.2 + rs() * 2.8, ph = rs() * 6.28, fq = 0.3 + rs() * 0.45, ax = 16 + rs() * 26, ay = 20 + rs() * 34;
     mst2.wiege(() => [ax, ay, ph, fq]); mst2.flach(ellipse(x, y, g, g, 0, 8), 0xfff3d0, { alpha: 0.5 + 0.3 * rs() });
   }
+  for (let i = 0; i < 12; i++) {                                                                               // Staub auch links vor den Strichen (Nahaufnahme)
+    const x = -730 + rs() * 600, y = 620 + rs() * 880, g = 2 + rs() * 2.4, ph = rs() * 6.28, fq = 0.35 + rs() * 0.5, ax = 18 + rs() * 26, ay = 22 + rs() * 34;
+    mst2.wiege(() => [ax, ay, ph, fq]); mst2.flach(ellipse(x, y, g, g, 0, 8), 0xfff3d0, { alpha: 0.4 + 0.25 * rs() });
+  }
+  mst2.wiege(null);
   treiben(ort, s86, { n: 3, farben: [BL.h, BL.r], bereich: [-320, 330, 1500, 1560], v: 44, fall: 24, groesse: 26, seed: 9 });
+  treiben(ort, s86, { n: 2, farben: [BL.h, BL.g], bereich: [-900, 700, -60, 1400], v: 38, fall: 20, groesse: 22, seed: 14 });   // zwei Blütenblätter treiben links durchs Zimmer
 
-  // ---------------------------------------------------------------- Lichtkeil vom Fenster (höchstens 13 % Deckung)
-  const s88 = ort.schicht(88, 1), ml = s88.maler({ kontur: 0, ohneTon: true });
-  ml.wiege((x, y) => { const k = klemme((FY0 - y) / 560); return [9 * k, 0, x * 0.002, 0.5]; });
-  for (let i = 0; i < 5; i++) { const y = FY0 - i * 70, d = i * 40; ml.flach([[FX0 + 10 - d, y], [FX1 - 10 + d, y], [FX1 + 300, 60], [FX0 - 300, 60]], 0xffd9a0, { alpha: 0.022 }); }   // weicher Rand oben: 5 Stufen
-  for (const [a, c, e, f] of [[150, 300, -110, 110], [500, 660, 440, 660], [860, 1010, 1040, 1270]]) for (let i = 0; i < 2; i++) ml.flach([[a + i * 20, FY0 - 40 - i * 110], [c - i * 20, FY0 - 40 - i * 110], [f, 70], [e, 70]], 0xfff3d0, { alpha: 0.022 });
+  // ---------------------------------------------------------------- Lichtkeil vom Fenster (höchstens rund 13 % Deckung)
+  // Liegt auf Ebene 43: HINTER dem Bett (44), allen Figuren (ab 50), der Bettdecke (72) und dem Hocker (84). Er beginnt an der Wandkante (y 540) und fällt nur auf die Dielen.
+  // Weicher Rand: vier Keile ineinander, die Ränder laufen schräg (keine waagrechten Stufen). Dazu drei helle Bahnen.
+  const s43 = ort.schicht(43, 1), ml = s43.maler({ kontur: 0, ohneTon: true });
+  ml.wiege((x, y) => { const k = klemme((WY - y) / 560); return [9 * k, 0, x * 0.002, 0.5]; });
+  for (let i = 0; i < 4; i++) { const d = i * 46; ml.flach([[FX0 + 30 + d * 0.5, WY], [FX1 - 30 - d * 0.5, WY], [FX1 + 470 - d * 1.6, -220], [FX0 - 470 + d * 1.6, -220]], i ? 0xffd9a0 : 0xf0a060, { alpha: i ? 0.024 : 0.016 }); }
+  for (const [a, c, e, f] of [[150, 300, -150, 90], [500, 660, 430, 670], [860, 1010, 1070, 1330]]) for (let i = 0; i < 2; i++) ml.flach([[a + i * 18, WY], [c - i * 18, WY], [f - i * 34, -200], [e + i * 34, -200]], 0xfff3d0, { alpha: 0.02 });
+  ml.wiege(null);
 
   return ort.fertig({
     mitte: [540, 400], fenster: [(FX0 + FX1) / 2, (FY0 + FY1) / 2], fenster_steh: [990, 400], fenster_rahmen: [FX1, 900], bett: [410, 400], bett_liege: [410, LY],
-    bett_kopf: [80, 700], bett_fuss: [740, LY], bett_hand: [450, 814], striche: [-420, 1050], garp_bett: [1120, 400], garp: [1420, 400], tuer: [1660, 400],
-    bluete_boden: [20, 385], horizont: [590, HYZ], sonne: [SX, SY], vase: [VA, FY0], hocker: [HX, 215], decke_rand: [330, LY],
+    bett_kopf: [120, 683], bett_fuss: [740, LY], bett_hand: [388, 750], striche: [-420, 1050], garp_bett: [1120, 400], garp: [1420, 400], tuer: [1660, 400],
+    bluete_boden: [20, 385], horizont: [590, HYZ], sonne: [SX, SY], vase: [VA, FY0], hocker: [HX, 215], decke_rand: [322, LY],
   }, { teil: 'zimmer', ton: TON, liegeY: LY, deckeY: (x, belegt = true) => linear(belegt ? DECKE_BELEGT : DECKE_FLACH, x) });
 }
 
@@ -421,7 +448,7 @@ function baueAussen(b, opt) {
   ], { farbe: 0xfff6e6, schattenFarbe: 0xf0c69c, kontur: 2.5 });
   voegel(ort, ort.schicht(4, 0.2), { n: 5, y0: 1280, y1: 1760, groesse: 25, v: 64, kontur: 2, seed: 12, farbe: 0xfffaf0 });
   const s6 = ort.schicht(6, 0.22);
-  meer(ort, s6, X0 - 400, X1 + 400, HY, 560, { baender: [[HY - 56, 7, 120], [HY - 120, 10, 160], [HY - 196, 14, 210], [HY - 290, 18, 280], [HY - 410, 24, 340]], tief: 330, n: 80, breit: 60 });
+  meer(ort, s6, X0 - 400, X1 + 400, HY, 560, { baender: [[HY - 56, 7, 120], [HY - 120, 10, 160], [HY - 196, 14, 210], [HY - 290, 18, 280], [HY - 410, 24, 340]], tief: 330, n: 56, breit: 60 });
   const mi = s6.maler({ kontur: 2, dunst: [0xfbe7c2, 0.45] });
   mi.teil([[-330, HY - 2], [-270, HY + 30], [-190, HY + 62], [-110, HY + 44], [-30, HY + 70], [60, HY + 30], [120, HY - 2]], 0x7fa08a, { kontur: 2, glatt: 1 });
   mi.teil([[1040, HY - 2], [1110, HY + 40], [1220, HY + 84], [1330, HY + 58], [1450, HY + 96], [1590, HY + 40], [1680, HY - 2]], 0x7fa08a, { kontur: 2, glatt: 1 });
@@ -458,12 +485,12 @@ function baueAussen(b, opt) {
   mb.teil(wiese, WIESE, { kontur: 3 });
   mb.flach([[-150, 470], [-104, fnW(-104)], [X1 + 240, fnW(X1 + 240)], [X1 + 240, 500]], heller(WIESE, 0.14), { alpha: 0.4 });   // heller Streifen hinten (Morgenlicht)
   grasKante(mb, fnW, -104, X1 + 240, mische(WIESE, GR.h, 0.35), { h: 34, schritt: 16, seed: 9, kontur: 2.5 });
-  weg(mb, [[1250, 404], [1210, 352], [1010, 318], [640, 296], [240, 300], [-90, 322], [-176, 334]], 96, 74, 0xdcc698, { kontur: 2.5, konturFarbe: mische(WIESE, GR.s, 0.5), schatten: false });
+  weg(mb, [[1342, 404], [1296, 352], [1050, 318], [640, 296], [240, 300], [-90, 322], [-176, 334]], 96, 74, 0xdcc698, { kontur: 2.5, konturFarbe: mische(WIESE, GR.s, 0.5), schatten: false });
   for (let i = 0; i < 90; i++) {                                                                                 // Grasstriche und kleine Wiesenblumen
-    const x = -160 + rz() * (X1 + 300), y = -500 + rz() * 1040, im = Math.abs(y - (300 + (x > 1000 ? (x - 1000) * 0.3 : 0))) < 70 && x < 1320;
+    const x = -160 + rz() * (X1 + 300), y = -500 + rz() * 1040, im = Math.abs(y - (300 + (x > 1040 ? (x - 1040) * 0.3 : 0))) < 70 && x < 1420;
     if (x < -150 + (500 - y) * 0.12 || im) continue;
     if (i % 5) mb.linie([[x - 9, y + 12], [x, y], [x + 9, y + 14]], 2.5, mische(WIESE, GR.s, 0.4));
-    else { mb.linie([[x, y], [x, y + 16]], 2, GR.s); mb.kreis(x, y + 20, 6, i % 2 ? 0xfffaf0 : 0xf3c93c, { kontur: 1.5, n: 8 }); }
+    else { mb.linie([[x - 9, y + 10], [x, y], [x + 10, y + 12]], 2.5, GR.s); mb.linie([[x, y], [x + 1, y + 24]], 2.5, GR.s); mb.kreis(x + 1, y + 28, 8, i % 2 ? 0xfffaf0 : 0xf3c93c, { kontur: 2, n: 10 }); mb.kreis(x + 1, y + 28, 3, i % 2 ? 0xf3c93c : 0xe8a02c, { kontur: 0, n: 8 }); }
   }
   const mfs = s24.maler({ kontur: 0 });                                                                          // Schaumkante am nahen Ufer
   mfs.wiege((x, y) => [18, 0, y * 0.006, 0.9]); mfs.linie(kante.map(([x, y]) => [x - 6 + 12 * Math.sin(y * 0.011), y]), [30, 18], 0xfffaf0);
@@ -473,7 +500,12 @@ function baueAussen(b, opt) {
   bueschel(mst24, -262, 556, 52, mische(WIESE, GR.h, 0.5), { kontur: 2.5 });
 
   // ---------------------------------------------------------------- Hütte mit Schilfdach, Kamin, Fenster, Tür
-  const s26 = ort.schicht(26, 1), mh = s26.maler({ kontur: 4 }), HX0 = 880, HX1 = 1640, TR = 1160, FI = 1620, WA = 0xb08a62, WAS = 0x7c5c3c;
+  // Die Hütte ist in ihren eigenen Maßen gezeichnet (x 880 … 1640) und hängt an einem Knoten mit Maßstab HS = 1,25.
+  // Fester Punkt ist die linke untere Ecke (880, 400). hw(x, y) rechnet einen Punkt der Zeichnung in die Welt um.
+  // In der Welt: Wand x 880 … 1830, Traufe y 1350, First y 1925, Tür x 1155 … 1530 bis y 1262 (862 hoch: höher als jede Figur im Film-Maßstab).
+  const HS = 1.25, hw = (x, y) => [880 + (x - 880) * HS, 400 + (y - 400) * HS];
+  const s26 = ort.schicht(26, 1), kh = s26.knoten(); kh.scale.set(HS, HS, 1); kh.position.set(880 * (1 - HS), 400 * (1 - HS), 0); s26.haengeAn(kh);
+  const mh = s26.maler({ kontur: 4 }), HX0 = 880, HX1 = 1640, TR = 1160, FI = 1620, WA = 0xb08a62, WAS = 0x7c5c3c;
   mh.flach(ellipse(1260, 398, 470, 22, 0, 30), 0x2a2a1c, { alpha: 0.22 });
   mh.rechteck(1404, FI - 120, 86, 300, 0x9a9488, { kontur: 4, schatten: 7 });                                    // Kamin aus Stein (hinter dem Dach)
   for (let y = FI - 80; y < FI + 170; y += 42) { mh.linie([[1404, y], [1490, y]], 2.5, 0x6a665e); mh.linie([[1432 + ((y / 42) % 2) * 26, y], [1432 + ((y / 42) % 2) * 26, y + 42]], 2.5, 0x6a665e); }
@@ -492,7 +524,7 @@ function baueAussen(b, opt) {
   for (let x = DX0 + 60; x < DX1; x += 60) mh.linie([[x, 420], [x, DY1 - 4]], 3, HO.s);
   for (const y of [560, 940]) { mh.rechteck(DX0, y, DX1 - DX0, 28, 0x3a3a44, { kontur: 3 }); for (let x = DX0 + 24; x < DX1; x += 63) mh.kreis(x, y + 14, 4.5, 0x8a8e98, { kontur: 0, n: 8 }); }
   mh.kreis(DX0 + 50, 760, 20, 0x3a3a44, { kontur: 3, n: 16 }); mh.kreis(DX0 + 50, 760, 10, 0x8a6240, { kontur: 2, n: 12 });
-  mh.teil([[DX0 - 60, 384], [DX1 + 60, 384], [DX1 + 44, 416], [DX0 - 44, 416]], 0xa8a296, { kontur: 4, schatten: 5 });   // Trittstein
+  mh.teil([[DX0 - 60, 384], [DX1 + 34, 384], [DX1 + 20, 416], [DX0 - 44, 416]], 0xa8a296, { kontur: 4, schatten: 5 });   // Trittstein
   // Fenster links von der Tür
   const WX0 = 922, WX1 = 1062, WY0 = 770, WY1 = 1010;
   mh.rechteck(WX0 - 16, WY0 - 16, WX1 - WX0 + 32, WY1 - WY0 + 32, 0x6a4a30, { kontur: 4, schatten: 5 }); mh.rechteck(WX0, WY0, WX1 - WX0, WY1 - WY0, 0x4a3524, { kontur: 3 });
@@ -519,34 +551,46 @@ function baueAussen(b, opt) {
   md.teil([[EX0 + 4, TR + 30], [EX1 - 4, TR + 30], [EX1 - 10, TR - 4], [EX0 + 10, TR - 4]], SCHILF.s, { kontur: 0 }); md.linie([[EX0 + 4, TR + 30], [EX1 - 4, TR + 30]], 4, SCHILF.l);
   md.teil([[RX0 - 26, FI - 36], [RX1 + 26, FI - 36], [RX1 + 14, FI + 34], [RX0 - 14, FI + 34]], SCHILF.r, { kontur: 5, konturFarbe: SCHILF.l, glatt: 1, schatten: 8, schattenFarbe: SCHILF.s });   // First
   for (let x = RX0 + 40; x < RX1; x += 110) { md.linie([[x - 26, FI - 44], [x + 26, FI + 62]], 12, SCHILF.l); md.linie([[x - 26, FI - 44], [x + 26, FI + 62]], 6, 0x8f6a46); md.linie([[x + 26, FI - 44], [x - 26, FI + 62]], 12, SCHILF.l); md.linie([[x + 26, FI - 44], [x - 26, FI + 62]], 6, 0x8f6a46); }
-  rauch(ort, ort.schicht(27, 1), 1447, FI + 196, { n: 6, hoehe: 430, dauer: 7, drift: 130, farbe: 0xf6efe2, groesse: 1.5, kontur: 2.5 });
+  s26.haengeAn(null);
+  rauch(ort, ort.schicht(27, 1), ...hw(1447, FI + 196), { n: 6, hoehe: 430, dauer: 7, drift: 130, farbe: 0xf6efe2, groesse: 1.7, kontur: 2.5 });
 
   // ---------------------------------------------------------------- vor der Hütte: Bank, Eimer, Gras, Steine
-  const s30 = ort.schicht(30, 1), m30 = s30.maler({ kontur: 3.5 }), BX = 1535;
-  for (const dx of [-70, 70]) m30.rechteck(BX + dx - 10, 398, 20, 74, 0x6a4a30, { kontur: 3.5, schatten: 3 });
-  m30.teil([[BX - 100, 470], [BX + 100, 470], [BX + 92, 500], [BX - 92, 500]], 0xa57c52, { kontur: 3.5 }); m30.rechteck(BX - 100, 456, 200, 16, 0x8f6a46, { kontur: 3.5, schatten: 3 });   // Sitzfläche mit sichtbarer Oberseite
-  m30.teil([[1672, 396], [1740, 396], [1750, 470], [1662, 470]], 0x8f6a46, { kontur: 3.5, schatten: 6 }); for (const y of [414, 452]) m30.linie([[1666, y], [1746, y]], 5, 0x3a3a44);        // Eimer
-  m30.linie([[1664, 470], [1680, 520], [1732, 520], [1748, 470]], 4, 0x3a3a44);
-  for (const [x, w, h] of [[840, 70, 40], [1790, 96, 52], [1010, 46, 26]]) stein(m30, x, 392, w, h, 0xa8a296, { kontur: 3 });
-  for (const [x, y, h] of [[872, 398, 62], [1044, 396, 50], [1436, 398, 58], [1640, 396, 70], [1716, 392, 54], [760, 404, 56], [1880, 398, 64], [520, 452, 50], [-30, 470, 56], [2050, 420, 60]]) bueschel(m30, x, y, h, mische(WIESE, GR.h, 0.5), { kontur: 2.5 });
+  const s30 = ort.schicht(30, 1), m30 = s30.maler({ kontur: 3.5 }), BX = 1685, BS = 580;                          // Bank rechts neben der Tür: Sitzfläche 180 über dem Boden, 210 breit
+  m30.flach(ellipse(BX, 398, 130, 12, 0, 20), 0x2a2a1c, { alpha: 0.22 });
+  for (const dx of [-84, 84]) m30.rechteck(BX + dx - 11, 398, 22, BS - 414, 0x6a4a30, { kontur: 3.5, schatten: 3 });
+  m30.linie([[BX - 84, 470], [BX + 84, 470]], 17, kf); m30.linie([[BX - 84, 470], [BX + 84, 470]], 10, 0x6a4a30);        // Querholz
+  m30.teil([[BX - 105, BS - 16], [BX + 105, BS - 16], [BX + 96, BS + 20], [BX - 96, BS + 20]], 0xa57c52, { kontur: 3.5 }); m30.rechteck(BX - 105, BS - 34, 210, 20, 0x8f6a46, { kontur: 3.5, schatten: 3 });   // Sitzfläche mit sichtbarer Oberseite
+  const EX = 1852;                                                                                               // Eimer rechts neben der Hütte
+  m30.teil([[EX + 10, 396], [EX + 78, 396], [EX + 88, 470], [EX, 470]], 0x8f6a46, { kontur: 3.5, schatten: 6 }); for (const y of [414, 452]) m30.linie([[EX + 4, y], [EX + 84, y]], 5, 0x3a3a44);
+  m30.linie([[EX + 2, 470], [EX + 18, 520], [EX + 70, 520], [EX + 86, 470]], 4, 0x3a3a44);
+  for (const [x, w, h] of [[840, 70, 40], [1996, 96, 52], [1010, 46, 26]]) stein(m30, x, 392, w, h, 0xa8a296, { kontur: 3 });
+  for (const [x, y, h] of [[872, 398, 62], [1044, 396, 50], [1112, 398, 58], [1822, 396, 70], [1930, 392, 54], [760, 404, 56], [2060, 398, 64], [520, 452, 50], [-30, 470, 56], [2250, 420, 60]]) bueschel(m30, x, y, h, mische(WIESE, GR.h, 0.5), { kontur: 2.5 });
 
   // ---------------------------------------------------------------- Blütensträucher
   const s32 = ort.schicht(32, 1);
-  strauch(ort, s32, 1930, 446, 720, 520, { seed: 14, n: 8, gr: 40 });
+  strauch(ort, s32, 2130, 446, 720, 520, { seed: 14, n: 8, gr: 40 });
   strauch(ort, s32, 780, 430, 330, 250, { seed: 6, n: 4, gr: 24 });
   // Großer Strauch: Blüten als Kranz. Hinter Kopf und Schultern der Figur am Anker strauch (x 120 … 380, y 880 … 1150) bleibt das Laub ruhig.
   strauch(ort, s32, 250, 446, 1000, 740, { seed: 3, n: 0, blueten: [[220, 454, 78, 0.5], [-290, 560, 56, 1.9], [-240, 770, 60, 2.6], [-200, 400, 50, 0.2], [-130, 900, 52, 1.2], [-320, 690, 42, 0.8], [-20, 930, 58, 2.2], [130, 870, 54, 0.1], [280, 670, 56, 1.5], [215, 790, 48, 2.9], [300, 520, 40, 0.9]] });
 
   // ---------------------------------------------------------------- Vordergrund: Blütenzweig oben links, Gras unten, Blütenblätter
   const s84 = ort.schicht(84, 1.12);
-  zweig(ort, s84, -940, 2960, [[0, 0], [470, -560], [850, -1000], [1100, -1190], [1290, -1260]], { dick: 40, blatt: 120, ab: 0.52, schritt: 1, seed: 15, amp: 0.012, phase: 0.9, blueten: [[0.74, 62, 0.6, 30, -52], [0.9, 70, 1.8, -24, 46], [1, 60, 2.9, 30, -36]] });
+  zweig(ort, s84, -940, 2960, [[0, 0], [400, -640], [790, -1050], [1080, -1210], [1290, -1260]], { dick: 40, blatt: 120, ab: 0.16, schritt: 1, seed: 15, amp: 0.012, phase: 0.9, blueten: [[0.74, 62, 0.6, 30, -52], [0.9, 70, 1.8, -24, 46], [1, 60, 2.9, 30, -36]] });
   const mg = s84.maler({ kontur: 3 });
   grasKante(mg, (x) => 6 + 26 * Math.sin(x * 0.009), X0 - 400, X1 + 400, mische(WIESE, GR.s, 0.45), { h: 92, schritt: 28, tief: 1400, seed: 12, kontur: 3, amp: 16 });
+  const rg = zufall(41), GV = mische(WIESE, GR.s, 0.45);                                                         // der Grasblock darunter: hellere Halme und Blumen (nur bei tiefer Kamera zu sehen)
+  for (let i = 0; i < 150; i++) {
+    const x = X0 - 300 + rg() * (X1 - X0 + 600), y = -40 - rg() * 760, h = 44 + rg() * 40;
+    mg.wiege(wind(y, h, 9, { phase: x * 0.008, freq: 1.4 }));
+    if (i % 6) { const hex = i % 2 ? heller(GV, 0.14) : dunkler(GV, 0.16); mg.linie([[x - 14, y], [x - 8, y + h * 0.7]], [6, 1.5], hex); mg.linie([[x, y], [x + 2, y + h]], [7, 1.5], hex); mg.linie([[x + 14, y], [x + 11, y + h * 0.6]], [6, 1.5], hex); }
+    else { mg.linie([[x, y], [x + 2, y + h]], 3, GR.l); mg.kreis(x + 2, y + h + 6, 11, i % 12 ? 0xfffaf0 : BL.g, { kontur: 2.5, n: 10 }); mg.kreis(x + 2, y + h + 6, 4, 0xf3c93c, { kontur: 0, n: 8 }); }
+  }
+  mg.wiege(null);
   treiben(ort, ort.schicht(86, 1.1), { n: 8, farben: [BL.h, BL.r, BL.g, BL.h], bereich: [-800, 300, 2000, 1900], v: 70, fall: 30, groesse: 26, seed: 6 });
 
   return ort.fertig({
-    mitte: [540, 400], huette: [1250, 400], strauch: [250, 400], bluete_nah: [470, 900], gestirn: [560, 1300], strand: [-400, 370], horizont: [540, HY],
-    bank: [BX, 492], kamin: [1447, FI + 180], fenster: [(WX0 + WX1) / 2, (WY0 + WY1) / 2],
+    mitte: [540, 400], huette: [Math.round(hw((DX0 + DX1) / 2, 400)[0]), 400], strauch: [250, 400], bluete_nah: [470, 900], gestirn: [560, 1300], strand: [-400, 370], horizont: [540, HY],
+    bank: [BX, BS], kamin: hw(1447, FI + 180).map(Math.round), fenster: hw((WX0 + WX1) / 2, (WY0 + WY1) / 2).map(Math.round),
   }, { teil: 'aussen', ton: TON });
 }
 

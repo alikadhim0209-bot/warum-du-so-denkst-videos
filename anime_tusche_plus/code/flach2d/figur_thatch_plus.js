@@ -6,10 +6,10 @@
 //   zwischen Bauch und Händen sitzt – der Baukasten kann beides nicht), Posen, Gesichter.
 // MASSSTAB: Skelett mit Shanks-Maßen (Oberarm 250, Unterarm 232, Oberschenkel 406, Unterschenkel 394, Knöchel 84), das Wurzel-Objekt wird
 //   um SK = 1,95 / 1,99 = 0,98 verkleinert. Echt 1,95 m (angenommen) = HOEHE_PX 1658 px (850 px je Meter). Im Bild: Scheitel rund 1627 px,
-//   mit Haartolle rund 1770 px. Film-Maßstab 1 (wie Ace). Ace daneben: Scheitel rund 1570 px, mit Hut rund 1900 px.
+//   mit Haartolle rund 1750 px (im Probebild gemessen). Film-Maßstab 1 (wie Ace). Ace daneben: Hutspitze im selben Bild rund 1707 px.
 // MERKMALE (das Wiki war beim Bau nicht erreichbar → alles nach dem Steckbrief anime-aceleben01/figuren_neu.md Abschnitt 7 und aus dem
-//   Gedächtnis; als „angenommen“ zu lesen): breiter, freundlicher Kopf mit kräftigem Kinn. Große braune Haartolle, die als hohe runde Welle
-//   über der Stirn steht, die Seiten sind glatt nach hinten gekämmt. Kleiner dunkler Kinnbart. Kurze genähte Narbe am linken Auge
+//   Gedächtnis; als „angenommen“ zu lesen): breiter, freundlicher Kopf mit kräftigem Kinn. Große braune Haartolle: eine dicke Rolle, die nach vorn über der Stirn
+//   steht (von vorn sieht man ihr rundes Ende mit Wirbel; dreht sich der Kopf, wandert sie zur Seite), die Seiten sind glatt nach hinten gekämmt. Kleiner dunkler Kinnbart. Kurze genähte Narbe am linken Auge
 //   (Bild rechts). Runde braune Iris-Augen, breites Lächeln. Normal kräftig, leichte Rundung am Bauch. Weiße Kochjacke (zweireihig,
 //   acht Knöpfe, Klappe nach Bild rechts), weiße Hose, gelbes Halstuch mit Knoten und zwei Zipfeln, dunkelbraune Stiefel
 //   (angenommen: die Hose steckt in den Stiefeln; mit stiefel: 'kurz' liegt die Hose darüber).
@@ -22,7 +22,11 @@
 //   Z.hand.L/R = 'locker' | 'offen' | 'faust' | 'halten' (Hand von hinten gesehen, Finger leicht gekrümmt um etwas Rundes),
 //   Z.arm.L/R = 'hinter' | 'vor' | 'ganz_hinten', Z.wind / Z.windY (Tolle, Tuchzipfel), dazu wie überall lid, mundAuf, blick, dreh, braue, bein, fuss.
 // IM FILM: fig.trageFass() nach gehen()/ruhe() aufrufen (legt beide Hände ans Fass und schaltet Z.fass ein).
-//   Die dunkle Frucht ist ein eigenes Ding: halten(fig, 'R', d.halter, { faust: false, versatz: [0, 34] }) und Z.hand.R = 'halten'.
+//   fig.hebeFrucht(k) nach ruhe() aufrufen, k = 0 … 1 (0 = Arm hängt, 1 = wie die Pose frucht_hoch). Die Hand geht außen am Körper hoch.
+//   NICHT posenFolge von 'stehen' nach 'frucht_hoch' nehmen: Dabei wandert die Hand vor den Bauch (geprüft, sieht falsch aus).
+//   Die dunkle Frucht ist ein eigenes Ding auf einer Ebene UNTER der Figur:
+//   halten(fig, 'R', d.halter, { faust: false, versatz: [0, 98], winkel: -fig.punkte().hand_R.a - 0.1 })  → die Frucht bleibt aufrecht,
+//   die Hand greift sie von unten, die Finger liegen vorn auf der Frucht (Frucht rund 190 bis 200 Figur-Pixel breit).
 // RÜCKSICHT (Steckbrief 7.11): Mit dieser Figur wird kein Sturz und kein Liegen gezeigt. Es gibt hier keine Pose dafür.
 // FARBEN: siehe C (je Material 5 Töne: h Grundton, s Schatten, r Rücklicht, l Innenlinie, g Glanz).
 import { baueMensch, B, sanft, kurve, ellipse, rohr, kapsel, TINTE, GRENZEN as GRENZEN0, MASSE as MASSE0 } from './hilf_mensch_plus.js';
@@ -219,11 +223,9 @@ export const POSEN = {
     fig.stelle('L', [98, B]).stelle('R', [-94, B]).greife('L', [222, 852], 0.09).greife('R', [-210, 844], -0.05);
   },
   frucht_hoch(fig, Z, K) {                                               // rechte Hand (Bild links) hält die Frucht neben dem Kopf hoch, linke Faust in der Hüfte
-    Z.fass = 0; K.becken.position.set(8, 902, 0); K.becken.rotation.z = 0.025; K.brust.rotation.z = -0.045; K.hals.rotation.z = -0.03; K.kopf.rotation.z = -0.07;
+    Z.fass = 0; K.becken.position.set(8, 902, 0); K.becken.rotation.z = 0.025;
     fig.stelle('R', [-94, B]).stelle('L', [126, B]);
-    fig.greife('R', [-366, 1436], 3.02, { knick: 1 }); sanft(K, 'R'); Z.hand.R = 'halten'; Z.arm.R = 'vor';
-    fig.greife('L', [166, 968], 0.9); sanft(K, 'L'); Z.hand.L = 'faust'; Z.arm.L = 'vor';
-    Z.blick = [-0.85, 0.12]; Z.dreh = -0.14;
+    fig.greife('R', [-210, 844], -0.05).greife('L', [222, 852], 0.09); fig.hebeFrucht(1);
   },
   fass_tragen(fig, Z, K) {                                               // Fass vor dem Bauch, beide Hände außen am Fass, leicht zurückgelehnt
     K.becken.position.set(0, 899, 0); K.bauch.rotation.z = 0.01; K.brust.rotation.z = 0.02; K.kopf.rotation.z = 0.03;
@@ -258,6 +260,20 @@ export function erstelleThatch(stil, { x = 540, y = 230, massstab = 1, stiefel: 
   fig.gesichter = Object.keys(GES);
   fig.gesicht = (n) => { const g = GES[n] ?? GES.standard; Object.assign(Z, { mund: g.mund, auge: g.auge, augeOffen: g.offen, braue: { hoch: g.hoch, zorn: g.zorn } }); return fig; };
   /** Beide Hände außen ans Fass vor dem Bauch (nach der Grundhaltung aufrufen). k < 0.5 = aus. Ellbogen außen, Hände auf ihrer Seite. */
+  // Frucht heben, k = 0 … 1: Die rechte Hand (Bild links) geht von da, wo sie gerade ist, in einem Bogen AUSSEN am Körper hoch bis neben den Kopf.
+  // Der Ellbogen bleibt erst unten am Körper und geht dann nach außen. Die linke Hand geht als Faust in die Hüfte. Nach ruhe()/gehen() aufrufen.
+  fig.hebeFrucht = (k = 1) => {
+    const q = Math.min(1, Math.max(0, k)), e = q * q * (3 - 2 * q), m = (a, b) => a + (b - a) * e, nw = (w) => Math.atan2(Math.sin(w), Math.cos(w)); if (e <= 0) return fig;
+    K.brust.rotation.z -= 0.045 * e; K.hals.rotation.z -= 0.03 * e; K.kopf.rotation.z -= 0.07 * e;
+    const W = fig.punkte(), sR = [...W.oberarm_R.p], sL = [...W.oberarm_L.p], aR = [...W.hand_R.p], aL = [...W.hand_L.p], wL = W.hand_L.a, hR = K.hand_R.rotation.z;
+    const cR = [sR[0] - 345, sR[1] - 362], zR = [sR[0] - 197, sR[1] + 114], zL = [sL[0] - 15, sL[1] - 347], u = 1 - e;
+    fig.greife('R', [u * u * aR[0] + 2 * u * e * cR[0] + e * e * zR[0], u * u * aR[1] + 2 * u * e * cR[1] + e * e * zR[1]], null, { knick: 1 });
+    K.unterarm_R.rotation.z = nw(K.unterarm_R.rotation.z); K.oberarm_R.rotation.z = nw(K.oberarm_R.rotation.z); K.hand_R.rotation.z = m(hR, -0.02);
+    fig.greife('L', [m(aL[0], zL[0]), m(aL[1], zL[1])], m(wL, 0.9)); sanft(K, 'L');
+    Z.hand.R = 'halten'; Z.blick = [m(Z.blick[0], -0.85), m(Z.blick[1], 0.12)]; Z.dreh = m(Z.dreh, -0.14);
+    if (e > 0.5) { Z.arm.R = 'vor'; Z.arm.L = 'vor'; Z.hand.L = 'faust'; }
+    return fig;
+  };
   fig.trageFass = (k = 1) => {
     Z.fass = k > 0.5 ? 1 : 0; if (!Z.fass) return fig;
     const W = fig.punkte(), a = W.bauch.a, m = W.bauch.p, d = (u, v) => [m[0] + u * Math.cos(a) - v * Math.sin(a), m[1] + u * Math.sin(a) + v * Math.cos(a)];

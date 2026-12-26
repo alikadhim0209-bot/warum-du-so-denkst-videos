@@ -4,8 +4,16 @@
 // Bewegung treppe: Staub tanzt im Lichtkegel, Lichtkegel atmet, Hängelampe pendelt, Tuch am Durchgang weht, Motte kreist am Licht.
 // Bewegung grab: Wolken ziehen, Baumkrone und Gras wiegen, Blätter fallen, Blumen nicken, Räucherrauch steigt,
 //                Vögel fliegen (ohne Regen), Segelboot fährt fern; mit Regen: Regen fällt, Tropfen-Ringe auf dem Stein.
+// Zusatz für aceleben01 (I06), nur teil 'grab'. Ohne diese Optionen bleibt das Bild wie bisher:
+//   opt.ace: true      Aces Hut (D8) sitzt oben auf dem Stein, sein Dolch hängt daran, zwei rote Sake-Schalen stehen im Gras davor.
+//   opt.schalen: 0…3   wie viele Schalen von Anfang an stehen (Standard 2).   opt.schale3: Sekunde, ab der die dritte Schale steht (Sabo stellt sie ab).
+//   opt.massstab: Maßstab der Figuren im Bild (Standard 0.46; der Hut ist dann so groß wie auf Aces Kopf).   opt.staub: 0…1 Staub auf dem Hut.
+//   opt.hut / opt.dolch: false = weglassen.   Dinge liegen auf Ebene 28 (über dem Grab, unter den Figuren).
+//   Neue Anker (nur mit opt.ace): hut, dolch, schale_1, schale_2, schale_3 (Standpunkte der Schalen, Unterkante Mitte), schalen (Mitte der drei).
+//   Immer neu: stein_oben [300, 1026].   mehr.setzeSchale3(true | false | null): dritte Schale von Hand ein- und ausschalten (null = wieder nach opt.schale3).
 import { Ort, himmel, wolkenZug, voegel, huegel, grasKante, bueschel, baum, rauch, treiben, regen, blume, stein, berge, hausJP, gluehwuermchen, dunkler, heller, mische, R, zufall } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
+import { grabBeigaben } from './ace_zusatz.js';
 
 export function baue(b, opt = {}) { return opt.teil === 'grab' ? grab(b, opt) : treppe(b, opt); }
 
@@ -124,7 +132,7 @@ function grab(b, opt) {
   boot.teil([[-26, 0], [26, 0], [20, -12], [-20, -12]], 0x8a5f40); boot.linie([[0, 0], [0, 46]], 3, 0x3a2e28); boot.teil([[3, 6], [3, 44], [26, 8]], 0xfdfaf0);
   ort.jeBild((t) => { boot.mesh.position.set(250 + ((t * 9) % 600), 962 + Math.sin(t * 1.4) * 2.5, 0); boot.mesh.rotation.z = Math.sin(t * 1.4) * 0.05; });
   const m2b = s2.maler({ kontur: 2.5, dunst: [DU, 0.25] });
-  huegel(m2b, (x) => 760 + 70 * Math.sin(x * 0.004 + 1), X0, X1, 300, 0x8fbc8a);
+  huegel(m2b, (x) => 760 + 70 * Math.sin(x * 0.004 + 1), X0, X1, opt.ace ? -900 : 300, 0x8fbc8a);   // mit opt.ace tiefer gefüllt: beim nahen Blick auf Hut und Dolch (Zoom 2) bleibt unten kein Himmelsstreifen
   for (const [x, y, w] of [[120, 770, 90], [250, 742, 80], [700, 700, 86], [840, 716, 90]]) hausJP(m2b, x, y, w, w * 0.55, { kontur: 2, tuer: 0.3, fenster: [-0.5] });
   rauch(ort, s2, 250, 742 + 80, { groesse: 0.35, hoehe: 150, drift: 60, dauer: 8, n: 5, kontur: 1.6, dunst: [DU, 0.25] });
   // Hügelkuppe mit Baum
@@ -162,5 +170,10 @@ function grab(b, opt) {
     for (let i = 0; i < 12; i++) { const mr = s3.maler({ kontur: 0 }); mr.linie(ellipse(0, 0, 20, 6, 0, 14).concat([[20, 0]]), 2.5, 0xeef4fa); tr.push({ mesh: mr.mesh, x: X0 + 200 + rz() * (X1 - X0 - 400), y: 60 + rz() * 380, ph: rz() }); }
     ort.jeBild((t) => { for (const q of tr) { const u = (t * 1.3 + q.ph) % 1, g = 0.15 + u * 1.2 * (1 - u * 0.35); q.mesh.position.set(q.x, q.y, 0); q.mesh.scale.set(u > 0.92 ? 0.001 : g, u > 0.92 ? 0.001 : g, 1); } });
   }
-  return ort.fertig({ mitte: [540, 400], grab: [GX, GY], vor_grab: [600, 400], baum: [BX, BY] });
+  const anker = { mitte: [540, 400], grab: [GX, GY], vor_grab: [600, 400], baum: [BX, BY], stein_oben: [GX, GY + 392 * GM] }, mehr = {};
+  if (opt.ace) {                                                                                            // aceleben01, I06: Hut, Dolch und Schalen am Grab
+    const bg = grabBeigaben(ort, b, s3, { x: GX, oben: GY + 392 * GM, fuss: GY, massstab: opt.massstab ?? 0.46, schalen: opt.schalen ?? 2, schale3: opt.schale3 ?? null, hut: opt.hut, dolch: opt.dolch, staub: opt.staub });
+    Object.assign(anker, bg.anker); mehr.setzeSchale3 = bg.setzeSchale3;
+  }
+  return ort.fertig(anker, mehr);
 }

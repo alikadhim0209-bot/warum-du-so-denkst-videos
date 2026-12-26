@@ -43,6 +43,27 @@ function armMit(fig, X, ziel, handWinkel = null, aussen = true) {
   return fig;
 }
 
+/** Ellbogen-Seite (knick ±1 für armZu), bei der der Ellbogen für das Ziel außen liegt. Ändert die Figur nicht. */
+function knickAussen(fig, X, ziel) {
+  const K = fig.knochen, n = ['oberarm_', 'unterarm_', 'hand_'].map((q) => K[q + X]), alt = n.map((q) => q.rotation.z), s = seiteVon(fig, X);
+  const probe = (kn) => { n.forEach((q, i) => { q.rotation.z = alt[i]; }); armZu(fig, X, ziel, null, 1, { knick: kn }); return fig.punkte()['unterarm_' + X].p[0]; };
+  const e1 = probe(1), e2 = probe(-1); n.forEach((q, i) => { q.rotation.z = alt[i]; });
+  return (e1 - e2) * s >= 0 ? 1 : -1;
+}
+/**
+ * Hand X zum Punkt mit FESTER Ellbogen-Seite kn (±1). w = 0…1 mischt zur anderen Seite, und zwar über die Gelenkwinkel.
+ * Gedacht für den Wechsel der Seite, während der Arm fast gestreckt ist (beide Lösungen liegen dann aufeinander → kein Sprung).
+ */
+function armSeite(fig, X, ziel, handWinkel, kn, w = 0) {
+  const K = fig.knochen, n = ['oberarm_', 'unterarm_', 'hand_'].map((q) => K[q + X]), alt = n.map((q) => q.rotation.z);
+  const lies = (k2) => { n.forEach((q, i) => { q.rotation.z = alt[i]; }); armZu(fig, X, ziel, handWinkel, 1, { knick: k2 }); return n.map((q) => q.rotation.z); };
+  if (w <= 0) { lies(kn); return fig; }
+  if (w >= 1) { lies(-kn); return fig; }
+  const a = lies(kn), c = lies(-kn);
+  n.forEach((q, i) => { q.rotation.z = a[i] + (c[i] - a[i]) * w; });
+  return fig;
+}
+
 // =====================================================================================================================
 //  LOOP-ZEIT
 // =====================================================================================================================
@@ -129,11 +150,16 @@ export function startbildAce(b, { baueOrt = null, ortOpt = { teil: 'gasse', zeit
       const X = armLinks(m1), M = masse(m1), s = seiteVon(m1, X), h = m1.punkte()['oberarm_' + X].p;
       armMit(m1, X, [h[0] + s * 34 * M.f, h[1] - (M.OA + M.UA) * 0.6], -s * 0.5); m1.zustand.hand[X] = 'faust';
     }
-    { // m2: Krug vor der Brust in der Hand, die im Bild links ist (kh hebt ihn zum Anstoßen)
-      const M = masse(m2), s = seiteVon(m2, XK), W = m2.punkte(), h = W['oberarm_' + XK].p, cx = W.brust.p[0], k = ease(klemme(kh));
-      armMit(m2, XK, [cx + s * mische(46, 215, k) * M.f, h[1] + mische(-0.62 * M.OA, 1.25 * M.kopfH, k) + 5 * M.f * Math.sin(w * 1.9)], Math.PI, true);
+    { // m2: Krug vor der Brust in der Hand, die im Bild links ist. kh hebt ihn zum Anstoßen: erst zur Seite hinaus (der Arm streckt sich),
+      // dann im Bogen NEBEN dem Kopf nach oben. Der Krug liegt nie vor dem Gesicht. Die Ellbogen-Seite wechselt, solange der Arm gestreckt ist.
+      const M = masse(m2), s = seiteVon(m2, XK), W = m2.punkte(), h = W['oberarm_' + XK].p, cx = W.brust.p[0], L = M.OA + M.UA, q = ease(klemme(kh));
+      const P0 = [cx + s * 46 * M.f, h[1] - 0.62 * M.OA], PM = [h[0] + s * 1.06 * L, h[1] - 0.1 * L];
+      const d2 = [cx + s * 262 * M.f - h[0], 1.3 * M.kopfH], l2 = Math.hypot(d2[0], d2[1]), P2 = [h[0] + d2[0] / l2 * 0.9 * L, h[1] + d2[1] / l2 * 0.9 * L];
+      const PC = [2 * PM[0] - (P0[0] + P2[0]) / 2, 2 * PM[1] - (P0[1] + P2[1]) / 2], a0 = (1 - q) * (1 - q), a1 = 2 * q * (1 - q), a2 = q * q;   // Bogen durch P0, PM (bei q = 0,5), P2
+      const ziel = [a0 * P0[0] + a1 * PC[0] + a2 * P2[0], a0 * P0[1] + a1 * PC[1] + a2 * P2[1] + 5 * M.f * Math.sin(w * 1.9)];
+      armSeite(m2, XK, ziel, Math.PI, knickAussen(m2, XK, P0), ease(klemme((q - 0.46) / 0.14)));
       const a = m2.punkte()['hand_' + XK].a;
-      halten(m2, XK, krug.halter, { winkel: -a + s * (0.08 + 0.04 * Math.sin(w * 1.9) - 0.22 * k) });
+      halten(m2, XK, krug.halter, { winkel: -a + s * (0.08 + 0.04 * Math.sin(w * 1.9) - 0.22 * q) });
     }
     { // m3: Daumen im Gürtel (Hand an der Hüfte, Arm locker)
       const X = armRechts(m3), M = masse(m3), s = seiteVon(m3, X), h = m3.punkte()['oberarm_' + X].p;

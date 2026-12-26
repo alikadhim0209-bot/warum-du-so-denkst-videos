@@ -1,3 +1,4 @@
+// Zusatz für aceleben01 (G02): Anker mitte [540, 380], links [240, 380], rechts [840, 380] (Standplätze vorn). boden 380, breite 1700 (Teil 'duene' = Standard).
 // wueste.js – Alabasta: Dünen in Schichten, ferner Palast mit Kuppeln, Sonne, Hitzeflimmern, Sandverwehungen, Ruinen-Säulen.
 // Bewegt: Sonnenkranz, Flimmer-Bänder, wehender Sand (Schleier + Streifen), Karawane auf dem Dünenkamm, Fahnen am Palast,
 // Palmwedel, kreisende Vögel.
@@ -118,7 +119,8 @@ export function baue(b, opt = {}) {
 
   return {
     schichten: [sH, sSo, sP, sA, fuehrer.schicht, sB, sC, sD, sV], boden: 380, breite: 1700, hoehe: 2500,
-    anker: { boden_mitte: [540, 380], palast: [570, 1000], saeule_links: [150, 470], saeule_rechts: [1420, 500], duene_fern: [900, fnA(900)], kamm: [900, fnA(900)], treibsand: [1250, 380], sonne: [760, 1480] },
+    anker: { mitte: [540, 380], links: [240, 380], rechts: [840, 380], boden_mitte: [540, 380],   // mitte/links/rechts: Zusatz für aceleben01 (G02), Standplätze vorn auf dem Sand
+       palast: [570, 1000], saeule_links: [150, 470], saeule_rechts: [1420, 500], duene_fern: [900, fnA(900)], kamm: [900, fnA(900)], treibsand: [1250, 380], sonne: [760, 1480] },
     zeichne(t) {
       ringe.forEach((m, i) => { const s = 1 + 0.06 * Math.sin(t * 1.3 + i * 1.9); m.scale.set(s, s, 1); });
       voegel.setze((i) => { const a = t * 0.5 + i * 1.3; return { x: 330 + i * 40 + 150 * Math.cos(a), y: 1370 + 46 * Math.sin(a * 1.0 + i), s: 0.8, sy: 0.4 + 0.9 * Math.abs(Math.sin(t * 5 + i)) }; });

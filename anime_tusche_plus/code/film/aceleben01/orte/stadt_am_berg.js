@@ -8,26 +8,40 @@
 // OPTIONEN   teil: 'gasse' (Standard) – Gasse von vorn. Links die Kneipe, rechts das Giebelhaus mit Markise, hinten steigt die Gasse über eine Treppe zum Berg an.
 //                  'unten'            – dieselbe Gasse von unten gesehen (für „U Männer“): die Hausfronten stehen doppelt so groß da und kippen nach innen,
 //                                       Dach, Giebel, Schild und Laterne ragen hoch, der Himmel ist ein schmaler Streifen. Ohne Katze, Leute und Vordergrund.
+//                                       Nur für die Bildmitte gebaut: Kamera x 400 … 700. Weiter links oder rechts verzerren Tür und Fenster stark.
 //            zeit: 'abend' (Standard, einzige Tageszeit: warmes Orange, Laterne an, Fenster leuchten). Andere Werte werden wie 'abend' gebaut.
 //            leute: false        = ohne Hintergrund-Leute (Trinker am Fenster, Zecher an der Tür, Frau mit Besen, Träger). Nur 'gasse'.
-//            katzeFlieht: t0     = ab dieser Zeit (dieselbe Zeit, die ort.zeichne bekommt) springt die Katze vom Fenstersims und rennt nach rechts weg (Satz 5).
-//                                  Ohne Angabe bleibt sie sitzen. Nur 'gasse'.
-//            kistenStoss: t0     = ab dieser Zeit wackelt der Kistenstapel, die obere Kiste hüpft und bleibt schief liegen (Satz 5). Ohne Angabe steht er still.
-//            vordergrund: false  = ohne die Vordergrund-Schicht 84 (Kiste und Fässer unten, Markise oben). Für eine Totale mit Zoom unter 0,8 ausschalten.
+//                                  Die Leute sind halb so groß wie Filmfiguren. Steht eine Filmfigur direkt neben ihnen (z. B. „HT Staubwolke“ bei den Kisten): leute: false.
+//            katze: 'sims' (Standard) = Katze sitzt auf dem Fenstersims rechts (x 1330). In „GK alle“ ist sie dann NICHT im Bild.
+//                   'fass'            = Katze sitzt auf dem Fass mit dem Zeichen und schaut zu den Figuren. In „GK alle“ im Bild (für Startbild und Loop).
+//                   false             = keine Katze. Nur 'gasse'.
+//            katzeFlieht: t0     = ab dieser Zeit (dieselbe Zeit, die ort.zeichne bekommt) duckt sich die Katze, springt und rennt weg (Satz 5).
+//                                  Vom Sims: nach rechts über die Kisten. Vom Fass: nach links an der Kneipentür vorbei. Ohne Angabe bleibt sie sitzen.
+//            kistenStoss: t0     = ab dieser Zeit wackelt der Kistenstapel, die obere Kiste hüpft und bleibt schief auf den beiden unteren liegen (Satz 5).
+//            kegel: false        = ohne den Lichtkegel der Laterne (Schicht 34).
+//            vordergrund: false  = ohne die Vordergrund-Schicht 84 (Kiste und Fässer unten, Wimpelleine oben). Für Zoom unter 0,9 ausschalten:
+//                                  sonst stehen Kiste und Fässer frei im Pflaster, und die Wimpelleine hängt mitten im Bild.
+//                                  Die Wimpelleine (y 1782 … 1850) läuft quer über die ganze Breite. Bei Zoom 1 und Kamera y bis 990 ist sie nur ein Streifen am oberen Rand.
 //
-// MASSE      breite 3000 (x −960 … 2040), hoehe 3000, y0 −400 (y −400 … 2600), boden 400, ton [0xe87a4c, 0.2].
-//            Figuren: Füße auf y 390 … 425 (weiter vorn = kleineres y und höhere Ebene), Maßstab 0,45 (Männer) bis 0,55 (Ace als Kind); in 'unten' Männer 0,56.
-//            „GK alle“: Kamera x 540, y 900, Zoom 1 – dann sind Fass mit Zeichen, Ace, drei Männer, Schild und Laterne im Bild.
+// MASSE      breite 3000 (x −960 … 2040), hoehe 3000, y0 −400 (y −400 … 2600), boden 400. Rückgabe: ort.bereich = [−960, −400, 2040, 2600].
+//            Der Abend-Farbton [0xe87a4c, 0.2] ist fest eingebaut (es gibt kein ort.ton und kein ort.y0, wie bei allen Orten aus bau_ort.js).
+//            Figuren: Füße auf y 390 … 425 (weiter vorn = kleineres y und höhere Ebene).
+//            „GK alle“ (Startbild, am Bild geprüft): Ace als Kind Maßstab 0,6 · Männer 0,5 · Kamera x 540, y 930, Zoom 1.
+//            Dann sind Fass mit Zeichen, Ace, drei Männer, Schild und Laterne im Bild (Bild zeigt x 0 … 1080, y −30 … 1890).
+//            In 'unten': Männer 0,56, Kamera x 540, y 960, Zoom 1.
+//            Die Türen und die Hintergrund-Leute sind für halbe Figurengröße gebaut (Tür 380 hoch, Leute 300). Darum: keine Filmfigur an eine Tür stellen.
 //
 // ANKER 'gasse'
-//   mitte [540,400] · ace [380,390] (Startbild) · fremde_1 [640,400] · fremde_2 [795,425] · fremde_3 [945,395]
-//   fass [120,400] (Fass 200 breit, Oberkante y 640) · zeichen [120,522] (Mitte des Markenzeichens, eingebrannt) · kneipe_tuer [−260,400] · kneipe_ecke [210,400]
-//   schild [302,1190] (Mitte des Kneipenschilds) · laterne [928,1338] (Haken am Wandarm) · laterne_licht [928,1250] (Mitte des Glases) · waesche [610,1490]
-//   katze [1330,868] (Fenstersims rechts) · kisten [1500,400] · kisten_oben [1505,676] · staub [1350,520] · haus_ecke [1010,400] · haus_tuer [1740,400]
-//   gasse_hinten [620,610] (Fuß der Treppe) · treppe_oben [620,900] · berg [660,1712] (Kuppe) · sonne [350,1640]
-// ANKER 'unten'
-//   mitte [540,400] · fremde_1 [350,400] · fremde_2 [600,420] · fremde_3 [830,400] · fass [120,400] · zeichen [120,522] · kneipe_ecke [210,400] · haus_ecke [1010,400]
-//   schild [472,1394] · laterne [751,1507] (Haken) · laterne_licht [751,1402] · waesche [610,1660] · himmel [610,1760] · berg [660,1512] · sonne [476,1556] · kisten [1500,400]
+//   mitte [540,400] · ace [380,390] (Startbild) · fremde_1 [615,400] · fremde_2 [765,425] · fremde_3 [900,395]
+//   fass [120,400] (Fass 200 breit, Oberkante y 640) · zeichen [120,522] (Mitte des Markenzeichens, eingebrannt) · kneipe_ecke [210,400]
+//   kneipe_tuer [−260,400] und haus_tuer [1740,400]: nur Lage der Türen, KEIN Standplatz für Filmfiguren (Türen sind nur 380 hoch)
+//   schild [302,1223] (Mitte des Kneipenschilds) · laterne [928,1338] (Haken am Wandarm) · laterne_licht [928,1250] (Mitte des Glases) · waesche [610,1490]
+//   katze [1330,868] (Fenstersims rechts; mit katze: 'fass' ist es [62,640]; ohne Katze fehlt der Anker)
+//   kisten [1500,400] · kisten_oben [1505,676] (Oberkante der oberen Kiste in Ruhe; nach kistenStoss liegt ihre Mitte bei [1553,607], Drehung −0,2)
+//   staub [1350,520] · haus_ecke [1010,400] · gasse_hinten [620,610] (Fuß der Treppe) · treppe_oben [620,900] · berg [660,1712] (Kuppe) · sonne [350,1640]
+// ANKER 'unten' (ace, katze, kneipe_tuer, haus_tuer, staub, kisten_oben, gasse_hinten, treppe_oben gibt es hier nicht)
+//   mitte [540,400] · fremde_1 [350,400] · fremde_2 [620,420] · fremde_3 [850,400] · fass [120,400] · zeichen [120,522] · kneipe_ecke [210,400] · haus_ecke [1010,400]
+//   schild [__SCHILD_U__] (Mitte) · laterne [751,1507] (Haken) · laterne_licht [751,1401] · waesche [610,1660] · himmel [610,1760] · berg [660,1512] · sonne [575,1700] · kisten [1500,400]
 //
 // EBENEN (Nummer · Parallaxe · Inhalt)
 //    0 · 0,06 · Abendhimmel (Violett oben, Orange unten), tiefe Sonne
@@ -40,20 +54,22 @@
 //   27 · 1,0  · vordere Wäscheleine quer über die Gasse, Rauch vom Kneipendach
 //   30 · 1,0  · Pflaster, Rinnstein, Pfütze          31 · 1,0 · Lichtflecken am Boden
 //   32 · 1,0  · Fass mit Markenzeichen, Hocker, Bank, Kistenstapel
+//   34 · 1,0  · Lichtkegel der Laterne (höchstens 15 % Deckung). Liegt mit Absicht UNTER den Figuren: Er hellt nur Wand und Boden auf.
+//               Über den Figuren (früher Ebene 88) bleichte er die schwarzen Tuschelinien braun, weil der Motor Deckung in linearen Farben mischt.
 //   36 · 1,0  · Hintergrund-Leute, Katze (nur 'gasse')
-//   84 · 1,12 · Vordergrund (nur 'gasse'): Kiste und Fässer unten (nur y < 230), Markise oben rechts (ab y 1780)
+//   84 · 1,12 · Vordergrund (nur 'gasse'): Kiste und Fässer unten (nur y < 230), Wimpelleine oben (y 1782 … 1850)
 //   86 · 1,1  · treibender Staub, Laub
-//   88 · 1,0  · Lichtkegel der Laterne (höchstens 15 % Deckung)
 // Figuren stehen auf Ebene 50–71.
 //
 // BEWEGT 'gasse' (alles nur aus t): Laterne schwingt und flackert, ihr Lichtkegel und der Lichtfleck wandern mit · vordere und hintere Wäsche weht ·
 //   Kneipenschild pendelt · Katze zuckt mit dem Schwanz (und flieht mit katzeFlieht) · Fensterlicht flackert · Trinker hebt hinter dem Fenster den Krug ·
-//   Rauch aus drei Schornsteinen und vom Müllberg · Wolken ziehen · Vögel · Wimpel auf den Türmen · Markise zittert · Pfütze glitzert · Staub und Laub treiben · Leute.
+//   Rauch aus drei Schornsteinen und vom Müllberg · Wolken ziehen · Vögel · Wimpel auf den Türmen · Markise zittert · Wimpelleine weht · Pfütze glitzert ·
+//   Staub und Laub treiben · Leute.
 // BEWEGT 'unten': Laterne schwingt und flackert (mit Lichtkegel) · Wäsche weht · Schild pendelt · Wolken ziehen · Vögel · Fensterlicht flackert · Rauch · Laub.
 //
 // MEHR (Rückgabe)  ort.kisten = Knoten des Kistenstapels, ort.kisteOben = Knoten der oberen Kiste. Der Ort setzt beide in jedem Bild neu;
 //   wer sie selbst bewegen will, tut das NACH ort.zeichne(t). ort.zeigeVordergrund(an) schaltet Schicht 84 um.
-//   ort.zeitName = 'abend', ort.teil = 'gasse' | 'unten'.
+//   ort.zeitName = 'abend', ort.teil = 'gasse' | 'unten', ort.fassGroesse = [200, 244].
 // LOOP: Der Ort hängt nur von der Zeit ab, die ort.zeichne(u) bekommt. Gleiches u = gleiches Bild (für I07: dieselbe Zeit wie im Startbild geben).
 import { Ort, himmel, wolkenZug, voegel, rauch, treiben, staub, fass, kiste, fahne, schrift, dunkler, heller, mische, R, zufall } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
@@ -242,7 +258,7 @@ export function baue(b, opt = {}) {
   const KL = -900, KR = 210, RL = 1010, RR = 1900, GC = (RL + RR) / 2;                       // Kneipe links / Giebelhaus rechts
   const DY = 200, VX = 610;                                                                  // Blick von unten: Hintergrund 200 tiefer, Wände kippen zur Gassenmitte
   const H = unten ? schieben(DY) : GERADE, VL = unten ? kippen(KR, 455, VX, 2, 2600) : GERADE, VR = unten ? kippen(RL, 455, VX, 2, 2600) : GERADE;
-  const { DU } = himmelUndBerg(ort, X0, X1, unten ? { himmelY: 900, himmelY1: 2500, sonne: [476, 1556, 62], vogelY: 1560,
+  const { DU } = himmelUndBerg(ort, X0, X1, unten ? { himmelY: 900, himmelY1: 2500, sonne: [575, 1700, 62], vogelY: 1560,
     wolken: [{ x: 250, y: 1640, b: 420, h: 54, v: 12, seed: 2 }, { x: 700, y: 1790, b: 520, h: 64, v: 9, seed: 5 }, { x: -300, y: 1870, b: 480, h: 60, v: 14, seed: 7 }, { x: 1300, y: 1700, b: 500, h: 60, v: 11, seed: 9 }] } : {});
 
   // ---------------------------------------------------------------- 6 · Berg Corvo (Schattenriss), Rauchfahne vom Müllberg
@@ -312,7 +328,7 @@ export function baue(b, opt = {}) {
   // ---------------------------------------------------------------- 22 · mittlere Häuser, Boden der Gasse, hintere Wäscheleine
   const s22 = ort.schicht(22, 0.8), m22 = H.W(s22.maler({ kontur: 3.2, dunst: [DU, 0.12] }));
   pflaster(m22, X0 - 200, X1 + 200, 604, 240, mische(F.pflaster, 0xffffff, 0.07), F.fuge, { kontur: 3, seed: 9, hMin: 9 });
-  const hl = haus(m22, -330, 440, 500, 1330, { sockel: 44, wand: 0xdcc292, dach: 0xa9503a, dachH: 150, kamin: 335, fenster: [[330, 770, 104, 150, false, 0x4f6f6a], [330, 1050, 104, 150, true, 0x4f6f6a], [120, 1050, 104, 150, false, 0x4f6f6a], [120, 770, 104, 150, true, 0x4f6f6a]] });
+  const hl = haus(m22, -330, 440, 500, 1330, { sockel: 44, wand: 0xdcc292, dach: 0xa9503a, dachH: 150, kamin: 335, fenster: [[330, 1050, 104, 150, true, 0x4f6f6a], [120, 1050, 104, 150, false, 0x4f6f6a], [120, 770, 104, 150, true, 0x4f6f6a]] });
   haus(m22, 800, 1560, 500, 1150, { sockel: 44, wand: 0xcbb3a2, dach: F.schiefer, dachH: 160, fenster: [[905, 890, 104, 140, true, F.laden2], [1150, 890, 104, 140, false, F.laden2]], tuer: [905, 110, 250] });
   flackern(ort, s22, ...H.P(330, 1125), 40, 60, 3); flackern(ort, s22, ...H.P(905, 960), 40, 56, 5);
   rauch(ort, s22, ...H.P(hl.kamin[0], hl.kamin[1]), { groesse: 1.1, hoehe: 300, drift: 90, dauer: 7, n: 5, farbe: 0xf2e6d8, kontur: 2, dunst: [DU, 0.16] });
@@ -421,8 +437,9 @@ export function baue(b, opt = {}) {
   mB.rechteck(-340, 1650, 80, 290, 0xa8806a, { schatten: 4, schraffur: false }); mB.rechteck(-350, 1930, 100, 18, F.stein, {});              // Schornstein der Kneipe
   dach(mB, KL - 6, KR + 14, 1556, 284, F.dach, { ueber: 46, ein: 124 });
   // Arm und Kneipenschild (pendelt): Krug mit Schaum
-  mB.linie([[KR - 2, 1196], [KR + 74, 1262]], 7, F.eisen); mB.linie([[KR - 4, 1262], [KR + 150, 1262]], 10, F.eisen); mB.kreis(KR + 154, 1262, 9, F.eisen, { n: 12 });
-  { const ks = s26.knoten(); ks.position.set(...VL.P(KR + 92, 1258), 0); ks.scale.setScalar(VL.S(KR + 92, 1258)); const ms = s26.maler({ kontur: 3.5, eltern: ks });
+  const SY = 1306, SP = VL.P(KR + 92, SY - 4), SS = VL.S(KR + 92, SY - 4);                                 // Höhe des Arms, Aufhängepunkt und Größe des Schilds
+  mB.linie([[KR - 2, SY - 66], [KR + 74, SY]], 7, F.eisen); mB.linie([[KR - 4, SY], [KR + 150, SY]], 10, F.eisen); mB.kreis(KR + 154, SY, 9, F.eisen, { n: 12 });
+  { const ks = s26.knoten(); ks.position.set(...SP, 0); ks.scale.setScalar(SS); const ms = s26.maler({ kontur: 3.5, eltern: ks });
     for (const sx of [-1, 1]) ms.linie([[sx * 40, 2], [sx * 40, -18]], 4, F.eisen);
     ms.teil([[-58, -16], [58, -16], [58, -124], [0, -142], [-58, -124]], 0x7a4e2c, { schatten: 5, schraffur: false }); ms.teil([[-46, -28], [46, -28], [46, -116], [0, -130], [-46, -116]], 0xd9b97a, { kontur: 2 });
     ms.linie([[14, -52], [34, -58], [34, -92], [14, -98]], 12, 0x15121a); ms.linie([[14, -52], [34, -58], [34, -92], [14, -98]], 6, 0xe8e0d0);
@@ -476,18 +493,22 @@ export function baue(b, opt = {}) {
     const q = tS == null ? -1 : t - tS;
     if (q < 0) { kk.position.set(0, 0, 0); kt.position.set(1505, 611, 0); kt.rotation.z = 0; return; }
     kk.position.set(9 * Math.exp(-q * 5) * Math.sin(q * 38), 0, 0);
-    const u = sm(q / 0.34); kt.position.set(1505 + 24 * u, 611 + 60 * Math.sin(Math.PI * Math.min(1, q / 0.34)) + 12 * u + 5 * Math.exp(-Math.max(0, q - 0.34) * 7) * Math.abs(Math.sin((q - 0.34) * 20)), 0); kt.rotation.z = -0.2 * u;
+    // Endlage: Drehung −0,2, Mitte (1553, 606,6). Dann liegt die rechte untere Ecke auf der rechten Kiste (y 528) und die Unterkante auf der Ecke der linken Kiste (1525, 546).
+    const u = sm(q / 0.34); kt.position.set(1505 + 48 * u, 611 + 60 * Math.sin(Math.PI * Math.min(1, q / 0.34)) - 4.4 * u + 5 * Math.exp(-Math.max(0, q - 0.34) * 7) * Math.abs(Math.sin((q - 0.34) * 20)), 0); kt.rotation.z = -0.2 * u;
   });
 
   // ---------------------------------------------------------------- 36 · Hintergrund-Leute, Katze
   const s36 = ort.schicht(36, 1);
   if (leute) {
     mann(ort, s36, -430, 430, 316, { tun: 'zechen', hemd: 0x8a9ab8, haar: 0x3a2a1a, hose: 0x4a3c34, weste: 0x6a3a2a, phase: 1.4 });
-    mann(ort, s36, 1860, 432, 300, { tun: 'fegen', hemd: 0xb0587a, haar: 0x4a2a1a, frau: true, rock: 0x6a4a5a, tempo: 0.9 });
-    mann(ort, s36, -770, 428, 300, { tun: 'tragen', last: 'sack', weg: 240, tempo: 0.8, hemd: 0xc8a85a, hose: 0x3d4660, hut: 0xa8905a });
+    mann(ort, s36, 1965, 438, 300, { tun: 'fegen', hemd: 0xb0587a, haar: 0x4a2a1a, frau: true, rock: 0x6a4a5a, tempo: 0.9 });
+    mann(ort, s36, -852, 428, 300, { tun: 'tragen', last: 'sack', weg: 170, tempo: 0.8, hemd: 0x6f8aa6, hose: 0x4a3c34, hut: 0x6a4a34 });      // geht links von der Bank (x −937 … −767), Bank ab x −710
   }
-  // Katze auf dem Fenstersims rechts: sitzt, Schwanz zuckt; flieht ab opt.katzeFlieht
-  if (!unten) { const KX = 1330, KY = 868, fell = F.katze, kz = s36.knoten(), ks = s36.knoten(kz), kl = s36.knoten(kz);
+  // Katze: sitzt, Schwanz zuckt; flieht ab opt.katzeFlieht. 'sims' = Fenstersims rechts (schaut nach links, flieht nach rechts über die Kisten).
+  // 'fass' = auf dem Fass mit dem Zeichen (schaut nach rechts zu den Figuren, flieht nach links an der Kneipentür vorbei). Dann ist sie in „GK alle“ im Bild.
+  const katzeWo = unten || opt.katze === false ? null : opt.katze === 'fass' ? 'fass' : 'sims';
+  const KATZE = katzeWo === 'fass' ? [62, 640, -1, 400] : [1330, 868, 1, 490];                          // x, y (Pfoten), Fluchtrichtung, Sprungweite
+  if (katzeWo) { const [KX, KY, DIR, WEIT] = KATZE, YL = 416, fell = F.katze, kz = s36.knoten(), ks = s36.knoten(kz), kl = s36.knoten(kz);
     const schw = s36.knoten(ks); schw.position.set(28, 8, 0);
     const msw = s36.maler({ kontur: 0, eltern: schw }); const sp = [[0, 0], [16, -8], [24, -30], [18, -56], [24, -72]]; msw.linie(sp, 17, 0x15121a); msw.linie(sp, 11, fell);
     const ms = s36.maler({ kontur: 3, eltern: ks });
@@ -496,40 +517,46 @@ export function baue(b, opt = {}) {
     ms.kreis(-14, 102, 25, fell, { n: 18, ry: 22 });
     ms.flach(ellipse(-25, 104, 4.5, 5.5, 0, 8), 0xf2d060); ms.flach(ellipse(-7, 104, 4.5, 5.5, 0, 8), 0xf2d060); ms.flach(ellipse(-25, 104, 1.8, 4.5, 0, 6), 0x15121a); ms.flach(ellipse(-7, 104, 1.8, 4.5, 0, 6), 0x15121a);
     ms.linie([[-18, 18], [-18, 2]], 3, dunkler(fell, 0.5)); ms.linie([[4, 18], [4, 2]], 3, dunkler(fell, 0.5));
-    const ml = s36.maler({ kontur: 3, eltern: kl });                                                   // gestreckte Katze im Sprung (schaut nach +x)
+    // gestreckte Katze im Sprung und im Lauf (schaut nach +x; für die Flucht nach links gespiegelt). Beinpaare als eigene Knoten: sie greifen beim Rennen aus und ziehen an.
+    kl.scale.x = DIR;
+    const beine = (px, py, pls) => { const kb = s36.knoten(kl); kb.position.set(px, py, 0); const mb = s36.maler({ kontur: 0, eltern: kb });
+      for (const pl of pls) { const q = pl.map(([x, y]) => [x - px, y - py]); mb.linie(q, 15, 0x15121a); mb.linie(q, 9, fell); } return kb; };
+    const bv = beine(28, -5, [[[30, -4], [50, -14], [70, -12]], [[22, -8], [40, -22], [58, -24]]]);
+    const bh = beine(-28, -5, [[[-30, -4], [-52, -16], [-72, -14]], [[-24, -8], [-42, -24], [-60, -26]]]);
+    const ml = s36.maler({ kontur: 3, eltern: kl });
     const tl = [[-42, 6], [-70, 24], [-96, 20]]; ml.linie(tl, 16, 0x15121a); ml.linie(tl, 10, fell);
-    for (const pl of [[[30, -4], [50, -14], [70, -12]], [[22, -8], [40, -22], [58, -24]], [[-30, -4], [-52, -16], [-72, -14]], [[-24, -8], [-42, -24], [-60, -26]]]) { ml.linie(pl, 15, 0x15121a); ml.linie(pl, 9, fell); }
     ml.teil(ellipse(0, 0, 48, 18, 0, 20), fell, { schatten: 3, schraffur: false });
     ml.kreis(46, 12, 19, fell, { n: 16, ry: 17 }); ml.teil([[36, 26], [38, 46], [48, 30]], fell, { kontur: 2.5 }); ml.teil([[52, 28], [60, 44], [64, 24]], fell, { kontur: 2.5 }); ml.flach(ellipse(54, 14, 4, 4.5, 0, 8), 0xf2d060);
     const tF = opt.katzeFlieht ?? null;
+    const bogen = (u) => KY + 20 + (YL - KY - 20) * u * u + 210 * 4 * u * (1 - u) * (1 - u * 0.5);       // Mitte der Katze im Sprung: Start über dem Sitzplatz, Ende auf Laufhöhe
     ort.jeBild((t) => {
       const q = tF == null ? -1 : t - tF;
       schw.rotation.z = 0.22 * Math.sin(t * 1.1) + 0.5 * Math.max(0, Math.sin(t * 0.83 + 1)) ** 8 * Math.sin(t * 13);
       if (q < 0.1) {                                                                                   // sitzt (kurz vor dem Sprung duckt sie sich)
         ks.visible = true; kl.visible = false; kz.position.set(KX, KY, 0); kz.rotation.z = 0;
-        const d = q < 0 ? 0 : sm(q / 0.1); ks.scale.set(1 + 0.12 * d, 1 - 0.2 * d + 0.012 * Math.sin(t * 1.7), 1);
-      } else if (q < 0.7) {                                                                            // Sprung im Bogen über die Kisten
-        const u = (q - 0.1) / 0.6, x = KX + 490 * u, y = KY + 20 + (430 - KY) * u * u + 210 * 4 * u * (1 - u) * (1 - u * 0.5);
-        const u2 = u + 0.02, y2 = KY + 20 + (430 - KY) * u2 * u2 + 210 * 4 * u2 * (1 - u2) * (1 - u2 * 0.5);
-        ks.visible = false; kl.visible = true; kz.position.set(x, y, 0); kz.rotation.z = Math.atan2(y2 - y, 490 * 0.02);
-      } else {                                                                                         // rennt nach rechts aus dem Bild
-        const w = q - 0.7; ks.visible = false; kl.visible = true;
-        kz.position.set(Math.min(KX + 490 + 820 * w, X1 + 400), 432 + 26 * Math.abs(Math.sin(w * 15)), 0); kz.rotation.z = 0.18 * Math.cos(w * 15);
+        const d = q < 0 ? 0 : sm(q / 0.1); ks.scale.set(DIR * (1 + 0.12 * d), 1 - 0.2 * d + 0.012 * Math.sin(t * 1.7), 1);
+      } else if (q < 0.7) {                                                                            // Sprung im Bogen (rechts über die Kisten, links über den Hocker)
+        const u = (q - 0.1) / 0.6, y = bogen(u);
+        ks.visible = false; kl.visible = true; kz.position.set(KX + DIR * WEIT * u, y, 0); kz.rotation.z = DIR * Math.atan2(bogen(u + 0.02) - y, WEIT * 0.02);
+        const g = sm((u - 0.8) / 0.2); bv.rotation.z = -0.9 * g; bh.rotation.z = 0.5 * g;             // vor dem Aufsetzen gehen die Vorderpfoten nach unten
+      } else {                                                                                         // rennt aus dem Bild: Beine greifen aus (oben) und ziehen an (am Boden)
+        const w = q - 0.7, x = KX + DIR * (WEIT + 820 * w), h = Math.abs(Math.sin(w * 15)), g = 1 - h;
+        ks.visible = false; kl.visible = true;
+        kz.position.set(DIR > 0 ? Math.min(x, X1 + 400) : Math.max(x, X0 - 400), YL + 26 * h, 0); kz.rotation.z = DIR * 0.16 * Math.cos(w * 15);
+        bv.rotation.z = -1.5 * g; bh.rotation.z = 1.5 * g;
       }
     }); }
 
-  // ---------------------------------------------------------------- 84 · Vordergrund: Kiste und Fass unten, Markise oben rechts
+  // ---------------------------------------------------------------- 84 · Vordergrund: Kiste und Fässer unten, Wimpelleine oben
   const s84 = ort.schicht(84, 1.12), m84 = s84.maler({ kontur: 5.5 });
   kiste(m84, 1130, -470, 460, 660, { holz: 0x7e5a3a }); m84.linie([[960, -400], [1300, 120]], 12, dunkler(0x7e5a3a, 0.3));
   fass(m84, 1640, -420, 320, 560, { holz: 0x74502e });
   fass(m84, -560, -430, 330, 590, { holz: 0x7a5432 });
-  { const ax0 = 600, ax1 = 1500, yS = 1846, n = 12;                                                    // Markise von unten: Stange, Tuch darüber, Zipfel darunter
-    m84.teil([[ax0, yS], [ax1, yS], [ax1 + 120, 2900], [ax0 - 60, 2900]], dunkler(F.rot, 0.18), { schatten: 0 });
-    for (let i = 1; i < n; i += 2) { const u0 = i / n, u1 = (i + 1) / n; m84.flach([[ax0 + (ax1 - ax0) * u0, yS], [ax0 + (ax1 - ax0) * u1, yS], [ax0 - 60 + (ax1 - ax0 + 180) * u1, 2900], [ax0 - 60 + (ax1 - ax0 + 180) * u0, 2900]], dunkler(F.weiss, 0.22)); }
+  { const ax0 = X0 - 400, ax1 = X1 + 400, yS = 1846, zw = 75, n = Math.round((ax1 - ax0) / zw);     // Wimpelleine quer über die Gasse (läuft links und rechts aus dem Bild, nichts darüber)
     const mz = s84.maler({ kontur: 5 }); mz.wiege((x, y) => { const k = (yS - y) / 64; return k > 0.05 ? [9 * k, 3 * k, x * 0.02, 2.4] : null; });
     for (let i = 0; i < n; i++) { const xa = ax0 + ((ax1 - ax0) * i) / n, xb = ax0 + ((ax1 - ax0) * (i + 1)) / n; mz.teil([[xa, yS + 4], [xb, yS + 4], [xb, yS - 36], [(xa + xb) / 2, yS - 64], [xa, yS - 36]], i % 2 ? F.weiss : F.rot, { kontur: 4.5 }); }
     mz.wiege(null);
-    m84.linie([[ax0 - 30, yS], [ax1 + 30, yS]], 20, 0x15121a); m84.linie([[ax0 - 28, yS], [ax1 + 28, yS]], 12, 0x7a5236); }
+    const ms = s84.maler({ kontur: 0 }); ms.linie([[ax0, yS + 4], [ax1, yS + 4]], 15, 0x15121a); ms.linie([[ax0, yS + 4], [ax1, yS + 4]], 8, 0x9a7a52); }
   s84.gruppe.visible = opt.vordergrund !== false && !unten;
 
   // ---------------------------------------------------------------- 86 · Staub und Laub treiben
@@ -537,21 +564,23 @@ export function baue(b, opt = {}) {
   treiben(ort, s86, { n: 8, bereich: [ort.x0, 180, ort.x1, 1500], farben: [0xc8843a, 0xa85a2a, 0xd8b45a, 0x8a6a3a], groesse: 22, v: 120, fall: 26, seed: 6 });
   staub(ort, s86, { n: 3, y: 150, streu: 150, farbe: 0xdcc8aa, v: 54, seed: 4 });
 
-  // ---------------------------------------------------------------- 88 · Lichtkegel der Laterne (wandert mit der Laterne)
-  const s88 = ort.schicht(88, 1), kl88 = s88.knoten(); kl88.position.set(LX, LY, 0);
-  { const ml = s88.maler({ kontur: 0, ohneTon: true, eltern: kl88 }), y0 = -100 * LG, y1 = 372 - LY;
+  // ---------------------------------------------------------------- 34 · Lichtkegel der Laterne (wandert mit der Laterne)
+  // Liegt UNTER den Figuren (Ebene 50–71): Er hellt nur Wand, Boden, Fass und Kisten auf. Über den Figuren würde er die schwarzen Tuschelinien braun bleichen.
+  const s34 = ort.schicht(34, 1), kl34 = s34.knoten(); kl34.position.set(LX, LY, 0);
+  { const ml = s34.maler({ kontur: 0, ohneTon: true, eltern: kl34 }), y0 = -100 * LG, y1 = 372 - LY;
     ml.flach([[-30, y0], [30, y0], [340, y1], [-340, y1]], F.lampe, { alpha: 0.05 }); ml.flach([[-24, y0], [24, y0], [262, y1], [-262, y1]], F.lampe, { alpha: 0.05 }); ml.flach([[-16, y0], [16, y0], [180, y1], [-180, y1]], F.lampe, { alpha: 0.05 }); }
-  ort.jeBild((t) => { kl88.rotation.z = lat.winkel(t); });
+  s34.gruppe.visible = opt.kegel !== false;
+  ort.jeBild((t) => { kl34.rotation.z = lat.winkel(t); });
 
   const rund = ([x, y]) => [Math.round(x), Math.round(y)];
   const anker = unten ? {
-    mitte: [540, BO], fremde_1: [350, 400], fremde_2: [600, 420], fremde_3: [830, 400],
-    fass: [120, BO], zeichen: [120, 522], kneipe_ecke: [KR, BO], haus_ecke: [RL, BO], schild: rund(VL.P(KR + 92, 1190)),
-    laterne: rund([LX, LY]), laterne_licht: rund([LX, LY - 68 * LG]), waesche: [610, 1660], himmel: [610, 1760], berg: rund(H.P(660, 1712)), sonne: [476, 1556], kisten: [1500, BO],
+    mitte: [540, BO], fremde_1: [350, 400], fremde_2: [620, 420], fremde_3: [850, 400],
+    fass: [120, BO], zeichen: [120, 522], kneipe_ecke: [KR, BO], haus_ecke: [RL, BO], schild: rund([SP[0], SP[1] - 79 * SS]),
+    laterne: rund([LX, LY]), laterne_licht: rund([LX, LY - 68 * LG]), waesche: [610, 1660], himmel: [610, 1760], berg: rund(H.P(660, 1712)), sonne: [575, 1700], kisten: [1500, BO],
   } : {
-    mitte: [540, BO], ace: [380, 390], fremde_1: [640, 400], fremde_2: [795, 425], fremde_3: [945, 395],
-    fass: [120, BO], zeichen: [120, 522], kneipe_tuer: [-260, BO], kneipe_ecke: [KR, BO], schild: [KR + 92, 1190],
-    laterne: [LX, LY], laterne_licht: rund([LX, LY - 68 * LG]), waesche: [610, 1490], katze: [1330, 868], kisten: [1500, BO], kisten_oben: [1505, 676], staub: [1350, 520],
+    mitte: [540, BO], ace: [380, 390], fremde_1: [615, 400], fremde_2: [765, 425], fremde_3: [900, 395],
+    fass: [120, BO], zeichen: [120, 522], kneipe_tuer: [-260, BO], kneipe_ecke: [KR, BO], schild: rund([SP[0], SP[1] - 79 * SS]),
+    laterne: [LX, LY], laterne_licht: rund([LX, LY - 68 * LG]), waesche: [610, 1490], ...(katzeWo ? { katze: [KATZE[0], KATZE[1]] } : {}), kisten: [1500, BO], kisten_oben: [1505, 676], staub: [1350, 520],
     haus_ecke: [RL, BO], haus_tuer: [1740, BO], gasse_hinten: [620, 610], treppe_oben: [620, TY1], berg: [660, 1712], sonne: [350, 1640],
   };
   const erg = ort.fertig(anker, { teil: unten ? 'unten' : 'gasse', zeitName: 'abend', kisten: kk, kisteOben: kt, fassGroesse: [200, 244] });

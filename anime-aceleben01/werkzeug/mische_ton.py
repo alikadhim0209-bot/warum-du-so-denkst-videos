@@ -8,6 +8,7 @@ Aufruf (aus anime-aceleben01/, beliebig oft):
 Liest   ../anime_tusche_plus/code/film/aceleben01/daten/zeiten.json   Zeiten je Satz und Wort (Filmzeit)
         ton/tonplan.json                                             Eintraege: Szene, Satz, Wort, Versatz, sound_id, Art, Pegel ...
         ton/sfx/<sound_id>.wav                                       die Geraeusche (auch .mp3 .ogg .flac .m4a)
+        ton/sfx/<sound_id>__<variante>.wav                           eine fertige Variante (sonst baut das Werkzeug sie selbst)
         ton/stimme.wav  (sonst ton/stimme_teil<N>.wav)               die Stimme, mono, beginnt bei Filmsekunde 0
         ton/musik/teil<N>.wav oder .mp3                              die Musik je Teil (darf fehlen)
         BAUPLAN.md                                                   Satzbereiche je Szene -> ton/szenen.json
@@ -25,7 +26,9 @@ Bindende Werte (Heft 03, 10.3, und tonliste.md "Pegel"):
 - Blenden mindestens 30 ms. Ein Geraeusch ueber die Szenengrenze klingt in 0,4 s aus.
 - Ein Ton beginnt am Wortanfang plus Versatz. Schleifen laufen bis zum Ende von bis_satz und blenden aus.
 - Musik 21 bis 25 LU unter der Stimme beim Sprechen, in Sprechpausen 6 dB lauter.
-- Fluestersaetze (12, 17, 38, 42, 95): kein lauter Ton, Musik am unteren Rand.
+- Fluestersaetze (12, 17, 38, 42, 95): kein lauter Ton, Musik am unteren Rand. Der Deckel gilt nur im Satz selbst:
+  Ein Ton, der vorher beginnt, bleibt dort auf seinem Plan-Pegel und geht erst zum Satzanfang weich herunter.
+- Jeder Eintrag des Plans wird abgehakt. Fehlt eine Datei oder entfaellt ein Eintrag, ist die Spur nicht fertig.
 - lautstaerke_db im Tonplan = Abstand zur Stimme. Gemessen wird die Stimme (nur gesprochene Stellen) und jeder Ton selbst.
 
 So misst das Werkzeug:
@@ -83,7 +86,7 @@ WORT_BODEN_DB = -30.0                 # ein Wort, das leiser klingt als so (zum 
 BLENDE_MIN = 0.030                    # s, jede Blende ist mindestens so lang
 AUSKLANG = 0.40                       # s, Geraeusch ueber die Szenengrenze, Ende eines Kurzteils, Ende einer Schleife
 ATMO_EIN = 0.40                       # s, eine neue Atmo blendet so lang ein (kreuzt mit der alten)
-NACHBAR_AUS = 0.25                    # s, ein frueherer Ton weicht dem naechsten Ton an einem anderen Wort
+NACHBAR_AUS = 0.40                    # s, ein frueherer Ton weicht dem naechsten Ton an einem anderen Wort (klingt aus)
 WORT_NACHKLANG = 0.10                 # s, das letzte Wort klingt mindestens so lang nach, bevor das Ende ausblendet
 VORLAUF = BLENDE_MIN                  # s Ton vor dem hoerbaren Anfang eines Ereignisses (dort liegt die Blende)
 EINSATZ_DB = -45.0                    # zum Spitzenwert der Datei: ab da gilt ein Ton als hoerbar begonnen
@@ -96,13 +99,14 @@ MUSIK_UNTER = (21.0, 25.0)            # LU unter der Stimme beim Sprechen
 MUSIK_MITTE = 23.0
 MUSIK_PAUSE_DB = 6.0                  # in Sprechpausen lauter
 MUSIK_LUECKE = 0.35                   # s: erst laengere Luecken zaehlen fuer die Musik als Pause
-MUSIK_VOR = 0.20
-MUSIK_NACH = 0.35
+MUSIK_VOR = 0.25                      # s: so frueh vor dem Wort geht die Musik herunter
+MUSIK_NACH = 0.45                     # s: so lang braucht sie nach dem Wort wieder hinauf
 MUSIK_REITER_MAX_DB = 8.0             # so weit zieht der Pegelreiter die Musik in den Rahmen 21 bis 25 LU
 RAND_RAMPE = 0.30                     # s, Uebergang in die Fluesterstellen
 
 FLUESTER = [12, 17, 38, 42, 95]
 FLUESTER_DECKEL_DB = -22.0            # lauter ist kein Ton in einem Fluestersatz (Stufe "Effekt leise")
+FLUESTER_SUMME_MAX_DB = -20.0         # alle Geraeusche zusammen im Fluestersatz (mehrere leise Toene duerfen sich addieren)
 STIMME_ANNAHME_LUFS = -18.0           # nur wenn die Stimme fehlt: so laut waere sie (mono -21 LUFS, auf zwei Kanaelen)
 
 TEILE = [{'teil': 1, 'von_satz': 1, 'bis_satz': 44}, {'teil': 2, 'von_satz': 45, 'bis_satz': 88},
@@ -565,6 +569,18 @@ def schwenk(x, winkel_grad):
     return np.stack([mono * math.sqrt(2.0) * math.cos(w), mono * math.sqrt(2.0) * math.sin(w)], axis=1)
 
 
+def _weiche_raender(x):
+    """Kopie des Tons. Beginnt oder endet er hart (mitten im Klang), bekommt dieser Rand eine Blende von 30 ms."""
+    y = x.copy()
+    spitze = float(np.abs(y).max()) if y.size else 0.0
+    if spitze > 0.0:
+        if float(np.abs(y[0]).max()) > 0.01 * spitze:
+            blende_ein(y, BLENDE_MIN * RATE)
+        if float(np.abs(y[-1]).max()) > 0.01 * spitze:
+            blende_aus(y, BLENDE_MIN * RATE)
+    return y
+
+
 def wende_variante_an(x, variante):
     """-> (Ton, Beschreibung). Unbekannte Variante: Ton bleibt, wie er ist, mit Warnung."""
     if not variante:
@@ -590,14 +606,11 @@ def wende_variante_an(x, variante):
     if variante == 'leise':
         return x, 'leise: nur über den Pegel'
     if variante == 'zweimal':
-        n = x.shape[0]
-        y = np.zeros((2 * n, 2))
-        y[:n] = x
-        y[n:] = tempo(x, 1.06)[:n] if n > 1 else x
-        return y, 'zweimal: zwei Schläge hintereinander'
+        erste, zweite = _weiche_raender(x), _weiche_raender(tempo(x, 1.06))   # an der Fuge darf nichts springen
+        return np.concatenate((erste, zweite)), 'zweimal: zwei Schläge hintereinander'
     if variante == 'zwei_paar':
         spaet = int(0.13 * RATE)
-        zweite = tempo(x, 1.07)
+        zweite = _weiche_raender(tempo(x, 1.07))
         y = np.zeros((max(x.shape[0], spaet + zweite.shape[0]), 2))
         y[:x.shape[0]] += x
         y[spaet:spaet + zweite.shape[0]] += 0.8 * zweite
@@ -636,6 +649,9 @@ def baue_ereignis(x, eintrag):
     a = einsatz - vor
     y = np.zeros((ende - a, 2))
     y[max(0, -a):] = x[max(0, a):ende]
+    hart = a < 0 and float(np.abs(x[0]).max()) > 0.01 * g[2]        # die Datei beginnt mitten im Ton: dort blenden
+    if hart:
+        blende_ein(y[-a:], BLENDE_MIN * RATE)
     laenge_datei = (ende - einsatz) / RATE
     dauer = eintrag.get('dauer_s')
     gekuerzt = None
@@ -650,7 +666,7 @@ def baue_ereignis(x, eintrag):
     blende_ein(y, vor)
     if eintrag.get('variante') == 'weich_kurz':
         blende_ein(y, min(y.shape[0], vor + int(0.15 * RATE)))
-    return y, {'variante': variante, 'gekuerzt': gekuerzt, 'laenge_datei': laenge_datei}
+    return y, {'variante': variante, 'gekuerzt': gekuerzt, 'laenge_datei': laenge_datei, 'hart': hart}
 
 
 _SCHLEIFEN = {}
@@ -703,6 +719,8 @@ class Lauf:
             self.plan = json.load(f)
         m = self.plan.get('mischung', {})
         self.teile = m.get('teile') or TEILE
+        self.alle_ids = set(e['sound_id'] for e in self.plan['eintraege'])
+        self._gefunden = {}
         self.fluester = [int(n) for n in (m.get('fluestersaetze') or FLUESTER)]
         self.absenkung = dict(ABSENKUNG_DB)
         for k, v in (m.get('absenkung_beim_sprechen_db') or {}).items():
@@ -722,11 +740,12 @@ class Lauf:
 
     # ------------------------------------------------------------ Stimme
     def _lade_stimme(self):
-        """Die Stimme als ein Feld in Filmzeit (mono, ab Sekunde 0). Luecken bleiben Null."""
+        """Die Stimme als ein Feld in Filmzeit (mono, ab Sekunde 0). Luecken bleiben Null.
+        Eine Stimme in Stereo wird zu Mono gemittelt (bei Mono aendert das nichts)."""
         ganz = os.path.join(TON, 'stimme.wav')
         stuecke = []
         if os.path.exists(ganz):
-            stuecke.append((0, lade_audio(ganz)[:, 0], 'ton/stimme.wav (ab Filmsekunde 0)'))
+            stuecke.append((0, lade_audio(ganz).mean(axis=1), 'ton/stimme.wav (ab Filmsekunde 0)'))
         else:
             beginn = {1: 0.0}
             if os.path.exists(STIMME_BERICHT):
@@ -736,7 +755,7 @@ class Lauf:
             for t in self.teile:
                 pfad = os.path.join(TON, 'stimme_teil%d.wav' % t['teil'])
                 if os.path.exists(pfad) and t['teil'] in beginn:
-                    stuecke.append((int(round(beginn[t['teil']] * RATE)), lade_audio(pfad)[:, 0],
+                    stuecke.append((int(round(beginn[t['teil']] * RATE)), lade_audio(pfad).mean(axis=1),
                                     'ton/stimme_teil%d.wav (ab Filmsekunde %.3f)' % (t['teil'], beginn[t['teil']])))
                 elif os.path.exists(pfad):
                     warne('ton/stimme_teil%d.wav liegt da, aber ton/stimme_bericht.md nennt nicht, wo sie im Film beginnt. Nicht benutzt.' % t['teil'])
@@ -757,12 +776,28 @@ class Lauf:
             return False
         return bool(np.abs(self.stimme[a:b]).max() > 1e-4) if b > a else False
 
-    def finde_ton(self, sound_id):
+    def finde_ton(self, sound_id, variante=None):
+        if (sound_id, variante) not in self._gefunden:
+            self._gefunden[(sound_id, variante)] = self._suche_ton(sound_id, variante)
+        return self._gefunden[(sound_id, variante)]
+
+    def _suche_ton(self, sound_id, variante=None):
+        """-> (Pfad, True wenn die Variante schon als eigene Datei da liegt). Varianten-Dateien: <sound_id>__<variante>.wav,
+        auch <sound_id>_<variante>.wav (wenn dieser Name nicht selbst ein Ton des Plans ist)."""
+        if variante:
+            namen = [sound_id + '__' + variante]
+            if sound_id + '_' + variante not in self.alle_ids:
+                namen.append(sound_id + '_' + variante)
+            for name in namen:
+                for endung in ENDUNGEN:
+                    pfad = os.path.join(self.sfx, name + endung)
+                    if os.path.exists(pfad):
+                        return pfad, True
         for endung in ENDUNGEN:
             pfad = os.path.join(self.sfx, sound_id + endung)
             if os.path.exists(pfad):
-                return pfad
-        return None
+                return pfad, False
+        return None, False
 
     def finde_musik(self, teil):
         for endung in ENDUNGEN:
@@ -830,8 +865,11 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     for s in lauf.szenen:
         szenen_ende[s['szene']] = z.satz(s['bis_satz'] + 1)['start'] if s['bis_satz'] < z.anzahl else z.dauer
     bus = {'atmo': np.zeros((n, 2)), 'ereignis': np.zeros((n, 2))}
-    gesetzt, fehlend, kanten = [], {}, []
-    eintraege = [e for e in lauf.plan['eintraege'] if von_satz <= e['satz'] <= bis_satz]
+    gesetzt, fehlend, kanten, entfallen, planmaessig = [], {}, [], [], []
+    fluester_kappen = []
+    # Eintraege dieses Abschnitts. Dazu: Schleifen, die frueher beginnen und in diesen Abschnitt hineinlaufen.
+    eintraege = [e for e in lauf.plan['eintraege'] if von_satz <= e['satz'] <= bis_satz
+                 or (e.get('schleife') and e['satz'] < von_satz <= (e.get('bis_satz') or e['satz']))]
 
     def warn(text):
         warne('%s: %s' % (name, text))
@@ -842,6 +880,8 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
             if not gefunden:
                 warn('Eintrag %d (%s): Wort „%s“ steht nicht in Satz %d. Es gilt der Satzanfang.' % (e['nr'], e['sound_id'], e['wort'], e['satz']))
             return w['s']
+        if e['satz'] == von_satz and not float(e.get('versatz_s') or 0.0):
+            return t0                                                  # Satzanfang der ersten Szene = erstes Bild des Teils
         return z.satz(e['satz'])['start']
 
     # Zeiten aller Eintraege vorab (fuer "der fruehere Ton weicht dem naechsten")
@@ -854,9 +894,12 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
 
     for e in eintraege:
         if kurz and e.get('nur_langfilm'):
+            planmaessig.append(e)                                      # so will es der Plan: kein Fehler
             gesetzt.append(zeile(e, start_zeit[e['nr']], t0, None, None, None, 'entfällt im Kurzteil (nur im langen Film)'))
             continue
-        pfad = lauf.finde_ton(e['sound_id'])
+        pfad, variante_fertig = lauf.finde_ton(e['sound_id'], e.get('variante'))
+        if variante_fertig:
+            e = dict(e, variante=None)                                 # die Datei ist schon die Variante
         if pfad is None:
             fehlend.setdefault(e['sound_id'], []).append(e)
             gesetzt.append(zeile(e, start_zeit[e['nr']], t0, None, None, None, 'FEHLT: ton/sfx/%s.wav' % e['sound_id']))
@@ -872,10 +915,23 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
         ziel_bus = 'atmo' if art == 'atmo' else 'ereignis'
         soll = float(e['lautstaerke_db'])
         bem = []
+        if variante_fertig:
+            bem.append('Variante als eigene Datei: %s' % os.path.basename(pfad))
         if not pfad.endswith('.wav'):
             bem.append('Datei ist %s' % os.path.splitext(pfad)[1])
         ts = start_zeit[e['nr']]
         szene_ende = szenen_ende.get(e['szene'], z.dauer)
+        if not e.get('schleife') and ts >= szene_ende - 1e-6 and szene_ende < z.dauer - 1e-6:
+            # Seine Quelle ist nicht mehr im Bild. Der Ton entfaellt, und das ist ein Fehler: Der Eintrag ist nicht abgehakt.
+            platz = szene_ende - (ts - float(e.get('versatz_s') or 0.0))   # so lang nach dem Haken laeuft die Szene noch
+            rat = 'Die Szene endet %.2f s nach dem Haken, der Versatz ist %+.2f s.' % (platz, float(e.get('versatz_s') or 0.0))
+            if e.get('dauer_s') and platz - float(e['dauer_s']) > 0:
+                rat += ' Mit Versatz höchstens %+.2f s liegt der Ton (%.1f s) ganz in der Szene.' % (platz - float(e['dauer_s']), float(e['dauer_s']))
+            warn('Eintrag %d (%s, %s Satz %d): Der Ton begänne %.2f s nach dem Ende seiner Szene. Er ENTFÄLLT. Das ist ein Fehler im Plan. %s'
+                 % (e['nr'], e['sound_id'], e['szene'], e['satz'], ts - szene_ende, rat))
+            entfallen.append((e, 'beginnt %.2f s nach dem Ende der Szene %s. %s' % (ts - szene_ende, e['szene'], rat)))
+            gesetzt.append(zeile(e, ts, t0, None, None, None, 'ENTFÄLLT: beginnt %.2f s nach dem Ende der Szene %s' % (ts - szene_ende, e['szene'])))
+            continue
 
         if e.get('schleife'):
             schluessel = (pfad, e.get('variante'))
@@ -934,6 +990,8 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
                 continue
             if info['variante']:
                 bem.append('Variante ' + info['variante'])
+            if info['hart']:
+                bem.append('Datei beginnt hart: 30 ms Blende im Ton')
             gekuerzt = info['gekuerzt']
             ton_pegel = lufs_lautestes_fenster(k_gewichtet(y))
             a = int(round(ts * RATE)) - int(VORLAUF * RATE)            # hoerbarer Anfang genau am Haken
@@ -943,9 +1001,9 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
             # der fruehere Ton weicht dem naechsten Ton derselben Art an einem anderen Wort (gekuerzt, nicht verschoben)
             if art in ('ereignis', 'figur'):
                 spaeter = [start_zeit[f['nr']] for f in eintraege
-                           if f is not e and f['szene'] == e['szene'] and f.get('art') == art and not f.get('schleife')
+                           if f['nr'] != e['nr'] and f['szene'] == e['szene'] and f.get('art') == art and not f.get('schleife')
                            and (f['satz'], f.get('wort')) != (e['satz'], e.get('wort')) and start_zeit[f['nr']] > ts + 0.05
-                           and not (kurz and f.get('nur_langfilm')) and lauf.finde_ton(f['sound_id'])]
+                           and not (kurz and f.get('nur_langfilm')) and lauf.finde_ton(f['sound_id'])[0]]
                 if spaeter:
                     grenze = int(round(min(spaeter) * RATE))
                     if a + y.shape[0] > grenze + int(NACHBAR_AUS * RATE):
@@ -968,23 +1026,38 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
             fehlend.setdefault(e['sound_id'], []).append(e)
             gesetzt.append(zeile(e, ts, t0, None, None, None, 'ZU LEISE ZUM MESSEN: %s' % os.path.basename(pfad)))
             continue
-        # Fluestersatz: kein lauter Ton
-        for nr in lauf.fluester:
-            if von_satz <= nr <= bis_satz:
-                s = z.satz(nr)
-                if a / RATE < s['ende'] and (a + y.shape[0]) / RATE > s['start'] and soll > FLUESTER_DECKEL_DB and not e.get('schleife'):
-                    bem.append('Flüstersatz %d: Pegel von %+.0f auf %+.0f gesenkt' % (nr, soll, FLUESTER_DECKEL_DB))
-                    soll = FLUESTER_DECKEL_DB
         gewinn = stimme_lufs + soll - ton_pegel
         if gewinn > GEWINN_MAX_DB:
             warn('Eintrag %d: %s ist sehr leise aufgenommen (%.1f LUFS). Verstärkung auf %+.0f dB begrenzt.' % (e['nr'], os.path.basename(pfad), ton_pegel, GEWINN_MAX_DB))
             bem.append('Verstärkung begrenzt')
             gewinn = GEWINN_MAX_DB
         y = y * lin(gewinn)
+        # Fluestersatz: kein lauter Ton. Der Deckel gilt nur im Satz selbst. Davor und danach bleibt der Ton auf seinem
+        # Plan-Pegel und geht in RAND_RAMPE weich hinunter (zum Satzanfang ist er unten) und danach wieder hinauf.
+        if soll > FLUESTER_DECKEL_DB and not e.get('schleife'):
+            ya, yb = a / RATE, (a + y.shape[0]) / RATE
+            treffer = [nr for nr in lauf.fluester if von_satz <= nr <= bis_satz
+                       and ya < z.satz(nr)['ende'] and yb > z.satz(nr)['start']]
+            if treffer:
+                kappe = huelle(y.shape[0], ya, [(z.satz(nr)['start'], z.satz(nr)['ende']) for nr in treffer], RAND_RAMPE, RAND_RAMPE)
+                y = y * (10.0 ** ((FLUESTER_DECKEL_DB - soll) * kappe / 20.0))[:, None]
+                for nr in treffer:
+                    s = z.satz(nr)
+                    davor, danach = max(0.0, s['start'] - (ya + VORLAUF)), max(0.0, yb - s['ende'])
+                    text = 'Flüstersatz %d: im Satz (ab %s) von %s auf %s gesenkt' % (nr, uhr(s['start'] - t0), zahl(soll, '%+.0f'), zahl(FLUESTER_DECKEL_DB, '%+.0f'))
+                    text += ', die %.2f s davor auf Plan-Pegel' % davor if davor > 0.005 else ', der Ton beginnt im Satz'
+                    if danach > 0.005:
+                        text += ', die %.2f s danach wieder hinauf' % danach
+                    bem.append(text)
+                    fluester_kappen.append({'nr': e['nr'], 'sound_id': e['sound_id'], 'satz': nr, 'plan': soll, 'davor': davor,
+                                            'danach': danach, 'ab': s['start'] - t0})
         # ins Fenster legen (was ueber den Rand ragt, wird mit 30 ms geblendet)
         lo, hi = max(a, w0), min(a + y.shape[0], w1)
         if hi <= lo:
-            gesetzt.append(zeile(e, ts, t0, soll, gewinn, laenge, 'liegt außerhalb dieses Teils'))
+            warn('Eintrag %d (%s, %s Satz %d): Der Ton liegt ganz außerhalb dieses Abschnitts (bei %s). Er ENTFÄLLT hier.'
+                 % (e['nr'], e['sound_id'], e['szene'], e['satz'], uhr(ts)))
+            entfallen.append((e, 'liegt ganz außerhalb dieses Abschnitts (Filmzeit %s).' % uhr(ts)))
+            gesetzt.append(zeile(e, ts, t0, None, None, None, 'ENTFÄLLT: liegt außerhalb dieses Teils'))
             continue
         stueck = y[lo - a:hi - a]
         if lo > a:
@@ -1040,7 +1113,7 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     def waechter(reserve):
         """-> (Geraeusche mit Waechter, staerkste Absenkung in dB). Senkt nur dort, wo es sonst zu laut waere."""
         if not ger_roh.any():
-            return ger_roh, 0.0
+            return ger_roh, 0.0, []
         grenze = np.full(len(starts), stimme_lufs + SUMME_MAX_DB - reserve)
         if stimme_da:
             lokal = np.maximum(p_stimme, stimme_lufs + WAECHTER_BODEN_DB) + SUMME_MAX_DB - reserve
@@ -1061,7 +1134,7 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
                 if r > 0:
                     wort_bedarf.append((ia, ib, r))
         if not (bedarf.max() > 0 or wort_bedarf):
-            return ger_roh, 0.0
+            return ger_roh, 0.0, []
         # Raster 10 ms: ein Fenster mit Bedarf senkt seine ganzen 400 ms
         nr_ = n // schritt + 2
         raster = np.zeros(nr_)
@@ -1076,7 +1149,16 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
         weich_halb = 4                                                 # Rampen von 90 ms, der Bedarf bleibt gedeckt
         raster = gleit_mittel(gleit_max(raster, weich_halb + 1), weich_halb)
         senkung = np.interp(np.arange(n), np.arange(nr_) * schritt, raster)
-        return ger_roh * (10.0 ** (-senkung / 20.0))[:, None], float(raster.max())
+        stellen, i = [], 0                                            # wo der Waechter mehr als 1 dB wegnimmt
+        while i < nr_:
+            if raster[i] > 1.0:
+                j = i
+                while j + 1 < nr_ and raster[j + 1] > 1.0:
+                    j += 1
+                stellen.append((i * schritt / RATE, (j + 1) * schritt / RATE, float(raster[i:j + 1].max())))
+                i = j
+            i += 1
+        return ger_roh * (10.0 ** (-senkung / 20.0))[:, None], float(raster.max()), stellen
 
     # ---------------------------------------------------------- Musik
     musik = np.zeros((n, 2))
@@ -1179,13 +1261,23 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     def miss_abstand(geraeusche, gewinn, gewinn_feld):
         """Abstand Stimme zu Geraeuschen in der fertigen Spur (beide mit demselben Gewinn-Verlauf wie die Mischung)."""
         g_lin = (10.0 ** (gewinn_feld / 20.0))[:, None]
-        abstand = {'fenster_min': None, 'wort_min': None, 'summe_max': None, 'orte': [], 'wort_orte': [], 'woerter_unmessbar': []}
+        abstand = {'fenster_min': None, 'wort_min': None, 'summe_max': None, 'orte': [], 'wort_orte': [], 'woerter_unmessbar': [], 'fluester': []}
         if not geraeusche.any():
             return abstand
         ref = stimme_lufs + gewinn
         s_g = leistung_summe(k_gewichtet(geraeusche * g_lin))
         pg = lu_feld(fenster_leistung(s_g, starts, fenster))
         abstand['summe_max'] = float(pg.max() - ref)
+        # Fluestersaetze: lautestes Fenster der Geraeusche, das ganz im Satz liegt (kurzer Satz: der ganze Satz)
+        abstand['fluester'] = []
+        for nr in lauf.fluester:
+            if von_satz <= nr <= bis_satz:
+                ia, ib = max(0, int((z.satz(nr)['start'] - t0) * RATE)), min(n, int((z.satz(nr)['ende'] - t0) * RATE))
+                drin = (starts >= ia) & (starts + fenster <= ib)
+                if drin.any():
+                    abstand['fluester'].append((nr, float(pg[drin].max() - ref)))
+                elif ib > ia:
+                    abstand['fluester'].append((nr, lu((s_g[ib] - s_g[ia]) / (ib - ia)) - ref))
         if not stimme_da:
             return abstand
         s_v = leistung_summe(k_gewichtet(stimme2 * g_lin))
@@ -1222,7 +1314,7 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     reserve, runden = SUMME_RESERVE_DB, 0
     while True:
         runden += 1
-        geraeusche, waechter_max = waechter(reserve)
+        geraeusche, waechter_max, waechter_stellen = waechter(reserve)
         fertig, gewinn, gewinn_feld, schritte = meistere(geraeusche)
         abstand = miss_abstand(geraeusche, gewinn, gewinn_feld)
         knapp = min([v for v in (abstand['fenster_min'], abstand['wort_min']) if v is not None] or [99.0])
@@ -1247,6 +1339,8 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     _GELESEN.pop(wav, None)
     k_y = k_gewichtet(y)
     mess = {}
+    with wave.open(wav, 'rb') as w:                                    # das Format steht im Kopf der geschriebenen Datei
+        mess['format'] = (w.getnchannels(), w.getframerate(), 8 * w.getsampwidth(), w.getnframes())
     mess['abtastwerte'], mess['bilder'] = y.shape[0], y.shape[0] / float(BILD)
     mess['lufs'] = lufs_integriert(k_y)
     mess['spitze_echt'] = db(spitzen_huelle(y).max())
@@ -1293,6 +1387,15 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
                       'kurz_min': float(ref - kp[nur_sprechen].max()) if nur_sprechen.any() else None,
                       'kurz_max': float(ref - kp[nur_sprechen].min()) if nur_sprechen.any() else None,
                       'hebung_max': float(hebung.max()), 'hebung_bei': float(np.argmax(hebung) / RATE)}
+        # Was jede Sprechpause wirklich erreicht (die Rampen brauchen Zeit: volle Anhebung erst ab MUSIK_VOR + MUSIK_NACH)
+        kanten_t = [t0] + [v for sp_ in spannen_musik for v in sp_] + [t0 + n / float(RATE)]
+        pausen = []
+        for i in range(0, len(kanten_t), 2):
+            pa, pb = kanten_t[i], kanten_t[i + 1]
+            ia, ib = max(0, int((pa - t0) * RATE)), min(n, int((pb - t0) * RATE))
+            if pb - pa >= MUSIK_LUECKE and ib > ia:
+                pausen.append((pa - t0, pb - pa, float(hebung[ia:ib].max())))
+        musik_mess['pausen'] = pausen
         del k_mm, s_mm
     del g_lin
 
@@ -1303,7 +1406,8 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
         pruef.append((text, bool(gut), wert, hart))
 
     pruefe('Länge = Bilder × 1600 Abtastwerte', y.shape[0] == n and n % BILD == 0, '%d Abtastwerte = %d Bilder = %.4f s' % (y.shape[0], y.shape[0] // BILD, y.shape[0] / RATE))
-    pruefe('Format Stereo, 48 kHz, 24 bit', True, 'Stereo, %d Hz, %d bit' % (RATE, BITS))
+    pruefe('Format Stereo, 48 kHz, 24 bit (aus der Datei gelesen)', mess['format'][:3] == (2, RATE, BITS) and mess['format'][3] == n,
+           '%d Kanäle, %d Hz, %d bit, %d Abtastwerte' % mess['format'])
     if stimme_da:
         pruefe('Gesamtpegel −14 LUFS (±%.1f)' % LUFS_TOLERANZ, abs(mess['lufs'] - ZIEL_LUFS) <= LUFS_TOLERANZ, '%.2f LUFS' % mess['lufs'])
     else:
@@ -1323,14 +1427,23 @@ def mische(lauf, name, bild_von, bild_bis, von_satz, bis_satz, kurz, endet_offen
     pruefe('Keine Übersteuerung beim Schreiben', groesster < 8388607, 'größter Wert %d von 8388607' % groesster)
     if stimme_da or geraeusche.any() or musik_da:
         pruefe('Keine digitale Stille über 0,5 s', mess['stille_max'] <= 0.5, 'längste Strecke %.3f s' % mess['stille_max'], hart=not fehlend and not saetze_ohne)
+    if abstand['fluester']:
+        lautester = max(v for _, v in abstand['fluester'])
+        pruefe('Flüstersätze: kein lauter Ton (alle Geräusche im Satz höchstens %s dB zur Stimme)' % zahl(FLUESTER_SUMME_MAX_DB, '%+.0f'),
+               lautester <= FLUESTER_SUMME_MAX_DB, ', '.join('Satz %d: %.1f dB' % (nr, v) for nr, v in abstand['fluester']))
     pruefe('Alle Töne des Plans sind da', not fehlend, 'es fehlen %d Dateien (%d Einsätze)' % (len(fehlend), sum(len(v) for v in fehlend.values())) if fehlend else 'vollständig', hart=False)
+    pruefe('Jeder Eintrag des Plans ist gesetzt', not entfallen and not fehlend,
+           '; '.join(([] if not entfallen else ['%d entfallen (Eintrag %s)' % (len(entfallen), ', '.join(str(x[0]['nr']) for x in entfallen))])
+                     + ([] if not fehlend else ['%d ohne Datei' % sum(len(v) for v in fehlend.values())])) or 'vollständig', hart=False)
     pruefe('Stimme für alle Sätze da', not saetze_ohne, 'fehlt für Sätze %s' % bereiche(saetze_ohne) if saetze_ohne else 'vollständig', hart=False)
 
     ergebnis = {'name': name, 'wav': wav, 'probe': probe, 'pruefsumme': pruefsumme, 'gesetzt': gesetzt, 'fehlend': fehlend, 'mess': mess,
                 'abstand': abstand, 'musik_info': musik_info, 'musik_mess': musik_mess, 'pruef': pruef, 'hinweise': hinweise,
                 'bild_von': bild_von, 'bild_bis': bild_bis, 'von_satz': von_satz, 'bis_satz': bis_satz, 'kurz': kurz,
                 'endet_offen': endet_offen, 'stimme_da': stimme_da, 'stimme_gemessen': stimme_gemessen, 'saetze_ohne': saetze_ohne,
-                'geschaetzt': geschaetzt, 'waechter_max': waechter_max, 'gueltig': gueltig and not fehlend, 't0': t0,
+                'geschaetzt': geschaetzt, 'waechter_max': waechter_max, 'waechter_stellen': waechter_stellen,
+                'gueltig': gueltig and not fehlend and not entfallen, 't0': t0,
+                'entfallen': entfallen, 'planmaessig': planmaessig, 'fluester_kappen': fluester_kappen,
                 'anzahl_eintraege': len(eintraege), 'letztes_wort': letztes_wort - t0, 'musik_da': musik_da,
                 'ohne_musik': bool(lauf.args.ohne_musik)}
     return ergebnis
@@ -1382,9 +1495,17 @@ def bericht(lauf, e):
         z.append('- **Die Stimme fehlt für die Sätze %s.** %s' % (bereiche(e['saetze_ohne']), 'Diese Spur ist nur eine Probe.' if e['stimme_da'] else 'Diese Spur ist nur eine Probe ohne Stimme. Der Stimm-Pegel ist angenommen (%.1f LUFS), der Gesamtpegel ist nicht auf −14 LUFS gebracht.' % STIMME_ANNAHME_LUFS))
     if e['geschaetzt']:
         z.append('- **Die Zeiten der Sätze %s sind geschätzt.** Die Töne sitzen dort nur ungefähr.' % bereiche(e['geschaetzt']))
-    anzahl_gesetzt = sum(1 for g in e['gesetzt'] if g['gewinn'] is not None and 'außerhalb' not in g['bemerkung'])
-    z.append('- Töne: %d Einträge im Plan für diesen Abschnitt, %d gesetzt, %d fehlen (%d Dateien).' % (
-        e['anzahl_eintraege'], anzahl_gesetzt, sum(len(v) for v in e['fehlend'].values()), len(e['fehlend'])))
+    anzahl_gesetzt = sum(1 for g in e['gesetzt'] if g['gewinn'] is not None)
+    z.append('- Töne: %d Einträge im Plan für diesen Abschnitt, %d gesetzt, %d fehlen (%d Dateien), %d entfallen%s.' % (
+        e['anzahl_eintraege'], anzahl_gesetzt, sum(len(v) for v in e['fehlend'].values()), len(e['fehlend']), len(e['entfallen']),
+        '' if not e['planmaessig'] else ', %d laut Plan nur im langen Film' % len(e['planmaessig'])))
+    for x, grund in e['entfallen']:
+        z.append('- **Eintrag %d (`%s`, %s Satz %d, %s) liegt nicht in der Spur:** %s Das ist ein Fehler, bis der Plan geändert ist.' % (
+            x['nr'], x['sound_id'], x['szene'], x['satz'], ('„%s“' % x['wort']) if x.get('wort') else 'Satzanfang', grund))
+    for k in e['fluester_kappen']:
+        z.append('- Flüstersatz %d: `%s` (Eintrag %d, Plan %s) ist nur im Satz auf %s gesenkt, ab %s.%s Bitte anhören.' % (
+            k['satz'], k['sound_id'], k['nr'], zahl(k['plan'], '%+.0f'), zahl(FLUESTER_DECKEL_DB, '%+.0f'), uhr(k['ab']),
+            (' Die %.2f s davor liegt er auf Plan-Pegel.' % k['davor']) if k['davor'] > 0.005 else ' Er beginnt im Satz.'))
     if e['ohne_musik']:
         z.append('- Musik: mit `--ohne-musik` gemischt.')
     else:
@@ -1426,6 +1547,10 @@ def bericht(lauf, e):
         z.append('| Musik beim Sprechen (unter der Stimme) | %s LU |' % zahl(mm['sprechen']))
         z.append('| Musik beim Sprechen, 3-s-Fenster (von bis) | %s bis %s LU |' % (zahl(mm['kurz_min']), zahl(mm['kurz_max'])))
         z.append('| Musik in Sprechpausen: größte Anhebung | %s dB bei %s |' % (zahl(mm['hebung_max'], '%+.1f'), uhr(mm['hebung_bei'])))
+        if mm.get('pausen'):
+            werte = sorted(v for _, _, v in mm['pausen'])
+            z.append('| Musik in Sprechpausen: erreichte Anhebung je Pause (%d Pausen ab %.2f s) | Mitte %s dB, kleinste %s dB, größte %s dB; %d Pausen mit mindestens 5 dB |' % (
+                len(werte), MUSIK_LUECKE, zahl(werte[len(werte) // 2], '%+.1f'), zahl(werte[0], '%+.1f'), zahl(werte[-1], '%+.1f'), sum(1 for v in werte if v >= 5.0)))
     z.append('| Längste Strecke digitaler Stille | %.3f s |' % m['stille_max'])
     z.append('| Erster und letzter Abtastwert | %s und %s dBFS |' % (zahl(m['anfang'], '%.0f'), zahl(m['ende'], '%.0f')))
     if a['orte']:
@@ -1433,11 +1558,20 @@ def bericht(lauf, e):
     if a['wort_orte']:
         z += ['', 'Die engsten Wörter: ' + ', '.join('Satz %d „%s“ bei %s (%.1f dB)' % (nr, w, uhr(t), wert) for wert, nr, w, t in a['wort_orte']) + '.']
     if a.get('fenster_leise'):
-        z += ['', '%d von %d Fenstern im Sprechen sind nicht gewertet: Die Stimme ist dort mehr als %d dB leiser als sonst (Luft zwischen zwei Wörtern).' % (a['fenster_leise'], a['fenster_anzahl'], -WAECHTER_BODEN_DB)]
+        z += ['', '%d von %d Fenstern im Sprechen sind nicht gewertet: Die Stimme ist dort mehr als %d dB leiser als sonst (das Wort ist schon verklungen, die Wortzeit läuft noch).' % (a['fenster_leise'], a['fenster_anzahl'], -WAECHTER_BODEN_DB)]
     if a['woerter_unmessbar']:
         z += ['', 'Nicht gewertete Wörter (%d): ' % len(a['woerter_unmessbar']) + ', '.join('Satz %d „%s“ (%s)' % (nr, w, grund) for nr, w, grund in a['woerter_unmessbar'][:12])
               + (' und weitere.' if len(a['woerter_unmessbar']) > 12 else '.')]
 
+    if a.get('fluester'):
+        z += ['', 'Flüstersätze, lautestes Fenster aller Geräusche im Satz (zur lauten Stimme): ' + ', '.join('Satz %d: %s dB' % (nr, zahl(v)) for nr, v in a['fluester']) + '.']
+    if e['musik_mess'] and e['musik_mess'].get('pausen'):
+        z += ['', 'Musik je Sprechpause (Beginn, Länge, erreichte Anhebung): ' + ', '.join('%s, %.2f s, %s dB' % (uhr(t), l, zahl(v, '%+.1f')) for t, l, v in e['musik_mess']['pausen']) + '.',
+              '', 'Die vollen %+.0f dB erreicht die Musik erst in Pausen ab %.2f s (%.2f s hinauf, %.2f s herunter).' % (MUSIK_PAUSE_DB, MUSIK_VOR + MUSIK_NACH, MUSIK_NACH, MUSIK_VOR)]
+    if e['waechter_stellen']:
+        st = e['waechter_stellen']
+        z += ['', 'Der Wächter nimmt an %d Stellen mehr als 1 dB weg (dort wären die Geräusche sonst zu nah an der Stimme): ' % len(st)
+              + ', '.join('%s bis %s (%.1f dB)' % (uhr(a_), uhr(b_), w) for a_, b_, w in st[:40]) + (' und weitere.' if len(st) > 40 else '.')]
     z += ['', '## Fehlende Töne', '']
     if not e['fehlend']:
         z.append('Keine. Alle Töne des Plans sind da.')
@@ -1472,7 +1606,8 @@ def bericht(lauf, e):
           '- Ein Ereignis darf dauer_s × %.2f + %.2f s lang sein. Längere Dateien werden gekürzt und ausgeblendet.' % DAUER_SPIEL,
           '- Ein früherer Ton weicht dem nächsten Ton derselben Art an einem anderen Wort (%.2f s Blende). Er wird gekürzt, nicht verschoben.' % NACHBAR_AUS,
           '- Über die Szenengrenze klingt ein Geräusch in 0,4 s aus. Eine Schleife läuft bis zum Ende von bis_satz (oder bis bis_wort) und blendet 0,4 s aus, die neue Atmo blendet 0,4 s ein.',
-          '- Flüstersätze %s: kein Ton lauter als %+.0f dB zur Stimme, Musik 25 LU unter der Stimme, keine Anhebung.' % (', '.join(str(nr) for nr in lauf.fluester), FLUESTER_DECKEL_DB),
+          '- Flüstersätze %s: im Satz ist kein Ton lauter als %s dB zur Stimme. Ein lauterer Ton, der vorher beginnt, bleibt bis zum Satz auf seinem Plan-Pegel und geht in %.1f s weich hinunter. Musik 25 LU unter der Stimme, keine Anhebung.' % (', '.join(str(nr) for nr in lauf.fluester), zahl(FLUESTER_DECKEL_DB, '%+.0f'), RAND_RAMPE),
+          '- Ein Eintrag, der nach dem Ende seiner Szene begänne, entfällt (seine Quelle ist nicht mehr im Bild). Das zählt als Fehler, bis der Plan geändert ist.',
           '- Musik: beim Sprechen %.0f LU unter der Stimme (Rahmen 21 bis 25), in Sprechpausen %+.0f dB.' % (MUSIK_MITTE, MUSIK_PAUSE_DB),
           '- Am Schluss: ganze Mischung auf −14 LUFS, Begrenzer mit 4 ms Vorschau hält die echte Spitze unter −1 dBFS.']
     return '\n'.join(z) + '\n'
@@ -1484,7 +1619,7 @@ def haupt():
     p.add_argument('--teil', required=True, choices=['1', '2', '3', 'alle'], help='welcher Teil. alle = Teil 1 bis 3 und der lange Film')
     p.add_argument('--ohne-musik', action='store_true', help='ohne Musik mischen, auch wenn sie da ist')
     p.add_argument('--ohne-probe', action='store_true', help='keine MP3 zum Anhören schreiben')
-    p.add_argument('--streng', action='store_true', help='mit Fehler enden, wenn ein Ton oder die Stimme fehlt')
+    p.add_argument('--streng', action='store_true', help='mit Fehler enden, wenn eine Prüfung nicht bestanden ist (auch: Ton fehlt, Eintrag entfällt, Stimme fehlt)')
     p.add_argument('--spuren', action='store_true', help='auch die drei Einzelspuren schreiben (Stimme, Geräusche, Musik), zum Prüfen')
     p.add_argument('--sfx', help='(nur zum Erproben) anderer Ordner mit den Geräuschen')
     p.add_argument('--musik', help='(nur zum Erproben) anderer Ordner mit der Musik')
@@ -1513,9 +1648,9 @@ def haupt():
             f.write(bericht(lauf, e))
         m = e['mess']
         nicht = [x for x in e['pruef'] if not x[1]]
-        print('%s: %s, %d Bilder, %.4f s, %.2f LUFS, echte Spitze %.2f dBFS, %d Töne gesetzt, %d Dateien fehlen. %s' % (
+        print('%s: %s, %d Bilder, %.4f s, %.2f LUFS, echte Spitze %.2f dBFS, %d Töne gesetzt, %d Dateien fehlen, %d Einträge entfallen. %s' % (
             e['name'], os.path.relpath(e['wav'], PROJEKT), e['bild_bis'] - e['bild_von'], m['abtastwerte'] / RATE, m['lufs'], m['spitze_echt'],
-            sum(1 for g in e['gesetzt'] if g['gewinn'] is not None), len(e['fehlend']),
+            sum(1 for g in e['gesetzt'] if g['gewinn'] is not None), len(e['fehlend']), len(e['entfallen']),
             'Alle Prüfungen bestanden.' if not nicht else 'NICHT bestanden: ' + '; '.join('%s (%s)' % (x[0], x[2]) for x in nicht)))
         print('   Bericht: %s   Prüfsumme: %s' % (os.path.relpath(pfad, PROJEKT), e['pruefsumme']))
         hart = [x for x in nicht if x[3]]

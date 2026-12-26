@@ -28,7 +28,6 @@
 // FARBEN: siehe C (je Material 5 Töne: h Grundton, s Schatten, r Rücklicht, l Innenlinie, g Glanz).
 import * as THREE from 'three';
 import { TuschePlus as Tusche, rohr, kurve, TINTE } from './tusche_plus.js';
-import { locke } from './tusche2d.js';
 import { ellipse, kapsel as kapsel0 } from './form2d.js';
 import { zeichenWhitebeardTattoo } from './hilf_whitebeard_plus.js';
 const kapsel = (a, b, r1, r2) => kapsel0(a, b, r1, r2, 12);
@@ -77,7 +76,7 @@ const FR = [9.4, 9.8, 9.3, 8.1], HG = 1.18;                               // Fin
 const MUND = {
   schief: { linie: [[-25, 42], [-8, 40], [10, 41], [27, 48]] },                                                   // ruhig, eine Ecke leicht oben
   laecheln: { linie: [[-28, 48], [-12, 40], [10, 39], [29, 47]], falten: 1 },
-  lachen: { o: [[-42, 58, 1], [-22, 52], [0, 50], [22, 52], [42, 58, 1]], u: [[36, 30], [20, 8], [0, 2], [-20, 8], [-36, 30]], zahn: 'oben', kiefer: 10, falten: 1 },
+  lachen: { o: [[-42, 58, 1], [-22, 52], [0, 50], [22, 52], [42, 58, 1]], u: [[36, 30], [20, 8], [0, 2], [-20, 8], [-36, 30]], zahn: 'oben', kiefer: 10, falten: 1, fall: 12 },
   zu: { linie: [[-22, 42], [0, 41], [22, 42]] },
   ernst: { linie: [[-23, 40], [0, 42], [23, 40]] },
   wut: { o: [[-33, 43, 1], [-16, 51], [0, 53], [16, 51], [33, 43, 1]], u: [[35, 25, 1], [16, 20], [0, 19], [-16, 20], [-35, 25, 1]], zahn: 'ganz' },
@@ -90,7 +89,7 @@ const GES = {
   standard: { mund: 'schief', auge: 'normal', offen: 0.44, zorn: 0, hoch: 0.1 }, laecheln: { mund: 'laecheln', auge: 'normal', offen: 0.2, zorn: 0, hoch: 0.35 },
   neutral: { mund: 'zu', auge: 'normal', offen: 0.44, zorn: 0, hoch: 0 }, ernst: { mund: 'ernst', auge: 'normal', offen: 0.4, zorn: 0.4, hoch: -0.3 },
   wut: { mund: 'wut', auge: 'normal', offen: 0.5, zorn: 1.15, hoch: -0.45 }, traurig: { mund: 'traurig', auge: 'normal', offen: 0.34, zorn: -0.9, hoch: 0.25 },
-  schreck: { mund: 'schreck', auge: 'normal', offen: 0.62, zorn: -0.4, hoch: 1 }, lachen: { mund: 'lachen', auge: 'bogen', offen: 0.44, zorn: 0, hoch: 0.6 },
+  schreck: { mund: 'schreck', auge: 'normal', offen: 0.78, zorn: -0.4, hoch: 1.6, lidMax: 0.78 }, lachen: { mund: 'lachen', auge: 'bogen', offen: 0.44, zorn: 0, hoch: 0.6 },
 };
 const LID_MAX = 0.62;
 
@@ -111,7 +110,7 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
   const haut = new THREE.Group(); wurzel.add(haut);
   const T = new Tusche(stil, haut);
   const Z = {                                                         // Zustand: alles stufenlos
-    lid: 1, augeOffen: 0.44, mundAuf: 0, blick: [0, 0], dreh: 0, nick: 0, wind: 0, windY: 0, braue: { hoch: 0.1, zorn: 0 }, mund: 'schief', auge: 'normal',
+    lid: 1, augeOffen: 0.44, lidMax: LID_MAX, mundAuf: 0, blick: [0, 0], dreh: 0, nick: 0, wind: 0, windY: 0, braue: { hoch: 0.1, zorn: 0 }, mund: 'schief', auge: 'normal',
     hand: { L: 'locker', R: 'locker' }, handGr: { L: 1, R: 1 }, dehn: { L: 1, R: 1 }, daumen: { L: 1, R: 1 },
     arm: { L: 'hinter', R: 'hinter' }, bein: { L: 0, R: 0 }, fuss: { L: 1, R: 1 }, handBiegung: { L: 0, R: 0 }, atem: 0,
   };
@@ -228,7 +227,7 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
 
   // ---------- Rumpf: Hals, freie Brust mit Tattoo, Bauch ----------
   function koerper() {
-    const at = Z.atem * 4, h = [[40, 1446], [42, 1408], [74, 1388], [118, 1372], [150, 1346], [152, 1290], [136 + at, 1226], [118 + at * 0.6, 1136], [102, 1040], [98, 972], [104, 905]];
+    const at = Z.atem * 4, h = [[30, 1450], [38, 1412], [74, 1388], [118, 1372], [150, 1346], [152, 1290], [136 + at, 1226], [118 + at * 0.6, 1136], [102, 1040], [98, 972], [104, 905]];
     const r = T.form([kurve(R([...h, ...sp(h, -1).reverse()]))], C.haut, { d: 20 }), k = W.kopf;
     const ks = kurve([[-72, 60], [-60, 6], [-34, -30], [0, -44], [38, -36], [70, 0], [80, 60]]).map(([u, v]) => { const q = dreh([u, v], k.a); return [k.p[0] + q[0], k.p[1] + q[1] + 4]; });
     const ab = (d) => ks.map(([u, v]) => [u + 2, v + d]);                                             // Kinnschatten auf dem Hals
@@ -298,25 +297,50 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
     G = ([u, v, e], vor = 0) => P([u * co + (Math.sqrt(Math.max(0, 1 - (u / 90) ** 2)) * 72 + vor) * si * 0.9, v - nk * 14, e]);
     H = ([u, v, e]) => P([u + si * 14, v - nk * 10, e]);
   }
-  const straehne = (b, t, wd, k, i) => locke(b, [t[0] + Z.wind * 12 * (1 + 0.3 * Math.sin(i * 2.1)), t[1] + Z.windY * 10], wd, k);
-  // Haarbüschel: hintere Reihe (hinter dem Kopf) und vordere Reihe (wächst aus der Haarfläche oben auf dem Kopf)
-  const HINTEN = [[[-40, 226], [-138, 268], 62, 0.3], [[-22, 238], [-76, 340], 64, 0.16], [[2, 242], [4, 364], 66, 0.03], [[26, 238], [88, 336], 64, -0.16], [[44, 226], [142, 262], 62, -0.3]];
-  const VORN = [[[-42, 226], [-106, 236], 46, 0.3], [[-24, 228], [-48, 312], 52, 0.14], [[6, 228], [36, 320], 52, -0.12], [[40, 226], [108, 236], 46, -0.3]];
-  function kopfHinten() {
-    const r = T.form(HINTEN.map(([b, t, wd, k], i) => straehne(b, t, wd, k, i).map(H)), C.haar, { kontur: 6, d: 9, schraff: false });
-    for (const [a, b] of [[[-50, 248], [-96, 276]], [[-26, 268], [-48, 320]], [[4, 272], [6, 332]], [[34, 264], [62, 314]], [[58, 246], [102, 272]]]) T.linie([a, [(a[0] + b[0]) / 2 - 2, (a[1] + b[1]) / 2 + 2], b].map(H), 3.2, C.haar.l, { ref: r });
-    T.linie([[-34, 290], [-52, 326]].map(H), 5.5, C.haar.g, { ref: r }); T.linie([[-8, 296], [-6, 340]].map(H), 5.5, C.haar.g, { ref: r }); T.linie([[-70, 258], [-100, 276]].map(H), 5, C.haar.g, { ref: r });
-  }
+  /**
+   * Blatt-Strähne (kurz, dick, runde Spitze, wie ein Ananasblatt): [Fuß, Spitze, Breite, Biegung]. Gibt den Rand und pt(s, quer) zurück
+   * (s = 0 Fuß … 1 Spitze entlang der Mittelrippe, quer = Abstand von der Rippe). Wind schiebt nur die Spitze.
+   */
+  const blatt = ([b, t0, w, k], i) => {
+    const t = [t0[0] + Z.wind * 12 * (1 + 0.3 * Math.sin(i * 2.1)), t0[1] + Z.windY * 10], dx = t[0] - b[0], dy = t[1] - b[1];
+    const m = [b[0] + dx * 0.5 - dy * k, b[1] + dy * 0.5 + dx * k], A = [], B = [], N = 11;
+    const pt = (s, q = 0) => {
+      const p = [(1 - s) ** 2 * b[0] + 2 * s * (1 - s) * m[0] + s * s * t[0], (1 - s) ** 2 * b[1] + 2 * s * (1 - s) * m[1] + s * s * t[1]];
+      const tx = (1 - s) * (m[0] - b[0]) + s * (t[0] - m[0]), ty = (1 - s) * (m[1] - b[1]) + s * (t[1] - m[1]), tl = Math.hypot(tx, ty) || 1;
+      return [p[0] - ty / tl * q, p[1] + tx / tl * q];
+    };
+    for (let j = 0; j <= N; j++) {
+      const s = 1 - (1 - j / N) ** 1.7, h = w / 2 * (0.8 + 0.2 * Math.sin(Math.PI * Math.min(s, 0.5))) * (1 - s ** 2.4) ** 0.7;
+      A.push(pt(s, h)); if (j < N) B.push(pt(s, -h));
+    }
+    return { rand: [...A, ...B.reverse()], pt, w };
+  };
+  /** Eine Reihe Blätter als EINE Form, dazu je Blatt die Mittelrippe und auf jedem zweiten ein Glanzstrich. */
+  const blaetter = (liste, i0, kontur) => {
+    const bl = liste.map((e, i) => blatt(e, i + i0)), r = T.form(bl.map((e) => e.rand.map(H)), C.haar, { kontur, d: 9, schraff: false });
+    bl.forEach((e, i) => {
+      T.linie([e.pt(0.3), e.pt(0.5), e.pt(0.72)].map(H), 3, C.haar.l, { ref: r });
+      if (i % 2 === 0) T.linie([e.pt(0.3, e.w * 0.2), e.pt(0.45, e.w * 0.22), e.pt(0.6, e.w * 0.18)].map(H), 5, C.haar.g, { ref: r });
+    });
+    return r;
+  };
+  // Haarbüschel aus 8 Blättern: hintere Reihe (hinter dem Kopf) und vordere Reihe (wächst aus der Haarfläche oben auf dem Kopf)
+  const HINTEN = [[[-40, 236], [-106, 294], 66, 0.2], [[-16, 244], [-50, 350], 70, 0.1], [[14, 246], [36, 358], 70, -0.08], [[40, 236], [108, 288], 66, -0.2]];
+  const VORN = [[[-50, 246], [-100, 264], 52, 0.25], [[-20, 238], [-34, 316], 58, 0.1], [[18, 238], [30, 322], 58, -0.1], [[50, 246], [102, 260], 52, -0.25]];
+  // Haarfläche oben auf dem Kopf (nur Farbe, kein Strich): die Zacken reichen an den Seiten bis unter den Fuß der äußeren Blätter
+  const KAPPE = [[-90, 226], [-72, 204], [-62, 220], [-51, 202], [-39, 222], [-27, 205], [-13, 223], [0, 204], [13, 222], [26, 207], [38, 224], [50, 203], [61, 220], [71, 205], [90, 226], [90, 300], [-90, 300]];
+  function kopfHinten() { blaetter(HINTEN, 0, 6); }
   function kopfVorn() {
     const nk = Math.max(-1, Math.min(1, Z.nick));
     for (const s of [-1, 1]) {                                                                         // Ohren
-      const o = (q) => q.map(([u, v]) => P([s * u - si * 22, v + nk * 8]));
+      const weg = Math.max(0, s * si) * 46;                                                            // abgewandtes Ohr rutscht ganz hinter den Kopf
+      const o = (q) => q.map(([u, v]) => P([s * (u - weg) - si * 22, v + nk * 8]));
       const r = T.form([kurve(o([[66, 138], [80, 150], [92, 140], [90, 114], [80, 96], [69, 100]]))], C.haut, { d: 7, schraff: false, kontur: 6 });
       T.linie(o([[73, 136], [84, 137], [83, 116], [76, 108]]), 3, F.hautL, { ref: r });
     }
     const kf = Z.mundAuf * 12 + (MUND[Z.mund]?.kiefer ?? 0);
     // eigene Kopfform: lang und schmal, hohe Stirn, Kiefer läuft V-förmig zum schmalen Kinn
-    const um = [[0, -6 - kf], [15, -5 - kf * 0.95], [34, 6 - kf * 0.75], [52, 34 - kf * 0.35], [64, 74], [72, 120], [76, 164], [74, 204], [60, 235], [31, 249], [0, 252]];
+    const um = [[0, -6 - kf], [15, -5 - kf * 0.95], [34, 6 - kf * 0.75], [52, 34 - kf * 0.35], [64, 74], [72, 120], [76, 164], [75, 200], [67, 228], [48, 245], [24, 251], [0, 252]];
     const r = T.form([kurve([...um, ...sp(um.slice(1, -1), -1).reverse()].map(([u, v]) => P([u + si * (v < 70 ? 18 : 8), v])))], C.haut, { d: 15 });
     const l = (q, b, f = TINTE, o = {}) => T.linie(q.map((p) => G(p)), b, f, { ref: r, ...o });
     l([[-62, 96], [-56, 62], [-44, 34]], 5, F.hautS, { a: 0.2, e: 0.2 });                              // schmale Wange: Schatten unter dem Wangenknochen
@@ -327,13 +351,11 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
     stoppeln(l, kf);
     mundZeichnen(l);
     // Haarfläche oben auf dem Kopf: nur Farbe, keine Linie am Ansatz; die Zacken laufen in die Kopfhaut aus
-    const kappe = [[-60, 256], [-53, 232], [-45, 218], [-36, 229], [-26, 209], [-13, 225], [0, 205], [13, 223], [25, 209], [35, 227], [45, 217], [53, 232], [60, 256], [70, 300], [-70, 300]].map(H);
+    const kappe = KAPPE.map(H);
     T.clip(r, kappe, C.haar.h);
-    const hr = T.form(VORN.map(([b, t, wd, k], i) => straehne(b, t, wd, k, i + 5).map(H)), C.haar, { kontur: 5, d: 8, schraff: false });
-    for (const [a, b] of [[[-56, 236], [-84, 246]], [[-28, 252], [-38, 296]], [[12, 252], [26, 300]], [[52, 236], [86, 246]]]) T.linie([a, [(a[0] + b[0]) / 2 - 2, (a[1] + b[1]) / 2 + 2], b].map(H), 3, C.haar.l, { ref: hr });
-    T.linie([[-38, 256], [-46, 292]].map(H), 5.5, C.haar.g, { ref: hr }); T.linie([[-4, 254], [6, 290]].map(H), 5, C.haar.g, { ref: hr });
-    T.clip(r, kappe, C.haar.h);                                                                         // Wurzeln der vorderen Strähnen ohne Strich: Haarfläche noch einmal darüber
-    T.clip(r, [[13, 223], [25, 209], [35, 227], [45, 217], [53, 232], [60, 256], [70, 300], [34, 300], [26, 244]].map(H), C.haar.r);   // Schattenseite der Haarfläche
+    blaetter(VORN, 5, 5);
+    T.clip(r, kappe, C.haar.h);                                                                         // Fuß der vorderen Blätter ohne Strich: Haarfläche noch einmal darüber
+    T.clip(r, [[13, 222], [26, 207], [38, 224], [50, 203], [61, 220], [71, 205], [90, 226], [90, 300], [40, 300], [30, 246]].map(H), C.haar.r);   // Schattenseite der Haarfläche
   }
   function stoppeln(l, kf) {                                                                           // einige Bartstoppeln am Kinn
     const st = (u, v, s) => { const y = v - kf * Math.max(0, 1 - v / 50); l([[u, y + 3.4], [u + s * 1.5, y - 3.4]], 2.4, F.stoppel, { a: 0.6, e: 0.6 }); };
@@ -347,7 +369,7 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
       T.linie(g([[cx - 23, cy - 3], [cx - 12, cy + 6], [cx, cy + 9], [cx + 12, cy + 6], [cx + 23, cy - 3]]), 6, TINTE, { a: 0.35, e: 0.35 });
       T.linie(g([[cx + s * 25, cy + 4], [cx + s * 32, cy + 8]]), 2.6, F.hautL); return;
     }
-    const off = Math.max(0, Math.min(LID_MAX, Z.lid * Z.augeOffen)), M = ([u, v]) => G([cx + s * u * ek, cy + v * ek]), m = (q) => q.map(M), bl = [Z.blick[0] * s, Z.blick[1]];
+    const off = Math.max(0, Math.min(Z.lidMax ?? LID_MAX, Z.lid * Z.augeOffen)), M = ([u, v]) => G([cx + s * u * ek, cy + v * ek]), m = (q) => q.map(M), bl = [Z.blick[0] * s, Z.blick[1]];
     if (off < 0.08) { T.linie(m([[-24, -3], [0, -8], [27, -2]]), 6 * ek, TINTE, { a: 0.3, e: 0.5 }); T.linie(m([[-18, 9], [4, 12], [24, 8]]), 2.6 * ek, F.hautL); return; }
     // Iris-Auge wie T.auge(), aber schmal: das schwere Oberlid hängt halb über der Iris, kein Wimpernkeil nach außen
     const o = 16 * off, u = 12.5 * (0.4 + 0.6 * off), z = -Math.max(0, zorn) * 3.5;
@@ -366,7 +388,7 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
     if (falten) for (const s of [-1, 1]) l([[s * 44, 66], [s * 50, 59], [s * 50, 49]], 3.6);            // Lachfalten
     l([[-9, 17 - m * 16], [1, 15 - m * 16], [10, 18 - m * 16]], 3, F.hautL);                            // Schatten unter der Lippe
     if (strich) { if (m < 0.06) { l(M.linie, 4.8); return; } M = MUND.klein; }
-    const o = M.o, u = M.u.map(([a, b, e]) => [a * (strich ? 0.8 + 0.4 * m : 1), b - m * 20, e]), offen = M.zahn === 'ganz' && m > 0.12;
+    const o = M.o, u = M.u.map(([a, b, e]) => [a * (strich ? 0.8 + 0.4 * m : 1), b - m * (M.fall ?? 20), e]), offen = M.zahn === 'ganz' && m > 0.12;
     const r = T.flaeche([kurve([...o, ...u]).map((p) => G(p))], { farbe: M.zahn === 'ganz' && !offen ? F.zahn : F.mund, kontur: 4.4 });
     const uy = Math.min(...u.map((p) => p[1])), oy = o[Math.floor(o.length / 2)][1], b = Math.abs(o[0][0]), c = (p, f) => T.clip(r, kurve(p).map((q) => G(q)), f);
     if (M.zahn === 'ganz' && !offen) {
@@ -407,7 +429,7 @@ export function erstelleMarco(stil, { x = 540, y = 230, massstab = 1 } = {}) {
     hoehePx: HOEHE_PX * massstab, kopfMass: { h: 300, b: 240 }, sitzHoehe: SITZ_HOEHE,
     drehe(n, r) { K[n].rotation.z = r; return fig; },
     lider(o) { Z.lid = o; return fig; }, mund(o) { if (typeof o === 'number') Z.mundAuf = o; else Z.mund = o; return fig; }, blick(a, b) { Z.blick = [a, b]; return fig; },
-    gesicht(n) { const g = GES[n] ?? GES.standard; Object.assign(Z, { mund: g.mund, auge: g.auge, augeOffen: g.offen, braue: { hoch: g.hoch, zorn: g.zorn } }); return fig; },
+    gesicht(n) { const g = GES[n] ?? GES.standard; Object.assign(Z, { mund: g.mund, auge: g.auge, augeOffen: g.offen, lidMax: g.lidMax ?? LID_MAX, braue: { hoch: g.hoch, zorn: g.zorn } }); return fig; },
     /** Hand X (Handgelenk) zum Punkt (Figur-Koordinaten). knick = ±1 Ellbogenseite. */
     greife(X, ziel, handWinkel = null, { knick = X === 'L' ? 1 : -1 } = {}) {
       fk(); const a = W['oberarm_' + X].p, [t1, t2] = ik(a, ziel, MASSE.oberarm, MASSE.unterarm, knick);

@@ -1,4 +1,4 @@
-// strahlen.js – Strahlen-Hintergrund (Sunburst) für Einstieg/Pause/Schluss. opt.farbe: gruen | rot | blau | gelb
+// strahlen.js – Strahlen-Hintergrund (Sunburst) für Einstieg/Pause/Schluss. opt.farbe: gruen | rot | blau | gelb | orange (orange: Zusatz für aceleben01, Ausweich für I05)
 // Bewegung: zwei Strahlenkränze drehen gegenläufig, Mittelglanz pulsiert, Sterne funkeln, helle Punkte steigen.
 import { Ort, dunkler, heller, mische, schattenEllipse, sterne, zufall } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
@@ -8,6 +8,7 @@ const FARBEN = {
   rot: [0xf2aaa0, 0xdf7c70, 0xa84a44],
   blau: [0xa8cdee, 0x7aaede, 0x44709f],
   gelb: [0xf6e6a0, 0xeccd6a, 0xb8923e],
+  orange: [0xf9cf9a, 0xf0a258, 0xb5632c],
 };
 
 export function baue(b, opt = {}) {

@@ -4,12 +4,14 @@
 //   Szene 2–7: vordergrund flamme, segel, welle, zeitung, rauch, mantel (Punkt 14 im Bauplan 7b).
 //   Szene 8: blinzeln (Ausweich für H01).  Szene 9: zoomBild ohne rechteck.  Szene 10: zoomBild mit rechteck (Schale der alten Szene).
 //   Szene 11: vordergrund welle mit dauer 0.9 (beginnt 0,45 s vor der Grenze).
+// Die Bildnummer jeder Grenze steht beim Laden in der Konsole (Zeile „pruef_ueb: Grenze …“). Ein Bild 4 bis 8 davor zeigt den Übergang.
 // Alles hängt nur an t. Kein Zufall ohne Seed.
 import * as THREE from 'three';
 import { schriftMesh } from '../motor/buehne2d.js';
 import { flaeche, form } from '../motor/effekte2d.js';
 import { ellipse } from '../flach2d/form2d.js';
 import { gruppe } from './hilf_plus.js';
+import { satz } from '../motor/zeit.js';
 
 const SCHALE = [760, 620, 230];                                      // Bild-Pixel: Mitte x, Mitte y, Breite (9:16) – „Schale“ der alten Szene
 const EIN = [
@@ -27,6 +29,8 @@ const EIN = [
   { art: 'vordergrund', sorte: 'welle', dauer: 0.9 },
 ];
 const NAME = ['0 Start', '1 ohne ein', '2 flamme', '3 segel', '4 welle', '5 zeitung', '6 rauch', '7 mantel', '8 blinzeln', '9 zoomBild ohne', '10 zoomBild Schale', '11 welle 0.9'];
+// Die Grenzen hängen an den Satzzeiten. Mit jeder neuen zeiten.json ändern sich die Bildnummern. Darum nennt die Konsole sie beim Laden.
+console.log('pruef_ueb: Grenze je Übergang (Bild = Sekunde × 30): ' + NAME.slice(1).map((n, i) => n + ' → Bild ' + Math.round(satz(i + 2).start * 30)).join(' | '));
 const FARBEN = [[0x2f6f9f, 0xe9c46a], [0x7a4a2a, 0x9ad0a0], [0x243b55, 0xd97a5a], [0x4f8a4a, 0xf1e3c0]];
 
 export const szenen = EIN.map((ein, i) => ({ id: 'pu' + i, von: i + 1, bis: i + 1, ut: 'aus', ...(ein ? { ein } : {}),

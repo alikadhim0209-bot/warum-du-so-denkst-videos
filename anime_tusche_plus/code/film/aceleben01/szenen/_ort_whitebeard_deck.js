@@ -26,24 +26,26 @@ export const ANSICHTEN = {
   deck_nacht: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [], cam: { x: 1380, y: 960, zoom: 1 } },
   deck_morgen: { opt: { teil: 'deck', zeit: 'morgen', halbmast: true }, figs: [], cam: { x: 700, y: 960, zoom: 1 } },
   deck_weit: { opt: { teil: 'deck', striche: 104 }, figs: [], cam: { x: 540, y: 1150, zoom: 0.62 } },
-  deck_weit_r: { opt: { teil: 'deck' }, figs: [W(2150, 400, { thront: true })], cam: { x: 1900, y: 1150, zoom: 0.62 } },
-  deck_weit_nacht: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [W(2150, 400, { thront: true })], cam: { x: 1500, y: 1150, zoom: 0.62 } },
+  deck_weit_r: { opt: { teil: 'deck' }, figs: [W(2230, 400, { thront: true })], cam: { x: 1900, y: 1150, zoom: 0.62 } },
+  deck_weit_nacht: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [W(2230, 400, { thront: true })], cam: { x: 1500, y: 1150, zoom: 0.62 } },
   deck_weit_morgen: { opt: { teil: 'deck', zeit: 'morgen', halbmast: true }, figs: [], cam: { x: 760, y: 1250, zoom: 0.62 } },
   // ---- Deck mit Figuren
-  deck_sitz: { opt: { teil: 'deck' }, figs: [W(2150, 400, { thront: true }), A(1800, 400, { ebene: 64 })], cam: { x: 2010, y: 960, zoom: 1 } },
+  deck_sitz: { opt: { teil: 'deck' }, figs: [W(2230, 400, { thront: true }), A(1790, 400, { ebene: 64 })], cam: { x: 2060, y: 960, zoom: 1 } },
+  deck_sitz_gross: { opt: { teil: 'deck', sitzH: 308, leute: false }, figs: [{ f: 'wb', x: 2230, y: 400, ms: 0.55 * FILM_MASSSTAB, ebene: 56, thront: true }, { f: 'ace', x: 1730, y: 400, ms: 0.55, ebene: 64 }], cam: { x: 2060, y: 1060, zoom: 0.86 } },
+  deck_ohne_sitz: { opt: { teil: 'deck', sitz: false, feuer: true, tisch: true, zeit: 'abend' }, figs: [], cam: { x: 1900, y: 1150, zoom: 0.62 } },
   deck_sitz_leer: { opt: { teil: 'deck' }, figs: [], cam: { x: 2150, y: 960, zoom: 1 } },
-  deck_knien: { opt: { teil: 'deck' }, figs: [W(2150, 400, { thront: true }), A(1800, 400, { ebene: 64, kniet: true })], cam: { x: 2000, y: 900, zoom: 1.05 } },
-  deck_liege: { opt: { teil: 'deck' }, figs: [A(300, 400, { ebene: 60, liegt: 1, schatten: false }), G(-20, 430, { ebene: 58 })], cam: { x: 420, y: 900, zoom: 1 } },
+  deck_knien: { opt: { teil: 'deck' }, figs: [W(2230, 400, { thront: true }), A(1790, 400, { ebene: 64, kniet: true })], cam: { x: 2000, y: 900, zoom: 1.05 } },
+  deck_liege: { opt: { teil: 'deck' }, figs: [A(-90, 400, { ebene: 60, liegt: 1, schatten: false }), G(880, 420, { ebene: 58 })], cam: { x: 400, y: 900, zoom: 1 } },
   deck_kiste: { opt: { teil: 'deck', zeichen: 'klein' }, figs: [A(680, 400, { ebene: 60 }), G(970, 400, { ebene: 62 })], cam: { x: 800, y: 900, zoom: 1 } },
   deck_zeichen: { opt: { teil: 'deck', zeichen: 'gross' }, figs: [], cam: { x: 860, y: 560, zoom: 2.2 } },
   deck_tuer: { opt: { teil: 'deck', striche: 104 }, figs: [G(-980, 430, { ebene: 60 })], cam: { x: -760, y: 960, zoom: 1 } },
   deck_striche: { opt: { teil: 'deck', striche: [0.5, 2.5, 0, 104] }, figs: [], cam: { x: -470, y: 1060, zoom: 1.7 } },
-  deck_feuer: { opt: { teil: 'deck', zeit: 'abend', feuer: true }, figs: [A(1200, 385, { ebene: 60, sitzt: 610 }), G(970, 400, { ebene: 62 }), W(2150, 400, { thront: true })], cam: { x: 1250, y: 880, zoom: 1 } },
-  deck_feuer_weit: { opt: { teil: 'deck', zeit: 'abend', feuer: true }, figs: [A(1200, 385, { ebene: 60, sitzt: 610 }), G(970, 400, { ebene: 62 }), W(2150, 400, { thront: true })], cam: { x: 1560, y: 1000, zoom: 0.72 } },
-  deck_nacht_feuer: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [A(1200, 385, { ebene: 60, sitzt: 610 }), G(1560, 385, { ebene: 62, sitzt: 610 })], cam: { x: 1380, y: 880, zoom: 1 } },
-  deck_nacht_sitz: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [W(2150, 400, { thront: true }), A(1800, 400, { ebene: 64 })], cam: { x: 2010, y: 960, zoom: 1 } },
+  deck_feuer: { opt: { teil: 'deck', zeit: 'abend', feuer: true }, figs: [A(1200, 385, { ebene: 60, sitzt: 590 }), G(970, 400, { ebene: 62 }), W(2230, 400, { thront: true })], cam: { x: 1250, y: 880, zoom: 1 } },
+  deck_feuer_weit: { opt: { teil: 'deck', zeit: 'abend', feuer: true }, figs: [W(2230, 400, { thront: true }), A(1200, 385, { ebene: 60, sitzt: 590 })], cam: { x: 1760, y: 1100, zoom: 0.62 } },
+  deck_nacht_feuer: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [A(1200, 385, { ebene: 60, sitzt: 590 }), G(1560, 385, { ebene: 62, sitzt: 590 })], cam: { x: 1380, y: 880, zoom: 1 } },
+  deck_nacht_sitz: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [W(2230, 400, { thront: true }), A(1790, 400, { ebene: 64 })], cam: { x: 2060, y: 960, zoom: 1 } },
   deck_nacht_reling: { opt: { teil: 'deck', zeit: 'nacht', feuer: true }, figs: [A(300, 430, { ebene: 60 })], cam: { x: 380, y: 900, zoom: 1 } },
-  deck_fenster: { opt: { teil: 'deck', nacht: [1.5, 9] }, figs: [W(2150, 400, { thront: true }), A(1800, 400, { ebene: 64 })], cam: { x: 2010, y: 960, zoom: 1 } },   // Bild 30: Tag, Bild 60: Nacht
+  deck_fenster: { opt: { teil: 'deck', nacht: [1.5, 9] }, figs: [W(2230, 400, { thront: true }), A(1790, 400, { ebene: 64 })], cam: { x: 2060, y: 960, zoom: 1 } },   // Bild 30: Tag, Bild 60: Nacht
   deck_morgen_fig: { opt: { teil: 'deck', zeit: 'morgen', halbmast: true }, figs: [A(680, 400, { ebene: 62 }), W(240, 410, { ebene: 56 })], cam: { x: 520, y: 1000, zoom: 0.9 } },
   deck_nebel: { opt: { teil: 'deck', zeit: 'nacht', nebel: 1 }, figs: [G(540, 400, { ebene: 60 })], cam: { x: 540, y: 960, zoom: 1 } },
   deck_bug: { opt: { teil: 'deck' }, figs: [], cam: { x: 2400, y: 960, zoom: 1 } },
@@ -53,9 +55,14 @@ export const ANSICHTEN = {
   segel_weit: { opt: { teil: 'segel' }, figs: [A(540, 400, { ebene: 60 })], cam: { x: 540, y: 1280, zoom: 0.62 } },
   segel_unten: { opt: { teil: 'segel' }, figs: [A(540, 400, { ebene: 60 }), G(900, 420, { ebene: 58 })], cam: { x: 540, y: 960, zoom: 1 } },
   segel_abend: { opt: { teil: 'segel', zeit: 'abend' }, figs: [], cam: { x: 540, y: 1280, zoom: 0.62 } },
+  segel_nacht: { opt: { teil: 'segel', zeit: 'nacht' }, figs: [], cam: { x: 540, y: 1280, zoom: 0.62 } },
+  segel_morgen: { opt: { teil: 'segel', zeit: 'morgen' }, figs: [], cam: { x: 540, y: 1280, zoom: 0.62 } },
   // ---- Wand
+  wand_tag: { opt: { teil: 'wand', zeit: 'tag' }, figs: [], cam: { x: 760, y: 1100, zoom: 0.66 } },
+  wand_morgen: { opt: { teil: 'wand', zeit: 'morgen' }, figs: [], cam: { x: 760, y: 1100, zoom: 0.66 } },
   wand: { opt: { teil: 'wand' }, figs: [], cam: { x: 540, y: 960, zoom: 1 } },
   wand_fig: { opt: { teil: 'wand', nebel: 0.8 }, figs: [A(330, 400, { ebene: 60 }), G(760, 400, { ebene: 62 })], cam: { x: 540, y: 960, zoom: 1 } },
+  wand_blatt: { opt: { teil: 'wand', nebel: 0.6 }, figs: [W(760, 410, { ebene: 56 }), A(300, 400, { ebene: 60 })], cam: { x: 600, y: 1000, zoom: 0.9 } },
   wand_weit: { opt: { teil: 'wand', nebel: 0.8 }, figs: [], cam: { x: 760, y: 1100, zoom: 0.66 } },
   wand_boden: { opt: { teil: 'wand', nebel: 0.6 }, figs: [], cam: { x: 600, y: 520, zoom: 1.5 } },
   wand_abend: { opt: { teil: 'wand', zeit: 'abend' }, figs: [], cam: { x: 760, y: 1100, zoom: 0.66 } },
@@ -76,7 +83,7 @@ export const szenen = [
       const ort = legeOrt(b, baueWbDeck, AN.opt);
       const figs = AN.figs.map((f, i) => ({ f, fig: figur(b, ERZ[f.f], { x: f.x, y: f.y, massstab: f.ms, ebene: f.ebene ?? 60 + i * 2, name: f.f + i, schatten: f.schatten ?? true, ...(f.opt ?? {}) }) }));
       const t0 = satz(1).start;
-      for (const { f, fig } of figs) if (f.f === 'ace') console.log('Probe: sitzHoehe(ace) = ' + sitzHoehe(fig).toFixed(1) + ' px, Sitzkiste = 210 px');
+      for (const { f, fig } of figs) if (f.f === 'ace') console.log('Probe: sitzHoehe(ace) = ' + sitzHoehe(fig).toFixed(1) + ' px, Sitzkiste = 190 px');
       console.log('Probe: Anker ' + JSON.stringify(ort.anker));
       return {
         zeichne(t) {

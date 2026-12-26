@@ -14,6 +14,10 @@ Aufruf:   python3 werkzeug/sfx_erzeuge_gruppe4.py            (alle Töne)
 
 Das Skript lädt nichts aus dem Netz. Fehlt ein Original, bricht es mit einer klaren Meldung ab.
 Stimmen von Menschen werden nie künstlich erzeugt.
+
+Zwei Dateien entstehen nebenbei:
+- ton/sfx/wisch_sog__weich_kurz.wav            fertige Variante weich_kurz (die Mischung nimmt sie von selbst)
+- ton/sfx/vorschlag/crew_flieht_rufe_mit_stimmen.wav   nur zum Anhören für Ali, die Mischung benutzt sie nicht
 """
 import json
 import os
@@ -281,6 +285,22 @@ def beginn_ms(x):
     return round(float(idx[0] * 2.0), 1) if len(idx) else 0.0
 
 
+def ebne(x, fenster_s=0.8, staerke=0.75):
+    """Langsame Pegel-Schwankungen glätten (für ruhige Raumtöne).
+    Der Pegel wird in Schritten von 50 ms gemessen, über fenster_s geglättet und zum Teil ausgeglichen."""
+    m = x.mean(1) if x.ndim == 2 else x
+    k = int(0.05 * SR)
+    n = len(m) // k
+    e = np.sqrt((m[:n * k].reshape(n, k) ** 2).mean(1) + 1e-12)
+    w = max(3, int(fenster_s / 0.05) | 1)
+    kern = np.hanning(w + 2)[1:-1]
+    kern /= kern.sum()
+    e = np.convolve(np.pad(e, w // 2, mode="edge"), kern, mode="valid")
+    g = (e.mean() / e) ** staerke
+    g = np.interp(np.arange(len(m)), (np.arange(n) + 0.5) * k, g)
+    return x * (g if x.ndim == 1 else g[:, None])
+
+
 def auf_laenge(x, s):
     """Mit Stille auffüllen, bis der Ton mindestens s Sekunden lang ist."""
     n = int(round(s * SR))
@@ -295,18 +315,19 @@ def auf_laenge(x, s):
 def stiefel_scharren_leder():
     stein = Q("foley-footstep-on-stone-11949", 0, 0.2)
     schlurf = hoch(Q("foley-slippers-shuffle-7127"), 300)
-    s1 = blende(schlurf[int(1.38 * SR):int(1.66 * SR)], 0.01, 0.06)
-    s2 = blende(schlurf[int(1.68 * SR):int(1.86 * SR)], 0.01, 0.06)
+    s1 = blende(schlurf[int(1.545 * SR):int(1.66 * SR)], 0.002, 0.05)
+    s2 = blende(schlurf[int(1.725 * SR):int(1.86 * SR)], 0.002, 0.05)
     leder = blende(Q("foley-leather-coat-pulled-tight-1473", 0, 0.75), 0.01, 0.1)
     x = mische([
-        (auf_spitze(stein), 0.0, -8), (auf_spitze(s1), 0.0, -5),
-        (auf_spitze(tempo(stein, 1.08)), 0.31, -12), (auf_spitze(s2), 0.30, -8),
-        (auf_spitze(leder), 0.05, -3),
+        (auf_spitze(stein), 0.0, -3), (auf_spitze(s1), 0.0, -3),
+        (auf_spitze(tempo(stein, 1.08)), 0.31, -7), (auf_spitze(s2), 0.31, -6),
+        (auf_spitze(leder), 0.05, -11),
     ])
     return blende(x, 0.002, 0.08), dict(
         schleife=False, sicherheit="mittel",
         warum="Drei echte Aufnahmen übereinander: ein Schritt auf Stein, zweimal Scharren einer Sohle, dazu knarrendes Leder. "
-              "Messung: zwei kurze Einsätze im Abstand von 0,3 s, das Leder liegt bei 500 bis 2000 Hz und schwillt weich an. "
+              "Messung: zwei Einsätze im Abstand von 0,31 s (Schritt mit Scharren, der zweite leiser). Das Leder liegt leise darunter, "
+              "bei 500 bis 2000 Hz, und schwillt weich an. "
               "Das Scharren stammt von Hausschuhen, nicht von Stiefeln. Darum nur mittel.")
 
 
@@ -332,10 +353,10 @@ def poltern_kisten_katze():
 
 
 def schiffshorn_fern():
-    horn = Q("foley-ship-horn-7157", 0.0, 2.1)
-    horn = blende(horn, 0.02, 0.5)
+    horn = Q("foley-ship-horn-7157", 0.03, 2.1)
+    horn = blende(horn, 0.008, 0.5)
     x = hall(tief(horn, 900, 2), dauer=1.4, anteil=0.35, hell=1500, seed=3)
-    return blende(x, 0.01, 0.6), dict(
+    return blende(x, 0.004, 0.6), dict(
         schleife=False, sicherheit="hoch",
         warum="Ein Schiffshorn aus der Sammlung. Messung: gleichmäßiger Ton mit Grundton 65 Hz, also tief. "
               "Die Höhen über 900 Hz sind abgesenkt und ein Hall ist dazu gemischt. So klingt es fern über dem Wasser.")
@@ -370,9 +391,9 @@ def huette_berg():
 
 def wisch_iris():
     x = Q("whoosh-fabric-sail-billow-whoosh-pull-in-14832", mono=False)
-    x = tief(tempo(x, 0.72), 6000)
-    x = stille_weg(x, -30)
-    return blende(x, 0.02, 0.05), dict(
+    x = tief(tempo(x, 0.56), 6000)
+    x = stille_weg(x, -24)
+    return blende(x, 0.006, 0.05), dict(
         schleife=False, sicherheit="mittel",
         warum="Ein Stoff-Wisch aus der Sammlung, der nach innen zieht (Name: pull-in). Langsamer abgespielt, damit er 0,9 s dauert und weicher klingt. "
               "Messung: Pegel steigt stetig an und endet kurz, kein harter Anschlag, Schwerpunkt um 1 kHz.")
@@ -400,34 +421,44 @@ def kinderschritte_erde_weg():
         s = q[int((t - 0.03) * SR):int((t + 0.22) * SR)]
         s = hoch(tempo(s, 1.12), 150)
         s = tief(s, [6000, 4000, 2500][i])
-        schritte.append((auf_spitze(blende(s, 0.003, 0.06)), i * 0.27, [0, -4.5, -9][i]))
+        schritte.append((auf_spitze(blende(s, 0.003, 0.06)), i * 0.30, [0, -4.5, -9][i]))
     x = mische(schritte)
     return blende(x, 0.002, 0.08), dict(
         schleife=False, sicherheit="mittel",
         warum="Drei einzelne Schritte auf Erde aus der Sammlung. Etwas schneller abgespielt, damit sie leichter klingen (Kind). "
-              "Abstand 0,27 s. Jeder Schritt ist leiser und dumpfer als der davor: Die Schritte entfernen sich. "
+              "Abstand 0,3 s. Jeder Schritt ist leiser und dumpfer als der davor: Die Schritte entfernen sich. "
               "Die Aufnahme stammt von einem Erwachsenen. Darum mittel.")
 
 
 def _sog():
-    x = Q("whoosh-reverse-suction-14672", 1.15, 1.92, mono=False)
-    x = tief(tempo(x, 0.8), 3500)
-    luft = Q("whoosh-low-air-displacement-0126", 0.0, 0.8)
+    x = Q("whoosh-reverse-suction-14672", 1.05, 1.92, mono=False)
+    x = tief(tempo(x, 0.9), 3000)
     n = len(x)
-    rampe = (np.arange(len(luft)) / len(luft)) ** 1.5
-    luft = luft * rampe
+    # Der Sog muss bis zum Ende anschwellen: Rampe von −22 dB auf vollen Pegel
+    rampe = 0.08 + 0.92 * (np.arange(n) / n) ** 1.8
+    x = x * rampe[:, None]
+    luft = Q("whoosh-low-air-displacement-0126", 0.0, 0.8)
+    luft = luft * (np.arange(len(luft)) / len(luft)) ** 1.5
     start = max(0.0, n / SR - len(luft) / SR)
-    y = mische([(auf_spitze(x), 0.0, 0), (auf_spitze(luft), start, -7)])
-    return stille_weg(y, -30)
+    return mische([(auf_spitze(x), 0.0, 0), (auf_spitze(luft), start, -7)])
 
 
 def wisch_sog():
-    x = blende(_sog(), 0.03, 0.035)
+    x = blende(_sog(), 0.006, 0.035)
+    # Fertige Variante weich_kurz (I03): die letzten 0,6 s, lang und weich eingeblendet.
+    # So bleiben die lauteste Stelle und das trockene Ende erhalten. Die Mischung nimmt diese Datei von selbst.
+    kurz = blende(x[-int(0.6 * SR):], 0.3, 0.0)
+    kurz = auf_spitze(kurz, SPITZE_DB)
+    schreibe_wav(os.path.join(SFX, "wisch_sog__weich_kurz.wav"), kurz)
     return x, dict(
         schleife=False, sicherheit="mittel",
-        warum="Ein rückwärts laufender Sog aus der Sammlung (Name: reverse suction), dazu tiefe Luft. Langsamer abgespielt und die Höhen über 3,5 kHz gesenkt, damit er dumpf ist. "
+        warum="Ein rückwärts laufender Sog aus der Sammlung (Name: reverse suction), dazu tiefe Luft. Etwas langsamer abgespielt und die Höhen über 3 kHz gesenkt, damit er dumpf ist. "
               "Messung: Pegel steigt stetig bis zum Ende und bricht dann in 35 ms ab. So endet er trocken. "
-              "Für die Variante weich_kurz den Anfang abschneiden und leiser mischen.")
+              "Die Variante weich_kurz liegt als eigene Datei daneben.",
+        zusatz={"varianten_dateien": [{
+            "variante": "weich_kurz", "datei": "ton/sfx/wisch_sog__weich_kurz.wav",
+            "dauer_s": round(len(kurz) / SR, 3), "spitze_dbfs": round(db(spitze(kurz)), 1), "rms_dbfs": round(db(rms(kurz)), 1),
+            "was": "Die letzten 0,6 s des Sogs, über 0,3 s weich eingeblendet. Die lauteste Stelle liegt kurz vor dem Ende, das Ende ist trocken wie beim ganzen Sog."}]})
 
 
 def schniefen_kind():
@@ -452,7 +483,7 @@ def schalen_anstossen():
 def wisch_flamme():
     zisch = blende(Q("fun-fireball-launch-12197"), 0.06, 0.2)
     tiefes = blende(Q("nature-fire-whoosh-12604", 0.35, 1.3), 0.05, 0.3)
-    x = mische([(auf_spitze(zisch), 0.0, 0), (auf_spitze(tiefes), 0.0, -3)])
+    x = mische([(auf_spitze(zisch), 0.0, 0), (auf_spitze(tiefes), 0.0, -9)])
     return blende(stille_weg(x, -30), 0.01, 0.2), dict(
         schleife=False, sicherheit="mittel",
         warum="Zwei Feuer-Töne aus der Sammlung: ein Feuerball (helles Fauchen) und ein tiefer Feuer-Wisch. "
@@ -477,14 +508,15 @@ def koerper_sacken_saebel():
 
 
 def flagge_flattert():
-    segel = hoch(Q("whoosh-fabric-sail-billow-whoosh-pull-in-14833", 0.33, 1.33), 70)
-    plane = Q("whoosh-canvas-curtain-drag-whoosh-low-pass-14096", 0.40, 1.12)
-    x = mische([(auf_spitze(blende(segel, 0.02, 0.15)), 0.0, 0), (auf_spitze(blende(plane, 0.02, 0.15)), 0.02, -5)])
-    return blende(x, 0.01, 0.2), dict(
+    # Zeltplane schlägt im Wind. Der Ausschnitt beginnt genau auf einem Schlag. Dort liegen die Schläge dicht.
+    q = Q("foley-tent-canvas-flapping-in-a-snowstorm-16530", 5.185, 6.26)
+    x = hoch(q, 150, 3)  # unter 150 Hz absenken, damit der Sturm nicht dröhnt
+    return blende(x, 0.001, 0.2), dict(
         schleife=False, sicherheit="mittel",
-        warum="Eine Flagge gibt es in der Sammlung nicht. Genommen sind ein Segel, das sich bläht, und eine Plane aus Segeltuch. "
-              "Messung: Schläge im Abstand von etwa 0,07 s. So schnell schlägt Tuch im Wind. "
-              "Es ist ein Segel, keine Flagge. Darum nur mittel.")
+        warum="Eine Flagge gibt es in der Sammlung nicht (gesucht: flag flapping, banner flapping, sail flapping, cloth flutter, canvas flapping). "
+              "Genommen ist eine Zeltplane, die im Wind schlägt (Name: tent canvas flapping), 1,07 s aus der Stelle mit den dichtesten Schlägen. Unter 150 Hz abgesenkt. "
+              "Messung: einzelne kurze Schläge, 10 bis 15 dB über dem Grund, im Abstand von meist 0,04 bis 0,08 s (18 Schläge in 1 s). Die Hülle in 10-ms-Schritten springt im Mittel um 6 dB. "
+              "Das meiste liegt bei 500 bis 2000 Hz. Es ist eine Zeltplane, keine Flagge. Darum nur mittel.")
 
 
 def wisch_blinzeln():
@@ -494,7 +526,7 @@ def wisch_blinzeln():
     return blende(x, 0.004, 0.25), dict(
         schleife=False, sicherheit="hoch",
         warum="Ein gepolsterter dumpfer Schlag aus der Sammlung, dazu leise tiefe Luft. Alles über 1,2 kHz ist abgesenkt. "
-              "Messung: weicher Einsatz, fast alles unter 150 Hz, klingt in 0,6 s aus. Keine Schärfe.")
+              "Messung: weicher Einsatz, 70 % der Energie bei 150 bis 500 Hz, Schwerpunkt um 350 Hz, nichts über 2 kHz, klingt in 0,6 s aus. Keine Schärfe.")
 
 
 def meer_tag_deck_spade():
@@ -516,17 +548,21 @@ def meer_tag_deck_spade():
         schleife=True, sicherheit="mittel",
         warum="Schichten aus der Sammlung: Meereswellen, Wasser am Bootsrumpf, ein Schiff auf See (Holz), ein Tau knarrt bei 2,6 s, "
               "Holz knarrt bei 8,9 s, Möwen bei 5,3 und 10,2 s. Messung: gleichmäßiges Rauschen der Wellen, die Rufe der Möwen liegen bei 700 bis 1500 Hz. "
-              "Die Einzel-Ereignisse liegen weit weg von der Naht. Ob es zu meer_tag der anderen Gruppe passt, muss beim Mischen geprüft werden.")
+              "Die Einzel-Ereignisse liegen weit weg von der Naht. Wellen, Rumpf und Möwen sind dieselben Aufnahmen wie bei meer_tag (Gruppe 2). So passen beide Töne zusammen.",
+        hinweis="Die Schleife wiederholt sich in sich: Die Originale sind höchstens 9,5 s lang, die Schleife 14 s. Etwa 5 s Wellen kommen darum zweimal vor "
+                "(Abstand 5,2 s, Ähnlichkeit der ganzen Mischung 0,35). Die Naht ist sauber. Eine zweite passende Wellen-Aufnahme hat die Sammlung nicht "
+                "(nur Brandung an Küsten und eine Höhle). Bei −27 dB fällt es kaum auf. Ein Mensch sollte D01 und D02 einmal anhören.")
 
 
 def feuerstoss():
     koerper = Q("fun-fireball-launch-12198", 0.05, 1.74)
     zisch = Q("fun-fireball-launch-12197")
     rauschen = blende(Q("nature-fire-whoosh-12603", 0.1, 1.6), 0.03, 0.4)
-    x = mische([(auf_spitze(koerper), 0.0, 0), (auf_spitze(zisch), 0.0, -5), (auf_spitze(rauschen), 0.0, -6)])
+    zisch2 = blende(tempo(zisch, 0.8), 0.05, 0.3)
+    x = mische([(auf_spitze(koerper), 0.0, -3), (auf_spitze(zisch), 0.0, 0), (auf_spitze(zisch2), 0.35, -3), (auf_spitze(rauschen), 0.0, -5)])
     return blende(x, 0.002, 0.35), dict(
         schleife=False, sicherheit="mittel",
-        warum="Drei Feuer-Töne aus der Sammlung übereinander: ein großer Feuerball (tiefes Brüllen um 100 Hz), ein kurzer Feuerball (helles Fauchen) und ein Feuer-Wisch. "
+        warum="Drei Feuer-Töne aus der Sammlung übereinander: ein großer Feuerball (tiefes Brüllen um 100 Hz), ein kurzer Feuerball (helles Fauchen, zweimal versetzt) und ein Feuer-Wisch. "
               "Messung: sofortiger Einsatz, größter Pegel nach 0,3 s, klingt in 1,7 s aus, breit von 60 Hz bis 6 kHz.")
 
 
@@ -558,26 +594,55 @@ def feuer_trifft_wasser():
               "Für die Variante zweimal den Ton zweimal hintereinander setzen.")
 
 
-def crew_flieht_rufe():
+def _crew_schritte():
     a = Q("foley-running-in-boots-6210")
-    b = Q("foley-concrete-steps-run-then-halt-1721", 0, 1.2)
-    c = Q("foley-stone-hallway-brisk-walk-1712")
+    k = Q("foley-running-on-gravel-11713")
+    k1 = k[int(0.02 * SR):int(1.75 * SR)]
+    k2 = tempo(k[int(2.02 * SR):int(3.75 * SR)], 1.07)
+    k3 = tempo(hoch(Q("foley-running-footsteps-on-gravel-6202", 3.85, 5.6), 90), 1.06)
     l1 = a[int(0.05 * SR):int(1.65 * SR)]
     l2 = tempo(a[int(3.15 * SR):int(4.9 * SR)], 1.08)
     l3 = tempo(a[int(1.5 * SR):int(3.2 * SR)], 0.94)
-    l4 = tempo(c, 1.3)
+    # Die Läufer sind gegeneinander versetzt, damit die Tritte dicht aufeinander folgen.
     x = mische([
         (stereo(auf_spitze(l1), -0.5), 0.0, -2), (stereo(auf_spitze(l2), 0.5), 0.07, -3),
-        (stereo(auf_spitze(l3), 0.15), 0.13, -5), (stereo(auf_spitze(b), -0.2), 0.04, -4),
-        (stereo(auf_spitze(l4), 0.3), 0.02, -6),
-    ], 1.65)
-    return blende(x, 0.002, 0.3), dict(
+        (stereo(auf_spitze(l3), 0.15), 0.13, -5),
+        (stereo(auf_spitze(k1), -0.25), 0.0, -6), (stereo(auf_spitze(k2), 0.35), 0.10, -7),
+        (stereo(auf_spitze(k3), 0.0), 0.17, -8),
+    ], 1.68)
+    return blende(stille_weg(x, -26), 0.002, 0.3)
+
+
+def crew_flieht_rufe():
+    x = _crew_schritte()
+    # Vorschlag nur zum Anhören: dieselben Schritte, dazu echte Stimmen einer erschrockenen Gruppe.
+    # Die Mischung benutzt diese Datei nicht. Ali entscheidet.
+    quellen = list(benutzt)
+    stimmen = blende(Q("reaction-worried-group-gasp-13679", 0.95, 2.45), 0.05, 0.4)
+    benutzt[:] = quellen
+    v = mische([(x, 0.0, 0), (stereo(auf_spitze(stimmen)), 0.05, -5)])
+    v = auf_spitze(blende(v, 0.002, 0.3), SPITZE_DB)
+    ordner = os.path.join(SFX, "vorschlag")
+    os.makedirs(ordner, exist_ok=True)
+    schreibe_wav(os.path.join(ordner, "crew_flieht_rufe_mit_stimmen.wav"), v)
+    return x, dict(
         schleife=False, sicherheit="niedrig",
-        hinweis="FEHLT ZUM TEIL: Die Datei enthält nur die vielen Schritte. Rufe von fliehenden Männern gibt es in der kostenlosen Sammlung nicht "
-                "(gesucht in reaction und foley: shout, yell, panic, crowd running, men yelling, scream, angry crowd, yelp und weitere). "
-                "Gefunden wurden nur Schreie einer Menge (zu hoch, klingen nach Angst im Publikum), Jubel und wütende Menge. Stimmen werden nicht künstlich gebaut.",
-        warum="Fünf Lauf-Aufnahmen aus der Sammlung übereinander (Stiefel, Beton, Steinflur), leicht versetzt und im Stereobild verteilt. "
-              "Messung: dichte Folge von Tritten ohne Pause. Die Rufe der Crew fehlen.")
+        hinweis="FEHLT ZUM TEIL: Die Datei enthält nur die vielen Schritte. Rufe von fliehenden Männern gibt es in der kostenlosen Sammlung nicht. "
+                "Gesucht in allen Familien, gezielt in reaction, foley und horror: men shouting, group of men yelling, soldiers shouting, pirates shouting, "
+                "male shout fear, battle cry, war cry, riot, angry mob, man scream, panic, crowd running, people fleeing und weitere. "
+                "Gefunden wurden nur: Sieges-Rufe, Freuden-Rufe, Jubel, Buh-Rufe, eine schreiende Menge (Grundton 680 bis 820 Hz, also hohe Schreie) "
+                "und eine erschrockene Gruppe (worried group gasp). Stimmen werden nicht künstlich gebaut. "
+                "Ali muss entscheiden: (a) den Ton ohne Stimmen nehmen und den Eintrag im Tonplan auf „Viele Schritte“ ändern, "
+                "(b) die Rufe später aus einer anderen Quelle holen, oder (c) den Vorschlag anhören: "
+                "ton/sfx/vorschlag/crew_flieht_rufe_mit_stimmen.wav. Das sind dieselben Schritte, dazu die erschrockene Gruppe aus der Sammlung "
+                "(echte Stimmen, unverändert, Grundtöne 200 bis 330 Hz, schwillt etwa 0,8 s an). Das ist ein erschrockenes „Oh“ einer Gruppe, kein Rufen beim Rennen. "
+                "Dieselbe Aufnahme steckt mit ihrem Anfang auch in raeuber_schrecken (B01). Darum ist es nur ein Vorschlag.",
+        warum="Sechs Läufer aus drei Lauf-Aufnahmen der Sammlung übereinander, gegeneinander versetzt und im Stereobild verteilt: dreimal Rennen in Stiefeln, dreimal Rennen auf Kies. "
+              "Alle sind draußen aufgenommen, kein Flur und kein Beton mehr. Der Kies liegt leiser darunter, als loses Geröll auf dem Fels. "
+              "Messung: dichte Folge von Tritten ohne Pause. Die Rufe der Crew fehlen.",
+        zusatz={"fehlt": True, "fehlt_was": "Rufe der Crew (Stimmen). Die Schritte sind da.",
+                "vorschlag_zum_anhoeren": "ton/sfx/vorschlag/crew_flieht_rufe_mit_stimmen.wav",
+                "vorschlag_quelle": " + ".join("vidiq:" + q for q in quellen) + " + vidiq:reaction-worried-group-gasp-13679"})
 
 
 def geschirr_blink_abwehr():
@@ -614,7 +679,10 @@ def deck_nacht():
         schleife=True, sicherheit="mittel",
         warum="Schichten aus der Sammlung: Wasser am Bootsrumpf und Wellen (beide gedämpft, also ruhig), ein Schiff auf See (Holz), fernes leises Feuer-Knistern rechts, "
               "ein quietschendes Scharnier auf einem Schiff als Laterne bei 4,1 und 11,6 s. Keine Möwen. "
-              "Messung: gleichmäßiger Pegel, das meiste unter 2 kHz. Die Einzel-Ereignisse liegen weit weg von der Naht.")
+              "Messung: gleichmäßiger Pegel, das meiste unter 2 kHz. Die Einzel-Ereignisse liegen weit weg von der Naht.",
+        hinweis="Die Schleife wiederholt sich in sich: Die Originale sind höchstens 9,5 s lang, die Schleife 16 s. Etwa 7 s Wasser kommen darum zweimal vor "
+                "(Abstand 7,3 s, Ähnlichkeit der ganzen Mischung 0,40). Die Naht ist sauber. Eine zweite passende Aufnahme (Wasser am Rumpf, ruhige Wellen) hat die Sammlung nicht. "
+                "Bei −27 dB fällt es kaum auf. Ein Mensch sollte E04 (15,9 s) einmal anhören.")
 
 
 def crew_jubel_kruege():
@@ -640,7 +708,7 @@ def atem_einziehen():
 
 
 def teach_lachen():
-    x = Q("reaction-man-laughing-16083", 0.03, 1.38)
+    x = Q("reaction-man-laughing-16083", 0.055, 1.38)
     x = tempo(x, 0.92)
     return blende(x, 0.01, 0.1), dict(
         schleife=False, sicherheit="mittel",
@@ -671,17 +739,20 @@ def windboe_tau():
 
 
 def donner_fern():
-    x = Q("nature-distant-thunder-11480", 0.0, 3.4, mono=False)
+    # Im Original ist links 5,6 dB lauter als rechts. Beide Kanäle sind fast gleich (Ähnlichkeit 0,97).
+    # Darum auf Mono mischen: Der Donner steht dann in der Mitte.
+    x = Q("nature-distant-thunder-11480", 0.0, 3.4)
     return blende(x, 0.01, 1.0), dict(
         schleife=False, sicherheit="hoch",
         warum="Ferner Donner aus der Sammlung, die ersten 3,4 s. Messung: tiefes Grollen, alles unter 500 Hz, rollt und klingt langsam aus, kein harter Knall. "
+              "Auf Mono gemischt, weil das Original nach links zog. Der Donner steht jetzt in der Mitte. "
               "Für die Variante naeher lauter mischen, wie im Tonplan.")
 
 
 def faust_an_faust():
-    klatsch = tief(Q("foley-single-sharp-hand-clap-12003"), 3200)
+    klatsch = tief(Q("foley-single-sharp-hand-clap-12003"), 4500)
     dumpf = blende(tempo(Q("foley-heavy-padded-thump-12965", 0, 0.3), 1.6), 0.001, 0.08)
-    x = mische([(auf_spitze(stille_weg(klatsch, -25)), 0.0, 0), (auf_spitze(dumpf), 0.0, -7)])
+    x = mische([(auf_spitze(stille_weg(klatsch, -25)), 0.0, 0), (auf_spitze(dumpf), 0.0, -14)])
     return auf_laenge(blende(x, 0.001, 0.05), 0.3), dict(
         schleife=False, sicherheit="mittel",
         warum="Ein einzelnes Händeklatschen aus der Sammlung, die Höhen gesenkt, dazu ein kurzer dumpfer Schlag. So klingt es fester als ein Klatschen mit flacher Hand. "
@@ -691,18 +762,18 @@ def faust_an_faust():
 def wisch_rauch():
     x = Q("whoosh-muffled-snow-rush-whoosh-outward-14437", 0.0, 1.05, mono=False)
     x = tief(x, 2500)
-    return blende(x, 0.18, 0.4), dict(
+    return blende(stille_weg(blende(x, 0.12, 0.4), -26), 0.004, 0.01), dict(
         schleife=False, sicherheit="mittel",
         warum="Ein gedämpftes Rauschen aus der Sammlung (Name: muffled rush). Höhen über 2,5 kHz gesenkt, weich ein- und ausgeblendet. "
               "Messung: kein Anschlag, Rauschen bei 150 bis 2000 Hz, 1 s lang. Das ist ein dumpfes, weiches Fauchen.")
 
 
 def wind_nur_leise():
-    q = hoch(Q("nature-desert-wind-0725", 0.3, 9.4), 90)
+    q = ebne(hoch(Q("nature-desert-wind-0725", 0.3, 9.4), 90), 0.8, 0.75)
     x = ring(q, 8.0, 1, 1.0)
     return x, dict(
         schleife=True, sicherheit="mittel",
-        warum="Ruhiger Wind aus der Sammlung (Wüstenwind, ohne Vögel und ohne Blätter). Unter 90 Hz abgesenkt, damit nichts dröhnt. "
+        warum="Ruhiger Wind aus der Sammlung (Wüstenwind, ohne Vögel und ohne Blätter). Unter 90 Hz abgesenkt, damit nichts dröhnt. Langsame Pegel-Wellen sind geglättet, damit der Wind ruhig bleibt. "
               "Messung: gleichmäßiges Rauschen, das meiste bei 150 bis 500 Hz, kein Knistern, nie ganz still. "
               "Der Ton ist auf −3 dBFS gepegelt. Leise wird er erst durch den Pegel im Tonplan (−30 dB).")
 
@@ -719,13 +790,17 @@ def ketten_spannen():
 
 def ketten_geruest_knarrt():
     kette = blende(Q("foley-basement-chain-rattle-0941", 0.0, 0.95), 0.001, 0.2)
-    knarr = blende(tief(tempo(Q("foley-creaking-door-7311", 0.36, 1.0), 0.62), 4000), 0.03, 0.2)
-    x = mische([(auf_spitze(kette), 0.0, 0), (auf_spitze(knarr), 0.05, -4)])
+    # Holzbalken knarrt unter Last: viele kleine Rucke, am Ende ein Knacken. Etwas tiefer abgespielt (schwerer Balken).
+    # Das Knacken am Ende wird sanft begrenzt, damit das Knarren davor nicht untergeht.
+    holz = tempo(Q("foley-timber-creaking-under-pressure-12760", 0.0, 0.62), 0.85)
+    holz = blende(weich_begrenzen(holz, 0.5), 0.003, 0.2)
+    x = mische([(auf_spitze(kette), 0.0, 0), (auf_spitze(holz), 0.05, -2)])
     return blende(x, 0.001, 0.15), dict(
         schleife=False, sicherheit="mittel",
-        warum="Ketten-Klirren aus der Sammlung (andere Aufnahme als bei ketten_spannen), dazu ein Holz-Knarren, tiefer abgespielt. "
-              "Messung: mehrere Kettenschläge bei 500 bis 2000 Hz, darunter ein langes Knarren mit vielen kleinen Einsätzen. "
-              "Das Knarren stammt von einer Tür, nicht von einem Gerüst. Darum mittel.")
+        warum="Ketten-Klirren aus der Sammlung (andere Aufnahme als bei ketten_spannen), dazu ein Holzbalken, der unter Last knarrt (Name: timber creaking under pressure), 15 % tiefer abgespielt. "
+              "Messung: mehrere Kettenschläge bei 500 bis 2000 Hz. Das Holz liegt darunter bei 150 bis 500 Hz (stärkste Linien 250 bis 370 Hz): "
+              "kurze Rucke alle 0,05 s, so knarrt Holz unter Last, am Ende ein Knacken. "
+              "Ob Ketten und Holz zusammen nach einem Gerüst klingen, muss ein Mensch hören. Darum mittel.")
 
 
 def aufschlag_schiff_eis():
@@ -762,11 +837,12 @@ def magma_blubbert():
     lava = Q("foley-lava-bubbling-14094", 0.85, 2.6)
     lava2 = Q("nature-lava-bubbling-14093", 0.1, 1.85)
     glut = Q("foley-hot-pan-sizzle-0351", 0.0, 1.75)
-    x = mische([(auf_spitze(lava), 0.0, 0), (auf_spitze(lava2), 0.0, -9), (auf_spitze(glut), 0.0, -15)])
+    x = mische([(auf_spitze(lava), 0.0, 0), (auf_spitze(lava2), 0.0, -9), (auf_spitze(glut), 0.0, -6)])
     return blende(x, 0.02, 0.3), dict(
         schleife=False, sicherheit="hoch",
         warum="Zwei Aufnahmen blubbernder Lava aus der Sammlung, dazu leises Zischen einer heißen Pfanne als Glut. "
-              "Messung: dicke Blasen alle 0,1 bis 0,3 s, das meiste unter 500 Hz, darüber ein gleichmäßiges Zischen ab 6 kHz.")
+              "Messung: dicke Blasen alle 0,1 bis 0,3 s, das meiste unter 500 Hz, darüber ein gleichmäßiges Zischen ab 4 kHz. "
+              "Das Zischen ist deutlich leiser als das Blubbern, aber es ist da.")
 
 
 def fuss_gibt_nach_schutt():
@@ -787,11 +863,14 @@ def glocke_fern():
     return blende(x, 0.003, 0.9), dict(
         schleife=False, sicherheit="hoch",
         warum="Ein einzelner Glockenschlag aus der Sammlung. Messung: ein Anschlag, danach klingt der Ton über 3 s gleichmäßig aus. "
-              "Die Höhen über 2,5 kHz sind gesenkt und ein Hall ist dazu gemischt. So klingt die Glocke fern.")
+              "Die Höhen über 2,5 kHz sind gesenkt und ein Hall ist dazu gemischt. So klingt die Glocke fern.",
+        hinweis="Die Teiltöne liegen bei 500, 1000, 1340 und 1750 Hz. Das ist eine eher kleine, helle Glocke. Die zweite Glocke der Sammlung (ding-bell-toll-14039) ist tiefer "
+                "(730, 890, 1290 Hz), aber ihr Pegel schwillt nach 0,65 s und nach 1,55 s wieder an: Sie schlägt nicht nur einmal. Darum bleibt 14040. "
+                "Ob die Glocke groß genug klingt, muss ein Mensch hören.")
 
 
 def wisch_sog_keramik():
-    sog = blende(_sog(), 0.03, 0.035)
+    sog = blende(_sog(), 0.006, 0.035)
     klang = blende(Q("foley-ceramic-cup-clink-01", 0.0, 0.3), 0.001, 0.15)
     t = len(sog) / SR - 0.05
     x = mische([(stereo(auf_spitze(sog)), 0.0, 0), (auf_spitze(klang), t, -6)])
@@ -822,7 +901,7 @@ def baue(fkt):
     eintrag = {
         "sound_id": name,
         "datei": "ton/sfx/" + name + ".wav",
-        "quelle": "vidiq:" + "+".join(benutzt),
+        "quelle": " + ".join("vidiq:" + b for b in benutzt),
         "bearbeitung": "geschnitten, gefiltert, geschichtet und gepegelt mit " + SKRIPT,
         "dauer_s": round(len(x) / SR, 3),
         "schleife": info["schleife"],
@@ -835,6 +914,8 @@ def baue(fkt):
     }
     if info.get("hinweis"):
         eintrag["hinweis"] = info["hinweis"]
+    if info.get("zusatz"):
+        eintrag.update(info["zusatz"])
     if info["schleife"]:
         eintrag["naht"] = pruefe_naht(x)
     return eintrag

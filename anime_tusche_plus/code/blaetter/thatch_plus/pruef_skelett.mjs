@@ -33,6 +33,18 @@ for (const stiefel of ['hoch', 'kurz']) {
     if (stiefel === 'hoch' && g === 'standard') console.log(`${p}: Ellbogen R ${w.unterarm_R.p.map((v) => v.toFixed(0))} L ${w.unterarm_L.p.map((v) => v.toFixed(0))} · Hand R ${w.hand_R.p.map((v) => v.toFixed(0))} (${w.hand_R.a.toFixed(2)}) L ${w.hand_L.p.map((v) => v.toFixed(0))} (${w.hand_L.a.toFixed(2)})`);
   }
 }
+// Frucht heben in Schritten: Hand bleibt außen, Ellbogen zeigt nicht nach innen, kein Gelenk am Anschlag, kein Sprung zwischen zwei Schritten
+{ const fig = erstelleThatch({ ...STILE[3], _ss: 2 }, {}); let vor = null, zeile = [];
+  for (let k = 0; k <= 1.0001; k += 0.05) {
+    wo = `hebeFrucht ${k.toFixed(2)}`; fig.pose('stehen').gesicht('standard'); fig.hebeFrucht(k); fig.aktualisiere(); const w = fig.punkte(), h = w.hand_R.p, el = w.unterarm_R.p, sch = w.oberarm_R.p;
+    if (h[0] > -150) melde(`${wo}: Hand R zu nah an der Körpermitte (${h[0].toFixed(0)})`);
+    if (el[0] - sch[0] > 45) melde(`${wo}: Ellbogen R zeigt nach innen (${(el[0] - sch[0]).toFixed(0)})`);
+    if (w.hand_L.p[0] < 60) melde(`${wo}: Hand L nicht auf ihrer Seite`);
+    if (vor && Math.hypot(h[0] - vor[0], h[1] - vor[1]) > 90) melde(`${wo}: Hand R springt (${Math.hypot(h[0] - vor[0], h[1] - vor[1]).toFixed(0)} px in einem Schritt)`); vor = [...h];
+    for (const n in fig.knochen) { const gr = GRENZEN[n.split('_')[0]]; if (gr && Math.abs(fig.knochen[n].rotation.z) > gr - 1e-6) melde(`${wo}: ${n} am Anschlag (${fig.knochen[n].rotation.z.toFixed(2)})`); }
+    if (Math.round(k * 20) % 5 === 0) zeile.push(`k ${k.toFixed(2)}: Hand ${h.map((v) => v.toFixed(0))} Ellbogen ${el.map((v) => v.toFixed(0))}`);
+  }
+  console.log('hebeFrucht · ' + zeile.join(' · ')); }
 fs.rmSync(tmp, { recursive: true, force: true });
 for (const [t, n] of fehler) console.log('FEHLER', t, `(${n}x)`); console.log(fehler.size ? `${fehler.size} Fehlerarten` : 'OK: Skelett, Gelenkgrenzen, Füße und Formen in Ordnung');
 process.exitCode = fehler.size ? 1 : 0;

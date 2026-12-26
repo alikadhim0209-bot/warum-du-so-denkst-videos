@@ -1,7 +1,8 @@
 // probe.js – Probebilder für Thatch: o=<pose>,<gesicht>,<ganz|kopf|mitte|fuss|hand|neben>[,schluessel:wert …]
 // Mehrere Bilder in einem Lauf: Einträge mit | trennen (Bild n = Eintrag n).
 // Schlüssel: stiefel:hoch|kurz · frucht:1 (Ersatz-Frucht in der rechten Hand, liegt hinter der Figur wie im Film mit halten()) · fass:1 (fig.trageFass())
-//            fv:<zahl> fq:<zahl> fw:<zahl> (Frucht: Versatz längs / quer in Figur-Pixeln, Zusatzwinkel; Standard 34 / 0 / π)
+//            fv:<zahl> fq:<zahl> fw:<zahl> (Frucht: Versatz längs / quer in Figur-Pixeln, Zusatzwinkel; Standard 98 / 0 / π)
+//            heb:0…1 (fig.hebeFrucht(k) nach der Pose)
 //            handL / handR:locker|offen|faust|halten · armL / armR:hinter|vor|ganz_hinten · lid, mund, dreh, wind, windY, blickX, blickY
 // Ansicht neben = Thatch links, Ace rechts (Größenvergleich, beide Maßstab 1).
 import * as THREE from 'three';
@@ -30,16 +31,16 @@ window.zeichneBild = async (n) => {
   while (sz.children.length) sz.remove(sz.children[0]); while (szH.children.length) szH.remove(szH.children[0]);
   sz.add(fig.wurzel); fig.wurzel.position.x = xt; schT.position.x = xt;
   Object.assign(Z, { lid: 1, mundAuf: 0, dreh: 0, wind: 0, windY: 0, blick: [0, 0], fass: 0 }); fig.pose(pose).gesicht(ges);
-  if (P.fass) fig.trageFass();
+  if (P.fass) fig.trageFass(); if (P.heb) fig.hebeFrucht(+P.heb);
   for (const [k, v] of Object.entries(P)) {
-    if (['stiefel', 'frucht', 'fass', 'fv', 'fq', 'fw'].includes(k)) continue;
+    if (['stiefel', 'frucht', 'fass', 'fv', 'fq', 'fw', 'heb'].includes(k)) continue;
     if (k === 'lid') fig.lider(+v); else if (k === 'mund') fig.mund(+v); else if (k === 'handL') Z.hand.L = v; else if (k === 'handR') Z.hand.R = v;
     else if (k === 'armL') Z.arm.L = v; else if (k === 'armR') Z.arm.R = v; else if (k === 'blickX') Z.blick = [+v, Z.blick[1]]; else if (k === 'blickY') Z.blick = [Z.blick[0], +v]; else Z[k] = +v;
   }
   fig.aktualisiere();
   const W = fig.punkte(), hr = W.hand_R, zw = ([u, v]) => [xt + u * SK, BODEN + v * SK];
-  if (P.frucht) {                                                        // wie motor/bewegung_plus.js fertig(): Griff 38 × f hinter dem Handgelenk, versatz [0, 34], winkel π
-    const c = Math.cos(hr.a), s = Math.sin(hr.a), q = +(P.fq ?? 0), l = -(38 * 1.124) - +(P.fv ?? 34), p = zw([hr.p[0] + q * c - l * s, hr.p[1] + q * s + l * c]);
+  if (P.frucht) {                                                        // wie motor/bewegung_plus.js fertig(): Griff 38 × f hinter dem Handgelenk, versatz [0, 98], winkel π
+    const c = Math.cos(hr.a), s = Math.sin(hr.a), q = +(P.fq ?? 0), l = -(38 * 1.124) - +(P.fv ?? 98), p = zw([hr.p[0] + q * c - l * s, hr.p[1] + q * s + l * c]);
     halter.position.set(p[0], p[1], 0); halter.rotation.z = hr.a + +(P.fw ?? Math.PI); szH.add(halter);
   }
   ace.wurzel.visible = false; schA.visible = neben;

@@ -1,7 +1,7 @@
 // _ace_faeden.js – Prüfstand für szenen/hilf_ace_faeden.js (nur mit  o=test:ace_faeden;ohneut:1 ). Gehört nicht zum Film.
 // Aufruf:  node render/render.mjs film/aceleben01 --bild N --param "o=test:ace_faeden;ohneut:1" --aus ausgabe/aceleben01/faeden/<name>.png
 // Je Satz ein Baustein. Zeiten laufen ab dem Satzanfang (u = t − satz(n).start). Bild N = Sekunde × 30.
-//   Satz 1      Startbild A01 (u = t). Ab 2,4 s hebt der mittlere Mann den Krug.
+//   Satz 1      Startbild A01 (u = t). Ab 2,4 s hebt der mittlere Mann den Krug.  ;kr:<0…1> = Krug fest auf dieser Stufe · ;mess:1 = Plätze und Krug-Bewegung messen (Ausdruck)
 //   Satz 2–3    Klippe, Ace allein (A02): Fäuste ballen sich, ab 3 s Punch-in auf die Faust
 //   Satz 4      Klippe, Ace + Garp sitzen (B02)
 //   Satz 5      Klippe, Ace + Ruffy (C05).  ;rs:1 = Ruffy sitzt
@@ -16,7 +16,7 @@ import { erstelleSabo } from '/flach2d/figur_sabo_plus.js';
 import { baue as baueCorvo } from '../orte/corvo_berg.js';
 import { baue as baueGrab } from '../orte/treppe_grab.js';
 import { satz, wort, weich, anteil, klemme } from '../motor/zeit.js';
-import { ruhe, gefuehl, fertig, kopfPunkt, schauZu, mitGewicht } from '../motor/bewegung_plus.js';
+import { ruhe, gefuehl, fertig, kopfPunkt, schauZu, mitGewicht, masse, pruefeGrenzen } from '../motor/bewegung_plus.js';
 import { legeOrt, figur, kamera } from './hilf_plus.js';
 import { startbildAce, ladeGasse, loopU, WELT0, klippeAce, handAufsichtAce, erinnerungsBild } from './hilf_ace_faeden.js';
 
@@ -24,7 +24,17 @@ export const szenen = [
   { id: 'af_start', von: 1, bis: 1, ut: 'aus',
     async baue(b) {
       const sb = startbildAce(b, { baueOrt: await ladeGasse(), ortOpt: { teil: 'gasse', zeit: 'abend', katzeFlieht: WELT0 + 3.6, kistenStoss: WELT0 + 3.6 } });
-      return { zeichne(t) { const u = loopU(t, 'anfang'); sb.zeichne(u, { krug: weich(u, 2.4, 3.2) }); } };
+      if (b.o.mess) {                                                             // ;mess:1 = Plätze und Krug-Bewegung in 51 Stufen messen (Gelenkgrenzen, größter Sprung des Ellbogens)
+        const m2 = sb.maenner[1], X = ['L', 'R'].find((x) => m2.punkte()['oberarm_' + x].p[0] < m2.punkte().becken.p[0]) ?? 'R', M = masse(m2), aus = new Set(); let vor = null, sprung = 0, weit = 0;
+        for (let i = 0; i <= 50; i++) {
+          sb.stelle(0, { krug: i / 50 }); for (const n of pruefeGrenzen(m2)) aus.add(n + '@' + (i / 50).toFixed(2)); sb.fertig();
+          const W = m2.punkte(), e = W['unterarm_' + X].p, hd = W['hand_' + X].p; if (vor) { sprung = Math.max(sprung, Math.hypot(e[0] - vor[0][0], e[1] - vor[0][1])); weit = Math.max(weit, Math.hypot(hd[0] - vor[1][0], hd[1] - vor[1][1])); } vor = [[...e], [...hd]];
+          if (i % 5 === 0) console.log('MESS krug ' + (i / 50).toFixed(2) + ' hand ' + hd.map((v) => Math.round(v)) + ' ellbogen ' + e.map((v) => Math.round(v)) + ' unterarm ' + m2.knochen['unterarm_' + X].rotation.z.toFixed(2) + ' oberarm ' + m2.knochen['oberarm_' + X].rotation.z.toFixed(2));
+        }
+        console.log('MESS plaetze ' + JSON.stringify(sb.plaetze) + ' kam ' + JSON.stringify(sb.kam) + ' arm ' + X + ' OA ' + M.OA + ' UA ' + M.UA + ' kopfH ' + M.kopfH + ' f ' + M.f.toFixed(3) + ' schulter ' + JSON.stringify(M.schulter) + ' brust ' + m2.punkte().brust.p.map((v) => Math.round(v)));
+        console.log('MESS krug: Gelenke über der Grenze: ' + (aus.size ? [...aus].join(' ') : 'keine') + ' · größter Schritt Ellbogen ' + sprung.toFixed(1) + ' · größter Schritt Hand ' + weit.toFixed(1) + ' (Figur-Pixel je 0,02)');
+      }
+      return { zeichne(t) { const u = loopU(t, 'anfang'); sb.zeichne(u, { krug: b.o.kr != null ? Number(b.o.kr) : weich(u, 2.4, 3.2) }); } };
     } },
   { id: 'af_klippe_ace', von: 2, bis: 3, ut: 'aus',
     baue(b) {

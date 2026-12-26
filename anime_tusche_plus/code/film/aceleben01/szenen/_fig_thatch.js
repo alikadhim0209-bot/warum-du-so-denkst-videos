@@ -1,7 +1,7 @@
 // _fig_thatch.js – Bewegungstest für Thatch (flach2d/figur_thatch_plus.js) im Film-Motor. Nur mit  o=test:fig_thatch;ohneut:1 .
 // Aufruf:  node render/render.mjs film/aceleben01 --bild 30 --param "o=test:fig_thatch;ohneut:1;a:<ansicht>" --aus …
 // Ansichten (a:):  ruhe (neben Ace) · sprechen (kleine Geste zur Seite von Ace, Bild 30 bis 80) · gehen (Bild 20, 32, 44 = drei Bilder eines Schritts)
-//                  sitzen (Kiste, Hände auf den Knien) · krug (sitzt, Krug in der rechten Hand, E04) · frucht (stehen → frucht_hoch, Bild 15, 28, 60)
+//                  sitzen (Kiste, Hände auf den Knien) · krug (sitzt, Krug in der rechten Hand, E04) · frucht (fig.hebeFrucht: Arm hängt → Frucht neben dem Kopf, Bild 15, 24, 32, 60; fester Stand mit ;k:0…1)
 //                  frucht_nah (dasselbe, Kamera nah an Hand und Kopf) · fass (geht mit dem Fass, Bild 20, 32, 44, F01) · fass_steh (steht mit dem Fass)
 // Heller Boden mit Strichen alle 100 px (Fußrutschen sieht man sofort). Alle Zeiten zählen ab satz(1).start. Bild = Sekunde × 30.
 // Die dunkle Frucht gibt es noch nicht als eigenes Ding (flach2d/dinge_ace_plus.js fehlte beim Bau) → hier steht die lila Teufelsfrucht als Ersatz.
@@ -9,9 +9,9 @@ import * as THREE from 'three';
 import { erstelleThatch, FILM_MASSSTAB, SK } from '/flach2d/figur_thatch_plus.js';
 import { erstelleAce } from '/flach2d/figur_ace_plus.js';
 import { erstelleTeufelsfrucht, erstelleBierkrug } from '/flach2d/dinge_plus.js';
-import { satz } from '../motor/zeit.js';
+import { satz, weich } from '../motor/zeit.js';
 import { flaeche } from '../motor/effekte2d.js';
-import { ruhe, gehen, sitzen, gefuehl, blinzeln, sprechen, schauZu, armZu, posenFolge, halten, fertig, kopfPunkt, sitzHoehe } from '../motor/bewegung_plus.js';
+import { ruhe, gehen, sitzen, gefuehl, blinzeln, sprechen, schauZu, armZu, halten, fertig, kopfPunkt, sitzHoehe } from '../motor/bewegung_plus.js';
 import { gruppe, figur, kamera, sitzKiste } from './hilf_plus.js';
 import { ding } from './hilf_faeden.js';
 
@@ -37,7 +37,7 @@ export const szenen = [
       const kiste = sitzt ? sitzKiste(b, { x: 540, boden: BO, breite: 420, hoehe: sitzHoehe(thatch), ebene: 55 }) : null;
       const ace = mitAce ? figur(b, erstelleAce, { x: 740, y: BO, massstab: MS, ebene: 58, name: 'ace' }) : null;
       const frucht = mitFrucht ? ding(b, erstelleTeufelsfrucht, { massstab: 0.62 * SK * MT, ebene: 61 }) : null;   // rund 195 Figur-Pixel breit, liegt hinter der Hand
-      const krug = a === 'krug' ? ding(b, erstelleBierkrug, { massstab: 0.42 * MT, ebene: 61 }) : null;             // Griff des Krugs in der Faust
+      const krug = a === 'krug' ? ding(b, erstelleBierkrug, { massstab: 0.7 * MT, ebene: 61 }) : null;             // Griff des Krugs in der Faust
       const wort = (w, s, e) => ({ w, s: t0 + s, e: t0 + e });
       const REDE = [wort('Komm', 0.9, 1.15), wort('iss', 1.2, 1.45), wort('mit', 1.5, 1.8), wort('uns', 1.85, 2.3), wort('Ace', 2.45, 2.9)];
       return {
@@ -49,14 +49,13 @@ export const szenen = [
           } else if (a === 'gehen') { gehen(thatch, t, { x0: 150, x1: 900, t0: t0 + 0.2, t1: t0 + 3.4, y: BO, seed: 5 }); gefuehl(thatch, 'froh'); Z.wind = -0.4; }
           else if (sitzt) {
             ruhe(thatch, t, { seed: 5, x: 540, y: kiste.fussY }); sitzen(thatch, kiste.sitzY, 1); gefuehl(thatch, 'froh'); blinzeln(thatch, t, 5);
-            if (krug) {                                                   // E04: Krug in der rechten Hand (Bild links), Ellbogen außen, Hand auf Brusthöhe neben dem Körper
-              const s = thatch.punkte().oberarm_R.p; armZu(thatch, 'R', [s[0] - 150, s[1] - 170 + 8 * Math.sin((t - t0) * 1.7)], null, 1, { knick: -1 });
+            if (krug) {                                                   // E04: Krug in der rechten Hand (Bild links), Ellbogen unten außen, Faust auf Schulterhöhe neben dem Körper
+              const s = thatch.punkte().oberarm_R.p; armZu(thatch, 'R', [s[0] - 215, s[1] - 40 + 8 * Math.sin((t - t0) * 1.7)]);
               Z.arm.R = 'vor'; halten(thatch, 'R', krug.halter, { winkel: -thatch.punkte().hand_R.a - 0.06 });
             }
           } else if (mitFrucht) {
             ruhe(thatch, t, { seed: 5, x: 540, y: BO, staerke: 0.5 });
-            posenFolge(thatch, t, [{ t: t0 + 0.3, pose: 'stehen', halte: 0.1 }, { t: t0 + 1.5, pose: 'frucht_hoch', halte: 9 }]);
-            gefuehl(thatch, t > t0 + 1.2 ? 'lachen' : 'froh'); Z.hand.R = 'halten'; Z.arm.R = 'vor';
+            gefuehl(thatch, t > t0 + 1.2 ? 'lachen' : 'froh'); thatch.hebeFrucht(b.o.k != null ? +b.o.k : weich(t, t0 + 0.3, t0 + 1.5)); Z.hand.R = 'halten';
             halten(thatch, 'R', frucht.halter, { faust: false, versatz: [0, 98], winkel: -thatch.punkte().hand_R.a - 0.1 });   // Frucht bleibt aufrecht, die Hand greift von unten
           } else if (a === 'fass') { gehen(thatch, t, { x0: 150, x1: 900, t0: t0 + 0.2, t1: t0 + 3.4, y: BO, seed: 5 }); thatch.trageFass(); gefuehl(thatch, 'froh'); }
           else { ruhe(thatch, t, { seed: 5, x: 540, y: BO }); thatch.trageFass(); gefuehl(thatch, 'froh'); blinzeln(thatch, t, 5); }

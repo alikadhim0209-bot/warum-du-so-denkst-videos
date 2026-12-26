@@ -1,0 +1,206 @@
+{
+ "film": "aceleben01",
+ "quelle": "BAUPLAN.md, Abschnitt 5 (Szenen). Geschrieben von werkzeug/mische_ton.py.",
+ "szenen": [
+  {
+   "szene": "A01",
+   "von_satz": 1,
+   "bis_satz": 5
+  },
+  {
+   "szene": "A02",
+   "von_satz": 6,
+   "bis_satz": 9
+  },
+  {
+   "szene": "A03",
+   "von_satz": 10,
+   "bis_satz": 12
+  },
+  {
+   "szene": "B01",
+   "von_satz": 13,
+   "bis_satz": 14
+  },
+  {
+   "szene": "B02",
+   "von_satz": 15,
+   "bis_satz": 17
+  },
+  {
+   "szene": "B03",
+   "von_satz": 18,
+   "bis_satz": 19
+  },
+  {
+   "szene": "B04",
+   "von_satz": 20,
+   "bis_satz": 23
+  },
+  {
+   "szene": "B05",
+   "von_satz": 24,
+   "bis_satz": 28
+  },
+  {
+   "szene": "C01",
+   "von_satz": 29,
+   "bis_satz": 31
+  },
+  {
+   "szene": "C02",
+   "von_satz": 32,
+   "bis_satz": 32
+  },
+  {
+   "szene": "C03",
+   "von_satz": 33,
+   "bis_satz": 35
+  },
+  {
+   "szene": "C04",
+   "von_satz": 36,
+   "bis_satz": 38
+  },
+  {
+   "szene": "C05",
+   "von_satz": 39,
+   "bis_satz": 42
+  },
+  {
+   "szene": "C06",
+   "von_satz": 43,
+   "bis_satz": 44
+  },
+  {
+   "szene": "D01",
+   "von_satz": 45,
+   "bis_satz": 48
+  },
+  {
+   "szene": "D02",
+   "von_satz": 49,
+   "bis_satz": 52
+  },
+  {
+   "szene": "D03",
+   "von_satz": 53,
+   "bis_satz": 54
+  },
+  {
+   "szene": "D04",
+   "von_satz": 55,
+   "bis_satz": 59
+  },
+  {
+   "szene": "E01",
+   "von_satz": 60,
+   "bis_satz": 64
+  },
+  {
+   "szene": "E02",
+   "von_satz": 65,
+   "bis_satz": 66
+  },
+  {
+   "szene": "E03",
+   "von_satz": 67,
+   "bis_satz": 69
+  },
+  {
+   "szene": "E04",
+   "von_satz": 70,
+   "bis_satz": 75
+  },
+  {
+   "szene": "F01",
+   "von_satz": 76,
+   "bis_satz": 77
+  },
+  {
+   "szene": "F02",
+   "von_satz": 78,
+   "bis_satz": 80
+  },
+  {
+   "szene": "F03",
+   "von_satz": 81,
+   "bis_satz": 85
+  },
+  {
+   "szene": "F04",
+   "von_satz": 86,
+   "bis_satz": 88
+  },
+  {
+   "szene": "G01",
+   "von_satz": 89,
+   "bis_satz": 89
+  },
+  {
+   "szene": "G02",
+   "von_satz": 90,
+   "bis_satz": 95
+  },
+  {
+   "szene": "G03",
+   "von_satz": 96,
+   "bis_satz": 101
+  },
+  {
+   "szene": "H01",
+   "von_satz": 102,
+   "bis_satz": 106
+  },
+  {
+   "szene": "H02",
+   "von_satz": 107,
+   "bis_satz": 109
+  },
+  {
+   "szene": "H03",
+   "von_satz": 110,
+   "bis_satz": 113
+  },
+  {
+   "szene": "H04",
+   "von_satz": 114,
+   "bis_satz": 116
+  },
+  {
+   "szene": "I01",
+   "von_satz": 117,
+   "bis_satz": 119
+  },
+  {
+   "szene": "I02",
+   "von_satz": 120,
+   "bis_satz": 122
+  },
+  {
+   "szene": "I03",
+   "von_satz": 123,
+   "bis_satz": 127
+  },
+  {
+   "szene": "I04",
+   "von_satz": 128,
+   "bis_satz": 130
+  },
+  {
+   "szene": "I05",
+   "von_satz": 131,
+   "bis_satz": 131
+  },
+  {
+   "szene": "I06",
+   "von_satz": 132,
+   "bis_satz": 132
+  },
+  {
+   "szene": "I07",
+   "von_satz": 133,
+   "bis_satz": 133
+  }
+ ]
+}

@@ -42,7 +42,7 @@ export const ANSICHTEN = {
   tag_rechts: { opt: TAG, figs: [], cam: { x: 1500, y: 960, zoom: 0.8 } },
   tag_dampf: { opt: { zeit: 'tag', dampf: 1 }, figs: D03, cam: { x: 560, y: 960, zoom: 0.85 } },
   // ---- D04: Abend
-  abend_d04: { opt: ABEND, figs: D04, cam: { x: 800, y: 900, zoom: 0.72 } },
+  abend_d04: { opt: ABEND, figs: D04, cam: { x: 690, y: 1040, zoom: 0.66 } },
   abend_wb: { opt: ABEND, figs: [['wb', 'whitebeard', 'steht', 'ernst']], cam: { x: 1220, y: 1040, zoom: 0.95 } },
   abend_hand: { opt: ABEND, figs: HAND, cam: { x: 900, y: 900, zoom: 0.85 } },
   abend_leer: { opt: ABEND, figs: [], cam: { x: 540, y: 960, zoom: 1 } },

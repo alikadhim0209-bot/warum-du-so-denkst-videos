@@ -6,9 +6,15 @@
 //   schacht          – Schacht / Fahrstuhlschacht ins Meer: runder Schacht mit Rohren, Seilen, Wasser unten, Fledermäuse. Anker: plattform, schacht_mitte, mitte
 //   tor_gerechtigkeit– Tor der Gerechtigkeit (Riesentor mit Brücke), Meer, Nebel. opt.torAuf. Anker: tor, bruecke, mitte
 // Bewegt: Suchlichter, Fackeln, Nebel, Wassertropfen, Wellen, Ketten schwingen, Gefangene, Wache, Fledermäuse, Dampf.
+// Zusatz für aceleben01 (H01), nur teil 'zelle'. Ohne diese Optionen bleibt das Bild wie bisher:
+//   opt.gefangener: false   ohne den gemalten Gefangenen bei x = 1050 (die Zelle gehört Ace und Jinbe allein; dort ist dann Platz für Garp vor dem Zellengitter).
+//   opt.staub: true         Staubkörner schweben im Lichtstrahl aus dem Fenster (Ebene 41).
+//   Neue Anker der Zelle (immer da): fenster [700, 1390] (Mitte des Gitterfensters), licht [630, 400] (Mitte des Lichtflecks am Boden),
+//     fackel_l [200, 978], fackel_r [1300, 978] (Flammen), zellengitter [1400, 400] (= gitter: das große Gitter rechts, die Zelle reicht von x 0 bis 1400).
 import { Ort, himmel, wellen, rauch, treiben, berge, huegel, sterne, dunkler, heller, mische, R, zufall, stein, fass, kiste } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
 import { fackel, suchlicht, nebel, fledermaeuse, maennchen, wasserfall, mod } from './o3_helfer.js';
+import { staubImLicht } from './ace_zusatz.js';
 
 const zahlen = (v, d = null) => (typeof v === 'string' ? v.split(',').map(Number) : (v ?? d));
 
@@ -103,10 +109,11 @@ export function baue(b, opt = {}) {
     p.rechteck(100, 440, 520, 90, 0x7a5a3c, { kontur: 4.5, schatten: 6 }); p.rechteck(110, 400, 20, 40, EISEN, { kontur: 3 }); p.rechteck(590, 400, 20, 40, EISEN, { kontur: 3 }); p.rechteck(130, 530, 480, 40, 0xa8a090, { kontur: 3.5 });
     p.rechteck(900, 400, 90, 100, 0x6a6a74, { kontur: 4 }); p.teil([[890, 500], [1000, 500], [990, 520], [900, 520]], 0x4a4a54, { kontur: 3 });
     kette(sp, 300, 1500, 9, 0.7); kette(sp, 1000, 1500, 7, 2); tropfen(sp, 700, 1500, 410, 0.2); tropfen(sp, 1100, 1500, 410, 0.55);
-    gefangener(sp, 1050, 420, 1.1, 0xd8a85a);
+    if (opt.gefangener !== false) gefangener(sp, 1050, 420, 1.1, 0xd8a85a);
+    if (opt.staub) staubImLicht(ort, ort.schicht(41, 1), { kegel: [[560, 1500], [840, 1500], [900, 400], [360, 400]], farbe: mische(PAL.l, 0xffffff, 0.5), n: 28 });
     const sg2 = ort.schicht(36, 1); gitter(sg2.maler({ kontur: 5 }), 1400, 400, 1300, 1500, 5, 56);
     for (const x of [200, 1300]) fackel(ort, ort.schicht(38, 1), x, 800, 160, {});
-    Object.assign(anker, { zelle_mitte: [700, 400], pritsche: [360, 530], gitter: [1400, 400], mitte: [700, 400] });
+    Object.assign(anker, { zelle_mitte: [700, 400], pritsche: [360, 530], gitter: [1400, 400], mitte: [700, 400], fenster: [700, 1390], licht: [630, 400], fackel_l: [200, 978], fackel_r: [1300, 978], zellengitter: [1400, 400] });
   } else {                                                                                                                  // schacht
     const s0 = ort.schicht(0, 0.1), m0 = s0.maler({ kontur: 0 }); m0.rechteck(X0 - 200, -600, X1 - X0 + 400, 3600, PAL.g);
     const sw = ort.schicht(14, 0.7), w = sw.maler({ kontur: 5 });

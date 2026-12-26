@@ -16,36 +16,40 @@
 //   zeit      'tag' (Standard) | 'abend' (Laternen an) | 'nacht' (Sterne, Mond, Lichtinseln) | 'morgen' (blass, kühl). Alle vier gehen in allen Ansichten.
 //   nacht     [t0, t1]: in diesem Zeitfenster gilt Nacht, davor und danach `zeit`. Weicher Wechsel (0,4 s). Zeit = die Zeit, die ort.zeichne(t) bekommt.
 //   feuer     true: Feuerschale brennt bei `feuer`, rechts daneben steht die zweite Sitzkiste. false (Standard): keine Schale. Nur 'deck'.
-//   tisch     true/false: Fass als Tisch bei `tisch`. Standard: da, wenn kein Feuer brennt. Nur 'deck'.
-//   halbmast  true: Flagge hängt tief am Mast (y 1700), das Segel ist hochgebunden und schlaff, die kleine Crew steht still. Nur 'deck'.
+//   tisch     true/false: Fass als Tisch bei `tisch`. Standard: da, wenn kein Feuer brennt. Nur 'deck'. Mit feuer UND tisch: true steht das Fass vor der rechten Sitzkiste.
+//   halbmast  true: Flagge hängt tief am Mast (y 1700), beide Segel sind hochgebunden und schlaff (das Zeichen ist dann nicht zu sehen), die kleine Crew steht still. Nur 'deck'.
 //   nebel     0 … 1: Nebelbänder ziehen über das Deck ('deck', 'wand', 'bordwand').
 //   striche   Zahl oder [t0, t1, n0, n1]: Strichliste (Kreide) an der Wand des Aufbaus. Mit Zeitfenster wächst sie von n0 auf n1 (höchstens 125). Nur 'deck'.
 //   sitzH     Höhe der Sitzfläche über dem Deck in Pixeln (Standard 250). Regel: sitzH = 560 × Szenen-Maßstab von Ace (0,45 → 252). Der ganze Sitz wächst mit.
 //   sitz      false: ohne Whitebeards Sitz.
 //   zeichen   'klein' (Standard, 120 breit) | 'gross' (190 breit): Markenzeichen auf der Kiste.
-//   leute     true (Standard) | false: kleine Crew im Hintergrund (Deckschrubber, Ausguck, zwei am Bug, einer auf dem Dach des Aufbaus).
+//   leute     true (Standard) | false: kleine Crew, nur an hohen Plätzen (Ausguck im Krähennest, einer auf dem Dach des Aufbaus, zwei auf den Rahen).
 //
 // BODEN: 'deck', 'segel', 'wand': boden = 400 (Planken, Figuren auf 400 ± 60). 'bordwand': boden = 760 (Standhöhe hinter der Reling).
+// WICHTIG: Figuren (Ebene 50–71) liegen immer VOR allen Dingen des Decks (bis Ebene 44). Wer hinter Kiste, Feuer oder Sitz stehen soll, steht daneben.
+//   Nur in 'bordwand' liegt die Bordwand (Ebene 72) vor den Figuren.
 //
 // ANKER 'deck' (Weltpunkte [x, y]):
 //   mitte [540,400] · tuer [−980,400] (dunkler Eingang, 400 breit, bis y 1320 hoch) · strichliste [−470,1060] (Feld 490 × 370)
-//   liege [300,400] (Planken x −100 … 750 sind frei) · reling_steh [300,430] · wb_steh [240,410] · netz_zug [360,430] · kran [620,1150] (Spitze des Kranbalkens)
+//   liege [300,400] (Mitte; Planken x −100 … 750 sind frei) · liege_fuss [−90,400] (Standort für liegen(fig, 1, { richtung: 1 }): Füße bei x ≈ −40, Hut endet bei x ≈ 730) · reling_steh [300,430] · wb_steh [240,410] · netz_zug [360,430] · kran [620,1150] (Spitze des Kranbalkens)
 //   kiste [860,400] · kiste_oben [860,620] · zeichen [860,505] · marco_steh [970,400] · mast [1080,470] · laterne [1180,1245] (Mitte der Laterne am Mast)
-//   am_feuer_l [1200,385] + am_feuer_l_oben [1200,610] · feuer [1380,400] · am_feuer_r [1560,385] + am_feuer_r_oben [1560,610] (nur mit feuer)
+//   am_feuer_l [1200,385] + am_feuer_l_oben [1200,590] · feuer [1380,400] · am_feuer_r [1560,385] + am_feuer_r_oben [1560,590] (nur mit feuer)
 //   ueber_bord [1560,660] · tisch [1640,400] + tisch_oben [1640,640] · crew_l [1250,450] · crew_r [1720,450] · fass_weg_a [−300,460] · fass_weg_b [1300,460]
-//   vor_sitz [1800,400] · sitz [2150,400] (Whitebeards Fußpunkt) · sitz_oben [2150, 400 + sitzH] · lehne_oben · armlehne_l / armlehne_r (Oberseite)
-//   bug [2620,520] · reling [540,660] · horizont [540,960] · flagge [930,2585] (halbmast: [930,1700])
-// ANKER 'segel': vor_segel [540,400] · zeichen_segel [540,1500] (Zeichen 900 breit) · mast [540,470] · reling [540,660] · horizont [540,960]
-// ANKER 'wand':  schattenwand [540,980] · laterne [900,1555] · roll_start [250,400] · roll_ende [900,400] · reling_ecke [1300,660] · wand_kante [1150,470]
-// ANKER 'bordwand': reling_steh [540,760] · reling_kante [540,1010] · absprung [980,1010] · wasser [1100,300] · kran [200,1500] · horizont [540,1010] · luke [380,450]
+//   vor_sitz [1790,400] (links neben der Armlehne; rechnet sich aus sitzH: 2230 − 730 × sitzH/560 − 114) · sitz [2230,400] (Whitebeards Fußpunkt)
+//   sitz_oben [2230, 400 + sitzH] · lehne_oben [2230,1291] · armlehne_l [1978,851] / armlehne_r [2482,851] (Mitte der Oberseite; Werte für sitzH 250)
+//   bug [2700,520] · reling [540,660] · horizont [540,960] · flagge [930,2585] (halbmast: [930,1700])
+// ANKER 'segel': vor_segel [540,400] · zeichen_segel [540,1720] (Zeichen 900 breit, y 1292 … 2148; Ace mit Hut reicht bis y 1255) · mast [540,470] · reling [540,660] · horizont [540,960] · flagge [340,2775]
+// ANKER 'wand':  schattenwand [540,980] (Mitte des Lichtkreises liegt bei [550,1000], Halbmesser 560 × 600) · laterne [900,1581] · roll_start [250,400] · roll_ende [900,400] · reling_ecke [1300,660] · wand_kante [1150,470]
+// ANKER 'bordwand': reling_steh [540,760] · reling_kante [540,1010] · absprung [980,1010] · wasser [1100,300] · kran [200,1500] · horizont [540,1010] · luke [380,450] (Speigatt, Wasser läuft heraus) · laterne [−66,1378]
 //
 // MEHR (ort.<name>): teil, ton, zeit, nachtK(t) (0 … 1), laterneWinkel(t) (Bogenmaß, Laterne am Mast bzw. an der Wand), lichtMitte(t) (nur 'wand': Mitte des Lichtkreises),
 //   sitz { x, h, halb, lehne, armlehne, armInnen, armAussen } (Maße des Sitzes in Pixeln), sitzkisten { breite, hoehe, tiefe }.
 //
 // EBENEN 'deck' (Parallaxe): 0/1 Himmel, Sonne oder Mond (0,1) · 3/4 Wolken (0,14) · 8/9 Meer, Horizont, zwei ferne Schiffe (0,25) · 10 Möwen (0,25)
-//   20 Walkopf, Vormast, Wanten (1) · 22 Reling hinten, Kranbalken, Gischt (1) · 24 Hauptmast, Segel, Flagge, Laternen (1) · 26 Aufbau, Tür, Strichliste (1)
-//   30 Planken, Luke (1) · 32 Kiste mit Markenzeichen, Sitzkisten, Feuerschale, Fass-Tisch, Fässer, Taurollen (1) · 36 kleine Crew (1)
-//   44 Whitebeards Sitz, ganz (1) · Figuren 50–71 · 84 Vordergrund, nur y < 240 (1,1) · 85 Nebel (1,05) · 86/87 Nachtschleier mit Lichtinseln · 88 Lichtschein (1)
+//   20 Walkopf, Vormast mit Vorsegel, Wanten (1) · 22 Reling hinten, Kranbalken, Gischt (1) · 24 Hauptmast, Segel, Flagge, Ausguck, Laterne am Mast (1)
+//   25 Mann auf dem Dach · 26 Aufbau, Tür, Fenster, Strichliste, Laterne an der Tür (1) · 30 Planken, Luke (1)
+//   32 Kiste mit Markenzeichen, Sitzkisten, Feuerschale, Fass-Tisch, Fässer, Taurollen (1) · 36 zwei Männer auf den Rahen (1)
+//   44 Whitebeards Sitz, ganz, mit zwei Laternen an Pfosten (1) · Figuren 50–71 · 84 Vordergrund, nur y < 240 (1,1) · 85 Nebel (1,05) · 86/87 Nachtschleier mit Lichtinseln · 88 Lichtschein (1)
 //   Abweichung vom Steckbrief: Die Armlehnen liegen NICHT auf Ebene 72, sondern mit dem ganzen Sitz auf 44. Whitebeards Mantel hängt über die Lehnen.
 // EBENEN 'segel': 0/3/8 wie oben · 20 Mast, Wanten, Flagge · 22 Reling · 24 Segel mit Zeichen und Rahe (vor dem Mast, sonst läge der Mast auf dem Zeichen) · 30 Deckstreifen · 84 Taue vorn
 // EBENEN 'wand': 0/3/8 Nachthimmel und Meer rechts · 22 Ecke der Reling, Tau · 26 Bretterwand mit Lichtkreis · 27 FREI für die Schatten der Szene · 30 Planken · 32 Laterne, Taurolle · 85 Nebel · 86/87 Nachtschleier
@@ -53,7 +57,13 @@
 //   73 Wasser am Rumpf · 76–80 frei für das Boot · 82 Wellenband und Gischt (1,05) · 84 vordere Welle, nur y < 240 (1,1) · 85 Nebel
 //
 // BEWEGT 'deck': Schiff schaukelt (Himmel, Wolken, Meer heben und neigen sich hinter der Reling) · Segel bläht sich · Flagge flattert · Wanten und Taue schwingen ·
-//   drei Laternen pendeln · Wellen wogen · Möwen · Wolken ziehen · Sterne funkeln · Feuer flackert, Funken steigen · kleine Crew mit Rolle · Gischt am Bug · Nebel zieht.
+//   vier Laternen pendeln · Wellen wogen · ferne Schiffe wiegen sich · Möwen · Wolken ziehen · Feuer flackert, Funken steigen · kleine Crew mit Rolle ·
+//   Haken am Kranbalken schwingt · Gischt am Bug · Nebel zieht · Lichtschein flackert.
+// BEWEGT 'segel': Segel bläht sich (Zeichen macht mit) · Flagge · Wanten · Taue vorn · Wolken · Möwen · Wellen · Schaukeln.
+// BEWEGT 'wand': Laterne pendelt, Lichtkreis wandert mit · Lichtschein flackert · Nebel · Wellen rechts · Taue · Wolken · Schaukeln.
+// BEWEGT 'bordwand': drei Wellenbänder · Gischt · Wasser aus dem Speigatt · Segel · Wanten · Haken am Kranbalken · Laterne · Wolken · Möwen · Schaukeln.
+// NACHT: Der Nachtton ist nicht eingebacken. Er liegt als Schleier über dem Bild (Ebene 86/87, auch über den Figuren) und hat helle Inseln bei Laternen, Feuer und Sitz.
+//   Feste Nacht (zeit: 'nacht') und Nacht-Fenster (nacht: [t0, t1]) sehen darum gleich aus. In 'segel' gibt es keine Inseln (gleichmäßiger Schleier).
 // Alles hängt nur an t. Zufall nur mit Seed.
 import * as THREE from 'three';
 import { Ort, himmel, wolke, voegel, wellen, fass, kiste, sterne, dunkler, heller, mische, klemme, R, zufall } from './bau_ort.js';
@@ -70,10 +80,10 @@ const KISTE = 0x9a6a3c, SCHABLONE = 0x2c2b33, KREIDE = 0xf1ece0, EISEN = 0x4a4e5
 
 // himmel: fünf Stufen von unten (Horizont) nach oben · licht: Sonne oder Mond [x, y, Halbmesser, Farbe] in der Himmels-Schicht · lampen: wie stark die Laternen leuchten
 const ZEITEN = {
-  tag: { himmel: [0xbfe3f2, 0xabd8ee, 0x97cdea, 0x83c1e5, 0x6fb6e0], meer: 0x3f86a8, glanz: 0xffffff, ton: null, wolke: 0xffffff, ws: 0xc4d8ea, licht: [420, 1300, 70, 0xfffbe6], moewen: 10, lampen: 0, dunst: 0xcfe6f0 },
-  abend: { himmel: [0xf2a25c, 0xea8f68, 0xc97b7c, 0x8f6384, 0x5a4a7a], meer: 0x7a6a8a, glanz: 0xffd9a0, ton: [0xe87a4c, 0.2], wolke: 0xf6c6a4, ws: 0xb98aa0, licht: [420, 1090, 96, 0xffe9b0], moewen: 6, lampen: 0.75, dunst: 0xe8a878 },
-  nacht: { himmel: [0x24345e, 0x1f2d54, 0x1a264a, 0x141e3c, 0x0f1730], meer: 0x16264a, glanz: 0x8fa4d8, ton: null, wolke: 0x34416e, ws: 0x222b52, licht: [420, 1330, 64, 0xf4f1dc], moewen: 0, lampen: 1, dunst: 0x24345e },
-  morgen: { himmel: [0xf3d9c9, 0xe1d4cd, 0xcfcfd1, 0xbcc9d5, 0xa9c4d8], meer: 0x7f9db0, glanz: 0xfff4e6, ton: [0xffe0a8, 0.09], wolke: 0xfff6ee, ws: 0xd9c6c8, licht: [420, 1120, 80, 0xfff3d0], moewen: 5, lampen: 0, dunst: 0xe9dcd4 },
+  tag: { himmel: [0xbfe3f2, 0xabd8ee, 0x97cdea, 0x83c1e5, 0x6fb6e0], meer: 0x3f86a8, glanz: 0xffffff, ton: null, wolke: 0xffffff, ws: 0xc4d8ea, licht: [200, 1300, 70, 0xfffbe6], moewen: 10, lampen: 0, dunst: 0xcfe6f0 },
+  abend: { himmel: [0xf2a25c, 0xea8f68, 0xc97b7c, 0x8f6384, 0x5a4a7a], meer: 0x7a6a8a, glanz: 0xffd9a0, ton: [0xe87a4c, 0.2], wolke: 0xf6c6a4, ws: 0xb98aa0, licht: [200, 1090, 96, 0xffe9b0], moewen: 6, lampen: 0.75, dunst: 0xe8a878 },
+  nacht: { himmel: [0x24345e, 0x1f2d54, 0x1a264a, 0x141e3c, 0x0f1730], meer: 0x16264a, glanz: 0x8fa4d8, ton: null, wolke: 0x34416e, ws: 0x222b52, licht: [170, 1400, 64, 0xf4f1dc], moewen: 0, lampen: 1, dunst: 0x24345e },
+  morgen: { himmel: [0xf3d9c9, 0xe1d4cd, 0xcfcfd1, 0xbcc9d5, 0xa9c4d8], meer: 0x7f9db0, glanz: 0xfff4e6, ton: [0xffe0a8, 0.09], wolke: 0xfff6ee, ws: 0xd9c6c8, licht: [200, 1120, 80, 0xfff3d0], moewen: 5, lampen: 0, dunst: 0xe9dcd4 },
 };
 
 /** Tageszeit lesen. Rückgabe: zeit, Z (Farben), nk(t) = Anteil Nacht 0…1, lichtK(t) = Stärke der Laternen, fenster (Nacht nur im Zeitfenster). */
@@ -313,19 +323,19 @@ function gischt(ort, s, x, y, o = {}) {
   }
 }
 
-/** Nebelbänder (Ebene 85), ziehen langsam. k = Stärke 0…1. */
+/** Nebelbänder (Ebene 85): lange, flache, helle Schwaden, ziehen langsam. k = Stärke 0…1. */
 function nebel(ort, c, k, o = {}) {
   if (!(k > 0)) return;
-  const s = ort.schicht(85, 1.05), bm = blendMat(ort, () => klemme(k)), rz = zufall(77), farbe = mische(c.Z.himmel[0], 0xffffff, c.zeit === 'nacht' ? 0.42 : 0.7);
-  const lauf = ort.breite + 1600;
-  for (let i = 0; i < (o.n ?? 7); i++) {
-    const m = s.maler({ kontur: 0, ohneTon: true }), b = 700 + rz() * 700, h = 60 + rz() * 70, oben = [], unten = [];
-    for (let j = 0; j <= 24; j++) { const u = j / 24, e = Math.sin(Math.PI * u) ** 0.6; oben.push([(u - 0.5) * b, h * 0.5 * e * (0.8 + 0.2 * Math.sin(u * 17 + i))]); unten.push([(u - 0.5) * b, -h * 0.5 * e * (0.8 + 0.2 * Math.cos(u * 13 + i))]); }
-    m.flach([...oben, ...unten.reverse()], farbe, { alpha: 0.36 });
-    m.flach([...oben.map(([x, y]) => [x * 0.7, y * 0.5]), ...unten.map(([x, y]) => [x * 0.7, y * 0.5])], farbe, { alpha: 0.24 });
+  const s = ort.schicht(85, 1.05), bm = blendMat(ort, () => klemme(k)), rz = zufall(77), farbe = mische(c.Z.himmel[0], 0xffffff, c.zeit === 'nacht' ? 0.62 : 0.8);
+  const lauf = ort.breite + 2400;
+  for (let i = 0; i < (o.n ?? 10); i++) {
+    const m = s.maler({ kontur: 0, ohneTon: true }), b = 1300 + rz() * 1100, h = 44 + rz() * 60, oben = [], unten = [];
+    for (let j = 0; j <= 32; j++) { const u = j / 32, e = Math.sin(Math.PI * u) ** 0.8; oben.push([(u - 0.5) * b, h * 0.5 * e * (0.75 + 0.25 * Math.sin(u * 15 + i))]); unten.push([(u - 0.5) * b, -h * 0.5 * e * (0.75 + 0.25 * Math.cos(u * 11 + i))]); }
+    const ru = unten.slice().reverse();
+    for (const [f, al] of [[1, 0.15], [0.74, 0.13], [0.46, 0.12]]) m.flach([...oben.map(([x, y]) => [x * (0.6 + 0.4 * f), y * f]), ...ru.map(([x, y]) => [x * (0.6 + 0.4 * f), y * f])], farbe, { alpha: al });
     bm.maler(m);
     const x0 = rz() * lauf, y = (o.y0 ?? 420) + rz() * ((o.y1 ?? 1050) - (o.y0 ?? 420)), v = 16 + rz() * 22, ph = rz() * 6.28;
-    ort.jeBild((t) => { m.mesh.position.set(ort.x0 - 800 + mod(x0 - v * t, lauf), y + Math.sin(t * 0.5 + ph) * 14, 0); m.mesh.scale.y = 1 + 0.12 * Math.sin(t * 0.7 + ph); });
+    ort.jeBild((t) => { m.mesh.position.set(ort.x0 - 1200 + mod(x0 - v * t, lauf), y + Math.sin(t * 0.5 + ph) * 14, 0); m.mesh.scale.y = 1 + 0.12 * Math.sin(t * 0.7 + ph); });
   }
 }
 
@@ -335,7 +345,7 @@ function striche(ort, s, cx, cy, wert) {
   if (!nMax) return;
   const rz = zufall(20), H = 54, BW = 82, AB = 20, ZH = 78, JZ = 5, x0 = cx - (JZ * BW + (JZ - 1) * AB) / 2, yO = cy + (4 * ZH + H) / 2, bund = [];
   for (let g = 0; g < Math.ceil(nMax / 5); g++) {
-    const m = s.maler({ kontur: 0 }), bx = x0 + (g % JZ) * (BW + AB), by = yO - Math.floor(g / JZ) * ZH - H, k = fest ? Math.min(5, nMax - g * 5) : 5;
+    const m = s.maler({ kontur: 0 }), bx = x0 + (g % JZ) * (BW + AB), by = yO - Math.floor(g / JZ) * ZH - H, k = Math.min(5, nMax - g * 5);
     for (let i = 0; i < Math.min(4, k); i++) { const sx = bx + 9 + i * 19 + (rz() - 0.5) * 6, ne = (rz() - 0.5) * 10, h = H * (0.86 + 0.14 * rz()), ab = (H - h) * rz(); m.linie([[sx - ne / 2, by + ab], [sx + ne / 2, by + ab + h]], 7, KREIDE); }
     if (k === 5) m.linie([[bx - 5, by + 8 + rz() * 9], [bx + BW - 8, by + H - 13 + rz() * 8]], 7, KREIDE);
     bund.push(m.mesh);
@@ -360,16 +370,16 @@ function baueDeck(b, opt) {
   const c = zeitInfo(opt), Z = c.Z, feuer = !!opt.feuer, tisch = opt.tisch ?? !feuer, halbmast = !!opt.halbmast, leute = opt.leute !== false;
   const ort = new Ort(b, { breite: 4800, hoehe: 3200, y0: -400, boden: 400, ton: Z.ton });
   lichtMat(ort, c);
-  const X0 = ort.x0 - 200, X1 = ort.x1 + 200, BO = 400, DY = 470, RO = 660, HY = 960, MX = 1080;
+  const X0 = ort.x0 - 200, X1 = ort.x1 + 200, BO = 400, DY = 470, RO = 660, HY = 960, MX = 1080, FX = 2640, SX = 2230;
   const sL = ort.schicht(88, 1);                                                                    // Lichtschein (über den Figuren)
   kulisse(ort, c, { hy: HY });
 
   // ---------------------------------------------------------------- 20: Walkopf, Vormast, Wanten
   const s20 = ort.schicht(20, 1), m20 = s20.maler({ kontur: 5 });
-  m20.teil([[2620, DY - 20], [2632, 760], [2700, 1050], [2840, 1300], [3040, 1430], [3500, 1470], [3500, DY - 20]], WEISS, { kontur: 5, glatt: 2, schatten: 24, schraffur: 80, schattenFarbe: WEISS_S });
-  for (const [a, e] of [[[2700, 640], [3400, 820]], [[2790, 980], [3400, 1120]]]) m20.linie([a, [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2 + 26], e], 4, WEISS_S);     // Nähte der Bugplatten
-  m20.teil(ellipse(3020, 1438, 60, 16, 0, 20), WEISS_S, { kontur: 3 });                                                                                                 // Blasloch
-  mast(m20, 2560, DY - 20, 2900, 42, 26, [DY + 60, 1100, 1700]);
+  m20.teil([[2700, DY - 20], [2712, 760], [2770, 1050], [2890, 1300], [3060, 1430], [3500, 1470], [3500, DY - 20]], WEISS, { kontur: 5, glatt: 2, schatten: 24, schraffur: 80, schattenFarbe: WEISS_S });
+  for (const [a, e] of [[[2770, 640], [3400, 800]], [[2850, 980], [3400, 1100]]]) m20.linie([a, [(a[0] + e[0]) / 2, (a[1] + e[1]) / 2 + 26], e], 4, WEISS_S);     // Nähte der Bugplatten
+  m20.teil(ellipse(3080, 1440, 60, 16, 0, 20), WEISS_S, { kontur: 3 });                                                                                                 // Blasloch
+  mast(m20, FX, DY - 20, 2900, 42, 26, [DY + 60, 1100, 1700]);
   const mw = s20.maler({ kontur: 0 });                                                              // Wanten des Hauptmasts (schwingen leicht)
   mw.wiege((x, y) => { const k = Math.sin(Math.PI * klemme((y - RO) / (2150 - RO))); return [5 * k, 0, y * 0.004, 1.4]; });
   const WA = [420, 500, 1660, 1740];
@@ -377,13 +387,13 @@ function baueDeck(b, opt) {
   for (let k = 1; k < 10; k++) { const u = k / 11, y = RO + (2150 - RO) * u; for (const [a, e] of [[WA[0], WA[1]], [WA[2], WA[3]]]) mw.linie([[a + (MX - a) * u, y], [e + (MX - e) * u, y]], 3, 0x4a3a30); }
   for (const [a, e] of [[[380, 2200], [150, RO]], [[1780, 2200], [1960, RO]]]) { const pl = []; for (let i = 0; i <= 10; i++) pl.push([a[0] + (e[0] - a[0]) * (i / 10), a[1] + (e[1] - a[1]) * (i / 10)]); mw.linie(pl, 4, 0x4a3a30); }   // Brassen
   mw.wiege(null);
-  segel(s20, 2560, 2300, 1560, 520, { naht: [-0.7, -0.35, 0, 0.35, 0.7], schlaff: halbmast });     // Vorsegel (ohne Zeichen)
+  segel(s20, FX, 2300, 1560, 520, { naht: [-0.7, -0.35, 0, 0.35, 0.7], schlaff: halbmast });     // Vorsegel (ohne Zeichen)
 
   // ---------------------------------------------------------------- 22: Reling hinten, Kranbalken, Laternenpfosten, Gischt
   const s22 = ort.schicht(22, 1);
-  gischt(ort, s22, 2500, RO - 40, { seed: 5 });
+  gischt(ort, s22, 2470, RO - 40, { seed: 5 });
   const m22 = s22.maler({ kontur: 4 });
-  reling(m22, -200, 2640, DY, RO, { pfosten: [330, 1010, 1500, 2600] });
+  reling(m22, -200, 2720, DY, RO, { pfosten: [330, 1010, 1500, 2700] });
   m22.rechteck(752, RO - 6, 36, 560, dunkler(HOLZ, 0.1), { kontur: 4, schatten: 5, schraffur: false });                          // Kranbalken: Pfosten
   m22.teil([[790, 1150], [790, 1214], [612, 1188], [600, 1150], [612, 1128]], HOLZ, { kontur: 4, schatten: 5, schraffur: false });   // Ausleger, Spitze bei [620, 1150]
   m22.linie([[784, 960], [690, 1150]], 16, TINTE); m22.linie([[784, 960], [690, 1150]], 9, HOLZ_S);                              // Strebe
@@ -441,30 +451,30 @@ function baueDeck(b, opt) {
   for (let i = 1; i < 4; i++) { const u = i / 4, y = 70 + 156 * u; m30.linie([[1262 + 28 * u, y], [1576 - 28 * u, y]], 5, 0x2a1c14); }
 
   // ---------------------------------------------------------------- 32: Kiste, Sitzkisten, Feuer, Tisch, Fässer, Taurollen
-  const s32 = ort.schicht(32, 1), m32 = s32.maler({ kontur: 4 });
+  const s32 = ort.schicht(32, 1), m32 = s32.maler({ kontur: 4 }), KB = 200, KHO = 190;      // Sitzkisten: Breite, Höhe (Oberkante y 590)
   taurolle(m32, -150, 388, 44);
   kiste(m32, 860, BO, 240, 220, { holz: KISTE });
   s32.gruppe.add(zeichen(b, { art: 'gemalt', x: 860, y: 505, breite: opt.zeichen === 'gross' ? 190 : 120, ordnung: 5000, farbe: SCHABLONE, grund: KISTE, dreh: -0.02 }));
-  sitzkiste(m32, 1200, BO, 250, 210);
-  if (feuer) sitzkiste(m32, 1560, BO, 250, 210);
+  sitzkiste(m32, 1200, BO, KB, KHO);
+  if (feuer) sitzkiste(m32, 1560, BO, KB, KHO);
   if (tisch) fass(m32, 1640, BO, 176, 240, { holz: 0x8a5a3a });
-  fass(m32, 2566, BO - 6, 164, 232, { holz: 0x9a6a44 }); fass(m32, 2700, BO - 14, 150, 212, { holz: 0x7a5236 });
-  taurolle(m32, 2632, 372, 50);
+  fass(m32, 2668, BO - 6, 164, 232, { holz: 0x9a6a44 }); fass(m32, 2800, BO - 14, 150, 212, { holz: 0x7a5236 });
+  taurolle(m32, 2734, 372, 50);
   if (feuer) feuerschale(ort, s32, sL, 1380, BO, c);
 
-  // ---------------------------------------------------------------- 36: kleine Crew im Hintergrund (jeder mit Rolle)
+  // ---------------------------------------------------------------- 36: kleine Crew, nur an hohen und fernen Plätzen (jeder mit Rolle)
+  // Auf den Planken steht keine kleine Crew: neben einer großen Figur sähe sie aus wie ein Kind. Crew auf dem Deck sind Figuren der Szene.
   if (leute) {
-    const s36 = ort.schicht(36, 1), still = halbmast;
-    if (c.zeit !== 'nacht') mann(ort, s36, -40, 500, 200, { tun: still ? 'stehen' : 'fegen', hemd: 0xc8584a, haar: 0x2a2420, hut: 0xd8c070 });
-    mann(ort, s36, 2820, 500, 200, { tun: still ? 'stehen' : c.zeit === 'tag' ? 'hammer' : 'zechen', hemd: 0x8a9ab8, haar: 0x6a4a2a, phase: 0.7 });
-    mann(ort, s36, 2930, 504, 196, { tun: still ? 'stehen' : c.zeit === 'tag' ? 'ducken' : 'zechen', hemd: 0x6a8a5a, haar: 0x2a2420, phase: 2.2, spiegel: true });
+    const s36 = ort.schicht(36, 1);
+    mann(ort, s36, MX - 470, 2224, 104, { tun: halbmast ? 'stehen' : 'hammer', hemd: 0xc8584a, haar: 0x2a2420, phase: 0.7 });      // arbeitet auf der Rahe
+    mann(ort, s36, FX + 250, 2324, 96, { tun: halbmast ? 'stehen' : 'winken', hemd: 0x6a8a5a, haar: 0x6a4a2a, phase: 2.2, spiegel: true });   // auf der Rahe des Vormasts
   }
 
   // ---------------------------------------------------------------- 44: Whitebeards Sitz
-  const sitzH = opt.sitzH ?? 250, SX = 2150, k = sitzH / 560, s44 = ort.schicht(44, 1);
+  const sitzH = opt.sitzH ?? 250, k = sitzH / 560, s44 = ort.schicht(44, 1);
   let sitz = null;
   if (opt.sitz !== false) {
-    const mp = s44.maler({ kontur: 4 }), PY = BO + 1950 * k + 220;                                  // zwei Laternenpfosten hinter den Armlehnen, Laternen über Kopfhöhe
+    const mp = s44.maler({ kontur: 4 }), PY = BO + 1996 * k + 200;                                  // zwei Laternenpfosten hinter den Armlehnen, Laternen über Kopfhöhe
     for (const d of [-1, 1]) {
       const px = SX + d * (500 * k + 22);
       mp.rechteck(px - 16, BO + 900 * k, 32, PY - BO - 900 * k + 24, dunkler(HOLZ, 0.1), { kontur: 4, schatten: 5, schraffur: false });
@@ -478,37 +488,36 @@ function baueDeck(b, opt) {
   const s84 = ort.schicht(84, 1.1), m84 = s84.maler({ kontur: 5 });
   seil(m84, [-900, 30], [-150, 60], { durchhang: 34, w: 10 });
   fass(m84, -1500, -110, 210, 280, { kontur: 5, holz: 0x7a5236 });
-  m84.linie([[2300, 196], [3400, 196]], 46, TINTE); m84.linie([[2300, 196], [3400, 196]], 36, HOLZ_S); m84.linie([[2300, 206], [3400, 206]], 6, HOLZ);   // ein Stück Reling vorn rechts
-  for (let x = 2360; x < 3400; x += 120) m84.rechteck(x - 14, -200, 28, 376, HOLZ_S, { kontur: 4 });
-  m84.teil(ellipse(620, -10, 90, 60, 0, 18), EISEN, { kontur: 5 }); m84.teil(ellipse(620, -10, 40, 26, 0, 14), 0x2a2e36, { kontur: 3 });                    // Block
+  fass(m84, 2900, -130, 220, 290, { kontur: 5, holz: 0x7a5236 });
+  taurolle(m84, 2600, -40, 84);
 
   nebel(ort, c, opt.nebel ?? 0);
   // ---------------------------------------------------------------- 86/87: Nacht (Lichtinseln bei Laternen und Feuer)
-  const lichter = [{ x: MX + 100, y: 760, rx: 520, ry: 640 }, { x: SX, y: 800, rx: 330 * k / 0.45 + 330, ry: 700 }, { x: TX + 200, y: 800, rx: 440, ry: 620 }];
+  const lichter = [{ x: MX + 100, y: 760, rx: 520, ry: 640 }, { x: SX, y: 820, rx: 730 * k + 300, ry: 720 }, { x: TX + 200, y: 800, rx: 440, ry: 620 }];
   if (feuer) lichter.push({ x: 1380, y: 600, rx: 620, ry: 500 });
   nachtLicht(ort, c, lichter);
 
   return ort.fertig({
-    mitte: [540, BO], tuer: [TX, BO], strichliste: [-470, 1060], liege: [300, BO], reling_steh: [300, 430], wb_steh: [240, 410], netz_zug: [360, 430], kran: [620, 1150],
+    mitte: [540, BO], tuer: [TX, BO], strichliste: [-470, 1060], liege: [300, BO], liege_fuss: [-90, BO], reling_steh: [300, 430], wb_steh: [240, 410], netz_zug: [360, 430], kran: [620, 1150],
     kiste: [860, BO], kiste_oben: [860, 620], zeichen: [860, 505], marco_steh: [970, BO], mast: [MX, DY], laterne: lat.mitte,
-    am_feuer_l: [1200, 385], am_feuer_l_oben: [1200, 610], feuer: [1380, BO], am_feuer_r: [1560, 385], am_feuer_r_oben: [1560, 610],
+    am_feuer_l: [1200, 385], am_feuer_l_oben: [1200, BO + KHO], feuer: [1380, BO], am_feuer_r: [1560, 385], am_feuer_r_oben: [1560, BO + KHO],
     ueber_bord: [1560, RO], tisch: [1640, BO], tisch_oben: [1640, 640], crew_l: [1250, 450], crew_r: [1720, 450], fass_weg_a: [-300, 460], fass_weg_b: [1300, 460],
-    vor_sitz: [1800, BO], sitz: [SX, BO], sitz_oben: [SX, BO + sitzH], lehne_oben: [SX, BO + 1950 * k], armlehne_l: [SX - 564 * k, BO + 1010 * k], armlehne_r: [SX + 564 * k, BO + 1010 * k],
-    bug: [2620, 520], reling: [540, RO], horizont: [540, HY], flagge: [MX - 150, halbmast ? 1700 : 2585],
-  }, { teil: 'deck', zeit: c.zeit, ton: Z.ton, nachtK: c.nk, laterneWinkel: lat.winkel, sitz, sitzkisten: { breite: 250, hoehe: 210, tiefe: 44 } });
+    vor_sitz: [Math.round(SX - 730 * k - 114), BO], sitz: [SX, BO], sitz_oben: [SX, BO + sitzH], lehne_oben: [SX, BO + 1996 * k], armlehne_l: [SX - 564 * k, BO + 1010 * k], armlehne_r: [SX + 564 * k, BO + 1010 * k],
+    bug: [2700, 520], reling: [540, RO], horizont: [540, HY], flagge: [MX - 150, halbmast ? 1700 : 2585],
+  }, { teil: 'deck', zeit: c.zeit, ton: Z.ton, nachtK: c.nk, laterneWinkel: lat.winkel, sitz, sitzkisten: { breite: KB, hoehe: KHO, tiefe: 44 } });
 }
 
 /** Feuerschale auf drei Beinen: Glut, fünf Flammen (flackern), Funken steigen. (x, y) = Mitte am Boden. */
 function feuerschale(ort, s, sL, x, y, c) {
   const m = s.maler({ kontur: 4 });
-  m.flach(ellipse(x, y + 4, 330, 54, 0, 30), LATERNE, { alpha: 0.2 });                                                            // Schein auf den Planken
-  for (const u of [-1, 0, 1]) { m.linie([[x + u * 84, y], [x + u * 46, y + 96]], 20, TINTE); m.linie([[x + u * 84, y], [x + u * 46, y + 96]], 11, EISEN); }
-  m.teil([[x - 128, y + 150], [x + 128, y + 150], [x + 96, y + 96], [x, y + 76], [x - 96, y + 96]], EISEN, { kontur: 4, glatt: 1, schatten: 8, schraffur: false });
-  m.teil(ellipse(x, y + 150, 130, 22, 0, 24), 0x2a2420, { kontur: 4 });
-  m.teil(ellipse(x, y + 150, 104, 14, 0, 20), FEUER, { kontur: 0 });                                                              // Glut
-  for (const [dx, w] of [[-52, 0.5], [40, -0.4], [-4, 0.1]]) { const a = [x + dx - 50 * Math.cos(w), y + 158 - 50 * Math.sin(w)], e = [x + dx + 50 * Math.cos(w), y + 158 + 50 * Math.sin(w)]; m.linie([a, e], 26, TINTE); m.linie([a, e], 17, 0x6a4326); }
+  m.flach(ellipse(x, y + 4, 300, 50, 0, 30), LATERNE, { alpha: 0.2 });                                                            // Schein auf den Planken
+  for (const u of [-1, 0, 1]) { m.linie([[x + u * 66, y], [x + u * 36, y + 96]], 20, TINTE); m.linie([[x + u * 66, y], [x + u * 36, y + 96]], 11, EISEN); }
+  m.teil([[x - 100, y + 150], [x + 100, y + 150], [x + 76, y + 96], [x, y + 76], [x - 76, y + 96]], EISEN, { kontur: 4, glatt: 1, schatten: 8, schraffur: false });
+  m.teil(ellipse(x, y + 150, 102, 19, 0, 24), 0x2a2420, { kontur: 4 });
+  m.teil(ellipse(x, y + 150, 80, 12, 0, 20), FEUER, { kontur: 0 });                                                              // Glut
+  for (const [dx, w] of [[-40, 0.5], [32, -0.4], [-4, 0.1]]) { const a = [x + dx - 40 * Math.cos(w), y + 158 - 40 * Math.sin(w)], e = [x + dx + 40 * Math.cos(w), y + 158 + 40 * Math.sin(w)]; m.linie([a, e], 24, TINTE); m.linie([a, e], 15, 0x6a4326); }
   const fl = [];
-  for (const [dx, h, br, i] of [[-70, 150, 44, 0], [68, 140, 42, 1], [-32, 215, 56, 2], [34, 195, 52, 3], [0, 250, 62, 4]]) {
+  for (const [dx, h, br, i] of [[-54, 140, 34, 0], [52, 130, 32, 1], [-26, 200, 44, 2], [28, 185, 40, 3], [0, 235, 50, 4]]) {
     const k = s.knoten(); k.position.set(x + dx, y + 160, 0);
     const mf = s.maler({ eltern: k, kontur: 3, ohneTon: true });
     mf.teil([[-br, 0], [br, 0], [br * 0.9, h * 0.34], [br * 0.36, h * 0.62], [br * 0.1, h], [-br * 0.3, h * 0.7], [-br * 0.86, h * 0.36]], FEUER, { glatt: 2 });
@@ -516,7 +525,7 @@ function feuerschale(ort, s, sL, x, y, c) {
     fl.push({ k, i });
   }
   const fu = [], rz = zufall(31);
-  for (let i = 0; i < 9; i++) { const mf = s.maler({ kontur: 0, ohneTon: true }); mf.flach(ellipse(0, 0, 7, 7, 0, 8), FEUER_H); mf.flach(ellipse(0, 0, 3.5, 3.5, 0, 6), 0xffe9a0); fu.push({ mesh: mf.mesh, ph: i / 9, dx: (rz() - 0.5) * 150, sw: rz() * 6.28, d: 2.2 + rz() * 1.4 }); }
+  for (let i = 0; i < 9; i++) { const mf = s.maler({ kontur: 0, ohneTon: true }); mf.flach(ellipse(0, 0, 7, 7, 0, 8), FEUER_H); mf.flach(ellipse(0, 0, 3.5, 3.5, 0, 6), 0xffe9a0); fu.push({ mesh: mf.mesh, ph: i / 9, dx: (rz() - 0.5) * 110, sw: rz() * 6.28, d: 2.2 + rz() * 1.4 }); }
   let kh = null;
   if (sL) {
     kh = sL.knoten(); kh.position.set(x, y + 280, 0);
@@ -543,12 +552,11 @@ function wbSitz(s, x, y, h) {
   for (const u of [-310, -105, 105, 310]) m.linie(Q([[u, 600], [u * 1.01, 1200], [u * 0.98, 1800]]), 3.2, dunkler(SITZ, 0.4));
   m.linie(Q([[-440, 1540], [0, 1600], [440, 1540]]), Math.max(4, 14 * k), GOLD);
   for (const u of [-1, 1]) m.kreis(x + u * 400 * k, y + 1560 * k, 30 * k, GOLD, { kontur: kw * 0.7, n: 14 });
-  // Fell über der Lehne (zottiger Rand unten)
-  const fell = [], N = 22;
-  for (let i = 0; i <= N; i++) { const u = i / N, xx = -560 + 1120 * u; fell.push([xx, 1880 + 110 * Math.sin(Math.PI * u) ** 0.7]); }
-  for (let i = N * 2; i >= 0; i--) { const u = i / (N * 2), xx = -560 + 1120 * u, rand = Math.abs(u - 0.5) > 0.36 ? 1380 : 1740 - 40 * Math.sin(Math.PI * u); fell.push([xx, rand + (i % 2 ? 46 : 0)]); }
-  m.teil(Q(fell), FELL, { schatten: 22 * k, schraffur: false, schattenFarbe: FELL_S });
-  for (let i = 0; i < 18; i++) { const u = (i + 0.5) / 18, xx = -520 + 1040 * u, yy = 1800 + 60 * Math.sin(Math.PI * u) - (i % 3) * 30; m.linie(Q([[xx, yy], [xx + 10, yy - 46]]), 3, FELL_S); }
+  // Fell über der Oberkante der Lehne (Rand unten in weichen Bögen)
+  const fell = [[-540, 1690], [-500, 1850], [-310, 1968], [0, 1996], [310, 1968], [500, 1850], [540, 1690]];
+  for (let i = 1; i < 16; i++) fell.push([540 - 1080 * (i / 16), i % 2 ? 1640 : 1700]);
+  m.teil(Q(fell), FELL, { glatt: 1, schatten: 22 * k, schraffur: false, schattenFarbe: FELL_S });
+  for (let i = 0; i < 14; i++) { const u = (i + 0.5) / 14, xx = -470 + 940 * u, yy = 1800 + 110 * Math.sin(Math.PI * u) - (i % 3) * 26; m.linie(Q([[xx, yy], [xx + 8, yy - 44]]), 3, FELL_S); }
   // Sitzfläche (von vorn als helle Fläche zu sehen) und Vorderseite
   m.teil(Q([[-470, 548], [470, 548], [440, 640], [-440, 640]]), heller(SITZ, 0.34), {});
   m.teil(Q([[-470, 0], [470, 0], [470, 540], [-470, 540]]), SITZ, { schatten: 22 * k, schraffur: false, gleich: true });
@@ -561,7 +569,7 @@ function wbSitz(s, x, y, h) {
     m.teil(Q([[d * 380, 950], [d * 748, 950], [d * 748, 1022], [d * 380, 1022]]), heller(SITZ, 0.34), { glatt: 1 });
     m.kreis(x + d * 564 * k, y + 760 * k, 62 * k, dunkler(SITZ, 0.18), { n: 18 }); m.kreis(x + d * 564 * k, y + 760 * k, 26 * k, GOLD, { kontur: kw * 0.6, n: 12 });
   }
-  return { x, h, halb: 470 * k, lehne: 1950 * k, armlehne: 1010 * k, armInnen: 398 * k, armAussen: 730 * k };
+  return { x, h, halb: 470 * k, lehne: 1996 * k, armlehne: 1010 * k, armInnen: 398 * k, armAussen: 730 * k };
 }
 
 // ===================================================================================================================== SEGEL
@@ -569,7 +577,7 @@ function baueSegel(b, opt) {
   const c = zeitInfo(opt), Z = c.Z;
   const ort = new Ort(b, { breite: 2000, hoehe: 3200, y0: -400, boden: 400, ton: Z.ton });
   lichtMat(ort, c);
-  const X0 = ort.x0 - 300, X1 = ort.x1 + 300, BO = 400, DY = 470, RO = 660, HY = 960, MX = 540, RY = 2440, SU = 860, SB = 760;
+  const X0 = ort.x0 - 300, X1 = ort.x1 + 300, BO = 400, DY = 470, RO = 660, HY = 960, MX = 540, RY = 2520, SU = 940, SB = 760, ZY = 1720;
   kulisse(ort, c, { hy: HY, moewenY: [700, 2700] });
   // 20: Mast, Wanten, Flagge (hinter dem Segel)
   const s20 = ort.schicht(20, 1), m20 = s20.maler({ kontur: 4 });
@@ -587,7 +595,7 @@ function baueSegel(b, opt) {
   reling(m22, X0, X1, DY, RO, { pfosten: [-250, 1330] });
   // 24: Segel mit Zeichen (bläht sich), Rahe
   const s24 = ort.schicht(24, 1);
-  segel(s24, MX, RY, SU, SB, { zeichen: { y: 1500, groesse: 450 }, amp: 30, bogen: 90 });
+  segel(s24, MX, RY, SU, SB, { zeichen: { y: ZY, groesse: 450 }, amp: 30, bogen: 90 });
   // 30: Deckstreifen
   const s30 = ort.schicht(30, 1), m30 = s30.maler({ kontur: 4 });
   planken(m30, X0, ort.y0 - 300, X1, DY, PLANKE, { bh: 46, kontur: 0, seed: 9, linie: 3, kontrast: 0.42 });
@@ -600,8 +608,8 @@ function baueSegel(b, opt) {
   m84.wiege((x, y) => [10 * klemme((y + 300) / 2400), 0, y * 0.003 + x * 0.002, 1.1]);
   for (const [a, e] of [[[-520, -300], [-330, 3000]], [[1640, -300], [1450, 3000]]]) { m84.linie([a, [(a[0] + e[0]) / 2 + 20, (a[1] + e[1]) / 2], e], 20, TINTE); m84.linie([a, [(a[0] + e[0]) / 2 + 20, (a[1] + e[1]) / 2], e], 12, TAU); }
   m84.wiege(null);
-  nachtLicht(ort, c, [{ x: MX, y: 1300, rx: 900, ry: 1300 }]);
-  return ort.fertig({ vor_segel: [540, BO], zeichen_segel: [540, 1500], mast: [MX, DY], reling: [540, RO], horizont: [540, HY], mitte: [540, BO], flagge: [MX - 200, 2775] },
+  nachtLicht(ort, c, []);                                                                           // gleichmäßiger Schleier, keine Lichtinsel auf dem Tuch
+  return ort.fertig({ vor_segel: [540, BO], zeichen_segel: [540, ZY], mast: [MX, DY], reling: [540, RO], horizont: [540, HY], mitte: [540, BO], flagge: [MX - 200, 2775] },
     { teil: 'segel', zeit: c.zeit, ton: Z.ton, nachtK: c.nk, zeichenBreite: 900 });
 }
 
@@ -657,7 +665,7 @@ function baueBordwand(b, opt) {
   const c = zeitInfo(opt), Z = c.Z;
   const ort = new Ort(b, { breite: 2800, hoehe: 3200, y0: -400, boden: 760, ton: Z.ton });
   lichtMat(ort, c);
-  const X0 = ort.x0 - 300, X1 = ort.x1 + 300, BO = 760, RK = 1010, WL = 300, rz = zufall(29);
+  const X0 = ort.x0 - 300, X1 = ort.x1 + 300, BO = 760, RK = 1010, WL = 300;
   kulisse(ort, c, { hy: 1010, meer: false, moewenY: [1150, 2400], neigung: 0.01, hub: 12 });
   // 20: Masten, Wanten, Segelkante, Kranbalken, Laterne (alles hinter den Figuren)
   const s20 = ort.schicht(20, 1), sL = ort.schicht(88, 1), mw = s20.maler({ kontur: 0 });
@@ -687,8 +695,9 @@ function baueBordwand(b, opt) {
   // 72: Bordwand mit Reling (vor den Figuren)
   const s72 = ort.schicht(72, 1), m72 = s72.maler({ kontur: 5 });
   m72.rechteck(X0, -900, X1 - X0, RK - 40 + 900, WEISS, { kontur: 5 });
-  for (const y of [420, 560, 700, 880]) m72.linie([[X0, y], [X1, y]], 3.4, WEISS_S);                                              // Plankennähte
-  for (let i = 0; i < 34; i++) { const y = [300, 420, 560, 700, 880][i % 5], x = X0 + rz() * (X1 - X0); m72.linie([[x, y], [x, [420, 560, 700, 880, 970][i % 5]]], 3, WEISS_S); }
+  const NAHT = [372, 444, 516, 588, 660, 732, 850, 910];
+  for (const y of NAHT) m72.linie([[X0, y], [X1, y]], 3, WEISS_S);                                                                // Plankennähte (lange Bretter)
+  for (let i = 0; i < 12; i++) { const j = i % 6, x = X0 + ((i * 0.618 + 0.2) % 1) * (X1 - X0); m72.linie([[x, NAHT[j]], [x, NAHT[j + 1]]], 2.6, WEISS_S); m72.kreis(x - 14, (NAHT[j] + NAHT[j + 1]) / 2, 4, WEISS_S, { kontur: 0, n: 8 }); m72.kreis(x + 14, (NAHT[j] + NAHT[j + 1]) / 2, 4, WEISS_S, { kontur: 0, n: 8 }); }
   m72.flach(R(X0, 300, X1, 372), WEISS_S, { art: 2 }); m72.flach(R(X0, -900, X1, 330), mische(WEISS_S, 0x6f8a9a, 0.4));           // nasser Streifen an der Wasserlinie
   m72.rechteck(X0, 778, X1 - X0, 44, HOLZ, { kontur: 4, schatten: 5, gleich: true, schraffur: false });                           // Scheuerleiste
   m72.linie([[X0, 812], [X1, 812]], 5, HOLZ_H);
@@ -698,7 +707,6 @@ function baueBordwand(b, opt) {
     for (const u of [-1, 1]) m72.rechteck(x + u * 50 - 7, 656, 14, 26, EISEN, { kontur: 2.5 });
   }
   m72.teil(ellipse(380, 450, 26, 18, 0, 16), 0x2a2e36, { kontur: 4 });                                                            // Speigatt: hier läuft Wasser heraus
-  for (let x = X0 + 80; x < X1; x += 340) m72.rechteck(x - 20, RK - 150, 40, 110, mische(WEISS, WEISS_S, 0.5), { kontur: 4 });     // Stützen unter dem Handlauf
   m72.rechteck(X0, RK - 46, X1 - X0, 46, HOLZ, { kontur: 5, schatten: 5, gleich: true, schraffur: false });                       // Handlauf (Oberkante RK)
   m72.linie([[X0, RK - 12], [X1, RK - 12]], 6, HOLZ_H);
   const tr = [];

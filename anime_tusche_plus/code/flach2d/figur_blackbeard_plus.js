@@ -17,14 +17,20 @@
 //   (leere Ärmel hängen außen), zwei Perlenketten, goldene Ringe mit Steinen an allen Fingern, in der Schärpe drei Pistolengriffe,
 //   an der Schärpe eine Flasche (nur Formen, nicht benutzt).
 // GESICHTER: standard (= grinsen), lachen, neutral, ernst, wut, traurig, schreck, gier, hohn.
-// POSEN: stehen (Grundhaltung für den Motor: Arme hängen), schaerpe (Daumen in der Schärpe), essen, lachen, abwinken, lauern,
-//   sitzen (breitbeinig, Sitzfläche bei SITZ_HOEHE), hand_reichen (rechte Hand = Bild links), hand_reichen_L (linke Hand = Bild rechts).
+// POSEN: stehen (Grundhaltung für den Motor: Arme hängen), schaerpe (Daumen in der Schärpe), kuchen (hält Kuchenstück und Teller),
+//   essen, lachen, lachen_teller (lacht, die linke Hand hält weiter den Teller), abwinken (linke Hand), abwinken_teller (rechte Hand winkt ab,
+//   die linke hält den Teller), lauern, sitzen (breitbeinig, Sitzfläche bei SITZ_HOEHE), sitzen_reichen / sitzen_reichen_L (sitzt und reicht
+//   die Hand), hand_reichen (rechte Hand = Bild links), hand_reichen_L (linke Hand = Bild rechts).
+// ÜBERGÄNGE (posenFolge mischt die Gelenkwinkel roh): Der Ellbogen läuft bei 'essen' durch die volle Beuge. Darum liegt die Gelenkgrenze
+//   des Unterarms bei 3,15 (kein Anschlag, kein Sprung). Von und nach 'essen' nur über kuchen, stehen, schaerpe, lachen, lachen_teller, lauern
+//   gehen, NIE direkt zu abwinken*, hand_reichen* (der Unterarm würde eine ganze Runde drehen). pruef_skelett.mjs prüft alle Übergänge.
+// HILFEN (unten in dieser Datei): gehOpt(fig) und gehArme(fig) für das Gehen mit gehen() aus dem Motor (Füße breit, Arme außen am Bauch).
 // ZUSTAND (je Bild NACH der Grundhaltung setzen):
 //   Z.dunkel 0…1 (Finsternis an der Hand Z.dunkelHand 'R' | 'L' | 'beide': 0 aus, 0,5 Rauch um die Finger, ab 0,75 Hand schwarz mit violettem Rand),
 //   Z.dunkelT (Zeit in Sekunden, bewegt den Rauch), Z.gesichtSchatten 0…1 (Schatten über Stirn und Augen, Augen bleiben hell; gesicht('gier') setzt 1),
 //   Z.nick −1…1 (Kopf im Nacken … Kopf gesenkt), Z.wackel −1…1 (Bauch wippt, z. B. sin(t × 14) beim Lachen),
-//   Z.halt.L/R = 'kuchen' | 'teller' | null, Z.wind / Z.windY (Mantel, Haare, Tuch, Schärpe), Z.hand.L/R = 'locker' | 'offen' | 'faust' | 'zeigen',
-//   Z.arm.L/R = 'hinter' | 'vor' | 'ganz_hinten', dazu wie überall lid, mundAuf, blick, dreh, braue, pupille, bein, fuss.
+//   Z.halt.L/R = 'kuchen' | 'teller' | null, Z.biss 0…1 (so viel vom Kuchenstück ist abgebissen, ab 0,97 ist es weg), Z.wind / Z.windY (Mantel, Haare, Tuch, Schärpe), Z.hand.L/R = 'locker' | 'offen' | 'faust' | 'zeigen',
+//   Z.daumen.L/R = 1 | −1 (−1 = Handfläche zur Kamera: keine Nägel, Handlinien), Z.arm.L/R = 'hinter' | 'vor' | 'ganz_hinten', dazu wie überall lid, mundAuf, blick, dreh, braue, pupille, bein, fuss.
 // FARBEN: siehe C (je Material 5 Töne: h Grundton, s Schatten, r Rücklicht, l Innenlinie, g Glanz).
 import * as THREE from 'three';
 import { TuschePlus as Tusche, rohr, kurve, TINTE } from './tusche_plus.js';
@@ -51,7 +57,11 @@ export const C = {
   glas: mk(0x4a6a52, 0x2a4034, 0x3e5a46, 0x15241b, 0xa9c8ae), teller: mk(0xf4f1e8, 0xb4b8c6, 0xd6d8e0, 0x7d8498, 0xffffff),
   kuchen: mk(0xe9c27a, 0xb98a44, 0xd4a85e, 0x6e4a1c, 0xfbe6b4), sahne: mk(0xfbf3e2, 0xc9c2c8, 0xe4dcd4, 0x8a8494, 0xffffff),
 };
-export const GRENZEN = { bauch: 0.4, brust: 0.45, hals: 0.4, kopf: 0.5, oberarm: 3.1, unterarm: 2.6, hand: 1.2, oberschenkel: 1.9, unterschenkel: 2.5, fuss: 0.9 };
+// unterarm 3.15 (mehr als π): Der Ellbogen darf im Übergang durch die volle Beuge laufen (Hand geht am Körper entlang zum Mund).
+// Mit 2.6 kippte der Anschlag bei π von +2.6 auf −2.6 und die Hand sprang. In den fertigen Posen bleibt die Beuge unter BEUGE_MAX.
+export const GRENZEN = { bauch: 0.4, brust: 0.45, hals: 0.4, kopf: 0.5, oberarm: 3.1, unterarm: 3.15, hand: 1.2, oberschenkel: 1.9, unterschenkel: 2.5, fuss: 0.9 };
+/** größte Beuge des Ellbogens in einer fertigen Pose (geprüft in pruef_skelett.mjs) */
+export const BEUGE_MAX = 2.6;
 const dreh = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 const kl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
@@ -121,7 +131,7 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     lid: 1, mundAuf: 0, blick: [0, 0], dreh: 0, nick: 0, wind: 0, windY: 0, braue: { hoch: 0.15, zorn: 0.1, einzel: 0 }, mund: 'grinsen', auge: 'kreis', pupille: 0.6,
     hand: { L: 'locker', R: 'locker' }, handGr: { L: 1, R: 1 }, dehn: { L: 1, R: 1 }, daumen: { L: 1, R: 1 },
     arm: { L: 'hinter', R: 'hinter' }, bein: { L: 0, R: 0 }, fuss: { L: 1, R: 1 }, handBiegung: { L: 0, R: 0 }, atem: 0, wackel: 0,
-    gesichtSchatten: 0, dunkel: 0, dunkelT: 0, dunkelHand: 'R', halt: { L: null, R: null }, outfit,
+    gesichtSchatten: 0, dunkel: 0, dunkelT: 0, dunkelHand: 'R', halt: { L: null, R: null }, biss: 0, outfit,
   };
   let W = {};
   const fk = () => {                                                  // Vorwärtskinematik in Figur-Koordinaten
@@ -229,7 +239,7 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
   const istDunkel = (X) => Z.dunkel > 0.02 && (Z.dunkelHand === X || Z.dunkelHand === 'beide');
   function hand(X, armPolys, armLinien) {
     const s = X === 'L' ? 1 : -1, w = W['hand_' + X], g = HG * Z.handGr[X], m = -s * Z.daumen[X], c = Z.handBiegung[X];
-    const schwarz = istDunkel(X) && Z.dunkel >= 0.75, pal = schwarz ? C.finster : C.haut;
+    const schwarz = istDunkel(X) && Z.dunkel >= 0.75, pal = schwarz ? C.finster : C.haut, innen = Z.daumen[X] < 0;   // innen = Handfläche zeigt zur Kamera
     const P = ([u, v, e]) => { const q = dreh([u * m * g, -v * g], w.a); return [w.p[0] + q[0], w.p[1] + q[1], e]; };
     const el = (p, a, b = a) => { const q = P(p); return ellipse(q[0], q[1], a * g, b * g, w.a); };
     const art = Z.hand[X], H = HAND[art] ?? HAND.locker, zeigt = H === HAND.zeigen, faust = art === 'faust' || zeigt, fi = H.f.map((f) => f.map(([a, b], j) => [a + c * j * j * 2.2, b]));
@@ -245,6 +255,7 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     const ring = (a, b, r, i) => {                                                                         // goldener Ring mit Stein
       if (!kap || schwarz) return;
       const p = zw(a, b, 0.3), q = zw(a, b, 0.62), rr = T.form([kapsel(p, q, r * 1.04, r * 1.04)], C.gold, { d: 3, kontur: 3.4, schraff: false }), mi = zw(p, q, 0.5);
+      if (innen) return;                                                                                   // von innen sieht man nur den goldenen Reif
       T.clip(rr, ellipse(mi[0], mi[1], r * 0.62, r * 0.62), STEIN[i % 4]); T.clip(rr, ellipse(mi[0] - r * 0.2, mi[1] + r * 0.22, r * 0.2, r * 0.2), 0xffffff);
     };
     for (const i of [3, 2, 1, 0]) {
@@ -253,7 +264,7 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
       if (krumm) T.linie([[bx - 6, by + 5], [bx, by + 9], [bx + 6, by + 5]].map(P), 2.6, pal.l, { ref: fr });
       else {
         for (const j of [1, 2]) T.linie([[f[j][0] - 5, f[j][1] - 1], [f[j][0], f[j][1] + 1.5], [f[j][0] + 5, f[j][1] - 1]].map(P), 2.2, pal.l, { ref: fr });
-        T.clip(fr, el([f[3][0], f[3][1] + 1], 5, 6.4), schwarz ? C.finster.l : F.nagel);
+        if (!innen) T.clip(fr, el([f[3][0], f[3][1] + 1], 5, 6.4), schwarz ? C.finster.l : F.nagel);          // Nägel nur auf dem Handrücken
       }
       T.clip(ref, el([bx, by - 4], 11.5, 8.6), pal.h);                                                    // Fingeransatz in den Handrücken einbinden
       if (!krumm) T.linie([[bx - 5, by - 2], [bx, by + 1], [bx + 5, by - 2]].map(P), 2.4, pal.l);
@@ -265,6 +276,10 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     T.clip(ref, el([H.d[0][0] - 5, H.d[0][1] + 1], 14), pal.h);
     T.linie([[H.d[1][0] - 7, H.d[1][1] - 2], [H.d[1][0], H.d[1][1] + 1], [H.d[1][0] + 7, H.d[1][1] - 2]].map(P), 2.2, pal.l, { ref: dr });
     ring(d[0], d[1], 12 * g, 3);
+    if (innen) {                                                                                           // Handlinien: Herzlinie quer, Daumenballen
+      T.linie([[-27, 36], [-8, 44], [16, 40]].map(P), 2.6, pal.l, { ref, a: 0.3, e: 0.3 }); T.linie([[-24, 22], [-4, 27], [12, 20]].map(P), 2.2, pal.l, { ref, a: 0.3, e: 0.3 });
+      T.linie([[10, 0], [4, 16], [12, 34]].map(P), 2.6, pal.l, { ref, a: 0.3, e: 0.3 });
+    }
     if (schwarz) T.linie([[-14, 12], [-18, 34], [-10, 52]].map(P), 5, F.violett, { ref, alpha: 0.6 });
     return ref;
   }
@@ -298,8 +313,11 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
 
   // ---------- Dinge in der Hand: Kuchenstück (in der Faust), Teller (auf den Fingern) ----------
   function kuchen(X) {
+    const bi = kl(Z.biss ?? 0); if (bi > 0.97) return;                                                     // aufgegessen
     const w = W['hand_' + X], q = ([u, v, e]) => { const d = dreh([u, -v], w.a); return [w.p[0] + d[0], w.p[1] + d[1], e]; };   // v zeigt zu den Fingern
-    const r = T.form([kurve([q([-44, 60, 1]), q([44, 60, 1]), q([14, 196, 1]), q([-14, 196, 1])])], C.kuchen, { d: 8, kontur: 5.5, schraff: false });
+    const vt = 196 - 104 * bi, bt = 14 + 30 * (196 - vt) / 136;                                            // die Spitze wird abgebissen
+    const spitze = bi > 0.04 ? [q([bt, vt - 4, 1]), q([bt * 0.35, vt - 13]), q([-bt * 0.3, vt - 2]), q([-bt, vt - 10, 1])] : [q([14, 196, 1]), q([-14, 196, 1])];
+    const r = T.form([kurve([q([-44, 60, 1]), q([44, 60, 1]), ...spitze])], C.kuchen, { d: 8, kontur: 5.5, schraff: false });
     T.clip(r, [q([-60, 96]), q([60, 96]), q([60, 110]), q([-60, 110])], 0xc9222b); T.clip(r, [q([-60, 140]), q([60, 140]), q([60, 152]), q([-60, 152])], 0xf6ead0);
     const sa = T.form([kurve([q([-50, 46, 1]), q([50, 46, 1]), q([54, 66]), q([30, 74]), q([8, 66]), q([-12, 76]), q([-34, 66]), q([-54, 68])])], C.sahne, { d: 5, kontur: 5, schraff: false });
     T.linie([q([-38, 54]), q([0, 52]), q([38, 54])], 2.4, C.sahne.l, { ref: sa, a: 0.8, e: 0.8 });
@@ -321,11 +339,14 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     const koerper = kurve(R([[-76, 1500], [0, 1508], [76, 1500], [206, 1474], [330, 1424], [392, 1300], [424 + a * 0.3, 1000], [444 + a, 640], [458 + w, 300 + y0, 1], [336 + w, 274 + y0], [206 + w, 300 + y0], [76 + w, 278 + y0],
       [-54 + w, 302 + y0], [-184 + w, 276 + y0], [-316 + w, 300 + y0], [-458 + w, 288 + y0, 1], [-444 + a, 640], [-424 + a * 0.3, 1000], [-392, 1300], [-330, 1424], [-206, 1474]]));
     const aermel = (s) => kurve(R([[s * 352, 1404], [s * 420, 1360], [s * 468 + a * 0.4, 1100], [s * 490 + a * 0.8, 800, 1], [s * 400 + a * 0.8, 786, 1], [s * 392 + a * 0.4, 1100]]));
-    const bd = (pl) => pl.map(([u, v, e]) => [u, Math.max(v, 16), e]);                                     // der Saum liegt am Boden auf, nie darunter
+    // Im Stehen liegt der Saum am Boden auf, nie darunter. Im Sitzen (Becken tief) endet der Mantel auf der Sitzfläche und wird unten
+    // schmaler: der Sitz (eigene Ebene hinter der Figur) bleibt unter dem Saum sichtbar. Die Sitzfläche liegt rund 138 unter dem Becken.
+    const by = K.becken.position.y, sz = kl((770 - by) / 170), unten = 16 + sz * (by - 122 - 16), mitte = W.becken.p[0];
+    const bd = (pl) => pl.map(([u, v, e]) => [v < unten + 260 ? mitte + (u - mitte) * (1 - 0.13 * sz * kl((unten + 260 - v) / 200)) : u, Math.max(v, unten), e]);
     const r = T.form([bd(koerper), aermel(-1), aermel(1)], C.mantel, { d: 24 });
     for (const [u, o, b] of [[-340, 1180, 18], [-250, 1020, 15], [338, 1150, 18], [246, 980, 15], [-150, 760, 14], [150, 740, 14], [-10, 700, 13], [-250, 560, 12], [250, 580, 12]])
       T.falte(r, R([[u, o], [u + (u < 0 ? -8 : 8) + a * 0.5, (o + 340) / 2], [u + (u < 0 ? -18 : 18) + w, 330 + y0]]), b, C.mantel);
-    T.linie(R([[-452 + w, 322 + y0], [-316 + w, 332 + y0], [-184 + w, 308 + y0], [-54 + w, 334 + y0], [76 + w, 310 + y0], [206 + w, 332 + y0], [336 + w, 306 + y0], [452 + w, 332 + y0]]).map(([u, v]) => [u, Math.max(v, 46)]), 11, C.gold.h, { ref: r, a: 0.9, e: 0.9 });   // goldene Saumkante
+    T.linie(R([[-452 + w, 322 + y0], [-316 + w, 332 + y0], [-184 + w, 308 + y0], [-54 + w, 334 + y0], [76 + w, 310 + y0], [206 + w, 332 + y0], [336 + w, 306 + y0], [452 + w, 332 + y0]]).map(([u, v]) => [u, Math.max(v, unten + 30)]), 11, C.gold.h, { ref: r, a: 0.9, e: 0.9 });   // goldene Saumkante
     for (const s of [-1, 1]) {
       T.linie(R([[s * 398, 1280], [s * 426 + a * 0.3, 1000], [s * 446 + a, 640], [s * 456 + w, 330 + y0]]), 5, C.mantel.g, { ref: r, alpha: 0.7 });
       T.linie(R([[s * 392 + a * 0.8, 822], [s * 444 + a * 0.8, 830], [s * 496 + a * 0.8, 838]]), 13, C.gold.h, { ref: r, a: 1, e: 1 });   // goldene Borte am leeren Ärmel
@@ -436,7 +457,10 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     for (const s of [-1, 1]) { c(ellipse(s * 72, 88, 25, 15), F.rot, { alpha: 0.42 }); l([[s * 58, 98], [s * 76, 104], [s * 92, 98]], 3, C.haut.l, { a: 0.2, e: 0.2 }); }   // rote dicke Wangen
     c(ellipse(7, 85, 24, 16), F.rot, { alpha: 0.78 });                                                     // rote Nasenspitze
     c(kurve([[-20, 72], [0, 65], [24, 70], [12, 61], [-8, 61]]), C.haut.s);                                // Schatten unter der Nase
-    if (Z.gesichtSchatten > 0.01) T.clip(r, kurve([[-124, 98 + nv, 1], [-60, 90 + nv], [0, 86 + nv], [60, 90 + nv], [124, 98 + nv, 1], [124, 250, 1], [-124, 250, 1]].map(H)), F.schatten, { alpha: 0.7 * kl(Z.gesichtSchatten) });
+    if (Z.gesichtSchatten > 0.01) {                                                                        // Schatten über Stirn und Augen: Unterkante läuft unter den Augen entlang und über dem Nasenrücken höher (Nasenspitze bleibt frei)
+      const kante = [[-88, 101], [-62, 97], [-40, 98], [-20, 107], [-4, 118], [10, 122], [24, 116], [34, 104], [48, 97], [66, 97], [90, 101]].map((p) => G(p));
+      T.clip(r, kurve([H([-130, 106 + nv, 1]), ...kante, H([130, 106 + nv, 1]), H([130, 250, 1]), H([-130, 250, 1])]), F.schatten, { alpha: 0.7 * kl(Z.gesichtSchatten) });
+    }
     T.linie([[4, 136], [11, 114], [24, 95], [29, 82], [21, 72], [5, 68], [-10, 71], [-20, 79], [-19, 90]].map((p) => G(p, 10)), 5, TINTE, { ref: r, a: 0.1, e: 0.35 });   // große, krumme Nase
     T.linie([[-12, 78], [-7, 74], [-1, 77]].map((p) => G(p, 10)), 3, C.haut.l, { ref: r }); T.linie([[-3, 96], [3, 91]].map((p) => G(p, 10)), 6, C.haut.g, { ref: r, alpha: 0.9 });
     for (const s of [-1, 1]) auge(s, r);
@@ -600,6 +624,8 @@ export function erstelleBlackbeard(stil, { x = 540, y = 230, massstab = 1, outfi
     aktualisiere() { zeichne(); wurzel.updateMatrixWorld(true); return fig; },
     pose(n) { null0(fig, Z, K); POSEN[n](fig, Z, K); return fig; },
   };
+  POSEN.stehen(fig, Z, K); fig.grundWinkel = {}; for (const n in K) fig.grundWinkel[n] = K[n].rotation.z;   // Gelenkwinkel der Grundhaltung (für gehArme)
+  null0(fig, Z, K);
   return fig;
 }
 
@@ -622,6 +648,12 @@ export const POSEN = {
     fig.stelle('L', [164, B]).stelle('R', [-150, B]);
     fig.greife('L', [286, 916], -0.45); sanft(K, 'L'); fig.greife('R', [-276, 904], 0.5); sanft(K, 'R'); Z.hand = { L: 'faust', R: 'faust' };
   },
+  kuchen(fig, Z, K) {                                                   // hält das Kuchenstück vor der eigenen Brustseite (Spitze zeigt schräg nach oben zum Mund), die linke Hand hält den Teller
+    K.becken.position.set(0, 827, 0); K.brust.rotation.z = 0.012; K.kopf.rotation.z = 0.03;
+    fig.stelle('L', [152, B]).stelle('R', [-144, B]);
+    fig.greife('R', [-262, 1136], 2.15, { knick: -1 }); sanft(K, 'R'); Z.hand.R = 'faust'; Z.halt.R = 'kuchen';
+    fig.greife('L', [384, 962], -1.35, { knick: 1 }); sanft(K, 'L'); Z.hand.L = 'offen'; Z.halt.L = 'teller';
+  },
   essen(fig, Z, K) {                                                    // rechte Hand (Bild links) führt das Kuchenstück zum Mund, die linke hält den Teller auf Bauchhöhe
     K.becken.position.set(0, 827, 0); K.brust.rotation.z = 0.02; K.hals.rotation.z = 0.03; K.kopf.rotation.z = 0.06; Z.nick = 0.25;
     fig.stelle('L', [152, B]).stelle('R', [-144, B]);
@@ -633,6 +665,16 @@ export const POSEN = {
     fig.stelle('L', [160, B]).stelle('R', [-150, B]);
     fig.greife('R', [-214, 1052], 0.5, { knick: -1 }); sanft(K, 'R'); Z.hand.R = 'offen';
     fig.greife('L', [362, 884], 0.12);
+  },
+  lachen_teller(fig, Z, K) {                                            // wie lachen, aber die linke Hand hält weiter den Teller
+    POSEN.lachen(fig, Z, K);
+    fig.greife('L', [384, 962], -1.35, { knick: 1 }); sanft(K, 'L'); Z.hand.L = 'offen'; Z.halt.L = 'teller';
+  },
+  abwinken_teller(fig, Z, K) {                                          // die rechte Hand (Bild links) wedelt neben der eigenen Schulter, Handfläche nach außen; die linke hält den Teller
+    K.becken.position.set(0, 827, 0); K.brust.rotation.z = 0.02; K.kopf.rotation.z = 0.05;
+    fig.stelle('L', [152, B]).stelle('R', [-144, B]);
+    fig.greife('R', [-440, 1316], -2.95, { knick: 1 }); sanft(K, 'R'); Z.hand.R = 'offen'; Z.daumen.R = -1;
+    fig.greife('L', [384, 962], -1.35, { knick: 1 }); sanft(K, 'L'); Z.hand.L = 'offen'; Z.halt.L = 'teller';
   },
   abwinken(fig, Z, K) {                                                 // die linke Hand wedelt neben der eigenen Schulter, Handfläche nach außen; die rechte hängt
     K.becken.position.set(0, 827, 0); K.brust.rotation.z = -0.02; K.kopf.rotation.z = -0.05;
@@ -651,6 +693,14 @@ export const POSEN = {
     fig.greife('R', [-214, 640], 0.62, { knick: -1 }); sanft(K, 'R'); Z.hand.R = 'locker';
     fig.greife('L', [296, 606], -0.35, { knick: 1 }); sanft(K, 'L'); Z.hand.L = 'offen';
   },
+  sitzen_reichen(fig, Z, K) {                                           // sitzt wie in 'sitzen' und reicht die rechte Hand (Bild links) offen hin; die linke stützt sich weiter auf
+    POSEN.sitzen(fig, Z, K); K.brust.rotation.z = 0.05; K.kopf.rotation.z = 0.06;
+    fig.greife('R', [-470, 846], -1.6, { knick: 1 }); sanft(K, 'R'); Z.hand.R = 'offen'; Z.daumen.R = -1; Z.dunkelHand = 'R';
+  },
+  sitzen_reichen_L(fig, Z, K) {                                         // dasselbe zur anderen Seite: die linke Hand (Bild rechts) reicht, der rechte Unterarm bleibt auf dem Knie
+    POSEN.sitzen(fig, Z, K); K.brust.rotation.z = -0.03; K.kopf.rotation.z = -0.05;
+    fig.greife('L', [476, 846], 1.6, { knick: -1 }); sanft(K, 'L'); Z.hand.L = 'offen'; Z.daumen.L = -1; Z.dunkelHand = 'L';
+  },
   hand_reichen(fig, Z, K) {                                             // rechte Hand (Bild links) offen nach vorn, Handfläche oben; die linke hängt
     K.becken.position.set(-4, 826, 0); K.brust.rotation.z = 0.03; K.kopf.rotation.z = 0.05;
     fig.stelle('L', [150, B]).stelle('R', [-156, B]);
@@ -664,3 +714,21 @@ export const POSEN = {
     fig.greife('R', [-350, 890], -0.11);
   },
 };
+
+// ---------- Hilfen für das Gehen mit gehen() aus motor/bewegung_plus.js ----------
+// Der Motor schwingt die Arme so weit, dass die Hand bei diesem dicken Bauch an der Körpermitte landet, und setzt die Füße eng (Beine über Kreuz).
+// So geht Blackbeard richtig (breiter, kurzer Watschelgang, Hände außen neben dem Bauch):
+//   gehen(teach, tf, { x0, x1, t0, t1, seed: 3, ...gehOpt(teach) });  gehArme(teach);  …  fertig(teach);
+/** Zusatz-Optionen für gehen(): Füße bleiben auf Standbreite (eng: 1), Schritt kürzer als die Standbreite → die Beine kreuzen nie. */
+export function gehOpt(fig) { return { eng: 1, schritt: 0.72 * 2 * 152 * Math.abs(fig.wurzel.scale.y) }; }
+/** Nach gehen() aufrufen: nimmt den Armschwung des Motors zurück. Nach innen (zum Bauch) bleibt nur ein kleiner Rest, nach außen gut die Hälfte.
+ *  schwung 0…1 = Stärke (Standard 1). Die Hand bleibt außen neben dem Bauch auf ihrer Körperseite. */
+export function gehArme(fig, { schwung = 1 } = {}) {
+  const K = fig.knochen, G = fig.grundWinkel;
+  for (const X of ['L', 'R']) {
+    const s = X === 'L' ? 1 : -1, o = K['oberarm_' + X], u = K['unterarm_' + X], dO = o.rotation.z - G['oberarm_' + X], dU = u.rotation.z - G['unterarm_' + X];
+    o.rotation.z = G['oberarm_' + X] + dO * (s * dO < 0 ? 0.16 : 0.55) * schwung;                          // s × dO < 0 = Hand wandert zur Körpermitte
+    u.rotation.z = G['unterarm_' + X] + dU * 0.3 * schwung - s * 0.1 * Math.min(1, Math.abs(dO) * 3);       // Ellbogen federt leicht mit
+  }
+  return fig;
+}

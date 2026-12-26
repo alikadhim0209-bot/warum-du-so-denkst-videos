@@ -1,5 +1,11 @@
 // o1b-Optionen: zeit tag|abend|sturm|nacht|strudel|rauch|unter; stadt:true (Hafenstadt Goa); saeule:true (Wassersäule); strudel:true; fontaene:t0 (Aufschlag-Fontäne); boot:true (Ruderboot mit Rudern, mehr.bootY/bootRot);
 //   unter: teil 'steg'|'schiff', uboot [t0,t1], nacht; sicht:'oben' (Aufsicht auf Wasser). Teile in o1b_meer_teile.js.
+// Zusatz für aceleben01 (F04, G01). Ohne diese Optionen bleibt das Bild wie bisher:
+//   gewitter: true      dunkle Wolkenbank über dem Horizont (Ebene 8, hängt wie das ferne Meer an Parallaxe 0,25), zieht langsam. Farbe passt zur Zeit, oder gewitterFarbe: 0x…
+//   blitz: [t, …]       Sekunden (Szenenzeit) mit einem dünnen Blitz aus der Wolkenbank zum Horizont (0,35 s, flackert, nie Vollbild). Baut die Wolkenbank mit. blitz_x: Mitte (760), blitz_streu (260).
+//   breite: Zahl        Breite des Orts (Standard 2000). Für eine lange Kamerafahrt z. B. 6000; die Wolken werden dann aufgefüllt.
+//   tief: true          die vorderste Welle reicht weiter nach unten (bis y −1900 statt −700): kein heller Streifen am unteren Bildrand bei Zoom unter 0,6.
+//   Neuer Anker (nur mit gewitter/blitz): blitz (Fußpunkt des ersten Blitzes am Horizont, sonst [blitz_x, 1000]).
 // meer.js – offenes Meer mit Wellen in 3 Schichten, Wolken, Horizont. opt.zeit: tag | abend | nacht | sturm
 // Anker: boot (Platz für ein Boot zwischen 2. und 3. Welle), horizont, moewen (freier Himmel), gestirn (Sonne/Mond)
 // Bewegung: alle Wellenbänder wogen und wandern gegeneinander, Glitzern/Spiegelung flimmert, Wolken ziehen,
@@ -9,6 +15,7 @@ import { Ort, himmel, wolkenZug, voegel, wellen, regen, sterne, berge, rauch, tr
 import { ellipse } from '../flach2d/form2d.js';
 import { giebelhaus, mod, sm } from './o1_teile.js';
 import { meerExtras, baueUnter, baueOben } from './o1b_meer_teile.js';
+import { gewitter } from './ace_zusatz.js';
 
 const Z = {
   tag: { h: [0xe4f2f4, 0xc8e6f2, 0xaedaf0, 0x96caea, 0x80bae2], see: [0x6fb8de, 0x5aa6d4, 0x4a94c8, 0x3c82b8], wolke: 0xffffff, ws: undefined, k: 1, du: 0xd2e4ee },
@@ -22,7 +29,7 @@ export function baue(b, opt = {}) {
   if (opt.zeit === 'unter') return baueUnter(b, opt);
   if (opt.sicht === 'oben') return baueOben(b, opt);
   const zeit = Z[opt.zeit] ? opt.zeit : opt.strudel ? 'abend' : 'tag', C = Z[zeit], k = C.k;
-  const ort = new Ort(b, { breite: 2000, hoehe: 2600, boden: 330 });
+  const ort = new Ort(b, { breite: Number(opt.breite) > 2000 ? Number(opt.breite) : 2000, hoehe: 2600, boden: 330 });
   const X0 = ort.x0 - 250, X1 = ort.x1 + 250, HY = 1000, rz = zufall(29);
   const s0 = ort.schicht(0, 0.06), m0 = s0.maler({ kontur: 0 });
   himmel(m0, X0 - 200, X1 + 200, HY - 200, 2600, C.h);
@@ -37,7 +44,14 @@ export function baue(b, opt = {}) {
   const wl = zeit === 'sturm'
     ? [{ x: -300, y: 1500, b: 900, h: 230, v: 46, seed: 2 }, { x: 500, y: 1750, b: 1000, h: 260, v: 38, seed: 5 }, { x: 1200, y: 1400, b: 800, h: 200, v: 54, seed: 7 }, { x: 100, y: 2000, b: 1100, h: 250, v: 34, seed: 9 }, { x: 900, y: 1200, b: 700, h: 150, v: 60, seed: 3 }, { x: -100, y: 1180, b: 600, h: 130, v: 66, seed: 6 }]
     : [{ x: -250, y: 1850, b: 480, h: 125, v: 15, seed: 2 }, { x: 480, y: 1540, b: 580, h: 145, v: 19, seed: 5 }, { x: 1180, y: 1950, b: 420, h: 105, v: 12, seed: 7 }, { x: 60, y: 1300, b: 340, h: 78, v: 23, seed: 9 }, { x: 1000, y: 1220, b: 300, h: 66, v: 17, seed: 11 }, { x: 1500, y: 1600, b: 440, h: 105, v: 21, seed: 4 }, { x: 700, y: 1100, b: 240, h: 44, v: 10, seed: 8 }];
+  for (let q = 1, n0 = wl.length; q * 2000 < ort.breite; q++) for (let i = 0; i < n0; i++) wl.push({ ...wl[i], x: wl[i].x + q * 2000 + (i % 3) * 140, seed: wl[i].seed + q * 13 });   // aceleben01: breiter Ort, Wolken auffüllen
   wolkenZug(ort, ort.schicht(3, 0.12), wl, { farbe: C.wolke, schattenFarbe: C.ws, kontur: 2.5 });
+  let gw = null;                                                                                        // aceleben01: Gewitter am Horizont
+  if (opt.gewitter || opt.blitz != null) {
+    const bz = typeof opt.blitz === 'string' ? opt.blitz.split(',').map(Number) : opt.blitz;
+    gw = gewitter(ort, ort.schicht(8, 0.25), { x0: X0, x1: X1, y: HY, farbe: opt.gewitterFarbe ?? { abend: 0x6c5a7c, sturm: 0x49525f, nacht: 0x27325a, rauch: 0x545052 }[zeit] ?? 0x76828f,
+      hell: zeit === 'abend' ? 0xf0a890 : undefined, blitz: bz, blitzX: Number(opt.blitz_x ?? 760), streu: Number(opt.blitz_streu ?? 260), v: 7 * k });
+  }
   if (zeit !== 'nacht') voegel(ort, ort.schicht(6, 0.2), { n: zeit === 'sturm' ? 3 : 6, y0: 1150, y1: 1750, groesse: 32, v: zeit === 'sturm' ? 130 : 70, kontur: 2, seed: 8 });
 
   // fernes Meer
@@ -58,7 +72,7 @@ export function baue(b, opt = {}) {
   // drei Wellenschichten
   const w1 = ort.schicht(20, 0.5); wellen(w1.maler({ kontur: 3, dunst: [C.du, 0.08] }), X0, X1, 790, C.see[1], { amp: 17 * k, len: 190, yU: 200, schaum: hell, versatz: 60, freq: 1.3, phase: 1, seed: 3 });
   const w2 = ort.schicht(40, 0.8); wellen(w2.maler({ kontur: 3.5 }), X0, X1, 580, C.see[2], { amp: 26 * k, len: 280, yU: -100, schaum: hell, versatz: 130, freq: 1.1, phase: 2.5, seed: 4 });
-  const w3 = ort.schicht(82, 1.1); wellen(w3.maler({ kontur: 4.5 }), X0 - 100, X1 + 100, 300, C.see[3], { amp: 36 * k, len: 380, yU: -700, schaum: hell, versatz: 40, freq: 0.95, phase: 4, seed: 5 });
+  const w3 = ort.schicht(82, 1.1); wellen(w3.maler({ kontur: 4.5 }), X0 - 100, X1 + 100, 300, C.see[3], { amp: 36 * k, len: 380, yU: opt.tief ? -1900 : -700, schaum: hell, versatz: 40, freq: 0.95, phase: 4, seed: 5 });
   // springender Fisch (taucht aus der 2. Welle auf und wieder ein – Bogenbahn, nie plötzlich im Bild)
   if (zeit === 'tag' || zeit === 'abend') {
     const kf = w1.knoten(), mf = w1.maler({ kontur: 2.5, eltern: kf });
@@ -72,5 +86,5 @@ export function baue(b, opt = {}) {
     ort.jeBild((t) => { for (const q of sp) { const u = (t * 0.8 + q.ph) % 1; q.mesh.position.set(q.x + u * 160, 330 + Math.sin(Math.PI * u) * 220 * q.g, 0); const g = q.g * Math.sin(Math.PI * u); q.mesh.scale.set(g, g, 1); } });
   }
   const ex = meerExtras(ort, { opt, zeit, C, HY, rz, X0, X1, hell });
-  return ort.fertig({ boot: [540, 330], horizont: [540, HY], moewen: [760, 1500], gestirn: [G[0], G[1]], stadt: [380, HY], strudel: [540, 470], saeule: [720, HY], fontaene: [opt.fontaene_x ?? 540, 330], ...ex.anker }, ex.mehr);
+  return ort.fertig({ boot: [540, 330], horizont: [540, HY], moewen: [760, 1500], gestirn: [G[0], G[1]], stadt: [380, HY], strudel: [540, 470], saeule: [720, HY], fontaene: [opt.fontaene_x ?? 540, 330], ...(gw ? { blitz: gw.blitzPunkte[0] ?? [Number(opt.blitz_x ?? 760), HY] } : {}), ...ex.anker }, ex.mehr);
 }

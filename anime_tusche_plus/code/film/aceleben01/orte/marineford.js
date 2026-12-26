@@ -4,6 +4,8 @@
 //   geruest – Hinrichtungsgerüst (hohe Holz/Steinplattform, Treppe, Pfahl, Henker-Podest). Anker: geruest_boden, geruest_oben (y≈780), pfahl, treppe, mitte
 //   bucht   – Bucht mit Kriegsschiffen, Eisschollen, Wasser. Anker: kai, bucht, schiff, mitte
 //   ruinen  – zerstörter Platz: Krater, Glut-Risse, Trümmer, Glocke im Turm, Rauch, Asche. Anker: ruinen_mitte, glocke, krater, mitte
+// Zusatz für aceleben01 (H03, I01), nur teil 'bucht':  opt.schiffe: false   ohne die drei ortseigenen Schiffs-Schattenrisse (Platz für Whitebeards Schiff S1 und das Kriegsschiff S4 der Szene).
+//   Neue Anker der Bucht (immer da): wasser [1200, 600] (freie Wasserfläche hinter der Kaimauer, dort stehen Schiffe der Szene und die Fontäne), kai_rand [1200, 400] (Oberkante der Mauer).
 // Bewegt: Flaggen, Wolken, Rauch, Asche, Bajonett-Blinken, Eisschollen schaukeln, Wellen, Soldaten (marschieren/stehen), Glut flackert, Glocke pendelt, Frost.
 import { Ort, himmel, wolkenZug, voegel, wellen, rauch, treiben, berge, fahne, dunkler, heller, mische, R, zufall, stein, fass, kiste, klumpen } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
@@ -81,7 +83,7 @@ export function baue(b, opt = {}) {
   } else if (teil === 'bucht') {
     const sw2 = ort.schicht(24, 0.9), w = sw2.maler({ kontur: 0 }); w.rechteck(X0, -400, X1 - X0, 1100, 0x6a8aa8);
     wellen(sw2.maler({ kontur: 3 }), X0, X1, 640, 0x5a7a9a, { amp: 12, len: 200, yU: -300, freq: 1.4, seed: 3 }); wellen(sw2.maler({ kontur: 3 }), X0, X1, 480, 0x4a6a8a, { amp: 16, len: 260, yU: -300, freq: 1.2, versatz: 90, seed: 5 });
-    schiffSilhouette(ort, sw2, 400, 700, 560, { kontur: 3, maste: 3, flagge: WEISS, phase: 0, rumpf: 0x4a4a5a, segel: WEISS }); schiffSilhouette(ort, sw2, 1500, 740, 640, { kontur: 3, maste: 3, flagge: WEISS, phase: 2, rumpf: 0x4a4a5a, segel: WEISS }); schiffSilhouette(ort, sw2, 2300, 690, 480, { kontur: 3, maste: 2, flagge: WEISS, phase: 4, rumpf: 0x4a4a5a, segel: WEISS });
+    if (opt.schiffe !== false) { schiffSilhouette(ort, sw2, 400, 700, 560, { kontur: 3, maste: 3, flagge: WEISS, phase: 0, rumpf: 0x4a4a5a, segel: WEISS }); schiffSilhouette(ort, sw2, 1500, 740, 640, { kontur: 3, maste: 3, flagge: WEISS, phase: 2, rumpf: 0x4a4a5a, segel: WEISS }); schiffSilhouette(ort, sw2, 2300, 690, 480, { kontur: 3, maste: 2, flagge: WEISS, phase: 4, rumpf: 0x4a4a5a, segel: WEISS }); }
     // Eisschollen (treiben und schaukeln)
     for (let i = 0; i < 9; i++) {
       const k = sw2.knoten(), m = sw2.maler({ eltern: k, kontur: 3 }), ww = 120 + rz() * 160, x0 = X0 + rz() * (X1 - X0), y0 = 420 + rz() * 230, ph = rz() * 6;
@@ -93,7 +95,7 @@ export function baue(b, opt = {}) {
     for (let x = X0; x < X1; x += 160) { k.rechteck(x, 400, 30, 150, 0x5a4a40, { kontur: 3.5 }); } k.rechteck(X0, 540, X1 - X0, 20, 0x5a4a40, { kontur: 4 });
     for (const x of [200, 1300, 2100]) { k.rechteck(x - 18, 400, 36, 90, 0x3a3a44, { kontur: 4 }); k.kreis(x, 495, 22, 0x4a4a54, { kontur: 3.5 }); }
     soldaten(ort.schicht(36, 1), -300, 6, 440, 130, 0, 'stehen');
-    Object.assign(anker, { kai: [700, 400], bucht: [1200, 500], schiff: [1500, 740], mitte: [700, 400] });
+    Object.assign(anker, { kai: [700, 400], bucht: [1200, 500], schiff: [1500, 740], mitte: [700, 400], wasser: [1200, 600], kai_rand: [1200, 400] });
   } else {                                                                                                                  // ruinen
     const sg2 = ort.schicht(32, 1), r = sg2.maler({ kontur: 5 });
     r.teil([[X0, -400], [X0, 420], [500, 380], [900, 460], [1100, 150], [1700, 150], [1900, 440], [2300, 390], [X1, 420], [X1, -400]], dunkler(BO, 0.2), { schatten: 14 });     // Krater in der Mitte

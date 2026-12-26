@@ -24,6 +24,13 @@ export const ANSICHTEN = {
   brand_rechts: { opt: BRAND, figs: [], cam: { x: 1500, y: 960, zoom: 1.0 } },
   brand_nah: { opt: BRAND, figs: [['ace', 'ace', 0.55, 'wut']], cam: { x: 540, y: 880, zoom: 1.6 } },
   brand_ohne_leute: { opt: { ...BRAND, leute: false }, figs: [], cam: { x: 540, y: 960, zoom: 1.0 } },
+  brand_c03: { opt: BRAND, figs: [['ace', 'ace', 0.55, 'wut'], ['pirat', 'pirat_1', 0.45, 'schreck', { nr: 1 }], ['pirat', 'pirat_2', 0.45, 'schreck', { nr: 2 }], ['pirat', 'pirat_3', 0.45, 'schreck', { nr: 3 }], ['pirat', 'pirat_4', 0.45, 'wut', { nr: 0 }]], cam: { x: 640, y: 900, zoom: 0.8 } },
+  brand_flucht: { opt: BRAND, figs: [['dadan', 'flucht', 0.45, 'ernst'], ['ace', [-640, 400], 0.55, 'schreck']], cam: { x: -560, y: 880, zoom: 0.95 } },
+  brand_links: { opt: BRAND, figs: [], cam: { x: -420, y: 960, zoom: 1.0 } },
+  brand_dadan2: { opt: BRAND, figs: [['dadan', [-20, 394], 0.45, 'wut'], ['ace', [270, 400], 0.55, 'schreck']], cam: { x: 100, y: 960, zoom: 1.36 } },   // wie in sz_C03 („Dadan packt Ace“)
+  brand_ace2: { opt: BRAND, figs: [['ace', [270, 400], 0.55, 'ernst']], cam: { x: 165, y: 900, zoom: 1.4 } },                                                  // wie in sz_C03 („Ace vor dem Schuppen“)
+  brand_weit_leer: { opt: BRAND, figs: [], cam: 'totale' },
+  brand_kamm: { opt: BRAND, figs: [], cam: { x: 1040, y: 1250, zoom: 1.0 } },
   // ---- B05 draußen und C02: ohne Feuer, Abend
   abend_b05: { opt: ABEND, figs: [['sabo', 'sabo', 0.55, 'froh'], ['ace', 'vor_schuppen', 0.55, 'ernst'], ['ruffy', 'ruffy', 0.55, 'traurig']], cam: { x: 250, y: 860, zoom: 1.0 } },
   abend_c02: { opt: ABEND, figs: [['ace', 'vor_schuppen', 0.55, 'schreck'], ['sabo', 'sabo_weg', 0.55, 'traurig']], cam: { x: 500, y: 860, zoom: 1.0 } },

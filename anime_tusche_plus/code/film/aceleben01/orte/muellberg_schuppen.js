@@ -2,6 +2,8 @@
 // Innenansicht von vorn: Rückwand aus schiefen Brettern mit Ritzen (Abendlicht fällt in Strahlen auf den Boden), Giebeldach, Querbalken mit Seil, pendelnde Öllampe,
 // links/rechts Müllhaufen (Reifen, Fässer, Fernseher, Stuhl, Fahrradrad, Flaschen), Lehmboden mit Müll, Pfütze. Palette: Rostbraun, Graugrün, schmutziges Gelb, Lichtgold.
 // opt.teil: 'innen' (Standard) | 'schatten' (Nahe Schattenwand: helle Bretterwand mit Lampenlicht, Schatten einer ausholenden Faust + des hängenden Jungen)
+// Zusatz für aceleben01 (B05), nur teil 'schatten':  opt.schatten: 'faust' (Standard = wie bisher: ausholende Faust und hängender Junge) |
+//   'ruhig' (drei große, ruhige Schatten von Männern an der Wand, sie wiegen nur leicht; kein Schlag, kein Kind; opt.schattenX: Mitte, 555; opt.schattenGroesse: 0.64; opt.schattenAbstand: 300) | 'leer' (nur die helle Wand, für eigene Schatten der Szene).
 // opt.bruch: Sekunde (Szenenzeit), in der die drei mittleren Bretter nach vorn auf den Boden kippen und Staub aufstiebt (ohne opt.bruch bleibt die Wand heil).
 // Anker: seil_ende [560,1130] (Hand-/Fesselpunkt am Seil), balken [560,1400], wand [640,900] (Mitte der Bruchstelle), lampe, boden, tuer, schattenwand [540,980], ratte, haufen_l, haufen_r
 // Bewegung: Staub im Licht schwebt, Ratte huscht von Haufen zu Haufen, Lampe pendelt und flackert, Seil schwingt, Bretter knarren (wackeln), Müllrauch + Krähen draußen durch die Ritzen,
@@ -9,6 +11,7 @@
 import { Ort, klumpen, himmel, voegel, rauch, wolkenZug, fass, kiste, stein, schrift, dunkler, heller, mische, R, zufall } from './bau_ort.js';
 import { ellipse } from '../flach2d/form2d.js';
 import { mod, sm, rot, planken } from './o1_teile.js';
+import { schattenLeute } from './ace_zusatz.js';
 
 const ROST = 0x8a5a3c, GRAU = 0x7c8a74, GELB = 0xcdb866, BRAUN = 0x6e4a32, LICHT = 0xffd890;
 const SKY = [0xffe0a8, 0xfbbd88, 0xea9a84, 0xbb88a2, 0x8a76a6];
@@ -237,6 +240,8 @@ export function baue(b, opt = {}) {
     const mbk = ss.maler({ kontur: 2.6, ohneTon: true });
     for (let xx = -90; xx < 1400; xx += 98) { mbk.linie([[xx, 480], [xx, 1480]], 11, 0x7a5030); mbk.linie([[xx + 10, 480], [xx + 10, 1480]], 3, 0xb88a50); if (rz() > 0.5) mbk.linie([[xx + 20, 700 + rz() * 400], [xx + 80, 720 + rz() * 400]], 2.4, 0xa87a40); }
     mbk.rechteck(-100, 800, 1500, 40, 0x6a4a30, { kontur: 3.5 });
+    if (opt.schatten === 'ruhig') schattenLeute(ort, ss, { x: opt.schattenX ?? 555, y: 470, farbe: 0x3a2418, k: opt.schattenGroesse ?? 0.64, abstand: opt.schattenAbstand ?? 300, lampe: [1010, 1180] });   // aceleben01: ruhige Schatten
+    if (opt.schatten == null || opt.schatten === 'faust') {
     // Schattenfiguren (dunkel, weich): Schläger links mit Arm + Faust, Junge hängend rechts
     const sh = ss.knoten(), msh = ss.maler({ eltern: sh, kontur: 0, ohneTon: true });
     const SC = 0x3a2418;
@@ -255,6 +260,7 @@ export function baue(b, opt = {}) {
       sh.position.x = 130 + 60 * hol - 30 * sto; sh.rotation.z = -0.07 * hol + 0.08 * sto;
       hang.rotation.z = 0.04 * Math.sin(t * 0.9) + (p > 0.62 ? 0.07 * Math.exp(-(p - 0.62) * 5) * Math.sin((p - 0.62) * 22) : 0);
     });
+    }
   }
   // dunkle Vordergrund-Kanten (Tiefe), weit außen, verdecken keine Figur
   const sv = ort.schicht(84, 1.12), mv = sv.maler({ kontur: 3.5, ohneTon: true });
