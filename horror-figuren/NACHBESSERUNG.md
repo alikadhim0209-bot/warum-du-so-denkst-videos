@@ -50,3 +50,4 @@ Alle acht laufenden Film-Chats haben die neue Tonregel. **Die Besichtigung** (04
 ## Stand 26.12., 17:35 Uhr
 **Dein Mann teilt seinen Standort** (63d45220 angesehen): Auto, Fahrt, Lenkrad, Kommissarin gut. Zurückgegeben: Hautton Karin/Kommissarin (läuft), Holger viel ekliger, Schreck 1:20 mit Kieferruck, Schluss mit Ruck nach hinten, Faust am Seil, Bäume am Seitenfenster, sichtbare Handstellen, Schlamm, Titelbilder. Einplanen nur nach Ja (Vorschlag Do 7.1., 10 Uhr).
 **Die Besichtigung**: Es gilt die Fassung mit vier Schlägen (Ton 4f6eb27a) plus Bild c9c8f761 plus Hautton 1:04 und 0:07, pinke Fläche 1:13.
+**Wenn der Regen über dir verstummt** (c4ca081d angesehen): Kombi, Wohnmobil, Krüger, Büro gut. Zurückgegeben: Hände auf der Decke, Schreckton an drei Stellen (43,3 s, ca. 1:36, Schluss), härterer Schluss, Standbilder 24,8 und 32,5 s, Hautton 23:09 gegen 3:12, Texte. Im Sendeplan steht bis dahin die alte Fassung (Mi 6.1., 16 Uhr).
