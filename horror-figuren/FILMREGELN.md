@@ -82,6 +82,8 @@ Wörtlich: „Die Monster oder Bösewichte sollten sehr verstörend sein. Vor al
 
 - **Nicht unfreiwillig komisch (Nutzer, 26.12.):** Abstehende Zacken, Streifen oder Arme rund um den Kopf wirken wie ein Seestern. Gruselig ist, was hängt, spannt, sich unter der Haut bewegt oder zu lange stillhält. Vor dem Ruck eine halbe Sekunde Ruhe.
 
+- **Nie unfreiwillig anstößig (Prüfung 26.12., „Menge: null“):** Körper, Köpfe und Mäuler von Wesen dürfen in keinem Bild an Geschlechtsteile erinnern: keine glatten rosa Wülste mit runden Kuppen, keine fleischigen Spalten. Jede Form auch zugeklappt, von weitem und im Übergang ansehen.
+
 ### Zähne (feste Regel, Nutzer, 24.12.)
 - Zähne sind ein festes Gebiss: Die obere Reihe sitzt am Schädel, die untere dreht sich mit dem Kiefer. Sie verbiegen sich nie, ragen nie durch Lippe oder Wange, und hinten im Mund wird es dunkel. Das macht `mund()` in `bau/figur.py`; keine eigenen Zähne im Filmskript (außer bei Monstern).
 - **Pflicht für jede Figur, die den Mund öffnet:** `python3 film/mundtest.py <figuren> aus.jpg gefuehl` und `… laut 25`, danach `film/zahnlupe.py` und die Münder groß ansehen. Im fertigen Film jede Nahaufnahme mit offenem Mund vergrößern.
