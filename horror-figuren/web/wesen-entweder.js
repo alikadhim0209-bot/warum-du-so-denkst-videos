@@ -11,7 +11,7 @@ export function wesenHaut(G) {
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         { float e=.012, w0=wfalt(vRuhe); vec3 g=vec3(wfalt(vRuhe+vec3(e,0,0))-w0,wfalt(vRuhe+vec3(0,e,0))-w0,wfalt(vRuhe+vec3(0,0,e))-w0)/e; normal=normalize(normal+(viewMatrix*vec4(g,0.)).xyz*${zahn ? '.0' : '.062'}); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-        ${zahn ? '' : `{ float w0=wfalt(vRuhe); diffuseColor.rgb*=1.05-.42*smoothstep(.42,.86,w0); float ad=abs(wn(vRuhe*2.6+4.)-.5); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.23,.10,.17),.34*(1.-smoothstep(.0,.030,ad))); }`}`)
+        ${zahn ? '' : `{ float w0=wfalt(vRuhe); diffuseColor.rgb*=1.05-.42*smoothstep(.42,.86,w0); float ad=abs(wn(vRuhe*2.6+4.)-.5); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.11,.08),.34*(1.-smoothstep(.0,.030,ad))); }`}`)
       .replace('#include <opaque_fragment>', `{ vec3 V=normalize(vViewPosition); float gl=0.; 
           #if NUM_DIR_LIGHTS > 0
           for(int i=0;i<NUM_DIR_LIGHTS;i++){ vec3 h=normalize(directionalLights[i].direction+V); gl=max(gl,pow(max(dot(normal,h),0.),70.)*min(1.,length(directionalLights[i].color)*.5)); }

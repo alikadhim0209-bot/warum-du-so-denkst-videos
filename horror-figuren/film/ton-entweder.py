@@ -1,4 +1,4 @@
-"""Ton fuer "Entweder, oder": fertige Stimmen, dazu nur Aufnahmen aus dem privaten Repo (KL=Ordner klaenge, KN=klaenge-nutzer). Links nur links, Rechts nur rechts, Mila am Ende in der Mitte.
+"""Ton fuer "Entweder, oder": fertige Stimmen, dazu nur Aufnahmen aus dem privaten Repo (KL=Ordner klaenge, KS=zentrale/sounds), alles ElevenLabs. Links nur links, Rechts nur rechts, Mila am Ende in der Mitte.
 python3 film/ton-entweder.py <build>  ->  roh.wav, schreck.wav, fx.wav, ereignisse.json, schreckzeiten.json; danach schreckton.py misch   (schritte-entweder.json = Aufsetzzeiten der Fuesse aus dem Bild)"""
 import json, os, sys, numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -6,11 +6,11 @@ from scipy.signal import fftconvolve
 from scipy.ndimage import maximum_filter1d
 from schreckton import schlag, stille
 from schritte import lade, filt, treffer, anschlag, einzeln, SR
-B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KN = os.environ.get('KN', '/home/user/claude-ai/klaenge-nutzer'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR
+B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KS = os.environ.get('KS', '/home/user/claude-ai/zentrale/sounds'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; D = P['dauer']; N = int(D*SR); T = np.arange(N)/SR
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
 _k = {}
 def k(n):
-    if n not in _k: x = lade(f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
+    if n not in _k: x = lade(next(q for q in (f'{KL}/{n}.ogg', f'{KS}/{n}.mp3') if os.path.exists(q))); _k[n] = x/np.abs(x).max()
     return _k[n]
 def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = min(len(x)//2, max(1, int(ein*SR))), min(len(x)//2, max(1, int(aus*SR))); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
 norm = lambda x: x/np.abs(x).max()
@@ -114,24 +114,30 @@ MO = a('MORGEN'); leg(at, MO - .05, rand(filt(k('polizei_fern_2'), 250, 1700)[in
 lauern(a('KANNE', .35), e('R2', -.1), .75); [leg(wz, a('M3', d), tempo(gleit, q), .13, s*.95) for d, q, s in ((-.10, 1.3, -1), (-.02, 1.5, 1))]
 leg(fx, a('DREHT', .7), norm(filt(st('stuhl_2', .5, 1.3, .1, .3), 150, 2600)), .05); leg(wz, a('H8', -.1), tempo(nass[1], .8), .14, -.95); leg(wz, a('H8', .02), tempo(nass[0], 1.1), .14, .95)
 FF = a('FLIEGT', .34); tr(FF, rand(m_hell[:int(.24*SR)], .002, .14), .30, 'Daumen schnippt')
-# ---- Musik: Dateien des Nutzers und die Spannungsaufnahmen, unter den Stimmen leise, vor jedem Schreck weg
-_u = {}
-def nutzer(n):
-    if n not in _u: _u[n] = lade(os.path.join(KN, next(f for f in sorted(os.listdir(KN)) if f.startswith(n))))
-    return _u[n]
+# ---- Klangteppich nur aus ElevenLabs-Aufnahmen, unter den Stimmen leise, vor jedem Schreck weg
 def spur(q, t0, t1, kurve, g, ab_=0., lo=32, hi=3200, pan=0., ein=.8, aus=.5):
-    x = (nutzer(q[2:]) if q.startswith('N:') else k(q))[int(ab_*SR):]; x = filt(x[:int((t1 - t0)*SR)], lo, hi); x = eb(x); z = t0 + np.arange(len(x))/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), min(ein, len(x)/SR/3), min(aus, len(x)/SR/3)), g, pan)
+    x = k(q)[int(ab_*SR):]; x = filt(x[:int((t1 - t0)*SR)], lo, hi); x = eb(x); z = t0 + np.arange(len(x))/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), min(ein, len(x)/SR/3), min(aus, len(x)/SR/3)), g, pan)
 spur('spannung_teppich_1', 0, 5.2, [(0, 1.), (5, 1.4)], .020, 1, ein=.05); spur('herz_schneller_1', .1, 5.1, [(.1, .7), (5, 1.3)], .018, 2, 30, 1400)
-spur('N:The_Sound_From_Below', a('K0', -.1), e('FERNSEHER', .1), [(a('K0'), .5), (a('FERNSEHER'), .8), (e('FERNSEHER'), 1.6)], .020, 20)
-spur('N:Doppelg', AN - .2, OH + .4, [(AN, .45), (TR, .9), (a('H2'), .8), (OH, 1.2)], .017, 1, 40, 2600, ein=1.2, aus=.8)
+spur('drone_dunkel', a('K0', -.1), e('FERNSEHER', .1), [(a('K0'), .5), (a('FERNSEHER'), .9), (e('FERNSEHER'), 1.6)], .020, 4, 32, 800)
+spur('spannung_teppich_1', AN - .2, AN + 13.5, [(AN, .45), (TR, .9), (AN + 13.5, .8)], .017, 0, 40, 2400, ein=1.2, aus=1.5); spur('spannung_teppich_2', AN + 12, OH + .4, [(AN + 12, .5), (a('H2'), .8), (OH, 1.2)], .017, 0, 40, 2400, ein=1.5, aus=.8)
 spur('geigen_steigen_1', RISS - 12, RISS, [(RISS - 12, .15), (OH, .6), (RISS, 1.7)], .013, 3, 200, 6500, ein=2, aus=.01); spur('herz_schneller_2', OH - 5, RISS, [(OH - 5, .4), (RISS, 1.6)], .018, 5, 30, 1400, aus=.01)
 spur('drone_dunkel', HN - .3, MG + .1, [(HN, .5), (KG + .2, .9), (a('K2'), 1.2), (MG, 1.4)], .020, 2, 32, 700, ein=.8, aus=.1); spur('geigen_steigen_2', KG + .3, MG, [(KG + .3, .2), (K1, .5), (MG, 1.3)], .011, 5, 200, 6000, aus=.05)
 spur('spannung_teppich_2', MG + 2.1, S2 - .5, [(MG + 2.1, .5), (a('H6'), .8), (S2 - .5, 1.2)], .017, 3, 32, 2600, ein=.6, aus=.1); spur('herz_schneller_1', a('H6', -.3), S2 - .5, [(a('H6'), .6), (S2 - .5, 1.6)], .019, 8, 30, 1400, aus=.05)
-spur('N:The_Sound_From_Below', S2 + 1.6, KT + 2.9, [(S2 + 1.6, .4), (WG, .9), (WG + 3, 1.3), (KT + 2.9, 1.0)], .021, 44, 32, 2800, ein=.8, aus=.6)
+spur('drone_dunkel', S2 + 1.6, KT + 2.9, [(S2 + 1.6, .5), (WG, .9), (WG + 3, 1.3), (KT + 2.9, 1.0)], .021, 1, 32, 800, ein=.8, aus=.6); leg(at, WG - .1, rand(filt(k('raum-grillen_nacht'), 900, 6500)[:int(5.2*SR)], .6, .8)*np.linspace(1, .55, int(5.2*SR)), .06, .2)
 spur('drone_dunkel', SE - .2, SS + .1, [(SE, .6), (a('K3'), .8), (SS, 1.2)], .019, 6, 32, 600); spur('geigen_steigen_1', SS - 7, SS + 2.72, [(SS - 7, .15), (SS, .7), (SS + 2.7, 2.2)], .015, 5.2, 180, 6500, ein=2, aus=.03); spur('herz_schneller_2', SS - 3, SS + 2.72, [(SS - 3, .5), (SS + 2.7, 1.8)], .021, 8, 30, 1400, aus=.03)
 spur('spannung_teppich_1', a('KANNE', -.4), a('M3', .12), [(a('KANNE'), .5), (a('M3'), 1.2)], .016, 6, 32, 2600, aus=.04)
 spur('drone_dunkel', a('DREHT', .3), S3 - .7, [(a('DREHT'), .3), (S3 - .7, 1.4)], .020, 10, 32, 600, aus=.05); spur('geigen_steigen_2', a('DREHT', .5), S3 - .7, [(a('DREHT', .5), .2), (S3 - .7, 1.7)], .013, 9, 200, 6500, aus=.04); spur('herz_schneller_1', a('DREHT', .3), S3 - .72, [(a('DREHT'), .5), (S3 - .7, 1.7)], .020, 9, 30, 1400, aus=.04)
 spur('herzschlag', e('H9', .1), D, [(e('H9'), 1.), (D, .9)], .016, .3, 30, 700, ein=.2, aus=.4); spur('drone_dunkel', e('H9', .1), D, [(0, 1.)], .010, 14, 32, 400, ein=.6, aus=.5)
+# ---- Herzrasen vorn, wo jemand Angst hat: wird schneller und lauter, danach ruhiger (Kurve: Zeit, Staerke, Tempo)
+herz = np.zeros((N, 2)); HZ = k('mensch-herzschlag_laut'); hz = einzeln(filt(HZ, 32, 1500))
+def rasen(P, g=.30):
+    t = P[0][0]; i = 0; za, st_, te = zip(*P)
+    while t < P[-1][0]:
+        x = norm(rand(hz[i % len(hz)][:int(.34*SR)], .004, .10)); leg(herz, t, x, g*np.interp(t, za, st_)); leg(herz, t + .30*60/np.interp(t, za, te), x, .62*g*np.interp(t, za, st_)); t += 60/np.interp(t, za, te); i += 1
+rasen([(a('K0', .1), .9, 122), (a('FERNSEHER'), .9, 128), (e('FERNSEHER', -.3), 1.15, 140)])
+rasen([(OH + .1, .7, 112), (RISS - .15, 1.25, 152)])
+rasen([(a('K1', .2), .55, 104), (a('K2'), .95, 126), (MG + .1, 1.1, 134), (MG + 3.6, .75, 112)])
+rasen([(KT + .2, .8, 116), (SE, .9, 124), (a('K3'), .9, 132), (SS, 1.1, 142), (SS + 2.65, 1.3, 156)])
 # ---- drei Schrecks, der letzte ist der staerkste
 DICHT = 7; sch = np.zeros((N, 2))
 for t, n, g, frei, hart in ((S1, ('schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_1'), 1.09, a('K0', .02), .24), (S2, ('schreck_schlag_1', 'schrei_verzerrt_2', 'geigen_reissen_1', 'knochen_brechen_1'), .96, a('L1', .02), .75), (S3, ('schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2', 'schreck_schlag_1'), 1.12, a('H9', .05), .95)):
@@ -151,7 +157,8 @@ for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila',
     else: x = filt(x, 80); x = x + .25*filt(np.pad(x, (int(.011*SR), 0))[:N], 300, 2600)   # nass und ganz dicht am Ohr
     sp += pansp(x*np.interp(T, [4.9, 5.2], [.90, 1]), p, g)
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .50*np.clip(h/.05, 0, 1); mduck = 1 - .85*np.clip(maximum_filter1d(h, int(.5*SR))/.04, 0, 1); mduck = np.convolve(mduck[::48], np.hanning(301)/np.hanning(301).sum(), 'same').repeat(48)[:N]; mduck[-SR//4:] = 1; mduck[:SR//4] = 1
-H = {'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()); m = sp*.92 + hg; assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); e0 = int(.12*SR); m[-e0:] *= np.linspace(1, 0, e0)[:, None]
+herz *= (1 - .55*np.clip(maximum_filter1d(h, int(.2*SR))/.05, 0, 1))[:, None]
+H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()); m = sp*.92 + hg; assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); e0 = int(.12*SR); m[-e0:] *= np.linspace(1, 0, e0)[:, None]
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([float(q) for q in (S1, S2, S3)], open(B + '/schreckzeiten.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'Schreck'], open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sn = lambda x, q: x[int(q['a']*SR):int(q['b']*SR)]
 for nm, X in (('Stimme zu allem', hg), ('Stimme zu Musik', H['mus'])): print(nm, 'dB:', ' '.join(f"{q}:{db(sn(sp, z)*.92) - db(sn(X, z)):.0f}" for q, z in Z.items() if z.get('w')))

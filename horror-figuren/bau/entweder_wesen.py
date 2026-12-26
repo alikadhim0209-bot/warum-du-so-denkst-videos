@@ -79,8 +79,9 @@ def druck(o, V, N):   # wie weit der Stoff unter den Fingern nachgibt
     for W in o['finger']:
         P = W.P[1:]; r = W.r[1:]; d, i = cKDTree(P).query(V); q = V - P[i]; n = W.nn[1:][i]; lat = np.linalg.norm(q - n*(q*n).sum(1, keepdims=True), axis=1); nah = d < .5; rr = r[i]; h = (q*n).sum(1); tief = np.maximum(tief, nah*np.where(h > -.3, np.maximum(.95*rr*np.exp(-(lat/(1.55*rr))**4)*(1), 0), 0)); wulst = np.maximum(wulst, nah*.022*np.exp(-((lat - 2.4*rr)/(.7*rr))**2))
     return N*(wulst*(tief < .02) - tief)[:, None]
-HOEHLE = {1: [((-.14, .10, .60), .23, .34), ((.36, .14, .52), .19, .26)], -1: [((.10, .24, .66), .14, .13), ((-.38, .30, .58), .13, .12)]}
-FARB = [('#cbb98c', '#8d7748', '#e6dab4'), ('#d58f86', '#9c4f5c', '#eec0b0')]
+HOEHLE = {1: [((-.20, .14, .56), .19, .42), ((.27, .16, .52), .17, .38)], -1: [((.12, .26, .70), .19, .36), ((-.38, .30, .62), .17, .32)]}
+MUND = {1: (.02, .36, -.24, .52), -1: (.30, .42, -.30, .62)}   # Mitte x, halbe Breite, y, z: beide haben einen breiten Mund mit Zaehnen
+FARB = [('#cbb98c', '#8d7748', '#e6dab4'), ('#8b8a80', '#4c4d47', '#bdbaa9')]
 def rauschen(P, k, s): p = P*k; return (np.sin(p[:, 0]*1.7 + 1.9*np.sin(p[:, 1]*1.3 + s) + s) + np.sin(p[:, 1]*2.1 + 1.7*np.sin(p[:, 2]*1.1 + 2*s)) + np.sin(p[:, 2]*1.9 + 1.5*np.sin(p[:, 0]*.9 + 3*s)))/3
 def wesen(f, o=None):
     """liefert Teil-Liste; f = Figur mit Hanas Skelett"""
@@ -95,8 +96,9 @@ def wesen(f, o=None):
     for s in (1, -1):   # keine Augen: Links leere, zugewachsene Hoehlen, Rechts zugeschwollen; Rechts grinst seitlich am Trichter
         sk = o['schaedel'][s]
         for q, r, t in (HOEHLE[s]): e = np.linalg.norm(X - (sk + q), axis=1).reshape(n); d = d + t*np.exp(-(e/r)**2)
-        if s < 0:
-            for u in np.linspace(-1, 1, 41): c = sk + np.array([-.30*s + .42*u, -.30 + .20*u*u, .62 - .12*abs(u)]); lo = np.maximum(0, np.floor((c - .4 - F.lo)/H).astype(int)); hi = np.minimum(n, np.ceil((c + .5 - F.lo)/H).astype(int)); sl = tuple(slice(a, b) for a, b in zip(lo, hi)); e = X.reshape(*n, 3)[sl] - c; h = .085*np.sqrt(max(0, 1 - u*u)) + .012; e = (e/np.array([.05, h, .26])); d[sl] = np.maximum(d[sl], (1 - np.linalg.norm(e, axis=-1))*.05)
+        if 1:
+            mx, mb, my, mz = MUND[s]
+            for u in np.linspace(-1, 1, 41): c = sk + np.array([mx + mb*u, my + .20*u*u, mz - .12*abs(u)]); lo = np.maximum(0, np.floor((c - .4 - F.lo)/H).astype(int)); hi = np.minimum(n, np.ceil((c + .5 - F.lo)/H).astype(int)); sl = tuple(slice(a, b) for a, b in zip(lo, hi)); e = X.reshape(*n, 3)[sl] - c; h = .085*np.sqrt(max(0, 1 - u*u)) + .012; e = (e/np.array([.05, h, .26])); d[sl] = np.maximum(d[sl], (1 - np.linalg.norm(e, axis=-1))*.05)
         ear = o['ohr'][s]; ax = sk - ear; l = np.linalg.norm(ax); ax /= l; u1 = np.cross(ax, [0, 1, 0]); u1 /= np.linalg.norm(u1); u2 = np.cross(u1, ax); Y = X - ear; t = Y @ ax/l; w = np.arctan2(Y @ u2, Y @ u1); fen = np.exp(-((t - .52)/.26)**2)*(np.linalg.norm(Y - (Y @ ax)[:, None]*ax, axis=1) < .75); d = d + (.026*fen*np.sin((13 if s > 0 else 9)*w + 2.2*np.sin(t*7 + s))).reshape(n)
     d = np.maximum(d, -(F.d - .03)); k = .07; d = np.where(fing > 900, d, np.where(d > 900, fing, smin(d, np.minimum(fing, 5), k)))
     V, T, _, _ = marching_cubes(d.astype(np.float32), 0., spacing=(H, H, H)); V = V + F.lo; T = T[:, ::-1] if True else T
@@ -127,16 +129,19 @@ def wesen(f, o=None):
     # ---- Farbe: Grundton je Haelfte, in der Mitte verwachsen, tiefe Stellen dunkler, Adern, feuchte Lippen
     seite = st(V[:, 0], -.35, .35)[:, None]; tief = weich(((weich(V, 14) - V)*N).sum(1, keepdims=True), 1); r1, r2 = rauschen(V, 3.1, 4.)[:, None], rauschen(V, 8.5, 7.)[:, None]; C = 0
     for i, w in ((0, seite), (1, 1 - seite)): a, b, h = (hexc(q) for q in FARB[i]); c = a + (b - a)*np.clip(.18 + .38*r1 + np.clip(tief*26, -.3, 1.), 0, .9) + (h - a)*np.clip(-tief*22 + .15*r2, 0, .7); C = C + w*c
-    ad = np.abs(rauschen(V, 5.0, 11.) + .35*rauschen(V, 13., 5.))[:, None]; C = C + (hexc('#5a3350') - C)*np.clip((.055 - ad)/.055, 0, 1)*(.42*(1 - seite) + .22*seite)
-    lm = sum(M[:, j] for j, W in enumerate(S) if W.art == 'L')[:, None]; tm = sum(M[:, j]*st(U[:, j], .70, 1.) for j, W in enumerate(S) if W.art == 'T')[:, None]; C = C + (hexc('#7c2a34') - C)*np.clip(lm*.85 + tm*.7, 0, .85)
-    fm = sum(M[:, j]*st(U[:, j], .88, .97) for j, W in enumerate(S) if W.art == 'F')[:, None]; C = C + (hexc('#4b3a26') - C)*fm*.55
+    ad = np.abs(rauschen(V, 5.0, 11.) + .35*rauschen(V, 13., 5.))[:, None]; C = C + (hexc('#33362f') - C)*np.clip((.055 - ad)/.055, 0, 1)*(.42*(1 - seite) + .22*seite)
+    lm = sum(M[:, j] for j, W in enumerate(S) if W.art == 'L')[:, None]; tm = sum(M[:, j]*st(U[:, j], .70, 1.) for j, W in enumerate(S) if W.art == 'T')[:, None]; C = C + (hexc('#241d16') - C)*np.clip(lm*.85 + tm*.7, 0, .85)
+    fm = sum(M[:, j]*st(U[:, j], .88, .97) for j, W in enumerate(S) if W.art == 'F')[:, None]; C = C + (hexc('#1d1812') - C)*fm*.85
     for s in (1, -1):
-        for q, r_, t in HOEHLE[s]: C = C + (hexc('#4a3522' if s > 0 else '#7a2f48') - C)*(np.exp(-(np.linalg.norm(V - (o['schaedel'][s] + np.array(q) - [0, 0, .10]), axis=1)/(r_*1.05))**2)*(.80 if s > 0 else .55))[:, None]
+        for q, r_, t in HOEHLE[s]: C = C + (hexc('#0b0906') - C)*(np.exp(-(np.linalg.norm(V - (o['schaedel'][s] + np.array(q) - [0, 0, .10]), axis=1)/(r_*1.05))**2)*1.0)[:, None]
     for W in S:
-        if W.i == 9 and W.art == 'K': c, r_ = W.P[0], W.r[0]; e = np.linalg.norm(V - (c + (c - o['schaedel'][-1])/np.linalg.norm(c - o['schaedel'][-1])*r_), axis=1); C = C + (hexc('#efe0a8') - C)*(np.exp(-(e/(r_*.55))**2)*.85)[:, None]; C = C + (hexc('#a63a4e') - C)*(np.exp(-((e - r_*1.25)/(r_*.5))**2)*.40)[:, None]
-    sk = o['schaedel'][-1]; gr = np.zeros(len(V))
-    for u in np.linspace(-1, 1, 41): gr = np.maximum(gr, np.exp(-(((V - (sk + [.30 + .42*u, -.30 + .20*u*u, .55 - .12*abs(u)]))/[.05, .10, .22])**2).sum(1)))
-    C = C + (hexc('#2a0a12') - C)*(gr[:, None]*.9)
+        if W.i == 9 and W.art == 'K': c, r_ = W.P[0], W.r[0]; e = np.linalg.norm(V - (c + (c - o['schaedel'][-1])/np.linalg.norm(c - o['schaedel'][-1])*r_), axis=1); C = C + (hexc('#cfc79c') - C)*(np.exp(-(e/(r_*.55))**2)*.85)[:, None]; C = C + (hexc('#3a3a30') - C)*(np.exp(-((e - r_*1.25)/(r_*.5))**2)*.40)[:, None]
+    gr = np.zeros(len(V))
+    for s in (1, -1):
+        sk = o['schaedel'][s]; mx, mb, my, mz = MUND[s]
+        for u in np.linspace(-1, 1, 41): gr = np.maximum(gr, np.exp(-(((V - (sk + [mx + mb*u, my + .20*u*u, mz - .07 - .12*abs(u)]))/[.05, .10, .22])**2).sum(1)))
+        ear = o['ohr'][s]; ax = sk - ear; ax = ax/np.linalg.norm(ax); Y = V - ear; t_ = Y @ ax; ra = np.linalg.norm(Y - t_[:, None]*ax, axis=1); gr = np.maximum(gr, (t_ < .30)*np.exp(-(ra/.30)**4)*1.05)   # der Trichter ist ein offenes schwarzes Maul, keine Kuppe
+    C = C + (hexc('#0a0806') - C)*(np.clip(gr, 0, 1)[:, None]*.95)
     # ---- Verformungen
     Mo = {}
     for s, b in ((1, 'l'), (-1, 'r')):
@@ -175,7 +180,11 @@ def wesen(f, o=None):
     lp = o['lippe'][1]; mi = lp.mean(0); nl = F.nn(lp)
     for i in range(0, 32, 1): a = lp[i] - (lp[i] - mi)*.10*(i % 2); kegel(a - nl[i]*.02, F.auf([a - nl[i]*.12 - (lp[i] - mi)*.10], .025)[0], .026 + .008*(i % 3 == 0), '#e2cf98')
     za = o_
-    for i, u in enumerate(np.linspace(-.92, .92, 17)): c = sk + np.array([.30 + .42*u, -.30 + .20*u*u, .62 - .12*abs(u)]); h = .085*np.sqrt(1 - u*u); [kegel(c + [0, g*h*1.15, -.075], c + [rng.normal(0, .006), g*h*.06, -.062], .026, ['#dccb9c', '#cdb884', '#e6d9b2'][i % 3], stumpf=.42) for g in (1, -1)]
+    lp = o['lippe'][-1]; mi = lp.mean(0); nl = F.nn(lp)
+    for i in range(0, 32): a = lp[i] - (lp[i] - mi)*.08*(i % 2); kegel(a - nl[i]*.02, F.auf([a - nl[i]*.12 - (lp[i] - mi)*.10], .025)[0], .028 + .010*(i % 3 == 0), '#cfc39a')
+    for s in (1, -1):
+     sk = o['schaedel'][s]; mx, mb, my, mz = MUND[s]
+     for i, u in enumerate(np.linspace(-.92, .92, 17)): c = sk + np.array([mx + mb*u, my + .20*u*u, mz - .12*abs(u)]); h = .085*np.sqrt(1 - u*u); [kegel(c + [0, g*h*1.15, -.075], c + [rng.normal(0, .006), g*h*.06, -.062], .026, ['#dccb9c', '#cdb884', '#e6d9b2'][i % 3], stumpf=.42) for g in (1, -1)]
     if Zv: teile.append(Teil(np.array(Zv), np.array(Zt), np.array(Zc), np.tile(kopf, (len(Zv), 1)), {'kopfweg': np.stack([np.sign(np.array(Zv)[:, 0])*.95, np.full(len(Zv), .22), np.full(len(Zv), -.75)], 1)}, None, kante=.5))
     return teile
 def bau(ziel, f=None):
