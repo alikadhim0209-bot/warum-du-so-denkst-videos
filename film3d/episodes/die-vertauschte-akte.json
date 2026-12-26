@@ -222,8 +222,8 @@
      "emotion": "geschockt",
      "look": [
       0,
-      0.5,
-      -0.42
+      0.62,
+      -0.3
      ],
      "staerke": 0.6,
      "beats": [
@@ -241,17 +241,20 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0,
-        0.42
+        0.05,
+        0.56
        ],
        "dreh": 180,
        "data": {
         "size": "a4"
        },
        "graphic": {
-        "kind": "zettel",
+        "kind": "vertrag",
         "data": {
-         "text": "hochbegabt"
+         "titel": "hochbegabt",
+         "zeilen": [
+          "Gutachten"
+         ]
         }
        }
       }
@@ -286,17 +289,17 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0,
-        0.45
+        0.05,
+        0.56
        ],
        "dreh": 180,
        "data": {
         "size": "a4"
        },
        "graphic": {
-        "kind": "zettel",
+        "kind": "schulheft",
         "data": {
-         "text": "?"
+         "text": "3 × (6 + 8) = ?"
         }
        }
       }
@@ -351,8 +354,8 @@
      "emotion": "traurig",
      "look": [
       0,
-      0.9,
-      -0.28
+      1.0,
+      -0.13
      ],
      "beats": [
       {
@@ -388,7 +391,7 @@
      "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "emil",
-     "staerke": 0.6
+     "staerke": 0.95
     }
    ],
    "note": "Ruth bleibt ruhig und freundlich. Sie wartet auf ihn.",
@@ -540,7 +543,7 @@
      "key": "viktor",
      "outfit": "anzug",
      "mark": "steht",
-     "pose": "papier_lesen",
+     "pose": "steht",
      "emotion": "aengstlich",
      "look": "ruth",
      "staerke": 0.7,
@@ -548,20 +551,7 @@
       0,
       0,
       38
-     ],
-     "prop": {
-      "kind": "papier",
-      "hand": "R",
-      "data": {
-       "size": "a4"
-      },
-      "graphic": {
-       "kind": "zettel",
-       "data": {
-        "text": "Gutachten Emil"
-       }
-      }
-     }
+     ]
     }
    ],
    "note": "Schulleiter Viktor steht vor Ruths Tisch, blass.",
@@ -731,7 +721,7 @@
      "emotion": "strahlt",
      "look": "emil",
      "beats": [],
-     "staerke": 0.6
+     "staerke": 0.95
     }
    ],
    "note": "Ruth schaut Emil an, ganz selbstverständlich.",
@@ -763,17 +753,17 @@
        "hand": "tisch",
        "flach": 1,
        "at": [
-        0,
-        0.45
+        0.05,
+        0.56
        ],
        "dreh": 180,
        "data": {
         "size": "a4"
        },
        "graphic": {
-        "kind": "zettel",
+        "kind": "schulheft",
         "data": {
-         "text": "?"
+         "text": "9 × (8 + 5) = ?"
         }
        }
       }
@@ -792,16 +782,16 @@
    "sfx": [],
    "kamera": [
     [
-     1.55,
-     -2.75,
+     -1.25,
+     -2.6,
      1.55
     ],
     [
-     -0.1,
+     -0.12,
      0.05,
      1.0
     ],
-    2.0,
+    1.75,
     5.6
    ]
   },
@@ -881,7 +871,7 @@
      "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "kamera",
-     "staerke": 0.6
+     "staerke": 0.95
     }
    ],
    "note": "Ruth schaut das neue Kind (die Kamera) freundlich an. Die Antwort ist der erste Satz des Films.",
