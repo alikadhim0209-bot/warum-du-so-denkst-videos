@@ -106,6 +106,8 @@ export function erstelleUntertitel(sicht, einstellung = () => ({})) {
     gruppe,
     /** Gruppe, die zur Zeit t steht (für Prüfungen). */
     gruppeBei(t) { let a = 0, b = alle.length - 1, r = -1; while (a <= b) { const m = (a + b) >> 1; if (alle[m].start <= t + 1e-6) { r = m; a = m + 1; } else b = m - 1; } return r; },
+    /** Anfang der Gruppe, die zur Zeit t steht, falls sie noch nicht gebaut ist – sonst null. */
+    offenSeit(t) { const nr = this.gruppeBei(t); return nr >= 0 && nr !== aktNr ? alle[nr].start : null; },
     zeichne(t) {
       const nr = this.gruppeBei(t);
       if (nr !== aktNr) baue(nr);

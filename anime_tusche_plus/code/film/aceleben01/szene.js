@@ -95,6 +95,13 @@ const zahl = (v, alt, neu) => (typeof v === 'function' ? v(alt, neu) : v);
 
 b.registriere(() => {});
 window.zeichneBild = async (n) => {
+  // Beginnt ein Renderstück mitten in einer Untertitel-Gruppe: erst das Bild zeichnen, in dem die Gruppe auftaucht. Dort wählt ut: 'auto'
+  // die Lage; sonst springt die Schrift an der Nahtstelle zweier Stücke.
+  const seit = ut?.offenSeit(n / FPS), n0 = seit == null ? n : Math.ceil(seit * FPS - 1e-4);
+  if (n0 < n) await maleBild(n0);
+  return maleBild(n);
+};
+const maleBild = async (n) => {
   const t = n / FPS;
   await sorgeFuer(t);
   const neu = S.find((s) => s.ue && t >= s.ue.w0 - 1e-9 && t < s.ue.w1 - 1e-9);
