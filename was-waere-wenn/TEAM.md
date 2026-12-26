@@ -51,7 +51,7 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Schnittliste `<folge>/teile.json` (erste Zeile, Aufhänger im Bild, Titel, Text, erster Kommentar), gerechnet mit `python3 engine/hochformat.py <folge> <film> <mix.wav> uebergabe/<epNN> <ziel> --teile`. „Teil N“ steht im Bild, im Titel und im Text.
 - Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
 - Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
-- Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen.
+- Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
 ## Natürliche Bewegung (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
 Ziel: Alles sieht natürlich aus und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 bleiben, wie sie sind. Jeder Unterchat bekommt diesen Abschnitt.
