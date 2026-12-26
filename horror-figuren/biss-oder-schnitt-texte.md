@@ -11,15 +11,18 @@ Alle Schüler sind im Abschlussjahrgang und erwachsen (18 oder 19): Tafel „Abi
 - **Flur:** beide Klassentüren in der linken Wand. Die Gruppe rennt weg von ihnen, vorbei an der **13 a** (Tür mit Scheibe) zum **Kartenraum** am Ende. Harms zieht die vordere Tür zu. Die hintere bleibt offen, dort kommen Hausmeister und Enno später heraus.
 - **Blut:** nur Tropfen und schmale Spuren, sie laufen, tropfen, versiegen. Keine offene Wunde groß im Bild.
 
+- **Ausstattung:** Jacken an den Haken, Rucksäcke neben den Stühlen, Hefte, Mäppchen und Flaschen auf den Tischen, Plakate, Kratzer und Schuhspuren, Licht mit Schatten. Die Figuren bleiben klar vor dem Hintergrund lesbar.
+- **Laufwege:** Jeder Weg führt frei um Tische, Türen und Wände. Einziger gewollter Anstoß ist der Hausmeister am Tisch.
+
 ## Drehbuch
 Kursiv = neue Aufnahme. Alles andere ist schon aufgenommen.
 
 | Sek. | Bild und Handlung | Körper und Hände | Gesicht, Augen | Geräusche | Text |
 |---|---|---|---|---|---|
-| 0,0 | Ganze Klasse von vorn, hintere Tür zu und gut sichtbar. Zwei tuscheln, einer schreibt, Enno liest mit | Unterarme auf dem Tisch, Stift in der Schreibhand, eine Hand auf dem Heft | Tuschelnde lächeln, Enno gähnt mit geschlossenem Mund, alle blinzeln verschieden | Murmeln, Stift, Regen, Lampen | Harms: Kurz vorm Abi, … |
-| 1,3 | Harms an der Tafel dreht sich um, neben ihm die vordere Tür | Kreide in der rechten Hand, linke Hand am Pult | müde, eine Braue hoch | Kreide setzt ab | … und keiner weiß es? |
+| 0,0 | Ganze Klasse von vorn, hintere Tür zu und gut sichtbar. Zwei tuscheln, einer schreibt, Enno liest mit | Unterarme auf dem Tisch. Geschrieben wird nur im Hintergrund: Stift zwischen Daumen und Zeigefinger auf dem Mittelfinger, Ballen auf dem Tisch, die andere Hand hält das Blatt | Tuschelnde lächeln, Enno gähnt mit geschlossenem Mund, alle blinzeln verschieden | Murmeln, Stift, Regen, Lampen | Harms: Kurz vorm Abi, … |
+| 1,3 | Harms an der Tafel dreht sich um, neben ihm die vordere Tür | Arm gehoben, Kreide an der Tafel, letzter Strich aus der Schulter, der Strich entsteht an der Kreide. Dann sinkt der Arm, er dreht sich um | müde, eine Braue hoch | Kreide setzt ab | … und keiner weiß es? |
 | 2,4 | Levin beugt sich zu Romy, sie schmunzelt. Im Flur rennt etwas heran, Schlüssel klirren. Beide sehen auf | er stützt sich auf den Ellbogen, sie hält den Stift | Grinsen, dann Augen zur Tür | schnelle, ungleiche Schritte, Schlüsselbund, wird lauter | *Levin: Ich auch nicht.* |
-| **3,2** | **Schock:** Die hintere Tür fliegt auf. Der Hausmeister rennt herein, sein Ärmel hat schon eine Bissspur. Er prallt mit der Hüfte an Ennos Tisch | Oberkörper weit vorn, ein Bein zieht nach, Arme unten, Hände greifen erst am Tisch | Kiefer schief, Augen trüb | Tür knallt an die Wand, Schlag, Tisch und Stuhl schrammen, Angriffslaut | |
+| **3,2** | **Schock:** Die hintere Tür fliegt auf. Der Hausmeister rennt herein, sein Ärmel hat schon eine Bissspur. Er prallt mit der Hüfte an Ennos Tisch: Der Tisch rutscht ein Stück, die Hefte rutschen mit, sein Oberkörper kippt nach vorn | Oberkörper weit vorn, ein Bein zieht nach, Arme unten, Hände greifen erst am Tisch | Kiefer schief, Augen trüb | Tür knallt an die Wand, Schlag, Tisch und Stuhl schrammen, Angriffslaut | |
 | 4,6 | Enno weicht im Sitzen zurück und hält den rechten Unterarm schützend vor sich. Der Hausmeister packt ihn mit beiden Händen | Ennos Arm quer vor der Brust, weit weg vom Gesicht; vier Finger und Daumen um Handgelenk und Ellbogen | Enno: Augen weit, Kopf weg | Keuchen, Stoff | |
 | 5,5 | **Biss von der Seite, ganz gezeigt:** Kopf senkt sich auf den Unterarm, Kiefer schließt, ein Ruck | nur der Mund am Arm, freie Sicht, zwei, drei Tropfen fallen | Enno kneift die Augen zu, schreit | Biss, Schrei, tiefes Knurren | *Enno: Ah! Der hat mich gebissen!* |
 | 7,2 | Enno drückt ihn mit dem Fuß am Tisch weg, der Hausmeister taumelt gegen die Wand neben der Tür. Enno steht auf und weicht in die Klasse zurück | linke Hand fest auf dem Biss, zwischen den Fingern läuft eine dünne Spur | Schmerz, Blick auf den Arm | Tisch schrammt, Körper an Wand, Schlüssel | |
@@ -92,7 +95,7 @@ Harms brauchte rund 20 Sekunden bis zu den Adern, darum beweist die Zeit nichts.
 
 Zombies ohne Hautstränge, mit normalen Armlängen, Arme unten: **Enno** Kopf auf die Schulter gekippt, Adern am Hals. **Harms** gebückt, schnappt, Brille schief. **Klasse 13 a**: einer schwankt, einer zuckt, einer steht vornüber, einer schleift den Fuß, jeder mit eigener Haut und eigenem Laut.
 
-## Neue Aufnahmen (rund 440 Zeichen mit Regieangaben, erlaubt 700)
+## Neue Aufnahmen (rund 460 Zeichen mit Regieangaben, erlaubt 700)
 Je Figur ein Stück am Stück:
 - **Levin:** [whispers] Ich auch nicht. · [out of breath] Der hat ihn gebissen! Und dann war Enno auch so einer! · [shouting] Er war gebissen! Und er hat nichts gesagt! · [pained] Ah! · [terrified] Nein. Nein, das war die Scheibe! Ich schwöre es dir!
 - **Romy:** [frightened] Du blutest. Haben sie dich gebissen?
