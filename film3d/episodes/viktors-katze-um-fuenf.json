@@ -960,7 +960,24 @@
        -8,
        10
       ]
-     }
+     },
+     "beats": [
+      {
+       "line": "l16",
+       "word": 1,
+       "look": [
+        0,
+        0.62,
+        -0.42
+       ]
+      },
+      {
+       "line": "l16",
+       "word": 7,
+       "look": "lena",
+       "emotion": "ueberrascht"
+      }
+     ]
     },
     {
      "key": "lena",
@@ -1020,7 +1037,23 @@
        -8,
        10
       ]
-     }
+     },
+     "beats": [
+      {
+       "line": "l16",
+       "word": 3,
+       "look": [
+        0,
+        0.62,
+        -0.42
+       ]
+      },
+      {
+       "line": "l16",
+       "word": 8,
+       "look": "viktor"
+      }
+     ]
     }
    ],
    "weg": [
