@@ -2,6 +2,7 @@
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
   # 1 Kens Wohnzimmer, Mondlicht
+  ('TOTALE', 0, 0),       # Kens Zimmer: er blutend im Sessel, sie davor mit Messer und Muenze
   ('KNOECHEL', 0, 0),     # Muenze wandert ueber zwei Knoechel, dahinter unscharf ihr Gesicht
   ('hana', 0, 0),         # Entweder du stirbst.
   ('WURF', 0, .10),       # Daumen, Flug, Landung auf dem Handruecken, sie sieht nach: fast still
@@ -18,6 +19,7 @@ FOLGE = [
   ('rechts', 0, .15),     # Behalt sie! Behalt sie!
   ('hana', 2, .30),       # Entweder sie geht. Oder sie bleibt. ...
   ('hana', 3, .35),       # Licht an. Licht aus. Tuer auf. Tuer zu. Mama. Oder ich. ...
+  ('STUHL', 0, 0),        # sie springt auf, der Stuhl kippt um, Haende auf den Ohren
   ('OHREN', 0, 0),        # sie presst die Haende auf die Ohren, die Stimmen draengen
   ('NIMMT', 0, 0),        # Mila kniet, nimmt ihre Haende von den Ohren
   ('mila', 1, .15),       # Hoer nicht auf die beiden. Hoer nur auf mich.
@@ -31,22 +33,24 @@ FOLGE = [
   ('ken', 1, .30),        # Entweder du kommst jetzt mit. Oder ...
   ('mila', 2, .45),       # Ich bleibe.
   ('ken', 2, .55),        # Falsche Antwort.
-  ('MILCHGLAS', 0, .25),  # Tuer faellt zu, zwei Schatten, dann einer
-  ('SPANGE', 0, 0),       # Haarspange faellt auf die Stufe
+  ('MILCHGLAS', 0, .25),  # Flurwand: die Schatten von Ken und Mila, er sticht zu
+  ('SPANGE', 0, 0),       # Milas Hand faellt auf die Schwelle, Spange und Messer bleiben
   ('hana', 6, .55),       # Sie ist tot. Sie ist nicht tot. ...
   ('HAENDE', 0, .25),     # SCHRECK 2: lange Haende, ohne Spiegel
   ('links', 1, .30),      # Er wohnt nur drei Haeuser weiter.
   ('rechts', 1, .20),     # Wirf! Wirf! Wirf!
   ('WEG', 0, .15),        # barfuss durch die Nacht, drei Haeuser
   ('KENTUER', 0, 0),      # seine Terrassentuer steht einen Spalt offen, sie schiebt sie auf
+  ('STICH', 0, 0),        # nur Schatten: sie sticht nach dem schlafenden Ken
   # 4 Kens Wohnzimmer
   ('SEITEN', 0, 0),       # Muenze im Mondlicht: beide Seiten gleich
   ('ken', 3, .10),        # Da ist auf beiden Seiten dasselbe drauf!
   ('hana', 7, .45),       # Ich weiss.
   ('STEIGT', 0, .20),     # Wurf, die Muenze steigt ins Dunkel
-  ('SCHATTEN', 0, 0),     # Wand: Sessel, Hana, zwei riesige Schatten
+  ('SCHATTEN', 0, 0),     # schwarze Umrisse vor der Streifenwand: Hana ersticht Ken, Blut an der Wand
   ('KREISELT', 0, 0),     # Muenze kreiselt auf dem Boden, liegt, Schwarz
   # 5 Kueche morgens
+  ('ALLEIN', 0, 0),       # Kueche nachts: Hana blutig mit dem Messer am Tisch
   ('MORGEN', 0, 0),       # Sonne, Obstschale, Spange im Haar, Sirenen fern
   ('erika', 1, .10),      # Hana? Wo warst du heute Nacht?
   ('KANNE', 0, .20),      # Kaffeekanne: drei stehen hinter ihr
@@ -59,8 +63,8 @@ FOLGE = [
   ('FLIEGT', 0, .35),     # Pling. Die Muenze fliegt ins Bild, Gesicht oeffnet die Augen: SCHRECK 3
   ('hana', 9, .75),       # Oder?
 ]
-EXTRA = dict(KNOECHEL=.9, WURF=2.7, FERNSEHER=2.2, ZWEITAGE=1.3, ANKUNFT=1.7, TREPPE=2.0, OHREN=2.5, NIMMT=2.6, SCHEIBE=2.9, ESSEN=2.3, HANDY=2.4, KLINGELT=2.0,
-  MILCHGLAS=3.8, SPANGE=1.7, HAENDE=1.7, WEG=4.6, KENTUER=2.7, SEITEN=2.5, STEIGT=1.5, SCHATTEN=3.0, KREISELT=2.8, MORGEN=2.4, KANNE=1.9, DREHT=2.2, FLIEGT=2.0)
+EXTRA = dict(TOTALE=1.5, STUHL=1.3, STICH=2.6, ALLEIN=2.8, KNOECHEL=.9, WURF=2.7, FERNSEHER=2.2, ZWEITAGE=1.3, ANKUNFT=2.8, TREPPE=2.0, OHREN=2.5, NIMMT=2.6, SCHEIBE=2.9, ESSEN=2.8, HANDY=2.4, KLINGELT=2.0,
+  MILCHGLAS=3.8, SPANGE=2.9, HAENDE=1.7, WEG=4.6, KENTUER=2.7, SEITEN=2.5, STEIGT=1.5, SCHATTEN=4.4, KREISELT=2.8, MORGEN=2.4, KANNE=1.9, DREHT=2.2, FLIEGT=2.0)
 FILTER = {"hana": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "ken": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "erika": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "mila": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "links": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "rechts": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 2.8   # Schlusstafel "Kopf oder Zahl?"
 PRAE = 'entweder-'

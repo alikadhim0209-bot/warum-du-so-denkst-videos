@@ -39,7 +39,16 @@ def lauern(t0, t1, g, seiten=(-1, 1)):   # die beiden: feuchter Atem und Schmatz
         for d in (r.uniform(.15, .4), r.uniform(.7, 1.0)):
             if t + d < t1 - .2: leg(wz, t + d, tempo(nass[r.integers(4)], .72 if s < 0 else 1.05), .13*g, .97*s)
         t += r.uniform(.75, 1.05); i += 1
+# Messer und Blut: Schlag, Knacken, Nass zusammen; das Messer klingt wie Stahl (tiefer gestimmte Muenze) auf dumpfem Holz
+rausch = norm(filt(st('vorhang_2', .95, 1.35, .10, .12), 900, 7500)); stahl = norm(filt(tempo(ab('muenzen_1', 1.5, 2.4, d=.7), .55), 700, 9000))
+def einstich(t, g, pan=0., dumpf_=False, name='Stich'):
+    q = (lambda x: norm(filt(x, 45, 2600))) if dumpf_ else (lambda x: x)
+    leg(fx, t - .20, q(rausch), .30*g, pan); tr(t, q(dumpf('koerper_faellt_4', 900, .22)), .75*g, name, pan); leg(fx, t + .005, q(norm(filt(ab('biss_knacken_2', 0, 1.6, d=.14), 150, 5000))), .40*g, pan); leg(fx, t + .02, q(nass[0]), .62*g, pan); leg(fx, t + .16, q(tempo(gleit, 1.5)), .30*g, pan)
+def tropfen(t0, t1, g, pan=0.):
+    r = np.random.default_rng(int(t0*7)); t = t0
+    while t < t1: leg(fx, t, norm(filt(nass[r.integers(4)][:int(.10*SR)], 500, 4200)), g*r.uniform(.6, 1), pan + r.uniform(-.2, .2)); t += r.uniform(.28, .6)
 # ---- Szene 1
+leg(at, .02, filt(st('keuchen_mann', 3.0, 4.6, .03, .2), 200, 5000), .13, .1); tropfen(.35, a('KNOECHEL', .5), .13)
 KN0, WU = a('KNOECHEL'), a('WURF'); [tr(t, m_haut, g, 'Muenze auf dem Knoechel', .1) for t, g in ((KN0 + .16, .16), (KN0 + .62, .13))]
 def wurf(tf, tl, tc, to, g=1.):
     tr(tf, m_hell, .30*g, 'Daumen schnippt'); flug(tf + .06, tl - .04, .055*g)
@@ -58,6 +67,7 @@ for z, L in (('H2', (0, 3, 6, 7, 8, 9)), ('H3', (8, 9, 11, 12)), ('H6', (0, 3, 7
     for i in L: tr(w(z, i, -.01), hals, .045, 'Hals', pruef=False)
 LI = [w('H3', i) for i in (1, 3, 5, 7)]
 for t, n in ((LI[0], 'lichtschalter_1'), (LI[1], 'lichtschalter_2')): tr(t, st(n, 0, .4, .001, .1), .26, 'Lichtschalter')
+tr(a('STUHL', .52), norm(filt(st('stuhl_ruecken_1', 0, .5, .003, .2), 90, 4500)), .24, 'Stuhl faellt um', .3); leg(fx, a('STUHL', .52), dumpf('koerper_faellt_4', 700, .3), .28, .3); leg(fx, a('STUHL', .06), norm(filt(st('stuhl_4', .2, .65, .05, .1), 120, 3000)), .09, .3)
 tr(LI[2], norm(filt(st('klinke_3', .3, .8, .004, .1), 150, 6000)), .22, 'Klinke'); leg(fx, LI[2] + .10, norm(filt(st('tuer_knarrt', .5, 1.0, .05, .15), 200, 3600)), .06); tr(LI[3], norm(filt(st('tuer_zu', .2, .85, .003, .15), 55, 4200)), .26, 'Tuer zu')
 becher = ab('tasse_1', 4.6, 5.1, d=.22)
 for i in (8, 10, 11, 13): t = w('H3', i); tr(t, norm(filt(becher, 250, 6500)), .15 if i < 11 else .08, 'Becher', -.35 if i in (8, 11) else .35, .92 if i in (8, 11) else 1.05, pruef=i < 11)
@@ -79,13 +89,18 @@ HN, KG = a('HANDY'), a('KLINGELT'); brumm = norm(filt(st('handy_vibriert', .05, 
 tr(KG + .24, norm(st('tuerklingel_1', .1, 2.3, .003, .5)), .20, 'Es klingelt', .25); K1 = a('K1'); wind = norm(filt(k('wind'), 90, 1500)); leg(at, K1 - .1, rand(wind[int(2*SR):int(9.5*SR)], .25, .3), .10, .1); leg(fx, K1 - .32, norm(filt(st('tuer_knarrt', .5, 1.6, .1, .3), 180, 3600)), .07, .2)
 tr(K1 + .10, norm(filt(st('koerper_faellt_4', 0, .3, .002, .1), 80, 1400)), .08, 'Hand am Rahmen', .3, pruef=False)
 MG = a('MILCHGLAS'); leg(fx, MG - .28, stoffe[4], .20); tr(MG + .02, norm(filt(st('tuer_knallt', 0, 1.3, .002, .4), 45, 4200)), .40, 'Tuer knallt zu')
-fern = lambda x: filt(filt(x, 45, 900), None, 1300)
-for t, x, g in ((.60, stoffe[1], .30), (1.02, k('koerper_faellt_2'), .55), (1.72, k('koerper_faellt_1'), .75)): tr(MG + t, norm(fern(x)), g, 'Stoss hinter der Tuer', -.15)
-leg(at, MG + .62, fern(st('erschrecken_2', .2, 1.3, .02, .1)), .45, -.15)
-for i in range(4): tr(MG + 2.42 + i*.33, norm(fern(k('schritt_stein_4')[:int(.3*SR)])), .22*(1 - .2*i), 'Schritt weg', .1 + .05*i, pruef=False)
+fern = lambda x: filt(filt(x, 45, 1500), None, 2200)
+leg(fx, MG + .44, stoffe[1], .24, -.1); leg(at, MG + .50, filt(st('erschrecken_1', .1, .75, .02, .08), 150, 3600), .20, -.1)
+for t in (1.16, 1.86): einstich(MG + t, .62, .05, True, 'Stich im Flur')
+leg(at, MG + 1.20, filt(st('erschrecken_2', .2, .85, .01, .1), 150, 3400), .34, -.1); leg(at, MG + 1.90, filt(st('keuchen_frau', 7.8, 8.6, .02, .25), 150, 3000), .20, -.1)
+tr(MG + 2.58, norm(fern(k('koerper_faellt_1'))), .62, 'Mila faellt', -.15)
+for i in range(3): tr(MG + 3.22 + i*.38, norm(fern(k('schritt_stein_4')[:int(.3*SR)])), .20*(1 - .2*i), 'Schritt weg', .1 + .05*i, pruef=False)
 SG = a('SPANGE'); klack = norm(filt(ab('taxi_gurt_klickt', 0, .5, d=.14), 700, 9000))
-for d, g in ((.30, .26), (.51, .14), (.61, .08)): tr(SG + d, klack, g, 'Spange auf dem Stein', .05, 1.25)
-for d in (1.14, 1.55): tr(SG + d, norm(filt(k('schritt_stein_1')[:int(.32*SR)], 50, 2600)), .16, 'Schuh geht weg', .25)
+tr(SG + .20, norm(filt(dumpf('koerper_faellt_4', 1300, .2), 60, 1300)), .26, 'Hand faellt auf die Schwelle', .05); leg(fx, SG + .21, nass[2], .16, .05)
+for d, g in ((.31, .20), (.42, .11), (.54, .07)): tr(SG + d, klack, g, 'Spange springt', .1, 1.25, pruef=d == .31)
+def messer_faellt(t, g, pan=0.): tr(t, stahl, .30*g, 'Messer faellt', pan); leg(fx, t, dumpf('koerper_faellt_4', 1000, .14), .20*g, pan); [leg(fx, t + d, stahl, .12*g*q, pan) for d, q in ((.197, 1), (.39, .4))]
+messer_faellt(SG + .77, 1., -.2)
+leg(fx, SG + 1.36, norm(filt(rand(np.concatenate([stoffe[2], stoffe[3], stoffe[1]]), .15, .4), 90, 2200)), .22, .15); leg(fx, SG + 1.40, tempo(gleit, .8), .20, .15); tr(SG + 2.0, norm(filt(k('schritt_stein_1')[:int(.32*SR)], 50, 2600)), .14, 'Schuh geht weg', .25, pruef=False)
 leg(at, a('H6', -.35), filt(st('keuchen_frau', 9.6, 10.6, .1, .3), 250, 5000), .08)
 # ---- Schreck 2 und danach: jeder auf seiner Seite
 S1, S2, S3 = w('H1', 0, .0), a('HAENDE', .28), a('FLIEGT', 1.12)
@@ -97,18 +112,23 @@ tap = einzeln(k('hausschuhe_1')); FUSS = json.load(open(os.path.join(os.path.dir
 for i, (t, boden, g) in enumerate(FUSS): x = tap[(i*3) % len(tap)]; tr(t, norm(filt(x, 70, 1500 if boden == 'stein' else 900)), .30*g, 'Fuss', .08*(-1)**i); leg(fx, t + .015, norm(filt(nass[i % 4], 500, 3800)), .035*g)
 KT = a('KENTUER'); leg(at, KT - .1, rand(tempo(filt(k('atem_mann'), 120, 1500), .8)[:int(2.9*SR)], .2, .3), .16, -.4)
 leg(fx, KT + .55, norm(filt(rand(k('schublade_auf_1')[int(.3*SR):int(1.5*SR)], .15, .25), 120, 3200)), .16, .1); tr(KT + 1.66, norm(filt(st('koerper_faellt_4', 0, .3, .002, .1), 60, 900)), .10, 'Tuer haelt', .2, pruef=False)
+STI = a('STICH'); leg(at, STI + .02, rand(filt(k('atem_mann'), 120, 1800)[:int(1.15*SR)], .1, .1), .15, .3); leg(fx, STI + .30, stoffe[4], .12, -.2); einstich(STI + 1.28, 1.15, .1); leg(at, STI + 1.32, filt(st('erschrecken_3', .15, 1.1, .005, .15), 150, 5500), .42, .25); leg(fx, STI + 2.02, tempo(gleit, 1.6), .22, .1); tropfen(STI + 2.1, a('SEITEN', 2.4), .09)
 SE = a('SEITEN'); [leg(fx, SE + d, norm(filt(m_taps[i % 3], 2500)), .05) for i, d in enumerate((.35, 1.05, 1.75))]; lauern(SE + .1, e('SEITEN'), .55)
 leg(at, a('K3', -.32), filt(st('keuchen_mann', 1.0, 1.4, .04, .1), 200, 5000), .11); lauern(a('H7', -.3), a('STEIGT', .2), .45)
 # ---- Wurf, Schatten, Kreiseln: eine Kippbewegung, ein Tipp auf dem Holz
 SF = a('STEIGT', .30); tr(SF, m_hell, .32, 'Daumen schnippt'); flug(SF + .06, a('SCHATTEN'), .055)
-SS = a('SCHATTEN'); tief = norm(filt(tempo(k('atem_schacht_1')[:int(1.9*SR)], .42), 40, 1100)); leg(at, SS + .05, rand(tief[:int(2.9*SR)], .3, .15), .50); leg(fx, SS + .35, norm(filt(tempo(st('holz_frost_1', 0, 2.2, .1, .3), .7), 60, 2200)), .16)
-leg(fx, SS + 1.5, norm(filt(st('stuhl_4', .2, 1.3, .05, .3), 120, 2200)), .16, .3); leg(at, SS + 1.75, filt(st('erschrecken_3', .2, 1.0, .02, .1), 200, 5000), .20, .3); [leg(wz, SS + 1.9 + .13*i, tempo(nass[i], .65), .17, s*.9) for i, s in enumerate((-1, 1, -1))]
+SS = a('SCHATTEN'); tief = norm(filt(tempo(k('atem_schacht_1')[:int(1.9*SR)], .42), 40, 1100)); leg(at, SS + .05, rand(tief[:int(4.3*SR)], .3, .15), .50); leg(fx, SS + .35, norm(filt(tempo(st('holz_frost_1', 0, 2.2, .1, .3), .7), 60, 2200)), .16)
+HIEB = [SS + 1.42, SS + 2.22, SS + 2.86, SS + 3.42]
+for i, h in enumerate(HIEB): einstich(h, (.85, .95, 1.05, 1.15)[i], .12, name='Stich'); leg(wz, h + .10, tempo(nass[i % 4], .65), .17, (-.9, .9)[i % 2])
+leg(at, HIEB[0] + .02, filt(st('erschrecken_3', .2, 1.0, .01, .1), 180, 5000), .30, .25); leg(at, HIEB[1] + .02, filt(st('keuchen_mann', 1.0, 1.6, .01, .1), 180, 5000), .26, .25); leg(fx, HIEB[0] + .15, norm(filt(st('stuhl_4', .2, 1.3, .05, .3), 120, 2200)), .16, .3); leg(at, HIEB[3] + .05, filt(st('keuchen_mann', 5.0, 5.9, .02, .4), 150, 2600), .16, .25); tropfen(HIEB[1] + .2, a('KREISELT'), .10, .2)
 KR = a('KREISELT'); T1 = 1.95; s_ = np.arange(0, T1, .001); ph = 3.1*s_ + 6*(1 - np.power(1 - s_/T1, .45)); q = np.floor(ph*2); tt = KR + s_[1:][np.diff(q) > 0]; letzt = 0
 for i, t in enumerate(tt):
     if t - letzt < .024: continue
     letzt = t; u = (t - KR)/T1; treffer(fx, t, norm(filt(m_taps[i % 3], 250 + 500*u, 9000)), .13*(1 - .45*u), .05, 1. + .25*u)
 tr(KR + T1, m_holz, .24, 'Muenze liegt', .05); EV.append([round(float(tt[0]), 3), 'Muenze kreiselt'])
 DU = KR + 2.24; tr(DU + .06, dumpf('koerper_faellt_1', 420, .7), .62, 'Schlag im Schwarz'); leg(fx, DU + .06, norm(filt(k('schlag_tief')[:int(1.6*SR)], 30, 300))*np.linspace(1, 0, int(1.6*SR)), .30)
+# ---- allein am Tisch: Tropfen, Atem, Uhr; morgens steht Erika am Telefon
+AL = a('ALLEIN'); leg(at, AL + .1, filt(st('keuchen_frau', 9.6, 11.8, .2, .4), 250, 4200), .11); tropfen(AL + .3, AL + 2.7, .12, .1); leg(fx, AL, rand(uhr[int(2*SR):int(4.8*SR)], .3, .4), .032, .3); lauern(AL + .4, AL + 2.7, .6); leg(fx, AL + 1.0, norm(filt(st('diele_knarrt', .2, 1.3, .02, .2), 90, 4200)), .05, -.4)
 # ---- Morgen
 MO = a('MORGEN'); leg(at, MO - .05, rand(filt(k('polizei_fern_2'), 250, 1700)[int(1*SR):int(9.6*SR)], .8, 1.6), .060, .45); tr(MO + .95, norm(filt(becher, 250, 6000)), .10, 'Becher', -.1, pruef=False); leg(fx, MO, rand(uhr[int(5*SR):int(12.2*SR)], .4, .5), .022, .3)
 lauern(a('KANNE', .35), e('R2', -.1), .75); [leg(wz, a('M3', d), tempo(gleit, q), .13, s*.95) for d, q, s in ((-.10, 1.3, -1), (-.02, 1.5, 1))]
@@ -117,14 +137,14 @@ FF = a('FLIEGT', .34); tr(FF, rand(m_hell[:int(.24*SR)], .002, .14), .30, 'Daume
 # ---- Klangteppich nur aus ElevenLabs-Aufnahmen, unter den Stimmen leise, vor jedem Schreck weg
 def spur(q, t0, t1, kurve, g, ab_=0., lo=32, hi=3200, pan=0., ein=.8, aus=.5):
     x = k(q)[int(ab_*SR):]; x = filt(x[:int((t1 - t0)*SR)], lo, hi); x = eb(x); z = t0 + np.arange(len(x))/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), min(ein, len(x)/SR/3), min(aus, len(x)/SR/3)), g, pan)
-spur('spannung_teppich_1', 0, 5.2, [(0, 1.), (5, 1.4)], .020, 1, ein=.05); spur('herz_schneller_1', .1, 5.1, [(.1, .7), (5, 1.3)], .018, 2, 30, 1400)
+H1_ = a('H1', -.3); spur('spannung_teppich_1', 0, H1_, [(0, 1.), (H1_, 1.4)], .020, 1, ein=.05); spur('herz_schneller_1', .1, H1_ - .1, [(.1, .7), (H1_, 1.3)], .018, 2, 30, 1400)
 spur('drone_dunkel', a('K0', -.1), e('FERNSEHER', .1), [(a('K0'), .5), (a('FERNSEHER'), .9), (e('FERNSEHER'), 1.6)], .020, 4, 32, 800)
 spur('spannung_teppich_1', AN - .2, AN + 13.5, [(AN, .45), (TR, .9), (AN + 13.5, .8)], .017, 0, 40, 2400, ein=1.2, aus=1.5); spur('spannung_teppich_2', AN + 12, OH + .4, [(AN + 12, .5), (a('H2'), .8), (OH, 1.2)], .017, 0, 40, 2400, ein=1.5, aus=.8)
 spur('geigen_steigen_1', RISS - 12, RISS, [(RISS - 12, .15), (OH, .6), (RISS, 1.7)], .013, 3, 200, 6500, ein=2, aus=.01); spur('herz_schneller_2', OH - 5, RISS, [(OH - 5, .4), (RISS, 1.6)], .018, 5, 30, 1400, aus=.01)
 spur('drone_dunkel', HN - .3, MG + .1, [(HN, .5), (KG + .2, .9), (a('K2'), 1.2), (MG, 1.4)], .020, 2, 32, 700, ein=.8, aus=.1); spur('geigen_steigen_2', KG + .3, MG, [(KG + .3, .2), (K1, .5), (MG, 1.3)], .011, 5, 200, 6000, aus=.05)
-spur('spannung_teppich_2', MG + 2.1, S2 - .5, [(MG + 2.1, .5), (a('H6'), .8), (S2 - .5, 1.2)], .017, 3, 32, 2600, ein=.6, aus=.1); spur('herz_schneller_1', a('H6', -.3), S2 - .5, [(a('H6'), .6), (S2 - .5, 1.6)], .019, 8, 30, 1400, aus=.05)
+spur('spannung_teppich_2', MG + 2.1, S2 - .5, [(MG + 2.1, .5), (a('H6'), .8), (S2 - .5, 1.2)], .017, 3, 32, 2600, ein=.6, aus=.1); spur('drone_dunkel', KR + 2.7, MO + 1.2, [(AL, .9), (MO, .5)], .017, 3, 32, 700, ein=.5, aus=.8); spur('herz_schneller_1', a('H6', -.3), S2 - .5, [(a('H6'), .6), (S2 - .5, 1.6)], .019, 8, 30, 1400, aus=.05)
 spur('drone_dunkel', S2 + 1.6, KT + 2.9, [(S2 + 1.6, .5), (WG, .9), (WG + 3, 1.3), (KT + 2.9, 1.0)], .021, 1, 32, 800, ein=.8, aus=.6); leg(at, WG - .1, rand(filt(k('raum-grillen_nacht'), 900, 6500)[:int(5.2*SR)], .6, .8)*np.linspace(1, .55, int(5.2*SR)), .06, .2)
-spur('drone_dunkel', SE - .2, SS + .1, [(SE, .6), (a('K3'), .8), (SS, 1.2)], .019, 6, 32, 600); spur('geigen_steigen_1', SS - 7, SS + 2.72, [(SS - 7, .15), (SS, .7), (SS + 2.7, 2.2)], .015, 5.2, 180, 6500, ein=2, aus=.03); spur('herz_schneller_2', SS - 3, SS + 2.72, [(SS - 3, .5), (SS + 2.7, 1.8)], .021, 8, 30, 1400, aus=.03)
+spur('drone_dunkel', SE - .2, SS + .1, [(SE, .6), (a('K3'), .8), (SS, 1.2)], .019, 6, 32, 600); spur('geigen_steigen_1', SS - 7, SS + 4.35, [(SS - 7, .15), (SS, .7), (SS + 4.3, 2.2)], .015, 5.2, 180, 6500, ein=2, aus=.03); spur('herz_schneller_2', SS - 3, SS + 4.35, [(SS - 3, .5), (SS + 4.3, 1.8)], .021, 8, 30, 1400, aus=.03)
 spur('spannung_teppich_1', a('KANNE', -.4), a('M3', .12), [(a('KANNE'), .5), (a('M3'), 1.2)], .016, 6, 32, 2600, aus=.04)
 spur('drone_dunkel', a('DREHT', .3), S3 - .7, [(a('DREHT'), .3), (S3 - .7, 1.4)], .020, 10, 32, 600, aus=.05); spur('geigen_steigen_2', a('DREHT', .5), S3 - .7, [(a('DREHT', .5), .2), (S3 - .7, 1.7)], .013, 9, 200, 6500, aus=.04); spur('herz_schneller_1', a('DREHT', .3), S3 - .72, [(a('DREHT'), .5), (S3 - .7, 1.7)], .020, 9, 30, 1400, aus=.04)
 spur('herzschlag', e('H9', .1), D, [(e('H9'), 1.), (D, .9)], .016, .3, 30, 700, ein=.2, aus=.4); spur('drone_dunkel', e('H9', .1), D, [(0, 1.)], .010, 14, 32, 400, ein=.6, aus=.5)
@@ -136,8 +156,10 @@ def rasen(P, g=.30):
         x = norm(rand(hz[i % len(hz)][:int(.34*SR)], .004, .10)); leg(herz, t, x, g*np.interp(t, za, st_)); leg(herz, t + .30*60/np.interp(t, za, te), x, .62*g*np.interp(t, za, st_)); t += 60/np.interp(t, za, te); i += 1
 rasen([(a('K0', .1), .9, 122), (a('FERNSEHER'), .9, 128), (e('FERNSEHER', -.3), 1.15, 140)])
 rasen([(OH + .1, .7, 112), (RISS - .15, 1.25, 152)])
-rasen([(a('K1', .2), .55, 104), (a('K2'), .95, 126), (MG + .1, 1.1, 134), (MG + 3.6, .75, 112)])
-rasen([(KT + .2, .8, 116), (SE, .9, 124), (a('K3'), .9, 132), (SS, 1.1, 142), (SS + 2.65, 1.3, 156)])
+rasen([(a('K1', .2), .55, 104), (a('K2'), .95, 126), (MG + .1, 1.1, 134), (MG + 2.0, 1.2, 146), (a('H6', -.1), .85, 118)])
+rasen([(a('STEIGT', -.2), .9, 130), (SS + 1.4, 1.2, 146), (SS + 4.3, 1.35, 160)])
+rasen([(AL + .1, .8, 112), (AL + 2.7, .5, 96)])
+rasen([(KT + .2, .8, 116), (STI + 1.3, 1.1, 138), (SE, .9, 128), (a('K3'), .9, 132), (a('H7', -.2), .9, 130)])
 # ---- drei Schrecks, der letzte ist der staerkste
 DICHT = 7; sch = np.zeros((N, 2))
 for t, n, g, frei, hart in ((S1, ('schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_1'), 1.09, a('K0', .02), .24), (S2, ('schreck_schlag_1', 'schrei_verzerrt_2', 'geigen_reissen_1', 'knochen_brechen_1'), .96, a('L1', .02), .75), (S3, ('schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2', 'schreck_schlag_1'), 1.12, a('H9', .05), .95)):
@@ -148,14 +170,14 @@ for z in (mus, at): stille(z, S3, .72, .06)
 stille(wz, S3, .72, .06); m3 = np.interp(T, [a('M3', -.02), a('M3', .10), e('M4', -.05), e('M4', .4)], [1, 0, 0, 1])[:, None]; mus *= m3; at *= m3
 m1 = np.interp(T, [RISS - .01, RISS + .02, e('H4'), e('H4', .5)], [1, 0, 0, 1])[:, None]; mus *= m1; at *= m1
 # ---- Stimmen
-sp = np.zeros((N, 2)); KUE = np.interp(T, [0, 12.6, 12.61, 74, 74.1, D], [.10, .10, .07, .07, .05, .05])
+sp = np.zeros((N, 2)); KUE = np.interp(T, [0, e('FERNSEHER'), e('FERNSEHER') + .01, MG - .05, MG + .05, D], [.10, .10, .07, .07, .05, .05])
 def pansp(x, p, g): return np.stack([x*np.sqrt((1 - p)/2), x*np.sqrt((1 + p)/2)], 1)*1.414*g
 for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila', .05, 1.), ('links', -1., 1.22), ('rechts', 1., 1.22)):
     x = SP[n]; trocken = n in ('links', 'rechts'); 
     if not trocken:
         nah = np.interp(T, [a('M3', -.2), a('M3', -.1)], [0, 1]) if n == 'mila' else np.interp(T, [a('H9', -.2), a('H9', -.1)], [0, 1]) if n == 'hana' else np.zeros(N); y = filt(x, 75); x = y*nah*1.15 + hall(y*(1 - nah), .35, 3200, .10)[:N]; p = 0 if n == 'mila' else p
     else: x = filt(x, 80); x = x + .25*filt(np.pad(x, (int(.011*SR), 0))[:N], 300, 2600)   # nass und ganz dicht am Ohr
-    sp += pansp(x*np.interp(T, [4.9, 5.2], [.90, 1]), p, g)
+    sp += pansp(x*np.interp(T, [a('H1', -.4), a('H1', -.1)], [.90, 1]), p, g)
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .50*np.clip(h/.05, 0, 1); mduck = 1 - .85*np.clip(maximum_filter1d(h, int(.5*SR))/.04, 0, 1); mduck = np.convolve(mduck[::48], np.hanning(301)/np.hanning(301).sum(), 'same').repeat(48)[:N]; mduck[-SR//4:] = 1; mduck[:SR//4] = 1
 herz *= (1 - .55*np.clip(maximum_filter1d(h, int(.2*SR))/.05, 0, 1))[:, None]
 H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()); m = sp*.92 + hg; assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); e0 = int(.12*SR); m[-e0:] *= np.linspace(1, 0, e0)[:, None]
