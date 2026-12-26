@@ -1,0 +1,2 @@
+// node dl-zeiten.js <build>: Schnitte und Handlungszeiten aus dem Film -> zeiten.json fuer den Ton
+process.env.FILM = 'dachluke'; require('./seite')(process.argv[2], 1, (p) => p.evaluate(() => ({ s: window.schnitte, blitz: window.BLITZ, tipp: window.TIPP, aus: window.LAUS, dreh: window.DREH, z: window.T12 }))).then((r) => { require('fs').writeFileSync(process.argv[2] + '/zeiten.json', JSON.stringify(r[0])); console.log(JSON.stringify(r[0])); });
