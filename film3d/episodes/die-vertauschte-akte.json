@@ -166,7 +166,8 @@
      "prompt": "paper page turned",
      "secs": 0.6
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s2",
@@ -197,7 +198,8 @@
      "prompt": "paper sliding on a desk",
      "secs": 0.7
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s3",
@@ -546,7 +548,8 @@
      "prompt": "quiet wall clock ticking",
      "secs": 3.5
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s8",
@@ -613,7 +616,8 @@
      "prompt": "pen writing on paper",
      "secs": 0.8
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s10",
@@ -645,7 +649,8 @@
      "prompt": "pen writing on paper",
      "secs": 0.8
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s11",
@@ -689,8 +694,8 @@
    ],
    "partner": "chef",
    "figur": [
-    1.05,
-    -0.06
+    1.06,
+    -0.13
    ]
   },
   {
@@ -726,8 +731,8 @@
    "partner": "chef",
    "sfx": [],
    "figur": [
-    1.05,
-    -0.06
+    1.06,
+    -0.13
    ]
   },
   {
@@ -759,7 +764,8 @@
      "prompt": "low subtle suspense tone",
      "secs": 2.0
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s14",
@@ -819,7 +825,8 @@
      "prompt": "pen writing on paper",
      "secs": 1.2
     }
-   ]
+   ],
+   "text_y": 1490
   },
   {
    "id": "s16",
@@ -1052,7 +1059,8 @@
      "prompt": "folder placed on desk",
      "secs": 0.6
     }
-   ]
+   ],
+   "text_y": 1050
   },
   {
    "id": "s20",
