@@ -621,7 +621,8 @@
     ],
     0.54,
     4.0
-   ]
+   ],
+   "rand": 1.17
   },
   {
    "id": "s7",
@@ -727,7 +728,8 @@
     ],
     0.54,
     4.0
-   ]
+   ],
+   "rand": 1.17
   },
   {
    "id": "s9",
@@ -1035,7 +1037,8 @@
     ],
     0.54,
     4.0
-   ]
+   ],
+   "rand": 1.17
   },
   {
    "id": "s16",
@@ -1262,7 +1265,7 @@
     }
    ],
    "sfx": [],
-   "text_y": 1090,
+   "text_y": 1290,
    "note": "Der Karton neben dem Tisch, Aufschrift Karim, darauf seine Topfpflanze; Karim sieht kurz zu ihm hinunter. Er stand schon in der ersten Totalen da.",
    "ohne": [
     "tisch1_tassen"
@@ -1270,10 +1273,10 @@
    "naeher": {
     "line": "l18",
     "word": 6,
-    "faktor": 1.35,
+    "faktor": 1.5,
     "mitte": [
-     0.47,
-     0.57
+     0.46,
+     0.605
     ]
    }
   },
@@ -1395,7 +1398,8 @@
     ],
     0.54,
     4.0
-   ]
+   ],
+   "rand": 1.17
   },
   {
    "id": "s21",
@@ -1570,10 +1574,10 @@
    "naeher": {
     "line": "l21",
     "word": 7,
-    "faktor": 1.28,
+    "faktor": 1.15,
     "mitte": [
      0.5,
-     0.42
+     0.4
     ]
    }
   },
@@ -1724,7 +1728,8 @@
     ],
     0.54,
     4.0
-   ]
+   ],
+   "rand": 1.17
   }
  ]
 }
