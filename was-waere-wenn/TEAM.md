@@ -44,3 +44,11 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 ## Ab Folge 11
 - 60 Bilder pro Sekunde, Bewegung nach ENGINE.md „Version 3: Bewegung“: nichts steht still.
 - Einplanen macht nur die Leitung: höchstens 3 Videos am Tag je Kanal, ein langer Film darf als viertes dazu (YouTube und TikTok zusammen zählen als eins). Entwürfe zählen nicht. 6 Stunden Abstand zwischen den Shorts, das letzte spätestens um 22 Uhr. Vorher den Tag ansehen, auch was schon online ist; ist er voll, nächster freier Tag.
+
+## Hochformat und Einplanen (gilt ab sofort, geht älteren Regeln vor)
+- Nichts einplanen, auch keine ganze Folge: Alles kommt als Entwurf nach „Nicht geplant“. Einen Termin gibt es erst mit Alis Erlaubnis. Das Datum am Entwurf ist nur ein Platzhalter.
+- Keine Kurzclips mehr. Jede Folge wird lückenlos in Teile von 2:30 bis 2:58 geschnitten, nie über 3:00, nur der letzte darf kürzer sein. Getrennt wird mitten in der Spannung.
+- Schnittliste `<folge>/teile.json` (erste Zeile, Aufhänger im Bild, Titel, Text, erster Kommentar), gerechnet mit `python3 engine/hochformat.py <folge> <film> <mix.wav> uebergabe/<epNN> <ziel> --teile`. „Teil N“ steht im Bild, im Titel und im Text.
+- Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
+- Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
+- Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen.

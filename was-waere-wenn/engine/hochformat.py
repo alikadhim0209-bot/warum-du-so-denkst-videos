@@ -3,7 +3,9 @@
 python3 engine/hochformat.py <folge> <film.mp4> <ton.wav> <uebergabe/epNN> <zielordner> [--nur name,name] [--bis sekunden]
 <folge>/clips.json: Liste { "name", "von": "<zeilen-id>", "bis": "<zeilen-id>", "haken": "Aufhaenger im Bild", "titel": "..." }
 Ausschnitte stehen in uebergabe/epNN/fokus_*.json: x = Mitte des Ausschnitts, "ganz" = fast ganzes Bild (1600 px) auf unscharfem Grund,
-flache Bilder (Kulisse *_bild) und "breit": true in voller Breite."""
+flache Bilder (Kulisse *_bild) und "breit": true in voller Breite.
+Mit --teile: <folge>/teile.json, Liste { "von": "<erste zeilen-id>", "haken", "titel", "text", "kommentar" }. Die Teile schliessen lueckenlos an,
+jeder bis zum Anfang des naechsten; "Teil N" steht im Bild. Laenge 2:26 bis 2:58, nur der letzte darf kuerzer sein."""
 import sys, os, json, glob, re, subprocess, tempfile
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EP, FILM, TON, U, Z = sys.argv[1:6]
 opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
@@ -22,6 +24,7 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Wort,Lilita One,104,&H00FFFFFF,&H00FFFFFF,&H00401A1E,&H00000000,0,0,0,0,100,100,1,0,1,9,0,2,70,70,450,1
 Style: Haken,Lilita One,112,&H0033D6FF,&H0033D6FF,&H00401A1E,&H00000000,0,0,0,0,100,100,1,0,1,11,0,8,60,60,220,1
+Style: Teil,Lilita One,76,&H00FFFFFF,&H00FFFFFF,&H00401A1E,&H00000000,0,0,0,0,100,100,1,0,1,8,0,8,60,60,130,1
 Style: Ende,Lilita One,72,&H0033D6FF,&H0033D6FF,&H00401A1E,&H00000000,0,0,0,0,100,100,1,0,1,8,0,8,90,90,250,1
 
 [Events]
@@ -42,12 +45,24 @@ S = [s for s in json.load(open(f'{W}/build/{EP}/events.json'))['shots'] if str(s
 flach = lambda t: any(s[1] <= t < s[1] + s[2] for s in S)  # flaches Bild mit Zaehler o. Ae. am Rand: volle Breite zeigen
 
 
-for c in json.load(open(f'{W}/{EP}/clips.json')):
+TEILE = '--teile' in sys.argv; LISTE = json.load(open(f'{W}/{EP}/' + ('teile.json' if TEILE else 'clips.json')))
+if TEILE:  # Grenzen: Schnitt der Einstellung, die zur ersten Zeile gehoert, sonst knapp vor der Zeile
+    ALLE = json.load(open(f'{W}/build/{EP}/events.json'))['shots']; grenze = []
+    for k, c in enumerate(LISTE):
+        i = ID[c['von']]; t = L[i]['t0']; v = [q[1] for q in ALLE if (L[i - 1]['t1'] - .05 if i else -1) <= q[1] <= t + .12]
+        grenze.append(rund(0 if not i else max(v) if v else max(L[i - 1]['t1'] + .02, t - .2))); c.update(name=f'teil{k + 1}', nr=k + 1)
+    grenze.append(rund(T['total']))
+    for k, c in enumerate(LISTE):
+        c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert d <= 178.5 and (d >= 146 or c is LISTE[-1]), (c['name'], d)
+
+
+for c in LISTE:
     if opt('--nur') and c['name'] not in opt('--nur').split(','): continue
-    i, j = ID[c['von']], ID[c['bis']]; a = max(0, rund(L[i]['t0'] - .2)); b = rund(min(L[j + 1]['t0'] - .24, L[j]['t1'] + 2.2) if j + 1 < len(L) else T['total'])
+    i, j = ID[c['von']], ID[c['bis']] if not TEILE else ID[LISTE[c['nr']]['von']] - 1 if c['nr'] < len(LISTE) else len(L) - 1; a = max(0, rund(L[i]['t0'] - .2)); b = rund(min(L[j + 1]['t0'] - .24, L[j]['t1'] + 2.2) if j + 1 < len(L) else T['total'])
+    if TEILE: a, b = c['a'], c['b']
     if opt('--bis'): b = min(b, a + int(float(opt('--bis')) * FPS))
     # nicht mitten in einer Einstellung des vorigen Kapitels anfangen
-    s = [rund(q['t0']) for q in F if a - .4 * FPS <= rund(q['t0']) <= a + .134 * FPS]; a = max(s) if s else a
+    s = [] if TEILE else [rund(q['t0']) for q in F if a - .4 * FPS <= rund(q['t0']) <= a + .134 * FPS]; a = max(s) if s else a
     n = b - a; assert n <= 180 * FPS, (c['name'], n / FPS)
     X, G, B, luecke, bisher = [], [], [], 0, a
     for q in F:
@@ -63,8 +78,11 @@ for c in json.load(open(f'{W}/{EP}/clips.json')):
     for k, h in enumerate(H):
         p = h[0][1] - t0; r = min(h[-1][2] + .25, H[k + 1][0][1] if k + 1 < len(H) else 1e9) - t0
         if p < n / FPS: ev.append(f"Dialogue: 0,{ts(max(0, p))},{ts(min(r, n / FPS))},Wort,,0,0,0,,{{\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{' '.join(x[0] for x in h)}")
+    if TEILE: ev.append(f"Dialogue: 1,{ts(0)},{ts(3.6)},Teil,,0,0,0,,{{\\fad(0,250)}}Teil {c['nr']}")
     ev.append(f"Dialogue: 1,{ts(0)},{ts(3.6)},Haken,,0,0,0,,{{\\fad(0,250)}}{c['haken']}")
-    if not opt('--bis'): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.6)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}Die ganze Geschichte\\Ngibt es auf dem Kanal")
+    if TEILE:
+        if c['nr'] < len(LISTE): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.2)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}Weiter in Teil {c['nr'] + 1}")
+    elif not opt('--bis'): ev.append(f"Dialogue: 1,{ts(n / FPS - 2.6)},{ts(n / FPS)},Ende,,0,0,0,,{{\\fad(250,0)}}Die ganze Geschichte\\Ngibt es auf dem Kanal")
     with tempfile.TemporaryDirectory() as d:
         open(d + '/u.ass', 'w', encoding='utf8').write(KOPF + '\n'.join(ev) + '\n')
         fc = f"[0:v]trim=end_frame={n},setpts=PTS-STARTPTS,split=4[p][q][g][w];[p]crop=608:1080:x='{'+'.join(X) or '656'}':y=0,scale=1080:1920:flags=lanczos,setsar=1[nah];" \

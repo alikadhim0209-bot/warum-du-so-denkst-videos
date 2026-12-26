@@ -735,7 +735,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     final = '--final' in sys.argv
     s = bpy.context.scene
     d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
-    os.makedirs(d, exist_ok=True)
+    os.environ.get('NUR_KAMERA') or os.makedirs(d, exist_ok=True)
     mass = float(os.environ.get('FAHRT_MASS', 1.0 if final else .5))
     if exposure is not None:
         s.view_settings.exposure = exposure
@@ -747,6 +747,10 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     for k in K:
         k.setdefault('linse', 28)
         k['pos'], k['ziel'] = [float(v) for v in k['pos']], [float(v) for v in k['ziel']]
+    if os.environ.get('NUR_KAMERA'):                                          # nur Kamera und Anker sichern (Ordner in NUR_KAMERA), nichts rechnen: fuer engine/fokus.js
+        z = os.path.join(os.environ['NUR_KAMERA'], '%s_%s' % (name, id)); os.makedirs(z, exist_ok=True)
+        json.dump({'set': name, 'ansicht': ANSICHT, 'mass': mass, 'stuetzen': K, 'sonne': None, 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': [], 'stand': 'kamera'}, open(os.path.join(z, 'fahrt.json'), 'w'))
+        return
     s.render.resolution_x, s.render.resolution_y = bw, bh
     s.render.film_transparent = False
     c = s.cycles
