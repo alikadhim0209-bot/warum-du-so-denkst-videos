@@ -4,8 +4,9 @@ Everything runs in `film3d/`. Read CONTRACT.md, episodes/FORMAT.md and this page
 Never touch voices, script texts or another episode's files. Nothing is published from here; the main session does the upload.
 
 ## Fixed rules from Ali (26 Dec), they go before everything older on this page
-- **BEWEGUNG.md** (German, full text): natural movement, hands, nothing passes through anything, real facial expression, mouth fits the voice, matching cuts. Plan body, hands, face and eyes of every shot in the script already; a shot that is too hard is planned more simply, not repaired later.
+- **BEWEGUNG.md** (German, full text, longer version of 26 Dec evening): logic, natural movement, hands, liquids, nothing passes through anything, feeling in the whole face and body, mouth fits the voice, matching cuts, sounds. Plan body, hands, face and eyes of every shot in the script already; a shot that is too hard is planned more simply, not repaired later.
 - Something new at least every 3 seconds: new camera, action, reaction, object or place. Longer shots get a new action, or a closer framing on a word with `naeher` (no new render).
+- Everything you see can be heard: cups, cloth, paper, chairs, steps, doors, sighs, laughing, crying. Put it into `sfx` of the shot (names = files in audio/sfx/), exactly on the picture, voice always clearly on top.
 - Neutral face at most about 2 seconds; people who listen react too.
 - No stills: every close-up moves inside the picture (frames in `inserts/<slug>/<shot>/` over the WHOLE length of the shot), wide shots with `"schritt": 2` or 3. edit.py writes 30 frames per second.
 - Finished videos get no date until Ali allows it for that video.
