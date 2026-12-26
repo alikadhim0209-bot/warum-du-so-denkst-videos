@@ -1,0 +1,97 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lockig",
+    "haarfarbe": "#7a3b1e",
+    "kleidung": "hemd",
+    "farbe": "#1fb487", "muster": "blumen", "knoepfe": 3,
+    "hose": "#f0c85a",
+    "bart": "schnauzer"
+   },
+   "polizist": {
+    "farbe": "#2f6a8a"
+   },
+   "dreh": 130,
+   "haar": 1
+  }
+ },
+ "saetze": [
+  {
+   "text": "Sein Nachbar gewinnt ein Auto, und er kann die ganze Nacht nicht schlafen.",
+   "enno": "[dramatic] Sein Nachbar gewinnt ein AUTO, und ER kann die GANZE Nacht nicht schlafen!"
+  },
+  {
+   "text": "Dabei fehlt ihm gar nichts. Bis gestern fand er sein eigenes Auto wunderschön.",
+   "enno": "[dryly] Dabei fehlt ihm gar nichts. [amused] Bis GESTERN fand er sein eigenes Auto wunderschön."
+  },
+  {
+   "text": "Am Morgen steht vor seiner Tür ein Feuerwehrauto. Mit Schleife.",
+   "enno": "[excited] Am Morgen steht vor SEINER Tür ein FEUERWEHRAUTO! [proudly] Mit SCHLEIFE."
+  },
+  {
+   "text": "Da baut der Nachbar einen Pool. Also baut er einen Pool mit Sprungturm.",
+   "enno": "[suspenseful] Da baut der Nachbar einen POOL. [competitive] Also baut ER einen Pool mit SPRUNGTURM!"
+  },
+  {
+   "text": "Der Nachbar kauft einen Flamingo. Er kauft vierzig.",
+   "enno": "[teasing] Der Nachbar kauft EINEN Flamingo. [triumphant] Er kauft VIERZIG!"
+  },
+  {
+   "text": "Schwimmen kann übrigens keiner von beiden.",
+   "enno": "[whispers, amused] Schwimmen kann übrigens KEINER von beiden."
+  },
+  {
+   "text": "Und du kennst das. Dein Handy war auch gut, bis neben dir einer ein neues auspackt.",
+   "enno": "[knowingly] Und DU kennst das. Dein Handy war auch gut, bis neben dir einer ein NEUES auspackt."
+  },
+  {
+   "text": "Bald hat sein Haus sechs Stockwerke, und oben dreht sich ein goldener Flamingo.",
+   "enno": "[amazed] Bald hat sein Haus SECHS Stockwerke, und oben dreht sich ein GOLDENER Flamingo!"
+  },
+  {
+   "text": "Da hält ein Streifenwagen.",
+   "enno": "[suspenseful] Da hält ein STREIFENWAGEN."
+  },
+  {
+   "text": "„Ihr Turm steht im Flugverkehr.“ „Dann soll der Flugverkehr umziehen.“",
+   "enno": "[sternly] „Ihr Turm steht im FLUGVERKEHR.“ [arrogant] „Dann soll der Flugverkehr UMZIEHEN!“"
+  },
+  {
+   "text": "Nur eine in der Straße macht nicht mit.",
+   "enno": "[quietly] Nur EINE in der Straße macht nicht mit."
+  },
+  {
+   "text": "Gegenüber sitzt eine stille alte Frau, jeden Abend, in einem alten Klappstuhl.",
+   "enno": "[warmly] Gegenüber sitzt eine stille alte Frau, jeden Abend, in einem alten KLAPPSTUHL."
+  },
+  {
+   "text": "Das hält er nicht aus. Er marschiert über die Straße.",
+   "enno": "[frustrated] Das hält er NICHT aus. Er MARSCHIERT über die Straße."
+  },
+  {
+   "text": "„Sind Sie denn gar nicht neidisch? Auf den Pool, den Turm, die Flamingos?“",
+   "enno": "[desperate, shouting] „Sind Sie denn GAR nicht neidisch? Auf den POOL, den TURM, die FLAMINGOS?“"
+  },
+  {
+   "text": "„Nein“, sagt sie. „Das sehe ich von hier aus alles umsonst.“",
+   "enno": "[calmly] „Nein“, sagt sie. [softly] „Das sehe ich von hier aus alles UMSONST.“"
+  },
+  {
+   "text": "Er dreht sich um. Und zum ersten Mal sieht er, wie schön das leuchtet. Und wer es bezahlt.",
+   "enno": "[softly, stunned] Er dreht sich um. Und zum ERSTEN Mal sieht er, wie schön das leuchtet. [dryly] Und wer es BEZAHLT."
+  },
+  {
+   "text": "Am nächsten Tag verkauft er alles und setzt sich in einen Klappstuhl daneben. Endlich Ruhe.",
+   "enno": "[relieved] Am nächsten Tag verkauft er ALLES und setzt sich in einen Klappstuhl daneben. [sighs] Endlich RUHE."
+  },
+  {
+   "text": "Da kommt sein Nachbar. Er hat einen größeren.",
+   "enno": "[mischievously] Da kommt sein NACHBAR. [laughs] Er hat einen GRÖSSEREN!"
+  }
+ ]
+}

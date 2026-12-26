@@ -1,0 +1,2 @@
+# Kameraplan neid (Zeiten der Ersatzstimme)
+1 (0-2.0) gewinn: Nachbar, Konfetti, Fahrt zum Zaun. 2 (2.0-7.9) nacht: Bademantel, dann das alte Auto. 3 (7.9-11.3) lang: Feuerwehrauto. 4 (11.3-20.5) pools: Rueckwaertsfahrt ueber den Zaun, Sprungturm, 40 Flamingos. 5 (20.5-24.6) handy: Ladenstrasse. 6 (24.6-34.1) turm: hinauf, hinunter zum Polizisten, Flugzeug weicht aus. 7 (34.1-50.9) frau: aus der Hoehe zum Klappstuhl, Gespraech. 8 (50.9-56.1) blick: alles leuchtet, Rechnung. 9 (56.1-Ende) ruhe: Pickup, zwei Stuehle, der groessere Stuhl.

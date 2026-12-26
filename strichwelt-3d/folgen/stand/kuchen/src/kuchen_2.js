@@ -77,7 +77,7 @@ const polizei = (plan) => ({ id: 'polizei', ab: plan.an('Da hält') - 0.06, bau(
   const t1 = plan.an('Sie haben'), t2 = plan.an('Es war'), tA = plan.an('Aber'), tM = plan.an('und der Polizist'), tJ = plan.an('Jetzt'), xC = -1.7, zC = 0.9, xH = -0.1, zH = 1.0;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const b = bewegung(xw, t), X = xw(t); pw.g.position.set(X, 0, 2.2); pw.zeige({ strecke: X, nick: t < tH ? b.nick * 0.6 : -0.03 * Math.exp(-(t - tH) * 5), bremslicht: t < tH + 0.4 ? 1 : 0, blaulicht: true, licht: 1 }, t); auto.zeige({ schmutz: 0.0 }, t);
-    fliege(cam, [[S.ab, [4.4, 1.6, -3.4], [-9, 1.7, 1.8], 50], [t1, [2.9, 1.65, -4.4], [-3.4, 1.55, 2.0], 48], [t2, [0.6, 1.65, -5.0], [-1.0, 1.45, 1.4], 47], [tA, [-0.4, 1.7, -5.1], [-0.8, 1.45, 1.6], 47], [tM + 0.7, [-2.2, 1.75, -4.8], [-0.95, 1.4, 1.6], 47], [tJ + 0.1, [-1.9, 2.0, -3.6], [5.2, 1.3, 1.9], 50], [S.bis, [-0.4, 2.7, -4.4], [8.2, 1.4, 1.9], 53]], t, { wackeln: 0.006 });
+    fliege(cam, [[S.ab, [4.4, 1.6, -3.4], [-9, 1.7, 1.8], 50], [t1, [3.3, 1.65, -4.1], [-1.7, 1.55, 1.1], 53], [t2, [0.6, 1.65, -5.0], [-1.0, 1.45, 1.4], 47], [tA, [-0.4, 1.7, -5.1], [-0.8, 1.45, 1.6], 47], [tM + 0.7, [-2.2, 1.75, -4.8], [-0.95, 1.4, 1.6], 47], [tJ + 0.1, [-1.9, 2.0, -3.6], [5.2, 1.3, 1.9], 50], [S.bis, [-0.4, 2.7, -4.4], [8.2, 1.4, 1.9], 53]], t, { wackeln: 0.006 });
     // Polizist: steht am Wagen, bekommt den Kuchen, isst, geht zum Auto und waescht es
     const raus = t > t1 - 0.55, gib = weich(tA - 0.15, tA + 0.35, t), geht = weich(tJ - 0.75, tJ + 0.35, t), xc = xC + (3.75 - xC) * geht, zc = zC + (0.35 - zC) * geht; cop.g.position.set(xc, 0, zc); cop.g.visible = raus;
     held.g.position.set(xH, 0, zH);
