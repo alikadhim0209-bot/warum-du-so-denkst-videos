@@ -1,7 +1,7 @@
 # ElevenLabs: Stimmen und Geräusche
 
 - `stimmen.json` – feste Besetzung mit voice_id und Regieanweisung.
-- **Ab der nächsten neuen Folge spricht Ben die Hauptfigur (DU) statt Thomas** (Regel von Ali, 26.12.). Vorschlag: „Ben – Effortless and Casual", `aTTiK3YzK3dXETpuDE2h`; in der Bibliothek gibt es viele Bens, deshalb die ID vor der ersten Aufnahme bei der Zentrale bestätigen lassen. Alle anderen Stimmen bleiben. `DU` in `stimmen.json` gilt für Folge 1 bis 4.
+- **Ab der nächsten neuen Folge spricht Ben die Hauptfigur (DU) statt Thomas** (Regel von Ali, 26.12.). „Ben – Effortless and Casual", `aTTiK3YzK3dXETpuDE2h`. Für DU keine Anweisungen wie heiser, gehaucht oder kippende Stimme. Vor der ganzen Aufnahme 3 bis 4 Sätze als Hörprobe zeigen; **Stand 26.12.: Alis Ja zur Hörprobe steht noch aus, bis dahin nichts mit Ben aufnehmen.** Alle anderen Stimmen bleiben. `DU` in `stimmen.json` gilt für Folge 1 bis 4.
 - `stimmen/<folge>/` – Originalaufnahmen (`N_<kapitel>.mp3`, `<SPRECHER>.mp3`).
 - `geraeusche/` – 36 Geräusche, Dateiname = Name in den Szenen (`k.sfx('hop', …)`).
 
