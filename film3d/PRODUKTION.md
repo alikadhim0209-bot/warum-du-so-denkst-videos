@@ -3,6 +3,13 @@
 Everything runs in `film3d/`. Read CONTRACT.md, episodes/FORMAT.md and this page. Branch: `claude/hopeful-thompson-dj65m5`, pull with rebase before every push.
 Never touch voices, script texts or another episode's files. Nothing is published from here; the main session does the upload.
 
+## Fixed rules from Ali (26 Dec), they go before everything older on this page
+- **BEWEGUNG.md** (German, full text): natural movement, hands, nothing passes through anything, real facial expression, mouth fits the voice, matching cuts. Plan body, hands, face and eyes of every shot in the script already; a shot that is too hard is planned more simply, not repaired later.
+- Something new at least every 3 seconds: new camera, action, reaction, object or place. Longer shots get a new action, or a closer framing on a word with `naeher` (no new render).
+- Neutral face at most about 2 seconds; people who listen react too.
+- No stills: every close-up moves inside the picture (frames in `inserts/<slug>/<shot>/` over the WHOLE length of the shot), wide shots with `"schritt": 2` or 3. edit.py writes 30 frames per second.
+- Finished videos get no date until Ali allows it for that video.
+
     bash setup.sh                                            # only on a fresh machine
     python3 film.py info <slug>                              # shots, lengths, plates
     python3 film.py plates <slug>                            # backgrounds (all of them, ~1-2 min each; run in the background)
@@ -56,7 +63,7 @@ Long commands: run in the background with a log file and look at it now and then
 - `zeigt` at a table: the far hand can sink into the table; `achselzucken`/`zeigt` lean forward (use angle front). Look at somebody standing right beside a seated person: look "kamera" is safer.
 - edit.py: a single-person shot over 3.4 s also gets a second framing (1.13x) on a word; `"move": "ruhig"` switches it off.
 - Long shot with one framing (wide shot, two people): `"naeher": {"line": "l22", "word": 0, "faktor": 1.2, "mitte": [.49, .44]}` cuts to a closer framing on that word; `mitte` = point of the picture (0..1) that becomes the centre. Combine with `"rand": 1.02` and `"move": "ruhig"` so that nobody is cut. No new render needed.
-- Moving close-ups: if the folder `inserts/<slug>/<shot>/` exists with `0000.jpg, 0003.jpg, 0006.jpg ...` (number = frame at 24 fps, 720x1280), edit.py plays them with in-between frames, then holds the last one. The still `inserts/<slug>/<shot>.jpg` must exist as well. The props session renders them for the opening shots; pull before `comp`.
+- Moving close-ups: if the folder `inserts/<slug>/<shot>/` exists with `0000.jpg, 0003.jpg, 0006.jpg ...` (number = frame at 24 fps, 720x1280), edit.py plays them with in-between frames, then holds the last one (so render frames up to the end of the shot, see the rules above). The still `inserts/<slug>/<shot>.jpg` must exist as well. The props session renders them for the opening shots; pull before `comp`.
 - Shot too dark or too blue after the render: `"grade": [brightness, warmth]` in the shot (e.g. [1.35, .1]) lifts the finished picture in `comp`, no new render needed. Shots without it are unchanged.
 - Faces too white / washed out (typical in altstadt by day): `"figur": [0.8, 0.05]` in the shot corrects only the people, not the background, no new render. Compare skin with a flat-indoor shot: it must look like skin, not like paper.
 - Caption covers important writing on a prop: `"text_y": 1490` in the shot moves the captions of that shot down (default 1290, keep between 1000 and 1500: below that TikTok and Instagram put their own text).
