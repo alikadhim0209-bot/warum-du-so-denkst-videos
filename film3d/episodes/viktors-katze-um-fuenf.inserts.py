@@ -35,7 +35,7 @@ def ball(x, y, r=.021):
     p.sph(b, (x, y, r+.001), r*.95, m, 24, 16); t = np.linspace(0, 1, 60); b.tube(np.stack([x+.018*np.sin(t*5)+t*.10, y-.02-t*.055+.008*np.sin(t*9), .0015+0*t], -1), .0011, m, 6); return b.obj('ball', p._col())
 KX = 1.70; GR = dict(grund='#e9e2d2', tinte='#27364f'); MI = dict(grund='#a8443c', tinte='#f6ead8', font='hand7'); TI = dict(grund='#e0a53a', tinte='#2b2320', font='hand7')
 # variant, camera, target, frame height, fstop, extra stops
-B = dict(s2=('nacht', (1.50, 2.12, .56), (KX, 2.98, .045), .42, 4.5, .25), s13=('tag', (1.62, 2.02, .66), (KX, 2.98, .055), .74, 6.3, .25), s19=('tag', (1.62, 1.75, .85), (KX, 2.96, .070), 1.02, 7., .25), s21=('nacht', (1.56, 2.02, .60), (KX+.03, 2.98, .050), .52, 4.5, .05))
+B = dict(s2=('nacht', (1.50, 2.12, .56), (KX, 2.98, .045), .42, 4.5, -.85), s13=('tag', (1.62, 2.02, .66), (KX, 2.98, .055), .74, 6.3, .25), s19=('tag', (1.62, 1.75, .85), (KX, 2.96, .070), 1.02, 7., .25), s21=('nacht', (1.56, 2.02, .60), (KX+.03, 2.98, .050), .52, 4.5, -1.0))
 def flat(i):
     v, l, t, h, fs, ex = B[i]; s = dict(id=i, set='wohnung', variant=v, type='totale', weg=['theke', 'theke_dinge'], dinge=[]); common.reset(); m, S = film.build_set(s); sc = bpy.context.scene; exp = film.grade(sc, s, S.get('exposure', 0))+ex; film.post_off(sc)
     for o in list(bpy.data.objects):
@@ -44,7 +44,13 @@ def flat(i):
     if i == 's21': ball(KX+.10, 2.90)
     if i == 's13': napf('GRÄFIN', KX-.096, 3.0, yaw=-4, voll=1., seed=2, **GR); napf('MIMI', KX+.096, 2.97, yaw=-6, voll=1., seed=3, **MI)
     if i == 's19': napf('GRÄFIN', KX-.182, 3.01, yaw=0, voll=1., seed=2, **GR); napf('MIMI', KX, 2.98, yaw=-4, voll=1., seed=3, **MI); napf('TIGER', KX+.182, 2.94, yaw=-9, voll=1., seed=4, **TI)
-    l, t = Vector(l), Vector(t); m.light_actor(Vector((KX, 2.95, .25)), 0, l, v); film.cam_obj((l, t, 36*(t-l).length/h, fs, Vector((KX, 2.92, .04))), 1.); return sc, exp
+    l, t = Vector(l), Vector(t); 
+    if v == 'tag': m.light_actor(Vector((KX, 2.95, .25)), 0, l, v)
+    else:          # moonlight through the kitchen window, no lamp
+        for o in list(bpy.data.objects):
+            if o.name.startswith('tischlampe'): o.hide_render = True
+        o = common.area((KX-.75, 2.35, 1.15), (KX, 2.98, 0), .35, 5., (.42, .62, 1.), 'mond'); o.visible_camera = False
+    film.cam_obj((l, t, 36*(t-l).length/h, fs, Vector((KX, 2.92, .04))), 1.); return sc, exp
 # ------------------------------------------------------------------ studio
 def welle(d, x0, x1, y, amp, farbe, w=9, gap=17, seed=1, fort=1.):
     g = np.random.default_rng(seed)
