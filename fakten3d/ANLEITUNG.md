@@ -38,7 +38,8 @@ Der Film landet in `fertig/<id>.mp4`.
 - `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
 ## Feste Regeln (gelten für jedes neue Video)
-- **Zuerst `REGELN_NATUERLICH.md` lesen** (Skelett, Hände, Mimik, Mund zur Stimme, alle 3 Sekunden etwas Neues). Sie geht dieser Anleitung vor.
+- **Zuerst `REGELN_NATUERLICH.md` lesen** (Logik, Körper, Hände, Gesicht, Welt, Sounds). Sie geht dieser Anleitung vor.
+- **Geräusche und Musik nur von ElevenLabs.** Die berechneten Töne aus `engine/ton.py` (Abschnitt „Ton“) sind für neue Filme nicht mehr erlaubt.
 - **Keine Standbilder.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar: Figur, Umgebung oder ruhige Kamerafahrt. Weich, ohne Ruckeln und Zappeln. Jedes Bild rechnen, mindestens 30 pro Sekunde, nie Bilder doppeln.
 - Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
 - **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
@@ -167,6 +168,8 @@ Weitere Regler: `frau alter groesse gewicht muskel bauch haar haarfarbe bart aug
 - Danach immer in `--breite 1080` ansehen.
 
 ## Ton
+**Veraltet, nur für die Filme 01 bis 40.** Neue Filme bekommen gespeicherte ElevenLabs-Sounds.
+
 SFX: alarm blubb bohren boing ding falsch flamme grollen herz holz huf klack klick klirr knack knall kratzen lachen matsch metall motor naehen platsch plopp puff richtig schlag schnitt schritt spannung spritz summen tick trommeln whoosh wind wumms zisch.
 8–16 Einsätze pro Video, `vol` .3–.7, auf Schnitte und sichtbare Aktionen.
 
