@@ -1,6 +1,10 @@
-Teil C, offen fuer die Schlussrechnung (Sekunden = Entwurfsvideo)
-17 pferd    33 bis 34: links ragt ein blaues Stueck (Bank oder Tuch am Sandkasten) angeschnitten ins Bild.
-18 knoten   bis 4,0 steht die Ladentuer hinter DU offen, ab 4,3 ist sie zu: beim Schnitt gleich lassen oder hoerbar zufallen lassen.
-15 kueche   rechnet mit; reihen() von Teil A ist uebernommen, aendert an 15 nichts.
-20 nebenan  Jules Pferdemaske liegt jetzt in beiden Einstellungen auf KG.s_rutsche (4.Im und 14.Becker) im Gras, gleicher Platz und gleiche Groesse wie am Ende von 19.
-            Nur im Code, je ein Einzelbild geprueft. Das Entwurfsvideo nebenan.mp4 zeigt sie noch nicht, das kommt mit der Schlussrechnung.
+Teil C, Stand Schlussrechnung
+Erledigt
+17 pferd    blaue Schubkarre am linken Rand ist aus dem Ausschnitt, orange Schnur laeuft beim Weglaufen ohne Haarnadel. Schwarzes Feld im Spalt der Haustuer behoben (sets/e10_strasse.py, Sockel in der Laibung).
+18 knoten   Ladentuer faellt in der zweiten Einstellung zu und bleibt zu.
+19 zurueck  weisser Schweif laeuft parallel zur Hauswand, vorher verschwand sein Ende in Mauer, Topf und Kiste.
+20 nebenan  Pferdemaske liegt in beiden Rutschenbildern im Gras. Haustuer mit korrigierter Kulisse gerechnet (kein Blatt im Tuerblatt).
+Bewusst so gelassen
+19 zurueck  um 33 bis 34 verdeckt DU im Vorbeigehen kurz einige Kinder.
+Hinweis
+SR.t_haus wird auch in 02 regel und 24 epilog benutzt: wer das schwarze Feld dort sieht, rechnet t_haus mit --final neu.
