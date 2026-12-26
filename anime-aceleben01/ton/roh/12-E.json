@@ -1,0 +1,276 @@
+{
+ "id": "12-E",
+ "session_id": "BEO8KWSMN0JP1FaSjnVg",
+ "generation_id": "DDrMPv4O4qqvMyPAKLnL",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 18.32,
+ "words": [
+  {
+   "text": "[curious]",
+   "start": 0,
+   "end": 0.064
+  },
+  {
+   "text": "Die",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "Weltregierung",
+   "start": 0.32,
+   "end": 1.04
+  },
+  {
+   "text": "bietet",
+   "start": 1.12,
+   "end": 1.44
+  },
+  {
+   "text": "dir",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "text": "einen",
+   "start": 1.56,
+   "end": 1.84
+  },
+  {
+   "text": "Platz",
+   "start": 1.88,
+   "end": 2.16
+  },
+  {
+   "text": "bei",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "text": "den",
+   "start": 2.32,
+   "end": 2.48
+  },
+  {
+   "text": "Sieben",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "Samurai",
+   "start": 2.8,
+   "end": 3.36
+  },
+  {
+   "text": "an.",
+   "start": 3.48,
+   "end": 3.84
+  },
+  {
+   "text": "[serious]",
+   "start": 4.08,
+   "end": 4.176
+  },
+  {
+   "text": "Du",
+   "start": 4.208,
+   "end": 4.24
+  },
+  {
+   "text": "lehnst",
+   "start": 4.28,
+   "end": 4.64
+  },
+  {
+   "text": "ab.",
+   "start": 4.72,
+   "end": 5.2
+  },
+  {
+   "text": "[serious]",
+   "start": 5.44,
+   "end": 5.488
+  },
+  {
+   "text": "Du",
+   "start": 5.504,
+   "end": 5.52
+  },
+  {
+   "text": "willst",
+   "start": 5.6,
+   "end": 5.84
+  },
+  {
+   "text": "nur",
+   "start": 5.92,
+   "end": 6.08
+  },
+  {
+   "text": "eines:",
+   "start": 6.16,
+   "end": 6.76
+  },
+  {
+   "text": "den",
+   "start": 6.96,
+   "end": 7.12
+  },
+  {
+   "text": "stärksten",
+   "start": 7.2,
+   "end": 7.76
+  },
+  {
+   "text": "Mann",
+   "start": 7.84,
+   "end": 8
+  },
+  {
+   "text": "der",
+   "start": 8.08,
+   "end": 8.16
+  },
+  {
+   "text": "Welt",
+   "start": 8.2,
+   "end": 8.4
+  },
+  {
+   "text": "besiegen.",
+   "start": 8.52,
+   "end": 9.16
+  },
+  {
+   "text": "[dramatically]",
+   "start": 9.36,
+   "end": 9.467
+  },
+  {
+   "text": "Er",
+   "start": 9.493,
+   "end": 9.52
+  },
+  {
+   "text": "heißt",
+   "start": 9.6,
+   "end": 9.92
+  },
+  {
+   "text": "Whitebeard.",
+   "start": 10.08,
+   "end": 11.04
+  },
+  {
+   "text": "[serious]",
+   "start": 11.28,
+   "end": 11.376
+  },
+  {
+   "text": "Auf",
+   "start": 11.408,
+   "end": 11.44
+  },
+  {
+   "text": "dem",
+   "start": 11.52,
+   "end": 11.6
+  },
+  {
+   "text": "Weg",
+   "start": 11.68,
+   "end": 11.84
+  },
+  {
+   "text": "zu",
+   "start": 11.92,
+   "end": 12
+  },
+  {
+   "text": "ihm",
+   "start": 12.08,
+   "end": 12.24
+  },
+  {
+   "text": "stellt",
+   "start": 12.32,
+   "end": 12.56
+  },
+  {
+   "text": "sich",
+   "start": 12.6,
+   "end": 12.72
+  },
+  {
+   "text": "dir",
+   "start": 12.8,
+   "end": 12.88
+  },
+  {
+   "text": "der",
+   "start": 12.96,
+   "end": 13.04
+  },
+  {
+   "text": "Fischmensch",
+   "start": 13.12,
+   "end": 13.68
+  },
+  {
+   "text": "/ˈdʒɪnbe/",
+   "start": 13.76,
+   "end": 14.08
+  },
+  {
+   "text": "entgegen.",
+   "start": 14.2,
+   "end": 14.84
+  },
+  {
+   "text": "[tired]",
+   "start": 15.04,
+   "end": 15.1
+  },
+  {
+   "text": "Ihr",
+   "start": 15.12,
+   "end": 15.28
+  },
+  {
+   "text": "kämpft",
+   "start": 15.32,
+   "end": 15.68
+  },
+  {
+   "text": "fünf",
+   "start": 15.72,
+   "end": 16
+  },
+  {
+   "text": "Tage",
+   "start": 16.08,
+   "end": 16.32
+  },
+  {
+   "text": "lang,",
+   "start": 16.4,
+   "end": 16.96
+  },
+  {
+   "text": "und",
+   "start": 17.08,
+   "end": 17.2
+  },
+  {
+   "text": "keiner",
+   "start": 17.28,
+   "end": 17.6
+  },
+  {
+   "text": "gewinnt.",
+   "start": 17.68,
+   "end": 18.4
+  }
+ ]
+}

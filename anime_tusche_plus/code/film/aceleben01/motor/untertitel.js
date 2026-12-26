@@ -115,7 +115,7 @@ export function erstelleUntertitel(sicht, einstellung = () => ({})) {
         if (!an) continue;
         if (w.stark) {
           const k = klemme((t - w.s) / UT.dauerStark);
-          halter.scale.setScalar(k < 0.5 ? mische(0.5, 1.3, easeAus(k / 0.5)) : mische(1.3, 1, ease((k - 0.5) / 0.5)));
+          halter.scale.setScalar(k < 0.5 ? mische(0.5, 1.12, easeAus(k / 0.5)) : mische(1.12, 1, ease((k - 0.5) / 0.5)));
           halter.rotation.z = 0.07 * Math.sin(k * Math.PI * 3) * (1 - k);
         } else {
           const k = klemme((t - w.s) / UT.dauer);

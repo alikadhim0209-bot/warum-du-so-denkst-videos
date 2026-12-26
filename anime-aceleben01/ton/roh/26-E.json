@@ -1,0 +1,101 @@
+{
+ "id": "26-E",
+ "session_id": "DGcwScm8zKpvnBroKYEP",
+ "generation_id": "FDPsnwZCvq9cBK2OutnS",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 7.36,
+ "words": [
+  {
+   "text": "[sad]",
+   "start": 0,
+   "end": 0.064
+  },
+  {
+   "text": "Tausende",
+   "start": 0.08,
+   "end": 0.64
+  },
+  {
+   "text": "kämpfen",
+   "start": 0.8,
+   "end": 1.28
+  },
+  {
+   "text": "und",
+   "start": 1.36,
+   "end": 1.52
+  },
+  {
+   "text": "fallen,",
+   "start": 1.6,
+   "end": 2.24
+  },
+  {
+   "text": "nur",
+   "start": 2.48,
+   "end": 2.64
+  },
+  {
+   "text": "für",
+   "start": 2.72,
+   "end": 2.88
+  },
+  {
+   "text": "dich.",
+   "start": 2.92,
+   "end": 3.56
+  },
+  {
+   "text": "[sad]",
+   "start": 3.84,
+   "end": 3.9
+  },
+  {
+   "text": "Du",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "weinst.",
+   "start": 4.08,
+   "end": 5
+  },
+  {
+   "text": "[softly]",
+   "start": 5.28,
+   "end": 5.344
+  },
+  {
+   "text": "Zum",
+   "start": 5.36,
+   "end": 5.52
+  },
+  {
+   "text": "ersten",
+   "start": 5.6,
+   "end": 5.92
+  },
+  {
+   "text": "Mal",
+   "start": 6,
+   "end": 6.24
+  },
+  {
+   "text": "willst",
+   "start": 6.32,
+   "end": 6.56
+  },
+  {
+   "text": "du",
+   "start": 6.64,
+   "end": 6.72
+  },
+  {
+   "text": "leben.",
+   "start": 6.8,
+   "end": 7.44
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "id": "13-R59",
+ "session_id": "otqcDaHU1TGM3PHIcKu8",
+ "generation_id": "cMO5hkZEWJVyhSjVXhNd",
+ "voice_id": "g1jpii0iyvtRs8fqXsd1",
+ "voice_name": "Helmut - German Epic Trailer Voice",
+ "model_id": "eleven_v4",
+ "duration_secs": 1.68,
+ "words": [
+  {
+   "text": "[excited]",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "text": "[deep",
+   "start": 0.16,
+   "end": 0.183
+  },
+  {
+   "text": "voice]",
+   "start": 0.194,
+   "end": 0.217
+  },
+  {
+   "text": "Werde",
+   "start": 0.229,
+   "end": 0.56
+  },
+  {
+   "text": "mein",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "text": "Sohn!",
+   "start": 0.96,
+   "end": 1.68
+  }
+ ]
+}

@@ -15,6 +15,8 @@
 //   --ton       fertige Tonspur (WAV/MP3) wird angelegt (AAC 192k)
 //   --pngs      Einzelbilder zusaetzlich nach <ordner>/ausgabe/bilder/ speichern
 //   --bild n    nur Bild n als PNG speichern (Standbild-Pruefung)
+//   --bilder l  viele Standbilder mit EINEM Browser-Start: Liste "10,45,300" und/oder "0-300-15" (von-bis-schritt).
+//               --aus ist dann ein Ordner (b00010.png ...). Mit --breite 360 werden sie zusätzlich verkleinert (ffmpeg).
 //   --server    nur Webserver starten (Produktion im normalen Browser ansehen)
 //   --no-sandbox  Browser ohne Sandbox (in Containern oft nötig)
 //   --bericht d nur mit --bild: Visual-Quality-Bericht der Szene (window.vqBericht, nur mit qualitaet=…) als JSON nach d
@@ -245,6 +247,30 @@ if (EINZELBILD !== null && EINZELBILD !== true) {
     fs.writeFileSync(path.resolve(berichtDatei), JSON.stringify(bericht, null, 1));
     console.log('Bericht gespeichert: ' + path.resolve(berichtDatei));
   }
+  aufraeumen();
+  process.exit(0);
+}
+
+// ---------- viele Standbilder ----------
+const BILDER = opt('bilder', null);
+if (BILDER && BILDER !== true) {
+  const liste = String(BILDER).split(',').flatMap((x) => {
+    const [a, b, s] = x.split('-').map(Number);
+    if (b === undefined) return [a];
+    const r = []; for (let n = a; n <= b; n += s || 15) r.push(n); return r;
+  });
+  const breite = Number(opt('breite', 0));
+  fs.mkdirSync(AUSGABE, { recursive: true });
+  for (const n of liste) {
+    const ziel = path.join(AUSGABE, `b${String(n).padStart(5, '0')}.png`), png = await holeBild(n);
+    if (breite) {
+      const f = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'png', '-i', '-', '-vf', `scale=${breite}:-2:flags=area`, ziel], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const zu = new Promise((r) => f.on('close', r));
+      f.stdin.end(png); await zu;
+    } else fs.writeFileSync(ziel, png);
+  }
+  console.log(`${liste.length} Bilder gespeichert: ${AUSGABE}`);
+  if (fehlerListe.length) console.log(`Achtung: ${fehlerListe.length} Browser-Meldungen (siehe oben).`);
   aufraeumen();
   process.exit(0);
 }

@@ -168,25 +168,24 @@ Punkte: fig.punkte() gibt die Welt-Orte aller Knochen (z. B. unterschenkel_R.p =
 
 ## code_pruefung
 
-Der Bauplan ist am echten Code geprüft, das Ergebnis steht in /home/user/warum-du-so-denkst-videos/anime-aceleben01/code_pruefung.md. Alle 187 Wort-Haken werden gefunden, keiner fällt auf den Satzanfang. Die neuen Orte und Figuren der anderen Helfer sind noch im Bau und hier nicht geprüft.
+Alle 9 Mängel des Prüfers stimmen. Ich habe jeden zuerst am Bild oder am Code geprüft und dann behoben. Die Datei code_pruefung.md ist ganz überarbeitet (Stand 21:30 Uhr, 476 Zeilen).
 
-Die Datei beantwortet die 15 Punkte aus 7b, dazu orte_neu Punkte 15–27 und figuren_neu Punkte 11–19, je mit Datei, Zeile und Probebild. Sie enthält auch die Liste "gibt es so / heißt anders / fehlt" und eine Zeittabelle aller 40 Szenen mit Bildnummern. Ich habe 65 Einzelbilder in Vorschau-Schärfe gerendert und alle angesehen. An vorhandenen Dateien wurde nichts geändert.
+Was ich geändert habe:
+1. H01 (mittel): Die Pose knien_ketten allein sieht aus wie Stehen, und die Ketten enden frei in der Luft. Das stimmt (Bild des Prüfers h01_nah_ketten.png). Neues Rezept: knieSitz(ace, 1, { hoch: 0.8 }) aus hilf_ace.js, dazu zwei Wandringe genau an den Kettenenden. Neu gerendert und angesehen: n_zelle_knie_weit.png, n_zelle_knie_nah.png, n_zelle_knie_arme_nah.png. Ace kniet klar lesbar, die Ketten enden an den Ringen. Die Ringe stehen als Abschrift in Abschnitt 7.
+2. Zeiten (mittel): Die zeiten.json wurde um 19:39 Uhr ersetzt. Alle Sekunden und Bildnummern waren alt. Ich habe die Tabelle 5.3 und die Teilgrenzen neu gerechnet. Der Film ist jetzt 395,325 s lang (11860 Bilder). Vorn in der Datei steht eine deutliche Warnung: Bildnummern immer aus der Konsole lesen. Jetzt gibt es 10 Lücken über 3 s in 9 Szenen (A02, A03 zweimal, B01, B02, B05, C01, C04, C06, H01) und 32 Lücken ab 2,5 s.
+3. Rundes Erinnerungsbild (mittel): Meine Aussage "gibt es nicht" war falsch. erinnerungsBild(b, opt) steht in hilf_ace_faeden.js, Zeile 344. Ich habe es gerendert (n_rundbild.png, n_rundbild_k045.png): runder Ausschnitt mit eigenem Ort und eigener Figur, Blasen zum Kopf. Punkt 5 ist neu geschrieben. Das Vollbild mit Vignette ist nur noch zweite Wahl.
+4. Veraltete "fehlt"-Angaben (niedrig): In Abschnitt 0, 3, 4, 6, 7 und 9 steht jetzt, wie die Bausteine heißen und wo sie liegen. Wo ich nur Datei und Export gesehen habe, steht "nicht von mir gerendert".
+5. Beispiel-Aufruf (niedrig): jetzt --bild 135. Der Prüfstand _pruef_ueb.js schreibt die Grenzen in die Konsole. Geprüft: n_ueb_ohne_ein_135.png zeigt den Übergang.
+6. Fackeln in H01 (niedrig): Berichtigt. In der empfohlenen Aufstellung sieht man nur die rechte Fackel am Rand. Neue Aufstellung ohne dunklen Streifen oben: Kamera x 700, y 770, zoom 0.85. Der graue Kasten neben Garp ist der Eimer der Zelle.
+7. C06 (niedrig): Mit y = 372 steht Ace scheinbar auf dem Rand. Geprüft: bei y = 335 und y = 350 stehen die Füße hinter der Bordwand (n_meerboot_y335.png, n_meerboot_y350.png). Empfehlung y = 345.
+8. Liegen (niedrig): Am echten Boden liegt der halbe Körper über der Bodenlinie (n_liegen_boden_dy0.png). Mit dem Fußpunkt 120 tiefer liegt der Körper auf der Bodenfläche (n_liegen_boden_dy120.png). Hinweis steht bei Punkt 8 und in Abschnitt 0.
+9. Schwellen (niedrig): Überall gilt jetzt 2,5 s. H01 heißt überall 3,19 s.
 
-Die wichtigsten Abweichungen:
+Das Blatt code_pruefung_orte_figuren.png ist neu (Zelle weit, Zelle nah, rundes Erinnerungsbild, Liegen am Boden). Die anderen drei Blätter sind unverändert.
 
-1. **Kein harter Schnitt:** Eine Szene ohne `ein` bekommt den Übergang iris. Für die Kurzteile getrennt rendern mit `o=nur:A,B,C`, `o=nur:D,E,F`, `o=nur:G,H,I`.
-2. **Übergang in der Pause:** `vordergrund` dauert 0,75 s. Nur mit `dauer: 0.9` beginnt er 0,45 s vor der Grenze, wie der Bauplan es für D01 und G01 will.
-3. **Fehlende Helfer:** `zeigeOrt`, `stelle`, `fange`, Schattenriss, Ketten für die Szene, Aces Hut und Aces Steckbrief gibt es nur im Vorbild ruffyleben01. Der Film braucht eine eigene Hilfsdatei; `zeigeOrt` und der Schattenriss stehen fertig und erprobt in der Prüfdatei, für die übrigen nennt sie die Fundstelle im Vorbild.
-4. **Falsche Werte im Bauplan:** Der Grab-Boden ist 400, nicht 300. Die Wüste ohne `teil` hat Boden 380 und den Anker `boden_mitte`, kein `mitte`.
-5. **Zelle:** Bei x = 1050 steht ein fest gemalter Gefangener, der sich nicht abschalten lässt. Garp auf x = 1050 deckt ihn ganz.
-6. **Klippe und Startbild:** `klippe(b)` hat eine feste Besetzung und eine eigene Welt, `startbild(b)` zeigt Ruffy. Beides muss für Ace neu gebaut werden; der Schattenriss auf `corvo_berg` klippe funktioniert.
-7. **Rundes Erinnerungsbild:** Dafür gibt es keine Funktion. Als Ersatz geht ein zweiter Ort im Vollbild mit `vignette`.
-8. **I07:** `zoomBild` zoomt ohne `rechteck` in die Bildmitte. I06 muss die Lage der Schale zurückgeben.
-9. **Neue Dinge nötig:** Die Teufelsfrucht ist fest lila, die Zeitung zeigt fest Ruffys Steckbrief, das Fass hat immer einen Schaumring, `handAufsicht` zeigt nur eine Hand.
-10. **Übergang mantel:** Er ist fest dunkelgrün. Für H01 passt `blinzeln` besser.
-11. **Takt:** In H01 stehen 3,20 s ohne Haken zwischen "angekettet" und "Neben". Die Totale in A02 dauert 1,74 s statt 1,6 s. Die Zeiten sind noch Schätzung.
+Ich habe nur Dateien dieses Pakets geändert: code_pruefung.md, _pruef_ueb.js, _pruef_orte.js und ein Blatt. Kein git, kein npm install. Aus dem Speicher habe ich nichts verwendet.
 
-Aus dem Speicher wurde nichts verwendet.
+Ein Render-Lauf mit vier Bildern blieb bei hoher Last hängen. Ich habe nur meine eigenen vier Prozesse beendet und die Bilder neu gerendert. Die Konsole zeigte bei allen neuen Bildern keine Warnung und keinen Fehler aus dem Film.
 
 **Dateien:**
 
@@ -201,178 +200,177 @@ Aus dem Speicher wurde nichts verwendet.
 **Aufruf:**
 
 ```js
-Prüfstände (nur zum Nachsehen, nicht für den Film):
+Dieses Paket baut nichts für den Film. Es liefert die Prüf-Datei code_pruefung.md, zwei Prüfstände und geprüfte Rezepte.
+
+PRÜFSTÄNDE AUFRUFEN
 cd /home/user/warum-du-so-denkst-videos/anime_tusche_plus/code && export RENDER_NO_SANDBOX=1
-node render/render.mjs film/aceleben01 --bild 107 --param "o=test:pruef_ueb;ohneut:1;q:PREVIEW" --aus ausgabe/aceleben01/code_pruefung/x.png
-node render/render.mjs film/aceleben01 --bild 60 --param "o=test:pruef_orte;ohneut:1;q:PREVIEW;fall:zelle;jx:250;ax:620;gx:1050;kx:640;zoom:0.85" --aus ausgabe/aceleben01/code_pruefung/y.png
-Fälle in _pruef_orte.js: klippefaden, klippeort (zwei:1, sil:0), zelle, grab, wueste, hand (zu:glimmt), schuppen (zwei:1), meerboot, aceliegen, ruffy17, kinder, sitzen, erinnerung (zwei:1), tagnacht (zwei:1), steckbrief, dinge, wort, ort (ort:hafen|arena|marine|corvo|meer|zelle|wueste; teil; zeit; stock; anker; fig:kind|marine|bandit|keine; nr; pose; ohnewaffe:1).
+node render/render.mjs film/aceleben01 --bild 135 --param "o=test:pruef_ueb;ohneut:1;q:PREVIEW" --aus ausgabe/aceleben01/code_pruefung/x.png
+node render/render.mjs film/aceleben01 --bild 60 --param "o=test:pruef_orte;ohneut:1;q:PREVIEW;fall:zelle;knie:1;ringe:1;gef:0;staub:1;jx:250;ax:630;gx:1090;kx:700;ky:770;zoom:0.85" --aus ausgabe/aceleben01/code_pruefung/y.png
 
-Zum Abschreiben für die Szenen-Helfer (alles am Bild geprüft):
+Bild 135 liegt 4 Bilder vor der ersten Grenze (Satz 2 beginnt bei 4,635 s = Bild 139). _pruef_ueb.js schreibt die Grenzen aller Übergänge in die Konsole (Zeile "pruef_ueb: Grenze je Übergang"). Stand zeiten.json 19:39 Uhr: 1 ohne ein = Bild 139, 2 flamme 247, 3 segel 288, 4 welle 354, 5 zeitung 430, 6 rauch 511, 7 mantel 621, 8 blinzeln 701, 9 zoomBild ohne 788, 10 zoomBild Schale 929, 11 welle 0.9 1057.
 
-// Diese drei gibt es im Film NICHT, in die eigene Hilfsdatei des Films schreiben:
-export const zeigeOrt = (ort, an) => { for (const s of ort.schichten) if (s.gruppe) s.gruppe.visible = !!an; };
-export const aus = (f, an) => { f.wurzel.visible = !!an; if (f.schatten) f.schatten.visible = !!an; };
-export function schattenriss(fig, k = 1, ton = 0x1a1016) {   // je Bild NACH fertig(fig)
-  const mat = fig.zeichner?.mat; if (!mat) return; const tc = new THREE.Color(ton);
-  for (const [, m] of mat) { const u = m.uniforms?.farbe; if (!u) continue; if (!m.userData.c0) m.userData.c0 = u.value.clone(); u.value.copy(m.userData.c0).lerp(tc, k); }
+Fälle in _pruef_orte.js (fall:<name>): klippefaden, klippeort (zwei:1, sil:0), zelle (knie:1, arme:1, ringe:1, gef:0, staub:1, ax, jx, gx, kx, ky, zoom), grab, wueste, hand (zu:glimmt), schuppen (zwei:1), meerboot (ay, kx, ky, zoom), liegenboden (dy, ax, ri, ohneschatten:1, kx, ky, zoom), rundbild (k, r), aceliegen, ruffy17, kinder, sitzen, erinnerung (zwei:1), tagnacht (zwei:1), steckbrief, dinge, wort, ort (ort:hafen|arena|marine|corvo|meer|zelle|wueste, teil, zeit, stock, anker, fig:kind|marine|bandit|keine, nr, pose, ohnewaffe:1, ms, kx, ky, zoom).
+
+IMPORTE FÜR EINE SZENE (F/szenen/sz_<ID>.js)
+import { zeigeOrt, zeig, aus, nur, fange, stelle, platz, pose, knieSitz, schattenriss, rede, hoertZu, einstellungen, kam } from './hilf_ace.js';
+import { startbildAce, klippeAce, handAufsichtAce, erinnerungsBild } from './hilf_ace_faeden.js';
+import { marineBote, spadeCrew, angreifer, deckCrew, piratenMenge, marineMenge, schlacht } from './hilf_ace_gruppen.js';
+Selbst gerendert habe ich davon nur knieSitz und erinnerungsBild. Die anderen Namen habe ich als Export gesehen.
+
+GEPRÜFTES REZEPT H01 (Zelle, Ace kniet, Ketten am Wandring)
+import { form } from '../motor/effekte2d.js';   // gruppe, legeOrt, figur kommen aus './hilf_plus.js'
+const kreisPunkte = (r, n = 20) => Array.from({ length: n }, (_, k) => [Math.cos(Math.PI * 2 * k / n) * r, Math.sin(Math.PI * 2 * k / n) * r]);
+function wandRinge(b, x, y, massstab, { ebene = 44, eisen = 0x4a4a54, hell = 0x8d929c } = {}) {
+  const g = gruppe(b, ebene), m = massstab;
+  for (const s of [1, -1]) {
+    const px = x + s * 520 * m, py = y + 800 * m;
+    const platte = form(b.stil, [[-34 * m, -34 * m], [34 * m, -34 * m], [34 * m, 34 * m], [-34 * m, 34 * m]], eisen, { kontur: 0.7, ordnung: 0 }); platte.position.set(px, py + 22 * m, 0); g.add(platte);
+    const ring = form(b.stil, kreisPunkte(34 * m), hell, { kontur: 0.6, ordnung: 1 }); ring.position.set(px, py - 6 * m, 0); g.add(ring);
+    const loch = form(b.stil, kreisPunkte(18 * m), eisen, { kontur: 0.5, ordnung: 2 }); loch.position.set(px, py - 6 * m, 0); g.add(loch);
+  }
+  return g;
 }
+// baue(b)
+const ort = legeOrt(b, baueGefaengnis, { teil: 'zelle', stock: 'blau', gefangener: false, staub: true }), BO = ort.boden, MS = 0.36;
+wandRinge(b, 630, BO - 10, MS);                       // VOR der Figur rufen
+const ace = figur(b, erstelleAce, { x: 630, y: BO - 10, massstab: MS, ebene: 64, ketten: true, hut: false });
+const jinbe = figur(b, erstelleJinbe, { x: 250, y: BO - 4, massstab: MS, ebene: 62 });
+const garp = figur(b, erstelleGarp, { x: 1090, y: BO - 16, massstab: MS, ebene: 63 });
+// je Bild
+ruhe(ace, t, { seed: 5, x: 630, y: BO - 10, staerke: 0.4 }); knieSitz(ace, 1, { hoch: 0.8 }); gefuehl(ace, 'ernst'); fertig(ace);
+// Arme nach außen gezogen (wahlweise): VOR knieSitz noch mitGewicht(ace, 1, () => ace.pose('knien_ketten'), { fuesse: false });
+// Kamera weit: x 700, y 770, zoom 0.85. Nah auf Ace: x 630, y 640, zoom 2.2. Garp: gefuehl(garp, 'ernst').
 
-// Zwei Orte in einer Szene (auch Tag/Nacht, auch Erinnerung):
-const a = legeOrt(b, baueMeer, { zeit: 'abend' }), c = legeOrt(b, baueMeer, { zeit: 'nacht' });
-// je Bild: zeigeOrt(a, t < tW); zeigeOrt(c, t >= tW); (t < tW ? a : c).zeichne(t);
+GEPRÜFTES REZEPT RUNDES ERINNERUNGSBILD (H02, I06)
+const eb = erinnerungsBild(b, { radius: 300 });                     // in baue(b)
+const mem = legeOrt(eb.sicht, baueCorvo, { teil: 'huette' });
+const kind = figur(eb.sicht, erstelleAceKind, { x: 900, y: mem.boden, massstab: 0.5, ebene: 63 });
+// je Bild
+mem.zeichne(t); /* Figur bewegen */ fertig(kind); eb.sicht.schaue(900, mem.boden + 330, 1.15);
+eb.zeichne(t, { mitte: [540, 1420], k, zuWelt: kopfPunkt(ace) });   // k 0…1 lässt das Bild aufgehen
 
-// Übergänge:
-ein: { art: 'vordergrund', sorte: 'welle', dauer: 0.9 }                 // D01, G01: beginnt 0,45 s vor der Grenze
-ein: { art: 'wirbel', farbe: 0xd8b070 }                                  // farbe wirkt nur bei wirbel
-ein: { art: 'zoomBild', rechteck: (alt) => alt?.schale?.() ?? [540, 700, 260] }   // I07; I06 gibt zurück: schale: () => { const p = b.zuBild(sx, sy); return [p[0], p[1], 230]; }
-ein: { art: 'zoomPunkt', punkt: (alt) => alt?.auge?.() ?? [540, 900] }   // B05, F02, I03 (gleiches Muster für iris in B02, E03)
-// Kurzteile ohne Übergang an der Teilgrenze: o=nur:A,B,C | o=nur:D,E,F | o=nur:G,H,I
+GEPRÜFT C06 (Ace im Ruderboot von meer.js)
+const ort = legeOrt(b, baueMeer, { zeit: 'tag', boot: true });
+const ace = figur(b, erstelleAce, { x: ort.anker.boot_sitz[0], y: 345, massstab: 0.3, ebene: 62, hut: false, schatten: false });
+// je Bild: ruhe(ace, t, { x, y: 345 + ort.bootY(t) }); ace.wurzel.rotation.z = ort.bootRot(t);
 
-// Zelle H01:
-const ort = legeOrt(b, baueGefaengnis, { teil: 'zelle', stock: 'blau' });   // Boden 400
-figur(b, erstelleAce, { x: 620, y: 390, massstab: 0.36, ketten: true, hut: false });   // je Bild: mitGewicht(ace, 1, () => ace.pose('knien_ketten'), { fuesse: false }); gefuehl(ace, 'ernst')
-figur(b, erstelleJinbe, { x: 250, y: 396, massstab: 0.36 }); figur(b, erstelleGarp, { x: 1050, y: 384, massstab: 0.36 });   // Garp deckt den gemalten Gefangenen
-kamera(b, t, [{ t: -1, x: 640, y: 1020, zoom: 0.85 }]);
+GEPRÜFT LIEGEN AM BODEN (Marineford Ruinen, Maßstab 0,38)
+const ace = figur(b, erstelleAce, { x: 420, y: ort.boden - 120, massstab: 0.38, ebene: 62, hut: false, schatten: false });
+// je Bild: ruhe(ace, t, { x: 420, y: ort.boden - 120 }); liegen(ace, 1, { richtung: 1 }); fertig(ace);
 
-// Meer mit Boot C06:
-const ort = legeOrt(b, baueMeer, { zeit: 'tag', boot: true });   // Boden 330
-// Ace Ebene 62, massstab 0.3: y = 372 + ort.bootY(t); ace.wurzel.rotation.z = ort.bootRot(t); ace.zustand.hutAn = 0;
-
-// Klippe A02/B02 (eigene Funktion, nicht klippe(b)):
-const ort = legeOrt(b, baueCorvo, { teil: 'klippe' });   // Boden 400, Anker rand [540,400]
-// AceKind x 430, massstab 0.42; Garp x 730, massstab 0.36; kamera x 540, y 920, zoom 1; je Bild nach fertig(): schattenriss(fig, 1)
-
-// Sonstiges:
-liegen(ace, 1, { richtung: 1 }); aufstehen(ace, t, t0);        // Ace liegt flach, steht über ein Knie auf
-fig.pose('stehen'); fig.zustand.waffe = null;                 // Marine-Bote ohne Gewehr
-figur(b, erstelleBandit, { nr: 3 }); fig.pose('drohen');      // Säbel in der Hand bei jeder nr
-const k = sitzKiste(b, { x, boden, breite, hoehe: sitzHoehe(fig) }); sitzen(fig, k.sitzY);   // auch Jinbe, Garp
-zeichen(b, { art: 'gemalt', x, y, breite: 110, farbe: 0xf4ecd6, grund: 0xc89a64, dreh: -0.02 });   // Kiste E01; A01 'gebrannt', B01 'geschnitzt'
-const ha = handAufsicht(b, { boden: 'sand' }); ha.zeichne(t, 'heil');   // eine Hand; I03: boden 'stein', Zustand 0..1
-wort(60, 'auf'); wort(118, 'Seite'); wort(48, 'Feuerfaust');  // ohne k richtig
+KURZTEILE OHNE ÜBERGANG AN DER TEILGRENZE
+o=nur:A,B,C · o=nur:D,E,F · o=nur:G,H,I. Einzelne Szene: o=nur:A;sz:A01.
+D01 und G01 im Langvideo: ein: { art: 'vordergrund', sorte: 'welle', dauer: 0.9 }
+I07: ein: { art: 'zoomBild', rechteck: (alt) => alt?.schale?.() ?? [540, 700, 260] }, I06 gibt schale: () => { const p = b.zuBild(sx, sy); return [p[0], p[1], 230]; } zurück.
 ```
 
 **Optionen:**
 
-Übergänge: Arten zoomPunkt, zoomBild, klinge, vordergrund, iris, schub, wirbel, blinzeln, reissschwenk. Sorten für vordergrund: bambus, segel, mantel, welle, flamme, zeitung, rauch, wolke, nebel, schnee, blasen. Optionen: dauer (0,4-0,9), lage (mitte|anfang), punkt, rechteck, richtung, winkel, neigung, farbe (nur wirbel), sorte.
+Übergänge: lage 'mitte' (Standard) oder 'anfang'. dauer. vordergrund-Sorten: bambus, segel, mantel, welle, flamme, zeitung, rauch, wolke, nebel, schnee, blasen. farbe nur bei wirbel. rechteck und punkt dürfen Funktionen (alt, neu) sein.
 
-Orte: corvo_berg teil huette|wald|schlucht|fluss|dornen|baumhaus|lichtung|klippe, zeit tag|nachmittag|abend, leute: false. muellberg_schuppen teil innen|schatten, bruch. meer zeit tag|abend|nacht|sturm|rauch|unter, stadt, saeule, strudel, fontaene, boot, sicht: 'oben'. fuschia_hafen zeit tag|morgen|abend. wueste teil sturm|stadt|gruft|oase oder ohne. gefaengnis teil zelle, stock rot|blau. marineford teil platz|geruest|bucht|ruinen, kalt: [t0,t1]. dressrosa teil arena. treppe_grab teil grab, regen. felsen zeit tag|abend|nacht, schiff, grat, breit.
+Ace (erstelleAce): Optionen hut, ketten. Posen stehen, hut_tippen, zettel_geben, knien_ketten, dazwischen, sinken. Gesichter standard (Grinsen), ernst, traurig, lachen, laecheln_traenen. Zustand hutAn, flammen, flammenT, halt.L/R = 'zettel', traenen. Knien: knieSitz(fig, k, { hoch }) aus hilf_ace.js. Liegen: liegen(fig, k, { richtung }), hinfallen, aufstehen.
 
-Figuren: erstelleAce {ketten, hut}; Posen stehen, hut_tippen, zettel_geben, knien_ketten, dazwischen, sinken; Gesichter standard, ernst, traurig, lachen, laecheln_traenen; Zustand hutAn, flammen, flammenT, halt. erstelleAceKind {rohr}; Posen stehen, rohr_schulter, einschenken, schale_heben; Gesichter standard, ernst, traurig, lachen, grinsen. erstelleSaboKind {rohr, hut}; Posen stehen, winken, im_boot. erstelleSabo {ketten, hut}; Posen stehen, arm_festhalten, umarmen, feuerfaust; Zustand feuer, feuerHand. erstelleRuffyKindBerg {narbe, hut, gefesselt, verband}; Posen stehen, tapfer, gefesselt, trotzig, jubeln, huthalten. erstelleRuffy17x {hut, verband}; Posen stehen, stolz, lachen, winken, am_boden, knien_halten, schrei, sitzen_regen, zaehlen; Zustand hut, nacken, regen, nass. erstelleGarp: stehen, packen, werfen, lachen. erstelleDadan: stehen, arme_verschraenkt, schimpfen. erstelleBandit {nr 0-5}: stehen, bier_schuetten, drohen, rudern, kind_halten, stossen. erstelleHafenpirat {nr 0-5}: stehen, drohen, ausholen. erstelleJinbe: stehen, tragen, sanft, packen, steuern. erstelleAdmiral {wer: kizaru|akainu}: stehen, zeigen, ausholen, zuschlagen. erstelleMarine {nr 0-5}: stehen, zielen, rennen, umfallen, salut. erstelleShanksCrew {nr 0-5}: stehen, aufschreien, lachen_krug, zeigen.
+Zelle: stock rot | gruen | blau, gefangener: false, staub: true.
+Meer: zeit tag | abend | sturm | nacht, stadt, saeule, rauch, unter, strudel, fontaene, boot, sicht 'oben', neu gewitter, blitz: [t…], blitz_x, breite, tief.
+corvo_berg: teil klippe | huette | wald | schlucht | baumhaus | lichtung | fluss | dornen, zeit tag | nachmittag | abend, leute: false; neu klippe: sonne: [t0, t1], sonneHub, marine, zusatz: true; huette: schild: true.
+muellberg_schuppen: teil schatten | innen (bruch), neu schatten 'faust' | 'ruhig' | 'leer'.
+treppe_grab: teil treppe | grab, regen, neu ace: true, schalen 0…3, schale3.
+marineford: teil geruest | bucht | platz | ruinen, kalt: [t0, t1], neu schiffe: false.
+wueste: teil sturm | stadt | gruft | oase oder ohne teil.
 
-Dinge: erstelleFeuerfrucht (rot), erstelleVivreCard (brand, rot), erstelleSchatzkiste (auf), erstelleEisenrohr (Punkte griff, spitze), erstelleHandschellen (auf, Punkt schluessel), erstelleBierkrug (voll, neigen), erstelleSake (voll), erstelleMesser, erstelleStrohhut, erstelleWeltflagge (wind, brand), erstelleFass, erstelleSaboBoot, erstelleRuderboot, erstelleAdelsschiff.
+Fäden (hilf_ace_faeden.js): startbildAce(b, { ortOpt, massAce, massMann, maenner, plaetze }) mit zeichne(u, { krug }); klippeAce(b, { besetzung 'ace' | 'ace_garp' | 'ace_ruffy', ruffySitzt, massstab, zeit }) mit zeichne(t, { faust, neig }); handAufsichtAce(b, { boden deck | stein | gras | sand }) mit zeichne(t, 'heil' | 'glimmt' | 'faellt' | 'asche' | Zahl, { geben }); erinnerungsBild(b, { radius, ebene, rand, ton }) mit zeichne(t, { mitte, k, zu | zuWelt }).
 
-handAufsicht: boden deck|stein|gras|sand|Farbzahl; Zustand heil|glimmt|faellt|asche oder 0..1. zeichen: art geschnitzt|graviert|gebrannt|gestickt|gemalt. erstelleMenge(stil, opt, A) mit eigener Figurenart A; Zustand marsch, tempo, jubel, zeigen, umfall.
+Schatten (schatten_plus.js): wer roger, whitebeard, marinechef, vater, vaterhand, thatch, teach, ace_ruecken, pirat.
+Dinge (dinge_ace_plus.js): erstelleDunkleFrucht, erstelleKuchen, erstelleSuppenschale, erstelleNetz, erstelleBrief, erstelleRucksack (offen, fuell), erstelleAceHut (staub, kipp, riemen), erstelleBluete, erstelleTuchbuendel, erstelleSprechSchnecke, erstelleTrinkschale (fuell, neigen), erstelleDecke (schicht hinten | vorn | beide; zu, nass), erstelleAceZeitung (variante zeitung | steckbrief).
+Schiffe (schiffe_ace_plus.js): erstelleWhitebeardSchiff, erstelleSpadeSchiff, erstelleKriegsschiff, erstelleFeuerboot, punktWelt, setzeSchiff.
+Alle Fäden außer erinnerungsBild, alle Schatten, Dinge und Schiffe dieser Liste habe ich nur im Code gelesen, nicht gerendert.
+
+Die vollständigen Listen der alten Figuren (Ace als Kind, Sabo, Ruffy, Garp, Dadan, Bergräuber, Hafenpiraten, Jinbe, Akainu, Marine) stehen in code_pruefung.md, Abschnitt 6.2.
 
 **Maße und Anker:**
 
-Bodenhöhen und Maße der vorhandenen Orte (geprüft): corvo_berg alle Teile Boden 400, Breite 3400 (wald 6400), klippe Anker rand [540,400], lichtung stumpf_oben [540,560]. muellberg_schuppen Boden 400, Anker schattenwand [540,980]. meer Boden 330, Breite 2000, Anker boot [540,330], mit boot: true auch boot_sitz und boot_ruder. fuschia_hafen Boden 400, Breite 3500, Anker strand [-200,400]. wueste ohne teil Boden 380, Breite 1700, Anker boden_mitte [540,380]. gefaengnis zelle Boden 400, Wand x 0-1400, Fenster bei [540,1280], Anker zelle_mitte [700,400], pritsche [360,530], gitter [1400,400]. marineford Boden 400, Breite 3400. dressrosa arena Boden 420, Anker podest [400,640], truhe [795,668]. treppe_grab grab Boden 400, Anker grab [300,438], vor_grab [600,400], baum [930,450].
+Zeiten (zeiten.json 19:39 Uhr, echt_bis 44): Dauer 395,325 s, Bilder 0 bis 11859. D01 beginnt bei 147,335 s (Bild 4421), G01 bei 272,193 s (Bild 8166). Pausen nach Satz 44 und 88 je 1,0 s.
 
-Figuren: massstab in figur() ist der einzige Maßstab; gleiches massstab = echte Größenverhältnisse. Höhe bei 1: Ace Scheitel 1480 px, Garp 2440 px (Film 0,62), Jinbe 2559 px (Film 0,8), Admiral 2600 px (Film 0,6), Whitebeard 5661 px (Film 0,40, im Bau), Blackbeard 2924 px (Film 0,62, im Bau).
+Ace: Scheitel rund 1570 px bei Maßstab 1 (1480 im Bauraum mal Skelett-Faktor), mit Hut bis rund 1900 px. Garp 2440 px, Jinbe 2559 px bei Maßstab 1. Film-Maßstäbe laut Datei: Garp 0,62, Jinbe 0,8, Akainu 0,6, Whitebeard 0,40, Blackbeard 0,62, Marco 1, Thatch 1.
+Kettenenden der Ace-Figur: [x ± 520 · massstab, y + 800 · massstab].
 
-Erprobte Aufstellungen: Zelle Maßstab 0,36 für Ace, Jinbe, Garp, Kamera x 640, y 1020, zoom 0,85. Klippe: AceKind 0,42 bei x 430, Garp 0,36 bei x 730, Kamera x 540, y 920, zoom 1. Meer mit Boot: Ace 0,3 auf Ebene 62, y 372 + bootY. Wüste: Ace und Ruffy wie Vorbild 0,46, Crew 0,34. Vorbild Marineford: Ruffy 0,3, Akainu 0,4, Ace 0,38.
+Zelle (gefaengnis.js, teil zelle): Boden 400, 1400 breit (x 0 bis 1400), gemalt bis etwa y 1900. Anker: zelle_mitte = mitte [700, 400], pritsche [360, 530], gitter = zellengitter [1400, 400], fenster [700, 1390], licht [630, 400], fackel_l [200, 978], fackel_r [1300, 978]. Eimer bei x 900 bis 990.
+Geprüfte Aufstellung H01, alle Maßstab 0,36: Jinbe x 250 (y Boden − 4), Ace x 630 (y Boden − 10, kniet), Garp x 1090 (y Boden − 16). Kamera weit x 700, y 770, zoom 0.85. Nah auf Ace x 630, y 640, zoom 2.2.
 
-Zeiten (Schätzung): Teilgrenzen bei Bild 3785 (D01, 126,15 s) und Bild 7531 (G01, 251,01 s), Filmende Bild 11224 (374,14 s). Tabelle aller 40 Szenen in code_pruefung.md Abschnitt 5.3.
+Meer (meer.js): Boden 330, Breite 2000. Mit boot: true Anker boot_sitz, boot_ruder. Ace im Boot: Maßstab 0,3, y 335 bis 350 plus ort.bootY(t). Formeln: Y = sin(t·1,3)·7, ROT = sin(t·1,1 + 0,5)·0,035.
+
+Liegen: Marineford Ruinen, Boden 400, Ace Maßstab 0,38, Fußpunkt y = Boden − 120 (rund 315 × Maßstab). Kamera x 620, y Boden + 330, zoom 1.15.
+
+Rundes Erinnerungsbild: Radius 300, Mitte [540, 1420] in Bild-Pixeln, innere Sicht schaue(900, Boden + 330, 1.15), Ace als Kind Maßstab 0,5. Hauptbild: Marineford Gerüst, Ace Maßstab 0,34 auf Anker geruest_oben, Kamera y + 420, zoom 1.0.
+
+Weitere Böden und Anker: treppe_grab grab Boden 400 (mitte [540, 400], grab [300, 438], vor_grab [600, 400], baum [930, 450]; mit ace: true auch hut, dolch, schale_1 bis schale_3). wueste ohne teil Boden 380, Breite 1700 (mitte [540, 380], links [240, 380], rechts [840, 380]). corvo_berg Boden 400 (klippe: rand [540, 400]; huette: schild [1750, 1147]). marineford Boden 400, Breite 3400 (bucht: wasser [1200, 600], kai_rand [1200, 400]). dressrosa arena Boden 420 (podest [400, 640]).
+
+Übergänge: zoomPunkt 0,8 · zoomBild 0,85 · klinge 0,65 · vordergrund 0,75 · iris 0,6 · schub 0,5 · wirbel 0,85 · blinzeln 0,5 · reissschwenk 0,45 s. Erlaubt 0,4 bis 0,9 s.
 
 **Bilder:**
 
+- anime-aceleben01/blaetter/code_pruefung_orte_figuren.png
 - anime-aceleben01/blaetter/code_pruefung_klippe.png
 - anime-aceleben01/blaetter/code_pruefung_uebergaenge.png
 - anime-aceleben01/blaetter/code_pruefung_teilgrenze_zoombild.png
-- anime-aceleben01/blaetter/code_pruefung_orte_figuren.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_ohne_ein_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_ohne_ein_b.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_ohne_ein_c.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_flamme_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_segel_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_welle_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_zeitung_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_rauch_b.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_mantel_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_blinzeln_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_zoombild_ohne_b.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_zoombild_schale_b.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_welle09_vor.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_welle09_a.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ueb_welle09_b.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/wort.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/klippe_faden.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/klippe_ort_ace.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/klippe_ort_ace_garp.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/klippe_ort_farbe.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/startbild_faden.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/zelle.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/zelle_jinbe_rechts.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/zelle_garp_rechts.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/grab.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/wueste.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/meer_boot.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/hand_heil.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/hand_glimmt.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/steckbrief.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/dinge.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/schuppen_schatten.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/schuppen_innen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/erinnerung_1.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/erinnerung_2.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/tagnacht_1.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/tagnacht_2.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ace_liegen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ruffy17.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/kinder.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/sitzen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/fig_bandit0_drohen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/fig_bandit3_drohen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/fig_marine_stehen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_hafen_strand.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_arena.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_marine_bucht.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_marine_platz_bote.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_marine_ruinen.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_corvo_huette.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_corvo_wald.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_corvo_schlucht.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_corvo_baumhaus.png
-- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/ort_corvo_lichtung.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_zelle_knie_weit.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_zelle_knie_weit_360.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_zelle_knie_nah.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_zelle_knie_arme_nah.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_rundbild.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_rundbild_k045.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_meerboot_y350.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_meerboot_y335.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_liegen_boden_dy0.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_liegen_boden_dy120.png
+- anime_tusche_plus/code/ausgabe/aceleben01/code_pruefung/n_ueb_ohne_ein_135.png
+- anime_tusche_plus/code/ausgabe/aceleben01/pruef_code_pruefung/h01_nah_ketten.png
+- anime_tusche_plus/code/ausgabe/aceleben01/pruef_code_pruefung/h01_gegenversuch_kniesitz.png
+- anime_tusche_plus/code/ausgabe/aceleben01/pruef_code_pruefung/h01_t15.png
+- anime_tusche_plus/code/ausgabe/aceleben01/pruef_code_pruefung/liegen_t13.png
+- anime_tusche_plus/code/ausgabe/aceleben01/pruef_code_pruefung/c06_t2.png
 
 **Abweichungen vom Plan:**
 
-- Szene ohne ein: der Motor nimmt iris (0,6 s, Kreis aus der Bildmitte, halb vor und halb nach der Grenze). Es gibt keine Art Schnitt (motor/uebergang.js 30-37; Bild ueb_ohne_ein_b.png).
-- vordergrund dauert 0,75 s und beginnt 0,375 s vor der Grenze. Der Bauplan nennt 0,45 s: nur mit dauer: 0.9 (uebergang.js 26, 34, 39).
-- farbe wirkt nur beim Übergang wirbel. mantel ist fest dunkelgrün 0x2f6e3a (uebergang.js 230-237, 324).
-- zoomBild ohne rechteck zoomt auf [540, 960, 360] = Bildmitte (uebergang.js 297). rechteck und punkt dürfen Funktionen (alt, neu) sein (szene.js 94, 104).
-- Im Film fehlen zeigeOrt, stelle, zeig, nur, fange, schattenFigur, kette/schelle für die Szene, erstelleAceHut, erstelleZeitungAce. Sie stehen nur in film/ruffyleben01/szenen/hilf_AB.js, hilf_CD.js, hilf_IJ.js, abschnitt_J.js.
-- treppe_grab.js Teil grab: Boden 400 (Zeile 109). Die 300 im Bauplan und in orte_neu.md gehören zum Teil treppe (Zeile 13).
-- wueste.js ohne teil: Boden 380, Breite 1700, Anker boden_mitte, kein mitte, kein zeit (Zeilen 119-121). Mit teil (sturm, stadt, gruft, oase): Boden 400, Breite 3300.
-- gefaengnis.js Teil zelle: gemalter Gefangener fest bei x 1050 auf Ebene 32 (Zeile 106), zwei Fackeln (Zeile 108), Anker gitter = Zellengitter bei x 1400, nicht das Fenster. Standard-Stock der Zelle ist rot, blau muss man angeben.
-- klippe(b) in hilf_faeden.js: feste Besetzung (Ace als Kind von hinten, Ruffy sitzt und weint), eigene Welt mit Boden 520, nicht corvo_berg klippe. Mit figuren: false ist sitzY leer. Unten rechts bleibt eine helle Ecke frei.
-- startbild(b) zeigt Ruffy als Kind mit Messer auf der Red Force.
-- Kein rundes Erinnerungsbild: Heft 03 Bild 16 ist ein Standbild aus dem zoomPunkt-Übergang P03 nach P04. Die Bühne leert die Schablone je Ebene, ein zweiter Ort im Kreis geht nicht.
-- Tag und Nacht: meer.js und corvo_berg.js haben nur ein festes zeit. Lösung: denselben Ort zweimal laden und umschalten.
-- meer.js: bootY und bootRot gibt es nur mit boot: true, direkt am Ort (ort.bootY(t)). Regen nur bei zeit sturm, kein Blitz.
-- erstelleTeufelsfrucht: fest lila, nur Zustand rot. erstelleZeitung und zeitungsBild: fest Ruffys Steckbrief. erstelleFass: immer weißer Schaumring (schiffe_plus.js 648).
-- handAufsicht: nur eine Hand (hilf_faeden.js 136).
-- Die Helfer in flach2d/hilf_brueder_plus.js (schale, flasche, strahl, boot, flamme, flagge, kette, schelle) brauchen den Zeichner T. Sie gehen nur in einer Figur oder in einem eigenen Ding mit huelle(). schale ist fest rot, flagge fest schwarz.
-- figur_ace_plus.js: kein nass, keine Decke, kein Rucksack, kein Aufsetzen. Die Pose zettel_geben zeichnet selbst einen Zettel (nicht noch ein Ding dazu). Der Zettel der Figur kann nicht brennen. Standardgesicht grinst.
-- Jinbe hat keine Ketten. Akainu heißt erstelleAdmiral mit wer: 'akainu'.
-- Bandit: Pose drohen gibt jeder nr einen Säbel, nr 0 ist der Anführer mit Narbe. Marine: Gewehr weg mit zustand.waffe = null nach der Pose, Säbel an der Hüfte bleibt.
-- H01 Vorlage J02 zeigt die Zelle leer, nur der Ort-Aufruf passt. I05 Vorlage M04 stimmt (Sabo mit erstelleFeuerfrucht in der Arena).
-- wort(): ist k größer als die Zahl der Treffer, nimmt der Motor ohne Warnung das erste Wort, das den Text enthält (zeit.js 93-95).
-- Satz 4 hat den Sprecher mann, der Bauplan führt ihn nicht als Sprechsatz.
-- G01 ist nur 2,2 s lang und hat vorn und hinten einen Übergang: etwa 1,3 s freies Bild.
-- Takt nach Schätzung: H01 3,20 s ohne Haken (angekettet bis Neben), C06 3,35 s Nachlauf, A02 Totale 1,74 s statt 1,6 s, A03 findet bis Namen 2,93 s statt 3,1 s. 31 Stellen liegen zwischen 2,4 und 3 s.
-- Arena: Anker podest liegt bei [400, 640], Boden 420. Die Arena hat Fahnen.
+- Es gibt keinen harten Schnitt zwischen zwei Szenen. Eine Szene ohne ein bekommt den Übergang iris (0,6 s). Für die Kurzteile getrennt rendern (o=nur:A,B,C usw.).
+- vordergrund dauert 0,75 s, nicht 0,9 s. Für D01 und G01 dauer: 0.9 schreiben.
+- H01: Die Pose knien_ketten allein sieht aus wie Stehen. Die Ketten der Ace-Figur enden fest bei [x ± 520 · massstab, y + 800 · massstab] und hängen ohne Ring in der Luft. Lösung: knieSitz plus Wandringe (geprüft).
+- Auch am Gerüst (H02 bis H04) enden Aces Ketten in der Luft (Bild n_rundbild.png). Das Vorbild J04 zeichnet eigene Ketten zum Pfahl.
+- Alle Sekunden und Bildnummern haben sich mit der zeiten.json von 19:39 Uhr verschoben: Film 395,325 s statt 374,14 s. Teil 1 Bild 0 bis 4420, Teil 2 Bild 4421 bis 8165, Teil 3 Bild 8166 bis 11859.
+- 10 Stehzeiten über 3 s: A02 Sohn bis Roger 3,16 · A03 findet bis Namen 3,28 und Namen bis Ace 3,56 · B01 wild bis Ende 3,41 · B02 Anfang bis geboren 3,19 · B05 S27 bis Moment 3,56 · C01 stoßt bis Ende 3,03 · C04 Anfang bis Piratenflagge 3,05 · C06 Namen bis Ende 3,70 (Nachlauf) · H01 angekettet bis Neben 3,19.
+- A02: Die Totale Roger bis stirbt dauert 2,68 s (Bauplan: 1,6 s).
+- Ein rundes Erinnerungsbild gibt es doch: erinnerungsBild in hilf_ace_faeden.js. Mein erster Bericht war hier falsch.
+- treppe_grab.js, Teil grab: Boden ist 400, nicht 300. Neu: ace: true setzt Hut, Dolch und Schalen ans Grab (nicht von mir gerendert).
+- wueste.js ohne teil: Boden 380, Breite 1700. Die Anker mitte, links, rechts gibt es jetzt.
+- Zelle: Der gemalte Gefangene bei x = 1050 lässt sich jetzt mit gefangener: false abschalten (geprüft). Nur die rechte Fackel ist in der Aufstellung zu sehen.
+- Zelle: Die Kamera darf höchstens y = 1900 − 960 / zoom haben, sonst kommt oben ein dunkler Streifen.
+- Liegen: Der Fußpunkt wird zur Körperachse. Auf y: ort.boden liegt der halbe Körper über der Bodenlinie. Bei Maßstab 0,38 etwa 120 tiefer stellen.
+- C06: Mit y = 372 + bootY steht Ace scheinbar auf dem Bootsrand. Mit 335 bis 350 stehen die Füße hinter der Bordwand.
+- klippe(b) aus hilf_faeden.js hat eine feste Besetzung. Dafür gibt es jetzt klippeAce (nicht von mir gerendert).
+- handAufsicht zeigt nur eine Hand. Dafür gibt es jetzt handAufsichtAce (nicht von mir gerendert).
+- erstelleTeufelsfrucht hat keine Farbe, erstelleZeitung zeigt fest Ruffys Steckbrief. Dafür gibt es jetzt erstelleDunkleFrucht und erstelleAceZeitung in dinge_ace_plus.js (nicht von mir gerendert).
+- erstelleFass zeichnet immer einen Schaumring. Thatch trägt sein eigenes Fass mit fig.trageFass() (nicht von mir gerendert).
+- Übergang mantel ist fest dunkelgrün (0x2f6e3a). Farbe gibt es nur bei wirbel.
+- zoomBild ohne rechteck zoomt in die Bildmitte.
+- Die Szenen stehen jetzt in einzelnen Dateien sz_<ID>.js, die abschnitt_A.js bis abschnitt_I.js sammeln.
+- window.film.szenen rundet kaufmännisch und nennt für D01 das Bild 4420. Das erste Bild, dessen Zeit in D01 liegt, ist 4421. Der Unterschied ist ein Bild.
 
 **Offen:**
 
-- Die neuen Orte und Figuren der anderen Helfer sind im Bau und hier nicht gerendert und nicht geprüft (stadt_am_berg, geburtsinsel, muellberg_brand, Whitebeard, Blackbeard, Rouge liegen als Datei vor; whitebeard_deck, banaro, felsinsel, Marco, Thatch, Schatten, neue Dinge und Schiffe fehlten um 19:18 Uhr noch). Jeder Szenen-Helfer liest den Kopf der fertigen Datei.
-- Stehzeiten und Bildnummern sind aus der Schätzung in zeiten.json gerechnet. Mit der echten Stimme neu messen (o=mess:von-bis-schritt mit --bericht).
-- Im Bauplan und in orte_neu.md berichtigen: Grab-Boden 400 statt 300; vordergrund für D01 und G01 mit dauer: 0.9; Wüste Boden 380 und Anker boden_mitte; A02 Totale 1,74 s; H01 braucht ein Bild zwischen angekettet und Neben.
-- Entscheidung für H01: mantel (fest grün) oder blinzeln.
-- Wunsch an den Ort-Chat: gefaengnis.js Teil zelle mit Option gefangener: false. Ich habe keine vorhandene Datei geändert.
-- Nicht gebaut und nicht gerendert: ein kleines gemaltes Erinnerungsbild im Kreis als Ding (Ersatz 2) und Aces zweite Hand in der Hand-Aufsicht für G02.
-- Die Hilfsdatei des Films (zeigeOrt, aus, schattenriss, fange, stelle, kette, schelle, Aces Hut, Aces Steckbrief) muss ein Helfer anlegen, bevor die Szenen gebaut werden. Vorschlag für den Namen: film/aceleben01/szenen/hilf_ace.js.
-- Meine zwei Prüfstände _pruef_ueb.js und _pruef_orte.js liegen noch in film/aceleben01/szenen/. Sie stören den Film nicht (sie laden nur mit o=test:...) und können nach dem Bau gelöscht werden.
+- Kein Mangel des Prüfers war falsch. Alle 9 stimmen und sind behoben.
+- BAUTEILE.md (Abschnitt code_pruefung, Zeilen 206, 233 und 275) trägt noch den alten Text: Beispiel-Aufruf mit --bild 107, H01-Rezept nur mit der Pose knien_ketten, alte Teilgrenzen 3784/3785 und 7531. Die Datei gehört nicht zu diesem Paket. Ich habe sie nicht geändert. Dort bitte dieselben drei Stellen berichtigen.
+- Die Wandringe für H01 stehen nur in _pruef_orte.js und als Abschrift in code_pruefung.md, Abschnitt 7. In eine gemeinsame Hilfsdatei durfte ich sie nicht schreiben. Der Helfer für H01 muss sie in seine Szene abschreiben.
+- Ketten für die Szene (Jinbe, Gerüst H02 bis H04) gibt es im Film nicht als Funktion. In hilf_ace.js, hilf_ace_faeden.js, hilf_ace_gruppen.js und ace_zusatz.js gibt es keinen Treffer für kette. Vorlage zum Abschreiben: R/hilf_IJ.js 78 und 88.
+- Am Gerüst (H02 bis H04) enden die Ketten der Ace-Figur frei in der Luft. Das ist nicht gelöst. In der Nahaufnahme fällt es auf.
+- Die Sätze 45 bis 133 sind noch Schätzung (echt_bis: 44). Mit der nächsten zeiten.json muss Abschnitt 5.3 neu gerechnet werden. Alle Bildnummern ändern sich dann wieder.
+- Die neuen Sekunden der Wort-Haken kommen nur aus meinem Node-Skript. Die Gegenprobe im Browser stammt aus der ersten Runde mit den alten Zeiten.
+- Nicht von mir gerendert, nur als Datei und Export gesehen: startbildAce, klippeAce, handAufsichtAce, alle Gruppen aus hilf_ace_gruppen.js, alle Dinge aus dinge_ace_plus.js, alle Schiffe aus schiffe_ace_plus.js, schatten_plus.js, Marco, Thatch, Spade-Crew, Deck-Crew, Whitebeard, Blackbeard, Rouge, die Orte N1 bis N6 und die neuen Optionen der geänderten Orte (blitz, gewitter, ace: true am Grab, schatten 'ruhig', schild, marine, sonne).
+- Zelle: Ich habe nur Einzelbilder (Bild 60) gesehen. Ob Staub, Tropfen und Fackel sich im Lauf gut bewegen, habe ich nicht geprüft.
+- C06: Ace sitzend im Boot ist nicht geprüft, nur stehend mit y = 335 und 350.
+- Liegen: Geprüft ist nur Ace mit Maßstab 0,38 in Marineford Ruinen, Richtung 1. Für andere Maßstäbe und Orte den Fußpunkt am Bild einstellen. Der Bodenschatten passt beim Liegen nicht (kleiner Fleck am Fußpunkt).
+- Die Bilder der ersten Runde (65 Stück) sind mit den alten Zeiten und vor den Änderungen an den Orten gerendert. Ich habe sie nicht neu gerendert. Drei der vier Blätter für Ali stammen aus dieser Runde.
+- Im Bauplan und in orte_neu.md berichtigen: Grab-Boden 400 statt 300 · vordergrund für D01 und G01 mit dauer: 0.9 · A02 Totale 2,68 s statt 1,6 s · A03 findet bis Namen 3,28 s.
+- Aus dem Speicher habe ich nichts verwendet. Dort stand für diese Aufgabe nichts.
 
 ## dinge
 

@@ -1,0 +1,171 @@
+{
+ "id": "28-E",
+ "session_id": "9OoRQkR67UmOLiieuylK",
+ "generation_id": "4P9uQfmYzNzatI9k84OB",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 11.28,
+ "words": [
+  {
+   "text": "[nervous]",
+   "start": 0,
+   "end": 0.32
+  },
+  {
+   "text": "Ruffy",
+   "start": 0.4,
+   "end": 0.8
+  },
+  {
+   "text": "sinkt",
+   "start": 0.88,
+   "end": 1.16
+  },
+  {
+   "text": "vor",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "Erschöpfung",
+   "start": 1.36,
+   "end": 1.84
+  },
+  {
+   "text": "auf",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "text": "die",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "Knie",
+   "start": 2.2,
+   "end": 2.48
+  },
+  {
+   "text": "und",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "text": "sucht",
+   "start": 2.8,
+   "end": 3.04
+  },
+  {
+   "text": "deinen",
+   "start": 3.08,
+   "end": 3.36
+  },
+  {
+   "text": "Zettel",
+   "start": 3.4,
+   "end": 3.68
+  },
+  {
+   "text": "am",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "text": "Boden.",
+   "start": 3.88,
+   "end": 4.44
+  },
+  {
+   "text": "[shocked]",
+   "start": 4.72,
+   "end": 4.88
+  },
+  {
+   "text": "Akainu",
+   "start": 4.92,
+   "end": 5.28
+  },
+  {
+   "text": "holt",
+   "start": 5.32,
+   "end": 5.52
+  },
+  {
+   "text": "aus,",
+   "start": 5.6,
+   "end": 6.08
+  },
+  {
+   "text": "auf",
+   "start": 6.24,
+   "end": 6.48
+  },
+  {
+   "text": "ihn.",
+   "start": 6.6,
+   "end": 7
+  },
+  {
+   "text": "[serious]",
+   "start": 7.28,
+   "end": 7.376
+  },
+  {
+   "text": "Du",
+   "start": 7.408,
+   "end": 7.44
+  },
+  {
+   "text": "stellst",
+   "start": 7.52,
+   "end": 7.84
+  },
+  {
+   "text": "dich",
+   "start": 7.893,
+   "end": 8
+  },
+  {
+   "text": "dazwischen.",
+   "start": 8.08,
+   "end": 8.88
+  },
+  {
+   "text": "[sad]",
+   "start": 9.12,
+   "end": 9.168
+  },
+  {
+   "text": "Dein",
+   "start": 9.184,
+   "end": 9.28
+  },
+  {
+   "text": "Versprechen",
+   "start": 9.36,
+   "end": 9.92
+  },
+  {
+   "text": "kannst",
+   "start": 10,
+   "end": 10.24
+  },
+  {
+   "text": "du",
+   "start": 10.32,
+   "end": 10.4
+  },
+  {
+   "text": "nicht",
+   "start": 10.453,
+   "end": 10.56
+  },
+  {
+   "text": "halten.",
+   "start": 10.64,
+   "end": 11.36
+  }
+ ]
+}

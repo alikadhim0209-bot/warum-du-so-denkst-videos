@@ -85,7 +85,6 @@ NAMEN = {
 21 Ruffy kinderschritte_erde_weg
 21 hinterher wald_berg
 21 hinterher kinderschritte_laub zwei_paar
-22 spuckst spucken
 22 spuckst stoff_wischt
 22 Wald schlucht_wasserfall
 22 Wald seilbruecke_schritte

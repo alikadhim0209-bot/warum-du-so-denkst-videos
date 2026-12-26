@@ -1,0 +1,91 @@
+{
+ "id": "16-R73",
+ "session_id": "0TXejh83S0p6jBS28T49",
+ "generation_id": "4xsMTyhzvZdPfVVNFY83",
+ "voice_id": "g1jpii0iyvtRs8fqXsd1",
+ "voice_name": "Helmut - German Epic Trailer Voice",
+ "model_id": "eleven_v4",
+ "duration_secs": 4.8,
+ "words": [
+  {
+   "text": "[warmly]",
+   "start": 0,
+   "end": 0.104
+  },
+  {
+   "text": "[deep",
+   "start": 0.112,
+   "end": 0.128
+  },
+  {
+   "text": "voice]",
+   "start": 0.136,
+   "end": 0.152
+  },
+  {
+   "text": "Ist",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "text": "doch",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "text": "egal,",
+   "start": 0.8,
+   "end": 1.08
+  },
+  {
+   "text": "wer",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "dein",
+   "start": 1.24,
+   "end": 1.44
+  },
+  {
+   "text": "Vater",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "text": "war.",
+   "start": 1.92,
+   "end": 2.613
+  },
+  {
+   "text": "Wir",
+   "start": 2.667,
+   "end": 2.72
+  },
+  {
+   "text": "sind",
+   "start": 2.827,
+   "end": 3.04
+  },
+  {
+   "text": "alle",
+   "start": 3.12,
+   "end": 3.44
+  },
+  {
+   "text": "Kinder",
+   "start": 3.48,
+   "end": 3.84
+  },
+  {
+   "text": "des",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "text": "Meeres.",
+   "start": 4.08,
+   "end": 4.88
+  }
+ ]
+}

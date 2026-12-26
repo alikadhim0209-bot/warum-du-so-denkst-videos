@@ -41,8 +41,8 @@ export const szene = {
 
     // ---------------------------------------------------------------- 2. Ort und Figuren
     const ort = legeOrt(b, baueGeburt, { teil: 'zimmer', striche: 20, belegt: tWelt }), A = ort.anker, BO = ort.boden;
-    const rougeF = figur(b, erstelleRouge, { x: A.fenster_steh[0], y: BO, massstab: MS, ebene: 60, name: 'rouge', licht: 'gegen', gesicht: 0, bauch: 1 });
-    const rougeB = figur(b, erstelleRouge, { x: A.bett_fuss[0], y: A.bett_fuss[1], massstab: MS, ebene: 60, name: 'rouge_bett', licht: 'gegen', gesicht: 1, bauch: 0, schatten: false });
+    const rougeF = figur(b, erstelleRouge, { x: A.fenster_steh[0], y: BO, massstab: MS, ebene: 60, name: 'rouge', licht: 'weich', gesicht: 1, bauch: 1 });
+    const rougeB = figur(b, erstelleRouge, { x: A.bett_fuss[0], y: A.bett_fuss[1], massstab: MS, ebene: 60, name: 'rouge_bett', licht: 'weich', gesicht: 1, bauch: 0, schatten: false });
     b.ebene(rougeB.vorn, 74);                                     // Arm auf der Decke und fallende Blüte liegen vor der Bettdecke (Ebene 72)
     const GX = A.garp_bett[0] - 70, garp = figur(b, erstelleGarp, { x: GX, y: BO, massstab: MG, ebene: 74, name: 'garp' });
     const tuch = ding(b, erstelleTuchbuendel, { massstab: MS * 0.8, ebene: 75 });

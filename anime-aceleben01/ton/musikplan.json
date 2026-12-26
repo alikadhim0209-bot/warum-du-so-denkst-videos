@@ -9,9 +9,9 @@
   "eigenes_stueck_moeglich_ab: Gibt ein Stück den Bruch nicht her (B05, D04, I03), darf an der Grenze zu dieser Szene ein eigenes Stück beginnen."
  ],
  "zeiten": {
-  "geschaetzt": true,
-  "echt_bis_satz": 44,
-  "dauer_s": 395.325
+  "geschaetzt": false,
+  "echt_bis_satz": 133,
+  "dauer_s": 431.185
  },
  "pegelregeln": {
   "durchgehend_musik": true,

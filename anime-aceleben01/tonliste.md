@@ -177,7 +177,7 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 18 | Sabo | Ast knarrt, Blätter rascheln | Effekt | 0,6 s | −22 | Sabo grinst vom Ast. |
 | 19 | Geld | Zwei Paar Kinderschritte, schnell, in den Taschen klimpern Münzen | Effekt | 1,2 s | −20 | W26. Beide rennen zum Schatzbaum, die Taschen voll. |
 | 19 | Baum | Münzen klimpern in den Händen und fallen ins hohle Holz | Effekt | 1,2 s | −18 | Der Bauplan zeigt Baumloch und Kiste erst bei „Baum“. Beim Punch-in auf das Baumloch. |
-| 19 | Baum | Deckel der Holzkiste klappt zu | Effekt | 0,4 s | −18 | Versatz +1,0 s. Schatzkiste. |
+| 19 | Baum | Deckel der Holzkiste klappt zu | Effekt | 0,4 s | −18 | Versatz +0,5 s. Schatzkiste. |
 
 #### B04 · Sätze 20–23 · Hütte, Wald, Schlucht · Ein: vordergrund bambus
 
@@ -189,7 +189,6 @@ Das Format aus Heft 03, 10.1. Beispiel für die erste Zeile von A01:
 | 21 | Ruffy | Kinderschritte entfernen sich auf der Erde, drei Schritte | Effekt | 0,8 s | −22 | Ace schaut finster herüber und geht weg. |
 | 21 | hinterher | Wald am Berg | Atmo | Schleife bis S22 „Wald“ | −27 | W04. Der Ort wechselt mit dem Bild bei „hinterher“. |
 | 21 | hinterher | Zwei Paar Kinderschritte durch Laub, schnell | Effekt | 2 s | −20 | W26. |
-| 22 | spuckst | Spucken, kurz | Effekt | 0,3 s | −20 | |
 | 22 | spuckst | Stoff wischt über die Wange | Effekt | 0,4 s | −24 | W37. Versatz +0,4 s. Ruffy wischt sich ab. |
 | 22 | Wald | Schlucht: Wasserfall rauscht, Wind | Atmo | Schleife bis S23 „Monate“ | −26 | Der Bauplan v2 zeigt die Seilbrücke bei „Wald“. Nur solange die Schlucht im Bild ist (am Code prüfen). |
 | 22 | Wald | Seilbrücke knarrt, Bretter klappern unter Schritten | Effekt | 1,5 s | −18 | Versatz +0,2 s. Ace läuft über die Brücke. |

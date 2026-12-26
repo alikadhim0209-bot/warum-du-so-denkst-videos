@@ -1,0 +1,1319 @@
+{
+ "film": "aceleben01",
+ "gruppe": 1,
+ "skript": "werkzeug/sfx_erzeuge_gruppe1.py",
+ "hinweise": [
+  "Alle Dateien: 48 kHz, 24 Bit, Spitze bei -3 dBFS. Raumtöne (schleife: true) sind Stereo und nahtlos wiederholbar, Ereignisse sind Mono.",
+  "quelle 'vidiq:<Name>': eine Aufnahme der kostenlosen vidIQ-Sammlung, nur geschnitten, geblendet und im Pegel angepasst (kleine Filter stehen in warum_passt_es).",
+  "quelle 'erzeugt:<Skript>': vom Skript gebaut. 'schichten' nennt jede Zutat: Aufnahmen der Sammlung (vidiq:...) und selbst erzeugte Teile.",
+  "Stimmen von Menschen sind nie erzeugt. Sie stammen immer aus der Sammlung.",
+  "Die Originale der Sammlung liegen unverändert in ton/sfx/original/.",
+  "Geprüft wurde mit Messungen, nicht mit dem Ohr. sicherheit sagt, wie gut Name und Messung zur Beschreibung passen. Alles mit 'mittel' oder 'niedrig' bitte abhören.",
+  "segel_schlag_gross und wasserfontaene_gross sind die Varianten 'gross' aus dem Tonplan (E03 und H03). deck_tag__ohne_moewen ist deck_tag ohne die Möwen (für die Nacht-Bilder in E01).",
+  "Die Anteile je Frequenzband (messung) sind ohne Fenster über die ganze Datei gerechnet. echte_spitze_dbfs ist die Spitze zwischen den Abtastwerten (4-fach feiner gerechnet).",
+  "marineford_platz_eis nutzt ton/sfx/marineford_platz.wav von Gruppe 3 als Bett. Ändert sich diese Datei, muss marineford_platz_eis neu gebaut werden."
+ ],
+ "toene": [
+  {
+   "sound_id": "gasse_abend",
+   "datei": "ton/sfx/gasse_abend.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 16.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -24.95,
+   "warum_passt_es": "Sammlung hat keine Gasse. Darum geschichtet: weiter Wind, sehr leises wortloses Gemurmel aus der Sammlung, zweimal flatternder Stoff, zweimal Holz-Knarren. Kein Verkehr, keine Musik. Naht gemessen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "erzeugt: Wind zwischen Häusern (3 Rausch-Bänder mit Böen)",
+    "vidiq:reaction-crowd-murmur-7291 (ferne Stimmen, dumpf gefiltert, mit Hall, sehr leise)",
+    "erzeugt: Wäsche flattert (2 Stellen)",
+    "erzeugt: Holz knarrt (2 Stellen)"
+   ],
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 474,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     7,
+     57,
+     36,
+     1,
+     0
+    ],
+    "ueber_300_hz_db": -2.3,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.005544,
+     "groesster_schritt_im_ton": 0.349941,
+     "schritt_99_9_prozent": 0.028482,
+     "pegel_letzte_100ms_db": -23.08,
+     "pegel_erste_100ms_db": -23.82,
+     "pegel_gesamt_db": -24.95,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "leder_stoff_knarren",
+   "datei": "ton/sfx/leder_stoff_knarren.wav",
+   "quelle": "vidiq:foley-leather-coat-rustle-tug-13518",
+   "dauer_s": 0.675,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.45,
+   "warum_passt_es": "Name: Ledermantel raschelt und wird gezogen. Messung: dumpf (77 % zwischen 150 und 500 Hz), mehrere kleine Rucke in 0,7 s, kein Schlag. Passt zu Leder und Stoff, wenn sich ein Mann herunterbeugt.",
+   "sicherheit": "mittel",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 2.3,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 375,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     9,
+     74,
+     17,
+     0,
+     0
+    ],
+    "ueber_300_hz_db": -3.4
+   }
+  },
+  {
+   "sound_id": "faust_ballen",
+   "datei": "ton/sfx/faust_ballen.wav",
+   "quelle": "vidiq:foley-leather-coat-pulled-tight-1473",
+   "dauer_s": 0.63,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -14.77,
+   "warum_passt_es": "Name: Leder wird straff gezogen. Messung: ein an- und abschwellendes Knirschen (0,6 s), kein Anschlag, Mitten 500 bis 2000 Hz. Das ist der Klang einer Faust, die sich ballt (Haut und Stoff spannen sich).",
+   "sicherheit": "mittel",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 2.5,
+    "echte_spitze_dbfs": -2.98,
+    "schwerpunkt_hz": 914,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     18,
+     78,
+     4,
+     0
+    ],
+    "ueber_300_hz_db": -0.2
+   }
+  },
+  {
+   "sound_id": "zimmer_am_meer",
+   "datei": "ton/sfx/zimmer_am_meer.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 14.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.98,
+   "warum_passt_es": "Zwei Strand-Wellen-Aufnahmen der Sammlung im Kreis überblendet (14 s), Höhen abgesenkt wie durch ein offenes Fenster. Dazu leiser Wind und zweimal ein weiches Stoff-Streichen für den Vorhang.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:nature-beach-foam-retreat-0717 (Wellen am Strand)",
+    "vidiq:nature-ocean-waves-0711 (Wellen)",
+    "erzeugt: leichter Wind",
+    "erzeugt: Vorhang (2 weiche Stoff-Bewegungen)"
+   ],
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 411,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     24,
+     52,
+     22,
+     2,
+     0
+    ],
+    "ueber_300_hz_db": -3.8,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.003238,
+     "groesster_schritt_im_ton": 0.134973,
+     "schritt_99_9_prozent": 0.051303,
+     "pegel_letzte_100ms_db": -21.35,
+     "pegel_erste_100ms_db": -22.35,
+     "pegel_gesamt_db": -18.98,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "blueten_ton",
+   "datei": "ton/sfx/blueten_ton.wav",
+   "quelle": "vidiq:ding-single-glockenspiel-chime-15075",
+   "dauer_s": 1.7,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.86,
+   "warum_passt_es": "Name: einzelner Glockenspiel-Ton. Messung: ein Anschlag, reiner Ton bei 1327 Hz, dazu am Anfang ein heller Teilton bei 4133 Hz. Klingt langsam und weich aus (14 dB in der ersten Sekunde). Hell, aber gut eine Oktave tiefer und weicher als der Zettel-Ton (2976 Hz).",
+   "sicherheit": "hoch",
+   "hinweis": "Der Zettel-Ton (zettel_ton, Gruppe 3) nutzt die Aufnahme ding-single-glockenspiel-chime-15074 bei 2976 Hz. Der Blüten-Ton nutzt jetzt die andere Glockenspiel-Aufnahme 15075 bei 1327 Hz. So kann man Blüte und Zettel unterscheiden. Gruppe 3 muss nichts ändern.",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.6,
+    "echte_spitze_dbfs": -2.93,
+    "schwerpunkt_hz": 1700,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     0,
+     88,
+     11,
+     1
+    ],
+    "ueber_300_hz_db": -0.0
+   }
+  },
+  {
+   "sound_id": "wald_berg",
+   "datei": "ton/sfx/wald_berg.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.05,
+   "warum_passt_es": "Nur Aufnahmen der Sammlung, geschichtet: Dschungel am Tag als Bett (Messung: Insekten-Rauschen 3 bis 6 kHz, dazu Rufe bei 580 Hz und 1,5 kHz), Zikaden, Laub im Wind, Brüllaffen leise und fern. Dicht und lebendig.",
+   "sicherheit": "hoch",
+   "schichten": [
+    "vidiq:foley-jungle-day-12288 (Dschungel am Tag: Insekten, Rufe)",
+    "vidiq:nature-summer-cicadas-0753 (Insekten, leise)",
+    "vidiq:nature-wind-in-leaves-13683 (Laub raschelt)",
+    "vidiq:nature-howler-monkeys-16656 (ferne Affen, dumpf, mit Hall)"
+   ],
+   "hinweis": "Die Tier-Rufe bei 0,9 s und 2,1 s liegen 9 bis 10 dB über dem Bett. Der Ton hat drei Einsätze: Beim Mischen die Start-Stelle je Einsatz versetzen, sonst hört man jedes Mal dieselben Rufe.",
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 858,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     36,
+     59,
+     3,
+     1
+    ],
+    "ueber_300_hz_db": -0.1,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.02172,
+     "groesster_schritt_im_ton": 0.16663,
+     "schritt_99_9_prozent": 0.094936,
+     "pegel_letzte_100ms_db": -20.96,
+     "pegel_erste_100ms_db": -22.8,
+     "pegel_gesamt_db": -18.05,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "moewe_fern",
+   "datei": "ton/sfx/moewe_fern.wav",
+   "quelle": "vidiq:nature-single-seagull-call-11526",
+   "dauer_s": 1.849,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.6,
+   "warum_passt_es": "Name: einzelner Möwenruf. Messung: ein Ruf (0,5 s) bei 1 bis 2 kHz, danach langer Nachhall bis 2,4 s. Der Hall macht den Ruf fern. Höhen leicht abgesenkt.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.6,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 1343,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     0,
+     84,
+     16,
+     0
+    ],
+    "ueber_300_hz_db": -0.0
+   }
+  },
+  {
+   "sound_id": "kiste_deckel_zu",
+   "datei": "ton/sfx/kiste_deckel_zu.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.442,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.94,
+   "warum_passt_es": "Die Sammlung hat keinen Kistendeckel (treasure-chest ist laut Messung ein Glitzer-Ton mit 1570 Hz). Darum zwei Holz-Schläge der Sammlung übereinander: hohler Klotz (150 bis 500 Hz) plus dumpfer Schlag. Kurz und hölzern.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:fun-hollow-block-knock-0166 (hohler Holzklotz, Schlag)",
+    "vidiq:boom-wood-thud-01 (dumpfer Holz-Schlag)",
+    "erzeugt: kurzer Kisten-Raum"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.4,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 400,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     11,
+     63,
+     26,
+     1,
+     0
+    ],
+    "ueber_300_hz_db": -1.5
+   }
+  },
+  {
+   "sound_id": "schlucht_wasserfall",
+   "datei": "ton/sfx/schlucht_wasserfall.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.9,
+   "warum_passt_es": "Name der Sammlung: Wasserfall vom Aussichtspunkt, also mittlere Entfernung. Messung: gleichmäßiges breites Rauschen, kein Einzelereignis. Höhen leicht abgesenkt, Hall und leiser Wind dazu.",
+   "sicherheit": "hoch",
+   "schichten": [
+    "vidiq:nature-waterfall-from-overlook-0732 (Wasserfall von einem Aussichtspunkt)",
+    "erzeugt: Wind durch die Schlucht",
+    "erzeugt: Hall"
+   ],
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 934,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     9,
+     58,
+     24,
+     5,
+     4
+    ],
+    "ueber_300_hz_db": -2.1,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.012584,
+     "groesster_schritt_im_ton": 0.155032,
+     "schritt_99_9_prozent": 0.111204,
+     "pegel_letzte_100ms_db": -17.43,
+     "pegel_erste_100ms_db": -16.65,
+     "pegel_gesamt_db": -17.9,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "holzwand_bricht",
+   "datei": "ton/sfx/holzwand_bricht.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.124,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -23.27,
+   "warum_passt_es": "Nur Holz-Aufnahmen der Sammlung. Messung der Quelle: trockene Brüche von je 0,2 s ohne Hall. Mehrere Brüche übereinander ergeben brechende Bretter, danach helles Splittern. Kurz und trocken.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-wood-snapping-in-half-11756 (Holz bricht, mehrere Brüche geschichtet)",
+    "vidiq:foley-wood-snapping-in-half-7309 (helles Splittern als Ausklang)",
+    "vidiq:boom-wood-thud-01 (Wucht)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.3,
+    "echte_spitze_dbfs": -2.97,
+    "schwerpunkt_hz": 1314,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     11,
+     5,
+     61,
+     20,
+     3
+    ],
+    "ueber_300_hz_db": -0.7
+   }
+  },
+  {
+   "sound_id": "flasche_abstellen",
+   "datei": "ton/sfx/flasche_abstellen.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.33,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.2,
+   "warum_passt_es": "Die Sammlung hat nur eine Glasflasche auf Fliesen. Das helle Klingen (5,4 kHz) ist weggefiltert, darunter liegt ein dumpfer Holz-Schlag. Ergebnis: kurzes, dumpfes Aufsetzen. Material nur angenähert (Ton auf Holz).",
+   "sicherheit": "niedrig",
+   "schichten": [
+    "vidiq:foley-setting-a-wine-bottle-on-ceramic-tile-14272 (Flasche wird abgestellt, Höhen entfernt)",
+    "vidiq:boom-wood-thud-01 (Holz)",
+    "vidiq:fun-hollow-block-knock-0166 (Holz, leise)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.3,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 431,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     25,
+     36,
+     39,
+     0,
+     0
+    ],
+    "ueber_300_hz_db": -2.1
+   }
+  },
+  {
+   "sound_id": "schritte_lederschuhe_schutt",
+   "datei": "ton/sfx/schritte_lederschuhe_schutt.wav",
+   "quelle": "vidiq:foley-shoes-on-gravel-0602",
+   "dauer_s": 0.902,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.67,
+   "warum_passt_es": "Name: Schuhe auf Kies. Messung: zwei klare Schritte im Abstand von 0,61 s, je 0,3 s lang, knirschend (150 bis 2000 Hz). Kies statt Schutt, sonst genau zwei feste Schritte.",
+   "sicherheit": "mittel",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 2.0,
+    "echte_spitze_dbfs": -2.89,
+    "schwerpunkt_hz": 879,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     4,
+     58,
+     27,
+     9,
+     2
+    ],
+    "ueber_300_hz_db": -2.9
+   }
+  },
+  {
+   "sound_id": "fuss_fest_schutt",
+   "datei": "ton/sfx/fuss_fest_schutt.wav",
+   "quelle": "vidiq:foley-footsteps-on-gravel-11432",
+   "dauer_s": 0.412,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.52,
+   "warum_passt_es": "Name: Schritte auf Kies. Genommen ist der erste Schritt. Messung: ein harter Anschlag, nach 0,1 s um 30 dB leiser, Mitten 150 bis 2000 Hz. Ein fester, kurzer Tritt. Kies statt Schutt.",
+   "sicherheit": "mittel",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 7.9,
+    "echte_spitze_dbfs": -2.98,
+    "schwerpunkt_hz": 594,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     40,
+     59,
+     1,
+     0
+    ],
+    "ueber_300_hz_db": -0.1
+   }
+  },
+  {
+   "sound_id": "segel_schlag",
+   "datei": "ton/sfx/segel_schlag.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.49,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.48,
+   "warum_passt_es": "Die Sammlung hat nur ein langsam anschwellendes Segel-Rauschen, keinen Schlag. Darum ist der Schlag erzeugt: tiefer Stoß (45 bis 260 Hz) plus Stoff-Knall. Aufbau als Übergang: Das Segel-Rauschen der Sammlung schwillt 0,44 s lang an, der Schlag sitzt bei 0,45 s (im Tonplan mit Versatz -0,45 s genau auf dem Schnitt), danach flattert das Tuch aus. Unter dem Nachflattern liegt eine echte Aufnahme von flatterndem Leinen, damit keine toten Pausen bleiben.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:whoosh-fabric-sail-billow-whoosh-pull-in-14832 (Segel bläht sich: schwillt 0,44 s lang bis zum Schlag an; dazu leise unter dem Schlag)",
+    "erzeugt: Schlag des Tuchs bei 0,45 s (dumpfer Stoß plus Stoff-Knall), Nachflattern",
+    "vidiq:foley-tent-canvas-flapping-in-a-snowstorm-16530 (Leinen flattert im Wind, ausklingend, unter dem Nachflattern)"
+   ],
+   "hinweis": "Nur für den Übergang gebaut: der Schlag sitzt bei 0,45 s, nicht am Anfang. Für E03 (Schlag am Wort) gibt es segel_schlag_gross.wav, dort sitzt der Schlag am Anfang.",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 10.1,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 582,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     30,
+     38,
+     27,
+     5,
+     0
+    ],
+    "ueber_300_hz_db": -4.0
+   }
+  },
+  {
+   "sound_id": "segel_schlag_gross",
+   "datei": "ton/sfx/segel_schlag_gross.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.152,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.59,
+   "warum_passt_es": "Variante gross für E03 (das große Segel): wie segel_schlag, aber tiefer, länger und mit dem tiefen Blähen der Sammlung.",
+   "sicherheit": "mittel",
+   "variante": "gross",
+   "sound_id_basis": "segel_schlag",
+   "schichten": [
+    "erzeugt: Schlag des Tuchs, tiefer und länger",
+    "vidiq:whoosh-fabric-sail-billow-whoosh-pull-in-14833 (tiefes Blähen)",
+    "vidiq:whoosh-fabric-sail-billow-whoosh-pull-in-14832 (Luft im Segel, tiefer gespielt)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.4,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 290,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     63,
+     24,
+     12,
+     2,
+     0
+    ],
+    "ueber_300_hz_db": -7.4
+   }
+  },
+  {
+   "sound_id": "wasserfontaene",
+   "datei": "ton/sfx/wasserfontaene.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 2.758,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.86,
+   "warum_passt_es": "Drei Wasser-Aufnahmen der Sammlung geschichtet. Messung: 14301 hat den Stoß am Anfang und klingt in 2,5 s ab, ist aber fast nur Bass. 14300 liefert das Rauschen der Gischt, das Brunnen-Plätschern liefert den Regen ab 0,9 s. Kein Schrei, kein Körper, kein Holz. Der Bass-Anteil ist leiser gemischt und unter 50 Hz abgeschnitten.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-geyser-burst-14301 (Geysir bricht aus: tiefer Stoß)",
+    "vidiq:foley-geyser-burst-14300 (Geysir: Gischt, nur über 260 Hz)",
+    "vidiq:nature-fountain-water-splash-12653 (Brunnen-Wasser plätschert: der Regen, der zurückfällt)"
+   ],
+   "hinweis": "Der Ton beginnt sofort, hat aber keinen harten Knall: Die Gischt schwillt in etwa 0,3 s an. Beim Abhören prüfen, ob das zum Bild der aufsteigenden Wassersäule passt.",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.1,
+    "echte_spitze_dbfs": -2.97,
+    "schwerpunkt_hz": 982,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     14,
+     36,
+     39,
+     10,
+     2
+    ],
+    "ueber_300_hz_db": -1.3
+   }
+  },
+  {
+   "sound_id": "wasserfontaene_gross",
+   "datei": "ton/sfx/wasserfontaene_gross.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 3.35,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.27,
+   "warum_passt_es": "Variante gross für H03 (lautester Ton von Akt 3): wie wasserfontaene, aber tiefer, länger und mit einem tiefen Knall am Anfang.",
+   "sicherheit": "mittel",
+   "variante": "gross",
+   "sound_id_basis": "wasserfontaene",
+   "schichten": [
+    "wie wasserfontaene, tiefer und länger gespielt",
+    "vidiq:boom-explosion-burst-13607 (tiefer Knall am Anfang)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.6,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 743,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     28,
+     34,
+     30,
+     7,
+     1
+    ],
+    "ueber_300_hz_db": -2.3
+   }
+  },
+  {
+   "sound_id": "boot_klein_faehrt",
+   "datei": "ton/sfx/boot_klein_faehrt.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.8,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.18,
+   "warum_passt_es": "Wasser am Bootsrumpf aus der Sammlung (ein Schwall von 1,8 s), dazu Knarren. Die Sammlung hat kein fahrendes Holzboot als Einzelton.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:nature-water-against-boat-hull-0716 (Wasser am Bootsrumpf)",
+    "vidiq:foley-rope-creak-12452 (Knarren, gedämpft)",
+    "erzeugt: Holz knarrt"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.1,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 708,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     39,
+     39,
+     12,
+     9,
+     2
+    ],
+    "ueber_300_hz_db": -5.1
+   }
+  },
+  {
+   "sound_id": "frucht_biss",
+   "datei": "ton/sfx/frucht_biss.wav",
+   "quelle": "vidiq:foley-crunchy-bite-11926",
+   "dauer_s": 0.558,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -22.56,
+   "warum_passt_es": "Name: knackiger Biss. Messung: Anschlag sofort, drei kurze Knacke in 0,4 s, hell (500 bis 6000 Hz), nach 0,5 s still.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 6.6,
+    "echte_spitze_dbfs": -2.94,
+    "schwerpunkt_hz": 1837,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     3,
+     67,
+     28,
+     1
+    ],
+    "ueber_300_hz_db": -0.0
+   }
+  },
+  {
+   "sound_id": "zeitung_aufschlagen",
+   "datei": "ton/sfx/zeitung_aufschlagen.wav",
+   "quelle": "vidiq:foley-unfolding-a-newspaper-11780",
+   "dauer_s": 0.758,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -23.8,
+   "warum_passt_es": "Name: Zeitung wird entfaltet. Genommen sind 0,76 s vom Anfang. Messung: dichtes Papier-Rascheln (500 bis 6000 Hz), mehrere Knicke, nah.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.9,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 1640,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     1,
+     74,
+     23,
+     1
+    ],
+    "ueber_300_hz_db": -0.0
+   }
+  },
+  {
+   "sound_id": "wirbel_wasser",
+   "datei": "ton/sfx/wirbel_wasser.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.97,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.95,
+   "warum_passt_es": "Name: Wasser-Schleier fegt vorbei. Messung: breites Wasser-Rauschen (150 bis 6000 Hz), steigt 0,4 s an, fällt dann ab: die Spitze liegt bei etwa 0,45 s, also auf der Szenengrenze. Ein leichtes, schneller werdendes Pulsieren ist als Strudel dazugerechnet.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:whoosh-water-veil-sweep-into-vacuum-15240 (Wasser-Schleier fegt vorbei)",
+    "erzeugt: schneller werdendes Pulsieren der Lautstärke (Strudel)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 10.7,
+    "echte_spitze_dbfs": -2.69,
+    "schwerpunkt_hz": 2854,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     4,
+     21,
+     30,
+     29,
+     16
+    ],
+    "ueber_300_hz_db": -0.9
+   }
+  },
+  {
+   "sound_id": "druckwelle_gross",
+   "datei": "ton/sfx/druckwelle_gross.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.648,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -22.17,
+   "warum_passt_es": "Nur Sammlung, geschichtet: tiefer Knall, der in 1,5 s ausrollt, darüber Glas, das reißt und nachbröckelt. Größer als die einfache druckwelle (die kommt aus einer anderen Gruppe: beim Mischen vergleichen).",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:boom-explosion-burst-13607 (tiefer Knall, 95 % unter 150 Hz)",
+    "vidiq:boom-glass-plane-hit-with-crumbling-decay-3734 (Glasfläche wird getroffen und bröckelt)",
+    "vidiq:boom-glass-impact-heavy-01 (Glas-Schlag)",
+    "vidiq:boom-deep-boom-with-granular-tail-1171 (Knall in den Mitten)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.2,
+    "echte_spitze_dbfs": -2.95,
+    "schwerpunkt_hz": 730,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     59,
+     7,
+     24,
+     8,
+     2
+    ],
+    "ueber_300_hz_db": -4.4
+   }
+  },
+  {
+   "sound_id": "deck_tag",
+   "datei": "ton/sfx/deck_tag.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 16.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.65,
+   "warum_passt_es": "Sammlung hat kein Segelschiff-Deck (foley-ship-at-sea ist laut Messung fast nur Wummern unter 150 Hz und ein einzelner Brecher, darum nicht genommen). Geschichtet aus passenden Einzelaufnahmen: Wasser am Rumpf, See, Taue, Holz, Segel, Möwen, ferne Crew. Naht gemessen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:nature-water-against-boat-hull-0716 (Wellen am Rumpf)",
+    "vidiq:nature-ocean-waves-0711 (See, dumpf)",
+    "vidiq:foley-rope-creak-12452 und -12451 (Taue knarren)",
+    "erzeugt: Holz knarrt (2 Stellen)",
+    "vidiq:whoosh-fabric-sail-billow-whoosh-pull-in-14833 (Segel bläht sich)",
+    "erzeugt: Segel flattert leise",
+    "vidiq:nature-seagull-call-0783 und nature-single-seagull-call-7485 (Möwen fern)",
+    "vidiq:reaction-crowd-murmur-7291 (Crew fern, sehr leise)",
+    "erzeugt: Wind"
+   ],
+   "hinweis": "Die Möwen sind fest in dieser Datei (bei 3,6 s und 11,2 s). Für die Nacht-Bilder in E01 liegt die gleiche Schleife ohne Möwen als deck_tag__ohne_moewen.wav daneben (im Tonplan: variante ohne_moewen).",
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 790,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     26,
+     38,
+     26,
+     9,
+     2
+    ],
+    "ueber_300_hz_db": -3.1,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.039057,
+     "groesster_schritt_im_ton": 0.565604,
+     "schritt_99_9_prozent": 0.073337,
+     "pegel_letzte_100ms_db": -22.31,
+     "pegel_erste_100ms_db": -22.32,
+     "pegel_gesamt_db": -21.65,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "deck_tag__ohne_moewen",
+   "datei": "ton/sfx/deck_tag__ohne_moewen.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 16.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -22.1,
+   "warum_passt_es": "Variante ohne_moewen für die Nacht-Bilder in E01 (Tonplan: bei den Nacht-Bildern die Möwen wegnehmen). Gleiche Schleife wie deck_tag, Abtastwert für Abtastwert, nur die zwei Möwen-Rufe fehlen. Darum kann man mitten im Lauf zwischen beiden wechseln.",
+   "sicherheit": "mittel",
+   "variante": "ohne_moewen",
+   "sound_id_basis": "deck_tag",
+   "schichten": [
+    "wie deck_tag, nur ohne die zwei Möwen-Rufe"
+   ],
+   "hinweis": "Der Mischer findet die Datei über den Namen <sound_id>__<variante>.wav, wenn im Tonplan variante ohne_moewen steht. Das steht dort noch nicht: Die Videozentrale muss es eintragen oder die Datei von Hand setzen.",
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 784,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     29,
+     42,
+     18,
+     9,
+     2
+    ],
+    "ueber_300_hz_db": -3.6,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.039057,
+     "groesster_schritt_im_ton": 0.566404,
+     "schritt_99_9_prozent": 0.071969,
+     "pegel_letzte_100ms_db": -22.31,
+     "pegel_erste_100ms_db": -22.32,
+     "pegel_gesamt_db": -22.1,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "platsch_gross",
+   "datei": "ton/sfx/platsch_gross.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.6,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.23,
+   "warum_passt_es": "Zwei Platscher der Sammlung übereinander plus ein dumpfer Aufschlag. Messung: Anschlag sofort, dann 1,5 s auslaufendes Wasser-Rauschen. Groß genug für einen Menschen, der ins Meer fällt. Kein Schrei.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-pool-lane-splash-0697 (Sprung ins Schwimmbecken)",
+    "vidiq:foley-pond-water-quick-splash-2080 (Platsch im Teich)",
+    "vidiq:foley-body-falling-11951 (dumpfer Aufschlag eines Körpers)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.4,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 897,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     23,
+     29,
+     37,
+     11,
+     1
+    ],
+    "ueber_300_hz_db": -2.2
+   }
+  },
+  {
+   "sound_id": "knie_planke",
+   "datei": "ton/sfx/knie_planke.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.427,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.42,
+   "warum_passt_es": "Die Sammlung hat kein Knie auf Holz. Darum drei Holz-Aufnahmen übereinander: ein nackter Fuß auf Brettern (weiches Körperteil auf Holz), der hohle Klang eines Stegs und leise ein fester Holz-Schlag. Messung: ein Anschlag, klingt in 0,4 s aus, der größte Teil liegt bei 150 bis 500 Hz. Kein fremder Knacks mehr: der Steg-Tritt endet vor dem nächsten Schritt der Aufnahme.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-barefoot-steps-on-wooden-boards-11513 (ein nackter Fuß auf Holzbrettern: dumpfer Schlag in den Mitten)",
+    "vidiq:foley-hollow-footsteps-on-a-wooden-dock-6206 (ein hohler Tritt auf einem Holzsteg, Bass um 7 dB gesenkt, vor dem nächsten Schritt abgeschnitten)",
+    "vidiq:foley-solid-hit-on-wood-12977 (kurzer fester Schlag auf Holz, leise, nur über 180 Hz)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 11.4,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 308,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     23,
+     70,
+     6,
+     1,
+     0
+    ],
+    "ueber_300_hz_db": -4.6
+   }
+  },
+  {
+   "sound_id": "reling_knarrt",
+   "datei": "ton/sfx/reling_knarrt.wav",
+   "quelle": "vidiq:foley-timber-creaking-under-pressure-12760",
+   "dauer_s": 0.812,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.93,
+   "warum_passt_es": "Name: Holzbalken knarrt unter Druck. Genau das Bild: Holz unter zwei Fäusten. Messung: 11 Rucke in den ersten 0,27 s, unregelmäßig alle 15 bis 40 ms, sie werden stärker. Dumpf: Holz-Ton bei 420 Hz, über 60 % bei 150 bis 500 Hz, fast nichts über 2 kHz. Danach klingt das Holz 0,5 s aus. Nur geschnitten, der stärkste Ruck ist etwas abgesenkt. Keine Tür mehr, nichts Erzeugtes.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 2.1,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 703,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     64,
+     29,
+     7,
+     0
+    ],
+    "ueber_300_hz_db": -0.2
+   }
+  },
+  {
+   "sound_id": "lagerfeuer_nah",
+   "datei": "ton/sfx/lagerfeuer_nah.wav",
+   "quelle": "vidiq:nature-fire-crackling-7320",
+   "dauer_s": 2.266,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -25.67,
+   "warum_passt_es": "Name: Feuer knistert. Messung: gleichmäßiges Bett mit etwa 7 hellen Knackern (8 bis 13 kHz) in 2,3 s. Das tiefe Wummern (um 90 Hz) ist um 9 dB gesenkt. Die lautesten Knacker sind weich begrenzt, damit das Bett des Feuers hörbar bleibt. Ruhig, nah. Über 16 kHz sanft abgesenkt: so liegt auch die echte Spitze zwischen den Abtastwerten bei -3 dBFS.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 6.1,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 6323,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     28,
+     1,
+     1,
+     13,
+     56
+    ],
+    "ueber_300_hz_db": -1.5
+   }
+  },
+  {
+   "sound_id": "deck_nacht_nebel",
+   "datei": "ton/sfx/deck_nacht_nebel.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.23,
+   "warum_passt_es": "Wellen am Rumpf aus der Sammlung, Höhen entfernt (Nebel, dumpf). Zweimal je Durchgang ein leises Quietschen (Sammlung: quietschendes Scharnier auf einem Schiff). Kein Feuer, keine Stimmen, keine Möwen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:nature-water-against-boat-hull-0716 (Wellen am Rumpf, stark gedämpft)",
+    "vidiq:foley-squeaky-hinge-on-a-ship-14957 und -14956 (Quietschen auf einem Schiff, als pendelnde Laterne)",
+    "erzeugt: dumpfe Luft"
+   ],
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 226,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     39,
+     55,
+     6,
+     0,
+     0
+    ],
+    "ueber_300_hz_db": -7.4,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.001494,
+     "groesster_schritt_im_ton": 0.057802,
+     "schritt_99_9_prozent": 0.032187,
+     "pegel_letzte_100ms_db": -17.96,
+     "pegel_erste_100ms_db": -17.75,
+     "pegel_gesamt_db": -17.23,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "riemen_schnalle",
+   "datei": "ton/sfx/riemen_schnalle.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.781,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.8,
+   "warum_passt_es": "Zwei Aufnahmen der Sammlung hintereinander: erst das Festziehen (Leder, 0,4 s), dann die Schnalle (Messung: zwei Klicks bei 885 Hz). Genau der beschriebene Ablauf.",
+   "sicherheit": "hoch",
+   "schichten": [
+    "vidiq:foley-leather-coat-pulled-tight-1473 (Leder wird straff gezogen)",
+    "vidiq:click-belt-buckle-click-0453 (Gürtelschnalle klickt)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 2.8,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 1159,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     10,
+     80,
+     10,
+     0
+    ],
+    "ueber_300_hz_db": -0.1
+   }
+  },
+  {
+   "sound_id": "landung_boot",
+   "datei": "ton/sfx/landung_boot.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.918,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.32,
+   "warum_passt_es": "Nur Sammlung, geschichtet: dumpfer Schlag auf hohles Holz, dazu ein Boot, das ins Wasser eintaucht, und Wasser am Rumpf als Schwappen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-hollow-footsteps-on-a-wooden-dock-6206 (ein hohler Tritt auf Holz)",
+    "vidiq:foley-body-falling-11951 (dumpfer Aufschlag)",
+    "vidiq:foley-toy-boat-entering-water-plunge-15601 (Boot taucht ins Wasser)",
+    "vidiq:nature-water-against-boat-hull-0716 (Wasser schwappt am Rumpf)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.6,
+    "echte_spitze_dbfs": -2.94,
+    "schwerpunkt_hz": 299,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     69,
+     25,
+     4,
+     2,
+     1
+    ],
+    "ueber_300_hz_db": -10.2
+   }
+  },
+  {
+   "sound_id": "wirbel_sand",
+   "datei": "ton/sfx/wirbel_sand.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.94,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.24,
+   "warum_passt_es": "Der Sand-Wisch der Sammlung ist nur 0,55 s lang. Er liegt in der Mitte (Spitze bei 0,45 s = Szenengrenze). Ein erzeugtes feines Rieseln (3 bis 11 kHz) füllt die 0,9 s und macht den Ton fegend.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:whoosh-abrasive-sand-close-pass-3807 (Sand fegt nah vorbei, 0,55 s)",
+    "erzeugt: feines Rieseln (helles Rauschen und Körner, 0,95 s)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 15.1,
+    "echte_spitze_dbfs": -2.96,
+    "schwerpunkt_hz": 2519,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     20,
+     51,
+     11,
+     17
+    ],
+    "ueber_300_hz_db": -0.2
+   }
+  },
+  {
+   "sound_id": "fuesse_scharren_sand",
+   "datei": "ton/sfx/fuesse_scharren_sand.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.95,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.71,
+   "warum_passt_es": "Schritte im Sand und Stoff-Rascheln aus der Sammlung. Die Sand-Schritte sind laut Messung fast nur dumpfe Tritte (71 % unter 150 Hz), darum ist das Reiben des Sandes (1 bis 5 kHz) erzeugt und dazugelegt.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-footsteps-on-sand-7185 (Schritte im Sand)",
+    "vidiq:foley-cloth-rustle-12318 (Stoff raschelt)",
+    "erzeugt: Sand reibt (2 kurze Scharr-Geräusche)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 4.7,
+    "echte_spitze_dbfs": -2.93,
+    "schwerpunkt_hz": 1023,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     40,
+     40,
+     6,
+     11,
+     4
+    ],
+    "ueber_300_hz_db": -6.8
+   }
+  },
+  {
+   "sound_id": "truemmer_knirschen",
+   "datei": "ton/sfx/truemmer_knirschen.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 0.694,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.69,
+   "warum_passt_es": "Drei Stein-Aufnahmen der Sammlung geschichtet: mahlendes Knirschen mit an- und abschwellender Hüllkurve (Gewicht verlagert sich), loser Schutt, dumpfes Nachrutschen. 0,7 s.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-stone-mill-grinding-12642 (Steine mahlen)",
+    "vidiq:foley-cracking-a-rock-and-scattering-loose-debris-16388 (Stein bricht, loser Schutt)",
+    "vidiq:foley-falling-debris-11935 (Schutt rutscht, dumpf)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.6,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 944,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     37,
+     19,
+     24,
+     19,
+     1
+    ],
+    "ueber_300_hz_db": -3.1
+   }
+  },
+  {
+   "sound_id": "wisch_mantel",
+   "datei": "ton/sfx/wisch_mantel.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.598,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.32,
+   "warum_passt_es": "Zwei Stoff-Wische der Sammlung. Messung: der erste ist dunkel (72 % unter 150 Hz). Die Spitze des fertigen Tons liegt bei 0,24 bis 0,28 s. Danach ein erzeugter Stein-Hall als Ausklang. Stoff, kein Fauchen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:whoosh-canvas-curtain-drag-whoosh-low-pass-14096 (schwerer Stoff wird gezogen, dunkel)",
+    "vidiq:whoosh-fast-cloth-swish-12014 (Stoff-Wisch)",
+    "erzeugt: Stein-Hall (Abklingzeit 1,1 s)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 16.0,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 570,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     17,
+     39,
+     40,
+     3,
+     0
+    ],
+    "ueber_300_hz_db": -1.1
+   }
+  },
+  {
+   "sound_id": "schritte_stein_hall",
+   "datei": "ton/sfx/schritte_stein_hall.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.94,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.9,
+   "warum_passt_es": "Name: Schritte in einem Gang aus Stein. Messung: Schritte bei 0,0 s, 0,45 s und 0,85 s, dann Schnitt vor dem vierten. Die Schritte stoppen, ein erzeugter Hall klingt aus.",
+   "sicherheit": "hoch",
+   "schichten": [
+    "vidiq:foley-stone-hallway-brisk-walk-1712 (Gang aus Stein, zügige Schritte: die ersten drei)",
+    "erzeugt: Kerker-Hall (Abklingzeit 1,2 s)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.4,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 356,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     25,
+     50,
+     24,
+     1,
+     0
+    ],
+    "ueber_300_hz_db": -4.1
+   }
+  },
+  {
+   "sound_id": "marineford_platz_eis",
+   "datei": "ton/sfx/marineford_platz_eis.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 12.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -23.89,
+   "warum_passt_es": "Wie marineford_platz, dazu knackt Eis: Das Bett ist die fertige Datei marineford_platz.wav (Gruppe 3), Abtastwert für Abtastwert. Dazu kommt nur das Eis aus der Sammlung, mit weitem Hall. Am Wechsel von H02 zu H03 bleibt der Platz gleich, nur das Eis ist neu. Der Pegel des Eises richtet sich nach dem Bett: Die stärksten Knacke liegen bei 3 bis 12 kHz etwa 9 dB über dem Bett, leiser hört man sie nicht.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "ton/sfx/marineford_platz.wav (der Raumton von Gruppe 3, unverändert als Bett: Wind, Flaggen, stille Menge, fernes Meer)",
+    "vidiq:nature-cracking-a-sheet-of-ice-11822 (Eis knackt, mit weitem Hall, im Kreis gelegt)",
+    "vidiq:fun-cracking-ice-hit-0173 (ein tiefer Eis-Knall, fern, einmal je Durchgang)"
+   ],
+   "hinweis": "Hängt von Gruppe 3 ab. Ändert sich ton/sfx/marineford_platz.wav, dann neu bauen: python3 werkzeug/sfx_erzeuge_gruppe1.py marineford_platz_eis. Das Feld bett_sha256 nennt die Fassung des Betts, die hier drin ist.",
+   "bett_sha256": "8b4ad94db8d1154076cba85c021b40f43484418c205d8befad56bf257df56202",
+   "messung": {
+    "kanaele": 2,
+    "beginn_ms": 0.0,
+    "echte_spitze_dbfs": -2.96,
+    "schwerpunkt_hz": 837,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     15,
+     40,
+     35,
+     9,
+     1
+    ],
+    "ueber_300_hz_db": -1.9,
+    "naht": {
+     "sprung_ende_zu_anfang": 0.014117,
+     "groesster_schritt_im_ton": 0.284155,
+     "schritt_99_9_prozent": 0.071865,
+     "pegel_letzte_100ms_db": -25.42,
+     "pegel_erste_100ms_db": -24.83,
+     "pegel_gesamt_db": -23.89,
+     "kein_sprung": true
+    }
+   }
+  },
+  {
+   "sound_id": "klingen_rufe_nah",
+   "datei": "ton/sfx/klingen_rufe_nah.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 2.281,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.57,
+   "warum_passt_es": "Vier Klingen-Schläge aus der Sammlung in 2 s (bei 0 / 0,52 / 1,18 / 1,55 s). Dazwischen vier Rufe echter Stimmen aus drei Aufnahmen der Sammlung: ein kurzer Gruppen-Ruf, zwei Rufe aus einer wütenden Menge, ein tiefer Männer-Ruf. Die Namen sagen Rufen (shout, angry crowd), nicht Schmerz. Messung: jeder Ruf ist 0,5 bis 0,8 s lang, Grundton 215 bis 390 Hz. Die Anstrengungs-Laute (Grunzer) sind entfernt. reaction-angry-crowd-12514 und reaction-team-victory-shout-in-unison-13280 nutzt auch schlacht_fern (Gruppe 6): Nah und Fern passen zusammen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:fun-swords-clashing-12171 und foley-swords-clashing-12172 (Schwerter klirren)",
+    "vidiq:foley-metal-clang-11930 (Metall-Schlag)",
+    "vidiq:reaction-team-victory-shout-in-unison-1053 (kurzer Ruf einer Gruppe, 0,58 s)",
+    "vidiq:reaction-angry-crowd-12514 (wütende Menge: zwei einzelne Rufe von je 0,56 s herausgeschnitten)",
+    "vidiq:reaction-team-victory-shout-in-unison-13280 (Männer rufen, tief: die ersten 0,8 s)",
+    "erzeugt: kurzer Raum"
+   ],
+   "hinweis": "Bitte abhören: Ist in den Rufen ein Wort zu verstehen? Klingt keiner nach Schmerz? Das kann nur das Ohr prüfen. Die Rufe stammen aus Jubel- und Protest-Aufnahmen. Im Kampf mit Klingen darüber sind es Rufe von Kämpfern.",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 0.4,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 1415,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     1,
+     17,
+     67,
+     11,
+     5
+    ],
+    "ueber_300_hz_db": -0.1
+   }
+  },
+  {
+   "sound_id": "gummi_schnalzt",
+   "datei": "ton/sfx/gummi_schnalzt.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.237,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.32,
+   "warum_passt_es": "Zwei Gummi-Töne der Sammlung hintereinander. Messung: beim Dehnen steigt die Tonhöhe 0,55 s lang (390 auf 940 Hz), beim Zurückschnellen fällt sie (1,6 auf 1,1 kHz) und klingt aus. Nicht genommen: 13961, das sind laut Messung drei Töne einer Melodie (457, 609, 914 Hz).",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:whoosh-elastic-stretch-13227 (Gummi dehnt sich)",
+    "vidiq:ding-rubber-stretch-and-snap-logo-reveal-13962 (Gummi schnalzt zurück, erste 0,66 s)",
+    "erzeugt: kurzer Schnalzer (6 ms Rauschen)"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 10.9,
+    "echte_spitze_dbfs": -2.62,
+    "schwerpunkt_hz": 1225,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     4,
+     92,
+     4,
+     0
+    ],
+    "ueber_300_hz_db": -0.0
+   }
+  },
+  {
+   "sound_id": "glut_schwillt_an",
+   "datei": "ton/sfx/glut_schwillt_an.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.245,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.59,
+   "warum_passt_es": "Grollen, Zischen und Feuer aus der Sammlung, alle mit steigender Lautstärke (22 dB in 1,25 s). Am Ende bricht der Ton hart ab (7 ms): nur das Ausholen.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:boom-volcanic-pulse-sustained-tremor-3889 (vulkanisches Grollen)",
+    "vidiq:whoosh-hissing-steam-vent-whoosh-low-pass-14683 (Zischen, nur der Anstieg)",
+    "vidiq:nature-fire-whoosh-12604 (Feuer-Fauchen, nur der Anstieg)",
+    "erzeugt: helles Zischen, steigende Hüllkurve"
+   ],
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 13.7,
+    "echte_spitze_dbfs": -2.99,
+    "schwerpunkt_hz": 389,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     41,
+     40,
+     17,
+     1,
+     1
+    ],
+    "ueber_300_hz_db": -3.9
+   }
+  },
+  {
+   "sound_id": "zettel_zerfaellt",
+   "datei": "ton/sfx/zettel_zerfaellt.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe1.py",
+   "dauer_s": 1.671,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -28.08,
+   "warum_passt_es": "Papier aus der Sammlung, das schnell leiser wird, dazu erzeugte feine Körner (Asche). Darunter verklingt der Zettel-Ton: dieselbe Glockenspiel-Aufnahme wie zettel_ton (G02 und I03, Gruppe 3), also dieselbe Tonhöhe (2976 Hz, Teiltöne bei 1874 und 1485 Hz). Der Ton flackert und setzt dreimal kurz fast aus (brüchig). Er liegt in jedem Abschnitt leiser als Papier und Asche.",
+   "sicherheit": "mittel",
+   "schichten": [
+    "vidiq:foley-paper-crumple-7663 (Papier knittert, schnell leiser werdend)",
+    "erzeugt: feine Asche (helle Körner, ausklingend)",
+    "vidiq:ding-single-glockenspiel-chime-15074 (der Zettel-Ton selbst: Glockenspiel bei 2976 Hz, brüchig gemacht, leise)"
+   ],
+   "hinweis": "Gehört zu zettel_ton (Gruppe 3). Nimmt Gruppe 3 für den Zettel-Ton einmal eine andere Aufnahme, muss hier dieselbe hinein.",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 1.7,
+    "echte_spitze_dbfs": -3.0,
+    "schwerpunkt_hz": 4783,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     14,
+     5,
+     8,
+     38,
+     36
+    ],
+    "ueber_300_hz_db": -0.9
+   }
+  },
+  {
+   "sound_id": "publikum_braust_auf",
+   "datei": "ton/sfx/publikum_braust_auf.wav",
+   "quelle": "vidiq:reaction-stadium-cheer-wave-0268",
+   "dauer_s": 1.966,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.44,
+   "warum_passt_es": "Name: Jubel-Welle im Stadion. Messung: schwillt in 0,3 s an, bleibt 1 s oben, fällt wieder ab (1,97 s). Breites Stimmen-Rauschen (150 bis 2000 Hz) ohne einzelne Anschläge: viele Menschen, großer Raum. Ob einzelne Wörter zu hören sind, kann nur das Ohr prüfen.",
+   "sicherheit": "hoch",
+   "messung": {
+    "kanaele": 1,
+    "beginn_ms": 9.5,
+    "echte_spitze_dbfs": -2.97,
+    "schwerpunkt_hz": 691,
+    "anteil_prozent_bis_150_500_2000_6000_hz": [
+     0,
+     68,
+     26,
+     5,
+     1
+    ],
+    "ueber_300_hz_db": -0.6
+   }
+  }
+ ]
+}

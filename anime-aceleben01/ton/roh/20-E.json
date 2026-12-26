@@ -1,0 +1,161 @@
+{
+ "id": "20-E",
+ "session_id": "rq6s1PzOlhobKKP1134o",
+ "generation_id": "KpcJQvTmPoMH6MKhQJlG",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 9.28,
+ "words": [
+  {
+   "text": "[angry]",
+   "start": 0,
+   "end": 0.114
+  },
+  {
+   "text": "Du",
+   "start": 0.137,
+   "end": 0.16
+  },
+  {
+   "text": "jagst",
+   "start": 0.24,
+   "end": 0.64
+  },
+  {
+   "text": "/tiːtʃ/",
+   "start": 0.68,
+   "end": 0.96
+  },
+  {
+   "text": "über",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "text": "das",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "halbe",
+   "start": 1.36,
+   "end": 1.68
+  },
+  {
+   "text": "Meer.",
+   "start": 1.76,
+   "end": 2.36
+  },
+  {
+   "text": "[happy]",
+   "start": 2.56,
+   "end": 2.62
+  },
+  {
+   "text": "In",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "text": "der",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "text": "Wüste",
+   "start": 2.96,
+   "end": 3.28
+  },
+  {
+   "text": "von",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "text": "Alabasta",
+   "start": 3.48,
+   "end": 4.08
+  },
+  {
+   "text": "triffst",
+   "start": 4.16,
+   "end": 4.4
+  },
+  {
+   "text": "du",
+   "start": 4.44,
+   "end": 4.48
+  },
+  {
+   "text": "nach",
+   "start": 4.56,
+   "end": 4.72
+  },
+  {
+   "text": "drei",
+   "start": 4.76,
+   "end": 5.04
+  },
+  {
+   "text": "Jahren",
+   "start": 5.08,
+   "end": 5.36
+  },
+  {
+   "text": "deinen",
+   "start": 5.44,
+   "end": 5.68
+  },
+  {
+   "text": "kleinen",
+   "start": 5.72,
+   "end": 6
+  },
+  {
+   "text": "Bruder",
+   "start": 6.04,
+   "end": 6.32
+  },
+  {
+   "text": "wieder.",
+   "start": 6.4,
+   "end": 6.88
+  },
+  {
+   "text": "[warmly]",
+   "start": 7.12,
+   "end": 7.184
+  },
+  {
+   "text": "Ruffy",
+   "start": 7.2,
+   "end": 7.52
+  },
+  {
+   "text": "hat",
+   "start": 7.6,
+   "end": 7.68
+  },
+  {
+   "text": "jetzt",
+   "start": 7.76,
+   "end": 7.92
+  },
+  {
+   "text": "seine",
+   "start": 7.96,
+   "end": 8.24
+  },
+  {
+   "text": "eigene",
+   "start": 8.32,
+   "end": 8.72
+  },
+  {
+   "text": "Crew.",
+   "start": 8.76,
+   "end": 9.36
+  }
+ ]
+}

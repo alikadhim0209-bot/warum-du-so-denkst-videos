@@ -1,0 +1,301 @@
+{
+ "id": "17-E",
+ "session_id": "Tb4fEEYvWEWVyUefkrpQ",
+ "generation_id": "9zWf131qQoN76oHCh9fj",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 17.52,
+ "words": [
+  {
+   "text": "[serious]",
+   "start": 0,
+   "end": 0.064
+  },
+  {
+   "text": "In",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "deiner",
+   "start": 0.28,
+   "end": 0.48
+  },
+  {
+   "text": "Division",
+   "start": 0.56,
+   "end": 1.04
+  },
+  {
+   "text": "dient",
+   "start": 1.12,
+   "end": 1.36
+  },
+  {
+   "text": "ein",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "text": "Mann",
+   "start": 1.6,
+   "end": 1.76
+  },
+  {
+   "text": "namens",
+   "start": 1.84,
+   "end": 2.24
+  },
+  {
+   "text": "/tiːtʃ/.",
+   "start": 2.32,
+   "end": 2.72
+  },
+  {
+   "text": "[curious]",
+   "start": 3.12,
+   "end": 3.168
+  },
+  {
+   "text": "Er",
+   "start": 3.184,
+   "end": 3.2
+  },
+  {
+   "text": "ist",
+   "start": 3.28,
+   "end": 3.44
+  },
+  {
+   "text": "seit",
+   "start": 3.48,
+   "end": 3.6
+  },
+  {
+   "text": "Jahrzehnten",
+   "start": 3.68,
+   "end": 4.24
+  },
+  {
+   "text": "an",
+   "start": 4.32,
+   "end": 4.48
+  },
+  {
+   "text": "Bord,",
+   "start": 4.52,
+   "end": 4.92
+  },
+  {
+   "text": "lacht",
+   "start": 5.04,
+   "end": 5.36
+  },
+  {
+   "text": "viel",
+   "start": 5.4,
+   "end": 5.68
+  },
+  {
+   "text": "und",
+   "start": 5.8,
+   "end": 5.92
+  },
+  {
+   "text": "will",
+   "start": 6.04,
+   "end": 6.16
+  },
+  {
+   "text": "nie",
+   "start": 6.24,
+   "end": 6.4
+  },
+  {
+   "text": "nach",
+   "start": 6.48,
+   "end": 6.64
+  },
+  {
+   "text": "oben.",
+   "start": 6.72,
+   "end": 7.16
+  },
+  {
+   "text": "[excited]",
+   "start": 7.36,
+   "end": 7.424
+  },
+  {
+   "text": "Eines",
+   "start": 7.44,
+   "end": 7.68
+  },
+  {
+   "text": "Tages",
+   "start": 7.76,
+   "end": 8.08
+  },
+  {
+   "text": "findet",
+   "start": 8.16,
+   "end": 8.4
+  },
+  {
+   "text": "dein",
+   "start": 8.44,
+   "end": 8.56
+  },
+  {
+   "text": "Freund",
+   "start": 8.64,
+   "end": 8.88
+  },
+  {
+   "text": "/θɛtʃ/",
+   "start": 8.92,
+   "end": 9.2
+  },
+  {
+   "text": "eine",
+   "start": 9.28,
+   "end": 9.52
+  },
+  {
+   "text": "Teufelsfrucht.",
+   "start": 9.6,
+   "end": 10.52
+  },
+  {
+   "text": "[nervous]",
+   "start": 10.72,
+   "end": 10.827
+  },
+  {
+   "text": "Es",
+   "start": 10.853,
+   "end": 10.88
+  },
+  {
+   "text": "ist",
+   "start": 10.96,
+   "end": 11.04
+  },
+  {
+   "text": "genau",
+   "start": 11.12,
+   "end": 11.52
+  },
+  {
+   "text": "die",
+   "start": 11.6,
+   "end": 11.76
+  },
+  {
+   "text": "Frucht,",
+   "start": 11.84,
+   "end": 12.12
+  },
+  {
+   "text": "auf",
+   "start": 12.16,
+   "end": 12.32
+  },
+  {
+   "text": "die",
+   "start": 12.4,
+   "end": 12.48
+  },
+  {
+   "text": "/tiːtʃ/",
+   "start": 12.52,
+   "end": 12.8
+  },
+  {
+   "text": "sein",
+   "start": 12.92,
+   "end": 13.04
+  },
+  {
+   "text": "Leben",
+   "start": 13.12,
+   "end": 13.36
+  },
+  {
+   "text": "lang",
+   "start": 13.44,
+   "end": 13.52
+  },
+  {
+   "text": "gewartet",
+   "start": 13.6,
+   "end": 14
+  },
+  {
+   "text": "hat.",
+   "start": 14.08,
+   "end": 14.66
+  },
+  {
+   "text": "[shocked]",
+   "start": 14.68,
+   "end": 14.76
+  },
+  {
+   "text": "In",
+   "start": 14.78,
+   "end": 14.8
+  },
+  {
+   "text": "der",
+   "start": 14.88,
+   "end": 14.96
+  },
+  {
+   "text": "Nacht",
+   "start": 15,
+   "end": 15.28
+  },
+  {
+   "text": "tötet",
+   "start": 15.32,
+   "end": 15.6
+  },
+  {
+   "text": "er",
+   "start": 15.68,
+   "end": 15.84
+  },
+  {
+   "text": "/θɛtʃ/",
+   "start": 15.88,
+   "end": 16.16
+  },
+  {
+   "text": "und",
+   "start": 16.28,
+   "end": 16.4
+  },
+  {
+   "text": "flieht",
+   "start": 16.44,
+   "end": 16.64
+  },
+  {
+   "text": "mit",
+   "start": 16.72,
+   "end": 16.8
+  },
+  {
+   "text": "der",
+   "start": 16.88,
+   "end": 16.96
+  },
+  {
+   "text": "Frucht.",
+   "start": 17.04,
+   "end": 17.6
+  }
+ ]
+}

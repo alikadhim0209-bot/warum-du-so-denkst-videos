@@ -38,7 +38,7 @@
 //                            Gleich groß wie in Rouges Haar bei massstab = Maßstab von Rouge × 0,79. Option blatt: true (grünes Blatt am Ansatz).
 //                            zustand: dreh (Winkel), welk 0..1, flach 0..1 (liegt am Boden, von schräg oben gesehen). punkte: griff (Ansatz), boden.
 // Kleinteile:
-//     erstelleTuchbuendel    470 breit, 290 hoch. Nur Stoff, kein Gesicht. zustand: faust 0..1 (kleine Faust kommt oben heraus), wackel (Phase), rot.
+//     erstelleTuchbuendel    470 breit, 290 hoch. Kleines schlafendes Gesicht (gesicht: false = nur Stoff). zustand: faust 0..1 (kleine Faust kommt oben heraus), wackel (Phase), rot.
 //                            punkte: griff (unten Mitte, liegt auf dem Unterarm), faust, kopfende, mitte.
 //     erstelleSprechSchnecke 330 breit, 300 hoch. zustand: mund 0..1, lid 0..1, blick [x, y], wippen (Phase der Augenstiele),
 //                            hoerer null (liegt auf) | [x, y] (Hörer an diesem Punkt, Kabel dorthin), hoererW (Winkel des Hörers).
@@ -425,10 +425,18 @@ export function erstelleTuchbuendel(stil, o = {}) {
     T.falte(ko, R([[-20, 104], [10, 40], [70, -30], [130, -66]]), 12, TUCH); T.falte(ko, R([[-96, -112], [-40, -60], [30, -10], [40, 40]]), 11, TUCH);
     T.falte(ko, R([[-200, 20], [-160, -20], [-120, -100]]), 9, TUCH); T.falte(ko, R([[-150, 28], [-100, -20], [-70, -108]]), 8, TUCH);
     T.linie(R([[-208, -6], [-180, 22], [-110, 44], [-30, 70]]), 6, TUCH.g, { ref: ko }); T.linie(R([[40, 126], [100, 142], [160, 132]]), 5, TUCH.g, { ref: ko });
-    // Öffnung der Kapuze: heller Stoffrand, innen nur Schatten (kein Gesicht)
+    // Öffnung der Kapuze: heller Stoffrand, innen Schatten
     T.clip(ko, R(ellipse(oe[0], oe[1], 78, 68, 0.45, 26)), TUCH.g); T.linie(R([...ellipse(oe[0], oe[1], 78, 68, 0.45, 26), ellipse(oe[0], oe[1], 78, 68, 0.45, 26)[0]]), 4, TUCH.l, { ref: ko, a: 1, e: 1, n: 2 });
     const of = T.flaeche([R(ellipse(oe[0] + 4, oe[1] + 2, 58, 49, 0.45, 26))], { farbe: 0x8a7860, kontur: 4.4 });
     T.clip(of, R(ellipse(oe[0] + 14, oe[1] + 10, 46, 38, 0.45, 22)), 0x6a5a46); T.clip(of, R(ellipse(oe[0] + 22, oe[1] + 16, 30, 24, 0.45, 18)), 0x4e4032);
+    if (o.gesicht !== false) {                                                   // schlafendes Neugeborenes: kleines Gesicht, Augen zu, ein Büschel schwarzes Haar
+      const G = (u, v) => [oe[0] + 6 + 0.5 * u + 0.866 * v, oe[1] + 2 - 0.866 * u + 0.5 * v];           // v = Richtung Scheitel (aus der Decke heraus)
+      const ge = T.clip(of, R(Array.from({ length: 26 }, (_, i) => { const w = i / 26 * Math.PI * 2; return G(Math.cos(w) * 47, -8 + Math.sin(w) * 45); })), BABY.h);
+      T.clip(of, R([G(-30, 24), G(-16, 40), G(-6, 24), G(4, 42), G(14, 24), G(28, 34), G(32, 60), G(-32, 60)]), 0x1a181e);
+      for (const sx of [-1, 1]) T.linie(R([G(sx * 26, 3), G(sx * 17, -3), G(sx * 8, 2)]), 4, 0x3a2418, { ref: of, a: 0.7, e: 0.7 });
+      T.linie(R([G(-8, -25), G(0, -28), G(8, -25)]), 3.4, 0x9a4a40, { ref: of, a: 0.6, e: 0.6 }); T.linie(R([G(-2, -10), G(2, -12)]), 3, BABY.l, { ref: of, a: 0.8, e: 0.8 });
+      void ge;
+    }
     if (k > 0.03) {                                                              // kleine Faust kommt aus der Öffnung heraus (S12 „Ace“)
       const f0 = [oe[0] - 20, oe[1] - 14], fa = [f0[0] - 22 * k + 6 * wk * k, f0[1] + 50 * k + 5 * Math.abs(wk) * k], g = 1.28;
       T.form([kapsel(r(f0), r([fa[0] + 3, fa[1] - 12]), 19, 17)], BABY, { kontur: 4.4, d: 5, schraff: false });

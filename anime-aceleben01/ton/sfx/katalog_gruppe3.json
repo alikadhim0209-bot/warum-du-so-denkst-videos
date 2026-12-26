@@ -1,0 +1,843 @@
+{
+ "film": "aceleben01",
+ "gruppe": 3,
+ "erzeuger": "werkzeug/sfx_erzeuge_gruppe3.py",
+ "fehlend": [
+  "ruf_junge_kurz"
+ ],
+ "format": "WAV, 48 kHz, 24 Bit, Spitze −3 dBFS. Ereignisse mono, Raumtöne stereo.",
+ "hinweise": [
+  "quelle: „vidiq:<soundEffectId>“ = aus der kostenlosen vidIQ-Sammlung, Original unverändert in ton/sfx/original/. „erzeugt:<skript>“ = mit numpy selbst gebaut. Steht beides da, ist der Ton aus mehreren Teilen geschichtet.",
+  "Geprüft wurde nur mit Messungen (Dauer, Hüllkurve, Frequenzverteilung, Tonhöhe, Spitzen). Niemand hat die Töne gehört. sicherheit „mittel“ und „niedrig“ heißt: bitte einmal abhören.",
+  "beginn_ms: so früh liegt der erste Wert über −40 dB unter der Spitze. Soll höchstens 20 ms sein.",
+  "naht (nur Schleifen): sprung_zu_typisch = Sprung vom letzten zum ersten Wert, geteilt durch einen üblichen Schritt zwischen zwei Werten (unter 2 = kein Knack). band_unterschied_db = größter Unterschied in sechs Frequenzbändern 0,2 s vor und nach der Naht. band_unterschied_ueblich_db ist derselbe Wert an 150 beliebigen Stellen der Datei (Median und 95-%-Wert). Liegt die Naht in diesem Bereich, fällt sie nicht auf.",
+  "hoerbar_bis_s: bis dahin liegt der Ton über −45 dB unter der Spitze. Danach kommt nur noch Ausklang oder Stille.",
+  "varianten_dateien: fertige Varianten als Angebot. Der Plan (tonplan.json) nennt nur die sound_id und das Feld variante."
+ ],
+ "toene": [
+  {
+   "sound_id": "stoff_rohr_verrutscht",
+   "datei": "ton/sfx/stoff_rohr_verrutscht.wav",
+   "quelle": "vidiq:foley-cloth-rustle-12317 + vidiq:foley-knuckle-tapping-a-metal-pipe-12006",
+   "dauer_s": 0.52,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.74,
+   "warum_passt_es": "Stoff: Sammlung „cloth rustle“, breites Rauschen ohne Ton, 0,34 s vom Anfang. Eisenrohr: der erste Anschlag aus „knuckle tapping a metal pipe“ (ein einzelner Einsatz, trocken, in 0,1 s weg, Schwerpunkt 1,2 kHz), 0,1 s nach dem Stoff und 10 dB leiser. Nichts ist erzeugt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 1.1,
+   "hoerbar_bis_s": 0.336,
+   "mindestdauer_s": 0.4,
+   "originale": [
+    "foley-cloth-rustle-12317",
+    "foley-knuckle-tapping-a-metal-pipe-12006"
+   ],
+   "hinweis": "Das Rohr klingt hier als kurzes Antippen, nicht als Schaben. Ein Schaben von Eisen hat die Sammlung nicht."
+  },
+  {
+   "sound_id": "treffer_dumpf_staub",
+   "datei": "ton/sfx/treffer_dumpf_staub.wav",
+   "quelle": "vidiq:foley-body-falling-11951 + vidiq:boom-cardboard-box-slam-impact-soft-14139 + vidiq:boom-padded-punch-13769 + vidiq:fun-air-cannon-puff-0178",
+   "dauer_s": 0.52,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.82,
+   "warum_passt_es": "Treffer: „body falling“ ist ein einzelner dumpfer Schlag (Anschlag bei 0 ms, Schwerpunkt 88 Hz, in 0,2 s weg). Dazu ein weicher, dumpfer Schlag („impact soft“, nur unter 600 Hz) und ein gepolsterter Faustschlag („padded punch“). Das Band 300 bis 1600 Hz ist um 6 dB angehoben, damit der Treffer auch auf dem Handy-Lautsprecher zu hören ist. Kein heller Knack, also kein Knochen-Ton. Staub: „air cannon puff“ ist ein Rausch-Stoß, hier ohne Bass, auf 0,45 s gekürzt, 10 dB leiser.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.6,
+   "hoerbar_bis_s": 0.435,
+   "mindestdauer_s": 0.4,
+   "originale": [
+    "boom-cardboard-box-slam-impact-soft-14139",
+    "boom-padded-punch-13769",
+    "foley-body-falling-11951",
+    "fun-air-cannon-puff-0178"
+   ]
+  },
+  {
+   "sound_id": "roger_ton_verweht",
+   "datei": "ton/sfx/roger_ton_verweht.wav",
+   "quelle": "vidiq:horror-suspended-question-swell-16322 + vidiq:nature-wind-gust-11972",
+   "dauer_s": 1.293,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.16,
+   "warum_passt_es": "Der Ton ist dieselbe Aufnahme wie roger_ton („suspended question swell“), also mit denselben Linien (144 Hz und 80 bis 87 Hz). Genommen ist sein Höhepunkt mit Ausklang, weich eingeblendet (0,15 s). Zuerst geht der Grundton, nach 0,85 s ist der Ton weg. Darüber ein echter Windstoß („wind gust“, 500 bis 900 Hz): Er schwillt an, hat den Höhepunkt bei 0,4 bis 0,5 s und verweht bis 1,15 s. Nichts ist erzeugt. Kein Schlag, kein Schrei.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 4.6,
+   "hoerbar_bis_s": 1.149,
+   "mindestdauer_s": 1.0,
+   "originale": [
+    "horror-suspended-question-swell-16322",
+    "nature-wind-gust-11972"
+   ],
+   "hinweis": "Der Wind ist aus zwei Stücken derselben Aufnahme geblendet (Anschwellen und Abklingen), weil der ganze Stoß 3 s dauert."
+  },
+  {
+   "sound_id": "welle_strand_vorhang",
+   "datei": "ton/sfx/welle_strand_vorhang.wav",
+   "quelle": "vidiq:nature-beach-foam-retreat-0717 + vidiq:whoosh-canvas-curtain-drag-whoosh-low-pass-14096",
+   "dauer_s": 2.6,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.02,
+   "warum_passt_es": "Welle: „beach foam retreat“ ist genau das Auslaufen einer Welle. Genommen ist das Stück, in dem der Pegel fällt und der Schaum heller wird (1,75 bis 4,35 s). Über 3,5 kHz abgesenkt: von innen gehört. Vorhang: „canvas curtain drag whoosh low pass“, ein weiches Tuch-Wehen von 1,2 s, hier ohne Bass, ab 0,22 s und 9 dB leiser. Nichts ist erzeugt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 4.1,
+   "hoerbar_bis_s": 2.419,
+   "mindestdauer_s": 1.2,
+   "originale": [
+    "nature-beach-foam-retreat-0717",
+    "whoosh-canvas-curtain-drag-whoosh-low-pass-14096"
+   ]
+  },
+  {
+   "sound_id": "wisch_schub",
+   "datei": "ton/sfx/wisch_schub.wav",
+   "quelle": "vidiq:whoosh-low-air-displacement-0126",
+   "dauer_s": 0.957,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.74,
+   "warum_passt_es": "„low air displacement“: reiner Luft-Wisch ohne Anschlag. 0,96 s, Höhepunkt bei 0,5 s, also genau auf der Szenengrenze (Versatz −0,45 s). Schwerpunkt 550 Hz, kein Nachhall. Passt zu „trocken, kurz“.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 3.4,
+   "hoerbar_bis_s": 0.933,
+   "mindestdauer_s": 0.9,
+   "originale": [
+    "whoosh-low-air-displacement-0126"
+   ],
+   "hinweis": "Varianten liegen als eigene Dateien daneben: wisch_schub__hoch (Tonhöhe steigt), __runter (rückwärts abgespielt und gleitend tiefer: die Tonhöhe fällt), __links, __rechts (Stereo, wandert zur Seite).",
+   "varianten_dateien": {
+    "hoch": "ton/sfx/wisch_schub__hoch.wav",
+    "runter": "ton/sfx/wisch_schub__runter.wav",
+    "links": "ton/sfx/wisch_schub__links.wav",
+    "rechts": "ton/sfx/wisch_schub__rechts.wav"
+   }
+  },
+  {
+   "sound_id": "kraehen_auffliegen",
+   "datei": "ton/sfx/kraehen_auffliegen.wav",
+   "quelle": "vidiq:nature-crow-caw-0782 + vidiq:nature-pigeon-wings-takeoff-0785",
+   "dauer_s": 1.598,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.04,
+   "warum_passt_es": "Krächzen: „crow caw“, zwei der drei Rufe (je 0,75 s, tonhaltig um 600 bis 750 Hz), der zweite setzt bei 0,5 s ein, damit er auch im kurzen Einsatz in C02 (0,8 s) zu hören ist. Flügel: „pigeon wings takeoff“, echte Flügelschläge mit klaren Einsätzen. 15 und 22 % tiefer abgespielt (größerer Vogel), zwei Vögel um 0,13 s versetzt, wird leiser. Die Treffer „crow wings flapping“ passen in der Messung nicht (11831 ist gleichmäßiges Rauschen ohne Schläge, 11832 hat tonhaltige Stöße alle 0,5 s). Über 6,5 kHz abgesenkt: mittlere Entfernung. Nichts ist erzeugt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.2,
+   "hoerbar_bis_s": 1.561,
+   "mindestdauer_s": 1.2,
+   "originale": [
+    "nature-crow-caw-0782",
+    "nature-pigeon-wings-takeoff-0785"
+   ],
+   "hinweis": "Die Flügel sind von einer Taube, nicht von einer Krähe. Bitte anhören, ob sie tief genug klingen."
+  },
+  {
+   "sound_id": "wald_baumhaus",
+   "datei": "ton/sfx/wald_baumhaus.wav",
+   "quelle": "vidiq:nature-autumn-woodland-rustle-0760 + vidiq:nature-crow-caw-0782 + vidiq:foley-rope-creak-12452",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.28,
+   "warum_passt_es": "Bett: „autumn woodland rustle“, gleichmäßiges Laub-Rauschen ohne Einzelereignis, Schwerpunkt 1,1 kHz. Ruhig, keine Insekten, keine Affen. Darin zwei ferne Krähen (gedämpft, Spitze auf Höhe des mittleren Laub-Pegels und 4 dB darunter) und zweimal das Seil („rope creak“, tonhaltiges Knarren um 950 Hz, Spitze 7 und 3 dB über dem mittleren Laub-Pegel). 8,0 s, Naht überblendet.",
+   "sicherheit": "mittel",
+   "kanaele": 2,
+   "beginn_ms": 0.0,
+   "hoerbar_bis_s": 8.0,
+   "mindestdauer_s": 8.0,
+   "originale": [
+    "foley-rope-creak-12452",
+    "nature-autumn-woodland-rustle-0760",
+    "nature-crow-caw-0782"
+   ],
+   "naht": {
+    "sprung_zu_typisch": 0.46,
+    "pegel_unterschied_db": 0.09,
+    "band_unterschied_db": 1.8,
+    "band_unterschied_ueblich_db": 3.5,
+    "band_unterschied_ueblich_95_db": 10.8,
+    "ohne_sprung": true
+   },
+   "hinweis": "wald_berg (andere Gruppe) kenne ich nicht. Klingt der Wechsel B01 → B03 fremd, das Bett von wald_berg nehmen und nur Krähen und Seil von hier darüberlegen."
+  },
+  {
+   "sound_id": "fuesse_aufsetzen_erde",
+   "datei": "ton/sfx/fuesse_aufsetzen_erde.wav",
+   "quelle": "vidiq:foley-footsteps-on-dirt-11429",
+   "dauer_s": 0.499,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.01,
+   "warum_passt_es": "„footsteps on dirt“: klar getrennte Schritte auf Erde, je 0,15 s, Schwerpunkt 500 Hz. Zwei Schritte 120 ms nacheinander (zwei Füße), danach ein dritter, 10 dB leiser (das Kind fängt sich). 18 % höher umgetastet (klein, leicht), Höhen über 3,2 kHz abgesenkt, weicher Anstieg: sanft.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 3.1,
+   "hoerbar_bis_s": 0.396,
+   "mindestdauer_s": 0.4,
+   "originale": [
+    "foley-footsteps-on-dirt-11429"
+   ]
+  },
+  {
+   "sound_id": "blaetterwirbel",
+   "datei": "ton/sfx/blaetterwirbel.wav",
+   "quelle": "vidiq:whoosh-swirling-autumn-leaves-whoosh-outward-14001 + vidiq:nature-leaf-rustle-11966",
+   "dauer_s": 1.28,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.03,
+   "warum_passt_es": "„swirling autumn leaves whoosh“ trifft die Beschreibung im Namen, 1,26 s, Höhepunkt bei 0,4 s. In der Messung ist es ein mittiger Wisch (500 bis 2000 Hz). Darum liegt helles Laub-Rascheln („leaf rustle“, 2 bis 8 kHz) 7 dB leiser darüber.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 1.0,
+   "hoerbar_bis_s": 1.2,
+   "mindestdauer_s": 1.0,
+   "originale": [
+    "nature-leaf-rustle-11966",
+    "whoosh-swirling-autumn-leaves-whoosh-outward-14001"
+   ]
+  },
+  {
+   "sound_id": "muellberg_abend",
+   "datei": "ton/sfx/muellberg_abend.wav",
+   "quelle": "vidiq:nature-desert-wind-0725 + vidiq:foley-paper-rustle-11698 + vidiq:nature-crow-caw-0782 + vidiq:foley-sheet-metal-rattling-12727 + vidiq:foley-sheet-metal-rattling-12728",
+   "dauer_s": 10.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -16.43,
+   "warum_passt_es": "Bett: „desert wind“, kahler Wind ohne Laub und ohne Wasser, Schwerpunkt 900 Hz, Pegelbogen geglättet. Darin: zwei ferne Krähen (gedämpft), zweimal Papier („paper rustle“, nur Höhen, leise) und dreimal leises Blech-Klappern aus echten Aufnahmen („sheet metal rattling“: einmal das kurze Klappern von 0,5 s, einmal das längere von 1,45 s, einmal das kurze 10 % tiefer). Nichts ist erzeugt. Kein Feuer. 10,0 s, Naht überblendet.",
+   "sicherheit": "mittel",
+   "kanaele": 2,
+   "beginn_ms": 0.0,
+   "hoerbar_bis_s": 10.0,
+   "mindestdauer_s": 10.0,
+   "originale": [
+    "foley-paper-rustle-11698",
+    "foley-sheet-metal-rattling-12727",
+    "foley-sheet-metal-rattling-12728",
+    "nature-crow-caw-0782",
+    "nature-desert-wind-0725"
+   ],
+   "naht": {
+    "sprung_zu_typisch": 0.43,
+    "pegel_unterschied_db": 0.51,
+    "band_unterschied_db": 2.2,
+    "band_unterschied_ueblich_db": 2.0,
+    "band_unterschied_ueblich_95_db": 3.8,
+    "ohne_sprung": true
+   }
+  },
+  {
+   "sound_id": "sake_eingiessen",
+   "datei": "ton/sfx/sake_eingiessen.wav",
+   "quelle": "vidiq:foley-water-trickle-cup-01",
+   "dauer_s": 1.72,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -27.84,
+   "warum_passt_es": "„water trickle cup“: dünner Strahl in ein kleines Gefäß. Hell (Schwerpunkt 5 kHz), viele kleine Perl-Spitzen, gleichmäßig, beginnt sofort. Die ersten 1,7 s. Passt zu einer kleinen Schale, nah.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 2.0,
+   "hoerbar_bis_s": 1.698,
+   "mindestdauer_s": 1.5,
+   "originale": [
+    "foley-water-trickle-cup-01"
+   ]
+  },
+  {
+   "sound_id": "ruf_junge_kurz",
+   "datei": null,
+   "quelle": "fehlt",
+   "dauer_s": null,
+   "schleife": false,
+   "spitze_dbfs": null,
+   "rms_dbfs": null,
+   "warum_passt_es": null,
+   "sicherheit": null,
+   "fehlt": true,
+   "grund": "Die Sammlung hat keinen kurzen Ruf eines Jungen. Gesucht in der Familie reaction mit: boy shout, child yell, kid shout, hey shout, shout, yell, whoa, call out, kid voice, boy, child, male shout short, scream short, startled gasp, surprised yelp, gasp. In der Nachbesserung noch einmal gesucht (boy shout short, kid yell hey, child surprised shout, boy yelp startled, kid whoa exclaim, young boy call out, child scream short, boy voice ah, teen boy shout, kid shout surprised, child yell, hey, exclaim, whoa, boy: keine Treffer; shout, yell: nur Jubel und Sieg; kid: nur Gruppen von Kindern; scream: Frauen, Menge, Zischen). Der Prüfer hat dasselbe gefunden. Gefunden und geprüft: „short yelp pair 3400“ (zwei Stimmen zugleich, 1 s lang, 230 bis 290 Hz), „joyous yell single viewer 3310“ (Jubel, falsches Gefühl), „team victory shout“ (Gruppe), „frightened child gasping 14428 / 14429“ (ein Kind, erschrocken, aber ein Luftholen und kein Ruf). Eine Stimme baue ich nicht künstlich nach.",
+   "hinweis": "Ali entscheidet. (a) Erschrockenes Luftholen statt Ruf: liegt fertig als Angebot bereit (ton/sfx/ruf_junge_kurz__luftholen.wav, echte Aufnahme „frightened child gasping 14428“). Die Mischung nimmt es nicht von selbst. Soll es gelten: im Tonplan bei Eintrag 80 die Variante „luftholen“ eintragen oder die Datei in ruf_junge_kurz.wav umbenennen. (b) Ruf aus der Rollenstimme von Ace bei ElevenLabs: kostet Zeichen, braucht Alis Ja, zurzeit ist das Guthaben leer. (c) Eintrag 80 streichen, das Bild trägt die Stelle allein.",
+   "ersatz_angebot": {
+    "datei": "ton/sfx/ruf_junge_kurz__luftholen.wav",
+    "quelle": "vidiq:reaction-frightened-child-gasping-14428",
+    "dauer_s": 0.532,
+    "spitze_dbfs": -3.0,
+    "rms_dbfs": -19.4,
+    "beginn_ms": 2.8,
+    "was": "Kein Ruf. Ein Kind holt erschrocken Luft, mit kurzem Stimmlaut (Tonhöhe um 540 Hz, 0,06 s), danach leises Ausatmen. Echte Aufnahme, ohne Wort, kein Schmerz. Gilt erst, wenn Ali es will.",
+    "sicherheit": "niedrig"
+   }
+  },
+  {
+   "sound_id": "druckwelle",
+   "datei": "ton/sfx/druckwelle.wav",
+   "quelle": "vidiq:boom-double-low-thump-0176 + vidiq:whoosh-low-air-displacement-0126",
+   "dauer_s": 1.34,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -16.88,
+   "warum_passt_es": "Stoß: der erste Schlag aus „double low thump“ (Anschlag bei 0 ms, Schwerpunkt 135 Hz). Luft: „low air displacement“, auf 62 % Tempo umgetastet (tiefer, 1,3 s lang), setzt 30 ms nach dem Stoß ein und klingt aus. Zusammen: tiefer Stoß, dann dehnt sich die Luft aus. Das Band 300 bis 1500 Hz ist um 5 dB angehoben, damit auf dem Handy-Lautsprecher mehr als ein Rest bleibt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.6,
+   "hoerbar_bis_s": 1.246,
+   "mindestdauer_s": 1.0,
+   "originale": [
+    "boom-double-low-thump-0176",
+    "whoosh-low-air-displacement-0126"
+   ]
+  },
+  {
+   "sound_id": "boot_klein_knarrt",
+   "datei": "ton/sfx/boot_klein_knarrt.wav",
+   "quelle": "vidiq:nature-water-against-boat-hull-0716 + vidiq:foley-rope-creak-12452",
+   "dauer_s": 2.45,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.38,
+   "warum_passt_es": "Wasser: „water against boat hull“, genau Wasser am Rumpf. Stück mit einem tiefen Schwappen und dem hellen Ablaufen danach. Knarren: Die Sammlung hat kein Holz-Knarren eines Boots, nur „rope creak“. Das ist tonhaltiges Knarren; hier 30 % langsamer und tiefer, damit es nach Holz und Tauwerk klingt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 3.5,
+   "hoerbar_bis_s": 2.36,
+   "mindestdauer_s": 2.0,
+   "originale": [
+    "foley-rope-creak-12452",
+    "nature-water-against-boat-hull-0716"
+   ],
+   "hinweis": "Das Knarren ist ein tiefer gestelltes Seil-Knarren, kein aufgenommenes Bootsholz. Beim Abhören prüfen."
+  },
+  {
+   "sound_id": "papier_knistert",
+   "datei": "ton/sfx/papier_knistert.wav",
+   "quelle": "vidiq:foley-paper-rustle-7120",
+   "dauer_s": 0.8,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -23.51,
+   "warum_passt_es": "„paper rustle“: unregelmäßiges Knistern, Schwerpunkt 1,3 kHz, kein Reißen. Genommen ist der dichte Teil (0,19 bis 0,99 s) mit dem lautesten Knick in der Mitte. Nah und trocken.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 2.0,
+   "hoerbar_bis_s": 0.787,
+   "mindestdauer_s": 0.6,
+   "originale": [
+    "foley-paper-rustle-7120"
+   ]
+  },
+  {
+   "sound_id": "wind_welle_bug",
+   "datei": "ton/sfx/wind_welle_bug.wav",
+   "quelle": "vidiq:nature-wave-crash-11760 + vidiq:nature-wind-gust-11972",
+   "dauer_s": 2.799,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.44,
+   "warum_passt_es": "Wind: „wind gust“ mit eigenem Anschwellen (Höhepunkt nach 0,9 s), also „frischt auf“. Welle: „wave crash“, breites Rauschen, schwillt in 0,5 s an und läuft über 2 s aus. Beide Höhepunkte liegen zusammen bei 0,6 bis 1,0 s. Schluss-Ton von Teil 1, darum 2,8 s mit langem Ausklang.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 3.9,
+   "hoerbar_bis_s": 2.527,
+   "mindestdauer_s": 1.5,
+   "originale": [
+    "nature-wave-crash-11760",
+    "nature-wind-gust-11972"
+   ],
+   "hinweis": "Die Welle ist eine brechende Welle, kein harter Schlag an Holz. Für den Schluss von Teil 1 gewollt weich."
+  },
+  {
+   "sound_id": "saebel_durch_flamme",
+   "datei": "ton/sfx/saebel_durch_flamme.wav",
+   "quelle": "vidiq:whoosh-thin-blade-of-air-0108 + vidiq:nature-fire-whoosh-12604 + vidiq:nature-campfire-crackle-burst-0791",
+   "dauer_s": 0.98,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.33,
+   "warum_passt_es": "Säbel: „thin blade of air“, heller Luft-Zisch, 0,49 s, ohne Metall-Klang und ohne Treffer. Flamme: der Stoß aus „fire whoosh“ (0,8 s) setzt 0,1 s später ein, dazu ein helles Zischen. Kein Aufschlag, kein Schnitt-Geräusch.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 1.9,
+   "hoerbar_bis_s": 0.863,
+   "mindestdauer_s": 0.6,
+   "originale": [
+    "nature-campfire-crackle-burst-0791",
+    "nature-fire-whoosh-12604",
+    "whoosh-thin-blade-of-air-0108"
+   ]
+  },
+  {
+   "sound_id": "papier_verbrennt",
+   "datei": "ton/sfx/papier_verbrennt.wav",
+   "quelle": "vidiq:nature-fire-crackling-7320 + vidiq:nature-fire-whoosh-12604 + vidiq:foley-paper-crumpling-6221",
+   "dauer_s": 1.579,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -25.56,
+   "warum_passt_es": "Knistern: „fire crackling“, einzelne spitze Knackser (20 in 4 s), erst ab 250 Hz durchgelassen: Das tiefe Wummern der Aufnahme fehlt, es klingt nach kleiner Flamme. Aufflammen: „fire whoosh“ erst ab 300 Hz, 5 dB leiser. Papier: „paper crumpling“, leise darunter, klingt aus: das Blatt rollt sich ein.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.8,
+   "hoerbar_bis_s": 1.505,
+   "mindestdauer_s": 1.2,
+   "originale": [
+    "foley-paper-crumpling-6221",
+    "nature-fire-crackling-7320",
+    "nature-fire-whoosh-12604"
+   ]
+  },
+  {
+   "sound_id": "schritt_schwer_fels",
+   "datei": "ton/sfx/schritt_schwer_fels.wav",
+   "quelle": "vidiq:foley-heavy-boot-stomp-0631 + vidiq:foley-footstep-on-stone-11949 + vidiq:nature-puddle-splash-0742",
+   "dauer_s": 0.46,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.39,
+   "warum_passt_es": "Schritt: „heavy boot stomp“ (schwerer Tritt, 0,2 s, drei Viertel der Energie unter 300 Hz) und darauf „footstep on stone“, 15 % tiefer umgetastet. Nass: der Anfang von „puddle splash“, auf 0,3 s gekürzt, ohne Bass, 12 dB leiser: Der Tritt trägt, das Wasser ist nur Beiwerk. Das Band 300 bis 2000 Hz ist um 4 dB angehoben (Handy-Lautsprecher).",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.6,
+   "hoerbar_bis_s": 0.382,
+   "mindestdauer_s": 0.4,
+   "originale": [
+    "foley-footstep-on-stone-11949",
+    "foley-heavy-boot-stomp-0631",
+    "nature-puddle-splash-0742"
+   ]
+  },
+  {
+   "sound_id": "feuerwand_hoch",
+   "datei": "ton/sfx/feuerwand_hoch.wav",
+   "quelle": "vidiq:nature-fire-whoosh-12603 + vidiq:nature-fire-crackling-7320 + vidiq:nature-campfire-crackle-burst-0791",
+   "dauer_s": 2.892,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.09,
+   "warum_passt_es": "Fauchen: „fire whoosh“, sofort da, 1,1 s laut und sehr tief (Schwerpunkt 94 Hz), also ein großes Feuer. Dazu helles Zischen. Ab 0,45 s Prasseln („fire crackling“, einzelne Knackser), das bis 2,9 s weiterläuft.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 11.4,
+   "hoerbar_bis_s": 2.798,
+   "mindestdauer_s": 2.0,
+   "originale": [
+    "nature-campfire-crackle-burst-0791",
+    "nature-fire-crackling-7320",
+    "nature-fire-whoosh-12603"
+   ]
+  },
+  {
+   "sound_id": "schnarcher_abwehr",
+   "datei": "ton/sfx/schnarcher_abwehr.wav",
+   "quelle": "vidiq:reaction-snoring-12441 + vidiq:fun-sleeping-beast-snoring-16177 + vidiq:foley-body-falling-11951 + vidiq:boom-cardboard-box-slam-impact-soft-14139 + vidiq:boom-padded-punch-13769",
+   "dauer_s": 0.799,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.36,
+   "warum_passt_es": "Schnarcher: „snoring“, der erste Zug, sehr tief (80 Hz), nach 0,47 s abgeschnitten. Weil 80 Hz auf dem Handy kaum zu hören sind, liegt 4 dB leiser ein zweiter Schnarcher mit Mitten darüber („sleeping beast snoring“, um 550 Hz, Trickfilm-Art: passt zu „komisch“). Direkt danach der dumpfe Stoß („body falling“, 12 % höher als in A01, dazu „impact soft“ unter 600 Hz und „padded punch“). Das Band 300 bis 1500 Hz ist um 5 dB angehoben (Handy-Lautsprecher). Zusammen 0,8 s.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.1,
+   "hoerbar_bis_s": 0.77,
+   "mindestdauer_s": 0.7,
+   "originale": [
+    "boom-cardboard-box-slam-impact-soft-14139",
+    "boom-padded-punch-13769",
+    "foley-body-falling-11951",
+    "fun-sleeping-beast-snoring-16177",
+    "reaction-snoring-12441"
+   ]
+  },
+  {
+   "sound_id": "netz_nass_hoch",
+   "datei": "ton/sfx/netz_nass_hoch.wav",
+   "quelle": "vidiq:foley-pouring-liquid-into-liquid-16073 + vidiq:foley-pond-water-quick-splash-2080 + vidiq:foley-water-in-bathtub-last-few-drops-2083",
+   "dauer_s": 2.299,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -24.02,
+   "warum_passt_es": "Das Netz selbst hat die Sammlung nicht. Gebaut aus Wasser: kurzer Platsch beim Auftauchen („quick splash“), Wasser rinnt ins Wasser zurück und wird dünner („pouring liquid into liquid“), am Ende einzelne Tropfen („last few drops“).",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 3.2,
+   "hoerbar_bis_s": 2.244,
+   "mindestdauer_s": 1.5,
+   "originale": [
+    "foley-pond-water-quick-splash-2080",
+    "foley-pouring-liquid-into-liquid-16073",
+    "foley-water-in-bathtub-last-few-drops-2083"
+   ]
+  },
+  {
+   "sound_id": "stiefel_viele_planken",
+   "datei": "ton/sfx/stiefel_viele_planken.wav",
+   "quelle": "vidiq:foley-footsteps-across-a-wooden-bridge-12627 + vidiq:foley-hollow-footsteps-on-a-wooden-dock-6206",
+   "dauer_s": 1.1,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.81,
+   "warum_passt_es": "Zehn einzelne Tritte auf Holz aus zwei Aufnahmen („wooden bridge“, „hollow wooden dock“), dicht versetzt (alle 60 bis 100 ms), der letzte bei 0,7 s. Klingt nach mehreren Leuten, die herantreten und stehen bleiben. „footsteps on wood 7015“ fiel durch: Energie fast nur unter 20 Hz.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.1,
+   "hoerbar_bis_s": 0.967,
+   "mindestdauer_s": 0.6,
+   "originale": [
+    "foley-footsteps-across-a-wooden-bridge-12627",
+    "foley-hollow-footsteps-on-a-wooden-dock-6206"
+   ]
+  },
+  {
+   "sound_id": "wind_legt_sich",
+   "datei": "ton/sfx/wind_legt_sich.wav",
+   "quelle": "vidiq:nature-wind-gust-11971",
+   "dauer_s": 1.5,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.7,
+   "warum_passt_es": "„wind gust“: gleichmäßiger Wind ohne Böen-Spitze (Pegel über 3 s auf ±1 dB gleich). Hier mit fallender Hüllkurve: 0,1 s voll, dann in 1,2 s um 30 dB leiser. Der Wind legt sich.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.8,
+   "hoerbar_bis_s": 1.387,
+   "mindestdauer_s": 1.0,
+   "originale": [
+    "nature-wind-gust-11971"
+   ],
+   "hinweis": "Der Ton ist nur der abklingende Wind. Das Absenken der Atmo um 3 dB macht die Mischung."
+  },
+  {
+   "sound_id": "kauen_schmatzen",
+   "datei": "ton/sfx/kauen_schmatzen.wav",
+   "quelle": "vidiq:reaction-closed-mouth-chewing-12557",
+   "dauer_s": 1.23,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -28.78,
+   "warum_passt_es": "„closed mouth chewing“: drei Kau-Bewegungen in 1,2 s (bei 0,1, 0,6 und 1,1 s), feuchte helle Klicks, dazwischen Stille. Kauen passt sicher.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 1.7,
+   "hoerbar_bis_s": 1.198,
+   "mindestdauer_s": 0.8,
+   "originale": [
+    "reaction-closed-mouth-chewing-12557"
+   ],
+   "hinweis": "Der Name sagt „mit geschlossenem Mund“. Ob es nach Schmatzen klingt, kann ich nicht hören. „eating smacking“, „lip smack“, „munching“ haben in der Sammlung keine Treffer."
+  },
+  {
+   "sound_id": "frucht_rollt",
+   "datei": "ton/sfx/frucht_rollt.wav",
+   "quelle": "vidiq:foley-wooden-wheel-steady-rolling-pass-2161 + vidiq:fun-hollow-block-knock-0166",
+   "dauer_s": 1.718,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.99,
+   "warum_passt_es": "Rollen: „wooden wheel steady rolling pass“, echtes Rollen auf Holz. Der Pegelbogen der Vorbeifahrt ist geebnet. Abgespielt mit 145 % am Anfang bis 85 % am Ende (im Mittel 15 % höher: die Frucht ist kleiner als ein Rad). So werden Tempo und Tonhöhe langsamer, der Pegel fällt um 14 dB, bei 1,5 s bleibt die Frucht liegen. An fünf Plankenfugen ein kleines hohles Holz-Tock („hollow block knock“, 9 bis 15 dB leiser), die Abstände werden größer. Nichts ist erzeugt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 3.7,
+   "hoerbar_bis_s": 1.559,
+   "mindestdauer_s": 1.5,
+   "originale": [
+    "foley-wooden-wheel-steady-rolling-pass-2161",
+    "fun-hollow-block-knock-0166"
+   ],
+   "hinweis": "Heikle Stelle F02. Bitte anhören: Es soll nach einer festen Frucht klingen, nicht nach einem Wagenrad."
+  },
+  {
+   "sound_id": "hand_auf_schulter",
+   "datei": "ton/sfx/hand_auf_schulter.wav",
+   "quelle": "vidiq:foley-cloth-rustle-12317",
+   "dauer_s": 0.485,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.22,
+   "warum_passt_es": "Der mittlere Teil von „cloth rustle“ (ab 0,33 s): dort liegt ein dumpfer Schlag im Stoff (Schwerpunkt 170 bis 390 Hz, 10 dB über dem Rascheln davor). Die Tiefen unter 200 Hz sind nur leicht angehoben (schwer), das Band 300 bis 3000 Hz um 5 dB, unter 60 Hz ist abgeschnitten: So bleibt mehr vom Stoff, auch auf dem Handy.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.6,
+   "hoerbar_bis_s": 0.473,
+   "mindestdauer_s": 0.4,
+   "originale": [
+    "foley-cloth-rustle-12317"
+   ]
+  },
+  {
+   "sound_id": "wind_mantel_flattert",
+   "datei": "ton/sfx/wind_mantel_flattert.wav",
+   "quelle": "vidiq:foley-tent-canvas-flapping-in-a-snowstorm-16530 + vidiq:nature-wind-gust-11971",
+   "dauer_s": 1.5,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.51,
+   "warum_passt_es": "Mantel: „tent canvas flapping in a snowstorm“, echtes Tuch, das im Wind schlägt. Genommen sind 0,84 s aus dem lauten Teil (0,50 bis 1,34 s), mit 55 % Tempo abgespielt: aus 14 Schlägen je Sekunde werden etwa 8, der Klang wird eine knappe Oktave tiefer (großer schwerer Mantel). Darunter Wind aus der Sammlung („wind gust“), 7 dB leiser. Nichts ist erzeugt.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 0.5,
+   "hoerbar_bis_s": 1.473,
+   "mindestdauer_s": 1.2,
+   "originale": [
+    "foley-tent-canvas-flapping-in-a-snowstorm-16530",
+    "nature-wind-gust-11971"
+   ],
+   "hinweis": "Dieselbe Aufnahme nutzen hut_flattert und flagge_flattert (andere Gruppen), dort andere Stellen und schneller abgespielt."
+  },
+  {
+   "sound_id": "schritte_sand_stopp",
+   "datei": "ton/sfx/schritte_sand_stopp.wav",
+   "quelle": "vidiq:foley-sand-footsteps-0605",
+   "dauer_s": 0.84,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.77,
+   "warum_passt_es": "„sand footsteps“: jeder Schritt hat einen dumpfen Tritt und danach helles Rieseln (bis 7 kHz), das ist Sand. Vier Schritte: Person 1 bei 0 und 0,36 s, Person 2 (10 % tiefer, leiser) bei 0,14 und 0,50 s. Danach Stille: Sie stehen.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 1.7,
+   "hoerbar_bis_s": 0.799,
+   "mindestdauer_s": 0.6,
+   "originale": [
+    "foley-sand-footsteps-0605"
+   ]
+  },
+  {
+   "sound_id": "zettel_ton",
+   "datei": "ton/sfx/zettel_ton.wav",
+   "quelle": "vidiq:ding-single-glockenspiel-chime-15074",
+   "dauer_s": 1.317,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.58,
+   "warum_passt_es": "„single glockenspiel chime“: ein einzelner reiner Ton bei 2975 Hz, ein Anschlag, klingt in 1,3 s gleichmäßig aus. Hell und klein wie eine Spieluhr. Die 0,1 s Stille am Anfang sind weg.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 2.0,
+   "hoerbar_bis_s": 1.253,
+   "mindestdauer_s": 1.0,
+   "originale": [
+    "ding-single-glockenspiel-chime-15074"
+   ],
+   "hinweis": "Die Variante „bruechig“ für I03 liegt als zettel_ton__bruechig.wav daneben.",
+   "varianten_dateien": {
+    "bruechig": "ton/sfx/zettel_ton__bruechig.wav"
+   }
+  },
+  {
+   "sound_id": "sog_gross_verschluckt",
+   "datei": "ton/sfx/sog_gross_verschluckt.wav",
+   "quelle": "vidiq:whoosh-reverse-suction-14672 + vidiq:boom-explosive-impact-01",
+   "dauer_s": 2.062,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -17.24,
+   "warum_passt_es": "„reverse suction“: helles Einsaugen, wird über 1,9 s lauter und bricht am Höhepunkt ab. Für „groß“ fehlt ihm der Bass (fast alles über 2 kHz). Darum liegt darunter „explosive impact“ rückwärts: ein tiefes Grollen, das anschwillt statt abklingt. Beide enden im selben Moment, in 12 ms. Danach nichts.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.0,
+   "hoerbar_bis_s": 2.06,
+   "mindestdauer_s": 2.0,
+   "originale": [
+    "boom-explosive-impact-01",
+    "whoosh-reverse-suction-14672"
+   ]
+  },
+  {
+   "sound_id": "ketten_einrasten",
+   "datei": "ton/sfx/ketten_einrasten.wav",
+   "quelle": "vidiq:click-lever-lock-slow-action-13454 + vidiq:foley-heavy-metal-rods-clanking-15807 + vidiq:foley-dull-metallic-thud-14246 + vidiq:foley-chains-rattle-11941",
+   "dauer_s": 0.74,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -29.79,
+   "warum_passt_es": "Handschellen hat die Sammlung nicht („handcuffs“, „shackles“: keine Treffer). Gebaut aus Eisen: zweimal Klack im Abstand von 0,27 s. Jeder Klack hat genau einen Einsatz: ein einzelner Klick eines Hebel-Schlosses („lever lock“), ein einzelner Schlag schwerer Eisenstangen mit Nachklang („heavy metal rods clanking“) und ein dumpfer Eisen-Körper („dull metallic thud“). Der zweite Klack ist 6 % tiefer. Danach ein sehr leises Nachklirren der Kette („chains rattle“, 18 dB leiser). Zusammen 0,74 s.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 1.6,
+   "hoerbar_bis_s": 0.693,
+   "mindestdauer_s": 0.6,
+   "originale": [
+    "click-lever-lock-slow-action-13454",
+    "foley-chains-rattle-11941",
+    "foley-dull-metallic-thud-14246",
+    "foley-heavy-metal-rods-clanking-15807"
+   ]
+  },
+  {
+   "sound_id": "marineford_platz",
+   "datei": "ton/sfx/marineford_platz.wav",
+   "quelle": "vidiq:nature-wind-under-bridge-0728 + vidiq:nature-ocean-waves-0711 + vidiq:reaction-crowd-murmur-7291 + vidiq:foley-tent-canvas-flapping-in-a-snowstorm-16530",
+   "dauer_s": 12.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -20.56,
+   "warum_passt_es": "Wind: „wind under bridge“, weiter hohler Wind, geglättet. Meer fern: „ocean waves“, nur unter 900 Hz, 7 dB unter dem Wind. Menge: „crowd murmur“, echtes Stimmen-Gemurmel ohne Wörter, gedämpft und 10 dB unter dem Wind, also eine große Menge, die fast still ist. Flaggen: echtes flatterndes Tuch („tent canvas flapping“), zwei Lagen mit 80 und 66 % Tempo (große Flaggen schlagen langsamer), links und rechts verteilt, 6 dB unter dem Wind. Nichts ist erzeugt. 12,0 s, Naht überblendet.",
+   "sicherheit": "mittel",
+   "kanaele": 2,
+   "beginn_ms": 0.0,
+   "hoerbar_bis_s": 12.0,
+   "mindestdauer_s": 12.0,
+   "originale": [
+    "foley-tent-canvas-flapping-in-a-snowstorm-16530",
+    "nature-ocean-waves-0711",
+    "nature-wind-under-bridge-0728",
+    "reaction-crowd-murmur-7291"
+   ],
+   "naht": {
+    "sprung_zu_typisch": 0.32,
+    "pegel_unterschied_db": 0.59,
+    "band_unterschied_db": 4.7,
+    "band_unterschied_ueblich_db": 2.4,
+    "band_unterschied_ueblich_95_db": 4.6,
+    "ohne_sprung": true
+   },
+   "hinweis": "Die Menge ist bewusst kaum zu hören. Soll sie ganz still sein, reicht es, sie hier wegzulassen. Gegenüber marineford_platz_eis (Gruppe 1) ist dieser Ton bei 2 bis 8 kHz heller: den Wechsel H02 zu H03 beim Mischen anhören."
+  },
+  {
+   "sound_id": "pfeifen_fall",
+   "datei": "ton/sfx/pfeifen_fall.wav",
+   "quelle": "erzeugt:werkzeug/sfx_erzeuge_gruppe3.py",
+   "dauer_s": 1.75,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -13.87,
+   "warum_passt_es": "Die Treffer der Sammlung passen nicht: „descending whistle whoosh 16290“ steigt in der Messung erst (1955 → 2405 Hz) und bleibt dann auf 1300 Hz stehen. „fluttering whistle drop“ und „wobbly falling whistle“ fallen zwar, sind aber Trickfilm-Töne (Familie fun, flattern und wackeln). Erzeugt: Pfeifton fällt stetig von 1900 auf 520 Hz, wird 12 dB lauter (kommt näher). Dazu deutlich Fahrtwind (Rauschen, das mit dem Ton fällt) und ein tiefes Grollen, das anwächst: das große Schiff.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 2.0,
+   "hoerbar_bis_s": 1.742,
+   "mindestdauer_s": 1.5,
+   "originale": [],
+   "hinweis": "Bitte anhören: Klingt der Pfeifton zu rein, den Faktor vor „pfeif“ im Skript senken."
+  },
+  {
+   "sound_id": "ketten_atem_stockend",
+   "datei": "ton/sfx/ketten_atem_stockend.wav",
+   "quelle": "vidiq:reaction-quick-breaths-one-repetition-3468 + vidiq:reaction-held-breath-release-0298 + vidiq:foley-chains-rattle-11941 + vidiq:boom-cannon-fire-13977",
+   "dauer_s": 2.3,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -18.35,
+   "warum_passt_es": "Atem: aus echten Atem-Aufnahmen gebaut, nichts künstlich. Zwei kurze Atemzüge mit Pause dazwischen („quick breaths“, bei 0 und 0,8 s), dann ein gepresstes Ausatmen („held breath release“, ab 1,3 s). Alle drei sind Rauschen ohne Stimmton, darum weder Mann noch Frau zu erkennen. Ketten: „chains rattle“, 12 und 15 dB leiser. Schlacht wie durch Watte: „cannon fire“ nur unter 180 Hz, 15 dB leiser.",
+   "sicherheit": "niedrig",
+   "kanaele": 1,
+   "beginn_ms": 1.9,
+   "hoerbar_bis_s": 2.166,
+   "mindestdauer_s": 2.0,
+   "originale": [
+    "boom-cannon-fire-13977",
+    "foley-chains-rattle-11941",
+    "reaction-held-breath-release-0298",
+    "reaction-quick-breaths-one-repetition-3468"
+   ],
+   "hinweis": "Bitte abhören. „shaky breathing male“, „sobbing breath“, „shaky breath“ haben keine Treffer. „heavy breathing 15263“ ist ein langer Atemzug mit Stimme (150 Hz), nicht stockend. Ob die drei Atem-Stücke zusammen nach einem weinenden jungen Mann klingen, kann ich nicht hören."
+  },
+  {
+   "sound_id": "ruinen_glut_schlacht",
+   "datei": "ton/sfx/ruinen_glut_schlacht.wav",
+   "quelle": "vidiq:nature-smoldering-embers-ambience-foreground-13505 + vidiq:nature-fire-crackling-7320 + vidiq:nature-desert-wind-0725 + vidiq:reaction-stadium-crowd-ambience-7288 + vidiq:reaction-angry-crowd-12514 + vidiq:foley-swords-clashing-12172 + vidiq:boom-cannon-fire-13977 + vidiq:boom-cannon-fire-13978 + erzeugt:werkzeug/sfx_erzeuge_gruppe3.py (Asche)",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -16.86,
+   "warum_passt_es": "Glut: „smoldering embers ambience“ ist in der Messung ein gleichmäßiges Schwelen ohne Knackser. Die Knackser kommen aus „fire crackling“ (einzelne kurze Spitzen). Dazu gedämpfter Wind und feine Asche (erzeugt). Dieses Bett ist unverändert und passt im Klang zu ruinen_glut. Darunter die ferne Schlacht, jetzt messbar zu hören: ein Getöse aus einer großen Menge („stadium crowd ambience“, 20 % langsamer, nur 250 bis 900 Hz, 11,5 dB unter dem Bett), zweimal zornige Rufe einer Menge ohne Wörter („angry crowd“, gedämpft, mit Hall, bei 2,2 und 5,9 s), fünf Klingen mit Hall und zwei dumpfe Kanonen (unter 260 Hz). Gemessen gegen das Bett allein: Bei den Rufen steigt das Band 300 bis 1200 Hz um 3 bis 5 dB, bei den Klingen das Band 1,5 bis 4,5 kHz um 3 bis 9 dB, bei den Kanonen das Band 40 bis 200 Hz um 4 bis 5 dB. Die ganze Schlacht liegt 6 dB unter dem Bett. Kein Jubelruf mehr, keine Schmerzschreie. 8,0 s, Naht überblendet.",
+   "sicherheit": "mittel",
+   "kanaele": 2,
+   "beginn_ms": 0.0,
+   "hoerbar_bis_s": 8.0,
+   "mindestdauer_s": 8.0,
+   "originale": [
+    "boom-cannon-fire-13977",
+    "boom-cannon-fire-13978",
+    "foley-swords-clashing-12172",
+    "nature-desert-wind-0725",
+    "nature-fire-crackling-7320",
+    "nature-smoldering-embers-ambience-foreground-13505",
+    "reaction-angry-crowd-12514",
+    "reaction-stadium-crowd-ambience-7288"
+   ],
+   "naht": {
+    "sprung_zu_typisch": 0.21,
+    "pegel_unterschied_db": 0.3,
+    "band_unterschied_db": 4.5,
+    "band_unterschied_ueblich_db": 2.8,
+    "band_unterschied_ueblich_95_db": 5.1,
+    "ohne_sprung": true
+   },
+   "hinweis": "Eigener Bau, weil ruinen_glut und schlacht_fern von anderen Gruppen kommen. Die Schlacht nutzt dieselben Aufnahmen wie schlacht_fern (Menge, Klingen, Kanonen), nur statt des Jubelrufs eine zornige Menge. Ist die Schlacht zu laut oder zu leise: im Skript GETOESE_UNTER_BETT_DB ändern."
+  },
+  {
+   "sound_id": "wind_asche_still",
+   "datei": "ton/sfx/wind_asche_still.wav",
+   "quelle": "vidiq:nature-canyon-rim-low-breeze-2542 + erzeugt:werkzeug/sfx_erzeuge_gruppe3.py (Asche)",
+   "dauer_s": 8.0,
+   "schleife": true,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -15.62,
+   "warum_passt_es": "„canyon rim low breeze“: schwacher, gleichmäßiger Wind an einem leeren Ort, keine Ereignisse (Kurtosis 3, keine Spitzen). Über 1,4 kHz abgesenkt und geglättet: weich und leer. Darin feine Asche: 2 bis 3 winzige helle Tupfer je Sekunde, Spitze 6 dB unter dem mittleren Wind-Pegel. Keine Glut, keine Schlacht, nie ganz still. 8,0 s, Naht überblendet.",
+   "sicherheit": "mittel",
+   "kanaele": 2,
+   "beginn_ms": 0.0,
+   "hoerbar_bis_s": 8.0,
+   "mindestdauer_s": 8.0,
+   "originale": [
+    "nature-canyon-rim-low-breeze-2542"
+   ],
+   "naht": {
+    "sprung_zu_typisch": 0.22,
+    "pegel_unterschied_db": 0.07,
+    "band_unterschied_db": 2.0,
+    "band_unterschied_ueblich_db": 2.1,
+    "band_unterschied_ueblich_95_db": 4.5,
+    "ohne_sprung": true
+   },
+   "hinweis": "Die Datei ist wie alle auf −3 dBFS gesetzt. Leise wird sie erst durch den Plan-Pegel −32 dB."
+  },
+  {
+   "sound_id": "stoff_sinkt_weich",
+   "datei": "ton/sfx/stoff_sinkt_weich.wav",
+   "quelle": "vidiq:foley-fabric-slide-7539",
+   "dauer_s": 1.01,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -21.24,
+   "warum_passt_es": "„fabric slide“: Stoff gleitet, weiches Rauschen ohne Anschlag (schwillt in 0,15 s an und ab). Einmal wie es ist (die Hand rutscht), danach noch einmal langsamer, tiefer und leiser (der Stoff sinkt). Kein Aufprall: keine Spitze in der Hüllkurve.",
+   "sicherheit": "mittel",
+   "kanaele": 1,
+   "beginn_ms": 6.8,
+   "hoerbar_bis_s": 0.877,
+   "mindestdauer_s": 0.8,
+   "originale": [
+    "foley-fabric-slide-7539"
+   ]
+  },
+  {
+   "sound_id": "windhauch_blaetter",
+   "datei": "ton/sfx/windhauch_blaetter.wav",
+   "quelle": "vidiq:nature-leaf-rustle-11966 + vidiq:nature-canyon-rim-low-breeze-2542",
+   "dauer_s": 1.6,
+   "schleife": false,
+   "spitze_dbfs": -3.0,
+   "rms_dbfs": -19.46,
+   "warum_passt_es": "„leaf rustle“: helles, breites Rascheln (2 bis 8 kHz) ohne Ton. Mit der Hüllkurve eines Hauchs: schwillt in 0,4 s an und verweht. Darunter leiser, tiefer Wind („low breeze“), 8 dB leiser.",
+   "sicherheit": "hoch",
+   "kanaele": 1,
+   "beginn_ms": 3.7,
+   "hoerbar_bis_s": 1.565,
+   "mindestdauer_s": 1.2,
+   "originale": [
+    "nature-canyon-rim-low-breeze-2542",
+    "nature-leaf-rustle-11966"
+   ]
+  }
+ ]
+}

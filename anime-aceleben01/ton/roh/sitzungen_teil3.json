@@ -1,0 +1,181 @@
+{
+ "flow_id": "4OgDccMVH9iRzPToxN7I",
+ "aufnahmen": [
+  {
+   "id": "20-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "rq6s1PzOlhobKKP1134o",
+   "skript_text": "[angry] Du jagst Teach über das halbe Meer. [happy] In der Wüste von Alabasta triffst du nach drei Jahren deinen kleinen Bruder wieder. [warmly] Ruffy hat jetzt seine eigene Crew.",
+   "sende_text": "[angry] Du jagst /tiːtʃ/ über das halbe Meer. [happy] In der Wüste von Alabasta triffst du nach drei Jahren deinen kleinen Bruder wieder. [warmly] Ruffy hat jetzt seine eigene Crew."
+  },
+  {
+   "id": "21-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "VetViJkMuBLhvglu5fNn",
+   "skript_text": "[serious] Du verbeugst dich vor ihnen und bittest sie, auf ihn aufzupassen. [curious] Dann gibst du ihm einen kleinen weißen Zettel. [pause] [whispers] Merk dir den Zettel.",
+   "sende_text": "[serious] Du verbeugst dich vor ihnen und bittest sie, auf ihn aufzupassen. [curious] Dann gibst du ihm einen kleinen weißen Zettel. [pause] [whispers] Merk dir den Zettel."
+  },
+  {
+   "id": "21-R94",
+   "sprecher": "Ace erwachsen",
+   "voice_id": "FFxOzjvwsscARJlhbn9n",
+   "voice_name": "Philipp - Cinematic German Narrator",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "wSdGgt1Gx0MvqmBnVfVy",
+   "skript_text": "[warmly] Dieser Zettel führt uns wieder zusammen.",
+   "sende_text": "[warmly] Dieser Zettel führt uns wieder zusammen."
+  },
+  {
+   "id": "22-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "uAcxAzEIfMrVFI4vgoRP",
+   "skript_text": "[serious] Auf der Insel Banaro findest du Teach. [nervous] Er nennt sich jetzt Blackbeard und beherrscht die Finsternis. [cautiously] Er will, dass du dich ihm anschließt. [serious] Du sagst Nein. [dramatically] Dein Feuer steht wie eine Sonne am Himmel, seine Finsternis schluckt alles. [sad] Du verlierst.",
+   "sende_text": "[serious] Auf der Insel Banaro findest du /tiːtʃ/. [nervous] Er nennt sich jetzt Blackbeard und beherrscht die Finsternis. [cautiously] Er will, dass du dich ihm anschließt. [serious] Du sagst Nein. [dramatically] Dein Feuer steht wie eine Sonne am Himmel, seine Finsternis schluckt alles. [sad] Du verlierst."
+  },
+  {
+   "id": "23-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "2L0leIZ7nUw35V38IYHo",
+   "skript_text": "[serious] Blackbeard liefert dich an die Marine aus. [sad] Du sitzt angekettet im tiefsten Stockwerk des Gefängnisses Impel Down. [surprised] Neben dir sitzt Jinbe, dein alter Gegner. [serious] Garp besucht dich, und du sagst ihm nur einen Satz.",
+   "sende_text": "[serious] Blackbeard liefert dich an die Marine aus. [sad] Du sitzt angekettet im tiefsten Stockwerk des Gefängnisses Impel /daʊ̯n/. [surprised] Neben dir sitzt /ˈdʒɪnbe/, dein alter Gegner. [serious] Garp besucht dich, und du sagst ihm nur einen Satz."
+  },
+  {
+   "id": "23-R106",
+   "sprecher": "Ace erwachsen",
+   "voice_id": "FFxOzjvwsscARJlhbn9n",
+   "voice_name": "Philipp - Cinematic German Narrator",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "RzHEUHUJCP1lf8DLjlEy",
+   "skript_text": "[serious] Mein Vater ist Whitebeard. Nur er.",
+   "sende_text": "[serious] Mein Vater ist Whitebeard. Nur er."
+  },
+  {
+   "id": "24-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "ev2UjOktRxpF3FvwvNIl",
+   "skript_text": "[nervous] Die Marine bringt dich nach Marineford, auf ein Gerüst hoch über dem Platz. [shocked] Dort verrät ihr Chef der ganzen Welt, wessen Sohn du bist. [softly] Den Namen deiner Mutter trägst du, weil du den deines Vaters nie wolltest.",
+   "sende_text": "[nervous] Die Marine bringt dich nach Marineford, auf ein Gerüst hoch über dem Platz. [shocked] Dort verrät ihr Chef der ganzen Welt, wessen Sohn du bist. [softly] Den Namen deiner Mutter trägst du, weil du den deines Vaters nie wolltest."
+  },
+  {
+   "id": "25-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "oHmca5M7vubKYh13620G",
+   "skript_text": "[excited] Dann taucht Whitebeard mit seiner ganzen Flotte aus dem Meer auf. [surprised] Und vom Himmel fällt ein Kriegsschiff, mit Ruffy an Bord. [angry] Du schreist sie an, sie sollen verschwinden.",
+   "sende_text": "[excited] Dann taucht Whitebeard mit seiner ganzen Flotte aus dem Meer auf. [surprised] Und vom Himmel fällt ein Kriegsschiff, mit Ruffy an Bord. [angry] Du schreist sie an, sie sollen verschwinden."
+  },
+  {
+   "id": "25-R113",
+   "sprecher": "Ruffy 17",
+   "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+   "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "tpgtvVY2s4LMHc0NUbWk",
+   "skript_text": "[shouting] Ich bin dein Bruder!",
+   "sende_text": "[shouting] Ich bin dein Bruder!"
+  },
+  {
+   "id": "26-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "DGcwScm8zKpvnBroKYEP",
+   "skript_text": "[sad] Tausende kämpfen und fallen, nur für dich. [sad] Du weinst. [softly] Zum ersten Mal willst du leben.",
+   "sende_text": "[sad] Tausende kämpfen und fallen, nur für dich. [sad] Du weinst. [softly] Zum ersten Mal willst du leben."
+  },
+  {
+   "id": "27-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "CmHzVlOw0nnsLqLzjaU8",
+   "skript_text": "[excited] Ruffy erreicht das Gerüst und öffnet deine Ketten. [happy] Ihr rennt Seite an Seite, Feuer und Gummi. [breathless] Die Schiffe sind schon nah. [nervous] Da ruft Admiral Akainu dir etwas hinterher. [pause] [serious] Du bleibst stehen.",
+   "sende_text": "[excited] Ruffy erreicht das Gerüst und öffnet deine Ketten. [happy] Ihr rennt Seite an Seite, Feuer und Gummi. [breathless] Die Schiffe sind schon nah. [nervous] Da ruft Admiral Akainu dir etwas hinterher. [pause] [serious] Du bleibst stehen."
+  },
+  {
+   "id": "27-R121",
+   "sprecher": "Akainu",
+   "voice_id": "ndyktyz9kUWVz5ifOP2H",
+   "voice_name": "Christoph - Cold German precision",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "VYTBz8YXH81uqctVUlUS",
+   "skript_text": "[sarcastic] Whitebeard ist nur ein Versager aus einer alten Zeit!",
+   "sende_text": "[sarcastic] Whitebeard ist nur ein Versager aus einer alten Zeit!"
+  },
+  {
+   "id": "28-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "9OoRQkR67UmOLiieuylK",
+   "skript_text": "[nervous] Ruffy sinkt vor Erschöpfung auf die Knie und sucht deinen Zettel am Boden. [shocked] Akainu holt aus, auf ihn. [serious] Du stellst dich dazwischen. [sad] Dein Versprechen kannst du nicht halten.",
+   "sende_text": "[nervous] Ruffy sinkt vor Erschöpfung auf die Knie und sucht deinen Zettel am Boden. [shocked] Akainu holt aus, auf ihn. [serious] Du stellst dich dazwischen. [sad] Dein Versprechen kannst du nicht halten."
+  },
+  {
+   "id": "29-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "dTqyHgt5yApZdngwDU2Z",
+   "skript_text": "[softly] Du fällst Ruffy in die Arme, und der Zettel verbrennt zu Asche. [warmly] Und endlich kennst du die Antwort auf deine Frage. [pause] [sad] Du stirbst mit einem Lächeln.",
+   "sende_text": "[softly] Du fällst Ruffy in die Arme, und der Zettel verbrennt zu Asche. [warmly] Und endlich kennst du die Antwort auf deine Frage. [pause] [sad] Du stirbst mit einem Lächeln."
+  },
+  {
+   "id": "29-R129",
+   "sprecher": "Ace erwachsen",
+   "voice_id": "FFxOzjvwsscARJlhbn9n",
+   "voice_name": "Philipp - Cinematic German Narrator",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "NWLoNwPFlsaopgu69ERk",
+   "skript_text": "[softly] [warmly] Danke, dass ihr mich geliebt habt.",
+   "sende_text": "[softly] [warmly] Danke, dass ihr mich geliebt habt."
+  },
+  {
+   "id": "30-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "dXaBBD1VNqGjuXrdCOSy",
+   "skript_text": "[curious] Zwei Jahre später isst ein Mann deine Feuerfrucht: [surprised] Sabo, er lebt. [warmly] Ob du es wert bist zu leben, entscheidet nicht dein Blut, sondern wer dich liebt. [curious] Und angefangen hat das alles mit einem Jungen, der jedem Fremden dieselbe Frage stellte.",
+   "sende_text": "[curious] Zwei Jahre später isst ein Mann deine Feuerfrucht: [surprised] Sabo, er lebt. [warmly] Ob du es wert bist zu leben, entscheidet nicht dein Blut, sondern wer dich liebt. [curious] Und angefangen hat das alles mit einem Jungen, der jedem Fremden dieselbe Frage stellte."
+  }
+ ]
+}

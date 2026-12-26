@@ -1,0 +1,131 @@
+{
+ "id": "19-E",
+ "session_id": "5DEqGqBLNFjff1quqrlH",
+ "generation_id": "zCbPgAQJbwXKJfbcxpKH",
+ "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+ "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+ "model_id": "eleven_v4",
+ "duration_secs": 8.48,
+ "words": [
+  {
+   "text": "[excited]",
+   "start": 0,
+   "end": 0.114
+  },
+  {
+   "text": "Du",
+   "start": 0.137,
+   "end": 0.16
+  },
+  {
+   "text": "springst",
+   "start": 0.24,
+   "end": 0.56
+  },
+  {
+   "text": "in",
+   "start": 0.6,
+   "end": 0.64
+  },
+  {
+   "text": "ein",
+   "start": 0.72,
+   "end": 0.88
+  },
+  {
+   "text": "kleines",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "text": "Boot,",
+   "start": 1.36,
+   "end": 1.76
+  },
+  {
+   "text": "das",
+   "start": 1.84,
+   "end": 2
+  },
+  {
+   "text": "dein",
+   "start": 2.04,
+   "end": 2.24
+  },
+  {
+   "text": "Feuer",
+   "start": 2.32,
+   "end": 2.64
+  },
+  {
+   "text": "antreibt.",
+   "start": 2.72,
+   "end": 3.52
+  },
+  {
+   "text": "[softly]",
+   "start": 3.76,
+   "end": 3.867
+  },
+  {
+   "text": "Du",
+   "start": 3.893,
+   "end": 3.92
+  },
+  {
+   "text": "fährst",
+   "start": 4,
+   "end": 4.24
+  },
+  {
+   "text": "allein",
+   "start": 4.32,
+   "end": 4.64
+  },
+  {
+   "text": "los.",
+   "start": 4.72,
+   "end": 5.28
+  },
+  {
+   "text": "[dramatically]",
+   "start": 5.52,
+   "end": 5.627
+  },
+  {
+   "text": "Es",
+   "start": 5.653,
+   "end": 5.68
+  },
+  {
+   "text": "ist",
+   "start": 5.8,
+   "end": 5.92
+  },
+  {
+   "text": "die",
+   "start": 6,
+   "end": 6.08
+  },
+  {
+   "text": "Entscheidung,",
+   "start": 6.2,
+   "end": 6.96
+  },
+  {
+   "text": "die",
+   "start": 7.04,
+   "end": 7.12
+  },
+  {
+   "text": "alles",
+   "start": 7.2,
+   "end": 7.52
+  },
+  {
+   "text": "zerstört.",
+   "start": 7.64,
+   "end": 8.56
+  }
+ ]
+}

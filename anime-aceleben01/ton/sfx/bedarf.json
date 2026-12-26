@@ -1,0 +1,5707 @@
+{
+ "film": "aceleben01",
+ "quelle": "ton/tonplan.json und tonliste.md (Abschnitte b und d). Gebaut mit werkzeug/baue_tonplan.py.",
+ "hinweise": [
+  "Jeder sound_id steht genau einmal hier. Die Datei ist die Einkaufsliste für die Geräusche.",
+  "dauer_s: so lang muss der Ton mindestens sein. Bei Schleifen ist es die Länge eines Durchgangs (mindestens 8 s, sonst der längste Einsatz laut zeiten.json).",
+  "art: die häufigste Art des Tons im Plan. weitere_arten nennt die übrigen.",
+  "kennung: die Kennungen W01 bis W53 aus Abschnitt d der Tonliste, die in den Bemerkungen stehen.",
+  "Nie etwas nur ungefähr Passendes nehmen (Heft 03, 10.1)."
+ ],
+ "zeiten": {
+  "geschaetzt": false,
+  "echt_bis_satz": 133,
+  "dauer_s": 431.185
+ },
+ "toene": [
+  {
+   "sound_id": "gasse_abend",
+   "art": "atmo",
+   "beschreibung_de": "Raumton einer alten Gasse am Abend, draußen. Ferne Stimmen ohne Wörter, Wind zwischen den Häusern, Wäsche flattert, Holz knarrt. Weit und ruhig, kein Verkehr, keine Musik. Schleife ohne hörbare Naht.",
+   "suche_en": [
+    "old town alley ambience",
+    "village street distant chatter",
+    "medieval street evening"
+   ],
+   "dauer_s": 16.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A01",
+    "I07"
+   ],
+   "kennung": [
+    "W01"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 14.28
+  },
+  {
+   "sound_id": "laterne_quietscht",
+   "art": "uebergang",
+   "beschreibung_de": "Eine Laterne oder Öllampe aus Metall quietscht einmal beim Pendeln. Nah, trocken, kurz.",
+   "suche_en": [
+    "lantern squeak swinging",
+    "metal hinge creak",
+    "oil lamp swing squeak"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A01",
+    "B05"
+   ],
+   "kennung": [
+    "W36"
+   ],
+   "varianten": [],
+   "weitere_arten": [
+    "ereignis"
+   ],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "stoff_rohr_verrutscht",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff raschelt kurz, ein Eisenrohr verrutscht auf der Schulter. Nah, leise.",
+   "suche_en": [
+    "cloth rustle short",
+    "metal pipe handling",
+    "clothing movement foley"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "stiefel_scharren_leder",
+   "art": "ereignis",
+   "beschreibung_de": "Stiefel scharren auf Pflaster, Leder knarrt. Drei Männer drehen sich. Nah, leise.",
+   "suche_en": [
+    "boots scuff on stone",
+    "leather creak movement",
+    "footsteps shuffle cobblestone"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A01",
+    "I07"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "maenner_lachen_rau",
+   "art": "figur",
+   "beschreibung_de": "Drei Männer lachen rau, ohne Wörter. Draußen, nah, etwa 2 s.",
+   "suche_en": [
+    "men laughing rough",
+    "group male laugh",
+    "three men laugh"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "krug_schwappt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Krug wird gehoben, Flüssigkeit schwappt. Nah, kurz.",
+   "suche_en": [
+    "liquid slosh in mug",
+    "tankard slosh",
+    "jug liquid slosh"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "leder_stoff_knarren",
+   "art": "ereignis",
+   "beschreibung_de": "Leder und Stoff knarren, ein Mann beugt sich herunter. Nah, leise.",
+   "suche_en": [
+    "leather creak",
+    "leather jacket movement",
+    "clothing creak foley"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "rohr_schwung",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Eisenrohr schwingt durch die Luft. Kurzes, tiefes Sausen, kein Treffer.",
+   "suche_en": [
+    "pipe swing whoosh",
+    "heavy swing whoosh",
+    "metal bar swoosh"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "treffer_dumpf_staub",
+   "art": "ereignis",
+   "beschreibung_de": "Dumpfer Treffer, dazu ein Staub-Puff. Kein Knochen-Ton, kein Schrei.",
+   "suche_en": [
+    "dull punch impact",
+    "body hit thud",
+    "dust puff impact"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "poltern_kisten_katze",
+   "art": "ereignis",
+   "beschreibung_de": "Poltern: Körper fallen in Holzkisten, Holz kracht, ein Krug fällt zu Boden, eine Katze faucht kurz. Etwa 1,2 s.",
+   "suche_en": [
+    "wooden crates crash",
+    "body fall into boxes",
+    "cat hiss short"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A01"
+   ],
+   "kennung": [
+    "W38"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "wirbel_staub",
+   "art": "uebergang",
+   "beschreibung_de": "Wirbel-Ton mit Staub: trockenes, drehendes Rauschen, etwa 0,9 s. Für den Szenenwechsel.",
+   "suche_en": [
+    "dust swirl whoosh",
+    "dry vortex whoosh",
+    "sand dust whoosh short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A02"
+   ],
+   "kennung": [
+    "W52"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "klippe_abend",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an einer Klippe am Abend. Brandung tief unten, gleichmäßiger Wind, einzelne Möwen fern. Offen und weit.",
+   "suche_en": [
+    "ocean cliff waves ambience",
+    "coastal wind distant seagulls",
+    "sea shore evening"
+   ],
+   "dauer_s": 12.0,
+   "schleife": true,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "A02",
+    "B02",
+    "C05"
+   ],
+   "kennung": [
+    "W02"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 11.96
+  },
+  {
+   "sound_id": "faust_ballen",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Faust ballt sich: Stoff und Haut knirschen kurz. Sehr nah, leise.",
+   "suche_en": [
+    "fist clench",
+    "leather glove squeeze",
+    "skin cloth creak"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A02",
+    "C05"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "roger_ton",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: tiefer, weicher Schwellton, schwillt an und ab (1,5 s). Für einen Schatten in den Wolken.",
+   "suche_en": [
+    "low drone swell soft",
+    "deep pad rise",
+    "sub swell mysterious"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A02",
+    "C06"
+   ],
+   "kennung": [
+    "W31"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "roger_ton_verweht",
+   "art": "ereignis",
+   "beschreibung_de": "Der tiefe Schwellton verweht in einem Windstoß. Kein Todes-Geräusch.",
+   "suche_en": [
+    "wind gust fade",
+    "airy whoosh dissolve",
+    "drone fade wind"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schiffshorn_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Schiffshorn, fern und tief, über dem Meer.",
+   "suche_en": [
+    "distant ship horn",
+    "fog horn far",
+    "ship horn low"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "suchlicht_surren",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton für ein schwenkendes Suchlicht: leises, gleitendes Surren. In echt stumm.",
+   "suche_en": [
+    "soft electric hum sweep",
+    "searchlight hum",
+    "low whir pan"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wisch_welle",
+   "art": "uebergang",
+   "beschreibung_de": "Eine Welle rollt vorn durchs Bild, Gischt zischt aus. Nah, etwa 0,9 s.",
+   "suche_en": [
+    "wave wash pass",
+    "water whoosh transition",
+    "ocean wave swoosh short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "A03",
+    "D01",
+    "G01"
+   ],
+   "kennung": [
+    "W50"
+   ],
+   "varianten": [
+    "tiefer_rauer"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "zimmer_am_meer",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in einem Zimmer am Meer, das Fenster ist offen. Sanfte Wellen am Strand, leichter Wind, ein Vorhang bewegt sich. Innen, leicht gedämpft.",
+   "suche_en": [
+    "room by the sea",
+    "gentle waves open window",
+    "beach house interior ambience"
+   ],
+   "dauer_s": 14.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 12.83
+  },
+  {
+   "sound_id": "strich_kratzen",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Strich wird in Holz oder in eine Wand gekratzt. Kurz, trocken, nah.",
+   "suche_en": [
+    "scratch mark on wood",
+    "knife carve wood short",
+    "chalk single stroke"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A03",
+    "E01"
+   ],
+   "kennung": [
+    "W34"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "welle_strand_vorhang",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Welle läuft am Strand aus, ein Vorhang weht auf. Sehr leise, von innen gehört.",
+   "suche_en": [
+    "gentle wave on beach",
+    "curtain blowing breeze",
+    "soft wave wash"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "stoff_rascheln",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff, Tuch oder Decke raschelt kurz. Nah, leise, etwa 0,5 s.",
+   "suche_en": [
+    "cloth rustle",
+    "clothing movement foley",
+    "fabric rustle short"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 4,
+   "szenen": [
+    "A03",
+    "B02",
+    "E01",
+    "E02"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "baby_gluckst",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Baby gluckst leise. Zufrieden, kein Schreien. Nah.",
+   "suche_en": [
+    "baby coo",
+    "baby cooing soft",
+    "infant happy sound"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "stoff_tupfer",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Hand sinkt auf eine Decke: ein weicher Stoff-Tupfer. Sehr leise.",
+   "suche_en": [
+    "soft cloth pat",
+    "hand on blanket",
+    "soft fabric thud"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A03"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "blueten_ton",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: ein einzelner heller, weicher Ton, wie Kalimba oder Glockenspiel. Für die fallende rote Blüte.",
+   "suche_en": [
+    "kalimba single note",
+    "soft chime gentle",
+    "glockenspiel single note"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "A03",
+    "H02"
+   ],
+   "kennung": [
+    "W33"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "tuch_baby_laut",
+   "art": "ereignis",
+   "beschreibung_de": "Tuch raschelt, dazu ein kurzer Baby-Laut. Nah, leise.",
+   "suche_en": [
+    "baby short sound",
+    "cloth rustle soft",
+    "baby coo short"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "A03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wisch_schub",
+   "art": "uebergang",
+   "beschreibung_de": "Kurzer Luft-Wisch für einen Bild-Schub. Trocken, ohne langen Ausklang. Je Einsatz in Tonhöhe oder Richtung verändert (hoch, runter, links, rechts).",
+   "suche_en": [
+    "short whoosh swish",
+    "fast air swoosh",
+    "swoosh transition short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 6,
+   "szenen": [
+    "B01",
+    "C01",
+    "C06",
+    "D04",
+    "F04",
+    "H02"
+   ],
+   "kennung": [
+    "W43"
+   ],
+   "varianten": [
+    "hoch",
+    "links",
+    "rechts",
+    "runter"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "huette_berg",
+   "art": "atmo",
+   "beschreibung_de": "Raumton vor einer Hütte am Berg, draußen am Tag. Ein Lagerfeuer knistert, Waldvögel, Wind in den Bäumen, eine Wäscheleine. Mittlere Nähe zum Feuer.",
+   "suche_en": [
+    "campfire forest ambience",
+    "mountain camp birds fire",
+    "bonfire outdoor daytime"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B01",
+    "B04"
+   ],
+   "kennung": [
+    "W03"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 6.11
+  },
+  {
+   "sound_id": "schritte_schwer_erde",
+   "art": "ereignis",
+   "beschreibung_de": "Schwere Schritte eines großen Mannes auf einem Erdpfad, drei Schritte. Draußen.",
+   "suche_en": [
+    "heavy footsteps dirt",
+    "boots on dirt path",
+    "slow heavy steps"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B01"
+   ],
+   "kennung": [
+    "W27"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "raeuber_schrecken",
+   "art": "figur",
+   "beschreibung_de": "Mehrere raue Stimmen schrecken durcheinander auf, ohne verständliche Wörter. Draußen, etwa 1 s.",
+   "suche_en": [
+    "crowd startled gasp",
+    "men surprised shout",
+    "group gasp short"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wald_berg",
+   "art": "atmo",
+   "beschreibung_de": "Raumton im Bergwald am Tag. Laub raschelt, Insekten, Vögel, ferne Affen. Dicht und lebendig.",
+   "suche_en": [
+    "jungle ambience birds insects",
+    "forest daytime ambience",
+    "distant monkeys jungle"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "B01",
+    "B04"
+   ],
+   "kennung": [
+    "W04"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 3.41
+  },
+  {
+   "sound_id": "kinderschritte_laub",
+   "art": "ereignis",
+   "beschreibung_de": "Schnelle Kinderschritte durch Laub. Leichte Füße, Waldboden. Auch für zwei Kinder.",
+   "suche_en": [
+    "child running leaves",
+    "small footsteps forest",
+    "running through leaves"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "B01",
+    "B04"
+   ],
+   "kennung": [
+    "W26"
+   ],
+   "varianten": [
+    "zwei_paar"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "kraehen_auffliegen",
+   "art": "ereignis",
+   "beschreibung_de": "Krähen fliegen auf: Flügelschlagen und Krächzen. Mittlere Entfernung.",
+   "suche_en": [
+    "crows taking off",
+    "crow caw wings flapping",
+    "birds flock fly away"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B01",
+    "C02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wisch_iris",
+   "art": "uebergang",
+   "beschreibung_de": "Weicher Ton, der sich nach innen zusammenzieht. Für die Iris-Blende, etwa 0,9 s.",
+   "suche_en": [
+    "soft closing whoosh",
+    "swoosh inward short",
+    "soft reverse swoosh"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B02",
+    "E03"
+   ],
+   "kennung": [
+    "W48"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "kopf_taetscheln",
+   "art": "ereignis",
+   "beschreibung_de": "Eine große Hand tätschelt weich einen Kopf mit Haaren. Freundlich, kein Schlag.",
+   "suche_en": [
+    "head pat soft",
+    "soft pat hair",
+    "gentle hand pat"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "windboe_brandung",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Windbö, die Brandung schlägt einmal lauter an die Klippe. Etwa 1,5 s.",
+   "suche_en": [
+    "wind gust coast",
+    "single wave crash cliff",
+    "gust of wind short"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B02",
+    "C05"
+   ],
+   "kennung": [
+    "W40"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "moewe_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Eine einzelne Möwe ruft fern.",
+   "suche_en": [
+    "seagull call distant",
+    "single seagull cry",
+    "gull far away"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wisch_reissschwenk",
+   "art": "uebergang",
+   "beschreibung_de": "Schneller Wisch quer durchs Bild, sehr kurz (0,5 s). Für den Reißschwenk.",
+   "suche_en": [
+    "whip pan whoosh",
+    "fast swish short",
+    "quick swoosh pass"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "B03",
+    "F01",
+    "H04"
+   ],
+   "kennung": [
+    "W44"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wald_baumhaus",
+   "art": "atmo",
+   "beschreibung_de": "Raumton im Wald an einem Baumhaus. Blätter, Krähen fern, eine Strickleiter aus Seil und Holz knarrt. Wie wald_berg, nur ruhiger, dazu das Seil-Knarren.",
+   "suche_en": [
+    "forest ambience distant crows",
+    "rope creak wood",
+    "treehouse forest ambience"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B03"
+   ],
+   "kennung": [
+    "W04"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 7.2
+  },
+  {
+   "sound_id": "ast_knarrt_blaetter",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Ast knarrt unter Gewicht, Blätter rascheln. Nah.",
+   "suche_en": [
+    "tree branch creak",
+    "leaves rustle branch",
+    "wood creak tree"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "kinderschritte_muenzen",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Paar schnelle Kinderschritte, dazu klimpern Münzen in den Taschen.",
+   "suche_en": [
+    "coins jingle pocket running",
+    "kids running footsteps",
+    "coins jingling steps"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B03"
+   ],
+   "kennung": [
+    "W26"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "muenzen_holz",
+   "art": "ereignis",
+   "beschreibung_de": "Münzen klimpern in den Händen und fallen in hohles Holz.",
+   "suche_en": [
+    "coins drop on wood",
+    "coins clinking pile",
+    "coins falling wooden box"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "kiste_deckel_zu",
+   "art": "ereignis",
+   "beschreibung_de": "Der Deckel einer Holzkiste klappt zu. Kurz, hölzern.",
+   "suche_en": [
+    "wooden chest close",
+    "wood box lid shut",
+    "treasure chest close"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "wisch_bambus",
+   "art": "uebergang",
+   "beschreibung_de": "Bambus zieht durchs Bild. Halme rascheln und klacken hohl. Nah, etwa 0,9 s.",
+   "suche_en": [
+    "bamboo rustle clack",
+    "bamboo stalks knocking",
+    "bamboo leaves swish"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "fuesse_aufsetzen_erde",
+   "art": "ereignis",
+   "beschreibung_de": "Kleine Füße setzen sanft auf der Erde auf. Ein Kind wird abgesetzt.",
+   "suche_en": [
+    "small feet land dirt",
+    "soft landing footsteps",
+    "child jump land soft"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "kinderschritte_erde_weg",
+   "art": "ereignis",
+   "beschreibung_de": "Kinderschritte entfernen sich auf Erde, drei Schritte.",
+   "suche_en": [
+    "child footsteps dirt",
+    "footsteps walking away",
+    "small steps ground"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "stoff_wischt",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff wischt über eine Wange. Kurz, leise.",
+   "suche_en": [
+    "cloth wipe",
+    "sleeve wipe face",
+    "fabric rub short"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "schlucht_wasserfall",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an einer Schlucht. Ein Wasserfall rauscht in mittlerer Entfernung, Wind zieht durch die Schlucht. Offen, mit Hall.",
+   "suche_en": [
+    "waterfall canyon ambience",
+    "distant waterfall wind",
+    "gorge river ambience"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 1.24
+  },
+  {
+   "sound_id": "seilbruecke_schritte",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Seilbrücke knarrt, Bretter klappern unter schnellen Schritten. Über einer Schlucht.",
+   "suche_en": [
+    "rope bridge creak",
+    "wooden bridge footsteps",
+    "planks rattle steps"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "blaetterwirbel",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: ein Windhauch mit wirbelndem Laub. Etwa 1 s.",
+   "suche_en": [
+    "leaves swirl wind",
+    "autumn leaves gust",
+    "leaf rustle whoosh"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wisch_sog",
+   "art": "uebergang",
+   "beschreibung_de": "Sog nach innen, dumpf, endet trocken. Für die Fahrt in einen Punkt, etwa 0,9 s.",
+   "suche_en": [
+    "reverse whoosh suck",
+    "suction whoosh short",
+    "dark riser short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "B05",
+    "F02",
+    "I03"
+   ],
+   "kennung": [
+    "W47"
+   ],
+   "varianten": [
+    "weich_kurz"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schuppen_innen",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in einem engen Holzschuppen. Wind pfeift durch Ritzen, Holz arbeitet, eine Öllampe quietscht beim Pendeln. Eng und dumpf.",
+   "suche_en": [
+    "old wooden shed interior",
+    "wind through cracks cabin",
+    "creaky barn interior wind"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B05"
+   ],
+   "kennung": [
+    "W36"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 7.7
+  },
+  {
+   "sound_id": "maenner_murmeln_drohend",
+   "art": "figur",
+   "beschreibung_de": "Tiefe Männerstimmen murmeln drohend, ohne Wörter, dazu Stiefel auf Holz. Innen, dumpf. Keine Schläge, kein Laut eines Kindes.",
+   "suche_en": [
+    "men murmur low",
+    "threatening male mumbling",
+    "boots on wood floor"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "holzwand_bricht",
+   "art": "ereignis",
+   "beschreibung_de": "Holzbretter brechen. Kurz, trocken, Splitter fallen.",
+   "suche_en": [
+    "wood planks break",
+    "wooden wall smash",
+    "wood crack splinter"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "rohr_trifft_holz",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Eisenrohr trifft Holz, dann rieselt Staub. Rohr auf Holz, nie auf einen Körper.",
+   "suche_en": [
+    "metal pipe hit wood",
+    "pipe impact wood",
+    "debris dust fall"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "muellberg_abend",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an einem Müllberg am Abend, draußen, ohne Feuer. Wind, Krähen fern, Blech klappert leise, Papierfetzen wehen.",
+   "suche_en": [
+    "junkyard wind ambience",
+    "scrap metal rattle wind",
+    "wasteland distant crows"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B05",
+    "C02"
+   ],
+   "kennung": [
+    "W53"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 8.38
+  },
+  {
+   "sound_id": "schniefen_kind",
+   "art": "figur",
+   "beschreibung_de": "Ein Kind schnieft einmal, leise. Erleichterung, kein Wimmern.",
+   "suche_en": [
+    "child sniffle",
+    "kid sniff once",
+    "sniffle short"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "B05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "stroh_knistert",
+   "art": "ereignis",
+   "beschreibung_de": "Stroh knistert leise: Eine Hand liegt auf einem Strohhut, oder der Hut hebt sich.",
+   "suche_en": [
+    "straw rustle",
+    "straw hat handling",
+    "dry straw crackle"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "B05",
+    "C05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "lichtung",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf einer Waldlichtung am Tag. Vögel, Blätter, eine Libelle surrt, fernes Meer. Hell und ruhig.",
+   "suche_en": [
+    "forest clearing birds calm",
+    "meadow summer ambience",
+    "peaceful woodland birds"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 9.78
+  },
+  {
+   "sound_id": "flasche_abstellen",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Tonflasche wird auf einen Holzstumpf gestellt. Kurz, dumpf.",
+   "suche_en": [
+    "bottle set on wood",
+    "ceramic bottle put down",
+    "clay jug set down"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "schalen_drei_aufstellen",
+   "art": "ereignis",
+   "beschreibung_de": "Drei kleine Schalen aus Keramik klacken nacheinander auf Holz.",
+   "suche_en": [
+    "small bowls on wood",
+    "ceramic cups put down",
+    "three cups place table"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C01"
+   ],
+   "kennung": [
+    "W25"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "sake_eingiessen",
+   "art": "ereignis",
+   "beschreibung_de": "Sake wird in eine kleine Schale eingegossen. Nah, etwa 1,5 s.",
+   "suche_en": [
+    "pouring sake",
+    "pour liquid small cup",
+    "pouring drink cup"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "schalen_anstossen",
+   "art": "ereignis",
+   "beschreibung_de": "Drei Schalen aus Keramik klacken aneinander. Hell, kurz. Faden „Drei Schalen“.",
+   "suche_en": [
+    "ceramic cups clink",
+    "sake cup clink",
+    "cups toast clink"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C01"
+   ],
+   "kennung": [
+    "W25"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "schale_abstellen",
+   "art": "ereignis",
+   "beschreibung_de": "Eine kleine Schale aus Keramik wird abgestellt: ein leises Klacken auf Holz oder Stein. Faden „Drei Schalen“.",
+   "suche_en": [
+    "small bowl set down",
+    "ceramic cup put down",
+    "cup place on stone"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C01",
+    "I06"
+   ],
+   "kennung": [
+    "W25"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wisch_klinge",
+   "art": "uebergang",
+   "beschreibung_de": "Scharfer, kurzer Zisch wie eine Klinge durch die Luft. 0,4 s, kein Treffer.",
+   "suche_en": [
+    "sword slash swish",
+    "blade swoosh short",
+    "sword whoosh air"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "C02",
+    "F03",
+    "I01"
+   ],
+   "kennung": [
+    "W45"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "schritte_lederschuhe_schutt",
+   "art": "ereignis",
+   "beschreibung_de": "Feste Schritte in Lederschuhen auf Schutt, zwei Schritte.",
+   "suche_en": [
+    "dress shoes on gravel",
+    "leather shoes rubble steps",
+    "two footsteps debris"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "stoff_packen",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff wird gepackt, ein Ruck. Eine Hand greift einen Ärmel. Kein Schmerzlaut.",
+   "suche_en": [
+    "fabric grab",
+    "cloth grab tug",
+    "clothing grab foley"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C02"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "ruf_junge_kurz",
+   "art": "figur",
+   "beschreibung_de": "Ein Junge ruft kurz, ohne Wort. Erschrocken, kein Schmerz.",
+   "suche_en": [
+    "boy shout short",
+    "kid yell hey",
+    "young boy call out"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wisch_flamme",
+   "art": "uebergang",
+   "beschreibung_de": "Eine Flamme faucht quer durchs Bild. Nah, etwa 0,9 s.",
+   "suche_en": [
+    "flame whoosh pass by",
+    "fire swish",
+    "fire whoosh short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C03",
+    "I02"
+   ],
+   "kennung": [
+    "W49"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "grosses_feuer",
+   "art": "atmo",
+   "beschreibung_de": "Raumton eines großen Brandes im Freien. Prasseln, Rauschen, Funken knacken. Nah und breit, ohne Stimmen.",
+   "suche_en": [
+    "large fire roaring crackling",
+    "wildfire ambience",
+    "big bonfire roar"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [
+    "W12"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 9.99
+  },
+  {
+   "sound_id": "flammen_auflodern",
+   "art": "ereignis",
+   "beschreibung_de": "Flammen lodern auf. Großes Feuer, mittlere Nähe, etwa 1 s.",
+   "suche_en": [
+    "fire flare up",
+    "flames burst roar",
+    "fire whoosh ignite large"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "fuss_fest_schutt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Fuß setzt fest auf Schutt auf. Ein Schritt, kurz.",
+   "suche_en": [
+    "single footstep gravel",
+    "foot stomp rubble",
+    "step on debris"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schrei_wut_junge",
+   "art": "figur",
+   "beschreibung_de": "Ein Junge schreit vor Wut. Kein Schmerz, etwa 1 s.",
+   "suche_en": [
+    "boy angry scream",
+    "kid rage yell",
+    "young male battle cry"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "druckwelle",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton einer Druckwelle: tiefer Stoß, die Luft dehnt sich in Ringen aus. Etwa 1 s.",
+   "suche_en": [
+    "shockwave deep whoosh",
+    "low impact boom",
+    "energy blast wave"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [
+    "W17"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "koerper_sacken_saebel",
+   "art": "ereignis",
+   "beschreibung_de": "Vier Körper sacken dumpf auf Schutt, ein Säbel klirrt zu Boden. Ohne Schreie.",
+   "suche_en": [
+    "bodies collapse ground",
+    "body fall thud",
+    "sword drop clang"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [
+    "W38"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "druckwelle_nachklang",
+   "art": "ereignis",
+   "beschreibung_de": "Nachklang der Druckwelle: ein leises, hohes Sirren, das verklingt.",
+   "suche_en": [
+    "high ringing fade",
+    "ear ringing soft",
+    "tinnitus tone fade"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "schritte_schwer_griff",
+   "art": "ereignis",
+   "beschreibung_de": "Schwere Schritte auf Erde, dann ein Griff in Stoff.",
+   "suche_en": [
+    "heavy footsteps dirt",
+    "fabric grab",
+    "boots approach grab"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C03"
+   ],
+   "kennung": [
+    "W27",
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "segel_schlag",
+   "art": "uebergang",
+   "beschreibung_de": "Segeltuch schlägt einmal im Wind. Schwerer Stoff, ein Schlag. Als Übergang kurz, in E03 als großes Segel.",
+   "suche_en": [
+    "sail flapping wind",
+    "canvas sail snap",
+    "heavy cloth flap"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "C04",
+    "E02",
+    "E03"
+   ],
+   "kennung": [
+    "W24"
+   ],
+   "varianten": [
+    "gross"
+   ],
+   "weitere_arten": [
+    "ereignis"
+   ],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "meer_tag",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem offenen Meer am Tag, von einem kleinen Boot aus gehört. Wellen am Rumpf, Möwen, eine ferne Hafenglocke.",
+   "suche_en": [
+    "open sea waves ambience",
+    "water lapping boat hull",
+    "calm ocean seagulls"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C04",
+    "C06"
+   ],
+   "kennung": [
+    "W05"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 8.93
+  },
+  {
+   "sound_id": "boot_klein_knarrt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein kleines Holzboot liegt im Wasser: Holz knarrt, Wasser plätschert am Rumpf. Nah.",
+   "suche_en": [
+    "small boat creak",
+    "rowboat water lapping",
+    "wooden boat rocking"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "flagge_flattert",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Flagge flattert im Wind. Nah, etwa 1 s.",
+   "suche_en": [
+    "flag flapping wind",
+    "cloth flapping",
+    "flag flutter close"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C04",
+    "D01"
+   ],
+   "kennung": [
+    "W23"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "kanonenschuss_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Ein einzelner Kanonenschuss, dumpf, mit Abstand über dem Wasser.",
+   "suche_en": [
+    "distant cannon shot",
+    "cannon fire far",
+    "single cannon boom"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "schiff_gross_knarren",
+   "art": "ereignis",
+   "beschreibung_de": "Ein großes Schiff: schweres Knarren, die Bugwelle rauscht.",
+   "suche_en": [
+    "large ship creak",
+    "ship hull groan",
+    "bow wave wash"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wasserfontaene",
+   "art": "ereignis",
+   "beschreibung_de": "Wasser bricht hoch und fällt als Regen zurück. Große Fontäne. Kein Schrei, kein Körper im Wasser.",
+   "suche_en": [
+    "water explosion splash",
+    "geyser burst",
+    "huge splash water falling"
+   ],
+   "dauer_s": 2.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C04",
+    "H03"
+   ],
+   "kennung": [
+    "W41"
+   ],
+   "varianten": [
+    "gross"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -10.0
+   ]
+  },
+  {
+   "sound_id": "klippe_wind_duenn",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an der Klippe, stark ausgedünnt. Nur Wind, die Brandung tief unten ist kaum hörbar. Keine Möwen, keine Stimmen. Leer und weit.",
+   "suche_en": [
+    "lonely cliff wind",
+    "soft wind ambience",
+    "faint distant surf wind"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C04"
+   ],
+   "kennung": [
+    "W02"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 2.21
+  },
+  {
+   "sound_id": "papier_knistert",
+   "art": "ereignis",
+   "beschreibung_de": "Festes Papier knistert in der Hand: ein Brief. Nah, leise.",
+   "suche_en": [
+    "paper rustle",
+    "letter paper handling",
+    "paper crinkle hand"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "C04",
+    "D02"
+   ],
+   "kennung": [
+    "W19"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wisch_blinzeln",
+   "art": "uebergang",
+   "beschreibung_de": "Weicher, dumpfer Tupfer für das Blinzeln des Bildes. Kurz (0,6 s), tief, ohne Schärfe.",
+   "suche_en": [
+    "soft low thump",
+    "muffled soft whoosh",
+    "dark soft swoosh short"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "C05",
+    "E01",
+    "I04"
+   ],
+   "kennung": [
+    "W46"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "weinen_kind_gedaempft",
+   "art": "figur",
+   "beschreibung_de": "Ein Kind weint, gedämpft durch einen Hut. Trauer, kein Schmerz. Etwa 2 s.",
+   "suche_en": [
+    "child crying muffled",
+    "kid sobbing soft",
+    "boy crying quiet"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schritte_gras",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Schritte im Gras.",
+   "suche_en": [
+    "footsteps grass",
+    "two steps grass",
+    "walking on grass short"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "boot_klein_faehrt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein kleines Boot fährt hinaus: Holz knarrt, der Bug schneidet durchs Wasser.",
+   "suche_en": [
+    "small boat moving water",
+    "boat bow cutting water",
+    "wooden boat sailing"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C06"
+   ],
+   "kennung": [
+    "W24"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "rufe_ufer_fern",
+   "art": "figur",
+   "beschreibung_de": "Rufe vom Ufer, fern, ohne Wörter. Ein Kind und eine Frau.",
+   "suche_en": [
+    "distant shouting shore",
+    "people calling far",
+    "far voices beach"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C06"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wind_welle_bug",
+   "art": "ereignis",
+   "beschreibung_de": "Der Wind frischt auf, eine Welle schlägt an den Bug eines kleinen Boots.",
+   "suche_en": [
+    "wave hit boat bow",
+    "wind picks up sea",
+    "wave slap hull"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "C06"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "meer_tag_deck_spade",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem offenen Meer am Tag, an Deck eines kleinen Segelschiffs. Wellen, Möwen, Holz knarrt, Taue. Wie meer_tag, dazu das Deck.",
+   "suche_en": [
+    "small sailing ship deck",
+    "wooden boat creak waves",
+    "ship ropes creaking sea"
+   ],
+   "dauer_s": 16.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D01",
+    "D02"
+   ],
+   "kennung": [
+    "W05"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 15.05
+  },
+  {
+   "sound_id": "bugwelle_planke",
+   "art": "ereignis",
+   "beschreibung_de": "Die Bugwelle rauscht, eine Planke knarrt unter einem Schritt.",
+   "suche_en": [
+    "bow wave wash",
+    "deck plank creak step",
+    "ship wood creak footstep"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "crew_jubel_klein",
+   "art": "figur",
+   "beschreibung_de": "Eine kleine Crew jubelt kurz. Zwei bis drei Männerstimmen, draußen auf See.",
+   "suche_en": [
+    "small group cheer",
+    "few men cheering",
+    "pirate crew cheer"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [
+    "W29"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "frucht_biss",
+   "art": "ereignis",
+   "beschreibung_de": "Ein knackiger Biss in eine Frucht. Nah.",
+   "suche_en": [
+    "apple bite crunch",
+    "fruit bite juicy",
+    "crunchy bite"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D01",
+    "I05"
+   ],
+   "kennung": [
+    "W18"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "feuer_zuendet",
+   "art": "ereignis",
+   "beschreibung_de": "Feuer zündet: ein „Wumpf“, die Flamme springt an. Kurz.",
+   "suche_en": [
+    "fire ignite whoosh",
+    "flame burst short",
+    "gas ignite poof"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "D01",
+    "G03",
+    "I05"
+   ],
+   "kennung": [
+    "W13"
+   ],
+   "varianten": [
+    "zweimal"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "saebel_durch_flamme",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Säbel zischt durch die Luft und fährt durch Flammen: Fauchen statt Treffer. Kein Schnitt in einen Körper.",
+   "suche_en": [
+    "sword swing whoosh",
+    "blade through fire",
+    "sword swish flame"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "feuerstoss",
+   "art": "ereignis",
+   "beschreibung_de": "Feuerstoß: großes Fauchen, eine Feuersäule. Etwa 1,5 s.",
+   "suche_en": [
+    "fire whoosh large",
+    "flamethrower burst",
+    "fireball whoosh"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D01",
+    "I01"
+   ],
+   "kennung": [
+    "W14"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "explosion_fern_holz",
+   "art": "ereignis",
+   "beschreibung_de": "Ferne Explosion, Holz kracht. Ein Schiff brennt in der Ferne.",
+   "suche_en": [
+    "distant explosion",
+    "wood crash explosion far",
+    "ship explosion distant"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "feuer_prasselt_nah",
+   "art": "ereignis",
+   "beschreibung_de": "Feuer prasselt nah, Funken knacken. Etwa 1 s.",
+   "suche_en": [
+    "fire crackling close",
+    "fire sparks crackle",
+    "burning wood close"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "zeitung_aufschlagen",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Zeitung wird aufgeschlagen. Papier, nah.",
+   "suche_en": [
+    "newspaper unfold",
+    "newspaper open rustle",
+    "paper unfold"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D01"
+   ],
+   "kennung": [
+    "W19"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wisch_zeitung",
+   "art": "uebergang",
+   "beschreibung_de": "Eine Zeitung fliegt durchs Bild. Papier flattert, nah, etwa 0,9 s.",
+   "suche_en": [
+    "newspaper flutter wind",
+    "paper flapping whoosh",
+    "paper pages flutter"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "papier_verbrennt",
+   "art": "ereignis",
+   "beschreibung_de": "Papier fängt Feuer und knistert weg. Ein Brief verbrennt in der Hand.",
+   "suche_en": [
+    "paper burning crackle",
+    "paper catch fire",
+    "burning paper short"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "fuss_fest_planke",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Fuß setzt fest auf eine Holzplanke. Ein Schritt.",
+   "suche_en": [
+    "single footstep wood",
+    "foot stomp deck",
+    "step wooden floor"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "stoff_schwingt",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff schwingt kurz durch die Luft: Ein Arm im Ärmel bewegt sich schnell.",
+   "suche_en": [
+    "cloth swish",
+    "sleeve whoosh",
+    "fabric movement fast"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D02",
+    "F01"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "whitebeard_ton",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: sehr tiefer, langer Ton wie ferner Donner unter dem Meer. Tiefer und rauer als roger_ton. Etwa 2 s.",
+   "suche_en": [
+    "deep sub rumble",
+    "low thunder rumble underwater",
+    "ominous low drone"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "wirbel_wasser",
+   "art": "uebergang",
+   "beschreibung_de": "Wirbel-Ton mit Wasser: Strudel-Rauschen, etwa 0,9 s. Für den Szenenwechsel.",
+   "suche_en": [
+    "water swirl whoosh",
+    "whirlpool whoosh short",
+    "water vortex swoosh"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D03"
+   ],
+   "kennung": [
+    "W52"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "brandung_fels",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an einer Felsküste. Schwere Wellen brechen am Fels, Gischt, Wind. Nah und kräftig.",
+   "suche_en": [
+    "waves crashing on rocks",
+    "rocky shore heavy surf",
+    "sea spray rocks wind"
+   ],
+   "dauer_s": 14.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D03",
+    "D04"
+   ],
+   "kennung": [
+    "W06"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 13.79
+  },
+  {
+   "sound_id": "schritt_schwer_fels",
+   "art": "ereignis",
+   "beschreibung_de": "Ein schwerer Schritt auf nassem Fels.",
+   "suche_en": [
+    "heavy step wet rock",
+    "footstep wet stone",
+    "heavy boot stone"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "feuer_trifft_wasser",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Feuerstoß trifft auf einen Wasserschwall: Fauchen, Klatschen, Zischen, Dampf.",
+   "suche_en": [
+    "fire extinguish steam hiss",
+    "water splash impact",
+    "steam hiss burst"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D03"
+   ],
+   "kennung": [
+    "W14"
+   ],
+   "varianten": [
+    "zweimal"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "knie_fels_keuchen",
+   "art": "figur",
+   "beschreibung_de": "Zwei Knie setzen auf Fels auf, zwei Männer keuchen erschöpft.",
+   "suche_en": [
+    "knee drop stone",
+    "men panting exhausted",
+    "heavy breathing tired"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D03"
+   ],
+   "kennung": [
+    "W42"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "schritt_riese_beben",
+   "art": "ereignis",
+   "beschreibung_de": "Ein sehr schwerer Schritt, der Boden bebt. Tief und dumpf.",
+   "suche_en": [
+    "giant footstep boom",
+    "heavy stomp rumble",
+    "ground shake thud"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "druckwelle_gross",
+   "art": "ereignis",
+   "beschreibung_de": "Große Druckwelle: tiefer Knall, die Luft reißt wie Glas. Größer als druckwelle. Lautester Ton von Akt 2.",
+   "suche_en": [
+    "massive shockwave boom",
+    "glass crack impact",
+    "deep explosion shock"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D04"
+   ],
+   "kennung": [
+    "W17"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -10.0,
+    -10.0
+   ]
+  },
+  {
+   "sound_id": "koerper_fels_geroell",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Körper landet dumpf auf Fels, Geröll rieselt. Kein Knochen-Ton.",
+   "suche_en": [
+    "body fall rock",
+    "rocks debris fall",
+    "body thud stone"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "feuerwand_hoch",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Feuerwand schießt hoch: großes Fauchen, dann Prasseln.",
+   "suche_en": [
+    "fire wall whoosh",
+    "large fire burst roar",
+    "flames erupt crackle"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D04"
+   ],
+   "kennung": [
+    "W12"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "crew_flieht_rufe",
+   "art": "figur",
+   "beschreibung_de": "Viele Schritte auf Fels, dazu Rufe einer fliehenden Crew, ohne Wörter.",
+   "suche_en": [
+    "men running shouting",
+    "crowd running away",
+    "group footsteps yelling"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "D04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "whitebeard_lachen",
+   "art": "figur",
+   "beschreibung_de": "Ein großer alter Mann lacht tief und breit. Etwa 1 s.",
+   "suche_en": [
+    "deep male laugh hearty",
+    "booming laugh",
+    "old man big laugh"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D04",
+    "E04"
+   ],
+   "kennung": [
+    "W28"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "mantel_schwingt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein großer, schwerer Mantel schwingt. Ein Arm streckt sich aus.",
+   "suche_en": [
+    "cape swish",
+    "heavy coat movement",
+    "cloak cloth swoosh"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "D04",
+    "G03"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "deck_tag",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem Deck eines großen Segelschiffs am Tag. Holz knarrt, Taue, Segel, Wellen am Rumpf, Möwen, die Crew fern.",
+   "suche_en": [
+    "sailing ship deck ambience",
+    "wooden ship creaking ropes",
+    "tall ship at sea"
+   ],
+   "dauer_s": 16.0,
+   "schleife": true,
+   "anzahl_einsaetze": 4,
+   "szenen": [
+    "E01",
+    "E03",
+    "F01",
+    "F02"
+   ],
+   "kennung": [
+    "W07"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 15.14
+  },
+  {
+   "sound_id": "hand_planke_knarrt",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Hand stützt sich auf eine Planke, das Holz knarrt.",
+   "suche_en": [
+    "wood creak short",
+    "hand on wood floor",
+    "deck board creak"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schnarcher_abwehr",
+   "art": "ereignis",
+   "beschreibung_de": "Ein tiefer Schnarcher, dann ein dumpfer Abwehr-Stoß. Komisch, kurz (0,7 s).",
+   "suche_en": [
+    "snore short deep",
+    "cartoon bonk hit",
+    "dull punch thud"
+   ],
+   "dauer_s": 0.7,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "geschirr_blink_abwehr",
+   "art": "ereignis",
+   "beschreibung_de": "Geschirr klappert, ein Messer blinkt mit einem hellen Blinkton, dann ein dumpfer Abwehr-Stoß. Kurz (0,7 s).",
+   "suche_en": [
+    "dishes clatter",
+    "blade shine ting",
+    "dull punch thud"
+   ],
+   "dauer_s": 0.7,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "feuerstoss_abwehr",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Feuerstoß, dann ein dumpfer Abwehr-Stoß. Etwa 1 s.",
+   "suche_en": [
+    "fire whoosh short",
+    "fireball whoosh",
+    "dull punch thud"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [
+    "W14"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "luft_wusch_flug",
+   "art": "ereignis",
+   "beschreibung_de": "Luft-Wusch: Ein Körper fliegt durch die Luft über die Reling.",
+   "suche_en": [
+    "body fly whoosh",
+    "cartoon whoosh throw",
+    "air swoosh pass"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "platsch_gross",
+   "art": "ereignis",
+   "beschreibung_de": "Ein großer Platsch: Ein Mensch fällt ins Meer.",
+   "suche_en": [
+    "big water splash",
+    "person fall into water",
+    "large splash sea"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "crew_lacht",
+   "art": "figur",
+   "beschreibung_de": "Eine Schiffs-Crew lacht. Mehrere Männer, warm, draußen.",
+   "suche_en": [
+    "men laughing group",
+    "crowd laugh male",
+    "pirates laughing"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "E01",
+    "E02"
+   ],
+   "kennung": [
+    "W30"
+   ],
+   "varianten": [
+    "fern"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "netz_nass_hoch",
+   "art": "ereignis",
+   "beschreibung_de": "Ein nasses Netz wird hochgezogen, Wasser tropft und rinnt.",
+   "suche_en": [
+    "wet net pull water",
+    "water dripping heavy",
+    "pull out of water"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "deck_nacht",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem Schiffsdeck am Abend und in der Nacht. Ruhige Wellen, Holz, eine Laterne quietscht leise, ein Feuer knistert fern. Keine Möwen.",
+   "suche_en": [
+    "ship deck night ambience",
+    "calm waves boat creak",
+    "night sea ambience"
+   ],
+   "dauer_s": 22.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "E02",
+    "E04"
+   ],
+   "kennung": [
+    "W08"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 20.15
+  },
+  {
+   "sound_id": "holzschale_loeffel",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Holzschale wird gereicht, ein Holzlöffel klackt.",
+   "suche_en": [
+    "wooden bowl spoon",
+    "wood spoon clack",
+    "wooden bowl handling"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "crew_stimmen_fern",
+   "art": "figur",
+   "beschreibung_de": "Stimmen einer Crew an einem Feuer, fern, ohne Wörter. Ruhiger Hintergrund.",
+   "suche_en": [
+    "men talking distant",
+    "campfire chatter far",
+    "male walla quiet"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E02"
+   ],
+   "kennung": [
+    "W30"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "knie_planke",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Knie setzt auf Holzplanken auf.",
+   "suche_en": [
+    "knee drop wood",
+    "kneel thud wood",
+    "soft thud wooden floor"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E03"
+   ],
+   "kennung": [
+    "W42"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "segel_blaeht_taue",
+   "art": "ereignis",
+   "beschreibung_de": "Ein großes Segel bläht sich voll, Taue spannen sich.",
+   "suche_en": [
+    "sail fill wind",
+    "ropes tighten creak",
+    "sail billow"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E03"
+   ],
+   "kennung": [
+    "W24"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "stiefel_viele_planken",
+   "art": "ereignis",
+   "beschreibung_de": "Viele Stiefel treten auf Holzplanken heran.",
+   "suche_en": [
+    "many footsteps wood",
+    "boots on deck group",
+    "crowd footsteps wooden floor"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "crew_jubel_kruege",
+   "art": "figur",
+   "beschreibung_de": "Eine große Crew jubelt, Krüge stoßen an.",
+   "suche_en": [
+    "men cheering crowd",
+    "mugs clinking cheers",
+    "tavern cheer"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E03"
+   ],
+   "kennung": [
+    "W29"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "schulter_klopfen",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei feste Klopfer auf eine Schulter. Freundlich.",
+   "suche_en": [
+    "pat on shoulder",
+    "shoulder slap friendly",
+    "back pat twice"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wisch_wolke",
+   "art": "uebergang",
+   "beschreibung_de": "Weiches Luftrauschen, wie eine Wolke oder Nebel, die durchs Bild zieht. Etwa 0,9 s, ohne Schärfe.",
+   "suche_en": [
+    "airy whoosh soft",
+    "gentle wind swoosh",
+    "soft air whoosh"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "E04",
+    "H03",
+    "I06"
+   ],
+   "kennung": [
+    "W51"
+   ],
+   "varianten": [
+    "kalt"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "reling_knarrt",
+   "art": "ereignis",
+   "beschreibung_de": "Das Holz einer Reling knarrt unter zwei Fäusten. Nah, leise.",
+   "suche_en": [
+    "wood creak grip",
+    "wooden rail creak",
+    "wood stress creak"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "schritte_planken_stopp",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Schritte auf Holzplanken, sie stoppen.",
+   "suche_en": [
+    "footsteps wood stop",
+    "two steps wooden deck",
+    "boots on wood short"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wind_legt_sich",
+   "art": "ereignis",
+   "beschreibung_de": "Der Wind legt sich, kurz ist es fast leer. Beschreibt eine Änderung der Atmo: Sie fällt dabei um 3 dB.",
+   "suche_en": [
+    "wind dying down",
+    "wind fade out",
+    "wind calm down"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ]
+  },
+  {
+   "sound_id": "atem_einziehen",
+   "art": "figur",
+   "beschreibung_de": "Ein junger Mann zieht kurz die Luft ein. Schreck. Nah.",
+   "suche_en": [
+    "sharp inhale",
+    "gasp male short",
+    "quick breath in"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "atem_zitternd_aus",
+   "art": "figur",
+   "beschreibung_de": "Ein junger Mann atmet zitternd aus. Gerührt, nah.",
+   "suche_en": [
+    "shaky exhale",
+    "trembling breath out",
+    "male sigh emotional"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "crew_am_feuer",
+   "art": "figur",
+   "beschreibung_de": "Eine Crew am Feuer: Stimmen, Lachen, Krüge. Nah, warm.",
+   "suche_en": [
+    "tavern chatter laughter",
+    "men laughing mugs",
+    "campfire party voices"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [
+    "W30"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "lagerfeuer_nah",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Feuer knistert nah. Ruhig, etwa 2 s.",
+   "suche_en": [
+    "campfire crackle close",
+    "fire crackling soft",
+    "fireplace crackle"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "E04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "faesser_rollen",
+   "art": "ereignis",
+   "beschreibung_de": "Fässer rollen über Holzplanken und werden abgesetzt.",
+   "suche_en": [
+    "barrel rolling wood",
+    "wooden barrel set down",
+    "barrels roll deck"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "kauen_schmatzen",
+   "art": "ereignis",
+   "beschreibung_de": "Jemand kaut und schmatzt. Kuchen, nah.",
+   "suche_en": [
+    "chewing loud",
+    "eating smacking",
+    "mouth chewing food"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "teach_lachen",
+   "art": "figur",
+   "beschreibung_de": "Ein großer Mann lacht breit und kehlig. Freundlich, noch nicht böse. Etwa 1,2 s.",
+   "suche_en": [
+    "throaty male laugh",
+    "big man laugh",
+    "hearty guttural laugh"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "dunkel_ton",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: tiefes Summen oder Dröhnen mit leichtem Sog. Für die dunkle Frucht und die Finsternis.",
+   "suche_en": [
+    "dark drone suction",
+    "low rumble reverse",
+    "ominous sub drone"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "F02",
+    "G03"
+   ],
+   "kennung": [
+    "W32"
+   ],
+   "varianten": [
+    "gross",
+    "leise"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "tuer_knarrt_leise",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Holztür knarrt leise.",
+   "suche_en": [
+    "door creak soft",
+    "wooden door creak",
+    "slow door squeak"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "deck_nacht_nebel",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem Schiffsdeck in einer Nacht mit Nebel. Wellen, dumpfe Luft, eine Laterne quietscht beim Pendeln. Kein Feuer, keine Stimmen.",
+   "suche_en": [
+    "foggy night ship deck",
+    "lantern squeak swinging",
+    "quiet harbor night fog"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F02"
+   ],
+   "kennung": [
+    "W08",
+    "W36"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 3.08
+  },
+  {
+   "sound_id": "schlag_dumpf_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Ein einziger dumpfer Schlag, leise und fern. Keine Klinge, kein Schrei, kein Körper, der fällt.",
+   "suche_en": [
+    "dull thud distant",
+    "muffled thump far",
+    "soft low impact"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "frucht_rollt",
+   "art": "ereignis",
+   "beschreibung_de": "Eine feste Frucht rollt über Holzplanken.",
+   "suche_en": [
+    "ball rolling wood",
+    "object roll wooden floor",
+    "fruit roll floor"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "ruderschlaege",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Ruderschläge im Wasser, sie werden leiser.",
+   "suche_en": [
+    "oars rowing water",
+    "rowing boat strokes",
+    "paddle splash"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "deck_morgen_still",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem Schiffsdeck am Morgen. Wind, Wellen, eine Flagge auf halbmast schlägt träge. Keine Stimmen, kein Feuer. Die Crew ist still.",
+   "suche_en": [
+    "ship deck morning wind",
+    "flag slow flapping",
+    "quiet sea wind waves"
+   ],
+   "dauer_s": 14.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [
+    "W08"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 13.53
+  },
+  {
+   "sound_id": "rucksack_packen",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Rucksack wird gepackt: Stoff und Leder.",
+   "suche_en": [
+    "backpack packing",
+    "bag rustle leather",
+    "packing bag foley"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "riemen_schnalle",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Riemen wird festgezogen, eine Schnalle klickt.",
+   "suche_en": [
+    "strap tighten",
+    "buckle click",
+    "belt buckle fasten"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "schritt_schwer_mantel",
+   "art": "ereignis",
+   "beschreibung_de": "Ein schwerer Schritt auf Planken, dazu schwingt ein Mantel.",
+   "suche_en": [
+    "heavy footstep wood",
+    "cape swish",
+    "heavy boot deck"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "hand_auf_schulter",
+   "art": "ereignis",
+   "beschreibung_de": "Eine große Hand legt sich schwer auf eine Schulter. Stoff, dumpf.",
+   "suche_en": [
+    "hand on shoulder",
+    "heavy pat cloth",
+    "hand grab shoulder"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "windboe_tau",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Windbö, ein Tau knarrt. Auf dem Schiffsdeck.",
+   "suche_en": [
+    "wind gust short",
+    "rope creak ship",
+    "gust wind rigging"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [
+    "W40"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "stoffruck_schritte_planken",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Stoff-Ruck, dann zwei Schritte auf Planken. Eine Hand wird weggeschoben.",
+   "suche_en": [
+    "cloth tug",
+    "two footsteps wood",
+    "fabric jerk movement"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "meer_abend_wind",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf dem Meer am Abend. Erst schlagen Wellen an einen großen Holzrumpf, dann offenes Wasser. Mehr Wind, keine Möwen.",
+   "suche_en": [
+    "sea evening wind waves",
+    "waves against ship hull",
+    "windy ocean no birds"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F04"
+   ],
+   "kennung": [
+    "W05"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 9.22
+  },
+  {
+   "sound_id": "landung_boot",
+   "art": "ereignis",
+   "beschreibung_de": "Landung in einem kleinen Boot: Holz dumpf, Wasser schwappt.",
+   "suche_en": [
+    "jump into boat",
+    "boat thud water slosh",
+    "land on wooden boat"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "feuer_antrieb",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Flamme faucht gleichmäßig als Antrieb, dazu Gischt. Als Schleife.",
+   "suche_en": [
+    "gas burner roar loop",
+    "blowtorch steady flame",
+    "jet flame loop"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "F04",
+    "G01"
+   ],
+   "kennung": [
+    "W15"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ],
+   "laengster_einsatz_s": 7.11
+  },
+  {
+   "sound_id": "wind_mantel_flattert",
+   "art": "ereignis",
+   "beschreibung_de": "Wind an einer Reling, ein großer Mantel flattert.",
+   "suche_en": [
+    "coat flapping wind",
+    "cape flutter wind",
+    "cloth flapping gust"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "F04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "donner_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Ferner Donner rollt. In G01 derselbe Ton, näher und lauter.",
+   "suche_en": [
+    "distant thunder rumble",
+    "thunder rolling far",
+    "thunder rumble"
+   ],
+   "dauer_s": 2.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "F04",
+    "G01"
+   ],
+   "kennung": [
+    "W35"
+   ],
+   "varianten": [
+    "naeher"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "sturm_see",
+   "art": "atmo",
+   "beschreibung_de": "Raumton im Sturm auf See. Regen, hohe Wellen, der Wind heult. Laut und breit.",
+   "suche_en": [
+    "storm at sea",
+    "heavy rain ocean waves",
+    "howling wind sea storm"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 2.56
+  },
+  {
+   "sound_id": "hut_flattert",
+   "art": "ereignis",
+   "beschreibung_de": "Hut-Stoff flattert im Sturm, eine Hand hält ihn fest.",
+   "suche_en": [
+    "hat flapping wind",
+    "cloth flutter strong wind",
+    "fabric flap gust"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G01"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wirbel_sand",
+   "art": "uebergang",
+   "beschreibung_de": "Wirbel-Ton mit Sand: feines, fegendes Rieseln, etwa 0,9 s. Für den Szenenwechsel.",
+   "suche_en": [
+    "sand swirl whoosh",
+    "sand sweep swoosh",
+    "desert sand gust short"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [
+    "W52"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "wueste",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in der Wüste. Trockener Wind, Sand rieselt, ferne Glöckchen einer Karawane, Fahnen im Wind.",
+   "suche_en": [
+    "desert wind ambience",
+    "sand blowing wind",
+    "distant caravan bells"
+   ],
+   "dauer_s": 20.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 18.09
+  },
+  {
+   "sound_id": "schritte_sand_stopp",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Paar Schritte im Sand, sie stoppen.",
+   "suche_en": [
+    "footsteps sand",
+    "walking on sand stop",
+    "sand steps two people"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "faust_an_faust",
+   "art": "ereignis",
+   "beschreibung_de": "Faust an Faust: ein kurzes, festes Klatschen. Freundlich.",
+   "suche_en": [
+    "fist bump",
+    "hand clap single",
+    "fist hit palm"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "crew_froehlich_kurz",
+   "art": "figur",
+   "beschreibung_de": "Fröhliche Stimmen einer kleinen Gruppe, kurz, ohne Wörter. Männer und eine Frau.",
+   "suche_en": [
+    "small group happy voices",
+    "friends cheerful chatter",
+    "people excited greeting"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "stoff_perlenkette",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff raschelt, eine Perlenkette klackt leise. Jemand verbeugt sich.",
+   "suche_en": [
+    "bead necklace rattle",
+    "cloth rustle bow",
+    "beads clack soft"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "fuesse_scharren_sand",
+   "art": "ereignis",
+   "beschreibung_de": "Füße scharren im Sand, Stoff raschelt.",
+   "suche_en": [
+    "feet shuffle sand",
+    "sand scuff footsteps",
+    "cloth rustle"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "zettel_papier",
+   "art": "ereignis",
+   "beschreibung_de": "Ein kleines Stück Papier: Es knistert zwischen den Fingern und wird in eine Hand gelegt. Sehr nah, leise.",
+   "suche_en": [
+    "small paper crinkle",
+    "paper note handling",
+    "paper soft touch"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "G02"
+   ],
+   "kennung": [
+    "W20"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "zettel_ton",
+   "art": "ereignis",
+   "beschreibung_de": "Effektton: ein einzelner heller, leiser Ton, wie eine kleine Glocke oder eine Spieluhr. Für den Zettel. In I03 brüchig, mit feinem Glimmen.",
+   "suche_en": [
+    "single soft chime",
+    "glass bell single",
+    "music box single note"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "G02",
+    "I03"
+   ],
+   "kennung": [
+    "W21"
+   ],
+   "varianten": [
+    "bruechig"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wisch_rauch",
+   "art": "uebergang",
+   "beschreibung_de": "Rauch zieht durchs Bild: dumpfes, weiches Fauchen. Etwa 0,9 s.",
+   "suche_en": [
+    "smoke whoosh soft",
+    "dull airy whoosh",
+    "soft dark swoosh"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "ruinen_glut",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in Trümmern mit Glut. Glut knackt, Asche und Geröll rieseln, Wind zieht durch Ruinen. Keine Stimmen.",
+   "suche_en": [
+    "embers crackling smoldering",
+    "burnt ruins wind ambience",
+    "smoldering debris quiet"
+   ],
+   "dauer_s": 16.0,
+   "schleife": true,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "G03",
+    "I02",
+    "I03"
+   ],
+   "kennung": [
+    "W11"
+   ],
+   "varianten": [],
+   "weitere_arten": [
+    "ereignis"
+   ],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 14.05
+  },
+  {
+   "sound_id": "schritte_geroell_langsam",
+   "art": "ereignis",
+   "beschreibung_de": "Langsame Schritte auf Geröll.",
+   "suche_en": [
+    "slow footsteps gravel",
+    "walking on rubble",
+    "footsteps debris slow"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "truemmer_knirschen",
+   "art": "ereignis",
+   "beschreibung_de": "Trümmer knirschen unter Gewicht. Ein schwerer Mann sitzt auf Schutt.",
+   "suche_en": [
+    "rubble crunch",
+    "debris shift weight",
+    "stones grinding"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "feuerkugel_brausen",
+   "art": "ereignis",
+   "beschreibung_de": "Eine große Feuerkugel: tiefes Brausen, das anschwillt. Kein greller Knall.",
+   "suche_en": [
+    "fireball roar rising",
+    "large fire roar swell",
+    "fire rumble build"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "sog_gross_verschluckt",
+   "art": "ereignis",
+   "beschreibung_de": "Großer Sog: Ein Brausen wird eingesaugt und verschluckt, es endet plötzlich.",
+   "suche_en": [
+    "reverse suction whoosh",
+    "black hole suck",
+    "vacuum implosion"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [
+    "W32"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "wind_nur_leise",
+   "art": "atmo",
+   "beschreibung_de": "Stille-Stelle: nur leiser Wind in Ruinen bei Nacht. Kein Feuer, kein Dröhnen. Sehr leise, aber nie ganz still.",
+   "suche_en": [
+    "quiet wind ambience",
+    "soft night wind empty",
+    "low wind room tone"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -30.0,
+    -30.0
+   ],
+   "laengster_einsatz_s": 2.24
+  },
+  {
+   "sound_id": "hut_faellt_flattern",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Hut fällt: ein leises Flattern von Filz.",
+   "suche_en": [
+    "hat falling flutter",
+    "cloth flutter soft",
+    "light fabric fall"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "hut_boden_tupfer",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Hut berührt den Boden: ein leiser Filz-Tupfer. Kein Schlag.",
+   "suche_en": [
+    "hat drop ground",
+    "soft fabric drop",
+    "felt soft thud"
+   ],
+   "dauer_s": 0.3,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "G03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wisch_mantel",
+   "art": "uebergang",
+   "beschreibung_de": "Ein schwerer Mantel schwingt vorn durchs Bild: dunkles Stoff-Rauschen, endet mit Stein-Hall. Stoff, kein Fauchen.",
+   "suche_en": [
+    "heavy cape swish",
+    "cloak whoosh",
+    "heavy cloth whoosh reverb"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "kerker",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in einem tiefen Kerker aus Stein. Wassertropfen mit Hall, fernes Rumoren. Kalt und leer.",
+   "suche_en": [
+    "dungeon ambience dripping water",
+    "prison cell stone reverb",
+    "cave drips distant rumble"
+   ],
+   "dauer_s": 18.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 16.85
+  },
+  {
+   "sound_id": "ketten_einrasten",
+   "art": "ereignis",
+   "beschreibung_de": "Handschellen rasten ein: Eisen, zweimal Klack.",
+   "suche_en": [
+    "shackles lock clank",
+    "handcuffs click metal",
+    "iron cuffs close"
+   ],
+   "dauer_s": 0.6,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -14.0,
+    -14.0
+   ]
+  },
+  {
+   "sound_id": "ketten_spannen",
+   "art": "ereignis",
+   "beschreibung_de": "Schwere Ketten spannen sich mit einem Ruck und rasseln kurz.",
+   "suche_en": [
+    "chains pull tight",
+    "heavy chains rattle",
+    "chain tension clank"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 3,
+   "szenen": [
+    "H01",
+    "H03",
+    "H04"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "ketten_schwer_rasseln",
+   "art": "ereignis",
+   "beschreibung_de": "Schwerere Ketten rasseln daneben. Kerker, mit Hall.",
+   "suche_en": [
+    "heavy chains rattle",
+    "big chain drag",
+    "metal chain movement"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "atem_tief_aus",
+   "art": "figur",
+   "beschreibung_de": "Ein großer Mann atmet tief aus. Nah.",
+   "suche_en": [
+    "deep exhale male",
+    "heavy sigh man",
+    "long breath out"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "schritte_stein_hall",
+   "art": "ereignis",
+   "beschreibung_de": "Drei Schritte auf Stein mit Hall, sie stoppen. Gang im Kerker.",
+   "suche_en": [
+    "footsteps stone reverb",
+    "steps dungeon echo",
+    "boots on stone hall"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "ketten_klirren_leise",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Kette klirrt einmal leise. Sehr kurz.",
+   "suche_en": [
+    "chain clink soft",
+    "small chain rattle",
+    "light chain jingle"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "H01",
+    "H02"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "marineford_platz",
+   "art": "atmo",
+   "beschreibung_de": "Raumton auf einem riesigen Platz am Meer. Weiter Wind, viele Flaggen flattern, eine große stille Menge, das Meer fern.",
+   "suche_en": [
+    "large crowd quiet murmur",
+    "many flags flapping wind",
+    "open plaza wind ambience"
+   ],
+   "dauer_s": 14.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H02"
+   ],
+   "kennung": [
+    "W09"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 12.65
+  },
+  {
+   "sound_id": "ketten_geruest_knarrt",
+   "art": "ereignis",
+   "beschreibung_de": "Ketten klirren, das Holz eines Gerüsts knarrt.",
+   "suche_en": [
+    "chains rattle wood creak",
+    "wooden scaffold creak",
+    "chain clank wood"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H02"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "lautsprecher_knacken",
+   "art": "ereignis",
+   "beschreibung_de": "Lautsprecher: Knacken, kurzes Pfeifen, dann Hall über einem großen Platz. Ohne Wörter.",
+   "suche_en": [
+    "microphone feedback",
+    "pa speaker crackle",
+    "megaphone feedback squeal"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "menge_raunt",
+   "art": "figur",
+   "beschreibung_de": "Tausende raunen erschrocken. Sehr große Menge, draußen.",
+   "suche_en": [
+    "large crowd gasp",
+    "crowd shocked murmur",
+    "stadium crowd gasp"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H02"
+   ],
+   "kennung": [
+    "W39"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -18.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "marineford_platz_eis",
+   "art": "atmo",
+   "beschreibung_de": "Wie marineford_platz, dazu knackt Eis in der Bucht. Kalt und weit.",
+   "suche_en": [
+    "ice cracking frozen lake",
+    "quiet crowd wind plaza",
+    "frozen bay ice creaks"
+   ],
+   "dauer_s": 12.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H03"
+   ],
+   "kennung": [
+    "W09"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 11.62
+  },
+  {
+   "sound_id": "piraten_jubel_marine_raunt",
+   "art": "figur",
+   "beschreibung_de": "Sehr viele Piraten brüllen und jubeln, eine zweite Menge raunt. Draußen, weit.",
+   "suche_en": [
+    "army war cry",
+    "large crowd roar",
+    "battle cry crowd"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H03"
+   ],
+   "kennung": [
+    "W29",
+    "W39"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "pfeifen_fall",
+   "art": "ereignis",
+   "beschreibung_de": "Pfeifen im Fall, die Tonhöhe sinkt. Ein großes Schiff fällt vom Himmel.",
+   "suche_en": [
+    "falling whistle",
+    "bomb drop whistle",
+    "descending whistle fall"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "aufschlag_schiff_eis",
+   "art": "ereignis",
+   "beschreibung_de": "Aufschlag: Holz kracht auf Eis und Wasser, Gischt. Ohne Schreie.",
+   "suche_en": [
+    "ship crash wood",
+    "ice break splash",
+    "huge wood impact"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -10.0,
+    -10.0
+   ]
+  },
+  {
+   "sound_id": "schrei_verzweifelt_ketten",
+   "art": "figur",
+   "beschreibung_de": "Ein junger Mann schreit verzweifelt, dazu rasseln Ketten. Kein Schmerz.",
+   "suche_en": [
+    "man desperate scream",
+    "male yell anguish",
+    "chains rattle"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H03"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "schlacht_fern",
+   "art": "atmo",
+   "beschreibung_de": "Raumton einer großen Schlacht aus der Ferne. Rufe ohne Wörter, Klingen klirren, dumpfe Kanonen. Keine Schmerzschreie.",
+   "suche_en": [
+    "distant battle ambience",
+    "battlefield swords shouting far",
+    "war crowd distant"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "H04",
+    "I01"
+   ],
+   "kennung": [
+    "W10"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ],
+   "laengster_einsatz_s": 7.97
+  },
+  {
+   "sound_id": "klingen_rufe_nah",
+   "art": "figur",
+   "beschreibung_de": "Klingen klirren nah, Rufe von Kämpfern, ohne Wörter. Keine Schmerzschreie.",
+   "suche_en": [
+    "sword fight clash",
+    "swords clanging shouts",
+    "battle close combat"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "koerper_ruestung_fallen",
+   "art": "ereignis",
+   "beschreibung_de": "Rüstungen und Körper fallen dumpf. Ohne Schmerzschreie.",
+   "suche_en": [
+    "armor fall thud",
+    "bodies collapse dirt",
+    "body fall armor"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H04"
+   ],
+   "kennung": [
+    "W38"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "ketten_atem_stockend",
+   "art": "figur",
+   "beschreibung_de": "Ketten klirren leise, ein junger Mann atmet stockend. Die Schlacht dahinter klingt dumpf wie durch Watte.",
+   "suche_en": [
+    "shaky breathing male",
+    "sobbing breath quiet",
+    "chain clink soft"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "H04"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "schluessel_schloss",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Schlüssel dreht im Schloss, ein Klick.",
+   "suche_en": [
+    "key turn lock",
+    "unlock click metal",
+    "padlock open"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "ketten_fallen",
+   "art": "ereignis",
+   "beschreibung_de": "Ketten fallen schwer auf Holz und rasseln aus. Der hellste Ketten-Ton im Film.",
+   "suche_en": [
+    "chains drop on wood",
+    "heavy chain fall",
+    "chains hit floor"
+   ],
+   "dauer_s": 1.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I01"
+   ],
+   "kennung": [
+    "W22"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -12.0,
+    -12.0
+   ]
+  },
+  {
+   "sound_id": "schritte_stein_schnell",
+   "art": "ereignis",
+   "beschreibung_de": "Schnelle Schritte auf Stein, nah. Rennen. Auch für zwei Läufer.",
+   "suche_en": [
+    "running footsteps stone",
+    "fast footsteps concrete",
+    "running on pavement"
+   ],
+   "dauer_s": 2.0,
+   "schleife": false,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "I01",
+    "I02"
+   ],
+   "kennung": [],
+   "varianten": [
+    "zwei_paar"
+   ],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -18.0
+   ]
+  },
+  {
+   "sound_id": "gummi_schnalzt",
+   "art": "ereignis",
+   "beschreibung_de": "Gummi dehnt sich und schnalzt zurück.",
+   "suche_en": [
+    "rubber stretch snap",
+    "elastic stretch",
+    "rubber band snap"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "piraten_rufe_schiffe",
+   "art": "figur",
+   "beschreibung_de": "Rufe von Piraten von den Schiffen, ohne Wörter, dazu Wellen am Rumpf.",
+   "suche_en": [
+    "men shouting distant",
+    "sailors calling ship",
+    "crowd calling far"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I01"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "ruinen_glut_schlacht",
+   "art": "atmo",
+   "beschreibung_de": "Wie ruinen_glut, darunter sehr leise eine ferne Schlacht (Rufe, Klingen, dumpfe Kanonen). Kann aus ruinen_glut und schlacht_fern gemischt werden.",
+   "suche_en": [
+    "smoldering ruins distant battle",
+    "embers crackle far war",
+    "burnt battlefield ambience"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I02"
+   ],
+   "kennung": [
+    "W10",
+    "W11"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 8.5
+  },
+  {
+   "sound_id": "magma_blubbert",
+   "art": "ereignis",
+   "beschreibung_de": "Glut zischt, Magma blubbert. Nah, heiß.",
+   "suche_en": [
+    "lava bubbling",
+    "magma hiss sizzle",
+    "molten rock"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I02"
+   ],
+   "kennung": [
+    "W16"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "schritt_rutscht_kies",
+   "art": "ereignis",
+   "beschreibung_de": "Ein letzter Schritt rutscht kurz auf Kies und stoppt.",
+   "suche_en": [
+    "foot skid gravel",
+    "shoe slide stop",
+    "gravel scuff short"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I02"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "knie_schutt",
+   "art": "ereignis",
+   "beschreibung_de": "Zwei Knie setzen leise auf Schutt auf. Erschöpfung, kein Sturz.",
+   "suche_en": [
+    "kneel on gravel",
+    "knee drop rubble",
+    "soft impact debris"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [
+    "W42"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "glut_schwillt_an",
+   "art": "ereignis",
+   "beschreibung_de": "Glut schwillt an: Zischen und ein tiefes Grollen bauen sich auf. Nur das Ausholen, der Ton bricht ab.",
+   "suche_en": [
+    "lava rumble build",
+    "magma rising hiss",
+    "fire rumble riser"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [
+    "W16"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -16.0,
+    -16.0
+   ]
+  },
+  {
+   "sound_id": "schlag_dumpf_wasser",
+   "art": "ereignis",
+   "beschreibung_de": "Ein einziger dumpfer, tiefer Schlag, leise, wie durch Wasser gehört. Kein Zischen, kein Reißen, kein Schrei.",
+   "suche_en": [
+    "muffled low thud",
+    "underwater thump",
+    "deep soft impact"
+   ],
+   "dauer_s": 0.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "wind_asche_still",
+   "art": "atmo",
+   "beschreibung_de": "Stille-Stelle: fast Stille. Nur leiser Wind und fallende Asche. Keine Schlacht, keine Glut.",
+   "suche_en": [
+    "very quiet wind",
+    "ash falling quiet",
+    "soft empty wind ambience"
+   ],
+   "dauer_s": 10.0,
+   "schleife": true,
+   "anzahl_einsaetze": 2,
+   "szenen": [
+    "I03",
+    "I04"
+   ],
+   "kennung": [
+    "W11"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -32.0,
+    -32.0
+   ],
+   "laengster_einsatz_s": 8.11
+  },
+  {
+   "sound_id": "fuss_gibt_nach_schutt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Fuß gibt im Schutt leise nach. Kein Aufprall.",
+   "suche_en": [
+    "foot slip gravel soft",
+    "rubble shift step",
+    "soft gravel crunch"
+   ],
+   "dauer_s": 0.4,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "stoff_an_stoff",
+   "art": "ereignis",
+   "beschreibung_de": "Stoff an Stoff, weich. Zwei Menschen halten sich. Kein Aufprall.",
+   "suche_en": [
+    "cloth hug rustle",
+    "soft fabric rub",
+    "clothing embrace foley"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "zettel_brennt",
+   "art": "ereignis",
+   "beschreibung_de": "Ein kleiner Zettel fängt Feuer: feines Knistern.",
+   "suche_en": [
+    "paper burning quiet",
+    "small paper burn",
+    "paper crackle soft"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [
+    "W20"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "zettel_zerfaellt",
+   "art": "ereignis",
+   "beschreibung_de": "Papier zerfällt zu Asche, dazu verklingt der helle Zettel-Ton.",
+   "suche_en": [
+    "paper crumble ash",
+    "ash crumble soft",
+    "chime fade out"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I03"
+   ],
+   "kennung": [
+    "W20"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "atemzuege_ruhig",
+   "art": "figur",
+   "beschreibung_de": "Zwei ruhige Atemzüge eines jungen Mannes. Kein Röcheln, kein Husten.",
+   "suche_en": [
+    "calm breathing male",
+    "slow breaths quiet",
+    "two soft breaths"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "stoff_sinkt_weich",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Hand rutscht von einer Schulter, Stoff sinkt weich zur Seite. Kein Aufprall.",
+   "suche_en": [
+    "cloth slide soft",
+    "soft fabric fall",
+    "hand slip cloth"
+   ],
+   "dauer_s": 0.8,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I04"
+   ],
+   "kennung": [
+    "W37"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -26.0,
+    -26.0
+   ]
+  },
+  {
+   "sound_id": "glocke_fern",
+   "art": "ereignis",
+   "beschreibung_de": "Eine Glocke schlägt einmal, fern, mit langem Ausklang.",
+   "suche_en": [
+    "distant bell toll",
+    "church bell single",
+    "bell ring far"
+   ],
+   "dauer_s": 3.0,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I04"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wirbel_feuer",
+   "art": "uebergang",
+   "beschreibung_de": "Wirbel-Ton mit Feuer: warmes, drehendes Auflodern, etwa 0,9 s. Weich einsetzen, er darf nicht erschrecken.",
+   "suche_en": [
+    "fire swirl whoosh",
+    "flame vortex whoosh",
+    "warm fire swoosh"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I05"
+   ],
+   "kennung": [
+    "W52"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  },
+  {
+   "sound_id": "arena_publikum",
+   "art": "atmo",
+   "beschreibung_de": "Raumton in einer großen Arena. Ein großes Publikum jubelt, weit und mit Hall, Wasser plätschert im Ring, Fahnen schlagen.",
+   "suche_en": [
+    "stadium crowd cheering distant",
+    "arena crowd reverb",
+    "colosseum crowd ambience"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -28.0,
+    -28.0
+   ],
+   "laengster_einsatz_s": 5.38
+  },
+  {
+   "sound_id": "publikum_braust_auf",
+   "art": "figur",
+   "beschreibung_de": "Ein großes Publikum braust kurz auf, ohne verständliche Wörter. Arena, mit Hall.",
+   "suche_en": [
+    "crowd cheer swell",
+    "stadium roar short",
+    "audience cheer burst"
+   ],
+   "dauer_s": 1.5,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I05"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -22.0,
+    -22.0
+   ]
+  },
+  {
+   "sound_id": "grab_wiese",
+   "art": "atmo",
+   "beschreibung_de": "Raumton an einem Grab auf einer Wiese. Wind im Gras und in einer Baumkrone, Blätter fallen, Vögel, das Meer fern. Friedlich.",
+   "suche_en": [
+    "meadow wind birds calm",
+    "wind in tree leaves",
+    "peaceful hilltop breeze"
+   ],
+   "dauer_s": 8.0,
+   "schleife": true,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I06"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -27.0,
+    -27.0
+   ],
+   "laengster_einsatz_s": 4.92
+  },
+  {
+   "sound_id": "windhauch_blaetter",
+   "art": "ereignis",
+   "beschreibung_de": "Ein Windhauch streicht über einen Hut, Blätter rascheln.",
+   "suche_en": [
+    "gentle breeze leaves",
+    "soft wind rustle",
+    "light wind tree leaves"
+   ],
+   "dauer_s": 1.2,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I06"
+   ],
+   "kennung": [],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -24.0,
+    -24.0
+   ]
+  },
+  {
+   "sound_id": "wisch_sog_keramik",
+   "art": "uebergang",
+   "beschreibung_de": "Sog nach innen wie wisch_sog, am Ende ein kleiner Keramik-Klang wie von einer Schale.",
+   "suche_en": [
+    "reverse whoosh suck",
+    "ceramic bowl ting",
+    "small porcelain clink"
+   ],
+   "dauer_s": 0.9,
+   "schleife": false,
+   "anzahl_einsaetze": 1,
+   "szenen": [
+    "I07"
+   ],
+   "kennung": [
+    "W47"
+   ],
+   "varianten": [],
+   "weitere_arten": [],
+   "lautstaerke_db_von_bis": [
+    -20.0,
+    -20.0
+   ]
+  }
+ ]
+}

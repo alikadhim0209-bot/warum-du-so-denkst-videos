@@ -1,0 +1,46 @@
+{
+ "id": "21-R94",
+ "session_id": "wSdGgt1Gx0MvqmBnVfVy",
+ "generation_id": "aRd1rC7SBiqXqQQWzpNu",
+ "voice_id": "FFxOzjvwsscARJlhbn9n",
+ "voice_name": "Philipp - Cinematic German Narrator",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.4,
+ "words": [
+  {
+   "text": "[warmly]",
+   "start": 0,
+   "end": 0.14
+  },
+  {
+   "text": "Dieser",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "text": "Zettel",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "text": "führt",
+   "start": 1.04,
+   "end": 1.2
+  },
+  {
+   "text": "uns",
+   "start": 1.28,
+   "end": 1.36
+  },
+  {
+   "text": "wieder",
+   "start": 1.44,
+   "end": 1.68
+  },
+  {
+   "text": "zusammen.",
+   "start": 1.72,
+   "end": 2.48
+  }
+ ]
+}

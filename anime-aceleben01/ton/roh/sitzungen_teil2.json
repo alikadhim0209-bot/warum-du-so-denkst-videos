@@ -1,0 +1,159 @@
+{
+ "flow_id": "4OgDccMVH9iRzPToxN7I",
+ "aufnahmen": [
+  {
+   "id": "11-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "WmCHv4xy1jMwYcbxzuUi",
+   "skript_text": "[excited] Du gründest deine eigene Bande, die Spade-Piraten. [curious] Unterwegs isst du eine Frucht, die deinen Körper zu Feuer macht. [dramatically] Klingen gehen durch dich hindurch, und deine Faust brennt Schiffe nieder. [excited] Bald nennt dich die ganze Welt „Feuerfaust Ace“.",
+   "sende_text": "[excited] Du gründest deine eigene Bande, die /speɪd/-Piraten. [curious] Unterwegs isst du eine Frucht, die deinen Körper zu Feuer macht. [dramatically] Klingen gehen durch dich hindurch, und deine Faust brennt Schiffe nieder. [excited] Bald nennt dich die ganze Welt „Feuerfaust /eɪs/“."
+  },
+  {
+   "id": "12-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "BEO8KWSMN0JP1FaSjnVg",
+   "skript_text": "[curious] Die Weltregierung bietet dir einen Platz bei den Sieben Samurai an. [serious] Du lehnst ab. [serious] Du willst nur eines: den stärksten Mann der Welt besiegen. [dramatically] Er heißt Whitebeard. [serious] Auf dem Weg zu ihm stellt sich dir der Fischmensch Jinbe entgegen. [tired] Ihr kämpft fünf Tage lang, und keiner gewinnt.",
+   "sende_text": "[curious] Die Weltregierung bietet dir einen Platz bei den Sieben Samurai an. [serious] Du lehnst ab. [serious] Du willst nur eines: den stärksten Mann der Welt besiegen. [dramatically] Er heißt Whitebeard. [serious] Auf dem Weg zu ihm stellt sich dir der Fischmensch /ˈdʒɪnbe/ entgegen. [tired] Ihr kämpft fünf Tage lang, und keiner gewinnt."
+  },
+  {
+   "id": "13-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "baFZSLwDYqH0rYLNPZK1",
+   "skript_text": "[nervous] Dann kommt Whitebeard selbst. [shocked] Ein einziger Schlag, und du liegst am Boden. [dramatically] Du ziehst eine Wand aus Feuer hoch, damit deine Leute fliehen können. [surprised] Whitebeard lacht und streckt dir die Hand hin.",
+   "sende_text": "[nervous] Dann kommt Whitebeard selbst. [shocked] Ein einziger Schlag, und du liegst am Boden. [dramatically] Du ziehst eine Wand aus Feuer hoch, damit deine Leute fliehen können. [surprised] Whitebeard lacht und streckt dir die Hand hin."
+  },
+  {
+   "id": "13-R59",
+   "sprecher": "Whitebeard",
+   "voice_id": "g1jpii0iyvtRs8fqXsd1",
+   "voice_name": "Helmut - German Epic Trailer Voice",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "otqcDaHU1TGM3PHIcKu8",
+   "skript_text": "[excited] [deep voice] Werde mein Sohn!",
+   "sende_text": "[excited] [deep voice] Werde mein Sohn!"
+  },
+  {
+   "id": "14-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "l6GwlLp9E4rD2F5zMtRb",
+   "skript_text": "[surprised] Du wachst auf seinem Schiff auf und bist frei. [curious] Niemand fesselt dich. [angry] Also greifst du ihn an, im Schlaf, beim Essen, mit Messer und mit Feuer. [mischievously] Über hundert Mal. [happy] Jedes Mal fliegst du über Bord, und jedes Mal fischen sie dich wieder raus.",
+   "sende_text": "[surprised] Du wachst auf seinem Schiff auf und bist frei. [curious] Niemand fesselt dich. [angry] Also greifst du ihn an, im Schlaf, beim Essen, mit Messer und mit Feuer. [mischievously] Über hundert Mal. [happy] Jedes Mal fliegst du über Bord, und jedes Mal fischen sie dich wieder raus."
+  },
+  {
+   "id": "15-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "8CBDFzeDlEGSBWK46GfN",
+   "skript_text": "[curious] Du fragst seinen Kommandanten Marco, warum alle diesen Mann Vater nennen. [pause] [serious] Du kniest vor Whitebeard nieder. [excited] Sein Zeichen lässt du dir groß auf den Rücken stechen. [happy] Du wirst Kommandant der zweiten Division.",
+   "sende_text": "[curious] Du fragst seinen Kommandanten Marco, warum alle diesen Mann Vater nennen. [pause] [serious] Du kniest vor Whitebeard nieder. [excited] Sein Zeichen lässt du dir groß auf den Rücken stechen. [happy] Du wirst Kommandant der zweiten Division."
+  },
+  {
+   "id": "15-R66",
+   "sprecher": "Marco",
+   "voice_id": "3LE5xU7hhbe7q6eJpyFI",
+   "voice_name": "Hobbs - Warm, Deep, Masculine",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "bqLtzqfOgwWC11TWyg7M",
+   "skript_text": "[warmly] Weil er uns Söhne nennt. Die Welt hasst uns, aber dieses Wort macht uns glücklich.",
+   "sende_text": "[warmly] Weil er uns Söhne nennt. Die Welt hasst uns, aber dieses Wort macht uns glücklich."
+  },
+  {
+   "id": "16-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "NR4PgCy2c4lrriN4YAAi",
+   "skript_text": "[nervous] Aber ein Geheimnis frisst dich auf. [softly] Eines Nachts sagst du es ihm: Dein Vater war Roger, sein größter Feind. [surprised] Whitebeard lacht nur. [pause] [softly] Zum ersten Mal ist dein Blut jemandem egal. [warmly] Du hast eine Familie.",
+   "sende_text": "[nervous] Aber ein Geheimnis frisst dich auf. [softly] Eines Nachts sagst du es ihm: Dein Vater war /ˈʁɔdʒɐ/, sein größter Feind. [surprised] Whitebeard lacht nur. [pause] [softly] Zum ersten Mal ist dein Blut jemandem egal. [warmly] Du hast eine Familie."
+  },
+  {
+   "id": "16-R73",
+   "sprecher": "Whitebeard",
+   "voice_id": "g1jpii0iyvtRs8fqXsd1",
+   "voice_name": "Helmut - German Epic Trailer Voice",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "0TXejh83S0p6jBS28T49",
+   "skript_text": "[warmly] [deep voice] Ist doch egal, wer dein Vater war. Wir sind alle Kinder des Meeres.",
+   "sende_text": "[warmly] [deep voice] Ist doch egal, wer dein Vater war. Wir sind alle Kinder des Meeres."
+  },
+  {
+   "id": "17-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "Tb4fEEYvWEWVyUefkrpQ",
+   "skript_text": "[serious] In deiner Division dient ein Mann namens Teach. [curious] Er ist seit Jahrzehnten an Bord, lacht viel und will nie nach oben. [excited] Eines Tages findet dein Freund Thatch eine Teufelsfrucht. [nervous] Es ist genau die Frucht, auf die Teach sein Leben lang gewartet hat. [shocked] In der Nacht tötet er Thatch und flieht mit der Frucht.",
+   "sende_text": "[serious] In deiner Division dient ein Mann namens /tiːtʃ/. [curious] Er ist seit Jahrzehnten an Bord, lacht viel und will nie nach oben. [excited] Eines Tages findet dein Freund /θɛtʃ/ eine Teufelsfrucht. [nervous] Es ist genau die Frucht, auf die /tiːtʃ/ sein Leben lang gewartet hat. [shocked] In der Nacht tötet er /θɛtʃ/ und flieht mit der Frucht."
+  },
+  {
+   "id": "18-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "NsDjyNAGUAbf3B6Rth1E",
+   "skript_text": "[sad] Er war dein Mann, also ist es für dich deine Schuld. [serious] Whitebeard hält dich fest. [pause] [angry] Du hörst nicht auf ihn.",
+   "sende_text": "[sad] Er war dein Mann, also ist es für dich deine Schuld. [serious] Whitebeard hält dich fest. [pause] [angry] Du hörst nicht auf ihn."
+  },
+  {
+   "id": "18-R83",
+   "sprecher": "Whitebeard",
+   "voice_id": "g1jpii0iyvtRs8fqXsd1",
+   "voice_name": "Helmut - German Epic Trailer Voice",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "Bj0arvIgOvzYiAOlqJDK",
+   "skript_text": "[serious] [deep voice] Lass ihn laufen. Diesmal habe ich ein schlechtes Gefühl.",
+   "sende_text": "[serious] [deep voice] Lass ihn laufen. Diesmal habe ich ein schlechtes Gefühl."
+  },
+  {
+   "id": "18-R85",
+   "sprecher": "Ace erwachsen",
+   "voice_id": "FFxOzjvwsscARJlhbn9n",
+   "voice_name": "Philipp - Cinematic German Narrator",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "fpT3pgnsXjg095ekPWP5",
+   "skript_text": "[angry] Er hat den Namen meines Vaters beschmutzt!",
+   "sende_text": "[angry] Er hat den Namen meines Vaters beschmutzt!"
+  },
+  {
+   "id": "19-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "4OgDccMVH9iRzPToxN7I",
+   "session_id": "5DEqGqBLNFjff1quqrlH",
+   "skript_text": "[excited] Du springst in ein kleines Boot, das dein Feuer antreibt. [softly] Du fährst allein los. [dramatically] Es ist die Entscheidung, die alles zerstört.",
+   "sende_text": "[excited] Du springst in ein kleines Boot, das dein Feuer antreibt. [softly] Du fährst allein los. [dramatically] Es ist die Entscheidung, die alles zerstört."
+  }
+ ]
+}

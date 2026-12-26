@@ -1,0 +1,36 @@
+{
+ "id": "25-R113",
+ "session_id": "tpgtvVY2s4LMHc0NUbWk",
+ "generation_id": "GhNBnvHbmCeKifSVHxa4",
+ "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+ "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+ "model_id": "eleven_v4",
+ "duration_secs": 1.68,
+ "words": [
+  {
+   "text": "[shouting]",
+   "start": 0,
+   "end": 0.133
+  },
+  {
+   "text": "Ich",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "text": "bin",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "text": "dein",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "text": "Bruder!",
+   "start": 0.8,
+   "end": 1.68
+  }
+ ]
+}

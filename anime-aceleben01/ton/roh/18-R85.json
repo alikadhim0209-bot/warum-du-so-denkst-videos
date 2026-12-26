@@ -1,0 +1,51 @@
+{
+ "id": "18-R85",
+ "session_id": "fpT3pgnsXjg095ekPWP5",
+ "generation_id": "HSwhuAHARlnvveyefUZy",
+ "voice_id": "FFxOzjvwsscARJlhbn9n",
+ "voice_name": "Philipp - Cinematic German Narrator",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.64,
+ "words": [
+  {
+   "text": "[angry]",
+   "start": 0,
+   "end": 0.067
+  },
+  {
+   "text": "Er",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "text": "hat",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "den",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "Namen",
+   "start": 0.68,
+   "end": 0.88
+  },
+  {
+   "text": "meines",
+   "start": 0.92,
+   "end": 1.2
+  },
+  {
+   "text": "Vaters",
+   "start": 1.28,
+   "end": 1.6
+  },
+  {
+   "text": "beschmutzt!",
+   "start": 1.68,
+   "end": 2.64
+  }
+ ]
+}

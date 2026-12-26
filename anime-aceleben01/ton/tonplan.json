@@ -17,9 +17,9 @@
   "Steht in einer Bemerkung ein weiterer Ton ohne eigene Tabellenzeile (D03: „Wusch“ je Wechsel von Tag und Nacht), gibt es dafür keinen Eintrag."
  ],
  "zeiten": {
-  "geschaetzt": true,
-  "echt_bis_satz": 44,
-  "dauer_s": 395.325
+  "geschaetzt": false,
+  "echt_bis_satz": 133,
+  "dauer_s": 431.185
  },
  "mischung": {
   "format": "Stereo, 48 kHz, 24 bit, genau so lang wie der Film",
@@ -132,7 +132,7 @@
    "ort": "Hütte, Wald, Schlucht",
    "ein": "vordergrund bambus",
    "heikel": false,
-   "anzahl": 13
+   "anzahl": 12
   },
   {
    "szene": "B05",
@@ -1441,7 +1441,7 @@
    "satz": 19,
    "wort": "Baum",
    "vorkommen": 1,
-   "versatz_s": 1.0,
+   "versatz_s": 0.5,
    "sound_id": "kiste_deckel_zu",
    "art": "ereignis",
    "lautstaerke_db": -18.0,
@@ -1449,7 +1449,7 @@
    "schleife": false,
    "bis_satz": null,
    "was": "Deckel der Holzkiste klappt zu",
-   "bemerkung": "Versatz +1,0 s. Schatzkiste.",
+   "bemerkung": "Versatz +0,5 s. Schatzkiste.",
    "art_tabelle": "Effekt",
    "bis_wort": null,
    "variante": null,
@@ -1595,28 +1595,6 @@
    "satz": 22,
    "wort": "spuckst",
    "vorkommen": 1,
-   "versatz_s": 0.0,
-   "sound_id": "spucken",
-   "art": "ereignis",
-   "lautstaerke_db": -20.0,
-   "dauer_s": 0.3,
-   "schleife": false,
-   "bis_satz": null,
-   "was": "Spucken, kurz",
-   "bemerkung": "",
-   "art_tabelle": "Effekt",
-   "bis_wort": null,
-   "variante": null,
-   "atmo_wechsel": false,
-   "nur_langfilm": false
-  },
-  {
-   "nr": 53,
-   "teil": 1,
-   "szene": "B04",
-   "satz": 22,
-   "wort": "spuckst",
-   "vorkommen": 1,
    "versatz_s": 0.4,
    "sound_id": "stoff_wischt",
    "art": "ereignis",
@@ -1633,7 +1611,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 54,
+   "nr": 53,
    "teil": 1,
    "szene": "B04",
    "satz": 22,
@@ -1655,7 +1633,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 55,
+   "nr": 54,
    "teil": 1,
    "szene": "B04",
    "satz": 22,
@@ -1677,7 +1655,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 56,
+   "nr": 55,
    "teil": 1,
    "szene": "B04",
    "satz": 23,
@@ -1699,7 +1677,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 57,
+   "nr": 56,
    "teil": 1,
    "szene": "B04",
    "satz": 23,
@@ -1721,7 +1699,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 58,
+   "nr": 57,
    "teil": 1,
    "szene": "B04",
    "satz": 23,
@@ -1743,7 +1721,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 59,
+   "nr": 58,
    "teil": 1,
    "szene": "B05",
    "satz": 24,
@@ -1765,7 +1743,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 60,
+   "nr": 59,
    "teil": 1,
    "szene": "B05",
    "satz": 24,
@@ -1787,7 +1765,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 61,
+   "nr": 60,
    "teil": 1,
    "szene": "B05",
    "satz": 24,
@@ -1809,7 +1787,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 62,
+   "nr": 61,
    "teil": 1,
    "szene": "B05",
    "satz": 25,
@@ -1831,7 +1809,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 63,
+   "nr": 62,
    "teil": 1,
    "szene": "B05",
    "satz": 26,
@@ -1853,7 +1831,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 64,
+   "nr": 63,
    "teil": 1,
    "szene": "B05",
    "satz": 26,
@@ -1875,7 +1853,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 65,
+   "nr": 64,
    "teil": 1,
    "szene": "B05",
    "satz": 26,
@@ -1897,7 +1875,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 66,
+   "nr": 65,
    "teil": 1,
    "szene": "B05",
    "satz": 27,
@@ -1919,7 +1897,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 67,
+   "nr": 66,
    "teil": 1,
    "szene": "B05",
    "satz": 28,
@@ -1941,7 +1919,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 68,
+   "nr": 67,
    "teil": 1,
    "szene": "C01",
    "satz": 29,
@@ -1963,7 +1941,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 69,
+   "nr": 68,
    "teil": 1,
    "szene": "C01",
    "satz": 29,
@@ -1985,7 +1963,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 70,
+   "nr": 69,
    "teil": 1,
    "szene": "C01",
    "satz": 29,
@@ -2007,7 +1985,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 71,
+   "nr": 70,
    "teil": 1,
    "szene": "C01",
    "satz": 29,
@@ -2029,7 +2007,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 72,
+   "nr": 71,
    "teil": 1,
    "szene": "C01",
    "satz": 30,
@@ -2051,7 +2029,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 73,
+   "nr": 72,
    "teil": 1,
    "szene": "C01",
    "satz": 31,
@@ -2073,7 +2051,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 74,
+   "nr": 73,
    "teil": 1,
    "szene": "C01",
    "satz": 31,
@@ -2095,7 +2073,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 75,
+   "nr": 74,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2117,7 +2095,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 76,
+   "nr": 75,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2139,7 +2117,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 77,
+   "nr": 76,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2161,7 +2139,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 78,
+   "nr": 77,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2183,7 +2161,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 79,
+   "nr": 78,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2205,7 +2183,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 80,
+   "nr": 79,
    "teil": 1,
    "szene": "C02",
    "satz": 32,
@@ -2227,7 +2205,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 81,
+   "nr": 80,
    "teil": 1,
    "szene": "C03",
    "satz": 33,
@@ -2249,7 +2227,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 82,
+   "nr": 81,
    "teil": 1,
    "szene": "C03",
    "satz": 33,
@@ -2271,7 +2249,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 83,
+   "nr": 82,
    "teil": 1,
    "szene": "C03",
    "satz": 33,
@@ -2293,7 +2271,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 84,
+   "nr": 83,
    "teil": 1,
    "szene": "C03",
    "satz": 33,
@@ -2315,7 +2293,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 85,
+   "nr": 84,
    "teil": 1,
    "szene": "C03",
    "satz": 34,
@@ -2337,7 +2315,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 86,
+   "nr": 85,
    "teil": 1,
    "szene": "C03",
    "satz": 34,
@@ -2359,7 +2337,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 87,
+   "nr": 86,
    "teil": 1,
    "szene": "C03",
    "satz": 34,
@@ -2381,7 +2359,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 88,
+   "nr": 87,
    "teil": 1,
    "szene": "C03",
    "satz": 35,
@@ -2403,7 +2381,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 89,
+   "nr": 88,
    "teil": 1,
    "szene": "C03",
    "satz": 35,
@@ -2425,7 +2403,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 90,
+   "nr": 89,
    "teil": 1,
    "szene": "C04",
    "satz": 36,
@@ -2447,7 +2425,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 91,
+   "nr": 90,
    "teil": 1,
    "szene": "C04",
    "satz": 36,
@@ -2469,7 +2447,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 92,
+   "nr": 91,
    "teil": 1,
    "szene": "C04",
    "satz": 36,
@@ -2491,7 +2469,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 93,
+   "nr": 92,
    "teil": 1,
    "szene": "C04",
    "satz": 36,
@@ -2513,7 +2491,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 94,
+   "nr": 93,
    "teil": 1,
    "szene": "C04",
    "satz": 37,
@@ -2535,7 +2513,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 95,
+   "nr": 94,
    "teil": 1,
    "szene": "C04",
    "satz": 37,
@@ -2557,7 +2535,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 96,
+   "nr": 95,
    "teil": 1,
    "szene": "C04",
    "satz": 37,
@@ -2579,7 +2557,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 97,
+   "nr": 96,
    "teil": 1,
    "szene": "C04",
    "satz": 38,
@@ -2601,7 +2579,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 98,
+   "nr": 97,
    "teil": 1,
    "szene": "C04",
    "satz": 38,
@@ -2623,7 +2601,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 99,
+   "nr": 98,
    "teil": 1,
    "szene": "C05",
    "satz": 39,
@@ -2645,7 +2623,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 100,
+   "nr": 99,
    "teil": 1,
    "szene": "C05",
    "satz": 39,
@@ -2667,7 +2645,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 101,
+   "nr": 100,
    "teil": 1,
    "szene": "C05",
    "satz": 39,
@@ -2689,7 +2667,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 102,
+   "nr": 101,
    "teil": 1,
    "szene": "C05",
    "satz": 40,
@@ -2711,7 +2689,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 103,
+   "nr": 102,
    "teil": 1,
    "szene": "C05",
    "satz": 41,
@@ -2733,7 +2711,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 104,
+   "nr": 103,
    "teil": 1,
    "szene": "C05",
    "satz": 41,
@@ -2755,7 +2733,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 105,
+   "nr": 104,
    "teil": 1,
    "szene": "C05",
    "satz": 42,
@@ -2777,7 +2755,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 106,
+   "nr": 105,
    "teil": 1,
    "szene": "C06",
    "satz": 43,
@@ -2799,7 +2777,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 107,
+   "nr": 106,
    "teil": 1,
    "szene": "C06",
    "satz": 43,
@@ -2821,7 +2799,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 108,
+   "nr": 107,
    "teil": 1,
    "szene": "C06",
    "satz": 43,
@@ -2843,7 +2821,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 109,
+   "nr": 108,
    "teil": 1,
    "szene": "C06",
    "satz": 44,
@@ -2865,7 +2843,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 110,
+   "nr": 109,
    "teil": 1,
    "szene": "C06",
    "satz": 44,
@@ -2887,7 +2865,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 111,
+   "nr": 110,
    "teil": 1,
    "szene": "C06",
    "satz": 44,
@@ -2909,7 +2887,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 112,
+   "nr": 111,
    "teil": 2,
    "szene": "D01",
    "satz": 45,
@@ -2931,7 +2909,7 @@
    "nur_langfilm": true
   },
   {
-   "nr": 113,
+   "nr": 112,
    "teil": 2,
    "szene": "D01",
    "satz": 45,
@@ -2953,7 +2931,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 114,
+   "nr": 113,
    "teil": 2,
    "szene": "D01",
    "satz": 45,
@@ -2975,7 +2953,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 115,
+   "nr": 114,
    "teil": 2,
    "szene": "D01",
    "satz": 45,
@@ -2997,7 +2975,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 116,
+   "nr": 115,
    "teil": 2,
    "szene": "D01",
    "satz": 45,
@@ -3019,7 +2997,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 117,
+   "nr": 116,
    "teil": 2,
    "szene": "D01",
    "satz": 46,
@@ -3041,7 +3019,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 118,
+   "nr": 117,
    "teil": 2,
    "szene": "D01",
    "satz": 46,
@@ -3063,7 +3041,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 119,
+   "nr": 118,
    "teil": 2,
    "szene": "D01",
    "satz": 47,
@@ -3085,7 +3063,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 120,
+   "nr": 119,
    "teil": 2,
    "szene": "D01",
    "satz": 47,
@@ -3107,7 +3085,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 121,
+   "nr": 120,
    "teil": 2,
    "szene": "D01",
    "satz": 47,
@@ -3129,7 +3107,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 122,
+   "nr": 121,
    "teil": 2,
    "szene": "D01",
    "satz": 47,
@@ -3151,7 +3129,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 123,
+   "nr": 122,
    "teil": 2,
    "szene": "D01",
    "satz": 48,
@@ -3173,7 +3151,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 124,
+   "nr": 123,
    "teil": 2,
    "szene": "D02",
    "satz": 49,
@@ -3195,7 +3173,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 125,
+   "nr": 124,
    "teil": 2,
    "szene": "D02",
    "satz": 49,
@@ -3217,7 +3195,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 126,
+   "nr": 125,
    "teil": 2,
    "szene": "D02",
    "satz": 49,
@@ -3239,7 +3217,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 127,
+   "nr": 126,
    "teil": 2,
    "szene": "D02",
    "satz": 50,
@@ -3261,7 +3239,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 128,
+   "nr": 127,
    "teil": 2,
    "szene": "D02",
    "satz": 51,
@@ -3283,7 +3261,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 129,
+   "nr": 128,
    "teil": 2,
    "szene": "D02",
    "satz": 51,
@@ -3305,7 +3283,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 130,
+   "nr": 129,
    "teil": 2,
    "szene": "D02",
    "satz": 52,
@@ -3327,7 +3305,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 131,
+   "nr": 130,
    "teil": 2,
    "szene": "D03",
    "satz": 53,
@@ -3349,7 +3327,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 132,
+   "nr": 131,
    "teil": 2,
    "szene": "D03",
    "satz": 53,
@@ -3371,7 +3349,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 133,
+   "nr": 132,
    "teil": 2,
    "szene": "D03",
    "satz": 53,
@@ -3393,7 +3371,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 134,
+   "nr": 133,
    "teil": 2,
    "szene": "D03",
    "satz": 54,
@@ -3415,7 +3393,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 135,
+   "nr": 134,
    "teil": 2,
    "szene": "D03",
    "satz": 54,
@@ -3437,7 +3415,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 136,
+   "nr": 135,
    "teil": 2,
    "szene": "D03",
    "satz": 54,
@@ -3459,7 +3437,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 137,
+   "nr": 136,
    "teil": 2,
    "szene": "D04",
    "satz": 55,
@@ -3481,7 +3459,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 138,
+   "nr": 137,
    "teil": 2,
    "szene": "D04",
    "satz": 55,
@@ -3503,7 +3481,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 139,
+   "nr": 138,
    "teil": 2,
    "szene": "D04",
    "satz": 55,
@@ -3525,7 +3503,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 140,
+   "nr": 139,
    "teil": 2,
    "szene": "D04",
    "satz": 56,
@@ -3547,7 +3525,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 141,
+   "nr": 140,
    "teil": 2,
    "szene": "D04",
    "satz": 56,
@@ -3569,7 +3547,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 142,
+   "nr": 141,
    "teil": 2,
    "szene": "D04",
    "satz": 57,
@@ -3591,7 +3569,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 143,
+   "nr": 142,
    "teil": 2,
    "szene": "D04",
    "satz": 57,
@@ -3613,7 +3591,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 144,
+   "nr": 143,
    "teil": 2,
    "szene": "D04",
    "satz": 58,
@@ -3635,7 +3613,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 145,
+   "nr": 144,
    "teil": 2,
    "szene": "D04",
    "satz": 58,
@@ -3657,7 +3635,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 146,
+   "nr": 145,
    "teil": 2,
    "szene": "E01",
    "satz": 60,
@@ -3679,7 +3657,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 147,
+   "nr": 146,
    "teil": 2,
    "szene": "E01",
    "satz": 60,
@@ -3701,7 +3679,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 148,
+   "nr": 147,
    "teil": 2,
    "szene": "E01",
    "satz": 60,
@@ -3723,7 +3701,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 149,
+   "nr": 148,
    "teil": 2,
    "szene": "E01",
    "satz": 61,
@@ -3745,7 +3723,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 150,
+   "nr": 149,
    "teil": 2,
    "szene": "E01",
    "satz": 62,
@@ -3767,7 +3745,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 151,
+   "nr": 150,
    "teil": 2,
    "szene": "E01",
    "satz": 62,
@@ -3789,7 +3767,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 152,
+   "nr": 151,
    "teil": 2,
    "szene": "E01",
    "satz": 62,
@@ -3811,7 +3789,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 153,
+   "nr": 152,
    "teil": 2,
    "szene": "E01",
    "satz": 63,
@@ -3833,7 +3811,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 154,
+   "nr": 153,
    "teil": 2,
    "szene": "E01",
    "satz": 64,
@@ -3855,7 +3833,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 155,
+   "nr": 154,
    "teil": 2,
    "szene": "E01",
    "satz": 64,
@@ -3877,7 +3855,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 156,
+   "nr": 155,
    "teil": 2,
    "szene": "E01",
    "satz": 64,
@@ -3899,7 +3877,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 157,
+   "nr": 156,
    "teil": 2,
    "szene": "E01",
    "satz": 64,
@@ -3921,7 +3899,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 158,
+   "nr": 157,
    "teil": 2,
    "szene": "E02",
    "satz": 65,
@@ -3943,7 +3921,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 159,
+   "nr": 158,
    "teil": 2,
    "szene": "E02",
    "satz": 65,
@@ -3965,7 +3943,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 160,
+   "nr": 159,
    "teil": 2,
    "szene": "E02",
    "satz": 65,
@@ -3987,7 +3965,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 161,
+   "nr": 160,
    "teil": 2,
    "szene": "E02",
    "satz": 65,
@@ -4009,7 +3987,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 162,
+   "nr": 161,
    "teil": 2,
    "szene": "E02",
    "satz": 66,
@@ -4031,7 +4009,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 163,
+   "nr": 162,
    "teil": 2,
    "szene": "E02",
    "satz": 66,
@@ -4053,7 +4031,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 164,
+   "nr": 163,
    "teil": 2,
    "szene": "E03",
    "satz": 67,
@@ -4075,7 +4053,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 165,
+   "nr": 164,
    "teil": 2,
    "szene": "E03",
    "satz": 67,
@@ -4097,7 +4075,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 166,
+   "nr": 165,
    "teil": 2,
    "szene": "E03",
    "satz": 67,
@@ -4119,7 +4097,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 167,
+   "nr": 166,
    "teil": 2,
    "szene": "E03",
    "satz": 68,
@@ -4141,7 +4119,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 168,
+   "nr": 167,
    "teil": 2,
    "szene": "E03",
    "satz": 68,
@@ -4163,7 +4141,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 169,
+   "nr": 168,
    "teil": 2,
    "szene": "E03",
    "satz": 69,
@@ -4185,7 +4163,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 170,
+   "nr": 169,
    "teil": 2,
    "szene": "E03",
    "satz": 69,
@@ -4207,7 +4185,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 171,
+   "nr": 170,
    "teil": 2,
    "szene": "E03",
    "satz": 69,
@@ -4229,7 +4207,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 172,
+   "nr": 171,
    "teil": 2,
    "szene": "E04",
    "satz": 70,
@@ -4251,7 +4229,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 173,
+   "nr": 172,
    "teil": 2,
    "szene": "E04",
    "satz": 70,
@@ -4273,7 +4251,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 174,
+   "nr": 173,
    "teil": 2,
    "szene": "E04",
    "satz": 70,
@@ -4295,7 +4273,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 175,
+   "nr": 174,
    "teil": 2,
    "szene": "E04",
    "satz": 71,
@@ -4317,7 +4295,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 176,
+   "nr": 175,
    "teil": 2,
    "szene": "E04",
    "satz": 71,
@@ -4339,7 +4317,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 177,
+   "nr": 176,
    "teil": 2,
    "szene": "E04",
    "satz": 72,
@@ -4361,7 +4339,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 178,
+   "nr": 177,
    "teil": 2,
    "szene": "E04",
    "satz": 74,
@@ -4383,7 +4361,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 179,
+   "nr": 178,
    "teil": 2,
    "szene": "E04",
    "satz": 74,
@@ -4405,7 +4383,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 180,
+   "nr": 179,
    "teil": 2,
    "szene": "E04",
    "satz": 75,
@@ -4427,7 +4405,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 181,
+   "nr": 180,
    "teil": 2,
    "szene": "E04",
    "satz": 75,
@@ -4449,7 +4427,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 182,
+   "nr": 181,
    "teil": 2,
    "szene": "F01",
    "satz": 76,
@@ -4471,7 +4449,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 183,
+   "nr": 182,
    "teil": 2,
    "szene": "F01",
    "satz": 76,
@@ -4493,7 +4471,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 184,
+   "nr": 183,
    "teil": 2,
    "szene": "F01",
    "satz": 76,
@@ -4515,7 +4493,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 185,
+   "nr": 184,
    "teil": 2,
    "szene": "F01",
    "satz": 76,
@@ -4537,7 +4515,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 186,
+   "nr": 185,
    "teil": 2,
    "szene": "F01",
    "satz": 77,
@@ -4559,7 +4537,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 187,
+   "nr": 186,
    "teil": 2,
    "szene": "F01",
    "satz": 77,
@@ -4581,7 +4559,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 188,
+   "nr": 187,
    "teil": 2,
    "szene": "F02",
    "satz": 78,
@@ -4603,7 +4581,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 189,
+   "nr": 188,
    "teil": 2,
    "szene": "F02",
    "satz": 78,
@@ -4625,7 +4603,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 190,
+   "nr": 189,
    "teil": 2,
    "szene": "F02",
    "satz": 78,
@@ -4647,7 +4625,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 191,
+   "nr": 190,
    "teil": 2,
    "szene": "F02",
    "satz": 79,
@@ -4669,7 +4647,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 192,
+   "nr": 191,
    "teil": 2,
    "szene": "F02",
    "satz": 79,
@@ -4691,7 +4669,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 193,
+   "nr": 192,
    "teil": 2,
    "szene": "F02",
    "satz": 80,
@@ -4713,7 +4691,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 194,
+   "nr": 193,
    "teil": 2,
    "szene": "F02",
    "satz": 80,
@@ -4735,7 +4713,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 195,
+   "nr": 194,
    "teil": 2,
    "szene": "F02",
    "satz": 80,
@@ -4757,7 +4735,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 196,
+   "nr": 195,
    "teil": 2,
    "szene": "F02",
    "satz": 80,
@@ -4779,7 +4757,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 197,
+   "nr": 196,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4801,7 +4779,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 198,
+   "nr": 197,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4823,7 +4801,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 199,
+   "nr": 198,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4845,7 +4823,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 200,
+   "nr": 199,
    "teil": 2,
    "szene": "F03",
    "satz": 81,
@@ -4867,7 +4845,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 201,
+   "nr": 200,
    "teil": 2,
    "szene": "F03",
    "satz": 82,
@@ -4889,7 +4867,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 202,
+   "nr": 201,
    "teil": 2,
    "szene": "F03",
    "satz": 82,
@@ -4911,7 +4889,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 203,
+   "nr": 202,
    "teil": 2,
    "szene": "F03",
    "satz": 83,
@@ -4933,7 +4911,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 204,
+   "nr": 203,
    "teil": 2,
    "szene": "F03",
    "satz": 84,
@@ -4955,7 +4933,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 205,
+   "nr": 204,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -4977,7 +4955,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 206,
+   "nr": 205,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -4999,7 +4977,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 207,
+   "nr": 206,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -5021,7 +4999,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 208,
+   "nr": 207,
    "teil": 2,
    "szene": "F04",
    "satz": 86,
@@ -5043,7 +5021,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 209,
+   "nr": 208,
    "teil": 2,
    "szene": "F04",
    "satz": 87,
@@ -5065,7 +5043,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 210,
+   "nr": 209,
    "teil": 2,
    "szene": "F04",
    "satz": 88,
@@ -5087,7 +5065,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 211,
+   "nr": 210,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5109,7 +5087,7 @@
    "nur_langfilm": true
   },
   {
-   "nr": 212,
+   "nr": 211,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5131,7 +5109,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 213,
+   "nr": 212,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5153,7 +5131,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 214,
+   "nr": 213,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5175,7 +5153,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 215,
+   "nr": 214,
    "teil": 3,
    "szene": "G01",
    "satz": 89,
@@ -5197,7 +5175,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 216,
+   "nr": 215,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5219,7 +5197,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 217,
+   "nr": 216,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5241,7 +5219,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 218,
+   "nr": 217,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5263,7 +5241,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 219,
+   "nr": 218,
    "teil": 3,
    "szene": "G02",
    "satz": 90,
@@ -5285,7 +5263,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 220,
+   "nr": 219,
    "teil": 3,
    "szene": "G02",
    "satz": 91,
@@ -5307,7 +5285,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 221,
+   "nr": 220,
    "teil": 3,
    "szene": "G02",
    "satz": 92,
@@ -5329,7 +5307,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 222,
+   "nr": 221,
    "teil": 3,
    "szene": "G02",
    "satz": 92,
@@ -5351,7 +5329,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 223,
+   "nr": 222,
    "teil": 3,
    "szene": "G02",
    "satz": 93,
@@ -5373,7 +5351,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 224,
+   "nr": 223,
    "teil": 3,
    "szene": "G02",
    "satz": 93,
@@ -5395,7 +5373,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 225,
+   "nr": 224,
    "teil": 3,
    "szene": "G02",
    "satz": 95,
@@ -5417,7 +5395,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 226,
+   "nr": 225,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5439,7 +5417,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 227,
+   "nr": 226,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5461,7 +5439,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 228,
+   "nr": 227,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5483,7 +5461,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 229,
+   "nr": 228,
    "teil": 3,
    "szene": "G03",
    "satz": 96,
@@ -5505,7 +5483,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 230,
+   "nr": 229,
    "teil": 3,
    "szene": "G03",
    "satz": 97,
@@ -5527,7 +5505,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 231,
+   "nr": 230,
    "teil": 3,
    "szene": "G03",
    "satz": 98,
@@ -5549,7 +5527,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 232,
+   "nr": 231,
    "teil": 3,
    "szene": "G03",
    "satz": 99,
@@ -5571,7 +5549,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 233,
+   "nr": 232,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5593,7 +5571,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 234,
+   "nr": 233,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5615,7 +5593,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 235,
+   "nr": 234,
    "teil": 3,
    "szene": "G03",
    "satz": 100,
@@ -5637,7 +5615,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 236,
+   "nr": 235,
    "teil": 3,
    "szene": "G03",
    "satz": 101,
@@ -5659,7 +5637,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 237,
+   "nr": 236,
    "teil": 3,
    "szene": "G03",
    "satz": 101,
@@ -5681,7 +5659,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 238,
+   "nr": 237,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5703,7 +5681,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 239,
+   "nr": 238,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5725,7 +5703,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 240,
+   "nr": 239,
    "teil": 3,
    "szene": "H01",
    "satz": 102,
@@ -5747,7 +5725,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 241,
+   "nr": 240,
    "teil": 3,
    "szene": "H01",
    "satz": 103,
@@ -5769,7 +5747,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 242,
+   "nr": 241,
    "teil": 3,
    "szene": "H01",
    "satz": 104,
@@ -5791,7 +5769,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 243,
+   "nr": 242,
    "teil": 3,
    "szene": "H01",
    "satz": 104,
@@ -5813,7 +5791,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 244,
+   "nr": 243,
    "teil": 3,
    "szene": "H01",
    "satz": 105,
@@ -5835,7 +5813,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 245,
+   "nr": 244,
    "teil": 3,
    "szene": "H01",
    "satz": 106,
@@ -5857,7 +5835,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 246,
+   "nr": 245,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5879,7 +5857,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 247,
+   "nr": 246,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5901,7 +5879,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 248,
+   "nr": 247,
    "teil": 3,
    "szene": "H02",
    "satz": 107,
@@ -5923,7 +5901,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 249,
+   "nr": 248,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5945,7 +5923,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 250,
+   "nr": 249,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5967,7 +5945,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 251,
+   "nr": 250,
    "teil": 3,
    "szene": "H02",
    "satz": 108,
@@ -5989,7 +5967,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 252,
+   "nr": 251,
    "teil": 3,
    "szene": "H02",
    "satz": 109,
@@ -6011,7 +5989,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 253,
+   "nr": 252,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6033,7 +6011,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 254,
+   "nr": 253,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6055,7 +6033,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 255,
+   "nr": 254,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6077,7 +6055,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 256,
+   "nr": 255,
    "teil": 3,
    "szene": "H03",
    "satz": 110,
@@ -6099,7 +6077,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 257,
+   "nr": 256,
    "teil": 3,
    "szene": "H03",
    "satz": 111,
@@ -6121,7 +6099,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 258,
+   "nr": 257,
    "teil": 3,
    "szene": "H03",
    "satz": 111,
@@ -6143,7 +6121,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 259,
+   "nr": 258,
    "teil": 3,
    "szene": "H03",
    "satz": 112,
@@ -6165,7 +6143,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 260,
+   "nr": 259,
    "teil": 3,
    "szene": "H03",
    "satz": 112,
@@ -6187,7 +6165,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 261,
+   "nr": 260,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6209,7 +6187,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 262,
+   "nr": 261,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6231,7 +6209,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 263,
+   "nr": 262,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6253,7 +6231,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 264,
+   "nr": 263,
    "teil": 3,
    "szene": "H04",
    "satz": 114,
@@ -6275,7 +6253,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 265,
+   "nr": 264,
    "teil": 3,
    "szene": "H04",
    "satz": 115,
@@ -6297,7 +6275,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 266,
+   "nr": 265,
    "teil": 3,
    "szene": "H04",
    "satz": 116,
@@ -6319,7 +6297,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 267,
+   "nr": 266,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6341,7 +6319,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 268,
+   "nr": 267,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6363,7 +6341,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 269,
+   "nr": 268,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6385,7 +6363,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 270,
+   "nr": 269,
    "teil": 3,
    "szene": "I01",
    "satz": 117,
@@ -6407,7 +6385,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 271,
+   "nr": 270,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6429,7 +6407,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 272,
+   "nr": 271,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6451,7 +6429,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 273,
+   "nr": 272,
    "teil": 3,
    "szene": "I01",
    "satz": 118,
@@ -6473,7 +6451,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 274,
+   "nr": 273,
    "teil": 3,
    "szene": "I01",
    "satz": 119,
@@ -6495,7 +6473,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 275,
+   "nr": 274,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6517,7 +6495,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 276,
+   "nr": 275,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6539,7 +6517,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 277,
+   "nr": 276,
    "teil": 3,
    "szene": "I02",
    "satz": 120,
@@ -6561,7 +6539,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 278,
+   "nr": 277,
    "teil": 3,
    "szene": "I02",
    "satz": 121,
@@ -6583,7 +6561,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 279,
+   "nr": 278,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6605,7 +6583,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 280,
+   "nr": 279,
    "teil": 3,
    "szene": "I02",
    "satz": 122,
@@ -6627,7 +6605,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 281,
+   "nr": 280,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6649,7 +6627,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 282,
+   "nr": 281,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6671,7 +6649,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 283,
+   "nr": 282,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6693,7 +6671,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 284,
+   "nr": 283,
    "teil": 3,
    "szene": "I03",
    "satz": 123,
@@ -6715,7 +6693,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 285,
+   "nr": 284,
    "teil": 3,
    "szene": "I03",
    "satz": 124,
@@ -6737,7 +6715,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 286,
+   "nr": 285,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6759,7 +6737,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 287,
+   "nr": 286,
    "teil": 3,
    "szene": "I03",
    "satz": 125,
@@ -6781,7 +6759,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 288,
+   "nr": 287,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6803,7 +6781,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 289,
+   "nr": 288,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6825,7 +6803,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 290,
+   "nr": 289,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6847,7 +6825,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 291,
+   "nr": 290,
    "teil": 3,
    "szene": "I03",
    "satz": 127,
@@ -6869,7 +6847,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 292,
+   "nr": 291,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6891,7 +6869,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 293,
+   "nr": 292,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6913,7 +6891,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 294,
+   "nr": 293,
    "teil": 3,
    "szene": "I04",
    "satz": 128,
@@ -6935,7 +6913,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 295,
+   "nr": 294,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -6957,7 +6935,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 296,
+   "nr": 295,
    "teil": 3,
    "szene": "I04",
    "satz": 130,
@@ -6979,7 +6957,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 297,
+   "nr": 296,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7001,7 +6979,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 298,
+   "nr": 297,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7023,7 +7001,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 299,
+   "nr": 298,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7045,7 +7023,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 300,
+   "nr": 299,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7067,7 +7045,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 301,
+   "nr": 300,
    "teil": 3,
    "szene": "I05",
    "satz": 131,
@@ -7089,7 +7067,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 302,
+   "nr": 301,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7111,7 +7089,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 303,
+   "nr": 302,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7133,7 +7111,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 304,
+   "nr": 303,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7155,7 +7133,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 305,
+   "nr": 304,
    "teil": 3,
    "szene": "I06",
    "satz": 132,
@@ -7177,7 +7155,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 306,
+   "nr": 305,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7199,7 +7177,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 307,
+   "nr": 306,
    "teil": 3,
    "szene": "I07",
    "satz": 133,
@@ -7221,7 +7199,7 @@
    "nur_langfilm": false
   },
   {
-   "nr": 308,
+   "nr": 307,
    "teil": 3,
    "szene": "I07",
    "satz": 133,

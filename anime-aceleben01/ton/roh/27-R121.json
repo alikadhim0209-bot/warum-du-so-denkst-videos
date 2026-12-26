@@ -1,0 +1,61 @@
+{
+ "id": "27-R121",
+ "session_id": "VYTBz8YXH81uqctVUlUS",
+ "generation_id": "vgES1pTfSYrpdn9jmMy8",
+ "voice_id": "ndyktyz9kUWVz5ifOP2H",
+ "voice_name": "Christoph - Cold German precision",
+ "model_id": "eleven_v4",
+ "duration_secs": 3.76,
+ "words": [
+  {
+   "text": "[sarcastic]",
+   "start": 0,
+   "end": 0.144
+  },
+  {
+   "text": "Whitebeard",
+   "start": 0.16,
+   "end": 0.72
+  },
+  {
+   "text": "ist",
+   "start": 0.8,
+   "end": 0.96
+  },
+  {
+   "text": "nur",
+   "start": 1,
+   "end": 1.12
+  },
+  {
+   "text": "ein",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "text": "Versager",
+   "start": 1.48,
+   "end": 2
+  },
+  {
+   "text": "aus",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "text": "einer",
+   "start": 2.24,
+   "end": 2.48
+  },
+  {
+   "text": "alten",
+   "start": 2.56,
+   "end": 2.88
+  },
+  {
+   "text": "Zeit!",
+   "start": 2.96,
+   "end": 3.76
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "29-R129",
+ "session_id": "NWLoNwPFlsaopgu69ERk",
+ "generation_id": "b9R7zrh9qXuxXpsGl7VK",
+ "voice_id": "FFxOzjvwsscARJlhbn9n",
+ "voice_name": "Philipp - Cinematic German Narrator",
+ "model_id": "eleven_v4",
+ "duration_secs": 2.4,
+ "words": [
+  {
+   "text": "[softly]",
+   "start": 0,
+   "end": 0.073
+  },
+  {
+   "text": "[warmly]",
+   "start": 0.087,
+   "end": 0.145
+  },
+  {
+   "text": "Danke,",
+   "start": 0.16,
+   "end": 0.88
+  },
+  {
+   "text": "dass",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "text": "ihr",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "text": "mich",
+   "start": 1.253,
+   "end": 1.36
+  },
+  {
+   "text": "geliebt",
+   "start": 1.44,
+   "end": 1.76
+  },
+  {
+   "text": "habt.",
+   "start": 1.84,
+   "end": 2.4
+  }
+ ]
+}

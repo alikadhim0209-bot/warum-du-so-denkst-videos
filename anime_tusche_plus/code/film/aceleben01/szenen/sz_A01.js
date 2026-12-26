@@ -36,10 +36,10 @@ function armAussen(fig, X, ziel, handWinkel = null) {
 }
 
 /** Staubwolke aus deckenden Bällchen mit Tuscherand. zeichne(t, t0, [x, y], { dauer, radius, hoch, groesse }). Hängt nur an t. */
-function wolke(b, ebene, n, seed) {
+function wolke(b, ebene, n, seed, kontur = 0.5) {
   const g = gruppe(b, ebene), ms = [];
-  const ball = chaikin(Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * TAU, r = i % 2 ? 0.8 : 1.08; return [Math.cos(a) * r * 46, Math.sin(a) * r * 38]; }), 2);
-  for (let i = 0; i < n; i++) { const m = form(b.stil, ball, i % 3 === 1 ? STAUB_D : STAUB, { kontur: 0.5, ordnung: i }); g.add(m); ms.push(m); }
+  const ball = Array.from({ length: 56 }, (_, i) => { const a = (i / 56) * TAU, r = 0.84 + 0.24 * Math.abs(Math.sin(a * 3.5 + 0.4)); return [Math.cos(a) * r * 48, Math.sin(a) * r * 40]; });   // runde Wölkchen mit 7 Bäuchen
+  for (let i = 0; i < n; i++) { const m = form(b.stil, ball, i % 3 === 1 ? STAUB_D : STAUB, { kontur, ordnung: i }); g.add(m); ms.push(m); }
   g.visible = false;
   return { gruppe: g, zeichne(t, t0, p, { dauer = 0.9, radius = 120, hoch = 60, groesse = 1 } = {}) {
     const u = (t - t0) / dauer, an = u > 0 && u < 1; g.visible = an; if (!an) return;
@@ -90,7 +90,7 @@ export const szene = {
     b.ebene(sil.wurzel, 80); setzeEbene(sil, 80); alsSchattenriss(sil, 0x241a26);
     sil.wurzel.scale.x *= -1;                                             // von hinten gesehen: Rohr auf der anderen Bildseite
     // ---------- Staub und Sterne
-    const wTreff = wolke(b, 72, 18, 11), wLand = [0, 1, 2].map((i) => wolke(b, 73, 9, 31 + 7 * i)), wFuss = wolke(b, 63, 6, 5);
+    const wTreff = wolke(b, 72, 18, 11, 0.2), wLand = [0, 1, 2].map((i) => wolke(b, 73, 9, 31 + 7 * i, 0.33)), wFuss = wolke(b, 63, 6, 5);
     const stTreff = sterne(b, 74, 6), stKopf = [0, 1, 2].map(() => sterne(b, 74, 3));
 
     // ---------- Einstellungen

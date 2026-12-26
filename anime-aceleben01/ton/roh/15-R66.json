@@ -1,0 +1,91 @@
+{
+ "id": "15-R66",
+ "session_id": "bqLtzqfOgwWC11TWyg7M",
+ "generation_id": "7rruVmZq2ZyQgcPC54gs",
+ "voice_id": "3LE5xU7hhbe7q6eJpyFI",
+ "voice_name": "Hobbs - Warm, Deep, Masculine",
+ "model_id": "eleven_v4",
+ "duration_secs": 5.44,
+ "words": [
+  {
+   "text": "[warmly]",
+   "start": 0,
+   "end": 0.128
+  },
+  {
+   "text": "Weil",
+   "start": 0.144,
+   "end": 0.24
+  },
+  {
+   "text": "er",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "text": "uns",
+   "start": 0.52,
+   "end": 0.64
+  },
+  {
+   "text": "Söhne",
+   "start": 0.68,
+   "end": 1.04
+  },
+  {
+   "text": "nennt.",
+   "start": 1.08,
+   "end": 1.64
+  },
+  {
+   "text": "Die",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "text": "Welt",
+   "start": 2,
+   "end": 2.24
+  },
+  {
+   "text": "hasst",
+   "start": 2.32,
+   "end": 2.64
+  },
+  {
+   "text": "uns,",
+   "start": 2.8,
+   "end": 3.2
+  },
+  {
+   "text": "aber",
+   "start": 3.32,
+   "end": 3.44
+  },
+  {
+   "text": "dieses",
+   "start": 3.52,
+   "end": 3.84
+  },
+  {
+   "text": "Wort",
+   "start": 3.92,
+   "end": 4.24
+  },
+  {
+   "text": "macht",
+   "start": 4.4,
+   "end": 4.56
+  },
+  {
+   "text": "uns",
+   "start": 4.64,
+   "end": 4.72
+  },
+  {
+   "text": "glücklich.",
+   "start": 4.8,
+   "end": 5.52
+  }
+ ]
+}
