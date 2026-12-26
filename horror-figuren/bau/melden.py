@@ -12,8 +12,8 @@ G = {  # Gesichter (Gesunde und spaetere Fassung teilen den Kopf: es ist dieselb
     dict(form='gerade', brauen=.062, braue='#6b6259', nase=1, lidform='haengend', falten=1, stirn=2, ecken=0, kinn=0), dict(haut='#d9ab8c', lippe='#a56a5c', wange='#cf8468'), dict(rp=.13, ri=.38, iris='#5a6a52')),
  'romy': (dict(kopf=[('raute', .55), ('oval', .4)], kiefer=[('weich', .5), ('kurz', .35)], augen=[('gross', .55), ('weit', .35)], nase=[('kurz', .5), ('spitz', .35)], mund=[('voll', .5), ('schmoll', .3)], ohr=('rund', .5), wange=('hoch', .4), koerper=[('langbeinig', .4)]),
     dict(jung=1, lidform='rund', form='gerade', brauen=.046, braue='#5e2e18', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#f1cdb2', lippe='#b9605a', wange='#e59479', nagel='#d8a694'), dict(rp=.14, ri=.43, iris='#5b7d3e')),
- 'levin': (dict(kopf=[('eierkopf', .45), ('eckig', .35)], kiefer=[('kantig', .45), ('vor', .25)], augen=[('mandel', .55), ('eng', .25)], nase=[('breit', .35), ('lang', .3)], mund=[('herz', .5), ('breit', .3)], ohr=[('abstehend', .35)], stirn=('schlaefen', .3), koerper=[('v', .55), ('langbeinig', .3)]),
-    dict(jung=1, lidform='mandel', form='bogen', brauen=.066, braue='#1c1310', nase='breit', ecken=0, kinn=0), dict(haut='#b9835c', lippe='#94574a', wange='#c2785a', nagel='#d0a184'), dict(rp=.15, ri=.42, iris='#4a2c16')),
+ 'levin': (dict(kopf=[('eierkopf', .45), ('eckig', .35)], kiefer=[('kantig', .45), ('vor', .25)], augen=[('riesig', .9), ('weit', .3)], nase=[('breit', .35), ('lang', .3)], mund=[('voll', .4)], ohr=[('abstehend', .35)], stirn=('schlaefen', .3), koerper=[('v', .55), ('langbeinig', .3)]),
+    dict(jung=1, lidform='rund', form='gerade', brauen=.066, braue='#1c1310', nase='breit', ecken=0, kinn=0), dict(haut='#b9835c', lippe='#94574a', wange='#c2785a', nagel='#d0a184'), dict(rp=.15, ri=.34, iris='#4a2c16')),
  'enno': (dict(kopf=[('schmal', .5), ('birne', .3)], kiefer=[('fliehend', .5), ('lang', .3)], augen=[('schlupf', .6), ('tiefsitzend', .3)], nase=[('schief', .5), ('schmal', .4)], mund=[('klein', .4), ('tief', .4)], ohr=[('gross', .45), ('spitz', .3)], wange=('flach', .7), koerper=[('schwanenhals', .7), ('schmal', .8)]),
     dict(jung=1, lidform='schlupf', form='duenn', brauen=.058, braue='#a07c40', nase='schief', ecken=0, kinn=0), dict(haut='#ecd3bf', lippe='#b87a70', wange='#e2a58f'), dict(rp=.14, ri=.38, iris='#6f8fa6')),
 }
@@ -50,7 +50,7 @@ def romy():
     f.striche_gesicht().augen(weiss='#f6f2ec').mund(zahn='#f6f2e8'); f.haar(dict(pony=30, seite=-30, hinten=-46, langvorn=1.5, lang=1.7, farbe='#8a3a1c', breite=15, wild=1.1, scheitel=24, dicke=.13, bausch=.35))
     f.kleid('toigo_wool_pants', ['#2f4364']).kleid('shoes05', ['#e6e0d2', '#b9b2a2']).kleid('toigo_fisherman_sweater', ['#2f6b62'], lift=.08, falten=.04); f.fertig(AUS + 'romy.glb')
 def levin():
-    f = Figur(dict(id='melden.levin', name='Levin', kopf=1.04, makro=dict(gender=1, age=.45, muscle=.55, weight=.42, height=.62, african=.35), farben=dict(ringstark=0)))
+    f = Figur(dict(id='melden.levin', name='Levin', kopf=1.04, makro=dict(gender=1, age=.45, muscle=.55, weight=.42, height=.62, african=.25), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f4f0e8').mund(zahn='#f6f2e8'); f.haar(dict(pony=34, seite=8, hinten=-24, dicke=.17, farbe='#1d1512', breite=9, wild=2.2, reihen=4, scheitel=0))
     f.kleid('toigo_wool_pants', ['#26282e']).kleid('shoes01', ['#c9c4b8', '#8a2a22']).kleid('toigo_fisherman_sweater', ['#8a2f2a'], lift=.10, falten=.05); kapuze(f, '#7a2824', '#4a1a18', unten=True); f.fertig(AUS + 'levin.glb')
 def enno(krank=False):
