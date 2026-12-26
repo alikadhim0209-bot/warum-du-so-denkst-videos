@@ -53,7 +53,7 @@ export const szene = {
       if (vorWb) {
         const k = weich(t, tKnie - 0.1, tKnie + 0.65);
         ruhe(ace, t, { seed: 6, x: KX, y: A.vor_sitz[1], staerke: 0.5 }); knien(ace, k, { bein: 'R' });
-        gefuehl(ace, 'ernst'); if (e === 'ace') { const h = weich(t, t68 - 0.62, t68 - 0.25); schauZu(ace, h > 0.5 ? [SX, 960] : [KX + 60, 420], 1); ace.knochen.kopf.rotation.z -= 0.08 * (1 - h); if (h > 0.5) gefuehl(ace, 'neutral'); }
+        gefuehl(ace, 'ernst'); if (e === 'ace') { const h = weich(t, t68 - 0.62, t68 - 0.25); schauZu(ace, h > 0.5 ? [SX, 960] : [KX + 60, 420], 1); ace.knochen.kopf.rotation.z -= 0.08 * (1 - h); if (h > 0.5) { gefuehl(ace, 'neutral'); ace.zustand.blick = [0.6, 0.1]; } }
         else schauZu(ace, k < 0.6 ? [SX, 1150] : [KX + 60, 420], 0.9);
         ace.zustand.mundAuf = 0;
         ruhe(wb, t, { seed: 3, x: SX, y: SY, staerke: 0.5 }); pose(wb, 1, 'thronen', { fuesse: false }); gefuehl(wb, 'laecheln'); schauZu(wb, [KX, 780], 0.9);
