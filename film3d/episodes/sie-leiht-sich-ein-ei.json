@@ -1,0 +1,963 @@
+{
+ "slug": "sie-leiht-sich-ein-ei",
+ "channel": "psyche",
+ "title": "Er hasst sie. Sie bittet ihn um ein EI.",
+ "question": "Warum bittet Lena ausgerechnet den Nachbarn um ein Ei, der sie hasst?",
+ "description": "Viktor klebt Lena jeden Morgen böse Zettel an die Tür. Sie klingelt und leiht sich ein Ei. (Erfundene Geschichte, der Ben-Franklin-Effekt ist echt: Wer jemandem einen Gefallen tut, mag ihn danach oft lieber. Untersucht unter anderem von Jecker und Landy, 1969.)",
+ "hashtags": [
+  "#psychologie",
+  "#nachbarn",
+  "#benfranklineffekt",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "ben franklin effekt",
+  "benjamin franklin effekt",
+  "nachbarn",
+  "streit mit nachbarn",
+  "sympathie",
+  "gefallen",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Hättest du bei Viktor geklingelt? Und was hat sich dein Nachbar schon mal bei dir geliehen? Schreib es mir. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "Nur EIN Ei",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Jecker, J. und Landy, D. (1969): Liking a person as a function of doing him a favour. Human Relations 22(4), 371-378: Teilnehmer, die der Versuchsleiter persönlich um Rückgabe des gewonnenen Geldes bat, mochten ihn danach mehr als die Vergleichsgruppen. Gestützt von Niiya (2016), Journal of Social Psychology 156(2), 211-221 (Japan und USA; Wirkung der persönlichen Bitte, andere Erklärung als Dissonanz). Per Websuche über Zusammenfassungen geprüft, Originaltexte nicht gelesen: https://en.wikipedia.org/wiki/Ben_Franklin_effect , https://time.com/6987094/doing-favors-benjamin-franklin-effect-essay . Kleine Studien, deshalb im Film \"oft\" und kein Versprechen. Der Verlauf über Wochen und die Zettel sind erfunden.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[serious] Viktor hasst seine Nachbarin Lena."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[curious] Ihre Antwort? Sie leiht sich bei ihm ein Ei."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "[serious] Jeden Morgen klebt ein Zettel an ihrer Tür."
+  },
+  {
+   "id": "l4",
+   "who": "viktor",
+   "text": "[angry] Sie duschen zu laut! Und Ihr Toast stinkt!"
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[calm] Lena entschuldigt sich nicht. Sie schenkt ihm auch nichts."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "[curious] Sie klingelt."
+  },
+  {
+   "id": "l7",
+   "who": "viktor",
+   "text": "[annoyed] Was wollen Sie denn?"
+  },
+  {
+   "id": "l8",
+   "who": "lena",
+   "text": "[friendly] Hätten Sie vielleicht ein Ei für mich?"
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[whispers] Stille. Dann holt er wirklich eins."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[surprised] Am nächsten Morgen steht auf dem Zettel zum ersten Mal: bitte."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[curious] Eine Woche später braucht sie einen Schraubenzieher."
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[grumpy] Kreuz oder Schlitz?"
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[laughs softly] Vor ihrer Tür liegen beide."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[curious] In der dritten Woche will sie sein Kuchenrezept."
+  },
+  {
+   "id": "l15",
+   "who": "viktor",
+   "text": "[touched] Das ist von meiner Mutter. Danach hat noch nie jemand gefragt."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[warm] Der nächste Zettel ist das Rezept. Darunter steht: Klingeln Sie ruhig."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[curious] Dann öffnet Karim Lenas Kühlschrank."
+  },
+  {
+   "id": "l18",
+   "who": "karim",
+   "text": "[confused] Lena? Warum hast du dreißig Eier?"
+  },
+  {
+   "id": "l19",
+   "who": "lena",
+   "text": "[laughs softly] Ich hab nie eins gebraucht."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[calm] Das ist der Ben-Franklin-Effekt: Wer uns einen Gefallen tut, mag uns danach oft lieber."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[curious] Am Sonntag klingelt es bei Lena."
+  },
+  {
+   "id": "l22",
+   "who": "viktor",
+   "text": "[embarrassed] Hätten Sie vielleicht ein Ei für mich?"
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[whispers] Dabei hat Viktor selbst noch neun."
+  },
+  {
+   "id": "l24",
+   "who": "erzaehler",
+   "text": "[laughs softly] Aber offiziell gilt weiterhin:"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht_arme_verschraenkt",
+     "emotion": "wuetend",
+     "look": "lena",
+     "empty": "RL"
+    }
+   ],
+   "note": "Viktor in seiner Wohnungstür, Arme verschränkt, starrt wütend. Dasselbe Bild wie ganz am Schluss.",
+   "partner": "davor"
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "insert",
+   "move": "rein",
+   "insert": {
+    "kind": "tasse",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "ei_tasse"
+    }
+   },
+   "note": "Ein einzelnes Ei in einer blauen Tasse. Mehr nicht."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l3",
+     "word": 3,
+     "prompt": "paper pressed onto a wooden door",
+     "secs": 0.7
+    }
+   ],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "eigen": "tuerzettel",
+     "text": "RUHE!\nSie duschen\nzu laut!"
+    }
+   },
+   "note": "Zettel mit Klebeband an Lenas grüner Tür, dicker Filzstift: RUHE! Sie duschen zu laut!"
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht_arme_verschraenkt",
+     "emotion": "wuetend",
+     "look": "lena",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l4",
+       "word": 5,
+       "emotion": "genervt"
+      }
+     ]
+    }
+   ],
+   "note": "Viktor schimpft ins Treppenhaus.",
+   "partner": "davor"
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "totale",
+   "set": "flur",
+   "variant": "tag",
+   "door": "zu",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "lena",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": [
+      -0.3,
+      1.0,
+      1.5
+     ],
+     "empty": "RL"
+    }
+   ],
+   "note": "Lena steht mit leeren Händen vor Viktors geschlossener Tür. Kein Geschenk, keine Blumen.",
+   "kamera": [
+    [
+     1.15,
+     -1.05,
+     1.5
+    ],
+    [
+     -0.18,
+     0.35,
+     1.12
+    ],
+    2.1,
+    5.6
+   ]
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l6",
+     "word": 1,
+     "prompt": "apartment door bell, single ring",
+     "secs": 1.2
+    }
+   ],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Viktor"
+     ],
+     "finger": "erwachsen",
+     "wer": "lena"
+    }
+   },
+   "note": "Finger auf dem Klingelknopf neben dem Schild Viktor."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "tuer_auf",
+     "line": "l7",
+     "word": 0,
+     "prompt": "old apartment door opens",
+     "secs": 0.8,
+     "at": 0
+    }
+   ],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": "lena",
+     "empty": "RL"
+    }
+   ],
+   "note": "Viktor macht auf und ist sofort genervt.",
+   "partner": "davor"
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "note": "Lena fragt völlig entspannt und freundlich.",
+   "partner": "offen"
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "tasse",
+    "variant": "tag",
+    "surface": "hand",
+    "data": {
+     "eigen": "ei_hand"
+    }
+   },
+   "note": "Viktors Hand hält die blaue Tasse mit dem Ei hin."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "papier_andruecken",
+     "line": "l10",
+     "word": 0,
+     "prompt": "paper pressed onto a wooden door",
+     "secs": 0.7
+    }
+   ],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "eigen": "tuerzettel",
+     "text": "BITTE\nleiser\nduschen."
+    }
+   },
+   "note": "Neuer Zettel an Lenas Tür, kleiner geschrieben: Bitte leiser duschen."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "buero",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "strahlt",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "note": "Eine Woche später, andere Kleidung: Lena steht wieder da.",
+   "partner": "offen"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "lena",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l12",
+       "word": 2,
+       "emotion": "schmunzelt",
+       "staerke": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "Viktor will brummig sein, ist aber sofort Fachmann.",
+   "partner": "davor"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "stift_ablegen",
+     "line": "l13",
+     "word": 0,
+     "prompt": "small tool put down on doormat",
+     "secs": 0.6
+    }
+   ],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "schraubenzieher",
+     "text": "Sicher ist\nsicher.  V."
+    }
+   },
+   "note": "Zwei Schraubenzieher auf der Fußmatte, dazu ein Zettel: Sicher ist sicher. V."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "strasse",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "note": "Dritte Woche, Lena im Mantel vor Viktors Tür.",
+   "partner": "offen"
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "lena",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l15",
+       "word": 5,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "note": "Zum ersten Mal wird Viktors Gesicht weich.",
+   "partner": "davor"
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "eigen": "rezept",
+     "text": "Mutters Apfelkuchen\n4 Äpfel, 3 Eier\nKlingeln Sie ruhig!\nV."
+    }
+   },
+   "note": "Handgeschriebenes Rezept an Lenas Tür: Mutters Apfelkuchen, Zutaten, darunter: Klingeln Sie ruhig. V."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "pause": 0.5,
+   "sfx": [
+    {
+     "name": "kuehlschrank_auf",
+     "line": "l17",
+     "word": 2,
+     "prompt": "fridge door opens with soft suction sound and faint glass rattle",
+     "secs": 1.0
+    }
+   ],
+   "type": "insert",
+   "move": "rein",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "eigen": "kuehlschrank"
+    }
+   },
+   "note": "Kühlschrank von innen: Eierkartons, Schalen voller Eier, überall Eier."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "karim",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": [
+      1.7,
+      0.9,
+      1.0
+     ],
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 1,
+       "look": "lena"
+      }
+     ]
+    }
+   ],
+   "partner": "raum",
+   "note": "Karim steht in Lenas Küche und versteht nichts."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "kamera",
+     "empty": "RL"
+    }
+   ],
+   "note": "Lena am Küchentisch, ertappt und vergnügt."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "totale",
+   "set": "wohnung",
+   "variant": "tag",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "karim",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    },
+    {
+     "key": "karim",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "lena",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    }
+   ],
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.6,
+    5.6
+   ],
+   "rand": 1.03,
+   "ohne": [
+    "tisch_glas"
+   ],
+   "note": "Lena erklärt es Karim am Küchentisch. Dazu der Effekt."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "pause": 0.0,
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l21",
+     "word": 2,
+     "prompt": "apartment door bell, single ring",
+     "secs": 1.2
+    }
+   ],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Lena"
+     ],
+     "finger": "erwachsen",
+     "wer": "viktor"
+    }
+   },
+   "note": "Finger auf dem Klingelknopf neben dem Schild Lena. Diesmal ein Männerärmel."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "verlegen",
+     "look": "lena",
+     "empty": "RL"
+    }
+   ],
+   "note": "Viktor im guten Anzug vor Lenas Tür und fragt mit ihren Worten nach einem Ei.",
+   "partner": "offen"
+  },
+  {
+   "id": "s23",
+   "lines": [
+    "l23"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "insert",
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "neun_eier"
+    }
+   },
+   "note": "Viktors Eierkarton: zehn Mulden, neun Eier, eine Lücke."
+  },
+  {
+   "id": "s24",
+   "lines": [
+    "l24"
+   ],
+   "pause": 0.0,
+   "sfx": [],
+   "type": "actor",
+   "set": "flur",
+   "variant": "tag",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Lena"
+   ],
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "offen",
+     "pose": "steht_arme_verschraenkt",
+     "emotion": "wuetend",
+     "look": "lena",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l24",
+       "word": 2,
+       "emotion": "schmunzelt",
+       "staerke": 0.5
+      }
+     ]
+    }
+   ],
+   "note": "Wieder das Anfangsbild, nur schmunzelt er jetzt kurz. Der Satz läuft in den ersten Satz hinein.",
+   "partner": "davor"
+  }
+ ]
+}
