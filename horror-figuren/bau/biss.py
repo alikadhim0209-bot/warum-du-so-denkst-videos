@@ -17,9 +17,10 @@ def netzadern(f, P, dick, farbe, seed):
     for i, p in enumerate(P): ader(f, p, rng, (.034 if i < 2 else .026)*dick, farbe, 3)
 def paar(n, krank):
     g, st, fa, au = G[n]; g, st, fa, au = dict(g), dict(st), dict(fa), dict(au); w = {}
-    st.update(ringe=1); 
+    st.update(ringe=1)
+    if n == 'enno': g['augen'] = [('riesig', .8), ('weit', .2)]; st['lidform'] = 'rund'   # grosse, wache Augen; klein und tiefsitzend sahen sie immer halb geschlossen aus
     if krank:
-        g['extra'] = {'enno': {'asym/asym-mouth-1-l': 1.3, 'asym/asym-jaw-1-l': 1.0, 'eyes/l-eye-trans-down': .8}, 'harms': {'asym/asym-mouth-1-r': 1.4, 'asym/asym-jaw-1-r': 1.2, 'asym/asym-cheek-1-r': .8, 'eyes/r-eye-scale-incr': 1.0}}[n]
+        g['extra'] = {'enno': {'asym/asym-mouth-1-l': 1.3, 'asym/asym-jaw-1-l': 1.0, 'eyes/l-eye-trans-down': .8}, 'harms': {'asym/asym-mouth-1-r': 1.4, 'mouth/mouth-angles-down': 1.0, 'asym/asym-jaw-1-r': 1.2, 'asym/asym-cheek-1-r': .8, 'eyes/r-eye-scale-incr': 1.0}}[n]
         fa.update(haut=HAUT[n], lippe='#5a4a50', wange='#8b8c7e', ringstark=.75); au.update(iris='#cfd0c2', weiss='#dcdacb', pupille='#c9cabd', rand='#3a343c')
     fa['ring'] = '#4a3a48'
     if not krank: fa['ringstark'] = 0
@@ -38,7 +39,7 @@ def _harms(krank):
 def levin():
     f = Figur(dict(id='melden.levin', name='Levin', kopf=1.04, makro=dict(gender=1, age=.45, muscle=.55, weight=.42, height=.62, african=.25), farben=dict(ringstark=0)))
     f.striche_gesicht().augen(weiss='#f4f0e8').mund(zahn='#f6f2e8'); f.haar(dict(pony=34, seite=8, hinten=-24, dicke=.17, farbe='#1d1512', breite=9, wild=2.2, reihen=4, scheitel=0))
-    f.kleid('toigo_wool_pants', ['#26282e']).kleid('shoes01', ['#c9c4b8', '#8a2a22']).kleid('toigo_fisherman_sweater', ['#b4b8bb'], lift=.10, falten=.05); kapuze(f, '#a4a9ad', '#72787c', unten=True); f.fertig(AUS + 'levin.glb')
+    f.kleid('toigo_wool_pants', ['#26282e']).kleid('shoes01', ['#c9c4b8', '#8a2a22']).kleid('toigo_fisherman_sweater', ['#8f9296'], lift=.10, falten=.05); kapuze(f, '#84888c', '#5e6266', unten=True); f.fertig(AUS + 'levin.glb')
 def wart():
     """Hausmeister, um die 55, seit Stunden verwandelt: graue Arbeitsjacke, Kiefer nach links weggesackt, ein Auge tiefer"""
     K['biss.wart'] = k(dict(kopf=[('eckig', .6), ('hager', .35)], kiefer=[('kantig', .5), ('lang', .5)], augen=[('tief', .7), ('klein', .2)], nase=[('knolle', .5), ('schief', .5)], mund=[('breit', .6), ('duenn', .3)], ohr=('gross', .5), wange=('flach', .8), koerper=[('stiernacken', .4)],

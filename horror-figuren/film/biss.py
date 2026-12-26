@@ -47,7 +47,7 @@ FOLGE = [
   ('romy', 7, 0.30),      # Schreib A oder B! Schnell!
   ('WAHL', 0, 0.0),
 ]
-EXTRA = {'START': .03, 'TUER': 2.35, 'WEG': 1.55, 'RAUS': 1.6, 'WANDEL': 4.4, 'ZIEH': 1.7, 'TUERZU': 3.0, 'FLUCHT': 1.9, 'TROPF': 1.7, 'HARMS': 3.8, 'FLUCHT2': 1.2, 'TUER13': 1.3, 'KLASSE': 3.4, 'KOEPFE': 2.6, 'SCHEIBE': 1.2, 'SPLITTER': 1.7, 'KOMMT': 2.4, 'BLUT': 2.4, 'NAEHER': 2.4, 'WAHL': 5.4}
+EXTRA = {'START': .03, 'TUER': 2.35, 'WEG': 1.55, 'RAUS': 1.6, 'WANDEL': 4.4, 'ZIEH': 1.7, 'TUERZU': 3.0, 'FLUCHT': 1.9, 'TROPF': 1.7, 'HARMS': 3.8, 'FLUCHT2': 1.2, 'TUER13': 1.3, 'KLASSE': 3.4, 'KOEPFE': 2.6, 'SCHEIBE': 1.2, 'SPLITTER': 1.7, 'KOMMT': 2.4, 'BLUT': 2.4, 'NAEHER': 2.4, 'WAHL': 6.5}
 FILTER = {n: "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2" for n in ('harms', 'romy', 'levin', 'enno')}
 NACH = .3
 PRAE = 'biss-'
