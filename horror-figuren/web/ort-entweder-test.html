@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import * as M from '/maschine.js'; import * as O from '/ort-entweder.js'; const { THREE } = M; const ma = new M.Maschine(document.getElementById('c'), { w: 540, h: 720, erhalten: true }), W = {};
+window.zelle = async (o) => { const w = W[o.ort] ||= O[o.ort](); if (o.dinge && !w.dd) { w.dd = 1; const m = O.muenze(); m.position.set(0, 1.5, 0); m.scale.setScalar(12); w.s.add(m); const m2 = O.muenze(); m2.auf(1); m2.position.set(.42, 1.5, 0); m2.scale.setScalar(12); w.s.add(m2); const s = O.spange(); s.position.set(0, 1.2, 0); s.scale.setScalar(6); w.s.add(s); } w.stimmung(o.st || {}); const k = new THREE.PerspectiveCamera(o.fov || 55, .75, .02, 60); k.position.set(...o.cam[0]); k.lookAt(...o.cam[1]); w.zeit(1); ma.look({ vig: .5, linie: 2.2, hell: 1.05, kontrast: 1.05, korn: .015 }); ma.zeichne(w.s, k, 1); return document.getElementById('c').toDataURL('image/jpeg', .9).slice(23); };
+window.bereit = true;
+</script>
