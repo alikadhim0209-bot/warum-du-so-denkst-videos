@@ -77,7 +77,7 @@ Fundlisten in `pruefung/`.
 Aufträge amy3qxf4pqhei (kurz) und amy3qxk5q1tna (lang). Erfüllt mit Filmen aus diesem Plan, deren Bücher und Stimmen schon fertig sind. **Nur zeigen, nicht einplanen, bis der Nutzer Ja sagt.** Höchstens 4 gleichzeitig.
 | Reihenfolge | Film | Zweig |
 |---|---|---|
-| lang, Gruppe 1 | Kamera neun (`nachtwache`) | claude/langfilm-nachtwache |
+| lang, Gruppe 1 | 🔧 Kamera neun (`nachtwache`), f8543f1 geprüft: Ton, Schnitt, Teile gut, Bilder werden ausgebessert | claude/langfilm-nachtwache |
 | kurz 1, Gruppe 1 | 🎬 Das vierte Date (`blinddate`), fertig und am 26.12. gezeigt, Commit c885ad2687fa2090da6859c48f62fae1c96b7eed, ❓ Ja zum Einplanen fehlt | claude/kurz-blinddate |
 | kurz 2, Gruppe 1 | 🎬 Die Besichtigung (`besichtigung`), neue Fassung ohne Rucken fertig und am 26.12. gezeigt, Commit 53c0b3074f01d8e68be3ca7c4bd54aa0678be18a (ccae397a nicht mehr verwenden), ❓ Ja zum Einplanen fehlt | claude/kurz-besichtigung |
 | kurz 3, Gruppe 1 | 🎬 Er hat meine Schuhe (`unterbett`), fertig und am 26.12. gezeigt, Commit 44b1e00620baf79e5987f31f050cedd6cc35e839, ❓ Ja zum Einplanen fehlt | claude/kurz-unterbett |
