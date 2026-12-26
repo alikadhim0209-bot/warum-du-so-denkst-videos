@@ -22,7 +22,7 @@
  ],
  "first_comment": "Was steht bei dir zu Hause, das schief ist und trotzdem niemals wegkommt, weil du es selbst gebaut hast? Schreib es gern hier drunter. Wenn dir die Geschichte gefallen hat, freue ich mich über einen Like und ein Abo.",
  "cover_text": "Hässlich, aber unbezahlbar",
- "source_note": "IKEA-Effekt: Norton, M. I., Mochon, D., Ariely, D. (2012): The IKEA effect: When labor leads to love. Journal of Consumer Psychology 22(3), 453-460. https://dash.harvard.edu/bitstream/handle/1/12136084/norton%20mochon%20ariely%20third%20round[1].pdf | Origami-Versuch: Wer selbst gefaltet hatte, bot im Schnitt etwa 23 Cent für sein Stück, Unbeteiligte etwa 5 Cent (US-Cent), also fast fünfmal so viel. Der Effekt zeigte sich nur bei fertig gebauten Dingen. Geschichte und Figuren erfunden.",
+ "source_note": "IKEA-Effekt: Norton, M. I., Mochon, D., Ariely, D. (2012): The IKEA effect: When labor leads to love. Journal of Consumer Psychology 22(3), 453-460. https://dash.harvard.edu/bitstream/handle/1/12136084/norton%20mochon%20ariely%20third%20round[1].pdf | Origami-Versuch: Wer selbst gefaltet hatte, war bereit, etwa fünfmal so viel zu zahlen wie Unbeteiligte (so auch Ariely selbst: https://www.ted.com/ideas/why-were-so-attached-to-our-own-creations-even-when-theyre-ugly/). Geschichte und Figuren erfunden.",
  "music": "warm",
  "lines": [
   {
@@ -113,7 +113,7 @@
   {
    "id": "l18",
    "who": "erzaehler",
-   "text": "[impressed] In einem Versuch boten Bastler für ihr eigenes Origami fast fünfmal so viel wie Fremde."
+   "text": "[impressed] In einem Versuch boten Bastler für ihr eigenes Origami etwa fünfmal so viel wie Fremde."
   },
   {
    "id": "l19",
@@ -844,7 +844,7 @@
     }
    },
    "sfx": [],
-   "note": "Krummer Papierkranich, zwei Zettel: FREMDE 5 Cent, SELBST GEFALTET 23 Cent.",
+   "note": "Krummer Papierkranich, davor zwei Zettel: FREMDE mit einer Münze, SELBST GEFALTET mit fünf Münzen.",
    "text_y": 1490
   },
   {
