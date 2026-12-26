@@ -175,3 +175,12 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - Haare glitzern nicht, Ohren sehen normal aus. Hände immer richtig, nie durch Gegenstände.
 - Alle sprechen mit Gefühl, jede Figur mit eigener Stimme.
 - Gesichter gezeichnet, mit schwarzen Linien und harten Schatten; dunkle Alltagsorte bei Nacht, trotzdem alles erkennbar.
+
+### Aus der Prüfung der ersten drei Filme (26.12.)
+- **Zähne im fertigen Film prüfen, nicht nur an der Figur:** Bei fast geschlossenem Mund dürfen keine einzelnen Klötze in den Mundwinkeln stehen und keine roten Rauten zwischen den Zahnreihen blitzen. Jede Sprechnahaufnahme als Bildfolge des Mundes ansehen.
+- **Lippenstift:** klare Kante auf der Lippe, nie verwaschen darüber hinaus.
+- **Durchsichtige Gläser:** dünne Kontur an Kelch, Stiel und Fuß und ein kleiner Schatten, sonst schwebt der Inhalt.
+- **Aufstehen und Hinsetzen:** Schwerpunkt über den Füßen, erst vorbeugen, dann aufrichten. Der Körper hängt nie schräg wie ein Brett.
+- **Ziehen und Zerren:** Arme bleiben gleich lang, der Körper rutscht mit oder es wird geschnitten.
+- **Augen:** nicht halb geschlossen, außer die Figur ist müde. Nie bei einem wichtigen Satz blinzeln.
+- **Anschluss:** Was eine Einstellung vorher am Körper liegt (Hand auf dem Mund), ist auch in der nächsten zu sehen oder liegt außerhalb des Bildes.
