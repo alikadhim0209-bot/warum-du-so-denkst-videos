@@ -1,0 +1,988 @@
+[
+ {
+  "who": "jonas",
+  "file": "jonas.mp3",
+  "lines": [
+   "l8",
+   "l15",
+   "l18"
+  ],
+  "words": [
+   {
+    "text": "[laughs",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "softly]",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "text": "Ich?",
+    "start": 0.8,
+    "end": 1.32
+   },
+   {
+    "text": "Quatsch.",
+    "start": 1.52,
+    "end": 2.08
+   },
+   {
+    "text": "[cheerful]",
+    "start": 2.48,
+    "end": 2.594
+   },
+   {
+    "text": "Mir",
+    "start": 2.617,
+    "end": 2.64
+   },
+   {
+    "text": "geht's",
+    "start": 2.68,
+    "end": 2.88
+   },
+   {
+    "text": "gut,",
+    "start": 2.92,
+    "end": 3.12
+   },
+   {
+    "text": "Mama.",
+    "start": 3.227,
+    "end": 3.72
+   },
+   {
+    "text": "[sad]",
+    "start": 4,
+    "end": 4.048
+   },
+   {
+    "text": "[voice",
+    "start": 4.064,
+    "end": 4.093
+   },
+   {
+    "text": "breaking]",
+    "start": 4.107,
+    "end": 4.133
+   },
+   {
+    "text": "Papa,",
+    "start": 4.147,
+    "end": 4.88
+   },
+   {
+    "text": "ich",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "vermisse",
+    "start": 5.12,
+    "end": 5.44
+   },
+   {
+    "text": "dich.",
+    "start": 5.52,
+    "end": 6.08
+   },
+   {
+    "text": "[sad]",
+    "start": 6.32,
+    "end": 6.368
+   },
+   {
+    "text": "Du",
+    "start": 6.384,
+    "end": 6.4
+   },
+   {
+    "text": "hattest",
+    "start": 6.48,
+    "end": 6.72
+   },
+   {
+    "text": "doch",
+    "start": 6.8,
+    "end": 6.88
+   },
+   {
+    "text": "selbst",
+    "start": 6.96,
+    "end": 7.2
+   },
+   {
+    "text": "genug",
+    "start": 7.28,
+    "end": 7.52
+   },
+   {
+    "text": "zu",
+    "start": 7.6,
+    "end": 7.68
+   },
+   {
+    "text": "tragen.",
+    "start": 7.76,
+    "end": 8.4
+   }
+  ]
+ },
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l2",
+   "l3",
+   "l5",
+   "l6",
+   "l9",
+   "l10",
+   "l11",
+   "l13",
+   "l14",
+   "l16",
+   "l20",
+   "l21",
+   "l22",
+   "l23"
+  ],
+  "words": [
+   {
+    "text": "[whispers]",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "Das",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "sagt",
+    "start": 0.28,
+    "end": 0.56
+   },
+   {
+    "text": "Ruths",
+    "start": 0.6,
+    "end": 0.88
+   },
+   {
+    "text": "Papagei.",
+    "start": 0.92,
+    "end": 1.6
+   },
+   {
+    "text": "Jede",
+    "start": 2,
+    "end": 2.24
+   },
+   {
+    "text": "Nacht,",
+    "start": 2.32,
+    "end": 2.88
+   },
+   {
+    "text": "unter",
+    "start": 3,
+    "end": 3.12
+   },
+   {
+    "text": "seinem",
+    "start": 3.24,
+    "end": 3.44
+   },
+   {
+    "text": "Tuch.",
+    "start": 3.52,
+    "end": 3.92
+   },
+   {
+    "text": "[curious]",
+    "start": 4.32,
+    "end": 4.368
+   },
+   {
+    "text": "Vorher",
+    "start": 4.384,
+    "end": 4.72
+   },
+   {
+    "text": "seufzt",
+    "start": 4.8,
+    "end": 5.36
+   },
+   {
+    "text": "er.",
+    "start": 5.48,
+    "end": 5.68
+   },
+   {
+    "text": "Und",
+    "start": 6,
+    "end": 6.24
+   },
+   {
+    "text": "niemand",
+    "start": 6.32,
+    "end": 6.72
+   },
+   {
+    "text": "hat",
+    "start": 6.8,
+    "end": 6.88
+   },
+   {
+    "text": "ihm",
+    "start": 6.92,
+    "end": 7.04
+   },
+   {
+    "text": "das",
+    "start": 7.12,
+    "end": 7.2
+   },
+   {
+    "text": "beigebracht.",
+    "start": 7.24,
+    "end": 7.92
+   },
+   {
+    "text": "[serious]",
+    "start": 8.32,
+    "end": 8.368
+   },
+   {
+    "text": "Ihr",
+    "start": 8.384,
+    "end": 8.48
+   },
+   {
+    "text": "Mann",
+    "start": 8.56,
+    "end": 8.8
+   },
+   {
+    "text": "ist",
+    "start": 8.88,
+    "end": 8.96
+   },
+   {
+    "text": "seit",
+    "start": 9.04,
+    "end": 9.2
+   },
+   {
+    "text": "einem",
+    "start": 9.28,
+    "end": 9.52
+   },
+   {
+    "text": "Jahr",
+    "start": 9.6,
+    "end": 9.76
+   },
+   {
+    "text": "tot.",
+    "start": 9.96,
+    "end": 10.24
+   },
+   {
+    "text": "[curious]",
+    "start": 10.56,
+    "end": 10.62
+   },
+   {
+    "text": "Ruth",
+    "start": 10.64,
+    "end": 10.96
+   },
+   {
+    "text": "verdächtigt",
+    "start": 11.04,
+    "end": 11.52
+   },
+   {
+    "text": "ihren",
+    "start": 11.56,
+    "end": 11.76
+   },
+   {
+    "text": "Sohn.",
+    "start": 11.84,
+    "end": 12.24
+   },
+   {
+    "text": "Jonas",
+    "start": 12.64,
+    "end": 13.04
+   },
+   {
+    "text": "hütet",
+    "start": 13.12,
+    "end": 13.36
+   },
+   {
+    "text": "den",
+    "start": 13.44,
+    "end": 13.52
+   },
+   {
+    "text": "Vogel,",
+    "start": 13.68,
+    "end": 14
+   },
+   {
+    "text": "wenn",
+    "start": 14.027,
+    "end": 14.08
+   },
+   {
+    "text": "sie",
+    "start": 14.16,
+    "end": 14.24
+   },
+   {
+    "text": "verreist.",
+    "start": 14.32,
+    "end": 15.04
+   },
+   {
+    "text": "[whispers]",
+    "start": 15.2,
+    "end": 15.36
+   },
+   {
+    "text": "Danach",
+    "start": 15.4,
+    "end": 15.6
+   },
+   {
+    "text": "hatte",
+    "start": 15.68,
+    "end": 15.84
+   },
+   {
+    "text": "sie",
+    "start": 15.92,
+    "end": 16
+   },
+   {
+    "text": "gar",
+    "start": 16.08,
+    "end": 16.24
+   },
+   {
+    "text": "nicht",
+    "start": 16.293,
+    "end": 16.4
+   },
+   {
+    "text": "gefragt.",
+    "start": 16.48,
+    "end": 17.12
+   },
+   {
+    "text": "[serious]",
+    "start": 17.52,
+    "end": 17.616
+   },
+   {
+    "text": "Mir",
+    "start": 17.648,
+    "end": 17.68
+   },
+   {
+    "text": "geht's",
+    "start": 17.72,
+    "end": 17.92
+   },
+   {
+    "text": "gut.",
+    "start": 18,
+    "end": 18.32
+   },
+   {
+    "text": "Das",
+    "start": 18.64,
+    "end": 18.8
+   },
+   {
+    "text": "sagt",
+    "start": 18.84,
+    "end": 19.04
+   },
+   {
+    "text": "er",
+    "start": 19.08,
+    "end": 19.12
+   },
+   {
+    "text": "seit",
+    "start": 19.2,
+    "end": 19.36
+   },
+   {
+    "text": "der",
+    "start": 19.4,
+    "end": 19.44
+   },
+   {
+    "text": "Beerdigung.",
+    "start": 19.52,
+    "end": 20.36
+   },
+   {
+    "text": "[calm]",
+    "start": 20.56,
+    "end": 20.613
+   },
+   {
+    "text": "Dann",
+    "start": 20.627,
+    "end": 20.88
+   },
+   {
+    "text": "seufzt",
+    "start": 20.96,
+    "end": 21.44
+   },
+   {
+    "text": "Jonas.",
+    "start": 21.52,
+    "end": 22.08
+   },
+   {
+    "text": "Und",
+    "start": 22.4,
+    "end": 22.56
+   },
+   {
+    "text": "Ruth",
+    "start": 22.6,
+    "end": 22.88
+   },
+   {
+    "text": "kennt",
+    "start": 22.96,
+    "end": 23.2
+   },
+   {
+    "text": "dieses",
+    "start": 23.24,
+    "end": 23.52
+   },
+   {
+    "text": "Seufzen.",
+    "start": 23.6,
+    "end": 24.28
+   },
+   {
+    "text": "[curious]",
+    "start": 24.48,
+    "end": 24.54
+   },
+   {
+    "text": "Im",
+    "start": 24.56,
+    "end": 24.64
+   },
+   {
+    "text": "Herbst",
+    "start": 24.72,
+    "end": 25.04
+   },
+   {
+    "text": "war",
+    "start": 25.08,
+    "end": 25.12
+   },
+   {
+    "text": "sie",
+    "start": 25.2,
+    "end": 25.36
+   },
+   {
+    "text": "drei",
+    "start": 25.4,
+    "end": 25.6
+   },
+   {
+    "text": "Wochen",
+    "start": 25.68,
+    "end": 25.92
+   },
+   {
+    "text": "weg.",
+    "start": 26.04,
+    "end": 26.24
+   },
+   {
+    "text": "[serious]",
+    "start": 26.56,
+    "end": 26.62
+   },
+   {
+    "text": "Jeden",
+    "start": 26.64,
+    "end": 26.88
+   },
+   {
+    "text": "Abend",
+    "start": 27.04,
+    "end": 27.28
+   },
+   {
+    "text": "saß",
+    "start": 27.36,
+    "end": 27.6
+   },
+   {
+    "text": "Jonas",
+    "start": 27.72,
+    "end": 28
+   },
+   {
+    "text": "hier.",
+    "start": 28.04,
+    "end": 28.48
+   },
+   {
+    "text": "Allein,",
+    "start": 28.64,
+    "end": 29.28
+   },
+   {
+    "text": "im",
+    "start": 29.36,
+    "end": 29.44
+   },
+   {
+    "text": "Dunkeln.",
+    "start": 29.52,
+    "end": 30
+   },
+   {
+    "text": "[whispers]",
+    "start": 30.32,
+    "end": 30.373
+   },
+   {
+    "text": "Einer",
+    "start": 30.387,
+    "end": 30.64
+   },
+   {
+    "text": "hat",
+    "start": 30.72,
+    "end": 30.8
+   },
+   {
+    "text": "zugehört.",
+    "start": 30.88,
+    "end": 31.72
+   },
+   {
+    "text": "[calm]",
+    "start": 31.92,
+    "end": 31.973
+   },
+   {
+    "text": "Papageien",
+    "start": 31.987,
+    "end": 32.56
+   },
+   {
+    "text": "ahmen",
+    "start": 32.64,
+    "end": 32.88
+   },
+   {
+    "text": "nach,",
+    "start": 32.96,
+    "end": 33.24
+   },
+   {
+    "text": "wen",
+    "start": 33.28,
+    "end": 33.44
+   },
+   {
+    "text": "sie",
+    "start": 33.52,
+    "end": 33.6
+   },
+   {
+    "text": "um",
+    "start": 33.68,
+    "end": 33.76
+   },
+   {
+    "text": "sich",
+    "start": 33.8,
+    "end": 34
+   },
+   {
+    "text": "haben.",
+    "start": 34.12,
+    "end": 34.56
+   },
+   {
+    "text": "Forscher",
+    "start": 34.72,
+    "end": 35.04
+   },
+   {
+    "text": "vermuten:",
+    "start": 35.12,
+    "end": 35.72
+   },
+   {
+    "text": "So",
+    "start": 35.84,
+    "end": 36
+   },
+   {
+    "text": "gehören",
+    "start": 36.08,
+    "end": 36.4
+   },
+   {
+    "text": "sie",
+    "start": 36.48,
+    "end": 36.56
+   },
+   {
+    "text": "zum",
+    "start": 36.64,
+    "end": 36.8
+   },
+   {
+    "text": "Schwarm.",
+    "start": 36.88,
+    "end": 37.44
+   },
+   {
+    "text": "[warm]",
+    "start": 37.6,
+    "end": 37.66
+   },
+   {
+    "text": "Heute",
+    "start": 37.68,
+    "end": 37.92
+   },
+   {
+    "text": "sitzen",
+    "start": 38,
+    "end": 38.24
+   },
+   {
+    "text": "sie",
+    "start": 38.32,
+    "end": 38.48
+   },
+   {
+    "text": "abends",
+    "start": 38.56,
+    "end": 38.8
+   },
+   {
+    "text": "zu",
+    "start": 38.88,
+    "end": 38.96
+   },
+   {
+    "text": "zweit",
+    "start": 39.12,
+    "end": 39.36
+   },
+   {
+    "text": "am",
+    "start": 39.44,
+    "end": 39.52
+   },
+   {
+    "text": "Käfig.",
+    "start": 39.6,
+    "end": 40.24
+   },
+   {
+    "text": "[whispers]",
+    "start": 40.4,
+    "end": 40.453
+   },
+   {
+    "text": "Dann",
+    "start": 40.467,
+    "end": 40.56
+   },
+   {
+    "text": "wird",
+    "start": 40.64,
+    "end": 40.8
+   },
+   {
+    "text": "es",
+    "start": 40.88,
+    "end": 40.96
+   },
+   {
+    "text": "still",
+    "start": 41.12,
+    "end": 41.28
+   },
+   {
+    "text": "unter",
+    "start": 41.4,
+    "end": 41.52
+   },
+   {
+    "text": "dem",
+    "start": 41.6,
+    "end": 41.68
+   },
+   {
+    "text": "Tuch.",
+    "start": 41.76,
+    "end": 42.16
+   },
+   {
+    "text": "Und",
+    "start": 42.48,
+    "end": 42.64
+   },
+   {
+    "text": "jemand",
+    "start": 42.68,
+    "end": 42.96
+   },
+   {
+    "text": "seufzt.",
+    "start": 43.04,
+    "end": 43.84
+   }
+  ]
+ },
+ {
+  "who": "ruth",
+  "file": "ruth.mp3",
+  "lines": [
+   "l4",
+   "l7",
+   "l12",
+   "l17",
+   "l19"
+  ],
+  "words": [
+   {
+    "text": "[annoyed]",
+    "start": 0,
+    "end": 0.18
+   },
+   {
+    "text": "Wer",
+    "start": 0.21,
+    "end": 0.24
+   },
+   {
+    "text": "macht",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "denn",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "solche",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "Scherze?",
+    "start": 1.2,
+    "end": 2.12
+   },
+   {
+    "text": "[serious]",
+    "start": 2.4,
+    "end": 2.544
+   },
+   {
+    "text": "Jonas,",
+    "start": 2.592,
+    "end": 3.12
+   },
+   {
+    "text": "hast",
+    "start": 3.16,
+    "end": 3.36
+   },
+   {
+    "text": "du",
+    "start": 3.4,
+    "end": 3.44
+   },
+   {
+    "text": "ihm",
+    "start": 3.52,
+    "end": 3.64
+   },
+   {
+    "text": "das",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "beigebracht?",
+    "start": 3.88,
+    "end": 4.68
+   },
+   {
+    "text": "[whispers]",
+    "start": 4.88,
+    "end": 4.909
+   },
+   {
+    "text": "[surprised]",
+    "start": 4.916,
+    "end": 4.953
+   },
+   {
+    "text": "Genau",
+    "start": 4.96,
+    "end": 5.44
+   },
+   {
+    "text": "so",
+    "start": 5.6,
+    "end": 5.76
+   },
+   {
+    "text": "seufzt",
+    "start": 5.92,
+    "end": 6.32
+   },
+   {
+    "text": "der",
+    "start": 6.4,
+    "end": 6.48
+   },
+   {
+    "text": "Vogel.",
+    "start": 6.56,
+    "end": 6.96
+   },
+   {
+    "text": "[gentle]",
+    "start": 7.44,
+    "end": 7.547
+   },
+   {
+    "text": "Warum",
+    "start": 7.573,
+    "end": 7.76
+   },
+   {
+    "text": "hast",
+    "start": 7.813,
+    "end": 7.92
+   },
+   {
+    "text": "du",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "nie",
+    "start": 8.16,
+    "end": 8.24
+   },
+   {
+    "text": "was",
+    "start": 8.32,
+    "end": 8.4
+   },
+   {
+    "text": "gesagt?",
+    "start": 8.48,
+    "end": 9.28
+   },
+   {
+    "text": "[warm]",
+    "start": 9.52,
+    "end": 9.61
+   },
+   {
+    "text": "[voice",
+    "start": 9.64,
+    "end": 9.7
+   },
+   {
+    "text": "breaking]",
+    "start": 9.73,
+    "end": 9.84
+   },
+   {
+    "text": "Ich",
+    "start": 9.92,
+    "end": 10
+   },
+   {
+    "text": "vermisse",
+    "start": 10.08,
+    "end": 10.48
+   },
+   {
+    "text": "ihn",
+    "start": 10.6,
+    "end": 10.72
+   },
+   {
+    "text": "auch.",
+    "start": 10.8,
+    "end": 11.44
+   }
+  ]
+ },
+ {
+  "who": "jonas",
+  "file": "papagei.mp3",
+  "lines": [
+   "l1"
+  ],
+  "words": [
+   {
+    "text": "[sad]",
+    "start": 0,
+    "end": 0.128
+   },
+   {
+    "text": "Papa,",
+    "start": 0.16,
+    "end": 1.12
+   },
+   {
+    "text": "ich",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "vermisse",
+    "start": 1.48,
+    "end": 1.84
+   },
+   {
+    "text": "dich.",
+    "start": 1.92,
+    "end": 2.48
+   }
+  ],
+  "pitch": 1.42
+ }
+]
