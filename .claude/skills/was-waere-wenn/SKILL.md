@@ -23,6 +23,8 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - Beim Abliefern ehrlich sagen, was geprüft wurde und was nicht.
 - Stimmen und Geräusche kommen von ElevenLabs. Besetzung, voice_ids und Ablauf stehen in `was-waere-wenn/audio/elevenlabs/README.md`; für neue Folgen dieselben Stimmen nehmen.
 - **Kein Video geht raus ohne ElevenLabs-Stimme** (Regel von Ali, 26.12.). Vor jedem Einplanen belegen, woher die Stimme kommt. Kein Beleg: nicht einplanen, nachfragen.
+- **Keine Standbilder, alles flüssig** (Regel von Ali, 26.12., für alle Videos): In jeder Einstellung bewegt sich dauernd etwas Sichtbares: Figur atmet, blinzelt, verlagert das Gewicht, die Umgebung lebt oder die Kamera fährt ruhig. Weich anfangen und enden, kein Ruckeln, kein Gezappel. Jedes Bild wirklich rechnen, nie Bilder verdoppeln. Vor dem Abliefern `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`: Jede gemeldete Stelle beheben.
+- **Ab der nächsten neuen Folge** (Regel von Ali, 26.12.): 60 Bilder je Sekunde (`FPS=60` vor jeden Befehl der Engine setzen) und die Hauptfigur spricht **Ben** statt Thomas. Der Erzähler bleibt. Fertige und eingeplante Videos, auch Folge 1 bis 4, bleiben, wie sie sind.
 
 ## Einstieg (erste 3 Sekunden, Folge und Short)
 - Folge: mit dem spannendsten Moment aus dem Höhepunkt anfangen, nach 20 bis 30 Sekunden zurückspringen, erst am Schluss auflösen (`LANGFILM.md`).

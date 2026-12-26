@@ -2,7 +2,7 @@
 
 Ali schaut nicht zu: keine Rückfragen, selbst entscheiden, Deutsch, kurze Meldungen.
 Bleibt doch eine Frage offen: erst die Leitung fragen, die Leitung den Hauptchat, nie Ali direkt. Nur was allein Ali erlauben kann (Geld, Veröffentlichen, Löschen, Zugänge), sammelt der Hauptchat und fragt ihn in einer kurzen Nachricht. Ohne sein Ja bleibt es liegen.
-Feste Regeln von Ali (26.12.) für alle Teile: kein Video ohne belegte ElevenLabs-Stimme, und jede lange Folge zusätzlich als Hochformat-Clips von höchstens 3 Minuten (`SKILL.md`).
+Feste Regeln von Ali (26.12.) für alle Teile: kein Video ohne belegte ElevenLabs-Stimme, und jede lange Folge zusätzlich als Hochformat-Clips von höchstens 3 Minuten (`SKILL.md`). Keine Standbilder, jede Abgabe besteht die `freezedetect`-Prüfung. Neue Folgen mit 60 Bildern je Sekunde (`FPS=60` vor jeden Engine-Befehl), Hauptfigur spricht Ben statt Thomas.
 
 ## Rollen
 - **Leitung (Teil A)** je Folge: Skript, Stimmen, `timeline.json`, `cast.js`, gemeinsame Kulissen, eigene Kapitel, am Ende Ton, Thumbnails, Texte und Schlusskontrolle.
@@ -34,10 +34,11 @@ Mit vielen Agenten parallel arbeiten (Workflow oder Agent, ausdrücklich gewüns
 
 ## Prüfen
 `check` ohne Fehler, Video in Bilder zerlegen (4 je Sekunde), ganz ansehen, grobe Fehler beheben: Sprünge, zerrissene Arme, schwebende Figuren, falsche Verdeckung, Löcher. Kleinigkeiten nur notieren.
+Standbilder: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -` darf nichts melden. Auch „stehen lassen" nach einer Pointe heißt: ruhig weiterleben (atmen, blinzeln, sehr langsame Kamera), nie eingefroren. Dasselbe gilt für die Zeitstopp-Szenen: Kamera oder DU bewegt sich weiter.
 
 ## Abliefern (eigener Branch)
 - Code: `shots3d/`, `sets/`, `sets/fahrten/`
-- stumm: `uebergabe/<ep02|ep03|ep04>/<kapitel>.mp4`, 1920x1080, 30 fps, exakt die Bildzahl aus `render.js --ch <kapitel>`, H.264 crf 20, unter 90 MB
+- stumm: `uebergabe/<ep02|ep03|ep04>/<kapitel>.mp4`, 1920x1080, neue Folgen 60 fps (`FPS=60`; Folge 1 bis 4: 30), exakt die Bildzahl aus `render.js --ch <kapitel>`, H.264 crf 20, unter 90 MB
 - Geräusche: `uebergabe/<ep..>/events_<teil>.json`
 - Meldung mit send_message an die Leitung, und am Ende eine an den Hauptchat: Kapitel, Bildzahl, was offen ist.
 

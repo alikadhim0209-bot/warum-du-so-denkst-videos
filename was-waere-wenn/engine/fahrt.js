@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { spawnSync } = require('child_process');
 const { createCanvas, ImageData, loadImage } = require('@napi-rs/canvas');
 const ROOT = path.join(__dirname, '..'), DIR = process.env.FAHRTEN || path.join(ROOT, 'build/fahrten');
-const W = 1920, H = 1080, FPS = 30, GOP = 15, D = Math.PI / 180;
+const W = 1920, H = 1080, FPS = +process.env.FPS || 30, GOP = 15, D = Math.PI / 180;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const isKf = v => Array.isArray(v) && Array.isArray(v[0]) && typeof v[0][0] === 'number';
 

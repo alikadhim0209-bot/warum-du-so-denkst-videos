@@ -19,6 +19,8 @@ Die Funktion wird für jedes Bild neu aufgerufen: reine Funktion von `k.t`. Kein
 `k.freeze([[an, aus], ...], { from: [x, y] })` oder `k.freeze(true)` (ganzer Shot; so auch Folge-Shots kennzeichnen, solange die Welt steht). Beginnt sie im Shot, breitet sich ein blauer Kreis von `from` (Kulissen-Pixel, Fuß der Hauptfigur) aus. Alles ohne `free` steht dann still und wird eisblau; Figuren mit `free: true` (du*, opa19 automatisch; Opa ab Kapitel opasteht mit `free: true`) bleiben farbig und bewegen sich mit `k.t`. Eingefrorene Dinge animierst du mit Weltzeit – `k.actor/prop` machen das von selbst. In einem reinen Freeze-Shot ist die Weltzeit 0: die Pose bei t=0 zählt. WICHTIG: Opa ist vor Kapitel `opasteht` in der Pause genauso blau und still wie alle anderen (kein `free`).
 DU steht in der Pause auf einem Bein (`legs: 'oneleg'` oder `'high'`, Bewegung `'hop'`), außer jemand anderes hält sie. Boden-Bein ist immer das rechte (im Bild links), oben das linke.
 
+**Bildrate:** `FPS=60` als Umgebungsvariable vor jeden Befehl (`check`, `fahrten`, `render.js`), sonst 30. Fahrten werden je Bildrate neu gerechnet, also von Anfang an dieselbe benutzen.
+
 ## Feste Angaben (oben in der Funktion, nie in if(k.t...))
 `k.cam([x, y, zoom])` oder Keyframes `[[t, x, y, zoom], ...]` in Kulissen-Pixeln (1920×1080, Mitte 960/540; Zoom 1–2.2). Ohne Angabe: langsames Heranfahren. `k.shake(t, dauer, stärke)`, `k.flash(t)`, `k.trans('iris'|'fade'|'white'|'whip'|'up'|'dissolve', dauer)` (Übergang am Shot-Anfang), `k.sfx(name, t, lautstärke)`, `k.hopSfx(t0, t1, freq)`, `k.mood(name)` Musikstimmung ab hier.
 Musik: `gemuetlich, schleich, froehlich, neugierig, pause (still/glasig), traurig, spannung, ruhig (Klavier, warm), kapelle, gross (emotional, Streicher), ende, keine`.
