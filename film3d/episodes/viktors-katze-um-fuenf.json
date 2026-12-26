@@ -1,0 +1,980 @@
+{
+ "slug": "viktors-katze-um-fuenf",
+ "channel": "psyche",
+ "title": "Er schwört: Die Katze kriegt NICHTS. Punkt fünf steht er auf",
+ "question": "Warum kann man dem Schnurren einer hungrigen Katze so schwer widerstehen?",
+ "description": "Viktor hat klare Regeln. Seine Katze hat ein Schnurren. Dann hört seine Nachbarin die Aufnahme. (Erfundene Geschichte, das Bettel-Schnurren ist echt: McComb, Taylor, Wilson und Charlton, 2009.)",
+ "hashtags": [
+  "#psychologie",
+  "#katze",
+  "#schnurren",
+  "#nachbarn",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "katze schnurrt",
+  "warum schnurren katzen",
+  "katze weckt mich",
+  "bettel schnurren",
+  "solicitation purr",
+  "katzen verstehen",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Wer macht bei euch zu Hause die Regeln: ihr oder das Tier? Schreibt mir gern dazu, um wie viel Uhr. Wenn euch Viktor gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "WER weckt ihn?",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. McComb, Taylor, Wilson, Charlton 2009, 'The cry embedded within the purr', Current Biology 19(13), R507-R508, https://sussex.figshare.com/articles/journal_contribution/The_cry_embedded_within_the_purr/23325722 . Schnurren von 10 Katzen, 50 Hörer: Das Schnurren beim Betteln um Futter wurde als dringender und weniger angenehm beurteilt, auch von Menschen ohne Katzenerfahrung; ohne den hohen Anteil klang es weniger dringend. Der Vergleich mit Babyweinen ist die Deutung der Forscher, kein Messergebnis; der Film sagt deshalb nur 'weinender Ton' und 'kann'. Nicht jede Katze tut das. Nur Suchauszüge und Presseberichte gelesen (https://www.nationalgeographic.com/science/article/cats-manipulate-their-owners-with-a-cry-embedded-in-a-purr , https://www.eurekalert.org/news-releases/728618 ), Volltext nicht erreichbar.",
+ "music": "verspielt",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Punkt fünf steht Viktor auf. Schon wieder."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[whispers] Die Katze will Frühstück. Sie miaut nicht. Sie schnurrt nur."
+  },
+  {
+   "id": "l3",
+   "who": "viktor",
+   "text": "[stern] Morgen bleibt der Napf leer. Bei mir gibt es klare Regeln!"
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "[amused] Das schwört er, seit ihm die Gräfin zugelaufen ist."
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[serious] Er schließt die Tür. Er kauft Ohrstöpsel."
+  },
+  {
+   "id": "l6",
+   "who": "viktor",
+   "text": "[stern] Gräfin, so geht das nicht weiter."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[deadpan] Punkt fünf steht Viktor auf."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[curious] Also nimmt er es auf. Für Nachbarin Lena."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[indignant] Hören Sie? Kein Miauen! Und trotzdem stehe ich auf."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[whispers] Lena hört zu. Und wird ganz still."
+  },
+  {
+   "id": "l11",
+   "who": "lena",
+   "text": "[puzzled] Das ist Mimi."
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[irritated] Unsinn. Das ist die Gräfin."
+  },
+  {
+   "id": "l13",
+   "who": "lena",
+   "text": "[laughs in disbelief] Das ist meine Katze! Die weckt mich jeden Morgen um sechs."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[amused] Zwei Namen. Zwei Näpfe. Zwei Frühstücke."
+  },
+  {
+   "id": "l15",
+   "who": "lena",
+   "text": "[teasing] Und wer macht hier die Regeln?"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[calm] Wollen Katzen Futter, kann im Schnurren ein hoher, weinender Ton stecken."
+  },
+  {
+   "id": "l17",
+   "who": "erzaehler",
+   "text": "[calm] Im Versuch klang das sogar für Leute ohne Katze dringender."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[curious] Da klingelt es. Emil von oben."
+  },
+  {
+   "id": "l19",
+   "who": "emil",
+   "text": "[worried] Haben Sie Tiger gesehen? Der frühstückt immer um vier bei mir."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[serious] Seitdem gibt es Frühstück nur noch bei Lena."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "[whispers] Am nächsten Morgen ist es still. Kein Schnurren."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[warm] Punkt fünf steht Viktor auf."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "genervt",
+     "look": [
+      0.15,
+      1,
+      -0.35
+     ],
+     "empty": "RL"
+    }
+   ],
+   "kamera": [
+    [
+     1.795,
+     1.175,
+     1.6
+    ],
+    [
+     1.765,
+     2.55,
+     1.55
+    ],
+    0.78,
+    4.0
+   ],
+   "sfx": [
+    {
+     "name": "schnurren_dringend",
+     "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
+     "secs": 3.0,
+     "at": 0.0
+    }
+   ],
+   "note": "Fünf Uhr früh, dunkle Küche: Viktor ist wach und schaut genervt nach unten zur Katze, die wir nie sehen."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "napf_leer"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schnurren_dringend",
+     "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
+     "secs": 3.0,
+     "line": "l2",
+     "word": 4
+    }
+   ],
+   "note": "EIGENES BILD: leerer Napf mit dem Namen GRÄFIN auf dem Küchenboden, Nacht. Schnurren aus dem Off."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "wuetend",
+     "look": [
+      0.1,
+      1,
+      -0.25
+     ],
+     "empty": "RL",
+     "staerke": 0.7
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor hält der Katze (nicht im Bild) eine strenge Rede."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "kueche",
+    "data": {
+     "stift": true
+    },
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "REGELN\nFutter erst um 8!\nKein Betteln!\nKeine Ausnahme!"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Viktors handgeschriebene Regeln für die Katze."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.1,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "ohrstoepsel"
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuer_zu",
+     "line": "l5",
+     "word": 1,
+     "prompt": "bedroom door closing softly",
+     "secs": 1.2
+    }
+   ],
+   "note": "EIGENES BILD: zwei gelbe Ohrstöpsel, Nacht."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "tisch_b",
+     "empty": "RL"
+    }
+   ],
+   "partner": "tisch_b",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [
+    {
+     "name": "schnurren",
+     "prompt": "domestic cat purring calmly, low, close, steady",
+     "secs": 3.0,
+     "line": "l6",
+     "word": 5
+    }
+   ],
+   "note": "Ernstes Gespräch am Tisch, gegenüber sitzt (unsichtbar) die Katze. Antwort: Schnurren."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "ruhig",
+   "insert": {
+    "kind": "uhr",
+    "variant": "nacht",
+    "surface": "wand",
+    "data": {
+     "zeit": "5:00"
+    }
+   },
+   "sfx": [
+    {
+     "name": "schnurren_dringend",
+     "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
+     "secs": 3.0,
+     "at": 0.0
+    }
+   ],
+   "note": "Die Uhr: genau fünf."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "insert",
+   "pause": 0.1,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "aufnahme"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: Handy mit laufender Tonaufnahme, Titel Gräfin, 5 Uhr."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": "lena",
+     "empty": "RL",
+     "props": [
+      {
+       "kind": "handy",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.6
+       ],
+       "flach": 1,
+       "dreh": 8
+      }
+     ]
+    }
+   ],
+   "partner": "tisch_b",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [
+    {
+     "name": "schnurren_dringend",
+     "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
+     "secs": 3.0,
+     "at": 0.0
+    }
+   ],
+   "note": "Viktor spielt Lena die Aufnahme vor, das Handy liegt auf dem Tisch."
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10",
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": [
+      -0.2,
+      1,
+      -0.4
+     ],
+     "empty": "RL",
+     "props": [
+      {
+       "kind": "handy",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.6
+       ],
+       "flach": 1,
+       "dreh": 8
+      }
+     ],
+     "beats": [
+      {
+       "line": "l10",
+       "word": 4,
+       "emotion": "misstrauisch"
+      },
+      {
+       "line": "l11",
+       "word": 0,
+       "look": "viktor"
+      }
+     ]
+    }
+   ],
+   "partner": "tisch_a",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Lena hört hin, ihr Lächeln verschwindet: Dieses Schnurren kennt sie."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "lena",
+     "empty": "RL"
+    }
+   ],
+   "partner": "tisch_b",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Viktor ist sich ganz sicher."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l13"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": "viktor",
+     "empty": "RL",
+     "staerke": 0.6,
+     "props": [
+      {
+       "kind": "handy",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.6
+       ],
+       "flach": 1,
+       "dreh": 8
+      }
+     ],
+     "beats": [
+      {
+       "line": "l13",
+       "word": 4,
+       "emotion": "lacht"
+      }
+     ]
+    }
+   ],
+   "partner": "tisch_a",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Der Dreh: Es ist Lenas Katze."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "naepfe_zwei"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: zwei Näpfe nebeneinander, GRÄFIN und MIMI."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "lena",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "partner": "tisch_a",
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Lena zieht ihn auf."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "totale",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "tag",
+   "kamera": [
+    [
+     1.75,
+     -3.0,
+     1.32
+    ],
+    [
+     1.75,
+     -0.35,
+     1.0
+    ],
+    2.6,
+    5.6
+   ],
+   "rand": 1.03,
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "lena",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ]
+    },
+    {
+     "key": "lena",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "viktor",
+     "empty": "RL",
+     "shift": [
+      0.06,
+      0,
+      0
+     ],
+     "props": [
+      {
+       "kind": "handy",
+       "hand": "tisch",
+       "at": [
+        0,
+        0.6
+       ],
+       "flach": 1,
+       "dreh": 8
+      }
+     ]
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [
+    {
+     "name": "schnurren_dringend",
+     "prompt": "cat purring for food, low purr with a high pleading cry-like tone in it, close, urgent",
+     "secs": 3.0,
+     "at": 0.0
+    }
+   ],
+   "note": "Beide am Tisch, zwischen ihnen das Handy mit dem Schnurren."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "tonspur"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: Tonspur auf dem Handy, der hohe Ton ist farbig markiert."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Viktor",
+      "Lena",
+      "Emil"
+     ],
+     "finger": "kind",
+     "schraeg": true,
+     "arm": 1.0
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l18",
+     "word": 1,
+     "prompt": "door bell",
+     "secs": 1.5
+    }
+   ],
+   "note": "Ein Kinderfinger klingelt."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0,
+   "move": "ruhig",
+   "set": "flur",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "viktor",
+     "empty": "RL"
+    }
+   ],
+   "door": "offen",
+   "kamera": [
+    [
+     0.066,
+     1.464,
+     1.6
+    ],
+    [
+     -0.27,
+     0.13,
+     1.165
+    ],
+    0.78,
+    4.0
+   ],
+   "partner": "offen",
+   "sfx": [],
+   "note": "Emil vor der Tür: Auch er füttert dieselbe Katze."
+  },
+  {
+   "id": "s19",
+   "lines": [],
+   "type": "insert",
+   "pause": 1.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "naepfe_drei"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: Jetzt stehen drei Näpfe da: GRÄFIN, MIMI, TIGER."
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "FRÜHSTÜCK\nnur bei Lena!\nViktor, Lena, Emil"
+     }
+    }
+   },
+   "sfx": [],
+   "note": "Der Vertrag der drei Nachbarn."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.5,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "napf_still"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: derselbe Napf im Dunkeln, kein Schnurren mehr."
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l22"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "move": "ruhig",
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "drinnen",
+     "mark": "kueche",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": [
+      0.15,
+      1,
+      -0.35
+     ],
+     "empty": "RL",
+     "staerke": 0.5,
+     "beats": [
+      {
+       "line": "l22",
+       "word": 3,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "kamera": [
+    [
+     1.795,
+     1.175,
+     1.6
+    ],
+    [
+     1.765,
+     2.55,
+     1.55
+    ],
+    0.78,
+    4.0
+   ],
+   "sfx": [],
+   "note": "Dasselbe Bild wie am Anfang, aber niemand hat ihn geweckt: Er vermisst sie."
+  },
+  {
+   "id": "s23",
+   "lines": [],
+   "type": "insert",
+   "pause": 2.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {},
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Lena",
+      "uhr": "05:01",
+      "messages": [
+       {
+        "von": "ich",
+        "text": "Schnurrt sie?",
+        "zeit": "05:00"
+       },
+       {
+        "von": "er",
+        "text": "Seit vier.",
+        "zeit": "05:01"
+       }
+      ]
+     }
+    }
+   },
+   "sfx": [
+    {
+     "name": "nachricht_ton",
+     "at": 0.5,
+     "prompt": "message tone",
+     "secs": 0.8
+    }
+   ],
+   "note": "Viktor schreibt Lena um fünf. Leiser Schluss, führt in die Schleife."
+  }
+ ]
+}
