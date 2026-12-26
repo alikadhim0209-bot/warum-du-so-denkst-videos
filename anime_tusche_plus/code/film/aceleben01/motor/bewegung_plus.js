@@ -47,9 +47,16 @@ export function masse(fig) {
   return M;
 }
 
+// Knochen, deren Ort null0() der Figuren NICHT zurücksetzt. Ohne das würde ein „kopf.position.y += …“ in einer Szene bei jedem Bild weiterzählen (der Kopf wandert weg).
+const ORT_FEST = ['bauch', 'brust', 'hals', 'kopf', 'oberarm_L', 'oberarm_R', 'oberschenkel_L', 'oberschenkel_R'];
+function orteZurueck(fig) {
+  const K = fig.knochen, m = (fig.__orte ??= Object.fromEntries(ORT_FEST.filter((n) => K[n]).map((n) => [n, K[n].position.clone()])));
+  for (const n in m) K[n].position.copy(m[n]);
+}
 /** Grundzustand: Gliedlängen, Stand-Pose, Zustand (Gesicht, Hände, Hut …) und Standort wie beim Bau. Jede Grundhaltung ruft das zuerst auf. */
 export function grund(fig) {
   const M = masse(fig), K = fig.knochen, w = fig.wurzel;
+  orteZurueck(fig);
   for (const X of SEITEN) { K['unterarm_' + X].position.y = -M.OA; K['hand_' + X].position.y = -M.UA; K['unterschenkel_' + X].position.y = -M.OS; K['fuss_' + X].position.y = -M.US; }
   fig.pose('stehen');
   Object.assign(fig.zustand, klon(M.Z0));
