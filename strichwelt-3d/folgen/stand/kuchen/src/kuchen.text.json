@@ -1,0 +1,107 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "seite",
+    "haarfarbe": "#1f1b22",
+    "kleidung": "strickjacke",
+    "farbe": "#e2559a",
+    "innen": "#fff6e4",
+    "hose": "#2f3f78",
+    "fliege": "#ffd23a",
+    "bart": "schnauzer"
+   },
+   "polizist": {
+    "farbe": "#2f6a8a"
+   },
+   "dreh": 75,
+   "haar": 6
+  }
+ },
+ "saetze": [
+  {
+   "text": "Er feuert einen Kuchen über den Zaun, und sein Nachbar fängt ihn mit dem Gesicht.",
+   "enno": "[excited] Er FEUERT einen Kuchen über den Zaun, und sein Nachbar fängt ihn mit dem GESICHT!"
+  },
+  {
+   "text": "Geschenkt, ruft er, denn wer etwas bekommt, der will sofort etwas zurückgeben.",
+   "enno": "[mischievously] GESCHENKT, ruft er, denn wer etwas bekommt, der will sofort etwas ZURÜCKGEBEN!"
+  },
+  {
+   "text": "Und tatsächlich: Eine Stunde später mäht ihm der Nachbar den ganzen Rasen, für ein bisschen Marmorkuchen.",
+   "enno": "[amazed] Und TATSÄCHLICH: Eine Stunde später mäht ihm der Nachbar den GANZEN Rasen, für ein bisschen Marmorkuchen!"
+  },
+  {
+   "text": "Also backt er Kuchen für die ganze Straße.",
+   "enno": "[excited] Also backt er Kuchen für die GANZE Straße!"
+  },
+  {
+   "text": "Für den ersten bekommt er einen Fernseher, für den zweiten ein Klavier, für den dritten ein Auto mit Schleife.",
+   "enno": "[building excitement] Für den ersten bekommt er einen Fernseher, für den zweiten ein KLAVIER, für den dritten ein Auto mit SCHLEIFE!"
+  },
+  {
+   "text": "Dabei hat keiner Kuchen bestellt.",
+   "enno": "[dryly] Dabei hat KEINER Kuchen bestellt."
+  },
+  {
+   "text": "Und wenn du ablehnst, steht er in deinem Vorgarten und guckt traurig. Die ganze Nacht.",
+   "enno": "[whispers] Und wenn DU ablehnst, steht er in deinem Vorgarten und guckt traurig. [creepy] Die GANZE Nacht."
+  },
+  {
+   "text": "Bald schneidet er die Stücke so dünn, dass der Wind sie mitnimmt.",
+   "enno": "[laughs] Bald schneidet er die Stücke SO dünn, dass der WIND sie mitnimmt!"
+  },
+  {
+   "text": "Für einen einzigen Krümel tragen ihn vier Nachbarn im Sessel zum Briefkasten.",
+   "enno": "[in disbelief] Für einen einzigen KRÜMEL tragen ihn vier Nachbarn im SESSEL zum Briefkasten!"
+  },
+  {
+   "text": "Da hält ein Streifenwagen.",
+   "enno": "[suspenseful] Da hält ein STREIFENWAGEN."
+  },
+  {
+   "text": "„Sie haben ein Auto bekommen, für ein Stück Kuchen?“ „Es war ein großes Stück.“",
+   "enno": "[sternly] „Sie haben ein AUTO bekommen, für ein Stück KUCHEN?“ [innocently] „Es war ein GROSSES Stück.“"
+  },
+  {
+   "text": "Aber Schenken ist nicht verboten, und der Polizist hat den Mund schon voll. Jetzt wäscht er ihm das Auto.",
+   "enno": "[mischievously] Aber Schenken ist nicht VERBOTEN, und der Polizist hat den Mund schon VOLL. [laughs] Jetzt wäscht er ihm das AUTO!"
+  },
+  {
+   "text": "An einem nebligen Abend klingelt er am letzten Haus.",
+   "enno": "[quietly] An einem nebligen Abend klingelt er am LETZTEN Haus."
+  },
+  {
+   "text": "Eine stille alte Frau macht auf, nimmt den Kuchen und sagt nur danke.",
+   "enno": "[softly] Eine stille alte Frau macht auf, nimmt den Kuchen und sagt nur DANKE."
+  },
+  {
+   "text": "Am Morgen steht er mit einer Liste vor ihr. Fenster putzen, Keller streichen, und das Klavier soll aufs Dach.",
+   "enno": "[smugly] Am Morgen steht er mit einer LISTE vor ihr. Fenster putzen, Keller streichen, und das Klavier soll aufs DACH!"
+  },
+  {
+   "text": "Sie liest alles durch, ganz in Ruhe. Dann holt sie zwei Kuchen aus der Küche.",
+   "enno": "[calmly] Sie liest alles durch, ganz in RUHE. [curious] Dann holt sie ZWEI Kuchen aus der Küche."
+  },
+  {
+   "text": "„Einer ist zurück“, sagt sie. „Der andere ist geschenkt.“",
+   "enno": "[gently] „Einer ist ZURÜCK“, sagt sie. [mischievously] „Der andere ist GESCHENKT.“"
+  },
+  {
+   "text": "Er wird ganz blass, denn jetzt schuldet er ihr etwas.",
+   "enno": "[shocked] Er wird ganz BLASS, denn jetzt schuldet ER ihr etwas!"
+  },
+  {
+   "text": "Hinter ihm gehen alle Türen auf, und jeder bringt einen Kuchen.",
+   "enno": "[excited] Hinter ihm gehen ALLE Türen auf, und JEDER bringt einen Kuchen!"
+  },
+  {
+   "text": "Seitdem mäht er den Rasen. Bei allen.",
+   "enno": "[satisfied] Seitdem mäht ER den Rasen. [chuckles] Bei ALLEN."
+  }
+ ]
+}
