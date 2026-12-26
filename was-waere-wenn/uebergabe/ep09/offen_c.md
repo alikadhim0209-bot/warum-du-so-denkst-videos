@@ -10,6 +10,7 @@ Zeiten = Sekunden im Kapitelvideo. Abgenommene Kapitel sind so gekennzeichnet.
 - **19 waffeln**: ABGENOMMEN 25.12. (auch Leitung).
 - **20 sack**: FERTIG 25.12. (Teil C). Klein: Klopfen auf den Sack in #4 liest sich als Reden mit der Hand.
 
-## MERKLISTE für die Schlussrechnung
-- 15 zwei, etwa 15,9 bis 17,5 s (Z4 „hängt“): DUs blauer Schatten ist im Code ergänzt, das Entwurfsvideo zeigt ihn noch nicht. Beim Schlussrechnen ansehen, ebenso den Schnitt auf Z4 „Ganz“.
-- 15, 16, 18, 19 (und 17, 20 mitprüfen): große Uhr in Nahbildern einheitlich: stehen lassen, wo kein Kopf im Eck ist. In 19 geht sie in den Nahen weg, in 15, 16, 18 bleibt sie.
+## Schlussrechnung 26.12.
+- Erledigt: Schatten vor zwei Uhr in 15 ist im Endfilm zu sehen; die grosse Uhr steht jetzt auch in den Nahbildern, wo kein Kopf im Eck ist.
+- `events_c.json` und `fokus_c.json` haben die neuen Zeiten.
+- Nicht geprueft: Ton und Lippen gehoert hat Teil C nicht (Filme sind stumm).

@@ -54,26 +54,26 @@ module.exports = (S, T) => {
   // 2 ueber dem Schuldach ein erstes Woelkchen
   Z([1, 'Sack'], 'FW.dach', k => { k.sfx('wind', .1, .08); H.voll(k, 'e9_woelkchen', { x: [[0, 1010], [k.d, 1034, 'lin']], y: 215, s: .85 }); uhr(k); }, { weg: .5 });
   // 3 Jule haelt den Sack hoch wie ein Urteil
-  Z(2, 'FW.wiesenah', k => { stand(k);
+  Z(2, 'FW.wiesenah', k => { uhr(k, 3); stand(k);
     const j = jule(k, { welt: DUNAH, blick: 236, talk: true, emo: 'determined', look: [0, .1], arms: HOCH, lean: k.kf([[0, 3], [.35, 0], [.7, 3], [1.05, 0], [1.4, 2]]) }); sackhaengt(k, j, { l: 330 });
   }, { weg: [0, .5, 'lin'] });
   // 4 sie klopft darauf
-  Z([2, 'Im'], 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 });
+  Z([2, 'Im'], 'FW.gegenwiese', k => { uhr(k, 3); C.zaunballons(k, { bis: 2 });
     const a = .35, kl = v => ({ R: F(.22, .3, .66), L: F(-.12, .42, v, 'open') }); k.sfx('flap', a + .18, .25); k.sfx('flap', a + .7, .2);
     du(k, { emo: 'neutral', look: [.3, .4], arms: 'down' });
     const j = jule(k, { talk: true, emo: 'confused', look: [-.3, .1], arms: [[0, kl(.5)], [a + .18, kl(.8)], [a + .44, kl(.5)], [a + .7, kl(.8)], [a + 1, kl(.55)]] }); sackeinhand(k, j);
   }, { weg: [0, .45, 'lin'] });
   function sackeinhand(k, r) { k.draw(c => { const g = r.ppm / 400, h = r.handR; c.save(); c.translate(h[0], h[1]); c.scale(g, g); shape(c, smooth([[-34, -14], [10, -20], [44, -8], [74, 120], [66, 268], [0, 282], [-70, 264], [-68, 120]]), SK, { lw: 10, shW: 30 }); for (const x of [-34, 2, 38]) line(c, [[x * .5, 8], [x, 130], [x * 1.05, 250]], 5, shade(SK, -.16)); shape(c, smooth([[-26, 130], [10, 120], [34, 150], [14, 188], [-24, 180]]), '#a9773a', { lw: 6, sh: false }); c.restore(); }); }
   // 5 DU guckt sie wirklich an und fragt ernst
-  Z(3, 'FW.wiesenah', k => { stand(k); du(k, { talk: true, blick: 176, emo: 'neutral', look: [-.35, .05], pitch: 0, arms: 'down' }); }, { weg: [.4, .8, 'lin'] });
+  Z(3, 'FW.wiesenah', k => { uhr(k, 3); stand(k); du(k, { talk: true, blick: 176, emo: 'neutral', look: [-.35, .05], pitch: 0, arms: 'down' }); }, { weg: [.4, .8, 'lin'] });
   // 6 Jule, sofort und ehrlich
-  Z(4, 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 }); du(k, { emo: 'neutral', look: [.3, .2], pitch: 0 }); const j = jule(k, { talk: true, emo: 'deadpan', look: [-.25, .05], arms: { R: F(.22, .3, .66), L: RUHE }, noblink: true }); sackeinhand(k, j); }, { weg: .5, cam: [975, 540, 1.1] });
+  Z(4, 'FW.gegenwiese', k => { uhr(k, 3); C.zaunballons(k, { bis: 2 }); du(k, { emo: 'neutral', look: [.3, .2], pitch: 0 }); const j = jule(k, { talk: true, emo: 'deadpan', look: [-.25, .05], arms: { R: F(.22, .3, .66), L: RUHE }, noblink: true }); sackeinhand(k, j); }, { weg: .5, cam: [975, 540, 1.1] });
   // 7 und haelt den Sack auf
-  Z(5, 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 });
+  Z(5, 'FW.gegenwiese', k => { uhr(k, 3); C.zaunballons(k, { bis: 2 });
     du(k, { emo: 'neutral', look: [.4, .6] }); jule(k, { talk: true, emo: 'smile', look: [-.3, .3], lean: -14, arms: { R: F(.1, .62, .72), L: F(-.05, .62, .8) } }); k.prop('c20_sackauf', { welt: [-6.9, 3.42, .4], breit: .22 });
   }, { weg: [.4, .7, 'lin'] });
   // 8 DU steigt hinein und zieht hoch
-  Z(6, 'FW.wiesenah', k => { stand(k);
+  Z(6, 'FW.wiesenah', k => { uhr(k, 3); stand(k);
     const a = k.w('hoch') - .15, e = k.w('Bauch'); k.sfx('zip', a, .22); const g = (u, v) => ({ L: F(.16, u, v), R: F(.16, u, v) });
     du(k, { blick: 180, emo: 'determined', look: [0, .7], pitch: .3, lean: [[0, -12], [a, -12], [e, 0, 'io']], arms: [[0, g(.66, .42)], [a, g(.62, .42)], [Math.max(a + .42, e), H.SACK]], extra: { sack: k.kf([[0, .5], [a, .54], [e, 1, 'io']]) } });
   }, { weg: [.2, .6, 'lin'] });
@@ -84,9 +84,9 @@ module.exports = (S, T) => {
     jule(k, { welt: h(.24, .17), emo: 'happy', look: [.2, .3], arms: 'down', noblink: true }); uhr(k, k.t < .52 ? 3 : 2);
   }, { weg: .5, cam: [990, 590, 1.07] });
   // 10 DU guckt an sich runter
-  Z(7, 'FW.wiesenah', k => { stand(k); du(k, { ...KART, blick: 180, talk: true, emo: 'surprised', look: [[0, 0, .7], [.15, 0, .7], [.4, -.1, 1.6]], pitch: [[0, .15], [.15, .15], [.45, .5]], noblink: true }); }, { mood: 'keine', weg: [.5, .75, 'lin'] });
+  Z(7, 'FW.wiesenah', k => { uhr(k, 2); stand(k); du(k, { ...KART, blick: 180, talk: true, emo: 'surprised', look: [[0, 0, .7], [.15, 0, .7], [.4, -.1, 1.6]], pitch: [[0, .15], [.15, .15], [.45, .5]], noblink: true }); }, { mood: 'keine', weg: [.5, .75, 'lin'] });
   // 11 Kartoffel. Halten
-  Z(8, 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 }); du(k, { ...KART, emo: 'deadpan', look: [.3, .3], pitch: .1, noblink: true }); jule(k, { talk: true, emo: 'deadpan', look: [-.25, .15], arms: 'down', noblink: true }); }, { weg: .5, cam: [1000, 540, 1.1] });
+  Z(8, 'FW.gegenwiese', k => { uhr(k, 2); C.zaunballons(k, { bis: 2 }); du(k, { ...KART, emo: 'deadpan', look: [.3, .3], pitch: .1, noblink: true }); jule(k, { talk: true, emo: 'deadpan', look: [-.25, .15], arms: 'down', noblink: true }); }, { weg: .5, cam: [1000, 540, 1.1] });
 
   // ---------- Papa ----------
   const PAPA = [-1.0, -9.9];
@@ -107,7 +107,7 @@ module.exports = (S, T) => {
 
   // ---------- die Entscheidung ----------
   // 15 beide drehen langsam den Kopf zum Haeuschen
-  Z(10, 'FW.gegenwiese', k => { C.zaunballons(k, { bis: 2 });
+  Z(10, 'FW.gegenwiese', k => { uhr(k, 2); C.zaunballons(k, { bis: 2 });
     const t = .05; du(k, { ...KART, emo: [[0, 'neutral'], [t + 1.1, 'worried']], look: [-.1, .1], pitch: 0, kopf: [[0, 0], [.2, 0], [t + 1, -52, 'io']], noblink: true });
     jule(k, { blick: -78, emo: [[0, 'neutral'], [t + 1.2, 'worried']], look: [0, .05], arms: 'down', kopf: [[0, 0], [.45, 0], [t + 1.2, 44, 'io']], noblink: true });
   }, { mood: 'keine', weg: .5 });
@@ -116,7 +116,7 @@ module.exports = (S, T) => {
   // 17 im Schluesselloch ein Auge. Halten
   H.bild([10, 'neben'], k => { const b = .75; k.sfx('quack', .45, .1); H.voll(k, 'c20_loch', { auf: [[0, 0], [.12, 0], [.42, 1, 'out']], zu: [[0, 0], [b, 0], [b + .07, 1], [b + .13, 1], [b + .22, 0]], s: [[0, 1], [1.6, 1.03, 'lin']] }); }, { grund: '#f0d58a' });
   // 18 DU ganz ruhig, guckt auf das leere Gras
-  Z(11, 'FW.wiesenah', k => { stand(k); du(k, { ...KART, blick: 193, emo: 'neutral', look: [.5, 1], pitch: .6, noblink: true }); }, { weg: [.2, .5, 'lin'] });
+  Z(11, 'FW.wiesenah', k => { uhr(k, 2); stand(k); du(k, { ...KART, blick: 193, emo: 'neutral', look: [.5, 1], pitch: .6, noblink: true }); }, { weg: [.2, .5, 'lin'] });
   // 19 bis 21 Erinnerung an die Schattenbilder von zwei Uhr: gleiche Wiese am Zaun wie in 15, etwas ausgeblichen und mit weichem hellem Rand
   const rand = k => k.screen(c => { const g = c.createRadialGradient(960, 560, 520, 960, 560, 1180); g.addColorStop(0, 'rgba(255,246,222,0)'); g.addColorStop(1, 'rgba(255,246,222,.85)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
   const erinnern = (at, was, o = {}, z = {}) => Z(at, 'FW.rasen', k => { C.zukunft(k, C.rasendu(k), was, typeof o === 'function' ? o(k) : o); rand(k); }, { weg: .5, ...z });
@@ -124,7 +124,7 @@ module.exports = (S, T) => {
   erinnern([11, 'Umdrehen'], 'dreht', { t0: .15, dauer: .7 }, { cam: C.RASENNAH });
   erinnern([11, 'nichts'], 'weg', { t0: .15 }, { cam: C.RASENCAM });
   // 23 die Finger schliessen sich um den Sackrand
-  Z(12, 'FW.wiesenah', k => { stand(k);
+  Z(12, 'FW.wiesenah', k => { uhr(k, 2); stand(k);
     const t = .35, g = h => ({ L: [...KART.arms.L.slice(0, 2), h, ...KART.arms.L.slice(3)], R: [...KART.arms.R.slice(0, 2), h, ...KART.arms.R.slice(3)] });
     du(k, { ...KART, blick: 186, arms: [[0, g('relax')], [t, g('relax')], [t + .3, g('grip')]], emo: [[0, 'neutral'], [t + .5, 'determined']], look: [.35, .45], pitch: .1, noblink: true });
   }, { weg: [.6, .9, 'lin'] });

@@ -45,7 +45,7 @@ module.exports = (S, T) => {
     becker(k, TISCH, -110, { talk: false, look: [0, .6], pitch: .25, arms: H.BEIDE(.5, .7) }); uhr(k, { ein: 1 });
   }, { mood: 'ruhig', weg: [0, .5, 'lin'] });
   // 2 Aermel hoch, einer, dann der andere, wie vor einer Operation
-  Z([1, 'krempelst'], 'FW.stand', k => {
+  Z([1, 'krempelst'], 'FW.stand', k => { uhr(k);
     const a = .15, m = k.d * .5, e = k.d * .93, l = kf([[a + .1, 0], [m - .1, 1]], k.t), r = kf([[m + .15, 0], [e, 1]], k.t); k.sfx('swish', a + .1, .25); k.sfx('swish', m + .15, .25); C.stangenwiebke(k); unten(k); becker(k, TISCH, -112, { talk: false, look: [0, .6], pitch: .25, arms: H.BEIDE(.5, .7) }); tisch(k);
     // die andere Hand laeuft am Bund mit: eigener Arm von der Schulter zum Bund, der echte steckt solange hinter dem Ruecken
     const V = F(.38, .74, .72, 'fist'), HINTEN = [-.22, .84, 'relax', 0, 'weg'], eins = k.t < m, u = eins ? l : r;
@@ -55,7 +55,7 @@ module.exports = (S, T) => {
     du(k, { emo: 'determined', look: [.1, .7], pitch: .25, extra: { aermelhoch: 0 }, front: zieht, arms: eins ? { L: V, R: HINTEN } : { L: HINTEN, R: V } });
   }, { weg: [.6, 1, 'lin'], cam: [1130, 600, 1.2] });
   // 3 Finger spielen lassen
-  Z(2, 'FW.standnah', k => {
+  Z(2, 'FW.standnah', k => { // ohne grosse Uhr: DUs Haare im Eck
     const f = h => ({ L: [.4, -.02, h, .05, 'front', undefined, .7], R: [.4, -.02, h, .05, 'front', undefined, .7] }); becker(k, TISCH, -112, { talk: false, noblink: true, look: [.1, .7], pitch: .25, arms: H.BEIDE(.5, .7) }); tisch(k);
     du(k, { emo: 'smug', look: [-.35, .1], pitch: .05, arms: [[0, f('open')], [.35, f('grip')], [.6, f('open')], [.85, f('grip')], [1.1, f('open')]] });
   }, { weg: [.35, .6, 'lin'] });
@@ -65,11 +65,11 @@ module.exports = (S, T) => {
     du(k, { blick: 128, emo: [[0, 'smug'], [k.w('nur') + .1, 'neutral'], [k.w('Becker') + .2, 'confused']], look: [-.5, .1], pitch: 0, arms: BEREIT }); uhr(k);
   }, { weg: [.3, .65, 'lin'] });
   // 5 Die Waffel, kohlschwarz
-  Z([3, 'schwarze'], 'FW.standnah', k => {
+  Z([3, 'schwarze'], 'FW.standnah', k => { uhr(k);
     k.sfx('hiss', .1, .18); becker(k, TISCH, -112, { talk: false, emo: 'awkward', look: [-.3, .7], pitch: .25, arms: HAELT, hold: LOEFFEL }); tisch(k);
   }, { weg: .3, scharf: [2.9, 4], cam: [[0, 800, 600, 1.15], [1.3, 790, 610, 1.2, 'lin']] });
   // 6 Der Kochloeffel zeigt in alle Richtungen
-  Z(4, 'FW.standnah', k => {
+  Z(4, 'FW.standnah', k => { uhr(k);
     const w = k.w('Weg'), p = (a, u, v) => ({ L: RUHE, R: F(a, u, v) });
     becker(k, TISCH, -112, { emo: [[0, 'confused'], [w, 'annoyed']], look: [.1, .1], arms: [[0, p(.3, -.1, .6)], [Math.max(.42, w), p(.75, -.35, .5)], [Math.max(.84, w + .42), p(-.3, -.1, .7)]], hold: LOEFFEL }); tisch(k);
   }, { weg: [.3, .6, 'lin'], cam: [860, 500, 1.2] });
@@ -78,7 +78,7 @@ module.exports = (S, T) => {
     C.stangenwiebke(k); becker(k, TISCH, -112, { emo: 'annoyed', look: [0, .4], arms: HAELT, hold: LOEFFEL }); unten(k); tisch(k); du(k, { blick: 128, emo: 'confused', look: [-.5, .5], arms: BEREIT }); uhr(k);
   }, { weg: .3, cam: [[0, 960, 590, 1.05], [1.2, 955, 600, 1.09, 'lin']] });
   // 8 Der Loeffel im Teig kippt um
-  Z([4, 'Mitten'], 'FW.standnah', k => {
+  Z([4, 'Mitten'], 'FW.standnah', k => { uhr(k);
     const t1 = k.le(4) - .1; k.sfx('plopp', t1 + .42, .3); becker(k, TISCH, -112, { emo: 'annoyed', look: [-.1, .7], pitch: .25, arms: HAELT, hold: LOEFFEL }); tisch(k, k.kf([[.3, 0], [t1 - .1, .22, 'in'], [t1 + .4, 1, 'in']]), false);
   }, { weg: .6, cam: [820, 580, 1.2] });
   // 9 DU bleibt stehen, Finger noch bereit

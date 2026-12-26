@@ -75,7 +75,7 @@ module.exports = (S, T) => {
   // 12 Hell. Eine Feder schwebt
   Z([6, 'Hell'], 'UM.h_ente', k => { k.sfx('click', 0, .5); k.sfx('whoosh', .1, .08); raum(k, 1, { emo: 'deadpan', look: [.95, .05], pitch: 0 }, {}); feder(k, .5 + k.t * .65); }, { weg: .5, cam: NAHENTE });
   // 13 Entscheidung gefallen
-  Z(7, 'UM.h_du', k => { raum(k, 1, { emo: [[0, 'deadpan'], [.3, 'determined']], look: [[0, .95, .1], [.55, .1, 0]], kopf: [[0, 34], [.35, 34], [.75, 0]], pitch: [[0, 0], [.7, .12], [.95, 0]], noblink: false }, {}); }, { weg: .5 });
+  Z(7, 'UM.h_du', k => { raum(k, 1, { emo: [[0, 'deadpan'], [.3, 'determined']], look: [[0, .95, .1], [.55, .1, 0]], kopf: [[0, 34], [.35, 34], [.75, 0]], pitch: [[0, 0], [.7, .12], [.95, 0]], noblink: false }, {}); }, { weg: .5, off: .3 }); // .3 s spaeter: die Feder im Hellen bekommt Zeit
   // 14 Ente vor die Tuer, DU setzt sich, die Ente sitzt wieder daneben
   Z([7, 'Ohne'], 'UM.h_tot', k => { const a = Math.min(.8, k.d * .22), b = a + .32, s = b + .85, e0 = Math.max(b + .55, k.w('Nur') - .1), e1 = Math.min(k.d - .75, e0 + 1.0); k.sfx('door', a, .35); k.sfx('door', b, .2); k.sfx('flap', e1, .15);
     if (k.t > e0) ente(k, 1, k.t > e1 + .36 ? {} : { wirft: k.t > e1 + .27, welt: [[e0, -1.75, .05, 0, 'lin'], [e1, 1.15, .62, 0, 'lin'], [e1 + .16, 1.3, .85, .66, 'out'], [e1 + .35, ...ENTE0, 'in']], blick: [[e0, 12], [e1, 12], [e1 + .35, EB]] });
