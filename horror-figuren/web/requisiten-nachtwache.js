@@ -59,7 +59,7 @@ export function mantel(w, eltern, o) {
   return g;
 }
 export function knopf(w, g, x, y, z, r, f = '#2a211c', loch = 4) { const q = w.gruppe(x, y, z, 0, g), i = { in: q }, m = knopfM(f); w.dreh([[0, 0], [r * .82, 0], [r, r * .16], [r, r * .30], [r * .88, r * .40], [r * .74, r * .30], [0, r * .24]], 0, 0, 0, m, { ...i, rx: PI / 2, n: 24 }); for (let k = 0; k < loch; k++) { const a = PI / 4 + k * PI / 2; w.scheibe(r * .115, r * .06, cos(a) * r * .32, sin(a) * r * .32, r * .24, MT.schwarz(), { ...i, rx: PI / 2, n: 10 }); } return q; }
-const knopfM = (f) => (knopfM[f] ||= stoff(f, { tx: 'holz', sk: .05, gl: 60, sp: .28, env: .04, k: .7 }));
+const knopfM = (f) => (knopfM[f] ||= stoff(f, { tx: 'holz', sk: .05, gl: 70, sp: 0, env: 0, k: .7 }));
 
 // Hornknopf, der ein Auge ist: vier Pupillen, Stofflider, Wimpern aus Zwirn. zu(k) 0 offen .. 1 geschlossen, weit(k) Pupillen, blick(x,y)
 export function knopfauge(w, eltern, x, y, z, r, o = {}) {
