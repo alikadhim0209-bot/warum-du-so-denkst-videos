@@ -118,16 +118,16 @@ def szene(variant, leute, cam, exp=0., haar=False):
     l, t, hh, fs = cam; l, t = Vector(l), Vector(t); d = (t-l).length; common.camera(l, t, 36*d/hh, fs); film.post_off(sc); return S, H, film.grade(sc, s, S.get('exposure', 0))+exp
 def beinlicht(ziel, von, kraft=9, gr=.9, farbe=(1, .95, .88)): import common; o = common.area(Vector(ziel)+Vector(von), ziel, gr, kraft, farbe, 'bein'); o.visible_camera = False; return o
 SITZ = {}
-def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .185), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
+def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .105), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
 def b_s22():
-    q = szene('buero', [('lena', 'buero', (-2.27, -1.90, 0, 42, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.69, -1.90, 0, -42, 'stand'), 'steht', {})], ((-1.98, -3.65, 1.10), (-1.98, -1.98, .13), 1.34, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
+    q = szene('buero', [('lena', 'buero', (-2.25, -1.90, 0, 42, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.70, -1.90, 0, -42, 'stand'), 'steht', {})], ((-1.965, -3.65, 1.10), (-1.965, -1.98, .08), 1.50, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
 def b_s4():
     """under the second desk: the brown shoe slides behind the black one"""
-    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.755, 4.66, .150), .65, 5.6), exp=.6); import motion
+    q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.755, 4.66, .080), .65, 5.6), exp=.6); import motion
     motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.050, -.37, 4)); return q+([(.75, 4.6, .15)],)
 def b_s16():
     """beside the big desk: Viktor's chair rolls back, the slippers come into the light"""
-    q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .46), (-.02, .63, .25), .92, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
+    q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .46), (-.02, .63, .16), .92, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
     st = [o for o in bpy.data.objects if o.type == 'MESH' and 'chair' in o.name.lower() and abs((sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector())/8-Vector((0, .8, .5))).length) < .35]; print('Stuhl:', [o.name for o in st])
     for o in [h.rig]+st:
         for f, d in ((0, 0), (16, 0), (22, .05), (30, .24), (38, .36), (44, .385)): o.location.y += d; o.keyframe_insert('location', frame=f); o.location.y -= d
@@ -168,4 +168,10 @@ if __name__ == '__main__':
         for s in e['shots']:
             if s['type'] != 'insert' and (len(A) < 2 or s['id'] in A[1:]): a, b = film.frames(e, s); film.actors(e, [s['id']], fr=[4, (b-a)//2//2*2, (b-a-4)//2*2], out=out, **O)
     elif A[0] == 'actors': film.actors(film.load(SLUG), A[1:], fr=fr, out=out, **O)
+    elif A[0] == 'fertig':      # final close-ups -> inserts/<slug>
+        import cv2; D = f'{R}/inserts/{SLUG}'; T = f'{film.W}/{SLUG}'; F = dict(s4=[0]+list(range(12, 34, 3)), s16=[0]+list(range(15, 46, 3)))
+        for k in A[1:] or list(B):
+            bild(k, frames=F.get(k), res=720 if k in F else 1080, spp=36)
+            for f in F.get(k, []): os.makedirs(f'{D}/{k}', exist_ok=True); cv2.imwrite(f'{D}/{k}/{f:04d}.jpg', cv2.imread(f'{T}/{k}_{f:04d}.png'), [1, 93])
+            cv2.imwrite(f'{D}/{k}.jpg', cv2.imread(f'{T}/{k}_{F.get(k, [0])[-1]:04d}.png'), [1, 93])
     else: bild(A[1], frames=fr, out=out, **O)

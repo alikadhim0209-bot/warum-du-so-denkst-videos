@@ -168,7 +168,8 @@
     "data": {
      "eigen": "schuhe_stehend"
     }
-   }
+   },
+   "text_y": 1490
   },
   {
    "id": "s2",
@@ -249,7 +250,8 @@
     "data": {
      "eigen": "schuhe_versteckt"
     }
-   }
+   },
+   "text_y": 1490
   },
   {
    "id": "s5",
@@ -730,7 +732,8 @@
     "data": {
      "eigen": "hausschuhe"
     }
-   }
+   },
+   "text_y": 1490
   },
   {
    "id": "s17",
@@ -914,7 +917,8 @@
     "data": {
      "eigen": "schuhe_beide"
     }
-   }
+   },
+   "text_y": 1490
   }
  ]
 }
