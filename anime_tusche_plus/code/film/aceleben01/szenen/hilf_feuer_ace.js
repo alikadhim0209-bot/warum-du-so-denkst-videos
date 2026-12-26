@@ -9,7 +9,7 @@ export const FEUER = [0xe8501c, 0xf78f28, 0xffd45a], WASSER = [0x2f78b8, 0x6fb6e
 /** Umriss einer Flammenzunge: Fuß bei y 0, Spitze bei y h, biegt sich zur Seite. */
 function zunge(w, h, bieg) {
   const l = [], r = []; for (let i = 0; i <= 10; i++) { const u = i / 10, b = w * Math.pow(1 - u, 0.75) * (0.82 + 0.5 * Math.sin(Math.PI * Math.min(1, u * 1.5))), x = bieg * w * Math.sin(u * 2.6); l.push([x - b, u * h]); if (i < 10) r.unshift([x + b, u * h]); }
-  return [...l, ...r];
+  const u = []; for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8; u.push([w * 0.82 * Math.cos(a), -w * 0.55 * Math.sin(a)]); } return [...l, ...r, ...u];                    // unten rund, damit eine einzelne Flamme nicht abgeschnitten wirkt
 }
 /** Reihe aus Flammen (Feuerwand, Lagerfeuer, kleine Flamme an einer Hand). breite und hoehe in Weltpixeln bei k = 1. */
 export function flammen(b, ebene, { n = 9, breite = 400, hoehe = 500, seed = 1, farben = FEUER } = {}) {
