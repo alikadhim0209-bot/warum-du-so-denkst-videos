@@ -66,3 +66,16 @@ Ali: „Du kannst es mittlerweile alles digital machen, ohne PC. Du brauchst kei
 - Der Erzähler ist nur bei ElevenLabs zu haben (KonradKlar, `NlRO8ABjJNJNYaRaLiPJ`). vidIQ hat diese Stimme nicht.
 - Die Antwort von `creative_get_flow_run_status` enthält die Wortzeiten (`media[0].words`). Daraus entsteht `daten/zeiten.json` (Werkzeug: `anime-aceleben01/werkzeug/baue_stimme.py`). Die MP3 über die Adresse auf `storage.googleapis.com` laden, die andere ist vom Netz gesperrt.
 - Namen, die die Stimme falsch lesen würde, als Lautschrift zwischen Schrägstrichen senden (z. B. `/eɪs/` für Ace).
+
+## 7. Keine Standbilder (26.12.2026)
+
+Ali: „Darf keine Standbilder geben. Allgemein, Regel für alle, keine Standbilder. Es muss immer alles flüssig sein.“
+
+- In jeder Einstellung bewegt sich durchgehend etwas deutlich sichtbar: Figur, Kamera oder Umgebung. Bei `direkt(…, u)` nie `u = 0` fest einsetzen; eine ruhige Nahaufnahme bekommt eine langsame Fahrt (z. B. Zoom `2.65 + 0.45 * u`).
+- Jedes Bild wird gerechnet, 30 pro Sekunde, nie Bilder verdoppeln.
+- Vor dem Abgeben prüfen: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -` darf nichts melden. Zusätzlich mit `n=-50dB` messen und diese Treffer ansehen: Sie zeigen Einstellungen, die sich zu schwach bewegen.
+
+## 8. Untertitel nie auf einem Gesicht, nie springend (26.12.2026)
+
+- `ut: 'auto'` wählt die Lage nur im ersten Bild einer Untertitel-Gruppe. Wechselt die Kamera mitten in der Gruppe, kann die Schrift auf einem Gesicht landen. Prüfen mit `anime-aceleben01/werkzeug/pruefe_schrift_auf_gesicht.py`, beheben mit `utGruppe: { 'Text der Gruppe': 'unten' }` in der Szene.
+- Wird ein Film in Stücken gerendert: Bildpaare an jeder Nahtstelle ansehen.

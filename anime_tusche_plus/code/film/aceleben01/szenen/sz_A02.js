@@ -127,8 +127,9 @@ export const szene = {
         const w = WOLKE[e];
         roger.halter.visible = !!w;
         if (w) {
-          const p = b.zuWelt(w[0], w[1], P_WOLKE);
-          roger.wurzel.position.set(p[0], p[1], 0); roger.wurzel.scale.setScalar(w[2]);
+          const waechst = e === 'roger' ? E.bei(t).u : 0;                     // kein Standbild: der Schatten wächst und schwebt langsam höher
+          const p = b.zuWelt(w[0] + 14 * Math.sin(waechst * 2.6), w[1] - 34 * waechst, P_WOLKE);
+          roger.wurzel.position.set(p[0], p[1], 0); roger.wurzel.scale.setScalar(w[2] * (1 + 0.13 * waechst));
           roger.zustand.t = t;
           roger.zustand.form = mische(0.3 * weich(t, tDein, tRoger - 0.1), 1, weich(t, tRoger - 0.1, tKoenig - 0.12));   // erst lose Wolken, bei „Roger“ wird die Wolke zur Gestalt
           roger.zustand.zerfall = weich(t, tStirbt, tGeboren - 0.05);        // „stirbt“: Schultern zuerst, Kopf zuletzt

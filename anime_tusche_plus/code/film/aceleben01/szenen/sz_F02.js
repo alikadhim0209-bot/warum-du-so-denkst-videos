@@ -35,7 +35,8 @@ export const szene = {
         direkt(b, n === 'thatch' ? [HX - 30, BO + 420, 1.5] : [p.x + 40, p.y - 60, 2.7], u); autoUt(b, [th]);
       } else if (n === 'tuer' || n === 'augen') {
         ruhe(te, t, { seed: 7, x: DX + 60, y: DY + 10, staerke: 0.5 }); mitGewicht(te, 1, () => te.pose('lauern'), { fuesse: false }); gefuehl(te, 'gier'); te.zustand.gesichtSchatten = 1; te.zustand.blick = [0.6, 0.05]; te.zustand.lid = n === 'augen' ? mische(0.6, 1, weich(t, tGew - 0.15, tGew + 0.1)) : 0.8; fertig(te);
-        const k = kopfPunkt(te); direkt(b, n === 'tuer' ? [DX + 70, DY + 440, 1.35] : [k[0], k[1] - 70, 2.9], n === 'augen' ? 0 : u); autoUt(b, [te]);
+        const k = kopfPunkt(te); direkt(b, n === 'tuer' ? [DX + 70, DY + 440, 1.35] : [k[0], k[1] - 70, 2.65 + 0.45 * u], u);   // langsam heran, kein Standbild
+        autoUt(b, [te]);
       } else if (n === 'wand') {
         const sw = Math.sin(wand.laterneWinkel(t)) * 4; Object.assign(sTe.zustand, { nah: mische(0.15, 1, weich(t, tN + 0.1, tTh - 0.05)), schwank: sw }); sTe.aktualisiere(); Object.assign(sTh.zustand, { arm: 1, schwank: sw, wind: Math.sin(t * 2) }); sTh.aktualisiere();
         direkt(b, [540, 900, 1.12], u); autoUt(b, [], { reihe: ['oben'] });

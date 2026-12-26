@@ -29,6 +29,9 @@ T1 = ersetze(T1, 'naht/c6', 4352, 4356, 4419)
 T2 = ersetze(T2, 'naht/t2', 5837, 5842, 5850)
 T3 = ersetze(T3, 'naht/t3', 9744, 9749, 9756)
 T3 = ersetze(ersetze(T3, 'naht/i3', 11958, 11960, 11979), 'naht/i6', 12700, 12709, 12776)
+# Zwei fast stehende Einstellungen mit mehr Bewegung (keine Standbilder)
+T1 = ersetze(T1, 'naht/a2', 570, 574, 631)
+T2 = ersetze(T2, 'naht/f2', 7828, 7832, 7903)
 LANG = ersetze(ersetze(T1 + T2 + T3, 'lang/u1c', 4400, 4407, 4431), 'lang/u2', 8642, 8674, 8699)
 wahl, ziel = sys.argv[1], sys.argv[2]
 ton = sys.argv[3] if len(sys.argv) > 3 else None
