@@ -29,7 +29,7 @@ Jede lange Folge erscheint zusätzlich komplett in Clips von rund 3 Minuten, **n
 - Ausschnitte: schmal für eine Figur, `weit` für zwei, `ganz` für Totalen. Jede Einstellung ansehen, Anfang und Ende.
 - Beispiel mit allen Hilfen (Folge 1 bis 4, 27 Clips): `plaene/clips/`. `AUFTRAG.md` erklärt die Ausschnitte, `bogen.py` und `pruef.py` zeigen sie, `plaene.py` baut daraus die Pläne, `texte.py` enthält Titel und Beschreibungen.
 - Prüfen: Länge unter 180 s, `freezedetect` ohne Meldung, Lautheit um −14 LUFS, Untertitel vollständig.
-- Einplanen erst nach Alis Ja: höchstens 3 Videos am Tag auf dem Kanal, 6 Stunden Abstand, jeder Clip nach seiner Folge.
+- Einplanen erst nach Alis Ja: höchstens 3 Videos am Tag auf dem Kanal (eine lange Folge darf als viertes dazu), 6 Stunden Abstand, letzter Termin 22 Uhr, jeder Clip nach seiner Folge.
 
 ## Hochladen (macht der Nutzer selbst)
 - In YouTube Studio beim Short unter „Ähnliches Video" die ganze Folge auswählen. Links in Shorts-Kommentaren sind nicht anklickbar.
