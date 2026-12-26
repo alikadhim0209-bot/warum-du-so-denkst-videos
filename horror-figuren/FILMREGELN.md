@@ -18,6 +18,15 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 - **Gegenstände sind fest (Nutzer, 24.12.).** Eine Hand geht nie durch einen Gegenstand, sie greift richtig hinein oder herum: Daumen auf der einen, Finger auf der anderen Seite, sichtbarer Kontakt, nichts schwebt. Das gilt für alles: Lenkrad, Stift, Geldschein, Papier, Türklinke, Gurt, Tasse, Werkzeug, Lampe, Hörer, Handy. Ebenso gehen Hände, Arme und Beine nicht durch die andere Hand, den Körper, Kleidung, Tisch, Stuhl oder Wand; Füße stehen auf dem Boden, Sitzende sitzen auf der Fläche.
 - **Physik prüfen, bevor gerendert und bevor abgegeben wird:** jede Stelle, an der etwas berührt, gehalten, bewegt oder losgelassen wird, einzeln vergrößert ansehen (Anfang, Mitte, Ende der Berührung). Was fällt, liegt oder aufgeht, bewegt sich glaubhaft.
 
+### Hände gehen durch nichts hindurch (feste Regel, Nutzer, 26.12.: „Das ist wirklich alles wichtig“)
+Anlass: „Er hat meine Schuhe“ und „Die Besichtigung“ gingen mit diesen Fehlern durch die Prüfung.
+- **Schlüssel:** steckt gerade in der Achse. Daumen und Zeigefinger fassen den Schlüsselkopf flach von beiden Seiten, die übrigen Finger sind eingerollt. Hand und Schlüssel drehen gemeinsam aus dem Handgelenk, in einer ruhigen Bewegung, ohne Umklappen der Hand.
+- **Tür:** Wer sie schiebt oder zumacht, fasst den Griff oder legt die ganze Hand flach auf das Blatt, weg von der Kante. Alle Finger bleiben zu sehen, keiner steckt in Blatt, Kante oder Rahmen.
+- **Boden und Teppich:** Die Hand liegt auf, Kuppen und Nägel bleiben frei. Fasern unter der Hand wegdrücken, keine kommt durch die Haut.
+- **Handy:** hat eine echte Dicke. Von vorn: Finger hinten herum, nur die Kuppen am Rand, Bildschirm frei. Liegt es unter der Hand, enden die Finger auf der Fläche. Kabel laufen zwischen den Fingern, nie durch die Hand.
+- **Hand im Gesicht, Festhalten am Arm:** Die Hand liegt außen auf der Haut oder um den Ärmel herum, Daumen gegenüber, leicht eingedrückt, mit Kontaktschatten. Keine Kuppe verschwindet in Wange, Kinn oder Stoff.
+- **Abnahme:** Jede Einstellung, in der eine Hand etwas berührt, vergrößert als Bildfolge ansehen (mindestens 3 Bilder je Sekunde), nicht nur in der Übersicht. Dazu `film/handpruefe.js`, sobald es da ist (entsteht auf `claude/kurz-unterbett`).
+
 ## Umgebung und Requisiten: hochwertig wie im echten Leben (Nutzer, 24.12.)
 Gilt für alles im Bild, nicht nur für die Figuren: Handys, Radios, Autos innen und außen, Gebäude, Straßen, Möbel, Räume. **Kein Gegenstand aus nackten Kästen, Kugeln und Zylindern.** Die Figuren behalten ihren gezeichneten Stil; die Umgebung wird so detailliert und echt, dass sie daneben nicht billig wirkt.
 
@@ -50,6 +59,8 @@ Wörtlich: „Die Monster oder Bösewichte sollten sehr verstörend sein. Vor al
 - **Menschliche Bösewichte:** bleiben Menschen, aber etwas stimmt nicht: zu breites Lächeln, lidlose Augen, winzige Pupillen, keine Brauen, zu langer Hals, falsche Proportionen. Freundlich und falsch wirkt schlimmer als wütend.
 - Bewegung passt dazu: zu ruhig, ruckartig, Kopf zu weit gedreht, Blick bleibt an der Kamera.
 - Der Ekel kommt aus der Gestalt, nicht aus Blut oder gezeigter Gewalt, sonst sperren TikTok und YouTube das Video für Jüngere.
+
+- **Nicht unfreiwillig komisch (Nutzer, 26.12.):** Abstehende Zacken, Streifen oder Arme rund um den Kopf wirken wie ein Seestern. Gruselig ist, was hängt, spannt, sich unter der Haut bewegt oder zu lange stillhält. Vor dem Ruck eine halbe Sekunde Ruhe.
 
 ### Zähne (feste Regel, Nutzer, 24.12.)
 - Zähne sind ein festes Gebiss: Die obere Reihe sitzt am Schädel, die untere dreht sich mit dem Kiefer. Sie verbiegen sich nie, ragen nie durch Lippe oder Wange, und hinten im Mund wird es dunkel. Das macht `mund()` in `bau/figur.py`; keine eigenen Zähne im Filmskript (außer bei Monstern).
