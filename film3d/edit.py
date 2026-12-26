@@ -28,8 +28,9 @@ def timing(slug, fac=1.):
         for li in v['lines']:
             ws = film.words(e['L'][li]['text']); q = toks[k:k+len(ws)]; got = [z['text'] for z in q]
             if [re.sub(r'\W', '', a).lower() for a in ws] != [re.sub(r'\W', '', a).lower() for a in got]: raise SystemExit(f'{slug} {li}: Wörter passen nicht: {ws} / {got}')
+            vor, frueh = e['L'][li].get('vor', (0, 0)); q = [dict(q[0], start=q[0]['start']-frueh), *q[1:]]      # line "vor": [s kept before the first word (breath, laugh), s the first word really starts before its time stamp]
             prv = toks[k-1]['end'] if k else 0; nxt = toks[k+len(ws)]['start'] if k+len(ws) < len(toks) else len(x)/SR; k += len(ws)
-            parts = []; a = max(q[0]['start']-.07, (prv+q[0]['start'])/2 if k > len(ws) else 0); cur = [q[0]]; runs = []
+            parts = []; a = max(0., q[0]['start']+frueh-vor) if vor else max(q[0]['start']-.07, (prv+q[0]['start'])/2 if k > len(ws) else 0); cur = [q[0]]; runs = []
             for p_, z in zip(q, q[1:]):
                 if z['start']-p_['end'] > .34: runs.append((cur, a, p_['end']+.10)); a = z['start']-.07; cur = [z]
                 else: cur.append(z)
