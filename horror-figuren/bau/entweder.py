@@ -69,16 +69,25 @@ def hanahaar(f, farbe='#1b1e2e', seed=2):
     for i in range(na):
         for j in range(ne - 1): a, b = i*ne + j, ((i + 1) % na)*ne + j; T += [(a, b, a + 1), (b, b + 1, a + 1)]
     f.an('Head', (np.array(V), np.array(T), np.tile(col*.75, (len(V), 1))), name='haare', kante=0); return f
-def pullover(f, farbe, dick, falten, hals, bis, unten, r=.055, dunkel=.82):
-    t = oberteil(f, farbe, dick, falten, hals=hals, bis=bis, unten=unten); fein(t); h = hexc(farbe)*dunkel; bund(f, t, '#' + ''.join(f'{int(np.clip(x, 0, 1)**(1/2.2)*255):02x}' for x in h) if hexc('#808080')[0] < .4 else '#' + ''.join(f'{int(x*255):02x}' for x in h), r, ohne=ohne_unten(f) if unten > .4 else None); return t
+def pullover(f, farbe, dick, falten, hals, bis, unten, r=.055, dunkel=.82, form=None):
+    t = oberteil(f, farbe, dick, falten, hals=hals, bis=bis, unten=unten); fein(t); form and form(f, t); h = hexc(farbe)*dunkel; bund(f, t, '#' + ''.join(f'{int(np.clip(x, 0, 1)**(1/2.2)*255):02x}' for x in h) if hexc('#808080')[0] < .4 else '#' + ''.join(f'{int(x*255):02x}' for x in h), r, ohne=ohne_unten(f) if unten > .4 else None); return t
+def haengt(f, t):   # viel zu grosser Pullover: faellt von der Brust gerade herab, keine Koerperform darunter
+    V = t.V; ny = f.g('Neck')[1]; m = np.where((V[:, 2] > .05) & (np.abs(V[:, 0]) < 1.65) & (V[:, 1] < ny - .55) & (t.W[:, f.names.index('mixamorig:LeftArm')] + t.W[:, f.names.index('mixamorig:RightArm')] < .55))[0]; h = .08; x = np.arange(-1.8, 1.81, h); y = np.arange(ny - .4, V[m, 1].min() - .2, -h); Z = np.full((len(y), len(x)), np.nan); tr = cKDTree(V[V[:, 2] > .05][:, :2]); Q = V[V[:, 2] > .05]
+    for i in range(len(y)):
+        for j in range(len(x)): q = tr.query_ball_point((x[j], y[i]), .13); Z[i, j] = Q[q, 2].max() if q else np.nan
+    Z = np.where(np.isnan(Z), .05, Z)
+    for i in range(1, len(y)): Z[i] = np.maximum(Z[i], Z[i - 1] - .012)
+    from scipy.ndimage import gaussian_filter, map_coordinates; Zs = gaussian_filter(Z, (2.2, 3.6), mode='nearest'); Zs = np.maximum(Zs, gaussian_filter(Z, (1.5, 1.2), mode='nearest') - .10)
+    fl = map_coordinates(Zs, [(ny - .4 - V[m, 1])/h, (V[m, 0] + 1.8)/h], order=1, mode='nearest') + .025*np.sin(V[m, 0]*5.5 + .8*np.sin(V[m, 1]*1.7))*stufe(-V[m, 1], -ny + 1.2, -ny + 3); w = stufe(ny - V[m, 1], .55, 1.15)*(1 - stufe(np.abs(V[m, 0]), 1.18, 1.62))*stufe(normalen(V, t.T)[m, 2], .10, .45); V[m, 2] += (np.maximum(fl, V[m, 2]*.0 + fl) - V[m, 2])*w; t.N = normalen(V, t.T)
 def hana_(barfuss):
     f = Figur(dict(id='en.hana', name='Hana', makro=dict(gender=0, age=.45, muscle=.38, weight=.20, height=.46), farben=dict(nagel='#e3b7aa', nagelrand='#f3e2d8')))
     f.striche_gesicht(jung=1).augen().mund(zahn='#f7f2e6'); t = f.teile['augen'][1]; m = np.abs(t.C - hexc('#6b3d1c')).sum(1) < .02; t.C[m] = hexc('#a3adb8')
     f.st.strich([(-.115, 6.335), (-.107, 6.338), (-.099, 6.334)], .024, '#4a2a22', 6, 'voll', heben=.008)
     f.kleid('toigo_wool_pants', ['#2a2c36']); strumpf(f, '#e9e6de', 'Foot') if not barfuss else None
-    pullover(f, '#4a4c55', .34, .07, .0, 2.96, -.62, .085); O = oben(f); ny = f.g('Neck')[1]
+    t = pullover(f, '#4a4c55', .34, .07, .0, 2.96, -.62, .085, form=haengt); O = oben(f); ny = f.g('Neck')[1]
     for cx, cy, r, w, s in ((.62, -1.02, .30, .3, 1), (-.52, -1.45, .34, .9, 2), (.18, -1.95, .24, .1, 3), (-.95, -.92, .19, .6, 4), (.88, -1.78, .20, 1.2, 5)): stiel(f, O, [(cx, ny + cy - r*.8), (cx + .08*np.sin(s), ny + cy - r - .35), (cx - .05 + .1*np.cos(s), ny + cy - r - .72)]); mohn(f, O, cx, ny + cy, r, w, s)
-    hanahaar(f); return naht(f)
+    naht(f); hanahaar(f)
+    import entweder_wesen as ew; f.wes = ew.entwurf(f); t.M = {'druck': ew.druck(f.wes, t.V, t.N)}; [setattr(q, 'M', {'druck': ew.druck(f.wes, q.V, normalen(q.V, q.T))}) for q in f.teile.get('stickerei', [])]; return f
 @en
 def hana(): return hana_(False)
 @en
@@ -153,11 +162,12 @@ def erika():
     flechtzopf(f); return naht(f)
 SPR = dict(hana=dict(zahn='#f7f2e6'), hanab=dict(zahn='#f7f2e6'), mila=dict(zahn='#fbf7ee'), ken=dict(zahn='#fbf8f0', auf=.012), kenj=dict(zahn='#fbf8f0', auf=.012), erika=dict(zahn='#efe7d4'))
 def baue(n):
+    if n == 'wesen': import entweder_wesen as ew; ew.bau(AUS + 'en-wesen.glb'); return n, os.path.getsize(AUS + 'en-wesen.glb')//1024
     f = haende(EN[n]()); f.f['mund'] = '#030101'; f.hautfarbe[f.hinten] = hexc(f.f['mund']); lippen(f); gebiss(f, **SPR[n]); f.fertig(AUS + 'en-' + n + '.glb'); return n, os.path.getsize(AUS + 'en-' + n + '.glb')//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex:
-        for n, q in [(n, ex.submit(baue, n)) for n in (sys.argv[1:] or list(EN))]:
+        for n, q in [(n, ex.submit(baue, n)) for n in (sys.argv[1:] or [*EN, 'wesen'])]:
             try: print(*q.result(), 'KB', flush=True)
             except Exception as e:
                 import traceback; print('FEHLER', n, ''.join(traceback.format_exception(e))[-1200:])
