@@ -2,6 +2,8 @@
 Stand: KAMERA.md geht vor. Als Vorbild dienen vorbild/ (nur im Paket) und die fertigen Folgen in stand/.
 Messlatte: Das virale Dashcam-Original (FORMAT.md, Uebersichten vorbild/bogen_1.jpg..bogen_4.jpg). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
 
+**Zuerst BEWEGUNG.md lesen (Ali, 26.12.2026): geht allen aelteren Anleitungen vor.**
+
 **Feste Regel (26.12.2026): keine Standbilder, alles immer fluessig.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar, jedes Bild wird wirklich gerechnet, mindestens 30 pro Sekunde. Vor dem Abgeben: `werkzeug/standbild_pruefen.sh FILM.mp4` (muss "keine Standbilder" melden).
 
 ## Grundlagen
