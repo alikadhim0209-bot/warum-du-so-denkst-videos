@@ -33,7 +33,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 2.0 s: Die Latten biegen sich, Staub rieselt
 - 4.1 s: Die Hand auf dem Mund von vorn
 - 6.5 s: Rückblick: Sie schläft, Wecker 2:51
-- 7.4 s: Eine Hand kommt von unten, greift ihren Arm und zieht
+- 7.4 s: Eine Hand kommt von unten, greift ihren Arm und reißt daran, dann sofort Schwarz
 - 8.6 s: Sie will sich umdrehen, die Hand schiebt sie zurück
 - 9.8 s: Flache Hand neben ihrem Ohr, der Handrücken zuckt im Takt des Flüsterns
 - 11.1 s: Die Schuhe, Spitzen zur Tür
