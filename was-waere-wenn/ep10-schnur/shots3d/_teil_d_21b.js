@@ -25,8 +25,8 @@ module.exports = (H, D, T, S) => {
   const G = (at, fn, o = {}) => Z(at, 'GA.t_erst', k => { fn(k); farbe(k, 'rgba(255,233,201,.1)'); }, { tint: WARM, ...o });
   const KRAGEN = { L: [-.3, .1, 'grip', .03, 'front', undefined, .36], R: [-.3, .02, 'grip', .03, 'front', undefined, .36] };  // beide Haende am eigenen Kragen
   const jung = (k, w, b, o = {}) => H.mama(k, w, b, { n: 'mamaj', talk: false, noblink: true, emo: 'worried', ...o });
-  // vier Jahre alt, gelbe Ringelaermel wie im Knopfbild. Noch kein Faden am Gelenk
-  const vier = (k, w, b, o = {}) => H.du(k, w, b, { n: 'du4', schnuere: false, talk: false, noblink: true, ...o, sp: { top: '#ffd23e', top2: '#f2a52e', pattern: 'stripes' } });
+  // vier Jahre alt, Petrol wie in cast.js und im Knopfbild. Noch kein Faden am Gelenk
+  const vier = (k, w, b, o = {}) => H.du(k, w, b, { n: 'du4', schnuere: false, talk: false, noblink: true, ...o });
   // drei Leute warten und gucken hoeflich weg
   const WARTE = [['m3', [1.29, .02], -60, { look: [.6, -.7], pitch: -.3 }], ['m8', [2.06, -.27], -95, { look: [.3, .9], pitch: .35 }], ['m14', [2.77, -.53], -40, { look: [.8, -.2] }]];
   const warte = (k, ab = 0) => WARTE.slice(ab).reverse().map(([n, w, b, q]) => H.A(k, n, w, b, { noblink: true, talk: false, ...q }));
