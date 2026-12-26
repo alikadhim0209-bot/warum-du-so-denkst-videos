@@ -38,11 +38,14 @@ def bau(R, ein):
         while t < t1 - .3: q = (t - t0)/(t1 - t0); leg(neu, t, x*10**((d0 + (d1 - d0)*q)/20)); t += 60/(v0 + (v1 - v0)*q)
     for s in R.get('schreck', []):
         t = s['t']; w = s.get('still', 1); b = min(.25, w/2); gg = np.interp(T, [t - w - b, t - w, t - .03, t], [1, s.get('rest', .05), s.get('rest', .05), 1]); m = T < t; g[m] *= gg[m]; neu[m] *= np.maximum(gg, s.get('herz_bleibt', .0))[m, None]
-        y = np.zeros((N, 2)); l = s.get('l', 2.8)
-        for q, n in enumerate(s['k']): x = K(n, ab=True, d=l); x = raute(pegel(x, -5 if q == 0 else 0), .002, l*.5); leg(y, t - .012, x, 0 if q == 0 else .3*(-1)**q)
+        l = s.get('l', 2.8); i0 = max(0, int((t - .5)*SR)); y = np.zeros((min(N - i0, int((l + 1.2)*SR)), 2))      # nur das Stueck um den Schlag rechnen
+        for q, n in enumerate(s['k']): x = K(n, ab=True, d=l); x = raute(pegel(x, -5 if q == 0 else 0), .002, l*.5); leg(y, t - .012 - i0/SR, x, 0 if q == 0 else .3*(-1)**q)
         for _ in range(5): y = .78*np.tanh(pegel(y, s.get('dB', -4))/.78)      # dicht statt spitz: laut, ohne zu uebersteuern
-        sch += y
+        sch[i0:i0 + len(y)] += y
     m = a*g[:, None] + neu + sch; m[-int(.05*SR):] *= np.linspace(1, 0, int(.05*SR))[:, None]; return m
 if __name__ == '__main__':
     R = json.load(open(sys.argv[1])); ein, aus = sys.argv[2:4]; w = aus + '.wav'; sf.write(w, bau(R, ein), SR, subtype='FLOAT')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ein, '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'aresample=192000,alimiter=limit=0.81:attack=2:release=60:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', aus], check=True); os.remove(w); print('fertig %.1f LUFS, Spitze %.1f dB' % lufs(aus))
+    for g in (.78, .72, .66, .6):      # AAC schwingt manchmal ueber, dann Begrenzer enger
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ein, '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'lowpass=f=15500,aresample=192000,alimiter=limit={g}:attack=2:release=60:level=false,aresample=48000', '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', os.environ.get('BITRATE','320k'), '-movflags', '+faststart', aus], check=True)
+        if lufs(aus)[1] < -1.2: break
+    os.remove(w); print('fertig %.1f LUFS, Spitze %.1f dB' % lufs(aus))
