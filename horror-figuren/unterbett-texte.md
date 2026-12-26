@@ -1,6 +1,6 @@
 # „Er hat meine Schuhe“ – Texte zum Veröffentlichen (`unterbett.mp4`)
 
-Kurzer Film: ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Noch nichts einplanen, der Film wird erst nur gezeigt.** Stimmen: ElevenLabs, belegt in `film/stimme/unterbett-erz`, `-fluestern`, `-jonas`.
+Kurzer Film: ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Der Termin steht im Sendeplan beim zentralen Horror-Chat. Stimmen: ElevenLabs, belegt in `film/stimme/unterbett-erz`, `-fluestern`, `-jonas`.
 
 **Titel:** Dein Mann hält dir den Mund zu. Aber wer sitzt da oben?
 
@@ -40,7 +40,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 12.9 s: Regeltafel grün, dann rot
 - 18.7 s: Eine Schuhspitze wippt
 - 20.7 s: Schlüssel im unbeschädigten Schloss
-- 23.9 s: Hand mit glänzendem Goldring hält die Tür fest
+- 23.9 s: Hand mit glänzendem Goldring schiebt die Tür leise auf
 - 26.3 s: Neles Augen, dann die flüsternde Hand
 - 28.7 s: Roter Schnürsenkel
 - 31.2 s: Tageslicht: Sie fädelt ihn selbst ein
