@@ -1,6 +1,6 @@
 // Kapitel 1 "hook": Haendedruck mit dem Torwart, null zu acht, Reihe zwoelf, Herr Brandt und Edda am Pfosten.
 module.exports = (S, T) => {
-  const H = require('./_h')(S, T, 1), { Z, A, RE, LI, PL } = H, { kf, clamp, rnd } = T, TA = require('./_teil_a')(H, T);
+  const H = require('./_h')(S, T, 1), KAST = require('../cast.js'), { Z, A, RE, LI, PL } = H, { kf, clamp, rnd } = T, TA = require('./_teil_a')(H, T);
   const RUHT = [.18, .93, 'relax'], TOR = PL.ST.TORWART.welt, BRP = PL.ST.BRANDT.welt, EDP = [1.35, 1.78, .4]; // Edda steht hinter der Bande etwas hoeher, sonst sieht man die Weste nicht
   // Pfosten rechts von ihm: angelehnt
   const LEHNT = { lean: 6, legs: 'stand' };
@@ -19,7 +19,11 @@ module.exports = (S, T) => {
   H.bild(1, k => { const t = Math.max(.6, k.w('einem') - .35); k.cam([[0, 960, 540, 1.04], [k.d, 960, 540, 1.16, 'lin']]);
     H.druck(k, { links: 'du', rechts: 'torwart', geber: 'rechts', talent: 'torwart', t, bleibt: 1, zu: [[0, .1], [.45, 1, 'io']], schuettel: [[.4, 0], [t + .35, 4, 'lin'], [9, 4]], grund: 'stadion' }); }, { mood: 'spannung' });
   // DU und Torwart nah, Haende noch zusammen; Zeile 2 zeigt dieselbe Stelle aus dem Rasen
-  const beide = (k, d, t = {}) => { const q = H.paar(k, ['torwart', [1.5, -1.05], 200, { grau: 1, emo: 'smile', ...t }], ['du14s', [.52, -1.4], 14, d], { ohne: 1, vorher: 1, los: 99, t: .3, ton: 0 }); H.glimm(k, q.b, 'torwart'); };
+  // geschlossener Griff im Halbnahen (wie in 02 und 06): die Finger beider Haende liegen umeinander; links DU (leuchtet), rechts der graue Handschuh
+  const griff = (k, [x, y], q, fa, fb, w) => k.draw(c => { const INK = '#2a1468', { shape, rr, line } = T, F = (p, b, f) => { line(c, p, b + 9, INK); line(c, p, b, f); }; c.save(); c.translate(x, y); c.rotate(w); c.scale(q, q); shape(c, rr(-50, -26, 72, 54, 21), fa, { lw: 9, shW: 12 }); shape(c, rr(-6, -28, 56, 58, 22), fb, { lw: 9, shW: 8 }); for (const [v, l] of [[-14, 28], [0, 32], [14, 29], [26, 20]]) F([[12, v], [12 - l, v]], 10, fb); line(c, [[15, -14], [20, 24]], 15, fb); F([[-24, -28], [6, -33]], 13, fa); c.restore(); });
+  const beide = (k, d, t = {}) => { const arm = (yh, vor) => ({ [LI]: RUHT, [RE]: [-.1, yh, 'fist', 0, 'front', undefined, vor] });
+    const a = A(k, 'torwart', [1.42, -1.4], 180, { grau: 1, emo: 'smile', ...t, arms: arm(.5, .84) }), b = A(k, 'du14s', [.42, -1.4], 0, { ...d, arms: arm(.22, .84) }), x = [(a.rechts[0] + b.rechts[0]) / 2, (a.rechts[1] + b.rechts[1]) / 2];
+    griff(k, x, (a.ppm + b.ppm) / 800 * 1.3, KAST.du14.skin, H.GRAU, Math.atan2(a.rechts[1] - b.rechts[1], Math.max(60, a.rechts[0] - b.rechts[0])) * .4); H.glimm(k, { ...b, rechts: [x[0] - 24 * b.ppm / 400, x[1]] }, 'torwart'); };
   Z([1, 'leihen'], 'ST.pfosten', k => { k.sfx('applause', 0, .3); beide(k, { emo: 'surprised', look: [.2, .9], pitch: .15 }); }, { weg: [0, .5, 'lin'], cam: [980, 540, 1.05] });
 
   // ---------- Z2 ----------
@@ -71,7 +75,7 @@ module.exports = (S, T) => {
   Z(9, 'ST.reihe', k => { const t = k.w('Fall') + .1; reihe(k, { emo: [[0, 'awkward'], [t + .3, 'deadpan']], look: [[t, .2, .1], [t + .2, .8, .2]], arms: { [RE]: [-.95, .34, 'grip', 0, 'front', undefined, .3], [LI]: [-.55, .92, 'grip', 0, 'front', undefined, .45] }, noblink: true, ball: 1 }, { tiefe: -.06, ...H.ZUHOER(k, { seite: 1 }), arms: [[0, H.SCHOSS], [Math.max(.4, t - .35), { L: [.9, .3, 'grip', 0, 'front'], R: H.SCHOSS.R }], [t + .35, { L: [-.3, -.02, 'grip', 0, 'front', undefined, .5], R: H.SCHOSS.R }]], lean: [[Math.max(.2, t - .6), 0], [t - .1, -19], [t + .1, -19], [t + .5, 0]], ...(k.wt > t ? { hold: { L: H.halt('papaj', 'e8_pommes', { art: 'eine' }) } } : {}), noblink: true }, { je: (n, p) => ({ blick: -90, kopf: TA.zuKopf(p, -90, PL.ST.DU.welt), emo: 'curious', arms: H.SCHOSS, talk: 0, lean: 0, tilt: 0, look: [0, 0] }) }); k.sfx('munch', t + .5, .2); }, { weg: .5, scharf: [4, 4] });
 
   // ---------- Z10: Frist ----------
-  Z(10, 'ST.tot', k => { voll(k); k.draw(c => { H.schein(c, 420, 90, 700, '#ffb84a', .8); H.schein(c, 420, 90, 110, '#fffbe6', 1); }); edda(k); brandt(k); torwart(k); H.tafel(k, '79:00', .3, { alt: '0:8' }); }, { mood: 'neugierig', cam: [1120, 460, 1.15], weg: [.2, .9, 'lin'], tint: '#fff0dc' });
+  Z(10, 'ST.tot', k => { voll(k); k.draw(c => { H.schein(c, 420, 90, 700, '#ffb84a', .8); H.schein(c, 420, 90, 110, '#fffbe6', 1); }); edda(k); brandt(k); torwart(k); H.tafel(k, '79:00', .22, { alt: '0:8' }); }, { off: -.3, mood: 'neugierig', cam: [1120, 460, 1.15], weg: [.2, .9, 'lin'], tint: '#fff0dc' });
   Z([10, 'Sein'], 'ST.pfosten', k => { edda(k, { look: [-.6, 0] }); torwart(k, { ...LEHNT, arms: [[0, 'down'], [.3, { [RE]: [.78 + .2 * Math.sin(k.t * 9), -.42 + .08 * Math.cos(k.t * 18), 'open', 0, 'front'], [LI]: RUHT }]], emo: 'smile', look: [[0, 0, -.2], [k.d, -.6, -.4]], pitch: -.15 }, TOR, -118); brandt(k, { emo: 'calm', look: [-.5, 0] }); }, { tint: '#fff0dc' });
   const LEER = { hold: {} }, SITZ = { dazu: [sachen] };
   Z([10, 'Sonnenuntergang'], 'ST.reihen', k => { reihe(k, { ...LEER, emo: [[0, 'curious'], [.6, 'worried']], arms: [[0, { [RE]: [.1, .6, 'relax', 0, 'front', undefined, .5], [LI]: RUHT }], [.4, { [RE]: [-.05, .24, 'open', 0, 'front', undefined, .6], [LI]: RUHT }], [1.0, { [RE]: [.3, .75, 'relax', 0, 'back'], [LI]: RUHT }]], look: [[0, -.8, -.4], [.45, -.8, -.4], [.65, -.4, .8]], pitch: [[.45, -.1], [.7, .3]] }, {}, SITZ); sonne(k); }, { scharf: [3, 5], tint: '#fff0dc' });

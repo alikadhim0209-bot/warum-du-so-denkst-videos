@@ -15,7 +15,9 @@ module.exports = (S, T) => {
   const HOLZ = ['#ffac62', '#fba75c'];
   const radFern = k => k.prop('e8a_rad', { welt: [-126, 86, -7], weit: 26, gross: 46, schatten: 0 });
   // Eddas blaues Heft liegt fest in der Kulisse: bevor sie sitzt, deckt Tischfarbe es zu (a = Deckkraft)
-  const ohneHeft = (k, a = 1) => a > 0 && k.draw(c => { const p = [[.37, -.23], [.64, -.23], [.64, .13], [.37, .13]].map(([x, y]) => k.p3(x, y, .707)); c.save(); c.globalAlpha *= a; const g = c.createLinearGradient(p[0].x, p[0].y, p[1].x, p[1].y); g.addColorStop(0, HOLZ[0]); g.addColorStop(1, HOLZ[1]); c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fillStyle = g; c.fill(); c.restore(); });
+  const ohneHeft = (k, a = 1) => a > 0 && k.draw(c => { const p = [[.37, -.23], [.64, -.23], [.645, .145], [.365, .145]].map(([x, y]) => k.p3(x, y, .707)); c.save(); c.globalAlpha *= a; const g = c.createLinearGradient(p[0].x, p[0].y, p[1].x, p[1].y); g.addColorStop(0, HOLZ[0]); g.addColorStop(1, HOLZ[1]); c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.fillStyle = g; c.fill();
+    // Schatten der Lehne laeuft hinten ueber die Flaeche weiter
+    const s = [[.355, .15], [.63, .15], [.665, -.05], [.345, -.05]].map(([x, y]) => k.p3(x, y, .707)), dx = s[1].x - s[0].x, dy = s[1].y - s[0].y, l = dx * dx + dy * dy, w = ((s[3].y - s[0].y) * dx - (s[3].x - s[0].x) * dy) / l, h = c.createLinearGradient(s[0].x, s[0].y, s[0].x - dy * w, s[0].y + dx * w); [[0, 1], [.5, 1], [.62, .5], [.74, 0]].forEach(([u, v]) => h.addColorStop(u, `rgba(196,124,76,${v})`)); c.beginPath(); s.forEach((q, i) => i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)); c.closePath(); c.filter = "blur(4px)"; c.fillStyle = h; c.fill(); c.filter = "none"; c.restore(); });
 
   // ---------- Figuren ----------
   const AUFTISCH = { L: [-.06, .6, 'relax', 0, 'front', undefined, .72], R: [-.1, .6, 'relax', 0, 'front', undefined, .72] };
@@ -41,7 +43,7 @@ module.exports = (S, T) => {
   Z(1, 'KL.b_tot', k => { k.sfx('bell', .05, .3); radFern(k); ohneHeft(k); klasse(k, [[PD.welt, () => du(k, { look: [[0, .3, 0], [1.1, .6, 0]], emo: [[0, 'neutral'], [1.2, 'curious']], blick: [[.7, -90], [1.3, -60]] })]]); flug(k, .3, 1.5, [2.4, 2.7, 1.5], [-2.4, 2.7, 1.5]); H.einblend(k, 'MONTAG', { dauer: 1.3 }); }, { mood: 'neugierig' });
   H.bild([1, 'Jule'], k => { H.voll(k, 'e8_stuhlzettel', {}); k.cam([[0, 960, 540, 1], [k.d, 960, 480, 1.12, 'lin']]); }, { grund: 'creme' });
   Z([1, 'Da'], 'KL.b_tot', k => { const g = Math.max(.75, k.d * .62), da = clamp((k.t - g - .22) / .1); radFern(k); ohneHeft(k, 1 - da); klasse(k, [[PD.welt, () => du(k, { look: [[0, .7, 0], [g, .5, 0]], blick: -50, emo: 'curious' })], [PE.welt, () => A(k, 'edda', [[0, 2.6, .8], [g, .95, .7, 'lin'], [g + .3, .54, .62, 'io']], [[g - .1, 184], [g + .35, 268]], { legs: [[0, 'walk'], [g, 'sit']], seat: 150, arms: [[0, 'walk'], [g + .1, KRALL]], sp: { heft: k.t < g + .24 ? 1 : 0 }, emo: 'neutral' })]]); }, { weg: [.8, 1, 'lin'] });
-  Z([1, 'Edda'], 'KL.b_edda', k => { zwei(k, {}, { blick: -100, arms: [[0, { ...KRALL }], [.12, { [RE]: [.16, -.42, 'point', 0, 'front', undefined, .45], [LI]: KRALL[LI] }]], look: [0, 0] }); k.cam([[0, 960, 540, 1], [k.d, 960, 530, 1.05]]); });
+  Z([1, 'Edda'], 'KL.b_edda', k => { zwei(k, {}, { blick: -100, arms: [[0, { ...KRALL }], [.12, { [RE]: [.16, -.42, 'point', 0, 'front', undefined, .45], [LI]: KRALL[LI] }]], look: [0, 0] }); k.cam([[0, 960, 540, 1], [k.d, 960, 530, 1.05]]); }, { off: -.25 });
 
   // ==================== Z2 bis 5: Weste ====================
   Z(2, 'KLALT.e2k1', k => { zwei(k, { blick: -60, look: [.5, -.2] }, { blick: -50, look: [.3, -.3] }, { mehr: [[stehBrandt.welt, () => brandt(k, { emo: [[0, 'annoyed'], [.8, 'curious']], lean: 9, look: [-.2, .5], pitch: .2 })]] }); }, { weg: [0, .3, 'lin'] });
