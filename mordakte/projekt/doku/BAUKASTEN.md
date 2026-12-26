@@ -45,3 +45,30 @@ export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, O
 - Etwa 45 bis 60 % der Zeit 3D, dazwischen Karten, echte Fotos/Dokumente, Zitate, Waagen, Zeitstrahl. Kein Bild steht länger als etwa 20 s ohne Wechsel.
 
 **Achtung Transkription:** ElevenLabs „scribe“ zeigt 0 Credits an, zieht aber rund 200 pro Tonminute ab. Nicht benutzen. Wortzeiten: `zeiten.py` oder `words` aus dem Sprach-Status.
+
+## Keine Standbilder (ab 26.12.2026, über die Videozentrale von Ali weitergegeben; nur für neue Videos)
+- In jeder Einstellung bewegt sich durchgehend etwas sichtbar. Fotos und Dokumente: langsame Fahrt oder Tiefe, weich rein und raus.
+- Mindestens 30 Bilder pro Sekunde, jedes Bild wirklich rechnen, nie doppeln.
+- Vor dem Abgeben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`, jede gemeldete Stelle beheben.
+- Fertige und schon geplante Videos bleiben, wie sie sind.
+
+## Einplanen (ab 26.12.2026, über die Videozentrale von Ali weitergegeben)
+- Höchstens 3 Videos am Tag (10, 16, 22 Uhr). Nur eine ganze Doku darf als 4. Video dazukommen. Entwürfe zählen nicht.
+- Vorher den Tag in Metricool ansehen, auch was schon online ist. Tag voll: nächster freier Tag.
+- 6 Stunden Abstand zwischen Shorts, das letzte spätestens um 22 Uhr.
+- **Nur Entwürfe:** Neue Videos in Metricool nur mit draft: true ablegen. Echter Termin erst, wenn Ali es für das Video klar erlaubt. Schon Geplantes nicht anfassen.
+- Lange Dokus nicht in Clips schneiden, nur eigene Shorts.
+
+## Natürlich und fehlerfrei (ab 26.12.2026, über die Videozentrale von Ali weitergegeben; nur für neue Videos)
+Ziel: von Anfang an richtig bauen, nicht mehr Reparaturrunden als bisher. Bei echten Fotos und Aufnahmen gelten nur 6, 7, 8.
+1. **Skelett:** jede Figur (auch Tiere) mit passendem Skelett, Gelenke nur in die richtige Richtung, der ganze Körper geht mit.
+2. **Hände:** fünf Finger, richtige Seite. Gegenstände wirklich umgriffen, fest am Handknochen, richtig benutzt (Lampe am Griff, Licht nach vorn).
+3. **Nichts geht durch etwas durch:** Möbel, Wände, Figuren, Kleidung, Haare. Füße fest am Boden, kein Schweben, kein Rutschen.
+4. **Lebendig:** Mimik, Blick, Gesten passend zum Text, neutral höchstens etwa 2 s. Zuhörer reagieren. Augen in kleinen Sprüngen, unregelmäßiges Blinzeln, erst Augen, dann Kopf, dann Körper. Atmen, Gewicht verlagern, links und rechts nie gleich.
+5. **Mund:** spricht eine Figur, Laute aus den Zeiten der fertigen Stimme (M/B/P zu, O/U rund, A offen, F/W Unterlippe an den Zähnen). Beim Erzähler aus dem Off bleibt jeder Mund zu.
+6. **Spätestens alle 3 s etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend, nicht hektisch.
+7. **Flüssig:** weich an und aus, kein Ruckeln, Springen, Gleiten, mindestens 30 echte Bilder/s.
+8. **Logisch zum Skript.**
+9. **Anschlüsse:** gleiche Kleidung, gleiche Hand, gleiche Uhrzeit, passende Größen, Blick zum Gegenüber.
+Ablauf: je Einstellung vorher festhalten: Körper, Hände (hält was wie?), Gesicht/Blick, was ist nach 3 s neu? Hände und Füße über IK. Gute Griffe, Gänge, Gesichter speichern. Vor dem Rendern kleine Vorschau, besonders jede Berührung. Zu schwierig: Einstellung einfacher planen.
+Gilt für die vorbereiteten Fälle (maryceleste, dahlie, borden, flight19, oetzi, isdal): Szenen vor dem Rendern daran prüfen.
