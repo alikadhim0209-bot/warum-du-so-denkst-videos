@@ -1,0 +1,7 @@
+{
+ "film": "nachtwache.mp4",
+ "aus": "nachtwache",
+ "schrift": "film/teile-schrift.ttf",
+ "marke": {"x": 925, "y": 190},
+ "teile": [[[0, 156.85]], [[156.91, 309.1]], [[309.12, 473.25]]]
+}
