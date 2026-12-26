@@ -44,6 +44,7 @@ def _merge():
         try: M = importlib.import_module(m)
         except Exception as e: print(f'actors: {m}.py could not be loaded: {e!r}', flush=True); continue
         for k, v in getattr(M, 'CAST_EXTRA', {}).items(): CAST[k] = dict(v, outfits=dict(v.get('outfits', {}))); cast.CAST[k] = v['build']
+        for (k, o), v in getattr(M, 'VARIANTEN', {}).items(): CAST[k].setdefault('varianten', {})[o] = v
         for (k, o), b in getattr(M, 'OUTFITS_EXTRA', {}).items():
             if k in CAST: CAST[k]['outfits'][o] = b; CAST[k].setdefault('default', o)
             else: print(f'actors: outfit {o} for unknown person {k}', flush=True)
@@ -86,7 +87,11 @@ def actor(key, outfit=None, pose='steht', seed=1, detail='mid', hair=True, cloth
     import skin, hair as HA
     t = time.time(); C = CAST[key]; outfit = outfit or C['default']; D = DETAIL[detail]; L = C['look']; sit = pose.startswith('sit')
     if outfit not in C['outfits']: raise KeyError(f'{key} has no outfit {outfit!r}, only {sorted(C["outfits"])}')
-    h = cast.build_body(key); h.spec = dict(h.spec, pose=sit_pose(key) if sit else h.spec['pose'])
+    V = C.get('varianten', {}).get(outfit)                          # outfit with its own body / look (e.g. the same man 25 years younger)
+    if V: L = V['look']; cast.CAST[key] = V['build']
+    try: h = cast.build_body(key)
+    finally: cast.CAST[key] = C['build']
+    h.spec = dict(h.spec, pose=sit_pose(key) if sit else h.spec['pose'])
     h.key, h.outfit, h.sit, h.seat, h.seed, h.detail, h.cloth_fuzz = key, outfit, sit, SEAT if sit else None, seed, detail, D['cloth_fuzz']
     if sit: _fit_seat(h)
     if clothes:

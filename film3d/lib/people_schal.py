@@ -17,6 +17,9 @@ def viktor(h, sit=False):
     PA.viktor_anzug(h, sit); _schal(h, GRAU, rx=.126, ry=.162, height=.185, tail=(.034, .30, .130)); z = W.neck_axis(h)[0][2]-.22
     for n in ('tie', 'knot'):      # the scarf covers the upper part of the tie: masked, so that nothing red comes through the knit
         if n in h.parts: o = h.parts[n]; W.mask_part(o, np.array([(o.matrix_world @ v.co).z > z for v in o.data.vertices]))
-OUTFITS_EXTRA[('jonas', 'strasse')](h, sit); _schal(h, BLAU, rx=.122, ry=.158, height=.175, tail=(.026, .30, .125))
-def viktor(h, sit=False): PA.viktor_anzug(h, sit); _schal(h, GRAU, rx=.126, ry=.162, height=.185, tail=(.034, .30, .130))
-OUTFITS_EXTRA = {('emil', 'schal'): emil, ('jonas', 'schal'): jonas, ('viktor', 'schal'): viktor}
+OUTFITS_EXTRA = {('emil', 'schal'): emil, ('jonas', 'schal'): jonas, ('viktor', 'schal'): viktor, ('viktor', 'schal_jung'): viktor}
+# viktor 'schal_jung': the same man about 25 years younger (flashback)
+_b = copy.deepcopy(PA.CAST_EXTRA['viktor']['build']); _b['macro'].update(age=.56, weight=.66); _b['age'] = 36
+_b['detail'].update({'head/head-age': 0., 'head/head-fat': .10, 'neck/neck-double': 0., 'cheek/l-cheek-volume': .10, 'cheek/r-cheek-volume': .14, 'cheek/l-cheek-trans': -.10, 'cheek/r-cheek-trans': -.06, 'chin/chin-jaw-drop': .06})
+_l = copy.deepcopy(PA.CAST_EXTRA['viktor']['look']); _l['skin'].update(age_wrinkles=.05, under_eye=.15, redness=.45, moles=.3, hair_color=(.05, .035, .025)); _l['hair'].update(grey=0., hairline='male', thin=0.); _l['brows'].update(grey=0.)
+VARIANTEN = {('viktor', 'schal_jung'): dict(build=_b, look=_l)}
