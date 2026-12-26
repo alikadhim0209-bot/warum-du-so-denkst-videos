@@ -85,6 +85,7 @@ Ali: „Darf keine Standbilder geben. Allgemein, Regel für alle, keine Standbil
 Ali: „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Das geht der Upload-Anleitung in Abschnitt 3 vor.
 
 - Fertige Videos nicht mit Termin einplanen, nur als „Nicht geplant“ melden oder als Entwurf in Metricool ablegen. Einen Termin bekommen sie erst nach Alis Erlaubnis. Was schon einen Termin hat, nicht anfassen.
+- **Sofort melden:** Jedes fertige, geprüfte Video gleich an die Videozentrale (Kanal, Titel, Short oder Long, Link zur Datei), auch bessere Fassungen schon geplanter Videos. Ali nie „fertig“ sagen, bevor es bei „Ungeplant“ steht.
 - Höchstens 3 Videos am Tag je Kanal; nur ein ganzes langes Video darf als viertes dazu.
 - **Teile bleiben bei Ani.Verse:** langer Film plus Teile von höchstens 3 Minuten, mit „Teil 1/3“ im Bild und im Titel. Alis Ausnahme „One Piece … soll nicht Long Videos zu Short Videos machen“ (26.12.2026) meint laut Videozentrale den Kanal One Piece, nicht Ani.Verse.
 - **Erstes und letztes Bild jedes Teils einzeln ansehen:** Ein Teil kann ein Bild vor seinem ersten Satz anfangen, dann ist das erste Bild leeres Papier (hell, die Schwarzbild-Prüfung merkt das nicht). Das erste Bild ist oft auch das Vorschaubild.
