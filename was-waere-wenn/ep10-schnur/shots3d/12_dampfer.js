@@ -27,7 +27,7 @@ module.exports = (S, T) => {
     A(k, 'kl3', [[0, 7.05, -1.0, .05], [2.2, 7.05, .9, .05, 'lin']], 90, { schlag: 0, tiefe: -.15, legs: 'walk', arms: 'walk', extra: { rucksack: 1 } });
   }, { mood: 'gemuetlich' });
   H.bild('1.neun', k => { k.sfx('tick', .15, .3); H.uhr(k, 9, 0, { rahmen: 'steg', s: [[0, 1], [2, 1.05, 'lin']] }); }, { grund: 'blau' });
-  Z('1.Um#2', 'SE.h_steg', k => {
+  Z('1.ab+.25', 'SE.h_steg', k => {
     steguhr(k, 2); schiff(k, 11, 46, { quer: .6 });
     H.du(k, [[0, 6.75, -2.2, .05], [1.6, 6.75, 3.4, .05, 'lin']], 90, { schlag: 0, tiefe: -.15, schnuere: WEG3(i => { const y = k.kf([[0, -2.2], [1.6, 3.4, 'lin']]); return { ueber: [[6.7 + i * .08, y - .5, .08]], nach: [6.0 + i * .28, -7.5, .04], boden: .04 }; }), legs: 'run', arms: { R: [.3, .35, 'fist', 0, 'mid', undefined, .3], L: [.85, -.05, 'grip', 0, 'mid', undefined, 0] }, hold: { L: H.halt('du12', 'e10_eis', { tropft: 1, s: 2, y: -20 }) } });
   }, { weg: .8 });
@@ -35,14 +35,14 @@ module.exports = (S, T) => {
     k.sfx('horn', .3, .14); schiff(k, WEITW[0], 33, { quer: .75 }); rauch(k, WEITW[0], 33); H.du(k, SR, 105, { arms: { R: [.3, .7, 'relax'], L: [.85, -.12, 'grip', 0, 'mid', undefined, 0] }, schnuere: STEG(SR), hold: { L: H.halt('du12', 'e10_eis', { s: 2, y: -20 }) }, noblink: true });
   }, { weg: .5 });
 
-  Z('2', 'SE.h_see', k => {
+  Z('2.auf', 'SE.h_see', k => {
     k.sfx('engine', 0, .25); k.sfx('fail', '2.aus' && k.at('2.aus'), .16); const x = k.kf([[0, 3.2], [k.at('2.aus'), 4.2, 'lin'], [k.d + 1, 4.5, 'out']]); schiff(k, x, 27, { quer: .72 }); rauch(k, x, 27, k.at('2.Motor'));
   }, { mood: 'spannung' });
-  Z('2.Wind', 'SE.h_see', k => {
+  Z('2.Der#2', 'SE.h_see', k => {
     k.sfx('wind', 0, .35); schiff(k, k.kf([[0, 3.4], [2, 5, 'lin']]), 24, { quer: [[0, .72], [1.3, 1]], schief: [[0, 0], [.8, 4], [1.8, 2]] });
     k.draw(c => { for (let i = 0; i < 6; i++) { const x = ((k.t * 900 + i * 430) % 2700) - 400, y = 210 + rnd(i) * 420; line(c, [[x, y], [x + 190, y - 6]], 5, 'rgba(255,255,255,.55)'); } });
   }, { cam: [1000, 520, 1.15] });
-  Z('2.auf#2', 'SE.h_fels', k => { schiff(k, k.kf([[0, -1.6], [2, -.4, 'lin']]), 17, { schief: [[0, 2], [1, -2]] }); fels(k, 4.2, 12.5, 1.1, { moewe: 0 }); fels(k, 3.6, 8.5, 1.15); fels(k, 5.6, 9.2, .9, { moewe: 0 }); });
+  Z('2.auf#2', 'SE.h_fels', k => { schiff(k, k.kf([[0, -1.6], [2, -.4, 'lin']]), 17, { schief: [[0, 2], [1, -2]] }); fels(k, 3.3, 12.5, 1.1, { moewe: 0 }); fels(k, 2.6, 8.5, 1.05); fels(k, 5.6, 9.2, .9, { moewe: 0 }); });
 
   const an = (k, n, x, ppm, y, o = {}) => A(k, n, undefined, undefined, { at: [x, y, ppm], shadow: 0, dreh: 0, ...o });
   H.bild('2.siebenundzwanzig', k => {

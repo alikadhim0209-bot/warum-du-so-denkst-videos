@@ -115,7 +115,7 @@ class K {
   shake(t0, dur = .4, amp = 16) { if (this.rec) this.rec.shakes.push([t0, dur, amp]); }
   blur(px) { if (this.rec) this.rec.blur = px; }
   tint(c, amb) { if (this.rec) { this.rec.tint = c; this.rec.amb = amb; } }
-  sfx(name, t = 0, vol = 1, o = {}) { if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
+  sfx(name, t = 0, vol = 1, o = {}) { if (typeof t === 'string') t = this.at(t); if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
   flash(t0, dur = .25, c = '#ffffff', a = .85) { if (this.rec) this.rec.flash.push([t0, dur, c, a]); }
   trans(kind, dur) { if (this.rec) this.rec.trans = [kind, dur || .3]; }
   mood(name) { if (this.rec) this.rec.mood = name; }
