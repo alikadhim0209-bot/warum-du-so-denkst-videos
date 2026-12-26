@@ -58,9 +58,9 @@ t0 = schn(a('E1')); tx = filt(k('taxi_haelt'), 60, 2600); leg(fx, t0 + .85, rand
 tr(t0 + 4.37, st('lichtschalter_2', 0, .3, .001, .15), .035, 'Scheinwerfer aus', -.3)
 riegel = norm(hall(filt(k('riegel_1')[int(.60*SR):], 90, 9000), .18, 4200, .12)); tr(ZU, riegel, .46, 'vierter Riegel zu', .25); leg(fx, ZU - .55, norm(filt(st('stoff', .3, .9, .08, .2), 300, 6000)), .04, .2)
 tr(schn(a('WETTER')) + .07, norm(filt(st('koerper_faellt_4', 0, .30, .002, .15), 60, 700)), .05, 'Handy liegt auf der Decke', pruef=False); tr(e('WETTER', -.28), st('lichtschalter_1', 0, .45, .001, .1), .20, 'Leselampe aus', .2)
-leg(fx, schn(w('E2', 9)) + .22, norm(filt(st('stoff', .85, 1.75, .15, .3), 250, 5200)), .13); atf = filt(k('atem_frau'), 380, 3800); leg(at, e('E2', -.1), rand(atf[int(1.45*SR):int(2.95*SR)], .1, .4), .075)
+leg(fx, schn(w('E2', 9)) + .22, norm(filt(st('stoff', .85, 1.75, .15, .3), 250, 5200)), .03); atf = filt(k('atem_frau'), 380, 3800); leg(at, e('E2', -.1), rand(atf[int(1.45*SR):int(2.95*SR)], .1, .4), .075)
 # ---- Klack im Dunkeln: derselbe Riegel wie am Abend
-tr(KLACK, riegel, .50, 'Klack, zweiter Riegel auf'); s3 = nach(KLACK); leg(at, s3 + .10, rand(atf[int(3.15*SR):int(4.7*SR)], .02, .4), .13)
+tr(KLACK, riegel, .50, 'Klack, zweiter Riegel auf'); s3 = KLACK + .28; leg(at, s3 + .10, rand(atf[int(3.15*SR):int(4.7*SR)], .02, .4), .13)
 # ---- Lampe an, Falten
 s5 = schn(a('LAMPE')); tr(s5 + .37, st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Lampe an'); leg(fx, s5, norm(filt(st('stoff', 1.0, 1.7, .08, .25), 300, 5200)), .07); leg(at, w('E5', 11, -.15) if len(Z['E5']['w']) > 11 else a('E5', 4), rand(atf[int(.05*SR):int(1.35*SR)], .1, .3), .045)
 # ---- Blitze
@@ -75,7 +75,7 @@ leg(at, w('E7', 3, .25), rand(filt(k('keuchen_frau'), 380, 4200)[int(4.55*SR):in
 kr = filt(k('stift_schreibt_1'), 250, 2600); s8 = schn(a('E8')); [tr(s8 + d, norm(rand(kr[int(q*SR):int((q + .16)*SR)], .004, .08)), .10, 'Finger tastet', .3, .8, pruef=False) for d, q in ((.95, 1.25), (1.25, 3.95), (1.52, 7.05))]
 s0 = schn(w('E9', 4, .3)); leg(fx, s0 + .03, norm(filt(st('schluesselbund_2', 2.0, 2.75, .03, .2), 500, 8000)), .055, .15)
 # ---- Decke, Tippen, Freiton, Klingeln, Abheben
-leg(fx, schn(w('E9', 7)) + .02, norm(filt(st('stoff', .2, .9, .08, .3), 280, 5000)), .08); tr(ZT['tipp'], st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Finger tippt aufs Handy')
+leg(fx, schn(w('E9', 7)) + .02, norm(filt(st('stoff', .2, .9, .08, .3), 280, 5000)), .03); tr(ZT['tipp'], st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Finger tippt aufs Handy')
 fr = rms(filt(k('freiton_1')[int(.5*SR):int(1.45*SR)], 300, 3000)); leg(fx, ZT['tipp'] + .35, rand(fr, .03, .05), .035)
 sk = schn(a('ANRUF', .62)); kling = rms(filt(k('telefon_klingelt'), 300, 9000)[int(.06*SR):]); n = int((a('K0', -.28) - sk)*SR); leg(fx, sk, rand(kling[:n], .004, .03), .055, .15); EV.append([round(sk + .02, 3), 'Telefon klingelt']); tr(a('K0', -.16), st('hoerer_ab', .85, 1.45, .005, .1), .24, 'Hoerer ab', -.1)
 uh = filt(k('wanduhr'), 300, 7000)
@@ -86,39 +86,45 @@ tr(ZT['aus'], st('taste_rekorder_1', 0, .14, .001, .06), .15, 'Lampe aus')
 leg(fx, schn(a('K3')) + .45, norm(filt(st('stuhl_1', .5, 1.1, .1, .25), 90, 3500)), .05)
 leg(at, a('STILL', .75), rand(atf[int(1.45*SR):int(2.3*SR)], .04, .18), .075)
 # ---- dritter Riegel: beinahe lautlos, Ohr rueckt naeher
-d0, d1 = ZT['dreh']; leg(fx, d0, norm(filt(st('stoff', 1.5, 2.3, .15, .3), 120, 1300)), .05, .3); tr(d1 - .04, norm(filt(riegel, 90, 1500)), .15, 'dritter Riegel, ganz leise', .3); schmatz(d1 + .05, .12, -.2)
+d0, d1 = ZT['dreh']; leg(fx, d0, norm(filt(st('stoff', 1.5, 2.3, .15, .3), 120, 1300)), .05, .3); tr(d1 + .012, riegel, .46, 'dritter Riegel springt auf', .3); schmatz(d1 + .05, .12, -.2)
 leg(at, a('MUEDE', .1), rand(atf[int(1.45*SR):int(2.75*SR)], .15, .4), .085)
 # ---- Schluss: letzter Riegel, die Luke hebt sich, das Ohr legt sich nass an, der Finger tippt aufs Kissen; sie atmet ruhig weiter
 leg(fx, SPA['klack'] - .46, norm(filt(st('stoff', 1.5, 2.0, .1, .2), 120, 1300)), .05, .3); tr(SPA['klack'], riegel, .50, 'letzter Riegel auf', .2)
 h0, h1 = SPA['hub']; kn = filt(k('tuer_knarrt'), 120, 5000); eh = np.sqrt(np.convolve(kn**2, np.ones(int(.8*SR))/int(.8*SR), 'valid')[::480]); i0 = int(np.argmax(eh))*480; leg(fx, h0, norm(rand(kn[i0:i0 + int((h1 - h0 + .1)*SR)], .06, .22)), .045, .05); EV.append([round(h0, 3), 'Luke hebt sich'])
 leg(fx, SPA['ohr'] - .62, norm(filt(st('stoff', 1.5, 2.2, .15, .25), 120, 1500)), .08, -.1); schmatz(SPA['ohr'] - .12, .22, -.05); EV.append([round(SPA['ohr'] - .12, 3), 'Ohr legt sich an'])
 weichk = norm(filt(st('koerper_faellt_4', 0, .22, .002, .14), 60, 900))
-for i, t in enumerate(SPA['tapp']): tr(t, weichk, (.17, .15, .16)[i], 'Finger tippt aufs Kissen', .2, 1.25); treffer(fx, t, PR[i], .055, .2, .8)
-for i, t in enumerate((SPA['tapp'][0] - .55, SPA['tapp'][1] + .75)): leg(at, t, rand(atf[int((1.45, 3.15)[i]*SR):int((2.75, 4.5)[i]*SR)], .25, .5), .050)
+for i, t in enumerate(SPA['tapp']): tr(t, weichk, (.19, .16)[i], 'Finger tippt aufs Kissen', .2, 1.25); treffer(fx, t, PR[i], .055, .2, .8)
+for i, t in enumerate((SPA['tapp'][0] - .75,)): leg(at, t, rand(atf[int((1.45, 3.15)[i]*SR):int((2.75, 4.5)[i]*SR)], .25, .5), .050)
 leg(at, a('E11', .2), rand(atf[int(3.15*SR):int(4.6*SR)], .1, .4), .045)
 # ---- Musik: ein tiefer Ton, nur an drei Stellen, am Schluss langsam mehr
 dr = filt(k('drone_dunkel'), 34, 420); tief = rms(filt(k('The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe')[int(20*SR):int(60*SR)], 34, 900))
 def flaeche(x, t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(x, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .02), g)
 flaeche(rms(dr[int(2*SR):int(27*SR)]), a('LAMPE'), a('E9', -.1), [(a('LAMPE'), 0), (a('E5', 4), .5), (ZT['blitz'][0], .7), (ZT['blitz'][1], 1), (e('E7'), .8), (a('E9', -.6), .9), (a('E9', -.1), 0)], .017)
-flaeche(tief, a('TOCK', .6), D, [(a('TOCK', .6), 0), (a('E10', 3), .5), (a('E11'), .8), (a('MUEDE'), 1.1), (TE, 1.0), (D, .9)], .016)
+flaeche(tief, a('TOCK', .6), SPA['ohr'], [(a('TOCK', .6), 0), (a('E10', 3), .5), (a('E11'), .8), (a('MUEDE'), 1.1), (SPA['ohr'] - .4, 1), (SPA['ohr'], 0)], .016)
 # ---- Spannung aus Angst: Brummen, Herzschlag, schiefe Geigen; nie im Buero, nie in der echten Stille unter der Luke
 def naht(n1, n2, L=None): a_, b_ = rms(filt(k(n1), 34, 5000)), rms(filt(k(n2), 34, 5000)); q = int(2.5*SR); z = np.linspace(0, np.pi/2, q); return np.concatenate([a_[:-q], a_[-q:]*np.cos(z) + b_[:q]*np.sin(z), b_[q:]])   # zwei Aufnahmen weich ineinander
 tp = naht('spannung_teppich_1', 'spannung_teppich_2'); hz = rms(filt(k('herz_schneller_1'), 34, 2500)); hz2 = rms(filt(k('herz_schneller_2'), 34, 2500)); gs = rms(filt(k('geigen_steigen_1'), 180, 7000)); gs2 = rms(filt(k('geigen_steigen_2'), 180, 7000))
-S1, S2 = ZT['blitz'][0], round(SPA['ohr'] - .12, 3)   # die zwei Schreckmomente: Blitz ueber dem Wesen, Ohr im Spalt
+S1, S2, S3 = ZT['blitz'][0], ZT['dreh'][1], round(SPA['knall'] + .04, 3); OH = round(SPA['ohr'] - .12, 3)   # die drei Schreckmomente: Blitz ueber dem Wesen, dritter Riegel springt auf, die Luke knallt auf
 u5 = a('LAMPE'); flaeche(tp, a('KLACK', .9), schn(a('E4')) + .3, [(a('KLACK', .9), 0), (a('E3', 1.5), .8), (a('E4', -.2), 1), (schn(a('E4')) + .3, 0)], .010)
 flaeche(tp[int(6*SR):], u5, S1, [(u5, 0), (a('E5', 3), .8), (S1, 1.5)], .010); flaeche(gs[max(0, len(gs) - int((S1 - u5 - 1)*SR)):], u5 + 1, S1, [(u5 + 1, 0), (S1, 1)], .008); flaeche(hz, a('E5', 1.2), S1, [(a('E5', 1.2), 0), (a('E5', 3), .7), (S1, 1.2)], .013)
 flaeche(tp[int(15*SR):], a('E6', 1.6), a('E9', 5.3), [(a('E6', 1.6), 0), (a('E6', 3.5), 1), (w('E7', 8, -.5), 1), (w('E7', 8), .1), (a('E8', -.1), .1), (a('E8', .8), 1), (a('E9', 5.3), 0)], .010); flaeche(hz2, a('E8'), schn(a('ANRUF', .62)), [(a('E8'), 0), (a('E8', 1.5), .8), (schn(a('ANRUF', .62)), 1)], .013)
 for q0, q1, z in ((schn(a('D0')), schn(a('K1')), 2), (schn(a('D1')), schn(a('K2')), 5), (schn(a('KLICK')), schn(a('K3')), 8)): flaeche(hz2[int(z*SR):], q0, q1, [(q0, .3), (q0 + .4, 1), (q1, .9)], .012)
-flaeche(tp, a('STILL', .3), S2, [(a('STILL', .3), 0), (a('E10'), .8), (a('E11'), 1), (S2, 1.6)], .010); flaeche(hz, a('E10', 1), a('E10', 1) + 14.9, [(a('E10', 1), 0), (a('E11'), .9), (a('E11', 4), 1), (a('E10', 1) + 14.9, .9)], .013); flaeche(gs2[max(0, len(gs2) - int((S2 - 1.4 - a('E11'))*SR)):], a('E11'), S2 - 1.4, [(a('E11'), 0), (a('E12'), .7), (S2 - 1.4, 1.5)], .009)
-sch = np.zeros((N, 2)); sk1, sk2 = np.zeros((N, 2)), np.zeros((N, 2)); schlag(sk1, S1, [k('schreck_schlag_1'), k('schrei_verzerrt_1'), k('geigen_reissen_1'), k('knochen_brechen_1')], [1.16, 1.12, 1.16, 1.05]); schlag(sk2, S2, [k('schreck_schlag_2'), k('schrei_verzerrt_2'), k('geigen_reissen_2'), k('knochen_brechen_2')], [1.05, 1.15, 1.12, 1.0])
-zt = np.arange(N)/SR; sch = sk1*np.interp(zt, [S1 + .35, S1 + 1.0], [1, 0])[:, None] + sk2*np.interp(zt, [S2 + .75, SPA['tapp'][0] - .12], [1, 0])[:, None]   # klingt ab, bevor weitergesprochen wird und der Finger tippt
-stille(mus, S1, .85, .3); stille(at, S1, .85, .2); stille(fx, S1 + .0, .6, .1); stille(mus, S2, 1.3, .3); mus *= np.interp(zt, [S2, S2 + .02, SPA['tapp'][1], TE], [1, 0, 0, 1])[:, None]
+flaeche(tp, a('STILL', .3), S2, [(a('STILL', .3), 0), (a('E10'), .8), (a('E11'), 1), (S2, 1.6)], .010); flaeche(hz, a('E10', 1), S2, [(a('E10', 1), 0), (a('E11'), .9), (S2, 1.1)], .013); flaeche(gs2[max(0, len(gs2) - int((S2 - a('E11', .3))*SR)):], a('E11', .3), S2, [(a('E11', .3), 0), (S2, 1.2)], .008)
+flaeche(tp[int(9*SR):], S2 + .5, OH + .3, [(S2 + .5, 0), (a('E12', .6), 1), (SPA['klack'], 1.4), (OH, .8), (OH + .3, 0)], .010); flaeche(hz2[int(4*SR):], a('E12'), OH + .2, [(a('E12'), 0), (a('E12', 1), 1), (OH, 1.1), (OH + .2, 0)], .013); flaeche(gs[max(0, len(gs) - int((SPA['klack'] - a('E12', .5))*SR)):], a('E12', .5), SPA['klack'], [(a('E12', .5), 0), (SPA['klack'], 1.3)], .008)
+flaeche(tp, TE + .9, D, [(TE + .9, 0), (TE + 1.8, 1), (D - .5, 1), (D, 0)], .012); flaeche(hz, TE + .9, D, [(TE + .9, 0), (TE + 1.6, 1), (D, .6)], .016)
+zt = np.arange(N)/SR; sch = np.zeros((N, 2))   # jeder Schlag klingt ab, bevor weitergesprochen wird
+for t, nr, L_, z0, z1 in ((S1, 1, [1.42, 1.36, 1.42, 1.28], .35, 1.0), (S2, 2, [1.32, 1.36, 1.40, 1.32], .30, .62), (S3, 1, [1.6, 1.5, 1.45, 1.4], 1.1, 2.6)):
+    q = np.zeros((N, 2)); schlag(q, t, [k(f'schreck_schlag_{nr}'), k(f'schrei_verzerrt_{nr}'), k(f'geigen_reissen_{nr}'), k(f'knochen_brechen_{nr}')], L_)
+    if t == S3: schlag(q, t + .05, [k('schreck_schlag_2'), k('schrei_verzerrt_2'), k('knochen_brechen_2')], [1.1, .9, 1.0])
+    sch += q*np.interp(zt, [t + z0, t + z1], [1, 0])[:, None]
+stille(mus, S1, .85, .3); stille(at, S1, .85, .2); stille(fx, S1, .6, .1); stille(mus, S2, .72, .25); stille(at, S2, .72, .2); stille(fx, S2, .60, .1); stille(mus, S3, 1.6, .3); EV = [q for q in EV if not (q[1] == 'Fingertrommeln' and S2 - .72 < q[0] < S2)]
+leg(at, SPA['auf'] + .06, rand(atf[int(3.15*SR):int(3.72*SR)], .05, .2), .055); leg(fx, SPA['dreht'] + .05, norm(rand(kr[int(3.95*SR):int(4.30*SR)], .05, .15)), .035, .3)   # sie haelt die Luft an, der Finger dreht sich
 # ---- Stimmen; am Telefon hoert man die unsichtbare Seite durch den Hoerer
 sp = np.zeros((N, 2)); tel = lambda x: filt(filt(filt(filt(x, 300), 300), None, 3400), None, 3400)*1.5
 sicht = {'K0': 'k', 'K1': 'k', 'K2': 'k', 'K3': 'k', 'D0': 'd', 'D1': 'd', 'D2': 'd'}   # wo man beim Sprechen ist (D1: in ihrem Wohnmobil)
 for n, g, pan in (('erz', 1., 0), ('du', 1.15, -.05), ('krueger', 1.05, .05)):
     x = sf.read(f'{B}/spur_{n}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x))))
-    if n == 'erz': i, j, q = int(w('E6', 0, -.06)*SR), int(a('E6', 1.24)*SR), int(.14*SR); y = x[i:j].copy(); x[i:j] = 0; x[i + q:j + q] = y; x *= np.interp(np.arange(N)/SR, w('E5', 3) + np.array([-.1, .05, 1.0, 1.2]), [1, .8, .8, 1])   # der Satz vom Blitz 0,14 s spaeter: davor bleibt es laenger still
+    if n == 'erz': i, j, q = int(w('E6', 0, -.06)*SR), int(a('E6', 1.24)*SR), int(.14*SR); y = x[i:j].copy(); x[i:j] = 0; x[i + q:j + q] = y; x *= np.interp(np.arange(N)/SR, w('E5', 3) + np.array([-.1, .05, 1.0, 1.2]), [1, .8, .8, 1])*np.interp(np.arange(N)/SR, a('E11') + np.array([.05, .15, 1.0, 1.15]), [1, .86, .86, 1])*np.interp(np.arange(N)/SR, [a('LAMPE'), a('E5'), S1 - .2, S1, a('E10', -.5), a('E10'), S2 - .3, S2], [1, .89, .89, 1, 1, .94, .94, 1])   # Sprecher vor dem Schlag eine Spur leiser   # der Satz vom Blitz 0,14 s spaeter: davor bleibt es laenger still
     T = tel(x); x = filt(x, 75); x = hall(x, .24, 3600, .05)[:N] if n == 'erz' else hall(x, .30, 3000, .09)[:N] if n == 'krueger' else x
     if n != 'erz':   # hoert man die Stimme, waehrend das Bild auf der anderen Seite ist, dann durchs Telefon
         m = np.zeros(N); hk = [schn(a('ANRUF', .62)), schn(a('D0')), schn(a('K1')), schn(a('D1')), schn(a('K2')), schn(a('KLICK')), schn(a('D2')), schn(a('K3')), schn(a('STILL'))]; haus = [(hk[0], hk[1]), (hk[2], hk[3]), (hk[4], hk[5]), (hk[7], hk[8])]
@@ -127,6 +133,6 @@ for n, g, pan in (('erz', 1., 0), ('du', 1.15, -.05), ('krueger', 1.05, .05)):
     sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*g
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
 HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([S1, S2], open(B + '/schreck.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w'))
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([S1, S2, S3], open(B + '/schreck.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(HG[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w')))

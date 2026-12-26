@@ -22,7 +22,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Hashtags (TikTok und Instagram):** #Horrorgeschichte #Gruselgeschichte #Camping #DunkleAkte
 
-**Erster Kommentar:** Könntest du heute Nacht noch bei Regen einschlafen? Schreib mir: losfahren oder schlafend stellen. Lass ein Like da, wenn du beim Tock kurz nach oben geschaut hast, schick es jemandem mit Wohnmobil und folg Dunkle Akte für die nächste Nacht.
+**Erster Kommentar:** Könntest du heute Nacht noch bei Regen einschlafen? Schreib mir: losfahren oder schlafend stellen. Lass ein Like da, wenn du beim Tock kurz nach oben geschaut hast, schick es jemandem mit Wohnmobil und abonnier Dunkle Akte für die nächste Nacht.
 
 **Titelbild, ohne Text**
 1. `titelbilder/dachluke-1.jpg`: das erste Bild, sie liegt wach, darüber der Buckel auf dem Dach (verrät wenig, wer genau hinsieht, erschrickt)
@@ -35,7 +35,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 12.2 s: Wetteranzeige: 23:06, trocken, Regen ab 3 Uhr
 - 14.0 s: Trommeln, die Luke ist schwarz, im Fenster trotzdem klarer Himmel
 - 19.9 s: Sie schläft beim Trommeln ein
-- 25.5 s: 3:10 Uhr, ein Klacken, sie ist wach
+- 25.2 s: 3:10 Uhr, ein Klacken, sie ist wach
 - 29.6 s: Regen auf der Motorhaube, danach die stille Luke
 - 34.2 s: Handylampe, Falten hinter der Scheibe
 - 43.3 s: Blitz, das Wesen liegt auf dem Dach
@@ -47,8 +47,10 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 81.0 s: Trockener Asphalt unter Krügers Auto: Es regnet erst seit zehn Minuten
 - 85.1 s: Dasselbe Trommeln, jetzt sieht man die Finger
 - 90.9 s: Rückblick 23:08 Uhr: das Wesen liegt schon auf dem Dach, kein Regen
-- 93.5 s: Der dritte Riegel geht auf
+- 96.9 s: Der dritte Riegel springt auf
 - 97.5 s: Sie wird wieder müde, das Trommeln wird langsamer, ihre Augen fallen zu
 - 101.0 s: Der letzte Riegel klackt, die Luke hebt sich, das große Ohr schiebt sich an den Spalt
 - 103.2 s: Ein langer Finger kommt herunter und tippt neben ihrem Kopf auf das Kissen
-- 104.8 s: Frage: Losfahren oder schlafend stellen?
+- 105.0 s: Sie öffnet die Augen einen Spalt, der Finger hält inne und dreht sich zu ihr
+- 106.5 s: Die Luke knallt auf, Dutzende Finger schießen auf dich zu
+- 107.2 s: Schwarz, Frage: Losfahren oder schlafend stellen?
