@@ -350,5 +350,6 @@ def spielkarten(stapel=24, offen=(('7', 'herz'), ('10', 'pik'), ('9', 'karo'), (
 DINGE = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and not k.startswith('_') and k not in ('keks', 'muenze', 'scheine', 'buendel', 'gurke', 'traube', 'strick', 'wolle', 'lathe_x', 'lathe_y', 'p_join', 'schalstapel', 'karte_img')}
 def kaefig_tuch(**k): import props_kaefig as Q; return Q.kaefig_tuch(**k)      # covered bird cage
 def feder(**k): import props_kaefig as Q; return Q.feder(**k)
-DINGE.update(kaefig_tuch=kaefig_tuch, feder=feder)
+def rahmen_krumm(**k): import props_rahmen as Q; return Q.rahmen_krumm(**k)      # crooked self-made picture frame, hangs at y = 0
+DINGE.update(kaefig_tuch=kaefig_tuch, feder=feder, rahmen_krumm=rahmen_krumm)
 def ding(name, **k): return DINGE[name](**k)
