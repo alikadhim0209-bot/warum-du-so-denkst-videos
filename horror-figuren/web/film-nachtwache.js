@@ -67,7 +67,7 @@ const wink = (t, z0, n, f = .62) => { const x = (t - z0) * f; return x < 0 || x 
 const winkP = (A, k, w, hoch = 1) => { const s = A.s, a = A.start, L = A.o.lang || .56, p = [a], h0 = -PI / 2 * .93, h1 = mix(h0, -.10, k), h2 = mix(h0, PI / 2 * .92 * hoch, k) + w * .42 * k; let x = a[0], y = a[1], z = a[2]; const n = 6; for (let i = 1; i <= n; i++) { const u = i / n, wk = u < .5 ? h1 : mix(h1, h2, weich((u - .42) * 3)); x += s * cos(wk) * L / n; y += sin(wk) * L / n; z += .030 * k * (u < .5 ? 1 : .3) + .003; p.push([x, y, z]); } return p; };
 
 // ------------------------------------------------------------ Orte zum Greifen
-const Q = (f) => (t, s, q) => f(q, t, s === 'Left' ? 1 : -1), LEN = (t, q) => q.mundP(-.108, -.140, .042);
+const Q = (f) => (t, s, q) => f(q, t, s === 'Left' ? 1 : -1), LEN = (t, q) => q.mundP(-.112, -.140, .088);
 const HA = {
   haengen: 'haengen', traegt: (t, s, q) => ({ p: q.brust(.23, -.17, .30), F: q.dir(-.55, .12, .83), N: q.dir(.1, 1, .05), pol: q.dir(1, -.8, -.3), fi: FI.haken }),
   funk: (t, s, q) => umStab(LEN(t, q), q.dir(-.26, 1, .10), q.dir(.75, .10, -.62), q.dir(-.8, -1, -.1))(t, s, q),
@@ -82,7 +82,7 @@ const HA = {
   schluss: hand((t) => wr.schl.getWorldPosition(v(0, 0, 0)).add(v(.027, .001, 0)), [-1, -.10, .05], [0, -.35, -1], [.5, -1, .2], 'pinzette'),
   lehne: (t, s, q) => ({ p: v(-.02, .99, -.965), F: v(.95, -.12, -.35), N: v(0, -1, .1), pol: q.dir(1, -.9, -.2), fi: 'flach', fest: true }),
   kragenZ: hand((t, q) => klappe.getWorldPosition(v(0, 0, 0)).add(q.dir(-.052, .012, .004)), (t, q) => q.dir(.50, .55, -.45), (t, q) => q.dir(.75, -.1, -.6), (t, q) => q.dir(-1, -1, .1), 'zange'), knopfZ: hand((t, q) => TK[0].getWorldPosition(v(0, 0, 0)).add(q.dir(0, 0, .010 + .006 * Math.max(0, sin((t - D('KNOPF')) * 9)))), (t, q) => q.dir(.70, .50, -.40), (t, q) => q.dir(.3, -.3, -.9), (t, q) => q.dir(-1, -1, .1), 'zange'),
-  tischF: hand((t) => v(-.235, TI + .004, -1.70), [.10, -.04, -1], [0, -1, 0], [1, -.55, .3], 'flach'), schalterL: hand((t) => { const p = wr.lampe.localToWorld(v(.045, .036, .034)), dr = Math.max(...['KLICK+.45', 'KLICK2+.35', 'KLICK2+1.05', 'KLICK2+1.75'].map((z) => Math.exp(-Math.pow((t - D(z)) / .09, 2)))); return p.add(v(.018, .012 * (1 - dr) - .019, -.010)); }, [-.30, -.55, -.78], [-.1, -.8, .55], [1, -.6, .8], 'zeigen'),
+  tischF: hand((t) => v(-.235, TI + .004, -1.70), [.10, -.04, -1], [0, -1, 0], [1, -.55, .3], 'flach'), schalterL: hand((t) => { const p = wr.lampe.localToWorld(v(.045, .036, .034)), dr = Math.max(...['KLICK+.45', 'KLICK2+.35', 'KLICK2+1.05', 'KLICK2+1.75'].map((z) => Math.exp(-Math.pow((t - D(z)) / .09, 2)))); return p.add(v(.011, .012 * (1 - dr) - .005, -.004)); }, [-.30, -.55, -.78], [-.1, -.8, .55], [1, -.6, .8], 'zeigen'),
   tuerH: (t, s, q) => { const e = s === 'Left' ? 1 : -1; return { p: q.brust(e * .24, -.22, -.135), F: q.dir(e * .30, -1, -.02), N: q.dir(0, -.02, -1), pol: q.dir(e, -.3, .4), fi: 'flach', fest: true }; },
   boden: hand(() => v(-.24, .008, -.06), [.1, -.5, 1], [0, -1, 0], [1, .2, -.5], 'flach'), nimmS: hand(() => SCHN.clone().add(v(0, .006, 0)), [.15, -.75, .65], [.0, -.65, -.75], [-1, -.1, -.4], 'zange'),
   deckt: hand((t) => v(.03, TI + .010, -1.790).add(v(.10, .05, .05).multiplyScalar(1 - zw(t, 'R11e-.1', 'R11e+.35'))), [-.25, -.06, -1], [0, -1, 0], [1, -.1, .6], 'flach'), kanteL: hand(() => v(-.34, TI + .002, -1.615), [.20, -.25, -1], [0, -1, .15], [1, -.2, 1], 'flach'), kanteR: hand(() => v(.34, TI + .002, -1.615), [-.20, -.25, -1], [0, -1, .15], [-1, -.2, 1], 'flach'),
