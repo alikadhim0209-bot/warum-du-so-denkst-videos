@@ -154,6 +154,6 @@ Diese Fassungen lösen die älteren Ton-Fassungen ab. Tausch in Metricool nur na
 - besichtigung: `013cfbbcf4924a8546787c4c534c577eee2159c9/horror-figuren/ton-neu/besichtigung.mp4`
 - dachluke: `013cfbbcf4924a8546787c4c534c577eee2159c9/horror-figuren/ton-neu/dachluke.mp4`
 - standort: `4171a5e07bd4779c4f576fddc1ae926a714495a2/horror-figuren/ton-neu/standort.mp4`
-- entweder: `4171a5e07bd4779c4f576fddc1ae926a714495a2/horror-figuren/ton-neu/entweder.mp4`
+- entweder: überholt, neue Fassung wird gebaut (nicht einplanen)
 - nachtwache: `af2f59917fe3ccc75c1fb6ddfafb677ecdfaa4ec/horror-figuren/ton-neu/nachtwache.mp4`
 - nachtwache-teil3: `98d46293c081efe7378c7652a0375ad8f3e95cc7/horror-figuren/ton-neu/nachtwache-teil3.mp4`

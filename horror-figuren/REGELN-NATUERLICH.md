@@ -50,6 +50,16 @@
 - Gegenstände fest mit dem Handknochen verbinden, eigener Griff je Gegenstand. Hände und Füße über Zielpunkte steuern. Gute Griffe, Gänge, Gesichter speichern und wiederverwenden.
 - Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
 
+## Raum zeigen, nicht nur Gesichter (feste Regel des Nutzers, 26.12. spät abends, „sehr wichtig als Regel“)
+> „Allgemein bitte als Regel mehr räumliches zeigen, nicht nur so die Charaktere First Person, … sondern auch so den Raum zeigen und wie die sich bewegen und wie diese Aktion tun.“
+- **Jede Szene beginnt mit einer weiten Einstellung oder hat sie früh:** Man sieht den ganzen Raum, wo jede Figur steht, wo Tür und Fenster sind.
+- **Mindestens ein Drittel der Einstellungen ist weit oder halbnah** (Figur ganz oder ab dem Knie, im Raum). Nie mehr als drei Nahaufnahmen oder Ich-Blicke hintereinander.
+- **Handlungen im Raum zeigen:** hingehen, aufstehen, öffnen, greifen, weglaufen, kämpfen mit dem ganzen Körper von außen, danach erst die Nahaufnahme.
+- **Schatten sehen aus wie die Figur, die sie wirft:** gleicher Umriss, gleiche Haare und Kleidung, gleiche Bewegung.
+- **Räume und Häuser detailreich und echt:** bewohnt, mit Möbeln, Kleinkram, Gebrauchsspuren, Licht aus sichtbaren Quellen, Blick in den Nebenraum.
+- Prüfen: Übersicht mit 1 Bild je Einstellung ansehen und weite Bilder zählen.
+- Neufassung eines alten Videos: das **Original** vorher ganz ansehen, Ablauf und Einstellungen aufschreiben und nah daran bleiben.
+
 ## Fragen an den Nutzer
 Immer sagen: worum es geht (Kanal und Video), was genau zu entscheiden ist, was passiert, wenn nichts entschieden wird, und zwei bis vier kurze Antworten zum Auswählen, die für sich verständlich sind.
 
