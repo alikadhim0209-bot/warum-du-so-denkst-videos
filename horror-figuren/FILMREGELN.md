@@ -192,3 +192,4 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Gegenstände bleiben dieselben:** Ein Kuchen, der ins Gras fällt, muss danach noch als derselbe Kuchen zu erkennen sein.
 - **Anzeigen auf dem Handy** groß genug zum Lesen und logisch richtig (wer anruft: „Anruf …“, nicht „ruft an“).
 - **Funkgerät und Telefon:** seitlich neben dem Kinn, die Antenne geht am Gesicht vorbei. Sie verdeckt oder berührt nie Mund, Nase oder Augen.
+- **Kleinigkeiten, die auffallen (26.12.):** Lichtpunkte sitzen auf dem Auge, nie daneben. Schrift auf Kartons, Schildern und Aufklebern ist nirgends gespiegelt. Kleidung auch von hinten ansehen: nichts scheint durch. Was aus einer Kiste kommt, kommt aus der Öffnung, nie durch die Wand. Glanz auf Haut und Haar hat nie hellblaue Splitter oder Schlieren.
