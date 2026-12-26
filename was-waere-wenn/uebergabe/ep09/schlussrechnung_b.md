@@ -1,19 +1,14 @@
-# Teil B: Merkliste für die Schlussrechnung mit echten Stimmen
-Sekunden = Entwurfsvideos mit Platzhalterstimmen.
+# Teil B, Schlussrechnung mit echten Stimmen
+Stand: alle sechs Kapitel (07 bis 12) fertig gerechnet, Videos in `uebergabe/ep09/`.
 
-**12 wurst**
-- 11,2 bis 12,6 (Rennen): die vier Schatten mit erhobenen Armen wie davor und danach.
-- 19,2 bis 21,1: Handschuh ebenfalls hinter das Netz, etwas Luft zu DUs Haaren.
-- 32,2 bis 32,6: einzelner Schattenfleck an der Standleiste weg.
+**Abgearbeitet**
+- 12: Schatten beim Rennen mit erhobenen Armen, Handschuh hinter dem Netz, Schattenfleck am Stand weg.
+- 08: Die beiden Turmuhr-Bilder haben eine langsame Kamerabewegung, sie standen mit den neuen Zeiten zu lange still.
+- 10: Kamerafahrt im Fernsehbild an die laengere Einstellung angepasst.
 
-**Mit den echten Stimmen prüfen**
-- Einrasten (08, 09, 10, 11, 12) braucht 0,85 s bis zum Schnitt.
-- 07: kurze Einstellungen um 0,9 s nicht unter 0,7 s fallen lassen.
+**So abgenommen und geblieben**
+- 07: DUs Schatten an der Haltestelle ist klein und teils von Wiebke verdeckt. Der Laster fuellt kurz den ganzen Schirm.
 
-**Fahrten (final_b.txt)**
-- Zeilen nicht zusammenlegen. `e9b_schub0` bis `6` immer alle sieben zusammen und allein, `f_e9b_prof` und `mastfrei` allein.
-- `e9b_schub0` bis `6` müssen vor Kapitel 09 fertig sein, Shot 9 liest die Bilder direkt ein.
-
-**07 regnet**
-- 27,5: Die Fahrerscheibe des Lasters füllt für etwa ein Bild den ganzen Schirm.
-- 7,6 bis 19,8: DUs Schatten an der Haltestelle ist klein und teils von Wiebke verdeckt. Beides so abgenommen.
+**Hinweise**
+- `fokus_b.json`: Zeiten sind Sekunden im ganzen Film; `x` ist die Mitte des Ausschnitts, bei `"ganz": true` das ganze Bild zeigen.
+- `final_b.txt`: Zeilen nicht zusammenlegen. `e9b_schub0` bis `6` immer alle sieben zusammen und allein, vor Kapitel 09.
