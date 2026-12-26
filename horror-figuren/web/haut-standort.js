@@ -2,7 +2,7 @@
 // weiche Falten, die mit der Mimik kommen und gehen, Nasenruecken und Nasenfluegel. Alles je Bildpunkt an der Ruheform, wandert also mit der Haut mit.
 import { THREE } from '/maschine.js';
 const GL = `
-varying vec3 vGes; uniform vec4 uGa, uGf, uGr, uGt; uniform vec3 uGring, uGfalt; uniform float uGtu, uGfl, uGmal;
+varying vec3 vGes; uniform vec4 uGa, uGf, uGr, uGt; uniform vec3 uGring, uGfalt; uniform float uGtu, uGfl, uGmal, uGmu;
 float gh(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33); return fract((p.x+p.y)*p.z); }
 float gn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(gh(i),gh(i+vec3(1,0,0)),f.x),mix(gh(i+vec3(0,1,0)),gh(i+vec3(1,1,0)),f.x),f.y),mix(mix(gh(i+vec3(0,0,1)),gh(i+vec3(1,0,1)),f.x),mix(gh(i+vec3(0,1,1)),gh(i+vec3(1,1,1)),f.x),f.y),f.z); }
 // Abstand zur Bogenlinie a-b-c: x = Abstand mit Vorzeichen, y = Lauf 0..1
@@ -18,6 +18,8 @@ const MAL = `
   c*=1.+uGmal*((n1-.5)*.16+(n2-.5)*.12+(n3-.5)*.09-(po>.0?smoothstep(.60,.85,po)*.12:0.));
   float rot=(exp(-pow(length(vec2(A,B+.36)*vec2(1.,1.1))/.15,2.))*.8+exp(-pow(length(vec2(A-.47,B+.34)/vec2(.22,.17)),2.))*(.5+.6*n2))*vorn; c*=mix(vec3(1.),vec3(1.02,.80,.78),clamp(rot*uGr.z,0.,1.));
   { vec3 z=floor(v*13.); float h=gh(z+2.); vec3 m=(z+.3+.4*vec3(gh(z+5.),gh(z+9.),gh(z+13.)))/13.; float d=length(v-m); c*=1.-uGfl*step(.80,h)*smoothstep(.022*(.6+h),.008,d)*.34; }
+  // Muttermal auf der linken Wange, leicht unregelmaessig
+  if(uGmu>0. && sd>0.){ vec2 mm=vec2(A-.455,B+.565); float r=length(mm*vec2(1.,1.12))/(.0235*(1.+.22*(gn(v*30.)-.5))); c=mix(c,c*vec3(.34,.22,.19),smoothstep(1.12,.80,r)*uGmu*(.86+.14*n3)); c*=1.+.22*exp(-pow(length(mm+vec2(-.007,-.008))/.007,2.))*uGmu; }
   // Augenhoehle: Ring, Traenensack, geroetete Lider
   float u=q.x/.225, aus=smoothstep(1.25,.55,length(vec2(u,(q.y+.055)/.175))), unten=smoothstep(.02,-.06,q.y), ring=aus*(unten+.45*(1.-unten)); ring*=.80+.4*n2; ring+=.5*exp(-pow(length(vec2(q.x+.145,q.y+.03)/vec2(.055,.09)),2.));
   c*=mix(vec3(1.),uGring,clamp(ring*uGr.x,0.,1.)*vorn);
@@ -46,14 +48,14 @@ const MAL = `
 // o: ring [r,g,b] Farbfaktor, staerke, lid, wange, sack, falt [r,g,b], grund [Nase-Mund, Stirn, Zorn, Mundwinkel], flecken, mal
 export function gesichtshaut(f, o) {
   f.obj.updateMatrixWorld(true); let ey = null; f.obj.traverse((n) => { if (n.isSkinnedMesh && !ey) { const i = n.skeleton.bones.findIndex((b) => b.name === 'Auge_L'); if (i >= 0) ey = new THREE.Vector3().setFromMatrixPosition(n.skeleton.boneInverses[i].clone().invert()); } });
-  const U = { uGa: { value: new THREE.Vector4(Math.abs(ey.x), ey.y, .1 * (o.kopf || 1), ey.z - .055) }, uGf: { value: new THREE.Vector4(...o.grund) }, uGr: { value: new THREE.Vector4(o.staerke, o.lid, o.wange ?? .6, o.sack) }, uGt: { value: new THREE.Vector4(0, 0, 0, 0) }, uGring: { value: new THREE.Vector3(...o.ring) }, uGfalt: { value: new THREE.Vector3(...o.falt) }, uGtu: { value: 0 }, uGfl: { value: o.flecken ?? .5 }, uGmal: { value: o.mal ?? 1 } };
+  const U = { uGa: { value: new THREE.Vector4(Math.abs(ey.x), ey.y, .1 * (o.kopf || 1), ey.z - .055) }, uGf: { value: new THREE.Vector4(...o.grund) }, uGr: { value: new THREE.Vector4(o.staerke, o.lid, o.wange ?? .6, o.sack) }, uGt: { value: new THREE.Vector4(0, 0, 0, 0) }, uGring: { value: new THREE.Vector3(...o.ring) }, uGfalt: { value: new THREE.Vector3(...o.falt) }, uGtu: { value: 0 }, uGfl: { value: o.flecken ?? .5 }, uGmal: { value: o.mal ?? 1 }, uGmu: { value: o.muttermal ?? 0 } };
   for (const n of f.netze) { if (!/^kopf/.test(n.name)) continue; const m = n.material, alt = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m);
     m.onBeforeCompile = (s, r) => { alt?.call(m, s, r); Object.assign(s.uniforms, U); s.vertexShader = 'varying vec3 vGes;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGes = position;'); s.fragmentShader = GL + 'float vGl;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n vGl = 0.;' + MAL).replace('#include <opaque_fragment>', 'outgoingLight += vGl * (.10 + .75 * dot(outgoingLight, vec3(.3333)) / max(dot(diffuseColor.rgb, vec3(.3333)), .02)) * vec3(.86, .94, 1.);\n#include <opaque_fragment>'); };
     m.customProgramCacheKey = () => 'ges' + f.nm + (key ? key() : ''); m.needsUpdate = true; }
   const alt = f.mimik.bind(f), g = o.grund, p = (m, k) => Math.max(m[k + '_l'] || 0, m[k + '_r'] || 0), c1 = (x) => Math.min(1, Math.max(0, x));
   f.mimik = (m) => { const r = alt(m); U.uGf.value.set(c1(g[0] + .55 * p(m, 'laecheln') + .5 * p(m, 'oberlippe') + .25 * (m.traurig || 0) + .3 * p(m, 'breit')) * .85, c1(g[1] + .7 * p(m, 'b_hoch') + .65 * p(m, 'b_innen') + .35 * (m.traurig || 0)) * .75, c1(g[2] + .8 * p(m, 'b_runter') + .9 * (m.wut || 0)) * .85, c1(g[3] + .8 * p(m, 'ecke_runter') + .45 * (m.traurig || 0)) * .75); return r; };
   // Traenen: vier Laeufer, jeder braucht etwa zwei Sekunden, die Spur bleibt. an = Zeitpunkt, ab dem geweint wird
-  f.haut = { U, weint(t, an, tusche) { const V = [[0, 2.3], [1.15, 1.9], [.55, 2.2], [1.9, 2.0]]; U.uGt.value.set(...V.map(([d, l]) => { const u = (t - an - d) / l; if (u <= 0) return 0; const n = Math.floor(u / 1.35), w = Math.min(1, (u - n * 1.35)); return Math.min(n, 1) + Math.min(.999, w * w * (3 - 2 * w) * .75 + w * .25); })); U.uGtu.value = tusche; } }; return f.haut; }
+  f.haut = { U, weint(t, an, tusche) { const V = [[0, 2.3], [1.15, 1.9], [.55, 2.2], [1.9, 2.0]]; U.uGt.value.set(...V.map(([d, l]) => { const u = (t - an - d) / l; if (u <= 0) return 0; const n = Math.floor(u / 1.35), w = Math.min(1, (u - n * 1.35)); return Math.min(n, 1) + Math.min(.999, w * w * (3 - 2 * w) * .75 + w * .25); })); U.uGtu.value = tusche; if (o.lidweint) { const u = Math.min(1, Math.max(0, (t - an) / 3)); U.uGr.value.y = o.lid + (o.lidweint - o.lid) * u * u * (3 - 2 * u); } } }; return f.haut; }
 // Hautton und Haarfarbe bleiben unter jedem Licht gleich: Lichtfarbe wird zu neutral gezogen
 export function lichtneutral(f, wie) { for (const o of f.netze) { const k = wie[Object.keys(wie).find((n) => o.name.startsWith(n))]; if (!k || !o.material.color) continue; const m = o.material, alt = m.onBeforeCompile, key = m.customProgramCacheKey?.bind(m), U = { value: k };
     m.onBeforeCompile = (s, r) => { alt?.call(m, s, r); s.uniforms.uNeu = U; s.fragmentShader = 'uniform float uNeu;\n' + s.fragmentShader.replace('#include <opaque_fragment>', '{ vec3 bn = max(diffuseColor.rgb, vec3(.01)), ln = outgoingLight / bn; float hn = dot(ln, vec3(.36, .50, .14)); outgoingLight = bn * min(mix(ln, vec3(hn), uNeu), vec3(1.22)); }\n#include <opaque_fragment>'); };
