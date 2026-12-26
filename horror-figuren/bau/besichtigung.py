@@ -323,6 +323,8 @@ def still(st):
         a = np.clip(rausch(V, 1.6, 2)*.8 + .25, 0, 1)[:, None]*[0, .22, .45, .7][st - 1]; C[:] = C*(1 - a) + hexc('#9c927a')*a; b = np.clip(rausch(V, 4.2, 7)*1.6 - .5, 0, 1)[:, None]*[0, .15, .4, .6][st - 1]; C[:] = C*(1 - b) + hexc('#5c5140')*b
     f.haar(dict(pony=36, seite=8, hinten=-28, farbe='#5d4c33', wild=.1, dicke=.04, stirn=36) if st < 4 else dict(pony=60, seite=30, hinten=-30, farbe='#5a4c36', wild=1.2, dicke=.05, breite=7, reihen=1, stirn=50, glatze=True)); h = Haft(f)
     if st < 4: scheitelhaar(f, ['#7a6644', '#76633f', '#665636'][st - 1], [0, .4, 1.3][st - 1])
+    if st == 2:   # Lippen verschwinden unter dem Papier
+        B0 = _fig.base()[0]; w2 = np.exp(-((B0[:, 0]/.30)**2 + ((B0[:, 1] - 6.60)/.17)**2)**2)*(B0[:, 2] > .6); C[:] = C*(1 - w2[:, None]) + hexc('#cfc2a0')*w2[:, None]; f.V[:, 2] -= .10*w2; f.teile.pop('mund', None)
     if st == 2: papier(f, lambda x, y: .14 - np.hypot(np.maximum(abs(x + .03) - .36, 0), np.maximum(abs(y - 6.58) - .13, 0))*1.0, seed=2); streifen(f, h, -.36, 6.74, (-.5, .35, .2), .22, .16, 3, 2.0)
     if st == 3:
         V0 = _fig.base()[0]; tief = lambda: np.exp(-((V0[:, 0]/.30)**2 + ((V0[:, 1] - 6.60)/.19)**2)**1.4)*(V0[:, 2] > .6); alt = f.V.copy()
