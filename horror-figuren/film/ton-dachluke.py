@@ -4,6 +4,7 @@ KL=/pfad/klaenge python3 film/ton-dachluke.py <build>  ->  roh.wav, fx.wav, erei
 import json, os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from scipy.signal import fftconvolve
+from schreckton import schlag, stille
 from schritte import lade, filt, treffer, anschlag, SR
 B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KN = KL + '-nutzer'; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR); TE = P['ende'] - .02; T1, T1E, T2, ZU, KLACK = ZT['z']
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
@@ -89,7 +90,7 @@ d0, d1 = ZT['dreh']; leg(fx, d0, norm(filt(st('stoff', 1.5, 2.3, .15, .3), 120, 
 leg(at, a('MUEDE', .1), rand(atf[int(1.45*SR):int(2.75*SR)], .15, .4), .085)
 # ---- Schluss: letzter Riegel, die Luke hebt sich, das Ohr legt sich nass an, der Finger tippt aufs Kissen; sie atmet ruhig weiter
 leg(fx, SPA['klack'] - .46, norm(filt(st('stoff', 1.5, 2.0, .1, .2), 120, 1300)), .05, .3); tr(SPA['klack'], riegel, .50, 'letzter Riegel auf', .2)
-h0, h1 = SPA['hub']; kn = filt(k('tuer_knarrt'), 120, 5000); eh = np.sqrt(np.convolve(kn**2, np.ones(int(.8*SR))/int(.8*SR), 'valid')[::480]); i0 = int(np.argmax(eh))*480; leg(fx, h0, norm(rand(kn[i0:i0 + int((h1 - h0 + .1)*SR)], .06, .22)), .15, .05); EV.append([round(h0, 3), 'Luke hebt sich'])
+h0, h1 = SPA['hub']; kn = filt(k('tuer_knarrt'), 120, 5000); eh = np.sqrt(np.convolve(kn**2, np.ones(int(.8*SR))/int(.8*SR), 'valid')[::480]); i0 = int(np.argmax(eh))*480; leg(fx, h0, norm(rand(kn[i0:i0 + int((h1 - h0 + .1)*SR)], .06, .22)), .045, .05); EV.append([round(h0, 3), 'Luke hebt sich'])
 leg(fx, SPA['ohr'] - .62, norm(filt(st('stoff', 1.5, 2.2, .15, .25), 120, 1500)), .08, -.1); schmatz(SPA['ohr'] - .12, .22, -.05); EV.append([round(SPA['ohr'] - .12, 3), 'Ohr legt sich an'])
 weichk = norm(filt(st('koerper_faellt_4', 0, .22, .002, .14), 60, 900))
 for i, t in enumerate(SPA['tapp']): tr(t, weichk, (.17, .15, .16)[i], 'Finger tippt aufs Kissen', .2, 1.25); treffer(fx, t, PR[i], .055, .2, .8)
@@ -100,11 +101,25 @@ dr = filt(k('drone_dunkel'), 34, 420); tief = rms(filt(k('The_Sound_From_Below_-
 def flaeche(x, t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(x, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .02), g)
 flaeche(rms(dr[int(2*SR):int(27*SR)]), a('LAMPE'), a('E9', -.1), [(a('LAMPE'), 0), (a('E5', 4), .5), (ZT['blitz'][0], .7), (ZT['blitz'][1], 1), (e('E7'), .8), (a('E9', -.6), .9), (a('E9', -.1), 0)], .017)
 flaeche(tief, a('TOCK', .6), D, [(a('TOCK', .6), 0), (a('E10', 3), .5), (a('E11'), .8), (a('MUEDE'), 1.1), (TE, 1.0), (D, .9)], .016)
+# ---- Spannung aus Angst: Brummen, Herzschlag, schiefe Geigen; nie im Buero, nie in der echten Stille unter der Luke
+def naht(n1, n2, L=None): a_, b_ = rms(filt(k(n1), 34, 5000)), rms(filt(k(n2), 34, 5000)); q = int(2.5*SR); z = np.linspace(0, np.pi/2, q); return np.concatenate([a_[:-q], a_[-q:]*np.cos(z) + b_[:q]*np.sin(z), b_[q:]])   # zwei Aufnahmen weich ineinander
+tp = naht('spannung_teppich_1', 'spannung_teppich_2'); hz = rms(filt(k('herz_schneller_1'), 34, 2500)); hz2 = rms(filt(k('herz_schneller_2'), 34, 2500)); gs = rms(filt(k('geigen_steigen_1'), 180, 7000)); gs2 = rms(filt(k('geigen_steigen_2'), 180, 7000))
+S1, S2 = ZT['blitz'][0], round(SPA['ohr'] - .12, 3)   # die zwei Schreckmomente: Blitz ueber dem Wesen, Ohr im Spalt
+u5 = a('LAMPE'); flaeche(tp, a('KLACK', .9), schn(a('E4')) + .3, [(a('KLACK', .9), 0), (a('E3', 1.5), .8), (a('E4', -.2), 1), (schn(a('E4')) + .3, 0)], .010)
+flaeche(tp[int(6*SR):], u5, S1, [(u5, 0), (a('E5', 3), .8), (S1, 1.5)], .010); flaeche(gs[max(0, len(gs) - int((S1 - u5 - 1)*SR)):], u5 + 1, S1, [(u5 + 1, 0), (S1, 1)], .008); flaeche(hz, a('E5', 1.2), S1, [(a('E5', 1.2), 0), (a('E5', 3), .7), (S1, 1.2)], .013)
+flaeche(tp[int(15*SR):], a('E6', 1.6), a('E9', 5.3), [(a('E6', 1.6), 0), (a('E6', 3.5), 1), (w('E7', 8, -.5), 1), (w('E7', 8), .1), (a('E8', -.1), .1), (a('E8', .8), 1), (a('E9', 5.3), 0)], .010); flaeche(hz2, a('E8'), schn(a('ANRUF', .62)), [(a('E8'), 0), (a('E8', 1.5), .8), (schn(a('ANRUF', .62)), 1)], .013)
+for q0, q1, z in ((schn(a('D0')), schn(a('K1')), 2), (schn(a('D1')), schn(a('K2')), 5), (schn(a('KLICK')), schn(a('K3')), 8)): flaeche(hz2[int(z*SR):], q0, q1, [(q0, .3), (q0 + .4, 1), (q1, .9)], .012)
+flaeche(tp, a('STILL', .3), S2, [(a('STILL', .3), 0), (a('E10'), .8), (a('E11'), 1), (S2, 1.6)], .010); flaeche(hz, a('E10', 1), a('E10', 1) + 14.9, [(a('E10', 1), 0), (a('E11'), .9), (a('E11', 4), 1), (a('E10', 1) + 14.9, .9)], .013); flaeche(gs2[max(0, len(gs2) - int((S2 - 1.4 - a('E11'))*SR)):], a('E11'), S2 - 1.4, [(a('E11'), 0), (a('E12'), .7), (S2 - 1.4, 1.5)], .009)
+sch = np.zeros((N, 2)); sk1, sk2 = np.zeros((N, 2)), np.zeros((N, 2)); schlag(sk1, S1, [k('schreck_schlag_1'), k('schrei_verzerrt_1'), k('geigen_reissen_1'), k('knochen_brechen_1')], [1.16, 1.12, 1.16, 1.05]); schlag(sk2, S2, [k('schreck_schlag_2'), k('schrei_verzerrt_2'), k('geigen_reissen_2'), k('knochen_brechen_2')], [1.05, 1.15, 1.12, 1.0])
+zt = np.arange(N)/SR; sch = sk1*np.interp(zt, [S1 + .35, S1 + 1.0], [1, 0])[:, None] + sk2*np.interp(zt, [S2 + .75, SPA['tapp'][0] - .12], [1, 0])[:, None]   # klingt ab, bevor weitergesprochen wird und der Finger tippt
+stille(mus, S1, .85, .3); stille(at, S1, .85, .2); stille(fx, S1 + .0, .6, .1); stille(mus, S2, 1.3, .3); mus *= np.interp(zt, [S2, S2 + .02, SPA['tapp'][1], TE], [1, 0, 0, 1])[:, None]
 # ---- Stimmen; am Telefon hoert man die unsichtbare Seite durch den Hoerer
 sp = np.zeros((N, 2)); tel = lambda x: filt(filt(filt(filt(x, 300), 300), None, 3400), None, 3400)*1.5
 sicht = {'K0': 'k', 'K1': 'k', 'K2': 'k', 'K3': 'k', 'D0': 'd', 'D1': 'd', 'D2': 'd'}   # wo man beim Sprechen ist (D1: in ihrem Wohnmobil)
 for n, g, pan in (('erz', 1., 0), ('du', 1.15, -.05), ('krueger', 1.05, .05)):
-    x = sf.read(f'{B}/spur_{n}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); T = tel(x); x = filt(x, 75); x = hall(x, .24, 3600, .05)[:N] if n == 'erz' else hall(x, .30, 3000, .09)[:N] if n == 'krueger' else x
+    x = sf.read(f'{B}/spur_{n}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x))))
+    if n == 'erz': i, j, q = int(w('E6', 0, -.06)*SR), int(a('E6', 1.24)*SR), int(.14*SR); y = x[i:j].copy(); x[i:j] = 0; x[i + q:j + q] = y; x *= np.interp(np.arange(N)/SR, w('E5', 3) + np.array([-.1, .05, 1.0, 1.2]), [1, .8, .8, 1])   # der Satz vom Blitz 0,14 s spaeter: davor bleibt es laenger still
+    T = tel(x); x = filt(x, 75); x = hall(x, .24, 3600, .05)[:N] if n == 'erz' else hall(x, .30, 3000, .09)[:N] if n == 'krueger' else x
     if n != 'erz':   # hoert man die Stimme, waehrend das Bild auf der anderen Seite ist, dann durchs Telefon
         m = np.zeros(N); hk = [schn(a('ANRUF', .62)), schn(a('D0')), schn(a('K1')), schn(a('D1')), schn(a('K2')), schn(a('KLICK')), schn(a('D2')), schn(a('K3')), schn(a('STILL'))]; haus = [(hk[0], hk[1]), (hk[2], hk[3]), (hk[4], hk[5]), (hk[7], hk[8])]
         for q0, q1 in haus: m[int(q0*SR):int(q1*SR)] = 1
@@ -112,6 +127,6 @@ for n, g, pan in (('erz', 1., 0), ('du', 1.15, -.05), ('krueger', 1.05, .05)):
     sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*g
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
 HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w'))
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([S1, S2], open(B + '/schreck.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(HG[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w')))
