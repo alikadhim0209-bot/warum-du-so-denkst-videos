@@ -5,7 +5,7 @@ Im Tonskript:   from schreckton import schlag, stille, misch
   sf.write(B + '/roh.wav', stimmen_musik_geraeusche, SR); sf.write(B + '/schreck.wav', sch, SR)
 Mischen:        python3 film/schreckton.py misch <roh.wav> <schreck.wav> <mix.wav>
   Erst wird alles ohne Schreck auf -17 LUFS gebracht, dann kommt der Schreck dazu. So kann das Angleichen ihn nicht leise druecken.
-Pruefen:        python3 film/schreckton.py pruefe <fertiges video> <t1> <t2> ...     (Zeiten der Schreckmomente, der letzte ist der Schluss)"""
+Pruefen:        python3 film/schreckton.py pruefe <fertiges video> <t1> <t2> ...     (Zeiten aller Schreckmomente, der letzte ist der Schluss; fruehere Schrecks zaehlen nicht als 'davor')"""
 import os, re, subprocess, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schritte import anschlag, filt, SR
@@ -37,10 +37,13 @@ def misch(roh, schreck, aus):
     sf.write(tmp, a + s, SR, subtype='FLOAT')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'lowpass=f=16500,aresample=192000,alimiter=limit=0.82:attack=2:release=60:level=false', '-ar', str(SR), aus], check=True); os.remove(tmp); print('fertig: %.1f LUFS, Spitze %.1f dB' % lufs(aus))
 def pruefe(f, zeiten):
-    x = lies(f); L = moment(x); H = moment(np.stack([filt(x[:, c], 500) for c in (0, 1)], 1)); schlecht = 0; staerke = []
+    x = lies(f); L0 = moment(x); H0 = moment(np.stack([filt(x[:, c], 500) for c in (0, 1)], 1)); schlecht = 0; staerke = []
     for t in zeiten:
+        L, H = L0.copy(), H0.copy()
+        for q in zeiten:   # ein frueherer Schreck kurz davor zaehlt nicht als 'davor'
+            if q < t - .3: L[max(0, int(q*100) - 10):int(min(q + 2, t - .3)*100)] = H[max(0, int(q*100) - 10):int(min(q + 2, t - .3)*100)] = -70
         i = int(t*100); nah = slice(max(0, i - 10), i + 100); vor = slice(max(0, i - 1000), max(1, i - 15))
-        a, v = L[nah].max(), L[vor].max(); ah, vh = H[nah].max(), H[vor].max(); norm = np.percentile(L[vor], 80); r = L[max(0, i - 260):max(1, i - 12)] < norm - 12; best = lauf = 0
+        a, v = L[nah].max(), L[vor].max(); ah, vh = H[nah].max(), H[vor].max(); norm = np.percentile(L[vor], 80); r = L0[max(0, i - 260):max(1, i - 12)] < norm - 12; best = lauf = 0
         for q in r: lauf = lauf + 1 if q else 0; best = max(best, lauf)
         F = []
         if a - v < 5: F.append('Schlag zu leise gegen vorher (mindestens 5 dB)')
