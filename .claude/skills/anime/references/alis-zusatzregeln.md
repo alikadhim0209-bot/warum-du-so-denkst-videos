@@ -107,3 +107,24 @@ So setzen wir es um (Vorschlag aus dem Bau, nicht Alis Worte):
 - Keine starren runden Glupschaugen und kein Riesengrinsen, wenn der Satz ernst ist.
 - Blut im Zeichenstil: dunkelrot mit Kontur, Fleck an der Figur, Lache am Boden. Keine offenen Wunden im Detail, keine Organe.
 - Weiter gilt: nie ein verletztes Kind zeigen.
+
+## 11. Natürlich, logisch, mit Geräuschen (26.12.2026)
+
+Alis Regel für alle Stile und Kanäle, von der Videozentrale geschickt (Volltext dort: `zentrale/bewegung.md`). Für neue Filme von Anfang an so planen, damit keine zusätzlichen Reparaturrunden nötig sind.
+
+- **Logik:** Alles hat einen sichtbaren Grund, nichts passiert aus dem Nichts. Handlungen ganz zeigen, keinen Schritt auslassen, den man vermisst. Nach einem Schnitt stimmen Kleidung, Gegenstand, Hand und Tageszeit.
+- **Körper:** In Ruhe liegen Arme, Hände und Beine natürlich, nie grundlos in der Luft. Kein Arm geht durchs Gesicht oder den Körper, niemand läuft durch Gegenstände. Füße stehen fest.
+- **Hände:** Gegenstände werden wirklich angefasst und richtig benutzt, sie rutschen nicht.
+- **Flüssigkeiten:** Tränen, Blut und Wasser entstehen, laufen nach unten, werden langsamer und hören auf. Nie ein aufgeklebter Fleck.
+- **Gesicht:** Das Gefühl zeigt sich in Brauen, Augen, Mund, Schultern und Händen zugleich, baut sich auf und klingt ab. Neutral höchstens etwa 2 Sekunden. Unregelmäßig blinzeln, erst die Augen, dann der Kopf, dann der Körper.
+- **Mund:** passt zu jedem Wort, in Pausen zu. Nur wer spricht, bewegt ihn.
+- **Alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort.
+- **Geräusche:** Was man sieht, hört man auch. Weinen und Lachen haben einen hörbaren Laut. Sounds bei ElevenLabs machen, abspeichern und wiederverwenden.
+- **Stimme:** klingt flüssig, nicht abgehackt. Ganze Absätze am Stück aufnehmen.
+
+So bauen wir es (aus dem Ace-Film gelernt):
+
+- Liegen mit `liegen(fig, k, { richtung, natur })`: ein Knie aufgestellt, eine Hand auf dem Bauch. `natur: 0` nur im Bett oder wenn die Beine danach selbst gesetzt werden.
+- Knien mit `knieSitz` und den Standardwerten. Stiefel, die weit seitlich abstehen, sind ein Fehler.
+- Innere Teile einer Ebene als `THREE.Object3D` bauen, nicht als `THREE.Group`: Eine innere Group hat ihre eigene Ebene 0 und verschwindet hinter allem.
+- Vor dem großen Rendern alle Szenen mit `--bilder` als kleine Einzelbilder ansehen, bei Bewegungen jedes fünfte bis sechste Bild.
