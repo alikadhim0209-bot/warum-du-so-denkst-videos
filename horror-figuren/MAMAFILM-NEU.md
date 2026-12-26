@@ -4,9 +4,20 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 
 ## Stand
 - [x] Neuer Kopf und langer Hals für das Wesen (`web/wesen-kopf.js`)
-- [ ] Probeszenen 61–75, 137–143, 172–183 s (Licht, Bewegung, Ton) → Freigabe vom zentralen Chat
+- [x] Probeszenen 61–75, 137–143, 172–183 s fertig: `mama-probe.mp4` → wartet auf Freigabe vom zentralen Chat
+- [ ] Doppelwesen mit neuem Kopf (Versuch sieht gut aus), Licht in Garten, Wagen, Brücke kälter
 - [ ] Rest des Films, danach ganzer Film + drei Teile
 
 ## Befehle
 - Figuren bauen: `MH_DATA=<daten> python3 bau/mama.py falsch doppel`
 - Schnell ansehen: `NODE_PATH=$(npm root -g) FILM=mama node film/schau.js <bau> aus.jpg 4 "62-75:1.5"`
+
+- Zeiten und Ereignisse in den Bauordner: `python3 film/mama-ereignisse.py <bau>`; Stimmspuren: `python3 film/plan-mama.py <ordner>`, dann `spur_*.wav` in den Bauordner (die mitgelieferten Pläne danach mit git zurückholen, dort stehen die Mundbewegungen)
+- Ton: `KLAENGE=<klaenge>:<sounds> bash film/mama-ton.sh <bau>` (mischt und prüft die Schreckstellen)
+- Rechnen: `bash film/mama-stueck.sh <bau> 0..3`, zusammen `film/mama-zusammen.sh`; Ausschnitt `film/mama-ausschnitt.sh <bau> aus.mp4 1848-2286 ...`
+
+## Große Schrecks (davor Stille)
+74,25 Kopf schießt vor · 159,2 springt aus dem Schrank · 215,02 Haustür · 271,74 Krallen im Dach · 518,6 regt sich im Feuer · 553,2 letzter Blick (der lauteste)
+
+## Klänge
+Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt durch: drone_dunkel, spannung_teppich_1/2, geigen_steigen_1, musik-spannung_2. Neu dazu: mensch-herzschlag_laut, zombie_ruhig/_angriff, monster_bruellt, schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen. Klangdateien nie in dieses Repo.
