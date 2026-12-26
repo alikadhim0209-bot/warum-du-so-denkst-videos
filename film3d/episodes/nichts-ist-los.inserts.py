@@ -21,14 +21,17 @@ def tasse_laut(S, d):
     b.obj('kaffee', S.col); deko(); Q.kam(S, (.012, -.012, .034), .215, 31, 6, 85, .14)
 def tasse_voll(S, d):
     """untouched cup, biscuit still beside it"""
-    tasse(S, 0, .02, 210); b = MB(5); PD.keks(b, (.105, -.030, .0065), .024, 3); b.obj('keks', S.col); deko(); Q.kam(S, (.020, .002, .036), .215, 34, -8, 85, .14)
+    tasse(S, 0, .02, 210); b = MB(5); PD.keks(b, (.082, -.046, .0065), .024, 6); b.obj('keks', S.col); deko(); Q.kam(S, (.020, .002, .036), .215, 34, -8, 85, .14)
 def tassen_beide(S, d):
     tasse(S, -.078, .03, 200); tasse(S, .078, .012, 330); deko(); Q.kam(S, (0, .006, .034), .325, 32, 3, 85, .14)
 def ausweis(S, d):
     """Lena's new staff badge on the table, beside her saucer"""
-    img = p.graphic('ausweis', name='LENA', titel='NEU IM TEAM', nr='', felder=(('Erster Tag', 'heute'),), foto=foto()); o = p.make('ausweis', img=img); I.lay(o, 0, -.004, yaw=-7); tasse(S, -.050, .125, 200); Q.kam(S, (.0, .002, .004), .118, 50, 4, 85, .16)
-def foto():
-    f = f'{R}/episodes/{SL}.passbild.jpg'; return f if os.path.exists(f) else None
+    img = karte(); o = p.make('ausweis', img=img); I.lay(o, 0, -.004, yaw=-7); tasse(S, -.050, .125, 200); Q.kam(S, (.0, -.004, .004), .108, 52, 4, 85, .16)
+def karte():
+    from PIL import Image, ImageDraw; import props_gfx as G
+    W, H = 1370, 864; im = Image.new('RGB', (W, H), (236, 239, 240)); d = ImageDraw.Draw(im); d.rectangle([0, 0, W, 175], fill=(38, 84, 112)); d.text((60, 90), 'NEU IM TEAM', font=G.F('inter9', 118), fill=(248, 250, 250), anchor='lm')
+    q = Image.open(f'{R}/episodes/{SL}.passbild.jpg').convert('RGB').resize((440, 560), 1); im.paste(q, (60, 240)); d.text((560, 380), 'Lena', font=G.F('inter9', 235), fill=(20, 26, 34), anchor='lm'); d.text((568, 585), 'Erster Tag:', font=G.F('inter', 100), fill=(70, 84, 98), anchor='lm'); d.text((568, 715), 'heute', font=G.F('inter7', 125), fill=(20, 26, 34), anchor='lm')
+    f = f'{R}/cache/gfx/{SL}_ausweis.png'; os.makedirs(os.path.dirname(f), exist_ok=True); im.save(f); return f
 EIGEN = dict(ausweis=ausweis, tasse_laut=tasse_laut, tasse_voll=tasse_voll, tassen_beide=tassen_beide)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); e = json.load(open(f'episodes/{SL}.json'))
