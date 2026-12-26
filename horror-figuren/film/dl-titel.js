@@ -1,0 +1,2 @@
+// node dl-titel.js <build>: Titelbilder ohne Uhr und Schrift, direkt aus dem Film (Zeit in Sekunden)
+process.env.FILM = 'dachluke'; const T = [[.35, 1], [50.6, 2]]; require('./seite')(process.argv[2], 1, (p) => p.evaluate((T) => T.map(([t, n]) => { window.ohneSchrift = true; window.bildAt(Math.round(t * 24)); return [n, window.jpg()]; }), T)).then((r) => r[0].forEach(([n, b]) => require('fs').writeFileSync(`${__dirname}/../titelbilder/dachluke-${n}.jpg`, Buffer.from(b, 'base64'))));

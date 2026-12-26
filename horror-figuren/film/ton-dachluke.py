@@ -36,8 +36,8 @@ def regen(t0, t1, g, lo=None, hi=None, ein=.03, aus=.05):
     global off; n = int((t1 - t0)*SR); x = np.take(RG, np.arange(off, off + n), mode='wrap'); y = np.take(RG, np.arange(off + 7*SR, off + 7*SR + n), mode='wrap'); off = (off + int(5.3*SR)) % len(RG); i = int(t0*SR); n = min(n, N - i)
     for c, q in ((0, x), (1, y)): fx[i:i + n, c] += rand(filt(q, lo, hi), ein, aus)[:n]*g
 regen(0, w('E0', 3), .038, None, 7000, .002, .5); regen(w('E0', 3) - .4, SC[1], .013, None, 2400, .4, .05)
-s4 = schn(a('E4')); u4 = nach(s4); regen(s4, u4 + .62, .046, None, None, .04, .55); regen(s4, u4, .020, 1500, None, .05, .3)
-s6 = schn(ZT['blitz'][0] + .1); regen(s6, schn(ZT['blitz'][1]), .036)
+s4 = schn(a('E4')); u4 = nach(s4); regen(s4, u4 + .62, .038, None, None, .04, .55); regen(s4, u4, .020, 1500, None, .05, .3)
+s6 = schn(ZT['blitz'][0] + .1); regen(s6, schn(ZT['blitz'][1]), .026)
 s9 = schn(a('E9')); regen(s9, nach(s9), .026, None, 4200)
 for t0, t1, g, hi in ((schn(a('ANRUF', .62)), schn(a('D0')), .016, 2200), (schn(a('K1')), schn(a('D1')), .016, 2200), (schn(a('K2')), schn(a('KLICK')), .016, 2200), (schn(a('K3')), schn(e('K3', -2.15)), .016, 2200), (schn(e('K3', -2.15)), schn(w('K3', 6)), .038, 7000), (schn(w('K3', 6)), schn(a('STILL')), .016, 2200)): regen(t0, t1, g, None, hi)
 regen(TE, D, .013, None, 2400, .2, .012)
@@ -52,7 +52,7 @@ tr(KLACK, riegel, .50, 'Klack, zweiter Riegel auf'); s3 = nach(KLACK); leg(at, s
 # ---- Lampe an, Falten
 s5 = schn(a('LAMPE')); tr(s5 + .37, st('taste_rekorder_1', 0, .14, .001, .06), .12, 'Lampe an'); leg(fx, s5, norm(filt(st('stoff', 1.0, 1.7, .08, .25), 300, 5200)), .07); leg(at, w('E5', 11, -.15) if len(Z['E5']['w']) > 11 else a('E5', 4), rand(atf[int(.05*SR):int(1.35*SR)], .1, .3), .045)
 # ---- Blitze
-for i, (t, n) in enumerate(zip(ZT['blitz'], ('blitz_4', 'blitz_1'))): tr(t, filt(k(n), 50, 9000), (.36, .30)[i], 'Blitz', (-.3, .2)[i]); leg(fx, t + .15, rand(filt(k('donner')[int(2.6*SR):int(6.6*SR)], 35, (1400, 700)[i]), .1, 1.6), (.13, .08)[i])
+for i, (t, n) in enumerate(zip(ZT['blitz'], ('blitz_4', 'blitz_1'))): tr(t, filt(k(n), 50, 9000), (.36, .30)[i], 'Blitz', (-.3, .2)[i]); leg(fx, t + .15, rand(filt(k('donner')[int(2.6*SR):int(6.6*SR)], 35, (1400, 700)[i]), .1, 1.6), (.085, .055)[i])
 tr(ZT['blitz'][1], norm(filt(k('schlag_tief'), 30, 700)), .34, 'x', pruef=False)
 # ---- Ohr: nass, dreht sich nach
 nass = lambda n, t: norm(filt(rand(k(n)[int(max(0, t - .01)*SR):int((t + .20)*SR)], .003, .1), 180, 4200)); s7 = schn(w('E7', 8)); N1 = [nass('wassertropfen_1', anschlag(k('wassertropfen_1'))), nass('wassertropfen_2', anschlag(k('wassertropfen_2')))]
