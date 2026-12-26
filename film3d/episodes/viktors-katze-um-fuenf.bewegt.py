@@ -27,13 +27,13 @@ def hauch(f): t = f/24; return max(0., .50+.38*math.sin(t*4.1-1.2)+.16*math.sin(
 def _(S, d, rec):
     """the pen rolls up to the note and comes to rest, the corner lifts, the light wanders"""
     N = laenge('s4'); L = gruppe(rec, 'stift_liegend', 'stift'); F = fest(L); W = np.concatenate([p.bounds(o) @ np.array(m.to_3x3()).T+np.array(m.translation) for o, m in F]); c = W.mean(0); a = np.linalg.svd((W-c)[::7], full_matrices=False)[2][0]; a[2] = 0; a /= np.linalg.norm(a); n = np.array((-a[1], a[0], 0)); n = n if n[1] > 0 else -n; r = np.ptp(W[:, 2])/2
-    blatt = next(o for o in gruppe(rec, 'blatt') if 'bw' in o); E_ = ecke_hebt(blatt, .016); fe = fenster(S); ax = np.cross((0, 0, 1), n)
+    blatt = next(o for o in gruppe(rec, 'blatt') if 'bw' in o); E_ = ecke_hebt(blatt, .030, .45); fe = fenster(S); ax = np.cross((0, 0, 1), n)
     def set_(f):
         s = -.050*(1-aus(f, 0, 44))+.0030*math.exp(-max(0, f-44)/9)*math.sin(max(0, f-44)*.42); setze(F, Matrix.Translation(Vector(n*s)) @ um(c, dreh(math.degrees(s/r), ax))); E_(hauch(f)); fe(f, N)
     return schritte((0, N+1, 2)), set_, None
 @bew('s20')
 def _(S, d, rec):
-    N = laenge('s20'); o = next(o for o in gruppe(rec, 'blatt') if 'bw' in o); E_ = ecke_hebt(o, .020); fe = fenster(S)
+    N = laenge('s20'); o = next(o for o in gruppe(rec, 'blatt') if 'bw' in o); E_ = ecke_hebt(o, .030, .45); fe = fenster(S)
     def set_(f): E_(hauch(f+7)); fe(f, N, .10)
     return schritte((0, N+1, 2)), set_, None
 @bew('s5')
@@ -46,12 +46,14 @@ def _(S, d, rec):
 @bew('s7')
 def _(S, d, rec):
     """the second hand runs up to the twelve: exactly five"""
-    N = laenge('s7'); o = gruppe(rec, 'uhr')[0]; k = next(i for i, m in enumerate(o.data.materials) if m and m.name.split('.')[0].endswith('sek')); z = o.copy(); z.data = o.data.copy(); o.users_collection[0].objects.link(z)
+    N = laenge('s7'); o = next(q for q in bpy.data.objects if q.get('prop') == 'uhr' or q.name.startswith('uhr')); k = next(i for i, m in enumerate(o.data.materials) if m and m.name.split('.')[0].endswith('sek')); z = o.copy(); z.data = o.data.copy(); o.users_collection[0].objects.link(z)
     import bmesh
     for ob, weg in ((o, lambda f: f.material_index == k), (z, lambda f: f.material_index != k)): b = bmesh.new(); b.from_mesh(ob.data); bmesh.ops.delete(b, geom=[f for f in b.faces if weg(f)], context='FACES'); b.to_mesh(ob.data); b.free()
-    bpy.context.view_layer.update(); F = fest([z]); s0 = float(z.data.vertices and 0); W = p.bounds(z); far = W[np.hypot(W[:, 0], W[:, 2]).argmax()]; s0 = math.degrees(math.atan2(far[0], far[2]))
-    def set_(f): setze(F, um((0, 0, 0), dreh(-s0-6*(N-3-f)/24*(f < N-3)*1.0, (0, 1, 0))))
-    return schritte((0, N+1, 2)), set_, (.05, .97, .22, .78)
+    bpy.context.view_layer.update(); F = fest([z]); W = p.bounds(z); far = W[np.hypot(W[:, 0], W[:, 2]).argmax()]; s0 = math.degrees(math.atan2(far[0], far[2]))
+    a = common.area((0, -1.1, .35), (0, 0, 0), .10, 9., (.62, .76, 1.), 'auto'); a.visible_camera = False          # a car drives by outside: its light passes over the wall
+    def set_(f):
+        setze(F, um((0, 0, 0), dreh(-s0-6*max(0, N-3-f)/24, (0, 1, 0)))); u = lin(f, 2, N-4); q = Vector((-1.3+2.6*u, -1.0, .30)); a.matrix_world = Matrix.Translation(q) @ (Vector((0, 0, 0))-q).to_track_quat('-Z', 'Y').to_matrix().to_4x4(); a.data.energy = 1.5*math.sin(u*math.pi)**2+.001
+    return schritte((0, N+1, 2)), set_, None
 def welle(d, x0, x1, y, amp, farbe, w, gap, lauf, schlag=0.):
     """bars that run to the left by `lauf` pixels; every bar keeps its height while it runs"""
     i0 = int(lauf//gap)
@@ -87,11 +89,11 @@ def _(S, d, rec):
 def _(S, d, rec):
     """Lena types, the answer comes with the message tone, and she types on"""
     from PIL import Image, ImageDraw
-    N = laenge('s23'); m = G.meta(d['img'])['data']['messages']; ton = 13; A = (Q.neu(d['img'], messages=m[:1]), Q.neu(d['img'], messages=m[:1], tippt=True)); B = (d['img'], Q.neu(d['img'], tippt=True)); os.makedirs(E.TMP, exist_ok=True); K = {}
+    N = laenge('s23'); m = G.meta(d['img'])['data']['messages']; ton = 13; pk = [dict(von='er', text='•  •  •', zeit='')]; A = (Q.neu(d['img'], messages=m[:1]), Q.neu(d['img'], messages=m[:1]+pk)); B = (d['img'], Q.neu(d['img'], messages=m+pk)); os.makedirs(E.TMP, exist_ok=True); K = {}
     def tippt(paar, f):
         if paar[0] not in K: q = [np.asarray(Image.open(x).convert('RGB')).astype(int) for x in paar]; ys, xs = np.nonzero(np.abs(q[0]-q[1]).sum(2) > 12); K[paar[0]] = (xs.min(), ys.min(), xs.max(), ys.max())
-        x0, y0, x1, y1 = K[paar[0]]; im = Image.open(paar[1]).convert('RGB'); D = ImageDraw.Draw(im); cy = (y0+y1)//2-2; D.rectangle((x0+44, cy-34, x1-40, cy+34), fill=(255, 255, 255))
-        for j in range(3): h = max(0, math.sin(f/24*2*math.pi*1.15-j*.9)); cx = x0+88+j*66; D.ellipse((cx-17, cy-17-16*h, cx+17, cy+17-16*h), fill=tuple(int(170-95*h) for _ in range(3)))
+        x0, y0, x1, y1 = K[paar[0]]; im = Image.open(paar[1]).convert('RGB'); D = ImageDraw.Draw(im); cy = (y0+y1)//2-2; mx = (x0+x1)//2; D.rectangle((x0+40, cy-40, x1-30, cy+40), fill=im.getpixel((int(mx), int(y0+16))))
+        for j in range(3): h = max(0, math.sin(f/24*2*math.pi*1.15-j*.9)); cx = mx-60+j*66; D.ellipse((cx-17, cy-17-16*h, cx+17, cy+17-16*h), fill=tuple(int(170-95*h) for _ in range(3)))
         fn = f'{E.TMP}/tippt_{f:03d}.png'; im.save(fn); return fn
     def set_(f): bild(d['img'], tippt(A, f) if f < ton else d['img'] if f < ton+9 else tippt(B, f))
     return schritte((0, N+1, 2), (ton-1, ton, 1), (ton+8, ton+9, 1)), set_, (.02, .98, .02, .93)
@@ -107,20 +109,20 @@ def s2():
     def set_(f):
         t = f/24; h = 5.0*max(0, 1-t/1.7)**1.6; ph = 3.0+11*t+3*t*t; e = Vector((math.cos(ph), math.sin(ph), 0)); T = um(c+e*.080, dreh(h, e.cross(Vector((0, 0, 1))))); setze(F, T); T0 = T
         a = 2.4+7.5*(1-(1-lin(f, 0, 76))**2.2); r = .0445-.0015*lin(f, 0, 76); k.matrix_world = T0 @ Matrix.Translation(c+Vector((r*math.cos(a), r*math.sin(a), .0185))) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(-a*.0445/.0045, 4, 'X'); mo(f, N)
-    return schritte((0, 44, 1), (46, N+1, 2)), set_
+    return schritte((0, 45, 2), (45, N+2, 3)), set_
 def s21():
     N = laenge('s21'); ba = bpy.data.objects['ball']; ba_ = ba; bpy.data.objects.remove(ba_); mo = mond(75.); r = .021; g = np.random.default_rng(5); b = MB(5); m = pbr('wolle', '#a3423a', .95, var=.2, bump=.6, bscale=1500)
     for k in range(26): q = np.linalg.qr(g.normal(size=(3, 3)))[0]; t = np.linspace(0, 2*np.pi, 70); w = g.uniform(-.35, .35); b.tube(np.stack([np.cos(t)*math.cos(w), np.sin(t)*math.cos(w), 0*t+math.sin(w)], -1)*(r*g.uniform(.95, 1.0)) @ q.T, .0013, m, 7, caps=False)
-    p.sph(b, (0, 0, 0), r*.95, m, 24, 16); ba = b.obj('ball', p._col()); xe, ye, L = KX+.104, 2.90, .30; F = [None]
+    p.sph(b, (0, 0, 0), r*.95, m, 24, 16); ba = b.obj('ball', p._col()); xe, ye, L = KX+.104, 2.90, .092; F = [None]
     weg = lambda s: (xe+s, ye-.10*s-.020*math.sin(s*11))
     def set_(f):
-        s = L*(1-aus(f, 0, 50))+.004*math.exp(-max(0, f-50)/8)*math.sin(max(0, f-50)*.35); x, y = weg(s); ba.matrix_world = Matrix.Translation((x, y, r+.001)) @ Matrix.Rotation(s/r, 4, 'Y')
+        s = L*(1-aus(f, 0, 56))+.004*math.exp(-max(0, f-56)/8)*math.sin(max(0, f-56)*.35); x, y = weg(s); ba.matrix_world = Matrix.Translation((x, y, r+.001)) @ Matrix.Rotation(s/r, 4, 'Y')
         if F[0]: bpy.data.objects.remove(F[0])
-        u = np.linspace(s, L+.10, 110); q = np.array([weg(v) for v in u]); z = .0015+.010*np.exp(-(u-s)/.010); b = MB(6); b.tube(np.c_[q[:, 0], q[:, 1]+.006*np.sin((u-s)*70)*np.clip((u-s)*30, 0, 1), z], .0013, m, 6); F[0] = b.obj('faden', p._col()); mo(f, N)
-    return schritte((0, N+1, 2)), set_
+        u = np.linspace(s, L+.25, 160); q = np.array([weg(v) for v in u]); z = .0015+.010*np.exp(-(u-s)/.010); b = MB(6); b.tube(np.c_[q[:, 0], q[:, 1]+.006*np.sin((u-s)*70)*np.clip((u-s)*30, 0, 1), z], .0013, m, 6); F[0] = b.obj('faden', p._col()); mo(f, N)
+    return schritte((0, N+2, 3)), set_
 def regen(ziele, von, bis, n, seed=1):
     """kibble is poured from above the picture: real fall with motion blur, one small bounce, then it lies on the heap"""
-    g = np.random.default_rng(seed); sc = bpy.context.scene; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .5
+    g = np.random.default_rng(seed); sc = bpy.context.scene; sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = .2
     for i in range(n):
         o = ziele[i % len(ziele)]; c = o.matrix_world.translation; f0, f1 = von[i % len(ziele)], bis[i % len(ziele)]; an = f0+(f1-f0)*((i//len(ziele)+g.random())/(n/len(ziele))); a, q = g.random()*6.28, math.sqrt(g.random())*.040; x, y = c.x+q*math.cos(a), c.y+q*math.sin(a); z1 = .047+.006*(1-(q/.052)**2); k = korn('korn', 100+i); k.rotation_mode = 'XYZ'; w = g.normal(size=3)*4; vx = g.normal(size=2)*.010; rb = 5+int(g.integers(0, 3))
         for f in range(-1, 80):
@@ -132,15 +134,22 @@ def regen(ziele, von, bis, n, seed=1):
             tt = min(t, rb/24); e = lin(f, an, an+rb) if t > 0 else 0; k.location = (x+vx[0]*(e-1 if t > 0 else -1+t*3), y+vx[1]*(e-1 if t > 0 else -1+t*3), z1+h); k.rotation_euler = tuple(w*tt); k.keyframe_insert('location', frame=f); k.keyframe_insert('rotation_euler', frame=f)
     def set_(f): sc.frame_set(f)
     return set_
-def s13(): N = laenge('s13'); a, b = napf_objekte(); return schritte((0, N, 1)), regen([a, b], (-6, 4), (N-22, N-5), 110)
-def s19(): N = laenge('s19'); return schritte((0, N, 1)), regen([napf_objekte()[2]], (-6,), (N-1,), 46, 9)
+def s13(): N = laenge('s13'); a, b = napf_objekte(); return schritte((0, N, 1)), regen([a, b], (-6, 4), (N-20, N-3), 210)
+def s19(): N = laenge('s19'); return schritte((0, N, 1)), regen([napf_objekte()[2]], (-6,), (N+2,), 80, 9)
 BODEN = dict(s2=s2, s13=s13, s19=s19, s21=s21)
+TEIL = dict(s13=(0., 1., .34, 1.), s19=(.58, 1., .34, 1.))          # only this part changes (x0, x1, y0, y1 from the lower left); the rest comes from the first picture
 def boden(i, od, w, spp, nur):
-    sc, ex = E.flat(i); fr, set_ = BODEN[i](); os.makedirs(od, exist_ok=True); c = sc.cycles; c.seed = 0; sc.render.use_persistent_data = True; tmp = f'{od}/.{os.getpid()}.png'
+    sc, ex = E.flat(i); bpy.context.view_layer.update(); fr, set_ = BODEN[i](); os.makedirs(od, exist_ok=True); c = sc.cycles; c.seed = 0; sc.render.use_persistent_data = True; tmp = f'{od}/.{os.getpid()}.png'
+    voll = None
     for f in fr if nur is None else nur:
         z = f'{od}/{f:04d}.jpg'
-        if os.path.exists(z): continue
-        t = time.time(); set_(f); bpy.context.view_layer.update(); common.render(tmp, w, w*16//9, spp, 0, exposure=ex); cv2.imwrite(z, cv2.imread(tmp), [1, 91]); print(f'BILD {i} {f} {time.time()-t:.0f}s', flush=True)
+        if os.path.exists(z) and not (i in TEIL and voll is None): continue
+        t = time.time(); set_(f); bpy.context.view_layer.update(); r = sc.render; q = TEIL.get(i) if voll is not None else None; r.use_border = bool(q); r.use_crop_to_border = False
+        if q: r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = q
+        common.render(tmp, w, w*16//9, spp, 0, exposure=ex); im = cv2.imread(tmp)
+        if q: h = im.shape[0]; a = np.zeros((h, w), 'f4'); a[int((1-q[3])*h)+(9 if q[3] < 1 else 0):int((1-q[2])*h)-9, int(q[0]*w)+(9 if q[0] else 0):int(q[1]*w)-(9 if q[1] < 1 else 0)] = 1; a = cv2.GaussianBlur(a, (0, 0), 3, borderType=cv2.BORDER_REPLICATE)[..., None]; im = (im*a+voll*(1-a)).round().astype('u1')
+        elif i in TEIL: voll = im.copy()
+        cv2.imwrite(z, im, [1, 91]); print(f'BILD {i} {f} {time.time()-t:.0f}s', flush=True)
     os.path.exists(tmp) and os.remove(tmp)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); w, spp = int(O.get('w', 720)), int(O.get('spp', 16)); nur = [int(q) for q in O['nur'].split(',')] if 'nur' in O else None
