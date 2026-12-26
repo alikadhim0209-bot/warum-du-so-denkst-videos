@@ -185,3 +185,9 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Augen:** nicht halb geschlossen, außer die Figur ist müde. Nie bei einem wichtigen Satz blinzeln.
 - **Anschluss:** Was eine Einstellung vorher am Körper liegt (Hand auf dem Mund), ist auch in der nächsten zu sehen oder liegt außerhalb des Bildes.
 - **Kein Rucken beim Gefühlswechsel:** `web/bewegung.js` ab Commit b69486cc verwenden (Atem mit `atemzug`). Im eigenen Code nie `sin(t * tempo)` mit wechselndem Tempo rechnen, das springt umso stärker, je später im Film. Jeden Gefühlswechsel als Bildfolge ansehen.
+- **Liegende Figuren von oben:** Arme und Beine locker und ungleich, ein Knie angewinkelt, etwas eingesunken, Schatten rundum. Nie wie eine stehende Figur, die umgekippt wurde.
+- **Hände auf Kanten (Mauer, Decke, Tisch):** Finger liegen auf und greifen über die Kante, mit Kontaktschatten. Keine Krallen in der Luft. Wird es nicht sauber, die Hände aus dem Bild lassen.
+- **Schatten auf Haut:** immer dunklerer Hautton, nie grau, blau oder schwarz (auch an Händen und unter dem Haaransatz).
+- **Monster aus einem Guss:** Ohren, Finger, Zähne wachsen weich aus der Haut, keine gezackte Kante, nichts steckt ineinander.
+- **Gegenstände bleiben dieselben:** Ein Kuchen, der ins Gras fällt, muss danach noch als derselbe Kuchen zu erkennen sein.
+- **Anzeigen auf dem Handy** groß genug zum Lesen und logisch richtig (wer anruft: „Anruf …“, nicht „ruft an“).
