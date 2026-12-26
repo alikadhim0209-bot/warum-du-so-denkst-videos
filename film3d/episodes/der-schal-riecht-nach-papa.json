@@ -1,0 +1,883 @@
+{
+ "slug": "der-schal-riecht-nach-papa",
+ "channel": "psyche",
+ "title": "„NICHT waschen! Der riecht nach Papa.“ Dabei steht Papa daneben.",
+ "question": "Warum darf niemand diesen Schal waschen?",
+ "description": "Emil verteidigt einen alten Schal, obwohl sein Vater Jonas vor ihm steht. Dann riecht Jonas selbst daran. (Erfundene Geschichte, der Effekt ist echt: der Proust-Effekt.)",
+ "hashtags": [
+  "#psychologie",
+  "#erinnerungen",
+  "#familie",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "proust effekt",
+  "geruch und erinnerung",
+  "kindheitserinnerungen",
+  "vater und sohn",
+  "familie",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Welcher Geruch bringt dich sofort in deine Kindheit zurück? Schreib ihn mir. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "NICHT waschen!",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Herz & Schooler (2002), American Journal of Psychology 115, 21-32: durch Gerüche ausgelöste Erinnerungen waren gefühlvoller als die durch andere Hinweise ausgelösten. Willander & Larsson (2006), Smell your way back to childhood, Psychonomic Bulletin & Review 13, 240-244: durch Gerüche ausgelöste Erinnerungen sind älter, häufig aus dem ersten Lebensjahrzehnt. Nicht behauptet: dass sie genauer sind; die Lebhaftigkeit ist umstritten. Per Websuche über Zusammenfassungen geprüft, Originaltexte nicht gelesen: https://labs.psych.ucsb.edu/schooler/jonathan/node/1346 , https://pubmed.ncbi.nlm.nih.gov/16892988/ , https://pmc.ncbi.nlm.nih.gov/articles/PMC3990043",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "emil",
+   "text": "[alarmed, pleading] Nicht waschen! Der riecht nach Papa!"
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[amused] Dabei steht Papa direkt vor ihm."
+  },
+  {
+   "id": "l3",
+   "who": "jonas",
+   "text": "[laughs softly] Emil. Ich bin doch da."
+  },
+  {
+   "id": "l4",
+   "who": "emil",
+   "text": "[quiet, serious] Und am Montag?"
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[calm] Jeden Montag muss Jonas weg, arbeiten. Bis Freitag."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "[softly] So lange schläft sein Schal bei Emil."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[curious] Wonach riecht er denn? Jonas legt ihn um. [hushed] Ein Atemzug."
+  },
+  {
+   "id": "l8",
+   "who": "erzaehler",
+   "text": "[whispers, amazed] Und plötzlich ist er wieder sechs."
+  },
+  {
+   "id": "l9",
+   "who": "viktor",
+   "text": "[warm, in a hurry] Bis Freitag, mein Großer."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[hushed] Sein Vater, an der Tür. Auch an einem Montag."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[softly] An diesen Morgen hat Jonas fünfundzwanzig Jahre nicht gedacht."
+  },
+  {
+   "id": "l12",
+   "who": "jonas",
+   "text": "[voice breaking, amazed] Das bin nicht ich. So riecht mein Papa."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[curious] Rasierwasser, in Wolle. Jonas kauft seit Jahren dieselbe Flasche."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[amused] Er dachte, weil sie im Angebot ist."
+  },
+  {
+   "id": "l15",
+   "who": "erzaehler",
+   "text": "[calm] Das ist der Proust-Effekt: Gerüche wecken oft gefühlvollere Erinnerungen als Bilder oder Wörter."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[warm] Häufig stammen sie aus der Kindheit."
+  },
+  {
+   "id": "l17",
+   "who": "jonas",
+   "text": "[shy, tender] Papa? Nur so. Was machst du am Montag?"
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[warm] Am Montag ist Jonas weg. Und es klingelt."
+  },
+  {
+   "id": "l19",
+   "who": "emil",
+   "text": "[sniffs, astonished, delighted] Opa! Du riechst ja nach Papa!"
+  },
+  {
+   "id": "l20",
+   "who": "viktor",
+   "text": "[deadpan, amused] Dann bloß nicht waschen."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "aengstlich",
+     "look": "jonas",
+     "empty": "RL",
+     "staerke": 0.7,
+     "shift": [
+      1.45,
+      -0.35,
+      180
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Emil trägt Papas viel zu großen Schal und will ihn auf keinen Fall hergeben.",
+   "kamera": [
+    [
+     2.1,
+     0.35,
+     1.12
+    ],
+    [
+     1.65,
+     -1.25,
+     1.19
+    ],
+    0.72,
+    4.0
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "jonas",
+     "empty": "RL",
+     "shift": [
+      -0.25,
+      -0.75,
+      90
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "emil",
+     "empty": "RL",
+     "shift": [
+      -2.05,
+      0.4,
+      0
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Beide stehen sich im Wohnzimmer gegenüber: Papa ist gar nicht weg.",
+   "kamera": [
+    [
+     0.45,
+     -4.35,
+     1.35
+    ],
+    [
+     0.45,
+     -1.65,
+     1.02
+    ],
+    2.3,
+    5.6
+   ],
+   "rand": 1.03
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": [
+      0,
+      1,
+      -0.35
+     ],
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas versteht nicht, was der Junge hat."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "jonas",
+     "empty": "RL",
+     "staerke": 0.7,
+     "shift": [
+      1.45,
+      -0.35,
+      180
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Der Satz trifft: Emil denkt schon an Montag.",
+   "kamera": [
+    [
+     2.05,
+     0.2,
+     1.14
+    ],
+    [
+     1.65,
+     -1.25,
+     1.21
+    ],
+    0.52,
+    4.0
+   ]
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "woche"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: Emils Wochenzettel in Kinderschrift: Montag Papa weg, Freitag Papa da!"
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "mantel",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "kissen"
+    }
+   },
+   "sfx": [
+    {
+     "name": "rahmen",
+     "line": "l6",
+     "word": 3,
+     "prompt": "soft wool scarf laid on a pillow",
+     "secs": 0.7
+    }
+   ],
+   "note": "EIGENES BILD: Der blaue Strickschal liegt zusammengelegt auf Emils Kopfkissen."
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": [
+      0.1,
+      1,
+      -0.45
+     ],
+     "empty": "RL",
+     "staerke": 0.5,
+     "beats": [
+      {
+       "line": "l7",
+       "word": 9,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "einatmen_nase",
+     "line": "l7",
+     "word": 9,
+     "prompt": "man slowly breathes in deeply through his nose, close, calm, single breath",
+     "secs": 1.8
+    }
+   ],
+   "note": "Jonas trägt jetzt selbst den Schal. Nach dem Atemzug verändert sich sein Gesicht."
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": [
+      -0.3,
+      1,
+      0.02
+     ],
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Er sieht durch das Zimmer hindurch, weit weg."
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "schal",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "kamera",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "ERINNERUNG aus der Höhe eines Sechsjährigen: Sein Vater vor der Wohnungstür, Schal um, sieht zu ihm hinunter.",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Jonas"
+   ],
+   "grade": [
+    4300,
+    0.35
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "schal",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "offen",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "ERINNERUNG weiter: der Vater im Treppenhaus, bereit zu gehen.",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Jonas"
+   ],
+   "licht": 1,
+   "grade": [
+    4300,
+    0.35
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": [
+      -0.3,
+      1,
+      -0.05
+     ],
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 5,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Jonas, überwältigt und glücklich zugleich."
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": [
+      0,
+      1,
+      -0.35
+     ],
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Er sagt es Emil: Der Geruch gehört seinem Vater."
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "rein",
+   "insert": {
+    "kind": "glas",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "flasche"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: blaue Glasflasche Rasierwasser neben dem Schal."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "preisschild",
+    "variant": "tag",
+    "surface": "holztisch",
+    "data": {
+     "eigen": "angebot"
+    }
+   },
+   "sfx": [],
+   "note": "EIGENES BILD: dieselbe Flasche mit orangem Aufkleber ANGEBOT."
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "tag",
+   "focus": "jonas",
+   "size": "halbtotal",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "schal",
+     "mark": "raum",
+     "pose": "steht",
+     "emotion": "freundlich",
+     "look": "jonas",
+     "empty": "RL",
+     "shift": [
+      -0.25,
+      -0.75,
+      90
+     ]
+    },
+    {
+     "key": "jonas",
+     "outfit": "strasse",
+     "mark": "wand",
+     "pose": "steht",
+     "emotion": "geruehrt",
+     "look": "emil",
+     "empty": "RL",
+     "shift": [
+      -2.05,
+      0.4,
+      0
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Beide zusammen, Emil hat den Schal zurück. Dazu der Effekt.",
+   "kamera": [
+    [
+     0.45,
+     -4.35,
+     1.35
+    ],
+    [
+     0.45,
+     -1.65,
+     1.02
+    ],
+    2.3,
+    5.6
+   ],
+   "rand": 1.03
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "flur",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "schal",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "schmunzelt",
+     "look": "kamera",
+     "empty": "RL"
+    }
+   ],
+   "sfx": [],
+   "note": "Noch einmal kurz das Bild aus der Kindheit.",
+   "door": "offen",
+   "names": [
+    "Viktor",
+    "Jonas"
+   ],
+   "grade": [
+    4300,
+    0.35
+   ]
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "raum",
+     "pose": "telefon_ohr",
+     "emotion": "verlegen",
+     "look": "weg",
+     "empty": "RL",
+     "prop": {
+      "kind": "handy",
+      "hand": "R"
+     }
+    }
+   ],
+   "sfx": [],
+   "note": "Am Abend ruft Jonas seinen Vater an, einfach so."
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "klingel",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeilen": [
+      "Jonas",
+      "Keller",
+      "Berg"
+     ]
+    }
+   },
+   "sfx": [
+    {
+     "name": "tuerklingel",
+     "line": "l18",
+     "word": 6,
+     "prompt": "short apartment doorbell buzz",
+     "secs": 1.2
+    }
+   ],
+   "note": "EIGENES BILD: Klingelbrett, der Knopf bei Jonas ist gedrückt, sein Schild leuchtet."
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "flur",
+   "variant": "tag",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "schal",
+     "mark": "offen",
+     "pose": "steht",
+     "emotion": "misstrauisch",
+     "look": "viktor",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 1,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "kind_schnuppert",
+     "at": 0.1,
+     "prompt": "child sniffs twice quickly through the nose, curious, close",
+     "secs": 0.8
+    }
+   ],
+   "note": "Emil in der offenen Tür, wieder mit Schal, schnuppert und strahlt.",
+   "door": "offen",
+   "names": [
+    "Jonas",
+    "S. Keller"
+   ],
+   "partner": "davor"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20"
+   ],
+   "type": "actor",
+   "pause": 0.7,
+   "set": "flur",
+   "variant": "tag",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "unten",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "schal",
+     "mark": "davor",
+     "pose": "steht",
+     "emotion": "neutral",
+     "look": "kamera",
+     "empty": "RL",
+     "beats": [
+      {
+       "line": "l20",
+       "word": 2,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "sfx": [],
+   "note": "Viktor vor der Tür, dasselbe Bild wie in der Erinnerung. Ganz trocken. Schleife zum Anfang.",
+   "door": "offen",
+   "names": [
+    "Jonas",
+    "S. Keller"
+   ]
+  }
+ ]
+}
