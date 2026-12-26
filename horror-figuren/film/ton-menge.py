@@ -28,6 +28,8 @@ for i in range(9): treffer(fx, .10 + i*.095, norm(rand(kr[int((.6 + i*.41)*SR):i
 pi = lambda n, t0, t1: norm(filt(st(n, t0, t1, .004, .05), 250, 4200)); T0, T1 = pi('schwesternruf_1', .10, .24), pi('schwesternruf_2', .52, .68)
 for t in (1.02, a('S1', -.34), a('S3', -.34)): tr(t, T0, .085, 'Zaehler', pruef=t < 2)
 for t in (a('S2', -.30), a('BLINKT', .06), a('BLINKT', .36)): tr(t, T1, .10, 'Zaehler', pruef=False)
+# ---- Der mittlere Deckel hebt sich einen Finger breit und sinkt zurueck
+leg(fx, 1.80, norm(filt(st('stoff', .5, 1.1, .12, .25), 500, 5200)), .045, .05); leg(fx, 3.28, norm(filt(rand(k('klappe_auf_1')[int(2.75*SR):int(3.05*SR)], .006, .2), 110, 2400)), .06, .05)
 # ---- Finger auf der Brust
 for t in ZT['tipp']: tr(t, norm(filt(st('koerper_faellt_4', 0, .12, .002, .08), 70, 900)), .12, 'tippt sich auf die Brust')
 leg(fx, a('GESTE', .40), norm(filt(st('stoff', .85, 1.35, .08, .2), 300, 5000)), .05, -.1)
