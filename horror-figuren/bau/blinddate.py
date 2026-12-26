@@ -259,7 +259,8 @@ def viktor():
 @bd
 def clara():
     f = Figur(dict(name='Clara', makro=dict(gender=0, age=.50, muscle=.42, weight=.32, height=.56), farben=dict(nagel='#9c2733', nagelrand='#b23a44')))
-    f.striche_gesicht(jung=1).augen().mund(zahn='#faf6ee'); f.haar(dict(pony=33, seite=6, hinten=-30, farbe='#4c2819', wild=.0, dicke=.0, stirn=34)); hochsteck(f, '#5c3020'); ohrstecker(f, '#e8d9a8', .04, .16)
+    f.striche_gesicht(jung=1).augen().mund(zahn='#faf6ee'); z = f.teile['mund'][0]; z.C = np.maximum(z.C, z.C.max(0)*.52)   # Backenzaehne hell genug, sonst wirken sie im breiten Mund wie eine Zahnluecke
+    f.haar(dict(pony=33, seite=6, hinten=-30, farbe='#4c2819', wild=.0, dicke=.0, stirn=34)); hochsteck(f, '#5c3020'); ohrstecker(f, '#e8d9a8', .04, .16)
     kleid_lang(f, '#8e1f2f', -.06); f.kleid('toigo_flats', ['#2a1418']); strumpf(f, '#4b3338', 'UpLeg'); return naht(f)
 @bd
 def marie():
@@ -294,7 +295,7 @@ def g3():
 def g4():
     f = Figur(dict(name='Gast 4', makro=dict(gender=0, age=.49, muscle=.4, weight=.28, height=.46), farben=dict(nagel='#e7a9a4', nagelrand='#f6dcd6')))
     f.striche_gesicht(jung=1).augen().mund(zahn='#faf6ee'); f.haar(dict(pony=33, seite=6, hinten=-30, farbe='#141116', wild=.05, dicke=.03, stirn=34)); hochsteck(f, '#1f1a20', hoch=60, gross=.50, lose=6, seed=8)
-    f.kleid('toigo_wool_pants', ['#4a4358']).kleid('toigo_flats', ['#2a2430']); t = oberteil(f, '#b69bd0', .085, .05, hals=-.02, bis=2.75); bund(f, t, '#a488c2', .04, ohne=ohne_unten(f)); return naht(f)
+    f.kleid('toigo_wool_pants', ['#4a4358']).kleid('toigo_flats', ['#2a2430']); t = oberteil(f, '#b69bd0', .125, .05, hals=-.02, bis=2.75); bund(f, t, '#a488c2', .04, ohne=ohne_unten(f)); return naht(f)
 @bd
 def g5():
     f = Figur(dict(name='Gast 5', makro=dict(gender=1, age=.55, muscle=.38, weight=.14, height=.86), strecken=dict(Neck=1.15), farben=dict(nagel='#efc2ac', nagelrand='#f9e8dc')))

@@ -204,7 +204,7 @@ E(C6, (t, u) => { R.stimmung({ von: [.3, 2.0, .9], auf: [.08, .8, 0], key: 5 });
 E(w0('C6', 4, -.12), (t, u) => { mappeV(t); return nahC(t, u, { nah: .72, y: -.07 }); }, { look: 'nah' });
 E(D('LEER'), (t, u) => nahV(t, u, { nah: .74, rein: .12, y: -.05, fov: 42, licht: { key: 4.2, bar: 4, grund: .8 } }), { look: 'kalt' });
 // 12 sie klappt das Foto auf: zwei Schwestern
-const KP = D('KLAPPT'), aufK = (t) => mix(.42, .985, zw(t, KP + .35, KP + 1.25)), fMitte = v(-.36, 1.06, .045), fQ = basisQ([-.12, 1, 0], [1, .12, 0]);
+const KP = D('KLAPPT'), aufK = (t) => mix(.42, .985, zw(t, KP + .35, KP + 1.25)), fMitte = v(-.36, 1.025, .045), fQ = basisQ([-.12, 1, 0], [1, .12, 0]);
 const klappt = (t, u, nah) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [-.4, 1.1, 0], key: 5.5 }); const h1 = (x) => ({ p: fMitte.clone().add(v(0, -.047, .004).applyQuaternion(fQ)), q: fQ }), a = aufK(t), wi = -PI * .985 * (1 - a), hx = .041 + .082 * cos(wi), hz = -.082 * sin(-wi) * 1, lok2 = v(.041 + (.082 - .013) * cos(wi), -.025, (.082 - .013) * sin(wi)), x2 = v(cos(wi), 0, sin(wi)), n2 = v(-sin(wi), 0, cos(wi)), h2 = (x) => ({ p: fMitte.clone().add(lok2.clone().addScaledVector(n2, -.010).applyQuaternion(fQ)), q: fQ.clone().multiply(basisQ(x2.clone().negate(), n2)) });
   clara(t, { R: [[0, halte(h1, null, 22)]], L: [[0, halte(h2, null, 0)]] }); const l = ausHand(kl, 'Right', 22); rein(FO, R); FO.position.copy(l.p).add(v(0, .061 - .014, -.0006).applyQuaternion(l.q)); FO.quaternion.copy(l.q).multiply(new Q().setFromAxisAngle(v(1, 0, 0), PI / 2)); FO.auf(a); hell(kl); sanft(kl, 1); gaeste(t); legen(MA, ...MV1); MA.auf(1); };
 E(KP, (t, u) => { klappt(t, u); return cam(t, V([.12, 1.13, .00], [.05, 1.12, -.005], weich(u)), [-.40, 1.095, -.005], 42); }, { look: 'ding' });
