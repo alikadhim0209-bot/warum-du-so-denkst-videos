@@ -175,13 +175,13 @@
      "key": "viktor",
      "outfit": "drinnen",
      "mark": "offen",
-     "pose": "steht_arme_verschraenkt",
+     "pose": "steht",
      "emotion": "wuetend",
      "look": "lena",
      "empty": "RL"
     }
    ],
-   "note": "Viktor in seiner Wohnungstür, Arme verschränkt, starrt wütend. Dasselbe Bild wie ganz am Schluss.",
+   "note": "Viktor in seiner Wohnungstür, starrt wütend. Dasselbe Bild wie ganz am Schluss.",
    "partner": "davor"
   },
   {
@@ -198,7 +198,8 @@
     "variant": "tag",
     "surface": "holztisch",
     "data": {
-     "eigen": "ei_tasse"
+     "eigen": "ei_tasse",
+     "hoch": 0.08
     }
    },
    "note": "Ein einzelnes Ei in einer blauen Tasse. Mehr nicht."
@@ -225,6 +226,7 @@
     "variant": "tag",
     "surface": "wand",
     "data": {
+     "hoch": 0.07,
      "eigen": "tuerzettel",
      "text": "RUHE!\nSie duschen\nzu laut!"
     }
@@ -256,7 +258,7 @@
      "key": "viktor",
      "outfit": "drinnen",
      "mark": "offen",
-     "pose": "steht_arme_verschraenkt",
+     "pose": "steht",
      "emotion": "wuetend",
      "look": "lena",
      "empty": "RL",
@@ -300,26 +302,31 @@
      "pose": "steht",
      "emotion": "freundlich",
      "look": [
-      -0.3,
+      0,
       1.0,
-      1.5
+      -0.04
      ],
-     "empty": "RL"
+     "empty": "RL",
+     "shift": [
+      0,
+      0.16,
+      0
+     ]
     }
    ],
    "note": "Lena steht mit leeren Händen vor Viktors geschlossener Tür. Kein Geschenk, keine Blumen.",
    "kamera": [
     [
-     1.15,
-     -1.05,
+     1.75,
+     -0.42,
      1.5
     ],
     [
-     -0.18,
-     0.35,
-     1.12
+     -0.36,
+     0.3,
+     1.1
     ],
-    2.1,
+    2.15,
     5.6
    ]
   },
@@ -345,14 +352,16 @@
     "variant": "tag",
     "surface": "wand",
     "data": {
+     "eigen": "klingel_ohne_hand",
      "zeilen": [
-      "Viktor"
+      "Viktor",
+      "Lena",
+      "Aydin"
      ],
-     "finger": "erwachsen",
-     "wer": "lena"
+     "fokus": 0
     }
    },
-   "note": "Finger auf dem Klingelknopf neben dem Schild Viktor."
+   "note": "Klingelbrett: Der Knopf bei Viktor ist gedrückt, sein Schild leuchtet."
   },
   {
    "id": "s7",
@@ -429,6 +438,20 @@
     }
    ],
    "note": "Lena fragt völlig entspannt und freundlich.",
+   "kamera": [
+    [
+     0.075,
+     1.441,
+     1.532
+    ],
+    [
+     -0.285,
+     0.115,
+     1.463
+    ],
+    0.7,
+    4.0
+   ],
    "partner": "offen"
   },
   {
@@ -443,12 +466,14 @@
    "insert": {
     "kind": "tasse",
     "variant": "tag",
-    "surface": "hand",
+    "surface": "holztisch",
     "data": {
-     "eigen": "ei_hand"
+     "eigen": "ei_tasse_zettel",
+     "hoch": 0.15
     }
    },
-   "note": "Viktors Hand hält die blaue Tasse mit dem Ei hin."
+   "note": "Ein Ei in Viktors blauer Tasse, davor ein kleiner Zettel: Genau EINS! V.",
+   "text_y": 1440
   },
   {
    "id": "s10",
@@ -472,6 +497,7 @@
     "variant": "tag",
     "surface": "wand",
     "data": {
+     "hoch": 0.07,
      "eigen": "tuerzettel",
      "text": "BITTE\nleiser\nduschen."
     }
@@ -504,12 +530,26 @@
      "outfit": "buero",
      "mark": "davor",
      "pose": "steht",
-     "emotion": "strahlt",
+     "emotion": "freundlich",
      "look": "viktor",
      "empty": "RL"
     }
    ],
    "note": "Eine Woche später, andere Kleidung: Lena steht wieder da.",
+   "kamera": [
+    [
+     0.075,
+     1.441,
+     1.532
+    ],
+    [
+     -0.285,
+     0.115,
+     1.463
+    ],
+    0.7,
+    4.0
+   ],
    "partner": "offen"
   },
   {
@@ -528,7 +568,7 @@
     "Lena"
    ],
    "focus": "viktor",
-   "size": "nah",
+   "size": "gross",
    "angle": "front",
    "height": "augen",
    "move": "ruhig",
@@ -577,7 +617,8 @@
     "surface": "holztisch",
     "data": {
      "eigen": "schraubenzieher",
-     "text": "Sicher ist\nsicher.  V."
+     "text": "Sicher ist sicher. V.",
+     "hoch": 0.07
     }
    },
    "note": "Zwei Schraubenzieher auf der Fußmatte, dazu ein Zettel: Sicher ist sicher. V."
@@ -614,6 +655,20 @@
     }
    ],
    "note": "Dritte Woche, Lena im Mantel vor Viktors Tür.",
+   "kamera": [
+    [
+     0.093,
+     1.436,
+     1.532
+    ],
+    [
+     -0.267,
+     0.11,
+     1.463
+    ],
+    0.7,
+    4.0
+   ],
    "partner": "offen"
   },
   {
@@ -649,7 +704,8 @@
       {
        "line": "l15",
        "word": 5,
-       "emotion": "geruehrt"
+       "emotion": "freundlich",
+       "staerke": 0.6
       }
      ]
     }
@@ -671,6 +727,7 @@
     "variant": "tag",
     "surface": "wand",
     "data": {
+     "hoch": 0.07,
      "eigen": "rezept",
      "text": "Mutters Apfelkuchen\n4 Äpfel, 3 Eier\nKlingeln Sie ruhig!\nV."
     }
@@ -702,7 +759,8 @@
      "eigen": "kuehlschrank"
     }
    },
-   "note": "Kühlschrank von innen: Eierkartons, Schalen voller Eier, überall Eier."
+   "note": "Kühlschrank von innen: Eierkartons, Schalen voller Eier, überall Eier.",
+   "text_y": 1490
   },
   {
    "id": "s18",
@@ -722,14 +780,14 @@
    "actors": [
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "kueche",
      "pose": "steht",
      "emotion": "misstrauisch",
      "look": [
-      1.7,
-      0.9,
-      1.0
+      0.5,
+      1.0,
+      -0.12
      ],
      "empty": "RL",
      "beats": [
@@ -742,6 +800,20 @@
     }
    ],
    "partner": "raum",
+   "kamera": [
+    [
+     1.795,
+     1.175,
+     1.624
+    ],
+    [
+     1.765,
+     2.55,
+     1.555
+    ],
+    0.7,
+    4.0
+   ],
    "note": "Karim steht in Lenas Küche und versteht nichts."
   },
   {
@@ -769,6 +841,9 @@
      "look": "kamera",
      "empty": "RL"
     }
+   ],
+   "ohne": [
+    "tisch_glas"
    ],
    "note": "Lena am Küchentisch, ertappt und vergnügt."
   },
@@ -800,7 +875,7 @@
     },
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "buero",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
@@ -855,14 +930,16 @@
     "variant": "tag",
     "surface": "wand",
     "data": {
+     "eigen": "klingel_ohne_hand",
      "zeilen": [
-      "Lena"
+      "Viktor",
+      "Lena",
+      "Aydin"
      ],
-     "finger": "erwachsen",
-     "wer": "viktor"
+     "fokus": 1
     }
    },
-   "note": "Finger auf dem Klingelknopf neben dem Schild Lena. Diesmal ein Männerärmel."
+   "note": "Dasselbe Klingelbrett: Diesmal leuchtet Lena."
   },
   {
    "id": "s22",
@@ -942,7 +1019,7 @@
      "key": "viktor",
      "outfit": "drinnen",
      "mark": "offen",
-     "pose": "steht_arme_verschraenkt",
+     "pose": "steht",
      "emotion": "wuetend",
      "look": "lena",
      "empty": "RL",
