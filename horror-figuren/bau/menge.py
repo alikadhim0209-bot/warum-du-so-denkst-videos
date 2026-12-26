@@ -7,7 +7,7 @@ from alle import kapuze
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/me-')
 HAUT = '#7d4e34'
 koepfe.KOEPFE['menge.du'] = koepfe.k(dict(kopf=[('lang', .42), ('eckig', .30)], kiefer=[('breit', .70), ('kurz', .15)], augen=[('gross', .62), ('mandel', .60)], nase=[('breit', .62), ('gerade', .25)], mund=[('voll', .85), ('herz', .3)], ohr=[('klein', .35), ('anliegend', .35)], stirn=[('hoch', .10)], wange=[('hoch', .45)], koerper=[('langbeinig', .8), ('schmal', .55)]),
-    dict(jung=1, lidform='mandel', form='gerade', brauen=.050, braue='#120c0b', nase='breit', wimpern=0, unter=0, ecken=0, kinn=0, ringe=0, falten=0), dict(haut=HAUT, lippe='#6e3a35', wange='#8c5338', ringstark=0, nagel='#b98a72'), augen=dict(rp=.15, ri=.42, iris='#2f1a0e'))
+    dict(jung=1, lidform='mandel', form='gerade', brauen=0, braue='#120c0b', nase='breit', wimpern=0, unter=0, ecken=0, kinn=0, ringe=0, falten=0), dict(haut=HAUT, lippe='#6e3a35', wange='#8c5338', ringstark=0, nagel='#b98a72'), augen=dict(rp=.15, ri=.42, iris='#2f1a0e'))
 
 def netzrohr(P, r, n=10, zu=True):
     """Rohr durch Punkte P, Radius r (Zahl oder Liste)"""
@@ -98,8 +98,22 @@ def weste(f):
     h = f.g('Hips')[1]; o = f.g('Neck')[1]; mz = f.g('Spine1')[2]
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', ab=.55) & (V[:, 1] > h - .35) & (V[:, 1] < o - .02) & (abs(V[:, 0]) < 1.95) & ~((V[:, 2] > mz) & (abs(V[:, 0]) < .62*np.clip((V[:, 1] - (o - 1.5))/1.4, 0, 1))), lambda P: .32 + .10*np.clip((h + .9 - P[:, 1])/1., 0, 1) + .12*np.clip((abs(P[:, 0]) - 1.2)/.4, 0, 1)*(P[:, 1] > h + 2.8), '#ff5a12', glatt=5, falten=.02, weg=False); L = f.teile['kleidung']; L[-1] = t = fein(L[-1]); saumzug(t, h, mz); b = f.V[:, 1].min(); print('Weste Netz', len(L) - 1, 'Hueft', h, 'Hals', o, 'mz', mz); return f
 
+def brauen(f, farbe='#130c0a'):
+    """Brauen aus einzelnen Haaren: innen aufrecht, aussen liegend, beide Seiten verschieden; darunter ein weicher Schatten"""
+    S = f.st; z = np.random.default_rng(12)
+    for sg, dy, br in ((1, .008, .072), (-1, -.004, .066)):
+        K = np.array([(.095, 7.535), (.20, 7.562), (.33, 7.580), (.43, 7.560), (.515, 7.520)]); K[:, 1] += dy; bx = lambda t: np.array([np.interp(t, np.linspace(0, 1, 5), K[:, i]) for i in (0, 1)])
+        S.strich([(sg*x, y) for x, y in K[:4]], .040, '#51301f', 18, 'mitte', heben=.004)
+        for i in range(84):
+            t = z.uniform(0, 1); w = br*np.interp(t, [0, .12, .6, 1], [.62, 1, .85, .25]); p = bx(t) + [0, z.uniform(-.5, .42)*w]; a = np.radians(np.interp(t, [0, .15, .45, .8, 1], [78, 58, 30, 4, -22]) + z.uniform(-13, 13)); l = z.uniform(.050, .082)*np.interp(t, [0, .2, 1], [.75, 1, .85]); d = np.array([np.cos(a), np.sin(a)]); q = np.array([np.cos(a - .5), np.sin(a - .5)]); P = [p, p + d*l*.5, p + d*l*.5 + q*l*.5]
+            S.strich([(sg*x, y) for x, y in P], z.uniform(.009, .014), farbe if z.uniform() < .75 else '#3a241a', 5, 'ende', heben=.013)
+    # untere Lidkante, Wimpern
+    S.strich([(.205, 7.224), (.30, 7.203), (.40, 7.212), (.475, 7.25)], .010, '#2a1812', 18, 'mitte', True)
+    S.strich([(.47, 7.332), (.505, 7.338), (.535, 7.350)], .012, '#0b090c', 5, 'ende', True)
+    return f
+
 def du():
     f = Figur(dict(id='menge.du', name='Du (Menge null)', kopf=1.0, makro=dict(gender=1, age=.42, muscle=.44, weight=.40, height=.58, african=.9), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#f5f1ea').mund(zahn='#f6f2e8'); zoepfchen(f); headset(f)
+    brauen(f.striche_gesicht()).augen(weiss='#f5f1ea').mund(zahn='#f6f2e8'); zoepfchen(f); headset(f)
     f.kleid('toigo_wool_pants', ['#23252b']).kleid('shoes01', ['#2e2b2b', '#c9c4b8']).kleid('toigo_fisherman_sweater', ['#4a4e58'], lift=.10, falten=.05); weste(f); kapuze(f, '#434751', '#2b2e35', unten=True); f.fertig(AUS + 'du.glb')
 if __name__ == '__main__': du()
