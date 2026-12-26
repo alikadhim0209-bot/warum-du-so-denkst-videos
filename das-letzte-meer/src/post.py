@@ -3,7 +3,17 @@ import OpenEXR
 def sm(x,a,b): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def srgb(x): x=np.clip(x,0,None); return np.where(x<=0.0031308,x*12.92,1.055*np.power(np.maximum(x,1e-8),1/2.4)-0.055)
 def lin(x): return np.where(x<=0.04045,x/12.92,np.power((np.maximum(x,0)+0.055)/1.055,2.4))
-def read_exr(p):
+def flicken(p,*K):
+    """nachgerenderten Ausschnitt (Gesicht, Narben, Maul) einsetzen, falls es ihn gibt"""
+    d,b=os.path.split(p); m=f"{d}/{os.environ.get('FLICKEN','m')}/{b}"; j=m[:-4]+'.json'
+    if os.path.basename(d) in('m','mt') or not os.path.exists(j) or not os.path.exists(m): return K
+    import json; J=json.load(open(j))
+    if J.get('leer'): return K
+    H,W=K[1].shape; e=3; r=slice(J['y0']+e*(J['y0']>0),J['y1']-e*(J['y1']<H)),slice(J['x0']+e*(J['x0']>0),J['x1']-e*(J['x1']<W)); N=_lesen(m)   # Randpixel weglassen: sie sind nur halb gerechnet
+    for a,n in zip(K,N): a[r]=n[r]
+    return K
+def read_exr(p): return flicken(p,*_lesen(p))
+def _lesen(p):
     with OpenEXR.File(p,separate_channels=True) as f:
         ch=f.parts[0].channels; g=lambda k:[np.asarray(ch[n].pixels,np.float32) for n in ch if n.endswith(k)][0]; nm=list(ch)
         def pick(pass_,c): return np.asarray(ch[[n for n in nm if pass_ in n and n.endswith('.'+c)][0]].pixels,np.float32)

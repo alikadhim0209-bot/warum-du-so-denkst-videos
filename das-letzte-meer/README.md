@@ -37,6 +37,19 @@ Fünfte Runde (alte runde Form, etwas größer; Klingen = Mond, Kern = Sonne, Fa
 - `auswahl5/1_waffe_mond_und_sonne.jpg` – A „Mond + Sonne“, B „Zwei Monde“ (`waffen4.py`, `waffe_held.py`)
 - `auswahl5/2_so_kaempft_man.jpg` – Kampfprinzip in sechs Bildern (`t_kampf.py`, `tafel2.py kampf`)
 
+## Runde 6: Narben und dunkle Augen
+
+Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwarz.
+
+- `auswahl6/1_…` und `2_…` – 20 Gesichtsnarben, `3_…` und `4_…` – 20 Körpernarben
+- Gemalt in `narben2.py` (fünf Arten: tief, scharf, Tusche, Sonne, Mond), auf den Helden gelegt mit `narben_an.py`, Bilder mit `t_narben.py`, Tafeln mit `tafel_narben.py`
+
+## Lebendiges Gesicht
+
+- `lippen.py` – misst an der fertigen Stimme, wann welcher Laut gesprochen wird → `lippen.json`
+- `mimik.py` – Mundformen je Laut, Blinzeln, Blicksprünge, Brauen
+- `gesicht_nach.py` – rendert nur den Ausschnitt um das Gesicht (oder das Maul des Monsters) neu, `post.py` setzt ihn ein
+
 ## Kampf „Mond und Sonne“
 
 `kampf-mond-und-sonne.mp4` – Held gegen das Ungeheuer, 28,5 Sekunden, 9:16, 30 Bilder pro Sekunde. Mond-Angriffe: dunkel mit Silberrand. Sonnen-Angriffe: Gelb bis Rot.

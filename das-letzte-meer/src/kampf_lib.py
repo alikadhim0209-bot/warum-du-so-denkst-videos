@@ -42,6 +42,7 @@ class Held:
         for o in list(bpy.data.objects):
             if o.type in ('LIGHT','CAMERA'): bpy.data.objects.remove(o)
         s.h=Hero(); s.p=s.h.p; s.D=wh.MondSonne(s.h); s.seilx=None; s.kern_=V(0,0,0)
+        import narben_an as NA; w=f'{WD}/narben_wahl.json'; s.wahl=json.load(open(w)) if os.path.exists(w) else dict(g=0,k=0); NA.gesicht(s.wahl['g']); NA.koerper(s.wahl['k'])   # dunkle Augen und gewaehlte Narben
     def rig_M(s,a,rel=False):
         c=T_(0,0,1.0); R=Matrix.Rotation(math.radians(a['yaw']),4,'Z')@Matrix.Rotation(math.radians(a['roll']),4,'Y')@Matrix.Rotation(math.radians(a['flip']),4,'X'); M=c@R@c.inverted(); return (Matrix.Identity(4) if rel else T_(*a['pos']))@M
     def klinge(s,a,q,rel=False): return s.rig_M(a,rel)@wh.weapon_matrix(V(*a[q+'o']),V(*a[q+'a']).normalized(),V(*a[q+'n']),0.0)
@@ -60,7 +61,7 @@ class Held:
         u=a['kx']; r_,l_=s.fokus(M['r'],'r'),s.fokus(M['l'],'l'); K=r_.lerp(l_,u)+V(0,0,a['kz']); K=K.lerp(V(*a['kw']),a['frei']); s.kern_=K; Q=M['r'].to_3x3().normalized() if u<.5 else M['l'].to_3x3().normalized() if u>.5 else h.rig.matrix_world.to_3x3().normalized(); Q=Q@Matrix.Rotation(a['auf'],3,'Y'); D.kern(K,a['kk'],Q); bpy.context.view_layer.update(); D.glutlicht()
         s.enden=[M[q]@D.oese for q in 'rl']; s.M=M
     def gesicht(s,a,t,wind=.6,zug=.25):
-        s.h.expr(eye_left_closure=a['zu'],eye_right_closure=a['zu'],eyebrows_left_down=a['braue'],eyebrows_right_down=a['braue'],eye_left_slit=a['schlitz'],eye_right_slit=a['schlitz']); s.h.look(0,0,a['glow']); s.h.wind_hair(t,wind,zug)
+        s.h.expr(eye_left_closure=a['zu'],eye_right_closure=a['zu'],eyebrows_left_down=a['braue'],eyebrows_right_down=a['braue'],eye_left_slit=a['schlitz'],eye_right_slit=a['schlitz']); s.h.look(0,0,a['glow']*.10); s.h.wind_hair(t,wind,zug)
     def seil_schritt(s,n=26,erst=False,straff=False,boden=.02):
         a,b=[np.array(e) for e in s.enden]; D=s.D
         if straff: x=a*(1-np.linspace(0,1,D.N)[:,None])+b*np.linspace(0,1,D.N)[:,None]; s.seilx=x; return x
