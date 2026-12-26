@@ -80,6 +80,9 @@ def stoffz(f, feld, d, farbe, polster=None, ton=None, n=2, gl=6, kante=1., dick=
     P = P + normalen(P, t)*(d(P)[:, None] if callable(d) else d); P = glatt(P, t, gl)
     for _ in range(n): P, t, W, g = teile2(P, t, W, g)
     g = glatt(g, t, 5); P, t, W = schnitt(P, t, g[:, 0], W)
+    # kleine lose Inseln am Rand weglassen
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
+    _, wo = connected_components(coo_matrix((np.ones(len(t)*2), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(len(P), len(P))), directed=False); za = np.bincount(wo[t[:, 0]], minlength=wo.max() + 1); t = t[za[wo[t[:, 0]]] > .08*za.max()]; u, inv = np.unique(t, return_inverse=True); t = inv.reshape(-1, 3); P = P[u]; W = W[u]
     E, c = np.unique(np.sort(np.vstack([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1), axis=0, return_counts=True); R = E[c == 1]
     for _ in range(glsaum):
         A = np.zeros_like(P); z = np.zeros(len(P)); np.add.at(A, R[:, 0], P[R[:, 1]]); np.add.at(A, R[:, 1], P[R[:, 0]]); np.add.at(z, R.ravel(), 1); m = z == 2; P[m] = .5*P[m] + .5*A[m]/2
@@ -296,7 +299,8 @@ def kommissarin():
         R_.append(blatt([[(auf(hy + .95) + .0, hy + .95), (.31, ny - 1.4), (.45, ny - .6), (.60, ny - .10)], [(auf(hy + .95) + .03, hy + .95), (.62, ny - 1.35), (.86, ny - .80), (.80, ny - .22)]], '#33415b', [j_], .035, s_=s_))
         H_.append(blatt([[(.045, ny - .56), (.20, ny - .34), (.36, ny - .10), (.46, ny + .10)], [(.24, ny - .84), (.44, ny - .66), (.62, ny - .34), (.66, ny + .02)]], '#efe8d8', [j_, b_], .075, s_=s_, rand=.86))
     V, T, C = viele(R_ + H_); f.dazu('revers', Teil(V, T, C, np.tile(f.nur('Spine2'), (len(V), 1)), kante=.8))
-    kragenring(f, '#efe8d8', h=.30, auf=34, r0=.60, r1=.70)
+    # Kragen etwas breiter umgeschlagen: deckt den Halssaum der Jacke ab
+    kragenring(f, '#efe8d8', h=.30, auf=34, r0=.60, r1=.76); q = f.teile['kragen'][-1] if isinstance(f.teile['kragen'], list) else f.teile['kragen']; q.V[3::4] = (q.V[3::4] - f.g('Neck'))*[1.14, 1, 1.08] + f.g('Neck') - [0, .10, 0]
     # Dienstmarke am Guertel/Kette: Stern mit Feld fuer die Schrift (Text kommt im Film)
     yb = ny - 1.86; KP_ = [aussen(f, x, y, 1, .03, alles) for x, y in ((-.47, ny - .30), (-.40, ny - .6), (-.27, ny - 1.05), (-.10, ny - 1.5), (0, yb + .22), (.10, ny - 1.5), (.27, ny - 1.05), (.40, ny - .6), (.47, ny - .30))]
     f.an('Spine2', viele([kugel(p, .017, '#d8d2c0', 4) for p in kurve(np.array(KP_), 110)]), name='kette', kante=.2); zb = max(aussen(f, x, yb, 1, .03, alles)[2] for x in (-.2, 0, .2)); R = rotx(90)
