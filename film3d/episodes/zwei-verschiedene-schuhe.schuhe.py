@@ -120,7 +120,7 @@ def beinlicht(ziel, von, kraft=9, gr=.9, farbe=(1, .95, .88)): import common; o 
 SITZ = {}
 def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .105), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
 def b_s22():
-    q = szene('buero', [('lena', 'buero', (-2.25, -1.90, 0, 42, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.70, -1.90, 0, -42, 'stand'), 'steht', {})], ((-1.965, -3.65, 1.10), (-1.965, -1.98, .08), 1.50, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
+    q = szene('buero', [('lena', 'buero', (-2.25, -1.90, 0, 42, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.70, -1.90, 0, -42, 'stand'), 'steht', {})], ((-1.945, -3.65, 1.10), (-1.945, -1.98, .06), 1.62, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
 def b_s4():
     """under the second desk: the brown shoe slides behind the black one"""
     q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.755, 4.66, .080), .65, 5.6), exp=.6); import motion
