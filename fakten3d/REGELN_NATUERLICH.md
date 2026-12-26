@@ -36,6 +36,7 @@ Gilt für jedes neue Video und geht jeder älteren Anleitung vor. Diese Fassung 
 
 ## E. Tempo und Welt
 15. **Alle 3 Sekunden passiert etwas Neues:** andere Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch.
+    **Kein schwarzes Schlussbild:** Das Video endet direkt nach dem letzten starken Moment, etwa dem Schreckmoment oder der Auflösung. Die Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild.
 16. **Die Welt ist sehr detailreich und sehr schön:** Hintergrund, Umgebung, Gebäude, Autos und andere Fahrzeuge, passend zum Stil des Kanals. Keine leeren Räume, keine glatten Klötze: echte Materialien mit Gebrauchsspuren, Kleinkram, der zum Ort passt, Tiefe aus Vorder-, Mittel- und Hintergrund, stimmungsvolles Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Fahrzeuge haben Innenraum, Scheiben mit Spiegelung, Lichter, Kennzeichen, drehende Räder, die lenken und auf der Straße stehen, und federn beim Bremsen. Figuren bleiben gut zu erkennen. Gute Orte und Fahrzeuge speichern und wiederverwenden.
 
 ## F. Sounds und Stimme (das Wichtigste für hohe Qualität)
