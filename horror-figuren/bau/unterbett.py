@@ -6,17 +6,17 @@ import koepfe
 from alle import kragenring
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/ub-')
 koepfe.KOEPFE['ub.nele'] = koepfe.k(dict(kopf=[('breit', .45), ('oval', .5)], kiefer=[('weich', .7)], augen=[('gross', .42), ('weit', .45)], nase=[('stups', .35), ('breit', .2)], mund=('voll', .55), ohr=('gross', .25), wange=[('hoch', .5), ('pausbacken', .15)], koerper='birne'),
-    dict(jung=1, lidform='mandel', form='gerade', brauen=.036, braue='#5a3d20', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#efc6a6', lippe='#c0685f', wange='#e8a88c'), augen=dict(rp=.14, ri=.40, iris='#5c7862'))
+    dict(jung=1, lidform='mandel', form='gerade', brauen=.036, braue='#5a3d20', nase='fluegel', wimpern=0, lid=.009, unter=0, ecken=0, kinn=0), dict(haut='#efc6a6', lippe='#b3625a', wange='#e8a88c'), augen=dict(rp=.14, ri=.40, iris='#5c7862'))
 koepfe.KOEPFE['ub.mann'] = koepfe.k(dict(koerper='schmal'))
 
-def locken(f, farbe='#8a6434', n=900, seed=3):
+def locken(f, farbe='#8a6434', n=1250, seed=3):
     K = f.kf; rng = np.random.default_rng(seed); W1 = f.nur('Head'); S = K.skal; c0 = hexc(farbe); V = []; T = []; C = []; o = 0; k = 0
-    def ansatz(a): d = abs((np.degrees(a) + 180) % 360 - 180); return np.interp(d, [0, 35, 58, 78, 100, 125, 180], [40, 38, 20, 6, -8, -30, -40])
+    def ansatz(a): d = abs((np.degrees(a) + 180) % 360 - 180); return np.interp(d, [0, 35, 58, 78, 100, 125, 180], [29, 26, 11, 2, -10, -32, -42])
     for i in range(n):
         y = 1 - (i + .5)/n*1.62; a = i*2.399963 % (2*np.pi); e = np.arcsin(np.clip(y, -1, 1))
         if np.degrees(e) < ansatz(a) + 2: continue
         N = K.richt(a, e); p = K.p(a, e, .0); ab = np.array([0, -1., 0]); ax = N*.75 + ab*(.45 + .3*(y < .3)) + rng.normal(0, .30, 3); ax /= np.linalg.norm(ax)
-        u = np.cross(ax, [.3, .2, .9]); u /= np.linalg.norm(u); v = np.cross(ax, u); R = rng.uniform(.060, .095)*S; r = rng.uniform(.024, .036)*S; tu = rng.uniform(1.6, 2.6); L = rng.uniform(.26, .42)*S; ph = rng.uniform(0, 6.28); s = 1 if i % 2 else -1; m = 22; q = 5
+        u = np.cross(ax, [.3, .2, .9]); u /= np.linalg.norm(u); v = np.cross(ax, u); R = rng.uniform(.052, .088)*S; r = rng.uniform(.019, .029)*S; tu = rng.uniform(1.6, 2.6); L = rng.uniform(.26, .42)*S; ph = rng.uniform(0, 6.28); s = 1 if i % 2 else -1; m = 22; q = 5
         t = np.linspace(0, 1, m); w = ph + s*t*tu*2*np.pi; Rr = R*np.interp(t, [0, .2, .8, 1], [.55, 1, 1, .55]); P = p + N*.03 + np.outer(t*L, ax) + (Rr*np.cos(w))[:, None]*u + (Rr*np.sin(w))[:, None]*v
         tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); A = np.cross(tg, ax); A /= np.linalg.norm(A, axis=1, keepdims=True); B = np.cross(tg, A); rr = r*np.sqrt(np.clip(np.minimum((t + .05)*6, (1.02 - t)*4), .03, 1)); g = rng.uniform(.78, 1.18)
         for j in range(q): z = 2*np.pi*j/q; V.append(P + (rr*np.cos(z))[:, None]*A*1.35 + (rr*np.sin(z))[:, None]*B); C.append(np.outer(np.interp(t, [0, .5, 1], [.62, 1, 1.05])*g, c0))
@@ -42,10 +42,15 @@ def revers(f, farbe, paspel):
         if sg < 0: T = [t[::-1] for t in T]
         f.dazu('kleidung', Teil(np.array(P), T, np.array(C), np.tile(w, (len(P), 1)), kante=1.))
 
+def lider(f, d=.026):
+    """Lidstrich mit Wimpern direkt an der Oberlidkante (die Augen sind groesser als im Grundgesicht)."""
+    S = f.st; S.strich([(.155, 7.238 - d*.4), (.21, 7.318 - d), (.31, 7.362 - d), (.40, 7.352 - d), (.47, 7.312 - d*.8), (.535, 7.285 - d*.6)], .020, '#0b090c', 30, 'anfang', True, heben=.010)
+    for x, y, dx, dy in [(.42, 7.342, .045, .050), (.47, 7.308, .060, .040), (.51, 7.288, .060, .022)]: S.strich([(x, y - d*.8), (x + dx*.6, y - d*.8 + dy*.4), (x + dx, y - d*.8 + dy)], .013, '#0b090c', 6, 'ende', True)
+
 def nele():
     f = Figur(dict(id='ub.nele', name='Nele (unter dem Bett)', kopf=1.05, makro=dict(gender=0, age=.52, muscle=.5, weight=.55, height=.3), farben=dict(ringstark=.05)))
-    sommersprossen(f); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
-    f.haar(dict(pony=36, seite=8, hinten=-34, lang=0, dicke=.05, farbe='#6e4d28', breite=24, wild=.2, reihen=1, stirn=42)); locken(f)
+    sommersprossen(f); lider(f); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
+    f.haar(dict(pony=31, seite=6, hinten=-36, lang=0, dicke=.05, farbe='#6e4d28', breite=24, wild=.2, reihen=1, stirn=36)); locken(f)
     f.kleid('toigo_wool_pants', ['#5d7391'], mu={0: ['streifen', '#c9d3dd', 1.5]}).kleid('toigo_fisherman_sweater', ['#5d7391'], lift=.10, falten=.05, mu={0: ['streifen', '#c9d3dd', 1.5]}); revers(f, '#5d7391', '#dfe5ea'); f.fertig(AUS + 'nele.glb')
 
 def teile2(V, T, *A):
@@ -60,7 +65,7 @@ def hand(nm, id_, makro_, haut, roetung, links=False, nagel=None, form_=None, li
     sp = dict(id=id_, makro=makro_, form=form_ or {}, farben=dict(haut=haut)); f = Figur(sp); n = f.names; ib = [i for i, x in enumerate(n) if x.startswith('mixamorig:RightHand') or x == 'mixamorig:RightForeArm']; J = f.J
     h, fa = J['mixamorig:RightHand'][0], J['mixamorig:RightForeArm'][0]; mk = J['mixamorig:RightHandMiddle1'][0]; zi, kl = J['mixamorig:RightHandIndex1'][0], J['mixamorig:RightHandPinky1'][0]
     Z = mk - h; Z /= np.linalg.norm(Z); X = zi - kl; X -= Z*(X @ Z); X /= np.linalg.norm(X); Y = np.cross(Z, X); R = np.stack([X, Y, Z]); mv = lambda P: ((P - h) @ R.T)*.1*(np.array([-1, 1, 1]) if links else 1)
-    T = koerper(); W = f.W0[:, ib]; u = ((f.V - fa) @ (h - fa))/((h - fa) @ (h - fa)); ok = (W.sum(1) > .93) & (u > .30); T = T[ok[T].all(1)]
+    T = koerper(); W = f.W0[:, ib]; u = ((f.V - fa) @ (h - fa))/((h - fa) @ (h - fa)); ok = (W.sum(1) > .93) & (u > .68); T = T[ok[T].all(1)]
     I, inv = np.unique(T, return_inverse=True); T = inv.reshape(-1, 3); V = f.V[I]; W = W[I]; W = W/W.sum(1, keepdims=True); C = f.hautfarbe[I]
     # Roetung an Knoecheln, Fingerspitzen; Nagelplatten auf dem unterteilten Netz
     for _ in range(2): V, T, W, C = teile2(V, T, W, C)
@@ -89,7 +94,6 @@ def hand(nm, id_, makro_, haut, roetung, links=False, nagel=None, form_=None, li
             for q in (-.028, .0, .026): strich([c0 + S*b*x + d*(q + .012*(1 - x*x)*np.sign(q or 1)) + Y*.10*(1 - .3*x*x) for x in (-1, -.5, 0, .5, 1)], .0045)
             strich([c0 + S*b*x*1.05 - Y*.12 for x in (-1, -.4, .4, 1)], .005)
     kj, zj = J['mixamorig:RightHandPinky1'][0], J['mixamorig:RightHandIndex1'][0]; q = lambda x, z: h + X*x*10 + Z*z*10 - Y*.4   # Handlinien
-    strich([q(-.034, .083), q(-.012, .076), q(.012, .080), q(.026, .092)], .006)
     r = Teil(np.vstack(SV), ST, np.tile(hexc(linie), (o, 1)), np.vstack(SW), N=np.tile(Y, (o, 1)), art='tusche'); out.append(('falten', r, {'art': 'tusche', 'kante': 0}))
     for _, t, _ in out:
         t.V = mv(t.V); t.M = {k: (q @ R.T)*.1 for k, q in t.M.items()}; t.N = (t.N @ R.T)*(np.array([-1, 1, 1]) if links else 1)
