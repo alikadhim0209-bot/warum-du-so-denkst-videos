@@ -1,0 +1,82 @@
+# Regeln für neue Videos, Fassung 26.12.2026 (über die Videozentrale von Ali weitergegeben)
+Nur Bau-Regeln für neue Videos. Fertige und geplante Videos nicht anfassen.
+
+=== NACHRICHT 1 ===
+Drei Ergänzungen von Ali zur großen Regel „alles natürlich“. Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige bleiben. Keine Rückmeldung an Ali nötig.
+
+1. Ali: „Die halten den Stift komisch. Und wenn die schreiben, ist das nicht richtig animiert.“
+2. Ali: „Hintergründe, die Welt, Autos, Fahrzeuge, Umgebung, alles soll sehr detailreich sein und sehr schön aussehen.“
+3. Ali: „Niemand darf gegen eine Wand laufen, wenn es nicht zur Handlung passt. Oder ein Auto fährt gegen die Wand, das darf alles nicht sein. Außer es passt zur Handlung.“
+(Was das genau heißt, steht unten bei Punkt 9, E2 und Punkt 7.)
+
+Damit nichts fehlt: Die Regel ist seit der ersten Fassung länger geworden (Logik, ganze Handlungen, Tränen und Blut, Gefühle, Sounds, flüssige Stimme). Hier ist die ganze aktuelle Fassung, sie ersetzt jede frühere:
+
+WICHTIGE REGEL VON ALI für ALLE Stile und Kanäle (26.12.2026). Gilt für jedes neue Video ab jetzt und geht älteren Anleitungen vor. Bitte in deine eigene Anleitung übernehmen und jedem Unterchat vollständig geben. Diese Fassung ersetzt die kürzere von vorhin.
+
+DAS ZIEL: Alles sieht natürlich und logisch aus, klingt hochwertig, und Ali sieht keine Fehler. Nicht mit mehr Reparaturrunden: Es bleibt bei so vielen wie bisher. Es muss von Anfang an richtig gebaut werden.
+
+A. LOGIK
+1. Alles hat einen Grund, den man sieht. Nichts passiert „aus dem Nichts“. Beispiel von Ali: Niemand sitzt da und wird einfach zum Zombie. Die Klasse hat Unterricht und redet, die Tür geht auf, ein Zombie rennt rein, beißt einen, und DER verwandelt sich dann.
+2. Übertreibung ist als Stilmittel erlaubt, bei Stickman bleibt sie ausdrücklich. Die Logik dahinter muss trotzdem stimmen.
+3. Handlungen ganz zeigen, nicht wegschneiden: Wer aus der Tür rennt, läuft hin, drückt die Klinke, öffnet die Tür und rennt hinaus. Ein Schnitt darf die Kamera wechseln, aber keinen Schritt auslassen, den man vermisst.
+4. Anschlüsse stimmen: gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Blicke gehen dorthin, wo das Gegenüber steht.
+
+B. KÖRPER
+5. Jede Figur hat ein Skelett, das zu ihr passt, ob Mensch, Tier oder Monster. Gelenke beugen nur in die richtige Richtung. Gehen, Rennen, Sitzen, Hinlegen und Greifen bewegen den ganzen Körper.
+6. Arme, Hände und Beine liegen in Ruhe natürlich: auf dem Tisch, im Schoß, locker am Körper. Nie grundlos in der Luft.
+7. Nichts geht durch etwas durch: kein Arm und keine Hand durchs eigene Gesicht oder den Körper, niemand durch Möbel, Türen oder andere Figuren. Gilt auch für Zombies und Monster. Füße stehen fest, sie schweben und rutschen nicht.
+   Niemand läuft gegen eine Wand und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
+8. 100 % flüssig: weich an und aus, kein Ruckeln, Springen oder Gleiten, keine Standbilder, mindestens 30 echte Bilder pro Sekunde. Unnatürliche Bewegungen nur, wenn das Skript sie verlangt.
+
+C. HÄNDE UND GEGENSTÄNDE
+9. Fünf Finger, richtige Seite. Jeder Gegenstand wird wirklich angefasst und richtig benutzt, Finger liegen außen herum: Tasse am Henkel, Schlüssel zwischen Daumen und Zeigefinger, Taschenlampe am Griff mit dem Licht nach vorn, Handy mit dem Bildschirm zum Gesicht. Nichts rutscht in der Hand.
+   Stift und Schreiben (Alis Beispiel, hier passieren viele Fehler): Der Stift liegt vorn zwischen Daumen und Zeigefinger und ruht auf dem Mittelfinger, Ring- und kleiner Finger sind locker eingerollt. Er zeigt schräg nach hinten zur Schulter, die Spitze nach unten. Beim Schreiben liegt der Handballen auf dem Tisch, die Spitze berührt das Papier. Finger und Handgelenk machen kleine Striche auf und ab, die Hand wandert dabei die Zeile entlang, hebt zwischen Wörtern kurz ab und springt am Ende in die nächste Zeile. Die Schrift erscheint genau an der Spitze, im selben Tempo. Die andere Hand hält das Papier, der Blick folgt dem Stift, dazu das Kratzen auf dem Papier. An der Tafel: Arm gehoben, Kreide an der Tafel, die Bewegung kommt aus Arm und Schulter.
+10. Tränen, Blut, Schweiß, Wasser und Getränke sind flüssig: Sie entstehen, laufen nach unten, werden langsamer, tropfen und hören irgendwann auf. Nie ein aufgeklebter Fleck. Beim Weinen: Augen werden feucht, eine Träne löst sich, läuft über die Wange und fällt herunter, danach ist auch wieder Schluss.
+
+D. GESICHT UND GEFÜHL (ein Mensch, kein Roboter)
+11. Gefühle sieht man in ALLEN Teilen von Gesicht und Körper zugleich:
+   - Angst: Brauen hoch und zusammen, Augen weit, Mund angespannt nach hinten, Schultern hoch, Körper weicht zurück, schneller Atem, Hände zittern.
+   - Wut: Brauen tief und zusammen, Augen schmal, Kiefer fest, Kopf nach vorn, Fäuste, harte Bewegungen.
+   - Freude: Wangen hoch, Fältchen an den Augen, offene Schultern, leichte, federnde Bewegungen.
+   - Trauer: Brauen innen hoch, Lider schwer, Mundwinkel unten, Schultern fallen, langsame Bewegungen, Atem stockt.
+   Ein Gefühl baut sich auf und klingt ab, es springt nicht um.
+12. Augen: Sie sehen etwas an, springen in kleinen Sprüngen weiter, blinzeln unregelmäßig (alle 2 bis 6 Sekunden, bei Angst öfter). Erst die Augen, dann der Kopf, dann der Körper. Nie starr.
+13. Gesicht und Gesten leben immer, auch beim Zuhören. Neutral nur kurz, höchstens etwa 2 Sekunden. Links und rechts nie genau gleich, nie alles im selben Takt.
+14. Mund passt zu jedem Wort: bei M, B, P Lippen zu, bei O und U rund, bei A weit offen, bei F und W Unterlippe an den Zähnen. Zeiten der Laute aus der fertigen Stimme nehmen. In Pausen zu. Nur wer spricht, bewegt den Mund.
+
+E. TEMPO
+15. Alle 3 Sekunden passiert etwas Neues: andere Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch.
+
+E2. WELT
+Welt und Hintergründe: Hintergrund, Umgebung, Gebäude, Autos und andere Fahrzeuge sind sehr detailreich und sehen sehr schön aus, passend zum Stil des Kanals. Keine leeren Räume, keine glatten Klötze: echte Materialien mit Gebrauchsspuren, Kleinkram, der zum Ort passt, Tiefe aus Vorder-, Mittel- und Hintergrund, stimmungsvolles Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Fahrzeuge haben Innenraum, Scheiben mit Spiegelung, Lichter, Kennzeichen, drehende Räder, die lenken und auf der Straße stehen, und federn beim Bremsen. Figuren bleiben trotzdem gut zu erkennen. Gute Orte und Fahrzeuge speichern und wiederverwenden, dann kostet es nicht jedes Mal Zeit.
+
+F. SOUNDS (für Ali das Wichtigste für hohe Qualität, vor allem bei Horror)
+16. Alles, was man sieht, hört man auch: Schritte, Türen, Stoff, Tassen, Atem, Stühle. Wer weint, schluchzt oder schnieft hörbar. Wer lacht, lacht hörbar, auch ein leichtes Schmunzeln hat einen kleinen Laut. Jeder Zombie und jedes Monster hat eigene Laute: beim Auftauchen, beim Angreifen und leise dazwischen. Dazu in jeder Szene der Klang des Raums und passende Musik. Genau auf das Bild gelegt, Stimme immer gut verständlich.
+17. Sounds mit ElevenLabs machen, abspeichern und immer wieder verwenden. Musik auch von ElevenLabs, wenn sie gut klingt. Zuerst in der gemeinsamen Sammlung nachsehen: privates Repository alikadhim0209-bot/Claude-AI, Branch claude/bold-cerf-z1u105, Ordner zentrale/sounds (Liste: index.json). Fehlt etwas, einmal in guter Qualität machen, 2 bis 3 Varianten bei häufigen Lauten, und danach mit Namen, Beschreibung und Link deinem Büro melden, damit es in die Sammlung kommt. Kommst du an die Sammlung nicht heran, frag dein Büro nach der Datei. Vorher das Guthaben ansehen: Die Stimmen gehen vor.
+18. Die ElevenLabs-Stimme klingt flüssig, nicht abgehackt. Ganze Absätze oder Szenen am Stück aufnehmen, nicht Wort für Wort oder jeden kurzen Satz einzeln. Muss es doch in Teilen sein, den Text davor und danach mitgeben, wo das geht. Satzzeichen so setzen, wie ein Mensch sprechen würde, keine Punkte mitten im Gedanken. Beim Schneiden nie in ein Wort oder einen Atemzug schneiden, Übergänge weich blenden, Pausen natürlich lassen, Tempo und Lautstärke gleich halten. Vor dem Bauen den ganzen Ton prüfen.
+
+SO KLAPPT ES OHNE EXTRA-RUNDEN
+- Vor dem Bauen die Geschichte einmal auf Logik lesen: Warum passiert das? Was war davor? Fehlt ein Schritt?
+- Für jede Einstellung festhalten: Körper, Hände (was halten sie wie), Gesicht und Augen, was ist nach 3 Sekunden neu, welche Sounds.
+- Gegenstände fest mit dem Handknochen verbinden, eigener Griff je Gegenstand. Hände und Füße über Zielpunkte steuern (IK). Gute Griffe, Gänge, Gesichter speichern und wiederverwenden.
+- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
+
+NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer Ali sagt es. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds.
+
+=== NACHRICHT 2 ===
+Ergänzung von Ali zu den Sounds in der großen Regel (Punkt 16). Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige bleiben. Keine Rückmeldung an Ali nötig.
+
+Ali: „Wenn es regnet, Regengeräusche, Sturmgeräusche, Luftgeräusche, wenn es sein muss. Autogeräusche, wenn ein Auto fährt, Zuggeräusche, wenn ein Zug fährt, von den Rädern Geräusche, alles so ein bisschen leicht im Hintergrund. Herzrasen sehr wichtig, laut machen, wenn jemand Angst hat.“
+
+Umgebung hört man leicht im Hintergrund, sobald sie im Bild ist: Regen, Sturm, Wind und Luft, wenn es passt, Autos mit Motor und Reifen, Züge mit den Rädern auf den Schienen. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen klingt es gedämpft. HERZRASEN ist sehr wichtig: Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach wieder ruhiger. Andere Geräusche dabei leiser machen.
+
+Fertige Sounds dafür liegen in der gemeinsamen Sammlung (Repository Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/sounds, Liste index.json). Erst dort nachsehen, bevor du neue machst.
+
+=== NACHRICHT 3 ===
+Neue feste Regel von Ali für Sounds und Musik (Punkt 17 der großen Regel). Bitte in deine Anleitung übernehmen und jedem Unterchat geben. Gilt für alle neuen Videos, fertige und geplante bleiben. Keine Rückmeldung an Ali nötig.
+
+NUR ELEVENLABS. Ali (26.12.2026): „Ab jetzt alle Geräusche, alle Soundtracks und alles nur mit 11 Labs. Kein anderer darf benutzt werden.“ „Und alle müssen abgespeichert werden.“ Keine Sounds oder Musik von Mixkit, Pixabay, YouTube, vidIQ oder anderen, keine selbst berechneten Töne. Jeder neue Sound und jede neue Musik wird gespeichert und an die gemeinsame Sammlung gegeben, nichts wird nur einmal benutzt und weggeworfen.
+
+Musik: Der normale ElevenLabs-Anschluss macht keine ganzen Musikstücke. Er macht aber Klangteppiche, Spannung, Klavier oder Rhythmus als Sound bis 30 Sekunden, auch nahtlos wiederholbar. Damit arbeiten. Geht es nicht gut genug, lieber nur Raumklang und Geräusche als fremde Musik.
+
+Hast du schon eigene ElevenLabs-Sounds, die nicht in der Sammlung sind, melde deinem Büro bitte, wo sie liegen, dann werden sie aufgenommen. Bei echten Aufnahmen (Streamer-Clips) bleibt der eigene Ton.

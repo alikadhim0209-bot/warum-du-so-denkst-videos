@@ -59,17 +59,10 @@ export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, O
 - **Nur Entwürfe:** Neue Videos in Metricool nur mit draft: true ablegen. Echter Termin erst, wenn Ali es für das Video klar erlaubt. Schon Geplantes nicht anfassen.
 - Lange Dokus nicht in Clips schneiden, nur eigene Shorts.
 
-## Natürlich und fehlerfrei (ab 26.12.2026, über die Videozentrale von Ali weitergegeben; nur für neue Videos)
-Ziel: von Anfang an richtig bauen, nicht mehr Reparaturrunden als bisher. Bei echten Fotos und Aufnahmen gelten nur 6, 7, 8.
-1. **Skelett:** jede Figur (auch Tiere) mit passendem Skelett, Gelenke nur in die richtige Richtung, der ganze Körper geht mit.
-2. **Hände:** fünf Finger, richtige Seite. Gegenstände wirklich umgriffen, fest am Handknochen, richtig benutzt (Lampe am Griff, Licht nach vorn).
-3. **Nichts geht durch etwas durch:** Möbel, Wände, Figuren, Kleidung, Haare. Füße fest am Boden, kein Schweben, kein Rutschen.
-4. **Lebendig:** Mimik, Blick, Gesten passend zum Text, neutral höchstens etwa 2 s. Zuhörer reagieren. Augen in kleinen Sprüngen, unregelmäßiges Blinzeln, erst Augen, dann Kopf, dann Körper. Atmen, Gewicht verlagern, links und rechts nie gleich.
-5. **Mund:** spricht eine Figur, Laute aus den Zeiten der fertigen Stimme (M/B/P zu, O/U rund, A offen, F/W Unterlippe an den Zähnen). Beim Erzähler aus dem Off bleibt jeder Mund zu.
-6. **Spätestens alle 3 s etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend, nicht hektisch.
-7. **Flüssig:** weich an und aus, kein Ruckeln, Springen, Gleiten, mindestens 30 echte Bilder/s.
-8. **Logisch zum Skript.**
-9. **Anschlüsse:** gleiche Kleidung, gleiche Hand, gleiche Uhrzeit, passende Größen, Blick zum Gegenüber.
-Ablauf: je Einstellung vorher festhalten: Körper, Hände (hält was wie?), Gesicht/Blick, was ist nach 3 s neu? Hände und Füße über IK. Gute Griffe, Gänge, Gesichter speichern. Vor dem Rendern kleine Vorschau, besonders jede Berührung. Zu schwierig: Einstellung einfacher planen.
-Gilt für die vorbereiteten Fälle (maryceleste, dahlie, borden, flight19, oetzi, isdal): Szenen vor dem Rendern daran prüfen.
+## Natürlich, logisch, guter Ton (nur neue Videos)
+**Vor jedem Bau `REGELN_NATUERLICH.md` ganz lesen** (Logik, Körper, Hände, Gesicht, Tempo, Welt, Sounds).
+- **Ton nur von ElevenLabs:** keine neuen Videos mehr mit Soundza-Musik oder selbst berechneten Tönen. Musik = ruhige Klangteppiche von ElevenLabs (bis 30 s, nahtlos). Zu schwach: lieber nur Raumklang.
+- Erst nachsehen: `geraeusche/LISTE.md` (nur Einträge von ElevenLabs) und Repo Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/sounds/index.json. Neues speichern und eintragen.
+- Herzklopfen laut bei Angst. Regen, Wind, Autos, Züge leise im Hintergrund.
+- Vor dem Rendern prüfen: maryceleste, dahlie (schon gebaut), dann borden, flight19, oetzi, isdal.
 Technik dazu: `lars/mensch/a1.glb` hat Kiefer-, Augen- und Fingerknochen und 34 Gesichtsformen (Blinzeln, Brauen, Lächeln, 14 Laute `viseme_*`). `lars/halle.js` Zeile 39 löscht diese Formen beim Laden (`morphAttributes={}`). Für neue Filme behalten und ansteuern, vorher Speicher mit allen Figuren testen. Für die übrigen Figuren noch prüfen.
