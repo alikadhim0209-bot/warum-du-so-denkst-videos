@@ -163,5 +163,9 @@ if __name__ == '__main__':
     if sys.argv[1] == 'probe': probe(sys.argv[2]); sys.exit()
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=', 1) for a in sys.argv[1:] if '=' in a); fr = O.pop('frames', None); out = O.pop('out', None); O = {k: int(v) for k, v in O.items()}
     if fr and fr != 'mid': fr = [int(x) for x in fr.split(',')]
-    if A[0] == 'actors': film.actors(film.load(SLUG), A[1:], fr=fr, out=out, **O)
+    if A[0] == 'enden':       # test frames near the start and the end of every shot
+        e = film.load(SLUG)
+        for s in e['shots']:
+            if s['type'] != 'insert' and (len(A) < 2 or s['id'] in A[1:]): a, b = film.frames(e, s); film.actors(e, [s['id']], fr=[4, (b-a)//2//2*2, (b-a-4)//2*2], out=out, **O)
+    elif A[0] == 'actors': film.actors(film.load(SLUG), A[1:], fr=fr, out=out, **O)
     else: bild(A[1], frames=fr, out=out, **O)
