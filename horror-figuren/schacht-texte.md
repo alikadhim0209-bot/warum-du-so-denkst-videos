@@ -1,6 +1,6 @@
 # „Der Schacht hinter deinem Haus“ – Texte zum Veröffentlichen (`schacht.mp4`)
 
-Kurzer Film: ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Noch nichts einplanen, der Film wird erst nur gezeigt.** Stimmen: ElevenLabs, belegt in `film/stimme/schacht-erz`, `-jonas`, `-rufer`.
+Kurzer Film: ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Termin: Mittwoch, 6. Januar, 22 Uhr (macht der zentrale Chat). Länge 1:51 Minuten. Stimmen: ElevenLabs, belegt in `film/stimme/schacht-erz`, `-jonas`, `-rufer`.
 
 **Titel:** Gestern lag dein Chef im Schacht. Heute ist er weg.
 
@@ -57,9 +57,11 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 73.4 s: „Der Schacht nimmt nur, was keiner vermisst.“
 - 75.9 s: Die Steine werden zu Zähnen, die Fugen zu Zahnfleisch, Fäden ziehen sich
 - 82.1 s: Blick nach oben durch alle Zahnreihen
-- 88.1 s: Die Zunge schiebt Jonas nach oben, dich nicht
-- 91.6 s: Das Licht der Suchenden trifft nur Jonas
-- 94.5 s: Der Schacht schließt sich
-- 97.5 s: „Alles Gute zum Geburtstag“, dasselbe Lächeln wie am Anfang
-- 99.4 s: Schwarz, das Schlucken
-- 101.9 s: Schlusstafel „Wer ist schlimmer: DU oder JONAS?“, schließt an das erste Bild an
+- 88.1 s: Die Zunge wölbt sich in drei Wellen und schiebt Jonas nach oben, dich nicht
+- 93.1 s: Eine Lampe schwingt am Seil herein, ihr Licht bleibt auf Jonas stehen
+- 96.0 s: Der Schacht schließt sich
+- 99.0 s: „Alles Gute zum Geburtstag“, dasselbe Lächeln wie am Anfang
+- 100.9 s: Alle Zahnreihen schlagen zu
+- 101.4 s: Schwarz: Biss, dreimal Kauen, ein tiefer Schluck, Stille, zufriedenes Atmen
+- 105.6 s: Das Laub ist glatt und wölbt sich einmal, eine Kirsche vom Kuchen rollt ins Loch
+- 108.0 s: Schlusstafel „Wer ist schlimmer: DU oder JONAS?“
