@@ -20,4 +20,11 @@ F = {
 for _n in range(1, 9):
     _x = 3.6 * (1 - _n)
     F['t_tuer%d' % _n] = ([((_x + 1.9, -.6, 1.3), (_x - .1, 2.6, 1.0), 29)], [(_x - .35, 1.7, 0, 1.5, 60, _D), (_x + .25, 3.2, 0, 1.7, -100, _V)], _tuer(False))
+# Bewegungsprobe (ep11-probe): Flug von oben in die Strasse, Kreisen um zwei Figuren, dicht heran
+import math as _m
+def _w(u): return u * u * (3 - 2 * u)
+_P0, _P1, _Z0, _Z1 = (-20.5, -11.5, 7.6), (-13.2, -4.0, 1.55), (-12.5, 3.0, .6), (-10.6, 1.5, 1.05)
+F['p_flug'] = ([(tuple(a + (b - a) * i / 7 for a, b in zip(_P0, _P1)), tuple(a + (b - a) * i / 7 for a, b in zip(_Z0, _Z1)), 26 + i / 7) for i in range(8)], [(-10.6, 1.4, 0, 1.5, 0, _D), (-11.4, 1.7, 0, 1.5, 0, _K)], _zu)
+F['p_kreis'] = ([((-8 + 2.75 * _m.cos(_m.radians(g)), 1.3 + 2.75 * _m.sin(_m.radians(g)), 1.32), (-8, 1.3, 1.06), 29) for g in (-138, -122, -106, -90, -74, -58, -42)], [(-8.45, 1.3, 0, 1.5, 0, _D), (-7.55, 1.3, 0, 1.5, 180, _K)], _zu)
+F['p_nah'] = ([((-6.3, -1.35, 1.0), (-5.6, 1.5, 1.12), 30), ((-5.95, -.45, 1.08), (-5.6, 1.5, 1.16), 30)], [(-5.6, 1.5, 0, 1.5, -90, _D)], _zu)
 fahrten('e10_strasse', F)

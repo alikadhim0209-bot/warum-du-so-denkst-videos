@@ -163,7 +163,7 @@ function gesicht2(c, sp, st, t, w, wm) {
   if (e.red) { g.beginPath(); g.ellipse(0, 30, 120, 90, 0, 0, 7); g.fillStyle = col(`rgba(255,60,60,${.18 * e.red})`); g.fill(); }
   const bl = Math.max((e.blush || 0) * k, sp.blush || 0); if (bl) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(d * sp2 * 1.42, ey + 42, 21, 13, 0, 0, 7); g.fillStyle = col(`rgba(255,110,150,${.42 * bl})`); g.fill(); }
   const seed = (sp.seed || 1) * 1.7, bt = (t + seed) % (3.1 + (sp.seed || 1) % 1.9), blink = st.freezeFace ? 0 : Math.max(st.zwinker || 0, bt < .16 && !st.noblink ? Math.sin(bt / .16 * Math.PI) : 0);
-  const lk = [cl(st.look[0] + Math.sin(w * D) * .35, -1.25, 1.25), st.look[1]], spiel = st.ruhig && !st.noidle ? Math.sin(t * .9 + seed) * .035 + Math.sin(t * 2.3 + seed * 2) * .02 : 0, sink = st.ruhig ? cl(st.look[1], 0, 1) * .22 : 0;
+  const lk = [cl(st.look[0] + Math.sin(w * D) * .35, -1.25, 1.25), st.look[1]], spiel = st.ruhig && !st.noidle && !st.leben ? Math.sin(t * .9 + seed) * .035 + Math.sin(t * 2.3 + seed * 2) * .02 : 0, sink = st.ruhig ? cl(st.look[1], 0, 1) * .22 : 0;
   const da = (x, w2 = w, gr = 82) => Math.abs(norm(Math.asin(cl(x / 150, -1, 1)) / D + w2)) < gr; // ist diese Stelle der Kugel zu sehen?
   for (const d of [-1, 1]) {
     if (!da(d * sp2, w, 80)) continue;
@@ -265,7 +265,7 @@ function kopf2(c, sp, st, t, W) {
   if (sp.gehoer) gehoer(c, sp.gehoer, w, false);
   if (sp.hat) hut2(c, sp, w, false);
   const teil = sp.kopfteil ? vorn => { c.save(); sp.kopfteil(c, vorn, { w, wm, W, t, st, sp, ey, z, s: Math.sin(w * D), g: (r = 150, q = w) => new Wickel(c, kugel(q, r)) }); c.restore(); } : null; if (teil) teil(false); // eigene Kopfteile (Brille, Schal, Handtuch): hinter und vor dem Kopf
-  c.save(); c.translate(0, dn * .4); haareHinten(c, sp, w, t, W); c.restore();
+  c.save(); c.translate(0, dn * .4); if (st.schwH) c.transform(1, 0, cl(st.schwH * -.011, -.2, .2), 1, 0, 0); haareHinten(c, sp, w, t, W); c.restore();
   for (const d of [-1, 1]) ohr(c, sp, d, w, skin, false);
   if (Math.abs(w) > 92) nase(c, sp, st, w, ey);
   if (sp.glasses) brille(c, sp, w, ey, true);
@@ -278,7 +278,7 @@ function kopf2(c, sp, st, t, W) {
   c.save(); c.translate(0, dn * .4);
   if (zu) for (const d of [-1, 1]) ohr(c, sp, d, w, skin, true);
   else for (const d of [-1, 1]) ohr(c, sp, d, w, skin, true, true);
-  haareVorn(c, sp, w, t, W); c.restore();
+  if (st.schwH) c.transform(1, 0, cl(st.schwH * -.004, -.06, .06), 1, 0, 0); haareVorn(c, sp, w, t, W); c.restore();
   if (!zu) for (const d of [-1, 1]) ohr(c, sp, d, w, skin, true, false);
   if (Math.abs(w) <= 92) nase(c, sp, st, w, ey);
   if (sp.glasses) brille(c, sp, w, ey, false);
@@ -298,7 +298,7 @@ function rumpf(c, sp, B, st, t, w, S) { // Ursprung Huefte; S = Sitzinfo
   const kap = (dreh) => { const F = [[-W * .74, -h - 6], [0, -h - 34], [W * .74, -h - 6], [W * .4, -h + 66], [0, -h + 84], [-W * .4, -h + 66]], Se = [[-W * 1.0, -h + 22], [-W * .7, -h - 40], [W * .1, -h - 30], [W * .02, -h + 34], [-W * .36, -h + 78], [-W * .8, -h + 74]], V = [[-W * .86, -h + 6], [-W * .5, -h - 34], [W * .5, -h - 34], [W * .86, -h + 6], [W * .3, -h + 40], [-W * .3, -h + 40]]; const u = Math.abs(w), Sx = s < 0 ? [2, 1, 0, 5, 4, 3].map(i => [-Se[i][0], Se[i][1]]) : Se; const l = u <= 90 ? V.map((p, i) => [0, 1].map(j => lerp(p[j], Sx[i][j], st01(u, 0, 90)))) : F.map((p, i) => [0, 1].map(j => lerp(Sx[i][j], p[j], st01(u, 90, 180)))); shape(c, smooth(l), f, { shW: 24 }); };
   if (o === 'hoodie' && Math.abs(w) < 62) kap();
   if (o === 'dress' || o === 'skirt') {
-    const l = o === 'dress' ? B.leg * .52 : B.leg * .4, sway = (Math.sin(t * 2.4 + (sp.seed || 1)) * 5 * W0 + (st.legsw || 0) * 10), b = q(bw, .84), rf = o === 'dress' ? f : (sp.skirt || '#3554c9');
+    const l = o === 'dress' ? B.leg * .52 : B.leg * .4, sway = (Math.sin(t * 2.4 + (sp.seed || 1)) * 5 * W0 + (st.legsw || 0) * 10 - (st.schwH || 0) * 1.6), b = q(bw, .84), rf = o === 'dress' ? f : (sp.skirt || '#3554c9');
     if (S) { const kx = (S.L[0] + S.R[0]) / 2, ky = Math.min(S.L[1], S.R[1]), br = Math.abs(S.L[0] - S.R[0]) / 2 + B.lw * .72, r = B.lw * .62; shape(c, smooth([[-b * .92, -h * .22], [b * .92, -h * .22], [Math.max(b * 1.02, kx + br), ky - r * .7], [Math.max(b * .6, kx + br + 6), ky + r * 1.5 + l * .1], [Math.min(-b * .6, kx - br - 6), ky + r * 1.5 + l * .1], [Math.min(-b * 1.02, kx - br), ky - r * .7]]), rf); }
     else shape(c, k => { k.moveTo(-b * .9, -h * .25); k.quadraticCurveTo(-b * 1.2, l * .4, -b * 1.55 + sway, l); k.quadraticCurveTo(sway, l + 20, b * 1.55 + sway, l); k.quadraticCurveTo(b * 1.2, l * .4, b * .9, -h * .25); k.closePath(); }, rf);
   }
@@ -414,14 +414,17 @@ function schuh(c, x, y, q, sp, s, knie, d) { const { L, m, a } = q, f = sp.shoes
 // ---------- Figur ----------
 function drawChar(c, sp, st, t) {
   const B = Object.assign({}, BUILDS[sp.build || 'teen'], sp.dims || {}); st = Object.assign({ emo: 'neutral', dreh: 0, kopf: 0, pitch: 0, look: [0, 0], talk: 0, arms: 'down', legs: 'stand', lean: 0, tilt: 0, rot: 0 }, st);
-  const w = norm(st.dreh), W = norm(st.dreh + st.kopf), s = Math.sin(w * D), z = Math.cos(w * D), K = .12, ru = st.ruhig; W0 = st.noidle ? 0 : ru ? .3 : 1; st.yaw = s;
+  const w = norm(st.dreh), W = norm(st.dreh + st.kopf), s = Math.sin(w * D), z = Math.cos(w * D), K = .12, ru = st.ruhig, le = st.leben && !st.noidle ? 1 : 0; W0 = st.noidle ? 0 : le ? .85 : ru ? .3 : 1; st.yaw = s;
   const br = Math.sin(t * (ru ? 1.7 : 2.1) + (sp.seed || 1)) * W0, skin = sp.skin || '#f3c6a0', hose = sp.pants || '#33336b', seite = d => d < 0 ? 'L' : 'R';
-  let lp = beine3(st.legs, B, st, t, w); const hipOf = q => q.hipAbs !== undefined ? q.hipAbs : -(B.leg - (q.hip || 0));
+  const lk = (sp.seed || 1) * 2.7, steht = le && /^(stand|down|wide|undefined)$/.test(String(st.legs)); // Leben: Gewicht wandert langsam von Bein zu Bein, Fuesse bleiben stehen
+  if (steht) { const g = Math.sin(t * .83 + lk) + .35 * Math.sin(t * 1.9 + lk * 2); st.hx = (st.hx || 0) + g * B.tw * .055; st.lean -= g * .9; }
+  if (le) { st.lean += (st.schwL || 0); st.tilt += (st.schwK || 0) + Math.sin(t * .57 + lk) * 1.1; }
+  let lp = beine3(st.legs, B, st, t, w); if (steht) { lp.hip = (lp.hip || 0) + B.leg * (.012 + .012 * Math.sin(t * 1.66 + lk)); } if (le && lp.roll) lp.roll *= 1.7; const hipOf = q => q.hipAbs !== undefined ? q.hipAbs : -(B.leg - (q.hip || 0));
   if (st.legs2 && st.legsK < 1) { const q = beine3(st.legs2, B, st, t, w), k = st.legsK, mi = (a, b) => a.map((v, i) => lerp(v, b[i], k)), n = { ...(k > .5 ? lp : q), L: mi(q.L, lp.L), R: mi(q.R, lp.R), hipAbs: lerp(hipOf(q), hipOf(lp), k), root: lerp(q.root || 0, lp.root || 0, k), stump: lp.stump, cast: lp.cast, lehn: lerp(q.lehn || 0, lp.lehn || 0, k) }; for (const S of ['L', 'R']) { delete n['k' + S]; if (lp['k' + S] && q['k' + S]) n['k' + S] = mi(q['k' + S], lp['k' + S]); else if (lp['k' + S] && k > .75) n['k' + S] = lp['k' + S]; else if (q['k' + S] && k < .25) n['k' + S] = q['k' + S]; } lp = n; }
   const hipY = hipOf(lp) + (st.crouch || 0) * B.leg * .4; c.save(); c.translate(0, lp.root || 0); if (st.squash) c.scale(1 + st.squash * .5, 1 - st.squash);
   if (st.rot) { c.translate(0, hipY); c.rotate(st.rot * D); c.translate(0, -hipY); }
   const hip = [(st.hx || 0) - (lp.back || 0) * B.leg * s, hipY], lean = (st.lean + (sp.hunch || 0) * s + (lp.lehn || 0) * s + (lp.roll || 0) * z) * D, dr = (p, a) => [p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)];
-  const n0 = dr([0, -B.th - br * 1.6], lean), neck = [hip[0] + n0[0], hip[1] + n0[1]];
+  const n0 = dr([0, -B.th - br * (le ? 3.2 : 1.6)], lean), neck = [hip[0] + n0[0], hip[1] + n0[1]];
   const V = (l, y, v) => [l * z + v * s, y + (v * z - l * s) * K, v * z - l * s]; // Koerper -> Bild (x, y, Tiefe zum Betrachter)
   const nah = s >= 0 ? -1 : 1, reihe = Math.abs(s) < .12 ? [-1, 1] : [-nah, nah], lz = B.lw / 60, knie = {};
   const bein = d => {
@@ -446,8 +449,9 @@ function drawChar(c, sp, st, t) {
     if (q.art === 'zeig') { const p = Math.abs(w) <= 90 ? Math.abs(w) : 180 - Math.abs(w); v = a * Math.sin(p * D); a = a * Math.cos(p * D); }
     if (q.art === 'bild') return [sh[0] + d * sgn(z) * a * LEN, sh[1] + u * LEN, sh[2]];
     const e = [d * a * LEN, u * LEN, v * LEN]; return [sh[0] + e[0] * z + e[2] * s, sh[1] + e[1], sh[2] + e[2] * z - e[0] * s]; };
-  const arm = d => { const S = seite(d), ns = Math.abs(s) < .1 ? 'R' : seite(nah), q = armdaten(st.arms, S, ns), q2 = st.arms2 && ak < 1 ? armdaten(st.arms2, S, ns) : null, l0 = d * (B.tw * .5 - B.aw * .22), sx = l0 * z * (1 - .1 * s2) + s * B.tw * .02, p = dr([sx, -B.th + B.aw * .62 - br * 1.2], lean), sh = [hip[0] + p[0], hip[1] + p[1], -l0 * s];
+  const arm = d => { const S = seite(d), ns = Math.abs(s) < .1 ? 'R' : seite(nah), q = armdaten(st.arms, S, ns), q2 = st.arms2 && (le ? ak !== 1 : ak < 1) ? armdaten(st.arms2, S, ns) : null, l0 = d * (B.tw * .5 - B.aw * .22), sx = l0 * z * (1 - .1 * s2) + s * B.tw * .02, p = dr([sx, -B.th + B.aw * .62 - br * (le ? 3.4 : 1.2)], lean), sh = [hip[0] + p[0], hip[1] + p[1], -l0 * s];
     let b = ziel(q, d, sh); if (st['hand' + S]) b = [...st['hand' + S], 40]; if (q2) { const a = ziel(q2, d, sh); b = b.map((v, i) => lerp(a[i], v, ak)); const m = Math.sin(cl(ak) * Math.PI) * LEN * .05; b[1] += m; }
+    if (le && !q.gang && !q.k && !st['hand' + S]) { b = [...b]; b[0] += Math.sin(t * 1.27 + lk + d) * LEN * .016 + (st.schwA || 0) * LEN * .01; b[1] += Math.sin(t * 1.7 + (sp.seed || 1) - .5) * LEN * -.013; }
     const aus = q.aus === 'oben' ? [0, -1, -.1] : q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0], B.arm[1], hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
     const kopfnah = !!qz.k, hoch = r.b[1] < neck[1] - B.hr * .2, vornam = qz.z === 'front' || kopfnah;
     if (qz.z === 'weg' || (qz.z === 'back' && z > -.2)) eb = 'hinten'; /* 'weg' = immer hinter dem Rumpf, z. B. Griff von der Kamera weg */ else if (kopfnah) eb = hz > 0 ? 'kopf' : 'hinten2'; else if (ferner && (Math.abs(s) > .88 || !vornam)) eb = 'hinten'; else if (z < -.3 && (hz + r.k[2]) / 2 < -B.tw * .16) eb = 'hinten'; else eb = vornam || hoch ? (z < -.3 && !hoch ? 'mitte' : 'vorn') : 'mitte';
@@ -469,10 +473,10 @@ function drawChar(c, sp, st, t) {
   kleid('hinten'); if (st.behind) st.behind(c, { hip, neck, B, dreh: w });
   if (sp.cape) shape(c, smooth([[neck[0] - 60 * Math.abs(z) - 20, neck[1]], [neck[0] + 60 * Math.abs(z) + 20, neck[1]], [neck[0] + 120 * Math.abs(z) - s * 160 + Math.sin(t * 6) * 20, hip[1] + 90], [neck[0] - 120 * Math.abs(z) - s * 200 + Math.sin(t * 6 + 1) * 20, hip[1] + 90]]), sp.cape);
   rucksack(false); ebene('hinten2'); ebene('hinten'); for (const d of reihe) bein(d);
-  c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1, 1 + br * .006); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
+  c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1 + br * (le ? .012 : 0), 1 + br * (le ? .014 : .006)); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
   const S = lp.sitz ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore();
   kleid('mitte'); rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });
-  const ht = lean * .5 + (st.tilt + Math.sin(t * 1.3 + (sp.seed || 1) * 2) * 1.1 * W0) * D, h0 = dr([0, -B.hr * .9], ht), hc = [neck[0] + h0[0] + s * B.hr * .05, neck[1] + h0[1] - (st.talk || 0) * (ru ? 1.2 : 3)];
+  const ht = lean * .5 + (st.tilt + Math.sin(t * 1.3 + (sp.seed || 1) * 2) * 1.1 * W0) * D, h0 = dr([0, -B.hr * .9], ht), hc = [neck[0] + h0[0] + s * B.hr * .05, neck[1] + h0[1] - (st.talk || 0) * (le ? 4 : ru ? 1.2 : 3)];
   c.save(); c.translate(hc[0], hc[1]); c.rotate(ht); c.scale(ks, ks); kopf2(c, sp, st, t, W); if (st.overHead) st.overHead(c); c.restore();
   ebene('vorn'); ebene('kopf'); kleid('vorn'); if (st.front) st.front(c, { hip, neck, B, head: hc, aL: arme.L, aR: arme.R, dreh: w }); c.restore();
   return { head: hc, hip, neck, handL: arme.L.h, handR: arme.R.h, B, tempo: lp.tempo || 0, nah: seite(nah) };
@@ -495,6 +499,23 @@ function spiel(st, o, h) {
     const e = wechsel(o.emo, .24); if (e) { st.emo2 = e.alt; st.emoK = glatt(e.u); }
   }
   st.kopf = cl(norm(W - st.dreh), -100, 100);
+  // Leben (ENGINE.md, "Version 3: Bewegung"): Ausholen, Nachfedern, Stauchen und Strecken, Haare und Stoff schwingen nach. Alles nur aus der Zeit gerechnet, deshalb bei jeder Bildrate gleich.
+  if (o.leben && !st.noidle) {
+    st.leben = 1; const n = o.leben === true ? 1 : o.leben;
+    const zuletzt = l => { if (!isKf(l)) return null; let i = 0; while (i + 1 < l.length && tt >= l[i + 1][0]) i++; return i ? { alt: l[i - 1][1], t: tt - l[i][0], bis: l[i + 1] ? l[i + 1][0] - l[i][0] : 9 } : null; };
+    const a = zuletzt(o.arms); if (a) { const D0 = Math.min(1.25, a.bis), u = a.t; if (u < D0) { const aus = .13, x = Math.max(0, u - aus) * Math.min(1, 1.25 / D0) ; st.arms2 = a.alt; const f = 1 - Math.exp(-7.2 * x) * (Math.cos(10.5 * x) + .5 * Math.sin(10.5 * x)), rest = st01(u, D0 * .72, D0); st.armsK = u < aus ? -.13 * n * Math.sin(u / aus * Math.PI / 2) : lerp(lerp(-.13 * n, 1, f), 1, rest); if (Math.abs(st.armsK - 1) < 1e-4) st.armsK = .9999; } else { st.arms2 = null; st.armsK = 1; } }
+    // Stoss t Sekunden nach einem Wechsel: erst kurz stauchen, dann strecken, dann ausfedern
+    const stoss = t => t < -.12 || t > 1.1 ? 0 : t < 0 ? .75 * Math.sin((t + .12) / .12 * Math.PI / 2) : .75 * Math.exp(-5.5 * t) * Math.cos(15 * t);
+    let q = 0; for (const [l, m] of [[o.arms, .045], [o.emo, .03], [o.legs, .05]]) if (isKf(l)) for (let i = 1; i < l.length; i++) if (typeof l[i][1] !== 'number') q += m * stoss(tt - l[i][0]);
+    st.squash = (st.squash || 0) + cl(q, -.07, .07) * n;
+    // Traegheit: Geschwindigkeit der letzten .8 s, gedaempft gefedert. X = Blickwinkel, P = Ort
+    const dx = .04, N = 20, X = t => drehBei(t) + zahl(o.kopf, t, 0), ker = s => Math.exp(-4.6 * s) * Math.sin(9.5 * s + .35), P = h.ort ? t => { const p = h.ort(t); return p[0] / p[2]; } : null; let vd = 0, vp = 0;
+    for (let i = 0; i < N; i++) { const s = i * dx, k = ker(s) * dx, t = tt - s; vd += (X(t) - X(t - dx)) / dx * k; if (P) vp += (P(Math.max(0, t)) - P(Math.max(0, t - dx))) / dx * k; }
+    const gang = /walk|run/.test(String(st.legs)) && st.weg !== undefined ? Math.sin(tt * 11) : 0;
+    st.schwH = cl(vd * .55 + vp * .06, -16, 16) * n + (Math.sin(tt * 1.5 + (h.seed || 1) * 3) * 1.5 + Math.sin(tt * 2.6 + (h.seed || 1)) * .7) * n; // dazu ein Hauch Wind
+    st.schwL = cl(vd * -.07, -4, 4) * n; st.schwK = cl(vd * .06, -4, 4) * n; st.schwA = cl(vd * .5, -9, 9) * n;
+    if (!isKf(o.look)) { const s = (h.seed || 1) * 5.3, z = tt * .9 + s, i = Math.floor(z), f = st01(z - i, 0, .16), r = j => [Math.sin(j * 12.9898 + s) * .16, Math.sin(j * 78.233 + s) * .07], A = r(i - 1), Q = r(i); st.look = [st.look[0] + lerp(A[0], Q[0], f), st.look[1] + lerp(A[1], Q[1], f)]; } // Augen springen alle gut 1 s ein wenig weiter
+  }
   // Zwinkern beim Drehen, bei grossen Blickspruengen und (ruhig) beim Wechsel des Ausdrucks
   let zw = 0; const versatz = o.blinz !== undefined ? o.blinz : ((h.seed || 1) * .37 % 1) * .3; const auf = t0 => { const u = (tt - t0 - versatz) / .2; // jede Figur blinzelt zu ihrem eigenen Zeitpunkt
     if (u > 0 && u < 1) zw = Math.max(zw, Math.sin(u * Math.PI)); };

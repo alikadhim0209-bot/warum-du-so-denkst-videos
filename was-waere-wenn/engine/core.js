@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
 const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
-const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate');
+const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate'), LEBEN = process.env.LEBEN ? process.env.LEBEN === '1' : FPS === 60;
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Baloo');
 
@@ -113,6 +113,7 @@ class K {
   cam(list) { if (this.rec) this.rec.cam = typeof list[0] === 'number' ? [[0, ...list]] : list; }
   freeze(v, o = {}) { if (this.rec) { this.rec.freeze = v === true ? [[-9, 999]] : v; this.rec.fo = o; } }
   shake(t0, dur = .4, amp = 16) { if (this.rec) this.rec.shakes.push([t0, dur, amp]); }
+  hand(amp = 5, tempo = 1) { if (this.rec) this.rec.hand = [amp, tempo]; }   // Kamera wie aus der Hand: amp Bildpunkte, dauernd weich
   blur(px) { if (this.rec) this.rec.blur = px; }
   tint(c, amb) { if (this.rec) { this.rec.tint = c; this.rec.amb = amb; } }
   sfx(name, t = 0, vol = 1, o = {}) { if (typeof t === 'string') t = this.at(t); if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
@@ -165,6 +166,7 @@ class K {
       lean: num(o.lean, 0), tilt: num(o.tilt, 0), rot: num(o.rot, 0), crouch: num(o.crouch, 0), freq: num(o.freq, undefined), squash: num(o.squash, 0) + (ea < .16 && isKf(o.emo) ? Math.sin(ea / .16 * Math.PI) * .035 : 0),
       seat: o.seat, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
     if (process.env.RUHIG === '1' && o.ruhig === undefined && !this.q3) o = { ...o, ruhig: true }; // Uebergangsfassung: alte Shots mit neuer, ruhiger Figur
+    if (LEBEN && o.leben === undefined && (this.q3 || o.ruhig)) o = { ...o, leben: true, ruhig: o.ruhig === undefined ? true : o.ruhig }; // ab Folge 11: ENGINE.md, "Version 3: Bewegung"
     const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
     if (v2) st.nah = o.nah;
     if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
@@ -177,7 +179,7 @@ class K {
       F3.setzen(this, p3, c => { c.save(); c.scale(s * (o.flip ? -1 : 1), s); r = R.drawChar(c, sp, st, tt + (o.phase || 0)); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: o.shadow === false ? 0 : num(o.schatten, 1), schlag: o.schlag, breit: o.breit || (sp.chair && o.chair !== false ? .42 : .3) * clamp((sp.h || B.h) / 1.7, .6, 1.3), dick: o.dick === undefined && sp.chair && o.chair !== false ? .4 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, unten: o.unten, kontakt: o.kontakt, ton: o.ton, umriss: o.umriss }); R.Look.freeze = keep; R.Look.strich = 1;
       if (!r) r = R.drawChar(createCanvas(4, 4).getContext('2d'), sp, st, tt + (o.phase || 0));
       const cn = Math.cos(p3.nei), sn = Math.sin(p3.nei), W3 = q => { const a = q[0] * s * (o.flip ? -1 : 1), b = dy + q[1] * s * p3.ys; return [p.x + dx + a * cn - b * sn, p.y + a * sn + b * cn]; };
-      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh };
+      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh, scheitel: p.y + dy - (p.y + dy - W3(r.head)[1] + B.hr * s) * (1 - (st.squash || 0)) }; // scheitel: echte Hoehe des Kopfes ohne Haare, mit Hocke und Stauchen (top ist nur die Ruhehoehe)
     }
     const c = this.ctx; c.save();
     const keep = R.Look.freeze; if (free) R.Look.freeze = 0;
@@ -264,7 +266,7 @@ function drawShot(E, s, ctx, t) {
   if (s.opt.vig !== 0) FX.vignette(ctx, s.opt.vig || .22);
   for (const f of hud) f(ctx);
 }
-let tmp = null;
+let tmp = null, pan = null;
 function frame(E, ctx, T) {
   let i = E.shots.findIndex(s => T < s.t1); if (i < 0) i = E.shots.length - 1;
   const s = E.shots[i], t = Math.max(0, T - s.t0); recOf(E, s);
@@ -277,8 +279,11 @@ function frame(E, ctx, T) {
     else if (tr[0] === 'white') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); const ir = EASE.out(u) * 1130 + 1; ctx.moveTo(960 + ir, 540); ctx.arc(960, 540, ir, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
     else { // whip | up | dissolve: letztes Bild des vorigen Shots
-      if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d - .01);
-      if (tr[0] === 'dissolve') { ctx.save(); ctx.globalAlpha = 1 - EASE.io(u); ctx.drawImage(tmp, 0, 0); ctx.restore(); }
+      if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d + (LEBEN ? t : -.01)); // ab Folge 11 laeuft das alte Bild im Uebergang weiter
+      if (tr[0] === 'reiss') { // Reissschwenk: beide Bilder nebeneinander, Kamera reisst nach rechts, Bewegungsunschaerfe aus der echten Geschwindigkeit
+        if (!pan) pan = createCanvas(W, H); const q = pan.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.drawImage(ctx.canvas, 0, 0); const E5 = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, h = .5 / FPS / tr[1] * 1.5, n = 14;
+        ctx.save(); for (let j = 0; j < n; j++) { const e = E5(u + ((j + .5) / n - .5) * 2 * h); ctx.globalAlpha = 1 / (j + 1); ctx.drawImage(tmp, -e * W, 0); ctx.drawImage(pan, (1 - e) * W, 0); } ctx.restore(); }
+      else if (tr[0] === 'dissolve') { ctx.save(); ctx.globalAlpha = 1 - EASE.io(u); ctx.drawImage(tmp, 0, 0); ctx.restore(); }
       else { const c2 = createCanvas(W, H); c2.getContext('2d').drawImage(ctx.canvas, 0, 0); const e = EASE.io(u), v = tr[0] === 'up'; ctx.drawImage(tmp, v ? 0 : -e * W, v ? -e * H : 0); ctx.drawImage(c2, v ? 0 : (1 - e) * W, v ? (1 - e) * H : 0); }
     }
   }

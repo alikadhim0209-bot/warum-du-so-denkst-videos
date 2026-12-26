@@ -29,7 +29,7 @@ function projekt(K, p) {
 }
 
 // ---------- welche Bilder braucht ein Shot? ----------
-const EASE2 = { sanft: x => { const a = .22; return x < a ? x * x / (2 * a * (1 - a)) : x > 1 - a ? 1 - (1 - x) * (1 - x) / (2 * a * (1 - a)) : (x - a / 2) / (1 - a); }, aus: x => 1 - Math.pow(1 - x, 1.8), an: x => Math.pow(x, 1.8) };
+const EASE2 = { sanft: x => { const a = .22; return x < a ? x * x / (2 * a * (1 - a)) : x > 1 - a ? 1 - (1 - x) * (1 - x) / (2 * a * (1 - a)) : (x - a / 2) / (1 - a); }, aus: x => 1 - Math.pow(1 - x, 1.8), an: x => Math.pow(x, 1.8), flug: x => { x = x * .985 + .015; const p = 2.1, q = 2.6; return 1 - Math.pow(1 - Math.pow(x, p), q); } }; // flug: schnell hinein, lang und weich ausgebremst
 function wegAn(weg, t, d, C) { // weg: undefined | [u0, u1, ease] | [[t, u, ease], ...]
   if (typeof weg === 'number') return weg;
   const ez = n => EASE2[n] || C.EASE[n] || EASE2.sanft;
@@ -107,6 +107,7 @@ function hintergrund(q, frozen, tint) {
 function kamera2d(C, rec, t, d) { // zusaetzlicher 2D-Ausschnitt (k.cam) und Wackeln ueber der echten Fahrt
   let [cx, cy, z] = rec.cam ? (rec.cam.length === 1 ? rec.cam[0].slice(1) : C.kf(rec.cam, t)) : [960, 540, 1];
   for (const [t0, dur, amp] of rec.shakes) if (t >= t0 && t < t0 + dur) { const q = 1 - (t - t0) / dur; z *= 1 + 2.1 * amp * q / H; cx += Math.sin(t * 71) * amp * q; cy += Math.cos(t * 83) * amp * q; }
+  if (rec.hand) { const [a, v] = rec.hand, s = t * v + (d * 7.3) % 9; z *= 1 + 2.6 * a / H; cx += a * (Math.sin(s * 1.31) * .6 + Math.sin(s * 2.17 + 1.3) * .4); cy += a * (Math.sin(s * 1.07 + 2) * .6 + Math.sin(s * 2.63) * .3); }
   z = Math.max(1, z); const hw = W / 2 / z, hh = H / 2 / z; return [cl(cx, hw, W - hw), cl(cy, hh, H - hh), z];
 }
 

@@ -6,7 +6,7 @@
 - 16 davon wurden als vollständige Transkripte gelesen (automatische Untertitel, keine Sprecherangaben). Dazu gehört auch das Oma-Video mit 30,5 Mio. Aufrufen.
 - Wo unten von „15 Videos" die Rede ist, stammt die Zählung aus den 15 Einzelanalysen ohne das Oma-Video. Sie wurde nicht neu berechnet.
 - Aufrufe: Stand Dezember 2026.
-- Bild: 36 Standbilder aus 12 Videos und ein Thumbnail. Bewegung, Schnitt, Musik und Stimme sind daraus nicht beurteilbar.
+- Bild: 36 Standbilder aus 12 Videos und ein Thumbnail. Bewegung, Schnitt, Musik und Stimme sind daraus nicht beurteilbar. Nachtrag vom 26.12.2026: Bewegung, Kamera und Schnitt der drei neuesten Videos stehen in Abschnitt „Bewegung im Vorbild“ am Ende (automatische Auswertung, Bildraten geschätzt).
 - Kennzeichnung: **[gemessen]** = aus den Analysen. **[Vorgabe]** = Arbeitswert für neue Skripte, daraus abgeleitet. **[Annahme]** = noch zu testen.
 - Warum ein Video viele Aufrufe hat, ist immer eine Schlussfolgerung. Titel, Thumbnail und Alter der Videos wurden nicht getrennt geprüft.
 
@@ -466,3 +466,16 @@ Quelle: YouTube-Video GNQA_3R_V8E (nur Text ausgewertet, Zahlen sind Angaben des
 - [ ] **Eine Lücke zum Diskutieren** bewusst offen lassen. Sie darf die Regel nicht brechen.
 - [ ] **Treffer:** langsam ausholen, Schlag in 2 Bildern, kurz alles anhalten, dann langsam fallen.
 - [ ] **Prüfregel mit Zahl** statt „sieht gut aus": Bewegen sich die Beine, muss sich auch der Körper bewegen.
+
+---
+
+## Nachtrag: Bewegung im Vorbild (26.12.2026)
+
+Quelle: automatische Auswertung der drei neuesten langen Videos (23., 24. und 25.12.2026). Niemand hat sie Bild für Bild nachgemessen, Bildraten sind Schätzungen. Übernommen wird nur die Machart. Umsetzung bei uns: ENGINE.md, „Version 3: Bewegung“.
+
+- **Figuren:** wirken räumlich, drehen sich weich. Gesten groß und elastisch, vor schnellen Bewegungen kurzes Ausholen, danach Nachschwingen. Gang mit leichtem Wippen. Augen und Brauen wechseln schnell und deutlich.
+- **Nichts steht still:** Atem, Blinzeln, Gewicht, Haare und Stoff; im Hintergrund Wäsche, Nebel, Staub im Licht, Leute. Auch in der Pause vor einer Pointe bewegt sich etwas.
+- **Kamera:** Flug von oben in die Straße am Anfang, langsames Heranfahren bei Gefühl, Kreisen um Gespräche, Mitfahren neben Gehenden, seitliche Fahrt durch aufgeschnittene Räume, Blick von oben auf Mengen, leichtes Wackeln, kurzer Stoß bei Aufprall.
+- **Schnitt:** meist 2 bis 6 Sekunden, einzelne Fahrten 10 bis 15. Harte Schnitte, ab und zu Reißschwenk oder Bewegungsschnitt.
+- **Licht:** warmes Sonnenlicht mit klaren Schatten, nachts kühles Blau, unscharfer Hintergrund in der Nähe. Bewegungsunschärfe nur bei schnellen Schlägen und Schwenks.
+- **Bilder pro Sekunde:** Vorbild geschätzt 24 bis 60, wir nehmen 60.
