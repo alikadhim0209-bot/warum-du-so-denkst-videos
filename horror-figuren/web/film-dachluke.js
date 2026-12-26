@@ -1,6 +1,6 @@
 // "Wenn der Regen über dir verstummt": eine junge Frau im Wohnmobil, der Trommler auf dem Dach. Alle Zeiten kommen aus plan.json.
 import * as M from '/maschine.js'; import { M as MAL, leinwand, Welt, zufall } from '/bausteine.js'; import { EMO } from '/mimik.js'; import { miene } from '/regung.js'; import { lippen } from '/lippen.js'; import { Spieler, woerter } from '/bewegung.js'; import { hoerer, amKopf as hoererAm, handAm, inHand, kabel } from '/hoerer.js'; import { HANDY, HOERER } from '/griffe-dachluke.js';
-import * as R from '/requisiten-dachluke.js'; import * as O from '/ort-dachluke.js'; import * as MU from '/mund-dachluke.js';
+import * as R from '/requisiten-dachluke.js'; import * as O from '/ort-dachluke.js'; import * as GD from '/gesicht-detail.js'; import * as MU from '/mund-dachluke.js';
 const { THREE } = M, { cl, mix, weich, v, Hand, Schlauch, haltung, phys, netz, gitter } = R, { ER, DE, DA, LZ, BETT } = O, W = 1080, H = 1920, { sin, cos, PI, abs, min, max, floor, exp, pow, sqrt } = Math, D = PI / 180;
 const zw = (t, a, b) => weich((t - a) / (b - a)), ns = (x, s = 0) => { const h = (n) => { const q = sin((n + s * 17.13) * 127.1) * 43758.5453; return (q - floor(q)) * 2 - 1; }, i = floor(x), f = weich(x - i); return h(i) + (h(i + 1) - h(i)) * f; };
 const plan = await (await fetch('/plan.json')).json(), Z = plan.zeilen; await document.fonts.load('800 60px Mont'); const TROMMEL = await (await fetch('/modelle/dl-trommel.json')).json();
@@ -12,7 +12,8 @@ const A = (k, d = 0) => Z[k].a + d, B = (k, d = 0) => Z[k].b + d, wz = (k, i, d 
 
 // ------------------------------------------------------------ Figuren, Haende, Wohnmobil, Wesen
 const [N, KR, h1, h2, w1, w2, w3, w4] = await Promise.all(['du', 'krueger', 'hand', 'handl', 'handl', 'handl', 'hand', 'hand'].map(lad));
-MU.lippenkante(N, '#ecc3a2', '#b0605c'); MU.lippenkante(KR, '#d9a486', '#a2625a'); MU.dunkel(N, 1.5, 2.3); MU.dunkel(KR, 3.6, 5.0);
+MU.lippenkante(N, '#ecc3a2', '#b0605c'); MU.lippenkante(KR, '#d9a486', '#a2625a'); await GD.gesichtDetail(N, { seed: 3, sommersprossen: 110, male: [[-.365, 6.795, .0125], [.47, 7.02, .007]], kissen: .9, kissenseite: -1 }); await GD.gesichtDetail(KR, { seed: 6, alter: 1, saecke: 1, lidrot: 1, stoppeln: 1, flecken: 1, aederchen: 1, roete: 1.25, poren: 1.5, male: [[.40, 6.93, .016]] }); GD.haarFein(N); GD.haarFein(KR);
+MU.dunkel(N, 1.5, 2.3); MU.dunkel(KR, 3.6, 5.0);
 const hR = new Hand(h1), hL = new Hand(h2, true); for (const h of [hR, hL]) h.obj.scale.setScalar(1.02); const HAENDE = [hR, hL];
 const w = new Welt(), s = w.s; s.environment = umwelt; s.environmentIntensity = .6; w.nebel('#141c2b', 14, 60); s.fog.near = 12;
 const wm = O.wohnmobil(); s.add(wm); const platz = O.campingplatz(w); const lk = R.luke(); lk.position.set(0, DE, LZ); s.add(lk); const TR = R.trommler(16); TR.position.copy(lk.position); s.add(TR); const LF = R.langfinger(); LF.obj.position.copy(lk.position); s.add(LF.obj);

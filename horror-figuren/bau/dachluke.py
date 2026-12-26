@@ -6,37 +6,92 @@ from figur import *
 import koepfe
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/dl-')
 koepfe.KOEPFE['dl.du'] = koepfe.k(dict(kopf=[('rund', .55), ('breit', .35)], kiefer=[('spitz', .35), ('kurz', .55), ('weich', .4)], augen=[('gross', .85), ('mandel', .55)], nase=[('schmal', .55), ('kurz', .45)], mund=[('klein', .55), ('voll', .35)], ohr=[('klein', 1.0), ('anliegend', .9)], wange=[('hoch', .35), ('pausbacken', .22)], koerper=[('schmal', .8)]),
-    dict(jung=1, lidform='mandel', form='tief', brauen=.034, braue='#15100f', nase='fluegel', wimpern=2, unter=0, ecken=0, kinn=0, ringe=0, falten=0), dict(haut='#ecc3a2', lippe='#b0605c', wange='#e5a288', ringstark=0), augen=dict(rp=.15, ri=.44, iris='#3a2418'))
+    dict(jung=1, lidform='mandel', form='tief', brauen=0, braue='#15100f', nase='fluegel', wimpern=0, unter=0, ecken=0, kinn=0, ringe=0, falten=0), dict(haut='#ecc3a2', lippe='#b0605c', wange='#e5a288', ringstark=0), augen=dict(rp=.15, ri=.44, iris='#3a2418'))
 koepfe.KOEPFE['dl.krueger'] = koepfe.k(dict(kopf=[('eckig', .95), ('breit', .5)], kiefer=[('breit', 1.05), ('doppel', .75)], augen=[('klein', 1.), ('tief', .75)], nase=[('knolle', 1.05), ('breit', .35)], mund=[('breit', .85), ('duenn', .6)], ohr=[('lang', 1.0), ('gross', .45)], wange=[('haengend', .55)], koerper=[('fass', .8), ('kurzhals', .9), ('bauch', .55)]),
-    dict(form='buschig', brauen=.062, braue='#8d877e', lidform='schlupf', nase='knolle', falten=2, stirn=2, ecken=1, kinn=1, unter=.01, ringe=0), dict(haut='#d9a486', lippe='#a2625a', wange='#cc7f6c', ringstark=0, nagel='#d8a48c'), augen=dict(rp=.13, ri=.40, iris='#6a7a70'))
+    dict(form='buschig', brauen=0, braue='#8d877e', lidform='schlupf', nase='knolle', falten=2, stirn=2, ecken=1, kinn=1, unter=.01, ringe=0), dict(haut='#d9a486', lippe='#a2625a', wange='#cc7f6c', ringstark=0, nagel='#d8a48c'), augen=dict(rp=.13, ri=.40, iris='#6a7a70'))
 
+def schief(f, auge=.0, braue=.0, mund=.0, nase=.0, kiefer=.0):
+    """Gesichtshaelften leicht ungleich (Grundgesicht-Einheiten): linke Seite (+x) hoeher, Nase zur Seite, Kiefer verschoben. Vor den Strichen aufrufen."""
+    V0 = base()[0]; x, y, z = V0.T; k = f.W0[:, f.names.index('mixamorig:Head')]*np.clip((z + .1)/.8, 0, 1)*(y < 9); se = np.tanh(x/.16); g = lambda a, b, c: np.exp(-((a - b)/c)**2)
+    d = np.zeros_like(f.V); d[:, 1] = k*se*(auge*g(y, 7.28, .20) + braue*g(y, 7.56, .13) + mund*g(y, 6.60, .16)*np.clip(abs(x)/.2, 0, 1)); d[:, 0] = k*(nase*g(x, 0, .22)*g(y, 6.98, .22)*np.clip((z - 1.1)/.35, 0, 1) + kiefer*np.clip((6.75 - y)/.5, 0, 1)*np.clip((y - 5.9)/.3, 0, 1))
+    f.V = f.V + d*f.ks; f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen()
+    for i, g_ in enumerate(('helper-l-eye', 'helper-r-eye')): f.J['Auge_LR'[:5] + 'LR'[i]] = [f.V[gruppe(g_)].mean(0)]*2
+    return f
+
+def brauenhaar(f, P, n, lang, breit, farbe, seed=1, dick=.010, streu=.5, auf=.9):
+    """Augenbrauen aus einzelnen Haaren: innen stehen sie hoch, aussen liegen sie an; beide Seiten verschieden."""
+    c0 = hexc(farbe); hx = lambda c: '#%02x%02x%02x' % tuple(int(255*q) for q in np.clip(c, 0, 1))
+    for sg in (1, -1):
+        rng = np.random.default_rng(seed + (sg < 0)*7); K = kurve(P, 60)
+        for i in range(n):
+            t = np.clip((i + rng.uniform(-.8, .8))/n, 0, .999); j = int(t*58); p = K[j]; tg = K[j + 1] - p; tg = tg/np.linalg.norm(tg); q = np.array([-tg[1], tg[0]]); br = breit*np.interp(t, [0, .15, .6, 1], [.75, 1, .85, .30]); o = rng.uniform(-1, 1)*br/2
+            w = np.interp(t, [0, .2, .55, 1], [auf, auf*.62, auf*.28, .02]) - o/br*.45 + rng.normal(0, .16)*streu; d = tg*np.cos(w) + q*np.sin(w); l = lang*rng.uniform(.65, 1.15)*np.interp(t, [0, .3, 1], [.8, 1, .75]); a = p + q*o; b = a + d*l; m = (a + b)/2 + (q*.10 - 0)*l
+            f.st.strich([(sg*a[0], a[1]), (sg*m[0], m[1]), (sg*b[0], b[1])], dick*rng.uniform(.7, 1.15), hx(c0*rng.uniform(.72, 1.30)), 5, 'ende', False, .012 + .006*rng.random())
+    return f
+
+def wimpern(f, oben, n=15, lang=.075, farbe='#0d090b', dick=.0085, seed=3, unten=0):
+    """einzelne Wimpern am Oberlid (aussen laenger, faecherfoermig), ein paar kurze unten"""
+    for sg in (1, -1):
+        rng = np.random.default_rng(seed + (sg < 0)*5); K = kurve(oben, 60)
+        for i in range(n):
+            t = (i + rng.uniform(.2, .8))/n; p = K[int(t*59)]; w = np.interp(t, [0, .35, .7, 1], [112, 92, 62, 28]) + rng.uniform(-7, 7); l = lang*np.interp(t, [0, .3, .8, 1], [.45, .75, 1.1, .95])*rng.uniform(.8, 1.12); d = np.array([np.cos(np.radians(w)), np.sin(np.radians(w))]); m = p + d*l*.55 + np.array([.10*l, -.10*l]); e = p + d*l
+            f.st.strich([(sg*p[0], p[1] - .006), (sg*m[0], m[1]), (sg*e[0], e[1])], dick, farbe, 6, 'ende', False, .014)
+        U = kurve([(.24, 7.205), (.32, 7.192), (.41, 7.205), (.47, 7.24)], 60)
+        for i in range(unten):
+            t = (i + rng.uniform(.2, .8))/unten; p = U[int(t*59)]; w = np.radians(np.interp(t, [0, 1], [-100, -35]) + rng.uniform(-8, 8)); l = lang*.38*rng.uniform(.8, 1.2); f.st.strich([(sg*p[0], p[1]), (sg*(p[0] + np.cos(w)*l*.5), p[1] + np.sin(w)*l*.5), (sg*(p[0] + np.cos(w)*l), p[1] + np.sin(w)*l)], dick*.6, farbe, 5, 'ende', False, .012)
+    return f
+
+def straehnenton(f, hell=1.55, dunkel=.62, n=210, seed=2):
+    """Haar nicht einfarbig: jede Straehne etwas heller oder dunkler (matt, kein Glanz)"""
+    t = f.teile['haare'][-1]; C = np.array(t.C, float); K = f.kf; d = np.array(t.V) - K.c; a = np.arctan2(d[:, 0], d[:, 2])/(2*np.pi) + .5; r = np.random.default_rng(seed).uniform(0, 1, n + 1); r[-1] = r[0]; m = np.interp(a*n, np.arange(n + 1), r); C *= (dunkel + (hell - dunkel)*m**1.4)[:, None]; t.C = np.clip(C, 0, 1); return f
+
+def kopfform(f, ohrfrei):
+    """Kopfumriss fuer Haare ohne Ohrzacken. ohrfrei: Haare liegen am Schaedel, das Ohr steht davor; sonst liegen sie glatt ueber dem Ohr"""
+    K = Kopfform(f.V, f.J, f.kopf*f.masst()); T = koerper(); T = T[f.V[T].mean(1)[:, 1] > f.J['mixamorig:Head'][0][1] - 1.2*K.skal]; a, b, c = (f.V[T[:, i]] for i in range(3)); e1, e2 = b - a, c - a; tv = K.c - a; q = np.cross(tv, e1); f2 = (e2*q).sum(1); mi = K.R.copy(); ma = K.R.copy()
+    for i, e in enumerate(K.E):
+        for j, z in enumerate(K.A):
+            d = K.richt(z, e); p = np.cross(d, e2); det = (e1*p).sum(1); det = np.where(abs(det) < 1e-12, 1e-12, det); u = (tv*p).sum(1)/det; v = (q @ d)/det; t = f2/det; ok = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (t > .3)
+            if ok.any(): mi[i, j] = t[ok].min(); ma[i, j] = t[ok].max()
+    nb = lambda R: [np.roll(R, 1, 1), np.roll(R, -1, 1), np.vstack([R[:1], R[:-1]]), np.vstack([R[1:], R[-1:]])]; gl = lambda R, n: R if n == 0 else gl(.5*R + .125*sum(nb(R)), n - 1)
+    R = gl(mi, 2) if ohrfrei else gl(np.max([ma] + nb(ma), 0), 5); az = np.degrees(K.A); s_ = np.clip((np.minimum(az, 360 - az) - (30 if ohrfrei else 46))/16, 0, 1)[None]; K.R = K.R*(1 - s_) + R*s_; f.kf = K; return f
+
+def grund():
+    """Lage jedes Kopfpunktes im Grundgesicht (fuer web/gesicht-detail.js): bei allen Figuren gleiche Reihenfolge"""
+    f = Figur(dict(id='dl.krueger')); T = koerper(); T = T[np.isin(T, np.where(f.W0[:, f.names.index('mixamorig:Head')] > .3)[0]).any(1)]; u = np.unique(T); json.dump(np.round(base()[0][u], 4).ravel().tolist(), open(AUS.replace('dl-', 'gesicht-grund.json'), 'w'), separators=(',', ':')); print('Grundgesicht', len(u))
+
+LID_DU = [(.155, 7.245), (.215, 7.325), (.31, 7.362), (.40, 7.355), (.48, 7.325), (.53, 7.322)]; LID_KR = [(.165, 7.265), (.215, 7.33), (.30, 7.362), (.39, 7.352), (.47, 7.30), (.515, 7.262)]
 def du():
     f = Figur(dict(id='dl.du', name='Du (Dachluke)', kopf=1.04, makro=dict(gender=0, age=.47, muscle=.46, weight=.42, height=.18), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen().mund(zahn='#f4efe4')
-    f.haar(dict(pony=11, seite=-14, hinten=-40, lang=.25, langvorn=.12, dicke=.13, farbe='#15131a', breite=15, wild=.45, reihen=3, stirn=36))
+    schief(f, auge=.012, braue=.018, mund=-.012, nase=-.010, kiefer=.006); f.striche_gesicht().augen().mund(zahn='#f4efe4'); wimpern(f, LID_DU, 24, .036, dick=.0062)
+    brauenhaar(f, [(.075, 7.475), (.20, 7.512), (.36, 7.530), (.52, 7.478)], 120, .056, .044, '#2a1d18', 4, .0062)
+    kopfform(f, False).haar(dict(pony=11, seite=-14, hinten=-40, lang=.25, langvorn=.12, dicke=.13, farbe='#1c1517', breite=5.0, wild=.55, reihen=6, stirn=36)); straehnenton(f)
     f.kleid('toigo_wool_pants', ['#4c5866']).kleid('toigo_fisherman_sweater', ['#71859a'], lift=.10, falten=.05); f.fertig(AUS + 'du.glb')
 
 def halskranz(f, farbe='#9d988f'):
     """duenner grauer Haarkranz an den Seiten und hinten: viele kurze, anliegende Straehnen"""
-    f.kf = K = Kopfform(f.V, f.J, f.kopf*f.masst()); D = np.radians; V = []; T = []; C = []; rng = np.random.default_rng(4); S = K.skal; o = 0; c0 = hexc(farbe)
-    for r in range(7):
-        for i in range(96):
-            d = 70 + 220*(i + .5*(r % 2))/96 + rng.uniform(-1, 1); u = abs(d - 180)/110; oben = 24 - 12*u**3; unten = -27 + 24*u**2.2; e0 = oben + (unten - oben)*r/7 + rng.uniform(-3, 3)
+    kopfform(f, True); K = f.kf; D = np.radians; V = []; T = []; C = []; rng = np.random.default_rng(4); S = K.skal; o = 0; c0 = hexc(farbe)
+    for r in range(13):
+        for i in range(190):
+            d = 70 + 220*(i + .5*(r % 2))/190 + rng.uniform(-1.1, 1.1); u = abs(d - 180)/110; oben = 24 - 12*u**3 + 3.5*np.sin(d*.31) + 2.5*np.sin(d*.83); unten = -27 + 24*u**2.2; e0 = oben + (unten - oben)*r/13 + rng.uniform(-2.5, 2.5)
             if d < 105 or d > 255: e0 = max(e0, -2)
-            e1 = e0 - rng.uniform(8, 13); w = rng.uniform(1.3, 2.1); P = []
+            if r == 0 and rng.random() < .45: continue
+            frei = rng.random() < .10; l = rng.uniform(9, 17); e1 = e0 - l; w = rng.uniform(.34, .62); vor = rng.uniform(-4, 4) + (3.5 if d < 180 else -3.5)*rng.uniform(0, 1); P = []; ab = .13 if frei else .045
             for q in np.linspace(0, 1, 5):
-                e = e0 + (e1 - e0)*q; h = .05*np.sin(np.pi*min(1, q*.7 + .2)) + .012*(7 - r)/7; b = w*(1 - q**2*.8)
-                P += [K.p(D(d - b), D(e), h*.5), K.p(D(d), D(e), h + .012), K.p(D(d + b), D(e), h*.5)]
-            V += P; C += [c0*rng.uniform(.78, 1.12)]*15
+                e = e0 + (e1 - e0)*q; dd = d + vor*q*q; h = ab*np.sin(np.pi*min(1, q*.7 + .15))*(1 + frei*q) + .016*(13 - r)/13; b = w*(1 - q**2*.85)
+                P += [(K.p(D(dd), D(e), h + .010), K.richt(D(dd), D(e)), b*.0175*1.5*S)]
+            M_ = np.array([q[0] for q in P]); tg = np.gradient(M_, axis=0); Q = []
+            for k, (m, nr, b) in enumerate(P): s_ = np.cross(tg[k], nr); s_ /= max(np.linalg.norm(s_), 1e-9); Q += [m - s_*b - nr*.006, m, m + s_*b - nr*.006]
+            P = Q; V += P; C += [c0*rng.uniform(.62, 1.18)]*15
             for q in range(4):
                 for k in range(2): a = o + q*3 + k; T += [(a, a + 3, a + 1), (a + 1, a + 3, a + 4)]
             o += 15
     V = np.array(V); T = np.array(T); n = normalen(V, T); aus = ((V - K.c)*n).sum(1).sum() > 0; T = T if aus else T[:, ::-1]
-    f.dazu('haare', Teil(V, T, np.clip(np.array(C), 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=.35)); return f
+    f.dazu('haare', Teil(V, T, np.clip(np.array(C), 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=0)); return f
 
 def krueger():
     f = Figur(dict(id='dl.krueger', name='Krüger', kopf=1.0, makro=dict(gender=1, age=.80, muscle=.55, weight=.86, height=.5), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen().mund(zahn='#dccfae'); halskranz(f)
+    schief(f, auge=-.016, braue=-.026, mund=.016, nase=.018, kiefer=-.010); f.striche_gesicht().augen().mund(zahn='#dccfae'); wimpern(f, LID_KR, 13, .026, '#2a211c', .0055); halskranz(f)
+    brauenhaar(f, [(.085, 7.50), (.22, 7.565), (.36, 7.60), (.51, 7.535)], 170, .095, .078, '#8d877e', 9, .0075, 1.4, 1.05)
     f.kleid('toigo_wool_pants', ['#3b3a3f'])
     hy, ny, sx = f.g('Hips')[1], f.g('Neck')[1], abs(f.g('LeftArm')[0])
     def hemd(V):   # Unterhemd: tiefer runder Ausschnitt, schmale Traeger, Armloch frei
@@ -152,6 +207,6 @@ def teile():
     aus['ohr'] = dict(V=r(P, 4), T=T.ravel().tolist(), rand=rand.tolist()); json.dump(aus, open(AUS + 'teile.json', 'w'), separators=(',', ':'))
 
 FRAU = dict(gender=0, age=.42, muscle=.45, weight=.45, height=.2)
-ALLE = dict(du=du, krueger=krueger, hand=lambda: hand('hand', 'dl.du', FRAU, '#ecc3a2', '#dc8a72'), handl=lambda: hand('handl', 'dl.du', FRAU, '#ecc3a2', '#dc8a72', links=True), teile=teile)
+ALLE = dict(du=du, krueger=krueger, hand=lambda: hand('hand', 'dl.du', FRAU, '#ecc3a2', '#dc8a72'), handl=lambda: hand('handl', 'dl.du', FRAU, '#ecc3a2', '#dc8a72', links=True), teile=teile, grund=grund)
 if __name__ == '__main__':
     for x in sys.argv[1:] or ALLE: ALLE[x]()
