@@ -20,3 +20,6 @@ if __name__=='__main__':
         a,b=[Image.open(f'{W}/out/{x}').convert('RGB') for x in sys.argv[2:4]]; T=Image.new('RGB',(a.width*2+36,a.height+24),D)
         for i,(im,t) in enumerate(((a,'VORHER'),(b,'JETZT'))): e=ImageDraw.Draw(im); e.text((im.width/2,im.height-50),t,font=F(120),fill='#ffffff',stroke_width=9,stroke_fill=D,anchor='ms'); T.paste(im,(12+i*(a.width+12),12))
         T.save(f'{W}/out/muskeln_vorher_jetzt.jpg',quality=92); print(T.size)
+    if w.startswith('kombi'):
+        N=re.findall(r"\(s(\d+),'([^']+)','([^']+)'",open(f'{W}/src/waffen2.py').read()); t=int(w[-1]); N=N[(t-1)*10:t*10]; tafel(f'{W}/out/kombi_{N[0][0]}_bis_{N[-1][0]}.jpg',f'NUNCHAKU + RIESENSCHWERT + SENSE: {N[0][0]} BIS {N[-1][0]}',[(f'{W}/out/s{a}g.jpg',a,b,c) for a,b,c in N])
+    if w=='held': N=dict(re.findall(r" v6\((\d+),'([^']+)'",open(f'{W}/src/figuren.py').read())); tafel(f'{W}/out/held_A_bis_D.jpg','DEIN HELD: WELCHER BART?',[(f'{W}/out/f{71+i}g.jpg','ABCD'[i],N[str(71+i)],('Gepflegt und kurz','Dicht und kräftig','Geht bis zum Hals','Haare an den Seiten rasiert')[i]) for i in range(4)])

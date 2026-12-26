@@ -246,7 +246,20 @@ def f_halb(f):
     f.ring((180,59),.066,.030)
     for q in(1,-1): f.str(q*70,20,(.25,1,0),1.18,.12,(q*.04,-.03,-1.7),auf=.035,ab=.055,seg=20,jit=.02,tip=3.4,flach=.34); f.str(q*64,21,vv(q*.24,-.16,-.75),1.00,.080,(q*.01,-.02,-1.9),auf=.040,ab=.050,seg=18,jit=.02,ton=1.0,tip=3)
     f.str(12,24,vv(.35,-.8,.5),.62,.055,(.42,-.05,-1.8),auf=.03,ab=.05,seg=15,jit=.02); f.str(-9,24,vv(-.35,-.8,.5),.46,.045,(-.50,-.05,-1.8),auf=.03,ab=.05,seg=14,jit=.02)
-STIL=dict(wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
+def f_gelt(f,kurz=False):
+    """schwarz, mit Gel nach hinten gekaemmt: spitzer Ansatz, Laengsrillen, Spitzen im Nacken; kurz: Seiten rasiert"""
+    an=lambda az: rand(f,az,2)-1.0*math.exp(-abs(az)/9)+5*math.exp(-((abs(az)-34)/13)**2)
+    for az in np.arange(-66,67,4.4): zug(f,az,an(az),(180-az*.55,-8),.088,hoch=.092*max(.30,cs(az*1.12))+f.r.uniform(-.006,.006),auf=.010,ab=.020,flach=.40,bogen=.24,tip=3.5,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),wurzel=.40)
+    for az in np.arange(-58,59,10.5): zug(f,az+f.r.uniform(-2,2),an(az)+13,(180-az*.55,-12),.105,hoch=.088*max(.34,cs(az*1.1)),auf=.036,ab=.030,flach=.42,bogen=.22,tip=3,seg=20,zacken=0,mitte=(sn(az)*.88,.18,1.05))
+    for az in(-47,-29,-13,6,21,38,52): zug(f,az,an(az)+7,(180-az*.55,-6),.020,hoch=.112*max(.32,cs(az*1.12)),auf=.034,ab=.03,flach=.6,bogen=.24,tip=2.2,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),ton=1.0)
+    if not kurz:
+        for q in(1,-1):
+            for az in(71,78,86,94,103,113,124,137,152):
+                for k in(2,13,25): zug(f,q*az,rand(f,q*az,k),(q*(158+az*.10),-30+k*.4),.088,hoch=.010,auf=.010+k*.0005,ab=.022,flach=.34,tip=3.5,zacken=0,seg=16)
+    f.reihe(-18,118,242,11,(.30,1,0),.40 if not kurz else .20,.13,(0,.42,-.95),flach=.32,auf=.018,ab=.045,jit=.04,tip=2.2,seg=14)
+    if not kurz: f.reihe(-6,126,234,9,(.35,1,0),.44,.13,(0,.55,-.9),flach=.32,auf=.030,ab=.06,jit=.05,tip=2.2,seg=14)
+def f_geltkurz(f): f_gelt(f,True)
+STIL=dict(gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
 def haar_mat(name,c,st=.35,glanz=0.0):
     """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
     def fn(n):
@@ -254,7 +267,7 @@ def haar_mat(name,c,st=.35,glanz=0.0):
         if not glanz: return b
         g=n.add('ShaderNodeAttribute',attribute_name='haarglanz').outputs['Fac']; return n.mix(n.math('MULTIPLY',n.step(g,.35,.45),glanz),b,hexc(c[3]))
     return toon(name,c[0],c[1],c[2],t1=.40,t2=.10,soft=.02,brush=0,rim=st,base_fn=fn,line_id=.35)
-GLANZ=dict(samurai=.9,scheitel=.7,lang=.7,jung=.8,zurueck=.6,seite=.7,halb=.8,dutt=.6)
+GLANZ=dict(gelt=0,geltkurz=0,samurai=.9,scheitel=.7,lang=.7,jung=.8,zurueck=.6,seite=.7,halb=.8,dutt=.6)
 def strichstaerke(o,K):
     g=o.vertex_groups.new(name='strich'); K=np.round(np.array(K),2)
     for k in np.unique(K): g.add(np.where(K==k)[0].tolist(),float(k),'REPLACE')

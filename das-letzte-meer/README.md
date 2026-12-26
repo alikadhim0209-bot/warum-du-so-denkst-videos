@@ -20,6 +20,12 @@ Zweite Runde (Gesichtsform von Nummer 6, etwas weniger Muskeln, Doppelwaffen):
 - `auswahl2/4_muskeln_vorher_jetzt.jpg` – Vergleich der Muskeln (Werte `KRAFT`, `EXTRA`, `ARM` in `held2.py`)
 - Tafeln: `tafel2.py gesichter | waffen1 | waffen2 | muskeln VORHER JETZT`
 
+Dritte Runde (Held festgelegt: lila Augen, schwarze Haare nach hinten gegelt, Vollbart, helle Haut; Waffe aus Nunchaku, Riesenschwert und Sense):
+
+- `auswahl3/1_held_A_bis_D.jpg` – vier Bart- und Haarlängen (in `figuren.py` Nummer 71 bis 74)
+- `auswahl3/2_waffen_1_bis_10.jpg`, `auswahl3/3_waffen_11_bis_20.jpg` – 20 Kombi-Waffen (`waffen2.py`, Bilder mit `P=waffen2.py L=s waffen.sh "1 2 3" gross`)
+- `auswahl3/4_held_in_der_welt.jpg` – neuer Held in der Szene (noch mit dem alten Schwert)
+
 Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
 
 ## Neu bauen

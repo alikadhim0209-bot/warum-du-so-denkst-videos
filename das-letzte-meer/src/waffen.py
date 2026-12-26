@@ -52,7 +52,7 @@ class Teile:
         return O+[band('Wicklung',P,N,Vector((0,0,1)),L/g*1.12,dick,False,mat or s.wr)]
     def knauf(s,z,r=.03,ring=True): O=[dreh([(z-.050,r*.45),(z-.044,r*.85),(z-.026,r*1.05),(z-.010,r*.90),(z,r*.66)],s.br)]; return O+([torus('KR',T_(0,0,z-.068)@RX,r*.70,r*.20,s.st,1,1,24,8)] if ring else [])
     def reif(s,z,r,h=.012,mat=None,M=ID): return dreh([(z-h,r*.90),(z-h*.8,r),(z+h*.8,r),(z+h,r*.90)],mat or s.br,M)
-    def kette(s,K,L=.050,W=.034,r=.0068,mat=None): C=kurve([(p[0],0,p[1]) if len(p)==2 else p for p in K],80); return chain('Kette',[Vector(p) for p in C],mat or s.st,L,W,r)
+    def kette(s,K,L=.050,W=.034,r=.0068,mat=None): C=kurve([(p[0],0,p[1]) if len(p)==2 else p for p in K],80); g=float(np.linalg.norm(np.diff(C,axis=0),axis=1).sum()); L=(g-1e-4)/(.8*max(2,round(g/(.8*L)))); return chain('Kette',[Vector(p) for p in C],mat or s.st,L,W,r)
     def anker(s,z,g=1.0,mat=None,dicke=.016):   # Ankerkopf: Scheitel bei z, Arme biegen nach unten zurueck
         O=[]
         for q in(1,-1): O.append(streifen([(0,z),(q*.09*g,z-.012*g),(q*.165*g,z-.062*g),(q*.200*g,z-.150*g)],[.050*g,.046*g,.034*g,.018*g],dicke,mat or s.st)); O+=klinge([(q*.150*g,z-.150*g),(q*.176*g,z-.200*g),(q*.212*g,z-.275*g)],[(q*.212*g,z-.275*g),(q*.238*g,z-.185*g),(q*.262*g,z-.115*g),(q*.200*g,z-.140*g)],[.012*g,.016*g,.003*g],dicke*.8,mat or s.st,s.ka)
@@ -177,6 +177,8 @@ def baue(nr):
         outline(o,.0024)
     for m,(u,h) in gl.items(): N_=bpy.data.materials[m].node_tree.nodes; N_['ZO'].outputs[0].default_value=float(h); N_['ZU'].outputs[0].default_value=float(u)
     return O
-if __name__=='__main__':
-    from scene import *; import time; t0=time.time(); nr=int(sys.argv[1]); gr='gross' in sys.argv; clear(); O=baue(nr); hoch=max(v.co.z for o in O for v in o.data.vertices)*2; print('BAU',round(time.time()-t0,1),flush=True); s=render_setup((1080,1080) if gr else (460,460),8 if gr else 3); w=bpy.data.worlds.new('W'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=hexc('#4a4860'); w.node_tree.nodes['Background'].inputs[1].default_value=.42
-    sun((54,0,-38),2.8,'#fff0dc'); sun((-60,0,-32),2.4,'#9fd0ff',name='K'); a=math.radians(13); c=Vector((0,0,-.02 if hoch>1.7 else 0)); cam(c+Vector((math.sin(a)*5.9,-math.cos(a)*5.9,.35)),c,lens=95 if hoch>1.7 else 98); h=W[nr-1][3]; frame(f'{WD}/out/w{nr}{"g" if gr else ""}.jpg',dict(bg=tuple(int(h[i:i+2],16)/255 for i in(5,3,1)),bloom=.45,vig=0,line=.8),1.0); print('ENDE',round(time.time()-t0,1)); quit_()
+def zeige(W_,nr,gr,pre='w'):
+    global W; W=W_; import time; t0=time.time(); clear(); O=baue(nr); hoch=max(v.co.z for o in O for v in o.data.vertices)*2; print('BAU',round(time.time()-t0,1),flush=True); s=render_setup((1080,1080) if gr else (460,460),8 if gr else 3); w=bpy.data.worlds.new('W'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=hexc('#4a4860'); w.node_tree.nodes['Background'].inputs[1].default_value=.42
+    sun((54,0,-38),2.8,'#fff0dc'); sun((-60,0,-32),2.4,'#9fd0ff',name='K'); a=math.radians(13); c=Vector((0,0,-.02 if hoch>1.7 else 0)); cam(c+Vector((math.sin(a)*5.9,-math.cos(a)*5.9,.35)),c,lens=95 if hoch>1.7 else 98); h=W[nr-1][3]; frame(f'{WD}/out/{pre}{nr}{"g" if gr else ""}.jpg',dict(bg=tuple(int(h[i:i+2],16)/255 for i in(5,3,1)),bloom=.45,vig=0,line=.8),1.0); print('ENDE',round(time.time()-t0,1)); quit_()
+from scene import *
+if __name__=='__main__': zeige(W,int(sys.argv[1]),'gross' in sys.argv)
