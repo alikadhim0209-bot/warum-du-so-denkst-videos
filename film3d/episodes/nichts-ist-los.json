@@ -560,7 +560,8 @@
      "line": "l5",
      "word": 0,
      "prompt": "ceramic coffee cup slammed down hard on its saucer, sharp clink with a short rattle, close, dry",
-     "secs": 0.9
+     "secs": 0.9,
+     "at": 0.02
     }
    ],
    "note": "EIGENES BILD: Lenas Tasse, hart abgestellt, Kaffee ist auf die Untertasse geschwappt."
@@ -1598,7 +1599,9 @@
      "line": "l22",
      "word": 2,
      "prompt": "cup put down softly",
-     "secs": 0.6
+     "secs": 0.6,
+     "at": 0.02,
+     "gain": 0.7
     }
    ],
    "note": "EIGENES BILD: beide Tassen dicht nebeneinander."
