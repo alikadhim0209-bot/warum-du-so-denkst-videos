@@ -348,4 +348,7 @@ def spielkarten(stapel=24, offen=(('7', 'herz'), ('10', 'pik'), ('9', 'karo'), (
         for i in range(5 if an else 0): a = (i-2)*9; karte(hi, s*(abstand-.030*math.cos(math.radians(a))), (i-2)*.017, i*.0005, 90*s+a*s)
     return done(b, 'spielkarten', (0, 0, 0))
 DINGE = {k: v for k, v in list(globals().items()) if callable(v) and getattr(v, '__module__', '') == __name__ and not k.startswith('_') and k not in ('keks', 'muenze', 'scheine', 'buendel', 'gurke', 'traube', 'strick', 'wolle', 'lathe_x', 'lathe_y', 'p_join', 'schalstapel', 'karte_img')}
+def kaefig_tuch(**k): import props_kaefig as Q; return Q.kaefig_tuch(**k)      # covered bird cage
+def feder(**k): import props_kaefig as Q; return Q.feder(**k)
+DINGE.update(kaefig_tuch=kaefig_tuch, feder=feder)
 def ding(name, **k): return DINGE[name](**k)

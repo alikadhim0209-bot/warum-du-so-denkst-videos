@@ -18,7 +18,7 @@ def _run(ob, rest, frames, pin=None, bend=1.2, kick=None, selfd=.004):
     if pin is not None: g = ob.vertex_groups.new(name='pin'); g.add([int(i) for i in pin], 1., 'REPLACE')
     c = ob.modifiers.new('cloth', 'CLOTH'); s = c.settings; s.quality = 5; s.mass = .35; s.tension_stiffness = s.compression_stiffness = 18; s.shear_stiffness = 8; s.bending_stiffness = bend; s.tension_damping = s.compression_damping = 10; s.shear_damping = 8; s.bending_damping = 1.; s.air_damping = 3.; s.rest_shape_key = k
     if pin is not None: s.vertex_group_mass = 'pin'
-    q = c.collision_settings; q.collision_quality = 2; q.distance_min = .004; q.use_self_collision = True; q.self_distance_min = selfd; q.self_friction = 12; q.friction = 40
+    q = c.collision_settings; q.collision_quality = 2; q.distance_min = .004; q.use_self_collision = selfd is not None; q.self_distance_min = selfd or .004; q.self_friction = 12; q.friction = 40
     c.point_cache.frame_start = 1; c.point_cache.frame_end = frames; sc = bpy.context.scene; sc.frame_end = frames
     for f in range(1, frames+1): sc.frame_set(f); f % 10 or print("  Bild", f, flush=True)
     e = ob.evaluated_get(bpy.context.evaluated_depsgraph_get()); V = np.empty(len(ob.data.vertices)*3, 'f4'); e.data.vertices.foreach_get('co', V); return V.reshape(-1, 3)
