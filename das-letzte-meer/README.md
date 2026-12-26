@@ -52,7 +52,7 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 
 ## Kampf „Mond und Sonne“
 
-`kampf-mond-und-sonne.mp4` – Held gegen das Ungeheuer, 28,5 Sekunden, 9:16, 30 Bilder pro Sekunde. Mond-Angriffe: dunkel mit Silberrand. Sonnen-Angriffe: Gelb bis Rot.
+`kampf-mond-und-sonne.mp4` – Held gegen das Ungeheuer, 28 Sekunden, 9:16, 30 Bilder pro Sekunde. Endet direkt nach dem letzten Satz, ohne schwarzes Bild (`ENDE` in `kampf_schnitt.py`). Mond-Angriffe: dunkel mit Silberrand. Sonnen-Angriffe: Gelb bis Rot.
 
 1. `kf.sh sim "F1 F2 … F11"` – Kleidung und Kette berechnen
 2. `kf.sh test "F1:0,20 F4:41" bogen` – kleine Probebilder als Bogen

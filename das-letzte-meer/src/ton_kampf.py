@@ -144,6 +144,6 @@ for i,j in GR:                 # jeder Satz liegt mindestens 9 dB ueber dem Rest
     if j-i<.2*sr: continue
     ab=R(vb[i:j][np.abs(ve[i:j])>.018])-R(mb[i:j]); fehlt=max(0,9-ab); hv=min(5.,fehlt*.6,max(0,20*np.log10(.85/np.abs(V_[i:j]).max()))+2); hm=min(7.,fehlt-hv); gv[i:j]=10**(hv/20); gm[max(0,i-1500):j+1500]=10**(-hm/20); print(f'Satz {i/sr:.2f}-{j/sr:.2f}: Abstand {ab:.1f} dB, Stimme +{hv:.1f}, Rest -{hm:.1f}')
 gl=lambda g: np.convolve(np.pad(g,2400,mode='edge'),np.hanning(4801)/np.hanning(4801).sum(),'valid'); V_=V_*gl(gv)[:,None]; M=M*gl(gm)[:,None]
-M=np.tanh((M+V_)*1.12)*.93; f=np.ones(N); j=int(.8*sr); e_=int(DAUER*sr); f[e_-j:e_]=np.linspace(1,0,j)**1.3; f[e_:]=0; M=(M*f[:,None])[:e_]
+M=np.tanh((M+V_)*1.12)*.93; f=np.ones(N); j=int(.05*sr); e_=int(DAUER*sr); f[e_-j:e_]=np.linspace(1,0,j)**1.3; f[e_:]=0; M=(M*f[:,None])[:e_]
 wavfile.write('/dev/shm/tk.wav',sr,M.astype(np.float32)); r_=subprocess.run(['ffmpeg','-hide_banner','-i','/dev/shm/tk.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr; L_=float(re.findall(r'I:\s+(-?[\d.]+) LUFS',r_)[-1]); gq=10**((-14-L_)/20); M=np.where(np.abs(M*gq)>.70,np.sign(M)*(.70+.19*np.tanh((np.abs(M*gq)-.70)/.19)),M*gq); print('LUFS vorher',L_,'Spitze',np.abs(M).max())
 wavfile.write('../ton_kampf.wav',sr,(np.clip(M,-1,1)*32767).astype(np.int16)); np.save('/dev/shm/vo.npy',V_[:e_:48]); print('Dauer',round(e_/sr,2),{k:round(v,2) for k,v in s.items()})

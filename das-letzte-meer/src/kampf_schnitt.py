@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from titel import *
 from titel import _c
 from kampf_post import looks, FR
-A=looks(); FOLGE=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11']; PLAN=[(f,A[f]().nr()) for f in FOLGE]; GES=sum(n for _,n in PLAN); FE=WD+'/fertig_k'
+A=looks(); FOLGE=['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11']; PLAN=[(f,A[f]().nr()) for f in FOLGE]; GES=sum(n for _,n in PLAN); FE=WD+'/fertig_k'; ENDE=844      # Schluss gleich nach dem letzten Satz
 MONDC=((250,244,240),(196,150,120)); SONC=((150,236,255),(24,60,232))
 def ruf(im,txt,t,d,y,size,art,win=-.10):
     """Angriffsname: schlaegt gross ein, zittert kurz, reisst nach oben weg"""
@@ -30,15 +30,14 @@ def bild(n):
     if nm=='F7': im=ruf(im,'SONNE!',t-.62,1.05,1610,300,'sonne') if not(1.085<=t<1.2) else im
     if nm=='F9': im=untertitel(im,['Mond und Sonne.'],t-.04,1.40,1590,66); im=ruf(im,'FINSTERNIS!',t-1.48,1.32,1640,192,'beide',-.07)
     if nm=='F11':
-        im=untertitel(im,['Das war erst','der Anfang.'],t-2.1,1.75,1500,66)
-        if t>d-.45: im=(im*(1-.96*ez((t-d+.45)/.42))).astype(np.uint8)
+        im=untertitel(im,['Das war erst','der Anfang.'],t-2.1,2.4,1500,66)      # bleibt bis zum Schluss stehen, kein schwarzes Ende
     return im
 if __name__=='__main__':
     os.makedirs(FE,exist_ok=True); m=sys.argv[1]
     if m=='bild': cv2.imwrite(sys.argv[3],bild(int(sys.argv[2])))
     if m=='teil':
         for i in range(int(sys.argv[2]),GES,int(sys.argv[3])): cv2.imwrite(f'{FE}/{i:04d}.jpg',bild(i),[cv2.IMWRITE_JPEG_QUALITY,97])
-    if m=='film': subprocess.run(f"ffmpeg -y -hide_banner -loglevel error -framerate 30 -i {FE}/%04d.jpg -i {WD}/ton_kampf.wav -c:v libx264 -preset medium -crf 19 -maxrate 16M -bufsize 28M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv -af loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000 -c:a aac -b:a 256k -shortest -movflags +faststart {WD}/kampf-mond-und-sonne.mp4",shell=True,check=True)
+    if m=='film': subprocess.run(f"ffmpeg -y -hide_banner -loglevel error -framerate 30 -i {FE}/%04d.jpg -i {WD}/ton_kampf.wav -c:v libx264 -preset medium -crf 19 -maxrate 16M -bufsize 28M -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709:out_range=tv -af loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000,afade=t=out:st={ENDE/30-.18:.3f}:d=0.18 -frames:v {ENDE} -t {ENDE/30:.4f} -c:a aac -b:a 256k -movflags +faststart {WD}/kampf-mond-und-sonne.mp4",shell=True,check=True)
     if m=='probe':   # probe k n F1 F2 F11 -> Ausschnitt aus fertigen Einstellungen (Bilder); probe film F1 F2 F11 -> Video mit passendem Ton
         st={}; q=0
         for nm,anz in PLAN: st[nm]=(q,anz); q+=anz
