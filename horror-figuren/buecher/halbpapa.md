@@ -1,0 +1,166 @@
+# Papa, warum siehst du so aus? (`halbpapa`), Langfilm, rund 7 Minuten, drei Teile
+
+**Kennwort:** `halbpapa` · **Neufassung von:** „Papa, warum siehst du so aus?“ (Spanien) · **Bestellung 26.12.** · 9:16, nach `FILMREGELN.md`, `LANGFILM.md`, `VEROEFFENTLICHEN.md`
+
+**Logline:** Zwei Väter klopfen an die Scheiben eines Lkw. Von beiden siehst du nur das halbe Gesicht. Du hast drei Sekunden, um den richtigen reinzulassen.
+
+## Was wirklich passiert
+1. Etwas hat Papas Handy gestohlen. Es lernt Menschen auswendig: erst die Stimme, dann das Gesicht. Es besteht immer aus **zwei halben** Wesen, die zusammen einen Menschen ergeben. Es kann nur sagen, was es gehört hat. Licht zerstört es.
+2. Der echte Papa hat gemerkt, dass jemand sich als er meldet, und ist zurückgefahren. Er brüllt aus dem Keller: „Bleib in deinem Zimmer!“
+3. **Der echte Sohn tut genau das.** Er springt nie aus dem Fenster. Der Junge, der rennt, ist ab diesem Moment die Kopie. Sie hat ihn so gut gelernt, dass sie selbst glaubt, sie wäre er.
+4. Im Lkw ruft der echte Sohn an. Er sitzt sicher in seinem Zimmer.
+
+**Schnittpunkt der Wendung:** Zwischen „Du sagst nichts“ und „Dann rennst du“ liegt ein ganz kurzes Schwarz. Man sieht nie, wie er springt.
+
+**„Du“** = Emil, 17. Dem echten Emil passiert nichts, er sitzt am Ende sicher hinter seiner Tür.
+
+---
+## TEIL 1
+### 1. Drei Sekunden, 0:00
+- *Fahrerhaus eines Lkw, nachts. Links zieht sich ein Mann an der Scheibe hoch, blauer Overall, Beule an der Stirn. Rechts derselbe. Von beiden liegt eine Gesichtshälfte im Schwarz*
+- **Erzähler:** Links klopft Papa an die Scheibe. Rechts klopft auch Papa. Von beiden siehst du nur das halbe Gesicht.
+- **Erzähler:** Einer ist nicht dein Vater. Und du hast drei Sekunden.
+### 2. Pling, Uhr 3:00
+- *Jugendzimmer, Lichterkette aus, Schreibtisch, Fahrradhelm, ein gerahmtes Foto: Papa und Emil vor dem Lkw. Knall von unten. Emil sitzt im Bett*
+- **Erzähler:** Zwanzig Minuten vorher. Drei Uhr nachts. Ein Knall weckt dich.
+- *Kalender: „Papa Spanien“ bis Freitag*
+- **Erzähler:** Papa fährt Lkw. Bis Freitag ist er in Spanien. Du bist allein zu Hause.
+- *Chatfenster groß: „Bist du wach?“*
+- **Erzähler:** Du schreibst ihm. Bist du wach?
+- *Stille. Dann von unten: Pling*
+- **Erzähler:** Unten in der Küche macht es Pling.
+- *Er wählt. Von unten klingelt Papas Klingelton. Es wird abgenommen*
+- **Kopie:** [warmly] Na, Großer? Kannst du nicht schlafen?
+- *Emils Blick geht vom Handy auf den Fußboden*
+- **Erzähler:** Du hörst es zweimal. Im Handy. Und durch den Fußboden.
+- **Du:** [whispers] Papa? Wie heißt unser Codewort?
+- *Nah am Handy: leises Ticken, wie ein Fingernagel auf Blech*
+- **Erzähler:** Für genau so was habt ihr eins. Im Handy tickt es. Dann kommt die Antwort.
+- **Du:** [cheerful, through phone] Kastanie.
+- *Emils Gesicht. Es begreift langsam*
+- **Erzähler:** Das stimmt. Aber das war nicht Papas Stimme. Das war deine. Genau so hast du es gestern am Telefon gesagt.
+### 3. Das Schlüsselloch, 3:04
+- *Emil dreht den Schlüssel. Die Treppe knarrt, Stufe für Stufe*
+- **Erzähler:** Du legst auf. Du schließt ab. Die Treppe knarrt.
+- **Kopie:** [gently] Aufstehen, Großer. Der Bus wartet nicht.
+- *Kreisrunder Blick durchs Schlüsselloch: Brille, Schnurrbart, Lächeln, Daumen hoch, vollkommen reglos. Einblendung daneben: sein Profilbild, exakt gleich*
+- **Erzähler:** Du schaust durchs Schlüsselloch. Papas Brille. Papas Schnurrbart. Daumen hoch. Wie auf seinem Profilbild.
+- *Der Kopf dreht sich langsam ins Flurlicht. Das Gesicht hört in der Mitte auf, glatt wie ein durchgeschnittenes Foto. Dahinter sieht man die Tapete*
+- **Erzähler:** Dann dreht er den Kopf ins Licht. Und da ist keine zweite Hälfte.
+### 4. Notruf, 3:07
+- *Emil auf dem Boden, Rücken am Bett, Handy am Ohr*
+- **Notruf:** Notruf. Was ist passiert?
+- **Du:** [whispers, panicked] Da ist jemand im Haus. Er sieht aus wie mein Vater.
+- **Notruf:** Ist ein Erwachsener bei dir?
+- **Kopie:** [warmly, through door] Alles gut. Papa ist da.
+- **Notruf:** [relieved] Na also. Dann gib ihn mir doch mal kurz.
+- **Du:** Das ist nicht mein Papa!
+- **Notruf:** Ich schicke einen Wagen. Zwanzig Minuten. Bleib so lange bei deinem Vater.
+- *Von tief unten, dumpf, durch zwei Türen*
+- **Papa:** [shouting] Nicht rauskommen! Bleib in deinem Zimmer!
+- *Ein schwerer Schlag. Stille. Emil sieht zum Boden, dann zur Tür*
+- **Erzähler:** Das kam aus dem Keller. Auch mit Papas Stimme. Dann ein Schlag. Dann nichts mehr.
+- *Unter der Tür zwei Schuhspitzen. Eine davon ist nur halb*
+- **Erzähler:** Ein Papa steht vor deiner Tür. Einer liegt im Keller. Welcher ist deiner?
+- ***Schnittstelle 1***
+---
+## TEIL 2
+### 5. Nur Aufnahmen, 3:10
+- *Chat mit Papa, lange Reihe Sprachnachrichten. Emils Daumen tippt eine an. Wiederholung der Aufnahme „Alles gut. Papa ist da.“, diesmal aus dem Handylautsprecher. Vor der Tür dieselben Worte, genau gleichzeitig*
+- **Erzähler:** Du spielst Papas alte Sprachnachrichten ab. Jedes Wort ist gleich. Jede Pause.
+- **Erzähler:** Das Ding vor der Tür kann nichts Neues. Es kann nur, was es gehört hat.
+- *Emil setzt sich auf*
+- **Erzähler:** Aber: Bleib in deinem Zimmer. Das hat Papa noch nie zu dir gesagt. Das war neu.
+- **Erzähler:** Der im Keller ist echt.
+### 6. Der Arm, 3:12
+- *Unter der Tür schiebt sich etwas durch, flach wie Papier: eine Hand, ein Ärmel, noch ein Stück Ärmel. Sie klappt sich im Zimmer auf und tastet über den Teppich*
+- **Erzähler:** Da schiebt sich ein Arm unter der Tür durch. Flach wie Papier. Er wird immer länger.
+- *Emil reißt das Fenster auf, kalte Luft, unten das Dach des Carports, Rasen, Bewegungsmelder aus*
+- **Erzähler:** Du reißt das Fenster auf. Unten auf dem Rasen steht noch einer.
+- *Die Gestalt hebt Papas Handy. Das Display geht an und beleuchtet sie von unten*
+- **Erzähler:** Er hält Papas Handy hoch. Das Licht fällt ihm ins Gesicht.
+- *Halbes Gesicht, die fehlende Seite. An der Schnittkante sitzen dicht an dicht dunkle Klammern wie kleine Finger, sie greifen ins Leere*
+- **Erzähler:** Ein halbes Gesicht. An der Kante sitzen Klammern. Reihe um Reihe. Sie suchen die andere Hälfte.
+- *Es sieht hoch. Sehr lange. Schneller Wechsel: Emils Sommersprossen, sein Schlafanzug, der Leberfleck am Ohr. In dem halben Gesicht unten tauchen nacheinander Sommersprossen auf*
+- **Erzähler:** Er schaut zu dir hoch. Ganz lange. Er lernt dich auswendig. Die Sommersprossen. Den Schlafanzug. Den Leberfleck am Ohr.
+- **Kopie:** [softly] Sag doch mal was, Großer.
+- *Emil am Fenster, Lippen zusammengepresst*
+- **Erzähler:** Du sagst nichts.
+- *SCHWARZ, zehn Bilder. Kein Ton*
+### 7. Der Lkw, 3:16
+- *Emil rennt, voller Sprint, barfuß, Straßenlaternen. Kein Atem in der kalten Luft (sonst sieht man überall Atem). Sein Schatten hat an einer Laterne nur eine Hälfte*
+- **Erzähler:** Dann rennst du. Barfuß. Die Straße runter.
+- **Erzähler:** Am Wendeplatz steht er wirklich. Papas Lkw. Die Fahrertür ist offen.
+- *Er klettert hoch, Hände am Griff, Tür zu, Knopf runter. Im dunklen Rückspiegel sieht man ihn kurz zur Hälfte*
+- **Erzähler:** Du kletterst rein. Türen zu. Licht aus.
+- *Wie im ersten Bild: links Papa, rechts Papa*
+- **Papa:** [desperate, shouting] Mach auf! Der da drüben bin ich nicht!
+- **Kopie:** [desperate, shouting] Mach auf! Der da drüben bin ich nicht!
+- **Erzähler:** Links. Rechts. Dieselben Worte. Dieselbe Beule. Und du hast drei Sekunden.
+- ***Schnittstelle 2***
+---
+## TEIL 3
+### 8. Der Test, 3:19
+- *Emils Daumen über einer Sprachnachricht*
+- **Erzähler:** Es kann nur, was es gehört hat. Also spielst du ihm etwas vor.
+- *Wiederholung der Aufnahme „Na, Großer? Kannst du nicht schlafen?“ aus dem Handy. Rechts bewegen sich die Lippen mit, Wort für Wort*
+- **Erzähler:** Rechts bewegen sich die Lippen mit.
+- *Links sieht Papa ihn an, Tränen in den Augen*
+- **Papa:** [crying] Ich bin die ganze Nacht durchgefahren.
+- **Erzähler:** Das ist neu. Du machst links auf.
+- *Papa fällt ins Führerhaus, schlägt mit der flachen Hand auf den Schalter. Fernlicht, Arbeitsscheinwerfer, alles weiß*
+- **Papa:** Licht! Es verträgt kein Licht!
+- *Draußen rollt sich die Gestalt ein wie ein brennendes Foto, Ränder braun, dann Asche im Scheinwerfer. Die Klammern klappern auf den Asphalt*
+- **Erzähler:** Im Licht hält die Kopie nicht. Sie rollt sich ein wie ein brennendes Foto. Dann ist da nur noch Asche.
+### 9. Es ist vorbei, 3:22
+- *Innenraum wieder dämmrig. Papa atmet schwer, hält sich die Beule*
+- **Papa:** [breathless] Mein Handy ist seit zwei Tagen weg. Gestern hab ich es angerufen. Und ich bin selbst rangegangen.
+- **Papa:** Da hab ich gewendet.
+- **Du:** [relieved] Papa? Ist es vorbei?
+- **Papa:** [tenderly] Ja, Großer. Es ist vorbei.
+- *Umarmung. Papas Hand auf Emils Rücken. Dann hält sie inne*
+- **Papa:** [confused] Warum bist du so kalt?
+- *Im Fußraum leuchtet ein Handy. Papas Handy. Auf dem Display: „Großer ruft an“ mit Emils Foto. Papa sieht auf das Display. Emil sitzt neben ihm, beide Hände leer im Schoß*
+- **Erzähler:** Im Fußraum klingelt Papas Handy. Auf dem Display steht: Großer.
+- *Papa nimmt ab, ohne Emil aus den Augen zu lassen*
+- **Du:** [whispers, through phone] Papa? Ich bin noch in meinem Zimmer. Ich hab nicht aufgemacht. Wo bist du?
+- *Papas Gesicht. Nichts bewegt sich darin*
+### 10. Drei Sekunden, 3:24
+- *Schnelle Rückblende: Fenster, Schwarz, Straße*
+- **Erzähler:** Weißt du noch, wie du aus dem Fenster gesprungen bist? Nein. Weil du nie gesprungen bist.
+- *Emils Finger tasten an die eigene Schläfe, zur Nase, zur Mitte. Sie finden eine Kante. Darunter klicken Klammern*
+- **Erzähler:** Du fasst dir ins Gesicht. Da ist eine Kante. Und Klammern.
+- **Erzähler:** Es hat dich so gut gelernt, dass es selbst geglaubt hat, es wäre du.
+- **Papa:** [trembling] Wie heißt unser Codewort?
+- *Emil öffnet den Mund. Er will „Kastanie“ sagen. Heraus kommt, mit Papas Stimme, die Wiederholung der Aufnahme „Na, Großer? Kannst du nicht schlafen?“. Seine Augen füllen sich mit Tränen, er hält sich den Mund zu*
+- *Papas Hand liegt auf dem Lichtschalter. Sie zittert. Durch die Frontscheibe weit hinten Blaulicht. Rechts an der Scheibe drückt sich die andere halbe Hälfte von Emil ans Glas und klopft*
+- **Erzähler:** Papas Hand liegt auf dem Lichtschalter. Neben ihm sitzt nicht sein Sohn. Und er hat drei Sekunden.
+- *Klick. Weiß. Ende*
+
+**Schlusstafel:** „Ab wann warst du nicht mehr du?“
+
+---
+## Figuren
+1. **Emil** (Du), 17, schmal, viele Sommersprossen, helles Stoppelhaar mit Wirbel, große graublaue Augen, **leichte Augenringe**, Leberfleck am linken Ohr, blauer Schlafanzug mit weißer Paspel.
+2. **Papa**, 49, schwerer Mann, Glatze mit Sonnenflecken, breiter grauer Schnurrbart, dicke Brille mit Klebeband am Bügel, **tiefe Tränensäcke**, rissige Hände, blauer Overall mit Ölfleck in Form eines Herzens an der Brusttasche. **Den Fleck hat die Kopie an der falschen Seite.**
+3. **Die Kopie** (neue Art `halbling`): halber Mensch, senkrecht durchgeschnitten, die Schnittfläche nicht blutig, sondern wie dunkles Fotopapier, darauf Reihen von beweglichen, fingerartigen Klammern. Ein rotes, nasses Auge. Die Zähne laufen bis zum Ohr. Bewegt sich seitwärts wie eine Krabbe. Kann sich flach machen. Kopiert sie jemanden, bewegt sich das Gesicht wie eine Tonaufnahme: immer dieselbe Mimik zum selben Satz.
+4. **Notruf**: nur Stimme und Wellenlinie auf dem Display.
+
+## Faire Hinweise
+Schwarz nach „Du sagst nichts“. Papa ruft „Bleib in deinem Zimmer“. Kein Atem beim Rennen. Halber Schatten, halbes Spiegelbild. „Warum bist du so kalt?“ Emil hat im Lkw nur Sätze gesagt, die er schon einmal gesagt hat oder die aus Wörtern davon bestehen.
+
+## Heikle Stellen
+- Das halbe Gesicht muss wirklich enden: Man sieht die Wand dahinter. Kein schwarzer Schatten.
+- Beide Papas im Lkw exakt gleich, bis auf den Fleck.
+- Lkw nach der Regel „detailreich“: Tritt, Haltegriffe, Fenstergummis, Papiere, Kaffeebecher, Funkgerät, Schlafkoje.
+- Schlüssel, Türgriff, Handy, Schalter: Griffregel.
+- Wiederholte Sätze sind **dieselbe Aufnahme**, nie neu gesprochen.
+
+## Geräusche
+Pling, Klingelton zweimal (nah und durch den Boden), Ticken der Klammern, Treppe, Papierarm auf Teppich, Fenster, Sprint auf Asphalt, Lkw-Tür, Schalter, Knistern, Klammern auf Asphalt.
+
+## Veröffentlichung
+**Titel ganz:** Zwei Väter klopfen an die Scheibe. Einer ist nicht deiner.
+**Teile:** „Papa ruft an. Aber er ist unten in der Küche.“ (Teil 1) · „Sein Gesicht hört in der Mitte auf“ (Teil 2) · „Papa fragt: Warum bist du so kalt?“ (Teil 3)
+**Text:** Papa ist in Spanien. Trotzdem steht er vor deiner Tür. Und im Keller. Und auf dem Rasen. Erfundene Geschichte, mit KI-Hilfe erstellt. #Horrorgeschichte #Gruselgeschichte #Papa #DunkleAkte
+**Erster Kommentar:** „In welcher Sekunde hast du es gemerkt? Schreib die Zeit rein. Habt ihr zu Hause ein Codewort? Dann like, teilen mit Papa und abonnieren.“
