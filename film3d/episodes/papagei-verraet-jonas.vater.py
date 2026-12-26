@@ -3,7 +3,7 @@ python3 episodes/papagei-verraet-jonas.vater.py foto | rahmen [w=720 spp=40 out=
 import os, sys, math; R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+'/lib']
 import film, edit, cv2, bpy, numpy as np; from mathutils import Vector
 SL = 'papagei-verraet-jonas'; BILD = f'{R}/episodes/{SL}.vater.jpg'
-s = dict(id='v1', type='actor', lines=[], pause=1., set='altstadt', variant='tag', focus='viktor', size='halbnah', angle='front', height='augen', move='ruhig', rand=1.03, figur=[.85, .05], actors=[dict(key='viktor', outfit='drinnen', mark='bank', pose='sitzt', emotion='strahlt', staerke=.8, look='kamera')])
+s = dict(id='v1', type='actor', lines=[], pause=1., set='altstadt', variant='tag', focus='viktor', size='nah', angle='front', height='augen', move='ruhig', rand=1.03, hell=1.5, grade=[1.45, .06], actors=[dict(key='viktor', outfit='drinnen', mark='bank', pose='sitzt', emotion='freundlich', staerke=1., look='kamera')])
 E = dict(slug='papagei-vater', lines=[], L={}, shots=[s], T=dict(lines={}, shots=dict(v1=[0., 1.]), dur=1.))
 def foto():
     film.plates(E, None); film.actors(E, None, res=720, spp=16, fr=[12]); im = next(edit.shot_frames(E, s)); cv2.imwrite(BILD, cv2.resize(im, (900, 1600), interpolation=cv2.INTER_AREA)[120:1300], [1, 93]); print('OK foto')

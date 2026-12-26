@@ -195,9 +195,9 @@
      "pose": "haende_tisch",
      "emotion": "aengstlich",
      "look": [
-      -0.45,
-      0.6,
-      -0.1
+      0.42,
+      0.55,
+      -0.15
      ]
     }
    ],
@@ -218,7 +218,21 @@
     "tisch_glas"
    ],
    "sfx": [],
-   "note": "Ruth sitzt nachts allein am Tisch und starrt den zugedeckten Käfig an."
+   "note": "Ruth sitzt nachts allein am Tisch und starrt den zugedeckten Käfig an.",
+   "kamera": [
+    [
+     2.55,
+     -0.1,
+     1.22
+    ],
+    [
+     1.22,
+     -0.27,
+     1.02
+    ],
+    1.05,
+    4.0
+   ]
   },
   {
    "id": "s3",
@@ -269,9 +283,9 @@
      "pose": "haende_tisch",
      "emotion": "genervt",
      "look": [
-      -0.45,
-      0.6,
-      -0.1
+      0.42,
+      0.55,
+      -0.15
      ]
     }
    ],
@@ -292,7 +306,21 @@
     "tisch_glas"
    ],
    "sfx": [],
-   "note": "Ruth ärgert sich: Jemand spielt ihr einen Streich."
+   "note": "Ruth ärgert sich: Jemand spielt ihr einen Streich.",
+   "kamera": [
+    [
+     2.35,
+     -0.16,
+     1.22
+    ],
+    [
+     1.24,
+     -0.33,
+     1.06
+    ],
+    0.66,
+    4.0
+   ]
   },
   {
    "id": "s5",
@@ -361,16 +389,16 @@
    "note": "Überblick: Mutter und erwachsener Sohn am Küchentisch, zwischen ihnen der zugedeckte Käfig.",
    "kamera": [
     [
-     1.75,
-     -3.3,
-     1.4
+     0.2,
+     -3.15,
+     1.5
     ],
     [
      1.75,
-     -0.2,
-     1.0
+     -0.3,
+     0.98
     ],
-    1.75,
+    2.75,
     5.6
    ]
   },
@@ -444,12 +472,14 @@
       {
        "line": "l8",
        "word": 1,
-       "emotion": "lacht"
+       "emotion": "schmunzelt",
+       "staerke": 0.8
       },
       {
        "line": "l8",
        "word": 5,
-       "emotion": "verlegen"
+       "emotion": "verlegen",
+       "staerke": 0.6
       }
      ]
     }
@@ -645,11 +675,11 @@
      "pose": "haende_tisch",
      "emotion": "geschockt",
      "look": [
-      -0.45,
-      0.6,
-      -0.1
+      0.42,
+      0.55,
+      -0.15
      ],
-     "staerke": 0.5,
+     "staerke": 0.35,
      "beats": [
       {
        "line": "l12",
@@ -678,7 +708,21 @@
    ],
    "sfx": [],
    "note": "Ruth begreift: Blick zum Käfig, dann zu Jonas.",
-   "partner": "tisch_b"
+   "partner": "tisch_b",
+   "kamera": [
+    [
+     2.3,
+     -0.15,
+     1.18
+    ],
+    [
+     1.24,
+     -0.35,
+     1.07
+    ],
+    0.46,
+    4.0
+   ]
   },
   {
    "id": "s13",
@@ -781,10 +825,11 @@
      "pose": "haende_tisch",
      "emotion": "traurig",
      "look": [
-      0.3,
-      0.6,
-      -0.25
-     ]
+      -0.42,
+      0.55,
+      -0.12
+     ],
+     "staerke": 0.8
     }
    ],
    "dinge": [
@@ -811,7 +856,21 @@
      "at": 0.0
     }
    ],
-   "note": "Jonas allein im Dunkeln spricht zu seinem Vater."
+   "note": "Jonas allein im Dunkeln spricht zu seinem Vater.",
+   "kamera": [
+    [
+     0.85,
+     0.0,
+     1.2
+    ],
+    [
+     2.25,
+     -0.33,
+     1.1
+    ],
+    0.58,
+    5.6
+   ]
   },
   {
    "id": "s16",
@@ -1036,6 +1095,26 @@
      ],
      "dreh": 12,
      "nah": 1
+    },
+    {
+     "kind": "tasse",
+     "ort": [
+      1.6,
+      -0.7,
+      0.8
+     ],
+     "dreh": 200,
+     "nah": 1
+    },
+    {
+     "kind": "tasse",
+     "ort": [
+      1.93,
+      -0.72,
+      0.8
+     ],
+     "dreh": -20,
+     "nah": 1
     }
    ],
    "weg": [
@@ -1046,16 +1125,16 @@
    "note": "Beide sitzen ruhig zusammen, der Käfig zwischen ihnen.",
    "kamera": [
     [
-     1.75,
-     -3.3,
-     1.4
+     3.05,
+     -3.1,
+     1.5
     ],
     [
      1.75,
-     -0.2,
-     1.0
+     -0.3,
+     0.98
     ],
-    1.75,
+    2.75,
     5.6
    ]
   },
