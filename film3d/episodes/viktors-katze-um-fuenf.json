@@ -443,7 +443,7 @@
      "outfit": "drinnen",
      "mark": "tisch_a",
      "pose": "haende_tisch",
-     "emotion": "genervt",
+     "emotion": "misstrauisch",
      "look": "lena",
      "empty": "RL",
      "props": [
@@ -457,7 +457,7 @@
        "flach": 1,
        "dreh": 8,
        "data": {
-        "screen": "episodes/viktors-katze-um-fuenf.aufnahme.png"
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
        }
       }
      ],
@@ -562,7 +562,7 @@
        "flach": 1,
        "dreh": 188,
        "data": {
-        "screen": "episodes/viktors-katze-um-fuenf.aufnahme.png"
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
        }
       }
      ],
@@ -732,7 +732,7 @@
        "flach": 1,
        "dreh": 188,
        "data": {
-        "screen": "episodes/viktors-katze-um-fuenf.aufnahme.png"
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
        }
       }
      ],
@@ -962,7 +962,7 @@
        "flach": 1,
        "dreh": 188,
        "data": {
-        "screen": "episodes/viktors-katze-um-fuenf.aufnahme.png"
+        "screen": "../../../episodes/viktors-katze-um-fuenf.aufnahme.png"
        }
       }
      ],
