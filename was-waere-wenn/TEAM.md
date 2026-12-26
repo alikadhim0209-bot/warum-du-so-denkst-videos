@@ -40,3 +40,7 @@ Mit vielen Agenten parallel arbeiten (Workflow oder Agent, ausdrücklich gewüns
 - Meldung mit send_message an die Leitung, und am Ende eine an den Hauptchat: Kapitel, Bildzahl, was offen ist.
 
 Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein Pull Request. Nichts veröffentlichen. ElevenLabs benutzt nur die Leitung; jeder Aufruf genau einmal. Stimmen ab Folge 8 mit Gefühlsregie je Zeile, siehe `audio/elevenlabs/README.md`.
+
+## Ab Folge 11
+- 60 Bilder pro Sekunde, Bewegung nach ENGINE.md „Version 3: Bewegung“: nichts steht still.
+- Einplanen macht nur die Leitung: höchstens 3 Videos am Tag je Kanal, ein langer Film darf als viertes dazu (YouTube und TikTok zusammen zählen als eins). Entwürfe zählen nicht. 6 Stunden Abstand zwischen den Shorts, das letzte spätestens um 22 Uhr. Vorher den Tag ansehen, auch was schon online ist; ist er voll, nächster freier Tag.
