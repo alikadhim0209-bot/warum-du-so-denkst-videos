@@ -1,0 +1,1090 @@
+{
+ "slug": "papagei-verraet-jonas",
+ "channel": "psyche",
+ "title": "Ihr Papagei sagt nachts einen Satz, den ihm NIEMAND beigebracht hat",
+ "question": "Woher kennt Ruths Papagei diesen Satz?",
+ "description": "Jede Nacht spricht es unter dem Tuch: Papa, ich vermisse dich. Ruth glaubt an einen schlechten Scherz, bis ihr Sohn seufzt. (Erfundene Geschichte, das Nachahmen ist echt: Zahme Papageien lernen Laute von den Menschen, mit denen sie leben.)",
+ "hashtags": [
+  "#psychologie",
+  "#papagei",
+  "#trauer",
+  "#familie",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "papagei spricht",
+  "papagei nachahmen",
+  "warum sprechen papageien",
+  "trauer verarbeiten",
+  "mir geht's gut",
+  "mutter und sohn",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Wer in deinem Leben sagt ein bisschen zu schnell: Mir geht's gut? Vielleicht fragst du heute noch einmal nach. Wenn dich die Geschichte berührt hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "WER sagt das?",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Belegt: Zahme Papageien ahmen Wörter, Sätze und Geräusche der Menschen nach, mit denen sie leben (Benedict u. a. 2022, Scientific Reports, Umfrage zu 877 Papageien: https://www.nature.com/articles/s41598-022-24335-x ; Scientific American: https://www.scientificamerican.com/article/experts-parrots-mimic/ ). Dass sie damit zum 'Schwarm' gehören wollen, ist die Deutung von Forscherinnen (Dahlin bei NPR 2022, Pepperberg bei Audubon: https://www.audubon.org/magazine/why-do-parrots-talk ), kein Messergebnis; deshalb im Film 'Forscher vermuten'. Nur Suchauszüge gelesen, Volltexte waren von hier nicht erreichbar. Der Vogel versteht die Trauer nicht, das behauptet der Film auch nicht.",
+ "music": "traurig",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "jonas",
+   "text": "[whispers] [sad] Papa, ich vermisse dich.",
+   "off": true
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[whispers] Das sagt Ruths Papagei. Jede Nacht, unter seinem Tuch."
+  },
+  {
+   "id": "l3",
+   "who": "erzaehler",
+   "text": "[curious] Vorher seufzt er. Und niemand hat ihm das beigebracht."
+  },
+  {
+   "id": "l4",
+   "who": "ruth",
+   "text": "[annoyed] Wer macht denn solche Scherze?"
+  },
+  {
+   "id": "l5",
+   "who": "erzaehler",
+   "text": "[serious] Ihr Mann ist seit einem Jahr tot."
+  },
+  {
+   "id": "l6",
+   "who": "erzaehler",
+   "text": "[curious] Ruth verdächtigt ihren Sohn. Jonas hütet den Vogel, wenn sie verreist."
+  },
+  {
+   "id": "l7",
+   "who": "ruth",
+   "text": "[serious] Jonas, hast du ihm das beigebracht?"
+  },
+  {
+   "id": "l8",
+   "who": "jonas",
+   "text": "[laughs softly] Ich? Quatsch. [cheerful] Mir geht's gut, Mama."
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[whispers] Danach hatte sie gar nicht gefragt."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[serious] Mir geht's gut. Das sagt er seit der Beerdigung."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[calm] Dann seufzt Jonas. Und Ruth kennt dieses Seufzen."
+  },
+  {
+   "id": "l12",
+   "who": "ruth",
+   "text": "[whispers] [surprised] Genau so seufzt der Vogel."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[curious] Im Herbst war sie drei Wochen weg."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[serious] Jeden Abend saß Jonas hier. Allein, im Dunkeln."
+  },
+  {
+   "id": "l15",
+   "who": "jonas",
+   "text": "[sad] [voice breaking] Papa, ich vermisse dich."
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[whispers] Einer hat zugehört."
+  },
+  {
+   "id": "l17",
+   "who": "ruth",
+   "text": "[gentle] Warum hast du nie was gesagt?"
+  },
+  {
+   "id": "l18",
+   "who": "jonas",
+   "text": "[sad] Du hattest doch selbst genug zu tragen."
+  },
+  {
+   "id": "l19",
+   "who": "ruth",
+   "text": "[warm] [voice breaking] Ich vermisse ihn auch."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[calm] Papageien ahmen nach, wen sie um sich haben."
+  },
+  {
+   "id": "l21",
+   "who": "erzaehler",
+   "text": "Forscher vermuten: So gehören sie zum Schwarm."
+  },
+  {
+   "id": "l22",
+   "who": "erzaehler",
+   "text": "[warm] Heute sitzen sie abends zu zweit am Käfig."
+  },
+  {
+   "id": "l23",
+   "who": "erzaehler",
+   "text": "[whispers] Dann wird es still unter dem Tuch. Und jemand seufzt."
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.25,
+   "move": "ruhig",
+   "insert": {
+    "kind": "kaefig",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "bild": "nah"
+    }
+   },
+   "sfx": [
+    {
+     "name": "gefieder",
+     "prompt": "soft rustle of bird feathers under a cloth, close",
+     "secs": 1.2,
+     "at": 0.0
+    }
+   ],
+   "note": "Nacht, zugedeckter Vogelkäfig auf dem Küchentisch. Das Tuch bewegt sich leicht, eine Stimme kommt darunter hervor. Der Vogel ist nicht zu sehen."
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "ruth",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "aengstlich",
+     "look": [
+      -0.45,
+      0.6,
+      -0.1
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth sitzt nachts allein am Tisch und starrt den zugedeckten Käfig an."
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "ruhig",
+   "insert": {
+    "kind": "kaefig",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "bild": "saum"
+    }
+   },
+   "sfx": [
+    {
+     "name": "seufzer_papagei",
+     "line": "l3",
+     "word": 0,
+     "prompt": "parrot imitating a tired human sigh, small hoarse voice",
+     "secs": 1.4
+    }
+   ],
+   "note": "Unterer Rand des Tuchs, eine graue Feder liegt auf dem Tisch. Man hört das Seufzen."
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "genervt",
+     "look": [
+      -0.45,
+      0.6,
+      -0.1
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth ärgert sich: Jemand spielt ihr einen Streich."
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "insert",
+   "pause": 0.2,
+   "move": "ruhig",
+   "insert": {
+    "kind": "bilderrahmen",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "foto": "vater"
+    }
+   },
+   "sfx": [],
+   "note": "Gerahmtes Foto des Vaters mit schwarzem Band."
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "ruth"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Überblick: Mutter und erwachsener Sohn am Küchentisch, zwischen ihnen der zugedeckte Käfig.",
+   "kamera": [
+    [
+     1.75,
+     -3.3,
+     1.4
+    ],
+    [
+     1.75,
+     -0.2,
+     1.0
+    ],
+    1.75,
+    5.6
+   ]
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "misstrauisch",
+     "look": "jonas"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth fragt streng.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 1,
+       "emotion": "lacht"
+      },
+      {
+       "line": "l8",
+       "word": 5,
+       "emotion": "verlegen"
+      }
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Jonas lacht es weg, etwas zu schnell.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "jonas"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth stutzt.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "handy",
+    "variant": "abend",
+    "surface": "holztisch",
+    "graphic": {
+     "kind": "chat",
+     "data": {
+      "name": "Jonas",
+      "messages": [
+       {
+        "von": "ich",
+        "text": "Wie geht's dir?",
+        "zeit": "März"
+       },
+       {
+        "von": "er",
+        "text": "Mir geht's gut.",
+        "zeit": "März"
+       },
+       {
+        "von": "ich",
+        "text": "Und heute?",
+        "zeit": "Juni"
+       },
+       {
+        "von": "er",
+        "text": "Mir geht's gut.",
+        "zeit": "Juni"
+       }
+      ]
+     }
+    },
+    "data": {}
+   },
+   "sfx": [],
+   "note": "Ruths Handy: immer dieselbe Antwort von Jonas."
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l11",
+       "word": 1,
+       "emotion": "traurig",
+       "look": "boden"
+      }
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [
+    {
+     "name": "seufzer_mann",
+     "line": "l11",
+     "word": 2,
+     "prompt": "tired young man sighing deeply through the nose, close, sad",
+     "secs": 1.4
+    }
+   ],
+   "note": "Jonas schaut weg und seufzt schwer.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": [
+      -0.45,
+      0.6,
+      -0.1
+     ],
+     "staerke": 0.5,
+     "beats": [
+      {
+       "line": "l12",
+       "word": 3,
+       "emotion": "geruehrt",
+       "look": "jonas"
+      }
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth begreift: Blick zum Käfig, dann zu Jonas.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "zettel",
+    "surface": "kueche",
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Jonas, bitte jeden Abend:\nKörner, Wasser,\nTuch drüber.\nMama"
+     }
+    },
+    "data": {
+     "stift": true
+    }
+   },
+   "sfx": [],
+   "note": "Ruths Zettel vom Herbst."
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "wohnung",
+   "variant": "nacht",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "boden"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Rückblende: Jonas allein im dunklen Zimmer neben dem Käfig.",
+   "licht": 1,
+   "kamera": [
+    [
+     1.2,
+     -3.1,
+     1.45
+    ],
+    [
+     1.95,
+     -0.2,
+     0.95
+    ],
+    1.6,
+    5.6
+   ]
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "wohnung",
+   "variant": "nacht",
+   "focus": "jonas",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": [
+      0.3,
+      0.6,
+      -0.25
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [
+    {
+     "name": "seufzer_mann",
+     "prompt": "tired young man sighing deeply through the nose, close, sad",
+     "secs": 1.4,
+     "at": 0.0
+    }
+   ],
+   "note": "Jonas allein im Dunkeln spricht zu seinem Vater."
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.4,
+   "move": "ruhig",
+   "insert": {
+    "kind": "kaefig",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "bild": "feder"
+    }
+   },
+   "sfx": [],
+   "note": "Das Tuch, daneben die Feder. Er war nie ganz allein."
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.1,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "geruehrt",
+     "look": "jonas"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth fragt leise.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l18"
+   ],
+   "type": "actor",
+   "pause": 0.2,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "jonas",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l18",
+       "word": 3,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Jonas gibt es zu.",
+   "partner": "tisch_a"
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l19"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "wohnung",
+   "variant": "abend",
+   "focus": "ruth",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "jonas",
+     "beats": [
+      {
+       "line": "l19",
+       "word": 2,
+       "emotion": "geruehrt"
+      }
+     ]
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Ruth zeigt zum ersten Mal ihre eigene Trauer.",
+   "partner": "tisch_b"
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l20",
+    "l21"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "kaefig",
+    "variant": "abend",
+    "surface": "holztisch",
+    "data": {
+     "bild": "abend"
+    }
+   },
+   "sfx": [],
+   "note": "Der zugedeckte Käfig im warmen Abendlicht, davor zwei Tassen Tee."
+  },
+  {
+   "id": "s21",
+   "lines": [
+    "l22"
+   ],
+   "type": "totale",
+   "pause": 0.2,
+   "set": "wohnung",
+   "variant": "abend",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "tisch_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "jonas"
+    },
+    {
+     "key": "jonas",
+     "outfit": "drinnen",
+     "mark": "tisch_b",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "ruth"
+    }
+   ],
+   "dinge": [
+    {
+     "kind": "kaefig_tuch",
+     "ort": [
+      1.75,
+      0.06,
+      0.752
+     ],
+     "dreh": 12,
+     "nah": 1
+    }
+   ],
+   "weg": [
+    "tisch_dinge",
+    "tisch_glas"
+   ],
+   "sfx": [],
+   "note": "Beide sitzen ruhig zusammen, der Käfig zwischen ihnen.",
+   "kamera": [
+    [
+     1.75,
+     -3.3,
+     1.4
+    ],
+    [
+     1.75,
+     -0.2,
+     1.0
+    ],
+    1.75,
+    5.6
+   ]
+  },
+  {
+   "id": "s22",
+   "lines": [
+    "l23"
+   ],
+   "type": "insert",
+   "pause": 0.9,
+   "move": "ruhig",
+   "insert": {
+    "kind": "kaefig",
+    "variant": "nacht",
+    "surface": "holztisch",
+    "data": {
+     "bild": "nah"
+    }
+   },
+   "sfx": [
+    {
+     "name": "seufzer_papagei",
+     "line": "l23",
+     "word": 9,
+     "prompt": "parrot imitating a tired human sigh, small hoarse voice",
+     "secs": 1.4
+    }
+   ],
+   "note": "Dasselbe Bild wie am Anfang: der Käfig in der Nacht. Schleife."
+  }
+ ]
+}
