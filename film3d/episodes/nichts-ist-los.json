@@ -322,7 +322,21 @@
         -1.0
        ]
       }
-     }
+     },
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        -0.2,
+        0.52
+       ],
+       "dreh": 20,
+       "data": {
+        "untertasse": true
+       }
+      }
+     ]
     },
     {
      "key": "karim",
@@ -335,8 +349,25 @@
       0.9,
       -0.42
      ],
-     "staerke": 0.5
+     "staerke": 0.5,
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        0.2,
+        0.52
+       ],
+       "dreh": 20,
+       "data": {
+        "untertasse": true
+       }
+      }
+     ]
     }
+   ],
+   "ohne": [
+    "tisch1_tassen"
    ],
    "kamera": [
     [
@@ -1022,7 +1053,7 @@
    ],
    "grade": [
     5400,
-    0.3
+    0.55
    ],
    "rand": 1.03,
    "dinge": [
@@ -1080,9 +1111,9 @@
      "pose": "haende_tisch",
      "emotion": "geschockt",
      "look": [
-      -0.45,
-      0.9,
-      -0.5
+      -0.5,
+      1,
+      -0.36
      ],
      "over": {
       "clav": [
@@ -1202,7 +1233,21 @@
         -1.0
        ]
       }
-     }
+     },
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        -0.2,
+        0.52
+       ],
+       "dreh": 20,
+       "data": {
+        "untertasse": true
+       }
+      }
+     ]
     },
     {
      "key": "karim",
@@ -1210,8 +1255,25 @@
      "mark": "tisch1_b",
      "pose": "haende_tisch",
      "emotion": "verlegen",
-     "look": "lena"
+     "look": "lena",
+     "props": [
+      {
+       "kind": "tasse",
+       "hand": "tisch",
+       "at": [
+        0.2,
+        0.52
+       ],
+       "dreh": 20,
+       "data": {
+        "untertasse": true
+       }
+      }
+     ]
     }
+   ],
+   "ohne": [
+    "tisch1_tassen"
    ],
    "kamera": [
     [
