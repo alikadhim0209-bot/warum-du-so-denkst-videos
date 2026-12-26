@@ -1,32 +1,72 @@
-# blinddate („Das vierte Date“): Prüfung vor der Abgabe
+# blinddate („Das vierte Date“): Prüfung der dritten Fassung
 
-Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. Länge 1:31, 1080 × 1920, 59 MB.
+Geprüft vom Film-Chat selbst, keine zweite Prüfung durch einen anderen Chat. Länge 1:44 (vorher 1:31), 1080 × 1920, 68 MB, 2501 Bilder, alle neu gerechnet.
+
+## Was neu ist
+1. **Flasche:** ganze Hand um den Bauch, Eingießen als eine Bewegung, Strahl trifft das Glas, der Spiegel steigt.
+2. **Aufstehen, Gehen, Hinsetzen:** eine durchgehende Einstellung, Hände stützen sich ab, Stuhl rückt hörbar.
+3. **Schlüssel:** zwei Finger oben auf dem Schlüsselkopf, alle Kuppen frei.
+4. **Mappe:** sie schiebt mit flacher Hand, er führt den Deckel den ganzen Weg.
+5. **Foto einlegen:** der Deckel wird von ihrer Hand geführt.
+6. **Alle anderen Hände** nachgemessen und groß angesehen.
+7. **Flüssig:** größter Winkelsprung je Bild 18,8° (vorher 48,8°), 18 milde Stellen statt 72.
+8. **Neues Ende (1:29,7 bis 1:41,7):** Handy, Nachricht, sein Gesicht, drei Gesichter im Küchenfenster, Finger an der Tür. Danach die Schlusstafel, 2,5 s.
+9. **Haut:** Viktor hat müde Schatten, Bartschatten, Leberflecke und feine Linien. Clara bleibt makellos.
+
+Der Film ist in der Mitte gut 4 s länger geworden statt 1 bis 2 s, damit Aufstehen, Hinsetzen, Eingießen und Mappe nicht gehetzt wirken.
 
 ## Gemessen
-- Stimmen: alle 119 Wörter im Ton gefunden, Lippenprüfung bestanden.
-- Geräusche: 16 von 16 am richtigen Bild, im Mittel 5 ms daneben, höchstens 35 ms.
-- Lautstärke am fertigen Video: −14,6 LUFS, Spitze −4,0 dB. Musik und Raum mindestens 23 dB unter den Stimmen.
-- Gehen bestanden, Hand am Handy: 71 Bilder, nichts geht hindurch, keine Köpfe ineinander.
-- Figuren: untereinander alle verschieden, mit 30 Figuren der anderen Filme aus diesem Ordner verglichen, keine Doppelten. Figuren, die nur in den Arbeitszweigen anderer Film-Chats liegen, sind nicht verglichen.
+- Stimmen und Untertitel unverändert. Lippen zu bei m/b/p 20 von 20, offen bei Selbstlauten 46 von 46.
+- Geräusche: 24 von 24 am richtigen Bild, im Mittel 6 ms daneben, höchstens 35 ms.
+- Lautstärke am fertigen Video: −14,6 LUFS, Spitze −4,0 dB. Musik und Raum mindestens 23 dB unter den Stimmen. Vor der Tür eine halbe Sekunde Stille.
+- Gehen bestanden (5 Schritte), Handy in der Hand: 71 Bilder ohne Durchdringung.
 
-## Angesehen
-Jedes dritte Bild des ganzen Films, jede Einstellung groß und das fertige Video noch einmal von vorn.
-Dabei behoben: Ellbogen eines Gastes in Claras Bild, Türfenster sah aus wie eine Uhr, Viktors Ärmel verdeckte die Mappe, sein Arm stand beim Hinsetzen ab, dunkler Backenzahn bei Clara, Haut schien durch den rosa Pullover, Foto verdeckte Claras Kinn.
+## Winkelsprünge (ganzer Film)
+```
+Bilder 2501 | groesster Gelenkwinkel je Bild 18.8 Grad | Auffaelligkeiten (> 14 Grad oder 7 cm je Bild, Ruck > 5 Grad oder 2,2 cm): 19
+15.17-15.17 s  Einst. 7  viktor LeftLeg: 12.8 Grad je Bild, Ruck 5.4
+15.67-15.67 s  Einst. 7  viktor RightLeg: 15.3 Grad je Bild, Ruck 5.8
+22.88-22.88 s  Einst. 11  kellnerin LeftForeArm: 14.1 Grad je Bild, Ruck 0.8
+31.13-31.13 s  Einst. 16  kellnerin LeftForeArm: 14.6 Grad je Bild, Ruck 1.0
+33.96-34.04 s  Einst. 17  kellnerin LeftForeArm: 15.6 Grad je Bild, Ruck 2.3
+35.21-35.29 s  Einst. 18  kellnerin LeftForeArm: 14.3 Grad je Bild, Ruck 5.3
+39.17-39.17 s  Einst. 20  g4 RightArm: 5.0 Grad je Bild, Ruck 5.8
+39.21-39.29 s  Einst. 20  g4 RightForeArm: 14.5 Grad je Bild, Ruck 5.3
+40.67-40.71 s  Einst. 21  clara RightArm: 14.2 Grad je Bild, Ruck 4.2
+41.08-41.67 s  Einst. 21  clara RightForeArm: 17.8 Grad je Bild, Ruck 9.7
+41.08-41.08 s  Einst. 21  clara RightHand: 11.7 Grad je Bild, Ruck 5.5
+43.33-43.38 s  Einst. 22  viktor LeftLeg: 14.3 Grad je Bild, Ruck 7.4
+44.33-44.33 s  Einst. 22  viktor Head: 10.7 Grad je Bild, Ruck 5.3
+55.92-55.96 s  Einst. 27  viktor RightArm: 10.9 Grad je Bild, Ruck 5.9
+56.08-56.08 s  Einst. 27  viktor RightHandThumb1: 14.7 Grad je Bild, Ruck 1.4
+76.25-76.33 s  Einst. 37  g3 LeftForeArm: 18.8 Grad je Bild, Ruck 6.1
+76.25-78.29 s  Einst. 37  g3 RightForeArm: 17.9 Grad je Bild, Ruck 6.4
+76.29-76.29 s  Einst. 37  g1 LeftForeArm: 14.0 Grad je Bild, Ruck 3.7
+78.50-78.50 s  Einst. 37  g5 RightHw: 7.1 cm je Bild, Ruck 0.5
+```
 
-## Zweite Runde (Hinweise vom zentralen Horror-Chat)
-- **Zähne:** Clara, Viktor und die Kellnerin haben ein festes, durchgehendes Gebiss. Oben bewegt sich nie, unten nur mit dem Kiefer, hinten dunkel. Alle Sprechbilder einzeln als Mundausschnitt angesehen.
-- **Lippen:** klare Kante genau an der Zeichnung.
-- **Gläser:** dunkle Kontur an Kelch, Stiel und Fuß, dazu ein kleiner Schatten.
-- **Viktor:** beugt sich beim Aufstehen erst vor und richtet sich dann über den Füßen auf, beim Hinsetzen umgekehrt. Die Gäste ebenso.
-- **Augen:** Clara ist bei 0:52, 1:03 und 1:24 wach.
-- **Schulter:** An Viktors Schulter schien bei 1:09 Haut durch den Anzug, behoben.
-- **Atem:** Korrektur aus `bewegung.js` (b69486c) übernommen, ganzer Film neu gerechnet. 0:55 bis 1:20 Bild für Bild gemessen, kein Rucken.
+## Hände der drei Hauptfiguren (jedes Bild)
+Finger und Daumen fassen den Mappendeckel an und drücken dabei höchstens 3 mm ein. Sonst nichts.
+```
+Bilder geprueft 2501 | Stellen 7 | Bilder mit Durchdringung 32
+54.92-55.08 s  Einst. 27  clara Right  Aermel in Tisch: 5.7 mm (5 Punkte, 5 Bilder)
+54.92-56.08 s  Einst. 27  viktor Right  Ring in Mappe: 2.7 mm (550 Punkte, 4 Bilder)
+55.13-55.42 s  Einst. 27  viktor Right  Aermel in Tisch: 3.6 mm (1 Punkte, 3 Bilder)
+55.42-56.00 s  Einst. 27  viktor Right  Thumb in Mappe: 3 mm (121 Punkte, 15 Bilder)
+55.63-55.92 s  Einst. 27  viktor Right  Index in Mappe: 1.4 mm (23 Punkte, 6 Bilder)
+55.75-56.58 s  Einst. 27  viktor Right  Pinky in Mappe: 3 mm (171 Punkte, 14 Bilder)
+55.83-56.00 s  Einst. 27  viktor Right  Middle in Mappe: 2 mm (40 Punkte, 5 Bilder)
+```
+
+## Gemeinsame Handprüfung (`handpruefe.js`, jedes 6. Bild, geänderte Stellen dichter)
+Sie meldet nicht „bestanden“, sondern 57 Stellen über 1 mm. Danach wurden drei davon behoben: Hand am Glas bei 76 s, Finger am Ohr bei 39 s, Hand an den Locken bei 78,6 s. Die beiden Stellen wurden neu gemessen und neu gerechnet, der ganze Film danach nicht noch einmal. Der Rest:
+- **Fehlalarm:** immer gleiche 13,0 und 3,0 mm bei Gästen, deren Hände auf der Tischdecke liegen. 18,9 mm „Plane“ bei 54 s ist das Foto, das unter dem Deckel liegt.
+- **Echt, aber klein:** Hände der Gäste am Dienstausweis bis 2,3 mm, Hände an der Tischdecke 1,6 bis 2,4 mm, Finger am Ohr 2,5 mm (Griff), Gästehände an Gläsern im Hintergrund bei 76,2 s für wenige Bilder bis 4,9 mm.
 
 ## Bleibt (alles klein)
-- **3–4 s, 18,7 s, 20,1 s, 36,9 s, 50,9 s:** einzelne Handbewegungen sind etwas flott.
-- **9,8–12 s:** Beim Wort „warten“ liegt schon das Bild vom Handy, der Untertitel läuft über den Schnitt.
+- **76,2 s:** Zwei Gäste im Hintergrund nehmen die Arme beim Aufstehen etwas flott vom Tisch.
+- **41,1–41,7 s:** Claras Unterarm streckt sich beim Einlegen des Fotos ein wenig ruckig.
+- **78,6 s:** Beim Schnitt sind die Ausweise noch in Bewegung und nach etwa 0,3 s oben.
 - **32,7–34,2 s:** Die Tränen der Kellnerin sind sehr hell gezeichnet.
-- **Mundrand:** in einzelnen Bildern ein winziger dunkler Punkt, nur in der Vergrößerung zu sehen.
-- **73,7 s:** Beim Schnitt sind die Marken der Gäste schon halb oben.
-- **77 s:** Feine Streifen im Schatten am Hemdkragen des älteren Polizisten.
+- **9,8–12 s:** Beim Wort „warten“ liegt schon das Bild vom Handy, der Untertitel läuft über den Schnitt.
 - Der Ton wurde gemessen, aber nicht von einem Menschen angehört.

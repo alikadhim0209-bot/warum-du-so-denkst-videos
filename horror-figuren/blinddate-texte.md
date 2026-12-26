@@ -1,6 +1,6 @@
-# „Das vierte Date“ (`blinddate.mp4`): Texte, noch nicht eingeplant
+# „Das vierte Date“ (`blinddate.mp4`): Texte
 
-Kurzer Film (1:31), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Wird erst gezeigt, eingeplant wird nur nach einem Ja.**
+Kurzer Film (1:44), also überall der ganze Film: TikTok, Instagram (Reel), YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. Termin und Austausch der neuen Fassung macht der zentrale Horror-Chat.
 
 ## Titelbild (Bild ohne Text, zwei Vorschläge)
 1. `titelbilder/blinddate-1.jpg`: Sein Handy mit „Meine Dates“, dahinter lächelt Nr. 4. **Empfehlung**, weil man sofort versteht, worum es geht, und nichts verraten wird.
