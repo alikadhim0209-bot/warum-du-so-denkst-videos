@@ -25,7 +25,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Erster Kommentar:** Ab welcher Stelle hast du gewusst, wer der Falsche ist? 👀 Schreib mir die Sekunde. Lass ein Like da, wenn du dich verraten hättest, schick das Video jemandem, dessen Arm nachts über die Bettkante hängt, und abonnier Dunkle Akte für die nächste Akte.
 
 **Titelbild, ohne Text**
-1. `titelbilder/unterbett-1.jpg`: Neles Augen über der Hand auf ihrem Mund, dahinter die Schuhe (verrät nichts)
+1. `titelbilder/unterbett-1.jpg`: Neles weit offene Augen über der Männerhand mit dem matten Ring, Blick nach hinten (verrät nichts)
 2. `titelbilder/unterbett-2.jpg`: der Mund in der Handfläche (stärkster Schock, verrät aber den Schluss)
 
 ## Alles Erzählte im Bild (Sekunde)
