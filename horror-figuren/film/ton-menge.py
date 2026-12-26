@@ -72,7 +72,7 @@ dr = rms(filt(k('drone_dunkel'), 34, 420)[2*SR:27*SR]); tiefm = rms(filt(k('The_
 def flaeche(x, t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(x, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .02), g)
 flaeche(dr, 0, a('E1'), [(0, .8), (5, .6), (a('E1'), 0)], .013)
 flaeche(dr, a('S2'), e('M3', -.2), [(a('S2'), 0), (a('S2', 1.5), 1), (e('E3'), 1.1), (e('D2'), .9), (a('ATEM'), .3), (a('S3'), .2), (a('D3'), .8), (e('M3', -1), 1.1), (e('M3', -.2), 0)], .010)
-flaeche(tiefm, a('E5', 1.0), F['TAUS'], [(a('E5', 1.0), 0), (e('E5'), .5), (e('E6'), .9), (e('E7'), 1.1), (F['TK'][0], 1.6), (F['TG'], 3.0), (F['TAUS'], 3.9)], .013)
+flaeche(tiefm, a('E5', 1.0), F['TAUS'], [(a('E5', 1.0), 0), (e('E5'), .35), (e('E6'), .5), (e('E7'), .6), (F['TK'][0], 1.6), (F['TG'], 3.0), (F['TAUS'], 3.9)], .013)
 n = min(len(sts), int((F['TG'] - a('FALTEN'))*SR)); leg(mus, F['TG'] - n/SR, rand(sts[-n:], .6, .03), .09)
 flaeche(dr, e('M4'), D, [(e('M4'), 0), (D - 1, 1), (D, .8)], .015)
 # ---- Stimmen: Zaehler und Marek kommen aus dem Kopfhoerer
