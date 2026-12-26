@@ -1,0 +1,1051 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "lines": [
+   "l1",
+   "l4",
+   "l7",
+   "l8",
+   "l10",
+   "l12",
+   "l14",
+   "l17",
+   "l18",
+   "l19",
+   "l21",
+   "l22",
+   "l23"
+  ],
+  "words": [
+   {
+    "text": "[curious]",
+    "start": 0,
+    "end": 0.064
+   },
+   {
+    "text": "Seit",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "vier",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "Tagen",
+    "start": 0.72,
+    "end": 1.12
+   },
+   {
+    "text": "redet",
+    "start": 1.2,
+    "end": 1.44
+   },
+   {
+    "text": "bei",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "ihnen",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "nur",
+    "start": 1.96,
+    "end": 2.08
+   },
+   {
+    "text": "der",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "Kühlschrank.",
+    "start": 2.36,
+    "end": 3.28
+   },
+   {
+    "text": "[serious]",
+    "start": 3.52,
+    "end": 3.58
+   },
+   {
+    "text": "Lena",
+    "start": 3.6,
+    "end": 3.84
+   },
+   {
+    "text": "und",
+    "start": 3.92,
+    "end": 4
+   },
+   {
+    "text": "Karim",
+    "start": 4.08,
+    "end": 4.48
+   },
+   {
+    "text": "haben",
+    "start": 4.56,
+    "end": 4.72
+   },
+   {
+    "text": "gestritten.",
+    "start": 4.84,
+    "end": 5.48
+   },
+   {
+    "text": "Seitdem",
+    "start": 5.68,
+    "end": 6.08
+   },
+   {
+    "text": "kein",
+    "start": 6.16,
+    "end": 6.4
+   },
+   {
+    "text": "Wort,",
+    "start": 6.48,
+    "end": 7.04
+   },
+   {
+    "text": "nur",
+    "start": 7.08,
+    "end": 7.28
+   },
+   {
+    "text": "Zettel.",
+    "start": 7.36,
+    "end": 7.76
+   },
+   {
+    "text": "[surprised]",
+    "start": 8.16,
+    "end": 8.331
+   },
+   {
+    "text": "Am",
+    "start": 8.366,
+    "end": 8.4
+   },
+   {
+    "text": "fünften",
+    "start": 8.48,
+    "end": 8.88
+   },
+   {
+    "text": "Morgen",
+    "start": 8.96,
+    "end": 9.28
+   },
+   {
+    "text": "hängt",
+    "start": 9.32,
+    "end": 9.48
+   },
+   {
+    "text": "dort",
+    "start": 9.52,
+    "end": 9.68
+   },
+   {
+    "text": "plötzlich",
+    "start": 9.72,
+    "end": 10.08
+   },
+   {
+    "text": "eine",
+    "start": 10.12,
+    "end": 10.24
+   },
+   {
+    "text": "Kuh.",
+    "start": 10.4,
+    "end": 10.8
+   },
+   {
+    "text": "[laughs",
+    "start": 11.12,
+    "end": 11.28
+   },
+   {
+    "text": "softly]",
+    "start": 11.52,
+    "end": 11.568
+   },
+   {
+    "text": "Krumm,",
+    "start": 11.584,
+    "end": 12.16
+   },
+   {
+    "text": "fünf",
+    "start": 12.24,
+    "end": 12.56
+   },
+   {
+    "text": "Beine.",
+    "start": 12.64,
+    "end": 13.12
+   },
+   {
+    "text": "Karim",
+    "start": 13.6,
+    "end": 14
+   },
+   {
+    "text": "hat",
+    "start": 14.04,
+    "end": 14.08
+   },
+   {
+    "text": "sie",
+    "start": 14.16,
+    "end": 14.24
+   },
+   {
+    "text": "beim",
+    "start": 14.28,
+    "end": 14.4
+   },
+   {
+    "text": "Einzug",
+    "start": 14.48,
+    "end": 14.8
+   },
+   {
+    "text": "gemalt.",
+    "start": 14.92,
+    "end": 15.56
+   },
+   {
+    "text": "[curious]",
+    "start": 15.76,
+    "end": 15.856
+   },
+   {
+    "text": "Er",
+    "start": 15.888,
+    "end": 15.92
+   },
+   {
+    "text": "könnte",
+    "start": 16,
+    "end": 16.24
+   },
+   {
+    "text": "sie",
+    "start": 16.32,
+    "end": 16.4
+   },
+   {
+    "text": "ignorieren.",
+    "start": 16.52,
+    "end": 17.28
+   },
+   {
+    "text": "Stattdessen",
+    "start": 17.44,
+    "end": 18
+   },
+   {
+    "text": "kauft",
+    "start": 18.08,
+    "end": 18.32
+   },
+   {
+    "text": "er",
+    "start": 18.36,
+    "end": 18.4
+   },
+   {
+    "text": "Milch.",
+    "start": 18.48,
+    "end": 19.04
+   },
+   {
+    "text": "[warm]",
+    "start": 19.2,
+    "end": 19.26
+   },
+   {
+    "text": "Lena",
+    "start": 19.28,
+    "end": 19.6
+   },
+   {
+    "text": "liest",
+    "start": 19.68,
+    "end": 19.92
+   },
+   {
+    "text": "das.",
+    "start": 20.08,
+    "end": 20.36
+   },
+   {
+    "text": "Und",
+    "start": 20.48,
+    "end": 20.72
+   },
+   {
+    "text": "muss",
+    "start": 20.76,
+    "end": 20.96
+   },
+   {
+    "text": "grinsen.",
+    "start": 21.04,
+    "end": 21.72
+   },
+   {
+    "text": "[calm]",
+    "start": 21.92,
+    "end": 21.984
+   },
+   {
+    "text": "Am",
+    "start": 22,
+    "end": 22.08
+   },
+   {
+    "text": "Abend",
+    "start": 22.16,
+    "end": 22.48
+   },
+   {
+    "text": "sagt",
+    "start": 22.56,
+    "end": 22.8
+   },
+   {
+    "text": "Lena",
+    "start": 22.88,
+    "end": 23.12
+   },
+   {
+    "text": "das",
+    "start": 23.2,
+    "end": 23.36
+   },
+   {
+    "text": "erste",
+    "start": 23.44,
+    "end": 23.76
+   },
+   {
+    "text": "Wort.",
+    "start": 23.84,
+    "end": 24.36
+   },
+   {
+    "text": "[whispers]",
+    "start": 24.56,
+    "end": 24.624
+   },
+   {
+    "text": "Keiner",
+    "start": 24.64,
+    "end": 24.96
+   },
+   {
+    "text": "von",
+    "start": 25.04,
+    "end": 25.2
+   },
+   {
+    "text": "beiden.",
+    "start": 25.28,
+    "end": 25.8
+   },
+   {
+    "text": "Die",
+    "start": 26,
+    "end": 26.16
+   },
+   {
+    "text": "Kuh",
+    "start": 26.24,
+    "end": 26.48
+   },
+   {
+    "text": "hing",
+    "start": 26.52,
+    "end": 26.64
+   },
+   {
+    "text": "seit",
+    "start": 26.72,
+    "end": 26.88
+   },
+   {
+    "text": "Jahren",
+    "start": 26.96,
+    "end": 27.28
+   },
+   {
+    "text": "dort,",
+    "start": 27.36,
+    "end": 27.84
+   },
+   {
+    "text": "unter",
+    "start": 27.96,
+    "end": 28.08
+   },
+   {
+    "text": "den",
+    "start": 28.16,
+    "end": 28.24
+   },
+   {
+    "text": "anderen",
+    "start": 28.36,
+    "end": 28.64
+   },
+   {
+    "text": "Zetteln.",
+    "start": 28.68,
+    "end": 29.24
+   },
+   {
+    "text": "[laughs",
+    "start": 29.36,
+    "end": 29.6
+   },
+   {
+    "text": "softly]",
+    "start": 29.76,
+    "end": 30
+   },
+   {
+    "text": "Nur",
+    "start": 30.08,
+    "end": 30.16
+   },
+   {
+    "text": "der",
+    "start": 30.24,
+    "end": 30.32
+   },
+   {
+    "text": "gemeinste",
+    "start": 30.4,
+    "end": 30.96
+   },
+   {
+    "text": "war",
+    "start": 31.04,
+    "end": 31.12
+   },
+   {
+    "text": "abgefallen.",
+    "start": 31.2,
+    "end": 31.84
+   },
+   {
+    "text": "[curious]",
+    "start": 32.16,
+    "end": 32.208
+   },
+   {
+    "text": "Gestritten",
+    "start": 32.224,
+    "end": 32.72
+   },
+   {
+    "text": "hatten",
+    "start": 32.76,
+    "end": 32.96
+   },
+   {
+    "text": "sie",
+    "start": 33.04,
+    "end": 33.12
+   },
+   {
+    "text": "darüber,",
+    "start": 33.24,
+    "end": 33.68
+   },
+   {
+    "text": "wer",
+    "start": 33.8,
+    "end": 33.92
+   },
+   {
+    "text": "immer",
+    "start": 34.04,
+    "end": 34.16
+   },
+   {
+    "text": "den",
+    "start": 34.24,
+    "end": 34.32
+   },
+   {
+    "text": "ersten",
+    "start": 34.4,
+    "end": 34.64
+   },
+   {
+    "text": "Schritt",
+    "start": 34.72,
+    "end": 34.96
+   },
+   {
+    "text": "macht.",
+    "start": 35.04,
+    "end": 35.56
+   },
+   {
+    "text": "[calm]",
+    "start": 35.76,
+    "end": 35.824
+   },
+   {
+    "text": "So",
+    "start": 35.84,
+    "end": 35.92
+   },
+   {
+    "text": "eine",
+    "start": 36,
+    "end": 36.16
+   },
+   {
+    "text": "Milch",
+    "start": 36.24,
+    "end": 36.64
+   },
+   {
+    "text": "nennt",
+    "start": 36.72,
+    "end": 36.88
+   },
+   {
+    "text": "der",
+    "start": 36.96,
+    "end": 37.04
+   },
+   {
+    "text": "Paarforscher",
+    "start": 37.08,
+    "end": 37.68
+   },
+   {
+    "text": "John",
+    "start": 37.76,
+    "end": 37.92
+   },
+   {
+    "text": "Gottman",
+    "start": 38,
+    "end": 38.48
+   },
+   {
+    "text": "einen",
+    "start": 38.56,
+    "end": 38.8
+   },
+   {
+    "text": "Reparaturversuch:",
+    "start": 38.88,
+    "end": 40.08
+   },
+   {
+    "text": "eine",
+    "start": 40.4,
+    "end": 40.56
+   },
+   {
+    "text": "kleine",
+    "start": 40.64,
+    "end": 40.96
+   },
+   {
+    "text": "Geste,",
+    "start": 41.04,
+    "end": 41.52
+   },
+   {
+    "text": "die",
+    "start": 41.56,
+    "end": 41.6
+   },
+   {
+    "text": "den",
+    "start": 41.68,
+    "end": 41.84
+   },
+   {
+    "text": "Streit",
+    "start": 41.92,
+    "end": 42.24
+   },
+   {
+    "text": "bremst.",
+    "start": 42.32,
+    "end": 42.96
+   },
+   {
+    "text": "[warm]",
+    "start": 43.12,
+    "end": 43.18
+   },
+   {
+    "text": "Wichtig",
+    "start": 43.2,
+    "end": 43.6
+   },
+   {
+    "text": "ist,",
+    "start": 43.72,
+    "end": 44
+   },
+   {
+    "text": "dass",
+    "start": 44.08,
+    "end": 44.16
+   },
+   {
+    "text": "der",
+    "start": 44.24,
+    "end": 44.32
+   },
+   {
+    "text": "andere",
+    "start": 44.4,
+    "end": 44.64
+   },
+   {
+    "text": "sie",
+    "start": 44.72,
+    "end": 44.88
+   },
+   {
+    "text": "annimmt.",
+    "start": 45,
+    "end": 45.44
+   },
+   {
+    "text": "[curious]",
+    "start": 45.76,
+    "end": 45.82
+   },
+   {
+    "text": "Am",
+    "start": 45.84,
+    "end": 45.92
+   },
+   {
+    "text": "nächsten",
+    "start": 46,
+    "end": 46.32
+   },
+   {
+    "text": "Morgen",
+    "start": 46.36,
+    "end": 46.64
+   },
+   {
+    "text": "hängt",
+    "start": 46.72,
+    "end": 46.88
+   },
+   {
+    "text": "da",
+    "start": 46.96,
+    "end": 47.04
+   },
+   {
+    "text": "wieder",
+    "start": 47.08,
+    "end": 47.28
+   },
+   {
+    "text": "ein",
+    "start": 47.36,
+    "end": 47.44
+   },
+   {
+    "text": "Zettel.",
+    "start": 47.52,
+    "end": 48.16
+   }
+  ]
+ },
+ {
+  "who": "lena",
+  "file": "lena.mp3",
+  "lines": [
+   "l2",
+   "l5",
+   "l13",
+   "l15",
+   "l24"
+  ],
+  "words": [
+   {
+    "text": "[cold]",
+    "start": 0,
+    "end": 0.096
+   },
+   {
+    "text": "Milch",
+    "start": 0.128,
+    "end": 0.4
+   },
+   {
+    "text": "ist",
+    "start": 0.48,
+    "end": 0.68
+   },
+   {
+    "text": "leer.",
+    "start": 0.72,
+    "end": 1.4
+   },
+   {
+    "text": "[irritated]",
+    "start": 1.6,
+    "end": 1.657
+   },
+   {
+    "text": "Dein",
+    "start": 1.669,
+    "end": 1.84
+   },
+   {
+    "text": "Kaffee",
+    "start": 1.92,
+    "end": 2.24
+   },
+   {
+    "text": "ist",
+    "start": 2.36,
+    "end": 2.48
+   },
+   {
+    "text": "kalt.",
+    "start": 2.56,
+    "end": 3.24
+   },
+   {
+    "text": "[amused]",
+    "start": 3.44,
+    "end": 3.504
+   },
+   {
+    "text": "Die",
+    "start": 3.52,
+    "end": 3.68
+   },
+   {
+    "text": "Kuh",
+    "start": 3.76,
+    "end": 3.92
+   },
+   {
+    "text": "sagt",
+    "start": 4,
+    "end": 4.32
+   },
+   {
+    "text": "danke.",
+    "start": 4.44,
+    "end": 5.08
+   },
+   {
+    "text": "[softly,",
+    "start": 5.36,
+    "end": 5.431
+   },
+   {
+    "text": "touched]",
+    "start": 5.449,
+    "end": 5.502
+   },
+   {
+    "text": "Schön,",
+    "start": 5.52,
+    "end": 5.8
+   },
+   {
+    "text": "dass",
+    "start": 5.84,
+    "end": 5.92
+   },
+   {
+    "text": "du",
+    "start": 5.96,
+    "end": 6
+   },
+   {
+    "text": "die",
+    "start": 6.08,
+    "end": 6.16
+   },
+   {
+    "text": "Kuh",
+    "start": 6.24,
+    "end": 6.4
+   },
+   {
+    "text": "aufgehängt",
+    "start": 6.48,
+    "end": 7
+   },
+   {
+    "text": "hast.",
+    "start": 7.04,
+    "end": 7.56
+   },
+   {
+    "text": "[playful]",
+    "start": 7.76,
+    "end": 7.824
+   },
+   {
+    "text": "Milch",
+    "start": 7.84,
+    "end": 8.08
+   },
+   {
+    "text": "ist",
+    "start": 8.2,
+    "end": 8.32
+   },
+   {
+    "text": "leer.",
+    "start": 8.36,
+    "end": 8.96
+   }
+  ]
+ },
+ {
+  "who": "karim",
+  "file": "karim.mp3",
+  "lines": [
+   "l3",
+   "l6",
+   "l9",
+   "l11",
+   "l16",
+   "l20",
+   "l25"
+  ],
+  "words": [
+   {
+    "text": "[annoyed]",
+    "start": 0,
+    "end": 0.16
+   },
+   {
+    "text": "Dann",
+    "start": 0.187,
+    "end": 0.24
+   },
+   {
+    "text": "kauf",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "welche.",
+    "start": 0.72,
+    "end": 1.28
+   },
+   {
+    "text": "[cold]",
+    "start": 1.68,
+    "end": 1.74
+   },
+   {
+    "text": "Du",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "auch.",
+    "start": 2,
+    "end": 2.36
+   },
+   {
+    "text": "[whispers,",
+    "start": 2.4,
+    "end": 2.84
+   },
+   {
+    "text": "touched]",
+    "start": 2.88,
+    "end": 2.94
+   },
+   {
+    "text": "Die",
+    "start": 2.96,
+    "end": 3.04
+   },
+   {
+    "text": "hat",
+    "start": 3.12,
+    "end": 3.2
+   },
+   {
+    "text": "sie",
+    "start": 3.28,
+    "end": 3.36
+   },
+   {
+    "text": "aufgehoben?",
+    "start": 3.44,
+    "end": 4.16
+   },
+   {
+    "text": "[warm,",
+    "start": 4.56,
+    "end": 4.62
+   },
+   {
+    "text": "a",
+    "start": 4.64,
+    "end": 4.66
+   },
+   {
+    "text": "little",
+    "start": 4.68,
+    "end": 4.7
+   },
+   {
+    "text": "shy]",
+    "start": 4.72,
+    "end": 4.78
+   },
+   {
+    "text": "Für",
+    "start": 4.8,
+    "end": 4.88
+   },
+   {
+    "text": "die",
+    "start": 4.96,
+    "end": 5.04
+   },
+   {
+    "text": "Kuh.",
+    "start": 5.12,
+    "end": 5.56
+   },
+   {
+    "text": "[confused]",
+    "start": 5.76,
+    "end": 5.824
+   },
+   {
+    "text": "Ich?",
+    "start": 5.84,
+    "end": 6.36
+   },
+   {
+    "text": "Das",
+    "start": 6.56,
+    "end": 6.72
+   },
+   {
+    "text": "warst",
+    "start": 6.8,
+    "end": 6.96
+   },
+   {
+    "text": "doch",
+    "start": 7.04,
+    "end": 7.12
+   },
+   {
+    "text": "du.",
+    "start": 7.2,
+    "end": 7.6
+   },
+   {
+    "text": "[deadpan,",
+    "start": 7.76,
+    "end": 7.84
+   },
+   {
+    "text": "then",
+    "start": 7.86,
+    "end": 7.88
+   },
+   {
+    "text": "chuckles]",
+    "start": 7.9,
+    "end": 8.32
+   },
+   {
+    "text": "Diesmal",
+    "start": 8.4,
+    "end": 8.56
+   },
+   {
+    "text": "war",
+    "start": 8.64,
+    "end": 8.72
+   },
+   {
+    "text": "es",
+    "start": 8.76,
+    "end": 8.8
+   },
+   {
+    "text": "der",
+    "start": 8.88,
+    "end": 8.96
+   },
+   {
+    "text": "Kühlschrank.",
+    "start": 9,
+    "end": 9.68
+   },
+   {
+    "text": "[cheerful,",
+    "start": 9.84,
+    "end": 9.876
+   },
+   {
+    "text": "calling",
+    "start": 9.884,
+    "end": 9.891
+   },
+   {
+    "text": "out]",
+    "start": 9.898,
+    "end": 9.913
+   },
+   {
+    "text": "Ich",
+    "start": 9.92,
+    "end": 10
+   },
+   {
+    "text": "geh",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "ja",
+    "start": 10.24,
+    "end": 10.32
+   },
+   {
+    "text": "schon!",
+    "start": 10.4,
+    "end": 10.96
+   }
+  ]
+ }
+]
