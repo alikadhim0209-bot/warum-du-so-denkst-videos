@@ -33,8 +33,9 @@ FOLGE = [
   ('RIEGEL', None, 0.0),
   ('erz', 12, 0.05),   # Und das Schlimmste: Du wirst müde.
   ('MUEDE', None, 0.0),
+  ('SPALT', None, 0.0),   # die Luke geht einen Spalt auf, das Ohr, der Finger auf dem Kissen
 ]
-EXTRA = dict(WETTER=1.75, SCHWARZ=1.5, EIN=1.7, KLACK=1.3, LAMPE=.7, OHR=.9, ANRUF=1.5, KLICK=.8, STILL=2.0, TOCK=2.0, RIEGEL=1.1, MUEDE=1.8)   # stumme Bildstellen in Sekunden
+EXTRA = dict(WETTER=1.75, SCHWARZ=1.5, EIN=1.7, KLACK=1.3, LAMPE=.7, OHR=.9, ANRUF=1.5, KLICK=.8, STILL=2.0, TOCK=2.0, RIEGEL=1.1, MUEDE=1.8, SPALT=3.0)   # stumme Bildstellen in Sekunden
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "krueger": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 3.0
 PRAE = 'dachluke-'
