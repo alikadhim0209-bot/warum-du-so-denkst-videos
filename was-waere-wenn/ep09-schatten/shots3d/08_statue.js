@@ -57,7 +57,7 @@ module.exports = (S, T) => {
     blau(k, H.du(k, DU, -52, { emo: 'deadpan', look: [.1, .5], pitch: [[0, .1], [.15, .1], [.6, .3, 'io']], lean: [[0, 0], [.15, 0], [.6, 5, 'io']], dy: [[0, 0], [.15, 0], [.6, 12, 'io']], arms: { L: [.2, .98, 'relax'], R: [.2, .98, 'relax'] }, noblink: true }));
   }, { weg: .4 });
   // 5 Turmuhr elf
-  Z(3, 'MB.turm', k => { const e = k.w('elf'), m = k.kf([[0, 59], [e - .1, 59], [e + .05, 60, 'out']]); H.zeiger(k, UHR, 10, m, .75); k.sfx('bell', e + .05, .3); }, { weg: .5 });
+  Z(3, 'MB.turm', k => { const e = k.w('elf'), m = k.kf([[0, 59], [e - .1, 59], [e + .05, 60, 'out']]); H.zeiger(k, UHR, 10, m, .75); k.sfx('bell', e + .05, .3); }, { weg: .5, cam: [[0, 960, 540, 1.02], [3.4, 940, 470, 1.14, 'lin']] });
   // 6 DU am Brunnen, steif
   Z([3, 'stellst'], 'MB.brunnen', k => {
     const w = k.w('bewegst') - .1; ente(k);
@@ -108,7 +108,7 @@ module.exports = (S, T) => {
     k.sfx('click', c1, .3); k.sfx('click', c2, .3);
   }, { weg: .6, cam: [1000, 520, 1.12] });
   // 15 Turmuhr zwoelf
-  Z(6, 'MB.turm', k => { const m = k.kf([[0, 59], [.18, 59], [.3, 60, 'out']]); H.zeiger(k, UHR, 11, m, .75); for (const i of [0, .42, .84]) k.sfx('bell', .3 + i, .3); }, { weg: .5, cam: [930, 420, 1.15] });
+  Z(6, 'MB.turm', k => { const m = k.kf([[0, 59], [.18, 59], [.3, 60, 'out']]); H.zeiger(k, UHR, 11, m, .75); for (const i of [0, .42, .84]) k.sfx('bell', .3 + i, .3); }, { weg: .5, cam: [[0, 930, 420, 1.13], [2.3, 930, 415, 1.2, 'lin']] });
   // 16 Vierzig Leute klatschen, hinten Wiebke, einmal
   Z([6, 'und'], 'MB.volk', k => {
     const a = .42 * k.d, q = io((k.t - a) / .14); H.menge(k, [.9, -9.7], 9, { reihen: 2, saat: 4 });
