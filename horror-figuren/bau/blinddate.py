@@ -255,7 +255,7 @@ def viktor():
     f = Figur(dict(name='Viktor', makro=dict(gender=1, age=.60, muscle=.62, weight=.36, height=.70), strecken=dict(Neck=1.10), farben=dict(nagel='#e9bfa6', nagelrand='#f6e6d8')))
     f.striche_gesicht().augen().mund(zahn='#fbf8f0'); f.haar(dict(pony=52, seite=10, hinten=-28, stirn=38, farbe='#1c1718', wild=.05, dicke=.035, reihen=2))
     straehnen(f, '#33292a', dick=(.018, .030), ziel=lambda a, e: ri(np.sign(a)*(180 - (180 - abs(a))*.22), 6 if e > 25 else -24), weit=lambda a, e: 62 if e > 25 else 44, n=1000, hoehe=(.03, .09, .15), ab=lambda d: np.interp(d, [0, 26, 44, 58, 70, 80, 92, 120, 180], [31, 30, 28, 14, 5, -5, -14, -32, -40]), grau=lambda a, e: .75*stufe(abs((a + 180) % 360 - 180), 40, 62)*(1 - stufe(e, 6, 30)))
-    f.huelle(lambda V: region(f, 'LeftShoulder', 'RightShoulder', 'LeftArm', 'RightArm', ab=.35) & (abs(V[:, 0]) > .85) & (V[:, 1] > f.g('Spine2')[1]), .05, '#3a3f4a', glatt=3, weg=False).kleid('toigo_male_suit_3', ['#3a3f4a', '#e9ebee', '#6e1f2c'], 3).kleid('shoes03', ['#17130f']); return f
+    f.huelle(lambda V: region(f, 'LeftShoulder', 'RightShoulder', 'LeftArm', 'RightArm', ab=.35) & (abs(V[:, 0]) > .85) & (V[:, 1] > f.g('Spine2')[1]), .012, '#3a3f4a', glatt=3, weg=False, kante=0).kleid('toigo_male_suit_3', ['#3a3f4a', '#e9ebee', '#6e1f2c'], 3, lift=.02).kleid('shoes03', ['#17130f']); return f
 @bd
 def clara():
     f = Figur(dict(name='Clara', makro=dict(gender=0, age=.50, muscle=.42, weight=.32, height=.56), farben=dict(nagel='#9c2733', nagelrand='#b23a44')))

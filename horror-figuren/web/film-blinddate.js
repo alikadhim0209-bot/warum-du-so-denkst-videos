@@ -114,7 +114,7 @@ function gast(i, t, o = {}) { const p = GA[i], [x, z, g, s] = GS[i], u = AUF + .
   if (!steht) Object.assign(koer, { sitz: SITZ, knie: mix(.40, .15, k), auf: k }); const mz = MK0 - .55 + .05 * i, tisch = (sd) => { const sig = g > 0 ? 1 : -1, zz = z + (sd === 'Left' ? -sig : sig) * .21; return liegt(x + sig * .36, zz, sig, (z - zz) * 1.6); };
   spiel(p, t, koer, o.L || [[0, tisch('Left')], [u - .10, seitlich, .9], [u + 1.0, 'haengen', .8]], o.R || [[0, tisch('Right')], [u - .10, seitlich, .9], [u + 1.0, 'haengen', .8], [mz, halte(markeLage(i), null, 0, .0045), .7]], []);
   const m = MK[i], an = t > mz + .32; m.visible = an; if (an) { const l = ausHand(p, 'Right', 0, .0045); m.quaternion.copy(l.q); m.position.copy(l.p).add(v(0, .1215, 0).applyQuaternion(l.q)); m.position.add(v(0, 0, 0)); m.updateMatrixWorld(true); } }
-const WAND = [[-2.02, -.36], [-1.66, -.62], [-2.02, .36], [-1.64, .62], [-2.42, .02], [-1.46, .03]]; const gaeste = (t, nur = GP) => nur.forEach((i) => gast(i, t));
+const WAND = [[-2.02, -.36], [-1.70, -.56], [-2.12, .39], [-1.50, .52], [-2.46, -.05], [-1.46, .03]]; const gaeste = (t, nur = GP) => nur.forEach((i) => gast(i, t));
 
 // Tisch: was liegt wo
 const RQ = (y) => new Q().setFromAxisAngle(v(0, 1, 0), y * RAD), legen = (o, x, z, ry, h = 0) => { rein(o, R); o.position.set(x, TH + .0015 + h, z); o.quaternion.copy(RQ(ry)); };
@@ -206,8 +206,8 @@ E(D('LEER'), (t, u) => nahV(t, u, { nah: .74, rein: .12, y: -.05, fov: 42, licht
 const KP = D('KLAPPT'), aufK = (t) => mix(.42, .985, zw(t, KP + .35, KP + 1.25)), fMitte = v(-.36, 1.06, .045), fQ = basisQ([-.12, 1, 0], [1, .12, 0]);
 const klappt = (t, u, nah) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [-.4, 1.1, 0], key: 5.5 }); const h1 = (x) => ({ p: fMitte.clone().add(v(0, -.047, .004).applyQuaternion(fQ)), q: fQ }), a = aufK(t), wi = -PI * .985 * (1 - a), hx = .041 + .082 * cos(wi), hz = -.082 * sin(-wi) * 1, lok2 = v(.041 + (.082 - .013) * cos(wi), -.025, (.082 - .013) * sin(wi)), x2 = v(cos(wi), 0, sin(wi)), n2 = v(-sin(wi), 0, cos(wi)), h2 = (x) => ({ p: fMitte.clone().add(lok2.clone().applyQuaternion(fQ)), q: fQ.clone().multiply(basisQ(x2.clone().negate(), n2)) });
   clara(t, { R: [[0, halte(h1, null, 22)]], L: [[0, halte(h2, null, 0)]] }); const l = ausHand(kl, 'Right', 22); rein(FO, R); FO.position.copy(l.p).add(v(0, .061 - .014, -.0006).applyQuaternion(l.q)); FO.quaternion.copy(l.q).multiply(new Q().setFromAxisAngle(v(1, 0, 0), PI / 2)); FO.auf(a); hell(kl); sanft(kl, 1); gaeste(t); legen(MA, ...MV1); MA.auf(1); };
-E(KP, (t, u) => { klappt(t, u); return cam(t, V([.10, 1.13, .02], [.02, 1.12, .015], weich(u)), [-.40, 1.095, .015], 40); }, { look: 'ding' });
-E(D('C7', -.12), (t, u) => { klappt(t, u); return cam(t, V([.12, 1.24, .10], [.08, 1.23, .09], u), [-.62, 1.115, .0], 46); }, { look: 'nah' });
+E(KP, (t, u) => { klappt(t, u); return cam(t, V([.12, 1.13, .00], [.05, 1.12, -.005], weich(u)), [-.40, 1.095, -.005], 42); }, { look: 'ding' });
+E(D('C7', -.12), (t, u) => { klappt(t, u); return cam(t, V([.17, 1.23, -.02], [.13, 1.22, -.03], u), [-.62, 1.09, -.02], 50); }, { look: 'nah', uy: 1740 });
 // 13 sein Gesicht kippt langsam, das Laecheln bleibt
 E(KI, (t, u) => nahV(t, weich(u), { nah: .80, rein: .24, y: -.045, fov: 42, licht: { key: mix(4.4, 3.2, u), bar: mix(5, 1.2, u), grund: mix(.85, .45, u), von: [-.2, mix(1.9, .95, weich(u)), .75], tisch: .4 }, k: { ruhig: 1 } }), { look: 'kalt' });
 // 14 alle stehen auf
@@ -221,7 +221,7 @@ E(D('V6', -.10), (t, u) => nahV(t, u, { nah: .80, licht: { key: 5.5 } }), { look
 // 15 Clara, hinter ihr alle
 const C8 = D('C8', -.12);
 E(C8, (t, u) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t); sanft(kl, 1); return cam(t, V([.16, 1.26, .22], [.06, 1.25, .18], u), [CX + .02, 1.18, 0], 48); }, { look: 'nah' });
-E(w0('C8', 7, -.10), (t, u) => { R.stimmung({ von: [.5, 2.0, 1.0], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t); sanft(kl, 1); return cam(t, V([-.08, 1.25, -.16], [-.22, 1.25, -.12], u), [CX + .02, 1.16, 0], 46); }, { look: 'nah' });
+E(w0('C8', 7, -.10), (t, u) => { R.stimmung({ von: [.6, 1.7, .4], auf: [CX, 1.15, 0], key: 5.5, fern: 12 }); clara(t); gaeste(t); sanft(kl, 1); return cam(t, V([-.06, 1.23, -.03], [-.20, 1.23, .0], u), [CX + .02, 1.16, 0], 46); }, { look: 'nah' });
 // 16 sein Handy leuchtet: Nr. 4 hat geschrieben
 const EN = D('ENDE');
 E(EN, (t, u) => { R.stimmung({ von: [-.2, 2.0, .9], auf: [.33, .78, .2], key: mix(4.5, 3, u) }); viktor(t); legen(KEY, .10, SZ, 90); legen(MA, ...MV1); MA.auf(1); handyFlach(...FV, t > EN + .55 ? 'ende' : 'aus'); hell(vi); return cam(t, V([.60, 1.10, .20], [.50, 1.04, .215], weich(u)), [.325, .762, .232], 38); }, { look: 'ding' });
