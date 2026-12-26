@@ -40,8 +40,8 @@ def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, HOCH(), .200, d, yaw=-3, z=.0022
 def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, SCHW(), .200, d, yaw=-4, z=.0022, deko=False, breite=.236, fokus=(.5, .32), y=-.006, blur=.08)
 @I_('s15')
 def _(S, d):
-    from PIL import ImageDraw; import props_texte as X; f = f"{G.R}/cache/gfx/akte_aufgabe.png"; im = G.paper(1240, 1754, (250, 249, 244), 4, .8); X.hand_lines(im, ['9 × (8 + 5)', '= ?'], 120, 260, 'kalam', 215, (36, 56, 140), 1.35, 3, bold=1); im.save(f)
-    mappe(S, None); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .43, .415); schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth'))
+    from PIL import ImageDraw; import props_texte as X; f = f"{G.R}/cache/gfx/akte_aufgabe.png"; im = G.paper(1240, 1754, (250, 249, 244), 4, .8); [X.hand_lines(im, [q], 120, y, 'kalam', 215, (36, 56, 140), 1.35, 3, bold=1) for q, y in (('9 × (8 + 5)', 190), ('= ?', 640))]; im.save(f)
+    mappe(S, 'Emil'); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .43, .50); schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth'))
 @I_('s18')
 def _(S, d):
     a = blatt(S, HOCH(), .125, d, yaw=2, x=-.069, kamera=False); b = blatt(S, SCHW(), .125, d, yaw=-3, x=.069, kamera=False); kam(S, (0, .022, .002), .280, 66, 0, 85, .08)
