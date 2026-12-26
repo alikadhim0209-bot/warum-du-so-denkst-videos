@@ -184,3 +184,4 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Ziehen und Zerren:** Arme bleiben gleich lang, der Körper rutscht mit oder es wird geschnitten.
 - **Augen:** nicht halb geschlossen, außer die Figur ist müde. Nie bei einem wichtigen Satz blinzeln.
 - **Anschluss:** Was eine Einstellung vorher am Körper liegt (Hand auf dem Mund), ist auch in der nächsten zu sehen oder liegt außerhalb des Bildes.
+- **Kein Rucken beim Gefühlswechsel:** `web/bewegung.js` ab Commit b69486cc verwenden (Atem mit `atemzug`). Im eigenen Code nie `sin(t * tempo)` mit wechselndem Tempo rechnen, das springt umso stärker, je später im Film. Jeden Gefühlswechsel als Bildfolge ansehen.
