@@ -289,7 +289,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "papier",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "holztisch",
     "data": {
      "eigen": "ohrstoepsel"
@@ -357,7 +357,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "uhr",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "wand",
     "data": {
      "zeit": "5:00"
@@ -943,7 +943,7 @@
    "move": "ruhig",
    "insert": {
     "kind": "handy",
-    "variant": "nacht",
+    "variant": "abend",
     "surface": "holztisch",
     "data": {},
     "graphic": {
