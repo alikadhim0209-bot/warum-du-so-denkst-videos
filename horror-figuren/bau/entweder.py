@@ -37,6 +37,9 @@ def stiel(f, O, P, d=.022, farbe='#2f5a34'):
     K = kurve(np.array(P, float), 18); g = np.gradient(K, axis=0); g /= np.linalg.norm(g, axis=1, keepdims=True); q = np.stack([-g[:, 1], g[:, 0]], 1)*d; V = np.vstack([K + q, K - q]); n = len(K); T = [t for i in range(n - 1) for t in ((i, i + 1, n + i), (i + 1, n + i + 1, n + i))]; aufnaehen(f, O, V, T, np.tile(hexc(farbe), (len(V), 1)), .014)
 def kopfzuruecken(f, y1=6.15, y0=5.45):   # lange Haare: oben am Kopf, unten am Ruecken
     a, b = f.nur('Head'), f.nur('Spine2'); return lambda V: np.outer(stufe(V[:, 1], y0, y1), a) + np.outer(1 - stufe(V[:, 1], y0, y1), b)
+def zopf_haftet(f, M, ny):   # der Zopf liegt auf der Jacke und geht mit ihr mit, wenn sich die Schulter hebt
+    from scipy.ndimage import gaussian_filter1d; V = np.vstack([t.V for t in f.teile['kleidung']]); W = np.vstack([t.W for t in f.teile['kleidung']]); m = V[:, 2] > -.1; V, W = V[m], W[m]; i = cKDTree(V).query(M, 40)[1]; G = gaussian_filter1d(W[i].mean(1), 7, axis=0, mode='nearest'); G /= G.sum(1, keepdims=True); tr = cKDTree(M); kopf = f.nur('Head')
+    return lambda X: (lambda s_, g: np.outer(s_, kopf) + (1 - s_)[:, None]*g)(stufe(X[:, 1], ny + .05, ny + .55), G[tr.query(X)[1]])
 def hanahaar(f, farbe='#1b1e2e', seed=2):
     """langes, glattes blauschwarzes Haar: Mittelscheitel nur angedeutet, stumpfer Pony knapp ueber den Brauen, Rest faellt hinter den Schultern den Ruecken hinab"""
     K = f.kf = Kopfform(f.V, f.J, f.kopf*f.masst()); S = K.skal; rng = np.random.default_rng(seed); col = hexc(farbe); B = Bund(); ya = f.J['Auge_L'][0][1]; schnitt = ya + .235*S
@@ -162,7 +165,7 @@ def flechtzopf(f, farbe='#c2a873', grau='#b9b6b0', seed=4):
         w = 2*np.pi*q/.62 + st*2*np.pi/3; dick = .135*(1 - .45*u)*np.where(u > .93, .8, 1); X = M + b0*(np.sin(w)*dick*1.05)[:, None] + n0*(np.sin(2*w)*dick*.62)[:, None]
         for i in range(30): a, r = rng.uniform(0, 6.3), np.sqrt(rng.uniform(.25, 1))*.088; B.dazu(X + (b0*np.cos(a + q[:, None]*1.5) + n0*np.sin(a + q[:, None]*1.5))*(r*(1 - .4*u))[:, None], .030*np.where(u > .97, .7, 1), fa(170))
     for i in range(60): a, r = rng.uniform(0, 6.3), rng.uniform(.02, .10); uu = np.linspace(0, 1, 6); B.dazu(M[-1] + np.outer(uu*.34, tg[-1]) + np.outer(1 + uu*.7, b0[-1]*np.cos(a)*r + n0[-1]*np.sin(a)*r), .022*np.sqrt(1.02 - uu), fa(6))
-    B.fertig(f, 'haare_s', W=kopfzuruecken(f, ny + .55, ny + .05), kante=.3); r_ = np.stack([b0[-1], tg[-1], n0[-1]], 1); v = dreh([(.10, -.05), (.135, -.03), (.135, .03), (.10, .05)], 18, farbe='#6a3a4a'); f.dazu('gummi', Teil(v[0] @ r_.T + M[-1], v[1], v[2], np.tile(f.nur('Spine2'), (len(v[0]), 1)))); return f
+    B.fertig(f, 'haare_s', W=zopf_haftet(f, M, ny), kante=.3); r_ = np.stack([b0[-1], tg[-1], n0[-1]], 1); v = dreh([(.10, -.05), (.135, -.03), (.135, .03), (.10, .05)], 18, farbe='#6a3a4a'); f.dazu('gummi', Teil(v[0] @ r_.T + M[-1], v[1], v[2], np.tile(f.nur('Spine2'), (len(v[0]), 1)))); return f
 @en
 def erika():
     f = Figur(dict(id='en.erika', name='Erika', makro=dict(gender=0, age=.74, muscle=.36, weight=.30, height=.52), farben=dict(nagel='#dcaa9a', nagelrand='#eed3c8')))
