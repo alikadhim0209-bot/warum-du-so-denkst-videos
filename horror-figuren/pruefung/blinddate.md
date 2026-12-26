@@ -18,7 +18,7 @@ Der Film ist in der Mitte gut 4 s länger geworden statt 1 bis 2 s, damit Aufste
 ## Gemessen
 - Stimmen und Untertitel unverändert. Lippen zu bei m/b/p 20 von 20, offen bei Selbstlauten 46 von 46.
 - Geräusche: 26 von 26 am richtigen Bild, im Mittel 7 ms daneben, höchstens 42 ms (ein Bild).
-- Lautstärke am fertigen Video: −16,5 LUFS, Spitze unter −1 dB (neue Schreckregel). Musik, Brummen und Raum mindestens 23 dB unter den Stimmen. In den Pausen kommt die Spannung bis auf 9 dB heran, gewollt nach der Schreckregel.
+- Lautstärke am fertigen Video: −16,6 LUFS, Spitze −1,7 dB (neue Schreckregel). Musik, Brummen und Raum mindestens 23 dB unter den Stimmen. In den Pausen kommt die Spannung bis auf 9 dB heran, gewollt nach der Schreckregel.
 - Standbilder (`freezedetect`, −60 dB, 0,4 s): keine einzige Stelle.
 - Gehen bestanden (5 Schritte), Handy in der Hand: 71 Bilder ohne Durchdringung.
 
