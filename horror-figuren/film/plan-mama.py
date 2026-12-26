@@ -2,7 +2,7 @@
 Aufruf: python3 plan-mama.py <build-ordner>  ->  mama-plan.json (Zeilen, Woerter, Untertitel, Bilder) und im Build-Ordner spur_<figur>.wav + stimme.wav (trocken)
 Zeilenschnitt steht in stimme/mama-schnitt.json (aus Spracherkennung + bekanntem Text, siehe schnitt())."""
 import json, sys, os, subprocess, re, difflib, numpy as np, soundfile as sf
-H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import mama; SR = 48000; FPS = 24
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); import mama; SR = 48000; FPS = 30
 norm = lambda s: re.sub(r'[^a-zäöüß0-9]', '', s.lower())
 def ton(n): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{H}/stimme/mama-{n}.mp3', '-af', 'highpass=f=70', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 def leise(k, a, b):

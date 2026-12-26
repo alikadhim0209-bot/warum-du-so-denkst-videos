@@ -93,7 +93,7 @@ class Falsch extends Spieler {
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
     const zitt = o.zittern ? (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern) : 0, kipp = o.neig && k ? wert(o.neig, t) : 0; this.lage_ = x;
-    this.hals_ = hals; halskette(p, { lang: hals * .95, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + kipp + 5 * ns(t * .23, p.s) * k, max, wellen: 1.6 + 5 * hals + zitt * 2, t }); if (ziel) p.blickW = ziel; this.g_ = { o, P, maul, r };
+    this.hals_ = hals; halskette(p, { lang: hals * .95, ziel, k: ziel ? k : 0, bogen, roll: (o.neig0 ?? 0) + kipp + 5 * ns(t * .23, p.s) * k, max, wellen: (1.6 + 5 * Math.min(hals, .7) + zitt * 2) * Math.min(1, 1.5 / (1 + hals * 1.14)), t }); if (ziel) p.blickW = ziel; this.g_ = { o, P, maul, r };
   }
   gesicht(t) {
     const p = this, f = this.f, K = p.k, { o, P, maul, r } = this.g_;
