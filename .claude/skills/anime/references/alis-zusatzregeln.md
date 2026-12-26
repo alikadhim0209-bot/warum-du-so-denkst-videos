@@ -88,3 +88,4 @@ Ali: „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Das 
 - Höchstens 3 Videos am Tag je Kanal; nur ein ganzes langes Video darf als viertes dazu.
 - **Teile bleiben bei Ani.Verse:** langer Film plus Teile von höchstens 3 Minuten, mit „Teil 1/3“ im Bild und im Titel. Alis Ausnahme „One Piece … soll nicht Long Videos zu Short Videos machen“ (26.12.2026) meint laut Videozentrale den Kanal One Piece, nicht Ani.Verse.
 - **Erstes und letztes Bild jedes Teils einzeln ansehen:** Ein Teil kann ein Bild vor seinem ersten Satz anfangen, dann ist das erste Bild leeres Papier (hell, die Schwarzbild-Prüfung merkt das nicht). Das erste Bild ist oft auch das Vorschaubild.
+- **Texte je Teil:** „Teil 1“, „Teil 2“ … in Titel und Text. Dazu im Text (nicht im Bild) gut sichtbar der Hinweis auf das ganze Video auf YouTube mit dem @-Namen des Kanals; ist es noch nicht online, mit „ab TT.MM.“. Den @-Namen nachsehen, nie raten.

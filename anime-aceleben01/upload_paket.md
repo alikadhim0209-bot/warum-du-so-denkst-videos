@@ -323,7 +323,7 @@ Beschreibung:
 #onepiece #ace #anime #feuerfaust #ruffy
 ▶ Das ganze Video am Stück: auf YouTube bei [YT-NAME] [ab TT.MM.]
 Aces Leben der Reihe nach, Teil 3 von 3: der Zettel, der Name, die Antwort.
-Teil 1 und Teil 2 sind schon auf diesem Kanal. Das ganze Video am Stück kommt morgen.
+Teil 1 und Teil 2 sind schon auf diesem Kanal.
 Fan-Video. Alle Figuren sind selbst gezeichnet. One Piece gehört Eiichiro Oda, Shueisha und Toei Animation.
 ```
 
