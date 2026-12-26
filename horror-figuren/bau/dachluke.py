@@ -55,6 +55,47 @@ def kopfform(f, ohrfrei):
     nb = lambda R: [np.roll(R, 1, 1), np.roll(R, -1, 1), np.vstack([R[:1], R[:-1]]), np.vstack([R[1:], R[-1:]])]; gl = lambda R, n: R if n == 0 else gl(.5*R + .125*sum(nb(R)), n - 1)
     R = gl(mi, 2) if ohrfrei else gl(np.max([ma] + nb(ma), 0), 5); az = np.degrees(K.A); s_ = np.clip((np.minimum(az, 360 - az) - (30 if ohrfrei else 46))/16, 0, 1)[None]; K.R = K.R*(1 - s_) + R*s_; f.kf = K; return f
 
+def haende(f, roetung='#c9755f', falt='#6a3524', knoten=.10, adern=1., nagel=None):
+    """Beide Haende der ganzen Figur fein: zweimal unterteilt, dickere Gelenke, Sehnen und Adern auf dem Handruecken, Falten ueber den Gelenken, rosige Knoechel, Naegel auf dem feinen Netz. Vor fertig() aufrufen."""
+    from scipy.spatial import cKDTree
+    T0 = koerper(); n = f.names; falsch = np.zeros(len(T0), bool); lw = lambda p: np.array(p)
+    for sd in ('Right', 'Left'):
+        g_ = lambda x, k=0: f.J[f'mixamorig:{sd}Hand{x}'][k]; h, fa = g_(''), f.J[f'mixamorig:{sd}ForeArm'][0]; ib = [i for i, x in enumerate(n) if x.startswith(f'mixamorig:{sd}Hand') or x == f'mixamorig:{sd}ForeArm']; mk = g_('Middle1')
+        Z = mk - h; Z /= np.linalg.norm(Z); X = g_('Index1') - g_('Pinky1'); X -= Z*(X @ Z); X /= np.linalg.norm(X); Y = np.cross(Z, X)*(1 if sd == 'Right' else -1); u = ((f.V - fa) @ (h - fa))/((h - fa) @ (h - fa)); ok = (f.W0[:, ib].sum(1) > .93) & (u > .70); m = ok[T0].all(1); falsch |= m; T = T0[m]
+        I, inv = np.unique(T, return_inverse=True); T = inv.reshape(-1, 3); V = f.V[I]; W = f.W[I]; C = f.hautfarbe[I]; N0 = f.Nk[I]
+        for _ in range(2): V, T, W, C, N0 = teile2(V, T, W, C, N0)
+        E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); Eu, cnt = np.unique(E, axis=0, return_counts=True); rd = np.unique(Eu[cnt == 1]); ein = np.clip(cKDTree(V[rd]).query(V)[0]/.25, 0, 1)[:, None]; nn = normalen(V, T); ob = np.clip((nn @ Y - .1)/.5, 0, 1)
+        rot = np.zeros(len(V)); D_ = np.zeros_like(V)
+        for fi in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb'):
+            for g, r_, st in ((1, .11, .5), (2, .080, 1.), (3, .062, .7)):
+                c, e = g_(f'{fi}{g}'), g_(f'{fi}{g}', 1); d = e - c; d /= np.linalg.norm(d); q = V - c; l = q @ d; ra = q - l[:, None]*d; a = np.exp(-(l/r_)**2)*(np.linalg.norm(ra, axis=1) < .16); D_ += ra*(a*knoten*st)[:, None]; rot = np.maximum(rot, np.exp(-(np.linalg.norm(q, axis=1)/r_/1.5)**2)*.50*(nn @ Y > .15))
+            c = g_(f'{fi}3', 1); rot = np.maximum(rot, np.exp(-(np.linalg.norm(V - c, axis=1)/.13)**2)*.35)
+        # Sehnen und Adern: Linien auf dem Handruecken, leicht erhaben
+        P0 = np.stack([(V - h) @ X, (V - h) @ Z], 1); kn = {fi: np.array([(g_(fi + '1') - h) @ X, (g_(fi + '1') - h) @ Z]) for fi in ('Index', 'Middle', 'Ring', 'Pinky')}; ab = lambda L: cKDTree(kurve(L, 60)).query(P0)[0]
+        for fi in kn: a = np.exp(-(ab([kn[fi]*.30, kn[fi]*.62, kn[fi]*.93])/.028)**2)*ob; D_ += Y*(a*.026*adern)[:, None]
+        A = [[(-.22, -.15), (-.14, .14), (-.20, .36), (-.12, .58), (-.17, .76)], [(.10, -.20), (.04, .10), (.12, .32), (.05, .52), (.10, .74)], [(-.14, .14), (.02, .24), (.12, .32)], [(.12, .32), (.22, .50), (.24, .70)], [(-.20, .36), (-.30, .52), (-.31, .66)]]; sch = np.abs(kn['Middle'][1])/.85
+        for L in A: a = np.exp(-(ab([lw(q)*sch for q in L])/.020)**2)*ob; D_ += Y*(a*.026*adern)[:, None]; rot_a = (a*.34*adern)[:, None]; C = C*(1 - rot_a) + hexc('#a8705c')*rot_a
+        V = V + D_*ein; nn = normalen(V, T); nn = N0*(1 - ein) + nn*ein; nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-9); C = C*(1 - rot[:, None]*ein) + hexc(roetung)*rot[:, None]*ein; f.dazu('handfein', Teil(V, T, C, W, N=nn, kante=1))
+        H = hexc(f.f['haut']); c = hexc(nagel) if nagel else np.clip(H*[1.10, .98, .98] + [.10, .07, .07], 0, 1); e = np.clip(H*.35 + .65*np.array([.90, .86, .74]), 0, 1); tree = cKDTree(V); da = {tuple(sorted(t)) for t in T0[m].tolist()}
+        for Tn, Iv, q in nagelflaechen():
+            if not all(tuple(sorted(t)) in da for t in Tn.tolist()): continue
+            f.dazu('naegel', nagelplatte(f.V[Iv] + D_[tree.query(f.V[Iv])[1]], f.Nk[Iv], f.W[Iv], q, c, e))
+        SV, ST, SW, SC = [], [], [], []; o = 0
+        def strich(P, d, k=14, farbe=falt):
+            nonlocal o; P = kurve(P, k); _, ii = tree.query(P); q = V[ii]; N = nn[ii]; P = P - N*(((P - q)*N).sum(1))[:, None] + N*.005; tg = np.gradient(P, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9); s = np.cross(tg, N); w = d*np.sin(np.linspace(.12, np.pi - .12, k))[:, None]
+            SV.append(np.vstack([P - s*w, P + s*w])); SW.append(np.vstack([W[ii], W[ii]])); SC.append(np.tile(hexc(farbe), (2*k, 1))); ST.extend([t for j in range(k - 1) for t in ((o + j, o + j + 1, o + k + j), (o + j + 1, o + k + 1 + j, o + k + j))]); o += 2*k
+        rng = np.random.default_rng(3)
+        for fi in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb'):
+            for g in (2, 3):
+                c0, d = g_(f'{fi}{g}'), g_(f'{fi}{g}', 1) - g_(f'{fi}{g}'); d /= np.linalg.norm(d); S_ = np.cross(d, Y); S_ /= np.linalg.norm(S_); b = .070 if g == 2 else .055
+                for q in ((-.050, -.026, -.004, .018, .042) if g == 2 else (-.020, .002, .022)): j = rng.uniform(-.004, .004, 5); strich([c0 + S_*b*x*rng.uniform(.8, 1.05) + d*(q + j[k] + .012*(1 - x*x)*np.sign(q or 1)) + Y*.10*(1 - .3*x*x) for k, x in enumerate((-1, -.5, 0, .5, 1))], .0042)
+                for q in (-.010, .012): strich([c0 + S_*b*x*1.05 - Y*.12 + d*q for x in (-1, -.4, .4, 1)], .0045)
+            if fi != 'Thumb':   # Knoechel: zwei Bogenfalten
+                c0 = g_(fi + '1'); d = g_(fi + '1', 1) - c0; d /= np.linalg.norm(d); S_ = np.cross(d, Y); S_ /= np.linalg.norm(S_)
+                for q in (-.035, .030): strich([c0 + S_*.065*x + d*(q + .018*(1 - x*x)*np.sign(q)) + Y*.14 for x in (-1, -.4, .4, 1)], .0036)
+        f.dazu('handfalten', Teil(np.vstack(SV), ST, np.vstack(SC), np.vstack(SW), N=np.tile(Y, (o, 1)), art='tusche', kante=0))
+    f.falsch = falsch; return f
+
 def grund():
     """Lage jedes Kopfpunktes im Grundgesicht (fuer web/gesicht-detail.js): bei allen Figuren gleiche Reihenfolge"""
     f = Figur(dict(id='dl.krueger')); T = koerper(); T = T[np.isin(T, np.where(f.W0[:, f.names.index('mixamorig:Head')] > .3)[0]).any(1)]; u = np.unique(T); json.dump(np.round(base()[0][u], 4).ravel().tolist(), open(AUS.replace('dl-', 'gesicht-grund.json'), 'w'), separators=(',', ':')); print('Grundgesicht', len(u))
@@ -98,7 +139,7 @@ def krueger():
         x = abs(V[:, 0]); y = V[:, 1]; vorn = V[:, 2] > f.g('Neck')[2] + .1; tief = np.where(vorn, 1.35, .75); ok = region(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', ab=.4) & (y > hy - .8)
         hals = ((x/.92)**2 + (np.clip(ny + .25 - y, 0, 9)/tief)**2 < 1) | (y > ny + .1); arm = (y > ny - 2.2); return ok & ~hals & ~(arm & (x > np.interp(y, [ny - 2.2, ny - 1.5, ny - .7, ny], [sx + .5, sx + .02, sx - .22, sx - .36])))
     f.huelle(hemd, lambda P: .13 + .10*np.clip((hy + .5 - P[:, 1])/1., 0, 1), '#6d7350', glatt=5, falten=.02, mu=['streifen', '#5b6143', 9.], weg=False)
-    t = f.teile['kleidung'][-1]; traeger(f, t); f.fertig(AUS + 'krueger.glb')
+    t = f.teile['kleidung'][-1]; traeger(f, t); haende(f); f.fertig(AUS + 'krueger.glb')
 
 def traeger(f, hemd):
     """Hosentraeger: zwei Baender mit Clips, auf das Unterhemd gelegt (Strahl von vorn/hinten auf das Netz)"""
