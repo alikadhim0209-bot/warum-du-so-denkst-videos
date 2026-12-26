@@ -13,6 +13,8 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 
 - Regel ende20: kein schwarzes Schlussbild; Frage „War das wirklich deine Mama?“ über der laufenden letzten Szene (`frage` in `mama-ereignisse.py`), „Teil n folgt“ über der Szene
 
+- Regel „Raum zeigen“: 331,6 und 345,4 s weit, Außenbild vom fahrenden Wagen 428,2–431,3 s (`aussen` in `web/mama-teil3.js`); 44 von 83 weit oder halbnah
+
 ## Befehle
 - Figuren bauen: `MH_DATA=<daten> python3 bau/mama.py falsch doppel`
 - Schnell ansehen: `NODE_PATH=$(npm root -g) FILM=mama node film/schau.js <bau> aus.jpg 4 "62-75:1.5"`
