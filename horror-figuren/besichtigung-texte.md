@@ -1,6 +1,6 @@
 # Die Besichtigung (`besichtigung.mp4`): Texte zum Hochladen
 
-Kurzer Film (1:32): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Noch nicht eingeplant**, der Film wird erst gezeigt. Beim Einplanen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen in `film/stimme/besichtigung-*`.
+Kurzer Film (1:32): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. Beim Einplanen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich. Stimmen: ElevenLabs, Aufnahmen in `film/stimme/besichtigung-*`.
 
 ## Titelbilder
 1. `titelbilder/besichtigung-1.jpg`: Daniel schreit, hinter ihm der Mann, dem das nasse Tapetengesicht aufreißt. **Empfehlung**, das stärkste Bild des Films.
@@ -20,7 +20,7 @@ Die Vermieterin ist reizend, das Bad ist neu, die Wände sind dick. Nur der ande
 
 Schau dir das Fenster und den Boden genau an: Wann hast du es gemerkt? 👇
 
-Folge Dunkle Akte für die nächste Geschichte.
+Abonnier Dunkle Akte für die nächste Geschichte.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
