@@ -52,3 +52,32 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Im Text, nie im Bild, eine eigene Zeile: „▶️ Das ganze Video findest du auf YouTube: @alis.clips_22“, dazu „(ab TT.MM.)“, wenn die Folge noch nicht online ist. Das Datum vorher in Metricool nachsehen.
 - Mit Erlaubnis der Reihe nach, Teil 2 nie vor Teil 1. Andere Videos dürfen dazwischen liegen.
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen.
+
+## Natürliche Bewegung (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
+Ziel: Alles sieht natürlich aus und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 bleiben, wie sie sind. Jeder Unterchat bekommt diesen Abschnitt.
+
+1. **Skelett für jede Figur**, passend zum Körper: Ein Hund läuft wie ein Hund, eine Spinne wie eine Spinne. Gelenke beugen nur in die richtige Richtung. Beim Gehen, Rennen, Sitzen, Hinlegen, Greifen und Umdrehen gehen Hüfte, Schultern, Arme, Beine und Kopf mit.
+2. **Hände:** fünf Finger, richtige Seite, natürliche Haltung. Finger liegen um den Gegenstand herum, nie hindurch. Er hängt fest an der Hand und wird benutzt wie in echt: Taschenlampe am Griff mit Licht nach vorn, Handy mit dem Bildschirm zum Gesicht, Türklinke wirklich gedrückt.
+3. **Nichts geht durch etwas durch:** keine Möbel, Wände, Figuren, Kleidung, Haare oder Arme. Füße stehen fest auf dem Boden, sie schweben und rutschen nicht.
+4. **Mensch, kein Roboter:** Mimik, Blick und Gesten passen zum Satz. Neutral höchstens etwa 2 Sekunden. Wer zuhört, reagiert auch.
+   - Augen sehen etwas an, wandern in kleinen Sprüngen, blinzeln unregelmäßig. Erst die Augen, dann der Kopf, dann der Körper.
+   - Brauen, Lider, Wangen und Mund arbeiten zusammen.
+   - Atmen, Gewicht verlagern, Nebenbewegungen. Links und rechts nie genau gleich, nie alles im selben Moment oder Takt.
+5. **Mund passt zur Stimme:** Bei M, B und P sind die Lippen zu, bei O und U rund, bei A weit offen, bei F und W liegt die Unterlippe an den Zähnen. Die Lautzeiten kommen aus der fertigen Stimme, nicht aus der Lautstärke. In Pausen ist der Mund zu. Nur wer spricht, bewegt den Mund, beim Erzähler niemand.
+6. **Spätestens alle 3 Sekunden etwas Neues:** Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch. Das gilt auch innerhalb langer Fahrten.
+7. **Ganz flüssig:** weich an und aus, kein Ruckeln, Springen, Gleiten, kein Standbild. Hier 60 echte Bilder pro Sekunde.
+8. **Logisch und passend zum Skript.** Unnatürlich bewegt sich nur, was das Skript so verlangt.
+9. **Anschlüsse stimmen:** nach dem Schnitt gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Figuren sehen dorthin, wo ihr Gegenüber wirklich steht.
+
+**So klappt es ohne Extra-Runden**
+- Im Regieplan steht je Einstellung: Körper / Hände (was, wie gehalten) / Gesicht und Blick / Was ist nach 3 Sekunden neu?
+- Gegenstände immer mit `hold` an die Hand, mit eigenem Griff je Gegenstand. Hände und Füße über Zielpunkte (IK). Gute Griffe, Gänge und Gesichter speichern und wiederverwenden.
+- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung, vor allem jeder Moment, in dem eine Hand etwas berührt. Zu schwierig? Einfacher planen, nicht später reparieren.
+
+**Das kann die Engine noch nicht. Die Leitung baut es, bevor die Szenen von Folge 11 beginnen:**
+- `mouth()` in `engine/rig.js` öffnet den Mund nur nach Lautstärke. Es fehlen Mundformen je Laut und Lautzeiten in `timeline.json`.
+- `hand()` zeichnet je nach Haltung 3 oder 4 Finger statt 5. Es fehlen Griffe, bei denen die Finger vor und hinter dem Gegenstand liegen.
+- Skelette für Tiere, sobald eine Folge ein laufendes Tier braucht.
+- Blinzeln läuft je Figur in festem Takt und muss unregelmäßig werden.
+
+**Fragen an Ali** sind ohne Nachlesen verständlich: erst Kanal und Video, dann was zu entscheiden ist, dann was ohne Antwort passiert. Keine Fachwörter, zwei bis vier klare Antworten zur Auswahl, die Empfehlung dazu.
