@@ -37,7 +37,7 @@ EIGEN = dict(ausweis=ausweis, tasse_laut=tasse_laut, tasse_voll=tasse_voll, tass
 # ---------------------------------------------------------------- moving pictures
 def teile(o, *namen):
     """vertex numbers and rest positions of the parts of o with these materials"""
-    m = o.data; i = {k for k, q in enumerate(m.materials) if q and any(q.name.startswith(n) for n in namen)}; v = np.array(sorted({a for f in m.polygons if f.material_index in i for a in f.vertices}), int); c = np.empty(len(m.vertices)*3, 'f4'); m.vertices.foreach_get('co', c); c = c.reshape(-1, 3)
+    m = o.data; i = {k for k, q in enumerate(m.materials) if q and any(q.name.startswith('p_'+n) for n in namen)}; v = np.array(sorted({a for f in m.polygons if f.material_index in i for a in f.vertices}), int); c = np.empty(len(m.vertices)*3, 'f4'); m.vertices.foreach_get('co', c); c = c.reshape(-1, 3)
     if not len(v): raise RuntimeError(f'{o.name}: none of {namen} in {[q.name for q in m.materials if q]}')
     return v, c
 def schreib(o, c): o.data.vertices.foreach_set('co', c.astype('f4').ravel()); o.data.update()
@@ -66,7 +66,7 @@ def b_s5(S, d, rec):
         if P is not None: m = P.mean(1, keepdims=True); g = .72+.28*(1-math.exp(-t/.25)); q = P.copy(); q[..., :2] = m[..., :2]+(P-m)[..., :2]*g; schreib(l, q.reshape(-1, 3))
     return list(range(0, n+3, 2)), set_, None
 def b_s9(S, d, rec):
-    n = laenge('s9'); w = schwapp(tassen()[0], .9); q = streif(S, -.22, .20, -.01, n, 5.)
+    n = laenge('s9'); w = schwapp(tassen()[0], .9); q = streif(S, -.22, .20, -.01, n, 60.)
     def set_(f): w(f/24, .0007, .0003); q(f)
     return list(range(0, n+4, 4)), set_, None
 def b_s10(S, d, rec):
@@ -74,9 +74,9 @@ def b_s10(S, d, rec):
     def set_(f): a = -math.radians(6*f/24); k = c.copy(); x, z = c[v, 0], c[v, 2]; k[v, 0] = x*math.cos(a)-z*math.sin(a); k[v, 2] = x*math.sin(a)+z*math.cos(a); schreib(o, k)
     return list(range(0, n+3, 2)), set_, None
 def b_s12(S, d, rec):
-    n = laenge('s12'); q = streif(S, -.075, .075, -.004, n, 4., 6.); return list(range(0, n+3, 3)), q, None
+    n = laenge('s12'); q = streif(S, -.075, .075, -.004, n, 45., 6.); return list(range(0, n+3, 3)), q, None
 def b_s22(S, d, rec):
-    n = laenge('s22'); a, b = tassen(); wa, wb = schwapp(a, 2.3, 1.), schwapp(b, 2.4); k = kippen(b); q = streif(S, -.25, .22, 0, n, 4.)
+    n = laenge('s22'); a, b = tassen(); wa, wb = schwapp(a, 2.3, 1.), schwapp(b, 2.4); k = kippen(b); q = streif(S, -.25, .22, 0, n, 45.)
     def set_(f): t = f/24; wa(t, .0010*math.exp(-t/2.5)); wb(t, .0050*math.exp(-t/1.8)+.0006, .0005*math.exp(-t)); g = 1.2*math.exp(-t/.25); k(g*math.cos(26*t), .6*g*math.sin(26*t)); q(f)
     return list(range(0, n+3, 2)), set_, None
 BEW = dict(s5=b_s5, s9=b_s9, s10=b_s10, s12=b_s12, s22=b_s22)
