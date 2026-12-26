@@ -1,5 +1,5 @@
 import texte
-T=['Mo','Di','Mi','Do','Fr','Sa','So'];L=texte.liste();o=['KURZE CLIPS AUS FOLGE 1 BIS 4','27 Clips, 3 am Tag, 6 Stunden Abstand, letzter um 22 Uhr. Nur ein Vorschlag, noch nichts eingeplant.','']
+T=['Mo','Di','Mi','Do','Fr','Sa','So'];L=texte.liste();o=['KURZE CLIPS AUS FOLGE 1 BIS 4',f'{len(L)} Clips, Teil für Teil, 3 am Tag, 6 Stunden Abstand, letzter um 22 Uhr. Nur ein Vorschlag, noch nichts eingeplant.','']
 for c in L:
     t=c['termin'];s=round(c['laenge'])
     o+=['-'*40,f"Datei:   F{c['f']}_Clip{c['n']}.mp4  ({s//60}:{s%60:02d} Min.)",f"Termin:  {T[t.weekday()]}, {t.day}.{t.month}.{t.year}, {t:%H:%M} Uhr",f"Titel:   {c['titel']}",'',c['text'],'']
