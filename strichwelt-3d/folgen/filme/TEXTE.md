@@ -1,0 +1,36 @@
+# Titel, Beschreibung und erster Kommentar (Kanal Die Psyche) – nur vorbereitet, nichts eingeplant
+
+## kuchen
+**Titel:** Warum verschenkt er so viele KUCHEN?
+**Beschreibung:** Er verschenkt Kuchen an die ganze Straße und bekommt dafür Fernseher, Klavier und Auto. Dahinter steckt ein Reflex: Wer etwas geschenkt bekommt, will etwas zurückgeben, auch wenn er nie darum gebeten hat. Doch dann klingelt er bei der falschen alten Dame. (Die Geschichte ist erfunden. Echt ist der Effekt: Dennis Regan zeigte 1971, dass schon eine geschenkte Cola Leute dazu bringt, mehr Lose zu kaufen.)
+**Erster Kommentar:** Wem schuldest du gerade noch einen Kuchen? 🍰 Schreib es in die Kommentare! Wenn dir das Video gefallen hat: Lass ein Like da, teile es mit deinem Nachbarn und abonniere den Kanal.
+
+## neid
+**Titel:** Warum kauft er VIERZIG Flamingos?
+**Beschreibung:** Sein Nachbar gewinnt ein Auto, und plötzlich ist das eigene nicht mehr schön genug. Also kauft er ein Feuerwehrauto, einen Pool und vierzig Flamingos. Bis eine stille alte Frau ihm zeigt, wer den ganzen Glanz bezahlt. (Die Geschichte ist erfunden. Echt ist die Forschung: Peter Kuhn und sein Team fanden 2011 in den Niederlanden, dass Nachbarn von Lotteriegewinnern häufiger ein neues Auto kaufen.)
+**Erster Kommentar:** Was hast du mal gekauft, nur weil ein anderer es hatte? 🦩 Ehrliche Antworten in die Kommentare! Like nicht vergessen, das Video weiterschicken und den Kanal abonnieren.
+
+## spur
+**Titel:** Warum überholt ihn eine KUH?
+**Beschreibung:** Er wechselt im Stau ständig die Spur, und immer ist die andere schneller. Dabei fahren beide gleich schnell. Dein Kopf rechnet nur falsch: Wen du überholst, den siehst du kurz, wer dich überholt, bleibt lange im Blick. (Die Geschichte ist erfunden. Echt ist die Studie: Donald Redelmeier und Robert Tibshirani beschrieben 1999, warum die Nachbarspur schneller wirkt.)
+**Erster Kommentar:** Wechselst du im Stau die Spur, oder bleibst du stehen? 🐄 Ab in die Kommentare! Gib ein Like, teile das Video mit dem schlimmsten Spurwechsler, den du kennst, und lass ein Abo da.
+
+## hund
+**Titel:** Warum gesteht dieser HUND alles?
+**Beschreibung:** Die Torte ist weg, und der Hund guckt schuldig. Fall gelöst? Nein, denn dieser Blick heißt nicht „Ich war es“, sondern „Bitte hör auf zu schimpfen“. Den wahren Täter zeigt erst die Kamera über der Tür. (Die Geschichte ist erfunden. Echt ist das Experiment: Alexandra Horowitz zeigte 2009, dass Hunde vor allem dann schuldig gucken, wenn sie geschimpft werden, egal ob sie etwas angestellt haben.)
+**Erster Kommentar:** Hat dein Hund schon mal etwas gestanden, das er gar nicht war? 🐶 Erzähl es in den Kommentaren! Like da lassen, an alle Hundemenschen teilen und den Kanal abonnieren.
+
+## freund (langes Video)
+**Titel:** Warum bestellt er HUNDERT Freunde?
+**Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden, auch die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien: Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft, Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Francis Flynn und Vanessa Lake 2008 dazu, wie oft Fremde helfen.)
+**Erster Kommentar:** Bei welcher Stunde bist du mit deinem besten Freund? ⏱️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, den du mal wieder anrufen solltest, und abonniere den Kanal.
+
+## freund, Clip 1 (Hochformat)
+**Titel:** Er hat HUNDERT Freunde bestellt!
+**Beschreibung:** Neu in der Stadt und kein Freund in Sicht. Also bestellt er hundert auf einmal. Warum das nicht klappt, siehst du hier. (Die Geschichte ist erfunden. Echt ist die Studie von Erica Boothby 2018: Andere mögen uns nach einem Gespräch mehr, als wir glauben.)
+**Erster Kommentar:** Würdest du dir Freunde bestellen? 😅 Schreib es in die Kommentare! Like, teilen, abonnieren, und Teil 2 nicht verpassen.
+
+## freund, Clip 2 (Hochformat)
+**Titel:** So viele STUNDEN braucht ein guter Freund!
+**Beschreibung:** Jemand hat gezählt, wie viele gemeinsame Stunden aus einem Fremden einen guten Freund machen. Die Antwort sitzt nebenan auf einer wackligen Leiter. (Die Geschichte ist erfunden, die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien von Jeffrey Hall 2018 und von Francis Flynn und Vanessa Lake 2008.)
+**Erster Kommentar:** Mit wem bist du gerade bei Stunde zwölf? ☎️ Ruf an und schreib es in die Kommentare! Like, teilen und Abo nicht vergessen.

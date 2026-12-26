@@ -45,7 +45,8 @@ export class Kamera extends THREE.PerspectiveCamera {
     this.position.set(p[0] + zitter(t, 1) * wackeln, p[1] + zitter(t, 2) * wackeln + schlag * 0.02 * a, p[2] + zitter(t, 3) * wackeln);
     this.up.set(Math.sin(rollen), Math.cos(rollen), 0);
     this.lookAt(z[0], z[1] + schlag * 0.035 * a, z[2]);
-    this.updateProjectionMatrix(); this.updateMatrixWorld();
+    const r = globalThis.RAHMEN?.(t); if (r) this.fov = (Math.atan(Math.tan((this.fov * Math.PI) / 360) * r[0]) * 360) / Math.PI; // Hochformat aus einem Querfilm: [Weite, Schwenk]
+    this.updateProjectionMatrix(); if (r) { this.projectionMatrix.elements[8] += r[1]; this.projectionMatrixInverse.copy(this.projectionMatrix).invert(); } this.updateMatrixWorld();
     return this;
   }
 }
