@@ -75,7 +75,7 @@ schlag_(VF + .62, .70); schlag_(DN + 2.35, .60); K_(DN + 2.3, 'erschrecken_1', .
 # ---- Schluss: Haende auf den Schultern, das Papier vor dem Mund reisst
 tief(DE + .10, 3, -21, .75, .2); K_(DE + .25, 'stoff', .9, 1.7, -28, .2, ein=.1, aus=.2); E_(DE + 1.05, 'Haende auf Schultern', 'koerper_faellt_2', .17, .255, .6, -13, 0, v=1.05, ein=.01, aus=.2)
 K_(DE + .95, 'stromausfall_1', .08, .40, -36, 0, v=1.3, aus=.1); schreck_(DE + 1.19, -15, .85); schlag_(DE + 1.08, .85); K_(DE + 1.18, 'erschrecken_3', .76, 1.4, -19, 0, ein=.01, aus=.2)
-x = klang('turm_reissen_brennen', .25, .72, -17, v=.8, ein=.01, aus=.08); leg(DE + 1.55, x); x = klang('turm_schrei', .2, 2.3, -18, v=.55, ein=.05, aus=.3); q = int((e('ENDE', -.02) - DE - 1.95)*SR); x = np.stack([hall(filt(x[:, c], 90, 3200), .6, 2400, .3) for c in (0, 1)], 1)[:q]; x[-int(.03*SR):] *= np.linspace(1, 0, int(.03*SR))[:, None]; leg(DE + 1.95, x); schlag_(DE + 1.95, .85); K_(DE + 1.0, 'spannung_steigt', 3.2, 5.6, -24, 0, ein=.3, aus=.05)
+x = klang('turm_reissen_brennen', .25, .72, -17, v=.8, ein=.01, aus=.08); leg(DE + 2.66, x); x = klang('turm_schrei', .2, 2.3, -18, v=.55, ein=.05, aus=.3); q = int((e('ENDE', -.02) - DE - 2.74)*SR); x = np.stack([hall(filt(x[:, c], 90, 3200), .6, 2400, .3) for c in (0, 1)], 1)[:q]; x[-int(.03*SR):] *= np.linspace(1, 0, int(.03*SR))[:, None]; leg(DE + 2.74, x); schlag_(DE + 2.30, .85); K_(DE + 2.16, 'spannung_steigt', 3.2, 5.6, -24, 0, ein=.3, aus=.05)
 K_(e('ENDE', .35), 'schluesselbund_1', 1.0, 1.5, -28, .1, ein=.02, aus=.3); K_(e('ENDE', 1.05), 'schluessel_dreht', .95, 1.6, -26, 0, v=.9, ein=.02, aus=.3)
 def herz(v, b, s0, s1, g0, g1):
     t, k = v, 0

@@ -320,7 +320,7 @@ def still(st):
     if st == 4: kiefer_haengt(f, 1.8); f.V = f.V + f.M['schrei']*.55; x = f.V[f.hinten, 0]; f.V[f.hinten] += np.stack([-x*.42, 0*x, -(.16 + .55*np.abs(x))], 1)
     V, C = f.V, f.hautfarbe
     if st > 1:   # Haut wird stumpf wie nasser Putz, Haende mit
-        a = np.clip(rausch(V, 1.6, 2)*.8 + .25, 0, 1)[:, None]*[0, .22, .45, .7][st - 1]; C[:] = C*(1 - a) + hexc('#9c927a')*a; b = np.clip(rausch(V, 4.2, 7)*1.6 - .5, 0, 1)[:, None]*[0, .15, .4, .6][st - 1]; C[:] = C*(1 - b) + hexc('#5c5140')*b
+        a = np.clip(rausch(V, 1.6, 2)*.8 + .25, 0, 1)[:, None]*[0, .22, .45, .7][st - 1]; C[:] = C*(1 - a) + hexc('#9c927a')*a; b = np.clip(rausch(V, 4.2, 7)*1.6 - .5, 0, 1)[:, None]*[0, .15, 0, 0][st - 1]; C[:] = C*(1 - b) + hexc('#5c5140')*b
     f.haar(dict(pony=36, seite=8, hinten=-28, farbe='#5d4c33', wild=.1, dicke=.04, stirn=36) if st < 4 else dict(pony=60, seite=30, hinten=-30, farbe='#5a4c36', wild=1.2, dicke=.05, breite=7, reihen=1, stirn=50, glatze=True)); h = Haft(f)
     if st < 4: scheitelhaar(f, ['#7a6644', '#76633f', '#665636'][st - 1], [0, .4, 1.3][st - 1])
     if st == 2:   # Lippen verschwinden unter dem Papier
@@ -345,8 +345,6 @@ def still(st):
     brille(f, '#2c1d14', eckig=True)
     f.kleid('toigo_wool_pants', ['#34343c']).kleid('shoes03', ['#2e221a'], name2='schuhe'); schuhe_kurz(f); g = ['#8b9097', '#858a90', '#7c8085', '#70737a'][st - 1]; gd = ['#777c84', '#71767d', '#686c72', '#5b5e64'][st - 1]
     t = oberteil(f, g, .14, .05, hals=.06, bis=1.90); bund(f, t, gd, .075, ohne=lambda P: len(P) > 8 and abs(P[:, 0].mean()) < .5 and P[:, 1].mean() < f.g('Hips')[1] + 1.4); s2 = saum(f, t, g, gd, .06)
-    if st > 2:   # Kleister und Putzstaub im Strick
-        for q in (t, s2): c = np.tile(q.C, (len(q.V), 1)) if np.ndim(q.C) == 1 else np.array(q.C); a = (np.clip((rausch(q.V, 1.9, 4) + .35*rausch(q.V, 6.5, 8) - (.55 if st == 3 else .25))*7, 0, 1)*(.55 + .2*rausch(q.V, 9, 2)))[:, None]; q.C = c*(1 - a) + hexc('#c9bd9c')*a
     return naht(f)
 @be
 def still1(): return still(1)

@@ -1,6 +1,6 @@
 // "Die Besichtigung" – Daniel sieht sich eine Wohnung an. Der stille Mann am Fenster ist der letzte Mieter. Alle Zeiten kommen aus plan.json.
 // Fensterwand z=-2, Durchgang z=3, Wohnungstuer z=6, frisch tapezierte Wand x=-2.4 (Umriss z=.55, Nische z=-.8).
-import * as M from '/maschine.js'; import { SpiegelMaschine } from '/spiegel-besichtigung.js'; import { Spieler, SICHT, woerter, umStab, v, ns, cl, zug } from '/bewegung.js'; import { tritte } from '/gang.js'; import { wohnung, umriss, RB, UM, NI } from '/ort-besichtigung.js';
+import * as M from '/maschine.js'; import { SpiegelMaschine } from '/spiegel-besichtigung.js'; import { Spieler, SICHT, woerter, umStab, v, ns, cl, zug } from '/bewegung.js'; import { tritte } from '/gang.js'; import { wohnung, umriss, RB, UM, NI } from '/ort-besichtigung.js'; import { papiermann } from '/papiermann-besichtigung.js';
 const { THREE } = M, W = 1080, H = 1920, PI = Math.PI, sin = Math.sin, cos = Math.cos, V3 = THREE.Vector3, Gr = PI / 180;
 const weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, mix = (a, b, t) => a + (b - a) * t, zw = (t, a, b) => weich((t - a) / (b - a)), V = (a, b, t) => a.map((x, i) => mix(x, b[i], t));
 await document.fonts.load('800 60px Mont'); const plan = await (await fetch('/plan.json')).json(), Zl = plan.zeilen, wer = (k) => (/^D\d/.test(k) ? 'daniel' : /^V\d/.test(k) ? 'vermieterin' : null);
@@ -16,6 +16,12 @@ const stumm = (f, o) => new Spieler(f, { tempo: 1.2, atem: .16, blinzeln: 7, kop
 const wo_ = wohnung(ma); wo_.s.add(...FIG.map((f) => f.obj));
 // Umriss in der Wand: der letzte Mieter steht hinter der Tapete, Haende flach dagegen
 { const q = S[1]; q.f.obj.visible = true; const X = -RB - .070; for (let i = 0; i < 2; i++) q.koerper(0, { ort: [X, UM.z, 90], emo: [[0, 'schrei', .9]], blick: [[0, v(3, 1.75, UM.z)]], neig: [[0, 9]], stand: [0, 0] }); q.gegen = []; const hd = (y, z) => (t, s, p) => { const sg = s === 'Left' ? 1 : -1; return { p: v(-RB + .012, y, UM.z - sg * z), F: v(.02, 1, sg * -.12), N: v(1, .02, 0), pol: v(-.2, -1, -sg * .8), fi: 'gespreizt', fw: 1 }; }; q.arme(0, [[0, hd(1.34, .27)]], [[0, hd(1.18, .30)]]); q.gesicht(0); wo_.um = umriss(wo_, q, -RB, { spann: 24, glatt: 2 }); q.f.obj.visible = false; }
+
+// Schluss: der eigene Papierkopf ersetzt Kopf und Hals von still4, Pullover und Haende bleiben die der Figur
+const pm = papiermann(wo_); { const weg = /^(augen|mund|haare|papier|streifen|ekel|locken|brille|tusche)/; for (const o of f4.netze) { if (weg.test(o.name)) { o.visible = false; continue; } if (!/^(kopf|koerper)/.test(o.name)) continue; const G_ = o.geometry, si = G_.attributes.skinIndex, sw = G_.attributes.skinWeight, bn = o.skeleton.bones.map((b) => b.name.replace(/mixamorig:?/, '')), kopf_ = (i) => { let k = 0; for (let q = 0; q < 4; q++) if (/^(Head|Neck|Jaw)/.test(bn[si.getComponent(i, q)])) k += sw.getComponent(i, q); return k > .06; }, ix = Array.from(G_.index.array), neu = []; for (let i = 0; i < ix.length; i += 3) if (![0, 1, 2].some((q) => kopf_(ix[i + q]))) neu.push(ix[i], ix[i + 1], ix[i + 2]); G_.setIndex(neu); } }
+
+// Haende am Schluss: Schatten nur als dunklerer Hautton, keine schwarzen Flecken
+for (const f of [f3, f4]) for (const o of f.netze) if (/^(koerper|naegel)/.test(o.name)) { o.receiveShadow = false; if (o.material.emissive) o.material.emissive.set('#33291c'); }
 
 // ------------------------------------------------------------ Spiel
 const zuD = () => d.kopfW, zuV = () => w.kopfW, SO = [.55, -1.36], zuS = v(SO[0], 1.72, SO[1]), WAND = v(-RB, 1.62, UM.z), NIS = v(-RB - .2, 1.45, NI.z), TUERK = v(-.43, .97, 5.95);
@@ -59,10 +65,20 @@ const zeigS = (t, s, q) => { const z = v(SO[0], 1.45, SO[1]), a = q.k[s + 'Arm']
 const zeigW = (t, s, q) => { const a = q.k[s + 'Arm'].getWorldPosition(new V3()), F = v(-1, .02, .62).normalize(); return { p: a.addScaledVector(F, .46 * q.gr), F, N: v(0, -1, .2), pol: v(0, -1, -.4), fi: 'zeigen' }; };
 const zeigTuer = (t, s, q) => ({ p: q.vorn(-.22, -.02, .34), F: v(-.4, .10, 1), N: v(.5, .8, 0), pol: q.rd(-.8, -1, -.2), fi: 'zeigen' });
 const mitBund = (t, s, q) => ({ p: q.vorn(-.13, .02, .25), F: q.rd(.88, .02, .42), N: q.rd(.42, .06, -.88), pol: q.rd(-.8, -1, -.1), fi: GRIFF.fi, fest: true });
-const aufSchulter = (sd, hoch) => (t, s, q) => { const a = d.k[(sd > 0 ? 'Left' : 'Right') + 'Arm'].getWorldPosition(new V3()), n = d.k.Neck.getWorldPosition(new V3()), m = a.lerp(n, .30); const k = zw(t, DE + .15, DE + 1.05) * (q === S[3] && sd < 0 ? .80 : 1); /* S3: Hand bleibt oben auf der Schulter, erst S4 greift herum */ return { p: v(m.x + .125 + .22 * (1 - k), m.y + .085 + .25 * (1 - k), m.z), F: v(-1, -.12, 0), N: v(0, -1, 0), pol: v(.5, -.4, -sd), fi: { f: [[2, 34, 26], [4, 36, 28], [4, 36, 28], [6, 34, 26]], d: [2, 16, 0], s: 10 }, fw: 1 }; };
+// Haende auf Daniels Schultern: rechte von hinten oben, linke von aussen her um die Schulter; q nachgemessen, damit nichts einsinkt [Laenge vor, hoch, Finger]
+const HK = window.HK = { r: { x: .125, y: .085, l: .30, f: [4, 36, 28] }, l: { x: .06, y: .075, z: .075, l: 0, f: [4, 30, 24] } };
+const aufSchulter = (sd) => (t, s, q) => { const h = sd > 0 ? HK.l : HK.r, a = d.k[(sd > 0 ? 'Left' : 'Right') + 'Arm'].getWorldPosition(new V3()), n = d.k.Neck.getWorldPosition(new V3()), m = a.lerp(n, h.l), k = zw(t, DE + .15, DE + 1.05) * (q === S[3] && sd < 0 ? .80 : 1), w_ = h.f, fi = { f: [[2, w_[1] - 2, w_[2] - 2], w_, w_, [6, w_[1] - 2, w_[2] - 2]], d: [2, 16, 0], s: 10 };
+  return sd > 0 ? { p: v(m.x + h.x + .06 * (1 - k), m.y + h.y + .22 * (1 - k), m.z + h.z + .10 * (1 - k)), F: v(-.72, -.10, -.68), N: v(0, -1, 0), pol: v(-.1, -.5, .8), fi, fw: 1 } : { p: v(m.x + h.x + .22 * (1 - k), m.y + h.y + .25 * (1 - k), m.z), F: v(-1, -.12, 0), N: v(0, -1, 0), pol: v(.5, -.4, 1), fi, fw: 1 }; };
 const alle = [d, w, S[1], S[2], S[3], S[4]];
+// Papierkopf: erst eine halbe Sekunde voellig still, dann der Ruck, das Papier spannt sich, platzt, Finger ziehen den Riss auf, dahinter das zweite Gesicht
+const T_N = DE + 1.80, T_R = T_N + .50, T_P = T_R + .42, ruck = (t, a, d = .09) => { const u = (t - a) / d; return u <= 0 ? 0 : u < 1 ? weich(u) : 1 + .16 * Math.exp(-(u - 1) * 1.1) * sin((u - 1) * 2.2); };
+function papierkopf(t) { const s = S[4], q0 = s.k.Head.getWorldQuaternion(new THREE.Quaternion()), auf = v(0, 1, 0), r1 = ruck(t, T_R), r2 = ruck(t, T_R + 1.02, .08), kn = (a, b) => zw(t, T_P + a, T_P + b), zi = t > T_R ? .7 * sin(t * 71) * zw(t, T_R, T_R + .3) : 0, vor = zw(t, B('ENDE') - .42, B('ENDE'));
+  const roll = 4 + 34 * r1 + 13 * r2 + zi, q = q0.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler((-4 + 6 * r1 + 3 * vor) * Gr, 0, roll * Gr))); const pos = s.kopfW.clone().addScaledVector(auf, .035 + .035 * r1 + .015 * r2).addScaledVector(s.dir(0, 0, 1, 'Head'), -.035 + .07 * vor).addScaledVector(s.dir(1, 0, 0, 'Head'), -.045 * r1 - .015 * r2);
+  const n = s.k.Neck.getWorldPosition(new V3()), sp = s.k.Spine2.getWorldPosition(new V3()), ha = n.clone().sub(sp).normalize();
+  pm.stell({ t, pos, q, gr: 1.14, J: .026 * zw(t, T_R + .08, T_P) + .054 * kn(0, .55) + .010 * vor + .002 * sin(t * 53) * kn(0, .2), O: kn(-.02, .26), pre: zw(t, T_R + .05, T_P) * (1 - kn(0, .12)), finger: zw(t, T_P + .02, T_P + .50), innen: zw(t, T_P + .35, T_P + 1.45), schwung: (r1 > 0 ? Math.exp(-(t - T_R) * 2.0) * sin((t - T_R) * 9) : 0) + (r2 > 0 ? .5 * Math.exp(-(t - T_R - 1.02) * 2.2) * sin((t - T_R - 1.02) * 9) : 0), kam: kam.position, halsUnten: n.clone().addScaledVector(ha, -.045), halsAuf: ha }); pmK.copy(v(.0, -.045 - pm.S.J * .55, .0).applyMatrix4(pm.matrixWorld)); }
+const pmK = v(0, 0, 0);
 function spiel(t) {
-  const am = t >= DS - .01 && t < D('D10');
+  const am = t >= DS - .01 && t < D('D10'); if (w.ab && !w.abWeit) { w.abWeit = 1; w.ab = w.ab.map((x) => x + .10); } // haengende Haende frei neben dem weiten Rock
   for (let i = 0; i < 2; i++) { const zD = t > DE ? 1.2 : t > DS ? .7 : 0;
     d.koerper(t, { ...wegOrtD(t), emo: ED, blick: BD, zittern: zD, rumpf: [[0, [0, 0, 0, 0, 0, 0]], [D('D2', -.1), [3, 0, 0, 0, 0, 0], .5], [B('D2', .3), [0, 0, 0, 0, 0, 0], .5], [D('D6', -.1), [4, 0, 0, 0, 0, 0], .5], [D('V6', .5), [-3, 0, 0, 0, 0, 0], .6], [DW + 1.9, [4, 0, 0, 0, 0, 0], .7], [DW + 2.5, [-6, 0, 0, 0, -.01, -.02], .3], [DN + 2.2, [-5, 0, 0, 0, 0, -.01], .3], [DE, [-1, 0, 0, 0, 0, 0], .3]], stand: [.02, -.04], dazu: (q) => { const k = zw(q, DE + 1.12, DE + 1.28); return { lid: -1.2 * k, kneif: -1 * k, weit: .5 * k, kiefer: .28 * k }; } });
     w.koerper(t, { ...wegOrtV(t), emo: EV, blick: BV, zittern: 0, rumpf: am ? [[0, [9, -6, 0, 0, 0, 0]]] : [[0, [2, 0, 0, 0, 0, 0]], [D('V5', -.1), [8, 0, 0, 0, 0, 0], .8], [D('SCHEIBE'), [2, 0, 0, 0, 0, 0], .8], [D('V11', -.1), [7, 0, 0, 0, 0, 0], .9], [D('V13', -.3), [3, 0, 0, 0, 0, 0]], [w0('V13', 5), [9, 0, 0, 0, 0, 0], 1.6]], neig: [[0, 0], [D('V2', -.1), 5, .8], [D('V4'), -4, 1], [D('V6', -.2), 9, .7], [D('V7'), 2, .8], [D('V11', -.1), 10, 1.1], [D('D10'), 0], [w0('V13', 5), 14, 1.8]], stand: [-.02, .03], starr: (q) => q > w0('V13', 4) }); }
@@ -136,15 +152,16 @@ A(D('V13', -.15), (t, u, X) => { const k = weich(u), kw = w.kopfW; nah(X.w.clone
 A(DN, (t, u) => cam(V([.10, 1.60, -1.62], [-.12, 1.58, -1.55], weich(u)), V([-1.9, 1.20, -.46], [-2.3, 1.14, -.78], weich(u * 1.3)), 50), { wer: 'd', wand: 1 });
 A(DN + 2.35, (t, u) => cam(V([-1.02, 1.42, -.62], [-1.12, 1.34, -.70], u), V([-2.6, 1.42, -.80], [-2.6, 1.02, -.80], weich(u)), 50), { wer: '', wand: 1 });
 A(DE, (t, u, X) => cam(V([-2.32, 1.66, -1.02], [-2.26, 1.70, -1.04], weich(u)), V([-1.1, 1.70, -.74], [-1.1, 1.83, -.70], weich(u * 1.6)), 50, 1 + 3 * zw(t, DE + 1.1, DE + 1.3)), { wer: 'ds', ende: 1 });
-A(DE + 1.95, (t, u) => { const k = S[4].kopfW; cam([k.x - mix(.95, .66, weich(u)), k.y - .06, k.z - .10], [k.x, k.y - .11, k.z], 42, 3); }, { wer: 's', ende: 1 });
+A(T_N, (t, u) => { papierkopf(t); const k = pmK, r = zw(t, T_R, T_R + .2); cam([k.x - mix(.92, .76, weich(u)), k.y - .07, k.z - .05], [k.x, k.y, k.z], 40, 1 + 3 * r); }, { wer: 's', ende: 1, nah: 1 });
 const SCHWARZ = B('ENDE'); SCH.push([SCHWARZ, null]); SCH.sort((x, y) => x[0] - y[0]);
 
 // ------------------------------------------------------------ Licht: k = Helligkeit der Birne
-const flack = (t) => { if (t > D('NAH', .2) && t < D('NAH', .6)) return ns(t * 21, 4) > 0 ? 1 : .55; if (t > DE + .95 && t < DE + 1.26) return ns(t * 23, 8) > .1 ? .8 : .12; if (t > DE + 3.1) return .15; return 1 - .03 * Math.max(0, ns(t * 6, 3)); };
+const flack = (t) => { if (t > D('NAH', .2) && t < D('NAH', .6)) return ns(t * 21, 4) > 0 ? 1 : .55; if (t > DE + .95 && t < DE + 1.26) return ns(t * 23, 8) > .1 ? .8 : .12; if (t > B('ENDE') - .25) return .15; return 1 - .03 * Math.max(0, ns(t * 6, 3)); };
 const LOOK = { kontrast: 1.06, vig: .60, linie: 2.5, korn: .024 };
 function licht(t, o) { const l = wo_.l, k = flack(t), r = v(1, 0, 0).applyQuaternion(kam.quaternion), z = cam.z; l.birne.intensity = 13 * k; l.fuell.intensity = 3.0 * k; wo_.birneM.color.copy(wo_.birneM.userData.f0).multiplyScalar(mix(.12, 1, k)); wo_.halo.material.opacity = .5 * k; wo_.hemi.intensity = mix(.16, .55, k); l.flur.intensity = 4.0; l.haus.intensity = 5; l.mond.intensity = 5;
   const f = l.fuehr, s = o.lx ?? .75; f.position.copy(kam.position).addScaledVector(r, s).add(v(0, .55, 0)); f.target.position.copy(z); f.angle = .55; f.intensity = (o.boden ? 1.6 : o.weit ? 3.2 : o.wand ? 3 : o.schloss ? 3.2 : o.scheibe ? 3 : 2.7) * mix(.35, 1, k); f.target.updateMatrixWorld();
   if (o.wand) { f.position.set(-1.95, 2.35, t < DS ? 2.05 : -2.0 + .9); f.target.position.set(-2.4, 1.1, t < DS ? .4 : -.8); f.angle = .75; f.intensity = 6; if (t > DN) f.position.set(-1.1, 2.3, -.2); f.target.updateMatrixWorld(); } if (o.ende) { f.position.set(-2.25, 1.25, -1.25); f.target.position.set(-.9, 1.66, -.70); f.angle = .8; f.intensity = 4.5 * mix(.5, 1, k); f.target.updateMatrixWorld(); }
+  if (o.nah) { l.birne.intensity *= .16; l.fuell.intensity *= .10; wo_.hemi.intensity *= .36; f.position.set(pmK.x - .62, pmK.y - .55, pmK.z - .42); f.target.position.copy(pmK); f.angle = .42; f.intensity = 3.4 * mix(.4, 1, k); f.target.updateMatrixWorld(); }
   f.color.set(o.tuer ? '#ffe2c0' : '#fff6ec'); if (o.tuer) { l.flur.intensity = .5; l.haus.intensity = 2; f.intensity = 4.4; }
   ma.sF.uniforms.uL.value = o.scheibe ? .85 : .6; }
 
@@ -152,13 +169,13 @@ function licht(t, o) { const l = wo_.l, k = flack(t), r = v(1, 0, 0).applyQuater
 const UF = { daniel: '#ffd23c', vermieterin: '#ff9fc0' };
 function text(z, y, gr, farbe, o = {}) { G.font = `800 ${gr}px Mont`; G.textAlign = 'center'; G.lineJoin = 'round'; G.lineWidth = gr * .24; G.strokeStyle = 'rgba(6,5,8,.96)'; if (o.kontur !== false) G.strokeText(z, W / 2, y); G.fillStyle = farbe; G.fillText(z, W / 2, y); }
 const mitteK = {}, wo = (t) => { let i = SCH.length - 1; while (i > 0 && SCH[i][0] > t + 1e-4) i--; return i; };
-const zeige = (s, t) => { const n = welcher(t); fD.obj.visible = s.includes('d'); fV.obj.visible = s.includes('v'); for (let k = 1; k < 5; k++) S[k].f.obj.visible = k === n && s.includes('s'); };
+const zeige = (s, t) => { const n = welcher(t); pm.visible = n === 4 && s.includes('s'); fD.obj.visible = s.includes('d'); fV.obj.visible = s.includes('v'); for (let k = 1; k < 5; k++) S[k].f.obj.visible = k === n && s.includes('s'); };
 const stelle = (nr) => { const t = nr / plan.fps; cam.t = t; const i = wo(t), [a, fn] = SCH[i], e = SCH[i + 1]?.[0] ?? plan.dauer; return { t, i, a, fn, e }; };
 const kopf = () => ({ d: d.kopfW.clone(), w: w.kopfW.clone(), s: S[welcher(cam.t)].kopfW.clone() });
 window.spieler = { a: d, w, s1: S[1], s2: S[2], s3: S[3], s4: S[4] }; window.wo_ = wo_; window.dbg = { kam, ma, cam, kneif, spiel, THREE, Zl, D, B, SP, S };
 window.probe = (nr) => { const { t, i, fn } = stelle(nr); if (!fn) return [i]; spiel(t); zeige('dvs', t); const s = fn.o.wer, n = welcher(t); return [i, [['a', d], ['w', w], ['s' + n, S[n]]].filter(([k]) => s.includes({ a: 'd', w: 'v' }[k] || 's')), null]; };
 function szene(t, i, fn, a, e) { const o = fn.o; if (!ma.gelookt) { ma.look(LOOK); ma.gelookt = 1; } if (!mitteK[i]) { const tm = cam.t = (a + e) / 2; spiel(tm); mitteK[i] = kopf(); cam.t = t; } spiel(t); boden(t); fn(t, cl((t - a) / (e - a)), mitteK[i]); }
-function malen(t, o) { licht(t, o); SICHT.kamera = kam; gesichter(t); const g = wo_.G, p = kam.position, sicht = () => { for (const k in g) g[k].visible = true; g.links.visible = p.x > -RB + .02 || !!o.ende; g.fen.visible = p.z > -2; wo_.vlies.visible = !o.ende; };
+function malen(t, o) { licht(t, o); SICHT.kamera = kam; gesichter(t); if (welcher(t) === 4) papierkopf(t); const g = wo_.G, p = kam.position, sicht = () => { for (const k in g) g[k].visible = true; g.links.visible = p.x > -RB + .02 || !!o.ende; g.fen.visible = p.z > -2; wo_.vlies.visible = !o.ende; };
   ma.zeichne(wo_.s, kam, t, { vor: () => { sicht(); g.fen.visible = false; zeige('dv', t); wo_.l.mond.visible = false; }, nach: () => { sicht(); zeige(o.wer, t); wo_.l.mond.visible = true; } }); }
 window.bildAt = (nr) => { const { t, i, a, fn, e } = stelle(nr); G.fillStyle = '#000'; G.fillRect(0, 0, W, H);
   if (fn) { szene(t, i, fn, a, e); malen(t, fn.o); G.drawImage(ma.r.domElement, 0, 0, W, H); }

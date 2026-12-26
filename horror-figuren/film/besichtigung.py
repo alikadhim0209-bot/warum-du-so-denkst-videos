@@ -39,7 +39,7 @@ FOLGE = [
   ('NISCHE', 0, .15),         # daneben ist schon der naechste Platz offen
   ('ENDE', 0, 0),             # der Mann dicht hinter Daniel, reisst den verklebten Mund auf
 ]
-EXTRA = dict(TUER=2.2, GANG=4.2, MANN=2.4, SCHUETTELT=2.4, SCHEIBE=3.4, HEFTIG=2.6, STAUB=3.0, NAH=2.4, WAND=5.2, SCHLOSS=4.4, NISCHE=4.4, ENDE=3.4)
+EXTRA = dict(TUER=2.2, GANG=4.2, MANN=2.4, SCHUETTELT=2.4, SCHEIBE=3.4, HEFTIG=2.6, STAUB=3.0, NAH=2.4, WAND=5.2, SCHLOSS=4.4, NISCHE=4.4, ENDE=4.6)
 FILTER = {'daniel': 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2', 'vermieterin': 'highpass=f=90,equalizer=f=3000:t=q:w=1:g=2'}
 NACH = 2.8
 PRAE = 'besichtigung-'
