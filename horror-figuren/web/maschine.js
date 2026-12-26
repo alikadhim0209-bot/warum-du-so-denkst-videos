@@ -94,7 +94,8 @@ float kante(vec2 u,float w){
     vec2 nA=A.xy*2.-1.,nB=B.xy*2.-1.; float nn=smoothstep(uSens,uSens*1.5,length(nA-nB));
     float haut=step(abs(A.b-.02745),.002)*step(abs(B.b-.02745),.002);   // Haut (ID 7): aus der Ferne weniger Innenlinien
     nn*=mix(1.,smoothstep(3.1,1.3,d0),haut); dz*=mix(1.,.15+.85*smoothstep(3.6,1.5,d0),haut);
-    r=max(r,clamp(id+dz+nn,0.,1.)*k);
+    float kh=step(abs(abs(A.b-B.b)-.078431),.0015)*step(.782,min(A.b,B.b));   // Kopf (200+) auf eigenem Hals (220+): keine Tuschelinie, nur Schatten
+    r=max(r,clamp(id+dz+nn,0.,1.)*k*(1.-kh));
   }
   return r*clamp(1.5-d0*.03,.25,1.);
 }

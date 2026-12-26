@@ -276,7 +276,7 @@ SCHRECK = [(e('ruck'), S3('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reiss
 NACH = np.ones(N, F4)
 for t, L, g, w in SCHRECK:
     y = np.zeros((int(6*SR), 2)); schreckschlag(y, .5, L); y = np.tanh(y*2.2)/2.2; y *= np.interp(np.arange(len(y))/SR, [0, 1.6, 2.6, 5.5, 6], [1, 1, .55, 0, 0])[:, None]; i = int((t - .5)*SR); m_ = min(len(y), N - i); sch[i:i + m_] += (y[:m_]*g).astype(F4)
-    T_ = np.arange(N)/SR; NACH = np.minimum(NACH, np.interp(T_, [t - w - .18, t - w, t - .02, t], [1, .02, .02, 1]).astype(F4))
+    T_ = np.arange(N)/SR; NACH = np.minimum(NACH, np.interp(T_, [t - w - .22, t - w - .06, t - .02, t], [1, .0, .0, 1]).astype(F4))
 hz *= .62 + .38*duck; grund = mus*(.55 + .45*duck); fx *= .52 + .48*duck; b1 = lambda x: filt(x.mean(1), 300, 4000); q1 = b1(st); SATZ = sorted(Z.items(), key=lambda q: q[1]['a'])
 def senke(x, ziel, tief):   # je Satz so weit absenken, dass die Stimme ziel dB darueber liegt
     q2 = b1(x); gk = np.ones(N//480 + 1); tk = np.arange(len(gk))*.01
