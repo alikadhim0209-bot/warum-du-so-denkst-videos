@@ -5,6 +5,8 @@
 voices.json: [{"who":..., "file": "erzaehler.mp3", "lines": ["l1",..], "words": [{"text","start","end"}, ..]}]  words = answer of the speech service, tags included"""
 import sys, os, json, math, subprocess, re, numpy as np, wave
 import film; from film import ROOT, W, FPS, load, frames, key_of
+OUT = 30          # frames per second of the finished film (Ali, 26.12.2026: at least 30, no doubled frames)
+def onum(f): return -(-f*OUT//FPS)          # first output frame at or after frame f of the 24 fps grid
 SR = 48000; OW, OH = 1080, 1920
 def rd(p, extra=''):
     b = subprocess.run(f'ffmpeg -v error -i "{p}" {extra} -f f32le -ac 1 -ar {SR} -', shell=True, capture_output=True); 
@@ -60,7 +62,7 @@ def timing(slug, fac=1.):
     wr(A+'/voice.wav', X); json.dump(T, open(tp, 'w'), ensure_ascii=False); print(slug, 'Dauer', T['dur'])
 # ---------------------------------------------------------------- picture
 def shot_frames(e, s, strict=False):
-    """yields BGR 1080x1920 frames at 24 fps"""
+    """yields BGR 1080x1920 frames at OUT fps (30). All times and layer numbers stay in the 24 fps grid; f is a position in it, e.g. 7.2, and every output frame is computed for its own moment, none is doubled"""
     import cv2; f0, f1 = frames(e, s); N = f1-f0; mv = s.get('move') or 'rein'; rng = np.random.default_rng(int(film.hashlib.md5((e['slug']+s['id']).encode()).hexdigest()[:8], 16)); ph = rng.uniform(0, 6.28, 6)
     bgp = film.insert_path(e['slug'], s['id']) if s['type'] == 'insert' else f'{W}/plates/{key_of(s)}.png'; bg = cv2.imread(bgp)
     if bg is None:
@@ -73,14 +75,17 @@ def shot_frames(e, s, strict=False):
         def rl(f):
             return film.clean_layer(cv2.imread(f'{ld}/{f}', -1))
         layers = [(int(f[:-4]), f) for f in fl]
-    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); cache = {}
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST); cache = {}; flow = {}
+    def fl_(tag, a, b, A, B, g):
+        if flow.get(tag, (None,))[0] != (a, b): flow[tag] = ((a, b), dis.calc(g(A), g(B), None))
+        return flow[tag][1]
     def layer(f):
         ks = [k for k, _ in layers]; a = max([k for k in ks if k <= f], default=ks[0]); b = min([k for k in ks if k >= f], default=ks[-1])
         for k, n in layers:
             if k in (a, b) and k not in cache: cache[k] = rl(n)
         for k in [k for k in cache if k < a]: del cache[k]
         if a == b: return cache[a]
-        A, B = cache[a], cache[b]; g = lambda x: cv2.cvtColor(np.clip(x[..., :3]+(255-x[..., 3:])*.4, 0, 255).astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = dis.calc(g(A), g(B), None); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
+        A, B = cache[a], cache[b]; g = lambda x: cv2.cvtColor(np.clip(x[..., :3]+(255-x[..., 3:])*.4, 0, 255).astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = fl_('leute', a, b, A, B, g); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
         pa = cv2.remap(A, X-F[..., 0]*t, Y-F[..., 1]*t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); pb = cv2.remap(B, X+F[..., 0]*(1-t), Y+F[..., 1]*(1-t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return pa*(1-t)+pb*t
     # moving close-up: inserts/<slug>/<shot>/NNNN.jpg (frame number at 24 fps, e.g. every 2nd or 3rd); plays once, then holds
     sd = os.path.splitext(bgp)[0]; seq = sorted((int(q[:-4]), f'{sd}/{q}') for q in os.listdir(sd) if q[:-4].isdigit()) if s['type'] == 'insert' and os.path.isdir(sd) else []; sc = {}
@@ -91,15 +96,15 @@ def shot_frames(e, s, strict=False):
             if k in (a, b) and k not in sc: sc[k] = cv2.imread(n).astype('f4')
         A, B = sc[a], sc[b]
         if a == b or f > ks[-1]: return B
-        g = lambda x: cv2.cvtColor(x.astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = dis.calc(g(A), g(B), None); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
+        g = lambda x: cv2.cvtColor(x.astype('u1'), cv2.COLOR_BGR2GRAY); t = (f-a)/(b-a); F = fl_('nah', a, b, A, B, g); h, w = F.shape[:2]; X, Y = np.meshgrid(np.arange(w, dtype='f4'), np.arange(h, dtype='f4'))
         return cv2.remap(A, X-F[..., 0]*t, Y-F[..., 1]*t, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)*(1-t)+cv2.remap(B, X+F[..., 0]*(1-t), Y+F[..., 1]*(1-t), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)*t
     def warp(im, z, dx, dy, inter): h, w = im.shape[:2]; k = OW/w*z; return cv2.warpAffine(im, np.float32([[k, 0, OW/2-w/2*k+dx], [0, k, OH*.42-h*.42*k+dy]]), (OW, OH), flags=inter, borderMode=cv2.BORDER_REPLICATE)
     yy, xx = np.mgrid[0:OH, 0:OW].astype('f4'); vig = (1-.20*np.clip(((xx/OW-.5)**2*1.5+(yy/OH-.5)**2)*2.0, 0, 1))[..., None]
     ins = s['type'] == 'insert'; tc = None          # close-ups: clear camera move, long ones get a second, closer framing on a word
     if mv != 'ruhig' and (N/FPS > 2.6 if ins else N/FPS > 3.4 and len(s.get('actors') or []) == 1 and s.get('size') in ('halbnah', 'nah', 'gross')):
         ws = [w['start'] for l in s.get('lines', []) for w in e['T']['lines'][l]['words']]; ws = [w for w in ws if f0+N*.36 < w*FPS < f0+N*.68]; tc = min(ws, key=lambda w: abs(w*FPS-f0-N/2))*FPS-f0 if ws else N*.5
-    for f in range(N):
-        u = f/max(1, N-1); u2 = u; amp = min(1, .55+N/FPS/6)
+    for f in [i*FPS/OUT-f0 for i in range(onum(f0), onum(f1))]:
+        u = min(1, f/max(1, N-1)); u2 = u; amp = min(1, .55+N/FPS/6)
         zf, zb, px = dict(rein=(1+.075*u2*amp, 1+.045*u2*amp, 0), raus=(1+.075*(1-u2)*amp, 1+.045*(1-u2)*amp, 0), links=(1.045, 1.03, (u2-.5)*2), rechts=(1.045, 1.03, -(u2-.5)*2), ruhig=(1.015, 1.01, 0)).get(mv, (1, 1, 0)); tt = f/FPS+ph[0]
         if ins:
             v = f/max(1, N-1) if tc is None else (f/tc if f < tc else (f-tc)/max(1, N-1-tc)); v = v*v*(3-2*v)*.6+v*.4; st = .03*max(0, 1-f/5)**2; zb = dict(rein=1+.10*v, raus=1.11-.10*v, ruhig=1.01+.05*v).get(mv, 1.10)+st; px = px*2.4 if mv in ('links', 'rechts') else 0
@@ -149,12 +154,12 @@ def cap_img(tx, who):
     ImageDraw.Draw(im).text((OW/2, 100), t, font=f, anchor='mm', fill=(255, 255, 255, 255) if who == 'erzaehler' else (255, 214, 92, 255), stroke_width=7, stroke_fill=(12, 12, 14, 255)); a = np.asarray(im).astype('f4'); _cc[tx, who] = a; return a
 def comp(slug, strict=False, only=None):
     import cv2; e = load(slug); os.makedirs(f'{W}/{slug}', exist_ok=True); o = f'{W}/{slug}/pic{"_"+"_".join(only) if only else ""}.mp4'; G = captions(e)
-    p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {OW}x{OH} -r {FPS} -i - -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p "{o}"', shell=True, stdin=subprocess.PIPE); fn = 0
+    p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {OW}x{OH} -r {OUT} -i - -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p "{o}"', shell=True, stdin=subprocess.PIPE); fn = 0
     for s in e['shots']:
         if only and s['id'] not in only: continue
-        fn = frames(e, s)[0]
+        fn = onum(frames(e, s)[0])
         for im in shot_frames(e, s, strict):
-            t = fn/FPS
+            t = fn/OUT
             for g in G:
                 if g[0] <= t < g[1]:
                     c = cap_img(g[2], g[3]); k = min(1, .86+.14*(t-g[0])/.08) if t-g[0] < .08 else 1; y0 = s.get('text_y', 1290)
