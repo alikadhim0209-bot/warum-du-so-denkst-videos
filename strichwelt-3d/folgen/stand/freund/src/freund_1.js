@@ -36,7 +36,7 @@ const frage = (plan) => ({ id: 'frage', ab: plan.an('Wie wird') - 0.06, rein: { 
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const u = klemm((t - S.ab) / (tJ - S.ab)), ax = 5.6 - 3.6 * u, bx = -3.6 + 3.6 * u; a.g.position.set(ax, 0.05, 7.0); b.g.position.set(bx, 0.05, 7.0);
     fliege(cam, [[S.ab, [1.0, 1.7, -1.4], [1.0, 1.3, 7], 34], [tJ - 0.2, [1.0, 1.7, 0.2], [1.0, 1.4, 7], 33], [tJ + 1.3, [1.0, 3.4, -2.6], [1.0, 4.4, 14], 40], [S.bis, [1.0, 4.6, 1.0], [1.0, 5.9, 14], 36]], t, RUHE);
-    const k = t > tZ ? 1 : Math.floor(3 + 40 * klemm(t - tJ) + 97 * Math.max(0, t - tJ - 0.6) * 2) % 400 + 2; z.setze(t < tJ ? 2 : k);
+    const k = t > tZ ? 1 : Math.floor(3 + 40 * klemm(t - tJ) + 97 * Math.max(0, t - tJ - 0.6) * 2) % 400 + 2; z.setze(t < tJ ? 2 : k); z.g.position.y = -9 * (1 - H.feder((t - tJ + 0.1) / 0.9)); z.g.visible = t > tJ - 0.1;
     for (const [f, x, g] of [[a, bx, b], [b, ax, a]]) f.zeige(u < 1 ? { haltung: 'geht', nach: f === a ? Math.PI : 0, laufphase: ax / 0.9, gesicht: MILD, schaut: u > 0.5 ? g.g : undefined } : { haltung: 'steht', nach: t > tJ + 0.4 ? z.g : g.g, gesicht: t > tJ + 0.4 ? 'staunt' : 'nervoes' }, cam, t); o.fokus = new V(1, 0, 9); o.zeige(t, cam);
   } };
 } });
