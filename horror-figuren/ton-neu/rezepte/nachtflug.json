@@ -1,0 +1,9 @@
+{"basis":-18.3,
+"schreck":[
+ {"t":54.8,"k":["schreck_schlag_1","geigen_reissen_1","schreck","schrei_verzerrt_2"],"dB":-6,"still":0.9,"l":0.85},
+ {"t":100.45,"k":["schlag_tief","schreck","schrei_verzerrt_2"],"dB":-5.4,"still":1.0,"l":0.45},
+ {"t":107.06,"k":["schlag_tief","schreck","schrei_verzerrt_1","geigen_reissen_1"],"dB":-3.8,"still":0.5,"rest":0.03,"l":2.6}],
+"herz":[[41.8,44.4,-25,-22,85,95],[57.7,67.0,-22,-17,95,125],[67.0,76.5,-17,-14,125,155],[76.5,81.5,-19,-24,130,95],[90.6,99.2,-23,-16,90,135],[102.6,106.2,-18,-14,130,160]],
+"lege":[[24.4,"papier",-22,{"d":0.8,"aus":0.3}],[48.0,"lichtschalter_1",-16,{"anschlag":true,"d":0.25}],[49.0,"lichtschalter_2",-16,{"anschlag":true,"d":0.25}],
+ [59.0,"mensch-atem_geruehrt",-24,{"d":2.0}],[84.0,"gurt_1",-15,{"anschlag":true,"d":0.5}],[84.35,"gurt_2",-18,{"anschlag":true,"d":0.5,"pan":0.4}],
+ [105.95,"gurt_1",-13,{"anschlag":true,"d":0.45}]]}
