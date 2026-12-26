@@ -21,7 +21,7 @@ FILZ = [(0, 1.000, .024, 1.000, .030, .004), (.05, .985, .0125, .990, .049, .029
     (.66, .250, .0110, .505, .1020, .0440), (.78, .040, .0130, .455, .1100, .0420), (.86, -.010, .0300, .440, .1140, .0415), (1., -.005, .0780, .425, .1180, .0425)]
 def _bau(h, side, L, heel, xm, z0, form, sohle, absatz, mats, socke, kragen):
     """one shoe around the foot bones: list of (verts, faces, uv-like 'ruhe', material)"""
-    sx = 1 if side == 'L' else -1; n, m = 60, 40; K = _kurve(form, n); K[:, 4] = np.maximum(K[:, 4], .001); ph = np.linspace(0, 2*np.pi, m, endpoint=False); out = []
+    sx = 1 if side == 'L' else -1; n, m = 60, 40; K = _kurve([(k[0]/form[-1][0], *k[1:]) for k in form], n); K[:, 4] = np.maximum(K[:, 4], .001); ph = np.linspace(0, 2*np.pi, m, endpoint=False); out = []
     mitte = lambda q: -sx*.0085*np.clip((q-.45)/.55, 0, 1)**1.5+sx*.003*np.clip(1-np.abs(q-.6)/.25, 0, 1)      # toe turns to the inner side
     welt = lambda x, q, z: np.stack([sx*xm+x+mitte(q), heel-q*L, z0+z], -1)
     c, s_ = np.cos(ph), np.sin(ph); e = np.where(c < 0, 3.6, 2.15); cc = np.sign(c)*np.abs(c)**(2/e); ss = np.sign(s_)*np.abs(s_)**(2/e)
@@ -76,7 +76,7 @@ def _plusch(name, farbe):
     b = N.n('Bump'); b.inputs['Distance'].default_value = .003; N.l(n.outputs[0], b.inputs['Height']); N.l(b.outputs[0], p.inputs['Normal']); p.inputs['Roughness'].default_value = 1.; p.inputs['Sheen Weight'].default_value = .8; return m
 def lena_schuhe(h):
     so = W.leather_mat('schuh_sohle', (.016, .013, .011), rough=.55, grain=300, depth=.0001); S_ = _socke('socke_lena', (.012, .012, .014)); C = dict(L=_leder('schuh_schwarz', (.0075, .0075, .0085), .24), R=_leder('schuh_braun', (.175, .062, .020), .30)); br = W.leather_mat('schuh_sohle_braun', (.060, .028, .012), rough=.5, grain=300, depth=.0001)
-    neue_schuhe(h, lambda s: dict(L=.252, form=STIEFEL, sohle=.0085, absatz=.024, mats=(C[s], so if s == 'L' else br), socke=S_, kragen=False))
+    neue_schuhe(h, lambda s: dict(L=.252, form=STIEFEL[:-1] if h.sit else STIEFEL, sohle=.0085, absatz=.024, mats=(C[s], so if s == 'L' else br), socke=S_, kragen=False))
 def _karo(name):
     """felt with a wide brown-red check, laid along the shoe (attribute 'ruhe': around, along)"""
     m = bpy.data.materials.new(name); m.use_nodes = True; N = W._NT(m); p = N.p; at = N.n('Attribute', attribute_name='ruhe'); s = N.n('SeparateXYZ'); N.l(at.outputs['Vector'], s.inputs[0]); x, y, z = s.outputs
@@ -120,11 +120,11 @@ def beinlicht(ziel, von, kraft=9, gr=.9, farbe=(1, .95, .88)): import common; o 
 SITZ = {}
 def b_s1(): return szene('buero', [('lena', 'buero', (-1.42, .42, 0, 8, 'stand'), 'steht', {})], ((-1.15, -.98, .38), (-1.412, .33, .185), .74, 5.6), exp=.45)+([(-1.4, .36, .15)],)
 def b_s22():
-    q = szene('buero', [('lena', 'buero', (-2.29, -1.90, 0, 82, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.66, -1.90, 0, -82, 'stand'), 'steht', {})], ((-2.32, -3.15, 1.12), (-1.98, -1.90, .10), 1.06, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
+    q = szene('buero', [('lena', 'buero', (-2.27, -1.90, 0, 42, 'stand'), 'steht', {}), ('viktor', 'anzug', (-1.69, -1.90, 0, -42, 'stand'), 'steht', {})], ((-1.98, -3.65, 1.10), (-1.98, -1.98, .13), 1.34, 5.6), exp=.45); return q+([(-1.98, -1.9, .1)],)
 def b_s4():
     """under the second desk: the brown shoe slides behind the black one"""
     q = szene('buero', [('lena', 'buero', (.75, 5.13, .47, 0, 'sit'), 'sitzt', dict(foot_L=(.075, -.44, 8), foot_R=(-.115, -.47, -8)))], ((.47, 3.30, .20), (.755, 4.66, .150), .65, 5.6), exp=.6); import motion
-    motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.045, -.33, 6)); return q+([(.75, 4.6, .15)],)
+    motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.050, -.37, 4)); return q+([(.75, 4.6, .15)],)
 def b_s16():
     """beside the big desk: Viktor's chair rolls back, the slippers come into the light"""
     q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .46), (-.02, .63, .25), .92, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
