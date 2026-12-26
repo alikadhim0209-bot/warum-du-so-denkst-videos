@@ -3,6 +3,8 @@
 Uhrzeiten seit 25.12. nachmittags: **10:00, 16:00, 22:00** (Berlin; Ausnahmen: 25.12. Schlüsseldienst 20:00, 30.12. Sie schläft doch neben dir 18:00). 22 Tage, 66 Plätze. Ein ganzer Film auf YouTube und TikTok zählt als ein Platz.
 Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant · 🔧 wird repariert · 🎙 Stimmen fertig, Bild fehlt · 📖 Buch fertig, Stimmen fehlen · ✏️ Buch wird geschrieben · ❓ wartet auf Ja des Nutzers
 
+**Regel seit 26.12.:** höchstens 3 Videos am Tag je Kanal, nur ein langer Film als viertes; 6 Stunden zwischen Shorts, das letzte um 22 Uhr. Plan bis 6.1. in Metricool geprüft (26.12.): passt, nur am 30.12. liegen 18 und 22 Uhr zu nah (Frage gestellt: auf 16 Uhr vorziehen?).
+
 | Tag | 10:00 | 16:00 | 22:00 |
 |---|---|---|---|
 | Fr 25.12. | ✅ Wie jede Nacht (dazu 12:00 YouTube: ✅ Fenster ganz) | ✅ Omas Kassette | ✅ Schlüsseldienst |
