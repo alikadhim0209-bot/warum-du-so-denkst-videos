@@ -161,9 +161,27 @@ def erika():
         y = y1 - .06 - (y1 - y0 - .1)*i/4; x = -.055 + .05*(i % 2); n = 16; V = [(x, y)] + [(x + .062*np.cos(a), y + .062*np.sin(a)) for a in np.linspace(0, 2*np.pi, n, endpoint=False)]; aufnaehen(f, O, V, [(0, 1 + q, 1 + (q + 1) % n) for q in range(n)], np.tile(hexc('#d9cdb4'), (n + 1, 1)), .085, 'knopf', .8); aufnaehen(f, O, [(x + a, y + .20 + b) for a, b in ((-.05, .008), (.05, .008), (.05, -.008), (-.05, -.008))], [(0, 1, 2), (0, 2, 3)], np.tile(hexc('#2e1f26'), (4, 1)), .062, 'loch', 0)
     flechtzopf(f); return naht(f)
 SPR = dict(hana=dict(zahn='#f7f2e6'), hanab=dict(zahn='#f7f2e6'), mila=dict(zahn='#fbf7ee'), ken=dict(zahn='#fbf8f0', auf=.012), kenj=dict(zahn='#fbf8f0', auf=.012), erika=dict(zahn='#efe7d4'))
+def lippen_grund(f):   # wie lippen(), merkt sich aber, wo jeder Punkt im Grundgesicht liegt (fuer Poren, Augenringe, Bart im Film)
+    alt = bd_._fig.Teil; G_ = []
+    def T(V, *a, **k): G_.append(V.base[:, :3].copy()); return alt(V, *a, **k)
+    bd_._fig.Teil = T
+    try: lippen(f)
+    finally: bd_._fig.Teil = alt
+    return G_[-1]
+def grundlage(f, G_):
+    import json; from figur import base; V = [t for n_, t, e in LETZT if n_ == 'kopf'][0].V; P = f.V; b, i = min(((lambda q: (q[0].max(), q[1]))(cKDTree((P - [0, y0, 0])*V[:, 1].max()/(P[:, 1].max() - y0)).query(V)) for y0 in P[:, 1].min() + np.linspace(-.3, .5, 81)), key=lambda q: q[0])
+    for _ in range(20): X = P[i]; a = ((V - V.mean(0))*(X - X.mean(0))).sum()/((X - X.mean(0))**2).sum(); d, i = cKDTree(P*a + V.mean(0) - a*X.mean(0)).query(V)
+    print('Grund Abweichung', d.max(), len(V), len(G_))
+    json.dump([np.round(x, 4).ravel().tolist() for x in (base()[0][i], G_)], open(AUS + 'gesicht-grund-entweder.json', 'w'), separators=(',', ':'))
+LETZT = []; _g0 = bd_._fig.glb
+def _merk(pfad, out, *a, **k): LETZT[:] = out; return _g0(pfad, out, *a, **k)
+bd_._fig.glb = _merk
 def baue(n):
     if n == 'wesen': import entweder_wesen as ew; ew.bau(AUS + 'en-wesen.glb'); return n, os.path.getsize(AUS + 'en-wesen.glb')//1024
-    f = haende(EN[n]()); f.f['mund'] = '#030101'; f.hautfarbe[f.hinten] = hexc(f.f['mund']); lippen(f); gebiss(f, **SPR[n]); f.fertig(AUS + 'en-' + n + '.glb'); return n, os.path.getsize(AUS + 'en-' + n + '.glb')//1024
+    f = EN[n]()
+    for sd in ('Left', 'Right'):   # Unterarm im Aermel stehen lassen, sonst sieht die Hand im weiten Buendchen abgeschnitten aus
+        w = f.g(sd + 'Hand'); q = np.linalg.norm(f.V - w, axis=1) < 2.1; f.weg -= set(np.where(q)[0].tolist())
+    f = haende(f); f.f['mund'] = '#030101'; f.hautfarbe[f.hinten] = hexc(f.f['mund']); G_ = lippen_grund(f); gebiss(f, **SPR[n]); f.fertig(AUS + 'en-' + n + '.glb'); n == 'hana' and grundlage(f, G_); return n, os.path.getsize(AUS + 'en-' + n + '.glb')//1024
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor(3) as ex:
