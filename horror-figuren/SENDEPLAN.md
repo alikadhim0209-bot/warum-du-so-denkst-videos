@@ -1,5 +1,7 @@
 # Sendeplan Dunkle.Akte: 25.12. bis 15.01., 3 Videos am Tag (Nutzer, 25.12.)
 
+> **WICHTIG, geht allem hier vor (Nutzer, 26.12.):** „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Kein Termin und kein Austausch im Sendeplan ohne ausdrückliches Ja für genau dieses Video. Fertiges geht in die Liste „Nicht geplant“ an die Zentrale. Schon Geplantes nicht anfassen.
+
 Uhrzeiten seit 25.12. nachmittags: **10:00, 16:00, 22:00** (Berlin; Ausnahmen: 25.12. Schlüsseldienst 20:00, 30.12. Sie schläft doch neben dir 18:00). 22 Tage, 66 Plätze. Ein ganzer Film auf YouTube und TikTok zählt als ein Platz.
 Zeichen: ✅ in Metricool eingeplant · 🎬 Film fertig, noch nicht eingeplant · 🔧 wird repariert · 🎙 Stimmen fertig, Bild fehlt · 📖 Buch fertig, Stimmen fehlen · ✏️ Buch wird geschrieben · ❓ wartet auf Ja des Nutzers
 
