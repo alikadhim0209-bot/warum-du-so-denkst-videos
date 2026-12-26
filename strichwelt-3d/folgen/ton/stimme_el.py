@@ -9,7 +9,7 @@ import argparse, difflib, json, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 SR = 48000; PAUSE = .12; INNEN = .16
-rein = lambda s: re.sub(r'[^a-z0-9äöüß]', '', s.lower())
+rein = lambda s: re.sub(r'[^a-z0-9äöü]', '', s.lower().replace('ß', 'ss'))
 ohne = lambda s: ' '.join(re.sub(r'\[[^\]]*\]', ' ', s).split())
 def worte(s): return [w for w in s.split() if rein(w)]
 def sprechtext(J):
@@ -57,7 +57,7 @@ def schneide(x, W, J):
         if j - i < 2400: continue
         z = np.flatnonzero(np.diff(np.r_[0, st.astype(int), 0])); lue = [(a, b) for a, b in zip(z[::2], z[1::2]) if (b - a) / SR > (.04 if q in ANF else .1) and b < (j - i) * .85]
         if lue: w['start'] = (i + lue[-1][1]) / SR - .01
-    def rand(a, b): i, j = int(a * SR), max(int(a * SR) + 1, int(b * SR)); return a if j - i < 240 else (i + int(np.argmin(h[i:j]))) / SR  # stillste Stelle
+    def rand(a, b): i = min(int(a * SR), len(h) - 1); j = min(len(h), max(i + 1, int(b * SR))); return a if j - i < 240 else (i + int(np.argmin(h[i:j]))) / SR  # stillste Stelle
     aus = []; n0 = 0
     for m in n:
         G = [dict(w) for w in W[n0:n0 + m]]; vor = W[n0 - 1]['end'] if n0 else 0; nach = W[n0 + m]['start'] if n0 + m < len(W) else len(x) / SR; n0 += m

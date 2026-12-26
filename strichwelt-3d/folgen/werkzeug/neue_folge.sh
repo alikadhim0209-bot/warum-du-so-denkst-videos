@@ -32,7 +32,7 @@ anlegen)
   cd $A/src; [ -d node_modules/three ] || npm install --no-audit --no-fund --silent
   echo "bereit: $A   weiter: src/$K.text.json schreiben oder pruefen, dann  neue_folge.sh $K stimme" ;;
 sprechtext) cd $A/ton; python3 stimme_el.py ../src/$K.text.json --text </dev/null ;;
-enno) M=$(realpath "$3"); WOERTER=${WOERTER:+$(realpath "$WOERTER")}; python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; [ "$M" -ef $A/ton/$K.enno.mp3 ] || cp "$M" $A/ton/$K.enno.mp3; cd $A/ton; timeout 280 python3 stimme_el.py ../src/$K.text.json $K.enno.mp3 --ziel ${4:-67} ${WOERTER:+--woerter "$WOERTER"} </dev/null; mkdir -p $Z/stand/$K/ton; cp $K.enno.mp3 $Z/stand/$K/ton/ ;;
+enno) M=$(realpath "$3"); WOERTER=${WOERTER:+$(realpath "$WOERTER")}; [ -n "$WOERTER" ] || python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; [ "$M" -ef $A/ton/$K.enno.mp3 ] || cp "$M" $A/ton/$K.enno.mp3; cd $A/ton; timeout 280 python3 stimme_el.py ../src/$K.text.json $K.enno.mp3 --ziel ${4:-67} ${WOERTER:+--woerter "$WOERTER"} </dev/null; mkdir -p $Z/stand/$K/ton; cp $K.enno.mp3 $Z/stand/$K/ton/ ;;
 stimme) grep -qs '"elevenlabs"' $A/src/$K.zeit.json && [ "${3:-}" != ueberschreiben ] && { echo "Diese Folge hat schon die echte Aufnahme. Nur mit: neue_folge.sh $K stimme ueberschreiben"; exit 1; }; cd $A/ton; python3 stimme.py ../src/$K.text.json </dev/null ;;
 hoeren) python3 -c 'import faster_whisper' 2>/dev/null || pip install -q faster-whisper --break-system-packages; cd $A/ton; timeout 170 python3 $Z/deutsch/hoer_de.py $K </dev/null ;;
 kamera) cd $A/src; timeout 170 python3 kamera_pruefen.py $K ${3:+--bis $3} </dev/null ;;
