@@ -54,3 +54,13 @@ NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer 
 
 KEIN SCHWARZES SCHLUSSBILD (feste Regel 7 von Ali, alle Kanäle, 26.12.2026)
 Neue Videos enden direkt nach dem letzten starken Moment. Die Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Grund: Bei einem Horror-Short fiel die Zuschauerbindung dort von rund 60 auf etwa 20 %.
+
+ZUSCHAUER HALTEN (Auftrag vom 27.12.2026, zuerst für Die Psyche, gemessen an einem Short von 56 Sekunden mit 78 % Wiedergabe)
+Verloren gingen Zuschauer am Anfang ohne Gesicht (0 bis 6 s) und vor allem nach der Auflösung (42 bis 56 s, von 69 auf 45 %). Der Mittelteil mit Versuchen und Einwänden hielt sie am besten. Darum in neuen Filmen:
+- Erste 6 Sekunden: durchgehend Menschen, Gesicht, Handlung. Die Frage steht spätestens bei Sekunde 3. Der Widerspruch oder Trick ist bis etwa Sekunde 8 angedeutet.
+- Auflösung so spät wie möglich, oder kurz vor Schluss noch eine zweite Wendung.
+- Nach der Auflösung höchstens 5 bis 6 Sekunden: ein Vergleich oder die Schlusspointe, keine Zusammenfassung. Name des Effekts und Studie gehören in die Mitte der Geschichte, nicht als Block ans Ende. Passt es dort nicht, in die Beschreibung.
+- Mehr vom starken Mittelteil: Proben, wachsende Zahlen, Einwände, Gegenprobe.
+- Der letzte Satz führt möglichst zurück in den ersten (Schleife).
+- Fakten und Quellen bleiben richtig. Ein kürzerer Text darf nichts stärker behaupten als die Studie.
+Fertige Filme nachträglich kürzen: `python3 kuerzen.py <slug> <Zeile> [<Zeile>]` nimmt einen Block gesprochener Zeilen samt Bild heraus und mischt den Ton neu.
