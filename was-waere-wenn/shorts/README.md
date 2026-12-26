@@ -27,6 +27,7 @@ Jede lange Folge erscheint zusätzlich komplett in Clips von rund 3 Minuten, **n
 - Schnitt an Szenenwechseln, nie im Satz. Jeder Clip beginnt mit einer seltsamen Lage oder Frage und endet auf Pointe oder offener Frage. Beginnt ein Teil schwach: 5 bis 12 Sekunden vom stärksten Moment davor setzen (zwei Einträge in `teile`).
 - Im Plan zusätzlich: `teil` („TEIL 2 VON 6"), `schluss` („WEITER GEHT ES IN TEIL 3", beim letzten „GANZE FOLGE AUF DEM KANAL"), `text_y` 1455, `crf` 21 und `schnitte` (alle Einstellungswechsel). Aus `schnitte` entsteht je Einstellung eine sehr ruhige Zufahrt, damit kein Standbild bleibt.
 - Ausschnitte: schmal für eine Figur, `weit` für zwei, `ganz` für Totalen. Jede Einstellung ansehen, Anfang und Ende.
+- Beispiel mit allen Hilfen (Folge 1 bis 4, 27 Clips): `plaene/clips/`. `AUFTRAG.md` erklärt die Ausschnitte, `bogen.py` und `pruef.py` zeigen sie, `plaene.py` baut daraus die Pläne, `texte.py` enthält Titel und Beschreibungen.
 - Prüfen: Länge unter 180 s, `freezedetect` ohne Meldung, Lautheit um −14 LUFS, Untertitel vollständig.
 - Einplanen erst nach Alis Ja: höchstens 3 Videos am Tag auf dem Kanal, 6 Stunden Abstand, jeder Clip nach seiner Folge.
 

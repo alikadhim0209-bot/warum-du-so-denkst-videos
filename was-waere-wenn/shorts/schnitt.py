@@ -5,6 +5,7 @@
 #    [zeit,{"oben":x1,"unten":x2}] = zwei Ausschnitte uebereinander (fuer zwei weit entfernte Figuren).
 #    [zeit,{"weit":x}] = breiterer Ausschnitt mit weichem Rand (fuer Totalen).
 #    [zeit,{"ganz":x}] = noch breiter (drei Viertel des Bildes), weicher Rand oben und unten.
+#    [zeit,{"voll":0.5}] = ganze Filmbreite, wenn Schrift ganz aussen steht.
 # zusaetzlich fuer lange Clips: "teil":"TEIL 2 VON 6" (kleine Zeile unter dem Titel),
 #    "text_y":1455 = Hoehe der Untertitel (Standard 1340; tiefer laesst bei Nahaufnahmen die Augen frei), "crf":21 = Dateigroesse.
 #    "schnitte":[zeit,...] = je Einstellung eine sehr ruhige Zufahrt, damit nie ein Standbild entsteht.
@@ -51,25 +52,31 @@ def nah(t):
     if i < 0: return 1
     d = (S[i+1] if i+1 < len(S) else t+3)-S[i]; return 1+min(NAH, .06/max(d, .1))*max(t-S[i], 0)
 def aussch(F, cx, bw, bh, qh=1080, y0=0, n=1):
-    y0 += qh*(1-1/n)*.45; qh /= n; qw = qh*bw/bh; x = min(max(cx*1920-qw/2, 0), 1920-qw); M = np.float32([[bw/qw, 0, -x*bw/qw], [0, bh/qh, -y0*bh/qh]])
-    return cv2.warpAffine(F, M, (bw, bh), flags=cv2.INTER_CUBIC if bw > qw else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    y0 += qh*(1-1/n)*.45; qh /= n; qw = qh*bw/bh; x = min(max(cx*1920-qw/2, 0), 1920-qw)
+    if bw <= qw: return cv2.warpAffine(F, np.float32([[bw/qw, 0, -x*bw/qw], [0, bh/qh, -y0*bh/qh]]), (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    # vergroessern in zwei Schritten: ganzes Raster kubisch auf das Doppelte, dann stufenlos verschieben (sechsmal so schnell wie warpAffine kubisch)
+    x0 = max(int(x)-3, 0); x1 = min(int(x+qw)+5, 1920); u = max(int(y0)-3, 0); o = min(int(y0+qh)+5, 1080); G = cv2.resize(F[u:o, x0:x1], None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC); k = bw/qw/2; m = bh/qh/2
+    return cv2.warpAffine(G, np.float32([[k, 0, -(x-x0)*2*k+(k-1)/2], [0, m, -(y0-u)*2*m+(m-1)/2]]), (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 def bild(F, t):
     i = max([k for k, q in enumerate(X) if q[0] <= t+.02] or [0]); q = X[i]; n = nah(t)
     if isinstance(q[1], dict):
         if 'weit' in q[1]:
             q = [q[0], {'breit': q[1]['weit'], 'h': 1080, 'o': 150}]
         elif 'ganz' in q[1]: q = [q[0], {'breit': q[1]['ganz'], 'h': 810, 'o': 210}]
+        elif 'voll' in q[1]: q = [q[0], {'breit': .5, 'h': 608, 'o': 300}]
         if 'breit' in q[1]:
-            x, h, o = q[1]['breit'], q[1]['h'], q[1]['o']; R = cv2.resize(cv2.GaussianBlur(cv2.resize(aussch(F, x, VB, VH), (108, 159)), (0, 0), 6), (VB, VH))
+            x, h, o = q[1]['breit'], q[1]['h'], q[1]['o']; R = cv2.resize(cv2.GaussianBlur(aussch(cv2.blur(F, (9, 9)), x, 108, 159), (0, 0), 6), (VB, VH))
             R[o:o+h] = aussch(F, x, VB, h, n=n); return R
         h = VH//2; qh = 1080*.86; R = np.vstack([aussch(F, q[1]['oben'], VB, h, qh, n=n), aussch(F, q[1]['unten'], VB, VH-h, qh, n=n)]); R[h-5:h+5] = LILA[::-1]; return R
     x = q[1]
     if len(q) > 2: e = X[i+1][0] if i+1 < len(X) else P['teile'][-1][1]; u = min(max((t-q[0])/max(e-q[0], .1), 0), 1); u = u*u*(3-2*u); x += (q[2]-x)*u
     return aussch(F, x, VB, VH, n=n)
 D = sum(b-a for a, b in P['teile'])
+BAND = np.empty((1920, 1080, 3), np.uint8); BAND[:] = LILA[::-1]; drauf(BAND, TI, 540, 200 if TE is None else 162)   # Titel nur einmal malen
+if TE is not None: drauf(BAND, TE, 540, 296)
+BAND = BAND[:B0].copy(); cv2.setNumThreads(2)
 def ganz(F, t, rest):
-    R = np.empty((1920, 1080, 3), np.uint8); R[:B0] = LILA[::-1]; R[B0:] = bild(F, t); R[B0-6:B0] = GELB[::-1]; drauf(R, TI, 540, 200 if TE is None else 162)
-    if TE is not None: drauf(R, TE, 540, 296)
+    R = np.empty((1920, 1080, 3), np.uint8); R[:B0] = BAND; R[B0:] = bild(F, t); R[B0-6:B0] = GELB[::-1]
     for p, q, I in U:
         if p <= t < q:
             s = min(1, .86+.14*(t-p)/.1); drauf(R, I if s >= .995 else cv2.resize(I, None, fx=s, fy=s), 540, P.get('text_y', 1340)); break
@@ -99,7 +106,7 @@ fc = ''; n = len(P['teile'])
 for i, (a, b) in enumerate(P['teile']): fc += f'[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:d={0.02 if i == 0 else 0.06},afade=t=out:st={b-a-(.5 if i == n-1 else .06)}:d={.5 if i == n-1 else .06}[a{i}];'
 fc += ''.join(f'[a{i}]' for i in range(n))+f'concat=n={n}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]'
 E = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', P['film'], '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
-    '-c:v', 'libx264', '-preset', 'faster', '-crf', str(P.get('crf', 18)), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', aus], stdin=subprocess.PIPE)
+    '-c:v', 'libx264', '-preset', P.get('preset', 'faster'), '-crf', str(P.get('crf', 18)), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', aus], stdin=subprocess.PIPE)
 g = 0
 for a, b in P['teile']:
     c.set(cv2.CAP_PROP_POS_FRAMES, round(a*FPS))
