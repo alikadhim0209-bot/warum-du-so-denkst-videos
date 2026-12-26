@@ -369,6 +369,9 @@
    "ohne": [
     "tisch1_tassen"
    ],
+   "weg": [
+    "uhr"
+   ],
    "kamera": [
     [
      0.1,
@@ -1274,6 +1277,9 @@
    ],
    "ohne": [
     "tisch1_tassen"
+   ],
+   "weg": [
+    "uhr"
    ],
    "kamera": [
     [
