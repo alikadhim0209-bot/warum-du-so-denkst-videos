@@ -12,6 +12,7 @@ B. KÖRPER
 5. Jede Figur hat ein Skelett, das zu ihr passt, ob Mensch, Tier oder Monster. Gelenke beugen nur in die richtige Richtung. Gehen, Rennen, Sitzen, Hinlegen und Greifen bewegen den ganzen Körper.
 6. Arme, Hände und Beine liegen in Ruhe natürlich: auf dem Tisch, im Schoß, locker am Körper. Nie grundlos in der Luft.
 7. Nichts geht durch etwas durch: kein Arm und keine Hand durchs eigene Gesicht oder den Körper, niemand durch Möbel, Türen oder andere Figuren. Gilt auch für Zombies und Monster. Füße stehen fest, sie schweben und rutschen nicht.
+   - Niemand läuft gegen eine Wand und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
 8. 100 % flüssig: weich an und aus, kein Ruckeln, Springen oder Gleiten, keine Standbilder, mindestens 30 echte Bilder pro Sekunde. Unnatürliche Bewegungen nur, wenn das Skript sie verlangt.
 
 C. HÄNDE UND GEGENSTÄNDE
@@ -32,6 +33,9 @@ D. GESICHT UND GEFÜHL (ein Mensch, kein Roboter)
 
 E. TEMPO
 15. Alle 3 Sekunden passiert etwas Neues: andere Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch.
+
+E2. WELT
+Welt und Hintergründe: Hintergrund, Umgebung, Gebäude, Autos und andere Fahrzeuge sind sehr detailreich und sehen sehr schön aus, passend zum Stil des Kanals. Keine leeren Räume, keine glatten Klötze: echte Materialien mit Gebrauchsspuren, Kleinkram, der zum Ort passt, Tiefe aus Vorder-, Mittel- und Hintergrund, stimmungsvolles Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Fahrzeuge haben Innenraum, Scheiben mit Spiegelung, Lichter, Kennzeichen, drehende Räder, die lenken und auf der Straße stehen, und federn beim Bremsen. Figuren bleiben trotzdem gut zu erkennen. Gute Orte und Fahrzeuge speichern und wiederverwenden, dann kostet es nicht jedes Mal Zeit.
 
 F. SOUNDS (für Ali das Wichtigste für hohe Qualität, vor allem bei Horror)
 16. Alles, was man sieht, hört man auch: Schritte, Türen, Stoff, Tassen, Atem, Stühle. Wer weint, schluchzt oder schnieft hörbar. Wer lacht, lacht hörbar, auch ein leichtes Schmunzeln hat einen kleinen Laut. Jeder Zombie und jedes Monster hat eigene Laute: beim Auftauchen, beim Angreifen und leise dazwischen. Dazu in jeder Szene der Klang des Raums und passende Musik. Genau auf das Bild gelegt, Stimme immer gut verständlich.
