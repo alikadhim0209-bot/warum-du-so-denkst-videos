@@ -20,7 +20,7 @@ module.exports = (S, T) => {
 
   const FARB = ['#ff8a5a', '#4db4ff', '#ffcf4a', '#e8453c'], kind = (k, n, w, b, o = {}) => A(k, n, w, b, { ...o, sp: { h: 1.24, build: 'kid', shoes: FARB[+n.slice(2) % 4], ...(o.sp || {}) } });
   const lagerUhr = k => H.uhr(k, 7, 0, { welt: [5.14, -.78, 2.62], r: .33 });
-  Z('1.Dritte', 'SE.r_lager', k => {
+  Z('1.schon', 'SE.r_lager', k => {
     k.sfx('chirp', .3, .25); kind(k, 'kl4', [2.3, -6.6], 170); lagerUhr(k);
     A(k, 'jule8', [.15, -7.6], 195, { emo: 'happy' }); H.du(k, [-.75, -7.6], -20, { n: 'du8', emo: 'smile', tilt: [[0, 0], [.4, 0], [.8, 4]] });
   }, { trans: ['dissolve', .4] });
@@ -31,7 +31,7 @@ module.exports = (S, T) => {
   Z('2.=In', 'SE.r_nah', k => { const m = A(k, 'mamau', MN, 160, { emo: 'proud', arms: [[0, RUHE], [.15, gibt]], hold: { L: H.halt('mamau', 'e10_zahnbuerste') } }), d = H.du(k, D8, -72, { n: 'du8', emo: [[0, 'tired'], [.6, 'neutral']], look: [0, -.4] }); fad(k, d, m, [[0, 0], ['2.Uniform', 1], ['2.Zahnbürste+.4', 1]]); });
   Z('3', 'SE.r_nah', k => { const m = A(k, 'mamau', [7.14, 5.16, .05], 160, { emo: 'proud', pitch: [[0, 0], [.08, 0], [.4, -1]], tilt: [[0, 0], [.08, 0], [.4, 17]], look: [-.1, -1], arms: RUHE, noblink: true }), d = H.du(k, D8, -72, { n: 'du8', emo: 'neutral', look: [.2, -.7], noblink: true, arms: { L: [.2, -.12, 'open', 0, 'front', undefined, .95], R: [.2, -.3, 'open', 0, 'front', undefined, .95] } }); fad(k, d, m, 1); }, { weg: .5, cam: [1010, 435, 1.45] });
   H.bild('3.Knopf', k => { k.sfx('plopp', k.at('3.zu'), .3); H.knopf(k, { wer: 'mama', finger: 'klein', loch2: 0, zu: [[0, .1], ['3.zu', 1]] }); });
-  Z('3.zum', 'SE.r_steg', k => { k.sfx('engine', .1, .18); dunst(k); uhr(k, 7, 5); const d = H.du(k, DS, -90, { n: 'du8', emo: 'smile', arms: { L: [.3, -.5, 'open', .6, 'front', undefined, .3], R: [.18, .93, 'relax'] } }); const m = A(k, 'mamau', [[0, 7.1, 3.4, .05], [Math.max(1, k.d), 7.05, 1.6, .05, 'lin']], -90, { legs: 'walk', arms: 'walk', emo: 'neutral', extra: { knopf: 'zu' } }); fad(k, d, m, .3); }, { weg: [.3, .6, 'lin'] });
+  Z('3.zurück', 'SE.r_steg', k => { k.sfx('engine', .1, .18); dunst(k); uhr(k, 7, 5); const d = H.du(k, DS, -90, { n: 'du8', emo: 'smile', arms: { L: [.3, -.5, 'open', .6, 'front', undefined, .3], R: [.18, .93, 'relax'] } }); const m = A(k, 'mamau', [[0, 7.1, 3.4, .05], [Math.max(1, k.d), 7.05, 1.6, .05, 'lin']], -90, { legs: 'walk', arms: 'walk', emo: 'neutral', extra: { knopf: 'zu' } }); fad(k, d, m, .3); }, { weg: [.3, .6, 'lin'] });
 
   Z('4', 'SE.r_steg', k => { k.sfx('chirp', .15, .25); dunst(k); uhr(k, 7, 0); const d = H.du(k, [6.45, 2.5, .05], -35, { n: 'du8', emo: 'neutral', look: [0, -.5], arms: RUHE }), m = A(k, 'mamau', [7.45, 2.4, .05], 200, { emo: 'proud', pitch: -.6, arms: [[0, RUHE], ['4.bringt', gibt]], hold: { L: H.halt('mamau', 'e10_zahnpasta', { zu: 0 }) } }); fad(k, d, m, [[0, 1], ['4.bringt', 1], ['4.bringt+.4', 0]]); }, { mood: 'gemuetlich', weg: .9, cam: [1010, 520, 1.2] });
   Z('5', 'SE.r_nah', k => { k.sfx('click', k.at('5.Deckel'), .2); const m = A(k, 'mamau', MN, 160, { emo: 'proud', noblink: true, extra: { knopf: 'zu' }, arms: { L: [.05, .22, 'grip', 0, 'front', undefined, .95], R: [.18, .93, 'relax'] }, hold: { L: H.halt('mamau', 'e10b_deckel', { s: 1.15, x: -16, y: 2 }) } }), d = H.du(k, D8, -72, { n: 'du8', emo: 'deadpan', look: [0, .3], noblink: true }); fad(k, d, m, [[0, 1], [.5, 1], [.9, 0]]); }, { weg: .5, cam: [980, 500, 1.35] });
