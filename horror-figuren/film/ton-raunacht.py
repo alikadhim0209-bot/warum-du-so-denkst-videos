@@ -1,11 +1,12 @@
 """Ton fuer "Mach kein Licht an": Stimmen, dazu nur echte Aufnahmen aus klaenge/ im privaten Repo (Schnitt, Filter, Tonhoehe, Hall; nichts erzeugt).
 Der Zug kuendigt sich mit Kuhglocken an; wenn sie im Hof halten, bricht das Laeuten ab und es ist rund zwei Sekunden fast still.
-KL=/pfad/klaenge python3 film/ton-raunacht.py <build>  ->  roh.wav, fx.wav, ereignisse.json   (vorher: node film/rn-zeiten.js <build> -> zeiten.json)"""
+KL=/pfad/klaenge python3 film/ton-raunacht.py <build>  ->  roh.wav, schreck.wav, fx.wav, ereignisse.json, dann schreckton.py misch   (vorher: node film/rn-zeiten.js <build> -> zeiten.json)"""
 import json, os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from scipy.signal import fftconvolve
 from schritte import lade, filt, treffer, anschlag, Schritte, SR
 import atem as AT
+from schreckton import schlag, stille as leer
 B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); D = P['dauer']; SC = ZT['s'] + [D]; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
 schn = lambda t: min(SC, key=lambda q: abs(q - t)); _k = {}
@@ -15,7 +16,7 @@ def k(n):
 def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = max(1, int(ein*SR)), max(1, int(aus*SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
 st = lambda n, t0, t1, ein=.01, aus=.05: rand(k(n)[int(t0*SR):int(t1*SR)], ein, aus); norm = lambda x: x/np.abs(x).max(); rms = lambda x: x/np.sqrt((x**2).mean())
 def hall(x, d=.5, hell=2600, g=.2): r = np.random.default_rng(2).standard_normal(int(d*SR)); h = filt(r*np.exp(-np.arange(len(r))/SR*6.9/d), 160, hell); h /= np.sqrt((h**2).sum()); y = np.pad(x, (0, len(h))); return y + g*fftconvolve(y, h)[:len(y)]
-fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); EV = []
+fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); sch = np.zeros((N, 2)); EV = []
 def tr(t, x, g, name=None, pan=0., tempo=1.): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if name else None
 def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); y = np.take(x, int(ab*SR) + np.arange(n), mode='wrap'); q = t0 + np.arange(n)/SR; leg(z, t0, rand(y*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
@@ -40,7 +41,7 @@ wi0 = w('E3', 3, .1); leg(fx, wi0 + .25, norm(filt(st('stoff', .9, 1.9, .15, .25
 for t, n, g, p in ((a('E1', .95), 0, .10, -.2), (w('E1', 5), 1, .10, .2), (w('E3', 14, .1), 2, .11, 0), (w('E3', 15, .3), 3, .10, .1), (w('E5', 8, .5), 4, .06, 0)): tr(t, knack[n % len(knack)], g, None, p)
 leg(fx, ZT['mund'] - .15, norm(filt(st('stoff', .95, 1.5, .05, .25), 250, 4500)), .06)
 # ---- Alle schauen gleichzeitig hoch: ein einziger dumpfer Schlag, Felle rascheln
-tr(ZT['hoch'] + .10, norm(filt(st('schlag_tief', 0, 2.6, .001, 2.0), 30, 380)), .17, 'Alle schauen hoch'); leg(fx, ZT['hoch'], norm(filt(st('stoff', .85, 1.5, .02, .3), 150, 1700)), .10)
+leg(fx, ZT['hoch'], norm(filt(st('stoff', .85, 1.5, .02, .3), 150, 1700)), .10)
 # ---- Treppe: jeder Schritt genau auf der Stufe
 S = Schritte(KL); L = [[t, 'resi', 'Left' if i % 2 else 'Right', 'treppe', 'joggen'] for i, t in enumerate(ZT['stufen']) if t < schn(a('E7'))]; EV += S.setze(fx, L, boden='treppe', laut=.115)
 # ---- Stube: Glut im Kachelofen ganz leise, Tuch, Maske auf dem Tisch, Haende
@@ -51,13 +52,13 @@ hz = norm(filt(st('schritt_holz_2', max(0, anschlag(k('schritt_holz_2')) - .02),
 kr = k('kratzen_1'); i0 = anschlag(kr); tr(ZT['hand'], norm(rand(filt(kr[int(max(0, i0 - .02)*SR):int((i0 + .80)*SR)], 250, 5200), .002, .12)), .13, 'Finger kratzen am Boden', .35)
 # ---- Haustuer geht auf: Knarren, Wind, die Glocken stehen davor
 kn = filt(k('tuer_knarrt'), 140, 4800); tr(ZT['tuer'] + .02, norm(hall(rand(kn[int(max(0, anschlag(kn) - .02)*SR):int((anschlag(kn) + 1.5)*SR)], .002, .35), .4, 2400, .15)), .20, 'Haustuer geht auf')
-e10 = schn(a('E10')); wd = rms(filt(k('wind'), 160, 1800)); teppich(fx, wd, ZT['tuer'] + .1, e10 + .5, [(ZT['tuer'], 0), (ZT['tuer'] + .7, 1), (e10, .7), (e10 + .5, 0)], .022, 3); tr(ZT['tuer'] + .95, hall(EIN[:int(1.3*SR)], .3, 3000, .1), .10, 'Glocke in der Tuer', .1)
+e10 = schn(a('E10')); wd = rms(filt(k('wind'), 160, 1800)); teppich(fx, wd, ZT['tuer'] + .1, e10 + .5, [(ZT['tuer'], 0), (ZT['tuer'] + .7, 1), (e10, .7), (e10 + .5, 0)], .022, 3); tr(ZT['tuer'] + 1.45, hall(EIN[:int(1.3*SR)], .3, 3000, .1), .10, 'Glocke in der Tuer', .1)
 for i, t in enumerate((w('E9', 2, -.35), a('E10', 1.2), a('E10', 3.6), a('E10', 5.4), a('E10', 7.2))): tr(t, knack[(i + 2) % len(knack)], .045, None, (.4, -.4)[i % 2])
 teppich(fx, DUMPF, e10, schn(a('E11')), [(e10, .25), (a('E10', 4), .5), (a('E11'), .9)], .010, 7, 0, .4, .3)
 # ---- Schluss: kein Atem mehr, das Holz waechst, hinter ihr knarrt die Diele, dann Oma
 se = schn(a('SCHLUSS')); di = filt(k('diele_knarrt'), 200, 3400); i1 = anschlag(k('diele_knarrt')); di = norm(di[max(0, int((i1 - .03)*SR)):])
 for t, n, g in ((a('E11', 2.0), 0, .07), (a('E11', 2.9), 1, .09), (a('E11', 3.6), 2, .10), (se + .55, 3, .15), (se + 1.05, 4, .15), (se + 1.5, 5, .13)): tr(t, knack[n % len(knack)], g, None, -.25)
-tr(se - .85, rand(di[:int(.8*SR)], .002, .3), .10, None, .4); tr(se + .04, norm(filt(st('schlag_tief', 0, 3.0, .001, 2.2), 30, 420)), .42, 'Oma steht hinter ihr'); leg(fx, se + .02, norm(filt(st('stoff', 1.5, 2.1, .003, .3), 150, 2400)), .10, .4)
+tr(se - .80, rand(di[:int(.7*SR)], .002, .3), .055, None, .4); leg(fx, se + .02, norm(filt(st('stoff', 1.5, 2.1, .003, .3), 150, 2400)), .10, .4)
 ta = schn(a('TAFEL')); teppich(fx, wd, ta - .1, D - .02, [(ta - .1, 0), (ta + .4, 1), (D - .5, .8), (D, 0)], .012, 9); tr(ta + .45, hall(filt(EIN[:int(2.0*SR)], 150, 5000), .8, 2600, .3), .12, 'Glocke auf der Schlusstafel', -.2)
 # ---- Atem: nur wo man ihn sieht (Wolken), nach der Treppe Keuchen
 ein, aus = AT.zerlege(lade(f'{KL}/keuchen_frau.ogg')); r = np.random.default_rng(4)
@@ -73,7 +74,24 @@ dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
 def flaeche(t0, t1, kurve, g): teppich(mus, dr, t0, t1, kurve, g*.62, 0, 0, .3, .05)
 flaeche(.05, hs, [(.05, .5), (4.7, 1), (a('E1'), .66), (e('E1'), .9), (hs, 0)], .013); flaeche(a('E3', 5), halt, [(a('E3', 5), 0), (w('E3', 14), 1), (a('E4'), .6), (halt - .3, .9), (halt, 0)], .013)
 flaeche(ZT['hoch'], schn(a('E7')), [(ZT['hoch'], .6), (a('E6'), .9), (a('LAUF'), 1.5), (a('E7', -.1), 1.2), (a('E7'), .2)], .015); flaeche(a('E8', 1), schn(a('HEBT', .74)), [(a('E8', 1), 0), (a('E8', 3), .8), (a('HEBT', .74), 1.1)], .013)
-flaeche(a('K0'), tu, [(a('K0'), .4), (a('E9'), .9), (tu, 1.2)], .013); flaeche(e10, a('E11'), [(e10, .5), (a('E10', 5), 1), (a('E11', -.1), 1.4), (a('E11'), 0)], .013); flaeche(a('E11', 1.2), e('SCHLUSS'), [(a('E11', 1.2), 0), (se, 1.2), (e('SCHLUSS', -.3), 1.6), (e('SCHLUSS'), 0)], .017)
+flaeche(a('K0'), tu, [(a('K0'), .4), (a('E9'), .9), (tu, 1.2)], .013); flaeche(e10, a('E11'), [(e10, .5), (a('E10', 5), 1), (a('E11', -.1), 1.4), (a('E11'), 0)], .013); flaeche(a('E11', 1.2), e('SCHLUSS'), [(a('E11', 1.2), 0), (se - 1.2, 1.2), (se - 1.1, 0), (e('SCHLUSS'), 0)], .017)
+# ---- Spannung den ganzen Film: Brummen, Herzschlag (wird schneller), schiefe steigende Geigen; vor jedem Schreck reisst alles ab
+T1, T2, T3, T4 = ZT['hoch'] + .06, ZT['innen'], ZT['tuer'] + .33, se
+tp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; hz_ = [rms(filt(k(f'herz_schneller_{i}'), 40, 2500)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
+def bis(x, t0, t1, g, kurve=(.25, 1)): n = min(len(x), int((t1 - t0)*SR)); leg(mus, t1 - n/SR, rand(x[-n:]*np.linspace(*kurve, n), .8, .06), g)   # die Aufnahme endet genau dort, wo es still wird
+grund = [(0, 6, .010), (6, halt, .015), (a('E6'), T2 - 1.15, .015), (T2 + 2.2, T3 - 1.0, .017), (T3 + 1.6, T4 - 1.3, .020)]
+for i, (t0, t1, g) in enumerate(grund): teppich(mus, tp[i % 2], t0, t1, [(t0, .4), (t0 + 1.5, .8), (t1, 1.3)], g, 2 + i, 0, .5, .10)
+bis(hz_[0], a('E3', 5), halt, .016); bis(ge[0], a('E4', -2), halt, .010); bis(hz_[1], a('E6', .1), a('E7', .3), .026, (.7, 1)); bis(ge[1], a('E6', 1), a('E7'), .014)
+bis(hz_[0], a('O0', 1), T2 - 1.15, .022); bis(ge[0], a('E8', -.5), T2 - 1.15, .015); bis(hz_[1], a('KRATZ'), T3 - 1.0, .022, (.5, 1)); bis(ge[1], a('E9', -1.5), T3 - 1.0, .015); bis(hz_[0], T3 + 1.6, T4 - 1.3, .028, (.35, 1)); bis(ge[0], a('E10', 1), T4 - 1.3, .020)
+for t, d in ((T1, 1.15), (T2, 1.1), (T3, .95), (T4, 1.25)): leer(mus, t, d, .06); leer(at, t, d, .10)
+puste(T1 - .95, .5, .030)   # nur ein leiser Atemzug
+# ---- Schreckmomente: mehrere Aufnahmen uebereinander, genau auf dem Bild; der letzte ist der staerkste
+def schreck(t, L, g, halten, weg, laut=None):   # leicht uebersteuert: dichter, damit es auch am Handy laut ist
+    z = np.zeros((N, 2)); schlag(z, t, [k(q) if isinstance(q, str) else q for q in L], laut or [.65] + [1]*(len(L) - 1)); z = np.tanh(z*3.2)*.32; q = np.arange(N)/SR; z *= np.interp(q, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
+fell = norm(filt(st('kauen_nass_2', .1, 1.6), 150, 5200))
+schreck(T1, ['schreck_schlag_1', 'geigen_reissen_1', 'knochen_brechen_1', 'schrei_verzerrt_2'], .84, .75, 1.6); schreck(T2, ['schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', fell], .95, .50, .7)
+schreck(T3, ['schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1'], .82, 1.0, 1.4); schreck(T4, ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_2', 'schrei_verzerrt_2'], 1., 2.0, 1.2, [.65, 1.1, 1.1, 1, 1])
+for t, n in ((T1, 'Alle schauen hoch'), (T2, 'Blick in die Maske'), (T3, 'Die Gestalt in der Tuer'), (T4, 'Oma steht hinter ihr')): EV.append([round(t, 3), n])
 # ---- Fast Stille, wenn die Glocken schweigen: die letzte Glocke klingt aus, sonst nichts
 stille = (halt + 1.1, a('E5', -.02))
 # ---- Stimmen
@@ -84,9 +102,12 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, 0), ('oma', 1.05, 0), ('kammer'
     if n_ == 'erz': x = hall(x, .24, 3600, .05)[:N]
     if n_ == 'kammer': x = filt(x, 170, None); y = .72*filt(x, None, 1500) + .30*x; y = hall(y, .28, 1500, .22)[:N]; x = y*np.sqrt((x**2).sum()/max(1e-9, (y**2).sum()))   # hinter der Holztuer, aber verstaendlich
     sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
-h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
-HG = fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*(.4 + .6*duck[:, None]); m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
+h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); sp *= np.clip(.062/np.maximum(h, 1e-6), None, 1)[:, None]**.75*1.4; duck = 1 - .5*np.clip(h/.05, 0, 1)   # laute Silben etwas zurueck, damit der Schreck Platz hat
+from scipy.ndimage import maximum_filter1d, uniform_filter1d
+md = 1 - .77*uniform_filter1d(np.clip(maximum_filter1d(h, int(.5*SR))/.03, 0, 1), int(.3*SR))   # Musik bleibt waehrend eines ganzen Satzes unten
+sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
+HG = fx*(.45 + .55*duck[:, None]) + at*duck[:, None] + mus*md[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db(HG[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w')))
-print('Musik unter Stimme dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db((mus*(.4 + .6*duck[:, None]))[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Stille', [round(q, 2) for q in stille], f'{db(m[int(stille[0]*SR):int(stille[1]*SR)]):.0f} dB'); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))
+print('Musik unter Stimme dB:', ' '.join(f"{q}:{db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db((mus*md[:, None])[int(z['a']*SR):int(z['b']*SR)]):.0f}" for q, z in Z.items() if z.get('w'))); print('Stille', [round(q, 2) for q in stille], f'{db(m[int(stille[0]*SR):int(stille[1]*SR)]):.0f} dB'); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))
