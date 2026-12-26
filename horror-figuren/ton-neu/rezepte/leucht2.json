@@ -1,0 +1,107 @@
+{
+"basis": -19.6,
+"schreck": [
+{
+"t": 40.64,
+"k": [
+"glas_zerbricht_1",
+"schlag_tief",
+"schreck",
+"turm_tasse"
+],
+"dB": -5.4,
+"still": 0.9,
+"l": 1.5
+},
+{
+"t": 97.19,
+"k": [
+"schlag_tief",
+"faust_tuer_1",
+"schreck_schlag_1",
+"schrei_verzerrt_2",
+"schreck"
+],
+"dB": -5.1,
+"still": 0.6,
+"l": 1.2
+},
+{
+"t": 107.1,
+"k": [
+"schlag_tief",
+"turm_welle",
+"schreck",
+"geigen_reissen_1",
+"schrei_verzerrt_2"
+],
+"dB": -5,
+"still": 0.5,
+"l": 1.5
+}
+],
+"herz": [
+[
+42.87,
+48.79,
+-20,
+-17,
+110,
+130
+],
+[
+80.48,
+88.4,
+-22,
+-15,
+100,
+150
+],
+[
+98.46,
+104.62,
+-21,
+-19,
+130,
+140
+]
+],
+"lege": [
+[
+146.84,
+"turm_reissen_brennen",
+-17,
+{
+"aus": 0.6
+}
+],
+[
+97.8,
+"faust_tuer_2",
+-9,
+{
+"anschlag": true,
+"d": 0.7
+}
+]
+],
+"flaeche": [
+[
+"mama_feuer",
+145.67,
+150.68,
+-23,
+{}
+],
+[
+"turm_sturm",
+0.3,
+177.8,
+-27,
+{
+"hi": 1800,
+"aus": 0.6
+}
+]
+]
+}
