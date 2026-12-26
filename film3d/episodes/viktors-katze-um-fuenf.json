@@ -261,7 +261,7 @@
    "note": "Viktor hält der Katze (nicht im Bild) eine strenge Rede."
   },
   {
-   "id": "s4",
+   "id": "s4", "text_y": 1350,
    "lines": [
     "l4"
    ],
@@ -385,7 +385,7 @@
    "note": "Ernstes Gespräch am Tisch, gegenüber sitzt (unsichtbar) die Katze. Antwort: Schnurren."
   },
   {
-   "id": "s7",
+   "id": "s7", "text_y": 1420,
    "lines": [
     "l7"
    ],
@@ -1072,7 +1072,7 @@
    "note": "Beide am Tisch, zwischen ihnen das Handy mit dem Schnurren."
   },
   {
-   "id": "s16",
+   "id": "s16", "text_y": 1400,
    "lines": [
     "l17"
    ],
@@ -1091,7 +1091,7 @@
    "note": "EIGENES BILD: Tonspur auf dem Handy, der hohe Ton ist farbig markiert."
   },
   {
-   "id": "s17",
+   "id": "s17", "text_y": 1400,
    "lines": [
     "l18"
    ],
@@ -1186,7 +1186,7 @@
    "note": "EIGENES BILD: Jetzt stehen drei Näpfe da: GRÄFIN, MIMI, TIGER."
   },
   {
-   "id": "s20",
+   "id": "s20", "text_y": 1350,
    "lines": [
     "l20"
    ],
