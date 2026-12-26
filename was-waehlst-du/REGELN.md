@@ -1,0 +1,62 @@
+# Was wählst du? · Regeln des Kanals
+
+Metricool 8679770, TikTok und YouTube. Grusel zum Mitentscheiden, gezeichneter Horror wie bei Horror Stories. Jede Folge stellt den Zuschauer vor eine Wahl.
+
+- Diese Datei geht `horror-figuren/FILMREGELN.md`, `FILMAUFTRAG.md` und `VEROEFFENTLICHEN.md` vor, wo sie sich widersprechen. Alles andere dort gilt weiter.
+- **Kein Termin ohne Alis Ja für genau dieses Video** (26.12.). Fertige Videos meldet der Boss-Chat dem Büro für „Nicht geplant“.
+- Höchstens 3 Videos am Tag, 6 Stunden Abstand, das letzte spätestens um 22 Uhr; nur ein Long darf als viertes dazu.
+- Nichts doppelt mit Horror Stories (8356396) oder früheren Folgen dieses Kanals: vorher in Metricool nachsehen.
+- Für jedes Video ein eigener Unterchat. Vor dem großen Rechnen zeigt er dem Boss-Chat Drehbuch und Vorschaubilder.
+- Schüler sind immer eindeutig erwachsen (18 oder 19).
+- Aus Alis Rückmeldung zu Folge 1 (26.12.): Die Lage beginnt ganz normal und natürlich. Wer sich verwandelt, wurde vorher sichtbar gebissen. Verwandlung Schritt für Schritt. Blut darf laufen, klebt nicht, und bleibt wenig.
+
+## Alis lange Regel vom 26.12.2026, wörtlich
+Auftrag bewegung23 aus der Videozentrale.
+
+WICHTIGE REGEL VON ALI für ALLE Stile und Kanäle (26.12.2026). Gilt für jedes neue Video ab jetzt und geht älteren Anleitungen vor. Bitte in deine eigene Anleitung übernehmen und jedem Unterchat vollständig geben. Diese Fassung ersetzt die kürzere von vorhin.
+
+DAS ZIEL: Alles sieht natürlich und logisch aus, klingt hochwertig, und Ali sieht keine Fehler. Nicht mit mehr Reparaturrunden: Es bleibt bei so vielen wie bisher. Es muss von Anfang an richtig gebaut werden.
+
+A. LOGIK
+1. Alles hat einen Grund, den man sieht. Nichts passiert „aus dem Nichts“. Beispiel von Ali: Niemand sitzt da und wird einfach zum Zombie. Die Klasse hat Unterricht und redet, die Tür geht auf, ein Zombie rennt rein, beißt einen, und DER verwandelt sich dann.
+2. Übertreibung ist als Stilmittel erlaubt, bei Stickman bleibt sie ausdrücklich. Die Logik dahinter muss trotzdem stimmen.
+3. Handlungen ganz zeigen, nicht wegschneiden: Wer aus der Tür rennt, läuft hin, drückt die Klinke, öffnet die Tür und rennt hinaus. Ein Schnitt darf die Kamera wechseln, aber keinen Schritt auslassen, den man vermisst.
+4. Anschlüsse stimmen: gleiche Kleidung, gleicher Gegenstand in derselben Hand, gleiche Uhrzeit, passende Größen. Blicke gehen dorthin, wo das Gegenüber steht.
+
+B. KÖRPER
+5. Jede Figur hat ein Skelett, das zu ihr passt, ob Mensch, Tier oder Monster. Gelenke beugen nur in die richtige Richtung. Gehen, Rennen, Sitzen, Hinlegen und Greifen bewegen den ganzen Körper.
+6. Arme, Hände und Beine liegen in Ruhe natürlich: auf dem Tisch, im Schoß, locker am Körper. Nie grundlos in der Luft.
+7. Nichts geht durch etwas durch: kein Arm und keine Hand durchs eigene Gesicht oder den Körper, niemand durch Möbel, Türen oder andere Figuren. Gilt auch für Zombies und Monster. Füße stehen fest, sie schweben und rutschen nicht.
+8. 100 % flüssig: weich an und aus, kein Ruckeln, Springen oder Gleiten, keine Standbilder, mindestens 30 echte Bilder pro Sekunde. Unnatürliche Bewegungen nur, wenn das Skript sie verlangt.
+
+C. HÄNDE UND GEGENSTÄNDE
+9. Fünf Finger, richtige Seite. Jeder Gegenstand wird wirklich angefasst und richtig benutzt, Finger liegen außen herum: Tasse am Henkel, Schlüssel zwischen Daumen und Zeigefinger, Taschenlampe am Griff mit dem Licht nach vorn, Handy mit dem Bildschirm zum Gesicht. Nichts rutscht in der Hand.
+10. Tränen, Blut, Schweiß, Wasser und Getränke sind flüssig: Sie entstehen, laufen nach unten, werden langsamer, tropfen und hören irgendwann auf. Nie ein aufgeklebter Fleck. Beim Weinen: Augen werden feucht, eine Träne löst sich, läuft über die Wange und fällt herunter, danach ist auch wieder Schluss.
+
+D. GESICHT UND GEFÜHL (ein Mensch, kein Roboter)
+11. Gefühle sieht man in ALLEN Teilen von Gesicht und Körper zugleich:
+   - Angst: Brauen hoch und zusammen, Augen weit, Mund angespannt nach hinten, Schultern hoch, Körper weicht zurück, schneller Atem, Hände zittern.
+   - Wut: Brauen tief und zusammen, Augen schmal, Kiefer fest, Kopf nach vorn, Fäuste, harte Bewegungen.
+   - Freude: Wangen hoch, Fältchen an den Augen, offene Schultern, leichte, federnde Bewegungen.
+   - Trauer: Brauen innen hoch, Lider schwer, Mundwinkel unten, Schultern fallen, langsame Bewegungen, Atem stockt.
+   Ein Gefühl baut sich auf und klingt ab, es springt nicht um.
+12. Augen: Sie sehen etwas an, springen in kleinen Sprüngen weiter, blinzeln unregelmäßig (alle 2 bis 6 Sekunden, bei Angst öfter). Erst die Augen, dann der Kopf, dann der Körper. Nie starr.
+13. Gesicht und Gesten leben immer, auch beim Zuhören. Neutral nur kurz, höchstens etwa 2 Sekunden. Links und rechts nie genau gleich, nie alles im selben Takt.
+14. Mund passt zu jedem Wort: bei M, B, P Lippen zu, bei O und U rund, bei A weit offen, bei F und W Unterlippe an den Zähnen. Zeiten der Laute aus der fertigen Stimme nehmen. In Pausen zu. Nur wer spricht, bewegt den Mund.
+
+E. TEMPO
+15. Alle 3 Sekunden passiert etwas Neues: andere Kamera, Handlung, Reaktion, Gegenstand oder Ort. Passend zur Geschichte, nicht hektisch.
+
+F. SOUNDS (für Ali das Wichtigste für hohe Qualität, vor allem bei Horror)
+16. Alles, was man sieht, hört man auch: Schritte, Türen, Stoff, Tassen, Atem, Stühle. Wer weint, schluchzt oder schnieft hörbar. Wer lacht, lacht hörbar, auch ein leichtes Schmunzeln hat einen kleinen Laut. Jeder Zombie und jedes Monster hat eigene Laute: beim Auftauchen, beim Angreifen und leise dazwischen. Dazu in jeder Szene der Klang des Raums und passende Musik. Genau auf das Bild gelegt, Stimme immer gut verständlich.
+17. Sounds mit ElevenLabs machen, abspeichern und immer wieder verwenden. Musik auch von ElevenLabs, wenn sie gut klingt. Zuerst in der gemeinsamen Sammlung nachsehen: privates Repository alikadhim0209-bot/Claude-AI, Branch claude/bold-cerf-z1u105, Ordner zentrale/sounds (Liste: index.json). Fehlt etwas, einmal in guter Qualität machen, 2 bis 3 Varianten bei häufigen Lauten, und danach mit Namen, Beschreibung und Link deinem Büro melden, damit es in die Sammlung kommt. Kommst du an die Sammlung nicht heran, frag dein Büro nach der Datei. Vorher das Guthaben ansehen: Die Stimmen gehen vor.
+
+18. Die ElevenLabs-Stimme klingt flüssig, nicht abgehackt. Ganze Absätze oder Szenen am Stück aufnehmen, nicht Wort für Wort oder jeden kurzen Satz einzeln. Muss es doch in Teilen sein, den Text davor und danach mitgeben, wo das geht. Satzzeichen so setzen, wie ein Mensch sprechen würde, keine Punkte mitten im Gedanken. Beim Schneiden nie in ein Wort oder einen Atemzug schneiden, Übergänge weich blenden, Pausen natürlich lassen, Tempo und Lautstärke gleich halten. Vor dem Bauen den ganzen Ton prüfen.
+
+SO KLAPPT ES OHNE EXTRA-RUNDEN
+- Vor dem Bauen die Geschichte einmal auf Logik lesen: Warum passiert das? Was war davor? Fehlt ein Schritt?
+- Für jede Einstellung festhalten: Körper, Hände (was halten sie wie), Gesicht und Augen, was ist nach 3 Sekunden neu, welche Sounds.
+- Gegenstände fest mit dem Handknochen verbinden, eigener Griff je Gegenstand. Hände und Füße über Zielpunkte steuern (IK). Gute Griffe, Gänge, Gesichter speichern und wiederverwenden.
+- Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
+
+NICHT ANFASSEN: Fertige und schon geplante Videos bleiben, wie sie sind, außer Ali sagt es. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds.
