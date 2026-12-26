@@ -143,3 +143,13 @@ Gilt für alle Kanäle, für neue Videos. Ali: „Sag das allen Kanälen.“
 - Eine Frage an die Zuschauer steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Ob es eine Endfrage im Film gibt, entscheidet weiter Ali. Das gilt auch für „Wärst du als … geboren“.
 - Grund: Bei einem Horror-Short fiel die Zuschauerbindung am schwarzen Bild mit der Frage von rund 60 auf etwa 20 %.
 - Was online ist oder einen Termin hat, bleibt, wie es ist.
+
+## 13. Leute länger halten (27.12.2026, über die Videozentrale)
+
+Laut Videozentrale von Ali: „Guck warum und verbessere es für alle Videos.“ Die Zahlen und Zeiten darunter hat die Zentrale daraus gemacht, die Gründe sind Vermutungen. Gilt für neue Videos und für alle, die noch nicht online sind, aber nur ändern, wo es wirklich nötig ist.
+
+- Das erste Bild zeigt eine Figur in Handlung. Die Frage steht bis Sekunde 3, der erste Haken bis Sekunde 8. Danach alle 10 bis 15 Sekunden eine Steigerung.
+- Nach der Auflösung höchstens 5 bis 6 Sekunden, keine Zusammenfassung, keine Schlusskarte. Den Loop-Schluss schon im Skript so kurz planen.
+- Kurze Teile: Jeder Teil braucht seinen eigenen Haken, auch Teil 2 und Teil 3 fangen nicht nur mit „und dann“ an.
+- Lange Videos: Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel. Vor jedem Kapitelende eine neue offene Frage, keine stillen Titelkarten.
+- Ani.Verse: Stark war das Schicksal einer bekannten Figur in Du-Form (Sanji Teil 1: im Schnitt 74 s). Schwach war ein Kampf unbekannter Figuren ohne Erzähler (im Schnitt 5 s). Hochformat ganz füllen, bei Kämpfen in 3 Sekunden sagen, wer gegen wen und warum, und immer erzählen lassen.
