@@ -1,0 +1,764 @@
+{
+ "slug": "die-vertauschte-akte",
+ "channel": "psyche",
+ "title": "Vier in Mathe, aber in seiner Akte steht: HOCHBEGABT",
+ "question": "Warum wird ein Schüler besser, wenn seine Lehrerin mehr erwartet?",
+ "description": "Emil hat eine Vier in Mathe. In seiner Akte steht: hochbegabt. Also gibt seine Lehrerin ihn nicht auf. (Erfundene Geschichte, der Pygmalion-Effekt ist echt: Erwartungen von Lehrkräften können Schüler beeinflussen. Wie stark, ist umstritten, im Schnitt eher wenig. Rosenthal und Jacobson, 1968.)",
+ "hashtags": [
+  "#psychologie",
+  "#schule",
+  "#pygmalioneffekt",
+  "#lehrer",
+  "#kurzgeschichte",
+  "#shorts"
+ ],
+ "tags": [
+  "psychologie",
+  "pygmalion effekt",
+  "rosenthal effekt",
+  "erwartungen",
+  "schule",
+  "lehrerin",
+  "mathe",
+  "kurzfilm deutsch",
+  "geschichte mit wendung",
+  "psychologie fakten"
+ ],
+ "first_comment": "Was hätte Ruth mit dem echten Blatt machen sollen? Und welcher Satz einer Lehrkraft ist dir bis heute geblieben? Schreib es gern dazu. Wenn dir die Geschichte gefallen hat, freue ich mich über ein Like und ein Abo.",
+ "cover_text": "HOCHBEGABT mit Vier?",
+ "source_note": "Fiktion mit echtem Effekt; nicht als wahre Begebenheit ausgeben. Rosenthal und Jacobson, Pygmalion in the Classroom, 1968: https://www.gwern.net/doc/statistics/bias/1968-rosenthal-pygmalionintheclassroom.pdf . Größe umstritten und meist klein: Raudenbush 1984 (18 Experimente, Wirkung schrumpft, wenn Lehrer die Kinder schon kennen): https://gwern.net/doc/statistics/bias/1984-raudenbush.pdf ; Jussim und Harber 2005 (typisch etwa r = .1 bis .2): https://www.gwern.net/doc/statistics/bias/publication/2005-jussim.pdf . Per Websuche bestätigt (Suchauszüge, Volltexte nicht gelesen). Dass Ruth länger wartet und schwerer fragt, passt zu den in der Forschung beschriebenen Wegen (mehr und schwererer Stoff, mehr Gelegenheit zu antworten). Emils Notensprung von Vier auf Zwei ist erfunden und kein Studienergebnis.",
+ "music": "warm",
+ "lines": [
+  {
+   "id": "l1",
+   "who": "erzaehler",
+   "text": "[curious] Emil hat eine Vier in Mathe."
+  },
+  {
+   "id": "l2",
+   "who": "erzaehler",
+   "text": "[surprised] In seiner Akte steht: hochbegabt."
+  },
+  {
+   "id": "l3",
+   "who": "ruth",
+   "text": "[surprised] Hochbegabt? Und keiner hat es gemerkt?"
+  },
+  {
+   "id": "l4",
+   "who": "erzaehler",
+   "text": "[warm] Also bekommt Emil von seiner neuen Lehrerin schwerere Aufgaben."
+  },
+  {
+   "id": "l5",
+   "who": "emil",
+   "text": "[sad] Das kann ich nicht."
+  },
+  {
+   "id": "l6",
+   "who": "ruth",
+   "text": "[warm] Doch. Ich habe Zeit."
+  },
+  {
+   "id": "l7",
+   "who": "erzaehler",
+   "text": "[calm] Ruth wartet. Zehn Sekunden. Zwanzig. Sie gibt ihn nicht auf."
+  },
+  {
+   "id": "l8",
+   "who": "emil",
+   "text": "[surprised] Zweiundvierzig? Echt?"
+  },
+  {
+   "id": "l9",
+   "who": "erzaehler",
+   "text": "[warm] Im Winter schreibt Emil eine Drei. Also fragt Ruth noch schwerer."
+  },
+  {
+   "id": "l10",
+   "who": "erzaehler",
+   "text": "[excited] Im Sommer steht da eine Zwei."
+  },
+  {
+   "id": "l11",
+   "who": "erzaehler",
+   "text": "[serious] Am letzten Schultag steht Schulleiter Viktor vor ihr. Blass."
+  },
+  {
+   "id": "l12",
+   "who": "viktor",
+   "text": "[nervous] Ruth, die Akten waren vertauscht. Das Blatt gehörte nie Emil."
+  },
+  {
+   "id": "l13",
+   "who": "erzaehler",
+   "text": "[whispers] Auf Emils echtem Blatt steht: schwach. Bitte nicht überfordern."
+  },
+  {
+   "id": "l14",
+   "who": "erzaehler",
+   "text": "[serious] Emil hat alles gehört."
+  },
+  {
+   "id": "l15",
+   "who": "emil",
+   "text": "[sad] Bin ich jetzt wieder schwach?"
+  },
+  {
+   "id": "l16",
+   "who": "erzaehler",
+   "text": "[calm] Ruth dreht das echte Blatt um. Und schreibt."
+  },
+  {
+   "id": "l17",
+   "who": "ruth",
+   "text": "[warm] Nein. Hier ist deine nächste Aufgabe."
+  },
+  {
+   "id": "l18",
+   "who": "erzaehler",
+   "text": "[curious] Das ist der Pygmalion-Effekt: Was Lehrer erwarten, kann beeinflussen, wie Kinder sich entwickeln."
+  },
+  {
+   "id": "l19",
+   "who": "erzaehler",
+   "text": "Wie stark, ist umstritten, im Schnitt wohl eher wenig."
+  },
+  {
+   "id": "l20",
+   "who": "erzaehler",
+   "text": "[warm] Im Herbst kommt ein neues Kind. Ruth lässt die Akte zu."
+  },
+  {
+   "id": "l21",
+   "who": "ruth",
+   "text": "[warm] Und? Was hast du in Mathe?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "lines": [
+    "l1"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mathe-Arbeit\nEmil",
+      "note": "4"
+     }
+    }
+   },
+   "note": "Heft von Emil, rote Vier im Kreis. Sofort klar: kein guter Schüler.",
+   "sfx": [
+    {
+     "name": "papier",
+     "line": "l1",
+     "word": 0,
+     "prompt": "paper page turned",
+     "secs": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "lines": [
+    "l2"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "GUTACHTEN\n\nhochbegabt"
+     }
+    }
+   },
+   "note": "Blatt in der Akte mit dem Namen Emil: hochbegabt. Widerspruch zur Vier.",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "line": "l2",
+     "word": 0,
+     "prompt": "paper sliding on a desk",
+     "secs": 0.7
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "lines": [
+    "l3"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "geschockt",
+     "look": [
+      0,
+      -0.5,
+      -0.45
+     ],
+     "staerke": 0.6,
+     "beats": [
+      {
+       "line": "l3",
+       "word": 2,
+       "emotion": "besorgt"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth, die Lehrerin, sitzt am Schreibtisch, liest das Blatt vor sich und kann es kaum glauben.",
+   "sfx": []
+  },
+  {
+   "id": "s4",
+   "lines": [
+    "l4"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "verlegen",
+     "look": "ruth"
+    }
+   ],
+   "note": "Überblick: Lehrerin und Schüler sitzen sich am Schreibtisch gegenüber.",
+   "sfx": []
+  },
+  {
+   "id": "s5",
+   "lines": [
+    "l5"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "traurig",
+     "look": "boden",
+     "beats": [
+      {
+       "line": "l5",
+       "word": 2,
+       "look": "ruth"
+      }
+     ]
+    }
+   ],
+   "note": "Emil traut sich nichts zu.",
+   "sfx": []
+  },
+  {
+   "id": "s6",
+   "lines": [
+    "l6"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil"
+    }
+   ],
+   "note": "Ruth bleibt ruhig und freundlich. Sie wartet auf ihn.",
+   "partner": "gast",
+   "sfx": []
+  },
+  {
+   "id": "s7",
+   "lines": [
+    "l7"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "uhr",
+    "variant": "tag",
+    "surface": "wand",
+    "data": {
+     "zeit": "10:20"
+    }
+   },
+   "note": "Wanduhr: Zeit vergeht, niemand drängt.",
+   "sfx": [
+    {
+     "name": "uhr_ticken",
+     "line": "l7",
+     "word": 0,
+     "prompt": "quiet wall clock ticking",
+     "secs": 3.5
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "lines": [
+    "l8"
+   ],
+   "type": "actor",
+   "pause": 0.6,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "emil",
+   "size": "gross",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "besorgt",
+     "look": "ruth",
+     "beats": [
+      {
+       "line": "l8",
+       "word": 1,
+       "emotion": "strahlt"
+      }
+     ]
+    }
+   ],
+   "note": "Emil sagt zögernd die richtige Zahl und merkt: Er kann es.",
+   "partner": "chef",
+   "sfx": []
+  },
+  {
+   "id": "s9",
+   "lines": [
+    "l9"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mathe-Arbeit\nEmil",
+      "note": "3"
+     }
+    }
+   },
+   "note": "Dasselbe Heft, jetzt eine Drei.",
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l9",
+     "word": 2,
+     "prompt": "pen writing on paper",
+     "secs": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "lines": [
+    "l10"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "schulheft",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "schulheft",
+     "data": {
+      "text": "Mathe-Arbeit\nEmil",
+      "note": "2"
+     }
+    }
+   },
+   "note": "Dasselbe Heft, jetzt eine Zwei.",
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l10",
+     "word": 2,
+     "prompt": "pen writing on paper",
+     "secs": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "lines": [
+    "l11"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "halbnah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "aengstlich",
+     "look": "ruth",
+     "staerke": 0.7
+    }
+   ],
+   "note": "Schulleiter Viktor steht vor Ruths Tisch, blass.",
+   "sfx": [
+    {
+     "name": "tuer",
+     "line": "l11",
+     "word": 0,
+     "prompt": "office door opening",
+     "secs": 0.9
+    }
+   ],
+   "partner": "chef"
+  },
+  {
+   "id": "s12",
+   "lines": [
+    "l12"
+   ],
+   "type": "actor",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "viktor",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "viktor",
+     "outfit": "anzug",
+     "mark": "steht",
+     "pose": "steht",
+     "emotion": "besorgt",
+     "look": "ruth"
+    }
+   ],
+   "note": "Viktor gesteht den Fehler.",
+   "partner": "chef",
+   "sfx": []
+  },
+  {
+   "id": "s13",
+   "lines": [
+    "l13"
+   ],
+   "type": "insert",
+   "pause": 0.3,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "EMIL\n\nschwach.\nBitte nicht\nüberfordern."
+     }
+    }
+   },
+   "note": "Emils echtes Blatt: schwach. Bitte nicht überfordern.",
+   "sfx": [
+    {
+     "name": "tiefer_ton",
+     "line": "l13",
+     "word": 0,
+     "prompt": "low subtle suspense tone",
+     "secs": 2.0
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "lines": [
+    "l14",
+    "l15"
+   ],
+   "type": "actor",
+   "pause": 0.5,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "emil",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "neben",
+     "pose": "steht",
+     "emotion": "traurig",
+     "look": "ruth"
+    }
+   ],
+   "note": "Emil steht im Raum und hat alles gehört.",
+   "partner": "chef",
+   "sfx": []
+  },
+  {
+   "id": "s15",
+   "lines": [
+    "l16"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "12 × (9 + 4) = ?"
+     }
+    }
+   },
+   "note": "Rückseite des Blattes: Ruth schreibt mit der Hand eine neue, schwerere Aufgabe darauf.",
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l16",
+     "word": 7,
+     "prompt": "pen writing on paper",
+     "secs": 1.2
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "lines": [
+    "l17"
+   ],
+   "type": "actor",
+   "pause": 0.4,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil",
+     "beats": [
+      {
+       "line": "l17",
+       "word": 1,
+       "emotion": "schmunzelt"
+      }
+     ]
+    }
+   ],
+   "note": "Ruth schaut Emil an, ganz selbstverständlich.",
+   "partner": "neben",
+   "sfx": []
+  },
+  {
+   "id": "s17",
+   "lines": [
+    "l18"
+   ],
+   "type": "totale",
+   "pause": 0.0,
+   "set": "buero",
+   "variant": "buero",
+   "move": "ruhig",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "emil"
+    },
+    {
+     "key": "emil",
+     "outfit": "drinnen",
+     "mark": "gast",
+     "pose": "haende_tisch",
+     "emotion": "schmunzelt",
+     "look": "ruth"
+    }
+   ],
+   "note": "Beide arbeiten wieder am Tisch, wie am Anfang, nur entspannter.",
+   "sfx": []
+  },
+  {
+   "id": "s18",
+   "lines": [
+    "l19"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "papier",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "hochbegabt | schwach"
+     }
+    }
+   },
+   "note": "Beide Blätter nebeneinander: zwei Wörter, dasselbe Kind.",
+   "sfx": []
+  },
+  {
+   "id": "s19",
+   "lines": [
+    "l20"
+   ],
+   "type": "insert",
+   "pause": 0.0,
+   "move": "ruhig",
+   "insert": {
+    "kind": "ordner",
+    "variant": "tag",
+    "surface": "schreibtisch",
+    "data": {},
+    "graphic": {
+     "kind": "zettel",
+     "data": {
+      "text": "Neues Kind"
+     }
+    }
+   },
+   "note": "Geschlossene Akte, Ruths Hand liegt flach darauf. Sie bleibt zu.",
+   "sfx": [
+    {
+     "name": "ordner",
+     "line": "l20",
+     "word": 7,
+     "prompt": "folder placed on desk",
+     "secs": 0.6
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "lines": [
+    "l21"
+   ],
+   "type": "actor",
+   "pause": 0.3,
+   "set": "buero",
+   "variant": "buero",
+   "focus": "ruth",
+   "size": "nah",
+   "angle": "front",
+   "height": "augen",
+   "move": "rein",
+   "actors": [
+    {
+     "key": "ruth",
+     "outfit": "drinnen",
+     "mark": "chef",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "kamera"
+    }
+   ],
+   "note": "Ruth schaut das neue Kind (die Kamera) freundlich an. Die Antwort ist der erste Satz des Films.",
+   "sfx": []
+  }
+ ]
+}
