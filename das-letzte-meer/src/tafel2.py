@@ -23,3 +23,6 @@ if __name__=='__main__':
     if w.startswith('kombi'):
         N=re.findall(r"\(s(\d+),'([^']+)','([^']+)'",open(f'{W}/src/waffen2.py').read()); t=int(w[-1]); N=N[(t-1)*10:t*10]; tafel(f'{W}/out/kombi_{N[0][0]}_bis_{N[-1][0]}.jpg',f'NUNCHAKU + RIESENSCHWERT + SENSE: {N[0][0]} BIS {N[-1][0]}',[(f'{W}/out/s{a}g.jpg',a,b,c) for a,b,c in N])
     if w=='held': N=dict(re.findall(r" v6\((\d+),'([^']+)'",open(f'{W}/src/figuren.py').read())); tafel(f'{W}/out/held_A_bis_D.jpg','DEIN HELD: WELCHER BART?',[(f'{W}/out/f{71+i}g.jpg','ABCD'[i],N[str(71+i)],('Gepflegt und kurz','Dicht und kräftig','Geht bis zum Hals','Haare an den Seiten rasiert')[i]) for i in range(4)])
+    if w.startswith('sonne'):
+        N=re.findall(r"\(x(\d+),'([^']+)','([^']+)'",open(f'{W}/src/waffen3.py').read()); t=int(w[-1]); N=N[(t-1)*10:t*10]; tafel(f'{W}/out/sonne_{N[0][0]}_bis_{N[-1][0]}.jpg',f'SONNENFRESSER: {N[0][0]} BIS {N[-1][0]}',[(f'{W}/out/x{a}g.jpg',a,b,c) for a,b,c in N])
+    if w=='held5': N=dict(re.findall(r" v6\((\d+),'([^']+)'",open(f'{W}/src/figuren.py').read())); tafel(f'{W}/out/held5.jpg','DEIN HELD: WENIGER HAARE, MEHR BART',[(f'{W}/out/f{n}.jpg',b,t,u) for n,b,t,u in(('81g','A','Flach gegelt','Von vorn'),('81g_62','A','Flach gegelt','Von der Seite'),('82g','B','Seiten kurz','Von vorn'),('82g_62','B','Seiten kurz','Von der Seite'))])

@@ -29,7 +29,7 @@ def haar_vom_koerper(hair,body,A,ab=.007):
         for _ in range(2): d[1:-1]=(d[:-2]+d[1:-1]*2+d[2:])/4
         D[s0:e0]=d
     co+=D[:,None]; hair.data.vertices.foreach_set('co',co.ravel()); hair.data.update(); return N
-def bart(S,farben,l=1.0,voll=False):
+def bart(S,farben,l=1.0,voll=False,wange=False):
     f=Frisur(S,5); wo=lambda p: (math.degrees(math.atan2(p.x,-p.y)),math.degrees(math.atan2(p.z,math.hypot(p.x,p.y))))
     def an(x,z): p=S.vorn(x,z); return None if p is None else wo(p-S.C)
     for z,xs,L,W in((.205,(.215,.185),.17,.085),(.150,(.185,.150,.115),.17,.085),(.108,(.150,.112,.074,.036),.19,.085),(.066,(.110,.072,.034),.22,.085),(.030,(.060,.022),.24,.085)):
@@ -47,6 +47,15 @@ def bart(S,farben,l=1.0,voll=False):
             for q in(1,-1):
                 w=an(q*x,z)
                 if w: f.str(*w,Vector((-q*.30,-.12,-1)),L,W,(-q*.25,-.02,-.9),auf=.006,ab=.018,seg=9,jit=.03,flach=.34,zacken=0,tip=2.4,kleb=.7,wurzel=.7)
+    if wange:   # dichter Wangenbart: Reihen vom Mundwinkel bis zur Kotelette, flach anliegend
+        hh=lambda az,z: min(((abs(S.at(az,e)[0].z-z),e) for e in range(-70,40,2) if S.at(az,e)[0] is not None),default=(9,None))[1]
+        for z,azs in((.420,(66,70)),(.385,(60,65,69)),(.350,(55,60,65,69)),(.315,(50,55,60,65)),(.280,(46,51,56,61))):
+            for az in azs:
+                for q in(1,-1): f.str(q*az,hh(q*az,z),Vector((-q*.14,-.25,-1)),.12,.056,(-q*.15,-.08,-.9),auf=.006,ab=.014,seg=9,jit=.04,flach=.30,zacken=0,tip=2.5,kleb=.85,wurzel=.55)
+        for x,z,L,W in((.268,.395,.12,.050),(.250,.352,.12,.054),(.272,.340,.12,.054),(.228,.318,.12,.056),(.252,.305,.12,.056),(.202,.288,.12,.056),(.230,.272,.12,.058),(.174,.262,.12,.056),(.204,.245,.12,.058),(.146,.242,.12,.054),(.176,.222,.12,.056),(.118,.226,.12,.050),(.150,.204,.12,.054),(.098,.212,.11,.046)):
+            for q in(1,-1):
+                w=an(q*x,z)
+                if w: f.str(*w,Vector((-q*.28,-.14,-1)),L,W,(-q*.25,-.03,-.9),auf=.006,ab=.014,seg=9,jit=.05,flach=.30,zacken=0,tip=2.6,kleb=.85,wurzel=.55)
     for q in(1,-1):   # Schnurrbart
         for x,z,L,W in((.012,.205,.150,.050),(.030,.207,.150,.048),(.050,.200,.135,.044)): f.str(*an(q*x,z),Vector((q*.95,-.10,-.35)),L,W,(q*-.05,0,-2.6),auf=.012,ab=.016,seg=10,jit=.02,flach=.5,zacken=0,tip=2.3,wurzel=.7,kleb=.9)
     V,F,A=f.welt(); o=mesh_ob('Bart',V,F); store_rest(o); strichstaerke(o,f.K); at=o.data.attributes.new('haart','FLOAT','POINT'); at.data.foreach_set('value',np.array([a[0] for a in A],np.float32)); o.data.attributes.new('haarton','FLOAT','POINT'); o.data.materials.append(bpy.data.materials['Haar']); return o
@@ -95,7 +104,7 @@ def baue_held(sp,kleidung=True,schal=True,waffe=True):
     sk=sp.get('stoppel_kopf'); kopf,augen,S=baue_kopf({**sp,'haaransatz':sp.get('ansatz',ANSATZ),'kappe':sp.get('kappe',sp['haar'][1])}); an_knochen(kopf,rig); outline(kopf,.0012)
     for o in augen: an_knochen(o,rig)
     ohren(src,rig,S,cols); hair,A=baue_haare(S,sp['stil'],sp['haar'],sp.get('seed',3)); haar_vom_koerper(hair,roh,A); wave_keys(hair,[(t,ph,L,None) for t,ph,L in A],.022); an_knochen(hair,rig); outline(hair,.0015,vg='strich')
-    if sp.get('bart'): b=bart(S,sp['haar'],float(sp['bart']),sp['bart'] is not True); an_knochen(b,rig); outline(b,.0012,vg='strich')
+    if sp.get('bart'): b=bart(S,sp['haar'],float(sp['bart']),sp['bart'] is not True,sp.get('wange',False)); an_knochen(b,rig); outline(b,.0012,vg='strich')
     if sp.get('klappe'):
         for o in klappe(S,sp['klappe']): store_rest(o); an_knochen(o,rig); outline(o,.0012)
     for k,o in C.items():

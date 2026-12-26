@@ -26,6 +26,12 @@ Dritte Runde (Held festgelegt: lila Augen, schwarze Haare nach hinten gegelt, Vo
 - `auswahl3/2_waffen_1_bis_10.jpg`, `auswahl3/3_waffen_11_bis_20.jpg` – 20 Kombi-Waffen (`waffen2.py`, Bilder mit `P=waffen2.py L=s waffen.sh "1 2 3" gross`)
 - `auswahl3/4_held_in_der_welt.jpg` – neuer Held in der Szene (noch mit dem alten Schwert)
 
+Vierte Runde (kurzer Vollbart mit dichten Wangen, weniger Haare; Waffe „Sonnenfresser“: zwei Riesenschwerter, die sich innen als Sichel um eine Sonne schließen, mit Kette):
+
+- `auswahl4/1_held_mit_sonnenfresser.jpg` – Held in der Szene, eine Hälfte in jeder Hand (`t_sonne.py S1 gross`, `waffe_held.py`)
+- `auswahl4/2_held_bart_und_haare.jpg` – A flach gegelt, B Seiten kurz (`figuren.py` Nummer 81 und 82)
+- `auswahl4/3_sonnenfresser_1_bis_10.jpg`, `auswahl4/4_sonnenfresser_11_bis_20.jpg` – 20 Arten (`waffen3.py`, Bilder mit `P=waffen3.py L=x waffen.sh "1 2 3" gross`)
+
 Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
 
 ## Neu bauen

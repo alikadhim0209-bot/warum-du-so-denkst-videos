@@ -246,20 +246,23 @@ def f_halb(f):
     f.ring((180,59),.066,.030)
     for q in(1,-1): f.str(q*70,20,(.25,1,0),1.18,.12,(q*.04,-.03,-1.7),auf=.035,ab=.055,seg=20,jit=.02,tip=3.4,flach=.34); f.str(q*64,21,vv(q*.24,-.16,-.75),1.00,.080,(q*.01,-.02,-1.9),auf=.040,ab=.050,seg=18,jit=.02,ton=1.0,tip=3)
     f.str(12,24,vv(.35,-.8,.5),.62,.055,(.42,-.05,-1.8),auf=.03,ab=.05,seg=15,jit=.02); f.str(-9,24,vv(-.35,-.8,.5),.46,.045,(-.50,-.05,-1.8),auf=.03,ab=.05,seg=14,jit=.02)
-def f_gelt(f,kurz=False):
-    """schwarz, mit Gel nach hinten gekaemmt: spitzer Ansatz, Laengsrillen, Spitzen im Nacken; kurz: Seiten rasiert"""
-    an=lambda az: rand(f,az,2)-1.0*math.exp(-abs(az)/9)+5*math.exp(-((abs(az)-34)/13)**2)
-    for az in np.arange(-66,67,4.4): zug(f,az,an(az),(180-az*.55,-8),.088,hoch=.092*max(.30,cs(az*1.12))+f.r.uniform(-.006,.006),auf=.010,ab=.020,flach=.40,bogen=.24,tip=3.5,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),wurzel=.40)
-    for az in np.arange(-58,59,10.5): zug(f,az+f.r.uniform(-2,2),an(az)+13,(180-az*.55,-12),.105,hoch=.088*max(.34,cs(az*1.1)),auf=.036,ab=.030,flach=.42,bogen=.22,tip=3,seg=20,zacken=0,mitte=(sn(az)*.88,.18,1.05))
-    for az in(-47,-29,-13,6,21,38,52): zug(f,az,an(az)+7,(180-az*.55,-6),.020,hoch=.112*max(.32,cs(az*1.12)),auf=.034,ab=.03,flach=.6,bogen=.24,tip=2.2,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),ton=1.0)
+def f_gelt(f,kurz=False,v=1.0,nk=1.0):
+    """schwarz, mit Gel nach hinten gekaemmt: Laengsrillen, Spitzen im Nacken; kurz: Seiten rasiert; v: Fuelle (Hoehe), nk: Laenge im Nacken"""
+    an=lambda az: rand(f,az,2)-1.0*math.exp(-abs(az)/9)+5*math.exp(-((abs(az)-34)/13)**2); fl=v<.8
+    for az in np.arange(-66,67,4.4): zug(f,az,an(az),(180-az*.55,-8),.088 if not fl else .074,hoch=.092*v*max(.30,cs(az*1.12))+f.r.uniform(-.006,.006)*(.6 if fl else 1),auf=.010,ab=.020,flach=.40,bogen=.24*(1 if not fl else .6),tip=3.5,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),wurzel=.40)
+    for az in np.arange(-58,59,10.5): zug(f,az+f.r.uniform(-2,2),an(az)+13,(180-az*.55,-12),.105 if not fl else .080,hoch=.088*v*max(.34,cs(az*1.1)),auf=.036 if not fl else .017,ab=.030 if not fl else .022,flach=.42,bogen=.22*(1 if not fl else .6),tip=3,seg=20,zacken=0,mitte=(sn(az)*.88,.18,1.05))
+    for az in(-47,-29,-13,6,21,38,52): zug(f,az,an(az)+7,(180-az*.55,-6),.020 if not fl else .015,hoch=.112*v*max(.32,cs(az*1.12)),auf=.034 if not fl else .022,ab=.03 if not fl else .022,flach=.6,bogen=.24*(1 if not fl else .6),tip=2.2,seg=22,zacken=0,mitte=(sn(az)*.92,.05,1.05),ton=1.0)
     if not kurz:
         for q in(1,-1):
             for az in(71,78,86,94,103,113,124,137,152):
-                for k in(2,13,25): zug(f,q*az,rand(f,q*az,k),(q*(158+az*.10),-30+k*.4),.088,hoch=.010,auf=.010+k*.0005,ab=.022,flach=.34,tip=3.5,zacken=0,seg=16)
-    f.reihe(-18,118,242,11,(.30,1,0),.40 if not kurz else .20,.13,(0,.42,-.95),flach=.32,auf=.018,ab=.045,jit=.04,tip=2.2,seg=14)
-    if not kurz: f.reihe(-6,126,234,9,(.35,1,0),.44,.13,(0,.55,-.9),flach=.32,auf=.030,ab=.06,jit=.05,tip=2.2,seg=14)
+                for k in((2,13,25) if not fl else (2,11,20,30,40,51)): zug(f,q*az,rand(f,q*az,k),(q*(158+az*.10),-30+k*.4),.088 if not fl else .070,hoch=.010 if not fl else .004,auf=.010+k*.0005,ab=.022 if not fl else .014,flach=.34 if not fl else .28,tip=3.5,zacken=0,seg=16)
+    f.reihe(-18,118,242,11,(.30,1,0),(.40 if not kurz else .20)*nk,.13 if not fl else .105,(0,.42,-.95) if not fl else (0,.12,-1),flach=.32,auf=.018 if not fl else .012,ab=.045 if not fl else .022,jit=.04,tip=2.2,seg=14)
+    if not kurz and nk>.6: f.reihe(-6,126,234,9,(.35,1,0),.44*nk,.13,(0,.55,-.9),flach=.32,auf=.030,ab=.06,jit=.05,tip=2.2,seg=14)
+def f_geltflach(f): f_gelt(f,False,.13,.42)
+def f_geltflachkurz(f): f_gelt(f,True,.13,.70)
+def f_geltmittel(f): f_gelt(f,False,.38,.55)
 def f_geltkurz(f): f_gelt(f,True)
-STIL=dict(gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
+STIL=dict(geltflach=f_geltflach,geltflachkurz=f_geltflachkurz,geltmittel=f_geltmittel,gelt=f_gelt,geltkurz=f_geltkurz,wild=f_wild,samurai=f_samurai,kurz=f_kurz,maehne=f_maehne,scheitel=f_scheitel,dreads=f_dreads,zurueck=f_zurueck,lang=f_lang,iro=f_iro,jung=f_jung,dreadslang=f_dreadslang,flamme=f_flamme,dutt=f_dutt,zoepfe=f_zoepfe,seite=f_seite,dreadshoch=f_dreadshoch,wiking=f_wiking,locken=f_locken,glatze=f_glatze,halb=f_halb)
 def haar_mat(name,c,st=.35,glanz=0.0):
     """grosse ruhige Flaechen, ein weicher Glanzbogen in fester Hoehe, kein Glitzern"""
     def fn(n):
@@ -273,4 +276,4 @@ def strichstaerke(o,K):
     for k in np.unique(K): g.add(np.where(K==k)[0].tolist(),float(k),'REPLACE')
 def baue_haare(S,stil,farben,seed=3,name='Haare'):
     f=Frisur(S,seed); STIL[stil](f); V,F,A=f.welt(); o=mesh_ob(name,V,F); store_rest(o); strichstaerke(o,f.K); at=o.data.attributes.new('haart','FLOAT','POINT'); at.data.foreach_set('value',np.array([a[0] for a in A],np.float32)); at=o.data.attributes.new('haarton','FLOAT','POINT'); at.data.foreach_set('value',np.array(f.T,np.float32))
-    P=np.array([tuple(v) for v in f.V]); ph=np.array([a[1] for a in A]); zb=.845+.022*np.sin(ph*3); at=o.data.attributes.new('haarglanz','FLOAT','POINT'); at.data.foreach_set('value',(np.clip(1-np.abs(P[:,2]-zb)/.055,0,1)*np.clip(1-np.abs(P[:,1]+.2)/.45,0,1)**.5).astype(np.float32)); o.data.materials.append(haar_mat('Haar',farben,glanz=GLANZ.get(stil,0))); return o,A
+    P=np.array([tuple(v) for v in f.V]); ph=np.array([a[1] for a in A]); zb=.845+.022*np.sin(ph*3); at=o.data.attributes.new('haarglanz','FLOAT','POINT'); at.data.foreach_set('value',(np.clip(1-np.abs(P[:,2]-zb)/.055,0,1)*np.clip(1-np.abs(P[:,1]+.2)/.45,0,1)**.5).astype(np.float32)); o.data.materials.append(haar_mat('Haar',farben,.35 if not stil.startswith('geltf') and stil!='geltmittel' else .10,glanz=GLANZ.get(stil,0))); return o,A
