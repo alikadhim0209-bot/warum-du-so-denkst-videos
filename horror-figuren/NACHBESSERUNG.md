@@ -1,0 +1,32 @@
+# Nachbesserung der sieben Kurzfilme (Stand 26.12.)
+
+Anlass: Der Nutzer hat die Filme angesehen. Kein Austausch im Sendeplan ohne neue Prüfung.
+Läuft: Besichtigung, Er hat meine Schuhe, Das vierte Date, Wenn der Regen verstummt.
+Danach (höchstens vier gleichzeitig): die drei hier.
+
+## Der Schacht hinter deinem Haus (claude/kurz-schacht)
+- 0:05–0:06 Geld greifen: Daumen unter der Hand, Finger eingerollt, Scheine hängen ohne Griff. Soll: Scheine zwischen Daumen und Fingern, linke Hand hält die Kante.
+- 0:13 und 0:47 Hände am Brunnenrand: Kuppen stecken im Stein, Finger kurz. Soll: Hände liegen auf, Kuppen über der Kante.
+- 0:28–0:30 Kuchen: Hände stecken im Teller. Soll: Teller ruht auf den Fingern, Daumen am Rand.
+- 0:38–0:39 Brille: Bügel berührt nur die Spitze des Fingers. Soll: Bügel zwischen Daumen und Zeigefinger.
+- 1:32 Hände graben im Laub: Finger ohne Kuppen, viel dunkler als sonst (gleicher Hautton in allen Einstellungen).
+- Jonas: Haare als Helm. Soll: Strähnen, unregelmäßiger Ansatz. Chef: Haarkranz aus Haaren.
+- 1:15–1:38 Finale: Der Schluss darf gemeiner sein (Kauen, Boden gibt nach, der Himmel wird zum Punkt, dann Biss ins Schwarz).
+
+## Dein Mann teilt seinen Standort (claude/kurz-standort)
+- 0:09, 0:13–0:15 Hand auf dem Handy: Kuppen stecken im Gerät. Linke Hand am Ärmel ohne Gelenk.
+- 0:19–0:21 Auto von hinten: glatter Klotz. Detailreich nach FILMREGELN (web/auto-kombi.js nutzen, anderes Modell).
+- 0:22 Lenkrad: Finger offen, Lenkrad läuft durch. Soll: Faust ums Lenkrad.
+- 0:36 und 1:06 Knoten am Handgelenk: Hand verdreht, Handy steckt darin.
+- 0:55–0:57 Handy seitlich gehalten: Hand dunkel und geknickt, graue Schattenflecken auf der Weste.
+- 0:40, 1:13–1:15 Handy von vorn: nur Kuppen am Rand, Daumen fehlt. Soll: Griff nach Regel.
+- Holger: Grün wirkt wie eine Comicfigur, Augenbrauen wie Zöpfe. Soll: fahl, aufgequollen, wächsern, Wasser läuft aus dem Mund, Lider fehlen, etwas bewegt sich unter der Haut.
+- Schluss: nach „Er kam nicht zu dir“ noch ein Bild, das sitzen bleibt.
+
+## Menge: null (claude/kurz-menge)
+- 0:05 Hand zur Weste: Finger geknickt. 0:23–0:26 Hand am Kopfhörer: greift in die Luft statt an die Muschel.
+- 0:30–0:32 Taschenlampe: Finger liegen nicht um den Griff.
+- 0:45 Uhr: Hand hat nur vier stumpfe Finger ohne Nägel.
+- 1:00–1:04 Wagen: Hände enden vor der Stange. Soll: Fäuste um die Stange, Daumen unten.
+- 0:33 Ratte: Fell und Beine echter, Schwanz sichtbar.
+- Wesen: Zähne wie Spielsteine, Augen wie aufgeklebt. Soll: Zähne im Zahnfleisch, Augen tief in der Naht, Haut aus gespanntem Karton und Weste.
