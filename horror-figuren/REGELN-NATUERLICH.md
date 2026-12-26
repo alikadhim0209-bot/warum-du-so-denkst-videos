@@ -52,3 +52,11 @@
 
 ## Fragen an den Nutzer
 Immer sagen: worum es geht (Kanal und Video), was genau zu entscheiden ist, was passiert, wenn nichts entschieden wird, und zwei bis vier kurze Antworten zum Auswählen, die für sich verständlich sind.
+
+## Klang und Meldung (Nutzer über die Videozentrale, 26.12. abends: klang20, nurlabs20, ungeplant20)
+- **Umgebung hört man leicht im Hintergrund, sobald sie im Bild ist:** Regen, Sturm, Wind, Luft, Autos mit Motor und Reifen, Züge mit den Rädern auf den Schienen. Was näher kommt, wird lauter, was wegfährt, leiser, drinnen klingt es gedämpft.
+- **Herzrasen ist sehr wichtig:** Hat jemand Angst, schlägt das Herz laut und deutlich im Vordergrund, wird mit der Angst schneller und danach ruhiger. Andere Geräusche dabei leiser. Action ohne Angst braucht das nicht.
+- **NUR ELEVENLABS:** „Ab jetzt alle Geräusche, alle Soundtracks und alles nur mit 11 Labs. Kein anderer darf benutzt werden.“ „Und alle müssen abgespeichert werden.“ Nichts von Mixkit, Pixabay, YouTube, vidIQ, keine selbst berechneten Töne, keine fremde Musik (auch die alten Musikdateien in `klaenge-nutzer/` in neuen Filmen nicht mehr). Klangteppiche aus ElevenLabs-Geräuschen; geht das nicht gut genug, lieber nur Raumklang und Geräusche.
+- Zuerst suchen in `klaenge/` und in der gemeinsamen Sammlung (Repository Claude-AI, Branch `claude/bold-cerf-z1u105`, `zentrale/sounds`, Liste `index.json`; dort auch `mensch-herzrasen_angst`, `mensch-herzschlag_laut`, `raum-sturm`, `raum-regen_draussen`). Neues speichern und melden, wo es liegt.
+- **Fertig heißt gemeldet:** Fertiges und geprüftes Video sofort dem zentralen Horror-Chat melden (Titel, Short oder Long, fester Link mit Commit), er gibt es an die Zentrale für „Ungeplant“. Dem Nutzer erst danach „fertig“ sagen. Kein Termin ohne sein Ja.
+- Ton fertiger Filme nachbessern, ohne Bild und Stimme anzufassen: `film/nachmisch.py`, Rezepte in `ton-neu/rezepte/`.

@@ -111,3 +111,14 @@ Bücher, Stimmen, Besetzung und Gerüste sind fertig (`buecher/STIMMEN.md`). Sta
 
 ## Raunächte-Film (Auftrag aus der Videozentrale, horrorreel1, 26.12.)
 🔧 `raunacht` („Mach kein Licht an“), Chat session_01SHYkbeWv9b5dGjxrknpEv9, rund 1:35, Teil 2 im Buch mitgedacht, Zweig claude/kurz-raunacht. Passt am besten in die letzte Raunacht: Vorschlag **Mi 6.1. 10 Uhr** (Platz ist frei). Erst zeigen, einplanen nur nach Ja.
+
+## Auftrag „Ton der geplanten Filme“ (horrortest1, 26.12. abends)
+Alle geplanten Filme bis 6.1. bekommen neuen Ton (Schreck lauter, Stille davor, Herzrasen, fehlende Geräusche), nach Termin. Bild und Stimme bleiben. Tausch in Metricool: von der Sicherheitsprüfung gesperrt, Frage an den Nutzer läuft; nichts umgehen. Mama-Ton macht der Mama-Chat mit.
+| Film | neuer Ton | getauscht |
+|---|---|---|
+| Spiel mit | ✅ 7b7d1d09fa39f85d271b8a0e03534708124f377e `ton-neu/spielmit.mp4` | wartet auf Ja |
+
+## Neue Reihe SCP (horrorscp1, 26.12. abends), nach Ton-Auftrag und Mama-Film
+Ein Film zuerst: 1. SCP-096 (Der Scheue) – 2. eigenes Sirenen-Wesen (Nutzer sagte „Siren Head“; gehört Trevor Henderson, daher eigener Kopf und Name, Name „Siren Head“ nirgends) – 3. SCP-173 (eigenes Aussehen, nicht die Statue vom Foto) – 4. SCP-049 – 5. SCP-106 – 6. SCP-939, SCP-087. Je eigener Short.
+- Regeln, Verhalten, Nummer müssen stimmen (vorher auf der Seite der SCP Foundation lesen), Geschichte ist neu und von uns, keinen Text abschreiben, keine fremden Bilder/Modelle/Töne.
+- In JEDE Beschreibung: Name und Nummer, Autor, Link zur Originalseite, „SCP Foundation, CC BY-SA 3.0“ und dass dieses Video unter derselben Lizenz steht. Autor und Lizenz nachsehen, nicht raten.
