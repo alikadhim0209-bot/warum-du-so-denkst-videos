@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fügt die gerenderten Stücke bildgenau zu den drei Teilen und zum langen Film zusammen.
-Aufruf (aus anime_tusche_plus/code):  python3 ../../anime-aceleben01/werkzeug/fuege_zusammen.py 1|2|3|lang <ziel.mp4> [ton.wav]
+Aufruf (aus anime_tusche_plus/code):  python3 ../../anime-aceleben01/werkzeug/fuege_zusammen.py 1|2|3|lang <ziel.mp4> [ton.wav] [schild-ordner]
+schild-ordner: Bildfolgen aus baue_teil_schild.mjs („Teil 1/3“ in den ersten 3 Sekunden, nur für 1|2|3).
 Jedes Stück: (Datei, erstes Filmbild der Datei, benutzt von, benutzt bis einschließlich) – alles in Filmbildern."""
 import subprocess, sys
 V = 'ausgabe/aceleben01/v1/'
@@ -41,8 +42,13 @@ cmd, fk = ['ffmpeg', '-v', 'error', '-n'], ''
 for i, (f, e, x, y) in enumerate(L):
     cmd += ['-i', V + f + '.mp4']
     fk += f'[{i}:v]trim=start_frame={x - e}:end_frame={y - e + 1},setpts=PTS-STARTPTS[v{i}];'
-fk += ''.join(f'[v{i}]' for i in range(len(L))) + f'concat=n={len(L)}:v=1:a=0[v]'
+schild = sys.argv[4] if len(sys.argv) > 4 and wahl in '123' else None
+fk += ''.join(f'[v{i}]' for i in range(len(L))) + f'concat=n={len(L)}:v=1:a=0[r]'
+# Bild 4420 liegt 1,7 ms vor Satz 45: ohne den Übergang ist da noch keine Szene geladen (leeres Papier). Teil 2 zeigt dafür Bild 4421.
+fk += ';[r]select=gte(n\\,1),tpad=start=1:start_mode=clone,setpts=N/30/TB[r2]' if wahl == '2' else ';[r]null[r2]'
 if ton: cmd += ['-i', ton]
+if schild: cmd += ['-framerate', '30', '-i', f'{schild}/t{wahl}/%03d.png']; fk += f';[r2][{len(L) + bool(ton)}:v]overlay=eof_action=pass[v]'
+else: fk += ';[r2]null[v]'
 cmd += ['-filter_complex', fk, '-map', '[v]']
 if ton: cmd += ['-map', f'{len(L)}:a', '-af', 'alimiter=limit=0.84:level=false', '-c:a', 'aac', '-b:a', '256k', '-ar', '48000']
 cmd += ['-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-maxrate', '12M', '-bufsize', '24M', '-r', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', ziel]

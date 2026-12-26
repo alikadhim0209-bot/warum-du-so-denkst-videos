@@ -86,4 +86,5 @@ Ali: „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Das 
 
 - Fertige Videos nicht mit Termin einplanen, nur als „Nicht geplant“ melden oder als Entwurf in Metricool ablegen. Einen Termin bekommen sie erst nach Alis Erlaubnis. Was schon einen Termin hat, nicht anfassen.
 - Höchstens 3 Videos am Tag je Kanal; nur ein ganzes langes Video darf als viertes dazu.
-- **Teile bei One Piece klären:** Ali sagte am 26.12.2026 auch: „One Piece ist eine Ausnahme, der soll nicht Long Videos zu Short Videos machen.“ Am 25.12.2026 hatte er für Ace drei Teile bestellt (Abschnitt 3). Vor dem Schneiden eines neuen One-Piece-Films nachfragen, was gilt.
+- **Teile bleiben bei Ani.Verse:** langer Film plus Teile von höchstens 3 Minuten, mit „Teil 1/3“ im Bild und im Titel. Alis Ausnahme „One Piece … soll nicht Long Videos zu Short Videos machen“ (26.12.2026) meint laut Videozentrale den Kanal One Piece, nicht Ani.Verse.
+- **Erstes und letztes Bild jedes Teils einzeln ansehen:** Ein Teil kann ein Bild vor seinem ersten Satz anfangen, dann ist das erste Bild leeres Papier (hell, die Schwarzbild-Prüfung merkt das nicht). Das erste Bild ist oft auch das Vorschaubild.
