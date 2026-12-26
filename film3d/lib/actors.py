@@ -39,7 +39,7 @@ DETAIL = dict(mid=dict(dens=.6, res=2048, subdiv=2, cloth_fuzz=0.), close=dict(d
 def _looks(): import shot; return shot.LOOK                       # single source for lena / karim / ruth
 CAST = {k: dict(build=cast.CAST[k], look=_looks()[k], outfits=dict(strasse=cast.OUTFITS[k]), default='strasse') for k in ('lena', 'karim', 'ruth')}
 def _merge():
-    for m in ('people_a', 'people_b'):
+    for m in ('people_a', 'people_b', 'people_schal'):
         if not os.path.exists(os.path.join(ROOT, 'lib', m+'.py')): continue
         try: M = importlib.import_module(m)
         except Exception as e: print(f'actors: {m}.py could not be loaded: {e!r}', flush=True); continue
