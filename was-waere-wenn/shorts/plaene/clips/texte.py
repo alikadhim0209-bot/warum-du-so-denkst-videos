@@ -25,10 +25,9 @@ T=[
 ("Elf Seile sind stramm. Eins fehlt","Und dann sagt jemand das verbotene Wort."),
 ("14 Nachbarn und ein Geheimnis","Die ganze Straße weiß es. Nur du nicht."),
 ("Warum fragen dich alle jeden Morgen „Zwei mal drei“?","Alle sind ganz schlecht in Mathe. Komisch eigentlich."),
-("Klassenfahrt mit 13 Aufpassern","Eine Gurke, ein Dachs und viel zu viele Zufälle."),
+("13 Aufpasser und ein sehr großer Dachs","Im Schnee ist eine Spur mit fünf Zehen. Papa hat eine Erklärung."),
 ("Du wachst mitten auf der Straße auf","Und alle sind schon da. Seit zehn Jahren."),
-("Heute Nacht ist seine Lampe aus","Einer fehlt. Und diesmal musst du losgehen."),
-("Ein Glöckchen weckt die ganze Straße","Du bist wach. Glaubt nur keiner. Bis jemand fragt: Zwei mal drei?"),
+("Ein Glöckchen weckt die ganze Straße","Heute Nacht ist seine Lampe aus. Und diesmal musst du losgehen."),
 ("Zehn Jahre lang, jede Nacht","Wer auf dich aufgepasst hat, und warum es nie jemand gesagt hat."),
 ]
 assert len(T)==len(C)
@@ -36,7 +35,7 @@ def liste():
     k={};L=[];d=datetime.datetime(2027,1,27,10)
     for i,(c,t) in enumerate(zip(C,T)):
         k[c[0]]=k.get(c[0],0)+1; n=k[c[0]]
-        L.append(dict(f=c[0],n=n,von=N[c[0]],titel=f"{t[0]} ({n}/{N[c[0]]})",text=f"{t[1]}\n\nTeil {n} von {N[c[0]]} aus „{FT[c[0]]}“\n\n{HT[c[0]]}",band=c[2]+' '+c[3],laenge=sum(b-a for a,b in c[1]),termin=d+datetime.timedelta(hours=[0,6,12][i%3],days=i//3)))
+        L.append(dict(f=c[0],n=n,von=N[c[0]],titel=f"Teil {n}: {t[0]}",text=f"{t[1]}\n\nTeil {n} von {N[c[0]]} aus „{FT[c[0]]}“\n\n{HT[c[0]]}",band=c[2]+' '+c[3],laenge=sum(b-a for a,b in c[1]),termin=d+datetime.timedelta(hours=[0,6,12][i%3],days=i//3)))
     return L
 if __name__=='__main__':
     for q in liste(): print(q['termin'].strftime('%a %d.%m. %H:%M'),q['f'],q['n'],len(q['titel']),q['titel'])
