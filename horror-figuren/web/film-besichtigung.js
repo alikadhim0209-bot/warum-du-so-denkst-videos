@@ -25,7 +25,7 @@ const wegD1 = { t0: T0 - .35, t1: T1 + .4, von: [.24, 7.05], nach: [.05, 4.55], 
 const DW = D('WAND'), DS = D('SCHLOSS'), DN = D('NISCHE'), DE = D('ENDE');
 const wegW = { t0: DW - .15, t1: DW + 1.6, von: [-.12, .92], nach: [-.86, .70], start: 285, blick: 278 };
 const wegN = { t0: DN - .1, t1: DN + 1.5, von: [-.30, .30], nach: [-1.10, -.02], start: 235, blick: 236 };
-const stehD = ortK([[0, [.42, 1.30, 215]], [B('GANG', -.2), [.42, 1.30, 250], .8], [D('MANN', -.2), [.42, 1.28, 184], .8], [D('D3', .5), [.42, 1.28, 236], .9], [D('V4', .1), [.42, 1.28, 250], .7], [D('D4', -.6), [.42, 1.28, 252], .7], [D('HEFTIG', -.1), [.42, 1.28, 196], .7], [D('D6', -.55), [.42, 1.28, 244], .7], [D('D7', .5), [.42, 1.28, 222], .8], [D('V7', -.4), [.42, 1.28, 246], .8], [D('NAH', -.3), [.42, 1.28, 200], .8], [D('D9', -.6), [.42, 1.28, 246], .8]]);
+const stehD = ortK([[0, [.42, 1.30, 215]], [B('GANG', -.2), [.42, 1.30, 250], .8], [D('MANN', -.2), [.42, 1.28, 184], .8], [D('D3', .5), [.42, 1.28, 236], .9], [D('V4', .1), [.42, 1.28, 250], .7], [D('D4', -.6), [.42, 1.28, 252], .7], [D('HEFTIG', -.1), [.42, 1.28, 196], .7], [D('D6', -.62), [.42, 1.28, 244], 1.15], [D('D7', .5), [.42, 1.28, 222], .8], [D('V7', -.4), [.42, 1.28, 246], .8], [D('NAH', -.3), [.42, 1.28, 200], .8], [D('D9', -.6), [.42, 1.28, 246], .8]]);
 const stehV = ortK([[0, [.10, 4.72, 0]], [B('V1', .1), [.10, 4.72, 40], .8]]);
 const zimV = ortK([[0, [-.98, .78, 70]], [D('V4', -.1), [-.98, .78, 48], .9], [D('SCHEIBE'), [-.98, .78, 70], .9]]);
 const amTuer = [-.28, 5.45, 6];
@@ -79,12 +79,15 @@ spurWeg([[-.1, 5.7], [-.35, 3.8], [-1.2, 1.9], [-1.5, .9]], 'flach', .8); spurWe
 const auftritt = (weg, q, art, bis = 1e9) => { for (const [z, sd] of tritte(weg, q)) { if (z > bis) continue; q.koerper(z + .02, { weg }); const f = q.k[sd + 'Foot'].getWorldPosition(new V3()), li = sd === 'Left' ? 1 : 0, yw = q.f.obj.rotation.y / Gr + (li ? 6 : -6); SP.push([z, f.x + sin(yw * Gr) * .055, f.z + cos(yw * Gr) * .055, yw, li, art, 1]); TRITT.push([z, q === d ? 'd' : 'v']); } }; const TRITT = [];
 auftritt(wegD1, d, 'turn', T1); auftritt(wegD2, d, 'turn'); auftritt(wegV2, w, 'flach'); auftritt(wegW, d, 'turn'); auftritt(wegN, d, 'turn'); SP.push([D('D0', -.4), .55, 1.25, 215, 1, 'turn', 1], [D('MANN'), .30, 1.36, 190, 0, 'turn', 1]); SP.sort((a, b) => a[0] - b[0]); window.tritte = TRITT;
 const boden = (t) => { const L = SP.filter((q) => q[0] <= t), k = String(L.length); wo_.bz.mal(L.map((q) => q.slice(1)), k); wo_.bf.mal(L.map((q) => q.slice(1)), k); };
+// Daniel skeptisch und wach: in diesen Einstellungen Lider hoch, der Lidschlag selbst schliesst weiter ganz
+const WACH = [[D('D0', -.3), D('V2', -.05)], [D('D4', -.2), D('HEFTIG', -.05)], [D('D5', -.2), D('V6', -.12)]]; { const alt = fD.mimik.bind(fD); fD.mimik = (m) => { if (WACH.some(([a, b]) => cam.t >= a && cam.t < b)) for (const x of ['_l', '_r']) { const l = m['lid' + x] || 0; m['lid' + x] = l < .55 ? l * .12 : .066 + (l - .55) / .45 * .934; m['kneif' + x] = (m['kneif' + x] || 0) * .3; } return alt(m); }; }
 const gesichter = (t) => { d.gesicht(t); w.gesicht(t); S[welcher(t)].gesicht(t); };
 
 // ------------------------------------------------------------ Kamera
 function cam(p, z, fov = 40, wackel = 1) { const t = cam.t, j = (s) => ns(t * .55, s) * .006 * wackel; const z0 = v(z); kam.fov = fov; kam.position.set(p[0] + j(1), p[1] + j(2), p[2] + j(3)); kam.up.set(0, 1, 0); kam.lookAt(z0.x + j(4), z0.y + j(5), z0.z); kam.updateProjectionMatrix(); kam.updateMatrixWorld(true); cam.z = z0; }
 // Nahaufnahme: grad = Richtung vom Kopf zur Kamera (0 = +z, 90 = +x), a Abstand, hoch ueber den Augen, tief = Bildmitte unter den Augen, x = seitlicher Versatz
 const nah = (kopf, grad, a, hoch, tief, fov = 36, x = 0, wk = 1) => { const r = grad * Gr; cam([kopf.x + sin(r) * a + x * cos(r), kopf.y + hoch, kopf.z + cos(r) * a - x * sin(r)], [kopf.x + x * cos(r), kopf.y - tief, kopf.z - x * sin(r)], fov, wk); };
+const mitD = (X) => X.d.clone().lerp(d.kopfW, .85); // Kamera geht bei der Drehung mit, der Kopf bleibt im Bild
 const SCH = [], A = (a, fn, o = {}) => { fn.o = { ort: 'wohnung', wer: 'dvs', ...o }; SCH.push([a, fn]); };
 A(0, (t, u) => cam(V([-.52, 1.60, 8.55], [-.42, 1.60, 7.95], weich(u)), V([.02, 1.38, 5.6], [.06, 1.42, 4.8], u), 40), { wer: 'dv', lx: -.3, weit: 1 });
 A(D('V0', -.12), (t, u, X) => nah(X.w, -8, mix(1.05, .96, u), .0, .10, 38), { wer: 'v', lx: -.55 });
@@ -105,8 +108,8 @@ A(D('V5', -.12), (t, u, X) => nah(X.w, 66, mix(.86, .74, weich(u)), .0, .05, 38)
 A(D('SCHEIBE', -.02), (t, u) => cam(V([-.46, 1.62, .56], [-.38, 1.62, .30], weich(u)), V([.40, 1.44, -2], [.40, 1.48, -2], u), 56, .6), { wer: 's', scheibe: 1 });
 A(D('D4', -.12), (t, u, X) => nah(X.d, 246, mix(.98, .92, u), .0, .09, 38), { wer: 'd' });
 A(D('HEFTIG', -.05), (t, u, X) => nah(X.s, -4, mix(1.02, .78, weich(u)), .0, mix(.08, .04, u), 36), { wer: 's' });
-A(D('D5', -.12), (t, u, X) => nah(X.d, 196, mix(.92, .88, u), .0, .08, 38), { wer: 'd' });
-A(D('D6', -.12), (t, u, X) => nah(X.d, 226, mix(1.02, .96, u), .01, .11, 38), { wer: 'd' });
+A(D('D5', -.12), (t, u, X) => nah(mitD(X), 196, mix(.92, .88, u), .0, .08, 38), { wer: 'd' });
+A(D('D6', -.12), (t, u, X) => nah(mitD(X), 226, mix(1.02, .96, u), .01, .11, 38), { wer: 'd' });
 A(D('V6', -.12), (t, u, X) => nah(X.w, 70, mix(.96, .88, u), .0, .08, 38), { wer: 'v' });
 A(D('D7', -.12), (t, u, X) => nah(X.d, 250, mix(1.10, 1.04, u), .0, .12, 40), { wer: 'd' });
 A(w0('D7', 4, -.12), (t, u) => cam(V([1.0, 1.74, 3.02], [.97, 1.74, 2.90], u), [.42, 1.36, .2], 48), { wer: 'dvs', weit: 1 });
@@ -121,7 +124,7 @@ A(DW, (t, u) => cam(V([.72, 1.72, 1.42], [.40, 1.68, 1.18], weich(u)), V([-1.9, 
 A(DW + 2.55, (t, u) => cam(V([-.98, 1.62, 1.05], [-1.62, 1.84, .92], weich(u)), V([-2.36, 1.50, .52], [-2.28, 1.86, .565], weich(u)), 42, .7), { wer: '', wand: 1 });
 A(DS, (t, u) => cam(V([.16, 1.17, 5.50], [.12, 1.14, 5.54], u), [-.42, .955, 5.93], 36, .5), { wer: 'v', schloss: 1 });
 A(D('D10', -.15), (t, u, X) => nah(X.d, 8, mix(1.02, .90, u), .0, .09, 38), { wer: 'd' });
-A(D('V13', -.15), (t, u, X) => { const k = weich(u), kw = w.kopfW; nah(X.w.clone().lerp(kw, .75 * k), 178, mix(1.55, .62, k), .0, mix(.20, .03, k), 38); }, { wer: 'v' });
+A(D('V13', -.15), (t, u, X) => { const k = weich(u), kw = w.kopfW; nah(X.w.clone().lerp(kw, .75 * k), 178, mix(1.55, .62, k), .0, mix(.20, .03, k), 38); }, { wer: 'v', tuer: 1 });
 A(DN, (t, u) => cam(V([.10, 1.60, -1.62], [-.12, 1.58, -1.55], weich(u)), V([-1.9, 1.20, -.46], [-2.3, 1.14, -.78], weich(u * 1.3)), 50), { wer: 'd', wand: 1 });
 A(DN + 2.35, (t, u) => cam(V([-1.02, 1.42, -.62], [-1.12, 1.34, -.70], u), V([-2.6, 1.42, -.80], [-2.6, 1.02, -.80], weich(u)), 50), { wer: '', wand: 1 });
 A(DE, (t, u, X) => cam(V([-2.32, 1.66, -1.02], [-2.26, 1.70, -1.04], weich(u)), V([-1.1, 1.70, -.74], [-1.1, 1.83, -.70], weich(u * 1.6)), 50, 1 + 3 * zw(t, DE + 1.1, DE + 1.3)), { wer: 'ds', ende: 1 });
@@ -134,6 +137,7 @@ const LOOK = { kontrast: 1.06, vig: .60, linie: 2.5, korn: .024 };
 function licht(t, o) { const l = wo_.l, k = flack(t), r = v(1, 0, 0).applyQuaternion(kam.quaternion), z = cam.z; l.birne.intensity = 13 * k; l.fuell.intensity = 3.0 * k; wo_.birneM.color.copy(wo_.birneM.userData.f0).multiplyScalar(mix(.12, 1, k)); wo_.halo.material.opacity = .5 * k; wo_.hemi.intensity = mix(.16, .55, k); l.flur.intensity = 4.0; l.haus.intensity = 5; l.mond.intensity = 5;
   const f = l.fuehr, s = o.lx ?? .75; f.position.copy(kam.position).addScaledVector(r, s).add(v(0, .55, 0)); f.target.position.copy(z); f.angle = .55; f.intensity = (o.boden ? 1.6 : o.weit ? 3.2 : o.wand ? 3 : o.schloss ? 3.2 : o.scheibe ? 3 : 2.7) * mix(.35, 1, k); f.target.updateMatrixWorld();
   if (o.wand) { f.position.set(-1.95, 2.35, t < DS ? 2.05 : -2.0 + .9); f.target.position.set(-2.4, 1.1, t < DS ? .4 : -.8); f.angle = .75; f.intensity = 6; if (t > DN) f.position.set(-1.1, 2.3, -.2); f.target.updateMatrixWorld(); } if (o.ende) { f.position.set(-2.25, 1.25, -1.25); f.target.position.set(-.9, 1.66, -.70); f.angle = .8; f.intensity = 4.5 * mix(.5, 1, k); f.target.updateMatrixWorld(); }
+  f.color.set(o.tuer ? '#ffe2c0' : '#fff6ec'); if (o.tuer) { l.flur.intensity = .5; l.haus.intensity = 2; f.intensity = 4.4; }
   ma.sF.uniforms.uL.value = o.scheibe ? .85 : .6; }
 
 // ------------------------------------------------------------ Bild zeichnen
