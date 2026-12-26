@@ -75,7 +75,7 @@ for i, d in enumerate((.06, .37, .69, .98)): G(f'FLACKER+{d}', 'Bildschirm flack
 G('GRIFF+.12', 'Hand in die Tasche', stoff(1.1), .11, .1, bild=False); G('E5-.15', 'Zettel kommt heraus', K('papier', .15, .95, aus=.2), .10, .1, bild=False)
 G('T9-.22', 'Funktaste', K('funk_1', .6, .9), .10, .1); G('T9e+.18', 'Funktaste los', K('funk_3', .72, 1.0), .08, .1)
 G('FUNKSTILL+.85', 'Knacken im Schrank', K('diele_knarrt', .86, 1.25, tempo=.9), .30, -.2); G('FUNKSTILL+1.12', 'Stuhl dreht sich', K('stuhl_2', .5, .95, 80, 1800, aus=.15), .045, 0, bild=False)
-G('E11-.04', 'Klinke', K('klinke_1', 0, .4), .15, -.25, 'wr'); G('E11+.02', 'Tuer geht auf', K('tuer_knarrt', 0, 1.0, tempo=1.25, aus=.3), .05, -.25, 'wr', bild=False); G('E11+2.45', 'Tuer faellt zu', K('tuer_zu', .3, .95), .09, -.3, bild=False)
+G('E11-.04', 'Klinke', K('klinke_1', .075, .4), .15, -.25, 'wr'); G('E11+.02', 'Tuer geht auf', K('tuer_knarrt', 0, 1.0, tempo=1.25, aus=.3), .05, -.25, 'wr', bild=False); G('E11+2.45', 'Tuer faellt zu', K('tuer_zu', .3, .95), .09, -.3, bild=False)
 for i in range(5):   # leerer Buegel schaukelt: Holz an Metallstange, an jedem Umkehrpunkt
     s = (np.pi/2 + np.pi*np.ceil(((D('E12') - D('E11') - 1)*4.3 - np.pi/2)/np.pi) + i*np.pi*1)/4.3 + D('E11') + 1; G(s, 'Buegel schaukelt', K('turm_eisen_knarrt', 1.0 + .12*(i % 3), 1.0 + .12*(i % 3) + .22, 500, 5200, aus=.1, tempo=1.75), .075*.9**i, .2*(-1)**i, 'wr', bild=False)
 for k in ('T11', 'T12', 'T14', 'T16', 'T17', 'T20'): G(k + '-.16', 'Funktaste', K('funk_1', .6, .9), .055, .1, bild=False)
