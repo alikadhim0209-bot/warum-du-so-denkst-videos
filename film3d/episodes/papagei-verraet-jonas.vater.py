@@ -15,5 +15,5 @@ def rahmen(w=720, spp=40, out=None):
     P = np.stack([a+(c-a)*q+n*k+np.array((0, -.0006*math.sin(q*9), 0)) for q in t for k in u]).reshape(40, 5, 3); b.grid(P, m, None, True)
     for e, q in ((a, -d), (c, d)): b.grid(np.stack([e+n*k+np.array((0, y, 0))+q*.0008 for y in (0, .006, .0125, .0215) for k in u]).reshape(4, 5, 3), m, None, True)
     r = b.obj('band', p._col()); r.matrix_world = o.matrix_world @ __import__('mathutils').Matrix.Translation(Vector(o['mitte']))
-    p.lay(p.make('pflanze'), -.19, .20, flat=False); S.exp += .6; S.cam((0, .02, .118), .235, 9, 0., 85, .16); out = out or f'{R}/inserts/{SL}/s5.jpg'; os.makedirs(os.path.dirname(out), exist_ok=True); t = out+'.png'; I._render(t, w, w*16//9, spp, S.exp); cv2.imwrite(out, cv2.imread(t), [1, 93]); os.remove(t); print('OK rahmen')
+    p.lay(p.make('pflanze'), -.19, .20, flat=False); S.exp += 2.3; S.cam((0, .02, .118), .235, 9, 0., 85, .16); out = out or f'{R}/inserts/{SL}/s5.jpg'; os.makedirs(os.path.dirname(out), exist_ok=True); t = out+'.png'; I._render(t, w, w*16//9, spp, S.exp); cv2.imwrite(out, cv2.imread(t), [1, 93]); os.remove(t); print('OK rahmen')
 if __name__ == '__main__': O = dict(a.split('=') for a in sys.argv[2:]); foto() if sys.argv[1] == 'foto' else rahmen(int(O.get('w', 720)), int(O.get('spp', 40)), O.get('out'))
