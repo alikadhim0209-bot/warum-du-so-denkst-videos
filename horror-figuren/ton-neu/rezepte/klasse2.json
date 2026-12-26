@@ -1,0 +1,83 @@
+{
+"basis": -17.6,
+"schreck": [
+{
+"t": 23.16,
+"k": [
+"schlag_tief",
+"schreck_schlag_1",
+"schreck",
+"schrei_verzerrt_2"
+],
+"dB": -5.8,
+"still": 0.9,
+"l": 1.3
+}
+],
+"herz": [
+[
+24.24,
+26.48,
+-19,
+-23,
+120,
+95
+],
+[
+172.46,
+177.0,
+-22,
+-17,
+85,
+120
+]
+],
+"lege": [
+[
+118.38,
+"faust_tuer_1",
+-9,
+{
+"anschlag": true,
+"d": 0.45
+}
+],
+[
+118.38,
+"schlag_tief",
+-13,
+{
+"d": 0.6,
+"aus": 0.4
+}
+],
+[
+118.8,
+"faust_tuer_2",
+-9,
+{
+"anschlag": true,
+"d": 0.45
+}
+],
+[
+119.33,
+"faust_tuer_3",
+-8,
+{
+"anschlag": true,
+"d": 0.8
+}
+],
+[
+119.33,
+"schlag_tief",
+-11,
+{
+"d": 1.0,
+"aus": 0.6
+}
+]
+],
+"flaeche": []
+}

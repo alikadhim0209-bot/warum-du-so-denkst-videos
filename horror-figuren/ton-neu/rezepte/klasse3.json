@@ -1,0 +1,97 @@
+{
+"basis": -18.3,
+"schreck": [
+{
+"t": 89.52,
+"k": [
+"schlag_tief",
+"klassentreffen_fluegeltuer_knallt",
+"schreck"
+],
+"dB": -6,
+"still": 0.9,
+"l": 1.0
+},
+{
+"t": 105.08,
+"k": [
+"schreck_schlag_1",
+"geigen_reissen_1",
+"schreck",
+"schrei_verzerrt_1"
+],
+"dB": -5.4,
+"still": 0.9,
+"l": 1.6
+},
+{
+"t": 146.28,
+"k": [
+"stahltuer_1",
+"klassentreffen_fluegeltuer_knallt",
+"schlag_tief",
+"schreck"
+],
+"dB": -5.4,
+"still": 0.7,
+"l": 1.6
+},
+{
+"t": 171.01,
+"k": [
+"schlag_tief",
+"glas_zerbricht_1",
+"schrei_verzerrt_1",
+"geigen_reissen_1"
+],
+"dB": -3.8,
+"still": 0.9,
+"rest": 0.03,
+"l": 2.6
+}
+],
+"herz": [
+[
+62.32,
+70.78,
+-20,
+-16,
+110,
+140
+],
+[
+90.64,
+104.16,
+-22,
+-15,
+100,
+160
+],
+[
+107.34,
+111.17,
+-18,
+-23,
+150,
+110
+],
+[
+139.32,
+145.44,
+-22,
+-16,
+100,
+140
+],
+[
+147.97,
+151.5,
+-16,
+-18,
+150,
+150
+]
+],
+"lege": [],
+"flaeche": []
+}

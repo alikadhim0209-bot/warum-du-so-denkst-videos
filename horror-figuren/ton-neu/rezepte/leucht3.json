@@ -1,0 +1,204 @@
+{
+"basis": -19.6,
+"schreck": [
+{
+"t": 42.62,
+"k": [
+"schlag_tief",
+"faust_tuer_2",
+"schreck",
+"geigen_reissen_1",
+"schrei_verzerrt_1"
+],
+"dB": -4.8,
+"still": 0.9,
+"l": 0.8
+},
+{
+"t": 61.64,
+"k": [
+"schlag_tief",
+"turm_welle",
+"schreck",
+"geigen_reissen_1",
+"schreck_schlag_1"
+],
+"dB": -5,
+"still": 0.6,
+"l": 1.6
+},
+{
+"t": 170.71,
+"k": [
+"turm_strom_aus",
+"schlag_tief",
+"schrei_verzerrt_1",
+"geigen_reissen_1"
+],
+"dB": -3.4,
+"still": 0.9,
+"rest": 0.03,
+"l": 2.6
+}
+],
+"herz": [
+[
+37.32,
+42.44,
+-21,
+-15,
+100,
+140
+],
+[
+44.95,
+54.8,
+-19,
+-20,
+130,
+130
+],
+[
+65.36,
+72.24,
+-20,
+-15,
+110,
+145
+],
+[
+137.12,
+144.79,
+-22,
+-17,
+100,
+130
+]
+],
+"lege": [
+[
+69.28,
+"frau_schluchzt",
+-19,
+{
+"von": 0,
+"d": 1.6,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+104.7,
+"frau_schluchzt",
+-19,
+{
+"von": 3,
+"d": 1.9,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+113.41,
+"frau_schluchzt",
+-19,
+{
+"von": 5,
+"d": 2.2,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+116.85,
+"frau_schluchzt",
+-19,
+{
+"von": 7.5,
+"d": 1.7,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+143.32,
+"frau_schluchzt",
+-18,
+{
+"von": 0,
+"d": 1.7,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+154.6,
+"frau_schluchzt",
+-19,
+{
+"von": 3,
+"d": 1.2,
+"ein": 0.15,
+"aus": 0.3
+}
+],
+[
+43.52,
+"faust_tuer_3",
+-10,
+{
+"anschlag": true,
+"d": 0.7
+}
+],
+[
+44.28,
+"faust_tuer_4",
+-9,
+{
+"anschlag": true,
+"d": 0.7
+}
+],
+[
+44.28,
+"schlag_tief",
+-13,
+{
+"d": 0.8,
+"aus": 0.5
+}
+],
+[
+174.86,
+"turm_klopfen",
+-12,
+{
+"anschlag": true,
+"d": 2.6,
+"aus": 0.4
+}
+]
+],
+"flaeche": [
+[
+"turm_sturm",
+0.3,
+169.4,
+-27,
+{
+"hi": 1800
+}
+],
+[
+"turm_sturm",
+172.3,
+176.1,
+-23,
+{
+"ein": 0.4,
+"aus": 0.9
+}
+]
+]
+}

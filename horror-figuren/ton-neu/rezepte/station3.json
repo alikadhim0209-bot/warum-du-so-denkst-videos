@@ -1,0 +1,160 @@
+{
+"basis": -18.9,
+"schreck": [
+{
+"t": 1.65,
+"k": [
+"stromausfall_1",
+"schlag_tief",
+"schreck",
+"schreck_schlag_1"
+],
+"dB": -6,
+"still": 0.6,
+"l": 1.4
+},
+{
+"t": 5.97,
+"k": [
+"schlag_tief",
+"geigen_reissen_1",
+"schrei_verzerrt_2",
+"schreck"
+],
+"dB": -5.6,
+"still": 0.6,
+"l": 1.2
+},
+{
+"t": 38.6,
+"k": [
+"schlag_tief",
+"schreck_schlag_1",
+"geigen_reissen_1",
+"schrei_verzerrt_2"
+],
+"dB": -5.5,
+"still": 0.9,
+"l": 1.9
+},
+{
+"t": 44.46,
+"k": [
+"schlag_tief",
+"stahltuer_2",
+"klassentreffen_fluegeltuer_knallt",
+"schreck",
+"schreck_schlag_1"
+],
+"dB": -5.6,
+"still": 0.6,
+"l": 0.7
+},
+{
+"t": 150.92,
+"k": [
+"schlag_tief",
+"geigen_reissen_1",
+"fluestern_1"
+],
+"dB": -6,
+"still": 0.9,
+"l": 1.4
+},
+{
+"t": 160.13,
+"k": [
+"schreck_schlag_2",
+"schlag_tief",
+"schreck"
+],
+"dB": -5.8,
+"still": 0.55,
+"l": 1.2
+},
+{
+"t": 173.99,
+"k": [
+"stahltuer_1",
+"schlag_tief",
+"schrei_verzerrt_1",
+"geigen_reissen_1"
+],
+"dB": -3.8,
+"still": 0.9,
+"rest": 0.03,
+"l": 2.6
+}
+],
+"herz": [
+[
+3.04,
+5.27,
+-18,
+-15,
+130,
+150
+],
+[
+40.06,
+43.81,
+-18,
+-15,
+140,
+160
+],
+[
+46.61,
+51.57,
+-19,
+-17,
+140,
+130
+],
+[
+102.21,
+104.84,
+-22,
+-19,
+110,
+120
+],
+[
+161.33,
+173.01,
+-23,
+-15,
+90,
+140
+]
+],
+"lege": [
+[
+44.86,
+"klappe_zu_1",
+-10,
+{
+"anschlag": true,
+"d": 0.5
+}
+]
+],
+"flaeche": [
+[
+"klinikflur_2",
+0.3,
+173.1,
+-30,
+{}
+],
+[
+"klinikflur_3",
+175.1,
+177.9,
+-30,
+{
+"aus": 0.9
+}
+]
+]
+}
