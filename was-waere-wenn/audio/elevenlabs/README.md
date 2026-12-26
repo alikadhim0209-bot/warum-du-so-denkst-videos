@@ -21,6 +21,8 @@ Zeilen in Skript-Reihenfolge, getrennt durch ` [pause]` + Zeilenumbruch. Eine Fo
 - Dauerklänge heißen `d_…` (`d_regen`, `d_auto`, `d_herzschlag`, `d_herzrasen`) und bleiben in voller Länge.
 - Ohne ElevenLabs-Fassung und deshalb für neue Folgen gesperrt: aww bass_drop bigthud boing brake bubbles click ding drum fail freeze glass horn magic plopp pop punch quack shiver slide_down slide_up snow spark streng suspense_hit tada tick tock unfreeze whistle whoosh zip, dazu alle bisherigen Musikstimmungen. Vor Folge 5 aus der Sammlung holen oder neu machen.
 
+- Musik aus der gemeinsamen Sammlung (Stand 26.12., vor dem Einsatz anhören): `froehlich`/`neugierig` = musik-verspielt_1/_2, `spannung` = musik-spannung_1/_2, `ruhig` = musik-warm_1/_2, `schleich` = spannung_teppich, geigen_steigen oder drone_dunkel (Horror-Liste). Es fehlen `gemuetlich`, `traurig`, `gross`, `ende`: erst machen, wenn die nächste Folge ansteht (30 bis 120 Credits je Stück, Stimmen gehen vor), dann dem Büro melden.
+
 **Geräusche aktivieren** (für Folge 1 bis 4 nach `audio/sfx.py`, überschreibt die gleichnamigen erzeugten Klänge in `audio/sfx/`):
 `python3 engine/elevenlabs_geraeusche.py audio/elevenlabs/geraeusche`
 
