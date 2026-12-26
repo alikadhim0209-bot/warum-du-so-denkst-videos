@@ -1,10 +1,9 @@
-# Teil D: Merkliste für die Schlussrechnung (Kapitel 21 bis 24)
+# Teil D: Stand nach der Schlussrechnung (Kapitel 21 bis 24)
 
-Erst wenn die echten Stimmen da sind. Bis dahin bleiben die abgenommenen Entwurfsvideos, wie sie sind.
+Alle vier Kapitel sind mit den Zeiten der echten Stimmen fertig gerechnet: kreis.mp4, zehn.mp4, wasserturm.mp4, epilog.mp4.
 
-- **21, Zeile 8 (Pfosten):** Brandts Gesicht beginnt jetzt wie in Kapitel 10 ('confused' statt 'annoyed'). Nur im Code, im Entwurfsvideo noch alt. Der Finger (linke Hand, neben dem Ohr) stimmt dort schon.
-- **21, 62,2 bis 63,9:** Eddas Haare verdecken eine Ecke des Hauses. Von der Leitung so hingenommen.
-- **22 bis 24:** Eddas Brille am Kopfrand geschlossen und kühles Silberleuchten sind nur im Code, noch nicht in den Entwurfsvideos.
-- **23:** Schnitt vor "Renate" mit der echten Stimme prüfen, knapp vor die Zeile legen.
-- **24:** Neigung des Mannes an KIPP aus 05_schulter.js angleichen (lean 48, tilt 46).
-- **Alle:** neue Zeitleiste, check, Kontaktbögen, Haltezeiten, Ton anhören, dann --final nach final_d.txt.
+- **21:** Zeile 11 "Meter" beginnt 0,4 s früher. Brandts Gesicht am Pfosten wie in Kapitel 10.
+- **23:** Der Schnitt liegt 0,04 s vor "Renate". Koschel schnäuzt sich dafür schon am Wort "mehr"; das Geräusch honk kann leise in "Renate" hineinklingen.
+- **24:** Der Mann schläft in der Haltung SCHLAF aus 05 (37/28). Mit KIPP (48/46) verdeckte er DUs Mund. Der Bus kommt 0,3 s früher.
+- **Hingenommen:** 21, Eddas Haare verdecken in Zeile 19 eine Ecke des Hauses.
+- **Offen:** Stimmen und Geräusche zusammen mit dem Bild anhören.
