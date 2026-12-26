@@ -252,7 +252,11 @@
      "mark": "tisch_a",
      "pose": "haende_tisch",
      "emotion": "genervt",
-     "look": "weg",
+     "look": [
+      -0.9,
+      0.8,
+      -0.35
+     ],
      "empty": "RL",
      "shift": [
       0.06,
@@ -262,11 +266,15 @@
     },
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "genervt",
-     "look": "weg",
+     "look": [
+      0.9,
+      0.8,
+      -0.1
+     ],
      "empty": "RL",
      "shift": [
       0.06,
@@ -377,9 +385,9 @@
      ],
      "empty": "RL",
      "shift": [
-      1.22,
-      0.02,
-      180
+      1.02,
+      0.04,
+      163
      ]
     }
    ],
@@ -387,14 +395,14 @@
    "note": "Lena liest den Zettel. Das hat gesessen.",
    "kamera": [
     [
-     3.02,
-     4.05,
-     1.52
+     3.36,
+     3.98,
+     1.53
     ],
     [
-     3.02,
-     2.68,
-     1.46
+     2.8,
+     2.7,
+     1.47
     ],
     0.62,
     4.0
@@ -437,7 +445,7 @@
    "actors": [
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "kueche",
      "pose": "steht",
      "emotion": "misstrauisch",
@@ -448,9 +456,9 @@
      ],
      "empty": "RL",
      "shift": [
-      1.22,
-      0.02,
-      180
+      1.02,
+      0.04,
+      163
      ],
      "beats": [
       {
@@ -470,14 +478,14 @@
    "note": "Karim steht vor dem Kühlschrank, erkennt seine Kuh und glaubt, Lena habe sie aufgehängt.",
    "kamera": [
     [
-     3.02,
-     4.05,
-     1.6
+     3.36,
+     3.98,
+     1.62
     ],
     [
-     3.02,
-     2.68,
-     1.55
+     2.8,
+     2.7,
+     1.56
     ],
     0.62,
     4.0
@@ -540,9 +548,9 @@
      ],
      "empty": "RL",
      "shift": [
-      1.22,
-      0.02,
-      180
+      1.02,
+      0.04,
+      163
      ],
      "beats": [
       {
@@ -557,14 +565,14 @@
    "note": "Lena liest es und muss gegen ihren Willen grinsen.",
    "kamera": [
     [
-     3.02,
-     4.05,
-     1.52
+     3.36,
+     3.98,
+     1.53
     ],
     [
-     3.02,
-     2.68,
-     1.46
+     2.8,
+     2.7,
+     1.47
     ],
     0.62,
     4.0
@@ -624,7 +632,7 @@
     },
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "neutral",
@@ -723,7 +731,7 @@
    "actors": [
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "misstrauisch",
@@ -856,7 +864,7 @@
    "actors": [
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "neutral",
@@ -906,7 +914,7 @@
     },
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "tisch_b",
      "pose": "haende_tisch",
      "emotion": "freundlich",
@@ -1033,7 +1041,7 @@
    "actors": [
     {
      "key": "karim",
-     "outfit": "drinnen",
+     "outfit": "pulli",
      "mark": "kueche",
      "pose": "steht",
      "emotion": "strahlt",
@@ -1044,9 +1052,9 @@
      ],
      "empty": "RL",
      "shift": [
-      1.22,
-      0.02,
-      180
+      1.02,
+      0.04,
+      163
      ]
     }
    ],
@@ -1054,14 +1062,14 @@
    "note": "Karim antwortet laut. Kein Zettel mehr.",
    "kamera": [
     [
-     3.02,
-     4.05,
-     1.6
+     3.36,
+     3.98,
+     1.62
     ],
     [
-     3.02,
-     2.68,
-     1.55
+     2.8,
+     2.7,
+     1.56
     ],
     0.62,
     4.0
