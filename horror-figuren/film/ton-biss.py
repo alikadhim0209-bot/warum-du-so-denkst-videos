@@ -90,7 +90,7 @@ tr(ZT['zu1'] + .05, FLUR(ab('tuer_knallt', .8, .01, .3)), .62, 'Tuer zu'); st_(Z
 fa = [norm(filt(ab(f'faust_tuer_{i}', .22), 50, 3200)) for i in (1, 3, 2)]; t = ZT['zu1'] + .5; i = 0; aus = ZT['hv'] - 1.1
 while t < aus: g = .30*np.interp(t, [ZT['zu1'], a('FLUCHT'), e('FLUCHT'), aus], [1, .8, .26, .20]); x = fa[i % 3] if t < a('FLUCHT', .8) else norm(filt(fa[i % 3], 50, 900)); tr(t, hall(x, 1.1, 1500, .35), g, 'Schlag gegen 13 b', .1, .85 + .06*(i % 3), pruef=t < a('FLUCHT')); t += (.42, .66, .38, 1.05, .55)[i % 5]; i += 1
 for t, g in ((ZT['zu1'] + .8, .16), (e('L1') - .1, .035), (e('R1') + .05, .035)): laut(t, 'haus_leise', g, .8, 1.5, .1)
-AT = [q for q in json.load(open(B + '/atem.json')) if q[1] - q[0] < .6 and q[0] > a('TUERZU')]
+AT = [q for q in json.load(open(B + '/atem.json')) if q[1] - q[0] < .6 and q[0] > a('TUERZU') and min(abs(q[0] - z) for z in (33.66, 83.96)) > .1]      # zwei Atemzuege direkt am Nachbarn, zu dicht zum Trennen
 for wer, s, g in (('frau', ['romy'], .070), ('mann', ['levin'], .070)): x = np.zeros((N, 2)); PR['atem_' + wer] = (x, atme(x, [q for q in AT if q[2] in s], wer, g, ordner=KL)); fx += x
 for z, f, g in ((e('L1') + .02, 'keuchen_frau', .05), (e('R1') + .02, 'keuchen_mann', .04)): leg(at, z, rand(norm(filt(k(f), 150, 5200))[int(1.0*SR):int(1.4*SR)], .06, .15), g)
 leg(at, e('R1') - .15, rand(norm(filt(k('schluchzen'), 200, 6000))[:int(.6*SR)], .05, .2), .05)
