@@ -33,7 +33,7 @@ FOLGE = [
   ('DUNKEL', 0, 0.0),
   ('marek', 4, 0.0),      # Hallo? Ist da noch jemand?
 ]
-EXTRA = {'START': 1.0, 'GESTE': 1.3, 'BLINKT': .55, 'FUND': .7, 'HANDGELENK': 1.0, 'ATEM': 1.1, 'GRIFF': .5, 'STILL': 2.0, 'FALTEN': 8.4, 'DUNKEL': 1.1}
+EXTRA = {'START': 1.0, 'GESTE': 1.3, 'BLINKT': .55, 'FUND': 1.158, 'HANDGELENK': 1.0, 'ATEM': 1.1, 'GRIFF': .5, 'STILL': 2.0, 'FALTEN': 8.4, 'DUNKEL': 1.1}
 FILTER = {"stimme": "highpass=f=300,lowpass=f=3400", "erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "marek": "highpass=f=300,lowpass=f=3400"}
 NACH = 3.4
 PRAE = 'menge-'
