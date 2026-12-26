@@ -8,7 +8,7 @@ Langer Film (7:53). **Noch nicht eingeplant:** Der Film wird erst gezeigt, Termi
 **Titel:** Zähl die Mäntel. Es müssen sieben sein 😱 | TEIL 1
 
 TEIL 1. Erste Nachtschicht im leeren Kaufhaus. Kamera neun zeigt einen Raum, den es nicht gibt, und eine Stange mit sieben Mänteln. Um fünf Uhr früh zählst du noch einmal. 😨
-Teil 2 kommt gleich.
+Teil 2 um 16 Uhr.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
@@ -20,7 +20,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Titel:** Die Durchsage um 5:20 gilt dir 😱 | TEIL 2
 
 TEIL 2. Ein Mantel fehlt. Das Kaufhaus ist leer, trotzdem kommt eine Durchsage: Größe achtunddreißig soll sofort das Haus verlassen. Das ist deine Größe. 😨
-Teil 3 kommt gleich.
+Teil 3 um 22 Uhr.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
@@ -67,4 +67,4 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 #horrorgeschichte #gruselgeschichte #creepypastadeutsch #nachtschicht #dunkleakte
 
-**Kommentar:** Wie viele Hinweise auf den siebten Mantel hast du vor Toni entdeckt? 👀 Schreib die Zahl. Like, wenn du nie wieder „Welche Größe haben Sie?“ hören willst, teil den Film weiter und folg mir für die nächste Akte. 🖤
+**Kommentar:** Wie viele Hinweise auf den siebten Mantel hast du vor Toni entdeckt? 👀 Schreib die Zahl. Like, wenn du nie wieder „Welche Größe haben Sie?“ hören willst, teil den Film weiter und lass ein Abo da, damit du die nächste Akte nicht verpasst. 🖤
