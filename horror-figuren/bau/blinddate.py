@@ -396,8 +396,8 @@ def lippen(f, rand=.62):
     """Lippenrot mit klarer Kante: Netz um den Mund verfeinert und genau an der Lippenlinie geschnitten, innen ein feiner dunklerer Rand wie mit der Feder gezogen. Form und Mimik der Haut bleiben gleich."""
     from figur import koerper, base
     V0 = base()[0]; T0 = koerper(); hin = np.zeros(len(V0)); hin[f.hinten] = 1
-    r = (np.abs(V0[:, 0]) < .40) & (V0[:, 1] > 6.45) & (V0[:, 1] < 6.95) & (V0[:, 2] > .2) & (V0[:, 2] < 1.1) & (hin == 0); f.hautfarbe[r] = hexc(f.f['mund'])   # letzte helle Punkte tief im Rachen
-    m = (np.abs(V0[:, 0]) < .42) & (V0[:, 1] > 6.42) & (V0[:, 1] < 6.80) & (V0[:, 2] > 1.12); q = m[T0].all(1) & ~getattr(f, 'falsch', np.zeros(len(T0), bool)); f.falsch = getattr(f, 'falsch', np.zeros(len(T0), bool)) | q
+    r = (np.abs(V0[:, 0]) < .40) & (V0[:, 1] > 6.45) & (V0[:, 1] < 6.95) & (V0[:, 2] > .2) & (V0[:, 2] < np.where(np.abs(V0[:, 0]) < .30, 1.12, 1.1)) & (hin == 0); f.hautfarbe[r] = hexc(f.f['mund'])   # letzte helle Punkte tief im Rachen
+    m = (np.abs(V0[:, 0]) < .42) & (V0[:, 1] > 6.42) & (V0[:, 1] < 6.80) & (V0[:, 2] > 1.12); q = m[T0].all(1) & ~getattr(f, 'falsch', np.zeros(len(T0), bool)); f.falsch = getattr(f, 'falsch', np.zeros(len(T0), bool)) | q; q0 = q
     C = np.tile(hexc(f.f['haut']), (len(V0), 1))
     if f.f['wange']:
         for sx in (1, -1): a = np.clip(1.4 - np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1), 0, 1)[:, None]*.6; C = C*(1 - a) + hexc(f.f['wange'])*a
@@ -436,11 +436,17 @@ def lippen(f, rand=.62):
     for w in (0, 1, 2):
         u, inv = np.unique(T[kl == w], return_inverse=True); d = D[u]; h = d[:, 6 + nW + 6:6 + nW + 7]; c = [d[:, 6 + nW + 3:6 + nW + 6], np.tile(lip*rand, (len(d), 1)), np.tile(lip, (len(d), 1))][w]; Vs.append(d); Ts.append(inv.reshape(-1, 3) + o); g = np.clip(h*6, 0, 1); c = c*(1 - g) + lip*g; Cs.append(c*(1 - h) + hexc(f.f['mund'])*h); o += len(d)
     u, inv = np.unique(T[kl == 0], return_inverse=True); d = D[u].copy(); q = d[:, 6 + nW:9 + nW]; d[:, 3:6] -= .014*q/np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9); Vs.append(d); Ts.append(inv.reshape(-1, 3) + o); Cs.append(np.tile(hexc(f.f['mund']), (len(d), 1)))   # dunkles Futter innen an der Wange: durch den Mundwinkel sieht man nie auf Haut
+    c0 = V0[T0].mean(1); w = ~q0 & (np.abs(c0[:, 0]) > .15) & (np.abs(c0[:, 0]) < 1.3) & (c0[:, 1] > 6.1) & (c0[:, 1] < 7.1) & (c0[:, 2] > -.9) & (hin[T0].max(1) == 0); o += len(d); u, inv = np.unique(T0[w], return_inverse=True)   # dasselbe Futter weiter hinten an der Backe
+    d = np.hstack([V0[u], f.V[u], f.W[u], f.Ng[u], C[u], hin[u][:, None]] + [f.M[k_][u] for k_ in ks]); n_ = d[:, 6 + nW:9 + nW]; d[:, 3:6] -= .02*n_/np.maximum(np.linalg.norm(n_, axis=1, keepdims=True), 1e-9); Vs.append(d); Ts.append(inv.reshape(-1, 3) + o); Cs.append(np.tile(hexc(f.f['mund']), (len(d), 1)))
     D = np.vstack(Vs); N = D[:, 6 + nW:9 + nW]; N = N/np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); z = 6 + nW + 7
     f.dazu('kopf2', _fig.Teil(D[:, 3:6], np.vstack(Ts), np.vstack(Cs), D[:, 6:6 + nW], {k_: D[:, z + 3*i:z + 3*i + 3] for i, k_ in enumerate(ks)}, N, kante=1)); return f
 SPRECHER = dict(clara=dict(zahn='#faf6ee'), viktor=dict(zahn='#fbf8f0', auf=.020), kellnerin=dict(zahn='#f8f3e8'))
 def baum(n):
     p = AUS + 'bd-' + n + '.glb'; f = haende(BD[n]())
+    if n == 'viktor':   # Haut unter dem Jackett weg, der Rand in Jackettfarbe: hebt er die Schulter, blitzt nichts durch
+        ix = [i for i, k in enumerate(f.names) if 'Shoulder' in k or 'Spine' in k or k.endswith('Arm')]; f.hautfarbe[(f.W0[:, ix].sum(1) > .3) & (np.abs(f.V[:, 0]) > .36)] = hexc('#3a3f4a')
+        from figur import koerper
+        T0 = koerper(); iy = [i for i in ix if 'ForeArm' not in f.names[i]]; m = (f.W0[:, iy].sum(1) > .3) & (np.abs(f.V[:, 0]) > .38); f.falsch = getattr(f, 'falsch', np.zeros(len(T0), bool)) | m[T0].all(1)
     if n in SPRECHER or n == 'marie':
         f.f['mund'] = '#030101'; f.hautfarbe[f.hinten] = hexc(f.f['mund']); lippen(f)   # Mundhoehle ueberall gleich dunkel, sonst zeichnet das Licht harte Kanten hinein
     if n in SPRECHER: gebiss(f, **SPRECHER[n])
