@@ -2,6 +2,8 @@
 Stand: KAMERA.md geht vor. Als Vorbild dienen vorbild/ (nur im Paket) und die fertigen Folgen in stand/.
 Messlatte: Das virale Dashcam-Original (FORMAT.md, Uebersichten vorbild/bogen_1.jpg..bogen_4.jpg). Die Folge soll wirken wie aus derselben Produktion. Der Kanalinhaber hat frueher bemaengelt: "nicht gut genug", "ich will es gleich". Also nicht nur funktionierend, sondern schoen.
 
+**Feste Regel (26.12.2026): keine Standbilder, alles immer fluessig.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar, jedes Bild wird wirklich gerechnet, mindestens 30 pro Sekunde. Vor dem Abgeben: `werkzeug/standbild_pruefen.sh FILM.mp4` (muss "keine Standbilder" melden).
+
 ## Grundlagen
 Lies KIT.md, doc_figur.md, doc_auto.md, doc_aussen.md, doc_innen.md, doc_wirk.md, doc_bauteil.md GANZ, bevor du baust. Drehbuch: <folge>.text.json (Felder ort, bild, kamera je Satz; Muster beispiele/ und geschichten.json). Sprecher: ElevenLabs, Stimme Enno (ton/stimme_el.py), bis dahin der Platzhalter aus ton/stimme.py. Wortzeiten src/<folge>.zeit.json, Untertitel src/<folge>.untertitel.json (nicht aendern; das Textfeld liegt bei 71 % der Bildhoehe, Mitte: dort nichts Wichtiges zeigen).
 
