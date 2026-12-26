@@ -22,6 +22,7 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - Erst `engine/cli.js check` ohne Fehler, dann rechnen. Prüfer bekommen messbare Fragen, nie „Sieht das gut aus?".
 - Beim Abliefern ehrlich sagen, was geprüft wurde und was nicht.
 - Stimmen und Geräusche kommen von ElevenLabs. Besetzung, voice_ids und Ablauf stehen in `was-waere-wenn/audio/elevenlabs/README.md`; für neue Folgen dieselben Stimmen nehmen.
+- **Kein Video geht raus ohne ElevenLabs-Stimme** (Regel von Ali, 26.12.). Vor jedem Einplanen belegen, woher die Stimme kommt. Kein Beleg: nicht einplanen, nachfragen.
 
 ## Einstieg (erste 3 Sekunden, Folge und Short)
 - Folge: mit dem spannendsten Moment aus dem Höhepunkt anfangen, nach 20 bis 30 Sekunden zurückspringen, erst am Schluss auflösen (`LANGFILM.md`).
@@ -32,3 +33,4 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 
 ## Shorts
 Nach jeder fertigen Folge drei Shorts schneiden: `was-waere-wenn/shorts/README.md`. Sie führen auf die ganze Folge und kosten kein ElevenLabs-Guthaben.
+Zusätzlich jede lange Folge in Clips von höchstens 3 Minuten schneiden, Hochformat, für TikTok, Instagram und YouTube Shorts, an sinnvollen Stellen, jeder mit eigenem Aufhänger (Regel von Ali, 26.12.).
