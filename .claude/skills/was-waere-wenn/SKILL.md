@@ -8,7 +8,7 @@ description: Baut lange deutsche Animationsgeschichten „Was wäre, wenn du …
 Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, keine Rückfragen, Ergebnisse als Datei schicken.
 
 ## Zuerst lesen (Pflicht)
-0. `was-waere-wenn/NATUERLICH.md`: Alis Regel für Logik, Körper, Hände, Gesicht, Tempo und Ton (26.12.). Geht allem anderen vor.
+0. `was-waere-wenn/NATUERLICH.md`: Alis Regel für Logik, Körper, Hände, Schreiben, Gesicht, Tempo, Ton, Hintergründe und Wege (26.12.). Geht allem anderen vor.
 1. `was-waere-wenn/HUMOR.md`: Humor und Erzählweise. Gilt für Text **und** Bild.
 2. `was-waere-wenn/FORMAT-BIBEL.md`: Aufbau, Zeitplan, Themen, Checkliste.
 3. `was-waere-wenn/LANGFILM.md`: Pflichtregeln für neue Folgen (Zahl, Endmoment zuerst, Geheimnis, wahrer Fakt, Schnitttempo, Schläge) und die messbare Prüfung. Geht vor, wenn etwas der Format-Bibel widerspricht.

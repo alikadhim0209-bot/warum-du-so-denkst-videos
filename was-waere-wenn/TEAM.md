@@ -4,7 +4,7 @@ Ali schaut nicht zu: keine Rückfragen, selbst entscheiden, Deutsch, kurze Meldu
 Bleibt doch eine Frage offen: erst die Leitung fragen, die Leitung den Hauptchat, nie Ali direkt. Nur was allein Ali erlauben kann (Geld, Veröffentlichen, Löschen, Zugänge), sammelt der Hauptchat und fragt ihn in einer kurzen Nachricht. Ohne sein Ja bleibt es liegen.
 Feste Regeln von Ali (26.12.) für alle Teile: kein Video ohne belegte ElevenLabs-Stimme, und jede lange Folge zusätzlich lückenlos als Hochformat-Teile von 2:30 bis 2:58, keine kurzen 40-Sekunden-Clips mehr (`SKILL.md`). Keine Standbilder, jede Abgabe besteht die `freezedetect`-Prüfung. Neue Folgen mit 60 Bildern je Sekunde (`FPS=60` vor jeden Engine-Befehl), Hauptfigur spricht Ben statt Thomas. Höchstens 3 Videos am Tag je Kanal, eine lange Folge darf als viertes dazu. Fertige Videos nur als Entwurf in „Nicht geplant“ ablegen, Termine erst nach Alis Ja.
 
-**Pflicht für alle Teile, vor dem ersten Bild vollständig lesen: `NATUERLICH.md`** (Alis Regel für Logik, Körper, Hände, Gesicht, Tempo und Ton, geht allem anderen vor). Die Leitung prüft damit das Skript, jeder Bau-Agent seine Einstellungen, jeder Prüfer das Ergebnis.
+**Pflicht für alle Teile, vor dem ersten Bild vollständig lesen: `NATUERLICH.md`** (Alis Regel für Logik, Körper, Hände, Schreiben, Gesicht, Tempo, Ton, Hintergründe und Wege, geht allem anderen vor). Die Leitung prüft damit das Skript, jeder Bau-Agent seine Einstellungen, jeder Prüfer das Ergebnis.
 
 ## Rollen
 - **Leitung (Teil A)** je Folge: Skript, Stimmen, `timeline.json`, `cast.js`, gemeinsame Kulissen, eigene Kapitel, am Ende Ton, Thumbnails, Texte und Schlusskontrolle.

@@ -39,6 +39,20 @@ Fertige und geplante Videos (Folge 1 bis 4, die 26 Teile) bleiben, wie sie sind.
 17. Sounds mit ElevenLabs machen, abspeichern und wiederverwenden, Musik auch, wenn sie gut klingt. Zuerst in der gemeinsamen Sammlung der Zentrale nachsehen (Ort beim Büro erfragen, dieses Repository ist öffentlich) und in `audio/`. Fehlt etwas, einmal in guter Qualität machen, bei häufigen Lauten 2 bis 3 Varianten, und mit Name, Beschreibung und Link dem Büro melden. Vorher das Guthaben ansehen: Die Stimmen gehen vor.
 18. Die Stimme klingt flüssig, nicht abgehackt. Ganze Absätze oder Szenen am Stück aufnehmen. Muss es in Teilen sein, den Text davor und danach mitgeben, wo das geht. Satzzeichen so setzen, wie ein Mensch spricht, keine Punkte mitten im Gedanken. Nie in ein Wort oder einen Atemzug schneiden, weich blenden, Pausen natürlich lassen, Tempo und Lautstärke gleich halten. Vor dem Bauen den ganzen Ton prüfen.
 
+## G. Stift und Schreiben (hier passieren viele Fehler)
+19. **Haltung:** Der Stift liegt vorn zwischen Daumen und Zeigefinger und ruht auf dem Mittelfinger, Ring- und kleiner Finger sind locker eingerollt. Er zeigt schräg nach hinten zur Schulter, die Spitze nach unten.
+20. **Schreiben:** Der Handballen liegt auf dem Tisch, die Spitze berührt das Papier. Finger und Handgelenk machen kleine Striche auf und ab, die Hand wandert die Zeile entlang, hebt zwischen Wörtern kurz ab und springt am Ende in die nächste Zeile. Die Schrift erscheint genau an der Spitze, im selben Tempo. Die andere Hand hält das Papier, der Blick folgt dem Stift, dazu das Kratzen auf dem Papier.
+21. **An der Tafel:** Arm gehoben, Kreide an der Tafel, die Bewegung kommt aus Arm und Schulter.
+
+## H. Welt und Hintergründe
+22. Hintergrund, Umgebung, Gebäude und Fahrzeuge sind sehr detailreich und sehen sehr schön aus, passend zum Stil. Keine leeren Räume, keine glatten Klötze: echte Materialien mit Gebrauchsspuren, Kleinkram, der zum Ort passt, Tiefe aus Vorder-, Mittel- und Hintergrund, stimmungsvolles Licht mit Schatten, etwas Leben (Blätter, Staub, Regen, Menschen, Verkehr). Figuren bleiben trotzdem gut zu erkennen.
+23. Fahrzeuge haben Innenraum, Scheiben mit Spiegelung, Lichter, Kennzeichen (erfundene) und drehende Räder, die lenken und auf der Straße stehen. Sie federn beim Bremsen.
+24. Gute Orte und Fahrzeuge speichern und wiederverwenden.
+
+## I. Wege und Zusammenstöße
+25. Niemand läuft und kein Auto fährt gegen eine Wand, außer es passt zur Handlung. Wege vorher planen: Figuren gehen um Hindernisse herum, Fahrzeuge bleiben auf der Straße, halten Abstand und lenken rechtzeitig.
+26. Gehört ein Zusammenstoß zur Geschichte, hat er eine Wirkung: Aufprall, Reaktion, Schaden und Geräusch.
+
 ## So klappt es ohne Extra-Runden
 - Vor dem Bauen die Geschichte einmal auf Logik lesen: Warum passiert das? Was war davor? Fehlt ein Schritt?
 - Für jede Einstellung festhalten: Körper, Hände (was halten sie wie), Gesicht und Augen, was ist nach 3 Sekunden neu, welche Sounds.
