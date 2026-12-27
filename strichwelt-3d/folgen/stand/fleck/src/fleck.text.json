@@ -1,0 +1,66 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "lockig",
+    "haarfarbe": "#d98a2b",
+    "kleidung": "hemd",
+    "farbe": "#ffffff",
+    "hose": "#2f5f9e",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Ketchup! Mitten auf dem weißen Hemd. Und in zehn Minuten hat er ein Date.",
+   "enno": "[shocked] KETCHUP! Mitten auf dem WEISSEN Hemd. [panicked] Und in ZEHN Minuten hat er ein DATE!"
+  },
+  {
+   "text": "Er läuft los, und plötzlich starren ihn alle an.",
+   "enno": "[nervously] Er läuft los, und PLÖTZLICH starren ihn ALLE an!"
+  },
+  {
+   "text": "Der Postbote starrt. Die Oma starrt. Sogar der Hund starrt.",
+   "enno": "[suspiciously] Der POSTBOTE starrt. Die OMA starrt. [laughs] Sogar der HUND starrt!"
+  },
+  {
+   "text": "Also hält er eine Zeitung davor. Jetzt starren sie noch mehr.",
+   "enno": "[determined] Also hält er eine ZEITUNG davor. [frustrated] Jetzt starren sie NOCH mehr!"
+  },
+  {
+   "text": "Er spannt einen Regenschirm auf. Bei Sonne. Dann nimmt er einen ganzen Busch.",
+   "enno": "[amused] Er spannt einen REGENSCHIRM auf. [dryly] Bei SONNE. [building excitement] Dann nimmt er einen GANZEN BUSCH!"
+  },
+  {
+   "text": "In seinem Kopf läuft der Fleck schon auf jedem Bildschirm der Stadt. Und ein Hubschrauber leuchtet ihn an.",
+   "enno": "[dramatic] In seinem KOPF läuft der Fleck schon auf JEDEM Bildschirm der Stadt! [panicked] Und ein HUBSCHRAUBER leuchtet ihn an!"
+  },
+  {
+   "text": "Klatschnass geschwitzt kommt er im Café an. „Es tut mir so leid. Du hast ihn bestimmt gesehen.“ „Wen?“, fragt sie.",
+   "enno": "[exhausted] KLATSCHNASS geschwitzt kommt er im Café an. [desperate] „Es tut mir SO leid. Du hast ihn BESTIMMT gesehen!“ [curious] „WEN?“, fragt sie."
+  },
+  {
+   "text": "„Den Fleck!“ Sie guckt. Sie guckt noch mal. „Welchen Fleck?“",
+   "enno": "[shouting] „Den FLECK!“ [suspenseful] Sie guckt. Sie guckt NOCH mal. [surprised] „WELCHEN Fleck?“"
+  },
+  {
+   "text": "Keiner hat ihn gesehen. Der Postbote dachte an seine Glatze. Die Oma an ihre Laufmasche. Und der Hund? An die Wurst in seiner Hand.",
+   "enno": "[amazed] KEINER hat ihn gesehen! [conspiratorially] Der Postbote dachte an seine GLATZE. Die Oma an ihre LAUFMASCHE. [mischievously] Und der Hund? An die WURST in seiner Hand!"
+  },
+  {
+   "text": "Denn jeder glaubt, alle schauen nur auf ihn. Und genau deshalb schaut keiner auf dich.",
+   "enno": "[softly] Denn JEDER glaubt, alle schauen nur auf IHN. [warmly] Und GENAU deshalb schaut keiner auf DICH."
+  },
+  {
+   "text": "Da wird sie knallrot. „Und mein Pickel?“ „Welcher Pickel?“",
+   "enno": "[mischievously] Da wird sie KNALLROT. [embarrassed] „Und mein PICKEL?“ [surprised] „WELCHER Pickel?“"
+  }
+ ]
+}

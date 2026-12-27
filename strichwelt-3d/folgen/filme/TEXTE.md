@@ -20,6 +20,11 @@
 **Beschreibung:** Die Torte ist weg, und der Hund guckt schuldig. Fall gelöst? Nein, denn dieser Blick heißt nicht „Ich war es“, sondern „Bitte hör auf zu schimpfen“. Den wahren Täter zeigt erst die Kamera über der Tür. (Die Geschichte ist erfunden. Echt ist das Experiment: Alexandra Horowitz zeigte 2009, dass Hunde vor allem dann schuldig gucken, wenn sie geschimpft werden, egal ob sie etwas angestellt haben.)
 **Erster Kommentar:** Hat dein Hund schon mal etwas gestanden, das er gar nicht war? 🐶 Erzähl es in den Kommentaren! Like da lassen, an alle Hundemenschen teilen und den Kanal abonnieren.
 
+## fleck
+**Titel:** Warum starren ihn ALLE an?
+**Beschreibung:** Ketchup auf dem weißen Hemd, und in zehn Minuten ist sein Date. Plötzlich starrt ihn die ganze Straße an. Oder doch nicht? Dein Kopf stellt dich selbst ins Rampenlicht und vergisst, dass alle anderen in ihrem eigenen stehen. (Die Geschichte ist erfunden. Echt ist der Effekt: Thomas Gilovich und sein Team ließen im Jahr 2000 Studenten ein peinliches T-Shirt tragen. Sie dachten, etwa die Hälfte der anderen würde es bemerken. Es war nur etwa ein Viertel.)
+**Erster Kommentar:** Was war dir mal furchtbar peinlich, und keiner hat es gemerkt? 🍅 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, der sich immer beobachtet fühlt, und abonniere den Kanal.
+
 ## freund (langes Video)
 **Titel:** Warum bestellt er HUNDERT Freunde?
 **Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden, auch die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien: Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft, Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Francis Flynn und Vanessa Lake 2008 dazu, wie oft Fremde helfen.)
