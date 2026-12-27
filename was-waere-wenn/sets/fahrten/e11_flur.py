@@ -43,3 +43,46 @@ else:
     _F('becker', *zug((.35, -9.05, 1.5), (2.7, -9.9, 1.25), (.75, -9.15, 1.46), (2.75, -9.88, 1.28), 28, 2), puppen=[P(MAMA, 1.95, -10.1), P(BECKER, 2.95, -9.85)])
     # 16 opa: Mama vor OPAs Tuer, Besetzt! (Kap. 15)
     _F('opa', *zug((1.75, -9.0, 1.48), (.62, -11.4, 1.2), (1.5, -9.4, 1.45), (.62, -11.4, 1.24), 28, 2), puppen=[P(MAMA, .85, -10.65)])
+# ---- Teil C (Kap. 13) ----
+if ANSICHT == 's':
+    # c_faeuste: ganz nah auf das Tuerblatt im Schnitt, von beiden Seiten eine Faust
+    _F('c_faeuste', ((-.05, 1.1, 1.1), (-.05, 0, 1.04), 34), ((-.05, .9, 1.09), (-.05, 0, 1.04), 34), puppen=_paar)
+    # c_boden: beide sitzen Ruecken an Ruecken an derselben Wand; faehrt langsam zurueck, wenn man sie rueckwaerts nimmt
+    _F('c_boden', ((-.05, 3.4, .95), (-.05, 0, .84), 30), ((-.05, 2.3, .72), (-.05, 0, .6), 30))
+    # c_nils: nah auf Nils am Boden, halb von der Seite
+    _F('c_nils', *zug((-.16, 1.75, 1.12), (-.72, -.35, .62), (-.2, 1.5, 1.08), (-.74, -.35, .62), 33, 2))
+elif ANSICHT in ('ak', 'tk'):
+    # c_faust: Leitbild, Tuerblatt rechts, Faust von links
+    _F('c_faust', *zug((.27, .66, 1.09), (.12, .1, .98), (.235, .6, 1.08), (.11, .1, .985), 27, 2), puppen=[_t])
+    # c_gesicht: von der Tuer aus auf DUs Gesicht, hinten der Flur
+    _F('c_gesicht', *zug((.28, 1.55, 1.2), (.76, -.1, 1.0), (.33, 1.3, 1.2), (.76, -.1, 1.02), 29, 2), puppen=[_t])
+    # c_topf: tief ueber dem Laeufer, DU mit den Toepfen vor der Tuer
+    _F('c_topf', *zug((1.85, -2.75, .66), (.52, -.15, .66), (1.7, -2.45, .6), (.5, -.15, .63), 27, 2), puppen=[_t])
+    # c_sitz: DU sitzt neben der Tuer an der Wand
+    _F('c_sitz', *zug((1.62, -1.75, .72), (.3, -.75, .58), (1.32, -1.5, .7), (.3, -.75, .62), 30, 2))
+# ---- Teil C (Kap. 12) ----
+if ANSICHT == 'ak':
+    # c_stoff: erst die Hosenbeine (DU sieht hinein), dann hoch zu den acht Knoepfen
+    _F('c_stoff', *zug((2.05, .3, 1.02), (.2, .86, 1.02), (1.12, .62, 1.5), (.17, .82, 1.43), 32, 3), ohne=_r)
+    # c_mama: von DU aus auf Mama am Haken, hinter ihr das Fenster
+    _F('c_mama', *zug((.5, -.55, 1.36), (.82, 1.3, 1.36), (.62, .12, 1.42), (.84, 1.3, 1.44), 30, 3))
+    # c_du: von Mama aus sehr nah auf DUs Gesicht
+    _F('c_du', *zug((.42, 1.42, 1.26), (.76, .1, 1.1), (.52, 1.12, 1.16), (.76, .1, 1.12), 31, 2))
+    # c_karte: gegenueber der Kluft auf die Landkarte an der rechten Wand
+    _F('c_karte', *zug((-.35, -.25, 1.42), (2.1, .95, 1.32), (.78, .5, 1.46), (2.1, 1.0, 1.42), 30, 3), ohne=_l)
+# ---- Teil C (Kap. 14) ----
+if ANSICHT == 'tk':
+    # c_bote: an DU vorbei auf den Paketboten, hinter ihm Frau Beckers Tuer
+    _F('c_bote', *zug((-.55, -9.3, 1.45), (1.85, -9.9, 1.35), (-.2, -9.35, 1.43), (1.85, -9.9, 1.38), 36, 2), puppen=[P(DU, 1.05, -9.12), P(BOTE, 1.85, -9.95)])
+    # c_rueck: DU mit dem Ruecken an der Wohnungstuer, vom Boten aus
+    _F('c_rueck', *zug((2.1, -10.65, 1.3), (1.05, -9.1, 1.08), (1.85, -10.3, 1.24), (1.05, -9.1, 1.1), 32, 2), puppen=[P(DU, 1.05, -9.12)])
+    # c_treppe: ueber das Podest auf die Treppe, DU rechts an der Tuer
+    _F('c_treppe', *zug((2.5, -9.3, 1.5), (-.5, -10.1, .85), (2.25, -9.35, 1.48), (-.5, -10.15, .8), 27, 2), puppen=[P(DU, 1.05, -9.12), P(BOTE, -.3, -10.75)])
+# ---- Teil C (Kap. 15) ----
+if ANSICHT == 'tk':
+    # c_duz: von der Wohnungstuer aus auf DU, dahinter der ganze Flur
+    _F('c_duz', *zug((.62, -8.45, 1.38), (1.3, -7.1, 1.06), (.78, -8.3, 1.32), (1.32, -7.1, 1.05), 28, 2), puppen=[P(DU, 1.4, -7.15), P(MAMA, .55, -7.6)])
+    # c_diele: aus Frau Beckers Diele heraus auf das Podest und die offene Wohnungstuer
+    _F('c_diele', *zug((3.75, -10.12, 1.5), (1.2, -9.45, 1.12), (3.5, -10.08, 1.46), (1.15, -9.4, 1.12), 25, 2), puppen=[P(MAMA, 1.95, -10.1), P(DU, 1.25, -9.4)])
+    # c_klinke: von der Wohnungstuer her auf DU an der Abstellkammer, rechte Hand und Klinke zur Kamera
+    _F('c_klinke', *zug((.72, -8.5, 1.38), (1.85, -7.2, 1.08), (.98, -8.42, 1.33), (1.95, -7.25, 1.08), 27, 2), puppen=[P(DU, 1.62, -7.15)])
