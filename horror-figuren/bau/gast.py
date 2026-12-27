@@ -171,7 +171,7 @@ def du(strasse=False):
     f = Figur(dict(id='gast.du', name='Du', kopf=1.08, makro=dict(gender=1, age=.47, muscle=.46, weight=.52, height=.54)))
     f.striche_gesicht().augen().mund(zahn='#f5efe0'); vollbart2(f, ['#6c361b', '#784021', '#5c2c17', '#844826'], 760, grund='#602f19')
     f.haar(dict(pony=22, seite=-4, hinten=-30, farbe='#b4602c', wild=1.2, dicke=.15, breite=15, scheitel=24, reihen=3, stirn=38, bausch=.6), 5); brille2(f, '#1d2126')
-    f.kleid('toigo_wool_pants', ['#3f5072']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#3a7a54', glatt=4, falten=.03, mu=['karo', '#e6d9ae', 1.6]); kragenring(f, '#2a5a40', .30, .16, .50, .72)
+    f.kleid('toigo_wool_pants', ['#565962']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#3a7a54', glatt=4, falten=.03, mu=['karo', '#e6d9ae', 1.6]); kragenring(f, '#2a5a40', .30, .16, .50, .72)
     knoepfe(f, '#efe6cc', 5, einreihig=True)
     if strasse: f.kleid('shoes03', ['#3a2a20'])
     else: hausschuhe(f)

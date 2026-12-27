@@ -38,8 +38,8 @@ Länge 116.3 s · **weit 52 % · halb 44 % · nah 4 %**
 | 32 | 75.0–79.3 | 4.3 s | weit | weit, hinter dir: Enno spricht, dann geht das Licht aus (eine Einstellung bis zum Blitz) |
 | 33 | 79.3–81.7 | 2.3 s | weit | Schreck 2. Blitz 1: der Stuhl ist leer. Blitz 2: er haengt ueber dem ganzen Tisch |
 | 34 | 81.7–83.1 | 1.4 s | weit | weit von unten: er stemmt sich gegen Decke und Wand, der Mund bis auf die Brust |
-| 35 | 83.1–84.2 | 1.1 s | weit | weit, Kamera am Boden: du rennst durch die Diele auf uns zu, hinter dir faellt der Stuhl, in der Stube zuckt es |
-| 36 | 84.2–86.3 | 2.1 s | halb | halb: Hand auf die Klinke, die Tuer geht nach innen auf, draussen der Sturm |
+| 35 | 83.1–84.1 | 0.9 s | weit | weit, Kamera am Boden: du rennst durch die Diele auf uns zu, hinter dir faellt der Stuhl, in der Stube zuckt es |
+| 36 | 84.1–86.3 | 2.3 s | halb | halb: Hand auf die Klinke, die Tuer geht nach innen auf, draussen der Sturm |
 | 37 | 86.3–88.9 | 2.6 s | weit | ganz weit: winzig rennst du vom Haus den Huegel hinunter, unten das Auto, dahinter nur noch Meer |
 | 38 | 88.9–91.7 | 2.8 s | weit | weit, hinter dir her: nasses Gras spritzt, Auto und Meer kommen naeher |
 | 39 | 91.7–93.5 | 1.7 s | halb | halb: Fahrertuer auf, hinein |
