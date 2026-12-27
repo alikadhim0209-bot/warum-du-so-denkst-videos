@@ -212,3 +212,10 @@ Ali: „Studier die Physik in der echten Welt, Gravitation und Natur … Dass al
 - Wer kniet oder einen langen Mantel trägt, braucht den Kontaktschatten unter dem Saum.
 - Löst sich etwas von einer Figur (Zigarette, Hut, Becher), muss das lose Teil gleich groß, gleich gedreht und an derselben Stelle sein wie das Teil an der Figur.
 - Nach einem Teil-Rendern das erste Bild jedes neuen Stücks mit dem Bild davor vergleichen. Es kann zucken, weil die Kamera das Bild davor nicht kennt. Dann erst ab dem zweiten Bild einsetzen.
+
+## 16. Vor dem Bauen festlegen, was man sieht, und Vorschaubild mit einer Idee (27.12.2026, über die Videozentrale)
+
+Nur für neue Videos. Volltext: Repository Claude-AI, `zentrale/welt3d.md` (Regel 11) und `zentrale/vorschaubilder.md` (Regel 12).
+
+- **Je Szene im Bauplan aufschreiben, was man sieht.** „Mach es schöner“ reicht nie. Für unser 2D passt: Füße fest auf dem Boden, Staub und Funken, Stoff und Haare im Wind, Spiegelung im Wasser, Nebel und Dunst, Dinge zerbrechen in echte Stücke, Hände greifen wirklich zu. Blitze höchstens 3 pro Sekunde.
+- **Vorschaubild: eine Idee.** Für Anime passt: eine Figur farbig und der Rest grau, oder ein Gesicht ragt aus der Menge. Höchstens 4 Wörter, nur zeigen, was vorkommt, nie zweimal hintereinander dieselbe Idee.
