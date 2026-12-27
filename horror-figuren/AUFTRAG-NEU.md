@@ -11,6 +11,8 @@ Du baust genau einen Film für den Kanal Horror Stories. Sofort anfangen, keine 
 5. `FILMAUFTRAG.md` und „So wird gebaut“ in `DREHBUECHER-2.md`, dazu dein Buch, falls es eins gibt (`buecher/`, `buecher/STIMMEN.md`). Steht im alten Buch am Ende „Schwarz“ oder eine Schlusstafel: weglassen, die Frage läuft über der letzten Szene.
 
 ## Geschichte
+**Zuerst die vier Sätze aus „Es muss sich neu anfühlen“ (`FILMREGELN.md`) beantworten:** Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, erst den Text ändern, dann bauen.
+
 Erster Satz und erstes Bild greifen sofort. Gespräche zwischen Menschen statt viel Erzähler. Eine Figur, ein Ziel, ein Weg, zwischen den Szenen „deshalb“ oder „aber“. Zwei Dinge kommen später entscheidend wieder. Starke Wendung, der letzte Schreck ist der stärkste. Alles Gesagte ist zu sehen, alles ergibt Sinn.
 
 ## Stimmen und Geräusche

@@ -32,6 +32,18 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 6. **Lange Filme:** Sekunde 0 bis 30 stärkste Szene und offenes Rätsel, vor jedem Teilende eine neue offene Frage, keine stillen Titelkarten. Jeder Teil ist allein verständlich und beginnt mit einem Schreck oder einer starken Zeile.
 7. Fertige Filme nur ändern, wenn sie wirklich zu langsam sind. Nie einen Satz oder Ton abhacken; Schreck und Stille davor bleiben. Was online steht, bleibt.
 
+## Es muss sich neu anfühlen (Regel 14 der Zentrale, 27.12., nur für neue Filme)
+
+Nie mit dem Thema anfangen, sondern mit dem Teil, den keiner kennt. Vier Schritte in dieser Reihenfolge, jeder bringt ein neues Bild:
+1. **Neues:** eine Regel oder Sache, die nicht stimmen kann (erster Satz, erstes Bild).
+2. **Gegenteil:** das Sichere ist die Gefahr. Beides ist im Bild zu sehen, nicht nur zu hören.
+3. **Uhr:** die Zeit bis zum Schreck läuft sichtbar ab oder etwas kommt näher.
+4. **Beweis:** ein Fund in der Geschichte erklärt am Ende alles.
+
+Grenzen: nie eine erfundene echte Quelle. Der Anfang verspricht nur, was der Film zeigt. Nicht zweimal hintereinander derselbe Satzbau.
+
+**Vor dem Bauen vier Sätze aufschreiben:** Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, zuerst den Text ändern.
+
 ## Hände und Gegenstände
 - **Taschenlampe gerade halten.** Lampe, Handgelenk und Unterarm bilden eine Linie, die Lampe zeigt dorthin, wo die Figur hinschaut, der Lichtkegel kommt sichtbar vorne heraus. Griff wie im echten Leben: locker neben der Hüfte oder auf Brusthöhe nach vorn, alternativ Obergriff neben der Schulter. Das Handgelenk darf nie abknicken. In „Einmal Hawaii“ (`lichtHand` in `web/film-hawaii.js`) hing sie schief: nicht übernehmen. Von vorn, von der Seite und in jeder Einstellung ansehen.
 - Dasselbe gilt für alles, was gehalten wird (Funkgerät, Schlüssel, Becher, Zapfhahn): gerade, mit geschlossenen Fingern, wie ein Mensch es hielte.
