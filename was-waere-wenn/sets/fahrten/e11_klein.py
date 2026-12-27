@@ -78,7 +78,7 @@ if A == 'zimmer':
     # c_bett: DU pfeift am Bett vorbei, der Karton schaut darunter hervor
     _F('c_bett', *zug((1.65, -2.75, .8), (-1.3, -1.6, .66), (1.4, -2.35, .78), (-1.3, -1.5, .66), 24, 2), puppen=[P(DU, -.9, -1.55)])
     # c_schoss: DU auf der Bettkante, Karton auf dem Schoss, langsam heran
-    _F('c_schoss', *zug((.75, -1.95, 1.25), (-1.05, -1.42, .93), (.25, -1.75, 1.2), (-1.05, -1.42, 1.0), 31, 2), puppen=[P(DU, -1.1, -1.4)])
+    _F('c_schoss', *zug((1.35, -2.2, 1.3), (-1.08, -1.42, 1.13), (.8, -1.95, 1.27), (-1.08, -1.42, 1.17), 31, 2), puppen=[P(DU, -1.1, -1.4)])
 if A == 'zimmerk':
     # a_keil (Kap. 04): dicht am Boden vor dem Spalt, ohne den gebauten Keil (den zeichnet die Szene)
     _F('a_keil', *zug((.02, -1.2, .46), (.6, -.2, .07), (.2, -.92, .36), (.59, -.22, .05), 34, 2), ohne=gruppen('keil'))

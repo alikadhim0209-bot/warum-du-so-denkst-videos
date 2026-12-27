@@ -2,7 +2,7 @@
 // Aufbau: unter dem Hut ist es dunkel · der Zettel · zweimal zurueck in die Wueste (dieselbe Fahrt t_c_bote), beim zweiten Mal faehrt die Kamera auf und man sieht dahinter DU ruetteln · DUs Gesicht.
 // Nils sieht man nie, nur Beine, Haende und Hausschuhe (H.traegt).
 const hilfe = (T, H, W) => {
-  const { A } = H, { P, clamp, rnd, shape, line, poly, rr, ell, col, shade, INK } = T, D = Math.PI / 180, OB = -.24, X = { OB, NAH: { fahrt: process.env.LTNAH || 'e11_leuchtturm_s_c_nah' } };
+  const { A } = H, { P, clamp, rnd, shape, line, poly, rr, ell, col, shade, INK } = T, D = Math.PI / 180, OB = -.24, X = { OB, NAH: { fahrt: 'e11_leuchtturm_s_c_nah' } };
   Object.assign(T.EMO, { c_auge: { eyes: 'open', brow: [14, 12], mouth: 'flat' }, c_falten: { eyes: 'open', brow: [2, 22], mouth: 'flat' }, c_feucht: { eyes: 'half', brow: [10, 28], mouth: 'flat' } });   // leise Gesichter fuer 16 und 17: der Mund bleibt gerade
   X.tuer = (k, o = {}) => k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'leuchtturm', oeffnet: 'aussen', anschlag: 'links', ring: 1, klinke: 0, ...o });
   const wehen = (k, a) => ({ kopfteil: (c, vorn, i) => { if (!vorn) i.st.schwH = (i.st.schwH || 0) + a * (9 + 7 * W.wind(k)) + a * 2.5 * Math.sin(k.T * 17); } }); X.wehen = wehen;   // Haar im Wind wie in Teil a
@@ -69,7 +69,7 @@ const hilfe = (T, H, W) => {
   return X;
 };
 module.exports = (S, T, H, C, W) => {
-  const X = hilfe(T, H, W), { tuer, sitz, karton, wetter, NAH } = X, ZET = { fahrt: process.env.LTNAH || 'e11_leuchtturm_s_c_zettel' }, WUE = { fahrt: 'e11_wueste_t_c_bote', ...H.rueck };
+  const X = hilfe(T, H, W), { tuer, sitz, karton, wetter, NAH } = X, ZET = { fahrt: 'e11_leuchtturm_s_c_zettel' }, WUE = { fahrt: 'e11_wueste_t_c_bote', ...H.rueck };
   const sturm = (k, v = .55, d = 0) => { k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, v, { was: 'r_sturm', dumpf: d }); };
 
   // 7 Unter dem Hut: alles dunkel, oben Filz und Schweissband, unten ein schwacher kalter Rand · Atem · bei „dunkel" geht ein Auge auf, sucht links, rechts, unten am Rand: kein Spalt · 0,9 s halten · Sturm nur dumpf

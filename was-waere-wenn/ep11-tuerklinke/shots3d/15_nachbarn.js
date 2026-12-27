@@ -105,7 +105,7 @@ module.exports = (S, T) => {
   S(2, 'e11_klein_zimmer', f('klein_zimmer_c_bett'), k => {
     const a = .85, b = 1.02, e = 1.62; k.weg([0, .9, 'lin']); k.hand(3, .8); SCH(k, [.12, .42, .72, e + .12, e + .42, e + .72], .5); k.sfx('karton', b + .12, .8, { dist: 2 });
     k.prop('paket', { welt: [[b + .08, -1.34, -1.42], [b + .34, -1.68, -1.44, 'out']], dreh: 62, s: .92, breit: .24 });
-    du(k, [[0, -.78, -2.75], [a, -.86, -1.55, 'lin'], [e, -.86, -1.55], [k.d, -.7, -.5, 'lin']], { blick: [[0, 86], [a - .1, 86], [a + .16, 8], [e - .12, 8], [e + .12, 80]], talk: false, laute: [[0, 'u'], [.5, 'o'], [.8, 'u'], [1.3, 'o'], [1.6, 'u'], [2.4, 'o']], legs: [[0, 'walk'], [a, 'stand'], [b, 'absprung'], [b + .38, 'stand'], [e, 'walk']], arms: 'behind', emo: 'smug', look: [[0, .1, -.8], [b - .1, .1, -.8], [b + .1, -.5, -.7], [e, .3, -.8]], lean: [[b - .1, 0], [b + .1, -4], [b + .4, 0]] });
+    du(k, [[0, -.78, -2.75], [a, -.9, -1.24, 'lin'], [e, -.9, -1.24], [k.d, -.7, -.5, 'lin']], { blick: [[0, 86], [a - .1, 86], [a + .16, 8], [e - .12, 8], [e + .12, 80]], talk: false, laute: [[0, 'u', .8], [.5, 'u', 1], [.8, 'o', .5], [1.3, 'u', .8], [1.6, 'o', .5], [2.0, 'u', 1], [3, 'u', 1]], legs: [[0, 'walk'], [a, 'stand'], [b, 'klettern2'], [b + .36, 'stand'], [e, 'walk']], arms: 'behind', emo: 'curious', look: [[0, .1, -.8], [b - .1, .1, -.8], [b + .1, -.5, -.7], [e, .3, -.8]], lean: [[b - .1, 0], [b + .15, -15], [b + .36, -13], [b + .6, 0]] });
     staub(k, [-1, 1], [-2.4, -.6], 20, [.3, 1.6]);
   });
 
@@ -192,7 +192,7 @@ module.exports = (S, T) => {
   S(8, 'e11_klein_zimmer', f('klein_zimmer_c_schoss'), k => {
     const b = k.w('behältst'), n = k.w('Nur'); k.weg([0, 1, 'sanft']); k.hand(2, .6); k.sfx('karton', b + .1, .4, { dist: 1.5 }); k.sfx('herz', b, .5, { dauer: k.d - b }); k.sfx('atem', n + .2, .4, { dist: 1.5 });
     const fest = clamp((k.t - b) / .5), zit = Math.sin(k.t * 31) * .4 * fest;
-    sitzt(k, { hold: { B: { p: 'paket', dreh: 0, M: [180 - 9 * gl(fest), 100, 160] } }, emo: [[0, 'sad'], [b, 'worried'], [n + .35, 'scared']], look: [[0, .1, .8], [b + .5, .1, .8], [b + .65, -.4, .5], [n - .1, -.4, .5], [n + .1, .15, .05]], pitch: [[0, .4], [n - .1, .4], [n + .4, .05]], squash: [[b, 0], [b + .5, .045]], lean: [[0, 1], [b, 1], [b + .6, 5]], dx: zit }); sonne(k, .3, .5); staub(k, [-1.3, .6], [-2.2, -.8], 22, [.5, 1.6]);
+    sitzt(k, { hold: { B: { p: 'paket', dreh: 0, M: [180 - 9 * gl(fest), 100, 160] } }, emo: [[0, 'sad'], [b, 'worried']], look: [[0, .1, .8], [b + .5, .1, .8], [b + .65, -.4, .5], [n - .1, -.4, .5], [n + .1, .15, .05]], pitch: [[0, .4], [n - .1, .4], [n + .4, .05]], squash: [[b, 0], [b + .5, .045]], lean: [[0, 1], [b, 1], [b + .6, 5]], dx: zit }); sonne(k, .3, .5); staub(k, [-1.3, .6], [-2.2, -.8], 22, [.5, 1.6]);
   });
 
   // 19 DU kommt mit dem Paket unterm linken Arm aus dem Zimmer, sieht zurueck den Flur hinunter, geht auf uns zu · Schritte auf Zehenspitzen
