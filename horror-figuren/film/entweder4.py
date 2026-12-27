@@ -39,7 +39,7 @@ MIT = {'TMR': ('TML', .02)}   # gleichzeitig mit einem anderen Satz
 FILTER = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'
 FPS, NACH = 30, 0
 # Pegel gegen die normale Sprechlautheit (1 = -18.8 dB). Die sechs: jede mindestens 3 dB lauter als die davor
-LAUT = {'T1': .16, 'T2': .245, 'T3': .39, 'T4': .62, 'T5': .98, 'T6': 1.55, 'RUFT': .55, 'SCHLAEFT': .85, 'E1': .5, 'NEIN': .85, 'KA': .55, 'KB': .6, 'KC': .65, 'KD': .75, 'KE': .8, 'KF': .85, 'STILL': .8, 'EIS': .9, 'VORBEI': .8}
+LAUT = {'T1': .16, 'T2': .245, 'T3': .39, 'T4': .62, 'T5': 1.16, 'T6': 2.15, 'RUFT': .55, 'SCHLAEFT': .85, 'E1': .5, 'NEIN': .85, 'KA': .55, 'KB': .6, 'KC': .65, 'KD': .75, 'KE': .8, 'KF': .85, 'STILL': .8, 'EIS': .9, 'VORBEI': .8}
 # Ein Lachen am Stueck, endet in einer Atemluecke: (Datei, von, bis, Versatz im Block LACHT, Pegel Anfang, Pegel Ende)
 LACHPAUSE = (6.24, .74)   # Luftholen vor dem ersten Stich: in der Luecke zwischen zwei Lachern (s im Lachen, Laenge)
 LACHER = [('lach1', 0, 13.72, .7, 1.0, 2.6)]
