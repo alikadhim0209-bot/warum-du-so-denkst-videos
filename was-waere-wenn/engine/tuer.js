@@ -182,7 +182,7 @@ function bauen(e) { // Geometrie: alle Quader und das Rechnen von Tuerkoordinate
   return e;
 }
 const lichtTon = (e, n, F) => { // Schattierung einer Flaeche nach der Sonne der Kulisse
-  const l = Math.hypot(...n) || 1, so = F.sonne || [.35, .6, -.7], d = -(n[0] * so[0] + n[1] * so[1] + n[2] * so[2]) / l / Math.hypot(...so); return cl(.2 - d * .34, 0, .42);
+  const l = Math.hypot(...n) || 1, so = F.sonne || [.35, .6, -.7], d = -(n[0] * so[0] + n[1] * so[1] + n[2] * so[2]) / l / Math.hypot(...so); const t = cl(.2 - d * .34, 0, .42); return e.o.raum ? .07 + t * .16 : t; // raum: true = Innenraum mit Lampenlicht, beide Seiten fast gleich hell
 };
 const kante = (m, P, f, w) => m.linie([...P, P[0]], w, f);
 

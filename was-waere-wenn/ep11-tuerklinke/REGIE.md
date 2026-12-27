@@ -39,7 +39,7 @@ Gemeinsam ist nur `_h.js` (gehört A). Eigene Helfer in `_teil_b.js`, `_teil_c.j
 - 18 Z1 anstecken, sie bleibt dort bis 19 Z11.
 - 23 Tür hinten links von innen nach außen, Ankunft Klo; abziehen, Tasche.
 
-**Türen:** immer `k.tuer`. Farben `rot`, `gruen`, `gelb` (2 Flügel). Freistehende Türen haben hinten zwei Stützen und unten ein Holzkeil-Loch. Verbraucht = `ring: 1`, Klinke dreht leer. Der Ring erscheint nur mit `T.verbrauchen`, nie von selbst.
+**Türen:** immer `k.tuer`. Farben `rot`, `gruen`, `gelb` (2 Flügel). **Nils' Zimmertür** überall gleich: `farbe: '#7a8f5f'`, ab 02 Z6 `schild: 'ANKLOPFEN'`, außen ohne Klinke nur das Vierkantloch (außer im Rückblick 02 vor dem Abreißen und solange DU sie ansteckt), innen immer mit Klinke. Andere Wohnungstüren in der Farbe, die `loch(…)` in der Kulisse nennt. In allen Innenkulissen `raum: true` an `k.tuer` (beide Seiten gleich hell). **Aufschlag:** Nils' Zimmertür geht ins Zimmer auf, Band auf der Seite des Bündels. Die Turmtür geht nach außen auf, Klinke rechts (von außen gesehen). Freistehende Türen haben hinten zwei Stützen und unten ein Holzkeil-Loch. Verbraucht = `ring: 1`, Klinke dreht leer. Der Ring erscheint nur mit `T.verbrauchen`, nie von selbst.
 **`hinter`** (was man durch die offene Tür sieht):
 | Ziel | Fahrt |
 |---|---|
