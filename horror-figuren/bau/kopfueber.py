@@ -20,6 +20,24 @@ def rohr_an(f, knochen, P, r, farbe, name='ding', m=8, kante=.5): V, T, C = _roh
 LH = '#e2ad8e'
 koepfe.KOEPFE[KN + 'lorenz'] = K_(dict(kopf=[('rund', .95), ('breit', .35)], kiefer=[('doppel', .95), ('weich', .5)], augen=[('klein', .55), ('saecke', .9), ('haengend', .4)], nase=[('gross', .45), ('knolle', .35)], mund=[('breit', .25)], ohr=('gross', .55), wange=[('pausbacken', .75)], koerper=[('bauch', 1.), ('kurzhals', .6)]),
     dict(form='angst', brauen=.062, braue='#2a1d18', nase='knolle', lidform='haengend', lid=.024, unter=.010, ringe=2, falten=1, stirn=1, ecken='runter', kinn='doppel'), dict(haut=LH, lippe='#a8645a', wange='#d58468', ringstark=.62, ring='#6d4a63'), augen=dict(rp=.15, ri=.40, iris='#4d5f6e', weiss='#efe6dc'))
+def socken(f, farbe, rand):
+    """Wollsocken: pralle Huelle um den ganzen Fuss (keine einzelnen Zehen), eigenes Netz 'socken', im Film an und aus."""
+    from scipy.spatial import ConvexHull, cKDTree
+    ix = np.unique(koerper())
+    for s in ('Left', 'Right'):
+        a = f.g(s + 'Foot'); w = region(f, s + 'Foot', s + 'ToeBase', s + 'Leg', ab=.8); q = ix[w[ix] & (f.V[ix, 1] < a[1] + .75)]; P = f.V[q]; fu = P[P[:, 1] < a[1] + .10]; T0 = []; V0 = []; o = 0
+        H = ConvexHull(fu); u, inv = np.unique(H.simplices, return_inverse=True); V = fu[u]; T = inv.reshape(-1, 3); m = V.mean(0); n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); fl = (n*(V[T].mean(1) - m)).sum(1) < 0; T[fl] = T[fl][:, ::-1]
+        for _ in range(3):   # unterteilen und glaetten
+            E = np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1); Eu, iv = np.unique(E, axis=0, return_inverse=True); iv = iv.ravel().reshape(3, -1) + len(V); M = (V[Eu[:, 0]] + V[Eu[:, 1]])/2; V = np.vstack([V, M]); A, B, C = T.T; x, y, z = iv; T = np.vstack([np.stack(k, 1) for k in ((A, x, z), (B, y, x), (C, z, y), (x, y, z))])
+        E = np.unique(np.sort(np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]), 1), axis=0); deg = np.zeros(len(V)); np.add.at(deg, E.ravel(), 1); N = normalen(V, T); V = V + N*.10
+        for _ in range(5): R = np.zeros_like(V); np.add.at(R, E[:, 0], V[E[:, 1]]); np.add.at(R, E[:, 1], V[E[:, 0]]); V = .55*V + .45*R/deg[:, None]
+        N = normalen(V, T); V = V + N*(.045 + .012*np.sin(V[:, 1:2]*19 + V[:, 0:1]*7)); V[:, 1] = np.maximum(V[:, 1], P[:, 1].min() - .02); W = f.W[q[cKDTree(P).query(V, k=5)[1]]].mean(1); sp = np.clip((V[:, 2] - (fu[:, 2].max() - .55))/.10, 0, 1)[:, None]; f.dazu('socken', Teil(V, T, hexc(farbe)*(1 - sp) + hexc(rand)*sp, W, kante=.8))
+        c = P[np.abs(P[:, 1] - a[1] - .10) < .12].mean(0); r = np.linalg.norm((P[np.abs(P[:, 1] - a[1] - .10) < .12] - c)[:, [0, 2]], axis=1).max(); V = []; T = []; C = []; k = 24   # Schaft mit Rippen
+        for i, h in enumerate(np.linspace(-.25, .75, 9)):
+            for j2 in range(k): b = 2*np.pi*j2/k; rr = r*(.98 + .04*(j2 % 2) + (.05 if i in (2, 5) else 0)) + .03; V.append([c[0] + rr*np.cos(b), a[1] + .1 + h, c[2] + rr*np.sin(b)]); C.append(hexc(rand if i > 6 else farbe))
+        for i in range(8):
+            for j2 in range(k): A, B = i*k + j2, i*k + (j2 + 1) % k; T += [(A, A + k, B), (B, A + k, B + k)]
+        V = np.array(V); f.dazu('socken', Teil(V, np.array(T), np.array(C), f.W[q[cKDTree(P).query(V, k=5)[1]]].mean(1), kante=.6))
 def lorenz():
     f = Figur(dict(id=KN + 'lorenz', name='Lorenz', kopf=1.08, makro=dict(gender=1, age=.62, muscle=.62, weight=.86, height=.54)))
     haut_leben(f, 41, '#c97a60', '#c2937a', 30, .17); V = base()[0]; C = f.hautfarbe; rng = np.random.default_rng(4)
@@ -37,8 +55,8 @@ def lorenz():
     a, b = '#8fa4b8', '#3d5674'; hy = f.g('Hips')[1]
     ba = np.exp(-((f.V[:, 1] - hy - 1.15)/1.05)**2)*np.exp(-(f.V[:, 0]/1.25)**2)*SK((f.V[:, 2] - f.g('Spine')[2])/.6)*region(f, 'Hips', 'Spine', 'Spine1', 'Spine2', ab=.6); f.V[:, 2] += .62*ba; f.V[:, 1] -= .12*ba; f.Nk = normalen(f.V, koerper())   # Bauch
     f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', ab=.6) & (V[:, 1] < hy - .35), .15, a, falten=.06, glatt=4, mu=['streifen', b, 3.0])
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5), .19, a, falten=.06, glatt=4, mu=['streifen', b, 3.0]); rock(f, hy - f.V[:, 1].min() - 1.15, .03, a, mu=['streifen', b, 3.0]); f.teile['kleidung'][-1].V += f.teile['kleidung'][-1].N*[1, 0, 1]*.20; kragenring(f, a, .22, 22, .74, .88); knoepfe(f, '#e7e1d2', 4, .5, einreihig=True)
-    f.huelle(lambda V: region(f, 'Foot', 'ToeBase', ab=.35), .13, '#8a8378', falten=.012, glatt=34, name='socken', weg=False, mu=['streifen', '#b1543f', 2.2])
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.5), .19, a, falten=.06, glatt=4, mu=['streifen', b, 3.0]); rock(f, hy - f.V[:, 1].min() - 1.15, .03, a, mu=['streifen', b, 3.0]); f.teile['kleidung'][-1].V += f.teile['kleidung'][-1].N*[1, 0, 1]*.20; q = f.teile['kleidung'][-1].V; q[:, 2] += .50*np.exp(-(q[:, 0]/1.2)**2)*(q[:, 2] > f.g('Hips')[2]); kragenring(f, a, .22, 22, .74, .88); knoepfe(f, '#e7e1d2', 4, .5, einreihig=True)
+    socken(f, '#8a8378', '#b1543f')
     f.fertig(AUS + 'lorenz.glb')
 
 # ------------------------------------------------------------------ Notruf, 38: schmales Gesicht, lange gebogene Nase, Sommersprossen, rotblonder Dutt mit Bleistift
