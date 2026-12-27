@@ -115,6 +115,10 @@ def fuesse_um(f):
             m = t.W[:, k].sum(1) > .5; m &= t.V[:, 1] < p[1] + .9
             if m.mean() > .15: t.V = r(t.V, m); t.N = None if getattr(t, 'N', None) is None else np.where(m[:, None], t.N*[-1, 1, -1], t.N)
         m = f.W[:, k].sum(1) > .5; f.V[:] = r(f.V, m); f.Nk = np.where(m[:, None], f.Nk*[-1, 1, -1], f.Nk)
+        # Ferse deutlich: dunkler Absatz, helle Naht und Lasche hinten am Schuh
+        m = np.concatenate([t.V[(t.W[:, k].sum(1) > .5) & (t.V[:, 1] < p[1] + .3) & (abs(t.V[:, 0] - p[0]) < .5)] for t in f.teile['kleidung']]); u_ = m[m[:, 1] < m[:, 1].min() + .32]; zf = u_[:, 2].max(); x = np.median(m[m[:, 2] > zf - .3][:, 0]); kn = s + 'Foot'; y0 = m[:, 1].min()
+        for (a, b, c), g, fa in (((0, .13, zf - .24), (.62, .30, .52), '#140c0a'), ((0, .55, zf - .01), (.09, .56, .05), '#a8743c'), ((0, .84, zf + .0), (.20, .16, .06), '#a8743c')):
+            Q = np.array([[i, j, l] for i in (-.5, .5) for j in (-.5, .5) for l in (-.5, .5)])*g + [x, y0 + b, c]; T = np.array([(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]); f.an(kn, (Q[T].reshape(-1, 3), np.arange(36).reshape(-1, 3), np.tile(hexc(fa), (36, 1))), name='absatz', kante=.8)
 
 def fremde_haut(f):
     """Das wahre Gesicht: runde Augaepfel ohne Lider, Mund bis unter die Ohren mit zwei Zahnreihen, die Haut sitzt fremd auf und ist grob angenaeht."""
@@ -142,8 +146,8 @@ def fremde_haut(f):
         S.strich(P, .060, '#3a121a', 60, 'mitte', heben=.010); S.strich([(x*.965, 7.1 + (y - 7.1)*.972) for x, y in P], .026, '#b89c78', 60, 'mitte', heben=.030); Q = kurve(np.array(P), n); g = np.gradient(Q, axis=0); g /= np.linalg.norm(g, axis=1, keepdims=True)
         for i, (x, y) in enumerate(Q[1:-1]): m = np.array([-g[i+1, 1], g[i+1, 0]])*rng.uniform(.055, .085); sch = g[i+1]*rng.uniform(-.03, .03); S.strich([(x - m[0] - sch[0], y - m[1] - sch[1]), (x, y), (x + m[0] + sch[0], y + m[1] + sch[1])], .024, '#120608', 9, 'mitte', heben=.042)
     # an der linken Schlaefe hat sie sich geloest: darunter dunkel und nass, der Lappen haengt
-    for k, (x, y, w) in enumerate(((.455, 7.76, .13), (.475, 7.68, .19), (.49, 7.59, .19), (.50, 7.50, .13))): S.strich([(x - w*.55, y), (x, y + .012), (x + w*.42, y)], .11, '#2a070c' if k % 2 else '#3d0d14', 14, 'voll', heben=.046)
-    for x, y in ((.44, 7.70), (.52, 7.60), (.45, 7.55)): S.strich([(x - .02, y), (x + .02, y + .015)], .018, '#d08a86', 8, 'mitte', heben=.054)
+    for k, (x, y, w) in enumerate(((.455, 7.76, .13), (.475, 7.68, .19), (.49, 7.59, .19), (.50, 7.50, .13))): S.strich([(x - w*.55, y), (x, y + .012), (x + w*.42, y)], .11, '#14080c' if k % 2 else '#1d0c12', 14, 'voll', heben=.046)
+    for x, y in ((.44, 7.70), (.52, 7.60), (.45, 7.55)): S.strich([(x - .02, y), (x + .02, y + .015)], .018, '#6d6a78', 8, 'mitte', heben=.054)
     MO.lappen(h, (.47, 7.50), .34, .24, HF); MO.lappen(h, (.40, 7.72), .16, .12, HF)
     # Falten zu fester Haut: Zug zu den Naehten, keine Lachfalten
     for s in (1, -1):
