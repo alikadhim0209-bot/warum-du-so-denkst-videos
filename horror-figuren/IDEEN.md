@@ -8,7 +8,7 @@
 | (gerade nichts, weiter ab 27.12. 17:10 Uhr) | | |
 
 ## Warteliste, in dieser Reihenfolge
-**SCP ist pausiert (Ali, 27.12.):** „Stoppen wir kurz mit CP9. Zeig mal nochmal das CP096. Ich will es erstmal sehen, bevor du irgendwas damit machst.“ Nummer 1 bis 5 nicht starten und SCP-096 nicht anfassen, bis Ali es freigibt. Weiter mit Nummer 6.
+**SCP ist pausiert (Ali, 27.12.):** „Stoppen wir kurz mit CP9. Zeig mal nochmal das CP096. Ich will es erstmal sehen, bevor du irgendwas damit machst.“ Nummer 1 bis 5 nicht starten, bis Ali es freigibt. **SCP-096 wird seit dem 27.12. mittags nach Alis Durchsicht verbessert** (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Weiter mit Nummer 6.
 
 | Nr. | Idee | Kennwort | Buch und Stimmen |
 |---|---|---|---|

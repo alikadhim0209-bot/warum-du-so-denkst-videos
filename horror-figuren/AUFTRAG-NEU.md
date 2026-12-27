@@ -3,7 +3,7 @@
 Du baust genau einen Film für den Kanal Horror Stories. Sofort anfangen, keine Freigabe abwarten. Deutsch, kurz, ohne Fachbegriffe. Kurzfilm rund 2 Minuten, 1080x1920, 30 echte Bilder pro Sekunde.
 
 ## Zuerst ganz lesen (Ordner `horror-figuren/`)
-1. `REGELN-NATUERLICH.md` (21 Punkte und „Raum zeigen“), geht allem Älteren vor.
+1. `REGELN-NATUERLICH.md`, geht allem Älteren vor. **Zuerst die 13 festen Regeln aus Alis Durchsicht von SCP-096** (Arme, Kabel, Halten, Öffnen, Aufheben, Aufstützen, Untertitel, Details), dann die 21 Punkte und „Raum zeigen“.
 2. `PHYSIK.md` (Schwerkraft, Gewicht, Schatten, Wasser, Wind; für Monster besonders Abschnitt 11), Helfer `film/physik.py`.
 3. `WELT3D.md` (Regel 11: 12 Techniken für 3D-Welten wie im Film) und `VORSCHAUBILDER.md` (Regel 12: 10 Bildideen).
 4. `FILMREGELN.md` ganz, besonders „Wie ein Film am Stück“, „Leute länger halten“, „Hände“, „Kein schwarzes Schlussbild“, „Schreckmomente und Spannung“.
@@ -29,6 +29,7 @@ Erster Satz und erstes Bild greifen sofort. Gespräche zwischen Menschen statt v
 Beim ersten Mal richtig bauen: erst Einstellungsliste, dann kleine Vorschau, dann rechnen. **Sparsam:** keine Unteragenten, keine Workflows, höchstens eine Reparaturrunde. Gemeinsame Bausteine und Regeldateien nicht ändern, eigene Dateien tragen dein Kennwort. Höchstens zwei große Videoberechnungen gleichzeitig. Oft auf deinen eigenen Zweig pushen, kein Pull Request.
 
 ## Abgeben
+Vorher die 13 festen Regeln einzeln abhaken und das Ergebnis je Punkt mitschicken. Jede Stelle, an der eine Hand etwas anfasst, als dichte Bildfolge ansehen (mindestens 8 Bilder je Sekunde).
 `horror-figuren/<name>.mp4` (unter 80 MB, −16 bis −14,5 LUFS, Spitze unter −1 dB, `freezedetect=n=-60dB:d=0.4` und `blackdetect` ohne Fund), `<name>-texte.md` (Titel, Beschreibung mit Hashtags oben, Tags, neuer erster Kommentar), zwei Titelbilder in `titelbilder/` nach `VORSCHAUBILDER.md`: eine Bildidee, die zur Geschichte passt (für Horror besonders 4 Überwachungskamera, 5 Augen verdeckt, 7 anderer Kopf), nur was im Film vorkommt, einmal ohne Text und einmal mit höchstens 4 Wörtern; die Nummer der Idee in die Texte-Datei schreiben. **Nichts hochladen, nichts einplanen, keinen Entwurf anlegen.** Dann per send_message an session_01SHYkbghMWoEWpur8u6jC1r: Commit, Länge, Messzeilen vom Schreckton, ehrliche Schwächen. Auch Fragen zuerst dorthin.
 
 ## Zusätzlich für SCP-Filme
