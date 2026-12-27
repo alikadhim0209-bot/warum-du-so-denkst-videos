@@ -294,3 +294,5 @@ Technik: Bodennebel in zwei Schichten, Tau, Pfützen spiegeln, Atem, Rauch aus d
 
 ## 6. Fertig heißt
 `check` ohne Fehler · Kapitel stumm gerendert (1920×1080, 60 Bilder/s) · mit 4 Bildern je Sekunde ganz angesehen, auch von jemandem, der es nicht gebaut hat · `engine/standbild.py` ohne Meldung · Datei nach `uebergabe/ep11/NN_kapitel.mp4` (unter 90 MB) und Geräusche `uebergabe/ep11/events_<teil>.json` · gepusht · eine kurze Meldung an die Leitung.
+
+**Endfahrten:** Nach jeder `--final`-Fahrt die letzte Zeile `Luecken` ansehen. Über 0,15 % eine Stütze an der schlechtesten Stelle ergänzen und neu rechnen, sonst verschmiert der Bildrand. Kreisfahrten sind am heikelsten.
