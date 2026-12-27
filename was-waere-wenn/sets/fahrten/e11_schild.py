@@ -28,3 +28,12 @@ F = {
     'a_flug': (_f(((-4.8, -1.0, 2.9), (9, .9, 1.6), 26), ((-16.5, -5.4, 8.6), (12, 1, 1.2), 24), 7), _Z + [_weg(50)]),
 }
 fahrten('e11_schild', F)
+# Teil D (Kap. 22): Gesichter nah, Nils von hinten nah
+_g = lambda a, b, u: tuple(p + (q - p) * u for p, q in zip(a, b))
+fahrten('e11_schild', {
+    # Schwenk ueber drei Gesichter, wie Nils sie ansieht: Mama, Frau Becker, Herr Brandt
+    'a_d_reihe': ([(p, z, 38) for p, z in (((.0, .15, 1.5), (-1.9, .75, 1.36)), ((-.02, .1, 1.5), (-2.15, .3, 1.36)), ((-.05, 0, 1.5), (-2.5, -.35, 1.33)), ((-.02, -.12, 1.52), (-2.15, -.85, 1.42)), ((.05, -.25, 1.54), (-1.7, -1.35, 1.5)))], _Z),
+    'a_d_du': (_f(((.28, .72, 1.3), (-1.0, 1.55, 1.12), 34), ((.1, .84, 1.26), (-1.0, 1.55, 1.13), 35), 1), [_Z[0], _Z[1]]),
+    # hinter Nils auf der Strasse: Hand in die Tasche, etwas faellt
+    'a_d_tele': (_f(((34.6, -.5, _nz(34.6) + 1.15), (38.6, .62, _nz(38.6) + 1.0), 36), ((35.0, -.4, _nz(35) + 1.12), (38.6, .62, _nz(38.6) + 1.0), 37), 1), [_weg(38.4)]),
+})
