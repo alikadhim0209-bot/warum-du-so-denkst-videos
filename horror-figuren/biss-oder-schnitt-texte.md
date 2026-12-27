@@ -25,7 +25,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Erster Kommentar:** Biss oder Schnitt, woran habt ihr es gesehen? Schreibt A oder B.
 
-**Titelbild, ohne Text:** Sekunde 92,4, Levin weinend vor der Tür, Blut am hellen Ärmel, hinter ihm die anderen (verrät keinen Ausgang).
+**Titelbild, ohne Text:** Sekunde 92,6, Levin verzweifelt vor der Tür, Blut am hellen Ärmel, hinter ihm die anderen (am fertigen Video geprüft, kein Untertitel im Bild, verrät keinen Ausgang).
 
 ## Die Geschichte
 **Regel:** Wer gebissen wird, verwandelt sich. Bei jedem dauert es verschieden lang.
