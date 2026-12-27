@@ -22,6 +22,6 @@ Kommentar: Wessen Feuer ist es jetzt: Aces oder Sabos?
 Titel: Warum bricht ein Mann zusammen, als er vom Tod eines Fremden liest? | Sabos Leben
 Kommentar: Welcher Moment hat dich am meisten getroffen: der Hut im Wasser, die Zeitung oder das Wiedersehen?
 
-## Stand 27.12.2026: liegt bei „Ungeplant“ (Metricool-Entwürfe, kein Termin ohne Alis Ja)
-Teil 1: YT 488502436, IG+TT 488502524 · Teil 2: 488502604, 488502700 · Teil 3: 488502788, 488502906 · Ganzer Film: YT 488503129, TT 488503283
-Vorschlag: Teile 30.12. 10/16/22 Uhr, ganzer Film 31.12. 17 Uhr. Beim Einplanen in den Teilen „ab 31.12. auf YouTube“ schreiben.
+## Stand 27.12.2026: zweite Fassung (Fehler behoben) ist eingeplant, Alis Ja kam über die Zentrale
+Teil 1, 30.12. 10 Uhr: YT 488662931, IG+TT 488664078 · Teil 2, 30.12. 16 Uhr: 488663069, 488664103 · Teil 3, 30.12. 22 Uhr: 488663193, 488664128 · Ganzer Film, 31.12. 17 Uhr: YT 488663445, TT 488664150
+Offen: Klingt der gerufene Name „Ace!“ (ganzer Film 3:49) wie „Eis“? Nur Alis Ohr kann das entscheiden.
