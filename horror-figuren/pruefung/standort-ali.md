@@ -41,3 +41,6 @@ Ein Griff für alles: Das Handy hängt fest am Handknochen, die Finger werden an
 
 ## Abnahme
 Je Punkt 1 bis 8 „erfüllt“ oder ehrlich „noch nicht gut“, mit dichten Bildfolgen (mindestens 8 Bilder je Sekunde) von jedem Griff, dem Spiegel und dem Schluss. Der stärkste Schreck bleibt am Ende des Films, `film/schreckton.py` neu laufen lassen.
+
+## Stand 27.12. nachmittags: alle 8 Punkte umgesetzt, geprüft
+Endfassung `50daf924d19d9c28f7ccf6c8e199d38a05f47d64/horror-figuren/standort.mp4`, 1:48. Schreckton bestanden (43,93 / 81,31 / 103,61 s), kein Standbild, kein Schwarzbild, „Hier … bin … ich“ in allen Mitschriften verständlich, Handy-Zeigen in dichter Bildfolge gut. Liegt bei Ali zum Ansehen, **nicht eingeplant**. Offen: Vermissten-Foto und animierte Untertitel (Frage an Ali).
