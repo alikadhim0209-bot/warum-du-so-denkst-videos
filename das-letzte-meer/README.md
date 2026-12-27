@@ -6,7 +6,12 @@ Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Klei
 - `web/` – drehbare 3D-Welt für den Browser (Three.js)
 - `src/` – alle Skripte
 
-## Neuer Held (Auswahl läuft)
+## Fest entschieden
+
+- Waffe: **„Ebbe & Glut“** (seit 27.12.2026). Zwei runde Sichelhälften mit Kette und schwebendem Sonnenkern: rechts die Mondklinge, links die Sonnenklinge (`waffe_held.py`, Klasse `MondSonne`; Bild: `auswahl5/1_waffe_mond_und_sonne.jpg`)
+- Held: Figur 81, dunkellila Augen, kurzer Vollbart, Haare flach nach hinten gegelt, Narben aus `narben_wahl.json`
+
+## Neuer Held (Auswahl, abgeschlossen)
 
 - `held2/1_gesichter_1_bis_10.jpg` – 10 Gesichter zur Auswahl
 - `held2/2_held_mit_schwert.jpg`, `held2/3_held_muskeln.jpg` – neuer, muskulöser Held (hier mit Gesicht 1)
