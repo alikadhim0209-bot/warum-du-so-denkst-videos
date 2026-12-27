@@ -40,3 +40,5 @@ Fertig: `df084fc18cbd501dc3250b7232334bcb76454713/horror-figuren/sirene.mp4`, 2:
 **Stand 27.12., 15:15 Uhr:** Herzrasen neu, `512dc55db354e808d094a4fd1272d53ffa54b53c`, Ali zum Anhören geschickt. In Arbeit: animierte Untertitel (feste Regel), 1:02 etwas verständlicher, Abhaken nach FEHLERLISTE.md.
 
 **Fehlerliste abgehakt (f6a1576, sirene-abnahme.md):** Punkte 1 bis 9 daraus werden behoben (Türflimmern, Lächeln bei 1:29, Sirenendach, Hand an Haustür, Dorfleute reagieren, Baumstamm bei 1:25, Zacken an der Jacke, Zeigefinger, Fußrutschen). Nahe Einstellungen bleiben, weil Ali die Kameraperspektive behalten wollte. Dazu Herz bei 25–35, 55–60, 70–75 s stärker.
+
+**27.12., 17:20 Uhr, fertige Fassung 6f556cae (6f556caee2969f28517d2c99b061784c6a1f4272):** animierte Untertitel, Türen, Zeigefinger, Reaktionen der Dorfleute, Sirenendach gut. Mitschrift stimmt, nur „oben“ bei 1:03 undeutlich (Untertitel zeigt es, Aufnahme selbst ist klar). −15,1 LUFS, −2,3 dB. An Ali geschickt, nicht einplanen ohne Ja.
