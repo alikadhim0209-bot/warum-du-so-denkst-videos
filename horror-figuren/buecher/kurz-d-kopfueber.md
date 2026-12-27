@@ -2,6 +2,8 @@
 
 **Kennwort:** `kopfueber` · **Neufassung von:** „Was steht da um 3 Uhr nachts kopfüber in seinem Vorgarten?“ · **Bestellung 26.12.**
 
+**Ali hat das alte Video am 27.12. noch einmal selbst geschickt:** „Diese video im neuen stil machen. WICHTIGE REGELN DIE DIE WELT ZEIGEN NICHT NUR ALLES SO NAH AN CHARS.“ Zuerst das Original ganz ansehen (`https://static.metricool.com/planner/202612/8356396-file-2133650481109965472.mp4`, 3:20, eigenes Video; Übersicht und Mitschrift im privaten Repo `vorlagen/kopfueber-*`). Seine Stärken übernehmen: verschneiter Vorgarten mit Zaun und Haus, Küche, Leitstelle, Streifenwagen auf der Straße, Karte, **Grundriss des Hauses von oben**. Viel weite Bilder: Lorenz klein am Fenster mit dem ganzen Zimmer, Garten von oben, Haus von außen, Waldstraße mit dem Streifenwagen. Schlusstafel und Schwarz weglassen.
+
 **Logline:** Ein Mann ruft um drei Uhr nachts den Notruf: In seinem Vorgarten tanzt jemand im Schnee. Barfuß. Als hielte er jemanden im Arm. Und das stimmt auch.
 
 **Was wirklich passiert:** Es waren von Anfang an zwei. Der eine tanzt draußen und zieht die Blicke auf sich. Seine Tanzpartnerin ist längst im Haus. Wer sie sieht, muss mittanzen.
