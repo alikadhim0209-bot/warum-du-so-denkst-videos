@@ -80,12 +80,20 @@ for t, d, g in [(6.0, .5, .05), (7.4, .5, .05), (35.6, .5, .05), (37.3, .5, .06)
     if not stumm(t, d): puste(t, d, g)
 wn = tief_(filt(k('frau_schluchzt'), 120, 3600), .70); wn = norm(rand(wn[int(max(0, anschlag(wn) - .02)*SR):][:int(1.1*SR)], .02, .3)); leg(fx, wn_t := ZT['s'][38] + .10, wn, .045)
 # ---- Spannung: beim Tanz keine Musik, nur ein ganz tiefer Ton; Herz, wenn er Angst hat
-dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)]); tpp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; hz_ = [rms(filt(k(f'herz_schneller_{i}'), 40, 2500)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]; hs = rms(filt(k('herzschlag'), 35, 1800))
+dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)]); tpp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
 teppich(mus, dr, .02, a('stopp', 2.3), [(0, .5), (20, .8), (36, 1.1)], .009, 0, 0, .3, .2)
 for t0, t1, g, i in ((a('stopp', 2.9), a('riegel'), .013, 0), (a('riegel'), T1 - 1.65, .015, 1), (T1 + 1.6, a('tropf', -.05), .012, 0), (a('tropf', .9), T2 - .95, .017, 1), (T2 + 2.2, a('N8', -.1), .011, 0), (a('fahrt'), FL + .28, .016, 1)): teppich(mus, tpp[i], t0, t1, [(t0, .4), (t0 + 1.5, .8), (t1, 1.35)], g, 2 + i, 0, .4, .08); teppich(mus, dr, t0, t1, [(t0, .5), (t1, 1.2)], g*.7, 3*i, 0, .3, .06)
 def bis(x, t0, t1, g, kurve=(.25, 1)): n = min(len(x), int((t1 - t0)*SR)); leg(mus, t1 - n/SR, rand(x[-n:]*np.linspace(*kurve, n), .8, .06), g)
-bis(hs, 31.4, 43.6, .022); bis(ge[0], 41, a('grins', 1.1), .012); bis(hz_[0], 50.8, 60.1, .024); bis(hz_[1], 60.1, T1 - 1.65, .030, (.7, 1)); bis(ge[1], 57.6, T1 - 1.65, .014); bis(hz_[0], 69, 77.6, .024, (1, .5)); bis(hz_[1], 81.2, T2 - .95, .032, (.5, 1)); bis(ge[0], 88.2, T2 - .95, .018); bis(hz_[0], 107, FL + .28, .022, (.4, 1)); bis(ge[1], 112.4, FL + .28, .018)
-for t, d in ((T1, 1.55), (T2, .90), (T3, .72)): leer(mus, t, d, .05); leer(at, t, min(d, .7), .3); leer(wes, t, .8, .1); leer(amb, t, min(d, 1.1), .3, .22)
+bis(ge[0], 41, a('grins', 1.1), .012); bis(ge[1], 57.6, T1 - 1.65, .014); bis(ge[0], 88.2, T2 - .95, .018); bis(ge[1], 112.4, FL + .28, .018)
+# Herz, das man auf dem Handy hoert: eigene Spur, Schlaege im Bild vorn, Teppich darunter leiser
+hrz = np.zeros((N, 2)); HERZ = []
+SCHL = {'herzschlag_handy': [.26, 1.18, 2.10, 3.02, 3.92, 4.90, 5.82, 6.77, 7.72, 8.67, 9.51, 10.43, 11.35], 'herzrasen_handy': [.25, .58, 1.05, 1.51, 1.95, 2.45, 2.91, 3.37, 3.86, 4.33, 4.76, 5.21, 5.67, 6.14, 6.60, 7.17, 7.51, 7.96, 8.46, 8.91, 9.39, 9.87, 10.34, 10.76, 11.22, 11.66]}
+def herz(n, t0, t1, g0, g1):
+    x = k(n); x = x/np.abs(x).max(); t = t0; P = SCHL[n]
+    while t < t1 - .3:
+        L = min(11.0 if n == 'herzschlag_handy' else 10.95, t1 - t); i0 = int((P[0] - .08)*SR); y = x[i0:i0 + int(L*SR)]; y = rand(y, .01, .04); q = np.interp(np.arange(len(y))/SR + t, [t0, t1], [g0, g1]); leg(hrz, t, y*q, 1.); HERZ.extend(t + p - P[0] + .08 for p in P if p - P[0] + .30 < L); t += L
+herz('herzschlag_handy', a('stopp', 2.6), a('N3', -.1), .16, .22); herz('herzrasen_handy', a('N4'), T1 - 1.65, .22, .34); herz('herzrasen_handy', T1 + 1.7, a('N6'), .32, .24); herz('herzschlag_handy', a('M9', -.1), a('tropf', -.1), .22, .26); herz('herzrasen_handy', a('tropf', .9), T2 - .95, .28, .38); herz('herzrasen_handy', a('fahrt', .3), FL + .28, .16, .32); json.dump([round(float(t), 3) for t in sorted(HERZ)], open(B + '/herz.json', 'w'))
+for t, d in ((T1, 1.55), (T2, .90), (T3, .72)): leer(hrz, t, d, .03); leer(mus, t, d, .05); leer(at, t, min(d, .7), .3); leer(wes, t, .8, .1); leer(amb, t, min(d, 1.1), .3, .22)
 leer(fx, T3, .62, .08); leer(amb, T3, .62, .12, .10)
 leg(amb, T1 - 1.25, tief_(norm(filt(k('klassentreffen_kreide_kreischt'), 900, 5000))[:int(.5*SR)], .6)*0, 0)
 # ---- Schreckmomente
@@ -107,7 +115,7 @@ x = spur('notruf'); m_ = maske('l'); y = hall(filt(x, 80), .22, 3500, .05)[:N]; 
 x = spur('polizist'); m_ = maske('w'); y = hall(filt(x, 90), .10, 3000, .10)[:N]; sp += np.stack([y*m_ + fern(x, 7, 3000)*(1 - m_)]*2, 1)*1.05
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); sp *= np.clip(.062/np.maximum(h, 1e-6), None, 1)[:, None]**.75*1.4; duck = 1 - .5*np.clip(h/.05, 0, 1)
 b = uniform_filter1d(np.clip(maximum_filter1d(h, int(.4*SR))/.03, 0, 1), int(.25*SR)); md = 1 - .82*b; wd = 1 - .75*b; sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
-HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None] + hrz*(1 - .55*b)[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); R = [(q, int(z['a']*SR), int(z['b']*SR)) for q, z in Z.items() if z.get('w')]
 print('Abstand Stimme zu allem dB:', ' '.join(f'{q}:{db(sp[i:j]*.92) - db(HG[i:j]):.0f}' for q, i, j in R)); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))

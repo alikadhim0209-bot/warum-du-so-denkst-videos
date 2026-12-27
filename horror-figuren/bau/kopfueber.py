@@ -99,8 +99,19 @@ def gewichte_nah(f, V):
 # ------------------------------------------------------------------ Der Taenzer, 2,30 m
 TH = '#a7aba8'
 koepfe.KOEPFE[KN + 'taenzer'] = K_(dict(kopf=['hager', ('lang', .85), ('eierkopf', .3)], kiefer=[('lang', .9), ('breit', .5)], augen=['tief', ('gross', 1.3), ('weit', .5)], nase=('winzig', 1.6), mund=[('breit', 1.2), 'duenn'], ohr=('anliegend', 1.), wange=('hohl', 1.7), stirn='schlaefen'),
-    dict(brauen=0, nase='punkte', falten=0, stirn=0, ringe=0, lidform='rund', lid=.012, unter=0, ecken=0, kinn=0, mund=0), dict(haut=TH, lippe='#7c7276', wange=None, ringstark=1., ring='#3b3741', mund='#0c0406'), augen=dict(rp=.0, ri=.30, iris='#c3cac6', weiss='#dfe2da', pupille='#aab4b2', rand='#b7beba', adern=True), mund=dict(zahn='#cdbf98', gross=1.35, zunge='#4a2a30', fleisch='#3a1c22'))
+    dict(brauen=0, nase='punkte', falten=0, stirn=0, ringe=0, lidform='rund', lid=.012, unter=0, ecken=0, kinn=0, mund=0), dict(haut=TH, lippe='#7c7276', wange=None, ringstark=1., ring='#3b3741', mund='#0c0406'), augen=dict(rp=.0, ri=.05, iris='#ffffff', weiss='#ffffff', pupille='#ffffff', rand='#ffffff', adern=False), mund=dict(zahn='#cdbf98', gross=1.35, zunge='#4a2a30', fleisch='#3a1c22'))
 ARM = (1.50, 1.62)
+FINGER = {'Hand' + a + str(i): z for a in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb') for i, z in ((1, 1.42), (2, 1.42), (3, 1.30))}
+def finger(f, mx, duenn=.70, haut='#8d9093', gelenk='#5c5860', kuppe='#2e2a30'):
+    """Lange graue Finger: Glieder duenn, Gelenke stehen als Knoten heraus, Kuppen dunkel."""
+    n = f.names
+    for s in ('Left', 'Right'):
+        for fi in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb'):
+            for i in (1, 2, 3):
+                k = s + 'Hand' + fi + str(i); w = f.W0[:, n.index('mixamorig:' + k)]; a, b = f.J['mixamorig:' + k]; l = np.linalg.norm(b - a); ax = (b - a)/l; u = (f.V - a) @ ax; ac = a + np.outer(u, ax); kn = np.exp(-(u/(.24*l))**2) + (np.exp(-((u - l)/(.24*l))**2) if i < 3 else 0)
+                z = duenn + .42*np.clip(kn, 0, 1); f.V += (ac - f.V)*(w*(1 - z))[:, None]; mx(haut, .55*w); mx(gelenk, .60*w*np.clip(kn, 0, 1)*(1 if i > 1 else .8)); 
+                if i == 3: mx(kuppe, .85*w*SK((u - .30*l)/(.6*l)))
+    f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen()
 def knochig(f, dicke, seed, flecken, rippen=.055, bauch=.42, wirbel=True, schief=0.):
     """Haut und Knochen: Glieder duenn, Rippen, eingefallener Bauch, verschobene Halswirbel, fleckige nasse Haut."""
     V0 = base()[0]; n = f.names; w = lambda *k: f.W0[:, [n.index('mixamorig:' + x) for x in k]].sum(1); rng = np.random.default_rng(seed); V = f.V
@@ -125,15 +136,15 @@ def knochig(f, dicke, seed, flecken, rippen=.055, bauch=.42, wirbel=True, schief
     for s in ('Left', 'Right'): beule([f.g(s + 'ForeArm'), f.g(s + 'Hand'), f.g(s + 'Leg'), f.g(s + 'Foot')], [.36, .22, .46, .26], .12, '#8e8a90', .4)
     for _ in range(170): c = f.V[rng.integers(len(f.V))]; r = rng.uniform(.10, .46); mx(rng.choice(flecken), np.exp(-(np.linalg.norm(f.V - c, axis=1)/r)**2)*rng.uniform(.12, .36))
     for s in ('Left', 'Right'):
-        for fi in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'): mx('#4a4650', np.exp(-(np.linalg.norm(f.V - f.g(s + 'Hand' + fi + '3', 1), axis=1)/.34)**2)*.8)
+        for fi in ('Thumb', 'Index', 'Middle', 'Ring', 'Pinky'): mx('#4a4650', np.exp(-(np.linalg.norm(f.V - f.g(s + 'Hand' + fi + '3', 1), axis=1)/.16)**2)*.4)
         mx('#5b5058', np.exp(-(np.linalg.norm(f.V - f.g(s + 'ToeBase', 1), axis=1)/.55)**2)*.7)
     kf = w('Head')*(V0[:, 2] > .3)
     for s in (1, -1): f.V[:, 2] -= .08*kf*np.exp(-(((V0[:, 0] - .43*s)/.15)**2 + ((V0[:, 1] - 6.95)/.16)**2)); mx('#5e5a62', .5*kf*np.exp(-(((V0[:, 0] - .50*s)/.13)**2 + ((V0[:, 1] - 7.02)/.16)**2))); mx('#2e2a34', .75*kf*np.exp(-(((V0[:, 0] - .31*s)/.20)**4 + ((V0[:, 1] - 7.27)/.16)**4)))
     f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen(); return rng, w, mx
 
-def menschenzahn(h, x, y, auf, l, b, farbe, dreh_=0., vor=.0):
+def menschenzahn(h, x, y, auf, l, b, farbe, dreh_=0., vor=.0, spitz=False):
     """Schmaler echter Schneidezahn: flache, gerundete Schaufel; Hals dunkel im Fleisch."""
-    p, n, w, M = h.punkt(x, y); r = np.array([0, auf, 0.]); r -= n*(r @ n); r /= np.linalg.norm(r); q = np.cross(r, n); r = r*np.cos(dreh_) + q*np.sin(dreh_); q = np.cross(r, n); V = []; C = []; T = []; U = [(-.25, .62), (0, .78), (.25, .95), (.6, 1.), (.88, .96), (.98, .80), (1.02, .45)]; m = 10
+    p, n, w, M = h.punkt(x, y); r = np.array([0, auf, 0.]); r -= n*(r @ n); r /= np.linalg.norm(r); q = np.cross(r, n); r = r*np.cos(dreh_) + q*np.sin(dreh_); q = np.cross(r, n); V = []; C = []; T = []; U = [(-.25, .62), (0, .78), (.25, .95), (.6, 1.), (.88, .96), (.98, .80), (1.02, .45)] if not spitz else [(-.25, .80), (0, 1.), (.2, .97), (.45, .76), (.7, .47), (.88, .22), (1.02, .05)]; m = 10
     for u, k in U:
         for j in range(m): a = 2*np.pi*j/m; V.append(p + r*l*u + q*b*k*np.sign(np.cos(a))*abs(np.cos(a))**.6 + n*(.034 + vor + .030*k*np.sin(a) - .010*u)); C.append(hexc('#4b2c2a')*(1 - SK((u + .15)/.45)) + hexc(farbe)*SK((u + .15)/.45))
     for i in range(len(U) - 1):
@@ -142,30 +153,36 @@ def menschenzahn(h, x, y, auf, l, b, farbe, dreh_=0., vor=.0):
     T = np.array(T); nn = normalen(np.array(V), T); 
     if (nn[2*m:3*m]*(np.array(V[2*m:3*m]) - np.mean(V[2*m:3*m], 0))).sum() < 0: T = T[:, ::-1]
     h.dazu(np.array(V), T, np.array(C), w, M, kante=.42, name='zahnreihe')
-def ohrmaul(f, rng, farben, bis=.63, hoch=7.03, tief=6.52, n=15, l=.105, lippe='#5a4a50'):
+def ohrmaul(f, rng, farben, bis=.63, hoch=7.03, tief=6.52, n=15, l=.105, lippe='#5a4a50', dick=1., fleisch='#4a1f26', spitz=False, zb=.0205):
     """Der Mund reicht bis zu den Ohren: dunkles Zahnfleisch, oben und unten je eine Reihe schmaler Menschenzaehne."""
-    h = Haft(f); my = lambda x: tief + (hoch - tief)*(abs(x)/bis)**2.1 + .055; halb = lambda x: .125*(1 - .72*(abs(x)/bis)**3); X = np.linspace(-bis, bis, 41)
-    for z, d in ((0, .19), (.55, .15), (-.55, .15)): f.st.strich([(x, my(x) + z*halb(x)) for x in X], d*.62, '#170609', 60, 'mitte', heben=.007)
-    f.st.strich([(x, my(x) + halb(x)*.86) for x in X], .062, '#4a1f26', 60, 'mitte', heben=.011); f.st.strich([(x, my(x) - halb(x)*.86) for x in X], .062, '#4a1f26', 60, 'mitte', heben=.011)
-    f.st.strich([(x, my(x) + halb(x)*1.18) for x in X], .036, lippe, 60, 'mitte', heben=.016); f.st.strich([(x, my(x) - halb(x)*1.18) for x in X], .036, lippe, 60, 'mitte', heben=.016)
+    h = Haft(f); my = lambda x: tief + (hoch - tief)*(abs(x)/bis)**2.1 + .055; halb = lambda x: .125*dick*(1 - .72*(abs(x)/bis)**3); X = np.linspace(-bis, bis, 41)
+    for z, d in ((0, .19), (.55, .15), (-.55, .15)): f.st.strich([(x, my(x) + z*halb(x)) for x in X], d*.62*dick, '#170609', 60, 'mitte', heben=.007)
+    f.st.strich([(x, my(x) + halb(x)*.86) for x in X], .062*(1 + .3*(dick - 1)), fleisch, 60, 'mitte', heben=.011); f.st.strich([(x, my(x) - halb(x)*.86) for x in X], .062*(1 + .3*(dick - 1)), fleisch, 60, 'mitte', heben=.011)
+    f.st.strich([(x, my(x) + halb(x)*1.18) for x in X], .036*(1 + 1.1*(dick - 1)), lippe, 60, 'mitte', heben=.016); f.st.strich([(x, my(x) - halb(x)*1.18) for x in X], .036*(1 + 1.1*(dick - 1)), lippe, 60, 'mitte', heben=.016)
     f.st.strich([(x, my(x) + halb(x)*1.36) for x in X[3:-3]], .012, '#2c2229', 60, 'mitte', heben=.012); f.st.strich([(x, my(x) - halb(x)*1.36) for x in X[3:-3]], .012, '#2c2229', 60, 'mitte', heben=.012)
     for s in (1, -1):   # Winkel eingerissen, Falten bis zum Ohr
         for q in (0, .05, -.05): f.st.strich([(s*bis*.96, hoch + .05 + q*.4), (s*(bis + .03), hoch + .11 + q), (s*(bis + .05), hoch + .19 + q*1.6)], .014, '#2c2229', 12, 'ende', heben=.010)
         for q in range(3): f.st.strich([(s*(.40 + .06*q), 6.98 + .03*q), (s*(.47 + .05*q), 6.90 + .04*q), (s*(.51 + .045*q), 6.80 + .05*q)], .010, '#4e4852', 14, 'mitte', heben=.009)
     xs = [np.sign(u)*bis*.95*abs(u)**1.08 for u in np.linspace(-1, 1, 2*n)]
     for i, x in enumerate(xs):
-        k = 1 - .45*(abs(x)/bis)**2; b = .0205*k*rng.uniform(.9, 1.1)
-        menschenzahn(h, x, my(x) + halb(x)*.80, -1, l*k*rng.uniform(.92, 1.1), b, rng.choice(farben), rng.normal(0, .07), .008); menschenzahn(h, x + .010, my(x) - halb(x)*.80, 1, l*k*rng.uniform(.84, 1.04), b*.95, rng.choice(farben), rng.normal(0, .07))
+        k = 1 - .45*(abs(x)/bis)**2; b = zb*k*rng.uniform(.9, 1.1)
+        menschenzahn(h, x, my(x) + halb(x)*.80, -1, l*k*rng.uniform(.92, 1.1), b, rng.choice(farben), rng.normal(0, .07), .008, spitz); menschenzahn(h, x + .010, my(x) - halb(x)*.80, 1, l*k*rng.uniform(.84, 1.04), b*.95, rng.choice(farben), rng.normal(0, .07), 0., spitz)
     return h
 def taenzer():
-    f = Figur(dict(id=KN + 'taenzer', name='Taenzer', kopf=1.10, makro=dict(gender=1, age=.66, muscle=.16, weight=.0, height=.74), strecken=dict(Neck=1.7, Arm=ARM[0], ForeArm=ARM[1], Hand=1.38, UpLeg=1.16, Leg=1.28)))
-    rng, w, mx = knochig(f, (('Arm', .60), ('ForeArm', .56), ('UpLeg', .58), ('Leg', .56), ('Neck', .70)), 23, ['#7f858a', '#8d8389', '#bcbfb8', '#6f7a78', '#7b6d70'], .085, .42, True, 1.); f.f['nagel'] = '#4a443c'
-    f.striche_gesicht().augen(glanz=False).mund(); S = f.st
-    for s in (1, -1):   # lidlos: Augen liegen offen in roten Raendern
-        S.strich([(s*(.31 + .175*np.cos(a)), 7.285 + .118*np.sin(a)) for a in np.linspace(0, 2*np.pi, 26)], .030, '#6e3a40', 40, 'voll', heben=.010); S.strich([(s*(.31 + .215*np.cos(a)), 7.28 + .16*np.sin(a)) for a in np.linspace(3.4, 6.1, 12)], .016, '#2c2630', 24, 'mitte', heben=.009)
-        for P in ([(.42*s, 7.56), (.48*s, 7.78), (.42*s, 8.0)], [(.20*s, 7.56), (.15*s, 7.80), (.22*s, 8.05)], [(.52*s, 7.30), (.62*s, 7.40), (.66*s, 7.58)]): monster.ader(f, P, rng, .012, '#4c4a62', 3)
-    h = ohrmaul(f, rng, ['#d8cba4', '#c9b98c', '#e2d8b8', '#b9a674']); 
-    for x in (-.38, .12, .44): monster.faden(h, (x, 6.60 + .5*x*x), None, .010, '#a9b0ac', haengt=.20 + .2*abs(x))
+    f = Figur(dict(id=KN + 'taenzer', name='Taenzer', kopf=1.10, makro=dict(gender=1, age=.66, muscle=.16, weight=.0, height=.74), strecken=dict(Neck=1.7, Arm=ARM[0], ForeArm=ARM[1], Hand=1.38, UpLeg=1.16, Leg=1.28, **FINGER)))
+    rng, w, mx = knochig(f, (('Arm', .60), ('ForeArm', .56), ('UpLeg', .58), ('Leg', .56), ('Neck', .70)), 23, ['#7f858a', '#8d8389', '#bcbfb8', '#6f7a78', '#7b6d70'], .085, .42, True, 1.); finger(f, mx); f.f['nagel'] = '#1d191b'
+    V0 = base()[0]; kf = SK((w('Head')*(V0[:, 2] > .05) - .3)/.5); mx('#e9ebe8', .86*kf*np.exp(-(np.abs(V0[:, 1] - 7.1)/1.05)**6))
+    for s in (1, -1):   # tiefschwarze Augenhoehlen, nach aussen violett auslaufend
+        d = np.sqrt(((V0[:, 0] - .315*s)/.285)**2 + ((V0[:, 1] - 7.275)/.275)**2); mx('#5b4a66', .80*kf*SK((1.30 - d)/.45)); mx('#050407', kf*SK((1.02 - d)/.30)); f.V[:, 2] -= .075*kf*SK((1.05 - d)/.7)
+        mx('#8f8794', .55*kf*np.exp(-(((V0[:, 0] - .50*s)/.10)**2 + ((V0[:, 1] - 6.98)/.14)**2)))
+    f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen()
+    f.striche_gesicht().augen(glanz=False, art='licht', r=1.16).mund(); S = f.st
+    for s in (1, -1):
+        S.strich([(s*(.315 + .26*np.cos(a)), 7.275 + .25*np.sin(a)) for a in np.linspace(3.5, 6.0, 14)], .013, '#3c2f45', 26, 'mitte', heben=.009); S.strich([(s*(.315 + .32*np.cos(a)), 7.265 + .31*np.sin(a)) for a in np.linspace(3.8, 5.7, 12)], .010, '#6d6076', 22, 'mitte', heben=.009)
+        for P in ([(.40*s, 7.60), (.47*s, 7.80), (.42*s, 8.0)], [(.18*s, 7.60), (.13*s, 7.82), (.20*s, 8.05)], [(.61*s, 7.30), (.67*s, 7.42), (.69*s, 7.58)]): monster.ader(f, P, rng, .012, '#6b6884', 3)
+        S.strich([(.045*s, 6.985), (.050*s, 6.955), (.038*s, 6.925)], .020, '#0b080b', 8, 'voll', heben=.010)   # nur zwei Loecher statt Nase
+    h = ohrmaul(f, rng, ['#efe3bd', '#e2d3a2', '#f4ecd0', '#d2bf8c'], bis=.66, hoch=7.02, tief=6.44, n=11, l=.215, lippe='#b3121a', dick=1.62, fleisch='#7d1218', spitz=True, zb=.031)
+    for x in (-.38, .12, .44): monster.faden(h, (x, 6.50 + .5*x*x), None, .010, '#c9d0cc', haengt=.20 + .2*abs(x))
     if 'lid_l' in f.M:
         for q in ('lid_l', 'lid_r', 'blinzeln'):
             if q in f.M: f.M[q] = f.M[q]*0
@@ -177,8 +194,8 @@ def taenzer():
 koepfe.KOEPFE[KN + 'partnerin'] = K_(dict(kopf=[('oval', .8), ('lang', .4)], kiefer=[('spitz', .6)], augen=['tief', ('klein', .5)], nase=[('schmal', .8), ('kurz', .3)], mund=['duenn', ('breit', .5)], ohr=('anliegend', .8), wange=('hohl', 1.5), stirn='schlaefen'),
     dict(brauen=0, nase='punkte', falten=0, ringe=0, lidform='zart', lid=0, unter=0, ecken=0, kinn=0, mund=0), dict(haut='#b9b7ae', lippe='#6f5f63', wange=None, ringstark=.7, ring='#6d6872', mund='#0c0406'), mund=dict(zahn='#c9bb92', gross=1.1))
 def partnerin():
-    f = Figur(dict(id=KN + 'partnerin', name='Partnerin', kopf=1.02, makro=dict(gender=0, age=.60, muscle=.14, weight=.02, height=.70), strecken=dict(Neck=1.45, Arm=1.38, ForeArm=1.5, Hand=1.35, UpLeg=1.12, Leg=1.18)))
-    rng, w, mx = knochig(f, (('Arm', .62), ('ForeArm', .58), ('UpLeg', .62), ('Leg', .60), ('Neck', .72)), 29, ['#8f8c92', '#9a8f90', '#cfcdc2', '#868d88', '#a59a86'], .05, .30, True, .6); f.f['nagel'] = '#57504a'
+    f = Figur(dict(id=KN + 'partnerin', name='Partnerin', kopf=1.02, makro=dict(gender=0, age=.60, muscle=.14, weight=.02, height=.70), strecken=dict(Neck=1.45, Arm=1.38, ForeArm=1.5, Hand=1.35, UpLeg=1.12, Leg=1.18, **FINGER)))
+    rng, w, mx = knochig(f, (('Arm', .62), ('ForeArm', .58), ('UpLeg', .62), ('Leg', .60), ('Neck', .72)), 29, ['#8f8c92', '#9a8f90', '#cfcdc2', '#868d88', '#a59a86'], .05, .30, True, .6); finger(f, mx, .72, '#94938f', '#625c60', '#332d31'); f.f['nagel'] = '#211c1e'
     for x in ('l', 'r'):   # straffe Haut statt Augen
         if 'lid_' + x in f.M: f.V = f.V + f.M['lid_' + x]*1.0
         for q in ('lid_', 'auf_', 'kneif_'):
