@@ -84,31 +84,31 @@ def spant():
     for o, un in ((1, P), (0, [(bow(0), -.02), (-.4, -.02), (-.9, -.02), (-1.4, -.02), (-1.9, -.02), (-2.6, -.02)])):
         n = len(un); z0 = ZO if o else 0.; x0 = xo if o else bow(0)+DS; hz = .80 if o else -.75; A = [(x0-(x0+2.6)*math.sin(u*math.pi/2*.92)/math.sin(math.pi/2*.92) if False else x0-(x0+2.6)*u, z0+hz*math.sqrt(1-(1-u)**2)) for u in np.linspace(0, 1, n)]
         q = lambda k: [(x*(1-k)+a*k, z*(1-k)+b*k) for (x, z), (a, b) in zip(un, A)]; prisma(q(0), q(.93), ke, .0, 'spant'); prisma(q(.10), q(.84), da, -.004, 'spantdaemmung'); prisma(q(.93), q(1.0), au, -.001, 'spanthaut')
-EY, EW = .565, math.radians(16)
+EY, EW, EG = .53, math.radians(9), .88
 def zwei_elefanten(t, druck, zurueck=lambda f: 0., drehung=lambda f: 0., formen=(None, None), ohrtakt=1.):
     E = []
     for i, s in enumerate((-1, 1)):
-        e = elefant(f'E{s}', formen[i]); w = e['w']; E.append(e)
+        e = elefant(f'E{s}', formen[i]); w = e['w']; w.scale = (EG,)*3; E.append(e)
         for f in range(1, t.N+2):
             d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); w.rotation_euler = (0, math.radians(1.3)*d, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
-            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .50)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
+            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .12)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
     return E
 def fronthalle(t):
-    kabine(t, 1, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
-    licht((1.9, -1.2, 2.3), (-.4, 0, 1.2), .8, 110, (1, .90, .76), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 45, (.72, .83, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
+    kabine(t, 0, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
+    licht((1.9, -1.2, 1.7), (-.4, 0, 1.2), .8, 85, (1, .90, .76), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 45, (.72, .83, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
 def s5(t):
     fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.42)); zwei_elefanten(t, druck)
     h = jonas(t, lambda f: haltung(zug(f, (3, t.wort('zehn'), d)), nacken=-4), seed=4)
     with Mo.batch(h): Mo.emotion(h, 'wuetend', 0, .9); Mo.emotion(h, 'geschockt', e+6, .7, blend=8); Mo.look(h, (.6, 0, 1.3), 0, head=.4)
-    kamera([(1, (.95, .10, 1.42), (-.5, 0, 1.30), 32), (w-3, (1.08, .02, 1.40), (-.5, 0, 1.27), 32), (e+2, (2.55, -.22, 1.38), (-.4, 0, 1.16), 35), (t.N, (2.70, -.30, 1.36), (-.4, 0, 1.15), 35)], 32, hand=.6)
+    kamera([(1, (1.05, .08, 1.45), (-.5, 0, 1.36), 46), (w-3, (1.15, .02, 1.43), (-.5, 0, 1.33), 45), (e+2, (2.62, -.98, 1.48), (-.5, -.05, 1.12), 34), (t.N, (2.62, -1.22, 1.48), (-.5, -.06, 1.11), 34)], 32, hand=.6)
 def s7(t):
     fronthalle(t); w, e = t.wort('dahin'), t.wort('Elefanten'); h = jonas(t, lambda f: haltung(.78-.35*st(4, 22, f)+.02*math.sin(f*.2), nacken=-4), seed=6)
-    h.koerper_ = h.koerper; Mo.bake(h); P = Mo._solve(h, e); S = h.rig.matrix_world @ P.pos('upperarm01.L'); wr = Matrix.Translation((-.115-.035-.10, EY, 0)) @ Matrix.Rotation(-(EW+math.radians(7)), 4, 'Z'); L = wr.inverted() @ (S+V(.0, -.01, .085)); R0 = [(-.13, 0, 1.14), (-.045, 0, 1.00), (.03, 0, .90), (.09, -.06, .86), (.12, -.16, .92), (.10, -.24, 1.02), (.04, -.30, 1.12)]
+    h.koerper_ = h.koerper; Mo.bake(h); P = Mo._solve(h, e); S = h.rig.matrix_world @ P.pos('upperarm01.L'); wr = Matrix.Translation((-.115-.035-.10, EY, 0)) @ Matrix.Rotation(-(EW+math.radians(7)), 4, 'Z') @ Matrix.Scale(EG, 4); L = wr.inverted() @ (S+V(.0, -.01, .085)); R0 = [(-.13, 0, 1.14), (-.045, 0, 1.00), (.03, 0, .90), (.09, -.06, .86), (.12, -.16, .92), (.10, -.24, 1.02), (.04, -.30, 1.12)]
     ziel = [(-.13, 0, 1.14), (-.035, -.02, 1.02), (.045, -.08, .99)]; q = np.array(L); a = np.array((.045, -.08, .99)); ziel += [tuple(a+(q-a)*.35+np.array((.04, 0, .06))), tuple(a+(q-a)*.72+np.array((.02, 0, .10))), tuple(q+np.array((.0, 0, .035))), tuple(q+np.array((-.10, -.03, .015)))]
     E = zwei_elefanten(t, lambda f: .2, lambda f: .10*st(1, 12, f), lambda f: math.radians(7)*st(1, 14, f), (None, [HAENGT, R0, ziel]), .8); k1, k2 = E[1]['form']
     for k, w_ in ((k1, [(e-14, 0), (e-2, 1), (e+9, 0)]), (k2, [(e-2, 0), (e+9, 1), (e+16, .97), (t.N, 1)])): key(k, 'value', w_)
     with Mo.batch(h): Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'verlegen', e+10, 1., blend=8); Mo.look(h, (-.25, EY-.05, 1.42), 3, head=.85, blend=7); Mo.look(h, (-.25, -EY+.05, 1.42), w+3, head=.85, blend=9); Mo.look(h, (1.6, .0, 1.45), e+12, head=.7, blend=8)
-    kamera([(1, (1.95, .12, 1.48), (-.45, 0, 1.25), 36), (t.N, (1.75, .02, 1.48), (-.45, 0, 1.28), 36)], 34, hand=.6)
+    kamera([(1, (2.35, -.72, 1.50), (-.45, -.05, 1.24), 37), (t.N, (2.12, -.62, 1.50), (-.45, -.02, 1.28), 37)], 34, hand=.6)
 # ================================================================= tief unten, bei Tag
 def s8(t):
     """erst aussen neben dem Rumpf (innen und aussen gleich dicht), ab 'ging' der Gang mit Sturm"""
@@ -155,17 +155,22 @@ def s9(t):
 # ================================================================= Schluss
 def aufrichten(f, a, b):
     """nach dem Loslassen: vorgebeugt, Hände auf den Knien, dann aufrecht. a = gebeugt da, b = beginnt aufzustehen"""
-    vor = haltung(.72); u = st(a-15, a, f); w = st(b, b+15, f); K1 = dict(neig=26, huefte=(0, .20, .80), ruecken=14, nacken=-12); K2 = dict(neig=0, huefte=(0, .085, .868), ruecken=0, nacken=0); at = .5+.5*math.sin(f/FPS*7.5); m = lambda i, j, k: (i*(1-u)+j*u)*(1-w)+k*w
-    return dict(neig=m(vor['neig'], K1['neig']+1.5*at, 0), huefte=tuple(m(p, q, r) for p, q, r in zip(vor['huefte'], K1['huefte'], K2['huefte'])), ruecken=m(4, 14+2.5*at, 0), nacken=m(vor['nacken'], -12, 0), dreh=0, fuss_L=vor['fuss_L'], fuss_R=vor['fuss_R'], schulter=m(vor['schulter'], -3, 0))
+    vor = haltung(.72); u = st(a-15, a, f); w = st(b, b+15, f); K1 = dict(neig=20, huefte=(0, .33, .79), ruecken=9, nacken=-12); K2 = dict(neig=0, huefte=(0, .11, .925), ruecken=0, nacken=0); at = .5+.5*math.sin(f/FPS*7.5); m = lambda i, j, k: (i*(1-u)+j*u)*(1-w)+k*w
+    return dict(neig=m(vor['neig'], K1['neig']+1.5*at, 0), huefte=tuple(m(p, q, r) for p, q, r in zip(vor['huefte'], K1['huefte'], K2['huefte'])), ruecken=m(4, 9+2.5*at, 0), nacken=m(vor['nacken'], -12, 0), dreh=0, fuss_L=(.12, vor['fuss_L'][1]+.09*w, 10), fuss_R=vor['fuss_R'], schulter=m(vor['schulter'], -3, 0))
 KNIE = dict(space='thigh', at=(.004, .055, .062), dir=(-.12, -.96, -.25), palm=(.05, .10, -1), pole=(.9, .3, .1), **Q._h((16, 18, 20, 24), (10, 12, 12), 14))
 def s10(t):
     kabine(t, 2); nachtlicht(); licht((-1.1, -.9, 1.9), (RX, RY+.1, 1.15), .5, 9, (1, .88, .72), 'ruthlicht'); licht((-1.5, .95, 1.75), (-.65, 0, 1.1), .4, 9, (1, .90, .78), 'jonaslicht'); g = t.wort('gewinnt'); r, e, b = ruth(t); h = jonas(t, lambda f: aufrichten(f, 21, g+14), los=5, amount=.8)
     with Mo.batch(h): Mo.set_pose(h, 'steht_frei', 0, arm_L=KNIE, arm_R=KNIE); Mo.set_pose(h, 'steht_frei', g+16, blend=16); Mo.emotion(h, 'wuetend', 0, .7); Mo.emotion(h, 'erleichtert', 8, .9); Mo.emotion(h, 'genervt', g+16, .8); Mo.look(h, (-.05, -.1, .5), 0, head=.4); Mo.look(h, (0, 0, 1.5), g+18, head=.7)
     with Mo.batch(r): Mo.set_pose(r, 'sitzt', 0); Mo.set_pose(r, 'trinkt', 14, blend=14); Mo.emotion(r, 'schmunzelt', 0, .8); Mo.look(r, (-.75, 0, 1.3), 0, head=.6)
-    kamera([(1, (-1.45, 1.10, 1.36), (-.62, -.30, 1.06), 30), (t.N, (-1.52, .98, 1.40), (-.66, -.30, 1.14), 30)], 30)
+    kamera([(1, (-.86, 2.05, 1.34), (-.60, -.30, 1.05), 32), (t.N, (-.92, 1.95, 1.38), (-.62, -.30, 1.12), 32)], 32); bpy.context.scene.camera.data.clip_start = .95
 def s11(t):
-    kabine(t, 0); nachtlicht(); licht((-1.3, -.8, 1.85), (-.55, 0, 1.5), .4, 9, (1, .90, .78), 'jonaslicht'); k, w, d, a = t.wort('Klo'), t.wort('wolltest'), t.wort('Das'), t.wort('andere'); h = jonas(t, lambda f: aufrichten(f, -40, -40), haende=False, amount=.9, seed=8); from actors import eyes; e = eyes(h); cx = (-1.05-.36)/2-.17
+    kabine(t, 0); nachtlicht(); licht((-1.3, -.8, 1.85), (-.55, 0, 1.5), .5, 6, (1, .90, .78), 'jonaslicht'); k, w, d, a = t.wort('Klo'), t.wort('wolltest'), t.wort('Das'), t.wort('andere'); h = jonas(t, lambda f: aufrichten(f, -40, -40), haende=False, amount=.9, seed=8); from actors import eyes; e = eyes(h); cx = (-1.05-.36)/2-.17; KA = V(-1.10, -1.12, 1.55)
     with Mo.batch(h):
         Mo.set_pose(h, 'steht_frei', 0); Mo.emotion(h, 'genervt', 0, .8); Mo.emotion(h, 'neutral', k-12); Mo.emotion(h, 'geschockt', w+4, .8, blend=5); Mo.emotion(h, 'verlegen', d+10, 1., blend=9)
-        Mo.look(h, (0, 0, 1.5), 0, head=.6); Mo.look(h, (cx, YV, 1.60), k-10, head=.95, blend=8); Mo.look(h, (0, .1, 1.45), d-6, head=.8, blend=7); Mo.look(h, (-1.15, -1.15, 1.56), a-6, head=.8, blend=8)
-    kamera([(1, (-1.10, -1.35, 1.52), (-.52, 0, 1.38), 33), (k-6, (-1.08, -1.25, 1.52), (-.56, .1, 1.42), 33), (w+7, (-1.02, -.72, 1.55), (cx+.04, YV, 1.52), 33), (d-6, (-1.02, -.74, 1.55), (cx+.04, YV, 1.50), 33), (d+13, (-1.12, -1.02, 1.55), (-.52, .02, 1.47), 33), (t.N, (-1.10, -.92, 1.56), (-.50, .02, 1.50), 33)], 33)
+        Mo.look(h, (0, 0, 1.5), 0, head=.6); Mo.look(h, (cx, YV, 1.60), k-10, head=.95, blend=8); R = h.rig; F = w+11; r0, l0 = R.rotation_euler.z, R.location.copy()      # während die Kamera auf dem Schild ist, dreht er sich zu uns
+        def dreh_(neu):
+            R.rotation_euler.z = math.radians(28) if neu else r0; R.location = l0+V(-.10, -.02, 0) if neu else l0; bpy.context.view_layer.update()
+        dreh_(1); Mo.look(h, (-.02, .15, 1.50), F, head=.85, blend=1); Mo.look(h, tuple(KA), a-6, head=.8, blend=8); dreh_(0)
+    for f, neu in ((F-1, 0), (F, 1)):
+        dreh_(neu); R.keyframe_insert('rotation_euler', frame=f); R.keyframe_insert('location', frame=f)
+    kamera([(1, (-1.10, -1.35, 1.52), (-.52, 0, 1.38), 33), (k-6, (-1.08, -1.25, 1.52), (-.56, .1, 1.42), 33), (w+7, (-1.02, -.72, 1.55), (cx+.04, YV, 1.52), 33), (d-6, (-1.02, -.74, 1.55), (cx+.04, YV, 1.50), 33), (d+13, (-1.10, -1.22, 1.54), (-.67, .02, 1.43), 29), (t.N, tuple(KA), (-.67, .02, 1.46), 29)], 33)

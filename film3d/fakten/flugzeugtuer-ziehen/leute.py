@@ -42,6 +42,7 @@ def zug(f, stoss=()):
     return w
 def haltung(w, rutsch=0., dreh=0., nacken=0.):
     """Koerper bei Zugstärke w: weit zurückgelehnt, Knie gebeugt, Füße fest"""
+    w = min(w, 1.02)
     return dict(neig=-11-17*w, huefte=(0, .085+.105*w, .845-.055*w), ruecken=4, nacken=6+8*w+nacken, dreh=dreh, fuss_L=(.13, .010-rutsch, 12), fuss_R=(-.15, .16-rutsch, -16), schulter=-6*w)
 def jonas(t, koerper, seed=2, amount=.5, haende=True, los=None):
     """los = Bild, ab dem er die Stange loslässt (Pose übernimmt)"""

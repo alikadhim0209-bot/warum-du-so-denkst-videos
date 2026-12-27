@@ -156,7 +156,14 @@
    "sfx": [
     {
      "name": "stahl_schlag",
-     "wort": 11,
+     "wort": 8,
+     "sekunden": 0.8,
+     "prompt": "stahl_schlag"
+    },
+    {
+     "name": "stahl_schlag",
+     "wort": 13,
+     "versatz": 0.12,
      "sekunden": 0.8,
      "prompt": "stahl_schlag"
     }
