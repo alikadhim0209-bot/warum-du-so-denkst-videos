@@ -25,6 +25,12 @@
 **Beschreibung:** Ketchup auf dem weißen Hemd, und in zehn Minuten ist sein Date. Plötzlich starrt ihn die ganze Straße an. Oder doch nicht? Dein Kopf stellt dich selbst ins Rampenlicht und vergisst, dass alle anderen in ihrem eigenen stehen. (Die Geschichte ist erfunden. Echt ist der Effekt: Thomas Gilovich und sein Team ließen im Jahr 2000 Studenten ein peinliches T-Shirt tragen. Sie dachten, etwa die Hälfte der anderen würde es bemerken. Es war nur etwa ein Viertel.)
 **Erster Kommentar:** Was war dir mal furchtbar peinlich, und keiner hat es gemerkt? 🍅 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, der sich immer beobachtet fühlt, und abonniere den Kanal.
 
+## stuhl
+**Titel:** Warum kostet dieser STUHL eine Million?
+**Beschreibung:** Drei Beine, und eins davon ist ein Besen. Trotzdem will er eine Million Euro dafür. Der Grund: Er hat ihn selbst gebaut. Was wir mit eigenen Händen machen, ist für uns ein Schatz, auch wenn alle anderen nur Schrott sehen. (Die Geschichte ist erfunden. Echt ist der Effekt: 2012 beschrieben Michael Norton, Daniel Mochon und Dan Ariely, dass Menschen selbst gebaute Dinge deutlich höher bewerten als andere Leute. Ihre eigenen Papierfiguren fanden sie fast so wertvoll wie die von Profis.)
+**Erster Kommentar:** Was hast du selbst gebaut und würdest es nie hergeben? 🪑 Schreib es in die Kommentare! Lass ein Like da, teile das Video mit dem größten Bastler, den du kennst, und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film: der schiefe Stuhl im Museum unter dem Lichtkegel (Sekunde 25). Text: „1 MILLION?“ (andere Idee als bei fleck).
+
 ## freund (langes Video)
 **Titel:** Warum bestellt er HUNDERT Freunde?
 **Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden, auch die Zahlen auf den Schildern beim Um-Hilfe-Bitten sind nur ein Beispiel. Echt sind die Studien: Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft, Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken, und Francis Flynn und Vanessa Lake 2008 dazu, wie oft Fremde helfen.)

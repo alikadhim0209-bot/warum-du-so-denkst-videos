@@ -1,0 +1,67 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.6,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "zottel",
+    "haarfarbe": "#8a4a22",
+    "kleidung": "latzhose",
+    "farbe": "#2f6fc4",
+    "innen": "#ffd23c",
+    "hose": "#2f6fc4",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Eine Million Euro. Für diesen Stuhl. Er hat drei Beine, und eins davon ist ein Besen.",
+   "enno": "[proudly] Eine MILLION Euro! Für DIESEN Stuhl. [amused] Er hat DREI Beine, und eins davon ist ein BESEN!"
+  },
+  {
+   "text": "Eine Frau bietet fünf Euro. Er fällt fast in Ohnmacht.",
+   "enno": "[curious] Eine Frau bietet FÜNF Euro. [shocked] Er fällt fast in OHNMACHT!"
+  },
+  {
+   "text": "Denn er hat ihn selbst gebaut. Neun Stunden. Zwei blaue Daumen. Und vier Schrauben sind übrig.",
+   "enno": "[dramatic] Denn er hat ihn SELBST gebaut! [exhausted] NEUN Stunden. ZWEI blaue Daumen. [nervously] Und VIER Schrauben sind übrig."
+  },
+  {
+   "text": "Also spannt er ein Absperrband. Er holt einen Wachmann. Und der Hund darf nicht mal schnuppern.",
+   "enno": "[determined] Also spannt er ein ABSPERRBAND! Er holt einen WACHMANN! [laughs] Und der Hund darf nicht mal SCHNUPPERN!"
+  },
+  {
+   "text": "In seinem Kopf steht der Stuhl schon im Museum. Und die Leute weinen vor Glück.",
+   "enno": "[dreamily] In seinem KOPF steht der Stuhl schon im MUSEUM. [emotional] Und die Leute WEINEN vor Glück!"
+  },
+  {
+   "text": "Am Abend ist alles verkauft. Nur der Stuhl nicht.",
+   "enno": "[sad] Am Abend ist ALLES verkauft. [quietly] Nur der STUHL nicht."
+  },
+  {
+   "text": "Da kommt eine Oma mit einem Tisch. Der ist noch schiefer. „Selbst gebaut“, sagt sie. „Zwei Millionen!“",
+   "enno": "[curious] Da kommt eine OMA mit einem TISCH. [laughs] Der ist NOCH schiefer! [proudly] „SELBST gebaut“, sagt sie. „ZWEI Millionen!“"
+  },
+  {
+   "text": "Er sieht nur Schrott. Und sie? Sieht auch nur Schrott.",
+   "enno": "[dryly] ER sieht nur SCHROTT. [mischievously] Und sie? Sieht AUCH nur Schrott!"
+  },
+  {
+   "text": "Denn was du selbst baust, ist für dich ein Schatz. Für alle anderen ist es ein Besen.",
+   "enno": "[softly] Denn was DU selbst baust, ist für dich ein SCHATZ. [amused] Für alle ANDEREN ist es ein BESEN."
+  },
+  {
+   "text": "Dann lehnen sie beides aneinander. Und plötzlich wackelt nichts mehr.",
+   "enno": "[warmly] Dann lehnen sie BEIDES aneinander. [amazed] Und PLÖTZLICH wackelt NICHTS mehr!"
+  },
+  {
+   "text": "Da kommt ein Mann. „Fünf Euro für beides?“ „Raus!“, rufen beide.",
+   "enno": "[suspenseful] Da kommt ein MANN. [curious] „FÜNF Euro für BEIDES?“ [shouting] „RAUS!“, [laughs] rufen BEIDE!"
+  }
+ ]
+}
