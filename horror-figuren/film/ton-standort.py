@@ -7,7 +7,7 @@ from scipy.signal import fftconvolve
 from schritte import lade, filt, treffer, anschlag, Schritte, SR
 B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
-MU = P['mund']; schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
+MU = P['mund']; WK, HK_ = float(os.environ.get('WK', .3)), float(os.environ.get('HK', .45)); schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
 def k(n):
     if n not in _k: x = lade(f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
     return _k[n]
@@ -67,6 +67,9 @@ ma(MU['roechel'], norm(filt(lang(st('kehle_roecheln_1', .10, .66, .02, .12), .80
 ma(MU['rassel'], norm(filt(lang(st('kehle_roecheln_1', 2.02, 2.78, .06, .10), .96), 45, 4600)), .46, 0, 'rasselndes Einatmen'); ma(MU['rassel'] + .10, norm(filt(st('einatmen_nass_1', 1.62, 2.22, .1, .12), 90, 5200)), .24)
 ma(MU['ich'] + .10, filt(rand(g_[int(.4*SR):int(1.0*SR)], .1, .2), 60, 700), .14); x = norm(filt(lang(k('ausatmen_wasser_1')[int(.22*SR):int(2.3*SR)], .90), 45, 6000)); ma(MU['aus'], rand(kur(x, (0, 1), (.4, 1), (.6, 1.6), (1.5, 3.2), (2.3, 3.2)), .01, .01), .46, 0, 'falsches Ausatmen'); ma(MU['aus'] + .45, norm(filt(rand(bl[int(.62*SR):int(.88*SR)], .01, .05), 60, 5000)), .22)
 hart = np.interp(np.arange(N)/SR, [MU['still'] - .006, MU['still']], [1, 0]); mund *= hart[:, None]
+wd = np.ones(N); _t = np.arange(N)/SR
+for a_, b_ in MU['woerter'].values(): wd = np.minimum(wd, np.interp(_t, [a_ - .10, a_, b_ - .05, b_ + .12], [1, WK, WK, 1]))
+mund *= wd[:, None]   # unter den drei Woertern treten die Wassergeraeusche zurueck, sonst versteht man sie nicht
 weg = np.interp(np.arange(N)/SR, [MU['schlag'] + .55, MU['stumm'] - .4, MU['stumm'], schn(a('STARR')) - .01, schn(a('STARR')) + .25], [1, .22, 0, 0, 1])   # Wind, Wasser und Musik ziehen sich zwei Sekunden lang zurueck, danach gar nichts
 leg(at, a('HOLGER', .15), rand(filt(k('keuchen_frau'), 380, 4200)[int(4.55*SR):int(5.1*SR)], .02, .12), .08); leg(at, a('STARR', .1), rand(atf[int(.05*SR):int(.8*SR)], .02, .25), .15)
 for t in (w('E8', 5, .5), e('E8', .25), a('BAUCH', .9)): tr(t, tro[3], .06, 'x', 0, .5, pruef=False)
@@ -133,7 +136,7 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .0
     x = sf.read(f'{B}/spur_{n_}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 75 if n_ != 'holger' else 50)
     if n_ in ('du', 'kommissarin'): y = hall(x, .32, 3000, .10)[:N]; x = y*drin + hall(x, .7, 1800, .035)[:N]*(1 - drin)
     if n_ == 'erz': x = hall(x, .24, 3600, .05)[:N]
-    if n_ == 'holger': nah = np.interp(np.arange(N)/SR, [MU['ich'] - .05, MU['ich'] - .04], [0, 1]); x = hall(x*(1 - nah), .45, 1800, .09)[:N]*(1 - nah)*.92 + x*nah*1.12 + filt(x*nah, 45, 170)*.35   # das letzte Wort trocken und ganz nah
+    if n_ == 'holger': nah = np.interp(np.arange(N)/SR, [MU['ich'] - .05, MU['ich'] - .04], [0, 1]); x = hall(x*(1 - nah), HK_, 1800, .09)[:N]*(1 - nah)*.92 + x*nah*1.12 + filt(x*nah, 45, 170)*.35   # das letzte Wort trocken und ganz nah
     x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
 HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None]; m = sp*.92 + HG + mund
