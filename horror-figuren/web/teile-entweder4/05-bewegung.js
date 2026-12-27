@@ -20,7 +20,7 @@ const MART = { ...mi.art }; const stufe = (s, x = {}) => { K_.TOD.stufe(s); mi.a
 // Blut: bis zum ersten Stich keines. SPM = Mila traegt die Spange (bis Tag 3), SPH = Hana traegt sie
 const STICH1 = D('LACHT', 7.0), SPW = D('TRAG', 1.15);
 mi.nach = (p, t) => { if (t < SPW && !p.ohneSp) spAm(p, [.118, .062, .062], [.86, .25, .55], [.1, 1, .1]); };
-ha.nach = (p, t) => { if (t >= D('BAD') - .01) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
+ha.nach = (p, t) => { if (t >= SPW) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
 hb.nach = (p, t) => { haarSpB(p, t); };
 const haarSpB = (p, t) => { haarSp(p); void t; };
 RAUM.push(() => { mi.ohneSp = 0; ha.art = HART; hb.art = HART; });

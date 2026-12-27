@@ -24,16 +24,16 @@ FOLGE = [
   # 4 Tag 5
   ('NACHT', 4.2), ('DENKT', 0), ('FASST', 2.3), ('EIS', 0), ('NURMICH', .3), ('MORGENS', 2.4), ('GUT', 0), ('BESSER', .7), ('STARR', 1.0),
   # 5 Tag 7
-  ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.9), ('STILL', 0), ('GEHEN', 7.0),
+  ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.9), ('STILL', 0), ('GEHEN', 9.2),
   # 6 Sie spuert es
   ('SPUELT', 4.8), ('RUFT', 0), ('STOCKT', 4.0), ('H6', 0), ('AUGEN', 2.4),
   # 7 Geist
-  ('GEISTS', 3.4), ('GESAGT', 0), ('GEISTF', 5.2), ('WEHGETAN', 0), ('GEISTB', 4.4), ('SCHLAEFT', 0), ('GEISTH', 4.0), ('STERBEN', 0),
+  ('GEISTS', 4.0), ('GESAGT', 0), ('GEISTF', 6.0), ('WEHGETAN', 0), ('GEISTB', 5.2), ('SCHLAEFT', 0), ('GEISTH', 4.6), ('STERBEN', 0),
   ('SECHS', 26.6, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
   # 8 Kens Haus
-  ('WEG', 5.2), ('KENTUER', 4.6), ('BINDET', 9.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 2.6), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.0),
+  ('WEG', 6.0), ('KENTUER', 4.6), ('BINDET', 10.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 3.4), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.4),
   # 9 Schluss
-  ('DANACH', 5.0), ('VORBEI', 0), ('PAUSE', 3.0), ('REIF', 1.8), ('VIER', 5.2), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 3.4), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
+  ('DANACH', 5.6), ('VORBEI', 0), ('PAUSE', 3.6), ('REIF', 1.8), ('VIER', 6.0), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 4.0), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
 ]
 MIT = {'TMR': ('TML', .02)}   # gleichzeitig mit einem anderen Satz
 FILTER = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'
