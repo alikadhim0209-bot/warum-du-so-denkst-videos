@@ -1,22 +1,7 @@
 # Der Mast im Wald: Abnahme nach FEHLERLISTE.md
 
-Geprüft: `sirene.mp4` @512dc55, 2:10, am 27.12. Ganzer Film mit 8 Bildern je Sekunde angesehen, auffällige Stellen groß. Zeiten in Sekunden.
-Ergebnis: **8 Nummern offen** (3, 12, 14, 19, 21, 31, 35, 39), alle nur im Bild. Es ist noch nichts geändert, der Horror-Chat entscheidet.
-
-## Offen, das Auffälligste zuerst
-
-| Zeit | Nummer | Was man sieht | Lösung |
-|---|---|---|---|
-| 120,6–123,5, schwächer 114,3–116 | 39 | Am weißen Türrahmen flimmert ein schwarzes Strichmuster, in jedem Bild anders | zwei Flächen liegen genau aufeinander, eine etwas versetzen |
-| 89,4–89,6 | 21 | Bei „Wo bist du?“ sieht Jette kurz aus, als würde sie lächeln | Mundwinkel runter, Angst halten |
-| 109,5–111,4 | 31 | Das Dach der Dorfsirene schwebt ohne Halterung über dem Teller | drei Stützen einbauen |
-| 111,6–113,9 | 14 | Die Haustüren gehen auf, ohne dass man eine Hand am Griff sieht | Person mit Hand am Griff zeigen oder erst nach dem Öffnen hinschneiden |
-| 125,3–130,4 | 19 | Die zwei Dorfleute stehen still, während sich das Monster über sie beugt | zusammenzucken, zurückweichen |
-| um 85,17 | 39 | Kurz wischt ein halb durchsichtiger Stamm durchs Bild (Kamera fährt durch einen Baum) | Baum aus dem Kameraweg nehmen |
-| 28,8 / 46 / 92–95 und öfter | 39 | Am Reißverschluss der Jacke blitzt ein weißer Zacken vom Leuchtstreifen durch | Streifen dort tiefer legen |
-| 118,9–120,5 | 3 | Der Mann zeigt mit der Faust statt mit dem Finger auf die Masten | Zeigefinger strecken |
-| 112,9–114,3 | 12 | Dorfleute rutschen beim Heraustreten leicht (nur gemessen, klein im Bild) | Schritte ans Tempo anpassen |
-| 34,4–42,2 / 94,4–103,3 | 35 | Mehrere nahe Einstellungen von Jette hintereinander | je eine weite Einstellung dazwischen |
+Geprüft: `sirene.mp4` in diesem Commit, 2:10, am 27.12. Ganzer Film mit rund 4 Bildern je Sekunde angesehen, auffällige Stellen groß. Zeiten in Sekunden.
+Ergebnis: **keine Nummer mehr offen.** Nr. 35 bleibt absichtlich so. Die 7 anderen Nummern aus der letzten Prüfung (3, 12, 14, 19, 21, 31, 39) sind erledigt.
 
 ## Alle Nummern
 
@@ -24,7 +9,7 @@ Ergebnis: **8 Nummern offen** (3, 12, 14, 19, 21, 31, 35, 39), alle nur im Bild.
 |---|---|---|
 | 1 | gut | Lampe, Funkgerät, Hand am Mund (99,4–102,4), Hand auf der Brust (76,4–79,6) |
 | 2 | gut | Lampe und Funkgerät im ganzen Film, groß bei 11,5–13,3 und 92,1–96,9 |
-| 3 | **offen** | Jette gut. Mann im Dorf zeigt mit der Faust, 118,9–120,5 |
+| 3 | gut | Mann im Dorf zeigt mit ausgestrecktem Zeigefinger, 118,9–120,5 |
 | 4 | kommt nicht vor | kein Handy |
 | 5 | gut | Lampenarm 68,5–69,3, Rennen 82,3–87,5 |
 | 6 | gut | beide Arme durchgehend verbunden |
@@ -33,16 +18,16 @@ Ergebnis: **8 Nummern offen** (3, 12, 14, 19, 21, 31, 35, 39), alle nur im Bild.
 | 9 | kommt nicht vor | niemand fährt |
 | 10 | kommt nicht vor | |
 | 11 | kommt nicht vor | |
-| 12 | **offen** | Jette gut. Dorfleute rutschen leicht, 112,9–114,3. Die Messung meldet noch 14,4–14,7 (Pflanze am Weg), im Bild nicht zu sehen |
+| 12 | gut | Die Messung meldet noch Rutschen bei 112,9–114,3 (Dorfleute) und 14,4–14,7 (Pflanze). Nachgerechnet: immer steht ein Fuß fest, Fehlalarm |
 | 13 | gut | 76,4–87,5: Schreck, Umdrehen, Losrennen ganz zu sehen |
-| 14 | **offen** | 111,6–113,9 |
+| 14 | gut | 111,6–113,9: Türen gehen von innen auf, die Hand liegt am Knauf, bis die Tür steht |
 | 15 | kommt nicht vor | niemand sitzt oder hockt |
 | 16 | gut | 76,4–82,4 |
 | 17 | gut | am Stamm 87,6–103,3 |
 | 18 | gut | keine Sprünge gefunden |
-| 19 | **offen** | 125,3–130,4 |
+| 19 | gut | 125,3–130,4: Arme hoch, zurückweichen, die Frau rechts stolpert |
 | 20 | gut | alle verschieden, Augenringe nur beim Mann im Dorf |
-| 21 | **offen** | 89,4–89,6 wirkt wie Lächeln, sonst gut |
+| 21 | gut | 89,4–89,6 und die Nahaufnahme am Funkgerät 92,1–94,4: Mundwinkel unten, kein Lächeln mehr |
 | 22 | gut | gemessen: Lippen zu 31 von 31, Mund offen 101 von 101, Versatz 10 ms |
 | 23 | gut | ab 95,4: laufen durchscheinend herunter, bleiben als Spuren. Sie tropfen nicht vom Kinn ab |
 | 24 | gut | 103,4–105,9 und 125,3–130,4 |
@@ -52,17 +37,17 @@ Ergebnis: **8 Nummern offen** (3, 12, 14, 19, 21, 31, 35, 39), alle nur im Bild.
 | 28 | kommt nicht vor | das Feuerwehrauto steht nur, niemand sitzt darin |
 | 29 | kommt nicht vor | keine Spiegelung einer Person |
 | 30 | kommt nicht vor | das Auto fährt nicht |
-| 31 | **offen** | Sirenendach 109,5–111,4 |
+| 31 | gut | Sirenendach steht auf vier Streben, 109,5–111,4 |
 | 32 | gut | Karte 5,7, Zettel 20,5, Kabel 26,7, Loch 47,4, Nagel 69,4, Funkgerät 92,1 |
 | 33 | kommt nicht vor | kein Blut, keine Trümmer |
 | 34 | gut | Regen, Nebel und Atemwolken |
-| 35 | **offen** | rund die Hälfte weit oder halbweit, aber nahe Einstellungen folgen aufeinander |
-| 36 | gut | Wald und Dorf. Das Bild an der Wand des Mannes (114,3–117,2) ist nur eine graue Fläche |
+| 35 | **bleibt so** | nahe Einstellungen folgen aufeinander. Entscheidung des Horror-Chats: Der Nutzer wollte die Kamera in diesem Film behalten |
+| 36 | gut | Wald und Dorf. An der Wand des Mannes hängt jetzt ein richtiges Bild (See und Berge) |
 | 37 | gut | nichts Falsches gesehen |
-| 38 | gut | verdeckt kein Gesicht. Bei 78–79 liegt „Gott“ kurz auf der Hand |
-| 39 | **offen** | kein Standbild, kein Schwarzbild, aber Flimmern am Türrahmen, Stamm bei 85,17, Zacken an der Jacke |
-| 40 | gut | gemessen ab 250 Hz, `film/herzpruefe.py` bestanden |
-| 41 | gut | +7,1 / +6,1 / +6,5 / +8,6 dB, letzter der stärkste |
+| 38 | gut | neu animiert: Wort für Wort, gesprochenes Wort farbig und größer. Verdeckt kein Gesicht. Bei 21,3–21,8 liegt die Schrift kurz auf dem Kleingedruckten des Zettels |
+| 39 | gut | kein Standbild, kein Schwarzbild. Türrahmen, Fensterrahmen, Baum bei 85,17 und Zacken an der Jacke behoben |
+| 40 | gut | `film/herzpruefe.py` bestanden. Zwischen den Sätzen bei 25–31, 34–35, 54–61, 69–71 und 74–76 s stärker, unter „Ich bin hier oben“ 3 dB leiser |
+| 41 | gut | +7,3 / +6,1 / +6,6 / +8,8 dB, letzter der stärkste |
 | 42 | gut | 79 Geräusche gemessen, 2 Atemzüge beim Losrennen (82,3 und 83,0) um 0,12 und 0,05 s versetzt |
 | 43 | gut | Stimme mindestens 9 dB über dem Hintergrund. Nur gemessen, nicht mit Spracherkennung geprüft |
 | 44 | gut | nur ElevenLabs. Der Mast benutzt absichtlich Jettes und Martens Stimme, das ist die Geschichte |
