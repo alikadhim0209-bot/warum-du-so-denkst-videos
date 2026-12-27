@@ -204,3 +204,11 @@ Ali: „Studier die Physik in der echten Welt, Gravitation und Natur … Dass al
 **Licht:** Alle Schatten passen zur Lichtquelle. Unter jedem Fuß und Gegenstand liegt ein Kontaktschatten. Ferne ist heller und blasser.
 
 **Klang:** Erst der Blitz, dann der Donner (3 Sekunden je Kilometer). Weit weg ist leiser und dumpfer. Schritte passen zum Boden.
+
+
+**Aus dem Ace-Film gelernt (27.12.2026):**
+- Dunkler Rauch mit schwarzer Kontur sieht aus wie schwebende Steine. Rauch weich und ohne Kontur zeichnen: `rauch(…, { weich: true })`.
+- Asche über das ganze Bild verteilen und langsam sinken lassen: `flocken(…).zeichne` mit `fall: true`. Als Häufchen in der Luft wirkt sie wie Kiesel.
+- Wer kniet oder einen langen Mantel trägt, braucht den Kontaktschatten unter dem Saum.
+- Löst sich etwas von einer Figur (Zigarette, Hut, Becher), muss das lose Teil gleich groß, gleich gedreht und an derselben Stelle sein wie das Teil an der Figur.
+- Nach einem Teil-Rendern das erste Bild jedes neuen Stücks mit dem Bild davor vergleichen. Es kann zucken, weil die Kamera das Bild davor nicht kennt. Dann erst ab dem zweiten Bild einsetzen.

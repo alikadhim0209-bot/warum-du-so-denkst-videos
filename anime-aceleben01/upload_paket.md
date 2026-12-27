@@ -654,3 +654,7 @@ Angeglichen am 25.12.2026 an `BAUPLAN.md` (Bauplan v2). Nur Markdown, nichts ger
 10. **Abschnitt 6:** Die Fragen 1, 3 und 4 aus dem Bauplan v2 sind genannt, soweit sie dieses Paket berühren. Sie bleiben offen, mit der Empfehlung von dort.
 
 Nichts geändert, weil es zum Bauplan v2 passt: Satzbereiche und Szenenbereiche der drei Teile, letzte Bilder von Teil 1 und Teil 2 (C06 und F04), offenes Ende von Teil 1 und Teil 2 (Frage 9), Einblendung „Teil 1/3“, Thumbnail-Entwürfe 1 und 2, alle Upload-Texte.
+
+## Stand 27.12.2026: Fassung mit echter Physik
+In allen 8 geplanten Beiträgen ist die Videodatei getauscht, Termine und Texte sind gleich geblieben.
+Teil 1 = `ace_teil1_v8.mp4`, Teil 2 = `ace_teil2_v6.mp4`, Teil 3 = `ace_teil3_v6.mp4`, langes Video = `ace_lang_v5.mp4`.
