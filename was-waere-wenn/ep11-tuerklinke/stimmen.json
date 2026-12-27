@@ -1,0 +1,62 @@
+{
+ "N": {
+  "voice": "de-DE-ChristophNeural",
+  "rate": "+17%",
+  "pitch": "+0Hz"
+ },
+ "DU": {
+  "voice": "de-CH-JanNeural",
+  "rate": "+4%",
+  "pitch": "+38Hz"
+ },
+ "MAMA": {
+  "voice": "de-DE-TanjaNeural",
+  "rate": "+18%",
+  "pitch": "+0Hz"
+ },
+ "NILS": {
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+0%",
+  "pitch": "-6Hz"
+ },
+ "PAKETBOTE": {
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "rate": "-6%",
+  "pitch": "-18Hz"
+ },
+ "BRANDT": {
+  "voice": "en-AU-WilliamMultilingualNeural",
+  "rate": "+14%",
+  "pitch": "+8Hz"
+ },
+ "BECKER": {
+  "voice": "de-DE-TanjaNeural",
+  "rate": "+2%",
+  "pitch": "-38Hz"
+ },
+ "OPA": {
+  "voice": "de-AT-JonasNeural",
+  "rate": "-9%",
+  "pitch": "-30Hz"
+ },
+ "HAENDLER": {
+  "voice": "en-US-BrianMultilingualNeural",
+  "rate": "+4%",
+  "pitch": "+12Hz"
+ },
+ "WAERTER": {
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "rate": "-6%",
+  "pitch": "-18Hz"
+ },
+ "PRUEFERIN": {
+  "voice": "en-US-EmmaMultilingualNeural",
+  "rate": "-2%",
+  "pitch": "+0Hz"
+ },
+ "OLE": {
+  "voice": "de-AT-IngridNeural",
+  "rate": "+8%",
+  "pitch": "+38Hz"
+ }
+}

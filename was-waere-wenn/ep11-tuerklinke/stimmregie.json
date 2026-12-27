@@ -1,0 +1,1670 @@
+[
+{
+"id": "wueste.1",
+"sp": "N",
+"text": "Was wäre, wenn deine Türklinke in jede Tür der Welt passt?",
+"tag": "[intriguing, playful, inviting]"
+},
+{
+"id": "wueste.2",
+"sp": "N",
+"text": "Dienstag, acht vor acht. Du musst in die Schule. Aber dir war kalt, und da hast du ganz kurz an was Warmes gedacht.",
+"tag": "[brisk, confiding, slightly amused]"
+},
+{
+"id": "wueste.3",
+"sp": "N",
+"text": "Jetzt stehst du in der Wüste, in Schlafanzug und Jacke.",
+"tag": "[dry, matter of fact]"
+},
+{
+"id": "wueste.4",
+"sp": "N",
+"text": "Hinter dir ist eine Hütte mit einer Tür. Aber jede Tür geht nur ein einziges Mal, und durch die bist du gerade gekommen.",
+"tag": "[quick, faintly worried]"
+},
+{
+"id": "wueste.5",
+"sp": "N",
+"text": "Du gehst einmal um die Hütte rum. Hinten ist auch keine. Du rüttelst trotzdem noch mal.",
+"tag": ""
+},
+{
+"id": "wueste.6",
+"sp": "PAKETBOTE",
+"text": "Entschuldigung. Können Sie ein Paket für den Nachbarn annehmen?",
+"tag": "[polite, businesslike, friendly]"
+},
+{
+"id": "wueste.7",
+"sp": "N",
+"text": "Du guckst nach links. Sand. Du guckst nach rechts. Auch Sand.",
+"tag": "[deadpan, unhurried]"
+},
+{
+"id": "wueste.8",
+"sp": "DU",
+"text": "Für welchen Nachbarn?",
+"tag": "[baffled, genuinely asking]"
+},
+{
+"id": "wueste.9",
+"sp": "PAKETBOTE",
+"text": "Einmal hier unterschreiben.",
+"tag": "[calm routine, friendly]"
+},
+{
+"id": "wueste.10",
+"sp": "N",
+"text": "Du unterschreibst und drehst dich um. Und da steht eine Tür.",
+"tag": "[brisk, then quietly astonished]"
+},
+{
+"id": "wueste.11",
+"sp": "N",
+"text": "Ohne Haus, nur die Tür. Sie ist rot, und eben war sie noch nicht da.",
+"tag": ""
+},
+{
+"id": "wueste.12",
+"sp": "DU",
+"text": "Haben Sie gesehen, wer die da hingestellt hat?",
+"tag": "[suspicious, quick]"
+},
+{
+"id": "wueste.13",
+"sp": "PAKETBOTE",
+"text": "Ja.",
+"tag": "[cheerful, perfectly honest]"
+},
+{
+"id": "wueste.14",
+"sp": "PAKETBOTE",
+"text": "Schönen Tag noch!",
+"tag": "[breezy, already leaving]"
+},
+{
+"id": "wueste.15",
+"sp": "N",
+"text": "Zwei Minuten vor acht. Klinke dran, an die Schule denken, durch. Mit dir kommen ungefähr zwei Eimer Sand.",
+"tag": "[urgent, brisk, dry ending]"
+},
+{
+"id": "wueste.16",
+"sp": "BRANDT",
+"text": "Anklopfen!",
+"tag": "[commanding, strict, dead serious]"
+},
+{
+"id": "wueste.17",
+"sp": "N",
+"text": "Und dein rechter Ärmel ist rot. Die Tür war frisch gestrichen.",
+"tag": "[bone dry, amused]"
+},
+{
+"id": "abgerissen.1",
+"sp": "N",
+"text": "Die Klinke hast du seit fünf Monaten. Sie gehört deinem großen Bruder Nils. Also, seiner Tür.",
+"tag": "[relaxed, confiding, casual]"
+},
+{
+"id": "abgerissen.2",
+"sp": "N",
+"text": "Da bist du nämlich reingerannt, wie immer ohne zu klopfen. Nils hat gerade mit Lena telefoniert und ihr was vorgesungen.",
+"tag": "[lively, gossiping, gleeful]"
+},
+{
+"id": "abgerissen.3",
+"sp": "N",
+"text": "Du hast gelacht. Du hast so gelacht, dass du dich an der Klinke festhalten musstest.",
+"tag": ""
+},
+{
+"id": "abgerissen.4",
+"sp": "N",
+"text": "Dann hattest du sie in der Hand.",
+"tag": "[clipped, dry]"
+},
+{
+"id": "abgerissen.5",
+"sp": "N",
+"text": "Am nächsten Tag konnte die ganze Schule den Refrain. Von dir.",
+"tag": "[wry, a little guilty]"
+},
+{
+"id": "abgerissen.6",
+"sp": "N",
+"text": "Seitdem hängt an seiner Tür ein Schild. Anklopfen. Und seitdem redet ihr nicht mehr. Fünf Monate, ein Flur.",
+"tag": "[plain, honest, closer]"
+},
+{
+"id": "abgerissen.7",
+"sp": "N",
+"text": "Klar hättest du mal klopfen können. Aber er ja auch.",
+"tag": "[defensive, casual, unsure underneath]"
+},
+{
+"id": "bad.1",
+"sp": "N",
+"text": "Und am Montag früh ist im Bad die Klinke abgefallen. Also holst du die von Nils aus der Schublade und steckst sie dran. Dabei denkst du: Mist, mein Turnbeutel liegt noch in der Umkleide.",
+"tag": "[lively, storytelling, everyday tone]"
+},
+{
+"id": "bad.2",
+"sp": "N",
+"text": "Du machst die Badtür auf. Da liegt er.",
+"tag": "[surprised, delighted]"
+},
+{
+"id": "bad.3",
+"sp": "N",
+"text": "So hast du es rausgefunden. Dranstecken, an einen Ort denken, aufmachen.",
+"tag": "[quick, conspiratorial, explaining a trick]"
+},
+{
+"id": "bad.4",
+"sp": "N",
+"text": "Nur beim Denken musst du aufpassen. Auf dem Weg zum Frühstück denkst du ganz kurz: Bloß nicht zum Zahnarzt.",
+"tag": ""
+},
+{
+"id": "bad.5",
+"sp": "N",
+"text": "Jetzt hast du am Mittwoch um vier einen Termin.",
+"tag": "[dry, matter of fact]"
+},
+{
+"id": "bad.6",
+"sp": "N",
+"text": "Nach jedem Mal hat die Tür einen schwarzen Ring ums Schloss. Und die, aus der du rauskommst, auch. Da dreht die Klinke nur noch durch. Jede Tür geht also genau einmal.",
+"tag": "[clear, brisk, confiding]"
+},
+{
+"id": "bad.7",
+"sp": "N",
+"text": "Kleiderschrank zählt auch. Du kommst im Möbelhaus wieder raus, und ein Ehepaar guckt rein.",
+"tag": "[playful, quick]"
+},
+{
+"id": "bad.8",
+"sp": "BECKER",
+"text": "Der ist aber tief.",
+"tag": "[impressed, polite, slightly puzzled]"
+},
+{
+"id": "bad.9",
+"sp": "N",
+"text": "Kühlschrank zählt nicht. Katzenklappe zählt, aber da bleibst du stecken. Und wenn einer abgeschlossen hat, geht gar nichts.",
+"tag": ""
+},
+{
+"id": "bad.10",
+"sp": "OPA",
+"text": "Besetzt!",
+"tag": "[loud, annoyed, short]"
+},
+{
+"id": "bad.11",
+"sp": "N",
+"text": "Am Abend sind in eurer Wohnung noch drei Türen frei. Die von Nils zählst du nicht mit.",
+"tag": "[casual, meaningful ending]"
+},
+{
+"id": "kueche.1",
+"sp": "N",
+"text": "Dienstagabend. Mama stellt einen Teller in den Flur, vor die Tür hinten links. Nils isst in seinem Zimmer. Er lernt Tischler, und er muss was fertig bauen.",
+"tag": "[warm, relaxed, observing]"
+},
+{
+"id": "kueche.2",
+"sp": "MAMA",
+"text": "Sonntag um sechs musst du da sein. Ganz wichtig.",
+"tag": "[kind, firm, a little too casual]"
+},
+{
+"id": "kueche.3",
+"sp": "DU",
+"text": "Was ist denn Sonntag um sechs?",
+"tag": "[curious, casual, quick]"
+},
+{
+"id": "kueche.4",
+"sp": "MAMA",
+"text": "Das will Nils dir selber sagen. Klopf mal bei ihm.",
+"tag": "[gentle, meaningful, encouraging]"
+},
+{
+"id": "kueche.5",
+"sp": "DU",
+"text": "Er kann ja auch bei mir klopfen.",
+"tag": "[stubborn, quick]"
+},
+{
+"id": "kueche.6",
+"sp": "MAMA",
+"text": "Das hat er auch gesagt.",
+"tag": "[dry, knowing, fond]"
+},
+{
+"id": "kueche.7",
+"sp": "N",
+"text": "Unter seiner Tür ist Licht. Früher war das andersrum. Mit vier hattest du Angst im Dunkeln, und da hat Nils dir jeden Abend einen Holzkeil unter die Tür geschoben. Nur einen Spalt breit, damit Licht reinkommt.",
+"tag": "[warm, fond, remembering]"
+},
+{
+"id": "kueche.8",
+"sp": "N",
+"text": "Den Keil hat er selber gemacht, das war das Erste, was er je gebaut hat. Mit Bleistift hat er ein Dreieck draufgemalt, damit man weiß, wo oben ist.",
+"tag": ""
+},
+{
+"id": "kueche.9",
+"sp": "N",
+"text": "Du gehst in dein Zimmer und schiebst das Paket für den Nachbarn unters Bett. Auf dem gelben Zettel steht irgendwas. Das liest du später.",
+"tag": "[brisk, casual, careless]"
+},
+{
+"id": "kueche.10",
+"sp": "N",
+"text": "In deiner Tasche piekst was. Es ist auch ein Holzkeil. Der lag heute Morgen in der Wüste.",
+"tag": "[curious, puzzled]"
+},
+{
+"id": "kueche.11",
+"sp": "DU",
+"text": "Was die Leute da so verlieren.",
+"tag": "[cheerfully oblivious, casual]"
+},
+{
+"id": "kueche.12",
+"sp": "N",
+"text": "Klopfen kannst du auch morgen.",
+"tag": "[light, too casual]"
+},
+{
+"id": "paris.1",
+"sp": "N",
+"text": "Mittwoch holst du Brötchen. In Paris.",
+"tag": "[bright, casual, showing off]"
+},
+{
+"id": "paris.2",
+"sp": "N",
+"text": "Zurück kommst du aus irgendeiner Tür in der Nähe, die noch frei ist. Aussuchen kannst du dir das nicht. Heute ist es die Dusche von Frau Becker.",
+"tag": "[practical, quick, dry ending]"
+},
+{
+"id": "paris.3",
+"sp": "BECKER",
+"text": "Anklopfen!",
+"tag": "[outraged, indignant, loud]"
+},
+{
+"id": "paris.4",
+"sp": "N",
+"text": "Du legst ihr ein Croissant hin.",
+"tag": "[polite, sheepish]"
+},
+{
+"id": "paris.5",
+"sp": "BECKER",
+"text": "Und mach zu, es zieht!",
+"tag": "[appeased, practical, bossy]"
+},
+{
+"id": "paris.6",
+"sp": "N",
+"text": "In der Küche guckt Mama in die Tüte.",
+"tag": "[cheerful, brisk]"
+},
+{
+"id": "paris.7",
+"sp": "MAMA",
+"text": "Vom Bäcker vorne?",
+"tag": "[casually interested, suspicious]"
+},
+{
+"id": "paris.8",
+"sp": "DU",
+"text": "Nein, von weiter hinten.",
+"tag": "[quick, innocent]"
+},
+{
+"id": "paris.9",
+"sp": "MAMA",
+"text": "Da steht Merci drauf.",
+"tag": "[very calm, dry, amused]"
+},
+{
+"id": "paris.10",
+"sp": "DU",
+"text": "Die sind da halt höflich.",
+"tag": "[instant, dead serious, inventive]"
+},
+{
+"id": "paris.11",
+"sp": "N",
+"text": "Eins legt sie auf den Teller vor der Tür hinten links.",
+"tag": "[softer, observing]"
+},
+{
+"id": "paris.12",
+"sp": "MAMA",
+"text": "Das kannst du ihm auch selber bringen.",
+"tag": "[gentle, pointed]"
+},
+{
+"id": "paris.13",
+"sp": "N",
+"text": "Geht leider nicht. Du hast beide Hände voll, mit einem Croissant.",
+"tag": "[mock serious, dry]"
+},
+{
+"id": "paris.14",
+"sp": "N",
+"text": "Überleg mal, wo du als Erstes hingehst. Egal wohin, auf der ganzen Welt.",
+"tag": "[inviting, dreamy, direct]"
+},
+{
+"id": "paris.15",
+"sp": "N",
+"text": "Und jetzt überleg, wie du da wieder wegkommst. Du brauchst nämlich da drüben eine zweite Tür. Schreib mal in die Kommentare, was du machst, wenn es keine gibt.",
+"tag": "[teasing, faster, curious]"
+},
+{
+"id": "baumarkt.1",
+"sp": "N",
+"text": "Aber du weißt, wo es genug Türen gibt. Im Baumarkt, Gang vierzehn, stehen hundertzwanzig Stück, und keine hat einen schwarzen Ring.",
+"tag": "[confident, triumphant]"
+},
+{
+"id": "baumarkt.2",
+"sp": "N",
+"text": "Mitnehmen geht leider nicht. Eine wiegt dreißig Kilo, und dein Taschengeld reicht für eine Klingel.",
+"tag": "[dry, practical]"
+},
+{
+"id": "baumarkt.3",
+"sp": "HAENDLER",
+"text": "Suchst du was Bestimmtes?",
+"tag": "[helpful, routine, unhurried]"
+},
+{
+"id": "baumarkt.4",
+"sp": "DU",
+"text": "Eine ans Meer.",
+"tag": "[dreamy, confident]"
+},
+{
+"id": "baumarkt.5",
+"sp": "HAENDLER",
+"text": "Meer haben wir nicht. Nur Eiche, Buche und Kiefer.",
+"tag": "[apologetic, professional, precise]"
+},
+{
+"id": "baumarkt.6",
+"sp": "N",
+"text": "Dann guckt er auf deine Klinke.",
+"tag": "[curious, attentive]"
+},
+{
+"id": "baumarkt.7",
+"sp": "HAENDLER",
+"text": "Das ist aber nur eine halbe.",
+"tag": "[expert, slightly concerned]"
+},
+{
+"id": "baumarkt.8",
+"sp": "DU",
+"text": "Wieso halb?",
+"tag": "[irritated, curious]"
+},
+{
+"id": "baumarkt.9",
+"sp": "HAENDLER",
+"text": "Eine Klinke sind immer zwei. Eine draußen, eine drinnen. Dazwischen steckt ein Eisenstift. Wackelst du an der einen, wackelt die andere.",
+"tag": "[patient expert, proud of his trade]"
+},
+{
+"id": "baumarkt.10",
+"sp": "HAENDLER",
+"text": "Wer hat denn die zweite?",
+"tag": "[casual, curious]"
+},
+{
+"id": "baumarkt.11",
+"sp": "DU",
+"text": "Einer, mit dem ich nicht rede.",
+"tag": "[curt, defensive]"
+},
+{
+"id": "baumarkt.12",
+"sp": "N",
+"text": "Hinter dir geht eine Tür auf. Einer in Hausschuhen guckt raus, mit einer Rolle Klopapier unterm Arm. Er guckt nach links, er guckt nach rechts.",
+"tag": "[curious, amused, watching closely]"
+},
+{
+"id": "baumarkt.13",
+"sp": "N",
+"text": "Tür wieder zu.",
+"tag": "[clipped, dry]"
+},
+{
+"id": "baumarkt.14",
+"sp": "HAENDLER",
+"text": "Die Toiletten sind vorne bei den Fliesen!",
+"tag": "[helpful, calling out loudly]"
+},
+{
+"id": "strand.1",
+"sp": "N",
+"text": "Mittwoch, drei Uhr. Du willst nur kurz ans Meer. Um vier hast du ja Zahnarzt.",
+"tag": "[sunny, carefree, quick]"
+},
+{
+"id": "strand.2",
+"sp": "N",
+"text": "Du kommst aus der einzigen Umkleidekabine am ganzen Strand, und hinter dir macht es klack.",
+"tag": "[cheerful, then abruptly dry]"
+},
+{
+"id": "strand.3",
+"sp": "N",
+"text": "Eine zweite Tür gibt es hier nicht. Also rüttelst du.",
+"tag": "[dry, practical, amused]"
+},
+{
+"id": "strand.4",
+"sp": "N",
+"text": "Um halb vier rüttelst du immer noch, und der Bademeister guckt sich das schon eine Weile an.",
+"tag": ""
+},
+{
+"id": "strand.5",
+"sp": "WAERTER",
+"text": "Drücken, nicht ziehen.",
+"tag": "[laid back, seasoned, unimpressed]"
+},
+{
+"id": "strand.6",
+"sp": "N",
+"text": "Du läufst einmal den ganzen Strand ab. Keine Tür. Um zehn vor vier bist du zurück, und da steht eine im Meer.",
+"tag": "[brisk, uneasy, then quietly astonished]"
+},
+{
+"id": "strand.7",
+"sp": "N",
+"text": "Sie ist grün, und das Wasser geht ihr bis zu den Knien, wenn sie welche hätte.",
+"tag": "[delighted, dry]"
+},
+{
+"id": "strand.8",
+"sp": "DU",
+"text": "War die eben schon da?",
+"tag": "[confused, quick]"
+},
+{
+"id": "strand.9",
+"sp": "WAERTER",
+"text": "Nein. Auf dem Sand ist Abstellen verboten.",
+"tag": "[relaxed, official]"
+},
+{
+"id": "strand.10",
+"sp": "WAERTER",
+"text": "Die braucht eine Nummer.",
+"tag": "[thoughtful, strictly administrative]"
+},
+{
+"id": "strand.11",
+"sp": "N",
+"text": "Im Sand sind Spuren. Sie kommen aus der alten Kabine, gehen einmal zum Wasser und wieder zurück. Es sind Hausschuhe.",
+"tag": "[curious, like a detective]"
+},
+{
+"id": "strand.12",
+"sp": "DU",
+"text": "Wer geht denn in Hausschuhen an den Strand?",
+"tag": "[puzzled, amused]"
+},
+{
+"id": "strand.13",
+"sp": "WAERTER",
+"text": "Touristen.",
+"tag": "[dry, seasoned, certain]"
+},
+{
+"id": "strand.14",
+"sp": "N",
+"text": "Daneben liegt wieder so ein Holzkeil. Den nimmst du mit. Und am Ärmel hast du jetzt auch noch einen grünen Streifen.",
+"tag": ""
+},
+{
+"id": "strand.15",
+"sp": "N",
+"text": "Beim Zahnarzt bist du pünktlich. Und nass.",
+"tag": "[proud, brisk, dry ending]"
+},
+{
+"id": "nachts.1",
+"sp": "N",
+"text": "Nachts wirst du wach, weil hinten links einer sägt. Dann hämmert er. Und unter der Tür läuft ein bisschen Farbe raus. Gelb.",
+"tag": "[close, curious, low voice]"
+},
+{
+"id": "nachts.2",
+"sp": "DU",
+"text": "Ach so. Der streicht.",
+"tag": "[satisfied, certain, casual]"
+},
+{
+"id": "nachts.3",
+"sp": "MAMA",
+"text": "Hast du geklopft?",
+"tag": "[gentle, patient, knowing]"
+},
+{
+"id": "nachts.4",
+"sp": "DU",
+"text": "Mach ich morgen.",
+"tag": "[offhand, quick, evasive]"
+},
+{
+"id": "nachts.5",
+"sp": "MAMA",
+"text": "Es ist halb drei. Es ist schon morgen.",
+"tag": "[patient, very dry, tender]"
+},
+{
+"id": "antarktis.1",
+"sp": "N",
+"text": "Donnerstag ist Wandertag. Herr Brandt will zum Baggersee, aber es regnet.",
+"tag": "[lively, brisk]"
+},
+{
+"id": "antarktis.2",
+"sp": "DU",
+"text": "Ich kenn da was ohne Regen.",
+"tag": "[sly, proud, quick]"
+},
+{
+"id": "antarktis.3",
+"sp": "N",
+"text": "Turnhallentür, Klinke dran, achtundzwanzig Kinder, Zweierreihen.",
+"tag": "[fast, efficient, excited]"
+},
+{
+"id": "antarktis.4",
+"sp": "N",
+"text": "In der Antarktis regnet es nämlich so gut wie nie. Dafür sind es minus einunddreißig Grad.",
+"tag": "[matter of fact, amused]"
+},
+{
+"id": "antarktis.5",
+"sp": "BRANDT",
+"text": "Wer eine Mütze hat, setzt sie auf!",
+"tag": "[commanding, unshakable]"
+},
+{
+"id": "antarktis.6",
+"sp": "N",
+"text": "Zehn Minuten lang ist das der beste Wandertag aller Zeiten. Dann muss der Erste aufs Klo.",
+"tag": "[cheerful, then abrupt]"
+},
+{
+"id": "antarktis.7",
+"sp": "N",
+"text": "Es gibt eine Station mit einer einzigen Tür, und die hat jetzt einen schwarzen Ring. Achtundzwanzig Kinder gucken dich an.",
+"tag": "[sober, uneasy]"
+},
+{
+"id": "antarktis.8",
+"sp": "N",
+"text": "Du rüttelst. Nach zwanzig Minuten hat Herr Brandt einen Eiszapfen an der Pfeife. Nach dreißig pfeift er, und es kommt nur noch Schnee raus.",
+"tag": "[dry, deadpan]"
+},
+{
+"id": "antarktis.9",
+"sp": "N",
+"text": "Alle müssen im Kreis laufen, damit keiner festfriert. Es schneit so, dass man seine eigene Hand nicht sieht.",
+"tag": "[tense, faster, urgent]"
+},
+{
+"id": "antarktis.10",
+"sp": "N",
+"text": "Und du denkst zum ersten Mal: Und wenn diesmal keine kommt?",
+"tag": "[close, honest worry]"
+},
+{
+"id": "antarktis.11",
+"sp": "N",
+"text": "Dann hört der Wind kurz auf, und auf dem Eis steht eine Tür.",
+"tag": "[suspenseful, then amazed]"
+},
+{
+"id": "antarktis.12",
+"sp": "N",
+"text": "Gelb.",
+"tag": "[short, warm, marvelling]"
+},
+{
+"id": "antarktis.13",
+"sp": "N",
+"text": "Sie hat zwei Flügel und ist so breit, dass ihr in Zweierreihen durchpasst.",
+"tag": ""
+},
+{
+"id": "antarktis.14",
+"sp": "N",
+"text": "Davor stehen drei Leute im Anzug, mit Klemmbrettern. Eine macht die Tür auf. Und zu. Und auf.",
+"tag": "[baffled, amused, observing closely]"
+},
+{
+"id": "antarktis.15",
+"sp": "PRUEFERIN",
+"text": "Klemmt ein bisschen.",
+"tag": "[strict, critical, expert]"
+},
+{
+"id": "antarktis.16",
+"sp": "N",
+"text": "Das ist nur der Holzkeil. Den ziehst du raus und steckst ihn ein. In der Antarktis darf man nämlich nichts liegen lassen.",
+"tag": "[helpful, brisk, proud]"
+},
+{
+"id": "antarktis.17",
+"sp": "N",
+"text": "Sie schreibt was auf. Dann gehen alle drei in die Station, Tür zu, weg.",
+"tag": "[puzzled, quick, dry ending]"
+},
+{
+"id": "antarktis.18",
+"sp": "DU",
+"text": "Wer war das denn?",
+"tag": "[bewildered, awed]"
+},
+{
+"id": "antarktis.19",
+"sp": "BRANDT",
+"text": "Keine Fragen! Zweierreihen!",
+"tag": "[commanding, hurried]"
+},
+{
+"id": "retoure.1",
+"sp": "N",
+"text": "In der Schule erwischt ihr die Besenkammer. Da kommen alle wieder raus, jeder mit einem gelben Streifen am Ärmel, und Herr Brandt zählt.",
+"tag": "[relieved, busy, amused]"
+},
+{
+"id": "retoure.2",
+"sp": "BRANDT",
+"text": "Siebenundzwanzig. Achtundzwanzig.",
+"tag": "[counting, strict, satisfied]"
+},
+{
+"id": "retoure.3",
+"sp": "BRANDT",
+"text": "Neunundzwanzig.",
+"tag": "[slower, suspicious]"
+},
+{
+"id": "retoure.4",
+"sp": "N",
+"text": "Einer hat keinen Rucksack. Und einen Schnabel.",
+"tag": "[very dry, savouring it]"
+},
+{
+"id": "retoure.5",
+"sp": "N",
+"text": "Zum Glück kommt gerade der Paketbote.",
+"tag": "[brisk, pleased]"
+},
+{
+"id": "retoure.6",
+"sp": "PAKETBOTE",
+"text": "Retoure?",
+"tag": "[routine, ready to help]"
+},
+{
+"id": "retoure.7",
+"sp": "PAKETBOTE",
+"text": "Haben Sie den Karton noch?",
+"tag": "[patient, practical, hopeful]"
+},
+{
+"id": "beliebt.1",
+"sp": "N",
+"text": "Seit Donnerstag bist du der beliebteste Mensch der Schule. Die Schlange geht bis zu den Fahrrädern. Einer will auf den Eiffelturm. Eine will nach Australien, aber nur bis zur sechsten Stunde.",
+"tag": "[proud, fast, elated]"
+},
+{
+"id": "beliebt.2",
+"sp": "N",
+"text": "Ganz hinten steht Herr Brandt mit einem Handtuch.",
+"tag": "[amused, confiding]"
+},
+{
+"id": "beliebt.3",
+"sp": "BRANDT",
+"text": "Ich frag nur mal. Wie ist denn das Wetter am Baggersee?",
+"tag": "[gruff, embarrassed, trying to sound casual]"
+},
+{
+"id": "beliebt.4",
+"sp": "N",
+"text": "Und Ole aus der Fünften will nur zu seiner Oma. Vierhundert Kilometer.",
+"tag": "[softer, simple, kind]"
+},
+{
+"id": "beliebt.5",
+"sp": "N",
+"text": "Du steckst die Klinke an, du willst schon reinrennen, da hält er dich am Ärmel fest. Am grünen Streifen.",
+"tag": "[quick, then slowing, attentive]"
+},
+{
+"id": "beliebt.6",
+"sp": "OLE",
+"text": "Bei Oma klopft man.",
+"tag": "[small, serious, certain]"
+},
+{
+"id": "beliebt.7",
+"sp": "N",
+"text": "Er klopft. Zweimal, ganz leise. Und drinnen geht ein Licht an.",
+"tag": "[tender, attentive, warm ending]"
+},
+{
+"id": "beliebt.8",
+"sp": "N",
+"text": "Den ganzen Tag reden alle mit dir, und alle wollen irgendwohin.",
+"tag": "[lively, brisk, proud]"
+},
+{
+"id": "beliebt.9",
+"sp": "N",
+"text": "Abends im Flur redet keiner.",
+"tag": "[plain, close, honest]"
+},
+{
+"id": "walz.1",
+"sp": "N",
+"text": "Freitagabend. Im Flur stehen Kartons. An der Tür hinten links hängt eine schwarze Hose, unten so weit wie zwei Hosen. Dazu eine Weste mit acht Knöpfen.",
+"tag": "[curious, observing, puzzled]"
+},
+{
+"id": "walz.2",
+"sp": "DU",
+"text": "Ist Fasching?",
+"tag": "[cheeky, unsuspecting]"
+},
+{
+"id": "walz.3",
+"sp": "MAMA",
+"text": "Das ist seine Kluft. Acht Knöpfe, für acht Stunden Arbeit am Tag.",
+"tag": "[proud, warm]"
+},
+{
+"id": "walz.4",
+"sp": "DU",
+"text": "Und welcher ist für die Pause?",
+"tag": "[playful, cheeky]"
+},
+{
+"id": "walz.5",
+"sp": "MAMA",
+"text": "Du hast immer noch nicht geklopft.",
+"tag": "[gentle, serious now]"
+},
+{
+"id": "walz.6",
+"sp": "DU",
+"text": "Was ist denn jetzt am Sonntag?",
+"tag": "[impatient, uneasy underneath]"
+},
+{
+"id": "walz.7",
+"sp": "MAMA",
+"text": "Da geht er. Auf die Walz.",
+"tag": "[careful, tender, brave]"
+},
+{
+"id": "walz.8",
+"sp": "N",
+"text": "Das gibt es wirklich, schon seit dem Mittelalter. Wer als Tischler fertig ist, darf losziehen, von Ort zu Ort und von Arbeit zu Arbeit, mit einem Bündel und einem Stock.",
+"tag": "[clear, fascinated, respectful]"
+},
+{
+"id": "walz.9",
+"sp": "DU",
+"text": "Und wann kommt er wieder?",
+"tag": "[quick, trying to sound casual]"
+},
+{
+"id": "walz.10",
+"sp": "MAMA",
+"text": "In drei Jahren und einem Tag.",
+"tag": "[soft, honest, steady]"
+},
+{
+"id": "walz.11",
+"sp": "DU",
+"text": "Aber Weihnachten kommt er.",
+"tag": "[quick, confident, hopeful]"
+},
+{
+"id": "walz.12",
+"sp": "MAMA",
+"text": "Nein.",
+"tag": "[gentle, firm]"
+},
+{
+"id": "walz.13",
+"sp": "DU",
+"text": "Dann ruf ich ihn halt an.",
+"tag": "[faster, insisting]"
+},
+{
+"id": "walz.14",
+"sp": "MAMA",
+"text": "Er geht ohne Handy.",
+"tag": "[gentle, kind, plain]"
+},
+{
+"id": "walz.15",
+"sp": "MAMA",
+"text": "Und er darf nicht näher als fünfzig Kilometer an zu Hause ran. So ist die Regel.",
+"tag": "[composed, explaining, tender underneath]"
+},
+{
+"id": "walz.16",
+"sp": "MAMA",
+"text": "Sonntag um sechs steigt er übers Ortsschild. Und dann darf er sich nicht mehr umdrehen.",
+"tag": "[warm, steady, brave]"
+},
+{
+"id": "walz.17",
+"sp": "N",
+"text": "Du kommst an jeden Ort der Welt.",
+"tag": "[plain, close, simple]"
+},
+{
+"id": "walz.18",
+"sp": "N",
+"text": "Nur nicht durch die Tür hinten links.",
+"tag": ""
+},
+{
+"id": "faust.1",
+"sp": "N",
+"text": "Du stehst davor. Du hebst die Hand. Zwei Zentimeter fehlen noch.",
+"tag": "[close, careful, suspenseful]"
+},
+{
+"id": "faust.2",
+"sp": "N",
+"text": "Was sagt man denn nach fünf Monaten? Hallo?",
+"tag": "[unsure, a little wry]"
+},
+{
+"id": "faust.3",
+"sp": "N",
+"text": "Drinnen ist es ganz still. So still, wie wenn einer auch gerade die Hand hebt.",
+"tag": "[close, attentive, curious]"
+},
+{
+"id": "faust.4",
+"sp": "N",
+"text": "Du nimmst sie wieder runter.",
+"tag": "[plain, a little disappointed]"
+},
+{
+"id": "faust.5",
+"sp": "N",
+"text": "Du räusperst dich. Laut. Du lässt einen Topf fallen. Dann noch zwei. Drinnen geht Musik an.",
+"tag": "[suddenly brisk, clumsy, funny]"
+},
+{
+"id": "faust.6",
+"sp": "N",
+"text": "Du schreibst ihm: Hi.",
+"tag": "[quick, trying to sound casual]"
+},
+{
+"id": "faust.7",
+"sp": "N",
+"text": "Nils schreibt. Drei Punkte. Nils schreibt sehr lange.",
+"tag": "[curious, hopeful, slowing]"
+},
+{
+"id": "faust.8",
+"sp": "N",
+"text": "Dann kommt: Was.",
+"tag": "[curt, dry]"
+},
+{
+"id": "faust.9",
+"sp": "N",
+"text": "Du schreibst: Nix.",
+"tag": "[small, dry, embarrassed]"
+},
+{
+"id": "hut.1",
+"sp": "N",
+"text": "Samstag. Mama bürstet die Kluft aus.",
+"tag": "[light, everyday tone]"
+},
+{
+"id": "hut.2",
+"sp": "MAMA",
+"text": "Jetzt fehlt nur noch der Hut. Der sollte Dienstag schon da sein. Und Nils sagt bloß: Der kommt schon noch.",
+"tag": "[busy, slightly worried, practical]"
+},
+{
+"id": "hut.3",
+"sp": "DU",
+"text": "Und wenn der nicht kommt?",
+"tag": "[quick, badly hidden hope]"
+},
+{
+"id": "hut.4",
+"sp": "MAMA",
+"text": "Ohne Hut keine Walz. Da sind die ganz streng.",
+"tag": "[matter of fact, strict]"
+},
+{
+"id": "hut.5",
+"sp": "DU",
+"text": "Und mit Mütze?",
+"tag": "[quick, bargaining]"
+},
+{
+"id": "hut.6",
+"sp": "MAMA",
+"text": "Mit Mütze ist es ein Ausflug.",
+"tag": "[instantly certain, dry]"
+},
+{
+"id": "hut.7",
+"sp": "N",
+"text": "Zum ersten Mal seit gestern kriegst du wieder richtig Luft. Kein Hut, keine Walz. Er bleibt!",
+"tag": "[bright, relieved, speeding up]"
+},
+{
+"id": "hut.8",
+"sp": "N",
+"text": "Dann klingelt es.",
+"tag": "[clipped, dry]"
+},
+{
+"id": "hut.9",
+"sp": "PAKETBOTE",
+"text": "Guten Tag. Ich wollte mal fragen, ob der Hut angekommen ist.",
+"tag": "[polite, slightly worried, friendly]"
+},
+{
+"id": "hut.10",
+"sp": "N",
+"text": "Du gehst raus und ziehst die Tür hinter dir zu.",
+"tag": "[quick, secretive]"
+},
+{
+"id": "hut.11",
+"sp": "DU",
+"text": "Welcher Hut?",
+"tag": "[alarmed, playing innocent]"
+},
+{
+"id": "hut.12",
+"sp": "PAKETBOTE",
+"text": "Für den Nils. Hab ich Dienstag beim Nachbarn abgegeben.",
+"tag": "[helpful, unsuspecting]"
+},
+{
+"id": "hut.13",
+"sp": "DU",
+"text": "Bei welchem Nachbarn?",
+"tag": "[slowly realising, hesitant]"
+},
+{
+"id": "hut.14",
+"sp": "N",
+"text": "Er guckt dich an.",
+"tag": "[dry, relentless]"
+},
+{
+"id": "hut.15",
+"sp": "N",
+"text": "Dann dreht er seinen Block um. Da steht deine Unterschrift, mit ein bisschen Sand dran.",
+"tag": ""
+},
+{
+"id": "hut.16",
+"sp": "N",
+"text": "Das Paket steht unter deinem Bett. Seit Dienstag.",
+"tag": "[plain, close, guilty]"
+},
+{
+"id": "hut.17",
+"sp": "MAMA",
+"text": "Wer ist denn da?",
+"tag": "[calling, curious]"
+},
+{
+"id": "hut.18",
+"sp": "DU",
+"text": "Nur der Paketbote!",
+"tag": "[too loud, overly cheerful]"
+},
+{
+"id": "hut.19",
+"sp": "MAMA",
+"text": "Und? Bringt er was?",
+"tag": "[calling, hopeful]"
+},
+{
+"id": "hut.20",
+"sp": "PAKETBOTE",
+"text": "Heute nicht!",
+"tag": "[cheerful, calling out, innocent]"
+},
+{
+"id": "hut.21",
+"sp": "PAKETBOTE",
+"text": "Der Pinguin ist übrigens gut angekommen.",
+"tag": "[low voice, confiding, pleased]"
+},
+{
+"id": "nachbarn.1",
+"sp": "N",
+"text": "Sonntag, drei Uhr. Noch drei Stunden, und Mama sucht überall. Du hilfst natürlich mit. Du guckst im Kühlschrank, im Briefkasten und zweimal in der Waschmaschine.",
+"tag": "[brisk, ironic, busy]"
+},
+{
+"id": "nachbarn.2",
+"sp": "N",
+"text": "Unter deinem Bett guckst du nicht.",
+"tag": "[suddenly plain, guilty]"
+},
+{
+"id": "nachbarn.3",
+"sp": "MAMA",
+"text": "So. Ich frag jetzt jeden Nachbarn einzeln. Und danach guck ich unter jedes Bett!",
+"tag": "[determined, energetic, brisk]"
+},
+{
+"id": "nachbarn.4",
+"sp": "OPA",
+"text": "Besetzt!",
+"tag": "[outraged, loud, short]"
+},
+{
+"id": "nachbarn.5",
+"sp": "BECKER",
+"text": "Ein Hut? Nein. Bei mir lag nur ein Croissant. In der Dusche.",
+"tag": "[puzzled, chatty, precise]"
+},
+{
+"id": "nachbarn.6",
+"sp": "BECKER",
+"text": "Fragen Sie doch mal Ihr Kind. Das kommt da öfter raus.",
+"tag": "[innocent, helpful, pointed]"
+},
+{
+"id": "nachbarn.7",
+"sp": "N",
+"text": "Du könntest ihn Nils jetzt geben. Dann hat er alles. Dann geht er. Drei Jahre und einen Tag.",
+"tag": "[close, honest, weighing it]"
+},
+{
+"id": "nachbarn.8",
+"sp": "N",
+"text": "Oder du behältst ihn noch ein bisschen. Nur bis kurz nach sechs.",
+"tag": "[tempting, casual, unsure underneath]"
+},
+{
+"id": "nachbarn.9",
+"sp": "N",
+"text": "Also nimmst du das Paket und steckst die Klinke an die Abstellkammer. Das ist die letzte freie Tür in der Wohnung. Und du denkst an den einzigen Ort, wo dich kein Nachbar findet.",
+"tag": "[decided, faster, secretive]"
+},
+{
+"id": "leuchtturm.1",
+"sp": "N",
+"text": "Ein Leuchtturm. Ringsum nur Meer. Der nächste Nachbar ist ein Wal.",
+"tag": "[amused, relieved, expansive]"
+},
+{
+"id": "leuchtturm.2",
+"sp": "N",
+"text": "Es gibt nur eine Tür, und die macht hinter dir klack. Schwarzer Ring. Kein Netz, keine Klingel, keine Mama. Perfekt.",
+"tag": "[smug, quick, satisfied]"
+},
+{
+"id": "leuchtturm.3",
+"sp": "DU",
+"text": "Falls einer fragt: Hier ist kein Hut.",
+"tag": "[loud, proud, defiant]"
+},
+{
+"id": "leuchtturm.4",
+"sp": "N",
+"text": "Und zurück kommst du schon. Da steht ja immer irgendwann eine Tür.",
+"tag": ""
+},
+{
+"id": "leuchtturm.5",
+"sp": "N",
+"text": "Um vier wird der Wind lauter. Um halb fünf kommt die erste Welle bis an die Treppe. Um fünf ist dir kalt, und du guckst alle zwei Minuten auf die Uhr.",
+"tag": "[tense, steadily uneasier]"
+},
+{
+"id": "leuchtturm.6",
+"sp": "N",
+"text": "Dann machst du das Paket auf, nur mal gucken. Drin liegt ein schwarzer Hut mit breiter Krempe. Er rutscht dir bis auf die Nase.",
+"tag": "[curious, guilty, amused ending]"
+},
+{
+"id": "leuchtturm.7",
+"sp": "N",
+"text": "Drunter ist es dunkel. Nicht mal ein Spalt.",
+"tag": "[close, soft]"
+},
+{
+"id": "leuchtturm.8",
+"sp": "N",
+"text": "Auf dem Karton klebt noch der gelbe Zettel vom Paketboten. Den hast du nie gelesen.",
+"tag": "[casual, curious]"
+},
+{
+"id": "leuchtturm.9",
+"sp": "PAKETBOTE",
+"text": "Dienstag, sieben Uhr vierundfünfzig. Empfänger angetroffen.",
+"tag": "[official, crisp, reading aloud]"
+},
+{
+"id": "leuchtturm.10",
+"sp": "N",
+"text": "Angetroffen? In der Wüste?",
+"tag": "[confused, quick]"
+},
+{
+"id": "leuchtturm.11",
+"sp": "PAKETBOTE",
+"text": "Empfänger hat keine Hand frei. Trägt eine Tür.",
+"tag": "[official, slightly puzzled]"
+},
+{
+"id": "leuchtturm.12",
+"sp": "PAKETBOTE",
+"text": "Empfänger sagt: Geben Sie es dem Kind, das da rüttelt.",
+"tag": "[official, slower, kind]"
+},
+{
+"id": "farben.1",
+"sp": "N",
+"text": "Du guckst auf deinen Ärmel. Rot, Grün und Gelb.",
+"tag": "[close, stunned, realising]"
+},
+{
+"id": "farben.2",
+"sp": "N",
+"text": "Du machst die Tasche leer. Drei Holzkeile, und auf jedem ist mit Bleistift ein Dreieck. Damit man weiß, wo oben ist.",
+"tag": ""
+},
+{
+"id": "farben.3",
+"sp": "N",
+"text": "Fünf Monate hast du gewartet, dass er bei dir klopft.",
+"tag": "[honest, close, simple]"
+},
+{
+"id": "farben.4",
+"sp": "N",
+"text": "Er hat gleich die ganze Tür gebracht. Dreimal.",
+"tag": "[warm, moved, amazed]"
+},
+{
+"id": "farben.5",
+"sp": "N",
+"text": "Und du hältst hier seinen Hut fest.",
+"tag": "[soft, ashamed]"
+},
+{
+"id": "farben.6",
+"sp": "N",
+"text": "Zwanzig vor sechs.",
+"tag": "[suddenly alert, urgent]"
+},
+{
+"id": "nichts.1",
+"sp": "N",
+"text": "Du steckst die Klinke an, aber sie dreht durch. Du rüttelst, bis dir die Hände wehtun. Und dann drehst du dich um, weil da ja immer eine steht.",
+"tag": "[urgent, fast, then hopeful]"
+},
+{
+"id": "nichts.2",
+"sp": "N",
+"text": "Nichts. Nur Meer.",
+"tag": "[stunned, plain]"
+},
+{
+"id": "nichts.3",
+"sp": "N",
+"text": "Du machst die Augen zu. Du zählst bis zehn. Du drehst dich noch mal um.",
+"tag": "[hopeful, careful, slower]"
+},
+{
+"id": "nichts.4",
+"sp": "N",
+"text": "Immer noch Meer.",
+"tag": "[small, sober]"
+},
+{
+"id": "nichts.5",
+"sp": "DU",
+"text": "Nils!",
+"tag": "[shouting, desperate, full voice]"
+},
+{
+"id": "nichts.6",
+"sp": "N",
+"text": "Der Wind ist lauter als du. Es ist Viertel vor sechs, und die nächste Welle holt sich den Karton.",
+"tag": "[tense, loud, urgent]"
+},
+{
+"id": "nichts.7",
+"sp": "N",
+"text": "Denk nach. Die Hausschuhe am Strand kamen nicht aus der grünen Tür. Sie kamen aus der alten.",
+"tag": "[focused, quick, thinking hard]"
+},
+{
+"id": "nichts.8",
+"sp": "N",
+"text": "Und die drei mit den Klemmbrettern sind auch in die alte rein.",
+"tag": ""
+},
+{
+"id": "nichts.9",
+"sp": "N",
+"text": "Eine Klinke sind immer zwei. Eine hast du. Die andere steckt noch bei Nils.",
+"tag": "[slow, clear, understanding]"
+},
+{
+"id": "nichts.10",
+"sp": "N",
+"text": "Hinter jeder Tür, die für dich verbraucht war, war die ganze Zeit sein Zimmer.",
+"tag": "[amazed, warm, close]"
+},
+{
+"id": "nichts.11",
+"sp": "N",
+"text": "Du hast an dieser Tür alles probiert. Gerüttelt, gezogen, getreten.",
+"tag": "[quick, insistent]"
+},
+{
+"id": "nichts.12",
+"sp": "N",
+"text": "Fast alles.",
+"tag": "[close, knowing]"
+},
+{
+"id": "klopfen.1",
+"sp": "N",
+"text": "Du hebst die Hand. Zwei Zentimeter.",
+"tag": "[close, quiet, steady]"
+},
+{
+"id": "klopfen.2",
+"sp": "NILS",
+"text": "Wer ist da?",
+"tag": "[cautious, hopeful]"
+},
+{
+"id": "klopfen.3",
+"sp": "N",
+"text": "Fünf Monate. Und dir fällt nichts ein.",
+"tag": "[tender, wry]"
+},
+{
+"id": "klopfen.4",
+"sp": "DU",
+"text": "Paket.",
+"tag": "[shy, small, brave]"
+},
+{
+"id": "klopfen.5",
+"sp": "DU",
+"text": "Für den Nachbarn.",
+"tag": "[gentle, careful, half smiling]"
+},
+{
+"id": "klopfen.6",
+"sp": "N",
+"text": "Ein Riegel. Dann ein Spalt. Und durch den Spalt kommt Licht.",
+"tag": "[relieved, warm, marvelling]"
+},
+{
+"id": "klopfen.7",
+"sp": "N",
+"text": "Er hat die schwarze Weste an, mit acht Knöpfen. Und Hausschuhe. Und an den Händen Rot, Grün und Gelb.",
+"tag": ""
+},
+{
+"id": "klopfen.8",
+"sp": "NILS",
+"text": "Du hast geklopft.",
+"tag": "[surprised, quiet, moved]"
+},
+{
+"id": "klopfen.9",
+"sp": "DU",
+"text": "Ja.",
+"tag": "[shy, plain]"
+},
+{
+"id": "klopfen.10",
+"sp": "NILS",
+"text": "Geht doch.",
+"tag": "[dry, warm, hiding a smile]"
+},
+{
+"id": "klopfen.11",
+"sp": "N",
+"text": "Du ziehst deine Klinke ab und gehst rein. Er macht zu. Und wieder auf. Draußen ist der Flur.",
+"tag": "[light, amazed, brisk]"
+},
+{
+"id": "klo.1",
+"sp": "DU",
+"text": "Warum hast du denn nie was gesagt?",
+"tag": "[honest, puzzled]"
+},
+{
+"id": "klo.2",
+"sp": "NILS",
+"text": "Stand doch dran.",
+"tag": "[dry, gentle]"
+},
+{
+"id": "klo.3",
+"sp": "NILS",
+"text": "Du hast die eine Klinke, ich hab die andere. Wo deine ist, da geht meine Tür hin.",
+"tag": "[explaining, quick, practical]"
+},
+{
+"id": "klo.4",
+"sp": "NILS",
+"text": "Weißt du eigentlich, wie oft ich diese Woche aufs Klo wollte?",
+"tag": "[exasperated, comic, building]"
+},
+{
+"id": "klo.5",
+"sp": "NILS",
+"text": "Dienstag, Wüste. Mittwoch, Baumarkt. Mit Klopapier! Dann steh ich bis zum Knie im Meer.",
+"tag": "[fast, indignant, funny]"
+},
+{
+"id": "klo.6",
+"sp": "NILS",
+"text": "Und jedes Mal wackelt meine Klinke, und du stehst da und rüttelst.",
+"tag": "[fond, teasing]"
+},
+{
+"id": "klo.7",
+"sp": "DU",
+"text": "Und da hast du mir jedes Mal eine Tür gebaut?",
+"tag": "[amazed, quieter, touched]"
+},
+{
+"id": "klo.8",
+"sp": "NILS",
+"text": "Du musstest zur Schule.",
+"tag": "[simple, matter of fact, kind]"
+},
+{
+"id": "klo.9",
+"sp": "DU",
+"text": "Du hättest mich auch einfach durch dein Zimmer lassen können.",
+"tag": "[suddenly realising, indignant]"
+},
+{
+"id": "klo.10",
+"sp": "NILS",
+"text": "Ohne Klopfen?",
+"tag": "[mock shocked, dry]"
+},
+{
+"id": "klo.11",
+"sp": "NILS",
+"text": "Die rote war eigentlich mein Gesellenstück. Für die Prüfung.",
+"tag": "[casual, playing it down]"
+},
+{
+"id": "klo.12",
+"sp": "DU",
+"text": "Und die gelbe?",
+"tag": "[curious, suspecting]"
+},
+{
+"id": "klo.13",
+"sp": "NILS",
+"text": "Mein zweites Gesellenstück.",
+"tag": "[sheepish, proud underneath]"
+},
+{
+"id": "klo.14",
+"sp": "DU",
+"text": "Und die Prüfer?",
+"tag": "[amused, incredulous]"
+},
+{
+"id": "klo.15",
+"sp": "NILS",
+"text": "Mussten halt mit.",
+"tag": "[unapologetic, quick]"
+},
+{
+"id": "klo.16",
+"sp": "DU",
+"text": "Und?",
+"tag": "[eager, impatient]"
+},
+{
+"id": "klo.17",
+"sp": "NILS",
+"text": "Bestanden. Klemmt ein bisschen.",
+"tag": "[proud, deadpan]"
+},
+{
+"id": "klo.18",
+"sp": "DU",
+"text": "Und warum kam heute keine?",
+"tag": "[careful, quieter]"
+},
+{
+"id": "klo.19",
+"sp": "NILS",
+"text": "Holz ist alle.",
+"tag": "[casual, shrugging it off]"
+},
+{
+"id": "klo.20",
+"sp": "NILS",
+"text": "Und ich dachte: Einmal kannst du ja auch klopfen.",
+"tag": "[honest, warm, a little shy]"
+},
+{
+"id": "klo.21",
+"sp": "DU",
+"text": "Und wenn ich nicht geklopft hätte?",
+"tag": "[serious, unsure]"
+},
+{
+"id": "klo.22",
+"sp": "NILS",
+"text": "Dann hätt ich um sechs aufgemacht.",
+"tag": "[mock strict, dry]"
+},
+{
+"id": "klo.23",
+"sp": "NILS",
+"text": "Um fünf vor.",
+"tag": "[soft, giving in, tender]"
+},
+{
+"id": "aufsetzen.1",
+"sp": "N",
+"text": "Acht Minuten noch. Du hältst den Hut hinter dem Rücken. Nils sieht ihn. Er fragt nicht.",
+"tag": "[close, calm, tense underneath]"
+},
+{
+"id": "aufsetzen.2",
+"sp": "N",
+"text": "Wenn du ihn festhältst, bleibt er hier.",
+"tag": "[soft, honest]"
+},
+{
+"id": "aufsetzen.3",
+"sp": "N",
+"text": "Du stellst dich auf die Zehenspitzen und setzt ihn ihm auf.",
+"tag": "[tender, brave, slow]"
+},
+{
+"id": "aufsetzen.4",
+"sp": "NILS",
+"text": "Passt.",
+"tag": "[quiet, content]"
+},
+{
+"id": "aufsetzen.5",
+"sp": "DU",
+"text": "Den hatte ich die ganze Zeit.",
+"tag": "[confessing, quick, ashamed]"
+},
+{
+"id": "aufsetzen.6",
+"sp": "NILS",
+"text": "Ich weiß.",
+"tag": "[gentle, warm, certain]"
+},
+{
+"id": "aufsetzen.7",
+"sp": "DU",
+"text": "Dass ich das Lied allen vorgesungen hab. Das war gemein.",
+"tag": "[halting, sincere]"
+},
+{
+"id": "aufsetzen.8",
+"sp": "DU",
+"text": "Der Refrain ist eigentlich gut.",
+"tag": "[lighter, honest, teasing]"
+},
+{
+"id": "aufsetzen.9",
+"sp": "NILS",
+"text": "Sagt Lena auch.",
+"tag": "[pleased, dry]"
+},
+{
+"id": "aufsetzen.10",
+"sp": "N",
+"text": "Du hältst ihm die Klinke hin. Er macht deine Hand wieder zu.",
+"tag": ""
+},
+{
+"id": "aufsetzen.11",
+"sp": "NILS",
+"text": "Behalt sie. Meine nehm ich mit. Eine Klinke sind immer zwei.",
+"tag": "[warm, firm, brotherly]"
+},
+{
+"id": "aufsetzen.12",
+"sp": "NILS",
+"text": "Kann ich jetzt endlich aufs Klo?",
+"tag": "[suddenly urgent, comic, pleading]"
+},
+{
+"id": "ortsschild.1",
+"sp": "N",
+"text": "Sechs Uhr. Zum Glück steht das Ortsschild am Ende eurer Straße. Nils klettert rauf, bleibt oben kurz sitzen und guckt euch alle an. Mama. Frau Becker. Herrn Brandt. Dich.",
+"tag": "[clear, solemn, fond]"
+},
+{
+"id": "ortsschild.2",
+"sp": "N",
+"text": "Dann springt er. Auf der anderen Seite runter. Ab jetzt darf er sich nicht mehr umdrehen.",
+"tag": "[brave, bright, then sober]"
+},
+{
+"id": "ortsschild.3",
+"sp": "N",
+"text": "Er geht. Zwanzig Schritte. Fünfzig. Der Hut wird immer kleiner.",
+"tag": "[steady, slower, fond]"
+},
+{
+"id": "ortsschild.4",
+"sp": "N",
+"text": "Du willst was rufen. Aber was?",
+"tag": "[searching, urgent underneath]"
+},
+{
+"id": "ortsschild.5",
+"sp": "N",
+"text": "Also klopfst du. Ans Ortsschild.",
+"tag": "[simple, warm, decided]"
+},
+{
+"id": "ortsschild.6",
+"sp": "N",
+"text": "Er dreht sich nicht um. Er bleibt nur stehen. Dann greift er in die Tasche, lässt was fallen und geht weiter.",
+"tag": "[close, attentive, hopeful]"
+},
+{
+"id": "ortsschild.7",
+"sp": "N",
+"text": "Ein Holzkeil.",
+"tag": "[warm, softly smiling]"
+},
+{
+"id": "ortsschild.8",
+"sp": "MAMA",
+"text": "Drei Jahre und einen Tag. Und näher als fünfzig Kilometer darf er nicht ran.",
+"tag": "[practical, brave, steady]"
+},
+{
+"id": "ortsschild.9",
+"sp": "DU",
+"text": "Er nicht.",
+"tag": "[sly, bright, certain]"
+},
+{
+"id": "offen.1",
+"sp": "N",
+"text": "Drei Wochen später kommt eine Karte. Da steht nur ein Ort drauf.",
+"tag": "[light, curious, fresh]"
+},
+{
+"id": "offen.2",
+"sp": "N",
+"text": "Montag, sieben Uhr früh. Du nimmst die Tür hinten links und kommst aus einem Dixi-Klo.",
+"tag": "[brisk, amused]"
+},
+{
+"id": "offen.3",
+"sp": "N",
+"text": "Daneben steht ein Bauwagen. Unter der Tür klemmt ein Keil. Einen Spalt breit.",
+"tag": "[warm, softer, noticing]"
+},
+{
+"id": "offen.4",
+"sp": "N",
+"text": "Du hast Brötchen dabei. Und diesmal rennst du nicht rein.",
+"tag": ""
+},
+{
+"id": "offen.5",
+"sp": "NILS",
+"text": "Ist offen.",
+"tag": "[relaxed, warm, smiling]"
+}
+]
