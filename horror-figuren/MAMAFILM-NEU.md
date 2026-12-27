@@ -80,3 +80,12 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 - ABFAHRT am fertigen Bild dicht prüfen: Türen auf und zu, beide angeschnallt, Hände am Griff, Räder drehen sich, Wesen läuft flüssig, Sitzordnung danach gleich.
 - Gesprächsuhr darf über Schnitte nie rückwärts springen.
 - Zum Schluss: 45 Punkte, Fehlerliste 1 bis 55, Herz, Schreckton, Mitschrift Wort für Wort.
+
+### Gesammelte Funde (Code geändert, Bilder erst nach dem großen Lauf neu rechnen)
+| Bilder | Fund | Stand |
+|---|---|---|
+| 8337–8534 | Türen fielen außerhalb des Blicks zu | Ablauf und Blick geändert, Vorschau gut |
+| 8937–9213 | Finger des Beifahrers sahen aus wie aus dem Gesicht gewachsen | Hand tiefer, Vorschau gut |
+| 8937–9213, 9690–10084 | dunkle Dreiecke auf der Schulter des Fahrers (Unterhemd) | behoben, Vorschau gut |
+
+Gesprächsuhr 7580–7770: im gerechneten Bild 0:26 bis 0:31 vorwärts, kein Rücksprung gesehen.

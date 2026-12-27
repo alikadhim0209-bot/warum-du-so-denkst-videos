@@ -12,6 +12,8 @@ X.im = (t, [a, b]) => t >= a && t < b;
 const ich = X.ich = await ichBauen(), handy = X.handy = handyBauen(), lade = async (n, art, wer) => { const f = await M.ladeFigur(`/modelle/mm-${n}.glb`); f.nm = n; const s = new Spieler(f, art, woerter(plan, wer || n)); s.nm = n; f.obj.visible = false; return s; };
 const nur = new URLSearchParams(location.search).get('nur') || (window.NUR ?? ''); X.S = {};
 [X.S.mama, X.S.cop1, X.S.cop2, X.S.cop3, X.S.cop4] = await Promise.all([lade('mama', { atem: .4, unruhe: .9 }), lade('cop1', { atem: .4, breit: .13 }), lade('cop2', { atem: .4 }), lade('cop3', { breit: .13 }), lade('cop4', { atem: .45 })]); for (const n of ['mama', 'cop1', 'cop2', 'cop3', 'cop4']) ohren(X.S[n]);
+// Fahrer: der Rand des Unterhemds liegt unter dem Hemd und stach bei gehobenem Arm als dunkle Dreiecke durch
+for (const m of X.S.cop1.f.netze) if (m.name === "kleidung5") { const g = m.geometry, p = g.attributes.position, ix = g.index.array, r = []; for (let i = 0; i < ix.length; i += 3) { const a = [ix[i], ix[i + 1], ix[i + 2]], x = a.reduce((s, k) => s + Math.abs(p.getX(k)), 0) / 3, y = a.reduce((s, k) => s + p.getY(k), 0) / 3; if (x < .105) r.push(...a); } g.setIndex(r); }
 // Mutter boese: die ganze Braue kommt herunter (b_runter allein zieht nur das innere Ende, der Bogen bliebe oben an der Stirn stehen)
 { const f = X.S.mama.f, alt = f.mimik; f.mimik = function (m) { for (const x of ['_l', '_r']) { const r = Math.min(2, m['b_runter' + x] || 0); if (r > .2) { m['b_hoch' + x] = (m['b_hoch' + x] || 0) - Math.min(.62, .75 * (r - .2)); m['b_runter' + x] = .2 + Math.min(.32, .32 * (r - .2)); } } return alt.call(this, m); }; }
 X.hut = (an) => { X.S.cop2.f.netze.forEach((m) => { if (/^hut|^kappenschrift/.test(m.name)) m.visible = an; }); };
