@@ -103,3 +103,14 @@ Immer sagen: worum es geht (Kanal und Video), was genau zu entscheiden ist, was 
 ## Regel 11 und 12 (Ali, 27.12., Auftrag welt20, für neue Videos; fertige werden dafür nicht neu gebaut)
 - **Regel 11, 3D-Welten wie im Film:** `WELT3D.md`. „Mach es schöner“ reicht nie: vor dem Bauen für jede Szene festlegen, welche der 12 Techniken sie braucht, und genau diese einbauen. Zuerst ein Testbild je Szene.
 - **Regel 12, Vorschaubilder, die auffallen:** `VORSCHAUBILDER.md`. Je Video eine der 10 Bildideen, nur was wirklich vorkommt, höchstens 4 Wörter, nie zweimal hintereinander dieselbe Idee.
+
+## Ergänzungen aus Alis Überarbeitungen vom 27.12. (Mast, Entweder oder, Standort, Mama)
+Grundlage: `pruefung/*-ali-original.md`. Gilt ab jetzt für alle neuen und überarbeiteten Filme.
+- **Nichts überspringen:** Kein Schnitt, kein Schwarzbild und keine Teleportation mitten in einer Handlung (aussteigen, aufstehen, rennen, gepackt werden, springen, fallen). Reicht die Zeit nicht, wird die Szene länger. Die Kamera darf mitgehen.
+- **Füße rutschen nie:** Gewicht verlagern, Fuß heben, aufsetzen. Solange jemand sichtbar läuft, hört man jeden Schritt.
+- **Spiegel sind echt:** aus der 3D-Welt gerechnet, nie ein aufgeklebtes Bild.
+- **Verletzungen und Schäden bleiben:** Blut nur mit erkennbarer Ursache, danach immer an derselben Stelle. Einschusslöcher und kaputte Türen bleiben ebenso.
+- **Kein Wort wird abgeschnitten:** Jede Zeile klingt aus, vor Abgabe mit der Schrifterkennung gegen den Text prüfen.
+- **Niemand steht eingefroren im Hintergrund:** Jede Figur reagiert auf das, was passiert.
+- **Köpfe und Waffen** bleiben unter Dach und Decke, in jedem Bild gemessen.
+- **Text im Bild mitlesen lassen:** Markierungen erscheinen genau, wenn das Wort gesprochen wird.
