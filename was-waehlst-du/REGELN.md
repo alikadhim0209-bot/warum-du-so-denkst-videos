@@ -6,6 +6,8 @@ Metricool 8679770, TikTok und YouTube. Grusel zum Mitentscheiden, gezeichneter H
 - **Kein Termin ohne Alis Ja für genau dieses Video** (26.12.). Fertige Videos meldet der Boss-Chat dem Büro für „Nicht geplant“.
 - **Fertig heißt: steht bei „Ungeplant“** (ungeplant23, 26.12.). Unterchats melden den fertigen Film dem Boss-Chat, der prüft ihn und meldet dem Büro Kanal, Titel, Short oder Long und raw-Link mit Commit. Erst wenn er dort steht, erfährt Ali „fertig“. Verbesserte Fassungen geplanter Videos ebenso, mit dem Termin der alten.
 - **Kein schwarzes Schlussbild** (ende23, 26.12., Ali: „Sag das allen Kanälen.“). Jedes neue Video endet direkt nach dem letzten starken Moment. Die Frage an die Zuschauer (A oder B) steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Grund: Beim schwarzen Bild mit der Frage schauten nur noch etwa 20 % zu, kurz davor rund 60 %. Gilt auch für alles, was in Arbeit ist; was online oder mit Termin geplant ist, bleibt, wie es ist.
+- **Leute länger halten** (watchtime23, 27.12., vollständig am Ende dieser Datei): Bild 1 zeigt eine Figur mit Gesicht mitten in der Handlung. Der Anfang bleibt normal (Alis Wunsch), aber etwas stimmt sofort nicht. Gefahr spätestens bei Sekunde 3, alle 10 bis 15 Sekunden eine Steigerung, die letzte Wahl bleibt bis kurz vor Schluss offen.
+- **Schon einmal geplante Videos** (frei23, 27.12.): Nur die darf man nach Prüfung im vorhandenen Entwurf wieder auf geplant stellen. Neue Videos brauchen weiter Alis Ja. Stand 27.12.: Auf diesem Kanal ist nichts geplant.
 - Höchstens 3 Videos am Tag, 6 Stunden Abstand, das letzte spätestens um 22 Uhr; nur ein Long darf als viertes dazu.
 - Nichts doppelt mit Horror Stories (8356396) oder früheren Folgen dieses Kanals: vorher in Metricool nachsehen.
 - Für jedes Video ein eigener Unterchat. Vor dem großen Rechnen zeigt er dem Boss-Chat Drehbuch und Vorschaubilder.
@@ -98,3 +100,28 @@ Hast du schon eigene ElevenLabs-Sounds, die nicht in der Sammlung sind, melde de
 
 ## Schreckmomente
 Extrem laut und gruselig, davor Stille, der letzte ist der stärkste. Einzelheiten: `horror-figuren/FILMREGELN.md`, „Schreckmomente und Spannung“, und Pflichtprüfung `horror-figuren/film/schreckton.py`, beide auf dem neuesten Stand von `claude/affectionate-gates-2uiy6z`.
+
+## Auftrag watchtime23 vom 27.12.2026, wörtlich
+
+Ali am 27.12.2026: „Guck dir auch andere Videos von allen Kanälen an, long und short. Und guck warum und verbessere es für alle Videos“ (Tippfehler berichtigt). Es geht darum, dass die Leute länger zuschauen.
+
+**Was wählst du?:** Für den Kanal gibt es noch keine brauchbaren Zahlen (fast keine Aufrufe). Nimm das Beste von Horror Stories: Am stärksten halten Geschichten, bei denen vom ersten Satz an etwas nicht stimmt (Taxi 57 %, Mias Vater 67 %). Für dich heißt das: Die Gefahr und die Wahl stehen bis Sekunde 5, die Folgen jeder Wahl werden schlimmer, und die letzte Wahl bleibt bis kurz vor Schluss offen.
+
+**So schauen die Leute (Zahlen aus Metricool, Dezember 2026; Prozent = Schnitt auf Instagram geteilt durch die Videolänge; die Gründe sind Vermutungen aus Zahlen und Bildern):**
+1. Der Anfang entscheidet am meisten. Bei Ali.Clips wischten bei allen zehn Reels mit über 9.000 Aufrufen nur 14 bis 23 % in den ersten 3 Sekunden weg, bei denen unter 350 Aufrufen 24 bis 51 %.
+2. Ein guter Mittelteil hält sich fast von allein, wenn eine Figur etwas will und jede Szene es schlimmer macht.
+3. Nach der Auflösung gehen die Leute. Erklärungen, Zusammenfassungen und Schlusskarten kosten Zuschauer.
+
+**Regeln für den Schnitt (Shorts und lange Videos):**
+1. Bild 1: eine Figur mit Gesicht mitten in der Handlung, nie Landschaft, leerer Raum, Karte oder Logo. Die Frage oder der Widerspruch ist bis Sekunde 3 klar, der erste Haken (etwas geht schief) bis Sekunde 8.
+2. Erst die Handlung, dann die Erklärung. Kein Aufbau mit Ort, Jahr und Vorgeschichte am Anfang.
+3. Alle 10 bis 15 Sekunden eine Steigerung: Einwand, Zahl, neue Gefahr, Gegenprobe. Nie länger dieselbe Einstellung.
+4. Shorts so lang, wie die Geschichte trägt, nichts strecken.
+5. Die Auflösung so spät wie möglich, danach höchstens 5 bis 6 Sekunden. Keine Zusammenfassung, keine Schlusskarte. Der letzte Satz führt am besten zum ersten Bild zurück.
+6. Lange Videos: Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel. Danach vor jedem Kapitelende eine neue offene Frage, keine stillen Titelkarten.
+
+Der ganze Bericht mit Bildern liegt in Claude-AI unter `zentrale/watchtime-alle/`.
+
+**Was zu tun ist:** Prüfe deine Videos, die geplant oder ungeplant und noch nicht online sind, die mit dem nächsten Termin zuerst. Ändere nur die, bei denen Anfang, Mitte oder Schluss wirklich zu langsam ist. Oft reicht ein sauberer Schnitt oder ein neuer Anfang. Kein Satz und kein Ton darf abgehackt klingen, Fakten bleiben richtig. Neue Videos gleich so bauen. Bessere Fassungen dem Büro unter `fertig` melden, mit `ersetzt` = Termin der alten Fassung, sie kommen dann zu „Ungeplant“. In Metricool nichts selbst austauschen. Videos, die schon online sind, bleiben, wie sie sind.
+
+Gib das an deine Unterchats weiter. Keine Antwort an Ali nötig.
