@@ -1,7 +1,8 @@
 // Haut der Hauptfigur in "Menge: null": Hautzeichnung je Bildpunkt an der Ruhelage (Meter). Im Mittel bleibt der Hautton gleich, damit Gesicht, Nacken und Haende zusammenpassen
 import { THREE } from '/maschine.js'; import { RAUSCH } from '/wesen-menge.js';
+export const HAUTL = { value: { r: 1, g: 1, b: 1 } };   // Farbe des Restlichts auf der Haut (rot im Notlicht)
 export function hautzeichnung(f) { for (const o of f.netze) { const kopf = o.name === 'kopf'; if (!kopf && o.name !== 'koerper') continue; const alt = o.material.onBeforeCompile, key = o.material.customProgramCacheKey?.call(o.material);
-  o.material.onBeforeCompile = (s, r) => { alt?.call(o.material, s, r); s.vertexShader = 'varying vec3 vHz;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHz = position;'); s.fragmentShader = 'varying vec3 vHz;\n' + RAUSCH + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  o.material.onBeforeCompile = (s, r) => { alt?.call(o.material, s, r); s.uniforms.uHautL = HAUTL; s.vertexShader = 'varying vec3 vHz;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vHz = position;'); s.fragmentShader = 'varying vec3 vHz; uniform vec3 uHautL;\n' + RAUSCH + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
     { vec3 p = vHz, k = vec3(1.); float fw = length(fwidth(p)), n1 = wn(p*55.), n2 = wn(p*170.+3.), n3 = wn(p*620.+9.);
       k *= 1. + .10*(n1-.5) + .09*(n2-.5) + .13*(n3-.5)*(1.-smoothstep(.0004,.0012,fw)); k *= mix(vec3(1.), vec3(1.045,.985,.965), smoothstep(.5,.75,wn(p*32.+20.)));
       ${kopf ? `float ax = abs(p.x), v_ = step(.05, p.z), sx = p.x > 0. ? 1. : .86;
@@ -17,6 +18,6 @@ export function hautzeichnung(f) { for (const o of f.netze) { const kopf = o.nam
       // zarte Stirnlinien, leicht schief
       { float l = exp(-pow((p.y-1.8345-.0012*sin(p.x*90.+1.))/.0006,2.)) + .7*exp(-pow((p.y-1.8425-.0010*sin(p.x*70.))/.0006,2.)); k *= 1. - .10*l*smoothstep(.034,.018,ax+.004*sin(p.x*300.))*v_; }` : ''}
       diffuseColor.rgb *= k; }`).replace('#include <opaque_fragment>', `// Haut im Schatten bleibt Haut: hoechstens etwa ein Drittel dunkler, gleicher Farbton
-    { vec3 q = diffuseColor.rgb; float haut = step(1.9, q.r/max(q.g, .001)) * step(q.r/max(q.g, .001), 4.) * step(q.r, .42) * step(.06, q.r); outgoingLight = max(outgoingLight, q*.58*haut); }
+    { vec3 q = diffuseColor.rgb; float haut = step(1.9, q.r/max(q.g, .001)) * step(q.r/max(q.g, .001), 4.) * step(q.r, .42) * step(.06, q.r); outgoingLight = max(outgoingLight, q*.58*haut*uHautL); }
     #include <opaque_fragment>`); };
   o.material.customProgramCacheKey = () => 'hautzeichnung' + kopf + key; o.material.needsUpdate = true; } }

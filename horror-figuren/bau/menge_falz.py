@@ -47,9 +47,14 @@ rip *= (y > .90)
 vorn = H - .0085*kn*(H > .006) - .014*sch*(H/.03) - .0066*zer*np.clip(H/.012, 0, 1) + (bu + .0100*rip)*np.clip(H/.015, 0, 1) - .0085*kf
 hint = H - .0080*kn*(H > .006) - .014*sch*(H/.03) - .0066*zer*np.clip(H/.012, 0, 1) + bu*np.clip(H/.015, 0, 1) + .008*linie(ax, .012)*(.6 + .4*np.sin(y*95))*(y < 1.6)*(y > .05)
 # ---------------------------------------- Timos Weste: viel zu klein, der Rand in die Haut eingewachsen
-oben = 1.36 - .02*np.sin(ax*30); vo = np.minimum.reduce([y - (.735 + .012*np.sin(x*21)), oben - y, hw*.985 - .004 - ax + .03*(y < 1.05), (ax - .055*ss(1.02, 1.36, y)) + (y < 1.05)*.2, .205 - ax + 0*y])
-vo = np.minimum(vo, np.hypot((ax - .245)/.8, (y - 1.24)/1.7)*.8 - .055); vo = gaussian_filter(vo, 1.6); W_ = ss(-.001, .003, vo); wulst = np.exp(-((vo + .009)/.0075)**2)*(H > .008); vorn = vorn + .0035*W_*(H > .01) + .0105*wulst - .004*np.exp(-((vo - .002)/.003)**2); hint = hint + .0030*W_*(H > .01) + .008*wulst
-st = ((abs(y - .845) < .026) | (abs(y - 1.075) < .026))*W_; sr = ((abs(y - .845) < .031) | (abs(y - 1.075) < .031))*W_
+oben = 1.355 + .085*ss(.050, .085, ax) - .006*np.sin(ax*60); zack = .055*np.abs(((x*13 + .35*np.sin(x*31)) % 1) - .5) + .030*np.abs(((x*41 + .2*np.sin(x*77)) % 1) - .5) + .010*rausch(.012, 51)
+seite = np.minimum(hw*.985 - .002 - ax, .205 - ax); arml = np.hypot((ax - .245)/.8, (y - 1.24)/1.7)*.8 - .055; loch = .5 - .55*rausch(.030, 52)   # Loecher im Stoff
+# Vorn aufgerissen: links ein laengerer Rest mit dem Namensschild, rechts nur noch ein Fetzen an der Schulter. Hinten spannt sie ueber den Schultern und ist den Ruecken hinunter geplatzt
+uv = np.where(x > 0, .800 + .55*np.clip(ax - .06, 0, 1), 1.215 - .35*np.clip(ax - .10, 0, 1)) + zack*np.where(x > 0, 1.7, 2.2); iv = np.where(x > 0, .012 + .050*ss(1.28, 1.40, y) + .030*ss(1.02, .84, y), .062 + .060*ss(1.36, 1.20, y)) + .010*np.sin(y*60 + 2*np.sin(y*23)) + .006*rausch(.012, 53)
+vv = np.minimum.reduce([y - uv, oben - y, seite, ax - iv, arml, loch*.06 + .012]); uh = 1.045 + zack*1.9; ih = .006 + .105*ss(1.27, 1.03, y)**1.2 + .010*np.sin(y*71 + (x > 0)*2.1)
+vh = np.minimum.reduce([y - uh, oben - y, seite, ax - ih, arml, loch*.06 + .016]); vv, vh = gaussian_filter(vv, .8), gaussian_filter(vh, .8); W_, Wh_ = ss(-.001, .003, vv), ss(-.001, .003, vh)
+wulst = np.exp(-((vv + .009)/.0075)**2)*(H > .008)*(y > uv + .02); wh_ = np.exp(-((vh + .009)/.0075)**2)*(H > .008)*(y > uh + .02); vorn = vorn + .0050*W_*(H > .01) + .0060*wulst - .004*np.exp(-((vv - .002)/.003)**2); hint = hint + .0050*Wh_*(H > .01) + .006*wh_
+st = ((abs(y - 1.075) < .026) | (abs(y - .915) < .024) | (abs(y - 1.27 + .9*(ax - .12)) < .0))*np.maximum(W_, Wh_); sr = ((abs(y - 1.075) < .031) | (abs(y - .915) < .029))*np.maximum(W_, Wh_)
 # ---------------------------------------- Gesicht auf der Innenseite: der Falz selbst ist das Maul. Zahnfleisch auf beiden Haelften, dicht darueber zwei Augen, tief in die Naht gezogen
 li = x > 0; KG = ss(1.60, 1.66, y)*(ax < .3)
 def maul(q, links): return np.where(links, .058, .050)*np.clip(np.sin(np.pi*np.clip((.012 - q)/np.where(links, .222, .214), 0, 1)), 0, 1)**.62*(1 + .10*np.sin(q*41 + np.where(links, 0, 1.3)))
@@ -67,7 +72,7 @@ for q in (1.95, 2.3, 2.7): vorn -= .0030*np.exp(-((er - q)/.08)**2)*K*(hy > -.02
 vorn -= .0038*np.clip(np.sin(wi*11 + er*2), 0, 1)**3*K*ss(1.15, 1.45, er)*ss(2.6, 1.6, er)
 vorn -= .010*linie(gx, .007)*K*(hy > .02) + .006*linie(hy - .150 + .3*gx, .004)*K; mun = innen; nl = np.zeros(x.shape)
 # Weste ist ueber die rechte Kopfhaelfte gewachsen, Leuchtstreifen quer ueber der Stirn
-kv = gaussian_filter(np.where(x < 0, hy - (.112 - .75*np.clip(ax - .06, 0, 1) + .010*np.sin(ax*70) + .012*rausch(.02, 44)), -.05), 1.2); Wk = ss(-.001, .0035, kv)*K; wk = np.exp(-((kv + .008)/.0065)**2)*K*(x < .004); vorn += .0030*Wk + .0085*wk; hint += .003*Wk; W_ = np.maximum(W_, Wk); wulst = np.maximum(wulst, wk)
+kv = gaussian_filter(np.where(x < 0, hy - (.112 - .75*np.clip(ax - .06, 0, 1) + .010*np.sin(ax*70) + .012*rausch(.02, 44)), -.05), 1.2); Wk = ss(-.001, .0035, kv)*K; wk = np.exp(-((kv + .008)/.0065)**2)*K*(x < .004); vorn += .0030*Wk + .0085*wk; hint += .003*Wk; W_ = np.maximum(W_, Wk); Wh_ = np.maximum(Wh_, Wk); wulst = np.maximum(wulst, wk); wh_ = np.maximum(wh_, wk)
 kst = (abs(hy - .165 - .25*x) < .016)*Wk; st = np.maximum(st, kst); sr = np.maximum(sr, (abs(hy - .165 - .25*x) < .021)*Wk)
 vorn = np.where((H > .003) & (KG < .5), np.maximum(vorn, .0012), vorn); hint = np.where(H > .003, np.maximum(hint, .002), hint)
 # ---------------------------------------- Netz
@@ -85,7 +90,7 @@ c0, c1, c2, dk, hl, gra = [hexc(q) for q in ('#a8835a', '#7a5a3c', '#c3a077', '#
 m = lambda a, b, t: a*(1 - t[:, None]) + b*t[:, None]
 r1, r2, r3 = hol(rausch(.10, 21)), hol(rausch(.03, 22)), hol(rausch(.16, 23)); C = m(np.tile(c0, (len(V), 1)), c1, np.clip(.4 + r1*.6, 0, 1)); C = m(C, c2, np.clip(r2*.5, 0, .5)); C = m(C, gra, np.clip(r3*.9 - .1, 0, .65)); knk = np.clip(np.maximum(hol(kn), hol(kf)) + .8*hol(sch) + .55*hol(zer), 0, 1); C = m(C, dk, knk*.78)
 hk = np.clip(hol(gaussian_filter(np.maximum(kn, zer*.7), 2.2))*1.5 - knk, 0, 1); C = m(C, hl, hk*.5); C = m(C, dk, np.clip(1 - hol(H)/.012, 0, 1)*.30)
-w, s1, s2, wu = hol(W_), hol(st), hol(sr), hol(wulst); ori = m(np.tile(hexc('#c9642c'), (len(V), 1)), hexc('#8f5130'), np.clip(.35 + r2*.7, 0, .9)); sm = np.clip(hol(rausch(.05, 41))*.9 + .25, 0, .85)*(V[:, 1] > 1.6); ori = m(ori, hexc('#4a2c1e'), sm); ori = m(ori, dk, knk*.5); C = m(C, ori, w); C = m(C, hexc('#b99a3c'), s2*.9); C = m(C, m(np.tile(hexc('#c4c8c4'), (len(V), 1)), hexc('#7d8078'), np.clip(r2*.6 + knk*.6, 0, 1)), s1); C = m(C, hexc('#8c6350'), np.clip(wu*(1 - w), 0, 1)*.75)
+vs = V[:, 2] > 0; w, s1, s2, wu = np.where(vs, hol(W_), hol(Wh_)), hol(st), hol(sr), np.where(vs, hol(wulst), hol(wh_)); s1 = np.minimum(s1, w); s2 = np.minimum(s2, w); ori = m(np.tile(hexc('#d96a28'), (len(V), 1)), hexc('#93502c'), np.clip(.35 + r2*.7, 0, .9)); sm = np.clip(hol(rausch(.05, 41))*.9 + .25, 0, .85)*(V[:, 1] > 1.6); ori = m(ori, hexc('#4a2c1e'), sm); ori = m(ori, dk, knk*.28); C = m(C, ori, w); C = m(C, hexc('#b99a3c'), s2*.9); C = m(C, m(np.tile(hexc('#c4c8c4'), (len(V), 1)), hexc('#7d8078'), np.clip(r2*.6 + knk*.6, 0, 1)), s1); C = m(C, hexc('#8c6350'), np.clip(wu*(1 - w), 0, 1)*.75)
 vz = (V[:, 2] > hol(vorn) - .012)*1.; fle = hexc('#7e3f38'); C = m(C, hexc('#8a5344'), hol(lipp)*.85*vz); C = m(C, hexc('#6b3c33'), hol(lid)*.75*vz); C = m(C, hexc('#1a0c0a'), np.clip(hol(hoe)*1.15, 0, 1)*vz)
 C = m(C, hexc('#160708'), np.clip(hol(innen)*1.4, 0, 1)*vz); C = m(C, m(np.tile(fle, (len(V), 1)), hexc('#a8645a'), np.clip(hol(zw_), 0, 1)), np.clip(hol(fl)*1.3, 0, 1)*vz)
 # ---------------------------------------- Knochen und Gewichte (scharfe Knicke)
@@ -121,5 +126,16 @@ for s, n in ((1, 'KopfL'), (-1, 'KopfR')):
         L.append(zahn(np.array([s*(b0 - .011), 1.86 + yy, .0120]), np.array([-s*1., rng.uniform(-.25, .25) + (yy + .098)*2.4, .34 + rng.uniform(-.1, .12)]), rng.uniform(.80, 1.12)*b0*.95 + .009, .0070*rng.uniform(.88, 1.15), rng.uniform(.06, .22), n, 0))
         if b0 > .034: L.append(zahn(np.array([s*(b0 - .022), 1.86 + yy - .011, -.004]), np.array([-s*1., rng.uniform(-.4, .4), .55]), .021*rng.uniform(.8, 1.15), .0040, .2, n, .38))
 from mensch import zusammen
+# Fetzen: ausgefranste Stoffstreifen haengen lose aus den Risskanten (vorn, hinten, an der Schulter)
+def fetzen(x0, y0, z0, br, le, sg, sil, seed):
+    q = np.random.default_rng(seed); nu, nv = 16, 7; Q, F_ = [], []; ph, dr = q.uniform(0, 6), q.uniform(-.25, .25)
+    for i in range(nu + 1):
+        u = i/nu; b = br*(1 - .55*u**1.4)*(1 + .14*np.sin(u*17 + ph)); zx = np.abs(((u*5.3 + ph) % 1) - .5)*.010
+        for j in range(nv + 1):
+            c = j/nv - .5; fr = u*(1 - .16*abs(np.sin(j*2.7 + ph))); Q.append((x0 + c*2*b*.5*2*.5 + dr*le*u*u + .012*np.sin(u*5 + ph)*u + (zx if j in (0, nv) else 0), y0 - le*fr, z0 + sg*(.004 + .026*np.sin(u*2.6 + ph*.2)*u + .006*np.sin(c*7 + u*6 + ph))))
+            f = hexc('#d96a28')*(1 - .42*q.random()*(.3 + .7*u)); f = np.where(sil and .28 < u < .52, hexc('#b9bdb8')*(1 - .25*q.random()), f); f = f if .06 < u else hexc('#4a2414'); F_.append(f*(1 - .35*(j in (0, nv))))
+    n1 = nv + 1; t = [w for i in range(nu) for j in range(nv) for w in ((i*n1 + j, (i + 1)*n1 + j, i*n1 + j + 1), (i*n1 + j + 1, (i + 1)*n1 + j, (i + 1)*n1 + j + 1))]; t = np.array(t); t = t if sg > 0 else t[:, ::-1]; return Teil(np.array(Q), t, np.array(F_), eins('Brust', len(Q)))
+FE = [(.085, .885, .036, .044, .20, 1, 0, 1), (.040, .870, .038, .026, .12, 1, 0, 2), (.120, .915, .030, .026, .15, 1, 0, 3), (-.115, 1.262, .037, .036, .21, 1, 1, 4), (-.150, 1.250, .034, .024, .13, 1, 0, 5), (.150, 1.095, -.036, .046, .22, -1, 1, 7), (-.140, 1.090, -.036, .050, .17, -1, 1, 8), (-.185, 1.100, -.030, .022, .27, -1, 0, 9), (.105, 1.120, -.038, .026, .12, -1, 0, 10)]
+teile.append(('fetzen', zusammen([fetzen(*q) for q in FE]), {'art': 'stoff', 'kante': .8}))
 teile.append(('zaehne', zusammen(L), {'art': 'stoff', 'kante': .6}))
 glb(AUS, teile, B, {'name': 'Das Gefaltete', 'zf': zf}); print('fertig', os.path.getsize(AUS)//1024, 'KB, Gesicht vorn z', round(zf, 4))
