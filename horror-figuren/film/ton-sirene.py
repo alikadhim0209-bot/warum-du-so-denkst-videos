@@ -38,7 +38,7 @@ tr(a('TROPFEN', .62), ab('wassertropfen_1', .35, 200, 7000, .2), .17, 'Tropfen a
 # ---- Schritte: jeder genau auf dem Bild; die Riesenschritte beben
 S_ = Schritte(KL); L = [q for q in json.load(open(B + '/schritte.json')) if 'jette' in q[1]]; EV += S_.setze(fx, L, boden='kies', laut=.075)
 RS = norm(filt(k('riesenschritt_wald_1'), 28, 6000)); RS = RS[max(0, int((anschlag(RS) - .02)*SR)):]; RS = norm(rand(RS[:int(2.2*SR)], .002, 1.0))
-for t, g in ((RA - .55 + 1.3, .62), (RA - .55 + 2.6 - .02, .50), (RM - .9 + 1.3, .66), (RM - .9 + 2.6, .70), (RM - .9 + 3.9, .26), (RM - .9 + 5.05, .12)): tr(t, RS, g, 'Riesenschritt' if t < e('RENNT') else None, .1)
+for t, g in ((RA - .55 + 1.3, .62), (RA - .55 + 2.6 - .02, .50), (RM - .9 + 1.3, .66), (RM - .9 + 2.6, .70), (RM - .9 + 3.9, .20), (RM - .9 + 5.05, .06)): tr(t, RS, g, 'Riesenschritt' if t < e('RENNT') else None, .1)
 bebt = T2 + 3.0; tr(bebt, RS, .85, 'Der Fuss setzt auf', .1)
 # ---- Dorf: die Sirene laeuft an, dann ruft sie mit ihrer Stimme; Fenster, Tueren
 SI = norm(filt(k('sirene_heult_1'), 180, 5200)); leg(fx, DO, hall(rand(SI[:int(2.7*SR)], .05, .7), 1.2, 2400, .3), .20, .2)
@@ -59,9 +59,9 @@ while t < T3:
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)]); tp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; hz_ = [rms(filt(k(f'herz_schneller_{i}'), 40, 2500)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
 def bis(x, t0, t1, g, kurve=(.25, 1)): n = min(len(x), int((t1 - t0)*SR)); leg(mus, t1 - n/SR, rand(x[-n:]*np.linspace(*kurve, n), min(.8, n/SR*.3), .06), g)
 S1, S2, S3, S4 = T1 - 1.1, T2 - 1.3, T3 - 1.4, T4 - 1.5
-for i, (t0, t1, g) in enumerate(((0, S1, .011), (T1 + 2.0, a('W0'), .013), (a('W0'), S2, .015), (T2 + 3.8, a('GERAET'), .020), (a('GERAET'), S3, .012), (DO + .4, S4, .014))): teppich(mus, tp[i % 2], t0, t1, [(t0, .5), (t0 + 1.2, .8), (t1, 1.35)], g, 2 + i, 0, .4 if t0 else .03, .08); teppich(mus, dr, t0, t1, [(t0, .5), (t1, 1.2)], g*.6, i, 0, .4 if t0 else .03, .08)
+for i, (t0, t1, g) in enumerate(((0, S1, .011), (T1 + 2.0, a('W0'), .013), (a('W0'), S2, .015), (T2 + 3.8, a('GERAET'), .016), (a('GERAET'), S3, .012), (DO + .4, S4, .014))): teppich(mus, tp[i % 2], t0, t1, [(t0, .5), (t0 + 1.2, .8), (t1, 1.35)], g, 2 + i, 0, .4 if t0 else .03, .08); teppich(mus, dr, t0, t1, [(t0, .5), (t1, 1.2)], g*.6, i, 0, .4 if t0 else .03, .08)
 bis(hz_[0], a('J3', 1), S1, .018); bis(ge[0], a('J4', -2), S1, .012); bis(hz_[1], a('LOCH'), S2, .024, (.35, 1)); bis(ge[1], a('W1', -1), S2, .016)
-bis(hz_[1], T2 + 1.5, a('GERAET', -.05), .034, (.8, 1)); bis(ge[0], T2 + 2, a('J10', -.1), .019, (.6, 1)); bis(hz_[0], a('GERAET'), S3, .022, (.4, 1)); bis(ge[1], a('J11'), S3, .014); bis(hz_[1], a('TUEREN'), S4, .024, (.3, 1)); bis(ge[0], a('H0'), S4, .017)
+bis(hz_[1], T2 + 1.5, a('GERAET', -.05), .022, (.8, 1)); bis(ge[0], T2 + 2, a('J10', -.1), .013, (.6, 1)); bis(hz_[0], a('GERAET'), S3, .022, (.4, 1)); bis(ge[1], a('J11'), S3, .014); bis(hz_[1], a('TUEREN'), S4, .024, (.3, 1)); bis(ge[0], a('H0'), S4, .017)
 for t, d in ((T1, 1.05), (T2, 1.25), (T3, 1.35), (T4, 1.45)):
     leer(mus, t, d, .06); leer(at, t, d, .10); leer(fx, t, d - .1, .15, .16)
 for t in (T1 - .7, T2 - .8, T3 - .8): puste(t, .5, .022)
