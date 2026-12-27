@@ -1,6 +1,6 @@
 # „Du wachst auf deiner eigenen Beerdigung auf“ (`eigenesgrab.mp4`): Texte
 
-Kurzer Film (2:06), also überall der ganze Film. **Noch kein Termin.** Erst einplanen, wenn der Nutzer es für dieses Video erlaubt. KI-Kennzeichnung an, „nicht für Kinder“.
+Kurzer Film (2:01), also überall der ganze Film. **Noch kein Termin.** Erst einplanen, wenn der Nutzer es für dieses Video erlaubt. KI-Kennzeichnung an, „nicht für Kinder“.
 
 ## Titelbild
 1. `titelbilder/eigenesgrab-1.jpg`: ohne Text. Bildidee 4 (Blick wie von einer Überwachung, Rahmen um eine Person): Lena im Sarg erschrickt, und unter ihr greift ihr Vater nach oben. **Empfehlung.**

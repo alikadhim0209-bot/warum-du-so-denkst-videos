@@ -118,3 +118,15 @@ Dabei gefunden: Kerbe in Lenas Kinn wirkte gezackt, geglättet. Hosenbeine stie�
 | 5 | Vater: normales Kinn, Hemd- und Jackenkragen liegen an |
 
 Beim Ansehen in Bewegung zusätzlich gefunden und behoben: Omas Hand wanderte nach dem Wegnehmen hin und her (92,9–94,2 s). Schrift auf dem Kinn des Mädchens (47,8 s). Schirmstange über dem Gesicht des Bruders (22,9 s). Untere Hand des Vaters zu hell, Lücke am Ärmel, loser Fetzen zwischen den Beinen (118–126 s). Titelbilder neu.
+
+## Sechste Runde: Regel 56, straffer (28.12.)
+
+| Stelle | Vorher | Jetzt |
+|---|---|---|
+| Aufmacher | Friedhof von weitem | 0–1,8 s dein Gesicht im offenen Sarg: Augen offen, Lidschlag, Atem, Regen auf der Haut, Blick in die Kamera |
+| Friedhof und Fahrt zum Sarg | 8,0 s | 5,0 s (2,1 s weit, 2,9 s Fahrt) |
+| Brief in die Tasche | 2,6 s | 1,6 s (sie legt danach die Hand kürzer auf) |
+| Alle gehen weg | 4,6 s | 3,1 s, die 1,1 s Stille vor dem Schreck ist ganz geblieben |
+| Schluss | 5,6 s | 4,3 s, beide Antworten 2 s lesbar |
+
+Länge 121,4 s statt 126,5 s. Schreckzeiten 50,88 / 88,60 / 111,90 s. Zeiten in den älteren Runden oben gelten für die alte Länge. Schnitt und Ton: `film/eigenesgrab-schnitt.py`.
