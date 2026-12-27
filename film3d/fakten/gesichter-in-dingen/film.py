@@ -1,6 +1,6 @@
 """Gesichter in Dingen: Lena comes into the laundry room at night, the washing machine seems to scream at her; she learns why, hangs a cloth over it, and it still looks.
 Metres. Machine: front face y = 0, middle x = 0, wall behind it y = .66; Lena's door y = -2.55. s10 = same room, light, camera height as s1.
-techniques (AUFTRAG list): s1: 4, 5, 7, 8 | s2, s2c: 4, 5, 6, 12 | s2b: 4, 5, 7, 8 | s3, s7: 4, 5, 9 (light cones) | s4: 4, 5 | s5: 4, 5 | s6: 4, 5 | s6b: 4, 5, 12 | s7b, s8: 1, 3, 4, 5, 7, 9 | s9: 3, 4, 5, 8 | s9b: 4, 5, 7 | s9c: 4, 5, 9 | s10: 4, 5, 6 (own cloth solver), 12"""
+techniques (AUFTRAG list): s1: 4, 5, 7, 8 | s2, s2c: 4, 5, 6, 12 | s2b: 4, 5, 7, 8 | s3, s7: 4, 5, 9 | s4: 4, 5 | s5: 4, 5 | s6: 4, 5 | s6b: 4, 5, 12 | s7b, s8: 1, 3, 4, 5, 7, 9 | s9: 3, 4, 5, 8 | s9b: 4, 5, 7 | s9c: 4, 5, 9 | s10: 4, 5, 6 (own cloth solver), 12"""
 from kern import *
 import kern, os, sys, math, random
 import numpy as np
@@ -309,7 +309,7 @@ def s5(t):
         l = punkt('birnenlicht%d' % n, (CX+.02, -.20, CZ+.05), 0, (1, .80, .4), .05); key(l.data, 'energy', [(1, 0), (ank-1, 0), (ank+3, 2.4), (t.N, 1.6)]); O.append(l)
         k = karte(b2 if n else b1, (.62, .72), (-.98, -.05, .02), .12); O.append(k); O += [box((.05, .05, .62), (-.98, .0, -.68), mat('sockel'), .01), box((.5, .36, .05), (-.98, .0, -1.01), mat('sockel'), .015)]
         pu = lambda f, n=n: 1+.06*math.exp(-((f-(sch+2 if n == 0 else me+4))/5.)**2); bahn_key(k, 'scale', lambda f, pu=pu: (pu(f),)*3, t.N, 2); gg = gruppe(O, name='reihe%d' % n); gg.location = (0, 0, z)
-    kamera([(1, (-.10, -8.1, -.25), (.16, 0, -.60)), (sch, (.0, -7.9, -.25), (.17, 0, -.60)), (an, (.55, -7.45, -.22), (.23, 0, -.55)), (fr, (.50, -7.4, -.22), (.23, 0, -.54)), (t.N, (.10, -7.6, -.25), (.20, 0, -.57))], 48)
+    kamera([(1, (-.10, -8.1, -.25), (.16, 0, -.60)), (sch, (.0, -7.9, -.25), (.17, 0, -.60)), (an, (.50, -7.75, -.20), (.18, 0, -.51)), (fr, (.46, -7.7, -.20), (.18, 0, -.505)), (t.N, (.10, -7.85, -.22), (.17, 0, -.53))], 48)
 # ================================================================= the kitchen wall that looks back
 HAKEN, DOSE, PAPRIKA, TOASTER = (-.36, -.02, 1.66), (-.375, -.012, 1.36), (.335, -.10, 1.325), (.395, -.13, 1.62)
 def kueche(t, rast):
@@ -486,7 +486,7 @@ def s9c(t):
 # ================================================================= the cloth
 def tuchlauf(N, rutsch, H=None):
     """own cloth solver (position based), in the frame of the machine; result cached. The front half falls over the face, on `rutsch` it slides to the right and frees one knob"""
-    p = f'{ZW}/tuch_{N}_{rutsch}.npy'
+    p = f'{ZW}/tuch2_{N}_{rutsch}.npy'
     if os.path.exists(p): return np.load(p)
     nu, nv = 73, 97; W_, L_ = .90, 1.20; dx, dy = W_/(nu-1), L_/(nv-1); X, Y = np.meshgrid(np.linspace(-W_/2, W_/2, nu)+.05, np.linspace(.575, .575-L_, nv), indexing='ij'); r = np.random.default_rng(1); from scipy.ndimage import gaussian_filter as gf; Z = np.full(X.shape, .884)+gf(r.standard_normal(X.shape), 5)*.06
     c = np.clip((-Y-.02)/.30, 0, 1); Z = Z+.10*c-.30*np.clip(-Y-.28, 0, 1); P = np.stack([X, Y, Z], -1); Q = P.copy(); dt = 1/FPS/6
@@ -514,7 +514,7 @@ def tuchlauf(N, rutsch, H=None):
                         ax = 0 if a[0] != slice(None) else 1; A = P[a]; B = P[b]; d = B-A; l = np.linalg.norm(d, axis=-1, keepdims=True); c = d*(1-L0/np.maximum(l, 1e-9))*.5*k; ma_ = np.zeros(A.shape[:2]+(1,)); st2 = 2 if L0 < 1.6*max(dx, dy) else 4
                         idx = np.arange(A.shape[ax]); ma2 = ((idx//(st2//2)) % 2 == g).astype(float); ma_ = ma_+(ma2[:, None, None] if ax == 0 else ma2[None, :, None]); P[a] += c*ma_; P[b] -= c*ma_
                 P = stoss(P, Q, 0.)
-            P[:, 0, 1] = .575; P[:, 0, 2] = .874; P[:, 0, 0] = X[:, 0]+.235*st(rutsch-2, rutsch+22, f+_/6)
+            P[..., 1] = np.minimum(P[..., 1], .585); hz = np.abs(X[:, 0]) < .30; P[hz, 0, 1] = .575; P[hz, 0, 2] = .874; P[hz, 0, 0] = X[hz, 0]+.235*st(rutsch-2, rutsch+22, f+_/6)
             P = stoss(P, Q, .6*(1-sl)+.30*sl, .0011*(1-sl)+.0002*sl)
             if f >= rutsch-3: g0 = lambda q: .235*st(rutsch-2, rutsch+22, q); o_ = (Q[..., 2] > .862) & (Q[..., 1] > .0) & (np.abs(Q[..., 0]) < .285); P[o_] = Q[o_]+np.array([g0(f+(_+1)/6)-g0(f+_/6), 0, 0])       # the part on the lid creeps to the right with the shaking and stops
             if f < rutsch-3: h_ = (np.abs(P[..., 0]-.24) < .10) & (np.abs(P[..., 1]-.22) < .12) & (P[..., 2] > .85); P[h_] = Q[h_]       # hands press it down
@@ -525,7 +525,7 @@ def s10(t):
     m = stoff('geschirrtuch', '#efe7d6', 0., 700); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); at = N('ShaderNodeAttribute'); at.attribute_name = 'farbe'; L(at.outputs['Color'], p.inputs['Base Color']); tl = N('ShaderNodeBsdfTranslucent'); L(at.outputs['Color'], tl.inputs[0]); mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = .42; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL').inputs[0])
     o = kern._mesh('tuch', A[0].reshape(-1, 3), F, m); c = np.tile(np.array([*rgb('#efe7d6'), 1.]), (nu, nv, 1)); ro = np.array([*rgb('#b8322f'), 1.]); [c.__setitem__((slice(a, b), slice(None)), ro) for a, b in ((4, 6), (8, 9), (nu-6, nu-4), (nu-9, nu-8))]; [c.__setitem__((slice(None), slice(a, b)), ro) for a, b in ((nv-7, nv-4), (nv-10, nv-9), (4, 7))]; at_ = o.data.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); at_.data.foreach_set('color', c.astype('f4').ravel()); o.modifiers.new('g', 'SUBSURF').render_levels = 1; o.parent = ma_
     pro_bild(lambda f: setze(o, A[min(len(A)-1, max(0, f))].reshape(-1, 3)))
-    h, e = lena(t, (.735, .14), -78, 11, .7); wi = t.wort('wirst')
+    h, e = lena(t, (.625, .14), -78, 11, .7); wi = t.wort('wirst')
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', 0, table=.881); Mo.set_pose(h, 'abwehr', wi-6, blend=14); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'aengstlich', wi-6, blend=8); Mo.look(h, (.05, -.05, .80), 0, head=.6); Mo.look(h, (-.1, -.1, .55), wi, head=.6, blend=6)
+        Mo.set_pose(h, 'haende_tisch', 0, table=.876, lean=17); Mo.set_pose(h, 'abwehr', wi-6, blend=14); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'aengstlich', wi-6, blend=8); Mo.look(h, (.05, -.05, .80), 0, head=.6); Mo.look(h, (-.1, -.1, .55), wi, head=.6, blend=6)
     flaechenlicht('gesicht', (.0, -1.0, 1.75), e, .5, 6, (1, .85, .62)); kam(t, [(1, (.17, -2.10, .84), (.16, 0, .82)), (wi, (.13, -1.80, .80), (.12, 0, .74)), (ru+2, (.03, -1.28, .72), (.03, 0, .53)), (t.N, (0, -1.10, .68), (.0, 0, .515))], 34)
