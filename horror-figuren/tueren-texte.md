@@ -71,7 +71,7 @@ Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der De
 | 0:27 | weit | Eine Birne flackert. Kolb bleibt **genau im Lichtkreis** stehen und dreht sie fest. Er fühlt sich hier sicher, darum hat er sich mit eingeschlossen. **Links steht eine Verschlagtür offen**, dahinter ist es schwarz. Ronja sieht hin, er nicht | **Kolb:** Im Licht tut es nichts. Zwanzig Jahre dreh ich die schon rein. | Quietschen der Fassung |
 | 0:32 | nah auf den Verschlag links | Die Lattentür geht von selbst langsam weiter auf, innen ist es schwarz | – | Holz knarrt |
 | 0:34 | halbnah, Birne oben im Bild | **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger. Man sieht nur Hand und Unterarm, der gebückte Rest ist ein schwarzer Umriss. Die Finger drehen. Es wird dunkel | – | völlige Stille, dann Schlag |
-| 0:36 | weit auf die offene Verschlagtür | Eine Hand liegt um Kolbs Brust und zieht ihn rückwärts durch die **offene Tür links**. Er zeigt auf Ronja. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
+| 0:36 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
 | 0:40 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
 | 0:45 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer: **erst jetzt sieht man das Gesicht.** Gebückt tastet es mit der freien Hand nach ihr | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
 | 0:51 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die Birnen aus, eins, zwei, drei | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
@@ -118,7 +118,7 @@ Keller gab es nur in „Klassentreffen“ (Schule, Stuhl im Keller). Zwei Türen
 ## Testbilder, Vorschau und was noch offen ist
 Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 0,8 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (14 Zeichen je Sekunde), bis es Stimmen gibt.
 
-Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (540 × 960, 15 Bilder je Sekunde, ohne Bewegungsunschärfe, Sprechzeiten geschätzt). Alle Szenen sind gebaut. Die Testbild-Bögen zeigen noch den Stand davor.
+Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (540 × 960, 15 Bilder je Sekunde, ohne Bewegungsunschärfe, Sprechzeiten geschätzt). Alle Szenen sind gebaut. Die Testbild-Bögen zeigen noch den Stand davor. Überarbeitete Stellen mit 30 Bildern je Sekunde: `tueren-vorschau-2.mp4` (0–5, 8,7–12,6, 18,75–20,4, 36,8–39,8, 53,85–60,2, 70,15–74,6 und 93–98 Sekunden hintereinander).
 
 **Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
 
