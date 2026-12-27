@@ -1,14 +1,14 @@
 // abschnitt_F.js – F Zu spät (Sätze 65–80)
-import { kurz, liest, schattenriss, T, S, hand, fasse, amKopf, aufrecht, erstelleSabo, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleKoala, erstelleAce, erstelleRuffy19, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, marineford, weich, rede, knieSitz, ohneBlessuren, liegen, weinen, kopfPunkt, traenenTropfen, figur, ruhe, fertig, erschrecken, kette } from './besetzung.js';
+import { kurz, erstelleMarine, flammen, liest, schattenriss, T, S, hand, fasse, amKopf, aufrecht, erstelleSabo, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleKoala, erstelleAce, erstelleRuffy19, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, marineford, weich, rede, knieSitz, ohneBlessuren, liegen, weinen, kopfPunkt, traenenTropfen, figur, ruhe, fertig, erschrecken, kette } from './besetzung.js';
 
 const V = 0.5, K = 0.55;
 export const szenen = [
   kurz({ id: 'F01', von: 65, bis: 70, stark: ['Zeitung', 'Marineford', 'tot', 'Foto', 'Sommersprossen', 'Schalen', 'Baumhaus', 'Strohhut', 'Zehn'], ein: { art: 'vordergrund', sorte: 'zeitung' } }, (W) => {
     const zelt = W.ort(sabo_orte, { teil: 'zelt', tisch: true }), mf = W.ort(marineford, { teil: 'ruinen' }), wald = W.ort(berg, { teil: 'lichtung', zeit: 'nachmittag', leute: false }), baum = W.ort(berg, { teil: 'baumhaus', leute: false }), ST = wald.anker.stumpf_oben;
-    const sabo = W.f(erstelleSabo, V, 60), koala = W.f(erstelleKoala, V, 62), ace = W.f(erstelleAce, V, 60, { ketten: false, hut: true }), sk = W.f(erstelleSaboKind, K, 60), ak = ohneBlessuren(W.f(erstelleAceKind, K, 61)), rk = ohneBlessuren(W.f(erstelleRuffyKindBerg, K, 62)), z = W.d(erstelleAceZeitung, 0.46, 70, { punkt: 'mitte' }), sch = [0, 1, 2].map((i) => W.d(erstelleTrinkschale, 0.16, 64 + i));
+    const sabo = W.f(erstelleSabo, V, 60), koala = W.f(erstelleKoala, V, 62), ace = W.f(erstelleAce, V, 60, { ketten: false, hut: true }), sk = W.f(erstelleSaboKind, K, 60), ak = ohneBlessuren(W.f(erstelleAceKind, K, 61)), rk = ohneBlessuren(W.f(erstelleRuffyKindBerg, K, 62)), z = W.d(erstelleAceZeitung, 0.46, 70, { punkt: 'mitte' }), sch = [0, 1, 2].map((i) => W.d(erstelleTrinkschale, 0.16, 64 + i)), m1 = W.f(erstelleMarine, V, 63, { nr: 0 }), m2 = W.f(erstelleMarine, V, 61, { nr: 1 }), br = W.z(flammen(W.b, 46, { n: 13, breite: 1250, hoehe: 560, seed: 12 }));
     return [
       { t: T(65), n: 'morgen', o: zelt, f: [S(sabo, 500, 400, 'neutral'), S(koala, 900, 400, 'neutral', sabo)], z: [z], k: { a: 0.55, auf: [sabo], x: 600 }, tu(t, I) { liest(sabo, z, t, { hy: -2.1 + 0.35 * weich(I.s, 0.2, 0.9) }); } },
-      { t: T(66), n: 'krieg', o: mf, f: [], k: { x: 540, y: 1050, zoom: 0.85, fahrt: [50, 0] } },
+      { t: T(66), n: 'krieg', o: mf, f: [S(m1, 0, 345, 'wut', null, { renn: [-80, 560] }), S(m2, 0, 385, 'schrei', null, { renn: [330, 990] })], z: [br], k: { x: 540, y: 980, zoom: 0.95, fahrt: [50, 0] }, nach(t) { br.zeichne(t, [560, 400], 1); } },
       { t: T(66, 'Feuerfaust', -0.05), n: 'liest', o: zelt, f: [S(sabo, 500, 400, 'ernst')], z: [z], k: { p: sabo, g: 0.16, tief: 1.0 }, tu(t, I) { liest(sabo, z, t, { zittern: weich(I.s, 0.8, 1.8) }); } },
       { t: T(67), n: 'foto', o: zelt, f: [S(sabo, 500, 400, 'ernst')], z: [z], k: { x: 500, y: 890, zoom: 3.3, fahrt: [0, 20] }, utFrei: true, tu(t) { liest(sabo, z, t, { zittern: 1 }); } },
       { t: T(68), n: 'ace', o: wald, f: [S(ace, 540, 330, 'lachen')], k: { p: ace, g: 0.26, tief: 0.15 } },
@@ -29,7 +29,7 @@ export const szenen = [
       { t: T(72, 'drei', -0.05), n: 'fieber', o: nacht, f: [S(krank, 960, 596, 'traurig'), S(koala, 60, 400, 'traurig')], k: { x: 470, y: 960, zoom: 1.12, fahrt: [30, 0] }, tu(t) { bett(); krank.zustand.lid = 0.02; krank.zustand.mundAuf = 0.12 + 0.1 * Math.sin(t * 3.4); const k = kopfPunkt(krank); fasse(koala, 'L', [k[0] - 20, k[1] + 40], 1, 'offen'); } },
       { t: T(72, 'ob', -0.1), n: 'bangt', o: nacht, f: [S(krank, 960, 596, 'traurig'), S(koala, 60, 400, 'traurig')], k: { p: koala, g: 0.18 }, tu(t) { bett(); krank.zustand.lid = 0.02; koala.zustand.traenen = 0.4; hand(koala, 'R', 0.0, -0.95, 1); void t; } },
       { t: T(73), n: 'wach', o: morgen, f: [S(krank, 960, 596, 'neutral')], k: { x: 300, y: 770, zoom: 2.4 }, tu(t, I) { bett(); krank.zustand.lid = 0.02 + 0.95 * weich(I.s, 0.5, 1.0); } },
-      { t: T(73, 'alles', -0.1), n: 'da', o: morgen, f: [S(krank, 500, 500, 'traurig', [540, 700])], k: { p: krank, g: 0.17, tief: 0.6 }, tu(t, I) { krank.zustand.traenen = weich(I.s, 0.2, 0.9); hand(krank, 'R', -0.35, 0.1, weich(I.s, 0.6, 1.1), 'offen'); void t; } },
+      { t: T(73, 'alles', -0.1), n: 'da', o: morgen, f: [S(krank, 500, 500, 'traurig', [540, 700])], k: { p: krank, g: 0.17, tief: 0.6 }, tu(t, I) { krank.zustand.traenen = weich(I.s, 0.2, 0.9); const k = weich(I.s, 0.5, 1.0); hand(krank, 'R', -0.62, 0.05, k, 'offen'); hand(krank, 'L', 0.62, 0.05, k, 'offen'); void t; } },
       { t: T(74), n: 'begreift', o: morgen, f: [S(krank, 500, 500, 'traurig', [540, 500])], k: { p: krank, g: 0.22, tief: 0.4 }, tu(t) { krank.zustand.traenen = 1; krank.zustand.mundAuf = 0.2 + 0.08 * Math.sin(t * 9); krank.knochen.kopf.rotation.z += 0.05 * Math.sin(t * 13); } },
     ].map((e) => { const f = e.tu; e.tu = (t, I) => { aus(krank); f?.(t, I); }; return e; });
   }),

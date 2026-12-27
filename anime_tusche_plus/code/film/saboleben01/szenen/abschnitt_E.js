@@ -43,8 +43,8 @@ export const szenen = [
       { t: T(62), n: 'hoeher', o: lag, f: [S(sabo, 540, 380, 'ernst', null, { vorn: 1.7, wind: 0.8 })], k: { x: 540, y: 860, zoom: 0.9, fahrt: [0, -50] } },
       { t: T(62, 'nur', -0.05), n: 'dragon', o: lag, f: [S(sabo, 330, 370, 'ernst', dragon, { wind: 0.8 }), S(dragon, 720, 430, 'ernst', null, { wind: 0.9 })], k: { auf: [dragon], a: 0.62, x: 540 }, tu() { dragon.zustand.kapuze = 0; } },
       { t: T(63), n: 'beide', o: lag, f: [S(sabo, 400, 380, 'ernst', null, { vorn: 1.6, wind: 0.9 }), S(dragon, 740, 420, 'ernst', null, { vorn: 1.6, wind: 0.9 })], k: { auf: [dragon], a: 0.55, x: 560 }, tu() { dragon.zustand.kapuze = 0; } },
-      { t: T(63, 'ganzen', -0.05), n: 'zweiter', o: lag, f: [S(sabo, 540, 380, 'ernst', null, { wind: 0.9 })], k: { p: sabo, g: 0.17 }, tu(t, I) { hand(sabo, 'R', -0.32, 0.62, weich(I.s, 0.4, 0.8), 'faust'); } },
-      { t: T(64), n: 'allein', o: nacht, f: [S(sabo, 400, 385, 'neutral', [100, 500], { wind: 0.4 })], k: { x: 540, y: 960, zoom: 0.98, fahrt: [0, 30] }, nach(t, I) { erin.zeichne(t, weich(I.s, 0.2, 0.8), [700, 1500], kopfPunkt(sabo)); } },
+      { t: T(63, 'ganzen', -0.05), n: 'zweiter', o: lag, f: [S(sabo, 540, 380, 'ernst', null, { wind: 0.9 })], k: { p: sabo, g: 0.17 }, tu(t, I) { const k = weich(I.s, 0.3, 0.7); hand(sabo, 'R', -0.6, -2.0, k); hand(sabo, 'L', 0.6, -2.0, k); } },
+      { t: T(64), n: 'allein', o: nacht, f: [S(sabo, 400, 385, 'neutral', [100, 500], { wind: 0.4 })], k: { x: 540, y: 960, zoom: 0.98, fahrt: [0, 30] }, nach(t, I) { erin.zeichne(t, weich(I.s, 0.2, 0.8), [740, 1540], [kopfPunkt(sabo)[0] + 170, kopfPunkt(sabo)[1] + 170]); } },
       { t: T(64, 'nicht', -0.75), n: 'fragt', o: nacht, f: [S(sabo, 400, 385, 'traurig', [100, 500])], k: { p: sabo, g: 0.19 } },
     ];
     for (const e of E) { const f = e.tu; e.tu = (t, I) => { leute.zeichne(t); leute.leute.forEach((l, i) => { l.fig.wurzel.visible = !!e.leute; if (e.leute) l.fig.wurzel.position.y = 350 + 20 * Math.abs(Math.sin(t * 5.5 + i)); }); f?.(t, I); }; }
