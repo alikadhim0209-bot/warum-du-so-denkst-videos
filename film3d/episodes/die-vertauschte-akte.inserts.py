@@ -46,7 +46,7 @@ def b15(S, d, rec):
     """Ruth's pen comes down and writes the question mark on the word 'schreibt'; ink appears at the tip only"""
     import numpy as np, cv2, props_bewegt as V, props_texte as X
     from mathutils import Matrix, Vector
-    T = json.load(open(f'{H}/{SL}.timing.json')); a, b = T['shots']['s15']; w0 = T['lines']['l16']['words'][-1]['start']; f1 = round((w0-a)*24)-2; n = round((b-a)*24)+2
+    T = json.load(open(f'{H}/{SL}.timing.json')); a, b = T['shots']['s15']; w0 = T['lines']['l16']['words'][-1]['start']; f1 = round((w0-a)*24)-4; n = round((b-a)*24)+2
     voll = os.path.abspath(f"{G.R}/cache/gfx/akte_aufgabe.png"); im = cv2.imread(voll).astype(int); h, w = im.shape[:2]; z = (im[..., 0]-im[..., 2] > 45) & (np.arange(h)[:, None] > 800); nz, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(z.astype('u1'), np.ones((13, 13), 'u1'))); L = sorted((st[i, 0], i) for i in range(1, nz) if st[i, 4] > 300); xq = [x for x, _ in L][-1]; m = np.isin(lab, [i for x, i in L if x > xq-90])   # hook and dot of the question mark
     ys, xs = np.nonzero(m & z); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); K = np.array([(0, .20), (.22, .05), (.55, 0), (.92, .16), (.86, .36), (.52, .52), (.40, .74), (.36, .96)])*(x1-x0, y1-y0)+(x0, y0); q = np.linspace(0, len(K)-1, 60); K = np.stack([np.interp(q, range(len(K)), K[:, i]) for i in (0, 1)], 1); ys, xs = np.nonzero(m); wo = ((xs[:, None]-K[:, 0])**2+(ys[:, None]-K[:, 1])**2).argmin(1)
     papier = np.median(im[850:1000, 700:1000].reshape(-1, 3), 0); B_ = {}
@@ -55,7 +55,7 @@ def b15(S, d, rec):
         return B_[k]
     o = S.papier; F = V.fest(S.schreibhand); t0 = ecke(o, .40, .60)
     def set_(f):
-        k = int(round(59*V.lin(f, f1, f1+13))) if f >= f1 else -1; V.bild(voll, stufe(k)); q = K[max(k, 0)]; g = 1-V.weich(f, 4, f1-1); c = V.weich(f, f1+14, n)
+        k = int(round(59*V.lin(f, f1, f1+12))) if f >= f1 else -1; V.bild(voll, stufe(k)); q = K[max(k, 0)]; g = 1-V.weich(f, 4, f1-1); c = V.weich(f, f1+13, max(n, f1+16))
         V.setze(F, Matrix.Translation(ecke(o, q[0]/w, q[1]/h)-t0+Vector((.030*g+.010*c, -.034*g-.012*c, .012*min(1, g*2.5)+.006*c))))
     return V.schritte((0, f1-1, 2), (f1, n, 1)), set_, None
 @I_('s18')
