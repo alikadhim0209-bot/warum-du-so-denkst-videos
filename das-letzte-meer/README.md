@@ -2,8 +2,7 @@
 
 Eigener Anime in einer selbst gebauten 3D-Welt (Blender + Three.js). Figur, Kleidung, Waffe, Ungeheuer, Welt und Himmel sind eigene Arbeit; keine KI-Videogeneratoren. Stimmen und Geräusche kommen von ElevenLabs (`stimme/`, `geraeusche/`).
 
-- `das-letzte-meer-teaser.mp4` – Teaser, 9:16, 1080 × 1920, 24 Bilder/s
-- `poster.jpg` – Titelbild
+- `alt/` – abgelegt, nicht mehr verwenden: erster Teaser mit dem alten Helden (`das-letzte-meer-teaser.mp4`) und sein Titelbild (`poster.jpg`)
 - `web/` – drehbare 3D-Welt für den Browser (Three.js)
 - `src/` – alle Skripte
 
