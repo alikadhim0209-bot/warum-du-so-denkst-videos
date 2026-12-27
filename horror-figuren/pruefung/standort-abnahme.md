@@ -2,9 +2,9 @@
 
 Datei: `horror-figuren/standort.mp4`, 1:48,1. Zeiten sind Filmzeiten in Sekunden. Bilder dazu: `standort-abnahme.jpg`.
 
-**Stand:** Fassung vom 27.12. abends, nach Logik-Durchgang und den sechs Punkten der Zentrale (Mondspiegelung, Aufprall, Hand, Weste, Jacke, Kommissarin).
+**Stand:** Fassung vom 27.12. nachts, nach den acht weiteren Punkten der Zentrale (Haarknoten, Westensaum, Wasserkante, Filmanfang, Handyschrift, Aufprall, Ton). Alle 2595 Bilder neu gerechnet.
 
-**Wie geprüft:** Unverändert übernommen sind 0:00 bis 0:12 und 0:21 bis 0:31 (dort gilt die frühere Prüfung). Neu gerechnete Stellen: Steg, Schluss und Sturz mit 5 bis 12 Bildern je Sekunde angesehen, die ruhigen Gesprächsbilder mit etwa 2 je Sekunde. Hände im ganzen Film gemessen. Ton gemessen und Zeile für Zeile maschinell mitgeschrieben, nicht mit Ohren gehört.
+**Wie geprüft:** Kopfdrehung (0:44 bis 0:45,4) mit 8 bis 12 und Sturz (1:43 bis 1:45) mit 12 Bildern je Sekunde angesehen, der übrige neu gerechnete Film stichprobenweise alle ein bis zwei Sekunden. Die Bewegung dort ist unverändert und war vorher dicht geprüft. Hände im ganzen Film gemessen. Ton gemessen und Zeile für Zeile maschinell mitgeschrieben, nicht mit Ohren gehört.
 
 | Nr. | Ergebnis | Zeit und Befund |
 |---|---|---|
@@ -41,15 +41,15 @@ Datei: `horror-figuren/standort.mp4`, 1:48,1. Zeiten sind Filmzeiten in Sekunden
 | 31 | gut | ganzer Film |
 | 32 | gut | Auto, Stiefel, Boot, Knoten, Handy, See sind im Bild |
 | 33 | gut | rotes Band, Tränen und Holgers Zustand bleiben. Kein Blut |
-| 34 | gut | Aufprall 104,1–104,8: unregelmäßiger Wasserkranz, schwere Tropfen, Schaum, Welle an der Stegkante; der Mond zittert als zerrissener Streif im Wasser |
+| 34 | gut | Aufprall 104,1–104,8: unregelmäßiger Wasserkranz, matte Fetzen statt Kügelchen, Schaum, Welle an der Stegkante; der See spiegelt ohne gerade Kante |
 | 35 | offen | Nur ungefähr ein Drittel ist weit oder halbweit, und an einigen Stellen folgen zwei Nahaufnahmen aufeinander (58,4–68,8). Das ist der Schnitt der freigegebenen Fassung, nicht geändert |
 | 36 | gut | Küche, Auto, Steg, Wald |
 | 37 | gut | 8,4, 15,2–17,4, 43,9–44,4 |
 | 38 | gut | Kein Gesicht verdeckt. Bei 74,5–77,0 liegt die Schrift auf dem unteren Handyrand, „0 Meter“ bleibt frei; bei 96,8–98,8 kurz auf dem Leuchten in Holgers Bauch; bei 8,4–8,6 kurz auf der bewegten Hand |
-| 39 | gut | kein Standbild; die ersten 0,2 s sind bis auf den blauen Punkt schwarz (so gewollt) |
+| 39 | gut | Ab Bild 1 sind Handyrand, Ufer, See und Punkt zu sehen, ein durchgehender Zug zurück, kein Schwarz |
 | 40 | gut | 26,7–30,7, 31,5–42,0, 56,4–64,4, 68,9–79,6, 96,1–101,5: 87 bis 113 Schläge je Minute, ohne Stimme mindestens 10 dB über dem Rest |
-| 41 | gut | 43,93 / 81,31 / 103,61: Schlag −7,6 / −6,9 / −6,8, bestanden. Der letzte ist der stärkste, aber nur knapp (0,1), am Handylautsprecher deutlicher (+10,1 gegen vorher). Stille davor 0,9 / 1,6 / 1,3 s |
-| 42 | gut (Einschränkung) | Schritte nach den gemessenen Aufsätzen. Handyaufschlag 104,2 und die schnellen Schritte liegen im Schrei und sind nur knapp hörbar. 65,1–67,1 leises Ufer statt Loch |
+| 41 | gut | 43,93 / 81,31 / 103,61: Schlag −8,0 / −7,9 / −6,8, bestanden. Der letzte ist 1,1 dB stärker als der zweite. Abstand zum Lautesten davor 5,3 / 5,2 / 6,8 dB, Stille davor 0,9 / 1,6 / 1,3 s, Spitze −1,6 dB |
+| 42 | gut (Einschränkung) | Schritte nach den gemessenen Aufsätzen. Handyaufschlag 104,2 als Klang 3 dB lauter, liegt aber im Schrei: gemessen kommt im fertigen Ton gut 1 dB mehr an. 65,1–67,1 leises Ufer statt Loch |
 | 43 | gut | 19 Zeilen einzeln am fertigen Film mitgeschrieben: 15 wortgleich, zwei nur als Ziffern (12, 8, 3; 18). „deinen Mann“ hört das Programm als „einen Mann“, das gegurgelte „Hier bin ich“ als „Ja, bin ich“; beide Aufnahmen sind unverändert die freigegebenen |
 | 44 | gut | nur vorhandene ElevenLabs-Aufnahmen, 0 neue Zeichen |
 | 45 | gut | 71,1–73,2 löst auf |

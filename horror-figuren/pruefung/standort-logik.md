@@ -95,3 +95,14 @@ Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzt
 4. Weste beim Sturz: Licht läuft weich aus.
 5. Jacke: Ärmel hängen flach und mit Falten herunter.
 6. Kommissarin: Augen und Mund weit offen, der Lampenarm geht sichtbar hoch.
+
+### Nachtrag: acht weitere Punkte der Zentrale
+
+1. Mond im Wasser: zerrissener Streif (schon in der vorigen Fassung).
+2. Aufprall: Tropfen sind jetzt matte, unregelmäßige Fetzen statt blauer Kügelchen, Ringe schwächer, keine schwarzen Umrisslinien mehr unter Wasser.
+3. Hand der Kommissarin: ganz, mit Ärmel (schon in der vorigen Fassung).
+4. Haarknoten: sitzt am Hinterkopf, in allen Bildern der Drehung geprüft.
+5. Weste im Fall: geschlossener Saum, der absteht und flattert; keine Löcher mehr, Reißverschluss läuft bis unten durch.
+6. Wasser: der Himmel im Spiegelbild ist oben geschlossen, die gerade Kante ist weg.
+7. Filmanfang: ein Punkt, ein Zug zurück, ab Bild 1 See, Ufer und Handyrand.
+8. Handyschrift „Noch 12 / 8 / 3 m“ mittig, auch auf Titelbild 1.
