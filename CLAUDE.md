@@ -76,3 +76,13 @@ Außerdem:
 - Nur versprechen, was der Film zeigt. Nichts erfinden, keine offene Schuldfrage als geklärt hinstellen.
 - Bei Krieg und Opfern spannend, aber würdig.
 - Beispiel: „9 Tote im Schnee: Warum schnitten sie ihr Zelt von INNEN auf?“
+
+## Gelernt von INCOGNITO CRIME (Auftrag von Ali, 27.12.: „verbessere diese Sachen in deinen Videos“)
+- Fälle bevorzugt aus unserer Zeit, mit einer klaren Hauptperson und frei nutzbaren echten Aufnahmen (Notruf, Bodycam, Verhör). Aktuelle Neuigkeiten zu einem Fall schnell nutzen. Alte Rätsel nur dazwischen.
+- Wenn es eine echte Aufnahme gibt: ab Sekunde 0 damit anfangen und sie später immer wieder einsetzen.
+- Vorschaubild: Alis Stil, aber nur EIN großes Motiv plus höchstens ein zweites Element, 2 bis 4 Wörter und der Fall-Name.
+- Titel: kurzes Rätsel, dann `| Der Fall NAME`.
+- Erzählen: „Merkt euch …“, eine Zahl als roter Faden, jedes Kapitel endet mit einer Frage.
+- Länge 20 bis 30 Minuten, wenn der Stoff es trägt. Nie strecken.
+- Rund 20 Schlagwörter, erster Kommentar mit einer konkreten Frage zum Fall. Ali an Antworten auf Kommentare erinnern.
+- Details: `/home/user/doku/BAUKASTEN.md`, Titel: `TITEL_NEU.md`.

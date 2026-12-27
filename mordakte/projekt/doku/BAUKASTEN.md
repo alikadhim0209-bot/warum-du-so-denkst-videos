@@ -87,3 +87,19 @@ Kein schwarzes oder stehendes Schlussbild. Das Video endet direkt nach dem letzt
 - Vor dem Bauen je Szene festlegen, welche Techniken aus `REGELN_WELT3D.md` sie braucht. Fast immer: Material, feine Rillen, Hände und Füße richtig auf ihrem Platz. Höchstens 3 Blitze pro Sekunde.
 - Vorschaubild: eine Idee aus `REGELN_VORSCHAUBILDER.md`, bei Mordakte nur 2 (eine Figur in Farbe, Rest grau), 4 (Blick von oben mit Uhrzeit) oder 6 (Zeitung). Alis direkte Vorgaben in CLAUDE.md gehen vor: nur echte Fotos, sein eigener Stil, helles Gelb.
 - `sh kurz_anfang.sh <short>`: nur den Anfang eines fertigen Shorts austauschen (erst `plan.json` ändern), Rest bleibt gleich.
+
+## Was INCOGNITO CRIME besser macht (Analyse 27.12.2026, Auftrag von Ali: „verbessere diese Sachen in deinen Videos“)
+Zahlen: 16 lange Videos, 4 davon tragen rund 90 % der Aufrufe (28.700, 14.200, 13.400, 5.300), 12 blieben unter etwa 1.100. Shorts spielen dort keine Rolle.
+Gemeinsam haben die vier Treffer:
+1. **Fall:** ein Opfer aus unserer Zeit, Mensch wie du und ich, am besten mit aktueller Neuigkeit (Rebecca: neue Zeugin, 3 Tage später Video).
+2. **Anfang:** echte Aufnahme ab Sekunde 0 bis 7 (Notruf, Überwachungskamera, Verhör), nicht erst Musik oder Logo. Echte Aufnahmen auch später immer wieder.
+3. **Vorschaubild:** EIN großes Motiv (Gesicht halbe Bildbreite), dazu höchstens EIN zweites Element, 2 bis 4 Wörter. Auf Handygröße (168 px breit) prüfen.
+4. **Titel:** kurzes Rätsel, dann `| Der Fall NAME`, weil Leute nach dem Namen suchen.
+5. **Erzählen:** „Merkt euch diese Uhrzeit“, eine Zahl als roter Faden, jedes Kapitel endet mit einer Frage, die das nächste beantwortet.
+6. **Länge:** 20 bis 31 Minuten. Nur wenn der Stoff das trägt, nie strecken.
+7. **Tempo:** etwa 2 lange Videos pro Woche statt mehrere am Tag. Treffer kamen oft erst nach 1 bis 6 Tagen.
+8. **Kommentare:** konkrete Frage zum Fall als erster Kommentar, fast jede Antwort beantwortet.
+9. **Schlagwörter:** rund 20 bis 25, immer mit „True Crime Deutsch“, „True Crime Doku“, Name des Falls in mehreren Schreibweisen.
+Nicht nachmachen: KI-Gesichter echter Menschen im Vorschaubild, Verdächtige mit intimen Details, geschützte Musik.
+**Neue Fälle deshalb so auswählen:** modern, eine klare Hauptperson, freie echte Aufnahmen vorhanden (z. B. Notrufe und Bodycam von US-Behörden, Lizenz je Datei prüfen). Alte Rätsel nur noch dazwischen.
+Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` (Foto als halbe Bildfläche mit weichem Rand) und `unten` (dunkler Verlauf unten).
