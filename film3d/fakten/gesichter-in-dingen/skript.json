@@ -54,7 +54,7 @@
    "id": "s1",
    "text": "Deine Waschmaschine schreit dich an.",
    "ort": "wie beschrieben",
-   "bild": "Kleiner Waschraum bei Nacht. Eine Waschmaschine frontal: zwei runde Drehknöpfe als Augen, das offene Bullauge als aufgerissener Mund. Sie ist nur ein Gerät, trotzdem sieht man sofort ein Gesicht.",
+   "bild": "Kleiner Waschraum bei Nacht. Waschmaschine frontal: zwei runde Drehknöpfe als Augen, das runde Bullauge (geschlossen, innen beleuchtet, Wäsche schleudert) als aufgerissener Mund.",
    "bewegung": "Ab Bild 1 rüttelt sie im Schleudern, die Klappe schwingt, Licht flackert sanft (nicht blitzend).",
    "kamera": "schneller Schub frontal in den Mund",
    "sfx": [
@@ -68,16 +68,50 @@
   },
   {
    "id": "s2",
-   "text": "Du weißt, da ist niemand. Du siehst ihn trotzdem.",
+   "text": "Du weißt,",
    "ort": "wie beschrieben",
-   "bild": "Lena mit Wäschekorb in der Tür, starrt die Maschine an.",
-   "bewegung": "Sie neigt den Kopf nach links; im Gegenschnitt wirkt die Maschine, als neige sie den Kopf mit (Kamera kippt).",
-   "kamera": "Blickduell: Lena, Maschine, Lena",
+   "bild": "Lena mit Wäschekorb in der Tür",
+   "bewegung": "sie bleibt stehen, sieht die Maschine",
+   "kamera": "nah, schiebt vor",
    "sfx": [
     {
      "name": "waschmaschine",
      "wort": 0,
-     "sekunden": 2.5,
+     "sekunden": 1.0,
+     "gain": 0.6,
+     "prompt": "waschmaschine"
+    }
+   ]
+  },
+  {
+   "id": "s2b",
+   "text": "da ist niemand.",
+   "ort": "wie beschrieben",
+   "bild": "die Maschine aus Lenas Sicht",
+   "bewegung": "sie rüttelt, Kamera neigt sich wie ein Kopf",
+   "kamera": "Gegenschuss",
+   "sfx": [
+    {
+     "name": "waschmaschine",
+     "wort": 0,
+     "sekunden": 1.4,
+     "prompt": "waschmaschine"
+    }
+   ]
+  },
+  {
+   "id": "s2c",
+   "text": "Du siehst ihn trotzdem.",
+   "ort": "wie beschrieben",
+   "bild": "Lena groß",
+   "bewegung": "sie neigt den Kopf, Brauen hoch",
+   "kamera": "nah",
+   "sfx": [
+    {
+     "name": "waschmaschine",
+     "wort": 0,
+     "sekunden": 1.6,
+     "gain": 0.6,
      "prompt": "waschmaschine"
     }
    ]
@@ -156,16 +190,42 @@
   },
   {
    "id": "s6",
-   "text": "Du entscheidest das also nicht. Es ist längst passiert.",
+   "text": "Du entscheidest das also nicht.",
    "ort": "wie beschrieben",
-   "bild": "Lena in der Küche, überall Dinge mit Gesicht: Reibe, Tasse, Steckdose, aufgeschnittene Paprika.",
-   "bewegung": "Sie dreht den Kopf; bei jedem Ding rastet das Gesicht genau dann ein, wenn ihr Blick es trifft.",
+   "bild": "Küchenwand mit Dingen, die Gesichter haben",
+   "bewegung": "Blick springt von Ding zu Ding",
    "kamera": "schwenkt mit ihrem Blick",
    "sfx": []
   },
   {
+   "id": "s6b",
+   "text": "Es ist längst passiert.",
+   "ort": "wie beschrieben",
+   "bild": "Lena vor derselben Wand, ringsum gucken die Dinge",
+   "bewegung": "ihre Augen springen hin und her",
+   "kamera": "nah",
+   "sfx": []
+  },
+  {
    "id": "s7",
-   "text": "Warum so übereifrig? Vermutlich, weil Irren billig ist. Ein Gesicht zu viel im Gebüsch kostet dich nur einen Schreck.",
+   "text": "Warum so übereifrig?",
+   "ort": "wie beschrieben",
+   "bild": "der Suchtrupp im Gehirn",
+   "bewegung": "alle Lampen schwenken hektisch",
+   "kamera": "nah",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 0,
+     "sekunden": 1.0,
+     "gain": 0.7,
+     "prompt": "klick_reihe"
+    }
+   ]
+  },
+  {
+   "id": "s7b",
+   "text": "Vermutlich, weil Irren billig ist. Ein Gesicht zu viel im Gebüsch kostet dich nur einen Schreck.",
    "ort": "wie beschrieben",
    "bild": "Dämmriger Waldrand, dichtes Gebüsch, zwei Beeren und ein Astloch bilden ein Gesicht.",
    "bewegung": "Wind bewegt die Blätter, das Gesicht erscheint; ein kleiner Vogel fliegt heraus, das Gesicht zerfällt.",
@@ -179,7 +239,7 @@
     },
     {
      "name": "gefieder",
-     "wort": 14,
+     "wort": 11,
      "sekunden": 0.8,
      "prompt": "gefieder"
     }
@@ -203,27 +263,47 @@
   },
   {
    "id": "s9",
-   "text": "Darum gucken Autos böse, Häuser müde und Tassen beleidigt.",
+   "text": "Darum gucken Autos böse,",
    "ort": "wie beschrieben",
-   "bild": "Drei Bilder: Autofront ohne Marke mit schmalen Scheinwerfern; altes Haus mit halb gesenkten Rollläden; Tasse mit Milchschaum-Gesicht.",
-   "bewegung": "Auf jedes Wort ein Schnitt: Scheinwerfer gehen an, Rollläden sinken wie Lider, der Schaum zieht die Mundwinkel nach unten.",
-   "kamera": "drei gleiche langsame Schübe",
+   "bild": "Autofront ohne Marke",
+   "bewegung": "Scheinwerfer gehen an",
+   "kamera": "langsamer Schub",
    "sfx": [
     {
      "name": "klick_trocken",
      "wort": 2,
      "sekunden": 0.4,
      "prompt": "klick_trocken"
-    },
+    }
+   ]
+  },
+  {
+   "id": "s9b",
+   "text": "Häuser müde",
+   "ort": "wie beschrieben",
+   "bild": "altes Haus, Rollläden halb unten",
+   "bewegung": "Rollläden sinken wie Lider",
+   "kamera": "langsamer Schub",
+   "sfx": [
     {
      "name": "jalousie",
-     "wort": 4,
+     "wort": 0,
      "sekunden": 0.9,
      "prompt": "jalousie"
-    },
+    }
+   ]
+  },
+  {
+   "id": "s9c",
+   "text": "und Tassen beleidigt.",
+   "ort": "wie beschrieben",
+   "bild": "Tasse mit Milchschaum-Gesicht",
+   "bewegung": "Mundwinkel sinken",
+   "kamera": "langsamer Schub",
+   "sfx": [
     {
      "name": "tasse_ab",
-     "wort": 6,
+     "wort": 1,
      "sekunden": 0.5,
      "prompt": "tasse_ab"
     }
@@ -239,14 +319,21 @@
    "sfx": [
     {
      "name": "stoff_wolle",
-     "wort": 3,
+     "wort": 0,
+     "sekunden": 0.8,
+     "prompt": "stoff_wolle"
+    },
+    {
+     "name": "stoff_wolle",
+     "wort": 8,
      "sekunden": 0.8,
      "prompt": "stoff_wolle"
     },
     {
      "name": "waschmaschine",
-     "wort": 5,
-     "sekunden": 2.0,
+     "wort": 0,
+     "sekunden": 3.4,
+     "gain": 0.6,
      "prompt": "waschmaschine"
     }
    ]
