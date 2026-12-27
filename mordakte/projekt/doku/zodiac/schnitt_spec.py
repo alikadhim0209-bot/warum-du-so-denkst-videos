@@ -22,7 +22,7 @@ V(0,[sd('leer'),c('Ein Taxifahrer',sd('taxinah',ab=3)),c('Zwei Polizisten',sd('s
 V(1,[sd('wagen',ab=2),c('Gesucht wird',sd('vorn',ab=3)),c('Also fahren',sd('gehen',ab=3,dd=9))])
 V(2,[fo('plakat',c='Fahndungsblatt der Polizei',c2='Oktober 1969',zz=.12)])
 V(3,[ti('brief',dd=9),c('Er schickt',ti('nah408',snd=[['papier',0,.25,2]])),c('In einem',ti('nah13',snd=[['heart',0,.25,5]])),c('Ob das',ti('code13',ab=2))])
-O('klein','Szenen nachgestellt · Gesichter erfunden · keine Gewalt',ab=0,d=6,y=180)
+O('klein','Szenen nachgestellt · Gesichter erfunden · keine Gewalt',ab=0,d=5,y=180)
 V(5,[se('leer')],von='Zwei der')
 KAP('Die Menschen','b','mensch')
 V(7,[fo('see1',zz=.12),c('Es waren',se('ufer'))])
