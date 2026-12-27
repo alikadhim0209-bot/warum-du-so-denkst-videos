@@ -64,7 +64,7 @@ def griff():
 def tuer(D=.17, keil=.05, glas=False, fenster=True, griff_=True):
     """Stöpseltür: innen (x = 0) größer als aussen (x = D). Schichten: Verkleidung, Dämmung, Aussenhaut, Dichtung"""
     g = lambda x: keil*(1-2*x/D)
-    if glas: k = glasig('tuerkante', '#e9fbff', .7, .95); T = [loft([(0, g(0)), (D, g(D))], glasig('tuerglas', '#cfeefb', .05, .30), 'tuer'), rand(g(0), .0, .011, k, 'kante'), rand(g(D), D, .009, k, 'kante')]
+    if glas: k = glasig('tuerkante', '#e9fbff', .7, .95); T = [loft([(0, g(0)), (D, g(D))], glasig('tuerglas', '#cfeefb', .012, .10, .15), 'tuer'), rand(g(0), .0, .011, k, 'kante'), rand(g(D), D, .009, k, 'kante')]
     else: s = .026; T = [glaetten(loft([(0, g(0)-.012), (.006, g(.006)), (s, g(s))], tuerlack(), 'innenhaut')), glaetten(loft([(D-.018, g(D-.018)), (D, g(D))], mat('aussenhaut', '#dfe5e8', .3, .35, lack=.4), 'aussenhaut')), glaetten(loft([(s, g(s)-.001), (D-.018, g(D-.018)-.001)], mat('daemmung', '#dcb65a', .92, relief=1., korn=26, fleck=.45, fleck_farbe='#b88f3a'), 'daemmung'))]
     T.append(rand(g(D*.5)+.004, D*.5, .017, dichtgummi(), 'dichtung'))
     if fenster: T.append(fensterring(bow(1.50)-.004, 1.50))
@@ -103,7 +103,7 @@ def sitz():
     return verbinden(T, 'sitz')
 def tuch(b=.27, h=.23):
     """Kopfstützentuch, hängt vorn und hinten über der Kopfstütze"""
-    P = [(.055, -h), (.058, -h*.5), (.055, -.02), (.035, .003), (0, .008), (-.035, .003), (-.055, -.02), (-.06, -h*.35)]; return flaeche(lambda u, v: ((u-.5)*b, *[float(np.interp(v*7, range(8), [p[i] for p in P])) for i in (0, 1)]), 12, 24, mat('tuch', '#eef0ee', .85, relief=.3, korn=500), 'tuch')
+    P = [(.066, -h), (.069, -h*.5), (.066, -.02), (.044, .010), (0, .016), (-.044, .010), (-.066, -.02), (-.071, -h*.35)]; return flaeche(lambda u, v: ((u-.5)*b, *[float(np.interp(v*7, range(8), [p[i] for p in P])) for i in (0, 1)]), 12, 24, mat('tuch', '#eef0ee', .85, relief=.3, korn=500), 'tuch')
 SX = (-.42, -.93, -1.44, -2.0, -2.51, -3.02); SY = (-1.85, -2.67, -3.49, -4.31, -5.13)
 def sitze(reihen=5):
     a = sitz(); me = a.data; bpy.data.objects.remove(a); O = []; TT = []

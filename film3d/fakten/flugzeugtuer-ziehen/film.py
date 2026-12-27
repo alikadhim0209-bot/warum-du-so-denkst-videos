@@ -22,9 +22,9 @@ def s3(t):
     n = 620; A = gas(3, n, (CX-1.45, -8.2, .05), (CX+1.45, 3.0, 2.25), .9); rg = np.random.RandomState(5); st0 = rg.uniform(0, 1, n); q0 = np.stack([CX+rg.uniform(-.4, .4, n), np.full(n, -9.5), rg.uniform(1.9, 2.3, n)], 1); dicht = rg.uniform(0, 1, n) < .16
     def fn(T):
         f = T*FPS+1; u = np.clip((f-(p-10)-st0*34)/16, 0, 1); u = np.where(dicht, 1, u*u*(3-2*u)); P = A(T); return q0*(1-u)[:, None]+P*u[:, None], .034*np.where(dicht, 1, np.minimum(1, u*4))*st(a-16, a, f)
-    schwarm(t, n, fn, luftstoff()); B = gas(8, 26, (1.2, -9, -1.5), (6, 7, 4), 1.2); schwarm(t, 26, lambda T: (B(T), np.full(26, .034)), luftstoff(), 'duenn'); licht((CX, -3, 2.6), (CX, -3, 0), 3., 90, (1, .84, .6), 'innen')
+    schwarm(t, n, fn, luftstoff()); B = gas(8, 26, (1.2, -9, -1.5), (6, 7, 4), 1.2); schwarm(t, 26, lambda T: (B(T), np.full(26, .034)), luftstoff(), 'duenn'); licht((CX, -3, 2.6), (CX, -3, 0), 1.1, 90, (1, .84, .6), 'innen')
     key(g, 'scale', [(p, (1, 1, 1)), (b+8, (1.018, 1, 1.018))]); key(g, 'location', [(p, (0, 0, 0)), (b+8, (.031, 0, -.017))])
-    kamera([(1, (19.5, 17.5, 5.6), (-.4, -5.2, .3), 31), (a, (10.5, 7.8, 3.0), (-1.2, -2.8, 1.0), 34), (p+6, (7.4, 3.6, 2.0), (-1.6, -2.3, 1.05), 34), (t.N, (4.0, .9, 1.5), (-1.6, -2.2, 1.05), 32)], 34, hand=.3)
+    kamera([(1, (19.5, 17.5, 5.6), (-.4, -5.0, -.3), 34), (a, (10.5, 7.8, 3.0), (-1.2, -2.8, 1.0), 34), (p+6, (7.4, 3.6, 2.0), (-1.6, -2.3, 1.05), 34), (t.N, (4.0, .9, 1.5), (-1.6, -2.2, 1.05), 32)], 34, hand=.3)
 # ================================================================= Schnitt durch Tür und Rahmen
 DS, KS = .27, .075
 def haelfte(obs):
@@ -40,13 +40,13 @@ def haelfte(obs):
     return O
 def tuerschnitt(t, weg, platt):
     """weg(f) = Verschiebung der Tür nach aussen in m, platt(f) = 0..1 gedrückte Dichtung"""
-    kabine(t, 0, tuer_=False, offen=True); nachthimmel(1.0); rumpfwand(DS, KS, spalt=.022, nur=True); rumpfschale(0.); g = lambda x: KS*(1-2*x/DS); T = []
+    kabine(t, 0, tuer_=False, offen=True); nachthimmel(1.0); rumpfwand(DS, KS, spalt=.022, nur=True); spant_ = True; g = lambda x: KS*(1-2*x/DS); T = []
     zi = mat('zarge', '#8f979c', .35, .8); haelfte([rand(g(.05)+.026, .05, .010, zi, 'zarge'), rand(g(DS-.03)+.020, DS-.03, .010, zi, 'zarge')])
     L_ = lambda S, m, nm: T.append(glaetten(loft(S, m, nm, nur=True))); ke = mat('kernrahmen', '#a9b1b6', .32, .9)
     L_([(0, g(0)-.012), (.006, g(.006)), (.028, g(.028))], tuerlack(), 'innenhaut'); L_([(DS-.022, g(DS-.022)), (DS, g(DS))], mat('aussenhaut', '#cfd6da', .3, .6, lack=.3), 'aussenhaut'); L_([(.028, g(.028)-.001), (DS-.022, g(DS-.022)-.001)], ke, 'kernrahmen')
     dm = glaetten(loft([(.031, g(.031)-.026), (DS-.025, g(DS-.025)-.026)], mat('daemmung', '#e0b557', .92, relief=1., korn=26, fleck=.45, fleck_farbe='#b88f3a'), 'daemmung', nur=True)); dm.location.y = -.004; T.append(dm)
     for z in (.42, .80, 1.18, 1.56): T.append(box((DS-.050, .03, .032), (DS/2+bow(z), .003, z), ke, .004, 'rippe'))
-    e = gruppe(T, name='tuergruppe'); di = haelfte([rand(g(DS*.42)+.010, DS*.42, .021, dichtgummi(), 'dichtung')])[0]; di.shape_key_add(name='B'); s = di.shape_key_add(name='platt'); c = {}
+    spant(); e = gruppe(T, name='tuergruppe'); di = haelfte([rand(g(DS*.42)+.010, DS*.42, .021, dichtgummi(), 'dichtung')])[0]; di.shape_key_add(name='B'); s = di.shape_key_add(name='platt'); c = {}
     for p in s.data:
         z = p.co.z; m_ = g(DS*.42)+.010; zz = min(max(z, Z0-m_+.02), Z1+m_-.02); mx = DS*.42+bow(zz); h = halb(zz, m_); ist = np.array((0 if h < .02 else max(-1, min(1, p.co.y/h)), 0)); p.co.x = mx+(p.co.x-mx)*1.30
         if z > Z1+m_-.05: p.co.z = Z1+m_+(z-Z1-m_)*.60
@@ -77,24 +77,30 @@ def rumpfschale(y0=-5.):
     """Aussenhaut über und unter dem durchsichtigen Türfeld"""
     m, _ = lackierung(); a0, a1 = math.asin((ZO-CZ)/RU), math.asin((-.02-CZ)/RU)
     for a, b in ((a0, 1.75), (a1, -1.75)): o = flaeche(lambda u, v, a=a, b=b: (CX+RU*math.cos(a+(b-a)*v), y0+(5-y0)*u, CZ+RU*math.sin(a+(b-a)*v)), 2, 20, m, 'schale'); q = o.modifiers.new('dicke', 'SOLIDIFY'); q.thickness = .07
-    for z in (ZO+.01, -.03): box((.10, 5-y0, .06), (.12 if z > 1 else .05, (5+y0)/2, z), mat('schnittkante', '#8fd6e6', .3, leucht=.35), .012, 'schnittkante')
-EY, EW = .60, math.radians(17)
+def spant():
+    """Schnittflächen über und unter der Tür: Rumpf zwischen Decke bzw. Boden und Aussenhaut"""
+    P = [(bow(ZO), ZO), (-.30, 2.12), (-.75, 2.21), (-1.2, 2.25), (-1.7, 2.26), (-2.6, 2.26)]; ke = mat('kernrahmen', '#a9b1b6', .32, .9); da = mat('daemmung'); au = mat('aussenhaut2', '#dfe5e8', .3, .3, lack=.4); xo = bow(ZO)+DS
+    def prisma(a, b, m, y0, nm): n = len(a); v = [(x, y, z) for y in (y0, 1.28) for x, z in a+b[::-1]]; k = 2*n; return glaetten(normal(K._mesh(nm, v, [(i, i+1, k-2-i, k-1-i) for i in range(n-1)]+[(k+i, k+i+1, 2*k-2-i, 2*k-1-i) for i in range(n-1)]+[(i, (i+1) % k, (i+1) % k+k, i+k) for i in range(k)], m), 1e-6))
+    for o, un in ((1, P), (0, [(bow(0), -.02), (-.4, -.02), (-.9, -.02), (-1.4, -.02), (-1.9, -.02), (-2.6, -.02)])):
+        n = len(un); z0 = ZO if o else 0.; x0 = xo if o else bow(0)+DS; hz = .80 if o else -.75; A = [(x0-(x0+2.6)*math.sin(u*math.pi/2*.92)/math.sin(math.pi/2*.92) if False else x0-(x0+2.6)*u, z0+hz*math.sqrt(1-(1-u)**2)) for u in np.linspace(0, 1, n)]
+        q = lambda k: [(x*(1-k)+a*k, z*(1-k)+b*k) for (x, z), (a, b) in zip(un, A)]; prisma(q(0), q(.93), ke, .0, 'spant'); prisma(q(.10), q(.84), da, -.004, 'spantdaemmung'); prisma(q(.93), q(1.0), au, -.001, 'spanthaut')
+EY, EW = .565, math.radians(16)
 def zwei_elefanten(t, druck, zurueck=lambda f: 0., drehung=lambda f: 0., formen=(None, None), ohrtakt=1.):
     E = []
     for i, s in enumerate((-1, 1)):
         e = elefant(f'E{s}', formen[i]); w = e['w']; E.append(e)
         for f in range(1, t.N+2):
             d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); w.rotation_euler = (0, math.radians(1.3)*d, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
-            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.05 if innen_ else .55)+(.10 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
+            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .50)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
     return E
 def fronthalle(t):
-    kabine(t, 1, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True); welt_ = None
-    licht((1.9, -1.2, 2.3), (-.4, 0, 1.2), .8, 60, (1, .92, .80), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 22, (.70, .82, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
+    kabine(t, 1, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
+    licht((1.9, -1.2, 2.3), (-.4, 0, 1.2), .8, 110, (1, .90, .76), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 45, (.72, .83, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
 def s5(t):
     fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.42)); zwei_elefanten(t, druck)
     h = jonas(t, lambda f: haltung(zug(f, (3, t.wort('zehn'), d)), nacken=-4), seed=4)
     with Mo.batch(h): Mo.emotion(h, 'wuetend', 0, .9); Mo.emotion(h, 'geschockt', e+6, .7, blend=8); Mo.look(h, (.6, 0, 1.3), 0, head=.4)
-    kamera([(1, (.95, .10, 1.42), (-.5, 0, 1.30), 32), (w-3, (1.08, .02, 1.40), (-.5, 0, 1.27), 32), (e+2, (2.75, -.22, 1.38), (-.4, 0, 1.10), 34), (t.N, (2.95, -.30, 1.36), (-.4, 0, 1.08), 34)], 32, hand=.6)
+    kamera([(1, (.95, .10, 1.42), (-.5, 0, 1.30), 32), (w-3, (1.08, .02, 1.40), (-.5, 0, 1.27), 32), (e+2, (2.55, -.22, 1.38), (-.4, 0, 1.16), 35), (t.N, (2.70, -.30, 1.36), (-.4, 0, 1.15), 35)], 32, hand=.6)
 def s7(t):
     fronthalle(t); w, e = t.wort('dahin'), t.wort('Elefanten'); h = jonas(t, lambda f: haltung(.78-.35*st(4, 22, f)+.02*math.sin(f*.2), nacken=-4), seed=6)
     h.koerper_ = h.koerper; Mo.bake(h); P = Mo._solve(h, e); S = h.rig.matrix_world @ P.pos('upperarm01.L'); wr = Matrix.Translation((-.115-.035-.10, EY, 0)) @ Matrix.Rotation(-(EW+math.radians(7)), 4, 'Z'); L = wr.inverted() @ (S+V(.0, -.01, .085)); R0 = [(-.13, 0, 1.14), (-.045, 0, 1.00), (.03, 0, .90), (.09, -.06, .86), (.12, -.16, .92), (.10, -.24, 1.02), (.04, -.30, 1.12)]
@@ -102,7 +108,7 @@ def s7(t):
     E = zwei_elefanten(t, lambda f: .2, lambda f: .10*st(1, 12, f), lambda f: math.radians(7)*st(1, 14, f), (None, [HAENGT, R0, ziel]), .8); k1, k2 = E[1]['form']
     for k, w_ in ((k1, [(e-14, 0), (e-2, 1), (e+9, 0)]), (k2, [(e-2, 0), (e+9, 1), (e+16, .97), (t.N, 1)])): key(k, 'value', w_)
     with Mo.batch(h): Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'verlegen', e+10, 1., blend=8); Mo.look(h, (-.25, EY-.05, 1.42), 3, head=.85, blend=7); Mo.look(h, (-.25, -EY+.05, 1.42), w+3, head=.85, blend=9); Mo.look(h, (1.6, .0, 1.45), e+12, head=.7, blend=8)
-    kamera([(1, (2.10, .12, 1.45), (-.45, 0, 1.22), 34), (t.N, (1.90, .02, 1.45), (-.45, 0, 1.24), 34)], 34, hand=.6)
+    kamera([(1, (1.95, .12, 1.48), (-.45, 0, 1.25), 36), (t.N, (1.75, .02, 1.48), (-.45, 0, 1.28), 36)], 34, hand=.6)
 # ================================================================= tief unten, bei Tag
 def s8(t):
     """erst aussen neben dem Rumpf (innen und aussen gleich dicht), ab 'ging' der Gang mit Sturm"""
@@ -127,7 +133,7 @@ def s8(t):
         for f in range(f0, f0+46, 2): u = (f-f0)/40; b.location = (x0+(-.9-x0)*u**2+.10*math.sin(u*9+i), y0+(1.0-y0)*u, z0+.12*math.sin(u*11+i*2)+.05*u); b.rotation_euler = tuple(ax*u*9+i); b.keyframe_insert('location', frame=f); b.keyframe_insert('rotation_euler', frame=f)
         key(b, 'hide_render', [(1, True), (max(2, max(f0, c)), False), (f0+40, True)], 'ruck')
     cam = kamera([(1, (7.6, 5.0, 2.6), (-1.6, -2.4, .9), 32), (c-1, (6.2, 2.2, 1.9), (-1.6, -2.2, 1.0), 32)], 32, hand=.3); c2 = bpy.data.objects.new('cam2', bpy.data.cameras.new('cam2')); z2 = bpy.data.objects.new('ziel2', None); [bpy.context.scene.collection.objects.link(q) for q in (c2, z2)]; d = c2.data; d.sensor_fit = 'VERTICAL'; d.sensor_height = 36; d.lens = 27; d.clip_start = .02; d.clip_end = 2000; cam.data.clip_end = 3000
-    key(c2, 'location', [(c, (-1.72, -4.35, 1.62)), (t.N, (-1.72, -2.9, 1.60))]); key(z2, 'location', [(c, (-1.35, .6, 1.22)), (t.N, (-1.0, .8, 1.20))]); q = c2.constraints.new('TRACK_TO'); q.target = z2; q.track_axis = 'TRACK_NEGATIVE_Z'; q.up_axis = 'UP_Y'; wackeln(z2, 'location', .028, 4.5, 5)
+    key(c2, 'location', [(c, (-1.72, -4.35, 1.62)), (t.N, (-1.72, -2.9, 1.60))]); key(z2, 'location', [(c, (-1.0, .5, 1.05)), (t.N, (-.75, .6, 1.02))]); q = c2.constraints.new('TRACK_TO'); q.target = z2; q.track_axis = 'TRACK_NEGATIVE_Z'; q.up_axis = 'UP_Y'; wackeln(z2, 'location', .028, 4.5, 5)
     for f, k in ((1, cam), (c, c2)): bpy.context.scene.timeline_markers.new(k.name, frame=f).camera = k
 def s9(t):
     tageshimmel((-.75, -.25, -.38), 4.2); T0 = t.wort('überlebten')/FPS-.03; v = 62.; as_ = mat('bahn', '#5b5f63', .88, relief=.6, korn=22, fleck=.4, fleck_farbe='#45494d'); T = [box((46, 420, .2), (-6, 60, -.1), as_, 0, 'bahn'), box((700, 900, .1), (0, 100, -.16), mat('gras', '#6f9447', .95, relief=1., korn=2., fleck=.6, fleck_farbe='#8fa850'), 0, 'gras')]
@@ -142,8 +148,8 @@ def s9(t):
         for q in R: q.rotation_euler.x = -w; q.keyframe_insert('rotation_euler', frame=f)
         [q.keyframe_insert('location', frame=f) for q in (G_, W)]
         for q in kl: q.rotation_euler.x = -.95*st(T0*FPS+4, T0*FPS+16, f); q.keyframe_insert('rotation_euler', frame=f)
-    n = 150; g = rg.uniform(0, 1, (n, 5))
-    def fn(s): a = s-T0-g[:, 0]*.22; o = a > 0; a = np.maximum(a, 0); p = np.stack([(g[:, 1]-.5)*.75+(g[:, 1]-.5)*2.2*a, -.35-34*a*(.55+.45*g[:, 2]), .12+.6*g[:, 3]*np.sqrt(a)*1.9], 1); return p, np.where(o, .07+(.55+.5*g[:, 4])*np.sqrt(a), 0)*np.clip(1.6-a*1.2, 0, 1)
+    n = 230; g = rg.uniform(0, 1, (n, 5))
+    def fn(s): a = s-T0-g[:, 0]*.60; o = a > 0; a = np.maximum(a, 0); p = np.stack([(g[:, 1]-.5)*.75+(g[:, 1]-.5)*2.2*a, -.30-11*a*(.55+.45*g[:, 2]), .12+.6*g[:, 3]*np.sqrt(a)*1.9], 1); return p, np.where(o, .10+(.75+.6*g[:, 4])*np.sqrt(a), 0)*np.clip(1.6-a*1.2, 0, 1)
     schwarm(t, n, fn, rauchstoff(), 'reifenrauch', 2); bpy.context.scene.cycles.transparent_max_bounces = 24
     kamera([(1, (4.3, .9, .70), (-.1, -.15, 1.02), 30), (t.N, (4.0, -.3, .62), (-.1, -.65, .90), 30)], 30, hand=1.2); bpy.context.scene.camera.data.clip_end = 2000
 # ================================================================= Schluss
