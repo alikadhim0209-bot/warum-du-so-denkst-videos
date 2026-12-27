@@ -1,5 +1,5 @@
 // berechnet von film/st-griffe.js: Karins linke Hand am Handy (Lage im Raum des Handys), Kuppen und Daumen liegen am Rand an
-export const GRIFF = {"p":[-0.0303,-0.0538,-0.0176],"F":[0.7513,0.4551,-0.478],"N":[0.2477,0.477,0.8433],"fi":{"f":[[47.7,55.9,-6.2],[38.1,65.8,3.1],[41.7,70.4,1.1],[52.3,66.5,-2.8]],"d":[-29.8,37.1,-33.1],"s":1.5}}; // nachgestellt mit film/st-handygriff.js
+export const GRIFF = {"p":[-0.0539,-0.06913,-0.02497],"F":[0.91999,0.35018,-0.17608],"N":[0.13727,0.13293,0.98157],"fi":{"f":[[23,27.5,16.2],[34.2,42.5,25],[42.9,32.5,20],[41.3,15,6.2]],"d":[-33.4,43.9,-28.4],"s":1.5}}; // berechnet mit film/st-handyfest.js, ein Griff fuer alle Stellen
 // Kommissarin an der Taschenlampe
 export const LG = {"f":[[94.75,8,95],[2.5,36.75,74.75],[39.75,38.25,50.5],[60.5,5,36]],"d":[54.875,42.625],"s":2.5,"N":0.003,"F":-0.013};
 
@@ -13,3 +13,4 @@ export const TISCHT = {"p":[0.0022,-0.1085,0.0182],"F":[-0.0454,0.9694,0.2414],"
 
 // Hand auf dem liegenden Handy, nachgestellt mit film/st-handygriff.js (TISCHT bleibt fuer die flachen Haende auf dem Tisch)
 export const TISCHG = {"p":[0.0017,-0.1091,0.0193],"F":[-0.0377,0.9566,0.289],"N":[-0.1086,0.2836,-0.9528],"fi":{"f":[[17.1,7.1,5.9],[15.8,5.4,5.4],[16.7,4.2,5.3],[16.2,2.4,5]],"d":[-0.0826,20.2,29.2],"s":-1}};
+export const FESTH = {"p":[-0.02176,-0.04071,0.07859],"q":[0.60537,-0.48716,-0.14371,0.61283]}; // Lage des Handys am Handknochen
