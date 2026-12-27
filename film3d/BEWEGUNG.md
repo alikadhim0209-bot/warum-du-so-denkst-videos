@@ -67,3 +67,16 @@ Verloren gingen Zuschauer am Anfang ohne Gesicht (0 bis 6 s) und vor allem nach 
 - Der letzte Satz führt möglichst zurück in den ersten (Schleife).
 - Fakten und Quellen bleiben richtig. Ein kürzerer Text darf nichts stärker behaupten als die Studie.
 Fertige Filme nachträglich kürzen: `python3 kuerzen.py <slug> <Zeile> [<Zeile>]` nimmt einen Block gesprochener Zeilen samt Bild heraus und mischt den Ton neu.
+
+WIE EIN FILM AM STÜCK (Auftrag vom 27.12.2026, gilt für alle neuen Filme)
+Der Film soll durchgehend wirken, auch wenn oft geschnitten wird. Nur diese Machart gilt, nie Figuren, Geschichten oder Gags aus einem Vorbild nachbauen.
+- Eine Figur, ein Ziel, ein Problem. In einem Satz sagbar: Wer will was, was steht im Weg? Auch 30 bis 60 Sekunden sind ein kleiner Film: ein Ort, ein Ziel, ein Ding, das wiederkommt. Der Fakt steckt in der Handlung statt in Erklärszenen mit wechselnden Leuten.
+- Zwischen allen Szenen steht „deshalb“ oder „aber“, nie nur „und dann“.
+- Bewegungen gehen über den Schnitt weiter: Geht jemand rechts hinaus, kommt er links herein. Ort, Uhrzeit, Kleidung, Hand und Richtung stimmen von Schnitt zu Schnitt.
+- Zwei Dinge tauchen früh nebenbei auf und werden später entscheidend. Im Drehbuch vorher festlegen.
+- Hinten lebt die Welt in jeder Einstellung: Leute, Verkehr, Wetter, Tiere. Vorne bleibt die Hauptfigur klar erkennbar.
+- Der Erzähler sagt wenig und nie das, was man ohnehin sieht. Figuren unterscheiden sich in Haltung, Blick und Gang.
+- Kamera mit Sinn: weit für den Ort, nah für das Gefühl, mitfahrend beim Gehen. Meist 1,5 bis 5 Sekunden je Einstellung.
+- Hindernisse werden größer, in der Mitte kippt die Lage, am Schluss kommen die Dinge von vorher zusammen. Dann eine kurze letzte Überraschung, kein Nachwort.
+- Raumklang und Musik laufen über die Schnitte weiter.
+Fertige Filme deswegen nicht neu bauen.
