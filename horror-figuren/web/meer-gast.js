@@ -30,8 +30,10 @@ export class Meer {
         // Schaum: Kaemme, Streifen, Saum an Damm und Insel
         float k=smoothstep(.62,.98,hoehe+.30*(fb(p*.9+vec2(uT*.25,uT*.1))-.5)); float st=smoothstep(.60,.74,fb(p*vec2(.55,1.3)+vec2(uT*.2,0.)))*.35*r; float sm=k*(.45+.55*nn(p*5.+uT*.6))+st; c=mix(c,uSchaum*(.55+.9*uBl)+uKeg.w*.0,clamp(sm,0.,.85)*mix(.45,1.,r));
         float nb=1.-exp(-d*uNeb); c=mix(c,uNF+vec3(.5,.6,.8)*uBl*.35,nb); gl_FragColor=vec4(c,uDeck); }` });
-    this.m.userData = { art: 'stoff', kante: 0 }; this.o = new THREE.Mesh(g, this.m); this.o.frustumCulled = false; this.o.receiveShadow = false; this.o.renderOrder = 3; s.add(this.o); }
-  zeit(t, mitte, y, k) { this.U.uH.value = k; this.o.position.set(Math.round(mitte.x), y, Math.round(mitte.z)); }
+    this.m.userData = { art: 'glas', kante: 0 };
+    // Deckel nur fuer den Tuschedurchgang: gleiche Wellen in JS, sonst zeichnet die Tusche Beine nach, die unter Wasser sind
+    const dm = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide }); dm.userData = { art: 'stoff', kante: 0 }; const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); dg.setAttribute('normal', g.getAttribute('normal')); dg.setIndex(I.flatMap((_, i) => (i % 3 ? [] : [I[i], I[i + 2], I[i + 1], I[i], I[i + 1], I[i + 2]]))); this.deckel = new THREE.Mesh(dg, dm); this.deckel.frustumCulled = false; this.o = new THREE.Mesh(g, this.m); s.add(this.deckel); this.o.frustumCulled = false; this.o.receiveShadow = false; this.o.renderOrder = 3; s.add(this.o); }
+  zeit(t, mitte, y, k) { this.U.uH.value = k; this.o.position.set(Math.round(mitte.x), y, Math.round(mitte.z)); this.deckel.position.copy(this.o.position); const P = this.deckel.geometry.attributes.position, a = P.array, X = this.o.position.x, Z = this.o.position.z; for (let i = 0; i < a.length; i += 3) a[i + 1] = welle(a[i] + X, a[i + 2] + Z, t, k); P.needsUpdate = true; }
 }
 // Himmel: ziehende Sturmwolken, unten ein letzter heller Streifen
 export class Himmel {

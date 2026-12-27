@@ -67,15 +67,43 @@ def hausschuhe(f, farbe=ROT):
             for i in range(na): q, c, d, e = j*na+i, j*na+(i+1) % na, (j+1)*na+i, (j+1)*na+(i+1) % na; T += [(q, c, d), (c, e, d)]
         V, T = np.array(V), np.array(T); nn = normalen(V, T); T = T[:, ::-1] if ((V - V.mean(0))*nn).sum() < 0 else T
         f.dazu('hausschuh', Teil(V, T, np.array(C), np.array(W), kante=.9))
-def vollbart2(f, farben, dicht=520):
+def vollbart2(f, farben, dicht=520, grund=None):
+    """grund: dunkle geschlossene Flaeche unter den Haaren (breite, dicht liegende Striche), damit der Bart auch nachts ein Bart bleibt und keine Kratzer."""
+    def drin(x, y): return not ((abs(x) < .28 and 6.45 < y < 6.71) or (abs(x) < .32 and y > 6.84) or (abs(x) >= .32 and y > 6.60 + (abs(x) - .32)*1.35) or (abs(x) > .30 and y < 6.10 + (abs(x) - .30)*1.35))
     rng = np.random.default_rng(11)
+    if grund:
+        for y in np.arange(6.13, 6.92, .034):
+            for x in np.arange(-.56, .561, .05):
+                x2 = x + .025*(int(round(y*100)) % 2)
+                if drin(x2, y) and drin(x2, y - .03): f.st.strich([(x2, y + .01), (x2*1.01, y - .03), (x2*1.03, y - .07)], .085, grund, 5, 'voll', heben=.008)
     for i in range(dicht):
         x = rng.uniform(-.56, .56); y = rng.uniform(6.10, 6.92)
-        if abs(x) < .28 and 6.45 < y < 6.71: continue
-        if abs(x) < .32 and y > 6.84: continue
-        if abs(x) >= .32 and y > 6.60 + (abs(x) - .32)*1.35: continue
-        if abs(x) > .30 and y < 6.10 + (abs(x) - .30)*1.35: continue
+        if not drin(x, y): continue
         f.st.strich([(x, y), (x*1.01, y - .045), (x*1.04, y - .095)], .024, farben[i % len(farben)], 5, 'ende', heben=.014 + .008*(i % 3))
+def brille2(f, farbe):
+    """Runde Brille, die sitzt: Glaeser knapp vor dem Auge, Steg auf dem Nasenruecken, Buegel an der Schlaefe entlang hinter das Ohr."""
+    ks = f.kopf; V = []; T = []; n0 = f.V[f.V[:, 1] > f.g('Head')[1] - .5]
+    def rohr(P, r):
+        o = len(V); P = np.array(P); n = len(P); tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); u = np.array([.13, .2, 1.])
+        for i in range(n):
+            a = np.cross(tg[i], u); a /= np.linalg.norm(a); b = np.cross(tg[i], a)
+            for k in range(6): V.append(P[i] + r*(a*np.cos(k*np.pi/3) + b*np.sin(k*np.pi/3)))
+        for i in range(n-1):
+            for k in range(6): a, b = o+i*6+k, o+i*6+(k+1) % 6; T.extend([(a, b, a+6), (b, b+6, a+6)])
+    haut = f.V[gruppe('body')]; E = [f.V[gruppe(g)] for g in ('helper-l-eye', 'helper-r-eye')]; OH = [haut[np.unique(np.where((haut[:, 0]*s > 0) & (haut[:, 1] > E[0].mean(0)[1] - .45*ks) & (haut[:, 1] < E[0].mean(0)[1] + .35*ks))[0])] for s in (1, -1)]
+    def vorn(x, y, r=.05): q = haut[(abs(haut[:, 0] - x) < r*ks) & (abs(haut[:, 1] - y) < r*ks)]; return q[:, 2].max() if len(q) else -9
+    W = []
+    for e in E:
+        c = e.mean(0); R = np.ptp(e[:, 0])/2*1.62; sx = np.sign(c[0]); t = np.linspace(0, 2*np.pi, 33); zr = max(e[:, 2].max() + .035*ks, max(vorn(c[0] + R*np.cos(a), c[1] - .05 + R*np.sin(a)) for a in t[::2] if abs(np.cos(a)) < .45) - .015*ks)
+        kr = lambda a: .16*max(0., np.cos(a)*sx)**1.5*ks     # aussen folgt der Rand der Rundung des Gesichts
+        rohr([(c[0] + sx*.02 + R*np.cos(a)*1.05, c[1] - .05 + R*np.sin(a), zr - kr(a)) for a in t], .022*ks)
+        x0 = c[0] + sx*(.02 + R*1.05); s = 0 if sx > 0 else 1; seite = OH[s]; ohr = seite[np.argmax(abs(seite[:, 0]))]; zo = ohr[2]; yo = c[1] + .05*ks
+        P = [np.array([x0, c[1] + .03, zr - kr(0 if sx > 0 else np.pi)])]
+        for u in (.12, .3, .5, .7, .88, 1.0):
+            z = P[0][2]*(1 - u) + (zo - .02*ks)*u; q = haut[(abs(haut[:, 2] - z) < .09*ks) & (abs(haut[:, 1] - yo) < .07*ks) & (haut[:, 0]*sx > 0)]; xh = (abs(q[:, 0]).max() if len(q) else abs(x0)) if u < .6 else abs(P[-1][0]) + .012*ks; P.append(np.array([sx*(xh + .022*ks), yo + .03*np.sin(u*3)*ks, z]))
+        P.append(P[-1] + np.array([-sx*.02, -.10, -.10])*ks); P.append(P[-1] + np.array([-sx*.03, -.16, -.03])*ks); rohr(P, .019*ks); W.append((c[0] - sx*(R*1.03 - .02), c[1], zr))
+    y = W[0][1] + .02*ks; zn = vorn(0, y, .06) + .018*ks; rohr([(W[0][0], y - .02, W[0][2]), (W[0][0]*.45, y + .03*ks, max(zn, W[0][2]*.5 + zn*.5)), (0, y + .035*ks, max(zn, W[0][2])), (W[1][0]*.45, y + .03*ks, max(zn, W[1][2]*.5 + zn*.5)), (W[1][0], y - .02, W[1][2])], .022*ks)
+    return f.an('Head', (np.array(V), np.array(T), np.tile(hexc(farbe), (len(V), 1))), name='brille') and f
 def flechten(f, farbe, l=8):
     K = f.kf; S = K.skal
     for s in (1, -1):
@@ -141,9 +169,9 @@ def tang(f, n, seed=5):
 # ------------------------------------------------------------------ Figuren
 def du(strasse=False):
     f = Figur(dict(id='gast.du', name='Du', kopf=1.08, makro=dict(gender=1, age=.47, muscle=.46, weight=.52, height=.54)))
-    f.striche_gesicht().augen().mund(zahn='#f5efe0'); vollbart2(f, ['#a4532a', '#bb6a35', '#8f4522'])
-    f.haar(dict(pony=22, seite=-4, hinten=-30, farbe='#b4602c', wild=1.2, dicke=.15, breite=15, scheitel=24, reihen=3, stirn=38, bausch=.6), 5); brille(f, '#1d2126')
-    f.kleid('toigo_wool_pants', ['#34425c']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#3a7a54', glatt=4, falten=.03, mu=['karo', '#e6d9ae', 1.6]); kragenring(f, '#2a5a40', .30, .16, .50, .72)
+    f.striche_gesicht().augen().mund(zahn='#f5efe0'); vollbart2(f, ['#6c361b', '#784021', '#5c2c17', '#844826'], 760, grund='#602f19')
+    f.haar(dict(pony=22, seite=-4, hinten=-30, farbe='#b4602c', wild=1.2, dicke=.15, breite=15, scheitel=24, reihen=3, stirn=38, bausch=.6), 5); brille2(f, '#1d2126')
+    f.kleid('toigo_wool_pants', ['#3f5072']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#3a7a54', glatt=4, falten=.03, mu=['karo', '#e6d9ae', 1.6]); kragenring(f, '#2a5a40', .30, .16, .50, .72)
     knoepfe(f, '#efe6cc', 5, einreihig=True)
     if strasse: f.kleid('shoes03', ['#3a2a20'])
     else: hausschuhe(f)
