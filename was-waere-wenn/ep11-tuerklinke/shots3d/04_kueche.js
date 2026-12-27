@@ -44,7 +44,7 @@ module.exports = (S, T) => {
   S(1, 'e11_kueche_a', { fahrt: 'e11_kueche_a_teller' }, k => {
     k.weg([.1, 1, 'sanft']); k.hand(4); k.mood('m_warm'); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('raum', 0, .8, { was: 'r_wohnung' }); for (let t = .25; t < 2.7; t += .52) k.sfx('schritte_holz', t, .45, { dauer: .3 });
     H.du(k, 4, [[.5, 2.3, 3.2], [1.4, 2.3, 3.2], [2.2, 2.85, 3.5]], { blick: [[0, -110], [1.5, -110], [2.2, -150]], legs: [[0, 'stand'], [1.4, 'walk'], [2.2, 'stand']], ...tragenPaket, emo: 'neutral', look: [0, .3] });
-    const f = k.actor('mama', { welt: [[0, .5, 1.35, 'lin'], [2.8, 1.45, 2.0, 'lin']], blick: [[0, 34], [2.2, 40], [2.8, 60]], ruhig: true, legs: 'walk', arms: { L: [.6, .22, 'open', 0, 'front'], R: [.3, .86, 'relax'] }, hold: { L: { p: 'w04_teller' } }, emo: 'calm', look: [[0, 0, .7], [1.3, 0, .7], [1.6, 0, 0]], kopf: [[0, -8], [1.6, -8], [2.1, -26]] });
+    const f = k.actor('mama', { welt: [[0, .3, 1.35, 'lin'], [2.8, .75, 1.75, 'lin']], blick: [[0, 34], [2.2, 40], [2.8, 60]], ruhig: true, legs: 'walk', arms: { L: [.6, .22, 'open', 0, 'front'], R: [.3, .86, 'relax'] }, hold: { L: { p: 'w04_teller' } }, emo: 'calm', look: [[0, 0, .7], [1.3, 0, .7], [1.6, 0, 0]], kopf: [[0, -8], [1.6, -8], [2.1, -26]] });
     dampf(k, f.handL[0], f.handL[1] - 62 * f.ppm / 400, (f.ppm || 400) / 700);
   });
   // 1b  tief am Boden: Mamas Arm setzt den Teller ab, rueckt ihn einen Finger breit gerade, geht aus dem Bild · Hand am Tellerrand · - · neu: Licht unter der Tuer zittert, ein Schatten geht vorbei · Teller auf Holz, Stoff · Teppichflor, Dampf, Lichtspalt
