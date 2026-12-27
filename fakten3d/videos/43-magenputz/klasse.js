@@ -89,7 +89,7 @@ export const raum=W.ort((B,o,b)=>{const zm=(ZH+ZV)/2,l=[-3.0,-.55,1.9,4.05].map(
 
 // ================= Figuren
 export const MAEDCHEN={gesicht:'Soraya',alter:18,groesse:1.68,haar:'schulter',outfit:'pullover',farben:{oben:'#e9b43a',hose:'#3d5570'}};
-export const LEHRERIN={gesicht:'Birgit',haar:'dutt',haarfarbe:'#8d8883',brille:'halbrand',teile:[{schnitt:'strumpfhose',farbe:'#8f7466'},{schnitt:'ballerinas',farbe:'#4a2a3c',gewebe:'glatt',relief:.3,rau:.5},{schnitt:'rolli',farbe:'#efe6d8',rein:'rock'},{schnitt:'rock',farbe:'#5a2f4a'},{schnitt:'sakko',farbe:'#5a2f4a'}]};
+export const LEHRERIN={gesicht:'Birgit',haar:'dutt',haarfarbe:'#8d8883',brille:'halbrand',teile:[{schnitt:'strumpfhose',farbe:'#8f7466'},{schnitt:'stiefel',farbe:'#43263a'},{schnitt:'rolli',farbe:'#efe6d8',rein:'rock'},{schnitt:'rock',farbe:'#5a2f4a'},{schnitt:'sakko',farbe:'#5a2f4a'}]};
 // Sitzplätze: x,z, Haltung, Tempo. Alle anders, keiner im Gleichtakt
 export const PLAETZE=[
  {o:{gesicht:'Omar',alter:18,outfit:'hoodie',farben:{oben:'#4f7f6a',hose:'#2e3440'}},x:-.62,z:-1.62,art:'schreib',tasche:'#b8583c',platte:'#c79a64'},
@@ -111,16 +111,16 @@ export function auflegen(m,n,P,{f=[-.55,-.06,.8],fi=.14,ab=.026,e=[.9,-.25,-.35]
 export function mitschueler(b,i,{stuhl=true}={}){const p=PLAETZE[i],m=new Mensch(p.o);m.position.set(p.x,0,p.z);b.add(m);const c=['#2f6fb0','#d94b3a','#3d8a55','#2a2c30','#e8b53a','#7a4f9a','#c4573d'][i],st=stift(b,m,'r',c),ph=i*1.73,tp=.8+.09*i;
   bank(b,{pos:[p.x,0,p.z+.52],platte:p.platte,tasche:p.tasche,saat:i+3});const sh=schulstuhl(b,{pos:[p.x,0,p.z],saat:i+9,holz:['#c4915a','#b98450','#cda06a'][i%3]});bogen(b,{pos:[p.x-.02,TH,p.z+.50],rot:-.12+.08*(i%4),nr:i+2});
   const by=new T.Vector3();
-  return{m,sh,p,setze(T0,{heb=0,blick=null,mimik=null,mst=.9,weg=[0,0],lehn=0,extra}={}){const t=T0*tp+ph;m.position.set(p.x+weg[0],0,p.z+weg[1]);sh.position.set(p.x+weg[0],0,p.z+weg[1]);const h=clamp(heb,-.2,1.1),wa=sin(t*.61)*.03;
+  return{m,sh,p,setze(T0,{heb=0,blick=null,mimik=null,mst=.9,weg=[0,0],lehn=0,arm=null,extra}={}){const t=T0*tp+ph;m.position.set(p.x+weg[0],0,p.z+weg[1]);sh.position.set(p.x+weg[0],0,p.z+weg[1]);const h=clamp(heb,-.2,1.1),wa=sin(t*.61)*.03;
     m.sitzen(t,.47,{beugen:lerp(.46+.03*(i%3),.04,h),neigen:.05*sin(ph)+wa*.6+lehn,drehen:.05*cos(ph*2)+wa,kopf:[lerp(.42+.05*sin(t*.8),.0,h),lerp(.10*sin(ph*1.3)+.05*sin(t*.45),0,h),lerp(.10*sin(ph*2.1),0,h)]});
     // Schreibort läuft zeilenweise, Stift hebt zwischen den Wörtern ab
     const tt=t*1.15,u=(tt%2.4)/2.4,zl=Math.floor(tt/2.4)%4,ruh=stufe(.25,.7,h),hub=(sin(tt*7.1)>.55?.004:0)*(1-ruh);
     const PX=V(p.x,TH+.0034,p.z+.50+.03-.012*zl);PX.x=p.x+.055-.13*u;if(ruh>0)PX.lerp(V(p.x-.02,TH+.0034,p.z+.47),ruh);PX.y+=.0016+hub+.0012*sin(tt*23)*(1-ruh)*.3;
-    const px2=PX.clone();px2.x+=.004*sin(tt*24)*(1-ruh);px2.z+=.004*sin(tt*19+1)*(1-ruh);const ab=stufe(.03,.16,Math.hypot(weg[0],weg[1]));if(ab>0)px2.lerp(m._p(-.06,.90,.33),ab);schreibe(m,st,px2);
+    const px2=PX.clone();px2.x+=.004*sin(tt*24)*(1-ruh);px2.z+=.004*sin(tt*19+1)*(1-ruh);const ab=arm??stufe(.03,.16,Math.hypot(weg[0],weg[1]));if(ab>0)px2.lerp(m._p(-.06,.90+.005*sin(T0*5),.33),ab);schreibe(m,st,px2);
     if(p.art==='kinn'&&h<.5){const k=m.k.kopf.localToWorld(V(.045,-.045,.075));m.hand('l',m._p(.115,.985,.33),{finger:m._r_(-.25,.95,-.2),flaeche:m._r_(-.35,.1,-1),ellbogen:m._r_(.5,-1,.25)}).finger('l',.55,{dau:.2})}
     else if(p.art==='kratz'&&h<.5)auflegen(m,'l',V(p.x+.17,TH,p.z+.44),{f:[-.8,-.06,.6]});
     else if(p.art==='arm')auflegen(m,'l',V(p.x+.08,TH,p.z+.40),{f:[-.98,-.05,.25]});
-    else if(ab>0){const L=(a,c)=>a.map((x,j)=>lerp(x,c[j],ab)),wr=V(p.x+.135,TH+.026,p.z+.47).add(m._r_(.62,.06,-.75).normalize().multiplyScalar(.085)).lerp(m._p(.20,1.02,.33),ab);wr.y+=.05*sin(PI*ab);m.hand('l',wr,{finger:m._r_(...L([-.62,-.06,.75],[-.15,1,.15])),flaeche:m._r_(...L([0,-1,-.08],[-.35,0,1])),ellbogen:m._r_(...L([.9,-.25,-.35],[.7,-1,-.2]))});m.finger('l',.14,{dau:.1,spreiz:.3*ab})}
+    else if(ab>0){const L=(a,c)=>a.map((x,j)=>lerp(x,c[j],ab)),wr=V(p.x+.135,TH+.026,p.z+.47).add(m._r_(.62,.06,-.75).normalize().multiplyScalar(.085)).lerp(m._p(.20+.006*sin(T0*8.3),1.02+.007*sin(T0*6.1+1),.33),ab);wr.y+=.05*sin(PI*Math.min(1,ab));m.hand('l',wr,{finger:m._r_(...L([-.62,-.06,.75],[-.15,1,.15])),flaeche:m._r_(...L([0,-1,-.08],[-.35,0,1])),ellbogen:m._r_(...L([.9,-.25,-.35],[.7,-1,-.2]))});m.finger('l',.14+.05*ab*sin(T0*7),{dau:.1,spreiz:(.3+.12*sin(T0*4.7))*ab})}
     else auflegen(m,'l',V(p.x+.135,TH,p.z+.47),{f:[-.62,-.06,.75]});
     if(blick)m.schauFolge(h,[[-9,[PX.x,TH,PX.z],.35],[.08,blick,.85,.62]]);else m.schau([PX.x,TH,PX.z],.35);
     if(mimik&&h>=.5)m.mimik(mimik,mst,{t:T0+ph});else if(mimik&&h>.06)m.mimikFolge(h,[[-9,'konzentriert',.75],[.06,mimik,mst,.42]]);else m.mimik('konzentriert',.75,{t:T0+ph});if(extra)extra(m,t);return this}}}
