@@ -658,3 +658,12 @@ Nichts geändert, weil es zum Bauplan v2 passt: Satzbereiche und Szenenbereiche 
 ## Stand 27.12.2026: Fassung mit echter Physik
 In allen 8 geplanten Beiträgen ist die Videodatei getauscht, Termine und Texte sind gleich geblieben.
 Teil 1 = `ace_teil1_v8.mp4`, Teil 2 = `ace_teil2_v6.mp4`, Teil 3 = `ace_teil3_v6.mp4`, langes Video = `ace_lang_v5.mp4`.
+
+## Kürzere Fassung (28.12.2026, Auftrag über die Zentrale: „bis zum Ende gucken“)
+
+Dateien `ausgabe/aceleben01/fertig/ace_teil1..3_kurz1.mp4` und `ace_lang_kurz1.mp4`, gebaut mit `anime-saboleben01/werkzeug/kuerzen.py`. Alte Fassungen bleiben liegen.
+- Teil 1 (2:27 → 2:16): startet mit dem Gesicht und der Frage; raus: Satz 1, 8, 42 und „Merk dir das“ in Satz 12.
+- Teil 2 (2:22 → 2:13): startet mit der Feuerfrucht; raus: Satz 45, 49, 50.
+- Teil 3 (2:22 → 2:03): raus: Satz 91, 92, 95; endet mit „Sabo, er lebt“ (Satz 132 und 133 raus).
+- Ganzer Film (7:11 → 6:37): dieselben Schnitte, nur Satz 45 bleibt. Kapitel neu: 0:00, 0:30, 1:24, 2:16, 2:58, 3:52, 4:33, 5:02, 5:51.
+- Termine gleich. Neue Nummern: Teil 1 YT 489011156, IG+TT 489012608 · Teil 2 489011242, 489012620 · Teil 3 489011316, 489012638 · Lang YT 489011459, TT 489012660

@@ -236,3 +236,16 @@ Alles muss wahr sein, und der Anfang verspricht nur, was der Film zeigt.
 ## 18. Echt und natürlich (27.12.2026, über die Videozentrale)
 
 Nur für neue Videos: Menschen, Welt und Bewegungen sehen echt und natürlich aus, nichts wirkt künstlich. Die KI-Angabe beim Hochladen (YouTube, Instagram, TikTok) bleibt trotzdem immer an.
+
+## 19. Bis zum Ende gucken (27.12.2026, über die Zentrale)
+
+Gilt für alle Videos, die noch nicht online sind, kurz und lang:
+
+- **Sekunde 0 bis 3:** Figur mit Gesicht mitten in der stärksten Handlung. Kein Text auf leerem Bild, kein Rückblick am Anfang.
+- **Bis Sekunde 10** ist klar, wer gegen wen und warum. Die Frage bleibt bis kurz vor Schluss offen.
+- **Vorgeschichte nur in kleinen Stücken**, nie länger als 10 bis 15 Sekunden am Stück.
+- Jede Szene macht es schlimmer. Sätze, die nur wiederholen („Merk dir auch das“) oder nur nett sind, fliegen raus. Lieber kürzer und dicht.
+- **Ende direkt nach dem stärksten Moment.** Keine Moral, kein Nachklang am Grab, keine Schlusskarte.
+- Jeder Teil beginnt mit seinem eigenen starken Bild und zeigt am Anfang und Ende kein Stück der Nachbarszene.
+- Nachträglich kürzen ohne neues Rendern: `anime-saboleben01/werkzeug/kuerzen.py` (Schnitt in der Sprechpause, Musik läuft weich weiter). Danach Kapitelzeiten und Titelbild-Zeit anpassen.
+- Kein Tausch in den letzten 2 Stunden vor dem Termin.

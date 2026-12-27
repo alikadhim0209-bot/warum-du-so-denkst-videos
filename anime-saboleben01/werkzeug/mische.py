@@ -68,6 +68,10 @@ for c in gr[1:3]:
 q=int(.25*R); g[-q:]*=np.linspace(1,0,q)
 bett=(raum*db(-3*duck)[:,None]+mus*db(5-5*duck)[:,None]+er*db(-1.5*duck)[:,None])*g[:,None]
 mix=st+bett
+if '--spuren' in sys.argv:            # Einzelspuren für kuerzen.py: Sprache + Geräusche, Musik (nicht versendet)
+    ziel=pathlib.Path(sys.argv[sys.argv.index('--spuren')+1]); ziel.mkdir(parents=True,exist_ok=True)
+    ge=(st+(raum*db(-3*duck)[:,None]+er*db(-1.5*duck)[:,None])*g[:,None]); mu=mus*db(5-5*duck)[:,None]*g[:,None]
+    np.save(ziel/'sprache.npy',ge.astype('<f4')); np.save(ziel/'musik.npy',mu.astype('<f4')); sys.exit()
 def lufs(p):
     o=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(p),'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr; z=o[o.rfind('Summary'):]
     return float(re.search(r'I:\s+(-?[\d.]+)',z)[1]),float(re.search(r'Peak:\s+(-?[\d.]+)',z)[1])
