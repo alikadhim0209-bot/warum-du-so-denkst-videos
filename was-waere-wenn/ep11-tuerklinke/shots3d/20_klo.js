@@ -47,25 +47,25 @@ module.exports = (S, T) => {
   // 7  Dienstag: Tuer auf, Wueste. Sand weht ihm auf die Hausschuhe. Er sieht hinunter, dann hinaus, die Knie gehen enger zusammen · tuer_auf, Sand, Wind
   S(5, L_, { ...R_('tuer'), lead: .14 }, k => {
     k.weg([.1, .5, 'lin']); k.sfx('raum', 0, .4, { was: 'r_wueste' }); k.sfx('schlurfen', 0, .5); auf(k, 'e11_wueste_t_links', { mit: 'sand' });
-    A(k, 'nilsa', [-1.24, -.5], { sp: { haende: 0 }, zu: [.1, .1], kopf: 30, legs: 'stand', arms: [[0, { L: [.2, .9, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }], [.75, 'down']], emo: [[0, 'd_strain'], [.8, 'surprised'], [1.35, 'deadpan']], crouch: [[0, .1], [1.1, .1], [1.4, .16]], lean: [[0, 6], [.7, -4], [1.2, 0]], look: [[0, 0, .3], [.8, 0, 0], [1.2, 0, .9]] });
+    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 0 }, zu: [.1, .1], kopf: 30, legs: 'stand', arms: [[0, { L: [.2, .9, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }], [.75, 'down']], emo: [[0, 'd_strain'], [.8, 'surprised'], [1.35, 'deadpan']], crouch: [[0, .1], [1.1, .1], [1.4, .16]], lean: [[0, 6], [.7, -4], [1.2, 0]], look: [[0, 0, .3], [.8, 0, 0], [1.2, 0, .9]] });
     H.staub(k, [-1.6, .2], [-.6, .8], [.1, 1.6], 40, { farbe: '#ffe0a0', wind: -.7 });
   });
   // 8  Mittwoch: dieselbe Tuer, dieselbe Haltung, jetzt mit Klopapier unterm Arm: Baumarkt. Er zaehlt die Bohrmaschinen, sieht auf die Rolle
   S([5, 'Mittwoch'], L_, R_('tuer'), k => {
     const w = k.w('Mit') - .1; k.weg([.45, .85, 'lin']); k.sfx('raum', 0, .4, { was: 'r_baumarkt' }); auf(k, 'e11_baumarkt_a_gegen', { t0: .12 });
-    A(k, 'nilsa', [-1.24, -.5], { sp: { haende: 1 }, zu: [.1, .1], arms: [[0, { L: [.2, .5, 'grip', 0, 'front'], R: [.5, .3, 'grip', 0, 'front'] }], [.7, { L: [.2, .5, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }], [w, { L: [.36, .08, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }]], hold: { L: 'klopapier' }, kopf: [[.7, 24], [1.0, 52], [1.4, 52], [1.75, 10], [w - .05, 10], [w + .25, 40]], emo: [[0, 'd_strain'], [.6, 'surprised'], [1.3, 'deadpan'], [w, 'annoyed']], look: [[w - .05, 0, 0], [w + .1, .3, .3]], crouch: [[0, .1], [1, .1], [w, .02]], lean: [[0, 6], [.6, -4], [1.1, 1]] });
+    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 1 }, zu: [.1, .1], arms: [[0, { L: [.2, .5, 'grip', 0, 'front'], R: [.5, .3, 'grip', 0, 'front'] }], [.7, { L: [.2, .5, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }], [w, { L: [.36, .08, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }]], hold: { L: 'klopapier' }, kopf: [[.7, 24], [1.0, 52], [1.4, 52], [1.75, 10], [w - .05, 10], [w + .25, 40]], emo: [[0, 'd_strain'], [.6, 'surprised'], [1.3, 'deadpan'], [w, 'annoyed']], look: [[w - .05, 0, 0], [w + .1, .3, .3]], crouch: [[0, .1], [1, .1], [w, .02]], lean: [[0, 6], [.6, -4], [1.1, 1]] });
   });
   // 9  Bis zum Knie im Meer: Nils neben der gruenen Tuer, die er gerade aufgestellt hat, Hosenbeine nass, ein Hausschuh schwimmt davon. Er sieht ihm nach
   S([5, 'Dann'], 'e11_strand_t', { fahrt: 'e11_strand_t_gruen', ...H.rueck }, k => {
-    k.weg([.15, .7, 'lin']); k.hand(4); k.sfx('raum', 0, .5, { was: 'r_meer' }); k.sfx('waten', .1, .6); k.sfx('welle', .9, .5);
+    k.weg([.05, .4, 'lin']); k.hand(4); k.sfx('raum', 0, .5, { was: 'r_meer' }); k.sfx('waten', .1, .6); k.sfx('welle', .9, .5);
     k.tuer({ welt: [1.2, -14, -.8], blick: 90, wasser: .45, farbe: 'gruen', nass: 1, klinke: 1 });
-    Q.imWasser(k, -.35, [-.2, -13.1], () => A(k, 'nilsa', [-.2, -13.1, -.84], { sp: { haende: 2 }, blick: [[0, 100], [.7, 130], [1.5, 165]], arms: [[0, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }], [1.1, 'down']], emo: [[0, 'surprised'], [.9, 'tired'], [1.5, 'deadpan']], look: [[0, 0, .9], [.8, 0, .6]], schatten: 0 }));
+    Q.imWasser(k, -.35, [-.2, -13.1], () => A(k, 'nilsa', [-.2, -13.1, -.84], { talk: false, sp: { haende: 2 }, blick: [[0, 100], [.7, 78], [1.5, 48]], arms: [[0, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }], [1.1, 'down']], emo: [[0, 'surprised'], [.9, 'tired'], [1.5, 'deadpan']], look: [[0, 0, .9], [.8, 0, .6]], schatten: 0 }));
     const x = .62 + .24 * k.t, y = -13.0 - .1 * k.t; k.prop('d_schlappen', { welt: [x, y, -.35 + Math.sin(k.wt * 2.6) * .012], rot: Math.sin(k.wt * 2.1) * 7, schatten: 0, s: 1.15 }); k.fx('spritzwasser', { welt: [-.2, -13.1, -.35], L: [.12], s: .8 });
   });
   // 10  Zurueck am Zimmer: Tuer zu, die Klinke an der Wand klappert. Nils' Schultern fallen, er sieht zur Decke, dreht sich zum Holz um · klinke_ruettelt, dumpfe Stoesse
   S(6, L_, { ...R_('spalt'), lead: .1 }, k => {
-    const w = k.w('wackelt') - .15; k.weg([0, .7, 'lin']); k.hand(3.5); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); Q.zimmertuer(k, { lauf: T.ruetteln(w, 1.7) });
-    A(k, 'nilsa', [-.72, .5], { sp: { haende: 3 }, blick: [[0, -30], [w + .9, -30], [w + 1.5, 150]], kopf: [[0, 0], [w + .1, 0], [w + .5, 0]], arms: [[0, 'down'], [w + .55, 'down'], [w + .95, { L: [.3, .5, 'open', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] }]], emo: [[0, 'neutral'], [w + .1, 'annoyed'], [w + .6, 'tired']], look: [[0, 0, .2], [w, 0, .8], [w + .55, 0, -.9]], pitch: [[w + .4, 0], [w + .7, -.4], [w + 1, 0]], squash: [[w + .5, 0], [w + .8, .05], [w + 1.1, 0]], lean: [[0, 0], [w + .8, -3]] });
+    const w = k.w('wackelt') - .15; k.weg([0, .3, 'lin']); k.hand(3.5); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); Q.zimmertuer(k, { lauf: T.ruetteln(w, 1.7) });
+    A(k, 'nilsa', [-1.06, -.54], { talk: false, sp: { haende: 3 }, blick: [[0, 118], [w + .9, 118], [w + 1.5, 165]], kopf: [[0, 0], [w, 0], [w + .3, -24]], arms: [[0, 'down'], [w + .55, 'down'], [w + .95, { L: [.3, .5, 'open', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] }]], emo: [[0, 'neutral'], [w + .1, 'annoyed'], [w + .6, 'tired']], look: [[0, 0, .2], [w, 0, .8], [w + .55, 0, -.9]], pitch: [[w + .4, 0], [w + .7, -.4], [w + 1, 0]], squash: [[w + .5, 0], [w + .8, .05], [w + 1.1, 0]], lean: [[0, 0], [w + .8, -3]] });
   });
   // 11  Wieder jetzt: Nils macht DU nach, ruettelt mit beiden Faeusten in der Luft, voellig ernst
   S([6, 'und', 2], L_, F_('d_nils'), k => {
@@ -94,8 +94,8 @@ module.exports = (S, T) => {
   // 16  Rueckblende: die rote Tuer steht fertig mitten im Zimmer. Nils wischt mit dem Aermel den letzten Staub ab, tritt zurueck, stolz. Dann klappert hinten die Klinke
   S(11, L_, { ...R_('tot'), lead: .1 }, k => {
     const g = k.w('Gesellenstück'); k.weg([.1, .4, 'lin']); k.hand(3.5); k.sfx('stoff', .3, .6); k.sfx('stoff', .7, .5); k.sfx('klinke_ruettelt', g + .2, .6, { dist: 3 });
-    k.tuer({ welt: [-2.95, .12, 0], blick: 62, farbe: 'rot', nass: .5, klinke: 1 });
-    A(k, 'nilsa', [-2.18, .42], { sp: { haende: 1 }, zu: [[0, -2.95, .2], [g + .25, -2.95, .2], [g + .65, -.4, .8]], arms: [[0, { L: [.12, .9, 'relax'], R: [.6, .1, 'palm', 0, 'front'] }], [.35, { L: [.12, .9, 'relax'], R: [.66, .28, 'palm', 0, 'front'] }], [.75, { L: [.12, .9, 'relax'], R: [.6, 0, 'palm', 0, 'front'] }], [1.1, 'hips']], emo: [[0, 'neutral'], [1, 'proud'], [g + .4, 'worried']], lean: [[0, 5], [1.1, -3]] });
+    k.tuer({ welt: [-2.42, -.02, 0], blick: 58, farbe: 'rot', nass: .5, klinke: 1 });
+    A(k, 'nilsa', [-3.05, .62], { talk: false, sp: { haende: 1 }, zu: [[0, [-2.4, .1]], [g + .25, [-2.4, .1]], [g + .65, [-.4, 1.4]]], arms: [[0, { R: [.12, .9, 'relax'], L: [.6, .1, 'palm', 0, 'front'] }], [.35, { R: [.12, .9, 'relax'], L: [.66, .28, 'palm', 0, 'front'] }], [.75, { R: [.12, .9, 'relax'], L: [.6, 0, 'palm', 0, 'front'] }], [1.1, 'hips']], emo: [[0, 'neutral'], [1, 'proud'], [g + .4, 'worried']], lean: [[0, 5], [1.1, -3]] });
   });
   // 17  Nils, trocken: fuer die Pruefung. Ein Finger hebt sich
   S([11, 'Für'], L_, F_('d_nils'), k => {
@@ -115,12 +115,12 @@ module.exports = (S, T) => {
   });
   // 21  Rueckblende: drei Pruefer mit dicken Muetzen stehen aufgereiht in Nils' Zimmer und sehen sich hoeflich um, Nils hebt die Hand: bin gleich fertig · Schnee an den Schultern, Klemmbretter
   S(15, L_, { ...R_('tot'), lead: .08 }, k => {
-    k.weg([.2, .6, 'lin']); k.hand(3.5); k.sfx('raeuspern', .75, .5); const w = [-3.05, -2.45, -1.85];
-    ['pruef1', 'pruef2', 'pruef3'].forEach((n, i) => A(k, n, [w[i], .02 + (i % 2) * .08], { blick: 88 - i * 8, kopf: [[.2 + i * .15, 0], [.6 + i * .15, i % 2 ? 40 : -38], [1.3, i % 2 ? 30 : -20]], arms: { R: [-.05, .35, 'platte', 0, 'front'], L: [.1, .9, 'relax'] }, hold: { R: 'klemmbrett' }, emo: ['neutral', 'curious', 'deadpan'][i], look: [[0, 0, 0], [.5, i % 2 ? .6 : -.6, -.3]] }));
+    k.weg([.2, .6, 'lin']); k.hand(3.5); k.sfx('raeuspern', .75, .5); const w = [-3.3, -2.52, -1.78];
+    ['pruef1', 'pruef2', 'pruef3'].forEach((n, i) => A(k, n, [w[i], [.55, .5, .3][i]], { blick: 62 - i * 6, kopf: [[.2 + i * .15, 0], [.6 + i * .15, i % 2 ? 40 : -38], [1.3, i % 2 ? 30 : -20]], arms: { R: [.02, .62, 'platte', 0, 'front'], L: [.1, .9, 'relax'] }, hold: { R: 'klemmbrett' }, emo: ['neutral', 'curious', 'deadpan'][i], look: [[0, 0, 0], [.5, i % 2 ? .6 : -.6, -.3]] }));
     H.staub(k, [-3.4, -1.4], [-.2, .6], [.3, 1.9], 26, { farbe: '#ffffff', r: .008 });
   });
   // 22  DU: alles haengt an diesem Wort
-  S(16, L_, { ...F_('d_du'), lead: .1 }, k => { k.weg([.8, 1, 'lin']); k.hand(2.5); Q.zimmertuer(k); du2(k, { emo: 'd_scared', noblink: true, lean: [[0, 0], [.5, 5]], look: [0, -.35] }); luft(k, 40); });
+  S(16, L_, { ...F_('d_du'), lead: .1 }, k => { k.weg([.8, 1, 'lin']); k.hand(2.5); Q.zimmertuer(k); du2(k, { emo: 'worried', noblink: true, lean: [[0, 0], [.5, 5]], look: [0, -.35] }); luft(k, 40); });
   // 23  Rueckblende: der Stempel kommt herunter. Pock.
   S(17, L_, { ...R_('tot'), lead: .1 }, k => { k.weg([.6, .75, 'lin']); k.hand(3); const t0 = k.w('Bestanden') + .06; k.sfx('klopfen', t0, .8, { halbton: -4, dauer: .3 }); k.shake(t0, .2, 9); k.cam([960, 540, 1.15]); k.prop('d_protokoll', { at: [960, 590, 400], t0, s: 1.45, rot: -3, schatten: 0, shadow: 0 }); });
   // 24  Nils: stolz, dann die Einschraenkung mit wackelnder Hand. 0,7 s stehen

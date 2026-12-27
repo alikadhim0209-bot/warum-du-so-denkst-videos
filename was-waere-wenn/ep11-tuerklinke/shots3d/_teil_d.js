@@ -2,7 +2,7 @@
 module.exports = (T, H) => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, { mix, gl, A } = H, Q = {}, D = Math.PI / 180;
   // Hut einem Sitzenden aufsetzen: wie hut_aufsetzen, die Arme duerfen sich weiter strecken
-  const R2 = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js'); R2.V4.d_hut = { ...R2.V4.hut_aufsetzen, streck: 2.3 }; R1.ARMS.d_hut = R1.ARMS.hut_aufsetzen;
+  const R2 = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js'); R2.V4.d_hut = { ...R2.V4.hut_aufsetzen, streck: 2.3 }; R1.ARMS.d_hut = R1.ARMS.hut_aufsetzen; R2.V4.d_klopf = { ...R2.V4.klopfen_an, streck: 1.75 }; R1.ARMS.d_klopf = R1.ARMS.klopfen_an;
   // Gesichter ohne aufgemalten Schweisstropfen
   for (const n of ['strain', 'scared']) R1.EMO['d_' + n] = { ...R1.EMO[n], sweat: 0 };
   // Nils' Zimmer: Standorte, auf derselben Achse (DU links, Nils rechts im Bild)
@@ -34,7 +34,7 @@ module.exports = (T, H) => {
   // Der Strahl des Leuchtfeuers dreht sich (eine Umdrehung in 9 s), sichtbar im Dunst. Nur in Totalen
   Q.feuer = (k, o = {}) => { const L = [0, 2.4, 14.1], w = (k.shot.t0 + k.wt) / 9 * 2 * Math.PI, a = k.p3(...L); k.draw(c => { for (const d of [0, Math.PI]) { const W = w + d, e = k.p3(Math.cos(W) * 26, 2.4 + Math.sin(W) * 26, 14.4), n = Math.hypot(e.x - a.x, e.y - a.y) || 1; if (e.z < 1) continue; const nx = -(e.y - a.y) / n, ny = (e.x - a.x) / n, b = 1.7 * Math.min(e.ppm, 80), g = c.createLinearGradient(a.x, a.y, e.x, e.y); g.addColorStop(0, 'rgba(255,240,190,.62)'); g.addColorStop(.4, 'rgba(255,236,190,.22)'); g.addColorStop(1, 'rgba(255,236,190,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(a.x - nx * 6, a.y - ny * 6); c.lineTo(e.x - nx * b, e.y - ny * b); c.lineTo(e.x + nx * b, e.y + ny * b); c.lineTo(a.x + nx * 6, a.y + ny * 6); c.fill(); } const g = c.createRadialGradient(a.x, a.y, 0, a.x, a.y, 90); g.addColorStop(0, 'rgba(255,246,210,.95)'); g.addColorStop(1, 'rgba(255,240,190,0)'); c.fillStyle = g; c.beginPath(); c.arc(a.x, a.y, 90, 0, 7); c.fill(); }); };
   // Turmtuer: Eisen, steckt in der Wand, verbraucht (Ring), DUs Klinke steckt
-  Q.turmtuer = (k, o = {}) => k.tuer({ welt: [0, .1, 0], blick: -90, freistehend: false, farbe: 'leuchtturm', oeffnet: 'innen', klinke: 1, klinke2: 1, ring: 1, nass: .4, seed: 7, ...o });
+  Q.turmtuer = (k, o = {}) => k.tuer({ welt: [0, .1, 0], blick: -90, freistehend: false, farbe: 'leuchtturm', klinke: 1, klinke2: 1, ring: 1, nass: .4, seed: 7, ...o });
   // Holzfigur 'BODEN' im Sturm: dunkler Ton
   Q.STURM = { tint: '#c9d2ea' };
   // Wasser laeuft ueber die Plattform herein und wieder hinaus (Kap. 18): glatte Zunge mit Schaumrand, y von -3.2 bis -.9

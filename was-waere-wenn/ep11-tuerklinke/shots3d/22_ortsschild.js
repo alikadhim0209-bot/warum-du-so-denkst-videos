@@ -62,7 +62,7 @@ module.exports = (S, T) => {
   // 15  Knoechel am Blech, drei Schlaege wie in 19. Danach nichts: 1,4 s Wind, die Halme, DU haelt die Hand oben
   S(5, W, F('klopf'), k => {
     const e = k.le(5), K = [e + .02, e + .34, e + .66]; k.weg([.45, .85, 'lin']); k.hand(2); k.mood('keine'); K.forEach(t => k.sfx('klopfen_schild', t, .95, { dauer: .8 })); const z = k.p3(-.04, 2.4, 1.36);
-    H.du(k, 22, [-.5, 2.3], { blick: 12, arms: [[0, 'down'], [k.w('klopfst') - .1, 'klopfen_anL']], greif: { L: { px: [z.x, z.y], k: [[k.w('klopfst') - .1, 0], [k.w('klopfst') + .5, 1]] } }, klopfen: { L: K }, abstand: 2, emo: [[0, 'sad'], [k.w('klopfst'), 'determined'], [e + 1, 'worried']], look: [[0, 0, .5], [k.w('klopfst'), .3, 0], [e + .9, .6, -.1]] }); luft(k);
+    H.du(k, 22, [-.5, 2.3], { blick: 12, arms: [[0, 'down'], [k.w('klopfst') - .1, 'd_klopfL']], greif: { L: { px: [z.x, z.y], k: [[k.w('klopfst') - .1, 0], [k.w('klopfst') + .5, 1]] } }, klopfen: { L: K }, abstand: 2, emo: [[0, 'sad'], [k.w('klopfst'), 'determined'], [e + 1, 'worried']], look: [[0, 0, .5], [k.w('klopfst'), .3, 0], [e + .9, .6, -.1]] }); luft(k);
   });
   // 16  Tele: noch ein halber Schritt, dann steht er. Der Hut ruehrt sich nicht. Er dreht sich nicht um
   S(6, W, F('fern'), k => { k.weg([.55, .95, 'lin']); k.hand(1.8); nils(k, [[0, 38.0, .6, ho(38.0)], [.45, 38.3, .6, ho(38.3), 'out']], { blick: 0, legs: [[0, 'walk'], [.45, 'stand']], arms: [[0, 'walk'], [.45, 'down']], squash: [[1.4, 0], [1.9, -.02], [2.6, 0]] }); luft(k, [12, 44], 40); });
@@ -83,7 +83,7 @@ module.exports = (S, T) => {
   });
   // 20  Alle zusammen im Bogen, Mama erklaert die Regel, DU steht einen halben Schritt vor allen
   S([8, 'Und', 2], W, F('kreis', { off: -.05 }), k => {
-    k.weg([.25, .55, 'lin']); k.hand(3.5); leute.becker(k, { emo: 'touched' }); leute.brandt(k, { emo: 'touched' }); leute.mama(k, { zu: [[0, 3, .7], [.6, -1.0, 1.55]], arms: [[0, 'lap'], [1.6, { L: [.12, .9, 'relax'], R: [.42, .5, 'palm', 0, 'front'] }]], emo: 'worried' }); leute.du(k, { arms: { L: [.2, .78, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }, hold: { L: 'klinke' }, look: [[0, 0, 0], [1.6, 0, .7]] }); luft(k);
+    k.weg([.25, .55, 'lin']); k.hand(3.5); leute.becker(k, { emo: 'touched' }); leute.brandt(k, { emo: 'touched' }); leute.mama(k, { zu: [[0, [3, .7]], [.6, [-1.0, 1.55]]], arms: [[0, 'lap'], [1.6, { L: [.12, .9, 'relax'], R: [.42, .5, 'palm', 0, 'front'] }]], emo: 'worried' }); leute.du(k, { arms: { L: [.2, .78, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }, hold: { L: 'klinke' }, look: [[0, 0, 0], [1.6, 0, .7]] }); luft(k);
   });
   // 21  "Er nicht." Blick auf die Klinke, dann hoch, ein Mundwinkel. 0,9 s · m_verspielt kurz
   S(9, W, F('d_du', { lead: .3 }), k => {
