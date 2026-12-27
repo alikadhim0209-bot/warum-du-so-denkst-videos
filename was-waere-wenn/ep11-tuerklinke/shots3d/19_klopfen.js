@@ -15,7 +15,7 @@ module.exports = (S, T) => {
   S(1, M, F('d_faust'), k => {
     const e = k.le(1), K = [e + 1.0, e + 1.34, e + 1.68]; k.weg([[0, .1], [e, .55, 'io'], [k.d, .8, 'lin']]); k.hand(1.8, .8); k.mood('keine'); k.sfx('raum', 0, .22, { was: 'r_sturm', dumpf: .5 }); k.sfx('hall', 0, 1, { was: 'aussen' }); K.forEach((t, i) => k.sfx('klopfen_turm', t, .9 - i * .08, { von: 0, dauer: .5 }));
     Q.turmtuer(k); const z = k.p3(-.1, .075, .98); Q.regen(k, .35, { dach: 1 });
-    du(k, { welt: [-.16, -.6], blick: 74, kopf: -22, weich: 1.5, arms: [[0, RUHE], [.15, 'd_klopfL']], greif: { L: { px: [z.x, z.y], k: [[.15, 0], [.85, 1]] } }, klopfen: { L: K }, abstand: [[0, 9], [e, 6]], emo: [[0, 'worried'], [1.2, 'neutral']], look: [.2, .1], noblink: k.t > e - .4 && k.t < K[0] + .1 });
+    du(k, { welt: [-.16, -.6], blick: 74, kopf: -22, weich: 1.5, arms: [[0, RUHE], [.15, 'd_klopfSL']], greif: { L: { px: [z.x, z.y], k: [[.15, 0], [.85, 1]] } }, klopfen: { L: K }, hold: k.t > .3 ? { ...HUT, L: Q.faust(k, K) } : HUT, abstand: [[0, 9], [e, 6]], emo: [[0, 'worried'], [1.2, 'neutral']], look: [.2, .1], noblink: k.t > e - .4 && k.t < K[0] + .1 });
   });
   // 2  Nils' Stimme durch die Tuer. DU zuckt, die Faust bleibt in der Luft, die Augen werden gross
   S(2, M, F('d_ohr', { lead: .06 }), k => {

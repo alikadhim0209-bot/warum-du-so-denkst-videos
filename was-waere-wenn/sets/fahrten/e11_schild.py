@@ -7,11 +7,11 @@ _oben = (0, YS, SITZ - .42, 1.85, 180, _N)
 _weg = lambda x: (x, .6, _nz(x), 1.85, 0, _N)
 F = {
     # Totale von hinten ueber die Zuschauer: Schild, Nils oben, dahinter die lange Strasse
-    'a_tot': (_f(((-8.6, -.9, 1.9), (4, 1.3, 1.5), 27), ((-7.0, -.7, 1.8), (4, 1.4, 1.55), 27), 1), _Z + [_oben]),
+    'a_tot': (_f(((-8.6, -.9, 1.9), (4, 1.3, 1.5), 27), ((-7.0, -.7, 1.8), (4, 1.4, 1.55), 27), 3), _Z + [_oben]),
     # Nils sitzt oben und guckt alle an: von unten, Himmel dahinter
     'a_oben': ([((-3.4, .7, 1.4), (.0, 2.72, 2.72), 32), ((-2.9, 1.15, 1.45), (.0, 2.72, 2.76), 32)], [_oben]),
     # sein Blick: Zuschauer von oben, dahinter das Dorf mit Turm
-    'a_blick': ([((-.15, 2.75, 3.1), (-2.1, .1, 1.0), 21), ((-.3, 2.6, 3.05), (-3.6, .2, 1.35), 21)], _Z),
+    'a_blick': (_f(((-.15, 2.75, 3.1), (-2.1, .1, 1.0), 21), ((-.3, 2.6, 3.05), (-3.6, .2, 1.35), 21), 3), _Z),
     # Kreis um die Zuschauer: Gesichter im Abendlicht, nacheinander Mama, Frau Becker, Herr Brandt, DU
     'a_kreis': (_bog((-1.8, .1), 4.0, 1.5, (-62, -46, -30, -14, 2, 18), 30, 1.3), _Z),
     # Nils springt auf der anderen Seite herunter: seitlich, tief, Grenze und Loewenzahn vorn
