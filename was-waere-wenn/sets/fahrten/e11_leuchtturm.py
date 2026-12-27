@@ -24,7 +24,7 @@ S_ = {
     # DU sitzt mit Hut und Karton an der Tuer, langsam heran (Kap. 16 Ende, 17)
     's_sitz': (_f(((-1.3, -3.7, 1.0), (.1, -.4, .75), 31), ((-.8, -2.9, .9), (.1, -.4, .72), 32), 1), [_T, _si]),
     # Hand und Keile von oben schraeg (Kap. 17: Tasche leer, drei Holzkeile auf den Steinplatten)
-    's_keile': ([((-.35, -2.35, 1.2), (.5, -1.15, 0), 34), ((-.05, -2.3, 1.1), (.5, -1.15, 0), 36)], [_T, _si]),
+    's_keile': ([((-.35, -2.35, 1.2), (.5, -1.15, 0), 34), ((-.2, -2.325, 1.15), (.5, -1.15, 0), 35), ((-.05, -2.3, 1.1), (.5, -1.15, 0), 36)], [_T, _si]),
     # DU ruettelt: Gesicht im Halbprofil, hinten das Meer (Kap. 18)
     's_ruettel': ([((-1.75, -1.75, 1.4), (.05, -.35, 1.12), 31), ((-1.45, -2.1, 1.36), (.05, -.35, 1.12), 31)], [_T, _st]),
     # DU dreht sich um: von vorn, Tuer im Ruecken
