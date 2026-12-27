@@ -1,5 +1,5 @@
 // abschnitt_I.js – I Drei Schalen (Sätze 109–114)
-import { kurz, liest, T, S, hand, fasse, amKopf, aufrecht, erstelleSabo, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleRuffy19, erstelleVater, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, grab, dressrosa, weich, knieSitz, ohneBlessuren, figur, ruhe, gefuehl, fertig, kopfPunkt, setzeEbene } from './besetzung.js';
+import { kurz, liest, T, S, hand, fasse, amKopf, aufrecht, erstelleSabo, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleRuffy19, erstelleVater, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, grab, dressrosa, weich, knieMantel, ohneBlessuren, figur, ruhe, gefuehl, fertig, kopfPunkt, setzeEbene } from './besetzung.js';
 import { umarmung, V } from './abschnitt_G.js';
 
 const drei = (W) => [[erstelleSaboKind, 62], [erstelleAceKind, 29], [erstelleRuffyKindBerg, 63]].map(([e, eb]) => ohneBlessuren(W.f(e, 0.55, eb)));
@@ -7,7 +7,7 @@ export const szenen = [
   kurz({ id: 'I01', von: 109, bis: 112, stark: ['Grab', 'spät', 'bleibst', 'Namen', 'Haus', 'Schale'], ein: { art: 'vordergrund', sorte: 'wolke' } }, (W) => {
     const g = W.ort(grab, { teil: 'grab', ace: true, schalen: 2, schale3: T(110, 'bleibst', 0.2), massstab: 0.42 }), A = g.anker, S3 = A.schale_3, SX = S3[0] + 150, SY = A.vor_grab[1] - 6, zi = W.ort(sabo_orte, { teil: 'zimmer' }), wald = W.ort(berg, { teil: 'lichtung', zeit: 'nachmittag', leute: false }), ST = wald.anker.stumpf_oben;
     const sabo = W.f(erstelleSabo, 0.42, 60), vater = W.f(erstelleVater, 0.5, 60), kind = drei(W), sch = [66, 30, 67].map((e) => W.d(erstelleTrinkschale, 0.16, e)), Xi = ['L', 'R', 'R'];
-    const knie = () => { knieSitz(sabo, 1, { hoch: 0.8 }); sabo.bodenY = SY - 36; };
+    const knie = () => { knieMantel(sabo, 1, { hoch: 0.8 }); };
     return [
       { t: T(109), n: 'kommt', o: g, f: [S(sabo, 0, SY, 'traurig', [A.hut[0], A.hut[1]], { geh: [SX + 380, SX + 20, 0, 2.4] })], k: { x: (A.grab[0] + SX) / 2 + 60, y: SY + 470, zoom: 1.05, fahrt: [-40, 0] }, tu() { sabo.zustand.traenen = 0; } },
       { t: T(110), n: 'hut', o: g, f: [], k: { x: A.hut[0] + 10, y: A.hut[1] - 60, zoom: 2.4, fahrt: [0, 20] } },
@@ -25,7 +25,7 @@ export const szenen = [
       { t: T(113), n: 'drei', o: wald, f: [S(kind[1], 0, 330, 'grinsen', null, { geh: [330, 560] }), S(kind[0], 0, 380, 'lachen', null, { geh: [110, 340] }), S(kind[2], 0, 370, 'lachen', null, { geh: [560, 790] })], k: { x: 480, y: 800, zoom: 1.1, fahrt: [100, 0] } },
       { t: T(113, 'sondern', -0.05), n: 'findet', o: gang, f: [S(ruffy, 470, 400, 'lachen'), S(sabo, 700, 400, 'laecheln_traenen')], k: { x: 640, y: 1090, zoom: 1.6, fahrt: [0, 30] }, hug: 1, tu(t) { um.pose(t, 1, 700, 400); } },
       { t: T(114), n: 'morgen', o: zelt, f: [S(sabo, 540, 400, 'neutral')], z: [z], k: { p: sabo, g: 0.13, tief: 1.2 }, tu(t) { liest(sabo, z, t); } },
-      { t: T(114, 'an', 1.0), n: 'schluss', o: g, f: [S(sG, SX, SY, 'laecheln_traenen', [A.hut[0], A.hut[1]])], k: { x: (A.grab[0] + SX) / 2, y: SY + 560, zoom: 1.25, fahrt: [0, 20] }, utFrei: true, tu() { knieSitz(sG, 1, { hoch: 0.8 }); sG.bodenY = SY - 36; }, nach(t, I) { erin.zeichne(t, weich(I.s, 0.0, 0.45), [540, 1430], kopfPunkt(sG)); } },
+      { t: T(114, 'an', 1.0), n: 'schluss', o: g, f: [S(sG, SX, SY, 'laecheln_traenen', [A.hut[0], A.hut[1]])], k: { x: (A.grab[0] + SX) / 2, y: SY + 560, zoom: 1.25, fahrt: [0, 20] }, utFrei: true, tu() { knieMantel(sG, 1, { hoch: 0.8 }); }, nach(t, I) { erin.zeichne(t, weich(I.s, 0.0, 0.45), [540, 1430], kopfPunkt(sG)); } },
     ].map((e) => { const n = e.nach; e.nach = (t, I) => { um.nach(!!e.hug); n?.(t, I); }; return e; });
   }),
 ];

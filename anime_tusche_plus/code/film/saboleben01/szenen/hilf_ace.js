@@ -202,6 +202,21 @@ export function knieSitz(fig, k = 1, { hoch = 0.85, weit = 84, fuss = [56, 50], 
 }
 
 /**
+ * Knien von vorn für Figuren mit langem Mantel, die Z.knien zeichnen können (Sabo): die Knie sinken gerade nach unten bis auf den Boden, die Beine gehen nie
+ * zur Seite auseinander, die Unterschenkel verschwinden hinter den Knien. hoch wie bei knieSitz. k = 0…1. Nach ruhe(), vor fertig().
+ */
+export function knieMantel(fig, k = 1, { hoch = 0.85, weit = 92 } = {}) {
+  if (k <= 0) return fig;
+  mitGewicht(fig, k, () => {
+    const M = masse(fig), K = fig.knochen, f = M.f, ky = 52 * f;
+    K.becken.position.x = M.becken[0]; K.becken.position.y = ky + 0.86 * hoch * M.OS + (M.becken[1] - M.hueft.L[1]); K.becken.rotation.z = 0;
+    for (const [X, q] of [['L', 1], ['R', -1]]) setzeBein(fig, X, [q * weit * f, ky], [q * weit * f, ky - 12], 0);
+  }, { fuesse: false });
+  if (fig.zustand && 'knien' in fig.zustand) fig.zustand.knien = k > 0.6 ? 1 : 0;
+  return fig;
+}
+
+/**
  * Kind ohne Kratzer, Schrammen, Flecken auf der Haut und ohne rote Narbe in der Braue (Ace als Kind). Regel: kein verletztes Kind zeigen.
  * Einmal beim Bau:  const ace = ohneBlessuren(figur(b, erstelleAceKind, { … }));   Für Ace Kind und Ruffy am Berg nehmen.
  * Ruffys verheilte Narbe unter dem Auge, die Pflaster und der Dreck auf dem Hemd bleiben. Wirkt nur an dieser einen Figur.

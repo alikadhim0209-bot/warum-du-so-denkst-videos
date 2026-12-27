@@ -38,7 +38,7 @@ export const szenen = [
       { t: T(85), n: 'lucy', o: ar, rang: 1, z, f: [S(lucy, 540, 400, 'grinsen')], k: { a: 0.6 }, nach, tu(t, I) { hand(lucy, 'L', 0.62, 0.45, weich(I.s, 0.1, 0.4)); } },
       { t: T(86), n: 'erkennt', o: gang, f: [S(sabo, 640, 400, 'schreck', [200, 1000])], k: { p: sabo, g: 0.2 }, tu(t, I) { sabo.zustand.pupille = 1 - 0.3 * weich(I.s, 0.1, 0.4); sabo.zustand.mundAuf = 0.15; } },
       { t: T(87), n: 'vor', o: gang, z, f: [S(lucy, 330, 400, 'neutral', sabo), S(sabo, 0, 400, 'ernst', lucy, { geh: [1120, 760, 0, 1.1] })], k: { x: 560, y: 830, zoom: 1.12 }, nach },
-      { t: T(87, 'sagst', -0.1), n: 'sagt', o: gang, z, f: [S(lucy, 330, 400, 'neutral', sabo), S(sabo, 760, 400, 'ernst', lucy)], k: { p: sabo, g: 0.17, dx: -60 }, nach, tu(t, I) { sabo.zustand.mundAuf = 0.12 + 0.22 * Math.max(0, Math.sin(t * 13)) * (1 - weich(I.s, 1.9, 2.2)); hand(sabo, 'R', -0.55, -0.9, weich(I.s, 0.8, 1.2)); } },
+      { t: T(87, 'sagst', -0.1), n: 'sagt', o: gang, z, f: [S(lucy, 330, 400, 'neutral', sabo), S(sabo, 760, 400, 'ernst', lucy)], k: { p: sabo, g: 0.17, dx: -60 }, nach, tu(t, I) { sabo.zustand.mundAuf = 0.12 + 0.22 * Math.max(0, Math.sin(t * 13)) * (1 - weich(I.s, 1.9, 2.2)); hand(sabo, 'R', -0.95, -1.35, weich(I.s, 0.8, 1.2), 'offen'); } },
       { t: T(88), n: 'niemals', o: gang, z, f: [S(lucy, 330, 400, 'wut', sabo), S(sabo, 760, 400, 'neutral', lucy)], k: { p: lucy, g: 0.18, dx: 50 }, nach, tu(t, I) { rede(lucy, t, 88, { staerke: 1.4 }); hand(lucy, 'L', 0.75, -0.75, weich(I.s, 0.0, 0.3)); } },
     ].map((e) => { const f = e.tu; e.tu = (t, I) => { rang(t, e.rang); f?.(t, I); }; return e; });
   }),

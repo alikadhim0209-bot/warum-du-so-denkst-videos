@@ -24,7 +24,7 @@ export { baue as grab } from '../orte/treppe_grab.js';
 export { baue as marineford } from '../orte/marineford.js';
 export { baue as kerker } from '../orte/kerker.js';
 export { ruhe, gehen, rennen, gefuehl, schauZu, greifen, halten, zeigen, armZu, knien, liegen, sitzen, hinfallen, aufstehen, jubeln, weinen, erschrecken, sprechen, schlag, tragen, haltFuesse, mitGewicht, fertig, kopfPunkt, handPunkt, punktWelt, masse, winken } from '../motor/bewegung_plus.js';
-export { rede, knieSitz, pose, ohneBlessuren, stelle, wasserBand, platsch, hoertZu } from './hilf_ace.js';
+export { rede, knieSitz, knieMantel, pose, ohneBlessuren, stelle, wasserBand, platsch, hoertZu } from './hilf_ace.js';
 export { hintergrundLeute, traenenTropfen, figur, setzeEbene, gruppe } from './hilf_plus.js';
 export { wolke, ring, glut, kette, geist, gleiche, kippe, lichtStreifen } from './hilf_IJ_ace.js';
 export { flamme, risse, falscherBart, treffer } from './hilf_KLM.js';

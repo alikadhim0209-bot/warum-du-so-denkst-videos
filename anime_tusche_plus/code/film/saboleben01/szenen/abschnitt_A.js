@@ -1,5 +1,5 @@
 // abschnitt_A.js – A Die Zeitung (Sätze 1–7)
-import { kurz, aufrecht, T, S, hand, fasse, liest, erstelleSabo, erstelleKoala, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, weich, rede, knieSitz, liegen, schattenriss, ohneBlessuren, figur, ruhe, fertig, kopfPunkt, halten, schauZu } from './besetzung.js';
+import { kurz, aufrecht, T, S, hand, fasse, liest, erstelleSabo, erstelleKoala, erstelleSaboKind, erstelleAceKind, erstelleRuffyKindBerg, erstelleAceZeitung, erstelleTrinkschale, sabo_orte, berg, weich, rede, knieMantel, liegen, schattenriss, ohneBlessuren, figur, ruhe, fertig, kopfPunkt, halten, schauZu } from './besetzung.js';
 
 const hebe = (s) => -1.6 + 0.7 * weich(s, 0.1, 0.7), DUNKEL = 0x241c2c;
 export const szenen = [
@@ -12,7 +12,7 @@ export const szenen = [
       { t: T(1), n: 'liest', o: tag, f: [S(sabo, 540, 400, 'neutral'), S(koala, 930, 400, 'froh', sabo)], z: [z], k: { p: sabo, g: 0.115, tief: 1.3 }, tu(t) { liest(sabo, z, t); } },
       { t: T(1, 'Tod'), n: 'blatt', o: tag, f: [S(sabo, 540, 400, 'ernst')], z: [z], k: { x: 540, y: 860, zoom: 3.1, fahrt: [0, 24] }, utFrei: true, tu(t, I) { liest(sabo, z, t, { zittern: weich(I.s, 0.5, 1.4) }); } },
       { t: T(1, 'brichst'), n: 'schreit', o: tag, f: [S(sabo, 540, 400, 'schrei'), S(koala, 930, 400, 'schreck', sabo)], z: [], k: { p: sabo, g: 0.12, tief: 0.9 }, tu(t, I) {
-        const k = weich(I.s, 0, 0.22), sink = weich(I.s, 0.55, 1.6); knieSitz(sabo, sink * 0.75, { hoch: 0.8 }); hand(sabo, 'R', -0.5, 0.05, k, 'offen'); hand(sabo, 'L', 0.5, 0.05, k, 'offen');
+        const k = weich(I.s, 0, 0.22), sink = weich(I.s, 0.55, 1.6); knieMantel(sabo, sink, { hoch: 0.9 }); hand(sabo, 'R', -0.5, 0.05, k, 'offen'); hand(sabo, 'L', 0.5, 0.05, k, 'offen');
         sabo.zustand.mundAuf = 0.9 * k; sabo.zustand.traenen = 0.6; sabo.zustand.dreh = 0.12 * Math.sin(t * 17) * k; hand(koala, 'R', -0.25, -0.75, weich(I.s, 0.25, 0.6), 'offen'); } },
       { t: T(2), n: 'fieber', o: nacht, f: [S(krank, 960, 596, 'traurig'), S(koala, 60, 400, 'traurig')], k: { x: 470, y: 960, zoom: 1.12, fahrt: [30, 0] }, tu(t) { bett(); const k = kopfPunkt(krank); schauZu(koala, k, 0.9); fasse(koala, 'L', [k[0] - 20, k[1] + 40], 1, 'offen'); krank.zustand.mundAuf = 0.12 + 0.1 * Math.sin(t * 3.4); } },
       { t: T(3), n: 'koala', o: nacht, f: [S(krank, 960, 596, 'traurig'), S(koala, 60, 400, 'traurig')], k: { p: koala, g: 0.15 }, tu(t) { bett(); rede(koala, t, 3, { geste: 'R' }); koala.zustand.braue.hoch = 0.5; } },

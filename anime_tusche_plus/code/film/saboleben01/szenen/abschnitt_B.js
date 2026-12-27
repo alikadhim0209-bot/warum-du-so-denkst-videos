@@ -14,7 +14,7 @@ export const szenen = [
       { t: T(9), n: 'gross', o, f: [S(sabo, 540, 300, 'neutral', [540, 1500])], k: { x: 540, y: 1150, zoom: 0.82, fahrt: [0, 60] }, tu() { sabo.zustand.hut = 0; } },
       { t: T(9, 'aber'), n: 'allein', o, f: [S(sabo, 540, 300, 'traurig', [900, 900])], k: { p: sabo, g: 0.15 }, tu(t, I) { sabo.zustand.hut = 0; hand(sabo, 'R', -0.35, -1.05, weich(I.s, 0.6, 1.2)); } },
       { t: T(10), n: 'plan', o, f: [S(sabo, 330, 340, 'ernst', vater), S(vater, 720, 400, 'ernst', sabo)], k: { auf: [vater], a: 0.6, x: 540 }, tu(t, I) { sabo.zustand.hut = 0; vater.zustand.stock = 1; hand(vater, 'L', 0.75, -0.7, weich(I.s, 0.3, 0.8), 'offen'); } },
-      { t: T(10, 'Du'), n: 'befehl', o, f: [S(vater, 720, 400, 'wut', [300, 800])], k: { p: vater, g: 0.15 }, tu(t, I) { vater.zustand.stock = 1; hand(vater, 'L', 0.55, -0.55 + 0.07 * Math.sin(t * 6), weich(I.s, 0, 0.35), 'offen'); } },
+      { t: T(10, 'Du'), n: 'befehl', o, f: [S(vater, 720, 400, 'wut', [300, 800])], k: { p: vater, g: 0.15 }, tu(t, I) { vater.zustand.stock = 1; hand(vater, 'L', 0.85, -0.7 + 0.07 * Math.sin(t * 6), weich(I.s, 0, 0.35), 'offen'); } },
       { t: T(10, 'Königsfamilie'), n: 'trotz', o, f: [S(sabo, 330, 340, 'ernst', [900, 1000])], k: { p: sabo, g: 0.15 }, tu(t, I) { sabo.zustand.hut = 0; sabo.zustand.dreh = 0.14 * Math.sin(I.s * 7) * (1 - weich(I.s, 1.0, 1.4)); hand(sabo, 'L', 0.47, -1.75, 1); hand(sabo, 'R', -0.47, -1.75, 1); } },
       { t: T(11), n: 'weg', o, f: [S(sabo, 330, 330, 'ernst', null, { renn: [160, 1300] }), S(vater, 120, 400, 'schreck', [900, 700])], k: { x: 640, y: 880, zoom: 1.12, fahrt: [150, 0] }, tu(t, I) { sabo.zustand.hut = 1; hand(vater, 'L', 1.0, -0.8, weich(I.s, 0.1, 0.4), 'offen'); } },
     ];
@@ -62,9 +62,10 @@ export const szenen = [
   kurz({ id: 'B05', von: 24, bis: 26, stark: ['drei', 'Sake', 'Brüder', 'Band', 'Versprechen'], ein: { art: 'wirbel', farbe: 0xe8b45a } }, (W) => {
     const wald = W.ort(berg, { teil: 'lichtung', zeit: 'nachmittag', leute: false }), ST = wald.anker.stumpf_oben, { sabo, ace, ruffy } = kinder(W), sch = [66, 30, 67].map((e) => W.d(erstelleTrinkschale, 0.16, e));
     const L = [[sabo, 'L', -250, -10], [ace, 'R', 0, 30], [ruffy, 'R', 250, -10]], da = (g) => L.map(([f, , dx, dy]) => S(f, ST[0] + dx, 400 + dy, g, [ST[0], 800])), x0 = setzeEbene(ace, 29); void x0;
-    const nimm = (hy, hx = 0.45) => L.forEach(([f, X], i) => { hand(f, X, X === 'L' ? hx : -hx, hy, 1); aufrecht(f, X, sch[i]); });
+    const ebeneS = (s, nr) => s.halter.traverse((o) => { if (o.isGroup || o === s.halter) o.renderOrder = nr; });   // mittlere Schale: am Stumpf vorn, in Aces Hand hinter dem Stumpf
+    const nimm = (hy, hx = 0.45) => L.forEach(([f, X], i) => { if (i === 1) ebeneS(sch[1], 30); hand(f, X, X === 'L' ? hx : -hx, hy, 1); aufrecht(f, X, sch[i]); });
     return [
-      { t: T(24), n: 'schalen', o: wald, f: [], z: sch, k: { x: ST[0], y: 700, zoom: 2.4, fahrt: [0, 20] }, utFrei: true, tu(t) { sch.forEach((s, i) => { s.halter.position.set(ST[0] + (i - 1) * 118, ST[1] + [2, 26, 2][i], 0); s.halter.rotation.z = 0; s.zustand.fuell = Math.min(1, Math.max(0, (t - T(24) - 0.1 - i * 0.3) * 2.4)); s.neu(); }); } },
+      { t: T(24), n: 'schalen', o: wald, f: [], z: sch, k: { x: ST[0], y: 610, zoom: 2.4, fahrt: [0, 20] }, utFrei: true, tu(t) { sch.forEach((s, i) => { if (i === 1) ebeneS(s, 68); s.halter.position.set(ST[0] + (i - 1) * 118, ST[1] + [2, -34, 2][i], 0); s.halter.rotation.z = 0; s.zustand.fuell = Math.min(1, Math.max(0, (t - T(24) - 0.1 - i * 0.3) * 2.4)); s.neu(); }); } },
       { t: T(24, 'Sake'), n: 'trinken', o: wald, f: da('neutral'), z: sch, k: { a: 0.5 }, tu(t, I) { nimm(-1.2 + 0.72 * weich(I.s, 0.2, 0.7), 0.45 - 0.33 * weich(I.s, 0.2, 0.7)); } },
       { t: T(24, 'jetzt', 0.1), n: 'brueder', o: wald, f: da('lachen'), z: sch, k: { a: 0.52 }, tu() { nimm(-0.95, 0.7); } },
       { t: T(25), n: 'schwur', o: wald, f: [S(sabo, ST[0] - 250, 390, 'neutral', [800, 900])], z: [sch[0]], k: { p: sabo, g: 0.16 }, tu(t) { rede(sabo, t, 25); hand(sabo, 'L', 0.75, -1.1, 1); aufrecht(sabo, 'L', sch[0]); } },

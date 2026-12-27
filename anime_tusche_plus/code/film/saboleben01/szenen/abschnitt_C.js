@@ -39,7 +39,7 @@ export const szenen = [
     const o = W.ort(sabo_orte, { teil: 'tor' }), m = W.ort(muell, { feuer: 1, zeit: 'nacht' }), sabo = W.f(erstelleSaboKind, K, 64), dragon = W.f(erstelleDragon, V, 60), fr = feuerVorn(W);
     return [
       { t: T(34), n: 'rennt', o, f: [S(sabo, 0, 380, 'schreck', null, { renn: [-320, 520, 0, 1.45] })], k: { x: 300, y: 880, zoom: 0.98, fahrt: [170, 0] } },
-      { t: T(34, 'aber', -0.05), n: 'zu', o, f: [S(sabo, 540, 392, 'wut')], k: { x: 540, y: 830, zoom: 1.35 }, tu(t) { const a = Math.sin(t * 13); fasse(sabo, 'R', [470, 1050 + 40 * Math.max(0, a)], 1); fasse(sabo, 'L', [610, 1050 + 40 * Math.max(0, -a)], 1); sabo.knochen.bauch.rotation.z += 0.04 * a; }, nach() { schattenriss(sabo, 1, 0x1a1018); } },
+      { t: T(34, 'aber', -0.05), n: 'zu', o, f: [S(sabo, 440, 392, 'traurig', [900, 1000])], k: { x: 520, y: 830, zoom: 1.35 }, tu(t) { const a = Math.sin(t * 13); fasse(sabo, 'L', [600 - 34 * Math.max(0, a), 850 + 10 * a], 1); sabo.zustand.mundAuf = 0.35 + 0.2 * Math.max(0, a); sabo.knochen.bauch.rotation.z -= 0.05 + 0.03 * a; } },
       { t: T(35), n: 'feuer', o: m, f: [], z: [fr], k: { x: 600, y: 1040, zoom: 0.9, fahrt: [0, 60] }, tu(t) { fr.mal(t); } },
       { t: T(35, 'alles', -0.1), n: 'weint', o, f: [S(sabo, 540, 330, 'traurig', [540, 1400])], k: { p: sabo, g: 0.18 }, tu(t) { sabo.zustand.traenen = 0.9; sabo.zustand.mundAuf = 0.25 + 0.12 * Math.sin(t * 8); hand(sabo, 'R', -0.72, -2.0, 1); hand(sabo, 'L', 0.72, -2.0, 1); } },
       { t: T(36), n: 'fremder', o, f: [S(dragon, 760, 420, 'ernst', sabo, { wind: 0.7 }), S(sabo, 330, 350, 'schreck', dragon)], k: { auf: [dragon], a: 0.62, x: 560 }, tu() { dragon.zustand.kapuze = 1; } },

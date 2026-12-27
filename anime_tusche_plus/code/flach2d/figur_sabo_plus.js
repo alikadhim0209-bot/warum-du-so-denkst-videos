@@ -134,6 +134,7 @@ export function erstelleSabo(stil, { x = 540, y = 230, massstab = 1, ketten = fa
   function bein(s) {
     const X = s > 0 ? 'L' : 'R', h = W['oberschenkel_' + X].p, k = W['unterschenkel_' + X].p, f = W['fuss_' + X], bl = Z.fuss[X];
     const fp = ([u, v, e]) => { const q = dreh([u * s * bl, v], f.a); return [f.p[0] + q[0], f.p[1] + q[1], e]; };
+    if (Z.knien) return beinKniend(s, h, k);
     const bn = rohr([h, k, f.p], [[0, 62], [0.36, 43], [0.51, 38.5], [0.57, 37], [0.67, 42], [0.81, 31], [0.94, 25], [1, 26]], 28, 0.2), r = T.form(bn.polys, C.hose, { d: 15 });
     const Q = entlang(k, f.p, s), Qo = entlang(h, k, s);
     T.falte(r, [Qo(0.55, -30), Qo(0.8, -12), Qo(0.95, 6)], 9, C.hose); T.falte(r, [Qo(0.3, 34), Qo(0.5, 22), Qo(0.7, 18)], 8, C.hose);
@@ -148,6 +149,15 @@ export function erstelleSabo(stil, { x = 540, y = 230, massstab = 1, ketten = fa
     T.linie([[-38, -66], [60, -67], [100, -64]].map(fp), 9, 0x0b0807, { ref: bf, a: 1, e: 1 });
     T.linie([[70, -40], [90, -46], [98, -58]].map(fp), 4.4, F.stiefelH, { ref: bf });
     for (const [a, b] of [[[4, -2], [20, -8]], [[8, -14], [26, -18]]]) T.linie([a, b].map(fp), 2.4, 0x6a6a7c, { ref: bf });
+  }
+  /** Kniend von vorn: Oberschenkel bis zum Knie am Boden, das Knie rund und breit, die Stiefelspitze liegt dahinter. */
+  function beinKniend(s, h, k) {
+    const st = T.form([kurve([[k[0] + s * 6, k[1] + 20], [k[0] + s * 52, k[1] + 22], [k[0] + s * 86, k[1] - 6], [k[0] + s * 88, k[1] - 40], [k[0] + s * 60, k[1] - 50, 1], [k[0], k[1] - 50, 1]])], C.stiefel, { d: 8, kontur: 5, schraff: false });
+    T.linie([[k[0] + s * 48, k[1] + 12], [k[0] + s * 74, k[1] - 10]], 4.4, F.stiefelH, { ref: st, a: 0.6, e: 0.3 });
+    const bn = rohr([h, [k[0], k[1] - 4]], [[0, 62], [0.4, 56], [0.75, 52], [1, 48]], 28, 0.2), r = T.form(bn.polys, C.hose, { d: 15 }), Qo = entlang(h, k, s);
+    T.falte(r, [Qo(0.35, 40), Qo(0.6, 26), Qo(0.78, 20)], 9, C.hose); T.falte(r, [Qo(0.72, -40), Qo(0.86, -20), Qo(0.9, 4)], 9, C.hose);
+    T.linie([[k[0] - 24, k[1] + 16], [k[0], k[1] + 24], [k[0] + 24, k[1] + 16]], 3, F.hoseL, { ref: r, a: 0.7, e: 0.7 });
+    if (s < 0) T.linie([Qo(0.2, -44), Qo(0.45, -38), Qo(0.7, -36)], 6, F.hoseH, { ref: r });
   }
   function hosenbein() {}
 
@@ -250,23 +260,29 @@ export function erstelleSabo(stil, { x = 540, y = 230, massstab = 1, ketten = fa
     T.linie(R([[-24, 1224], [0, 1216], [24, 1224]]), 2, F.hemdL, { ref: t });
   }
   /** Mantel hinten: Rückenbahn zwischen den Beinen und hinter dem Körper */
+  /** Kniend: der Mantel staucht sich unterhalb der Hüfte, liegt mit dem Saum am Boden auf und fällt weiter auseinander. */
+  const RM = (l) => {
+    if (!Z.knien) return R(l);
+    const boden = Math.min(W.unterschenkel_L.p[1], W.unterschenkel_R.p[1]) - 52, hoch = an('becken', [0, 800])[1], q = Math.max(0.12, (hoch - boden) / 340);
+    return l.map(([u, v, e]) => { if (v >= 800) return rumpf([u, v, e]); const t = Math.min(1, (800 - v) / 340), p = rumpf([u * (1 + 0.16 * t * t), 800, e]); return [p[0], hoch - (800 - v) * q, e]; });
+  };
   function mantelHinten() {
-    const r = T.form([kurve(R([[-110, 1214], [0, 1224], [110, 1214], [172, 1150], [206, 900], [226, 640], [240, 470, 1], [120, 452], [0, 448], [-120, 452], [-240, 470, 1], [-226, 640], [-206, 900], [-172, 1150]]))], C.mantel, { d: 22 });
-    for (const [u, o, b] of [[-170, 1100, 14], [150, 1040, 14], [-96, 760, 12], [96, 740, 12], [0, 700, 12]]) T.falte(r, R([[u, o], [u + (u < 0 ? -6 : 6), (o + 470) / 2], [u + (u < 0 ? -12 : 12), 470]]), b, C.mantel);
+    const r = T.form([kurve(RM([[-110, 1214], [0, 1224], [110, 1214], [172, 1150], [206, 900], [226, 640], [240, 470, 1], [120, 452], [0, 448], [-120, 452], [-240, 470, 1], [-226, 640], [-206, 900], [-172, 1150]]))], C.mantel, { d: 22 });
+    for (const [u, o, b] of [[-170, 1100, 14], [150, 1040, 14], [-96, 760, 12], [96, 740, 12], [0, 700, 12]]) T.falte(r, RM([[u, o], [u + (u < 0 ? -6 : 6), (o + 470) / 2], [u + (u < 0 ? -12 : 12), 470]]), b, C.mantel);
   }
   /** Mantelvorderteile: offen, fallen links und rechts an der Weste herunter, breiter Kragen */
   function mantelVorn() {
     for (const s of [-1, 1]) {
-      const r = T.form([kurve(R([[s * 52, 1264, 1], [s * 134, 1236], [s * 176, 1170], [s * 190, 980], [s * 204, 720], [s * 214, 480, 1], [s * 130, 462, 1], [s * 106, 480, 1], [s * 108, 700], [s * 100, 960], [s * 92, 1130], [s * 66, 1210, 1]]))], C.mantel, { d: 16 });
-      const l = (q, w, f = F.mantelL, o = {}) => T.linie(R(q), w, f, { ref: r, ...o });
+      const r = T.form([kurve(RM([[s * 52, 1264, 1], [s * 134, 1236], [s * 176, 1170], [s * 190, 980], [s * 204, 720], [s * 214, 480, 1], [s * 130, 462, 1], [s * 106, 480, 1], [s * 108, 700], [s * 100, 960], [s * 92, 1130], [s * 66, 1210, 1]]))], C.mantel, { d: 16 });
+      const l = (q, w, f = F.mantelL, o = {}) => T.linie(RM(q), w, f, { ref: r, ...o });
       l([[s * 106, 480], [s * 108, 700], [s * 100, 960], [s * 92, 1130], [s * 66, 1210]], 3.4, F.mantelL, { a: 1, e: 1 });     // Vorderkante, heller Rand
       l([[s * 214, 480], [s * 130, 462], [s * 106, 480]], 3, F.mantelL, { a: 0.8, e: 0.8 });                                  // Saum
-      T.falte(r, R([[s * 180, 1000], [s * 168, 800], [s * 176, 560]]), 12, C.mantel); T.falte(r, R([[s * 148, 900], [s * 140, 700], [s * 148, 520]]), 9, C.mantel);
-      T.falte(r, R([[s * 120, 1120], [s * 126, 920], [s * 132, 700]]), 8, C.mantel);
+      T.falte(r, RM([[s * 180, 1000], [s * 168, 800], [s * 176, 560]]), 12, C.mantel); T.falte(r, RM([[s * 148, 900], [s * 140, 700], [s * 148, 520]]), 9, C.mantel);
+      T.falte(r, RM([[s * 120, 1120], [s * 126, 920], [s * 132, 700]]), 8, C.mantel);
       l([[s * 188, 1000], [s * 196, 800], [s * 208, 600]], 5, F.mantelH, { a: 0.5, e: 0.2 });
-      const kr = T.form([kurve(R([[s * 28, 1272, 1], [s * 128, 1248], [s * 170, 1180], [s * 96, 1128], [s * 52, 1170, 1], [s * 30, 1220]]))], C.mantel, { d: 8, kontur: 5.2, schraff: false });   // breiter Kragen
-      T.linie(R([[s * 36, 1262], [s * 120, 1240], [s * 160, 1186]]), 3.2, F.mantelL, { ref: kr, a: 0.8, e: 0.6 });
-      T.linie(R([[s * 60, 1170], [s * 100, 1140], [s * 160, 1178]]), 2.4, F.mantelL, { ref: kr, a: 0.7, e: 0.7 });
+      const kr = T.form([kurve(RM([[s * 28, 1272, 1], [s * 128, 1248], [s * 170, 1180], [s * 96, 1128], [s * 52, 1170, 1], [s * 30, 1220]]))], C.mantel, { d: 8, kontur: 5.2, schraff: false });   // breiter Kragen
+      T.linie(RM([[s * 36, 1262], [s * 120, 1240], [s * 160, 1186]]), 3.2, F.mantelL, { ref: kr, a: 0.8, e: 0.6 });
+      T.linie(RM([[s * 60, 1170], [s * 100, 1140], [s * 160, 1178]]), 2.4, F.mantelL, { ref: kr, a: 0.7, e: 0.7 });
     }
   }
 
