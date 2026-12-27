@@ -175,27 +175,51 @@ def schmerz(f0, bis=None, mitte=(-2.15, -.3, 3.4), n=5, r0=.8, laenge=2.3, schri
         if bis: P += [(bis+5, (0, 0, 0))]
         key(o, 'scale', P, 'weich'); aus.append(o)
     return aus
+OBEN = ([.6, .72, 1.2, 2.1, 3.2, 4.3, 5.3, 6., 6.35], [-7.5, -7.15, -6.8, -6.6, -6.55, -6.7, -7.05, -7.75, -8.7]); ZIEL = ([.4, .8, 1.3, 2.2, 3.3, 4.3, 5.2, 6., 6.4], [-6.3, -5.35, -4.80, -4.52, -4.55, -4.84, -5.55, -6.9, -8.7])
+def zunge_oben(x, sk, we):
+    """height of the tongue in the cut for the values of the shape keys schluck and welle (see zungenformen)"""
+    o = np.interp(x, *OBEN); return o+(np.interp(x, *ZIEL)-o)*(sk*.8*math.exp(-((x-2.2)/1.5)**2)+we*.85*math.exp(-((x-4.2)/1.2)**2))
+RAND = (-1.3, -6.95)         # edge of the cup on the lower lip
 def schluckkoerper(m, stufen):
-    """sip of tea between tongue and palate, cut like the head; stufen = (frame, tail, front) as part of the way from the cup to the throat"""
-    P = [(-3.0, 0, -6.45), (-1.4, 0, -6.62), (.1, 0, -6.2), (1.5, 0, -5.62), (3.0, 0, -5.5), (4.6, 0, -5.9), (5.9, 0, -6.9), (6.7, 0, -8.2), (7.25, 0, -9.8), (7.0, 0, -11.8), (6.8, 0, -14.6)]; at = bahn(P); ns, nr = 60, 18; rng = np.random.default_rng(3)
-    def form(a, b):
-        V = []
+    """sip of tea: runs over the edge of the cup, over the lower teeth and lies on the tongue, later pressed between tongue and palate; stufen = (frame, tail, front, schluck, welle): way from the cup to the throat, tongue keys at that frame"""
+    ns, nr = 80, 18
+    def form(a, b, sk, we):
+        X = [-1.0, -.45, .1, .5, .85, 1.3, 1.9, 2.6, 3.4, 4.2, 5.0]; B = [-6.98, -7.1, -7.18, -7.2, *(zunge_oben(x, sk, we) for x in X[4:])]; P = [(RAND[0]-.35, 0, RAND[1]+.16)]; D = [.30]
+        for x, z, d in zip(X, B, [.30, .32, .38, .46, .52, .6, .62, .62, .6, .54, .5]):
+            g = gaumen_z(x)-z+.06 if x > .5 else 9; d = min(d, max(.1, g)); P.append((x, 0, z-.05+d/2)); D.append(d)
+        P += [(5.9, 0, -6.9), (6.7, 0, -8.2), (7.25, 0, -9.8), (7.0, 0, -11.8), (6.8, 0, -14.6)]; D += [.62, .8, .8, .75, .7]; at = bahn(P); q = np.array(P); LP = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; LP /= LP[-1]; V = []
         for i in range(ns):
-            w = i/(ns-1); u = a+(b-a)*w; p, d = at(u); d = d/np.linalg.norm(d); n = np.array((-d[2], 0, d[0])); r = np.interp(u, [0, .12, .22, .38, .55, .7, 1], [.20, .34, .62, .88, .62, .42, .36])*(1-abs(2*w-1)**3.5)**.5*(1+.10*math.sin(w*19+a*30)); t = np.interp(u, [0, .2, .4, .6, 1], [.6, 1.4, 1.9, 1.2, .8])
-            for j in range(nr): g = math.pi*j/(nr-1); V.append(p+n*r*math.cos(g)+np.array((0, .02+t*(max(r, 0)/.9)**.5*math.sin(g), 0)))
+            w = i/(ns-1); u = a+(b-a)*w; p, d = at(u); d = d/np.linalg.norm(d); n = np.array((-d[2], 0, d[0])); e = min(1, (1-w)/.16); e = math.sqrt(1-(1-e)**2)
+            if a > .005: q_ = min(1, w/.22); e *= math.sqrt(1-(1-q_)**2)
+            r = np.interp(u, LP, D)/2*e*(1+.05*math.sin(w*17+a*30)); t = np.interp(u, [0, .12, .25, .5, 1], [.7, 1.2, 1.7, 1.2, .8])
+            for j in range(nr): g = math.pi*j/(nr-1); V.append(p+n*r*math.cos(g)+np.array((0, .02+t*e*math.sin(g), 0)))
         return np.array(V)
     F = [(i*nr+j, i*nr+j+1, (i+1)*nr+j+1, (i+1)*nr+j) for i in range(ns-1) for j in range(nr-1)]+[(i*nr, (i+1)*nr, (i+1)*nr+nr-1, i*nr+nr-1) for i in range(ns-1)]; o = kern._mesh('schluck', form(*stufen[0][1:]), F, m); o.scale = (C, C, C); e = o.modifiers.new('k', 'EDGE_SPLIT'); e.split_angle = 1.; o.shape_key_add(name='Basis'); fr = [q[0] for q in stufen]
-    for i, (f, a, b) in enumerate(stufen[1:], 1): k = o.shape_key_add(name=f'stufe{i}'); k.data.foreach_set('co', form(a, b).astype('f4').ravel()); skey(k, [(fr[i-1], 0.), (f, 1.)]+([(fr[i+1], 0.)] if i+1 < len(fr) else []), 'linear')
+    for i, (f, *w) in enumerate(stufen[1:], 1): k = o.shape_key_add(name=f'stufe{i}'); k.data.foreach_set('co', form(*w).astype('f4').ravel()); skey(k, [(fr[i-1], 0.), (f, 1.)]+([(fr[i+1], 0.)] if i+1 < len(fr) else []), 'linear')
     return o
-def tasse(s, th=.88, ort=(-9.05, -8.0)):
-    """white cup, cut open like the head, held to the lower lip; the tea stays level"""
-    c = dreh([(0, 0), (2.3, 0), (2.75, .35), (3.6, 3.0), (3.9, 6.3), (3.78, 6.42), (3.62, 6.3), (3.32, 3.1), (2.5, .75), (0, .6)], mat('porzellan', '#ffffff', .12, lack=.8)); schnitt(c, (0, .02, 0), (0, -1, 0), mat('scherben', '#e9d9c0', .6)); c.scale = (C, C, C); c.location = cm(ort[0], 0, ort[1]); c.rotation_euler = (0, th, 0)
-    I = [(-3.62, 6.3), (-3.32, 3.1), (-2.5, .75), (0, .61), (2.5, .75), (3.32, 3.1), (3.62, 6.3)]; Q = [(ort[0]+x*math.cos(th)+z*math.sin(th), ort[1]-x*math.sin(th)+z*math.cos(th)) for x, z in I]; hoch = -7.02; V = []
-    for (x0, z0), (x1, z1) in zip(Q, Q[1:]+Q[:1]):
-        if z0 < hoch: V.append((x0, z0))
-        if (z0-hoch)*(z1-hoch) < 0: u = (hoch-z0)/(z1-z0); V.append((x0+(x1-x0)*u, hoch))
-    te = kern._mesh('tee_tasse', [(x, y, z) for y in (.03, 2.6) for x, z in V], [tuple(range(len(V)))]+[(k, (k+1) % len(V), len(V)+(k+1) % len(V), len(V)+k) for k in range(len(V))], mat('tee', '#d07a12'), False); te.scale = (C, C, C)
-    g = gruppe([c, te]); key(g, 'location', [(1, cm(-.25, 0, -.25)), (s, cm(0, 0, 0)), (s+8, cm(0, 0, 0)), (s+20, cm(-2.6, 0, -1.0))]); return g
+def tasse(s, N):
+    """white cup, cut open like the head, on the lower lip: tilted so far that the tea runs over the edge, then tilted back and taken away; the tea stays level and keeps its amount"""
+    c = dreh([(0, 0), (2.3, 0), (2.75, .35), (3.6, 3.0), (3.9, 6.3), (3.78, 6.42), (3.62, 6.3), (3.32, 3.1), (2.5, .75), (0, .6)], mat('porzellan', '#ffffff', .12, lack=.8)); schnitt(c, (0, .02, 0), (0, -1, 0), mat('scherben', '#e9d9c0', .6)); c.scale = (C, C, C)
+    I = [(-3.62, 6.3), (-3.32, 3.1), (-2.5, .75), (0, .61), (2.5, .75), (3.32, 3.1), (3.62, 6.3), (3.78, 6.42)]; ns = 60; weich = lambda f, P: next((a[1]+(b[1]-a[1])*(.5-.5*math.cos(math.pi*(f-a[0])/(b[0]-a[0]))) for a, b in zip(P, P[1:]) if a[0] <= f <= b[0]), P[-1][1])
+    def koerper(th, ort, h):
+        Q = [(ort[0]+x*math.cos(th)+z*math.sin(th), ort[1]-x*math.sin(th)+z*math.cos(th)) for x, z in I]; Q.append((Q[-1][0], Q[-1][1]+3)); V = []
+        for (x0, z0), (x1, z1) in zip(Q, Q[1:]):
+            if z0 < h: V.append((x0, z0))
+            if (z0-h)*(z1-h) < 0: u = (h-z0)/(z1-z0); V.append((x0+(x1-x0)*u, h))
+        if len(V) < 3: return V, 0.
+        V = np.array(V); x, z = V.T; return V, abs(np.dot(x, np.roll(z, 1))-np.dot(z, np.roll(x, 1)))/2
+    def lage(f):
+        th = weich(f, [(1, 1.03), (s-2, 1.07), (s+8, .80), (s+20, .55)]); dx, dz = weich(f, [(1, 0), (s+6, 0), (s+20, -2.6)]), weich(f, [(1, 0), (s+6, 0), (s+20, -1.2)]); return th, (RAND[0]+dx-3.78*math.cos(th)-6.42*math.sin(th), RAND[1]+dz+3.78*math.sin(th)-6.42*math.cos(th))
+    menge = koerper(*lage(1), RAND[1]+.30)[1]; te = None; m = mat('tee', '#d07a12')
+    for f in range(1, N+2):
+        th, ort = lage(f); soll = menge-.9*min(1, f/s); lo, hi = ort[1]-4, ort[1]+7
+        for _ in range(40): h = (lo+hi)/2; lo, hi = (h, hi) if koerper(th, ort, h)[1] < soll else (lo, h)
+        if f <= s: h = max(h, RAND[1]+.18)
+        V = koerper(th, ort, h)[0]; L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(V, axis=0), axis=1))]; u = np.linspace(0, L[-1], ns); R = np.c_[np.interp(u, L, V[:, 0]), np.interp(u, L, V[:, 1])]; co = [(x, y, z) for y in (.03, 2.6) for x, z in R]
+        key(c, 'location', [(f, cm(ort[0], 0, ort[1]))]); key(c, 'rotation_euler', [(f, (0, th, 0))])
+        if te is None: te = kern._mesh('tee_tasse', co, [tuple(range(ns)), *((k, (k+1) % ns, ns+(k+1) % ns, ns+k) for k in range(ns))], m, False); te.scale = (C, C, C); te.shape_key_add(name='Basis')
+        k = te.shape_key_add(name=f'b{f}'); k.data.foreach_set('co', np.array(co, 'f4').ravel()); skey(k, [(f-1, 0.), (f, 1.), (f+1, 0.)], 'linear')
+    return c, te
 # ================================================================== shots inside the head
 def s2(t):          # the ice is lifted against the palate, the spot freezes
     studio(s=1.35, mitte=cm(6.8, 0, -1.2)); k = kopfschnitt(); g = t.wort('gaumen'); f = g-3; z = zungenformen(k['zunge']); skey(z['heben'], [(1, 0.), (max(6, f-22), .0), (f, 1.)], 'weich'); e = eisstueck()
@@ -208,8 +232,8 @@ def s9(t):          # ice out, tongue up, the palate gets warm again
     for i in range(3): p = pfeil(cm(2.1+i*1.2, -.3, -7.9), cm(2.1+i*1.2, -.3, -6.0), .15*C, mat('waermepfeil', '#ff8a2a', .3, leucht=.9, lack=.4)); key(p, 'scale', [(1, (0, 0, 0)), (a+i*3, (0, 0, 0)), (a+i*3+7, (1, 1, 1))], 'federnd'); wackeln(p, 'location', .008, 2.2, i)
     kamera([(1, cm(-1.2, -21, -7.6), cm(1.7, 0, -5.8)), (w+10, cm(-1.0, -22, -8.0), cm(1.6, 0, -5.7)), (t.N, cm(1.2, -19, -8.2), cm(2.7, 0, -5.7))], 62)
 def s10(t):         # a warm sip runs along the palate, the red spot fades
-    studio(s=1.35, mitte=cm(5, 0, -1.5)); k = kopfschnitt(); z = zungenformen(k['zunge']); a = t.wort('auch'); s = t.wort('schluck'); tee = mat('tee', '#d07a12', .06, lack=1., sss=.3, sss_farbe=(1, .5, .1), sss_r=.05); skey(z['schluck'], [(1, 0.), (s, 0.), (s+7, .9), (s+13, .5)]); skey(z['welle'], [(1, 0.), (s+4, 0.), (s+11, .9), (s+18, .2)])
-    schluckkoerper(tee, [(1, .0, .30), (s, .04, .42), (s+5, .16, .52), (s+10, .34, .66), (s+15, .50, .82), (s+22, .70, .97)]); tasse(s); kaelte(k, stirn=[(1, 1.), (a-1, .95), (a+9, 0.)]); schmerz(-20, a+1)
+    studio(s=1.35, mitte=cm(5, 0, -1.5)); k = kopfschnitt(); z = zungenformen(k['zunge']); a = t.wort('auch'); s = t.wort('schluck'); tee = mat('tee', '#d07a12', .06, lack=1., sss=.3, sss_farbe=(1, .5, .1), sss_r=.05); skey(z['schluck'], [(1, -.3), (s, -.3), (s+7, .9), (s+13, .5)]); skey(z['welle'], [(1, 0.), (s+4, 0.), (s+11, .9), (s+18, .2)])
+    schluckkoerper(tee, [(1, 0., .19, -.3, 0.), (s, 0., .33, -.3, 0.), (s+2, .06, .36, -.07, 0.), (s+3, .09, .38, .17, 0.), (s+5, .13, .42, .67, .05), (s+10, .26, .60, .75, .85), (s+15, .46, .80, .5, .55), (s+22, .70, .97, .5, .2)]); tasse(s, t.N); kaelte(k, stirn=[(1, 1.), (a-1, .95), (a+9, 0.)]); schmerz(-20, a+1)
     kamera([(1, cm(-5.0, -40, -7.0), cm(-1.3, 0, -4.4)), (s, cm(-5, -41, -6), cm(-.9, 0, -3.8)), (t.N, cm(-3, -47, -2.5), cm(1.9, 0, -1.6))], 62)
 # ================================================================== the nerve in front of the cut head
 def nahhaut():
