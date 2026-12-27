@@ -1,0 +1,22 @@
+// Kapitel 09: gemeinsame Helfer fuer _antarktis_a.js (Z1 bis Z10) und _antarktis_b.js (Z11 bis Z19)
+// E.schnee(k, 'hinten' | 'vorn', dichte 0..1, o)   Schneetreiben; hinten VOR den Figuren im Code, vorn danach. Wind weht immer in Welt +x (E.wind(k) rechnet die Bildrichtung aus). dichte auch Keyframes
+// E.kinder(k, L, o)                                L = [{ i: 1..28, welt, blick | zu, ... }]; zeichnet hinten zuerst, jedes mit eigener Haltung, Atem im eigenen Takt. o.atem: false
+// E.reihen(x0, y0, dx, n)                          Zweierreihen: Plaetze [[x, y], ...] fuer 2 * n Kinder, leicht unregelmaessig
+// E.kreis(i, n, t, v)                              Platz und Blick im Laufkreis (Mitte -.5, -8, r 2.6), v in m/s
+// E.schleier(k, a, farbe)                          milchiger Schnee ueber allem, was bisher gemalt ist (Nebel in Schichten); a Zahl oder Keyframes
+// E.schal(k, f, farbe, o)                          Schalende flattert vom Hals in Windrichtung (f = Figur). o: { lang, kraft 0..1.5, seed }
+// E.fahne(k, welt, farbe, o)                       Bambusstange mit flatterndem Tuch, 1,5 m
+module.exports = (T, H) => {
+  const { rnd } = T, E = {}, HALT = ['down', 'hips', 'crossed', 'hug', 'behind', 'down', { L: [-.3, .5, 'fist', 0, 'front'], R: [-.25, .56, 'fist', 0, 'front'] }], GES = ['neutral', 'curious', 'smile', 'happy', 'deadpan', 'worried', 'surprised'];
+  E.wind = k => k.p3(1, -7, 0).x > k.p3(-1, -7, 0).x ? 1 : -1;
+  E.schnee = (k, tiefe, dichte = .4, o = {}) => k.fx('schneetreiben', { wind: E.wind(k) * (o.staerke || 3), dichte: Array.isArray(dichte) ? k.wkf(dichte) : dichte, boeen: .6, tiefe, ...o });
+  E.kinder = (k, L, o = {}) => { const F = L.map(q => ({ q, z: k.p3(...(Array.isArray(q.welt[0]) ? k.wkf(q.welt) : q.welt)).z })).sort((a, b) => b.z - a.z); return F.map(({ q, z }) => { const { i, ...r } = q, f = H.A(k, 'wk' + i, q.welt, { talk: false, arms: HALT[(i * 5 + 2) % HALT.length], emo: GES[(i * 3 + 1) % GES.length], tilt: (rnd(i) - .5) * 10, kopf: (rnd(i + 30) - .5) * 30, ...r }); if (o.atem !== false && f && z < 11) H.atem(k, f, { takt: 2.2 + rnd(i + 60) * 1.3, t0: -rnd(i + 90) * 3, blick: Math.sin((f.dreh || 0) * Math.PI / 180) < 0 ? -1 : 1 }); return f; }); };
+  E.reihen = (x0, y0, dx, n) => Array.from({ length: 2 * n }, (_, j) => [x0 + Math.floor(j / 2) * dx + (rnd(j) - .5) * .14, y0 + (j % 2 ? .38 : -.38) + (rnd(j + 40) - .5) * .12]);
+  E.kreis = (i, n, t, v = 1.1) => { const w = (i / n) * 2 * Math.PI + t * v / 2.6 + (rnd(i) - .5) * .06, r = 2.6 + (rnd(i + 9) - .5) * .3; return { welt: [-.5 + r * Math.cos(w), -8 + r * Math.sin(w)], blick: w * 180 / Math.PI + 90 }; };
+  const farbe = (f, a) => `rgba(${f},${a})`;
+  E.schleier = (k, a, f = '226,235,247') => { const v = Array.isArray(a) ? k.wkf(a) : a; if (v < .01) return; k.draw(c => { const g = c.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, farbe(f, v)); g.addColorStop(.6, farbe(f, v * .97)); g.addColorStop(1, farbe(f, v * .82)); c.fillStyle = g; c.fillRect(-60, -60, 2040, 1200); }); };
+  const tuch = (T_, c, x, y, w, L, B0, B1, t, kraft, seed, f) => { const n = 9, o = [], u = []; for (let i = 0; i <= n; i++) { const q = i / n, xx = x + w * L * q * (.55 + .45 * Math.min(1, kraft)), yy = y + q * q * L * .75 * Math.max(0, 1 - kraft) + Math.sin(t * (7 + 3 * kraft) - i * .95 + seed) * L * .085 * q * (.6 + kraft * .5), b = (B0 + (B1 - B0) * q) / 2; o.push([xx, yy - b]); u.unshift([xx, yy + b]); } T_.shape(c, T_.smooth([...o, ...u]), f, { lw: 6.5, shW: 8 }); };
+  E.schal = (k, f, fa, o = {}) => { if (!f || !f.head) return; const s = f.s || (f.ppm || 300) / 400, h = f.head, hx = h.x === undefined ? h[0] : h.x, hy = h.x === undefined ? h[1] : h.y, w = E.wind(k), sd = o.seed || 0, t = k.wt, kr = (o.kraft === undefined ? .8 : o.kraft) * (.8 + .2 * Math.sin(t * .9 + 1)); k.draw(c => { c.translate(hx, hy + 146 * s); c.scale(s, s); for (const j of [1, 0]) tuch(T, c, w * 44, j * 12, w, (o.lang || 190) * (1 - j * .25), 34, 40, t, kr, sd + j * 1.7, j ? T.shade(fa, -.16) : fa); }); };
+  E.fahne = (k, welt, fa, o = {}) => { const p = k.p3(...welt), q = k.p3(welt[0], welt[1], (welt[2] || 0) + (o.hoch || 1.5)), s = p.ppm / 400; if (p.z < .6) return; k.draw(c => { T.line(c, [[p.x, p.y], [q.x + E.wind(k) * 6 * s, q.y]], 15 * s, '#2a2540'); T.line(c, [[p.x, p.y], [q.x + E.wind(k) * 6 * s, q.y]], 8 * s, '#c9a265'); c.translate(q.x, q.y + 34 * s); c.scale(s, s); tuch(T, c, 4, 0, E.wind(k), 150, 62, 54, k.wt, o.kraft === undefined ? .9 : o.kraft, (o.seed || 0) * 2.3, fa); }); };
+  return E;
+};
