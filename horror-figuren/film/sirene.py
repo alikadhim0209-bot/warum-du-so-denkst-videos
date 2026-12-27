@@ -29,6 +29,9 @@ FOLGE = [
   ('jette', 9, 0.15),       # Das Seil hat einen Fingernagel.
   ('STILL2', None, 0.15),
   ('SCHRECK2', None, 0.0),  # Finger krallt, Bein hebt sich, Tritt
+  ('SIEHT', None, 0.0),     # sie sieht es, erstarrt, zuckt zusammen, zieht erschrocken die Luft ein
+  ('jette', 12, 0.0),       # Oh mein Gott ... was ist das?!
+  ('STARR', None, 0.0),     # Schrecksekunde, dreht sich um, rennt los
   ('RENNT', None, 0.0),
   ('jette', 10, 0.0),       # Marten, es laeuft! Wo bist du?
   ('marten', 4, 0.70),      # Ich bin hier oben.
@@ -47,7 +50,7 @@ FOLGE = [
   ('STILL4', None, 0.05),
   ('SCHRECK4', None, 0.0),  # der zweite Mast beugt sich herunter und klappt auf
 ]
-EXTRA = dict(AUFTAKT=.55, GEHT=2.6, MAST=2.2, STILL1=1.1, SCHRECK1=2.6, ZAEHLT=.7, LOCH=2.0, OBEN=2.2, KLETTERT=4.2, STILL2=1.3, SCHRECK2=4.6, RENNT=5.2, GERAET=1.0, TROPFEN=1.7, STILL3=1.5, SCHRECK3=2.6, DORF=2.6, TUEREN=2.8, STILL4=1.6, SCHRECK4=5.2)
+EXTRA = dict(AUFTAKT=.55, GEHT=2.6, MAST=2.2, STILL1=1.1, SCHRECK1=2.6, ZAEHLT=.7, LOCH=2.0, OBEN=2.2, KLETTERT=4.2, STILL2=1.3, SCHRECK2=4.6, SIEHT=1.05, STARR=1.75, RENNT=5.2, GERAET=1.0, TROPFEN=1.7, STILL3=1.5, SCHRECK3=2.6, DORF=2.6, TUEREN=2.8, STILL4=1.6, SCHRECK4=5.2)
 _k = "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"; _f = "highpass=f=380,lowpass=f=3100,equalizer=f=1500:t=q:w=1:g=4"
 FILTER = dict(jette=_k, marten=_f, funkw=_f, heim=_k, wanderer="highpass=f=140,lowpass=f=5200,aecho=0.9:0.6:170|330:0.22|0.12", ruf="highpass=f=260,lowpass=f=4200,equalizer=f=1200:t=q:w=1:g=4,aecho=0.9:0.7:210|430|690:0.32|0.20|0.12")
 NACH = 0.0; PRAE = 'sirene-'; TEMPO = 1.0; FPS = 30; LAUT = {}

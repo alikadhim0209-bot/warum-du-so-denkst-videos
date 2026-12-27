@@ -148,18 +148,20 @@ def n3():
     f = Figur(dict(id='si.n3', name='N3', kopf=1.0, makro=dict(gender=1, age=.52, muscle=.65, weight=.6, height=.62))); f.striche_gesicht().augen().mund()
     f.haar(dict(pony=30, seite=6, hinten=-24, farbe='#15100f', breite=12, wild=.3, dicke=.10, reihen=3, stirn=44), 5); f.kleid('toigo_wool_pants', ['#4a4e57'], lift=.04); f.kleid('elvs_crude_t-shirt_male', ['#b4873c']); f.kleid('shoes03', ['#d8d4cc', '#2c2c30']); f.fertig(AUS + 'n3.glb')
 KO['si.wanderer'] = K_(dict(kopf=[('breit', .35), ('birne', .35)], kiefer=[('breit', .4), ('doppel', .25)], augen=[('schlupf', .3), ('saecke', .8)], nase=[('knolle', .5), ('gross', .3)], mund=[('breit', .2)], ohr=('gross', .4), wange=[('pausbacken', .3)], koerper=['fass']),
-    dict(form='gerade', brauen=.10, braue='#8d867c', lidform='haengend', nase='knolle', falten=3, stirn=3, ringe=2, ecken=0, kinn=0), dict(haut='#cf9a7c', lippe='#a0655a', wange='#cc6f5b', ringstark=.45, ring='#7a4d56'), augen=dict(rp=.13, ri=.40, iris='#5d7f94', weiss='#ede2d6'))
+    dict(form='gerade', brauen=.055, braue='#8d867c', lidform='haengend', nase='knolle', falten=3, stirn=3, ringe=2, ecken=0, kinn=0), dict(haut='#cf9a7c', lippe='#a0655a', wange='#cc6f5b', ringstark=.45, ring='#7a4d56'), augen=dict(rp=.13, ri=.40, iris='#5d7f94', weiss='#ede2d6'))
 def wanderer():
     # Der Vermisste, 61: grauer Bart, Strickmuetze, Wanderjacke, Rucksackgurte. Nur fuer das Foto auf dem Zettel
     f = Figur(dict(id='si.wanderer', name='Wanderer', kopf=1.0, makro=dict(gender=1, age=.80, muscle=.5, weight=.62, height=.55))); haut_leben(f, 51, '#b9604c', '#b58a72')
     rng = np.random.default_rng(4)   # dichter, breiter Vollbart: Backen, Kinn, Schnurrbart, Mund frei
-    for i in range(1500):
+    for i in range(2300):
         x = rng.uniform(-.80, .80); y = rng.uniform(5.98, 6.98); ax = abs(x)
-        if ax < .27 and 6.46 < y < 6.66 or ax < .30 and y > 6.80 or ax >= .30 and y > 6.50 + (ax - .30)*.95 or y < 6.0 + ax*.30: continue
-        f.st.strich([(x, y), (x*1.015, y - .055), (x*1.04, y - .115)], .030, ['#5b5650', '#79736b', '#918b82', '#a7a198'][i % 4], 4, 'ende')
+        if ax < .27 and 6.46 < y < 6.66 or ax < .30 and y > 6.80 or ax >= .30 and y > 6.50 + (ax - .30)*.95 or y < 6.0 + ax*.30 or ax > .60: continue
+        g_ = i < 800
+        if g_ and ax > .44: continue
+        f.st.strich([(x, y), (x*1.015, y - .055), (x*1.04, y - .115)], .075 if g_ else .026, ['#5d5851', '#6a645c'][i % 2] if g_ else ['#6f6961', '#857f76', '#9a948b', '#aaa49b'][i % 4], 5, 'mitte' if g_ else 'ende', heben=.02 if g_ else .05)
     f.striche_gesicht().augen().mund(zahn='#e6dabc'); f.haar(dict(pony=40, seite=-10, hinten=-30, farbe='#8f8a83', breite=13, wild=.8, dicke=.06, reihen=3, stirn=44), 9)
     f.kleid('toigo_wool_pants', ['#4b463c'], lift=.04); f.kleid('toigo_ankle_boots_male', ['#4a3425', '#2c2a30']); h, o = f.g('Hips')[1], f.g('Neck')[1]; ab, ma = aermel(f, .26)
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > h - .62) & ma(V), ab, '#7a3b22', falten=.06, glatt=5, saum=lambda P, C: np.where((P[:, 1] > o - 1.55)[:, None], hexc('#3b4a3c'), C)); t = f.teile['kleidung'][-1]; buendchen(f, t, '#2c382e'); kragenring(f, '#3b4a3c', h=.52, auf=22, r0=.70, r1=.90)
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > h - .62) & ma(V), ab, '#7a3b22', falten=.06, glatt=5, saum=lambda P, C: np.where((P[:, 1] > o - 1.55)[:, None], hexc('#3b4a3c'), C)); t = f.teile['kleidung'][-1]; f.huelle(lambda V: region(f, 'Neck', 'Spine2', 'Shoulder', ab=.35) & (V[:, 1] > o - .75) & (V[:, 1] < o + .42), .05, '#25282c', glatt=2); buendchen(f, t, '#2c382e'); kragenring(f, '#3b4a3c', h=.52, auf=22, r0=.70, r1=.90)
     for sg in (1, -1):   # Rucksackgurte
         ys = np.linspace(o - .10, h + 1.0, 18); V = []; T = []; W = []; C = []
         for y in ys:
