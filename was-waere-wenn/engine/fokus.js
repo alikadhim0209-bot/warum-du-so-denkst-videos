@@ -13,6 +13,7 @@ const weg = (w, t, d) => { if (typeof w === 'number') return w; if (!w) w = [0, 
 const E = C.loadEpisode(EP), aus = []; let ohne = 0;
 for (const s of E.shots) {
   const e = { kap: s.ch.id, t0: +s.t0.toFixed(3), t1: +s.t1.toFixed(3), x: .5 }; aus.push(e); const F = s.opt.fahrt && fahrt(s.opt.fahrt); if (s.opt.fahrt && !F) { e.ganz = true; ohne++; continue; }
+  if (s.opt.fahrt) require('./tuer').anschliessen(s);                       // k.tuer (Version 4), sonst brechen Szenen mit Tueren hier ab
   const fn = s.fn, P = {}; let t = 0, rec = null, n = 0, koepfe = [];
   F3.leer = () => ({ kam: bei(F, rec ? weg(rec.weg !== undefined ? rec.weg : s.opt.weg, t, s.d) : 0), F });
   s.fn = k => { if (!rec) return fn(k); k.t = t; k.T = s.t0 + t; let w = t; for (const [a, b] of rec.freeze) if (t > a) w -= Math.min(t, b) - a; k.wt = Math.max(0, w); E.active = s.ch.lines.find(l => k.T >= l.t0 && k.T < l.t1) || null;
