@@ -3,9 +3,9 @@
 Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 2, stumme Bewegungsvorschau. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
 ## Fühlt sich neu an (Regel 14)
-- **Was ist neu?** Etwas im Keller frisst Licht.
+- **Was ist neu?** Etwas im Keller frisst Licht. Erster Satz: „Juri, hier gehen die Lampen aus.“
 - **Was glauben alle falsch?** Der Hausmeister hilft. In Wahrheit opfert er sie.
-- **Was läuft ab?** Eine Birne nach der anderen geht aus, am Ende brennt nur noch eine.
+- **Was läuft ab?** Eine Birne nach der anderen geht aus, schon in den ersten zwei Sekunden. Am Ende brennt nur noch eine.
 - **Was ist der Beweis?** Die verschluckte Birne leuchtet durch den Hals des Wesens.
 
 **Titel:** Rote oder grüne Tür? Nur hinter einer kommst du raus.
@@ -59,14 +59,14 @@ Ava, Markus, Christian Plasa und Timo bleiben frei, sie gehören zu Folge 1.
 
 **Das Wesen (neue Idee):** Zu lange Arme, Haut grau und dünn wie Pergament. Es hat keine Augen, dort ist die Haut zugewachsen. Der Kiefer hängt weit herunter, die Zähne sind **gebogene Scherben von Glühbirnen**. Hat es eine Birne geschluckt, leuchtet sie orange durch den Hals und beleuchtet sein Gesicht von unten. Kein Blut. Es trägt den **verblichenen Rest einer Latzhose im selben Schnitt wie Kolbs**: der Hausmeister vor ihm. Niemand spricht es aus, wer genau hinsieht, merkt es (passt zu „Jetzt sind Sie dran“).
 
-**Sprechtext:** 616 Zeichen (Ronja 383, Herr Kolb 187, Juri 46). Grenze 1.250. Der Anfang ist kürzer als in der ersten Fassung, damit niemand hetzt: gerechnet mit ruhigen 14 Zeichen je Sekunde bleibt nach jedem Satz mindestens 0,5 s Luft. Wird ein Satz länger gesprochen, rückt das Bild nach, nie der Satz.
+**Sprechtext:** 622 Zeichen (Ronja 404, Herr Kolb 187, Juri 31). Grenze 1.250. Der Anfang ist kürzer als in der ersten Fassung, damit niemand hetzt: gerechnet mit ruhigen 14 Zeichen je Sekunde bleibt nach jedem Satz mindestens 0,5 s Luft. Wird ein Satz länger gesprochen, rückt das Bild nach, nie der Satz.
 
 ## Drehbuch
-Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Räder · Hof“)**.
+Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Welche Birne wann fehlt (von der Kellertür aus gezählt): 5 und 4 am Anfang, 2 bei 0:47, 1 und 3 beim Rennen, 6 ist die letzte vor den Türen. Was aus ist, bleibt aus, die Fassung bleibt leer. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Räder · Hof“)**.
 
 | Zeit | Bild | Handlung | Text | Ton |
 |---|---|---|---|---|
-| 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zur grünen Tür | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. Weit hinten geht lautlos eine Lampe aus, sie merkt es nicht | **Juri:** Noch im Keller? · **Ronja:** Ja, gleich. | Karton schabt, Rohre knacken, dünnes Quietschen wie eine Birne in der Fassung |
+| 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zu beiden Türen | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. **Das Neue zuerst:** Hinter ihr flackert eine Lampe und ist weg (0,55 s), dann die nächste, näher (1,55 s). Der Gang wird dunkler, die Fassungen sind leer. Ronja dreht kurz den Kopf hin | **Ronja:** Juri, hier gehen die Lampen aus. (danach 0,5 s Luft bis zum Schreck) | Karton schabt; zweimal deutlich das Quietschen einer Birne in der Fassung, in den Pausen des Satzes, nie über einem Wort |
 | 0:03 | gleiches Bild, dann weit | **Schreck 1.** Ein langer blasser Arm schießt aus der Lücke auf sie zu und packt dann das Handy. Ronja zuckt zurück, der Karton fällt | – | Schlag aus drei Schichten: Latte, Griff, ihr Schreckatem |
 | 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
 | 0:09 | von der Kellertür aus, sie kommt auf die Kamera zu | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
@@ -80,7 +80,7 @@ Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der De
 | 0:36 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
 | 0:40 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
 | 0:45 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer: **erst jetzt sieht man das Gesicht.** Gebückt tastet es mit der freien Hand nach ihr | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
-| 0:51 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die Birnen aus, eins, zwei, drei | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
+| 0:51 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die letzten beiden Birnen im Gang aus, eine nach der anderen | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
 | 0:57 | weit, zwei Sekunden | Gangende. Zwei Türen, links Rot, rechts Grün, darüber die letzte Birne | – | nur Herzrasen und Atem |
 | 1:00 | halbnah links | Ohr an der roten Tür. Drinnen pfeift ein Atem wie der von Kolb. Als sie fragt, hört er auf. Darunter ein zweiter, viel tieferer | **Ronja:** Herr Kolb? Sind Sie das? | Pfeifatem, stockt, tiefes Brummen (Heizkessel oder nicht?) |
 | 1:07 | halbnah rechts | Es klingelt hinter Grün. Licht flackert unter der Tür. Ein Papier am Boden bewegt sich im Luftzug | **Ronja:** Mein Handy! Das ist Juri! Und da kommt Luft durch. Da geht es raus. | Klingeln durch Holz, Luftzug |
