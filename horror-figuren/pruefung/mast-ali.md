@@ -36,3 +36,5 @@ Fertig: `df084fc18cbd501dc3250b7232334bcb76454713/horror-figuren/sirene.mp4`, 2:
 
 ## Alis Antwort über die Videozentrale, 27.12.
 „Ich höre nirgens herzen rasen“. Ursache: Der Herzschlag war im Film, lag aber fast ganz unter 200 Hz. Wird mit `herzrasen_handy` ersetzt, sonst nichts ändern. Noch kein Ja zum Einplanen.
+
+**Stand 27.12., 15:15 Uhr:** Herzrasen neu, `512dc55db354e808d094a4fd1272d53ffa54b53c`, Ali zum Anhören geschickt. In Arbeit: animierte Untertitel (feste Regel), 1:02 etwas verständlicher, Abhaken nach FEHLERLISTE.md.
