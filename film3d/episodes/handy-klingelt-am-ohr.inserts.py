@@ -2,6 +2,7 @@
 s7: a finger comes from the right, presses the bell on the word 'klingelt' and goes away again"""
 import sys, os, math, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R, R+'/lib']; os.chdir(R)
+import bpy
 from mathutils import Matrix
 import props_bewegt as V, props_regie as Q
 SL = 'handy-klingelt-am-ohr'; T = json.load(open(f'episodes/{SL}.timing.json')); a, b = T['shots']['s7']; N = round((b-a)*24)+2; Z = round((T['lines']['l7']['words'][1]['start']-a)*24)

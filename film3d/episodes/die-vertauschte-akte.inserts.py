@@ -41,7 +41,7 @@ def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, SCHW(), .200, d, yaw=-4, z=.0022
 @I_('s15')
 def _(S, d):
     from PIL import ImageDraw; import props_texte as X; f = f"{G.R}/cache/gfx/akte_aufgabe.png"; im = G.paper(1240, 1754, (250, 249, 244), 4, .8); [X.hand_lines(im, [q], 120, y, 'kalam', 185, (36, 56, 140), 1.35, 3, bold=1) for q, y in (('9 × (8 + 5)', 190), ('= ?', 830))]; im.save(f)
-    mappe(S, 'Emil'); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .40, .60); schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth'))
+    mappe(S, 'Emil'); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .40, .60); import props_bewegt as V; S.papier = o; S.schreibhand = V.neue(lambda: schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth')))[0]
 def b15(S, d, rec):
     """Ruth's pen comes down and writes the question mark on the word 'schreibt'; ink appears at the tip only"""
     import numpy as np, cv2, props_bewegt as V, props_texte as X
@@ -53,7 +53,7 @@ def b15(S, d, rec):
     def stufe(k):
         if k not in B_: r = im.copy(); s = wo > k; r[ys[s], xs[s]] = papier+np.random.default_rng(1).normal(0, 1.5, (s.sum(), 1)); B_[k] = f"{G.R}/cache/gfx/akte_aufgabe_{k}.png"; cv2.imwrite(B_[k], r.clip(0, 255).astype('u1'))
         return B_[k]
-    o = next(q for q in V.gruppe(rec, 'blatt') if 'bw' in q); F = V.fest(V.gruppe(rec, 'hand', 'stift')); t0 = ecke(o, .40, .60)
+    o = S.papier; F = V.fest(S.schreibhand); t0 = ecke(o, .40, .60)
     def set_(f):
         k = int(round(59*V.lin(f, f1, f1+13))) if f >= f1 else -1; V.bild(voll, stufe(k)); q = K[max(k, 0)]; g = 1-V.weich(f, 4, f1-1); c = V.weich(f, f1+14, n)
         V.setze(F, Matrix.Translation(ecke(o, q[0]/w, q[1]/h)-t0+Vector((.030*g+.010*c, -.034*g-.012*c, .012*min(1, g*2.5)+.006*c))))
