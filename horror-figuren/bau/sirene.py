@@ -34,7 +34,7 @@ def armlage(f, P):
     L = np.full(len(P), -9.)
     for s in ('Left', 'Right'):
         a, e, h = f.g(s + 'Arm'), f.g(s + 'ForeArm'), f.g(s + 'Hand'); m = (P[:, 0]*np.sign(e[0]) > abs(a[0])*1.02)
-        d = h - e; u = ((P - e)@d)/(d@d); d2 = e - a; v = ((P - a)@d2)/(d2@d2) - 1; L = np.where(m, np.where(u > 0, u, np.minimum(v, 0)), L)
+        d = h - e; u = ((P - e)@d)/(d@d); d2 = e - a; v = ((P - a)@d2)/(d2@d2) - 1; nah = np.where(u > 0, np.linalg.norm(P - e - np.outer(u, d), axis=1), 0) < 1.15; L = np.where(m & nah, np.where(u > 0, u, np.minimum(v, 0)), L)
     return L
 def streif(f, t, p, d, b, farbe, ab=.03, maske=None, n=56):
     """Leuchtstreifen als eigener Ring um ein Kleidungsteil: Mitte p, Achse d, halbe Breite b (dm)."""
@@ -47,12 +47,32 @@ def streif(f, t, p, d, b, farbe, ab=.03, maske=None, n=56):
     for k in range(3):
         for i in range(n): a, e = k*n + i, k*n + (i+1) % n; T += [(a, e, a+n), (e, e+n, a+n)]
     f.dazu('streifen', Teil(np.array(V), T, np.array(C), np.array(G), kante=.5))
+def aermel(f, ab=.24, bund=.075, bis=.90):
+    """Abstand des Stoffs zum Arm: oben locker, zum Handgelenk hin eng, damit nie ein leeres Rohr zu sehen ist. Liefert (abstand, maske)"""
+    def d(P): L = armlage(f, P); u = np.clip((L - .15)/.65, 0, 1); return np.where(L > -5, ab + (bund - ab)*u*u*(3 - 2*u), ab)
+    return d, lambda V: armlage(f, V) < bis
+def buendchen(f, t, farbe, bis=.90, breite=.17, amt=None):
+    """Gestricktes Buendchen am Handgelenk: sitzt auf der Haut, ist vorn geschlossen (Stoff laeuft bis in die Haut hinein)."""
+    n = 40; Vb = f.V; LK = armlage(f, Vb); LS = armlage(f, t.V)
+    for sd in ('Left', 'Right'):
+        e, h = f.g(sd + 'ForeArm'), f.g(sd + 'Hand'); d = (h - e)/np.linalg.norm(h - e); lang = np.linalg.norm(h - e); r = np.array([0, 0, 1.]); r -= d*(r@d); r /= np.linalg.norm(r); q = np.cross(d, r)
+        seite = Vb[:, 0]*e[0] > 0; j = np.where(seite & (abs(LK - bis) < .13))[0]; P = Vb[j] - e; ach = P@d; m0 = (P - np.outer(ach, d)).mean(0); X = P - np.outer(ach, d) - m0; w = np.arctan2(X@q, X@r); R = np.linalg.norm(X, axis=1); W = f.W[j]
+        js = np.where((t.V[:, 0]*e[0] > 0) & (abs(LS - (bis - breite/lang*1.6)) < .09))[0]; Q = t.V[js] - e; Q = Q - np.outer(Q@d, d) - m0; wq = np.arctan2(Q@q, Q@r); Rq = np.linalg.norm(Q, axis=1)
+        rad = lambda w, R, a: max((np.where(np.cos(w - a) > .90, R*np.cos(w - a), 0)).max(), np.median(R)*.8)
+        rh = np.array([rad(w, R, 2*np.pi*i/n) for i in range(n)]); rs = np.array([rad(wq, Rq, 2*np.pi*i/n) for i in range(n)]) if len(js) else rh + .08; K = np.array([1, 2, 3, 2, 1])/9.; gl = lambda x: np.convolve(np.r_[x[-2:], x, x[:2]], K, 'valid'); rh, rs = gl(rh), np.maximum(gl(rs), gl(rh) + .04)
+        V, T, C, G = [], [], [], []; reihen = [(-breite*1.75, rs - .03, 0), (-breite*1.55, rs + .035, 0), (-breite*1.2, rs + .03, 0), (-breite*.95, rh + .075, 1), (0, rh + .060, 1), (breite*.75, rh + .055, 1), (breite*.95, rh + .030, 1), (breite*.98, rh - .05, 2), (breite*.70, rh*.45, 2)]
+        for o, rr, art in reihen:
+            for i in range(n):
+                a = 2*np.pi*i/n; g = rr[i] + (.012*(-1)**i if art == 1 else 0); p = e + d*(bis*lang + o) + m0 + (r*np.cos(a) + q*np.sin(a))*g; V.append(p); C.append(hexc(farbe)*(.8 if art == 1 and i % 2 else .55 if art == 2 else 1)); G.append(W[((Vb[j] - p)**2).sum(1).argmin()])
+        for k in range(len(reihen) - 1):
+            for i in range(n): a, b = k*n + i, k*n + (i+1) % n; T += [(a, b, a+n), (b, b+n, a+n)]
+        f.dazu('kleidung', Teil(np.array(V), T, np.array(C), np.array(G), kante=.7))
 def jacke(f):
-    h, o = f.g('Hips')[1], f.g('Neck')[1]
+    h, o = f.g('Hips')[1], f.g('Neck')[1]; abst, maske = aermel(f)
     def saum(P, C):
         C = C.copy(); L = armlage(f, P); y = P[:, 1]; t = L < -1.5
         C[(L > .93)] = hexc('#10182c'); C[t & (y < h - .42)] = hexc('#141d36'); return C
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > h - .62), .24, NAVY, saum=saum, falten=.05, glatt=5)
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > h - .62) & maske(V), abst, NAVY, saum=saum, falten=.05, glatt=5); buendchen(f, f.teile['kleidung'][-1], '#1a2440')
     kragenring(f, '#26355a', h=.50, auf=20, r0=.66, r1=.84); t = f.teile['kleidung'][-1]
     t = max(f.teile['kleidung'][1:], key=lambda q: len(q.V)); LL = armlage(f, t.V); iA = [i for i, q in enumerate(f.kn) if q.endswith(('Arm', 'Hand')) or 'Hand' in q]; amt = t.W[:, iA].sum(1); rumpf = amt < .35
     for y in (h + .32, h + 1.95): m = np.array([0, y, t.V[rumpf & (abs(t.V[:, 1] - y) < .3)][:, 2].mean()]); streif(f, t, m, (0, 1, 0), .24, GELB, .02, rumpf); streif(f, t, m, (0, 1, 0), .10, SILBER, .045, rumpf)
@@ -88,7 +108,7 @@ def jette():
 
 def bademantel(f, farbe, saumf):
     def s(P, C): C = C.copy(); L = armlage(f, P); C[(L > .80)] = hexc(saumf); C[P[:, 1] < f.V[:, 1].min() + 4.2] = hexc(saumf); return C
-    mantel(f, farbe, .20, 3.9, .32, saum=s); y = f.g('Hips')[1] + .75; P = np.vstack([t.V for t in f.teile['kleidung'][-4:]]); V = []; T = []; n = 48   # Guertel
+    n0 = len(f.teile.get('kleidung', [])); mantel(f, farbe, .20, 3.9, .32, saum=s); buendchen(f, f.teile['kleidung'][n0], saumf, bis=.93, breite=.20); y = f.g('Hips')[1] + .75; P = np.vstack([t.V for t in f.teile['kleidung'][-4:]]); V = []; T = []; n = 48   # Guertel
     q = P[(abs(P[:, 1] - y) < .3) & (abs(P[:, 0]) < f.g('LeftArm')[0]*1.05 if f.g('LeftArm')[0] > 0 else (abs(P[:, 1] - y) < .3))]; rx, rz0, rz1 = abs(q[:, 0]).max() + .05, q[:, 2].min() - .05, q[:, 2].max() + .05
     for i in range(n):
         a = 2*np.pi*i/n; x, z = np.sin(a)*rx, (rz1 if np.cos(a) > 0 else -rz0)*np.cos(a)
@@ -127,5 +147,25 @@ def n2():
 def n3():
     f = Figur(dict(id='si.n3', name='N3', kopf=1.0, makro=dict(gender=1, age=.52, muscle=.65, weight=.6, height=.62))); f.striche_gesicht().augen().mund()
     f.haar(dict(pony=30, seite=6, hinten=-24, farbe='#15100f', breite=12, wild=.3, dicke=.10, reihen=3, stirn=44), 5); f.kleid('toigo_wool_pants', ['#4a4e57'], lift=.04); f.kleid('elvs_crude_t-shirt_male', ['#b4873c']); f.kleid('shoes03', ['#d8d4cc', '#2c2c30']); f.fertig(AUS + 'n3.glb')
+KO['si.wanderer'] = K_(dict(kopf=[('breit', .35), ('birne', .35)], kiefer=[('breit', .4), ('doppel', .25)], augen=[('schlupf', .3), ('saecke', .8)], nase=[('knolle', .5), ('gross', .3)], mund=[('breit', .2)], ohr=('gross', .4), wange=[('pausbacken', .3)], koerper=['fass']),
+    dict(form='gerade', brauen=.10, braue='#8d867c', lidform='haengend', nase='knolle', falten=3, stirn=3, ringe=2, ecken=0, kinn=0), dict(haut='#cf9a7c', lippe='#a0655a', wange='#cc6f5b', ringstark=.45, ring='#7a4d56'), augen=dict(rp=.13, ri=.40, iris='#5d7f94', weiss='#ede2d6'))
+def wanderer():
+    # Der Vermisste, 61: grauer Bart, Strickmuetze, Wanderjacke, Rucksackgurte. Nur fuer das Foto auf dem Zettel
+    f = Figur(dict(id='si.wanderer', name='Wanderer', kopf=1.0, makro=dict(gender=1, age=.80, muscle=.5, weight=.62, height=.55))); haut_leben(f, 51, '#b9604c', '#b58a72')
+    rng = np.random.default_rng(4)   # dichter, breiter Vollbart: Backen, Kinn, Schnurrbart, Mund frei
+    for i in range(1500):
+        x = rng.uniform(-.80, .80); y = rng.uniform(5.98, 6.98); ax = abs(x)
+        if ax < .27 and 6.46 < y < 6.66 or ax < .30 and y > 6.80 or ax >= .30 and y > 6.50 + (ax - .30)*.95 or y < 6.0 + ax*.30: continue
+        f.st.strich([(x, y), (x*1.015, y - .055), (x*1.04, y - .115)], .030, ['#5b5650', '#79736b', '#918b82', '#a7a198'][i % 4], 4, 'ende')
+    f.striche_gesicht().augen().mund(zahn='#e6dabc'); f.haar(dict(pony=40, seite=-10, hinten=-30, farbe='#8f8a83', breite=13, wild=.8, dicke=.06, reihen=3, stirn=44), 9)
+    f.kleid('toigo_wool_pants', ['#4b463c'], lift=.04); f.kleid('toigo_ankle_boots_male', ['#4a3425', '#2c2a30']); h, o = f.g('Hips')[1], f.g('Neck')[1]; ab, ma = aermel(f, .26)
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > h - .62) & ma(V), ab, '#7a3b22', falten=.06, glatt=5, saum=lambda P, C: np.where((P[:, 1] > o - 1.55)[:, None], hexc('#3b4a3c'), C)); t = f.teile['kleidung'][-1]; buendchen(f, t, '#2c382e'); kragenring(f, '#3b4a3c', h=.52, auf=22, r0=.70, r1=.90)
+    for sg in (1, -1):   # Rucksackgurte
+        ys = np.linspace(o - .10, h + 1.0, 18); V = []; T = []; W = []; C = []
+        for y in ys:
+            for x in (sg*.86 - .13, sg*.86 + .13): q = t.V[(abs(t.V[:, 0] - x) < .22) & (abs(t.V[:, 1] - y) < .22) & (t.V[:, 2] > 0)]; V.append((x, y, (q[:, 2].max() if len(q) else (V[-2][2] if len(V) > 1 else .8)) + .05)); C.append(hexc('#23262b')); u = np.clip((y - h)/2.2, 0, 1); W.append(f.nur('Hips')*(1-u) + f.nur('Spine2')*u)
+        for i in range(17): a = 2*i; T += [(a, a+1, a+2), (a+1, a+3, a+2)]
+        f.dazu('gurt', Teil(np.array(V), T, np.array(C), np.array(W), kante=1.))
+    hut(f, [(1.12, -.12), (1.17, .02), (1.17, .20), (1.10, .25), (1.09, .48), (.98, .74), (.66, .95), (0, 1.03)], ['#3f5a63', '#3f5a63', '#2c434b'], e=24, neig=-5); f.fertig(AUS + 'wanderer.glb')
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['jette', 'marten', 'n1', 'n2', 'n3']: globals()[n]()
