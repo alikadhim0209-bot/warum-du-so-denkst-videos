@@ -43,10 +43,10 @@ so(63.6, .04); tr(69.46, norm(filt(hz, 700, 7000)), .05, 'Finger an der Nadel');
 S = Schritte(KL); L = json.load(open(B + '/schritte.json')); EV += S.setze(fx, [q for q in L if q[1] == 'ronja' and not T3 < q[0]], boden='holz', laut=.080)
 # rennt im Schnee: jeder Tritt genau auf dem Bild (Zeiten aus TRI() im Film), dazu das Rauschen dazwischen
 tief = norm(filt(ab_('schritt_holz_3', .30), 38, 420))
-for i, t in enumerate((83.87, 84.15, 84.38, 84.61, 84.85, 85.15, 85.33, 85.56, 85.81)): S.setze(fx, [[t, 'wesen', 'Left' if i % 2 else 'Right', 'x', 'rennen']], boden='schnee', laut=.12); tr(t, tief, .10, 'Tritt im Schnee', .1)
+for i, t in enumerate((83.87, 84.15, 84.38, 84.61, 84.85, 85.15, 85.33, 85.56, 85.81)): S.setze(fx, [[t, 'wesen', 'Left' if i % 2 else 'Right', 'x', 'rennen']], boden='schnee', laut=.27); tr(t, tief, .24, 'Tritt im Schnee', .1)
 # Blut: nasses Klatschen genau beim Zupacken, zwei Nachspritzer, dann einzelne Tropfen
 bl = norm(ab_('splat_blut', .5, aus=.2)); na = norm(filt(st('kauen_nass_1', .66, .84, .004, .10), 200, 7000)); FA = ZT.get('FASS', 110.769)
-tr(FA, bl, .55, 'Blut klatscht an die Wand', -.1); leg(fx, FA + .02, np.interp(np.arange(0, len(bl) - 1, .62), np.arange(len(bl)), bl), .38, -.1); leg(fx, FA + .03, na, .22, -.2); tr(FA + .25, bl, .26, 'Nachspritzer', .1, 1.15); tr(FA + .42, bl, .17, None, -.3, .85)
+tr(FA, bl, 1.15, 'Blut klatscht an die Wand', -.1); leg(fx, FA + .02, np.interp(np.arange(0, len(bl) - 1, .62), np.arange(len(bl)), bl), .85, -.1); leg(fx, FA + .03, na, .45, -.2); tr(FA + .25, bl, .60, 'Nachspritzer', .1, 1.15); tr(FA + .42, bl, .42, None, -.3, .85)
 tp_ = ab_('wassertropfen_1', .22, aus=.12)
 for i, (t, g) in enumerate(((112.62, .075), (113.52, .06), (114.95, .07), (116.9, .055), (118.75, .045), (121.6, .04), (123.9, .035))): tr(t, tp_, g, 'Tropfen' if g > .05 else None, -.2, .78 + .05*(i % 3))
 rs = k('rennen_schnee_schwer_1'); r0 = schn(a('lauf')); teppich(wes, rms(filt(rs, 60, 5000)), r0, schn(a('R11')), [(r0, .7), (r0 + 1, 1), (r0 + 2, .6)], .022, .5, 0, .02, .08); teppich(wes, rms(filt(rs, 50, 900)), schn(a('F9')), T3 - 1.0, [(schn(a('F9')), .1), (96, .35), (a('R14'), .9), (T3 - 1.0, 1.4)], .020, 1.5, .4, .5, .05)
@@ -89,6 +89,7 @@ bis(hz_[1], 84, 95.9, .026, (.5, 1)); bis(ge[1], 84, 95.9, .014); bis(hz_[0], 95
 for t, d in ((T1, .90), (T2, 1.35), (T3, .75), (T4, 2.0)): leer(mus, t, d, .04); leer(at, t, min(d, .7), .5)
 leer(fx, T3, .78, .10, .10); leer(wes, T3, .78, .10, .06); leer(amb, T3, .72, .30, .3); leer(amb, T4, 1.6, .25, .35)
 leg(amb, T4 - 1.45, norm(rand(filt(k('diele_knarrt')[int(.2*SR):int(1.3*SR)], 200, 2600), .1, .3)), .010, -.3)
+wes *= np.interp(np.arange(N)/SR, [FA - .05, FA, FA + .38, FA + .62], [1, .30, .30, 1])[:, None]   # der Schrei macht dem Klatschen Platz
 # ---- Schreckmomente
 kurz = lambda x: x[max(0, int((anschlag(x) - .03)*SR)):][:int(3.2*SR)]
 def schreck(t, L, g, halten, weg, laut=None): z = np.zeros((N, 2)); schlag(z, t, [kurz(k(q) if isinstance(q, str) else q) for q in L], laut or [.65] + [1]*(len(L) - 1)); z = np.tanh(z*3.2)*.32; q = np.arange(N)/SR; z *= np.interp(q, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
@@ -110,6 +111,8 @@ for n_, gn, pan in (('ronja', 1.05, 0), ('flo', 1.05, .10)):
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); sp *= np.clip(.062/np.maximum(h, 1e-6), None, 1)[:, None]**.75*1.4; duck = 1 - .5*np.clip(h/.05, 0, 1)
 b = uniform_filter1d(np.clip(maximum_filter1d(h, int(.4*SR))/.03, 0, 1), int(.25*SR)); md = 1 - .84*b; wd = 1 - .80*b; sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
 HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+ber = lambda z, t0, t1: ' '.join(f'{20*np.log10(np.sqrt((z[int(t*SR):int((t + .1)*SR)]**2).mean()) + 1e-9):.0f}' for t in np.arange(t0, t1, .1))
+for n_, z in (('fx', fx), ('wes', wes), ('mus', mus), ('amb', amb), ('sch', sch)): print(n_, 'Lauf', ber(z, 83.8, 86), '| Blut', ber(z, 110.6, 111.6))
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); R = [(q, int(z['a']*SR), int(z['b']*SR)) for q, z in Z.items() if z.get('w')]
 print('Abstand Stimme zu allem dB:', ' '.join(f'{q}:{db(sp[i:j]*.92) - db(HG[i:j]):.0f}' for q, i, j in R)); print('Musik unter Stimme dB:', ' '.join(f'{q}:{db(sp[i:j]*.92) - db((mus*md[:, None])[i:j]):.0f}' for q, i, j in R)); print('Raum unter Stimme dB:', ' '.join(f'{q}:{db(sp[i:j]*.92) - db((amb*(1 - .45*b)[:, None])[i:j]):.0f}' for q, i, j in R)); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))
