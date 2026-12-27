@@ -56,3 +56,22 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 #Horrorgeschichte #Gruselgeschichte #Doppelgänger #DunkleAkte
 
 **Erster Kommentar:** Ab wann hast du es gemerkt? Schreib die Stelle in die Kommentare. 👀 Like, teile und folge für die nächste Geschichte.
+
+
+## Kapitel (ganzer Film, 7:47)
+
+0:00 Zwei Väter an der Scheibe
+0:13 Zwanzig Minuten vorher
+0:37 Papa ruft an
+1:12 Die Treppe knarrt
+1:46 Notruf
+2:32 Die alten Sprachnachrichten
+3:01 Der Arm unter der Tür
+3:37 Noch einer auf dem Rasen
+4:14 Rennen
+4:45 Mach auf!
+5:16 Licht an der Scheibe
+5:44 Welcher ist echt?
+6:01 Es klopft wieder
+6:44 Ist es vorbei?
+7:09 Weißt du noch?

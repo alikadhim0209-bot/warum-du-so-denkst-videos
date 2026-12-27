@@ -211,6 +211,10 @@ mus *= (1 - .45*rede)*(1 - .5*hz); bett *= (1 - .35*rede)*(1 - .3*hz); fx *= (1 
 rv = np.max([np.roll(rede, -int(k*SR), axis=0) for k in (0, .06, .12, .18)], axis=0); frei = np.ones((N, 1), F4)
 for t, _ in SCH: frei[int(t*SR):int((t + .95)*SR)] = 0
 u = np.convolve(frei[::48, 0], np.ones(150)/150, 'same'); sch *= 1 - .88*rv*np.interp(np.arange(N), np.arange(len(u))*48, u).astype(F4)[:, None]
+if os.environ.get('KURZ'):   # Kuerzungen nach Regel 56: Musik lang ueberblendet, Herz im Takt, alles andere knapp
+    import importlib; kz = importlib.import_module('hp-kurz'); st, fx, sch, rede = [kz.spur(x, SR, .05) for x in (st, fx, sch, rede)]; bett = kz.spur(bett, SR, .6); mus = kz.spur(mus, SR, 1.4); herz = kz.herz(herz, SR, HZ); HZ = kz.herzzeiten(HZ)
+    ER = [(kz.ab(e[0]), *e[1:]) for e in ER if not any(a <= e[0]*30 < b for a, b in kz.WEG)]; SCH = [(kz.ab(t), d) for t, d in SCH]; Z = {k: {**z, 'a': kz.ab(z['a']), 'b': kz.ab(z['b'])} for k, z in Z.items()}
+    N = min(map(len, (st, fx, sch, bett, mus, herz))); st, fx, sch, bett, mus, herz = [x[:N] for x in (st, fx, sch, bett, mus, herz)]; D = N/SR
 m = st*.95 + mus + bett + fx + herz*.52; print('Pegel  Stimme %.1f  Musik %.1f  Raum %.1f  Geraeusche %.1f  Herz %.1f  Schreck %.1f' % tuple(nl(x) for x in (st, mus, bett, fx, herz, sch)))
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 # Lautheit ebnen: kein Wort und kein Geraeusch ausserhalb der Schrecks ragt heraus, damit die Schrecks deutlich lauter sind
