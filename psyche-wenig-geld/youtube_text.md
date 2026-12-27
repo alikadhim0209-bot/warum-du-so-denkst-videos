@@ -44,7 +44,7 @@ Was ist das älteste Ding, das du immer noch jeden Tag benutzt, obwohl andere es
 
 # Hochkant (zwei Teile, Instagram, TikTok, YouTube)
 
-**Stand:** Entwürfe in Metricool, Platzhalter 9.1. und 10.1.2027, je 15:15, noch nicht freigegeben. Erst nach dem langen Video veröffentlichen, die Texte verweisen darauf.
+**Stand:** Entwürfe in Metricool, Platzhalter 9.1. und 10.1.2027, je 15:15, noch nicht freigegeben. Erst nach dem langen Video veröffentlichen, die Texte verweisen darauf („▶️ Das ganze Video findest du auf YouTube: @die.psyche_22“).
 
 **Teil 1 (2:47):** Du gibst wenig Geld aus? Das steckt WIRKLICH dahinter (Teil 1)
 > Teil 1/2: Alle lachen über dein altes Fahrrad. Acht Monate später sitzt Jan vor deiner Keksdose. Zeichen 1 bis 5 von Menschen, die wenig Geld ausgeben. Wie viele hast du bis hier? Schreib die Zahl.
