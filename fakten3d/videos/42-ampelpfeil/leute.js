@@ -1,6 +1,20 @@
 // Er und sie, Langstock, genaue Handgriffe
 import {T,V,clamp,lerp,zufall} from 'fakten3d';import {Mensch} from 'mensch';import * as W from 'welt';
-export const er=(b,o={})=>{const m=new Mensch({gesicht:'Rafael',alter:36,groesse:1.78,outfit:'anzug',farben:{anzug:'#2f4a6d',hemd:'#eef1f5',krawatte:'#2f8f63',schuhe:'#4a2c1a',guertel:'#4a2c1a'},...o});b.add(m);return m};
+// Krawatte ans Hemd legen: Der Schnitt steht vorn 2 bis 5 cm ab und stößt unten durch die geschlossene Jacke. Jeder Punkt rückt auf die Hemdfläche, bewegt sich mit ihr, und was unter der zugeknöpften Jacke liegt, entfällt
+function schlips(m){const K=m.teile.krawatte,H=m.teile.hemdzu;if(!K||!H)return;const g0=K.geometry,A=g0.attributes,h=H.geometry.attributes,n=A.position.count,sch=.012,ZB={},ZH={},topf=y=>Math.round(y/sch);
+  for(let i=0;i<n;i++){if(Math.abs(A.position.getX(i))>.02)continue;const k=topf(A.position.getY(i));ZB[k]=Math.min(ZB[k]??9,A.position.getZ(i))}
+  for(let i=0;i<h.position.count;i++){if(Math.abs(h.position.getX(i))>.035||h.position.getZ(i)<.03)continue;const k=topf(h.position.getY(i));ZH[k]=Math.max(ZH[k]??-9,h.position.getZ(i))}
+  const ks=Object.keys(ZB).map(Number).sort((a,b)=>a-b),nah=(o,k)=>{for(let d=0;d<8;d++){if(o[k-d]!==undefined)return o[k-d];if(o[k+d]!==undefined)return o[k+d]}return .15};
+  const D0=k=>nah(ZH,k)-nah(ZB,k),D=k=>{let s=0,w=0;for(let j=-3;j<=3;j++){const q=Math.exp(-j*j/4);s+=q*D0(clamp(k+j,ks[0],ks[ks.length-1]));w+=q}return s/w},ver=y=>{const k=y/sch,a=Math.floor(k);return lerp(D(a),D(a+1),k-a)};
+  const g=g0.clone(),P=new Float32Array(n*3),N=new Float32Array(n*3),SI=A.skinIndex.clone(),SW=A.skinWeight.clone();
+  for(let i=0;i<n;i++){const x=A.position.getX(i),y=A.position.getY(i),z=A.position.getZ(i),v=ver(y),dy=(ver(y+.006)-ver(y-.006))/.012,tief=y<1.16?.003:0;P.set([x,y,z+v+.0015-tief],i*3);const e=V(A.normal.getX(i),A.normal.getY(i)-A.normal.getZ(i)*dy,A.normal.getZ(i)).normalize();N.set([e.x,e.y,e.z],i*3);
+    // gleiche Knochen wie der Hemdpunkt dahinter
+    let b=-1,bd=9;for(let j=0;j<h.position.count;j++){const hz=h.position.getZ(j);if(hz<.03)continue;const dx=h.position.getX(j)-x*.6,d=dx*dx+(h.position.getY(j)-y)**2;if(d<bd){bd=d;b=j}}
+    for(let c=0;c<4;c++){SI.setComponent(i,c,h.skinIndex.getComponent(b,c));SW.setComponent(i,c,h.skinWeight.getComponent(b,c))}}
+  g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(N,3));g.setAttribute('skinIndex',SI);g.setAttribute('skinWeight',SW);
+  const I=g0.index.array,t=g0.index.teil||[I.length,0],wahl=(a,b)=>{const o=[];for(let i=a;i<b;i+=3)if(Math.max(P[I[i]*3+1],P[I[i+1]*3+1],P[I[i+2]*3+1])>1.105)o.push(I[i],I[i+1],I[i+2]);return o},f=wahl(0,t[0]),w=wahl(t[0],t[0]+t[1]);const ix=new T.BufferAttribute(Uint32Array.from([...f,...w]),1);ix.teil=[f.length,w.length];g.setIndex(ix);
+  K.geometry=g;if(K.userData.innen)K.userData.innen.geometry=g}
+export const er=(b,o={})=>{const m=new Mensch({gesicht:'Rafael',alter:36,groesse:1.78,outfit:'anzug',farben:{anzug:'#2f4a6d',hemd:'#eef1f5',krawatte:'#2f8f63',schuhe:'#4a2c1a',guertel:'#4a2c1a'},...o});schlips(m);b.add(m);return m};
 export const sie=(b,o={})=>{const m=new Mensch({gesicht:'Nadia',haar:'bob',haarfarbe:'#77736f',alter:52,lippenfarbe:'#b5605a',groesse:1.67,teile:[{schnitt:'halbschuh',farbe:'#3a2618'},{schnitt:'stoffhose',farbe:'#2f3440'},{schnitt:'rolli',farbe:'#eadfc9',gewebe:'jersey'},{schnitt:'mantel',farbe:'#a81f1c',gewebe:'wolle'}],...o});b.add(m);return m};
 // Fingerkuppe: d = Abstand zur Haut an der Beere
 export const kuppe=(m,n,f='zei',d=.0065,l=.019)=>{const r=m._r(f+'3_'+n).sub(m._r(f+'2_'+n)).normalize().multiplyScalar(l),H=m.form.hand[n];return m.k[f+'3_'+n].localToWorld(r.addScaledVector(H.p,d))};
@@ -10,6 +24,19 @@ export function fuehre(m,n,ziel,op,fing,mess,k=4){let h=ziel.clone().addScaledVe
 export const tippe=(m,n,ziel,f,p,{ellbogen,je={zei:.06,mit:.80,rin:.88,kle:.92,dau:.72},d=.0065,schulter}={})=>fuehre(m,n,ziel,{finger:f.clone().normalize(),flaeche:p.clone().normalize(),ellbogen,schulter},m=>m.finger(n,.85,je),()=>kuppe(m,n,'zei',d));
 // Hammerfaust: Kleinfingerseite auf Punkt. Richtung d zeigt vom Ziel zum Daumen
 export const faust=(m,n,ziel,f,p,{ellbogen,schulter}={})=>fuehre(m,n,ziel,{finger:f.clone().normalize(),flaeche:p.clone().normalize(),ellbogen,schulter},m=>m.finger(n,1,{dau:.95}),()=>{const H=m.form.hand[n],k=m.k['ha_'+n];const a=m.k['kle1_'+n].getWorldPosition(V()),q=k.getWorldQuaternion(new T.Quaternion());return a.addScaledVector(H.d.clone().applyQuaternion(q),-.017).addScaledVector(H.p.clone().applyQuaternion(q),.020)});
+// Hand folgt dem Unterarm: Knick im Handgelenk höchstens max (rad). wunsch(u) = gewünschte Fingerrichtung, u = Richtung des Unterarms
+const uarm=(m,n)=>m.k['ha_'+n].getWorldPosition(V()).sub(m.k['ua_'+n].getWorldPosition(V())).normalize();
+export const begrenzt=(u,f,max)=>{const a=u.angleTo(f);if(a<=max)return f.clone().normalize();const x=u.clone().cross(f).normalize();return u.clone().applyAxisAngle(x,max)};
+export function gerade(m,n,h,{f,p,ellbogen,max=.30}){m.hand(n,h,{finger:f,flaeche:p,ellbogen});const g=begrenzt(uarm(m,n),f,max);m.hand(n,h,{finger:g,flaeche:p,ellbogen});return g}
+function fuehreGerade(m,n,ziel,wunsch,p,{ellbogen,max},fing,mess,r=.12,k=9){let f=wunsch(V(1,0,0)).normalize(),h=ziel.clone().addScaledVector(f,-r);for(let i=0;i<k;i++){m.hand(n,h,{finger:f,flaeche:p,ellbogen});const u=uarm(m,n);f=begrenzt(u,wunsch(u).normalize(),max);m.hand(n,h,{finger:f,flaeche:p,ellbogen});fing(m);m.updateMatrixWorld(true);h.add(ziel.clone().sub(mess()).multiplyScalar(i<2?.7:1))}m.hand(n,h,{finger:f,flaeche:p,ellbogen});fing(m);m.updateMatrixWorld(true);return{p:h,f,fl:p.clone(),e:ellbogen.clone()}}
+// Faust mit geradem Handgelenk: die Knöchel liegen auf dem Ziel; heb = wie weit die Hand beim Ausholen zurückgebogen ist
+export const schlagfaust=(m,n,ziel,heb,p,{ellbogen,max=.34}={})=>fuehreGerade(m,n,ziel,u=>u.clone().add(V(-.34*heb,.10*heb,0)),p,{ellbogen,max},m=>m.finger(n,1,{dau:.95}),()=>{const q=m.k['ha_'+n].getWorldQuaternion(new T.Quaternion()),H=m.form.hand[n];return m.k['mit1_'+n].getWorldPosition(V()).lerp(m.k['rin1_'+n].getWorldPosition(V()),.5).addScaledVector(H.f.clone().applyQuaternion(q),.014).addScaledVector(H.p.clone().applyQuaternion(q),.018)});
+// Zeigefinger auf Punkt, Handgelenk fast gerade
+export const tippeGerade=(m,n,ziel,f,p,{ellbogen,max=.35,je={zei:.06,mit:.80,rin:.88,kle:.92,dau:.72},d=.0065}={})=>fuehreGerade(m,n,ziel,()=>f.clone(),p.clone().normalize(),{ellbogen,max},m=>m.finger(n,.85,je),()=>kuppe(m,n,'zei',d),.17);
+// Haltung A weich in Haltung B überführen (Gelenk für Gelenk). A und B stellen die ganze Figur samt Ort
+export function mischPose(m,A,B,k){if(k>=1)return B();A();if(k<=0)return;const L=m.skelett.bones,S=L.map(b=>[b.quaternion.clone(),b.position.clone()]),p=m.position.clone(),q=m.quaternion.clone(),s=[...m._schau];B();L.forEach((b,i)=>{b.quaternion.copy(S[i][0].slerp(b.quaternion,k));b.position.copy(S[i][1].lerp(b.position,k))});m.position.copy(p.lerp(m.position,k));m.quaternion.copy(q.slerp(m.quaternion,k));m._schau=s.map((x,i)=>lerp(x,m._schau[i],k));m._dreck=true;m._um0()}
+// Füße nach gehen() auf den wirklichen Boden heben (Bordstein, Rampe): je Fuß Bodenhöhe unter Knöchel und Ballen
+export function aufBoden(m,boden){for(const n of ['l','r']){const F=m.k['fu_'+n],a=F.getWorldPosition(V()),z=m.k['ze_'+n].getWorldPosition(V()),q=F.getWorldQuaternion(new T.Quaternion()),d=Math.max(boden(a.x,a.z),boden(z.x,z.z))-m.position.y;if(Math.abs(d)<.002)continue;m._glied('os_'+n,'us_'+n,'fu_'+n,a.add(V(0,d,0)),m._r_(n==='l'?.12:-.12,.1,1));m._drallVerteilen('os_'+n,'us_'+n);m._welt(F,q)}}
 // linke/rechte Hand als Blende über den Brauen; schau() vorher aufrufen
 export const blende=(m,n,{vor=.092,hoch=.052,seite=.115,kipp=.10,ellbogen}={})=>{const s=n==='l'?1:-1,k=m.kopf;k.updateWorldMatrix(true,false);const p=k.localToWorld(V(s*seite,hoch,vor)),q=k.getWorldQuaternion(new T.Quaternion()),r=(x,y,z)=>V(x,y,z).applyQuaternion(q);m.hand(n,p,{finger:r(-s,.04,.10).normalize(),flaeche:r(0,-1,-kipp).normalize(),ellbogen:ellbogen||m._r_(s*.9,-.45,.25)});m.finger(n,.10,{dau:.25,spreiz:-.9,kle:.14});return p};
 export const LSTOCK=1.24;

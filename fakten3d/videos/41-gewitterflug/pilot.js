@@ -39,7 +39,7 @@ export function helm(b,{riemen=true,nass=0}={}){const H=helmGeos(),G=new T.Group
   const me=b.mat('#8d9094',{metall:.9,rau:.42}),dk=b.mat('#26282a',{rau:.6});
   b.zylinder(.0085,.012,dk,[0,.118,.106],[.95,0,0],{eltern:G});b.quader(.010,.006,.055,dk,[0,.1385,.078],[.60,0,0],{r:.002,eltern:G});
   for(const s of [1,-1]){b.zylinder(.012,.006,me,[s*.1275,.040,.030],[0,0,Math.PI/2],{eltern:G});b.zylinder(.019,.006,gum,[s*.1295,-.030,-.012],[0,0,Math.PI/2],{eltern:G});b.zylinder(.007,.008,me,[s*.1305,-.030,-.012],[0,0,Math.PI/2],{eltern:G})}
-  if(riemen){const gm=gurtMat('#4d4a40'),R=band(b,22,.017,gm,{dick:.003,eltern:G}),P=[],Q=[];const c=new T.CatmullRomCurve3([V(.101,-.058,.034),V(.083,-.092,.052),V(.045,-.1185,.074),V(0,-.1235,.083),V(-.045,-.1185,.074),V(-.083,-.092,.052),V(-.101,-.058,.034)]);for(let i=0;i<=22;i++){const p=c.getPoint(i/22);P.push(p);Q.push(V(0,.25,1))}R.setze(P,Q);G.riemen=R;
+  if(riemen){const gm=gurtMat('#4d4a40'),R=band(b,22,.017,gm,{dick:.0045,eltern:G}),P=[],Q=[];const c=new T.CatmullRomCurve3([V(.101,-.058,.034),V(.083,-.092,.052),V(.045,-.1185,.074),V(0,-.1235,.083),V(-.045,-.1185,.074),V(-.083,-.092,.052),V(-.101,-.058,.034)]);for(let i=0;i<=22;i++){const p=c.getPoint(i/22);P.push(p);Q.push(V(0,.80,.60))}R.setze(P,Q);G.riemen=R;
     b.quader(.012,.020,.006,me,[.070,-.103,.062],[.2,.9,.5],{r:.002,eltern:G})}
   G.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});G.lack=lack;return G}
 // ---------- Gurtzeug: Bänder auf die Kleidung gelegt (Strahl auf die Ruhelage), Skin-Gewichte vom nächsten Punkt
@@ -68,16 +68,18 @@ function gurtGeo(m){const key='g';if(cache.has(key))return cache.get(key);
   const o={gurt:mergeGeometries(teile),reiss:reiss[0]};cache.set(key,o);return o}
 const reissMat=()=>{const t=malTex('reiss41',64,64,(g,w,h)=>{g.fillStyle='#77794f';g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,0,2,h);g.fillRect(w-2,0,2,h);g.fillRect(8,0,1.5,h);g.fillRect(w-9,0,1.5,h);g.fillStyle='#2c2c26';g.fillRect(24,0,16,h);for(let y=0;y<h;y+=8){g.fillStyle='#b8b29c';g.fillRect(26+(y%16?0:4),y,8,5)}});t.wrapS=t.wrapT=T.RepeatWrapping;return new T.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:1,roughness:.75,side:T.DoubleSide})};
 export function pilot(b,{helm:mitHelm=true,gurt=true,nass=0,packung=true}={}){const f='#'+new T.Color(ANZUG).multiplyScalar(1-.42*nass).getHexString();
-  const m=new Mensch({gesicht:34,haar:'kurz',hut:mitHelm?undefined:undefined,...(mitHelm?{frisur:false}:{}),teile:[{schnitt:'schnuerstiefel',farbe:'#2c2019'},{schnitt:'arbeitshose',farbe:f,farbe_z:f},{schnitt:'tshirt',farbe:nass?'#b4b0a4':'#dcd8cc'},{schnitt:'hemdarbeit',farbe:f,rein:true}]});b.add(m);
+  const m=new Mensch({gesicht:34,haar:'kurz',hut:mitHelm?undefined:undefined,...(mitHelm?{frisur:false}:nass?{haarfarbe:'#5b4128'}:{}),teile:[{schnitt:'schnuerstiefel',farbe:'#2c2019'},{schnitt:'arbeitshose',farbe:f,farbe_z:f},{schnitt:'tshirt',farbe:nass?'#b4b0a4':'#dcd8cc'},{schnitt:'hemdarbeit',farbe:f,rein:true}]});b.add(m);
   if(gurt){const G=gurtGeo(m);m.netzTeil('gurtzeug',G.gurt,gurtMat('#'+new T.Color('#f0e2b8').multiplyScalar(1-.3*nass).getHexString()));m.netzTeil('reissverschluss',G.reiss,reissMat());
     // Beschläge am Brustknochen
     const br=m.k.brust,r=m._r('brust'),me=b.mat('#a3a6a8',{metall:.95,rau:.36}),S=(x,y,z)=>[x-r.x,y-r.y,z-r.z];const zs=.135;
     m.beschlag=new T.Group();br.add(m.beschlag);
+    // Schulterschnallen: hier hängen die Tragegurte des Schirms im Gurtzeug
+    for(const s of [1,-1]){const q=new T.Group();q.position.set(...S(.119*s,1.496,.006));q.rotation.set(.12,0,-.30*s);m.beschlag.add(q);for(const e of [1,-1]){b.quader(.054,.007,.007,me,[0,.004,e*.017],null,{r:.003,eltern:q});b.quader(.007,.007,.040,me,[e*.025,.004,0],null,{r:.003,eltern:q})}}
     if(packung){const pm=b.stoff('leinen',{meter:true,farbe:'#7d7a55'}),rk=new T.Group();br.add(rk);b.netz(new T.CapsuleGeometry(.075,.22,6,18),pm,S(0,1.27,-.158),null,rk).scale.set(1.9,1,.62)}
     m.metallMat=me}
   if(mitHelm){m.helm=helm(b,{nass});m.kopf.add(m.helm)}
   // Aufhängepunkte der Tragegurte an der Schulter (Welt)
-  m.schulter=s=>m.k.brust.localToWorld(V(.150*s,1.478,-.004).sub(m._r('brust')));return m}
+  m.schulter=s=>m.k.brust.localToWorld(V(.119*s,1.499,.006).sub(m._r('brust')));return m}
 // ---------- Im Gurt hängen: beine 0 = lang, 1 = hochgeklappt. haende {l,r}: Höhe des Griffs oder null
 export function haengen(m,t,{beine=0,schwung=0,beugen=.04,kopf=[0,0,0],strampeln=1,spreiz=0,atem}={}){const a=Math.sin(t*3.1)*strampeln,c=Math.sin(t*2.3+1)*strampeln;
   m.pose({beugen:beugen+.16*beine,becken:[-.10-.55*beine,.03*c,.03*a],atem:atem??Math.sin(t*3.4),kopf,tief:0});

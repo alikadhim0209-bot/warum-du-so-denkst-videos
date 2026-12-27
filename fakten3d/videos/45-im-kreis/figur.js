@@ -2,7 +2,7 @@
 import {T,V,lerp,clamp,zufall as zf,rausch,griffziel} from 'fakten3d';
 import {Mensch} from 'mensch';
 import * as W from 'welt';
-import {H,steinpilz,LAUB} from './wald.js';
+import {H,steinpilz,LAUB} from './wald.js';import {nachnaehen} from './kleid.js';
 export const ROT='#d3161f';
 export const SCHUH='#6b4427';
 const wink=a=>Math.atan2(Math.sin(a),Math.cos(a));
@@ -23,7 +23,7 @@ export function mann(b,extra={}){let F0=null;const P=Mensch.prototype,alt=P.verd
   const G=m.teile.handschuhe,g=G.geometry,X=g.attributes.position;m.handschuhGeo=g;const voll=g.index;g.setIndex(filter(g,i=>X.getX(i)>0));
   const w=m._r('ha_r'),f=m.form.hand.r.f,Q=m.form.P,nackt=v=>{const x=Q[v*3]-w.x,y=Q[v*3+1]-w.y,z=Q[v*3+2]-w.z;return Q[v*3]<0&&Math.hypot(x,y,z)<.25&&x*f.x+y*f.y+z*f.z>-.045};
   if(F0){const q=v=>F0.some(k=>k(v))&&!nackt(v);q.key='ohneRechts_'+F0.map(k=>k.key).join();m.verdecke([q])}
-  m.losGeo=voll;return m}
+  m.losGeo=voll;nachnaehen(m);return m}
 // Loser Handschuh: aus dem rechten Handschuh der Figur gebacken. Ursprung = Bündchenrand Mitte, Finger nach -y, Handfläche +z
 export function handschuh(b,m){const g=m.handschuhGeo,G=m.teile.handschuhe,X=g.attributes.position,rec=filter({index:m.losGeo},i=>X.getX(i)<0);
   m.position.set(0,0,0);m.rotation.set(0,0,0);m.pose({});m.finger('r',.10,{zei:.06,mit:.12,rin:.16,kle:.2,dau:.12,spreiz:.25});m.updateMatrixWorld(true);m.skelett.update();

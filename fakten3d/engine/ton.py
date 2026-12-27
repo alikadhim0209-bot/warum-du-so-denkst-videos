@@ -154,7 +154,16 @@ def schleife(x,n):  # nahtlos wiederholen, mit weicher Überblendung
     f=min(int(.4*SR),len(x)//4);r=np.linspace(0,1,f);o=x.copy()
     while len(o)<n:o=np.concatenate([o[:-f],o[-f:]*np.sqrt(1-r)+x[:f]*np.sqrt(r),x[f:]])
     return o[:n]
+def saetze_angleichen(i,v):  # leise gesprochene Sätze höchstens 7 dB anheben, laute bleiben, damit die Pointe auf dem Handy zu verstehen ist
+    f=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','videos',i,'timing.json');S=json.load(open(f))['saetze'];L=[];k=int(.05*SR)
+    for q in S:
+        a,b=q['woerter'][0]['start'],q['woerter'][-1]['ende'];x=v[int(a*SR):int(b*SR)];x=x[:len(x)//k*k].reshape(-1,k);e=np.mean(x**2,1) if len(x) else np.array([1e-9]);e=e[e>1e-4];L.append((a,b,10*np.log10(e.mean()) if len(e) else -99))
+    mitte=np.median([l for _,_,l in L]);g=np.zeros(len(v))
+    for a,b,l in L:
+        if l>-60:g[max(0,int((a-.06)*SR)):int((b+.08)*SR)]=np.clip(mitte-1.5-l,0,7)
+    m=int(.05*SR);g=np.convolve(np.pad(g,(m,m),'edge'),np.ones(2*m+1)/(2*m+1),'valid')[:len(v)];return v*10**(g/20)
 def neu(p,i,v,n):
+    v=saetze_angleichen(i,v)
     fx=np.zeros(n+SR*8);bett=np.zeros(n)
     for e in p['ton']:
         if 'klang' not in e:raise SystemExit(f"Ab Film 41 nur gespeicherte Klänge (klang:'…'), gefunden: {e}")
@@ -170,7 +179,7 @@ def neu(p,i,v,n):
     st=p['stimmung'];env=lp(np.abs(v),4);env=np.clip(env/(env.max()+1e-9)*1.6,0,1);m=np.zeros(n)
     if st!='ohne':m=schleife(lade(MUSIK.get(st,st)),n);m=pegel(m,.022)*(1-.5*env)
     fx=fx[:n];spitze=np.abs(fx);fx=np.where(spitze>.55,np.sign(fx)*(.55+np.tanh((spitze-.55)*2)/4),fx)
-    return v*.95+fx*(1-.3*env)+bett*(1-.35*env)+m
+    return v*.95+fx*(1-.45*env)+bett*(1-.5*env)+m
 def schreibe(x,aus):
     ende=int(.3*SR);x[-ende:]*=np.linspace(1,0,ende);x=np.tanh(x*1.05)/1.05;x=x/max(1,np.abs(x).max()/.95);wavfile.write(aus,SR,(np.stack([x,x],1)*32767).astype(np.int16))
 def main():

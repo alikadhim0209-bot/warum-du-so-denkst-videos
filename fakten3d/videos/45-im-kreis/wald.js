@@ -41,7 +41,7 @@ export function stumpf(b,{ohneSchnitt=false}={}){const {r,h}=STUMPF,B=new W.Baue
 let sT;function scheibenTex(){if(sT)return sT;const mal=(bump)=>{const c=document.createElement('canvas');c.width=c.height=768;const g=c.getContext('2d'),im=g.createImageData(768,768),d=im.data;for(let y=0;y<768;y++)for(let x=0;x<768;x++){const X=(x-392)/384,Y=(y-376)/384,a=Math.atan2(Y,X),r=Math.hypot(X,Y),w=.030*rausch(X*2.2,Y*2.2,1)+.012*Math.sin(a*3+1)+.006*rausch(X*14,Y*14,4),q=(r+w)*21,f=q-Math.floor(q),ri=Math.pow(f,5),ru=Math.max(0,1-Math.abs(Math.sin(a*2.5+1.2*rausch(r*3,a,2)))*(26*r+6)*.9)*(r>.10?1:0),ko=rausch(X*70,Y*70,3)*.5+.5,al=rausch(X*3+5,Y*3,8)*.5+.5,o=(y*768+x)*4;const rand=clamp((r-.86)*8);if(bump){const v=150-34*ri-150*ru+40*ko;d[o]=d[o+1]=d[o+2]=v}else{let k=(1-.34*ri-.62*ru)*(.80+.26*ko)*(.78+.3*al),R=206,G=160,B=108;R=lerp(R,122,rand);G=lerp(G,86,rand);B=lerp(B,58,rand);const mo=clamp((rausch(X*4,Y*4,12)-.25)*2.2)*clamp((r-.35)*2);R=lerp(R,112,mo*.6);G=lerp(G,126,mo*.6);B=lerp(B,60,mo*.6);d[o]=R*k;d[o+1]=G*k;d[o+2]=B*k}d[o+3]=255}g.putImageData(im,0,0);const t=new T.CanvasTexture(c);if(!bump)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};return sT=[mal(0),mal(1)]}
 // Umgestürzter, bemooster Stamm + Steine + Farn + Pilze + Bäume. frei(x,z) = Weg bleibt frei
 const HERBST=[{art:'ahorn',hoehe:11,saat:3,farbe:'#c8641c'},{art:'linde',hoehe:12,saat:5,farbe:'#d99a26'},{art:'tanne',hoehe:12,saat:2,farbe:'#2f5236'},{art:'eiche',hoehe:12,saat:7,farbe:'#a8552a'},{art:'linde',hoehe:11,saat:4,farbe:'#e0b23c'},{art:'ahorn',hoehe:10,saat:8,farbe:'#b23c1c'}];
-export function wald(b,{sonne=0,laubN=2600,laubR=5,laubMitte=[0,0],frei=()=>false,baeume=true,nah=9,fern=true,blick=null,sonnenRichtung=[-.55,.75,-.45],weite=5,mitStumpf=true,nebel=.033,halme=true,saat=1,licht:li={},ziel=[0,.6,0]}={}){
+export function wald(b,{sonne=0,laubN=2600,laubR=5,laubMitte=[0,0],frei=()=>false,baeume=true,nah=9,fern=true,blick=null,sonnenRichtung=[-.55,.75,-.45],weite=5,mitStumpf=true,nebel=.033,halme=true,saat=1,licht:li={},ziel=[0,.6,0],laubAus=null}={}){
   W.himmelswelt(b,{art:'grau',licht:false,nebel,wolken:0});b.licht({sonne:V(...sonnenRichtung).multiplyScalar(14).toArray(),farbe:'#fff0d2',staerke:3,umgebung:.9,weite,ziel,weich:5,kante:.3,...li});b.sonne.shadow.camera.far=60;
   const G=new T.Group();b.s.add(G);
   W.gelaende(b,{weite:60,n:130,h:H,naht:2.3,stoff:'waldboden',eltern:G,ton:(x,z,y)=>{const m=clamp(rausch(x*.45,z*.45,5)*1.6-.15),k=.9+.35*rausch(x*.9,z*.9,2),f=c0('#ffe0b8').multiplyScalar(k*1.25);return f.lerp(c0('#93b04a'),m*.75)}});
@@ -59,7 +59,7 @@ export function wald(b,{sonne=0,laubN=2600,laubR=5,laubMitte=[0,0],frei=()=>fals
   if(halme)W.gras(b,{weite:9,hoehe:.17,gelaende:H,anzahl:900,farbe:['#5a5a22','#b99a4a'],eltern:G,aus:(x,z)=>Math.hypot(x,z)<.5||rausch(x*.7,z*.7,9)<.05});
   // Moospolster am Stumpf
   const s=STUMPF;if(mitStumpf)moos(b,[[.30,H(.3,.1)+.03,.12,.13,2],[-.36,H(-.36,-.12)+.02,-.12,.16,3],[.12,H(.12,-.36)+.02,-.36,.15,5],[-.13,.19,.29,.07,7],[.47,H(.47,.02),.02,.10,8]]);
-  laub(b,{n:laubN,r:laubR,mitte:laubMitte,saat:saat+30,aus:mitStumpf?(x,z)=>Math.hypot(x,z)<s.r*1.25:undefined});
+  laub(b,{n:laubN,r:laubR,mitte:laubMitte,saat:saat+30,aus:(x,z)=>mitStumpf&&Math.hypot(x,z)<s.r*1.25||!!laubAus?.(x,z)});
   // ein paar Blätter auf dem Stumpf
   if(mitStumpf)laub(b,{n:9,r:s.r*.82,saat:77,h:()=>s.h+.004,gr:[.05,.07],aus:(x,z)=>Math.hypot(x-.03,z)<.19});
   if(W.vorlauf)W.vorlauf(b.r,G);

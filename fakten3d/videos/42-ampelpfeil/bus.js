@@ -33,7 +33,7 @@ export function bus(b,{innen=false}={}){const B=new W.Bauer(b,7),P=umriss();cons
   B.q(2.1,.10,.06,'plast:#202326',[0,.32,L2-.01],null,{r:.02});B.q(1.0,.09,.02,'plast:#15171a',[0,.74,L2+.002],null,{r:.01});for(let i=0;i<3;i++)B.q(.92,.008,.006,'metall:#8e9499',[0,.76+i*.022,L2+.012],null,{r:.002});
   B.q(1.5,.75,.05,'matt:#24282a',[0,1.25,-L2+.02],null,{r:.02});
   // Unterboden, Radkästen
-  B.q(2.2,.12,11.0,D,[0,.29,0],null,{r:.01});for(const c of [VA,HA])for(const s of [-1,1])B.q(.30,.8,1.25,D,[s*.92,.30,c],null,{r:.02});
+  B.q(2.2,.12,11.0,D,[0,.29,0],null,{r:.01});for(const c of [VA,HA])for(const s of [-1,1]){B.q(.26,.8,1.25,D,[s*.70,.30,c],null,{r:.02});B.q(.02,.86,1.24,D,[s*.84,.30,c],null,{r:.002});B.dreh([[.606,-.20],[.606,.19]].reverse(),D,[s*1.02,YR,c],[0,0,PI/2],{seg:24,von:0,weite:PI})}
   // Türen rechts (−x): Doppeltüren mit Glas, dunkler Spalt
   for(const z of [4.95,.95])for(const k of [-1,1]){B.q(.012,2.02,.60,D,[-(B2+.004),.36,z+k*.31],null,{r:.004});B.q(.014,1.75,.46,'scheibenglas:#b9cfcc',[-(B2+.008),.5,z+k*.31],null,{r:.004})}
   // Innenraum
