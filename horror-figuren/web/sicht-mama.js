@@ -11,7 +11,7 @@ export async function ichBauen() { const f = await ladeFigur('/modelle/mm-kind.g
 
 export class Ich {
   constructor(f) {
-    this.f = f; this.obj = f.obj; f.obj.scale.setScalar(M_); this.sp = new Spieler(f, { unruhe: .6 }, []); this.E0 = this.sp.w0.Auge_L.clone().add(this.sp.w0.Auge_R).multiplyScalar(.5);
+    this.f = f; this.obj = f.obj; f.obj.scale.setScalar(M_); this.sp = new Spieler(f, { unruhe: .6 }, []); this.sp.recken = .15; this.E0 = this.sp.w0.Auge_L.clone().add(this.sp.w0.Auge_R).multiplyScalar(.5);
     this.leibNetze = [];
     for (const o of f.netze) { if (!/^(kopf|augen|mund|haare)/.test(o.name)) this.nurLeib(o); if (/^(kopf|augen|mund|haare|kapuze)/.test(o.name)) { o.visible = false; o.userData.weg = 1; continue; } this.nurArme(o); if (/^kleidung/.test(o.name)) this.faerbe(o, '#22345e'); if (o.userData.art !== 'tusche') o.castShadow = true; if (o.name === 'naegel') { o.material.polygonOffset = true; o.material.polygonOffsetFactor = -3; o.material.polygonOffsetUnits = -24000; o.userData.kante0 = 0; o.userData.vor = 1; o.castShadow = false; } }
     f.netze = f.netze.filter((o) => { if (o.userData.weg || !o.geometry.index.count) { o.removeFromParent(); return false; } return true; }); this.glattUmNaegel(); this.sp._hh = {};
