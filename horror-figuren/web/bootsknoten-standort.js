@@ -1,0 +1,11 @@
+// Leine am Pfahl (27.12.): dieselbe Art zu knoten wie spaeter an Karins Handgelenk (seil-standort.js). Ein durchgehendes Seil: vom Bug her, dreimal um den Pfahl, zwei Halbschlaege um das ankommende Seil, kurzes Ende.
+import { THREE } from '/maschine.js';
+const { sin, cos, PI } = Math, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+export function bootsknoten(gr, mat, { R = .078, r = .0115, a0 = PI - .06, bug = [.70, -.30, .92] } = {}) {
+  const punkt = (y, a, h) => V(cos(a) * h, y, sin(a) * h), st = r * 2.06, aus = punkt(0, a0, 1), ab = V(0, -1, 0), K = punkt(st * .2, a0 + .06, R + r * 2.75), Z = V(...bug), dk = Z.clone().sub(K).normalize().addScaledVector(aus, .22).normalize(), KL = .070, P = [], Q = K.clone().addScaledVector(dk, KL);
+  for (let i = 0; i <= 10; i++) { const u = i / 10, q = Z.clone().lerp(Q, u); q.y -= .16 * u * (1 - u); P.push(q); } P.push(K.clone().addScaledVector(dk, KL * .55), K.clone().addScaledVector(dk, KL * .18));
+  const tw = 3, a1 = a0 + .30, N = tw * 24; for (let i = 0; i <= N; i++) { const a = a1 + i / N * (tw * 2 * PI - .62); P.push(punkt(st * (1 - (a - a1) / (2 * PI)), a, R + r * .95)); }
+  const n1 = aus.clone().addScaledVector(dk, -aus.dot(dk)).normalize(), n2 = V().crossVectors(dk, n1), RH = r * 2.04, he = (u, w, h = RH) => K.clone().addScaledVector(dk, u).addScaledVector(n1, cos(w) * h).addScaledVector(n2, sin(w) * h), sg = Math.sign(n2.y) || 1, w0 = -sg * 1.7, W2 = 2.05 * 2 * PI, l = 2.05 * st;
+  P.push(P[P.length - 1].clone().lerp(he(.004, w0, RH * 1.25), .55).addScaledVector(aus, r * .75)); for (let i = 0; i <= 34; i++) { const u = i / 34; P.push(he(.008 + u * l, w0 + sg * u * W2)); }
+  const e0 = he(.008 + l, w0 + sg * W2), er = he(.008 + l, w0 + sg * (W2 + .8), 1).sub(K).addScaledVector(dk, -.008 - l).normalize(); P.push(e0.clone().addScaledVector(er, .016).addScaledVector(dk, .006), e0.clone().addScaledVector(er, .036).addScaledVector(ab, .014), e0.clone().addScaledVector(er, .044).addScaledVector(ab, .030), e0.clone().addScaledVector(er, .047).addScaledVector(ab, .046));
+  const c = new THREE.CatmullRomCurve3(P, false, 'centripetal'), m = new THREE.Mesh(new THREE.TubeGeometry(c, 900, r, 12), mat(c.getLength() / .074)); m.castShadow = m.receiveShadow = true; gr.add(m); return { K, aus, dk }; }
