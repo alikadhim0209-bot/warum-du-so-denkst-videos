@@ -3,6 +3,7 @@
 // C.fall(t, t0, h0, o)             fallender harter Gegenstand: { h (Meter ueber dem Boden), rot (Grad), t1 (Aufschlag), auf (Zeiten aller Aufschlaege) }. o: { e: Sprung 0..1, kipp: Grad, dreh: Drehung im Flug }
 // C.topf(k, welt, t0, h0, o)       Topf faellt, scheppert, kippelt aus. o: { s, farbe, deckel, rot0 }
 // C.kluft(k, o)                    Hose und Weste an den beiden Haken neben Nils' Tuer (Freitag bis Samstag). o: { schwung: 0..1 zusaetzlich, hose: false, weste: false }. Requisiten: 'c11_hose', 'c11_weste' (Ursprung = Aufhaenger; mit fuss: L liegt er L Einheiten tiefer, noetig in Fahrten)
+// C.karton(k)                      Umzugskarton neben der Fensterbank (.32, 1.42). In ak-Fahrten mit ohne=_r fehlt er und laesst einen schwarzen Fleck: gleich nach der Tuer aufrufen, vor C.kluft und den Figuren
 // C.warm(k, staerke, x, y, r)      weicher warmer Lichtfleck ueber dem Bild (Licht im Takt)
 module.exports = (T, H) => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, D = Math.PI / 180, C = {};
@@ -47,6 +48,10 @@ module.exports = (T, H) => {
   C.HAKEN = [[.17, .82, 1.85], [.17, 1.14, 1.85]];
   // Engine zeichnet Requisiten nur nach oben ueber ihrem Fusspunkt: haengende Dinge deshalb mit Fusspunkt unten (fuss = Laenge in Einheiten)
   C.kluft = (k, o = {}) => { const h = (n, [x, y, z], L, q) => k.prop(n, { welt: [x, y, z - L / 400], fuss: L, tiefe: -.16, schatten: 0, wand: [.03, .02, .36], schwung: o.schwung, ...q }); if (o.hose !== false) h('c11_hose', C.HAKEN[1], 440, { auf: o.auf }); if (o.weste !== false) h('c11_weste', C.HAKEN[0], 260, { glanz: o.glanz }); };
+  // Der Umzugskarton neben der Fensterbank (.32, 1.42): In Fahrten ohne rechte Wand fehlt er und laesst einen schwarzen Fleck, deshalb hier gezeichnet
+  C.karton = k => k.draw(c => { const w = 12 * D, B = .27, T_ = .235, HO = .37, e = (a, b, z) => { const p = k.p3(.32 + (a * B * Math.cos(w) - b * T_ * Math.sin(w)), 1.42 + (a * B * Math.sin(w) + b * T_ * Math.cos(w)), z); return [p.x, p.y]; }, m = k.p3(.32, 1.42, .2).ppm / 1000, fl = (L, f) => { c.beginPath(); L.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); c.fillStyle = f; c.fill(); }, st = (L, b, f) => { c.beginPath(); L.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.lineWidth = b * m; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = f; c.stroke(); };
+    c.save(); c.filter = `blur(${(22 * m).toFixed(1)}px)`; fl([[-1.25, -1.3], [1.4, -1.3], [1.4, 1.1], [-1.25, 1.1]].map(([a, b]) => e(a, b, 0)), 'rgba(48,18,38,.55)'); c.restore(); const v = (a, b, d, g, f) => { const L = [e(a, b, 0), e(d, g, 0), e(d, g, HO), e(a, b, HO)], q = c.createLinearGradient(...L[3], ...L[0]); q.addColorStop(0, f); q.addColorStop(1, shade(f, -.24)); fl(L, q); st([...L, L[0]], 3, shade(f, -.34)); };
+    v(-1, -1, 1, -1, '#85502f'); v(1, -1, 1, 1, '#a2673c'); fl([e(-1, -1, HO), e(1, -1, HO), e(1, 1, HO), e(-1, 1, HO)], '#bd7c4a'); st([e(-1, 0, HO), e(1, 0, HO)], 34, '#d9ae7e'); st([e(1, 0, HO), e(1, 0, HO - .07)], 34, '#c99a69'); st([e(-1, -1, HO), e(1, -1, HO), e(1, 1, HO)], 4, '#d59a66'); });
   C.warm = (k, a, x, y, r, f = '255,206,120') => k.screen(c => { if (a <= 0) return; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${f},${a})`); g.addColorStop(1, `rgba(${f},0)`); c.globalCompositeOperation = 'soft-light'; c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
   return C;
 };
