@@ -59,3 +59,30 @@ Zeiten sind Filmzeiten. klein = eine Einstellung anpassen und neu rechnen. groß
 | 1:45 bis 1:48 | Handy liegt auf dem Steg | – | 1, 3 |
 
 Ton: gemessen, nicht angehört. Die Lücke bei 1:05 bis 1:07 ist gefüllt. Ganz still ist es nur noch in kurzen Pausen: 1:33,5 bis 1:34,3 (bis auf einen Moment), dazu je eine Viertelsekunde bei 1:23,8, 1:31,8 und 1:43,3.
+
+## D. Nachprüfung der neuen Fassung, 27.12. abends
+
+Neu gerechnet: alles außer 0:00 bis 0:12 und 0:21 bis 0:31. Die neuen Szenen in kleinen Abständen als Standbilder durchgesehen, die geänderten Stellen groß. Ton gemessen und maschinell mitgeschrieben, nicht mit Ohren gehört.
+
+| Nr | Ergebnis |
+|---|---|
+| 1 | behoben: Beim Ruck fliegt das Handy aus Karins Hand, schlägt bei 1:44,2 auf den Steg und bleibt dort bis zum Schluss liegen. Aufschlag aus dem Vorrat. |
+| 2 | behoben: Beide tauchen in das Wasser ein, danach ist nichts mehr von ihnen zu sehen. |
+| 3 | behoben: 1:38,7 bis 1:39,8 Kommissarin reagiert (Kopf herum, Lampe hoch, ein Schritt). Der Sturz ist durch ihre Augen gefilmt, ihre Hand greift zu spät. Dazu schnelle Schritte, im Schlussbild streicht ihr Lampenlicht über Steg und Handy. |
+| 4 | behoben: Seil ab 1:20 in Holgers Faust, bis zum Ruck durchgehend. |
+| 5 | behoben: Karins Mund bleibt ruhig, solange die Kommissarin spricht. |
+| 6 | behoben: Zähne, Ohrringe und Weste warm statt blau. |
+| 7, 8 | behoben: Licht weicher, Weste mit Steppnähten, Saum glatt, keine harte Kante auf dem Wasser. |
+| 9 | behoben: Sterne klein und rund. |
+| 10 | behoben: richtige Jacke mit Ärmeln, Kragen, Reißverschluss und Taschen. |
+| 11, 12 | behoben: Wasser, Ringe, Blasen und Spiegelung weich. |
+| 13 | teilweise anders gelöst: Karin hält das leuchtende Handy ab 0:35 sichtbar neben dem Körper. Das Herausholen selbst wird weiter nicht gezeigt. |
+| 14 | behoben: 23:02 bis zum Schritt der Kommissarin, 23:03 im Gespräch, 23:04 ab Karins Geständnis, 23:05 ab „0 Meter“. Kein Sprung im Zählen. |
+| 15 | behoben: Westensaum geschlossen. |
+| 16 | gemildert: Kragen noch kühl vom Mondlicht, nicht mehr grell. |
+| 17 | behoben: Schein sitzt am Glas. |
+| 18, 19 | behoben: Holger schwankt und blinzelt langsam, Kommissarin atmet, blinzelt, verlagert das Gewicht. |
+| 20 bis 23 | behoben: Fische mit Körper, Weg mit Reifenspuren, Schlamm schärfer, Fingerspitzen hell. |
+| 24 | bleibt, das ist der Stil. |
+
+Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzte Schlag liegt gleichauf mit dem zweiten (0,1 dB). In der Pause bei 1:05 bis 1:07 leises Ufer. Mitschrift: alle Sätze da und verständlich, nur Holgers gegurgeltes „Hier bin ich“ erkennt die Maschine nicht (steht als Untertitel im Bild). Der Aufschlag des Handys und die schnellen Schritte liegen im Schrei und sind nur knapp zu hören.
