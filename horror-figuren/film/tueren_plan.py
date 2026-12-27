@@ -3,7 +3,7 @@ Beim Einsprechen ersetzt der echte Plan aus film/ml30.py diese Datei. ZEILEN ist
 import json, sys
 ZEILEN = [(.15, 'juri', 'J1', 'Noch im Keller?'), (1.75, 'ronja', 'R1', 'Ja, gleich.'), (5.3, 'juri', 'J2', 'Ronja? Wer ist denn da bei dir?'),
  (12.8, 'kolb', 'K1', 'Um zehn schließ ich ab, Frau Adam.'), (15.75, 'ronja', 'R2', 'Da ist jemand drin! Der hat mein Handy!'), (19.1, 'kolb', 'K2', 'Dann lassen wir ihn mal nicht raus.'), (22.2, 'kolb', 'K3', 'Weiß wer, dass Sie hier unten sind?'), (25.3, 'ronja', 'R3', 'Mein Freund. Wieso?'),
- (28.0, 'kolb', 'K4', 'Nur eine lockere Birne. Zwanzig Jahre dreh ich die schon rein.'), (37.0, 'kolb', 'K5', 'Nicht mich! Nimm sie!'), (42.0, 'ronja', 'R4', 'Zu! Und er hat den Schlüssel.'), (49.0, 'ronja', 'R5', 'Es frisst das Licht.'),
+ (28.0, 'kolb', 'K4', 'Im Licht tut es nichts. Zwanzig Jahre dreh ich die schon rein.'), (37.0, 'kolb', 'K5', 'Nicht mich! Nimm sie!'), (42.0, 'ronja', 'R4', 'Zu! Und er hat den Schlüssel.'), (49.0, 'ronja', 'R5', 'Es frisst das Licht.'),
  (61.6, 'ronja', 'R6', 'Herr Kolb? Sind Sie das?'), (67.8, 'ronja', 'R7', 'Mein Handy! Das ist Juri!'), (70.3, 'ronja', 'R8', 'Und da kommt Luft durch. Da geht es raus.'), (75.0, 'ronja', 'R9', 'Aber wer steht da?'),
  (77.6, 'ronja', 'R10', 'Hinter Rot ist der Schlüssel. Und der Mann, der mich opfern wollte.'), (83.2, 'ronja', 'R11', 'Hinter Grün ist mein Handy. Und irgendwas bewegt sich da.'), (88.2, 'ronja', 'R12', 'Es ist gleich dunkel! Welche Tür?')]
 if __name__ == '__main__':
