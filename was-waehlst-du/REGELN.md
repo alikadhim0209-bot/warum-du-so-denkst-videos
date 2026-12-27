@@ -211,3 +211,16 @@ Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige
 - Gemeint ist das Bild. Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen.
 - Jede Hand, jeden Boden und jede Bewegung einzeln ansehen. Niemand steht fast still, Erde und Staub haben Körnung, Unebenheit und Spuren.
 - Die KI-Kennzeichnung bei TikTok und YouTube bleibt immer an.
+
+## Fühlt sich neu an (Regel 14 der Zentrale, 27.12., für neue Videos)
+
+Ali schickte ein Reel und schrieb: „Learn the wichtigsten Dinge“. Die Regel daraus hat die Zentrale formuliert: Nie mit dem Thema anfangen, sondern mit dem Teil, den keiner kennt. Jeder Schritt bringt ein neues Bild.
+
+1. **Neues zeigen:** eine Regel oder Sache, die nicht stimmen kann. Gleich im ersten Satz oder Bild.
+2. **Gegenteil:** Das Sichere ist die Gefahr. Im Bild zeigen, nicht nur sagen.
+3. **Uhr:** Etwas läuft ab, die Zeit bis zum Schreck wird sichtbar knapper.
+4. **Beweis:** Ein Fund in der Geschichte erklärt alles. Keine erfundene echte Quelle.
+
+Grenzen: Der Anfang verspricht nur, was das Video zeigt. Keine falschen Fristen. „Du denkst …, aber …“ nicht zweimal hintereinander. Zahlen nur mit geprüfter Quelle. Die Zahlen aus dem Reel sind kein Ziel und kein Beweis.
+
+**Vor dem Bauen vier Sätze aufschreiben:** Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, erst den Text ändern. Fertige Videos werden dafür nicht neu gebaut.
