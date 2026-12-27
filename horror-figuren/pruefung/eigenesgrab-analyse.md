@@ -92,3 +92,17 @@ Stand: **nur Proben gerechnet, der ganze Film noch nicht.** Nichts hochgeladen, 
 | 14 | Ausschnitt höher, Antworten unter dem Vater | Bild |
 
 Dabei gefunden: Lena wirkte beim Schreck, als ob sie lacht; ihr Gesicht wechselt jetzt nach dem Schrei zu Schreck. Bilder und Bewegungen liegen in `eigenesgrab-proben/runde-3/`.
+
+## Vierte Runde: 7 Punkte (27.12., nachts)
+
+| Nr. | Was geändert wurde | Geprüft an |
+|---|---|---|
+| 1 | Mantel schmaler, Arme liegen davor: Schulter, Oberarm, Ellenbogen, Bündchen, Handgelenk, Hand. Beide Geräte ganz sichtbar | Bild, 3 s; Vorschau: Gang zum Sarg, Hineinlegen, Gespräch mit der Mutter, Gerät am Ohr, Übergabe |
+| 2 | Neuer Griff von unten: drei Finger an der einen Seite, Daumen an der anderen, keine Kuppe neben der Antenne (Zeigefinger liegt hinter dem Gerät) | Bild, 3 s |
+| 3 | Schreckgesicht hält bis zum Schnitt: Augen weit, Brauen hoch und zusammen, Mund offen, stoßweiser Atem, kein Lidschlag, Kopf weicht zurück | Bild, 3 s |
+| 4 | Hand tastet weiter: Finger krümmen sich nacheinander, Handgelenk dreht | 3 s |
+| 5 | Vater: gerader Männerrumpf, Jacke mit Revers, Hemd, Krawatte, Knöpfe; dünne nasse Strähnen | zwei Bilder |
+| 6 | Erde bekommt nahe an der Kamera feinere Körnung | Bild |
+| 7 | Querbalken des Steinkreuzes liegt vor dem Pfosten, nichts flimmert | 3 s |
+
+Dabei gefunden: Kerbe in Lenas Kinn wirkte gezackt, geglättet. Hosenbeine stießen durch den Mantel des Mädchens, behoben.

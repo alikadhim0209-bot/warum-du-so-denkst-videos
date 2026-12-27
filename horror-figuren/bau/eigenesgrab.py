@@ -9,7 +9,7 @@ AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/e
 def kopf_(n, *a, **w): koepfe.KOEPFE['eigenesgrab.' + n] = K_(*a, **w)
 
 # ------------------------------------------------------------------ Koepfe
-kopf_('du', dict(kopf=[('schmal', .75), ('oval', .5)], kiefer=[('spitz', .35), ('grube', 1.1)], augen=[('mandel', .7), ('mittel', .5)], nase=[('schmal', .5), ('gerade', .35)], mund=('voll', .45), ohr='klein', wange=[('hoch', .6)], koerper='schmal'),
+kopf_('du', dict(kopf=[('schmal', .75), ('oval', .5)], kiefer=[('spitz', .35), ('grube', .22)], augen=[('mandel', .7), ('mittel', .5)], nase=[('schmal', .5), ('gerade', .35)], mund=('voll', .45), ohr='klein', wange=[('hoch', .6)], koerper='schmal'),
     dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='nur_loch', wimpern=3, ecken=0, kinn='grube'), dict(haut='#d9bbaa', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
 kopf_('mutter', dict(kopf=[('rund', .9), ('breit', .3)], kiefer=[('weich', .6), ('doppel', .35)], augen=[('mittel', .9), ('haengend', .45)], nase=[('stups', .35), ('knolle', .25)], mund=[('hoch', .5), ('voll', .25)], ohr=('rund', .4), wange=('pausbacken', .8), koerper='birne'),
     dict(form='bogen', brauen=.034, braue='#8d8a8c', lidform='haengend', nase='knolle', falten=1, stirn=1, ecken='hoch', kinn=0, wimpern=2), dict(haut='#e8bfa6', lippe='#b4565e', wange='#de8f80', ringstark=.08), augen=dict(rp=.15, ri=.42, iris='#6f93b4', weiss='#f3eee6'))
