@@ -3,7 +3,7 @@
 Film `gast.mp4`: 116,3 s, 1080×1920, 30 Bilder je Sekunde, 75,9 MB, −14,9 LUFS, Spitze −1,7 dB. Kein Standbild, kein Schwarz gefunden.
 Weit 52 %, halbweit 44 %, nah 4 %.
 
-Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg` und `gast-reihen-2.jpg`. Alles Übrige als Bogen mit 1 bis 2 Bildern je Sekunde.
+Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen-2.jpg` und `gast-reihen-3.jpg` (zweite Runde). Alles Übrige als Bogen mit 1 bis 2 Bildern je Sekunde.
 „Gut (Bogen)“ heißt: nur im gröberen Bogen gesehen, nicht dicht.
 
 | Nr. | Ergebnis | Zeit im Film und Bemerkung |
@@ -14,22 +14,22 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg` und `gast-rei
 | 4 | kommt nicht vor | kein Handy |
 | 5 | gut | 84,4–85,3, 92,0–93,0 |
 | 6 | gut | 19,0–20,0, 69,6–70,6, 106,0–107,0 |
-| 7 | gut | 106,0–107,0 groß im Bild |
-| 8 | gut | Ennos Hand auf der Schulter 106,2–109,7; Hände am Teller 27,6 und 57,0 |
+| 7 | gut | Ennos Hand auf der Schulter 106,0–109,8, groß in `gast-gross-2.jpg` |
+| 8 | gut | Ennos Finger liegen über Schulter und Schlüsselbein 106,1–109,8 (der Stoff gibt nicht sichtbar nach); Hände am Teller 27,6 und 57,0 |
 | 9 | gut | Hände außen um den Kranz: 3,0–7,0, 93,5–95, 99,0–100,0, 103,2–104,2. Von vorn ist nur die rechte Hand ganz zu sehen, die linke verdeckt das Armaturenbrett |
 | 10 | kommt nicht vor | kein Schlüssel im Bild |
 | 11 | gut | Hausschuhe werden hingestellt 13,3–14,6 (Sprung beim Loslassen behoben) |
 | 12 | gut | Rennen 83,2–84,0, 84,1–84,7, 86,4–91,7; Spritzer genau am aufsetzenden Schuh |
 | 13 | gut | Aufstehen, Rennen, Tür, Einsteigen 80,4–94,0. Das Aufstehen vom Stuhl liegt zwischen zwei Einstellungen bei 83,1 |
-| 14 | gut | Klinke 84,6–85,3; Autotür: erst Griff, dann Türkante bis 92,9. Das Zuziehen von innen (93,5–94,0) liegt am Bildrand und ist kaum zu sehen |
+| 14 | gut | Klinke 84,6–85,3; Autotür: rechte Hand am Griff bis rund 40 Grad (92,1–92,75, zuletzt etwa 6 cm daneben), dann linke Hand an der Türkante (92,8–93,2). Das Zuziehen von innen (93,5–94,0) liegt am Bildrand und ist kaum zu sehen |
 | 15 | gut (Bogen) | Tisch 21–43, Dach 45,8–51,7, Auto |
 | 16 | gut | Schreck 2: 80,4 zusammenzucken, Rennen erst ab 83,1 |
-| 17 | gut (Bogen) | Enno über dem Tisch 80,4–83,1 unter der Decke. Laufprüfung meldet nur 10,3–13,1, dort sitzen beide im fahrenden Auto (Fehlalarm) |
+| 17 | gut (Bogen) | Enno über dem Tisch 80,4–83,1 unter der Decke. Laufprüfung meldet nur 10,30–10,63, 11,97–12,17 und 12,97–13,07 (6 Meldungen), dort sitzen beide im fahrenden Auto (Fehlalarm) |
 | 18 | gut | 13,3–15,7, 92,0–93,4 |
 | 19 | gut (Bogen) | alle am Tisch atmen, schauen und reagieren 36–43, 75–83 |
-| 20 | gut | Vergleich der Figuren vor den letzten Änderungen: alle deutlich verschieden |
+| 20 | gut | Vergleich mit den fertigen Figuren wiederholt: alle deutlich verschieden |
 | 21 | gut (Bogen) | beim Blinzeln sehen geschlossene Augen im Haus für einen Moment wie kleine Bögen aus |
-| 22 | gut | Mundtest und Lautprüfung bestanden (Lippen 28 von 28, Selbstlaute 46 von 47); Text und Zeiten seitdem gleich |
+| 22 | gut | Mundtest und Lautprüfung bestanden (Lippen 28 von 28, Selbstlaute 46 von 47); Text und Zeiten seitdem gleich; Mundtest der Hauptfigur mit dem neuen Bart wiederholt |
 | 23 | gut (Bogen) | Lena 69,5–74,5 |
 | 24 | gut (Bogen) | Enno 51,8–53,9, 80,4–83,1, 104,7–109,8 |
 | 25 | gut (Bogen) | Fotowand 58,1–62,9 mit den Männern, die später im Wasser stehen |
@@ -62,5 +62,5 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg` und `gast-rei
 
 ## Offen, ehrlich
 - Das Zuziehen der Autotür von innen ist kaum zu sehen (Nr. 14).
-- Am Hang (86,4–88,9) ist die Figur klein und dunkel.
+- Am Hang (86,4–88,9) ist die Figur jetzt heller, bleibt aber klein; in der ersten halben Sekunde ist sie kaum zu erkennen.
 - Enno wirkt hinter der Lampe im weiten Tischbild bräunlich statt blass.
