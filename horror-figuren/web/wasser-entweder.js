@@ -9,8 +9,17 @@ export function wasser([x, z, y0], y1) {
     `varying vec2 vU; varying vec3 vN; varying vec3 vP; uniform float uT,uK,uH; void main(){ float c=abs(dot(normalize(vN),normalize(vP))), f=pow(1.-c,1.7); float s=wn(vec2(vU.x*13.,vU.y*7.+uT*11.)), s2=wn(vec2(vU.x*29.+3.,vU.y*19.+uT*15.)); float hell=smoothstep(.60,.86,.6*s+.4*s2+.10*f); float a=.05+.34*f+.55*hell; vec3 col=mix(vec3(.24,.32,.36),vec3(.95,.97,1.),max(hell,f*.45)); float ende=smoothstep(0.,.03,vU.y); gl_FragColor=vec4(col*uH,a*(.55+.45*ende)); #include <colorspace_fragment>\n }`.replace(' #include', '\n#include'));
   const st = new THREE.Mesh(G_, M); st.frustumCulled = false; g.add(st);
   const R = mat('varying vec2 vU; void main(){ vU=uv-.5; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    `varying vec2 vU; uniform float uT,uK,uH; void main(){ float d=length(vU)*2., w=atan(vU.y,vU.x); float n=wn(vec2(w*3.,d*5.-uT*4.)), wl=sin(d*34.-uT*30.+n*3.5); float ring=smoothstep(.45,.95,wl)*(1.-smoothstep(.35,1.,d))*smoothstep(.06,.16,d); float sch=(1.-smoothstep(.04,.20+.10*n,d)); float film=(1.-smoothstep(.55,1.,d+.25*n)); float a=uK*(.13*film+.42*ring*n*1.5+.62*sch); gl_FragColor=vec4(mix(vec3(.42,.52,.57),vec3(.96,.98,1.),max(sch,ring))*uH,a); #include <colorspace_fragment>\n }`.replace(' #include', '\n#include'));
-  const ri = new THREE.Mesh(new THREE.CircleGeometry(.095, 48), R); ri.rotation.x = -PI / 2; ri.position.set(x, y1 + .0025, z + .012); ri.scale.set(1.2, .85, 1); g.add(ri);
+    `varying vec2 vU; uniform float uT,uK,uH;
+    float ho(vec2 p){ vec2 h=p-vec2(0.,.03); float d=length(h); vec2 zu=normalize(vec2(0.,-.04)-p+1e-4); float r=dot(h,normalize(h+1e-4))*62.; vec2 q=p*95.; return wn(q+vec2(0.,uT*7.)*1.)*.55+wn(q*2.3+vec2(uT*2.,uT*12.))*.30+wn(vec2(atan(h.y,h.x)*4.,r-uT*13.))*.35*smoothstep(.075,.01,d); }
+    void main(){ vec2 p=vU*.26; vec2 h=p-vec2(0.,.03); float d=length(h), w=atan(h.y,h.x); float n=wn(vec2(w*2.2+3.,uT*1.6)), n2=wn(p*70.+vec2(0.,uT*4.));
+      float rund=1.-smoothstep(.034,.046,d+.012*(n-.5)+.010*(n2-.5)); float l=clamp((.03-p.y)/.07,0.,1.); float br=mix(.030,.021,l)+.006*(wn(vec2(p.y*60.+uT*5.,2.))-.5); float bahn=(1.-smoothstep(br*.72,br,abs(p.x+.004*sin(p.y*90.+uT*2.))))*step(p.y,.03)*step(-.066,p.y); float rand=max(rund,bahn);
+      float loch=smoothstep(.027,.031,length(p-vec2(0.,-.04))); float e=.0011; float a0=ho(p); vec2 g=vec2(ho(p+vec2(e,0.))-a0,ho(p+vec2(0.,e))-a0); vec3 N=normalize(vec3(-g*2.6,1.)); float gl=pow(max(0.,dot(N,normalize(vec3(.35,.45,1.)))),26.); float gz=smoothstep(.62,.95,gl)*.0+smoothstep(.10,.32,length(g))*smoothstep(.2,1.,N.y+.6);
+      float kante=rand*(1.-rand)*4.; float auf=1.-smoothstep(.004,.012+.004*n,d);
+      float blitz=smoothstep(.55,.90,gl)*smoothstep(.45,.75,n2); float a=uK*loch*(.13*rand+.10*kante+.26*rand*blitz+.10*rand*gz+.30*auf);
+      vec3 c=mix(vec3(.30,.34,.34),vec3(.90,.94,.96),clamp(blitz+auf*.7+kante*.35,0.,1.)); gl_FragColor=vec4(c*uH,a);
+#include <colorspace_fragment>
+ }`);
+  const ri = new THREE.Mesh(new THREE.PlaneGeometry(.26, .26), R); ri.rotation.x = -PI / 2; ri.position.set(x, y1 + .0022, z + .03); g.add(ri);
   const tm = new THREE.MeshPhongMaterial({ color: '#dfeaf0', transparent: true, opacity: .62, shininess: 90, specular: '#ffffff' }); tm.userData = { art: 'glas', kante: 0 }; const T = Array.from({ length: 16 }, (_, i) => { const n = new THREE.Mesh(new THREE.SphereGeometry(.0016 + .0012 * ((i * 7) % 5) / 5, 8, 6), tm); g.add(n); return n; });
   const tr = new THREE.Mesh(new THREE.SphereGeometry(.0042, 12, 10), tm); g.add(tr); g.visible = false;
   g.setze = (t, k, zu = -1, hell = 1) => { g.visible = true; const w = Math.sqrt(Math.max(0, k)), y = y1; for (const m of [M, R]) { m.uniforms.uT.value = t; m.uniforms.uK.value = Math.min(1, k * 1.3); m.uniforms.uH.value = hell; } st.visible = ri.visible = k > .01;
