@@ -9,7 +9,7 @@ NEU = {
   'BESSER': ('mila', 'milaA', 14.86, 15.96, 'Mir ging es nie besser.'), 'KOMME': ('mila', 'milaA', 16.93, 18.36, 'Gut. Ich komme mit.'), 'STILL': ('mila', 'milaA', 19.28, 21.75, 'Wenn es still wird, bin ich bei dir.'),
   'RUFT': ('mila', 'milaB', .32, 1.20, 'Hana …'), 'GESAGT': ('mila', 'milaB', 2.00, 3.86, 'Ich hab doch gesagt, ich bin bei dir.'), 'WEHGETAN': ('mila', 'milaB', 4.88, 6.64, 'Er hat mir wehgetan, Hana.'), 'SCHLAEFT': ('mila', 'milaB', 7.73, 9.92, 'Er schläft. Drei Häuser weiter.'), 'STERBEN': ('mila', 'milaB', 10.91, 12.04, 'Er muss sterben.'),
   'NEIN': ('mila', 'milaB', 13.04, 15.61, 'Nein … nein …'), 'LEBEN': ('mila', 'milaB', 15.76, 17.32, 'Lass Mama am Leben.'), 'ZUSCHAUT': ('mila', 'milaB', 18.47, 21.15, 'Töte den, der gerade zuschaut.'),
-  'KNEIN': ('ken', 'ken', .96, 1.88, 'Nein, nein!'), 'GELACHT': ('ken', 'ken', 3.28, 5.68, 'Sie wollte das! Sie hat dabei gelacht!'), 'GUT': ('erika', 'erika', .32, 2.80, 'Mila? Geht es Ihnen nicht gut?'), 'LUEGT': ('links', 'links', .32, 1.48, 'Sie lügt.'), 'RAUS': ('rechts', 'rechts', .24, 2.00, 'Raus mit ihr! Raus!'), 'TML': ('links', 'links', 2.48, 4.0, 'Töte Mama.'), 'TMR': ('rechts', 'rechts', 3.20, 4.62, 'Töte Mama.'),
+  'KNEIN': ('ken', 'ken', .96, 1.88, 'Nein, nein!'), 'GELACHT': ('ken', 'ken', 3.28, 5.68, 'Sie wollte das! Sie hat dabei gelacht!'), 'GUT': ('erika', 'erika', .32, 2.80, 'Mila? Geht es Ihnen nicht gut?'), 'LUEGT': ('links', 'links', .32, 1.48, 'Sie lügt.'), 'RAUS': ('rechts', 'rechts', .24, 2.00, 'Raus mit ihr! Raus!'), 'TML': ('links', 'links2', .24, 2.08, 'Töte Mama.'), 'TMR': ('rechts', 'rechts2', .24, 1.68, 'Töte Mama.'),
 }
 HALB = {'H6': 2}   # nur der erste Satz (Woerter 0..2)
 FOLGE = [
@@ -41,4 +41,5 @@ FPS, NACH = 30, 0
 # Pegel gegen die normale Sprechlautheit (1 = -18.8 dB). Die sechs: jede mindestens 3 dB lauter als die davor
 LAUT = {'T1': .16, 'T2': .245, 'T3': .39, 'T4': .62, 'T5': .98, 'T6': 1.55, 'RUFT': .55, 'SCHLAEFT': .85, 'E1': .5, 'NEIN': .85, 'KA': .55, 'KB': .6, 'KC': .65, 'KD': .75, 'KE': .8, 'KF': .85, 'STILL': .8, 'EIS': .9, 'VORBEI': .8}
 # Ein Lachen am Stueck, endet in einer Atemluecke: (Datei, von, bis, Versatz im Block LACHT, Pegel Anfang, Pegel Ende)
+LACHPAUSE = (6.24, .74)   # Luftholen vor dem ersten Stich: in der Luecke zwischen zwei Lachern (s im Lachen, Laenge)
 LACHER = [('lach1', 0, 13.72, .7, 1.0, 2.6)]

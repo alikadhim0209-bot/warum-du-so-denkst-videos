@@ -18,7 +18,7 @@ const VOR_ = {}; const einmal = (key, fn) => { if (!VOR_[key]) { VOR_[key] = 1; 
 // Milas Verfall je Abschnitt. Wer spaeter kommt, blinzelt seltener und atmet kaum
 const MART = { ...mi.art }; const stufe = (s, x = {}) => { K_.TOD.stufe(s); mi.art = { ...MART, blinzeln: s < 1.5 ? 3.1 : s < 2.5 ? 6 : 60, atem: s < 3.5 ? .24 : .10, unruhe: s < 2.5 ? .7 : s < 3.5 ? .3 : .12, leben: s < 1.5 ? 1 : s < 2.5 ? .7 : s < 3.5 ? .3 : .05, tempo: s < 2.5 ? .95 : 1.35, ...x }; };
 // Blut: bis zum ersten Stich keines. SPM = Mila traegt die Spange (bis Tag 3), SPH = Hana traegt sie
-const STICH1 = D('LACHT', 7.0), SPW = D('TRAG', 1.15);
+const STICH1 = D('LACHT', 7.7), SPW = D('TRAG', 1.15);
 mi.nach = (p, t) => { if (t < SPW && !p.ohneSp) spAm(p, [.118, .062, .062], [.86, .25, .55], [.1, 1, .1]); };
 ha.nach = (p, t) => { if (t >= SPW) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
 hb.nach = (p, t) => { haarSpB(p, t); };
