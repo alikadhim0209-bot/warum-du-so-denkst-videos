@@ -5,6 +5,7 @@ import numpy as np
 from scipy.signal import butter,sosfiltfilt,resample_poly
 from scipy.ndimage import uniform_filter1d
 import tonplan as P
+SCHNITT=(4195,7742)  # erstes Filmbild von Teil 2 und Teil 3
 W=pathlib.Path(__file__).resolve().parents[1]; T=W/'ton'; R=48000
 Z=json.load(open(W.parent/'anime_tusche_plus/code/film/saboleben01/daten/zeiten.json')); S=Z['saetze']; BILDER=10987; N=BILDER*1600
 def lade(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-ac','2','-ar',str(R),'-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).astype(np.float64)
@@ -47,7 +48,7 @@ env=np.abs(st).mean(1); akt=uniform_filter1d((env>db(-38)).astype(float),int(.25
 v=sosfiltfilt(hp,st,axis=0); VL=10*np.log10((v[akt]**2).mean()); print('Stimme',round(VL,1),'dB')
 duck=uniform_filter1d(akt.astype(float),int(.35*R))
 raum=np.zeros((N,2)); mus=np.zeros((N,2)); er=np.zeros((N,2)); pr=[]
-gr=[0,int(round(139.55*R)),int(round(257.77*R)),N]
+gr=[0,SCHNITT[0]*R//30,SCHNITT[1]*R//30,N]
 for a,b in zip(P.RAUM,P.RAUM[1:]):
     t0,t1=zeit(*a[:3]),zeit(*b[:3]); assert t1>t0,(a,b)
     for n,d in a[3]:
