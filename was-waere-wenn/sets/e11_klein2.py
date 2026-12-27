@@ -562,7 +562,7 @@ def zimmer(v):
             def keil():
                 prism([(-.075, 0), (.075, 0), (.075, .042)], .05, mat('#e0b070', .6, wood=True), (0, 0, 0), bevel=.003)
                 # Bleistiftdreieck auf der schraegen Seite
-                D = [(-.03, 0), (.028, -.014), (.028, .014)]
+                D = [(.034, 0), (-.03, -.015), (-.03, .015)]   # Spitze zum dicken Ende, wie H.keil und Requisite holzkeil
                 f = lambda a, b: (a, b, (a + .075) / .15 * .042 + .0045)
                 for i in range(3):
                     tube([f(*D[i]), f(*D[(i + 1) % 3])], .0014, mat('#5a5560', .8))
