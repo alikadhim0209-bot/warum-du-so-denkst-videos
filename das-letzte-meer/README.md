@@ -64,6 +64,21 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 
 Der Teaser und `web/` zeigen noch den ersten Helden. Skripte: `figuren.py` (Merkmale der 10 Gesichter), `kopf.py`, `gesicht.py`, `anime_kopf.py`, `frisur.py`, `koerper2.py`, `held2.py`, `schwert.py`; Bilder mit `alle.sh "1 2 3" gross`, `t_ganz.py 1 schal`, `t_pose.py gross`, `tafel.py`.
 
+## Regeln für die nächsten Filme
+
+Vor dem Bauen prüfen:
+
+- Die Geschichte passt in einen Satz: Wer will was, und was steht im Weg?
+- Das erste Bild zeigt ein Gesicht mitten in der Handlung. Nach 3 Sekunden ist klar, wer gegen wen kämpft und warum.
+- Zwischen zwei Szenen passt „deshalb“ oder „aber“, nie nur „und dann“.
+- Alles spielt an einem Ort, den man wiedererkennt. Jeder Schlag hat eine sichtbare Folge im nächsten Bild.
+- Bewegungen gehen über den Schnitt weiter: gleiche Richtung, gleiche Hand, gleiche Kleidung, gleiche Uhrzeit.
+- Hinten lebt die Welt weiter: Wetter, Trümmer, Tiere, Schiffe.
+- Zwei Dinge tauchen früh nebenbei auf und werden später wichtig.
+- Alle 10 bis 15 Sekunden eine Steigerung.
+- Raumklang und Musik laufen über die Schnitte weiter.
+- Schluss direkt nach dem letzten starken Moment, kein schwarzes Bild, kein Nachwort.
+
 ## Neu bauen
 
 Blender 4.5 als Python-Modul (`bpy`), dazu numpy, opencv, scipy, Pillow, OpenEXR-Unterstützung über Blender und die Erweiterung MPFB2 (Körper-Grundform, CC0).
