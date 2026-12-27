@@ -216,7 +216,7 @@ def s3(t):          # balance: true bar left, false bar right
     def lauf(f):
         w0 = w+1; an = 7.5 if f < w0 else .75+6.75*math.exp(-(f-w0)/5.2)*math.cos((f-w0)*.42); a = math.radians(-an); BA.rotation_euler = (0, a, 0); pos = []
         for sd, g in zip((-1, 1), S): x, z = sd*A*math.cos(a), -sd*A*math.sin(a); g.location = (x, .3, z); pos.append((x, z)); g.rotation_euler = (0, math.radians(2.2)*math.sin(f*.5+sd)*math.exp(-max(0, f-w0)/9), 0)
-        li.location = (pos[0][0], -1.9, pos[0][1]+H/2); d = min(1, (f-1)/(w0-1)); re.location = (pos[1][0], -1.9, pos[1][1]+H/2+.85*(1-d*d))      # bars stand in the middle of the pans, the rear thread runs behind them; the right one drops from between the threads
+        li.location = (pos[0][0], -1.9, pos[0][1]+H/2); d = min(1, (f-1)/(w0-1)); re.location = (pos[1][0], -1.9, pos[1][1]+H/2+.6*(1-d*d))      # bars stand in the middle of the pans, the rear thread runs behind them; the right one drops from between the threads
     jedes(lauf)
     kamera([(1, (1.5, -45, 9.5), (0, 0, 2.0)), (w+3, (1.0, -43, 8.5), (0, 0, 2.1)), (t.N, (0, -39, 7.5), (0, 0, 2.7))], 60)
 def s4(t):          # three cubes of the same size drop on rubber
