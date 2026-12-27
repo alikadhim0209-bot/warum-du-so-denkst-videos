@@ -729,7 +729,12 @@ def luecken(name, jobs=4):
     """Sucht die Stelle des Weges mit den meisten Luecken und die Bildfelder (Pixel des Stuetzbildes), die dort nachgerendert werden sollten."""
     global _F
     _F = Fahrt(name)
-    U = [i / 8 for i in range(9)] if (~_F.nurb).sum() > 1 else [0.]
+    fein = int(os.environ.get('FAHRT_FEIN', 8))                              # FAHRT_FEIN=40: dichter pruefen, Luecken liegen auch zwischen den 9 Punkten
+    U = [i / fein for i in range(fein + 1)] if (~_F.nurb).sum() > 1 else [0.]
+    nz = os.path.join(FD, 'nutzung.json')                                      # engine/nutzung.js: nur Stellen pruefen, die der Film zeigt
+    if fein > 8 and os.path.exists(nz) and len(U) > 1:
+        V = json.load(open(nz)).get(name)
+        if V: U = [V[round(i * (len(V) - 1) / min(fein, max(1, len(V) - 1)))] for i in range(min(fein, max(1, len(V) - 1)) + 1)]
     with get_context('fork').Pool(jobs) as p:
         L = p.map(_loch, U)
     n = [l[1] / (W * H) * 100 for l in L]
