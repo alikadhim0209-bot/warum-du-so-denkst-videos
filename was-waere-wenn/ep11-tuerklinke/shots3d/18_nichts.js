@@ -21,13 +21,13 @@ module.exports = (S, T) => {
   // 3  DU dreht sich um: erst die Augen, dann der Kopf, dann der Koerper. Das Gesicht ist schon froh, bevor DU etwas sieht
   S([1, 'Und'], M, F('dreht'), k => {
     const u = k.w('um') - .25; k.weg([.0, .75, 'lin']); k.hand(4); Q.turmtuer(k);
-    du(k, [.05, -.72], { blick: [[u - .6, 85], [u + .35, -88]], kopf: [[u - .85, 0], [u - .55, -35], [u + .1, 0]], arms: { L: [.12, .9, 'relax'], R: HA }, hold: HUT, emo: [[0, 'tired'], [u - .1, 'curious'], [u + .5, 'happy']], look: [[0, 0, 0], [u - .9, .8, 0], [u, 0, 0]], lean: [[u, 0], [u + .4, 3]] }); Q.regen(k);
+    du(k, [.05, -.72], { blick: [[u - .6, 85], [u + .35, -88]], kopf: [[u - .85, 0], [u - .55, -35], [u + .1, 0]], arms: 'hut_halten', hold: { B: 'hut' }, emo: [[0, 'tired'], [u - .1, 'curious'], [u + .5, 'happy']], look: [[0, 0, 0], [u - .9, .8, 0], [u, 0, 0]], lean: [[u, 0], [u + .4, 3]] }); Q.regen(k);
   });
   // 4  Gegenblick ueber DUs Schulter: nichts, nur Meer. 0,5 s stehen
   S(2, M, F('gegen'), k => { k.weg([.1, .7, 'lin']); k.hand(4); k.sfx('welle', .4, .7); du(k, [.25, -1.75], { blick: [[0, -88], [1.2, -110], [2, -78]], arms: { L: [.12, .9, 'relax'], R: HA }, hold: HUT, weich: 2 }); Q.gischt(k, { welt: [-1.6, -5.2, -.6], t0: .5, s: 1.2, breit: 2.4, wind: 1.6 }); Q.regen(k); });
   // 5  Augen zu, ganz fest. Die Finger der freien Hand zaehlen mit
   S(3, M, F('dreht'), k => {
-    const z = k.w('zählst') - .15, zahl = Math.floor((k.t - z) / .32); k.weg([.55, 1, 'lin']); k.hand(3); Q.turmtuer(k); k.sfx('tippen', z + .2, .15);
+    const z = k.w('zählst') - .15, zahl = Math.floor((k.t - z) / .32); k.weg([.74, 1, 'lin']); k.hand(3); Q.turmtuer(k); k.sfx('tippen', z + .2, .15);
     du(k, [.05, -.72], { blick: -86, arms: { L: [.2, -.02, zahl < 0 ? 'fist' : ['point', 'peace', 'drei', 'open'][Math.min(3, zahl)], 0, 'front'], R: HA }, hold: HUT, emo: [[0, 'worried'], [.3, 'd_strain'], [z, 'calm']], tilt: [[z, 0], [z + 1, 5], [z + 2, -4]], squash: [[.3, 0], [.5, .03], [.9, .01]] }); Q.regen(k);
   });
   // 6  Ganz herumgedreht, langsam, ein Auge zuerst auf
@@ -49,11 +49,11 @@ module.exports = (S, T) => {
   S([6, 'Es'], M, F('dreht'), k => { k.weg([.3, .5, 'lin']); k.hand(5); k.schaerfe(.3, 9); k.sfx('raum', 0, .5, { was: 'r_sturm' }); Q.turmtuer(k); k.sfx('tippen', .3, .3); k.prop('d_duuhr', { at: [960, 560, 400], h: 17, m: 45, s: 1.75, rot: [[0, 5], [k.d, 2]], schatten: 0, shadow: 0 }); Q.regen(k, .7); });
   // 11  Die Welle steigt die Stufen herauf, nimmt den Karton mit, zieht sich zurueck. DU steht mit dem Hut an der Tuer, weicht zurueck
   S([6, 'und'], M, F('treppe'), k => {
-    const h = k.w('holt') - .05; k.weg([.0, .9, 'lin']); k.hand(6, 1.3); k.sfx('welle', h - .75, 1); k.sfx('karton', h + .1, .7); Q.turmtuer(k);
+    const h = k.w('holt') - .05; k.weg([.0, .38, 'lin']); k.hand(6, 1.3); k.sfx('welle', h - .75, 1); k.sfx('karton', h + .1, .7); Q.turmtuer(k);
     // Karton: schwimmt auf der Zunge zur Kante, kippt ueber die Stufen, treibt im Meer weg
     const u = clamp((k.t - h) / .8), v = clamp((k.t - h - .8) / .7), d = Math.max(0, k.t - h - 1.5), x = 1.35 - 1.05 * u * u + .1 * v, y = -1.05 - 2.15 * u * u - 1.5 * v - .35 * d, z = u <= 0 ? 0 : v <= 0 ? .05 * Math.min(1, u * 5) + .025 * Math.sin(u * 11) : .05 - .95 * v * v + (d > 0 ? .04 * Math.sin(d * 5) : 0);
     du(k, [[0, -.25, -.95], [h - .2, -.25, -.95], [h + .3, -.35, -.62]], { zu: [.9, -2.4], legs: [[0, 'stand'], [h - .2, 'walk'], [h + .3, 'stand']], arms: 'hut_halten', hold: { B: 'hut' }, emo: [[0, 'worried'], [h, 'shocked'], [h + .9, 'sad']], look: [0, .4] });
-    Q.schwall(k, h - .55, 2.2); k.prop('paket', { welt: [x, y, z], dreh: 24 + u * 90 + v * 60, offen: 1, zettel: 0, rot: v > 0 ? 24 * Math.sin(Math.PI * v) + 6 * Math.sin(d * 4) : 5 * Math.sin(u * 9), schatten: u > .1 ? 0 : 1 });
+    Q.schwall(k, h - .67, 2.32); k.prop('paket', { welt: [x, y, z], dreh: 24 + u * 90 + v * 60, offen: 1, zettel: 0, rot: v > 0 ? 24 * Math.sin(Math.PI * v) + 6 * Math.sin(d * 4) : 5 * Math.sin(u * 9), schatten: u > .1 ? 0 : 1 });
     Q.gischt(k, { welt: [.2, -3.3, -.1], t0: h - .55, s: 1.5, breit: 3, wind: 1.8, n: 110 }); Q.regen(k);
   });
   // 12  "Denk nach." DU rutscht mit dem Ruecken an der Tuer herunter, Hut im Schoss. Stille im Kopf: Regen wird leiser
@@ -81,7 +81,7 @@ module.exports = (S, T) => {
   S(9, M, F('d_ohr'), k => {
     const z = k.w('zwei') - .1, a = k.w('andere') - .2; k.weg([.7, 1, 'lin']); k.hand(2.5); k.schaerfe(.3, 10); k.sfx('klinke', k.w('hast') - .1, .7); k.sfx('klinke', a, .6); k.cam([[0, 960, 540, 1.02], [k.d, 975, 540, 1.16]]); Q.turmtuer(k, { klinke: 0 });
     const x = k.kf([[0, 1330], [z, 1330], [a, 960], [k.d, 640, 'io']]); k.draw(c => { const g = c.createLinearGradient(x - 60, 0, x + 700, 0); g.addColorStop(0, 'rgba(24,18,48,.78)'); g.addColorStop(.06, 'rgba(96,58,30,.9)'); g.addColorStop(1, 'rgba(232,176,98,.93)'); c.fillStyle = 'rgba(20,18,50,.66)'; c.fillRect(-60, -60, x, 1200); c.fillStyle = g; c.fillRect(x - 60, -60, 2200, 1200); });
-    k.prop('e11_stift', { at: [x, 540, 400], s: 6.2, dreh: [[0, 0], [k.w('hast') - .1, 0], [k.w('hast') + .3, 26], [k.w('hast') + .8, 0], [a, 0], [a + .4, 26], [a + 1, 0]], schatten: 0, shadow: 0 });
+    k.prop('e11_stift', { at: [x, 540, 400], s: 6.2, dreh: [[0, 2], [k.w('hast') - .1, 2], [k.w('hast') + .3, 30], [k.w('hast') + .8, 2], [a, 2], [a + .4, 30], [a + 1, 2]], schatten: 0, shadow: 0 });
   });
   // 17 bis 19  Dieselbe Bewegung dreimal: Huette, Kabine, Station. Die verbrauchte Tuer geht auf, dahinter jedes Mal dasselbe warme Zimmer
   const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg(raum === 'r_wueste' ? [.05, .3, 'lin'] : [.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .34], [.5, .95]], hinter: 'e11_nils_t_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
@@ -96,8 +96,8 @@ module.exports = (S, T) => {
   // 21  Drei harte Schnitte: ruetteln, ziehen, treten. Jedes Mal die Tuer, die nichts tut · Klang je Tat
   S(11, M, F('d_profil'), k => { k.weg([.5, 1, 'lin']); k.hand(4); k.sfx('raum', 0, .55, { was: 'r_sturm' }); k.sfx('hall', 0, 1, { was: 'aussen' }); k.schaerfe(3, 4); Q.turmtuer(k); du(k, [-.05, -.75], { blick: 40, kopf: [[0, 0], [1, 20]], arms: 'down', emo: [[0, 'think'], [1, 'tired']], look: [.2, .1], weich: 1 }); Q.regen(k, .6, { dach: 1 }); });
   S([11, 'Gerüttelt'], M, F('ruettel'), k => { k.weg([.5, .7, 'lin']); k.hand(8, 1.6); k.sfx('klinke_ruettelt', 0, 1); const t = Q.turmtuer(k, { wackel: 1 }), g = t.griff(k); du(k, VOR, { blick: 142, arms: 'ruetteln', greif: { B: { px: [g.x, g.y] } }, ruetteln: 1, emo: 'd_strain' }); Q.regen(k); });
-  S([11, 'gezogen'], M, F('ruettel'), k => { k.weg([.75, .95, 'lin']); k.hand(5); k.sfx('stoff', 0, .8); const t = Q.turmtuer(k, { druck: 1 }), g = t.griff(k); du(k, [.7, -.56], { blick: 146, arms: 'd_steig', greif: { B: { px: [g.x, g.y] } }, lean: [[0, -6], [.3, -17], [k.d, -15]], legs: 'wide', emo: 'd_strain', dx: Math.sin(k.t * 30) * 2 }); Q.regen(k); });
-  S([11, 'getreten'], M, F('sitz'), k => { k.weg([.3, .5, 'lin']); k.hand(5); const tr = .2; k.sfx('hammer', tr, .8, { halbton: -5, dauer: .4 }); k.shake(tr, .25, 9); const kick = k.t < tr + .22, F0 = [.12, .02, .24]; Q.turmtuer(k, { wackel: [[tr - .01, 0], [tr, 1.4], [tr + .35, 0]] }); du(k, [[0, .74, -.62], [tr, .47, -.46, 'in'], [tr + .22, .47, -.46], [tr + .5, .72, -.64]], { blick: 136, legs: kick ? 'sitkick' : 'stand', seat: 118, arms: [[0, 'balance'], [tr + .4, 'down']], lean: [[0, 4], [tr, -16], [tr + .22, -14], [tr + .4, 2]], emo: [[0, 'angry'], [tr + .05, 'shocked'], [tr + .5, 'sad']] }); Q.gischt(k, { welt: F0, t0: tr, s: .3, breit: .4, wind: .4 }); Q.regen(k); });
+  S([11, 'gezogen'], M, F('ruettel'), k => { k.weg([.84, .98, 'lin']); k.hand(5); k.sfx('stoff', 0, .8); const t = Q.turmtuer(k, { druck: 1 }), g = t.griff(k); du(k, [.7, -.56], { blick: 146, arms: 'd_steig', greif: { B: { px: [g.x, g.y] } }, lean: [[0, 2], [.3, 13], [k.d, 11]], legs: 'wide', emo: 'd_strain', dx: Math.sin(k.t * 30) * 2 }); Q.regen(k); });
+  S([11, 'getreten'], M, F('sitz'), k => { k.weg([.3, .5, 'lin']); k.hand(5); const tr = .34; k.sfx('hammer', tr, .8, { halbton: -5, dauer: .4 }); k.shake(tr, .25, 9); const F0 = [.12, .02, .24]; Q.turmtuer(k, { wackel: [[tr - .01, 0], [tr, 1.4], [tr + .35, 0]] }); du(k, [[0, .74, -.62], [tr, .47, -.46, 'in'], [tr + .22, .47, -.46], [tr + .5, .72, -.64]], { blick: 136, legs: [[0, 'stand'], [.02, 'sitkick'], [tr + .16, 'sitkick'], [tr + .18, 'stand']], seat: 118, arms: [[0, 'balance'], [tr + .4, 'down']], lean: [[0, -2], [tr, 12], [tr + .22, 10], [tr + .4, 2]], emo: [[0, 'angry'], [tr + .05, 'shocked'], [tr + .5, 'sad']] }); k.prop('hut', { welt: [1.25, -.5, 0], s: .95 }); Q.gischt(k, { welt: F0, t0: tr, s: .3, breit: .4, wind: .4 }); Q.regen(k); });
   // 25  "Fast alles." DU sieht die eigene Hand an, die Faust schliesst sich langsam. Der Wind faellt weg. 1,2 s
   S(12, M, F('d_profil', { lead: .5 }), k => {
     const e = k.le(12); k.weg([.35, 1, 'sanft']); k.hand(2); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_sturm' }); k.sfx('raum', e, .12, { was: 'r_sturm', dumpf: .8 }); k.sfx('stille', e, 1, { dauer: 1.5 }); Q.turmtuer(k);
