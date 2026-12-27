@@ -228,7 +228,8 @@ class Doppel {
     // Koepfe: beide sehen das Ziel, B etwas spaeter und schief
     const hals = wert(o.hals, t), Z = punkt(o.blick, t, null) || pos.clone().addScaledVector(dir, 6).add(v(0, y + 1.1, 0)), Zb = punkt(o.blick2 ?? o.blick, t - .16, null) || Z, grund = .03 + .10 * h.k;
     let rA = wert(o.rutsch, t), rB = wert(o.rutsch2, t, .55); const ge = o.gesicht, gu = ge ? t - ge.t0 : -1; if (ge) rA = Math.max(rA, gu < 0 ? 0 : .95 * zug(gu / 1.1, .04) - .55 * zug((gu - 1.65) / .55, 0) - .40 * zug((gu - 2.3) / .35, .02) + .06 * sin(PI * cl((gu - 2.75) / .4)));
-    halskette(A, { lang: grund + .30 + hals * .95, ziel: Z, roll: -9 + 7 * ns(t * .37, 3) - (ge ? 7 * zw(gu, 0, 1) * (1 - zw(gu, 1.6, 2.6)) : 0), bogen: [-14 * h.k + 22 * hals, -10, 9], max: 135, wellen: 2 + 3 * hals + zi * 2, t }); halskette(B, { lang: grund + .38 + hals * .95, ziel: Zb, roll: 15 + 9 * ns(t * .29, 7), bogen: [-10 * h.k + 26 * hals, 12, -12], max: 135, wellen: 2.6 + 3 * hals + zi * 2, t: t + 3 });
+    const sk = h.k, sv = h.k * (o.spreiz ?? .1);   // auf allen vieren stehen die Haelse auseinander, damit man beide Gesichter sieht
+    halskette(A, { lang: grund + .30 + hals * .95, ziel: Z, roll: -9 + 7 * ns(t * .37, 3) - (ge ? 7 * zw(gu, 0, 1) * (1 - zw(gu, 1.6, 2.6)) : 0), bogen: [-14 * h.k + 22 * hals + 20 * sv, -10 - 12 * sk, 9 + 9 * sk], max: 135, wellen: 2 + 3 * hals + zi * 2, t }); halskette(B, { lang: grund + .38 + hals * .95, ziel: Zb, roll: 15 + 9 * ns(t * .29, 7), bogen: [-10 * h.k + 26 * hals - 24 * sv, 12 + 12 * sk, -12 - 9 * sk], max: 135, wellen: 2.6 + 3 * hals + zi * 2, t: t + 3 });
     // Innere Arme: A links, B rechts
     for (const [p, sd, sg, zt] of [[A, 'Left', 1, 0], [B, 'Right', -1, 1.7]]) {
       const n = (a, b) => ns(t * a + zt, b), m = pw(A.k.Spine2).lerp(pw(B.k.Spine2), .5), bq2 = qw(p.k.Spine2), R = (...q) => v(...q).applyQuaternion(bq2), greifen = sin(t * 1.3 + zt * 2);
