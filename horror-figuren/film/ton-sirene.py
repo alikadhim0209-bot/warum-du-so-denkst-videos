@@ -43,7 +43,7 @@ for t, g in ((RA - .55 + 1.3, .62), (RA - .55 + 2.6 - .02, .50), (RM - .9 + 1.3,
 bebt = T2 + 3.0; tr(bebt, RS, .85, 'Der Fuss setzt auf', .1)
 # ---- Dorf: die Sirene laeuft an, dann ruft sie mit ihrer Stimme; Fenster, Tueren
 SI = norm(filt(k('sirene_heult_1'), 180, 5200)); leg(fx, DO, hall(rand(SI[:int(2.7*SR)], .05, .7), 1.2, 2400, .3), .20, .2)
-for i, t in enumerate((a('TUEREN', .10), a('TUEREN', .32), a('TUEREN', .54))): leg(fx, t - .1, ab('klinke_1', .3, 250, 5000), .07, (-.4, .4, .3)[i]); leg(fx, t + .05, ab('tuer_knarrt', .9, 200, 4500, .4), .055, (-.4, .4, .3)[i])
+for i, t in enumerate((a('TUEREN', .20), a('TUEREN', .40), a('TUEREN', .65))): leg(fx, t - .1, ab('klinke_1', .3, 250, 5000), .07, (-.4, .4, .3)[i]); leg(fx, t + .05, ab('tuer_knarrt', 1.2, 200, 4500, .4), .055, (-.4, .4, .3)[i])
 leg(fx, a('H0', -.10), ab('tuer_knarrt', .7, 200, 4000, .4), .05, -.1)
 for i, t in enumerate(np.arange(a('TUEREN', .9), a('TUEREN', 2.7), .52)): leg(fx, t, ab(f'schritt_stein_{i % 2 + 1}', .22, 120, 4000), .045, .3)
 # ---- Atem: Wolken im Bild, Keuchen beim Rennen und hinter dem Stamm
@@ -106,6 +106,11 @@ md = 1 - .77*uniform_filter1d(np.clip(maximum_filter1d(h, int(.5*SR))/.03, 0, 1)
 # Schluss: gestohlene Stimmen durcheinander aus den vielen Maeulern
 for q, t0, n_, g, p, tempo in (('R1', T4 + 1.55, 'ruf', .55, -.5, .86), ('W1', T4 + 2.1, 'wanderer', .60, .5, .80), ('M2', T4 + 2.9, 'marten', .55, -.2, .84), ('R0', T4 + 3.3, 'ruf', .50, .4, .78)): x = SPUR[n_][int(a(q, -.05)*SR):int(e(q, .1)*SR)]; x = np.interp(np.arange(0, len(x) - 1, tempo), np.arange(len(x)), x); leg(sch, t0, rand(filt(x, 200, 6000), .03, .2), g, p)
 sch[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR))[:, None]
+q = np.arange(N)/SR; hw = np.ones(N)
+for x in P['zeilen'].values():   # „Ich bin hier oben“ des Wanderers: Herz unter jedem Wort 3 dB leiser, sonst wird aus „oben“ „rum“
+    if x.get('wer') == 'wanderer' and x['w'][0]['t'] == 'Ich' and x['w'][-1]['t'] == 'oben.':
+        for y in x['w']: hw = np.minimum(hw, np.interp(q, [y['a'] - .10, y['a'] - .03, y['b'] + .05, y['b'] + .15], [1, .70, .70, 1]))
+hz *= hw[:, None]
 da = da[:, None]; HG = (fx + um*(1 - .55*da))*(.45 + .55*duck[:, None]) + at*duck[:, None]*(1 - .35*da) + mus*md[:, None]*(1 - .5*da) + hz*(1 - .77*np.clip(uniform_filter1d(maximum_filter1d(h, int(.3*SR)), int(.2*SR))/.03, 0, 1))[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + um + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); T = [(q, z) for q, z in Z.items() if z.get('w')]; s_ = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
