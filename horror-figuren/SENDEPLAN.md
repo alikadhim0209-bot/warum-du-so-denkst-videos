@@ -166,3 +166,5 @@ Diese Fassungen lösen die älteren Ton-Fassungen ab. Tausch in Metricool nur na
 - aufzug, grabzwoelf, besichtigung: `4063dda95e2eb45b47c4f1e404df43fe0b1dbd8f/horror-figuren/ton-neu/<name>.mp4` (01.01. 16 Uhr, 03.01. 16 und 22 Uhr)
 
 Alle anderen geplanten Filme sind auf Anfang, Mitte und Schluss geprüft und bleiben. Der Mama-Film (04. und 05.01.) wird neu gebaut.
+
+**Um 02:29 Uhr selbst in Metricool getauscht (gleicher Beitrag, gleicher Termin, Texte unverändert):** Klassentreffen Teil 1 (487570106), Teil 3 (487570944), ganz YouTube (487571022) und TikTok (487571052); Aufzug (487571095); Grab zwölf (487571167); Besichtigung (487571214, Vorschaubild 53,25 s). „Er hat meine Schuhe“ (487571478) war Entwurf, ist geprüft und wieder geplant. Entwurf bleiben nur die fünf Mama-Beiträge.
