@@ -24,7 +24,7 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 def lauf(x, ab, n, ub=.6):   # laeuft endlos weiter, an der Naht ueberblendet
     u = int(ub*SR); y = x.copy(); q = np.linspace(0, 1, u); y = np.concatenate([y[u:-u], y[-u:]*np.sqrt(1 - q) + y[:u]*np.sqrt(q)]); return np.take(y, int(ab*SR) + np.arange(n), mode='wrap')
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); q = t0 + np.arange(n)/SR; leg(z, t0, rand(lauf(x, ab, n)*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
-T1, T2, T3, T4 = ZT['T1'], ZT['T2'], ZT['T3'], ZT['T4']; F0, F1 = schn(40.3), schn(a('F5', -.1)); G0, G1 = schn(a('R10', -.22)), schn(92.59)   # Fenster offen
+T1, T2, T3, T4 = ZT['T1'], ZT['T2'], ZT['T3'], ZT['T4']; F0, F1 = schn(40.3), schn(a('F5', -.1)); G0, G1 = schn(a('R10', -.22)), 92.12   # Fenster offen
 innen = lambda t: 0
 # ---- Raum: Projektor surrt, Ofen, Uhr; Wind am offenen Fenster und nach dem Bruch
 pr = rms(filt(k('projektor_laeuft_1'), 140, 7000)); of = rms(filt(k('turm_ofen'), 160, 5000)); uh = rms(filt(k('wanduhr'), 250, 7000)); wi = rms(filt(k('wind'), 110, 1500)); stu = rms(filt(k('turm_sturm'), 90, 2600))
@@ -38,7 +38,7 @@ for t, g in ((ZT['k'][0], .22), (ZT['k'][1], .20), (w('R1', 5, -.4), .15)): tr(t
 hz = ab_('schritt_holz_2', .22); pa = norm(filt(st('papier', .2, .7, .02, .2), 600, 7000)); so = lambda t, g, p=0.: leg(fx, t, norm(filt(st('stoff', .85, 1.35, .03, .2), 300, 5000)), g, p)
 so(18.42, .05); leg(fx, 18.20, norm(filt(kl[int(.02*SR):int(.3*SR)], 700, 7000)), .06); tr(22.55, ab_('foto_druck_1', .30), .07, 'Handy macht das Foto', -.1); tr(25.05, norm(filt(kl[:int(.4*SR)], 200, 6000)), .15, 'Dia sitzt im Schacht'); tr(26.15, kl, .24, 'Projektor wirft das Bild')
 hv = ab_('handy_vibriert', .28, aus=.1)
-tr(38.92, ab_('klinke_2', .45), .13, 'Fenstergriff dreht', -.2); leg(fx, 39.28, norm(rand(filt(k('klassentreffen_fenster_auf'), 150, 6000)[:int(1.2*SR)], .05, .3)), .10, -.2); tr(54.62, ab_('klinke_3', .4), .10, 'Fenster zu', -.3)
+tr(38.92, ab_('klinke_2', .45), .13, 'Fenstergriff dreht', -.2); leg(fx, 39.28, norm(rand(filt(k('klassentreffen_fenster_auf'), 150, 6000)[:int(1.2*SR)], .05, .3)), .10, -.2); tr(54.62, ab_('klinke_3', .4), .10, 'Fenster zu', -.3); tr(79.76, ab_('klinke_2', .45), .13, 'Fenstergriff dreht, hastiger', -.2); leg(fx, 79.95, norm(rand(filt(k('klassentreffen_fenster_auf'), 150, 6000)[:int(1.0*SR)], .03, .3)), .11, -.2); tr(92.10, ab_('klinke_3', .4), .13, 'Fenster zu', -.3)
 so(63.6, .04); tr(69.46, norm(filt(hz, 700, 7000)), .05, 'Finger an der Nadel'); tr(69.98, norm(filt(ab_('schritt_absatz_2', .10, aus=.05), 900, 8000)), .05, 'Nadel loest sich aus dem Holz'); so(70.05, .04)
 S = Schritte(KL); L = json.load(open(B + '/schritte.json')); EV += S.setze(fx, [q for q in L if q[1] == 'ronja' and not T3 < q[0]], boden='holz', laut=.080)
 # rennt im Schnee: jeder Tritt genau auf dem Bild (Zeiten aus TRI() im Film), dazu das Rauschen dazwischen
