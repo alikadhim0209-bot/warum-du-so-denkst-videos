@@ -1,4 +1,4 @@
-"""Drehbuch "Hol mich ab" (buecher/holmichab.md). Pausen und Bildstellen (EXTRA) passen zu web/film-holmichab.js. Schnitte der Teile: nach P0 und nach E26."""
+"""Drehbuch "Hol mich ab" (buecher/holmichab.md). Pausen und Bildstellen (EXTRA) passen zu web/film-holmichab.js. Schnitte der Teile: nach P0 und nach P5 (Regel 56: Teil 3 beginnt mit „Ich hab dich nicht angerufen.“)."""
 # (Sprecher, Zeile, Pause davor)
 FOLGE = [
   # ---------------- Teil 1
@@ -81,10 +81,10 @@ FOLGE = [
   ('motor', 0, 0.12),   # Der Motor springt an. (aus derselben Aufnahme, vor das Losfahren gesetzt)
   ('LOSF', 0, 0.15),
   ('erz', 26, 0.1),   # Der Motor springt an. Aber der Tank ist leer. Und Papas Anru
-  # ---------------- Teil 3
   ('MOT', 0, 0.2),
   ('papa', 4, 0.2),   # Ich seh deinen Standort. Ich komm dich holen.
   ('papa', 5, 0.35),   # Und Jule? Vorhin hast du mich angerufen und gefragt, welches
+  # ---------------- Teil 3
   ('du', 9, 0.5),   # Ich hab dich nicht angerufen.
   ('FRIER', 0, 0.2),
   ('TREPPE', 0, 0.1),
@@ -124,7 +124,7 @@ FOLGE = [
   ('SCHRECK', 0, 0.0),
   ('WEIT', 0, 0.0),
 ]
-EXTRA = {'SPERRE': 4.4, 'DACH': 5.4, 'STUFEN': 4.2, 'VERFOLG': 4.6, 'BLICK0': 1.0, 'KLING': 3.0, 'LANG': 1.3, 'GRIFF': 2.4, 'TUER': 2.4, 'STIEG': 3.0, 'NACHR': 3.6, 'EINST': 4.1, 'UMDREH': 3.2, 'ANKUNFT': 2.8, 'MONI': 2.8, 'SPIEGEL': 3.6, 'KLINGEL': 2.0, 'SCHUH': 4.0, 'FLUCHT': 12.5, 'EIN2': 5.2, 'WALD': 5.8, 'AUFST': 6.6, 'LAUF': 7.0, 'BREMS': 4.2, 'GAS': 5.0, 'TROPF': 3.4, 'DECKE': 6.6, 'START': 1.85, 'LOSF': 4.35, 'MOT': 3.4, 'FRIER': 2.2, 'TREPPE': 5.0, 'STUHL': 3.0, 'DREH': 2.8, 'KLO': 2.2, 'SPION': 3.6, 'RUCK': 2.4, 'RENN': 7.0, 'EIN3': 3.0, 'AUGEN': 3.0, 'SCHWEIG': 1.6, 'TIPP': 1.8, 'KLACK': 1.8, 'STILL': 1.0, 'SCHRECK': 3.2, 'WEIT': 6.5}   # Bildstellen ohne Stimme, Sekunden
+EXTRA = {'SPERRE': 4.4, 'DACH': 5.4, 'STUFEN': 4.2, 'VERFOLG': 4.6, 'BLICK0': 1.0, 'KLING': 3.0, 'LANG': 1.3, 'GRIFF': 2.4, 'TUER': 2.4, 'STIEG': 3.0, 'NACHR': 3.6, 'EINST': 3.6, 'UMDREH': 3.2, 'ANKUNFT': 2.8, 'MONI': 2.8, 'SPIEGEL': 3.6, 'KLINGEL': 2.0, 'SCHUH': 4.0, 'FLUCHT': 12.5, 'EIN2': 5.2, 'WALD': 4.9, 'AUFST': 6.6, 'LAUF': 7.0, 'BREMS': 4.2, 'GAS': 5.0, 'TROPF': 3.4, 'DECKE': 6.6, 'START': 1.85, 'LOSF': 3.5, 'MOT': 2.7, 'FRIER': 2.2, 'TREPPE': 4.4, 'STUHL': 3.0, 'DREH': 2.8, 'KLO': 2.2, 'SPION': 3.6, 'RUCK': 2.4, 'RENN': 7.0, 'EIN3': 3.0, 'AUGEN': 3.0, 'SCHWEIG': 1.6, 'TIPP': 1.8, 'KLACK': 1.8, 'STILL': 1.0, 'SCHRECK': 3.2, 'WEIT': 4.8}   # Bildstellen ohne Stimme, Sekunden
 FILTER = {"motor": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "kopie": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "du": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "papa": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 NACH = 0.1
 PRAE = 'holmichab-'
