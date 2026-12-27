@@ -16,6 +16,9 @@ GRUND = [('v1/p01', 0, 0, 684), ('v1/p02', 685, 685, 1600), ('v1/p03', 1601, 160
 # Verbesserungen: (Datei, erstes Bild, letztes Bild). Das erste Bild jedes Stücks (meist) kennt die Kamera davor nicht: es beginnt 1 Bild später.
 NEU = [('v2/n2', 2899, 2992), ('v2/n3', 3391, 3443), ('v3/n1', 1029, 1089), ('v3/n4', 2026, 2130), ('v3/n5', 6250, 6350), ('v3/n6', 6463, 6530), ('v3/n7', 7134, 7198),
        ('v3/r6', 5233, 5300), ('v3/g1a', 8800, 8904), ('v3/g1b', 8904, 9010), ('v3/i1', 10776, 10850), ('v3/m1', 2012, 2030), ('v3/m2', 6229, 6254), ('v3/m3', 6442, 6466)]
+# Zweite Fassung: (datei, erstes Bild der Datei, letztes Bild, erstes verwendetes Bild = genau am Schnitt)
+NEU2 = [('v4/a1', 78, 144, 81), ('v4/b1', 1000, 1029, 1003), ('v4/b3', 2225, 2280, 2226), ('v4/c1', 3316, 3362, 3319), ('v4/f1', 6911, 6958, 6914), ('v4/g1', 8362, 8436, 8365),
+        ('v4/h1', 9490, 9632, 9491), ('v4/h2', 9763, 9966, 9766), ('v4/h3', 10082, 10129, 10085), ('v4/h4', 10196, 10257, 10199), ('v4/i1', 10463, 10514, 10466), ('v4/i2', 10907, 10986, 10908)]
 # Bilder direkt nach einem Schnitt, in denen die Kamera ein Bild lang zuckt (finde_zucker.py) oder noch die alte Haltung steht: sie zeigen das nächste Bild.
 ZUCKER = [2899, 3391, 5665, 6721, 10910]
 
@@ -55,6 +58,7 @@ if wahl == 'naht':                    # passt die gerettete Datei bildgenau? und
 ziel = sys.argv[2]; ton = sys.argv[3] if len(sys.argv) > 3 else None
 L = GRUND
 for f, a, b in NEU: L = ersetze(L, f, a, a + 1, b)
+for f, e, b, a in NEU2: L = ersetze(L, f, e, a, b)
 g = [0, *SCHNITT, ENDE + 1]
 von, bis = (0, ENDE) if wahl == 'lang' else (g[int(wahl) - 1], g[int(wahl)] - 1)
 L = [(f, e, max(x, von), min(y, bis)) for f, e, x, y in L if x <= bis and y >= von]
