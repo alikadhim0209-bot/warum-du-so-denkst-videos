@@ -147,7 +147,7 @@ def F(satz, v, id, *S, puppen=(), ohne=(), vorher=None, **k):
         o.visible_camera = False
     try:
         if not PROBE:
-            return bl.fahrt(satz, id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 4 if final else 2, 'samples': 6 if final else 3, **k})
+            return bl.fahrt(satz, id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 9 if final else 2, 'samples': 6 if final else 3, **k})
         s = bpy.context.scene
         L = neu(lambda: [puppe(p) for p in puppen]) if puppen and not os.environ.get('E11_LEER') else []
         licht_durch(L)
