@@ -28,7 +28,7 @@ Dieses Video steht unter derselben Lizenz (CC BY-SA 3.0).
 **Erster Kommentar:** Keine Sorge, gezeichnete Bilder von ihm lösen nichts aus. Nur Fotos und Videos. Sieben Leute in der Gruppe haben das Bild geöffnet: Zu wem geht es zuerst? Lass ein Like da, schick das jemandem, der immer alles sofort anklickt, und abonnier.
 
 **Titelbild, ohne Text**
-1. `titelbilder/scp096-1.jpg`: das Wesen mit den Händen vor dem Gesicht, darunter der weit offene Mund (stärkster Schock, verrät den Schluss)
+1. `titelbilder/scp096-1.jpg`: das Wesen mit den Händen vor dem Gesicht, darunter der weit offene Mund, dahinter Blut an der Wand (stärkster Schock, verrät den Schluss)
 2. `titelbilder/scp096-2.jpg`: nur die Schatten auf der weißen Wand, das Wesen beugt sich über Ronja (verrät weniger)
 
-**Nicht verraten:** Was mit Ronja passiert ist, bleibt offen. Man sieht nur Schatten.
+**Nicht verraten:** Was mit Ronja passiert ist, bleibt offen. Man sieht nur Schatten und Blut an der Wand, keine Wunde und keinen Körper.
