@@ -388,10 +388,13 @@
      "beats": [
       {
        "line": "l5",
-       "word": 4,
-       "look": "hand",
-       "emotion": "schmunzelt",
-       "pose": "reicht"
+       "word": 3,
+       "look": [
+        -0.1,
+        0.62,
+        -0.42
+       ],
+       "emotion": "schmunzelt"
       }
      ],
      "props": [
@@ -411,17 +414,17 @@
     }
    ],
    "sfx": [],
-   "note": "Karim nickt freundlich und greift ruhig zur Dose, als wäre es das Normalste der Welt.",
+   "note": "Karim nickt freundlich, greift von oben in die Dose und nimmt einen Keks heraus, drei bleiben liegen.",
    "kamera": [
     [
      0.55,
      -1.05,
-     1.5
+     1.82
     ],
     [
-     -0.38,
+     -0.24,
      0,
-     1.0
+     0.85
     ],
     1.42,
     4.0
@@ -501,11 +504,6 @@
      "beats": [
       {
        "line": "l8",
-       "word": 1,
-       "pose": "reicht"
-      },
-      {
-       "line": "l8",
        "word": 5,
        "emotion": "ueberheblich",
        "look": "karim"
@@ -533,12 +531,12 @@
     [
      -0.55,
      -1.05,
-     1.5
+     1.82
     ],
     [
-     0.38,
+     0.24,
      0,
-     1.0
+     0.85
     ],
     1.42,
     4.0
@@ -842,22 +840,30 @@
        }
       }
      ]
+    },
+    {
+     "key": "karim",
+     "outfit": "strasse",
+     "mark": "tisch1_a",
+     "pose": "haende_tisch",
+     "emotion": "freundlich",
+     "look": "lena"
     }
    ],
    "sfx": [],
    "note": "Kellnerin mit Schürze steht am Tisch, bleibt ruhig und hält die offene Hand für den Bon hin. Sie verrät noch nichts.",
    "kamera": [
     [
-     -0.75,
-     -2.1,
+     -0.15,
+     -2.6,
      1.45
     ],
     [
-     0.31,
-     0.35,
-     1.1
+     0.0,
+     0.2,
+     1.05
     ],
-    2.55,
+    3.1,
     4.0
    ],
    "rand": 1.03,
@@ -1080,7 +1086,8 @@
    ],
    "sfx": [],
    "note": "Karim ist nicht böse. Er meint es freundlich, mit einem kleinen Schmunzeln.",
-   "rand": 1.16, "figur": [
+   "rand": 1.16,
+   "figur": [
     0.87,
     0.05
    ]
