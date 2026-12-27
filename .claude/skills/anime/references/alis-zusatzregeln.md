@@ -154,6 +154,8 @@ Laut Videozentrale von Ali: „Guck warum und verbessere es für alle Videos.“
 - Lange Videos: Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel. Vor jedem Kapitelende eine neue offene Frage, keine stillen Titelkarten.
 - Ani.Verse: Stark war das Schicksal einer bekannten Figur in Du-Form (Sanji Teil 1: im Schnitt 74 s). Schwach war ein Kampf unbekannter Figuren ohne Erzähler (im Schnitt 5 s). Hochformat ganz füllen, bei Kämpfen in 3 Sekunden sagen, wer gegen wen und warum, und immer erzählen lassen.
 
+**Zuschauerkurve lesen** (zeigt, wo man nachsieht, beweist keine Ursache): steil runter am Anfang = Einstieg zieht nicht. Gleichmäßig runter = zu wenig Neues. Knick in der Mitte = genau diese Stelle ansehen. Abfall ganz am Ende = Schluss zu lang.
+
 ## 14. Wie ein Film am Stück (27.12.2026)
 
 Ali zu einem Beispiel-Reel: „Dass das wie eine Art Film ist, durchgehend. Da sollen sich bitte auch die anderen Chats ein Beispiel nehmen und das auch teilweise umsetzen und das Beste daraus machen.“ Nur die Machart übernehmen, nichts nachbauen. Gilt für neue Filme, fertige nicht deswegen neu bauen.
@@ -173,3 +175,32 @@ Beim Bauen der Szenen:
 - **Kamera mit Sinn:** weit für den Ort, nah für das Gefühl, mitfahrend beim Gehen.
 - **Ton über den Schnitt:** Raumklang und Musik laufen weiter, jedes Ding hat sein Geräusch.
 - **Ende:** großes Finale, in dem die Dinge von vorher zusammenkommen, dann kurz Schluss (siehe Abschnitt 13).
+
+## 15. Echte Physik und Natur (27.12.2026)
+
+Ali: „Studier die Physik in der echten Welt, Gravitation und Natur … Dass alles sehr natürlich und echt aussieht.“ Gilt für neue Filme und Filme in Arbeit, fertige nicht deswegen neu bauen. Anime darf übertreiben, aber Gewicht, Richtung und Folge stimmen immer. Teufelskräfte folgen einer eigenen Regel, die im ganzen Film gleich bleibt. Ausführlich: Repository `Claude-AI`, `zentrale/physik.md`.
+
+**Maßstab:** Mensch 1,75 m. Figurhöhe im Bild durch 1,75 teilen, das ist ein Meter. Alle Wege daraus rechnen.
+
+**Fallen, Springen, Werfen:** mit der Formel, nicht mit weichem Anfang und Ende (`easeInOut`):
+
+    hoehe = start + v0 * t - 9.81 * t * t / 2     // Meter und Sekunden
+
+- Fall aus 1 m: 14 Bilder. Aus Kopfhöhe: 18. Ein Stockwerk: 23. 10 m: 43 (bei 30 Bildern je Sekunde). Sprung 40 cm hoch: 0,57 s.
+- Geworfenes fliegt im Bogen. Zeitlupe nur für alles im Bild zugleich.
+- Vor dem Sprung in die Knie, bei der Landung federn.
+- Nachrechnen: `python3 .claude/skills/anime/scripts/physik.py` (fall, sprung, ball, riese, pruefen). Beim Prüfen ist rund 9,8 echt, 2 bis 5 schwebt.
+
+**Gewicht:** Der Bauchnabel liegt über den Füßen, sonst folgt ein Schritt oder Sturz. Wer schiebt, zieht oder schlägt, lehnt sich hinein. Jeder Stoß wirkt auf beide Seiten, das Leichte fliegt weiter. Wer zusammenbricht, sackt zusammen (Knie, Hüfte, Oberkörper, Kopf) und kippt nicht wie ein Brett.
+
+**Gehen:** Füße rutschen nie. Schrittlänge mal Schritte pro Sekunde ergibt das Tempo.
+
+**Riesen** (Whitebeard, Seekönige): Bewegungen dauern Wurzel aus (Höhe durch 1,75) mal so lang. 5 m: 1,7-mal. 12 m: 2,6-mal.
+
+**Haare, Mäntel, Ketten, Lampen:** als Feder mit Dämpfung, sie schwingen nach und kommen zur Ruhe. Eine Windrichtung pro Szene für alles, in Böen.
+
+**Flüssigkeit, Rauch, Feuer:** Flüssiges läuft zum tiefsten Punkt und hört auf, im Becher bleibt es waagerecht. Tropfen sind rund, Regen sind Striche. Rauch steigt, wird breiter und dünner. Feuer flackert unregelmäßig und wirft bewegtes Licht.
+
+**Licht:** Alle Schatten passen zur Lichtquelle. Unter jedem Fuß und Gegenstand liegt ein Kontaktschatten. Ferne ist heller und blasser.
+
+**Klang:** Erst der Blitz, dann der Donner (3 Sekunden je Kilometer). Weit weg ist leiser und dumpfer. Schritte passen zum Boden.
