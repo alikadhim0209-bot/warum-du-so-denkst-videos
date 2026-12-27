@@ -216,15 +216,17 @@ function pflugBild(b){W.himmelswelt(b,{art:'tag'});b.boden(b.stoff('erde',{meter
     const p=V(.17,1.17,.42);m.hand('l',p,{finger:[-.72,.55,.42],flaeche:[.10,.42,1],ellbogen:[.8,-1,-.4]}).finger('l',.13,{dau:.15});const c=m.handpunkt('l',.075,.016,-.012);U.uFc.value.copy(c);U.uFr.value=.010;U.uFh.value=.0028;U.uFrot.value=.18;U.uFa.value.copy(c);U.uFb.value.copy(c).add(V(.0004,0,0));U.uFpt.value=1;U.uFs.value=.0042;U.uFd.value=.55;U.uFsc.value.set('#3a3f52');U.uFn.value.copy(m.handpunkt('l',.075,.05,-.012)).sub(c).normalize();U.uGl.value=.10+.08*Math.sin(t*7);
     m.schau(c,.7);m.mimik({laecheln:.2,lid:m.blinzeln(t)});const e2=stufe(.42,.86,t);b.fokus(kf(e2,[[0,[-.35,.7,.4]],[1,c.toArray()]]),{blende:lerp(.35,1.0,e2)});b.kamera(kf(e2,[[0,[-.25,1.25,4.6]],[1,[c.x-.02,c.y+.06,c.z+.52]]]),kf(e2,[[0,[-.42,.62,.3]],[1,[c.x-.03,c.y-.05,c.z]]]),kf(e2,[[0,37],[1,33]]),{t})}}
 
+// Ab dem Hochreißen sieht man von unten ins weite Hosenbein: dann die Haut am Oberschenkel nicht ausblenden, sonst klafft eine Lücke
+class MenschHose extends Mensch{verdecke(fn){if(fn.length)this._deck=fn;return super.verdecke(fn)}hosenbein(auf){if(auf===!!this._auf)return;this._auf=auf;const D=this._deck,P=this.form.P;if(!auf){super.verdecke(D);return}const f=v=>P[v*3+1]>.80&&D.some(g=>g(v));f.key='hosenbein80'+D.map(g=>g.key||g.toString()).join('|');super.verdecke([f])}}
 // ================= Einstieg: Ferse trifft den Span. vor=true: dieselbe Szene davor (negative Zeit), endet genau vor Bild 0
 const TREFF=[-.074,.066,.118];
-function hook(b,vor=false){const D=b.dauer;if(!vor)hookText(b,'Raus oder\neingemauert?',{y:.50,breite:.84,wort:'eingemauert',bis:1.05});flur(b);b.aufheller(.85);const m=new Mensch(FRAU);b.add(m);m.rotation.y=Math.PI/2;const ts=.09;
+function hook(b,vor=false){const D=b.dauer;if(!vor)hookText(b,'Raus oder\neingemauert?',{y:.50,breite:.84,wort:'eingemauert',bis:1.05});flur(b);b.aufheller(.85);const m=new MenschHose(FRAU);b.add(m);m.rotation.y=Math.PI/2;const ts=.09;
   // eingesteckter Saum des Hemds soll nicht aus dem weiten Hosenbein schauen
   b.r.localClippingEnabled=true;const saum=new T.Plane(V(0,1,0),-.88);m.teile.oben.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material))q.clippingPlanes=[saum]});
   const ganz=b._span,stumpf=M.splitter(b,[-.034,.046,.113],[.052,-.005,.10],.0088,{saat:5,spitzen:11,hell:1.9,mass:14}),stueck=M.splitter(b,TREFF,[-.034,.045,.113],.0042,{saat:3,spitzen:9,hell:1.9,mass:14});
   const spaene=b.viele(16,new T.BoxGeometry(.006,.0011,.0016),b.mat('#e0ae6a'),(i,t)=>{const a=t-ts;if(a<0||a>1.2)return null;const v=[.5*(z(i,1)-.3),.35+.7*z(i,2),.6*(z(i,3)-.4)];const y=.05+v[1]*a-3.2*a*a;if(y<.001)return{p:[TREFF[0]+.03+v[0]*.3,.0015,TREFF[2]+v[2]*.3],r:[0,i,0]};return{p:[TREFF[0]+.03+v[0]*a,y,TREFF[2]+v[2]*a],r:[a*9+i,a*7,i]}});
   if(!vor)b.staubwolke([-.03,.03,.12],{start:ts,groesse:.05,n:7,farbe:'#d9c09a',dauer:.8});
-  return t0=>{const t=vor?t0-D:t0,tr=stufe(ts,ts+.03,t),re=stufe(ts+.05,ts+.42,t),dr=clamp(t/ts),zi=.0035*Math.sin(t*46)*Math.exp(-Math.max(0,t-ts)*2.2)*tr,
+  return t0=>{const t=vor?t0-D:t0;m.hosenbein(!vor&&t>.72);const tr=stufe(ts,ts+.03,t),re=stufe(ts+.05,ts+.42,t),dr=clamp(t/ts),zi=.0035*Math.sin(t*46)*Math.exp(-Math.max(0,t-ts)*2.2)*tr,
       // Schreckreflex: Fuß hochreißen, Gewicht auf das linke Bein zurück; f = Fahrt von der ganzen Frau zur Ferse
       ho=stufe(ts+.12,ts+.55,t)+.3*stufe(ts+.55,2,t),gw=stufe(ts+.10,ts+.75,t),f=vor?0:stufe(.72,1.22,t);
     // Höhe und Neigung der Ferse: Schwung -> Kontakt -> Druck -> zurückzucken
