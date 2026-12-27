@@ -135,14 +135,14 @@ for q in ZT['blitz']: leg(fx, q - .03, norm(rand(filt(k('neonroehre'), 200, 6000
 for i, q in enumerate(ZT['greift']): st_(q - .10, .28, .16, -.1); laut(q, ('z_angriff', 'z1_leise')[i % 2], .16, .3 + .4*i, .5, -.1); leg(fx, q + .05, stueck(F('kratzen_1', 400, 7000), .05, .25, .01, .1), .07, -.1)
 # ---- Schluss: alles klingt weich aus, der Vorderste stuerzt, der staerkste Schlag klingt bis zum letzten Bild aus
 S4 = ZT['schluss']; SW = ZT['schwarz']; schlag(sch, S4 + .03, [kurz(k('schreck_schlag_2'), 1.0), k('schrei_verzerrt_1'), k('geigen_reissen_2'), k('knochen_brechen_2')], [1.2, 1.4, 1.1, 1.1]); schlag(sch, SW - .36, [k('schreck_schlag_1'), k('schrei_verzerrt_2'), k('geigen_reissen_1'), k('knochen_brechen_1')], [1.7, 1.8, 1.4, 1.4]); sch[-int(.24*SR):] *= (.5 + .5*np.cos(np.linspace(0, np.pi, int(.24*SR))))[:, None]; leg(sch, S4 - .02, stueck(F('z_angriff', 60, 8000), 0, .95, .01, .1), .5)
-# ---- Herzrasen von Romy und Levin: laut vorn, mit der Angst schneller, alles andere geht dabei zurueck. (Zeit, Schlaege je Minute, Kraft)
-hz = np.zeros((N, 2)); hx = k('herzschlag')[:int(.75*SR)]; hx = norm(filt(hx, 32, 900)); hx = norm(np.tanh(3.2*hx)*.45 + hx*.55); hx = norm(filt(hx, 38, 1400)); zurueck = np.zeros(N)
-for st__ in ([(9.16, 140, .40), (10.26, 125, .35), (14.56, 105, .42), (18.56, 115, .50), (21.96, 140, .65), (25.66, 150, .55)], [(30.56, 150, .75), (36.16, 112, .60), (36.77, 98, .45), (40.74, 100, .70), (42.64, 120, .85), (44.64, 112, .60), (47.44, 122, .75), (h + 1.55, 150, .95), (h + 1.65, 145, .16), (h + 1.98, 130, .05)],
+# ---- Herzrasen von Romy und Levin: laut vorn, mit der Angst schneller, alles andere geht dabei zurueck. (Zeit, Schlaege je Minute, Kraft). Heller Schlag, damit man ihn auch am Handy hoert (dort fehlt alles unter 300 Hz)
+hz = np.zeros((N, 2)); hx = ab('mensch-herzschlag_handy', .74, .012, .12); hx = norm(filt(hx, 38, 3500)); hx = norm(np.tanh(3.2*hx)*.45 + hx*.55); hx = norm(filt(hx, 38, 3500)); hx = norm(hx - .35*filt(hx, 30, 160) + 2.2*filt(hx, 300, 1800)); puls_ = np.abs(hx); puls_ = gleit(spitze(puls_, int(.09*SR)), int(.03*SR)); puls_ = puls_/puls_.max(); pz = np.zeros(N); zurueck = np.zeros(N)
+for st__ in ([(9.16, 140, .60), (10.26, 125, .55), (14.56, 105, .50), (18.56, 115, .62), (21.96, 140, .85), (25.66, 150, .85)], [(30.56, 150, .75), (36.16, 112, .60), (36.77, 98, .45), (40.74, 100, .70), (42.64, 120, .85), (44.64, 112, .60), (47.44, 122, .75), (h + 1.55, 150, .95), (h + 1.65, 145, .16), (h + 1.98, 130, .05)],
     [(f2, 155, .70), (56.74, 125, .70), (62.24, 116, .85), (64.84, 110, .70), (67.84, 135, .95), (70.54, 150, .80), (BR - .95, 155, .80), (BR - .85, 150, .16), (BR - .52, 130, .05)], [(76.04, 155, .80), (79.94, 128, .75), (82.14, 112, .95), (86.64, 102, .70), (92.24, 116, .90), (96.54, 128, 1.05), (100.34, 138, 1.25), (ZT['still'] - .05, 168, 1.55), (ZT['still'] + .05, 160, .22), (ZT['still'] + .38, 140, .06)]):
     T_, M_, G_ = zip(*st__); t = T_[0]
-    while t < T_[-1]: b = 60/np.interp(t, T_, M_); g = np.interp(t, T_, G_); y = tief(hx, float(np.clip(.62/b, 1, 1.35))); leg(hz, t, rand(y[:int(b*1.05*SR)], .003, .12), .34*g); t += b
+    while t < T_[-1]: b = 60/np.interp(t, T_, M_); g = np.interp(t, T_, G_); y = tief(hx, float(np.clip(.62/b, 1, 1.35))); leg(hz, t, rand(y[:int(b*1.05*SR)], .003, .12), .35*g); i_ = max(0, int(t*SR)); q__ = puls_[:max(0, min(len(puls_), int(b*SR), N - i_))]; pz[i_:i_ + len(q__)] = np.maximum(pz[i_:i_ + len(q__)], q__*min(1, g*1.3)); t += b
     n = np.arange(N)/SR; zurueck = np.maximum(zurueck, np.interp(n, [T_[0] - .3, *T_, T_[-1] + .4], [0, *G_, 0]))
-zurueck = 1 - .42*np.clip(zurueck, 0, 1)
+zurueck = (1 - .42*np.clip(zurueck, 0, 1))*10**(-7*pz/20)      # unter jedem Schlag tritt der Rest kurz zurueck
 # ---- Spannung: nur Klangteppiche und steigende Geigen (ElevenLabs), keine Trommeln
 dr = rms(filt(k('drone_dunkel'), 34, 420)[2*SR:23*SR]); te = rms(filt(k('spannung_teppich_1'), 45, 5000)[3*SR:18*SR]); te2 = rms(filt(k('spannung_teppich_2'), 45, 5000)[2*SR:25*SR]); ub = 1.5
 def ring(x): n = int(ub*SR); y = x[:-n].copy(); z = np.linspace(0, 1, n); y[:n] = y[:n]*np.sqrt(z) + x[-n:]*np.sqrt(1 - z); return y
@@ -163,14 +163,14 @@ for nme, g, pan in (('harms', 1.0, .05), ('romy', 1.0, .04), ('levin', 1.0, -.05
     x = sf.read(f'{B}/spur_{nme}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 75); y = x.copy(); y[fl:] = 0; v = x - y
     x = hall(y, .40, 3600, .07)[:N] + hall(v, .75, 2800, .11)[:N]; sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*g
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1); d2 = 1 - .90*np.clip(gleit(spitze(h, int(.45*SR)), int(.12*SR))/.04, 0, 1)
-HG = (fx*(-.1 + 1.1*duck[:, None]) + at*duck[:, None] + mus*d2[:, None])*zurueck[:, None]; hz *= (.2 + .8*duck[:, None])
+HG = (fx*(-.1 + 1.1*duck[:, None]) + at*duck[:, None] + mus*d2[:, None])*zurueck[:, None]; hz *= (-.2 + 1.2*duck[:, None])
 # vor jedem Schreck klingt alles weich aus (Kurve in Dezibel, kein Abreissen), ein leiser Rest Raum bleibt
 def ausklang(z, t, dauer, blende, rest_db): q = np.arange(N)/SR; u = np.clip((q - (t - dauer - blende))/blende, 0, 1); d = rest_db*(.5 - .5*np.cos(np.pi*u)); d[q > t + .02] = 0; z *= 10**(d/20)[:, None]
 [ausklang(HG, q, d, b_, -23) for q, d, b_ in ((S1, .50, .40), (S2, .72, .45), (S3, .52, .40), (S4, .66, .50))]; [band(regen, q - .9, q + .05, .0022, .4, .05, HG) for q in (S1, S2, S3, S4)]; stille(sp, S1, .56, .12, .15, .3)
 q_ = np.arange(N)/SR; vh = 10**(np.interp(q_, [s0 - .16, s0 - .10, s0 - .012, s0, s0 + .9, s0 + 1.6], [0, -13, -13, 0, 0, 0])/20)[:, None]; HG *= vh; hz *= 10**(np.interp(q_, [s0 - .16, s0 - .10, s0 + .5, s0 + 1.6], [0, -13, -9, 0])/20)[:, None]      # kurzer Atem vor dem Stuhl, dann trifft er frei
 leg(HG, S4 - .72, rand(norm(filt(k('keuchen_frau'), 200, 4200))[int(1.0*SR):int(1.55*SR)], .12, .2), .018)      # nur noch ein leiser Atem
 m = sp*.92 + HG + hz
-L_ = moment(m); gz = np.percentile(L_, 72); zu = np.minimum(0, gz - L_); zu = -spitze(-zu, 21); zu = gleit(zu, 15); m *= 10**(np.interp(np.arange(N)/480, np.arange(len(zu)), zu)/20)[:, None]      # einzelne laute Spitzen etwas zurueck, damit der Schreck heraussticht
+L_ = moment(m); gz = np.percentile(L_, 72) - 1.2; zu = np.minimum(0, gz - L_); zu = -spitze(-zu, 21); zu = gleit(zu, 15); m *= 10**(np.interp(np.arange(N)/480, np.arange(len(zu)), zu)/20)[:, None]      # einzelne laute Spitzen etwas zurueck, damit der Schreck heraussticht
 # der letzte Schreck ist klar der staerkste: weniger Tiefbass (der frisst nur Platz), dichter, gut 2 dB ueber allen anderen
 i4 = int((S4 - .14)*SR); l3 = moment(sch[:i4]).max(); sch[:int(10*SR)] *= .92; y = sch[i4:]; y = y - .65*np.stack([filt(y[:, c], 20, 170) for c in (0, 1)], 1); y = np.tanh(3*y/np.abs(y).max()); sch[i4:] = y*10**((l3 + 1.6 - moment(y).max())/20)
 assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w')); os.makedirs(B + '/pruef', exist_ok=True)
