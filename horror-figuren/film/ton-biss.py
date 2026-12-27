@@ -173,6 +173,7 @@ m = sp*.92 + HG + hz
 L_ = moment(m); gz = np.percentile(L_, 72) - 1.2; zu = np.minimum(0, gz - L_); zu = -spitze(-zu, 21); zu = gleit(zu, 15); m *= 10**(np.interp(np.arange(N)/480, np.arange(len(zu)), zu)/20)[:, None]      # einzelne laute Spitzen etwas zurueck, damit der Schreck heraussticht
 # der letzte Schreck ist klar der staerkste: weniger Tiefbass (der frisst nur Platz), dichter, gut 2 dB ueber allen anderen
 i4 = int((S4 - .14)*SR); l3 = moment(sch[:i4]).max(); sch[:int(10*SR)] *= .92; y = sch[i4:]; y = y - .65*np.stack([filt(y[:, c], 20, 170) for c in (0, 1)], 1); y = np.tanh(3*y/np.abs(y).max()); sch[i4:] = y*10**((l3 + 1.6 - moment(y).max())/20)
+e_ = np.sqrt(np.clip(N/SR - .016 - np.arange(N)/SR, 0, .195)/.195)[:, None]; m *= e_; sch *= e_      # die letzten 0,2 s klingen bis auf null aus, kein harter Schnitt am Schluss
 assert np.isfinite(m).all(); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump(sorted(EV), open(B + '/ereignisse.json', 'w')); os.makedirs(B + '/pruef', exist_ok=True)
 for q, (x, E_) in PR.items(): sf.write(f'{B}/pruef/{q}.wav', x, SR, subtype='FLOAT'); json.dump(sorted(E_), open(f'{B}/pruef/{q}.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); S_ = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
