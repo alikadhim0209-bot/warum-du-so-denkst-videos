@@ -121,6 +121,12 @@ class K {
   flash(t0, dur = .25, c = '#ffffff', a = .85) { if (this.rec) this.rec.flash.push([t0, dur, c, a]); }
   trans(kind, dur) { if (this.rec) this.rec.trans = [kind, dur || .3]; }
   mood(name) { if (this.rec) this.rec.mood = name; }
+  // --- echte Physik (PHYSIK.md): Meter und Sekunden, g = 9,81 ---
+  get fall() { const f = (h, t0 = 0) => Math.max(0, h - 4.905 * Math.max(0, this.t - t0) ** 2); f.dauer = h => Math.sqrt(h / 4.905); return f; }
+  sprung(h, t0 = 0) { const z = Math.max(0, this.t - t0); return Math.max(0, Math.sqrt(19.62 * h) * z - 4.905 * z * z); }
+  wurf([x0, h0], [x1, h1], t0 = 0, dauer = .8) { const z = Math.min(dauer, Math.max(0, this.t - t0)); return [x0 + (x1 - x0) * z / dauer, h0 + ((h1 - h0) / dauer + 4.905 * dauer) * z - 4.905 * z * z]; }
+  ball(h, anteil = .55, t0 = 0) { let z = this.t - t0, d = Math.sqrt(h / 4.905); if (z <= d) return this.fall(h, t0); z -= d; for (h *= anteil; h > .005; h *= anteil) { d = 2 * Math.sqrt(h / 4.905); if (z < d) return Math.sqrt(19.62 * h) * z - 4.905 * z * z; z -= d; } return 0; }
+  pendel(laenge, winkel, t0 = 0, daempf = .5) { const z = this.t - t0; return z < 0 ? winkel : winkel * Math.exp(-daempf * z) * Math.cos(Math.sqrt(9.81 / laenge) * z); }
   hopSfx(t0, t1, freq, vol = .5) { for (let n = Math.ceil(t0 * freq); n / freq <= t1; n++) this.sfx('hop', n / freq, vol); }
   // --- Animation ---
   kf(list, ease) { return kf(list, this.t, ease); }

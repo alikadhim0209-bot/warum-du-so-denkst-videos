@@ -2,7 +2,7 @@
 
 Ali schaut nicht zu: keine Rückfragen, selbst entscheiden, Deutsch, kurze Meldungen.
 Bleibt doch eine Frage offen: erst die Leitung fragen, die Leitung den Hauptchat, nie Ali direkt. Nur was allein Ali erlauben kann (Geld, Veröffentlichen, Löschen, Zugänge), sammelt der Hauptchat und fragt ihn in einer kurzen Nachricht. Ohne sein Ja bleibt es liegen.
-Pflicht vor dem Bauen: `FILM_AM_STUECK.md` ganz lesen (Ali, 27.12.).
+Pflicht vor dem Bauen: `FILM_AM_STUECK.md` und `PHYSIK.md` ganz lesen (Ali, 27.12.).
 Feste Regeln von Ali (26.12.) für alle Teile: kein Video ohne belegte ElevenLabs-Stimme, und aus jeder langen Folge höchstens 3 Hochformat-Teile von 2:30 bis 2:58, Teil 1 bis 3 der Reihe nach, sonst keine Clips daraus (`SKILL.md`). Keine Standbilder, jede Abgabe besteht die `freezedetect`-Prüfung. Neue Folgen mit 60 Bildern je Sekunde (`FPS=60` vor jeden Engine-Befehl), Hauptfigur spricht Ben statt Thomas. Höchstens 3 Videos am Tag je Kanal, eine lange Folge darf als viertes dazu. Fertige Videos nur als Entwurf in „Nicht geplant“ ablegen, Termine erst nach Alis Ja. Ein Unterchat meldet fertige Videos der Leitung oder dem Hauptchat, der gibt sie ans Büro für „Ungeplant“; „fertig“ erst sagen, wenn das Video dort steht (`SKILL.md`).
 
 **Pflicht für alle Teile, vor dem ersten Bild vollständig lesen: `NATUERLICH.md`** (Alis Regel für Logik, Körper, Hände, Schreiben, Gesicht, Tempo, Ton, Hintergründe, Wege und Ende, geht allem anderen vor). Die Leitung prüft damit das Skript, jeder Bau-Agent seine Einstellungen, jeder Prüfer das Ergebnis.
