@@ -72,3 +72,7 @@ Immer sagen: worum es geht (Kanal und Video), was genau zu entscheiden ist, was 
 - Zuerst suchen in `klaenge/` und in der gemeinsamen Sammlung (Repository Claude-AI, Branch `claude/bold-cerf-z1u105`, `zentrale/sounds`, Liste `index.json`; dort auch `mensch-herzrasen_angst`, `mensch-herzschlag_laut`, `raum-sturm`, `raum-regen_draussen`). Neues speichern und melden, wo es liegt.
 - **Fertig heißt gemeldet:** Fertiges und geprüftes Video sofort dem zentralen Horror-Chat melden (Titel, Short oder Long, fester Link mit Commit), er gibt es an die Zentrale für „Ungeplant“. Dem Nutzer erst danach „fertig“ sagen. Kein Termin ohne sein Ja.
 - Ton fertiger Filme nachbessern, ohne Bild und Stimme anzufassen: `film/nachmisch.py`, Rezepte in `ton-neu/rezepte/`.
+
+## Regel 11 und 12 (Ali, 27.12., Auftrag welt20, für neue Videos; fertige werden dafür nicht neu gebaut)
+- **Regel 11, 3D-Welten wie im Film:** `WELT3D.md`. „Mach es schöner“ reicht nie: vor dem Bauen für jede Szene festlegen, welche der 12 Techniken sie braucht, und genau diese einbauen. Zuerst ein Testbild je Szene.
+- **Regel 12, Vorschaubilder, die auffallen:** `VORSCHAUBILDER.md`. Je Video eine der 10 Bildideen, nur was wirklich vorkommt, höchstens 4 Wörter, nie zweimal hintereinander dieselbe Idee.
