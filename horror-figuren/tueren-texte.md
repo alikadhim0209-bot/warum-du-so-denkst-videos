@@ -53,14 +53,14 @@ Ava, Markus, Christian Plasa und Timo bleiben frei, sie gehören zu Folge 1.
 
 **Das Wesen (neue Idee):** Zu lange Arme, Haut grau und dünn wie Pergament. Es hat keine Augen, dort ist die Haut zugewachsen. Der Kiefer hängt weit herunter, die Zähne sind **gebogene Scherben von Glühbirnen**. Hat es eine Birne geschluckt, leuchtet sie orange durch den Hals und beleuchtet sein Gesicht von unten. Kein Blut. Es trägt den **verblichenen Rest einer Latzhose im selben Schnitt wie Kolbs**: der Hausmeister vor ihm. Niemand spricht es aus, wer genau hinsieht, merkt es (passt zu „Jetzt sind Sie dran“).
 
-**Sprechtext:** 644 Zeichen (Ronja 397, Herr Kolb 187, Juri 60). Grenze 1.250.
+**Sprechtext:** 616 Zeichen (Ronja 383, Herr Kolb 187, Juri 46). Grenze 1.250. Der Anfang ist kürzer als in der ersten Fassung, damit niemand hetzt: gerechnet mit ruhigen 14 Zeichen je Sekunde bleibt nach jedem Satz mindestens 0,3 s Luft. Wird ein Satz länger gesprochen, rückt das Bild nach, nie der Satz.
 
 ## Drehbuch
 Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Räder · Hof“)**.
 
 | Zeit | Bild | Handlung | Text | Ton |
 |---|---|---|---|---|
-| 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zur grünen Tür | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. Weit hinten geht lautlos eine Lampe aus, sie merkt es nicht | **Juri:** Bist du immer noch im Keller? · **Ronja:** Nur noch der eine Karton. | Karton schabt, Rohre knacken, dünnes Quietschen wie eine Birne in der Fassung |
+| 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zur grünen Tür | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. Weit hinten geht lautlos eine Lampe aus, sie merkt es nicht | **Juri:** Noch im Keller? · **Ronja:** Ja, gleich. | Karton schabt, Rohre knacken, dünnes Quietschen wie eine Birne in der Fassung |
 | 0:03 | gleiches Bild, dann weit | **Schreck 1.** Ein langer blasser Arm schießt aus der Lücke auf sie zu und packt dann das Handy. Ronja zuckt zurück, der Karton fällt | – | Schlag aus drei Schichten: Latte, Griff, ihr Schreckatem |
 | 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
 | 0:09 | von der Seite, mitlaufend | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
@@ -113,12 +113,12 @@ Kein schwarzer Schluss. Rund 98 Sekunden, dann beginnt das Video von vorn.
 Keller gab es nur in „Klassentreffen“ (Schule, Stuhl im Keller). Zwei Türen gibt es im Drehbuch „An beiden Türen“, dort steht vor beiden dieselbe Frau. Hier gibt es keinen Doppelgänger, keine nachgemachte Stimme und keine Ich-Kamera.
 
 ## Testbilder (Schritt 1) und was noch offen ist
-Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 0,8 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (15 Zeichen je Sekunde), bis es Stimmen gibt.
+Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 0,8 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (14 Zeichen je Sekunde), bis es Stimmen gibt.
 
-Noch nicht gebaut: Rennen zur Kellertür, Abschließen von innen, Kolb wird weggezogen, Rütteln an der Tür. Vor dem Film nachzubessern:
-- 0:00 Das Handy steht zu weit am Bildrand, der Karton hängt in der Haltung noch steif.
-- 0:11 Ein kleiner Lichtfleck wandert beim Öffnen über das Türblatt. Beim letzten Bild verdeckt ihr Körper die Hand.
+Noch nicht gebaut: Rennen zur Kellertür, Abschließen von innen, Kolb wird weggezogen, Rütteln an der Tür. Bewegung ist noch nicht geprüft, nur Standbilder.
+
+**Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
+
+Vor dem Film nachzubessern:
 - 0:19 Das milchige Auge ist kaum zu sehen, braucht eine kurze Nahaufnahme.
-- 0:35 Kolbs Ärmel steht an der Schulter ab. Der Arm des Wesens läuft vor seinem Hals vorbei.
-- 1:02 Ronja steht neben der Tür, das Ohr liegt noch nicht an.
-- 1:34 Die Hand liegt neben der Birne, nicht ganz darum.
+- 0:35 Der Arm des Wesens läuft vor seinem Hals vorbei. Kolbs Ärmel steht an der Achsel noch leicht ab.
