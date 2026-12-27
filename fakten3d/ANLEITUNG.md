@@ -230,3 +230,33 @@ Alte Figur zum Vergleich: `engine/mensch_v1.js`.
 
 ## Abgabe
 Nur die eigenen Ordner `videos/<id>/` und `fertig/<id>.mp4` anfassen. Fehler in `engine/` nicht selbst ändern (andere bauen parallel darauf), sondern in `szene.js` umgehen und im Bericht nennen. `git add` nur diese Pfade. Vor dem Push: `git pull --no-rebase --no-edit origin <branch>`. Nichts auf YouTube o. Ä. hochladen.
+
+## Bis zum Ende schauen (gilt für jeden Film)
+1. Sekunde 0 bis 3: ein Mensch oder eine Figur mitten in der stärksten Handlung. Kein Ort, kein Jahr, keine Titelkarte, keine Schrift auf leerem Grund.
+2. Bis Sekunde 10 ist klar, was auf dem Spiel steht, und eine Frage bleibt offen. Sie wird erst kurz vor dem Schluss beantwortet.
+3. Nach dem Haken geht die Handlung sofort weiter, **keine Erklärung direkt danach**. Vorgeschichte nur in kleinen Stücken, während etwas passiert.
+4. Kein Aufruf zum Kommentieren in der ersten Hälfte, keine Rückblende.
+5. Jede Szene macht es schlimmer. Was nur einen Gag wiederholt, fliegt raus. Lieber kürzer und dicht.
+6. Schluss direkt nach dem stärksten Moment: kein langer Schlusssatz, keine Schlusskarte, keine leeren Sekunden.
+7. Aus Fakten kleine Geschichten mit Menschen machen: Einer wirkt dumm oder frech, dann dreht es sich.
+
+Fertigen Film straffen, ohne neu zu rechnen: `engine/kuerzen.py` (Anleitung oben in der Datei).
+
+## Auch langweilige Themen fühlen sich neu an (Regel 14, für neue Filme)
+Das Thema muss nicht aufregend sein, es muss sich **neu** anfühlen. Nie mit dem Thema anfangen, sondern mit dem Teil, den keiner kennt.
+1. **Neues zeigen:** Der erste Satz sagt etwas, das die Leute noch nicht gehört haben.
+2. **Gegenteil:** Was alle glauben, dann was stimmt. Beides sieht man im Bild, nicht nur als Text.
+3. **Uhr:** Etwas läuft ab oder wird schlimmer: eine Zeit, eine Zahl, die fällt, eine Folge, die näher kommt.
+4. **Beweis:** Am Ende ein genauer, geprüfter Beleg, den man sich als Bild merkt („ein Schnapsglas voll für den ganzen Körper“).
+
+Jeder Schritt bringt ein neues Bild. Frage bis Sekunde 3, erster Haken bis Sekunde 8, nach der Auflösung höchstens 5 bis 6 Sekunden.
+Grenzen: Das Neue muss wahr sein, jede Zahl vor dem Schreiben an einer guten Quelle prüfen, ohne Quelle weglassen, kein Druck mit falschen Fristen. Der Anfang verspricht nur, was der Film zeigt. Nicht jedes Mal derselbe Satzbau, „Du denkst …, aber …“ nie zweimal hintereinander.
+**Vor dem Bauen vier Sätze aufschreiben:** Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, erst den Text ändern.
+
+## Aus der Fehlerliste vom 28.12.
+- Tonspitze der fertigen Datei höchstens −1 dBTP (`ffmpeg -i FILM -vn -af ebur128=peak=true -f null -`).
+- Untertitel verdecken nichts Wichtiges (Zahlen, Schilder, Handys, Hände) und wiederholen keine Schrift im Bild.
+- Zahl im Bild = gesprochene Zahl, im selben Moment: Ein Zählwerk rastet auf dem Wort ein, die Beschriftung kommt nicht vorher.
+- Beim Vergleich („falsch“, „mehr“, „weniger“) sind beide Werte gleichzeitig zu sehen.
+- Nichts wächst scheinbar aus einem Kopf: Figuren hintereinander um eine Kopfbreite versetzen.
+- Schrift entsteht nur unter dem Stift. Kleidung und Gegenstände sind vor und nach dem Schnitt gleich. Keine abgebrochenen Laute, nichts angeschnitten.
