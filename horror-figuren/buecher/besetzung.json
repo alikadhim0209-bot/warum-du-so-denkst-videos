@@ -580,5 +580,32 @@
    "name": "Oma Hilde - Es war einmal",
    "figur": "die echte Oma hinter der Tür, absichtlich dieselbe Stimme"
   }
+ },
+ "eigenesgrab": {
+  "du": {
+   "voice_id": "NgJT2MH21QwkYX8nxGmP",
+   "name": "Annabell - clear warm female voice",
+   "figur": "Du, 31"
+  },
+  "mutter": {
+   "voice_id": "2u6kiLUHZQyWv9FSjahn",
+   "name": "Bärbel, Seniorin mit warmer Stimme",
+   "figur": "Mutter, 63, auch das Flüstern im Funkgerät"
+  },
+  "bruder": {
+   "voice_id": "phYFnUf42IOdIU4OIa1X",
+   "name": "Benni - Straight Up & Real Talk",
+   "figur": "Bruder, 35"
+  },
+  "nichte": {
+   "voice_id": "zndmYEEoWWxRYyEL2ZZY",
+   "name": "Lumi - Playful Cartoon Character Voice",
+   "figur": "Nichte, 7"
+  },
+  "vater": {
+   "voice_id": "BDqe1qZiwPi7xspRxTgh",
+   "name": "Roderich - Crude & Ruthless",
+   "figur": "Vater, unten im alten Sarg"
+  }
  }
 }
