@@ -96,3 +96,7 @@ elif A == 'dusche':
     # a_tot / a_duscher: wie tot und duscher, aber ohne Vorhang (den zieht die Engine, Kapitel 05)
     _F('a_tot', *zug((-1.0, -2.8, 1.5), (.35, 0, 1.05), (-.8, -2.45, 1.46), (.45, 0, 1.08), 24, 2), puppen=[P(BECKER, -1.0, -1.0), P(DU, .8, -.6, .1)], ohne=gruppen('vorhang'))
     _F('a_duscher', *zug((-.25, -2.75, 1.4), (.82, -.6, 1.15), (.15, -2.35, 1.36), (.82, -.6, 1.2), 30, 2), puppen=[P(DU, .8, -.65, .1)], ohne=gruppen('vorhang'))
+# ---- Teil C (Kap. 17) ----
+if A == 'zimmerk':
+    # c_keil: der Keil von schraeg oben, bildfuellend; Dreieck zeigt wie bei den drei Keilen am Leuchtturm im Bild nach unten (Ueberblendung)
+    _F('c_keil', *zug((.44, -1.08, .6), (.55, -.24, .05), (.5, -.86, .5), (.56, -.24, .04), 36, 2))
