@@ -3,6 +3,7 @@
 // P: 'b_muster' { druck }         Musterregal: drei Holzbretter EICHE BUCHE KIEFER, darunter die Klingel fuer 8,-      Mitte unten
 // B.brett(k, welt, i)             Bildpunkt mitten auf Musterbrett i (0..2)         B.knopf(k, welt)  Bildpunkt des Klingelknopfs
 // B.kunde(k, name, a, b, t0, v)   Passant geht geradeaus von a nach b (Welt), v in m/s; laeuft ueber die Schnitte weiter, wenn t0 aus k.T kommt
+// B.innen(k, f), B.NILS_TAG       siehe unten
 // B.schritte(k, was, t0, t1, takt, vol, o)      Schrittgeraeusche
 module.exports = (T, H) => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, B = {}, mix = H.mix;
@@ -22,6 +23,10 @@ module.exports = (T, H) => {
   B.brett = (k, w, i) => an(k, w, -92 + i * 92, -440); B.knopf = (k, w) => an(k, w, -62, -192);
   B.kunde = (k, n, a, b, t0, v, o = {}) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return k.actor(n, { welt: [[t0, ...a, 'lin'], [t0 + L / v, ...b, 'lin']], blick: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, ruhig: true, legs: 'walk', arms: 'walk', talk: false, ...o }); };
   B.schritte = (k, was, t0, t1, takt = .5, vol = .5, o = {}) => { for (let t = t0, i = 0; t < t1; t += takt, i++) k.sfx(was, t, vol * (i % 2 ? .9 : 1), o); };
+  // Innenraum mit Deckenlicht: Tueren bekommen auf jeder Seite denselben Ton (sonst faerbt der Schatten eine Seite blau).  B.innen(k, () => k.tuer({ ... }))
+  B.innen = (k, f) => { const F = k.q3 && k.q3.F; if (!F) return f(); const alt = F.sonne; F.sonne = [.02, .02, -1]; try { return f(); } finally { F.sonne = alt; } };
+  // Nils' Zimmer am Tag hinter der Tuer (Mittwoch, Donnerstag); solange die Fahrt fehlt, die Abendansicht
+  B.NILS_TAG = require('fs').existsSync(require('path').join(__dirname, '../../build/fahrten/e11_nils_t_ueberdu/fahrt.json')) ? 'e11_nils_t_ueberdu' : 'e11_nils_a_ueberdu';
   B.text = text;
   return B;
 };

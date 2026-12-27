@@ -3,9 +3,9 @@
 module.exports = (S, T) => {
   const H = require('./_h')(T), B = require('./_teil_b')(T, H), { A } = H, { clamp } = T, du = (k, w, o) => H.du(k, 6, w, o), F = n => ({ fahrt: 'e11_baumarkt_a_' + n }), G = 'e11_baumarkt_a';
   const REGAL = [1.36, 4.02, 0], TX = .62, TY = 4.55;
-  const ankunft = (k, o = {}) => k.tuer({ welt: [-1.8, 3.66, 0], blick: 0, freistehend: false, farbe: '#5f9f8a', anschlag: 'rechts', klinke: 1, ring: 1, ...o });
-  const weiter = (k, o = {}) => k.tuer({ welt: [1.8, 1.22, 0], blick: 180, freistehend: false, farbe: '#4f8fc0', anschlag: 'rechts', ...o });
-  const muster = (k, o = {}) => k.tuer({ welt: [TX, TY, 0], blick: -90, farbe: '#e6c07e', klinke: 1, klinke2: 1, anschlag: 'links', seed: 5, ...o });
+  const ankunft = (k, o = {}) => B.innen(k, () => k.tuer({ welt: [-1.8, 3.66, 0], blick: 0, freistehend: false, farbe: '#5f9f8a', anschlag: 'rechts', klinke: 1, ring: 1, ...o }));
+  const weiter = (k, o = {}) => B.innen(k, () => k.tuer({ welt: [1.8, 1.22, 0], blick: 180, freistehend: false, farbe: '#4f8fc0', anschlag: 'rechts', ...o }));
+  const muster = (k, o = {}) => B.innen(k, () => k.tuer({ welt: [TX, TY, 0], blick: -90, farbe: '#e6c07e', klinke: 1, klinke2: 1, anschlag: 'links', seed: 5, ...o }));
   const regal = (k, o) => k.prop('b_muster', { welt: REGAL, ...o });
   // Flackernde Roehre hinten: nur ein weicher Schein, kurz und selten
   const roehre = (k, x, y, z) => { const t = k.T, f = Math.sin(t * 2.3) > .72 ? .5 + .5 * Math.sin(t * 47) * Math.sin(t * 31) : .15, p = k.p3(x, y, z); if (p.z < .5) return; k.draw(c => { const r = p.ppm * 1.3, g = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, `rgba(255,255,236,${.34 * f})`); g.addColorStop(1, 'rgba(255,255,236,0)'); c.fillStyle = g; c.fillRect(p.x - r, p.y - r, 2 * r, 2 * r); }); };
@@ -119,18 +119,19 @@ module.exports = (S, T) => {
   const nils = (k, t, o) => { const q = B.nilsKlopapier(k, (n, p) => t.figur(n, p), o); return q; };
   S(12, G, F('b_nils'), k => {
     const a = k.w('geht'), r = k.w('Einer'), g = k.w('guckt'); k.mood('keine'); k.weg([0, .6, 'sanft']); k.hand(3, .9);
-    const t = ankunft(k, { lauf: T.oeffnen(a, 1.5, { bis: .72 }), hinter: 'e11_nils_a_ueberdu', schein: '#ffd9a0' });
+    const t = ankunft(k, { lauf: T.oeffnen(a, 1.5, { bis: .72 }), hinter: B.NILS_TAG, schein: '#ffd9a0' });
     nils(k, t, { welt: [[0, -2.9, 3.62], [r - .5, -2.9, 3.62], [g, -1.84, 3.6, 'lin']], blick: 0, kopf: [[g + .3, 0], [g + .8, 24], [g + 1.6, 24], [g + 2.2, -8]], legs: [[0, 'stand'], [r - .5, 'walk'], [g, 'stand']], lean: [[g - .2, 0], [g + .4, 7]] }); t.davor(); B.schritte(k, 'schlurfen', r - .4, g, .5, .5);
-    du(k, [-.02, 4.0], { blick: -20, kopf: 6, arms: { L: [-.35, .62, 'grip', 0, 'front'], R: [.2, .92, 'relax'] }, emo: [[0, 'deadpan'], [1.6, 'sad']], look: [[0, .3, .8], [2, -.3, .8]], pitch: .35 });
+    const o = 3.0; // Es knarrt: erst gehen die Augen zur Seite, dann kratzt sich DU am Ohr und sieht wieder weg
+    du(k, [-.02, 4.0], { blick: -20, kopf: [[0, 6], [o + .1, 6], [o + .55, 16], [o + 1.9, 16], [o + 2.5, 0]], arms: [[0, { L: [-.35, .62, 'grip', 0, 'front'], R: [.2, .92, 'relax'] }], [o + .35, { L: [.62, -.6 + .05 * Math.sin(k.t * 22), 'fist', 0, 'front'], R: [.2, .92, 'relax'] }], [o + 1.75, { L: [-.35, .62, 'grip', 0, 'front'], R: [.2, .92, 'relax'] }]], emo: [[0, 'deadpan'], [1.4, 'sad'], [o, 'curious'], [o + 1.0, 'annoyed'], [o + 2.2, 'deadpan']], look: [[0, .3, .8], [1.6, -.3, .8], [o, -.3, .8], [o + .15, -.9, 0], [o + 1.1, -.9, .1], [o + 1.5, .6, .3], [o + 2.4, .2, .8]], tilt: [[o + .3, 0], [o + .7, 9], [o + 1.8, 9], [o + 2.3, 0]], pitch: [[0, .35], [o, .3], [o + .4, .05], [o + 2, .1], [o + 2.6, .35]] }); k.sfx('tuer_knarrt', o - .1, .5, { dist: 4 }); k.sfx('stoff', o + .5, .4);
   });
   // 18  Naeher: Nils sieht nach links, nach rechts, verweilt bei DU, zieht sich zurueck · die Rolle wandert mit dem Kopf und verdeckt ihn · DU angeschnitten
   S([12, 'Er'], G, F('b_rolle'), k => {
-    const l = k.w('links') - .25, r = k.w('rechts') - .55; k.weg([0, 1, 'lin']); k.hand(3, .9); const t = ankunft(k, { auf: .72, hinter: 'e11_nils_a_ueberdu', schein: '#ffd9a0' });
+    const l = k.w('links') - .25, r = k.w('rechts') - .55; k.weg([0, 1, 'lin']); k.hand(3, .9); const t = ankunft(k, { auf: .72, hinter: B.NILS_TAG, schein: '#ffd9a0' });
     nils(k, t, { welt: [-1.82, 3.6], blick: 0, kopf: [[l - .3, 0], [l + .15, 52], [r - .3, 52], [r + .25, -52]], lean: 7 }); t.davor(); k.sfx('stoff', l, .4); k.sfx('stoff', r, .4);
   });
   // 19  Die Tuer faellt zu, erst dann dreht DU sich um: nichts · Haende: noch am Aermel, fallen herab · Gesicht: misstrauisch, dann Schulterzucken
   S(13, G, F('b_nils'), k => {
-    k.weg([.3, .5, 'lin']); k.hand(4, 1.1); k.shake(.5, .18, 5); const t = ankunft(k, { lauf: T.zufallen(0, .5, { von: .6 }), hinter: 'e11_nils_a_ueberdu', schein: '#ffd9a0' }); t.davor();
+    k.weg([.3, .5, 'lin']); k.hand(4, 1.1); k.shake(.5, .18, 5); const t = ankunft(k, { lauf: T.zufallen(0, .5, { von: .6 }), hinter: B.NILS_TAG, schein: '#ffd9a0' }); t.davor();
     du(k, [-.02, 4.0], { blick: [[.52, -20], [1.0, -165]], arms: [[0, { L: [-.35, .62, 'grip', 0, 'front'], R: [.2, .92, 'relax'] }], [.55, 'down']], emo: [[0, 'sad'], [.5, 'surprised']], pitch: [[.4, .35], [.6, 0]] });
   });
   // 20  Blick zurueck: der Haendler ruft hoeflich der Tuer nach und zeigt nach vorn zum Schild; DU steht schon an der Tuer und zieht die Klinke ab · Metall
