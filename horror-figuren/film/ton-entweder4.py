@@ -197,7 +197,7 @@ for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila',
         y = filt(x, 75); fe = np.interp(T, [RU - .1, RU, e('RUFT'), e('RUFT', .1)], [0, 1, 1, 0]); ge = np.interp(T, [e('RUFT', .1), GS, a('NEIN', -.2), a('NEIN', -.1)], [0, 1, 1, 0]); na = np.interp(T, [a('NEIN', -.2), a('NEIN', -.1)], [0, 1]); r_ = 1 - np.maximum.reduce([fe, ge, na])
         x = hall(y*r_, .35, 3200, .10)[:N] + hall(filt(y*fe, 200, 1500), 1.6, 1500, .55)[:N]*.8 + hall(y*ge, 1.3, 2600, .28)[:N] + y*na*1.1; p = 0
     elif not trocken: x = hall(filt(x, 75), .35, 3200, .10)[:N]
-    else: x = filt(x, 80); x = x + .25*filt(np.pad(x, (int(.011*SR), 0))[:N], 300, 2600); x *= np.interp(T, [a('TML', -.1), a('TML')], [1, 1.35])
+    else: x = filt(x, 80); tm = np.interp(T, [a('TML', -.15), a('TML', -.1)], [0, 1]); x = x + .25*(1 - tm)*filt(np.pad(x, (int(.011*SR), 0))[:N], 300, 2600) + .9*tm*filt(x, 1500, 7000); x *= 1 + .25*tm
     if n == 'erika': y = x; m_ = np.interp(T, [a('E1', -.1), a('E1')], [0, 1]); x = y*(1 - m_) + hall(filt(y*m_, 250, 2200), .9, 2000, .35)[:N]; p = -.06
     if n == 'hana': x = x*np.interp(T, [LQ - .01, LQ, LE, LE + .01], [1, 1.0, 1.0, 1])*np.interp(T, [S3 - .1, S3], [1, 1.25])*np.interp(T, [LE, LE + .1], [1, .8])
     sp += pansp(x, p, g)
