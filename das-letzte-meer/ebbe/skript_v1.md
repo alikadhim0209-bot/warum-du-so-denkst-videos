@@ -40,4 +40,5 @@ Eigener Held, eigenes Ungeheuer, eigene Geschichte. Waffe: „Ebbe & Glut“.
 
 Schon da: Held, Waffe, Ungeheuer, Meeresboden, Wracks, Himmel mit Sonnenfinsternis, Feuer, Bewegungskern, Kamera am Stück.
 Neu: Maul von innen, Menschen am Wrack, Brunnen, Wasser (Strahl, Bogen, Flut).
+Technik: Dunst mit Lichtkegeln im Maul (Licht fällt zwischen den Zähnen herein), Fackeln und Laternen am Wrack leuchten, Wracks mit Planken, Fenstern und Seilen statt glatter Kästen, Gischt als Streifen, Sonne spiegelt sich in den Pfützen.
 Ton: Erzählerstimme und alle Geräusche von ElevenLabs, zuerst aus der gemeinsamen Sammlung.
