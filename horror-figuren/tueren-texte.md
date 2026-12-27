@@ -1,6 +1,6 @@
 # „Rote oder grüne Tür?“ – Texte und Drehbuch (`rote-oder-gruene-tuer`)
 
-Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 1, Drehbuch und Testbilder. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
+Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 2, stumme Bewegungsvorschau. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
 **Titel:** Rote oder grüne Tür? Nur hinter einer kommst du raus.
 
@@ -63,12 +63,13 @@ Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der De
 | 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zur grünen Tür | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. Weit hinten geht lautlos eine Lampe aus, sie merkt es nicht | **Juri:** Noch im Keller? · **Ronja:** Ja, gleich. | Karton schabt, Rohre knacken, dünnes Quietschen wie eine Birne in der Fassung |
 | 0:03 | gleiches Bild, dann weit | **Schreck 1.** Ein langer blasser Arm schießt aus der Lücke auf sie zu und packt dann das Handy. Ronja zuckt zurück, der Karton fällt | – | Schlag aus drei Schichten: Latte, Griff, ihr Schreckatem |
 | 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
-| 0:09 | von der Seite, mitlaufend | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
-| 0:11 | halbnah auf Tür und Hand | Hand von oben um die Klinke, sie drückt die Tür mit dem ganzen Körper zur Treppe hin auf (0,45 s). Dahinter steht schon Herr Kolb. **Kleiner Schreck** | – | Klinke, Türblatt, Atem weg |
+| 0:09 | von der Kellertür aus, sie kommt auf die Kamera zu | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
+| 0:10 | erst ganz nah auf Hand und Klinke, dann halbnah auf die Tür | Hand von oben um die Klinke, sie drückt die Tür mit dem ganzen Körper zur Treppe hin auf (0,45 s). Dahinter steht schon Herr Kolb. **Kleiner Schreck** | – | Klinke, Türblatt, Atem weg |
 | 0:13 | beide, weit | Er kommt herein, die Birne beleuchtet sein milchiges Auge | **Kolb:** Um zehn schließ ich ab, Frau Adam. · **Ronja:** Da ist jemand drin! Der hat mein Handy! | pfeifender Atem |
 | 0:18 | nah auf Schloss, dann Gürtel | Er schließt **von innen** ab und hängt den Schlüssel an den Gürtel. Er wirkt nicht überrascht | **Kolb:** Dann lassen wir ihn mal nicht raus. | Schloss, Schlüsselbund |
 | 0:22 | nah auf Kolbs Gesicht, 2,4 s, dann beide weit | Sein linkes Auge ist milchig, ohne Pupille. Ronja macht einen kleinen Schritt weg | **Kolb:** Weiß wer, dass Sie hier unten sind? · **Ronja:** Mein Freund. Wieso? | Stille wird enger |
 | 0:27 | weit | Eine Birne flackert. Kolb bleibt **genau im Lichtkreis** stehen und dreht sie fest. Er fühlt sich hier sicher, darum hat er sich mit eingeschlossen. **Links steht eine Verschlagtür offen**, dahinter ist es schwarz. Ronja sieht hin, er nicht | **Kolb:** Im Licht tut es nichts. Zwanzig Jahre dreh ich die schon rein. | Quietschen der Fassung |
+| 0:32 | nah auf den Verschlag links | Die Lattentür geht von selbst langsam weiter auf, innen ist es schwarz | – | Holz knarrt |
 | 0:34 | halbnah, Birne oben im Bild | **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger. Man sieht nur Hand und Unterarm, der gebückte Rest ist ein schwarzer Umriss. Die Finger drehen. Es wird dunkel | – | völlige Stille, dann Schlag |
 | 0:36 | weit auf die offene Verschlagtür | Eine Hand liegt um Kolbs Brust und zieht ihn rückwärts durch die **offene Tür links**. Er zeigt auf Ronja. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
 | 0:40 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
@@ -114,10 +115,10 @@ Kein schwarzer Schluss. Rund 98 Sekunden, dann beginnt das Video von vorn.
 ## Abgrenzung
 Keller gab es nur in „Klassentreffen“ (Schule, Stuhl im Keller). Zwei Türen gibt es im Drehbuch „An beiden Türen“, dort steht vor beiden dieselbe Frau. Hier gibt es keinen Doppelgänger, keine nachgemachte Stimme und keine Ich-Kamera.
 
-## Testbilder (Schritt 1) und was noch offen ist
+## Testbilder, Vorschau und was noch offen ist
 Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 0,8 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (14 Zeichen je Sekunde), bis es Stimmen gibt.
 
-Noch nicht gebaut: Rennen zur Kellertür, Abschließen von innen, Rütteln an der Tür. Bewegung ist noch nicht geprüft, nur Standbilder.
+Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (540 × 960, 15 Bilder je Sekunde, ohne Bewegungsunschärfe, Sprechzeiten geschätzt). Alle Szenen sind gebaut. Die Testbild-Bögen zeigen noch den Stand davor.
 
 **Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
 
