@@ -47,7 +47,7 @@ const lang = (plan) => ({ id: 'lang', ab: plan.an('Am Morgen') - 0.06, rein: { a
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     const X = xw(t); fw.g.position.set(X, 0, 2.0); fw.zeige({ strecke: X, licht: 1, blaulicht: true }, t); rot.zeige({}, t);
     fliege(cam, [[S.ab, [5.8, 1.1, -3.0], [-8, 2.0, 2.4], 52], [S.ab + 1.2, [7.6, 1.7, -4.6], [0.6, 1.9, 2.2], 52], [tS, [6.0, 2.1, -6.2], [1.3, 1.95, 2.0], 55], [S.bis, [4.4, 2.8, -6.6], [1.0, 1.8, 2.0], 57]], t, { wackeln: 0.006 });
-    held.g.position.set(3.0, 0, -0.5); held.zeige({ haltung: 'steht', arme: 'jubelt', nach: cam, brille: 'auf', gesicht: 'dreist', versatz: [0, 0.12 * Math.abs(Math.sin(t * 6))], stoss: 0.3 * stoss(t, tS, 0.4, 4) }, cam, t);
+    held.g.position.set(3.0, 0, -0.5); held.zeige({ haltung: 'steht', arme: 'jubelt', nach: cam, brille: 'auf', gesicht: 'dreist', versatz: [0, 0.12 * Math.abs(Math.sin(t * 10))], stoss: 0.3 * stoss(t, tS, 0.4, 4) }, cam, t);
     n.zeige({ haltung: 'fassungslos', nach: fw.g }, cam, t); e.zeige(t, cam); o.fokus = new V(0, 0, 2); o.zeige(t, cam);
   } };
 } });
@@ -59,13 +59,14 @@ const pools = (plan) => ({ id: 'pools', ab: plan.an('Da baut') - 0.06, rein: { a
   const tP = plan.an('Pool'), tA = plan.an('Also'), tS = plan.an('Sprungturm'), t1 = plan.an('einen Flamingo'), t40 = plan.an('vierzig'), tK = plan.an('Schwimmen'), Z = H.rng(5);
   const F = Array.from({ length: 40 }, (_, i) => { const f = H.flamingo(o.W), r = Math.floor(i / 10), k = i % 10; f.userData = { x: -1.4 + k * 1.1 + 0.25 * Z(), z: r < 2 ? 7.95 + r * 0.55 : 14.2 + (r - 2) * 0.7, t0: t40 - 0.15 + 0.016 * ((i * 17) % 40), w: Math.PI / 2 + (Z() - 0.5) * 0.9 }; o.scene.add(f); return f; });
   const sp = effekt.konfetti({ ort: [4.4, 1.2, 9.2], t0: t40 }); o.scene.add(sp.g);
+  const spritz = effekt.splitter({ ort: [4.4, 1.0, 10.6], t0: tK - 0.1, n: 130, v: [0, 4.6, 0], streu: 2.4, groesse: 0.12, farben: ['#dff8ff', '#7fdcff', '#ffffff'], boden: 0.9, bis: tK + 1.1 }); o.scene.add(spritz.g);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    p1.userData.zeige(t); p2.userData.zeige(t); const u1 = H.feder(klemm((t - S.ab) / 0.5)), u2 = H.feder(klemm((t - tA - 0.1) / 0.6)), u3 = H.feder(klemm((t - tS + 0.1) / 0.6)), uf = H.feder(klemm((t - t1) / 0.45));
+    p1.userData.zeige(t); p2.userData.zeige(t); const u1 = H.feder(klemm((t - S.ab) / 0.5)), u2 = H.feder(klemm((t - tA - 0.1) / 0.6)), u3 = H.feder(klemm((t - tS + 0.34) / 0.6)), uf = H.feder(klemm((t - t1) / 0.45));
     p1.scale.set(1, Math.max(0.02, u1), 1); p2.scale.set(1, Math.max(0.02, u2), 1); p2.visible = u2 > 0; tu.scale.set(1, Math.max(0.02, u3), 1); tu.visible = u3 > 0; f1.scale.setScalar(Math.max(0.02, uf)); f1.visible = uf > 0;
     fliege(cam, [[S.ab, [-7.6, 1.7, 8.4], [-13.4, 1.3, 11.2], 52], [tP + 0.1, [-7.0, 1.75, 8.0], [-13.4, 1.3, 11.0], 52], [tA + 0.8, [13.0, 2.2, 7.2], [3.0, 2.0, 11.2], 54], [tS + 0.1, [15.6, 1.8, 7.6], [8.0, 4.0, 11.7], 56], [plan.an('Der Nachbar', 2) + 0.1, [12.6, 2.3, 7.0], [2.0, 2.4, 11.0], 54], [t1 + 0.35, [-4.6, 1.75, 7.6], [-11.4, 1.3, 10.4], 50], [t40, [13.2, 2.4, 6.9], [2.0, 1.4, 10.4], 54], [tK, [14.6, 3.2, 7.6], [0, 1.1, 10.8], 53], [S.bis, [16.6, 4.0, 8.9], [-6, 0.7, 11.2], 52]], t, { wackeln: 0.006 });
     const drin = weich(tK - 0.5, tK - 0.1, t); n.g.position.set(-12.6, 0.05 + (t > S.ab + 0.2 ? 0.0 : 0), 11.0);
     n.zeige({ haltung: 'steht', nach: cam, arme: t > t1 - 0.2 && t < tK ? { l: 'inhueften', r: 'zeigt' } : 'jubelt', gesicht: t > t40 ? 'staunt' : 'zufrieden', vorne: H.schwimmring('#ffd23a'), versatz: [0, 0.05 * Math.sin(t * 3)] }, cam, t);
-    const oben = t > tS - 0.3 && t < tK - 0.1; held.g.position.set(oben ? 8.6 : 4.4, oben ? 5.5 : 0.05 + 0.0, oben ? 12.0 : 10.6); held.g.visible = t > tA + 0.15;
+    const tE = tK - 0.1, fl = Math.sqrt(2 * 5.45 / 9.81), oben = t > tS - 0.32 && t < tE, s = klemm((t - tE + fl) / fl), ein = t > tE ? t - tE : 9; held.g.position.set(oben ? 8.6 - 4.2 * s : 4.4, oben ? 0.05 + 5.45 * u3 - 5.45 * s * s : 0.05 - 0.45 * Math.exp(-ein * 3) * Math.cos(ein * 7), oben ? 12.0 - 1.4 * s : 10.6); spritz.zeige(t, cam); held.g.visible = t > tA + 0.15;
     held.zeige({ haltung: 'steht', arme: 'jubelt', nach: cam, brille: 'auf', gesicht: t > tK ? { augen: 'offen', brauen: 'traurig', mund: 'wellig' } : 'dreist', vorne: H.schwimmring('#ff4f8a') }, cam, t);
     F.forEach((f) => { const d = f.userData, u = H.feder(klemm((t - d.t0) / 0.4)); f.visible = u > 0; f.scale.setScalar(Math.max(0.02, u)); f.position.set(d.x, 0.05, d.z); f.rotation.y = d.w; });
     sp.zeige(t, cam); o.fokus = new V(-2, 0, 10); o.zeige(t, cam);

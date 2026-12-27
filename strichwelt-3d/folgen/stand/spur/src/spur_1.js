@@ -21,8 +21,8 @@ const wechsel = (plan) => ({ id: 'wechsel', ab: 0, bau(R, plan, S) {
   const laeuft = (t, a, b) => { const u = klemm(t - a, 0, b - a); return u * u / (u + 0.35); };
   const a0 = plan.an('Drüben') - 0.5, wA = (t) => 23.3 * laeuft(t, a0, t2 + 0.25) / laeuft(t2 + 0.25, a0, t2 + 0.25), wB = (t) => 5.4 * laeuft(t, plan.an('Und wieder') - 0.3, S.bis + 1);
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    const u1 = weich(t1, t1 + 0.8, t), u2 = weich(t2, t2 + 0.85, t), z = A + (B - A) * (u1 - u2), X = 1.6 * weich(0, t1 + 0.8, t) + 1.0 * u2, sch = u1 > 0 && u1 < 1 ? Math.sin(Math.PI * u1) : u2 > 0 && u2 < 1 ? -Math.sin(Math.PI * u2) : 0;
-    h.g.position.set(X, 0, z); h.g.rotation.y = -0.38 * sch; h.a.zeige({ strecke: X, lenk: -0.5 * sch, blinker: sch > 0 ? 'R' : sch < 0 ? 'L' : undefined, bremslicht: Math.abs(sch) < 0.1 ? 1 : 0, nick: -0.03 * stoss(t, tb, 0.4, 3), fensterFL: 1, fensterFR: 1 }, t);
+    const u1 = weich(t1, t1 + 0.8, t), u2 = weich(t2, t2 + 0.85, t), z = A + (B - A) * (u1 - u2), X = -1.5 + 2.2 * weich(t1 - 0.3, t1 + 0.95, t) + 1.9 * weich(t2 - 0.25, t2 + 1.0, t), sch = u1 > 0 && u1 < 1 ? Math.sin(Math.PI * u1) : u2 > 0 && u2 < 1 ? -Math.sin(Math.PI * u2) : 0;
+    h.g.position.set(X, 0, z); h.g.rotation.y = -0.8 * sch; h.g.rotation.x = -0.035 * sch; h.a.zeige({ strecke: X, lenk: -0.5 * sch, blinker: sch > 0 ? 'R' : sch < 0 ? 'L' : undefined, bremslicht: Math.abs(sch) < 0.1 ? 1 : 0, nick: -0.03 * stoss(t, tb, 0.4, 3), fensterFL: 1, fensterFR: 1 }, t);
     k0.zeige(wA(t), t, t < plan.an('Drüben') - 0.5 ? 1 : 0); k1.zeige(wB(t), t, t < plan.an('Und wieder') ? 1 : 0); k2.zeige(0.3 * t, t, 0);
     fliege(cam, [[0, [7.0, 3.4, 0.5], [0, 0.9, 0.1], 52], [t1 + 0.9, [6.6, 3.0, 3.2], [1.4, 1.0, 2.9], 50], [plan.an('Drüben'), [6.3, 2.9, 3.2], [1.4, 1.0, 3.1], 51], [t2, [6.6, 3.0, 2.8], [1.6, 1.0, 2.8], 51], [t2 + 0.95, [7.4, 3.0, 0.4], [2.5, 1.0, 0.1], 50], [tO - 0.3, [7.6, 3.1, 1.0], [2.4, 0.9, 0.5], 51], [tO + 0.9, [7.9, 3.1, 1.2], [2.4, 0.9, 0.6], 51], [S.bis, [8.3, 3.3, 1.3], [2.8, 0.9, 0.7], 52]], t, { wackeln: 0.006 });
     h.f.zeige({ gesicht: t < tb - 0.1 ? 'dreist' : t < t2 ? 'zorn' : t < plan.an('Und wieder') ? 'dreist' : 'staunt', lenk: -0.5 * sch, schaut: t > tO ? oma.g : undefined, roetung: t > tb && t < t2 ? 0.5 : 0 }, cam, t);
@@ -40,7 +40,7 @@ const kind = (plan) => ({ id: 'kind', ab: plan.an('Beim zehnten') - 0.06, rein: 
   const sitz = bus.sitz('reihe3R');
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     bus.zeige({ strecke: 0.2 * t, bremslicht: 1 }, t); k0.zeige(0.2 * t, t); v.zeige(6.5, t, 1); bus.g.updateMatrixWorld(true); const K = sitz.getWorldPosition(new V());
-    const X = K.x - 0.6 + 0.35 * Math.sin((t - S.ab) * 1.4), sch = Math.sin((t - S.ab) * 5); h.g.position.set(X, 0, B + 0.75 + 0.35 * sch); h.g.rotation.y = -0.12 * Math.cos((t - S.ab) * 5); h.a.zeige({ strecke: X, lenk: 0.5 * sch, blinker: sch > 0 ? 'R' : 'L', fensterFL: 1, fensterFR: 1, zittern: 0.6 }, t);
+    const w5 = 3.4, sch = Math.cos((t - S.ab) * w5), X = K.x - 1.3 + 0.35 * (t - S.ab); h.g.position.set(X, 0, B + 0.75 + 0.032 * Math.sin((t - S.ab) * w5)); h.g.rotation.y = -Math.atan(0.032 * w5 / 0.35 * sch); h.a.zeige({ strecke: X, lenk: 0.5 * sch, blinker: sch > 0 ? 'R' : 'L', fensterFL: 1, fensterFR: 1, zittern: 0.6 }, t);
     fliege(cam, [[S.ab, [K.x + 2.6, 2.3, 10.4], [K.x - 0.2, 1.75, 1.6], 47], [tZ, [K.x + 1.2, 2.4, 9.4], [K.x, 1.85, 1.4], 45], [tS + 0.2, [K.x + 0.6, 2.5, 8.4], [K.x + 0.1, 2.05, 1.0], 44], [S.bis, [K.x + 0.2, 2.6, 8.0], [K.x + 0.1, 2.1, 1.0], 44]], t, { wackeln: 0.006 });
     const u = weich(tS - 0.5, tS - 0.05, t);
     f.zeige({ haltung: 'steht', nach: cam, ...(u < 0.05 ? { arme: { l: 'haengt', r: 'winkt' } } : { arme: 'haelthoch', haelt: null }), gesicht: 'freude' }, cam, t); g2.zeige({ haltung: 'steht', nach: cam, gesicht: t > tS ? 'staunt' : 'muede' }, cam, t); g3.zeige({ haltung: 'steht', nach: cam, gesicht: 'freude' }, cam, t);

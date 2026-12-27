@@ -31,6 +31,8 @@ export function beide(f, cam, { hoch = 0.98, vor = 0.34, halb = 0.3, quer = 0, t
   const p = f.g.position, re = new V().setFromMatrixColumn(cam.matrixWorld, 0).setY(0).normalize(), her = new V().subVectors(cam.position, p).setY(0).normalize(), q = p.clone().addScaledVector(her, vor).addScaledVector(re, quer); q.y += hoch;
   const griff = (k) => q.clone().addScaledVector(re, k * halb).add(new V(0, tief, 0)); return { p: q, hand: { l: { ziel: griff(-1), vor: true, form: 'schale' }, r: { ziel: griff(1), vor: true, form: 'schale' } } };
 }
+// Uebergabe von Hand zu Hand: der Kuchen haengt immer an mindestens zwei Haenden. T = Geber, M = Nehmer (beide aus beide()), u = 0..1
+export function uebergabe(T, M, cam, u, halb = 0.28) { const re = new V().setFromMatrixColumn(cam.matrixWorld, 0).setY(0).normalize(), p = T.p.clone().lerp(M.p, u), h = (k) => ({ ziel: p.clone().addScaledVector(re, k * halb).add(new V(0, 0.04, 0)), vor: true, form: 'schale' }), hand = { l: h(-1), r: h(1) }; return { p, geber: u < 0.62 ? hand : null, nehmer: u > 0.3 ? hand : null }; }
 // Kuchenbrei im Gesicht (Pose-Feld vorne): u = Deckung, Augen gucken heraus
 export const brei = (u = 1) => (c) => { if (u < 0.02) return; c.save(); c.translate(0, -4.8); c.scale(u, u); c.lineJoin = 'round'; c.lineWidth = 0.075; c.strokeStyle = '#1c1320';
   const Z = rng(9), P = []; for (let i = 0; i < 22; i++) { const w = (i / 22) * 6.283, R = 0.8 + 0.24 * (i % 2) + 0.12 * Z(); P.push([Math.cos(w) * R, 0.12 + Math.sin(w) * R * 0.9]); }
