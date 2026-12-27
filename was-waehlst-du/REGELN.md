@@ -176,3 +176,22 @@ Ein verschlafener Mann geht zur Arbeit und merkt nicht, dass um ihn die Zombies 
 
 ## Wofür es gilt
 Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige Videos nicht deswegen neu bauen. Verbessert ihr eins ohnehin, nehmt mit, was leicht geht (bessere Anschlüsse, Ton über den Schnitt, Erklärung kürzen). Nicht mehr Reparaturrunden als bisher.
+
+## Kurz antworten (Ali, 27.12.2026, für alle Chats)
+
+„Antworten bitte an mich oder Fragen stichpunktartig in einfachen, kurzen Wörtern. Das geht für alle.“
+
+- Fragen: höchstens 3 Stichpunkte, jeder höchstens 12 einfache Wörter: worum es geht, was er entscheiden soll, mein Rat.
+- Nur eine Frage auf einmal, dazu 2 oder 3 kurze Antworten. Keine Fachwörter, keine Dateinamen.
+
+„Wenn eine Videofrage kommt, dann muss da immer Link direkt zum Video sein. […] dann will ich direkt darunter einen Link haben.“ „Oder bestenfalls, ich sehe das Video ohne Download direkt.“
+
+- Bei jeder Frage zu Video, Probe oder Bild: erst hochladen, dann den direkten Link zu genau dieser Datei. Mehrere Dateien: jede mit Link und kurzem Namen.
+
+„Ab jetzt einfach die neuen Sachen, aber stichpunktartig in den Chat geschickt werden sollen die. Also alles, was gemacht worden ist, kurz und einfach stichpunktartig.“
+
+- Letzte Nachricht jedes Arbeitsschritts: höchstens 5 Stichpunkte, jeder höchstens 12 einfache Wörter. Was ist fertig, neu, kommt als Nächstes, was hat nicht geklappt. Für Unterchats schreibt der Boss es, mit dem Namen des Videos im ersten Punkt.
+
+## Herzrasen am Handy hörbar (27.12.2026)
+
+- Nur `mensch-herzrasen_handy` oder `mensch-herzschlag_handy` aus der Sammlung nehmen. Die alten Herzgeräusche hört man am Handy nicht. Mit Filter ab 300 Hz nachmessen.
