@@ -216,11 +216,16 @@ def tshirt(h, farbe='#ffffff', unten=.86):
 def an_knochen(h, o, bone='head'):
     """haengt o (in Ruhelage der Figur gebaut) an einen Knochen"""
     o.parent = h.rig; o.parent_type = 'BONE'; o.parent_bone = bone; b = h.rig.data.bones[bone]; o.matrix_parent_inverse = (b.matrix_local@Matrix.Translation((0, b.length, 0))).inverted(); return o
+def haarbogen(y, z, w, sonst):
+    """aeusserer Umriss der Frisur (Ruhelage) ueber dem Scheitel: Abstand von (0, y, z) je Winkel w"""
+    from scipy.spatial import ConvexHull; from scipy.ndimage import gaussian_filter1d
+    c = bpy.data.objects['lena_hair'].data; P = np.empty(len(c.points)*3, 'f4'); c.attributes['position'].data.foreach_get('vector', P); P = P.reshape(-1, 3); P = P[np.abs(P[:, 1]-y) < .016]; a = np.arctan2(P[:, 2]-z, P[:, 0]); r = np.hypot(P[:, 0], P[:, 2]-z); ws = np.linspace(0, PI, 37); R = A([np.percentile(r[m], 98) if (m := np.abs(a-q) < .06).sum() > 20 else sonst for q in ws]); R = np.maximum(R, R[::-1]); X = np.stack([R*np.cos(ws), R*np.sin(ws)], 1); hu = np.sort(ConvexHull(np.vstack([X, [[0, -.05]]])).vertices); hu = hu[hu < 37]
+    tau = np.linspace(0, 1, 400); H = np.stack([np.interp(tau, hu/36, X[hu, i]) for i in (0, 1)], 1); R = np.interp(ws, np.arctan2(H[:, 1], H[:, 0]), np.hypot(H[:, 0], H[:, 1])); return np.interp(w, ws, gaussian_filter1d(R, 1.6, mode='nearest'))-.002
 def kopfhoerer(h):
     """grosse weisse Kopfhoerer ohne Marke: Buegel mit Polster, Schalen, Ohrpolster, silberne Gelenke"""
     b = h.body; V = A([v.co[:] for v in b.data.vertices]); e = h.rig.data.bones['eye.L'].head_local; ze, ye = e.z, e.y; top = V[:, 2].max(); m = (np.abs(V[:, 2]-ze+.005) < .012)*(np.abs(V[:, 1]-ye-.085) < .02); bx = float(np.abs(V[m, 0]).max()) if m.any() else .075; mi = A([0, ye+.088, ze-.018]); Ho = top-mi[2]+.030; Br = bx+.028
-    weiss = mat('kh_weiss', '#f7f8fa', .22, lack=.7); grau = mat('kh_polster', '#d9dde3', .7, relief=.25, korn=300); sil = M('stahl'); O = []; w = np.linspace(-.02, PI+.02, 70); B = np.stack([Br*np.cos(w)*np.clip(1.02-.10*np.sin(w)**2, 0, 2), 0*w+mi[1], mi[2]+.02+(Ho-.02)*np.clip(np.sin(w), 0, 1)**.80], 1); n = 20; a = np.arange(n)*2*PI/n; pr = lambda x, y: np.stack([np.sign(np.cos(a))*np.abs(np.cos(a))**.6*x, np.sign(np.sin(a))*np.abs(np.sin(a))**.6*y], 1)
-    O.append(netz('buegel', zugV(B, pr(.0050, .0155), (0, 0, 1)).reshape(-1, 3), zugF(70, n), weiss)); q = B[14:56].copy(); q[:, 0] *= .955; q[:, 2] -= .010; O.append(netz('buegelpolster', zugV(q, pr(.0065, .0150), (0, 0, 1)).reshape(-1, 3), zugF(42, n), grau))
+    weiss = mat('kh_weiss', '#f7f8fa', .22, lack=.7); grau = mat('kh_polster', '#d9dde3', .7, relief=.25, korn=300); sil = M('stahl'); O = []; w = np.linspace(-.02, PI+.02, 70); Rh = haarbogen(mi[1], mi[2]+.02, w, .092); rad = np.stack([np.cos(w), 0*w, np.sin(w)], 1); B = A([0, mi[1], mi[2]+.02])+rad*(Rh+.0155)[:, None]; n = 20; a = np.arange(n)*2*PI/n; pr = lambda x, y: np.stack([np.sign(np.cos(a))*np.abs(np.cos(a))**.6*x, np.sign(np.sin(a))*np.abs(np.sin(a))**.6*y], 1)
+    O.append(netz('buegel', zugV(B, pr(.0050, .0155), (0, 0, 1)).reshape(-1, 3), zugF(70, n), weiss)); q = B[9:61]-rad[9:61]*.0110; O.append(netz('buegelpolster', zugV(q, pr(.0065, .0150), (0, 0, 1)).reshape(-1, 3), zugF(52, n), grau))   # Polster liegt auf dem Haar auf
     for s in (1, -1):
         def sch(prof, mm, z=0.):   # Drehkoerper um x, leicht oval
             o = dreh(prof, mm, 64, 'schale'); o.scale = (1.16, 1, 1); o.rotation_euler = (0, s*PI/2, 0); o.location = (s*(bx-.014), mi[1], mi[2]); o.modifiers.remove(o.modifiers['kanten']) if 'kanten' in o.modifiers else None; O.append(o); return o

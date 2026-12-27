@@ -3,7 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kern import *
 from modelle import *
 import kern, bpy, math, random
-from mathutils import Vector
+from mathutils import Vector, Euler
 W50 = .405                                          # visible width / distance at lens 50
 def kam(wege, lens=50, **k):
     """wege = [(frame, target, azimuth deg (0 = front, negative = from the left), elevation deg, visible width)]"""
@@ -90,12 +90,38 @@ def s8(t):          # the flap swings, the coin drops into the cash box
     m = muenze(); P = fahre(m, W, [(1, T(-.9)), (al, T(.4)), (kl+3, T(2.05)), (kl+11, tf), (ka-4, zeitpunkt(W, 'z', -7., .4)), (ka+1, tl), (N, tl)], N)
     f0 = ka+1; p0 = m.location.copy()              # it hits the pile, tips over and stays
     bpy.context.scene.frame_set(f0); p0 = m.location.copy(); a0 = m.rotation_euler.y
-    for f, dz, kx, y_ in ((f0, 0, 0, 0), (f0+2, .30, -.10, -.4), (f0+5, -.10, -.42, -.9), (f0+7, -.02, -.34, -1.), (f0+10, -.10, -.46, -1.), (N, -.10, -.46, -1.)): m.location = p0+Vector((-.03*min(10, f-f0), y_, dz)); m.rotation_euler = (kx, a0+.05*min(10, f-f0), 0); m.keyframe_insert('location', frame=f); m.keyframe_insert('rotation_euler', frame=f)
-    for c in kurven(m):                             # drop the frames between the poses after landing
-        for p in [p for p in c.keyframe_points if p.co.x > f0 and round(p.co.x) not in (f0+2, f0+5, f0+7, f0+10, N)][::-1]: c.keyframe_points.remove(p)
+    dg = bpy.context.evaluated_depsgraph_get(); nah_ = [o for o in r['H'] if (o.matrix_world.translation-p0).length < 4.5]; from mathutils.bvhtree import BVHTree; BV = []
+    for o in nah_: q = o.evaluated_get(dg); me = q.to_mesh(); BV.append(BVHTree.FromPolygons([o.matrix_world @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])); q.to_mesh_clear()
+    def ruht(x, y, kx, a):          # height of the middle at which the tilted coin just touches the pile
+        R = Euler((kx, a, 0), 'YXZ').to_matrix(); z = -99
+        for rr in (.35, .7, 1.):
+            for w in np.linspace(0, 2*math.pi, 28, endpoint=False):
+                for s_ in (-1, 1):
+                    q = R @ Vector((RM*rr*math.cos(w), s_*DM/2, RM*rr*math.sin(w)))
+                    for b in BV:
+                        h_ = b.ray_cast(Vector((x+q.x, y+q.y, 20)), Vector((0, 0, -1)))[0]
+                        if h_ is not None: z = max(z, h_.z-q.z)
+        return z
+    xe, ye = p0.x-.15, p0.y-.75; kipp = [0, -.10, -.30, -.62, -1.02, -1.30, -1.20, -1.28, -1.26]          # tips over faster and faster, claps down, one small bounce, lies
+    for f in range(f0, N+1):
+        i = min(f-f0, len(kipp)-1); u = i/(len(kipp)-1); kx = kipp[i]; a = a0+.10*(1-(1-u)**2); x, y = p0.x+(xe-p0.x)*u, p0.y+(ye-p0.y)*u; m.location = (x, y, ruht(x, y, kx, a)-.03+(.07 if i == 6 else 0)); m.rotation_euler = (kx, a, 0); m.keyframe_insert('location', frame=f); m.keyframe_insert('rotation_euler', frame=f)
+    for j, o in enumerate(sorted(nah_, key=lambda o: (o.matrix_world.translation-p0).length)[:5]):          # the neighbours slip a little
+        l0, d = o.location.copy(), o.matrix_world.translation-p0; d.z = 0; d = d.normalized()*(.13-.02*j); r0 = o.rotation_quaternion.copy() if o.rotation_mode == 'QUATERNION' else o.rotation_euler.copy(); pf = 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'
+        for f, w in ((f0-1, 0), (f0+2, .8), (f0+5, .95), (f0+8, 1.)):
+            o.location = l0+Vector((d.x, d.y, -.05))*w; q = r0.copy(); q[1] += .05*w*(-1)**j; setattr(o, pf, q); o.keyframe_insert('location', frame=f); o.keyframe_insert(pf, frame=f)
     k = r['klappe']
     for f, u in ((1, 0), (kl-1, 0), (kl+2, .55), (kl+5, 1.03), (kl+7, .985), (kl+9, 1), (kl+11, 1.0), (kl+12, 1.015), (kl+14, 1)): klappe_stellen(k, u); k.keyframe_insert('rotation_euler', frame=f)
     kam([(1, (1.6, -.3, -.9), -14, 7, 8.6), (kl+4, (2.3, -.3, -2.0), -8, 9, 8.6), (ka-3, (3.4, -.3, -7.6), -2, 14, 8.6), (ka+4, (4.1, -.3, -12.6), 2, 22, 8.2), (N, (4.1, -.3, -12.7), 4, 24, 7.2)])
+def ausrollen(P, fa, N, xe, g=.10):
+    """from frame fa on the coin rolls down the ramp by itself, over its end xe and falls (same slow motion as the rest). returns way and added turn"""
+    P = list(P); W = [0.]*len(P); x, z = P[fa-1]; v = max(.05, x-P[fa-2][0]); vz = 0.; w = 0.
+    for f in range(fa+1, N+1):
+        if x < xe: v += g*math.sin(math.radians(12))*.667; x += v; z = zm(x); vz = -v*STEIG
+        else:
+            vz -= g; x += v; z += vz; d = x-xe
+            if d < RM and z < zr(xe)+math.sqrt(RM*RM-d*d): z1 = zr(xe)+math.sqrt(RM*RM-d*d); vz += z1-z; z = z1
+        w += v/RM; P[f-1] = (x, z); W[f-1] = w
+    return P, W
 def s11(t):         # first try wobbles, second runs straight
     N = t.N; studio(s=S_, mitte=(-1.5, 0, 0)); zw, ve, do = t.wort('zweiten'), t.wort('Versuch'), t.wort('doch'); W = weg(); T = lambda x: zeitpunkt(W, 'x', x); dz = (2.6, -3.0); x0, x1 = -5.4, 2.6
     for i, z in enumerate(dz):
@@ -103,7 +129,8 @@ def s11(t):         # first try wobbles, second runs straight
         F, O = feld((xs, -.24, zm(xs)), 8, ((1.35, 1.0), (2.2, 1.4)), .024); pulsieren(O, N); m = muenze(name=f'm{i}')
         neu = [o for o in bpy.data.objects if o not in vor and o.parent is None and o is not m]; G = gruppe(neu); G.location = (0, 0, z)
         if i == 0:
-            ruhe = lambda f: min(1, max(0, 1-(f-46)/16)); eng = lambda f: 1-.72*math.exp(-((f-do+4)/7)**2); wob = lambda f: (.17*(1+math.sin(f*.75))*ruhe(f)*eng(f), .16*math.sin(f*.75+1.)*ruhe(f)*eng(f)); P = fahre(m, W, [(1, T(-3.7)), (do-4, T(xs-.2)), (do+16, T(.9)), (N, T(1.35))], N, YM, wob); schalten(lm, do+1, '#ff1206'); biege(O, [(1, 0), (do-12, .1), (do-7, 1), (do-3, .5), (do+1, 1), (do+6, .4), (do+12, 0)])
+            ruhe = lambda f: min(1, max(0, 1-(f-46)/16)); eng = lambda f: 1-.72*math.exp(-((f-do+4)/7)**2); wob = lambda f: (.17*(1+math.sin(f*.75))*ruhe(f)*eng(f), .16*math.sin(f*.75+1.)*ruhe(f)*eng(f)); P = fahre(m, W, [(1, T(-3.7)), (do-4, T(xs-.2)), (do+16, T(.9)), (N, T(1.35))], N, YM, wob); fa_ = do+13; a_ = [float(np.interp(p[0], W[:, 1][:int(np.argmax(W[:, 1] > 1.4))], W[:, 3][:int(np.argmax(W[:, 1] > 1.4))])) for p in P]; P, W2 = ausrollen(P, fa_, N, x1-.05); schalten(lm, do+1, '#ff1206'); biege(O, [(1, 0), (do-12, .1), (do-7, 1), (do-3, .5), (do+1, 1), (do+6, .4), (do+12, 0)])
+            for f in range(fa_+1, N+1): m.rotation_mode = 'YXZ'; m.rotation_euler = (wob(f)[0], a_[fa_-1]+W2[f-1], wob(f)[1]); m.keyframe_insert('rotation_euler', frame=f)
             for f in range(do-6, do+10):                # the field flickers with the wobble
                 for o in O: o.rotation_euler = (.10*math.sin(f*1.1), 0, .10*math.cos(f*.9)); o.keyframe_insert('rotation_euler', frame=f)
         else: P = fahre(m, W, [(1, T(-4.5)), (zw-22, T(-4.3)), (zw+2, T(xs-.6)), (ve, T(xs+.35)), (N, T(1.3))], N); schalten(lm, ve, '#25e35a'); biege(O, [(1, 0), (zw-10, 0), (zw+1, 1), (ve+2, 1), (ve+8, 0)])

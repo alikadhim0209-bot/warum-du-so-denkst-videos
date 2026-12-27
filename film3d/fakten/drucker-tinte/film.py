@@ -200,7 +200,7 @@ def s10(t):         # open printer: the carriage runs, then refuses because blue
     K = [(f, (xc(f)*.55+.25, -6.2, 2.1), (xc(f)*.62, 0, .50)) for f in range(1, st, 4)]+[(st+2, (xs+.25, -5.8, 2.0), (xs*.9, 0, .52)), (t.N, (xs-.05, -4.9, 1.80), (xs-.02, 0, .60))]; cam = kamera(K, 45)
 def griffhand(x, y, z):       # Karim's right index finger pushes the cartridge down from above; z = top of the lid
     import props_hand as ph; vor = set(bpy.data.objects)
-    ph.hand({2: (x, y-.010, z+.0060)}, (x-.012, y+.071, z+.150), (.06, -.46, -.88), (.12, .86, -.46), side='R', curl={1: (0, 22, 30, 22), 2: (0, 4, 14, 8), 3: (0, 66, 88, 48), 4: (0, 72, 90, 50), 5: (0, 74, 90, 50)}, who='mann', sleeve='#3b3634', wander=True)
+    ph.hand({2: (x, y-.010, z+.0060)}, (x-.012, y+.071, z+.150), (.06, -.46, -.88), (.12, .86, -.46), side='R', curl={1: (0, 22, 30, 22), 2: (0, 4, 14, 8), 3: (0, 66, 88, 48), 4: (0, 72, 90, 50), 5: (0, 74, 90, 50)}, who='mann', sleeve='#3b3634', wander=True, skin_kw=dict(tone='olive', redness=.3, oiliness=.4, seed=4, brightness=1.))
     return gruppe([o for o in bpy.data.objects if o not in vor and o.parent is None], (0, 0, 0), 'hand')
 def s11(t):         # blue goes in, now yellow is missing; last picture leads back to the first one
     import motion as Mo; from _poses import POSES

@@ -365,11 +365,21 @@ def farbfinger(h, nase=False, alle=False):       # violet fingers (soft edge at 
             if i.links: nt.links.new(i.links[0].from_socket, q['A_Color'])
             else: q['A_Color'].default_value = i.default_value
             nt.links.new(next(z for z in x.outputs if z.identifier == 'Result_Color'), i)
-def tropfen(quelle, starts, r=.0055, g=.0016, boden=.6):       # quelle(frame) -> world point; a drop grows, then falls
-    O = [kugel(r, (0, 0, 0), tinte(), sub=3) for _ in starts]
+def fingerkuppe(h, k=5):          # lowest skin point of a finger tip of the right hand; follows the bone
+    M = []
+    def fn(f=None):
+        b = h.rig.matrix_world @ h.rig.pose.bones[f'finger{k}-3.R'].matrix
+        if not M:
+            ev = h.body.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); t_ = h.rig.matrix_world @ h.rig.pose.bones[f'finger{k}-3.R'].tail; W = [ev.matrix_world @ v.co for v in me.vertices]; q = min((v for v in W if (v-t_).length < .022), key=lambda v: v.z); M.append(b.inverted() @ q); print('KUPPE', q, t_); ev.to_mesh_clear()
+        return b @ M[0]
+    return fn
+def tropfen(quelle, starts, r=.0055, g=.01703, boden=.6):       # g = 9.81 m/s2 in metres per frame^2       # quelle(frame) -> world point; a drop grows there, hangs, comes off and falls
+    O = [kugel(r, (0, 0, 0), tinte(), sub=3) for _ in starts]; ab = {}
     def fn(f):
-        for o, (a, dx) in zip(O, starts):
-            u = f-a; q = Vector(quelle(min(f, a)))+Vector((dx, 0, 0)); w = min(1, max(0, (u+9)/9)); fall = g*max(0, u)**2*.5; o.location = q-Vector((0, 0, fall+.004*w)); o.scale = (w, w, w*(1.25+min(.5, max(0, u)*.08))); o.hide_render = w <= 0 or q.z-fall < boden
+        jetzt = Vector(quelle(f))
+        for i, (o, (a, _)) in enumerate(zip(O, starts)):
+            if f <= a: ab[i] = jetzt
+            u = max(0, f-a); q = ab.get(i, jetzt); w = min(1, max(0, (f-a+9)/9)); fall = g*u*u*.5; h_ = w*(1.15+.35*max(0, min(1, (f-a+4)/4))*(u < 1)+.15*(u > 0)); o.location = q-Vector((0, 0, fall+r*h_*(.80 if u < 1 else 1.))); o.scale = (w, w, h_); o.hide_render = w <= 0 or q.z-fall < boden
     return fn
 GRIFF = dict(dir=(-.90, -.08, .30), palm=(.05, 1, .10), pole=(.55, .30, -1), curl=(10, 13, 16, 20), thumb=(4, 6, 6), thumb_in=40, joints=(.7, .9, .6), spread=0)      # back of the hand to the camera: fingers lie across the front of the notes, thumb behind
 HOCH = dict(arm_R=dict(GRIFF, space='sh', at=(-.045, -.345, -.020)))
@@ -392,7 +402,7 @@ def s1(t):          # the thief shows his fan of notes; on "lila" the colour run
     studio(s=.6, mitte=(0, 0, 1.5), key=.85, fuell=.75); ge, li = t.wort('Geld'), t.wort('lila'); pl = t.wort('plötzlich'); h, e, Mo = viktor(t); o, setz, m = faecher(); wert_key(m, 'front', [(1, .07), (ge, .085), (pl, .10), (li+4, .30), (li+13, .55), (t.N, .60)])
     with Mo.batch(h): Mo.set_pose(h, 'zeigt_schein', 0, arm_R=dict(HOCH['arm_R'], **ZU)); Mo.emotion(h, 'schmunzelt', 0, 1.5); Mo.emotion(h, 'strahlt', ge-10, 1.); Mo.emotion(h, 'misstrauisch', pl-2, 1.); Mo.emotion(h, 'geschockt', li+1, 1.45, blend=5); Mo.look(h, (e[0], -3, e[2]-.05), 0); Mo.look(h, (e[0]-.08, e[1]-.38, e[2]-.22), pl-4); Mo.look(h, (e[0], -3, e[2]), li+3)
     gesichtslicht(e, 1.); print('AUGEN', e, 'FAECHER', o.matrix_world.translation)
-    halt = am_griff(h, o, fest=FAECHER); dr_ = tropfen(lambda f: o.matrix_world @ Vector((.30, .0, -.30)), [(3, -.01), (24, .02), (li-6, -.01), (li+7, .03)])
+    halt = am_griff(h, o, fest=FAECHER); dr_ = tropfen(fingerkuppe(h), [(3, -.01), (24, .02), (li-6, -.01), (li+7, .03)])
     jedes(lambda f: setz(weg([(1, .10), (ge-7, .55), (ge+5, 1.08), (ge+10, 1.), (t.N, 1.)], f), f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: (halt(), dr_(sc.frame_current))); kamera([(1, *K1(e)), (t.N, (.0, e[1]-1.00, e[2]-.09), (-.015, e[1], e[2]-.155))], 58)
 
 def kiosk(x0=-1.3, x1=1.3, y=-.30, regal=True):       # bright counter (top at 1.00 m) and a shelf with jars, no writing
@@ -425,5 +435,5 @@ def s11(t):         # "my fountain pen leaked": violet fingers, violet nose; the
     with Mo.batch(h, q):
         TIEF = dict(arm_R=dict(HOCH['arm_R'], at=(-.045, -.345, -.060), **ZU)); Mo.set_pose(h, 'zeigt_schein', 0, **TIEF); Mo.emotion(h, 'verlegen', 0, 1.2); Mo.set_pose(h, 'zeigt_schein', fu-3, blend=6, **TIEF, arm_L=LEER, clav=(0, -13, -3), head=(-1, 9, 0)); Mo.emotion(h, 'strahlt', fu-2, .9); Mo.emotion(h, 'verlegen', au+8, 1.3); Mo.look(h, eq, 0, head=.25); Mo.look(h, (e[0]+.05, -3, e[2]), fu-3)
         Mo.emotion(q, 'misstrauisch', 0, 1.2); Mo.look(q, e, 0); Mo.look(q, (e[0], e[1]-.38, e[2]-.22), er, blend=7); Mo.emotion(q, 'genervt', fu+4, 1.3)
-    gesichtslicht(e, .9); gesichtslicht(eq, .3, 1); halt = am_griff(h, o, fest=FAECHER); dr_ = tropfen(lambda f: o.matrix_world @ Vector((.30, .0, -.30)), [(8, .02), (26, -.02), (au, .0), (au+14, .03)], boden=1.0)
+    gesichtslicht(e, .9); gesichtslicht(eq, .3, 1); halt = am_griff(h, o, fest=FAECHER); dr_ = tropfen(fingerkuppe(h), [(8, .02), (26, -.02), (au, .0), (au+14, .03)], boden=1.0)
     jedes(lambda f: setz(1, f)); bpy.app.handlers.frame_change_post.append(lambda sc, dg=None: (halt(), dr_(sc.frame_current))); a, b = K1(e); kamera([(1, (.06, e[1]-2.5, e[2]+.02), (-.01, e[1], e[2]-.24)), (au+4, (.05, e[1]-2.35, e[2]+.0), (.02, e[1], e[2]-.22)), (au+15, (-.06, e[1]-1.80, e[2]-.05), (-.10, e[1], e[2]-.18)), (t.N, a, b)], 58, fstop=5., scharf=(e[0], e[1]-.24, e[2]-.1))

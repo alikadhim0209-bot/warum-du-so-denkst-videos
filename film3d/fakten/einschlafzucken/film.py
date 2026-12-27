@@ -220,7 +220,7 @@ def s6(t):
     takt(bew); kamera([(1, (-.50, -.66, 1.80), (.0, -.02, 1.70)), (ra, (-.52, -.64, 1.66), (.0, .0, 1.60)), (rm+3, (-.62, -.72, 1.42), (.0, .0, 1.36)), (be-6, (-.70, -.86, 1.12), (-.05, -.0, 1.02)), (be+3, (-.84, -1.12, .92), (-.12, -.10, .74)), (t.N, (-.80, -1.14, .90), (-.12, -.12, .73))], 46, hand=.5)
 def s7(t):
     import bpy; anfang(); tr, fl = t.wort('tritt'), t.wort('fliegt'); k = Glas(); licht_nacht(.9); D = fensterbein(k, 'L', mitte_u=.62); halb = bettgestell(False); w = mat('beinhaut', '#dfa283', .48, sss=.12, sss_r=.008, relief=.12, korn=140, fleck=.2, fleck_farbe='#d18c70'); rd = mat('hautrand', '#ffcf9a', .4, lack=.4); b = _netz('bein', D['V'], D['T'].tolist(), [w, rd]); b.data.polygons.foreach_set('material_index', D['mi'].astype('i4')); mus = Muskeln(k, seiten='L', nur='rectus vastL vastM addu beugA beugI'.split()); mo = mus.obj(); kn = [(_netz('kn', v, f, knochen_mat()), v)+k.gewicht(v) for v, f in knochen(k, Wirbel_(k))[:3]]; [att(q[0], 'schnitt', np.zeros(len(q[1]))) for q in kn]
-    a = tr-2; hoch = lambda f: raus(f, a, a+6)-.55*ez(f, a+9, a+22)+.05*wipp(f, a+6, 5, 6)+.09*wipp(f, fl-4, 11, 14); y_ = LIEGE-.088
+    a = tr-2; hoch = lambda f: raus(f, a, a+6)-.55*ez(f, a+9, a+22)+.05*wipp(f, a+6, 5, 6); y_ = LIEGE-.088
     def K_(f): h = hoch(f); return k.pose(bein_L=(.05, -.46-.10*h-.012*math.sin(f*.3), -1), knie_L=(.05, .44-1.10*h, -1), ort=(-.10, y_, 0), hand_L=None)
     from scipy.ndimage import gaussian_filter, minimum_filter; dk = Decke(oben=.52, unten=-.12, breite=.70); wi, ww = D['wi'], D['ww']; ho0 = None; r1 = rausch(3, 6, 3, 8)
     HH = {}; alt = None; v = 0.
@@ -228,15 +228,15 @@ def s7(t):
         P = k.lbs(D['V'][::3], wi[::3], ww[::3], K_(f)); H = dk.H(P); H = gaussian_filter(minimum_filter(H, (9, 27)), (6, 11))-.048          # one soft tent over the foot, no ridge per toe
         if alt is None: alt = H; v = 0*H
         neu = alt+np.clip(v, -.055, .02)*.72+.005; HH[f] = H
-    fw = fl-7
+    fw = a+4                                         # the kick itself throws the blanket: it goes up with the foot, is braked by the air and sails down
     def bew(f):
         K = K_(f); h = puls(f, a-1, 3, 12); setz(b, k.lbs(D['V'], wi, ww, K)); setz(mo, mus.form(K, {n: 1.25*h for n in ('rectus.L', 'vastL.L', 'vastM.L')}, .25*(1-h))); mus.wert(mo, 'an', lambda n: .55*h if n[:4] in ('rect', 'vast') else 0)
         for o, V, i_, w_ in kn: setz(o, k.lbs(V, i_, w_, K))
-        V = dk.V(HH[f]); x = max(0, f-fw)/24; q = ez(f, fw, fw+7); c = V.reshape(-1, 3).mean(0)
-        if x > 0: ph = f*.75; U = V-c; U[..., 1] = U[..., 1]*(1-.15*q)+q*(.10*np.sin(U[..., 0]*7+ph)+.09*np.sin(U[..., 2]*8-ph*1.1)); R = achsdreh((0, .3, 1), 1.0*q*min(1, x*1.6)); V = U@R.T+c+A([-1.5*x*x-.35*x, -.55*q-1.5*x+.5*x*x, .30*x])
+        V = dk.V(HH[min(f, fw)]); x = max(0, f-fw)/24; q = ez(f, fw, fw+9); c = V.reshape(-1, 3).mean(0)
+        if x > 0: ph = f*.42; U = V-c; U[..., 1] = U[..., 1]*(1-.45*q)+q*(.07*np.sin(U[..., 0]*6+ph)+.06*np.sin(U[..., 2]*7-ph*1.1)+.10*(U[..., 0]**2+U[..., 2]**2)/.3*math.cos(ph*.5)); R = achsdreh((.5, .1, 1), -.42*q*math.sin(min(x, 1.6)*1.5)); V = U@R.T+c+A([-(.18*x+.42*x*x), -(1.05*(1-math.exp(-3.6*x))-.42*x), -.10*x])
         setz(dk.o, V)
     dk.bauen(dk.V(HH[1])); takt(bew); wa = box((6, .05, 6), (-2.2, 0, 1), mat('wand', '#26498c', .8, relief=.1, korn=20), 0); wa.rotation_euler = (0, 0, PI/2); liegend([o for o in bpy.context.scene.objects if o.type != 'CAMERA']); from common import area; q = area((.2, -1.9, 1.3), (.55, 0, .1), .8, 30, (1, .9, .8), 'beinlicht'); q.visible_camera = False
-    kamera([(1, (-.42, -1.02, .92), (.50, .0, .06)), (a, (-.40, -.98, .88), (.50, .0, .08)), (a+7, (-.52, -1.08, .84), (.44, .0, .20)), (t.N, (-.47, -1.02, .74), (.45, .0, .13))], 40, hand=.8)
+    kamera([(1, (-.42, -1.02, .92), (.50, .0, .06)), (a, (-.40, -.98, .88), (.50, .0, .08)), (a+9, (-.74, -1.50, 1.02), (.40, .0, .36)), (t.N, (-.66, -1.36, .92), (.42, .0, .28))], 40, hand=.8)
 def Wirbel_(k): w = Wirbel(k); w.bauen(0, 0); return w
 def traum(s=1., r=1.75):
     """dream bubble: ring of cloud puffs around a disc of sky (centre at 0, looks to -Y); returns group and small clouds"""
@@ -302,11 +302,13 @@ def s11(t):
     y0 = -1.55; T_ = auf-fa+3
     def ho(f):
         if f <= auf: u = max(0, f-(fa-3))/T_; return y0+(.012*f if 0 else .0)+(0-y0)*min(1, u**1.7)-.02*math.sin(f*.5)*(1-min(1, u))
-        return .055*wipp(f, auf, 7, 9)*1.
+        return .085*wipp(f, auf, 8, 14)          # sinks in, comes up, sinks in once more
     key(h.rig, 'location', [(f, (.05*math.sin(f*.2)*(f < auf-4), ho(f), 0)) for f in range(1, t.N+1)], 'linear'); h.rig.rotation_mode = 'XYZ'; key(h.rig, 'rotation_euler', [(f, (0, math.radians(9*(1-ez(f, fa, auf-1))*math.cos(f*.10)), 0)) for f in range(1, t.N+1)], 'linear'); d = Decke(oben=1.31); fr = list(range(auf, min(t.N, auf+34)+1, 2)); PP = koerperpunkte(h, [auf]+[t.N-2]); Hf_ = d.H(PP[1]); ki = kissen(1.70); r1 = rausch(4, 6, 3, 8); d.bauen(d.V(Hf_)); ld = auf+13; kl = ma-1
     for m_ in halb: pass
     def bew(f):
-        dr = ho(f) if f >= auf else 0; w = 1-ez(f, ld-15, ld-5); ph = f*.55; V = d.V(Hf_+dr*np.exp(-((d.XX/.4)**2+((d.ZZ-.9)/.8)**2))); yb = min(y0*(1-min(1, max(0, f-fa)/(ld-fa))), -.50*(1-ez(f, ld-6, ld+1))); V[..., 1] += yb*1.0+w*(.12*np.sin(d.XX*6+ph)+.10*np.sin(d.ZZ*5-ph*1.2)); V[..., 0] += -1.25*w; V[..., 2] += -.30*w; setz(d.o, V)
-        u = min(1, max(0, f-(kl-13))/13); ki.location = (.0+.25*0+.30*(1-u)*0+.0, LIEGE-.02, 1.72); ki2.location = (.47-.04*u, (LIEGE-.10)*(u**2)+(-1.9)*(1-u**2)+.05*wipp(f, kl, 4, 6), 1.60+.15*(1-u)); ki2.rotation_euler = (2.0*(1-u), 1.6*(1-u)+.35, -.12); ki2.scale = (0, 0, 0)
-        for g, s in zip(halb, (-1, 1)): g.rotation_euler = (0, 0, s*(.07*wipp(f, auf, 7, 9)+.05*puls(f, be+10, 2, 4)))
-    ki2 = kissen(1.7, .4, '#ffd9a0'); takt(bew); kamera([(1, (0, -3.75, 1.42), (0, 0, 1.36)), (fa+4, (0, -3.60, 1.38), (0, 0, 1.34)), (auf-2, (0, -2.45, 1.24), (0, 0, 1.24)), (auf+4, (0, -2.05, 1.32), (0, 0, 1.34)), (be+4, (.07, -1.95, 1.36), (.06, 0, 1.37)), (t.N, (.05, -1.52, 1.47), (.02, 0, 1.50))], 50, hand=.5)
+        dr = ho(f) if f >= auf else 0; u_ = min(1., max(0., (f-auf+1)/(ld-auf+1))); w = 1-u_; ph = f*.45; V = d.V(Hf_+dr*np.exp(-((d.XX/.4)**2+((d.ZZ-.9)/.8)**2))); la = np.clip(u_*u_*1.0-.10*w*np.exp(-((d.XX/.35)**2)), 0, 1)          # the blanket that was thrown up falls onto him from above
+        V[..., 1] += -1.30*(1-la)+min(1, w*3)*(.05*np.sin(d.XX*6+ph)+.045*np.sin(d.ZZ*5-ph*1.2))*min(1, u_*4)-.045*wipp(f, ld, 5, 12)*np.exp(-((d.ZZ-.7)/.6)**2); V[..., 2] += -1.05*w**1.3; setz(d.o, V)
+        u = min(1, max(0, f-(kl-13))/13); sp_ = wipp(f, auf, 8, 14); ki.location = (0, LIEGE-.02+.7*dr, 1.72); ki.scale = (1+.075*sp_, 1-.30*max(0, sp_), 1+.09*sp_); ki2.location = (.47-.04*u, (LIEGE-.10)*(u**2)+(-1.9)*(1-u**2)+.05*wipp(f, kl, 4, 6), 1.60+.15*(1-u)); ki2.rotation_euler = (2.0*(1-u), 1.6*(1-u)+.35, -.12); ki2.scale = (0, 0, 0)
+        for g, s in zip(halb, (-1, 1)): g.rotation_euler = (0, 0, -s*.13*wipp(f, auf, 8, 14)+s*.05*puls(f, be+10, 2, 4))          # the mattress gives way in the middle
+    ki2 = kissen(1.7, .4, '#ffd9a0'); takt(bew); kam_ = kamera([(1, (0, -3.75, 1.42), (0, 0, 1.36)), (fa+4, (0, -3.60, 1.38), (0, 0, 1.34)), (auf-2, (0, -2.45, 1.24), (0, 0, 1.24)), (auf+4, (0, -2.05, 1.32), (0, 0, 1.34)), (be+4, (.07, -1.95, 1.36), (.06, 0, 1.37)), (t.N, (.05, -1.52, 1.47), (.02, 0, 1.50))], 50, hand=.5)
+    takt(lambda f: setattr(kam_, 'delta_location', (.012*wipp(f, auf, 3, 4.6), .05*wipp(f, auf, 4, 7), .022*wipp(f, auf, 3.5, 5))))

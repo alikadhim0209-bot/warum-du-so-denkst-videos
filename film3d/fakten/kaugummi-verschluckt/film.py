@@ -332,6 +332,15 @@ def klo():
 def netz_ring(ri, ra, sx, dz, m):
     n = 60; ph = np.linspace(0, pi, n); pr = [(ri, -dz/2), (ri+.03, dz/2), (ri+.08, dz/2+.04), (ra-.08, dz/2+.04), (ra-.02, dz/2), (ra, -dz/2)]; V = [(r*sx*cos(a), r*sin(a), z) for a in ph for r, z in pr]; k = len(pr); F = [(i*k+j, i*k+(j+1) % k, (i+1)*k+(j+1) % k, (i+1)*k+j) for i in range(n-1) for j in range(k)]; o = _mesh_('sitz', V, F+[tuple(range(k))[::-1], tuple((n-1)*k+j for j in range(k))], m); o.modifiers.new('e', 'EDGE_SPLIT').split_angle = .7; return o
 _mesh_ = kern._mesh
+def spuelwasser(stand, steig, fall, front):
+    """flush, every surface level: stand(f) = level in the bowl, steig(f) = in the rising limb of the bend, fall(f) = top of the water behind the apex, front(f) = its lower end"""
+    m = fluessig('klowasser', '#9fdcff', '#d8f4ff', .62, 1.2, .02); ob = [None]; h = .05; ax = [np.arange(a, b, h, dtype='f4') for a, b in ((-1.9, 3.15), (-.02, 1.6), (-5., -.6))]; G = np.meshgrid(*ax, indexing='ij'); X, Y, Z = G; _, hohl, u, ro = _klo(G); hohl = hohl.astype('f4'); from skimage.measure import marching_cubes
+    ut, ua = [float(nah((np.float32([[[x]]]), np.float32([[[0]]]), np.float32([[[z]]])), KLO_T.astype('f4'), np.full(len(KLO_T), .40))[1].ravel()[0]) for x, z in ((.80, -2.80), (2.04, -1.36))]; im = (ro < .06) & (u > ut); ab = im & (u > ua)
+    def neu(f):
+        w = .035*np.sin(X*4+f*.55)*np.cos(Y*3-f*.3)+.02*np.sin(X*9-f*.8); d = Z-np.where(ab, fall(f), np.where(im, steig(f), stand(f)))-w*np.where(im, .5, 1); d = np.where(ab, np.maximum(d, front(f)-Z+w), d); d = np.maximum(np.maximum(np.maximum(d, hohl+.012), .02-Y), -4.34-Z); v, q, _, _ = marching_cubes(np.pad(d, 1, constant_values=1.), 0., spacing=(h,)*3); v = v+np.array([-1.9, -.02, -5.])-h
+        if ob[0] is None: ob[0] = netz('klowasser', v, q[:, ::-1], m)
+        else: ob[0].data.clear_geometry(); setzen(ob[0].data, v, q[:, ::-1])
+    live(neu); return ob[0]
 def klowasser(stand, voll):
     """stand(f) = level in the bowl, voll(f) = 0..1 how far the pipe behind the bend is filled"""
     m = fluessig('klowasser', '#9fdcff', '#d8f4ff', .62, 1.2, .02); ob = [None]; h = .05; ax = [np.arange(a, b, h, dtype='f4') for a, b in ((-1.9, 3.15), (-.02, 1.6), (-5., -.6))]; G = np.meshgrid(*ax, indexing='ij'); _, hohl, u, ro = _klo(G); hohl = hohl.astype('f4'); from skimage.measure import marching_cubes
@@ -535,8 +544,9 @@ def s10(t):         # whole gut from the front, colon opened
     for q, a, p in ((du, .012, 2),): live(lambda f: setattr(q, 'scale', (1+a*sin(f*.35+p), 1, 1+.4*a*sin(f*.35+p+2))))
     kamera([(1, (-1.5, -7.6, -2.6), (-.55, 0, -2.75)), (t.N, (.35, -9.6, -2.1), (0, 0, -2.75))], 60)
 def s11(t):         # and gone
-    studio(s=3.4, mitte=(.6, 0, -1), key=.75, fuell=.75); klo(); dr = t.wort('draußen'); klowasser(lambda f: -1.75+.28*ein(f, 4, 20)-.62*ein(f, dr-6, dr+10), lambda f: .30+.75*ein(f, 14, 27)); v = gummi(.26, GB, blass(), h=.07)
-    W = [(1, (-.35, .16, -1.62)), (10, (.12, .42, -1.5)), (18, (-.30, .55, -1.42)), (dr-9, (-.42, .2, -1.55)), (dr-3, (.05, .12, -2.15)), (dr+1, (.80, .10, -2.72)), (dr+4, (1.50, .10, -2.2)), (dr+7, (2.04, .10, -1.40)), (dr+10, (2.58, .10, -2.0)), (dr+17, (2.62, .10, -3.55)), (t.N+4, (2.62, .1, -4.2))]; from scipy.interpolate import PchipInterpolator; pw = PchipInterpolator([a for a, _ in W], np.array([b for _, b in W])); live(lambda f: (setattr(v, 'location', tuple(map(float, pw(f)))), setattr(v, 'rotation_euler', (f*.15, f*.22, 0))))
+    studio(s=3.4, mitte=(.6, 0, -1), key=.75, fuell=.75); klo(); dr = t.wort('draußen'); ab_ = dr+8; st_ = lambda f: -1.78+.31*ein(f, 4, 18)-.53*ein(f, dr-6, dr+9); fa_ = lambda f: -.80-.085*max(0, f-ab_)**2 if f > ab_ else st_(f)+(-.80-st_(f))*ein(f, 7, 17)
+    spuelwasser(st_, lambda f: max(-2.0+.05*math.sin((f-ab_)*.9)*math.exp(-(f-ab_)/5), fa_(f)) if f > ab_ else fa_(f), fa_, lambda f: -1.35-.085*max(0, f-7)**2); v = gummi(.26, GB, blass(), h=.07)
+    W = [(1, (-.35, .16, -1.62)), (10, (.12, .42, -1.5)), (18, (-.30, .55, -1.42)), (dr-9, (-.42, .2, -1.55)), (dr-3, (.05, .12, -2.15)), (dr+1, (.80, .10, -2.72)), (dr+4, (1.50, .10, -2.2)), (dr+7, (2.04, .10, -1.40)), (dr+9, (2.50, .10, -1.85)), (dr+12, (2.62, .10, -3.15)), (dr+15, (2.62, .10, -4.9)), (t.N+4, (2.62, .1, -6.5))]; from scipy.interpolate import PchipInterpolator; pw = PchipInterpolator([a for a, _ in W], np.array([b for _, b in W])); live(lambda f: (setattr(v, 'location', tuple(map(float, pw(f)))), setattr(v, 'rotation_euler', (f*.15, f*.22, 0))))
     ws = fluessig('strahl', '#d6f1ff', '#ffffff', .45, 1.4, .02); R = random.Random(2)
     for i in range(24):
         a = .34+(pi-.80)*i/23+R.uniform(-.03, .03); r0 = 1.42; P = [(r*1.22*cos(a+.22*k), r*sin(a+.22*k), z) for k, (r, z) in enumerate([(1.56, -.13), (1.40, -.33), (1.14, -.80), (.86, -1.22), (.52, -1.70)])]; o = schlauch(P, .036*R.uniform(.6, 1.7), ws, [.8, 1.5, 1.0, 1.5, 1.9]); key(o, 'data.bevel_factor_end', [(1, .0), (R.randint(2, 4), 0.), (R.randint(9, 13), 1.)], 'rein'); key(o, 'data.bevel_factor_start', [(1, 0.), (dr-4, 0.), (dr+8, 1.)]); wackeln(o, 'location', .02, 6, i)

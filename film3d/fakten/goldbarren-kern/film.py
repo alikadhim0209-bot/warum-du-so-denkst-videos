@@ -211,12 +211,12 @@ def s3(t):          # balance: true bar left, false bar right
         pan = dreh([(0, -.12), (2.6, -.12), (2.95, .10), (3.05, .42), (3.12, .46), (3.12, .54), (3.0, .54), (2.88, .16), (2.55, 0), (0, 0)], me, 128); ob = [pan, zyl(.1, .5, (0, 0, Z0), G('stahl'), 'y')]
         for a in (90, 210, 330): p = Vector((3.05*math.cos(math.radians(a)), 3.05*math.sin(math.radians(a)), .5)); ob.append(schlauch([(0, 0, Z0), p], .045, G('stahl')))
         S.append(gruppe(ob))
-    def barr(f): r = leg(teil(f, ((0, 0, 0), (1, 0, 0)))); r.rotation_euler = (0, 0, -math.pi/2); return r    # cut face towards the camera
+    def barr(f): r = leg(teil(f, ((-.4, 0, 0), (1, 0, 0)))); r.rotation_euler = (0, 0, -math.pi/2); return r    # cut face towards the camera
     li, re = barr(False), barr(True)
     def lauf(f):
         w0 = w+1; an = 7.5 if f < w0 else .75+6.75*math.exp(-(f-w0)/5.2)*math.cos((f-w0)*.42); a = math.radians(-an); BA.rotation_euler = (0, a, 0); pos = []
         for sd, g in zip((-1, 1), S): x, z = sd*A*math.cos(a), -sd*A*math.sin(a); g.location = (x, .3, z); pos.append((x, z)); g.rotation_euler = (0, math.radians(2.2)*math.sin(f*.5+sd)*math.exp(-max(0, f-w0)/9), 0)
-        li.location = (pos[0][0], 2.2, pos[0][1]+H/2+.0); d = max(0, w0-f); re.location = (pos[1][0], 2.2, pos[1][1]+H/2+.055*d*d+.02*d)
+        li.location = (pos[0][0], -1.9, pos[0][1]+H/2); d = min(1, (f-1)/(w0-1)); re.location = (pos[1][0], -1.9, pos[1][1]+H/2+.85*(1-d*d))      # bars stand in the middle of the pans, the rear thread runs behind them; the right one drops from between the threads
     jedes(lauf)
     kamera([(1, (1.5, -45, 9.5), (0, 0, 2.0)), (w+3, (1.0, -43, 8.5), (0, 0, 2.1)), (t.N, (0, -39, 7.5), (0, 0, 2.7))], 60)
 def s4(t):          # three cubes of the same size drop on rubber

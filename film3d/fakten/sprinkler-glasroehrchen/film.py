@@ -246,9 +246,9 @@ def s3(t):          # half sprinkler: the hook knocks on the glass, the glass ho
     S = gruppe(D['stopfenteile']); key(S, 'location', [(1, (0, 0, 0)), (z, (0, 0, 0))]+[(z+2*i, (.012*(-1)**i, 0, -.018*(i % 2))) for i in range(1, 8)])
     for x in (-.3, .3): p = pfeil((x, -.12, 2.3), (x, -.12, .5), .075, kopf=2.6); key(p, 'scale', [(1, (0, 0, 0)), (z-2, (0, 0, 0)), (z+4, (1, 1, 1)), (z+8, (1, 1, .85)), (z+12, (1, 1, 1.03))])
     kamera([(1, (3.6, -12.4, .4), (0, 0, -1.35)), (t.N, (-1.6, -11.0, -.5), (0, 0, -1.15))], 60)
-def s4(t):          # macro: red liquid, the bubble climbs to the top
+def s4(t):          # macro: red liquid, the camera climbs to the bubble at the top
     studio(s=2.2, mitte=(0, 0, -1.4)); fl, l = t.wort('Flüssigkeit'), t.wort('Luftblase'); D = sprinkler(); b = D['amp']['blase']; x, y, z0 = b.location
-    key(b, 'location', [(1, (.02, y, -2.18)), (fl, (-.03, y, -2.02)), (fl+10, (.035, y, -1.72)), (l-4, (-.02, y, -1.12)), (l+3, (0, y, z0+.02)), (l+8, (0, y, z0-.02)), (t.N, (0, y, z0))]); key(b, 'scale', [(1, (1, .95, 1.1)), (fl+10, (1.1, .95, .95)), (l, (.86, .95, 1.3)), (l+4, (1.2, .95, .9)), (l+8, (.94, .95, 1.14)), (l+12, (1.04, .95, 1.06)), (t.N, (1, .95, 1.1))])
+    key(b, 'location', [(f, (.010*math.sin(f*.23), y, z0-.008+.008*math.sin(f*.31))) for f in range(1, t.N+1, 4)]); key(b, 'scale', [(1, (1, .95, 1.1)), (l-2, (1, .95, 1.1)), (l+3, (1.08, .95, 1.0)), (l+8, (.97, .95, 1.13)), (t.N, (1, .95, 1.1))])          # air is always at the top of the tube
     rg = np.random.RandomState(2); n = 26; X = np.stack([rg.uniform(-.16, .16, n), np.full(n, -.215), rg.uniform(0, 1.5, n)], 1); s = rg.uniform(.006, .014, n); v = rg.uniform(.006, .014, n)
     def fn(f): P = X.copy(); P[:, 2] = -2.3+(X[:, 2]+v*f*(1+.0*f)) % 1.5; P[:, 0] += .015*np.sin(f*.15+X[:, 2]*9); P[:, 1] = -np.sqrt(np.clip(.226**2-P[:, 0]**2, 0, 1)); return P, None, s
     schwarm(kugel(1, sub=2), n, fn, mat('perle', '#ff8a80', .2, leucht=.9))
