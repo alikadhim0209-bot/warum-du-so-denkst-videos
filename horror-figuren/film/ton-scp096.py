@@ -1,5 +1,5 @@
-"""Ton fuer "SCP-096, der Scheue": Stimmen und nur echte ElevenLabs-Aufnahmen aus klaenge/ im privaten Repo (Schnitt, Filter, Tonhoehe, Hall; nichts erzeugt, keine Musikdateien).
-Kern: der Schrei kommt aus dem Handy und genau zwoelf Sekunden spaeter durch das Tal ans Fenster; er hoert am Handy bei 78.6 auf, am Fenster bei 90.6.
+"""Ton fuer "SCP-096, der Scheue": Stimmen und nur echte ElevenLabs-Aufnahmen aus klaenge/ im privaten Repo (Schnitt, Filter, Tonhoehe, Hall; keine Musikdateien; neu erzeugt nur das Weinen weinen_mann_2, ElevenLabs).
+Kern: der Schrei kommt aus dem Handy und genau zwoelf Sekunden spaeter durch das Tal ans Fenster; ab 48.46 wird daraus Weinen; er hoert am Handy bei 78.6 auf, am Fenster bei 90.6. Beim Sitzen (1:56 bis 2:04,7) weint es noch einmal und bricht ab.
 KL=<klaenge> NEU=<neue klaenge> python3 film/ton-scp096.py <build> -> roh.wav, schreck.wav, fx.wav, ereignisse.json"""
 import json, os, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -8,7 +8,7 @@ from scipy.ndimage import maximum_filter1d, uniform_filter1d
 from schritte import lade, filt, treffer, anschlag, Schritte, SR
 import atem as AT
 from schreckton import schlag, stille as leer
-B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); NEU = os.environ.get('NEU', KL); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); D = P['dauer']; SC = ZT['s'] + [D]; N = int(D*SR)
+B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); NEU = os.environ.get('NEU', KL); WPD, WMIN, WMAX = 13, .034, .062; P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); D = P['dauer']; SC = ZT['s'] + [D]; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
 schn = lambda t: min(SC, key=lambda q: abs(q - t)); _k = {}
 def k(n):
@@ -64,14 +64,28 @@ for i, t in enumerate(ZT['lampen']):
 # ---- Der Schrei: am Handy (Lautsprecher) und zwoelf Sekunden spaeter durchs Tal
 s0 = k('schrei_tal_1'); s0 = s0[max(0, int((anschlag(s0) - .02)*SR)):]; tel = rms(np.tanh(2.5*filt(rms(s0)*.4, 480, 3300))); tal = rms(hall(filt(s0, 180, 2300), 2.6, 1500, .55)); tal = tal[:len(s0)]
 p0, p1 = a('schrei'), 78.6
-teppich(wes, tel, p0, p1, [(p0, 1.7), (31.3, 1.4), (36.3, 1.2), (36.9, .72), (F0 - .3, .72), (F0 + .3, .30), (41.2, .10), (T2, .10), (T2 + 1, .35), (F1, .4), (F1 + .1, 1.0), (57, .65), (72, .75), (p1, 1.0)], .040, 0, .15, .01, .02)
+teppich(wes, tel, p0, p1, [(p0, 1.7), (31.3, 1.4), (36.3, 1.2), (36.9, .72), (F0 - .3, .72), (F0 + .3, .30), (41.2, .10), (T2, .10), (T2 + 1, .35), (F1, .4), (F1 + .1, .10), (p1, .10)], .040, 0, .15, .01, .02)
 def offen(t): return (F0 <= t < F1) or (G0 <= t < G1)
+WE0 = 48.46   # ab hier ist es kein Schreien mehr, sondern Weinen: am Fenster kurz vor "Das ist vier Kilometer weg"
 q0, q1 = p0 + 12, p1 + 12; ts = np.arange(int((q1 - q0)*SR))/SR + q0; of_ = np.array([1. if offen(t) else 0. for t in np.arange(q0, q1, .01)]); of_ = np.interp(ts, np.arange(q0, q1, .01), uniform_filter1d(of_, 14))
-rein = lauf(tal, 0, len(ts)); dum = rms(filt(rein, 90, 520)); hk = np.interp(ts, [q0, q0 + 2.2, 50, 54, 80, 84, q1], [1.0, 1.1, .85, .8, 1.0, 1.0, 1.2]); leg(wes, q0, rand((rein*of_ + .30*dum*(1 - of_))*hk, .005, .05), .046, -.35)
+rein = lauf(tal, 0, len(ts)); dum = rms(filt(rein, 90, 520)); hk = np.interp(ts, [q0, q0 + 2.2, WE0 - .5, WE0 + .1, 80, G0 + .1, 84, 86, q1], [1.0, 1.1, .85, .10, .10, .25, .9, .9, .9]); leg(wes, q0, rand((rein*of_ + .30*dum*(1 - of_))*hk, .005, .05), .046, -.35)
 # ---- Das Wesen am Haus
 sc = np.take(s0, np.arange(int((ZT['WEG'] + .25 - T3)*SR)) + int(6*SR), mode='wrap'); leg(wes, T3 + .9, rand(rms(filt(sc, 110, 8000))[:int((ZT['WEG'] + .15 - T3 - .9)*SR)], .05, .10), .085)
 sh = k('schrei_haende_1'); lz = rms(filt(k('atem_schacht_2'), 70, 2600)); lz = np.interp(np.arange(0, len(lz) - 1, .72), np.arange(len(lz)), lz); s6 = schn(a('sitzt', -.12)); teppich(wes, lz, s6, T4 - 1.55, [(s6, .5), (s6 + 1, 1), (a('F12'), 1.1), (ZT['HEB'], 1.2), (ZT['HEB'] + .4, .05), (T4 - 1.6, .05)], .015, .3, -.3)
-wn = filt(k('frau_schluchzt'), 150, 4200); wn = np.interp(np.arange(0, len(wn) - 1, .74), np.arange(len(wn)), wn); wn = norm(rand(wn[int(max(0, anschlag(wn) - .02)*SR):][:int(.85*SR)], .02, .25)); leg(wes, ZT['HAND'] + .05, wn, .075, -.2)
+# ---- Das Weinen (weinen_mann_2): Schluchzer ohne die Luecken aneinander, etwas tiefer und langsamer, Lautstaerke angeglichen, damit es auch in kurzen Sprechpausen da ist
+wm = filt(lade(f'{NEU}/weinen_mann_2.ogg' if os.path.exists(f'{NEU}/weinen_mann_2.ogg') else f'{KL}/weinen_mann_2.ogg'), 170, 7000); wm = np.interp(np.arange(0, len(wm) - 1, .93), np.arange(len(wm)), wm); hp = lambda x: filt(x, 300)
+wst = lambda t0, t1: rand(wm[int(t0/.93*SR):int(t1/.93*SR)], .04, .25)
+WT = dict(A=(.30, 4.45), B=(4.80, 7.45), C=(8.55, 11.0), D=(12.85, 16.3), E=(16.3, 19.9), d=(13.42, 16.3), a=(.86, 4.45))   # kleine Buchstaben: ohne das Einatmen davor
+def kette(folge, n, luft=-.12):   # Schluchzer in dieser Reihenfolge, leicht ueberlappt
+    y = np.zeros(n + 6*SR); i = q = 0
+    while i < n: x = wst(*WT[folge[q % len(folge)]]); y[i:i + len(x)] += x[:len(y) - i]; i += len(x) + int(luft*SR); q += 1
+    e_ = np.sqrt(np.clip(uniform_filter1d(hp(y)**2, int(.35*SR)), 0, None)); return (y*(np.maximum(e_, .12*e_.max())**-.65))[:n]
+wei = np.zeros((N, 2)); wfl = np.zeros(N)   # wfl: wo geweint wird, 1 = voll
+def weint(t0, t1, folge, art, aus, pan, luft=-.12):
+    n = int((t1 - t0)*SR); x = kette(folge, n, luft); x = np.tanh(2.2*filt(rms(x)*.4, 420, 3300)) if art == 'handy' else hall(filt(x, 200, 3600), 2.0, 2200, .35)[:n] if art == 'tal' else hall(filt(x, 180, 5500), 1.1, 3000, .25)[:n]
+    h_ = hp(x); l_ = np.sqrt((h_**2).mean()); leg(wei, t0, rand(x/l_, .06, aus), 1., pan); wfl[int(t0*SR):int(t0*SR) + n] = 1
+weint(WE0, F1 - .02, 'daE', 'tal', .05, -.25); weint(F1, p1, 'EBDACE', 'handy', .02, .15); weint(G0, q1, 'EDABC', 'tal', .02, -.3); weint(schn(a('sitzt', -.12)), ZT['HEB'], 'ACBD', 'raum', .015, -.25, .05)
+leg(wes, ZT['HAND'] + .05, norm(rand(wm[int(1.0/.93*SR):][:int(.85*SR)], .02, .25)), .075, -.2)
 nd = ab_('schritt_absatz_2', .10, aus=.05); tn = SC[SC.index(schn(T3 + 4.15))]; leg(fx, tn, norm(rand(filt(k('nadel_gitter')[:int(1.0*SR)], 500, 7000), .01, .4)), .05, .2)
 # ---- Atem: nur wo man ihn sieht
 ein, aus = AT.zerlege(lade(f'{KL}/keuchen_frau.ogg')); r = np.random.default_rng(4)
@@ -88,7 +102,7 @@ bis(ge[0], 18, T1 - .95, .012); bis(ge[1], 33, T2 - 1.4, .006); bis(ge[0], 66, 7
 bis(ge[1], 84, 95.9, .010); bis(ge[0], 98, T3 - .75, .018); bis(ge[1], 119, ST, .018)
 # Herzklopfen wie im eigenen Kopf: Aufnahmen mit hoerbarem Schlag auch auf dem Handy (nicht unter 2500 Hz abschneiden), ganz vorn; je Angststelle eine Fahrt
 her = np.zeros((N, 2)); RAS, SCHL = 'herzrasen_handy', 'herzschlag_handy'
-for n_, t0, t1, g, kurve in ((SCHL, 20.5, T1 - .95, .30, (.6, 1)), (RAS, 32, 36.55, .46, (.8, 1)), (RAS, 36.55, T2 - 1.4, 1.0, (.92, 1)), (RAS, 43.4, 54.3, .34, (1, .7)), (SCHL, 77.0, 83.9, .34, (.7, 1)), (RAS, 83.95, 86.05, .95, (1, .9)), (RAS, 86.05, 95.9, .46, (.85, 1)), (RAS, 95.9, T3 - .75, .56, (.85, 1)), (SCHL, 114.4, ST, .42, (.6, 1))):
+for n_, t0, t1, g, kurve in ((SCHL, 20.5, T1 - .95, .30, (.6, 1)), (RAS, 32, 36.55, .46, (.8, 1)), (RAS, 36.55, T2 - 1.4, 1.0, (.92, 1)), (RAS, 43.4, 54.3, .34, (1, .7)), (SCHL, 77.0, 83.9, .34, (.7, 1)), (RAS, 83.95, 86.05, .95, (1, .9)), (RAS, 86.05, 95.9, .46, (.85, 1)), (RAS, 95.9, T3 - .75, .56, (.85, 1)), (SCHL, 114.4, ST, .60, (.75, 1))):
     m_ = int((t1 - t0)*SR); x = np.resize(k(n_), m_); leg(her, t0, rand(x*np.linspace(*kurve, m_), .25, .05), g)
 for z, g in ((mus, .45), (amb, .75), (at, .7)): z *= np.interp(np.arange(N)/SR, [36.2, 36.7, T2 - 1.4, T2 - 1.2], [1, g, g, 1])[:, None]   # hier traegt das Herz die Spannung
 for t, d in ((T1, .90), (T2, 1.35), (T3, .75), (T4, 2.0)): leer(mus, t, d, .04); leer(her, t, d, .04); leer(at, t, min(d, .7), .5)
@@ -115,7 +129,17 @@ for n_, gn, pan in (('ronja', 1.05, 0), ('flo', 1.05, .10)):
     sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); sp *= np.clip(.062/np.maximum(h, 1e-6), None, 1)[:, None]**.75*1.4; duck = 1 - .5*np.clip(h/.05, 0, 1)
 b = uniform_filter1d(np.clip(maximum_filter1d(h, int(.4*SR))/.03, 0, 1), int(.25*SR)); md = 1 - .84*b; wd = 1 - .80*b; hd = 1 - .72*b; sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
-HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None] + her*hd[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
+# das Weinen richtet sich nach Stimme und Rest: in den Pausen klar davor, unter den Worten 9 dB leiser als die Stimme (beides ab 300 Hz)
+HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None] + her*hd[:, None]
+env = lambda x, d: np.sqrt(np.clip(uniform_filter1d(hp(x.mean(1))**2, int(d*SR)), 0, None)); vo = np.interp(np.arange(N), np.arange(0, N, 480), maximum_filter1d(env(sp*.92, .5)[::480], 60)); re_ = env(HG - fx*(.45 + .55*duck[:, None]) - her*hd[:, None]*(np.arange(N)/SR > 114)[:, None], .8)
+kern = np.interp(np.arange(N)/SR, [WE0 - .1, WE0, F1 - .05, F1 + .3], [0, 1, 1, 0]); wp = np.clip(re_*10**((WPD + 4*kern)/20), WMIN + .046*kern, WMAX + .040*kern); wu = np.minimum(vo*10**((-12 + 1.5*kern)/20), wp); worte = np.zeros(N)
+for z in Z.values():
+    for x in z.get('w', []): worte[int((x['a'] - .03)*SR):int((x['b'] + .03)*SR)] = 1
+spr = uniform_filter1d(worte, int(.07*SR)); wg = wp**(1 - spr)*np.maximum(wu, 1e-4)**spr
+WK = [(0, 1), (83.8, 1), (84.2, .7), (86, .7), (86.4, 1.2), (90.5, 1.2), (91, 1), (N/SR, 1)]; wg *= np.interp(np.arange(N)/SR, *zip(*WK)); wei *= wg[:, None]
+sz = np.interp(np.arange(N)/SR, [115, 116], [0, 1]); hz_ = env(her*hd[:, None], .05); hz_ = maximum_filter1d(hz_, int(.05*SR)); wei *= (1 - sz*(1 - .45*(1 - .6*uniform_filter1d(np.clip(hz_/.02, 0, 1), int(.03*SR)))))[:, None]   # beim Sitzen traegt das Herz: das Weinen bleibt darunter und macht jedem Schlag Platz
+HG = HG + wei; sf.write(B + '/weinen.wav', wei, SR, subtype='FLOAT'); sf.write(B + '/stimme.wav', sp*.92, SR, subtype='FLOAT')
+m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 ber = lambda z, t0, t1: ' '.join(f'{20*np.log10(np.sqrt((z[int(t*SR):int((t + .1)*SR)]**2).mean()) + 1e-9):.0f}' for t in np.arange(t0, t1, .1))
 for n_, z in (('fx', fx), ('wes', wes), ('mus', mus), ('amb', amb), ('sch', sch)): print(n_, 'Lauf', ber(z, 83.8, 86), '| Blut', ber(z, 110.6, 111.6))
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/herz.wav', her*hd[:, None], SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))

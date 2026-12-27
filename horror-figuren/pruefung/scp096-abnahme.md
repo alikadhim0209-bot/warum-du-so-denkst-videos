@@ -14,6 +14,11 @@ Geprüft am ganzen Film (2:11,2). Hand- und Bewegungsszenen als dichte Bildfolge
 - 1:56 bis 2:00, Sitzen: Kamera tief von schräg vorn, Beine und Hände vorn, Kopf auf den Knien, Blut und Blindenstock im Bild (`scp096-sitzen.jpg`).
 - Griff-, Hand- und Laufprüfung danach wiederholt: Griff- und Laufprüfung am ganzen Film, Handprüfung an den geänderten Stellen. Ton unverändert.
 
+**Dritte Runde (Rückmeldung des Nutzers: „ich höre kein Weinen“), nur Ton, Bildspur bitgleich:**
+- Vorher lag dort nur der ferne Schrei. Neu: ein weinender Mann (`weinen_mann_2`, ElevenLabs-Geräusch, Flow arH3X9NBCtyStxqQAaK0). Zu hören 0:48,5 bis 1:18,6 (ab 0:54,4 aus dem Handy, bricht mit „Jetzt hat es aufgehört“ ab), 1:20,4 bis 1:30,6 am offenen Fenster und 1:56,2 bis 2:04,7 beim Sitzen.
+- Gemessen ab 300 Hz: um „Da weint ein Mensch“ in den Pausen 12 bis 13 dB über dem Rest, unter den Worten 8 bis 10 dB leiser als die Stimme. Beim Sitzen bleibt es unter dem Herzschlag (Herzprüfung dort 11 von 11), beim Rennen 1:24 bis 1:26 unter den Schritten.
+- Schreckton bestanden (+7,8/+6,7/+7,3/+11,0), Mitschrift wortgleich.
+
 | Nr. | Ergebnis | Anmerkung |
 |---|---|---|
 | 1 | offen (klein) | 0:22,3 bis 0:22,5 tippt der Daumen rechnerisch 4 bis 6 mm in den Handyrand, 1:47,5 ein Finger 6 mm. Beim Zugreifen meldet die Handprüfung außerdem Überschneidungen: Fernbedienung 0:00 bis 0:10 (bis 12 mm), Dia im Schlitz 0:17 und 1:39 (19 bis 31 mm), Fenstergriff 0:38 (6 mm), Riegel 1:34 (10 mm), Hände des Wesens im Gesicht 2:06 bis 2:10 (16 mm), Aufnehmen des Handys 1:45 (Gehäuse höchstens 2,9 mm im letzten Bild vor dem Schnitt; die gemeldeten 8,9 mm sind ein Fehlalarm, weil das Handy schräg liegt und die Finger neben der Kante mitgezählt werden). In den Bildern umschließen die Finger das Ding, ein Finger kommt nirgends auf der anderen Seite heraus. |
