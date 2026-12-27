@@ -24,5 +24,10 @@
   "WIEBKE": {"name": "Nina Berg", "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "grosse Schwester (Folge 9)"},
   "BUERGERMEISTER": {"name": "Cornelius", "voice_id": "2baru8J0e15nxuG3bzXy", "rolle": "Buergermeister (Folge 10)"},
   "ROSI": {"name": "Nina Berg", "voice_id": "zLd785CYtzW2Wndqs0Wx", "rolle": "Kiosk (Folge 10)"},
-  "ROHRBACH": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Nachbar (Folge 10)"}
+  "ROHRBACH": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Nachbar (Folge 10)"},
+  "NILS": {"name": "Simon Sunday", "voice_id": "7EKf9tDpNnyY22oEtrvq", "rolle": "grosser Bruder, 19, Tischler (Folge 11)"},
+  "PAKETBOTE": {"name": "Timon", "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Paketbote (Folge 11)"},
+  "HAENDLER": {"name": "Volker", "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Baumarkt, Tuerenabteilung (Folge 11)"},
+  "PRUEFERIN": {"name": "Irene", "voice_id": "NkMe1eztMQReztnhYfeX", "rolle": "Gesellenpruefung (Folge 11)"},
+  "OLE11": {"name": "Quirky", "voice_id": "D2z0vTYS2LVarc0bUt1u", "rolle": "Ole aus der Fuenften (Folge 11, im Skript OLE)"}
 }
