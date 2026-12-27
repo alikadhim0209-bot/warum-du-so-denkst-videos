@@ -142,3 +142,24 @@ Ziel: Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anscha
 - Hindernisse werden größer, in der Mitte kippt es, im Finale kommt alles zusammen. Kurzer Schluss mit letzter Überraschung.
 
 **Fragen an Ali** sind ohne Nachlesen verständlich: erst Kanal und Video, dann was zu entscheiden ist, dann was ohne Antwort passiert. Keine Fachwörter, zwei bis vier klare Antworten zur Auswahl, die Empfehlung dazu.
+
+## 3D-Welten wie im Film (feste Regel ab Folge 11)
+„Schöner machen“ reicht nie: Vor dem Bauen je Szene festlegen, welche Techniken man sieht, und genau diese einbauen. Fertige Folgen werden dafür nicht neu gebaut.
+1. **Unebener Boden:** Dünen, Schnee, Wellen mit Noise verschieben, nie eine flache Platte.
+2. **Bodenkontakt:** Füße und Räder stehen auf dem Boden, nicht darin (Höhe messen).
+3. **Teilchen:** Sand, Staub, Atem, Schnee, Gischt. Feste Zufallszahl, kein Flackern.
+4. **Echte Stoffe (PBR):** Rauheit und Metall je Material, nichts wie Plastik. Fast immer.
+5. **Feine Rillen (Normal/Bump):** Holz, Sand, Putz, Stoff. Fast immer.
+6. **Stoff im Wind:** Fahnen, Vorhänge, Jacken hängen nie steif.
+7. **Viele Stücke, keins gleich:** Größe, Drehung, Farbe leicht mischen.
+8. **Spiegelung:** Wasser, Pfützen, glatter Boden.
+9. **Nebel und Lichtstrahlen** in Schichten.
+10. **Blitze** mit Ästen und Licht auf der ganzen Szene; kurz, höchstens 3 je Sekunde.
+11. **Bruch** in echte Stücke, mit Schwerkraft.
+12. **Hände greifen genau, Füße bleiben stehen (IK).** Fast immer.
+Draußen dazu 1, 3, 7, bei Wetter 9 und 10. Zuerst ein Testbild je Szene, dann rechnen.
+Prüffrage: Sieht etwas nach Plastik aus? Ist der Boden glatt? Steckt ein Fuß im Boden? Hängt Stoff steif?
+
+## Vorschaubilder, die auffallen (feste Regel ab Folge 11)
+Je Video **eine** Idee, die zur Geschichte passt: 1 Fäden vom Kopf zu Dingen · 2 eine Figur in Farbe, Rest grau · 3 ein Kopf über der Menge · 4 Überwachungskamera · 5 Augen verdeckt · 6 Zeitung mit Frage · 7 anderes Ding statt Kopf · 8 Computer-Bildschirm ohne echte Logos · 9 zu viel auf einmal · 10 Kopf offen, Gedanken kommen heraus. Für diesen Kanal vor allem 2, 7, 9, 10.
+Nur zeigen, was im Video vorkommt. Höchstens 4 Wörter, klein auf dem Handy lesbar. Nicht zweimal nacheinander dieselbe Idee. Kein Standbild ins Video einbauen.
