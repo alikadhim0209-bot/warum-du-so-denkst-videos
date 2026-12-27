@@ -111,7 +111,11 @@ for x in P['zeilen'].values():   # „Ich bin hier oben“ des Wanderers: Herz u
     if x.get('wer') == 'wanderer' and x['w'][0]['t'] == 'Ich' and x['w'][-1]['t'] == 'oben.':
         for y in x['w']: hw = np.minimum(hw, np.interp(q, [y['a'] - .10, y['a'] - .03, y['b'] + .05, y['b'] + .15], [1, .70, .70, 1]))
 hz *= hw[:, None]
+# Hier war das Herz auf dem Handy noch zu leise: zwischen den Saetzen Herz lauter, Musik und Wind zurueck (unter Sprache bleibt alles, wie es war)
+hk = np.zeros(N)
+for x0, x1 in ((24.6, 30.6), (34.0, 35.4), (54.2, 60.6), (69.2, 70.7), (74.0, 76.2)): hk = np.maximum(hk, np.interp(q, [x0 - .4, x0 + .2, x1 - .2, x1 + .4], [0, 1, 1, 0]))
+hk = (hk*(1 - np.clip(uniform_filter1d(maximum_filter1d(h, int(.24*SR)), int(.16*SR))/.03, 0, 1)))[:, None]; hz *= 1 + .50*hk; at *= 1 - .55*hk; mus *= 1 - .55*hk; um *= 1 - .45*hk
 da = da[:, None]; HG = (fx + um*(1 - .55*da))*(.45 + .55*duck[:, None]) + at*duck[:, None]*(1 - .35*da) + mus*md[:, None]*(1 - .5*da) + hz*(1 - .77*np.clip(uniform_filter1d(maximum_filter1d(h, int(.3*SR)), int(.2*SR))/.03, 0, 1))[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); f_ = fx + um + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
+sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); sf.write(B + '/herz.wav', hz, SR, subtype='FLOAT') if os.environ.get('HERZWAV') else None; f_ = fx + um + sch; sf.write(B + '/fx.wav', f_/max(1, np.abs(f_).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); T = [(q, z) for q, z in Z.items() if z.get('w')]; s_ = lambda x, z: x[int(z['a']*SR):int(z['b']*SR)]
 print('Abstand Stimme zu Hintergrund dB:', ' '.join(f"{q}:{db(s_(sp, z)*.92) - db(s_(HG, z)):.0f}" for q, z in T)); print('Pegel Stimme', ' '.join(f"{q}:{db(s_(sp, z)):.0f}" for q, z in T)); print('Musik unter Stimme dB:', ' '.join(f"{q}:{db(s_(sp, z)*.92) - db(s_(mus*md[:, None], z)):.0f}" for q, z in T)); print('Hintergrund je 2 s:', ' '.join(f'{db(HG[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))

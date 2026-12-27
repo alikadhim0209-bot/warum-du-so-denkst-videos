@@ -119,6 +119,6 @@ export function dorf() {
   { const g = w.lade = new THREE.Group(); w.H.marten.add(g); g.position.set(-.52, .15 + .9, -1.35); w.box(.5, .9, .3, 0, -.9, 0, '#6d4a30', { in: g }); w.box(.13, .05, .12, 0, 0, .02, '#22252a', { in: g }); }
   w.grund('#93acd6', '#3a3a42', 1); w.L = { himmel: w.hemi, mond: w.sonne('#a8c0ee', 1.5, [9, 16, -14], [0, 0, -3], 14), fuell: w.spot('#cfe0ff', 0, [1, 2, 4], [0, 1.4, 0], .8, { weich: 1, decay: .7, schatten: false, weit: 40 }), kante: w.spot('#ffc67a', 0, [1, 3, -4], [0, 1.4, 0], .9, { weich: 1, decay: .7, schatten: false, weit: 40 }) }; w.L.mond.shadow.camera.far = 60;
   // auf(t): Fenster gehen nacheinander an, Tueren schwingen auf
-  w.auf = (t, t0, t1) => { for (const f of FE) { const x = t - t0 - f.an, k = x < 0 ? 0 : x < .05 ? .7 : x < .11 ? .25 : 1; f.m.color.setRGB(mix(.10, 1.05, k), mix(.14, 1.0, k), mix(.22, .92, k)); } TU.forEach((q, i) => { const k = q.an > 1e8 ? 0 : w01((t - t1 - TA[i]) / 1.4), l = q.an > 1e8 ? 0 : cl((t - t1 + .55 - TA[i]) / .08); q.T.rotation.y = -1.75 * k; q.la.intensity = 6 * l; q.la.visible = l > 0; }); };
+  w.auf = (t, t0, t1) => { for (const f of FE) { const x = t - t0 - f.an, k = x < 0 ? 0 : x < .05 ? .7 : x < .11 ? .25 : 1; f.m.color.setRGB(mix(.10, 1.05, k), mix(.14, 1.0, k), mix(.22, .92, k)); } TU.forEach((q, i) => { const k = q.an > 1e8 ? 0 : w01((t - t1 - TA[i]) / 1.7), l = q.an > 1e8 ? 0 : cl((t - t1 + .55 - TA[i]) / .08); q.T.rotation.y = -1.75 * k; q.la.intensity = 6 * l; q.la.visible = l > 0; }); };
   w.tropfen = new Tropfen(s, 500); return w;
 }
