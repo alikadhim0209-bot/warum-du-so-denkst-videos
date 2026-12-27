@@ -3,7 +3,7 @@
 Kurzer Film (2:06), also überall der ganze Film. **Noch kein Termin.** Erst einplanen, wenn der Nutzer es für dieses Video erlaubt. KI-Kennzeichnung an, „nicht für Kinder“.
 
 ## Titelbild
-1. `titelbilder/eigenesgrab-1.jpg`: ohne Text. Bildidee 4 (Blick wie von einer Überwachung, Rahmen um eine Person): Du im Sarg, und unter dir greift jemand nach oben. **Empfehlung.**
+1. `titelbilder/eigenesgrab-1.jpg`: ohne Text. Bildidee 4 (Blick wie von einer Überwachung, Rahmen um eine Person): Lena im Sarg erschrickt, und unter ihr greift ihr Vater nach oben. **Empfehlung.**
 2. `titelbilder/eigenesgrab-2.jpg`: gleiche Idee 4, mit „WER KLOPFT DA?“
 
 ## Titel

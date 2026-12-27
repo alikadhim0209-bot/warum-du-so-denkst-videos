@@ -244,7 +244,7 @@ def vater():
         auflage(f, M, fl, [(ny - .02, sg*.40, sg*.74), (ny - .45, sg*.335, sg*.84), (ny - .72, sg*.30, sg*.60)], '#453f37', .10, 'revers'); auflage(f, M, fl, [(ny - .70, sg*.30, sg*.92), (ny - .95, sg*.26, sg*.82), (ny - 1.5, sg*.15, sg*.52), (vt, sg*.01, sg*.05)], '#453f37', .10, 'revers')
     for y in (vt - .22, vt - .95): z = float(fl(-.13, y, .03)); f.an('Spine1', dreh([(0, 0), (.085, 0), (.085, .05), (0, .06)], 12, p=(-.13, y, z), farbe='#1d1a17', rot=rotx(90)), name='knopf', kante=.5)
     for t in f.teile['kleidung'][-6:]:
-        V = t.V; m = np.asarray(t.T); c = V[m].mean(1); w = np.arctan2(c[:, 2], c[:, 0]); fetz = hy - .75 + .42*np.sin(w*7 + 1) + .26*np.sin(w*17); weg = (c[:, 1] < fetz) & (c[:, 1] < hy + .2) & (c[:, 1] > hy - 2.8) & (np.ptp(V[:, 1]) > 1.2)
+        V = t.V; m = np.asarray(t.T); c = V[m].mean(1); w = np.arctan2(c[:, 2], c[:, 0]); fetz = hy - .75 + .42*np.sin(w*7 + 1) + .26*np.sin(w*17); weg = (c[:, 1] < fetz) & (c[:, 1] < hy + .2) & (c[:, 1] > hy - 9.) & (np.ptp(V[:, 1]) > 1.2)
         if weg.any() and not weg.all() and V[:, 1].min() > f.V[:, 1].min() + 5.0: t.T = m[~weg]
     for t in f.teile['kleidung'][-6:]:   # Aermel: Falten quer zum Arm, am Ellenbogen gestaucht, dazu Risse
         if t is M: continue
@@ -255,7 +255,7 @@ def vater():
             c = V[np.asarray(t.T)].mean(1); T_ = np.asarray(t.T); uu, aa, mm = u[T_].mean(1), an[T_].mean(1), m[T_].min(1); L_ = l1 + l2
             riss = np.zeros(len(T_), bool)
             for ur, ar, la, br in ((l1 - .15, .4, .42, .30), (l1 + 1.0, 2.2, .50, .22), (.9, -1.2, .35, .2), (l1 + .6, -2.2, .34, .3)): riss |= (((uu - ur)/la)**2 + ((np.angle(np.exp(1j*(aa - ar))))/br)**2 < 1) & (mm > .5)
-            saum = (uu > L_ - .55 + .22*np.sin(aa*5) + .12*np.sin(aa*11)) & (mm > .5); weg = riss | saum
+            saum = (uu > L_ - (.55 if sd == 'Left' else -.10) + (.22 if sd == 'Left' else .05)*np.sin(aa*5) + (.12 if sd == 'Left' else .04)*np.sin(aa*11)) & (mm > .5); weg = riss | saum
             if weg.any() and not weg.all(): t.T = T_[~weg]
     f.fertig(AUS + 'vater.glb')
 

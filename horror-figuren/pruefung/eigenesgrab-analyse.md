@@ -106,3 +106,15 @@ Dabei gefunden: Lena wirkte beim Schreck, als ob sie lacht; ihr Gesicht wechselt
 | 7 | Querbalken des Steinkreuzes liegt vor dem Pfosten, nichts flimmert | 3 s |
 
 Dabei gefunden: Kerbe in Lenas Kinn wirkte gezackt, geglättet. Hosenbeine stießen durch den Mantel des Mädchens, behoben.
+
+## Fünfte Runde: ganzer Film neu (27.12., nachts)
+
+| Nr. | Was geändert wurde |
+|---|---|
+| 1 | Lenas Kopf liegt auf dem Kissen statt darin: beide Augen und Stirn frei, kleiner Finger mit Abstand zum Rand |
+| 2 | Graue Hand: Knöchel, Sehnen, Falten an den Gelenken, Erde auf der Haut und dunkle Nägel |
+| 3 | Mädchen hebt und kippt das Gerät bei den betonten Wörtern, verlagert das Gewicht, Mantel schwingt nach |
+| 4 | Geräte bleiben auch von weitem gelb (Linien werden mit dem Abstand dünner) |
+| 5 | Vater: normales Kinn, Hemd- und Jackenkragen liegen an |
+
+Beim Ansehen in Bewegung zusätzlich gefunden und behoben: Omas Hand wanderte nach dem Wegnehmen hin und her (92,9–94,2 s). Schrift auf dem Kinn des Mädchens (47,8 s). Schirmstange über dem Gesicht des Bruders (22,9 s). Untere Hand des Vaters zu hell, Lücke am Ärmel, loser Fetzen zwischen den Beinen (118–126 s). Titelbilder neu.
