@@ -13,7 +13,7 @@ export function umarmung(W, ruffy, sabo) {
     haltFuesse(ruffy, () => { Kr.becken.position.y -= (80 + 8 * zuck) * Mr.f * hug; Kr.bauch.rotation.z -= 0.1 * hug; Kr.brust.rotation.z -= 0.12 * hug; }); kippe(ruffy, -0.07 * hug, [0, 0]);
     greifen(ruffy, 'L', [SX + 78, BO + 590 + 4 * zuck], hug, { hand: 'faust' }); greifen(ruffy, 'R', [SX - 40, BO + 470], hug, { hand: 'faust' }); ruffy.zustand.arm.L = ruffy.zustand.arm.R = 'vor';
     const rk = kopfPunkt(ruffy), sc = ruffy.wurzel.scale.x, schu = punktWelt(ruffy, 'oberarm_L');
-    greifen(sabo, 'L', [rk[0] + 10, rk[1] + Mr.kopfH * sc * 0.5 + 5 * Math.sin(t * 2.6)], hug, { hand: 'offen' }); greifen(sabo, 'R', [schu[0] - 6, schu[1] - 24], hug, { hand: 'offen' }); sabo.zustand.arm.L = sabo.zustand.arm.R = 'vor';
+    greifen(sabo, 'R', [schu[0] - 6, schu[1] - 24], hug, { hand: 'offen' }); greifen(sabo, 'L', [SX - 5, BO + 535 + 4 * Math.sin(t * 2.6)], hug, { hand: 'offen' }); void rk; void sc; sabo.zustand.arm.L = sabo.zustand.arm.R = 'vor';
   }, nach(an) { gleiche(gR, ruffy, an); if (gR.wurzel.visible) fertig(gR); gleiche(gS, sabo, an); if (gS.wurzel.visible) fertig(gS); } };
 }
 export const szenen = [

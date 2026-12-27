@@ -5,7 +5,7 @@ import numpy as np
 from scipy.signal import butter,sosfiltfilt,resample_poly
 from scipy.ndimage import uniform_filter1d
 import tonplan as P
-SCHNITT=(4195,7742)  # erstes Filmbild von Teil 2 und Teil 3
+SCHNITT=(4195,7737)  # erstes Filmbild von Teil 2 und Teil 3
 W=pathlib.Path(__file__).resolve().parents[1]; T=W/'ton'; R=48000
 Z=json.load(open(W.parent/'anime_tusche_plus/code/film/saboleben01/daten/zeiten.json')); S=Z['saetze']; BILDER=10987; N=BILDER*1600
 def lade(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',str(p),'-f','f32le','-ac','2','-ar',str(R),'-'],capture_output=True,check=True).stdout,'<f4').reshape(-1,2).astype(np.float64)
