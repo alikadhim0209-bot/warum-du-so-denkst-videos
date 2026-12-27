@@ -52,7 +52,7 @@ module.exports = (S, T) => {
   // DU am Tisch. iss = Keyframes 0 (Loeffel in der Schale) bis 1 (am Mund)
   const SITZ = 625 / 1.45 * .47, DW = [2.63, .55], SCH = [2.23, .42, .75];
   const u0 = L => L[0][1], bissen = (iss, emo) => { let E = typeof emo === 'string' ? [[0, emo]] : [...emo]; for (let i = 1; i < iss.length; i++) if (iss[i][1] > .96 && iss[i - 1][1] < .96) { const a = iss[i][0] - .2, b = iss[i][0] + .12, nach = E.filter(e => e[0] <= b).pop()[1]; E = [...E.filter(e => e[0] < a), [a, 'c14_auf'], [b, nach === 'joy' ? 'c14_kaut' : nach], ...E.filter(e => e[0] > b)]; } return E; };
-  const duTisch = (k, iss, o = {}) => { const { arm = {}, voll = 1, links, mund = [2.415, .5, .925], ...r } = o, u = k.kf(iss), rq = Math.sin(k.t * 3.4) * .012 * (1 - clamp(u * 5)), a = [SCH[0] + .1, SCH[1] + .02, SCH[2] + .185], g = u, fuell = T0 => { let f = u0(iss) > .1; for (let x = 0, m = -9; x <= T0 + .001; x += .02) { const v = T.kf(iss, x); if (v < .07) f = true; if (v > .96) { if (m < 0) m = x; if (x - m > .12) f = false; } else m = -9; } return f; }, l = [mix(a[0], mund[0], g) + rq * 2, mix(a[1], mund[1], g), mix(a[2], mund[2], g) + Math.sin(g * Math.PI) * .03];
+  const duTisch = (k, iss, o = {}) => { const { arm = {}, voll = 1, hub = [[0, 0]], links, mund = [2.415, .5, .925], ...r } = o, u = k.kf(iss), rq = Math.sin(k.t * 3.4) * .012 * (1 - clamp(u * 5)), a = [SCH[0] + .1, SCH[1] + .02, SCH[2] + .185 + k.kf(hub)], g = u, fuell = T0 => { let f = u0(iss) > .1; for (let x = 0, m = -9; x <= T0 + .001; x += .02) { const v = T.kf(iss, x); if (v < .07) f = true; if (v > .96) { if (m < 0) m = x; if (x - m > .12) f = false; } else m = -9; } return f; }, l = [mix(a[0], mund[0], g) + rq * 2, mix(a[1], mund[1], g), mix(a[2], mund[2], g) + Math.sin(g * Math.PI) * .03];
     const zeig = q2 => H.du(k, 14, DW, { legs: 'sit', seat: SITZ, blick: 203, talk: undefined, arms: { L: [.2, .3, 'pinz', 0, 'front', undefined, .6], R: links || [.16, .84, 'relax', 0, 'front', undefined, .32] }, hold: { L: { p: 'c14_loeffel', griff: 'pinz', bei: [13, 46], an: [0, 0], lage: 'steht', nei: mix(-152, -8, gl(clamp((g - .1) / .8))), voll: voll && fuell(k.t) } }, greif: { L: l, ...arm }, ...q2, ...(o.talk === false ? { emo: bissen(iss, o.emo || 'neutral') } : {}) });
     const f = reicht(k, zeig, r, [['L', 25, .5, 60]], () => k.prop('c14_schale', { welt: SCH, s: 1.1, breit: .09, tiefe: -.05 })); k.prop('c14_schale', { welt: SCH, s: 1.1, schatten: 0, tiefe: -1.2, vorn: 1 }); return f; };
   // Tueren. innen = Vorderseite (Ring), aussen eigene Klinke ohne Ring
@@ -111,7 +111,7 @@ module.exports = (S, T) => {
   // 8 DU atmet zum ersten Mal seit gestern auf: Schultern sinken, Augen zu, tief ein, tief aus · dann ein grosser Loeffel, strahlt in die Schale · Sonne auf dem Tisch · Atem, Loeffel
   S(7, 'e11_kueche_t', kue('c_muesli'), k => {
     const g = k.w('gestern'), l = k.w('Luft'); k.weg([.2, .95, 'lin']); k.hand(3, .7); k.schaerfe(2.4, 4); k.sfx('atem', .55, .7, { dist: 1.5 }); k.sfx('atem', g + .1, .6, { dist: 1.5 });
-    sonnenstaub(k, 40); duTisch(k, [[0, .4], [.55, 0], [l - .5, 0], [l + .1, 1], [l + .4, 1], [l + .9, 0]], { talk: false, emo: [[0, 'worried'], [.45, 'calm'], [g + .7, 'happy'], [l + .1, 'joy']], look: [[0, -.5, 0], [.5, 0, .2], [g + .7, 0, .8]], squash: [[0, .03], [.5, .03], [1.25, -.045, 'io'], [g, -.045], [g + .7, .03, 'io'], [l, 0]], lean: [[0, 3], [1.2, -6], [g + .6, 3]], pitch: [[0, 0], [1.2, -.3], [g + .6, .25]] });
+    sonnenstaub(k, 40); duTisch(k, [[0, .4], [.55, 0], [l - .5, 0], [l + .1, 1], [l + .4, 1], [l + .9, 0]], { talk: false, hub: [[0, 0], [.5, .06], [l - .5, .07], [l, .03]], emo: [[0, 'worried'], [.45, 'calm'], [g + .7, 'happy'], [l + .1, 'joy']], look: [[0, -.5, 0], [.5, 0, .2], [g + .7, 0, .8]], squash: [[0, .03], [.5, .03], [1.25, -.045, 'io'], [g, -.045], [g + .7, .03, 'io'], [l, 0]], lean: [[0, 3], [1.2, -6], [g + .6, 3]], pitch: [[0, 0], [1.2, -.3], [g + .6, .25]] });
   });
 
   // 9 Zweier: DU loeffelt jetzt doppelt so schnell, die Fuesse baumeln, Mama haelt die Weste fest und buerstet weiter, ahnungslos · beide im selben Sonnenlicht
@@ -139,7 +139,7 @@ module.exports = (S, T) => {
     const gt = k.w('Guten'), w = k.w('Ich'); k.weg([.1, .75, 'lin']); k.hand(4, .8); k.schaerfe(4, 3); k.sfx('hall', 0, 1, { was: 'flur' }); k.sfx('raum', 0, .8, { was: 'r_flur' });
     nachbarn(k, 'ok'); const t = WT(k, { lauf: LOS });
     t.figur('bote', { welt: [1.0, -9.62], blick: 90, ruhig: true, arms: HALT, hold: { L: SCAN, R: BRETT }, emo: [[0, 'smile'], [gt, 'happy'], [w, 'smile']], look: [[0, .3, .4], [w, .35, .35]], tilt: [[w, 0], [w + .4, 5]], lean: [[gt - .1, 0], [gt + .2, 6], [gt + .7, 0]] });
-    t.figur('du', { welt: [[0, .8, -7.82], [.3, .74, -7.72], [.95, .42, -7.7]], blick: [[0, -62], [.8, -68]], ruhig: true, talk: false, sp: { aermel: 3 }, legs: [[0, 'walk'], [.98, 'stand']], greif: { hand: 'R', an: [[0, 1], [.28, 1], [.55, 0]] }, arms: 'down', emo: 'curious' }); t.davor();
+    t.figur('du', { welt: [[0, .8, -7.82], [.3, .74, -7.72], [.95, .42, -7.7]], blick: [[0, -62], [.8, -68]], ruhig: true, talk: false, sp: { aermel: 3 }, legs: [[0, 'walk'], [.98, 'stand']], greif: { hand: 'R', an: [[0, 1], [.62, 1], [.9, 0]] }, arms: 'down', emo: 'curious' }); t.davor();
   });
 
   // 13 Von draussen: DU in der offenen Tuer, der Bote davor · bei „Hut" gehen DUs Schultern hoch, Augen weit, Blick ueber die eigene Schulter in die Wohnung · Bote wartet freundlich
@@ -149,11 +149,10 @@ module.exports = (S, T) => {
     bote(k, [[0, 1.36, -9.7], [.55, 1.66, -9.86]], { blick: 138, legs: [[0, 'walk'], [.56, 'stand']], emo: 'happy', look: [0, .3], tilt: [[h, 0], [h + .4, 5]] }); t.davor();
   });
 
-  // 14 DU schiebt sich an der Tuer vorbei hinaus, Bote weicht hoeflich zurueck · Schritte
+  // 14 DU schiebt sich an der Tuer vorbei hinaus, der Bote ist schon beiseite (von hier verdeckt) · Schritte
   S(10, 'e11_flur_tk', fl('wtuer'), k => {
     k.weg([.75, .95, 'lin']); k.hand(5, 1); k.schaerfe(4, 3); for (const q of [.1, .38, .66]) k.sfx('schritte_holz', q, .5, { dauer: .25, dist: 3 });
     nachbarn(k, 'ok'); const t = WT(k, { auf: .84 });
-    t.figur('bote', { welt: [[0, 1.66, -9.86], [.6, ...BO]], blick: 105, ruhig: true, arms: HALT, hold: { L: SCAN, R: BRETT }, legs: [[0, 'walk'], [.72, 'stand']], emo: [[0, 'surprised'], [.5, 'smile']], look: [0, .4] });
     t.figur('du', { welt: [[0, 1.05, -8.5], [.9, 1.06, -8.98, 'lin']], blick: -72, ruhig: true, sp: { aermel: 3 }, legs: 'walk', arms: [[0, 'walk']], emo: 'c14_scared', lean: 6 }); t.davor();
   });
 
@@ -174,7 +173,7 @@ module.exports = (S, T) => {
   // 17 Bote ueber DUs Schulter: blaettert mit dem Daumen am Brett, zeigt mit dem Scanner zum Fenster hinaus (Dienstag, Nachbar) · Gesicht: reine Hilfsbereitschaft
   S(12, 'e11_flur_tk', fl('c_bote'), k => {
     const n = k.w('Nils'), h = k.w('Hab'), b = k.w('beim'), e = k.we('abgegeben'); k.weg([0, .55, 'lin']); k.hand(3.5, .8); k.schaerfe(2.4, 3); k.sfx('papier', .15, .4, { dist: 2 }); k.sfx('scanner', n + .1, .3, { dist: 2 }); nachbarn(k, 'b');
-    bote(k, BO, { zu: RU, emo: [[0, 'neutral'], [n - .1, 'happy'], [b, 'happy']], look: [[0, .1, .9], [n - .1, .1, .9], [n + .05, 0, .3], [h, 0, .3], [h + .15, .5, -.4], [b, .5, -.4], [b + .15, 0, .3]], pitch: [[0, .3], [n, 0]], arms: [[0, HALT], [h - .05, { ...HALT, L: [.62, .05, 'griff', 0, 'front', undefined, .3] }], [e, HALT]], tilt: [[b, 0], [b + .4, 5]] });
+    bote(k, BO, { zu: RU, emo: [[0, 'neutral'], [n - .1, 'happy'], [b, 'happy']], look: [[0, .1, .9], [n - .1, .1, .9], [n + .05, 0, .3], [h, 0, .3], [h + .15, .5, -.4], [b, .5, -.4], [b + .15, 0, .3]], pitch: [[0, .3], [n, 0]], arms: [[0, HALT], [h - .05, { ...HALT, L: [.5, -.25, 'griff', 0, 'front', undefined, .12] }], [e, HALT]], tilt: [[b, 0], [b + .4, 5]] });
     duRueck(k, { talk: false, weich: 4, welt: [.95, -8.93], emo: 'c14_verlegen' });
   });
 

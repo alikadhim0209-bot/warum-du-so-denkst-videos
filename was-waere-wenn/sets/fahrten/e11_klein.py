@@ -68,7 +68,7 @@ else:
     # tot: ganzes Zimmer, DU kommt mit dem Paket herein (04)
     _F('tot', *zug((1.45, -3.6, 1.5), (-.4, 0, .9), (1.0, -3.1, 1.42), (-.35, 0, .95), 24, 2), puppen=[P(DU, .55, -.95)])
     # paket: tief ueber den Boden unters Bett (Karton als Probe)
-    _F('paket', *zug((.9, -2.35, .5), (-1.6, -1.55, .28), (.1, -2.0, .32), (-1.7, -1.5, .2), 27, 2), puppen=[P(DU, -.75, -1.15)])
+    _F('paket', *zug((.9, -2.35, .5), (-1.6, -1.55, .28), (.1, -2.0, .32), (-1.7, -1.5, .2), 27, 2), puppen=[P(DU, -.75, -1.15)], ohne=[o for o in __import__('bpy').data.objects if o.type == 'MESH' and len(o.data.polygons) == 24 and len(o.data.vertices) == 240])  # ohne die Deckensterne: flach gesehen stehen sie schwarz ueber die Kante
     # tuer: DU vor der eigenen Tuer
     _F('tuer', *zug((-.6, -2.9, 1.4), (.9, 0, 1.08), (-.05, -2.35, 1.38), (.95, 0, 1.12), 27, 2), puppen=[P(DU, .8, -.7)])
     # bett: DU sitzt auf dem Bett, Bogen davor
