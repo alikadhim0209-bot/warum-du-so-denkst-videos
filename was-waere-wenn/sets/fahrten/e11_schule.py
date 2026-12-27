@@ -77,7 +77,7 @@ if ANSICHT == 's':
             box(0, SY0 - 5.8, -.1, 14, 11.4, .096, mat('#a89070', .95), 0)
             for f, c in zip(P_, ('#cbae82', '#c2a375', '#d2b88e')):
                 flaeche(f, mat(c, .9, noise=.1, noise_scale=5))
-            box(0, -20, -.12, 60, 12, .1, mat('#79c04a', .95, noise=.2, noise_scale=.6), 0); grass(-7, -16.5, 7, -14.0, 1500, '#6fbf45', .12)
+            box(0, -14.8, -.125, 60, 23, .1, mat('#79c04a', .95, noise=.2, noise_scale=.6), 0); grass(-7, -16.5, 7, -14.0, 1500, '#6fbf45', .12)
             for i in range(26):
                 ball(-6.4 + i * .5, -14.7 + r.uniform(-.12, .12), .42 + r.uniform(-.05, .08), r.uniform(.46, .58), mat(('#4f8a50', '#5a9a50', '#467f4c')[i % 3], .95, noise=.3), lumpy=.28, sub=3)
             for x, y, h, s in ((-4.6, -17, 5.2, 1.25), (3.9, -17.6, 5.8, 1.4), (.4, -19, 4.6, 1.1)):
@@ -97,8 +97,16 @@ if ANSICHT == 's':
             for x, y in ((-2.6, -5.2), (2.5, -4.6)):                                                                              # Kuebel mit Buesche
                 cyl(x, y, 0, .3, .42, mat('#c9764a', .8, noise=.1), r2=.36, bevel=.02); ball(x, y, .68, .38, mat('#5a9a50', .95, noise=.3), lumpy=.3, sub=3)
             T = Matrix.Rotation(math.pi, 4, 'Z')
-            for o in aussicht(-75, 45, 21, -1.5, 13, 't'):
+            for o in aussicht(-22, 22, 21, -1.5, 13, 't'):
                 o.matrix_basis = T @ o.matrix_basis
+            for o in aussicht(-4, 23, 21, -1.5, 13, 't', 'y', 1):                                                                  # Himmel seitlich, sonst weisse Kante im Schwenk; steht voll in der Sonne, darum dunklere Farbe
+                for q in o.material_slots:
+                    q.material = m = q.material.copy(); b = m.node_tree.nodes.get('Principled BSDF')
+                    if b and not b.inputs['Base Color'].is_linked:
+                        c = b.inputs['Base Color'].default_value; b.inputs['Base Color'].default_value = (c[0] * .32, c[1] * .32, c[2] * .42, 1)
+            for x, y, h, s in ((13.5, -16.2, 5.4, 1.5), (17.5, -12.5, 5.0, 1.4)):
+                for o in neu(lambda: bl.tree(x, y, h, '#6aa84a', s=s)):
+                    o.visible_shadow = False
     _s = [P((1.3 + .06 * (i % 3), ('#2f8f8f', '#d9624a', '#f2b63c', '#5f8fb0', '#8a6f9a')[i % 5]), .6 - .1 * (i % 2), 6.1 - i * .72) for i in range(22)]
     # b_schalter: DU rechts neben der Schultuer, davor die Schlange bis hinaus auf den Hof
     _F('b_schalter', *zug((-1.4, 8.85, 1.5), (.98, 5.75, 1.05), (-1.2, 8.45, 1.45), (.95, 5.75, 1.06), 26, 2), puppen=[P(DU, 1.32, 6.95)] + _s, vorher=_hof)
