@@ -38,7 +38,7 @@ module.exports = (S, T) => {
     du(k, { look: [[0, 0, .75], [.5, 0, .75], [.62, -.8, 0], [m + .5, -.8, 0], [m + .7, 0, -.2]], kopf: [[0, 0], [.6, 0], [1.0, -60], [m + .6, -60], [m + 1.0, 0]], pitch: [[0, .45], [.5, .45], [.9, 0], [m + .9, 0], [m + 1.1, .3], [m + 1.3, -.05], [m + 1.5, .25], [m + 1.7, 0]], emo: [[0, 'think'], [m + .7, 'surprised'], [m + 1.05, 'think']] }); luft(k, 40); Q.tropft(k, DU, 2);
   });
   // 6  Nils nah: verlagert das Gewicht von einem Bein aufs andere, Ringe unter den Augen · Haende in den Hosentaschen-Hoehe · die Frage kommt ganz sachlich
-  S(4, L_, F_('d_nils'), k => {
+  S(4, L_, F_('d_nilst'), k => {
     const w = k.w('Klo'); k.weg([.2, .75, 'lin']); k.hand(3);
     nils(k, { arms: [[0, 'hips'], [w - .25, { L: [.42, .5, 'palm', 0, 'front'], R: [.42, .5, 'palm', 0, 'front'] }]], emo: [[0, 'smile'], [k.w('wie'), 'tired'], [w - .1, 'deadpan']], tilt: [[0, 0], [1.2, 5], [w, -4]], lean: [[0, 0], [w - .1, 5], [w + .4, 2]], look: [[0, 0, .3], [1.1, .4, -.5], [1.9, 0, .3]] }); luft(k, 40);
   });
@@ -68,7 +68,7 @@ module.exports = (S, T) => {
     A(k, 'nilsa', [-1.06, -.54], { talk: false, sp: { haende: 3 }, blick: [[0, 118], [w + .9, 118], [w + 1.5, 165]], kopf: [[0, 0], [w, 0], [w + .3, -24]], arms: [[0, 'down'], [w + .55, 'down'], [w + .95, { L: [.3, .5, 'open', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] }]], emo: [[0, 'neutral'], [w + .1, 'annoyed'], [w + .6, 'tired']], look: [[0, 0, .2], [w, 0, .8], [w + .55, 0, -.9]], pitch: [[w + .4, 0], [w + .7, -.4], [w + 1, 0]], squash: [[w + .5, 0], [w + .8, .05], [w + 1.1, 0]], lean: [[0, 0], [w + .8, -3]] });
   });
   // 11  Wieder jetzt: Nils macht DU nach, ruettelt mit beiden Faeusten in der Luft, voellig ernst
-  S([6, 'und', 2], L_, F_('d_nils'), k => {
+  S([6, 'und', 2], L_, F_('d_nilsf'), k => {
     const r = k.w('rüttelst') - .25; k.weg([.5, .8, 'lin']); k.hand(3); k.sfx('stoff', r, .7); k.sfx('stoff', r + .35, .6);
     nils(k, { arms: [[0, 'down'], [.35, { L: [.12, .3, 'fist', 0, 'front'], R: [.12, .3, 'fist', 0, 'front'] }]], ruetteln: [[r - .1, 0], [r + .1, .9], [r + .8, .9], [r + 1, 0]], emo: [[0, 'deadpan'], [r, 'd_strain'], [r + .85, 'deadpan']], look: [[0, 0, .3]] }); luft(k, 40);
   });
@@ -98,7 +98,7 @@ module.exports = (S, T) => {
     A(k, 'nilsa', [-3.05, .62], { talk: false, sp: { haende: 1 }, zu: [[0, [-2.4, .1]], [g + .25, [-2.4, .1]], [g + .65, [-.4, 1.4]]], arms: [[0, { R: [.12, .9, 'relax'], L: [.6, .1, 'palm', 0, 'front'] }], [.35, { R: [.12, .9, 'relax'], L: [.66, .28, 'palm', 0, 'front'] }], [.75, { R: [.12, .9, 'relax'], L: [.6, 0, 'palm', 0, 'front'] }], [1.1, 'hips']], emo: [[0, 'neutral'], [1, 'proud'], [g + .4, 'worried']], lean: [[0, 5], [1.1, -3]] });
   });
   // 17  Nils, trocken: fuer die Pruefung. Ein Finger hebt sich
-  S([11, 'Für'], L_, F_('d_nils'), k => {
+  S([11, 'Für'], L_, F_('d_nilsf'), k => {
     k.weg([.3, .55, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.3, .06, 'point', 0, 'front'] }]], emo: [[0, 'neutral'], [.6, 'deadpan']], look: [0, .3] }); luft(k, 40);
   });
   // 18  DU schuldbewusst, sieht auf den gelben Streifen am eigenen Aermel, dann hoch
@@ -124,7 +124,7 @@ module.exports = (S, T) => {
   // 23  Rueckblende: der Stempel kommt herunter. Pock.
   S(17, L_, { ...R_('tot'), lead: .1 }, k => { k.weg([.6, .75, 'lin']); k.hand(3); const t0 = k.w('Bestanden') + .06; k.sfx('klopfen', t0, .8, { halbton: -4, dauer: .3 }); k.shake(t0, .2, 9); k.cam([960, 540, 1.15]); k.prop('d_protokoll', { at: [960, 590, 400], t0, s: 1.45, rot: -3, schatten: 0, shadow: 0 }); });
   // 24  Nils: stolz, dann die Einschraenkung mit wackelnder Hand. 0,7 s stehen
-  S([17, 'Klemmt'], L_, F_('d_nils'), k => {
+  S([17, 'Klemmt'], L_, F_('d_nilst'), k => {
     k.weg([.55, .85, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.36, .28, 'flat', 0, 'front'] }], [1.05, 'down']], emo: [[0, 'proud'], [.55, 'smug']], tilt: [[0, 0], [.4, 6], [.7, -2], [1, 4]], look: [0, .3] }); luft(k, 40);
   });
   // 25  DU: und heute? Nils' Laecheln bleibt stehen. Kamera zieht um beide

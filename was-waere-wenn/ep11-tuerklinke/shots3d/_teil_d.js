@@ -8,7 +8,7 @@ module.exports = (T, H) => {
   // Nils' Zimmer: Standorte, auf derselben Achse (DU links, Nils rechts im Bild)
   Q.DU = [-1.12, -.02]; Q.NILS = [-2.05, .12];
   // Zimmertuer in der Wand, vom Zimmer aus gesehen: geht ins Zimmer auf, aussen das Schild, aussen fehlt DUs Klinke, innen steckt die von Nils
-  Q.zimmertuer = (k, o = {}) => { const e = { welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: 'wohnung', schild: 'ANKLOPFEN', oeffnet: 'innen', klinke: 0, klinke2: 1, auf: .84, seed: 4, ...o }; if (e.lauf) delete e.auf; return k.tuer(e); };
+  Q.zimmertuer = (k, o = {}) => { const e = { welt: [-.05, 0, 0], blick: 0, freistehend: false, raum: true, farbe: '#7a8f5f', schild: 'ANKLOPFEN', oeffnet: 'innen', klinke: 0, klinke2: 1, auf: .84, seed: 4, ...o }; if (e.lauf) delete e.auf; return k.tuer(e); };
   Q.du = (k, kap, welt, o = {}) => H.du(k, kap, welt, o);
   Q.nils = (k, welt, o = {}) => A(k, 'nils', welt, o);
   // Wasser tropft aus Jacke und Haaren (Kap. 19 bis 21 trocknet es): Tropfen fallen echt
