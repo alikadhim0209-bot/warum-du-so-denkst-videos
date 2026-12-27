@@ -93,7 +93,7 @@ LOS = a('LOSF', .1); leg(fx, a('START', .55), norm(filt(st('motor_start_3', 0, 1
 tr(e('FRIER', -1.55), norm(filt(st('funk_1', 0, .5, .005, .1), 400, 5000)), .07, 'Verbindung weg', pruef=False); tr(w('E27', 4, .1), k('tuer_zu'), .20, 'Zimmertuer zu', pruef=False); tr(w('E27', 6, .1), hall(k('riegel_1'), .3, 3000, .12), .24, 'Riegel', pruef=False)
 leg(fx, w('E27', 7, .3), k('stuhl_ruecken_1'), .17); tr(e('E27', .10), k('stuhl_1'), .20, 'Stuhl unter der Klinke', pruef=False)
 flaeche(fx, 'taxi_funk_rauscht', schn(a('E28', -.1)), schn(a('STUFEN')), .0045, 400, 4000)
-STU = [a('STUFEN', 1.75) + 1.35*i + .57 for i in range(12) if a('STUFEN', 1.75) + 1.35*i + .57 < w('E29', 7)]
+STU = [a('STUFEN', 1.75) + 1.15*i + .575 for i in range(12) if a('STUFEN', 1.75) + 1.15*i + .575 < w('E29', 7)]
 for i, t in enumerate(STU): tr(t, hall(filt(tempo(eisen(i), .72), 40, 4200), .5, 1600, .25), .15 + .016*i, 'schwerer Schritt auf Eisen', .15)
 tr(a('RENN', 1.80), hall(k('riegel_1'), .3, 3000, .12), .20, 'Riegel auf', pruef=False); tr(a('RENN', 2.40), k('klinke_1'), .17, 'Klinke', pruef=False); leg(fx, a('RENN', .35), k('stuhl_ruecken_1'), .17)
 for q in (.1, .85, 1.5): tr(a('RUCK', q), hall(st('faust_tuer_1', 0, .5, .002, .2), .4, 2200, .2), .34, 'Tuer ruckt', pruef=False); leg(fx, a('RUCK', q + .05), norm(st('klinke_ruettelt', .1, .7, .01, .15)), .17)
