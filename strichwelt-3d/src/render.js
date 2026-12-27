@@ -37,7 +37,11 @@ const http = require('http'),
         N = Math.round((await p.evaluate(() => window.dur)) * 30);
       const L = T ? T.split(',').map(Number) : Array.from({ length: (+b0 || N) - (+a0 || 0) }, (_, i) => ((+a0 || 0) + i) / 30);
       const t0 = Date.now();
-      for (const t of L) {
+      let vor = -9;
+    for (const t of L) {
+      // Vorlauf: Koepfe und Blicke haengen am Bild davor, sonst zuckt das erste Bild jedes Pakets
+      if (Math.abs(t - vor - 1 / 30) > 1e-4) try { await p.evaluate((t) => window.frame(t), Math.max(0, t - 1 / 30)); } catch (e) {}
+      vor = t;
         await p.evaluate((t) => window.frame(t), t);
         const f = T ? `t_${t}.jpg` : `f_${String(Math.round(t * 30)).padStart(5, '0')}.jpg`;
         await p.screenshot({ path: path.join(out, f), type: 'jpeg', quality: 96 });

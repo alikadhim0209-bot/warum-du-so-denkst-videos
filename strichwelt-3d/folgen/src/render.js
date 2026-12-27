@@ -20,7 +20,11 @@ const http = require('http'), fs = require('fs'), path = require('path');
     bereit = true;
     const T = process.env.TIMES, N = Math.round((await p.evaluate(() => window.dur)) * 30), von = +a0 || 0, bis = Math.min(+b0 || N, N);
     const L = T ? T.split(',').map(Number) : Array.from({ length: Math.max(0, bis - von) }, (_, i) => (von + i) / 30), t0 = Date.now();
+    let vor = -9;
     for (const t of L) {
+      // Vorlauf: Koepfe und Blicke haengen am Bild davor, sonst zuckt das erste Bild jedes Pakets
+      if (Math.abs(t - vor - 1 / 30) > 1e-4) try { await p.evaluate((t) => window.frame(t), Math.max(0, t - 1 / 30)); } catch (e) {}
+      vor = t;
       try { await p.evaluate((t) => window.frame(t), t); } catch (e) { console.log('ERR bei t=' + t, e.message.split('\n').slice(0, 3).join(' | ')); fehler = 1; if (T) continue; break; }
       await p.screenshot({ path: path.join(out, T ? `t_${t.toFixed(3).padStart(7, '0')}.jpg` : `f_${String(Math.round(t * 30)).padStart(5, '0')}.jpg`), type: 'jpeg', quality: 95 });
     }
