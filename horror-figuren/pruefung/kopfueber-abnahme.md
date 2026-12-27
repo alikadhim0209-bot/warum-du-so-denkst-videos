@@ -2,7 +2,7 @@
 
 Film `kopfueber.mp4`, 2:06 (125,6 s, 3768 Bilder), geprüft am 27.12. nach der Fehlerliste mit 55 Nummern, zweite Fassung nach der Durchsicht im zentralen Chat.
 
-**Wie geprüft:** Ganzer Film als Bildfolge mit 7,5 Bildern je Sekunde. Dazu mit 10 Bildern je Sekunde: 0,0–8,1 · 14,8–21,7 · 43,7–44,8 · 50,8–61,3 · 62,8–64,5 · 68,8–71,8 · 84,3–88,1 · 92,6–97,3 · 103,2–125,6 s. In der zweiten Fassung neu gerechnet und neu angesehen: 50,8–65,3 · 68,7–71,8 · 81–84,3 · 88–100,5 · 107,5–123 s; davon mit 10 Bildern je Sekunde 80,8–84,4 · 93,6–95,3 · 114,7–121,3 s, dazu 95,2–97,3 und 121,2–123,3 s, alles andere Neue mit 6 bis 7,5 Bildern je Sekunde. „Gut“ gilt für diese dichten Stellen. Im Rest (Leitstelle 21,7–28,7 und 49–50,8 s, Straße 28,7–31,4 s, Haus von oben 31,4–34,5 s, Handstand 34,5–43,6 s, Drehung zum Grinsen 44,8–49 s, Wand und Küche 65–68,7 und 71,8–84,3 s, Tropfen 88,1–92,6 s, Leitstelle 97,3–103,2 s) wurde bei 7,5 Bildern je Sekunde nichts gefunden; das ist knapp unter den verlangten 8.
+**Wie geprüft:** Ganzer Film als Bildfolge mit 7,5 Bildern je Sekunde. Dazu mit 10 Bildern je Sekunde: 0,0–8,1 · 14,8–21,7 · 43,7–44,8 · 50,8–61,3 · 62,8–64,5 · 68,8–71,8 · 84,3–88,1 · 92,6–97,3 · 103,2–125,6 s. In der zweiten Fassung neu gerechnet und neu angesehen: 31,4–34,6 · 50,8–65,3 · 68,7–71,8 · 81–84,3 · 88–100,5 · 107,5–123 s; davon mit 10 Bildern je Sekunde 80,8–84,4 · 93,6–95,3 · 114,7–121,3 s, dazu 95,2–97,3 und 121,2–123,3 s, alles andere Neue mit 6 bis 7,5 Bildern je Sekunde. „Gut“ gilt für diese dichten Stellen. Im Rest (Leitstelle 21,7–28,7 und 49–50,8 s, Straße 28,7–31,4 s, Haus von oben 31,4–34,5 s, Handstand 34,5–43,6 s, Drehung zum Grinsen 44,8–49 s, Wand und Küche 65–68,7 und 71,8–84,3 s, Tropfen 88,1–92,6 s, Leitstelle 97,3–103,2 s) wurde bei 7,5 Bildern je Sekunde nichts gefunden; das ist knapp unter den verlangten 8.
 
 ## Hände und Arme
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
@@ -92,7 +92,7 @@ Film `kopfueber.mp4`, 2:06 (125,6 s, 3768 Bilder), geprüft am 27.12. nach der F
 | 47 | gut | | das alte Video vorher ganz angesehen, Ablauf und Sätze danach gebaut |
 
 ## Messwerte
-−14,8 LUFS, Spitze −1,6 dB, 1080 × 1920, 30 Bilder je Sekunde, 76 MB.
+−14,8 LUFS, Spitze −1,6 dB, 1080 × 1920, 30 Bilder je Sekunde, 72 MB.
 
 ## Schwächen, die geblieben sind
 - Kleine dunkle Zacken vorn am Saum von Lorenz’ Jacke (50,8–54,3 s), kleine helle Punkte auf seiner Hose (68,8–71,8 s).
