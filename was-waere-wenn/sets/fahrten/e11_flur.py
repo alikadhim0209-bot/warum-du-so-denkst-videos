@@ -90,6 +90,13 @@ if ANSICHT == 'tk':
     _F('c_diele', *zug((3.75, -10.12, 1.5), (1.2, -9.45, 1.12), (3.5, -10.08, 1.46), (1.15, -9.4, 1.12), 25, 2), puppen=[P(MAMA, 1.95, -10.1), P(DU, 1.25, -9.4)])
     # c_klinke: von der Wohnungstuer her auf DU an der Abstellkammer, rechte Hand und Klinke zur Kamera
     _F('c_klinke', *zug((.72, -8.5, 1.38), (1.85, -7.2, 1.08), (.98, -8.42, 1.33), (1.95, -7.25, 1.08), 27, 2), puppen=[P(DU, 1.62, -7.15)])
+if ANSICHT == 'n':                                                  # Teil B, Kap. 08 (nachts)
+    # b_gesicht: vom Fenster her auf DU vor Nils' Tuer, dahinter kommt Mama den Flur herauf
+    _F('b_gesicht', *zug((1.85, 1.0, 1.28), (.72, -1.0, 1.03), (1.55, .72, 1.24), (.68, -1.0, 1.05), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, 1.05, -1.85)], ohne=_h)
+    # b_paar: quer durch den Flur, Mama links, DU und die Farbe rechts, ganze Koerper bis zu den Zehen
+    _F('b_paar', *zug((3.35, -1.2, 1.12), (.55, -1.0, .86), (2.9, -1.1, 1.05), (.52, -.9, .86), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, .85, -1.8)], ohne=_r)
+    # b_zehen: tief ueber den Dielen auf die nackten Fuesse, rechts kommt die Farbe unter der Tuer hervor
+    _F('b_zehen', *zug((1.35, .28, .46), (.36, -.52, .09), (1.12, .1, .38), (.4, -.56, .09), 32, 2), puppen=[P(DU, .5, -.72)], ohne=_h)
 if ANSICHT == 'a':
     # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
     _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
@@ -106,3 +113,11 @@ if ANSICHT == 'tk':
     _F('c_ntuer', *zug((1.55, -3.3, 1.22), (.05, .05, 1.02), (1.45, -2.9, 1.2), (.02, .05, 1.02), 32, 2))
     # c_becker: gerade auf Frau Beckers Tuer, links DU, rechts Mama, dazwischen Platz
     _F('c_becker', *zug((.12, -9.97, 1.42), (2.95, -9.97, 1.1), (.4, -9.97, 1.4), (2.95, -9.97, 1.12), 24, 2), puppen=[P(DU, 2.1, -9.3), P(MAMA, 2.1, -10.7), P(BECKER, 2.98, -9.95)])
+if ANSICHT == 'n':                                                  # Teil B, Kap. 08, Nachbesserung
+    # b_tapp: DU von hinten auf dem Weg zum Lichtstreifen, ganz im Bild vom Haar bis zu den Fersen
+    _F('b_tapp', *zug((1.25, -4.6, .95), (.62, -1.0, .80), (1.18, -4.3, .9), (.56, -1.0, .80), 28, 2), puppen=[P(DU, .85, -1.7)])
+    # b_paar2: wie b_paar, weiter weg, damit Mamas Dutt und die Farbe zugleich Platz haben, endet etwas naeher bei DUs Fuss
+    _F('b_paar2', *zug((3.85, -1.28, 1.12), (.55, -1.08, .84), (3.5, -1.1, 1.0), (.52, -.95, .80), 29, 2), puppen=[P(DU, .42, -.77), P(MAMA, .66, -1.92)], ohne=_r)
+if ANSICHT == 'a':
+    # b_vorbei (Kap. 11): weiter weg als `seite`, DU im Profil ganz im Bild, rechts Nils' Tuer mit dem Lichtstreifen (E11_ZU=bad,kammer,wohnung,du)
+    _F('b_vorbei', *zug((3.95, -2.0, 1.2), (.3, -1.75, .92), (3.85, -.65, 1.18), (.3, -.5, .92), 26, 3), puppen=[P(DU, .85, -.8)], ohne=_r)
