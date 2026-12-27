@@ -26,7 +26,11 @@ export class Meer {
         // Scheinwerferkegel auf dem Wasser
         if(uKeg.w>0.){ vec2 q=p-uKeg.xy; vec2 dr=normalize(uKR); float a=dot(q,dr), b=abs(dot(q,vec2(-dr.y,dr.x))); float k=smoothstep(.5,3.,a)*smoothstep(46.,8.,a)*(1.-smoothstep(.16*a+.6,.34*a+1.3,b)); c+=vec3(1.,.90,.68)*k*uKeg.w*(.16+.55*hoehe+.9*pow(max(n.y,0.),2.)*.12); }
         // die Maenner spiegeln sich: rote Hausschuhe unten, Hose, Hemd, blasses Gesicht
-        for(int i=0;i<7;i++){ if(i>=uMN) break; vec2 q=uMP[i].xy-p, w=normalize(ref.xz); float s=dot(q,w), l=abs(dot(q,vec2(-w.y,w.x))), y=s*max(ref.y,.02)/length(ref.xz)*1.0; if(s<=0.||s>9.) continue; float b=y<.10?.15:y<.85?.14:y<1.45?.21:.09; float k=smoothstep(b+.05,b-.02,l)*smoothstep(1.78,1.70,y)*.80; vec3 f=y<.10?vec3(.75,.04,.03):y<.85?vec3(.05,.06,.09):y<1.45?uMF[i]*.55:vec3(.48,.55,.56); c=mix(c,f*(.35+uKeg.w*.9+uBl),k*step(-1.,y)); }
+        for(int i=0;i<7;i++){ if(i>=uMN) break; vec2 q=uMP[i].xy-p, w=normalize(ref.xz); float s=dot(q,w), l=abs(dot(q,vec2(-w.y,w.x))), y=s*max(ref.y,.02)/length(ref.xz)+.24, R=length(q);
+          if(s>0.&&s<9.){ float b=y<.85?.13:y<1.45?.20:.09; float k=smoothstep(b+.13,b-.07,l)*smoothstep(1.85,1.60,y)*mix(.62,.34,smoothstep(0.,4.,s)); vec3 f=y<.85?vec3(.05,.06,.09):y<1.45?uMF[i]*.42:vec3(.40,.46,.47); c=mix(c,f*(.35+uKeg.w*.45+uBl),k); }
+          vec2 zu=normalize(cameraPosition.xz-uMP[i].xy), qr=p-uMP[i].xy-zu*.10; qr+=.05*vec2(nn(p*7.+uT*1.3)-.5,nn(p*7.-uT*1.1)-.5); float ro=smoothstep(1.,.15,length(qr/vec2(.20,.17))); c=mix(c,vec3(.42,.03,.03)*(.5+uKeg.w*.8+uBl),ro*.62);
+          float rw=sin(R*26.-uT*5.5+float(i)*1.7+1.5*nn(p*2.5))*exp(-R*2.1)*smoothstep(.10,.22,R); c+=vec3(.42,.52,.58)*(.35+uKeg.w*.7+uBl)*max(rw,0.)*.75; c*=1.+.45*min(rw,0.);
+          float an=atan(p.y-uMP[i].y,p.x-uMP[i].x); float sa=smoothstep(.055,.0,abs(R-.155-.03*nn(vec2(an*2.5,uT*1.2))))*nn(vec2(an*5.,uT*2.+float(i))); c=mix(c,uSchaum*(.45+uKeg.w*.5+uBl),sa*.75); }
         // Schaum: Kaemme, Streifen, Saum an Damm und Insel
         float k=smoothstep(.62,.98,hoehe+.30*(fb(p*.9+vec2(uT*.25,uT*.1))-.5)); float st=smoothstep(.60,.74,fb(p*vec2(.55,1.3)+vec2(uT*.2,0.)))*.35*r; float sm=k*(.45+.55*nn(p*5.+uT*.6))+st; c=mix(c,uSchaum*(.55+.9*uBl)+uKeg.w*.0,clamp(sm,0.,.85)*mix(.45,1.,r));
         float nb=1.-exp(-d*uNeb); c=mix(c,uNF+vec3(.5,.6,.8)*uBl*.35,nb); gl_FragColor=vec4(c,uDeck); }` });
