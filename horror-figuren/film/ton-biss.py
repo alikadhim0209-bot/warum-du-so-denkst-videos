@@ -34,7 +34,7 @@ F = lambda n, lo=70, hi=7000: norm(filt(k(n), lo, hi)); stoff = norm(filt(k('sto
 def st_(t, d, g, pan=0., ab_=.2): leg(fx, t, stueck(stoff, ab_, d, min(.1, d/3), min(.3, d/2)), g, pan)
 summ = rms(filt(k('neonroehre'), 90, 3800)[int(1.5*SR):int(7.4*SR)]); regen = rms(filt(k('regen_fenster'), 200, 6000)[SR:9*SR]); schleife = lambda x, d: np.take(x, np.arange(int(d*SR)), mode='wrap')
 def band(x, t0, t1, g, ein=.05, aus=.05, ziel=None): leg(fx if ziel is None else ziel, t0, rand(schleife(x, t1 - t0), ein, aus), g)
-band(summ, 0, a('TUERZU'), .0035); regen = rms(filt(k('regen_fenster'), 120, 1500)[SR:9*SR]); band(regen, 0, a('TUERZU'), .0050, .02, .8); band(summ, a('TUERZU'), a('TUER13'), .0025); band(regen, a('L1', -.1), a('H3', -.3), .0040, .5, .8); band(regen, a('L4', -.2), ZT['rennt'], .0040, .5, .6)
+band(summ, 0, a('TUERZU', .5), .0035, .05, 1.0); regen = rms(filt(k('regen_fenster'), 120, 1500)[SR:9*SR]); band(regen, 0, a('TUERZU'), .0050, .02, .8); band(summ, a('TUERZU', -.5), a('TUER13', .6), .0025, 1.0, 1.2); band(summ, a('TUER13', -.6), ZT['still'], .0016, 1.2, .5); band(regen, a('L1', -.1), a('H3', -.3), .0040, .5, .8); band(regen, a('L4', -.2), ZT['rennt'], .0040, .5, .6)
 # Laute der Verwandelten: jeder nur seine eigene Aufnahme. laut(t, name, g, ab, dauer, pan, hoehe)
 LT = {}
 def laut(t, n, g, ab_=0., d=None, pan=0., q=1., wo='flur'):
@@ -120,6 +120,7 @@ st_(a('L9', .25), .5, .12); laut(w('L9', 5, .42), 'harms_leise', .13, .6, .7, .1
 # ---- Sie kommen: einer nach dem anderen, jeder mit seinem Laut, langsam lauter
 FOLGE_ = [('z1_leise', -.4), ('z2_leise', .0), ('harms_leise', .4), ('z3_leise', -.2), ('enno_leise', .1), ('haus_leise', .3), ('z4_leise', -.3)]
 for i, t in enumerate(np.arange(ende + .15, ZT['still'] - 1.0, .92)): n, p = FOLGE_[i % 7]; laut(t, n, .07 + .15*(t - ende)/(D - ende), (.3 + .8*(i//7)) % 2.4, 1.3, p)
+for i, t in enumerate(np.arange(ende + .55, ZT['still'] - .5, 1.16)): u_ = (t - ende)/(ZT['still'] - ende); treffer(fx, t, FLUR(filt(bund[i % 3][:int(.45*SR)]*np.linspace(1, 0, int(.45*SR)), 300, 3200 + 3800*u_)), .035 + .085*u_, -.25)
 for t in (ende + .5, ende + 2.1, a('WAHL', .4), a('WAHL', 1.4), a('WAHL', 3.9)): leg(fx, t, norm(rand(filt(k('neonroehre'), 90, 3800)[int(.45*SR):int(.8*SR)], .005, .08)), .04, .1)
 leg(fx, a('WAHL', .2), stueck(F('tuer_knarrt', 120, 3600), .35, 1.3, .1, .3), .085, .3); tr(a('WAHL', 3.35), norm(filt(ab('riegel_1', .3), 120, 6000)), .16, 'Hand am Riegel', .2, pruef=False); leg(fx, a('WAHL', 3.5), stueck(tief(F('tuer_knarrt', 120, 3600), .9), .5, 1.2, .1, .3), .07, .3)
 for t in (ZT['a'], ZT['b']): tr(t, norm(filt(k('schlag_tief')[:int(.5*SR)]*np.linspace(1, 0, int(.5*SR))**2, 40, 1200)), .20, 'Antwort', (-.2 if t == ZT['a'] else .2), 1.3, pruef=False)
