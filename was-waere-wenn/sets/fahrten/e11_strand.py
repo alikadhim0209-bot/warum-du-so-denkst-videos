@@ -50,4 +50,6 @@ if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf
     't_b_keil': ([((2.85, -10.55, .9), (1.28, -8.0, .34), 32), ((2.6, -10.2, .82), (1.28, -8.0, .36), 32)], [(1.12, -7.7, H_(1.12, -7.7), 1.05, -60, _D)]),
     # gruene Tuer halbnah: Zettel ankleben, Klinke anstecken, Aermel am Rahmen
     't_b_tuer': ([((-.5, -10.2, 1.12), (.95, -14, .4), 31), ((.1, -11.3, 1.05), (1.05, -14, .4), 31), ((.3, -11.55, 1.0), (1.05, -14, .42), 31)], [_G, (.42, -13.7, _z(.42, -13.7), 1.45, -40, _D)]),
+    # Holzkeil gross, das Bleistiftdreieck gut lesbar, DUs Schuhe dahinter
+    't_b_keilnah': ([((2.05, -8.95, .5), (1.32, -7.82, -.2), 38), ((1.93, -8.75, .43), (1.33, -7.83, -.2), 38)], []),
 })
