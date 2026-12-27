@@ -1,0 +1,42 @@
+"""Drehbuch "Entweder, oder", Fassung 3 (buecher/entweder-neu.md, pruefung/entweder-ali.md). Fuer plan-entweder4.py.
+FOLGE: ('KEY', Pause davor) = Satz, ('NAME', Dauer, {Satz: Versatz}) = Bildstelle mit Saetzen darin."""
+# Schnitte aus den neuen Aufnahmen: Schluessel -> (Rolle, Datei, von, bis, Text). Die alten Zeilen kommen aus film/stimme/entweder3-*.
+NEU = {
+  'KA': ('hana', 'hanaA', .56, 1.72, 'Tür auf.'), 'KB': ('hana', 'hanaA', 2.35, 3.12, 'Tür zu.'), 'KC': ('hana', 'hanaA', 3.52, 4.19, 'Licht aus.'), 'KD': ('hana', 'hanaA', 5.17, 5.92, 'Tür auf.'), 'KE': ('hana', 'hanaA', 6.32, 7.20, 'Tür zu.'), 'KF': ('hana', 'hanaA', 7.58, 8.40, 'Licht an.'),
+  'KG': ('hana', 'hanaA', 8.96, 9.76, 'Mama.'), 'KH': ('hana', 'hanaA', 10.16, 11.04, 'Oder ich.'), 'KI': ('hana', 'hanaA', 11.44, 12.12, 'Mama.'), 'KJ': ('hana', 'hanaA', 12.38, 13.20, 'Oder ich!'), 'EIS': ('hana', 'hanaA', 14.95, 16.48, 'Deine Hand ist eiskalt.'), 'VORBEI': ('hana', 'hanaA', 18.53, 19.9, 'Jetzt ist es vorbei.'),
+  'T1': ('hana', 'toete1', .08, 1.44, 'Ich töte ihn.'), 'T2': ('hana', 'toete1', 2.80, 3.88, 'Ich töte ihn.'), 'T3': ('hana', 'toete1', 4.96, 5.86, 'Ich töte ihn.'), 'T4': ('hana', 'toete1', 6.72, 7.72, 'Ich töte ihn!'), 'T5': ('hana', 'toete1', 8.64, 9.78, 'Ich töte ihn!'), 'T6': ('hana', 'toete1', 12.32, 13.85, 'ICH TÖTE IHN!'),
+  'SEHE': ('mila', 'milaA', .08, 2.16, 'Ich sehe alles, was dir wehtut.'), 'TRAG': ('mila', 'milaA', 3.57, 6.56, 'Trag sie immer. Dann bin ich immer bei dir.'), 'DENKT': ('mila', 'milaA', 7.83, 11.36, 'Deine Mama denkt, du bist krank. Ich glaube dir.'), 'NURMICH': ('mila', 'milaA', 12.16, 13.92, 'Du brauchst nur noch mich.'),
+  'BESSER': ('mila', 'milaA', 14.86, 15.96, 'Mir ging es nie besser.'), 'KOMME': ('mila', 'milaA', 16.93, 18.36, 'Gut. Ich komme mit.'), 'STILL': ('mila', 'milaA', 19.28, 21.75, 'Wenn es still wird, bin ich bei dir.'),
+  'RUFT': ('mila', 'milaB', .32, 1.20, 'Hana …'), 'GESAGT': ('mila', 'milaB', 2.00, 3.86, 'Ich hab doch gesagt, ich bin bei dir.'), 'WEHGETAN': ('mila', 'milaB', 4.88, 6.64, 'Er hat mir wehgetan, Hana.'), 'SCHLAEFT': ('mila', 'milaB', 7.73, 9.92, 'Er schläft. Drei Häuser weiter.'), 'STERBEN': ('mila', 'milaB', 10.91, 12.04, 'Er muss sterben.'),
+  'NEIN': ('mila', 'milaB', 13.04, 15.61, 'Nein … nein …'), 'LEBEN': ('mila', 'milaB', 15.76, 17.32, 'Lass Mama am Leben.'), 'ZUSCHAUT': ('mila', 'milaB', 18.47, 21.15, 'Töte den, der gerade zuschaut.'),
+  'KNEIN': ('ken', 'ken', .96, 1.88, 'Nein, nein!'), 'GELACHT': ('ken', 'ken', 3.28, 5.68, 'Sie wollte das! Sie hat dabei gelacht!'), 'GUT': ('erika', 'erika', .32, 2.80, 'Mila? Geht es Ihnen nicht gut?'), 'LUEGT': ('links', 'links', .32, 1.48, 'Sie lügt.'), 'RAUS': ('rechts', 'rechts', .24, 2.00, 'Raus mit ihr! Raus!'), 'TML': ('links', 'links', 2.48, 4.0, 'Töte Mama.'), 'TMR': ('rechts', 'rechts', 3.20, 4.62, 'Töte Mama.'),
+}
+HALB = {'H6': 2}   # nur der erste Satz (Woerter 0..2)
+FOLGE = [
+  # 1 Anfang: Kens Wohnzimmer
+  ('WACHT', 1.1), ('K4', 0), ('H0', .25), ('WURF', 2.55), ('H1', .20), ('K0', .55), ('FERNSEHER', 2.9),
+  # 2 Tag 1
+  ('KLINGEL', 5.6), ('E0', .1), ('M0', .25), ('TREPPE', 1.0), ('L0', .1), ('R0', .1), ('H2', .15),
+  ('TUER', 17.4, {'KA': 2.75, 'KB': 4.35, 'KC': 6.55, 'KD': 8.65, 'KE': 9.85, 'KF': 11.75, 'KG': 13.0, 'KH': 13.95, 'KI': 14.95, 'KJ': 15.70}),
+  ('KOMMT', 3.5), ('NIMMT', 3.1), ('M1', .1), ('M5', .2), ('SCHEIBE', 2.9), ('H4', .1), ('SEHE', .35), ('HEREIN', 1.7), ('E3', 0),
+  # 3 Tag 3
+  ('ESSEN', 2.1), ('E2', 0), ('H5', .25), ('BETT', 3.6), ('TRAG', 0), ('BAD', 1.0), ('LUEGT', 0), ('RAUS', .1), ('H10', .1),
+  # 4 Tag 5
+  ('NACHT', 3.5), ('DENKT', 0), ('FASST', 1.7), ('EIS', 0), ('NURMICH', .3), ('MORGENS', 1.9), ('GUT', 0), ('BESSER', .7), ('STARR', 1.0),
+  # 5 Tag 7
+  ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.3), ('STILL', 0), ('GEHEN', 5.4),
+  # 6 Sie spuert es
+  ('SPUELT', 4.4), ('RUFT', 0), ('STOCKT', 4.0), ('H6', 0), ('AUGEN', 2.4),
+  # 7 Geist
+  ('GEISTS', 2.4), ('GESAGT', 0), ('GEISTF', 4.6), ('WEHGETAN', 0), ('GEISTB', 3.6), ('SCHLAEFT', 0), ('GEISTH', 3.0), ('STERBEN', 0),
+  ('SECHS', 25.4, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
+  # 8 Kens Haus
+  ('WEG', 4.2), ('KENTUER', 3.4), ('BINDET', 6.6), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 1.6), ('GELACHT', 0), ('K6', .45), ('LACHT', 16.2), ('KREISELT', 3.0),
+  # 9 Schluss
+  ('DANACH', 4.0), ('VORBEI', 0), ('PAUSE', 2.6), ('REIF', 1.8), ('VIER', 4.4), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 2.7), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.2), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
+]
+MIT = {'TMR': ('TML', .02)}   # gleichzeitig mit einem anderen Satz
+FILTER = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'
+FPS, NACH = 30, 0
+# Pegel gegen die normale Sprechlautheit (1 = -18.8 dB). Die sechs: jede mindestens 3 dB lauter als die davor
+LAUT = {'T1': .16, 'T2': .245, 'T3': .39, 'T4': .62, 'T5': .98, 'T6': 1.55, 'RUFT': .55, 'SCHLAEFT': .85, 'E1': .5, 'NEIN': .85, 'KA': .55, 'KB': .6, 'KC': .65, 'KD': .75, 'KE': .8, 'KF': .85, 'STILL': .8, 'EIS': .9, 'VORBEI': .8}
