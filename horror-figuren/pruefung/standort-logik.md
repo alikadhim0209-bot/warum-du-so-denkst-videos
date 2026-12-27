@@ -58,4 +58,4 @@ Zeiten sind Filmzeiten. klein = eine Einstellung anpassen und neu rechnen. groß
 | 1:43 bis 1:45 | beide fallen ins Wasser | Seil | 2, 11 |
 | 1:45 bis 1:48 | Handy liegt auf dem Steg | – | 1, 3 |
 
-Ton: gemessen, nicht angehört. Die Lücke bei 1:05 bis 1:07 ist gefüllt. Ganz still ist es nur noch kurz vor dem Schluss (1:33,5 bis 1:34,3 und 1:43,3), das sind Pausen vor dem Schreck.
+Ton: gemessen, nicht angehört. Die Lücke bei 1:05 bis 1:07 ist gefüllt. Ganz still ist es nur noch in kurzen Pausen: 1:33,5 bis 1:34,3 (bis auf einen Moment), dazu je eine Viertelsekunde bei 1:23,8, 1:31,8 und 1:43,3.
