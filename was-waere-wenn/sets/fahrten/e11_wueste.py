@@ -27,5 +27,14 @@ F = {
     't_rotnah': ([((2.3, -3.1, 1.4), (4.9, -1.1, 1.08), 31), ((2.65, -2.85, 1.35), (4.9, -1.1, 1.1), 31)], [_rot, (4.9, -1.45, 0, 1.45, 80, _D)]),
     # Flug ueber die Duenen herunter zur Huette
     't_flug': ([(tuple(a + (b - a) * i / 8 for a, b in zip((-17, -24, 11.5), (-4.6, -7.4, 2.0))), tuple(a + (b - a) * i / 8 for a, b in zip((-1, 6, 1.0), (.6, 0, 1.45))), 25 + i / 4) for i in range(9)], [_T, _rot, _du, _bote]),
+    # ---- Kapitel 01, Bau (Teil A), nur ergaenzt ----
+    # ganz nah: schwarzer Ring und Klinke an der Huettentuer, DUs Gesicht rechts angeschnitten
+    't_a_ring': ([((-.22, -1.12, 1.2), (.4, -.1, 1.04), 32), ((-.04, -.98, 1.16), (.42, -.1, 1.03), 32)], [_T, (.78, -.42, 0, 1.45, 150, _D)]),
+    # DU ruettelt noch mal, Gesicht zu uns, rechts tief dahinter die Duenen: dort laeuft unscharf die rote Tuer
+    't_a_fern': ([((-1.75, -1.0, 1.28), (.55, -.36, 1.12), 31), ((-1.45, -1.05, 1.27), (.6, -.4, 1.13), 31)], [_T, (.76, -.42, 0, 1.45, 160, _D), ('tuer', 9, 1.2, 0, -90, '#d8362f')]),
+    # von oben auf das Klemmbrett, dahinter unscharf die untere Haelfte der Huettentuer (Hausschuhe laufen zurueck)
+    't_a_block': ([((.0, -2.75, 1.62), (-.22, -1.0, .72), 31), ((-.06, -2.6, 1.6), (-.2, -1.0, .74), 31)], [_T, (-.25, -1.25, 0, 1.45, 215, _D), (-1.1, -1.75, 0, 1.85, 30, _B)]),
+    # nah auf den Paketboten
+    't_a_bote': ([((.35, -1.95, 1.42), (-1.35, -1.55, 1.42), 33), ((.12, -1.9, 1.44), (-1.35, -1.55, 1.44), 33)], [(-1.35, -1.55, 0, 1.85, -10, _B)]),
 }
 fahrten('e11_wueste', F)

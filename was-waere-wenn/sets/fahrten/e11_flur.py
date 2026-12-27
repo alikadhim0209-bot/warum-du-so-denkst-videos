@@ -43,3 +43,13 @@ else:
     _F('becker', *zug((.35, -9.05, 1.5), (2.7, -9.9, 1.25), (.75, -9.15, 1.46), (2.75, -9.88, 1.28), 28, 2), puppen=[P(MAMA, 1.95, -10.1), P(BECKER, 2.95, -9.85)])
     # 16 opa: Mama vor OPAs Tuer, Besetzt! (Kap. 15)
     _F('opa', *zug((1.75, -9.0, 1.48), (.62, -11.4, 1.2), (1.5, -9.4, 1.45), (.62, -11.4, 1.24), 28, 2), puppen=[P(MAMA, .85, -10.65)])
+if ANSICHT == 'a':
+    # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
+    _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
+# ---------- Teil A, Kapitel 03 und 05 ----------
+if ANSICHT == 't':
+    # a_zahn: rueckwaerts vor DU her, dann schraeg auf die Wohnzimmertuer (03, Zahnarzt)
+    _F('a_zahn', *zug((1.35, -7.7, 1.42), (.8, -4.0, 1.06), (1.82, -6.75, 1.36), (.2, -4.85, 1.06), 28, 3), puppen=[P(DU, .75, -5.1)])
+if ANSICHT in ('t', 'a'):
+    # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
+    _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])
