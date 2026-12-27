@@ -30,10 +30,12 @@ FOLGE = [
   # 7 Geist
   ('GEISTS', 4.0), ('GESAGT', 0), ('GEISTF', 6.0), ('WEHGETAN', 0), ('GEISTB', 5.2), ('SCHLAEFT', 0), ('GEISTH', 4.6), ('STERBEN', 0),
   ('SECHS', 26.6, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
+  # Messer aus dem Block, barfuss zur Haustuer hinaus (Tuer bleibt offen)
+  ('MESSER', 3.6), ('HINAUS', 3.8),
   # 8 Kens Haus
   ('WEG', 6.0), ('KENTUER', 4.6), ('BINDET', 10.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 3.4), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.4),
   # 9 Schluss
-  ('DANACH', 5.6), ('VORBEI', 0), ('PAUSE', 3.6), ('REIF', 1.8), ('VIER', 6.0), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 4.0), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
+  ('HEIM', 4.0), ('DANACH', 5.6), ('VORBEI', 0), ('PAUSE', 3.6), ('REIF', 1.8), ('VIER', 6.0), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 4.0), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
 ]
 MIT = {'TMR': ('TML', .02)}   # gleichzeitig mit einem anderen Satz
 FILTER = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'
