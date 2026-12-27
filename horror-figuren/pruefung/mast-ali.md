@@ -30,3 +30,6 @@ Grundlage: fertiger Film @9068fbb, 2:04. **Grafikstil, Charaktere, Atmosphäre, 
 
 ## Abschluss, wörtlich von Ali
 „Setze wirklich ALLE genannten Korrekturen vollständig um. Behebe die zugrunde liegenden Animations-, Anatomie- und Kollisionsfehler dauerhaft, damit sie auch in anderen Szenen und Bewegungsabläufen nicht erneut auftreten.“ Danach das ganze Video Bild für Bild prüfen auf: schwebende Gegenstände, fehlenden Kontakt zwischen Händen und Gegenständen, Finger durch Objekte, verschwindende Körperteile, fehlende oder falsche Arme, unnatürliche Hand- und Fingerhaltung, Durchdringen von Wänden und Kleidung, unrealistische Fingernägel, uneinheitliches Charakterdesign, unnatürliche und abrupte Bewegungen. Die Zeiten sind Beispiele, dieselben Fehler überall suchen. Alles, was funktioniert, bleibt. „Kontrolliere nach der Umsetzung jeden einzelnen Punkt erneut.“
+
+## Ergebnis (27.12.)
+Fertig: `df084fc18cbd501dc3250b7232334bcb76454713/horror-figuren/sirene.mp4`, 2:10. Alle 8 Punkte umgesetzt und in dichten Bildfolgen geprüft, Schreckton bestanden. Zusätzlich behoben: Tränen verschwanden bei 1:37 im Schnitt, Gesicht wirkte dort wie ein Grinsen. Offen, nur weit hinten: leichtes Fußrutschen der Dorfleute 1:53 bis 1:54. Nicht eingeplant, wartet auf Alis Urteil. Für andere Filme nutzbar: `web/traenen.js` auf claude/kurz-sirene.
