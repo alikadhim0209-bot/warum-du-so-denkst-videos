@@ -27,7 +27,7 @@ aus_ = ((0, a('DIELE')), (FL, FE), (TH, D))   # Szenen draussen
 ME = [rms(filt(k(f'brandung_{i}'), 90, 6000)) for i in (1, 2, 3, 4)]; MD = [rms(filt(k(f'brandung_{i}'), 70, 520)) for i in (1, 3)]; WI = rms(filt(k('wind'), 150, 1500)); RE = rms(filt(k('regen_fenster'), 500, 5200)); TS = rms(filt(k('turm_sturm'), 110, 3600))
 teppich(um, ME[0], 0, a('DIELE'), [(0, 1), (2.9, 1), (3.2, .55), (9.3, .55), (9.6, 1.1), (a('DIELE'), 1.1)], .020, 2, 0, .02, .10); teppich(um, WI, 0, a('DIELE'), [(0, 1), (13, 1)], .008, 1, 0, .02, .1)
 teppich(um, MD[0], a('DIELE'), FL, [(a('DIELE'), .8), (T1, 1.2), (FL, 1.5)], .010, 3, 0, .1, .08); teppich(um, RE, a('DIELE'), FL, [(a('DIELE'), .7), (FL, 1)], .0034, 1, .3, .1, .08)
-teppich(um, ME[1], FL, FE, [(FL, 1), (FE, 1)], .026, 5, 0, .04, .06); teppich(um, TS, FL, FE, [(FL, 1), (FE, .8)], .016, 2, 0, .04, .06)
+teppich(um, ME[1], FL, FE, [(FL, 1), (FE, 1)], .020, 5, 0, .04, .06); teppich(um, TS, FL, FE, [(FL, 1), (FE, .8)], .013, 2, 0, .04, .06)
 teppich(um, MD[1], FE, TH, [(FE, 1.2), (a('L2'), 1.5), (TB, 1.9), (TH, 2.2)], .010, 7, 0, .06, .05); teppich(um, RE, FE, TH, [(FE, .9), (TH, 1.3)], .0036, 9, -.3, .06, .05)
 IN = lambda x: np.interp(x, [TE + 1.6, TE + 2.5, TE + 2.55, a('LICHT') - .03, a('LICHT'), a('KOEPFE') - .02, a('KOEPFE'), a('L4', -.12), a('L4', -.10), a('STILL3', -.12), a('STILL3', -.08), W_ - .06, W_ - .04], [1, 1, .4, .4, 1, 1, .45, .45, 1.05, 1.05, .4, .45, 1.5])
 kn = [(x, float(IN(x))) for x in np.arange(TH, D + .05, .05)]
