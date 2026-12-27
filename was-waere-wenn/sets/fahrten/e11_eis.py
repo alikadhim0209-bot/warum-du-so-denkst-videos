@@ -61,3 +61,5 @@ if 'alle' not in sys.argv: fahrten('e11_eis', {
     # b_durch: genau hinter den Paaren, rechter Tuerpfosten frei
     't_b_durch': ([((6.05, -9.2, 1.6), (5.85, -5.3, 1.05), 30), ((6.1, -8.7, 1.52), (5.9, -5.3, 1.04), 30)], [_G]),
 })
+# b_thermo2: zwischen den Gelaendern hindurch auf Tuer und Thermometer, nichts davor
+if 'alle' not in sys.argv: fahrten('e11_eis', {'t_b_thermo2': ([((-.12, -3.05, 1.72), (.50, -.1, 1.52), 35), ((.08, -2.8, 1.70), (.54, -.1, 1.53), 35)], [_T, (.40, -.48, Z0, 1.45, 40, _D)])})
