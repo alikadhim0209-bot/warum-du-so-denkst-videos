@@ -65,7 +65,7 @@ if ANSICHT == 's':
             box(0, SY0 + .03, 2.24, 1.3, .06, .3, mat('#5f9f7a', .5), .03); bau(lambda: text('AUSGANG', 0, 0, 0, .22, '#fff6e2', extrude=.006, font=FN), 0, SY0 + .066, 2.31, 180)
             bau(lambda: fotokinder(.5, .4, 0), -1.4, SY0, 1.5, 180); bau(lambda: bild(0, 0, 0, .46, .4, 2), 1.4, SY0, 1.5, 180)
             box(0, SY0 - .55, .001, 1.5, .7, .012, mat('#8a6a50', 1, noise=.35, noise_scale=60), .004)                       # Fussmatte
-            for s in (-1, 1):                                                                                                     # Schulfront von aussen
+            for s in (1,):                                                                                                        # Schulfront von aussen (links wuerde sie vor den Flurfenstern stehen)
                 box(s * 5.0, SY0 - .2, 0, 8.05, .14, 3.5, mat('#d9a458', .9, noise=.08), 0); box(s * 5.0, SY0 - .23, 0, 8.05, .14, .7, mat('#b86a44', .9, noise=.12), .01)
                 box(s * 3.3, SY0 - .3, 1.0, 1.7, .06, 1.5, mat('#f0dcb4', .7), .01); box(s * 3.3, SY0 - .32, 1.08, 1.54, .06, 1.34, mat('#7fb0c9', .2, emit=.1), 0); box(s * 3.3, SY0 - .34, 1.08, .06, .07, 1.34, mat('#f0dcb4', .7), 0)
             # Hof: Platten, Rasenkante, Hecke, Baeume
@@ -97,7 +97,7 @@ if ANSICHT == 's':
             for x, y in ((-2.6, -5.2), (2.5, -4.6)):                                                                              # Kuebel mit Buesche
                 cyl(x, y, 0, .3, .42, mat('#c9764a', .8, noise=.1), r2=.36, bevel=.02); ball(x, y, .68, .38, mat('#5a9a50', .95, noise=.3), lumpy=.3, sub=3)
             T = Matrix.Rotation(math.pi, 4, 'Z')
-            for o in aussicht(-22, 22, 21, -1.5, 13, 't'):
+            for o in aussicht(-75, 45, 21, -1.5, 13, 't'):
                 o.matrix_basis = T @ o.matrix_basis
     _s = [P((1.3 + .06 * (i % 3), ('#2f8f8f', '#d9624a', '#f2b63c', '#5f8fb0', '#8a6f9a')[i % 5]), .6 - .1 * (i % 2), 6.1 - i * .72) for i in range(22)]
     # b_schalter: DU rechts neben der Schultuer, davor die Schlange bis hinaus auf den Hof

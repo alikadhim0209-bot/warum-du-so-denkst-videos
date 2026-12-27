@@ -12,3 +12,7 @@ _F('teller', *zug((-.2, -1.0, 1.4), (1.1, 2.2, 1.12), (.55, -.35, 1.38), (1.85, 
 _F('kluft', *zug((1.5, -2.3, 1.4), (-.35, .6, 1.05), (.5, -2.15, 1.4), (-.35, .6, 1.08), 29, 3), puppen=[P(MAMA, -.55, .85), P(DU, .75, .25)])
 # suchen: Kuehlschrank, Herdzeile, Waschmaschine quer (15)
 _F('suchen', *zug((-1.2, -1.3, 1.35), (-2.9, 1.9, 1.05), (.9, -1.3, 1.35), (2.95, 2.0, .95), 27, 5), puppen=[P(DU, -2.75, 1.25)])
+# ---------- Teil A, Kapitel 03 ----------
+if ANSICHT == 't':
+    # a_kuehl: Blick aus dem Kuehlschrank in die Kueche (das Kuehlschrankinnere malt die Engine)
+    _F('a_kuehl', *zug((-2.95, 1.5, 1.3), (-.2, -1.6, 1.05), (-2.9, 1.42, 1.28), (.1, -1.6, 1.05), 24, 2), puppen=[P(DU, -2.1, .55)])

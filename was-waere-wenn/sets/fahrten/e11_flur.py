@@ -50,3 +50,13 @@ if ANSICHT == 'n':                                                  # Teil B, Ka
     _F('b_paar', *zug((3.35, -1.2, 1.12), (.55, -1.0, .86), (2.9, -1.1, 1.05), (.52, -.9, .86), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, .85, -1.8)], ohne=_r)
     # b_zehen: tief ueber den Dielen auf die nackten Fuesse, rechts kommt die Farbe unter der Tuer hervor
     _F('b_zehen', *zug((1.35, .28, .46), (.36, -.52, .09), (1.12, .1, .38), (.4, -.56, .09), 32, 2), puppen=[P(DU, .5, -.72)], ohne=_h)
+if ANSICHT == 'a':
+    # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
+    _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
+# ---------- Teil A, Kapitel 03 und 05 ----------
+if ANSICHT == 't':
+    # a_zahn: rueckwaerts vor DU her, dann schraeg auf die Wohnzimmertuer (03, Zahnarzt)
+    _F('a_zahn', *zug((1.35, -7.7, 1.42), (.8, -4.0, 1.06), (1.82, -6.75, 1.36), (.2, -4.85, 1.06), 28, 3), puppen=[P(DU, .75, -5.1)])
+if ANSICHT in ('t', 'a'):
+    # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
+    _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])

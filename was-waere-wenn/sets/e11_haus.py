@@ -866,8 +866,8 @@ def wanderstab(l=1.45):
     tube([(.0, -.025, l - .16), (.03, -.05, l - .28), (.0, -.03, l - .36)], .004, '#5a3a28')
 
 
-def nils(v, tuerwand=True, dahinter='flur', bett_=True, himmel=None):
-    """v: a Abend, l letzter Tag (Sonntag kurz vor sechs), n (nur fuer den Schnitt) wie a ohne Lampe."""
+def nils(v, tuerwand=True, dahinter='flur', bett_=True, himmel=None, aus=False):
+    """aus: Lampen und Lichterkette aus (Tag). v: a Abend, l letzter Tag (Sonntag kurz vor sechs), n (nur fuer den Schnitt) wie a ohne Lampe."""
     wa = mat(SALB, .9, noise=.05, noise_scale=1.4)
     leer = v == 'l'
     with grp('nboden'):
@@ -916,7 +916,7 @@ def nils(v, tuerwand=True, dahinter='flur', bett_=True, himmel=None):
         nw(lambda: bettbord(v), 'b', -2.3, 1.42)
         if not leer:
             nw(lambda: poster(1, .5, .66), 'b', -4.35, 1.4)
-            lichterkette()
+            lichterkette(aus)
         nw(lambda: bau(lambda: fotokinder(.36, .28, 4, EICHE), 0, 0, 0), 'b', -1.18, 1.38)
         # Holzlager: hoch in der Ecke hinter dem Bett
         nw(lambda: holzregal(v), 'b', -4.2, 0) if False else None
@@ -931,8 +931,8 @@ def nils(v, tuerwand=True, dahinter='flur', bett_=True, himmel=None):
             loch('nils', -.05, 0, 90, '#7a8f5f', '#8fa574')
     with grp('nlampen'):
         # Werkstattlampe ueber der Hobelbank, Deckenlampe
-        haengelampe(-3.9, .85, 1.95, NH, '#3f6f5f', .24, 0 if v == 'n' else 3.0, 0)
-        haengelampe(-1.7, .5, 2.12, NH, '#d9a03c', .2, 0 if v == 'n' else 2.4, 0)
+        haengelampe(-3.9, .85, 1.95, NH, '#3f6f5f', .24, 0 if v == 'n' or aus else 3.0, 0)
+        haengelampe(-1.7, .5, 2.12, NH, '#d9a03c', .2, 0 if v == 'n' or aus else 2.4, 0)
     with grp('nkram'):
         # Buendel auf dem Hocker neben der Tuer, Stab in der Ecke
         if leer:
@@ -1008,7 +1008,7 @@ def bettbord(v):
     prism([(-.05, 0), (.05, 0), (.05, .028)], .04, b, (.55, -.12, z))
 
 
-def lichterkette():
+def lichterkette(aus=False):
     """Kette aus kleinen warmen Lampen laengs ueber dem Bett."""
     P_ = []
     for k in range(4):
@@ -1020,7 +1020,7 @@ def lichterkette():
     tube(P_, .004, '#4a3a30')
     for i, p in enumerate(P_[1:-1]):
         if i % 2 == 0:
-            o = ball(p[0], p[1] + .012, p[2] - .025, .017, mat('#ffdc9a', .4, emit=3.2), scale=(1, 1, 1.35), sub=2); o.visible_shadow = False
+            o = ball(p[0], p[1] + .012, p[2] - .025, .017, mat('#f6e2b4', .35) if aus else mat('#ffdc9a', .4, emit=3.2), scale=(1, 1, 1.35), sub=2); o.visible_shadow = False
 
 
 def nachttisch_nils(v):
@@ -1073,6 +1073,14 @@ def nilslicht(v, meer=False):
         flaechenlicht(NX0 + .1, .9, 1.7, 1.3, 1.0, 8, '#c9a0d8', (-1, .8, .6)); flaechenlicht(-2.4, .85, 2.44, 3.6, 3.4, 16, '#ffe2bc', (-2.4, .85, 0))
         point(-3.9, .85, 1.86, 20, '#ffd296', .11); spot(-3.9, .85, 1.95, (-3.95, .85, 0), 95, '#ffd59c', 110, .7, .11)
         point(-1.7, .5, 2.02, 17, '#ffdfb0', .13); spot(-1.7, .5, 2.12, (-1.7, .5, 0), 62, '#ffd8a4', 120, .8, .13)
+    elif v == 't':                                                                      # Tag: warme Sonne schraeg durchs Werkstattfenster auf Hobelbank und Laeufer, kuehles Himmelslicht, Lampen aus
+        bl._world('#eaf2ff', '#eaf2ff', .62)
+        bl._sun((58, 0, -104), 8.5, '#ffe2b0', .7)
+        dach(NX0 - .3, NX1 + 2.4, NY0 - .3, NY1 + .3, NH + .12)
+        flaechenlicht(NX0 + .1, .9, 1.7, 1.3, 1.0, 34, '#d6e8ff', (-1, .7, .6)); flaechenlicht(-2.4, .85, 2.44, 3.6, 3.4, 26, '#f4f3ee', (-2.4, .85, 0))
+        with grp('bahn'):
+            for i, y in enumerate((.42, .9, 1.36)):
+                lichtbahn([((NX0 + .05, y, 1.2), (NX0 + .05, y, 2.08))], (.823, -.205, -.53), 3.6, '#ffe6bc', (.035, .05, .04)[i])
     elif v == 'l':
         bl._world('#ffecd8', '#ffecd8', .62)
         bl._sun((70, 0, -99), 9.0, '#ffba74', .8)                                       # tiefe Abendsonne durchs Werkstattfenster auf die Tuerwand
