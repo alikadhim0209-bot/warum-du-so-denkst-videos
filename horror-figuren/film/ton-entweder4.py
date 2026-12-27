@@ -10,7 +10,7 @@ B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); KS =
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
 _k = {}
 def k(n):
-    if n not in _k: x = lade(next(q for q in (f'{KL}/{n}.ogg', f'{KS}/{n}.mp3') if os.path.exists(q))); _k[n] = x/np.abs(x).max()
+    if n not in _k: x = lade(next(q for q in (f'{KL}/{n}.ogg', f'{KS}/{n}.mp3', f'{KS}/{n}.ogg') if os.path.exists(q))); _k[n] = x/np.abs(x).max()
     return _k[n]
 def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = min(len(x)//2, max(1, int(ein*SR))), min(len(x)//2, max(1, int(aus*SR))); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
 norm = lambda x: x/np.abs(x).max()
@@ -18,7 +18,7 @@ st = lambda n, t0, t1, ein=.01, aus=.05: norm(rand(k(n)[int(t0*SR):int(t1*SR)], 
 tempo = lambda x, q: np.interp(np.arange(0, len(x) - 1, q), np.arange(len(x)), x)
 def hall(x, d=.5, hell=2600, g=.2): r = np.random.default_rng(2).standard_normal(int(d*SR)); h = filt(r*np.exp(-np.arange(len(r))/SR*6.9/d), 160, hell); h /= np.sqrt((h**2).sum()); y = np.pad(x, (0, len(h))); return y + g*fftconvolve(y, h)[:len(y)]
 eb = lambda x: x/np.sqrt((x**2).mean() + 1e-12)
-fx, at, mus, wz = (np.zeros((N, 2)) for _ in range(4)); EV = []
+fx, at, mus, wz = (np.zeros((N, 2), np.float32) for _ in range(4)); EV = []
 def leg(z, t, x, g, pan=0.):
     i = int(t*SR); v = max(0, -i); i = max(0, i); x = x[v:v + max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 def tr(t, x, g, name, pan=0., q=1., pruef=True): treffer(fx, t, x, g, pan, q); EV.append([round(float(t), 3), name]) if pruef else None
@@ -88,7 +88,7 @@ for z, i in (('KG', 0), ('KH', 0), ('KI', 0), ('KJ', 0)): tr(w(z, i, -.01), hals
 SP = {}
 for n in ('hana', 'ken', 'erika', 'mila', 'links', 'rechts'): x = sf.read(f'{B}/spur_{n}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); SP[n] = np.pad(x[:N], (0, max(0, N - len(x))))
 stk = lambda n, t0, t1: rand(SP[n][int(t0*SR):int(t1*SR)], .04, .08)
-OH, RISS = TU + 15.9, a('NIMMT', 2.35); L_, R_, hG, hB = stk('links', a('L0'), e('L0')), stk('rechts', a('R0'), e('R0')), stk('hana', a('KG'), e('KG')), stk('hana', a('KH'), e('KH')); chaos = np.zeros((N, 2)); t = OH; i = 0
+OH, RISS = TU + 15.9, a('NIMMT', 2.35); L_, R_, hG, hB = stk('links', a('L0'), e('L0')), stk('rechts', a('R0'), e('R0')), stk('hana', a('KG'), e('KG')), stk('hana', a('KH'), e('KH')); chaos = np.zeros((N, 2), np.float32); t = OH; i = 0
 while t < RISS: x, p = [(L_, -.95), (hG, -.35), (R_, .95), (hB, .35)][i % 4]; leg(chaos, t, x, .42, p); t += .42 - .12*(t - OH)/(RISS - OH); i += 1
 for n, p in (('fluestern_1', -.8), ('fluestern_3', .8)): leg(chaos, OH, eb(filt(k(n), 300, 6000))[:int((RISS - OH)*SR)], .045, p)
 chaos *= (np.interp(T, [OH, OH + 1.6, KO + 1, RISS - .5, RISS + .6], [.25, .75, .8, .9, 0]))[:, None]
@@ -157,7 +157,7 @@ LI = a('LICHT'); UHR(LI, a('ERSCHEINT', 1.2), .05); tr(LI + .12, st('lichtschalt
 def spur(q, t0, t1, kurve, g, ab_=0., lo=32, hi=3200, pan=0., ein=.8, aus=.5):
     x = k(q)[int(ab_*SR):]; x = np.concatenate([x]*(1 + int((t1 - t0)*SR)//len(x))); x = filt(x[:int((t1 - t0)*SR)], lo, hi); x = eb(x); z = t0 + np.arange(len(x))/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), min(ein, len(x)/SR/3), min(aus, len(x)/SR/3)), g, pan)
 S1, S2, S3 = w('H1', 0, .0), AU + 1.05, HI[0]; H1_ = S1 - .3
-spur('spannung_teppich_1', 0, H1_, [(0, 1.), (H1_, 1.4)], .020, 1, ein=.05); spur('herz_schneller_1', .1, H1_ - .1, [(.1, .7), (H1_, 1.3)], .018, 2, 30, 1400)
+spur('spannung_teppich_1', 0, H1_, [(0, 1.), (H1_, 1.4)], .020, 1, ein=.05)
 spur('drone_dunkel', a('K0', -.1), e('FERNSEHER', .1), [(a('K0'), .5), (a('FERNSEHER'), .9), (e('FERNSEHER'), 1.6)], .020, 4, 32, 800)
 spur('spannung_teppich_1', KG, TU + .5, [(KG, .35), (TR, .9), (TU, .7)], .016, 0, 40, 2400, ein=1.5, aus=1.5); spur('spannung_teppich_2', TU, OH + .6, [(TU, .4), (TU + 8, .8), (OH, 1.3)], .017, 0, 40, 2400, ein=1.5, aus=.8); spur('geigen_steigen_1', OH - 4, RISS, [(OH - 4, .15), (OH + 1, .8), (RISS - .6, 1.2)], .012, 3, 200, 6000, ein=2, aus=1.2)
 spur('drone_dunkel', SB, a('H4'), [(SB, .7), (SB + 1.4, 1.3), (a('H4'), .5)], .018, 2, 32, 700); spur('spannung_teppich_2', a('BETT'), e('H10'), [(a('BETT'), .35), (BA, .8), (e('H10'), 1.3)], .016, 8, 32, 2400)
@@ -165,22 +165,22 @@ spur('drone_dunkel', NA, e('NURMICH', .2), [(NA, .6), (a('FASST'), 1.1), (e('NUR
 spur('drone_dunkel', TK, GE, [(TK, .6), (a('K1'), 1.), (GH, .9), (GE, 1.5)], .020, 9, 32, 700, aus=.1); spur('geigen_steigen_2', GH + 3, GE - .2, [(GH + 3, .2), (GE - .2, 1.2)], .011, 5, 200, 5000, aus=.05)
 spur('drone_dunkel', GS, e('SCHLAEFT'), [(GS, .5), (GS + 2, 1.2), (GF, .6), (GF + 2, 1.3), (GB, .6), (GB + 3, 1.2)], .021, 1, 32, 800); spur('spannung_teppich_1', GF, SX + 2, [(GF, .5), (GB, .7), (SX, 1.)], .014, 3, 32, 2400)
 spur('geigen_steigen_1', a('T3'), a('T6', -.5), [(a('T3'), .15), (a('T5'), .8), (a('T6', -.5), 1.6)], .013, 3, 200, 6500, ein=2, aus=.05); spur('drone_dunkel', SX, e('SECHS'), [(SX, .7), (a('T5'), 1.2), (e('SECHS'), 1.4)], .020, 11, 32, 700)
-spur('drone_dunkel', WG, KT + 4, [(WG, .9), (WG + 3, 1.3), (KT + 4, 1.0)], .021, 1, 32, 800); spur('spannung_teppich_2', KT + 1, K3, [(KT + 1, .5), (K3, 1.2)], .017, 3, 32, 2600, ein=1.5, aus=.4); spur('geigen_steigen_1', K3, S3 - .7, [(K3, .15), (ZR, .6), (K6, .8), (S3 - .7, 2.)], .013, 1, 180, 6500, ein=2, aus=.03); spur('herz_schneller_2', K3, S3 - .7, [(K3, .6), (S3 - .7, 1.8)], .020, 3, 30, 1400, aus=.03)
+spur('drone_dunkel', WG, KT + 4, [(WG, .9), (WG + 3, 1.3), (KT + 4, 1.0)], .021, 1, 32, 800); spur('spannung_teppich_2', KT + 1, K3, [(KT + 1, .5), (K3, 1.2)], .017, 3, 32, 2600, ein=1.5, aus=.4); spur('geigen_steigen_1', K3, S3 - .7, [(K3, .15), (ZR, .6), (K6, .8), (S3 - .7, 2.)], .013, 1, 180, 6500, ein=2, aus=.03)
 spur('spannung_teppich_2', HI[0] + 1.6, LA + 15.1, [(HI[0] + 1.6, .8), (LA + 15.1, 1.5)], .018, 9, 32, 2600, aus=.05); spur('drone_dunkel', KR, a('LICHT'), [(KR, .5), (DA, .7), (e('PAUSE'), .8), (VI, 1.2), (e('VIER'), 1.6)], .019, 3, 32, 700); spur('spannung_teppich_1', LI, a('ERSCHEINT', 3.), [(LI, .5), (a('TML'), 1.), (a('ERSCHEINT', 1.), 1.2), (a('ERSCHEINT', 3.), .3)], .016, 6, 32, 2600, aus=1.4)
 # ---- Herzrasen vorn, wo jemand Angst hat
-herz = np.zeros((N, 2)); hz = einzeln(filt(k('mensch-herzschlag_laut'), 32, 1500))
-def rasen(P, g=.30):
+herz = np.zeros((N, 2), np.float32); SCHL = []; _h = k('herzschlag_handy'); HZ = [[norm(rand(_h[int((q - .035)*SR):int((q + .165)*SR)], .006, .06)) for q in L] for L in ((.26, 1.19, 2.11, 3.02, 3.92, 4.91), (.50, 1.42, 2.34, 3.26, 4.17, 5.14))]   # fuers Handy: Klopfen auch ueber 250 Hz
+def rasen(P, g=.52):
     t = P[0][0]; i = 0; za, st_, te = zip(*P)
     while t < P[-1][0]:
-        x = norm(rand(hz[i % len(hz)][:int(.34*SR)], .004, .10)); leg(herz, t, x, g*np.interp(t, za, st_)); leg(herz, t + .30*60/np.interp(t, za, te), x, .62*g*np.interp(t, za, st_)); t += 60/np.interp(t, za, te); i += 1
-rasen([(a('K0', .1), .9, 122), (a('FERNSEHER'), .9, 128), (e('FERNSEHER', -.3), 1.15, 140)]); rasen([(a('KG'), .5, 104), (OH, .9, 122), (RISS - .4, 1.15, 146), (RISS + 1.4, .5, 104)]); rasen([(BA + .1, .55, 108), (e('H10'), .9, 126)])
+        v = g*np.interp(t, za, st_); d = .32*60/np.interp(t, za, te); leg(herz, t, HZ[0][i % 6], v); leg(herz, t + d, HZ[1][i % 6], .66*v); SCHL.append(round(float(t), 3)); t += 60/np.interp(t, za, te); i += 1
+rasen([(.25, .7, 116), (S1 - .75, 1.1, 146)]); rasen([(a('K0', .1), .9, 122), (a('FERNSEHER'), .9, 128), (e('FERNSEHER', -.3), 1.15, 140)]); rasen([(a('KG'), .8, 104), (OH, 1.5, 122), (RISS - .4, 2.0, 146), (RISS + 1.4, .8, 104)]); rasen([(BA + .1, .55, 108), (e('H10'), .9, 126)])
 rasen([(a('FASST', 1.3), .7, 104), (e('EIS'), .6, 100)]); rasen([(GS + 2.1, .9, 124), (e('GESAGT'), .6, 112)]); rasen([(GF + 1.8, 1., 128), (e('WEHGETAN'), .7, 114)]); rasen([(GB + 2.4, .9, 120), (e('SCHLAEFT'), .7, 112)])
-rasen([(SX, .45, 92), (a('T3'), .7, 108), (a('T5'), 1., 132), (e('SECHS', -.2), 1.25, 150)]); rasen([(WG + .3, .8, 112), (KT + 2, .8, 116), (e('SEITEN'), 1., 128)]); rasen([(K3 + .1, .95, 130), (ZR, 1.15, 144), (S3 - .75, 1.35, 164)]); rasen([(LA + 15.6, 1., 128), (e('LACHT'), .8, 116)]); rasen([(DA + .2, .8, 112), (a('VORBEI', -.5), .4, 84)]); rasen([(RE + .3, .7, 104), (e('VIER'), 1.1, 128)])
+rasen([(SX, .45, 92), (a('T3'), .7, 108), (a('T5'), 1., 132), (e('SECHS', -.2), 1.25, 150)]); rasen([(WG + .3, .8, 112), (KT + 2, .8, 116), (e('SEITEN'), 1., 128)]); rasen([(K3 + .1, 1.2, 130), (ZR, 1.7, 144), (S3 - .75, 2.1, 164)]); rasen([(LA + 15.6, 1., 128), (e('LACHT'), .8, 116)]); rasen([(DA + .2, .8, 112), (a('VORBEI', -.5), .4, 84)]); rasen([(RE + .3, .7, 104), (e('VIER'), 1.1, 128)])
 rasen([(a('E1', .3), .6, 104), (a('TML'), .9, 118), (a('ERSCHEINT', 2.6), .5, 96)])
 # ---- drei Schrecks, der Angriff ist der staerkste
-DICHT = 7; sch = np.zeros((N, 2))
+DICHT = 7; sch = np.zeros((N, 2), np.float32)
 for t, n, g, frei, hart in ((S1, ('schreck_schlag_2', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_1'), 1.24, a('K0', .02), .34), (S2, ('schreck_schlag_1', 'schrei_verzerrt_2', 'geigen_reissen_1', 'knochen_brechen_1'), .90, e('AUGEN'), .75), (S3, ('schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2', 'schrei_verzerrt_2', 'schreck_schlag_1'), 1.30, S3 + 2.2, .85)):
-    y = np.zeros((N, 2)); schlag(y, t, [k(q) for q in n]); y = np.stack([filt(y[:, c], 45) for c in (0, 1)], 1); y = np.tanh(y/np.abs(y).max()*DICHT)
+    y = np.zeros((N, 2), np.float32); schlag(y, t, [k(q) for q in n]); y = np.stack([filt(y[:, c], 45) for c in (0, 1)], 1); y = np.tanh(y/np.abs(y).max()*DICHT)
     sch += y*g*np.interp(T, [t + hart, t + hart + .14, frei], [1, .30 if t == S1 else .55, .0])[:, None]; EV.append([round(float(t), 3), 'Schreck'])
 [stille(z, S1, .72, .08) for z in (mus, at, wz, herz, fx)]; [stille(z, S2, 1.0, .25) for z in (mus, at, fx, wz)]; [stille(z, S3, .76, .06) for z in (mus, at, wz, herz)]; stille(fx, S3, .74, .04, .06)
 LEI = np.interp(T, [a('GEISTH', 3.5), a('T1', -.2), a('T2', -.3), a('T3', -.3), a('T4', -.3)], [1, .26, .42, .7, 1])[:, None]; LEI[int(a('T4')*SR):] = 1; [z.__imul__(LEI) for z in (mus, at, wz, herz)]
@@ -189,7 +189,7 @@ ZU = np.interp(T, [a('LEBEN', -.4), a('LEBEN', .2)], [1, 0])[:, None]; ST = np.i
 for z in (mus, at, wz, herz, fx): z *= ZU*ST
 SPM = np.interp(T, [RU, RU + .4, H6_ - .3, H6_ + .1], [1, .0, .0, 1])[:, None]; mus *= SPM
 # ---- Stimmen
-sp = np.zeros((N, 2)); LQ = Z['LACHT']['lach0']; LE = LQ + len(Z['LACHT']['lach'])/P['fps']
+sp = np.zeros((N, 2), np.float32); LQ = Z['LACHT']['lach0']; LE = LQ + len(Z['LACHT']['lach'])/P['fps']
 def pansp(x, p, g): return np.stack([x*np.sqrt((1 - p)/2), x*np.sqrt((1 + p)/2)], 1)*1.414*g
 for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila', .05, 1.), ('links', -1., 1.22), ('rechts', 1., 1.22)):
     x = SP[n]; trocken = n in ('links', 'rechts')
@@ -203,9 +203,9 @@ for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila',
     sp += pansp(x, p, g)
 E_ = np.interp(T, [a('E1', -.05), a('E1'), e('E1'), e('E1', .05)], [0, 1, 1, 0])
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); LM = np.interp(T, [LQ - .1, LQ, LE, LE + .1], [1, .35, .35, 1]); h = h*LM; duck = 1 - .50*np.clip(h/.05, 0, 1); mduck = 1 - .85*np.clip(maximum_filter1d(h, int(.5*SR))/.04, 0, 1); mduck = np.convolve(mduck[::48], np.hanning(301)/np.hanning(301).sum(), 'same').repeat(48)[:N]; mduck = np.pad(mduck, (0, N - len(mduck)), mode='edge'); mduck[:SR//4] = 1
-herz *= (1 - .55*np.clip(maximum_filter1d(h, int(.2*SR))/.05, 0, 1))[:, None]
-H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()); m = sp*.92 + hg; assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
-sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([float(q) for q in (S1, S2, S3)], open(B + '/schreckzeiten.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'Schreck'], open(B + '/ereignisse.json', 'w'))
+herz *= (1 - .78*np.clip(maximum_filter1d(h, int(.2*SR))/.022, 0, 1))[:, None]
+H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()).astype(np.float32); m = (sp*.92 + hg).astype(np.float32); assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
+json.dump(SCHL, open(B + '/herzschlaege.json', 'w')); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([float(q) for q in (S1, S2, S3)], open(B + '/schreckzeiten.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'Schreck'], open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sn = lambda x, q: x[int(q['a']*SR):int(q['b']*SR)]
 for nm, X in (('Stimme zu allem', hg), ('Stimme zu Musik', H['mus'])): print(nm, 'dB:', ' '.join(f"{q}:{db(sn(sp, z)*.92) - db(sn(X, z)):.0f}" for q, z in Z.items() if z.get('w')))
 print('Pausen dB:', ' '.join(f"{q}:{db(sn(m, z)):.0f}" for q, z in Z.items() if not z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sn(sp, z)):.0f}" for q, z in Z.items() if z.get('w')))
