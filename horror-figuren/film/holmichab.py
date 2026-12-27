@@ -43,7 +43,7 @@ FOLGE = [
   ('du', 5, 0.5),   # Papa?
   ('kopie', 6, 0.8),   # Da bist du ja. Komm rein, Motte. Papa ist müde.
   ('erz', 16, 0.5),   # Du siehst in den Spiegel. Im Spiegel steht die Kabinentür of
-  ('SPIEGEL', 0, 0.1),
+  ('SPIEGEL', 0, 0.6),
   ('KLINGEL', 0, 0.1),
   ('papa', 0, 0.2),   # Jule? Wo bist du denn? Dein Bett ist leer.
   # ---------------- Teil 2
@@ -76,7 +76,7 @@ FOLGE = [
   ('du', 8, 0.8),   # Bitte. Bitte spring an.
   ('TROPF', 0, 0.2),
   ('erz', 25, 0.3),   # Etwas tropft auf die Scheibe. Es regnet nicht in einer Unter
-  ('DECKE', 0, 0.2),
+  ('DECKE', 0, 0.65),
   ('START', 0, 0.1),
   ('erz', 26, 0.1),   # Der Motor springt an. Aber der Tank ist leer. Und Papas Anru
   # ---------------- Teil 3
@@ -92,7 +92,7 @@ FOLGE = [
   ('DREH', 0, 0.1),
   ('STUFEN', 0, 0.1),
   ('erz', 29, 0.4),   # Draußen knackt die Metalltreppe. Stufe für Stufe. Dann klopf
-  ('KLO', 0, 0.1),
+  ('KLO', 0, 0.6),
   ('kopie', 10, 0.3),   # Ich bin's. Mach auf.
   ('erz', 30, 0.45),   # Papas Regel. Eine Frage.
   ('du', 10, 0.4),   # Was hab ich dir zum Geburtstag geschenkt?
