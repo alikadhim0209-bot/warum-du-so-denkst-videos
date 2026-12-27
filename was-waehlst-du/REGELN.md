@@ -8,6 +8,7 @@ Metricool 8679770, TikTok und YouTube. Grusel zum Mitentscheiden, gezeichneter H
 - **Kein schwarzes Schlussbild** (ende23, 26.12., Ali: „Sag das allen Kanälen.“). Jedes neue Video endet direkt nach dem letzten starken Moment. Die Frage an die Zuschauer (A oder B) steht vorher über der laufenden letzten Szene oder im ersten Kommentar, nie allein auf einem schwarzen oder stehenden Bild. Grund: Beim schwarzen Bild mit der Frage schauten nur noch etwa 20 % zu, kurz davor rund 60 %. Gilt auch für alles, was in Arbeit ist; was online oder mit Termin geplant ist, bleibt, wie es ist.
 - **Leute länger halten** (watchtime23, 27.12., vollständig am Ende dieser Datei): Bild 1 zeigt eine Figur mit Gesicht mitten in der Handlung. Der Anfang bleibt normal (Alis Wunsch), aber etwas stimmt sofort nicht. Gefahr spätestens bei Sekunde 3, alle 10 bis 15 Sekunden eine Steigerung, die letzte Wahl bleibt bis kurz vor Schluss offen.
 - **Schon einmal geplante Videos** (frei23, 27.12.): Nur die darf man nach Prüfung im vorhandenen Entwurf wieder auf geplant stellen. Neue Videos brauchen weiter Alis Ja. Stand 27.12.: Auf diesem Kanal ist nichts geplant.
+- **Wie ein Film am Stück** (film23, 27.12., vollständig am Ende): Eine Figur, ein Ziel, ein Weg. Jede Szene folgt mit „deshalb“ oder „aber“ aus der davor, Bewegungen laufen über den Schnitt weiter, zwei bis drei Dinge kommen später wieder. Auf diesem Kanal: Die Wahl entsteht aus der Szene, die Folge schließt direkt an. Nur die Machart, nichts nachbauen.
 - Höchstens 3 Videos am Tag, 6 Stunden Abstand, das letzte spätestens um 22 Uhr; nur ein Long darf als viertes dazu.
 - Nichts doppelt mit Horror Stories (8356396) oder früheren Folgen dieses Kanals: vorher in Metricool nachsehen.
 - Für jedes Video ein eigener Unterchat. Vor dem großen Rechnen zeigt er dem Boss-Chat Drehbuch und Vorschaubilder.
@@ -125,3 +126,49 @@ Der ganze Bericht mit Bildern liegt in Claude-AI unter `zentrale/watchtime-alle/
 **Was zu tun ist:** Prüfe deine Videos, die geplant oder ungeplant und noch nicht online sind, die mit dem nächsten Termin zuerst. Ändere nur die, bei denen Anfang, Mitte oder Schluss wirklich zu langsam ist. Oft reicht ein sauberer Schnitt oder ein neuer Anfang. Kein Satz und kein Ton darf abgehackt klingen, Fakten bleiben richtig. Neue Videos gleich so bauen. Bessere Fassungen dem Büro unter `fertig` melden, mit `ersetzt` = Termin der alten Fassung, sie kommen dann zu „Ungeplant“. In Metricool nichts selbst austauschen. Videos, die schon online sind, bleiben, wie sie sind.
 
 Gib das an deine Unterchats weiter. Keine Antwort an Ali nötig.
+
+## Auftrag film23 vom 27.12.2026, wörtlich
+
+Neues Vorbild von Ali für alle Kanäle. Bitte in deine Anleitung übernehmen und jedem Unterchat vollständig geben. Keine Antwort an Ali nötig.
+
+# Vorbild „wie ein Film am Stück“ (Instagram-Reel DhL-WqZJA33, 3:54)
+
+Ali am 27.12.2026: „Guck mal bitte, wie das Ganze animiert ist. Dass das wie eine Art Film ist, durchgehend. Da sollen sich bitte auch die anderen Chats ein Beispiel nehmen und das auch teilweise umsetzen und das Beste daraus machen, was sie machen können. Alle bitte. Außer Clips natürlich.“
+
+Gilt für alle Kanäle und Stile außer den Streamer-Clips von Clip.Haus. Grundlage: vidIQ-Auswertung und ein Standbild, kein eigenes Ansehen. Zeiten sind ungefähr, Technik ist teils geschätzt.
+**Nur die Machart übernehmen.** Keine Figuren, Geschichte, Gags, Texte oder Bilder daraus nachbauen. Jeder Kanal behält seinen eigenen Stil.
+
+## Worum es geht
+Ein verschlafener Mann geht zur Arbeit und merkt nicht, dass um ihn die Zombies los sind. 3D-Figuren im Zeichentrick-Look mit dunklen Umrissen, ein trockener Erzähler, etwa 50 Einstellungen. Es wirkt durchgehend, obwohl oft geschnitten wird. Der Grund ist nicht eine einzige lange Kamerafahrt, sondern:
+
+## Was es zum Film macht
+1. **Eine Figur, ein Ziel, ein Weg.** Er will zur Arbeit und seinen Kaffee. Jede Szene ist die nächste Station auf diesem Weg.
+2. **Jede Szene entsteht aus der davor.** Zwischen zwei Szenen passt „deshalb“ oder „aber“, nie nur „und dann“.
+3. **Anschluss im Bild.** Eine Bewegung beginnt in der einen Einstellung und geht in der nächsten weiter. Die Figur geht rechts hinaus und kommt links herein. Dazu Mitfahrten und ab und zu ein Reißschwenk.
+4. **Dinge kommen wieder.** Becher, Handywecker und Müllwagen tauchen früh nebenbei auf und werden später entscheidend. Zwei bis drei solche Dinge pro Film einplanen.
+5. **Vorne und hinten passiert etwas.** Vorne die ruhige Figur, hinten läuft die Welt weiter: Verkehr, Leute, Unfälle, Wetter.
+6. **Zeigen statt erklären.** Der Erzähler sagt wenig, das Bild spielt die Handlung. Er sagt nicht, was man ohnehin sieht.
+7. **Gegensatz der Figuren.** Einer ruhig, eine hektisch. Man erkennt beide an Haltung, Augen und Gang.
+8. **Kamera wechselt mit Sinn.** Weit für den Ort, nah für das Gefühl, von oben für die Menge, mitfahrend beim Gehen. Hier meist 1,5 bis 5 Sekunden je Einstellung.
+9. **Steigerung.** Immer größere Hindernisse, in der Mitte kippt die Lage, dann ein großes Finale, in dem alle Dinge von vorher zusammenkommen.
+10. **Kurzer Schluss mit letzter Überraschung.** Kein Nachwort.
+11. **Ton hält alles zusammen.** Raumklang und Musik laufen über die Schnitte weiter, jedes Ding hat sein Geräusch.
+
+## Je Kanal, das Beste daraus machen
+- **Ali.Clips, Goat, Psyche:** Statt Erklärszenen mit wechselnden Leuten eine Figur durch einen ganzen Tag oder ein Problem führen. Der Fakt steckt in der Handlung. Auch 30 bis 60 Sekunden können ein kleiner Film sein: ein Ort, ein Ziel, ein Ding, das wiederkommt.
+- **Horror:** Gleicher Ort, gleiche Nacht, ohne Sprünge. Man geht den Weg mit. Hinten bewegt sich etwas, das die Figur nicht sieht.
+- **Mordakte:** Den Fall als einen Ablauf zeigen, Ort für Ort in der richtigen Zeit. Nur belegte Dinge, nichts dazuerfinden, keine Witze über Opfer.
+- **Ani.Verse, Ace, eigener Anime:** Kampf und Gespräch an einem Ort, der erkennbar bleibt. Jeder Schlag hat eine Folge im nächsten Bild.
+- **40 Fakten:** Eine Figur oder ein Weg verbindet die Fakten, die Kamera reist von einem zum nächsten.
+- **Was wählst du?:** Die Wahl entsteht aus der Szene, und die Folge schließt direkt an.
+- **One Piece:** Auch Ansagen als kleine Szene an einem Ort spielen statt nur Schrift.
+
+## Vor dem Bauen prüfen
+- Kann ich die Geschichte in einem Satz sagen: Wer will was, was steht im Weg?
+- Steht zwischen allen Szenen „deshalb“ oder „aber“?
+- Stimmen Ort, Uhrzeit, Kleidung, Hand und Richtung von Schnitt zu Schnitt?
+- Welche zwei Dinge kommen später wieder?
+- Was bewegt sich hinten in jeder Einstellung?
+
+## Wofür es gilt
+Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige Videos nicht deswegen neu bauen. Verbessert ihr eins ohnehin, nehmt mit, was leicht geht (bessere Anschlüsse, Ton über den Schnitt, Erklärung kürzen). Nicht mehr Reparaturrunden als bisher.
