@@ -106,14 +106,14 @@ def blattgriff(g, w, unten=-.03, z0=.035, tief=(.020, .050), richtung=(-.62, .05
     sg = 1 if g.side == 'L' else -1; m = np.array((sg, 1, 1)); D = ph._frame(np.array(richtung)*m, np.array(flaeche)*m) @ ph._frame(g.f, g.p).T; O0 = np.eye(4); O0[:3, :3] = D.T
     ruhe = {1: (4, 10, 12, 6), 2: (14, 14, 8), 3: (15, 15, 9), 4: (17, 17, 10), 5: (20, 18, 11)}; pad = g.haut(3, ruhe[3])[1]; K = lambda x, z, n: ((sg*(w/2-x), n*.0005, z), (0, n, 0)); c3 = K(tief[1]+.006, z0+.018, 1); O0[:3, 3] = pad-O0[:3, :3] @ np.array(c3[0])
     return g.loese({1: K(tief[0], z0+.012, -1), 2: K(tief[1], z0+.040, 1), 3: c3, 4: K(tief[1]+.004, z0-.004, 1)}, blattkante_d(w, unten, sg), O0, ruhe, wo=wo, reg=reg)
-def blattecke(g, w, unten, kipp=25, oben=52, rand=.014, aussen=.0, hoch=-.02, seite=1, reg=.3, wo=.15, finger_=(2, 3, 4)):
+def blattecke(g, w, unten, kipp=25, oben=52, rand=.014, aussen=.0, hoch=-.02, seite=1, reg=.3, wo=.15, finger_=(2, 3, 4), dick=.0044):
     """hand at the lower side edge of an upright sheet, place of the pads free: thumb on the front (seite 1) or on the back (seite -1), the wished fingers on the other side.
     kipp = turn of the hand about the fingers (thumb comes to the front), oben = steepness of the fingers, aussen / hoch = start of the web outside of the side edge / above the lower edge"""
     sg = 1 if g.side == 'L' else -1; m = np.array((sg, 1, 1)); c, s_ = math.cos(math.radians(oben)), math.sin(math.radians(oben)); F = np.array((-c, 0, s_))
     if seite > 0: P0 = np.array((0, -1., 0)); A0 = np.array((-s_, 0, -c))
     else: P0 = np.array((0, 1., 0)); A0 = np.array((s_, 0, c))*np.array((-1, 1, 1))
     k = math.radians(kipp); P_ = P0*math.cos(k)-A0*math.sin(k); D = ph._frame(F*m, P_*m) @ ph._frame(g.f, g.p).T; O0 = np.eye(4); O0[:3, :3] = D.T; web = (g.G.J[1][1]+g.G.J[2][0])/2; O0[:3, 3] = web-O0[:3, :3] @ np.array((sg*(w/2+aussen), 0, unten+hoch))
-    innen = lambda z: np.array((rand-(w/2-sg*z[0]), rand-(z[2]-unten))); K = lambda n: ((0, n*.0022-.001, 0), (0, n, 0), innen); base = blattkante_d(w, unten, sg, .0044, .001); d = base if seite > 0 else (lambda Z, k_: base(Z*(1, -1, 1), k_))
+    innen = lambda z: np.array((rand-(w/2-sg*z[0]), rand-(z[2]-unten))); K = lambda n: ((0, n*dick/2-.001, 0), (0, n, 0), innen); base = blattkante_d(w, unten, sg, dick, .001); d = base if seite > 0 else (lambda Z, k_: base(Z*(1, -1, 1), k_))
     r = g.loese({1: K(-seite), **{i: K(seite) for i in finger_}}, d, O0, {1: (4, 10, 12, 6), 2: (24, 18, 10), 3: (26, 18, 10), 4: (28, 20, 12), 5: (30, 22, 14)}, wo=wo, reg=reg); return r
 def halte_blatt(h, ob, sides, w, frames, dreh=None, **k):
     """ob (sheet, already attached) keeps its place in the picture, the hands in `sides` hold it properly.  dreh(S) -> S may turn or move the sheet (rig space)"""
