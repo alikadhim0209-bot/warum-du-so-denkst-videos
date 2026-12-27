@@ -61,8 +61,8 @@ def s6(S, d):
     b = MB(2); x, y = np.meshgrid(np.linspace(-.8, .8, 160), np.linspace(-.7, .8, 160), indexing='ij'); z = -.055+.006*np.sin(x*9+y*4)*np.sin(y*7-x*3)+.004*np.sin(x*23-y*11); b.grid(np.stack([x, y, z], -1), la, np.stack([x, y], -1), True); b.obj('laken', S.col)
     k = MB(3); innen.soft(k, (0, .05, .010), (.62, .42, .10), bz, r=.045, puff=(.0, .0, .035), n=40, wob=.004, seed=2, sag=lambda P: P-np.stack([0*P[..., 0], 0*P[..., 0], .046*np.exp(-((P[..., 0]/.17)**2+((P[..., 1])/.11)**2))*(P[..., 2] > 0)], -1)); ki = k.obj('kissen', S.col); schal(S, 0, .045, .100, yaw=72, boden=ki, hoch=.03); S.laub = laub(S); Q.kam(S, (.035, .035, .075), .42, 42, 7, 85, .10)
 def b6(S, d, rec):
-    def set_(f): S.zeig(f+5 if f < 8 else 13+7*(1-math.exp(-(f-8)/9))); S.laub(f)      # lands, then only settles a little
-    return V.schritte((0, 26, 1), (28, LEN['s6'], 2)), set_, None
+    def set_(f): S.zeig(20); S.laub(f)      # lies still, only the shadow of the leaves moves
+    return V.schritte((0, LEN['s6'], 2)), set_, None
 def flasche(S, x, y, yaw=0., aufkleber=False):
     """square shoulder bottle, blue glass, silver cap, paper label"""
     b = MB(2); gl = p.glass('flasche_blau', (.30, .52, .92)); fl = p.glass('wasser_blau', (.10, .30, .80)); sil = p.steel(); W_, T_, H_ = .056, .030, .098
@@ -84,11 +84,11 @@ def etikett(): return _bild('etikett', 880, 1040, (236, 232, 220), [('RASIER-', 
 def sticker(): return _bild('sticker', 800, 800, (238, 104, 22), [('IM', 270, 150, (255, 255, 255)), ('ANGEBOT', 440, 148, (255, 255, 255))])
 def s13(S, d): flasche(S, -.022, .0, -10); S.laub = laub(S); Q.kam(S, (-.022, 0, .058), .150, 10, 0, 85, .16)
 def b13(S, d, rec):
-    def set_(f): S.laub(f); S.schwapp(f, 17, 2.6)
+    def set_(f): S.laub(f); S.schwapp(f, 3, .8)      # just put down
     return V.schritte((0, LEN['s13'], 2)), set_, None
 def s14(S, d): flasche(S, 0, 0, 7, True); S.laub = laub(S); Q.kam(S, (.004, 0, .064), .118, 6, 0, 85, .14)
 def b14(S, d, rec):
-    def set_(f): S.laub(f+106); S.schwapp(f, 15, 2.2)
+    def set_(f): S.laub(f+106); S.schwapp(f, 0, 1.)      # rests, water level
     return V.schritte((0, LEN['s14'], 2)), set_, None
 def s18(S, d): Q.b_klingel(S, dict(d, druck=False, wer='viktor' if 'viktor' in Q.WER else 'jonas', aermel='#2b303c', schraeg=d.get('schraeg', True))); S.sun(k=3., az=-150, el=28); S.exp -= .25; S.laub = laub(S)
 def b18(S, d, rec):

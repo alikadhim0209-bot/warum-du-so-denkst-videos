@@ -42,6 +42,22 @@ def _(S, d): T = mappe(S, 'Emil'); o = blatt(S, SCHW(), .200, d, yaw=-4, z=.0022
 def _(S, d):
     from PIL import ImageDraw; import props_texte as X; f = f"{G.R}/cache/gfx/akte_aufgabe.png"; im = G.paper(1240, 1754, (250, 249, 244), 4, .8); [X.hand_lines(im, [q], 120, y, 'kalam', 185, (36, 56, 140), 1.35, 3, bold=1) for q, y in (('9 × (8 + 5)', 190), ('= ?', 830))]; im.save(f)
     mappe(S, 'Emil'); o = blatt(S, f, .19, d, yaw=-3, z=.0022, deko=False, breite=.232, fokus=(.52, .36), blur=.08); t = ecke(o, .40, .60); schreiben(S, (t.x, t.y, .0045), wer(S, d, 'ruth'))
+def b15(S, d, rec):
+    """Ruth's pen comes down and writes the question mark on the word 'schreibt'; ink appears at the tip only"""
+    import numpy as np, cv2, props_bewegt as V, props_texte as X
+    from mathutils import Matrix, Vector
+    T = json.load(open(f'{H}/{SL}.timing.json')); a, b = T['shots']['s15']; w0 = T['lines']['l16']['words'][-1]['start']; f1 = round((w0-a)*24)-2; n = round((b-a)*24)+2
+    voll = os.path.abspath(f"{G.R}/cache/gfx/akte_aufgabe.png"); im = cv2.imread(voll).astype(int); h, w = im.shape[:2]; z = (im[..., 0]-im[..., 2] > 45) & (np.arange(h)[:, None] > 800); nz, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(z.astype('u1'), np.ones((13, 13), 'u1'))); L = sorted((st[i, 0], i) for i in range(1, nz) if st[i, 4] > 300); xq = [x for x, _ in L][-1]; m = np.isin(lab, [i for x, i in L if x > xq-90])   # hook and dot of the question mark
+    ys, xs = np.nonzero(m & z); x0, x1, y0, y1 = xs.min(), xs.max(), ys.min(), ys.max(); K = np.array([(0, .20), (.22, .05), (.55, 0), (.92, .16), (.86, .36), (.52, .52), (.40, .74), (.36, .96)])*(x1-x0, y1-y0)+(x0, y0); q = np.linspace(0, len(K)-1, 60); K = np.stack([np.interp(q, range(len(K)), K[:, i]) for i in (0, 1)], 1); ys, xs = np.nonzero(m); wo = ((xs[:, None]-K[:, 0])**2+(ys[:, None]-K[:, 1])**2).argmin(1)
+    papier = np.median(im[850:1000, 700:1000].reshape(-1, 3), 0); B_ = {}
+    def stufe(k):
+        if k not in B_: r = im.copy(); s = wo > k; r[ys[s], xs[s]] = papier+np.random.default_rng(1).normal(0, 1.5, (s.sum(), 1)); B_[k] = f"{G.R}/cache/gfx/akte_aufgabe_{k}.png"; cv2.imwrite(B_[k], r.clip(0, 255).astype('u1'))
+        return B_[k]
+    o = next(q for q in V.gruppe(rec, 'blatt') if 'bw' in q); F = V.fest(V.gruppe(rec, 'hand', 'stift')); t0 = ecke(o, .40, .60)
+    def set_(f):
+        k = int(round(59*V.lin(f, f1, f1+13))) if f >= f1 else -1; V.bild(voll, stufe(k)); q = K[max(k, 0)]; g = 1-V.weich(f, 4, f1-1); c = V.weich(f, f1+14, n)
+        V.setze(F, Matrix.Translation(ecke(o, q[0]/w, q[1]/h)-t0+Vector((.030*g+.010*c, -.034*g-.012*c, .012*min(1, g*2.5)+.006*c))))
+    return V.schritte((0, f1-1, 2), (f1, n, 1)), set_, None
 @I_('s18')
 def _(S, d):
     a = blatt(S, HOCH(), .125, d, yaw=2, x=-.069, kamera=False); b = blatt(S, SCHW(), .125, d, yaw=-3, x=.069, kamera=False); kam(S, (0, .022, .002), .280, 66, 0, 85, .08)
@@ -49,6 +65,8 @@ def _(S, d):
 def _(S, d): mappe(S, 'Mia', offen=False); flach(S, (.030, -.045), wer(S, d, 'ruth'), z=.0068); kam(S, (.01, .035, .008), .285, 55, 0, 85, .10); import props_insert as I; I._deko(S, .20, .24)
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; O = dict(a.split('=') for a in sys.argv[1:] if '=' in a); e = json.load(open(f'{H}/{SL}.json'))
+    if O.get('film'):       # moving close-up: s15 film=1 [nur=0,40]
+        import props_bewegt as V; V.B[SL+'/s15'] = b15; s = next(q for q in e['shots'] if q['id'] == 's15'); V.film(dict(slug=SL, shot='s15', insert=s['insert']), f"{O.get('out', F+'/inserts')}/{SL}/s15", int(O.get('w', 720)), int(O.get('spp', 16)), [int(q) for q in O['nur'].split(',')] if 'nur' in O else None); sys.exit()
     for s in e['shots']:
         if s['type'] == 'insert' and (not A or s['id'] in A):
             try: N.eins(dict(slug=SL, shot=s['id'], insert=s['insert']), f"{O.get('out', F+'/inserts')}/{SL}/{s['id']}.jpg", int(O.get('w', 720)), int(O.get('spp', 24))); print('OK', s['id'], flush=True)
