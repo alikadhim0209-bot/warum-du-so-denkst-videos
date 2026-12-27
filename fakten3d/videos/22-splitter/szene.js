@@ -49,12 +49,12 @@ function handBild(b,m,U,{y=1.02}={}){const cx=m.position.x;const u=(t,dy=0)=>{m.
 
 export default{stimmung:'neugier',szenen:[
 {name:'Kontakt',ab:{satz:0},bau:b=>hook(b)},
-{name:'Zack',ab:{satz:0,wort:'zack'},bau(b){flur(b,{span:false});const m=new Mensch(FRAU);b.add(m);m.rotation.y=.25;m.position.set(0,0,.1);
-  const mix=(a,c,u)=>a.clone().lerp(c,u);return t=>{const e=stufe(-.12,.26,t),n=Math.max(0,(t-.18)*2.7),k=Math.floor(n),q=n-k,hop=t>.18?.07*Math.sin(Math.PI*q):0,w=k+stufe(.1,.9,q);m.position.set(-.03*w,hop,.1);m.rotation.y=.12+.045*w;
-    m.stehen(t,{beugen:.92*e,tief:.16*e-.03*e*Math.sin(Math.PI*q),neigen:-.05*e,versatz:[.05*e,0,0]});m.fuss('l',m._p(lerp(.108,.05,e),0,.01),{spitze:.25*hop/.07*e});
+{name:'Zack',ab:{satz:0,wort:'zack'},bau(b){flur(b,{span:false});const m=new Mensch(FRAU);b.add(m);const U=M.fleck([m.teile.haut.material]);m.rotation.y=.25;m.position.set(0,0,.1);
+  const mix=(a,c,u)=>a.clone().lerp(c,u);return t=>{const e=stufe(-.12,.26,t),n=Math.max(0,(t-.18)*2.7),k=Math.floor(n),q=n-k,p=clamp(q/.65),hop=t>.18?.07*4*p*(1-p):0,w=k+p,ld=t>.18?Math.sin(Math.PI*clamp((q-.65)/.35)):0;m.position.set(-.03*w,hop,.1);m.rotation.y=.12+.045*w;
+    m.stehen(t,{beugen:.92*e,tief:.16*e-.03*e*Math.sin(Math.PI*p)+.022*e*ld,neigen:-.05*e,versatz:[.05*e,0,0]});m.fuss('l',m._p(lerp(.108,.05,e),0,.01),{spitze:.25*hop/.07*e});
     const kn=mix(m._p(-.108,.08,.05),m._p(-.055,.89,.40),e);fussFrei(m,'r',kn,mix(m._r_(-.1,0,1),m._r_(.88,.40,.22),e),mix(m._r_(0,-1,0),m._r_(.12,-.18,1),e),m._r_(-.9,.35,.7));
-    const P=(l,qu,ab)=>sohlenPunkt(m,'r',l,qu,ab),g=stufe(.05,.34,t);m.hand('l',mix(m._p(.36,1.0,.25),P(1.05,-.035,-.055).add(m._r_(.085,.045,-.02)),g),{finger:m._r_(-.72,-.62,.25),flaeche:m._r_(-.45,.1,1),ellbogen:m._r_(1,-.25,-.4)}).finger('l',lerp(.3,.52,g),{dau:.35});
-    m.hand('r',mix(m._p(-.36,1.0,.25),P(-.05,.0,-.075).add(m._r_(-.085,.035,-.015)),g),{finger:m._r_(.70,-.62,.30),flaeche:m._r_(.45,.1,1),ellbogen:m._r_(-1,-.25,-.4)}).finger('r',lerp(.3,.50,g),{dau:.35});
+    strich(m,U);const P=(l,qu,ab)=>sohlenPunkt(m,'r',l,qu,ab),g=stufe(.05,.34,t);m.hand('l',mix(m._p(.36,1.0,.25),P(1.05,-.035,-.055).add(m._r_(.085,.045,-.02)),g),{finger:m._r_(-.72,-.62,.25),flaeche:m._r_(-.45,.1,1),ellbogen:m._r_(1,-.25,-.4)}).finger('l',lerp(.3,.52,g),{dau:.35});
+    m.hand('r',mix(m._p(-.36,1.0,.25),P(-.05,.0,-.075).add(m._r_(-.112,.022,-.015)),g),{finger:m._r_(.70,-.62,.30),flaeche:m._r_(.45,.1,1),ellbogen:m._r_(-1,-.25,-.4)}).finger('r',lerp(.3,.50,g),{dau:.35});
     m.schau([.4,1.3,2.4],.62);m.mimikFolge(t,[[0,'schock',.9],[.22,'schmerz',1.1,.12],[1.0,'schreien',.75,.15]]);const sr=Math.exp(-t*7);b.fahrt('zoomcrash',t,{ziel:[-.03,.955,.2],abstand:3.4,abstandNach:lerp(2.6,2.48,clamp(t/b.dauer)),hoehe:.16,winkel:.10+t*.06,dauer:.45,fov:34,schuettel:.02*sr})}}},
 {name:'Pinzette',ab:{satz:1},bau(b){return treppe(b,(o,t)=>{const {spot:sp,mitte}=o,spot=sp.clone().lerp(mitte,.40);const r=stufe(.55,.72,t);b.fokus(sp,{blende:1.2});b.kamera([spot.x-.06-.03*t,spot.y+.10,spot.z+.64-.02*t],[spot.x-.060-.020*r,spot.y-.028,spot.z],33,{t,wackeln:.008})})}},
 {name:'Schafft er das',ab:{satz:2},bau(b){return treppe(b,(o,t)=>{const k=o.kopf;b.fokus(k,{blende:.9});const e=raus(t/b.dauer);b.kamera([k.x+lerp(.30,.12,e),k.y+.02,k.z+lerp(1.0,.80,e)],[k.x-.01,k.y-.105,k.z],33,{t})},2)}},
@@ -94,7 +94,7 @@ export default{stimmung:'neugier',szenen:[
 {name:'Vergessen',ab:{satz:11,wort:'hatte'},bau(b){return praxis(b,1)}},
 {name:'Schleife',ab:{satz:11,wort:'vergessen',versatz:.20},bau:b=>hook(b,true)}
 ],ton:[
-{sfx:'knack',ab:0,vol:.7,versatz:.07},{sfx:'holz',ab:0,vol:.35,versatz:.12},{sfx:'whoosh',ab:0,vol:.3,versatz:1.35},
+{sfx:'knack',ab:0,vol:.7,versatz:.07},{sfx:'holz',ab:0,vol:.35,versatz:.12},{sfx:'whoosh',ab:0,vol:.3,versatz:.72},
 {sfx:'schnitt',ab:{satz:0,wort:'zack'},vol:.6,versatz:-.05},{sfx:'wumms',ab:{satz:0,wort:'zack'},vol:.4},
 {sfx:'metall',ab:{satz:1,wort:'nicht'},vol:.35,versatz:-.08},{sfx:'klick',ab:{satz:1,wort:'nicht'},vol:.5,versatz:-.05},
 {sfx:'whoosh',ab:{satz:3},vol:.45,versatz:-.1},{sfx:'plopp',ab:{satz:4,wort:'draußen'},vol:.5},
@@ -103,6 +103,9 @@ export default{stimmung:'neugier',szenen:[
 {sfx:'spannung',ab:{satz:7},vol:.35},{sfx:'boing',ab:{satz:8,wort:'den'},vol:.4},{sfx:'whoosh',ab:{satz:9},vol:.4,versatz:-.05},{sfx:'klack',ab:{satz:9,wort:'Körper'},vol:.4},{sfx:'wumms',ab:{satz:9,wort:'einmauern'},vol:.55,versatz:.25},
 ...[0,.55,1.05,1.45,1.8,2.1,2.35,2.55].map(v=>({sfx:'tick',ab:{satz:10},vol:.4,versatz:v})),{sfx:'zisch',ab:{satz:10,wort:'eine'},vol:.35},{sfx:'ding',ab:{satz:10,wort:'Kugel'},vol:.45},
 {sfx:'metall',ab:{satz:11},vol:.35},{sfx:'richtig',ab:{satz:11,wort:'vergessen'},vol:.35},{sfx:'schritt',ab:{satz:11,wort:'vergessen'},vol:.5,versatz:.45},{sfx:'spannung',ab:{satz:11,wort:'vergessen'},vol:.3,versatz:.5}]};
+
+// Splitter als dunkler Strich in der Ferse, gleiche Stelle und Größe wie auf der Treppe
+function strich(m,U){const Q=m.k.fu_r.getWorldQuaternion(new T.Quaternion()),l=V(0,0,1).applyQuaternion(Q),q=V(1,0,0).applyQuaternion(Q),s=sohlenPunkt(m,'r',-.03,.002);U.uFc.value.copy(s);U.uFr.value=.017;U.uFrot.value=.25;U.uFd.value=.9;U.uFs.value=.0011;U.uFn.value.set(0,-1,0).applyQuaternion(Q);U.uFa.value.copy(s).addScaledVector(l,-.009).addScaledVector(q,-.0045);U.uFb.value.copy(s).addScaledVector(l,.009).addScaledVector(q,.0045)}
 
 // ================= Treppe: Fuß auf dem Knie. art 0 Pinzette, 1 rot und dick, 2 fragender Blick
 function treppe(b,kam,art=0){if(art===1)b.punkt([.55,1.05,.95],'#ffe2bf',1.5,2.2);W.treppenhaus(b,{licht:{ziel:[.98,.7,.4],weite:1.5}});b.aufheller(art===1?.12:.55);const m=new Mensch(FRAU);b.add(m);m.position.set(.98,0,.12);const U=M.fleck(handHaut(m)),pz=pinzette(b);
@@ -215,19 +218,26 @@ function pflugBild(b){W.himmelswelt(b,{art:'tag'});b.boden(b.stoff('erde',{meter
 
 // ================= Einstieg: Ferse trifft den Span. vor=true: dieselbe Szene davor (negative Zeit), endet genau vor Bild 0
 const TREFF=[-.074,.066,.118];
-function hook(b,vor=false){const D=b.dauer;if(!vor)hookText(b,'Raus oder\neingemauert?',{y:.10,breite:.84,wort:'eingemauert',bis:1.7});flur(b);b.aufheller(.85);const m=new Mensch(FRAU);b.add(m);m.rotation.y=Math.PI/2;const ts=.09;
+function hook(b,vor=false){const D=b.dauer;if(!vor)hookText(b,'Raus oder\neingemauert?',{y:.50,breite:.84,wort:'eingemauert',bis:1.05});flur(b);b.aufheller(.85);const m=new Mensch(FRAU);b.add(m);m.rotation.y=Math.PI/2;const ts=.09;
+  // eingesteckter Saum des Hemds soll nicht aus dem weiten Hosenbein schauen
+  b.r.localClippingEnabled=true;const saum=new T.Plane(V(0,1,0),-.88);m.teile.oben.traverse(o=>{if(o.isMesh)for(const q of [].concat(o.material))q.clippingPlanes=[saum]});
   const ganz=b._span,stumpf=M.splitter(b,[-.034,.046,.113],[.052,-.005,.10],.0088,{saat:5,spitzen:11,hell:1.9,mass:14}),stueck=M.splitter(b,TREFF,[-.034,.045,.113],.0042,{saat:3,spitzen:9,hell:1.9,mass:14});
   const spaene=b.viele(16,new T.BoxGeometry(.006,.0011,.0016),b.mat('#e0ae6a'),(i,t)=>{const a=t-ts;if(a<0||a>1.2)return null;const v=[.5*(z(i,1)-.3),.35+.7*z(i,2),.6*(z(i,3)-.4)];const y=.05+v[1]*a-3.2*a*a;if(y<.001)return{p:[TREFF[0]+.03+v[0]*.3,.0015,TREFF[2]+v[2]*.3],r:[0,i,0]};return{p:[TREFF[0]+.03+v[0]*a,y,TREFF[2]+v[2]*a],r:[a*9+i,a*7,i]}});
   if(!vor)b.staubwolke([-.03,.03,.12],{start:ts,groesse:.05,n:7,farbe:'#d9c09a',dauer:.8});
-  return t0=>{const t=vor?t0-D:t0,tr=stufe(ts,ts+.03,t),re=stufe(ts+.05,ts+.42,t),dr=clamp(t/ts),zi=.0035*Math.sin(t*46)*Math.exp(-Math.max(0,t-ts)*2.2)*tr;
+  return t0=>{const t=vor?t0-D:t0,tr=stufe(ts,ts+.03,t),re=stufe(ts+.05,ts+.42,t),dr=clamp(t/ts),zi=.0035*Math.sin(t*46)*Math.exp(-Math.max(0,t-ts)*2.2)*tr,
+      // Schreckreflex: Fuß hochreißen, Gewicht auf das linke Bein zurück; f = Fahrt von der ganzen Frau zur Ferse
+      ho=stufe(ts+.12,ts+.55,t)+.3*stufe(ts+.55,2,t),gw=stufe(ts+.10,ts+.75,t),f=vor?0:stufe(.72,1.22,t);
     // Höhe und Neigung der Ferse: Schwung -> Kontakt -> Druck -> zurückzucken
-    const an=clamp(-t/.9),h=TREFF[1]-.013-.004*dr*(1-re)+.12*an**1.3+.022*re+zi,a=lerp(.33,.14,stufe(0,1,an))+.05*dr-.03*re+zi*4,fx=TREFF[0]+.010-.40*an**1.1-.030*re;
-    m.position.set(fx-.12-.10*(1-an),.0,.045);m.stehen(t,{beugen:.10+.12*tr,tief:.05});const L=V(-.62+.10*0,.0,-.055),lx=vor?L:L;
-    m.fuss('l',V(Math.max(lx.x,m.position.x-.46),0,lx.z),{spitze:.55,abrollen:'ballen'});
+    const an=clamp(-t/.9),h=TREFF[1]-.013-.004*dr*(1-re)+.12*an**1.3+.022*re+.050*ho+zi,a=lerp(.33,.14,stufe(0,1,an))+.05*dr-.03*re+zi*4,fx=TREFF[0]+.010-.40*an**1.1-.030*re-.07*ho;
+    m.position.set(fx-.12-.10*(1-an)-.06*gw,.0,.045-.05*gw);m.stehen(t,{beugen:.34+.10*tr+.14*gw,tief:.09+.06*gw});const L=V(-.62+.10*0,.0,-.055),lx=vor?L:L;
+    m.fuss('l',V(Math.max(lx.x,m.position.x-.46),0,lx.z),{spitze:.55*(1-gw),abrollen:'ballen'});
     const c=Math.cos(a),q=Math.sin(a),hz=m._r('fu_r').y+m.sohle;fussFrei(m,'r',V(fx+c*.042-q*hz,h+q*.042+c*hz,TREFF[2]+.004),V(c,q,-.05),V(q,-c,0),V(.9,.55,.12));spreize(m,lerp(.25,1,1-an)*(1-.35*re));
-    ganz.visible=t<ts+.02;stumpf.visible=stueck.visible=!ganz.visible;if(!ganz.visible){const f=m.k.fu_r,w=f.getWorldQuaternion(new T.Quaternion()),p=sohlenPunkt(m,'r',FERSE[0],FERSE[1],-.009);stueck.position.copy(p);stueck.quaternion.setFromUnitVectors(V(0,1,0),V(.62,-.75,-.15).normalize());stueck.scale.y=.8}
-    spaene.setze(t);const k=stufe(ts,D||1,t),kv=vor?0:k;b.fokus([TREFF[0]+.03,.09,TREFF[2]],{blende:.28});const sh=t>ts&&t<ts+.3?.0025*(1-(t-ts)/.3):0;
-    const u=vor?0:.10*clamp(t/D)+.90*stufe(1.3,D+.1,t),se=an**.8;b.kamera([lerp(.300,.150,u)+.05*se,lerp(.070,.050,u)+.26*se,lerp(.590,.440,u)+.10*se],[lerp(.030,fx+.060,u)-.22*se,lerp(.090,h+.012,u)+.05*se,.105],lerp(40,33,u),{t,wackeln:.003,schuettel:sh})}}
-const FERSE=[-.15,0];
+    ganz.visible=t<ts+.02;stumpf.visible=stueck.visible=!ganz.visible;if(!ganz.visible){const f=m.k.fu_r,w=f.getWorldQuaternion(new T.Quaternion()),p=sohlenPunkt(m,'r',FERSE[0],FERSE[1],-.009);stueck.position.copy(p);stueck.quaternion.setFromUnitVectors(V(0,1,0),V(.62,-.75,-.15).normalize());stueck.scale.set(.62,.36,.62)}
+    // Arme fahren beim Stich hoch, Gesicht zeigt den Schreck
+    const ar=stufe(ts+.10,ts+.36,t),au=clamp(t/2);for(const [n,s] of [['l',1],['r',-1]])m.hand(n,V(...m._p(s*lerp(.30,.40,ar),lerp(.92,1.12,ar)+.02*Math.sin(t*7+s)*ar,lerp(.16+s*.10*(1-an),.42-s*.05,ar)).toArray()),{finger:m._r_(-s*.15*ar,lerp(-1,.35,ar),lerp(.35,1,ar)),flaeche:m._r_(-s,-.55*ar,-.1),ellbogen:m._r_(s,-.8,-.5)}).finger(n,lerp(.3,.10,ar),{spreiz:.5*ar});void au;
+    m.schau(t<ts+.12?V(1.2,.35,.75):V(fx+.05,h+.1,.35),.62);m.mimikFolge(Math.max(0,t),[[0,'neutral',1],[ts+.02,'schock',1.15,.10],[ts+.62,'schmerz',1.1,.15]]);
+    spaene.setze(t);const k=stufe(ts,D||1,t),kv=vor?0:k;b.fokus([TREFF[0]+.03,.09,TREFF[2]],{blende:lerp(.06,.28,f)});const sh=t>ts&&t<ts+.3?.0025*(1-(t-ts)/.3):0;
+    const u=vor?0:.10*clamp(t/D)+.90*stufe(1.0,D+.1,t),se=an**.8,mi=(p,q)=>p.map((v,i)=>lerp(v,q[i],f)),fr=.05*clamp((t+1)/2);b.kamera(mi([FROSCH[0]-fr,FROSCH[1],FROSCH[2]-fr],[lerp(.260,.130,u),lerp(.070,.055,u),lerp(.590,.440,u)]),[lerp(FROSCH[3],fx+lerp(.065,.050,u),f),lerp(FROSCH[4],h+lerp(-.012,-.004,u),1-(1-f)**1.9),lerp(FROSCH[5],.105,f)],lerp(FROSCH[6],lerp(40,34,u),f),{t,wackeln:.003,schuettel:sh})}}
+const FERSE=[-.15,0],FROSCH=[.92,.16,.98,-.12,.66,.06,64];   // Ort, Ziel, Öffnungswinkel der tiefen Kamera
 // Zehen spreizen und strecken, soweit das Skelett Zehen kennt
 function spreize(m,w){const z0=m.k.ze_r;if(z0){z0.rotation.x=-.40*w;z0.scale.x=1+.30*w}for(const n in m.k){const q=/^zeh?(\d)\w*_r$/.exec(n);if(q)m.k[n].rotation.y=(+q[1]-3)*-.16*w}z0?.updateMatrixWorld(true)}

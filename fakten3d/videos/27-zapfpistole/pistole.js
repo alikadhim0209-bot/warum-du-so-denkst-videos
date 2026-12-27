@@ -48,13 +48,14 @@ const spritGeo=()=>einmal('s',()=>{const f=(x,y,z)=>{let d;if(x>1.40){const [q,n
 export const LV=laufBei(.01);
 export const BERN='#f2a01c';
 // Fließender Sprit: Streifen wandern in Laufzeit-Koordinaten, werden also in der Engstelle von selbst lang und schnell
-export function spritMat({farbe=BERN,glut=.32}={}){const U={uZ:{value:0},uZo:{value:0},uV:{value:LV},uVon:{value:-9},uBis:{value:99},uSog:{value:0}};const m=new T.MeshPhysicalMaterial({color:farbe,roughness:.16,clearcoat:1,clearcoatRoughness:.08});m.userData.u=U;
+export function spritMat({farbe=BERN,glut=.32}={}){const U={uZ:{value:0},uZo:{value:0},uV:{value:LV},uVon:{value:-9},uBis:{value:99},uSog:{value:0},uTief:{value:-1e6},uNeig:{value:0},uZeit:{value:0}};const m=new T.MeshPhysicalMaterial({color:farbe,roughness:.16,clearcoat:1,clearcoatRoughness:.08});m.userData.u=U;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 lauf;varying vec2 vL;varying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=lauf;vO=position;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec2 vL;varying vec3 vO;uniform float uZ,uZo,uV,uVon,uBis,uSog;
+varying vec2 vL;varying vec3 vO;uniform float uZ,uZo,uV,uVon,uBis,uSog,uTief,uZeit,uNeig;
 float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float nn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+1.),f.x),f.y);}`).replace('#include <color_fragment>',`#include <color_fragment>
-{float Z=vL.x<uV?uZo:uZ,q=vL.x-Z,r=vL.y;float w=nn(vec2(vL.x*3.,r*2.+Z*.7))*.6;float rand=(nn(vec2(vL.x*9.-Z*4.,r*5.))-.5)*.16;if((vL.x>uV&&vL.x+rand<uVon)||vL.x+rand>uBis)discard;
+{if(vO.y<uTief-.010+(vO.z+.045)*uNeig+.016*sin(vO.x*13.+uZeit*11.)+.010*sin(vO.x*29.-uZeit*17.))discard; // endet aus Sicht der Kamera genau an der bewegten Oberfläche
+float Z=vL.x<uV?uZo:uZ,q=vL.x-Z,r=vL.y;float w=nn(vec2(vL.x*3.,r*2.+Z*.7))*.6;float rand=(nn(vec2(vL.x*9.-Z*4.,r*5.))-.5)*.16;if((vL.x>uV&&vL.x+rand<uVon)||vL.x+rand>uBis)discard;
 float a=nn(vec2(q*7.,(r+w)*7.)),b=nn(vec2(q*16.+5.,(r+w)*15.));float st=smoothstep(.45,.9,a*.6+b*.4);float mi=1.-smoothstep(.35,1.05,abs(r));
 diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.62,.42,.25),diffuseColor.rgb,.45+.55*mi);diffuseColor.rgb+=vec3(1.,.78,.34)*st*.55;
 float bl=smoothstep(.86,.93,nn(vec2(q*34.,r*17.+3.)));diffuseColor.rgb+=vec3(.5,.45,.3)*bl*.8;
