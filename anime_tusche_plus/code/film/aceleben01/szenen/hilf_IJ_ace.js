@@ -124,7 +124,9 @@ export function glut(b, ebene = 74, n = 14, farbe = 0xff8a20) {
 export function flocken(b, ebene = 74, n = 18, farbe = 0x4a4440) {
   const g = gruppe(b, ebene), ms = [];
   for (let i = 0; i < n; i++) { const m = form(b.stil, ellipse(0, 0, 9 + 11 * zufall(11, i), 5 + 5 * zufall(12, i), zufall(13, i) * 3, 8), i % 3 ? farbe : 0x7a7068, { kontur: 0.2, ordnung: i }); g.add(m); ms.push(m); }
-  return { gruppe: g, zeichne(t, t0, p, { dauer = 3, weite = 420, hoch = 260 } = {}) {
+  return { gruppe: g, zeichne(t, t0, p, { dauer = 3, weite = 420, hoch = 260, fall = false } = {}) {
+    // fall: Asche schwebt verteilt im ganzen Bild und sinkt langsam und pendelnd (rund 0,35 m/s), statt als Haufen in der Luft zu stehen
+    if (fall) { ms.forEach((m, i) => { const H = 1500, y = ((zufall(15, i) * H - t * (110 + 70 * zufall(16, i))) % H + H) % H, w = t * (1.6 + zufall(17, i)) + i; m.visible = true; m.position.set(p[0] + (zufall(14, i) - 0.5) * 1500 + 38 * Math.sin(w), p[1] - 400 + y, 0); m.rotation.z = 0.9 * Math.cos(w) + i; m.scale.setScalar(0.42 * Math.min(1, y / 60)); }); return; }
     ms.forEach((m, i) => { const u = (t - t0 - i * 0.06) / dauer, an = u > 0 && u < 1; m.visible = an; if (!an) return;
       m.position.set(p[0] + weite * u * (0.4 + zufall(14, i)) + 30 * Math.sin(u * 9 + i), p[1] + hoch * u * (0.3 + zufall(15, i)) + 20 * Math.sin(u * 5 + i), 0); m.rotation.z = u * 5 + i; m.scale.setScalar(1 - 0.5 * u); }); } };
 }

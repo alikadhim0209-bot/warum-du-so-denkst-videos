@@ -31,7 +31,7 @@ export const szene = {
       else { ruhe(ace, t, { seed: 6, x: X1, y: AY }); gefuehl(ace, 'wut'); ace.zustand.lid = 0.65; const s = weich(t, tSt, tSt + 0.45); schauZu(ace, [KX, BO + 700], s); ace.knochen.kopf.rotation.z -= 0.06 * s; }
       rennen(ruffy, t, { x0: X0 - 260, x1: X1 - 700, y: AY - 10, t0: t1 + 0.2, t1: tDu + 1.2, seed: 3 }); gefuehl(ruffy, 'ernst');
       dunkel.zeichne(ak ? 0.75 : 0.2); schein.zeichne(t, [KX - 20, KY + hAk * 0.6], ak ? la : 0, 0.95); rauchH.zeichne(t, [ak ? KX : ace.wurzel.position.x, KY - 40], { breit: ak ? 560 : 1100, hoch: ak ? 1250 : 260, k: ak ? 1 : 0.7, tempo: 0.16, groesse: 1.3 });
-      funken.zeichne(t, t1 - 1, [ak ? KX : ace.wurzel.position.x + 120, BO + 200], { dauer: 1.8, breit: 700, hoch: 900, dauerhaft: true }); asche.zeichne(t, t1 - 2, [ak ? KX : ace.wurzel.position.x, BO + 350], { dauer: 12, weite: 900, hoch: 700 });
+      funken.zeichne(t, t1 - 1, [ak ? KX : ace.wurzel.position.x + 120, BO + 200], { dauer: 1.8, breit: 700, hoch: 900, dauerhaft: true }); asche.zeichne(t, t1 - 2, [ak ? KX : ace.wurzel.position.x, BO + 350], { fall: true, dauer: 12, weite: 900, hoch: 700 });
       fertig(akainu); fertig(ace); fertig(ruffy); schattenFigur(akainu, 0.4, { hell: LAVA_HELL });
       const hP = handPunkt(akainu, 'R'); lf.zeichne(t, [hP[0], hP[1] + 20], ak ? 0.6 : 0, 0.65);
       const kA = kopfPunkt(ace), kK = kopfPunkt(akainu), ax = ace.wurzel.position.x; void anteil;

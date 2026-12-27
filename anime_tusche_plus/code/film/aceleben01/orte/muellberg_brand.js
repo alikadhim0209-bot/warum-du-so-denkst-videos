@@ -213,7 +213,7 @@ export function baue(b, opt = {}) {
     const y = kamm(x) - 20; m10.teil([[x - 8, y], [x + 8, y], [x + 6 + h * n, y + h], [x - 6 + h * n, y + h]], dunkler(KF, 0.25), { kontur: 2.6 });
     if (h > 220) m10.teil([[x + h * n * 0.7, y + h * 0.72], [x + h * n * 0.7 + 86, y + h * 0.66], [x + h * n * 0.72 + 64, y + h * 0.5], [x + h * n * 0.6, y + h * 0.56]], c(0x9a8a70), { kontur: 2.4 });
   }
-  if (!brennt) rauch(ort, s10, 338, kamm(330) + 250, { n: 5, hoehe: 520, drift: 130, groesse: 1.5, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 10, dunst: [DU, 0.2] });
+  if (!brennt) rauch(ort, s10, 338, kamm(330) + 250, { n: 5, hoehe: 520, drift: 130, groesse: 1.5, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 10, dunst: [DU, 0.2], weich: true });
   const flK = [[820, 150], [-560, 140], [1330, 130], [170, 120], [1820, 130], [-1000, 120], [-130, 100], [1070, 120], [-240, 100], [1600, 110], [2090, 120], [-800, 100], [1450, 90], [1200, 90], [-380, 90], [30, 110], [1960, 90], [960, 100]];   // Flammenzungen am Kamm (klein: weit weg). KEINE bei x 250 … 800: dort steht vorn das Kind, eine Flamme säße sonst auf seinem Kopf
   if (brennt) flK.forEach(([x, g], i) => { if (nimm(i, flK.length)) fl(s10, x, kamm(x) - g * 0.3, g * gF, 60 + i * 1.7, { ...FLF, tempo: 0.8 }); });   // Fuß steckt hinter dem Kamm
   // Fliehende Leute: kleine dunkle Umrisse mit Kontur. Sie laufen hinter dem Kamm nach links, VOR den Flammen (dunkel vor Orange: gut zu sehen).
@@ -289,8 +289,8 @@ export function baue(b, opt = {}) {
   reifen(m14, 640, mitte(640) - 6, 46); reifen(m14, -130, mitte(-130) + 4, 52); reifen(m14, 1690, mitte(1690) - 4, 56); fass(m14, 400, mitte(400) - 26, 78, 100, { kontur: 3, holz: c(0x8a5a48) });
   m14.linie([[760, mitte(760) - 20], [880, mitte(880) + 70]], 9, c(0x7a5a3a)); m14.linie([[-890, mitte(-890) - 10], [-800, mitte(-800) + 110]], 9, c(0x7a5a3a));
   if (!brennt) {
-    rauch(ort, s14, -520, mitte(-470) + 200, { n: 5, hoehe: 480, drift: 100, groesse: 1.25, farbe: nacht ? 0x4a465e : 0x7a666c, dauer: 8 });
-    rauch(ort, s14, 1385, mitte(1330) + 230, { n: 5, hoehe: 520, drift: 120, groesse: 1.4, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 9 });
+    rauch(ort, s14, -520, mitte(-470) + 200, { n: 5, hoehe: 480, drift: 100, groesse: 1.25, farbe: nacht ? 0x4a465e : 0x7a666c, dauer: 8, weich: true });
+    rauch(ort, s14, 1385, mitte(1330) + 230, { n: 5, hoehe: 520, drift: 120, groesse: 1.4, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 9, weich: true });
   } else {
     const mg = s14.maler({ kontur: 0, ohneTon: true });                                                                           // Glutnester am Hang
     for (let i = 0; i < 26; i++) { const x = X0 + rz() * (X1 - X0), y = 590 + rz() * Math.max(10, mitte(x) - 640); mg.flach(ellipse(x, y, 16 + rz() * 20, 5 + rz() * 4, 0, 10), GLUT, { alpha: 0.75 * F }); }
@@ -396,7 +396,7 @@ export function baue(b, opt = {}) {
     for (let i = 0; i < 7; i++) { const hx = SA + 60 + i * 118 + rs() * 30, hy = ST + 80 + (i % 3) * 52; mw.flach(ellipse(hx, hy, 15, 10, 0, 8), c(0x2a2018)); mw.linie([[hx - 14, hy - 11], [hx + 14, hy + 11]], 2, 0x15121a); }   // Rostlöcher
     mw.linie([[SA - 6, ST + 250], [SB + 6, ST + 250]], 5, mische(c(0x4a3c34), RL, 0.6));
     mw.rechteck(-670, ST + 150, 40, 210, c(0x4a3a44), { kontur: 3 }); mw.rechteck(-678, ST + 350, 56, 18, c(0x4a3a44), { kontur: 3 });                                            // Ofenrohr
-    rauch(ort, s30, -650, ST + 380, { n: 5, hoehe: 430, drift: 110, groesse: 1.2, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 8 });
+    rauch(ort, s30, -650, ST + 380, { n: 5, hoehe: 430, drift: 110, groesse: 1.2, farbe: nacht ? 0x4a465e : 0x8a7478, dauer: 8, weich: true });
     // Splitter vor dem Loch, Fass und Kiste an der linken Ecke
     for (const [px, py, w, a] of [[-210, 482, 70, 0.2], [-100, 470, 90, -0.12], [-40, 488, 46, 0.5]]) mw.teil([[px, py], [px + w * Math.cos(a), py + w * Math.sin(a)], [px + w * Math.cos(a) - 12 * Math.sin(a), py + w * Math.sin(a) + 12 * Math.cos(a)], [px - 12 * Math.sin(a), py + 12 * Math.cos(a)]], c(mische(ROST, 0xe8d8a8, 0.3)), { kontur: 2.4 });
     fass(mw, -850, 470, 110, 150, { kontur: 3.5, holz: c(0x8a5a48) }); kiste(mw, -940, 478, 96, 84, { kontur: 3, holz: c(0x9a7a52) });

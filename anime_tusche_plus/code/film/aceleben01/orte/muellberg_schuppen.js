@@ -31,9 +31,9 @@ export function baue(b, opt = {}) {
   mh.teil([[X0 - 100, 300], ...grat, [X1 + 100, 300]], 0x6a5058, { kontur: 3, schatten: 10, schraffur: false });
   for (let i = 0; i < 36; i++) { const x = X0 + rz() * (X1 - X0), y = 560 + rz() * 150, w = 30 + rz() * 70; mh.linie([[x, y], [x + w, y + (rz() - 0.5) * 20]], 3, i % 2 ? 0x84646a : 0x4a3a44); }
   for (const x of [200, 900, 1700]) { mh.rechteck(x, 640, 36, 330, 0x4a3a44, { kontur: 2.5 }); }      // Schornsteine/Rohre
-  rauch(ort, s0, 218, 960, { n: 5, hoehe: 520, drift: 110, groesse: 1.4, farbe: 0x8a7478, dauer: 9 });
-  rauch(ort, s0, 918, 970, { n: 5, hoehe: 480, drift: 90, groesse: 1.2, farbe: 0x7a666c, dauer: 8 });
-  rauch(ort, s0, 1718, 960, { n: 5, hoehe: 520, drift: 130, groesse: 1.4, farbe: 0x8a7478, dauer: 10 });
+  rauch(ort, s0, 218, 960, { n: 5, hoehe: 520, drift: 110, groesse: 1.4, farbe: 0x8a7478, dauer: 9, weich: true });
+  rauch(ort, s0, 918, 970, { n: 5, hoehe: 480, drift: 90, groesse: 1.2, farbe: 0x7a666c, dauer: 8, weich: true });
+  rauch(ort, s0, 1718, 960, { n: 5, hoehe: 520, drift: 130, groesse: 1.4, farbe: 0x8a7478, dauer: 10, weich: true });
   voegel(ort, s0, { n: 7, y0: 900, y1: 1500, groesse: 26, v: 55, farbe: 0x2a2228, spitze: 0x2a2228, schnabel: 0x2a2228, kontur: 1.6, seed: 4 });
   wolkenZug(ort, s0, [{ x: 0, y: 1700, b: 460, h: 100, v: 10, seed: 2, farbe: 0xf6c0a0 }, { x: 1300, y: 1500, b: 420, h: 90, v: 13, seed: 6, farbe: 0xf0b0a0 }], { kontur: 2.5, schattenFarbe: 0xc08a92 });
 

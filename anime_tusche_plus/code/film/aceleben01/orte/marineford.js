@@ -27,8 +27,8 @@ export function baue(b, opt = {}) {
   // ---- Ferne: Berge, Marineflaggen-Türme
   const s1 = ort.schicht(10, 0.25), m1 = s1.maler({ kontur: 2.6, dunst: [DU, 0.4] });
   berge(m1, X0, X1, 600, 520, mische(0x6a7a96, DU, 0.2), { seed: 3, n: 3, tief: 2, kontur: 2.4 });
-  rauch(ort, s1, 400, 900, { groesse: 1.4, hoehe: 520, drift: 90, dauer: 9, n: 6, dunst: [DU, 0.3], farbe: 0x5a5660 });
-  rauch(ort, s1, 1700, 880, { groesse: 1.2, hoehe: 480, drift: 90, dauer: 10, n: 6, dunst: [DU, 0.3], farbe: 0x5a5660 });
+  rauch(ort, s1, 400, 900, { groesse: 1.4, hoehe: 520, drift: 90, dauer: 9, n: 6, dunst: [DU, 0.3], farbe: 0x5a5660, weich: true });
+  rauch(ort, s1, 1700, 880, { groesse: 1.2, hoehe: 480, drift: 90, dauer: 10, n: 6, dunst: [DU, 0.3], farbe: 0x5a5660, weich: true });
   // ---- Marinegebäude (mittlere Ebene): große weiße Gebäude mit blauen Dächern, Marinezeichen (neutrales Möwen-Symbol, kein echtes Logo)
   const s2 = ort.schicht(18, 0.6), m2 = s2.maler({ kontur: 3.5, dunst: [DU, 0.12] });
   const gebaeude = (m, x, y, w, h, f) => {
@@ -115,7 +115,7 @@ export function baue(b, opt = {}) {
     for (const [x, w, h] of [[200, 160, 90], [420, 110, 60], [2050, 200, 110], [2350, 130, 70], [-200, 180, 100], [800, 100, 60]]) stein(c, x, 400, w, h, 0x8a847c, { kontur: 3.6 });
     c.teil([[-100, 400], [520, 400], [540, 470], [-80, 470]], 0xd0c8bc, { kontur: 4.5, schatten: 6 }); for (let i = 0; i < 5; i++) c.linie([[-60 + i * 110, 400], [-70 + i * 110, 470]], 3, 0x948c84);
     for (const x of [1050, 1950]) { c.teil([[x - 40, 400], [x + 40, 400], [x + 26, 640], [x - 30, 620]], 0xd0c8bc, { kontur: 4.5, schatten: 5 }); }
-    rauch(ort, tr, 1400, 160, { groesse: 1.6, hoehe: 700, drift: 80, dauer: 9, n: 7, farbe: 0x4a4650 }); rauch(ort, tr, 700, 280, { groesse: 1.0, hoehe: 500, drift: 70, dauer: 8, n: 5, farbe: 0x4a4650 }); rauch(ort, tr, 2150, 330, { groesse: 1.0, hoehe: 500, drift: 70, dauer: 8, n: 5, farbe: 0x4a4650 });
+    rauch(ort, tr, 1400, 160, { groesse: 2.2, hoehe: 900, drift: 120, dauer: 9, n: 7, farbe: 0x4a4650, weich: true }); rauch(ort, tr, 700, 280, { groesse: 1.5, hoehe: 700, drift: 100, dauer: 8, n: 6, farbe: 0x4a4650, weich: true }); rauch(ort, tr, 2150, 330, { groesse: 1.5, hoehe: 700, drift: 100, dauer: 8, n: 6, farbe: 0x4a4650, weich: true });
     asche(ort, ort.schicht(70, 1.05), { n: 30, groesse: 8, v: 30, fall: 50, seed: 3 }); asche(ort, ort.schicht(71, 1.05), { n: 14, groesse: 7, v: 36, fall: 80, seed: 5, leuchten: true });
     Object.assign(anker, { ruinen_mitte: [1400, 400], glocke: [1450, 1190], krater: [1400, 140], mitte: [800, 400] });
   }

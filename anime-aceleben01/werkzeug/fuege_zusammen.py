@@ -45,11 +45,39 @@ def ersetze(liste, datei, erstes, a, b):
 
 T1 = A1
 for i, (a, b) in enumerate(N1): T1 = ersetze(T1, f'v2/t1_{i}', a, a, b)
+# v3: echte Physik (Würfe, Fall, Landung), weicher Rauch, sinkende Asche, Sabo am Grab. Nur diese Bilder sind neu gerendert.
+N3 = [(z.split()[0].split('aceleben01/')[1], int(z.split()[1]), int(z.split()[2]), z.split()[3]) for z in '''
+ausgabe/aceleben01/v3/p1 2300 2557 o=nur:A,B,C
+ausgabe/aceleben01/v3/p2 2558 2815 o=nur:A,B,C
+ausgabe/aceleben01/v3/p3 3078 3309 o=nur:A,B,C
+ausgabe/aceleben01/v3/p4 3310 3542 o=nur:A,B,C
+ausgabe/aceleben01/v3/h0 10285 10650 o=nur:G,H,I
+ausgabe/aceleben01/v3/h1 10651 11016 o=nur:G,H,I
+ausgabe/aceleben01/v3/h2 11017 11382 o=nur:G,H,I
+ausgabe/aceleben01/v3/h3 11383 11748 o=nur:G,H,I
+ausgabe/aceleben01/v3/h4 11749 12114 o=nur:G,H,I
+ausgabe/aceleben01/v3/h5 12115 12480 o=nur:G,H,I
+ausgabe/aceleben01/v3/i6 12610 12790 o=nur:G,H,I
+ausgabe/aceleben01/v3/e1 6080 6215 o=nur:D,E,F
+ausgabe/aceleben01/v3/d4 5490 5600 o=nur:D,E,F
+ausgabe/aceleben01/v3/f4 8398 8475 o=nur:D,E,F
+ausgabe/aceleben01/v3/p0 1235 1296 o=nur:A,B,C
+'''.strip().splitlines()]
+
+
+def mit_v3(liste):
+    for f, a, b, _ in N3:
+        if any(x <= b and y >= a for _, _, x, y in liste): liste = ersetze(liste, f, a, a, b)
+    return liste
+
+
+T1, T2, T3 = mit_v3(T1), mit_v3(T2), mit_v3(T3)
 LANG = ersetze(ersetze(T1 + T2 + T3, 'v2/u1', 4400, 4407, 4431), 'v2/u2', 8642, 8674, 8699)
 if sys.argv[1] == 'liste':            # Renderliste für render/schlange.sh
     for i, (a, b) in enumerate(N1): print(f'{V}v2/t1_{i} {a} {b} o=nur:A,B,C')
     for f, a, _, b in T2: print(f'{V}{f} {a} {b} o=nur:D,E,F')
     for f, a, _, b in T3: print(f'{V}{f} {a} {b} o=nur:G,H,I')
+    for f, a, b, o in N3: print(f'{V}{f} {a} {b} {o}')
     print(f'{V}v2/u1 4400 4440 o=nur:C,D'); print(f'{V}v2/u2 8642 8705 o=nur:F,G'); sys.exit()
 wahl, ziel = sys.argv[1], sys.argv[2]
 ton = sys.argv[3] if len(sys.argv) > 3 else None

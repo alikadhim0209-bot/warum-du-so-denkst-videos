@@ -206,7 +206,7 @@ export const szene = {
       // --- Zigarette fällt (nur in der Nahaufnahme von Dadan)
       const uf = t - tFall;
       stummel.visible = n === 'dadan' && uf >= 0;
-      if (stummel.visible) { const m = punktWelt(dadan, 'kopf', [-60, 44]); stummel.position.set(m[0] - 30 * uf, m[1] + 40 * uf - 900 * uf * uf, 0); stummel.rotation.z = 0.1 + 5.5 * uf; stummel.scale.setScalar(MD * 2.1); }
+      if (stummel.visible) { const m = punktWelt(dadan, 'kopf', [-60, 44]); stummel.position.set(m[0] - 30 * uf, m[1] + 60 * uf - 1790 * uf * uf, 0); stummel.rotation.z = 0.1 + 5.5 * uf; stummel.scale.setScalar(MD * 2.1); }
       kam(b, t, E, { ort: hu });
       autoUt(b, pfad || n === 'buendel' ? [garp] : n === 'dadan' ? [dadan] : [garp, dadan, r1, r2]);
       fertig(garp);

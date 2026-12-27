@@ -11,7 +11,7 @@ import { baue as baueWbDeck } from '../orte/whitebeard_deck.js';
 import { satz, wort, weich, klemme, mische, easeAus, zufall } from '../motor/zeit.js';
 import { form, flaeche } from '../motor/effekte2d.js';
 import { ellipse } from '../flach2d/form2d.js';
-import { ruhe, rennen, sitzen, liegen, gefuehl, schauZu, armZu, beinZu, greifen, halten, fertig, masse, kopfPunkt, handPunkt } from '../motor/bewegung_plus.js';
+import { ruhe, rennen, sitzen, liegen, gefuehl, schauZu, armZu, beinZu, haltFuesse, greifen, halten, fertig, masse, kopfPunkt, handPunkt } from '../motor/bewegung_plus.js';
 import { legeOrt, figur, gruppe, autoUt, setzeEbene } from './hilf_plus.js';
 import { einstellungen, kam, zeigeOrt, zeig, pose } from './hilf_ace.js';
 import { deckCrew } from './hilf_ace_gruppen.js';
@@ -57,6 +57,7 @@ export const szene = {
     const A = tag.anker, BO = tag.boden, [SX, SY] = A.sitz, KR = A.kran;
 
     // ---------- 3. Figuren und Dinge
+    const G = 4035;                                                                     // Ace ist 720 px = 1,75 m groß → 411 px je Meter → g in px/s²
     const MS = 0.45, WM = MS * WBF;
     const wb = figur(b, erstelleWhitebeard, { x: SX, y: SY, massstab: WM, ebene: 56, name: 'wb' });
     const ace = figur(b, erstelleAce, { x: A.liege_fuss[0], y: A.liege_fuss[1], massstab: MS, ebene: 64, name: 'ace' });
@@ -116,8 +117,8 @@ export const szene = {
       zeig(wb, amSitz); zeig(marco, e === 'striche' || imNetz); zeig(crewA.figs, wach); zeig(crewB.figs, E.ist(t, 'flug', 'platsch', 'lacht'));
       zeig(ace, e !== 'striche' && e !== 'lacht' && !(t >= tBord && t < tFisch));
       dol.visible = E.ist(t, 'schlaf', 'messer'); zg.visible = istNacht; nh.halter.visible = nv.halter.visible = imNetz; seil.g.visible = false;
-      setzeEbene(ace, e === 'flug' ? 21 : 64); if (ace.schatten) ace.schatten.visible = !E.ist(t, 'flug', 'schnipp', 'netz', 'raus', 'feuer') && ace.wurzel.visible;
-      ace.schattenAn = !E.ist(t, 'flug', 'schnipp', 'netz', 'raus', 'feuer');
+      setzeEbene(ace, e === 'flug' ? 21 : 64); if (ace.schatten) ace.schatten.visible = !E.ist(t, 'flug', 'schnipp', 'netz', 'raus') && ace.wurzel.visible;
+      ace.schattenAn = !E.ist(t, 'flug', 'schnipp', 'netz', 'raus'); ace.bodenY = null;
 
       // ---------- Ace
       if (wach) {
@@ -149,15 +150,16 @@ export const szene = {
         const q = ace.punkte().oberarm_R.p; armZu(ace, 'R', [q[0] - 210, q[1] - 90 - 60 * u], -1.6, 1, { knick: -1 }); ace.zustand.hand.R = 'faust';
         gefuehl(ace, 'wut'); schauZu(ace, [SX, 1000], 1); halten(ace, 'L', dol, { winkel: -ace.punkte().hand_L.a + 0.12 + 0.25 * u });
       } else if (e === 'feuer') {                                                        // springt mit brennenden Fäusten heran
-        const u = klemme((t - tFeuer) / (t63 - tFeuer)); ruhe(ace, t, { seed: 6, x: 1590 + 130 * easeAus(u), y: BO + 60 + 150 * Math.sin(Math.PI * Math.min(1, u * 0.8 + 0.2)), staerke: 0.2 });
+        const s = t - tFeuer + 0.1, T = 0.72, st = Math.min(s, T), luft = Math.min(1, s / 0.12, Math.max(0, (T - s) / 0.1)), na = s - T, fed = na > 0 ? Math.min(1, na / 0.09) * Math.exp(-Math.max(0, na - 0.09) * 5) : 0; ruhe(ace, t, { seed: 6, x: 1570 + 150 * st / T + 14 * Math.min(1, Math.max(0, na) / 0.1), y: BO + G / 2 * st * (T - st), staerke: 0.2 }); ace.bodenY = BO;   // echte Wurfbahn, dann federt er in die Knie
+        if (fed > 0.01) haltFuesse(ace, () => { ace.knochen.becken.position.y -= 130 * fed; });
         ace.knochen.brust.rotation.z -= 0.08; const p = ace.punkte().oberarm_L.p, q = ace.punkte().oberarm_R.p;
         armZu(ace, 'L', [p[0] + 330, p[1] + 60], 1.7, 1, { knick: 1 }); ace.zustand.arm.L = 'vor'; armZu(ace, 'R', [q[0] - 230, q[1] - 60], -1.9, 1, { knick: -1 });
-        ace.zustand.hand.L = ace.zustand.hand.R = 'faust'; beinZu(ace, 'L', [150, 210]); beinZu(ace, 'R', [-160, 130]);
+        ace.zustand.hand.L = ace.zustand.hand.R = 'faust'; { const a = ace.punkte().fuss_L.p, c = ace.punkte().fuss_R.p; if (luft > 0) { beinZu(ace, 'L', [a[0] + (150 - a[0]) * luft, a[1] + (210 - a[1]) * luft]); beinZu(ace, 'R', [c[0] + (-160 - c[0]) * luft, c[1] + (130 - c[1]) * luft]); } }
         ace.zustand.flammen = 1; ace.zustand.flammenT = t; gefuehl(ace, 'hohn'); schauZu(ace, [SX, 1000], 1); ace.zustand.wind = -0.8;
       } else if (e === 'schnipp') {
-        const u = klemme((t - t64 - 0.06) / 0.7); inDerLuft([1790 - 470 * u, 830 + 620 * u - 180 * u * u], 0.2 + 3.4 * u, t);
+        const s = Math.max(0, t - t64 - 0.06), u = s / 0.7; inDerLuft([1790 - 540 * u, 830 + 2040 * s - G / 2 * s * s], 0.2 + 3.4 * u, t);
       } else if (e === 'flug') {
-        const u = klemme((t - tFlieg) / (tBord - tFlieg)); inDerLuft([770 - 460 * u, 1310 + 490 * u - 1160 * u * u], 1.2 + 3.6 * u, t); setzeEbene(ace, 770 - 460 * u > 468 ? 64 : 21);   // fliegt vor Segel und Kran her und fällt hinter der Reling
+        const u = klemme((t - tFlieg) / (tBord - tFlieg)); const T = tBord - tFlieg, s = u * T; inDerLuft([770 - 460 * u, 1310 + (G / 2 * T - 670 / T) * s - G / 2 * s * s], 1.2 + 3.6 * u, t); setzeEbene(ace, 770 - 460 * u > 468 ? 64 : 21);   // fliegt vor Segel und Kran her und fällt hinter der Reling
       } else if (imNetz) {
         ruhe(ace, t, { seed: 6 });
       }

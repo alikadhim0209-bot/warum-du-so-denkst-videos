@@ -157,7 +157,7 @@ function grab(b, opt) {
   m3.teil([[GX - 16, GY + 40], [GX + 16, GY + 40], [GX + 12, GY + 56], [GX - 12, GY + 56]], 0x7f8f9a, { kontur: 2.5 }); for (const dx of [-5, 0, 5]) m3.linie([[GX + dx, GY + 56], [GX + dx * 1.4, GY + 84]], 2, 0x7a5a42);
   m3 = m3Alt;
   rauch(ort, s3, GX, GY + 96 * GM, { groesse: 0.36, hoehe: 340, drift: 60, dauer: 7, n: 7, kontur: 1.8, farbe: 0xf2efe6 });
-  for (const [x, y, g] of [[80, 380, 1.1], [520, 300, 1.2], [700, 420, 1], [-200, 330, 1.3], [1250, 360, 1.3], [1100, 250, 1.2], [420, 150, 1.4], [760, 120, 1.4]]) bueschel(m3, x, y, 46 * g, 0x74b068, { kontur: 2.6 });
+  for (const [x, y, g] of [[80, 380, 1.1], [opt.ace ? 880 : 520, 300, 1.2], [700, 420, 1], [-200, 330, 1.3], [1250, 360, 1.3], [1100, 250, 1.2], [420, 150, 1.4], [760, 120, 1.4]]) bueschel(m3, x, y, 46 * g, 0x74b068, { kontur: 2.6 });
   for (const [x, y, f] of [[140, 300, 0xfff2f0], [600, 380, 0xf6d860], [760, 300, 0xfff2f0], [-80, 400, 0xf2a0b0], [1180, 420, 0xfff2f0], [60, 180, 0xf6d860]]) blume(m3, x, y, 42, f);
   stein(m3, 660, 430, 70, 34, 0xb0aca2); stein(m3, 120, 420, 46, 22, 0xa8a49a);
   // vorn

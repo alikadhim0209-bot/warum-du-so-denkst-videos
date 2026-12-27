@@ -31,7 +31,7 @@ export const szene = {
       const kS = kopfPunkt(sabo);
       const K = { grab: [(A.grab[0] + SX) / 2, SY + 430, 1.25], hut: [A.hut[0] + 10, A.hut[1] - 60, 2.7], schalen: [S3[0] + 30, S3[1] + 150, 2.6], bild: [(A.grab[0] + SX) / 2, SY + 560, 1.25] }[n];
       const schutz = b.__plus; b.__plus = []; b.schaue(K[0], K[1] + 8 * u, K[2], 0); b.__plus = schutz;
-      fertig(sabo);
+      sabo.bodenY = SY - 36; fertig(sabo); sabo.schatten.children[0].scale.x = 1.35; sabo.schatten.children[0].scale.y *= 1.5;   // er kniet: der Mantelsaum liegt am Boden
       o2.zeichne?.(t); for (const q of kind) { ruhe(q.f, t, { seed: 5 + q.n }); gefuehl(q.f, q.g); fertig(q.f); }
       i.schaue(S[0], S[1] + 330, 0.86, 0);
       eb.zeichne(t, { mitte: [540, 1430], k: n === 'bild' ? weich(t, tSond, tSond + 0.7) : 0, zuWelt: kS });

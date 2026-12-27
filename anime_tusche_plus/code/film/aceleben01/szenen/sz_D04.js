@@ -3,7 +3,7 @@
 import { erstelleAce } from '/flach2d/figur_ace_plus.js';
 import { erstelleWhitebeard, FILM_MASSSTAB as WBF } from '/flach2d/figur_whitebeard_plus.js';
 import { baue as baueFelsinsel } from '../orte/felsinsel.js';
-import { satz, wort, weich, huegel, mische } from '../motor/zeit.js';
+import { satz, wort, weich, huegel, mische, anteil } from '../motor/zeit.js';
 import { ruhe, gefuehl, schauZu, armZu, greifen, liegen, mitGewicht, fertig, kopfPunkt, handPunkt, masse } from '../motor/bewegung_plus.js';
 import { legeOrt, figur, autoUt } from './hilf_plus.js';
 import { einstellungen, zeig, rede, knieSitz } from './hilf_ace.js';
@@ -20,6 +20,12 @@ export const szene = {
     const crew = spadeCrew(b, { plaetze: [[-120, BO + 40], [60, BO + 50], [-300, BO + 48]], ebene: 52 }), wand = flammen(b, 88, { n: 9, breite: 520, hoehe: 860, seed: 3 }), wandH = flammen(b, 56, { n: 8, breite: 560, hoehe: 1000, seed: 11 }), hF = flammen(b, 89, { n: 4, breite: 80, hoehe: 130, seed: 5 }), gl = glut(b, 89.5, 18), dw = druckwelle(b, 86);
     const t1 = satz(55).start, tSe = wort(55, 'selbst') - 0.1, tS = satz(56).start, tSl = wort(56, 'Schlag'), tLi = wort(56, 'du') - 0.16, tD = satz(57).start, tWa = wort(57, 'Wand'), tFl = wort(57, 'damit'), tLa = satz(58).start, tHa = wort(58, 'streckt'), tZ = satz(59).start, tE = satz(60).start;
     const E = einstellungen('D04', [[t1, 'stiefel'], [tSe, 'wb'], [tS, 'schlag', { weit: true }], [tLi, 'liegt'], [tD, 'wand'], [tFl, 'flucht'], [tLa, 'lacht'], [tHa, 'hand'], [tZ, 'sohn']], tE);
+    // Der Schlag (echte Physik): Ace verlässt den Boden sofort mit vollem Tempo, dreht gleichmäßig, landet nach 0,4 s, prallt einmal klein auf und rutscht aus.
+    const TF = 0.4, TR = 0.34, vx = (FX - 30 - AX) / (TF + TR / 2);
+    const wurf = (t) => {
+      const s = t - tSl - 0.02, q = anteil(s, 0, TF), r = Math.min(TR, Math.max(0, s - TF)), h = s - TF;
+      return { q, x: AX + vx * (Math.min(s, TF) + r - r * r / (2 * TR)), y: mische(BO, FY, q) + 70 * 4 * q * (1 - q) + (h > 0 && h < 0.13 ? 2017 * h * (0.13 - h) : 0) };
+    };
     return { zeichne(t) {
       const n = E.bei(t).name, u = E.bei(t).u; ort.zeichne(t); zeig(crew.figs, n === 'flucht'); zeig(ace, n !== 'stiefel' && n !== 'wb' && n !== 'flucht');
       // Whitebeard: zwei schwere Schritte, der Schlag, dann streckt er die Hand hin
@@ -29,8 +35,8 @@ export const szene = {
       if (lach > 0 && reich < 1) mitGewicht(wb, lach * (1 - reich), () => wb.pose('lachen_stehen'), { fuesse: false }); if (reich > 0) mitGewicht(wb, reich, () => wb.pose('hand_reichen'), { fuesse: false });
       gefuehl(wb, n === 'lacht' ? 'lachen' : n === 'hand' || n === 'sohn' ? 'laecheln' : 'ernst'); wb.zustand.wind = 0.7; schauZu(wb, t < tLi ? [AX, BO + 500] : [KX, BO + 300], 0.6); rede(wb, t, 59, { geste: false }); fertig(wb);
       // Ace: steht, fliegt zurück, liegt flach, stützt sich auf die Knie und zieht die Feuerwand hoch
-      if (t < tSl + 0.02) { ruhe(ace, t, { seed: 5, x: AX, y: BO }); gefuehl(ace, 'ernst'); schauZu(ace, kopfPunkt(wb), 0.8); }
-      else if (t < tD) { const q = weich(t, tSl + 0.02, tSl + 0.5); ruhe(ace, t, { seed: 5, x: mische(AX, FX - 30, q), y: mische(BO, FY, q) + 120 * Math.sin(Math.PI * q), staerke: 0.4 }); liegen(ace, q, { richtung: -1 }); gefuehl(ace, q < 0.9 ? 'schreck' : 'ernst'); if (q >= 0.9) ace.zustand.lid = 0.25 + 0.3 * weich(t, tLi + 0.7, tLi + 1.1); }
+      ace.bodenY = null; if (t < tSl + 0.02) { ruhe(ace, t, { seed: 5, x: AX, y: BO }); gefuehl(ace, 'ernst'); schauZu(ace, kopfPunkt(wb), 0.8); }
+      else if (t < tD) { const f = wurf(t), q = f.q; ruhe(ace, t, { seed: 5, x: f.x, y: f.y, staerke: 0.4 }); liegen(ace, q, { richtung: -1 }); ace.bodenY = mische(BO, FY, q) - 4; gefuehl(ace, q < 0.9 ? 'schreck' : 'ernst'); if (q >= 0.9) ace.zustand.lid = 0.25 + 0.3 * weich(t, tLi + 0.7, tLi + 1.1); }
       else {
         ruhe(ace, t, { seed: 5, x: KX, y: BO - 20, staerke: 0.5 }); knieSitz(ace, 1, { hoch: 0.88 }); gefuehl(ace, t < tLa ? 'wut' : 'ernst');
         const h = weich(t, tD + 0.2, tWa) * (1 - weich(t, tLa - 0.3, tLa + 0.2)); if (h > 0) { armZu(ace, 'R', [M.schulter.R[0] - 0.62 * (M.OA + M.UA), M.schulter.R[1] * 0.72 + 120], -1.9, h, { knick: 'tief' }); ace.zustand.hand.R = 'offen'; ace.zustand.arm.R = 'vor'; }

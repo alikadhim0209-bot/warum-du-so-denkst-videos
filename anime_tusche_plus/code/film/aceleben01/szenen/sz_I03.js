@@ -50,7 +50,7 @@ export const szene = {
       const la = weich(t, tAk - 0.6, tAk + 0.05), hol = weich(t, tHolt, tHolt + 0.5), nah = n === 'davor' || n === 'gesicht';
       if (arme) {
         for (const q of [schein, rauchH, licht, funken, lf]) q.gruppe.visible = false;
-        dunkel.zeichne(0.25); rauchV.zeichne(t, [RM[0], BO - 120], { breit: 1100, hoch: 230, k: 0.8, tempo: 0.12, groesse: 1.2 }); asche.zeichne(t, tFall - 1, [RM[0] - 100, BO + 380], { dauer: 9, weite: 620, hoch: 620 });
+        dunkel.zeichne(0.25); rauchV.zeichne(t, [RM[0], BO - 120], { breit: 1100, hoch: 230, k: 0.8, tempo: 0.12, groesse: 1.2 }); asche.zeichne(t, tFall - 1, [RM[0] - 100, BO + 380], { fall: true, dauer: 9, weite: 620, hoch: 620 });
         um.stelle(t, { tFall: tFall - 0.05, traenen: 0 }); um.fertig(t);
         b.schaue(RM[0] - 110, BO + 330, 1.62, 0); autoUt(b, [um.ruffy, um.ace], { reihe: ['oben', 'unten', 'mitte'] });
         return;
@@ -84,7 +84,7 @@ export const szene = {
       rauchH.zeichne(t, [ax, KY - 40], { breit: 560, hoch: 1250, k: n === 'akainu' || n === 'sprung' || nah ? la : 0, tempo: 0.16, groesse: 1.4 });
       rauchV.zeichne(t, [(RX + KX) / 2, BO - 130], { breit: 1200, hoch: 220, k: 0.8, tempo: 0.12, groesse: 1.2 });
       funken.zeichne(t, tAk, [nah ? AX : KX, BO + 200], { dauer: 1.8, breit: 700, hoch: 900, dauerhaft: true }); funken.gruppe.visible = !['knie', 'zettel'].includes(n);
-      asche.zeichne(t, t1 - 1, [(RX + KX) / 2, BO + 350], { dauer: 14, weite: 900, hoch: 700 });
+      asche.zeichne(t, t1 - 1, [(RX + KX) / 2, BO + 350], { fall: true, dauer: 14, weite: 900, hoch: 700 });
       fertig(ruffy); fertig(akainu); fertig(ace);
       if (n === 'gesicht') fleckA.zeichne(punktWelt(ace, 'brust', [4, 60]), 0, 0.62, weich(t, tFall - 0.32, tFall + 0.5) * 0.9);
       schattenFigur(akainu, 0.55 * la, { hell: LAVA_HELL }); schattenFigur(ace, nah ? 0.12 : 0);

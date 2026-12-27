@@ -668,7 +668,8 @@ export function rauch(ort, s, x, y, o = {}) {
   const n = o.n ?? 6, H = o.hoehe ?? 260, dauer = o.dauer ?? 6, f = o.farbe ?? 0xe8e4dc;
   for (let i = 0; i < n; i++) {
     const m = s.maler({ kontur: o.kontur ?? 2.5, dunst: o.dunst });
-    klumpen(m, [[0, 0, 22, 18], [16, 8, 15, 13], [-15, 7, 14, 12], [2, 16, 15, 12]], f, { schatten: 3, schattenFarbe: mische(f, 0x8088a0, 0.45), schraffur: false, n: 14 });
+    if (o.weich) for (const [x0, y0, rx, ry] of [[0, 4, 34, 28], [0, 4, 24, 20], [17, 10, 20, 17], [-16, 9, 19, 16], [3, 20, 19, 15]]) m.flach(ellipse(x0, y0, rx, ry, 0, 22), f, { alpha: 0.13 });      // weicher Rauch ohne Umriss
+    else klumpen(m, [[0, 0, 22, 18], [16, 8, 15, 13], [-15, 7, 14, 12], [2, 16, 15, 12]], f, { schatten: 3, schattenFarbe: mische(f, 0x8088a0, 0.45), schraffur: false, n: 14 });
     ort.jeBild((t) => {
       const u = mod(t / dauer + i / n, 1), gr = (o.groesse ?? 1) * Math.sin(Math.PI * Math.min(1, u * 1.15)) ** 0.7 * (0.45 + u * 0.9);
       m.mesh.position.set(x + (o.drift ?? 70) * u * u + Math.sin(u * 9 + i) * 8, y + H * u, 0);
