@@ -150,12 +150,15 @@ def riss(f, seite, a1=74):
     """Mimik 'riss': die Mundspalte laeuft um die Wange bis zum Ohr; dazu eine lange Reihe spitzer Zaehne, die erst dann frei liegt"""
     K = kform(f); V = f.V; B = base()[0]; mw = V[np.argmin(np.linalg.norm(B - [.27, 6.61, 1.30], axis=1) + 9*(~np.isin(np.arange(len(B)), koerper())))]; ym = mw[1]; Q = V - K.c; a = np.degrees(np.arctan2(abs(Q[:, 0]), Q[:, 2])); a0 = np.degrees(np.arctan2(abs(mw[0]), mw[2] - K.c[2])); am = 108; da = (a1 - a0)*np.where(a < a0, a/a0, np.clip((am - a)/(am - a0), 0, 1)); w = np.exp(-((V[:, 1] - ym)/.26)**2)*(Q[:, 2] > -.35)*(f.W0[:, f.names.index('mixamorig:Head')] > .5)
     da = da*w; r0 = np.hypot(Q[:, 0], Q[:, 2]); hb = np.unique(koerper()); hb = hb[abs(V[hb, 1] - ym) < .16]; aa = a[hb]; rr = np.array([np.max(r0[hb][abs(aa - z) < 7]) if (abs(aa - z) < 7).any() else 0 for z in np.arange(0, 125, 3)]); rs = lambda z: np.interp(z, np.arange(0, 125, 3), rr); a2 = a + da; r = r0*rs(a2)/np.maximum(rs(a), 1e-6); s = np.sign(Q[:, 0]); d = np.stack([s*np.sin(D(a2))*r - Q[:, 0], .10*np.clip((a2 - a0)/(a1 - a0), 0, 1)*w, np.cos(D(a2))*r - Q[:, 2]], 1); d[w < .02] = 0; f.M['riss'] = d
-    k = f.M['kiefer']; L = []; IX = []; rng = np.random.default_rng(4)
-    for u in np.linspace(0, 1, 17):
-        z = a0*.92 + (a1 - 4 - a0*.92)*u
-        for ob in (1, -1): R = rs(z)*.60; p = np.array([seite*np.sin(D(z))*R, ym + .03 + .10*u, np.cos(D(z))*R]) + [K.c[0], 0, K.c[2]]; l = rng.uniform(.13, .21)*(1 - .35*u); g = np.linspace(0, 1, 5); v, t, c = rohr(p + np.outer(g, [0, -ob*l, 0]) + [0, ob*.05, 0] + np.outer(np.sin(g*2)*.02, [seite*np.sin(D(z)), 0, np.cos(D(z))]), np.interp(g, [0, .5, 1], [.046, .032, .004]), '#cfc6a4', 6); L.append((v, t, c)); IX += [ob]*len(v)
+    k = f.M['kiefer']; L = []; IX = []; rng = np.random.default_rng(4)   # echte Zahnreihen im Kiefer: Wurzel hinter der Haut im Zahnfleisch, Kronen nach hinten kleiner und spitzer, dahinter dunkler Rachen
+    ww = np.linspace(a0*.80, a1 - 13, 13); pk = lambda z, R, y, F=1.0: np.array([seite*np.sin(D(z))*rs(z)*R + K.c[0], y, np.cos(D(z))*rs(z)*R + K.c[2]]); auf = lambda z: .10*(z - a0)/(a1 - a0)
+    for ob in (1, -1):
+        for i_, z in enumerate(ww):
+            u = i_/12; br = (ww[1] - ww[0])*np.pi/180*rs(z)*.60*.56; l = (.25 if ob > 0 else .22)*(1 - .30*u)*rng.uniform(.88, 1.14); y = ym + auf(z)*.9 + ob*.115; g = np.array([0, .18, .45, .72, .92, 1.]); P = pk(z + rng.uniform(-.8, .8), .60, y) + np.outer(g, [0, -ob*l, 0]); br_ = br*np.array([.80, .95, 1.06, .92 - .25*u, .62 - .35*u, .16]); v, t, c = rohr(P, br_, '#d9d0ba', 8); rad = np.array([seite*np.sin(D(z)), 0, np.cos(D(z))]); m_ = np.repeat(P, 8, 0); v = m_ + (v - m_) - np.outer((v - m_) @ rad, rad)*.45; c = c*np.repeat(np.array([.62, .84, .97, 1., 1.02, .98]), 8)[:, None]*[1, rng.uniform(.965, 1), rng.uniform(.90, .98)]; L.append((v, t, np.clip(c, 0, 1))); IX += [ob]*len(v)
+        zz = np.linspace(a0*.80, a1 - 11, 20); v, t, c = rohr(np.array([pk(z, .570, ym + auf(z)*.9 + ob*.150) for z in zz]), .050, '#4a1c20', 8); L.append((v, t, c)); IX += [ob]*len(v)
+        v = np.array([pk(z, .52, ym + auf(z)*.9 + ob*h_) for z in zz for h_ in (.18, .0)]); t = [q_ for i_ in range(19) for q_ in ((2*i_, 2*i_ + 1, 2*i_ + 2), (2*i_ + 1, 2*i_ + 3, 2*i_ + 2))]; L.append((v, np.array(t + [q_[::-1] for q_ in t]), np.tile(hexc('#12060a'), (len(v), 1)))); IX += [ob]*len(v)
     v, t, c = viele(L); IX = np.array(IX); J = np.zeros_like(v); un = IX < 0; ki = k[(abs(V[:, 0]) < .2) & (abs(V[:, 1] - ym + .15) < .06)]; J[un] = ki[np.argmax(abs(ki[:, 1]))]*np.clip(1.0 - .62*np.abs(np.degrees(np.arctan2(abs(v[un, 0]), v[un, 2] - K.c[2]))/a1), 0, 1)[:, None]
-    f.dazu('reisszahn', Teil(v, t, c, np.tile(f.nur('Head'), (len(v), 1)), {'kiefer': J, 'schrei': J*1.35, 'offen': J*.6, 'riss': (v - K.c)*[1, 0, 1]*.56}, kante=.25))
+    f.dazu('reisszahn', Teil(v, t, c, np.tile(f.nur('Head'), (len(v), 1)), {'kiefer': J, 'schrei': J*1.35, 'offen': J*.6, 'riss': (v - K.c)*[1, 0, 1]*.34}, kante=.22))
 
 def halbieren(out, s):
     """out: [(Name, Teil, Zusatz)] in Metern; s = +1 behaelt x > 0. Haengt Schnittflaeche und Klammern an."""
