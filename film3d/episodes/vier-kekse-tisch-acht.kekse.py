@@ -5,7 +5,7 @@ import numpy as np, bpy, film, hair, actors as AC, motion as M, griffe as gr, pr
 from mathutils import Matrix, Vector
 SL = 'vier-kekse-tisch-acht'; H = {}; ALT = {}; SID = ''; PROBE = False
 # frames: hand leaves the table, is above the tin, on the biscuit, closed, out of the tin, end of the way
-PLAN = dict(s5=dict(wer='karim', nr=0, t=(20, 33, 38, 41, 50, 58), ende=(.15, .20, .15), vor=27, naeher=.03), s7=dict(wer='viktor', nr=0, t=(6, 26, 34, 39, 60, 84), ende=(.13, .22, .16), vor=28, naeher=.06))
+PLAN = dict(s5=dict(wer='karim', nr=0, t=(20, 33, 38, 41, 50, 58), ende=(.15, .20, .15), vor=25, naeher=.03), s7=dict(wer='viktor', nr=0, t=(6, 26, 34, 39, 60, 84), ende=(.13, .22, .16), vor=25, naeher=.06, dreh=0, pol=(-.9, .3, -.5)))
 _k = D.keks; _a = AC.actor; _s = film.grade; _n = [0]
 def keks(b, c, *a, **k):
     i = _n[0]; _n[0] += 1
