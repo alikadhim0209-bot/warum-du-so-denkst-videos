@@ -1,0 +1,25 @@
+# Physik-Prüfung (Auftrag physikalt20, 27.12.2026)
+
+Ali: „Die sollen das auch bitte umsetzen für die Videos, die noch nicht geplant sind.“ „Und die Videos, die geplant sind, aber noch nicht online sind.“
+
+**So geht es:** nach `../PHYSIK.md` (sieben Punkte „Kurz prüfen“), geplante zuerst nach Termin, dann Entwürfe und „Ungeplant“, erst danach neue Filme von der Warteliste. Nur betroffene Szenen neu rechnen. Geplante bleiben im Plan: im selben Beitrag nur die Videodatei tauschen, Termin und Text bleiben, in den letzten 2 Stunden vor dem Termin nichts mehr. Online-Videos nicht anfassen. Stoppt die Sicherheitsprüfung einen Tausch: liegen lassen und Ali fragen.
+
+**So wurde geschaut:** ein Bild je Sekunde über den ganzen Film, Stürze und Stöße zusätzlich als dichte Bildfolge. Kleinigkeiten zwischen den Bildern können dabei durchrutschen.
+
+| Termin | Film | Geprüft | Ergebnis |
+|---|---|---|---|
+| 27.12. 10 Uhr | Sein Klopfen | ja | bleibt so. Wagen streift die Leitplanke mit Funken, das Wesen rutscht in Fahrtrichtung vom Dach, Milo wird mit schleifenden Füßen gezogen |
+| 27.12. 16 Uhr | Nachtflug | ja | bleibt so. Der schwarze Balken bei Sek. 5 ist das gewollte Augenöffnen |
+| 27.12. 22 Uhr bis 28.12. | Fenster (Teil 1 bis 3 und ganz) | ja | bleibt so. Tasse fällt, Tee läuft, Scherben bleiben liegen. Klein: der Mann steht nach dem Taser gut eine Sekunde, bevor er umfällt |
+| 29.12. | Klassentreffen | offen | |
+| 30.12. | Sie schläft doch neben dir, Frisch geflochten | offen | |
+| 31.12./1.1. | Leuchtturm | offen | |
+| 1.1. | Drei Personen, Fotoautomat | offen | |
+| 2./3.1. | Station vier | offen | |
+| 3.1. | Grab zwölf, Die Besichtigung | offen | |
+| 5.1. | Er hat meine Schuhe, Das vierte Date | offen | |
+| 6.1. | Wenn der Regen verstummt, Der Schacht | offen | |
+| 7.1. | Raunacht | offen | |
+| 8./9.1. | Kamera neun | offen | |
+| ungeplant | Standort, Zähl nach, Entweder oder | offen | Entweder: Hanas Fuß rutscht bei 39,5 bis 39,9 s |
+| Entwurf | Mama-Film | wird neu gebaut | Regel ist schon im Auftrag |
