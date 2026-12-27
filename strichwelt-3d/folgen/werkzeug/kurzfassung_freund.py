@@ -33,4 +33,4 @@ for name, B, E, br in (('freund_kurz', 'arbeit/freund.de_fertig/bilder', eq, '39
         else: Image.blend(Image.open(P[0]).convert('RGB'), Image.open(P[1]).convert('RGB'), Q[1][1]).save(z, quality=95)
     ein = ['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{o}/k_%05d.jpg']; c = ['-c:v', 'libx264', '-preset', 'medium', '-b:v', br, '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p', '-passlogfile', f'{Z}/arbeit/{name}_log']
     subprocess.run(ein + c + ['-pass', '1', '-an', '-f', 'null', '-'], check=True)
-    subprocess.run(ein + ['-i', f'{Z}/arbeit/kurz.wav', '-map', '0:v', '-map', '1:a'] + c + ['-pass', '2', '-af', 'aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', f'{Z}/filme/{name}.de.mp4'], check=True); print(name)
+    subprocess.run(ein + ['-i', f'{Z}/arbeit/kurz.wav', '-map', '0:v', '-map', '1:a'] + c + ['-pass', '2', '-af', 'aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=false,aresample=48000', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', f'{Z}/filme/{name}.de.mp4'], check=True); print(name)
