@@ -135,7 +135,7 @@ Neue Fassung = neuer Name (`_v2`). Nichts überschreiben.
 
 **Stand 26.12.2026 (geht dem Rest dieser Datei vor):**
 
-- **Liegt seit 26.12.2026 abends bei „Ungeplant“** (Metricool, Entwürfe, Tage 28./29.12. nur Platzhalter): lang für YouTube und TikTok, drei Teile für YouTube, TikTok und Instagram. Im Text steht „bald auf YouTube“; sobald das lange Video einen Termin hat, das Datum einsetzen.
+- **Eingeplant am 27.12.2026 mit Alis Ja:** Teil 1, 2, 3 am 28.12. um 10, 16, 22 Uhr (YouTube, TikTok, Instagram), der ganze Film am 29.12. um 17 Uhr (YouTube, TikTok). In den Texten der Teile steht „ab 29.12. auf YouTube“.
 - Weg: Video mit `vidiq_video_upload` (localFile, kostenlos) hochladen, die Adresse als `media` an Metricool `createScheduledPost` geben. Metricool legt eine eigene Kopie an. Texte baut `werkzeug/baue_entwuerfe.py`. Titelbilder: Teil 1 bei 1000 ms, Teil 2 bei 11100 ms, Teil 3 bei 4200 ms.
 - Alis Regel: Alles bleibt „Ungeplant“, bis er einen Termin erlaubt. Darum stehen in den Texten keine Uhrzeiten mehr. Der Tagesplan in Abschnitt 5 ist nur ein Vorschlag.
 - YouTube-Name von Ani.Verse: `@Ani.verse_22` (von Ali am 26.12.2026 über die Videozentrale). Am Kanal selbst nicht nachgeprüft, YouTube ist von hier gesperrt. TikTok (`aniverse022`) und Instagram (`ani.verse022`) heißen anders.
