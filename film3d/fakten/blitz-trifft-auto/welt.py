@@ -74,7 +74,7 @@ def himmel(staerke=1.):
     b = nd(nt, 'Background', {0: (*NEBEL, 1), 1: s}); nt.links.new(b.outputs[0], nd(nt, 'OutputWorld').inputs[0]); return w
 def sonne(name, richtung, farbe, kraft, winkel=.2): d = bpy.data.lights.new(name, 'SUN'); d.energy = kraft; d.color = farbe; d.angle = winkel; o = bpy.data.objects.new(name, d); bpy.context.scene.collection.objects.link(o); o.rotation_euler = Vector(richtung).to_track_quat('-Z', 'Y').to_euler(); o.visible_glossy = name == 'blitzlicht'; return o
 def flaechenlicht(p, z, gr, w, farbe, name='licht'):
-    from common import area; o = area(Vector(p), Vector(z), gr, w, farbe, name); o.visible_camera = False; o.visible_glossy = name == 'kantenlicht'; return o
+    from common import area; o = area(Vector(p), Vector(z), gr, w, farbe, name); o.visible_camera = False; o.visible_glossy = name == 'kantenlicht'; o.visible_transmission = False; return o
 def asphalt():
     """wet asphalt: stones, worn white lines, puddles that mirror and ring under the drops"""
     if 'asphalt_nass' in kern._M: return kern._M['asphalt_nass']
