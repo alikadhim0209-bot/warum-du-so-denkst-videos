@@ -32,5 +32,5 @@ export const TON=[
   // 11, 12 Bremsen, Tür, Rührung
   k(27.72,'neu-auto_bremst_nass',.3,.50,{dauer:.95,raus:.4}),k(28.60,'horror-turm_eisen_knarrt',1.5,.14),k(28.72,'horror-autotuer_4',.50,.6),k(29.05,'mensch-atem_geruehrt',.14,.65),
   // 13 Noch mal hoch
-  k(29.6,'mensch-aufatmen_mann_2',.22,.4),k(30.15,'alltag-stoff_jacke',.68,.3),k(30.95,'alltag-diele_knarrt',.70,.12),k(32.3,'effekt-whoosh_sanft',.54,.35),k(32.75,'horror-donner',3.82,.4,{von:2.6,dauer:2.2})
+  k(29.6,'mensch-aufatmen_mann_2',.22,.4),k(30.15,'alltag-stoff_jacke',.68,.3),k(30.95,'alltag-diele_knarrt',.70,.12),k(32.3,'effekt-whoosh_sanft',.54,.42),k(32.85,'effekt-whoosh2',.56,.40),k(32.75,'horror-donner',3.82,.4,{von:2.6,dauer:2.2})
 ];
