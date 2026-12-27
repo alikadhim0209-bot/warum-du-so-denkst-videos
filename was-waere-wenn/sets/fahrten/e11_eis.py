@@ -51,7 +51,7 @@ if 'alle' not in sys.argv: fahrten('e11_eis', {
     # b_keil: tief und nah auf den Holzkeil unter dem linken Fluegel
     't_b_keil': ([((4.72, -6.45, .46), (5.44, -5.32, .13), 32), ((4.95, -6.15, .34), (5.45, -5.31, .1), 32)], [_G]),
     # b_keil2: ganz nah von schraeg oben auf den Keil am halb offenen Fluegel
-    't_b_keil2': ([((5.02, -6.4, .5), (5.36, -5.72, .04), 34), ((5.1, -6.27, .42), (5.36, -5.72, .04), 34)], [_G]),
+    't_b_keil2': ([((4.98, -6.62, .58), (5.27, -5.78, .05), 34), ((5.05, -6.46, .5), (5.27, -5.78, .05), 34)], [_G]),
     # b_zug: halbnah vor dem linken Fluegel (Prueferin beugt sich, DU zieht den Keil)
     't_b_zug': ([((3.7, -8.5, 1.2), (5.55, -5.95, 1.0), 31), ((4.1, -8.35, 1.15), (5.55, -5.95, .96), 31)], [_G]),
     # b_station: Stationstuer, ganze Figuren auf dem Gitterrost
