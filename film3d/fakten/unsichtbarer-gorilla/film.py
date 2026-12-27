@@ -57,12 +57,12 @@ def zimmer(grau=False, hell=1.):
 BZ = .16+BR; ROT_Y = lambda u: -1.98-.78*math.sin(math.pi*min(1, max(0, u)))**.8; SCHWARZ_Y = lambda u: -1.14+.52*math.sin(math.pi*min(1, max(0, u)))
 # --- times of the six crossings: hits[0] = start left, hits[6] = sixth arrival, just before "Stopp"
 STOPP = zeit('s3', 'Stopp'); HITS = [-.12, 1.10, 2.12, 3.26, 4.78, 5.86, STOPP-.10]
-SPRUNG = {0: [(.30, .56, .22)], 1: [(.22, .50, .34), (.50, .70, .14)], 2: [(.36, .58, .16), (.58, .84, .36)], 3: [(.60, .90, .62)], 4: [(.18, .52, .42), (.52, .74, .16)], 5: [(.24, .42, .18), (.42, .64, .34), (.64, .80, .12)]}     # hops: from, to (share of the way), height
+SPRUNG = {i: [] for i in range(6)}          # the ball rolls on the board the whole time, no hops without a push
 def rot_ort(z):
-    """red ball: exactly six crossings. In the fourth, while the gorilla waves, it nearly stops in the middle, wobbles and then jumps on"""
+    """red ball: exactly six crossings. In the fourth, while the gorilla waves, it only gets slower towards the end, like every rolling ball"""
     if z <= HITS[0]: return (-RX, ROT_Y(0), BZ), 0
     if z >= HITS[6]: return (-RX, ROT_Y(1), BZ), 6
-    i = bisect.bisect_right(HITS, z)-1; u = (z-HITS[i])/(HITS[i+1]-HITS[i]); w = float(np.interp(u, *zip(*((0, 0), (.12, .16), (.26, .37), (.38, .47), (.48, .50), (.56, .49), (.64, .55), (.78, .76), (.90, .92), (1, 1))))) if i == 3 else u-.06*math.sin(2*math.pi*u)*(1 if i % 2 else -1)/2
+    i = bisect.bisect_right(HITS, z)-1; u = (z-HITS[i])/(HITS[i+1]-HITS[i]); w = u+.10*math.sin(math.pi*u) if i == 3 else u-.06*math.sin(2*math.pi*u)*(1 if i % 2 else -1)/2
     x = -RX+2*RX*w; x = x if i % 2 == 0 else -x; y = ROT_Y(w)+(.0, .12, -.10, .05, .14, -.08)[i]*math.sin(2*math.pi*w); hz = 0
     for a, b, h in SPRUNG[i]:
         if a < u < b: q = (u-a)/(b-a); hz = h*4*q*(1-q)

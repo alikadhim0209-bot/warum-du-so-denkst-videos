@@ -1,0 +1,52 @@
+"""Replaces single shots inside a finished film, everything else stays (picture order, length, sound track).
+ python3 spleissen.py <file name without .mp4> <new file name> s7 [s9 ..] [ruhe=1]
+ story films: layers / inserts of these shots must be rendered (film.py actors, plates, inserts); fact films: cache/fakten/<slug>/<shot>/NNNN.png
+ also knows shortened films (<slug>-v2, timing in cache/work/<slug>_v2/timing.json). Frames of the shot are looked up at the picture change."""
+import sys, os, re, json, subprocess, numpy as np, cv2
+R = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [R, R+'/lib', R+'/fakten']
+import edit
+def dif(P, k): return np.abs(P[k]-P[k-1]).mean() if 0 < k < len(P) else 0
+def grenze(P, k):
+    """picture change next to the expected frame k"""
+    if k <= 1: return 0
+    if k >= len(P)-1: return len(P)
+    b = max(range(max(1, k-3), min(len(P), k+4)), key=lambda q: dif(P, q)-.4*abs(q-k)); return b if dif(P, b) > 4 else k
+def text(im, t, G, y0):
+    for g in G:
+        if g[0] <= t < g[1]:
+            c = edit.cap_img(g[2], g[3]); k = min(1, .86+.14*(t-g[0])/.08) if t-g[0] < .08 and g[3] != 'fakt' else 1
+            if g[3] == 'fakt': c = edit.cap_img(g[2], 'erzaehler')
+            if k < 1: c = cv2.warpAffine(c, np.float32([[k, 0, 540*(1-k)], [0, k, 100*(1-k)]]), (1080, 200))
+            a = c[..., 3:]/255; r = im[y0:y0+200].astype('f4'); im[y0:y0+200] = (r*(1-a)+c[..., 2::-1]*a).astype('u1'); break
+    return im
+def geschichte(stem, sid, fps):
+    slug = re.sub(r'-v\d+$', '', stem); e = edit.load(slug); edit.OUT = fps; s = next(q for q in e['shots'] if q['id'] == sid); G = edit.captions(e); f0, f1 = edit.frames(e, s); a = edit.onum(f0); B = []
+    for i, im in enumerate(edit.shot_frames(e, s, True)): B.append(text(im.copy(), (a+i)/fps, G, s.get('text_y', 1290)))
+    tp = f'{R}/cache/work/{slug}_v2/timing.json'; t0 = f0/24; o = 0
+    if '-v' in stem and os.path.exists(tp):
+        T = json.load(open(tp)); l = next((q for q in s.get('lines', []) if q in T['lines']), None); o = T['lines'][l]['start']-e['T']['lines'][l]['start'] if l else T['shots'][sid][0]-t0; n0, n1 = T['shots'][sid]; return B, round((t0+o)*fps), round(n0*fps), round(n1*fps)
+    return B, a, a, a+len(B)
+def fakt(slug, sid, ruhe):
+    import kern, ruhe as RU; slug = re.sub(r'-v\d+$', '', slug); e, T = kern.lade(slug); i = next(i for i, s in enumerate(T['shots']) if s['id'] == sid); N = kern.Zeit(T, i).N; a = sum(kern.Zeit(T, j).N for j in range(i)); P = [f'{kern.W}/{slug}/{sid}/{q:04d}.png' for q in range(1, N+1)]; G = [(g[0], g[1], g[2], 'fakt') for g in kern.gruppen(T)]; B = []
+    for im in RU.reihe(P, 2, 1) if ruhe else map(cv2.imread, P):
+        im = cv2.resize(im, (1080, 1920), interpolation=cv2.INTER_LANCZOS4).astype('f4'); im += (im-cv2.GaussianBlur(im, (0, 0), 1.5))*.45; B.append(text(np.clip(im, 0, 255).astype('u1'), (a+len(B))/24, G, 1345))
+    return B, a, a, a+N
+def main(stem, neu, ids, ruhe=1):
+    f = next(p for p in (f'{R}/fertig/{stem}.mp4', f'{R}/fakten/fertig/{stem}.mp4') if os.path.exists(p)); fk = '/fakten/' in f; c = cv2.VideoCapture(f); fps = round(c.get(5)); P = []
+    while True:
+        ok, im = c.read()
+        if not ok: break
+        P.append(cv2.resize(im, (108, 192), interpolation=cv2.INTER_AREA).astype('f4'))
+    c.release(); n = len(P); E = {}; os.makedirs(f'{R}/cache/spleiss', exist_ok=True)
+    for sid in ids:
+        B, a, x, y = fakt(stem, sid, ruhe) if fk else geschichte(stem, sid, fps); u, v = grenze(P, x), grenze(P, y); d = u-x if abs(u-x) <= 3 else 0; k0 = u-(a+d); print(f'{sid}: erwartet {x}-{y}, Bildwechsel {u}-{v}, neue Bilder {len(B)}, ab Bild {k0}', flush=True)
+        for q in range(u, v): E[q] = B[min(len(B)-1, max(0, k0+q-u))]
+        z = [cv2.resize(E[q], (108, 192), interpolation=cv2.INTER_AREA).astype('f4') for q in (u, (u+v)//2, v-1)]; print('   Abstand alt/neu Anfang Mitte Ende:', [round(float(np.abs(z[i]-P[q]).mean()), 1) for i, q in enumerate((u, (u+v)//2, v-1))])
+    o = f'{os.path.dirname(f)}/{neu}.mp4'; p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {fps} -i - -i "{f}" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a copy -movflags +faststart "{o}"', shell=True, stdin=subprocess.PIPE); c = cv2.VideoCapture(f); i = 0
+    while True:
+        ok, im = c.read()
+        if not ok: break
+        p.stdin.write(E.get(i, im).tobytes()); i += 1
+    p.stdin.close(); assert p.wait() == 0; print('->', o, i, 'Bilder', round(os.path.getsize(o)/1e6, 1), 'MB')
+if __name__ == '__main__':
+    A = [a for a in sys.argv[1:] if '=' not in a]; main(A[0], A[1], A[2:], int(next((a[5:] for a in sys.argv if a.startswith('ruhe=')), 1)))
