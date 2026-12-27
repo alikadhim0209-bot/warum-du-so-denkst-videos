@@ -20,8 +20,13 @@ const MART = { ...mi.art }; const stufe = (s, x = {}) => { K_.TOD.stufe(s); mi.a
 // Blut: bis zum ersten Stich keines. SPM = Mila traegt die Spange (bis Tag 3), SPH = Hana traegt sie
 const STICH1 = D('LACHT', 7.7), SPW = D('TRAG', 1.15);
 mi.nach = (p, t) => { if (t < SPW && !p.ohneSp) spAm(p, [.118, .062, .062], [.86, .25, .55], [.1, 1, .1]); };
-ha.nach = (p, t) => { if (t >= SPW) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
-hb.nach = (p, t) => { haarSpB(p, t); };
+// Von schraeg hinten (Tuer, 42 bis 46 s) klafft zwischen Pony und langem Haar eine Luecke: dahinter liegt dunkles Haar
+const HPOL = window.HPOL_ ||= (() => { const n = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: '#141210' })); n.scale.set(.026, .062, .042); n.visible = false; R.kueche.s.add(n); return n; })(); RAUM.push(() => { HPOL.visible = false; });
+const haarLuecke = (p, t) => { if (t < 42.0 || t > 45.75) return; rein(HPOL); HPOL.position.copy(p.kopfP(...(window.HPO || [-.049, .0, -.035]))); HPOL.quaternion.copy(p.k.Head.getWorldQuaternion(new Q())); };
+ha.nach = (p, t) => { haarLuecke(p, t); if (t >= SPW) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
+const HPOB = window.HPOB_ ||= (() => { const n = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: '#1d2552' })); n.scale.set(.026, .062, .042); n.visible = false; R.wohn.s.add(n); return n; })(); RAUM.push(() => { HPOB.visible = false; });
+const haarLueckeB = (p, t) => { if (t < 12.3 || t > 13.3) return; rein(HPOB); HPOB.position.copy(p.kopfP(.049, 0, -.035)); HPOB.quaternion.copy(p.k.Head.getWorldQuaternion(new Q())); };
+hb.nach = (p, t) => { haarSpB(p, t); haarLueckeB(p, t); };
 const haarSpB = (p, t) => { haarSp(p); void t; };
 RAUM.push(() => { mi.ohneSp = 0; ha.art = HART; hb.art = HART; });
 const HART = { ...ha.art };
