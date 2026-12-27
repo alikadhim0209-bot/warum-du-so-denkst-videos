@@ -1,6 +1,6 @@
 # Hol mich ab: Einstellungsliste
 
-Länge 7:45.5, 187 Einstellungen. Weit 52.3%, halb 42.5%, nah 5.2%. Teil 1 bis 2:49.6, Teil 2 bis 5:21.5.
+Länge 7:45.5, 187 Einstellungen. Weit 52.5%, halb 42.5%, nah 5.0%. Teil 1 bis 2:49.6, Teil 2 bis 5:21.5.
 
 Letzte Spalte: Nummern aus der Fehlerliste, auf die hier besonders geachtet wird.
 
@@ -133,10 +133,10 @@ Letzte Spalte: Nummern aus der Fehlerliste, auf die hier besonders geachtet wird
 | 124 | 5:04.1 | 3.4 | weit | Unterführung | (ohne Worte) | 9 10 31 48 |
 | 125 | 5:07.5 | 3.3 | weit | Unterführung | (ohne Worte) | 9 10 31 48 |
 | 126 | 5:10.8 | 1.9 | halb | Motor, Tank | (ohne Worte) | 10 30 32 |
-| 127 | 5:12.6 | 5.8 | weit | Motor, Tank | Der Motor springt an. | 10 30 32 |
-| 128 | 5:18.4 | 0.9 | weit | Motor, Tank | Aber der Tank ist | 10 30 32 |
-| 129 | 5:19.3 | 1.9 | nah | Motor, Tank | leer. Und Papas Anruf bricht | 10 30 32 |
-| 130 | 5:21.2 | 0.4 | weit | Motel, Parkplatz | ab. | 2 4 25 36 |
+| 127 | 5:12.6 | 4.4 | weit | Motor, Tank | Der Motor springt an. | 10 30 32 |
+| 128 | 5:17.0 | 1.7 | weit | Motor, Tank | (ohne Worte) | 10 30 32 |
+| 129 | 5:18.7 | 0.8 | nah | Motor, Tank | Aber der Tank ist leer. | 10 30 32 |
+| 130 | 5:19.5 | 2.0 | weit | Motor, Tank | Und Papas Anruf bricht ab. | 10 30 32 |
 | 131 | 5:21.6 | 3.6 | weit | Motel, Parkplatz | (ohne Worte) | 2 4 25 36 |
 | 132 | 5:25.1 | 2.5 | halb | Motel, Parkplatz | Ich seh deinen Standort. Ich komm dich holen. | 2 4 25 36 |
 | 133 | 5:27.7 | 1.8 | weit | Motel, Parkplatz | Und Jule? Vorhin hast du mich | 2 4 25 36 |

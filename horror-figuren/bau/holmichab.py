@@ -27,6 +27,10 @@ RUMPF = ('Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', 'Arm', 'ForeAr
 def hose(f, farbe, mu=None, weit=.16):
     hy = f.g('Hips')[1]; b = f.V[:, 1].min()
     return stoffz(f, lambda V: mn(ab_(f, 'Hips', 'UpLeg', 'Leg', 'Foot', 'Spine', ab=.4), hy + .75 - V[:, 1], V[:, 1] - b - .82), lambda P: .12 + weit*np.clip((hy - .4 - P[:, 1])/3, 0, 1), farbe, n=2, gl=8, dick=.08, mu=mu, polster=lambda P, N: .030*np.sin(P[:, 1]*3.4 + 2*np.sin(P[:, 0]*2 + P[:, 2]*2)) + .035*np.sin(P[:, 1]*9)*np.exp(-((P[:, 1] - b - 5.0)/.45)**2) + .03*np.sin(P[:, 1]*8 + 3*P[:, 2])*np.exp(-((P[:, 1] - b - 1.2)/.6)**2))
+def hoseteil(f):
+    """oberes Stueck der Hose als eigenes Teil: unter der langen Jacke bleibt es weg, sonst schaut es im Sitzen durch den Schoss"""
+    import copy
+    t = f.teile['kleidung'][-1]; hy = f.g('Hips')[1]; o = copy.copy(t); hoch = t.V[t.T][:, :, 1].min(1) > hy - 1.52; o.T = t.T[hoch]; t.T = t.T[~hoch]; f.teile['hoseoben'] = [o]
 def blatt(f, umr, s_, farbe, teile, rand=None, heb=.035, n=24, m=7):
     A, B_ = [kurve(np.array(z, float), n) for z in umr]; V = np.array([aussen(f, s_*(A[i]*(1 - k/m) + B_[i]*k/m)[0], (A[i]*(1 - k/m) + B_[i]*k/m)[1], 1, heb + .02*np.sin(np.pi*k/m), teile) for i in range(n) for k in range(m + 1)]).reshape(n, m + 1, 3); T = []
     for _ in range(8): Z = V.copy(); V[1:-1] = .5*Z[1:-1] + .25*(Z[2:] + Z[:-2]); Z = V.copy(); V[:, 1:-1] = .5*Z[:, 1:-1] + .25*(Z[:, 2:] + Z[:, :-2])
@@ -56,11 +60,11 @@ def zopfhaar(f):
     for sg in (1, -1):
         ziel = ri(sg*112, -33)
         for r in range(4):
-            for i in range(52):   # vom Scheitel und vom Haaransatz hinab zum Zopf hinter dem Ohr
-                u0 = (i + .25*r)/52
-                if u0 < .55: q = u0/.55; a, e = (sg*3.0, 38 + 104*q) ; e = e if e <= 90 else 180 - e; a = a if 38 + 104*q <= 90 else sg*177
-                else: q = (u0 - .55)/.45; a = sg*(3 + 80*q); e = ans(a) + 1.2*r
-                if u0 < .55 and 38 + 104*q > 90: pass
+            for i in range(68):   # vom Scheitel und vom Haaransatz hinab zum Zopf hinter dem Ohr
+                u0 = (i + .25*r)/68
+                if u0 < .65: q = u0/.65; a, e = (sg*3.0, 38 + 176*q) ; e = e if e <= 90 else 180 - e; a = a if 38 + 176*q <= 90 else sg*177
+                else: q = (u0 - .65)/.35; a = sg*(3 + 80*q); e = ans(a) + 1.2*r
+                if u0 < .65 and 38 + 176*q > 90: pass
                 p = ri(a, e); w = np.arccos(np.clip(p @ ziel, -1, 1))
                 if w < .2: continue
                 m = 20; P = []; N = []
@@ -71,7 +75,7 @@ def zopfhaar(f):
                 dazu((V, np.array(t), np.clip(np.tile(hexc(KUPFER[int(rng.integers(4))])*rng.uniform(.9, 1.08), (5*m, 1)), 0, 1)))
         # Zopf: drei Straenge, dick, endet mit Haargummi und Pinsel vor der Schulter
         p0 = K.p(D(sg*112), D(-33), .10); sh = f.g('LeftArm')*[sg, 1, 1]; e_ = np.array([sg*.80, f.g('Neck')[1] - .52, f.g('Neck')[2] + 1.02]); mi = kurve(np.array([p0, p0 + [sg*.10, -.34, .12], [sg*.84, f.g('Neck')[1] + .30, f.g('Neck')[2] + .62], e_]), 46); n = len(mi); tg = np.gradient(mi, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); aus = np.array([sg*.75, 0, .66]); q1 = np.cross(tg, aus); q1 /= np.linalg.norm(q1, axis=1, keepdims=True); q2 = np.cross(q1, tg); u = np.linspace(0, 1, n); R = .115*S*np.interp(u, [0, .15, .8, 1], [.75, 1.08, .95, .62]); ph = u*2*np.pi*3.1
-        kw = lambda y: np.clip((p0[1] - y)/(p0[1] - e_[1]), 0, 1)[:, None]; we = lambda V: nk*(1 - .62*kw(V[:, 1])**1.3) + f.nur('Spine2')*.62*kw(V[:, 1])**1.3
+        kw = lambda y: np.clip((p0[1] - y)/(p0[1] - e_[1]), 0, 1)[:, None]; we = lambda V: nk*(1 - .93*kw(V[:, 1])**.75) + f.nur('Spine2')*.93*kw(V[:, 1])**.75
         for k in range(3):
             a = ph + k*2*np.pi/3; P = mi + q1*(np.sin(a)*R*.95)[:, None] + q2*(np.sin(2*a)*R*.46)[:, None]
             for z in range(5): off = q1*(np.cos(z*1.257)*R*.38)[:, None] + q2*(np.sin(z*1.257)*R*.38)[:, None]; v, t, c = rohr(P + off, R*.42, KUPFER[(k + z) % 4], 6); dazu((v, t, c), we(v))
@@ -167,7 +171,7 @@ def jule():
     f = Figur(dict(id='hm.jule', name='Jule', kopf=1.15, makro=MJ, farben=dict())); zarte_striche(f, '#8a4a40').augen().mund(zahn='#f3eee2'); wimpern_mit_lid(f); zopfhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#8a4422', '#a25630', '#74381c'], n=230, lang=.050, dick=.0062, flach=1)
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]
     stoffz(f, lambda V: mn(ab_(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', ab=.4), V[:, 1] - hy - .2, abs(f.g('LeftArm')[0]) - .1 - abs(V[:, 0]), (np.sqrt((V[:, 0]/.60)**2 + (np.clip(ny + .22 - V[:, 1], 0, 9)/np.where(V[:, 2] > mz, .52, .2))**2) - 1)*.6), .05, '#cfc8bd', gl=5)
-    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); b0 = f.V[:, 1].min(); q = stoffz(f, lambda V: mn(ab_(f, 'Foot', 'ToeBase', 'Leg', ab=.4), b0 + 1.25 - V[:, 1]), .075, '#d9d2c0', n=1, gl=8, dick=.03, weg=None, form=zehen_zu, ton=lambda P: np.where((P[:, 1] > b0 + .98) | (P[:, 2] > np.percentile(P[:, 2], 90)), .62, 1.) * (1 + .05*np.sin(P[:, 1]*60)))
+    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); hoseteil(f); b0 = f.V[:, 1].min(); q = stoffz(f, lambda V: mn(ab_(f, 'Foot', 'ToeBase', 'Leg', ab=.4), b0 + 1.25 - V[:, 1]), .075, '#d9d2c0', n=1, gl=8, dick=.03, weg=None, form=zehen_zu, ton=lambda P: np.where((P[:, 1] > b0 + .98) | (P[:, 2] > np.percentile(P[:, 2], 90)), .62, 1.) * (1 + .05*np.sin(P[:, 1]*60)))
     f.teile['socken'] = [f.teile['kleidung'].pop()]; f.kleid('toigo_ankle_boots_female', ['#4a3226'], lift=.03); parka(f, '#d8c6ae', nacht=True); parka(f); f.fertig(AUS + 'jule.glb')
 
 # ------------------------------------------------------------ Papa
