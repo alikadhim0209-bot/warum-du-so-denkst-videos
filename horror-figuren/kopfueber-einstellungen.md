@@ -36,11 +36,11 @@ Länge 2:06, 43 Einstellungen, 30 Bilder je Sekunde. Techniken nach WELT3D: imme
 | 28 | 1:28 | nah | Tropfen auf der Schulter, Lorenz schaut hoch | | 21, 23, 34, 50 |
 | 29 | 1:31 | halb | Von unten: er und sie | | 1, 7, 17, 24, 48 |
 | 30 | 1:33 | nah | Graue Hände legen sich um sein Gesicht | | 1, 3, 7, 8, 23, 40, 48 |
-| 31 | 1:35 | weit | **Schreck 2:** Licht aus, er wird hochgezogen, das Handy fällt | | 2, 8, 13, 17, 33, 41, 48 |
+| 31 | 1:35 | weit | **Schreck 2:** Licht aus, er wird hochgezogen und strampelt, das Handy fällt | | 2, 8, 13, 17, 33, 41, 48 |
 | 32 | 1:37 | weit | Handy am Boden, offene Tür, nur die Wollsocken sind noch da | | 13, 31, 32, 35, 38 |
 | 33 | 1:40 | halb | Notruf hört „Alles gut“ | | 2, 20, 22, 26 |
 | 34 | 1:43 | weit | Streifenwagen kommt durch den Wald | | 30, 34, 36, 49 |
-| 35 | 1:45 | halb | Polizist am Steuer | | 9, 21, 28, 49, 51 |
+| 35 | 1:45 | halb | Polizist am Steuer, vom Beifahrersitz | beide Hände am Lenkrad | 9, 21, 28, 49, 51 |
 | 36 | 1:48 | weit | Durch die Frontscheibe: drei tanzen | Wischer | 19, 28, 38, 40 |
 | 37 | 1:51 | halb | Notruf „Drei?“ | | 2, 3, 20, 22 |
 | 38 | 1:52 | weit | Der Kreis von der Hausseite | | 12, 15, 24, 37, 48 |

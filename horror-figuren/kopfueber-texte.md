@@ -2,7 +2,7 @@
 
 Kurzer Film (2:06): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Nicht geplant**, erst nach Erlaubnis des Nutzers. Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich.
 
-**Titelbilder:** Bildidee 4 (Überwachungskamera: Blick von oben, Uhrzeit, Rahmen). `titelbilder/kopfueber-1.jpg` ohne Text, `titelbilder/kopfueber-2.jpg` mit „Zähl die Schatten“ (Empfehlung). Beide hochkant.
+**Titelbilder:** Bildidee 4 (Überwachungskamera: Blick von oben, Uhrzeit, Rahmen). `titelbilder/kopfueber-1.jpg` mit „Zähl die Schatten“ (Empfehlung), `titelbilder/kopfueber-2.jpg` mit dem Grinsen und „Er steht kopfüber“. Beide hochkant.
 
 ## Titel
 3 Uhr nachts: In seinem Vorgarten tanzt jemand. Barfuß.
