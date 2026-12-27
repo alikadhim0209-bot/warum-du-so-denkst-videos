@@ -1,6 +1,6 @@
 // Karins Kleinwagen und Waldteile fuer "Dein Mann teilt seinen Standort". Uebernommen aus taxi-bau.js, ohne Taxameter und Funk, dunkelroter Lack. Masse in Metern.
 import * as M from '/maschine.js'; import { leinwand, zufall } from '/bausteine.js'; import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-export const INSTR = [];   // Zeiger je Auto: INSTR[n](km/h, Tank 0..1)
+export const LN = {}; export const INSTR = [];   // Zeiger je Auto: INSTR[n](km/h, Tank 0..1)
 await Promise.all(['700 60px Mont', '800 60px Mont'].map((f) => document.fonts.load(f)));
 const { THREE } = M, PI = Math.PI, { sin, cos, abs, min, max, pow, sqrt } = Math, mix = (a, b, t) => a + (b - a) * t, cl = (x) => min(1, max(0, x)), wei = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
 
@@ -44,7 +44,7 @@ export function karosserie(wagen, front, dach, dunkelG) {
   for (const g of kappe(mitte_)) setze(wagen, g, lack);
   const V = randV(), H_ = randH(); for (const g of kappe(V)) setze(front, g, lack); for (const g of kappe(H_)) setze(wagen, g, lack);
   const nass = (g) => { const p = g.attributes.position, u = []; for (let i = 0; i < p.count; i++) u.push(p.getX(i) / .55, p.getZ(i) / .55); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); return g; }, tropfen = leinwand(1024, 1024, (g) => { const r = zufall(14); g.fillStyle = '#e8e6e0'; g.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 620; i++) { const x = r() * 1024, y = r() * 1024, q = 2.5 + pow(r(), 3) * 15, k = .8 + r() * .5; g.fillStyle = 'rgba(38,36,34,.55)'; g.beginPath(); g.ellipse(x, y, q, q * k, 0, 0, 7); g.fill(); const v = g.createLinearGradient(x, y - q, x, y + q); v.addColorStop(0, 'rgba(150,146,136,.9)'); v.addColorStop(1, 'rgba(255,255,255,.95)'); g.fillStyle = v; g.beginPath(); g.ellipse(x, y + q * .12, q * .78, q * k * .74, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x - q * .3, y - q * .3, q * .2, 0, 7); g.fill(); } }, { wdh: [1, 1] }), lackN = glanz(LACK, { s: 90, spec: '#8a8578', refl: .22, side: THREE.DoubleSide, map: tropfen });
-  setze(front, nass(deckel(V, .040, (x) => .012 * wei((.40 - abs(x)) / .05))), lackN); setze(wagen, nass(deckel(H_, .025)), lackN);
+  LN.u = lackN.uuid; setze(front, nass(deckel(V, .040, (x) => .012 * wei((.40 - abs(x)) / .05))), lackN); setze(wagen, nass(deckel(H_, .025)), lackN);
   const naht = (gr, P, r = .0042, m = schw) => setze(gr, rohrG(P, r, 40, 5), m, 0, 0, 0, [0, 0, 0], false);
   for (const sg of [-1, 1]) {
     const S = (y, z, ab) => seite(sg, y, z, ab), senk = (z, y0, y1) => [...Array(9)].map((_, i) => S(mix(y0, y1, i / 8), z, 0));
