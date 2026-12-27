@@ -9,6 +9,7 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 - [x] Küche, Zimmertür, Schrank, Garten, Wagen, Brücke, Feuer, Fluss überarbeitet (mehr Bewegung, Blitze, große Flammen, Polizisten davor)
 - [x] Probe 2 freigegeben; 5 Kleinigkeiten eingebaut, Kamerakippen bei 162 s, Autotür bei 232 s, letzter Schreck groß
 - [ ] Ganzer Film wird in 4 Abschnitten gerechnet (`mama-stueck.sh` 0..3), dann Durchsicht und drei Teile
+- Regel „Leute länger halten“: Teil 2 beginnt bei 181,48 s („Und dann springen sie“, kurze Wiederholung), Teil 3 mit „Komm schon!“; „Teil n folgt“ nur 1,5 s; Schulterblick auf leere Straße 441,4–443,25 s
 - Teile: 0 – 186,75 – 367,3 – 556,6 s, Tempo 1,07, lückenlos (`film/teile.py`, `"fps":30`); zweite Grenze früher 364,7 mit 2 s Lücke
 
 - Regel ende20: kein schwarzes Schlussbild; Frage „War das wirklich deine Mama?“ über der laufenden letzten Szene (`frage` in `mama-ereignisse.py`), „Teil n folgt“ über der Szene

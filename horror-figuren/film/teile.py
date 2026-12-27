@@ -4,11 +4,11 @@
 #   "teile":[[[0,170.5]],[[170.5,300],[303,350]], ...]}        # je Teil die Bereiche des Films, die bleiben (Sekunden)
 # fps: Bildrate des Films (sonst 24)
 # tempo: hoechstens 1.07. Kein Bild faellt weg, die Bildrate steigt nur mit. Tonhoehe bleibt gleich.
-# Ergebnis: name-teil1.mp4 ... mit "TEIL n" im Bild und "TEIL n+1 FOLGT" ueber den letzten 2 s der laufenden Szene, nie auf Schwarz. Grenze je Teil: 178 s.
+# Ergebnis: name-teil1.mp4 ... mit "TEIL n" im Bild und "TEIL n+1 FOLGT" ueber den letzten 1,5 s der laufenden Szene, nie auf Schwarz. Grenze je Teil: 178 s.
 import json,subprocess,sys
 from PIL import Image,ImageDraw,ImageFont
 P=json.load(open(sys.argv[1])); V=P['film']; T=P.get('tempo',1.0); B=P.get('fps',24); assert 1<=T<=1.07
-F=lambda s:ImageFont.truetype(P['schrift'],s); M=P.get('marke',{}); n=len(P['teile']); E=2.0
+F=lambda s:ImageFont.truetype(P['schrift'],s); M=P.get('marke',{}); n=len(P['teile']); E=1.5
 def marke(i,name):
     im=Image.new('RGBA',(1080,1920)); d=ImageDraw.Draw(im); t=f'TEIL {i}'; f=F(54); w=d.textlength(t,font=f); x,y=M.get('x',540),M.get('y',150)
     d.rounded_rectangle((x-w/2-30,y-42,x+w/2+30,y+42),20,fill=(200,22,34,235)); d.text((x,y+1),t,font=f,fill='#fff',anchor='mm'); im.save(name)
