@@ -40,7 +40,7 @@ FOLGE = [
   ('enno', 5, 0.25),        # Jetzt habe ich Hunger.
   ('WAHL', None, 0.15),     # Was tust du? 1 oder 2
 ]
-EXTRA = dict(DAMM=2.9, HUEGEL=3.6, DIELE=2.6, REGAL=2.7, STUBE=2.8, GABEL=1.9, STILL1=1.0, SCHRECK1=2.7, FLUT=3.6, FOTOS=4.9, LEER=1.8, SPRINGT=1.0, AUS=1.7, SCHRECK2=3.8, RENNT=3.2, HANG=5.0, EINSTEIGEN=3.4, LICHT=3.6, KOEPFE=2.2, STILL3=2.0, SCHRECK3=3.2, WAHL=5.6)
+EXTRA = dict(DAMM=2.9, HUEGEL=3.6, DIELE=2.6, REGAL=2.7, STUBE=3.2, GABEL=1.9, STILL1=1.0, SCHRECK1=2.7, FLUT=3.8, FOTOS=4.9, LEER=1.8, SPRINGT=1.0, AUS=1.7, SCHRECK2=3.8, RENNT=3.2, HANG=5.4, EINSTEIGEN=3.4, LICHT=3.6, KOEPFE=2.2, STILL3=2.0, SCHRECK3=3.2, WAHL=6.4)
 _k = "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"
 FILTER = dict(du=_k, lena=_k, mutter=_k, enno="highpass=f=55,equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1:g=2")
 NACH = 0.0; PRAE = 'gast-'; TEMPO = 1.0; FPS = 30; LAUT = {}

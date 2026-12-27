@@ -165,7 +165,7 @@ def _anzug(f, a='#262c30', b='#3c4a4c', c='#c4c7b8'):
 def enno():
     f = Figur(dict(id='gast.enno', name='Enno', kopf=1.0, strecken=dict(Neck=1.35, Arm=1.12, ForeArm=1.16, UpLeg=1.10, Leg=1.12, Hand=1.12), makro=dict(gender=1, age=.66, muscle=.42, weight=.26, height=.92)))
     f.striche_gesicht(); f.augen().mund(); f.haar(dict(pony=44, seite=-22, hinten=-46, langvorn=.15, lang=.55, farbe='#1f2829', wild=.45, dicke=.045, breite=9, scheitel=-22, reihen=3, stirn=46, bausch=.05), 3)
-    f.kleid('shoes03', ['#14181a']); _anzug(f); nass(f, '#0d1214'); f.fertig(AUS + 'enno.glb')
+    f.kleid('shoes03', ['#14181a']); _anzug(f, '#2a383e', '#3c4d50', '#a3aba0'); nass(f, '#0d1214'); f.fertig(AUS + 'enno.glb')
 def wahr():
     f = Figur(dict(id='gast.wahr', name='Enno wahr', kopf=1.12, strecken=dict(Neck=2.1, Arm=1.75, ForeArm=2.0, UpLeg=1.3, Leg=1.5, Hand=1.6), makro=dict(gender=1, age=.7, muscle=.30, weight=.10, height=1.)))
     h = MO.Haft(f); f.striche_gesicht(); f.augen(r=1.25, adern=True).mund(); rng = np.random.default_rng(3)
