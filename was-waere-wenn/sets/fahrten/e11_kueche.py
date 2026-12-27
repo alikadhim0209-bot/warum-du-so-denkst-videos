@@ -28,3 +28,7 @@ if ANSICHT == 't':
     _F('c_kuehl', ((-3.08, 1.68, 1.02), (-2.85, -2, .98), 25), ((-3.04, 1.6, 1.02), (-2.85, -2, .98), 25), puppen=[P(DU, -2.98, .55), P(MAMA, -1.9, -1.7)])
     # c_trommel: aus der Waschmaschine heraus
     _F('c_trommel', ((3.1, 1.76, .72), (2.95, -2, .8), 25), ((3.08, 1.7, .72), (2.95, -2, .8), 25), puppen=[P(DU, 3.08, .75), P(MAMA, 1.7, -1.8)])
+# ---------- Teil A, Kapitel 03 ----------
+if ANSICHT == 't':
+    # a_kuehl: Blick aus dem Kuehlschrank in die Kueche (das Kuehlschrankinnere malt die Engine)
+    _F('a_kuehl', *zug((-2.95, 1.5, 1.3), (-.2, -1.6, 1.05), (-2.9, 1.42, 1.28), (.1, -1.6, 1.05), 24, 2), puppen=[P(DU, -2.1, .55)])

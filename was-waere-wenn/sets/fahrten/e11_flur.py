@@ -90,3 +90,13 @@ if ANSICHT == 'tk':
     _F('c_diele', *zug((3.75, -10.12, 1.5), (1.2, -9.45, 1.12), (3.5, -10.08, 1.46), (1.15, -9.4, 1.12), 25, 2), puppen=[P(MAMA, 1.95, -10.1), P(DU, 1.25, -9.4)])
     # c_klinke: von der Wohnungstuer her auf DU an der Abstellkammer, rechte Hand und Klinke zur Kamera
     _F('c_klinke', *zug((.72, -8.5, 1.38), (1.85, -7.2, 1.08), (.98, -8.42, 1.33), (1.95, -7.25, 1.08), 27, 2), puppen=[P(DU, 1.62, -7.15)])
+if ANSICHT == 'a':
+    # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
+    _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
+# ---------- Teil A, Kapitel 03 und 05 ----------
+if ANSICHT == 't':
+    # a_zahn: rueckwaerts vor DU her, dann schraeg auf die Wohnzimmertuer (03, Zahnarzt)
+    _F('a_zahn', *zug((1.35, -7.7, 1.42), (.8, -4.0, 1.06), (1.82, -6.75, 1.36), (.2, -4.85, 1.06), 28, 3), puppen=[P(DU, .75, -5.1)])
+if ANSICHT in ('t', 'a'):
+    # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
+    _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])
