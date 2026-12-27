@@ -95,10 +95,11 @@ module.exports = (S, T) => {
 
   // ==================== Rueckblicke, immer von hinter Wiebke ====================
   // 12 Schulhof (Kapitel 01): der Ball trifft genau auf "Ball."
+  const hz = (u, z0, v = 0) => { let z = z0 - .115; for (let i = 0; i < 4; i++) { const T = (v + Math.sqrt(v * v + 19.6 * z)) / 9.8; if (u < T) return .115 + z + v * u - 4.9 * u * u; u -= T; v = (9.8 * T - v) * .42; z = 0; } return .115; }, rollt = (u, v, tau) => v * tau * (1 - Math.exp(-u / tau));   // Ball: freier Fall mit Huepfern (Hoehe in m nach u s), Weg in m mit Auslaufen
   Z([11, 'Mit'], 'HO.t_ruecken', k => { const b = D.at(k, 12, 'Ball'), wo = [-.16, .47, 1.22]; H.pock(k, b);
     H.du(k, [.75, .24], 180, { imschatten: 1, ente: { dreh: -25 }, talk: false, look: [-.2, .8], pitch: .3 });
     H.wiebke(k, H.PL.HO.WIEBKE, 0, { n: 'wiebke', flecken: 0, extra: k.t >= b ? { ruecken: D.fleck(0) } : {}, talk: false, noblink: true, arms: H.TASCHEN, lean: [[0, 0], [b, 0], [b + .06, 5, 'out'], [b + .3, 0]] });
-    if (k.t < b) H.ball(k, [-3.4, .62, 1.0], wo, b - .3, b, { bogen: .1 }); else H.ball(k, wo, [-1.25, 1.0, .115], b, b + .5, { bogen: .15 });
+    if (k.t < b) H.ball(k, [-3.4, .62, 1.0], wo, b - .3, b, { bogen: .1 }); else { const u = Math.max(0, k.wt - b), s = rollt(u, 2.4, .75); H.ball(k, wo, [-1.25, 1.0, .115], b, b + .5, { welt: [wo[0] - s, wo[1] + s * .49, hz(u, wo[2], .8)], rot: -s * 300 }); }
   }, { weg: [0, .4, 'lin'] });
   // 13 Bushaltestelle (Kapitel 07): der Laster, dann die Pfuetze genau auf "Pfuetze."
   Z(13, 'BU.hinten', k => { const b = D.at(k, 14, 'Pfütze'); k.sfx('engine', Math.max(0, b - .8), .2); k.sfx('splash', b, .25);

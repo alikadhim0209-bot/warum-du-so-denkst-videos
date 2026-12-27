@@ -41,12 +41,13 @@ module.exports = (S, T) => {
   // 4 Genau das Bild von 01, nur ohne Wiebke
   Z(3, 'HO.t_bank', k => { hofuhr(k, 10); const d = H.du(k, PL.HO.DU, 180, { noblink: true, look: [[0, .1, .55], [.7, .1, .55], [1.0, .1, .1]], pitch: .15 }); bankschatten(k, d); }, { weg: [0, .35, 'lin'], mood: 'keine' });
   // 5 Schulterblick, Ball, Satz nach vorn
+  const hz = (u, z0, v = 0) => { let z = z0 - .115; for (let i = 0; i < 4; i++) { const T = (v + Math.sqrt(v * v + 19.6 * z)) / 9.8; if (u < T) return .115 + z + v * u - 4.9 * u * u; u -= T; v = (9.8 * T - v) * .42; z = 0; } return .115; }, rollt = (u, v, tau) => v * tau * (1 - Math.exp(-u / tau));   // Ball: freier Fall mit Huepfern (Hoehe in m nach u s), Weg in m mit Auslaufen
   Z([3, 'Ball'], 'HO.t_bank', k => { const p = k.w('Pock'), A = [...HO], B = [.86, -.28]; k.sfx('whoosh', Math.max(0, p - .4), .15); H.pock(k, p); hofuhr(k, 10);
     const hin = [[0, ...A], [p, ...A], [p + .3, ...B, 'out']], da = k.wt >= p, u = k.wt - p;
     if (!da) H.ball(k, [-3.4, .5, 1.5], [.52, .5, 1.05], p - .42, p, { schatten: 0 });
     const d = H.du(k, hin, [[0, -28], [p, -28]], { kopf: [[0, 0], [.2, 0], [.55, -75], [p, -75], [p + .2, 0]], look: [0, .2], pitch: [[0, .1], [p, .1], [p + .1, .3], [p + .8, .2]], lean: [[0, 0], [p, 0], [p + .1, 24, 'out'], [p + .42, 16], [p + .8, 0]], legs: [[0, 'stand'], [p, 'jump'], [p + .34, 'stand']], arms: [[0, 'down'], [p, SATZ.arms], [p + .5, 'down']], emo: [[0, 'neutral'], [.4, 'curious'], [p, 'surprised'], [p + .5, 'neutral']], dy: [[0, 0], [p, 0], [p + .15, -50, 'out'], [p + .3, 0, 'in']], noblink: true, extra: da ? FLECK : {} });
     bankschatten(k, d);
-    if (da) { const u = cl((k.wt - p) / .55), q = k.p3(lerp(.5, -.9, u), lerp(.42, -.1, u), 0); k.draw(c => { c.save(); c.globalAlpha = lerp(.2, .5, u); c.filter = 'blur(4px)'; c.fillStyle = 'rgb(40,24,58)'; c.beginPath(); c.ellipse(q.x + 4, q.y, q.ppm * .11, q.ppm * .035, 0, 0, 7); c.fill(); c.restore(); }); H.ball(k, [.5, .42, 1.0], [-.9, -.1, .115], p, p + .55, { bogen: .25, schatten: 0 }); } }, { weg: [.35, .6, 'lin'] });
+    if (da) { const u = cl((k.wt - p) / .55), s = rollt(k.wt - p, 3.2, .75), W = [.5 - s, .42 - s * .37, hz(k.wt - p, 1.0, 1.2)], q = k.p3(W[0], W[1], 0); k.draw(c => { c.save(); c.globalAlpha = lerp(.2, .5, u); c.filter = 'blur(4px)'; c.fillStyle = 'rgb(40,24,58)'; c.beginPath(); c.ellipse(q.x + 4, q.y, q.ppm * .11, q.ppm * .035, 0, 0, 7); c.fill(); c.restore(); }); H.ball(k, [.5, .42, 1.0], [-.9, -.1, .115], p, p + .55, { welt: W, rot: -s * 300, schatten: 0 }); } }, { weg: [.35, .6, 'lin'] });
 
   // ---------- Bushaltestelle ----------
   const ruhig = (k, d) => H.schatten(k, d, { sonne: /prof/.test(k.shot.opt.fahrt) ? [.9, -.03, -.58] : [-.5, .75, -.6], karte: false, dreh: 20, legs: 'stand', arms: { L: [.42, .75, 'open'], R: [.42, .75, 'open'] } });   // tadellos da, ohne Wackler; in prof auf den freien Gehweg gedreht, sonst liegt er unter dem Bildrand

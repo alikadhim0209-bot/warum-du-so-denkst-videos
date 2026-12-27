@@ -118,16 +118,16 @@ module.exports = (S, T) => {
   Z(10, 'HO.t_banknah', k => { const t = k.w('Ellenbogen'), a = t + .24; k.sfx('knock', a, .18); wieb(k, { schatten01: 1, dy: H.eingesunken(k, a) }); kiste(k);
     const d = oben(k, { ab: t, blick: [[0, 0], [.15, 0], [t - .1, SCHRAEG]], extra: { tasche: 1 }, look: [0, .3], pitch: .1 }); H.einrasten(k, d, a + .05); }, { weg: .5 });
   Z(11, 'HO.t_banknah', k => { wieb(k, { schatten01: 1, dy: 10, talk: true, noblink: true, arms: ISST(-.02) }); kiste(k); oben(k, { look: [.3, 0], pitch: 0, extra: { tasche: 1 }, emo: 'deadpan', noblink: true }); }, { weg: .5, cam: [1000, 575, 1.15], mood: 'keine' });
+  const hz = (u, z0, v = 0) => { let z = z0 - .115; for (let i = 0; i < 4; i++) { const T = (v + Math.sqrt(v * v + 19.6 * z)) / 9.8; if (u < T) return .115 + z + v * u - 4.9 * u * u; u -= T; v = (9.8 * T - v) * .42; z = 0; } return .115; }, rollt = (u, v, tau) => v * tau * (1 - Math.exp(-u / tau));   // Ball: freier Fall mit Huepfern (Hoehe in m nach u s), Weg in m mit Auslaufen
   Z(12, 'HO.t_banknah', k => { const t = D.at(k, 12, 'Pock') + .02; H.pock(k, t); wieb(k, { schatten01: 1, dy: 10, noblink: true, arms: ISST(.05) }); kiste(k);
     const r = kf([[0, 0], [t, 0], [t + .06, .03, 'out'], [t + .4, 0]], k.t);
     oben(k, { platz: [KX + .03 + r, .5, .33], look: [.3, 0], pitch: 0, extra: { tasche: 1 }, emo: 'deadpan', noblink: true });
-    const TR = [KX - .3, .42, 1.05]; if (k.t <= t) H.ball(k, [-1.45, .42, 1.2], TR, t - .2, t, { vorher: 0 }); if (k.t > t) H.ball(k, TR, [KX - .75, .3, .115], t, t + .5, { bogen: .1 });
+    const TR = [KX - .3, .42, 1.05]; if (k.t <= t) H.ball(k, [-1.45, .42, 1.2], TR, t - .2, t, { vorher: 0 }); if (k.t > t) { const u = Math.max(0, k.wt - t), s = rollt(u, 1.1, .8); H.ball(k, TR, [KX - .75, .3, .115], t, t + .5, { welt: [TR[0] - s, TR[1] - s * .27, hz(u, TR[2])], rot: -s * 300 }); }
   }, { weg: .5, off: -.22 });
   Z(13, 'HO.t_banknah', k => { wieb(k, { schatten01: 1, dy: 10, noblink: true, arms: ISST(.05) }); kiste(k); oben(k, { look: [.4, -.1], pitch: 0, extra: { tasche: 1 }, emo: 'smug', noblink: true }); }, { weg: .5, cam: [960, 480, 1.15] });
-  // Schlussbild: beginnt nach dem Halten, laeuft bis zum Folgenende (Kauen und Tropfen wiederholen sich, Kamera verteilt ihren Weg auf k.d) und wird dort schwarz.
+  // Schlussbild: beginnt nach dem Halten, laeuft bis zum Folgenende (Kauen und Tropfen wiederholen sich, Kamera verteilt ihren Weg auf k.d), ohne Schwarzblende.
   // Beide stehen 1,25 m naeher an der Kamera als sonst, mit gleichem Abstand zueinander: grosser Ruecken, Bank dahinter statt vor Wiebke
   Z(13, 'HO.t_ruecken', k => { const zu = [-1.07, -.64, .06], biss = [[0, ISST(.05)]]; for (let t = .5; t < k.d + 2; t += 2.4) biss.push([t, ISST(-.3, .42)], [t + 1.2, ISST(.05)]);
     wieb(k, { schatten01: 1, platz: [WB.welt[0] + zu[0], WB.welt[1] + zu[1], zu[2]], dy: 10, schatten: 0, arms: biss });
-    oben(k, { platz: [KX - .05 + zu[0], .62 + zu[1], .33 + zu[2]], blick: 30, lean: Math.sin(k.t * 1.5) * .5, arms: { L: [.5, -.36, 'relax', 0, 'front', 'oben', .45], R: [.16, .6, 'relax', 0, undefined, 1] }, kopf: 0, look: [.3, 0], pitch: 0, extra: { ruecken: BALLFLECK(k.t) }, noblink: true });
-    k.screen(c => { const a = clamp((k.t - (k.d - .4)) / .36); if (a > 0) { c.globalAlpha = a; c.fillStyle = '#000000'; c.fillRect(-20, -20, 1960, 1120); } }); }, { off: 1.42, weg: [0, .5, 'lin'], mood: 'ende' });
+    oben(k, { platz: [KX - .05 + zu[0], .62 + zu[1], .33 + zu[2]], blick: 30, lean: Math.sin(k.t * 1.5) * .5, arms: { L: [.5, -.36, 'relax', 0, 'front', 'oben', .45], R: [.16, .6, 'relax', 0, undefined, 1] }, kopf: 0, look: [.3, 0], pitch: 0, extra: { ruecken: BALLFLECK(k.t) }, noblink: true }); }, { off: 1.42, weg: [0, .5, 'lin'], mood: 'ende' });
 };
