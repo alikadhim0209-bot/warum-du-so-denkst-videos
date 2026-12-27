@@ -5,7 +5,7 @@ export const LG = {"f":[[94.75,8,95],[2.5,36.75,74.75],[39.75,38.25,50.5],[60.5,
 
 // Fäuste: berechnet von film/st-griffe.js. LENKG: x = zur Radmitte, y = am Kranz nach oben, z = zur Fahrerin. LAMPG: x = nach aussen, y = Strahl, z = oben
 export const LENKG = {"p":[-0.0329,-0.0451,0.0675],"F":[-0.0364,0.5048,-0.8625],"N":[0.9905,0.133,0.036],"fi":{"f":[[20,0,42.5],[33.7,26.2,62],[47.6,17.5,55],[50,0,35]],"d":[5.3,-0.0367,6],"s":1}};
-export const LAMPG = {"p":[-0.0038,-0.0377,0.0705],"F":[0.5884,0.4077,-0.6982],"N":[-0.8031,0.3951,-0.4461],"fi":{"f":[[40.3,105,25],[42.6,111,23],[44.8,117,21],[47.1,123,19]],"d":[6.5,6.1,23.1],"s":-1}}; // schraeg in der Faust (27.12.)
+export const LAMPG = {"p": [-0.0063, -0.0657, 0.0695], "F": [0.5862, 0.4219, -0.6916], "N": [-0.7922, 0.1199, -0.5984], "fi": {"f": [[36.7912, 103.9572, 56.0531], [44.8449, 111.4808, 60.9961], [64.0183, 99.2828, 52.8466], [70.0593, 84.7674, 43.4051]], "d": [16.4735, 30.4634, -8.9148], "s": -1}}; // schraeg in der Faust, film/st-lampengriff.js (27.12.)
 // dieselbe Faust fester geschlossen, fuer Holgers duenne Leine
 export const LEING = {"p":[-0.0078,0.0007,0.069],"F":[0.6445,-0.0074,-0.7645],"N":[-0.7564,0.1397,-0.639],"fi":{"f":[[62.7,105,25],[56.7,111,21],[50.7,117,17],[44.7,123,13]],"d":[-21.9,60,29.3],"s":-1}};
 // rechte Hand liegt flach auf dem liegenden Handy, Kuppen auf dem Glas (Raum des Handys, z = Bildschirm)
