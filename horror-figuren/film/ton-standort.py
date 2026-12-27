@@ -144,7 +144,7 @@ sch = np.zeros((N, 2)); SQ = np.arange(N)/SR
 def schreck(t, namen, laut, kraft, huelle):
     z = np.zeros((N, 2)); schlag(z, t, [k(n) for n in namen], laut); z *= kraft*np.interp(SQ, [t + q for q, _ in huelle], [q for _, q in huelle])[:, None]; sch[:] += z; EV.append([round(t, 3), 'Schreck'])
 schreck(TS[0], ['schreck_schlag_1', 'geigen_reissen_1', 'knochen_brechen_1', 'schrei_verzerrt_2'], [.9, 1.2, 1.1, 1.2], 1.15, [(0, 1), (.55, 1), (1.15, .10), (1.6, 0)])
-schreck(TS[1], ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2'], [.7, 1.2, 1.1, 1.1], 1.08, [(0, 1), (.9, 1), (1.65, .12), (2.4, 0)])
+schreck(TS[1], ['schreck_schlag_2', 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_2'], [.7, 1.2, 1.1, 1.1], 1.03, [(0, 1), (.9, 1), (1.65, .12), (2.4, 0)])
 schreck(TS[2], ['schreck_schlag_1', 'schrei_verzerrt_2', 'schrei_verzerrt_1', 'geigen_reissen_1', 'geigen_reissen_2', 'knochen_brechen_1'], [1, 1.2, 1.1, 1.2, 1.1, 1.2], 1.2, [(0, 1), (.42, 1), (.60, .50), (1.15, .30), (1.5, .16), (3.0, 0)])
 for t, v in zip(TS, VOR):
     ruhe(mus, t, v, .06); ruhe(fx, t, v, .15, .22)

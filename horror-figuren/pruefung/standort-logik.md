@@ -85,4 +85,13 @@ Neu gerechnet: alles außer 0:00 bis 0:12 und 0:21 bis 0:31. Die neuen Szenen in
 | 20 bis 23 | behoben: Fische mit Körper, Weg mit Reifenspuren, Schlamm schärfer, Fingerspitzen hell. |
 | 24 | bleibt, das ist der Stil. |
 
-Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzte Schlag liegt gleichauf mit dem zweiten (0,1 dB). In der Pause bei 1:05 bis 1:07 leises Ufer. Mitschrift: alle Sätze da und verständlich, nur Holgers gegurgeltes „Hier bin ich“ erkennt die Maschine nicht (steht als Untertitel im Bild). Der Aufschlag des Handys und die schnellen Schritte liegen im Schrei und sind nur knapp zu hören.
+Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzte ist knapp der stärkste (0,1 dB). In der Pause bei 1:05 bis 1:07 leises Ufer. Mitschrift: alle Sätze da und verständlich, nur Holgers gegurgeltes „Hier bin ich“ erkennt die Maschine nicht (steht als Untertitel im Bild). Der Aufschlag des Handys und die schnellen Schritte liegen im Schrei und sind nur knapp zu hören.
+
+### Nachtrag: sechs Punkte der Zentrale
+
+1. Mond im Wasser: keine Scheibe mehr, ein zerrissener Streif, der beim Aufprall zittert.
+2. Aufprall: dicker, unregelmäßiger Wasserkranz, schwere Tropfen, Schaum, Welle an der Stegkante, kein Leuchten.
+3. Hand der Kommissarin: ganz, mit Nägeln und Ärmel, die Finger schließen sich ins Leere.
+4. Weste beim Sturz: Licht läuft weich aus.
+5. Jacke: Ärmel hängen flach und mit Falten herunter.
+6. Kommissarin: Augen und Mund weit offen, der Lampenarm geht sichtbar hoch.
