@@ -46,7 +46,7 @@ module.exports = (S, T) => {
   S(2, s, F('b_hof'), k => {
     k.weg([[0, .06, 'lin'], [1.5, .8, 'io'], [k.d, .96, 'lin']]); k.schaerfe(4.2, 4); k.hand(4, 1.1); k.sfx('raum', 0, .8, { was: 'r_garten' }); schlange(k, 14, 21);
     kind(k, 22, { welt: [.42, -8.95], blick: [[0, 80], [1.3, 80], [2.0, -60]], kopf: [[1.2, 0], [1.8, -20]], arms: 'behind', emo: [[0, 'neutral'], [1.8, 'curious']], pitch: [[1.6, 0], [2.1, -.35]], lean: 0 });
-    A(k, 'brandth', [.35, -9.7], { blick: 112, kopf: [[0, 42], [1.3, 42], [1.7, 4], [2.15, 4], [2.5, 46]], look: [[0, .3, -.6], [1.4, .3, -.6], [1.6, -.2, 0], [2.15, 0, 0], [2.3, .6, -.6]], pitch: [[0, -.3], [1.4, -.3], [1.7, 0], [2.2, 0], [2.6, -.4]], arms: 'behind', emo: [[0, 'neutral'], [1.7, 'awkward'], [2.3, 'neutral']], legs: [[0, 'stand'], [.8, 'zehen'], [1.2, 'stand']] });
+    A(k, 'brandth', [.35, -9.7], { blick: 112, kopf: [[0, 72], [1.3, 72], [1.7, 4], [2.1, 4], [2.45, 76]], look: [[0, .3, -.6], [1.4, .3, -.6], [1.6, -.2, 0], [2.15, 0, 0], [2.3, .6, -.6]], pitch: [[0, -.3], [1.4, -.3], [1.7, 0], [2.2, 0], [2.6, -.4]], arms: 'behind', emo: [[0, 'neutral'], [1.7, 'awkward'], [2.3, 'neutral']], legs: [[0, 'stand'], [.8, 'zehen'], [1.2, 'stand']] });
   });
   // 6  Koerper: Brandt steht ploetzlich ganz vorn, sieht sich um, beugt sich zu DU hinunter · Hand halb vor dem Mund · Blick: ueber die Schulter, dann DU · dahinter lehnen sich zwei Kinder seitlich heraus · leise
   S(3, s, F('b_vorn'), k => {

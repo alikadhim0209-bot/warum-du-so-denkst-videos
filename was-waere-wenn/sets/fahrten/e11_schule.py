@@ -119,7 +119,7 @@ if ANSICHT == 's':
     # b_anlauf: laengs an der Wand auf die Schultuer, DU und Ole davor, nichts verdeckt das Loch
     _F('b_anlauf', *zug((-.4, 4.2, 1.42), (1.2, 6.72, 1.02), (-.2, 4.5, 1.38), (1.24, 6.72, 1.02), 27, 2), puppen=[P(DU, 1.3, 7.0), P((1.27, '#f2b63c'), .35, 6.95)])
     # b_aermel: nah auf Hand und Aermel
-    _F('b_aermel', *zug((.5, 5.3, .98), (.9, 6.95, .6), (.56, 5.45, .95), (.9, 6.95, .6), 38, 2), puppen=[P(DU, 1.3, 7.0), P((1.27, '#f2b63c'), .35, 6.95)])
+    _F('b_aermel', *zug((.5, 5.3, .86), (.92, 6.95, .55), (.56, 5.45, .83), (.94, 6.95, .56), 62, 2), puppen=[P(DU, 1.3, 7.0), P((1.27, '#f2b63c'), .35, 6.95)])
     # b_ole: Ole nah, DUs Aermel im Vordergrund
     _F('b_ole', *zug((1.2, 5.25, 1.12), (.42, 6.95, .94), (1.08, 5.5, 1.08), (.4, 6.95, .95), 32, 2), puppen=[P(DU, 1.3, 7.0), P((1.27, '#f2b63c'), .35, 6.95)])
     # b_durch: gerade auf die offene Schultuer, dahinter der andere Ort
