@@ -14,7 +14,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 1. Finger, Hand oder Arm gehen durch nichts hindurch: Handy, Flasche, Tisch, Tür, Boden, Gesicht, eigener Körper, andere Figur.
 2. Gehaltenes sitzt fest in der Hand, alle Finger und der Daumen liegen an. Taschenlampe, Funkgerät, Handy, Stift, Spritze schweben nie und rutschen nie.
 3. Handgelenk fast gerade, nie gekrümmt oder geknickt. Finger locker, kein Bündel, keine Krallen.
-4. Jemandem das Handy zeigen: Arm von der Schulter bis zur Hand zu sehen, Bildschirm zur anderen Person, von der Seite und weiter weg gefilmt. (Standort: „ihre Hand richtig komisch gekrümmt“)
+4. Jemandem das Handy zeigen: Arm von der Schulter bis zur Hand zu sehen, Bildschirm zur anderen Person, von der Seite und weiter weg gefilmt. Der Daumen zeigt nach oben, nie nach unten, Ellenbogen gebeugt, Hand aufrecht wie beim Vorzeigen eines Ausweises. (Standort: „ihre Hand richtig komisch gekrümmt“)
 5. Der rechte Arm bewegt sich wie der eines Menschen: aus der Schulter, mit Grund, kein Wackeln.
 6. Hand, Unterarm, Ellenbogen und Schulter hängen immer zusammen. Kein Arm verschwindet, keine einzelne Hand, kein leerer Ärmel.
 7. Fünf Finger, echte Fingernägel (nie weiß aufgesetzt).
