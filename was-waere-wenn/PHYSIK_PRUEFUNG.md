@@ -1,29 +1,25 @@
 # Physik-Prüfung der fertigen Folgen (Auftrag Ali, 27.12.)
 
-Stand 27.12., bisher nur der Szenen-Code (Fallen, Springen, Werfen). Neu rechnen erst ab 17 Uhr.
-Reihenfolge nach Termin: Folge 2 (Entwurf, 29.12.), Folge 3 (geplant 2.1.), Folge 4 (geplant 6.1.), danach die Shorts-Entwürfe.
+Stand 27.12. abends: Folge 2, 3, 4 und ihre Shorts durchgesehen (Code und Bild). Szenen-Code der Korrekturen: `aenderungen/folge2_physik.patch` und `folge3_physik.patch` (gehören auf die Folgen-Branches).
 
-## Sicher falsch, neu rechnen
-| Folge | Datei:Zeile | Was | Jetzt | Richtig |
+## Verbessert
+| Folge | Zeit | Was | Vorher | Jetzt |
 |---|---|---|---|---|
-| 2 | 02_wecker:15 | Wecker fällt 45 cm | 0,70 s, schwebt | 0,30 s, Ton und Wackeln mitziehen |
-| 3 | 20_antwort:15 | Megafon fällt aus der Hand | rund 2,8 m/s² | 9,8 (Faktor 900 auf 3140 px/s²), Aufprallton früher; Satz „Bevor es unten ankommt" muss noch passen |
-| 3 | 24_handstand:48 | Mütze fällt 30 cm vom Kopf | 0,55 s | rund 0,25 bis 0,3 s, Ton mitziehen |
+| 2 | 0:31 | Fenster fliegen raus | ein Drittel zu langsam | echte Wurfbahn, dazu Fenster, die mit der Druckwelle vorbeifliegen |
+| 2 | 0:59 | Wecker fällt | schwebte 0,7 s | echter Fall aus 1,1 m, kleiner Nachhüpfer, Aufprall am selben Ton |
+| 3 | 14:31 | Megafon fällt aus dem Fenster | 2,8 m/s² | 9,8 m/s² |
+| 3 | 18:14 | Mütze fällt vom Kopf | glitt 0,55 s | fällt in 0,25 s, landet auf demselben Ton |
+| 4 | 5:20, 5:53, 6:34 | je EIN Bild leere blaue Karte mit Schrift „(schnee)“ | Platzhalter im Film | weg |
 
-## Noch nachmessen (hängt vom Maßstab im Bild ab)
-- Folge 2, 01_hook:26: wegfliegende Fenster (840 px/s²)
-- Folge 2, 03_kueche:22: Tasse und Toast fliegen (1000 und 1200 px/s²)
-- Folge 2, 15_schornstein:172: Leute hüpfen 16 cm in 0,2 s, echt wären 0,36 s
-- Folge 2, 15_schornstein:187: Wasserspritzer (1280 px/s²), Tropfen sind tränenförmig, echt fast rund
-- Folge 2, 22_auswerfen:18: Hüte fliegen (1400 px/s²)
-- Folge 4, 11_gewitter:9: Antenne fällt (1800 px/s²)
+Dazu in allen drei Folgen Szenen mit kurzem Stillstand: sehr ruhige Kamerafahrt (1,4 % je Sekunde).
 
-## Im Code in Ordnung
-Folge 2: Fensterflügel (07_startschuss:58). Folge 3: Gabel (08_kuchen:46), Blumenkasten (20_antwort:7). Folge 4: Mülltonne im Sturm, Wandbild (11_gewitter:12 und 15), Kuchenzange und Krümel (13_baeckerei:99 und 104), Tasse (21_frage:22), Wäschekorb wird abgestellt (12_gurke:116).
+## In Ordnung
+Wandbild, Mülltonne, Antenne (Folge 4), Gabel, Blumenkasten (Folge 3), Tafel, Tasse und Toast, Hüte, Wasserspritzer (Folge 2). Schatten, Boden und Licht auf allen Bögen gesehen, keine groben Fehler.
 
-## Noch offen: am Bild ansehen
-Kontaktschatten (viele Requisiten mit `schatten: 0`), Haare und Stoff, eine Windrichtung je Szene (Folge 2 See, Folge 3 Ballon, Folge 4 Schnee und Gewitter), Licht, Wasser, rutschende Füße. Dazu Folge 4 und Shorts-Entwürfe ganz.
-Die Shorts sind Ausschnitte: enthalten sie eine der Szenen oben, werden sie nach der Folge neu geschnitten.
+## Gelernt
+- Aufprallton liegen lassen und den Fall SPÄTER beginnen: Dann bleibt der ganze Ton unverändert.
+- `engine/einsetzen.py` tauscht einzelne Bilder im fertigen Film (Ton bleibt, Rest wird kopiert). Danach immer prüfen: Bildzahl, gleichmäßige Zeitangaben, Ton-Prüfsumme. Beim ersten Versuch waren alle Bilder richtig, aber die Zeitangaben kaputt; das sieht man nur mit dieser Prüfung.
+- Jeden fertigen Film Bild für Bild auf Platzhalterkarten prüfen: Im Bogen fällt ein einzelnes Bild kaum auf.
 
 ## Danach: Folge 12
 - Folge 5 bis 10 sind fertig, 11 ist in Vorbereitung (Branch `claude/nifty-bell-q7o6h4`, `was-waere-wenn/`). Vergeben: 5 Temperatur, 6 Haus zieht um, 7 Zeitung, 8 Talent per Händedruck, 9 Schatten, 10 Versprechen an der Schnur, 11 Türklinke. Vor dem Start dort Themen und Neuerungen ansehen.
