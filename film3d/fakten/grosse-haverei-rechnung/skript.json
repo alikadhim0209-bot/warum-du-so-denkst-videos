@@ -1,0 +1,246 @@
+{
+ "slug": "grosse-haverei-rechnung",
+ "kanal": "goat",
+ "fps": 30,
+ "title": "Dein Container ist heil. Trotzdem musst du zahlen",
+ "question": "Warum zahlst du für den Schaden an fremder Ware?",
+ "description": "Die Große Haverei (Havarie-grosse): Wird auf See etwas geopfert, um Schiff und Ladung zu retten, teilen sich alle Geretteten den Schaden. Eine Regel, die es schon in der Antike gab. Keine Rechtsberatung.",
+ "hashtags": [
+  "#Wirtschaft",
+  "#Schiff",
+  "#Geld",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Große Haverei",
+  "Havarie grosse",
+  "Containerschiff",
+  "Suezkanal",
+  "Versicherung",
+  "Wirtschaft einfach erklärt",
+  "Welthandel",
+  "3D Animation"
+ ],
+ "first_comment": "Fair oder unfair: Würdest du für die Ware von Fremden mitzahlen, wenn deine dadurch gerettet wurde?",
+ "cover_text": "Heil. Trotzdem zahlen.",
+ "musik": "dunkel",
+ "nachfrage": [
+  {
+   "title": "Shipping Container Fell On Their Car",
+   "views": 38302231,
+   "url": "https://www.youtube.com/watch?v=ICklA68LDZk"
+  },
+  {
+   "title": "Cargo Ships",
+   "views": 32115874,
+   "url": "https://www.youtube.com/watch?v=JD7WLGN5A4s"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Wasserschäden beim Löschen eines Brandes zählen zur Großen Haverei.",
+   "url": "https://www.trans-lex.org/720020/",
+   "beleg": "York-Antwerp Rules, Regel III, Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Antiker Ursprung: Wird Ware über Bord geworfen, um das Schiff zu erleichtern, tragen alle den Schaden (Lex Rhodia).",
+   "url": "https://en.wikipedia.org/wiki/General_average",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "2021 nach der Blockade des Suezkanals erklärt; ohne Versicherung oder Sicherheit wird Ware nicht freigegeben.",
+   "url": "https://fiata.org/n/pr-mv-ever-given-owner-declares-general-average/",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Auf einem Frachter brennt es.",
+   "ort": "wie beschrieben",
+   "bild": "Großer Containerfrachter ohne Namen nachts auf schwerer See, Rauch und Glut zwischen den Stapeln in der Mitte.",
+   "bewegung": "Wellen, Gischt und Rauch bewegen sich ab Bild 1, das Schiff stampft träge.",
+   "kamera": "fliegt tief über die Wellen heran",
+   "sfx": [
+    {
+     "name": "sturm_see",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "storm at sea"
+    },
+    {
+     "name": "feuer_an",
+     "wort": 2,
+     "sekunden": 1.0,
+     "prompt": "fire"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Dein Container steht ganz vorn und ist heil.",
+   "ort": "wie beschrieben",
+   "bild": "Ein gelber Container vorn am Bug zwischen matten, Regen läuft ab, hinten Feuerschein.",
+   "bewegung": "Kamera findet ihn auf \"Dein\"; Zurrstangen zittern, Wasser läuft über das Wellblech.",
+   "kamera": "gleiche Fahrt weiter bis nah an den gelben Container",
+   "sfx": []
+  },
+  {
+   "id": "s3",
+   "text": "Trotzdem bekommst du eine Rechnung.",
+   "ort": "wie beschrieben",
+   "bild": "Viktor an seinem kleinen Lagertisch, ein Blatt mit der Überschrift RECHNUNG liegt vor ihm.",
+   "bewegung": "Blatt gleitet auf \"Rechnung\" vor ihn, er beugt sich vor, Brauen hoch.",
+   "kamera": "über das Blatt hoch ins Gesicht",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "paper"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Denn um das Schiff zu retten, flutet die Mannschaft einen Laderaum.",
+   "ort": "wie beschrieben",
+   "bild": "Schiffsrumpf aufgeschnitten: Laderaum mit gestapelten Containern, Feuer am Boden, Wasser strömt ein.",
+   "bewegung": "Wasser stürzt aus Rohren, steigt mit echter Oberfläche und Wellen.",
+   "kamera": "Schnittansicht, fährt mit dem Wasserspiegel hoch",
+   "sfx": [
+    {
+     "name": "wasser_flutet",
+     "wort": 5,
+     "sekunden": 3.5,
+     "prompt": "water flooding a steel hold"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Das Feuer ist aus. Aber die Ware darin ist hin.",
+   "ort": "wie beschrieben",
+   "bild": "Im Laderaum: Wasser, Dampf, offener Container mit nassen Kartons.",
+   "bewegung": "Flammen verlöschen auf \"aus\" in Dampf, auf \"hin\" sackt ein durchweichter Karton zusammen und Teddys treiben vorbei.",
+   "kamera": "nah über dem Wasser",
+   "sfx": [
+    {
+     "name": "nass_gleiten",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "wet slide"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Und jetzt gilt eine uralte Regel: Wird etwas geopfert, um alle zu retten, zahlen alle mit.",
+   "ort": "wie beschrieben",
+   "bild": "Schiff als Modell von oben, die nassen Container dunkel, alle anderen farbig.",
+   "bewegung": "Auf \"zahlen alle mit\" wandert von jedem heilen Container eine Münze zum dunklen Laderaum, auch vom gelben.",
+   "kamera": "von oben, leicht kreisend",
+   "sfx": [
+    {
+     "name": "muenzen_lawine",
+     "wort": 12,
+     "sekunden": 1.6,
+     "prompt": "coins"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Schon in der Antike warf man im Sturm Ware über Bord, und die Händler teilten sich den Schaden.",
+   "ort": "wie beschrieben",
+   "bild": "Antikes Handelsschiff mit rechteckigem Segel im Sturm, Amphoren.",
+   "bewegung": "Amphoren rollen über die Kante und klatschen ins Wasser (ohne Menschen oder nur als ferne Figuren), Segel bläht sich.",
+   "kamera": "gleiche Höhe über den Wellen wie s1",
+   "sfx": [
+    {
+     "name": "sturm_see",
+     "wort": 0,
+     "sekunden": 4.0,
+     "prompt": "storm"
+    },
+    {
+     "name": "spannung_knarren",
+     "wort": 4,
+     "sekunden": 1.5,
+     "prompt": "wood creak"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Im Gesetz heißt das: Große Haverei.",
+   "ort": "wie beschrieben",
+   "bild": "Altes Buch mit der Zeile GROSSE HAVEREI, daneben Viktors Rechnung.",
+   "bewegung": "Seite blättert um und liegt, Schrift wird auf \"Große\" vom Licht getroffen.",
+   "kamera": "nah, schräg",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "page"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Zweitausendeinundzwanzig traf es die Kunden des Riesenschiffs im Suezkanal.",
+   "ort": "wie beschrieben",
+   "bild": "Riesiger Frachter ohne Namen quer im Kanal, Wüste links und rechts, wartende Schiffe.",
+   "bewegung": "Kleiner Bagger arbeitet am Bug, Staub weht, Schlepper ziehen.",
+   "kamera": "von oben, langsames Steigen zeigt den Stau",
+   "sfx": [
+    {
+     "name": "schiffshorn",
+     "wort": 2,
+     "sekunden": 2.5,
+     "prompt": "ship horn"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Wer keine Versicherung hat und nicht zahlt, bekommt seine Ware nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Hafen: der gelbe Container hängt am Kran und wird hinter einem Gittertor abgesetzt.",
+   "bewegung": "Absetzen mit Gewicht und Nachfedern, Tor schließt auf \"nicht\", Riegel.",
+   "kamera": "vom Kran hinunter zum Tor",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 7,
+     "sekunden": 1.0,
+     "prompt": "steel"
+    },
+    {
+     "name": "riegel",
+     "wort": 9,
+     "sekunden": 0.6,
+     "prompt": "bolt"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Dein Container ist also heil angekommen. Er darf nur nicht raus.",
+   "ort": "wie beschrieben",
+   "bild": "Viktor vor dem Gittertor, dahinter der gelbe Container, Rechnung in der Hand oder in der Brusttasche.",
+   "bewegung": "Er schaut zum Container, zur Rechnung, dann in die Kamera, trockenes Schulterzucken.",
+   "kamera": "Halbtotale, langsam näher",
+   "sfx": []
+  }
+ ],
+ "modelle": [
+  "Containerfrachter ohne Namen und Marke, etwa 300 m, Container als Instanzen mit leicht verschiedener Farbe, Rost und Delle, ein gelber Heldencontainer (12,2 x 2,4 x 2,6 m, Wellblech, Türstangen)",
+  "Meer mit echten Wellen (Ocean-Modifier oder Noise), Gischt, Nebel, Rauch",
+  "aufgeschnittener Laderaum mit steigendem Wasser",
+  "antikes Handelsschiff",
+  "Hafen mit Kran und Gittertor"
+ ]
+}

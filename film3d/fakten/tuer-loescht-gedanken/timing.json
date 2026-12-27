@@ -1,0 +1,605 @@
+{
+"dur": 34.712,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Du",
+"start": 0.093,
+"end": 0.168
+},
+{
+"word": "gehst",
+"start": 0.243,
+"end": 0.467
+},
+{
+"word": "in",
+"start": 0.505,
+"end": 0.542
+},
+{
+"word": "die",
+"start": 0.617,
+"end": 0.766
+},
+{
+"word": "Küche.",
+"start": 0.804,
+"end": 1.439
+},
+{
+"word": "Und",
+"start": 1.664,
+"end": 1.888
+},
+{
+"word": "weg",
+"start": 1.963,
+"end": 2.187
+},
+{
+"word": "ist",
+"start": 2.262,
+"end": 2.336
+},
+{
+"word": "der",
+"start": 2.411,
+"end": 2.486
+},
+{
+"word": "Gedanke.",
+"start": 2.536,
+"end": 3.009
+}
+],
+"end": 3.184
+},
+{
+"id": "s2",
+"start": 3.184,
+"words": [
+{
+"word": "Was",
+"start": 3.234,
+"end": 3.383
+},
+{
+"word": "wolltest",
+"start": 3.458,
+"end": 3.757
+},
+{
+"word": "du",
+"start": 3.832,
+"end": 3.907
+},
+{
+"word": "hier?",
+"start": 3.944,
+"end": 4.206
+}
+],
+"end": 4.38
+},
+{
+"id": "s3",
+"start": 4.38,
+"words": [
+{
+"word": "Eben",
+"start": 4.43,
+"end": 4.654
+},
+{
+"word": "im",
+"start": 4.729,
+"end": 4.804
+},
+{
+"word": "Wohnzimmer",
+"start": 4.841,
+"end": 5.252
+},
+{
+"word": "war",
+"start": 5.327,
+"end": 5.402
+},
+{
+"word": "noch",
+"start": 5.477,
+"end": 5.551
+},
+{
+"word": "alles",
+"start": 5.664,
+"end": 5.776
+},
+{
+"word": "klar:",
+"start": 5.85,
+"end": 6.449
+},
+{
+"word": "Schere",
+"start": 6.486,
+"end": 6.748
+},
+{
+"word": "holen.",
+"start": 6.822,
+"end": 7.271
+}
+],
+"end": 7.445
+},
+{
+"id": "s4",
+"start": 7.445,
+"words": [
+{
+"word": "Aber",
+"start": 7.495,
+"end": 7.645
+},
+{
+"word": "dein",
+"start": 7.682,
+"end": 7.794
+},
+{
+"word": "Gehirn",
+"start": 7.869,
+"end": 8.243
+},
+{
+"word": "speichert",
+"start": 8.355,
+"end": 8.692
+},
+{
+"word": "den",
+"start": 8.766,
+"end": 8.841
+},
+{
+"word": "Tag",
+"start": 8.916,
+"end": 9.14
+},
+{
+"word": "nicht",
+"start": 9.19,
+"end": 9.29
+},
+{
+"word": "am",
+"start": 9.364,
+"end": 9.514
+},
+{
+"word": "Stück.",
+"start": 9.589,
+"end": 10.187
+},
+{
+"word": "Es",
+"start": 10.262,
+"end": 10.336
+},
+{
+"word": "schneidet",
+"start": 10.374,
+"end": 10.785
+},
+{
+"word": "ihn",
+"start": 10.86,
+"end": 10.935
+},
+{
+"word": "in",
+"start": 11.047,
+"end": 11.159
+},
+{
+"word": "Szenen,",
+"start": 11.234,
+"end": 11.832
+},
+{
+"word": "wie",
+"start": 11.907,
+"end": 11.981
+},
+{
+"word": "einen",
+"start": 12.019,
+"end": 12.206
+},
+{
+"word": "Film.",
+"start": 12.28,
+"end": 12.953
+}
+],
+"end": 12.978
+},
+{
+"id": "s5",
+"start": 12.978,
+"words": [
+{
+"word": "Neuer",
+"start": 13.028,
+"end": 13.252
+},
+{
+"word": "Raum,",
+"start": 13.327,
+"end": 13.85
+},
+{
+"word": "neue",
+"start": 13.925,
+"end": 14.075
+},
+{
+"word": "Szene.",
+"start": 14.224,
+"end": 14.897
+},
+{
+"word": "Und",
+"start": 14.935,
+"end": 14.972
+},
+{
+"word": "die",
+"start": 15.047,
+"end": 15.121
+},
+{
+"word": "Schere",
+"start": 15.196,
+"end": 15.495
+},
+{
+"word": "liegt",
+"start": 15.645,
+"end": 15.794
+},
+{
+"word": "noch",
+"start": 15.869,
+"end": 15.944
+},
+{
+"word": "in",
+"start": 15.981,
+"end": 16.019
+},
+{
+"word": "der",
+"start": 16.093,
+"end": 16.168
+},
+{
+"word": "alten.",
+"start": 16.355,
+"end": 16.692
+}
+],
+"end": 16.866
+},
+{
+"id": "s6",
+"start": 16.866,
+"words": [
+{
+"word": "In",
+"start": 16.916,
+"end": 16.991
+},
+{
+"word": "einem",
+"start": 17.028,
+"end": 17.215
+},
+{
+"word": "Versuch",
+"start": 17.29,
+"end": 17.664
+},
+{
+"word": "vergaßen",
+"start": 17.738,
+"end": 18.112
+},
+{
+"word": "Menschen",
+"start": 18.149,
+"end": 18.411
+},
+{
+"word": "nach",
+"start": 18.486,
+"end": 18.635
+},
+{
+"word": "einer",
+"start": 18.735,
+"end": 18.935
+},
+{
+"word": "Tür",
+"start": 19.121,
+"end": 19.308
+},
+{
+"word": "mehr",
+"start": 19.383,
+"end": 19.682
+},
+{
+"word": "als",
+"start": 19.794,
+"end": 19.907
+},
+{
+"word": "nach",
+"start": 19.956,
+"end": 20.056
+},
+{
+"word": "dem",
+"start": 20.131,
+"end": 20.206
+},
+{
+"word": "gleichen",
+"start": 20.28,
+"end": 20.579
+},
+{
+"word": "Weg",
+"start": 20.654,
+"end": 20.878
+},
+{
+"word": "ohne",
+"start": 20.916,
+"end": 21.103
+},
+{
+"word": "Tür.",
+"start": 21.252,
+"end": 21.85
+}
+],
+"end": 21.875
+},
+{
+"id": "s7",
+"start": 21.875,
+"words": [
+{
+"word": "Später",
+"start": 21.925,
+"end": 22.224
+},
+{
+"word": "zeigte",
+"start": 22.299,
+"end": 22.598
+},
+{
+"word": "sich:",
+"start": 22.635,
+"end": 23.121
+},
+{
+"word": "Das",
+"start": 23.196,
+"end": 23.271
+},
+{
+"word": "passiert",
+"start": 23.346,
+"end": 23.57
+},
+{
+"word": "vor",
+"start": 23.682,
+"end": 23.794
+},
+{
+"word": "allem,",
+"start": 23.869,
+"end": 24.168
+},
+{
+"word": "wenn",
+"start": 24.218,
+"end": 24.318
+},
+{
+"word": "dein",
+"start": 24.355,
+"end": 24.542
+},
+{
+"word": "Kopf",
+"start": 24.592,
+"end": 24.766
+},
+{
+"word": "schon",
+"start": 24.804,
+"end": 25.065
+},
+{
+"word": "voll",
+"start": 25.14,
+"end": 25.29
+},
+{
+"word": "ist.",
+"start": 25.439,
+"end": 25.888
+}
+],
+"end": 25.913
+},
+{
+"id": "s8",
+"start": 25.913,
+"words": [
+{
+"word": "Also",
+"start": 25.963,
+"end": 26.262
+},
+{
+"word": "zurück",
+"start": 26.411,
+"end": 26.635
+},
+{
+"word": "ins",
+"start": 26.71,
+"end": 26.86
+},
+{
+"word": "Wohnzimmer?",
+"start": 26.897,
+"end": 27.607
+},
+{
+"word": "Im",
+"start": 27.682,
+"end": 27.832
+},
+{
+"word": "Versuch",
+"start": 27.907,
+"end": 28.28
+},
+{
+"word": "half",
+"start": 28.355,
+"end": 28.579
+},
+{
+"word": "genau",
+"start": 28.692,
+"end": 28.953
+},
+{
+"word": "das",
+"start": 29.065,
+"end": 29.178
+},
+{
+"word": "nicht.",
+"start": 29.252,
+"end": 29.85
+}
+],
+"end": 29.875
+},
+{
+"id": "s9",
+"start": 29.875,
+"words": [
+{
+"word": "Darum",
+"start": 29.925,
+"end": 30.149
+},
+{
+"word": "machst",
+"start": 30.224,
+"end": 30.374
+},
+{
+"word": "du,",
+"start": 30.449,
+"end": 30.598
+},
+{
+"word": "was",
+"start": 30.673,
+"end": 30.748
+},
+{
+"word": "alle",
+"start": 30.822,
+"end": 30.972
+},
+{
+"word": "machen.",
+"start": 31.047,
+"end": 31.495
+}
+],
+"end": 31.52
+},
+{
+"id": "s10",
+"start": 31.52,
+"words": [
+{
+"word": "Du",
+"start": 31.57,
+"end": 31.645
+},
+{
+"word": "öffnest",
+"start": 31.72,
+"end": 31.944
+},
+{
+"word": "den",
+"start": 32.019,
+"end": 32.093
+},
+{
+"word": "Kühlschrank",
+"start": 32.168,
+"end": 32.692
+},
+{
+"word": "und",
+"start": 32.766,
+"end": 32.916
+},
+{
+"word": "isst",
+"start": 32.991,
+"end": 33.14
+},
+{
+"word": "ein",
+"start": 33.215,
+"end": 33.29
+},
+{
+"word": "Stück",
+"start": 33.364,
+"end": 33.589
+},
+{
+"word": "Käse.",
+"start": 33.626,
+"end": 34.262
+}
+],
+"end": 34.712
+}
+]
+}

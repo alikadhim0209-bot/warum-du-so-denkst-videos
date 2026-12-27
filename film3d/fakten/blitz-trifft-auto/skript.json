@@ -1,0 +1,231 @@
+{
+ "slug": "blitz-trifft-auto",
+ "kanal": "ali",
+ "fps": 30,
+ "title": "Ein Blitz schlägt in dein Auto ein. Was passiert mit dir?",
+ "question": "Bist du im Auto sicher, wenn der Blitz einschlägt?",
+ "description": "Warum ein geschlossenes Auto mit Blechdach dich bei Gewitter schützt: Der Strom läuft vor allem außen über das Metall in den Boden. Die Gummireifen sind nicht der Grund.",
+ "hashtags": [
+  "#Blitz",
+  "#Gewitter",
+  "#Auto",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Blitz trifft Auto",
+  "Faradayscher Käfig",
+  "Gewitter im Auto",
+  "Blitzeinschlag",
+  "Physik Fakten",
+  "3D Animation",
+  "Wissen",
+  "Was passiert wenn"
+ ],
+ "first_comment": "Hättest du auf die Reifen getippt? Wenn dich das Blech überrascht hat, lass gern ein Like oder ein Abo da.",
+ "cover_text": "Blitz trifft Auto",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "What Happens If You Get Struck By Lightning?",
+   "views": 10944555,
+   "url": "https://www.youtube.com/watch?v=pdELTKEwfss"
+  },
+  {
+   "title": "Lightning Strikes a Building in Seconds",
+   "views": 143600254,
+   "url": "https://www.youtube.com/watch?v=6f_kJ2x8EEU"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Der Strom läuft durch die äußere Metallhülle und dann über die Reifen in den Boden; Cabrio und Stoffdach schützen nicht.",
+   "url": "https://weather.gov/safety/lightning-cars",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Luft im Blitzkanal bis etwa 50.000 °F (28.000 °C), rund fünfmal so heiß wie die Sonnenoberfläche.",
+   "url": "https://weather.gov/safety/lightning-temperature",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Kein Metall im Auto berühren; Reifen, Elektronik und Antenne können Schaden nehmen.",
+   "url": "https://www.livescience.com/39426-can-cars-be-safe-place-during-lightning-strikes.html",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Ein Blitz schlägt in dein Auto ein.",
+   "ort": "wie beschrieben",
+   "bild": "Nasse Landstraße bei Nacht im Gewitter, ein erfundenes Auto ohne Marke fährt auf uns zu, Scheinwerfer spiegeln in Pfützen, Bäume im Wind.",
+   "bewegung": "Regen und Wischer laufen ab Bild 1. Auf \"Blitz\" verästelter Einschlag ins Dach, ein heller Lichtstoß, die Szene leuchtet auf, Nachglühen.",
+   "kamera": "tief über der Straße, fährt mit, kurzer Ruck beim Einschlag",
+   "sfx": [
+    {
+     "name": "regen_autodach",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "heavy rain on a car roof"
+    },
+    {
+     "name": "donner_nah",
+     "wort": 1,
+     "sekunden": 3.0,
+     "prompt": "very close thunder crack with long rumble"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Die Luft um ihn herum ist fünfmal so heiß wie die Oberfläche der Sonne.",
+   "ort": "wie beschrieben",
+   "bild": "Ganz nah am leuchtenden Blitzkanal über dem Dach, verdampfende Tropfen.",
+   "bewegung": "Zeitlupe: Kanal pulsiert, Tropfen verdampfen, Dampf quillt weg. Auf \"Sonne\" glüht der Kanal weiß auf.",
+   "kamera": "dreht langsam um den Kanal und sinkt zum Dach",
+   "sfx": [
+    {
+     "name": "strom_knistern",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "electric crackle"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Und du sitzt drin und hältst deinen Kaffee.",
+   "ort": "wie beschrieben",
+   "bild": "Karim auf dem Beifahrersitz, geschlossener Pappbecher in der Hand, blaues Licht von außen, große Augen.",
+   "bewegung": "Er erstarrt, Augen wandern nach oben zum Dach, dann zum Becher.",
+   "kamera": "von außen durch die Scheibe hinein, endet nah am Gesicht",
+   "sfx": []
+  },
+  {
+   "id": "s4",
+   "text": "Aber der Strom will nicht zu dir. Er will in den Boden.",
+   "ort": "wie beschrieben",
+   "bild": "Auto im Schnitt oder durchscheinend, Karim als ruhige Figur darin, Funkenlicht auf dem Dach.",
+   "bewegung": "Leuchtende Stromfäden suchen auf \"Boden\" den Weg nach unten.",
+   "kamera": "seitlich, weich herumfahrend",
+   "sfx": [
+    {
+     "name": "strom_knistern",
+     "wort": 3,
+     "sekunden": 2.0,
+     "prompt": "electric crackle"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Und dein Auto ist ein Käfig aus Blech. Also fließt er fast nur außen entlang, über Dach, Säulen und Türen,",
+   "ort": "wie beschrieben",
+   "bild": "Blechkarosserie hervorgehoben, Innenraum bleibt dunkel und ruhig.",
+   "bewegung": "Der Strom läuft auf \"Dach\", \"Säulen\", \"Türen\" genau über das genannte Teil.",
+   "kamera": "folgt dem Strom vom Dach nach unten",
+   "sfx": [
+    {
+     "name": "strom_knistern",
+     "wort": 10,
+     "sekunden": 3.0,
+     "prompt": "electric crackle"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "und springt unten über die Reifen in die nasse Straße.",
+   "ort": "wie beschrieben",
+   "bild": "Rad und Felge ganz nah, nasser Asphalt, Pfütze.",
+   "bewegung": "Funken laufen über die nasse Reifenflanke in den Asphalt, Pfütze dampft und zittert.",
+   "kamera": "Fortsetzung derselben Fahrt, endet knapp über dem Asphalt",
+   "sfx": [
+    {
+     "name": "strom_knistern",
+     "wort": 1,
+     "sekunden": 2.0,
+     "prompt": "electric crackle"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Das Gummi schützt dich also nicht. Das Blech schützt dich.",
+   "ort": "wie beschrieben",
+   "bild": "Reifen, dann Dach mit Regentropfen.",
+   "bewegung": "Auf \"Blech\" klopft Karim NICHT ans Metall; stattdessen Schwenk hoch zum Dach, auf dem der Regen aufspritzt.",
+   "kamera": "Schwenk vom Reifen zum Dach",
+   "sfx": []
+  },
+  {
+   "id": "s8",
+   "text": "Im Cabrio mit Stoffdach hilft dir das nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Daneben auf dem Rastplatz ein Cabrio mit Stoffdach, darin Viktor mit besorgtem Blick nach oben.",
+   "bewegung": "Stoffdach flattert und beult im Wind, Wasser läuft, ferner Blitz erhellt sein Gesicht.",
+   "kamera": "fährt vom Blechdach hinüber zum Cabrio",
+   "sfx": [
+    {
+     "name": "stoff_wolle",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "cloth"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Darum: Fenster zu und Hände weg vom Metall.",
+   "ort": "wie beschrieben",
+   "bild": "Wieder im Auto. Scheibe schließt sich, Karims freie Hand liegt im Schoß.",
+   "bewegung": "Scheibe fährt hoch auf \"zu\", Hand zieht sich auf \"weg\" vom Türgriff zurück.",
+   "kamera": "nah an der Tür",
+   "sfx": []
+  },
+  {
+   "id": "s10",
+   "text": "Vielleicht platzt ein Reifen.",
+   "ort": "wie beschrieben",
+   "bild": "Rad vorn, nasse Straße.",
+   "bewegung": "Reifen platzt auf \"platzt\", Auto sackt sichtbar vorn ab, Regen läuft weiter.",
+   "kamera": "tief am Boden",
+   "sfx": [
+    {
+     "name": "gummi_spannen",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "rubber stretch"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 1,
+     "sekunden": 0.8,
+     "prompt": "thud"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Und dein Kaffee? Noch warm.",
+   "ort": "wie beschrieben",
+   "bild": "Karim im schief stehenden Auto, trocken, Becher in der Hand.",
+   "bewegung": "Er schaut in Kamera, hebt eine Augenbraue, auf \"warm\" kleiner Schluck oder Dampf aus dem Deckel. Draußen fernes Wetterleuchten: Schleife zu s1.",
+   "kamera": "langsamer Schub aufs Gesicht",
+   "sfx": [
+    {
+     "name": "donner_nah",
+     "wort": 3,
+     "sekunden": 2.0,
+     "prompt": "distant thunder"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Erfundenes geschlossenes Auto ohne Marke, etwa 4,4 x 1,8 x 1,45 m, mit echtem Blech, Glas, Dichtungen, Reifenprofil und Innenraum (Innenraum aus uebel-beim-lesen-im-auto übernehmen, Teile aus airbag)",
+  "verästelter Blitz (Kurven per Python verzweigt) mit Licht auf die Szene",
+  "nasse Straße mit Relief, Pfützen, Leitplanke, Baumreihe"
+ ]
+}

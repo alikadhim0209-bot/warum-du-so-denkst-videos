@@ -1,0 +1,632 @@
+{
+"dur": 39.298,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Auf",
+"start": 0.093,
+"end": 0.119
+},
+{
+"word": "einem",
+"start": 0.156,
+"end": 0.343
+},
+{
+"word": "Frachter",
+"start": 0.493,
+"end": 0.866
+},
+{
+"word": "brennt",
+"start": 0.941,
+"end": 1.24
+},
+{
+"word": "es.",
+"start": 1.352,
+"end": 1.689
+}
+],
+"end": 1.863
+},
+{
+"id": "s2",
+"start": 1.863,
+"words": [
+{
+"word": "Dein",
+"start": 1.913,
+"end": 2.137
+},
+{
+"word": "Container",
+"start": 2.362,
+"end": 2.586
+},
+{
+"word": "steht",
+"start": 2.661,
+"end": 2.885
+},
+{
+"word": "ganz",
+"start": 2.985,
+"end": 3.184
+},
+{
+"word": "vorn",
+"start": 3.259,
+"end": 3.558
+},
+{
+"word": "und",
+"start": 3.633,
+"end": 3.707
+},
+{
+"word": "ist",
+"start": 3.82,
+"end": 3.932
+},
+{
+"word": "heil.",
+"start": 3.969,
+"end": 4.38
+}
+],
+"end": 4.555000000000001
+},
+{
+"id": "s3",
+"start": 4.555000000000001,
+"words": [
+{
+"word": "Trotzdem",
+"start": 4.605,
+"end": 5.203
+},
+{
+"word": "bekommst",
+"start": 5.315,
+"end": 5.577
+},
+{
+"word": "du",
+"start": 5.651,
+"end": 5.726
+},
+{
+"word": "eine",
+"start": 5.801,
+"end": 5.95
+},
+{
+"word": "Rechnung.",
+"start": 6.025,
+"end": 6.549
+}
+],
+"end": 6.748
+},
+{
+"id": "s4",
+"start": 6.748,
+"words": [
+{
+"word": "Denn",
+"start": 6.798,
+"end": 6.848
+},
+{
+"word": "um",
+"start": 6.885,
+"end": 6.922
+},
+{
+"word": "das",
+"start": 6.997,
+"end": 7.147
+},
+{
+"word": "Schiff",
+"start": 7.184,
+"end": 7.371
+},
+{
+"word": "zu",
+"start": 7.446,
+"end": 7.521
+},
+{
+"word": "retten,",
+"start": 7.595,
+"end": 8.044
+},
+{
+"word": "flutet",
+"start": 8.081,
+"end": 8.418
+},
+{
+"word": "die",
+"start": 8.493,
+"end": 8.567
+},
+{
+"word": "Mannschaft",
+"start": 8.617,
+"end": 8.941
+},
+{
+"word": "einen",
+"start": 9.016,
+"end": 9.24
+},
+{
+"word": "Laderaum.",
+"start": 9.315,
+"end": 10.212
+}
+],
+"end": 10.237
+},
+{
+"id": "s5",
+"start": 10.237,
+"words": [
+{
+"word": "Das",
+"start": 10.287,
+"end": 10.362
+},
+{
+"word": "Feuer",
+"start": 10.436,
+"end": 10.661
+},
+{
+"word": "ist",
+"start": 10.736,
+"end": 10.81
+},
+{
+"word": "aus.",
+"start": 10.885,
+"end": 11.533
+},
+{
+"word": "Aber",
+"start": 11.583,
+"end": 11.707
+},
+{
+"word": "die",
+"start": 11.782,
+"end": 11.857
+},
+{
+"word": "Ware",
+"start": 12.007,
+"end": 12.156
+},
+{
+"word": "darin",
+"start": 12.231,
+"end": 12.455
+},
+{
+"word": "ist",
+"start": 12.53,
+"end": 12.679
+},
+{
+"word": "hin.",
+"start": 12.754,
+"end": 13.278
+}
+],
+"end": 13.302
+},
+{
+"id": "s6",
+"start": 13.302,
+"words": [
+{
+"word": "Und",
+"start": 13.352,
+"end": 13.427
+},
+{
+"word": "jetzt",
+"start": 13.502,
+"end": 13.801
+},
+{
+"word": "gilt",
+"start": 13.876,
+"end": 14.025
+},
+{
+"word": "eine",
+"start": 14.1,
+"end": 14.399
+},
+{
+"word": "uralte",
+"start": 14.474,
+"end": 14.922
+},
+{
+"word": "Regel:",
+"start": 14.997,
+"end": 15.67
+},
+{
+"word": "Wird",
+"start": 15.745,
+"end": 15.969
+},
+{
+"word": "etwas",
+"start": 16.044,
+"end": 16.268
+},
+{
+"word": "geopfert,",
+"start": 16.343,
+"end": 16.866
+},
+{
+"word": "um",
+"start": 16.941,
+"end": 17.016
+},
+{
+"word": "alle",
+"start": 17.091,
+"end": 17.24
+},
+{
+"word": "zu",
+"start": 17.315,
+"end": 17.39
+},
+{
+"word": "retten,",
+"start": 17.464,
+"end": 17.988
+},
+{
+"word": "zahlen",
+"start": 18.063,
+"end": 18.436
+},
+{
+"word": "alle",
+"start": 18.511,
+"end": 18.661
+},
+{
+"word": "mit.",
+"start": 18.736,
+"end": 19.334
+}
+],
+"end": 19.320999999999998
+},
+{
+"id": "s7",
+"start": 19.320999999999998,
+"words": [
+{
+"word": "Schon",
+"start": 19.371,
+"end": 19.558
+},
+{
+"word": "in",
+"start": 19.595,
+"end": 19.633
+},
+{
+"word": "der",
+"start": 19.707,
+"end": 19.782
+},
+{
+"word": "Antike",
+"start": 19.894,
+"end": 20.231
+},
+{
+"word": "warf",
+"start": 20.306,
+"end": 20.53
+},
+{
+"word": "man",
+"start": 20.605,
+"end": 20.679
+},
+{
+"word": "im",
+"start": 20.754,
+"end": 20.829
+},
+{
+"word": "Sturm",
+"start": 20.904,
+"end": 21.203
+},
+{
+"word": "Ware",
+"start": 21.352,
+"end": 21.502
+},
+{
+"word": "über",
+"start": 21.577,
+"end": 21.801
+},
+{
+"word": "Bord,",
+"start": 21.901,
+"end": 22.25
+},
+{
+"word": "und",
+"start": 22.324,
+"end": 22.399
+},
+{
+"word": "die",
+"start": 22.436,
+"end": 22.474
+},
+{
+"word": "Händler",
+"start": 22.549,
+"end": 22.922
+},
+{
+"word": "teilten",
+"start": 23.035,
+"end": 23.296
+},
+{
+"word": "sich",
+"start": 23.334,
+"end": 23.446
+},
+{
+"word": "den",
+"start": 23.521,
+"end": 23.67
+},
+{
+"word": "Schaden.",
+"start": 23.707,
+"end": 24.418
+}
+],
+"end": 24.442999999999998
+},
+{
+"id": "s8",
+"start": 24.442999999999998,
+"words": [
+{
+"word": "Im",
+"start": 24.493,
+"end": 24.567
+},
+{
+"word": "Gesetz",
+"start": 24.617,
+"end": 24.866
+},
+{
+"word": "heißt",
+"start": 24.941,
+"end": 25.165
+},
+{
+"word": "das:",
+"start": 25.278,
+"end": 25.614
+},
+{
+"word": "Große",
+"start": 25.726,
+"end": 26.063
+},
+{
+"word": "Haverei.",
+"start": 26.137,
+"end": 27.109
+}
+],
+"end": 27.134
+},
+{
+"id": "s9",
+"start": 27.134,
+"words": [
+{
+"word": "Zweitausendeinundzwanzig",
+"start": 27.184,
+"end": 28.38
+},
+{
+"word": "traf",
+"start": 28.455,
+"end": 28.679
+},
+{
+"word": "es",
+"start": 28.754,
+"end": 28.829
+},
+{
+"word": "die",
+"start": 28.904,
+"end": 28.979
+},
+{
+"word": "Kunden",
+"start": 29.079,
+"end": 29.278
+},
+{
+"word": "des",
+"start": 29.352,
+"end": 29.502
+},
+{
+"word": "Riesenschiffs",
+"start": 29.539,
+"end": 30.1
+},
+{
+"word": "im",
+"start": 30.175,
+"end": 30.25
+},
+{
+"word": "Suezkanal.",
+"start": 30.324,
+"end": 31.296
+}
+],
+"end": 31.371
+},
+{
+"id": "s10",
+"start": 31.371,
+"words": [
+{
+"word": "Wer",
+"start": 31.421,
+"end": 31.446
+},
+{
+"word": "keine",
+"start": 31.521,
+"end": 31.745
+},
+{
+"word": "Versicherung",
+"start": 31.82,
+"end": 32.343
+},
+{
+"word": "hat",
+"start": 32.455,
+"end": 32.567
+},
+{
+"word": "und",
+"start": 32.642,
+"end": 32.717
+},
+{
+"word": "nicht",
+"start": 32.792,
+"end": 33.016
+},
+{
+"word": "zahlt,",
+"start": 33.053,
+"end": 33.539
+},
+{
+"word": "bekommt",
+"start": 33.614,
+"end": 33.913
+},
+{
+"word": "seine",
+"start": 33.95,
+"end": 34.137
+},
+{
+"word": "Ware",
+"start": 34.287,
+"end": 34.436
+},
+{
+"word": "nicht.",
+"start": 34.511,
+"end": 34.885
+}
+],
+"end": 35.109
+},
+{
+"id": "s11",
+"start": 35.109,
+"words": [
+{
+"word": "Dein",
+"start": 35.159,
+"end": 35.259
+},
+{
+"word": "Container",
+"start": 35.334,
+"end": 35.782
+},
+{
+"word": "ist",
+"start": 35.857,
+"end": 35.932
+},
+{
+"word": "also",
+"start": 36.007,
+"end": 36.231
+},
+{
+"word": "heil",
+"start": 36.306,
+"end": 36.53
+},
+{
+"word": "angekommen.",
+"start": 36.679,
+"end": 37.502
+},
+{
+"word": "Er",
+"start": 37.577,
+"end": 37.651
+},
+{
+"word": "darf",
+"start": 37.726,
+"end": 37.876
+},
+{
+"word": "nur",
+"start": 37.913,
+"end": 38.025
+},
+{
+"word": "nicht",
+"start": 38.075,
+"end": 38.175
+},
+{
+"word": "raus.",
+"start": 38.25,
+"end": 38.848
+}
+],
+"end": 39.298
+}
+]
+}

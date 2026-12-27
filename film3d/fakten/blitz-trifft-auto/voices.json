@@ -1,0 +1,538 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Ein",
+    "start": 0.133,
+    "end": 0.16
+   },
+   {
+    "text": "Blitz",
+    "start": 0.32,
+    "end": 0.64
+   },
+   {
+    "text": "schlägt",
+    "start": 0.76,
+    "end": 0.96
+   },
+   {
+    "text": "in",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "dein",
+    "start": 1.16,
+    "end": 1.28
+   },
+   {
+    "text": "Auto",
+    "start": 1.36,
+    "end": 1.6
+   },
+   {
+    "text": "ein.",
+    "start": 1.68,
+    "end": 2.12
+   },
+   {
+    "text": "Die",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "Luft",
+    "start": 2.48,
+    "end": 2.72
+   },
+   {
+    "text": "um",
+    "start": 2.76,
+    "end": 2.8
+   },
+   {
+    "text": "ihn",
+    "start": 2.88,
+    "end": 2.96
+   },
+   {
+    "text": "herum",
+    "start": 3.04,
+    "end": 3.36
+   },
+   {
+    "text": "ist",
+    "start": 3.48,
+    "end": 3.6
+   },
+   {
+    "text": "fünfmal",
+    "start": 3.68,
+    "end": 4.16
+   },
+   {
+    "text": "so",
+    "start": 4.24,
+    "end": 4.32
+   },
+   {
+    "text": "heiß",
+    "start": 4.36,
+    "end": 4.56
+   },
+   {
+    "text": "wie",
+    "start": 4.64,
+    "end": 4.72
+   },
+   {
+    "text": "die",
+    "start": 4.8,
+    "end": 4.88
+   },
+   {
+    "text": "Oberfläche",
+    "start": 4.96,
+    "end": 5.44
+   },
+   {
+    "text": "der",
+    "start": 5.52,
+    "end": 5.6
+   },
+   {
+    "text": "Sonne.",
+    "start": 5.68,
+    "end": 6.2
+   },
+   {
+    "text": "Und",
+    "start": 6.6,
+    "end": 6.64
+   },
+   {
+    "text": "du",
+    "start": 6.72,
+    "end": 6.88
+   },
+   {
+    "text": "sitzt",
+    "start": 6.96,
+    "end": 7.2
+   },
+   {
+    "text": "drin",
+    "start": 7.24,
+    "end": 7.44
+   },
+   {
+    "text": "und",
+    "start": 7.52,
+    "end": 7.6
+   },
+   {
+    "text": "hältst",
+    "start": 7.68,
+    "end": 7.92
+   },
+   {
+    "text": "deinen",
+    "start": 7.96,
+    "end": 8.24
+   },
+   {
+    "text": "Kaffee.",
+    "start": 8.32,
+    "end": 8.88
+   },
+   {
+    "text": "Aber",
+    "start": 9.184,
+    "end": 9.28
+   },
+   {
+    "text": "der",
+    "start": 9.36,
+    "end": 9.44
+   },
+   {
+    "text": "Strom",
+    "start": 9.52,
+    "end": 9.84
+   },
+   {
+    "text": "will",
+    "start": 9.92,
+    "end": 10
+   },
+   {
+    "text": "nicht",
+    "start": 10.08,
+    "end": 10.32
+   },
+   {
+    "text": "zu",
+    "start": 10.4,
+    "end": 10.48
+   },
+   {
+    "text": "dir.",
+    "start": 10.56,
+    "end": 11.12
+   },
+   {
+    "text": "Er",
+    "start": 11.16,
+    "end": 11.2
+   },
+   {
+    "text": "will",
+    "start": 11.28,
+    "end": 11.44
+   },
+   {
+    "text": "in",
+    "start": 11.48,
+    "end": 11.52
+   },
+   {
+    "text": "den",
+    "start": 11.6,
+    "end": 11.76
+   },
+   {
+    "text": "Boden.",
+    "start": 11.84,
+    "end": 12.56
+   },
+   {
+    "text": "Und",
+    "start": 12.64,
+    "end": 12.72
+   },
+   {
+    "text": "dein",
+    "start": 12.76,
+    "end": 12.88
+   },
+   {
+    "text": "Auto",
+    "start": 12.96,
+    "end": 13.2
+   },
+   {
+    "text": "ist",
+    "start": 13.28,
+    "end": 13.36
+   },
+   {
+    "text": "ein",
+    "start": 13.44,
+    "end": 13.6
+   },
+   {
+    "text": "Käfig",
+    "start": 13.64,
+    "end": 14
+   },
+   {
+    "text": "aus",
+    "start": 14.12,
+    "end": 14.24
+   },
+   {
+    "text": "Blech.",
+    "start": 14.293,
+    "end": 14.96
+   },
+   {
+    "text": "Also",
+    "start": 15.12,
+    "end": 15.28
+   },
+   {
+    "text": "fließt",
+    "start": 15.36,
+    "end": 15.6
+   },
+   {
+    "text": "er",
+    "start": 15.68,
+    "end": 15.76
+   },
+   {
+    "text": "fast",
+    "start": 15.92,
+    "end": 16.08
+   },
+   {
+    "text": "nur",
+    "start": 16.16,
+    "end": 16.32
+   },
+   {
+    "text": "außen",
+    "start": 16.4,
+    "end": 16.72
+   },
+   {
+    "text": "entlang,",
+    "start": 16.84,
+    "end": 17.28
+   },
+   {
+    "text": "über",
+    "start": 17.44,
+    "end": 17.6
+   },
+   {
+    "text": "Dach,",
+    "start": 17.707,
+    "end": 18.08
+   },
+   {
+    "text": "Säulen",
+    "start": 18.12,
+    "end": 18.48
+   },
+   {
+    "text": "und",
+    "start": 18.56,
+    "end": 18.64
+   },
+   {
+    "text": "Türen,",
+    "start": 18.72,
+    "end": 19.36
+   },
+   {
+    "text": "und",
+    "start": 19.4,
+    "end": 19.44
+   },
+   {
+    "text": "springt",
+    "start": 19.52,
+    "end": 19.84
+   },
+   {
+    "text": "unten",
+    "start": 19.92,
+    "end": 20.16
+   },
+   {
+    "text": "über",
+    "start": 20.24,
+    "end": 20.32
+   },
+   {
+    "text": "die",
+    "start": 20.4,
+    "end": 20.48
+   },
+   {
+    "text": "Reifen",
+    "start": 20.56,
+    "end": 20.88
+   },
+   {
+    "text": "in",
+    "start": 20.92,
+    "end": 20.96
+   },
+   {
+    "text": "die",
+    "start": 21.04,
+    "end": 21.12
+   },
+   {
+    "text": "nasse",
+    "start": 21.2,
+    "end": 21.36
+   },
+   {
+    "text": "Straße.",
+    "start": 21.44,
+    "end": 22.32
+   },
+   {
+    "text": "Das",
+    "start": 22.4,
+    "end": 22.56
+   },
+   {
+    "text": "Gummi",
+    "start": 22.64,
+    "end": 22.88
+   },
+   {
+    "text": "schützt",
+    "start": 22.96,
+    "end": 23.2
+   },
+   {
+    "text": "dich",
+    "start": 23.24,
+    "end": 23.36
+   },
+   {
+    "text": "also",
+    "start": 23.44,
+    "end": 23.68
+   },
+   {
+    "text": "nicht.",
+    "start": 23.787,
+    "end": 24.32
+   },
+   {
+    "text": "Das",
+    "start": 24.4,
+    "end": 24.48
+   },
+   {
+    "text": "Blech",
+    "start": 24.56,
+    "end": 24.88
+   },
+   {
+    "text": "schützt",
+    "start": 24.96,
+    "end": 25.28
+   },
+   {
+    "text": "dich.",
+    "start": 25.36,
+    "end": 25.84
+   },
+   {
+    "text": "Im",
+    "start": 25.92,
+    "end": 26
+   },
+   {
+    "text": "Cabrio",
+    "start": 26.08,
+    "end": 26.48
+   },
+   {
+    "text": "mit",
+    "start": 26.56,
+    "end": 26.64
+   },
+   {
+    "text": "Stoffdach",
+    "start": 26.72,
+    "end": 27.28
+   },
+   {
+    "text": "hilft",
+    "start": 27.32,
+    "end": 27.52
+   },
+   {
+    "text": "dir",
+    "start": 27.56,
+    "end": 27.6
+   },
+   {
+    "text": "das",
+    "start": 27.68,
+    "end": 27.84
+   },
+   {
+    "text": "nicht.",
+    "start": 27.88,
+    "end": 28.48
+   },
+   {
+    "text": "Darum:",
+    "start": 28.56,
+    "end": 29.2
+   },
+   {
+    "text": "Fenster",
+    "start": 29.24,
+    "end": 29.68
+   },
+   {
+    "text": "zu",
+    "start": 29.76,
+    "end": 30
+   },
+   {
+    "text": "und",
+    "start": 30.08,
+    "end": 30.24
+   },
+   {
+    "text": "Hände",
+    "start": 30.32,
+    "end": 30.56
+   },
+   {
+    "text": "weg",
+    "start": 30.72,
+    "end": 30.88
+   },
+   {
+    "text": "vom",
+    "start": 30.96,
+    "end": 31.04
+   },
+   {
+    "text": "Metall.",
+    "start": 31.12,
+    "end": 31.84
+   },
+   {
+    "text": "Vielleicht",
+    "start": 31.88,
+    "end": 32.24
+   },
+   {
+    "text": "platzt",
+    "start": 32.32,
+    "end": 32.56
+   },
+   {
+    "text": "ein",
+    "start": 32.64,
+    "end": 32.72
+   },
+   {
+    "text": "Reifen.",
+    "start": 32.76,
+    "end": 33.44
+   },
+   {
+    "text": "Und",
+    "start": 33.52,
+    "end": 33.68
+   },
+   {
+    "text": "dein",
+    "start": 33.72,
+    "end": 33.84
+   },
+   {
+    "text": "Kaffee?",
+    "start": 33.92,
+    "end": 34.64
+   },
+   {
+    "text": "Noch",
+    "start": 34.72,
+    "end": 34.88
+   },
+   {
+    "text": "warm.",
+    "start": 34.96,
+    "end": 35.6
+   }
+  ]
+ }
+]

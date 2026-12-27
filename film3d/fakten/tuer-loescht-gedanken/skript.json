@@ -1,0 +1,228 @@
+{
+ "slug": "tuer-loescht-gedanken",
+ "kanal": "psyche",
+ "fps": 30,
+ "title": "Warum du im nächsten Zimmer alles vergisst",
+ "question": "Warum vergisst du beim Gang durch eine Tür, was du wolltest?",
+ "description": "Der Türschwellen-Effekt: Gabriel Radvansky und sein Team (2011) fanden mehr Vergessen nach dem Gang durch eine Tür. Eine Nachprüfung von McFadyen und anderen (2021) fand ihn nur, wenn das Gedächtnis schon stark belastet war.",
+ "hashtags": [
+  "#Gedächtnis",
+  "#Psychologie",
+  "#Gehirn",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Türschwellen Effekt",
+  "doorway effect",
+  "warum vergesse ich",
+  "Gedächtnis",
+  "Gehirn Fakten",
+  "Psychologie",
+  "Radvansky",
+  "3D Animation"
+ ],
+ "first_comment": "Wonach hast du zuletzt in der Küche gesucht und es vergessen? Ich tippe auf die Schere.",
+ "cover_text": "Was wollte ich hier?",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why You Forget When You Enter a Room",
+   "views": 19017681,
+   "url": "https://www.youtube.com/watch?v=zy2hPIVoSfg"
+  },
+  {
+   "title": "Why do you forget why you walked into a room?",
+   "views": 1033084,
+   "url": "https://www.youtube.com/watch?v=hiDo4aJfMpQ"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Mehr Vergessen nach einer Tür als nach gleich langem Weg im selben Raum; Rückkehr in den ersten Raum half nicht.",
+   "url": "https://www.bps.org.uk/research-digest/how-walking-through-doorway-increases-forgetting",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Rückkehr brachte keine Verbesserung.",
+   "url": "https://www.scientificamerican.com/article/why-walking-through-doorway-makes-you-forget/",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Nachprüfung 2021: Effekt nur in einem von vier Versuchen, unter Belastung des Arbeitsgedächtnisses.",
+   "url": "https://link.springer.com/article/10.1186/s40359-021-00536-3",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Du gehst in die Küche. Und weg ist der Gedanke.",
+   "ort": "wie beschrieben",
+   "bild": "Ich-Perspektive: aus dem warmen Wohnzimmer durch den Türrahmen in die helle Küche. Eine leuchtende Gedankenblase mit einer Schere schwebt vor uns.",
+   "bewegung": "Kamera geht mit natürlichem Schritt. Genau im Türrahmen bleibt die Blase hängen und zerplatzt auf \"weg\".",
+   "kamera": "eine durchgehende Fahrt in Augenhöhe",
+   "sfx": [
+    {
+     "name": "diele_knarrt",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "floor"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 5,
+     "sekunden": 0.5,
+     "prompt": "pop"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Was wolltest du hier?",
+   "ort": "wie beschrieben",
+   "bild": "Jonas steht in der Küche, leerer Blick.",
+   "bewegung": "Augen wandern zu Herd, Spüle, Decke; Hand kommt halb hoch und sinkt wieder.",
+   "kamera": "von vorn, langsamer Schub",
+   "sfx": [
+    {
+     "name": "uhr_tickt",
+     "wort": 0,
+     "sekunden": 2.0,
+     "prompt": "clock"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Eben im Wohnzimmer war noch alles klar: Schere holen.",
+   "ort": "wie beschrieben",
+   "bild": "Wohnzimmer: Paket mit Klebeband auf dem Tisch, Jonas davor, Gedankenblase mit Schere.",
+   "bewegung": "Er zupft am Klebeband, es hält, auf \"Schere\" springt die Blase auf und er nickt.",
+   "kamera": "Reißschwenk zurück durch die Tür, landet nah",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "whoosh"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "ping"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Aber dein Gehirn speichert den Tag nicht am Stück. Es schneidet ihn in Szenen, wie einen Film.",
+   "ort": "wie beschrieben",
+   "bild": "Kopf im Schnitt mit Gehirn; ein Filmstreifen mit kleinen Räumen läuft hindurch.",
+   "bewegung": "Auf \"schneidet\" trennt eine Klinge den Streifen zwischen Wohnzimmer und Küche, die Stücke rollen auseinander.",
+   "kamera": "in den Kopf hinein, dem Streifen entlang",
+   "sfx": [
+    {
+     "name": "filmklappe",
+     "wort": 9,
+     "sekunden": 0.6,
+     "prompt": "clapper"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Neuer Raum, neue Szene. Und die Schere liegt noch in der alten.",
+   "ort": "wie beschrieben",
+   "bild": "Zwei Räume als offene Puppenhaus-Schachteln, dazwischen die Tür.",
+   "bewegung": "Das Licht geht auf \"neue\" in der Küche an und im Wohnzimmer aus; dort leuchtet nur noch die Schere.",
+   "kamera": "seitlich gleitend von Raum zu Raum",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "switch"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "In einem Versuch vergaßen Menschen nach einer Tür mehr als nach dem gleichen Weg ohne Tür.",
+   "ort": "wie beschrieben",
+   "bild": "Zwei gleich lange Wege von oben: einer gerade durch einen großen Raum, einer durch eine Tür. Spielfiguren mit Kiste.",
+   "bewegung": "Beide laufen gleichzeitig los; bei der Tür-Figur verblasst der Inhalt der Kiste, bei der anderen bleibt er.",
+   "kamera": "schräg von oben, fährt mit",
+   "sfx": []
+  },
+  {
+   "id": "s7",
+   "text": "Später zeigte sich: Das passiert vor allem, wenn dein Kopf schon voll ist.",
+   "ort": "wie beschrieben",
+   "bild": "Jonas im Türrahmen, über ihm viele kleine Gedankenblasen (Handy, Schlüssel, Wäsche, Brief), dazwischen die Schere.",
+   "bewegung": "Auf \"voll\" drängen sich die Blasen, die Schere wird hinausgedrückt und fällt.",
+   "kamera": "nah, Blasen vorn unscharf",
+   "sfx": [
+    {
+     "name": "blubb",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "bubbles"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Also zurück ins Wohnzimmer? Im Versuch half genau das nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Jonas wieder vor dem Paket, leerer Blick wie in der Küche.",
+   "bewegung": "Er schaut auf das Paket, dann in die Kamera, Mund schief.",
+   "kamera": "Reißschwenk durch die Tür zurück",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Darum machst du, was alle machen.",
+   "ort": "wie beschrieben",
+   "bild": "Küche, Kühlschrank im Licht.",
+   "bewegung": "Kamera gleitet auf den Kühlschrank zu, Hand liegt schon am Griff.",
+   "kamera": "Ich-Perspektive wie s1",
+   "sfx": []
+  },
+  {
+   "id": "s10",
+   "text": "Du öffnest den Kühlschrank und isst ein Stück Käse.",
+   "ort": "wie beschrieben",
+   "bild": "Blick aus dem Kühlschrank: Jonas im kalten Licht, Käse in der Hand. Hinter ihm am Haken hängt deutlich die Schere.",
+   "bewegung": "Tür geht auf, er kaut zufrieden, auf \"Käse\" schwenkt die Schärfe auf die Schere hinter ihm.",
+   "kamera": "aus dem Kühlschrank heraus, Schärfe wandert nach hinten",
+   "sfx": [
+    {
+     "name": "kuehlschrank_auf",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "fridge"
+    },
+    {
+     "name": "kauen",
+     "wort": 6,
+     "sekunden": 1.2,
+     "prompt": "chewing"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Wohnzimmer und Küche als ein zusammenhängender Ort mit Türrahmen (Wohnung aus lib/ wiederverwenden)",
+  "Schere, Paket mit Klebeband, Kühlschrank mit Inhalt",
+  "Kopf im Schnitt (hirnfrost/kopf.py), Filmstreifen"
+ ]
+}

@@ -1,0 +1,538 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Du",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "gehst",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "in",
+    "start": 0.52,
+    "end": 0.56
+   },
+   {
+    "text": "die",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "Küche.",
+    "start": 0.84,
+    "end": 1.52
+   },
+   {
+    "text": "Und",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "weg",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "ist",
+    "start": 2.4,
+    "end": 2.48
+   },
+   {
+    "text": "der",
+    "start": 2.56,
+    "end": 2.64
+   },
+   {
+    "text": "Gedanke.",
+    "start": 2.693,
+    "end": 3.2
+   },
+   {
+    "text": "Was",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "wolltest",
+    "start": 3.92,
+    "end": 4.24
+   },
+   {
+    "text": "du",
+    "start": 4.32,
+    "end": 4.4
+   },
+   {
+    "text": "hier?",
+    "start": 4.44,
+    "end": 4.72
+   },
+   {
+    "text": "Eben",
+    "start": 5.2,
+    "end": 5.44
+   },
+   {
+    "text": "im",
+    "start": 5.52,
+    "end": 5.6
+   },
+   {
+    "text": "Wohnzimmer",
+    "start": 5.64,
+    "end": 6.08
+   },
+   {
+    "text": "war",
+    "start": 6.16,
+    "end": 6.24
+   },
+   {
+    "text": "noch",
+    "start": 6.32,
+    "end": 6.4
+   },
+   {
+    "text": "alles",
+    "start": 6.52,
+    "end": 6.64
+   },
+   {
+    "text": "klar:",
+    "start": 6.72,
+    "end": 7.36
+   },
+   {
+    "text": "Schere",
+    "start": 7.4,
+    "end": 7.68
+   },
+   {
+    "text": "holen.",
+    "start": 7.76,
+    "end": 8.24
+   },
+   {
+    "text": "Aber",
+    "start": 8.48,
+    "end": 8.64
+   },
+   {
+    "text": "dein",
+    "start": 8.68,
+    "end": 8.8
+   },
+   {
+    "text": "Gehirn",
+    "start": 8.88,
+    "end": 9.28
+   },
+   {
+    "text": "speichert",
+    "start": 9.4,
+    "end": 9.76
+   },
+   {
+    "text": "den",
+    "start": 9.84,
+    "end": 9.92
+   },
+   {
+    "text": "Tag",
+    "start": 10,
+    "end": 10.24
+   },
+   {
+    "text": "nicht",
+    "start": 10.293,
+    "end": 10.4
+   },
+   {
+    "text": "am",
+    "start": 10.48,
+    "end": 10.64
+   },
+   {
+    "text": "Stück.",
+    "start": 10.72,
+    "end": 11.36
+   },
+   {
+    "text": "Es",
+    "start": 11.44,
+    "end": 11.52
+   },
+   {
+    "text": "schneidet",
+    "start": 11.56,
+    "end": 12
+   },
+   {
+    "text": "ihn",
+    "start": 12.08,
+    "end": 12.16
+   },
+   {
+    "text": "in",
+    "start": 12.28,
+    "end": 12.4
+   },
+   {
+    "text": "Szenen,",
+    "start": 12.48,
+    "end": 13.12
+   },
+   {
+    "text": "wie",
+    "start": 13.2,
+    "end": 13.28
+   },
+   {
+    "text": "einen",
+    "start": 13.32,
+    "end": 13.52
+   },
+   {
+    "text": "Film.",
+    "start": 13.6,
+    "end": 14.32
+   },
+   {
+    "text": "Neuer",
+    "start": 14.4,
+    "end": 14.64
+   },
+   {
+    "text": "Raum,",
+    "start": 14.72,
+    "end": 15.28
+   },
+   {
+    "text": "neue",
+    "start": 15.36,
+    "end": 15.52
+   },
+   {
+    "text": "Szene.",
+    "start": 15.68,
+    "end": 16.4
+   },
+   {
+    "text": "Und",
+    "start": 16.44,
+    "end": 16.48
+   },
+   {
+    "text": "die",
+    "start": 16.56,
+    "end": 16.64
+   },
+   {
+    "text": "Schere",
+    "start": 16.72,
+    "end": 17.04
+   },
+   {
+    "text": "liegt",
+    "start": 17.2,
+    "end": 17.36
+   },
+   {
+    "text": "noch",
+    "start": 17.44,
+    "end": 17.52
+   },
+   {
+    "text": "in",
+    "start": 17.56,
+    "end": 17.6
+   },
+   {
+    "text": "der",
+    "start": 17.68,
+    "end": 17.76
+   },
+   {
+    "text": "alten.",
+    "start": 17.96,
+    "end": 18.32
+   },
+   {
+    "text": "In",
+    "start": 18.56,
+    "end": 18.64
+   },
+   {
+    "text": "einem",
+    "start": 18.68,
+    "end": 18.88
+   },
+   {
+    "text": "Versuch",
+    "start": 18.96,
+    "end": 19.36
+   },
+   {
+    "text": "vergaßen",
+    "start": 19.44,
+    "end": 19.84
+   },
+   {
+    "text": "Menschen",
+    "start": 19.88,
+    "end": 20.16
+   },
+   {
+    "text": "nach",
+    "start": 20.24,
+    "end": 20.4
+   },
+   {
+    "text": "einer",
+    "start": 20.507,
+    "end": 20.72
+   },
+   {
+    "text": "Tür",
+    "start": 20.92,
+    "end": 21.12
+   },
+   {
+    "text": "mehr",
+    "start": 21.2,
+    "end": 21.52
+   },
+   {
+    "text": "als",
+    "start": 21.64,
+    "end": 21.76
+   },
+   {
+    "text": "nach",
+    "start": 21.813,
+    "end": 21.92
+   },
+   {
+    "text": "dem",
+    "start": 22,
+    "end": 22.08
+   },
+   {
+    "text": "gleichen",
+    "start": 22.16,
+    "end": 22.48
+   },
+   {
+    "text": "Weg",
+    "start": 22.56,
+    "end": 22.8
+   },
+   {
+    "text": "ohne",
+    "start": 22.84,
+    "end": 23.04
+   },
+   {
+    "text": "Tür.",
+    "start": 23.2,
+    "end": 23.84
+   },
+   {
+    "text": "Später",
+    "start": 23.92,
+    "end": 24.24
+   },
+   {
+    "text": "zeigte",
+    "start": 24.32,
+    "end": 24.64
+   },
+   {
+    "text": "sich:",
+    "start": 24.68,
+    "end": 25.2
+   },
+   {
+    "text": "Das",
+    "start": 25.28,
+    "end": 25.36
+   },
+   {
+    "text": "passiert",
+    "start": 25.44,
+    "end": 25.68
+   },
+   {
+    "text": "vor",
+    "start": 25.8,
+    "end": 25.92
+   },
+   {
+    "text": "allem,",
+    "start": 26,
+    "end": 26.32
+   },
+   {
+    "text": "wenn",
+    "start": 26.373,
+    "end": 26.48
+   },
+   {
+    "text": "dein",
+    "start": 26.52,
+    "end": 26.72
+   },
+   {
+    "text": "Kopf",
+    "start": 26.773,
+    "end": 26.96
+   },
+   {
+    "text": "schon",
+    "start": 27,
+    "end": 27.28
+   },
+   {
+    "text": "voll",
+    "start": 27.36,
+    "end": 27.52
+   },
+   {
+    "text": "ist.",
+    "start": 27.68,
+    "end": 28.16
+   },
+   {
+    "text": "Also",
+    "start": 28.24,
+    "end": 28.56
+   },
+   {
+    "text": "zurück",
+    "start": 28.72,
+    "end": 28.96
+   },
+   {
+    "text": "ins",
+    "start": 29.04,
+    "end": 29.2
+   },
+   {
+    "text": "Wohnzimmer?",
+    "start": 29.24,
+    "end": 30
+   },
+   {
+    "text": "Im",
+    "start": 30.08,
+    "end": 30.24
+   },
+   {
+    "text": "Versuch",
+    "start": 30.32,
+    "end": 30.72
+   },
+   {
+    "text": "half",
+    "start": 30.8,
+    "end": 31.04
+   },
+   {
+    "text": "genau",
+    "start": 31.16,
+    "end": 31.44
+   },
+   {
+    "text": "das",
+    "start": 31.56,
+    "end": 31.68
+   },
+   {
+    "text": "nicht.",
+    "start": 31.76,
+    "end": 32.4
+   },
+   {
+    "text": "Darum",
+    "start": 32.48,
+    "end": 32.72
+   },
+   {
+    "text": "machst",
+    "start": 32.8,
+    "end": 32.96
+   },
+   {
+    "text": "du,",
+    "start": 33.04,
+    "end": 33.2
+   },
+   {
+    "text": "was",
+    "start": 33.28,
+    "end": 33.36
+   },
+   {
+    "text": "alle",
+    "start": 33.44,
+    "end": 33.6
+   },
+   {
+    "text": "machen.",
+    "start": 33.68,
+    "end": 34.16
+   },
+   {
+    "text": "Du",
+    "start": 34.24,
+    "end": 34.32
+   },
+   {
+    "text": "öffnest",
+    "start": 34.4,
+    "end": 34.64
+   },
+   {
+    "text": "den",
+    "start": 34.72,
+    "end": 34.8
+   },
+   {
+    "text": "Kühlschrank",
+    "start": 34.88,
+    "end": 35.44
+   },
+   {
+    "text": "und",
+    "start": 35.52,
+    "end": 35.68
+   },
+   {
+    "text": "isst",
+    "start": 35.76,
+    "end": 35.92
+   },
+   {
+    "text": "ein",
+    "start": 36,
+    "end": 36.08
+   },
+   {
+    "text": "Stück",
+    "start": 36.16,
+    "end": 36.4
+   },
+   {
+    "text": "Käse.",
+    "start": 36.44,
+    "end": 37.12
+   }
+  ]
+ }
+]
