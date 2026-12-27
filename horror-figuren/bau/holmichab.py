@@ -93,7 +93,7 @@ def zopfhaar(f):
         a = rng.choice([-1, 1])*rng.uniform(4, 74); e = ans(a) + rng.uniform(0, 3); dl = rng.uniform(6, 19); P = [K.p(D(a), D(e), .03), K.p(D(a + np.sign(a)*rng.uniform(1, 5)), D(e - dl*.5), .10), K.p(D(a + np.sign(a)*rng.uniform(3, 12)), D(e - dl), .055)]; v, t, c = rohr(kurve(np.array(P), 9), np.array([.4, .9, 1, 1, .9, .8, .6, .4, .12])*.0085*S, KUPFER[i % 4], 4); dazu((v, t, c))
     for i in range(46):   # und im Nacken
         a = 180 + rng.uniform(-58, 58); e = ans(a) + rng.uniform(-1, 4); dl = rng.uniform(10, 24)*rng.uniform(.5, 1); q = rng.uniform(-14, 14); P = [K.p(D(a), D(e), .04), K.p(D(a + q*.5), D(e - dl*.5), .075), K.p(D(a + q), D(e - dl), .06)]; v, t, c = rohr(kurve(np.array(P), 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0075*S, KUPFER[i % 4], 4); dazu((v, t, c))
-    for i in range(12):   # abstehende Haare am Scheitel
+    for i in range(0):   # abstehende Haare am Scheitel
         a = rng.uniform(0, 360); e = rng.uniform(48, 84); p = K.p(D(a), D(e), .07); d = ri(a, e); b = ri(a + rng.uniform(-40, 40), e - 30); P = np.array([p, p + d*.004 + b*.10, p - d*.004 + b*.22, p - d*.05 + b*.34]); v, t, c = rohr(kurve(P, 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0070*S, KUPFER[i % 4], 4); dazu((v, t, c))
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.vstack(W), kante=.28))
 def piercing(f):
