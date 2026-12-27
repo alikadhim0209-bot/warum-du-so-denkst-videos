@@ -73,10 +73,10 @@ module.exports = (S, T) => {
     A(k, 'ole', [.42, 6.95], { blick: -42, kopf: [[.2, 0], [.6, -34], [1.0, 34], [1.5, 24]], legs: [[0, 'stand'], [.7, 'zehen'], [1.6, 'stand']], arms: [[0, { L: [.3, .4, 'open', 0, 'front'], R: [.3, .4, 'open', 0, 'front'] }], [.1, { L: [.98, -.08, 'open', 0, 'front'], R: [.98, -.12, 'open', 0, 'front'] }], [1.55, 'down']], emo: [[0, 'curious'], [.7, 'strain'], [1.5, 'smile']], look: [[.2, 0, 0], [.5, -.8, 0], [.9, .8, 0], [1.4, .5, -.3]] }); k.sfx('stoff', .1, .4);
   });
   // 10  Koerper: DU steckt an, die Tuer schwingt nach innen auf, Knie beugen, Anlauf; Ruck; beide werden einen Schritt gezogen · Haende: rechte steckt die Klinke ein, drueckt sie; Oles Hand packt den Aermel · Blick: Klinke, Oma-Haus, erschrocken zurueck · Klicken, Tuer, Stoff
-  const kl = [1.80, 6.76, .92], oma = { klinke: 1, auf: .74, hinter: O + '_b_tor', schein: '#c9b8ff', scheinKraft: .5 };
+  const kl = [1.80, 6.76, .92], oma = { klinke: 1, auf: .74, hinter: { fahrt: O + '_b_tor', zoom: 1.7 }, schein: '#c9b8ff', scheinKraft: .5 };
   S(5, s, F('b_anlauf'), k => {
     const a = k.w('an') - .02, r = k.w('reinrennen') - .1, h = k.w('hält'); k.mood('m_warm'); k.weg([0, .75, 'sanft']); k.hand(4, 1.1); k.shake(h + .08, .16, 5);
-    const t = tuer(k, KLASSE, 12, { hinter: oma.hinter, schein: oma.schein, scheinKraft: .5, klinke: [[a, 0], [a + .02, 1]], lauf: T.oeffnen(a + .3, .9, { bis: .74 }) });
+    const t = tuer(k, KLASSE, 12, { hinter: O + '_b_tor', schein: oma.schein, scheinKraft: .5, klinke: [[a, 0], [a + .02, 1]], lauf: T.oeffnen(a + .3, .9, { bis: .74 }) });
     const DX = [[0, 1.24, 6.98], [r, 1.24, 6.98], [r + .16, 1.2, 7.02], [h, 1.44, 6.74, 'in'], [h + .1, 1.48, 6.7, 'out'], [h + .42, 1.34, 6.92, 'io']], x = k.wkf(DX.map(q => [q[0], q[1], q[3] || 'io'])), y = k.wkf(DX.map(q => [q[0], q[2], q[3] || 'io'])), arm = [x - .5, y + .02, .6];
     A(k, 'ole', [[0, .16, 6.98], [h - .75, .16, 6.98], [h - .15, .54, 6.9], [h + .1, .62, 6.86], [h + .42, .42, 6.94]], { blick: 0, kopf: [[0, -30], [h, -10], [h + .5, -34]], legs: [[0, 'stand'], [h - .75, 'walk'], [h - .1, 'wide']], lean: [[h - .1, 0], [h + .1, -10], [h + .6, -3]], arms: [[0, GURT], [h - .5, { L: [.5, .1, 'grip', 0, 'front'], R: [.2, .7, 'relax'] }]], greif: { L: { welt: [x - .48, y + .01, .61], k: [[h - .4, 0], [h - .08, 1]] } }, emo: [[0, 'curious'], [h - .4, 'worried'], [h + .1, 'strain'], [h + .7, 'worried']] });
     t.figur('du', { welt: DX, blick: [[0, -48], [r, -52], [h + .3, -52], [h + .9, -78]], ruhig: true, sp: { aermel: 3, rucksack: 1 }, kopf: [[0, -14], [a + .4, 0], [h + .2, 0], [h + .7, -52]], legs: [[0, 'stand'], [r + .12, 'run'], [h + .1, 'wide'], [h + .5, 'stand']], crouch: [[r - .1, 0], [r + .12, .16], [h - .1, 0]], lean: [[r, 0], [r + .16, -6], [h - .1, 14], [h + .12, 16], [h + .42, -5], [h + .8, 0]], arms: [[0, { L: [.3, .4, 'grip', 0, 'front'], R: RELAX }], [r + .05, { L: [.5, .5, 'relax'], R: [.3, .3, 'fist', 0, 'front'] }], [h + .5, { L: [.6, .4, 'relax'], R: RELAX }]], hold: [[0, { L: 'klinke' }], [a + .01, null]], greif: { L: { welt: k.t < r ? kl : arm, k: [[0, .3], [a - .25, 1], [a + .62, 1], [a + .85, 0], [h - .3, 0], [h - .05, 1]] } }, emo: [[0, 'determined'], [a + .5, 'joy'], [h + .05, 'surprised'], [h + .6, 'curious']] }); t.davor();
@@ -101,18 +101,18 @@ module.exports = (S, T) => {
     t.figur('du', { welt: [[0, 1.04, 7.46], [.3, 1.04, 7.46], [k.d, 1.16, 7.26, 'lin']], blick: -48, kopf: 0, ruhig: true, sp: { aermel: 3, rucksack: 1 }, legs: [[0, 'stand'], [.3, 'walk']], arms: 'down', emo: 'curious' }); t.davor(); B.schritte(k, 'schritte_stein', .15, k.d, .38, .4);
   });
   // 14  Koerper: Ole steht seitlich an Omas eigener Tuer, Ohr nah am Holz · Hand: zwei Knoechel, zweimal, ganz leise · Blick: aufs Holz, dann horcht er · DU daneben haelt die Luft an · Gluehwuermchen, Grillen · dunkles Fenster
-  const ole = (k, o) => A(k, 'ole', [-.12, -.36, .04], { ton: '#d2c8ea', blick: 38, ...o }), KN = [.2, -.015, .98];
+  const ole = (k, o) => A(k, 'ole', [-.06, -.36, .04], { ton: '#d2c8ea', blick: 38, ...o }), KN = [.33, -.015, .76];
   S([7, 'Zweimal'], O, { fahrt: O + '_b_klopf' }, k => {
-    const Z = [.42, .86]; k.weg([0, .62, 'lin']); k.hand(2, .9); k.sfx('raum', 0, .8, { was: 'r_nacht' }); k.sfx('hall', 0, .3, { was: 'aussen' });
+    const Z = [.42, .86]; k.weg([0, .62, 'lin']); k.hand(2, .9); k.sfx('raum', 0, .8, { was: 'r_nacht' }); k.sfx('hall', 0, .3, { was: 'aussen' }); gluehen(k, 16, .85);
     du(k, [-.98, -1.3, -.09], { ton: '#d2c8ea', blick: 34, kopf: [[0, 0], [1.4, 0], [2.0, -14]], arms: [[0, 'down'], [.9, { L: [.0, .45, 'relax', 0, 'front'], R: [.02, .5, 'relax', 0, 'front'] }]], emo: [[0, 'curious'], [1.3, 'worried']], look: [[0, .1, 0], [1.3, .3, -.2]], pitch: -.05 });
-    ole(k, { arms: [[0, 'klopfen_anR'], [1.5, 'down']], klopfen: { R: Z }, greif: { R: { welt: KN, k: [[0, .75], [.25, 1], [1.2, 1], [1.7, 0]] } }, kopf: [[0, 0], [1.2, 0], [1.7, 16]], tilt: [[1.3, 0], [1.8, -9]], emo: [[0, 'calm'], [1.4, 'curious']], look: [[0, .4, 0], [1.6, 0, .2]] }); gluehen(k, 14, .8);
+    ole(k, { arms: [[0, 'klopfen_anR'], [1.5, 'down']], klopfen: { R: Z }, greif: { R: { welt: KN, k: [[0, .75], [.25, 1], [1.2, 1], [1.7, 0]] } }, kopf: [[0, 0], [1.2, 0], [1.7, 16]], tilt: [[1.3, 0], [1.8, -9]], emo: [[0, 'calm'], [1.4, 'curious']], look: [[0, .4, 0], [1.6, 0, .2]] }); 
     for (const t of Z) k.sfx('klopfen', t, .32, { halbton: 3 });
   });
   // 15  dieselbe Fahrt, jetzt brennt Licht: Fenster, Lampe, warmer Schein auf dem Weg · Ole richtet sich auf, laechelt klein · DU sieht das Licht an, der Mund geht ein wenig auf, wird ruhig · nach dem Satz 0,8 s nichts als Gluehwuermchen
   S([7, 'Licht'], OL, { fahrt: OL + '_b_klopf' }, k => {
-    k.trans('dissolve', .45); k.weg([.62, 1, 'lin']); k.hand(2, .9); const W = [.03, .02, '#ffd08a', .5];
+    k.trans('dissolve', .45); k.weg([.62, 1, 'lin']); k.hand(2, .9); const W = [.03, .02, '#ffd08a', .5]; gluehen(k, 16, .85);
     du(k, [-.98, -1.3, -.09], { ton: '#efdccb', licht: W, blick: [[0, 34], [.5, 34], [1.1, 24]], kopf: [[0, -14], [.5, -4]], arms: [[0, { L: [.0, .45, 'relax', 0, 'front'], R: [.02, .5, 'relax', 0, 'front'] }], [.8, 'down']], emo: [[0, 'worried'], [.3, 'surprised'], [.9, 'calm']], look: [[0, .3, -.2], [.3, .4, -.7]], pitch: [[.2, -.05], [.7, -.35]] });
-    ole(k, { ton: '#f2dfcd', licht: W, arms: 'down', kopf: [[0, 16], [.4, 0]], tilt: [[0, -9], [.4, 0]], emo: [[0, 'curious'], [.4, 'smile']], pitch: [[.2, 0], [.6, -.2]] }); gluehen(k, 14, .8); k.sfx('diele', .25, .3, { dumpf: .6 });
+    ole(k, { ton: '#f2dfcd', licht: W, arms: 'down', kopf: [[0, 16], [.4, 0]], tilt: [[0, -9], [.4, 0]], emo: [[0, 'curious'], [.4, 'smile']], pitch: [[.2, 0], [.6, -.2]] }); k.sfx('diele', .25, .3, { dumpf: .6 });
   });
   // 16  DU mittendrin, von vorn; ringsum winkende Haende im Vordergrund · DU klatscht ab, dreht den Kopf hin und her, lacht · Stimmen laut, Musik wieder froehlich
   const drum = (k, L) => L.forEach(([n, x, y, b, a, o = {}]) => k.actor(n, { welt: [x, y], ruhig: true, talk: false, blick: b, arms: a, emo: 'joy', crouch: [[0, .1], [.22 + x * .1, 0], [.5, .1], [.8, 0]], ...o }));

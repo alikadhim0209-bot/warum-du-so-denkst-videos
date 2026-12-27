@@ -7,14 +7,14 @@ module.exports = (S, T) => {
 
   // ---------- Gelb ----------
   // Kugelfeld entlang des Wegs: [x, y, ab wann, Radius am Ende, Traegheit]. Jede Kugel schiebt sich aus der vorigen heraus, so reisst nichts ab.
-  const WEG = [[.0, .10, 5.0, .17, 1.6], [.02, -.10, 5.3, .15, 1.8], [.10, .02, 5.5, .17, 1.8], [.21, -.03, 6.1, .17, 1.9], [.32, .04, 6.6, .14, 2.0], [.41, -.05, 6.9, .15, 1.9], [.51, -.03, 7.3, .15, 1.9], [.55, -.14, 7.8, .15, 2.0], [.53, .10, 8.3, .11, 2.6], [.57, -.26, 8.6, .11, 1.8], [.575, -.37, 9.2, .10, 1.7], [.57, -.47, 9.8, .10, 1.6], [.56, -.57, 10.3, .11, 1.6], [.53, -.66, 10.9, .14, 1.9], [.47, -.73, 11.6, .16, 2.4], [.42, -.82, 12.8, .17, 3.0], [.52, -.90, 13.4, .16, 3.0]];
+  const WEG = [[.0, .10, 5.0, .17, 1.6], [.02, -.10, 5.3, .15, 1.8], [.10, .02, 5.5, .17, 1.8], [.21, -.03, 6.1, .17, 1.9], [.32, .04, 6.6, .14, 2.0], [.41, -.05, 6.9, .15, 1.9], [.51, -.03, 7.3, .15, 1.9], [.55, -.14, 7.8, .15, 2.0], [.53, .10, 8.3, .11, 2.6], [.57, -.26, 8.2, .11, 1.5], [.575, -.37, 8.7, .10, 1.4], [.57, -.47, 9.2, .11, 1.4], [.56, -.57, 9.7, .12, 1.4], [.525, -.685, 10.05, .17, 1.3], [.46, -.72, 10.75, .17, 2.0], [.41, -.78, 11.9, .18, 2.6], [.52, -.88, 12.6, .16, 2.8]];
   const feld = (u, x, y) => { let f = 0; const n = 1 + .13 * Math.sin(x * 31 + y * 17) + .09 * Math.sin(y * 47 - x * 23 + 2); for (let i = 0; i < WEG.length; i++) { const [a0, b0, t0, R, tr] = WEG[i]; if (u <= t0) continue; const v = WEG[Math.max(0, i - 1)], q = i < 2 ? 1 : gl((u - t0) / 1.3), a = mix(v[0], a0, q), b = mix(v[1], b0, q), r = R * n * (1 - Math.exp(-(u - t0) / tr)) * 1.55, d = ((x - a) ** 2 + (y - b) ** 2) / (r * r); if (d < 1) f += (1 - d) ** 2; } const w = x > KANTE - .02 ? clamp((KANTE + .012 * Math.sin(y * 60) * .5 - x) / .02) : 1; return f * w; };
   const DX = .0125, NX = 53, NY = 124, Y0 = -1.12; let merk = null;
   const netz = u => { if (merk && merk.u === u) return merk.g; const g = []; for (let j = 0; j <= NY; j++) { const z = []; for (let i = 0; i <= NX; i++) z.push(i === 0 || j === 0 || j === NY || i === NX ? 0 : feld(u, i * DX - .012, Y0 + j * DX)); g.push(z); } merk = { u, g }; return g; };
   const umriss = (u, s) => { // Hoehenlinie des Felds, als geschlossene Zuege
     const g = netz(u), V = new Map(), key = p => p[2], aus = []; const pt = (i, j, q) => { const [a, b, c, d] = q ? [i, j, i, j + 1] : [i, j, i + 1, j], v = g[b][a], w = g[d][c], h = (s - v) / (w - v); return [(a + (c - a) * h) * DX - .012, Y0 + (b + (d - b) * h) * DX, (q ? 'v' : 'h') + i + '_' + j]; };
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const c = (g[j][i] > s) | (g[j][i + 1] > s) << 1 | (g[j + 1][i + 1] > s) << 2 | (g[j + 1][i] > s) << 3; if (!c || c === 15) continue; const u_ = () => pt(i, j, 0), o = () => pt(i, j + 1, 0), l = () => pt(i, j, 1), r = () => pt(i + 1, j, 1); const E = { 1: [[l, u_]], 2: [[u_, r]], 3: [[l, r]], 4: [[r, o]], 5: [[l, o], [r, u_]], 6: [[u_, o]], 7: [[l, o]], 8: [[o, l]], 9: [[o, u_]], 10: [[u_, l], [o, r]], 11: [[o, r]], 12: [[r, l]], 13: [[r, u_]], 14: [[u_, l]] }[c]; for (const [a, b] of E) { const p = a(), q = b(); V.set(key(p), [p, q]); } }
-    while (V.size) { const [k0] = V.keys(); let e = V.get(k0); const Z = []; V.delete(k0); while (e) { Z.push(e[0]); const n = key(e[1]); e = V.get(n); V.delete(n); } if (Z.length > 5) aus.push(Z); } return aus; };
+    while (V.size) { const [k0] = V.keys(); let e = V.get(k0); const Z = []; V.delete(k0); while (e) { Z.push(e[0]); const n = key(e[1]); e = V.get(n); V.delete(n); } if (Z.length > 5) aus.push(Z); } const m = Math.max(0, ...aus.map(Z => Z.length)); return aus.filter(Z => Z.length === m || Z.length > 26); }; // abgerissene Kruemel weglassen, sie wuerden flackern
   const gelb = (k, o = {}) => { const u = uhr(k); if (u < 5.1) return; const L = umriss(u, .2), M = umriss(u, .62), pfad = (c, Z, z) => { c.beginPath(); for (const P of Z) { const q = P.map(p => k.p3(Math.max(0, p[0]), p[1], z)); if (q.some(p => p.z < .1)) continue; const n = q.length, m = i => [(q[i % n].x + q[(i + 1) % n].x) / 2, (q[i % n].y + q[(i + 1) % n].y) / 2]; c.moveTo(...m(0)); for (let i = 1; i <= n; i++) c.quadraticCurveTo(q[i % n].x, q[i % n].y, ...m(i)); c.closePath(); } }, s = k.p3(.35, -.2, 0).ppm;
     k.draw(c => { c.save(); c.lineJoin = 'round'; pfad(c, L, 0); c.filter = `blur(${(.006 * s).toFixed(1)}px)`; c.strokeStyle = 'rgba(50,16,30,.55)'; c.lineWidth = .016 * s; c.stroke(); c.filter = 'none';
       pfad(c, L, 0); c.fillStyle = '#8f5a12'; c.fill(); c.strokeStyle = '#7a4a12'; c.lineWidth = .004 * s; c.stroke();                     // dicker Rand: zaehe Farbe hat eine Kante
@@ -26,20 +26,21 @@ module.exports = (S, T) => {
   const tuer = (k, o = {}) => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: '#7a8f5f', schild: 'ANKLOPFEN', klinke: 0, spalt: 1, schein: '#ffd27a', anschlag: 'links', ...o });
 
   // ---------- nackter Fuss mit fuenf Zehen ----------   g = Farbe an den Zehen 0..1 je Fuss { L, R }, krumm = Zehen ziehen sich ein
+  const dick = () => require('../../engine/rig.js').Look.strich || 1;
   const fuss = (g, krumm = 0, hinten = 0) => (c, i) => { const { L, d, sp } = i, haut = sp.skin, dun = shade(haut, -.1), q = clamp(d < 0 ? g.L : g.R), kr = krumm * 5, G = '#f3b51f';
     if (hinten) { const form = k => { k.moveTo(-23, -40); k.lineTo(23, -40); k.quadraticCurveTo(27, -20, 31, -4); k.quadraticCurveTo(34, 15, 14, 15); k.lineTo(-14, 15); k.quadraticCurveTo(-34, 15, -31, -4); k.quadraticCurveTo(-27, -20, -23, -40); k.closePath(); }; shape(c, form, haut, { shW: 12, lw: 7 }); line(c, [[-9, -34], [-7, -14]], 4, dun); line(c, [[9, -34], [7, -14]], 4, dun); return; } // Ferse
     if (L < .5) { const r = [[-25, 9], [-11, 9.5], [2, 10], [15, 11], [31, 14]].map(([x, s]) => [x * (d < 0 ? -1 : 1) * i.m, s]), form = k => { k.moveTo(-23, -40); k.lineTo(23, -40); k.quadraticCurveTo(32, -18, 42, 2); k.quadraticCurveTo(44, 14, 30, 15); k.lineTo(-30, 15); k.quadraticCurveTo(-44, 14, -42, 2); k.quadraticCurveTo(-32, -18, -23, -40); k.closePath(); };
-      shape(c, form, haut, { shW: 10, lw: 7 }); if (q > .02) { c.save(); c.beginPath(); form(c); c.clip(); c.fillStyle = G; c.beginPath(); const h = 17 - 26 * q; c.moveTo(-60, 30); c.lineTo(-60, h); for (let x = -48; x <= 48; x += 8) c.lineTo(x, h + 4 * Math.sin(x * .3 + d)); c.lineTo(60, 30); c.fill(); c.restore(); c.beginPath(); form(c); c.lineWidth = 7; c.strokeStyle = INK; c.stroke(); }
+      shape(c, form, haut, { shW: 10, lw: 7 }); if (q > .02) { c.save(); c.beginPath(); form(c); c.clip(); c.fillStyle = G; c.beginPath(); const h = 17 - 26 * q; c.moveTo(-60, 30); c.lineTo(-60, h); for (let x = -48; x <= 48; x += 8) c.lineTo(x, h + 4 * Math.sin(x * .3 + d)); c.lineTo(60, 30); c.fill(); c.restore(); c.beginPath(); form(c); c.lineWidth = 7 * dick(); c.strokeStyle = INK; c.stroke(); }
       for (const [x, s] of r) { const y = 12 - s * .35 - kr; shape(c, ell(x, y, s * .95, s), q > .35 ? G : haut, { lw: 5, sh: false }); if (q <= .35 && q > .02) { c.save(); c.beginPath(); c.ellipse(x, y, s * .8, s * .85, 0, 0, 7); c.clip(); c.fillStyle = G; c.fillRect(x - 20, y + s * (1 - q * 6), 40, 40); c.restore(); } shape(c, ell(x, y - s * .35, s * .45, s * .34), q > .8 ? '#ffe07a' : '#ffe9dc', { lw: 2.2, sh: false }); } return; }
     const w = 36 + 80 * L, form = k => { k.moveTo(-26, -38); k.lineTo(20 * L, -38); k.quadraticCurveTo(34 * L, -20, 58 * L, -9); k.quadraticCurveTo(76 * L, -4, 72 * L, 14); k.lineTo(-24, 14); k.quadraticCurveTo(-42, 10, -34, -8); k.quadraticCurveTo(-28, -18, -26, -38); k.closePath(); };
-    shape(c, form, haut, { shW: 12, lw: 7 }); if (q > .02) { c.save(); c.beginPath(); form(c); c.clip(); c.fillStyle = G; c.beginPath(); c.moveTo(90, 40); c.lineTo(90, -30); const x0 = 74 * L - 96 * L * q; c.lineTo(x0 + 22, -14 + 8 * (1 - q)); c.lineTo(x0 + 14, -4); c.lineTo(x0 + 4, 2); c.lineTo(x0 - 12, 7); c.lineTo(x0 - 26, 40); c.fill(); c.restore(); c.beginPath(); form(c); c.lineWidth = 7; c.strokeStyle = INK; c.stroke(); }
+    shape(c, form, haut, { shW: 12, lw: 7 }); if (q > .02) { c.save(); c.beginPath(); form(c); c.clip(); c.fillStyle = G; c.beginPath(); c.moveTo(90, 40); c.lineTo(90, -30); const x0 = 74 * L - 96 * L * q; c.lineTo(x0 + 22, -14 + 8 * (1 - q)); c.lineTo(x0 + 14, -4); c.lineTo(x0 + 4, 2); c.lineTo(x0 - 12, 7); c.lineTo(x0 - 26, 40); c.fill(); c.restore(); c.beginPath(); form(c); c.lineWidth = 7 * dick(); c.strokeStyle = INK; c.stroke(); }
     for (let j = 0; j < 5; j++) { const s = j === 4 ? 13 : 7 + j * .7, x = -36 + w * [.60, .68, .765, .86, 1][j] - 6, y = 9 - (j === 4 ? 2 : 0) - kr; shape(c, ell(x, y, s, s), q > .12 + (4 - j) * .1 ? G : haut, { lw: 5, sh: false }); if (j === 4) shape(c, ell(x + 5, y - 5, 5, 4), '#ffe9dc', { lw: 2, sh: false }); } };
-  const DU = [.42, -.80];                                          // hier steht DU ab Z1 Ende
+  const DU = [.42, -.77];                                          // hier steht DU ab Z1 Ende
   const du = (k, w, o = {}) => { const { g = { L: 0, R: 0 }, krumm = 0, hinten = 0, ...r } = o; return H.du(k, 8, w, { ...r, sp: { schuh: fuss(g, krumm, hinten), ...(o.sp || {}) } }); };
-  const zehen = k => { const u = uhr(k); return { L: gl((u - 11.6) / 2.4) * .9, R: gl((u - 11.0) / 2.2) }; }; // erst der rechte Fuss an der Teppichkante, dann der andere
+  const zehen = k => { const u = uhr(k); return { L: gl((u - 11.0) / 1.9), R: gl((u - 11.9) / 2.2) * .95 }; }; // erst der Fuss an der Teppichkante, dann der andere
   // Mama kommt den Flur herauf, immer an der Kapitelzeit
   const KREUZ = { L: [-.36, .47, 'fist', 0, 'front', undefined, .3], R: [-.48, .54, 'fist', 0, 'front', undefined, .3] };
-  const mama = (k, o = {}) => { const c = uhr(k) - k.t, w = [[9.1 - c, .78, -4.35, 'lin'], [11.5 - c, .74, -1.92, 'lin']]; return A(k, 'mamab', w, { blick: [[11.25 - c, 91], [11.8 - c, 70]], kopf: [[11.25 - c, 4], [11.7 - c, 30]], legs: uhr(k) < 11.5 ? 'walk' : 'stand', arms: KREUZ, emo: 'deadpan', ...o }); };
+  const mama = (k, o = {}) => { const c = uhr(k) - k.t, w = [[9.1 - c, .90, -4.35, 'lin'], [11.5 - c, o.x || .88, -1.92, 'lin']]; return A(k, 'mamab', w, { blick: [[11.25 - c, 91], [11.8 - c, 70]], kopf: [[11.25 - c, 4], [11.7 - c, 30]], legs: uhr(k) < 11.5 ? 'walk' : 'stand', arms: KREUZ, emo: 'deadpan', ...o }); };
   const mond = (k, n = 26) => H.staub(k, [.2, 1.9], [-3.2, 1.2], [.2, 2.0], n, { farbe: '#cfd8ff', r: .004 });
   const wand = (k, was, t, v, d = .6) => k.sfx(was, t, v, { dumpf: d, dist: 5 });
 
@@ -64,7 +65,7 @@ module.exports = (S, T) => {
   S([1, 'Dann'], 'e11_klein_zimmern', { fahrt: 'e11_klein_zimmern_b_bett', tint: TINT }, k => {
     const Z = [.22, .60, .98]; k.weg([.78, .92, 'lin']); k.hand(2, .9); for (const t of Z) { k.shake(t, .1, 2.5); wand(k, 'hammer', t, 1, .55); }
     H.staub(k, [-1.6, .3], [-2.4, -.4], [.7, 1.9], 24, { farbe: '#cfd8ff', r: .004 });
-    kissen(k); liegt(k, { blinz: .04, emo: [[0, 'deadpan'], [Z[0], 'tired'], [Z[1], 'deadpan'], [Z[2], 'tired']], look: [[0, .1, -.3], [Z[2] + .2, .1, -.3], [Z[2] + .32, .7, .2]], kopf: [[Z[2] + .18, 8], [k.d, 34]] }); decke(k);
+    kissen(k); liegt(k, { blinz: .04, emo: [[0, 'deadpan'], [Z[0], 'tired'], [Z[1], 'deadpan'], [Z[2], 'tired']], look: [[0, .1, -.3], [Z[2] + .2, .1, -.3], [Z[2] + .32, .7, .2]], kopf: [[Z[2] + .18, 8], [k.d, 26]] }); decke(k);
   });
   // 3  Flach ueber dem Laeufer: DU tappt barfuss auf den Lichtstreifen zu, von hinten · Arme haengen schlaftrunken · Neu: das Licht, das Gelb quillt schon · nackte Sohlen, Saege lauter · lange Mondschatten
   S([1, 'unter'], FL, F('spalt'), k => {
@@ -78,34 +79,34 @@ module.exports = (S, T) => {
   });
   // 5  DU von vorn, Tuer rechts: beugt sich, sieht genau hin, nickt fachmaennisch · Haende: auf den Ruecken wie ein Meister auf der Baustelle · hinten kommt Mama den Flur herauf · Saege setzt noch einmal an
   S(2, FL, { ...F('b_gesicht'), off: -.32 }, k => {
-    const a = k.w('Ach'), s = k.w('Der'); k.weg([0, .5, 'sanft']); k.schaerfe(2.9, 5); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); wand(k, 'saege', a + .3, .55, .5); mama(k);
+    const a = k.w('Ach'), s = k.w('Der'); k.weg([.14, .5, 'sanft']); k.schaerfe(2.9, 5); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); wand(k, 'saege', a + .3, .55, .5); mama(k);
     du(k, DU, { blick: 72, kopf: [[0, 14], [s - .1, 14], [s + .3, -6]], g: zehen(k), arms: [[0, 'down'], [.3, 'behind']], lean: [[0, 0], [.1, 0], [.55, 13], [s - .1, 13], [s + .35, 0]], pitch: [[0, .5], [.5, .9], [s - .15, .9], [s + .1, .25], [s + .3, .55], [s + .5, .1], [s + .68, .45], [s + .9, .1]], emo: [[0, 'tired'], [a, 'curious'], [s - .1, 'smug']], look: [[0, .3, .9], [s, .2, .8], [s + .4, 0, .2]] }); t.davor(); for (let i = 0; i < 5; i++) k.sfx('schlurfen', .4 + i * .46, .16 + i * .05, { dist: 6 - i, dauer: .3 });
   });
-  // 6  Nackte Fuesse, ganz tief: Das Gelb schiebt sich an der Kante entlang gegen die Zehen, sie ziehen sich ein, zu spaet · hinten treten Mamas Hausschuhe ins Bild · leises Schmatzen
+  // 6  Nackte Fuesse, ganz tief: Das Gelb schiebt sich an der Kante entlang gegen die Zehen, sie ziehen sich ein, zu spaet · leises Schmatzen
   S([2, 'streicht'], FL, { ...F('b_zehen'), off: .55 }, k => {
     k.weg([0, .8, 'lin']); k.hand(3, .9); const t = tuer(k); gelb(k); mama(k); du(k, DU, { blick: 72, g: zehen(k), arms: 'behind', emo: 'smug', krumm: k.kf([[.45, 0], [.6, 1]]) }); t.davor(); k.sfx('plopp', .4, .45, { halbton: -5 });
   });
   // 7  Mama steht hinter DU, Arme verschraenkt, ohne ein Wort zu viel · DU erstarrt, erst die Augen, dann der Kopf · Neu: Mama · hinter der Tuer ist es sofort still
   S(3, FL, { ...F('b_gesicht'), lead: .1 }, k => {
-    k.weg([.42, .75, 'lin']); k.schaerfe(3.6, 4); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); k.sfx('stopp', 0, 1, { was: 'saege' }); k.sfx('schlurfen', 0, .35, { dauer: .3 });
+    k.weg([.2, .42, 'lin']); k.schaerfe(3.6, 4); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); k.sfx('stopp', 0, 1, { was: 'saege' }); k.sfx('schlurfen', 0, .35, { dauer: .3 });
     mama(k, { pitch: .2, tilt: [[0, 0], [.4, 5]], emo: [[0, 'neutral'], [.5, 'deadpan']] });
-    du(k, DU, { blick: 72, g: zehen(k), kopf: [[.35, -6], [.95, -62]], look: [[0, 0, .3], [.15, -.8, 0], [.9, -.2, -.3]], arms: 'behind', emo: [[0, 'smug'], [.2, 'surprised'], [1.0, 'awkward']], pitch: [[.35, .1], [.9, -.2]] }); t.davor();
+    du(k, DU, { blick: 72, g: zehen(k), kopf: [[.35, -6], [.95, -62]], look: [[0, 0, .3], [.15, -.8, 0], [.9, -.2, -.3]], arms: 'behind', emo: [[0, 'smug'], [.2, 'surprised'], [1.0, 'deadpan']], pitch: [[.35, .1], [.9, -.2]] }); t.davor();
   });
   // 8  DU dreht sich ganz zu Mama um, die Fuesse treten dabei mitten ins Gelb · Haende: eine winkt ab · Gesicht: verschlafen sicher
   S(4, FL, { ...F('b_gesicht'), lead: .1 }, k => {
-    const m = k.w('morgen'); k.weg([.8, 1, 'lin']); k.schaerfe(3.2, 5); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); mama(k, { pitch: .25, emo: 'deadpan', tilt: 5 });
-    du(k, DU, { blick: 40, kopf: -28, g: zehen(k), arms: [[0, 'behind'], [m - .25, { L: [.42, .42, 'open', 0, 'front'], R: [.2, .92, 'relax'] }], [m + .45, 'down']], emo: [[0, 'awkward'], [m - .1, 'smile']], pitch: -.12 }); t.davor(); k.sfx('stoff', m - .2, .3);
+    const m = k.w('morgen'); k.weg([.42, .6, 'lin']); k.schaerfe(3.2, 5); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); mama(k, { pitch: .25, emo: 'deadpan', tilt: 5 });
+    du(k, DU, { blick: 40, kopf: -28, g: zehen(k), arms: [[0, 'behind'], [m - .25, { L: [.46, .12, 'open', 0, 'front'], R: [.2, .92, 'relax'] }], [m + .45, 'down']], emo: [[0, 'deadpan'], [m - .1, 'smile']], pitch: -.12 }); t.davor(); k.sfx('stoff', m - .2, .3);
   });
   // 9  Mama, naeher: sachlich wie eine Uhr · Arme bleiben verschraenkt, nur eine Braue · DU angeschnitten vorn
   S(5, FL, { ...F('b_gesicht'), lead: .08 }, k => {
-    k.weg([1, .8, 'lin']); k.schaerfe(4, 5); k.hand(3, 1); k.cam([[0, 860, 500, 1.12], [k.d, 850, 495, 1.18]]); const t = tuer(k); mond(k); gelb(k);
+    k.weg([.45, .3, 'lin']); k.schaerfe(4, 5); k.hand(3, 1); k.cam([[0, 850, 490, 1.12], [k.d, 830, 480, 1.18]]); const t = tuer(k); mond(k); gelb(k);
     mama(k, { pitch: .28, emo: [[0, 'deadpan'], [k.w('drei') + .3, 'annoyed']], tilt: [[0, 5], [k.w('halb'), -3]] }); du(k, DU, { blick: 40, kopf: -28, g: zehen(k), arms: 'down', emo: [[0, 'smile'], [k.w('halb') + .1, 'deadpan']], pitch: -.12 }); t.davor();
   });
-  // 10  Beide quer im Flur, die Farbe zwischen Tuer und DU: Mama setzt den Punkt · 0,6 s ruehrt sich niemand · beide sehen hinunter, DU hebt den Fuss: gelbe Zehen, ein Faden zieht nach · Schmatzen, ein Tropfen
+  // 10  Beide quer im Flur, die Farbe zwischen Tuer und DU: Mama setzt den Punkt · 0,6 s ruehrt sich niemand · beide sehen hinunter, DU hebt den Fuss: gelbe Zehen · Schmatzen
   S([5, 'schon'], FL, { ...F('b_paar'), off: -.5 }, k => {
-    const e = k.w('morgen') + .34, b = e + .58, f = b + .04; k.weg([0, .55, 'sanft']); k.hand(3, .9); const t = tuer(k); mond(k); gelb(k);
-    mama(k, { blick: 48, kopf: [[0, 58], [b, 58], [b + .3, 34]], emo: 'deadpan', pitch: [[b, .2], [b + .26, .75]], look: [[0, 0, .1], [b - .06, 0, .1], [b, 0, .9]], noblink: true });
-    du(k, DU, { noblink: true, blick: -22, kopf: [[0, -30], [b, -30], [b + .3, 0]], g: { L: 1, R: 1 }, legs: [[0, 'stand'], [f, 'high']], arms: [[0, 'down'], [f, 'balance']], emo: [[0, 'deadpan'], [b + .1, 'curious']], pitch: [[b, -.15], [b + .26, .8]], look: [[0, 0, -.2], [b - .06, 0, -.2], [b, 0, .9]], lean: [[f, 0], [f + .35, 4]] }); t.davor();
-    k.sfx('plopp', f + .1, .7, { halbton: -4 }); k.sfx('tropfen', f + .42, .5);
+    const e = k.w('morgen') + .34, b = e + .58, f = b + .04; k.weg([0, .2, 'lin']); k.hand(3, .9); k.cam([[0, 960, 540, 1], [b, 960, 540, 1.01], [b + .5, 950, 565, 1.05, 'io']]); const t = tuer(k); mond(k); gelb(k);
+    mama(k, { x: .66, arms: { L: [-.4, .45, 'fist', 0, 'front', undefined, .1], R: [-.36, .55, 'fist', 0, 'front', undefined, .14] }, blick: 48, kopf: [[0, 58], [b, 58], [b + .3, 34]], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, .2], [b + .3, 1.5]], look: [[0, 0, .1], [b - .06, 0, .1], [b, 0, 1.4]], noblink: true });
+    du(k, DU, { noblink: true, blick: -22, kopf: [[0, -30], [b, -30], [b + .3, 0]], g: { L: 1, R: 1 }, krumm: k.t > f + .4 ? .5 - .5 * Math.cos((k.t - f - .4) * 22) : 0, legs: [[0, 'stand'], [f, 'high']], arms: [[0, 'down'], [f, 'balance']], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, -.15], [b + .3, 1.6]], look: [[0, 0, -.2], [b - .06, 0, -.2], [b, 0, 1.4]], lean: [[f, 0], [f + .35, 4]] }); t.davor();
+    k.sfx('plopp', f + .1, .7, { halbton: -4 });
   });
 };
