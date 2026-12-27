@@ -22,9 +22,9 @@ def tr(t, x, g, name=None, pan=0., tempo=1.): treffer(fx, t, x, g, pan, tempo); 
 def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); y = np.take(x, int(ab*SR) + np.arange(n), mode='wrap'); q = t0 + np.arange(n)/SR; leg(z, t0, rand(y*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
 T1, T2, T3, T4 = a('SCHRECK1'), a('SCHRECK2'), a('SCHRECK3'), a('SCHRECK4'); DO = a('DORF'); RA = a('RENNT'); RM = RA + 2.55
-# ---- Wald: Tropfen von den Aesten, wenig Wind; Dorf: nur Wind in der Strasse
+# ---- Wald: Tropfen von den Aesten, wenig Wind; Dorf: Wind in der Strasse und leiser Niesel
 WN = rms(filt(k('wald_nacht_tropfen_1'), 180, 7500)); WI = rms(filt(k('wind'), 150, 1500))
-teppich(um, WN, 0, DO, [(0, 1), (DO, 1)], .012, 0, 0, .02, .05); teppich(um, WI, 0, DO, [(0, .7), (20, 1), (60, .8), (DO, 1)], .006, 3); teppich(um, WI, DO, D, [(DO, 1), (T4, 1), (D, .7)], .010, 12)
+teppich(um, WN, 0, DO, [(0, 1), (DO, 1)], .012, 0, 0, .02, .05); teppich(um, WI, 0, DO, [(0, .7), (20, 1), (60, .8), (DO, 1)], .006, 3); teppich(um, WI, DO, D, [(DO, 1), (T4, 1), (D, .7)], .010, 12); teppich(um, WN, DO, D, [(DO, .3), (e("R1"), .4), (e("R1", 1.2), 1), (D, 1)], .005, 20)   # im Dorf nieselt es weiter
 # ---- Der Mast arbeitet: leises Aechzen, immer wenn er sich im Bild neigt
 AE = norm(filt(k('mast_aechzt_1'), 60, 3800)); ta = lambda t, t0, d, g, p, n=None: tr(t, norm(rand(filt(k('mast_aechzt_1')[int(t0*SR):int((t0 + d)*SR)], 60, 3800), .15, min(.6, d*.4))), g, n, p)
 for t, t0, d, g, p in ((a('M0', .15), 0, 1.9, .11, .25), (w('J3', 7, .1), .8, 1.6, .10, .3), (a('MAST', .5), .3, 1.6, .06, .3), (a('J8', 2.2), .5, 1.5, .06, .3), (a('KLETTERT', 1.0), 0, 2.6, .10, .1), (a('STARR', -.15), .4, 1.6, .13, .1), (a('R2', 1.2), .2, 1.5, .11, .3)): leg(fx, t, norm(rand(filt(k('mast_aechzt_1')[int(t0*SR):int((t0 + d)*SR)], 60, 3800), .15, min(.6, d*.4))), g, p)
@@ -36,6 +36,7 @@ sf_ = lambda t0, d, lo=250, hi=4500: norm(filt(st('stoff', t0, t0 + d, .05, min(
 for t, t0, d, g, p in ((.05, .8, .5, .045, 0), (a('J1', .12), .9, .45, .05, -.1), (a('J4', -.05), .3, .5, .045, 0), (T1 + .02, .8, .5, .10, 0), (a('J8', -.10), .9, .4, .05, .1), (a('J9', -.02), .5, .5, .05, 0), (a('J10', .55), .9, .3, .05, .1), (a('GERAET', .40), .85, .45, .06, 0), (T3, .7, .5, .06, 0), (a('SIEHT', .28), .8, .45, .10, 0), (a('STARR', .66), .7, .5, .09, 0)): leg(fx, t, sf_(t0, d), g, p)
 tr(a('GERAET', .84), ab('riegel_2', .22, 300, 6000, .12), .09, 'Geraet liegt umgedreht in der Hand')
 tr(a('TROPFEN', .62), ab('wassertropfen_1', .35, 200, 7000, .2), .17, 'Tropfen auf die Wange', -.15)
+for t, n in ((w('J1', 4, .28), 'Funkgeraet aus der Tasche'), (w('J7', 5, .62), 'Funkgeraet in die Tasche')): leg(fx, t - .18, sf_(.8, .45), .06, .1); tr(t, ab('riegel_2', .16, 400, 5000, .09), .05, n, .1)
 # ---- Schritte: jeder genau auf dem Bild; die Riesenschritte beben
 S_ = Schritte(KL); L = [q for q in json.load(open(B + '/schritte.json')) if 'jette' in q[1]]; EV += S_.setze(fx, L, boden='kies', laut=.075)
 RS = norm(filt(k('riesenschritt_wald_1'), 28, 6000)); RS = RS[max(0, int((anschlag(RS) - .02)*SR)):]; RS = norm(rand(RS[:int(2.2*SR)], .002, 1.0))
