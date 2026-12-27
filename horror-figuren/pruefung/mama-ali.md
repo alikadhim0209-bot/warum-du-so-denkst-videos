@@ -98,3 +98,5 @@ Nur mit Ursache, bleibt danach dieselbe Stelle und Form. Wesen: Einschüsse am b
 7. Teile neu schneiden: lückenlos 2:30 bis 2:58, nur der letzte kürzer. Bei längerem Film vier oder fünf Teile.
 8. Am Ende Tabelle aller 45 Punkte mit „erfüllt“ oder „noch nicht gut“ und Zeitstelle. „Erfüllt“ nur nach Kontrolle im fertigen Video.
 9. Nichts hochladen, nichts einplanen, Entwürfe in Metricool nicht anfassen.
+
+**27.12., 17:00 Uhr, Handvorschau 5517d31:** Schranktür-Griff beim Öffnen und Hände am Bein noch einmal (greifen nicht richtig), Kleidung des Jungen unterscheidbar, Schrank heller. Gebaut laut Chat: Gurte bei Polizei und Junge, Schulter an der Tür, Trümmer bleiben liegen. Neue Vorschau kommt.
