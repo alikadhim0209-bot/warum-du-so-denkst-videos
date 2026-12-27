@@ -168,3 +168,5 @@ Diese Fassungen lösen die älteren Ton-Fassungen ab. Tausch in Metricool nur na
 Alle anderen geplanten Filme sind auf Anfang, Mitte und Schluss geprüft und bleiben. Der Mama-Film (04. und 05.01.) wird neu gebaut.
 
 **Um 02:29 Uhr selbst in Metricool getauscht (gleicher Beitrag, gleicher Termin, Texte unverändert):** Klassentreffen Teil 1 (487570106), Teil 3 (487570944), ganz YouTube (487571022) und TikTok (487571052); Aufzug (487571095); Grab zwölf (487571167); Besichtigung (487571214, Vorschaubild 53,25 s). „Er hat meine Schuhe“ (487571478) war Entwurf, ist geprüft und wieder geplant. Entwurf bleiben nur die fünf Mama-Beiträge.
+
+**7.1. (Alis Auftrag amy4urv3a60rw, 26.12. 21:09 Uhr, nennt alle drei):** Raunacht steht um 22 Uhr (487576610). Standort (10 Uhr, neue Fassung ohne leere erste Sekunde: `9298668026efcd319d861fd7d3ddb64e6c36e596/horror-figuren/ton-neu/standort.mp4`, Vorschaubild 41833 ms) und Menge (16 Uhr, 54aa2962, Vorschaubild 1500 ms) sind noch NICHT eingetragen, die Sicherheitsprüfung hat sie gestoppt. Nicht umgehen. Raunacht verspricht im Film einen Teil 2, der noch gebaut werden muss.

@@ -6,6 +6,22 @@
 
 Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abgabe jeden Punkt prüfen.
 
+## Wie ein Film am Stück (Nutzer über die Zentrale, 27.12., gilt für neue Filme und solche in Arbeit ab dem jetzigen Schritt)
+„Guck mal bitte, wie das Ganze animiert ist. Dass das wie eine Art Film ist, durchgehend. Da sollen sich bitte auch die anderen Chats ein Beispiel nehmen und das auch teilweise umsetzen und das Beste daraus machen, was sie machen können.“ (Vorbild: Instagram-Reel DhL-WqZJA33. Nur die Machart, nie Figuren, Geschichte, Gags, Texte oder Bilder übernehmen.)
+1. **Eine Figur, ein Ziel, ein Weg.** Jede Szene ist die nächste Station. Bei uns: gleicher Ort, gleiche Nacht, ohne Sprünge. Man geht den Weg mit.
+2. Zwischen zwei Szenen passt „deshalb“ oder „aber“, nie nur „und dann“.
+3. **Anschluss im Bild:** Eine Bewegung beginnt in der einen Einstellung und geht in der nächsten weiter. Rechts hinaus, links herein. Mitfahrten, ab und zu ein Reißschwenk.
+4. **Zwei bis drei Dinge kommen wieder:** früh nebenbei zu sehen, später entscheidend.
+5. **Vorne und hinten passiert etwas.** Hinten bewegt sich etwas, das die Figur nicht sieht.
+6. **Zeigen statt erklären.** Der Erzähler sagt nicht, was man ohnehin sieht.
+7. Figuren sind Gegensätze, erkennbar an Haltung, Augen und Gang.
+8. Kamera wechselt mit Sinn: weit für den Ort, nah für das Gefühl, von oben für die Menge, mitfahrend beim Gehen. Meist 1,5 bis 5 s je Einstellung.
+9. Immer größere Hindernisse, in der Mitte kippt die Lage, im Finale kommen die Dinge von vorher zusammen.
+10. Kurzer Schluss mit letzter Überraschung, kein Nachwort.
+11. **Ton hält alles zusammen:** Raumklang und Musik laufen über die Schnitte weiter, jedes Ding hat sein Geräusch. Die Stille vor dem Schreck bleibt.
+
+**Vor dem Bauen beantworten:** Geschichte in einem Satz (wer will was, was steht im Weg)? Überall „deshalb“ oder „aber“? Stimmen Ort, Uhrzeit, Kleidung, Hand und Richtung von Schnitt zu Schnitt? Welche zwei Dinge kommen wieder? Was bewegt sich hinten? Fertige Filme deswegen nicht neu bauen, nicht mehr Reparaturrunden als bisher.
+
 ## Leute länger halten (Nutzer über die Zentrale, 27.12., gilt für jeden Film)
 „Guck dir auch andere Videos von allen Kanälen an, long und short. Und guck warum und verbessere es für alle Videos.“
 1. **Bild 1:** Figur mit Gesicht mitten in der Handlung, nie Landschaft, leerer Raum, Karte oder Logo. Widerspruch oder Frage bis Sekunde 3, das Unheimliche bis Sekunde 5, erster Haken bis Sekunde 8. Gesichter hell genug.
