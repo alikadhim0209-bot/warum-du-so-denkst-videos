@@ -1,6 +1,6 @@
 # „Rote oder grüne Tür?“ – Texte und Drehbuch (`rote-oder-gruene-tuer`)
 
-Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 2, stumme Bewegungsvorschau. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
+Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 2, stumme Bewegungsvorschau. Rund 84 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
 ## Fühlt sich neu an (Regel 14)
 - **Was ist neu?** Etwas im Keller frisst Licht. Erster Satz: „Juri, hier gehen die Lampen aus.“
@@ -59,41 +59,41 @@ Ava, Markus, Christian Plasa und Timo bleiben frei, sie gehören zu Folge 1.
 
 **Das Wesen (neue Idee):** Zu lange Arme, Haut grau und dünn wie Pergament. Es hat keine Augen, dort ist die Haut zugewachsen. Der Kiefer hängt weit herunter, die Zähne sind **gebogene Scherben von Glühbirnen**. Hat es eine Birne geschluckt, leuchtet sie orange durch den Hals und beleuchtet sein Gesicht von unten. Kein Blut. Es trägt den **verblichenen Rest einer Latzhose im selben Schnitt wie Kolbs**: der Hausmeister vor ihm. Niemand spricht es aus, wer genau hinsieht, merkt es (passt zu „Jetzt sind Sie dran“).
 
-**Sprechtext:** 622 Zeichen (Ronja 404, Herr Kolb 187, Juri 31). Grenze 1.250. Der Anfang ist kürzer als in der ersten Fassung, damit niemand hetzt: gerechnet mit ruhigen 14 Zeichen je Sekunde bleibt nach jedem Satz mindestens 0,5 s Luft. Wird ein Satz länger gesprochen, rückt das Bild nach, nie der Satz.
+**Sprechtext:** 474 Zeichen (Ronja 329, Herr Kolb 114, Juri 31). Grenze 1.250. Der Anfang ist kürzer als in der ersten Fassung, damit niemand hetzt: gerechnet mit ruhigen 14 Zeichen je Sekunde bleibt nach jedem Satz rund 0,5 s Luft oder mehr. Wird ein Satz länger gesprochen, rückt das Bild nach, nie der Satz.
 
 ## Drehbuch
-Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Welche Birne wann fehlt (von der Kellertür aus gezählt): 5 und 4 am Anfang, 2 bei 0:47, 1 und 3 beim Rennen, 6 ist die letzte vor den Türen. Was aus ist, bleibt aus, die Fassung bleibt leer. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Räder · Hof“)**.
+Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Welche Birne wann fehlt (von der Kellertür aus gezählt): 5 und 4 am Anfang, 2 bei 0:39, 1 und 3 beim Rennen, 6 ist die letzte vor den Türen. Was aus ist, bleibt aus, die Fassung bleibt leer. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Räder · Hof“)**.
 
 | Zeit | Bild | Handlung | Text | Ton |
 |---|---|---|---|---|
 | 0:00 | Ronja halbnah am Verschlag, hinter ihr der Gang bis zu beiden Türen | Sie hebt einen Karton an. Ein Brett in den Latten fehlt, dort lehnt das Handy hell auf dem Querbalken, Akku rot bei 3 %. **Das Neue zuerst:** Hinter ihr flackert eine Lampe und ist weg (0,55 s), dann die nächste, näher (1,55 s). Der Gang wird dunkler, die Fassungen sind leer. Ronja dreht kurz den Kopf hin | **Ronja:** Juri, hier gehen die Lampen aus. (danach 0,5 s Luft bis zum Schreck) | Karton schabt; zweimal deutlich das Quietschen einer Birne in der Fassung, in den Pausen des Satzes, nie über einem Wort |
 | 0:03 | gleiches Bild, dann weit | **Schreck 1.** Ein langer blasser Arm schießt aus der Lücke auf sie zu und packt dann das Handy. Ronja zuckt zurück, der Karton fällt | – | Schlag aus drei Schichten: Latte, Griff, ihr Schreckatem |
 | 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
-| 0:09 | von der Kellertür aus, sie kommt auf die Kamera zu | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
+| 0:08 | von der Kellertür aus, sie kommt auf die Kamera zu | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
 | 0:10 | erst ganz nah auf Hand und Klinke, dann halbnah auf die Tür | Hand von oben um die Klinke, sie drückt die Tür mit dem ganzen Körper zur Treppe hin auf (0,45 s). Dahinter steht schon Herr Kolb. **Kleiner Schreck** | – | Klinke, Türblatt, Atem weg |
-| 0:13 | beide, weit | Er kommt herein, die Birne beleuchtet sein milchiges Auge | **Kolb:** Um zehn schließ ich ab, Frau Adam. · **Ronja:** Da ist jemand drin! Der hat mein Handy! | pfeifender Atem |
-| 0:18 | nah auf Schloss, dann Gürtel | Er schließt **von innen** ab und hängt den Schlüssel an den Gürtel. Er wirkt nicht überrascht | **Kolb:** Dann lassen wir ihn mal nicht raus. | Schloss, Schlüsselbund |
-| 0:22 | nah auf Kolbs Gesicht, 2,4 s, dann beide weit | Sein linkes Auge ist milchig, ohne Pupille. Ronja macht einen kleinen Schritt weg | **Kolb:** Weiß wer, dass Sie hier unten sind? · **Ronja:** Mein Freund. Wieso? | Stille wird enger |
-| 0:27 | weit | Eine Birne flackert. Kolb bleibt **genau im Lichtkreis** stehen und dreht sie fest. Er fühlt sich hier sicher, darum hat er sich mit eingeschlossen. **Links steht eine Verschlagtür offen**, dahinter ist es schwarz. Ronja sieht hin, er nicht | **Kolb:** Im Licht tut es nichts. Zwanzig Jahre dreh ich die schon rein. | Quietschen der Fassung |
-| 0:32 | nah auf den Verschlag links | Die Lattentür geht von selbst langsam weiter auf, innen ist es schwarz | – | Holz knarrt |
-| 0:34 | halbnah, Birne oben im Bild | **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger. Man sieht nur Hand und Unterarm, der gebückte Rest ist ein schwarzer Umriss. Die Finger drehen. Es wird dunkel | – | völlige Stille, dann Schlag |
-| 0:36 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
-| 0:40 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
-| 0:45 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer: **erst jetzt sieht man das Gesicht.** Gebückt tastet es mit der freien Hand nach ihr | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
-| 0:51 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die letzten beiden Birnen im Gang aus, eine nach der anderen | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
-| 0:57 | weit, zwei Sekunden | Gangende. Zwei Türen, links Rot, rechts Grün, darüber die letzte Birne | – | nur Herzrasen und Atem |
-| 1:00 | halbnah links | Ohr an der roten Tür. Drinnen pfeift ein Atem wie der von Kolb. Als sie fragt, hört er auf. Darunter ein zweiter, viel tieferer | **Ronja:** Herr Kolb? Sind Sie das? | Pfeifatem, stockt, tiefes Brummen (Heizkessel oder nicht?) |
-| 1:07 | halbnah rechts | Es klingelt hinter Grün. Licht flackert unter der Tür. Ein Papier am Boden bewegt sich im Luftzug | **Ronja:** Mein Handy! Das ist Juri! Und da kommt Luft durch. Da geht es raus. | Klingeln durch Holz, Luftzug |
-| 1:13 | nah auf den Türspalt | Ein Schatten zieht langsam durch das Licht, hin und zurück | **Ronja:** Aber wer steht da? | leises Drehen, wie ein Rad |
-| 1:17 | weit, beide Türen, Schilder und Klinken ganz im Bild | Ronja atmet schwer, Hände vor der Brust, schaut nach Rot. Karte **A „Rote Tür“** erscheint | **Ronja:** Hinter Rot ist der Schlüssel. Und der Mann, der mich opfern wollte. | Herzrasen |
-| 1:20 | halbnah auf die rote Klinke | **Neu:** Die Klinke senkt sich langsam von innen, bleibt unten und schnappt hoch. Ronja weicht zurück | (läuft weiter) | Klinke, ganz leise |
-| 1:23 | weit | Sie schaut nach Grün, zuckt zusammen. Karte **B „Grüne Tür“** erscheint | **Ronja:** Hinter Grün ist mein Handy. Und irgendwas bewegt sich da. | Klingeln |
-| 1:26 | nah auf den grünen Türspalt | **Neu:** Der Schatten zieht heran und bleibt genau vor der Tür stehen | (letzte Worte) | Klingeln bricht kurz ab |
-| 1:28 | weit | **Neu:** Die letzte Birne flackert stark, Ronja schaut hoch. „Schreib A oder B in die Kommentare!“, Balken läuft ab. Schrift liegt nie auf Händen, Schildern oder Klinken | **Ronja:** Es ist gleich dunkel! Welche Tür? (danach Hand vor den Mund) | Herzrasen schneller |
-| 1:33 | gleich, Karten weg | Klingeln und Atem hören gleichzeitig auf. Alles wird still. Von oben senken sich lange Finger um die letzte Birne | – | alles klingt weich aus, eine Sekunde Stille, dann ein Quietschen |
-| 1:35 | halbnah, eine Einstellung | Dunkel bis auf Rot und Grün. Neben ihr glimmt langsam ein Hals auf: Das Wesen hängt kopfüber von der Decke, von dort kam die Hand. Sie dreht den Blick und schreit. **Schreck 4, der stärkste:** Es schnappt mit aufgerissenem Kiefer nach vorn, auf die Kamera zu. Letztes Bild: das Maul voller Glas, von innen beleuchtet | – | stärkster Schlag, klingt ganz aus |
+| 0:12 | beide, weit | Die Tür fällt hinter ihm zu, sein Auge glänzt milchig. Dann nah auf Ronja, sie zeigt in den Gang | **Ronja:** Herr Kolb! Da ist jemand drin! | pfeifender Atem |
+| 0:15 | nah auf Schloss, dann Gürtel | Er schließt **von innen** ab und hängt den Schlüssel an den Gürtel. Er wirkt nicht überrascht | **Kolb:** Dann lassen wir ihn mal nicht raus. | Schloss, Schlüsselbund |
+| 0:18 | nah auf Kolbs Gesicht, 3 s, dann nah auf Ronja, 1 s | Sein linkes Auge ist milchig, ohne Pupille. Ronja antwortet nicht, sie weicht zurück und sieht zur offenen Verschlagtür | **Kolb:** Weiß wer, dass Sie hier unten sind? | Stille wird enger |
+| 0:22 | weit | Eine Birne flackert. Kolb bleibt **genau im Lichtkreis** stehen und dreht sie fest. Er fühlt sich hier sicher, darum hat er sich mit eingeschlossen. **Links steht eine Verschlagtür offen**, dahinter ist es schwarz. Ronja sieht hin, er nicht | **Kolb:** Im Licht tut es nichts. | Quietschen der Fassung |
+| 0:25 | nah auf den Verschlag links | Die Lattentür geht von selbst langsam weiter auf, innen ist es schwarz | – | Holz knarrt |
+| 0:27 | halbnah, Birne oben im Bild | **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger. Man sieht nur Hand und Unterarm, der gebückte Rest ist ein schwarzer Umriss. Die Finger drehen. Es wird dunkel | – | völlige Stille, dann Schlag |
+| 0:29 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
+| 0:32 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
+| 0:38 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer: **erst jetzt sieht man das Gesicht.** Gebückt tastet es mit der freien Hand nach ihr | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
+| 0:43 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die letzten beiden Birnen im Gang aus, eine nach der anderen | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
+| 0:45 | weit, dann nah: Blick zurück | Gangende. Zwei Türen, links Rot, rechts Grün, darüber die letzte Birne | – | nur Herzrasen und Atem |
+| 0:51 | halbnah links | Ohr an der roten Tür. Drinnen pfeift ein Atem wie der von Kolb. Als sie fragt, hört er auf. Darunter ein zweiter, viel tieferer | **Ronja:** Herr Kolb? Sind Sie das? | Pfeifatem, stockt, tiefes Brummen (Heizkessel oder nicht?) |
+| 0:57 | halbnah rechts | Es klingelt hinter Grün. Licht flackert unter der Tür. Ein Papier am Boden bewegt sich im Luftzug | (1,5 s nur Klingeln) **Ronja:** Da kommt Luft durch! Da geht es raus. | Klingeln durch Holz, Luftzug |
+| 1:02 | nah auf den Türspalt | Ein Schatten zieht langsam durch das Licht, hin und zurück | – | leises Drehen, wie ein Rad |
+| 1:04 | weit, beide Türen, Schilder und Klinken ganz im Bild | Ronja atmet schwer, Hände vor der Brust, schaut nach Rot. Karte **A „Rote Tür“** erscheint | **Ronja:** Hinter Rot ist der Schlüssel. Und der Mann, der mich opfern wollte. | Herzrasen |
+| 1:07 | halbnah auf die rote Klinke | **Neu:** Die Klinke senkt sich langsam von innen, bleibt unten und schnappt hoch. Ronja weicht zurück | (läuft weiter) | Klinke, ganz leise |
+| 1:10 | weit | Sie schaut nach Grün, zuckt zusammen. Karte **B „Grüne Tür“** erscheint | **Ronja:** Hinter Grün ist mein Handy. Und irgendwas bewegt sich da. | Klingeln |
+| 1:12 | nah auf den grünen Türspalt | **Neu:** Der Schatten zieht heran und bleibt genau vor der Tür stehen | (letzte Worte) | Klingeln bricht kurz ab |
+| 1:14 | weit | **Neu:** Die letzte Birne flackert stark, Ronja schaut hoch. „Schreib A oder B in die Kommentare!“, Balken läuft ab. Schrift liegt nie auf Händen, Schildern oder Klinken | **Ronja:** Es ist gleich dunkel! Welche Tür? (danach Hand vor den Mund) | Herzrasen schneller |
+| 1:19 | gleich, Karten weg | Klingeln und Atem hören gleichzeitig auf. Alles wird still. Von oben senken sich lange Finger um die letzte Birne | – | alles klingt weich aus, eine Sekunde Stille, dann ein Quietschen |
+| 1:22 | halbnah, eine Einstellung | Dunkel bis auf Rot und Grün. Neben ihr glimmt langsam ein Hals auf: Das Wesen hängt kopfüber von der Decke, von dort kam die Hand. Sie dreht den Blick und schreit. **Schreck 4, der stärkste:** Es schnappt mit aufgerissenem Kiefer nach vorn, auf die Kamera zu. Letztes Bild: das Maul voller Glas, von innen beleuchtet | – | stärkster Schlag, klingt ganz aus |
 
-Kein schwarzer Schluss. Rund 98 Sekunden, dann beginnt das Video von vorn.
+Kein schwarzer Schluss. Rund 84 Sekunden, dann beginnt das Video von vorn.
 
 ## Hinweise (alle vor der Wahl zu sehen oder zu hören)
 | | Dafür | Dagegen |
@@ -128,7 +128,11 @@ Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (ganzer Film, 540 × 960, 30 Bil
 
 **Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
 
+**Bis zum Ende schauen (Ali, 27.12.):** Von 98 auf 84 s gestrafft. Das Gespräch mit Kolb dauert knapp 15 s, und jede Einstellung nimmt Ronja etwas: Tür zu, Schlüssel weg, das Auge, der Blick zur offenen Lattentür, die flackernde Lampe, die Tür geht weiter auf. An den Türen sagt sie nur, was sie bei der Wahl nicht wiederholt. Aufruf erst bei der Wahl, Schluss 1 s nach dem letzten Schreck.
+
+**Für den Schnitt:** `film/tueren_plan.py` nennt oben, welche Abschnitte bleiben. Die Szenen selbst sind unverändert. Werden Sätze später länger gesprochen, dort die Abschnitte verlängern.
+
 Am Film noch zu beachten:
-- Das Wesen steht nie steif: gebückt, tastend, immer in Bewegung. Gesicht erst beim Glühen (0:45).
-- 1:20 ist nur die Klinke wichtig, Ronja steht dort noch am Bildrand.
-- Bei der Nahaufnahme (0:22) Kinnschatten weich halten.
+- Das Wesen steht nie steif: gebückt, tastend, immer in Bewegung. Gesicht erst beim Glühen (0:40).
+- 1:07 ist nur die Klinke wichtig, Ronja steht dort noch am Bildrand.
+- Bei der Nahaufnahme (0:18) Kinnschatten weich halten.
