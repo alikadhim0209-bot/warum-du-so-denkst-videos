@@ -167,7 +167,7 @@ gelernt|kante+.3|kabine|weit|Vom Armaturenbrett: Papa rückt langsam ab, Emil st
 geglaubt|E43:6|strasse|weit|Rückblende: die leere Straße, der rennende Junge, daneben sein halber Schatten|
 haelfte|E44|platz|weit|Von außen durch die Frontscheibe: Papa und der Junge nebeneinander|
 mund1|E44:6|kabine|halb|Er öffnet den Mund|
-stimme2|K2c|kabine|halb|Heraus kommt Papas Stimme|
+stimme3|K2c|kabine|halb|Heraus kommt Papas Stimme|
 haelt1|haelt|kabine|halb|Er hält sich den Mund zu, Tränen laufen|Hand auf dem Mund
 schalt2|E45|kabine|weit|Papas Hand am Schalter der Innenleuchte, sie zittert|Finger am Schalter
 drei2|E45:6|kabine|halb|Papas Gesicht und seine Hand am Schalter|Finger am Schalter
