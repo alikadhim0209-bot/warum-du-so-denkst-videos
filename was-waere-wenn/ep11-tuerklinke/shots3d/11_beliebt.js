@@ -3,6 +3,7 @@
 // Jede Schultuer geht nur einmal: eigene Farbe, Klinke steckt sichtbar, danach der Ring. Omas Haustuer gehoert zur Kulisse und bleibt ihre eigene.
 module.exports = (S, T) => {
   const H = require('./_h')(T), B = require('./_teil_b')(T, H), { A } = H, { rnd } = T, s = 'e11_schule_s', F = n => ({ fahrt: s + '_' + n }), O = 'e11_klein_oma', OL = 'e11_klein_omal';
+  T.EMO.b11_streng = { eyes: 'squint', brow: [-4, -18], mouth: 'teeth', red: .5 }; T.EMO.b11_verlegen = { eyes: 'half', brow: [10, 16], mouth: 'crooked' }; // wie strain/awkward, ohne Tropfen
   const DU = [1.04, 6.8], du = (k, w, o) => H.du(k, 11, w, { ...o, sp: { rucksack: 1, ...(o.sp || {}) } });
   // Oeffnet nach innen, Klinke auf DUs Seite: so verdeckt das offene Blatt nie das Loch
   const tuer = (k, farbe, nr, o = {}) => B.innen(k, () => k.tuer({ welt: [1.85, 6.4, 0], blick: 180, freistehend: false, farbe, seed: nr, anschlag: 'rechts', oeffnet: 'innen', ...o }));
@@ -56,13 +57,13 @@ module.exports = (S, T) => {
   S(2, s, F('b_hof'), k => {
     k.weg([[0, .06, 'lin'], [1.5, .8, 'io'], [k.d, .96, 'lin']]); k.schaerfe(4.2, 4); k.hand(4, 1.1); k.sfx('raum', 0, .8, { was: 'r_garten' }); schlange(k, 14, 21);
     kind(k, 22, { welt: [.16, -9.1], blick: [[0, 84], [1.2, 84], [1.9, 212]], kopf: [[1.1, 0], [1.5, 30], [1.9, 14]], arms: 'behind', emo: [[0, 'neutral'], [1.8, 'curious']], pitch: [[1.6, 0], [2.1, -.35]], lean: 0 });
-    brandt(k, [-.12, -9.95], { blick: 112, kopf: [[0, 72], [1.3, 72], [1.7, 4], [2.1, 4], [2.45, 76]], look: [[0, .3, -.6], [1.4, .3, -.6], [1.6, -.2, 0], [2.15, 0, 0], [2.3, .6, -.6]], pitch: [[0, -.3], [1.4, -.3], [1.7, 0], [2.2, 0], [2.6, -.4]], arms: 'behind', emo: [[0, 'neutral'], [1.7, 'awkward'], [2.3, 'neutral']], legs: [[0, 'stand'], [.8, 'zehen'], [1.2, 'stand']] });
+    brandt(k, [-.12, -9.95], { blick: 112, kopf: [[0, 72], [1.3, 72], [1.7, 4], [2.1, 4], [2.45, 76]], look: [[0, .3, -.6], [1.4, .3, -.6], [1.6, -.2, 0], [2.15, 0, 0], [2.3, .6, -.6]], pitch: [[0, -.3], [1.4, -.3], [1.7, 0], [2.2, 0], [2.6, -.4]], arms: 'behind', emo: [[0, 'neutral'], [1.7, 'b11_verlegen'], [2.3, 'neutral']], legs: [[0, 'stand'], [.8, 'zehen'], [1.2, 'stand']] });
   });
   // 6  Koerper: Brandt steht ploetzlich ganz vorn, sieht sich um, beugt sich zu DU hinunter · Hand halb vor dem Mund · Blick: ueber die Schulter, dann DU · dahinter lehnen sich zwei Kinder seitlich heraus · leise
   S(3, s, F('b_vorn'), k => {
     const w = k.w('Wie'); k.weg([.1, .5, 'lin']); k.schaerfe(3.6, 4); k.hand(3, 1); tuer(k, KLASSE, 12); k.sfx('raum', 0, 1, { was: 'r_menge' });
     for (let i = 9; i >= 2; i--) kind(k, i, i < 5 ? { lean: [[1, 0], [1.6, i % 2 ? 12 : -12]], emo: 'curious', kopf: 10 } : {});
-    brandt(k, [.42, 5.62], { blick: [[0, 70], [w, 62]], kopf: [[0, 50], [.7, 50], [1.2, 0], [w, 6]], lean: [[0, 0], [w - .5, 0], [w + .2, -9]], arms: [[0, 'down'], [w - .45, { L: [.2, .9, 'relax'], R: [.12, .02, 'flach', 0, 'front', undefined, .3] }]], emo: [[0, 'awkward'], [w, 'curious']], pitch: [[0, 0], [w, .3]] });
+    brandt(k, [.42, 5.62], { blick: [[0, 70], [w, 62]], kopf: [[0, 50], [.7, 50], [1.2, 0], [w, 6]], lean: [[0, 0], [w - .5, 0], [w + .2, -9]], arms: [[0, 'down'], [w - .45, { L: [.2, .9, 'relax'], R: [.12, .02, 'flach', 0, 'front', undefined, .3] }]], emo: [[0, 'b11_verlegen'], [w, 'curious']], pitch: [[0, 0], [w, .3]] });
     du(k, DU, { blick: 222, kopf: [[0, -14], [1, 0]], arms: ZEIGT, hold: { L: 'klinke' }, emo: [[0, 'surprised'], [1.0, 'curious']], pitch: -.35 }); k.sfx('schritte_flur', .1, .4); k.sfx('stoff', w, .4);
   });
   // 7  DU nah, Augen auf das Handtuch, dann hoch, eine Braue · Haende: Klinke sinkt · Brandt links angeschnitten von hinten, unscharf · 0,6 s trocken halten
@@ -80,7 +81,7 @@ module.exports = (S, T) => {
   // 9  Koerper: Ole zeigt, wie weit das ist: beide Arme so breit es geht, dann noch ein bisschen auf die Zehen, es reicht nicht · Blick: linke Hand, rechte Hand, DU · laesst die Arme fallen
   S([4, 'Vierhundert'], s, F('b_ole'), k => {
     k.weg([0, .45, 'sanft']); k.schaerfe(2.6, 5); k.hand(3, .9);
-    A(k, 'ole', [.42, 6.95], { blick: -42, kopf: [[.2, 0], [.6, -34], [1.0, 34], [1.5, 24]], legs: [[0, 'stand'], [.7, 'zehen'], [1.6, 'stand']], arms: [[0, { L: [.3, .4, 'open', 0, 'front'], R: [.3, .4, 'open', 0, 'front'] }], [.1, { L: [.98, -.08, 'open', 0, 'front'], R: [.98, -.12, 'open', 0, 'front'] }], [1.55, 'down']], emo: [[0, 'curious'], [.7, 'strain'], [1.5, 'smile']], look: [[.2, 0, 0], [.5, -.8, 0], [.9, .8, 0], [1.4, .5, -.3]] }); k.sfx('stoff', .1, .4);
+    A(k, 'ole', [.42, 6.95], { blick: -42, kopf: [[.2, 0], [.6, -34], [1.0, 34], [1.5, 24]], legs: [[0, 'stand'], [.7, 'zehen'], [1.6, 'stand']], arms: [[0, { L: [.3, .4, 'open', 0, 'front'], R: [.3, .4, 'open', 0, 'front'] }], [.1, { L: [.98, -.08, 'open', 0, 'front'], R: [.98, -.12, 'open', 0, 'front'] }], [1.55, 'down']], emo: [[0, 'curious'], [.7, 'b11_streng'], [1.5, 'smile']], look: [[.2, 0, 0], [.5, -.8, 0], [.9, .8, 0], [1.4, .5, -.3]] }); k.sfx('stoff', .1, .4);
   });
   // 10  Koerper: DU steckt an, die Tuer schwingt nach innen auf, Knie beugen, Anlauf; Ruck; beide werden einen Schritt gezogen · Haende: rechte steckt die Klinke ein, drueckt sie; Oles Hand packt den Aermel · Blick: Klinke, Oma-Haus, erschrocken zurueck · Klicken, Tuer, Stoff
   const oma = { klinke: 1, auf: .74, hinter: { fahrt: O + '_b_tor', zoom: 1.7 }, schein: '#c9b8ff', scheinKraft: .5 };
@@ -90,7 +91,7 @@ module.exports = (S, T) => {
     const t = tuer(k, KLASSE, 12, { hinter: O + '_b_tor', schein: oma.schein, scheinKraft: .5, klinke: [[0, .02], [a - .3, .2], [a, 1, 'in']], lauf: T.oeffnen(a + .3, .9, { bis: .74 }) }), g = t.griff(k).welt;
     const DX = [[0, 1.14, 6.98], [.3, 1.14, 6.98], [a - .1, 1.32, 6.97], [r, 1.32, 6.97], [h - .36, 1.28, 6.99], [h, 1.5, 6.76, 'in'], [h + .1, 1.53, 6.73, 'out'], [h + .42, 1.38, 6.9, 'io']], kx = n => k.wkf(DX.map(q => [q[0], q[n], q[3] || 'io'])), x = kx(1), y = kx(2); let arm;
     const D = t.figur('du', { welt: DX, blick: [[0, -48], [r, -52], [h + .3, -52], [h + .9, -78]], ruhig: true, sp: { ...STREIF }, front: (c, i) => { arm = i.aL; }, kopf: [[0, -14], [a + .4, 0], [h + .2, 0], [h + .7, -52]], legs: [[0, 'stand'], [.3, 'walk'], [a - .1, 'stand'], [h - .36, 'walk'], [h + .06, 'wide'], [h + .5, 'stand']], crouch: [[r - .1, 0], [r + .16, .2], [r + .34, .08], [h - .38, .26], [h - .08, .02]], lean: [[r, 0], [r + .2, -6], [h - .38, -8], [h - .04, 13], [h + .12, 15], [h + .42, -4], [h + .8, 0]], arms: [[0, { L: [.3, .4, 'grip', 0, 'front'], R: RELAX }], [r + .05, { L: [.5, .62, 'relax'], R: [.3, .3, 'fist', 0, 'front'] }], [h + .5, { L: [.6, .55, 'relax'], R: RELAX }]], greif: { L: { welt: k.t < r ? g : [x - .37, y + .02, .4], k: [[0, 1], [a + .56, 1], [a + .82, 0], [h - .34, 0], [h - .06, 1]] } }, emo: [[0, 'determined'], [a + .5, 'joy'], [h + .05, 'surprised'], [h + .6, 'curious']] });
-    oleHaelt(k, [[0, .16, 6.98], [h - .46, .16, 6.98], [h - .08, .54, 6.86], [h + .1, .64, 6.82], [h + .42, .47, 6.92]], gruen(D, arm) || [0, 0], { kf: [[h - .32, 0], [h - .06, 1]], blick: 0, kopf: [[0, -30], [h, -10], [h + .5, -34]], legs: [[0, 'stand'], [h - .46, 'walk'], [h - .08, 'wide']], lean: [[h - .1, 0], [h + .1, -11], [h + .6, -5]], arms: [[0, GURT], [h - .42, { L: [.5, .1, 'grip', 0, 'front'], R: [.2, .7, 'relax'] }]], emo: [[0, 'curious'], [h - .4, 'worried'], [h + .1, 'strain'], [h + .7, 'worried']] }); t.davor();
+    oleHaelt(k, [[0, .1, 6.98], [h - .4, .1, 6.98], [h - .06, .44, 6.89], [h + .1, .56, 6.84], [h + .42, .38, 6.94]], gruen(D, arm) || [0, 0], { kf: [[h - .32, 0], [h - .06, 1]], blick: 0, kopf: [[0, -30], [h, -10], [h + .5, -34]], legs: [[0, 'stand'], [h - .4, 'walk'], [h - .06, 'wide']], lean: [[h - .1, 0], [h + .1, -11], [h + .6, -5]], arms: [[0, GURT], [h - .42, { L: [.5, .1, 'grip', 0, 'front'], R: [.2, .7, 'relax'] }]], emo: [[0, 'curious'], [h - .4, 'worried'], [h + .1, 'b11_streng'], [h + .7, 'worried']] }); t.davor();
     k.sfx('klinke_einstecken', a - .03, .9); k.sfx('schritte_flur', .5, .4); B.schritte(k, 'schritte_flur', h - .3, h + .1, .2, .5); k.sfx('stoff', h, 1);
   });
   // 11  Nur Hand und Aermel: Oles kleine Hand haelt genau den gruenen Streifen zwischen rot und gelb · DUs Hand laesst locker · Stoff zieht Falten, dann still
