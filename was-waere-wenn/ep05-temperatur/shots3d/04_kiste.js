@@ -63,7 +63,7 @@ module.exports = (S, T) => {
     const N = 6, d = .22, D = [-.15, -.1], hin = i => [-.75 + rnd(i) * 1.5, -.75 + rnd(i + 7) * .35];
     k.prop('e5_kiste', { welt: [-.62, .35], s: 1.15, breit: .4, n: Math.max(3, 14 - Math.floor(k.t * 8)) });
     const m = Math.floor(k.t / d) % 2, f = H.A(k, 'du13', D, undefined, { dreh: -152, legs: 'crouch', emo: 'deadpan', noblink: true, look: [-.4, .6], arms: Array.from({ length: 4 }, (_, i) => [i * .42, i % 2 ? { L: [.55, -.6, 'open', 0, 'front', undefined, -.3], R: [.2, .6, 'grip', 0, 'front', undefined, .7] } : { L: [.2, .6, 'grip', 0, 'front', undefined, .7], R: [.55, -.6, 'open', 0, 'front', undefined, -.3] }]) });
-    for (let i = 0; i < N; i++) { const t0 = .05 + i * d, u = (k.t - t0) / .6, q = i % 2 ? 1 : -1; if (i % 2 === 0) k.sfx('flap', t0, .3); if (u > 0 && u < 1) H.gross(k, 'kiste_paar', { x: f.neck[0] + q * (70 + u * u * 620), y: f.neck[1] - 60 - 1250 * u * (1 - u) + 560 * u * u, s: .9 + 3.0 * u * u, rot: q * u * 260 }); }
+    for (let i = 0; i < N; i++) { const t0 = .05 + i * d, u = (k.t - t0) / .6, q = i % 2 ? 1 : -1; if (i % 2 === 0) k.sfx('flap', t0, .3); if (u > 0 && u < 1) H.gross(k, 'kiste_paar', { x: f.neck[0] + q * (235 + u * 455), y: f.neck[1] - 60 - 1250 * u * (1 - u) + 560 * u * u, s: .45 + .75 * u + 2.7 * u * u, rot: q * u * 260 }); }
   }, { weg: .62, scharf: [2.6, 5] });
   // 5 Ganz unten
   H.S([2, 'liegt'], 'flur.cs1', k => {
@@ -124,13 +124,13 @@ module.exports = (S, T) => {
     const w = k.w('wirft'), l = k.w('Schneeball') + .18; k.mood('froehlich'); kreis(k, DUT, .5);
     const j = H.A(k, 'julew', JULET, 0, { arms: [[0, FORMT], [w, HOLT], [l - .12, WIRFT]], lean: [[w, 0], [w + .4, -6], [l - .1, -6], [l + .1, 9]], hold: k.t < l ? { L: { p: 'e5_schneeball', s: 1.3, y: -18, under: false } } : null }); H.atem(k, j);
     const d = H.A(k, 'du13w', DUT, 180, { wert: 200, look: [.3, 0], emo: 'deadpan' }); H.atem(k, d);
-    wurf(k, j.handL, d.handR, l, l + 1.1, 190, j.ppm / 400 * 1.3, d.ppm / 400 * 1.3); k.sfx('whoosh', l - .05, .5); H.schnee(k, { n: 60 });
+    wurf(k, j.handL, d.handR, l, l + 1.1, 400, j.ppm / 400 * 1.3, d.ppm / 400 * 1.3); k.sfx('whoosh', l - .05, .5); H.schnee(k, { n: 60 });
   }, { weg: [0, .8, 'lin'] });
   // 15 Ueber DUs Schulter: der Ball kommt
   H.S([5, 'Du'], 'haus.t3', k => {
     const z = k.w('Zisch'); const j = H.A(k, 'julew', JULET, 0, { arms: [[0, WIRFT], [.3, 'down']], lean: [[0, 9], [.7, 2]], emo: 'neutral', noblink: true });
     const d = H.A(k, 'du13w', [1.25, -4.85], 180, { wert: 200, arms: [[0, 'down'], [k.w('fängst') - .05, { ...FAENGT, R: [.08, .06, 'palm', 0, 'front', undefined, .92] }]], look: [0, -.1], weich: 1.5 });
-    wurf(k, [890, 640], [1186, 952], -.35, z - .02, 150, .8, 2.6); H.schnee(k, { n: 60 });
+    wurf(k, [890, 640], [1186, 952], -.35, z - .02, 330, .8, 2.6); H.schnee(k, { n: 60 });
   }, { weg: .5 });
   // 16 Zisch: leere Hand
   H.S([5, 'Zisch'], 'haus.t2', k => {
@@ -142,7 +142,7 @@ module.exports = (S, T) => {
     const z = k.w('Zisch'), l = z - .72; kreis(k, [1.0, -6.0], .65);
     const j = H.A(k, 'julew', [-1.95, -6.0], 0, { arms: [[0, HOLT], [l - .1, WIRFT]], lean: [[0, -6], [l - .1, -6], [l + .1, 9]], hold: k.t < l ? { L: { p: 'e5_schneeball', s: 1.3, y: -18, under: false } } : null });
     const d = H.A(k, 'du13w', [1.0, -6.0], 180, { wert: 200, arms: [[0, 'down'], [z - .5, FAENGT]], emo: 'deadpan', noblink: true });
-    wurf(k, j.handL, d.handR, l, z, 110, j.ppm / 400 * 1.3, d.ppm / 400 * 1.3); k.sfx('whoosh', l - .05, .4); H.zisch(k, z, { x: d.handR[0] - 60, y: d.handR[1], ppm: d.ppm }, { gross: .95 }); H.schnee(k, { n: 60 });
+    wurf(k, j.handL, d.handR, l, z, 230, j.ppm / 400 * 1.3, d.ppm / 400 * 1.3); k.sfx('whoosh', l - .05, .4); H.zisch(k, z, { x: d.handR[0] - 60, y: d.handR[1], ppm: d.ppm }, { gross: .95 }); H.schnee(k, { n: 60 });
   }, { weg: [.9, .6, 'lin'] });
   // 18 Sechs in anderthalb Sekunden, der gruene Kreis waechst
   H.S(6, 'haus.t1', k => {
@@ -194,7 +194,7 @@ module.exports = (S, T) => {
   // 25 Jule legt Mama die eiskalte Hand in den Nacken
   H.S([9, 'Ohne'], 'flur.n1', k => {
     const v = k.w('Vorwarnung') + .45, vor = k.t < v; k.mood('pause'); zeuge(k);
-    if (!vor) k.prop('e5_hoerer', { welt: [[v, .3, -.2], [v + .35, .1, -.3, 'out']], hoch: [[v, 1.2], [v + .35, .05, 'in']], s: .8, rot: [[v, 70], [v + .35, 180]] });
+    if (!vor) k.prop('e5_hoerer', { welt: [[v, .3, -.2], [v + .48, .1, -.3, 'lin']], hoch: [[v, 1.2], [v + .48, .05, 'fall'], [v + .56, .11, 'steig'], [v + .64, .05, 'fall']], s: .8, rot: [[v, 70], [v + .48, 165, 'lin'], [v + .56, 188, 'lin'], [v + .64, 180, 'lin']] });
     H.A(k, 'mama', MA, undefined, { dreh: [[v, -68], [v + .14, -60, 'out']], ...(vor ? TELEFON : { arms: STARR }), squash: [[0, .02], [v, .02], [v + .1, -.08, 'out'], [v + .5, -.05]], emo: vor ? 'smile' : 'shocked', look: [0, 0], noblink: true });
     H.A(k, 'julew', [[0, 1.4, -.47], [v - .05, ...JU, 'io']], undefined, { dreh: -78, legs: [[0, 'walk'], [v - .1, 'stand']], arms: [[0, 'down'], [v - .42, GREIFT]], emo: 'deadpan', noblink: true });
     k.sfx('gasp', v, .5); k.sfx('shiver', v + .1, .4);

@@ -114,9 +114,9 @@ module.exports = (S, T) => {
   }, { weg: .15, cam: [640, 440, 1.6] });
 
   // 6 Abend. In der Tuer steht Papa. Er sieht die Zahl.
-  H.S(6, 'zimmer.cs6', k => { const g = k.le(6) === undefined ? 1.2 : 0, b = k.w('Ihm') - .3 + .0, a = b - .3; k.sfx('glass', b, .6); k.sfx('door', .02, .15);
+  H.S(6, 'zimmer.cs6', k => { const g = k.le(6) === undefined ? 1.2 : 0, b = k.w('Ihm') - .3 + .0, a = b - .48; k.sfx('glass', b, .6); k.sfx('door', .02, .15);
     const f = H.A(k, 'papajl', [.7, 3.08], 218, { arms: { L: [.15, .92, 'relax'], R: [[0, 0]] && [.12, .52, k.t < a ? 'grip' : 'open', 0, 'front', undefined, .55] }, emo: [[0, 'neutral'], [a - .12, 'worried']], look: [[0, 0, 0], [a - .3, -.3, .2]], noblink: true });
-    const u = clamp((k.t - a) / .3); if (u < 1) k.draw(c => { const s = f.ppm / 400; c.translate(f.handR[0] + 6 * s, f.handR[1] + 26 * s + u * u * 1.15 * f.ppm); c.rotate(u * 1.1); c.scale(s, s); Look.strich = F3.strich(s); P.draw(c, 'e5_tasse', { art: 'ruhig' }, 0); Look.strich = 1; });
+    const u = clamp((k.t - a) / .48); if (u < 1) k.draw(c => { const s = f.ppm / 400; c.translate(f.handR[0] + 6 * s, f.handR[1] + 26 * s + u * u * 1.15 * f.ppm); c.rotate(u * 1.1); c.scale(s, s); Look.strich = F3.strich(s); P.draw(c, 'e5_tasse', { art: 'ruhig' }, 0); Look.strich = 1; });
   }, { weg: [0, .55, 'lin'], mood: 'ruhig' });
   H.S([6, 'Ihm'], 'zimmer.cs4', k => { k.schaerfe(9, 0); schwelle(k);
     H.A(k, 'papajl', [.44, 2.42], 232, { arms: 'down', emo: 'worried', noblink: true });

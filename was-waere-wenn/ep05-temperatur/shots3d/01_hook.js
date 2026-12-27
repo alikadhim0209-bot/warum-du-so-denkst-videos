@@ -40,7 +40,7 @@ module.exports = (S, T) => {
   // 1 Erstes Bild: DU glueht auf dem Startblock
   H.S(1, 'bad.v3', k => {
     k.sfx('tick', .1, .25); k.sfx('hiss', .05, .15);
-    schwaden(k, [[-.5, -.7, 1.3], [.5, -.7, 1.3], [0, -.7, 1.9]], .5, .3, 3); du(k, BLOCK, 84, { noblink: true, arms: { R: RUHE.R, L: [.75, .12, 'grip', 0, 'front', undefined, .55] }, hold: { L: { p: 'e5_thermo', s: .52, wert: GLUEH, y: -62, rot: 5, under: true } }, look: [0, 0] });
+    schwaden(k, [[-.5, -.7, 1.3], [.5, -.7, 1.3], [0, -.7, 1.9]], .5, .3, 3); du(k, BLOCK, 84, { noblink: true, arms: { R: RUHE.R, L: [.75, .12, 'grip', 0, 'front', undefined, .55] }, hold: { L: { p: 'e5_thermo', s: .52, wert: GLUEH, y: -62, rot: 5, under: true } }, look: [[0, -.35, .75], [.72, -.35, .75], [.86, 0, 0]], emo: [[0, 'surprised'], [.78, 'deadpan']], tilt: [[0, -6], [.7, -6], [.9, 0]] }); for (const [t0, x] of [[-.3, -.42], [.35, .4], [1, -.3]]) H.zisch(k, t0, [x, -.7, .75], { gross: .8, dauer: .9, ton: false });
   }, { weg: .5, scharf: [2.8, 5], mood: 'schleich', cam: [[0, 960, 556, 1.02], [2.2, 960, 540, 1.1, 'lin']] });
   // 2 Thermometer nah: Raedchen klickt einmal, springt zurueck
   H.S([1, 'deine'], 'bad.v3', k => {
@@ -159,7 +159,7 @@ module.exports = (S, T) => {
   // 25 Er fliegt, Papa faengt ihn mit einer Hand, ohne hinzusehen
   H.S([15, 'aus'], 'bad.l8', k => {
     const b = k.w('fängt') + .12, a = b - .68; k.sfx('metal', a, .3); k.sfx('swish', a + .1, .3); k.sfx('punch', b, .3); KOFFER(k);
-    const p = papa(k, 'papa', PA, -14, { legs: 'kneel', noblink: true, look: [.2, .5], pitch: .3, arms: [[0, WERK], [a - .38, { L: WERK.L, R: [.1, .0, 'open', 0, 'back', undefined, -.6] }], [b, { L: WERK.L, R: [.1, .04, 'fist', 0, 'back', undefined, -.6] }]], hold: DREHER });
+    const p = papa(k, 'papa', PA, -14, { legs: 'kneel', noblink: true, look: [.2, .5], pitch: .3, arms: [[0, WERK], [a - .38, { L: WERK.L, R: [.1, .0, 'open', 0, 'back', undefined, -.6] }], [b - .19, { L: WERK.L, R: [.1, .04, 'fist', 0, 'back', undefined, -.6] }]], hold: DREHER });
     const d = du(k, [2.98, -2.2], -10, { noblink: true, hof: false, arms: [[0, { L: RUHE.L, R: [.1, .36, 'open', 0, 'front', undefined, .85] }], [a + .3, { L: RUHE.L, R: [.1, .3, 'open', 0, 'front', undefined, .9] }]], look: [[0, .3, .4], [a + .2, .5, -.3], [b, .6, .1]], emo: [[0, 'deadpan'], [a, 'surprised'], [b + .3, 'deadpan']] });
     const u = cl((k.t - a) / (b - a)); if (u < 1) H.mitLicht(k, 1, () => k.draw(c => { const A = d.handR, B = p.handR, x = A[0] + (B[0] - A[0]) * u, y = A[1] + (B[1] - A[1]) * u - 4 * 190 * u * (1 - u), s = 2; c.translate(x, y - (1 - u) * 20); c.rotate(u * 12.566 + .6); c.scale(s, s); P.draw(c, 'hook_flug', { hof: cl(1 - u * 5) }, k.t); }));
     if (k.t > b) H.zisch(k, b, { x: p.handR[0], y: p.handR[1], ppm: 300 }, { laut: .25 });

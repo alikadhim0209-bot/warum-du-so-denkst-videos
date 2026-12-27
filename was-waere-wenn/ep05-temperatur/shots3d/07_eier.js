@@ -190,7 +190,7 @@ module.exports = (S, T) => {
     const weg = [[0, 272, -238], [.5, 276, 214]]; ST.forEach((t, i) => { weg.push([t, ...auf(i, 0)], i === 2 ? [br, ...auf(i, DRITTER)] : [t + .2, ...auf(i, 1)]); }); const spitze = [1, 2].map(n => k.kf(weg.map((w, i) => i ? [w[0], w[n], 'lin'] : [w[0], w[n]]))), o = { welt: BRR, zu: [.5, .6] };
     const u = k.t - br, zk = u > 0 ? cl(u / .16) : 0, lang = p => ({ L: { p, s: 1.4, y: -46 } }); // nach dem Bruch zuckt die Hand zurueck und gibt den dritten Strich frei
     brandt(k, BRR, undefined, { zu: [.5, .6], noblink: true, tiefe: -.5, look: u > .2 ? [-.8, .5] : undefined, arms: { L: greift(k, 'brandt', 'L', anTafel(spitze[0] - 26 * zk, spitze[1] + 34 * zk), 'grip', o, [0, -88]), R: HAENGT.R }, hold: lang(u < 0 ? 'e5_kreide' : 'eier_rest') });
-    if (u >= 0) { const q = k.p3(...anTafel(...auf(2, DRITTER))); k.draw(c => { c.save(); c.translate(q.x - 30 - 230 * u, q.y - 18 - 330 * u + 1150 * u * u); c.rotate(-.3 - 9 * u); c.scale(2.1, 2.1); P.draw(c, 'eier_stummel', {}); c.restore(); }, true); }
+    if (u >= 0) { const q = k.p3(...anTafel(...auf(2, DRITTER))); k.draw(c => { c.save(); c.translate(q.x - 30 - 330 * u, q.y - 18 - 900 * u + 5200 * u * u); c.rotate(-.3 - 9 * u); c.scale(2.1, 2.1); P.draw(c, 'eier_stummel', {}); c.restore(); }, true); }
   }, { weg: .5 });
   H.S([14, 'können'], 'klasse.t4', k => {
     tafel(k); strich(k, RAHMEN, 1, 13); U.forEach((p, i) => strich(k, p, i === 2 ? DRITTER : 1, 10));
