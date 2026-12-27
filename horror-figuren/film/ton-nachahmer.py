@@ -54,10 +54,10 @@ tr(T2 - 1.35, norm(filt(ab_('diele_knarrt', .8, aus=.3), 200, 3000)), .07, 'Diel
 tr(a('garten', 3.35), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .13, 'Nagel ritzt die Hand', -.1)
 tr(a('still', 3.5), norm(filt(ab_('diele_knarrt', .9, aus=.4), 90, 1800)), .10, 'Etwas unter dem Tisch', .1)
 tr(a('still', 4.43), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .22, 'Der Fuss dreht sich weiter', -.1)
-stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .55), stu, .14, 'Er steht langsam auf', -.1)
+stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .55), rand(stu[int(.055*SR):], .004, .02), .14, 'Er steht langsam auf', -.1)
 kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]
 tr(KT + 1.05, ab_('klinke_2', .4), .16, 'Hand an der Klinke', .2); tr(KT + 1.45, ab_('klinke_ruettelt', .5, aus=.2), .13, 'Klinke klemmt', .2)
-for i, t in enumerate((T3 + 1.25, T3 + 1.7, T3 + 2.15)): tr(t, norm(kn[i % 2]), .15, 'Sein Kopf knackt herum', -.1)
+for i, t in enumerate((T3 + 1.25, T3 + 1.7, T3 + 2.15)): tr(t, norm(kn[i % 2]), (.36, .15, .15)[i], 'Sein Kopf knackt herum', -.1)
 tr(schn(LT) + .04, ab_('tuer_knallt', .9, aus=.4), .26, 'Tuer fliegt auf', .3)
 so(a('waehlt', .1), .05)
 pi_ = norm(filt(ab_('handy_vibriert', .5, aus=.2), 300, 3400))
@@ -102,7 +102,7 @@ kurz = lambda x: x[max(0, int((anschlag(x) - .03)*SR)):][:int(3.2*SR)]
 def schreck(t, Q, g, halten, weg, laut=None): z = np.zeros((N, 2)); schlag(z, t, [kurz(k(q) if isinstance(q, str) else q) for q in Q], laut or [.65] + [1]*(len(Q) - 1)); z = np.tanh(z*3.2)*.32; z *= np.interp(np.arange(N)/SR, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
 hd = norm(tief(ab_('knochen_brechen_1', 1.2, aus=.4), .8)); hol = norm(filt(ab_('fenster_tuer_splittert', 1.6, aus=.5), 90, 9000)); sh = norm(kurz(k('schrei_haende_1')))
 schreck(T1, ['schreck_schlag_1', 'geigen_reissen_1', 'schrei_verzerrt_2', hd], .82, .35, .45, [.6, 1, .8, 1.2])
-schreck(T2, ['schreck_schlag_2', 'glas_zerbricht_1', 'geigen_reissen_2', 'schrei_verzerrt_1'], .88, .65, 1.0, [.6, 1.1, .8, 1])
+schreck(T2, ['schreck_schlag_2', 'glas_zerbricht_1', 'geigen_reissen_2', 'schrei_verzerrt_1'], .97, .65, 1.0, [.6, 1.2, 1, 1])
 schreck(T3, ['schreck_schlag_1', hol, 'geigen_reissen_1', 'turm_schrei', 'knochen_brechen_2'], .92, .70, 1.0, [.8, .9, 1, 1.1, 1.2])
 schreck(T4, ['schreck_schlag_2', sh, 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1', 'schrei_verzerrt_2', 'glas_zerbricht_2'], 1., 1.30, .55, [.7, 1.4, 1, 1, 1.1, .9, .7])
 for t, n in ((T1, 'Alle Haende gehen hoch'), (T2, 'Gesicht im Spiegel'), (T3, 'Er haengt kopfueber da'), (T4, 'Er steht hinter dir')): EV.append([round(t, 3), n])
