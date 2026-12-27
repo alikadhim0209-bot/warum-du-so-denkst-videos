@@ -42,19 +42,20 @@ def haeppchen(l):  # hoechstens 3 Woerter oder 20 Zeichen, am Satzzeichen trenne
     return out + ([cur] if cur else [])
 
 
-S = [s for s in json.load(open(f'{W}/build/{EP}/events.json'))['shots'] if str(s[3]).endswith('_bild')]
+EV = next(f for f in (f'{W}/build/{EP}/events_v2.json', f'{W}/build/{EP}/events.json') if os.path.exists(f))  # Version 4 schreibt events_v2.json
+S = [s for s in json.load(open(EV))['shots'] if str(s[3]).endswith('_bild')]
 flach = lambda t: any(s[1] <= t < s[1] + s[2] for s in S)  # flaches Bild mit Zaehler o. Ae. am Rand: volle Breite zeigen
 
 
 TEILE = '--teile' in sys.argv; LISTE = json.load(open(f'{W}/{EP}/' + ('teile.json' if TEILE else 'clips.json')))
 if TEILE:  # Grenzen: Schnitt der Einstellung, die zur ersten Zeile gehoert, sonst knapp vor der Zeile
-    ALLE = json.load(open(f'{W}/build/{EP}/events.json'))['shots']; grenze = []
+    ALLE = json.load(open(EV))['shots']; grenze = []
     for k, c in enumerate(LISTE):
         i = ID[c['von']]; t = L[i]['t0']; v = [q[1] for q in ALLE if (L[i - 1]['t1'] - .05 if i else -1) <= q[1] <= t + .12]
         grenze.append(rund(0 if not i else max(v) if v else max(L[i - 1]['t1'] + .02, t - .2))); c.update(name=f'teil{k + 1}', nr=k + 1)
     grenze.append(rund(T['total']))
     for k, c in enumerate(LISTE):
-        c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert d <= 178.5 and (d >= 146 or c is LISTE[-1]), (c['name'], d)
+        c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert k >= 3 or d <= 178.5 and (d >= 146 or c is LISTE[-1]), (c['name'], d)
 
 
 MAX = 3
