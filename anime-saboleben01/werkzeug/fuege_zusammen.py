@@ -15,8 +15,9 @@ GRUND = [('v1/p01', 0, 0, 684), ('v1/p02', 685, 685, 1600), ('v1/p03', 1601, 160
          ('v2/p12a', 9701, 9701, 10030), ('v2/p12b', 10031, 10031, 10369), ('v2/p13a', 10370, 10370, 10680), ('v2/p13b', 10681, 10681, 10986)]
 # Verbesserungen: (Datei, erstes Bild, letztes Bild). Das erste Bild jedes Stücks (meist) kennt die Kamera davor nicht: es beginnt 1 Bild später.
 NEU = [('v2/n2', 2899, 2992), ('v2/n3', 3391, 3443), ('v3/n1', 1029, 1089), ('v3/n4', 2026, 2130), ('v3/n5', 6250, 6350), ('v3/n6', 6463, 6530), ('v3/n7', 7134, 7198),
-       ('v3/r6', 5233, 5300), ('v3/g1a', 8800, 8904), ('v3/g1b', 8904, 9010), ('v3/i1', 10776, 10850)]
-ZUCKER = []
+       ('v3/r6', 5233, 5300), ('v3/g1a', 8800, 8904), ('v3/g1b', 8904, 9010), ('v3/i1', 10776, 10850), ('v3/m1', 2012, 2030), ('v3/m2', 6229, 6254), ('v3/m3', 6442, 6466)]
+# Bilder direkt nach einem Schnitt, in denen die Kamera ein Bild lang zuckt (finde_zucker.py) oder noch die alte Haltung steht: sie zeigen das nächste Bild.
+ZUCKER = [2899, 3391, 5665, 6721, 10910]
 
 
 def ersetze(liste, datei, erstes, a, b):
