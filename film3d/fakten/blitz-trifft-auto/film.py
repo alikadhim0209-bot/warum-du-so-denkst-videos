@@ -166,6 +166,8 @@ s4 = s5 = s6 = s7 = reise
 def s8(t):
     from actors import eyes; takt_an(t); nachtlicht(t, lambda F: .05+fern(F)*.75); A = Auto(); CX = -3.05; land(t, weg, bucht=(-float(weg(t.f0))-7.5, -float(weg(t.f0))+6.5)); raeder(A); leute(A); C = Auto('#167f86', stoffdach=True, lampen=False); raeder(C); alle = [C.g]+[r.g for r in C.R.values()]
     for o in alle: o.location.x += CX
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.visible_glossy = False          # no lamp may mirror in Viktor's windscreen
     f0, f1 = t.f0, t.f1; h, Mo = UE().person('viktor', t, CX+SITZX, 7); e = eyes(h)
     with Mo.batch(h): Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'aengstlich', t.wort('hilft'), blend=6); Mo.look(h, (e[0]-.05, e[1]-.5, e[2]+.5), 0, head=.55); Mo.look(h, (e[0]+.25, e[1]-.4, e[2]+.55), t.wort('Stoffdach')+4, head=.6, blend=6); Mo.look(h, (e[0]-.1, e[1]-2.5, e[2]+.35), t.wort('nicht')-2, head=.5, blend=6)
     flaechenlicht((e[0]-.25, -.75, 1.0), (e[0], e[1], e[2]), .4, 9.0, (.62, .76, 1.), 'gesicht'); flaechenlicht((CX-1.8, -3.4, 2.8), (CX, 0, 1.1), 1.8, 60, (.66, .77, 1.), 'dachlicht').visible_glossy = False; flaechenlicht((-1.4, -1.6, 3.2), (CX+.3, .2, 1.3), 1.2, 42, (.75, .84, 1.), 'stofflicht').visible_glossy = False
