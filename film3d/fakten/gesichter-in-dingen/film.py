@@ -388,7 +388,7 @@ class Laub:
         s.T = np.array(q); m = len(q); P = np.empty((0, 3))
         while len(P) < n:
             c = r.uniform((-1.25, -.62, .02), (1.25, .15, 2.35), (n*3, 3)); d = (c[:, 0]/1.25)**2+((c[:, 2]-1.0)/1.4)**2; b = r.uniform(size=len(c)); v = -.30-.24*np.sqrt(np.maximum(0, 1-d))+.10*np.sin(c[:, 0]*7+c[:, 2]*5); P = np.concatenate([P, c[(d < 1.0) & (c[:, 1] > v) & (c[:, 1] < v+.34) & (b < 1.05-.35*d)]])
-        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n)
+        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n); s.br = r.uniform(.72, 1.28, n)[:, None]; s.ro = r.uniform(-.4, 2.6, n)[:, None]; s.sb = r.normal(0, .16, n)[:, None]
         x, z = s.P[:, 0]-AST.x, s.P[:, 2]-(AST.z+.07); s.nah = np.exp(-((x/.27)**2+(z/.30)**2)**1.6); l = np.hypot(x, z)+1e-6; s.weg = np.stack([x/l, np.full(n, .25), z/l], 1)
         me = kern._mesh('laub', np.zeros((n*m, 3)), [[i*m+q for q in f] for i in range(n) for f in F], None); s.o = me; ma_, nt, p, N, L = _neu('blatt'); at = N('ShaderNodeAttribute'); at.attribute_name = 'ton'; rp = N('ShaderNodeValToRGB'); e = rp.color_ramp.elements; C = ('#24451f', '#3d6a2b', '#6d8f35', '#b48a2c')
         e[0].color = (*rgb(C[0]), 1); e[1].color = (*rgb(C[3]), 1); [setattr(e.new(p_), 'color', (*rgb(c), 1)) for p_, c in ((.4, C[1]), (.82, C[2]))]; L(at.outputs['Fac'], rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .38; p.inputs['Transmission Weight'].default_value = 0; out = next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL'); tl = N('ShaderNodeBsdfTranslucent'); L(rp.outputs[0], tl.inputs[0]); mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); me.data.materials.append(ma_)
@@ -396,7 +396,7 @@ class Laub:
     def lage(s, zeit, wind, auf, stoss=0.):
         """wind 0..1 from the left in gusts, auf = curtain in front of the knothole, stoss = push from the bird"""
         w = wind*(.55+.45*np.sin(zeit*1.9-s.P[:, 0]*2.2+s.P[:, 2]*.8)); zi = np.sin(zeit*6.5*s.fr+s.ph); P = s.P+s.weg*(s.nah*(auf*.23+stoss*.12))[:, None]; h = s.P[:, 2]/2.2; P = P+np.stack([.075*w*h+.012*wind*zi, .010*wind*np.sin(zeit*4*s.fr+s.ph), -.012*w], 1)
-        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
+        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; u_ = s.T[None, :, 2]; T = np.stack([T[..., 0]*s.br+s.sb*u_**2*s.g[:, None], T[..., 1]*s.ro, T[..., 2]], -1); c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
         c_, s_ = np.cos(k)[:, None], np.sin(k)[:, None]; Y, Zz = Y*c_-Zz*s_, Y*s_+Zz*c_; c_, s_ = np.cos(a)[:, None], np.sin(a)[:, None]; X, Zz = X*c_-Zz*s_, X*s_+Zz*c_; setze(s.o, (np.stack([X, Y, Zz], -1)+P[:, None]).reshape(-1, 3))
 def wald(t, nacht=False):
     """edge of the forest at dusk: old beech with a knothole, bush, mist, trunks behind"""
