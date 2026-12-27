@@ -8,6 +8,8 @@
 | (gerade nichts, weiter ab 27.12. 17:10 Uhr) | | |
 
 ## Warteliste, in dieser Reihenfolge
+**SCP ist pausiert (Ali, 27.12.):** „Stoppen wir kurz mit CP9. Zeig mal nochmal das CP096. Ich will es erstmal sehen, bevor du irgendwas damit machst.“ Nummer 1 bis 5 nicht starten und SCP-096 nicht anfassen, bis Ali es freigibt. Weiter mit Nummer 6.
+
 | Nr. | Idee | Kennwort | Buch und Stimmen |
 |---|---|---|---|
 | 1 | SCP-173, nie blinzeln | scp173 | fehlt |
@@ -37,4 +39,4 @@ Danach die eigenen Bücher für den Plan bis 15.01.: gaestebuch, tunnel, stausee
 - **Mädchen, das sich nicht entscheiden kann:** Entweder, oder (2:55, Short), geprüft am 27.12., `8d535334f4ac30b8590f56dd573d8d056a3e3880/horror-figuren/entweder.mp4`, liegt bei „Ungeplant“, wartet auf Alis Ja
 - **Mama, warum siehst du so aus (Neubau):** ganzer Film 9:16 und drei Teile, geprüft am 27.12., `1825b677ae0617e0b6f8b87790f05cff7478a39e/horror-figuren/mama.mp4` (mama-teil1 bis 3.mp4 daneben), wartet auf Alis Ja, dann die fünf Entwürfe vom 4./5.1. tauschen
 - **Eigenes Sirenen-Wesen:** Der Mast im Wald, „Auf der Karte steht ein Mast. Im Wald stehen drei.“ (2:04, Short), geprüft am 27.12., `9068fbb9949c3c5de2fbf734c2e3a11583bc875a/horror-figuren/sirene.mp4`, Texte in `sirene-texte.md` auf claude/kurz-sirene, liegt bei „Ungeplant“, wartet auf Alis Ja
-- **SCP-096, der Scheue:** „Schau dir das letzte Dia nicht an. (SCP-096)“ (2:11, Short), geprüft am 27.12., `32bc8736f10765451b67d1f3f2206e61ca66c785/horror-figuren/scp096.mp4`, Texte mit Quelle und Lizenz in `scp096-texte.md` auf claude/kurz-scp096, liegt bei „Ungeplant“, wartet auf Alis Ja
+- **SCP-096, der Scheue:** „Schau dir das letzte Dia nicht an. (SCP-096)“ (2:11, Short), geprüft am 27.12., `32bc8736f10765451b67d1f3f2206e61ca66c785/horror-figuren/scp096.mp4`, Texte mit Quelle und Lizenz in `scp096-texte.md` auf claude/kurz-scp096, **angehalten**, Ali will den Film erst sehen
