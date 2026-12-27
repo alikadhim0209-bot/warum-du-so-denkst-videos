@@ -87,6 +87,8 @@ SPUR = {w: sf.read(f'{B}/spur_{w}.wav', dtype='float32')[0] for w in {z['wer'] f
 _a, _b, _d = int(271.42*SR), int(273.85*SR), int(.13*SR); SPUR['e'] = SPUR['e'].copy(); SPUR['e'][_a + _d:_b] = SPUR['e'][_a:_b - _d].copy(); SPUR['e'][_a:_a + _d] = 0   # Satz e53 0,13 s spaeter: im schnelleren Teil 2 bleibt es vor den Krallen lang genug still
 _a, _b, _d = int(266.8*SR), int(271.40*SR), int(.08*SR); SPUR['e'][_a:_b - _d] = SPUR['e'][_a + _d:_b].copy(); SPUR['e'][_b - _d:_b] = 0   # Satz e52 0,08 s frueher, aus demselben Grund
 def schmal(x, lo, hi, d=2.2): y = filt(x/np.abs(x).max(), lo, hi, 3); y = np.tanh(y*d)/d; return y*rms(x)/rms(y)*.92
+# Satz beginnt genau auf der Grenze einer eingefuegten Szene: er gehoert dahinter (so stehen auch Bild und Untertitel)
+az = lambda z: z['a'] + (1e-5 if any(abs(q['bei'] - z['a']) < 1e-6 for q in EIN) else 0)
 for k, z in Z.items():
     w, bild = z['wer'], z['bild']; x = raute(SPUR[w][int(max(0, z['a'] - .04)*SR):int((z['b'] + .06)*SR)], .008, .04); ort = ORT.get(bild, 'draussen'); g, nass, pan = 1., 1., 0.
     if w == 'e': ort = None                                                   # Erzaehler immer trocken und nah
@@ -103,8 +105,8 @@ for k, z in Z.items():
     if w in ('cop3', 'cop4') and ort == 'bruecke': nass = 1.4; pan = -.15 if w == 'cop3' else .18
     tr = [q['bei'] for q in EIN if z['a'] + .1 < q['bei'] < z['b'] - .1]
     if tr: c = int((tr[0] - z['a'] + .04)*SR); leg(st, z['a'] - .04, raute(x[:c], .001, .03), g, pan, ort, nass); leg(st, Neu(N_(tr[0] + .01) - .01), raute(x[c:], .03, .001), g, pan, ort, nass)
-    else: leg(st, z['a'] - .04 if N_(z['a'] - .04) > N_(z['a']) - .05 else nach(z['a'], -.04), x, g, pan, ort, nass)
-ZF = {k: (float(N_(z['a'])), float(N_(z['a'])) + (z['b'] - z['a'] if not any(z['a'] + .1 < q['bei'] < z['b'] - .1 for q in EIN) else float(N_(z['b'])) - float(N_(z['a'])))) for k, z in Z.items()}   # Filmzeiten der Saetze
+    else: leg(st, z['a'] - .04 if N_(z['a'] - .04) > N_(az(z)) - .05 else nach(az(z), -.04), x, g, pan, ort, nass)
+ZF = {k: (float(N_(az(z))), float(N_(az(z))) + (z['b'] - z['a'] if not any(z['a'] + .1 < q['bei'] < z['b'] - .1 for q in EIN) else float(N_(z['b'])) - float(N_(az(z))))) for k, z in Z.items()}   # Filmzeiten der Saetze
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]
 # ---------------------------------------------------------------- Geraeusche
 def G(t, x, g, pan=0, nass=1, ort=None): leg(fx, t, x, g, pan, ort or wo(max(0, t)), nass)
