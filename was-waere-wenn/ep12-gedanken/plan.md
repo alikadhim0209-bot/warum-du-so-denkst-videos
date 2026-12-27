@@ -146,15 +146,20 @@ ffmpeg -i roh.mp4 -an -c:v libx264 -preset slow -crf 17 -x264-params keyint=600:
 - Papas Pflaster: `nasenPflaster: true` in `cast.js` (neu in `engine/rig2.js`, andere Figuren unverändert). `plaster` sitzt weiter auf der Wange.
 - **Rechenzeit einplanen:** Szenen mit fahrender Maschine und fallendem Mais brauchen echte Einzelbilder, rund 12 min je Filmsekunde bei 60 Bildern/s. Für Kap. 1 und 18 bis 20 möglichst dieselben Fahrten mehrfach schneiden; alles andere über normale Kamerafahrten.
 
-- **Hände springen bei 30° Drehung:** `engine/rig2.js` spiegelt die Hand, sobald `dreh` über 30° geht (Daumen oben, im nächsten Bild unten). In der Probe bleibt der Körper darunter, mehr Blickrichtung kommt über `kopf`. Für die Folge genauso machen oder die Engine ändern.
+- **Schalter `koerper2: true`** (steht in `cast.js` für alle Figuren dieser Folge, Folge 1 bis 11 haben ihn nicht): Hände drehen sich beim Körperdrehen weich, statt bei 30° in einem Bild umzuklappen; der Schweißtropfen läuft die Schläfe hinunter und kommt und geht weich. Der Körper darf jetzt über 30° drehen.
+- **Sitzen auf dem Boden:** `legs: 'sitboden'` (zwei Knie, zwei Schuhe, Kontaktschatten), nicht `sitfloor`. Dazu stützen mit `L: [.60, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]]`: Die Hand liegt flach auf dem Boden und bleibt dort, auch wenn der Körper sich neigt.
+- **Sitzen auf Bank oder Sitz:** `legs: 'sitzbank'` mit `seat`. Publikum über `reihe` in `probe/kulissen/shots3d/01_kulissen.js`: Nachbarn sind verschiedene Figuren mit anderer Haltung. Laut Skript sitzen alle, bis „Dreihundert Leute stehen auf“.
+- **Winken:** Oberarm fast still, Unterarm schwingt aus dem Ellbogen. Der achte Wert im Arm gibt vor, wohin der Ellbogen zeigt. Handziel höchstens etwa .85 Armlängen weg, sonst wird der Arm steif.
+- **DU trägt helle Jeans** (`#7397dc`), die dunkle Hose war auf dem Acker nicht zu sehen.
 - **Lidschläge:** `emo`-Wechsel, Kopfdrehung und normales Blinzeln lösen je einen Lidschlag aus. Liegen sie knapp nebeneinander, flackern die Augen. Zeiten so legen, dass sie zusammenfallen.
 
-**Bewegungsprobe geprüft:** 480 Bilder, 60 Bilder/s, keine Tonspur, freezedetect (n=0.001, d=0.02) 0 Standbilder, 0 gleiche Bilder. DU auf Bögen mit allen 480 Bildern angesehen, Papa in der zweiten Hälfte jedes fünfte Bild, dazu die Bildunterschiede für Figur, Kabine, Boden und Himmel.
+**Bewegungsprobe geprüft (zweite Fassung):** 480 Bilder, 60 Bilder/s, keine Tonspur, freezedetect (n=0.001, d=0.02) 0 Standbilder. DU vergrößert jedes vierte Bild, die beiden Armwechsel Bild für Bild. Papa vergrößert, erste fünf Sekunden jedes fünfte, danach jedes dritte Bild; in den ersten zwei Sekunden verdeckt ihn der Mais fast ganz. Hintergrundbilder und Papa sind dieselben wie in der ersten Fassung.
+
+**Alte Folgen unverändert:** je 12 Bilder aus Folge 1, 2 und 5 vor und nach der Änderung bytegleich, dazu 3.840 Haltungen mit vier alten Figuren. Folge 2 und 5 mit Ersatzkulisse, weil ihre Kamerafahrten hier fehlen.
 
 **Noch offen**
 - Testbilder 1 bis 8 sind Standbilder. Bewegt und geprüft ist nur die Probe.
 - Der Hintergrund der Probe ist mit 1280×720 gerechnet und hochgezogen, dadurch etwas weicher als die Testbilder.
-- Der Schweißtropfen von DU erscheint und verschwindet in einem Bild (Engine), nicht weich.
 - Von der Folge gibt es erst 4 Kapitel als je eine Probe-Einstellung. `cli.js check` lief für `regel` und `dreissigmeter` ohne Fehler, `hook` und `hochgucken` konnte es nicht auswerten (Zeitgrenze 1,5 s).
 
 ## Feste Regel von Ali (27.12., über das Büro)

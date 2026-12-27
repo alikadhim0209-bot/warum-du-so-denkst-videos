@@ -76,6 +76,11 @@ k.actor('papa', { at: [[0, [300, 960, 330], 'lin'], [2.4, [1500, 960, 330], 'lin
 k.actor('opa', { at: 'mitte', ruhig: true, dreh: -50, kopf: 35, arms: 'armrest', wheel: [[0, 0], [2, -4]] });
 ```
 
+**Neue Haende und Sitzhaltungen (ab Folge 12).** `koerper2: true` in `cast.js` schaltet ein: Haende drehen weich statt bei 30 Grad umzuklappen, Schweisstropfen laeuft und blendet. Ohne den Schalter bleibt alles Bild fuer Bild gleich.
+- `legs: 'sitboden'`: sitzt auf dem Boden, Knie angezogen, Beine vor dem Rumpf. `legs: 'sitzbank'` mit `seat`: sitzt auf Bank oder Stuhl, Oberschenkel von vorn sichtbar. Feineinstellung je Bein mit `beine: { L: { aus, vor }, R: {...} }`, Blick von oben mit `kipp` (nur `sitzbank`).
+- Handtyp `'stuetz'`: flache Hand fest auf dem Boden, `[seitlich, vor, 'stuetz', 0, 'back']`, gemessen ab der Huefte.
+- Arm-Wert 8 `[aussen, unten, vorn]`: Richtung des Ellbogens, z. B. `[.7, .8, .1]` fuers Winken.
+
 - **Halten statt zappeln:** Posen mindestens 1 s stehen lassen; Abstand zweier Keyframes in `arms`/`legs` nicht unter .4 s, sonst wird die Ueberblendung gekuerzt.
 - **Drehtempo:** 90 Grad in .7-1 s; unter .4 s wirkt es wie ein Schnitt.
 - **Welche Hand?** `L`/`R` sind wie bisher Bildseiten in der Vorderansicht. Nach rechts gedreht ist `L` vorn, nach links `R`. Einseitige Posen gibt es deshalb auch als `pointN` (nahe Hand), `pointF` (ferne Hand) und `pointL` (fest gespiegelt), ebenso `waveN`, `phoneF`, `thinkL` ... Nach links zeigen: `dreh: -90, arms: 'pointN'`. Achtung: `hold: { R: ... }` bleibt an der festen Hand; mit `N`/`F` also die passende Seite nehmen. `k.actor(...)` liefert `nah` ('L' oder 'R').

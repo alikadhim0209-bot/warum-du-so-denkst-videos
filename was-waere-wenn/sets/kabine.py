@@ -130,7 +130,7 @@ if 'a' in ansicht:
     baeume(-40, 40, 36, 30, rnd); sterne()
     point(0, -.8, Z + HOCH - .22, 20, '#ffd9a0', .12); area(0, -1.1, Z + .72, .5, 5, '#ffcf90', (150, 0, 0)); area(-.5, -2.2, Z + 1.7, 1.6, 26, '#cfe2ff', (70, 0, -10))
     nacht(.42, .3)
-    camera((.34, -1.24, Z + 1.24), (-.06, .55, Z + .74), 16)
+    camera((.05, -1.27, Z + 1.24), (-.015, .55, Z + .74), 16)  # fast mittig: das Lenkrad steht im Bild genau vor dem Fahrer
     render('kabine', 'a', {'fahrer': (0, .02, Z), 'sitz': (0, .02, Z + .5), 'rad': (0, -.50, Z + .80), 'funk': (.5, -.92, Z + HOCH - .25)}, fg=lenk, samples=64 if FIN else 14, exposure=.5)
 
 if 'b' in ansicht:

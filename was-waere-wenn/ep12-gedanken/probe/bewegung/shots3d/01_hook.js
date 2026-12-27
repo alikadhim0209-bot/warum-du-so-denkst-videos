@@ -24,12 +24,11 @@ module.exports = (S, X) => {
     // Lampen: solange Mais davor steht, nur ein Schimmer; sobald die letzte Reihe faellt, blenden sie
     const frei = w01(t, 4.5, 5.4), Lp = B.lampen, g = Lp[0][2] / 100;
     kegel(k, Lp.map(([x, y], i) => { const s = Math.sign(i < 4 ? [-1, -.55, .55, 1][i] : i === 4 ? -1 : 1), o = i < 4; return [x, y, x + s * (o ? 330 : 260) * g * (i === 1 || i === 2 ? .45 : 1), y + (o ? 560 : 330) * g, (o ? 150 : 110) * g, o ? .35 + .65 * frei : frei]; }), .30, 62 * g + 14);
-    // DU (Koerper immer unter 30 Grad gedreht: ab 30 Grad spiegelt rig2 die Hand, der Daumen spraenge um)
-    const auf = 1 - w01(t, 2.75, 3.2) + w01(t, 3.75, 4.2), beide = w01(t, 3.75, 4.35), sch = w01(t, 5.05, 5.22) * (1 - w01(t, 5.5, 6.1)), ph = 2 * Math.PI * 1.55 * t, am = .30 * (1 + .25 * Math.sin(t * 1.9)), kraft = 1 + .25 * beide;
-    const R = mix([.62, .62, 'open', 0, 'front'], [.98 + am * kraft * Math.sin(ph), -.92 + .24 * Math.sin(ph) ** 2 + .04 * Math.cos(ph), 'open', 0, 'front'], auf);
-    const L = mix([.72, .62, 'open', 0, 'front'], [1.42 + am * .35 * Math.sin(ph + 2.6), -.16 + .14 * Math.sin(ph + 2.6) ** 2 + .05 * Math.cos(ph + 2.6), 'open', 0, 'front'], beide);
-    k.actor('du', { at: [B.du[0], B.du[1] + 6, B.du[2]], ruhig: true, dreh: [[0, 27], [2.5, 27], [3.3, 12], [3.7, 12], [4.4, 28]], kopf: [[0, 34], [1.5, 38], [2.45, 28], [3.0, -8], [3.65, -8], [4.2, 42], [6.2, 38], [6.9, 20], [8, 22]],
-      lean: -7 + 2.2 * Math.sin(ph) * auf * .8 - 7 * sch - 3 * w01(t, 6.2, 7.6), tilt: 2.4 * Math.sin(ph + .6) * auf, legs: 'sitfloor', arms: { L, R }, emo: [[0, 'scared'], [2.55, 'worried'], [3.75, 'scared']], look: [[0, .8, -.35], [2.3, .8, -.35], [2.6, -.1, .1], [3.5, -.1, .1], [3.8, .8, -.3], [6.1, .7, -.35], [6.5, .2, -.2], [8, .3, -.25]], talk: 0 });
+    // DU sitzt mit angezogenen Knien, stuetzt sich die ganze Zeit auf die hintere Hand und winkt mit der anderen: Oberarm fast still, Unterarm schwingt aus dem Ellbogen
+    const los = w01(t, 3.75, 4.3), pause = w01(t, 2.7, 3.0) * (1 - w01(t, 3.75, 4.05)), sch = w01(t, 5.05, 5.22) * (1 - w01(t, 5.5, 6.1)), ph = 2 * Math.PI * 1.5 * t + .5 * Math.sin(t * 1.3), wi = .60 + (.35 + .04 * Math.sin(t * 1.9) + .05 * los) * Math.sin(ph), ob = .13 - .05 * los + .05 * Math.sin(ph - .9);
+    const L = [.60, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]], winkt = { L, R: [.50 + .47 * Math.sin(wi), ob - .47 * Math.cos(wi), 'open', 0, 'front', undefined, .3, [.7, .8, .1]] }, knie = { L, R: [.16, .50 + .012 * Math.sin(t * 2), 'relax', 0, 'front', undefined, .55, [.8, .5, -.2]] };
+    k.actor('du', { at: [B.du[0], B.du[1] - 4, B.du[2]], ruhig: true, dreh: [[0, 34], [2.5, 34], [3.2, 12], [3.7, 12], [4.4, 38]], kopf: [[0, 24], [1.5, 28], [2.45, 18], [3.0, -8], [3.65, -8], [4.2, 32], [6.2, 28], [6.9, 10], [8, 12]],
+      lean: -11 + 1.3 * Math.sin(ph - .6) * (1 - pause) - 3 * sch - 2 * w01(t, 6.2, 7.6), tilt: 2.2 * Math.sin(ph - .3) * (1 - pause) + 1.5 * Math.sin(t * .9), legs: 'sitboden', arms: [[0, winkt], [2.75, knie], [3.75, winkt]], emo: [[0, 'scared'], [2.55, 'worried'], [3.75, 'scared']], look: [[0, .8, -.35], [2.3, .8, -.35], [2.6, -.1, .1], [3.5, -.1, .1], [3.8, .8, -.3], [6.1, .7, -.35], [6.5, .2, -.2], [8, .3, -.25]], talk: 0 });
     if (process.env.BLICK) k.draw(c => { c.fillStyle = '#fff'; c.font = '30px Baloo'; c.fillText(String(f), 20, 40); });
   });
 };

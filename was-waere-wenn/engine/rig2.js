@@ -183,7 +183,9 @@ function gesicht2(c, sp, st, t, w, wm) {
   if (da(0, wm, 84)) { const q = Math.pow(Math.abs(Math.sin(w * D)), 2); gm.save(); gm.translate(0, my); gm.scale(1 + .55 * q, 1 + .2 * q); mouth(gm, mt, 0, 0, st.talk, t); gm.restore(); }
   if (sp.freckles) for (const d of [-1, 1]) if (da(d * sp2 * 1.2, w, 76)) for (const [a, b] of [[0, 0], [11, 7], [-10, 8]]) { g.beginPath(); g.arc(d * sp2 * 1.2 + a, ey + 38 + b, 3, 0, 7); g.fillStyle = col('rgba(190,100,60,.7)'); g.fill(); }
   if (e.tears) for (const d of [-1, 1]) { const ph = (t * 1.1 + (d > 0 ? .4 : 0)) % 1; c.globalAlpha = 1 - ph * .6; drop(g, d * sp2 * 1.15, ey + 30 + ph * 66, .85); c.globalAlpha = 1; }
-  if (e.sweat) { const ph = (t * .7) % 1; drop(g, -sgn(w) * 82, -66 + ph * 34, 1.1); }
+  if (sp.koerper2) { const m = lerp((e2 ? e2.sweat : e.sweat) || 0, e.sweat || 0, k); if (m > .01) { const al = c.globalAlpha, ph = (t * .5) % 1; // laeuft die Schlaefe hinunter, kommt und geht weich; dreht sich der Kopf, wechselt er weich die Seite
+    for (const d of [-1, 1]) { const a = m * st01(ph, 0, .2) * (1 - st01(ph, .74, .98)) * st01(-d * w, -9, 9); if (a > .01) { c.globalAlpha = al * a; drop(g, d * 106, -70 + 92 * ph * ph * (1.6 - .6 * ph), .55 + .5 * st01(ph, 0, .3)); } } c.globalAlpha = al; } }
+  else if (e.sweat) { const ph = (t * .7) % 1; drop(g, -sgn(w) * 82, -66 + ph * 34, 1.1); }
   return { ey, my };
 }
 function nase(c, sp, st, w, ey) {
@@ -333,6 +335,9 @@ function beine3(name, B, st, t, w) {
     case 'lunge': r.L = P(-g - L * .4 * Math.abs(z), 0, -L * .5 * Math.abs(s), 0); r.R = P(g + L * .4 * Math.abs(z), 0, L * .46 * Math.abs(s)); r.hip = L * .2; return r;
     case 'sit': case 'amputeesit': { const h = st.seat || L * .72, q = (st.swing || 0) * Math.sin(t * 4), u = st.dangle ? Math.max(0, h - L * .52) : 0; for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.12, u + (name === 'amputeesit' ? 26 : 0), L * (name === 'amputeesit' ? .68 : .56) + q * d * 14 + ab(d)); r['k' + S] = [d * g * 1.2, h - L * .02, L * (name === 'amputeesit' ? .6 : .5) + ab(d)]; } r.hipAbs = -h; r.sitz = 1; if (name === 'amputeesit') r.stump = 1; return r; }
     case 'sitfloor': for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R'; r[S] = P(d * g * 1.5, 6, L * .84 + ab(d), 52); r['k' + S] = [d * g * 1.5, 18 + L * .2, L * .46 + ab(d)]; } r.hipAbs = -18; r.sitz = 1; return r;
+    // Neue Sitzhaltungen (ab Folge 12): Beine liegen VOR dem Rumpf, Knie und Schuhe sind von vorn zu sehen. kipp = Blick von oben (Bodenflaeche faellt im Bild nach vorn ab)
+    case 'sitboden': { const o = st.beine || {}; for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R', q = { ...(d < 0 ? { aus: 2.0, vor: .60, hoch: 0 } : { aus: 1.75, vor: .47, hoch: 0 }), ...(o[S] || {}) }; r[S] = P(d * g * q.aus, q.hoch, L * q.vor, q.neig || 0); } r.hipAbs = -B.lw * .52; r.sitz = 1; r.vorn = 1; r.kipp = .30; r.knieHin = [.42, -1, .25]; return r; }
+    case 'sitzbank': { const h = st.seat || L * .72, o = st.beine || {}; for (const d of [-1, 1]) { const S = d < 0 ? 'L' : 'R', q = { aus: 1.3, vor: .5, knie: 1.42, ...(o[S] || {}) }; r[S] = P(d * g * q.aus, 0, L * q.vor); r['k' + S] = [d * g * q.knie, h + B.lw * .10, L * .5]; } r.hipAbs = -h; r.sitz = 1; r.vorn = 1; r.kipp = st.kipp === undefined ? .30 : st.kipp; return r; }
     case 'amputee': r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.stump = 1; return r;
     case 'amputeehop': { const j = Math.max(0, Math.sin(ph * 2 * Math.PI)); r.L = P(-g * .15, 0, 0); r.R = P(g, L * .5, 0); r.root = -j * L * .16; r.stump = 1; return r; }
     case 'cast': case 'casthop': { const j = name === 'casthop' ? Math.max(0, Math.sin(ph * 2 * Math.PI)) : 0; r.L = P(-g * .15, 0, 0); r.R = P(g * 1.15, L * .14, L * .2); r.root = -j * L * .16; r.cast = 1; return r; }
@@ -352,7 +357,7 @@ const A3 = {
 ARMS.ohren = ARMS.ohren || { L: [.1, -.6, 'palm', 0, 'front'], R: [.1, -.6, 'palm', 0, 'front'] }; A3.ohren = { k: [158, 26] }; // Haende auf den Ohren (nur Version 2)
 const PAAR = { hipL: ['hips', 'down'], wave: ['down', 'wave'], point: ['down', 'point'], pointL: ['point', 'down'], pointup: ['down', 'pointup'], think: ['think2', 'think'], phone: ['down', 'phone'], call: ['down', 'call'], mouth: ['down', 'mouth'], palm: ['down', 'palm'], scratch: ['down', 'scratch'], reach: ['down', 'reach'], reachL: ['reach', 'down'], reach2: ['reachx', 'reach'], thumb: ['down', 'thumb'], peace: ['down', 'peace'], eat: ['eat2', 'eat'], salute: ['down', 'salute'] };
 function armdaten(name, side, nahS) { // -> {f, s, k, art, hand, z, wob...}
-  let A = ARMS[name], sd = side, nm = name; if (typeof name === 'object' && name) { const a = name[side] || ARMS.down[side], z = a[4]; if (!name[side]) return { ...A3.down, hand: 'relax', A: name }; const vor = a[6] !== undefined ? a[6] : z === 'front' ? .45 : z === 'back' ? -.4 : a[0] > .4 ? 0 : .12; const s = name.profil && name.profil[side]; return { f: [a[0], a[1], vor], s: s ? s : undefined, art: !s && a[0] > .45 && z !== 'front' ? 'zeig' : undefined, hand: a[2] || 'open', z, aus: a[5], A: name }; }
+  let A = ARMS[name], sd = side, nm = name; if (typeof name === 'object' && name) { const a = name[side] || ARMS.down[side], z = a[4]; if (!name[side]) return { ...A3.down, hand: 'relax', A: name }; const vor = a[6] !== undefined ? a[6] : z === 'front' ? .45 : z === 'back' ? -.4 : a[0] > .4 ? 0 : .12; const s = name.profil && name.profil[side]; return { f: [a[0], a[1], vor], s: s ? s : undefined, art: !s && a[0] > .45 && z !== 'front' ? 'zeig' : undefined, hand: a[2] || 'open', z, aus: a[5], hin: a[7], A: name }; }
   if (!A && /[NF]$/.test(name) && ARMS[name.slice(0, -1)]) { const re = /N$/.test(name) === (nahS === 'R'); nm = name.slice(0, -1); A = ARMS[nm]; sd = re ? side : side === 'L' ? 'R' : 'L'; }
   if (!A && /L$/.test(name) && ARMS[name.slice(0, -1)]) { nm = name.slice(0, -1); A = ARMS[nm]; sd = side === 'L' ? 'R' : 'L'; }
   if (!A) { A = ARMS.down; nm = 'down'; }
@@ -368,6 +373,21 @@ const ik3 = (a, b, l1, l2, h) => { // Gelenk zwischen a und b, h = Richtungshinw
 function schuhlage(w, d, neig) { const S = Math.sin(w * D), z = Math.cos(w * D), r = S + d * .45 * Math.abs(z) * (z < 0 ? -1 : 1), q = Math.abs(r), L = q < .45 ? lerp(.3, .62, q / .45) : lerp(.62, 1, cl((q - .45) / .5)), m = sgn(r), a = -neig * D * m * cl(Math.abs(S) * 1.2, .25, 1), ho = p => p[0] * m * Math.sin(a) + p[1] * Math.cos(a); return { L, m, a, dy: 16 - Math.max(ho([-36, 16]), ho([80 * L - 2, 16])) }; }
 function schuh(c, x, y, q, sp, s) { const { L, m, a } = q, f = sp.shoes || '#ffffff'; c.save(); c.translate(x, y); c.rotate(a); c.scale(s * m, s);
   shape(c, k => { k.moveTo(-30, -34); k.lineTo(24 * L, -34); k.quadraticCurveTo(38 * L, -18, 66 * L, -12); k.quadraticCurveTo(78 * L, -4, 74 * L, 8); k.lineTo(-32, 8); k.closePath(); }, f, { shW: 16, lw: 8 }); shape(c, rr(-36, 2, 36 + 80 * L, 14, 7), sp.sole || '#ffffff', { lw: 7, sh: false }); if (sp.shoeC2) line(c, [[4 * L, -26], [22 * L, -4]], 8, sp.shoeC2); c.restore(); }
+
+// ---------- Haende der neuen Folgen (sp.koerper2) ----------
+// m = -1..1: Daumenseite. Beim Drehen laeuft m weich durch 0 (Handgelenk dreht sich), statt in einem Bild umzuklappen. Die Finger wechseln weich zwischen offen/flach/locker.
+const FINGER = { open: [[-20, 14, -30, 44, 19], [-3, 20, -5, 56, 19], [14, 16, 22, 48, 19], [20, 0, 41, 14, 17]], palm: [[-18, 14, -34, 34, 19], [-6, 20, -16, 50, 19], [10, 18, 8, 52, 19], [20, 2, 40, 20, 17]], relax: [[-14, 16, -17, 35, 17], [-2, 20, -3, 43, 17], [10, 17, 12, 38, 17], [18, 4, 25, 23, 16]] };
+const DAUMEN = (v, d) => { const S = Math.sin(v * D); return Math.abs(S) > .5 ? sgn(S) : d * sgn(Math.cos(v * D)); };
+function hand3(c, a, x, y, m, s, skin, ak, mitte) {
+  const F = (q, dx = 0) => { c.lineCap = 'round'; c.beginPath(); c.moveTo(q[0], q[1]); c.lineTo(q[2], q[3]); c.strokeStyle = col(INK); c.lineWidth = q[4] + 13 * R1.Look.strich; c.stroke(); c.strokeStyle = col(skin); c.lineWidth = q[4]; c.stroke(); };
+  if (a.type === 'stuetz') { // flach aufgelegt: Ballen und Finger liegen auf dem Boden, Schatten direkt darunter
+    const r = a.h[0] < mitte ? -1 : 1; c.save(); c.translate(a.h[0], a.h[1] + 15 * s); c.scale(r * s, s); c.fillStyle = 'rgba(20,10,30,.34)'; c.beginPath(); c.ellipse(24, 19, 52, 10, 0, 0, 7); c.fill();
+    for (const q of [[20, 0, 54, 1, 14], [20, 6, 61, 9, 15], [18, 11, 52, 17, 15]]) F(q); shape(c, smooth([[-19, -10], [2, -17], [26, -7], [32, 8], [20, 18], [-6, 19], [-22, 10]]), skin, { lw: 7, shW: 12, shC: 'rgba(130,40,80,.18)', hi: false }); F([2, 12, 20, 21, 14]); c.beginPath(); c.ellipse(4, 6, 15, 9, 0, 0, 7); c.fillStyle = col(skin); c.fill(); c.restore(); return; }
+  const n = t => FINGER[t] ? t : ['fist', 'grip', 'point', 'pointup', 'peace', 'thumb'].includes(t) ? null : 'relax', A = n(a.type);
+  if (!A) return hand(c, a.type, x, y, a.ang, sgn(m) * Math.max(.4, Math.abs(m)), s, skin);
+  const von = a.typ2 && n(a.typ2), nach = n(a.zielTyp), u = st01(ak, .1, .9), P = (von && nach ? FINGER[nach].map((q, i) => q.map((v, j) => lerp(FINGER[von][i][j], v, u))) : FINGER[A]).map(q => q.map((v, j) => j === 0 || j === 2 ? v * m : v));
+  c.save(); c.translate(x, y); c.rotate(a.ang - Math.PI / 2); c.scale(s, s); for (const q of P.slice(0, 3)) F(q); shape(c, ell(0, 8, 25, 24), skin, { lw: 7, shW: 14, shC: 'rgba(130,40,80,.18)', hi: false }); F(P[3]); c.beginPath(); c.ellipse(6 * m, 8, 17, 16, 0, 0, 7); c.fillStyle = col(skin); c.fill(); c.restore();
+}
 
 // ---------- Figur ----------
 function drawChar(c, sp, st, t) {
@@ -386,8 +406,8 @@ function drawChar(c, sp, st, t) {
     const S = seite(d), f3 = lp[S], h3 = [d * B.tw * .2, hipY, 0], h = V(...h3); h[0] += hip[0]; h[1] = hipY + (h[1] - hipY) * .6; const an = 38 * lz;
     if (lp.stump && d > 0) { const sz = lp.sitz, e3 = sz ? V(d * B.tw * .24, hipY + B.leg * .1, B.leg * .36) : V(d * B.tw * .2 + 4, hipY + B.leg * .42, B.leg * .03), e = [e3[0] + hip[0], e3[1]]; knie[S] = e; tube(c, h, [(h[0] + e[0]) / 2, (h[1] + e[1]) / 2], e, B.lw * 1.04, hose); c.save(); c.translate(e[0], e[1]); c.rotate(Math.atan2(e[1] - h[1], e[0] - h[0]) - Math.PI / 2); shape(c, rr(-B.lw * .52, -4, B.lw * 1.04, 20, 8), shade(hose, .18), { lw: 7, shW: 8 }); shape(c, ell(B.lw * .26, 6, 6, 6), '#d9dee8', { lw: 4, sh: false }); c.restore(); return; }
     const boden = f3[1] < 4, sl = schuhlage(w, d, (f3[3] || 0) + (boden ? 0 : !f3[3] && f3[1] > B.leg * .3 ? -14 : 0)), f = [f3[0], -f3[1] - an + sl.dy * lz, f3[2]], hl = (B.leg - an) * .505; let kn, fu = f;
-    if (lp['k' + S]) { const q = lp['k' + S]; kn = [q[0], -q[1], q[2]]; } else { const r = ik3([h3[0], h3[1], (-(lp.back || 0)) * B.leg], f, hl, hl, [d * (st.legs === 'crouch' || st.legs === 'oneleg' || st.legs === 'hop' || st.legs === 'onelegL' ? .9 : .12), 0, 1]); kn = r.k; fu = r.b; }
-    const k = V(...kn), F = V(...fu); F[1] = fu[1] + (F[1] - fu[1]) * (lp.sitz ? .5 : 1); if (lp.sitz) k[1] += Math.abs(z) * B.leg * .05; knie[S] = k; const bar = sp.shorts || sp.outfit === 'dress' || sp.outfit === 'skirt';
+    if (lp['k' + S]) { const q = lp['k' + S]; kn = [q[0], -q[1], q[2]]; } else { const r = ik3([h3[0], h3[1], (-(lp.back || 0)) * B.leg], f, hl, hl, lp.knieHin ? [d * lp.knieHin[0], lp.knieHin[1], lp.knieHin[2]] : [d * (st.legs === 'crouch' || st.legs === 'oneleg' || st.legs === 'hop' || st.legs === 'onelegL' ? .9 : .12), 0, 1]); kn = r.k; fu = r.b; }
+    const k = V(...kn), F = V(...fu); if (lp.kipp) { const u = q => (q[2] * z - q[0] * s) * (lp.kipp - K); k[1] += u(kn); F[1] += u(fu); k[0] += hip[0]; F[0] += hip[0]; } else F[1] = fu[1] + (F[1] - fu[1]) * (lp.sitz ? .5 : 1); if (lp.sitz && !lp.kipp) k[1] += Math.abs(z) * B.leg * .05; knie[S] = k; const bar = sp.shorts || sp.outfit === 'dress' || sp.outfit === 'skirt';
     const auf = (20 + 18 * Math.min(1, Math.abs(sl.a) * 1.6)) * lz, so = [F[0], F[1] + 20 * lz], m = [[h[0], h[1]], [k[0], k[1]], [so[0] + Math.sin(sl.a) * auf, so[1] - Math.cos(sl.a) * auf]];
     if (lp.cast && d > 0) { const mi = [(m[0][0] + m[2][0]) / 2, (m[0][1] + m[2][1]) / 2], a = [lerp(m[0][0], m[2][0], .75), lerp(m[0][1], m[2][1], .75)], q = sgn(s + .3), y = m[2]; tube(c, m[0], mi, mi, B.lw, hose); tube(c, mi, a, y, B.lw * 1.28, '#f4f6ff'); const Lf = lerp(.6, 1, Math.abs(s)); shape(c, p => { p.moveTo(y[0] - q * 40 * lz, y[1] - 14 * lz); p.lineTo(y[0] + q * 30 * lz * Lf, y[1] - 14 * lz); p.quadraticCurveTo(y[0] + q * 82 * lz * Lf, y[1] - 8 * lz, y[0] + q * 80 * lz * Lf, y[1] + 26 * lz); p.lineTo(y[0] - q * 40 * lz, y[1] + 26 * lz); p.closePath(); }, '#f4f6ff', { shW: 16 }); if (sp.castArt) sp.castArt(c, lerp(m[0][0], y[0], .76), lerp(m[0][1], y[1], .76)); return; }
     if (bar) { tube(c, ...m, B.lw * .74, sp.tights || skin); if (sp.shorts) tube(c, m[0], [lerp(m[0][0], m[1][0], .5), lerp(m[0][1], m[1][1], .5)], [lerp(m[0][0], m[1][0], .95), lerp(m[0][1], m[1][1], .95)], B.lw * 1.06, hose); } else tube(c, ...m, B.lw, hose);
@@ -399,6 +419,7 @@ function drawChar(c, sp, st, t) {
   const ziel = (q, d, sh) => { // Handziel im Bildraum (x, y, Tiefe)
     const wob = (q.wob || 0) * Math.sin(t * (q.wf || 6) * (ru ? .7 : 1) + (q.anti && d < 0 ? Math.PI : 0)) * (st.noidle ? 0 : ru ? .55 : 1);
     if (q.gang) { const g = q.gang === 'run' ? .72 : .44, sw = (lp.schwung || 0) * (d < 0 ? -1 : 1), v = sw * g, p = q.gang === 'run' ? [.12, .5 - Math.max(0, sw) * .34, v * .75 + .12] : [.14, .93 - Math.abs(sw) * .08, v + .06]; const e = [d * p[0] * LEN, p[1] * LEN, p[2] * LEN]; return [sh[0] + e[0] * z + e[2] * s, sh[1] + e[1], sh[2] + e[2] * z - e[0] * s]; }
+    if (q.hand === 'stuetz') { const l = d * q.f[0] * LEN, v = q.f[1] * LEN; return [hip[0] + l * z + v * s, -30 * HS + (v * z - l * s) * (lp.kipp || K), v * z - l * s]; } // Hand steht fest auf dem Boden, egal wie sich der Rumpf neigt
     if (q.k) { const p = kugel(kw, 168)(d * q.k[0], q.k[1]), l = Math.asin(cl(d * q.k[0] / Math.sqrt(168 * 168 - q.k[1] ** 2), -1, 1)) + kw * D, zi = [hk[0] + p[0] * ks, hk[1] + p[1] * ks + st.pitch * 20 * ks, Math.cos(l) * 168 * ks], dx = zi[0] - sh[0], dy = zi[1] - sh[1], n = Math.hypot(dx, dy) || 1, rk = Math.min(34 * HS, n * .4); return [zi[0] - dx / n * rk + (q.seitlich ? wob * LEN : 0), zi[1] - dy / n * rk + (q.seitlich ? 0 : wob * LEN), zi[2]]; }
     let [a, u, v] = q.s ? q.f.map((x, i) => lerp(x, q.s[i], s2)) : q.f; if (q.seitlich) a += wob; else u += wob;
     if (q.art === 'zeig') { const p = Math.abs(w) <= 90 ? Math.abs(w) : 180 - Math.abs(w); v = a * Math.sin(p * D); a = a * Math.cos(p * D); }
@@ -406,17 +427,18 @@ function drawChar(c, sp, st, t) {
     const e = [d * a * LEN, u * LEN, v * LEN]; return [sh[0] + e[0] * z + e[2] * s, sh[1] + e[1], sh[2] + e[2] * z - e[0] * s]; };
   const arm = d => { const S = seite(d), ns = Math.abs(s) < .1 ? 'R' : seite(nah), q = armdaten(st.arms, S, ns), q2 = st.arms2 && ak < 1 ? armdaten(st.arms2, S, ns) : null, l0 = d * (B.tw * .5 - B.aw * .22), sx = l0 * z * (1 - .1 * s2) + s * B.tw * .02, p = dr([sx, -B.th + B.aw * .62 - br * 1.2], lean), sh = [hip[0] + p[0], hip[1] + p[1], -l0 * s];
     let b = ziel(q, d, sh); if (st['hand' + S]) b = [...st['hand' + S], 40]; if (q2) { const a = ziel(q2, d, sh); b = b.map((v, i) => lerp(a[i], v, ak)); const m = Math.sin(cl(ak) * Math.PI) * LEN * .05; b[1] += m; }
-    const aus = q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0], B.arm[1], hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
+    const aus = q.hin ? [d * q.hin[0], q.hin[1], q.hin[2]] : q.aus ? [d, 0, -.25] : [d * .9, .1, -.9], fern = q.hand === 'stuetz' ? cl(Math.hypot(b[0] - sh[0], b[1] - sh[1], b[2] - sh[2]) / (LEN * .985), 1, 1.14) : 1, hi = [aus[0] * z + aus[2] * s, aus[1], aus[2] * z - aus[0] * s], r = ik3(sh, b, B.arm[0] * fern, B.arm[1] * fern, hi), hz = r.b[2], ferner = d === -nah && Math.abs(s) > .3, qz = q2 && ak < .5 ? q2 : q; let eb;
     const kopfnah = !!qz.k, hoch = r.b[1] < neck[1] - B.hr * .2, vornam = qz.z === 'front' || kopfnah;
     if (qz.z === 'back' && z > -.2) eb = 'hinten'; else if (kopfnah) eb = hz > 0 ? 'kopf' : 'hinten2'; else if (ferner && (Math.abs(s) > .88 || !vornam)) eb = 'hinten'; else if (z < -.3 && (hz + r.k[2]) / 2 < -B.tw * .16) eb = 'hinten'; else eb = vornam || hoch ? (z < -.3 && !hoch ? 'mitte' : 'vorn') : 'mitte';
     if (ferner && hoch && Math.abs(s) > .5 && !kopfnah) eb = 'hinten';
-    return { s: sh, k: r.k, h: r.b, type: q2 && ak < .5 ? q2.hand : q.hand, d, S, eb, ang: Math.atan2(r.b[1] - r.k[1], r.b[0] - r.k[0]), kurz: Math.hypot(r.b[0] - r.k[0], r.b[1] - r.k[1]) }; };
+    if (qz.hin && qz.z === 'front') eb = 'vorn'; // Ebene fest: beim Winken springt der Arm nicht vor und hinter den Rumpf
+    return { s: sh, k: r.k, h: r.b, type: q2 && ak < .5 ? q2.hand : q.hand, typ2: q2 ? q2.hand : null, zielTyp: q.hand, d, S, eb, ang: Math.atan2(r.b[1] - r.k[1], r.b[0] - r.k[0]), kurz: Math.hypot(r.b[0] - r.k[0], r.b[1] - r.k[1]) }; };
   const arme = { L: arm(-1), R: arm(1) }; for (const a of [arme.L, arme.R]) if (a.kurz < 26) a.ang = lerp(Math.PI / 2 + (nah ? 0 : 0), a.ang, cl(a.kurz / 26));
   const malArm = a => { const f = sp.sleeve || sp.top || '#ff8a1f';
     if (sp.short) { tube(c, a.s, a.k, a.h, B.aw * .72, skin); tube(c, a.s, [lerp(a.s[0], a.k[0], .4), lerp(a.s[1], a.k[1], .4)], [lerp(a.s[0], a.k[0], .62), lerp(a.s[1], a.k[1], .62)], B.aw * 1.02, f); }
     else { tube(c, a.s, a.k, a.h, B.aw, f); if (sp.outfit === 'track') line(c, [a.s, a.k, a.h], 7, '#ffffff'); c.save(); c.translate(a.h[0], a.h[1]); c.rotate(a.ang); shape(c, rr(-6, -B.aw * .54, 18, B.aw * 1.08, 7), sp.cuff || shade(f, -.12), { lw: 7, shW: 8 }); c.restore(); }
     const hx = a.h[0] + Math.cos(a.ang) * 16, hy = a.h[1] + Math.sin(a.ang) * 16, hd = Math.abs(s) > .5 ? sgn(s) : a.d * sgn(z), g = st.held && st.held[a.S], G = () => { c.save(); c.translate(hx, hy); g.draw(c, a.ang); c.restore(); };
-    if (g && g.under) G(); hand(c, a.type, hx, hy, a.ang, hd, HS, skin); if (g && !g.under) G(); };
+    if (g && g.under) G(); if (sp.koerper2) hand3(c, a, hx, hy, st.handM ? st.handM[a.S] : hd, HS, skin, ak, hip[0]); else hand(c, a.type, hx, hy, a.ang, hd, HS, skin); if (g && !g.under) G(); };
   const ebene = e => { for (const d of reihe) { const a = arme[seite(d)]; if (a.eb === e) malArm(a); } };
   const rucksack = (vorn) => { if (!sp.backpack) return; const f = sp.backpack, W2 = B.tw; c.save(); c.translate(hip[0], hip[1]); c.rotate(lean);
     if (!vorn && z > -.25) shape(c, rr(lerp(-W2 * .66, s > 0 ? -W2 * .86 : W2 * .06, s2), -B.th * .97, lerp(W2 * 1.32, W2 * .8, s2), B.th * .8, 34), f);
@@ -425,9 +447,13 @@ function drawChar(c, sp, st, t) {
   // --- Zeichenreihenfolge ---
   if (st.behind) st.behind(c, { hip, neck, B, dreh: w });
   if (sp.cape) shape(c, smooth([[neck[0] - 60 * Math.abs(z) - 20, neck[1]], [neck[0] + 60 * Math.abs(z) + 20, neck[1]], [neck[0] + 120 * Math.abs(z) - s * 160 + Math.sin(t * 6) * 20, hip[1] + 90], [neck[0] - 120 * Math.abs(z) - s * 200 + Math.sin(t * 6 + 1) * 20, hip[1] + 90]]), sp.cape);
-  rucksack(false); ebene('hinten2'); ebene('hinten'); for (const d of reihe) bein(d);
+  if (lp.kipp) { // Kontaktschatten: weich unter Gesaess und beiden Schuhen, damit niemand ueber dem Boden schwebt
+    const fleck = (x, y, rx, ry, a) => { c.save(); c.translate(x, y); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(14,8,24,${a})`); g.addColorStop(.55, `rgba(14,8,24,${a * .62})`); g.addColorStop(1, 'rgba(14,8,24,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); };
+    if (st.legs === 'sitboden') fleck(hip[0] + s * B.tw * .15, 4, B.tw * 1.05, 40, .62);
+    for (const S of ['L', 'R']) { const q = lp[S]; if (q[1] < 4) fleck(hip[0] + q[0] * z + q[2] * s + s * 26, (q[2] * z - q[0] * s) * lp.kipp + 4, B.lw * 1.25, 21, .6); } }
+  rucksack(false); ebene('hinten2'); ebene('hinten'); const beineVorn = lp.vorn && z > -.1; if (!beineVorn) for (const d of reihe) bein(d);
   c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1, 1 + br * .006); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
-  const S = lp.sitz ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore();
+  const S = lp.sitz && !lp.vorn ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore(); if (beineVorn) for (const d of reihe) bein(d);
   rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });
   const ht = lean * .5 + (st.tilt + Math.sin(t * 1.3 + (sp.seed || 1) * 2) * 1.1 * W0) * D, h0 = dr([0, -B.hr * .9], ht), hc = [neck[0] + h0[0] + s * B.hr * .05, neck[1] + h0[1] - (st.talk || 0) * (ru ? 1.2 : 3)];
   c.save(); c.translate(hc[0], hc[1]); c.rotate(ht); c.scale(ks, ks); kopf2(c, sp, st, t, W); if (st.overHead) st.overHead(c); c.restore();
@@ -457,6 +483,7 @@ function spiel(st, o, h) {
     if (u > 0 && u < 1) zw = Math.max(zw, Math.sin(u * Math.PI)); };
   if (!st.freezeFace && !o.noblink) { for (const l of [o.dreh, o.kopf]) if (isKf(l)) for (let i = 1; i < l.length; i++) if (Math.abs(l[i][1] - l[i - 1][1]) > 20) auf(l[i - 1][0] + .06); if (ru && isKf(o.look)) for (let i = 1; i < o.look.length; i++) if (Math.abs(o.look[i][1] - o.look[i - 1][1]) > .9) auf(o.look[i - 1][0] + .03); if (ru && isKf(o.emo)) for (let i = 1; i < o.emo.length; i++) if (o.emo[i][1] !== o.emo[i - 1][1]) auf(o.emo[i][0] - .05); }
   st.zwinker = zw;
+  if (h.neu) { const kfD = isKf(o.dreh) || isKf(o.yaw), da = t => { if (!kfD) return st.dreh; let q = 0; for (let i = 0; i < 6; i++) q += drehBei(t - .05 - i * .035) / 6; return q; }, M = { L: 0, R: 0 }, n = kfD ? 14 : 1; for (let i = 0; i < n; i++) { const v = da(tt - i * .016); M.L += DAUMEN(v, -1) / n; M.R += DAUMEN(v, 1) / n; } st.handM = M; }
   // Schritte aus dem zurueckgelegten Weg: die Fuesse rutschen nicht
   if (h.ort && o.freq === undefined) { const dt = 1 / 30, bis = Math.max(0, tt), n = Math.ceil(bis / dt); let weg = 0, p = h.ort(0); for (let i = 1; i <= n; i++) { const t = Math.min(bis, i * dt), q = h.ort(t), dx = (q[0] - p[0]) / q[2], dy = (q[1] - p[1]) / q[2] * 2.2, w = drehBei(t) * D, sx = Math.sin(w) * (o.flip ? -1 : 1), v = dx * sx + dy * Math.cos(w); weg += Math.max(Math.hypot(dx, dy), Math.abs(dx) / Math.max(.5, Math.abs(sx))) * (v < -1e-6 ? -1 : 1); p = q; } st.weg = weg + (o.phase || 0) * 300; }
   return st;

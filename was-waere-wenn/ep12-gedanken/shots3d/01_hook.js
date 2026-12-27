@@ -9,6 +9,6 @@ module.exports = (S, X) => { const { kegel, lenken } = require('./_gedanke.js')(
     k.ctx.restore(); k.fg();
     kegel(k, L.map((p, i) => [p.x, p.y, p.x + s[i] * 330, p.y + (i < 4 ? 640 : 380), i < 4 ? 190 : 130, i < 4 ? .9 : .7]), .30, 84);
     const w = Math.sin(t * 9.7);
-    k.actor('du', { at: [600, 1130, 440], ruhig: true, dreh: 24, kopf: -8, lean: -10 + 1.5 * w, legs: 'sitfloor', arms: { L: [.7, .55, 'open'], R: [.95 + .12 * w, -.62, 'open', 0, 'front'] }, emo: 'scared', look: [.5, -.3], talk: true });
+    k.actor('du', { at: [600, 985, 400], ruhig: true, dreh: 27, kopf: -8, lean: -11 + 1.3 * w, legs: 'sitboden', arms: { L: [.60, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]], R: [.50 + .47 * Math.sin(.6 + .35 * w), .13 - .47 * Math.cos(.6 + .35 * w), 'open', 0, 'front', undefined, .3, [.7, .8, .1]] }, emo: 'scared', look: [.5, -.3], talk: true });
   });
 };

@@ -171,11 +171,11 @@ class K {
     const [back] = disc(o.back || false);
     const st = { emo, arms, arms2, armsK: EASE.out(ak), legs, legs2, legsK: EASE.io(lk), talk, back, yaw: num(o.yaw, 0), pitch: num(o.pitch, 0), look: isKf(o.look) ? kf(o.look, tt, 'out') : o.look || [0, 0],
       lean: num(o.lean, 0), tilt: num(o.tilt, 0), rot: num(o.rot, 0), crouch: num(o.crouch, 0), freq: num(o.freq, undefined), squash: num(o.squash, 0) + (ea < .16 && isKf(o.emo) ? Math.sin(ea / .16 * Math.PI) * .035 : 0),
-      seat: o.seat, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
+      seat: o.seat, beine: o.beine, kipp: o.kipp, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
     if (process.env.RUHIG === '1' && o.ruhig === undefined && !this.q3) o = { ...o, ruhig: true }; // Uebergangsfassung: alte Shots mit neuer, ruhiger Figur
     const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
     if (v2) st.nah = o.nah;
-    if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
+    if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, neu: sp.koerper2, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
     const [hold] = disc(o.hold || null);
     if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
     if (v2 && sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, n0 = st.nah; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'hinten'); if (b0) b0(c, i); }; st.nah = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'vorn'); if (n0) n0(c, i); }; }
