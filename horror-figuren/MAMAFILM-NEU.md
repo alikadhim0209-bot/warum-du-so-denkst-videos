@@ -17,10 +17,25 @@ Wortlaut und Befund: Zweig `claude/affectionate-gates-2uiy6z`, `horror-figuren/p
 | 7 Finger | gebaut: `A.FINGER`, `X.krallen`; Finger gehen gebogen durch die Spalten, Lamelle bricht |
 | 8 Seitschritte | gebaut: `SEITLICH`, Füße rutschen in der Messung 0,00 cm |
 | 10 Häuser | gebaut: `nachbarDetails` in `web/welten-mama-haus.js` (Ziegel, Rinnen, Vorhänge, Hecken, Zaun, Autos, Tonnen, Briefkästen, Pfützen); Waldstraße und Brücke folgen dort |
-| 11 Sturz und Bein | gebaut: `SPRUNG`, `GARTEN` in `web/mama-teil2.js`, Verletzung in `web/wunden-mama.js`; bleibt an der Figur; Ton offen |
-| 12–45 | offen |
+| 11 Sturz und Bein | gebaut: `SPRUNG`, `GARTEN` in `web/mama-teil2.js`, Verletzung in `web/wunden-mama.js`; bleibt an der Figur |
+| 12 Haustür | gebaut: `TUER_BRICHT`, Holz splittert, Trümmer bleiben liegen |
+| 13 Aussteigen | gebaut: `AUSSTIEG`, `film/mama-ereignisse.py` |
+| 14, 15 Kopf flackert, Arm | gebaut, Doppelwesen in `web/wesen-mama.js` |
+| 16, 30 Jagd- und Laufklänge | gebaut: je Bodenkontakt aus `film/mama-kontakte.py`, Entfernung und Seite |
+| 17 Kopf im Autodach | gebaut, mindestens 4 cm Abstand gemessen |
+| 18 bis 21 Laptop, Schüsse, Fenster, Funk | gebaut: `web/auto-mama.js`, `FENSTER_BRUCH`, `web/mama-teil3.js` |
+| 22 bis 24 Rennen, Wald, Kriechen | gebaut: `WALDLAUF`, `RAUSKRIECHEN` |
+| 25 bis 27 Beine, Lenkrad, Funkgerät | gebaut: `BEIN_REIN`, Griffe mit `ich.passe`, `ich.stab` |
+| Gurte | gebaut: `web/gurt-mama.js`, `GURT`; Sohn und Polizisten angeschnallt |
+| 29 Innenspiegel | gebaut: echte gespiegelte Kamera |
+| 31, 32 Fahrt zur Brücke, Autotüren | gebaut: `ANFAHRT`, `AUTO_RAUS` |
+| 33 bis 38 Brücke | gebaut: `web/mama-teil5.js`, `KAMPF`; Wunden in `web/hilfen-mama.js` (`X.WUNDEN`) |
+| 39 bis 42 Feuer, Sprung, Fluss | gebaut: `SPRUNG_HOCH`, `STURZ` |
+| Hände | Armlängen des Jungen waren falsch (Hände rund 6 cm daneben), behoben; Messung über den ganzen Film |
+| Kleidung, Ohren | `web/kleidung-mama.js` (Streifen, Nähte, helle Schuhe, Bündchen, Falten), `web/ohren-mama.js` |
+| 28, 43 bis 45 | Schlusskontrolle am fertigen Film offen |
 
-Eingefügte Szenen stehen in `EIN` (`film/mama-ereignisse.py`); alle anderen Szenen behalten ihre alten Sekunden. Der Ton ist darauf noch nicht umgestellt.
+Eingefügte Szenen stehen in `EIN` (`film/mama-ereignisse.py`); alle anderen Szenen behalten ihre alten Sekunden. Der Ton richtet sich danach.
 
 Verletzungsliste (Figur, Zeitpunkt, Ursache, Stelle):
 - Sohn, alte Zeit 186,75, Sturz aus dem Fenster: rechter Unterschenkel (Fehlstellung, Riss in der Hose, Blut zieht bis 194,8 in den Stoff und bleibt)

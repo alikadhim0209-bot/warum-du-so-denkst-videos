@@ -150,7 +150,7 @@ schwelle(e('klinke'), e('klinke', 1), K('klinke_ruettelt', 0, 1.6, hi=3500, aus=
 for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0, 3.2), (17.6, 19.0, 1.0), (21.3, 23.0, 4.4)): G(e('kratzen', 0, a), K('kratzen_1', von, von + b - a, 200, 2600, ein=.1, aus=.25), .10 if a < 10 else .055, -.15)
 schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
 # Im Schrank
-G(e('schrank_zu_leise'), K('tuer_zu', hi=1800), .12)
+G(106.78, K('tuer_zu', hi=1800), .12, -.1)
 # Herz, das auch auf dem Handy zu hoeren ist: einzelne Schlaege aus herzschlag_handy (langsam) und herzrasen_handy (schnell), Anschlag genau auf dem Takt
 _hl = [K('herzschlag_handy', t - .06, t + .52, ein=.01, aus=.16) for t in (1.18, 2.10, 3.02, 3.92, 4.90)]; _hs = [K('herzrasen_handy', t - .05, t + .33, ein=.01, aus=.10) for t in (.12, .58, 1.50, 1.94, 3.36, 3.86, 4.32, 4.76)]
 def herz(a, b, g0, g1, bpm0, bpm1):   # echter Doppelschlag, wird lauter und schneller
@@ -304,10 +304,10 @@ for i, l in enumerate((.35, 1.0, 1.95, 2.55, 3.35, 3.95, 4.5, 5.35)):
     if i > 1: G(I('TUER_ZU', l + .06), K('diele_knarrt', (.0, .85)[i % 2], (.5, 1.3)[i % 2], 200, 3600, tempo=1.15, aus=.15), .10); G(I('TUER_ZU', l + .03), K('klinke_ruettelt', .1*i, .1*i + .22, 400, 4500, aus=.08), .10, .1)
 for l in (3.86, 4.42): schritt(I('TUER_ZU', l), 'holz', .09)
 G(I('TUER_ZU', 1.7), K('stoff', .4, 1.4), .09); G(I('TUER_ZU', 2.75), K('stoff', 0, 1.0), .11); jagd_ = K('monster-zombie_ruhig_2', 0, 4.6, 80, 1100, tempo=.9, aus=.6); G(I('TUER_ZU', .9), jagd_, .20, -.05, 1.4)
-G(I('SCHRANK_REIN', .45), K('klinke_1', 0, .3, hi=2600), .06, .2); G(I('SCHRANK_REIN', .75), K('tuer_knarrt', 1.4, 2.1, hi=2600, tempo=1.05, aus=.2), .13, .2)
+G(I('SCHRANK_REIN', .52), K('alltag-treffer_tief', 0, .3, hi=2200), .06, .3); G(I('SCHRANK_REIN', 2.45), K('tuer_knarrt', 2.6, 3.4, 200, 3000, aus=.25), .11, .25); G(I('SCHRANK_REIN', 3.22), K('tuer_zu', hi=1600), .07, .2); G(I('SCHRANK_REIN', 2.92), K('alltag-treffer_tief', 0, .3, hi=2200), .06, -.3); G(I('SCHRANK_REIN', 2.99), K('tuer_knarrt', .5, 1.3, 200, 2800, tempo=1.05, aus=.3), .11, -.3); G(I('SCHRANK_REIN', .75), K('tuer_knarrt', 1.4, 2.1, hi=2600, tempo=1.05, aus=.2), .13, .2)
 for l, g in ((.30, .08), (.75, .08), (1.60, .15), (2.05, .15)): schritt(I('SCHRANK_REIN', l), 'holz', g, .05, 3000)
 G(I('SCHRANK_REIN', 1.0), K('stoff', 0, 1.5), .11); G(I('SCHRANK_REIN', 1.7), K('vorhang_2', 0, 1.4, hi=3500), .08); G(I('SCHRANK_REIN', 2.5), K('alltag-stoff_jacke', 0, 1.0, 200, 3800), .10, -.2)
-G(I('SCHRANK_RAUS', .75), K('alltag-stoff_jacke_2', 0, 1.0, 200, 3000), .07, .1); G(I('SCHRANK_RAUS', 1.25), K('tuer_knarrt', .5, 1.1, 200, 2400, tempo=.9, aus=.2), .10, .1); G(I('SCHRANK_RAUS', 2.0), K('tuer_knarrt', 2.5, 3.9, 200, 2600, tempo=.95, aus=.4), .13, .1); G(I('SCHRANK_RAUS', 3.55), K('stoff', .3, 1.5), .08)
+G(I('SCHRANK_RAUS', .75), K('alltag-stoff_jacke_2', 0, 1.0, 200, 3000), .07, .1); G(I('SCHRANK_RAUS', 1.25), K('tuer_knarrt', .5, 1.1, 200, 2400, tempo=.9, aus=.2), .10, .1); G(I('SCHRANK_RAUS', 1.02), K('alltag-treffer_tief', 0, .3, hi=2000), .05, -.2); G(I('SCHRANK_RAUS', 2.16), K('alltag-treffer_tief', 0, .3, hi=2200), .06, .1); G(I('SCHRANK_RAUS', 2.36), K('tuer_knarrt', 2.5, 3.0, 200, 2600, tempo=.95, aus=.2), .11, .1); G(I('SCHRANK_RAUS', 2.9), K('tuer_knarrt', 3.0, 3.9, 200, 2600, tempo=.95, aus=.4), .13, .1); G(I('SCHRANK_RAUS', 3.55), K('stoff', .3, 1.5), .08)
 for l in (4.05, 4.60): schritt(I('SCHRANK_RAUS', l), 'holz', .11, .05, 3000); G(I('SCHRANK_RAUS', l + .03), K('diele_knarrt', .85, 1.2, 200, 2600, aus=.12), .06)
 G(I('SCHRANK_RAUS', .3), K('atem_frau', .1, 1.4, 300, 4000, tempo=1.1), .05, 0, .2); laut_w(I('SCHRANK_RAUS', .2), 'monster-zombie_ruhig', .14, tempo=.72, d=3.2, hi=2600, pan=-.1)
 TR(153.62, K('holz_frost_1', 0, .5, aus=.2), .34, .1); TR(153.63, K('biss_knacken_2', 0, .4, 300, 6000, aus=.15), .28, .1)   # die Lamelle bricht
