@@ -180,7 +180,17 @@
        "line": "l2",
        "word": 0,
        "emotion": "freundlich",
-       "look": "kamera"
+       "look": "kamera",
+       "pose": "telefon_ohr",
+       "over": {
+        "arm_R": {
+         "at": [
+          0.077,
+          -0.036,
+          -0.08
+         ]
+        }
+       }
       }
      ]
     }

@@ -221,7 +221,8 @@
      "mark": "tisch1_b",
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
-     "look": "jonas"
+     "look": "jonas",
+     "fuss": 0.16
     },
     {
      "key": "jonas",
@@ -229,7 +230,8 @@
      "mark": "tisch1_a",
      "pose": "haende_tisch",
      "emotion": "freundlich",
-     "look": "hand"
+     "look": "hand",
+     "fuss": 0.16
     }
    ],
    "sfx": [],
