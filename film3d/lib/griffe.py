@@ -154,3 +154,18 @@ def haenge(h, side):
     import motion as M, _poses as PO
     a = PO.POSES['steht_frei']['arm_'+side]; a = PO.HANDS[a] if isinstance(a, str) else a; x = finger({1: (6, 10, 12, 8), 2: (16, 20, 12), 3: (20, 23, 14), 4: (24, 26, 15), 5: (27, 28, 16)})
     fuehre(h, side, lambda f, goal, fi, P: (M._arm_goal(h, P, side, a, {}), x))
+# ---- hand on a computer mouse
+def maus_d(r=(.031, .054, .033)):
+    """mouse (origin on the table, length along y) and the table"""
+    R = np.array(r)
+    def d(Z, k): q = Z/R; n = np.sqrt((q**2).sum(1)); g = np.sqrt(((Z/R**2)**2).sum(1)); return np.minimum(Z[:, 2], n*(n-1)/np.maximum(g, 1e-6))
+    return d
+def mausgriff(g, neig=12, hoch=.030, zur=.030, reg=.25, wo=.8, r=(.031, .054, .033)):
+    """(pose of the mouse in the hand, angles): mouse with its front to -y (rig axes), index and middle finger on the keys, thumb and ring finger at the sides, palm close to its back.
+    neig = the back of the hand rises to the knuckles (degrees), hoch / zur = start of the palm centre above the table / behind the middle"""
+    sg = 1 if g.side == 'L' else -1; a = math.radians(neig); D = ph._frame(np.array((0, -math.cos(a), math.sin(a))), np.array((0, -math.sin(a), -math.cos(a)))) @ ph._frame(g.f, g.p).T; O0 = np.eye(4); O0[:3, :3] = D.T; T = g.G.teller; m = T[(T @ g.p) > np.quantile(T @ g.p, .8)].mean(0); O0[:3, 3] = m-O0[:3, :3] @ np.array((0, zur, hoch)); R = np.array(r)
+    def K(x, y, oben=True):
+        if oben: z = R[2]*math.sqrt(max(0, 1-(x/R[0])**2-(y/R[1])**2)); q = np.array((sg*x, y, z))
+        else: z = .011; q = np.array((sg*math.copysign(R[0]*math.sqrt(1-(y/R[1])**2-(z/R[2])**2), x), y, z))
+        n = q/R**2; return q, n/np.linalg.norm(n)
+    return g.loese({1: K(-1, -.004, False), 2: K(-.011, -.034), 3: K(.009, -.036), 4: K(1, -.018, False)}, maus_d(r), O0, {1: (14, 14, 16, 10), 2: (14, 18, 10), 3: (14, 20, 11), 4: (20, 26, 16), 5: (26, 30, 18)}, wo=wo, reg=reg)

@@ -13,9 +13,8 @@ def bauen():
     h = H['lena']; I = h.rig.matrix_world.inverted(); kb = I @ Vector((.53, 4.62, Z)); ms = I @ Vector((.85, 4.64, Z)); print('Tastatur im Rig', tuple(round(v, 3) for v in kb), 'Maus', tuple(round(v, 3) for v in ms))
     a = .15
     def tasten(Y): q = Y[:, :2]-np.array(kb[:2]); u = q[:, 0]*math.cos(a)+q[:, 1]*math.sin(a); v = -q[:, 0]*math.sin(a)+q[:, 1]*math.cos(a); return np.where((abs(u) < .222) & (abs(v) < .068), kb.z+.0205, kb.z)
-    def maus(Y): q = (Y[:, :2]-np.array(ms[:2]))/np.array((.031, .054)); r = np.clip(1-(q**2).sum(1), 0, 1); return ms.z+.034*r**.45
     HR, fR, gR = lege(h, 'R', (kb.x+.085, kb.y+.006, kb.z), (.10, -.96, -.10), (.05, .10, -1), None, tasten, {1: (8, 10, 14, 10), 2: (28, 34, 20), 3: (30, 38, 22), 4: (30, 36, 21), 5: (26, 32, 18)})
-    HL, fL, gL = lege(h, 'L', (ms.x-.004, ms.y-.040, ms.z), (.06, -.99, .10), (.05, -.08, -1), None, maus, {1: (22, 10, 12, 20), 2: (12, 16, 10), 3: (13, 18, 11), 4: (17, 24, 14), 5: (22, 30, 18)})
+    Om, Am = gr.mausgriff(gr.Halt(h, 'L')); HL = Matrix.Translation(ms) @ Matrix(Om.tolist()).inverted(); fL = gr.finger(Am)
     b = {s: h.rig.data.bones['wrist.'+s].head_local.copy() for s in 'LR'}
     def rechts(f, goal, fi, P):       # keystrokes: one finger after the other goes down, the hand wanders over a few keys
         k = f/3.; x = fR.copy(); dx = .010*math.sin(k*.45); [x.__setitem__(slice(12+i*3, 15+i*3), x[12+i*3:15+i*3]+np.array((-9, 2, 2))*(1-max(0, math.sin(k*(1.7+.31*i)+i*2.1))**2)) for i in range(4)]; return gr.ziel(h, 'R', Matrix.Translation((dx, .004*math.sin(k*.3+1), .0015)) @ HR, (-.8, .55, -.6)), x, True
