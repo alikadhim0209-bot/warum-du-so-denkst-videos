@@ -59,6 +59,8 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 49 | gut | Lena angeschnallt 0–13 |
 | 50 | gut (Bogen) | du von der Seite 57, 84, 94 |
 | 51 | gut | grün karierte Jacke, graue Hose, rote Schuhe; Hose im Haus und draußen erkennbar dieselbe |
+| 52 | kommt nicht vor | niemand sagt, dass er etwas hört; Lenas „Hörst du?“ (69,7) heißt „hör mir zu“ |
+| 53 | gut | Helligkeit im ganzen Film gemessen: höchstens 2 starke Blitze je Sekunde (Gewitter). Lampenflackern bei 37 und 77 s und in der Diele 83 s durch weiches Dunklerwerden ersetzt. Bei 105,9 schlägt die feine Messung viermal an: Schnitt und Bildwackeln, kein Blitz |
 
 ## Offen, ehrlich
 - Das Zuziehen der Autotür von innen ist kaum zu sehen (Nr. 14).
