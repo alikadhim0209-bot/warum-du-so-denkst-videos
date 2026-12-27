@@ -109,9 +109,15 @@ def s3(t):
     kamera([(1, (-1.75, -3.7, 1.95), (-.70, 0, .42)), (za+8, (-1.45, -3.6, 1.75), (-.62, 0, .40)), (wa+4, (-.40, -6.9, 2.75), (0, 0, 1.02)), (t.N, (.25, -4.5, 2.75), (0, 0, 1.55))], 56)
 def beben(f, kr): return .020*math.sin(f*1.25)*min(1., f/kr*1.3)*(f < kr) if kr > 0 else 0.
 def kippe(P, w): return np.stack([P[..., 0]+w*P[..., 2], P[..., 1], P[..., 2]-w*P[..., 0]], -1)
-def truemmer(T, D, f0, dy=0., rohrglas=True, frei=-99.):
+def ueber_kante(L, r):
+    """what leaves the stage (radius r) flies on and falls past its edge instead of landing on an invisible floor"""
+    L = np.array(L, float); R = np.hypot(L[..., 0], L[..., 1]) > r; R[:2] = False
+    for i in np.where(R.any(0))[0]:
+        k = int(np.argmax(R[:, i])); s = np.arange(len(L)-k)/24; v = (L[k, i]-L[k-1, i])*24; L[k:, i] = L[k, i]+v*s[:, None]; L[k:, i, 2] -= 3.75*s*s
+    return L
+def truemmer(T, D, f0, dy=0., rohrglas=True, frei=-99., rand=None):
     """pieces, pawns, coins and pipes follow the computed collapse; f0 = frame of the crack"""
-    L, Q = D['L'], D['Q']; nt, nf, nm = int(D['nt']), int(D['nf']), int(D['nm']); K = lambda f: min(len(L)-1., max(0., f-f0)); d = A([0, dy, 0])
+    L, Q = D['L'], D['Q']; L = L if rand is None else ueber_kante(L, rand); nt, nf, nm = int(D['nt']), int(D['nf']), int(D['nm']); K = lambda f: min(len(L)-1., max(0., f-f0)); d = A([0, dy, 0])
     for o, *_ in T: P = np.array([v.co for v in o.data.vertices]); o.data.transform(Matrix.Translation(-Vector((P.min(0)+P.max(0))/2))); o.rotation_mode = 'QUATERNION'
     def st(f):
         k = int(K(f)); w = beben(f, f0); B = Quaternion((0, 1, 0), w)
@@ -120,7 +126,7 @@ def truemmer(T, D, f0, dy=0., rohrglas=True, frei=-99.):
     for n, P in F.items():
         ya = blick(P, len(P)); m = len(P); h = HO[n]
         def fn(f, j=j, m=m, h=h, ya=ya):
-            k = int(K(f)); q = Q[k, j:j+m]; R = euler_m(q, ya); return kippe(L[k, j:j+m]+d-R[1]*.45*h, beben(f, f0)), h*(L[k, j:j+m, 1]+dy > frei), R[0]
+            k = int(K(f)); q = Q[k, j:j+m]; R = euler_m(q, ya); return kippe(L[k, j:j+m]+d-R[1]*.45*h, beben(f, f0)), h*(L[k, j:j+m, 1]+dy > frei)*(np.hypot(L[k, j:j+m, 0], L[k, j:j+m, 1]+dy) < (5.85 if dy else 99)), R[0]
         schwarm(figur(n, n != 'gruen'), m, fn); j += m
     schwarm(muenze(False), nm, lambda f, j=j: (kippe(L[int(K(f)), j:j+nm]+d, beben(f, f0)), .043*(L[int(K(f)), j:j+nm, 1]+dy > frei), quer(Q[int(K(f)), j:j+nm]))); j += nm
     g = klarglas('rohrglas', '#e2f8ff', .62, .07)
@@ -149,14 +155,14 @@ def s8(t):
     def mz(f): u = max(.0, v0-max(0, f-8)*.0185*(1+(f-8)*.045)); q = auf(Q, s, A([max(u, .33)])); return q, .042, np.array([[PI/2+f*.12, 0, .6*math.sin(f*.4)]])
     schwarm(muenze(), 1, mz); kamera([(1, (-2.28, -2.55, .68), (-1.38, -.25, .20)), (ni, (-2.18, -2.42, .66), (-1.44, -.25, .19)), (t.N, (-2.04, -2.12, .62), (-1.48, -.3, .19))], 44)
 def s9(t):
-    anfang(); turmlicht(); kr, zu = t.wort('kracht'), t.wort('zusammen'); podest(); T = turmteile(); C, L = leitungen(); D = einsturz(); truemmer(T, D, kr)
+    anfang(); turmlicht(); kr, zu = t.wort('kracht'), t.wort('zusammen'); podest(); T = turmteile(); C, L = leitungen(); D = einsturz(); truemmer(T, D, kr, rand=2.47)
     LG = gruppe(L, name='leitungen')
     def weg_(f):
         LG.rotation_euler = (0, beben(f, kr), 0)
         for o in L: o.hide_render = f >= kr+3
     takt(weg_); SG, SA = fallschirm()
     def flug(f):
-        u = max(0, f-kr)/24; w = ez(f, kr+1, kr+8); return A([.0+.30*u*u+.05*math.sin(u*5), -.55*w, OBEN+.78*u-.05*u*u]), w, .16*math.sin(f*.35)*w
+        u = max(0, f-kr)/24; w = ez(f, kr+1, kr+8); return A([.62*u*u/(u+.35)+.03*math.sin(u*5), -.55*w, OBEN-.30*u-.10*(1-math.exp(-u*5))]), w, .16*math.sin(f*.35)*w
     def rot(f): p, w, k = flug(f); b = beben(f, kr); return [kippe(p, b)], HO['rot'], np.array([[0, k+b*2.5, .25*w]])
     roter(rot)
     def sch(f): p, w, k = flug(f); s = float(ez(f, kr, kr+6)); q = min(1., .25+s); SG.location = p+A([.5*math.sin(k)*s, 0, .43+.60*s]); SG.scale = (max(.001, 1.15*s*q), max(.001, 1.15*s*q), max(.001, 1.15*s)); SG.rotation_euler = (0, k, 0); SA.location = p+A([.25, -.12, .02]); SA.rotation_euler = (0, -.25+k, .1); SA.scale = (max(.001, .95*float(ez(f, kr-1, kr+3))),)*3
@@ -249,7 +255,7 @@ def tasche():
     """tiny pocket turned inside out"""
     m = mat('futter', '#ffffff', .8, relief=.2, korn=60); o = flaeche(lambda u, v: ((.02+.105*math.sin(min(1, v*1.25)*PI/2)*(1-.25*v))*math.cos(2*PI*u), .030*math.sin(2*PI*u)*(1-.35*v)-.03*v,   .03-.21*v), 20, 10, m, 'tasche', True); k = kugel(.072, (0, -.026, -.170), m, (1, .42, .55), 2); return vereint([o, k], 'tasche')
 def s10(t):
-    anfang(); studio(s=1.9, mitte=(0, -.6, .5), key=.62, fuell=.70); podest(3.6); T = turmteile(); truemmer(T, einsturz(), -200, 2.55, False, 1.15); le, gr, lr = t.wort('letzte'), t.wort('größte'), t.wort('leer')
+    anfang(); studio(s=1.9, mitte=(0, -.6, .5), key=.62, fuell=.70); podest(6.0); T = turmteile(); truemmer(T, einsturz(), -200, 2.55, False, 1.15); le, gr, lr = t.wort('letzte'), t.wort('größte'), t.wort('leer')
     h = .19; a = .108; R_ = A([[0, .98, 0]]); B = A([((i-2.5)*.15, .72, 0) for i in range(6)]); G_ = A([((i-5.5)*a, .44-j*.105, 0) for j in range(3) for i in range(12)]); H = A([((i-8.5)*a, .02-j*.105, 0) for j in range(12) for i in range(18)]); g = np.random.default_rng(6); ph = g.uniform(0, 3, 216)
     schwarm(figur('rot'), 1, lambda f: (R_, h*1.35, np.array([[0, .06*math.sin(f*.3), 0]]))); schwarm(figur('blau'), 6, lambda f: (B, h*1.1, np.zeros(6))); schwarm(figur('gelb'), 36, lambda f: (G_, h, np.zeros(36)))
     traur = lambda f: float(ez(f, lr, lr+6))
