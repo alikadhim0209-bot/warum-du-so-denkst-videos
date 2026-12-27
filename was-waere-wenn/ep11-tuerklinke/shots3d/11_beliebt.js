@@ -92,7 +92,7 @@ module.exports = (S, T) => {
   S(6, s, F('b_ole'), k => {
     const o = k.w('klopft') - .15; k.weg([.35, .95, 'sanft']); k.schaerfe(2.3, 6); k.hand(2, .8); const p = [.88, 6.9, .6];
     du(k, [1.47, 6.92], { blick: -100, kopf: -50, weich: 3, arms: { L: [.6, .4, 'relax'], R: RELAX }, greif: { L: { welt: p, k: 1 } }, emo: 'neutral', pitch: .3, look: [-.6, .4] }); k.sfx('atem', .1, .25);
-    A(k, 'ole', [.6, 6.94], { tiefe: -.45, blick: -18, kopf: [[0, 0], [o, 0], [o + .55, 8]], arms: { L: [.5, .1, 'grip', 0, 'front'], R: [.2, .8, 'relax'] }, greif: { L: { welt: [p[0] + .19, p[1], p[2] + .01], k: 1 } }, look: [[0, .5, .8], [o - .1, .5, .8], [o + .12, .4, -.5]], pitch: [[0, .4], [o, .4], [o + .6, -.22]], emo: [[0, 'neutral'], [o + .3, 'worried'], [k.d - .7, 'calm']], tilt: [[o, 0], [o + .6, 4]] });
+    A(k, 'ole', [.6, 6.94], { tiefe: -.45, blick: -18, kopf: [[0, 0], [o, 0], [o + .55, 8]], arms: { L: [.5, .1, 'grip', 0, 'front'], R: [.2, .8, 'relax'] }, greif: { L: { welt: [p[0] + .19, p[1], p[2] + .01], k: 1 } }, look: [[0, .5, .8], [o - .1, .5, .8], [o + .12, .4, -.5]], pitch: [[0, .4], [o, .4], [o + .6, -.22]], emo: [[0, 'neutral'], [o + .3, 'worried'], [k.d - .7, 'smile']], tilt: [[o, 0], [o + .6, 4]] });
   });
   // 13  Durch die offene Schultuer: Omas Haus in der Daemmerung · Ole geht voran, DU hinterher · Haende: Oles an den Gurten, DUs haengen · Schritte von Linoleum auf Stein
   S(7, s, F('b_durch'), k => {
