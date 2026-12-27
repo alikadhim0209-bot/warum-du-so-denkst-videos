@@ -72,3 +72,11 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 
 ## Klänge
 Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt durch: drone_dunkel, spannung_teppich_1/2, geigen_steigen_1, musik-spannung_2. Neu dazu: mensch-herzschlag_laut, zombie_ruhig/_angriff, monster_bruellt, schreck_schlag, schrei_verzerrt, geigen_reissen, knochen_brechen. Für Klopfen, Kühlschrank, Mäntel und Gewitter: faust_tuer_1, neonroehre (tief), alltag-amb_wohnung, alltag-stoff_jacke/_2, alltag-stoff_wolle, donner, effekt-donner, raum-sturm. Klangdateien nie in dieses Repo.
+
+## Vorgaben des zentralen Chats, 27.12. 19:51 UTC
+- Neue Szene ABFAHRT (alt 244,4 s, 6,6 s lang): Polizisten steigen ein, Wagen fährt ab. Film jetzt 640,844 s = 19.225 Bilder. Weitere Einschübe: SUMMEN 1,3 s am Anfang, BRUELLEN 1,5 s bei alt 209,57.
+- Lauf nicht mehr anhalten, Funde nur sammeln.
+- Vier Teile, lückenlos: 1 bis 3 je 2:30 bis 2:58, Teil 4 kürzer. Nie mitten im Satz, jedes Ende spannend. Geplante Grenzen: 176,8 / 340,4 / 515,63 s (noch am Ton zu prüfen). Ganzer Film nur YouTube, TikTok nur Teile.
+- ABFAHRT am fertigen Bild dicht prüfen: Türen auf und zu, beide angeschnallt, Hände am Griff, Räder drehen sich, Wesen läuft flüssig, Sitzordnung danach gleich.
+- Gesprächsuhr darf über Schnitte nie rückwärts springen.
+- Zum Schluss: 45 Punkte, Fehlerliste 1 bis 55, Herz, Schreckton, Mitschrift Wort für Wort.
