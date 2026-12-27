@@ -61,7 +61,7 @@ def fridge(b0):
     for g, l in (((.60, .55, .035), (0, .285, 1.843)), ((.60, .55, .05), (0, .285, .66)), ((.035, .55, 1.80), (-.2825, .285, .93)), ((.035, .55, 1.80), (.2825, .285, .93)), ((.60, .03, 1.80), (0, .025, .93)), ((.56, .52, .02), (0, .28, .05))): o = box(g, (FX+l[0], y0-.012+l[1]+.01, l[2]), a if l[0] else w, .006); O.append(o)
     for s in (-1, 1): O.append(box((.006, .50, 1.13), (FX+s*.262, y0+.27, 1.255), w, .002))
     O.append(box((.52, .006, 1.13), (FX, y0+.035, 1.255), w, .002))
-    for z in (.93, 1.255, 1.715): O.append(box((.515, .44, .006), (FX, y0+.26, z), gl, .002)); O.append(box((.515, .012, .018), (FX, y0+.482, z), al, .003))
+    for z in (.93, 1.385, 1.715): O.append(box((.515, .44, .006), (FX, y0+.26, z), gl, .002)); O.append(box((.515, .012, .018), (FX, y0+.482, z), al, .003))
     O.append(box((.50, .42, .17), (FX, y0+.26, .785), mat('schublade', '#e6f3f6', .12, lack=.8, alpha=.55), .012))
     O.append(box((.594, .055, .60), (FX, y1+.048, .345), a, .016)); O.append(box((.022, .022, .20), (FX-.245, y1+.115, .50), al, .008)); [O.append(box((.016, .04, .016), (FX-.245, y1+.09, z), al, .003)) for z in (.42, .58)]
     [O.append(box((.05, .05, .04), (FX+s*.25, y0+t, .02), M('plastik_schwarz'), .004)) for s in (-1, 1) for t in (.05, .5)]
@@ -73,8 +73,8 @@ def fridge(b0):
     T += [kugel(.022, (FX-.16+i*.05, y1-.03, 1.476), mat('ei', '#e2b48c', .5), (1, 1, 1.25), 4) for i in range(6)]
     # contents
     y = y0+.40; k = []
-    for x, dy, c in ((.17, 0, '#ef7c9d'), (.10, -.03, '#8fce6a'), (.17, -.09, '#ffc64a')): k += [dreh([(0, 0), (.025, 0), (.031, .068), (.033, .070), (0, .071)], mat('becher', '#ffffff', .35, lack=.3), 40, 'becher', (FX+x, y+dy, 1.258)), dreh([(.0268, .016), (.0308, .058), (.0300, .058), (.0260, .016)], mat('band'+c, c, .4, lack=.3), 40, 'band', (FX+x, y+dy, 1.258))]
-    k += [zyl(.036, .085, (FX-.20, y-.02, 1.3015), mat('gurkenglas', '#7f9a3a', .08, lack=1.), n=40), zyl(.037, .016, (FX-.20, y-.02, 1.352), mat('glasdeckel', '#c23b2e', .35, lack=.5), n=40), kugel(.033, (FX-.115, y+.01, 1.288), mat('zitrone', '#ffd92e', .35, sss=.1, lack=.3, relief=.3, korn=220), (1.25, 1, 1), 4)]
+    for x, dy, c in ((.088, .03, '#ef7c9d'), (.018, .035, '#8fce6a'), (.16, .0, '#ffc64a')): k += [dreh([(0, 0), (.025, 0), (.031, .068), (.033, .070), (0, .071)], mat('becher', '#ffffff', .35, lack=.3), 40, 'becher', (FX+x, y+dy, 1.388)), dreh([(.0268, .016), (.0308, .058), (.0300, .058), (.0260, .016)], mat('band'+c, c, .4, lack=.3), 40, 'band', (FX+x, y+dy, 1.388))]
+    k += [zyl(.036, .085, (FX-.125, y+.02, 1.4315), mat('gurkenglas', '#7f9a3a', .08, lack=1.), n=40), zyl(.037, .016, (FX-.125, y+.02, 1.482), mat('glasdeckel', '#c23b2e', .35, lack=.5), n=40), kugel(.033, (FX-.048, y+.035, 1.421), mat('zitrone', '#ffd92e', .35, sss=.1, lack=.3, relief=.3, korn=220), (1.25, 1, 1), 4)]
     k += [kugel(.034, (FX+x, y-.03*i, 1.753), mat('tomate', '#d92b1c', .15, lack=.9), (1, 1, .88), 4) for i, x in enumerate((-.18, -.11, -.145))]+[box((.13, .09, .055), (FX+.13, y-.02, 1.746), mat('dose', '#dfeef2', .15, lack=.7, alpha=.6), .012), box((.135, .095, .014), (FX+.13, y-.02, 1.779), mat('dosendeckel', '#3f8fc4', .3, lack=.4), .006)]
     k += [box((.16, .11, .05), (FX+.08, y-.06, .963), mat('kaeseblock', '#f6c23c', .4, sss=.1, lack=.2), .006), zyl(.11, .012, (FX-.12, y-.10, .942), mat('teller', '#ffffff', .12, lack=.9), n=48), kugel(.07, (FX-.12, y-.10, .985), mat('salat', '#6fa63a', .5, relief=.9, korn=30, fleck=.5, fleck_farbe='#b7d873'), (1, 1, .7), 5)]
     from innen import pil_picture, picmat; from world import MB; b = MB(77); yv = y1+.0765                                          # drawing and notes on the door
@@ -152,7 +152,7 @@ def s1(t):          # one take: the thought leaves the head, sticks in the door 
         g.location = (.60+(TX-.60)*st(-1., .3, fl)+.01*math.sin(f*.17)+.13*(1-st(4, 34, f)), fl, z+.02*zi); g.scale = (s_*(1-.09*zi), s_*(1+.18*zi), s_*(1+.10*zi+.10*st(w-4, w, f))); g.rotation_euler = (0, .05*math.sin(f*.19), .06*math.sin(f*.13)); [g.keyframe_insert(q, frame=f) for q in ('location', 'scale', 'rotation_euler')]
         for i, k in enumerate(kl): u = (i+1)/4; p = V(.60, Y[f]+.30, 1.36).lerp(g.location-V(0, .02, .30*s_), u); k.location = p+V(.012*math.sin(f*.3+i), 0, .010*math.sin(f*.25+i*2)); q = st(-4+i*3, 6+i*3, f)*(1-st(fest-2, fest+8, f)*.9); k.scale = (q,)*3; k.keyframe_insert('location', frame=f); k.keyframe_insert('scale', frame=f)
     zeigen(g, [(1, True), (w+1, False)]); [zeigen(k, [(1, True), (w+1, False)]) for k in kl]; platzen(w+1, (TX, .80, 1.62), .42, 190, breit=1.15)
-    from common import area; q = area(V(TX, .3, 1.7), V(TX, 1.2, 1.5), .5, 9, (1, .86, .55), 'gedankenlicht'); q.visible_camera = q.visible_glossy = False; key(q.data, 'energy', [(1, 6), (w, 9), (w+2, 22), (w+9, 0)], 'linear')
+    from common import area; q = area(V(TX, .3, 1.7), V(TX, 1.2, 1.5), .5, 9, (1, .86, .55), 'gedankenlicht'); q.visible_camera = q.visible_glossy = False; key(q.data, 'energy', [(1, 1.5), (w, 1.5), (w+2, 9), (w+9, 0)], 'linear')
 def s2(t):
     S = wohnung(); c = (1.06, .98, 1.60); h, e = jonas(t, JK, 0, S, c, 4)
     with Mo.batch(h):
@@ -293,12 +293,12 @@ def s7(t):
         p = V(e.x-x, e.y+.12+y, e.z+z); m_ = V(e.x, e.y+.12, e.z+.24); q = p.lerp(m_, .20 if i < 4 else .30); up = V(0, 0, .10)
         key(g, 'scale', [(1, (1,)*3 if f0+8 <= 1 else (0,)*3)]+([(f0, (0,)*3), (f0+9, (1,)*3)] if f0+8 > 1 else [])+[(vo-6, (1.02,)*3), (vo+3, (1.26,)*3), (vo+9, (1.17,)*3), (t.N, (1.2,)*3)]); key(g, 'location', [(1, p-up*.4), (vo-6, p+up*.2), (vo+3, q), (t.N, q+V(0, 0, .012))]); wackeln(g, 'location', .006, 1.6, i); wackeln(g, 'rotation_euler', .05, 1.2, i+9)
     # the scissors sit in the middle and are pressed out in front, then fall freely
-    g = wolke(.085, name='gs'); s, _ = schere(14., .25, .62); s0 = V(e.x-.01, e.y+.19, e.z+.235); lo = V(e.x-.125, e.y+.36, e.z+.15); fa = vo+5
+    g = wolke(.085, name='gs'); s, _ = schere(14., .25, .62); s0 = V(e.x-.01, e.y+.19, e.z+.235); lo = V(e.x-.080, e.y+.36, e.z+.15); fa = vo+5
     key(g, 'location', [(1, s0), (vo-4, s0+V(0, 0, .02)), (fa, lo)], 'weich'); g.rotation_euler.z = math.pi; key(g, 'scale', [(1, (1.1,)*3), (vo-4, (1.1,)*3), (fa, (.72, .72, .80))]); zeigen(g, [(1, True), (fa, False)]); platzen(fa, tuple(lo), .075, 40, 5)
     s.rotation_euler = (0, 0, math.pi)
     for f in range(1, t.N+2):
         if f <= fa: u = st(vo-4, fa, f); s.location = (s0+V(0, 0, .02*st(1, vo-4, f))).lerp(lo, u)+V(0, .045, 0); s.rotation_euler = (0, .35+.5*u, math.pi)
-        else: T = (f-fa)/30; s.location = lo+V(-.05*T, .045+.10*T, .25*T-4.905*T*T); s.rotation_euler = (1.2*T, .85+6.5*T, math.pi)
+        else: T = (f-fa)/30; s.location = lo+V(-.02*T, .045+.10*T, .25*T-4.905*T*T); s.rotation_euler = (1.2*T, .85+6.5*T, math.pi)
         s.keyframe_insert('location', frame=f); s.keyframe_insert('rotation_euler', frame=f)
     vorn = [(kugel(r, p, wolkenmat(), sub=5), k_) for k_, (r, p) in enumerate(((.055, (.98, 1.62, 1.50)), (.035, (.60, 1.60, 1.84)), (.028, (.955, 1.66, 1.90))))]
     for q, k_ in vorn: key(q, 'location', [(1, tuple(q.location)), (t.N, tuple(q.location+V(0, 0, .10)))], 'linear'); wackeln(q, 'location', .008, 1., k_)
@@ -322,7 +322,7 @@ _poses.GRIPS['klein'] = dict(_poses.GRIPS['klein'], curl=(34, 60, 68, 72))
 _poses.EMO['kaut'] = _poses._e(puller=.75, cp=.42, slit=.25, up=.30, ur=.12, pa=.05, _keep=.2); _poses.EMO['biss_auf'] = _poses._e(op=.50, pa=.25, up=.40, inn=.15, wide=.2, _keep=0, _brow=.1, _blink=.3); _poses.EMO['biss_zu'] = _poses._e(op=.10, pu=.15, slit=.3, inn=.1, _keep=0, _blink=.3)
 for n in ('kaut', 'biss_auf', 'biss_zu'): _poses.EMO_BODY[n] = _poses.EMO_BODY.get('freundlich', (0,)*12)
 def s10(t):         # out of the fridge: the light falls on him, he eats cheese; the focus goes to the scissors behind him
-    import bpy; from common import area; S = wohnung(); kk, un, iss, kae = t.wort('Kühlschrank'), t.wort('und'), t.wort('isst'), t.wort('Käse'); c = (1.605, 1.16, 1.545); h, e = jonas(t, (1.64, 2.12), 0, S, c, 5); gesicht_plus(); K_ = S['kuehl']
+    import bpy; from common import area; S = wohnung(); kk, un, iss, kae = t.wort('Kühlschrank'), t.wort('und'), t.wort('isst'), t.wort('Käse'); c = (1.605, 1.01, 1.56); h, e = jonas(t, (1.64, 2.12), 0, S, c, 5); gesicht_plus(); K_ = S['kuehl']
     key(K_, 'rotation_euler', [(1, (0, 0, -math.radians(20))), (kk, (0, 0, -math.radians(112))), (kk+9, (0, 0, -math.radians(108))), (t.N, (0, 0, -math.radians(109)))], 'raus')
     ganz, an = kaese(False), kaese(True); arm = lambda at: dict(space='head', at=at, dir=(-.52, -.62, .58), palm=(-.70, .55, .25), pole=(.70, .10, -1), **{k: v for k, v in _poses.GRIPS['klein'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
     tief = dict(space='sh', at=(.02, -.34, -.33), dir=(-.10, -.95, -.25), palm=(-.5, .1, -.8), pole=(.5, .6, -1), **{k: v for k, v in _poses.GRIPS['klein'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')}); at = np.array([.045, -.185, -.150]); biss = iss+3
@@ -337,5 +337,5 @@ def s10(t):         # out of the fridge: the light falls on him, he eats cheese;
         for f, p in ((0, (1.55, 1.30, 1.50)), (9, (1.72, 1.25, 1.32)), (kk-2, (1.50, 1.30, 1.12)), (un-2, (e.x-.05, e.y-.3, e.z-.26)), (biss+7, (1.75, 1.0, 1.62)), (kae+8, (1.42, 1.0, 1.72)), (kae+22, (1.60, 1.1, 1.56))): Mo.look(h, p, f, head=.45, blend=5)
     zeigen(ganz, [(1, True), (biss+2, False)]); zeigen(an, [(1, False), (biss+2, True)])
     l = bpy.data.objects['kuehllicht']; key(l.data, 'energy', [(1, .9), (t.N, .9)]); q = area(V(1.60, 1.30, 1.80), V(e), .45, 7, (.86, .94, 1), 'kaltlicht'); q.visible_camera = q.visible_glossy = False; key(q.data, 'energy', [(1, 1.5), (kk-4, 7.)])
-    ziel = lambda a, z: (1.605-.0+a, e.y, z); cm_ = kamera([(1, c, ziel(-.02, e.z-.10)), (un, c, ziel(-.045, e.z-.10)), (kae-4, (1.605, 1.18, 1.55), ziel(-.10, e.z-.095)), (kae+12, (1.61, 1.21, 1.552), ziel(-.145, e.z-.085)), (t.N, (1.625, 1.25, 1.555), ziel(-.155, e.z-.080))], 33, 3.2, tuple(e), hand=.3)
-    d = cm_.data; key(d, 'lens', [(1, 31), (un, 34), (kae, 34), (t.N, 35)]); key(d.dof.focus_object, 'location', [(1, (e.x, e.y-.03, e.z)), (kae-1, (e.x, e.y-.03, e.z)), (kae+11, (SX, SY-.05, SZ-.1)), (t.N, (SX, SY-.05, SZ-.1))])
+    ziel = lambda a, z: (1.605+a, e.y, z); cm_ = kamera([(1, c, ziel(-.02, e.z-.13)), (un, c, ziel(-.045, e.z-.13)), (kae-4, (1.605, 1.03, 1.56), ziel(-.09, e.z-.125)), (kae+12, (1.61, 1.06, 1.56), ziel(-.17, e.z-.115)), (t.N, (1.62, 1.10, 1.56), ziel(-.20, e.z-.11))], 33, 4., tuple(e), hand=.3)
+    d = cm_.data; key(d, 'lens', [(1, 34), (un, 38), (kae, 39), (kae+14, 45), (t.N, 47)]); key(d.dof.focus_object, 'location', [(1, (e.x, e.y-.03, e.z)), (kae-1, (e.x, e.y-.03, e.z)), (kae+11, (SX, SY-.05, SZ-.1)), (t.N, (SX, SY-.05, SZ-.1))])
