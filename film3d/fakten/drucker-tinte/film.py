@@ -212,6 +212,10 @@ def s11(t):         # blue goes in, now yellow is missing; last picture leads ba
     b = patrone('blau'); b.scale = (.115,)*3; b.location = (X[1], py, zt-.0805); kp.append(b); hd = griffhand(X[1], py, zt); B = gruppe([b, hd], (0, 0, 0), 'schub'); hs = [o for o in hd.children_recursive if not o.hide_render]
     key(B, 'location', [(1, (0, 0, .046)), (C, (0, 0, .046)), (dr-3, (0, 0, .034)), (dr, (0, 0, -.004)), (dr+2, (0, 0, 0)), (Z, (0, 0, 0))], 'rein'); hz = 14; key(hd, 'location', [(1, (0, 0, 0)), (dr+5, (0, 0, 0)), (dr+hz, (-.02, .06, .15)), (Z, (-.02, .07, .17))], 'weich')
     zeigen(kp+hs, [(1, False), (C, True), (Z, False)])
+    for l in gesichtslicht((X[1], py, zt+.09), .45):          # the hand gets the same light as his face in the pictures before
+        w_ = l.data.energy
+        for f, v in ((1, 0), (C, w_), (Z, 0)): l.data.energy = v; l.data.keyframe_insert('energy', frame=f)
+        kurve = l.data.animation_data.action; [setattr(k_, 'interpolation', 'CONSTANT') for c_ in kurve.layers[0].strips[0].channelbags[0].fcurves for k_ in c_.keyframe_points]
     ruetteln(D['g'], lambda f: 1. if dr+3 < f < dr+10 else 2.2*feder(f, ge+10, 3, 1.) if f >= ge+10 else 0, L0, .0016, t.N)
     if not OHNE:
         vor = set(bpy.data.objects); h, e, Mo = karim_sitzt(t, .42); p = patrone('blau'); p.data.transform(Matrix.Translation((0, 0, -min(v.co.z for v in p.data.vertices)))); p.scale = (.125,)*3; Mo.attach(h, p, 'R', 'offen', fingers=False, offset=OF); a = {**POSES['hand_offen']['arm_R'], 'at': AT, 'dir': (.10, -.97, .06), 'palm': (0, .06, 1), 'curl': (6, 7, 9, 12), 'spread': 2}      # stands on the open palm
