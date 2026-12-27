@@ -2,6 +2,8 @@
 
 > Vom Nutzer über die Zentrale am 26.12.2026 (bewegung20), für alle Stile und Kanäle. Geht älteren Anleitungen vor. Jeder Unterchat bekommt diese Datei vollständig. **Ohne zusätzliche Reparaturrunden:** von Anfang an richtig bauen. Fertige und schon geplante Videos bleiben, wie sie sind, außer der Nutzer sagt es. Was gerade gebaut wird, ab dem jetzigen Schritt so machen, laufende Rechnungen nicht wegwerfen.
 
+> **Regel 10, echte Physik und Natur (Nutzer über die Zentrale, 27.12.):** `PHYSIK.md` gehört dazu und ist genauso Pflicht, Helfer `film/physik.py`. „Dass alles sehr natürlich und echt aussieht.“ Für neue Filme und solche in Arbeit ab dem jetzigen Schritt.
+
 **Ziel:** Alles sieht natürlich und logisch aus, klingt hochwertig, der Nutzer sieht keine Fehler.
 
 ## A. Logik
