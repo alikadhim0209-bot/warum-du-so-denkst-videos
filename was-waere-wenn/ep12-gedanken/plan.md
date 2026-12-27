@@ -160,3 +160,11 @@ ffmpeg -i roh.mp4 -an -c:v libx264 -preset slow -crf 17 -x264-params keyint=600:
 ## Feste Regel von Ali (27.12., über das Büro)
 „WICHTIG: Man darf nicht erkennen, dass es KI ist. Menschen, Erde und Bewegungen sehen echt und natürlich aus.“ Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen. Die KI-Kennzeichnung bei den Plattformen bleibt eingeschaltet.
 Vor jedem Zeigen prüfen: Hände und Griffe, Füße auf dem Boden, Ackerboden und Mais, Figuren stehen nie starr, keine kleinen Bildfehler.
+
+## Vier Sätze nach NEU_ANFUEHLEN.md
+- **Neu:** Deine Gedanken hängen als Bild über dir, und nur du siehst sie nicht.
+- **Falsch geglaubt:** Verstecken macht einen Gedanken klein. Hier macht es ihn größer.
+- **Uhr:** Der Mähdrescher fährt 6 km/h, bis zu dir sind es 200 Meter, also zwei Minuten.
+- **Beweis:** Der Eisbär-Versuch von 1987 (Kapitel mit Jule): fünf Minuten nicht an einen Eisbären denken, es klingelte mehr als ein Mal pro Minute.
+
+Alle vier stehen schon im Skript, der Text bleibt.
