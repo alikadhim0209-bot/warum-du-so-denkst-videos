@@ -199,6 +199,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
         t = time.time(); common.reset(); sc = bpy.context.scene; sc.render.fps = FPS; H = {}; M = {k: tuple(v) for k, v in P['marks'].items()}
         for i, a in enumerate(s['actors']):
             h = AC.actor(a['key'], a['outfit'], pose='sitzt' if M[a['mark']][4] == 'sit' else 'steht', seed=1+i, detail='close' if s.get('size') == 'gross' and a['key'] == s['focus'] else 'mid'); AC.place(h, M[a['mark']]); H[a['key']] = h
+            if a.get('fuss') and (h.spec or {}).get('pose'): p_ = h.spec['pose']; h.spec = dict(h.spec, pose=dict(p_, **{q: (p_[q][0], p_[q][1]+a['fuss'], *p_[q][2:]) for q in ('foot_L', 'foot_R') if q in p_}))      # fuss = metres: shoes further back (under the chair), away from the feet of the table
         bpy.context.view_layer.update(); print(s['id'], 'actors built', round(time.time()-t), 's', flush=True)
         c = P['cam']; foc = AC.eyes(H[s['focus']]) if s.get('focus') else Vector(c[4]); cam = cam_obj((Vector(c[0]), Vector(c[1]), c[2], c[3], foc)); T = e['T']
         for a in s['actors']: d = AC.eyes(H[a['key']])-eye_of(a['key'], M[a['mark']])[0]; print(f"  eyes {a['key']} {a['mark']}: off by {d.x:.3f} {d.y:.3f} {d.z:.3f} m", flush=True)
