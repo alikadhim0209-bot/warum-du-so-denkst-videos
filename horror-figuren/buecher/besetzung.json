@@ -580,5 +580,27 @@
    "name": "Oma Hilde - Es war einmal",
    "figur": "die echte Oma hinter der Tür, absichtlich dieselbe Stimme"
   }
+ },
+ "gast": {
+  "du": {
+   "voice_id": "ntwcx49ZcqEarZ2so6jP",
+   "name": "Nico - Laid-back Storyteller",
+   "figur": "Du, 26"
+  },
+  "lena": {
+   "voice_id": "jT8mmBPqq9y1EwCWYWKS",
+   "name": "Emily E. First-Person Games & Hörbücher",
+   "figur": "Lena, 25"
+  },
+  "mutter": {
+   "voice_id": "9VojQrRhoFFUbqyNRsxF",
+   "name": "Kathy Calm - Deep Tone Meditational",
+   "figur": "Lenas Mutter, 54"
+  },
+  "enno": {
+   "voice_id": "MWiQPmyHkBd29kLWn9T1",
+   "name": "Axel Jones - Deep & Mystical",
+   "figur": "Onkel Enno"
+  }
  }
 }
