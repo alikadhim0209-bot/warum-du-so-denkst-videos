@@ -60,7 +60,7 @@ def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
 RAUM = {'haus': (.9, 3600, .20), 'zimmer': (.45, 4200, .12), 'schrank': (.16, 2600, .10), 'draussen': (.7, 2600, .06), 'auto': (.12, 3400, .10), 'bruecke': (1.5, 2400, .10)}; _r = {}   # Nachklang s, Helligkeit, Anteil
 ORT = {**{b: 'haus' for b in 'KUECHE FLUR TREPPE BLICK_KUECHE HANDY1 HANDY2 HANDY3 RUECKEN_NAH PFANNE UMDREHEN GESICHT RENNEN_FLUR'.split()}, **{b: 'zimmer' for b in 'ZIMMERTUER SCHRANK SCHRANK_ZU FINGER HERAUS ZURUECK ZWEITE STARREN FENSTER'.split()}, **{b: 'schrank' for b in 'IM_SCHRANK LAMELLEN_INNEN HALS'.split()},
        **{b: 'auto' for b in 'HECK HECK_SPRUNG WAGEN_INNEN DECKE KRALLEN FUNK FAHRERSITZ LOSFAHREN FUNKGERAET FAHREN LENKRAD WALD_NEBEN'.split()}, **{b: 'bruecke' for b in 'BRUECKE_WEIT BRUECKE_STEHT GEISEL AUSSTEIGEN POLIZEI_BRUECKE DROEHNEN UMARMUNG KOMMT_ZU_DIR GEPACKT FEUER FEUER_STILL TRAEGER FLUSS SCHLUSS'.split()}}
-EORT = dict(TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', GURT='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
+EORT = dict(SUMMEN='haus', BRUELLEN='draussen', TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', GURT='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
 def szene(t): z, n = altz(N_(t)); return n or next((b['bild'] for b in reversed(P['bilder']) if b['a'] <= z + .01), '')
 def wo(t): n = szene(t); return EORT.get(n) or ORT.get(n, 'draussen')
 def fahne(ort, seite):
@@ -127,12 +127,13 @@ def flaeche(a, b, name, g, lo=None, hi=None, von=0, ein=.4, aus=.6, pan=0, ziel=
 def schwelle(t0, t1, x, g, pan=0, nass=1): G(t0, x[:int((t1 - t0)*SR)], g, pan, nass)
 # Kueche: Summen in Strophen, jedes Mal andere Reihenfolge; Pfanne
 s0, s1 = alle('summen'); SU = [(0.3, 4.98), (5.7, 8.25), (8.9, 11.3), (11.9, 14.35), (14.85, 17.6)]; t = s0 + .05; i = 0
-for j in [0, 1, 2, 3, 4, 2, 0, 4, 1, 3, 0, 2]:
+_su = K('summen', .3, 4.98, 90, 3200, ein=.03, aus=.12); _sn = np.arange(len(_su))/SR; _sk = np.interp(_sn, [0, 1.15, 1.6], [2.2, 2.2, 1]).astype(F4); leg(sum_, I('SUMMEN', .1), _su*(_sk if _su.ndim == 1 else _sk[:, None]), .062, .1, 'haus', 1.5); t = s0 - 1.2 + 4.68 + .62   # erst summt sie allein, dann leiser unter dem Satz
+for j in [1, 2, 3, 4, 2, 0, 4, 1, 3, 0, 2]:
     a, b = SU[j]; b = min(b, a + s1 - t)
     if b - a < .15: break
     nah = np.interp(t, [0, 11, 13, 37, 38], [.062, .062, .085, .092, .110]); leg(sum_, t, K('summen', a, b, 90, 3200, ein=.03, aus=.05 if t + b - a > s1 - .02 else .12), nah, .1, 'haus', 1.5); t += b - a + (.62, .8, .55)[i % 3]; i += 1
 # kein Teppich: nah und hell nur, wo man sie sieht; sonst leise und dumpf von unten, bei den Handybildern fast weg, hinter der Zimmertuer nur ein Rest
-(p0, p1), (p2, p3) = EV['pfanne']; PF = [(p0, .024, 4600), (za('e2') - .2, .007, 1500), (za('e4'), .011, 2200), (za('e5') - .2, .004, 1100), (za('e8'), .010, 2000), (za('e12') - .1, .030, 5000), (zb('e12') + .3, .010, 2000), (za('e13') - .2, .004, 1100), (za('wesen3') - .2, .010, 2000), (za('e19'), .005, 1300), (e('tuer_knall'), .005, 700), (p1, 0, 0), (p2, .016, 1500), (p3 - 2.5, .007, 1000), (p3, 0, 0)]
+(p0, p1), (p2, p3) = EV['pfanne']; PF = [(p0, .024, 4600), (za('e2') - .2, .007, 1500), (za('e4'), .011, 2200), (za('e5') - .2, .004, 1100), (za('e8'), .010, 2000), (za('e12') - .1, .030, 5000), (zb('e12') + .3, .010, 2000), (za('e13') - .2, .004, 1100), (za('wesen3') - .2, .010, 2000), (za('e19'), .005, 1300), (e('tuer_knall'), .005, 700), (p1, 0, 0), (p2 - 1.05, .034, 2600), (za('e28') + .3, .016, 1500), (p3 - 2.5, .007, 1000), (p3, 0, 0)]
 for n, ((a, g, hi), (b, _, _)) in enumerate(zip(PF, PF[1:])):
     if g: flaeche(max(0, a - .15), b + (.15 if b not in (p1, p3) else 0), 'pfanne', g, 180, hi, .8 + (n*3.1) % 12, .3 if n else .8, .10 if b == p1 else .3 if b != p3 else 1.5, .12)
 G(za('e12') + 2.0, K('pfanne', .4, 1.4, 180, 5200, ein=.05, aus=.4), .10, .1)
@@ -147,8 +148,8 @@ for n in range(int((e('kind_rennt', 1) - e('kind_rennt'))/.27)): tritt(e('kind_r
 G(e('tuer_auf_kind'), K('klinke_1'), .22, .1); G(e('tuer_knall'), K('tuer_knallt'), .75, 0, 1.2); G(e('tuer_knall'), schlag(48, 1.2, .3), .36)
 for n, t in enumerate((.9, 2.2)): G(e('tuer_knall', 0, t), K('atem_frau', *((.1, .9) if n else (1.5, 2.2)), 300, 4500, tempo=1.25), .05, 0, .2)      # eigener Atem, dann nichts
 schwelle(e('klinke'), e('klinke', 1), K('klinke_ruettelt', 0, 1.6, hi=3500, aus=.2), .20)
-for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0, 3.2), (17.6, 19.0, 1.0), (21.3, 23.0, 4.4)): G(e('kratzen', 0, a), K('kratzen_1', von, von + b - a, 200, 2600, ein=.1, aus=.25), .10 if a < 10 else .055, -.15)
-schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
+for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0, 3.2), (17.6, 19.0, 1.0), (21.3, 23.0, 4.4)): G(e('kratzen', 0, a), K('kratzen_1', von, von + b - a, 200, 2600, ein=.1, aus=.25), .10 if a < 10 or a > 21 else .055, -.15)
+G(92.55, K('tuer_knarrt', .4, 1.55, 200, 5000, ein=.05, aus=.25), .28, .35); schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
 # Im Schrank
 G(106.78, K('tuer_zu', hi=1800), .12, -.1)
 # Herz, das auch auf dem Handy zu hoeren ist: einzelne Schlaege aus herzschlag_handy (langsam) und herzrasen_handy (schnell), Anschlag genau auf dem Takt
@@ -191,7 +192,7 @@ for a in (0, 1.05, 2.0): G(e('schreien_oben', 0, 5.0 + a), K('schaufel_erde_2' i
 for n, t in enumerate(alle('tippen')): G(t, K('lichtschalter_2' if n % 2 else 'lichtschalter_4', 0, .1, 900, 5000, tempo=1.7), .05, .1, .2)
 schwelle(e('klingelt'), e('klingelt', 1), K('freiton_1', .2, 2.2, 350, 3100, aus=.05), .06, .12, .3); G(e('abgehoben'), K('hoerer_ab', 0, .3, 350, 3100), .06, .12, .3)
 # Das Doppelwesen kommt
-bruell(e('bruellen'), 0, .34, 1500, .80, e('bruellen', 1) - e('bruellen'), 0, 2.2)
+bruell(e('bruellen'), 0, .40, 2400, .80, 3.8, 0, 2.2)   # erst gut 1,5 s allein, dann leiser unter dem Satz
 for n, t in enumerate(alle('poltern')): G(t, K('koerper_faellt_%d' % (1, 2, 4)[n % 3], hi=700), .30 + .05*n, 0, 1.8); G(t, schlag(48 + 3*(n % 2), .5, .05), .18 + .03*n)
 G(e('haustuer_knall', 0, .06), K('glas_zerbricht_1'), .30, .2); G(e('haustuer_knall', 0, .5), K('schlaege_schrank', 1.4, 2.6, 200, 4000), .14, -.2)
 for n in range(3): G(e('haustuer_knall', 0, 4.6 + .35*n + .1*(n % 2)), K('kratzen_1', 1 + n, 1.3 + n, 500, 4500, ein=.02), .08, .1*n - .1)
@@ -293,7 +294,7 @@ def jagdlaut(a, b, g, von=0, hi=6000, nahbei=3.0, name='jagdlaute'):
     y = y[:m]; k = np.arange(m)/SR + a; b_ = np.arange(int(a*30), int(b*30) + 2); d = [WEG.get(int(j)) for j in b_]; letzt = next((v for v in d if v), (6., 0.)); D_ = []
     for v in d: letzt = v or letzt; D_.append(letzt)
     gn = np.interp(k*30, b_, [min(1.4, (nahbei/max(1., v[0]))**1.1) for v in D_]); pn = np.interp(k*30, b_, [v[1]*.75 for v in D_]); y = raute(y*gn, .25, .35); w = np.stack([y*np.sqrt((1 - pn)/2)*1.414, y*np.sqrt((1 + pn)/2)*1.414], 1)*g; i = int(a*SR); fx[i:i + m] += w[:max(0, N - i)].astype(F4)
-jagdlaut(e('doppel_rennt'), e('doppel_rennt', 1), .30, 0); jagdlaut(e('wagen_faehrt', 0, .5), 254.4, .34, 3, 2400, 4.5); jagdlaut(302.4, 307.6, .26, 6, 4200); jagdlaut(422.2, 431.2, .30, 1.5, 2200, 3.5); jagdlaut(505.0, nach(I('KAMPF', 0), 1.0), .34, 4)
+jagdlaut(e('doppel_rennt'), e('doppel_rennt', 1), .30, 0); jagdlaut(e('wagen_faehrt', 0, .5), 254.4, .34, 3, 2400, 4.5); jagdlaut(302.4, 307.6, .26, 6, 4200); jagdlaut(420.9, 431.2, .30, 1.5, 2200, 3.5); jagdlaut(505.0, nach(I('KAMPF', 0), 1.0), .34, 4)
 # ---------------------------------------------------------------- Haus: Treppe, Tuer, Schrank, Seitschritte
 for l in (.45, .95): schritt(I('TREPPE_HOCH', l), 'holz', .10)
 for l in (1.45, 1.75, 2.05, 2.35): schritt(I('TREPPE_HOCH', l), 'holz', .13)
