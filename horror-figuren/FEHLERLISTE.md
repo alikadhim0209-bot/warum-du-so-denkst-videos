@@ -76,3 +76,4 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 45. Alles ist logisch, und am Ende versteht man, was das Böse war.
 46. Das Ende ist gruselig, nie lahm.
 47. Alte Videos neu bauen: Original zuerst ganz ansehen und nah dran bleiben.
+54. Logik-Durchgang vor dem Zeigen: Tabelle je Einstellung, wer wo ist, steht oder sitzt, was er in der Hand hat, Kleidung, Türen, Fenster, Tiere, Autos. Zwischen zwei Einstellungen springt nichts: Wer steht, steht danach noch, oder man sieht, wie er sich setzt. Abstände bleiben (wer durch einen Tisch getrennt ist, steht nicht plötzlich daneben). Jeder Weg hinaus oder hinein ist zu sehen. Was eine Regel oder ein Satz sagt, darf das Bild nicht widerlegen. Eine Jacke behält ihre Farbe auch im Dunkeln erkennbar. (Ali, 27.12., Nachahmer: „kuck die normal Fehler an. Sachen die unlobische machen ne komplette Analyse“)
