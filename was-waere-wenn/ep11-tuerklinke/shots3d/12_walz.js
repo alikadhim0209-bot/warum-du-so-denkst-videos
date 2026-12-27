@@ -198,8 +198,8 @@ module.exports = (S, T) => {
 
   // 4b Von oben durch das Hosenbein: Cordroehre, unten am Saum DUs Finger und DUs Gesicht · Augen wandern einmal den ganzen Rand ab, bleiben an uns haengen, blinzeln · neu: der Saum geht weiter auf
   S([1, 'zwei'], AK, f('c_du'), k => {
-    k.weg([.2, .34, 'lin']); k.hand(3, .8); k.schaerfe(.8, 12); k.sfx('stoff', 0, .6, { dist: 1.2, dumpf: .3 }); k.sfx('atem', .5, .3, { dist: 1.2, dumpf: .3 }); tueren(k); const a = clamp((k.t - .1) / .75) * 6.6;
-    du(k, DU, { blick: 103, arms: 'down', emo: miene(k, [[0, 14, 2, 0, .05, 12], [.8, 18, 3, 0, .2, 13], [1.15, 12, 4, 0, .7, 24]], 'open'), look: k.t < .85 ? [Math.sin(a) * .75, -Math.cos(a) * .6 * clamp(k.t * 6)] : [0, -.1], tilt: [[0, -5], [1.2, 6]], noblink: k.t < .95 ? 1 : 0 }); roehre(k, H.gl(k.t / .7));
+    k.weg([.2, .34, 'lin']); k.hand(3, .8); k.sfx('stoff', 0, .6, { dist: 1.2, dumpf: .3 }); k.sfx('atem', .5, .3, { dist: 1.2, dumpf: .3 }); tueren(k); const a = clamp((k.t - .1) / .75) * 6.6;
+    du(k, DU, { weich: 0, blick: 103, arms: 'down', emo: miene(k, [[0, 14, 2, 0, .05, 12], [.8, 18, 3, 0, .2, 13], [1.15, 12, 4, 0, .7, 24]], 'open'), look: k.t < .85 ? [Math.sin(a) * .75, -Math.cos(a) * .6 * clamp(k.t * 6)] : [0, -.1], tilt: [[0, -5], [1.2, 6]], noblink: k.t < .95 ? 1 : 0 }); roehre(k, H.gl(k.t / .7));
   });
 
   // 5 Acht Knoepfe gross, einer nach dem anderen blinkt im Lampenlicht · die Weste haengt noch nach · Kamera gleitet hoch
@@ -218,20 +218,17 @@ module.exports = (S, T) => {
 
   // 8 Mamas Zeigefinger geht ueber die acht Knoepfe, je Knopf ein Tipp · der letzte bekommt zwei
   S([3, 'Acht'], AK, f('c_stoff'), k => {
-    const E = k.we('Tag') + .1, d = E / 8.4, n = clamp(Math.floor(k.t / d), 0, 7), v = clamp((k.t - n * d) / d), ord = [0, 1, 2, 3, 7, 6, 5, 4]; k.weg([.98, .8, 'lin']); k.hand(2.5, .8); for (let i = 0; i < 8; i++) k.sfx('tippen', i * d + d * .45, .22, { dist: 1.5, dauer: .09, dumpf: .5 });
+    const E = k.we('Tag') + .1, d = E / 8.4, n = clamp(Math.floor(k.t / d), 0, 7), v = clamp((k.t - n * d) / d), ord = [0, 1, 2, 3, 7, 6, 5, 4]; k.weg([.98, .84, 'lin']); k.cam([[0, 825, 610, 1.17], [k.d, 835, 600, 1.17]]); k.hand(2.5, .8); for (let i = 0; i < 8; i++) k.sfx('tippen', i * d + d * .45, .22, { dist: 1.5, dauer: .09, dumpf: .5 });
     const q = i => { const [y, z] = C.KNOPF(ord[clamp(i, 0, 7)]); return [.2, .82 + y, 1.85 + z]; }, a = q(n - 1), b = q(n), w = H.gl(v / .45), P0 = [0, 1, 2].map(i => H.mix(a[i], b[i], w)); P0[0] += .03 * Math.sin(Math.PI * clamp(v / .45)); { const tu = C.nilstuer(k); tu.davor(); } C.kluft(k, { schwung: .06, glanz: { nr: ord[n], u: v > .4 ? Math.sin(Math.PI * clamp((v - .4) / .6)) * .6 : 0 } });
-    const p = k.p3(...P0); zeigt(k, [p.x, p.y], (px, o) => mama(k, [.66, 1.62], { ...o, tiefe: -.5, s: 1.12, zu: [.17, .82], arms: { L: [.2, .92, 'relax'], R: [.1, .1, 'point', 0, 'front', undefined, .6] }, greif: { R: { px, k: 1 } }, emo: 'neutral', look: [0, .15] }), 'R'); staub(k, 10);
+    const p = k.p3(...P0); zeigt(k, [p.x, p.y], (px, o) => mama(k, [.66, 1.5], { ...o, tiefe: -.5, s: 1.34, zu: [.17, .82], arms: { L: [.2, .92, 'relax'], R: [.1, .1, 'point', 0, 'front', undefined, .6] }, greif: { R: { px, k: 1 } }, emo: 'neutral', look: [0, .15] }), 'R'); staub(k, 10);
   });
 
-  // 9 DU zeigt auf die Weste und zaehlt nach, meint die Frage ganz ernst · Finger wandert von Knopf zu Knopf · Brauen hoch
-  S(4, AK, f('c_gesicht', { off: -.08 }), k => { const p = k.w('Pause'); k.weg([.3, .62, 'lin']); k.hand(3, .8); k.schaerfe(1.8, 5); tueren(k); k.sfx('stoff', .1, .3, { dist: 2 });
-    const tp = Math.max(0, Math.sin(Math.PI * clamp((k.t - .45) / .24))) + Math.max(0, Math.sin(Math.PI * clamp((k.t - .85) / .24))), b = k.t > .75 ? 1 : 0; C.kluft(k, { hose: false }); const [ky, kz] = C.KNOPF(b), zp = [.2, .82 + ky, 1.85 + kz];
-    du(k, [.6, .3], { tiefe: -.3, zu: [[0, WE], [p + .1, WE], [p + .5, MA]], arms: [[0, { L: [.2, .92, 'relax'], R: [.3, .2, 'point', 0, 'front', undefined, .5] }], [p + .75, 'down']], greif: { R: { welt: zp, k: [[0, .3], [.3, 1], [p + .7, 1], [p + .95, 0]] } }, abstand: 2, dx: -6 * tp, emo: miene(k, [[0, 12, 3, 0, .1, 15], [p, 15, 2, 0, .1, 13], [p + .7, 2, 0, .1, 0, 18]], 'open'), look: [[0, .5, -.2], [p, .5, -.1], [p + .15, 0, -.3]], tilt: [[0, 0], [p, 8]] }); staub(k); });
-
-  // 10 Beide und die Tuer: Mama laesst die Weste los, sieht DU an, dann kurz zur Tuer · DU wird steif, sieht auf den eigenen Schuh · unter der Tuer Licht · Diele
-  S(5, AK, f('kluft', { off: -.12 }), k => { const g = k.w('geklopft'); k.weg([.95, .45, 'sanft']); k.hand(3, .8); k.sfx('diele', g + .2, .3, { dist: 3, dumpf: .4 }); const t = C.nilstuer(k); t.davor(); karton(k); C.kluft(k);
-    mama(k, MA, { zu: [[0, WE], [.1, WE], [.6, DU]], arms: [[0, 'front'], [.4, 'hips']], emo: [[0, 'neutral'], [.4, 'annoyed'], [g + .3, 'worried']], look: [[0, 0, .2], [.2, 0, .3], [g + .35, 0, .3], [g + .5, .35, 0]] });
-    du(k, [.72, -.2], { zu: [[0, MA], [g + .1, MA], [g + .6, [.75, -.9]]], emo: miene(k, [[0, -2, 0, .15, 0, 19], [g - .1, 0, 2, .12, 0, 19], [g + .25, 11, 17, .04, -.2, 17]]), look: [[0, 0, -.3], [g, 0, -.3], [g + .15, .5, .5]], pitch: [[g, 0], [g + .5, .25]] }); staub(k); });
+  // 9 Beide an der Kluft: DU tippt zweimal in Richtung Knoepfe, fragt ganz ernst · Mama wischt weiter, sieht bei „Pause" langsam zu DU · dann „nicht geklopft": DU wird steif, der Blick rutscht zum eigenen Schuh, ihrer kurz zur Tuer · unter der Tuer Licht, Diele
+  S(4, AK, f('kluft', { off: -.08 }), k => { const p = k.w('Pause'), z = k.l(5), g = k.w('geklopft'); k.weg([0, .72, 'sanft']); k.hand(3, .8); k.sfx('stoff', .1, .3, { dist: 2 }); k.sfx('diele', g + .2, .3, { dist: 3, dumpf: .4 }); const t = C.nilstuer(k); t.davor(); karton(k);
+    const tp = Math.max(...[.42, .82].map(q => Math.sin(Math.PI * clamp((k.t - q) / .3)))), zp = k.p3(.2, .82 + C.KNOPF(1)[0], 1.85 + C.KNOPF(1)[1]), ab = 350 - 46 * tp; C.kluft(k, { schwung: .05 });
+    mama(k, [.88, 1.4], { zu: [[0, WE], [p + .1, WE], [p + .6, DU]], arms: [[0, 'front'], [z, 'hips']], emo: miene(k, [[0, 3, 0, .12, 0, 19], [p + .3, 6, 0, .16, 0, 18], [z, 5, -4, .1, -.1, 18], [g, 8, 6, .1, -.15, 19], [g + .5, 9, 20, .1, -.4, 20]]), look: [[0, 0, .3], [p, 0, .3], [p + .15, .1, .2], [g + .35, 0, .3], [g + .5, .35, 0]] });
+    const M = miene(k, [[0, 12, 3, 0, .1, 15], [p, 15, 2, 0, .1, 13], [p + .6, 2, 0, .06, 0, 18], [g - .1, 2, 2, .06, 0, 18], [g + .25, 11, 18, .1, -.25, 17]], 'open');
+    zeigt(k, [zp.x - 25 + 14 * tp, zp.y + ab], (px, o) => du(k, [.6, 0], { ...o, zu: [[0, WE], [p, WE], [p + .5, MA], [g + .1, MA], [g + .6, [.75, -.9]]], arms: [[0, { L: [.3, .3, 'point', 0, 'front', undefined, .5], R: [.2, .92, 'relax'] }], [p + .7, 'down']], greif: { L: { px, k: [[0, .2], [.32, 1], [p + .6, 1], [p + .95, 0]] } }, emo: M, look: [[0, .1, -.35], [p, .1, -.35], [p + .15, .3, -.3], [g, 0, -.3], [g + .15, .5, .5]], pitch: [[g, 0], [g + .5, .25]], tilt: [[0, 0], [p, 6], [p + .7, 0]] })); staub(k); });
 
   // 11 DU nah, wechselt schnell das Thema: Haende in die Aermel, Blick springt zurueck zu Mama · zu munter
   S(6, AK, f('c_du', { off: -.08 }), k => { k.weg([0, .3, 'lin']); k.hand(3, .8); k.schaerfe(1.4, 6); tueren(k);
@@ -252,7 +249,7 @@ module.exports = (S, T) => {
     du(k, DU, { zu: MA, emo: [[0, 'happy'], [.9, 'smile']], look: [0, -.3], tilt: [[0, -3], [.7, 4]], squash: [[0, 0], [.25, -.03], [.5, .02], [.75, 0]] }); staub(k, 12); });
 
   // 17 Mama sagt es zur Weste: eine Hand liegt still darauf, vor „Tag" schluckt sie, sieht nicht hoch · es faellt ihr schwer · neu: die Finger schliessen sich um den Stoff
-  S(10, AK, f('c_mama', { off: -.12 }), k => { const j = k.w('Jahren'), t = k.w('Tag'); k.weg([.58, .76, 'lin']); k.hand(2, .7); k.schaerfe(1.6, 6); k.sfx('stoff', t, .3, { dist: 1.5 }); C.kluft(k, { hose: false });
+  S(10, AK, f('c_mama', { off: -.12 }), k => { const j = k.w('Jahren'), t = k.w('Tag'); k.weg([.5, .66, 'lin']); k.hand(2, .7); k.schaerfe(1.6, 6); k.sfx('stoff', t, .3, { dist: 1.5 }); C.kluft(k, { hose: false });
     mama(k, [.76, 1.26], { tiefe: -.75, arms: [[0, { L: [.2, .3, 'flach', 0, 'front', undefined, .5], R: [.2, .92, 'relax'] }], [t, { L: [.2, .3, 'fist', 0, 'front', undefined, .5], R: [.2, .92, 'relax'] }]], greif: { L: { welt: [.22, .89, 1.34], k: 1 } }, emo: miene(k, [[0, 6, 8, .16, -.05, 19], [j, 7, 14, .2, -.2, 19], [t + .1, 8, 24, .26, -.55, 21]], 'half', .6), look: [[0, 0, .4], [j, 0, .4], [j + .3, .15, .55], [t, 0, .5]], pitch: [[0, .12], [t, .22]] }); staub(k, 10); });
 
   // 18 NUR DUs Gesicht: Das Laecheln steht noch. Erst gehen die Augen, dann die Brauen, dann ein Mundwinkel nach dem anderen · dann „Aber Weihnachten kommt er." wie eine Feststellung, die Augen suchen in Mamas Gesicht · nur die Uhr, ganz leise Musik
@@ -265,7 +262,7 @@ module.exports = (S, T) => {
 
   // 20 DU, naeher: Handy kommt ins Bild, Daumen schon darauf, Licht vom Schirm am Kinn · die Loesung ist ganz einfach
   S(13, AK, f('c_du', { off: -.14 }), k => { const h = k.w('halt'); k.weg([.3, .5, 'lin']); k.hand(1.8, .6); k.schaerfe(1.3, 7); k.sfx('stoff', .02, .4, { dist: 1.5 }); k.sfx('tippen', .75, .3, { dauer: .3, dist: 1.5 }); tueren(k);
-    du(k, DU, { zu: MA, arms: [[0, 'down'], [.05, { L: [.1, -.02, 'handy', 0, 'front', undefined, .62], R: [.2, .92, 'relax'] }]], hold: { L: HANDY }, emo: miene(k, [[0, 10, 22, .05, -.3, 20], [.35, 12, 12, 0, .2, 22], [h, 12, 16, 0, .25, 23], [k.d, 10, 22, .05, -.05, 20]], 'open'), look: [[0, 0, -.3], [.2, 0, .6], [h - .1, 0, .6], [h + .05, 0, -.32]], traenen: .12 }); staub(k, 8); });
+    du(k, DU, { zu: MA, arms: [[0, 'down'], [.05, { L: [.12, .08, 'handy', 0, 'front', undefined, .62], R: [.2, .92, 'relax'] }]], hold: { L: HANDY }, emo: miene(k, [[0, 10, 22, .05, -.3, 20], [.35, 12, 12, 0, .2, 22], [h, 12, 16, 0, .25, 23], [k.d, 10, 22, .05, -.05, 20]], 'open'), look: [[0, 0, -.3], [.2, 0, .6], [h - .1, 0, .6], [h + .05, 0, -.32]], traenen: .12 }); staub(k, 8); });
 
   // 21 Beide nah im Profil: Mama legt die Hand auf das Handy und drueckt es sanft nach unten · DUs Arm gibt nach · beide sehen auf die Hand, dann sie zuerst weg · kein Trost mit Worten
   S(14, AK, f('kluft', { off: -.12 }), k => { const o = k.w('ohne'), s = o + .1; k.weg([.5, .7, 'lin']); k.cam([[0, 960, 600, 1.04], [k.d, 960, 620, 1.09]]); k.hand(1.8, .6); k.sfx('stoff', .1, .35, { dist: 1.6 }); const t = C.nilstuer(k); t.davor(); karton(k); C.kluft(k);
@@ -286,9 +283,9 @@ module.exports = (S, T) => {
   S([15, 'So'], AK, f('c_du'), k => { k.weg([.7, .9, 'lin']); k.hand(1.8, .6); k.schaerfe(1.3, 7); tueren(k); const u = clamp(k.t / .8), a = 6.283 * u - 1.6;
     du(k, [.8, .08], { blick: 58, kopf: 4, arms: 'down', emo: miene(k, [[0, 10, 22, .04, -.35, 20], [.8, 9, 27, .12, -.12, 17], [1.1, 8, 26, .14, 0, 14]], 'open'), look: k.t < .8 ? [-.25 - .22 * Math.cos(a), -.05 + .18 * Math.sin(a)] : [[.8, -.25, -.05], [1.05, -.1, .3]], traenen: .18 }); staub(k, 8); });
 
-  // 25 Vom Fenster aus: Mama sieht an der Weste vorbei hinaus in den Abend, knapp neben der Kamera · eine Hand liegt auf der Weste · die Augen gehen mit, als liefe dort schon jemand · Stimme fast weg · Tiefe des Flurs, Staub
-  S(16, AK, f('c_gesicht', { off: -.1 }), k => { k.weg([.1, .5, 'lin']); k.hand(1.8, .6); k.schaerfe(1.8, 5); k.sfx('stoff', .1, .35, { dist: 1.6 }); tueren(k); C.kluft(k, { hose: false });
-    mama(k, [.82, .16], { blick: 96, arms: { L: [.2, .92, 'relax'], R: [.2, .3, 'flach', 0, 'front', undefined, .5] }, emo: miene(k, [[0, 8, 20, .06, -.3, 20], [1.6, 11, 25, .02, -.45, 20]]), look: [[0, .35, .1], [.12, .35, .1], [.3, .1, -.25], [1.2, .1, -.25], [1.35, -.12, -.2]], traenen: [[.4, 0], [1.8, .15]], pitch: -.05 }); staub(k, 16); });
+  // 25 Vom Fenster aus: Mama sieht an der Weste vorbei hinaus in den Abend, knapp neben der Kamera, Abendlicht am Haar · die Haende halten sich gegenseitig · die Augen gehen mit, als liefe dort schon jemand · Stimme fast weg · Tiefe des Flurs, Staub
+  S(16, AK, f('c_gesicht', { off: -.1 }), k => { k.weg([.2, .8, 'lin']); k.hand(1.8, .6); k.schaerfe(2.3, 5); k.sfx('stoff', .1, .35, { dist: 1.6 }); tueren(k);
+    mama(k, [.82, -.62], { blick: 101, arms: { L: [-.3, .62, 'flach', 0, 'front'], R: [-.26, .6, 'flach', 0, 'front'] }, licht: [-.012, .008, '#d9a8ff', .5], emo: miene(k, [[0, 8, 20, .02, -.3, 20], [1.6, 11, 25, 0, -.45, 20]]), look: [[0, .3, .35], [.15, .3, .35], [.35, .22, -.2], [1.2, .22, -.2], [1.35, .05, -.25]], traenen: [[.4, 0], [1.8, .15]] }); staub(k, 16); });
 
   // 25b Zurueck an der Weste: bei „Und dann" sieht sie DU an, bei „nicht" wieder hinunter, die Finger halten den Stoff · Mund kaum offen
   S([16, 'Und'], AK, f('c_mama', { off: -.14 }), k => { const n = k.w('nicht'); k.weg([.45, .74, 'lin']); k.hand(1.8, .6); k.schaerfe(1.8, 5); k.sfx('atem', 0, .3, { dist: 1.8 }); C.kluft(k, { hose: false });
@@ -301,7 +298,7 @@ module.exports = (S, T) => {
   // 27 DU kommt mit zwei Schritten an der Fotowand an, zieht die Klinke aus der Jacke, dreht sie vor dem Bauch · in den Rahmen blitzen auf: Wueste mit roter Tuer, Paris, Eis mit gelber Tuer · DU sieht nur auf die Klinke · neu: jedes Bild mit seinem Klang
   S(17, AK, f('seite', { off: -.35 }), k => { const o = [k.w('jeden') - .1, k.w('Ort') + .12, k.w('Welt')]; k.weg([.34, .52, 'lin']); k.hand(2.5, .7); k.sfx('schritte_flur', .08, .24, { dist: 6 }); k.sfx('schritte_flur', .3, .5, { dist: 2.5 }); k.sfx('schritte_flur', .68, .5, { dist: 2.5 }); k.sfx('stoff', .85, .45, { dist: 2.5 }); k.sfx('sand_schuettet', o[0], .3, { dumpf: .5, dist: 3, dauer: .7 }); k.sfx('ding', o[1], .25, { dumpf: .5, dist: 4 }); k.sfx('pinguin', o[2], .22, { dumpf: .6, dist: 4 });
     bad(k); const t = C.nilstuer(k); t.davor(); C.kluft(k); k.cam([[0, 960, 560, 1.02], [k.d, 975, 575, 1.06]]); const an = i => { const q = k.t - o[i]; return q < 0 ? 0 : clamp(q / .1) * (1 - H.gl((q - .75) / .65)); }; blitz(k, 'd', 'wueste', an(0)); blitz(k, 'b', 'paris', an(1)); blitz(k, 'c', 'eis', an(2));
-    du(k, [[0, .84, -1.12], [.75, .8, -1.86, 'aus']], { blick: [[0, -90], [.55, -80], [1.0, 14]], legs: [[0, 'walk'], [.78, 'stand']], arms: [[0, 'walk'], [.62, { L: [-.12, .42, 'griff', 0, 'front', undefined, .3], R: [.2, .92, 'relax'] }], [1.12, { L: [.02, .62, 'klinke', 0, 'front', undefined, .6], R: [.02, .74, 'flach', 0, 'front', undefined, .55] }]], hold: k.t > 1.12 ? { L: { p: 'klinke', rot: [[1.2, 0], [1.7, 24], [2.3, -14], [2.9, 6]] } } : {}, emo: miene(k, [[0, 8, 22, .1, -.4, 20], [2.3, 9, 27, .16, -.55, 20]], 'open'), look: [[0, 0, .2], [.6, 0, .2], [.75, -.12, .85]], pitch: [[.6, 0], [1.1, .42]] }); staub(k); });
+    du(k, [[0, .84, -1.12], [.75, .8, -1.86, 'aus']], { blick: [[0, -90], [.55, -80], [1.0, 14]], legs: [[0, 'walk'], [.78, 'stand']], arms: [[0, 'walk'], [.62, { L: [-.12, .42, 'griff', 0, 'front', undefined, .3], R: [.2, .92, 'relax'] }], [1.12, { L: [.02, .5, 'klinke', 0, 'front', undefined, .6], R: [.02, .64, 'flach', 0, 'front', undefined, .55] }]], hold: k.t > 1.12 ? { L: { p: 'klinke', rot: [[1.2, 0], [1.7, 24], [2.3, -14], [2.9, 6]] } } : {}, emo: miene(k, [[0, 8, 22, 0, -.4, 20], [.7, 8, 22, 0, -.4, 20], [1.1, 7, 24, .22, -.4, 20], [2.3, 7, 27, .26, -.55, 20]]), look: [[0, 0, .2], [.6, 0, .2], [.75, .05, 1]], pitch: [[.6, 0], [1.1, .7]] }); staub(k); });
 
   // 28 Die Tuer hinten links, Schild, Licht darunter, die Kluft daneben · DU klein davor, von hinten, Klinke haengt in der Hand · hebt sie halb, steckt sie dann in die Jacke, die Hand kommt leer zurueck · nach dem Satz bleiben 0,8 s: nur Uhr und Atem
   S(18, AK, f('c_klein', { off: -.1 }), k => { const e = k.le(18); k.weg([0, 1, 'sanft']); k.hand(2, .6); k.sfx('stille', e, 1, { dauer: k.d - e }); k.sfx('r_uhr', e - .3, .4, { dist: 5 }); k.sfx('diele', e + .15, .2, { dumpf: .7, dist: 4 }); k.sfx('stoff', .3, .25, { dist: 3 }); k.sfx('stoff', 1.55, .5, { dist: 3 });

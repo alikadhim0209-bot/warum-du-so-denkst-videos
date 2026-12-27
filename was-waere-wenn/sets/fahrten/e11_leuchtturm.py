@@ -56,6 +56,6 @@ S_.update({
     # DU auf der Schwelle, Gesicht unter der Krempe, sehr langsam heran (mehrfach genutzt)
     's_c_nah': (_f(((-.55, -2.6, .92), (0, -.5, .72), 33), ((-.26, -1.8, .84), (0, -.5, .74), 35), 1), [_T, _si]),
     # Finger am gelben Zettel auf dem Karton
-    's_c_zettel': (_f(((.12, -2.05, .8), (.5, -.62, .34), 34), ((.42, -1.62, .56), (.64, -.72, .2), 36), 1), [_T, _si]),
+    's_c_zettel': (_f(((.0, -2.8, 1.0), (.3, -.6, .6), 32), ((.42, -1.62, .56), (.64, -.72, .2), 36), 1), [_T, _si]),
 })
 fahrten('e11_leuchtturm', S_ if ANSICHT == 's' else N)

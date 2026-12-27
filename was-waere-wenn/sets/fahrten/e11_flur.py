@@ -57,7 +57,7 @@ elif ANSICHT in ('ak', 'tk'):
     # c_gesicht: von der Tuer aus auf DUs Gesicht, hinten der Flur
     _F('c_gesicht', *zug((.28, 1.55, 1.2), (.76, -.1, 1.0), (.33, 1.3, 1.2), (.76, -.1, 1.02), 29, 2), puppen=[_t])
     # c_ueber: von rechts hinten ueber DUs Schulter, die Hand erscheint neben dem Kopf vor dem Tuerblatt
-    _F('c_ueber', *zug((3.05, .62, 1.5), (-.05, -.02, 1.1), (2.5, .55, 1.45), (-.05, -.02, 1.12), 29, 2), puppen=[P(DU, .62, -.3)], ohne=_r)
+    _F('c_ueber', *zug((3.05, .62, 1.5), (-.05, -.02, 1.1), (2.5, .55, 1.45), (-.05, -.02, 1.12), 29, 4), puppen=[P(DU, .62, -.3)], ohne=_r)
     # c_topf: tief ueber dem Laeufer, DU mit den Toepfen vor der Tuer
     _F('c_topf', *zug((1.85, -2.75, .66), (.52, -.15, .66), (1.7, -2.45, .6), (.5, -.15, .63), 27, 2), puppen=[_t])
     # c_sitz: DU sitzt neben der Tuer an der Wand
