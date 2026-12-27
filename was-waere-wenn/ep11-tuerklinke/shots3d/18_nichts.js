@@ -59,7 +59,7 @@ module.exports = (S, T) => {
   // 12  "Denk nach." DU rutscht mit dem Ruecken an der Tuer herunter, Hut im Schoss. Stille im Kopf: Regen wird leiser
   S(7, M, F('sitz'), k => {
     k.weg([.3, .7, 'lin']); k.hand(3.5); k.mood('keine'); k.sfx('stoff', .15, .6); Q.turmtuer(k); k.prop('hut', { welt: [.52, -.55, 0], s: .95 });
-    du(k, [0, -.3], { blick: -92, legs: [[0, 'stand'], [.12, 'crouch'], [.75, 'sitfloor']], crouch: [[0, 0], [.7, .5], [.75, 0]], arms: 'lap', emo: [[0, 'sad'], [.6, 'd_strain'], [.75, 'think']], pitch: [[0, 0], [.5, .3]], look: [0, .5], squash: [[.5, 0], [.62, .05], [.8, 0]] }); Q.regen(k, .8, { dach: 1 });
+    du(k, [0, -.3], { blick: -58, kopf: -26, legs: [[0, 'stand'], [.12, 'crouch'], [.75, 'sitfloor']], crouch: [[0, 0], [.7, .5], [.75, 0]], arms: 'lap', emo: [[0, 'sad'], [.6, 'd_strain'], [.75, 'think']], pitch: [[0, 0], [.5, .3]], look: [0, .5], squash: [[.5, 0], [.62, .05], [.8, 0]] }); Q.regen(k, .8, { dach: 1 });
   });
   // 13  Rueckblende Strand: Spuren mit Karomuster. Kamera laeuft vom Wasser an ihnen entlang zurueck bis zur alten Kabine
   S([7, 'Die'], 'e11_strand_t', { fahrt: 'e11_strand_t_spuren', ...H.rueck }, k => {
@@ -70,22 +70,22 @@ module.exports = (S, T) => {
   S(8, 'e11_eis_t', { fahrt: 'e11_eis_t_ruettel', ...H.rueck }, k => {
     k.weg([.1, .8, 'lin']); k.hand(3); k.sfx('raum', 0, .4, { was: 'r_eis' }); k.sfx('schritte_schnee', 0, .6, { dauer: 1.6 });
     const t = k.tuer({ welt: [0, .1, .4], freistehend: false, farbe: 'station', oeffnet: 'innen', klinke: 1, ring: 1, auf: [[.1, 0], [.8, .85]], hinter: 'e11_nils_t_ueberdu', schein: '#ffe2b0' });
-    [['pruef1', .45], ['pruef2', 1.25], ['pruef3', 9]].forEach(([n, a], i) => t.figur(n, { welt: i < 2 ? [[a - .3, .12 + i * .15, -.75 - i * .4, .4], [a + 1, .0, 1.3, .4, 'lin']] : [.45, -.95, .4], blick: 92, legs: i < 2 ? 'walk' : 'stand', arms: i < 2 ? { R: [-.05, .35, 'platte', 0, 'front'], L: [.1, .9, 'relax'] } : 'down', hold: i < 2 ? { R: 'klemmbrett' } : undefined, ruhig: true, dx: i === 2 ? Math.sin(k.t * 9) * 5 : 0, emo: 'neutral' })); t.davor();
+    [['pruef1', .45], ['pruef2', 1.25], ['pruef3', 9]].forEach(([n, a], i) => t.figur(n, { welt: i < 2 ? [[a - .3, .12 + i * .15, -.75 - i * .4, .4], [a + 1, .0, 1.3, .4, 'lin']] : [.88, -1.35, .4], blick: 92, legs: i < 2 ? 'walk' : 'stand', arms: { R: [-.05, .35, 'platte', 0, 'front'], L: [.1, .9, 'relax'] }, hold: { R: 'klemmbrett' }, ruhig: true, dx: i === 2 ? Math.sin(k.t * 9) * 5 : 0, emo: 'neutral' })); t.davor();
     k.fx('schneetreiben', { wind: 2, dichte: .3, tiefe: 'vorn' });
   });
   // 15  DUs Augen beginnen zu arbeiten: links, rechts, dann bleiben sie stehen. Der Regen laeuft das Gesicht hinunter
   S([8, 'alte'], M, F('sitz', { off: .1 }), k => {
-    k.weg([.72, 1, 'lin']); k.hand(2.5); k.cam([[0, 960, 560, 1.12], [k.d, 960, 555, 1.2]]); k.sfx('raum', 0, .4, { was: 'r_sturm' }); Q.turmtuer(k); k.prop('hut', { welt: [.52, -.55, 0], s: .95 }); du(k, [0, -.3], { blick: -92, legs: 'sitfloor', arms: 'lap', emo: [[0, 'think'], [.6, 'surprised']], look: [[0, .7, .3], [.2, .7, .3], [.3, -.6, .1], [.55, -.6, .1], [.65, 0, -.2]] }); Q.regen(k, .6, { dach: 1 });
+    k.weg([.72, 1, 'lin']); k.hand(2.5); k.cam([[0, 960, 560, 1.12], [k.d, 960, 555, 1.2]]); k.sfx('raum', 0, .4, { was: 'r_sturm' }); Q.turmtuer(k); k.prop('hut', { welt: [.52, -.55, 0], s: .95 }); du(k, [0, -.3], { blick: -58, kopf: -26, legs: 'sitfloor', arms: 'lap', emo: [[0, 'think'], [.6, 'surprised']], look: [[0, .7, .3], [.2, .7, .3], [.3, -.6, .1], [.55, -.6, .1], [.65, 0, -.2]] }); Q.regen(k, .6, { dach: 1 });
   });
   // 16  Die Klinke im Schloss, dann der Schnitt durch das Tuerblatt: Stift, zweite Klinke. Beide drehen sich gemeinsam · klinke
   S(9, M, F('d_ohr'), k => {
     const z = k.w('zwei') - .1, a = k.w('andere') - .2; k.weg([.7, 1, 'lin']); k.hand(2.5); k.schaerfe(.3, 10); k.sfx('klinke', k.w('hast') - .1, .7); k.sfx('klinke', a, .6); k.cam([[0, 960, 540, 1.02], [k.d, 975, 540, 1.16]]); Q.turmtuer(k, { klinke: 0 });
-    const x = k.kf([[0, 1330], [z, 1330], [a, 960], [k.d, 640, 'io']]); k.draw(c => { const g = c.createLinearGradient(x - 60, 0, x + 700, 0); g.addColorStop(0, 'rgba(24,18,48,.78)'); g.addColorStop(.06, 'rgba(96,58,30,.72)'); g.addColorStop(1, 'rgba(255,205,120,.5)'); c.fillStyle = 'rgba(20,18,50,.55)'; c.fillRect(-60, -60, x, 1200); c.fillStyle = g; c.fillRect(x - 60, -60, 2200, 1200); });
+    const x = k.kf([[0, 1330], [z, 1330], [a, 960], [k.d, 640, 'io']]); k.draw(c => { const g = c.createLinearGradient(x - 60, 0, x + 700, 0); g.addColorStop(0, 'rgba(24,18,48,.78)'); g.addColorStop(.06, 'rgba(96,58,30,.9)'); g.addColorStop(1, 'rgba(232,176,98,.93)'); c.fillStyle = 'rgba(20,18,50,.66)'; c.fillRect(-60, -60, x, 1200); c.fillStyle = g; c.fillRect(x - 60, -60, 2200, 1200); });
     k.prop('e11_stift', { at: [x, 540, 400], s: 6.2, dreh: [[0, 0], [k.w('hast') - .1, 0], [k.w('hast') + .3, 26], [k.w('hast') + .8, 0], [a, 0], [a + .4, 26], [a + 1, 0]], schatten: 0, shadow: 0 });
   });
   // 17 bis 19  Dieselbe Bewegung dreimal: Huette, Kabine, Station. Die verbrauchte Tuer geht auf, dahinter jedes Mal dasselbe warme Zimmer
-  const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg(raum === 'r_wueste' ? [.05, .3, 'lin'] : [.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .1], [.65, .9]], hinter: 'e11_nils_t_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
-    Q.hinterBlatt(k, t, () => t.figur('nilsa', { welt: t.punkt(o.px || .5, 1.75).slice(0, 3), blick: -112, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } })); t.davor(); });
+  const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg(raum === 'r_wueste' ? [.05, .3, 'lin'] : [.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .34], [.5, .95]], hinter: 'e11_nils_t_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
+    Q.hinterBlatt(k, t, () => t.figur('nilsa', { welt: t.punkt(o.px || .66, 1.75).slice(0, 3), blick: -112, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } })); t.davor(); });
   montage(10, 'e11_wueste_t', 'e11_wueste_t_auftakt', { welt: [0, .1, .05], farbe: 'huette' }, 'r_wueste', { px: .95 });
   montage([10, 'Tür'], 'e11_strand_t', 'e11_strand_t_ruettel', { welt: [0, .1, .12], farbe: 'kabine' }, 'r_meer', { h: 2 });
   montage([10, 'verbraucht'], 'e11_eis_t', 'e11_eis_t_ruettel', { welt: [0, .1, .4], farbe: 'station' }, 'r_eis', { h: 3 });
@@ -101,6 +101,6 @@ module.exports = (S, T) => {
   // 25  "Fast alles." DU sieht die eigene Hand an, die Faust schliesst sich langsam. Der Wind faellt weg. 1,2 s
   S(12, M, F('d_profil', { lead: .5 }), k => {
     const e = k.le(12); k.weg([.35, 1, 'sanft']); k.hand(2); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_sturm' }); k.sfx('raum', e, .12, { was: 'r_sturm', dumpf: .8 }); k.sfx('stille', e, 1, { dauer: 1.5 }); Q.turmtuer(k);
-    du(k, [-.05, -.75], { noblink: k.t > e + .5, blick: [[0, 34], [.3, 24], [e + .7, 24], [e + 1, 34]], arms: [[0, { L: [.12, .9, 'relax'], R: HA }], [.35, { L: [.5, -.3, 'open', 0, 'front'], R: HA }], [e + .1, { L: [.52, -.34, 'klopfen', 0, 'front'], R: HA }]], hold: HUT, emo: [[0, 'tired'], [.5, 'think'], [e + .4, 'curious'], [e + 1.1, 'determined']], look: [[0, 0, .2], [.3, -.8, .5], [e + .7, -.8, .45], [e + .9, .6, -.1]], pitch: [[.2, 0], [.6, .3], [e + .7, .3], [e + 1.1, 0]] }); Q.regen(k, .5, { dach: 1 });
+    du(k, [-.05, -.75], { noblink: k.t > e + .5, blick: [[0, 34], [.3, 24], [e + .7, 24], [e + 1, 34]], arms: [[0, { L: [.12, .9, 'relax'], R: HA }], [.35, { L: [.98, -.02, 'open', 0, 'front'], R: HA }], [e + .1, { L: [.98, -.06, 'fist', 0, 'front'], R: HA }]], hold: HUT, emo: [[0, 'tired'], [.5, 'think'], [e + .4, 'curious'], [e + 1.1, 'determined']], look: [[0, 0, .2], [.3, -.8, .5], [e + .7, -.8, .45], [e + .9, .6, -.1]], pitch: [[.2, 0], [.6, .3], [e + .7, .3], [e + 1.1, 0]] }); Q.regen(k, .5, { dach: 1 });
   });
 };

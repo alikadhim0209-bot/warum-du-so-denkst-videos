@@ -3,7 +3,7 @@ module.exports = (T, H) => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, { mix, gl, A } = H, Q = {}, D = Math.PI / 180;
   // Hut einem Sitzenden aufsetzen: wie hut_aufsetzen, die Arme duerfen sich weiter strecken
   const R2 = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js'); R2.V4.d_hut = { ...R2.V4.hut_aufsetzen, streck: 2.3 }; R1.ARMS.d_hut = R1.ARMS.hut_aufsetzen; R2.V4.d_klopf = { ...R2.V4.klopfen_an, streck: 1.75 }; R1.ARMS.d_klopf = R1.ARMS.klopfen_an;
-  R2.V4.d_klopfS = { ...R2.V4.klopfen_an, streck: 2.4 }; R1.ARMS.d_klopfS = R1.ARMS.klopfen_an;
+  R2.V4.d_klopfS = { ...R2.V4.klopfen_an, R: { ...R2.V4.klopfen_an.R, hand: 'fist' }, streck: 2.4 }; R2.V4.d_greif = { ...R2.V4.klopfen_an, R: { ...R2.V4.klopfen_an.R, hand: 'griff' }, streck: 2.2 }; R1.ARMS.d_greif = R1.ARMS.klopfen_an; R1.ARMS.d_klopfS = R1.ARMS.klopfen_an;
   R2.V4.d_steig = { ...R2.V4.aufsteigen, streck: 1.6 }; R1.ARMS.d_steig = R1.ARMS.aufsteigen || R1.ARMS.klopfen_an;
   // Gesichter ohne aufgemalten Schweisstropfen
   for (const n of ['strain', 'scared']) R1.EMO['d_' + n] = { ...R1.EMO[n], sweat: 0 };
@@ -50,7 +50,7 @@ module.exports = (T, H) => {
   // Holzfigur 'BODEN' im Sturm: dunkler Ton
   Q.STURM = { tint: '#c9d2ea' };
   // Wasser laeuft ueber die Plattform herein und wieder hinaus (Kap. 18): Zunge mit Hoehe und Schaumwulst, laeuft ueber die Stufen ab. y von -3.2 bis -.9
-  Q.schwall = (k, t0, d) => { const u = (k.t - t0) / d; if (u <= 0 || u >= 1) return; const v = u < .35 ? 1 - (1 - u / .35) ** 2 : 1 - ((u - .35) / .65) ** 1.6, vorn = -3.3 + 2.3 * v, hin = u < .35, dick = (hin ? .2 : .07) * Math.sin(Math.PI * clamp(v * .9 + .1)) + .03, N = 90, X = i => -3 + i * 6 / N, Y = i => { const x = X(i); return vorn - .34 - .2 * Math.sin(x * 1.9 + 1) - .13 * Math.sin(x * 4.3 + 2 + k.t) - .05 * Math.sin(x * 9.7 + k.t * 3); };
+  Q.schwall = (k, t0, d) => { const u = (k.t - t0) / d; if (u <= 0 || u >= 1) return; const v = u < .35 ? 1 - (1 - u / .35) ** 2 : 1 - ((u - .35) / .65) ** 1.6, vorn = -3.3 + 2.3 * v, hin = u < .35, dick = (hin ? .2 : .07) * Math.sin(Math.PI * clamp(v * .9 + .1)) + .03, N = 90, X = i => -3 + i * 6 / N, Y = i => { const x = X(i), rand = clamp((2.95 - x) / 1.5), w = rand * rand * (3 - 2 * rand); return -3.25 + (vorn + 3.25) * w - (.34 + .2 * Math.sin(x * 1.9 + 1) + .13 * Math.sin(x * 4.3 + 2 + k.t) + .05 * Math.sin(x * 9.7 + k.t * 3)) * w; };
     k.draw(c => { const O = [], U = []; for (let i = 0; i <= N; i++) { const o = k.p3(X(i), Y(i) - .05, dick), q = k.p3(X(i), Y(i), .01); O.push([o.x, o.y]); U.push([q.x, q.y, q.ppm]); } const a = k.p3(3, -3.25, .05), b = k.p3(-3, -3.25, .05), zug = L => L.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]));
       const m = k.p3(0, vorn, 0), e = k.p3(0, -3.25, 0), g = c.createLinearGradient(0, Math.min(m.y, e.y - 1), 0, e.y); g.addColorStop(0, 'rgba(150,196,210,.82)'); g.addColorStop(.35, 'rgba(84,134,160,.78)'); g.addColorStop(1, 'rgba(60,104,134,.84)'); c.beginPath(); zug(O); c.lineTo(a.x, a.y); c.lineTo(b.x, b.y); c.closePath(); c.fillStyle = g; c.fill();
       c.beginPath(); zug(O); [...U].reverse().forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.fillStyle = 'rgba(214,236,244,.92)'; c.fill();
