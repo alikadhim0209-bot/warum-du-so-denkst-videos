@@ -178,8 +178,8 @@ def briefkasten():
     text('BITTE KEINE', 0, -.089, .185, .036, '#4a3a34', extrude=.001); text('WERBUNG', 0, -.089, .125, .046, '#4a3a34', extrude=.001)
 gruppe(briefkasten, -1.32, .02, .98, -29); tube([(-1.32, .12, .5), (-1.32, .1, 1.1)], .02, GE)
 
-# ---------- Boot, Kisten, Fischerzeug ----------
-gruppe(lambda: boot('#3f86a8', '#f3eee2'), 4.55, -.75, -.40, 74, neig=(16, 2)); kisten([(3.75, -1.3, -.55, .3, .16, .3, 74), (5.3, .3, -.55, .3, .16, .26, 74)], holz('#8f7355', '#5f4a38'), .02)
+# ---------- Kisten, Fischerzeug (absichtlich kein Boot: Vom Leuchtturm kommt man nicht weg) ----------
+kisten([(3.75, -1.3, -.55, .3, .16, .3, 74), (5.3, .3, -.55, .3, .16, .26, 74)], holz('#8f7355', '#5f4a38'), .02)
 rohre([[(4.95, 1.0, .1), (4.2, 1.2, -.1), (3.1, .4, .05), (2.85, -.35, .5)]], .018, '#d9c090')
 kiste_holz(2.25, -.45, 0, .66, .46, .42, -8, '#b98a55'); kiste_holz(2.3, -.42, .42, .5, .38, .3, 9); seilrolle(1.72, -.55, 0, .2, 5); fass(2.5, -1.25, 0, '#3f7fb8', rost=.7)
 def hummerkorb():
@@ -205,7 +205,7 @@ def oelzeug():                                                          # gelbe 
     for s in (-1, 1):
         tube([(s * .12, 0, -.06), (s * .24, -.02, -.3), (s * .23, -.05, -.55)], .062, mat('#f2b928', .35, noise=.1))
     ball(0, 0, .0, .11, mat('#e0a820', .4), (1, .7, .7), sub=3)
-gruppe(oelzeug, 1.45, .13, 1.75, 30); tube([(1.45, .3, 1.8), (1.45, .1, 1.82)], .014, GE)
+tube([(1.45, .3, 1.8), (1.45, .1, 1.82)], .014, GE)          # leerer Haken: Die Oeljacke (oelzeug) haengt absichtlich nicht da, sonst fragt man sich, warum DU daneben friert
 
 # ---------- Licht ----------
 if STURM:
