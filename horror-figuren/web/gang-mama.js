@@ -24,3 +24,14 @@ export function handFolge(t, { t0, takt, versatz = 0, halt = .62, vor = .42, sK,
   const c = (t - t0) / takt - versatz, n = Math.floor(c), q = c - n, S = (m) => sK(t0 + (m + versatz) * takt) + vor, A = punkt(S(n)); if (q < halt) return { p: A, fest: 1, q: 0 };
   const k = we((q - halt) / (1 - halt)), B = punkt(S(n + 1)); return { p: A.lerp(B, k).addScaledVector(ab, Math.sin(Math.PI * k)), fest: 1 - Math.sin(Math.PI * k), q: k };
 }
+// Freie Schrittfolge (seitlich, rueckwaerts, Drehen): S = {x, z, g} Anfang; T = [{ s: 1 links | -1 rechts, t, d, x, z, g }] Koerpermitte, ueber der der Fuss landet; g Blickrichtung in Grad
+//   .lage(t) -> { x, z, g, w (Gewicht 1 links .. -1 rechts), L, R: { x, z, g, heb, q } }  Das Gewicht wechselt VOR dem Abheben auf das Standbein
+export function schrittFolge(S, T, o = {}) {
+  const br = o.breit ?? .115, G = Math.PI / 180, wi = (a, b, k) => a + ((((b - a + 540) % 360) + 360) % 360 - 180) * k, fu = (q, s) => ({ x: q.x + Math.cos(q.g * G) * s * br, z: q.z - Math.sin(q.g * G) * s * br, g: q.g + s * 7 }), vor = o.vor ?? .17;
+  const fuss = (t, s) => { let A = fu(S, s); for (const q of T) { if (q.s !== s || t <= q.t) continue; const B = fu(q, s), r = cl((t - q.t) / q.d); if (r >= 1) { A = B; continue; } const k = we(r); return { x: mix(A.x, B.x, k), z: mix(A.z, B.z, k), g: wi(A.g, B.g, k), heb: Math.sin(Math.PI * r), q: r }; } return { ...A, heb: 0, q: 0 }; };
+  const KW = []; T.forEach((q, i) => { KW.push([q.t, -q.s]); const n = T[i + 1]; if (!n || n.t - q.t - q.d > .45) KW.push([q.t + q.d + .25, 0]); });
+  const gew = (t) => { let w = 0; KW.forEach(([z, b], i) => { const a = Math.max(z - (b ? vor + .1 : .3), i ? KW[i - 1][0] + .02 : -1e9); w = mix(w, b, we((t - a) / Math.max(.05, z + (b ? .05 : 0) - a))); }); return w; };
+  return { S, T, lage(t) { const L = fuss(t, 1), R = fuss(t, -1), w = gew(t), k = .5 - .5 * w * .62; return { x: mix(L.x, R.x, k), z: mix(L.z, R.z, k), g: wi(L.g - 7, R.g + 7, .5), w, L, R }; } };
+}
+// Schrittfolge aus Stationen [{x, z, g, t}]: je Station zwei Fuesse; art 'seit' = Fuss in Bewegungsrichtung zuerst, dann nachsetzen
+export function stationen(S, P, o = {}) { const T = [], d = o.d ?? .34; let A = S; for (const q of P) { const G = Math.PI / 180, s = (q.x - A.x) * Math.cos(q.g * G) - (q.z - A.z) * Math.sin(q.g * G) >= 0 ? 1 : -1; T.push({ ...q, s, d }, { ...q, s: -s, t: q.t + d + (o.pause ?? .10), d }); A = q; } return schrittFolge(S, T, o); }

@@ -89,7 +89,8 @@ class Falsch extends Spieler {
     else if (o.klettern) x = this.klettern(t, o, P, (h, b, m) => { hals = Math.max(hals, h); bogen = b; maul = Math.max(maul, m); k = 1; max = 120; });
     else if (o.weg && o.weg.gang === 'rennen') { w = weg({ an: .35, aus: .05, ...o.weg }); const s = w.s(t), q = w.pos(s); delete P.weg; P.ort = [q.x, q.y, w.grad(t)]; P.rumpf = o.rumpf || [[0, [16, 0, 0, 0, 0, 0]]]; k = Math.max(k, .8); }
     else if (o.weg && o.weg.gang === 'schleichen') { P.weg = { schritt: .50, breit: .9, ...o.weg }; P.rumpf = o.rumpf || [[0, [11, 0, 4, 0, -.035, 0]]]; k = Math.max(k, .85); }
-    super.koerper(t, P); if (o.schritte && t > o.schritte.t0) this.nachsetzen(t, o.schritte);
+    const pl = o.plan?.lage(t); if (pl) { const a = o.schwank || [0, 0]; delete P.weg; P.ort = [pl.x + a[0], pl.z + a[1], pl.g + (o.dreh || 0)]; }
+    super.koerper(t, P); if (pl) this.nachPlan(pl, o); if (o.schritte && t > o.schritte.t0) this.nachsetzen(t, o.schritte);
     if (w) x = this.rennen(t, w, r); if (o.liste) x = this.aufListe(t, o, r); if (x?.nach) x.nach();
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
@@ -112,6 +113,13 @@ class Falsch extends Spieler {
   }
   // selten und langsam, beide Augen zusammen
   lidschlag(t) { const p = this.s * 3.1, T = 5.7, n = Math.floor((t + p) / T), a = (n + .3 + .5 * Math.abs(sin(n * 12.9))) * T - p; return zw(t, a, a + .10) * (1 - zw(t, a + .14, a + .30)); }
+  // Schrittfolge: Fuesse stehen fest auf ihren Punkten, der Koerper wandert ueber das Standbein, Becken kippt, Schultern gleichen aus
+  nachPlan(l, o) {
+    const p = this.p, K = p.k, H = K.Hips, w = l.w, heb = Math.max(l.L.heb, l.R.heb); H.position.y -= (o.tief ?? .035) - .012 * Math.abs(w) + .018 * heb; H.quaternion.premultiply(eq(0, 0, -5 * w)); if (K.Spine) K.Spine.quaternion.premultiply(eq(0, 0, 8.5 * w)); p.f.obj.updateMatrixWorld(true);
+    const y0 = p.f.obj.position.y, bl = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(); let tief = 0; const Z = [['Left', 1, l.L], ['Right', -1, l.R]].map(([sd, sg, f]) => { const ab = f.heb ? mix(26, -8, weich(f.q * 1.15)) * Math.min(1, f.heb * 2.5) : 0, z = v(f.x, y0 + p.w0[sd + 'Foot'].y + (o.hoch ?? .085) * f.heb, f.z), a = pw(K[sd + 'UpLeg']), d = Math.hypot(a.x - z.x, a.z - z.z); tief = Math.max(tief, a.y - z.y - Math.sqrt(Math.max(.01, (bl * .985) ** 2 - d * d))); return [sd, sg, f, z, ab]; });
+    if (tief > 0) { H.position.y -= tief; p.f.obj.updateMatrixWorld(true); }
+    for (const [sd, sg, f, z, ab] of Z) { p.kette(sd + 'UpLeg', sd + 'Leg', sd + 'Foot', z, v(sg * .06, .1, 1).applyAxisAngle(UP, f.g * G)); p.fuss(sd, f.g, ab); }
+  }
   // Ringen: die Fuesse bleiben stehen und setzen einzeln nach, waehrend der Koerper sich ueber ihnen verschiebt. wo(t) = [x, z, Grad]
   nachsetzen(t, { t0, takt = .56, wo, weit = .15 }) {
     const p = this.p, an = zw(t, t0, t0 + .12), D = .20; p.f.obj.updateMatrixWorld(true);
