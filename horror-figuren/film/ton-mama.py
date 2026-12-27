@@ -127,7 +127,7 @@ def flaeche(a, b, name, g, lo=None, hi=None, von=0, ein=.4, aus=.6, pan=0, ziel=
 def schwelle(t0, t1, x, g, pan=0, nass=1): G(t0, x[:int((t1 - t0)*SR)], g, pan, nass)
 # Kueche: Summen in Strophen, jedes Mal andere Reihenfolge; Pfanne
 s0, s1 = alle('summen'); SU = [(0.3, 4.98), (5.7, 8.25), (8.9, 11.3), (11.9, 14.35), (14.85, 17.6)]; t = s0 + .05; i = 0
-_su = K('summen', .3, 4.98, 90, 3200, ein=.03, aus=.12); _sn = np.arange(len(_su))/SR; _sk = np.interp(_sn, [0, 1.15, 1.6], [2.2, 2.2, 1]).astype(F4); leg(sum_, I('SUMMEN', .1), _su*(_sk if _su.ndim == 1 else _sk[:, None]), .062, .1, 'haus', 1.5); t = s0 - 1.2 + 4.68 + .62   # erst summt sie allein, dann leiser unter dem Satz
+_su = K('summen', .3, 4.98, 90, 3200, ein=.03, aus=.12); _sn = np.arange(len(_su))/SR; _sk = np.interp(_sn, [0, 1.15, 1.6], [3.2, 3.2, 1]).astype(F4); leg(sum_, I('SUMMEN', .1), _su*(_sk if _su.ndim == 1 else _sk[:, None]), .062, .1, 'haus', 1.5); t = s0 - 1.2 + 4.68 + .62   # erst summt sie allein, dann leiser unter dem Satz
 for j in [1, 2, 3, 4, 2, 0, 4, 1, 3, 0, 2]:
     a, b = SU[j]; b = min(b, a + s1 - t)
     if b - a < .15: break
@@ -149,7 +149,7 @@ G(e('tuer_auf_kind'), K('klinke_1'), .22, .1); G(e('tuer_knall'), K('tuer_knallt
 for n, t in enumerate((.9, 2.2)): G(e('tuer_knall', 0, t), K('atem_frau', *((.1, .9) if n else (1.5, 2.2)), 300, 4500, tempo=1.25), .05, 0, .2)      # eigener Atem, dann nichts
 schwelle(e('klinke'), e('klinke', 1), K('klinke_ruettelt', 0, 1.6, hi=3500, aus=.2), .20)
 for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0, 3.2), (17.6, 19.0, 1.0), (21.3, 23.0, 4.4)): G(e('kratzen', 0, a), K('kratzen_1', von, von + b - a, 200, 2600, ein=.1, aus=.25), .10 if a < 10 or a > 21 else .055, -.15)
-G(92.55, K('tuer_knarrt', .4, 1.55, 200, 5000, ein=.05, aus=.25), .28, .35); schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
+G(92.55, K('tuer_knarrt', .4, 1.55, 200, 5000, ein=.05, aus=.25), .40, .35); schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
 # Im Schrank
 G(106.78, K('tuer_zu', hi=1800), .12, -.1)
 # Herz, das auch auf dem Handy zu hoeren ist: einzelne Schlaege aus herzschlag_handy (langsam) und herzrasen_handy (schnell), Anschlag genau auf dem Takt
