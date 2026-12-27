@@ -29,7 +29,7 @@ F = {
 }
 fahrten('e11_strand', F)
 # ---- Teil B (Kapitel 07) ----
-_sB, _sD = (-2.3, -3.3, H_(-2.3, -3.3), 1.82, 55, _B), (.62, -.5, .12, 1.45, 160, _D)
+_sB, _sD = (-2.3, -3.3, H_(-2.3, -3.3), 1.82, 55, _B), (-.04, -.46, .12, 1.45, 5, _D)
 if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf (nicht mit 'alle')
   fahrten('e11_strand', {
     # DU steht in der offenen Kabinentuer, Terminkarte in der Hand
@@ -39,7 +39,7 @@ if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf
     # DU ruettelt im Profil, dahinter der Bademeister vor seinem Stuhl
     't_b_seit': ([((3.65, -1.5, 1.36), (-.7, -1.12, 1.12), 30), ((3.35, -1.7, 1.33), (-.7, -1.12, 1.12), 30)], [_K, _sB, _sD]),
     # ueber die Schulter des Bademeisters zur Kabine
-    't_b_schulter': ([((-3.25, -6.15, 1.8), (-.75, -.9, 1.22), 31), ((-2.95, -5.95, 1.76), (-.7, -.9, 1.22), 31)], [_K, _sB, _sD]),
+    't_b_schulter': ([((-2.8, -6.3, 1.8), (-.6, -.9, 1.22), 31), ((-2.5, -6.15, 1.76), (-.55, -.9, 1.22), 31)], [_K, _sB, _sD]),
     # Bademeister halbnah, Meer dahinter
     't_b_waerter': ([((-.55, -.75, 1.58), (-2.25, -3.2, 1.36), 31), ((-.8, -1.05, 1.56), (-2.25, -3.2, 1.38), 31)], [(-2.3, -3.3, H_(-2.3, -3.3), 1.82, 48, _B)]),
     # Blick aufs Meer vor der Kabine: erst leer, dann steht die gruene Tuer da
@@ -47,7 +47,7 @@ if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf
     # ein einzelner Hausschuhabdruck, von schraeg oben
     't_b_abdruck': ([((.98, -5.75, 1.0), (.36, -4.75, -.05), 35), ((.86, -5.55, .86), (.36, -4.78, -.05), 35)], []),
     # Holzkeil am Spuelsaum, DU hockt dahinter
-    't_b_keil': ([((2.75, -10.3, .82), (1.28, -8.0, .24), 32), ((2.5, -9.95, .74), (1.28, -8.0, .26), 32)], [(1.12, -7.7, H_(1.12, -7.7), 1.05, -60, _D)]),
+    't_b_keil': ([((2.85, -10.55, .9), (1.28, -8.0, .34), 32), ((2.6, -10.2, .82), (1.28, -8.0, .36), 32)], [(1.12, -7.7, H_(1.12, -7.7), 1.05, -60, _D)]),
     # gruene Tuer halbnah: Zettel ankleben, Klinke anstecken, Aermel am Rahmen
     't_b_tuer': ([((-.5, -10.2, 1.12), (.95, -14, .4), 31), ((.1, -11.3, 1.05), (1.05, -14, .4), 31), ((.3, -11.55, 1.0), (1.05, -14, .42), 31)], [_G, (.42, -13.7, _z(.42, -13.7), 1.45, -40, _D)]),
 })
