@@ -95,13 +95,32 @@ def bruder():
         if y > o or (x/.33)**2 + ((y - 6.60)/.17)**2 < 1 or y < 6.12 + max(0, abs(x) - .30)*1.3: continue
         f.st.strich([(x, y), (x*1.01, y - .05), (x*1.04, y - .11)], .016, ['#7a4224', '#3e1d0f', '#6b371d'][i % 3], 4, 'ende')
     f.haar(dict(pony=26, seite=0, hinten=-30, farbe='#5a2c17', wild=1.3, dicke=.15, breite=13, scheitel=-20, reihen=3, stirn=40), 41); hose(f); schwarz(f, '#2d333d', 5.0, .06); krawatte(f); f.fertig(AUS + 'bruder.glb')
+def regenmantel(f, farbe, bis):
+    """Gerader Kinder-Regenmantel aus einem Stueck: faellt weit von den Schultern, keine Taille, vorn glatt."""
+    mantel(f, farbe, .20, bis, .24); K = f.teile['kleidung']; h, r = K[-2], K[-1]; N = f.names; b = f.V[:, 1].min(); A = f.g('LeftArm'); sx, yo, yu = abs(A[0]), A[1], b + bis; cz = f.g('Spine1')[2] + .18
+    ar = np.array([i for i, n in enumerate(N) if any(q in n for q in ('Arm', 'Hand'))]); mass = lambda y: (np.clip((yo - y)/(yo - yu), 0, 1), np.clip((y - yo)/(f.g('Neck')[1] - yo + .05*sx), 0, 1))
+    def radius(y): k, o = mass(y); w = np.sqrt(np.maximum(1 - (o*.92)**2, .02)); return sx*(1.10 + .62*k)*w*(1 - .25*o), sx*(.95 + .33*k)*w*(1 - .12*o)
+    for t in (h, r):   # die alte Huelle verschwindet innen, nur die Aermel bleiben aussen
+        a = t.W[:, ar].sum(1) if t is h else np.zeros(len(t.V)); g = np.clip((.55 - a)/.35, 0, 1); rx, rz = radius(t.V[:, 1]); q = np.hypot(t.V[:, 0]/rx, (t.V[:, 2] - cz)/rz); m = np.where(q > .90, .90/np.maximum(q, 1e-6), 1.); m = 1 + (m - 1)*g; t.V[:, 0] *= m; t.V[:, 2] = cz + (t.V[:, 2] - cz)*m
+    na, ny = 72, 40; V = []; W = []; T = []; yk = r.V[:, 1].max(); ys = np.concatenate([np.linspace(yu, yo, 29), np.linspace(yo, f.g('Neck')[1], ny - 28)[1:]]); hoch = [(f.g(n)[1], f.nur(n)) for n in ('Hips', 'Spine', 'Spine1', 'Spine2')]
+    for y in ys:
+        rx, rz = radius(y); k = mass(y)[0]
+        for i in range(na):
+            a = 2*np.pi*i/na; w = 1 + .018*k**2*np.sin(9*a + 1.3); p = np.array([np.sin(a)*rx*w, y, cz + np.cos(a)*rz*w]); V.append(p); u = np.clip((y - yk + 1.1)/.9, 0, 1); wo = hoch[0][1]
+            for (y0, w0), (y1, w1) in zip(hoch, hoch[1:]):
+                if y > y0: q = np.clip((y - y0)/(y1 - y0), 0, 1); wo = w0*(1 - q) + w1*q
+            wu = r.W[np.argsort(((r.V - p)**2).sum(1))[:6]].mean(0) if u < 1 else 0; W.append(wo*u + wu*(1 - u))
+    for j in range(len(ys) - 1):
+        for i in range(na): a, c = j*na + i, j*na + (i + 1) % na; T += [(a, c, a + na), (c, c + na, a + na)]
+    f.dazu('kleidung', Teil(np.array(V), T, hexc(farbe), np.array(W), kante=1.)); l = f.teile['leiste'][-1]; rx, rz = radius(l.V[:, 1]); l.V[:, 2] = cz + rz + .06
+
 def nichte():
-    f = Figur(dict(id='eigenesgrab.nichte', name='Nichte', kopf=1.10, makro=dict(gender=.15, age=.225, muscle=.4, weight=.46, height=.44)))
+    f = Figur(dict(id='eigenesgrab.nichte', name='Nichte', kopf=1.10, makro=dict(gender=.15, age=.165, muscle=.4, weight=.50, height=.44)))
     f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); f.haar(dict(pony=12, seite=-46, hinten=-46, langvorn=.10, farbe='#6a4322', wild=.22, dicke=.15, breite=16, scheitel=0, reihen=4, stirn=40, bausch=.7), 51)
     t = f.teile['mund'][0]; T = t.T; el = np.arange(len(t.V))   # Zahnluecke: ein oberer Schneidezahn fehlt
     for _ in range(40): m = np.minimum.reduce([el[T[:, 0]], el[T[:, 1]], el[T[:, 2]]]); [np.minimum.at(el, T[:, k], m) for k in range(3)]
     ym = np.median(t.V[:, 1]); best = min((r for r in np.unique(el) if t.V[el == r, 1].mean() > ym), key=lambda r: abs(t.V[el == r, 0].mean() - .05)); T_ = T[el[T[:, 0]] != best]; t.T = T_
-    f.kleid('toigo_wool_pants', ['#35507a'], ueber=2.4); mantel(f, '#f2bd1b', .20, 3.7, .24); kapuze(f, '#f2bd1b', '#c4920f', unten=True)
+    f.kleid('toigo_wool_pants', ['#35507a'], ueber=2.4); regenmantel(f, '#f2bd1b', 3.4); kapuze(f, '#f2bd1b', '#c4920f', unten=True)
     for k in range(4): 
         q = f.g('Hips')[1] - .3 + k*.75; P = f.teile['kleidung'][-1].V if k < 1 else np.vstack([x.V for x in f.teile['kleidung']]); m = P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - q) < .35)]; z = m[:, 2].max() if len(m) else 1.; f.an('Spine1' if k > 1 else 'Hips', dreh([(0, 0), (.10, 0), (.10, .05), (0, .07)], 12, p=(-.14, q, z + .02), farbe='#f7ead0', rot=rotx(90)), name='knopf', kante=.5)
     f.kleid('scailman_semitransparent_water_boots', ['#c8352b'], lift=.10); f.fertig(AUS + 'nichte.glb')
