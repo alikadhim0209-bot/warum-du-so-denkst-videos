@@ -8,7 +8,7 @@
 | (gerade nichts, weiter ab 27.12. 17:10 Uhr) | | |
 
 ## Warteliste, in dieser Reihenfolge
-**SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`).
+**SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
 
 | Nr. | Idee | Kennwort | Buch und Stimmen |
 |---|---|---|---|
