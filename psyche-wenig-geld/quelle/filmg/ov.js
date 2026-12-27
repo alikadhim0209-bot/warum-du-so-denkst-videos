@@ -1,0 +1,19 @@
+import * as Q from './schrift.js';import * as Hh from './schrift_h.js';import {ss,min,max,cos,sin,PI} from './lib.js';
+const HO=()=>window.HOCH,A=()=>HO()?Hh:Q;
+export const wort=(g,l,a,e,t,o={},h={})=>A().wort(g,l,a,e,t,HO()?h:o);
+export const quelle=(g,l,a,e,t)=>A().quelle(g,l,a,e,t);
+export const kapitel=(g,l,n,z,a,e)=>A().kapitel(g,l,n,z,a,e);
+export const stand=(g,l,n,a,e)=>A().stand(g,l,n,a,e);
+const ein=Q.ein,F=(g,s,w=700)=>{g.font=`${w} ${s}px Montserrat, sans-serif`};
+const box=(g,k,x,y,w,h)=>{g.save();g.globalAlpha=k;g.fillStyle='rgba(14,17,22,.82)';g.beginPath();g.roundRect(x,y,w,h,28);g.fill();g.restore()};
+const txt=(g,k,t,x,y,s,c='#fff',w=800,al='center')=>{if(k<=0)return;g.save();g.globalAlpha=k;F(g,s,w);g.fillStyle=c;g.textAlign=al;g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=12;g.fillText(t,x,y);g.restore()};
+// 240 € : 16 € = 15 Stunden (Zeiten in Szenensekunden)
+export const rechnung=(g,l,a,e,[t1,t2,t3])=>{const k=ein(l,a,e);if(k<=0)return;const h=HO(),x=h?540:1420,y=h?300:250,w=h?900:780;box(g,k,x-w/2,y,w,h?500:470);const z=(t,yy,s,q,c)=>txt(g,k*ss(q,q+.3,l),t,x,yy,s,c);z('Jacke: 240 €',y+110,70,t1);z('Lohn: 16 € pro Stunde',y+215,56,t2);g.save();g.globalAlpha=k*ss(t3-.2,t3,l);g.fillStyle='rgba(255,255,255,.4)';g.fillRect(x-w/2+70,y+260,w-140,5);g.restore();z('= 15 Stunden',y+385,104,t3,'#f2b23c')};
+// 15 Uhren füllen sich
+export const uhren=(g,l,a,e,t0,takt)=>{const k=ein(l,a,e);if(k<=0)return;const h=HO(),sp=5,r=h?58:50,ab=h?164:138,x0=h?540:1440,y0=h?330:270,re=Math.ceil(15/sp);box(g,k,x0-sp*ab/2-24,y0-r-36,sp*ab+48,re*ab+(h?40:50));for(let i=0;i<15;i++){const c=i%sp,R=Math.floor(i/sp),n=min(sp,15-R*sp),x=x0+(c-(n-1)/2)*ab,y=y0+R*ab,u=ss(t0+i*takt,t0+i*takt+.22,l);g.save();g.globalAlpha=k;g.lineWidth=5;g.strokeStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(x,y,r,0,7);g.stroke();if(u>0){g.fillStyle='#f2b23c';g.beginPath();g.moveTo(x,y);g.arc(x,y,r-8,-PI/2,-PI/2+2*PI*u);g.fill()}g.strokeStyle=u>.6?'#17130c':'#fff';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(x,y-r*.55);g.lineTo(x,y);g.lineTo(x+r*.38,y+r*.2);g.stroke();g.restore()}};
+// zwei Balken: 1x und 2x
+export const doppelt=(g,l,a,e,[n1,n2],kopf,t2)=>{const k=ein(l,a,e);if(k<=0)return;const h=HO(),w=h?860:820,x=h?110:1010,y=h?300:150,H=h?600:620;box(g,k,x,y,w,H);txt(g,k,kopf,x+w/2,y+76,h?48:44);const bo=y+H-86,hm=H-250;const b=(cx,u,c,t,z)=>{g.save();g.globalAlpha=k;g.fillStyle=c;g.beginPath();g.roundRect(cx-95,bo-hm*u,190,hm*u,[14,14,0,0]);g.fill();g.restore();txt(g,k,t,cx,bo+54,h?44:40);if(z)txt(g,k*ss(.85,1,u/z[1]),z[0],cx,bo-hm*u-20,h?72:64,'#f2b23c',900)};b(x+w*.29,.5*ss(a+.15,a+.65,l),'rgba(255,255,255,.75)',n1);b(x+w*.71,ss(t2,t2+.9,l),'#f2b23c',n2,['rund 2×',1])};
+// Was zählt (nur Häkchen, keine erfundenen Zahlen)
+export const konto=(g,l,a,e,[t1,t2])=>{const k=ein(l,a,e);if(k<=0)return;const h=HO(),w=h?900:800,x=h?90:1050,y=h?300:150,H=360;box(g,k,x,y,w,H);txt(g,k,'Was zufrieden macht',x+w/2,y+80,h?54:48);const z=(yy,t,c,q)=>{const u=ss(q,q+.35,l);g.save();g.globalAlpha=k*ss(q-.1,q+.2,l);F(g,h?50:44,800);g.fillStyle='#fff';g.textAlign='left';g.fillText(t,x+140,yy+16);g.fillStyle=c;g.beginPath();g.arc(x+85,yy,34*(.6+.4*u),0,7);g.fill();g.strokeStyle='#17130c';g.lineWidth=9;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x+69,yy+1);g.lineTo(x+81,yy+13);if(u>.4)g.lineTo(x+103,yy-13);g.stroke();g.restore()};z(y+170,'was jemand verdient','rgba(255,255,255,.85)',t1);z(y+275,'was sofort greifbar ist','#f2b23c',t2)};
+export const zettel=(g,l,a,e,t,{s=64,x=960,y=900,hx=540,hy=420,c='#f2b23c'}={})=>{const k=ein(l,a,e);if(k<=0)return;const h=HO();F(g,s,900);const w=g.measureText(t).width+90,X=h?hx:x,Y=h?hy:y;g.save();g.translate(X,Y+(1-k)*16);g.globalAlpha=k;g.fillStyle=c;g.beginPath();g.roundRect(-w/2,-s*.95,w,s*1.45,18);g.fill();g.fillStyle='#17130c';g.textAlign='center';g.fillText(t,0,s*.18);g.restore()};
+export {ein,txt,box};

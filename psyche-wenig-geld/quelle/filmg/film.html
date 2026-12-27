@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Montserrat;src:url(/engine/schrift/Montserrat.ttf);font-weight:100 900}body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"/engine/node_modules/three/build/three.module.js","three/addons/":"/engine/node_modules/three/examples/jsm/","fakten3d":"/engine/buehne.js","mensch":"/engine/mensch.js","mimik":"/engine/mimik.js","gestik":"/engine/gestik.js","sdf":"/engine/sdf.js","welt":"/engine/welt.js"}}</script>
+<script type="module">
+import * as T from 'three';import {Buehne} from 'fakten3d';import 'mimik';import 'gestik';
+const q=new URLSearchParams(location.search),W=+q.get('w')||1920,H=+q.get('h')||1080,HOCH=H>W;window.HOCH=HOCH;
+await document.fonts.load('800 100px Montserrat');await document.fonts.load('600 100px Montserrat');
+const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});r.setSize(W,H);document.body.append(r.domElement);
+const u=document.createElement('canvas');u.width=W;u.height=H;document.body.append(u);const g=u.getContext('2d');
+const {SH,BUEHNEN,overlay,HK,teil}=await import('/filmg/'+(q.get('mod')||'film')+'.js');
+window.SHOTS=SH.map(s=>[s.a,s.e,s.st,s.name]);
+const MAX=+q.get('max')||2,cache=new Map();
+function rahmen(b,n,u){const c=b.cam,k=(HK&&HK[n])||[.5,.5,.5],q=u*u*(3-2*u),v=x=>Array.isArray(x)?x[0]+(x[1]-x[0])*q:x,mx=v(k[0]),my=v(k[1]),br=v(k[2]);const th=Math.tan(c.fov*Math.PI/360),tw=th*16/9,X=(mx*2-1)*tw,Y=(1-my*2)*th;c.updateMatrixWorld(true);const z=new T.Vector3(X,Y,-1).applyMatrix4(c.matrixWorld);const up=new T.Vector3(0,1,0).applyQuaternion(c.quaternion);c.up.copy(up);c.lookAt(z);c.up.set(0,1,0);c.fov=2*Math.atan(tw*br*16/9)*180/Math.PI;c.aspect=9/16;c.updateProjectionMatrix();c.updateMatrixWorld(true)}
+async function buehne(n){if(cache.has(n)){const c=cache.get(n);cache.delete(n);cache.set(n,c);return c}
+  while(cache.size>=MAX){const k=cache.keys().next().value,c=cache.get(k);cache.delete(k);c.b.s.traverse(o=>{o.geometry&&!o.isSkinnedMesh&&o.geometry.dispose?.()})}
+  const b=new Buehne(r,W,H);b.stimmung='neutral';const S=await BUEHNEN[n](b)||{};S.b=b;await b.bereit();const c={b,S};cache.set(n,c);return c}
+window.bild=async t=>{let s=SH.find(s=>t>=s.a-1e-6&&t<s.e-1e-6)||SH[SH.length-1];const {b,S}=await buehne(s.st);const l=t-s.a;
+  b.blende('#000000',0);b.fokus(null);S.vor&&S.vor();b.weltTicks?.forEach(f=>f(t));s.f(l,b,S,s.e-s.a);if(HOCH)rahmen(b,s.name,Math.min(1,l/(s.e-s.a)));b.zeichne(t,t);g.clearRect(0,0,W,H);g.save();if(HOCH)g.scale(W/1080,H/1920);else g.scale(W/1920,H/1080);overlay&&overlay(g,t,s);if(HOCH&&teil)teil(g,t);g.restore();
+  const c=r.getContext();c.readPixels(0,0,1,1,c.RGBA,c.UNSIGNED_BYTE,new Uint8Array(4));return s.name};
+window.pose=async t=>{let s=SH.find(s=>t>=s.a-1e-6&&t<s.e-1e-6)||SH[SH.length-1];const {b,S}=await buehne(s.st);S.vor&&S.vor();s.f(t-s.a,b,S,s.e-s.a);const o=[];const v=new T.Vector3();for(const [n,h] of Object.entries(S)){if(!h||!h.k||!h.k.kopf||!h.visible)continue;h.updateMatrixWorld(true);const e={};for(const [kn,k] of Object.entries(h.k))if(k&&k.isBone){k.getWorldPosition(v);e[kn]=[v.x,v.y,v.z]}o.push([n,e])}return [s.name,o]};
+window.CACHE=cache;window.ok=1;
+</script>

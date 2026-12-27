@@ -1,0 +1,13 @@
+import * as L from './lib.js';import './gesten.js';import {P} from './leute.js';import * as O2 from './orte2.js';import * as D from './dinge.js';
+const {sh,buehne,neu,cam,spiel,V,T,zufall}=L,F=-3.1;
+buehne('th',async b=>{O2.strasse(b);const auto=O2.autoRot(b);const du=neu(b,P.du),jan=neu(b,P.jan);const g=new T.Group();b.s.add(g);const d=D.dose(b);g.add(d.isObject3D?d:d.g);d.zu?.();d.deckel.visible=false;d.visible=true;d.rotation.y=-Math.PI/4;
+ const N=[10,20,50,20,50,10,20,50,10,20,50,20,10,50];N.forEach((n,i)=>{const s=D.schein(n,1.6),h=new T.Group(),u=i/(N.length-1);s.rotation.set(1.42,Math.PI/2,0);h.add(s);h.position.set((u-.5)*.13,.125+.02*zufall(i+9),(i%4)*.022-.035);h.rotation.set(0,(zufall(i)-.5)*.7,-(u-.5)*1.5+(zufall(i+3)-.5)*.3);g.add(h)});
+ return{du,jan,auto,g,vor(){}}});
+const m=gr=>(l,b,S)=>{const p=V(-2.30,1.17,2.42);S.g.position.copy(p);S.g.scale.setScalar(1.45);
+ spiel(S.du,3,1,{x:-2.30,y:0,z:2.05,ry:0,pose:{kopf:[-.03,0,.05]},hand:[['r',V(p.x-.175,p.y+.05,p.z+.03),{finger:[.35,.2,.9],flaeche:[1,0,-.25]}],['l',V(p.x+.175,p.y+.05,p.z+.03),{finger:[-.35,.2,.9],flaeche:[-1,0,-.25]}]],mimik:['grinsen',1.1],blick:[-2.35,1.6,5],blickK:1});
+ spiel(S.jan,1,1,{x:-3.35,y:0,z:-.6,ry:.2,ges:[['jubeln',{lokal:true,start:-.35}]],mimik:['lachen',1]});
+ cam(b,[-2.42,1.50,3.75],[-2.66,1.42,2.0],31,{t:0,wackeln:0});b.fokus(S.du.k.kopf);
+ const w=new T.Vector3();S.du.k.kopf.getWorldPosition(w);w.project(b.cam);window.KOPF=[w.x,w.y];
+ if(gr){b.s.background=new T.Color('#00ff00');b.s.fog=null;b.s.traverse(o=>{if(!o.isMesh&&!o.isPoints&&!o.isSprite)return;let q=o;while(q&&q!==S.du&&q!==S.g)q=q.parent;if(!q)o.layers.disableAll()})}};
+sh(0,1,'th','a',m(false));sh(1,2,'th','b',m(true));
+export const SH=L.SH,BUEHNEN=L.BUEHNEN;export const overlay=()=>{};export let HK=null,teil=null;
