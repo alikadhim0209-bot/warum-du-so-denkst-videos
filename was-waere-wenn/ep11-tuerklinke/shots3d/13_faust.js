@@ -19,6 +19,9 @@ module.exports = (S, T) => {
     c.translate(0, -188); c.scale(1 + a * .03, 1 - a * .04); line(c, [[34, -92], [66, -168]], 9); line(c, [[34, -92], [66, -168]], 4, '#c9ced9'); shape(c, rr(-62, -96, 124, 96, 12), '#3f8f86', { lw: 8, shW: 16 }); shape(c, ell(-26, -44, 26 + a * 3, 26 + a * 3), '#f3e6cc', { lw: 6, sh: false }); shape(c, ell(-26, -44, 9 + a * 4, 9 + a * 4), '#5b5468', { lw: 4, sh: false }); shape(c, rr(12, -80, 40, 20, 3), o.an ? '#ffe08a' : '#8d8794', { lw: 5, sh: false }); for (const x of [20, 42]) shape(c, ell(x, -32, 8), '#f0b92e', { lw: 4, sh: false });
     if (o.an) for (let i = 0; i < 3; i++) { const u = (t * .7 + i / 3) % 1; c.save(); c.globalAlpha *= Math.sin(Math.PI * u); c.translate(-10 + i * 26 + Math.sin(t * 3 + i) * 10, -110 - u * 120); shape(c, ell(0, 0, 11, 8, -.3), '#3a3150', { lw: 3, sh: false }); line(c, [[9, -2], [9, -34], [22, -28]], 5, '#3a3150'); c.restore(); } });
   const STAPEL = [1.86, -1.32, .27];                                        // Topfstapel wartet auf dem Karton
+  const stapel = k => { k.prop('c11_topf2', { welt: STAPEL, breit: .2 }); k.prop('c11_topf', { welt: [STAPEL[0], STAPEL[1], STAPEL[2] + .24], s: .8 }); };
+  // Nils' Faust an der Tuer: q = 0 Hand haengt, 1 Faust vor dem Blatt. Die Hand laeuft auf einem Weg in der Welt, sonst klappt der Arm unterwegs um
+  const nfaust = (k, q, zu = .05) => { const g = T.clamp(q), m = (a, b) => a + (b - a) * g; return { arms: 'klopfen_anR', klopfen: [], abstand: 0, greif: { R: { welt: [m(-.56, -.072 - zu), m(-.3, 0), m(.66, HZ + .1) + Math.sin(g * Math.PI) * .02], k: 1 } } }; };
   const radio = (k, an) => { tuerkante(k); k.prop('c11_radio', { welt: [-1.78, -.3], an, breit: .22 }); };
   // Die Zimmerseite des Tuerblatts ist in der Schnittkulisse stellenweise tiefschwarz (kein Licht): nur diese Bildpunkte bekommen das dunkle Gruen des Blatts. Vor den Figuren aufrufen
   const tuerkante = k => { const c = k.ctx; if (c.canvas.width < 100) return; const m = c.getTransform(), L = [[-.072, .02], [-.1, .02], [-.072, -.92], [-.1, -.92]].map(([x, y]) => { const q = k.p3(x, y, 1); return q.x * m.a + m.e; }).filter(isFinite), x0 = Math.max(0, Math.floor(Math.min(...L)) - 12), x1 = Math.min(c.canvas.width, Math.ceil(Math.max(...L)) + 12); if (x1 - x0 < 2) return;
@@ -28,7 +31,6 @@ module.exports = (S, T) => {
     k.draw(g => { g.translate(960, 540); g.rotate((r.kipp || 0) * Math.PI / 180); g.translate(-960, -540); g.lineCap = g.lineJoin = 'round'; const strang = (P, w, f) => { for (const [b, col] of [[w + 13, '#2a1a5e'], [w, f]]) { g.beginPath(); g.moveTo(...P[0]); g.quadraticCurveTo(...P[1], ...P[2]); g.lineWidth = b; g.strokeStyle = col; g.stroke(); } };
       for (const y of [560, 640, 718]) strang([[520, y + 26], [556, y + 4], [590, y + 2]], 58, HAUT);
       const x = 1236 - q * 14, y = 762 - q * 16; strang([[1500, 1010], [1370, 850], [x, y]], 92, HAUT); g.beginPath(); g.ellipse(x - 8, y - 8, 30, 21, .75, 0, 7); g.fillStyle = '#f7d3b4'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#b57a58'; g.stroke(); }); c.restore(); };
-  const NILSFAUST = { R: [.24, .3, 'klopfen', 0, 'front', undefined, .7], L: [.2, .92, 'relax'] };
   const schnittstaub = k => H.staub(k, [-2.6, 1.9], [-1.4, -.2], [.4, 2.2], 34);
   const sitzDU = (k, o) => du(k, [.4, -.76], { blick: 0, legs: 'sitfloor', ...o }), sitzNILS = (k, o) => nils(k, [-.52, -.76], { blick: 224, legs: 'sitfloor', ...o });
 
@@ -48,15 +50,15 @@ module.exports = (S, T) => {
 
   // 3 DU uebt lautlos, die bunte Faust bleibt die ganze Zeit vor der Tuer · nur Gesicht, Schultern und die freie Hand reden: Kinn hoch, Handflaeche, bei „Hallo" kleines Winken, dann sinkt alles zusammen · Mund bleibt zu · Flur in der Tiefe
   S(2, 'e11_flur_ak', f('ak_c_gesicht'), k => {
-    const n = k.w('nach'), h = k.w('Hallo'), F = [.3, .3, 'klopfen', 0, 'front', undefined, .8]; k.weg([0, 1, 'sanft']); k.hand(3, .8); k.schaerfe(1.5, 5); k.sfx('stoff', .5, .3); k.sfx('stoff', h, .35); C.nilstuer(k).davor();
+    const n = k.w('nach'), h = k.w('Hallo'), F = [.3, .3, 'klopfen', 0, 'front', undefined, .8]; k.weg([0, 1, 'sanft']); k.hand(3, .8); k.schaerfe(1.5, 5); k.sfx('stoff', .5, .3); k.sfx('stoff', h, .35); C.nilstuer(k).davor(); stapel(k);
     du(k, [.7, -.08], { blick: 158, kopf: -12, talk: false, klopfen: { L: [] }, abstand: 3, greif: { L: [TX + .04, .02, HZ] }, arms: [[0, { L: F, R: [.2, .92, 'relax'] }], [.4, { L: F, R: [.5, .42, 'palm', 0, 'front'] }], [n, { L: F, R: [.62, .3, 'palm', 0, 'front'] }], [h - .12, { L: F, R: [.66, -.02, 'open', .07, 'front'] }], [h + .6, { L: F, R: [.2, .92, 'relax'] }]], emo: [[0, 'neutral'], [.4, 'think'], [n, 'confused'], [h - .05, 'smile'], [h + .45, 'deadpan'], [h + .8, 'sad']], tilt: [[0, 0], [.5, 5], [n + .2, -6], [h, 4], [h + .7, 0]], lean: [[0, 0], [.5, -3], [n, 2], [h + .45, 0], [h + .9, 5]], look: [[0, 0, 0], [n, 0, 0], [n + .15, .5, .3], [h - .1, 0, 0], [h + .45, 0, .5]] }); staub(k);
   });
 
   // 4 SCHNITT: Kamera faehrt durch die Wand zu Nils · beide stehen gleich · er in Kluft, von halb hinten, hebt bei „Hand" langsam die Faust · neu: die ganze andere Seite · Raum wird anders, Uhr weiter
   S(3, 'e11_flur_s', f('s_zuihm'), k => {
     const h = k.w('Hand'); k.weg([[0, 0], [.9, .05, 'lin'], [k.w('=So') + .3, .9, 'sanft'], [k.d, 1, 'lin']]); k.hand(2.5, .7); k.sfx('stoff', h - .1, .4, { dist: 2.5 });
-    radio(k, 0); du(k, [.6, -.3], { blick: 180, arms: 'klopfen_anL', klopfen: [], greif: { L: [-.028, 0, HZ] }, abstand: [[0, 2], [1.6, 2], [1.8, 2.8], [2.1, 1.7], [k.d, 2.2]], emo: 'worried', look: [[0, 0, 0], [1.9, 0, 0], [2.05, -.2, .4], [2.9, 0, 0]] });
-    nils(k, [-.68, -.3], { arms: [[0, 'down'], [h - .75, NILSFAUST]], klopfen: [], greif: { R: { welt: [-.072, 0, HZ + .1], k: [[h - .7, 0], [h + .2, 1]] } }, abstand: [[h - .5, 0], [h - .1, 10], [h + .35, 5]], emo: [[0, 'neutral'], [h - 1.1, 'worried']], look: [[0, 0, .4], [h - .8, 0, .4], [h - .55, 0, 0]] }); schnittstaub(k);
+    radio(k, 0); stapel(k); du(k, [.6, -.3], { blick: 180, arms: 'klopfen_anL', klopfen: [], greif: { L: [-.028, 0, HZ] }, abstand: [[0, 2], [1.6, 2], [1.8, 2.8], [2.1, 1.7], [k.d, 2.2]], emo: 'worried', look: [[0, 0, 0], [1.9, 0, 0], [2.05, -.2, .4], [2.9, 0, 0]] });
+    nils(k, [-.68, -.3], { blick: [[0, -84], [1.2, -84], [2.4, -56]], ...nfaust(k, k.kf([[0, 0], [h - .75, 0], [h + .15, 1]])), emo: [[0, 'neutral'], [h - 1.1, 'worried']], look: [[0, 0, .4], [h - .8, 0, .4], [h - .55, 0, 0]] }); schnittstaub(k);
   });
 
   // 5 Ganz nah auf das Tuerblatt im Schnitt: zwei Faeuste, links die kleine mit bunten Streifen, rechts die grosse mit bunten Fingern, je zwei Zentimeter · beide zittern leicht · Stille
@@ -69,15 +71,15 @@ module.exports = (S, T) => {
   // 6 Beide lassen die Hand im selben Moment sinken, keiner weiss es · Schultern fallen, Blick zu Boden, einmal ausatmen · Stoff
   S(4, 'e11_flur_s', f('s_nah'), k => {
     const w = k.w('nimmst') - .05, e = k.w('runter') + .35; k.weg([.95, .2, 'sanft']); k.hand(2.5, .7); k.sfx('stoff', w + .1, .4); k.sfx('atem', e, .4, { dist: 2.5 });
-    const arm = S => [[0, S === 'L' ? 'klopfen_anL' : NILSFAUST], [w + .45, 'down']], g = (S, z) => ({ [S]: { welt: [S === 'L' ? -.028 : -.072, 0, z], k: [[w + .1, 1], [w + 1, 0]] } });
-    radio(k, 0); du(k, [.6, -.3], { blick: 180, arms: arm('L'), klopfen: [], greif: g('L', HZ), abstand: [[w - .05, 2], [w + .3, 5], [w + .8, 0]], emo: [[0, 'worried'], [e, 'sad']], look: [[0, 0, 0], [w + .3, 0, 0], [w + .5, 0, .7]], lean: [[w, 0], [e, 4]], pitch: [[w + .2, 0], [e, .35]] });
-    nils(k, [-.68, -.3], { arms: arm('R'), klopfen: [], greif: g('R', HZ + .1), abstand: [[w - .05, 2], [w + .3, 5], [w + .8, 0]], emo: [[0, 'worried'], [e, 'sad']], look: [[0, 0, 0], [w + .35, 0, 0], [w + .55, 0, .7]], lean: [[w, 0], [e + .1, 4]], pitch: [[w + .25, 0], [e + .1, .35]] }); schnittstaub(k);
+    const arm = () => [[0, 'klopfen_anL'], [w + .45, 'down']], g = (S, z) => ({ [S]: { welt: [S === 'L' ? -.028 : -.072, 0, z], k: [[w + .1, 1], [w + 1, 0]] } });
+    radio(k, 0); stapel(k); du(k, [.6, -.3], { blick: 180, arms: arm('L'), klopfen: [], greif: g('L', HZ), abstand: [[w - .05, 2], [w + .3, 5], [w + .8, 0]], emo: [[0, 'worried'], [e, 'sad']], look: [[0, 0, 0], [w + .3, 0, 0], [w + .5, 0, .7]], lean: [[w, 0], [e, 4]], pitch: [[w + .2, 0], [e, .35]] });
+    nils(k, [-.68, -.3], { ...nfaust(k, k.kf([[0, 1], [w + .35, 1], [w + 1.05, 0]]), .03), emo: [[0, 'worried'], [e, 'sad']], look: [[0, 0, 0], [w + .35, 0, 0], [w + .55, 0, .7]], lean: [[w, 0], [e + .1, 4]], pitch: [[w + .25, 0], [e + .1, .35]] }); schnittstaub(k);
   });
 
   // 7 DU raeuspert sich: Faust vor den Mund, zu laut, horcht mit schiefem Kopf · Blick zur Tuer · Flur
   S(5, 'e11_flur_ak', f('ak_c_gesicht'), k => {
-    const r = k.w('räusperst') + .1; k.weg([.2, .7, 'lin']); k.hand(3.5, 1); k.schaerfe(1.5, 5); k.sfx('raeuspern', r, 1, { dist: 1.5 }); C.nilstuer(k).davor(); k.prop('c11_topf2', { welt: STAPEL, breit: .2 }); k.prop('c11_topf', { welt: [STAPEL[0], STAPEL[1], STAPEL[2] + .24], s: .8 });
-    du(k, [.72, -.1], { zu: [-.05, .3], talk: false, arms: [[0, 'down'], [.12, { L: [.02, -.2, 'fist', 0, 'front', undefined, .6], R: [.2, .92, 'relax'] }], [r + 1.0, 'down']], emo: [[0, 'determined'], [r + .85, 'curious']], look: [[0, 0, 0], [r + 1.35, 0, 0], [r + 1.5, -.9, .6]], tilt: [[r + .8, 0], [r + 1.15, 12]], lean: [[0, 0], [r - .1, -4], [r + .1, 5], [r + .35, 0], [r + .5, 5], [r + .75, 0], [r + 1.1, 6]], squash: [[r - .02, 0], [r + .08, .04], [r + .25, 0], [r + .48, .04], [r + .7, 0]] }); staub(k);
+    const r = k.w('räusperst') + .1; k.weg([.2, .7, 'lin']); k.hand(3.5, 1); k.schaerfe(1.5, 5); k.sfx('raeuspern', r, 1, { dist: 1.5 }); C.nilstuer(k).davor(); stapel(k);
+    du(k, [.72, -.1], { zu: [-.05, .3], talk: false, arms: [[0, 'down'], [.12, { L: [.02, -.36, 'fist', 0, 'front', undefined, .6], R: [.2, .92, 'relax'] }], [r + 1.0, 'down']], emo: [[0, 'determined'], [r + .85, 'curious']], look: [[0, 0, 0], [r + 1.35, 0, 0], [r + 1.5, -.9, .6]], tilt: [[r + .8, 0], [r + 1.15, 12]], lean: [[0, 0], [r - .1, -4], [r + .1, 5], [r + .35, 0], [r + .5, 5], [r + .75, 0], [r + 1.1, 6]], squash: [[r - .02, 0], [r + .08, .04], [r + .25, 0], [r + .48, .04], [r + .7, 0]] }); staub(k);
   });
 
   // 8 Toepfe: DU haelt drei Toepfe, laesst den ersten mit Blick zur Tuer los, wartet, dann die beiden anderen · unbewegtes Gesicht · echte Fallzeit aus der Hoehe der Haende (40 bis 50 cm), kippeln aus · Metall auf Holz
@@ -104,7 +106,7 @@ module.exports = (S, T) => {
     const h = k.w('Hi'), nimm = h + .62; k.weg([.98, .62, 'lin']); k.hand(2.5, .7); k.sfx('tippen', .25, .5); k.sfx('vibriert', h + .3, .5, { dumpf: .5, dist: 2.5 }); radio(k, 0);
     sitzDU(k, { arms: TIPP, hold: { L: HANDY }, emo: [[0, 'neutral'], [h, 'think']], look: [0, .6], pitch: .3 }); toepfe(k);
     const zi = k.t > h + .3 && k.t < nimm ? Math.sin(k.t * 90) * .003 : 0;
-    sitzNILS(k, { arms: [[0, NRUHE], [h + .34, { L: [.5, .7, 'relax', 0, 'front', undefined, .5], R: NRUHE.R }], [nimm + .1, NTIPP]], greif: { L: { welt: [-.8, -.62, .05], k: [[h + .34, 0], [nimm, 1], [nimm + .1, 1], [nimm + .5, 0]] } }, hold: k.t >= nimm ? { L: HANDYN } : {}, lean: [[h + .3, 0], [nimm, 5], [nimm + .5, 0]], emo: 'sad', kopf: [[0, 0], [h + .3, 0], [h + .5, -16]], pitch: [[h + .3, .1], [h + .5, .35]] });
+    sitzNILS(k, { arms: [[0, NRUHE], [h + .34, { L: [.5, .7, 'relax', 0, 'front', undefined, .5], R: NRUHE.R }], [nimm + .1, NTIPP]], greif: { L: { welt: [-.8, -.62, .05], k: [[h + .34, 0], [nimm, 1], [nimm + .1, 1], [nimm + .5, 0]] } }, hold: k.t >= nimm ? { L: { ...HANDYN, s: k.kf([[nimm, .74], [nimm + .45, 1]]), rot: k.kf([[nimm, 10], [nimm + .45, -14]]) } } : {}, lean: [[h + .3, 0], [nimm, 5], [nimm + .5, 0]], emo: 'sad', kopf: [[0, 0], [h + .3, 0], [h + .5, -16]], pitch: [[h + .3, .1], [h + .5, .35]] });
     if (k.t < nimm) k.prop('handy', { welt: [-.8 + zi, -.62], rot: 82, seite: 'schirm', schirm: k.t > h + .3 ? '#cfeaff' : '#39405c', breit: .1, zeigt: k.t > h + .3 ? undefined : c => { c.fillStyle = '#39405c'; c.fillRect(0, 0, 40, 80); } }); schnittstaub(k);
   });
 

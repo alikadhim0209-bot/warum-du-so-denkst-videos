@@ -24,9 +24,21 @@ def bauen():
         kiste((NX0 + FX) / 2, -1.5, FH + .001, FX - NX0 + .4, 3.2, .25, mat(SCHNITT, .8), 0)
         kiste((NX0 + FX) / 2, -.6, -.32, FX - NX0 + .4, 1.4, .12, mat(SCHNITT, .8), 0)
     schneiden(SY)
+    # Flurseite ohne Klinke und Beschlag: aussen gibt es nur das Vierkantloch (innen bleibt die Klinke)
+    import bmesh
+    bpy.context.view_layer.update()
+    for o in [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.data.vertices]:
+        V = [o.matrix_world @ v.co for v in o.data.vertices]
+        if min(v.x for v in V) < -.2 or max(v.x for v in V) > .2 or max(v.x for v in V) < -.02 or min(v.y for v in V) < -.6 or max(v.z for v in V) > 1.25 or min(v.z for v in V) < .8:
+            continue
+        print('KLINKE', o.name, len(V), [round(f(v[i] for v in V), 3) for i in range(3) for f in (min, max)], flush=True)
+        bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i, v in enumerate(V) if v.x > -.029], context='VERTS'); bm.to_mesh(o.data); bm.free()
     sm = mat(SCHNITT, .8)                                              # saubere Schnittflaechen der Wand, des Rahmens und des Tuerblatts (4 mm vor dem Schnitt)
     kiste(-.05, -.058, LH_, .1, .124, FH + .25 - LH_, sm, 0); kiste(-.05, -.058, 2.0, .1, .124, .07, mat(LEISTE, .55), 0)
     kiste(-.05, -.028, .008, .044, .064, 1.99, mat('#66854c', .6), 0); kiste(-.05, -.058, -.32, .1, .124, .325, sm, 0)
+    kiste((NX0 + FX) / 2, -.012, -.2, FX - NX0, .034, .199, sm, 0)      # Bodenkante: deckt die offenen Dielenfugen
+    kiste(1.05, -.0, -.001, .86, .012, .0155, mat('#2f6b5c', .9), 0); kiste(-2.0, -.0, -.001, 1.52, .012, .0155, mat('#a8433c', .9), 0)      # Kanten von Laeufer und Teppich
     for x0, x1 in ((FX + .1, FX + 3), (NX0 - 3, NX0 - .1)):                              # Mauer neben beiden Raeumen
         kiste((x0 + x1) / 2, -.2, -.6, x1 - x0, .4, 4.2, mat(SCHNITT, .8), 0)
     # Licht: beide Seiten warm, links eine Spur heller Flur, rechts Werkstattlampe; dazu weiches Licht von vorn
