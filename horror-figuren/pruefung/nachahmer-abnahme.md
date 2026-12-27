@@ -1,4 +1,4 @@
-# Abnahme: „Der Nachahmer sitzt auf deinem Platz“ (zweite Fassung)
+# Abnahme: „Der Nachahmer sitzt auf deinem Platz“ (zweite Fassung, nach der Nachprüfung vom 27.12.)
 
 Länge 2:04,2 · 1080x1920 · 30 Bilder je Sekunde · geprüft an der fertigen Bildfolge (alle Einstellungen in Bildreihen angesehen, die Handstellen dicht, dazu Lauf- und Berührungsmessung).
 
@@ -20,7 +20,7 @@ Länge 2:04,2 · 1080x1920 · 30 Bilder je Sekunde · geprüft an der fertigen B
 | 11 | Aufheben | kommt nicht vor | |
 | 12 | Füße rutschen nicht, Rennen ist Rennen | gut, die Flucht ist jetzt echtes Rennen | 0:01, 0:17, 1:18, 1:30 |
 | 13 | Nichts überspringen | gut: Aufstehen, Hinsetzen, Klinke, Tür auf und Flucht sind zu sehen. Zwischen Türschwelle und Flur bleibt ein Schnitt | 0:15, 0:30, 0:54, 1:23, 1:30 |
-| 14 | Hand am Griff | gut | 0:15, 1:26 bis 1:30 |
+| 14 | Hand am Griff | gut, bei 1:30 von außen verdeckt das Türblatt den Griff fast ganz | 0:15, 1:26 bis 1:30 |
 | 15 | Sitzen mit Gewicht | gut | 0:08, 0:25, 1:12, 1:16 |
 | 16 | Erschrecken: erst starr, dann rennen | gut, am Ende erstarrt, Augen weit auf, zittert | 0:10, 1:28, 1:56 bis 1:59 |
 | 17 | Abstand zu Wänden | gut | 0:19, 1:22, 1:28 |
@@ -29,7 +29,7 @@ Länge 2:04,2 · 1080x1920 · 30 Bilder je Sekunde · geprüft an der fertigen B
 | 20 | Figuren einzigartig | gut, der Doppelgänger ist absichtlich gleich. Haarfarbe bleibt gleich, grauer Schleier an der Scheibe entfernt | 0:10, 1:30, 1:57 |
 | 21 | Gesichter leben | gut | 0:10, 0:27, 0:59, 1:41 |
 | 22 | Mund passt zu jedem Wort | gut | 0:27, 0:59, 1:08, 1:42, 1:58 |
-| 23 | Tränen sind Tropfen | gut | 0:59 bis 1:02 |
+| 23 | Tränen sind Tropfen | gut, durchsichtige Spur mit laufendem Tropfen | 0:59 bis 1:02 |
 | 24 | Monster eklig, auch von Weitem | gut, das Maul sitzt jetzt im Gesicht | 0:09, 0:51, 1:58 |
 | 25 | Fotos zeigen echte Figuren | gut | 0:55, 1:08 |
 | 26 | Kabel und Riemen liegen auf | gut (Rucksackgurte) | 0:10, 0:36, 1:25 |
@@ -78,3 +78,16 @@ Lautheit −15,3 LUFS, Spitze −2,0 dB.
 - Hände auf dem Tischtuch und Finger am Handy drücken wenige Millimeter ein.
 - Zwischen Türschwelle und Flur ist weiterhin ein Schnitt.
 - Die Bewegungen wurden als dichte Bildreihen geprüft, der Ton nur gemessen und mitgeschrieben, nicht mit Ohren gehört.
+
+## Nachprüfung: sieben Stellen, alle gemacht
+Knopf, Mantel und Haare kommen fast überall vor, deshalb wurde der ganze Film neu gerechnet.
+
+1. **1:30 Haustür:** Einstellung beginnt 0,3 s früher. Die Tür schwingt sichtbar nach innen, du stehst direkt dahinter und rennst dann los. Dein Griff an der Klinke ist vom Türblatt fast ganz verdeckt.
+2. **Lampe an der Tür:** Wandlampe mit Platte, Arm, Dach, Glas und Lichtschein.
+3. **Mantel hinten:** Der Schoß fällt freier, die Hose kommt beim Gehen nicht mehr durch (0:01 bis 0:03, 0:16 bis 0:19, 1:17 bis 1:22).
+4. **Knopf:** überall genau einer am Gürtel, fest am Stoff. Auch der Reißverschluss biegt sich jetzt mit.
+5. **Tränen:** durchsichtige nasse Spur mit Glanz, ein laufender Tropfen, leicht gerötete Lider.
+6. **Opas Brauen:** waren nicht gewollt so hell, jetzt grauer.
+7. **Haar der Schwester:** Mittelscheitel und Strähnen, das Loch ist zu.
+
+Dazu selbst gefunden: heller Punkt in deinem Haar (1:02) und kleine Kratzer am Gürtel beim Rennen, beide weg. Die äußere Türklinke hatte keine Verbindung zur Tür und sah bei 1:30 kurz wie ein zweiter Knopf aus, sie sitzt jetzt fest. Am Ton ist nur das Türaufreißen angepasst (1:29,7 bis 1:32), alles andere ist unverändert.

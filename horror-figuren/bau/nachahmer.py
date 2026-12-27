@@ -19,7 +19,7 @@ koepfe.KOEPFE['nachahmer.junge'] = K_(dict(kopf=[('rund', .5), ('oval', .3)], ki
 koepfe.KOEPFE['nachahmer.mutter'] = K_(dict(kopf=[('breit', .45), ('rund', .5)], kiefer=[('breit', .5), ('kurz', .3)], augen=[('mittel', 1.), ('haengend', .3)], nase=[('knolle', .45), ('gerade', .3)], mund=[('breit', .4), ('voll', .3)], ohr=('klein', .4), wange=('pausbacken', .5)),
     dict(form='bogen', brauen=.045, braue='#6b625c', lidform='haengend', nase='knolle', falten=1, ringe=1, stirn=1, ecken=0, kinn=0), dict(haut='#dca88a', lippe='#a84a4c', wange='#d07c68', ringstark=.3, ring='#96606a'), augen=dict(rp=.14, ri=.41, iris='#5f7f6a'))
 koepfe.KOEPFE['nachahmer.opa'] = K_(dict(kopf=['hager', ('lang', .8)], kiefer=[('lang', .5), ('grube', .4)], augen=['tief', ('schlupf', .5)], nase=[('haken', .55), ('lang', .4)], mund='duenn', ohr=[('gross', .9), ('lang', .6)], wange=('hohl', .9), koerper='rundruecken'),
-    dict(form='gerade', brauen=.075, braue='#dcd8d0', lidform='schlupf', nase='haken', falten=3, stirn=3, ringe=1, ecken=0, kinn=0, hohl=1), dict(haut='#c9977b', lippe='#9a5f55', ringstark=.35, ring='#7a5058'), augen=dict(rp=.13, ri=.38, iris='#4d6f86', weiss='#ece4d6'))
+    dict(form='gerade', brauen=.075, braue='#a39c90', lidform='schlupf', nase='haken', falten=3, stirn=3, ringe=1, ecken=0, kinn=0, hohl=1), dict(haut='#c9977b', lippe='#9a5f55', ringstark=.35, ring='#7a5058'), augen=dict(rp=.13, ri=.38, iris='#4d6f86', weiss='#ece4d6'))
 koepfe.KOEPFE['nachahmer.schwester'] = K_(dict(kopf=[('rund', .7)], kiefer=[('kurz', .5), ('weich', .5)], augen=[('gross', .85), ('weit', .2)], nase=('winzig', .6), mund=('herz', .5), ohr=('rund', .5), wange=('pausbacken', .6)),
     dict(jung=1, lidform='rund', form='kurz', brauen=.036, braue='#6b3f1e', nase='punkte', wimpern=3, ecken=0, kinn=0, unter=0), dict(haut='#edc3a6', lippe='#c8666a', wange='#e88f80'), augen=dict(rp=.16, ri=.45, iris='#4f6a2c'))
 
@@ -172,19 +172,64 @@ def fremde_haut(f):
     # Falten zu fester Haut: Zug zu den Naehten, keine Lachfalten
     for s in (1, -1):
         for a in ([(.20*s, 7.72), (.30*s, 7.80), (.42*s, 7.88)], [(.08*s, 7.74), (.10*s, 7.86), (.12*s, 7.99)], [(.42*s, 7.00), (.49*s, 7.06), (.55*s, 7.14)]): S.strich(a, .014, '#a5826a', 14, 'mitte', heben=.006)
+def nass(f):
+    """Traenen als nasse Haut statt gemalter Striche: Spur, Glanz und gerötete Lidraender sind eigene Netze (der Film macht sie durchsichtig), der laufende Tropfen kommt im Film dazu."""
+    S = f.st; weg = np.zeros(S.n, bool)
+    for o, I2, _, w in S.G:
+        if list(w) == ['traene']: weg[o:o + len(I2)] = True
+    S.T = [t for t in S.T if not weg[list(t)].any()]
+    N = {k: Striche() for k in ('nassspur', 'nassglanz', 'nassrot')}; w = {'traene': 1.6}
+    for sg in (1, -1):
+        for x0, l, d in ((.285, .74, .058),):
+            P = lambda u, dx=0: (sg*(x0 + dx + .030*np.sin(u*3.1) + .02*u), 7.205 - l*u)
+            N['nassspur'].strich([P(u) for u in np.linspace(0, 1, 7)], d, '#8a4634', 40, 'voll', False, .010, w)
+            for a, b in ((.04, .22), (.34, .46), (.62, .93)) if l > .5 else ((.1, .6),): N['nassglanz'].strich([P(u, -.012) for u in np.linspace(a, b, 4)], .013, '#ffffff', 12, 'mitte', False, .016, w)
+        lid = [(sg*.19, 7.215), (sg*.31, 7.188), (sg*.46, 7.225)]
+        N['nassrot'].strich([(x, y - .012) for x, y in lid], .085, '#c23a34', 20, 'mitte', False, .008, w); N['nassglanz'].strich([(x, y + .004) for x, y in lid], .014, '#ffffff', 18, 'mitte', False, .018, w)
+    for k, q in N.items(): f.dazu(k, q.teil(f.V, f.Nk, f.W, f.M, f.kopf))
+def knopf(f):
+    """Ein Knopf am Guertel, mit denselben Gewichten wie der Mantel darunter: bleibt in jeder Haltung gleich weit vorn."""
+    P = np.vstack([t.V for t in f.teile['kleidung'][-2:]]); G = np.vstack([t.W for t in f.teile['kleidung'][-2:]]); q = f.g('Hips')[1] + .35; m = (abs(P[:, 0] + .16) < .30) & (abs(P[:, 1] - q) < .40) & (P[:, 2] > 0); z = P[m][:, 2].max()
+    V, T, C = dreh([(0, 0), (.11, 0), (.11, .05), (0, .07)], 14, p=(-.16, q, z + .025), farbe='#3a3f46', rot=rotx(90)); g = G[m].mean(0); f.dazu('knopf', Teil(V, T, C, np.tile(g/g.sum(), (len(V), 1)), kante=.5))
+    for t in f.teile['leiste']:   # der Reissverschluss biegt sich mit dem Stoff und taucht beim Rennen nicht mehr ein
+        for i in range(0, len(t.V), 2):
+            y = t.V[i, 1]; k = np.argsort((P[:, 0] - .05)**2 + (P[:, 1] - y)**2 + np.where(P[:, 2] > 0, 0, 99))[:6]; w = G[k].mean(0); t.W[i:i + 2] = w/w.sum(); t.V[i:i + 2, 2] = max(t.V[i, 2], P[k][:, 2].max() + .045)
+def gekaemmt(f, HF):
+    """Mittelscheitel und Straehnen, die von dort zu den beiden Zoepfen laufen. Liegt als oberste Lage auf der Haube und schliesst den Wirbel."""
+    K = f.kf; S = K.skal; rng = np.random.default_rng(8); c0 = hexc(HF)
+    ri = lambda g: np.array([0, np.sin(np.radians(g)), np.cos(np.radians(g))]); az = lambda d: (np.arctan2(d[0], d[2]), np.arcsin(np.clip(d[1], -1, 1)))
+    for s in (1, -1):
+        z = np.array([np.sin(np.radians(108*s))*np.cos(np.radians(-10)), np.sin(np.radians(-10)), np.cos(np.radians(108*s))*np.cos(np.radians(-10))])
+        for i, g in enumerate(np.linspace(44, 196, 21)):
+            d0 = ri(g + rng.uniform(-1.5, 1.5)) + np.array([.035*s, 0, 0]); d0 /= np.linalg.norm(d0); w = np.arccos(np.clip(d0 @ z, -1, 1)); n = 16; M = 5; V = []; T = []; Q = []; R = []
+            for k in range(n):
+                u = k/(n - 1); d = (np.sin((1 - u)*w)*d0 + np.sin(u*w)*z)/np.sin(w); d = d + np.array([0, .10*np.sin(PI*u)*(1 if g < 120 else .4), 0]); d /= np.linalg.norm(d); Q.append(K.p(*az(d), .135 + .055*np.sin(PI*min(1, u*1.1 + .05)))); R.append(d)
+            Q = np.array(Q); tg = np.gradient(Q, axis=0)
+            for k in range(n):
+                u = k/(n - 1); sd = np.cross(tg[k], R[k]); sd /= np.linalg.norm(sd); br = S*(.155*np.sin(PI*(u*.80 + .16))**.8 + .02)
+                for x, h in ((-1, -.05), (-.55, .035), (0, .055), (.55, .035), (1, -.05)): V.append(Q[k] + sd*x*br/1.35 + R[k]*h*S)
+            for k in range(n - 1):
+                for j in range(M - 1): a, b = k*M + j, (k + 1)*M + j; T += [(a, b, a + 1), (a + 1, b, b + 1)]
+            V = np.array(V); T = np.array(T); nn = normalen(V, T); T = T[:, ::-1] if (nn*(V - K.c)).sum() < 0 else T
+            f.dazu('haare', Teil(V, T, np.tile(c0*rng.uniform(.84, 1.20), (len(V), 1)), np.tile(f.nur('Head'), (len(V), 1)), kante=.55))
 # ------------------------------------------------------------------ Figuren
 def _du(nm, ruck, narbe, um=False, wahr=False):
     f = Figur(dict(id='nachahmer.' + nm, name=nm, kopf=1.08, makro=dict(gender=1, age=.47, muscle=.40, weight=.24, height=.58)))
     f.striche_gesicht()
+    if nm == 'du': nass(f)
     if wahr: fremde_haut(f)
     else: f.augen().mund(zahn='#f3ecdc')
     locken(f, '#2a1a12', 3)
     f.kleid('toigo_wool_pants', ['#2f3a4e']).kleid('toigo_ankle_boots_male', ['#4a3222'])
     hy = f.g('Hips')[1]
     for t in f.teile['kleidung']: m = t.V[:, 1] > hy - 1.5; t.V[m] = t.V[m]*[.90, 1, .84]   # Hose unter dem Mantel schmaler, sonst sticht sie hinten durch
-    mantel(f, '#efb41c', .24, 7.7, .08); kapuze(f, '#efb41c', '#c98f10', unten=True); stehkragen(f, '#efb41c'); zeichen_hand(f, narbe)
-    for y in (0, 1, 2, 3): q = f.g('Hips')[1] + .35 + y*.95; P = f.teile['kleidung'][-1].V; m = P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - q) < .45)]; z = m[:, 2].max() if len(m) else 1.5; f.an('Spine1' if y > 1 else 'Hips', dreh([(0, 0), (.11, 0), (.11, .05), (0, .07)], 12, p=(-.16, q, z + .02), farbe='#3a3f46', rot=rotx(90)), name='knopf', kante=.5)
+    mantel(f, '#efb41c', .24, 7.7, .08); t = f.teile['kleidung'][-1]; u = np.clip((hy - .1 - t.V[:, 1])/1.2, 0, 1); t.V[:, 2] -= .34*u*np.clip(-(t.V[:, 2] + .1)/.6, 0, 1)   # hinten faellt der Schoss freier, sonst sticht die Hose beim Gehen durch
+    kapuze(f, '#efb41c', '#c98f10', unten=True); stehkragen(f, '#efb41c'); zeichen_hand(f, narbe)
+    knopf(f)
     if ruck: rucksack(f)
+    if nm == 'du':   # Oberteil steckt unter dem Guertel ganz im Schoss, Kopfhaut unter den Locken ist dunkel: keine Kratzer, keine hellen Punkte
+        t = f.teile['kleidung'][-2]; k = np.clip((hy + .22 - t.V[:, 1])/.35, 0, 1)[:, None]; t.V = t.V*(1 - .16*k*[1, 0, 1])
+        d = f.V - f.kf.c; r = np.linalg.norm(d, axis=1); e = np.degrees(np.arcsin(np.clip(d[:, 1]/np.maximum(r, 1e-6), -1, 1))); a = abs(np.degrees(np.arctan2(d[:, 0], d[:, 2]))); lo = np.interp(a, [0, 35, 58, 78, 100, 125, 180], [34, 31, 14, 2, -10, -28, -36]); m = (e > lo + 5) & (f.W0[:, f.names.index('mixamorig:Head')] > .5) & ~((a > 70) & (a < 112) & (e < 12)); f.hautfarbe[m] = hexc('#22140d')
     if um: fuesse_um(f)
     f.fertig(AUS + nm + '.glb')
 def du(): _du('du', True, 'Left')
@@ -208,7 +253,7 @@ def opa():
     f.fertig(AUS + 'opa.glb')
 def schwester():
     f = Figur(dict(id='nachahmer.schwester', name='Schwester', kopf=1.10, makro=dict(gender=.15, age=.225, muscle=.4, weight=.45, height=.46)))
-    f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); HF = '#9a5a2a'; f.haar(dict(pony=16, seite=-6, hinten=-34, farbe=HF, wild=.5, dicke=.12, breite=14, scheitel=0, reihen=3, stirn=36), 6); K = f.kf; S = K.skal
+    f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); HF = '#9a5a2a'; f.haar(dict(pony=16, seite=-6, hinten=-34, farbe=HF, wild=.5, dicke=.12, breite=14, scheitel=0, reihen=3, stirn=36), 6); gekaemmt(f, HF); K = f.kf; S = K.skal
     for s in (1, -1):   # zwei geflochtene Zoepfe
         p = K.p(np.radians(112*s), np.radians(-14), .12); n = 8
         for i in range(n): u = i/(n - 1); f.an('Head', knubbel(p + np.array([s*(.14 + .22*np.sin(u*1.9)) + .055*(-1)**i, -.24*i, .02*i])*S, (.34 - .10*u)*S, .34*S, (.32 - .10*u)*S, .85, HF, nu=12, nv=8), name='zopf', kante=.7)

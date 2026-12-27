@@ -48,7 +48,7 @@ so(w('E1', 0, .05), .06); [so(w('E1', 0, .3 + .1*i), .02) for i in range(2)]
 S = Schritte(KL); L = [q for q in json.load(open(B + '/schritte.json')) if q[1] == 'du']; oh = set(); L = [q for q in L if not (round(q[0], 2) in oh or oh.add(round(q[0], 2)))]
 schnee = lambda t: t < innen0 or t > innen1
 EV += S.setze(fx, [q for q in L if schnee(q[0]) and q[4] != 'rennen'], boden='schnee', laut=.075); EV += S.setze(fx, [q for q in L if not schnee(q[0])], boden='holz', laut=.080)
-for i, q in enumerate(q for q in L if q[4] == 'rennen' and q[0] > schn(LT) + .15): S.setze(fx, [q], boden='schnee', laut=.20); tr(q[0], norm(filt(hz, 45, 500)), .13, 'rennt im Schnee', .1)
+for i, q in enumerate(q for q in L if q[4] == 'rennen' and q[0] > LT + .30): S.setze(fx, [q], boden='schnee', laut=.20); tr(q[0], norm(filt(hz, 45, 500)), .13, 'rennt im Schnee', .1)
 so(a('E1', 4.75), .05, .1); tr(a('E1', 5.22), ab_('klinke_2', .4), .15, 'Hand drueckt die Klinke', .2); tr(a('E1', 5.45), norm(filt(ab_('diele_knarrt', .7, aus=.3), 300, 4000)), .07, 'Haustuer geht auf', .2); tr(schn(a('flur')) + .06, ab_('tuer_zu', .8, aus=.4), .10, None, .4)
 so(w('E2', 6, .3), .04); so(w('E2', 8, .1), .05, .2); tr(a('dreh', .22), norm(filt(ab_('diele_knarrt', .5, aus=.3), 200, 3500)), .06, 'Alle drehen sich um', -.1); so(a('dreh', .1), .07); tr(a('teller', 1.42), norm(filt(ab_('stuhl_1', .7, aus=.3), 150, 5000)), .11, 'Er steht vom Platz auf', -.1); so(a('teller', 1.6), .05); so(a('wand', .55), .05); tr(a('wand', 1.45), norm(filt(ab_('stuhl_2', .6, aus=.3), 120, 4000)), .10, 'Er setzt sich wieder', -.1)
 for i in range(5): tr(a('teller', .35 + .34*i), tief(gl(0), 1/(1 + .06*i)), .12 + .02*i, f'Teller {i + 1}', -.3 + .15*i)
@@ -61,7 +61,7 @@ stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .20), ran
 kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]
 tr(KT + 1.05, ab_('klinke_2', .4), .16, 'Hand an der Klinke', .2); tr(KT + 1.45, ab_('klinke_ruettelt', .5, aus=.2), .13, 'Klinke klemmt', .2)
 for i, t in enumerate((T3 + 1.25, T3 + 1.7, T3 + 2.15)): tr(t, norm(kn[i % 2]), (.36, .15, .15)[i], 'Sein Kopf knackt herum', -.1)
-tr(schn(LT) + .04, ab_('tuer_knallt', .9, aus=.4), .26, 'Tuer fliegt auf', .3)
+tr(LT + .15, ab_('tuer_knallt', .9, aus=.4), .26, 'Tuer fliegt auf', .3)
 so(a('waehlt', .1), .05)
 pi_ = norm(filt(ab_('handy_vibriert', .5, aus=.2), 300, 3400))
 tr(a('waehlt', .75), norm(filt(hz, 1200, 8000)), .05, 'Finger waehlt'); tr(a('waehlt', 1.05), norm(filt(st('telefon_klingelt', .0, .9, .02, .1), 350, 3000)), .06, None, -.1)
