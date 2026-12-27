@@ -163,7 +163,7 @@ class Falsch extends Spieler {
     return { nach: nachher, L: griff('Left', 1, .10, .72), R: griff('Right', -1, .02, .66) };
   }
 }
-const mischF = (a, b, k) => ({ f: a.f.map((x, i) => x.map((y, j) => mix(y, b.f[i][j], k))), d: a.d.map((y, j) => mix(y, b.d[j], k)), s: mix(a.s, b.s, k) });
+export const mischF = (a, b, k) => ({ f: a.f.map((x, i) => x.map((y, j) => mix(y, b.f[i][j], k))), d: a.d.map((y, j) => mix(y, b.d[j], k)), s: mix(a.s, b.s, k) });
 
 // ============================================================ Das Doppelwesen
 // y Huefthoehe, z Huefte vor (+) oder hinter dem Ursprung, n Neigung des Beckens (0 aufrecht, 90 waagrecht), c Rundung des Rueckens, r Kippen, fz/fb Fuesse, hz/hb Haende am Boden, k Haende am Boden 0..1,
@@ -205,6 +205,7 @@ class Doppel {
     f.obj.position.set(pos.x, y, pos.z); f.obj.rotation.set(0, yaw * G, 0); f.obj.updateMatrixWorld(true); const dir = v(sin(yaw * G), 0, cos(yaw * G)), quer = v(cos(yaw * G), 0, -sin(yaw * G));
     // Takt des Koerpers: Galopp staucht und streckt den Ruecken, Schritt wiegt, Taumeln knickt auf einem Bein ein
     const w2 = 2 * PI * c, wu = (o.wucht ?? 1), hart = o.hart ?? 1, at = sin(t * 2 * PI * .36), al = ns(t * .31, 5), kn = Math.max(0, sin(w2 - .6)) ** 3; h.y += gal * .11 * wu * sin(w2 - 1.9) + sch * .025 * cos(2 * w2) - tau * .11 * kn + at * .008 + zi * .006 * ns(t * 13, 2); h.n += gal * (11 * wu * sin(w2 - .3) - 4) + at * 1.2 + al * 1.5; h.c += gal * 20 * wu * sin(w2 + 1.5) + at * 2.2 + tau * 9 * kn; h.r += sch * 4 * sin(w2) + tau * (7 * sin(w2) - 5 * kn) + kri * 7 * sin(w2) + ns(t * .4, 9) * 1.6; const dreh = sch * 5 * sin(w2 + 1) + kri * 15 * sin(w2 + .4) + tau * 7 * sin(w2 + .5) + gal * (4 + 5 * (wu - 1)) * sin(w2) + ns(t * .33, 11) * 2; h.r += gal * 7 * (wu - 1) * sin(w2 + .8);
+    if (o.haltung) h = o.haltung(h, t) || h;
     const T = [['Right', -1, 0], ['Left', 1, 1]].map(([sd, sg, i]) => [sd, sg, tritt(s, L, g.off[i] - g.du / 2, g.du), tritt(s, L, g.off[i + 2] - g.du / 2, g.du)]);
     let sx = tau * .06 * sin(w2 + .3); const bq = eq(h.n, dreh, h.r), H = K.Hips; H.quaternion.copy(bq); H.position.set(sx, h.y, h.z + gal * .10 * sin(w2 + .4)).add(v(this.ruhe.Hips.x, 0, 0).applyQuaternion(bq)); K.B_Hips.quaternion.copy(eq(2 * ns(t * .5, 21), 3 * ns(t * .37, 22), 0));
     const E = (n, x, y1, z) => K[n].quaternion.copy(eq(x, y1, z)); for (const [pre, d, m] of [['', 0, -1], ['B_', .13, 1]]) { const z = 2.4 * ns((t - d) * .6, 31 + m) + zi * ns(t * 11, m); E(pre + 'Spine', h.c * .30 + z, dreh * -.3, m * -2 + h.r * -.2); E(pre + 'Spine1', h.c * .38 + z, dreh * -.35, m * -3 + h.r * -.25); E(pre + 'Spine2', h.c * .32 + z, dreh * -.35, m * -3 + h.r * -.25); }
@@ -236,8 +237,10 @@ class Doppel {
       let z = { p: m.clone().add(R(sg * (h.ix + .03 * n(.7, 4)), h.iy + .05 * n(.6, 6) + gal * .06 * sin(w2 + zt), h.iz + .05 * greifen + .02 * n(.9, 8))), F: R(sg * .10, h.k * .7 - .1 + .2 * n(.5, 2), 1), N: R(-sg * .5, -1, .1), pol: R(sg, -.7, -.1), fi: zuck(p, sd, t * 1.6, mischF(FINGER.klaue, FINGER.lang, .5 + .5 * greifen)) };
       if (o.halte) { const Hp = punkt(o.halte, t), k = wert(o.fest, t, 1), P2 = Hp.clone().addScaledVector(quer, sg * .15).addScaledVector(dir, .10); P2.y += sg > 0 ? .10 : -.12; z = mH(z, { p: P2, F: quer.clone().multiplyScalar(-sg).addScaledVector(dir, .35), N: dir.clone().negate(), pol: quer.clone().multiplyScalar(sg).add(v(0, -.5, 0)), fi: { ...FINGER.kante, f: FINGER.kante.f.map((x) => x.map((y1) => y1 * .55)) } }, k); }
       if (ge && sd === 'Right') { const k = zw(gu, .75, 1.45) * (1 - zw(gu, 2.75, 3.5)); if (k > 0) { const c0 = A.kopfP(.055, A.kinnY * .80 - .074 * rA, A.gesichtsZ(.05, A.kinnY * .75) + .012 + .05 * (1 - zw(gu, 1.2, 1.55))), Fh = A.dir(-.18, .92, -.22, 'Head').normalize(), Nh = A.dir(-.20, .25, -.95, 'Head'); z = mH(z, { p: c0.clone().addScaledVector(Fh, -p.hand.Right.lang * .95), F: Fh, N: Nh, pol: quer.clone().multiplyScalar(-.3).add(v(0, -.6, 0)).addScaledVector(dir, -2), fi: { f: [[4, 14, 10], [4, 12, 10], [6, 14, 10], [10, 18, 12]], d: [-24, 4], s: 9 } }, k); } }
-      p.schulter = 0; if (!(o.kralle && sd === 'Left')) p.arm(sd, z); else this.zInnen = z;
+      p.schulter = 0; if (!(o.kralle && sd === 'Left')) p.arm(sd, z); else this.zInnen = z; (this.zIn ||= {})[sd] = z;
     }
+    // Eigene Vorgaben je Arm (nach den Koepfen gerechnet): o.arm4 = { AL, AR, BL, BR } -> (z, Hilfen) => neues Ziel. A = rechter Koerper, B = linker; aussen AR und BL, innen AL und BR
+    if (o.arm4) for (const [n, p, sd, sg] of [['AR', A, 'Right', -1], ['BL', B, 'Left', 1], ['AL', A, 'Left', 1], ['BR', B, 'Right', -1]]) { const fn = o.arm4[n]; if (!fn) continue; const au = n === 'AR' || n === 'BL', z0 = au ? this.zAussen[sd] : this.zIn[sd], z = fn(z0, { t, p, sd, sg, dir, quer, S: pw(p.k[sd + 'Arm']), D: this }); if (z && z !== z0) { p.schulter = 0; p.arm(sd, z); if (au) haende[n === 'AR' ? 0 : 1] = z.p; } }
     this.krallen(t, o, { y, dir, quer, yaw });
     // Stofffetzen haengen nach unten und wehen gegen die Fahrt
     for (let i = 1; i <= 10; i++) { const b = K['Fetzen' + i], pq = qw(b.parent), weh = cl(vt * 9 + (flug ? 40 : 0), 0, 72), sw = 9 * ns(t * 1.3 + i * .7, 50 + i) + vn * 12 * sin(2 * w2 + i), ra = eq(weh + sw, yaw * 0, 0), welt = new Q().setFromAxisAngle(UP, yaw * G).multiply(ra).multiply(eq(0, 0, 8 * ns(t * 1.1, 60 + i))); const halb = pq.clone().slerp(welt, .82); b.quaternion.copy(pq.invert().multiply(halb)); }
@@ -263,7 +266,12 @@ class Doppel {
     const pa = b.parent; pa.updateWorldMatrix(true, false); b.position.copy(p.clone().applyMatrix4(pa.matrixWorld.clone().invert())); b.quaternion.copy(qw(pa).invert().multiply(q2));
   }
 }
-function mH(a, b, k) { if (k <= 0) return a; if (k >= 1) return b; const r = (x, y) => { const q = v(x).normalize().lerp(v(y).normalize(), k); return q.lengthSq() < 1e-4 ? v(y) : q.normalize(); }, p = a.p.clone().lerp(b.p, k); p.y += sin(PI * k) * a.p.distanceTo(b.p) * .10; return { p, F: r(a.F, b.F), N: r(a.N, b.N), pol: r(a.pol, b.pol), fi: mischF(a.fi, b.fi, k) }; }
+export function mH(a, b, k) { if (k <= 0) return a; if (k >= 1) return b; const r = (x, y) => { const q = v(x).normalize().lerp(v(y).normalize(), k); return q.lengthSq() < 1e-4 ? v(y) : q.normalize(); }, p = a.p.clone().lerp(b.p, k); p.y += sin(PI * k) * a.p.distanceTo(b.p) * .10; return { p, F: r(a.F, b.F), N: r(a.N, b.N), pol: r(a.pol, b.pol), fi: mischF(a.fi, b.fi, k) }; }
+
+// Hand umschliesst ein rundes Ding (Arm, Handgelenk, Stange): m Mitte, achse Laengsrichtung, N Richtung der Handflaeche, r Halbmesser, zu 0 offen .. 1 fest
+export const umfass = (p, sd, m, achse, N, r = .045, zu = 1, vor = .46) => { const h = p.hand[sd], d = v(achse).normalize(), n = v(N); n.addScaledVector(d, -n.dot(d)).normalize(); const hd = new V3().crossVectors(h.F, h.N).dot(h.D) > 0 ? 1 : -1, F = new V3().crossVectors(n, d).multiplyScalar(hd), k = cl(1 - (r - .02) / .10, .3, 1), z = (a) => mix(4, a * k, zu); return { p: v(m).addScaledVector(F, -h.m3 * vor).addScaledVector(n, -(r + .022)), F, N: n, fi: { f: [0, 1, 2, 3].map((i) => [z(52 + i * 2), z(74), z(52)]), d: [mix(-20, 14, zu), mix(4, 30, zu)], s: mix(8, 1, zu) } }; };
+// Handflaeche auf eine Stelle legen (Ohr, Brust, Wunde): P Stelle, F Fingerrichtung, N in die Flaeche hinein
+export const auflegen = (p, sd, P, F, N, fi, vor = .52) => { const f = v(F).normalize(), n = v(N); n.addScaledVector(f, -n.dot(f)).normalize(); return { p: v(P).addScaledVector(f, -p.hand[sd].m3 * vor).addScaledVector(n, -.022), F: f, N: n, fi: fi || { f: [[14, 24, 16], [16, 26, 18], [18, 28, 18], [22, 30, 20]], d: [-8, 14], s: 7 } }; };
 
 // ============================================================ Krallenhand allein
 // Unterarm und Hand des Doppelwesens. zu(k) 0..1 schliesst die Finger; durch(w, punkt, richtung, k, t): Finger schieben sich in richtung durch einen Spalt an punkt 
