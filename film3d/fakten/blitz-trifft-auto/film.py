@@ -127,6 +127,8 @@ def s3(t):
         u = (F/19.) % 2; A.wischen(w01(u if u < 1 else 2-u)); drin = bool(P(F)[1] > -1.22); A.glas['glas_vorn'].hide_render = drin
         for w_ in A.W: w_[2].hide_render = drin
     TAKT.append(lauf); regen(t, (-.5, -2.5, 1.8), (4, 6, 3.6), 900, weg=weg, kam=P)
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT': o.visible_glossy = False          # no lamp may mirror in the windscreen
 def jonas_da(A):
     """only the driver of the still figures"""
     for o in leute(A):
