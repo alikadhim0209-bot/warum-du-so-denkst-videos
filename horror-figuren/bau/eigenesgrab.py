@@ -32,8 +32,8 @@ G = dict(
  t4=(dict(kopf='eierkopf', kiefer='spitz', augen='epikanthus', nase=('flach', .6), mund=('voll', .3), ohr='klein', koerper='v'), dict(jung=1, form='gerade', brauen=.05, braue='#14121a', lidform='mandel', nase='punkte', ecken=0), dict(haut='#dcb08a'), dict(iris='#20140e'), dict(gender=1, age=.48, muscle=.6, weight=.42, height=.56)),
  blaeser=(dict(kopf=('rund', .6), kiefer='breit', augen=['vorstehend'], nase=('stups', .8), mund=('voll', .6), ohr='gross', wange=('pausbacken', 1.3), koerper=['fass', 'bauch']), dict(form='hoch', brauen=.06, braue='#b9b2a8', nase='knolle', stirn=2, falten=1, ecken=0), dict(haut='#dba080', wange='#cf5f4e'), dict(iris='#5b7f98'), dict(gender=1, age=.72, muscle=.5, weight=.8, height=.52)))
 for n, (g, s, c, a, m) in G.items(): kopf_(n, g, s, c, augen=dict(rp=.13, ri=.40, **a))
-kopf_('vater', dict(kopf=['hager', ('lang', .8)], kiefer=[('lang', .7), ('grube', .8), ('kantig', .5)], augen=[('tief', 1.5), ('gross', .5)], nase=[('schmal', .7), ('haken', .4)], mund=['duenn', ('breit', .7)], ohr=('gross', .4), wange=('hohl', 1.7), stirn=('schlaefen', 1.2), koerper=['schmal', 'rundruecken']),
-    dict(form='gerade', brauen=.05, braue='#5a5348', lidform='schlupf', nase='gerade', falten=3, stirn=4, ringe=3, hohl=2.2, ecken='runter', kinn='grube'), dict(haut='#8d8676', lippe='#5d5145', ringstark=1.4, ring='#1c1a18', mund='#0c0907', nagel='#4a4030', nagelrand='#2a241a'), augen=dict(rp=.07, ri=.40, iris='#b6ffc4', weiss='#93c49a', rand='#22402c'))
+kopf_('vater', dict(kopf=['hager', ('lang', .8)], kiefer=[('lang', .12), ('grube', .15), ('spitz', .35)], augen=[('tief', 1.5), ('gross', .5)], nase=[('schmal', .7), ('haken', .4)], mund=['duenn', ('breit', .7)], ohr=('gross', .4), wange=('hohl', 1.7), stirn=('schlaefen', 1.2), koerper=['schmal', 'rundruecken']),
+    dict(form='gerade', brauen=.05, braue='#5a5348', lidform='schlupf', nase='gerade', falten=2, stirn=4, ringe=3, hohl=1.6, ecken='runter', kinn=0), dict(haut='#8d8676', lippe='#5d5145', ringstark=1.4, ring='#1c1a18', mund='#0c0907', nagel='#4a4030', nagelrand='#2a241a'), augen=dict(rp=.07, ri=.40, iris='#b6ffc4', weiss='#93c49a', rand='#22402c'))
 
 # ------------------------------------------------------------------ Helfer
 def kugel(p, r, farbe, nu=10, nv=7):
@@ -227,8 +227,9 @@ def vater():
         x = rng.uniform(-.56, .56); y = rng.uniform(6.2, 7.9); l = rng.uniform(.10, .34)
         if .12 < abs(x) < .48 and y > 7.02 and y - l < 7.48: continue
         if abs(x) < .32 and 6.40 < y and y - l < 6.74: continue
+        if y - l < 6.38 + max(0, abs(x) - .16)*1.5: continue
         S.strich([(x, y), (x + .015*np.sin(y*9), y - l*.5), (x + .02*np.sin(y*5), y - l)], rng.uniform(.008, .018), ['#5b5346', '#4a4338', '#aba38f'][i % 3], 8, 'mitte')
-    for s_ in (1, -1): MO.ader(f, [(.34*s_, 7.72), (.40*s_, 7.92), (.33*s_, 8.05)], rng, .013, '#3c3a2e'); MO.ader(f, [(.42*s_, 7.0), (.38*s_, 6.8), (.40*s_, 6.6)], rng, .012, '#3c3a2e')
+    for s_ in (1, -1): MO.ader(f, [(.34*s_, 7.72), (.40*s_, 7.92), (.33*s_, 8.05)], rng, .013, '#3c3a2e'); MO.ader(f, [(.40*s_, 7.02), (.37*s_, 6.92), (.38*s_, 6.82)], rng, .012, '#3c3a2e')
     H = f.hautfarbe; n = f.V; a = np.sin(n[:, 0]*23 + np.sin(n[:, 1]*4)*2)*np.sin(n[:, 1]*7 + n[:, 2]*17); H[:] = H*(1 + .13*a[:, None]*(1 - .7*(f.W0[:, f.names.index('mixamorig:Head')] > .5))[:, None])
     k = [i for i, q in enumerate(f.names) if 'Hand' in q and q[-1] in '34']; w = f.W0[:, k].sum(1); H[w > .3] = H[w > .3]*.62
     f.haar(dict(pony=40, seite=2, hinten=-40, farbe='#6f6b60', wild=.3, dicke=.025, breite=11, reihen=1, stirn=52), 71); feinhaar(f, dict(pony=38, seite=-14, hinten=-44, langvorn=.95, lang=1.25, farbe='#8f8a7c', dicke=.045, bausch=.10, stirn=50), 171, n=260, breite=.85, wild=.7, hell=(.55, 1.25))
@@ -236,7 +237,7 @@ def vater():
     # Beerdigungsanzug: Jacke haengt lose am Koerper, Saum und Aermel sind in Fetzen
     # Gerader Maennerrumpf: breite, gerade Schultern, keine Taille, flache Brust, Jacke mit Revers
     M, fl = regenmantel(f, '#3b3630', 6.6, lambda k, o, sx: (sx*(1.10 - .13*k)*np.sqrt(np.maximum(1 - (o*.90)**5, .02))*(1 - .42*o**2.2), sx*(.60 - .02*k)*np.sqrt(np.maximum(1 - (o*.80)**4, .02))), (.30, .10)); hy = f.g('Hips')[1]
-    ny = f.g('Neck')[1]; l = f.teile['leiste'][-1]; vt = ny - 2.15; T_ = np.asarray(l.T); l.T = T_[l.V[T_].mean(1)[:, 1] < vt + .05]
+    f.teile['kragen'].pop(); kragenring(f, '#453f37', .26, 26, .58, .61); kragenring(f, '#a59c84', .40, 9, .50, .51); ny = f.g('Neck')[1]; l = f.teile['leiste'][-1]; vt = ny - 2.15; T_ = np.asarray(l.T); l.T = T_[l.V[T_].mean(1)[:, 1] < vt + .05]
     auflage(f, M, fl, [(ny - .05, -.40, .40), (ny - .9, -.27, .27), (vt, -.01, .01)], '#8f876f', .035, 'hemd'); krawatte(f, '#a59c84', '#3a2420')
     auflage(f, M, fl, [(ny - .42, -.10, .10), (ny - .62, -.07, .07), (ny - 1.45, -.135, .135), (vt + .10, -.06, .06)], '#3a2420', .075, 'schlips', 3)
     for sg in (1, -1):
