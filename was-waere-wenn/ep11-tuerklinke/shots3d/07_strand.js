@@ -147,7 +147,7 @@ module.exports = (S, T) => {
   S(8, M, { ...F('kreis'), tint: T2 }, k => {
     k.weg([.30, .42, 'lin']); k.hand(4, 1.1); leben(k); spuren(k); kabine(k);
     waerter(k, auf(...WART2), { zu: NEBEN, arms: { L: [-.02, .74, 'fist', 0, 'mid', 1], R: [-.05, .5, 'platte', 0, 'front'] }, hold: { R: { p: 'zettelblock', innen: true, s: 1.5, nummer: 44 } }, emo: 'deadpan', pitch: .35, talk: false });
-    du(k, auf(...NEBEN), { zu: WART2, kopf: [[0, -30], [.5, 0]], arms: { L: [.75, .2, 'thumb'], R: [.24, .95, 'relax'] }, emo: 'worried', pitch: -.2 });
+    du(k, auf(...NEBEN), { zu: WART2, kopf: [[0, -30], [.5, 0]], arms: { L: [.24, .95, 'relax'], R: [.85, .22, 'point'] }, greif: { R: { welt: [-.3, -2.95, .82], k: [[0, .6], [.3, 1]] } }, emo: 'worried', pitch: -.2 });
   });
   // 16  Bademeister nah: „Nein.“ Pause. Sieht nicht einmal hin, blaettert im Nummernblock 45, 46, 47 · Haende: linke haelt den Block, rechte blaettert oben um, reisst zuletzt ab · bei „verboten“ sieht er auf · Papier
   S(9, M, { ...F('b_waerter'), tint: T2 }, k => {
@@ -163,7 +163,7 @@ module.exports = (S, T) => {
   // 18  DU zieht die Klinke aus der Kabinentuer (nur Ring und Loch bleiben), sieht dabei nach unten und stutzt: Spuren · Hand: rechte, Klinke zwischen den Fingern · Metall
   S(11, M, { ...F('ruettel'), tint: T2 }, k => {
     const z = .55; k.mood('m_ukulele'); k.weg([.3, 1, 'lin']); k.hand(4, 1.1); leben(k); spuren(k); const t = kabine(k, { klinke: k.t < z ? 1 : 0 });
-    t.figur('du', { welt: AM_GRIFF, blick: [[z + .4, 160], [1.3, 205]], ruhig: true, sp: { aermel: 1 }, greif: { hand: 'L', an: [[0, 1], [z, 1], [z + .35, 0]] }, arms: { L: [-.1, .45, 'pinz', 0, 'front'], R: [.24, .95, 'relax'] }, hold: [[0, null], [z, { L: 'klinke' }]], emo: [[0, 'determined'], [1.15, 'surprised']], pitch: [[0, .2], [.9, .2], [1.2, .5]], look: [[.8, 0, 0], [1, .3, 1]], lean: [[0, -3], [z, -3], [z + .15, 3], [z + .5, 0]] }); k.sfx('klinke_einstecken', z, .8);
+    t.figur('du', { welt: AM_GRIFF, blick: [[z + .4, 160], [1.3, 205]], ruhig: true, sp: { aermel: 1 }, greif: { hand: 'L', weg: false, an: [[0, 1], [z, 1], [z + .4, 0]] }, arms: { L: [-.1, .45, 'pinz', 0, 'front'], R: [.24, .95, 'relax'] }, hold: [[0, null], [z, { L: 'klinke' }]], emo: [[0, 'determined'], [1.15, 'surprised']], pitch: [[0, .2], [.9, .2], [1.2, .5]], look: [[.8, 0, 0], [1, .3, 1]], lean: [[0, -3], [z, -3], [z + .15, 3], [z + .5, 0]] }); k.sfx('klinke_einstecken', z, .8);
   });
   // 19  Kamera faehrt der Spur nach: aus der Kabine, zum Wasser, wieder zurueck · beide Richtungen liegen nebeneinander · Sand weht darueber
   S([11, 'Sie'], M, { ...F('spuren'), tint: T2 }, k => {

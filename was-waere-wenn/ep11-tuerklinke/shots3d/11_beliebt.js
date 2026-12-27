@@ -137,10 +137,10 @@ module.exports = (S, T) => {
     drum(k, [['sk12', -.3, 6.55, 14, 'waveR']]); k.sfx('klinke_einstecken', .3, .8);
   });
   // 21  Abends, Flur leer. DU geht am Bild entlang, erst im Tempo des Tages, dann langsamer; vor Nils' Tuer kaum noch ein Schritt · Haende haengen · Blick: nach vorn, dann hinunter auf den Lichtstreifen · 0,7 s · keine Musik, Uhr, einzelne Schritte
-  S(9, 'e11_flur_a', { fahrt: 'e11_flur_a_seite', tint: '#d9d0ea' }, k => {
-    k.mood('keine'); k.sfx('raum', 0, .7, { was: 'r_wohnung' }); k.sfx('hall', 0, .3, { was: 'zimmer' }); k.sfx('r_uhr', 0, .5); k.hand(2, .8); k.weg([[0, .12, 'lin'], [1.5, .72, 'lin'], [k.d, .96, 'out']]);
+  S(9, 'e11_flur_a', { fahrt: 'e11_flur_a_b_vorbei', tint: '#d9d0ea' }, k => {
+    k.mood('keine'); k.sfx('raum', 0, .7, { was: 'r_wohnung' }); k.sfx('hall', 0, .3, { was: 'zimmer' }); k.sfx('r_uhr', 0, .5); k.hand(2, .8); k.weg([[0, .05, 'lin'], [1.5, .72, 'lin'], [k.d, 1, 'out']]);
     B.innen(k, () => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: '#7a8f5f', schild: 'ANKLOPFEN', anschlag: 'links', oeffnet: 'innen', klinke: 0, spalt: 1, schein: '#ffd27a' }));
-    du(k, [[0, .85, -2.35], [1.45, .85, -.62, 'lin'], [2.3, .85, -.12, 'out'], [k.d, .85, .02, 'lin']], { blick: 90, kopf: [[0, 0], [1.3, 0], [2.2, 34]], legs: [[0, 'walk'], [2.5, 'stand']], arms: [[0, 'walk'], [2.3, 'down']], emo: [[0, 'calm'], [1.6, 'neutral'], [2.4, 'sad']], pitch: [[1.3, 0], [2.2, .45]], look: [[1.2, 0, 0], [1.5, .2, .8]] });
+    du(k, [[0, .85, -2.75], [1.4, .85, -1.3, 'lin'], [2.35, .85, -.82, 'out'], [k.d, .85, -.72, 'lin']], { blick: 90, kopf: [[0, 0], [1.3, 0], [2.1, 12]], legs: [[0, 'walk'], [2.5, 'stand']], arms: [[0, 'walk'], [2.3, 'down']], emo: [[0, 'calm'], [1.5, 'neutral'], [2.3, 'sad']], pitch: [[1.3, 0], [2.2, .45]], look: [[1.2, 0, 0], [1.5, .2, .8]] });
     for (const [t, v] of [[.1, .4], [.62, .4], [1.15, .36], [1.75, .3], [2.4, .22]]) k.sfx('schritte_holz', t, v);
   });
 };

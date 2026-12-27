@@ -65,3 +65,6 @@ if ANSICHT == 'n':                                                  # Teil B, Ka
     _F('b_tapp', *zug((1.25, -4.6, .95), (.62, -1.0, .80), (1.18, -4.3, .9), (.56, -1.0, .80), 28, 2), puppen=[P(DU, .85, -1.7)])
     # b_paar2: wie b_paar, weiter weg, damit Mamas Dutt und die Farbe zugleich Platz haben, endet etwas naeher bei DUs Fuss
     _F('b_paar2', *zug((3.85, -1.28, 1.12), (.55, -1.08, .84), (3.5, -1.1, 1.0), (.52, -.95, .80), 29, 2), puppen=[P(DU, .42, -.77), P(MAMA, .66, -1.92)], ohne=_r)
+if ANSICHT == 'a':
+    # b_vorbei (Kap. 11): weiter weg als `seite`, DU im Profil ganz im Bild, rechts Nils' Tuer mit dem Lichtstreifen (E11_ZU=bad,kammer,wohnung,du)
+    _F('b_vorbei', *zug((3.95, -2.0, 1.2), (.3, -1.75, .92), (3.85, -.65, 1.18), (.3, -.5, .92), 26, 3), puppen=[P(DU, .85, -.8)], ohne=_r)

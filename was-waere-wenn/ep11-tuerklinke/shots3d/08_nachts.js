@@ -87,7 +87,7 @@ module.exports = (S, T) => {
   // 5  DU von vorn, Tuer rechts: beugt sich, sieht genau hin, nickt fachmaennisch · Haende: auf den Ruecken wie ein Meister auf der Baustelle · hinten kommt Mama den Flur herauf · Saege setzt noch einmal an
   S(2, FL, { ...F('b_gesicht'), off: -.32 }, k => {
     const a = k.w('Ach'), s = k.w('Der'); k.weg([.14, .5, 'sanft']); k.schaerfe(2.9, 5); k.hand(4, 1); const t = tuer(k); mond(k); gelb(k); wand(k, 'saege', a + .3, .55, .5); mama(k);
-    du(k, DU, { blick: 72, kopf: [[0, 14], [s - .1, 14], [s + .3, -6]], g: zehen(k), arms: [[0, 'down'], [.3, 'behind']], lean: [[0, 0], [.1, 0], [.55, 13], [s - .1, 13], [s + .35, 0]], pitch: [[0, .5], [.5, .9], [s - .15, .9], [s + .1, .25], [s + .3, .55], [s + .5, .1], [s + .68, .45], [s + .9, .1]], emo: [[0, 'tired'], [a - .15, 'b_braue'], [s + .75, 'smug']], look: [[0, .3, .9], [s, .2, .8], [s + .4, 0, .2]] }); t.davor(); for (let i = 0; i < 5; i++) k.sfx('schlurfen', .4 + i * .46, .16 + i * .05, { dist: 6 - i, dauer: .3 });
+    du(k, DU, { noblink: k.t < s, blick: 72, kopf: [[0, 14], [s - .1, 14], [s + .3, -6]], g: zehen(k), arms: [[0, 'down'], [.3, 'behind']], lean: [[0, 0], [.1, 0], [.55, 13], [s - .1, 13], [s + .35, 0]], pitch: [[0, .5], [.5, .9], [s - .15, .9], [s + .1, .25], [s + .3, .55], [s + .5, .1], [s + .68, .45], [s + .9, .1]], emo: [[0, 'tired'], [a - .15, 'b_braue'], [s + .75, 'smug']], look: [[0, .3, .9], [s, .2, .8], [s + .4, 0, .2]] }); t.davor(); for (let i = 0; i < 5; i++) k.sfx('schlurfen', .4 + i * .46, .16 + i * .05, { dist: 6 - i, dauer: .3 });
   });
   // 6  Nackte Fuesse, ganz tief: Das Gelb schiebt sich an der Kante entlang gegen die Zehen, sie ziehen sich ein, zu spaet · leises Schmatzen
   S([2, 'streicht'], FL, { ...F('b_zehen'), off: .55 }, k => {
@@ -111,7 +111,7 @@ module.exports = (S, T) => {
   });
   // 10  Beide quer im Flur, die Farbe zwischen Tuer und DU: Mama setzt den Punkt · kurz ruehrt sich niemand · beide sehen hinunter, DU hebt den Fuss: gelbe Zehen · Schmatzen
   S([5, 'schon'], FL, { ...F('b_paar2'), off: -.5 }, k => {
-    const e = k.w('morgen') + .34, b = e + .28, f = b + .17; k.weg([[0, 0], [b, .25, 'lin'], [k.d, 1, 'io']]); k.hand(3, .9); const t = tuer(k); mond(k); gelb(k);
+    const e = k.w('morgen') + .34, b = e + .28, f = b + .17; k.weg([[0, 0], [b, .25, 'lin'], [k.d, .7, 'io']]); k.hand(3, .9); const t = tuer(k); mond(k); gelb(k);
     mama(k, { x: .66, arms: { L: [-.4, .45, 'fist', 0, 'front', undefined, .1], R: [-.36, .55, 'fist', 0, 'front', undefined, .14] }, blick: 48, kopf: [[0, 58], [b, 58], [b + .3, 34]], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, .2], [b + .3, 1.5]], look: [[0, 0, .1], [b - .06, 0, .1], [b, 0, 1.4]], noblink: true });
     du(k, DU, { noblink: true, blick: -22, kopf: [[0, -30], [b, -30], [b + .3, 0]], g: { L: .12, R: .12, ohneR: k.t >= f - .14 }, front: k.t >= f - .14 ? bein((k.t - f) / .3, mix(.3, 1, clamp((k.t - f) / .15)), k.t > f + .42 ? .5 - .5 * Math.cos((k.t - f - .42) * 22) : 0) : undefined, legs: [[0, 'stand'], [f - .14, 'high']], arms: [[0, 'down'], [b - .02, 'balance']], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, -.15], [b + .3, 1.6]], look: [[0, 0, -.2], [b - .06, 0, -.2], [b, 0, 1.4]], lean: [[f, 0], [f + .35, 4]] }); t.davor();
     k.sfx('plopp', f + .1, .7, { halbton: -4 });
