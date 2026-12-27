@@ -22,7 +22,7 @@ weit 42 %, halbweit 52 %, nah 5 % der Laufzeit. Keine zwei nahen Einstellungen h
 | 16 | 39.5 | 3.4 | halb | Funkgerät in deine Hand | 2 6 8 13 |
 | 17 | 42.9 | 2.3 | nah | Kleiner Finger zuckt | 3 5 |
 | 18 | 45.2 | 2.5 | halb | Nichte zeigt auf deine Hand | 5 21 22 |
-| 19 | 47.7 | 1.8 | halb | Mutter legt ihr die Hand auf die Schulter | 8 22 |
+| 19 | 47.7 | 1.8 | halb | Mutter spricht mit der Nichte | 8 22 |
 | 20 | 49.6 | 4.4 | halb | Deckel schiebt sich zu, Schreck 1 | 13 39 41 |
 | 21 | 54.0 | 2.4 | halb | Träger dreht die Schraube | 1 10 |
 | 22 | 56.4 | 5.6 | weit | Querschnitt 1, Sarg an Seilen | 27 35 39 |
