@@ -107,10 +107,30 @@ def teppich(t0, t1, kurve, g):   # weich ueberblendet, abwechselnd aus zwei Aufn
         if ende: break
 teppich(.5, TS[0] - VOR[0], [(.5, .25), (15, .45), (30, .7), (a('E5'), .8), (TS[0] - VOR[0], 1.5)], .021)
 teppich(TS[0] + 1.2, e('D3', -.2), [(TS[0] + 1.2, .4), (a('D2'), .7), (e('D3', -.2), 1.1)], .020); teppich(a('BAND', .3), TS[1] - VOR[1], [(a('BAND', .3), .4), (a('E7'), .9), (TS[1] - VOR[1], 1.6)], .021); teppich(TS[1] + 1.4, TS[2] - VOR[2], [(TS[1] + 1.4, .5), (a('E8'), .7), (a('SEIL'), 1.1), (TS[2] - VOR[2], 1.9)], .022)
-hz = [lauter(filt(k(f'herz_schneller_{i}'), 45, 2600)) for i in (1, 2)]
-def herz(i, t1, dauer, g, f0=.86, f1=1.22):   # Tempo zieht langsam an, reisst in t1 ab
-    n = int(dauer*SR); f = np.linspace(f0, f1, n); pos = np.cumsum(f); x = hz[i]; x = np.interp(np.minimum(pos, len(x) - 2), np.arange(len(x)), x); t0 = t1 - dauer; spur(mus, x, t0, t1, [(t0, .3), (t1, 1.25)], g, 1.5, .03)
-herz(0, TS[0] - VOR[0], 11.5, .036); herz(1, e('D3', -.1), 8.5, .028); herz(0, TS[1] - VOR[1], 11.0, .040); herz(1, TS[2] - VOR[2], 6.0, .046, 1.0, 1.4)
+# Herz (27.12.): nur die beiden Aufnahmen, die man auf dem Handy hoert. Jeder Schlag wird einzeln gesetzt, das Tempo zieht an und reisst dann ab. Eigene Spur, damit Stimmen und Musik es nicht verschlucken
+from scipy.signal import find_peaks
+hrz = np.zeros((N, 2)); HERZ = []; HP = np.zeros(N); HG_ = float(os.environ.get('HERZ', .34)); MD = float(os.environ.get('MD', .45))
+def schlaege(n, paar):   # schneidet die Doppelschlaege der Aufnahme auseinander
+    x = k(n); q = SR//100; L = 10*np.log10((filt(x, 250, 9000)[:len(x)//q*q].reshape(-1, q)**2).mean(1) + 1e-9); p = find_peaks(L, height=L.max() - 14, distance=8)[0]*.01; r = []
+    for u, v in zip(p[:-1], p[1:]):
+        if v - u < paar and u > .1 and v + .25 < len(x)/SR: y = filt(rand(x[int((u - .07)*SR):int((v + .16)*SR)], .02, .07), 40, 12000); r.append((y/np.sqrt((filt(y, 250, 9000)**2).mean())*.12, v - u))
+    return r
+HS = [schlaege('herzschlag_handy', .30), schlaege('herzrasen_handy', .20)]
+def herz(t0, t1, p0, p1, g0, g1, schnell=.62):   # Pause zwischen den Schlaegen von p0 auf p1 Sekunden, Lautstaerke von g0 auf g1
+    zt = []; t = t0
+    while True:
+        r = (t - t0)/(t1 - t0); pz = p0 + (p1 - p0)*r**1.3
+        if t + .33 > t1: break
+        zt.append((t, pz, r)); t += pz
+    for i, (t, pz, r) in enumerate(zt):
+        A_ = HS[int(pz < schnell)]; y, d_ = A_[(i*5 + 2) % len(A_)]; leg(hrz, t - .07, y, HG_*(g0 + (g1 - g0)*r)); HERZ.append([round(t, 3), round(t + d_, 3), t1])
+    HP[:] = np.maximum(HP, np.interp(np.arange(N)/SR, [t0 - .6, t0 + 1.2, t1 - .02, t1 + .1], [0, 1, 1, 0]))
+herz(27.35, schn(a('STEG')) - .15, .62, .44, .75, 1.05)                     # Auto, Rueckspiegel
+herz(TS[0] - VOR[0] - 11.0, TS[0] - VOR[0], .86, .45, .55, 1.15)            # Steg bis zur Taschenlampe
+herz(e('D3', -8.6), e('D3', -.1), .70, .47, .60, 1.0)                       # Verhoer, bis sie sich verraet
+herz(a('E6', -.6), TS[1] - VOR[1], .80, .40, .60, 1.25)                     # Handy, Null Meter, Drehen Sie sich nicht um
+herz(TS[2] - VOR[2] - 6.0, TS[2] - VOR[2], .60, .39, .75, 1.2)              # Seil
+json.dump(HERZ, open(B + '/herz.json', 'w'))
 for i, T, v, d_, g in ((0, TS[0], VOR[0], 5.5, .055), (1, TS[1], VOR[1], 6.5, .055), (0, TS[2], VOR[2], 5.0, .075)):
     x = k(f'geigen_steigen_{i+1}'); m = int((7.9 if i == 0 else 9.2)*SR); x = lauter(filt(x[m - int(d_*SR):m], 160, 5200)); leg(mus, T - v - d_, rand(x, .8, .03), g)
 # ---- Schreckmomente: jeweils mindestens vier Klaenge genau auf dem Bild, davor fast still
@@ -124,11 +144,12 @@ for t, v in zip(TS, VOR):
     ruhe(mus, t, v, .06); ruhe(fx, t, v, .15, .22)
 for z in (mus, fx): z *= np.interp(SQ, [ZT['ende'] - .02, ZT['ende'] + .05], [1, .9])[:, None]
 leg(at, TS[1] - 1.0, rand(atf[int(3.15*SR):int(3.95*SR)], .1, .2), .055)
-for z in (fx, at, mus): z *= weg[:, None]
+mus *= (1 - (1 - np.where(SQ > a('E8'), MD*.6, MD))*HP)[:, None]; fx *= (1 - .3*HP)[:, None]   # Musik macht dem Herzen Platz
+for z in (fx, at, mus, hrz): z *= weg[:, None]
 sch *= np.where((np.arange(N)/SR > MU['stumm']) & (np.arange(N)/SR < MU['still'] + .5), 0, 1)[:, None]
 # ---- Stille: gar nichts
 i0, i1 = int(stille[0]*SR), int(stille[1]*SR); o = int(.08*SR); g = np.ones(N); g[i0:i1] = 0; g[i0 - o:i0] = np.linspace(1, 0, o); g[i1:i1 + o] = np.linspace(0, 1, o)
-for z in (fx, at, mus, sch): z *= g[:, None]
+for z in (fx, at, mus, sch, hrz): z *= g[:, None]
 EV = [q for q in EV if not stille[0] < q[0] < stille[1]]
 # ---- Stimmen
 sp = np.zeros((N, 2)); lin = lambda t: np.interp(np.arange(N)/SR, [t - .02, t + .02], [0, 1]); drin = 1 - lin(m1)
@@ -140,7 +161,7 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .0
     if n_ == 'holger': nah = np.interp(np.arange(N)/SR, [MU['ich'] - .05, MU['ich'] - .04], [0, 1]); x = hall(x*(1 - nah), HK_, 1800, .09)[:N]*(1 - nah)*.92 + x*nah*1.12 + filt(x*nah, 45, 170)*.35   # das letzte Wort trocken und ganz nah
     x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
-HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None]; m = sp*.92 + HG + mund
+HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None] + hrz*(.35 + .65*duck[:, None]); m = sp*.92 + HG + mund
 # laute Spitzen der Stimmen sanft auf eine Hoehe bringen (Fenster 200 ms, vorausschauend), damit der Schreck darueber wirklich heraussticht
 from schreckton import moment; ML = moment(m); mi = ML[ML > ML.max() - 25]; grenze = 10*np.log10((10**(mi/10)).mean()) + 1.9; gr = -np.clip(ML - grenze, 0, 9)*.95; gr = np.convolve(np.minimum.reduce([np.roll(gr, q) for q in range(-6, 7)]), np.hanning(13)/np.hanning(13).sum(), 'same'); m = m*10**(np.interp(np.arange(N)/SR, np.arange(len(gr))*.01, gr)/20)[:, None]; print('Spitzen gesenkt um hoechstens %.1f dB' % -gr.min()); assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); print('Schrecks', ' '.join(f'{q:.2f}' for q in TS)); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
