@@ -41,7 +41,7 @@ module.exports = (S, T) => {
   // 5 DU sieht vom Aermel auf, die rechte Hand geht in die Jackentasche, findet etwas, haelt inne · Kopf senkt sich · Stoff, Holz klackt in der Tasche
   S(2, L, { fahrt: 'e11_leuchtturm_s_sitz' }, k => {
     k.weg([.7, .95, 'lin']); k.cam([[0, 930, 560, 1.12], [k.d, 930, 560, 1.17]]); k.hand(3, .8); sturm(k); k.sfx('stoff', .3, .6, { dist: 2 }); k.sfx('holz', .95, .35, { dist: 2 }); X.meer(k); tuer(k);
-    sitz(k, { sp: OBEN, arms: [[0, X.RUHE], [.2, { L: [.2, .66, 'relax', 0, 'front', undefined, .2], R: X.RUHE.R }]], greif: { L: X.knie(k, -1, { k: [[.15, 1], [.5, 0]] }), R: X.knie(k, 1) }, emo: [[0, 'c_falten'], [.95, 'c_auge']], look: [[0, 0, .3], [.3, -.4, .8], [1.0, 0, .1]], pitch: [[0, .15], [.5, .3], [1.1, .1]], lean: [[0, 0], [.6, 4]] }); karton(k); wetter(k);
+    sitz(k, { sp: OBEN, arms: [[0, X.RUHE], [.2, { L: [.2, .66, 'relax', 0, 'front', undefined, .2], R: X.RUHE.R }]], emo: [[0, 'c_falten'], [.95, 'c_auge']], look: [[0, 0, .3], [.3, -.4, .8], [1.0, 0, .1]], pitch: [[0, .15], [.5, .3], [1.1, .1]], lean: [[0, 0], [.6, 4]] }); karton(k); wetter(k);
   });
   // 6 Stein von oben: die bunte Hand legt drei Keile nacheinander hin, der dritte liegt verkehrt, zwei Finger drehen ihn, bis alle drei Dreiecke in dieselbe Richtung zeigen · danach bleibt es liegen, nur Regen · Holz auf Stein
   S([2, 'Drei'], L, { fahrt: 'e11_leuchtturm_s_keile', off: -.1 }, k => {
@@ -51,7 +51,7 @@ module.exports = (S, T) => {
     let hand = [.0, -.84, .232]; Z.forEach(([x, y], i) => { const u = (k.t - t0[i]) / .62; if (u < 0) return; const w = gl(clamp(u)), z = .012 + .2 * (1 - w) ** 1.0 * (1 - w) + .1 * Math.sin(Math.PI * w), px = mix(0, x, w), py = mix(-.84, y, w), wi = i === 2 ? DIR + 118 * (1 - gl((k.t - dreh) / .62)) : DIR; E.push([[px, py, u >= 1 ? 0 : z], wi]); const weg = i < 2 ? gl((u - 1.1) / .23) : gl((k.t - dreh - .85) / .5), sw = i === 2 ? Math.sin(clamp((k.t - dreh) / .62) * Math.PI) * .03 : 0; hand = [mix(px + sw, .0, weg), mix(py, -.84, weg), z + .02 + .2 * weg]; k.sfx('ablegen', t0[i] + .62, .5, { dist: 1.5 }); k.sfx('holz', t0[i] + .63, .4, { dist: 1.5 }); });
     k.sfx('holz', dreh + .1, .3, { dist: 1.5 });
     E.forEach(([p, r]) => H.keil(k, p, r, { g: 1.6, schatten: p[2] > .004 ? 0 : 1 })); const los = dreh + 1.3;
-    sitz(k, { x: .29, y: -.86, blick: -50, beinblick: 4, sp: OBEN, arms: { L: [.5, .5, 'pinz', 0, 'front'], R: X.RUHE.R }, greif: { L: { welt: hand, k: [[los, 1], [los + .45, 0]] }, R: X.knie(k, 1, { x: .29, y: -.86, blick: 4 }) }, look: [0, .8], pitch: .3 }); wetter(k, .25);
+    sitz(k, { x: .29, y: -.86, blick: -50, beinblick: 24, sp: OBEN, arms: { L: [.5, .5, 'pinz', 0, 'front'], R: X.RUHE.R }, greif: { L: { welt: hand, k: [[los, 1], [los + .45, 0]] }, R: { welt: [.47, -.74, .24], k: 1 } }, look: [0, .8], pitch: .3 }); wetter(k, .25);
   });
   // 7 UEBERBLENDUNG: der Keil unter der Kinderzimmertuer von frueher, Dreieck, Lichtstreifen · 1 s nichts als Staub im Licht · Nacht, ganz still
   S([2, 'oben'], 'e11_klein_zimmerk', { fahrt: 'e11_klein_zimmerk_c_keil' }, k => {
