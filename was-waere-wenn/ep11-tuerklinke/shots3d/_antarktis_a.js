@@ -102,7 +102,7 @@ module.exports = (S, T, H, B, E) => {
   });
   // 9  Koerper: Schneeengel auf dem Ruecken, ein Kind rauscht auf dem Teller durchs Bild, Schneeballschlacht hin und her · Haende: werfen, wedeln · Gesicht: reine Freude; Herr Brandt steht mittendrin und sieht auf die Uhr · Neu: ein Ball trifft ihn, er wischt nicht einmal · hinten sieht ein Pinguin zu · Jubel, Rutschen, Platsch
   S(6, G, { ...F('b_spass'), lead: .2 }, k => {
-    k.weg([0, .9, 'sanft']); k.cam([[0, 960, 590, 1.14], [k.d, 975, 590, 1.18]]); k.hand(4, 1.2); station(k); wehen(k, 40); E.schnee(k, 'hinten', .16); k.sfx('klasse_murmelt', 0, .9, { dist: 4, dauer: k.d }); k.sfx('schlurfen', .3, .8, { dist: 3 });
+    k.weg([0, .9, 'sanft']); k.cam([[0, 960, 590, 1.14], [k.d, 975, 590, 1.18]]); k.hand(4, 1.2); station(k); wehen(k, 40); E.schnee(k, 'hinten', .16); k.sfx('klasse_murmelt', 0, .9, { dist: 4, dauer: k.d }); k.sfx('schlurfen', .3, .8, { dist: 3 }); k.sfx('kinder_lachen', .1, 1, { nr: 0, dist: 2.5 });
     k.prop('pinguin', { welt: [2.6, -3.6], blick: -120, kopf: [[0, 0], [1.2, 30], [2.2, -10]] }); E.fahne(k, [1.9, -4.6, 0], '#e2503c', { seed: 3 });
     const wurf = (i, w, zu, t0) => ({ i, welt: w, zu, arms: [[0, 'down'], [t0 - .4, { L: [.35, -.3, 'fist'], R: [.4, .3, 'open'] }], [t0, { L: [.1, .1, 'open', 0, 'front'], R: [.3, .8, 'relax'] }], [t0 + .7, 'cheer']], lean: [[t0 - .4, 0], [t0 - .1, -9], [t0 + .1, 10], [t0 + .5, 0]], emo: 'joy' });
     E.kinder(k, [wurf(4, [-3.6, -5.6], [.4, -5.4], .42), wurf(11, [.6, -5.2], [-3.6, -5.6], .8), wurf(23, [1.5, -6.6], [-1.6, -6.4], .95), { i: 9, welt: [-.6, -4.4], blick: [[0, 0], [k.d, 420, 'lin']], arms: 'up', emo: 'joy' }, { i: 18, welt: [-4.2, -4.2], blick: -60, arms: 'cheer', legs: 'jump', emo: 'joy' }]);

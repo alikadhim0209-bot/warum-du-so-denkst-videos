@@ -88,7 +88,7 @@ module.exports = (S, T) => {
   });
   // 18  Er trippelt aus der Tuer in den Flur, eine Hand am Hut. DU lacht auf der Bettkante, das erste Mal seit Tagen · schlurfen
   S([12, 'Klo'], L_, { ...F_('tuer'), off: .42 }, k => {
-    k.weg([.3, .6, 'lin']); k.hand(3.5); k.sfx('schlurfen', 0, .9); Q.zimmertuer(k, { auf: .9 });
+    k.weg([.3, .6, 'lin']); k.hand(3.5); k.sfx('schlurfen', 0, .9); k.sfx('lachen', .1, .7, { nr: 1 }); Q.zimmertuer(k, { auf: .9 });
     A(k, 'nils', [[0, -1.35, .35, 0], [1.0, .55, .02, 0, 'lin'], [1.5, .9, .5, 0, 'lin']], { blick: [[0, -10], [.8, -5], [1.1, 60]], legs: 'walk', arms: { L: [.12, .5, 'fist'], R: [.35, -.62, 'relax', 0, 'front'] }, sp: HUT, crouch: .14, lean: 9, emo: 'd_strain' });
     H.du(k, 21, [-2.05, -.46, .47], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', schatten: .6, arms: { R: [-.02, .4, 'grip', 0, 'front'], L: [-.05, .3, 'fist', 0, 'front'] }, hold: { R: 'klinke' }, kopf: -40, emo: 'laugh', lean: [[0, 0], [.4, 6], [.9, 1]], squash: [[0, 0], [.16, .035], [.32, 0], [.48, .035], [.64, 0], [.8, .035], [.96, 0]], swing: .3 }); luft(k);
   });

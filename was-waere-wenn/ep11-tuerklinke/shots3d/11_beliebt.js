@@ -135,7 +135,7 @@ module.exports = (S, T) => {
     k.mood('m_ukulele'); k.sfx('raum', 0, 1.2, { was: 'r_menge' }); k.sfx('hall', 0, 1, { was: 'flur' }); k.weg([.0, .5, 'lin']); k.hand(5, 1.3); tuer(k, KLASSE, 12, { ring: 1 });
     const KP = [.6, 7.2, .57], kz = [[0, .2], [.12, .05], [.32, 1, 'in'], [.4, 1], [.56, 0]]; // abklatschen: beide holen kurz aus, Handflaechen treffen sich im selben Punkt
     drum(k, [['sk5', .26, 7.36, -20, { L: [.5, .1, 'open', 0, 'front'], R: RELAX }, { crouch: [[0, .08], [.3, 0], [.55, .06], [.8, 0]], greif: { L: { welt: KP, k: kz } }, kopf: -14 }]]); du(k, [1.1, 6.95], { blick: 214, kopf: [[0, -22], [.45, -22], [.8, 18]], arms: [[0, { L: [.55, .5, 'open', 0, 'front'], R: RELAX }], [.46, { L: [.34, .7, 'relax', 0, 'front'], R: [.95, .1, 'open', 0, 'front'] }]], greif: { L: { welt: KP, k: kz } }, crouch: [[0, .06], [.3, 0]], emo: 'joy' });
-    drum(k, [['sk6', .85, 5.1, 96, { L: RELAX, R: [.3, -.15, 'open', .9, 'front', undefined, .95] }, { weich: 3 }]]); k.sfx('klasse_murmelt', 0, .6); k.sfx('landung', .32, .5, { halbton: 9 });
+    drum(k, [['sk6', .85, 5.1, 96, { L: RELAX, R: [.3, -.15, 'open', .9, 'front', undefined, .95] }, { weich: 3 }]]); k.sfx('klasse_murmelt', 0, .6); k.sfx('kinder_lachen', 0, .8, { nr: 0, dauer: 3 }); k.sfx('landung', .32, .5, { halbton: 9 });
   });
   // 17  Tuer lila: Paris in der Morgensonne · Kind mit Baskenmuetze huepft hindurch, Kamera schwingt · DU steht daneben und winkt durch
   const halten = (k, o = {}) => du(k, [1.06, 7.42], { blick: [[0, 230], [.4, 250]], kopf: 10, arms: { L: RELAX, R: [.42, -.2, 'open', .6, 'front'] }, emo: 'happy', ...o });
