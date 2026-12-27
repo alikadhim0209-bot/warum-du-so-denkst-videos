@@ -3,7 +3,7 @@
 Du baust genau einen Film für den Kanal Horror Stories. Sofort anfangen, keine Freigabe abwarten. Deutsch, kurz, ohne Fachbegriffe. Kurzfilm rund 2 Minuten, 1080x1920, 30 echte Bilder pro Sekunde.
 
 ## Zuerst ganz lesen (Ordner `horror-figuren/`)
-1. `REGELN-NATUERLICH.md`, geht allem Älteren vor. **Zuerst die 18 festen Regeln aus Alis Durchsicht von SCP-096** (Arme, Kabel, Halten, Öffnen, Aufheben, Aufstützen, Untertitel, Details), dann die 21 Punkte und „Raum zeigen“.
+1. `REGELN-NATUERLICH.md`, geht allem Älteren vor. **Zuerst die 18 festen Regeln aus Alis Durchsicht von SCP-096** (Arme, Kabel, Halten, Öffnen, Aufheben, Aufstützen, Untertitel, Details), dann **„DIE WELT ZEIGEN“ (Alis wichtigste Bildregel, 27.12.)** und die 21 Punkte.
 2. `PHYSIK.md` (Schwerkraft, Gewicht, Schatten, Wasser, Wind; für Monster besonders Abschnitt 11), Helfer `film/physik.py`.
 3. `WELT3D.md` (Regel 11: 12 Techniken für 3D-Welten wie im Film) und `VORSCHAUBILDER.md` (Regel 12: 10 Bildideen).
 4. `FILMREGELN.md` ganz, besonders „Wie ein Film am Stück“, „Leute länger halten“, „Hände“, „Kein schwarzes Schlussbild“, „Schreckmomente und Spannung“.
@@ -18,6 +18,7 @@ Erster Satz und erstes Bild greifen sofort. Gespräche zwischen Menschen statt v
 - Die Umgebung ist leise zu hören, sobald man sie sieht. Herzrasen laut, wenn jemand Angst hat. Mindestens drei Schreckmomente: extrem laut, mehrere Geräusche übereinander, davor 0,5 bis 2 Sekunden fast still. `python3 horror-figuren/film/schreckton.py pruefe <film> <zeit1> <zeit2> <zeit3>` muss „bestanden“ sagen.
 
 ## Bild
+- **Die Welt zeigen, nicht nur Gesichter:** mindestens die Hälfte der Laufzeit weit oder halbweit, nahe Bilder höchstens ein Viertel, nie zwei nahe hintereinander, jeder Ort beginnt weit, mindestens ein besonderes Weltbild. In der Einstellungsliste steht bei jeder Einstellung „weit“, „halb“ oder „nah“. Bei der Abgabe die drei Zahlen mitschicken.
 - **Vor dem Bauen für jede Szene festlegen, welche der 12 Techniken aus `WELT3D.md` sie braucht, und genau diese einbauen.** Fast immer: echte Materialien (4), feine Rillen (5), Hände und Füße mit Zielpunkten (12). Draußen dazu unebener Boden (1), Teilchen (3) und viele verschiedene Bäume oder Häuser (7), bei Wetter Nebel (9) und Blitze (10, höchstens 3 in einer Sekunde). Zuerst ein Testbild je Szene. Nichts darf nach Plastik aussehen.
 - Alle Figuren neu und einzigartig, keiner früheren ähnlich; Monster extrem eklig und verstörend, nie unfreiwillig anstößig. Haut nicht glatt, bei manchen Augenringe. Farben von Haut und Haar bleiben gleich, der Schatten hat dieselbe Form wie die Figur samt Haar.
 - Hände gehen durch nichts hindurch: `film/handpruefe.js` und `web/kontakt.js` vom Zweig `claude/kurz-unterbett`. Gesichter: `gesicht-detail.js` vom Zweig `claude/kurz-dachluke`.

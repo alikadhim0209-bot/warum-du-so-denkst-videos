@@ -79,6 +79,18 @@ Jeder Punkt war in einem „fertigen“ Film falsch. Vor der Abgabe jeden einzel
 - Gegenstände fest mit dem Handknochen verbinden, eigener Griff je Gegenstand. Hände und Füße über Zielpunkte steuern. Gute Griffe, Gänge, Gesichter speichern und wiederverwenden.
 - Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
 
+## DIE WELT ZEIGEN (feste Regel des Nutzers, 27.12., „WICHTIGE REGELN“, geht dem Abschnitt „Raum zeigen“ weiter unten vor)
+> „WICHTIGE REGELN DIE DIE WELT ZEIGEN NICHT NUR ALLES SO NAH AN CHARS.“ Vorbild sind zwei Filme, die der Nutzer dazu geschickt hat („die sind geil gemacht“): ein langer gedeckter Esstisch, an dem man das ganze Zimmer samt Leuchter, Baum, Fenster und Schnee sieht, und eine Beerdigung im Regen, die einmal wie aufgeschnitten gezeigt wird: oben die Trauernden, unten der Sarg in der Erde.
+- **Mindestens die Hälfte der Laufzeit ist weit oder halbweit:** Figuren ab dem Knie oder ganz, der Ort füllt den größeren Teil des Bildes.
+- **Nahaufnahmen** (Gesicht höher als ein Drittel des Bildes) zusammen höchstens ein Viertel der Laufzeit, einzeln höchstens rund 2,5 Sekunden, **nie zwei hintereinander**. Ausnahme: der Moment, in dem etwas im Gesicht passiert, das man sehen muss, und der Schreck.
+- **Jeder neue Ort beginnt mit einem weiten Bild** von mindestens 2 Sekunden: Boden, Decke, Lampen, Türen, Fenster und was draußen ist. Draußen: Weg, Häuser, Bäume, Himmel, Wetter.
+- **Gespräche über den Raum erzählen:** beide Personen und der Tisch, das Zimmer dazwischen, über die Schulter, aus der Tür, durch das Fenster. Nicht von Gesicht zu Gesicht schneiden.
+- **Immer drei Ebenen:** vorn etwas Angeschnittenes (Tischkante, Türrahmen, Ast, Kerze), in der Mitte die Handlung, hinten lebt die Welt (Schnee, Regen, Licht, jemand bewegt sich).
+- **Ich-Blick zeigt den Ort:** eigene Hände, Tisch und Raum, der Kopf schaut sich um. Kein Ich-Blick, der nur ein Gesicht füllt.
+- **Mindestens ein besonderes Weltbild je Film:** von oben, durch die Wand oder die Erde geschnitten, das Haus von außen mit erleuchteten Fenstern, die Figur winzig in der Landschaft.
+- Der Schreck wird stärker, wenn man vorher den ganzen Raum gesehen hat und das Falsche hinten schon steht.
+- **Prüfen vor der Abgabe:** Übersicht mit 1 Bild je Sekunde, weite, halbweite und nahe Bilder zählen und die drei Zahlen mitschicken.
+
 ## Raum zeigen, nicht nur Gesichter (feste Regel des Nutzers, 26.12. spät abends, „sehr wichtig als Regel“)
 > „Allgemein bitte als Regel mehr räumliches zeigen, nicht nur so die Charaktere First Person, … sondern auch so den Raum zeigen und wie die sich bewegen und wie diese Aktion tun.“
 - **Jede Szene beginnt mit einer weiten Einstellung oder hat sie früh:** Man sieht den ganzen Raum, wo jede Figur steht, wo Tür und Fenster sind.

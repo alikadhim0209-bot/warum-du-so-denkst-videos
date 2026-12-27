@@ -5,7 +5,20 @@
 ## In Arbeit
 | Idee | Kennwort | Zweig |
 |---|---|---|
-| (gerade nichts, weiter ab 27.12. 17:10 Uhr) | | |
+| Der Nachahmer sitzt auf deinem Platz (Datei von Ali) | nachahmer | claude/kurz-nachahmer |
+| Kopfüber im Vorgarten (Datei von Ali, eigenes altes Video) | kopfueber | claude/kurz-kopfueber |
+
+## NEUE BESTELLUNG (Ali, 27.12. nachmittags, direkt im Chat, geht der Warteliste vor)
+„Diese video im neuen stil machen. WICHTIGE REGELN DIE DIE WELT ZEIGEN NICHT NUR ALLES SO NAH AN CHARS.“ Vorlagen zum Ansehen im privaten Repo, Ordner `vorlagen/`.
+
+| Nr. | Film | Kennwort | Vorlage |
+|---|---|---|---|
+| 1 | Der Nachahmer sitzt auf deinem Platz | nachahmer | Datei von Ali, 1:20, `vorlagen/nachahmer-original.mp4` |
+| 2 | Kopfüber im Vorgarten | kopfueber | Alis Video AaCywEvAot8, 3:20, `static.metricool.com/planner/202612/8356396-file-2133650481109965472.mp4` |
+| 3 | Das erste Essen bei ihrer Familie | gast | TikTok @signalost0, 7720011730667048231 (nur als Idee, eigene Geschichte, Figuren und Texte) |
+| 4 | Du wachst auf deiner eigenen Beerdigung auf | eigenesgrab | TikTok @signalost0, 7722911889096772897 (nur als Idee, eigene Geschichte, Figuren und Texte) |
+| 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` |
+| 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` |
 
 ## Warteliste, in dieser Reihenfolge
 **SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
