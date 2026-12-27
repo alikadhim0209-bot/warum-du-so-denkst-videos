@@ -97,6 +97,8 @@ if ANSICHT == 'tk':
     _F('c_diele', *zug((3.75, -10.12, 1.5), (1.2, -9.45, 1.12), (3.5, -10.08, 1.46), (1.15, -9.4, 1.12), 25, 2), puppen=[P(MAMA, 1.95, -10.1), P(DU, 1.25, -9.4)])
     # c_klinke: von der Wohnungstuer her auf DU an der Abstellkammer, rechte Hand und Klinke zur Kamera
     _F('c_klinke', *zug((.72, -8.5, 1.38), (1.85, -7.2, 1.08), (.98, -8.42, 1.33), (1.95, -7.25, 1.08), 27, 2), puppen=[P(DU, 1.62, -7.15)])
+    # Teil D (Kap. 23): DU klopft im Profil, Tuer daneben, Flur dahinter
+    _F('d_klopf', *zug((1.12, -2.0, 1.32), (.3, .02, 1.1), (1.0, -1.6, 1.3), (.26, .04, 1.12), 31, 2), puppen=[_t])
 if ANSICHT == 'a':
     # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
     _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
