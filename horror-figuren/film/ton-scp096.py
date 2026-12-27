@@ -36,15 +36,22 @@ teppich(amb, stu, T3, D - .02, [(T3, 0), (T3 + 1.5, 1.2), (T3 + 5, 1), (ZT['HAND
 kl = filt(k('dia_wechsel_1'), 90, 9000); kl = norm(rand(kl[max(0, int((anschlag(kl) - .02)*SR)):][:int(1.0*SR)], .002, .2))
 for t, g in ((ZT['k'][0], .22), (ZT['k'][1], .20), (w('R1', 5, -.4), .15)): tr(t, kl, g, 'Klack: naechstes Dia', .1)
 hz = ab_('schritt_holz_2', .22); pa = norm(filt(st('papier', .2, .7, .02, .2), 600, 7000)); so = lambda t, g, p=0.: leg(fx, t, norm(filt(st('stoff', .85, 1.35, .03, .2), 300, 5000)), g, p)
-so(18.40, .05); leg(fx, 18.35, norm(filt(kl[int(.02*SR):int(.3*SR)], 700, 7000)), .06); tr(22.55, ab_('foto_druck_1', .30), .07, 'Handy macht das Foto', -.1); tr(25.05, norm(filt(kl[:int(.4*SR)], 200, 6000)), .15, 'Dia sitzt im Schacht'); tr(26.15, kl, .24, 'Projektor wirft das Bild')
+so(18.42, .05); leg(fx, 18.20, norm(filt(kl[int(.02*SR):int(.3*SR)], 700, 7000)), .06); tr(22.55, ab_('foto_druck_1', .30), .07, 'Handy macht das Foto', -.1); tr(25.05, norm(filt(kl[:int(.4*SR)], 200, 6000)), .15, 'Dia sitzt im Schacht'); tr(26.15, kl, .24, 'Projektor wirft das Bild')
 hv = ab_('handy_vibriert', .28, aus=.1)
-tr(39.06, ab_('klinke_2', .45), .13, 'Fenstergriff dreht', -.2); leg(fx, 39.20, norm(rand(filt(k('klassentreffen_fenster_auf'), 150, 6000)[:int(1.2*SR)], .05, .3)), .10, -.2); tr(54.62, ab_('klinke_3', .4), .10, 'Fenster zu', -.3)
-so(63.6, .04); tr(69.05, norm(filt(hz, 700, 7000)), .05, 'Finger an der Nadel'); so(70.0, .045)
+tr(38.92, ab_('klinke_2', .45), .13, 'Fenstergriff dreht', -.2); leg(fx, 39.28, norm(rand(filt(k('klassentreffen_fenster_auf'), 150, 6000)[:int(1.2*SR)], .05, .3)), .10, -.2); tr(54.62, ab_('klinke_3', .4), .10, 'Fenster zu', -.3)
+so(63.6, .04); tr(69.46, norm(filt(hz, 700, 7000)), .05, 'Finger an der Nadel'); tr(69.98, norm(filt(ab_('schritt_absatz_2', .10, aus=.05), 900, 8000)), .05, 'Nadel loest sich aus dem Holz'); so(70.05, .04)
 S = Schritte(KL); L = json.load(open(B + '/schritte.json')); EV += S.setze(fx, [q for q in L if q[1] == 'ronja' and not T3 < q[0]], boden='holz', laut=.080)
-# rennt im Schnee: schwer, aus der Ferne
-rs = k('rennen_schnee_schwer_1'); r0 = schn(a('lauf')); teppich(wes, rms(filt(rs, 60, 5000)), r0, schn(a('R11')), [(r0, .7), (r0 + 1, 1), (r0 + 2, .6)], .045, .5, 0, .02, .08); teppich(wes, rms(filt(rs, 50, 900)), schn(a('F9')), T3 - 1.0, [(schn(a('F9')), .1), (96, .35), (a('R14'), .9), (T3 - 1.0, 1.4)], .020, 1.5, .4, .5, .05)
-rg = ab_('riegel_2', .5); tr(94.42, rg, .30, 'Riegel schlaegt an', .3); tr(95.0, ab_('koerper_faellt_1', .4), .13, 'Schulter gegen die Tuer', .3)
-tr(99.14, norm(filt(kl[:int(.5*SR)], 300, 7000)), .14, 'Dia herausgezogen')
+# rennt im Schnee: jeder Tritt genau auf dem Bild (Zeiten aus TRI() im Film), dazu das Rauschen dazwischen
+tief = norm(filt(ab_('schritt_holz_3', .30), 38, 420))
+for i, t in enumerate((83.87, 84.15, 84.38, 84.61, 84.85, 85.15, 85.33, 85.56, 85.81)): S.setze(fx, [[t, 'wesen', 'Left' if i % 2 else 'Right', 'x', 'rennen']], boden='schnee', laut=.12); tr(t, tief, .10, 'Tritt im Schnee', .1)
+# Blut: nasses Klatschen genau beim Zupacken, zwei Nachspritzer, dann einzelne Tropfen
+bl = norm(ab_('splat_blut', .5, aus=.2)); na = norm(filt(st('kauen_nass_1', .66, .84, .004, .10), 200, 7000)); FA = ZT.get('FASS', 110.769)
+tr(FA, bl, .55, 'Blut klatscht an die Wand', -.1); leg(fx, FA + .02, np.interp(np.arange(0, len(bl) - 1, .62), np.arange(len(bl)), bl), .38, -.1); leg(fx, FA + .03, na, .22, -.2); tr(FA + .25, bl, .26, 'Nachspritzer', .1, 1.15); tr(FA + .42, bl, .17, None, -.3, .85)
+tp_ = ab_('wassertropfen_1', .22, aus=.12)
+for i, (t, g) in enumerate(((112.62, .075), (113.52, .06), (114.95, .07), (116.9, .055), (118.75, .045), (121.6, .04), (123.9, .035))): tr(t, tp_, g, 'Tropfen' if g > .05 else None, -.2, .78 + .05*(i % 3))
+rs = k('rennen_schnee_schwer_1'); r0 = schn(a('lauf')); teppich(wes, rms(filt(rs, 60, 5000)), r0, schn(a('R11')), [(r0, .7), (r0 + 1, 1), (r0 + 2, .6)], .022, .5, 0, .02, .08); teppich(wes, rms(filt(rs, 50, 900)), schn(a('F9')), T3 - 1.0, [(schn(a('F9')), .1), (96, .35), (a('R14'), .9), (T3 - 1.0, 1.4)], .020, 1.5, .4, .5, .05)
+rg = ab_('riegel_2', .5); leg(fx, 94.17, norm(filt(rg, 400, 6000))[:int(.12*SR)], .06, .3); tr(94.42, rg, .30, 'Riegel schlaegt an', .3); tr(95.02, ab_('koerper_faellt_1', .4), .13, 'Schulter gegen die Tuer', .3)
+tr(99.02, norm(filt(kl[:int(.5*SR)], 300, 7000)), .14, 'Dia herausgezogen')
 kr = filt(k('kratzen_1'), 900, 9000); i0 = anschlag(kr); kr = norm(kr[int(max(0, i0 - .02)*SR):]); x0 = 99.72
 leg(fx, x0, rand(lauf(kr, 0, int(1.60*SR), .05), .01, .06), .13); tr(101.9, norm(filt(hz, 500, 6000)), .05, 'Nadel abgelegt')
 nz = ZT['ges'][0]
