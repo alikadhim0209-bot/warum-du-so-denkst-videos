@@ -170,7 +170,44 @@ def monster_adern(f, rng):
         for P in ([(.40*s, 7.60), (.46*s, 7.80), (.40*s, 8.02)], [(.20*s, 7.62), (.16*s, 7.86), (.22*s, 8.08)], [(.40*s, 7.12), (.44*s, 6.96), (.36*s, 6.80)]): monster.ader(f, P, rng, .010, '#7f7f98', 3 if P[0][1] > 7.5 else 0)
 ARM = (1.62, 1.78); MAUL = 1.55
 
+
+# ------------------------------------------------------------------ Hochzeitsfoto: Oma und Opa als junges Paar (echte Figuren, nur fuer das Bild an der Wand)
+koepfe.KOEPFE['scp096.oma'] = K_(dict(kopf=[('rund', .55), ('oval', .4)], kiefer=[('weich', .6)], augen=['mandel', ('gross', .7)], nase=[('stups', .5), ('kurz', .3)], mund=[('voll', .35), ('breit', .4)], ohr=('klein', .6), wange=[('pausbacken', .35), ('hoch', .35)], koerper=('schmal', .3)),
+    dict(jung=1, lidform='rund', form='bogen', brauen=.040, braue='#4a2a1c', nase='fluegel', wimpern=4, ecken='hoch', kinn=0), dict(haut='#ecc4a6', lippe='#b0504e', wange='#dc8f7c'), augen=dict(rp=.15, ri=.42, iris='#6a7a3c'))
+koepfe.KOEPFE['scp096.opa'] = K_(dict(kopf=[('eckig', .5), ('lang', .35)], kiefer=[('kantig', .6), ('grube', .5)], augen=['mittel'], nase=[('gerade', .6), ('gross', .25)], mund=[('breit', .4)], ohr=('gross', .45), wange=('hoch', .4), koerper=('schmal', .5)),
+    dict(jung=1, form='bogen', brauen=.060, braue='#241812', lidform='zart', nase='gerade', falten=0, ecken='hoch', kinn='grube'), dict(haut='#dcae8e', lippe='#a5685c', wange='#cf8d76'), augen=dict(rp=.15, ri=.40, iris='#5c3d22'))
+def rosen(f, knochen, c, r, n, farben, seed=5):
+    """Blumenstrauss: Rosen aus Blattschalen, dazwischen Blaetter, Stiele mit Schleife."""
+    from alle import dreh, rotx, rotz
+    rng = np.random.default_rng(seed); c = np.array(c, float); ga = np.pi*(3 - np.sqrt(5))
+    for i in range(n):
+        u = np.sqrt((i + .5)/n); a = i*ga; d = np.array([u*np.cos(a), .75*u*np.sin(a), np.sqrt(max(0, 1 - .8*u*u))]); p = c + d*r*np.array([1, 1, .62]); q = r*.34*rng.uniform(.85, 1.15); R = rotx(90 - np.degrees(d[1])*.9) if 0 else rotx(90)
+        for k, (g, o) in enumerate(((1., 0.), (.72, .20), (.42, .36))): f.an(knochen, dreh([(0, 0 + o*q), (g*q*.55, .10*q + o*q), (g*q, .55*q + o*q), (g*q*.90, .95*q + o*q), (g*q*.72, .80*q + o*q)], 14, p=p, farbe=farben[(i + k) % len(farben)], rot=R), name='strauss', kante=.5)
+    for i in range(10): a = 2*np.pi*i/10; p = c + np.array([np.cos(a)*r*1.05, np.sin(a)*r*.80, .10*r]); f.an(knochen, dreh([(0, 0), (.16*r, .18*r), (.12*r, .42*r), (0, .62*r)], 6, p=p, farbe='#4d6a48', rot=rotz(np.degrees(a) - 90)), name='blatt', kante=.5)
+    f.an(knochen, dreh([(.17*r, 0), (.13*r, -.75*r), (.20*r, -1.5*r), (0, -1.5*r)], 12, p=c, farbe='#5c7a50', rot=rotx(-6)), name='stiel', kante=.6); f.an(knochen, dreh([(.21*r, -.55*r), (.24*r, -.66*r), (.21*r, -.80*r)], 14, p=c, farbe='#f3eee2', rot=rotx(-6)), name='band', kante=.6)
+def oma():
+    from alle import GROSS, region, rock, schleier, dreh
+    f = Figur(dict(id='scp096.oma', name='Oma', kopf=1.08, makro=dict(gender=0, age=.50, muscle=.40, weight=.42, height=.50), form={**GROSS, 'mouth/mouth-angles-up': .6}))
+    haut_leben(f, 21, '#dc9a84', '#d8b096'); f.striche_gesicht().augen().mund(zahn='#f6f1e6')
+    f.haar(dict(pony=25, seite=-24, hinten=-44, langvorn=1.3, lang=1.2, farbe='#6e3520', breite=13, wild=.45, dicke=.13, bausch=.6, scheitel=-22, reihen=4, stirn=36), 5); dutt(f, '#6e3520', .56, 46)
+    f.kleid('toigo_ballet_flats', ['#efe8da'])
+    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), .05, '#dcd4c4', falten=.03, mu=['spitze', '#b9ad95', 3.4]); rock(f, .45, 1.05, '#dcd4c4', falten=1, mu=['spitze', '#c4b89f', 2.4]); kragenring(f, '#efe7d6', .30, 0, .30, .34); schleier(f)
+    f.fertig(AUS + 'oma.glb')
+def opa():
+    from alle import GROSS, brille, knoepfe
+    f = Figur(dict(id='scp096.opa', name='Opa', kopf=1.10, makro=dict(gender=1, age=.46, muscle=.34, weight=.36, height=.50), form={'mouth/mouth-angles-up': .5}))
+    haut_leben(f, 33, '#c98a70', '#c49e84'); f.striche_gesicht().augen().mund(zahn='#f2ecdf')
+    f.haar(dict(pony=26, seite=-8, hinten=-40, farbe='#2c1d14', wild=.35, dicke=.12, breite=13, scheitel=-26, reihen=3, stirn=42), 8)
+    f.kleid('toigo_suit_with_jacket_and_bowtie', ['#565b66', '#e9e2d2', '#2a2c33', '#565b66']).kleid('shoes03', ['#121014']); brille(f, '#141216')
+    ks = f.kopf; E = [f.V[gruppe(g)] for g in ('helper-l-eye', 'helper-r-eye')]; z = max(e[:, 2].max() for e in E) + .20*ks   # dunkle Glaeser: Opa ist blind
+    for e in E:
+        c = e.mean(0); R = np.ptp(e[:, 0])/2*1.62; sx = np.sign(c[0]); V = [(c[0] + sx*.02, c[1] - .05, z + .035)]; T = []
+        for k in range(28): a = 2*np.pi*k/28; V.append((c[0] + sx*.02 + R*np.cos(a)*1.03, c[1] - .05 + R*.98*np.sin(a), z - .02 - .10*abs(np.cos(a))*(np.cos(a)*sx > 0)))
+        for k in range(28): T.append((0, 1 + k, 1 + (k + 1) % 28))
+        f.an('Head', (np.array(V), np.array(T), np.tile(hexc('#17141a'), (len(V), 1))), name='glas_dunkel', kante=.6)
+    f.fertig(AUS + 'opa.glb')
+
 M_RONJA = dict(gender=0, age=.54, muscle=.46, weight=.42, height=.56)
-ALLE = dict(ronja=ronja, wesen=wesen, hand=lambda: hand('hand', 'scp096.ronja', M_RONJA, RH, '#d07f68'), handl=lambda: hand('handl', 'scp096.ronja', M_RONJA, RH, '#d07f68', links=True))
+ALLE = dict(ronja=ronja, wesen=wesen, oma=oma, opa=opa, hand=lambda: hand('hand', 'scp096.ronja', M_RONJA, RH, '#d07f68'), handl=lambda: hand('handl', 'scp096.ronja', M_RONJA, RH, '#d07f68', links=True))
 if __name__ == '__main__':
     for x in sys.argv[1:] or ALLE: ALLE[x](); print(x, os.path.getsize(AUS + x + '.glb')//1024, 'KB', flush=True)
