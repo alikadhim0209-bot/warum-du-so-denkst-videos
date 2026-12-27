@@ -23,6 +23,14 @@ Jeder Punkt war in einem „fertigen“ Film falsch. Vor der Abgabe jeden einzel
 12. **Sitzen und Hocken in echtem 3D** („sieht so 2D-mäßig aus, wie er sitzt“): Becken trägt das Gewicht am Boden, Rücken gekrümmt, Knie und Füße mit Tiefe, Arme um die Knie oder auf dem Boden, weiche Schatten auf dem Körper und ein Schatten darunter. Die Kamera bewegt sich ein wenig, damit man die Tiefe sieht.
 13. **Monster auch von Weitem detailreich** („er sollte viel detailreicher aussehen, wenn er da rennt“): Haut, Rippen, Sehnen, Adern und Gelenke auch im Rennen und in der Ferne erkennbar, volles Gewicht in jedem Schritt, Schnee spritzt, Spuren bleiben. Nah genug heran, dass man es sieht.
 
+**Dazu aus Alis Auftrag zum „Mast im Wald“ (27.12., „dauerhaft, damit sie auch in anderen Szenen … nicht erneut auftreten“):**
+
+14. **Gehaltene Dinge sitzen fest in der Hand:** Taschenlampe, Funkgerät, Handy und Werkzeug werden von allen Fingern und dem Daumen umschlossen, passend zu Form und Größe. Das Ding bewegt sich genau mit Hand und Arm, schwebt nie, rutscht nie, geht nie durch Finger oder Handfläche.
+15. **Hand, Handgelenk, Unterarm, Ellenbogen, Oberarm und Schulter hängen sichtbar zusammen:** Der Ärmel ist vom Arm ausgefüllt und endet eng am Handgelenk. Nie sieht man das leere Innere eines Ärmels, nie steht eine Hand allein. Kein Arm verschwindet, auch nicht, wenn er nach hinten geht oder die Kamera wechselt.
+16. **Abstand zu Wänden, Bäumen und Möbeln:** Kommt eine Figur nahe heran, winkelt sie den Arm an oder zieht ihn zurück. Lehnt sie sich an, berührt sie wirklich.
+17. **Erschrecken wie ein Mensch:** sehen, stehen bleiben, zusammenzucken (Arme und Hände auch), erschrocken einatmen, etwas sagen oder kein Wort herausbringen, kurze Schrecksekunde, erst dann umdrehen und panisch rennen. Nie sofort losrennen.
+18. **Fingernägel wie echte:** natürliche Form und Länge, leicht rosa Nagelbett, dezente helle Spitze, Nagelhaut, feine Rillen, sanfter Glanz, weicher Übergang zum Finger, jeder ein wenig anders. Nie weiß aufgesetzt, plastikartig oder wie künstliche Nägel.
+
 **So wird geprüft:** Von jeder Stelle, an der eine Hand etwas anfasst, eine dichte Bildfolge ansehen (mindestens 8 Bilder je Sekunde), nicht nur ein Bild je Sekunde. Dabei fragen: Berührt sie es wirklich? Bewegen sich Hand und Ding zusammen? Würde ein Mensch das so machen? Ein Nein heißt: nicht fertig.
 
 ## A. Logik
