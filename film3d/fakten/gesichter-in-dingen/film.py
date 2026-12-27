@@ -418,16 +418,28 @@ def wald(t, nacht=False):
     if nacht: welt('#2a4480', .45); flaechenlicht('mond', (-1.9, -2.2, 3.4), (0, 0, 1.0), .8, 130, (.62, .78, 1.))
     else: flaechenlicht('vorn', (-.9, -3.4, 1.9), (0, -.2, 1.05), 1.2, 95, (.95, .95, 1.)); welt('#9fb0cc', .8); flaechenlicht('himmelslicht', (-1.6, -3.0, 3.4), (0, -.3, 1.), 1.8, 190, (.86, .92, 1.)); flaechenlicht('abend', (3.2, 1.6, 1.9), (0, -.2, 1.1), .9, 170, (1, .56, .26))
     return B
+def federkleid(name, P, D, NO, C, g, br=.36):
+    """many small feathers as one mesh: P root, D direction, NO outwards, C colour, g length"""
+    n = len(P); D = D/np.linalg.norm(D, axis=1, keepdims=True); S = np.cross(D, NO); S /= np.linalg.norm(S, axis=1, keepdims=True)+1e-9; U = np.cross(S, D); q = []
+    for u, w, h in ((0, .25, 0), (.35, .95, .05), (.7, 1., .06), (.92, .62, .02)): q += [(u, -w, h-.05*w), (u, 0, h+.02), (u, w, h-.05*w)]
+    q.append((1.06, 0, -.02)); q = np.array(q); m = len(q); g = np.broadcast_to(g, (n,)); b_ = np.broadcast_to(br, (n,)); X = P[:, None]+g[:, None, None]*(q[None, :, :1]*D[:, None]+q[None, :, 1:2]*(b_[:, None, None]*S[:, None])+q[None, :, 2:]*U[:, None])
+    f = [(3*i+a, 3*i+a+1, 3*i+a+4, 3*i+a+3) for i in range(3) for a in (0, 1)]+[(9, 10, 12), (10, 11, 12)]; ma_ = kern._M.get('feder')
+    if ma_ is None:
+        ma_, nt, p, N, L = _neu('feder'); at = N('ShaderNodeAttribute'); at.attribute_name = 'farbe'; L(at.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .82; kern._M['feder'] = ma_
+    o = kern._mesh(name, X.reshape(-1, 3), [tuple(k*m+a for a in F_) for k in range(n) for F_ in f], ma_); c = np.repeat(C[:, None], m, 1).copy(); c[:, [1, 4, 7, 10]] *= .82; c[:, 9:] *= .90; a = o.data.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([c, np.ones((n, m, 1))], -1).astype('f4').ravel()); return o
 def vogel():
-    """robin, 14 cm, flies towards -Y; returns (group, wings)"""
-    br = mat('vogelbraun', '#7a5a3c', .8, relief=.6, korn=160); ro = mat('vogelbrust', '#e0652a', .8, relief=.6, korn=160); we = mat('vogelbauch', '#efe6d6', .8, relief=.5, korn=160); du = mat('vogeldunkel', '#17130f', .2, lack=.8)
-    K = [kugel(.034, (0, 0, 0), br, (1, 1.55, 1), 4), kugel(.0325, (0, -.008, -.007), we, (.95, 1.45, .95), 4), kugel(.0245, (0, -.050, .016), br, sub=4), kugel(.0235, (0, -.054, .009), ro, (1, .95, .95), 4), kugel(.028, (0, -.030, -.003), ro, (1.02, 1.1, 1.02), 4), dreh([(0, 0), (.0045, 0), (0, .016)], du, 16, 'schnabel', (0, -.072, .015)), box((.026, .070, .004), (0, .078, .004), br, .0015)]; K[5].rotation_euler = (math.pi/2, 0, 0)
-    K += [kugel(.0042, (s*.0165, -.061, .021), du, sub=3) for s in (-1, 1)]; F = []
-    for s in (-1, 1):
-        v = []; f = []
-        for i in range(8):
-            u = i/7; c = .058*(1-u**2.2)**.5+.006; v += [(s*u*.125, -.020+.026*u-.0, .002*math.sin(u*3)), (s*u*.125, -.020+.026*u+c, -.003)]
-        f = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(7)]; o = kern._mesh('fluegel', v, f, br); o.modifiers.new('d', 'SOLIDIFY').thickness = .003; q = gruppe([o], name='schulter'); q.location = (s*.022, -.004, .014); F.append(q)
+    """robin, 14 cm, flies towards -Y; body, wings and tail covered with single feathers; returns (group, wings)"""
+    r = np.random.default_rng(3); du = mat('vogeldunkel', '#17130f', .2, lack=.8); haut_ = mat('vogelhaut', '#7a6248', .95); hell = np.array(rgb('#ece2d0')[:3]); br = np.array(rgb('#75583c')[:3]); ro = np.array(rgb('#cf6128')[:3]); gr = np.array(rgb('#8f9290')[:3])
+    Y_ = np.array([-.078, -.074, -.064, -.050, -.036, -.020, 0, .022, .042, .058, .068]); R_ = np.array([.001, .012, .0205, .0238, .0245, .0300, .0340, .0310, .0215, .0115, .003]); Z_ = np.array([.013, .013, .014, .0135, .008, .001, -.002, -.001, .002, .004, .005]); rad_ = lambda y: np.interp(y, Y_, R_); zm = lambda y: np.interp(y, Y_, Z_)
+    y = np.linspace(-.078, .068, 40); w = np.linspace(0, 2*np.pi, 28, endpoint=False); V_ = np.array([(rad_(a)*.93*math.sin(b), a, zm(a)+rad_(a)*.93*math.cos(b)) for a in y for b in w]); K = [kern._mesh('koerper', V_, [(i*28+k, i*28+(k+1) % 28, (i+1)*28+(k+1) % 28, (i+1)*28+k) for i in range(39) for k in range(28)], haut_)]
+    n = 9500; y = r.uniform(-.075, .062, n*3); y = y[r.uniform(size=n*3)*.036 < rad_(y)][:n]; n = len(y); b = r.uniform(0, 2*np.pi, n); NO = np.stack([np.sin(b), -np.gradient(R_, Y_)[np.clip(np.searchsorted(Y_, y), 0, 10)]*.6, np.cos(b)], 1); NO /= np.linalg.norm(NO, axis=1, keepdims=True); P = np.stack([rad_(y)*.95*np.sin(b), y, zm(y)+rad_(y)*.95*np.cos(b)], 1); D = np.array([0, 1., 0])-NO*NO[:, 1:2]+NO*.22+r.normal(0, .10, (n, 3))
+    h = -np.cos(b)+r.normal(0, .10, n); C = np.where((h > .05)[:, None], hell, br); gs = (y < -.004+r.normal(0, .004, n)) & (h > -.30-.45*(y < -.048)); ra = (~gs) & (h > -.55) & (y < .004) & (h < .25); C = np.where(ra[:, None], gr, C); C = np.where(gs[:, None], ro, C); C = C*r.normal(1, .11, (n, 1)); C = np.clip(C, .01, 1); K.append(federkleid('gefieder', P, D, NO, C, r.uniform(.0075, .0125, n)*np.clip(rad_(y)/.026, .40, 1.1), .25))
+    sn = dreh([(0, 0), (.0046, 0), (.0030, .009), (0, .0175)], du, 16, 'schnabel', (0, -.0745, .0125)); sn.rotation_euler = (math.pi/2, 0, 0); K.append(sn); K += [kugel(.0040, (sg*.0178, -.0635, .0185), du, sub=3) for sg in (-1, 1)]
+    k = 11; a = np.linspace(-.24, .24, k); K.append(federkleid('schwanz', np.stack([a*.03, np.full(k, .052), .004+.0006*np.abs(np.arange(k)-5.)], 1), np.stack([np.sin(a), np.cos(a), np.full(k, -.04)], 1), np.tile([0, 0, 1.], (k, 1)), np.clip(br*.8*r.normal(1, .08, (k, 1)), 0, 1), .062, .10)); F = []
+    for sg in (-1, 1):
+        def reihe(m, x0, x1, l0, l1, w0, w1, z, f, bb): u = np.linspace(0, 1, m); W_ = np.radians(w0+(w1-w0)*u**1.5); return np.stack([sg*(x0+(x1-x0)*u), -.012+.022*u-.030*np.sin(u*np.pi)*.4, np.full(m, z)+.0004*np.arange(m)], 1), np.stack([sg*np.sin(W_), np.cos(W_), np.full(m, -.03)], 1), np.tile([0, 0, 1.], (m, 1)), np.clip(f*r.normal(1, .10, (m, 1)), 0, 1), (l0+(l1-l0)*np.sin(u*np.pi*.62))*r.normal(1, .03, m), np.full(m, bb)
+        A = [reihe(19, .002, .078, .046, .068, 4, 72, 0, br*.62, .125), reihe(20, .002, .074, .024, .034, 4, 66, .0022, br*.9, .21), reihe(22, .000, .072, .013, .018, 4, 60, .0040, br*1.1, .32), reihe(22, .000, .070, .008, .010, 0, 50, .0052, br*1.15, .40)]
+        q = gruppe([federkleid('fluegel', *[np.concatenate(z) for z in zip(*A)])], name='schulter'); q.location = (sg*.022, -.004, .014); F.append(q)
     return gruppe(K+F, name='vogel'), F
 def s7b(t):
     ge, bu, ko, sr = t.wort('Gesicht'), t.wort('Gebüsch'), t.wort('kostet'), t.wort('Schreck'); B = wald(t); lb = Laub(5200); fl = ko+3
