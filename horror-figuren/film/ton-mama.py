@@ -63,6 +63,7 @@ st, fx, mus, sum_, sch, hz = (np.zeros((N, 2), F4) for _ in range(6))   # sch = 
 # sum_ = Mamas Summen, eigene Spur: gehoert zur Handlung und bleibt unter den Saetzen hoerbar
 # ---------------------------------------------------------------- Stimmen
 SPUR = {w: sf.read(f'{B}/spur_{w}.wav', dtype='float32')[0] for w in {z['wer'] for z in Z.values()}}; HOER = 'NOTRUF_HANDY HANDY_GRAS'.split()
+_a, _b, _d = int(271.42*SR), int(273.85*SR), int(.07*SR); SPUR['e'] = SPUR['e'].copy(); SPUR['e'][_a + _d:_b] = SPUR['e'][_a:_b - _d].copy(); SPUR['e'][_a:_a + _d] = 0   # Satz e53 0,07 s spaeter: im schnelleren Teil 2 bleibt es vor den Krallen lang genug still
 def schmal(x, lo, hi, d=2.2): y = filt(x/np.abs(x).max(), lo, hi, 3); y = np.tanh(y*d)/d; return y*rms(x)/rms(y)*.92
 for k, z in Z.items():
     w, bild = z['wer'], z['bild']; x = raute(SPUR[w][int(max(0, z['a'] - .04)*SR):int((z['b'] + .06)*SR)], .008, .04); ort = ORT.get(bild, 'draussen'); g, nass, pan = 1., 1., 0.
@@ -273,7 +274,7 @@ if os.environ.get('SPUREN'): [sf.write(f'{B}/bus_{n}.wav', x[::4].astype(F4), SR
 # Schreckmomente: davor fast still, dann mehrere Schichten genau auf dem Bild, der letzte am staerksten
 S3 = lambda *n: [K(q, aus=.4) for q in n]
 SCHRECK = [(e('ruck'), S3('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), 1.0, .62), (e('heraus_ruck'), S3('schreck_schlag_2', 'monster-zombie_angriff', 'geigen_reissen_2', 'schrei_verzerrt_2'), 1.0, .66), (e('haustuer_knall'), S3('schreck_schlag_1', 'fluegeltuer_knallt', 'monster-monster_bruellt', 'glas_zerbricht_1', 'geigen_reissen_1'), 1.0, .66),
-           (e('krallen'), S3('schreck_schlag_2', 'blech', 'schrei_verzerrt_1', 'geigen_reissen_2'), 1.02, .58), (e('regt_sich'), S3('schreck_schlag_1', 'monster-zombie_angriff_2', 'schrei_verzerrt_2', 'geigen_reissen_1', 'monster-monster_bruellt'), 1.05, 1.0), (e('letzter_blick'), S3('schreck_schlag_2', 'schreck_schlag_1', 'schrei_verzerrt_1', 'monster-zombie_angriff', 'geigen_reissen_2', 'monster-monster_bruellt'), 1.16, .95)]
+           (e('krallen'), S3('schreck_schlag_2', 'blech', 'schrei_verzerrt_1', 'geigen_reissen_2'), 1.02, .74), (e('regt_sich'), S3('schreck_schlag_1', 'monster-zombie_angriff_2', 'schrei_verzerrt_2', 'geigen_reissen_1', 'monster-monster_bruellt'), 1.05, 1.0), (e('letzter_blick'), S3('schreck_schlag_2', 'schreck_schlag_1', 'schrei_verzerrt_1', 'monster-zombie_angriff', 'geigen_reissen_2', 'monster-monster_bruellt'), 1.16, .95)]
 NACH = np.ones(N, F4)
 for t, L, g, w in SCHRECK:
     y = np.zeros((int(6*SR), 2)); schreckschlag(y, .5, L); y = np.tanh(y*2.2)/2.2; y *= np.interp(np.arange(len(y))/SR, [0, 1.6, 2.6, 5.5, 6], [1, 1, .55, 0, 0])[:, None]; i = int((t - .5)*SR); m_ = min(len(y), N - i); sch[i:i + m_] += (y[:m_]*g).astype(F4)
