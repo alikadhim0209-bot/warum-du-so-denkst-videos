@@ -357,17 +357,19 @@ def tuer(stil='kassette', c='#8fbfd2', c2='#a8d0df', rahmen=LEISTE, offen=0, sei
 
 ZU = set(filter(None, os.environ.get('E11_ZU', '').split(',')))
 OFFEN = set(filter(None, os.environ.get('E11_OFFEN', '').split(',')))   # Loecher, durch die Licht fallen soll (Tuer steht in dieser Einstellung offen): E11_OFFEN=nils,du | alle
+RIEGEL_IMMER = False                                                 # nur e11_schnitt: Riegel auch hinter fest geschlossenen Tueren (von hinten gesehen waeren sie schwarz, dort sieht man sie nur von vorn)
 LOCH = {}                                                            # Name -> (x, y, z, rot, farbe, farbe2, stil) der Loecher dieser Ansicht
 
 
 def loch(name, x, y, rot, c='#7fa8c9', c2='#98bcd8', stil='kassette', z=0):
     """Merkt ein Tuerloch: Mitte der Schwelle, rot = Drehung der Schauseite (0: man schaut nach +y drauf). Bei Probe oder E11_ZU steht dort eine Tuer."""
     LOCH[name] = (x, y, z, rot, c, c2, stil)
-    if name not in OFFEN and 'alle' not in OFFEN:                    # unsichtbarer Riegel: haelt das Licht auf wie die geschlossene Tuer der Engine (sonst liegt vor jeder Tuer ein Lichtfleck)
+    zu = PROBE or name in ZU or 'alle' in ZU or os.environ.get('E11_TUEREN')
+    if (not zu or RIEGEL_IMMER) and name not in OFFEN and 'alle' not in OFFEN:                    # unsichtbarer Riegel: haelt das Licht auf wie die geschlossene Tuer der Engine (sonst liegt vor jeder Tuer ein Lichtfleck)
         def riegel():
             o = kiste(0, 0, .012, .99, .012, 2.05, mat('#d9c9a8', .9), 0); o.visible_camera = False
         bau(riegel, x, y, z, rot)
-    if PROBE or name in ZU or 'alle' in ZU or os.environ.get('E11_TUEREN'):
+    if zu:
         with grp('probetuer'):
             bau(lambda: bau(lambda: tuer(stil, c, c2), 0, -.05), x, y, z, rot)
 

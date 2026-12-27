@@ -73,3 +73,20 @@ else:
     _F('tuer', *zug((-.6, -2.9, 1.4), (.9, 0, 1.08), (-.05, -2.35, 1.38), (.95, 0, 1.12), 27, 2), puppen=[P(DU, .8, -.7)])
     # bett: DU sitzt auf dem Bett, Bogen davor
     _F('kreis', *kreis(-1.1, -1.4, 2.5, -62, -8, 1.3, .95, 28, 5), puppen=[P(DU, -1.0, -1.45)])
+if A == 'zimmerk':
+    # a_keil (Kap. 04): dicht am Boden vor dem Spalt, ohne den gebauten Keil (den zeichnet die Szene)
+    _F('a_keil', *zug((.02, -1.2, .46), (.6, -.2, .07), (.2, -.92, .36), (.59, -.22, .05), 34, 2), ohne=gruppen('keil'))
+# ---------- Teil A, Kapitel 03 und 05 ----------
+if A == 'umkleide':
+    # a_ring: nah auf das Schloss der Ankunftstuer von der Umkleideseite (03, Regel)
+    _F('a_ring', *zug((.35, -1.55, 1.3), (1.12, 0, .98), (.55, -1.2, 1.2), (1.2, 0, .96), 31, 2), puppen=[P(DU, 1.75, -.5)])
+elif A == 'zimmer':
+    # a_schublade: ueber das Bett auf die Schublade im Nachttisch (03)
+    _F('a_schublade', *zug((-1.72, -2.05, 1.42), (-.82, -.4, .62), (-1.5, -1.65, 1.28), (-.88, -.4, .58), 28, 2), puppen=[P(DU, -.42, -.8)])
+elif A == 'oma':
+    # a_klappe: tief vor der fremden Haustuer, Katzenklappe (03)
+    _F('a_klappe', *zug((-1.0, -2.5, .72), (.1, 0, .5), (-.65, -1.9, .55), (.08, 0, .46), 28, 2))
+elif A == 'dusche':
+    # a_tot / a_duscher: wie tot und duscher, aber ohne Vorhang (den zieht die Engine, Kapitel 05)
+    _F('a_tot', *zug((-1.0, -2.8, 1.5), (.35, 0, 1.05), (-.8, -2.45, 1.46), (.45, 0, 1.08), 24, 2), puppen=[P(BECKER, -1.0, -1.0), P(DU, .8, -.6, .1)], ohne=gruppen('vorhang'))
+    _F('a_duscher', *zug((-.25, -2.75, 1.4), (.82, -.6, 1.15), (.15, -2.35, 1.36), (.82, -.6, 1.2), 30, 2), puppen=[P(DU, .8, -.65, .1)], ohne=gruppen('vorhang'))

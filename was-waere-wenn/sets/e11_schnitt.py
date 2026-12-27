@@ -7,6 +7,7 @@ SY = 0.0
 
 def bauen():
     import e11_bhilfe
+    e11_bhilfe.RIEGEL_IMMER = True
     e11_bhilfe.ZU = ('bad', 'du', 'kammer', 'wohnung')                  # alle uebrigen Tueren fest zu
     flur('a', True, treppe=False)
     nils('a', tuerwand=False)

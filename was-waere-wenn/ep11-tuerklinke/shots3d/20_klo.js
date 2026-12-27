@@ -2,7 +2,7 @@
 // Rueckblenden: Nils von innen an seiner Tuer (nilsa, T-Shirt), waermerer Ton, harter Schnitt.
 module.exports = (S, T) => {
   const H = require('./_h')(T), Q = require('./_teil_d')(T, H), { A } = H, { P, rnd, clamp } = T;
-  const DU = Q.DU, NI = Q.NILS, L_ = 'e11_nils_l', F_ = n => ({ fahrt: 'e11_nils_l_' + n }), R_ = (n, o) => ({ fahrt: 'e11_nils_a_' + n, ...H.rueck, ...o });
+  const DU = Q.DU, NI = Q.NILS, L_ = 'e11_nils_l', F_ = n => ({ fahrt: 'e11_nils_l_' + n }), R_ = (n, o) => ({ fahrt: 'e11_nils_a_' + n, ...H.rueck, ...o }), RT = (n, o) => ({ ...R_(n, o), fahrt: 'e11_nils_t_' + n });
   const hut = { R: [-.25, .72, 'grip', 0, 'back'] }, KL = { L: [.12, .34, 'grip', 0, 'front'], ...hut }, TIEF = { L: [.2, .78, 'grip', 0, 'front'], ...hut };
   const du = (k, o = {}) => H.du(k, 20, o.welt || DU, { zu: NI, arms: KL, hold: { L: 'klinke', R: { p: 'hut', s: .95, x: 70 } }, ...o });
   const nils = (k, o = {}) => A(k, 'nils', o.welt || NI, { zu: DU, arms: 'down', ...o });
@@ -45,13 +45,13 @@ module.exports = (S, T) => {
   // Rueckblende: Nils reisst von innen auf. Knie zusammen, Hand schon an der Klinke; dahinter liegt, wo DU gerade steckt
   const auf = (k, hinter, o = {}) => { const t0 = o.t0 || .25; k.hand(4); const t = Q.zimmertuer(k, { blick: 180, oeffnet: 'aussen', anschlag: 'rechts', schild: undefined, klinke: 1, klinke2: 0, lauf: T.oeffnen(t0, .7, { von: 0, bis: .8 }), hinter, mitbringsel: o.mit }); return t; };
   // 7  Dienstag: Tuer auf, Wueste. Sand weht ihm auf die Hausschuhe. Er sieht hinunter, dann hinaus, die Knie gehen enger zusammen · tuer_auf, Sand, Wind
-  S(5, L_, { ...R_('tuer'), lead: .14 }, k => {
+  S(5, L_, { ...RT('tuer'), lead: .14 }, k => {
     k.weg([.1, .5, 'lin']); k.sfx('raum', 0, .4, { was: 'r_wueste' }); k.sfx('schlurfen', 0, .5); auf(k, 'e11_wueste_t_links', { mit: 'sand' });
     A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 0 }, zu: [.1, .1], kopf: 30, legs: 'stand', arms: [[0, { L: [.2, .9, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }], [.75, 'down']], emo: [[0, 'd_strain'], [.8, 'surprised'], [1.35, 'deadpan']], crouch: [[0, .1], [1.1, .1], [1.4, .16]], lean: [[0, 6], [.7, -4], [1.2, 0]], look: [[0, 0, .3], [.8, 0, 0], [1.2, 0, .9]] });
     H.staub(k, [-1.6, .2], [-.6, .8], [.1, 1.6], 40, { farbe: '#ffe0a0', wind: -.7 });
   });
   // 8  Mittwoch: dieselbe Tuer, dieselbe Haltung, jetzt mit Klopapier unterm Arm: Baumarkt. Er zaehlt die Bohrmaschinen, sieht auf die Rolle
-  S([5, 'Mittwoch'], L_, R_('tuer'), k => {
+  S([5, 'Mittwoch'], L_, RT('tuer'), k => {
     const w = k.w('Mit') - .1; k.weg([.45, .85, 'lin']); k.sfx('raum', 0, .4, { was: 'r_baumarkt' }); auf(k, 'e11_baumarkt_a_gegen', { t0: .12 });
     A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 1 }, zu: [.1, .1], arms: [[0, { L: [.2, .5, 'grip', 0, 'front'], R: [.5, .3, 'grip', 0, 'front'] }], [.7, { L: [.2, .5, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }], [w, { L: [.36, .08, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }]], hold: { L: 'klopapier' }, kopf: [[.7, 24], [1.0, 52], [1.4, 52], [1.75, 10], [w - .05, 10], [w + .25, 40]], emo: [[0, 'd_strain'], [.6, 'surprised'], [1.3, 'deadpan'], [w, 'annoyed']], look: [[w - .05, 0, 0], [w + .1, .3, .3]], crouch: [[0, .1], [1, .1], [w, .02]], lean: [[0, 6], [.6, -4], [1.1, 1]] });
   });
@@ -92,7 +92,7 @@ module.exports = (S, T) => {
     k.weg([.1, .5, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.12, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }], [1.35, 'down']], emo: [[0, 'neutral'], [.1, 'shocked'], [1.15, 'deadpan']], lean: [[0, 0], [.3, -6], [1.3, -2]], look: [0, .3] }); du2(k, { welt: [-1.22, -.27], weich: 3, emo: 'neutral' }); luft(k);
   });
   // 16  Rueckblende: die rote Tuer steht fertig mitten im Zimmer. Nils wischt mit dem Aermel den letzten Staub ab, tritt zurueck, stolz. Dann klappert hinten die Klinke
-  S(11, L_, { ...R_('tot'), lead: .1 }, k => {
+  S(11, L_, { ...RT('tot'), lead: .1 }, k => {
     const g = k.w('Gesellenstück'); k.weg([.1, .4, 'lin']); k.hand(3.5); k.sfx('stoff', .3, .6); k.sfx('stoff', .7, .5); k.sfx('klinke_ruettelt', g + .2, .6, { dist: 3 });
     k.tuer({ welt: [-2.42, -.02, 0], blick: 58, farbe: 'rot', nass: .5, klinke: 1 });
     A(k, 'nilsa', [-3.05, .62], { talk: false, sp: { haende: 1 }, zu: [[0, [-2.4, .1]], [g + .25, [-2.4, .1]], [g + .65, [-.4, 1.4]]], arms: [[0, { R: [.12, .9, 'relax'], L: [.6, .1, 'palm', 0, 'front'] }], [.35, { R: [.12, .9, 'relax'], L: [.66, .28, 'palm', 0, 'front'] }], [.75, { R: [.12, .9, 'relax'], L: [.6, 0, 'palm', 0, 'front'] }], [1.1, 'hips']], emo: [[0, 'neutral'], [1, 'proud'], [g + .4, 'worried']], lean: [[0, 5], [1.1, -3]] });

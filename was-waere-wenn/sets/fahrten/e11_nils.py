@@ -29,3 +29,8 @@ _F('d_haende', *zug((-2.2, .62, 1.12), (-2.08, -.25, .74), (-2.12, .54, 1.08), (
 # weitere Blicke auf Nils (20): vor Fenster und Hobelbank; tief von der Tuer her
 _F('d_nilsf', *zug((-.8, .5, 1.5), (-2.1, .2, 1.38), (-.95, .46, 1.48), (-2.08, .18, 1.42), 32, 2), puppen=_p)
 _F('d_nilst', *zug((-1.3, 1.62, .86), (-2.0, .08, 1.3), (-1.42, 1.44, .9), (-2.0, .08, 1.34), 31, 2), puppen=_p)
+if ANSICHT == 'a':
+    # a_boden (Kap. 02): tief, DU sitzt mit der abgerissenen Klinke vor der Tuer, Nils steht daneben
+    _F('a_boden', *zug((-3.5, 1.55, .85), (-1.05, -.18, 1.0), (-3.1, 1.3, .85), (-1.05, -.15, .96), 24, 2), puppen=[P(DU, -1.05, .1), P(NILS, -1.75, -.45)])
+    # a_platte (Kap. 04): dicht ueber der Hobelbank, dort entsteht der Keil
+    _F('a_platte', *zug((-3.55, 1.5, 1.4), (-4.45, .95, .88), (-3.68, 1.42, 1.34), (-4.45, .95, .88), 38, 2))

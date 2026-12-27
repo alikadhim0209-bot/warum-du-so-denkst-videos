@@ -167,6 +167,7 @@ const BODEN = Object.assign({ e11_flur: { rgb: [48, 18, 38], schlag: .5, kontakt
   e10_kita: { rgb: [6, 30, 34], schlag: .6, kontakt: .8, gras: .1 }, e10_see: { rgb: [6, 30, 34], schlag: .6, kontakt: .8, gras: .1 },
   // Folge 11, Kulissen aussen (Schluessel mit Ansicht geht vor)
   e11_wueste: { rgb: [72, 38, 40], schlag: .5, kontakt: .74 }, e11_strand: { rgb: [70, 44, 44], schlag: .46, kontakt: .72 }, e11_eis: { rgb: [58, 74, 130], schlag: .46, kontakt: .6 }, e11_leuchtturm: { rgb: [38, 30, 48], schlag: .5, kontakt: .74 }, e11_leuchtturm_s: { rgb: [18, 16, 38], schlag: .4, kontakt: .74 },
+  e11_zahnarzt: { rgb: [44, 30, 46], schlag: .44, kontakt: .72 },
   e11_schild: { rgb: [48, 24, 48], schlag: .54, kontakt: .76 }, e11_wagen: { rgb: [18, 26, 30], schlag: .4, kontakt: .78, gras: .08 },
   // Folge 8, Kulissen Gruppe 2 (Schluessel mit Ansicht geht vor)
   e8_gondel: { rgb: [58, 22, 34], schlag: .5, kontakt: .74 }, e8_gondel_s: { rgb: [44, 18, 60], schlag: .44, kontakt: .74 }, e8_gondel_b: { rgb: [18, 16, 54], schlag: .42, kontakt: .74 },
