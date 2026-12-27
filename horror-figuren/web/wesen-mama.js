@@ -25,7 +25,7 @@
 //   Masse: aufrecht 2,7 m, auf allen vieren Ruecken rund 1,6 m, Laenge rund 1,9 m. Ursprung (ort) liegt zwischen Haenden und Fuessen am Boden.
 // Rueckgabe: { kopf, kopf2, mund, haende, fuesse, tempo, auftritt }  (Welt; auftritt = Zahl der Bodenkontakte bisher, fuer Geraeusche)
 import * as M from '/maschine.js'; import * as THREE from 'three';
-import { Spieler, v, ns, cl, zug, spur, mix, weich } from './bewegung.js'; import { LangKopf } from '/wesen-kopf.js';
+import { Spieler, v, ns, cl, zug, spur, mix, weich } from './bewegung.js'; import { LangKopf } from '/wesen-kopf.js'; import { fussTritt } from '/gang-mama.js';
 const V3 = THREE.Vector3, Q = THREE.Quaternion, E3 = THREE.Euler, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, UP = new V3(0, 1, 0);
 const zw = (t, a, b) => weich((t - a) / (b - a)), eq = (x, y, z) => new Q().setFromEuler(new E3(x * G, y * G, z * G, 'YXZ')), qw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldQuaternion(new Q()); }, pw = (b) => { b.updateWorldMatrix(true, false); return b.getWorldPosition(new V3()); };
 const lerpA = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k), istSpur = (x) => Array.isArray(x) && Array.isArray(x[0]);
@@ -85,11 +85,12 @@ class Falsch extends Spieler {
     if (o.umdrehen) { const u = o.umdrehen, d = u.dauer || 3.4, dr = ((u.nach - u.von + 540) % 360) - 180, a = u.t0 + d * .42; P.ort = [...u.ort, u.von + dr * zw(t, a, u.t0 + d * .96)]; delete P.weg; x = { nach: () => this.umtreten(t, u, d, dr) };
       // Kopf: ruckt kurz an, haelt inne, dreht dann langsam viel zu weit
       const h = u.von + dr * (.10 * zug((t - u.t0) / .35, 0) + .62 * zug((t - u.t0 - .75) / (d * .34), .02) + .28 * zw(t, a, u.t0 + d * .9)), hp = pw(K.Head); P.blick = [[0, v(hp.x + sin(h * G) * 3, p.auge0 - .05, hp.z + cos(h * G) * 3)]]; const frei = v(u.ort[0] + sin(h * G) * 3, p.auge0 - .1, u.ort[1] + cos(h * G) * 3), e = zw(t, u.t0 + d * .55, u.t0 + d * .9); ziel = ziel && e > 0 ? frei.lerp(ziel, e) : frei; k = 1; max = 150; P.rumpf = o.rumpf || [[u.t0 + d * .3, [0, 0, 0, 0, 0, 0]], [u.t0 + d * .75, [7, 0, 5, 0, -.01, 0], 1.2]]; }
+    else if (o.liste) { const l = o.liste.lage(t); delete P.weg; P.ort = [l.p.x, l.p.z, this.listenYaw(t, o, l)]; P.rumpf = o.rumpf || [[0, [20, 0, 0, 0, 0, 0]]]; k = Math.max(k, .85); }
     else if (o.klettern) x = this.klettern(t, o, P, (h, b, m) => { hals = Math.max(hals, h); bogen = b; maul = Math.max(maul, m); k = 1; max = 120; });
     else if (o.weg && o.weg.gang === 'rennen') { w = weg({ an: .35, aus: .05, ...o.weg }); const s = w.s(t), q = w.pos(s); delete P.weg; P.ort = [q.x, q.y, w.grad(t)]; P.rumpf = o.rumpf || [[0, [16, 0, 0, 0, 0, 0]]]; k = Math.max(k, .8); }
     else if (o.weg && o.weg.gang === 'schleichen') { P.weg = { schritt: .50, breit: .9, ...o.weg }; P.rumpf = o.rumpf || [[0, [11, 0, 4, 0, -.035, 0]]]; k = Math.max(k, .85); }
     super.koerper(t, P); if (o.schritte && t > o.schritte.t0) this.nachsetzen(t, o.schritte);
-    if (w) x = this.rennen(t, w, r); if (x?.nach) x.nach();
+    if (w) x = this.rennen(t, w, r); if (o.liste) x = this.aufListe(t, o, r); if (x?.nach) x.nach();
     if (o.y) f.obj.position.y = o.y;
     f.obj.updateMatrixWorld(true);
     const zitt = o.zittern ? (typeof o.zittern === 'function' ? o.zittern(t) : o.zittern) : 0, kipp = o.neig && k ? wert(o.neig, t) : 0; this.lage_ = x;
@@ -122,6 +123,18 @@ class Falsch extends Spieler {
     for (let i = 0; i < n; i++) { const q = (t - a - i * T) / (T * .86), f = F[i % 2]; w[f] = mix(w[f], W[i], weich(q)); h[f] += sin(PI * cl(q)); last += (f === 'Left' ? -1 : 1) * sin(PI * cl((t - a - i * T + T * .12) / T)); }
     const r = p.f.obj.rotation.y; p.f.obj.position.add(v(cos(r) * .045 * last, 0, -sin(r) * .045 * last)); K.Hips.position.y -= .018 * Math.min(1, Math.abs(last)); p.f.obj.updateMatrixWorld(true);
     for (const [sd, sg] of [['Left', 1], ['Right', -1]]) { const g = u.von + dr * w[sd], z = v(sg * p.art.breit, 0, sg * .02).applyAxisAngle(UP, g * G); z.x += u.ort[0]; z.z += u.ort[1]; z.y = p.w0[sd + 'Foot'].y + .05 * h[sd]; p.kette(sd + 'UpLeg', sd + 'Leg', sd + 'Foot', z, v(sg * .08, .1, 1).applyAxisAngle(UP, g * G)); p.fuss(sd, g + sg * 8, 12 * h[sd]); }
+  }
+  // Laufen auf einer festen Trittliste (Treppe, Flur, Kurven): jeder Fuss steht genau auf seinem Punkt, die Huefte federt, Arme schwingen oder greifen (o.L/o.R)
+  listenYaw(t, o, l) { const y = Math.atan2(l.dir.x, l.dir.z) / G; if (!o.yawVon) return y; const [a, d] = o.yawVon; return a + (((y - a + 540) % 360 + 360) % 360 - 180) * weich((t - o.liste.Q[0].t) / d); }
+  aufListe(t, o, r) {
+    const p = this.p, K = p.k, L = o.liste, l = L.lage(t), H = K.Hips, yaw = Math.atan2(l.dir.x, l.dir.z) / G, fl = fussTritt(L, t, 1, o.breit ?? .085), fr = fussTritt(L, t, -1, o.breit ?? .085), h = cl(l.tempo / 2.2), quer = l.quer, w = fl.heb - fr.heb;
+    r.tempo = l.tempo; r.auftritt = L.Q.reduce((n, q) => n + (q.t <= t ? 1 : 0), 0); p.f.obj.position.y = l.p.y; const last = Math.max(fl.nah, fr.nah) * (fl.heb && fr.heb ? 0 : 1);
+    H.position.y = p.ruhe.Hips.y - (o.tief ?? .085) - .035 * h * Math.sin(PI * cl(last)); H.position.x = -.020 * w; H.quaternion.copy(eq(o.kippen ?? 8, 10 * h * w, -4 * h * w)); p.f.obj.updateMatrixWorld(true);
+    // Reicht ein Bein nicht bis zu seinem Tritt, geht die Huefte tiefer; nie wird das Bein gedehnt
+    const bl = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(); for (const [f, sd] of [[fl, 'Left'], [fr, 'Right']]) { if (f.heb > .25) continue; const a = pw(K[sd + 'UpLeg']), z = f.p.clone(); z.y += p.w0[sd + 'Foot'].y; const d = Math.hypot(a.x - z.x, a.z - z.z), mx = Math.sqrt(Math.max(.01, (bl * .985) ** 2 - d * d)), zu = a.y - z.y - mx; if (zu > 0) { H.position.y -= zu; p.f.obj.updateMatrixWorld(true); } }
+    for (const [f, sd, sg] of [[fl, 'Left', 1], [fr, 'Right', -1]]) { const fy = Math.atan2(f.dir.x, f.dir.z) / G, z = f.p.clone(), ab = f.heb ? mix(38, -12, weich(f.q * 1.2)) * h : 34 * h * weich((f.nah - .62) / .38); z.y += p.w0[sd + 'Foot'].y + Math.max(0, sin(Math.max(0, ab) * G)) * .075; p.kette(sd + 'UpLeg', sd + 'Leg', sd + 'Foot', z, l.dir.clone().multiplyScalar(1).add(v(0, .35, 0)).addScaledVector(quer, sg * .10)); p.fuss(sd, fy + sg * 5, ab); }
+    const arm = (s_, sg) => () => { const z = -sg * w; return { p: p.brust(sg * (.19 + .03 * ns(t * 2, sg + 4)), .02 + .12 * z, .30 + .24 * z), F: l.dir.clone().add(v(0, .15 + .3 * z, 0)).addScaledVector(quer, -sg * .12), N: v(0, -1, 0).addScaledVector(l.dir, .5), pol: quer.clone().multiplyScalar(sg).add(v(0, -.7, -.2)), fi: zuck(p, s_, t * 2, FINGER.klaue) }; };
+    return { L: arm('Left', 1), R: arm('Right', -1) };
   }
   rennen(t, w, r) {
     const p = this.p, K = p.k, s = w.s(t), vt = w.tempo(t), L = cl(.75 + vt * .36, 1.3, 2.5), du = .34, h = cl(vt / 2.5), c = s / L, yaw = w.grad(t), dir = v(sin(yaw * G), 0, cos(yaw * G)), quer = v(cos(yaw * G), 0, -sin(yaw * G)), H = K.Hips; r.tempo = vt; r.auftritt = Math.floor(c * 2);

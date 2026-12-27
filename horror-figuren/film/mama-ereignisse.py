@@ -16,6 +16,9 @@ E = dict(
  gas=380.6, los=382.0, schreie_enden=385.0, wagen2=[381.0, 456.8], funk=[388.0, 394.0, 399.0, 407.2, 428.0, 430.6, 438.2], rutscht=[416.6, 417.9], rennt_neben=[422.0, 427.6], vollgas=[425.9, 446.4], funk_schuesse=[436.9, 437.2, 437.6, 437.9, 438.1], bruecke_auf=447.8,
  bremst2=[456.4, 458.0], steht2=458.1, tuer_auf2=468.4, ausgestiegen=470.8, bruecke_droehnt=[481.6, 494.0], schlaegt_metall=[482.4, 483.3, 484.2, 485.1, 486.0, 487.9, 488.6, 489.3, 490.0, 490.7, 491.4], laesst_los=489.6, umarmt=494.6, kommt=[498.6, 505.4], schuesse_bruecke=[501.8, 502.2, 502.9, 503.5, 504.0, 504.6, 505.2],
  packt_cop4=505.5, cop4_weg=507.6, zuendet=510.7, feuer=[510.7, 545.0], still=[514.6, 518.6], regt_sich=518.6, schuesse3=[519.6, 520.0, 520.8, 521.4, 521.9, 522.4, 523.0, 525.9, 526.6, 527.3, 528.1, 528.8], cop_weggezogen=523.3, klettert2=[529.8, 537.0], packt2=536.4, schuesse4=[532.3, 532.8, 533.4, 534.4, 535.0, 539.6, 540.2, 540.9, 541.5, 542.3], faellt_fluss=544.4, platsch=545.6, letzter_blick=553.2, frage=553.95)
+# Eingefuegte Zeit (Name = Einstellung in web/mama-teil*.js, bei = Sekunde der alten Zaehlung, d = Dauer): alles danach verschiebt sich, die alten Sekunden im Plan bleiben gueltig
+EIN = [dict(name='TREPPE_HOCH', bei=75.85, d=2.6)]
+def neu(t): return t + sum(e['d'] for e in EIN if e['bei'] < t - 1e-6)
 if __name__ == '__main__':
     json.dump(E, open(f'{H}/mama-ereignisse.json', 'w'), ensure_ascii=False, indent=0)
-    if len(sys.argv) > 1: os.makedirs(sys.argv[1], exist_ok=True); json.dump({**json.load(open(f'{H}/mama-plan.json')), 'E': E}, open(f'{sys.argv[1]}/plan.json', 'w'), ensure_ascii=False)
+    if len(sys.argv) > 1: os.makedirs(sys.argv[1], exist_ok=True); json.dump({**json.load(open(f'{H}/mama-plan.json')), 'E': E, 'ein': EIN, 'dauer': json.load(open(f'{H}/mama-plan.json'))['dauer'] + sum(e['d'] for e in EIN)}, open(f'{sys.argv[1]}/plan.json', 'w'), ensure_ascii=False)
