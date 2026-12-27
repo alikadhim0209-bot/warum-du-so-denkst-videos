@@ -2641,5 +2641,946 @@
    "https://www.mit-erzaehlen-schule-machen.germanistik.uni-muenchen.de/downloads/erzaehlgut/grimm/khm012_rapunzel.pdf (LMU München, Märchentext der Brüder Grimm; der Satz mit dem Fensterhaken wurde in der Suche bestätigt)"
   ],
   "aenderungen": "Geändert: Die alte Pointe (Rapunzels Haar hätte den Prinzen gehalten, sie hätte nur geschrien) war fachlich wacklig, weil das Haar beim Klettern eher aus der Kopfhaut gerissen würde. Die neue Pointe ist belegt und überraschender: Bei den Brüdern Grimm wickelt Rapunzel die Zöpfe um einen Fensterhaken. Der Haken führt im Bild direkt zum Stahlring zurück. Der Hook-Text wurde ersetzt, weil Kein Seil nicht stimmte, der Ring hängt ja an einem Seil. Geflochten wurde zu befestigt, weil die genaue Knüpftechnik ein Berufsgeheimnis ist. Die Busrekord-Variante beim Haken und die Rekordquelle wurden entfernt, weil der Text davon nichts einlöst. Vereinfacht: Hundert Gramm ist der obere Bereich, die Quellen nennen meist fünfzig bis hundert Gramm, nasses Haar hält weniger. Zehn Tonnen ist nur Multiplikation und als rechnerisch markiert, eine Modellrechnung aus Leicester kommt auf knapp drei Tonnen. Bei Grimm steht Zöpfe in der Mehrzahl, und das Wickeln wird beim Besuch der Zauberin beschrieben, der Prinz im Bild ist eine freie Illustration. Die Quellen waren nur als Suchergebnisse mit Zusammenfassung lesbar. 77 Wörter."
+ },
+ "41-gewitterflug": {
+  "id": "41-gewitterflug",
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein abgesprungener Pilot will nur wieder festen Boden und Hilfe, aber erst lässt ihn das Gewitter nicht runter und dann fahren unten alle Autos an ihm vorbei.",
+  "skript": "Dieser Pilot hängt am Fallschirm und fliegt nach oben. Knapp über einem Gewitter war sein Triebwerk ausgefallen. Er schoss sich raus, der Schirm ging auf: gerettet! Aber der Aufwind riss ihn wieder mit nach oben. Rauf und runter ging es, durch Hagel und Blitze. Nach vierzig Minuten spuckte ihn die Wolke in einen Kiefernwald. Jetzt brauchte er nur noch ein Auto. Aber eins nach dem anderen fuhr vorbei. Bis ein kleiner Junge seinem Vater zurief: Stopp, da steht ein Jetpilot! Und der Vater hielt an. Im Auto schaute er bestimmt noch mal hoch. Nur zur Sicherheit.",
+  "hook_text": "Er fällt nach oben",
+  "erstes_bild": "Nah auf den Piloten im Gurtzeug: gelber Helm, weit aufgerissene Augen, Gurte straff. Ein Ruck reißt ihn nach oben, Hagelkörner fliegen neben ihm mit hoch. Alles um ihn herum ist grauer Wolkennebel, nur Helm und Gesicht haben Farbe.",
+  "vorschaubild_idee": "Nummer 2, Mittelpunkt: Die Gewitterwolke ist von selbst grau, nur Helm und Gesicht leuchten in Farbe. Genau dieser Helm fällt später dem Jungen im Auto auf, deshalb darf er schon im ersten Bild das Auffälligste sein.",
+  "schleife": "Im letzten Bild schaut er misstrauisch aus dem Autofenster nach oben. Die Kamera folgt seinem Blick in die graue Wolke, das Grau füllt das Bild, und dort wird im ersten Bild wieder ein Pilot nach oben gerissen.",
+  "titel": "Dieser Pilot fiel nach oben, mitten im Gewitter",
+  "beschreibung": "Am 26. Juli 1959 stieg der US-Pilot William Rankin in gut vierzehn Kilometern Höhe knapp über einer Gewitterwolke aus. Vom Ausstieg bis zur Landung vergingen rund vierzig Minuten, weil ihn die Aufwinde immer wieder mit nach oben nahmen. An der Straße fuhren mehrere Autos vorbei, bis ein Junge seinem Vater zurief, da stehe ein Jetpilot. Dass er im Auto noch einmal hochschaute, ist unsere Vermutung. #Geschichte #Gewitter #Shorts",
+  "kommentar": "Mal ehrlich: Hättest du für einen klatschnassen Mann mit Helm am Straßenrand angehalten? Wenn dir die Geschichte gefallen hat, freue ich mich sehr über ein Like oder ein Abo.",
+  "tags": [
+   "Geschichte",
+   "Gewitter",
+   "Pilot",
+   "Fallschirm",
+   "William Rankin",
+   "wahre Geschichte",
+   "Fakten",
+   "Wetter",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/William_Rankin",
+   "https://time.com/archive/6870942/heroes-the-nightmare-fall",
+   "https://historynet.com/meet-the-marine-who-rode-thunder-and-lived-to-tell-the-tale/",
+   "https://storyoftheweek.loa.org/2012/10/free-fall.html",
+   "https://www.damninteresting.com/rider-on-the-storm/",
+   "https://www.loc.gov/resource/sn83045462/1959-08-07/ed-1/?sp=1"
+  ],
+  "belege": [
+   {
+    "aussage": "In etwa 47.000 Fuß (gut vierzehn Kilometer) fiel das Triebwerk aus, die Wolke reichte bis etwa 45.000 Fuß. Er stieg mit dem Schleudersitz aus.",
+    "quelle": "Wikipedia William Rankin (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Nach dem Öffnen des Schirms war er erleichtert und glaubte, jetzt sei alles gut.",
+    "quelle": "Rankins eigener Text, Library of America, Seite 389 bis 397 (von der Faktenprüfung geöffnet)"
+   },
+   {
+    "aussage": "Aufwinde trugen ihn mit offenem Schirm wieder nach oben, mehrfach rauf und runter, dazu Hagel und Blitze.",
+    "quelle": "Wikipedia William Rankin, Rankins Text bei Library of America, Damn Interesting (Suchauszug)"
+   },
+   {
+    "aussage": "Rund vierzig Minuten vom Ausstieg (18:00 Uhr) bis zur Landung (18:40 Uhr).",
+    "quelle": "Wikipedia William Rankin (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Er landete in einem Kiefernwald, der Schirm verfing sich in den Bäumen.",
+    "quelle": "Rankins Text, Library of America, Seite 398, dazu Suchauszüge mehrerer Darstellungen"
+   },
+   {
+    "aussage": "Er versuchte am Straßenrand Autos anzuhalten, mehrere fuhren vorbei.",
+    "quelle": "Suchauszüge aus Time 1959 und weiteren Darstellungen. Die genaue Zahl ist nicht sicher bestätigt und wird deshalb nicht genannt"
+   },
+   {
+    "aussage": "Ein kleiner Junge rief seinem Vater zu, er solle anhalten, da stehe ein Jetpilot auf der Straße, und der Vater hielt.",
+    "quelle": "Time 1959, The Nightmare Fall (wörtlicher Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Der Blick nach oben im Auto ist eine Vermutung, deshalb das Wort bestimmt.",
+    "quelle": "Eigener Schluss, nicht belegt, in Text und Beschreibung als Vermutung gekennzeichnet"
+   }
+  ],
+  "aenderungen": "Echte Person, gestorben 2009: allgemeine Figur bauen, kein Porträt, keine Namen, Abzeichen oder Hoheitszeichen an Anzug, Helm und Jet. Farbe des Helms ist nicht belegt, Gelb ist unsere Wahl. Der Jet fliegt dicht über der Wolkenspitze, nicht hoch darüber. Schirm weiß, er öffnet sich im dunkelgrauen Nebel, kein heller Himmel, alle Leinen führen zum Gurtzeug. Landung im Regen bei starkem Wind zwischen hohen Kiefern: keine Laubblätter, sondern Nadeln und Zapfen, keine Grillen. Den Weg durch die Zweige nicht am Körper zeigen, sondern außen am Wipfel und über den Ton, dann sitzt er am Waldboden, der Schirm hängt oben fest. Er ist erschöpft und winkt schwach, kein Daumenhoch, Arme nur bis Kopfhöhe. Kleidung flattert nicht, dafür spritzt jedes Auto Pfützenwasser an seine Beine. Woran der Junge ihn erkannte, erzählen die Quellen verschieden (Helm oder Fliegeranzug): Der Helm leuchtet im Bild, der Text behauptet es nicht. Die Zahl der Autos und die Temperatur nirgends einblenden. Umfeld 1959: rundliche Autos (klassiker), Rechtsverkehr, einfache Landstraße, trübes Regenlicht am frühen Abend, keine volle Nacht. Autos fahren immer von links nach rechts. Im Auto sitzt der Pilot vorn rechts, der Junge hinten, der Helm liegt auf dem Schoß des Jungen. Höchstens drei Blitze je Sekunde, besser einzelne. Kein Blut, keine Verletzungen.",
+  "bilder": [
+   {
+    "satz": "Dieser Pilot hängt am Fallschirm und fliegt nach oben.",
+    "bild": "Pilot mit gelbem Helm im grauen Nebel, ein Ruck, die Gurte spannen, es reißt ihn nach oben. Er schaut ungläubig an seinen Stiefeln vorbei nach unten, Hagelkörner steigen neben ihm mit.",
+    "kamera": "Nah auf das Gesicht, dann reißt die Kamera mit nach oben und zeigt kurz den weißen Schirm über ihm",
+    "ton": "Starker Windstoß, Gurte knarzen, Schirmstoff schlägt, dumpfes Grollen",
+    "technik": "3, 6, 9, 12",
+    "anschluss": "Aber wie kommt er da hin? Seine Augen unter dem gelben Helm bleiben im Bild und schauen im nächsten Bild aus dem Cockpit."
+   },
+   {
+    "satz": "Knapp über einem Gewitter war sein Triebwerk ausgefallen.",
+    "bild": "Rückblick: Dieselben Augen unter demselben Helm im Cockpit, ein Lämpchen blinkt, er klopft ungläubig dagegen. Draußen gleitet der schlichte graue Jet dicht über der brodelnden Wolkenspitze, hinten erlischt das Glühen.",
+    "kamera": "Nah auf Gesicht und Lämpchen, dann Mitfahrt außen neben dem Jet",
+    "ton": "Triebwerk stottert und verstummt, plötzlich nur noch Luftrauschen",
+    "technik": "4, 9, 12",
+    "anschluss": "Deshalb greift er mit beiden Händen nach dem Griff des Schleudersitzes."
+   },
+   {
+    "satz": "Er schoss sich raus, der Schirm ging auf: gerettet!",
+    "bild": "Er schießt samt Sitz aus dem Jet und verschwindet im Grau der Wolke. Schnitt: Der weiße Schirm faltet sich über ihm auf, er atmet aus, lächelt erleichtert und tätschelt sein Gurtzeug.",
+    "kamera": "Mit dem Sitz nach oben, Reißschwenk in den Nebel, dann nah auf das erleichterte Gesicht",
+    "ton": "Lauter Schlag, Luftstrom, Stoff knallt auf, danach ein langes Ausatmen",
+    "technik": "6, 9, 12",
+    "anschluss": "Aber hinter seinem Lächeln wird der Nebel schwarz."
+   },
+   {
+    "satz": "Aber der Aufwind riss ihn wieder mit nach oben.",
+    "bild": "Der Schirm bläht sich prall, die Leinen singen. Seine Beine klappen hoch, das Lächeln fällt ihm aus dem Gesicht, Wolkenfetzen rasen an ihm vorbei nach unten. Es ist genau der Moment aus dem ersten Bild.",
+    "kamera": "Weit von der Seite, er schießt nach oben aus dem Bild, Reißschwenk hinterher",
+    "ton": "Anschwellendes Heulen, Leinen singen, erschrockener Laut",
+    "technik": "3, 6, 9, 12",
+    "anschluss": "Deshalb beginnt jetzt eine Fahrt ohne Ausgang, die Kamera hängt an ihm dran."
+   },
+   {
+    "satz": "Rauf und runter ging es, durch Hagel und Blitze.",
+    "bild": "Eine durchgehende Bewegung: Hagel prasselt auf den gelben Helm, er sackt ab, ein verzweigter Blitz erhellt die Wolke von innen, dann zieht es ihn wieder hoch. Er klammert sich mit beiden Händen an die Gurte.",
+    "kamera": "Kamera pendelt mit ihm auf und ab, einmal nah auf den Helm",
+    "ton": "Hagel klackert auf dem Helm, ein naher Donnerschlag, lautes Herzklopfen",
+    "technik": "3, 9, 10, 12",
+    "anschluss": "Aber irgendwann lässt die Wolke los, seine Abwärtsbewegung geht ins nächste Bild weiter."
+   },
+   {
+    "satz": "Nach vierzig Minuten spuckte ihn die Wolke",
+    "bild": "Er sinkt am offenen Schirm unten aus der schwarzen Wolkendecke in den Regen. Unter seinen Stiefeln sind plötzlich Baumspitzen, viel zu nah. Er reißt die Augen auf und zieht die Knie an.",
+    "kamera": "Von oben über seinen Helm nach unten, der Wald kommt schnell näher",
+    "ton": "Heulen bricht ab, Regen prasselt, sein Atem stockt",
+    "technik": "3, 6, 7, 9, 12",
+    "anschluss": "Er verschwindet zwischen den Wipfeln, die Kamera bleibt außen."
+   },
+   {
+    "satz": "in einen Kiefernwald.",
+    "bild": "Von außen: Ein Kiefernwipfel schwankt heftig, der weiße Schirm legt sich darüber, Nadeln und Zapfen regnen. Schnitt nach unten: Er sitzt verdutzt auf dem nassen Waldboden, der Helm sitzt schief.",
+    "kamera": "Fest auf den Wipfel, dann hinunter zu ihm",
+    "ton": "Äste knacken, dumpfer Plumps, Zapfen fallen, Regen und Wind",
+    "technik": "3, 6, 7, 12",
+    "anschluss": "Er rückt den Helm gerade und hört zwischen den Stämmen einen Motor. Deshalb steht er auf."
+   },
+   {
+    "satz": "Jetzt brauchte er nur noch ein Auto.",
+    "bild": "Klatschnass, Kiefernnadeln am Ärmel, den gelben Helm noch auf, schleppt er sich aus dem Wald an die Landstraße. Scheinwerfer kommen näher, er atmet auf und hebt müde die Hand.",
+    "kamera": "Halbnah, rückwärts vor ihm herfahrend, bis die Straße ins Bild kommt",
+    "ton": "Nasse Stiefel, Regen wird dünner, ein Motor kommt näher",
+    "technik": "1, 5, 8, 12",
+    "anschluss": "Das Licht der Scheinwerfer wandert über sein hoffnungsvolles Gesicht."
+   },
+   {
+    "satz": "Aber eins nach dem anderen fuhr vorbei.",
+    "bild": "Ein rundlicher Wagen rauscht vorbei, dann ein zweiter, dann ein Lieferwagen. Jeder spritzt ihm Pfützenwasser an die Beine. Seine winkende Hand wird mit jedem Auto schwächer.",
+    "kamera": "Fest quer zur Straße, die Autos wischen von links nach rechts durchs Bild",
+    "ton": "Drei verschiedene Motoren kommen und gehen, Reifen auf nassem Asphalt, dreimal Platschen",
+    "technik": "2, 3, 8, 12",
+    "anschluss": "Aber da kommt noch ein Wagen, sein Licht trifft den gelben Helm."
+   },
+   {
+    "satz": "Bis ein kleiner Junge seinem Vater zurief:",
+    "bild": "Im nächsten Auto drückt ein Junge auf der Rückbank die Nase an die Scheibe. Seine Augen werden riesig, er dreht sich zum Vater und holt tief Luft.",
+    "kamera": "Aus dem Auto heraus über die Schulter des Jungen, draußen leuchtet der Helm auf",
+    "ton": "Gedämpfter Innenraum, Wischer, aufgeregtes Luftholen",
+    "technik": "4, 8, 12",
+    "anschluss": "Sein Finger zeigt nach draußen, die Kamera folgt ihm."
+   },
+   {
+    "satz": "Stopp, da steht ein Jetpilot!",
+    "bild": "Draußen steht der tropfende Mann mit Helm und Gurtzeug im Scheinwerferlicht und hebt noch einmal müde die Hand. Vorn im Auto fliegt der Kopf des Vaters herum, ihm klappt der Mund auf.",
+    "kamera": "Durch die Windschutzscheibe auf den Piloten, dann nah auf den Vater",
+    "ton": "Wischer, Finger klopft aufgeregt an die Scheibe, verblüffter Laut des Vaters",
+    "technik": "4, 8, 12",
+    "anschluss": "Deshalb tritt der Vater auf die Bremse."
+   },
+   {
+    "satz": "Und der Vater hielt an.",
+    "bild": "Der Wagen bremst, federt nach vorn und steht. Die Beifahrertür geht auf, warmes Licht fällt auf den Mann, der es kaum glauben kann.",
+    "kamera": "Tief am Vorderrad, dann hoch zur aufgehenden Tür",
+    "ton": "Bremsen quietschen, Tür klackt auf, der Pilot atmet zitternd aus",
+    "technik": "2, 4, 8, 12",
+    "anschluss": "Er geht auf die offene Tür zu und sitzt im nächsten Bild drin."
+   },
+   {
+    "satz": "Im Auto schaute er bestimmt noch mal hoch. Nur zur Sicherheit.",
+    "bild": "Er sitzt vorn am Seitenfenster, tropfnass, hinter ihm hält der Junge stolz den gelben Helm auf dem Schoß. Der Pilot lehnt sich langsam zur Scheibe und schaut misstrauisch nach oben. Die Kamera folgt dem Blick, bis nur noch graue Wolke zu sehen ist.",
+    "kamera": "Von außen durch die Seitenscheibe, dann an seinem Blick entlang nach oben ins Grau",
+    "ton": "Ruhiger Motor, Tropfen, ferner Donner, dann schwillt der Windstoß vom Anfang an",
+    "technik": "4, 8, 9, 12",
+    "anschluss": "Das Grau füllt das Bild, darin beginnt wieder das erste Bild."
+   }
+  ]
+ },
+ "42-ampelpfeil": {
+  "id": "42-ampelpfeil",
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein gehetzter Mann will über die Straße zu seinem Bus, aber er versteht das Zeichen unter dem Ampelkasten nicht, das die blinde Frau neben ihm längst gelesen hat.",
+  "skript": "Er hämmert auf den Ampelknopf, sie hält nur einen Finger drunter. Sie ist blind und geht trotzdem als Erste los, genau bei Grün. Woher weiß sie das? An vielen Ampeln sitzt da unten ein Pfeil, und oft zittert er bei Grün. Er staunt so lange, dass wieder Rot wird. Beim nächsten Mal drückt er selbst. Es zittert, also los! Aber auf halber Strecke ist Schluss, und drüben fährt der Bus ab. Mit ihr drin. Was hat er übersehen? Auf dem Pfeil saß eine Kugel. Und die heißt: Da kommt eine Insel mit noch einer Ampel. Jetzt hat er es kapiert. Fast.",
+  "hook_text": "Was fühlt sie da?",
+  "erstes_bild": "Halbnah, leicht von unten: Der Mann im Anzug hat die Faust mitten im Schlag am gelben Kasten. Seine andere Hand schirmt die Stirn gegen die tiefe Sonne ab, ihr Schatten liegt als dunkler Balken quer über seinen zugekniffenen Augen. Dicht daneben steht ruhig die blinde Frau mit Langstock und hat einen Finger unter demselben Kasten.",
+  "vorschaubild_idee": "Nummer 5, Augen verdeckt: Der Balken über den Augen ist der Schatten seiner eigenen Hand, mit der er sich gegen die tiefe Sonne schützt. Ausgerechnet der Sehende sieht nichts, das ist der Kern der Geschichte.",
+  "schleife": "Am Ende steht er auf der Insel vor einem gelben Kasten, die Faust in derselben Haltung wie im ersten Bild, wieder tiefe Sonne und Schattenbalken über den Augen. Die Faust bleibt in der Luft stehen. Der nächste Schlag wäre das erste Bild.",
+  "titel": "Was unter dem gelben Ampelkasten versteckt ist",
+  "beschreibung": "Unter vielen gelben Ampelkästen sitzt ein tastbarer Pfeil für blinde und sehbehinderte Menschen. Er zeigt die Gehrichtung und vibriert an vielen Ampeln bei Grün. Ist er glatt, geht es ohne Zwischenstopp hinüber. Eine Halbkugel steht für eine Verkehrsinsel mit weiterer Ampel, eine Querkerbe warnt vor Gleisen. Die Ausführung ist nicht überall gleich, und schneller Grün gibt es dadurch nicht. Bitte trotzdem immer auf den Verkehr achten. #Ampel #Alltagswissen #Shorts",
+  "kommentar": "Hast du schon mal unter den Kasten gefasst, und was war bei dir drunter: glatt, Kugel oder Kerbe? Schreib es gern dazu. Und wenn du etwas Neues gelernt hast, freue ich mich über ein Like.",
+  "tags": [
+   "Ampel",
+   "Blindentaster",
+   "Alltagswissen",
+   "Verkehr",
+   "blind",
+   "Barrierefreiheit",
+   "versteckte Funktion",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://www.archive.absv.de/sites/absv.de/files/downloads/flyer_sicher_ueber_die_ampel_gehen.pdf",
+   "https://www.berlin.de/sen/uvk/verkehr/verkehrsmanagement/ampeln-und-co/sicherheit-hat-vorrang/",
+   "https://utopia.de/ratgeber/zweiter-knopf-an-der-ampel-wozu-soll-er-gut-sein",
+   "https://wiki.openstreetmap.org/DE:Key:traffic_signals:arrow",
+   "https://stadt.muenchen.de/infos/fussgaengerampeln.html"
+  ],
+  "belege": [
+   {
+    "aussage": "An der Unterseite vieler Ampeltaster sitzt ein tastbarer Pfeil. Man drückt, lässt den Finger liegen und wartet auf das Vibrieren bei Grün.",
+    "quelle": "ABSV-Faltblatt Sicher über die Ampel gehen (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Nicht jeder Pfeil vibriert, deshalb die Wörter viele und oft.",
+    "quelle": "OpenStreetMap-Wiki DE:Key:traffic_signals:arrow (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Die Halbkugel auf dem Pfeil steht für eine Verkehrsinsel mit einer weiteren Ampel.",
+    "quelle": "ABSV-Faltblatt (wörtlicher Suchauszug aus der ersten Recherche), Utopia (Halbkugel deutet auf Verkehrsinsel hin), Berliner Verkehrsverwaltung (Zusatzzeichen für Mittelinsel oder Gleise)"
+   },
+   {
+    "aussage": "Auf der Insel muss Grün noch einmal angefordert werden.",
+    "quelle": "ABSV-Faltblatt (Suchauszug aus Recherche und Faktenprüfung)"
+   },
+   {
+    "aussage": "Glatter Pfeil heißt: Überqueren ohne Hindernisse (nur in der Beschreibung).",
+    "quelle": "ABSV-Faltblatt (Suchauszug, in dieser Runde geprüft)"
+   }
+  ],
+  "aenderungen": "Alles spielt an einer einzigen Straße mit einer Insel in der Mitte: Kasten eins am Gehweg, Insel mit Kasten zwei, gegenüber die Bushaltestelle. Beide fühlen denselben Pfeil an Kasten eins, und der trägt von Anfang an die Halbkugel. In Bild drei und sechs muss der kleine Buckel kurz sichtbar sein, ohne dass der Text ihn erklärt. Der Pfeil sitzt an der Unterseite und zeigt in Gehrichtung. Richtige Benutzung zeigen: Finger drückt kurz nach oben, es klickt, der Finger bleibt liegen, bei Grün summt es. Das Ampelticken bleibt im Tempo gleich, damit der Pfeil die Antwort ist und nicht der Ton. Die Frau ist die Klügere: aufrecht, ruhig, freundlich, nie hilflos, weißer Langstock richtig benutzt, keine dunkle Brille nötig. Während er staunt, wartet sie hinten im Bild auf der Insel auf ihr zweites Grün und geht dann weiter zur Haltestelle, das muss man sehen. Er berührt sie nie. Beide gehen wirklich bei Grün, er schaut vorher links und rechts. Der Bus kommt erst, während er losläuft, und fährt ab, als er auf der Insel steht. Kein Kaffeebecher mehr. Nicht behaupten, der große gelbe Taster sei nutzlos oder der untere mache schneller Grün. Keine Firmennamen, Wappen oder geschützten Ampelmännchen. Tageszeit und tiefe Sonne bleiben im ganzen Film gleich.",
+  "bilder": [
+   {
+    "satz": "Er hämmert auf den Ampelknopf, sie hält nur einen Finger drunter.",
+    "bild": "Mann im Anzug schlägt mit der Faust auf den gelben Kasten, die andere Hand schirmt die Stirn gegen die Sonne ab, ihr Schatten liegt über den Augen. Direkt neben ihm steht die Frau im roten Mantel mit weißem Langstock, völlig ruhig, ein Finger von unten am selben Kasten. Hinten rollen Autos.",
+    "kamera": "Halbnah leicht von unten, kurzer Ruck bei jedem Schlag, dann Fahrt vom Schlag hinunter zu ihrem Finger",
+    "ton": "Drei dumpfe Schläge auf Kunststoff, Verkehr, gleichmäßiges leises Ticken",
+    "technik": "4, 7, 12",
+    "anschluss": "Aber der ruhige Finger ist schneller als die Faust: Er zuckt ganz leicht."
+   },
+   {
+    "satz": "Sie ist blind und geht trotzdem als Erste los, genau bei Grün.",
+    "bild": "Sie lächelt, nimmt den Finger weg und geht los, der Stock tastet vor ihr her. Drüben ist es wirklich grün. Er blinzelt mit erhobener Faust ins Gegenlicht und merkt es erst jetzt.",
+    "kamera": "Mitfahrt neben ihr auf den Übergang, dann zurück auf sein verdutztes Gesicht",
+    "ton": "Kurzes Summen am Finger, Stockspitze klackt am Bordstein, Schritte, Ticken bleibt gleich",
+    "technik": "5, 7, 12",
+    "anschluss": "Deshalb schaut er nicht mehr zur Ampel, sondern dorthin, wo ihr Finger war."
+   },
+   {
+    "satz": "Woher weiß sie das? An vielen Ampeln sitzt da unten ein Pfeil,",
+    "bild": "Er beugt sich hinunter und schaut unter den Kasten. Dort sitzt ein kleiner erhabener Pfeil, blank gerieben von vielen Fingern, er zeigt genau über die Straße. Auf dem Schaft sitzt ein kleiner Buckel, den er nicht beachtet.",
+    "kamera": "Fahrt von seinem Gesicht unter den Kasten, dreht sich mit dem Pfeil in Gehrichtung",
+    "ton": "Straße klingt gedämpft, Stoff schabt am Mast, neugieriges Hm",
+    "technik": "4, 5, 12",
+    "anschluss": "Sein Finger kommt vorsichtig von unten ins Bild."
+   },
+   {
+    "satz": "und oft zittert er bei Grün.",
+    "bild": "Der Pfeil bebt unter seiner Fingerkuppe. Er reißt die Augen auf und grinst begeistert. Hinter ihm steht die Frau ruhig auf der Insel mitten in der Straße, den Finger schon am nächsten Kasten.",
+    "kamera": "Ganz nah auf Finger und Pfeil, dann hoch auf sein Gesicht, hinten die Insel leicht unscharf",
+    "ton": "Deutliches Summen, kleines begeistertes Aha",
+    "technik": "4, 5, 12",
+    "anschluss": "Aber vor lauter Begeisterung vergisst er loszugehen, das Summen hört auf."
+   },
+   {
+    "satz": "Er staunt so lange, dass wieder Rot wird.",
+    "bild": "Er strahlt noch seinen Finger an, da springt hinter ihm die Ampel auf Rot und die Autos fahren an. Sein Lächeln friert ein. Weit drüben geht die Frau gerade von der Insel weiter zur Haltestelle.",
+    "kamera": "Nah auf sein Strahlen, die Schärfe wandert auf die rote Ampel und die anfahrenden Autos",
+    "ton": "Summen bricht ab, Motoren ziehen an, enttäuschtes Oh",
+    "technik": "2, 4, 7, 12",
+    "anschluss": "Deshalb macht er es jetzt genau wie sie: Finger unter den Kasten."
+   },
+   {
+    "satz": "Beim nächsten Mal drückt er selbst. Es zittert, also los!",
+    "bild": "Er drückt den Pfeil nach oben, es klickt, der Finger bleibt liegen und streift dabei den kleinen Buckel. Drüben rollt sein Bus an die Haltestelle. Es summt, er schaut links und rechts und rennt los.",
+    "kamera": "Nah unter den Kasten auf Finger und Buckel, dann Mitfahrt mit seinem Lauf",
+    "ton": "Klick, Summen, schnelle Schritte, Bus brummt heran",
+    "technik": "5, 7, 12",
+    "anschluss": "Er rennt nach rechts aus dem Bild und kommt links auf der Insel wieder herein."
+   },
+   {
+    "satz": "Aber auf halber Strecke ist Schluss,",
+    "bild": "Auf der schmalen Insel mitten in der Straße bremst er mit den Schuhsohlen ab. Vor ihm leuchtet eine zweite Ampel rot, vor ihm und hinter ihm fahren Autos.",
+    "kamera": "Von der Seite, dann zieht die Kamera hoch und zeigt, wie allein er auf der Insel steht",
+    "ton": "Schuhe rutschen kurz, Autos rauschen vorn und hinten vorbei, schwerer Atem",
+    "technik": "2, 5, 7, 12",
+    "anschluss": "Er streckt sich über die Straße hinweg, sein Blick hängt am Bus."
+   },
+   {
+    "satz": "und drüben fährt der Bus ab. Mit ihr drin.",
+    "bild": "Die Türen schließen, der Bus rollt los. Am Fenster sitzt die Frau im roten Mantel, den Stock zwischen den Knien, und lächelt zufrieden vor sich hin. Seine Schultern sinken.",
+    "kamera": "Über seine Schulter auf den Bus, der von links nach rechts durchs Bild zieht",
+    "ton": "Bustüren zischen, Motor zieht an und verklingt",
+    "technik": "2, 4, 8, 12",
+    "anschluss": "Aber warum hat sie es geschafft und er nicht? Er schaut zurück zum ersten Kasten."
+   },
+   {
+    "satz": "Was hat er übersehen? Auf dem Pfeil saß eine Kugel.",
+    "bild": "Der Pfeil in Großaufnahme, auf dem Schaft sitzt deutlich eine kleine Halbkugel. In der Erinnerung rutscht sein Finger noch einmal achtlos darüber.",
+    "kamera": "Schnelle Fahrt zurück über die Straße unter den ersten Kasten, dann langsam am Pfeil entlang bis zur Kugel",
+    "ton": "Straße verstummt, ein sanftes Klacken, als der Finger über die Kugel rutscht",
+    "technik": "4, 5, 12",
+    "anschluss": "Deshalb wird aus dem Buckel plötzlich der wichtigste Hinweis, der Pfeil beginnt zu wachsen."
+   },
+   {
+    "satz": "Und die heißt: Da kommt eine Insel mit noch einer Ampel.",
+    "bild": "Der Pfeil wächst zur Straße: Aus dem Schaft wird der Übergang, aus der Halbkugel die Verkehrsinsel, auf der er winzig steht und hochschaut. Neben ihm leuchtet die zweite Ampel rot.",
+    "kamera": "Von oben, nahtlose Verwandlung vom Pfeil zur Straße, dann hinunter zu ihm",
+    "ton": "Weiches Gleiten, dann kommt der Verkehr zurück, langes Aaah von ihm",
+    "technik": "4, 7, 12",
+    "anschluss": "Neben ihm steht der zweite gelbe Kasten, die Kamera landet genau dort."
+   },
+   {
+    "satz": "Jetzt hat er es kapiert. Fast.",
+    "bild": "Er nickt klug, dreht sich zum Kasten auf der Insel, und die Faust schießt hoch. Sie bleibt in der Luft stehen. Er räuspert sich, die Faust geht auf, ein Finger wandert vorsichtig nach unten.",
+    "kamera": "Gleiche Einstellung wie im ersten Bild, halbnah leicht von unten, tiefe Sonne",
+    "ton": "Ausholen, plötzliche Stille, verlegenes Räuspern, leises Ticken",
+    "technik": "4, 5, 12",
+    "anschluss": "Faust, Sonne und Kasten stehen genau wie im ersten Bild, der Film beginnt von vorn."
+   }
+  ]
+ },
+ "43-magenputz": {
+  "id": "43-magenputz",
+  "kanal": "Ali.Clips",
+  "geschichte": "Eine Schülerin will nur, dass ihr Bauch in der stillen Prüfung Ruhe gibt, aber in ihrem leeren Magen läuft gerade der Hausputz.",
+  "skript": "Alle schreiben still, nur ihr Bauch knurrt durch den Raum. Sie hustet drüber, aber es wird lauter. Hunger? Vielleicht auch. Aber da drin läuft gerade der Hausputz. Ist dein Magen etwa zwei Stunden leer, rollen Wellen los und schieben die letzten Krümel und Luft Richtung Darm. Und ohne Essen dröhnt es da wie in einer leeren Halle. Ausgerechnet jetzt bleibt die Lehrerin neben ihr stehen. Kaum ist sie weiter, hilft nur noch ein heimlicher Keks. Meistens macht die Putzkolonne dann Feierabend. Stille. Da knurrt es wieder, lang und laut. Diesmal ist es die Lehrerin.",
+  "hook_text": "Wer knurrt da?",
+  "erstes_bild": "Klassenraum in der Prüfung: Alle Köpfe sind tief über die Blätter gebeugt, nur ein einziges knallrotes Gesicht ragt heraus. Sie drückt beide Hände auf den Bauch, die Augen riesig, das Wasser im Glas vor ihr zittert.",
+  "vorschaubild_idee": "Nummer 3, Kopf über der Menge: Alle schreiben gebeugt, nur ihr Gesicht ragt aus der Reihe gesenkter Köpfe, weil sie vor Schreck hochfährt. Das ergibt sich direkt aus der stillen Prüfung.",
+  "schleife": "Im letzten Bild ist alles umgedreht: Vorn steht die Lehrerin mit rotem Gesicht, beide Hände auf dem Bauch, alle Köpfe sind oben. Verlegen beugen sich alle wieder über ihre Blätter, und in der Stille beginnt das erste Bild.",
+  "titel": "Warum dein Magen knurrt: Er putzt gerade",
+  "beschreibung": "Ist der Magen länger leer, laufen kräftige Wellen durch Magen und Dünndarm und räumen Reste weg. Fachleute vergleichen das mit einem Hausputz, der Fachname ist migrierender motorischer Komplex. Das macht Geräusche, und im leeren Bauch klingen sie lauter. Essen unterbricht das Programm meistens. Knurren kann es trotzdem auch mal nach dem Essen, und oft kommt es aus dem Dünndarm. #Körper #Magenknurren #Shorts",
+  "kommentar": "Wo hat dein Magen schon mal im peinlichsten Moment geknurrt? Erzähl mal, du bist hier nicht allein. Und wenn du lachen musstest, lass gern ein Like da.",
+  "tags": [
+   "Magenknurren",
+   "Körper",
+   "Verdauung",
+   "Schule",
+   "Prüfung",
+   "Hunger",
+   "Körperwissen",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://www.scientificamerican.com/article/why-does-your-stomach-gro/",
+   "https://vivo.colostate.edu/hbooks/pathphys/digestion/stomach/mmcomplex.html",
+   "https://en.wikipedia.org/wiki/Migrating_motor_complex",
+   "https://time.com/3966643/stomach-growling/",
+   "https://pubmed.ncbi.nlm.nih.gov/10022632/"
+  ],
+  "belege": [
+   {
+    "aussage": "Sind Magen und Dünndarm etwa zwei Stunden leer, nimmt die Bewegung zu und Wellen laufen los.",
+    "quelle": "Scientific American (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Die Wellen schieben unverdaute Reste weiter, Fachleute sprechen von einem Hausputz, und sie verursachen Knurren.",
+    "quelle": "Colorado State University (Suchauszug, in dieser Runde geprüft), Wikipedia Migrating motor complex"
+   },
+   {
+    "aussage": "Im leeren Bauch klingt es lauter, weil kein Inhalt das Geräusch dämpft.",
+    "quelle": "Scientific American (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Etwas zu essen bringt die Wellen meistens zur Ruhe.",
+    "quelle": "Colorado State University (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Knurren gehört oft zum Hunger, kann aber auch sonst vorkommen, deshalb vielleicht auch und meistens.",
+    "quelle": "Scientific American (Suchauszug), PubMed 25539673 (Suchauszug der Faktenprüfung)"
+   }
+  ],
+  "aenderungen": "Nie zeigen oder sagen, dass Knurren kein Hunger ist. Der Abstand der Putzwellen schwankt je nach Quelle, deshalb keine Zahl einblenden außer etwa zwei Stunden leer. Magen freundlich, sauber und weich: rosa Falten, keine Säureblasen, kein Schleim. Wellen laufen immer Richtung Ausgang, nie zurück. Das Knurren beginnt nicht nur am Ausgang, es läuft mit den Luftblasen hörbar in den Darm weiter. Der kleine Besen ist ein Witz und taucht erst beim Wort Hausputz auf. Kein voller Magen mehr im Film. Die Lehrerin geht schon in Bild eins hinten langsam durch die Reihen, damit sie eingeführt ist. Der Keks liegt von Bild eins an sichtbar am Rand des offenen Mäppchens, daneben steht das Wasserglas. Heimlich heißt: Alle Köpfe sind unten, die Lehrerin geht mit dem Rücken zu ihr weiter, die Schülerin isst hinter dem aufgestellten Heft. Man sieht nur ihre Augen und hört das Knuspern, nichts geht durchs Gesicht. Schülerin etwa siebzehn, normale Figur, kein Witz über Gewicht oder Diät. Ihr Knurren ist hell und gurgelnd, das der Lehrerin tief und lang. Klassenzimmer ohne lesbaren Tafeltext, vorn zwei Mitschüler scharf, dahinter drei mit gesenktem Kopf unscharf.",
+  "bilder": [
+   {
+    "satz": "Alle schreiben still, nur ihr Bauch knurrt durch den Raum.",
+    "bild": "Prüfung im Klassenzimmer: Reihen gebeugter Köpfe, Stifte kratzen. Eine Schülerin fährt mit rotem Gesicht hoch, beide Hände auf dem Bauch. Ihr Wasserglas zittert, am Rand des Mäppchens liegt ein Keks. Hinten geht die strenge Lehrerin langsam durch die Reihen.",
+    "kamera": "Leicht erhöht von vorn, schneller Zug auf ihr Gesicht",
+    "ton": "Stifte kratzen, Uhr tickt, dann ein helles, gurgelndes Knurren, das im Raum nachhallt",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Deshalb heben sich vorn schon zwei Köpfe, und sie muss etwas tun."
+   },
+   {
+    "satz": "Sie hustet drüber, aber es wird lauter.",
+    "bild": "Sie hustet übertrieben in die Armbeuge und zieht den Bauch ein. Das Glas zittert noch stärker, der Sitznachbar rückt mit seinem Stuhl ein Stück weg.",
+    "kamera": "Halbnah über den Tisch, langsam näher, das Glas groß im Vordergrund",
+    "ton": "Künstliches Husten, zweites Knurren deutlich lauter, Stuhl schabt",
+    "technik": "4, 8, 12",
+    "anschluss": "Aber woher kommt das? Sie schaut an sich hinunter, die Kamera folgt ihrem Blick zum Bauch."
+   },
+   {
+    "satz": "Hunger? Vielleicht auch. Aber da drin läuft gerade der Hausputz.",
+    "bild": "Sie zuckt mit einer Schulter und schielt zum Keks. Dann gleitet die Kamera durch den Pullover in eine große rosa Halle mit weichen Falten: der leere Magen. Aus der Ecke schiebt sich ein kleiner Besen und klopft sich sauber.",
+    "kamera": "Kurz auf ihr Gesicht, dann Fahrt nach innen, der Blick öffnet sich ganz weit",
+    "ton": "Raumklang wird dumpf und hallig, Tropfen, der Besen klopft zweimal",
+    "technik": "4, 5, 12",
+    "anschluss": "Deshalb der Lärm: Hier unten geht gerade die Arbeit los."
+   },
+   {
+    "satz": "Ist dein Magen etwa zwei Stunden leer, rollen Wellen los",
+    "bild": "Die Magenwand zieht sich hinten zu einem weichen Ring zusammen, der Ring wandert auf die Kamera zu. Der Boden hebt sich vor ihm wie eine Welle, der Besen hüpft erschrocken mit.",
+    "kamera": "Kamera weicht vor der Welle zurück und fährt mit ihr mit",
+    "ton": "Tiefes, anschwellendes Grollen",
+    "technik": "1, 4, 5",
+    "anschluss": "Die Welle schiebt etwas vor sich her, das man erst jetzt erkennt."
+   },
+   {
+    "satz": "und schieben die letzten Krümel und Luft Richtung Darm.",
+    "bild": "Brotkrümel purzeln vor der Welle her, dazwischen große Luftblasen, der Besen fegt hinterher. Alles drängt sich vor dem Ausgang, quetscht sich hindurch und blubbert dahinter weiter.",
+    "kamera": "Mitfahrt auf Höhe der Krümel bis durch den Ausgang",
+    "ton": "Rascheln, Blubbern, das bekannte helle Knurren beginnt und läuft mit den Blasen weiter",
+    "technik": "1, 3, 4",
+    "anschluss": "Deshalb knurrt es, und hinter der Welle bleibt nur ein riesiger leerer Raum zurück."
+   },
+   {
+    "satz": "Und ohne Essen dröhnt es da wie in einer leeren Halle.",
+    "bild": "Schnelle Rückfahrt durch die leere rosa Halle, bis der Besen winzig wirkt. Eine einzelne Luftblase platzt, das Echo läuft sichtbar als Ringe über die Wände nach draußen.",
+    "kamera": "Schnelle Rückfahrt, die am Ende aus dem Bauch hinaus ins Klassenzimmer führt",
+    "ton": "Ein Blubb mit langem Echo, das in den Klassenraum hinüberhallt",
+    "technik": "4, 5",
+    "anschluss": "Das Echo ist oben angekommen: Absätze klacken näher und halten an."
+   },
+   {
+    "satz": "Ausgerechnet jetzt bleibt die Lehrerin neben ihr stehen.",
+    "bild": "Strenge Schuhe bremsen neben dem Tisch. Die Schülerin hält die Luft an, presst die Lippen zusammen und starrt auf ihr Blatt. Im Glas laufen kleine Ringe, die Lehrerin zieht eine Augenbraue hoch.",
+    "kamera": "Tief auf die Schuhe, dann hinauf über das zitternde Glas zu beiden Gesichtern",
+    "ton": "Klack, klack, Stille, dann ein gequetschtes kleines Knurren und lautes Herzklopfen",
+    "technik": "4, 5, 8, 12",
+    "anschluss": "Aber die Lehrerin sagt nichts und geht weiter. Der Blick der Schülerin fällt auf den Keks."
+   },
+   {
+    "satz": "Kaum ist sie weiter, hilft nur noch ein heimlicher Keks.",
+    "bild": "Die Lehrerin geht mit dem Rücken zu ihr nach vorn, alle Köpfe sind unten. Die Schülerin stellt ihr Heft auf, zieht den Keks vom Mäppchen dahinter und duckt sich. Man sieht nur ihre Augen, die der Lehrerin folgen.",
+    "kamera": "Nah auf das aufgestellte Heft mit den Augen darüber, hinten unscharf die Lehrerin",
+    "ton": "Sehr vorsichtiges Knuspern, Klacken der Absätze entfernt sich",
+    "technik": "4, 5, 12",
+    "anschluss": "Der Bissen fällt im nächsten Bild von oben in die leere Halle."
+   },
+   {
+    "satz": "Meistens macht die Putzkolonne dann Feierabend. Stille.",
+    "bild": "Keksstücke plumpsen in den Magen, die Welle hält mitten in der Bewegung an und glättet sich, der Besen lehnt sich an die Wand und rutscht müde zu Boden. Schnitt nach oben: Das Wasser im Glas steht spiegelglatt, sie atmet auf, ein Krümel klebt an ihrer Lippe.",
+    "kamera": "Mit den Keksstücken hinunter zum Besen, dann vom ruhigen Glas hinauf zu ihrem Gesicht",
+    "ton": "Weiches Plumpsen, Grollen läuft aus, Besen klappert, dann nur Uhr, Stifte und ein langes Ausatmen",
+    "technik": "1, 4, 8, 12",
+    "anschluss": "Aber da bilden sich im Glas neue Ringe."
+   },
+   {
+    "satz": "Da knurrt es wieder, lang und laut.",
+    "bild": "Das Wasser zittert. Sie erstarrt, schaut auf ihren Bauch und hebt beide Hände bis zur Schulter: Ich war das nicht. Alle Köpfe schnellen hoch und drehen sich langsam nach vorn.",
+    "kamera": "Nah auf das Glas, dann Schwenk mit den Köpfen nach vorn",
+    "ton": "Ein tiefes, langes, ganz anderes Knurren",
+    "technik": "8, 12",
+    "anschluss": "Die Blicke aller führen die Kamera zum Lehrertisch."
+   },
+   {
+    "satz": "Diesmal ist es die Lehrerin.",
+    "bild": "Vorn steht die strenge Lehrerin mit knallrotem Gesicht, beide Hände auf dem Bauch, genau in der Haltung der Schülerin. Die lächelt und hält ihr quer durch den Raum die andere Hälfte des Kekses hin.",
+    "kamera": "Gleiche Einstellung und gleicher Zug wie im ersten Bild, nur auf die Lehrerin",
+    "ton": "Knurren klingt aus, unterdrücktes Kichern, dann wieder Stille und Stifte",
+    "technik": "4, 5, 12",
+    "anschluss": "Alle beugen sich verlegen wieder über ihre Blätter, in der Stille beginnt das erste Bild."
+   }
+  ]
+ },
+ "44-honigvogel": {
+  "id": "44-honigvogel",
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein kleiner Vogel will an Bienenwachs, kommt an viele Nester allein aber kaum heran und holt sich einen Menschen, der ihn dafür mit Absicht hungrig hält.",
+  "skript": "Dieser Vogel schimpft nicht, er sucht einen Mitarbeiter. Er will Bienenwachs, aber das steckt tief im Baum, hinter wütenden Bienen. Deshalb holt er sich einen Menschen mit Axt und Rauch. Er schnattert, fliegt voraus und wartet. Der Mensch kriegt den Honig, der Vogel das Wachs. Klingt fair. Aber manche Sammler in Tansania vergraben das Wachs oder verbrennen es. Der Vogel findet meist nur noch Krümel. Warum so gemein? Er soll hungrig bleiben, damit er bald das nächste Nest zeigt. Und schon sitzt er wieder da und schnattert. Wer hat hier eigentlich wen angestellt?",
+  "hook_text": "Er braucht dich",
+  "erstes_bild": "Ein kleiner graubrauner Vogel mit schwarzer Kehle und rosa Schnabel sitzt groß im Vordergrund auf einem Ast und schnattert mit weit offenem Schnabel. Aus seinem Kopf quillt leuchtend eine tropfende Bienenwabe heraus wie ein Gedanke. Direkt dahinter starrt ein Mann mit Becher in der Hand verdutzt zurück.",
+  "vorschaubild_idee": "Nummer 10, Kopf offen: Aus dem Kopf des Vogels kommt eine goldene Wabe, denn er denkt nur an Wachs. Dieselbe Gedankenwabe schrumpft später zu einem Krümel und wächst am Schluss wieder.",
+  "schleife": "Der Vogel landet am Ende auf demselben Ast vor demselben Mann mit demselben Becher, die Gedankenwabe wächst wieder aus seinem Kopf. Beide schauen sich an, dann schnattert er los wie im ersten Bild.",
+  "titel": "Dieser Vogel stellt Menschen ein",
+  "beschreibung": "Der Große Honiganzeiger führt Menschen in Teilen Afrikas zu wilden Bienennestern. Der Mensch holt den Honig, der Vogel frisst übriges Wachs. Bei den Hadza in Tansania beobachteten Forscher, dass Sammler Waben verstecken, vergraben oder verbrennen, damit der Vogel hungrig bleibt und weiter führt. Reste findet er meistens trotzdem. Bei den Yao in Mosambik lassen Sammler das Wachs dagegen als Lohn liegen. #Tiere #Honig #Shorts",
+  "kommentar": "Fair oder gemein: Würdest du dem Vogel seinen Lohn lassen? Schreib mir deine Meinung. Und wenn du mehr solche Tiergeschichten willst, abonniere gern den Kanal.",
+  "tags": [
+   "Honiganzeiger",
+   "Vogel",
+   "Tiere",
+   "Afrika",
+   "Tansania",
+   "Honig",
+   "Bienen",
+   "Tierwissen",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://news.yale.edu/2014/09/11/hadza-foragers-say-hungry-honeyguides-lead-them-more-honey",
+   "https://experts.arizona.edu/en/publications/mutualism-and-manipulation-in-hadza-honeyguide-interactions/",
+   "https://en.wikipedia.org/wiki/Greater_honeyguide",
+   "https://www.cam.ac.uk/research/news/how-humans-and-wild-birds-collaborate-to-get-precious-resources-of-honey-and-wax",
+   "https://www.science.org/doi/10.1126/science.aaf4885"
+  ],
+  "belege": [
+   {
+    "aussage": "Der Vogel macht mit schnatternden Rufen auf sich aufmerksam, fliegt zum Nest und bleibt in der Nähe sitzen.",
+    "quelle": "Wikipedia Greater honeyguide (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Menschen beruhigen die Bienen mit Feuer und Rauch und legen das Nest mit Äxten oder Macheten frei, der Vogel frisst das übrige Wachs.",
+    "quelle": "Wikipedia Greater honeyguide (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Hadza-Sammler in Tansania verstecken, vergraben und verbrennen Waben, damit der Vogel hungrig bleibt und eher wieder führt.",
+    "quelle": "Wood und andere 2014, Evolution and Human Behavior, und Yale News 2014 (Suchauszüge, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Der Vogel findet meistens noch Reste.",
+    "quelle": "Yale News und phys.org 2014 (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Bei den Yao in Mosambik bleibt das Wachs dagegen liegen (nur in der Beschreibung).",
+    "quelle": "Science News und Spottiswoode-Studie (Suchauszüge)"
+   }
+  ],
+  "aenderungen": "Ein Mann, ein Vogel, ein Ort, durchgehend Tansania. Der Mann verspricht dem Vogel nichts: Das Teilen in Bild sechs ist nur die Erwartung des Vogels. Schlichte Alltagskleidung (Hemd, kurze Hose, Sandalen), würdevoll und klug, kein Fell, kein Schmuck als Klischee, keine Karikatur, die Handlung ist überlegt und nicht böse. Vogel: erwachsenes Männchen, graubraun, helle Unterseite, helle Wangen, schwarze Kehle, rosa Schnabel, etwa starengroß. Im ersten und letzten Bild sitzt er vorn auf dem Ast, der Mann ein paar Schritte dahinter, die Nähe entsteht durch die Perspektive. Hindernis am Baum ist der enge Spalt und die Bienen, nicht die Schnabellänge. Nicht behaupten, er käme nie allein an Wachs. Das Zweigbündel ist auf dem Weg noch kalt und raucht erst am Baum. Weg über sandigen Pfad mit kurzem Gras, hohes Gras nur unscharf ganz vorn. Axthieb: Kamera auf der Seite des Vogels, die Klinge trifft auf der abgewandten Seite des Stamms, Späne fliegen, man hört den Schlag. Kleine Glut in einem Steinkreis auf blankem Sand, keine Anleitung. Bienen als Teilchen, kein Stich ins Gesicht. Die Gedankenwabe leicht durchsichtig und leuchtend. Nie zeigen, dass der Vogel aus Rache zu Raubtieren führt, das ist eine Legende. Kleine Ortsangabe Tansania in Bild sieben.",
+  "bilder": [
+   {
+    "satz": "Dieser Vogel schimpft nicht, er sucht einen Mitarbeiter.",
+    "bild": "Kleiner graubrauner Vogel groß auf einem Ast, schnattert mit offenem Schnabel und schlägt mit den Flügeln. Aus seinem Kopf wächst leuchtend eine goldene Wabe. Dahinter lässt ein Mann verdutzt seinen Becher sinken.",
+    "kamera": "Nah auf den Vogel, der Mann gleich dahinter, kleine Fahrt um den Ast",
+    "ton": "Aufgeregtes Schnattern, Flügelflattern, Zirpen in der trockenen Landschaft",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Der Vogel dreht den Kopf zu einem dicken Baum, die Gedankenwabe zeigt, was er dort will."
+   },
+   {
+    "satz": "Er will Bienenwachs, aber das steckt tief im Baum,",
+    "bild": "Der Vogel klammert sich an den Stamm vor einem schmalen Spalt und schielt hinein. Drinnen leuchten goldene Waben, aber der Spalt ist viel zu eng für ihn.",
+    "kamera": "Über den Rücken des Vogels, dann Fahrt durch den Spalt ins Innere",
+    "ton": "Krallen auf Rinde, tiefes Summen aus dem Baum",
+    "technik": "4, 5, 7",
+    "anschluss": "Aber das Summen wird lauter, etwas bewegt sich vor den Waben."
+   },
+   {
+    "satz": "hinter wütenden Bienen.",
+    "bild": "Eine Wolke Bienen schießt aus dem Spalt. Der Vogel reißt die Augen auf, macht einen Satz rückwärts und flattert davon.",
+    "kamera": "Kamera weicht mit dem Vogel zurück, Reißschwenk hinterher",
+    "ton": "Summen schwillt schlagartig an, erschrockener Piepser",
+    "technik": "3, 7",
+    "anschluss": "Deshalb fliegt er dorthin, wo Hilfe ist: Der Schwenk endet beim Mann."
+   },
+   {
+    "satz": "Deshalb holt er sich einen Menschen mit Axt und Rauch.",
+    "bild": "Der Mann stellt den Becher ab, schultert eine einfache Axt und nimmt ein Bündel trockener Zweige in die andere Hand. Der Vogel mustert ihn vom Ast aus von oben bis unten und nickt mit dem ganzen Körper.",
+    "kamera": "Von den Sandalen über das Bündel hinauf zur Axt, wie beim Vorstellungsgespräch",
+    "ton": "Zweige rascheln, Holzstiel klopft auf die Schulter, zufriedenes Zwitschern",
+    "technik": "4, 5, 12",
+    "anschluss": "Der Vogel startet nach rechts, der Mann läuft ihm nach."
+   },
+   {
+    "satz": "Er schnattert, fliegt voraus und wartet.",
+    "bild": "Der Vogel flattert von Baum zu Baum, setzt sich und schaut sich ungeduldig um. Der Mann stapft auf dem sandigen Pfad hinterher, Staub wirbelt an seinen Sandalen.",
+    "kamera": "Mitfahrt hinter dem Vogel, dann seitlich mit dem Mann",
+    "ton": "Schnattern in kurzen Abständen, schnelle Schritte im Sand, Atem",
+    "technik": "1, 3, 7, 12",
+    "anschluss": "Der Vogel landet an dem Stamm mit dem Spalt, den wir schon kennen."
+   },
+   {
+    "satz": "Der Mensch kriegt den Honig, der Vogel das Wachs. Klingt fair.",
+    "bild": "Rauch zieht um den Stamm. Ein Axthieb auf der anderen Seite, Späne fliegen, der Vogel duckt sich. Dann hebt der Mann eine tropfende Wabe heraus und leckt sich den Finger ab. Daneben tippelt der Vogel, seine Gedankenwabe wird immer größer.",
+    "kamera": "Seitlich am Vogel vorbei auf den Hieb, dann halbnah auf beide mit der Wabe in der Mitte",
+    "ton": "Ein Axtschlag, Späne rieseln, Honig tropft, genussvolles Brummen, aufgeregtes Trippeln",
+    "technik": "3, 4, 5, 9, 12",
+    "anschluss": "Aber die Hand mit dem übrigen Wachs geht nicht zum Vogel, sondern nach unten."
+   },
+   {
+    "satz": "Aber manche Sammler in Tansania vergraben das Wachs",
+    "bild": "Der Mann legt das übrige Wachs in eine Mulde und schiebt mit der Hand ruhig Sand darüber. Hinter ihm klappt dem Vogel der Schnabel auf.",
+    "kamera": "Nah auf die Hand im Sand, dann über die Schulter auf den Vogel",
+    "ton": "Sand rieselt, das Trippeln hört schlagartig auf",
+    "technik": "1, 3, 4, 5, 12",
+    "anschluss": "Ein Stück ist noch übrig, der Vogel schöpft kurz Hoffnung."
+   },
+   {
+    "satz": "oder verbrennen es.",
+    "bild": "Das letzte Stück Wachs schmilzt in der kleinen Glut im Steinkreis. Das Licht flackert in den großen Augen des Vogels.",
+    "kamera": "Nah auf die Glut, dann auf die Vogelaugen",
+    "ton": "Leises Zischen, Glut knistert, ein klägliches Piep",
+    "technik": "3, 4, 9",
+    "anschluss": "Deshalb hüpft der Vogel, sobald der Mann aufsteht, hinunter und sucht."
+   },
+   {
+    "satz": "Der Vogel findet meist nur noch Krümel. Warum so gemein?",
+    "bild": "Der Vogel hüpft suchend über den Sand, dreht ein Blatt um und findet einen winzigen Krümel Wachs. Die große Gedankenwabe über seinem Kopf schrumpft auf Krümelgröße. Er schaut vorwurfsvoll zum Mann hoch.",
+    "kamera": "Tief am Boden auf Vogelhöhe, langsam näher an den Krümel",
+    "ton": "Kleine Hüpfer im Sand, die Wabe schrumpft mit einem enttäuschten Ton, einzelner Piepser",
+    "technik": "4, 5, 7",
+    "anschluss": "Sein Blick geht hinauf zum Mann, der die Antwort schon im Kopf hat."
+   },
+   {
+    "satz": "Er soll hungrig bleiben,",
+    "bild": "Der Mann stellt sich vor, wie es sonst wäre: Neben ihm liegt als Gedanke ein kugelrunder satter Vogel auf einem Berg Wachs und schnarcht. Er schüttelt schmunzelnd den Kopf.",
+    "kamera": "Fahrt auf den Mann, neben ihm der träge Vogel als Gedanke",
+    "ton": "Winziges Schnarchen, leises Lachen",
+    "technik": "4, 5, 12",
+    "anschluss": "Aber der Gedanke platzt, der echte, schlanke Vogel ist hellwach."
+   },
+   {
+    "satz": "damit er bald das nächste Nest zeigt.",
+    "bild": "Der hungrige Vogel schluckt den Krümel, schüttelt sich und startet. Im Gegenlicht fliegt er zwischen den Baumkronen davon.",
+    "kamera": "Vom Boden mit ihm hinauf, dann weit über die Landschaft",
+    "ton": "Kräftige Flügelschläge, Wind im Gras",
+    "technik": "1, 3, 7",
+    "anschluss": "Er fliegt links aus dem Bild und kommt am nächsten Morgen rechts wieder herein."
+   },
+   {
+    "satz": "Und schon sitzt er wieder da und schnattert.",
+    "bild": "Morgenlicht. Der Mann hebt gerade seinen Becher, da landet der Vogel vorn auf demselben Ast und schnattert los. Vor Schreck schwappt der Becher über.",
+    "kamera": "Gleicher Ast, gleiche Entfernung und Seite wie im ersten Bild",
+    "ton": "Flattern, plötzliches lautes Schnattern, Wasser platscht",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Deshalb stehen sich beide wieder gegenüber wie am Anfang."
+   },
+   {
+    "satz": "Wer hat hier eigentlich wen angestellt?",
+    "bild": "Mann und Vogel mustern sich, beide legen gleichzeitig den Kopf schief. Aus dem Vogelkopf wächst wieder die goldene Wabe, der Mann seufzt und lässt den Becher sinken.",
+    "kamera": "Langsamer Zug auf beide, endet genau im Ausschnitt des ersten Bildes",
+    "ton": "Einen Moment nur Zirpen, ein Seufzer, erstes neues Schnattern",
+    "technik": "4, 5, 12",
+    "anschluss": "Wabe, Ast, Becher und Blick stehen wie im ersten Bild, das Schnattern beginnt von vorn."
+   }
+  ]
+ },
+ "45-im-kreis": {
+  "id": "45-im-kreis",
+  "kanal": "Die Psyche",
+  "geschichte": "Ein Pilzsammler will geradeaus aus dem Wald, aber sein Kopf merkt nicht, dass jeder Schritt ein wenig abweicht, und so findet er immer wieder seinen eigenen Handschuh.",
+  "skript": "Er will nur raus aus dem Wald, immer geradeaus. Da liegt ein roter Handschuh. Hier war also schon jemand! Aber es ist sein eigener. Deshalb legt er ihn als Zeichen zurück und verdächtigt seine Beine: Ist eins kürzer? Aber Forscher schickten Leute mit verbundenen Augen los, und die meisten bogen mal links ab, mal rechts. An den Beinen liegt es also nicht. Vermutlich irrt der Kopf: Jeder Schritt geht winzig daneben, und er merkt es nicht. Kurz kommt die Sonne raus, und er läuft fast gerade. Aber dann schiebt sich eine Wolke davor. Und da liegt ein roter Handschuh.",
+  "hook_text": "Er merkt es nicht",
+  "erstes_bild": "Blick schräg von oben auf eine graue Waldlichtung: Ein Mann mit Pilzkorb stapft entschlossen heran und schaut besorgt zum dunklen Himmel, man sieht sein Gesicht. Ein feiner heller Rahmen folgt ihm, oben läuft eine Uhrzeit mit. Vorn im Bild liegt auf einem Baumstumpf ein knallroter Handschuh.",
+  "vorschaubild_idee": "Nummer 4, Überwachungskamera: Blick von oben, laufende Uhrzeit und ein Rahmen um den Mann. Das passt zur Geschichte, weil Forscher solche Wege wirklich mit GPS aufgezeichnet haben, und die Uhr verrät am Ende, wie lange er schon im Kreis läuft.",
+  "schleife": "Der letzte Satz zeigt dieselbe Ansicht von oben mit derselben Lichtung und dem roten Handschuh auf dem Stumpf, nur die Uhr ist weiter. Er schüttelt sich und stapft wieder entschlossen los, damit steht man genau im ersten Bild.",
+  "titel": "Warum du dich im Wald im Kreis verläufst",
+  "beschreibung": "Forscher des Max-Planck-Instituts für biologische Kybernetik zeichneten 2009 Wege im Wald und in der Wüste mit GPS auf. Bei bedecktem Himmel liefen im Wald alle vier Personen im Kreis, ohne es zu merken. War die Sonne zu sehen, wichen die Teilnehmer manchmal ab, liefen aber nicht im Kreis. Unterschiedliche Beine erklärten das nicht. Die Geschichte mit dem Handschuh ist erfunden. #Psychologie #Orientierung #Shorts",
+  "kommentar": "Hast du dich schon mal so richtig verlaufen und bist wieder am selben Punkt gelandet? Erzähl mal, wo das war. Wenn du mehr über deinen Kopf wissen willst, freue ich mich über ein Abo.",
+  "tags": [
+   "Psychologie",
+   "Orientierung",
+   "verlaufen",
+   "im Kreis laufen",
+   "Wald",
+   "Gehirn",
+   "Experiment",
+   "Wahrnehmung",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://pubmed.ncbi.nlm.nih.gov/19699093/",
+   "https://www.cell.com/current-biology/fulltext/S0960-9822(09)01479-1",
+   "https://www.mpg.de/596269/pressRelease200908171",
+   "https://www.nationalgeographic.com/science/article/do-lost-people-really-go-round-in-circles",
+   "https://abcnews.go.com/Health/Healthday/story?id=8374827"
+  ],
+  "belege": [
+   {
+    "aussage": "Bei verdeckter Sonne liefen im Wald alle vier Personen im Kreis, drei kreuzten mehrfach ihre eigene Spur.",
+    "quelle": "Souman und andere 2009, Current Biology, und ABC News (Suchauszüge, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Mit verbundenen Augen gingen die Teilnehmer oft kleine Kreise, aber selten immer zur selben Seite. Nur drei von fünfzehn wichen durchgehend in eine Richtung ab, deshalb die meisten.",
+    "quelle": "Abstract PubMed 19699093 (Suchauszug, in dieser Runde geprüft), National Geographic (Suchauszug der Faktenprüfung)"
+   },
+   {
+    "aussage": "Unterschiede in Beinlänge oder Beinkraft sind nicht die Ursache.",
+    "quelle": "Pressemitteilung der Max-Planck-Gesellschaft (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Vermutete Ursache: Kleine Fehler in den Sinnen summieren sich, das Gefühl für geradeaus wandert.",
+    "quelle": "Souman und andere 2009, Max-Planck-Gesellschaft (Suchauszüge)"
+   },
+   {
+    "aussage": "War die Sonne zu sehen, wichen die Teilnehmer manchmal ab, liefen aber nicht im Kreis.",
+    "quelle": "Abstract PubMed 19699093 (Suchauszug, in dieser Runde geprüft)"
+   }
+  ],
+  "aenderungen": "Der Handschuh ist erfunden, der Rest beruht auf der Studie. Er hatte ihn beim Pilzesammeln am Stumpf ausgezogen: Neben dem Stumpf steht ein frisch abgeschnittener Pilzstiel, der gleiche Pilz liegt oben im Korb, das darf man in Bild eins und drei entdecken. Linke Hand trägt immer den zweiten roten Handschuh, die rechte ist nackt. Das bewusste Zurücklegen in Bild vier bekommt eine eigene nahe Einstellung, davon hängt der Schluss ab. Ansicht von oben wie eine Wegaufzeichnung, ohne Logo und Kartendienst, Uhr zum Beispiel 14:05 im ersten und 16:40 im letzten Bild. Kreise sind viele Meter groß. Die Sonne kommt nur kurz: Die Spur zeigt ein kurzes fast gerades Stück, mit der Wolke dann einen weiten Bogen, der sich sichtbar zurück zum Stumpf schließt. Der Versuch mit Augenbinden fand auf freiem Feld statt, nicht im Wald. Die Studie prüfte Beinkraft und laut Zusatzmaterial mit dickeren Sohlen auch die Beinlänge. Der Einbeintest ist sein eigener komischer Einfall, kein Messstock. Wald rechnet langsam: Lichtung mit wenigen Bäumen, hinten Nebel, Kronen für die Ansicht von oben ausdünnen. Keine Botschaft, dass man sich nur nach der Sonne richten soll.",
+  "bilder": [
+   {
+    "satz": "Er will nur raus aus dem Wald, immer geradeaus.",
+    "bild": "Graue Lichtung von schräg oben, Rahmen und Uhr laufen mit. Ein Mann mit Mütze und Pilzkorb schaut besorgt zum dunkler werdenden Himmel und stapft entschlossen auf die Kamera zu. Vorn liegt auf einem Baumstumpf ein roter Handschuh.",
+    "kamera": "Von oben mitgleitend, dann schnell hinunter auf Augenhöhe zu seinem Gesicht",
+    "ton": "Schritte im Laub, Atem, eine Krähe, leises Ticken der Uhr",
+    "technik": "1, 5, 7, 9, 12",
+    "anschluss": "Aber genau auf seiner geraden Linie leuchtet etwas Rotes, er bleibt stehen."
+   },
+   {
+    "satz": "Da liegt ein roter Handschuh. Hier war also schon jemand!",
+    "bild": "Er hebt den Handschuh mit der rechten Hand vom Stumpf, strahlt und winkt damit suchend zwischen die Bäume.",
+    "kamera": "Halbnah von vorn, der Handschuh groß im Vordergrund",
+    "ton": "Erleichtertes Lachen, Echo im Wald, dann keine Antwort",
+    "technik": "5, 7, 12",
+    "anschluss": "Aber beim Winken kommt seine eigene nackte Hand ins Bild."
+   },
+   {
+    "satz": "Aber es ist sein eigener.",
+    "bild": "Er hält den Handschuh neben seine linke Hand, dort steckt genau der gleiche rote. Sein Lächeln rutscht langsam weg. Neben dem Stumpf sieht man den frisch abgeschnittenen Pilzstiel.",
+    "kamera": "Nah auf beide Hände, die Schärfe wandert auf sein Gesicht",
+    "ton": "Wind verstummt kurz, ein tiefer Ton, Schlucken",
+    "technik": "4, 5, 12",
+    "anschluss": "Er war also schon einmal hier. Deshalb will er es jetzt genau wissen."
+   },
+   {
+    "satz": "Deshalb legt er ihn als Zeichen zurück",
+    "bild": "Er legt den Handschuh sorgfältig zurück auf den Stumpf, die Finger zeigen in seine Laufrichtung, und klopft zweimal darauf.",
+    "kamera": "Ganz nah von oben auf Hand, Handschuh und Stumpf",
+    "ton": "Stoff auf Holz, zwei leise Klapse, entschlossenes Ausatmen",
+    "technik": "4, 5, 12",
+    "anschluss": "Beim Herunterbeugen sieht er seine Stiefel, und ihm kommt ein Verdacht."
+   },
+   {
+    "satz": "und verdächtigt seine Beine: Ist eins kürzer?",
+    "bild": "Er stellt die Stiefel nebeneinander, schaut misstrauisch von einem zum anderen, hebt ein Bein, wackelt auf dem anderen und fängt sich gerade noch.",
+    "kamera": "Tief auf Höhe der Stiefel, dann hinauf zum misstrauischen Gesicht",
+    "ton": "Laub raschelt beim Wackeln, skeptisches Hm",
+    "technik": "5, 12",
+    "anschluss": "Aber andere haben das schon geprüft: Seine wackelnden Beine werden zu Beinen auf einem freien Feld."
+   },
+   {
+    "satz": "Aber Forscher schickten Leute mit verbundenen Augen los,",
+    "bild": "Freies Feld, zwei Personen mit Augenbinde gehen los, die Arme leicht vor sich. Eine Forscherin mit Klemmbrett steht dahinter und schaut ihnen gespannt nach.",
+    "kamera": "Mitfahrt auf Kniehöhe, die Beine im Vordergrund, dann hoch zu den Gesichtern",
+    "ton": "Gras unter Schuhen, leichter Wind, Stift klickt",
+    "technik": "1, 5, 7, 12",
+    "anschluss": "Beide gehen gerade los, aber hinter ihnen beginnen ihre Spuren zu leuchten."
+   },
+   {
+    "satz": "und die meisten bogen mal links ab, mal rechts.",
+    "bild": "Von oben: Hinter beiden leuchten Spuren im Gras. Jede Spur krümmt sich erst zur einen Seite, dann zur anderen, eine dreht eine kleine Schleife. Beide Personen lächeln überzeugt.",
+    "kamera": "Steigt gerade nach oben, bis man beide Spuren sieht",
+    "ton": "Zwei feine Töne gleiten auseinander und wieder zueinander",
+    "technik": "1, 7",
+    "anschluss": "Ein kürzeres Bein würde immer zur selben Seite ziehen. Deshalb zurück zu ihm und seinen Beinen."
+   },
+   {
+    "satz": "An den Beinen liegt es also nicht.",
+    "bild": "Im Wald klopft er sich entschuldigend auf beide Oberschenkel, nickt ihnen zu und geht weiter. Dabei kratzt er sich ratlos am Kopf.",
+    "kamera": "Halbnah, vom Klopfen hinauf zur Hand am Kopf",
+    "ton": "Zwei Klapse auf Stoff, erste Schritte im Laub",
+    "technik": "5, 12",
+    "anschluss": "Die Hand am Kopf zeigt schon auf den nächsten Verdächtigen."
+   },
+   {
+    "satz": "Vermutlich irrt der Kopf: Jeder Schritt geht winzig daneben,",
+    "bild": "Vor ihm leuchtet dünn die Linie, die er für geradeaus hält. Jeder Stiefel setzt ein kleines Stück neben die Linie, und nach jedem Schritt springt die Linie einfach zu seinem Fuß mit.",
+    "kamera": "Tief hinter den Stiefeln, nah am Boden mitfahrend",
+    "ton": "Schritt, kleines Klick, Schritt, kleines Klick",
+    "technik": "1, 2, 5, 12",
+    "anschluss": "Die Linie wandert mit, deshalb fühlt sich jeder Schritt richtig an."
+   },
+   {
+    "satz": "und er merkt es nicht.",
+    "bild": "Sein zufriedenes Gesicht von vorn, dann steigt die Kamera hoch: Hinter ihm biegt sich die leuchtende Spur schon deutlich zu einem Bogen.",
+    "kamera": "Vom Gesicht steil nach oben, Rahmen und Uhr erscheinen wieder",
+    "ton": "Fröhliches Summen, die Klicks werden schneller",
+    "technik": "1, 7, 9, 12",
+    "anschluss": "Aber da ändert sich von oben das Licht auf der Spur."
+   },
+   {
+    "satz": "Kurz kommt die Sonne raus, und er läuft fast gerade.",
+    "bild": "Die Wolken reißen auf, Strahlen fallen zwischen die Stämme, sein Schatten liegt klar am Boden. Er richtet sich auf und marschiert los, die Spur zieht ein kurzes Stück fast gerade.",
+    "kamera": "Im Gegenlicht vor ihm her, dann kurz von oben auf die gerade Spur",
+    "ton": "Vögel setzen ein, federnde Schritte, warmes Pfeifen",
+    "technik": "5, 7, 9, 12",
+    "anschluss": "Endlich ein fester Punkt am Himmel, aber am Bildrand wird es schon grau."
+   },
+   {
+    "satz": "Aber dann schiebt sich eine Wolke davor.",
+    "bild": "Ein grauer Schatten wandert über seine Stiefel und sein Gesicht, das Pfeifen bricht ab, er zuckt mit den Schultern und geht weiter. Von oben im Zeitraffer: Die gerade Spur krümmt sich zu einem weiten Bogen und schließt sich zurück zum Stumpf. Die Uhr rast mit.",
+    "kamera": "Der Schatten verdunkelt das Bild, dann steil nach oben über die wachsende Spur",
+    "ton": "Pfeifen verstummt, Wind, die Klicks der Schritte beginnen wieder und werden schneller",
+    "technik": "1, 7, 9, 12",
+    "anschluss": "Deshalb endet die Spur genau dort, wo etwas Rotes liegt."
+   },
+   {
+    "satz": "Und da liegt ein roter Handschuh.",
+    "bild": "Ansicht wie am Anfang: Rahmen, Uhr viel später, dieselbe Lichtung. Vorn der rote Handschuh auf dem Stumpf, so wie er ihn hingelegt hat. Der Mann stapft heran, bleibt wie angewurzelt stehen und schaut langsam auf seine nackte Hand.",
+    "kamera": "Erst nah am Handschuh, dann hinauf in die schräge Ansicht des ersten Bildes",
+    "ton": "Schritte werden langsamer und stoppen, die Krähe, Ticken der Uhr",
+    "technik": "1, 5, 7, 9, 12",
+    "anschluss": "Lichtung, Handschuh, Rahmen und Krähe sind wie im ersten Bild, er läuft wieder los."
+   }
+  ]
+ },
+ "46-haustuer": {
+  "id": "46-haustuer",
+  "kanal": "Die Psyche",
+  "geschichte": "Eine Frau will nur noch schnell in ihre Wohnung aufs Klo, aber ausgerechnet der Anblick ihrer eigenen Haustür macht den Drang immer stärker.",
+  "skript": "Vor der Haustür muss sie plötzlich ganz dringend aufs Klo. Sie tanzt auf der Matte, der Schlüssel klemmt, eine Zitrone hüpft davon. Dabei war eben noch alles ruhig, und ihre Blase ist kaum voller als vor einer Minute. Woran liegt es dann? Forscher zeigten Frauen wie ihr Fotos, etwa von der eigenen Haustür. Schon da spürten sie ihre Blase stärker. Vermutlich hat der Kopf gelernt: erst Tür, dann Klo. Geschafft, sie ist drin! Aber da klingelt es. Die Nachbarin bringt die Zitrone. Ein Schritt raus, und hinter ihr fällt die Tür zu. Nicht schon wieder!",
+  "hook_text": "Schuld ist die Tür",
+  "erstes_bild": "Leicht von unten im Treppenhaus: Eine Frau steht vor ihrer geschlossenen Haustür, Knie zusammengepresst, Augen aufgerissen, die Schlüsselspitze zittert vor dem Schloss. Von ihrer Schläfe spannen sich drei leuchtende Fäden zum Türgriff, zum Schloss und zur Hausnummer und ziehen ihren Kopf nach vorn.",
+  "vorschaubild_idee": "Nummer 1, Gehirnwäsche: Leuchtende Fäden führen von ihrem Kopf zu Griff, Schloss und Hausnummer. Sie sind genau die gelernte Verbindung, die der Film später erklärt, und spannen sich im Schlussbild noch einmal.",
+  "schleife": "Am Ende steht sie wieder vor der geschlossenen Haustür, die Fäden schnellen an ihre Schläfe, die Knie gehen zusammen, der Schlüssel zittert vor dem Schloss. Haltung und Ausschnitt sind wie im ersten Bild, der Tanz beginnt von vorn.",
+  "titel": "Warum du vor der Haustür plötzlich so dringend musst",
+  "beschreibung": "Manche Menschen kennen das: Kaum ist die Haustür da, wird es dringend. In einer kleinen Studie sahen 23 betroffene Frauen Fotos ihrer eigenen Auslöser, und das Blasengefühl wurde stärker, sogar bei leerer Blase. Forscher vermuten eine erlernte Verbindung, bewiesen ist das nicht. Passiert dir das oft oder geht etwas daneben, sprich ruhig in einer Arztpraxis darüber, das lässt sich behandeln. #Psychologie #Alltag #Shorts",
+  "kommentar": "Kennst du den Haustür-Tanz auch, oder ist es bei dir das Rauschen vom Wasserhahn? Schreib es ruhig, hier lacht keiner über dich. Und wenn du dich erkannt hast, lass gern ein Like da.",
+  "tags": [
+   "Psychologie",
+   "Haustür",
+   "Blase",
+   "Gewohnheit",
+   "Alltag",
+   "Gehirn",
+   "Pawlow",
+   "Körper",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8738101/",
+   "https://www.ics.org/2019/abstract/682",
+   "https://pubmed.ncbi.nlm.nih.gov/34570403/",
+   "https://health.clevelandclinic.org/latchkey-incontinence"
+  ],
+  "belege": [
+   {
+    "aussage": "Manche Menschen spüren an bestimmten Orten wie der eigenen Haustür plötzlich starken Harndrang.",
+    "quelle": "Clarkson und andere 2022 (Suchauszug, in dieser Runde geprüft), Cleveland Clinic (Recherche)"
+   },
+   {
+    "aussage": "23 Frauen mit diesem Problem fotografierten ihre eigenen Auslöser und sichere Situationen und sahen die Bilder später im Scanner. Als Beispiel für Auslöser ist die Haustür genannt.",
+    "quelle": "Clarkson und andere 2022, dazu Tagungsbeitrag ICS 2019, Nummer 682 (Suchauszüge, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Bei den Auslöserbildern gaben die Frauen ein stärkeres Blasengefühl an, auch bei leerer Blase. Der Unterschied war im Mittel klein, deshalb sagt der Text nur spürten sie ihre Blase stärker.",
+    "quelle": "Clarkson und andere 2022 (Suchauszug der Faktenprüfung)"
+   },
+   {
+    "aussage": "Vermutet wird eine gelernte Verbindung zwischen Umgebung und Toilettengang.",
+    "quelle": "Clarkson und andere 2022, ICS 2019 (Suchauszüge). Im Text mit vermutlich gekennzeichnet"
+   },
+   {
+    "aussage": "Die Blase ist kaum voller als vor einer Minute.",
+    "quelle": "Allgemeinwissen, die Blase füllt sich nur langsam. Keine der Studien sagt es wörtlich"
+   }
+  ],
+  "aenderungen": "Kleine Studie mit betroffenen Frauen, nie behaupten, dass es allen so geht. Kein Hirnbild und keine Hirnregion, nur die leuchtenden Fäden als Sinnbild. Sie erscheinen immer erst, wenn jemand die Tür ansieht. Blase als kleine freundliche Anzeige mit Pegel, in Bild vier und fünf fast gleicher Stand, keine Anatomie. Würdevoll und lustig, nie beschämend, es geht nichts daneben, auf der Toilette nur die geschlossene Badtür mit Licht darunter zeigen. Im Labor sitzt eine andere, etwas ältere Frau (Teilnehmerinnen waren über vierzig). Auf ihrem Bildschirm ist ihre eigene Haustür, mit anderer Farbe und anderer Hausnummer als im Treppenhaus, vorher ihr Lieblingssessel als ruhiger Ort. In der echten Studie lagen die Frauen im Scanner, das Sitzen vor dem Bildschirm ist vereinfacht. Haustür im Treppenhaus außen mit festem Griff, sie lässt sich nur mit dem Schlüssel öffnen. Beim Hineinstürmen bleibt der Schlüssel außen im Schloss stecken und ist in Bild zehn bis dreizehn sichtbar. Damit die Tür nicht grundlos zufällt: Im Flur steht ein Fenster offen, der Vorhang bewegt sich schon in Bild zehn, der Luftzug drückt die Tür zu. Die Zitrone fällt in Bild drei aus der Tüte, die Nachbarin mit Gießkanne steht dabei schon unten im Treppenhaus. Tüte am linken Unterarm, Schlüssel rechts zwischen Daumen und Zeigefinger. Türöffnung immer in dieselbe Richtung.",
+  "bilder": [
+   {
+    "satz": "Vor der Haustür muss sie plötzlich ganz dringend aufs Klo.",
+    "bild": "Direkt im Moment des Alarms: Eine Frau vor ihrer Haustür, die Augen werden groß, drei leuchtende Fäden schnellen von ihrer Schläfe zu Griff, Schloss und Hausnummer, die Knie klappen zusammen. Die Schlüsselspitze zittert vor dem Schloss.",
+    "kamera": "Startet auf dem Gesicht mit gespannten Fäden, zieht dann leicht nach unten zu den Knien",
+    "ton": "Fäden sirren wie gespannte Saiten, scharfes Einatmen, Schlüsselbund klirrt",
+    "technik": "4, 5, 12",
+    "anschluss": "Die Fäden ziehen sie zur Tür, deshalb stochert sie hektisch mit dem Schlüssel."
+   },
+   {
+    "satz": "Sie tanzt auf der Matte, der Schlüssel klemmt,",
+    "bild": "Sie trippelt auf der Fußmatte von einem Bein aufs andere, trifft endlich das Schloss, dreht, aber der Schlüssel klemmt. Die Einkaufstüte am Unterarm schaukelt immer stärker.",
+    "kamera": "Nah auf Schlüssel und Schloss, dann auf die tanzenden Schuhe",
+    "ton": "Schlüssel kratzt am Metall, schnelle Sohlen auf der Matte, gepresstes Komm schon",
+    "technik": "2, 4, 5, 12",
+    "anschluss": "Vom Tanzen kippt die Tüte, etwas Gelbes schaut über den Rand."
+   },
+   {
+    "satz": "eine Zitrone hüpft davon.",
+    "bild": "Eine Zitrone springt aus der Tüte, hüpft Stufe für Stufe die Treppe hinunter und rollt unten vor die Füße der Nachbarin mit Gießkanne, die verwundert hochschaut.",
+    "kamera": "Tief hinter der Zitrone her die Treppe hinunter",
+    "ton": "Plopp, plopp, plopp auf Stein, hallendes Treppenhaus",
+    "technik": "2, 5, 12",
+    "anschluss": "Auf derselben Treppe war sie vor einer Minute noch ganz entspannt, die Kamera spult dorthin zurück."
+   },
+   {
+    "satz": "Dabei war eben noch alles ruhig,",
+    "bild": "Kurzer Rückblick auf derselben Treppe: Die Frau steigt entspannt die Stufen hoch und summt. Neben ihr schwebt eine kleine runde Anzeige wie eine Tankuhr mit Tropfen, die Nadel steht knapp unter der Mitte.",
+    "kamera": "Mitfahrt neben ihr die Treppe hinauf, bis die Haustür ins Bild kommt",
+    "ton": "Kurzes Zurückspulen, fröhliches Summen, gemütliche Schritte",
+    "technik": "4, 5, 12",
+    "anschluss": "Die Anzeige bleibt im Bild, nur die Umgebung springt zurück vor die Tür."
+   },
+   {
+    "satz": "und ihre Blase ist kaum voller als vor einer Minute.",
+    "bild": "Wieder vor der Tür, sie tanzt. Sie schielt ängstlich auf die kleine Anzeige und erwartet das Schlimmste, aber die Nadel steht fast genau dort, wo sie eben stand. Sie schaut verdutzt.",
+    "kamera": "Nah auf die Anzeige, dann auf ihr verdutztes Gesicht",
+    "ton": "Leises Gluckern, die Nadel tickt nur einmal, fragender Laut",
+    "technik": "4, 12",
+    "anschluss": "Aber wenn die Blase nicht Alarm schlägt, wer dann? Ihr Blick geht zurück zur Tür."
+   },
+   {
+    "satz": "Woran liegt es dann? Forscher zeigten Frauen wie ihr Fotos,",
+    "bild": "Labor: Eine andere Frau um die sechzig sitzt entspannt vor einem Bildschirm, darauf ihr Lieblingssessel. Eine Forscherin im Kittel legt den Finger auf eine Taste.",
+    "kamera": "Über die Schulter der Frau auf den Bildschirm, dann zur Taste",
+    "ton": "Ruhiges Lüfterrauschen, Tastenklick",
+    "technik": "4, 5, 12",
+    "anschluss": "Der Tastenklick wechselt das Bild auf dem Schirm."
+   },
+   {
+    "satz": "etwa von der eigenen Haustür.",
+    "bild": "Auf dem Bildschirm erscheint eine blaue Haustür. Die Frau erkennt sie sofort als ihre eigene, richtet sich auf, ihre Augen bleiben daran hängen.",
+    "kamera": "Vom Bildschirm auf ihr Gesicht, die Tür spiegelt sich in ihren Augen",
+    "ton": "Weicher Klick, das Lüfterrauschen wird dünner",
+    "technik": "4, 8, 12",
+    "anschluss": "Deshalb springen auch hier Fäden vom Bild zu ihrer Schläfe."
+   },
+   {
+    "satz": "Schon da spürten sie ihre Blase stärker.",
+    "bild": "Leuchtende Fäden schnellen vom Foto zu ihrer Schläfe. Unter dem Tisch wandern ihre Knie zusammen, sie hebt verlegen die Hand. Die Nadel an der kleinen Anzeige neben ihr hat sich nicht bewegt.",
+    "kamera": "Vom Gesicht unter den Tisch zu den Knien, dann kurz auf die ruhige Anzeige",
+    "ton": "Dasselbe Sirren wie im Treppenhaus, Stuhl knarzt",
+    "technik": "4, 5, 12",
+    "anschluss": "Nur ein Foto, keine echte Tür. Deshalb muss die Verbindung woanders sitzen."
+   },
+   {
+    "satz": "Vermutlich hat der Kopf gelernt: erst Tür, dann Klo.",
+    "bild": "Zeitraffer aus derselben Kamera im Flur: Die erste Frau kommt in Sommerkleid, Regenjacke und Wintermantel heim, jedes Mal Tür auf, jedes Mal schnell ins Bad. Mit jedem Mal wird der Faden zwischen Tür und Bad dicker.",
+    "kamera": "Feste Einstellung im Flur, nur Kleidung und Licht wechseln",
+    "ton": "Tür, Schritte, Badtür in immer schnellerem Rhythmus, der Faden brummt tiefer",
+    "technik": "4, 5, 12",
+    "anschluss": "Beim letzten Mal ist es wieder heute: Von außen dreht sich endlich der Schlüssel."
+   },
+   {
+    "satz": "Geschafft, sie ist drin!",
+    "bild": "Die Haustür springt auf, sie schießt durch den Flur, der Schlüssel bleibt außen stecken, am offenen Fenster weht der Vorhang. Die Badtür fällt zu, Licht unter dem Spalt, die Tüte liegt im Flur.",
+    "kamera": "Kurz nah auf den steckenden Schlüssel, dann Reißschwenk mit ihr bis zur Badtür",
+    "ton": "Schloss klackt, rennende Schritte, Badtür klappt, langer Seufzer der Erleichterung",
+    "technik": "4, 6, 12",
+    "anschluss": "Alles ist gut. Aber von der Haustür kommt ein Geräusch."
+   },
+   {
+    "satz": "Aber da klingelt es. Die Nachbarin bringt die Zitrone.",
+    "bild": "Im Treppenhaus steht die Nachbarin mit Gießkanne und hält stolz die Zitrone hoch. Die Frau kommt mit frisch getrockneten Händen ganz gelassen durch den Flur und macht auf.",
+    "kamera": "Von außen über die Schulter der Nachbarin auf die aufgehende Tür, der Schlüssel steckt sichtbar im Schloss",
+    "ton": "Klingel, Wasserhahn geht aus, ruhige Schritte, Tür geht auf",
+    "technik": "4, 5, 12",
+    "anschluss": "Deshalb tritt sie freundlich auf die Matte hinaus und greift nach der Zitrone."
+   },
+   {
+    "satz": "Ein Schritt raus, und hinter ihr fällt die Tür zu.",
+    "bild": "Sie nimmt lächelnd die Zitrone. Hinter ihr bläht sich im Flur der Vorhang, die Tür schwingt zu und klackt ins Schloss. Ihr Lächeln friert ein.",
+    "kamera": "Halbnah auf beide Frauen, hinten schwingt die Tür zu, dann nah auf ihr Gesicht",
+    "ton": "Freundliches Danke, Luftzug, Tür schlägt zu, Stille",
+    "technik": "4, 6, 12",
+    "anschluss": "Sie dreht sich ganz langsam um: Griff, Schloss, Hausnummer."
+   },
+   {
+    "satz": "Nicht schon wieder!",
+    "bild": "Die Fäden schnellen an ihre Schläfe, die Augen werden groß, die Knie gehen zusammen. Sie reißt den Schlüssel aus dem Schloss, er zittert vor dem Schlüsselloch. Die Nachbarin schaut verwirrt, die Zitrone fällt wieder hinunter.",
+    "kamera": "Schneller Zug genau in den Ausschnitt des ersten Bildes, leicht von unten",
+    "ton": "Das bekannte Sirren, scharfes Einatmen, Schlüsselbund klirrt, plopp",
+    "technik": "4, 5, 12",
+    "anschluss": "Fäden, Knie, Schlüssel und Blick sind wie im ersten Bild, der Tanz beginnt von vorn."
+   }
+  ]
  }
 }
