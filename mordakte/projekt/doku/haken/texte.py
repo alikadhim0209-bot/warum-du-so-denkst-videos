@@ -1,0 +1,13 @@
+HAKEN=[('hz1','Merk dir eine Zahl: FÜNF. So viele Morde sind bestätigt. Er selbst behauptet später … SIEBENUNDDREISSIG.'),
+('hz2','Und vier Dinge passen bis heute nicht zusammen.'),
+('hh1','Merk dir diesen ZETTEL. Er spielt am Ende eine große Rolle.'),
+('hh2','Denn vier Dinge an seiner Geschichte machen stutzig.'),
+('hm1','Merk dir diese Uhrzeit: ein Uhr neunzehn. Ab jetzt wird aus einem normalen Flug … ein RÄTSEL.'),
+('hm2','Und damit bleiben fünf große Fragen.'),
+('hm3','Aber eine Hoffnung gibt es noch.'),
+('hr1','Merk dir diese VIERZEHN Minuten. Sie werden noch wichtig.'),
+('hr2','Wer jagt diesen Mann? Und woher kommt eigentlich sein NAME?'),
+('hr3','Und was ist jetzt mit diesem SCHAL?'),
+('he1','Merk dir diese Linie. Sie führt noch zu einer ANDEREN Insel.'),
+('he2','Vier Dinge sind dabei besonders seltsam.'),
+('he3','Und dann taucht in einer Lagune etwas auf.')]

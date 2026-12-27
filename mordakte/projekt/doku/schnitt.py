@@ -25,16 +25,18 @@ def O(typ,t,**k):L.append(dict(q='o',o=dict(typ=typ,t=t,**k)))
 G=dict(V=V,N=N,X=X,KAP=KAP,O=O,F=25,NEU=[],MUSIK='c');exec(open(D+'/schnitt_spec.py').read(),G);F=G['F']
 # neue Aufnahme zerlegen
 NW={}
-if G['NEU']:
-    W=[[w,a/V0,b/V0] for w,a,b in json.load(open(D+'/neu/worte.json'))]
-    y=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',D+'/neu/stimme.mp3','-af',f'atempo={V0}','-ar',str(SR),'-ac','1','-f','f32le','-']),np.float32)
+def lade(LI,Q):
+    W=[[w,a/V0,b/V0] for w,a,b in json.load(open(Q+'/worte.json'))]
+    y=np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',Q+'/stimme.mp3','-af',f'atempo={V0}','-ar',str(SR),'-ac','1','-f','f32le','-']),np.float32)
     y=y*(.1/np.sqrt((y[np.abs(y)>.01]**2).mean()));y=(np.tanh(y*1.1)/1.1).astype(np.float32);j=0
-    for k,txt in G['NEU']:
+    for k,txt in LI:
         tok=txt.replace(' …','…').split(' ');w=W[j:j+len(tok)]
         assert [nz(a) for a in tok]==[nz(q[0]) for q in w],(k,tok,[q[0] for q in w])
         a=max(0,w[0][1]-.06);e=min(len(y)/SR,w[-1][2]+.12);s=y[int(a*SR):int(e*SR)].copy();n=int(.03*SR);s[:n]*=np.linspace(0,1,n);s[-n:]*=np.linspace(1,0,n)
         NW[k]=dict(tok=tok,w=[[q[1]-a,q[2]-a] for q in w],y=s);j+=len(tok)
     assert j==len(W),('uebrig',W[j:])
+if G['NEU']:lade(G['NEU'],D+'/neu')
+if os.path.exists('haken/worte.json'):exec(open('haken/texte.py').read());lade(HAKEN,'haken')  # Spannungssaetze fuer alle Filme
 T=[];OV=[];KP=[];VN={};t=0.;m=G['MUSIK'];kid='start';wart=[];ueber=0.
 def neu(s,p,d,x='',w=[],lead=0):
     global t,ueber
