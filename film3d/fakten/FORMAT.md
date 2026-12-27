@@ -24,3 +24,14 @@ Was dort funktioniert (6 Videos mit 88 bis 256 Mio. Aufrufen Bild für Bild ausg
 ```
 Alle `text` hintereinander ergeben den gesprochenen Text (Zahlen und Einheiten ausgeschrieben, keine Klammern, keine Ziffern). Eine Einstellung hat 3 bis 12 Wörter; bei Bedarf darf eine lange Erklärung über zwei Einstellungen laufen.
 Höchstens zwei Menschen pro Bild (Besetzung: lena, karim, ruth, jonas, viktor, emil). Menschen können stehen, sitzen, schauen, zeigen, etwas halten, Gesicht verziehen; nicht rennen, nicht kämpfen.
+
+## Neu wirken (ab 27.12., für neue Drehbücher; fertige Filme und fertige Stimmen bleiben)
+Nie mit dem Thema anfangen, sondern mit dem Teil, den kaum einer kennt. Vier Schritte, jeder mit einem neuen Bild:
+1. **Neues:** Der erste Satz sagt etwas, das man noch nicht gehört hat. Er verspricht nur, was der Film zeigt.
+2. **Gegenteil:** erst, was alle glauben, dann, was stimmt. Beides ist im Bild zu sehen.
+3. **Uhr:** Etwas läuft ab oder wird schlimmer. Keine erfundenen Fristen.
+4. **Beweis:** Am Ende steht ein genauer, geprüfter Beleg.
+
+Trading.Goat: Schritt 2 ist ein Irrtum über Geld, Schritt 3 verlorenes Geld; keine Gewinnversprechen. Alles Neue muss wahr sein, Zahlen an einer guten Quelle prüfen. „Du denkst …, aber …“ nie in zwei Filmen hintereinander.
+
+Vor dem Bauen vier Sätze in `skript.json` unter `"neu"` notieren: Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis?
