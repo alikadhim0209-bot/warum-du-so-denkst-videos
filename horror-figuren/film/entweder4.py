@@ -16,27 +16,29 @@ FOLGE = [
   # 1 Anfang: Kens Wohnzimmer
   ('WACHT', 1.1), ('K4', 0), ('H0', .25), ('WURF', 2.55), ('H1', .20), ('K0', .55), ('FERNSEHER', 2.9),
   # 2 Tag 1
-  ('KLINGEL', 5.6), ('E0', .1), ('M0', .25), ('TREPPE', 1.0), ('L0', .1), ('R0', .1), ('H2', .15),
+  ('KLINGEL', 8.0), ('E0', .1), ('M0', .25), ('TREPPE', 1.0), ('L0', .1), ('R0', .1), ('H2', .15),
   ('TUER', 17.4, {'KA': 2.75, 'KB': 4.35, 'KC': 6.55, 'KD': 8.65, 'KE': 9.85, 'KF': 11.75, 'KG': 13.0, 'KH': 13.95, 'KI': 14.95, 'KJ': 15.70}),
-  ('KOMMT', 3.5), ('NIMMT', 3.1), ('M1', .1), ('M5', .2), ('SCHEIBE', 2.9), ('H4', .1), ('SEHE', .35), ('HEREIN', 1.7), ('E3', 0),
+  ('KOMMT', 3.7), ('NIMMT', 4.0), ('M1', .1), ('M5', .2), ('SCHEIBE', 2.9), ('H4', .1), ('SEHE', .35), ('HEREIN', 2.6), ('E3', 0),
   # 3 Tag 3
-  ('ESSEN', 2.1), ('E2', 0), ('H5', .25), ('BETT', 3.6), ('TRAG', 0), ('BAD', 1.0), ('LUEGT', 0), ('RAUS', .1), ('H10', .1),
+  ('ESSEN', 2.1), ('E2', 0), ('H5', .25), ('BETT', 5.0), ('TRAG', 0), ('BAD', 1.0), ('LUEGT', 0), ('RAUS', .1), ('H10', .1),
   # 4 Tag 5
-  ('NACHT', 3.5), ('DENKT', 0), ('FASST', 1.7), ('EIS', 0), ('NURMICH', .3), ('MORGENS', 1.9), ('GUT', 0), ('BESSER', .7), ('STARR', 1.0),
+  ('NACHT', 4.2), ('DENKT', 0), ('FASST', 2.3), ('EIS', 0), ('NURMICH', .3), ('MORGENS', 2.4), ('GUT', 0), ('BESSER', .7), ('STARR', 1.0),
   # 5 Tag 7
-  ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.3), ('STILL', 0), ('GEHEN', 5.4),
+  ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.9), ('STILL', 0), ('GEHEN', 7.0),
   # 6 Sie spuert es
-  ('SPUELT', 4.4), ('RUFT', 0), ('STOCKT', 4.0), ('H6', 0), ('AUGEN', 2.4),
+  ('SPUELT', 4.8), ('RUFT', 0), ('STOCKT', 4.0), ('H6', 0), ('AUGEN', 2.4),
   # 7 Geist
-  ('GEISTS', 2.4), ('GESAGT', 0), ('GEISTF', 4.6), ('WEHGETAN', 0), ('GEISTB', 3.6), ('SCHLAEFT', 0), ('GEISTH', 3.0), ('STERBEN', 0),
-  ('SECHS', 25.4, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
+  ('GEISTS', 3.4), ('GESAGT', 0), ('GEISTF', 5.2), ('WEHGETAN', 0), ('GEISTB', 4.4), ('SCHLAEFT', 0), ('GEISTH', 4.0), ('STERBEN', 0),
+  ('SECHS', 26.6, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
   # 8 Kens Haus
-  ('WEG', 4.2), ('KENTUER', 3.4), ('BINDET', 6.6), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 1.6), ('GELACHT', 0), ('K6', .45), ('LACHT', 16.2), ('KREISELT', 3.0),
+  ('WEG', 5.2), ('KENTUER', 4.6), ('BINDET', 9.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 2.6), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.0),
   # 9 Schluss
-  ('DANACH', 4.0), ('VORBEI', 0), ('PAUSE', 2.6), ('REIF', 1.8), ('VIER', 4.4), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 2.7), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.2), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
+  ('DANACH', 5.0), ('VORBEI', 0), ('PAUSE', 3.0), ('REIF', 1.8), ('VIER', 5.2), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 3.4), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
 ]
 MIT = {'TMR': ('TML', .02)}   # gleichzeitig mit einem anderen Satz
 FILTER = 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2'
 FPS, NACH = 30, 0
 # Pegel gegen die normale Sprechlautheit (1 = -18.8 dB). Die sechs: jede mindestens 3 dB lauter als die davor
 LAUT = {'T1': .16, 'T2': .245, 'T3': .39, 'T4': .62, 'T5': .98, 'T6': 1.55, 'RUFT': .55, 'SCHLAEFT': .85, 'E1': .5, 'NEIN': .85, 'KA': .55, 'KB': .6, 'KC': .65, 'KD': .75, 'KE': .8, 'KF': .85, 'STILL': .8, 'EIS': .9, 'VORBEI': .8}
+# Ein Lachen am Stueck, endet in einer Atemluecke: (Datei, von, bis, Versatz im Block LACHT, Pegel Anfang, Pegel Ende)
+LACHER = [('lach1', 0, 13.72, .7, 1.0, 2.6)]

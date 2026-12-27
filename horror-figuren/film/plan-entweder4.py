@@ -43,7 +43,9 @@ for q in BU.FOLGE:
     Z[q[0]] = dict(a=round(t, 3), b=round(t + q[1], 3)); [satz(k, t + d) for k, d in (q[2] if len(q) > 2 else {}).items()]; t += q[1]
 for k, (n, d) in BU.MIT.items(): satz(k, Z[n]['a'] + d)
 # Das Lachen im Block LACHT: aus lach1/lach2, Schnitte in LACHER = [(Datei, von, bis, Versatz, Pegel)]
-for d, a, b, v, g in getattr(BU, 'LACHER', []): x = RO[d][0] if d in RO else lade(f'{ST}/{d}.mp3', d); s = x[int(a*SR):int(b*SR)].copy(); s[:480] *= np.linspace(0, 1, 480); s[-960:] *= np.linspace(1, 0, 960); spur['hana'].append((Z['LACHT']['a'] + v, np.tanh(s*g)))
+LH = np.zeros(1)
+for d, a, b, v, g0, g1 in BU.LACHER: x = RO[d][0] if d in RO else lade(f'{ST}/{d}.mp3', d); s = x[int(a*SR):int(b*SR)].copy(); s[:480] *= np.linspace(0, 1, 480); s[-960:] *= np.linspace(1, 0, 960); s = np.tanh(s*np.linspace(g0, g1, len(s))); s = s/max(.86, np.abs(s).max())*.86; spur['hana'].append((Z['LACHT']['a'] + v, s)); LH = np.array([np.sqrt(np.mean(s[int(k/FPS*SR):int((k + 1)/FPS*SR)]**2)) for k in range(int(len(s)/SR*FPS))]); LH = LH/np.percentile(LH, 95)
+Z['LACHT']['lach'] = [round(float(q), 2) for q in np.clip(LH, 0, 1.2)]; Z['LACHT']['lach0'] = round(Z['LACHT']['a'] + BU.LACHER[0][3], 3)
 plan = dict(fps=FPS, zeilen=dict(sorted(Z.items(), key=lambda q: q[1]['a'])), unter=[], ende=round(t, 3), dauer=round(t + BU.NACH, 3)); tot = np.zeros(int(plan['dauer']*SR) + SR)
 for n, L in spur.items():
     y = np.zeros_like(tot)
