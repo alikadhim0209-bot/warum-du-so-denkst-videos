@@ -4,6 +4,15 @@ Geprüft am fertigen Video (2:11,2, 3936 Bilder). Ganzer Film mit 5 Bildern je S
 
 **Bei dieser Prüfung gefunden und behoben:** 2:08, Maul: Der Rachen stand als rote Streifen seitlich aus den Wangen heraus, innen waren die Wangen hautgrau. Jetzt füllt er das Maul aus und nichts steht heraus.
 
+**Zweite Runde (Horror-Chat, 27.12.), alle fünf gemacht:**
+1. 0:20: Dia 96 ist bis zum Kratzen bei 1:39,8 heil, das Gesicht darauf nur dunkel zu sehen. Danach überall zerkratzt, auch am Boden bei 1:53.
+2. 1:40: Stiftgriff mit Daumen, Zeige- und Mittelfinger, Ärmelbündchen am Handgelenk, linke Hand am Rahmen.
+3. 0:20: kein Loch mehr in der Hand, Dia am Rahmen gefasst, Bündchen im Bild. Das glatte Strickbündchen gilt im ganzen Film.
+4. 1:52: Projektorlampe zuckt zweimal, geht beim dritten Mal aus, leises Klacken. Bei 2:07,8 springt sie wieder an.
+5. 1:24 und 2:09: keine harten Schattenkanten mehr auf den Beinen des Wesens.
+
+Schreckton danach: +7,8 / +6,7 / +7,2 / +10,9, bestanden.
+
 | Nr. | Ergebnis | Anmerkung |
 |---|---|---|
 | 1 | gut | Handy 0:21–0:23 und 1:45 höchstens 6 mm, im Bild nicht zu sehen. Handprüfung am ganzen Film, alle größeren Meldungen groß angesehen. |
@@ -46,7 +55,7 @@ Geprüft am fertigen Video (2:11,2, 3936 Bilder). Ganzer Film mit 5 Bildern je S
 | 38 | gut | kein Gesicht verdeckt |
 | 39 | gut | keine Standbilder, kein Schwarz |
 | 40 | gut | Schläge außerhalb der Worte klar über dem Rest: 14/14, 5/11, 16/17, 11/11. Die schwächere Stelle ist der Lauf im Schnee, wie vorher. |
-| 41 | gut | +7,8 / +6,7 / +7,2 / +11,0, bestanden, der letzte ist der stärkste |
+| 41 | gut | +7,8 / +6,7 / +7,2 / +10,9, bestanden, der letzte ist der stärkste |
 | 42 | gut | Fenstergeräusche jetzt auch bei 1:20 und 1:32 |
 | 43 | gut | ganze Mitschrift gegen das Drehbuch, nichts fehlt |
 | 44 | gut | keine neuen Stimmen |
