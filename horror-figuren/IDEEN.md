@@ -6,7 +6,6 @@
 | Idee | Kennwort | Zweig |
 |---|---|---|
 | Mama, warum siehst du so aus (Neubau) | mama | claude/langfilm-mama |
-| Mädchen, das sich nicht entscheiden kann | entweder | claude/kurz-entweder |
 | SCP-096, der Scheue | scp096 | claude/kurz-scp096 |
 | Eigenes Sirenen-Wesen | sirene | claude/kurz-sirene |
 
@@ -37,3 +36,4 @@ Danach die eigenen Bücher für den Plan bis 15.01.: gaestebuch, tunnel, stausee
 - **Virale Clips:** Frisch geflochten, Sie schläft doch neben dir, Er hat meine Schuhe, Wenn der Regen verstummt, Der Schacht
 - **Bestellung 26.12.:** Das vierte Date, Die Besichtigung, Dein Mann teilt seinen Standort, Menge: null
 - **Instagram-Reel Raunächte:** Letzte Raunacht
+- **Mädchen, das sich nicht entscheiden kann:** Entweder, oder (2:55, Short), geprüft am 27.12., `8d535334f4ac30b8590f56dd573d8d056a3e3880/horror-figuren/entweder.mp4`, liegt bei „Ungeplant“, wartet auf Alis Ja
