@@ -59,7 +59,7 @@ tr(TK + .06, ab('klinke_1', .35, 200, 6500, .15), .19, 'Klinke gedrueckt', .15);
 leg(fx, TK + .20, norm(rand(filt(k('turm_sturm')[int(3*SR):int(5.6*SR)], 110, 4500), .5, 1.0)), .14, .1)
 # ---- Auto: Tuer auf, zu, Licht an
 tr(TE + .53, ab('autotuer_1', .5, 90, 7000, .2), .24, 'Autotuer auf', -.1); tr(TE + 2.52, ab('taxi_autotuer_zu', .8, 60, 7000, .4), .34, 'Autotuer zu', .2); leg(fx, TE + 1.80, norm(filt(st('stoff', .8, 1.4, .05, .2), 250, 4500)), .09)
-tr(a('LICHT', .42), ab('lichtschalter_2', .25, 200, 7000, .1), .22, 'Scheinwerfer an'); leg(fx, a('LICHT', .5), norm(rand(filt(k('drone_dunkel')[int(5*SR):int(8.4*SR)], 45, 900), .25, 1.6)), .10)
+tr(a('LICHT', .10), ab('taxi_gurt_klickt', .3, 200, 7000, .1), .20, 'Gurt rastet ein', -.1); tr(a('LICHT', .42), ab('lichtschalter_2', .25, 200, 7000, .1), .22, 'Scheinwerfer an'); leg(fx, a('LICHT', .5), norm(rand(filt(k('drone_dunkel')[int(5*SR):int(8.4*SR)], 45, 900), .25, 1.6)), .10)
 leg(fx, a('KOEPFE', .60), norm(rand(filt(k('knochen_brechen_1')[int(anschlag(k('knochen_brechen_1'))*SR):][:int(.7*SR)], 200, 4500), .01, .4)), .10); leg(fx, a('KOEPFE', .60), norm(rand(filt(k('geigen_reissen_2')[:int(1.3*SR)], 300, 5500), .02, .9)), .08)
 # ---- Wasser laeuft durch die Tueren
 WS = rms(filt(k('wasser_schiesst_1'), 200, 5000)); teppich(fx, WS, a('STILL3', .1), T3 - 1.05, [(a('STILL3', .1), .2), (T3 - 1.1, 1)], .008, 1, .3, .2, .1); teppich(fx, WS, T3 + 1.0, D, [(T3 + 1, .7), (W_ - .1, 1), (W_, .5), (D, .6)], .013, 4, .2, .4, .2)
