@@ -2,6 +2,7 @@
 
 **Titel:** Du gibst wenig Geld aus? Das steckt WIRKLICH dahinter (7 Zeichen)
 **Thumbnail:** `thumb/thumbnail.png` (Regel 12, Idee 5: Augen verdeckt)
+**Stand:** Entwurf in Metricool (nur YouTube), Platzhalter 8.1.2027 17:00, noch nicht freigegeben. Das Original in 1080p (319 MB) liegt in Metricool, hier nur `video_720p.mp4`.
 
 ## Beschreibung
 
