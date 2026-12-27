@@ -53,6 +53,6 @@ Gilt für jedes neue Video und geht jeder älteren Anleitung vor. Diese Fassung 
 - Gegenstände fest mit dem Handknochen verbinden, eigener Griff je Gegenstand. Hände und Füße über Zielpunkte steuern (IK). Gute Griffe, Gänge und Gesichter speichern und wiederverwenden.
 - Vor dem großen Rechnen eine kleine Vorschau mit wenigen Bildern je Einstellung ansehen, vor allem dort, wo eine Hand etwas oder das Gesicht berührt. Zu schwierig? Dann einfacher planen.
 
-## Was an der Technik hier noch fehlt (vor dem nächsten neuen Film erledigen)
-- `engine/ton.py` berechnet Geräusche und Musik selbst. Das ist für neue Filme nicht mehr erlaubt: auf gespeicherte ElevenLabs-Dateien umstellen.
-- `engine/mimik.js` schätzt die Lautzeiten aus den Wortzeiten. Auf echte Lautzeiten aus der fertigen Stimme umstellen.
+## Ton und Lippen in der Technik (ab Film 41)
+- `engine/ton.py` nimmt ab Film 41 nur noch gespeicherte ElevenLabs-Klänge aus dem Ordner in der Umgebungsvariable `KLAENGE`. Filme 01 bis 40 behalten ihren alten Ton. Klänge nie in dieses öffentliche Repository legen.
+- `engine/lautzeiten.py <id>` misst nach `timing.py` die echten Lautzeiten in der fertigen Stimme und schreibt sie in `timing.json`. `m.reden(t,{worte:b.worte(0)})` nutzt sie von selbst.

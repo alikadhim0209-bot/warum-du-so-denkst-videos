@@ -1,4 +1,5 @@
-"""Mischt Stimme + selbst erzeugte Geräusche + leises Musikbett. python3 ton.py <id> ton.json aus.wav   |  python3 ton.py --liste"""
+"""Mischt Stimme, Geräusche und leise Musik. Ab Film 41 nur gespeicherte ElevenLabs-Klänge (Ordner: Umgebungsvariable KLAENGE), Filme 01 bis 40 behalten ihren alten Ton.
+python3 ton.py <id> ton.json aus.wav   |  python3 ton.py --liste (gespeicherte Klänge)"""
 import sys,json,os,subprocess,zlib
 import numpy as np
 from scipy.signal import butter,sosfilt,fftconvolve
@@ -136,15 +137,52 @@ def musik(d,st,saat):
         if i%8==0:t=T(.3);s=sweep(95,45,.3,.4)*np.exp(-t/.08)*.9;o[p:p+len(s)]+=s
     return hall(lp(o,3800),.8,.2)[:int(d*SR)]
 def pegel(x,rms):return x/(np.sqrt(np.mean(x**2))+1e-9)*rms
+# ===== Ab Film 41: nur gespeicherte ElevenLabs-Klänge. Ordner in der Umgebungsvariable KLAENGE (nie in dieses öffentliche Repository legen)
+# Eintrag im Film: {klang:'alltag-tuer_zu',ab:{satz,wort},versatz,vol,von,dauer|bis:{satz,wort},schleife,rein,raus,tempo}; Musik: film.musik='musik-verspielt_1'
+MUSIK={'neugier':'musik-verspielt_1','lustig':'musik-verspielt_2','spannung':'musik-spannung_1','dunkel':'musik-spannung_2'}
+def ordner():
+    o=os.environ.get('KLAENGE','')
+    if not os.path.isdir(o):raise SystemExit('KLAENGE zeigt auf keinen Ordner mit den gespeicherten ElevenLabs-Klängen')
+    return o
+def lade(n,tempo=1):
+    f=next((f'{ordner()}/{n}{e}' for e in ('.mp3','.ogg','.wav') if os.path.exists(f'{ordner()}/{n}{e}')),None)
+    if not f:raise SystemExit(f"Klang '{n}' ist nicht gespeichert")
+    r=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','1','-ar',str(int(SR/tempo)),'-'],capture_output=True,check=True).stdout;return np.frombuffer(r,'<f4').astype(float)
+def laut(x):  # lautestes Zehntel in Fenstern von 50 ms, damit kurze und lange Klänge vergleichbar sind
+    k=int(.05*SR);w=np.sqrt(np.mean(np.pad(x,(0,-len(x)%k)).reshape(-1,k)**2,1));w=np.sort(w)[::-1];return w[:max(1,len(w)//10)].mean()+1e-9
+def schleife(x,n):  # nahtlos wiederholen, mit weicher Überblendung
+    f=min(int(.4*SR),len(x)//4);r=np.linspace(0,1,f);o=x.copy()
+    while len(o)<n:o=np.concatenate([o[:-f],o[-f:]*np.sqrt(1-r)+x[:f]*np.sqrt(r),x[f:]])
+    return o[:n]
+def neu(p,i,v,n):
+    fx=np.zeros(n+SR*8);bett=np.zeros(n)
+    for e in p['ton']:
+        if 'klang' not in e:raise SystemExit(f"Ab Film 41 nur gespeicherte Klänge (klang:'…'), gefunden: {e}")
+        s=lade(e['klang'],e.get('tempo',1))[int(e.get('von',0)*SR):];a=max(0,int(e['zeit']*SR));d=e['bisZeit']-e['zeit'] if e.get('bisZeit') is not None else e.get('dauer');s=s/laut(s)
+        if d:
+            m=int(d*SR)
+            s=schleife(s,m) if e.get('schleife') and m>len(s) else s[:m]
+        raum=e['klang'].startswith('raum-') or '-amb_' in e['klang'];s=fade(s,min(e.get('rein',.35 if raum else .003),len(s)/SR/2),min(e.get('raus',.35 if raum else .04),len(s)/SR/2))
+        if a>=n:continue
+        s=s[:len(fx)-a]
+        if raum:s=s[:n-a];bett[a:a+len(s)]+=s*e.get('vol',.5)*.045
+        else:fx[a:a+len(s)]+=s*e.get('vol',.5)*.20
+    st=p['stimmung'];env=lp(np.abs(v),4);env=np.clip(env/(env.max()+1e-9)*1.6,0,1);m=np.zeros(n)
+    if st!='ohne':m=schleife(lade(MUSIK.get(st,st)),n);m=pegel(m,.022)*(1-.5*env)
+    fx=fx[:n];spitze=np.abs(fx);fx=np.where(spitze>.55,np.sign(fx)*(.55+np.tanh((spitze-.55)*2)/4),fx)
+    return v*.95+fx*(1-.3*env)+bett*(1-.35*env)+m
+def schreibe(x,aus):
+    ende=int(.3*SR);x[-ende:]*=np.linspace(1,0,ende);x=np.tanh(x*1.05)/1.05;x=x/max(1,np.abs(x).max()/.95);wavfile.write(aus,SR,(np.stack([x,x],1)*32767).astype(np.int16))
 def main():
-    if sys.argv[1]=='--liste':print(' '.join(sorted(G)));return
+    if sys.argv[1]=='--liste':print(' '.join(sorted(os.path.splitext(f)[0] for f in os.listdir(ordner()) if f.endswith(('.mp3','.ogg','.wav')))) if '--alt' not in sys.argv else ' '.join(sorted(G)));return
     i,tj,aus=sys.argv[1:4];W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');p=json.load(open(tj));d=p['dauer'];n=int(d*SR)
     raw=subprocess.run(['ffmpeg','-v','error','-i',f'{W}/videos/{i}/stimme.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout;v=np.frombuffer(raw,'<f4').astype(float);v=np.pad(v,(0,max(0,n-len(v))))[:n]
+    if int(i[:2])>40:x=neu(p,i,v,n);return schreibe(x,aus)
     fx=np.zeros(n+SR*4)
     for e in p['ton']:
         if e['sfx'] not in G:raise SystemExit(f"Geräusch '{e['sfx']}' gibt es nicht. Vorhanden: {' '.join(sorted(G))}")
         s=G[e['sfx']]();s=fade(s/np.abs(s).max(),.001,.01)*e.get('vol',.5)*.42;a=max(0,int(e['zeit']*SR))
         if a<n:fx[a:a+len(s)]+=s[:len(fx)-a]
     m=pegel(musik(d,p['stimmung'],zlib.crc32(i.encode())),.02);env=lp(np.abs(v),4);env=env/(env.max()+1e-9);m*=1-.45*np.clip(env*1.6,0,1)
-    x=v*.95+fx[:n]+m;ende=int(.3*SR);x[-ende:]*=np.linspace(1,0,ende);x=np.tanh(x*1.05)/1.05;x=x/max(1,np.abs(x).max()/.95);wavfile.write(aus,SR,(np.stack([x,x],1)*32767).astype(np.int16))
+    schreibe(v*.95+fx[:n]+m,aus)
 if __name__=='__main__':main()

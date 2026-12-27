@@ -76,7 +76,8 @@ import * as W from 'welt';
 const LENA={gesicht:'Mirela',outfit:'warnweste',hut:{form:'bauhelm',farbe:'#f4f4f4'}};
 
 export default {
-  stimmung:'neugier',                       // Musikbett: neugier|spannung|lustig|dunkel
+  stimmung:'neugier',                       // Look und Musik: neugier|spannung|lustig|dunkel
+  musik:'musik-verspielt_1',                // ab Film 41, gespeicherter Klang; 'ohne' = keine Musik
   szenen:[
     {name:'Zeigt auf uns', ab:{satz:0}, bau(b){
       const w=W.strasseStadt(b,{stand:'gehweg',zeit:'mild'}), m=new Mensch(LENA); b.add(m);
@@ -107,10 +108,12 @@ export default {
       return t=>{ s.scale.setScalar(Math.max(.001,feder(t/.4))); b.kamera([0,1.4,3-.1*t],[0,1.2,0],36,{t}); };
     }}
   ],
-  ton:[{sfx:'whoosh',ab:{satz:1},vol:.5,versatz:-.1},{sfx:'ding',ab:{satz:2},vol:.5}]
+  // ab Film 41 nur gespeicherte Klänge (Liste: python3 engine/ton.py --liste)
+  ton:[{klang:'raum-einkaufsstrasse',ab:{satz:0},bis:{satz:2},schleife:true,vol:.6},{klang:'effekt-whoosh_sanft',ab:{satz:1},vol:.5,versatz:-.5},{klang:'effekt-ding',ab:{satz:2},vol:.5}]
 };
 ```
 
+- **Ton ab Film 41:** Eintrag `{klang, ab:{satz,wort}, versatz, vol, von, dauer | bis:{satz,wort}, schleife, rein, raus, tempo}`. `von` = Stelle in der Datei, ab der gespielt wird, `rein`/`raus` = weich ein- und ausblenden in s. `raum-…` und `…-amb_…` werden von selbst leise ins Bett gelegt (`vol` .4 bis 1). Alles, was man sieht, hört man auch: je Szene ein Raumklang und die Geräusche der Handlung, genau auf das Bild gelegt. Der Klang trifft oft nicht bei 0 s, sondern später: Höhepunkt der Datei messen und `versatz` danach setzen.
 - **Der Tick darf sich nichts merken:** alles nur aus `t` berechnen, Bilder werden parallel und in beliebiger Reihenfolge gerendert. Kein `Math.random`, kein `Date`; stattdessen `zufall(i,s)`.
 - `ab:{satz,wort,nr,versatz}`: `wort` ist ein Wortanfang im Satz, `nr` das wievielte Vorkommen (ab 0). Die Szene beginnt 0,06 s vor dem Wort, Szene 0 bei 0.
 - In `bau`: `b.zeit(satz,wort,nr)` = Zeitpunkt in Szenensekunden, `b.dauer` = Szenenlänge, `b.worte(satz)` = Wortzeiten für `m.reden`.
