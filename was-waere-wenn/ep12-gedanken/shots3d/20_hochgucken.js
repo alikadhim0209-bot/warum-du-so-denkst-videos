@@ -1,6 +1,6 @@
 // "Zwei Finger an den Schirm. Hoch." Papa guckt zum ersten Mal hin und sieht sich selbst.
 module.exports = (S, X) => { const { denk, schirm, kegel } = require('./_gedanke.js')(X);
-  S(26, 'maisnacht_a', { amb: [.90, .94, 1] }, k => { k.cam([960, 540, 1]); k.fg();
+  S(13, 'maisnacht_a', { amb: [.90, .94, 1] }, k => { k.cam([960, 540, 1]); k.fg();
     kegel(k, [0, 1, 2, 3, 4, 5].map(i => { const p = k.a('lampe' + i), s = [-1, -.45, .45, 1, -1, 1][i]; return [p.x, p.y, p.x + s * 330, p.y + (i < 4 ? 640 : 380), i < 4 ? 190 : 130, .55]; }), .30, 70);
     denk(k, { kopf: [560, 505], w: 400, h: 190, hoch: 70, mitte: [560, 238], wolke: 1, farbe: '215,232,255', a: .5, mal: () => {} });
     const q = k.actor('papa', { sp: { hat: undefined }, at: [470, 338, 118], ruhig: true, dreh: -20, pitch: .6, look: [0, 1], emo: 'neutral', arms: 'down', shadow: false, strich: .6 }); schirm(k, q, -20, .95);

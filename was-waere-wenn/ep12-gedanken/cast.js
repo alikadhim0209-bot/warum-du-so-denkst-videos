@@ -4,7 +4,7 @@ const E1 = require('../ep01-ein-bein/cast.js');
 const DU = { ...E1.du13, voice: 'DU', free: true, plaster: undefined, bags: .35, freckles: 1, pants: '#7397dc' }; // helle Jeans: Beine muessen sich vom Acker abheben
 const PAPA = { ...E1.papa, voice: 'PAPA', hat: 'cap', hatC: '#3f8a4e', plaster: undefined, nasenPflaster: true, outfit: 'overall', top: '#fff0cf', over: '#2f5f7a', pants: '#2f5f7a', shoes: '#4a2f22' };
 const ALLE = {
-  du: DU, du4: { ...DU, bags: .2, build: 'toddler', h: 1.05 }, du7: { ...DU, bags: .3, build: 'kid', h: 1.25 }, du9: { ...DU, bags: .3, build: 'kid', h: 1.32 }, du11: { ...DU, build: 'kid', h: 1.45 },
+  du: DU, du4: { ...DU, freckles: undefined, bags: .2, build: 'toddler', h: 1.05 }, du7: { ...DU, bags: .3, build: 'kid', h: 1.25 }, du9: { ...DU, bags: .3, build: 'kid', h: 1.32 }, du11: { ...DU, build: 'kid', h: 1.45 },
   papa: PAPA, papafrei: { ...PAPA, hatC: '#3f8a4e' }, mama: E1.mama, jule: { ...E1.jule14, voice: 'JULE' }, jule7: { ...E1.jule10, voice: 'JULE' },
   brandt: E1.brandt, becker: E1.becker, buergermeister: { ...E1.buergermeisterin, voice: 'BUERGERMEISTER' }, aerztin: E1.aerztin, bote: { ...E1.fahrer, voice: 'PAKETBOTE' },
   maedchen: { ...E1.kind2, voice: 'MAEDCHEN', h: 1.2, build: 'toddler', shorts: 0, outfit: 'dress', top: '#ffd23e', shoes: '#e8453c', seed: 61 },

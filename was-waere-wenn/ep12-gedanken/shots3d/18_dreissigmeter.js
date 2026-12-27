@@ -1,5 +1,5 @@
 module.exports = (S, X) => { const { schein, kegel } = require('./_gedanke.js')(X);
-  S(2, 'maisnacht_b', k => { k.cam([960, 540, 1]);
+  S(1, 'maisnacht_b', k => { k.cam([960, 540, 1]);
     const b = k.a('baer'), m = k.a('masch'), h = 30 * b.ppm; // 30 m hoch, steht mit den Fuessen IM Mais: die Reihen davor liegen im Vordergrund (k.fg)
     k.draw(c => { schein(c, b.x, b.y - h * .52, h * 1.35, '205,228,255', .42); });
     k.prop('denkbaer', { at: [b.x, b.y, 400], s: h / 1000, shadow: false, lw: 1.0 });
