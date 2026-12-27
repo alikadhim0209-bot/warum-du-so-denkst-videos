@@ -1,6 +1,6 @@
 # Nachahmer, zweite Runde: ganze Analyse von 1930482
 
-Stand: Standbilder zur Freigabe, der Film selbst ist noch nicht neu gerechnet. „Neu“ = so ist es im umgebauten Film.
+Stand: fertig gerechnet und geprüft. „Neu“ = so ist es im fertigen Film. Punkte 1 bis 55 einzeln in `nachahmer-abnahme.md`, Bilder in `nachahmer-v2/`.
 
 ## Tabelle je Einstellung (alter Film)
 Du trägst überall den Rucksack, Narbe links. Der Nachahmer hat keinen Rucksack, Narbe rechts (Spiegelbild).
@@ -50,7 +50,6 @@ Du trägst überall den Rucksack, Narbe links. Der Nachahmer hat keinen Rucksack
 ## Bewusst gelassen
 - Er sitzt am Tisch und hängt gleich danach über der Haustür, später steht er an jedem Fenster. Das ist Absicht: Er ist überall zugleich.
 - Beim Eintreten ist zwischen Türschwelle und Flur ein Schnitt.
-- Das Pflaster ist klein, in dieser Größe erkennt man es nur knapp. Das Pusten macht die Szene klar.
 
 ## Regel 55 (man darf nicht erkennen, dass es KI ist)
 - Die Familie lag nur mit flachen Händen am Tisch. Jetzt essen Mutter, Opa und Schwester mit der Gabel, jeder in eigenem Takt, und kauen. Wer erschrickt, hält inne oder legt die Gabel auf den Teller. Danach bewegen sich die Hände leicht und verschieden.
@@ -58,9 +57,10 @@ Du trägst überall den Rucksack, Narbe links. Der Nachahmer hat keinen Rucksack
 - Handy: Daumen und Finger liegen herum, es bleibt aufrecht.
 - Starr bleiben nur der Nachahmer und die Figuren an den Fenstern, das ist Absicht.
 
-## Noch offen
-- FEHLERLISTE Nr. 1 bis 55 einzeln durchgehen, das ist noch nicht gemacht.
-- Kauen, Gabel und Schritte sind bisher nur an Standbildern geprüft, nicht in Bewegung.
-- Schnee hat noch glatte Kanten an Dach, Wall und Schneemann.
-- Neu rechnen nach der Freigabe, dann Handstellen mit 8 Bildern pro Sekunde ansehen.
-- Ton: neue Geräusche für Tür, Hinsetzen und Aufstehen setzen, alle Sätze am fertigen Film nachhören, Schrecke und Herz neu messen.
+## Nach der Freigabe noch behoben
+- Straße im Fensterglas, Tischbein und Füße, Nagel, helles Pflaster, gespitzter Mund, Arm bei der Flucht, Gesicht des Hängenden, Tischbeine unter der Decke, Tellerbild mit Zahlen neben den Tellern, weiche Reifenspuren und Schneekanten.
+- Flucht ist echtes Rennen, der Hängende rutscht nach.
+- Grauer Schleier über Haaren und Gesichtern: Er kam von der Fensterscheibe und von der Atemwolke.
+- Hand vor dem Mund, Schatten wie ein Bart am Handy.
+- Ton: Besteck, Klinke, Aufstehen, Hinsetzen, Ritzen, Pusten, Fußdrehung.
+- Titelbilder neu: Schwester sitzt am Platz, Uhrzeit passt zum Film.

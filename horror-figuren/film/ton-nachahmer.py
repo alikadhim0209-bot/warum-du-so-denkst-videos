@@ -31,7 +31,7 @@ E = SC.index
 innen0, innen1, gart0, gart1, aus_ = schn(a('flur')), schn(LT), schn(a('garten')), schn(a('N1')), schn(LT)
 wi = rms(filt(k('wind'), 110, 1700)); wd_ = rms(filt(k('wind'), 60, 420)); uh = rms(filt(k('wanduhr'), 250, 7000)); of = rms(filt(k('turm_ofen'), 160, 5000)); re = rms(filt(k('restaurant_1'), 200, 3000)); fr = rms(filt(k('friedhof_1'), 900, 8000))
 teppich(amb, wi, 0, innen0, [(0, 1), (7, .8), (T1 - 1.1, .6), (T1, .6), (innen0, 1)], .0095, 2); teppich(amb, wi, aus_, D, [(aus_, 1.2), (WT, .9), (T4 - 1.4, .5), (T4, .5), (T4 + 1.5, 1.2), (D, 1.1)], .0100, 9)
-leiser = [(0, .25), (4.7, .30), (4.8, .8), (7.8, .8), (7.9, .0), (innen0, 0), (D, 0)]   # durchs Fenster gehoert; ab hebt+1.0 essen alle nicht mehr
+leiser = [(0, .25), (4.7, .30), (4.8, .8), (a('hebt', .45), .8), (a('hebt', .75), .0), (innen0, 0), (D, 0)]   # durchs Fenster gehoert; ab hebt+1.0 essen alle nicht mehr
 teppich(amb, filt(re, 150, 1100), 0, 7.95, leiser, .0100, 1, -.2)
 for t0, t1 in ((innen0, gart0), (gart1, innen1)):
     teppich(amb, uh, t0, t1, [(t0, .7), (a('teller'), .8), (HT, 1.1), (T2 - 1.3, 1.5), (T2 - .1, 1.5), (gart0, .8), (a('still'), 1.5), (a('boden'), 1.5), (a('E6'), .8), (T3 - 1.2, 1.2), (t1, .8)] if t0 == innen0 else [(t0, .8), (a('still'), 1.6), (a('boden'), 1.5), (a('E6'), .8), (T3 - 1.2, 1.2), (t1, .8)], .0060, .3, -.3); teppich(amb, of, t0, t1, [(t0, .7), (t1, .7)], .0040, 2, -.4); teppich(amb, wd_, t0, t1, [(t0, .5), (t1, .6)], .0050, 5, .3)
@@ -40,21 +40,24 @@ teppich(amb, fr, gart0, gart1, [(gart0, 1), (gart1, 1)], .0060, 1, .2, .3, .2)
 so = lambda t, g, p=0.: leg(fx, t, norm(filt(st('stoff', .85, 1.35, .03, .2), 300, 5000)), g, p)
 gl = lambda i: ab_(f'weinglas_{1 + i % 4}', .5, aus=.35); hz = ab_('schritt_holz_2', .22)
 au = rms(filt(k('auto_innen'), 60, 1400)); teppich(wes, au, 0, 2.3, [(0, .9), (.35, 1.2), (.9, .8), (1.5, .3), (2.3, .05)], .020, 1, .1, .1, .2)   # der Wagen faehrt quer durchs Bild
-tr(a('hebt', 1.02), norm(filt(gl(1), 700, 9000)), .13, 'Alle legen das Besteck hin', -.1); tr(a('hebt', 1.10), norm(filt(gl(2), 900, 9000)), .08, None, .2)
+gs = [norm(st('geschirr_tablett_1', t - .02, t + .22, .003, .12)) for t in (2.7, 3.8, 4.2, 11.1, 11.4)]   # einzelne kleine Beruehrungen von Besteck und Teller
+def besteck(t0, t1, hell, g, sch_=.8, pan=0.): z = np.random.default_rng(int(t0*10)); [tr(t, filt(gs[int(z.integers(5))], 250, hell), g*z.uniform(.6, 1), None, pan + z.uniform(-.25, .25)) for t in np.arange(t0, t1, sch_) + z.uniform(-.12, .12, len(np.arange(t0, t1, sch_)))]
+besteck(4.95, a('hebt', .4), 2600, .05, .7); besteck(a('flur', .4), a('N0') - .2, 2400, .035); besteck(a('N0', .1), a('dreh', .2), 8000, .075, .62)
+tr(a('hebt', .5), filt(gs[3], 300, 5000), .10, 'Alle Gabeln bleiben stehen', -.1); tr(a('dreh', .75), filt(gs[4], 300, 8000), .11, 'Alle legen das Besteck hin', -.2); tr(a('dreh', .88), filt(gs[1], 300, 8000), .08, None, .2)
 so(w('E1', 0, .05), .06); [so(w('E1', 0, .3 + .1*i), .02) for i in range(2)]
 S = Schritte(KL); L = [q for q in json.load(open(B + '/schritte.json')) if q[1] == 'du']; oh = set(); L = [q for q in L if not (round(q[0], 2) in oh or oh.add(round(q[0], 2)))]
 schnee = lambda t: t < innen0 or t > innen1
 EV += S.setze(fx, [q for q in L if schnee(q[0]) and q[4] != 'rennen'], boden='schnee', laut=.075); EV += S.setze(fx, [q for q in L if not schnee(q[0])], boden='holz', laut=.080)
-for i, q in enumerate(q for q in L if q[4] == 'rennen'): S.setze(fx, [q], boden='schnee', laut=.20); tr(q[0], norm(filt(hz, 45, 500)), .13, 'rennt im Schnee', .1)
-tr(schn(a('flur')) + .06, ab_('tuer_zu', .8, aus=.4), .10, None, .4)
-so(w('E2', 6, .3), .04); tr(a('dreh', .28), norm(filt(ab_('stuhl_1', .7, aus=.3), 150, 5000)), .12, 'Alle drehen sich um', -.1); so(a('dreh', .1), .06); tr(a('dreh', .75), norm(filt(ab_('stuhl_2', .6, aus=.3), 150, 5000)), .09, 'Schwester steht auf', .2)
+for i, q in enumerate(q for q in L if q[4] == 'rennen' and q[0] > schn(LT) + .15): S.setze(fx, [q], boden='schnee', laut=.20); tr(q[0], norm(filt(hz, 45, 500)), .13, 'rennt im Schnee', .1)
+so(a('E1', 4.75), .05, .1); tr(a('E1', 5.22), ab_('klinke_2', .4), .15, 'Hand drueckt die Klinke', .2); tr(a('E1', 5.45), norm(filt(ab_('diele_knarrt', .7, aus=.3), 300, 4000)), .07, 'Haustuer geht auf', .2); tr(schn(a('flur')) + .06, ab_('tuer_zu', .8, aus=.4), .10, None, .4)
+so(w('E2', 6, .3), .04); so(w('E2', 8, .1), .05, .2); tr(a('dreh', .22), norm(filt(ab_('diele_knarrt', .5, aus=.3), 200, 3500)), .06, 'Alle drehen sich um', -.1); so(a('dreh', .1), .07); tr(a('teller', 1.42), norm(filt(ab_('stuhl_1', .7, aus=.3), 150, 5000)), .11, 'Er steht vom Platz auf', -.1); so(a('teller', 1.6), .05); so(a('wand', .55), .05); tr(a('wand', 1.45), norm(filt(ab_('stuhl_2', .6, aus=.3), 120, 4000)), .10, 'Er setzt sich wieder', -.1)
 for i in range(5): tr(a('teller', .35 + .34*i), tief(gl(0), 1/(1 + .06*i)), .12 + .02*i, f'Teller {i + 1}', -.3 + .15*i)
 so(HT + .3, .05, .3); so(HT + .55, .05, -.3)
 tr(T2 - 1.35, norm(filt(ab_('diele_knarrt', .8, aus=.3), 200, 3000)), .07, 'Diele knarrt vor dem Spiegel')
-tr(a('garten', 3.35), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .13, 'Nagel ritzt die Hand', -.1)
-tr(a('still', 3.5), norm(filt(ab_('diele_knarrt', .9, aus=.4), 90, 1800)), .10, 'Etwas unter dem Tisch', .1)
-tr(a('still', 4.43), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .22, 'Der Fuss dreht sich weiter', -.1)
-stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .55), rand(stu[int(.055*SR):], .004, .02), .14, 'Er steht langsam auf', -.1)
+tr(a('garten', 1.55), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .15, 'Nagel ritzt die Hand', -.1); [tr(a('garten', q), norm(filt(st('lippen_blasen_1', .85, 1.35, .06, .2), 500, 6000)), .085, 'Mama pustet' if i == 0 else None, .15) for i, q in enumerate((2.95, 4.15))]
+tr(a('still', 3.3), norm(filt(ab_('diele_knarrt', .9, aus=.4), 90, 1800)), .10, 'Etwas unter dem Tisch', .1)
+tr(a('still', 4.02), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .22, 'Der Fuss dreht sich weiter', -.1)
+stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .20), rand(stu[int(.055*SR):], .004, .02), .14, 'Er steht langsam auf', -.1)
 kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]
 tr(KT + 1.05, ab_('klinke_2', .4), .16, 'Hand an der Klinke', .2); tr(KT + 1.45, ab_('klinke_ruettelt', .5, aus=.2), .13, 'Klinke klemmt', .2)
 for i, t in enumerate((T3 + 1.25, T3 + 1.7, T3 + 2.15)): tr(t, norm(kn[i % 2]), (.36, .15, .15)[i], 'Sein Kopf knackt herum', -.1)
@@ -62,7 +65,7 @@ tr(schn(LT) + .04, ab_('tuer_knallt', .9, aus=.4), .26, 'Tuer fliegt auf', .3)
 so(a('waehlt', .1), .05)
 pi_ = norm(filt(ab_('handy_vibriert', .5, aus=.2), 300, 3400))
 tr(a('waehlt', .75), norm(filt(hz, 1200, 8000)), .05, 'Finger waehlt'); tr(a('waehlt', 1.05), norm(filt(st('telefon_klingelt', .0, .9, .02, .1), 350, 3000)), .06, None, -.1)
-so(WT + 2.2, .05); tr(a('schluss', .12), norm(filt(hz, 900, 7000)), .07, 'Handy rutscht aus der Hand', .1)
+so(WT + 2.2, .05); so(T4 + .75, .05, .1)
 # ---- Atem: nur wo man ihn sieht oder hoert
 puf = AT.zerlege(lade(f'{KL}/keuchen_mann.ogg') if os.path.exists(f'{KL}/keuchen_mann.ogg') else lade(f'{KL}/atem_mann.ogg')); r = np.random.default_rng(4)
 def puste(t, d, g, z=at, f=1.): s, m = puf[1][int(r.integers(len(puf[1])))]; leg(z, max(0, t + d*.45 - m/SR), tief(filt(s, 300, 4200), f), g); s, m = puf[0][int(r.integers(len(puf[0])))]; leg(z, max(0, t - .32 - m/SR), tief(filt(s, 400, 5000), f), g*.45)
@@ -95,7 +98,7 @@ def schlaege(x):   # Zeiten der einzelnen Schlaege fuer herzpruefe.py
 json.dump(schlaege(hs.mean(1)), open(B + '/herz.json', 'w'))
 stoer = norm(filt(st('schrei_verzerrt_1', .2, .55, .004, .03), 500, 7000)); tr(HT + 4.42, np.sign(stoer)*np.abs(stoer)**.6, .20, 'Bildstoerung, sein Gesicht')
 for d in (1.55, 1.71): tr(a('schluss', d), norm(filt(hz, 2200, 9000)), .09, 'Laterne flackert' if d < 1.6 else None, -.2)
-for z, r_ in ((mus, .06), (amb, .25), (hs, .12), (at, .1)): leer(z, a('still', 4.40), .75, .30, r_)   # fast still vor dem Knacken
+for z, r_ in ((mus, .06), (amb, .25), (hs, .12), (at, .1)): leer(z, a('still', 3.99), .60, .30, r_)   # fast still vor dem Knacken
 for t, d in V: leer(hs, t, d, .04); leer(mus, t, d, .04); leer(at, t, min(d, .6), .4); leer(fx, t, min(d, .45), .1); leer(wes, t, min(d, .45), .1); leer(amb, t, min(d, 1.4), .3, .30)
 # ---- Schreckmomente: jeder mit eigenem Klang, der letzte ist der staerkste
 kurz = lambda x: x[max(0, int((anschlag(x) - .03)*SR)):][:int(3.2*SR)]
