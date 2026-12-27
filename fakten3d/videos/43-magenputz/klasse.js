@@ -122,5 +122,5 @@ export function mitschueler(b,i,{stuhl=true}={}){const p=PLAETZE[i],m=new Mensch
     else if(p.art==='arm')auflegen(m,'l',V(p.x+.08,TH,p.z+.40),{f:[-.98,-.05,.25]});
     else if(ab>0){const L=(a,c)=>a.map((x,j)=>lerp(x,c[j],ab)),wr=V(p.x+.135,TH+.026,p.z+.47).add(m._r_(.62,.06,-.75).normalize().multiplyScalar(.085)).lerp(m._p(.20,1.02,.33),ab);wr.y+=.05*sin(PI*ab);m.hand('l',wr,{finger:m._r_(...L([-.62,-.06,.75],[-.15,1,.15])),flaeche:m._r_(...L([0,-1,-.08],[-.35,0,1])),ellbogen:m._r_(...L([.9,-.25,-.35],[.7,-1,-.2]))});m.finger('l',.14,{dau:.1,spreiz:.3*ab})}
     else auflegen(m,'l',V(p.x+.135,TH,p.z+.47),{f:[-.62,-.06,.75]});
-    if(blick&&h>.25)m.schau(blick,.85);else m.schau([PX.x,TH,PX.z],.35);
-    if(mimik)m.mimik(mimik,mst,{t:T0+ph});else m.mimik('konzentriert',.75,{t:T0+ph});if(extra)extra(m,t);return this}}}
+    if(blick)m.schauFolge(h,[[-9,[PX.x,TH,PX.z],.35],[.08,blick,.85,.62]]);else m.schau([PX.x,TH,PX.z],.35);
+    if(mimik&&h>=.5)m.mimik(mimik,mst,{t:T0+ph});else if(mimik&&h>.06)m.mimikFolge(h,[[-9,'konzentriert',.75],[.06,mimik,mst,.42]]);else m.mimik('konzentriert',.75,{t:T0+ph});if(extra)extra(m,t);return this}}}

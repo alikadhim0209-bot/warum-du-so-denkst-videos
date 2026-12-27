@@ -66,7 +66,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
     // rechter Arm vor dem Mund: Ellenbeuge liegt am Mund, Hand an der linken Schulter
     {const S=m.k.oa_r.getWorldPosition(V()),a=m._r('oa_r').distanceTo(m._r('ua_r'))*m.scale.x,f=m._r('ua_r').distanceTo(m._r('ha_r'))*m.scale.x,vo=V(0,0,1).applyQuaternion(m.k.kopf.getWorldQuaternion(new T.Quaternion())),mu=m.k.kopf.localToWorld(V(0,MY,.10)).addScaledVector(vo,.072).add(V(-.015,-.044+.034*c,0)),d=mu.clone().sub(S).normalize(),E=S.clone().addScaledVector(d,a),W2=E.clone().addScaledVector(V(.90,.10,.16).normalize(),f*.985);const zu=W2.clone().lerp(m._p(.02,.90,.30),sen),mi=S.clone().lerp(W2,.5),po=E.sub(mi).lerp(m._r_(-.9,-.5,-.1),sen);m.hand('r',zu,{finger:m._r_(1,.12,.10),flaeche:m._r_(.1,-.35,-1),ellbogen:po});m.finger('r',.35,{dau:.2})}
     if(sen>.5)bauchhalten(m,T0,g,{n:'r'});
-    m.schau(lau>.5?[lerp(-.3,1.3,stufe(1.75,1.9,t)),lerp(.72,1.05,stufe(1.7,1.85,t)),.8]:[-.2,.95,.8],lau>.5?.75:.35);m.mimikFolge(t,[[0,'anstrengung',1.1],[1.2,'schock',1.15,.08],[1.9,'verlegen',1.2,.2]]);
+    m.schauFolge(lau,[[-9,[-.2,.95,.8],.35],[0,[lerp(-.3,1.3,stufe(1.75,2.0,t)),lerp(.72,1.05,stufe(1.7,1.95,t)),.8],.75,1]]);m.mimikFolge(t,[[0,'anstrengung',1.1],[1.2,'schock',1.15,.08],[1.9,'verlegen',1.2,.2]]);
     l.rotation.y=PI*.1;l.position.set(.62,0,-3.7);l.stehen(T0);l.schau([0,1.1,0],.9);l.mimik('skeptisch',.9,{t});
     const w=kf(t,[[1.80,0],[1.92,.14],[1.98,.14],[2.10,.27],[2.17,.27],[2.32,.40]]);
     o.alle(T0,i=>i===6?{heb:stufe(1.35,1.55,t),blick:[.05,.95,.15],mimik:'schock',mst:.8,weg:[Math.max(0,w-.10)*.9,-Math.min(1,w/.27)*.27],lehn:-.10*stufe(1.4,1.7,t)}:{heb:.0});
@@ -78,7 +78,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
     // rechte Hand: Handfläche nach oben, „vielleicht“; danach zurück auf den Tisch
     const pr=V(-.10,TH+.028,.36).lerp(m._p(-.235,1.03,.40),z);m.hand('r',pr,{finger:m._r_(lerp(.45,-.55,z),lerp(-.05,.18,z),.85),flaeche:m._r_(.05,lerp(-1,1,z),lerp(-.05,.15,z)),ellbogen:m._r_(-.9,-.6,-.35)});m.finger('r',lerp(.16,.24,z),{dau:.15,spreiz:.2*z});
     if(ta<.02)bauchhalten(m,T0,g*.6,{n:'l'});else{const a=V(.135,TH+.030,.33),k=m.k.bauch2,u=m._r('bauch2'),p=k.localToWorld(V(.102,1.205,.140).sub(u));m.hand('l',p.lerp(a.clone().add(V(.03,.03*sin(ta*PI),0)),ta),{finger:m._r_(lerp(-.96,-.2,ta),-.05,lerp(.06,.95,ta)),flaeche:m._r_(-.05,-ta,ta-1),ellbogen:m._r_(1,-.4,-.35)});m.finger('l',.18)}
-    m.schau(t<1.7?[KEKS[0],KEKS[1],KEKS[2]]:[0,.8,.4],lerp(.20,.6,stufe(1.7,2,t)));m.mimikFolge(t,[[0,'ueberrascht',.7],[.55,'verschmitzt',1.1,.2],[1.75,'neugierig',1,.2]],{saat:2});
+    m.schauFolge(t,[[0,[KEKS[0],KEKS[1],KEKS[2]],.2],[1.68,[0,.8,.4],.6,.32]]);m.mimikFolge(t,[[0,'ueberrascht',.7],[.55,'verschmitzt',1.1,.2],[1.75,'neugierig',1,.2]],{saat:2});
     l.rotation.y=.2;l.position.set(.62,0,-3.7);l.stehen(T0);l.mimik('skeptisch',.7,{t});o.alle(T0,i=>({heb:i===6?1-stufe(.2,.8,t):0,blick:[0,1.1,.1],weg:i===6?[.27,-.27]:[0,0]}));o.wasser(T0,g);
     const k2=m.k.bauch2,u2=m._r('bauch2'),bz=k2.localToWorld(V(0,1.17,.13).sub(u2));b.fokus(t<1.95?[-.02,1.14,.18]:null,{blende:.8});
     fahre(b,t,t=>{const e=Math.pow(clamp((t-1.92)/.58),2.2),s=stufe(0,1.9,t);return[mix([lerp(-.30,-.18,s),lerp(1.24,1.22,s),lerp(1.40,1.30,s)],[bz.x,bz.y+.01,bz.z+.03],e),mix([-.08,1.04,.18],[bz.x,bz.y,bz.z-.4],stufe(1.9,2.2,t)),lerp(43,46,e),0]});ma(0,1.25-.25*clamp((t-2.3)/.2),stufe(2.34,2.46,t))}}},
@@ -114,7 +114,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
 {name:'Schuhe',ab:{satz:7},bau(b){const o=klassenraum(b,{leute:[0,1,3,4,6]}),{m,l}=o;const X=.66,Z1=.30,HALT=1.16,v=.98;return t=>{const T0=t+VON[8],g=K.knurr(T0),u=Math.max(0,HALT-t),s=-(u>.3?v*(u-.15):v*u*u/.6)+3,z=Z1+3-s,dr=stufe(1.45,2.0,t);
     if(t<HALT-.02)gehe(l,s,X,z,PI);else{l.rotation.y=PI+(PI*.60)*dr;l.position.set(X+.05*dr,0,Z1);l.stehen(T0,{beugen:.26*dr})}
     l.schau([0,1.12,.12],.9*dr);l.mimikFolge(t,[[0,'neutral',1],[1.9,'skeptisch',1.25,.2]]);
-    sitz(m,T0,{beugen:.42,kopf:[-.1,0,0]});bauchhalten(m,T0,g);m.schau(t<2.35?[.75,1.62,.35]:t<2.75?[0,1.1,1.6]:[.75,1.62,.35],.72);m.mimik('luft_anhalten',.75,{t,rot:2.0});
+    sitz(m,T0,{beugen:.42,kopf:[-.1,0,0]});bauchhalten(m,T0,g);m.schauFolge(t,[[0,[.75,1.62,.35],.72],[2.30,[0,1.1,1.6],.72,.24],[2.74,[.75,1.62,.35],.72,.26]]);m.mimik('luft_anhalten',.75,{t,rot:2.0});
     o.alle(T0,i=>({}));o.wasser(T0,g*.9);b.fokus(t<1.5?[X,.08,z]:t<1.95?[GLAS[0],TH+.08,GLAS[2]]:[.3,1.35,.25],{blende:.7,tiefe:.3});
     fahre(b,t,t=>{const e=stufe(1.32,2.25,t),d=clamp((t-2.2)/1);return[[lerp(.44,.30,e),lerp(.13,1.36,Math.pow(e,.9)),lerp(1.62,2.12-.52*d*d,e)],[lerp(.66,.34+.01*d,e),lerp(.10,1.17+.12*d*d,e),lerp(.05,.1,e)],lerp(42,50,e),lerp(.03,0,e)]},{schuettel:0})}}},
 
@@ -124,7 +124,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
     // rechte Hand holt den Keks vom Mäppchen hinter das Heft
     const kp=V(...KEKS),ru=V(-.24,TH+.03,.30),hin=stufe(.95,GRE,t),zur=stufe(GRE+.10,WEG,t),mu=V(-.02,.93,.285);const gz=kp.clone().add(V(0,.0,0)),ziel=t<GRE+.10?ru.clone().lerp(gz,hin).add(V(0,.07*sin(PI*hin),0)):gz.clone().lerp(mu,zur).add(V(-.03*sin(PI*zur),.10*sin(PI*zur),0));
     kneif(m,'r',ziel,lerp(.42,.0,stufe(GRE-.1,GRE+.06,t)));const an=t>=GRE;o.keks.visible=!an;kh.visible=an;if(an){const c=kontakt(m,'r'),hq=m.k.ha_r.getWorldQuaternion(new T.Quaternion());kh.quaternion.copy(o.keks.quaternion).slerp(new T.Quaternion().setFromEuler(new T.Euler(1.2,0,.3)),zur);kh.position.copy(c)}
-    m.schau(t<.75?[.72,1.5,-.4+0]:t<1.0?[0,1.0,1.4]:t<2.1?[KEKS[0],KEKS[1],KEKS[2]]:[lerp(-.7,.7,stufe(2.5,2.62,t)-stufe(2.95,3.05,t)),1.15,1.5],t<.75?.35:.25);m.mimikFolge(t,[[0,'nervoes',1],[1.0,'verschmitzt',1.1,.2],[2.2,'geniessen',.55,.2],[2.5,'verschmitzt',1.2,.15]]);
+    m.schauFolge(t,[[0,[.72,1.5,-.4],.35],[.70,[0,1.0,1.4],.25,.24],[1.0,[KEKS[0],KEKS[1],KEKS[2]],.25,.24],[2.08,[lerp(-.7,.7,stufe(2.46,2.68,t)-stufe(2.90,3.10,t)),1.15,1.5],.25,.28]]);m.mimikFolge(t,[[0,'nervoes',1],[1.0,'verschmitzt',1.1,.2],[2.2,'geniessen',.55,.2],[2.5,'verschmitzt',1.2,.15]]);
     he.rotation.set(-.10+.006*sin(t*70)*kq,.02+.012*sin(t*41)*kq,0);he.position.y=TH+.001+.002*kq;kr.setze(t);o.alle(T0,()=>({}));o.wasser(T0,.12*kq);b.fokus(t<.7?[.4,1.2,-.1]:[0,1.08,.25],{blende:.75});
     fahre(b,t,t=>{const e=stufe(.7,1.9,t);return[[lerp(-.12,-.10,e),lerp(1.36,1.12,e),lerp(1.78,1.30,e)],[lerp(.22,-.03,e),lerp(1.08,.94,e),lerp(0,.25,e)],lerp(46,42,e),0]})}}},
 
@@ -144,7 +144,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
     sitz(m,T0,{beugen:lerp(.40+.05*sin(PI*clamp(t/1.0)),.22,stufe(KN,KN+.12,t))+0,kopf:[lerp(.02,-.02,r),0,.03*(1-r)]});
     // erst ruhig auf dem Tisch, dann beide Hände auf Schulterhöhe: „Ich war das nicht“
     for(const n of ['l','r']){const s=n==='l'?1:-1,a=V(.15*s,TH+.030,.345),e=m._p(.285*s,1.12,.24),q=n==='l'?ho:stufe(2.12,2.50,t),p=a.lerp(e,q).add(V(.05*s*sin(PI*q),0,.03*sin(PI*q)));m.hand(n,p,{finger:m._r_(lerp(-.25,.18,q)*s,lerp(-.05,1,q),lerp(.95,.10,q)),flaeche:m._r_(-.05*s,lerp(-1,.05,q),lerp(-.05,1,q)),ellbogen:m._r_(lerp(.9,.55,q)*s,lerp(-.4,-1,q),-.3)});m.finger(n,lerp(.17,.05,q),{dau:lerp(.12,.02,q),spreiz:.35*q})}
-    m.schau(t<KN+.35?[0,1.05,1.5]:t<1.95?[.05,.78,.45]:[lerp(-.5,.15,stufe(2.5,2.7,t)),1.5,3.2],t<KN+.35?.4:t<1.95?.7:.85);m.mimikFolge(t,[[0,'erleichtert',1],[.80,'zufrieden',.6,.2],[KN,'schock',1.05,.07],[1.45,'verwirrt',1.1,.2],[2.1,'panik',.75,.15]]);
+    m.schauFolge(t,[[0,[0,1.05,1.5],.4],[KN+.30,[.05,.78,.45],.7,.26],[1.92,[lerp(-.5,.15,stufe(2.5,2.75,t)),1.5,3.2],.85,.32]]);m.mimikFolge(t,[[0,'erleichtert',1],[.80,'zufrieden',.6,.2],[KN,'schock',1.05,.07],[1.45,'verwirrt',1.1,.2],[2.1,'panik',.75,.15]]);
     kk.position.copy(m.k.kopf.localToWorld(LP.clone()));
     l.visible=false;l.position.set(0,0,2.95);l.rotation.y=PI;
     o.alle(T0,i=>{const s=2.25+.09*[0,5,6,1,3,2,4].indexOf(i);return{heb:raus((t-s)/.26)*(t>s?1:0),blick:[.1,1.5,3.6],mimik:t>s+.04?['ueberrascht','schock','staunen','ueberrascht','neugierig','staunen','schock'][i]:null}});
