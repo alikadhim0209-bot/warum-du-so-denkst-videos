@@ -205,7 +205,7 @@ def oelzeug():                                                          # gelbe 
     for s in (-1, 1):
         tube([(s * .12, 0, -.06), (s * .24, -.02, -.3), (s * .23, -.05, -.55)], .062, mat('#f2b928', .35, noise=.1))
     ball(0, 0, .0, .11, mat('#e0a820', .4), (1, .7, .7), sub=3)
-gruppe(oelzeug, 1.45, .13, 1.75, 30); tube([(1.45, .3, 1.8), (1.45, .1, 1.82)], .014, GE)
+tube([(1.45, .3, 1.8), (1.45, .1, 1.82)], .014, GE)          # leerer Haken: Die Oeljacke (oelzeug) haengt absichtlich nicht da, sonst fragt man sich, warum DU daneben friert
 
 # ---------- Licht ----------
 if STURM:
