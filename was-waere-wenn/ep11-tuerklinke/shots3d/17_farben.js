@@ -89,8 +89,8 @@ module.exports = (S, T) => {
   S(5, L, NAH, k => {
     const f = k.w('fest'); k.weg([0, .2, 'sanft']); k.hand(2.5, .7); sturm(k); k.sfx('stoff', .1, .6, { dist: 1.5 }); k.sfx('stoff', f, .4, { dist: 1.5 }); X.meer(k); tuer(k); karton(k);
     const ab = .36, z = k.kf([[0, HK], [ab, HK], [ab + .24, HK + .17, 'io'], [ab + .85, .2, 'io']]), m = k.kf([[ab + .2, 2.42], [ab + .8, HM, 'io']]), y = k.kf([[ab, -.55], [ab + .5, -.86]]);
-    if (k.t < ab) sitz(k, { sp: { hutTief: k.kf([[.1, X.OB], [.3, -.1]]) }, traenen: .35, emo: 'c_falten', arms: [[-1, 'lap'], [-.05, X.FAUST]], greif: { L: { welt: [-.3, -.55, HK], k: [[0, .35], [.22, 1]] }, R: { welt: [.3, -.55, HK], k: [[0, .35], [.22, 1]] } }, look: [0, 0], noblink: 1 });
-    else sitz(k, { wer: 'du', traenen: .3, emo: [[0, 'c_falten'], [ab + .8, 'c_feucht']], arms: X.FAUST, greif: X.greifHut([0, y, z], m), front: X.hutHand(m, k.kf([[ab, 100], [ab + .5, 0]])), look: [[0, 0, -.2], [ab + .5, 0, .7], [k.d, 0, .7]], pitch: [[ab + .3, 0], [ab + .9, .2]], lean: [[f - .1, 0], [f + .3, 4]], noblink: k.t < 1.4 ? 1 : 0 });
+    if (k.t < ab) sitz(k, { sp: { hutTief: k.kf([[.08, X.OB], [.32, .2]]) }, traenen: .35, emo: 'c_falten', arms: [[-1, 'lap'], [-.05, X.FAUST]], greif: { L: { welt: [-.3, -.55, HK], k: [[0, .35], [.22, 1]] }, R: { welt: [.3, -.55, HK], k: [[0, .35], [.22, 1]] } }, look: [0, 0], noblink: 1 });
+    else sitz(k, { wer: 'du', traenen: .3, emo: [[0, 'c_falten'], [ab + .8, 'c_feucht']], arms: X.FAUST, greif: X.greifHut([0, y, z], m), front: X.hutHand(m, k.kf([[ab, 60], [ab + .5, 0]])), look: [[0, 0, -.2], [ab + .5, 0, .7], [k.d, 0, .7]], pitch: [[ab + .3, 0], [ab + .9, .2]], lean: [[f - .1, 0], [f + .3, 4]], noblink: k.t < 1.4 ? 1 : 0 });
     KEILE.forEach(([x, q]) => H.keil(k, [x, q, 0], X.KEILDIR, { g: 1.6 })); wetter(k);
   });
   // 14 Armbanduhr am linken Handgelenk, zwanzig vor sechs · daneben sammelt die rechte Hand die drei Keile ein, man hoert sie in die Tasche fallen · Handgelenk zittert, Tropfen · Ticken

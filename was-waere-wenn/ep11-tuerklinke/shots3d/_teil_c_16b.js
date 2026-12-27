@@ -17,7 +17,7 @@ const hilfe = (T, H, W) => {
   X.hutHand = (s, hub = 0) => (c, i) => { const A = [i.aL.h, i.aR.h], x = (A[0][0] + A[1][0]) / 2, y = (A[0][1] + A[1][1]) / 2; c.save(); c.translate(x, y - 2 - hub); c.scale(s, s); P.draw(c, 'hut', {}, 0); c.restore(); for (const [h, d] of [[A[0], 1], [A[1], -1]]) for (let n = 0; n < 4; n++) shape(c, rr(h[0] + (d > 0 ? -16 : -30) + d * (n === 0 || n === 3 ? -3 : 3), h[1] - 34 + n * 15, 46, 17, 8), '#e9b48a', { lw: 6, sh: false }); };
   X.greifHut = ([x, y, z], s) => ({ L: { welt: [x - .17 * s, y, z], k: 1 }, R: { welt: [x + .17 * s, y, z], k: 1 } });
   X.FAUST = { L: [.3, .3, 'fist', 0, 'front'], R: [.3, .3, 'fist', 0, 'front'] };
-  X.paketSand = (k, zettel) => k.prop(zettel ? 'c11_karton' : 'paket', { welt: [3.42, -3.12, .02], dreh: -20, offen: 0, zettel: false, u: .3, breit: .24 });
+  X.paketSand = (k, zettel) => k.prop(zettel ? 'c11_karton' : 'paket', { welt: [3.32, -2.3, .02], dreh: -20, offen: 0, zettel: false, u: .3, breit: .24 });
   X.duenen = k => H.wehen(k, [-4, 9], [-1, 7], 0, 60, { tempo: 1.6, blick: 1 });
   X.sand = k => H.wehen(k, [0, 7], [-5, -3.2], 0, 34, { tempo: 1.8, blick: 1 });
 
@@ -88,15 +88,15 @@ module.exports = (S, T, H, C, W) => {
 
   // 8 DU schiebt mit der rechten Hand die Krempe hoch, blinzelt ins Licht, sieht neben sich auf den Karton · neu: das Gesicht kommt frei · Sturm wieder offen, Stoff
   S(8, 'e11_leuchtturm_s', NAH, k => {
-    k.weg([.12, .3, 'lin']); k.hand(3, .8); sturm(k); k.sfx('stoff', .3, .5); X.meer(k); tuer(k); const u = [[0, 1], [.28, 1], [.8, X.OB, 'io']];
-    sitz(k, { sp: { hutTief: k.kf(u), hutSchief: k.kf([[.28, 0], [.8, -5]]) }, arms: [[0, X.HOCH], [1.0, 'lap']], greif: { L: { welt: [[0, -.3, -.62, .82], [.28, -.3, -.62, .82], [.8, -.3, -.62, 1.03, 'io']], k: [[.92, 1], [1.15, 0]] } }, emo: [[0, 'neutral'], [.7, 'tired'], [1.0, 'neutral']], kopf: [[0, 0], [.85, 0], [1.25, 24]], look: [[0, 0, .1], [.8, 0, .1], [.92, .7, .55]], pitch: [[.9, 0], [1.3, .25]] }); karton(k); wetter(k);
+    k.weg([.12, .3, 'lin']); k.hand(3, .8); sturm(k); k.sfx('stoff', .3, .5); X.meer(k); tuer(k); const u = [[0, 1], [.28, 1], [.8, -.08, 'io']];
+    sitz(k, { sp: { hutTief: k.kf(u), hutSchief: k.kf([[.28, 0], [.8, -5]]) }, arms: [[0, X.HOCH], [1.0, 'lap']], greif: { L: { welt: [[0, -.31, -.62, .73], [.28, -.31, -.62, .73], [.8, -.31, -.62, 1.0, 'io']], k: [[.92, 1], [1.15, 0]] } }, emo: [[0, 'neutral'], [.7, 'tired'], [1.0, 'neutral']], kopf: [[0, 0], [.85, 0], [1.25, 24]], look: [[0, 0, .1], [.8, 0, .1], [.92, .7, .55]], pitch: [[.9, 0], [1.3, .25]] }); karton(k); wetter(k);
   });
 
   // 9 Nah am Karton: der gelbe Zettel flattert an der losen Ecke, ein Finger faehrt hin und drueckt sie fest · DUs Knie links im Bild · neu: die Ecke liegt still, man sieht Schrift · Papier, Wind
   S([8, 'Zettel'], 'e11_leuchtturm_s', ZET, k => {
     const p = k.w('hast') - .05; k.weg([[0, 0], [.55, .06, 'lin'], [p, .85, 'io'], [k.d, .92, 'lin']]); k.hand(3, .8); k.sfx('papier', .15, .35, { dist: 1.5 }); k.sfx('papier', p, .5, { dist: 1 }); tuer(k);
     const E = karton(k, { flatter: [[0, 1], [p, 1], [p + .25, .12]] });
-    sitz(k, { sp: { hutTief: X.OB }, blick: -72, arms: [[0, 'lap'], [p - .8, { L: [-.1, .85, 'relax', 0, 'front'], R: [.7, .5, 'point', 0, 'front', undefined, .3] }]], greif: { R: { px: [E.innen[0], E.innen[1]], k: [[p - .75, 0], [p, 1]] } }, emo: 'neutral', look: [.6, .8], pitch: .3 }); wetter(k, .2);
+    sitz(k, { sp: { hutTief: X.OB }, blick: -72, arms: [[0, 'lap'], [p - .95, { L: [-.1, .85, 'relax', 0, 'front'], R: [.55, .84, 'point', 0, 'front', undefined, .05] }]], greif: { R: { px: [E.innen[0] + 46, E.innen[1] - 78], k: [[p - .4, 0], [p, 1]] } }, emo: 'neutral', look: [.6, .8], pitch: .3 }); wetter(k, .2);
   });
 
   // 10 Zettel bildfuellend, Handschrift: „Di 7:54", darunter „angetroffen" unterstrichen · Daumen haelt die Ecke, das Papier zittert im Wind · Stimme des Boten · Musik kommt ganz leise
@@ -108,7 +108,7 @@ module.exports = (S, T, H, C, W) => {
   S([9, 'Empfänger'], 'e11_wueste_t', WUE, k => {
     k.weg([0, .1, 'lin']); k.hand(3, .8); k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, .7, { was: 'r_wueste' }); X.duenen(k);
     H.traegt(k, 'rot', [2.6, -2.6, 0], { blick: -8, legs: 'stand', sp: { hair: 'nilsflach' }, neig: k.kf([[0, 2], [1.9, 3.5]]) });
-    X.bote(k, { arms: { L: [.12, .8, 'relax'], R: [-.1, .42, 'griff', 0, 'front', undefined, .5] }, hold: { R: 'klemmbrett' }, emo: [[0, 'smile'], [.9, 'curious']], look: [[0, 0, 0], [.35, 0, 0], [.5, -.1, .9], [1.15, -.1, .9], [1.3, 0, 0]] }); X.paketSand(k); X.sand(k);
+    X.paketSand(k); X.bote(k, { arms: { L: [.12, .8, 'relax'], R: [-.1, .42, 'griff', 0, 'front', undefined, .5] }, hold: { R: 'klemmbrett' }, emo: [[0, 'smile'], [.9, 'curious']], look: [[0, 0, 0], [.35, 0, 0], [.5, -.1, .9], [1.15, -.1, .9], [1.3, 0, 0]] }); X.sand(k);
   });
 
   // 12 DU: „Angetroffen? In der Wueste?" Stirn in Falten, Blick vom Zettel hoch ins Leere, beim Wort Wueste rutscht er zur Seite · neu: eine Braue geht hoch
@@ -121,7 +121,7 @@ module.exports = (S, T, H, C, W) => {
   S(11, 'e11_wueste_t', WUE, k => {
     const f = k.w('Hand'), tr = k.w('Trägt') - .1, e = k.we('Tür'); k.weg([[0, .17], [k.d, .27, 'lin']]); k.hand(3, .8); k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, .7, { was: 'r_wueste' }); k.sfx('stift', tr + .2, .6, { dist: 2.5, dauer: 1.1 }); k.sfx('holz', e + .55, .35, { dist: 3 }); k.sfx('schritte_sand', e + .6, .35, { dist: 3 }); X.duenen(k);
     H.traegt(k, 'rot', [2.6, -2.6, 0], { blick: -8, legs: 'stand', sp: { hair: 'nilsflach' }, neig: k.kf([[0, 2], [e, 5, 'lin'], [e + .5, 6], [e + .75, .5]]), dy: [[e + .3, 0], [e + .5, 7], [e + .7, -4], [e + 1, 0]] });
-    X.bote(k, { arms: [[0, { L: [.12, .8, 'relax'], R: [-.1, .42, 'griff', 0, 'front', undefined, .5] }], [.15, X.REICH], [tr, 'unterschreiben']], hold: { L: 'stift', R: 'klemmbrett' }, schreiben: [tr + .2, tr + 1.4], emo: [[0, 'smile'], [f - .3, 'curious'], [tr, 'neutral'], [e + .35, 'smile']], look: [[0, 0, 0], [.7, 0, 0], [.85, -.5, .3], [f, -.5, .3], [f + .15, .2, .35], [tr - .05, .2, .35], [tr + .1, 0, .9], [e + .25, 0, .9], [e + .4, 0, 0]], pitch: [[tr, 0], [tr + .3, .3], [e + .2, .3], [e + .5, 0]] }); X.paketSand(k); X.sand(k);
+    X.paketSand(k); X.bote(k, { arms: [[0, { L: [.12, .8, 'relax'], R: [-.1, .42, 'griff', 0, 'front', undefined, .5] }], [.15, X.REICH], [tr, 'unterschreiben']], hold: { L: 'stift', R: 'klemmbrett' }, schreiben: [tr + .2, tr + 1.4], emo: [[0, 'smile'], [f - .3, 'curious'], [tr, 'neutral'], [e + .35, 'smile']], look: [[0, 0, 0], [.7, 0, 0], [.85, -.5, .3], [f, -.5, .3], [f + .15, .2, .35], [tr - .05, .2, .35], [tr + .1, 0, .9], [e + .25, 0, .9], [e + .4, 0, 0]], pitch: [[tr, 0], [tr + .3, .3], [e + .2, .3], [e + .5, 0]] }); X.sand(k);
   });
 
   // 14 Aufloesung im selben Bild: der Bote sieht ueber die Tuer hinweg, die Kamera zieht auf, hinten an der Huette steht DU mit dem Ruecken zu ihnen und ruettelt · bei „das da" zeigt der Bote mit dem Stift hin · Klinke klappert fern
@@ -130,7 +130,7 @@ module.exports = (S, T, H, C, W) => {
     const L = T.folge(T.ruetteln(.2, 1.1), T.ruetteln(1.7, k.d - 1.75)); k.tuer({ welt: [0, 0, .05], freistehend: false, farbe: 'huette', ring: 1, klinke: 1, lauf: L });
     H.du(k, 1, [-.08, -.5], { blick: 62, dx: k.t > 1.75 || k.t < 1.3 ? 3 * Math.sin(k.t * 24) : 0, arms: 'ruetteln', greif: { B: [.3, -.08, 1] }, ruetteln: [[.15, 0], [.25, 1], [1.3, 1], [1.4, 0], [1.65, 0], [1.75, 1], [9, 1]], emo: 'determined' });
     H.traegt(k, 'rot', [2.6, -2.6, 0], { blick: -8, legs: 'stand', sp: { hair: 'nilsflach' }, neig: k.kf([[0, 1], [k.d, 4.5, 'lin']]) });
-    const es = k.w('Geben') - .1; X.bote(k, { arms: [[0, 'unterschreiben'], [es, { L: [.62, .72, 'point', 0, 'front', undefined, .3], R: [.1, .45, 'griff', 0, 'front', undefined, .5] }], [d, { L: [1.15, .1, 'point', 0, 'front', undefined, .3], R: [.1, .45, 'griff', 0, 'front', undefined, .5] }]], hold: k.t < es ? { L: 'stift', R: 'klemmbrett' } : { R: 'klemmbrett' }, schreiben: [-2, -1], kopf: [[0, 0], [d, 0], [d + .35, 14]], emo: [[0, 'smile'], [.4, 'curious'], [d + .3, 'smile']], look: [[0, 0, .1], [es, 0, .1], [es + .12, -.2, .9], [d - .05, -.2, .9], [d + .1, -.45, -.1], [k.d, -.45, -.1]], pitch: [[es, 0], [es + .25, .25], [d, .25], [d + .25, -.05], [d + .7, -.05], [d + .85, .2], [d + 1.05, 0]], lean: [[d, 0], [d + .35, 5]], noblink: k.t > d ? 1 : 0 }); X.paketSand(k, 1); X.sand(k);
+    const es = k.w('Geben') - .1; X.paketSand(k, 1); X.bote(k, { arms: [[0, 'unterschreiben'], [es, { L: [.62, .72, 'point', 0, 'front', undefined, .3], R: [.1, .45, 'griff', 0, 'front', undefined, .5] }], [d, { L: [1.15, -.05, 'point', 0, 'front', undefined, .25], R: [.2, .82, 'griff', 0, 'front', undefined, .1] }]], greif: { L: { welt: [2.95, -2.75, 1.22], k: [[d, 0], [d + .35, 1]] } }, hold: k.t < es ? { L: 'stift', R: 'klemmbrett' } : { R: 'klemmbrett' }, schreiben: [-2, -1], kopf: [[0, 0], [d, 0], [d + .35, 14]], emo: [[0, 'smile'], [.4, 'curious'], [d + .3, 'smile']], look: [[0, 0, .1], [es, 0, .1], [es + .12, -.2, .9], [d - .05, -.2, .9], [d + .1, -.45, -.1], [k.d, -.45, -.1]], pitch: [[es, 0], [es + .25, .25], [d, .25], [d + .25, -.05], [d + .7, -.05], [d + .85, .2], [d + 1.05, 0]], lean: [[d, 0], [d + .35, 5]], noblink: k.t > d ? 1 : 0 }); X.sand(k);
   });
 
   // 15 Zurueck: DUs Gesicht unter der Krempe, 1,4 s und mehr. Erst gehen die Augen auf, dann, viel spaeter, der Mund · sonst nur Wind und Atem · sehr langsam heran

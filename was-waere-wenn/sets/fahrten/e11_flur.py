@@ -104,3 +104,5 @@ if ANSICHT in ('t', 'a'):
 if ANSICHT == 'tk':
     # c_ntuer: DUs Blick den Flur hinunter auf Nils' Tuer hinten links
     _F('c_ntuer', *zug((1.55, -3.3, 1.22), (.05, .05, 1.02), (1.45, -2.9, 1.2), (.02, .05, 1.02), 32, 2))
+    # c_becker: gerade auf Frau Beckers Tuer, links DU, rechts Mama, dazwischen Platz
+    _F('c_becker', *zug((.12, -9.97, 1.42), (2.95, -9.97, 1.1), (.4, -9.97, 1.4), (2.95, -9.97, 1.12), 24, 2), puppen=[P(DU, 2.1, -9.3), P(MAMA, 2.1, -10.7), P(BECKER, 2.98, -9.95)])
