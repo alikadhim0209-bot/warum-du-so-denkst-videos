@@ -38,9 +38,9 @@ if ANSICHT == 's': # ---------- Teil B, Kap. 10 retoure (nur Ansicht s) --------
     # b_tuer: Besenkammertuer rechts, Brandt zaehlt links
     _F('b_tuer', *zug((-1.4, .75, 1.5), (1.0, 3.1, 1.1), (-1.15, 1.05, 1.45), (1.05, 3.15, 1.1), 26, 2), puppen=[P(DU, 1.0, 2.5), P(BRANDT, .1, 3.9)])
     # b_zaehl: Brandt tippt auf die Muetzen, laengs in den Flur
-    _F('b_zaehl', *zug((-.1, -.25, 1.45), (-.05, 2.95, 1.13), (.12, .2, 1.42), (.1, 2.95, 1.12), 30, 2), puppen=[P(DU, .2, 2.85), P(BRANDT, 1.35, 3.4)])
+    _F('b_zaehl', *zug((-.1, .38, 1.45), (-.05, 3.58, 1.13), (.14, .6, 1.42), (.2, 3.58, 1.13), 30, 2), puppen=[P(DU, .2, 2.85), P(BRANDT, 1.35, 3.4)])
     # b_finger: Gesicht, dann am Arm hinunter zum Schnabel
-    _F('b_finger', *zug((.62, .25, 1.5), (.85, 2.95, 1.5), (.7, .8, 1.1), (.82, 2.85, .84), 33, 4), puppen=[P(DU, .2, 2.85), P(BRANDT, 1.35, 3.4)])
+    _F('b_finger', *zug((.42, .8, 1.5), (.62, 3.5, 1.46), (.44, .66, 1.25), (.47, 3.45, 1.03), 31, 4, 30), puppen=[P(DU, .2, 2.85), P(BRANDT, 1.35, 3.4)])
     # b_bote: Bogen, der Paketbote kommt rechts herein
     _F('b_bote', *zug((-1.3, .95, 1.45), (.28, 3.5, 1.08), (-.75, .5, 1.45), (.3, 3.4, 1.06), 27, 3), puppen=[P(DU, -.1, 3.5), P(BRANDT, .92, 4.05), P(BOTE, 1.25, 3.0)])
     # b_retoure: halbnah Bote und Pinguin
