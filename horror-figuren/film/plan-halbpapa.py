@@ -17,7 +17,7 @@ def zeilen(n):   # wie film/plan.py
         lo = L[i-1][-1]['end'] - .05 if i else 0; hi = L[i+1][0]['start'] + .02 if i+1 < len(L) else len(x)/SR
         def leise(a, b):
             a, b = int(max(a, 0)*SR), int(min(b, len(x)/SR)*SR); return (a + int(np.argmin(k[a:b])))/SR if b - a > 200 else a/SR
-        a = leise(max(lo, l[0]['start'] - .32), l[0]['start'] + .01) if i else max(0, l[0]['start'] - .1); b = leise(l[-1]['end'] - .04, min(hi, l[-1]['end'] + .32)) if i+1 < len(L) else len(x)/SR
+        a = leise(max(lo, l[0]['start'] - .32), l[0]['start'] + .01) if i else 0; b = leise(l[-1]['end'] - .04, min(hi, l[-1]['end'] + .32)) if i+1 < len(L) else len(x)/SR
         q = k[int(a*SR):int(b*SR)]; laut = np.where(q > max(1e-6, q.max()*2e-4))[0]; b = a + min(laut[-1]/SR + .06, b - a); a = a + max(0, laut[0]/SR - .05)
         s = x[int(a*SR):int(b*SR)].copy(); r = np.sqrt(np.mean(np.sort(s**2)[-len(s)//2:])); s *= .115/r; s = np.tanh(s*1.15)/1.15; f = min(480, len(s)//8); s[:f] *= np.linspace(0, 1, f); s[-f:] *= np.linspace(1, 0, f); out.append((s, a, l))
     os.remove(w); return out
