@@ -240,7 +240,7 @@ class Doppel {
       p.schulter = 0; if (!(o.kralle && sd === 'Left')) p.arm(sd, z); else this.zInnen = z; (this.zIn ||= {})[sd] = z;
     }
     // Eigene Vorgaben je Arm (nach den Koepfen gerechnet): o.arm4 = { AL, AR, BL, BR } -> (z, Hilfen) => neues Ziel. A = rechter Koerper, B = linker; aussen AR und BL, innen AL und BR
-    if (o.arm4) for (const [n, p, sd, sg] of [['AR', A, 'Right', -1], ['BL', B, 'Left', 1], ['AL', A, 'Left', 1], ['BR', B, 'Right', -1]]) { const fn = o.arm4[n]; if (!fn) continue; const au = n === 'AR' || n === 'BL', z0 = au ? this.zAussen[sd] : this.zIn[sd], z = fn(z0, { t, p, sd, sg, dir, quer, S: pw(p.k[sd + 'Arm']), D: this }); if (z && z !== z0) { p.schulter = 0; p.arm(sd, z); if (au) haende[n === 'AR' ? 0 : 1] = z.p; } }
+    if (o.arm4) for (const [n, p, sd, sg] of [['AR', A, 'Right', -1], ['BL', B, 'Left', 1], ['AL', A, 'Left', 1], ['BR', B, 'Right', -1]]) { const fn = o.arm4[n]; if (!fn) continue; const au = n === 'AR' || n === 'BL', z0 = au ? this.zAussen[sd] : this.zIn[sd], z = fn(z0, { t, p, sd, sg, dir, quer, S: pw(p.k[sd + 'Arm']), D: this }); if (z && z !== z0) { p.schulter = 0; p.arm(sd, z); (this.zWar ||= {})[n] = [z.p.clone(), p, sd]; if (au) haende[n === 'AR' ? 0 : 1] = z.p; } }
     this.krallen(t, o, { y, dir, quer, yaw });
     // Stofffetzen haengen nach unten und wehen gegen die Fahrt
     for (let i = 1; i <= 10; i++) { const b = K['Fetzen' + i], pq = qw(b.parent), weh = cl(vt * 9 + (flug ? 40 : 0), 0, 72), sw = 9 * ns(t * 1.3 + i * .7, 50 + i) + vn * 12 * sin(2 * w2 + i), ra = eq(weh + sw, yaw * 0, 0), welt = new Q().setFromAxisAngle(UP, yaw * G).multiply(ra).multiply(eq(0, 0, 8 * ns(t * 1.1, 60 + i))); const halb = pq.clone().slerp(welt, .82); b.quaternion.copy(pq.invert().multiply(halb)); }
