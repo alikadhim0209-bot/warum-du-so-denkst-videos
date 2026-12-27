@@ -65,7 +65,7 @@ module.exports = (S, T) => {
   // 10  Zurueck am Zimmer: Tuer zu, die Klinke an der Wand klappert. Nils' Schultern fallen, er sieht zur Decke, dreht sich zum Holz um · klinke_ruettelt, dumpfe Stoesse
   S(6, L_, { ...R_('spalt'), lead: .1 }, k => {
     const w = k.w('wackelt') - .15; k.weg([0, .3, 'lin']); k.hand(3.5); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); Q.zimmertuer(k, { lauf: T.ruetteln(w, 1.7) });
-    A(k, 'nilsa', [-1.06, -.54], { talk: false, sp: { haende: 3 }, blick: [[0, 118], [w + .9, 118], [w + 1.5, 165]], kopf: [[0, 0], [w, 0], [w + .3, -24]], arms: [[0, 'down'], [w + .55, 'down'], [w + .95, { L: [.3, .5, 'open', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] }]], emo: [[0, 'neutral'], [w + .1, 'annoyed'], [w + .6, 'tired']], look: [[0, 0, .2], [w, 0, .8], [w + .55, 0, -.9]], pitch: [[w + .4, 0], [w + .7, -.4], [w + 1, 0]], squash: [[w + .5, 0], [w + .8, .05], [w + 1.1, 0]], lean: [[0, 0], [w + .8, -3]] });
+    A(k, 'nilsa', [-1.06, -.54], { talk: false, schatten: 0, sp: { haende: 3 }, blick: [[0, 118], [w + .9, 118], [w + 1.5, 165]], kopf: [[0, 0], [w, 0], [w + .3, -24]], arms: [[0, 'down'], [w + .55, 'down'], [w + .95, { L: [.3, .5, 'open', 0, 'front'], R: [.3, .5, 'open', 0, 'front'] }]], emo: [[0, 'neutral'], [w + .1, 'annoyed'], [w + .6, 'tired']], look: [[0, 0, .2], [w, 0, .8], [w + .55, 0, -.9]], pitch: [[w + .4, 0], [w + .7, -.4], [w + 1, 0]], squash: [[w + .5, 0], [w + .8, .05], [w + 1.1, 0]], lean: [[0, 0], [w + .8, -3]] });
   });
   // 11  Wieder jetzt: Nils macht DU nach, ruettelt mit beiden Faeusten in der Luft, voellig ernst
   S([6, 'und', 2], L_, F_('d_nilsf'), k => {
@@ -74,7 +74,7 @@ module.exports = (S, T) => {
   });
   // 12  DU ganz leise. Der Arm mit der Klinke sinkt. Kamera kommt von der Seite, beide im Bild; Nils hoert zu, sein Laecheln geht weg
   S(7, L_, { ...F_('kreis'), lead: .14 }, k => {
-    const g = k.w('gebaut'); k.weg([.72, .95, 'lin']); k.hand(3); Q.zimmertuer(k); nils(k, { arms: 'down', emo: [[0, 'deadpan'], [1, 'neutral'], [g, 'worried']], look: [[0, 0, .3], [g, .2, .5]] });
+    const g = k.w('gebaut'); k.weg([.6, .8, 'lin']); k.hand(3); Q.zimmertuer(k); nils(k, { arms: 'down', emo: [[0, 'deadpan'], [1, 'neutral'], [g, 'worried']], look: [[0, 0, .3], [g, .2, .5]] });
     du(k, { arms: [[0, KL], [.7, TIEF], [1.7, { L: [.02, .72, 'grip', 0, 'mid'], ...hut }]], hold: [[0, { L: 'klinke', R: { p: 'hut', s: .95, x: 70 } }], [2.05, { R: { p: 'hut', s: .95, x: 70 } }]], emo: [[0, 'surprised'], [.5, 'worried']], look: [[0, 0, -.3], [.6, 0, .6], [g - .5, 0, -.4]], lean: [[0, 0], [1.2, 3]] }); luft(k);
   });
   // 13  Nils zuckt mit den Schultern, sieht weg, als waere es nichts
@@ -111,7 +111,7 @@ module.exports = (S, T) => {
   });
   // 20  beide seitlich, DU traut sich kaum
   S(14, L_, { ...F_('kreis'), lead: .1 }, k => {
-    k.weg([.95, .84, 'lin']); k.hand(3); Q.zimmertuer(k); nils(k, { arms: [[0, { L: [.12, .9, 'relax'], R: [.3, .4, 'peace', 0, 'front'] }], [.4, 'hipL']], emo: 'neutral', look: [0, .3] }); du2(k, { emo: [[0, 'worried'], [.6, 'worried']], lean: [[0, 0], [.4, 4]] }); luft(k);
+    k.weg([.8, .7, 'lin']); k.hand(3); Q.zimmertuer(k); nils(k, { arms: [[0, { L: [.12, .9, 'relax'], R: [.3, .4, 'peace', 0, 'front'] }], [.4, 'hipL']], emo: 'neutral', look: [0, .3] }); du2(k, { emo: [[0, 'worried'], [.6, 'worried']], lean: [[0, 0], [.4, 4]] }); luft(k);
   });
   // 21  Rueckblende: drei Pruefer mit dicken Muetzen stehen aufgereiht in Nils' Zimmer und sehen sich hoeflich um, Nils hebt die Hand: bin gleich fertig · Schnee an den Schultern, Klemmbretter
   S(15, L_, { ...R_('tot'), lead: .08 }, k => {
@@ -131,10 +131,10 @@ module.exports = (S, T) => {
   S(18, L_, { ...F_('kreis'), lead: .12 }, k => {
     const h = k.w('heute'); k.weg([.84, .62, 'lin']); k.hand(3.5); Q.zimmertuer(k); nils(k, { arms: 'down', emo: [[0, 'smug'], [h, 'neutral']], look: [[0, 0, .3], [h + .3, .7, .1]] }); du2(k, { emo: [[0, 'smile'], [k.w('warum'), 'curious'], [h, 'confused']] }); luft(k);
   });
-  // 26  Totale zur Tuerwand: das Holzregal ist leer, zwei Latten, helle Stellen an der Wand. Nils zeigt mit offener Hand hin
+  // 26  Totale zur Tuerwand: das Holzregal ist leer, zwei Latten, helle Stellen an der Wand. Nils weist mit dem Kopf hin (ein Arm laege quer ueber DUs Gesicht)
   S(19, L_, { ...F_('tuer'), lead: .1 }, k => {
     k.weg([.1, .55, 'lin']); k.hand(3.5); Q.zimmertuer(k); du2(k, { kopf: [[.35, 0], [.8, -62], [1.4, -62]], emo: 'neutral' });
-    nils(k, { welt: [-1.98, -.2], kopf: [[.05, 0], [.45, 66], [1.25, 66], [1.6, 30]], arms: [[0, 'hipL'], [.1, { L: [.9, -.35, 'palm', 0, 'front'], R: [.12, .9, 'relax'] }], [1.35, 'down']], emo: [[0, 'neutral'], [.9, 'tired']] }); luft(k);
+    nils(k, { welt: [-1.98, -.2], kopf: [[.05, 22], [.4, 42], [1.25, 42], [1.6, 28]], pitch: [[.1, 0], [.45, -.25], [.8, .05]], arms: 'down', emo: [[0, 'neutral'], [.9, 'tired']] }); luft(k);
   });
   // 27  Zum ersten Mal sieht er DU lange an. Hocke halb, Haende auf den Knien, damit die Gesichter naeher sind
   S(20, L_, { ...F_('ueberdu'), lead: .12 }, k => {
