@@ -169,7 +169,7 @@ if __name__ == '__main__':
             if s['type'] != 'insert' and (len(A) < 2 or s['id'] in A[1:]): a, b = film.frames(e, s); film.actors(e, [s['id']], fr=[4, (b-a)//2//2*2, (b-a-4)//2*2], out=out, **O)
     elif A[0] == 'actors': film.actors(film.load(SLUG), A[1:], fr=fr, out=out, **O)
     elif A[0] == 'fertig':      # final close-ups -> inserts/<slug>
-        import cv2; D = f'{R}/inserts/{SLUG}'; T = f'{film.W}/{SLUG}'; F = dict(s4=[0]+list(range(12, 34, 3)), s16=[0]+list(range(15, 46, 3)))
+        import cv2; D = f'{R}/inserts/{SLUG}'; T = f'{film.W}/{SLUG}'; F = dict(s4=[0]+list(range(12, 34, 3)), s16=[0]+list(range(14, 46)))
         for k in A[1:] or list(B):
             bild(k, frames=F.get(k), res=720 if k in F else 1080, spp=36)
             for f in F.get(k, []): os.makedirs(f'{D}/{k}', exist_ok=True); cv2.imwrite(f'{D}/{k}/{f:04d}.jpg', cv2.imread(f'{T}/{k}_{f:04d}.png'), [1, 93])
