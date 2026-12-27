@@ -254,7 +254,7 @@ module.exports = (S, T) => {
     const G = [[0, 1.0, -10.45]], st = .43; let t = 1.15; k.weg([.1, .9, 'lin']); k.hand(3.5, .8); nachbarn(k, 'o');
     const W = [[0, 1.0, -10.5, 0], [.4, 1.0, -10.5, 0], [t, .02, -10.75, 0, 'lin']]; for (let i = 1; i < 6; i++) W.push([t + i * st, .02 - i * .29, -10.75, -.18 * i, 'lin']); const welt = W.map(([a, x, y, z, e]) => [a, [x, y, z], e]);
     for (let q = .45; q < k.d; q += .42) k.sfx('schritte_stein', q, .5, { dauer: .3, dist: 2 + q });
-    bote(k, welt, { blick: [[0, 95], [.5, 184]], legs: [[0, 'stand'], [.38, 'walk']], emo: 'happy', hold: { L: SCAN, R: { ...BRETT, karte: 1, klapp: 1 } }, arms: [[0, HALT], [.5, { ...HALT, L: [.42, -.35, 'griff', 0, 'front', undefined, .2] }], [1.25, HALT]] });
+    bote(k, welt, { schatten: k.kf([[.9, 1], [1.1, 0]]), blick: [[0, 95], [.5, 184]], legs: [[0, 'stand'], [.38, 'walk']], emo: 'happy', hold: { L: SCAN, R: { ...BRETT, karte: 1, klapp: 1 } }, arms: [[0, HALT], [.5, { ...HALT, L: [.42, -.35, 'griff', 0, 'front', undefined, .2] }], [1.25, HALT]] });
     WT(k).davor(); duRueck(k, { welt: [.85, -8.95], talk: false, blick: -110, emo: [[0, 'c14_verlegen'], [.9, 'worried']], look: [[0, -.5, -.1], [1.1, -.4, .5]], squash: [[.3, 0], [.8, -.03, 'io'], [1.4, .04, 'io']] });
   });
 };
