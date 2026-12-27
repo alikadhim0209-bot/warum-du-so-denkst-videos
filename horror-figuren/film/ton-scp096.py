@@ -27,8 +27,9 @@ def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1
 T1, T2, T3, T4 = ZT['T1'], ZT['T2'], ZT['T3'], ZT['T4']; F0, F1 = schn(40.3), schn(a('F5', -.1)); G0, G1 = schn(a('R10', -.22)), 92.12   # Fenster offen
 innen = lambda t: 0
 # ---- Raum: Projektor surrt, Ofen, Uhr; Wind am offenen Fenster und nach dem Bruch
+PZ = [T3 + 3.20, T3 + 3.48, T3 + 3.74]   # Projektorlampe zuckt zweimal und geht aus
 pr = rms(filt(k('projektor_laeuft_1'), 140, 7000)); of = rms(filt(k('turm_ofen'), 160, 5000)); uh = rms(filt(k('wanduhr'), 250, 7000)); wi = rms(filt(k('wind'), 110, 1500)); stu = rms(filt(k('turm_sturm'), 90, 2600))
-teppich(amb, pr, 0, D, [(0, 1), (16.9, 1), (16.95, .55), (26.1, .55), (26.2, 1), (T1 - .9, .9), (T1, .5), (F0, .8), (F0 + .05, .3), (T2, .3), (F1, .3), (F1 + .05, .8), (T3 - .1, .7), (T3, .5), (T4 - 1.9, .5), (T4 - 1.5, .10), (T4, .10), (T4 + 1.3, .7), (D, .7)], .0070, 1, .2)
+teppich(amb, pr, 0, D, [(0, 1), (16.9, 1), (16.95, .55), (26.1, .55), (26.2, 1), (T1 - .9, .9), (T1, .5), (F0, .8), (F0 + .05, .3), (T2, .3), (F1, .3), (F1 + .05, .8), (T3 - .1, .7), (T3, .5), (PZ[2], .5), (PZ[2] + .45, 0), (T4, 0), (T4 + .05, .3), (T4 + 1.3, .7), (D, .7)], .0070, 1, .2)
 teppich(amb, of, 0, T3, [(0, 1), (T2 - 2, .8), (T2, .3), (F1, .6), (T3, .6)], .0045, 2, -.5); teppich(amb, uh, 0, T3, [(0, .5), (12, .8), (14.2, 1.3), (15.3, .7), (33, .6), (F0, .4), (F1, .5), (75.5, 1.4), (78, 1.3), (80, .3), (T3 - 3, .8), (T3, 1)], .0042, .3, -.3)
 for t0, t1 in ((F0, F1), (G0, G1)): teppich(amb, wi, t0, t1, [(t0, .8), (T2 - .5, .35), (T2, .8), (t1, .9)] if t0 == F0 else [(t0, .9), (t1, 1.1)], .0078, 5, 0, .10, .15)
 teppich(amb, stu, T3, D - .02, [(T3, 0), (T3 + 1.5, 1.2), (T3 + 5, 1), (ZT['HAND'], .7), (T4 - 1.6, .06), (T4, .06), (T4 + 1.4, 1.3), (D, 1.0)], .0100, 3, .3)
@@ -59,6 +60,7 @@ tr(104.2, hv, .20, 'Handy vibriert', .1)
 for i in range(1, len(ZT['ges'])): tr(ZT['ges'][i], hv[:int(.11*SR)] if i > 2 else hv[:int(.2*SR)], .13 + .012*i, 'Handy vibriert', 0)
 # ---- Lampen fallen aus: dumpfes Klacken, kommt naeher
 la = ab_('stromausfall_1', .5); lk = ab_('lichtschalter_2', .3)
+for t, g in zip(PZ, (.05, .05, .08)): tr(t, norm(filt(lk, 150, 5000)), g, 'Projektorlampe geht aus' if t == PZ[2] else None, .15)
 for i, t in enumerate(ZT['lampen']):
     if t > 84.1: n = (i - 1)/8; tr(t, norm(filt(la, 60, 700 + 3500*n)), .05 + .13*n, f'Lampe {i} faellt aus' if n > .1 else None, -.4)
 # ---- Der Schrei: am Handy (Lautsprecher) und zwoelf Sekunden spaeter durchs Tal
