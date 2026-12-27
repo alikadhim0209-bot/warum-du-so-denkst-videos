@@ -7,7 +7,7 @@ emil1|E1|kabine|halb|Vom Armaturenbrett: Emil auf der Mittelkante, der Blick spr
 links1|E1:5|kabine|halb|Emil von hinten, Papa an der linken Scheibe klopft, Atem beschlägt das Glas|Knöchel klopfen auf dem Glas
 haus1|haus|schnitt|weit|Zwanzig Minuten vorher: das Haus aufgeschnitten wie ein Puppenhaus. Oben schläft Emil, in der Küche liegt ein Handy, im Keller geht Licht|
 schlaeft|E2:3-.75|zimmer|weit|Vorn der Wecker 3:00, dahinter schläft Emil|
-knall1|E2:6|zimmer|weit|Ganzes Zimmer im Mondlicht. Knall. Emil fährt im Bett hoch|Hände stützen sich auf die Matratze
+knall1|knallt|zimmer|weit|Ganzes Zimmer im Mondlicht. Knall. Emil fährt im Bett hoch|Hände stützen sich auf die Matratze
 kalender|E3|zimmer|halb|Emil auf der Bettkante sieht zur Wand: Kalender „Papa Spanien“, Schreibtisch, Helm|Hände auf den Knien
 foto|E3:3|zimmer|nah|Foto auf dem Schreibtisch: Papa und Emil vor dem Lkw|
 allein|E3:9|zimmer|weit|Von oben aus der Ecke: ein kleiner Junge in einem großen dunklen Zimmer|
@@ -21,7 +21,7 @@ hoert1|K0|zimmer|halb|Emil mit dem Handy am Ohr, erleichtert|Handy am Ohr
 zweimal|E6:4|zimmer|weit|Er nimmt das Handy vom Ohr und sieht langsam zum Fußboden|Handy in der Rechten
 codewort|D0|zimmer|halb|Emil flüstert in das Handy|Handy am Ohr
 schnitt3|E7|schnitt|weit|Beide im selben Bild: Emil oben, die Gestalt genau unter ihm, reglos|Handy am Ohr
-tickt|E7:7|zimmer|halb|Emil hört ein Ticken, sieht aufs Handy|Handy in der Rechten
+tickt|tickte|zimmer|halb|Emil hört ein Ticken, sieht aufs Handy|Handy in der Rechten
 kastanie|D1-.45|zimmer|nah|Display: Anrufzeit läuft, die Wellenlinie zuckt|Handy in der Rechten
 begreift|E8|zimmer|halb|Emils Gesicht: er begreift langsam|Handy am Ohr
 deine|E8:8|zimmer|weit|Durchs ganze Zimmer: er steht starr im Mondlicht|Handy am Ohr
@@ -29,7 +29,7 @@ gestern|E8:15|schnitt|weit|Die Gestalt in der Küche hebt den Kopf und sieht gen
 auflegt|tick|zimmer|halb|Er drückt den roten Knopf|Daumen auf dem Display
 schleicht|gehen|zimmer|weit|Er schleicht barfuß zur Tür|Handy in der Rechten
 schluessel|E9:2|zimmer|nah|Hand dreht den Schlüssel im Schloss|Daumen und Zeigefinger am Schlüssel
-treppe1|E9:6-.3|flur|weit|Leerer Flur mit Tapete und Geländer. Eine Hand legt sich von unten auf den Handlauf|Hand am Handlauf
+treppe1|knarre|flur|weit|Leerer Flur mit Tapete und Geländer. Eine Hand legt sich von unten auf den Handlauf|Hand am Handlauf
 treppe2|treppe+.8|flur|weit|Stufe für Stufe steigt Papa herauf, das Gesicht im Dunkeln|Hand am Handlauf
 tuer1|K1|zimmer|weit|Emil weicht einen Schritt von der Tür zurück, unter der Tür ein Lichtstreifen mit zwei Schatten|Handy in der Rechten
 buecken|E10|zimmer|halb|Er kniet sich hin und legt das Auge ans Schlüsselloch|Hand flach auf dem Türblatt
@@ -49,8 +49,8 @@ wagen|N3|zimmer|weit|Von oben: der Junge am Bett, der Lichtstreifen an der Tür|
 keller1|schrei|schnitt|weit|Schnitt durchs Haus: im Keller hämmert Papa an die Eisentür, oben steht die Kopie vor dem Zimmer|Fäuste an der Eisentür
 boden|E13|zimmer|halb|Emil sieht zum Boden, dann zur Tür|Handy in der Rechten
 stimme|E13:5|zimmer|weit|Er legt sich hin und drückt das Ohr auf die Dielen|Hände flach auf dem Boden
-stimme2|E13:9|zimmer|halb|Das Ohr auf den Dielen: ein Schlag, dann nichts|Hände flach auf dem Boden
-klinke1|klinke|zimmer|halb|Die Türklinke geht langsam nach unten. Es ist abgeschlossen|
+stimme2|dschlag|zimmer|halb|Das Ohr auf den Dielen: ein Schlag, dann nichts|Hände flach auf dem Boden
+klinke1|klinke-.4|zimmer|halb|Die Türklinke geht langsam nach unten. Es ist abgeschlossen|
 spalt|E14|zimmer|nah|Unter der Tür zwei Schuhspitzen. Eine ist nur halb|
 zwei1|E14:6|schnitt|weit|Das ganze Haus: der halbe Papa vor der Tür, der andere unten im Keller|
 schlag1|schlag|schnitt|weit|Ein Schlag gegen die Kellertür, alle Lampen flackern|Fäuste an der Eisentür
@@ -70,7 +70,7 @@ arm1|arm|zimmer|halb|Eine flache Hand schiebt sich unter der Tür durch, dann ei
 arm2|E19:3|zimmer|weit|Von oben: der Papierarm wird immer länger, tastet über den Teppich auf Emil zu|flache Hand auf dem Teppich
 stoss1|stoss|zimmer|weit|Der Arm schnellt vor. Emil springt zurück und stößt mit dem Knie an den Schreibtisch|Hand am Knie, Hand am Tisch
 pustet1|K3|flur|weit|Flur: die Gestalt liegt halb auf dem Boden, Mund am Türspalt|Hand flach auf dem Boden
-eis|E20|zimmer|halb|Eisblumen wachsen die Tür hinauf, die Vorhänge wehen|
+eis|pust|zimmer|halb|Eisblumen wachsen die Tür hinauf, die Vorhänge wehen|
 kalt|E20:5|zimmer|weit|Emil am Schreibtisch, sein Atem steht weiß im Zimmer|Hand am Tisch
 wahl0|wahl|zimmer|halb|Am Schreibtisch hebt er das Handy|Handy in der Rechten
 wahl1|wahl+1.7|zimmer|nah|Zitternder Daumen drückt auf Papa|Handy in der Rechten, Daumen drückt

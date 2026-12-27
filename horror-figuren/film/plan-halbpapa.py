@@ -27,18 +27,26 @@ Z = {n: zeilen(n) for n in FILTER}; VON = {'E': 'erz', 'K': 'kopie', 'D': 'du', 
 VOK = {'a': (1, 0), 'ä': (.85, .2), 'e': (.5, .35), 'i': (.28, .6), 'o': (.72, 0), 'ö': (.55, 0), 'u': (.36, 0), 'ü': (.33, 0), 'y': (.3, .3), 'm': (0, 0), 'b': (0, 0), 'p': (0, 0), 'f': (.1, .3), 'w': (.12, .3), 'v': (.1, .3)}
 P = .9
 # 'E0' Zeile nach P Sekunden | 'E0/.2' eigene Pause | 'name=1.4' Bildstelle | 'K5&P1' gleichzeitig mit P1 | 'K0b' = K0 noch einmal (dieselbe Aufnahme)
-FOLGE = '''anf=1.5 E0/.1 b1=1.6 E1/.4 haus=4.6 E2/.1 E3 E4 tippt=1.2 still=1.6 pling=1.0 E5/.2 waehlt=3.8 K0/.1 E6 D0 E7 D1/.4 E8 tick=1.4 gehen=4.0 E9/.1 treppe=3.4 K1/.3 E10 E11/.8 half=2.0 E12/.3 zurueck=3.8 N0/.4 D2 N1 K2/.5 N2 D3 N3 schrei=.8 P0/.1 E13/.4 lauscht=2.4 klinke=3.2 E14/.2 schlag=2.4
-still2=4.4 K2b/.1 K2t&K2b gleich=2.4 E15/.2 E16 E17 E18 still3=2.0 arm=4.8 E19/.2 stoss=3.0 K3/.3 E20 wahl=3.2 E21/.1 fenster=5.4 E22/.2 E23 E24 kipp=2.2 E25/.4 K4/.7 E26/.8 presst=2.4 schwarz=.334 renn0=5.6 E27/.1 renn1=4.8 schatten=4.2 E28/.2 klettern=5.6 E29/.1 still4=5.0 rums=2.0 P1/.3 K5&P1 E30/.5 ende2=4.0
+FOLGE = '''anf=1.5 E0/.1 b1=1.6 E1/.4 haus=4.6 E2/.1~6:1.4:knallt E3 E4 tippt=1.2 still=1.6 pling=1.0 E5/.2 waehlt=3.8 K0/.1 E6 D0 E7~7:1.4:tickte D1/.4 E8 tick=1.4 gehen=4.0 E9/.1~6:1.3:knarre treppe=3.4 K1/.3 E10 E11/.8 half=2.0 E12/.3 zurueck=3.8 N0/.4 D2 N1 K2/.5 N2 D3 N3 schrei=.8 P0/.1 E13/.4~9:1.4:dschlag lauscht=2.4 klinke=3.2 E14/.2 schlag=2.4
+still2=4.4 K2b/.1 K2t&K2b gleich=2.4 E15/.2 E16 E17 E18 still3=2.0 arm=4.8 E19/.2 stoss=3.0 K3/.3 pust=1.4 E20/.1 wahl=3.2 E21/.1~5:1.5:ringt fenster=5.4 E22/.2 E23 E24 kipp=2.2 E25/.4 K4/.7 E26/.8 presst=2.4 schwarz=.334 renn0=5.6 E27/.1 renn1=4.8 schatten=4.2 E28/.2 klettern=5.6 E29/.1 still4=5.0 rums=2.0 P1/.3 K5&P1 E30/.5 ende2=4.0
 daumen=1.8 E31/.1 K0b/.4 E32/.2 E33 klapp=2.2 E34/.1 lang=4.2 dach=3.6 still5=1.8 kopf=2.8 leer=2.0 P2/.3 E35 auf=2.8 P3/.3 P4 wenden=3.6 klopf=1.6 E36/.2 P5 E37 D4 schalter=1.2 E38/.1 licht=2.6 E39/.1 asche=2.0 D5/.4 P6 inne=1.6 P7/.2 klingel=1.8 E40/.2 nimmt=2.4 D6/.2 starr=2.2 E41/.2 E42 kante=1.8 E43/.2 E44 mund=1.0 K2c/.2 haelt=1.8 E45/.3 klick=1.2 reiss=2.0 ende=6.2'''.split()
 t = 0; plan = dict(fps=FPS, zeilen={}, unter=[], E={}); spur = {}
 def dazu(n, a, s): spur.setdefault(n, []).append((a, s))
 for w0 in FOLGE:
     if '=' in w0: n, d = w0.split('='); plan['E'][n] = [round(t, 3), round(t + float(d), 3)]; t += float(d); continue
+    lu = re.findall(r'~(\d+):([\d.]+):(\w+)', w0); w0 = w0.split('~')[0]   # ~6:1.3:knallt = vor Wort 6 kommt 1,3 s Luft, in der das Geraeusch allein zu hoeren ist (Regel 52)
     m = re.match(r'(\w\d+)(\w?)(?:/([\d.]+))?(?:&(\w+))?$', w0); key, zus, p, mit = m[1] + m[2], m[2], float(m[3]) if m[3] else P, m[4]; base = m[1]; n = VON[base[0]]; s, a0, W = Z[n][int(base[1:])]; d = len(s)/SR
-    ta = plan['zeilen'][mit]['a'] if mit else t + p; wer = {'K0b': 'kopie', 'K2b': 'handy', 'K2t': 'kopie', 'K2c': 'du', 'K0': 'fern', 'D1': 'fern', 'D6': 'fern', 'K2': 'kopie'}.get(key, n)
+    ta = plan['zeilen'][mit]['a'] if mit else t + p; W = [dict(x) for x in W]
+    for i_, l_, nm in lu[::-1]:
+        i_, l_ = int(i_), float(l_); q0, q1 = int((W[i_-1]['end'] - a0 - .02)*SR), int((W[i_]['start'] - a0 + .01)*SR); q1 = max(q1, q0 + 960); k_ = np.convolve(s[q0:q1]**2, np.ones(480)/480, 'same'); q = q0 + int(k_.argmin()); f_ = min(240, q); l2, r2 = s[:q].copy(), s[q:].copy(); l2[-f_:] *= np.linspace(1, 0, f_); r2[:f_] *= np.linspace(0, 1, f_); s = np.concatenate([l2, np.zeros(int(l_*SR)), r2])
+        for x in W[i_:]: x['start'] += l_; x['end'] += l_
+        for x in W[:i_]: x['end'] = min(x['end'], q/SR + a0)
+        plan['E'][nm] = [round(ta + q/SR, 3), round(ta + q/SR + l_, 3)]
+    d = len(s)/SR; wer = {'K0b': 'kopie', 'K2b': 'handy', 'K2t': 'kopie', 'K2c': 'du', 'K0': 'fern', 'D1': 'fern', 'D6': 'fern', 'K2': 'kopie'}.get(key, n)
     ton = telefon(s) if base in TEL or key in ('K2b', 'K0b') else s; sp = f'{n}_tel' if base in TEL or key in ('K2b', 'K0b') else n
     if key in ('K1', 'K2', 'K2t', 'K3'): ton = .55*s + .6*wand(s, 1100); sp = 'kopie_tuer'
     if key == 'P0': ton = wand(s, 620)*1.7 + .10*s; sp = 'papa_keller'
+    if key == 'K0': dazu('kopie_tuer', ta + .16, np.tanh(wand(s, 520)*.75))   # dieselbe Stimme noch einmal gedaempft durch den Fussboden
     if key == 'K5': sp = 'kopie_rechts'
     if key == 'P1': sp = 'papa_links'
     dazu(sp, ta, np.tanh(ton*1.2)/1.2); ws = [dict(t=w['text'], a=round(ta + max(0, w['start'] - a0), 3), b=round(ta + min(d, w['end'] - a0), 3)) for w in W if w['text'] != '…']

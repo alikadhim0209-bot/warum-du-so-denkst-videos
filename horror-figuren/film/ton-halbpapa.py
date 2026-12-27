@@ -78,9 +78,10 @@ schreck(b('reiss1', .12), [S1, V2, KN1, G1, V1], [1.35, 1.6, 1.45, 1.3, 1.3], .9
 def EIN(n, lang=.36, **o):   # genau ein Schlag aus einer Aufnahme mit mehreren
     x = K(n, **o); i = max(0, int((anschlag(x) - .006)*SR)); x = np.array(x[i:i + int(lang*SR)]); h = np.convolve(np.abs(x), np.ones(480)/480, 'same'); p = int(h[:int(.12*SR)].argmax()); T = np.arange(len(x))/SR; x *= np.exp(-np.clip(T - p/SR - .05, 0, None)*11); m = int(.04*SR); x[-m:] *= np.linspace(1, 0, m); return x/np.abs(x).max()
 FZ = lambda i: EIN('faust_tuer_%d' % (1 + i % 5))
+for i, (d, p_) in enumerate(((.10, -.6), (.36, -.6), (.62, -.6), (.95, .6), (1.20, .6), (1.45, .6))): H(d, EIN('klopfen', .30, hi=6500, tempo=1 + .03*(i % 3)), .55, 'Klopfen Scheibe', p_)   # erste Sekunde: links, dann rechts, erst danach der Satz
 for i, d in enumerate((.55, 1.0)): H(e('b1', .55 + d), FZ(i), .55, 'Hand an Scheibe')
 for i, d in enumerate((.1, .4, .7, 1.5)): H(w('E1', 5, d), K('klopfen', 0, .5, hi=7000, tempo=1 + .04*i), .26, 'Klopfen Scheibe', -.4)
-H(w('E2', 6, .05), K('tuer_knallt', hi=1600, aus=.5), .55, 'Knall unten', 0, 1.3); F(w('E2', 6, .15), K('stoff', 0, 1.4), .16); F(b('kalender', .1), K('stoff', 1.4, 2.6), .07)
+H(e('knallt', .35), K('tuer_knallt', hi=3400, aus=.5), .95, 'Knall unten', 0, 1.3); leg(fx, e('knallt', .33), EIN('faust_tuer_1', .5, hi=2600), .55, 0, 1.3); F(e('knallt', .55), K('stoff', 0, 1.4), .16); F(b('kalender', .1), K('stoff', 1.4, 2.6), .07)
 def tippen(t): H(t, K('lichtschalter_2', hi=5200), .045, 'Tippen', .05, .3)
 for q in P.get('tippen', []): tippen(q)
 T0 = b('waehl1', .32); tippen(T0)
@@ -91,6 +92,7 @@ def klingel(t0, t1, nah, fern):   # nah: Freiton am Ohr, fern: Handy klingelt ge
         if fern: leg(fx, t + .25, K('telefon_klingelt', 0, min(1.9, t1 - t - .25), hi=fern, aus=.1), .20, 0, 1.4)
         t += 2.6
 klingel(T0 + .25, za('K0', -.15), .10, 2600); klingel(b('wahl1', .95), b('draussen', .4), .10, 0)
+for i_, t in enumerate((e('ringt', .05), e('ringt', 2.6), b('draussen', .5))): leg(fx, t, K('telefon_klingelt', 0, 1.35 if i_ == 0 else 1.7, hi=(3400, 3000, 3600)[i_], aus=.12), (.36, .16, .22)[i_], .45, 1.2)   # Papas Handy klingelt draussen
 for t in (b('draussen', .4), b('griff', .2), b('haus2', .4), b('rasen1', .3)): leg(fx, t, K('handy_vibriert', 0, 1.5, hi=3600, aus=.2), .13, .1, .6)
 H(e('pling', .08), K('taste_rekorder_1', hi=7000), .16, 'Handy meldet sich', .1, 1.2)
 # Ticken der Klammern im Hoerer
@@ -104,19 +106,19 @@ def einzel(n, anz, hi, lang=.09):   # einzelne harte Klicks aus einer Aufnahme
     for q in L: q[:100] *= np.linspace(0, 1, 100); q[-1200:] *= np.linspace(1, 0, 1200); q /= np.abs(q).max() + 1e-6
     return L
 TI = einzel('turm_ticken', 7, 9000); KL = einzel('muenzen_1', 5, 9000, .16) + einzel('muenzen_2', 4, 9000, .16)
-ticken(b('tickt', .1), za('D1', -.05), .10); ticken(zb('D1', .1), zb('D1', .85), .07); ticken(b('auflegt', .1), e('tick', .75), .14, .24); tippen(e('tick', .75))
+ticken(e('tickte', .08), e('tickte', 1.38), .26); ticken(e('tickte', 1.42), za('D1', -.05), .13); ticken(zb('D1', .1), zb('D1', .85), .07); ticken(b('auflegt', .1), e('tick', .75), .14, .24); tippen(e('tick', .75))
 H(w('E9', 4, .1 + .38), K('schluessel_dreht', 0, 1.3), .34, 'Schluessel', -.05, .7)
-F(b('treppe1', .5), K('diele_knarrt', 0, 2.6, aus=.4), .22, .3, 1.3); F(b('treppe2', .9), K('diele_knarrt', .4, 2.8, aus=.4, tempo=1.07), .24, .1, 1.3); F(b('buecken', .1), K('stoff', .2, 1.8), .09)
+F(e('knarre', .02), K('diele_knarrt', 0, 2.6, aus=.6), .46, .3, 1.3); leg(fx, e('knarre', .05), K('tuer_knarrt', 0, 1.3, aus=.5), .20, .3, 1.3); F(b('treppe2', .9), K('diele_knarrt', .4, 2.8, aus=.4, tempo=1.07), .24, .1, 1.3); F(b('buecken', .1), K('stoff', .2, 1.8), .09)
 F(b('loch2', .9), K('kratzen_1', .4, 2.6, hi=4200, aus=.5), .07, 0, 1.2); ticken(b('half1', .3), b('half1', 2.2), .15, .19, 0); ticken(b('flur3', .5), b('flur3', 3.6), .08, .27, 0); F(b('half1', .0), K('sog_schnitt_1', 0, 2.2, aus=.8), .16)
 F(b('zurueck1', .1), K('stoff', 0, 2.7), .16, -.1); F(b('notruf1', .3), K('stoff', .8, 1.6), .06)
 for i, d in enumerate((0, .42, .84, 1.5, 1.95, 2.5, 3.0)): H(e('schrei', .15 + d), EIN('faust_tuer_%d' % (1 + i % 5), hi=3200), .62 if i < 3 else .38, 'Faust Kellertuer', -.15, 1.6)
-F(b('stimme', .15), K('stoff', 0, 1.6), .11); H(w('E13', 11, .1), K('faust_tuer_2', 0, 1.2, hi=1100, aus=.3), .55, 'Schlag durch den Boden', 0, 1.4)
+F(b('stimme', .15), K('stoff', 0, 1.6), .11); leg(fx, e('dschlag', .30), EIN('faust_tuer_4', .6, hi=3000), .5, 0, 1.4); H(e('dschlag', .30), K('faust_tuer_2', 0, 1.2, hi=2600, aus=.3), .95, 'Schlag durch den Boden', 0, 1.4)
 H(b('klinke1', .95), K('klinke_1', 0, 1.0, aus=.2), .34, 'Klinke runter', -.05, 1.0); H(b('klinke1', 1.75), K('klinke_ruettelt', 0, .7, aus=.2), .26, 'Klinke am Anschlag', -.05); H(b('klinke1', 2.85), K('klinke_2', 0, .6, aus=.2), .20, 'Klinke hoch', -.05)
 H(e('schlag', 1.6), FZ(3), .40, 'Schlag nach', -.15, 1.6); F(e('schlag', .95), K('stromausfall_1', 0, 1.6, aus=.7), .16)
 tippen(za('K2b', -.12)); ticken(b('jede', .3), b('jede', 3.2), .10, .29, 0)
 F(b('schatten1', .5), K('diele_knarrt', .6, 2.0, hi=2600, aus=.4), .14, -.1); F(b('arm1', .25), K('papier', .1, 3.2, aus=.4), .24, -.1); F(b('arm1', 2.6), K('kratzen_1', 1.0, 3.6, hi=5200, aus=.5), .13, -.1); F(b('arm2', .2), K('papier', .6, 3.3, tempo=.85, aus=.5), .17); F(b('arm2', 2.6), K('kratzen_1', 3.0, 5.0, hi=4600, aus=.5), .11)
 H(b('stoss1', 1.05), K('schaufel_holz_1', 0, .8, hi=4200), .42, 'Knie am Schreibtisch', .15)
-F(b('eis', .1), K('holz_frost_1', 1, 5.2, aus=1), .22, -.1); F(b('eis', .1), K('wind', 4, 8.5, hi=2400, ein=.5, aus=1.2), .15); tippen(b('wahl1', .75)); F(b('draussen', .5), K('vorhang_1', 0, None), .12)
+F(b('eis', .1), K('holz_frost_1', 1, 5.2, aus=1), .22, -.1); F(e('pust', .0), K('wind', 4, 9.5, hi=3600, ein=.35, aus=1.2), .30); F(e('pust', .05), K('atem_schacht_1', 0, 1.35, lo=250, aus=.4), .42); tippen(b('wahl1', .75)); F(b('draussen', .5), K('vorhang_1', 0, None), .12)
 H(b('griff', .95), K('riegel_2'), .26, 'Fenstergriff', 0, .7); F(b('griff', 1.35), K('klassentreffen_fenster_auf', .4, 3.2, aus=1.4), .24)
 ticken(b('kante1', .3), b('klammern1', 1.35), .10, .23, 0); F(b('lernt', .1), K('papier', .2, 2.8, lo=600, aus=.5), .14); ticken(b('lernt', .4), b('pyjama'), .07, .26, 0); F(b('nichts', .6), K('stoff', .3, 1.6), .05)
 F(b('renn3', 1.2), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .11, .3)
