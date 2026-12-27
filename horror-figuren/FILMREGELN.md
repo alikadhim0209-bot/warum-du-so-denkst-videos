@@ -30,7 +30,7 @@ Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abg
 4. Shorts nicht strecken.
 5. Auflösung so spät wie möglich, danach höchstens 5 bis 6 s. Keine Zusammenfassung, keine Schlusskarte, kein Schwarz. Am besten führt der letzte Satz zum ersten Bild zurück.
 6. **Lange Filme:** Sekunde 0 bis 30 stärkste Szene und offenes Rätsel, vor jedem Teilende eine neue offene Frage, keine stillen Titelkarten. Jeder Teil ist allein verständlich und beginnt mit einem Schreck oder einer starken Zeile.
-7. Fertige Filme nur ändern, wenn sie wirklich zu langsam sind. Nie einen Satz oder Ton abhacken; Schreck und Stille davor bleiben. Was online steht, bleibt.
+7. **Seit 27.12. abends (Ali: „Alle Videos, die noch nicht online sind, verbessern, so dass die Zuschauer bis zum Ende gucken.“):** jeden Film nach `FEHLERLISTE.md` Nr. 56 prüfen, geplante zuerst. Geändert wird, was wirklich bremst. Nie einen Satz oder Ton abhacken; Schreck und Stille davor bleiben. Was online steht, bleibt.
 
 ## Es muss sich neu anfühlen (Regel 14 der Zentrale, 27.12., nur für neue Filme)
 

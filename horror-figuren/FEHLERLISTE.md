@@ -83,3 +83,11 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
    - Erde, Sand, Schnee: viele Korngrößen, feuchte und trockene Stellen, unebene Kanten, weiche Übergänge. Keine Fleckenmuster, keine eckigen Brocken, keine glatten Blöcke. Beim Aufprall zerfällt, rutscht und staubt sie und häuft sich sichtbar an.
    - Pfützen sind flach und spiegeln, Bahnen haben Gleise, Deckel haben kein Loch. Nichts schwebt.
    - Die KI-Kennzeichnung beim Hochladen bleibt trotzdem immer an.
+56. **Die Zuschauer sollen bis zum Ende schauen.** (Ali, 27.12.: „WICHTIG: Alle Videos, die noch nicht online sind, verbessern, so dass die Zuschauer bis zum Ende gucken.“) Vor dem Zeigen prüfen:
+   - Sekunde 0 bis 3: ein Mensch mit Gesicht, mitten in der stärksten Handlung. Kein Ort, kein Jahr, keine Titelkarte, keine Schrift auf leerem Grund.
+   - Bis Sekunde 10 ist klar, was auf dem Spiel steht. Eine Frage bleibt offen, die Antwort kommt erst kurz vor Schluss.
+   - Danach geht es sofort weiter. Vorgeschichte und Regeln nur in kleinen Stücken, während etwas passiert, nie länger als 10 bis 15 Sekunden.
+   - Keine Rückblende „eine Woche vorher“, kein „Schreib in die Kommentare“ in der ersten Hälfte.
+   - Jede Szene macht es schlimmer. Was sich nur wiederholt, kommt raus. Lieber kürzer und dicht.
+   - Schluss direkt nach dem stärksten Moment, keine Schlusskarte, keine leeren letzten Sekunden.
+   - Beim Kürzen bleiben Schreckmomente, die Stille davor und alle Geräusche ganz. Kein abgehackter Satz, kein Sprung in der Musik. Was Ali für einen Film ausdrücklich verlangt hat, wird nie weggekürzt.
