@@ -67,7 +67,7 @@ ausgabe/aceleben01/v3/p0 1235 1296 o=nur:A,B,C
 
 def mit_v3(liste):
     for f, a, b, _ in N3:
-        if any(x <= b and y >= a for _, _, x, y in liste): liste = ersetze(liste, f, a, a, b)
+        if any(x <= b and y >= a for _, _, x, y in liste): liste = ersetze(liste, f, a, a + (f == 'v3/p3'), b)   # p3: das erste Bild zuckt (Kamera kennt das Bild davor nicht)
     return liste
 
 
