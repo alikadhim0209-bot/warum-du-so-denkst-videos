@@ -10,7 +10,7 @@ def kopf_(n, *a, **w): koepfe.KOEPFE['eigenesgrab.' + n] = K_(*a, **w)
 
 # ------------------------------------------------------------------ Koepfe
 kopf_('du', dict(kopf=[('schmal', .75), ('oval', .5)], kiefer=[('spitz', .35), ('grube', 1.1)], augen=[('mandel', .7), ('mittel', .5)], nase=[('schmal', .5), ('gerade', .35)], mund=('voll', .45), ohr='klein', wange=[('hoch', .6)], koerper='schmal'),
-    dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='fluegel', wimpern=3, ecken=0, kinn='grube'), dict(haut='#e9d3c6', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
+    dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='nur_loch', wimpern=3, ecken=0, kinn='grube'), dict(haut='#e9d3c6', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
 kopf_('mutter', dict(kopf=[('rund', .9), ('breit', .3)], kiefer=[('weich', .6), ('doppel', .35)], augen=[('mittel', .9), ('haengend', .45)], nase=[('stups', .35), ('knolle', .25)], mund=[('hoch', .5), ('voll', .25)], ohr=('rund', .4), wange=('pausbacken', .8), koerper='birne'),
     dict(form='bogen', brauen=.034, braue='#8d8a8c', lidform='haengend', nase='knolle', falten=1, stirn=1, ecken='hoch', kinn=0, wimpern=2), dict(haut='#e8bfa6', lippe='#b4565e', wange='#de8f80', ringstark=.08), augen=dict(rp=.15, ri=.42, iris='#6f93b4', weiss='#f3eee6'))
 kopf_('bruder', dict(kopf=[('breit', .8), ('eckig', .4)], kiefer=[('kantig', .7), ('breit', .5)], augen=[('klein', .3), ('tief', .5)], nase=[('breit', .5), ('lang', .25)], mund=('breit', .4), ohr=('kurz', .4), stirn=('wulst', .5), koerper=['v', 'stiernacken']),
@@ -69,7 +69,7 @@ def schwarz(f, farbe, bis=3.4, weite=.12): mantel(f, farbe, .20, bis, weite)
 # ------------------------------------------------------------------ Hauptfiguren
 def du():
     f = Figur(dict(id='eigenesgrab.du', name='Du', kopf=1.08, makro=dict(gender=0, age=.46, muscle=.38, weight=.30, height=.56)))
-    f.striche_gesicht().augen().mund(zahn='#f4efe4'); f.haar(dict(pony=34, seite=-14, hinten=-44, langvorn=2.1, lang=2.5, farbe='#b4532a', wild=.55, dicke=.13, breite=13, scheitel=18, reihen=3, stirn=42, bausch=.35), 21)
+    f.striche_gesicht(); f.st.strich([(.045, 6.888), (.062, 6.894), (.078, 6.889)], .011, '#7a4a42', 8, 'mitte', True); f.augen().mund(zahn='#f4efe4'); f.haar(dict(pony=34, seite=-14, hinten=-44, langvorn=2.1, lang=2.5, farbe='#b4532a', wild=.55, dicke=.13, breite=13, scheitel=18, reihen=3, stirn=42, bausch=.35), 21)
     g = '#1f5a40'; f.kleid('toigo_ballet_flats', ['#171a1a']); strumpf(f, '#3b3a40', 'UpLeg')
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), .13, g, falten=.03, glatt=5); rock(f, 2.3, .10, g, falten=.35); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*.06; kragenring(f, '#174632', .14, .04, .58, .66)
     P = f.teile['kleidung'][-2].V; hy = f.g('Spine')[1]; P = P[abs(P[:, 0]) < 1.25]; ys = [np.array([np.sin(a)*1.0, 0, np.cos(a)]) for a in np.linspace(0, 2*PI, 40)]; c = np.array([0, hy, P[abs(P[:, 1] - hy) < .4][:, 2].mean()]); V = []; T = []   # Guertel
@@ -168,7 +168,12 @@ def vater():
     k = [i for i, q in enumerate(f.names) if 'Hand' in q and q[-1] in '34']; w = f.W0[:, k].sum(1); H[w > .3] = H[w > .3]*.62
     f.haar(dict(pony=36, seite=-20, hinten=-40, langvorn=.5, lang=.7, farbe='#8f8a7c', wild=1.9, dicke=.05, breite=11, reihen=2, stirn=50), 71)
     f.kleid('toigo_wool_pants', ['#2a2724']).kleid('shoes03', ['#1c1815']); 
-    f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6) & ~((np.sin(V[:, 1]*5 + V[:, 2]*7) > .82) & (abs(V[:, 0]) > 2.2)), .15, '#34302c', falten=.07, glatt=3); krawatte(f, '#a59c84', '#3a2420'); f.fertig(AUS + 'vater.glb')
+    # Beerdigungsanzug: Jacke haengt lose am Koerper, Saum und Aermel sind in Fetzen
+    mantel(f, '#3b3630', .30, 6.6, .10); krawatte(f, '#a59c84', '#3a2420'); hy = f.g('Hips')[1]
+    for t in f.teile['kleidung'][-6:]:
+        V = t.V; m = np.asarray(t.T); c = V[m].mean(1); w = np.arctan2(c[:, 2], c[:, 0]); fetz = hy - .75 + .42*np.sin(w*7 + 1) + .26*np.sin(w*17); weg = (c[:, 1] < fetz) & (c[:, 1] < hy + .2) & (c[:, 1] > hy - 2.8) & (np.ptp(V[:, 1]) > 1.2)
+        if weg.any() and not weg.all() and V[:, 1].min() > f.V[:, 1].min() + 5.0: t.T = m[~weg]
+    f.fertig(AUS + 'vater.glb')
 
 ALLE = dict(du=du, mutter=mutter, bruder=bruder, nichte=nichte, pfarrer=pfarrer, vater=vater, g1=g1, g2=g2, g3=g3, g4=g4, g5=g5, g6=g6, t1=t1, t2=t2, t3=t3, t4=t4, blaeser=blaeser)
 def _bau(x): ALLE[x](); return x, os.path.getsize(AUS + x + '.glb')//1024
