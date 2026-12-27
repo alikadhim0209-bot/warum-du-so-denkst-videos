@@ -1,0 +1,281 @@
+# Was wäre, wenn deine TÜRKLINKE in jede Tür der Welt passt?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 wueste
+N: Was wäre, wenn deine Türklinke in jede Tür der Welt passt?
+N: Dienstag, acht vor acht. Du musst in die Schule. Aber dir war kalt, und da hast du ganz kurz an was Warmes gedacht. [p0.3]
+N: Jetzt stehst du in der Wüste. Im Schlafanzug.
+N: Eine Hütte, eine Tür, sonst nichts. Und jede Tür geht nur ein einziges Mal. Du rüttelst. Du ziehst. Nichts. [p0.4]
+PAKETBOTE: Entschuldigung. Können Sie ein Paket für den Nachbarn annehmen? [p0.5]
+N: Du guckst nach links. Sand. Du guckst nach rechts. Auch Sand.
+DU: Für welchen Nachbarn?
+PAKETBOTE: Einmal hier unterschreiben. [p0.3]
+N: Du unterschreibst. Du drehst dich um. Und da steht eine Tür. [p0.4]
+N: Kein Haus. Nur die Tür. Rot. Eben war die noch nicht da. [p0.4]
+DU: Haben Sie gesehen, wer die da hingestellt hat?
+PAKETBOTE: Ja. [p0.6]
+PAKETBOTE: Schönen Tag noch! [p0.4]
+N: Zwei Minuten vor acht. Klinke dran, an die Schule denken, durch. Mit dir kommen ungefähr zwei Eimer Sand.
+BRANDT: Anklopfen! [p0.4]
+N: Und deine rechte Hand ist rot. Die Tür war frisch gestrichen. [p0.5]
+
+## 02 abgerissen
+N: Die Klinke hast du seit fünf Monaten. Sie gehört deinem großen Bruder Nils. Also, seiner Tür.
+N: Da bist du nämlich reingerannt. Wie immer, ohne zu klopfen. Nils hat gerade telefoniert, mit Lena. Er hat ihr was vorgesungen. [p0.4]
+N: Du hast gelacht. Du hast so gelacht, dass du dich an der Klinke festhalten musstest. [p0.3]
+N: Dann hattest du sie in der Hand. [p0.4]
+N: Am nächsten Tag konnte die ganze Schule den Refrain. [p0.5]
+N: Seitdem hängt an seiner Tür ein Schild. Anklopfen. Und seitdem redet ihr nicht mehr. Fünf Monate, ein Flur. [p0.4]
+N: Klar hättest du mal klopfen können. Aber er ja auch. [p0.5]
+
+## 03 bad
+N: Und dann ist gestern früh im Bad die Klinke abgefallen. Also holst du die von Nils aus der Schublade und steckst sie dran. Dabei denkst du: Mist, mein Turnbeutel liegt noch in der Umkleide.
+N: Du machst die Badtür auf. Da liegt er. [p0.5]
+N: So hast du es rausgefunden. Dranstecken, an einen Ort denken, aufmachen.
+N: Danach hat die Tür einen schwarzen Ring ums Schloss, und die Klinke dreht durch. Jede Tür nur einmal. Aber es gibt ja genug.
+N: Kleiderschrank zählt auch. Du kommst im Möbelhaus wieder raus, und ein Ehepaar guckt rein.
+BECKER: Der ist aber tief. [p0.4]
+N: Kühlschrank zählt nicht. Katzenklappe zählt, aber da bleibst du stecken. Und wenn einer abgeschlossen hat, geht gar nichts.
+OPA: Besetzt! [p0.5]
+
+## 04 kueche
+N: Dienstagabend. Mama stellt einen Teller in den Flur, vor die Tür hinten links. Nils isst in seinem Zimmer. Er lernt Tischler, und er muss was fertig bauen.
+MAMA: Sonntag um sechs musst du da sein. Ganz wichtig.
+DU: Was ist denn Sonntag um sechs?
+MAMA: Das will Nils dir selber sagen. Klopf mal bei ihm.
+DU: Er kann ja auch bei mir klopfen.
+MAMA: Das hat er auch gesagt. [p0.6]
+N: Unter seiner Tür ist Licht. Früher war das andersrum. Mit vier hattest du Angst im Dunkeln. Da hat Nils dir jeden Abend einen Holzkeil unter die Tür geschoben. Einen Spalt breit offen, damit Licht reinkommt.
+N: Den Keil hat er selber gemacht. Das war das Erste, was er je gebaut hat. [p0.5]
+N: Du gehst in dein Zimmer und schiebst das Paket für den Nachbarn unters Bett. Auf dem gelben Zettel steht irgendwas. Das liest du später.
+N: In deiner Tasche piekst was. Es ist auch ein Holzkeil. Der lag heute Morgen in der Wüste. [p0.4]
+DU: Was die Leute da so verlieren. [p0.5]
+N: Klopfen kannst du auch morgen.
+
+## 05 paris
+N: Mittwoch holst du Brötchen. In Paris. [p0.3]
+N: Zurück kommst du immer aus der nächsten Tür, die noch frei ist. Das ist heute leider die Dusche von Frau Becker.
+BECKER: Anklopfen! [p0.3]
+N: Du legst ihr ein Croissant hin.
+BECKER: Und mach zu, es zieht! [p0.5]
+N: Überleg mal, wo du als Erstes hingehst. Egal wohin, auf der ganzen Welt. [p0.9]
+N: Und jetzt überleg, wie du da wieder wegkommst. Du brauchst nämlich da drüben eine zweite Tür. Schreib mal in die Kommentare, was du machst, wenn es keine gibt. [p0.4]
+
+## 06 baumarkt
+N: Du weißt, wo es Türen gibt. Baumarkt, Gang vierzehn. Hundertzwanzig Stück. Alle unbenutzt. [p0.3]
+N: Es ist der schönste Ort der Welt.
+HAENDLER: Suchst du was Bestimmtes?
+DU: Nein. Ich geh gleich wieder.
+N: Er guckt auf die Klinke.
+HAENDLER: Das ist aber nur eine halbe.
+DU: Wieso halb?
+HAENDLER: Eine Klinke sind immer zwei. Eine draußen, eine drinnen. Dazwischen steckt ein Eisenstift. Wackelst du an der einen, wackelt die andere. [p0.4]
+HAENDLER: Wer hat denn die zweite?
+DU: Keiner. [p0.6]
+N: Hinter dir geht eine Tür auf. Einer in Hausschuhen guckt raus, mit einer Rolle Klopapier unterm Arm. Er guckt nach links, er guckt nach rechts. [p0.3]
+N: Tür wieder zu.
+HAENDLER: Die Toiletten sind vorne bei den Fliesen! [p0.5]
+
+## 07 strand
+N: Mittwoch, drei Uhr. Du willst nur kurz ans Meer. Um vier hast du Zahnarzt.
+N: Du kommst aus einer Umkleidekabine. Es ist die einzige. Und hinter dir macht es klack. [p0.5]
+N: Ringsum nur Strand. Keine zweite Tür. Du rüttelst.
+N: Halb vier. Du rüttelst immer noch. Der Bademeister guckt sich das schon eine Weile an.
+WAERTER: Drücken, nicht ziehen. [p0.4]
+N: Zehn vor vier. Du setzt dich hin, du guckst aufs Wasser, und da steht eine Tür im Meer. [p0.4]
+N: Grün. Bis zu den Knien, wenn sie welche hätte.
+DU: War die eben schon da?
+WAERTER: Nein. [p0.4]
+WAERTER: Die braucht eine Nummer. [p0.3]
+N: Im Sand sind Spuren. Sie kommen aus der alten Kabine, gehen einmal zum Wasser und wieder zurück. Es sind Hausschuhe.
+DU: Wer geht denn in Hausschuhen an den Strand?
+WAERTER: Touristen. [p0.5]
+N: Daneben liegt ein Holzkeil. Den nimmst du mit. Und am Ärmel hast du jetzt einen grünen Streifen.
+N: Beim Zahnarzt bist du pünktlich. Und nass. [p0.5]
+
+## 08 nachts
+N: Nachts wirst du wach. Hinten links sägt einer. Dann hämmert einer. Und unter der Tür läuft ein bisschen Farbe raus. Rot. Grün. Und jetzt auch Gelb. [p0.5]
+DU: Ach so. Der streicht. [p0.6]
+N: Mehr denkst du dir dabei nicht.
+MAMA: Hast du geklopft?
+DU: Morgen. [p0.5]
+
+## 09 antarktis
+N: Donnerstag ist Wandertag. Herr Brandt will zum Baggersee, aber es regnet.
+DU: Ich kenn da was ohne Regen. [p0.3]
+N: Turnhallentür, Klinke dran, achtundzwanzig Kinder, Zweierreihen.
+N: In der Antarktis regnet es wirklich nicht. Dafür sind es minus einunddreißig Grad. [p0.3]
+BRANDT: Wer eine Mütze hat, setzt sie auf!
+N: Zehn Minuten lang ist das der beste Wandertag aller Zeiten. Dann muss der Erste aufs Klo. [p0.4]
+N: Eine Station. Eine Tür. Schwarzer Ring. Achtundzwanzig Kinder gucken dich an. [p0.4]
+N: Du rüttelst. Nach zwanzig Minuten hat Herr Brandt einen Eiszapfen an der Pfeife. Nach dreißig pfeift er, und es kommt nur noch Schnee raus. [p0.3]
+N: Und du denkst zum ersten Mal: Und wenn diesmal keine kommt? [p0.8]
+N: Dann hört der Wind kurz auf. Und auf dem Eis steht eine Tür. Gelb. Mit zwei Flügeln. So breit, dass man in Zweierreihen durchpasst. [p0.4]
+N: Davor stehen drei Leute im Anzug, mit Klemmbrettern. Eine macht die Tür auf. Und zu. Und auf. [p0.3]
+PRUEFERIN: Klemmt ein bisschen. [p0.4]
+N: Sie schreibt was auf. Dann gehen alle drei in die Station, Tür zu, weg. [p0.3]
+DU: Wer war das denn?
+BRANDT: Keine Fragen! Zweierreihen! [p0.4]
+
+## 10 retoure
+N: In der Schule ist nur noch die Besenkammer frei. Da kommen sie alle raus, und jeder hat einen gelben Streifen an der Schulter. Herr Brandt zählt.
+BRANDT: Siebenundzwanzig. Achtundzwanzig. [p0.3]
+BRANDT: Neunundzwanzig. [p0.5]
+N: Einer hat keinen Rucksack. Und einen Schnabel. [p0.3]
+N: Zum Glück kommt gerade der Paketbote.
+PAKETBOTE: Retoure? [p0.4]
+PAKETBOTE: Haben Sie den Karton noch? [p0.5]
+
+## 11 beliebt
+N: Seit Donnerstag bist du der beliebteste Mensch der Schule. Einer will auf den Eiffelturm. Einer will hinter die Bühne. Eine will nach Australien, aber nur bis zur sechsten Stunde.
+N: Und Ole aus der Fünften will nur zu seiner Oma. Vierhundert Kilometer. [p0.3]
+N: Du steckst die Klinke an, du willst schon reinrennen, da hält er dich am Ärmel fest. Am grünen Streifen.
+OLE: Bei Oma klopft man. [p0.4]
+N: Er klopft. Zweimal, ganz leise. Und drinnen geht ein Licht an. [p0.8]
+N: Den ganzen Tag reden alle mit dir. Alle wollen irgendwohin. [p0.4]
+N: Abends im Flur redet keiner. [p0.7]
+
+## 12 walz
+N: Freitagabend. Im Flur stehen Kartons. An der Tür hinten links hängt eine schwarze Hose, unten so weit wie zwei Hosen. Dazu eine Weste mit acht Knöpfen.
+DU: Ist Fasching?
+MAMA: Das ist seine Kluft. [p0.4]
+MAMA: Du hast immer noch nicht geklopft.
+DU: Was ist denn jetzt am Sonntag?
+MAMA: Da geht er. Auf die Walz. [p0.4]
+N: Das gibt es wirklich, schon seit dem Mittelalter. Wer als Tischler fertig ist, darf losziehen, von Ort zu Ort und von Arbeit zu Arbeit, mit einem Bündel und einem Stock.
+DU: Und wann kommt er wieder?
+MAMA: In drei Jahren und einem Tag. [p1.0]
+DU: Aber Weihnachten kommt er.
+MAMA: Nein. [p0.4]
+MAMA: Er darf nicht näher als fünfzig Kilometer an zu Hause ran. So ist die Regel. [p0.4]
+MAMA: Sonntag um sechs steigt er übers Ortsschild. Und dann darf er sich nicht mehr umdrehen. [p0.8]
+N: Du kommst an jeden Ort der Welt. [p0.5]
+N: Nur nicht durch die Tür hinten links. [p0.8]
+
+## 13 faust
+N: Du stehst davor. Du hebst die Hand. Zwei Zentimeter fehlen noch. [p1.0]
+N: Was sagt man denn nach fünf Monaten? Hallo? [p0.6]
+N: Drinnen ist es ganz still. So still, wie wenn einer auch gerade die Hand hebt. [p1.0]
+N: Du nimmst sie wieder runter. [p0.6]
+N: Du räusperst dich. Laut. Du lässt einen Topf fallen. Dann noch zwei. Drinnen geht Musik an.
+N: Du schreibst ihm: Hi. [p0.4]
+N: Nils schreibt. Drei Punkte. Nils schreibt sehr lange. [p0.6]
+N: Dann kommt: Was. [p0.5]
+N: Du schreibst: Nix. [p0.8]
+
+## 14 hut
+N: Samstag. Mama bürstet die Kluft aus.
+MAMA: Jetzt fehlt nur noch der Hut. Der sollte Dienstag schon da sein.
+DU: Und wenn der nicht kommt?
+MAMA: Ohne Hut keine Walz. Ohne Hut lässt ihn keiner mitwandern. [p0.5]
+N: Zum ersten Mal seit gestern kriegst du wieder richtig Luft. Kein Hut, keine Walz. Er bleibt! [p0.3]
+N: Dann klingelt es.
+PAKETBOTE: Guten Tag. Ich wollte mal fragen, ob der Hut angekommen ist. [p0.4]
+N: Du gehst raus und ziehst die Tür hinter dir zu.
+DU: Welcher Hut?
+PAKETBOTE: Für den Nils. Hab ich Dienstag beim Nachbarn abgegeben.
+DU: Bei welchem Nachbarn? [p0.4]
+N: Er guckt dich an. [p1.0]
+N: Das Paket steht unter deinem Bett. Seit Dienstag. [p0.5]
+PAKETBOTE: Der Pinguin ist übrigens gut angekommen. [p0.5]
+
+## 15 nachbarn
+N: Sonntag, drei Uhr. Noch drei Stunden.
+MAMA: So. Ich frag jetzt jeden Nachbarn einzeln. Irgendwo muss dieser Hut ja sein! [p0.3]
+N: Du könntest ihn Nils jetzt geben. Dann hat er alles. Dann geht er. Drei Jahre und einen Tag. [p0.5]
+N: Oder du behältst ihn noch ein bisschen. Nur bis kurz nach sechs. [p0.6]
+N: Also nimmst du das Paket, steckst die Klinke an die Abstellkammer und denkst an den einzigen Ort, wo dich kein Nachbar findet. [p0.4]
+
+## 16 leuchtturm
+N: Ein Leuchtturm. Ringsum nur Meer. Der nächste Nachbar ist ein Wal. [p0.3]
+N: Eine Tür. Klack. Schwarzer Ring. Perfekt. [p0.4]
+N: Vier Uhr. Der Wind wird lauter. Halb fünf. Die erste Welle kommt bis an die Treppe. Fünf Uhr. Dir ist kalt, und du guckst alle zwei Minuten auf die Uhr. [p0.3]
+N: Dann machst du das Paket auf. Nur mal gucken. Ein Hut. Schwarz, mit breiter Krempe. Er rutscht dir bis auf die Nase. [p0.3]
+N: Drunter ist es dunkel. Nicht mal ein Spalt. [p0.9]
+N: Auf dem Karton klebt noch der gelbe Zettel vom Paketboten. Den hast du nie gelesen.
+PAKETBOTE: Dienstag, sieben Uhr vierundfünfzig. Empfänger angetroffen. [p0.5]
+N: Angetroffen? In der Wüste? [p0.3]
+PAKETBOTE: Empfänger hat keine Hand frei. Trägt eine Tür. [p1.0]
+PAKETBOTE: Empfänger sagt: Geben Sie es dem Kind, das da rüttelt. [p1.4]
+
+## 17 farben
+N: Du guckst auf deinen Ärmel. Rot. Grün. Gelb. [p0.6]
+N: Du machst die Tasche leer. Drei Holzkeile. Und auf jedem derselbe Strich mit dem Bleistift. Wie auf dem, der unter deiner Tür war. Als du vier warst. [p0.8]
+N: Fünf Monate hast du nicht mit ihm geredet. Und er hat dir jedes Mal eine Tür gebaut. [p1.0]
+N: Und du sitzt hier auf seinem Hut. [p0.5]
+N: Zwanzig vor sechs. [p0.3]
+
+## 18 nichts
+N: Klinke an die Tür. Sie dreht durch. Du rüttelst, bis dir die Hände wehtun. Und dann drehst du dich um. Weil da ja immer eine steht. [p0.6]
+N: Nichts. Nur Meer. [p0.5]
+N: Du machst die Augen zu. Du zählst bis zehn. Du drehst dich noch mal um. [p0.6]
+N: Immer noch Meer. [p0.4]
+DU: Nils! [p0.8]
+N: Der Wind ist lauter. Viertel vor sechs. Die nächste Welle holt sich den Karton. [p0.3]
+N: Denk nach. Die Hausschuhe am Strand. Wo kamen die her? Nicht aus der grünen Tür. Aus der alten. [p0.4]
+N: Und die drei mit den Klemmbrettern? Sind in die alte. [p0.4]
+N: Eine Klinke sind immer zwei. [p0.5]
+N: Hinter jeder Tür, die für dich verbraucht war, war die ganze Zeit sein Zimmer. [p1.0]
+N: Du hast an dieser Tür alles probiert. Gerüttelt, gezogen, getreten. [p0.6]
+N: Fast alles. [p1.2]
+
+## 19 klopfen
+N: Du hebst die Hand. Zwei Zentimeter. [p2.6]
+NILS: Wer ist da? [p1.0]
+N: Fünf Monate. Und dir fällt nichts ein. [p0.5]
+DU: Paket. [p0.5]
+DU: Für den Nachbarn. [p1.6]
+N: Ein Riegel. Dann ein Spalt. Und durch den Spalt kommt Licht. [p0.8]
+N: Er hat die schwarze Weste an, mit acht Knöpfen. Und Hausschuhe. Und an den Händen Rot, Grün und Gelb. [p0.5]
+NILS: Du hast geklopft.
+DU: Ja.
+NILS: Geht doch. [p0.8]
+
+## 20 klo
+DU: Warum hast du denn nie was gesagt?
+NILS: Wollt ich ja. [p0.3]
+NILS: Du hast die eine Klinke, ich hab die andere. Wo deine ist, da geht meine Tür hin. [p0.4]
+NILS: Weißt du eigentlich, wie oft ich diese Woche aufs Klo wollte? [p0.6]
+NILS: Dienstag, Wüste. Mittwoch, Baumarkt. Dann steh ich bis zum Knie im Meer. Mit Klopapier! [p0.4]
+NILS: Und jedes Mal stehst du da und rüttelst.
+DU: Und da hast du mir jedes Mal eine Tür gebaut?
+NILS: Du musstest zur Schule. [p0.9]
+NILS: Die rote war eigentlich mein Gesellenstück. Für die Prüfung.
+DU: Und die gelbe?
+NILS: Mein zweites Gesellenstück. [p0.4]
+DU: Und die Prüfer?
+NILS: Mussten halt mit. [p0.5]
+DU: Und warum kam heute keine?
+NILS: Holz ist alle. [p0.6]
+NILS: Und ich dachte: Einmal kannst du ja auch klopfen.
+DU: Und wenn ich nicht geklopft hätte?
+NILS: Dann hätt ich um sechs aufgemacht. [p0.5]
+NILS: Um fünf vor. [p0.8]
+
+## 21 aufsetzen
+N: Acht Minuten noch. Du hältst den Hut hinter dem Rücken. Nils sieht ihn. Er fragt nicht. [p0.6]
+N: Wenn du ihn festhältst, bleibt er hier. [p1.0]
+N: Du stellst dich auf die Zehenspitzen und setzt ihn ihm auf. [p0.8]
+NILS: Passt. [p0.6]
+DU: Das mit dem Singen. Das war gemein. [p0.4]
+DU: Der Refrain ist eigentlich gut.
+NILS: Weiß ich. Hat Lena auch gesagt. [p0.6]
+N: Du hältst ihm die Klinke hin. Er macht deine Hand wieder zu.
+NILS: Behalt sie. Meine braucht ja eine zweite. [p0.8]
+NILS: Kann ich jetzt endlich aufs Klo? [p0.6]
+
+## 22 ortsschild
+N: Sechs Uhr. Nils klettert auf das Ortsschild. Oben bleibt er kurz sitzen und guckt euch alle an. Mama. Frau Becker. Herrn Brandt. Dich. [p0.5]
+N: Dann springt er. Auf der anderen Seite runter. Ab jetzt darf er sich nicht mehr umdrehen. [p0.8]
+N: Er geht. Zwanzig Schritte. Fünfzig. Der Hut wird immer kleiner. [p0.8]
+N: Du willst was rufen. Aber was? [p0.5]
+N: Also klopfst du. Ans Ortsschild. [p1.8]
+N: Er dreht sich nicht um. Er bleibt nur stehen. Dann greift er in die Tasche, lässt was fallen und geht weiter. [p0.8]
+N: Ein Holzkeil. [p1.4]
+MAMA: Drei Jahre und ein Tag. Und er darf nicht näher als fünfzig Kilometer an uns ran. [p0.5]
+DU: Er nicht. [p0.9]
+
+## 23 offen
+N: Montag, sieben Uhr früh. Ein Bauwagen, sechshundert Kilometer weiter. Unter der Tür klemmt ein Keil. Einen Spalt breit. [p0.5]
+N: Du hast Brötchen dabei. Und diesmal rennst du nicht rein. [p2.0]
+NILS: Ist offen. [p1.2]
