@@ -20,3 +20,5 @@ Grundlage: fertiger Film @32bc873, 2:11. Regeln dazu: `REGELN-NATUERLICH.md`, �
 | alle Außenbilder | „Wald und draußen … viel mehr Details bitte“ | Kegelbäume, leere Schneefläche; bei 1:24 steht hinten ein seltsamer spitzer Zacken über den Bergen | Regel 11, Zacken weg |
 
 Geschichte, Stimmen und Länge bleiben. Schrecktöne neu prüfen, zum Blut ein nasses Klatschen aus der Sammlung.
+
+**Fassung 82f0d52 (27.12., 15:20 Uhr) geprüft, noch nicht an Ali:** Ton, Herzrasen, Untertitel im Chat gut. Zurückgegeben: Hand mit Dia stark geknickt (0:21–0:23, neu: Dia liegt auf dem Tisch), Sitzhaltung wirkt wie ein Beinstumpf (1:56–2:01, neue Kamera von schräg vorn), Hand beim Einsetzen des Dias (0:24–0:26). Erst Standbilder, dann rechnen.
