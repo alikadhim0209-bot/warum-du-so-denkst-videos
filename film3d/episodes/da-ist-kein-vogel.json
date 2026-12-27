@@ -363,7 +363,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "neutral",
      "look": "kueche"
     },
@@ -372,6 +372,7 @@
      "outfit": "drinnen",
      "mark": "tisch_b",
      "pose": "handy_schauen",
+     "over": {"arm_L": {"base": "haende_tisch", "at": [0.02, -0.44, 0.031]}},
      "emotion": "neutral",
      "look": "hand",
      "prop": {
@@ -1085,7 +1086,7 @@
      "key": "ruth",
      "outfit": "drinnen",
      "mark": "tisch_a",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "strahlt",
      "look": "kueche"
     },
@@ -1093,7 +1094,7 @@
      "key": "viktor",
      "outfit": "drinnen",
      "mark": "tisch_b",
-     "pose": "sitzt",
+     "pose": "haende_tisch",
      "emotion": "schmunzelt",
      "look": "kueche"
     }
