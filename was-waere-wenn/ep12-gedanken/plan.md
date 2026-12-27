@@ -120,3 +120,7 @@ Regieangaben in eckigen Klammern sind nicht mitgezählt. Geschätzte Länge: **1
 Neu rechnen: `python3 ep12-gedanken/probe/maisnacht.py --final`, `python3 ep12-gedanken/probe/zeiten.py` (stumme Platzhalter-Zeiten, keine Aufnahme), dann `V2=1 node engine/cli.js still ep12-gedanken 'hook#1@1' --out bild.png` (ebenso `regel#1@1`, `dreissigmeter#1@2`, `hochgucken#1@1`).
 
 **An den Probebildern noch offen:** Es sind stehende Einstellungen ohne Kamerafahrt, je Kapitel eine. Der Bär ist flach vor das Feld gesetzt und verdeckt darum ein paar Halme. In Bild 1 steht ein Lichtkegel vor der Kabine etwas zu hart.
+
+## Feste Regel von Ali (27.12., über das Büro)
+„WICHTIG: Man darf nicht erkennen, dass es KI ist. Menschen, Erde und Bewegungen sehen echt und natürlich aus.“ Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen. Die KI-Kennzeichnung bei den Plattformen bleibt eingeschaltet.
+Vor jedem Zeigen prüfen: Hände und Griffe, Füße auf dem Boden, Ackerboden und Mais, Figuren stehen nie starr, keine kleinen Bildfehler.
