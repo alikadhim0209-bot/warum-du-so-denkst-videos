@@ -44,6 +44,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 ## Dinge und Physik
 48. Haare und Kleidung hängen immer nach unten, auch wenn jemand kopfüber hängt. (Eigene Prüfung, Kopfüber)
 49. Polizisten, Beifahrer und Rückbank sind ebenso angeschnallt wie die Hauptfigur. (gehört zu 28)
+50. Ohren sind von der Seite richtige Ohren mit Muschel und Läppchen, nicht nur eine Linie. Ohrringe sitzen am Läppchen. (Eigene Prüfung, Standort)
 26. Kabel, Schnüre und Riemen liegen auf, nie im Tisch, im Handy oder im Körper.
 27. Seile sind richtig gebunden: ein durchgehendes Seil, saubere Windungen, sichtbarer Knoten, straff beim Ziehen. (Standort: „Seil war nicht richtig gebunden bei ihr am Ende“)
 28. Im Auto sind alle angeschnallt, in jeder Einstellung. (Standort: „sie ist im Auto nicht angeschnallt“)
