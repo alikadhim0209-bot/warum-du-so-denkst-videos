@@ -31,3 +31,5 @@ Wandbild, Mülltonne, Antenne (Folge 4), Gabel, Blumenkasten (Folge 3), Tafel, T
 - Folge 5 bis 10 sind fertig, 11 ist in Vorbereitung (Branch `claude/nifty-bell-q7o6h4`, `was-waere-wenn/`). Vergeben: 5 Temperatur, 6 Haus zieht um, 7 Zeitung, 8 Talent per Händedruck, 9 Schatten, 10 Versprechen an der Schnur, 11 Türklinke. Vor dem Start dort Themen und Neuerungen ansehen.
 - Folge 12 braucht ein neues Thema: Thema, Skript, Testbilder. Zeichen zählen und der Zentrale melden, bevor aufgenommen wird (27.12. 14:04 neu gestartet mit 131.000 Zeichen, geteilt mit anderen Kanälen; nichts nachkaufen).
 - Stimme Ben: Ali wird dazu schon bei Folge 11 gefragt, nicht noch einmal fragen, bis dahin nichts mit Ben aufnehmen.
+
+- Hinweis aus dem Büro (27.12.): Bei zwei anderen Filmen wurden Wörter verschluckt. Vor dem Zeigen jedes Wort der Aufnahme gegen das Skript prüfen: nichts abgeschnitten, nicht zu schnell, nicht von Geräuschen verdeckt.
