@@ -101,13 +101,21 @@ def faellt(f, weit=.30, saum=.24):
             return b
         c, e = nah(X); soll = np.interp(sa, [0, .25, .5, .85, 1], [weit + .14, weit + .06, weit + .02, saum + .03, saum]); e2 = e*(1 - arm*.86) + soll*arm*.86; X = c + (X - c)*(e2/np.maximum(e, 1e-6))[:, None]; return X*np.stack([sd, 1 + 0*sd, 1 + 0*sd], 1)
     return form
+def gerade(f):
+    """Weites Schlafoberteil: schmale Aermel, der Rumpf haengt als glatte, gerade Roehre vom Kragen herab, ohne Koerperform"""
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); alt = faellt(f, .08, .10)
+    def form(P):
+        ru = np.clip((aw(P) - .85)/.35, 0, 1); y0 = P[:, 1].copy(); P = alt(P); q = P[:, [0, 2]] - [0, mz]; m = (ru > .9) & (y0 < ny - .5) & (abs(P[:, 0]) < abs(f.g('LeftArm')[0])*.95)
+        bx, vo, hi = np.percentile(abs(q[m, 0]), 97), np.percentile(q[m, 1], 99.5) + .03, -np.percentile(q[m, 1], 1); R = np.hypot(*q.T) + 1e-6; w = np.arctan2(q[:, 0], q[:, 1]); tz = np.where(q[:, 1] > 0, vo, hi); n = 2.6
+        E = ((abs(np.sin(w))/bx)**n + (abs(np.cos(w))/tz)**n)**(-1/n); E *= 1.02*np.percentile((R/E)[m], 99.8); k = np.clip((ny - .10 - y0)/.62, 0, 1)*ru; k = k*k*(3 - 2*k); Z = R*(1 - k) + E*k; P[:, [0, 2]] = q*(Z/R)[:, None] + [0, mz]; return P
+    return form
 def parka(f, F='#33543b', nacht=False):
     # nacht: weites Schlafoberteil, gleicher gerader Rumpf wie die Jacke, schmalere Schultern und Aermel, keine Kapuze, kein Schoss
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); unt = .12
     def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, *RUMPF, ab=.4), V[:, 1] - hy + unt, np.where(a, Lg - .06 - ar(V), 9), (np.sqrt((V[:, 0]/.72)**2 + (np.clip(ny + .30 - V[:, 1], 0, 9)/np.where(vo, .44, .26))**2) - 1)*.5)
     vorn = lambda P: (P[:, 2] > mz + .1) & (aw(P) > .95); tx, ty = .92, hy - .75; ta = lambda P: np.maximum(abs(abs(P[:, 0]) - tx)/.40, abs(P[:, 1] - ty)/.42); bt = lambda P: np.maximum(abs(abs(P[:, 0]) - .80)/.32, abs(P[:, 1] - ny + 1.55)/.30); bund = lambda P: np.exp(-((P[:, 1] - hy - .95)/.07)**2)*(aw(P) > .95)
-    q = stoffz(f, j, lambda P: .17 + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=faellt(f, .15, .16) if nacht else faellt(f), weg=None if nacht else .12, polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
-        ton=lambda P: (1 - .32*bund(P))*(1 - .32*((abs(ta(P) - 1) < .06) & vorn(P)))*(1 - .30*((abs(bt(P) - 1) < .07) & vorn(P)))*(1 - .25*(vorn(P) & (abs(P[:, 1] - ty - .26) < .02) & (ta(P) < 1)))*(1 - .24*(vorn(P) & (abs(abs(P[:, 0] - .04) - .16) < .018)))*(1 - .10*np.clip(np.sin(P[:, 0]*3.1 + 1)*np.sin(P[:, 1]*2.3), 0, 1)))
+    q = stoffz(f, j, lambda P: (np.where(aw(P) < 1.05, .085, .13) if nacht else .17) + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=gerade(f) if nacht else faellt(f), weg=None if nacht else .12, polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + (0 if nacht else .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P)) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
+        ton=lambda P: (1 - .30*(np.sin(np.where(aw(P) > 1, P[:, 0], P[:, 2] - mz)*15) > .45) if nacht else 1)*(1 - .32*bund(P))*(1 if nacht else (1 - .32*((abs(ta(P) - 1) < .06) & vorn(P)))*(1 - .30*((abs(bt(P) - 1) < .07) & vorn(P)))*(1 - .25*(vorn(P) & (abs(P[:, 1] - ty - .26) < .02) & (ta(P) < 1))))*(1 - .24*(vorn(P) & (abs(abs(P[:, 0] - .04) - .16) < .018)))*(1 - .10*np.clip(np.sin(P[:, 0]*3.1 + 1)*np.sin(P[:, 1]*2.3), 0, 1)))
     P = q.V; q.C[(aw(P) < 1.) & (ar(P) > Lg - .42)] *= .72
     if nacht: f.teile['nacht'] = [f.teile['kleidung'].pop()]; return
     L = [knopf(aussen(f, .05, y, 1, .012, [q]), .062, '#8d8a7c') for y in np.arange(hy + .55, ny - .5, .62)] + [knopf(aussen(f, s*.80, ny - 1.40, 1, .012, [q]), .045, '#8d8a7c') for s in (1, -1)]
