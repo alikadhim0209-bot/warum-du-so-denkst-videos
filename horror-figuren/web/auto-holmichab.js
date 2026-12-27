@@ -1,5 +1,5 @@
 // Karins Kleinwagen und Waldteile fuer "Dein Mann teilt seinen Standort". Uebernommen aus taxi-bau.js, ohne Taxameter und Funk, dunkelroter Lack. Masse in Metern.
-import * as M from '/maschine.js'; import { leinwand, zufall } from '/bausteine.js'; import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as M from '/maschine.js'; import { leinwand, zufall } from '/bausteine.js'; import { mergeGeometries, mergeVertices, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 export const LN = {}; export const INSTR = [];   // Zeiger je Auto: INSTR[n](km/h, Tank 0..1)
 await Promise.all(['700 60px Mont', '800 60px Mont'].map((f) => document.fonts.load(f)));
 const { THREE } = M, PI = Math.PI, { sin, cos, abs, min, max, pow, sqrt } = Math, mix = (a, b, t) => a + (b - a) * t, cl = (x) => min(1, max(0, x)), wei = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
@@ -95,7 +95,7 @@ export const polsterB = leinwand(512, 512, (g) => { g.fillStyle = '#7b6650'; g.f
 const stoffM = glanz('#ffffff', { map: polster, s: 8, spec: '#141820' }), lederM = glanz('#3a4553', { map: lederT, s: 28, spec: '#3c444f' });
 export { lederM };
 export function sitze(wagen, vsitz, fsitz) {
-  const S = (gr, w, h, d, x, y, z, rx = 0, m = stoffM, b = .035) => setze(gr, rbox(w, h, d, b, b * 1.3, 4), m, x, y + h / 2, z, [rx, 0, 0]);
+  const S = (gr, w, h, d, x, y, z, rx = 0, m = stoffM, b = .035) => setze(gr, toCreasedNormals(rbox(w, h, d, b, b * 1.3, 7), .75), m, x, y + h / 2, z, [rx, 0, 0]);
   S(wagen, 1.37, .13, .58, 0, .295, -.62); S(wagen, 1.36, .30, .54, 0, 0, -.62, 0, plastD, .01); S(wagen, 1.37, .56, .14, 0, .42, -.93, -.12); for (const x of [-.36, .36]) { S(wagen, .29, .18, .11, x, .985, -.985, 0, lederM, .04); for (const s of [-.06, .06]) setze(wagen, new THREE.CylinderGeometry(.007, .007, .10, 8), chrom, x + s, .965, -.985); } S(wagen, 1.44, .05, .42, 0, .90, -1.22, 0, plastD, .015);
   setze(wagen, rbox(1.33, .012, .012, .005), lederM, 0, .43, -.338); // Kedernaht vorn an der Bank
   for (const [x, g] of [[-.38, vsitz], [.38, fsitz]]) { S(g, .50, .13, .50, x, .295, .24); S(g, .46, .30, .44, x, 0, .24, 0, plastD, .01); const h = x > 0 ? .56 : .46; S(g, .50, h, .12, x, .40, -.055, -.13); for (const s of [-1, 1]) S(g, .055, h * .86, .135, x + s * .232, .42, -.05, -.13, lederM, .024); if (x > 0) { S(g, .27, .16, .09, x, 1.01, -.115, 0, lederM, .036); for (const s of [-.06, .06]) setze(g, new THREE.CylinderGeometry(.0065, .0065, .12, 8), chrom, x + s, .985, -.11); } }
