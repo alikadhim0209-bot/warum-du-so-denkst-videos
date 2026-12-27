@@ -25,8 +25,8 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Erster Kommentar:** Schau dir das allererste Bild noch mal an: Hast du es gleich gesehen? Schreib mir „null“ oder „eins“. Lass ein Like da, wenn dir die Ratte plötzlich leidtat, schick das jemandem, der nachts arbeitet, und abonnier Dunkle Akte für die nächste Schicht.
 
 **Titelbild, ohne Text**
-1. `titelbilder/menge-1.jpg`: er schaut nach oben, hinter ihm hebt sich ein Kartondeckel (verrät nichts vom Schluss)
-2. `titelbilder/menge-2.jpg`: das Wesen mit dem zugenähten, senkrechten Maul über ihm (stärkster Ekel, verrät den Schluss)
+1. `titelbilder/menge-1.jpg`: es greift ihn von hinten, lange Finger über beiden Schultern, das Gesicht neben seinem Kopf (stärkstes Bild, zeigt das Wesen)
+2. `titelbilder/menge-2.jpg`: das Gesicht mit dem zugenähten Maul groß
 
 ## Alles Erzählte im Bild (Sekunde)
 - 0.0 s: Gang neun, die Ratte huscht weg, die Anzeige springt auf null, hinter ihm hebt sich ein Kartondeckel. Der Streifen Weste hängt schon da
@@ -50,6 +50,9 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 - 78.5 s: Im Griffloch atmet etwas
 - 82.0 s: Fünf Deckel gehen auf, 83.8 s: der erste Knick, 85.3 s: es schnellt hoch, in Timos Weste
 - 87.6 s: Das Gesicht klappt auf, 89.5 s: es steht über ihm
-- 90.4 s: Licht aus, der Kopfhörer liegt im roten Notlicht am Boden, Marek fragt: „Hallo?“ Lange Finger legen sich über den Kopfhörer
+- 86.0 s: Atem im Nacken, er erstarrt und dreht den Kopf
+- 89.5 s: Er stößt den Wagen weg und will los. 90.1 s: Die langen Finger schließen sich um seine Schultern und reißen ihn zurück
+- 90.5 s: Licht kippt auf Rot, der Kopfhörer schlägt auf, er wird zum Regal geschleift und hochgezogen
+- 91.5 s: Marek fragt im Kopfhörer: „Hallo? Ist da noch jemand?“ Lange Finger legen sich daneben
 - 93.7 s: Frage: Null oder eins, in welchen Gang gehst du? Dahinter steht es im Notlicht und kommt näher
 - 96.1 s: Das Maul schießt in die Kamera (stärkster Schreck), danach beginnt das erste Bild von vorn

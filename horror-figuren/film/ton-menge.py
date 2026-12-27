@@ -21,7 +21,8 @@ fx = np.zeros((N, 2)); at = np.zeros((N, 2)); mus = np.zeros((N, 2)); sch = np.z
 def tr(t, x, g, name, pan=0., tempo=1., pruef=True): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if pruef else None
 def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
 # ---- Schritte: Lagerhalle, Beton; von oben fern
-SCH = Schritte(KL); SL = json.load(open(B + '/schritte.json')); fern = lambda t, wer: .42 if a('E1', -.2) < t < schn(w('E1', 6)) else .72 if t < e('E1') else .62
+SCH = Schritte(KL); SL = [q for q in json.load(open(B + '/schritte.json')) if q[0] < json.load(open(B + '/zeiten.json'))['falt']['TAUS']]   # danach wird er geschleift, keine Schritte
+fern = lambda t, wer: .42 if a('E1', -.2) < t < schn(w('E1', 6)) else .72 if t < e('E1') else .62
 lauf = np.zeros((N, 2)); EV += SCH.setze(lauf, SL, 'stein', .050, naehe=fern); fx += np.stack([hall(lauf[:, c], .55, 2600, .22)[:N] for c in (0, 1)], 1)
 # ---- Ratte huscht: einzelne kurze Kratzer
 kr = filt(k('kratzen_1'), 500, 5200)
@@ -66,8 +67,23 @@ for d, p in ((.45, .5), (.62, -.5), (1.25, .4), (1.50, -.4), (1.8, .5)): treffer
 knist(F['TG'] - .55, .8, .14, 1.9); schmatz(F['TG'] - .30, .18)
 schmatz(F['TG'] + .25, .24); schmatz(F['TG'] + .75, .16, .2); knist(F['TG'] + 1.0, 1.2, .08, .4)
 leg(at, F['TG'] + 1.1, rand(hol[:int(1.7*SR)], .15, .1), .20)
-# ---- Licht aus, Kopfhoerer faellt
-tr(F['TAUS'], norm(filt(st('lichtschalter_4', 0, .2, .001, .1), 100, 6000)), .22, 'Licht aus'); leg(fx, F['TAUS'] + .02, hall(norm(filt(st('klassentreffen_lampe_faellt', 1.36, 1.8, .004, .25), 180, 3600)), .5, 2400, .2), .16)
+# ---- Lampe: am Wagen aushaken, in der Hand; spaeter wieder einhaengen
+klick = norm(filt(st('taste_rekorder_1', 0, .12, .001, .06), 300, 5200)); bl = lambda g_, t: leg(fx, t, hall(norm(filt(st('geschirr_tablett_1', 2.55, 2.85, .003, .18), 260, 4600)), .2, 3000, .12), g_, .2)
+tr(ZT['lampe'][0], klick, .20, 'Lampe vom Wagen'); bl(.035, ZT['lampe'][0] + .02); tr(ZT['lampe'][1], klick, .24, 'Lampe eingehaengt'); bl(.045, ZT['lampe'][1] + .02)
+# ---- Hauch im Nacken
+leg(at, ZT['hauch'], norm(filt(rand(atm[int(min(1.6, L_ - 1.4)*SR):int(min(2.9, L_)*SR)], .25, .5), 300, 5200)), .19, .15); leg(at, ZT['hauch'] + .05, rand(hol[:int(1.3*SR)], .25, .5), .16)
+# ---- Er stoesst den Wagen weg: Schlag gegen die Stange, Rollen klappern aus
+tr(ZT['schub'], norm(filt(st('koerper_faellt_4', 0, .2, .002, .12), 70, 1600)), .24, 'stoesst den Wagen weg'); leg(fx, ZT['schub'] + .01, hall(norm(filt(rand(k('geschirr_tablett_1')[int(2.50*SR):int(3.10*SR)], .003, .4), 180, 5200)), .35, 3200, .2), .15, .35)
+# ---- Die Finger packen zu, dann reisst es ihn nach hinten
+g0_, g1_ = ZT['griff']
+for i in range(4): treffer(fx, g0_ - .03 + i*.022, kn[0], .12, (-.4, .4, -.25, .25)[i], 1.2 + .06*i)
+tr(g0_ + .04, norm(filt(st('koerper_faellt_4', 0, .16, .002, .1), 90, 2400)), .38, 'packt zu'); leg(fx, g1_, norm(filt(st('stoff', .5, 1.0, .01, .2), 260, 6500)), .30); leg(fx, g1_ + .01, norm(filt(rand(k('sog_schnitt_1')[int(max(0, anschlag(k('sog_schnitt_1')) - .02)*SR):][:int(.4*SR)], .01, .25), 80, 5000)), .16)
+# ---- Licht kippt auf Rot, Kopfhoerer schlaegt auf und springt noch zweimal
+tr(ZT['rot'], norm(filt(st('lichtschalter_4', 0, .2, .001, .1), 100, 6000)), .20, 'Licht kippt auf Rot'); lf = norm(filt(st('klassentreffen_lampe_faellt', 1.36, 1.8, .002, .25), 180, 4200)); h0, h1 = ZT['hoerer']
+for t, g_ in ((h0, .40), (h1, .16), (h1 + .17, .08)): tr(t, hall(lf, .5, 2600, .2), g_, 'Kopfhoerer am Boden', pruef=t == h0)
+# ---- In Rucken ueber den Beton gezogen: Stoff, Schuhgummi
+sl = filt(k('schritt_schleifend_1'), 120, 5200); sl = norm(sl[int(max(0, anschlag(sl) - .03)*SR):]); qu = filt(k('schuhe_quietschen_1'), 500, 5200); qu = norm(qu[int(max(0, anschlag(qu) - .02)*SR):])
+for i, t in enumerate(ZT['schleif']): leg(fx, t, hall(rand(sl[:int(.34*SR)], .02, .16), .4, 2600, .15), .36 - .04*i); leg(fx, t + .02, norm(filt(st('stoff', .5 + .3*i, .85 + .3*i, .03, .15), 200, 4200)), .13 - .02*i); leg(fx, t + .03, hall(rand(qu[:int(.20*SR)], .01, .10), .4, 3000, .2), .09 - .015*i, -.1)
 nr = k('neonroehre'); leg(fx, ZT['an'], norm(rand(nr[int(.55*SR):int(.76*SR)], .004, .02)), .06)
 # ---- Musik: ein tiefer Ton; reisst vor der Stille ab, steigt mit dem Aufklappen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[2*SR:27*SR]); tiefm = rms(filt(k('The_Sound_From_Below_-_Horror_Ambience_-_Scary_Background_Music_-_Copyright_Safe')[int(20*SR):int(60*SR)], 34, 900)); sts = filt(k('spannung_steigt'), 60, 5000)
@@ -98,7 +114,7 @@ schlag(sch, T3_, [ton('schreck_schlag_2', 2.6, 1.8), ton('schrei_verzerrt_1', 2.
 r_ = D - .21 - T4_; schlag(sch, T4_, [ton('schreck_schlag_1', r_, .10), ton('schrei_verzerrt_2', r_, .08), ton('schrei_verzerrt_1', r_, .08), ton('geigen_reissen_1', r_, .10), ton('knochen_brechen_1', r_, .15), kurz(norm(tief(k('monster-zombie_angriff_2'), .8)), r_, .1), ton('turm_schrei', r_, .1)], [x*1.7 for x in (1., 1.3, .9, 1.1, 1., .9, .6)])
 open(B + '/schreckzeiten.txt', 'w').write(' '.join(f'{t:.2f}' for t in (T1_, T2_, T3_, T4_)))
 # ---- Finger tasten sich ueber den Kopfhoerer, im Notlicht atmet es
-for i, t in enumerate(a('M4', q) for q in (-.47, -.14, .21, .53, .96, 1.33)): leg(fx, t, norm(filt(rand(k('knochen_brechen_1')[int((.25 + .33*i)*SR):int((.25 + .33*i + .16)*SR)], .004, .1), 300, 5200)), .055, -.2 + .08*i); knist(t + .05, .3, .05, .3 + .2*i)
+for i, t in enumerate(a('M4', q) for q in (.35, .58, .80, 1.02, 1.24, 1.50)): leg(fx, t, norm(filt(rand(k('knochen_brechen_1')[int((.25 + .33*i)*SR):int((.25 + .33*i + .16)*SR)], .004, .1), 300, 5200)), .055, -.2 + .08*i); knist(t + .05, .3, .05, .3 + .2*i)
 leg(at, e('M4', .1), rand(hol[int(.4*SR):int(2.0*SR)], .2, .4), .16); schmatz(D - 2.47, .16)
 # ---- Alles Sichtbare ist zu hoeren. Raum: leises Lager, auch das Surren der Lampen; aus in der Stille, unter dem Schreck und im Dunkeln
 ra = rms(filt(k('klassentreffen_keller_raumton'), 60, 3000)); su = rms(filt(k('neonroehre')[int(1.0*SR):], 90, 2400)); n = len(su); su = np.concatenate([su[:n//2], su[:n//2][::-1]]); flaeche_ = lambda x, t0, t1, g: leg(at, t0, rand(np.take(x, np.arange(int((t1 - t0)*SR)), mode='wrap'), .4, .4), g)
