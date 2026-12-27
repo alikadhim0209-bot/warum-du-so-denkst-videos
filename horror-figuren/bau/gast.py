@@ -139,12 +139,15 @@ def tang(f, n, seed=5):
         f.dazu('tang', Teil(np.array(V), np.array(T_), np.array(C), np.tile(f.W[k], (len(V), 1)), kante=.3))
 
 # ------------------------------------------------------------------ Figuren
-def du():
+def du(strasse=False):
     f = Figur(dict(id='gast.du', name='Du', kopf=1.08, makro=dict(gender=1, age=.47, muscle=.46, weight=.52, height=.54)))
     f.striche_gesicht().augen().mund(zahn='#f5efe0'); vollbart2(f, ['#a4532a', '#bb6a35', '#8f4522'])
     f.haar(dict(pony=22, seite=-4, hinten=-30, farbe='#b4602c', wild=1.2, dicke=.15, breite=15, scheitel=24, reihen=3, stirn=38, bausch=.6), 5); brille(f, '#1d2126')
-    f.kleid('toigo_wool_pants', ['#34425c']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#f3f1ee', glatt=4, falten=.03); kragenring(f, '#2a5a40', .30, .16, .50, .72)
-    knoepfe(f, '#efe6cc', 5, einreihig=True); hausschuhe(f); f.fertig(AUS + 'du.glb')
+    f.kleid('toigo_wool_pants', ['#34425c']); f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Hips', 'Arm', 'ForeArm', ab=.55) & (V[:, 1] > f.g('Hips')[1] - .35) & (V[:, 1] < f.g('Neck')[1] - .02), .19, '#3a7a54', glatt=4, falten=.03, mu=['karo', '#e6d9ae', 1.6]); kragenring(f, '#2a5a40', .30, .16, .50, .72)
+    knoepfe(f, '#efe6cc', 5, einreihig=True)
+    if strasse: f.kleid('shoes03', ['#3a2a20'])
+    else: hausschuhe(f)
+    f.fertig(AUS + ('dustr' if strasse else 'du') + '.glb')
 def lena():
     f = Figur(dict(id='gast.lena', name='Lena', kopf=1.08, makro=dict(gender=0, age=.45, muscle=.42, weight=.34, height=.50)))
     sommersprossen(f); f.striche_gesicht().augen().mund(zahn='#f7f3e8'); f.haar(dict(pony=20, seite=-14, hinten=-34, farbe='#15121c', wild=1.3, dicke=.13, breite=13, scheitel=-30, reihen=3, stirn=36, langvorn=.15, lang=.12), 9)
@@ -194,6 +197,6 @@ def m4(): _mann(4, dict(age=.6, muscle=.35, weight=.3, height=.56), dict(pony=48
 def m5(): _mann(5, dict(age=.42, muscle=.5, weight=.34, height=.48), dict(pony=10, seite=-10, hinten=-32, farbe='#0e0b10', dicke=.12, wild=.4), ('elvs_crude_t-shirt_male', '#a85a3a'), '#2f3a46', seed=6)
 def m6(): _mann(6, dict(age=.5, muscle=.35, weight=.85, height=.52), dict(pony=24, seite=-4, hinten=-30, farbe='#7d4c28', dicke=.17, breite=14, wild=1.4), ('toigo_fisherman_sweater', '#4a6b5a', '#3c594a'), '#40382f', seed=7)
 def m7(): _mann(7, dict(age=.44, muscle=.42, weight=.28, height=.66), dict(pony=6, seite=-16, hinten=-38, farbe='#2f2420', dicke=.11, langvorn=.3, wild=1.2), ('namuhekam_male_polo_shirt', '#b8a24a'), '#30343c', seed=8)
-ALLE = dict(du=du, lena=lena, mutter=mutter, vater=vater, enno=enno, wahr=wahr, kind=kind, m1=m1, m2=m2, m3=m3, m4=m4, m5=m5, m6=m6, m7=m7)
+ALLE = dict(du=du, dustr=lambda: du(True), lena=lena, mutter=mutter, vater=vater, enno=enno, wahr=wahr, kind=kind, m1=m1, m2=m2, m3=m3, m4=m4, m5=m5, m6=m6, m7=m7)
 if __name__ == '__main__':
     for x in sys.argv[1:] or ALLE: ALLE[x](); print(x, os.path.getsize(AUS + x + '.glb')//1024, 'KB', flush=True)

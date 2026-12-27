@@ -1,0 +1,30 @@
+[
+{
+"text": "m1",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[0]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.7,.98,-1.30); P.koerper(1+0*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-4,3,0,0,0]]],blick:[[0,C]],emo:[[0,'freude',.5]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'knie']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m2",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[1]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.8,.98,-1.30); P.koerper(1+1*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-6,-5,0,0,0]]],blick:[[0,C]],emo:[[0,'freude',.5]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'winken']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m3",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[2]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.6,.98,-1.30); P.koerper(1+2*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,0,2,0,0,0]]],blick:[[0,C]],emo:[[0,'ruhig',.9]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'knie']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m4",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[3]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.75,.98,-1.30); P.koerper(1+3*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-8,-4,0,0,0]]],blick:[[0,C]],emo:[[0,'freude',.5]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'knie']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m5",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[4]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.65,.98,-1.30); P.koerper(1+4*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-6,5,0,0,0]]],blick:[[0,C]],emo:[[0,'falsch',.9]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'brust']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m6",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[5]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.8,.98,-1.30); P.koerper(1+5*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-2,-3,0,0,0]]],blick:[[0,C]],emo:[[0,'freude',.5]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'huefte']],[[0,'knie']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+},
+{
+"text": "m7",
+"js": "ins(ST); ST.stuhl.mutter.visible=ST.stuhl.lena.visible=false; licht(ST,{fuell:[3.4,[1.4,1.6,-1.6],[0,.8,.1],'#fff0d8'],himmel:1.5,lampe:2.4}); const P=MPS[6]; rein(P.f); P.f.netze.filter(n=>/koerper|ohr|nase|haut/.test(n.name)).forEach(n=>n.material.color&&n.material.color.setRGB(1.12,.93,.80)); const g=148,X=.10,ZZ=.16; ST.stuhl.du.position.set(X,0,ZZ);ST.stuhl.du.rotation.y=g*D; const C=v(1.7,.98,-1.30); P.koerper(1+6*.7,{ort:[X,ZZ,g],sitz:.52,knie:.42,rumpf:[[0,[2,-4,2,0,0,0]]],blick:[[0,C]],emo:[[0,'nervoes',.9]]}); beine(P,g,.40,{sp:.06}); P.arme(1,[[0,'knie']],[[0,'knie']]); P.gesicht(1); cam(C,[.22,.64,.05],62); ST.zeit(1,kam,{});"
+}
+]
