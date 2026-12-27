@@ -74,8 +74,8 @@ module.exports = (S, T) => {
   });
   // 14  Aussenseite des offenen Blatts, nah: DUs Hand greift um die Kante an die Klinke, zieht, der Vierkant gleitet heraus. Loch und schwarzer Ring bleiben · klinke
   S(11, M, F('ruettel', { lead: .14 }), k => {
-    const ab = k.w('ab') - .1; k.weg([.05, .4, 'lin']); k.hand(2); k.sfx('klinke_einstecken', ab, .8); const t = Q.turmtuer(k, { auf: .86, klinke: k.t < ab ? 1 : 0, ...zimmer }), q = t.griff(k), zug = H.gl((k.t - ab) / .5) * 70;
-    du(k, { welt: [-.12, -1.16], blick: 128, kopf: 14, hold: k.t < ab ? HUT : { L: 'klinke', ...HUT }, arms: { L: [.5, .4, 'grip', 0, 'front'], R: HA }, greif: { L: { px: [q.x + zug, q.y + zug * .3], k: [[.05, 0], [ab - .25, 1]] } }, emo: [[0, 'neutral'], [ab + .3, 'smile']], look: [0, .6], pitch: [[0, 0], [.4, .2]] }); Q.regen(k, .5);
+    const ab = k.w('ab') - .1; k.weg([.05, .4, 'lin']); k.hand(2); k.sfx('klinke_einstecken', ab, .8); const t = Q.turmtuer(k, { auf: .86, klinke: k.t < ab ? 1 : 0, ...zimmer }), q = t.griff(k), zug = H.gl((k.t - ab) / .4) * 90;
+    du(k, { welt: [-.24, -1.12], blick: 128, kopf: 14, hold: k.t < ab ? HUT : { L: { p: 'klinke', s: .62, dreht: -90 }, ...HUT }, arms: { L: [.5, .4, 'grip', 0, 'front'], R: HA }, greif: { L: { px: [q.x - 75 - zug, q.y + zug * .55], k: [[.05, 0], [ab - .25, 1]] } }, emo: [[0, 'neutral'], [ab + .3, 'smile']], look: [0, .6], pitch: [[0, 0], [.4, .2]] }); Q.regen(k, .5);
   });
   // 14b  DU geht hinein, eine Tropfspur hinter sich. Nils macht Platz
   S([11, 'gehst'], M, F('d_offen', { off: -.05 }), k => {
@@ -85,12 +85,12 @@ module.exports = (S, T) => {
   });
   // 15  Innen: die Tuer geht zu. Draussen noch einmal Meer und Abendlicht, dann klack
   S([11, 'rein'], 'e11_nils_m', { fahrt: 'e11_nils_m_tuer', off: .42 }, k => {
-    const z = k.w('zu') + .12; k.weg([.2, .4, 'lin']); k.hand(2.5); k.sfx('raum', 0, .3, { was: 'r_wohnung' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); const t = Q.zimmertuer(k, { schatten: 0, blick: 180, oeffnet: 'aussen', anschlag: 'rechts', schild: undefined, klinke: 1, klinke2: 0, hinter: { fahrt: 'e11_leuchtturm_s_gegen', bei: .5 }, lauf: T.zufallen(Math.max(.02, z - .62), .62, { von: .84 }) }), hp = t.griff(k);
+    const z = k.w('zu') + .12; k.weg([.2, .4, 'lin']); k.hand(2.5); k.sfx('raum', 0, .3, { was: 'r_wohnung' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); const t = Q.zimmertuer(k, { schatten: 0, blick: 180, oeffnet: 'aussen', anschlag: 'rechts', schild: undefined, klinke: 1, klinke2: 0, hinter: { fahrt: 'e11_leuchtturm_s_gegen', bei: .15 }, lauf: T.zufallen(Math.max(.02, z - .62), .62, { von: .5 }) }), hp = t.griff(k);
     H.du(k, 19, [-1.5, 1.32], { zu: [0, 0], arms: { L: [.2, .6, 'grip', 0, 'front'], R: HA }, hold: { L: 'klinke', ...HUT }, emo: 'neutral' }); A(k, 'nils', [-1.08, -.3], { blick: 42, kopf: 25, arms: 'd_klopfR', klopfen: {}, abstand: 0, greif: { R: { px: [hp.x, hp.y], k: [[0, 1], [z + .15, 1], [z + .5, 0]] } }, emo: 'smile' }); H.strahl(k, 60); Q.tropft(k, [-1.5, 1.32], 3);
   });
   // 16  Und wieder auf: der Flur, Teppich, Karton, Lampe. DU beugt sich vor. Nils zieht eine Braue hoch: siehst du. 0,8 s
   S([11, 'Und', 2], 'e11_nils_l', { fahrt: 'e11_nils_l_tuer' }, k => {
-    k.weg([.4, .7, 'lin']); k.hand(2.5); const t = Q.zimmertuer(k, { lauf: T.oeffnen(.05, .75, { von: 0, bis: .8 }) }), hp = t.griff(k); const f = k.w('Flur');
-    H.du(k, 19, [-1.5, 1.32], { zu: [0, 0], arms: { L: [.2, .6, 'grip', 0, 'front'], R: HA }, hold: { L: 'klinke', ...HUT }, emo: [[0, 'neutral'], [.6, 'surprised']], lean: [[.6, 0], [1.1, 8]], kopf: [[f + .2, 0], [f + .7, -30]] }); A(k, 'nils', [[0, -1.08, -.3], [.35, -1.08, -.3], [1.2, -1.1, -.62]], { blick: [[0, 42], [1.2, 42], [1.8, 100]], kopf: 25, arms: [[0, 'd_klopfR'], [1.3, 'hips']], klopfen: {}, abstand: 0, greif: { R: { px: [hp.x, hp.y], k: [[0, 1], [.8, 1], [1.2, 0]] } }, emo: [[0, 'neutral'], [1.3, 'smug']] }); H.strahl(k, 60); Q.tropft(k, [-1.5, 1.32], 3);
+    k.weg([.4, .7, 'lin']); k.hand(2.5); const t = Q.zimmertuer(k, { lauf: T.oeffnen(.05, .75, { von: 0, bis: .8 }) }), hp = k.p3(...t.blatt(.94, .86)); const f = k.w('Flur');
+    H.du(k, 19, [-1.5, 1.32], { zu: [0, 0], arms: { L: [.2, .6, 'grip', 0, 'front'], R: HA }, hold: { L: 'klinke', ...HUT }, emo: [[0, 'neutral'], [.6, 'surprised']], lean: [[.6, 0], [1.1, 8]], kopf: [[f + .2, 0], [f + .7, -30]] }); A(k, 'nils', [[0, -1.08, -.3], [.35, -1.08, -.3], [1.2, -1.1, -.62]], { blick: [[0, 42], [1.2, 42], [1.8, 100]], kopf: 25, arms: [[0, 'd_klopfR'], [.65, 'd_klopfR'], [.95, 'hips']], klopfen: {}, abstand: 0, greif: { R: { px: [hp.x, hp.y], k: [[0, 1], [.55, 1], [.9, 0]] } }, emo: [[0, 'neutral'], [1.3, 'smug']] }); H.strahl(k, 60); Q.tropft(k, [-1.5, 1.32], 3);
   });
 };
