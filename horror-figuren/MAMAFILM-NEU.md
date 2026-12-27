@@ -87,5 +87,9 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 | 8337–8534 | Türen fielen außerhalb des Blicks zu | Ablauf und Blick geändert, Vorschau gut |
 | 8937–9213 | Finger des Beifahrers sahen aus wie aus dem Gesicht gewachsen | Hand tiefer, Vorschau gut |
 | 8937–9213, 9690–10084 | dunkle Dreiecke auf der Schulter des Fahrers (Unterhemd) | behoben, Vorschau gut |
+| 12440–12524 | Blick steckte zwei bis drei Bilder in der aufschwingenden Wagentür | Junge weicht aus, Hand bleibt am Griff, Türkante geschlossen, Vorschau gut |
+| Ausstieg der Polizisten | dieselbe Tür von außen, jetzt mit geschlossener Kante | Vorschau gut |
 
 Gesprächsuhr 7580–7770: im gerechneten Bild 0:26 bis 0:31 vorwärts, kein Rücksprung gesehen.
+
+Durchgesehen bis Bild 13090 (Wagentür und Einsteigen alle 4 bis 5 Bilder, übrige Bilder alle 10 bis 15).
