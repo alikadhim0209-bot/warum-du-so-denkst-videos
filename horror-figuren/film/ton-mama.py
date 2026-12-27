@@ -451,7 +451,17 @@ def senke(x, ziel, tief):   # je Satz so weit absenken, dass die Stimme ziel dB 
         za_, zb_ = ZF[k]; a, b = int(za_*SR), int(zb_*SR); f = nl(q1[a:b]) - nl(q2[a:b]) - ziel
         if f < 0: g = 10**(max(f, -tief)/20); gk = np.minimum(gk, np.interp(tk, [za_ - .25, za_ - .02, zb_, zb_ + .4], [1, g, g, 1]))
     x *= hoch(gk)[:, None]
-senke(grund, 24, 14); senke(fx, 18, 16); senke(sum_, 16, 12); senke(hz, 14, 11); bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
+senke(grund, 24, 14); senke(fx, 18, 16); senke(sum_, 16, 12); senke(hz, 14, 11)
+# Herz vorn halten: wo Regen, Kampf oder Klopfen es verdecken, Herz etwas lauter und alles andere etwas leiser (ueber rund 1,5 s geglaettet, damit nichts pumpt)
+r_ = filt((grund + fx + sum_).mean(1), 250, None); hh = filt(hz.mean(1), 250, None); en = lambda x, a: float(np.sqrt((x[int(a*SR):int((a + .06)*SR)]**2).mean()) + 1e-9); TK, ND = [0], [0]
+for Z_ in TAKT:
+    for t, t2 in zip(Z_, Z_[1:]):
+        if t2 >= N/SR: continue
+        frei_ = not any(x - .1 < t2 and y + .1 > t - .05 for x, y in ZF.values()); TK.append(t); ND.append(min(13, max(0, 11 - 20*np.log10(max(en(hh, t + d) for d in (-.03, 0, .03))/np.median([en(r_, q) for q in np.arange(t + .05, t2 - .05, .02)])))) if frei_ else 0)
+gt = np.arange(N//480 + 1)*.01; nd = np.zeros(len(gt))
+for t, d in zip(TK[1:], ND[1:]): nd = np.maximum(nd, d*np.clip(1.25 - np.abs(gt - t)/1.2, 0, 1))
+ke = np.hanning(80); nd = np.convolve(nd, ke/ke.sum(), 'same'); hz *= hoch(10**(nd*.45/20))[:, None]; [x.__imul__(hoch(10**(-nd*.55/20))[:, None]) for x in (grund, fx, sum_)]
+bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 m = np.tanh(m*1.25)/1.25; n4 = int(.8*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m = m/max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sch[-n4:] *= np.linspace(1, 0, n4)[:, None]; sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([round(float(N_(q[0])), 3) for q in SCHRECK], open(B + '/schreck.json', 'w'))
 # ---------------------------------------------------------------- Pruefung
