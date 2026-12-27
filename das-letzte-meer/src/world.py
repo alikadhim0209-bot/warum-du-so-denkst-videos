@@ -167,7 +167,7 @@ def leviathan():
     lo=[(-7.5,-0.05,0.55,0.15,0.4),(-6.8,-0.10,1.25,0.18,0.65),(-5.4,-0.15,1.7,0.2,0.8),(-3.6,-0.15,2.1,0.25,0.95),(-1.8,0.0,2.5,0.4,1.2),(0.4,0.3,2.5,0.6,1.5),(1.8,0.4,2.2,0.8,1.6)]
     J.append(loft(lo,belly))
     # Maul: dunkelroter Gaumen und Mundboden, Zahnfleischleisten, Zunge
-    mouth=toon('LevMaul','#6a2230','#38101f','#1a0812',brush=0.22,brush_scale=1.6,rim=0.3,line_id=0.42); gum=toon('LevFleisch','#9a4550','#5a2032','#2a0d1c',brush=0.18,brush_scale=2.0,rim=0.5,line_id=0.46); zunge=toon('LevZunge','#b04a55','#6a2036','#320e1e',brush=0.22,brush_scale=1.4,rim=0.6,line_id=0.52)
+    mouth=toon('LevMaul','#6a2230','#38101f','#1a0812',brush=0.22,brush_scale=1.6,rim=0.0,line_id=0.42); gum=toon('LevFleisch','#9a4550','#5a2032','#2a0d1c',brush=0.18,brush_scale=2.0,rim=0.5,line_id=0.46); zunge=toon('LevZunge','#b04a55','#6a2036','#320e1e',brush=0.22,brush_scale=1.4,rim=0.6,line_id=0.52)
     from mathutils.bvhtree import BVHTree
     def innen(o,rauf):
         o.data.materials.append(mouth)
