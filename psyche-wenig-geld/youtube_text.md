@@ -38,12 +38,18 @@ Stimme, Geräusche und Musik: ElevenLabs (KI).
 ## Tags
 psychologie, wenig geld ausgeben, sparen, sparsam, geizig, geiz oder sparsam, psychologie geld, 7 zeichen, psychologie deutsch, konsum, nachbarn, raten, sparsame menschen
 
-# Hochkant (zwei Teile)
+## Erster Kommentar
 
-**Teil 1 (2:47):** Du gibst wenig Geld aus? Teil 1 (Zeichen 1–5)
-> Alle lachen über dein altes Fahrrad. Acht Monate später sitzt Jan vor deiner Keksdose. Wie viele Zeichen hast du bis hier? Schreib die Zahl. Teil 1 von 2.
-> #psychologie #sparen #geld #teil1
+Was ist das älteste Ding, das du immer noch jeden Tag benutzt, obwohl andere es längst ersetzt hätten? Bei der Figur im Video ist es das Fahrrad mit dem geflickten Sattel. Und falls du dich in einem Zeichen erkannt hast: Welches war es?
 
-**Teil 2 (1:37):** Du gibst wenig Geld aus? Teil 2 (Zeichen 6–7)
-> Jan hatte alles neu. Dann klingelt es nachts um halb eins. Geizig oder schlau, was sagst du? Teil 2 von 2.
-> #psychologie #sparen #geld #teil2
+# Hochkant (zwei Teile, Instagram, TikTok, YouTube)
+
+**Stand:** Entwürfe in Metricool, Platzhalter 9.1. und 10.1.2027, je 15:15, noch nicht freigegeben. Erst nach dem langen Video veröffentlichen, die Texte verweisen darauf.
+
+**Teil 1 (2:47):** Du gibst wenig Geld aus? Das steckt WIRKLICH dahinter (Teil 1)
+> Teil 1/2: Alle lachen über dein altes Fahrrad. Acht Monate später sitzt Jan vor deiner Keksdose. Zeichen 1 bis 5 von Menschen, die wenig Geld ausgeben. Wie viele hast du bis hier? Schreib die Zahl.
+> Kommentar: Mal ehrlich: Hättest du die Jacke für 240 Euro gekauft, wenn auf dem Schild „15 Stunden Arbeit“ gestanden hätte? Warum Jan nachts vor der Tür steht, siehst du in Teil 2.
+
+**Teil 2 (1:37):** Du gibst wenig Geld aus? Das steckt WIRKLICH dahinter (Teil 2)
+> Teil 2/2: Jan hatte alles neu. Dann klingelt es nachts um halb eins. Zeichen 6 und 7, und der Unterschied zwischen geizig und sparsam. Welcher Typ bist du?
+> Kommentar: Erst lacht Jan über dein Fahrrad, dann steht er nachts vor deiner Tür. Hättest du ihm geholfen oder ihn draußen stehen lassen? Die Zeichen 1 bis 5 sind in Teil 1.
