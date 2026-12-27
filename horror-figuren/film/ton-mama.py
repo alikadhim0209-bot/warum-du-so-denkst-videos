@@ -305,12 +305,6 @@ for i, l in enumerate((.35, 1.0, 1.95, 2.55, 3.35, 3.95, 4.5, 5.35)):
     if i > 1: G(I('TUER_ZU', l + .06), K('diele_knarrt', (.0, .85)[i % 2], (.5, 1.3)[i % 2], 200, 3600, tempo=1.15, aus=.15), .10); G(I('TUER_ZU', l + .03), K('klinke_ruettelt', .1*i, .1*i + .22, 400, 4500, aus=.08), .10, .1)
 for l in (3.86, 4.42): schritt(I('TUER_ZU', l), 'holz', .09)
 G(I('TUER_ZU', 1.7), K('stoff', .4, 1.4), .09); G(I('TUER_ZU', 2.75), K('stoff', 0, 1.0), .11); jagd_ = K('monster-zombie_ruhig_2', 0, 4.6, 80, 1100, tempo=.9, aus=.6); G(I('TUER_ZU', .9), jagd_, .20, -.05, 1.4)
-# Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
-for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.65, .09, .3), (1.05, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
-autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
-for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.95, .12, .25), (2.45, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
-autotuer_zu(I('ABFAHRT', 2.49), .50, -.2, nass=.6); autotuer_zu(I('ABFAHRT', 3.14), .44, .25, nass=.6); G(I('ABFAHRT', 3.28), K('taxi_gurt_klickt', .20, .47, aus=.04), .13, -.2, .3); G(I('ABFAHRT', 3.46), K('taxi_gurt_klickt', .20, .47, aus=.04), .11, .2, .3)
-G(I('ABFAHRT', 3.62), K('reifen', 3.0, 4.1, hi=2600, ein=.05, aus=.3), .20); G(I('ABFAHRT', 3.7), K('stoff', 0, 1.4), .09); flaeche(I('ABFAHRT', .2), I('ABFAHRT', 6.4), 'regen_fenster', .012, 350, 3200, 5, .8, 1.2)
 G(I('SCHRANK_REIN', .52), K('alltag-treffer_tief', 0, .3, hi=2200), .06, .3); G(I('SCHRANK_REIN', 2.45), K('tuer_knarrt', 2.6, 3.4, 200, 3000, aus=.25), .11, .25); G(I('SCHRANK_REIN', 3.22), K('tuer_zu', hi=1600), .07, .2); G(I('SCHRANK_REIN', 2.92), K('alltag-treffer_tief', 0, .3, hi=2200), .06, -.3); G(I('SCHRANK_REIN', 2.99), K('tuer_knarrt', .5, 1.3, 200, 2800, tempo=1.05, aus=.3), .11, -.3); G(I('SCHRANK_REIN', .75), K('tuer_knarrt', 1.4, 2.1, hi=2600, tempo=1.05, aus=.2), .13, .2)
 for l, g in ((.30, .08), (.75, .08), (1.60, .15), (2.05, .15)): schritt(I('SCHRANK_REIN', l), 'holz', g, .05, 3000)
 G(I('SCHRANK_REIN', 1.0), K('stoff', 0, 1.5), .11); G(I('SCHRANK_REIN', 1.7), K('vorhang_2', 0, 1.4, hi=3500), .08); G(I('SCHRANK_REIN', 2.5), K('alltag-stoff_jacke', 0, 1.0, 200, 3800), .10, -.2)
@@ -335,6 +329,12 @@ for t_, g_, p_ in ((215.70, .07, .15), (215.98, .05, -.1)): G(t_, K('alltag-schl
 # Streifenwagen: beide Tueren, Aussteigen
 def autotuer_auf(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', .70, 1.35, hi=hi, aus=.12), g, pan, nass); G(nach(t, .16), K('autotuer', 1.35, 2.6, 150, hi, ein=.05, aus=.3), g*1.6, pan, nass)
 def autotuer_zu(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', 3.80, 5.0, hi=hi, aus=.3), g, pan, nass); G(t, schlag(62, .4, .1), g*.4, pan, nass)
+# Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
+for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.65, .09, .3), (1.05, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
+autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
+for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.95, .12, .25), (2.45, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
+autotuer_zu(I('ABFAHRT', 2.49), .50, -.2, nass=.6); autotuer_zu(I('ABFAHRT', 3.14), .44, .25, nass=.6); G(I('ABFAHRT', 3.28), K('taxi_gurt_klickt', .20, .47, aus=.04), .13, -.2, .3); G(I('ABFAHRT', 3.46), K('taxi_gurt_klickt', .20, .47, aus=.04), .11, .2, .3)
+G(I('ABFAHRT', 3.62), K('reifen', 3.0, 4.1, hi=2600, ein=.05, aus=.3), .20); G(I('ABFAHRT', 3.7), K('stoff', 0, 1.4), .09); flaeche(I('ABFAHRT', .2), I('ABFAHRT', 6.4), 'regen_fenster', .012, 350, 3200, 5, .8, 1.2)
 autotuer_auf(I('AUSSTIEG', .24), .30, .15); autotuer_auf(I('AUSSTIEG', .38), .22, -.15); G(I('AUSSTIEG', .9), K('stoff', 0, 1.2), .08, .1); G(I('AUSSTIEG', 2.35), K('gurt_1', 0, .4), .08, .1)
 for l, p_ in ((1.21, .15), (2.27, .15), (1.33, -.15), (2.39, -.15)): schritt(I('AUSSTIEG', l), 'kies', .14, p_)
 # Gurte der Polizisten gehen auf und rollen sich ein; oben im Wagen reisst der Gurt des Fahrers
@@ -464,7 +464,7 @@ r_ = filt((grund + fx + sum_).mean(1), 250, None); hh = filt(hz.mean(1), 250, No
 for Z_ in TAKT:
     for t, t2 in zip(Z_, Z_[1:]):
         if t2 >= N/SR: continue
-        frei_ = not any(x - .1 < t2 and y + .1 > t - .05 for x, y in ZF.values()); TK.append(t); ND.append(min(13, max(0, 11 - 20*np.log10(max(en(hh, t + d) for d in (-.03, 0, .03))/np.median([en(r_, q) for q in np.arange(t + .05, t2 - .05, .02)])))) if frei_ else 0)
+        frei_ = not any(x - .1 < t2 and y + .1 > t - .05 for x, y in ZF.values()); TK.append(t); ND.append(min(17, max(0, 14.5 - 20*np.log10(max(en(hh, t + d) for d in (-.03, 0, .03))/np.median([en(r_, q) for q in np.arange(t + .05, t2 - .05, .02)])))) if frei_ else 0)
 gt = np.arange(N//480 + 1)*.01; nd = np.zeros(len(gt))
 for t, d in zip(TK[1:], ND[1:]): nd = np.maximum(nd, d*np.clip(1.25 - np.abs(gt - t)/1.2, 0, 1))
 ke = np.hanning(80); nd = np.convolve(nd, ke/ke.sum(), 'same'); hz *= hoch(10**(nd*.45/20))[:, None]; [x.__imul__(hoch(10**(-nd*.55/20))[:, None]) for x in (grund, fx, sum_)]
