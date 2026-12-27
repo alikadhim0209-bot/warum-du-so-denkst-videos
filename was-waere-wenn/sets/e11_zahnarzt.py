@@ -18,7 +18,7 @@ FE = (-1.95, -.7, 1.0, 2.12)                                          # Fenster 
 SITZ = (.3, 2.45, .52)                                              # Oberkante Sitzpolster
 ARZT = (-.62, 2.5, 0)
 UHR = (-.2, 4.346, 2.14)
-LAMPE = (.2, 2.12, 1.66)                                             # Mitte der Leuchtflaeche
+LAMPE = (.2, 2.12, 2.0)                                              # Mitte der Leuchtflaeche, frei ueber DUs Haaren (bis z 1,85)
 DREH = -20
 
 
@@ -38,7 +38,7 @@ def leder(farbe, falten=1.0):
     L = nt.links.new
     vo.inputs['Scale'].default_value, no.inputs['Scale'].default_value, no.inputs['Detail'].default_value = 130, 7, 4
     bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = .22 * falten, .003
-    mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = .3, .5
+    mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = .22, .42
     mx.inputs['Color1'].default_value, mx.inputs['Color2'].default_value = rgb(dunkler(farbe, .86)), rgb(farbe)
     for n in (vo, no):
         L(tc.outputs['Object'], n.inputs['Vector'])
@@ -55,14 +55,15 @@ def nassfliese(farbe):
     L = nt.links.new
     no.inputs['Scale'].default_value, no.inputs['Detail'].default_value, n2.inputs['Scale'].default_value = 1.7, 3, 5
     mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value, mr.inputs['To Min'].default_value, mr.inputs['To Max'].default_value = .44, .6, .035, .22
-    mx.inputs['Color1'].default_value, mx.inputs['Color2'].default_value = rgb(dunkler(farbe, .74)), rgb(farbe)
+    mx.inputs['Color1'].default_value, mx.inputs['Color2'].default_value = rgb(dunkler(farbe, .88)), rgb(farbe)
     bp.inputs['Strength'].default_value, bp.inputs['Distance'].default_value = .05, .01
     for n in (no, n2):
         L(tc.outputs['Object'], n.inputs['Vector'])
     L(no.outputs[0], mr.inputs['Value']); L(mr.outputs[0], b.inputs['Roughness'])
     q = nt.nodes.new('ShaderNodeMapRange'); q.inputs['From Min'].default_value, q.inputs['From Max'].default_value = .035, .22
     L(mr.outputs[0], q.inputs['Value']); L(q.outputs[0], mx.inputs['Fac']); L(mx.outputs[0], b.inputs['Base Color'])
-    b.inputs['Specular IOR Level'].default_value, b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = .9, .7, .03
+    b.inputs['Specular IOR Level'].default_value, b.inputs['Coat Weight'].default_value, b.inputs['Coat Roughness'].default_value = .9, 1, .03
+    b.inputs['Coat IOR'].default_value = 1.95
     L(n2.outputs[0], bp.inputs['Height']); L(bp.outputs['Normal'], b.inputs['Normal'])
     return m
 
@@ -198,9 +199,9 @@ def lampenarm(fuss):
     lack, ch, du = mat('#f6efe0', .32), stahl(), mat('#4a5563', .5)
     x, y = fuss
     L_ = Vector(LAMPE)
-    a, b_, c = Vector((x, y, 1.72)), Vector((x - .16, y - .02, 2.18)), None
+    a = Vector((x, y, 1.9))
     tube([(x, y, .66), (x, y, 1.0)], .03, lack); tube([(x, y, 1.0), tuple(a)], .019, ch); cyl(x, y, .99, .036, .03, du, bevel=.008)
-    kn = Vector((x - .06, y - .06, 1.74)); el = Vector((x - .28, y - .3, 2.2)); ha = L_ + Vector((.05, .08, .27))
+    kn = Vector((x - .06, y - .06, 1.92)); el = Vector((x - .28, y - .28, 2.42)); ha = L_ + Vector((.05, .08, .25))
     for p, r in ((kn, .036), (el, .034)):
         o = cyl(p.x, p.y, p.z - .04, r, .08, lack, rot=(90, 0, -45), bevel=.01); o.location = p; cyl(p.x, p.y, p.z - .046, r * .5, .092, ch, rot=(90, 0, -45)).location = p
     tube([tuple(a), tuple(kn)], .02, ch)
@@ -265,7 +266,7 @@ def hocker():
         a = i * 1.2566 + .3
         tube([(0, 0, .11), (math.cos(a) * .22, math.sin(a) * .22, .065)], .014, ch); ball(math.cos(a) * .225, math.sin(a) * .225, .032, .032, mat('#4a5563', .6), (1, .7, 1), sub=3)
     cyl(0, 0, .09, .03, .2, mat('#4a5563', .5), bevel=.004); cyl(0, 0, .28, .018, .22, ch)
-    cyl(0, 0, .5, .185, .075, leder('#e2a13a'), bevel=.03, seg=56); cyl(0, 0, .488, .165, .016, ch)
+    cyl(0, 0, .5, .185, .075, leder('#cf8a2e'), bevel=.03, seg=56); cyl(0, 0, .488, .165, .016, ch)
 
 
 # ---------- Schraenke ----------
@@ -483,14 +484,14 @@ def praxis(v):
     with grp('pflanze'):
         bau(lambda: zimmerpflanze(1.0, '#d9795c', '#4f9a72', 5, 1), 1.96, 3.1, 0, 0, 1.15)
     # Licht: Sonne von hinten links durchs Fenster, Himmel, Decke, Lampe
-    bl._world('#f6f1e8', '#f6f1e8', .78); bl._sun((57, 0, -158), 12.0, '#ffe0a8', .8)
+    bl._world('#f6f1e8', '#f6f1e8', .78); bl._sun((52, 0, -160), 10.0, '#ffe0a8', .8)
     dach(X0 - .3, X1 + .3, YV - .3, YH + .26, H + .004)
     c = (FE[0] + FE[1]) / 2
     flaechenlicht(c, YH - .16, 1.6, 1.1, 1.0, 30, '#e6f2ff', (.2, 2.0, .6)).visible_glossy = False; flaechenlicht(.1, 1.7, H - .1, 2.4, 2.2, 30, '#fff0d8', (.1, 1.7, 0)).visible_glossy = False
     spot(LAMPE[0], LAMPE[1], LAMPE[2] - .03, (SITZ[0], SITZ[1], .95), 26, '#fff0cc', 75, .7, .1)
-    az, st = math.radians(-158), math.radians(57)
+    az, st = math.radians(-160), math.radians(52)
     lichtbahn([((x, YH - .02, FE[2] + .06), (x, YH - .02, FE[3] - .08)) for x in (FE[0] + .2, c - .16, c + .16, FE[1] - .2)], (-math.sin(az) * math.sin(st), math.cos(az) * math.sin(st), -math.cos(st)), 2.6, '#ffe6b8', .045)
-    return dict(cam=((-.3, -.75, 1.52), (.0, 2.6, 1.14), 24), weg=('v',), exp=.0,
+    return dict(cam=((-.3, -.75, 1.52), (.0, 2.6, 1.14), 24), weg=('v',), exp=.18,
                 ank={'tuer': (0, .05, 0), 'du': (SITZ[0], SITZ[1], 0), 'sitz': SITZ, 'arzt': ARZT, 'uhr': UHR, 'lampe': LAMPE, 'wagen': (-1.32, 2.3, .85), 'fenster': (c, YH, 1.56)})
 
 
