@@ -125,7 +125,7 @@ F(b('renn3', 1.2), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .11, .3)
 for t0, t1 in ((b('renn3', .9), b('schatten2', .1)),): ticken(t0, t1, .09, .085, .3)
 F(b('kletter1', .3), K('mama_blech', .3, 1.7, hi=2400, aus=.5), .12, .2)
 for i, d in enumerate((.35, 1.05, 1.75)): H(b('kletter1', d), EIN('turm_schritt_eisen', .3, hi=2600, tempo=1 + .06*i), .20, 'Tritt am Lkw', .1)
-F(b('kletter2', .1), K('stoff', 0, 1.8), .13); H(b('zu1', .93), K('autotuer_1'), .60, 'Tuer zu', -.2, .8); H(b('zu1', 1.65), K('riegel_1', hi=6000), .30, 'Knopf', -.2, .4)
+F(b('kletter2', .1), K('stoff', 0, 1.8), .13); H(b('kletter2', 3.70), K('autotuer_1'), .60, 'Tuer zu', -.2, .8); H(b('zu1', .68), K('riegel_1', hi=6000), .30, 'Knopf', -.2, .4); H(b('zu1', 1.36), K('lichtschalter_1'), .45, 'Licht aus', 0, .3)
 for i, d in enumerate((.5, .95, 1.35)): H(b('rums1', .25 + d), FZ(i + 1), .58, 'Faeuste', -.3 + .3*i)
 # Handy: hinlegen, aufnehmen, in die Tasche und heraus
 H(b('stoss1', .56), K('schaufel_holz_1', 0, .25, hi=2600), .17, 'Handy auf den Tisch', .1, .5)
