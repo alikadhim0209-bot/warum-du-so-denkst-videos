@@ -4,6 +4,7 @@ module.exports = (T, H) => {
   // Hut einem Sitzenden aufsetzen: wie hut_aufsetzen, die Arme duerfen sich weiter strecken
   const R2 = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js'); R2.V4.d_hut = { ...R2.V4.hut_aufsetzen, streck: 2.3 }; R1.ARMS.d_hut = R1.ARMS.hut_aufsetzen; R2.V4.d_klopf = { ...R2.V4.klopfen_an, streck: 1.75 }; R1.ARMS.d_klopf = R1.ARMS.klopfen_an;
   R2.V4.d_klopfS = { ...R2.V4.klopfen_an, R: { ...R2.V4.klopfen_an.R, hand: 'fist' }, streck: 2.4 }; R2.V4.d_greif = { ...R2.V4.klopfen_an, R: { ...R2.V4.klopfen_an.R, hand: 'griff' }, streck: 2.2 }; R1.ARMS.d_greif = R1.ARMS.klopfen_an; R1.ARMS.d_klopfS = R1.ARMS.klopfen_an;
+  R2.V4.d_ruettel = { L: 'down', R: { ...(R2.V4.ruetteln.R || R2.V4.ruetteln), }, streck: 1.6 }; R1.ARMS.d_ruettel = R1.ARMS.klopfen_an;
   R2.V4.d_steig = { ...R2.V4.aufsteigen, streck: 1.6 }; R1.ARMS.d_steig = R1.ARMS.aufsteigen || R1.ARMS.klopfen_an;
   P.reg('d_leer', () => {}); Q.faust = (k, K) => ({ p: 'd_leer', innen: false, knick: -.45 * require('../../engine/version4').klopfweg(K, k.t, 0).knick });   // Klopfhand: immer der Handruecken zur Kamera, Knick unter 12 Grad, sonst blitzt das Handgelenk ueber dem Aermel auf
   // Gesichter ohne aufgemalten Schweisstropfen
