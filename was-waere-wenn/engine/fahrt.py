@@ -729,7 +729,8 @@ def luecken(name, jobs=4):
     """Sucht die Stelle des Weges mit den meisten Luecken und die Bildfelder (Pixel des Stuetzbildes), die dort nachgerendert werden sollten."""
     global _F
     _F = Fahrt(name)
-    U = [i / 8 for i in range(9)] if (~_F.nurb).sum() > 1 else [0.]
+    fein = int(os.environ.get('FAHRT_FEIN', 8))                              # FAHRT_FEIN=40: dichter pruefen, Luecken liegen auch zwischen den 9 Punkten
+    U = [i / fein for i in range(fein + 1)] if (~_F.nurb).sum() > 1 else [0.]
     with get_context('fork').Pool(jobs) as p:
         L = p.map(_loch, U)
     n = [l[1] / (W * H) * 100 for l in L]
