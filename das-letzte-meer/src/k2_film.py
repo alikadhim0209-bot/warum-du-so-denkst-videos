@@ -36,7 +36,10 @@ class Film:
         if rel: M=T_(*(-s.O[i]))@M
         H.h.rig.matrix_world=M; H.h.M=M.copy(); R=M.to_3x3(); Mk={}
         for q in 'rl': Mk[q]=wh.weapon_matrix(M@A[q][0],(R@A[q][1]).normalized(),Vector(B.N[q][i]),0.); H.D.teil[q].matrix_world=Mk[q]
-        g=lambda n: float(B.C[n][i,0]); u=g('kx'); r_,l_=H.fokus(Mk['r'],'r'),H.fokus(Mk['l'],'l'); K=r_.lerp(l_,u)+V(0,0,g('kz')); t=B.t[i]; H.kern_=K; Q=(Mk['r'] if u<.5 else Mk['l']).to_3x3().normalized()@Matrix.Rotation(filmzeit(t)*2.2,3,'Y'); H.D.kern(K,g('kk'),Q); bpy.context.view_layer.update(); H.D.glutlicht(); H.enden=[Mk[q]@H.D.oese for q in 'rl']; H.M=Mk; return dict(zu=g('zu'),braue=g('braue'),schlitz=g('schlitz'),glow=g('glow'))
+        g=lambda n: float(B.C[n][i,0]); u=g('kx'); r_,l_=H.fokus(Mk['r'],'r'),H.fokus(Mk['l'],'l'); K=r_.lerp(l_,u)+V(0,0,g('kz')); t=B.t[i]; H.kern_=K; Q=(Mk['r'] if u<.5 else Mk['l']).to_3x3().normalized()@Matrix.Rotation(filmzeit(t)*2.2,3,'Y'); w=sst(t,14.86,15.40)*(1-sst(t,16.95,17.36)); gr=g('kk')
+        if w>0:      # vor dem letzten Hieb steht die Sonne wie ein Heiligenschein hinter seinem Kopf, nie davor
+            hk=M@(p.P['head']+V(0,-.02,.10)); K=K.lerp(hk+R@V(0,.40,0)+V(0,0,.05),w)+R@V(0,0,2.*w*(1-w)); H.kern_=K; Q=Q.to_quaternion().slerp((R@Matrix.Rotation(filmzeit(t)*2.2,3,'Y')).to_quaternion(),w).to_matrix(); gr*=1+.38*w
+        H.D.kern(K,gr,Q); bpy.context.view_layer.update(); H.D.glutlicht(); H.enden=[Mk[q]@H.D.oese for q in 'rl']; H.M=Mk; return dict(zu=g('zu'),braue=g('braue'),schlitz=g('schlitz'),glow=g('glow'))
     def ort(s,t):
         x=np.clip(t*HZ,0,s.A.n-1.001); j=int(x); return Vector(s.OA[j]*(1-(x-j))+s.OA[j+1]*(x-j))
     def spitze(s,q,t,tt=.98,f=1.): return s.A.klinge_t(q,t)@s.H.D.pkt(q,tt,f)
