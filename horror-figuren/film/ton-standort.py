@@ -7,7 +7,7 @@ from scipy.signal import fftconvolve
 from schritte import lade, filt, treffer, anschlag, Schritte, SR
 B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
-schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
+MU = P['mund']; schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
 def k(n):
     if n not in _k: x = lade(f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
     return _k[n]
@@ -53,7 +53,21 @@ vb = filt(k('handy_vibriert'), 60, 5000); tr(a('VIBR', .12), rand(vb[:int(1.3*SR
 la = a('LAMPE', -.10); ws = norm(filt(k('station4_wasser_schiesst'), 70, 1500)); x = np.concatenate([ws[int(.33*SR):int(6.4*SR)]]); n = min(len(x), int((a('E8') - la)*SR)); kurve = np.interp(np.arange(n)/SR + la, [la, la + .5, a('K4'), a('HOLGER'), a('HOLGER', 1.4), a('H0', -.1), a('H0'), a('E8')], [1, .55, .20, .5, .3, .2, .1, .03]); leg(fx, la, rand(x[:n]*kurve, .02, .3), .30, .15); EV.append([round(la + .05, 3), 'Wasser faellt schwer auf Holz'])
 fall = norm(hall(filt(st('koerper_faellt_2', 0, .9, .002, .5), 40, 800), .2, 1500, .2)); tr(la + .06, fall, .26, 'x', .15, .8, pruef=False)
 for j, t in enumerate(np.arange(a('HOLGER', .15), a('E8', .4), .37)): tr(t + .06*(j*5 % 3), tro[j % len(tro)], .07, 'x', .3*(j % 3 - 1), .55 + .1*(j % 3), pruef=False)
-hb = schn(a('HOLGER', 1.45)) + .10; sw_ = norm(filt(k('station4_wasser_schiesst'), 90, 3200)); leg(fx, hb, rand(sw_[int(.33*SR):int(2.6*SR)]*np.interp(np.arange(int(2.6*SR) - int(.33*SR))/SR, [0, .1, .6, 1.6, 2.3], [.6, 1, .6, .25, .1]), .01, .4), .15); ho = a('H0', -.05); nG = int((e('H0', .35) - ho)*SR); gq = np.arange(nG)/SR; leg(fx, ho, rand(np.take(filt(sw_, 140, 900), np.arange(int(1.0*SR), int(1.0*SR) + nG), mode='wrap')*(.35 + .65*np.abs(np.sin(gq*2*np.pi*6.5 + 2*np.sin(gq*9)))), .04, .15), .05); pf = norm(filt(k('nadel_handy_pfuetze')[:int(1.2*SR)], 120, 5000)); tr(hb + .22, pf, .24, 'Mundwasser klatscht', 0, .8); leg(fx, hb - .1, norm(filt(st('stoff', 1.5, 2.1, .1, .2), 100, 1200)), .05)
+# ---- Der Schluss am Mund (27.12.): Umgebung ist still, jedes Geraeusch gehoert zu einer sichtbaren Bewegung (Zeiten P['mund'], Bild in web/holger-schluss-standort.js). Liegt auf eigener Spur und wird am Ende hart abgeschnitten
+mund = np.zeros((N, 2)); ma = lambda t, x, g, pan=0., name=None: (leg(mund, t, x, g, pan), EV.append([round(t, 3), name]) if name else None); sw_ = norm(filt(k('station4_wasser_schiesst'), 90, 3200)); kur = lambda x, *q: x*np.interp(np.arange(len(x))/SR, *zip(*q))
+def lang(x, f): return np.interp(np.arange(0, len(x) - 1, f), np.arange(len(x)), x)   # f < 1: tiefer und langsamer
+ma(MU['ein'], norm(filt(lang(st('einatmen_nass_1', .38, 1.52, .10, .16), .92), 70, 5200)), .34, 0, 'nasses Einatmen')
+g_ = norm(lang(k('kehle_gurgeln_1')[int(.35*SR):int(3.05*SR)], .93)); T_ = MU['schnapp'] - MU['gurgel']; g_ = rand(g_[:int(T_*SR)], .15, .06); dum, hel, u_ = filt(g_, 45, 480), filt(g_, 60, 6500), MU['auf'] - MU['gurgel']
+ma(MU['gurgel'], kur(dum, (0, .25), (u_, 1.0), (u_ + .5, .8), (T_, .5)), .85, 0, 'Gurgeln steigt in der Kehle'); ma(MU['gurgel'], kur(hel, (0, 0), (u_, .02), (u_ + .5, .55), (T_, 1)), .60)
+for d_, a_, b_, g in ((.02, .24, .32, .30), (.30, .43, .55, .34), (.62, 1.32, 1.42, .30)): ma(MU['auf'] + d_, norm(filt(st('maul_schnappen_1', a_, b_, .003, .03), 120, 7000)), g)   # Lippen loesen sich klebrig voneinander
+wl_ = MU['schnapp'] + .5 - MU['auf']; ma(MU['auf'] + .15, kur(rand(sw_[int(.6*SR):int((.6 + wl_)*SR)], .2, .4), (0, .3), (.5, 1), (1.3, .45), (wl_, .15)), .13); pf = norm(filt(k('nadel_handy_pfuetze')[:int(1.2*SR)], 120, 5000)); ma(MU['auf'] + .72, pf, .22, 0, 'Mundwasser klatscht')
+ma(MU['schnapp'] - .03, norm(filt(st('maul_schnappen_1', .84, 1.06, .002, .05), 80, 8000)), .55, 0, 'schnappt nach Luft'); ma(MU['schnapp'] + .02, norm(filt(lang(st('einatmen_nass_1', 1.68, 2.10, .02, .10), 1.05), 90, 6000)), .40); ma(MU['schnapp'] + .33, norm(filt(st('maul_schnappen_1', 1.56, 1.72, .002, .04), 80, 8000)), .42)
+ma(MU['hier'] + .05, filt(rand(g_[int(.9*SR):int(1.75*SR)], .1, .2), 60, 1400), .30); ma(MU['bin'] + .04, filt(rand(g_[int(1.5*SR):int(2.1*SR)], .05, .15), 60, 1400), .26)
+ma(MU['roechel'], norm(filt(lang(st('kehle_roecheln_1', .10, .66, .02, .12), .80), 45, 4200)), .42, 0, 'Roecheln'); bl = k('lippen_blasen_1'); ma(MU['blase'] - .42, norm(filt(bl[int(.60*SR):int(1.36*SR)], 60, 7000))*np.linspace(1, .8, int(1.36*SR) - int(.60*SR)), .52, 0, 'Blase platzt an der Lippe')
+ma(MU['rassel'], norm(filt(lang(st('kehle_roecheln_1', 2.02, 2.78, .06, .10), .96), 45, 4600)), .46, 0, 'rasselndes Einatmen'); ma(MU['rassel'] + .10, norm(filt(st('einatmen_nass_1', 1.62, 2.22, .1, .12), 90, 5200)), .24)
+ma(MU['ich'] + .10, filt(rand(g_[int(.4*SR):int(1.0*SR)], .1, .2), 60, 700), .14); x = norm(filt(lang(k('ausatmen_wasser_1')[int(.22*SR):int(2.3*SR)], .90), 45, 6000)); ma(MU['aus'], rand(kur(x, (0, 1), (.4, 1), (.6, 1.6), (1.5, 3.2), (2.3, 3.2)), .01, .01), .46, 0, 'falsches Ausatmen'); ma(MU['aus'] + .45, norm(filt(rand(bl[int(.62*SR):int(.88*SR)], .01, .05), 60, 5000)), .22)
+hart = np.interp(np.arange(N)/SR, [MU['still'] - .006, MU['still']], [1, 0]); mund *= hart[:, None]
+weg = np.interp(np.arange(N)/SR, [MU['schlag'] + .55, MU['stumm'] - .4, MU['stumm'], schn(a('STARR')) - .01, schn(a('STARR')) + .25], [1, .22, 0, 0, 1])   # Wind, Wasser und Musik ziehen sich zwei Sekunden lang zurueck, danach gar nichts
 leg(at, a('HOLGER', .15), rand(filt(k('keuchen_frau'), 380, 4200)[int(4.55*SR):int(5.1*SR)], .02, .12), .08); leg(at, a('STARR', .1), rand(atf[int(.05*SR):int(.8*SR)], .02, .25), .15)
 for t in (w('E8', 5, .5), e('E8', .25), a('BAUCH', .9)): tr(t, tro[3], .06, 'x', 0, .5, pruef=False)
 # ---- Schlussbild: Wasser tropft, ihr Atem stockt, das Seil knarrt leise und strafft sich einmal; danach nur noch Schwarz
@@ -107,6 +121,8 @@ for t, v in zip(TS, VOR):
     ruhe(mus, t, v, .06); ruhe(fx, t, v, .15, .22)
 for z in (mus, fx): z *= np.interp(SQ, [ZT['ende'] - .02, ZT['ende'] + .05], [1, .9])[:, None]
 leg(at, TS[1] - 1.0, rand(atf[int(3.15*SR):int(3.95*SR)], .1, .2), .055)
+for z in (fx, at, mus): z *= weg[:, None]
+sch *= np.where((np.arange(N)/SR > MU['stumm']) & (np.arange(N)/SR < MU['still'] + .5), 0, 1)[:, None]
 # ---- Stille: gar nichts
 i0, i1 = int(stille[0]*SR), int(stille[1]*SR); o = int(.08*SR); g = np.ones(N); g[i0:i1] = 0; g[i0 - o:i0] = np.linspace(1, 0, o); g[i1:i1 + o] = np.linspace(0, 1, o)
 for z in (fx, at, mus, sch): z *= g[:, None]
@@ -117,10 +133,10 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .0
     x = sf.read(f'{B}/spur_{n_}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 75 if n_ != 'holger' else 50)
     if n_ in ('du', 'kommissarin'): y = hall(x, .32, 3000, .10)[:N]; x = y*drin + hall(x, .7, 1800, .035)[:N]*(1 - drin)
     if n_ == 'erz': x = hall(x, .24, 3600, .05)[:N]
-    if n_ == 'holger': x = hall(x, .5, 1800, .16)[:N]
+    if n_ == 'holger': nah = np.interp(np.arange(N)/SR, [MU['ich'] - .05, MU['ich'] - .04], [0, 1]); x = hall(x*(1 - nah), .45, 1800, .09)[:N]*(1 - nah)*.92 + x*nah*1.12 + filt(x*nah, 45, 170)*.35   # das letzte Wort trocken und ganz nah
     x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
-HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None]; m = sp*.92 + HG
+HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None]; m = sp*.92 + HG + mund
 # laute Spitzen der Stimmen sanft auf eine Hoehe bringen (Fenster 200 ms, vorausschauend), damit der Schreck darueber wirklich heraussticht
 from schreckton import moment; ML = moment(m); mi = ML[ML > ML.max() - 25]; grenze = 10*np.log10((10**(mi/10)).mean()) + 1.9; gr = -np.clip(ML - grenze, 0, 9)*.95; gr = np.convolve(np.minimum.reduce([np.roll(gr, q) for q in range(-6, 7)]), np.hanning(13)/np.hanning(13).sum(), 'same'); m = m*10**(np.interp(np.arange(N)/SR, np.arange(len(gr))*.01, gr)/20)[:, None]; print('Spitzen gesenkt um hoechstens %.1f dB' % -gr.min()); assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); print('Schrecks', ' '.join(f'{q:.2f}' for q in TS)); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
