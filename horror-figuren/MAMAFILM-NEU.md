@@ -94,4 +94,4 @@ Gesprächsuhr 7580–7770: im gerechneten Bild 0:26 bis 0:31 vorwärts, kein Rü
 
 Durchgesehen bis Bild 13090 (Wagentür und Einsteigen alle 4 bis 5 Bilder, übrige Bilder alle 10 bis 15).
 
-Ton (22:00 UTC, neu gemischt): -16,3 LUFS, Spitze -1,3 dB, Schreckton bestanden (6 von 6), Herz: 4 freie Schläge im ganzen Film unter 8 dB Abstand (vorher 19). Teilgrenzen: 176,8 / 339,7 / 515.63 s. Durchgesehen bis Bild 15690, kein neuer Fund.
+Ton (22:00 UTC, neu gemischt): -16,3 LUFS, Spitze -1,3 dB, Schreckton bestanden (6 von 6), Herz: 4 freie Schläge im ganzen Film unter 8 dB Abstand (vorher 22). Teilgrenzen: 176,8 / 339,7 / 515.63 s. Durchgesehen bis Bild 15690, kein neuer Fund.
