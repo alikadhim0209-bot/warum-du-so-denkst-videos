@@ -85,7 +85,13 @@ for i, t in enumerate(ZT['platsch']):
     x = pl[i][:int(1.5*SR)]; leg(fx, t - .01, rand(x*np.interp(np.arange(len(x))/SR, [0, .25, .7, 1.5], [1, .8, .35, .08]), .003, .4), (.62, .50)[i], (-.2, -.1)[i]); EV.append([round(t, 3), 'Platsch']); tr(t, norm(filt(st('koerper_faellt_2', 0, .8, .002, .4), 35, 500)), (.42, .32)[i], 'x', -.15, (.75, .9)[i], pruef=False)
 leg(fx, ZT['platsch'][0] - .02, we_, .30, -.15)
 for j in range(16): tr(ZT['platsch'][1] + .42 + .055*j + .02*(j*7 % 3), tro[(j*5) % len(tro)], .085*(1 - .045*j), 'x', .3*(j % 3 - 1), .6 + .12*(j*3 % 5), pruef=False)
-for q_, g_ in ((0, .42), (.17, .16)): tr(ZT['handy'] + q_, norm(filt(st('schritt_holz_3', max(0, anschlag(k('schritt_holz_3')) - .01), anschlag(k('schritt_holz_3')) + .2, .002, .1), 200, 5200)), g_, 'Handy faellt auf den Steg' if g_ > .2 else 'x', 0, 1.5, pruef=g_ > .2)
+VO = float(os.environ.get('VORN', 2.6)); vorn = np.zeros((N, 2))   # muss man durch den Schrei hindurch hoeren: Handy auf Holz, Schritte
+for q_, g_ in ((0, .85), (.22, .42), (.32, .18)): h_ = norm(filt(k('schaufel_holz_4')[:int(.2*SR)], 200, 6000)); l_ = norm(filt(k('klassentreffen_lampe_faellt')[int(1.435*SR):int(1.555*SR)], 700, 7500)); leg(vorn, ZT['handy'] + q_, rand(h_, .001, .08), g_*.7); leg(vorn, ZT['handy'] + q_, rand(l_, .001, .05), g_); EV.append([round(ZT['handy'] + q_, 3), 'Handy faellt auf den Steg']) if q_ == 0 else None
+# Die Kommissarin rennt los: schnelle, schwere Schritte auf dem Holz, sie kommt zu spaet; danach nur ihr Atem
+for t, n_, g_ in ((ZT['renn'][1] + .10, 1, .34), (ZT['renn'][1] + .34, 4, .42), (ZT['renn'][1] + .54, 2, .40), (ZT['renn'][1] + .70, 3, .46)):
+    x = k(f'schritt_holz_{n_}'); i_ = max(0, anschlag(x) - .01); leg(vorn, t, rand(norm(filt(x[int(i_*SR):int((i_ + .22)*SR)], 70, 4200)), .002, .08), g_*.75, .25)
+leg(at, ZT['ende'] - .55, rand(filt(k('keuchen_frau'), 380, 3600)[int(4.55*SR):int(5.1*SR)], .03, .15), .055, .2)
+tr(ZT['renn'][0] - .30, norm(filt(st('stoff', .85, 1.35, .04, .2), 250, 4800)), .07, 'x', .1, pruef=False)
 # ---- Musik: ein tiefer Ton, nur an vier Stellen
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)])
 def flaeche(t0, t1, kurve, g): n = int((t1 - t0)*SR); x = np.take(dr, np.arange(n), mode='wrap'); z = t0 + np.arange(n)/SR; leg(mus, t0, rand(x*np.interp(z, *zip(*kurve)), .3, .05), g)
@@ -162,6 +168,10 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .0
     x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
 HG = fx*(.5 + .5*duck[:, None]) + at*duck[:, None] + mus*np.clip(1.62*duck - .62, .17, 1)[:, None] + hrz*(.35 + .65*duck[:, None]); m = sp*.92 + HG + mund
+# In der langen Pause bleibt das Ufer ganz leise hoerbar: kleine Wellen und ein paar Tropfen, kein Loch im Ton
+uf = np.zeros((N, 2)); wv = norm(filt(k('turm_welle'), 110, 1500)); n_ = int((stille[1] - stille[0] + .5)*SR); x = np.take(wv[int(.3*SR):int(min(len(wv)/SR, 5.0)*SR)], np.arange(n_), mode='wrap'); h_ = np.sqrt(np.clip(fftconvolve(x**2, np.hanning(SR//3)/np.hanning(SR//3).sum(), 'same'), 1e-9, None)); x = x/(h_ + .02*h_.max()); leg(uf, stille[0] - .15, rand(x/np.sqrt((x**2).mean())*.0065, .25, .45), 1.0, -.1)
+for q_, j in ((.55, 2), (1.35, 5)): leg(uf, stille[0] + q_, tro[j], .012, .25)
+m += uf; sch *= (1 - .75*np.exp(-((np.arange(N)/SR - ZT['handy'] - .04)/.07)**4))[:, None]; from schreckton import moment as _mo; sch += vorn*VO*10**(_mo(sch).max()/20)   # der Schrei macht dem Aufschlag des Handys kurz Platz
 # laute Spitzen der Stimmen sanft auf eine Hoehe bringen (Fenster 200 ms, vorausschauend), damit der Schreck darueber wirklich heraussticht
 from schreckton import moment; ML = moment(m); mi = ML[ML > ML.max() - 25]; grenze = 10*np.log10((10**(mi/10)).mean()) + 1.9; gr = -np.clip(ML - grenze, 0, 9)*.95; gr = np.convolve(np.minimum.reduce([np.roll(gr, q) for q in range(-6, 7)]), np.hanning(13)/np.hanning(13).sum(), 'same'); m = m*10**(np.interp(np.arange(N)/SR, np.arange(len(gr))*.01, gr)/20)[:, None]; print('Spitzen gesenkt um hoechstens %.1f dB' % -gr.min()); assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); print('Schrecks', ' '.join(f'{q:.2f}' for q in TS)); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w'))
