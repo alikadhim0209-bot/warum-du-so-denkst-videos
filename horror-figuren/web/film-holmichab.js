@@ -1,0 +1,9 @@
+// "Hol mich ab": Jule, Papa und die Kopie. Alle Zeiten kommen aus plan.json.
+import * as K from '/kern-holmichab.js'; import * as ST from '/ort-stadt-holmichab.js'; import * as IN from '/ort-innen-holmichab.js'; import * as W_ from '/wagen-holmichab.js';
+const { THREE, M, V, cl, mix, weich } = K, W = 1080, H = 1920; const plan = await (await fetch('/plan.json')).json();
+const ma = new M.Maschine(document.getElementById('c'), { w: W, h: H, ss: 1, erhalten: true }), kam = new THREE.PerspectiveCamera(40, W / H, .04, 240), G = document.getElementById('o').getContext('2d');
+ma.look({ linie: 2.2, wackel: .9, sens: .7, korn: .026, vig: .42, saett: 1.06, kontrast: 1.05, hell: 1.08, stufen: [0, 1] });
+window.cam = (p, z, f = 40, roll = 0, up) => { kam.fov = f; kam.position.set(...p); up ? kam.up.set(...up) : kam.up.set(Math.sin(roll * Math.PI / 180), Math.cos(roll * Math.PI / 180), 0); kam.lookAt(...z); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); };
+const STR = window.STR = ST.strasse(ma.r), JA = window.JA = W_.auto(), KO = window.KO = W_.auto({ kombi: true }), KA = window.KA = W_.kombiAussen(); window.W_ = W_; window.K = K; window.THREE = THREE; const ZI = window.ZI = IN.zimmer(ma.r), FU = window.FU = IN.flur(ma.r), TR = window.TR = IN.treppe(ma.r), SZ = window.SZ = IN.schlafzimmer(ma.r), M7 = window.M7 = IN.motelzimmer(ma.r); let ORT = STR; window.ort = (o) => (ORT = o);
+window.schau = (t, js) => { eval(js); if (ORT.regen) ORT.regen.zeit(t, kam); for (const b of ORT.boden || []) { b.U.uZt.value = t; b.rechne(ma.r, ORT.s, kam); } for (const b of ORT.spiegel || []) b.rechne(ma.r, ORT.s, kam); for (const b of ORT.scheiben || []) b.material.U.t.value = t + 20; ma.zeichne(ORT.s, kam, t); G.drawImage(document.getElementById('c'), 0, 0); return document.getElementById('o').toDataURL('image/jpeg', .9).slice(23); };
+window.bereit = true;
