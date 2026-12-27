@@ -111,7 +111,7 @@ module.exports = (S, T) => {
   });
   // 10  Beide quer im Flur, die Farbe zwischen Tuer und DU: Mama setzt den Punkt · kurz ruehrt sich niemand · beide sehen hinunter, DU hebt den Fuss: gelbe Zehen · Schmatzen
   S([5, 'schon'], FL, { ...F('b_paar2'), off: -.5 }, k => {
-    const e = k.w('morgen') + .34, b = e + .28, f = b + .17; k.weg([[0, 0], [b, .25, 'lin'], [k.d, .45, 'io']]); k.hand(3, .9); const t = tuer(k); mond(k); gelb(k);
+    const e = k.w('morgen') + .34, b = e + .28, f = b + .17; k.weg([[0, 0], [b, .2, 'lin'], [k.d, .34, 'io']]); k.hand(3, .9); const t = tuer(k); mond(k); gelb(k);
     mama(k, { x: .66, arms: { L: [-.4, .45, 'fist', 0, 'front', undefined, .1], R: [-.36, .55, 'fist', 0, 'front', undefined, .14] }, blick: 48, kopf: [[0, 58], [b, 58], [b + .3, 34]], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, .2], [b + .3, 1.5]], look: [[0, 0, .1], [b - .06, 0, .1], [b, 0, 1.4]], noblink: true });
     du(k, DU, { noblink: true, blick: -22, kopf: [[0, -30], [b, -30], [b + .3, 0]], g: { L: .12, R: .12, ohneR: k.t >= f - .14 }, front: k.t >= f - .14 ? bein((k.t - f) / .3, mix(.3, 1, clamp((k.t - f) / .15)), k.t > f + .42 ? .5 - .5 * Math.cos((k.t - f - .42) * 22) : 0) : undefined, legs: [[0, 'stand'], [f - .14, 'high']], arms: [[0, 'down'], [b - .02, 'balance']], emo: [[0, 'deadpan'], [b, 'neutral']], pitch: [[b, -.15], [b + .3, 1.6]], look: [[0, 0, -.2], [b - .06, 0, -.2], [b, 0, 1.4]], lean: [[f, 0], [f + .35, 4]] }); t.davor();
     k.sfx('plopp', f + .1, .7, { halbton: -4 });
