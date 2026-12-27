@@ -19,7 +19,7 @@ module.exports = (S, T) => {
   // 2  Klettern: Hand ueber Hand an Tafel und Balken, die Fuesse auf den zwei Trittstangen (.42 und .84), der Hut bleibt drauf · Metall, Stoff
   S([1, 'klettert'], W, F('d_klettern', { off: -.12 }), k => {
     k.weg([.0, 1, 'lin']); k.hand(4); for (const t of [.15, .6, 1.05]) k.sfx('stoff', t, .6); k.sfx('klopfen_schild', .3, .25, { dauer: .4 });
-    nils(k, [[0, -.16, 2.75, .12], [.34, -.16, 2.75, .42], [.62, -.16, 2.75, .42], [.96, -.16, 2.75, .84], [1.2, -.16, 2.75, .84], [1.65, -.14, 2.75, 1.3]], { blick: 4, legs: [[0, 'klettern'], [.26, 'stand'], [.62, 'klettern'], [.9, 'stand'], [1.2, 'klettern']], arms: 'd_steig', greif: { L: { welt: [[0, -.05, 2.36, 1.3], [.4, -.05, 2.36, 1.3], [.62, -.05, 2.36, 2.3], [3, -.05, 2.36, 2.3]] }, R: { welt: [[0, -.05, 3.14, 1.3], [.75, -.05, 3.14, 1.3], [.97, -.05, 3.14, 2.3], [3, -.05, 3.14, 2.3]] } }, emo: 'determined', lean: [[0, 3], [.4, -3], [.9, 3], [1.4, 0]], look: [0, -.6], schatten: 0 });
+    nils(k, [[0, -.42, 2.75, .12], [.34, -.42, 2.75, .42], [.62, -.42, 2.75, .42], [.96, -.42, 2.75, .84], [1.2, -.42, 2.75, .84], [1.65, -.4, 2.75, 1.3]], { blick: 4, legs: [[0, 'klettern'], [.26, 'stand'], [.62, 'klettern'], [.9, 'stand'], [1.2, 'klettern']], arms: 'd_steig', greif: { L: { welt: [[0, -.05, 2.36, 1.85], [.4, -.05, 2.36, 1.85], [.62, -.05, 2.36, 2.3], [3, -.05, 2.36, 2.3]] }, R: { welt: [[0, -.05, 3.14, 1.85], [.75, -.05, 3.14, 1.85], [.97, -.05, 3.14, 2.3], [3, -.05, 3.14, 2.3]] } }, emo: 'determined', lean: [[0, 3], [.4, -3], [.9, 3], [1.4, 0]], look: [0, -.6], schatten: 0 });
   });
   // 3  Oben, von unten gegen den Himmel. Er sitzt, die Beine baumeln, atmet einmal aus, sieht herunter
   S([1, 'bleibt'], W, F('oben', { off: -.05 }), k => {
@@ -33,11 +33,11 @@ module.exports = (S, T) => {
   S([1, 'Mama'], W, F('d_reihe', { off: -.04 }), k => {
     const b = k.w('Becker') - .35, r = k.w('Herrn') - .1; k.weg([[0, 0], [b - .15, .06, 'lin'], [b + .3, .5, 'io'], [r - .1, .54, 'lin'], [r + .4, .96, 'io'], [k.d, 1, 'lin']]); k.hand(3); const hoch = { look: [.25, -.55], pitch: -.22 };
     leute.becker(k, { blick: 12, ...hoch, arms: [[0, { L: [.12, .9, 'relax'], R: [.3, .3, 'grip', 0, 'front'] }], [b + .1, { L: [.12, .9, 'relax'], R: [.5, -.45, 'grip', 12, 'front'] }]], emo: [[0, 'smile'], [b, 'happy']] });
-    leute.brandt(k, { blick: 40, ...hoch, sp: k.t > r + .42 ? { hat: undefined } : {}, hold: k.t > r + .42 ? { R: { p: 'd_kappe', s: 1.9 } } : undefined, arms: [[0, 'down'], [r - .08, { L: [.12, .9, 'relax'], R: [.3, -.78, 'grip', 0, 'front'] }], [r + .56, { L: [.12, .9, 'relax'], R: [.74, .1, 'grip', 0, 'front'] }]], emo: [[0, 'neutral'], [r + .5, 'touched']], pitch: [[0, -.2], [r + .6, -.2], [r + 1, .1]], look: [[0, .2, -.5], [r + .9, 0, .3]] });
+    leute.brandt(k, { blick: 40, ...hoch, sp: k.t > r + .42 ? { hat: undefined } : {}, hold: k.t > r + .42 ? { R: { p: 'd_kappe', s: 1.9, x: [[r + .42, -16], [r + .75, 0]], y: [[r + .42, -26], [r + .8, 0]] } } : undefined, arms: [[0, 'down'], [r - .08, { L: [.12, .9, 'relax'], R: [.3, -.78, 'grip', 0, 'front'] }], [r + .56, { L: [.12, .9, 'relax'], R: [.74, .1, 'grip', 0, 'front'] }]], emo: [[0, 'neutral'], [r + .5, 'touched']], pitch: [[0, -.2], [r + .6, -.2], [r + 1, .1]], look: [[0, .2, -.5], [r + .9, 0, .3]] });
     leute.mama(k, { blick: -14, ...hoch, emo: [[0, 'touched'], [.5, 'tearsmile']], traenen: .33 });
   });
   // 6  Dich. DU sieht hoch, blinzelt nicht, hebt die Hand halb
-  S([1, 'Dich'], W, F('d_du', { off: -.04 }), k => { k.weg([.1, .7, 'lin']); k.hand(2.5); leute.mama(k, { weich: 3 }); leute.du(k, { zu: [0, 2.6], kopf: -22, look: [.2, -.7], pitch: -.2, emo: [[0, 'neutral'], [.5, 'touched']], arms: [[0, 'down'], [.45, { L: [.34, .1, 'open', 0, 'front'], R: [.12, .9, 'relax'] }]] }); luft(k); });
+  S([1, 'Dich'], W, F('d_du', { off: -.04 }), k => { k.weg([.1, .7, 'lin']); k.hand(2.5); leute.mama(k, { weich: 3 }); leute.du(k, { noblink: true, zu: [0, 2.6], kopf: -22, look: [.2, -.7], pitch: -.2, emo: [[0, 'neutral'], [.5, 'touched']], arms: [[0, 'down'], [.45, { L: [.34, .1, 'open', 0, 'front'], R: [.12, .9, 'relax'] }]] }); luft(k); });
   // 7  Sprung auf der anderen Seite: Ausholen, frei fallen (2,34 m plus kleiner Absprung), harte Landung, Knie, Staub. Er richtet sich auf, Ruecken zum Dorf
   S(2, W, F('d_sprung'), k => {
     const a = k.w('springt') + .35, sp = k.sprung(a, SITZ, [1.1, 2.6, 0], .1); k.weg([[0, 0], [a, .12, 'lin'], [sp.t1, .55, 'io'], [k.d, .8, 'lin']]); k.hand(4); k.sfx('stoff', a - .3, .5); k.sfx('sprung', a, .7); k.sfx('landung', sp.t1, 1); k.shake(sp.t1, .25, 8); Q.staubwolke(k, [1.1, 2.5, 0], sp.t1);
@@ -61,8 +61,8 @@ module.exports = (S, T) => {
   S([4, 'Aber'], W, F('d_du', { off: -.1 }), k => { const w = k.w('was'); k.weg([.6, 1, 'lin']); k.hand(2); leute.du(k, { blick: -4, laute: [[0, 'a', .7], [w + .1, 'a', .6], [w + .3, 'zu'], [9, 'zu']], emo: [[0, 'worried'], [w + .3, 'sad']], look: [[0, .3, -.1], [w + .4, 0, .5]], pitch: [[w + .3, 0], [w + .6, .18]], traenen: .28 }); luft(k); });
   // 15  Knoechel am Blech, drei Schlaege wie in 19. Danach nichts: 1,4 s Wind, die Halme, DU haelt die Hand oben
   S(5, W, F('d_klopf'), k => {
-    const e = k.le(5), K = [e + .02, e + .34, e + .66]; k.weg([.1, .9, 'lin']); k.hand(2); k.mood('keine'); K.forEach(t => k.sfx('klopfen_schild', t, .95, { dauer: .8 })); const z = k.p3(-.03, 2.0, 1.52);
-    H.du(k, 22, [-.8, 2.32], { blick: -14, kopf: -22, arms: [[0, 'down'], [k.w('klopfst') - .1, 'd_klopfS']], greif: { R: { px: [z.x, z.y], hinten: 1, k: [[k.w('klopfst') - .1, 0], [k.w('klopfst') + .5, 1]] } }, klopfen: { R: K }, hold: k.t > k.w('klopfst') - .1 ? { R: Q.faust(k, K) } : undefined, abstand: 2, emo: [[0, 'sad'], [k.w('klopfst'), 'determined'], [e + 1, 'worried']], look: [[0, 0, .5], [k.w('klopfst'), .3, 0], [e + .9, .6, -.1]] }); luft(k);
+    const e = k.le(5), K = [e + .02, e + .34, e + .66]; k.weg([.1, .9, 'lin']); k.hand(2); k.mood('keine'); K.forEach(t => k.sfx('klopfen_schild', t, .95, { dauer: .8 })); const z = k.p3(-.03, 2.0, 1.52), aus = K.reduce((m, t) => Math.max(m, k.t < t - .17 || k.t > t + .12 ? 0 : k.t < t - .05 ? Math.sin((k.t - t + .17) / .12 * Math.PI / 2) : k.t < t ? 1 - ((k.t - t + .05) / .05) ** 2 : .18 * Math.sin((k.t - t) / .12 * Math.PI)), 0) * 62; // Ausholen vor jedem Schlag
+    H.du(k, 22, [-.8, 2.32, .16], { blick: -14, kopf: -22, arms: [[0, 'down'], [k.w('klopfst') - .1, 'd_klopfS']], greif: { R: { px: [z.x - aus, z.y + aus * .45], hinten: 1, k: [[k.w('klopfst') - .1, 0], [k.w('klopfst') + .5, 1]] } }, klopfen: { R: K }, hold: k.t > k.w('klopfst') - .1 ? { R: Q.faust(k, K) } : undefined, abstand: 2, emo: [[0, 'sad'], [k.w('klopfst'), 'determined'], [e + 1, 'worried']], look: [[0, 0, .5], [k.w('klopfst'), .3, 0], [e + .9, .6, -.1]] }); luft(k);
   });
   // 16  Tele: noch ein halber Schritt, dann steht er. Der Hut ruehrt sich nicht. Er dreht sich nicht um
   S(6, W, F('fern'), k => { k.weg([.55, .95, 'lin']); k.hand(1.8); nils(k, [[0, 38.0, .6, ho(38.0)], [.45, 38.3, .6, ho(38.3), 'out']], { blick: 0, legs: [[0, 'walk'], [.45, 'stand']], arms: [[0, 'walk'], [.45, 'down']], squash: [[1.4, 0], [1.9, -.02], [2.6, 0]] }); luft(k, [12, 44], 40); });
@@ -75,7 +75,8 @@ module.exports = (S, T) => {
     k.weg([[0, 0], [k.l(7), .5, 'lin'], [k.d, 1, 'lin']]); k.hand(2.2); k.sfx('keil_faellt', t1, 1); k.sfx('schritte_stein', 1.0, .6, { dauer: 1.8 }); 
     leute.brandt(k); leute.becker(k); leute.mama(k); H.du(k, 22, [-.5, 2.3], { blick: 0, arms: 'down', emo: 'neutral' });
     if (t < 3) nils(k, [[.9, 38.12, .92, ho(38.12)], [2.9, 39.86, 1.12, ho(39.86), 'lin']], { blick: 8, legs: [[0, 'stand'], [.9, 'walk']], arms: 'walk', weich: 2 });
-    const u = t - t1, dreh = 208 - 150 * Math.exp(-4.2 * Math.max(0, u)) * Math.max(0, 1 - Math.max(0, u) / .75); if (t >= t1) H.keil(k, [X, .5, z0 + Math.max(0, z)], dreh, { g: 1.15 }); else k.prop('holzkeil', { welt: [X + .06, .5, z0], hoch: Math.max(0, z) + .085, rot, flip: true, s: .98 }); luft(k, [34, 40], 24);
+    const u = t - t1, dreh = 208 - 150 * Math.exp(-4.2 * Math.max(0, u)) * Math.max(0, 1 - Math.max(0, u) / .75); const kipp = (t < t1 ? -70 * (1 - (t - a) / (t1 - a)) - 14 : t < t1 + d2 ? -14 * Math.cos((t - t1) / d2 * Math.PI * 1.5) : t < t1 + d2 + d3 ? 5 * Math.sin((t - t1 - d2) / d3 * Math.PI) : rot - 360) * Math.PI / 180, cx = X, cz = z0 + Math.max(0, z) + .02, kk = Object.create(k); // kippt um die eigene Mitte, vom Fall bis zum Liegen derselbe Keil
+    kk.p3 = (x, y, h) => { const u = x - cx, w = h - cz; return k.p3(cx + u * Math.cos(kipp) - w * Math.sin(kipp), y, cz + u * Math.sin(kipp) + w * Math.cos(kipp)); }; H.keil(kk, [X, .5, z0 + Math.max(0, z)], dreh, { g: 1.15 }); luft(k, [34, 40], 24);
   });
   // 19  Mama: sieht der Strasse nach, zaehlt es sich selbst vor. Haende halten einander
   S(8, W, F('d_reihe', { lead: .25 }), k => {
@@ -88,6 +89,6 @@ module.exports = (S, T) => {
   // 21  "Er nicht." Blick auf die Klinke, dann hoch, ein Mundwinkel. 0,9 s · m_verspielt kurz
   S(9, W, F('d_du', { lead: .3 }), k => {
     const e = k.le(9); k.weg([.2, .9, 'lin']); k.hand(2); k.mood('m_verspielt'); k.sfx('klinke', e + .35, .3); leute.mama(k, { weich: 3, emo: [[0, 'worried'], [e + .6, 'surprised']], zu: ORT.du });
-    leute.du(k, { noblink: k.t > e, blick: -20, arms: { L: [.76, -.06, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }, hold: { L: { p: 'klinke', rot: [[e + .2, 0], [e + .5, 22], [e + .9, 0]] } }, emo: [[0, 'think'], [e - .1, 'smug'], [e + .7, 'smile']], look: [[0, .7, .7], [e - .05, .7, .7], [e + .15, .2, -.05]], pitch: [[0, .25], [e - .1, .25], [e + .3, 0]], tilt: [[e, 0], [e + .5, 6]] }); luft(k);
+    leute.du(k, { noblink: k.t > e, blick: -20, arms: { L: [.83, .02, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }, hold: { L: { p: 'klinke', rot: [[e + .2, 0], [e + .5, 22], [e + .9, 0]] } }, emo: [[0, 'think'], [e - .1, 'smug'], [e + .7, 'smile']], look: [[0, .7, .7], [e - .05, .7, .7], [e + .15, .2, -.05]], pitch: [[0, .25], [e - .1, .25], [e + .3, 0]], tilt: [[e, 0], [e + .5, 6]] }); luft(k);
   });
 };
