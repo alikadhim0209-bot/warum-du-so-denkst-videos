@@ -27,13 +27,13 @@ module.exports = (S, T) => {
   });
   // 4  Sein Blick: fuenf kleine Schatten? Vier. Alle sehen hoch. Dahinter das Dorf mit Rauch
   S([1, 'euch'], W, F('blick'), k => {
-    k.weg([.2, .75, 'lin']); k.hand(4); alle(k, { mama: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, becker: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, brandt: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, du: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] } });
+    k.weg([.0, .42, 'lin']); k.hand(4); alle(k, { mama: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, becker: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, brandt: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] }, du: { zu: [0, 2.6], pitch: -.4, look: [0, -.6] } });
   });
   // 5  Je Name ein Gesicht, ein Schwenk: Mama haelt sich an der Schuerze fest, Frau Becker winkt mit dem Croissant, Herr Brandt nimmt die Muetze ab
   S([1, 'Mama'], W, F('d_reihe', { off: -.04 }), k => {
     const b = k.w('Becker') - .35, r = k.w('Herrn') - .1; k.weg([[0, 0], [b - .15, .06, 'lin'], [b + .3, .5, 'io'], [r - .1, .54, 'lin'], [r + .4, .96, 'io'], [k.d, 1, 'lin']]); k.hand(3); const hoch = { look: [.25, -.55], pitch: -.22 };
     leute.becker(k, { blick: 12, ...hoch, arms: [[0, { L: [.12, .9, 'relax'], R: [.3, .3, 'grip', 0, 'front'] }], [b + .1, { L: [.12, .9, 'relax'], R: [.5, -.45, 'grip', 12, 'front'] }]], emo: [[0, 'smile'], [b, 'happy']] });
-    leute.brandt(k, { blick: 40, ...hoch, emo: [[0, 'neutral'], [r + .5, 'touched']], pitch: [[0, -.2], [r + .6, -.2], [r + 1, .1]], look: [[0, .2, -.5], [r + .9, 0, .3]] });
+    leute.brandt(k, { blick: 40, ...hoch, sp: k.t > r + .62 ? { hat: undefined } : {}, hold: k.t > r + .62 ? { R: 'd_kappe' } : undefined, arms: [[0, 'down'], [r + .1, { L: [.12, .9, 'relax'], R: [.3, -.78, 'grip', 0, 'front'] }], [r + .66, { L: [.12, .9, 'relax'], R: [.08, .3, 'grip', 0, 'front'] }]], emo: [[0, 'neutral'], [r + .5, 'touched']], pitch: [[0, -.2], [r + .6, -.2], [r + 1, .1]], look: [[0, .2, -.5], [r + .9, 0, .3]] });
     leute.mama(k, { blick: -14, ...hoch, emo: [[0, 'touched'], [.5, 'tearsmile']], traenen: .33 });
   });
   // 6  Dich. DU sieht hoch, blinzelt nicht, hebt die Hand halb
@@ -43,12 +43,12 @@ module.exports = (S, T) => {
     const a = k.w('springt') + .35, sp = k.sprung(a, SITZ, [1.1, 2.6, 0], .1); k.weg([.0, .8, 'lin']); k.hand(4); k.sfx('stoff', a - .3, .5); k.sfx('sprung', a, .7); k.sfx('landung', sp.t1, 1); k.shake(sp.t1, .25, 8); k.fx('sand', { welt: [1.1, 2.55, .02], t0: sp.t1, hoch: .25, dauer: .7, menge: .6 });
     leute.du(k, { zu: [.6, 2.6] }); nils(k, sp.welt, { blick: 0, legs: [[0, 'sit'], [a - .02, 'absprung'], [a + .2, 'jump'], [sp.t1 - .02, 'landen'], [sp.t1 + .55, 'stand']], seat: 16, dangle: 'tief', arms: [[0, 'stuetzen'], [a, 'balance'], [sp.t1 + .3, 'down']], lean: [[0, 0], [a - .3, -5], [a, 12], [sp.t1, 6], [sp.t1 + .15, 18], [sp.t1 + .8, 0]], squash: [[sp.t1 - .02, 0], [sp.t1 + .08, .1], [sp.t1 + .3, -.02], [sp.t1 + .5, 0]], emo: 'determined', schatten: k.t < a ? 0 : 1 }); luft(k);
   });
-  // 8  Von der Dorfseite: sein Ruecken. Er rueckt das Buendel zurecht, der Kopf will zur Seite, haelt an, bleibt vorn
-  S([2, 'Ab'], W, F('weg', { off: -.05 }), k => {
-    const u = k.w('umdrehen'); k.weg([.0, .16, 'lin']); k.hand(2.5); k.sfx('stoff', .5, .5); leute.du(k, { kopf: 4 }); nils(k, [1.1, 2.3, 0], { blick: [[0, -4], [.6, -8]], arms: [[0, 'down'], [.4, { L: [.12, .9, 'relax'], R: [.3, .02, 'grip', 0, 'front'] }], [1.3, 'down']], kopf: [[u - .4, 0], [u - .1, 13], [u + .15, 13], [u + .5, 0]], emo: 'sad' }); luft(k);
+  // 8  Von der Seite, tief. Er rueckt das Buendel zurecht, der Kopf will zur Seite, haelt an, bleibt vorn
+  S([2, 'Ab'], W, F('sprung', { off: -.05 }), k => {
+    const u = k.w('umdrehen'); k.weg([.8, 1, 'lin']); k.cam([[0, 960, 540, 1.1], [k.d, 975, 520, 1.2]]); k.hand(2.5); k.sfx('stoff', .5, .5); leute.du(k, { zu: [.8, 2.6], emo: 'sad' }); nils(k, [1.1, 2.6, 0], { blick: [[0, -4], [.6, -8]], arms: [[0, 'down'], [.4, { L: [.12, .9, 'relax'], R: [.3, .02, 'grip', 0, 'front'] }], [1.3, 'down']], kopf: [[u - .4, 0], [u - .1, 13], [u + .15, 13], [u + .5, 0]], emo: 'sad' }); luft(k);
   });
   // 9  Er geht. Erste Schritte vom Bankett auf die Strasse · Schritte Kies, dann Asphalt
-  S([2, 'umdrehen'], W, F('weg', { off: .42 }), k => { k.weg([.16, .34, 'lin']); k.hand(2.5); k.sfx('schritt_kies', .2, .7); k.sfx('schritte_stein', .6, .5, { dauer: 1 }); leute.du(k); nils(k, [[.5, 1.1, 2.3, 0], [2.6, 2.9, 1.2, 0, 'lin']], { blick: [[0, -8], [.4, -35]], legs: [[0, 'stand'], [.5, 'walk']], arms: [[0, 'down'], [.5, 'walk']] }); luft(k); });
+  S([2, 'umdrehen'], W, F('weg', { off: .42 }), k => { k.weg([.0, .09, 'lin']); k.hand(2.5); k.sfx('schritt_kies', .0, .7); k.sfx('schritte_stein', .6, .5, { dauer: 1 }); leute.du(k); nils(k, [[0, 2.0, 1.62, 0], [2, 3.55, .85, 0, 'lin']], { blick: [[0, -26], [1.6, -12]], legs: 'walk', arms: 'walk' }); luft(k); });
   // 10  Zwanzig Schritte: Kamera geht ueber die Grenze, DU bleibt am Rand zurueck
   S([3, 'Zwanzig'], W, F('weg', { off: -.03 }), k => { k.weg([.45, .66, 'lin']); k.hand(2.5); k.sfx('schritte_stein', 0, .3, { dauer: 1.6, dist: 12 }); leute.du(k); nils(k, [[0, 12.1, .6, 0], [2, 13.9, .6, 0, 'lin']], { blick: 0, legs: 'walk', arms: 'walk' }); luft(k, [-2, 14]); });
   // 11  Fuenfzig
