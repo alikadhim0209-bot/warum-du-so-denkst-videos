@@ -64,3 +64,47 @@ Neue Videos enden direkt nach dem letzten starken Moment. Die Frage an die Zusch
 
 ## Zuschauer halten (Videozentrale, 27.12.2026, Zahlen: claude-ai `zentrale/watchtime-alle/README.md`)
 Mit dem Menschen und seinem Problem anfangen, Forscher und Erklärung später. Frage bis Sekunde 3, erster Haken bis Sekunde 8, alle 10 bis 15 Sekunden eine Steigerung, nie länger dieselbe Einstellung. Nach der Auflösung höchstens 5 bis 6 Sekunden, keine Zusammenfassung. Der letzte Satz führt am besten zum Anfang zurück. Lange Videos: Sekunde 0 bis 30 mit der stärksten Szene und dem offenen Rätsel.
+
+---
+
+## Film am Stück: Vorbild „wie ein Film am Stück“ (Instagram-Reel DhL-WqZJA33, 3:54)
+
+Ali am 27.12.2026: „Guck mal bitte, wie das Ganze animiert ist. Dass das wie eine Art Film ist, durchgehend. Da sollen sich bitte auch die anderen Chats ein Beispiel nehmen und das auch teilweise umsetzen und das Beste daraus machen, was sie machen können. Alle bitte. Außer Clips natürlich.“
+
+Gilt für alle Kanäle und Stile außer den Streamer-Clips von Clip.Haus. Grundlage: vidIQ-Auswertung und ein Standbild, kein eigenes Ansehen. Zeiten sind ungefähr, Technik ist teils geschätzt.
+**Nur die Machart übernehmen.** Keine Figuren, Geschichte, Gags, Texte oder Bilder daraus nachbauen. Jeder Kanal behält seinen eigenen Stil.
+
+### Worum es geht
+Ein verschlafener Mann geht zur Arbeit und merkt nicht, dass um ihn die Zombies los sind. 3D-Figuren im Zeichentrick-Look mit dunklen Umrissen, ein trockener Erzähler, etwa 50 Einstellungen. Es wirkt durchgehend, obwohl oft geschnitten wird. Der Grund ist nicht eine einzige lange Kamerafahrt, sondern:
+
+### Was es zum Film macht
+1. **Eine Figur, ein Ziel, ein Weg.** Er will zur Arbeit und seinen Kaffee. Jede Szene ist die nächste Station auf diesem Weg.
+2. **Jede Szene entsteht aus der davor.** Zwischen zwei Szenen passt „deshalb“ oder „aber“, nie nur „und dann“.
+3. **Anschluss im Bild.** Eine Bewegung beginnt in der einen Einstellung und geht in der nächsten weiter. Die Figur geht rechts hinaus und kommt links herein. Dazu Mitfahrten und ab und zu ein Reißschwenk.
+4. **Dinge kommen wieder.** Becher, Handywecker und Müllwagen tauchen früh nebenbei auf und werden später entscheidend. Zwei bis drei solche Dinge pro Film einplanen.
+5. **Vorne und hinten passiert etwas.** Vorne die ruhige Figur, hinten läuft die Welt weiter: Verkehr, Leute, Unfälle, Wetter.
+6. **Zeigen statt erklären.** Der Erzähler sagt wenig, das Bild spielt die Handlung. Er sagt nicht, was man ohnehin sieht.
+7. **Gegensatz der Figuren.** Einer ruhig, eine hektisch. Man erkennt beide an Haltung, Augen und Gang.
+8. **Kamera wechselt mit Sinn.** Weit für den Ort, nah für das Gefühl, von oben für die Menge, mitfahrend beim Gehen. Hier meist 1,5 bis 5 Sekunden je Einstellung.
+9. **Steigerung.** Immer größere Hindernisse, in der Mitte kippt die Lage, dann ein großes Finale, in dem alle Dinge von vorher zusammenkommen.
+10. **Kurzer Schluss mit letzter Überraschung.** Kein Nachwort.
+11. **Ton hält alles zusammen.** Raumklang und Musik laufen über die Schnitte weiter, jedes Ding hat sein Geräusch.
+
+### Je Kanal, das Beste daraus machen
+- **Ali.Clips, Goat, Psyche:** Statt Erklärszenen mit wechselnden Leuten eine Figur durch einen ganzen Tag oder ein Problem führen. Der Fakt steckt in der Handlung. Auch 30 bis 60 Sekunden können ein kleiner Film sein: ein Ort, ein Ziel, ein Ding, das wiederkommt.
+- **Horror:** Gleicher Ort, gleiche Nacht, ohne Sprünge. Man geht den Weg mit. Hinten bewegt sich etwas, das die Figur nicht sieht.
+- **Mordakte:** Den Fall als einen Ablauf zeigen, Ort für Ort in der richtigen Zeit. Nur belegte Dinge, nichts dazuerfinden, keine Witze über Opfer.
+- **Ani.Verse, Ace, eigener Anime:** Kampf und Gespräch an einem Ort, der erkennbar bleibt. Jeder Schlag hat eine Folge im nächsten Bild.
+- **40 Fakten:** Eine Figur oder ein Weg verbindet die Fakten, die Kamera reist von einem zum nächsten.
+- **Was wählst du?:** Die Wahl entsteht aus der Szene, und die Folge schließt direkt an.
+- **One Piece:** Auch Ansagen als kleine Szene an einem Ort spielen statt nur Schrift.
+
+### Vor dem Bauen prüfen
+- Kann ich die Geschichte in einem Satz sagen: Wer will was, was steht im Weg?
+- Steht zwischen allen Szenen „deshalb“ oder „aber“?
+- Stimmen Ort, Uhrzeit, Kleidung, Hand und Richtung von Schnitt zu Schnitt?
+- Welche zwei Dinge kommen später wieder?
+- Was bewegt sich hinten in jeder Einstellung?
+
+### Wofür es gilt
+Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige Videos nicht deswegen neu bauen. Verbessert ihr eins ohnehin, nehmt mit, was leicht geht (bessere Anschlüsse, Ton über den Schnitt, Erklärung kürzen). Nicht mehr Reparaturrunden als bisher.
