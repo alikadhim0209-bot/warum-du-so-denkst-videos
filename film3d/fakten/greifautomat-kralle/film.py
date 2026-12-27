@@ -34,7 +34,7 @@ class Spiel:
             if 'ort' in q: ort = np.array(q['ort'], float); welt = Vector(p)+Rk @ Vector(ort*C); R = Rf; Rw = Rk @ Rf
             else: welt = Vector(q['welt']); Rw = Rf; R = Rk.transposed() @ Rf; ort = np.array(Rk.transposed() @ (welt-Vector(p)))/C
             F.e.location = welt; F.e.rotation_euler = Rw.to_euler(); nah = math.hypot(ort[0], ort[1]) < 9 and ort[2] > -30; g = griff(z, ort, np.array(R), druck=q.get('druck', 0.))
-            def fn(P): Q = biegen(P, q.get('bein', (0, 0)), q.get('ohr', 0.), q.get('sz', 1.)); return g(Q*SK)/SK if nah else Q
+            def fn(P): Q = biegen(P, q.get('bein', (0, 0)), q.get('ohr', 0.), q.get('sz', 1.)); fr = q.get('frei', 0.); return Q+(g(Q*SK)/SK-Q)*(1-fr) if nah and fr < 1 else Q
             F.forme(fn, q.get('raus', 0.)); s.kopf = welt
             if extra: extra(f)
         s.bild = bild; jedes_bild(bild); bild(1)
@@ -220,7 +220,7 @@ def s8(t):                             # strong at first, weaker on the way: he 
     OHR_ = np.array((4.25, .75, 6.1))*SK; KLEMM = np.array((0, 0, -8.9)); ROT = lambda d: np.array(Matrix.Rotation(math.radians(d[2]), 3, 'Z') @ Matrix.Rotation(math.radians(d[1]), 3, 'Y') @ Matrix.Rotation(math.radians(d[0]), 3, 'X'))       # the ear stays between the finger tips, the body hangs straight below it
     def fuchs(f):
         d = ein(f, fe-3, fe+2)*(1-ein(f, sc-5, sc-1)); u = min(1, max(0, (f-sc+.5)/6))**1.7; sw = -.22*math.sin((f-fe)*.24-.9)*ein(f, fe-4, fe+6); pe = 6*federn(f, sc+5, 1, .5, 14); dr = (4-1*u, -18*u+pe-math.degrees(a(f))*u, 5+7*u); o = np.array(KS)*(1-u)+(KLEMM-ROT(dr) @ OHR_)*u
-        return dict(ort=o, dreh=dr, bein=(sw*(1-u), -.12*u*0+.02*pe), ohr=.12*math.sin(f*.4)*(1-u), druck=.04+.20*d, raus=.10+.45*d, sz=1+.05*u)
+        return dict(ort=o, dreh=dr, bein=(sw*(1-u), -.12*u*0+.02*pe), ohr=.12*math.sin(f*.4)*(1-u), druck=.04+.20*d, raus=.10+.45*d, sz=1+.05*u, frei=ein(f, sc-1, sc+3))
     Spiel(K, F, lambda f: (B(x(f), -.10, z(f)), (0, a(f))), zu, fuchs, lichtpunkte(K, [(1, .4), (pa, 1.2), (sc-3, 1.3), (sc+6, .25), (N, .2)], 40)); wert(kupfer(), 'strom', [(1, .1), (pa, .4), (fe, .8), (fe+6, .55), (sc-2, .55), (sc+7, .03), (N, .02)]); L = feldlinien([(1, .2), (pa, .8), (sc-2, .9), (sc+7, .12), (N, .1)], 4); L.parent = K.g
     def cam(f): u = ein(f, sc, N); return B(x(f)*.92-.05, -.60, z(f)+.04-.03*u), B(x(f)*.92+.01, -.10, z(f)-.045-.045*u), B(x(f), -.12, z(f)-.05)
     kamera_folgt(cam, N, 42, 4.)

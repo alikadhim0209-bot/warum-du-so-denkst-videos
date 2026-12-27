@@ -437,11 +437,21 @@ def s11(t):
     haarton(h, [(1, 2.6), (k1, 2.6), (k1+3, .55), (k2, .55), (k2+3, .03)]); e = eyes(h); gesichtslicht(e, .45); Mo.look(h, (e[0], -3, e[2]-.05), 0); kamera([(1, (.18, e[1]-1.95, e[2]-.05), (0, 0, e[2]-.20)), (N, (-.05, e[1]-1.55, e[2]-.03), (0, 0, e[2]-.17))], 60)
 def sitzend(k, x, seed=1, y=0., z=0.):
     import actors; h = actors.actor(k, 'drinnen', pose='sitzt', seed=seed, detail='mid'); actors.place(h, (x, y, actors.SEAT+z, 0, 'sit')); return h
-def saum(h):
-    """seated: the waistband of the jeans goes under the hem of the shirt (they passed through each other, the hem looked frayed)"""
-    import actors; tr = h.parts['trousers']; c = h.parts.get('coat'); h.parts['coat'] = h.parts['top']
-    for _ in range(4): tr['tucked'] = 0; actors.tuck(h, gap=.007, reach=.035)
-    h.parts['coat'] = c
+def saum(h, gap=.009, weit=.035):
+    """seated: the waistband of the jeans goes under the shirt and also just past its hem (they passed through each other, the hem looked frayed)"""
+    from mathutils.bvhtree import BVHTree; tr, to = h.parts['trousers'], h.parts['top']; n_ = len(tr.data.vertices); E = np.empty(len(tr.data.edges)*2, int); tr.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
+    for _ in range(4):
+        sol = [(m, m.show_viewport) for o in (to, tr) for m in o.modifiers if m.type == 'SOLIDIFY']; [setattr(m, 'show_viewport', False) for m, _ in sol]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(to, dg); me = tr.evaluated_get(dg).data; inv = to.matrix_world.inverted() @ tr.matrix_world; mv = np.zeros(n_)
+        for i in range(n_):
+            c = inv @ me.vertices[i].co; q, n, _, d = bv.find_nearest(c, weit)
+            if q is None: continue
+            s = (c-q).dot(n); quer = (c-q-n*s).length
+            if s > -gap: mv[i] = min(s+gap, .03)*max(0, 1-(quer/weit)**2)
+        [setattr(m, 'show_viewport', b) for m, b in sol]; m0 = mv.copy()
+        for _ in range(4): a = np.zeros(n_); k = np.zeros(n_); np.add.at(a, E[:, 0], mv[E[:, 1]]); np.add.at(a, E[:, 1], mv[E[:, 0]]); np.add.at(k, E.ravel(), 1); mv = np.maximum(m0, a/np.maximum(k, 1)*.9)
+        no = [v.normal.copy() for v in tr.data.vertices]
+        for i in np.nonzero(mv > .0004)[0]: v = tr.data.vertices[i]; v.co = v.co-no[i]*mv[i]
+        tr.data.update(); print('  saum', int((m0 > 0).sum()), round(float(m0.max())*1000, 1), 'mm', flush=True)
 def s14(t):
     import motion as Mo, innen; from props import MB; from actors import eyes; studio(s=1.5, mitte=(0, 0, 1.), key=.5, fuell=.6); N = t.N; w, l = t.wort('neben'), t.wort('leidet')
     b = MB(12); innen.sofa(b, dict(sofa=innen.fabric('sofa', '#e9b53c', 'floor.carpet-wool', 2.6, .9, .9, .3, .35, .8), eiche=M('holz')), w=1.9, seed=4); so = b.obj('sofa', bpy.context.scene.collection)
