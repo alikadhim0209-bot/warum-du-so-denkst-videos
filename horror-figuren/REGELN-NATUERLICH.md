@@ -121,7 +121,7 @@ Immer sagen: worum es geht (Kanal und Video), was genau zu entscheiden ist, was 
 Grundlage: `pruefung/*-ali-original.md`. Gilt ab jetzt für alle neuen und überarbeiteten Filme.
 - **Nichts überspringen:** Kein Schnitt, kein Schwarzbild und keine Teleportation mitten in einer Handlung (aussteigen, aufstehen, rennen, gepackt werden, springen, fallen). Reicht die Zeit nicht, wird die Szene länger. Die Kamera darf mitgehen.
 - **Füße rutschen nie:** Gewicht verlagern, Fuß heben, aufsetzen. Solange jemand sichtbar läuft, hört man jeden Schritt.
-- **Spiegel sind echt:** aus der 3D-Welt gerechnet, nie ein aufgeklebtes Bild.
+- **Spiegel sind echt:** aus der 3D-Welt gerechnet, nie ein aufgeklebtes Bild. **Das Spiegelbild macht alles im selben Moment mit** (Ali, 27.12.: „Warum redet Ihr Spiegelbild nicht oder bewegt sich nicht, wenn sie sich bewegt und redet?“): Kopf, Mund, Blinzeln, Mimik, Hände, an der richtigen Stelle, auch in Fensterscheiben, Wasser und Handyglas. Nie eine zweite, stille Figur. Weicht ein Spiegelbild zum Gruseln absichtlich ab, muss man sofort verstehen, dass es Absicht ist.
 - **Verletzungen und Schäden bleiben:** Blut nur mit erkennbarer Ursache, danach immer an derselben Stelle. Einschusslöcher und kaputte Türen bleiben ebenso.
 - **Kein Wort wird abgeschnitten:** Jede Zeile klingt aus, vor Abgabe mit der Schrifterkennung gegen den Text prüfen.
 - **Niemand steht eingefroren im Hintergrund:** Jede Figur reagiert auf das, was passiert.
