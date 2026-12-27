@@ -27,5 +27,5 @@ Die Shorts sind Ausschnitte: enthalten sie eine der Szenen oben, werden sie nach
 
 ## Danach: Folge 12
 - Folge 5 bis 10 sind fertig, 11 ist in Vorbereitung (Branch `claude/nifty-bell-q7o6h4`, `was-waere-wenn/`). Vergeben: 5 Temperatur, 6 Haus zieht um, 7 Zeitung, 8 Talent per Händedruck, 9 Schatten, 10 Versprechen an der Schnur, 11 Türklinke. Vor dem Start dort Themen und Neuerungen ansehen.
-- Folge 12 braucht ein neues Thema: Thema, Skript, Testbilder. Zeichen zählen und der Zentrale melden, bevor aufgenommen wird (27.12.: 37.321 frei, neu in der Nacht auf den 26. Januar, geteilt mit anderen Kanälen).
+- Folge 12 braucht ein neues Thema: Thema, Skript, Testbilder. Zeichen zählen und der Zentrale melden, bevor aufgenommen wird (27.12. mittags: nur noch 6.806 frei, neu in der Nacht auf den 26. Januar, geteilt mit anderen Kanälen; **bis zu Alis Entscheidung nichts aufnehmen, nichts nachkaufen, keine andere Stimme**).
 - Stimme Ben: Ali wird dazu schon bei Folge 11 gefragt, nicht noch einmal fragen, bis dahin nichts mit Ben aufnehmen.
