@@ -38,7 +38,7 @@ module.exports = (S, T) => {
   const sonnenstaub = (k, n = 46) => H.staub(k, [-1.8, 2.6], [-.7, 1.5], [.8, 2.2], n, { wind: .05, r: .005 });
   const BZ = .927, TAKT = .95;                                              // Oberflaeche des Bretts, Dauer eines Buerstenstrichs
   const strich = t => { const p = ((t / TAKT) % 1 + 1) % 1; return p < .56 ? { x: mix(-.88, -.62, gl(p / .56)), z: 0, p } : { x: mix(-.62, -.88, gl((p - .56) / .44)), z: Math.sin((p - .56) / .44 * Math.PI) * .07, p }; };
-  const wolke = (k, seit, bis = 1e9) => k.draw(c => { const t = k.wt; for (let n = Math.floor((t - seit) / TAKT); n >= 0 && n > (t - seit) / TAKT - 3.2; n--) { const t0 = seit + n * TAKT + .3; if (t0 > bis) continue; const u = t - t0; if (u < 0 || u > 2.6) continue; for (let i = 0; i < 16; i++) { const h = rnd(n * 31 + i), p = k.p3(-.6 + .2 * rnd(i + n * 7) + (.5 * h - .42) * (1 - Math.exp(-2.2 * u)), .3 + .14 * rnd(i + 3), .95 + (.02 + .15 * rnd(i + n) + (h < .35 ? .25 : 0)) * (1 - Math.exp(-1.5 * u)) + .03 * Math.sin(t * 1.7 + i)); c.globalAlpha = .75 * Math.min(1, u * 8) * (1 - u / 2.6); c.beginPath(); c.arc(p.x, p.y, Math.max(1.3, p.ppm * .0052 * (.6 + h)), 0, 7); c.fillStyle = '#fff3cf'; c.fill(); } } });
+  const wolke = (k, seit, bis = 1e9) => k.draw(c => { const t = k.wt; for (let n = Math.floor((t - seit) / TAKT); n >= 0 && n > (t - seit) / TAKT - 3.2; n--) { const t0 = seit + n * TAKT + .3; if (t0 > bis) continue; const u = t - t0; if (u < 0 || u > 2.6) continue; for (let i = 0; i < 16; i++) { const h = rnd(n * 31 + i), p = k.p3(-.6 + .2 * rnd(i + n * 7) + (.5 * h - .42) * (1 - Math.exp(-2.2 * u)), .3 + .14 * rnd(i + 3), .95 + (.02 + .15 * rnd(i + n) + (h < .3 ? .1 : 0)) * (1 - Math.exp(-1.5 * u)) + .03 * Math.sin(t * 1.7 + i)); c.globalAlpha = .75 * Math.min(1, u * 8) * (1 - u / 2.6); c.beginPath(); c.arc(p.x, p.y, Math.max(1.3, p.ppm * .0052 * (.6 + h)), 0, 7); c.fillStyle = '#fff3cf'; c.fill(); } } });
   // Mama am Brett. o.buerst = [von, bis] Zeitfenster, in dem gestrichen wird; sonst ruht die Buerste auf der Weste
   const MW = [-.56, .84];
   const mama = (k, o = {}) => { const { buerst = [-9, 1e9], arm = {}, ...r } = o, an = clamp((k.t - buerst[0]) / .3) * clamp((buerst[1] - k.t) / .3), q = strich(k.t), x = mix(-.74, q.x, an), z = mix(0, q.z, an);
@@ -141,7 +141,7 @@ module.exports = (S, T) => {
   S([9, 'ob'], 'e11_flur_tk', fl('podest'), k => {
     const h = k.w('Hut'), a = k.w('ist'); k.weg([.1, .5, 'lin']); k.hand(4, .8); nachbarn(k, 'bk'); const t = WT(k, { auf: .84 });
     t.figur('du', { welt: [1.08, -8.5], blick: -50, ruhig: true, talk: false, sp: { aermel: 3 }, emo: [[0, 'curious'], [h + .12, 'shocked'], [a + .2, 'scared']], look: [[0, .3, -.4], [a + .1, .3, -.4], [a + .25, -.8, 0]], kopf: [[a + .3, 0], [a + .6, -40]], squash: [[h, 0], [h + .15, -.05]], lean: [[h, 0], [h + .3, -5]] });
-    bote(k, BO, { zu: RU, emo: 'happy', look: [0, .3], arms: [[0, HALT], [h - .2, { ...HALT, L: [.3, -.62, 'griff', 0, 'front', undefined, .3] }], [a + .1, HALT]] }); t.davor();
+    bote(k, BO, { zu: RU, emo: 'happy', look: [0, .3], arms: [[0, HALT], [h - .2, { ...HALT, L: [.1, -.95, 'griff', 0, 'front', undefined, .62] }], [a + .1, HALT]] }); t.davor();
   });
 
   // 14 DU schiebt sich an der Tuer vorbei hinaus, Bote weicht hoeflich zurueck · Schritte

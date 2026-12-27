@@ -43,7 +43,7 @@ module.exports = (S, T) => {
   S([1, 'Hand'], 'e11_flur_ak', f('ak_c_faust'), k => {
     const z = k.w('Zwei'); k.weg([0, 1, 'lin']); k.hand(2.5, .7); k.sfx('atem', z + 1.3, .5, { dist: 1.5 }); k.sfx('stoff', .05, .4);
     const t = C.nilstuer(k, { spalt: 0 });
-    t.figur('du', { welt: [.56, .04], blick: 180, ruhig: true, sp: { aermel: 3 }, arms: 'klopfen_anL', klopfen: [], greif: { L: [TX + .09, .1, HZ + .04] }, abstand: [[0, 11], [z - .1, 4.5, 'sanft'], [z + .35, 2], [k.d - 1.1, 2], [k.d - .6, 1.5], [k.d, 2.1]], emo: [[0, 'neutral'], [z + .5, 'worried']], look: [[0, .1, 0], [z + 1.2, .1, 0], [z + 1.35, -.1, .25], [z + 2.1, .1, 0]] }); t.davor();
+    t.figur('du', { welt: [.6, .04], blick: 180, ruhig: true, sp: { aermel: 3 }, arms: 'klopfen_anL', klopfen: [], greif: { L: [TX + .14, .1, HZ + .04] }, abstand: [[0, 11], [z - .1, 4.5, 'sanft'], [z + .35, 2], [k.d - 1.1, 2], [k.d - .6, 1.5], [k.d, 2.1]], emo: [[0, 'neutral'], [z + .5, 'worried']], look: [[0, .1, 0], [z + 1.2, .1, 0], [z + 1.35, -.1, .25], [z + 2.1, .1, 0]] }); t.davor();
   });
 
   // 3 DU uebt lautlos, die bunte Faust bleibt die ganze Zeit vor der Tuer · nur Gesicht, Schultern und die freie Hand reden: Kinn hoch, Handflaeche, bei „Hallo" kleines Winken, dann sinkt alles zusammen · Mund bleibt zu · Flur in der Tiefe

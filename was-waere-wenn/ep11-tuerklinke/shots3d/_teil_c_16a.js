@@ -200,8 +200,8 @@ module.exports = (S, T, H, C, W) => {
   });
 
   // 20 AUFSETZEN und RUTSCHEN: Karton steht schon daneben, beide Haende heben den Hut ueber den Kopf, setzen ihn auf, lassen los, stolz eine Sekunde · bei „rutscht" faellt er bis auf die Nase (0,16 s), Haende bleiben in der Luft stehen · Nase und Mund bleiben sichtbar · Stoffplumps, dann nur Wind
-  S([6, 'Krempe'], ST, f('s_c_schoss', { off: -.05 }), k => {
-    const auf = .62, r = k.w('rutscht') + .12, u = clamp((k.t - r) / .17), tief = u * u, an = k.t >= auf; k.weg([.85, 1, 'lin']); k.cam([[0, 960, 540, 1], [r, 960, 500, 1.06], [k.l(7) - .12, 960, 480, 1.18]]); k.hand(3.5, .9); k.sfx('stoff', auf, .5, { dist: 1.5 }); k.sfx('landung', r + .16, .5, { dist: 1.5 }); k.sfx('stille', r + .2, 1, { dauer: 1.2 }); sturm(k); const t = tuer(k); paket(k, { offen: 1 });
+  S([6, 'Krempe'], ST, f('s_sitz', { off: -.05 }), k => {
+    const auf = .62, r = k.w('rutscht') + .12, u = clamp((k.t - r) / .17), tief = u * u, an = k.t >= auf; k.weg([.85, 1, 'lin']); k.cam([[0, 960, 540, 1], [r, 960, 500, 1.06], [k.l(7) - .12, 960, 500, 1.14]]); k.hand(3.5, .9); k.sfx('stoff', auf, .5, { dist: 1.5 }); k.sfx('landung', r + .16, .5, { dist: 1.5 }); k.sfx('stille', r + .2, 1, { dauer: 1.2 }); sturm(k); const t = tuer(k); paket(k, { offen: 1 });
       if (!an) sitz(k, t, { arms: { L: [.3, .2, 'fist', 0, 'front'], R: [.3, .2, 'fist', 0, 'front'] }, front: hutHaende(mix(1.5, 2.45, gl(k.t / .45)), 88 * gl(k.t / .45)), greif: greifHut([[0, .3], [.36, 1.08, 'sanft'], [.46, 1.1], [auf, .97, 'an']], mix(1.5, 2.6, gl(k.t / .4))), emo: 'happy', look: [0, -.5], pitch: -.1 });
     else sitz(k, t, { wer: 'duhut', sp: { hutTief: tief }, arms: [[auf, { L: [.62, -.42, 'open', 0, 'front'], R: [.62, -.42, 'open', 0, 'front'] }], [r - .35, 'lap'], [r + .02, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }]], emo: [[auf, 'smug'], [r + .02, 'surprised'], [r + .9, 'deadpan']], look: [0, 0], squash: [[r + .1, 0], [r + .2, .05], [r + .45, 0]] });
     t.davor(); W.regen(k, .3, { tiefe: 'vorn' });
