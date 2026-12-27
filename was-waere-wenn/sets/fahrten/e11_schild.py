@@ -34,6 +34,12 @@ fahrten('e11_schild', {
     # Schwenk ueber drei Gesichter, wie Nils sie ansieht: Mama, Frau Becker, Herr Brandt
     'a_d_reihe': ([(p, z, 38) for p, z in (((.0, .15, 1.5), (-1.9, .75, 1.36)), ((-.02, .1, 1.5), (-2.15, .3, 1.36)), ((-.05, 0, 1.5), (-2.5, -.35, 1.33)), ((-.02, -.12, 1.52), (-2.15, -.85, 1.42)), ((.05, -.25, 1.54), (-1.7, -1.35, 1.5)))], _Z),
     'a_d_du': (_f(((.28, .72, 1.3), (-1.0, 1.55, 1.12), 34), ((.1, .84, 1.26), (-1.0, 1.55, 1.13), 35), 1), [_Z[0], _Z[1]]),
+    # Sprung: hoch genug fuer den Hut, sinkt mit Nils hinunter
+    'a_d_sprung': (_f(((1.15, -3.7, .95), (.35, 2.5, 1.85), 25), ((2.0, -3.1, .85), (.62, 2.5, 1.3), 27), 3), [(1.1, 2.6, 0, 1.85, 0, _N), _oben, _Z[0]]),
+    # DU klopft: von der Strassenmitte aus, Gesicht im Profil, Tafel daneben
+    'a_d_klopf': (_f(((-1.75, .62, 1.34), (-.26, 2.16, 1.3), 34), ((-1.45, .86, 1.32), (-.24, 2.16, 1.31), 35), 1), [(-.52, 2.08, 0, 1.45, 0, '#4f8fd0')]),
+    # Keil gross im Vordergrund, dahinter Strasse, Schild und Zuschauer
+    'a_d_keil': (_f(((38.98, .02, _nz(39) + .24), (37.0, .66, _nz(37) + .13), 34), ((38.8, .1, _nz(38.8) + .2), (37.0, .66, _nz(37) + .13), 36), 1), [(38, .5, _nz(38), .12, 0, '#c9a26e')] + _Z),
     # hinter Nils auf der Strasse: Hand in die Tasche, etwas faellt
     'a_d_tele': (_f(((34.6, -.5, _nz(34.6) + 1.15), (38.6, .62, _nz(38.6) + 1.0), 36), ((35.0, -.4, _nz(35) + 1.12), (38.6, .62, _nz(38.6) + 1.0), 37), 1), [_weg(38.4)]),
 })

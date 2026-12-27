@@ -11,7 +11,7 @@ F = {
     # DU kommt aus dem Klo
     'm_klo': ([((-2.5, -3.6, 1.35), (-4.1, -.3, 1.2), 29), ((-3.0, -3.8, 1.35), (-4.1, -.3, 1.2), 29)], [(*_h(KX, -.95), 1.45, -70, _D)]),
     # Schwenk mit DU hinueber zum Bauwagen, Graeser und Pfuetzen vorn
-    'm_schwenk': (_f(((-3.4, -5.4, 1.2), (-3.6, -.6, 1.2), 27), ((-.6, -5.6, 1.3), (.2, -.4, 1.45), 27), 3), [_T, (*_h(-1.9, -1.5), 1.45, 0, _D)]),
+    'm_schwenk': (_f(((-3.4, -5.4, 1.2), (-3.6, -.6, 1.2), 27), ((-.6, -5.6, 1.3), (.2, -.4, 1.45), 27), 5), [_T, (*_h(-1.9, -1.5), 1.45, 0, _D)]),
     # seitlich mit Vordergrund: am Saegebock vorbei auf die Tuer
     'm_seite': (_f(((4.6, -3.3, 1.15), (.3, -.6, 1.3), 28), ((3.0, -4.0, 1.2), (.2, -.6, 1.3), 28), 2), [_T, _du]),
     # Kreis um DU vor der Tuer: DU wartet, rennt nicht hinein

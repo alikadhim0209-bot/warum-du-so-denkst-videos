@@ -43,3 +43,5 @@ else:
     _F('becker', *zug((.35, -9.05, 1.5), (2.7, -9.9, 1.25), (.75, -9.15, 1.46), (2.75, -9.88, 1.28), 28, 2), puppen=[P(MAMA, 1.95, -10.1), P(BECKER, 2.95, -9.85)])
     # 16 opa: Mama vor OPAs Tuer, Besetzt! (Kap. 15)
     _F('opa', *zug((1.75, -9.0, 1.48), (.62, -11.4, 1.2), (1.5, -9.4, 1.45), (.62, -11.4, 1.24), 28, 2), puppen=[P(MAMA, .85, -10.65)])
+    # Teil D (Kap. 23): DU klopft im Profil, Tuer daneben, Flur dahinter
+    _F('d_klopf', *zug((1.12, -2.0, 1.32), (.3, .02, 1.1), (1.0, -1.6, 1.3), (.26, .04, 1.12), 31, 2), puppen=[_t])

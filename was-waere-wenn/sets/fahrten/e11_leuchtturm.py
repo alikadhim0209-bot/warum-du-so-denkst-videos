@@ -26,7 +26,7 @@ S_ = {
     # Hand und Keile von oben schraeg (Kap. 17: Tasche leer, drei Holzkeile auf den Steinplatten)
     's_keile': ([((-.35, -2.35, 1.2), (.5, -1.15, 0), 34), ((-.05, -2.3, 1.1), (.5, -1.15, 0), 36)], [_T, _si]),
     # DU ruettelt: Gesicht im Halbprofil, hinten das Meer (Kap. 18)
-    's_ruettel': ([((-1.75, -1.75, 1.4), (.05, -.35, 1.12), 31), ((-1.45, -2.1, 1.36), (.05, -.35, 1.12), 31)], [_T, _st]),
+    's_ruettel': ([((-1.75, -1.75, 1.4), (.05, -.35, 1.12), 31), ((-1.6, -1.925, 1.38), (.05, -.35, 1.12), 31), ((-1.45, -2.1, 1.36), (.05, -.35, 1.12), 31)], [_T, _st]),
     # DU dreht sich um: von vorn, Tuer im Ruecken
     's_dreht': ([((.55, -3.2, 1.3), (0, -.5, 1.1), 32), ((.25, -2.9, 1.28), (0, -.5, 1.1), 33)], [_T, (.05, -.75, 0, 1.45, -90, _D)]),
     # Gegenblick: nichts, nur Meer. Kamera steht in der Tuer, schaut ueber DU hinaus
