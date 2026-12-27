@@ -8,7 +8,7 @@ while True:
     x, p = A.read(); y, q = B.read()
     if not x or not y: assert x == y, 'verschieden lang'; break
     D.append(np.abs(cv2.resize(p, (108, 192), interpolation=cv2.INTER_AREA).astype('f4')-cv2.resize(q, (108, 192), interpolation=cv2.INTER_AREA)).mean())
-g = [i for i, d in enumerate(D) if d > 1.2]; z = []
+g = [i for i, d in enumerate(D) if d > 1.0]; z = []
 for i in g:
     if z and i-z[-1][1] < 6: z[-1][1] = i
     else: z.append([i, i])

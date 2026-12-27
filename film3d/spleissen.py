@@ -42,11 +42,13 @@ def main(stem, neu, ids, ruhe=1):
         B, a, x, y = fakt(stem, sid, ruhe) if fk else geschichte(stem, sid, fps); u, v = grenze(P, x), grenze(P, y); d = u-x if abs(u-x) <= 3 else 0; k0 = u-(a+d); print(f'{sid}: erwartet {x}-{y}, Bildwechsel {u}-{v}, neue Bilder {len(B)}, ab Bild {k0}', flush=True)
         for q in range(u, v): E[q] = B[min(len(B)-1, max(0, k0+q-u))]
         z = [cv2.resize(E[q], (108, 192), interpolation=cv2.INTER_AREA).astype('f4') for q in (u, (u+v)//2, v-1)]; print('   Abstand alt/neu Anfang Mitte Ende:', [round(float(np.abs(z[i]-P[q]).mean()), 1) for i, q in enumerate((u, (u+v)//2, v-1))])
-    br = max(8, round(os.path.getsize(f)*8/(n/fps)/1e6*1.15)); o = f'{os.path.dirname(f)}/{neu}.mp4'; p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {fps} -i - -i "{f}" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -maxrate {br}M -bufsize {2*br}M -pix_fmt yuv420p -c:a copy -movflags +faststart "{o}"', shell=True, stdin=subprocess.PIPE); c = cv2.VideoCapture(f); i = 0
+    br = max(4, round(os.path.getsize(f)*8/(n/fps)/1e6*1.25)); o = f'{os.path.dirname(f)}/{neu}.mp4'; K = sorted(E); w = 1080*1920*3//2; roh = f'{R}/cache/spleiss/{neu}.yuv'      # old frames stay in YUV: a detour over RGB makes the whole film 2 levels darker
+    q = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {fps} -i - -f rawvideo -pix_fmt yuv420p "{roh}"', shell=True, stdin=subprocess.PIPE); [q.stdin.write(E[k].tobytes()) for k in K]; q.stdin.close(); assert q.wait() == 0; Y = np.memmap(roh, 'u1', 'r').reshape(len(K), w); wo = {k: i for i, k in enumerate(K)}; E.clear()
+    c = subprocess.Popen(f'ffmpeg -v error -i "{f}" -map 0:v -f rawvideo -pix_fmt yuv420p -', shell=True, stdout=subprocess.PIPE, bufsize=w*2); p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt yuv420p -s 1080x1920 -r {fps} -i - -i "{f}" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 18 -maxrate {br}M -bufsize {2*br}M -pix_fmt yuv420p -c:a copy -movflags +faststart "{o}"', shell=True, stdin=subprocess.PIPE); i = 0
     while True:
-        ok, im = c.read()
-        if not ok: break
-        p.stdin.write(E.get(i, im).tobytes()); i += 1
-    p.stdin.close(); assert p.wait() == 0; print('->', o, i, 'Bilder', round(os.path.getsize(o)/1e6, 1), 'MB')
+        r = c.stdout.read(w)
+        if len(r) < w: break
+        p.stdin.write(Y[wo[i]].tobytes() if i in wo else r); i += 1
+    p.stdin.close(); assert p.wait() == 0; c.wait(); del Y; os.remove(roh); print('->', o, i, 'Bilder', round(os.path.getsize(o)/1e6, 1), 'MB')
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if '=' not in a]; main(A[0], A[1], A[2:], int(next((a[5:] for a in sys.argv if a.startswith('ruhe=')), 1)))
