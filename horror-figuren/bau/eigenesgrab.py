@@ -128,11 +128,13 @@ def bruder():
         if y > o or (x/.33)**2 + ((y - 6.60)/.17)**2 < 1 or y < 6.12 + max(0, abs(x) - .30)*1.3: continue
         f.st.strich([(x, y), (x*1.01, y - .05), (x*1.04, y - .11)], .016, ['#7a4224', '#3e1d0f', '#6b371d'][i % 3], 4, 'ende')
     FR = dict(pony=26, seite=0, hinten=-30, farbe='#5a2c17', wild=1.3, dicke=.15, breite=13, scheitel=-20, reihen=3, stirn=40); f.haar(FR, 41); feinhaar(f, FR, 141, n=300, wild=1.3); hose(f); schwarz(f, '#2d333d', 5.0, .06); krawatte(f); f.fertig(AUS + 'bruder.glb')
-def regenmantel(f, farbe, bis):
+def regenmantel(f, farbe, bis, form=None, mb=(.20, .24)):
     """Gerader Kinder-Regenmantel aus einem Stueck: faellt weit von den Schultern, keine Taille, vorn glatt."""
-    mantel(f, farbe, .20, bis, .24); K = f.teile['kleidung']; h, r = K[-2], K[-1]; N = f.names; b = f.V[:, 1].min(); A = f.g('LeftArm'); sx, yo, yu = abs(A[0]), A[1], b + bis; cz = f.g('Spine1')[2] + .18
+    mantel(f, farbe, mb[0], bis, mb[1]); K = f.teile['kleidung']; h, r = K[-2], K[-1]; N = f.names; b = f.V[:, 1].min(); A = f.g('LeftArm'); sx, yo, yu = abs(A[0]), A[1], b + bis; cz = f.g('Spine1')[2] + .18
     ar = np.array([i for i, n in enumerate(N) if any(q in n for q in ('Arm', 'Hand'))]); mass = lambda y: (np.clip((yo - y)/(yo - yu), 0, 1), np.clip((y - yo)/(f.g('Neck')[1] - yo + .05*sx), 0, 1))
-    def radius(y): k, o = mass(y); w = np.sqrt(np.maximum(1 - (o*.92)**2, .02)); return sx*(1.10 + .62*k)*w*(1 - .25*o), sx*(.95 + .33*k)*w*(1 - .12*o)
+    def radius(y):
+        k, o = mass(y); w = np.sqrt(np.maximum(1 - (o*.92)**2, .02))
+        return form(k, o, sx) if form else (sx*(.99 + .50*k)*w*(1 - .25*o), sx*(.86 + .42*k)*w*(1 - .12*o))
     for t in (h, r):   # die alte Huelle verschwindet innen, nur die Aermel bleiben aussen
         a = t.W[:, ar].sum(1) if t is h else np.zeros(len(t.V)); g = np.clip((.55 - a)/.35, 0, 1); rx, rz = radius(t.V[:, 1]); q = np.hypot(t.V[:, 0]/rx, (t.V[:, 2] - cz)/rz); m = np.where(q > .90, .90/np.maximum(q, 1e-6), 1.); m = 1 + (m - 1)*g; t.V[:, 0] *= m; t.V[:, 2] = cz + (t.V[:, 2] - cz)*m
     na, ny = 72, 40; V = []; W = []; T = []; yk = r.V[:, 1].max(); ys = np.concatenate([np.linspace(yu, yo, 29), np.linspace(yo, f.g('Neck')[1], ny - 28)[1:]]); hoch = [(f.g(n)[1], f.nur(n)) for n in ('Hips', 'Spine', 'Spine1', 'Spine2')]
@@ -146,14 +148,44 @@ def regenmantel(f, farbe, bis):
     for j in range(len(ys) - 1):
         for i in range(na): a, c = j*na + i, j*na + (i + 1) % na; T += [(a, c, a + na), (c, c + na, a + na)]
     f.dazu('kleidung', Teil(np.array(V), T, hexc(farbe), np.array(W), kante=1.)); l = f.teile['leiste'][-1]; rx, rz = radius(l.V[:, 1]); l.V[:, 2] = cz + rz + .06
+    M = f.teile['kleidung'][-1]
+    def flaeche(x, y, d): rx, rz = radius(np.asarray(y, float)); return cz + rz*np.sqrt(np.clip(1 - (np.asarray(x)/rx)**2, 0, 1)) + d
+    return M, flaeche
+def auflage(f, M, flaeche, reihen, farbe, d, name, nx=5, kante=.7):
+    """Stoffstueck, das dem Mantel folgt: reihen = [(y, x0, x1), ...] von oben nach unten."""
+    R = np.array(reihen, float); yy = np.linspace(0, 1, 26); q = np.linspace(0, 1, len(R)); y, a, b = (np.interp(yy, q, R[:, i]) for i in range(3)); V = []; T = []
+    for i in range(26):
+        for j in range(nx + 1): x = a[i] + (b[i] - a[i])*j/nx; V.append((x, y[i], float(flaeche(x, y[i], d))))
+    for i in range(25):
+        for j in range(nx): p, r = i*(nx + 1) + j, (i + 1)*(nx + 1) + j; T += [(p, r, p + 1), (p + 1, r, r + 1)]
+    V = np.array(V); W = np.array([M.W[np.argmin(((M.V - v)**2).sum(1))] for v in V]); n = np.cross(V[T[0][1]] - V[T[0][0]], V[T[0][2]] - V[T[0][0]]); T = [(p, r, q) for p, q, r in T] if n[2] < 0 else T
+    f.dazu(name, Teil(V, T, hexc(farbe), W, kante=kante))
+def buendchen(f, farbe, breit=.26, dick=.05):
+    """Umgeschlagener Aermelsaum am Handgelenk: eigene Kante, man sieht wo der Aermel aufhoert."""
+    P = np.vstack([t.V for t in f.teile['kleidung']])
+    for sd in ('Left', 'Right'):
+        E, H = f.g(sd + 'ForeArm'), f.g(sd + 'Hand'); l = np.linalg.norm(H - E); d = (H - E)/l; u = (P - E) @ d; r = np.linalg.norm(P - E - u[:, None]*d, axis=1); m = (abs(u - (l - .35)) < .22) & (r < .75); c = (P[m] - E - u[m][:, None]*d).mean(0) if m.sum() > 6 else np.zeros(3); r0 = .86*np.percentile(np.linalg.norm(P[m] - E - u[m][:, None]*d - c, axis=1), 80) if m.sum() > 6 else .36
+        a = np.cross(d, [0, 0, 1.]); a /= np.linalg.norm(a); b = np.cross(d, a); V = []; T = []; n = 28; pr = [(l - .06 - breit, r0 + .01), (l - .06 - breit, r0 + dick), (l - .06, r0 + dick + .03), (l - .02, r0 + dick), (l - .06, r0 - .02), (l - .12, .15)]
+        for y, q in pr:
+            for i in range(n): w = 2*PI*i/n; V.append(E + c + d*y + (a*np.cos(w) + b*np.sin(w))*q)
+        for j in range(len(pr) - 1):
+            for i in range(n): p, q, o, z = j*n + i, j*n + (i + 1) % n, (j + 1)*n + i, (j + 1)*n + (i + 1) % n; T += [(p, q, o), (q, z, o)]
+        V = np.array(V); T = np.array(T); g = np.cross(V[T[60][1]] - V[T[60][0]], V[T[60][2]] - V[T[60][0]]); T = T if g @ (V[T[60][0]] - E - c - d*((V[T[60][0]] - E - c) @ d)) > 0 else T[:, ::-1]; f.an(sd + 'ForeArm', (V, T, np.tile(hexc(farbe), (len(V), 1))), name='buendchen', kante=.8)
 
+def hosenfrei(f, bis):
+    """Unter dem Mantel bleibt nichts stehen, was beim Gehen durch den Stoff stossen kann."""
+    y = f.V[:, 1].min() + bis + .10
+    for t in f.teile['kleidung']:
+        T = np.asarray(t.T); w = t.W[:, [i for i, n in enumerate(f.names) if 'Leg' in n]].sum(1); weg = (t.V[T].min(1)[:, 1] > y) & (w[T].min(1) > .3) & (np.ptp(t.V[:, 1]) < 8) if t in f.teile['kleidung'][:1] else np.zeros(len(T), bool)
+        if weg.any(): t.T = T[~weg]
+    L = f.W0[:, [i for i, n in enumerate(f.names) if 'Leg' in n]].sum(1); f.weg |= set(np.where((L > .3) & (f.V[:, 1] > y))[0].tolist())
 def nichte():
     f = Figur(dict(id='eigenesgrab.nichte', name='Nichte', kopf=1.10, makro=dict(gender=.15, age=.165, muscle=.4, weight=.50, height=.44)))
     f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); FR = dict(pony=12, seite=-46, hinten=-46, langvorn=.10, farbe='#6a4322', wild=.22, dicke=.15, breite=16, scheitel=0, reihen=4, stirn=40, bausch=.7); f.haar(FR, 51); feinhaar(f, FR, 151, n=320)
     t = f.teile['mund'][0]; T = t.T; el = np.arange(len(t.V))   # Zahnluecke: ein oberer Schneidezahn fehlt
     for _ in range(40): m = np.minimum.reduce([el[T[:, 0]], el[T[:, 1]], el[T[:, 2]]]); [np.minimum.at(el, T[:, k], m) for k in range(3)]
     ym = np.median(t.V[:, 1]); best = min((r for r in np.unique(el) if t.V[el == r, 1].mean() > ym), key=lambda r: abs(t.V[el == r, 0].mean() - .05)); T_ = T[el[T[:, 0]] != best]; t.T = T_
-    f.kleid('toigo_wool_pants', ['#35507a'], ueber=2.4); regenmantel(f, '#f2bd1b', 3.4); kapuze(f, '#f2bd1b', '#c4920f', unten=True)
+    f.kleid('toigo_wool_pants', ['#35507a'], ueber=2.4); regenmantel(f, '#f2bd1b', 3.4); buendchen(f, '#e0a912'); hosenfrei(f, 3.4); kapuze(f, '#f2bd1b', '#c4920f', unten=True)
     for k in range(4): 
         q = f.g('Hips')[1] - .3 + k*.75; P = f.teile['kleidung'][-1].V if k < 1 else np.vstack([x.V for x in f.teile['kleidung']]); m = P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - q) < .35)]; z = m[:, 2].max() if len(m) else 1.; f.an('Spine1' if k > 1 else 'Hips', dreh([(0, 0), (.10, 0), (.10, .05), (0, .07)], 12, p=(-.14, q, z + .02), farbe='#f7ead0', rot=rotx(90)), name='knopf', kante=.5)
     f.kleid('scailman_semitransparent_water_boots', ['#c8352b'], lift=.10); f.fertig(AUS + 'nichte.glb')
@@ -199,20 +231,22 @@ def vater():
     for s_ in (1, -1): MO.ader(f, [(.34*s_, 7.72), (.40*s_, 7.92), (.33*s_, 8.05)], rng, .013, '#3c3a2e'); MO.ader(f, [(.42*s_, 7.0), (.38*s_, 6.8), (.40*s_, 6.6)], rng, .012, '#3c3a2e')
     H = f.hautfarbe; n = f.V; a = np.sin(n[:, 0]*23 + np.sin(n[:, 1]*4)*2)*np.sin(n[:, 1]*7 + n[:, 2]*17); H[:] = H*(1 + .13*a[:, None]*(1 - .7*(f.W0[:, f.names.index('mixamorig:Head')] > .5))[:, None])
     k = [i for i, q in enumerate(f.names) if 'Hand' in q and q[-1] in '34']; w = f.W0[:, k].sum(1); H[w > .3] = H[w > .3]*.62
-    f.haar(dict(pony=36, seite=-20, hinten=-40, langvorn=.5, lang=.7, farbe='#8f8a7c', wild=1.9, dicke=.05, breite=11, reihen=2, stirn=50), 71)
+    f.haar(dict(pony=40, seite=2, hinten=-40, farbe='#6f6b60', wild=.3, dicke=.025, breite=11, reihen=1, stirn=52), 71); feinhaar(f, dict(pony=38, seite=-14, hinten=-44, langvorn=.95, lang=1.25, farbe='#8f8a7c', dicke=.045, bausch=.10, stirn=50), 171, n=260, breite=.85, wild=.7, hell=(.55, 1.25))
     f.kleid('toigo_wool_pants', ['#2a2724']).kleid('shoes03', ['#1c1815']); 
     # Beerdigungsanzug: Jacke haengt lose am Koerper, Saum und Aermel sind in Fetzen
-    mantel(f, '#3b3630', .30, 6.6, .10); krawatte(f, '#a59c84', '#3a2420'); hy = f.g('Hips')[1]
+    # Gerader Maennerrumpf: breite, gerade Schultern, keine Taille, flache Brust, Jacke mit Revers
+    M, fl = regenmantel(f, '#3b3630', 6.6, lambda k, o, sx: (sx*(1.10 - .13*k)*np.sqrt(np.maximum(1 - (o*.90)**5, .02))*(1 - .42*o**2.2), sx*(.60 - .02*k)*np.sqrt(np.maximum(1 - (o*.80)**4, .02))), (.30, .10)); hy = f.g('Hips')[1]
+    ny = f.g('Neck')[1]; l = f.teile['leiste'][-1]; vt = ny - 2.15; T_ = np.asarray(l.T); l.T = T_[l.V[T_].mean(1)[:, 1] < vt + .05]
+    auflage(f, M, fl, [(ny - .05, -.40, .40), (ny - .9, -.27, .27), (vt, -.01, .01)], '#8f876f', .035, 'hemd'); krawatte(f, '#a59c84', '#3a2420')
+    auflage(f, M, fl, [(ny - .42, -.10, .10), (ny - .62, -.07, .07), (ny - 1.45, -.135, .135), (vt + .10, -.06, .06)], '#3a2420', .075, 'schlips', 3)
+    for sg in (1, -1):
+        auflage(f, M, fl, [(ny - .02, sg*.40, sg*.74), (ny - .45, sg*.335, sg*.84), (ny - .72, sg*.30, sg*.60)], '#453f37', .10, 'revers'); auflage(f, M, fl, [(ny - .70, sg*.30, sg*.92), (ny - .95, sg*.26, sg*.82), (ny - 1.5, sg*.15, sg*.52), (vt, sg*.01, sg*.05)], '#453f37', .10, 'revers')
+    for y in (vt - .22, vt - .95): z = float(fl(-.13, y, .03)); f.an('Spine1', dreh([(0, 0), (.085, 0), (.085, .05), (0, .06)], 12, p=(-.13, y, z), farbe='#1d1a17', rot=rotx(90)), name='knopf', kante=.5)
     for t in f.teile['kleidung'][-6:]:
         V = t.V; m = np.asarray(t.T); c = V[m].mean(1); w = np.arctan2(c[:, 2], c[:, 0]); fetz = hy - .75 + .42*np.sin(w*7 + 1) + .26*np.sin(w*17); weg = (c[:, 1] < fetz) & (c[:, 1] < hy + .2) & (c[:, 1] > hy - 2.8) & (np.ptp(V[:, 1]) > 1.2)
         if weg.any() and not weg.all() and V[:, 1].min() > f.V[:, 1].min() + 5.0: t.T = m[~weg]
-    ya, yb = hy - .35, f.g('Spine2')[1]; al = np.vstack([t.V for t in f.teile['kleidung'][-6:] if np.ptp(t.V[:, 1]) > 1.2]); rumpf = al[(abs(al[:, 0]) < 1.5)]
-    def breit(y): q = abs(rumpf[abs(rumpf[:, 1] - y) < .15][:, 0]); return np.percentile(q, 97) if len(q) > 8 else 1.
-    oben, unten = breit(yb) * .97, breit(ya) * .97
-    for t in f.teile['kleidung'][-6:]:   # die Jacke haengt gerade herunter, statt sich an die Taille zu legen
-        V = t.V; k = np.clip((V[:, 1] - ya) / (yb - ya), 0, 1); m = (V[:, 1] > ya) & (V[:, 1] < yb) & (abs(V[:, 0]) < 1.5)
-        soll = unten + (oben - unten) * k; ist = np.array([breit(y) if q else 1. for y, q in zip(V[:, 1], m)]); fx = np.where(m, np.maximum(1, soll / ist), 1.); V[:, 0] *= fx
     for t in f.teile['kleidung'][-6:]:   # Aermel: Falten quer zum Arm, am Ellenbogen gestaucht, dazu Risse
+        if t is M: continue
         V = t.V; N_ = t.N
         for sd in ('Left', 'Right'):
             A, E, H = (f.g(sd + n) for n in ('Arm', 'ForeArm', 'Hand')); l1, l2 = np.linalg.norm(E - A), np.linalg.norm(H - E); d1, d2 = (E - A)/l1, (H - E)/l2; u1, u2 = (V - A) @ d1, (V - E) @ d2; vor = u2 > 0; u = np.where(vor, l1 + u2, u1); r = V - np.where(vor[:, None], E + u2[:, None]*d2, A + u1[:, None]*d1); ab = np.linalg.norm(r, axis=1); m = np.clip((u - .55)/.5, 0, 1)*(ab < 1.5)*(u > 0); an = np.arctan2(r[:, 2], r[:, 1]); el = np.exp(-((u - l1)/.75)**2)
