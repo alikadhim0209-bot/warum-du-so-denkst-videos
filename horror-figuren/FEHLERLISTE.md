@@ -45,7 +45,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 48. Haare und Kleidung hängen immer nach unten, auch wenn jemand kopfüber hängt. (Eigene Prüfung, Kopfüber)
 49. Polizisten, Beifahrer und Rückbank sind ebenso angeschnallt wie die Hauptfigur. (gehört zu 28)
 50. Ohren sind von der Seite richtige Ohren mit Muschel und Läppchen, nicht nur eine Linie. Ohrringe sitzen am Läppchen. (Eigene Prüfung, Standort)
-51. Kleidungsstücke einer Figur haben verschiedene Farben oder Muster (Hose, Ärmel, Schuhe), damit im Dunkeln nichts zu einer Fläche verschmilzt. (Eigene Prüfung, Mama-Film)
+51. Kleidungsstücke einer Figur haben verschiedene Farben oder Muster (Hose, Ärmel, Schuhe), damit im Dunkeln nichts zu einer Fläche verschmilzt. (Eigene Prüfung, Mama-Film) Das gilt auch zwischen den Figuren und zum Raum: Wer sich umarmt oder nebeneinander sitzt, trägt klar verschiedene Farben, nicht alles blau in blau. Schlafanzüge und Kleidung von Kindern immer weit und locker. (Eigene Prüfung, Papa-Film)
 26. Kabel, Schnüre und Riemen liegen auf, nie im Tisch, im Handy oder im Körper.
 27. Seile sind richtig gebunden: ein durchgehendes Seil, saubere Windungen, sichtbarer Knoten, straff beim Ziehen. (Standort: „Seil war nicht richtig gebunden bei ihr am Ende“)
 28. Im Auto sind alle angeschnallt, in jeder Einstellung. (Standort: „sie ist im Auto nicht angeschnallt“)
