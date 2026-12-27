@@ -232,7 +232,9 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 if p.get('hand') == 'tisch': continue
                 import adapt; ob = adapt.prop(p)
                 if ob and p.get('als'): ob['prop'] = p['als']      # held like another thing: 'paket' = both hands at the sides
-                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)), fingers=p.get('finger', True))      # finger 'neu' = fingers closed on the real shape; rot [0, 0, 180] = front away from the holder
+                if ob: con = motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)), fingers=p.get('finger', True))      # finger 'neu' = fingers closed on the real shape; rot [0, 0, 180] = front away from the holder
+                if ob and p.get('pendel'):       # pendel = degrees: a hanging thing (key) swings about the place where it is held, softer and softer
+                    for f in range(0, N+9, 2): con.target.rotation_euler = [math.radians(p['pendel'])*k*math.exp(-f/90)*math.sin(f/FPS*2*math.pi*1.25+u) for k, u in ((.35, .8), (1., 0.), (0., 0.))]; con.target.keyframe_insert('rotation_euler', frame=f)
         for d in s.get('deko', []):          # things that lie or hang in the shot: prop fields + at = [x, y, z], yaw, flat = 1 (sheet on a table)
             import adapt, props; ob = adapt.prop(d)
             if ob and d.get('flat'): props.lay(ob, *d['at'], yaw=d.get('yaw', 0))
