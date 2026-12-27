@@ -1,0 +1,595 @@
+{
+"dur": 37.266,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Deine",
+"start": 0.093,
+"end": 0.255
+},
+{
+"word": "Waschmaschine",
+"start": 0.33,
+"end": 1.003
+},
+{
+"word": "schreit",
+"start": 1.078,
+"end": 1.302
+},
+{
+"word": "dich",
+"start": 1.377,
+"end": 1.526
+},
+{
+"word": "an.",
+"start": 1.601,
+"end": 2.012
+}
+],
+"end": 2.224
+},
+{
+"id": "s2",
+"start": 2.224,
+"words": [
+{
+"word": "Du",
+"start": 2.274,
+"end": 2.423
+},
+{
+"word": "weißt,",
+"start": 2.573,
+"end": 2.921
+},
+{
+"word": "da",
+"start": 2.972,
+"end": 3.021
+},
+{
+"word": "ist",
+"start": 3.096,
+"end": 3.321
+},
+{
+"word": "niemand.",
+"start": 3.395,
+"end": 3.919
+},
+{
+"word": "Du",
+"start": 4.068,
+"end": 4.143
+},
+{
+"word": "siehst",
+"start": 4.218,
+"end": 4.405
+},
+{
+"word": "ihn",
+"start": 4.442,
+"end": 4.592
+},
+{
+"word": "trotzdem.",
+"start": 4.629,
+"end": 5.302
+}
+],
+"end": 5.4990000000000006
+},
+{
+"id": "s3",
+"start": 5.4990000000000006,
+"words": [
+{
+"word": "Denn",
+"start": 5.549,
+"end": 5.638
+},
+{
+"word": "in",
+"start": 5.676,
+"end": 5.713
+},
+{
+"word": "deinem",
+"start": 5.788,
+"end": 6.012
+},
+{
+"word": "Gehirn",
+"start": 6.05,
+"end": 6.461
+},
+{
+"word": "sitzt",
+"start": 6.498,
+"end": 6.76
+},
+{
+"word": "ein",
+"start": 6.835,
+"end": 6.909
+},
+{
+"word": "Suchtrupp",
+"start": 6.984,
+"end": 7.507
+},
+{
+"word": "nur",
+"start": 7.657,
+"end": 7.881
+},
+{
+"word": "für",
+"start": 7.956,
+"end": 8.031
+},
+{
+"word": "Gesichter.",
+"start": 8.106,
+"end": 8.816
+}
+],
+"end": 8.953
+},
+{
+"id": "s4",
+"start": 8.953,
+"words": [
+{
+"word": "Zwei",
+"start": 9.003,
+"end": 9.152
+},
+{
+"word": "Punkte",
+"start": 9.302,
+"end": 9.601
+},
+{
+"word": "und",
+"start": 9.676,
+"end": 9.75
+},
+{
+"word": "ein",
+"start": 9.825,
+"end": 9.9
+},
+{
+"word": "Strich.",
+"start": 9.975,
+"end": 10.461
+},
+{
+"word": "Mehr",
+"start": 10.573,
+"end": 10.722
+},
+{
+"word": "braucht",
+"start": 10.797,
+"end": 11.021
+},
+{
+"word": "er",
+"start": 11.059,
+"end": 11.096
+},
+{
+"word": "nicht.",
+"start": 11.134,
+"end": 11.545
+}
+],
+"end": 11.719
+},
+{
+"id": "s5",
+"start": 11.719,
+"words": [
+{
+"word": "Im",
+"start": 11.769,
+"end": 11.844
+},
+{
+"word": "Versuch",
+"start": 11.956,
+"end": 12.218
+},
+{
+"word": "schlug",
+"start": 12.293,
+"end": 12.442
+},
+{
+"word": "er",
+"start": 12.517,
+"end": 12.592
+},
+{
+"word": "bei",
+"start": 12.666,
+"end": 12.741
+},
+{
+"word": "solchen",
+"start": 12.816,
+"end": 13.04
+},
+{
+"word": "Dingen",
+"start": 13.115,
+"end": 13.339
+},
+{
+"word": "schon",
+"start": 13.377,
+"end": 13.489
+},
+{
+"word": "nach",
+"start": 13.526,
+"end": 13.638
+},
+{
+"word": "einer",
+"start": 13.676,
+"end": 13.937
+},
+{
+"word": "Sechstelsekunde",
+"start": 13.975,
+"end": 14.76
+},
+{
+"word": "an.",
+"start": 14.909,
+"end": 15.208
+},
+{
+"word": "Etwa",
+"start": 15.358,
+"end": 15.582
+},
+{
+"word": "so",
+"start": 15.657,
+"end": 15.732
+},
+{
+"word": "früh",
+"start": 15.769,
+"end": 15.956
+},
+{
+"word": "wie",
+"start": 16.031,
+"end": 16.106
+},
+{
+"word": "bei",
+"start": 16.18,
+"end": 16.255
+},
+{
+"word": "echten",
+"start": 16.33,
+"end": 16.554
+},
+{
+"word": "Menschen.",
+"start": 16.629,
+"end": 17.264
+}
+],
+"end": 17.252
+},
+{
+"id": "s6",
+"start": 17.252,
+"words": [
+{
+"word": "Du",
+"start": 17.302,
+"end": 17.377
+},
+{
+"word": "entscheidest",
+"start": 17.451,
+"end": 17.9
+},
+{
+"word": "das",
+"start": 17.975,
+"end": 18.05
+},
+{
+"word": "also",
+"start": 18.124,
+"end": 18.349
+},
+{
+"word": "nicht.",
+"start": 18.386,
+"end": 18.847
+},
+{
+"word": "Es",
+"start": 18.897,
+"end": 18.947
+},
+{
+"word": "ist",
+"start": 19.021,
+"end": 19.096
+},
+{
+"word": "längst",
+"start": 19.171,
+"end": 19.395
+},
+{
+"word": "passiert.",
+"start": 19.47,
+"end": 20.255
+}
+],
+"end": 20.422
+},
+{
+"id": "s7",
+"start": 20.422,
+"words": [
+{
+"word": "Warum",
+"start": 20.472,
+"end": 20.592
+},
+{
+"word": "so",
+"start": 20.666,
+"end": 20.816
+},
+{
+"word": "übereifrig?",
+"start": 20.891,
+"end": 22.068
+},
+{
+"word": "Vermutlich,",
+"start": 22.124,
+"end": 22.561
+},
+{
+"word": "weil",
+"start": 22.585,
+"end": 22.76
+},
+{
+"word": "Irren",
+"start": 22.835,
+"end": 23.059
+},
+{
+"word": "billig",
+"start": 23.134,
+"end": 23.433
+},
+{
+"word": "ist.",
+"start": 23.507,
+"end": 23.993
+},
+{
+"word": "Ein",
+"start": 24.031,
+"end": 24.18
+},
+{
+"word": "Gesicht",
+"start": 24.218,
+"end": 24.479
+},
+{
+"word": "zu",
+"start": 24.554,
+"end": 24.629
+},
+{
+"word": "viel",
+"start": 24.704,
+"end": 24.853
+},
+{
+"word": "im",
+"start": 24.928,
+"end": 25.003
+},
+{
+"word": "Gebüsch",
+"start": 25.052,
+"end": 25.377
+},
+{
+"word": "kostet",
+"start": 25.451,
+"end": 25.75
+},
+{
+"word": "dich",
+"start": 25.8,
+"end": 25.9
+},
+{
+"word": "nur",
+"start": 25.937,
+"end": 26.05
+},
+{
+"word": "einen",
+"start": 26.099,
+"end": 26.199
+},
+{
+"word": "Schreck.",
+"start": 26.274,
+"end": 26.959
+}
+],
+"end": 26.971
+},
+{
+"id": "s8",
+"start": 26.971,
+"words": [
+{
+"word": "Eins",
+"start": 27.021,
+"end": 27.246
+},
+{
+"word": "zu",
+"start": 27.321,
+"end": 27.47
+},
+{
+"word": "wenig",
+"start": 27.582,
+"end": 27.919
+},
+{
+"word": "vielleicht",
+"start": 27.993,
+"end": 28.367
+},
+{
+"word": "viel",
+"start": 28.517,
+"end": 28.741
+},
+{
+"word": "mehr.",
+"start": 28.779,
+"end": 29.35
+}
+],
+"end": 29.364
+},
+{
+"id": "s9",
+"start": 29.364,
+"words": [
+{
+"word": "Darum",
+"start": 29.414,
+"end": 29.788
+},
+{
+"word": "gucken",
+"start": 29.888,
+"end": 30.087
+},
+{
+"word": "Autos",
+"start": 30.162,
+"end": 30.536
+},
+{
+"word": "böse,",
+"start": 30.61,
+"end": 31.159
+},
+{
+"word": "Häuser",
+"start": 31.183,
+"end": 31.582
+},
+{
+"word": "müde",
+"start": 31.657,
+"end": 32.031
+},
+{
+"word": "und",
+"start": 32.143,
+"end": 32.255
+},
+{
+"word": "Tassen",
+"start": 32.293,
+"end": 32.629
+},
+{
+"word": "beleidigt.",
+"start": 32.704,
+"end": 33.489
+}
+],
+"end": 33.476000000000006
+},
+{
+"id": "s10",
+"start": 33.476000000000006,
+"words": [
+{
+"word": "Und",
+"start": 33.526,
+"end": 33.676
+},
+{
+"word": "du?",
+"start": 33.937,
+"end": 34.249
+},
+{
+"word": "Du",
+"start": 34.299,
+"end": 34.349
+},
+{
+"word": "wirst",
+"start": 34.423,
+"end": 34.648
+},
+{
+"word": "ab",
+"start": 34.722,
+"end": 34.797
+},
+{
+"word": "jetzt",
+"start": 34.872,
+"end": 35.021
+},
+{
+"word": "beim",
+"start": 35.096,
+"end": 35.246
+},
+{
+"word": "Wäschewaschen",
+"start": 35.321,
+"end": 35.844
+},
+{
+"word": "beobachtet.",
+"start": 35.919,
+"end": 36.816
+}
+],
+"end": 37.266000000000005
+}
+]
+}

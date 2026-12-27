@@ -1,0 +1,630 @@
+{
+"dur": 42.999,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Dieses",
+"start": 0.093,
+"end": 0.393
+},
+{
+"word": "Flugzeug",
+"start": 0.467,
+"end": 0.916
+},
+{
+"word": "hat",
+"start": 1.028,
+"end": 1.14
+},
+{
+"word": "hundertachtzig",
+"start": 1.215,
+"end": 1.963
+},
+{
+"word": "Sitze.",
+"start": 2.112,
+"end": 2.748
+},
+{
+"word": "Verkauft",
+"start": 2.935,
+"end": 3.383
+},
+{
+"word": "wurden",
+"start": 3.458,
+"end": 3.682
+},
+{
+"word": "hundertsechsundachtzig.",
+"start": 3.757,
+"end": 5.065
+}
+],
+"end": 5.24
+},
+{
+"id": "s2",
+"start": 5.24,
+"words": [
+{
+"word": "Das",
+"start": 5.29,
+"end": 5.315
+},
+{
+"word": "ist",
+"start": 5.39,
+"end": 5.539
+},
+{
+"word": "kein",
+"start": 5.577,
+"end": 5.689
+},
+{
+"word": "Versehen.",
+"start": 5.764,
+"end": 6.474
+},
+{
+"word": "Das",
+"start": 6.511,
+"end": 6.661
+},
+{
+"word": "ist",
+"start": 6.773,
+"end": 6.885
+},
+{
+"word": "Absicht.",
+"start": 6.96,
+"end": 7.745
+}
+],
+"end": 7.732
+},
+{
+"id": "s3",
+"start": 7.732,
+"words": [
+{
+"word": "Denn",
+"start": 7.782,
+"end": 7.857
+},
+{
+"word": "fast",
+"start": 7.932,
+"end": 8.156
+},
+{
+"word": "immer",
+"start": 8.231,
+"end": 8.53
+},
+{
+"word": "fehlt",
+"start": 8.605,
+"end": 8.829
+},
+{
+"word": "jemand.",
+"start": 8.904,
+"end": 9.539
+},
+{
+"word": "Einer",
+"start": 9.577,
+"end": 9.801
+},
+{
+"word": "steckt",
+"start": 9.838,
+"end": 10.025
+},
+{
+"word": "im",
+"start": 10.1,
+"end": 10.175
+},
+{
+"word": "Stau,",
+"start": 10.25,
+"end": 10.736
+},
+{
+"word": "eine",
+"start": 10.773,
+"end": 10.997
+},
+{
+"word": "sucht",
+"start": 11.072,
+"end": 11.221
+},
+{
+"word": "ihren",
+"start": 11.259,
+"end": 11.446
+},
+{
+"word": "Pass.",
+"start": 11.595,
+"end": 12.044
+},
+{
+"word": "Und",
+"start": 12.119,
+"end": 12.268
+},
+{
+"word": "Karim",
+"start": 12.343,
+"end": 12.717
+},
+{
+"word": "schläft",
+"start": 12.792,
+"end": 13.165
+},
+{
+"word": "noch.",
+"start": 13.24,
+"end": 13.838
+}
+],
+"end": 13.912999999999998
+},
+{
+"id": "s4",
+"start": 13.912999999999998,
+"words": [
+{
+"word": "Und",
+"start": 13.963,
+"end": 13.988
+},
+{
+"word": "ein",
+"start": 14.063,
+"end": 14.137
+},
+{
+"word": "leerer",
+"start": 14.212,
+"end": 14.511
+},
+{
+"word": "Sitz",
+"start": 14.586,
+"end": 14.81
+},
+{
+"word": "ist",
+"start": 14.922,
+"end": 15.035
+},
+{
+"word": "nichts",
+"start": 15.109,
+"end": 15.334
+},
+{
+"word": "mehr",
+"start": 15.408,
+"end": 15.558
+},
+{
+"word": "wert,",
+"start": 15.707,
+"end": 15.882
+},
+{
+"word": "sobald",
+"start": 15.907,
+"end": 16.156
+},
+{
+"word": "das",
+"start": 16.231,
+"end": 16.306
+},
+{
+"word": "Flugzeug",
+"start": 16.343,
+"end": 16.754
+},
+{
+"word": "abhebt.",
+"start": 16.829,
+"end": 17.464
+}
+],
+"end": 17.451999999999998
+},
+{
+"id": "s5",
+"start": 17.451999999999998,
+"words": [
+{
+"word": "Also",
+"start": 17.502,
+"end": 17.95
+},
+{
+"word": "wettet",
+"start": 18.0,
+"end": 18.25
+},
+{
+"word": "die",
+"start": 18.324,
+"end": 18.399
+},
+{
+"word": "Airline:",
+"start": 18.474,
+"end": 19.072
+},
+{
+"word": "Ein",
+"start": 19.147,
+"end": 19.221
+},
+{
+"word": "paar",
+"start": 19.296,
+"end": 19.446
+},
+{
+"word": "von",
+"start": 19.521,
+"end": 19.595
+},
+{
+"word": "euch",
+"start": 19.67,
+"end": 19.894
+},
+{
+"word": "kommen",
+"start": 20.007,
+"end": 20.119
+},
+{
+"word": "nicht.",
+"start": 20.193,
+"end": 20.754
+}
+],
+"end": 20.742
+},
+{
+"id": "s6",
+"start": 20.742,
+"words": [
+{
+"word": "Meistens",
+"start": 20.792,
+"end": 21.165
+},
+{
+"word": "geht",
+"start": 21.24,
+"end": 21.315
+},
+{
+"word": "das",
+"start": 21.39,
+"end": 21.539
+},
+{
+"word": "auf.",
+"start": 21.614,
+"end": 22.15
+},
+{
+"word": "Aber",
+"start": 22.212,
+"end": 22.436
+},
+{
+"word": "heute",
+"start": 22.511,
+"end": 22.81
+},
+{
+"word": "kommen",
+"start": 22.885,
+"end": 23.109
+},
+{
+"word": "zu",
+"start": 23.221,
+"end": 23.334
+},
+{
+"word": "viele.",
+"start": 23.371,
+"end": 24.092
+}
+],
+"end": 24.105999999999998
+},
+{
+"id": "s7",
+"start": 24.105999999999998,
+"words": [
+{
+"word": "Jetzt",
+"start": 24.156,
+"end": 24.38
+},
+{
+"word": "muss",
+"start": 24.455,
+"end": 24.605
+},
+{
+"word": "sie",
+"start": 24.642,
+"end": 24.679
+},
+{
+"word": "in",
+"start": 24.754,
+"end": 24.829
+},
+{
+"word": "der",
+"start": 24.904,
+"end": 24.979
+},
+{
+"word": "EU",
+"start": 25.053,
+"end": 25.352
+},
+{
+"word": "zuerst",
+"start": 25.39,
+"end": 25.801
+},
+{
+"word": "Freiwillige",
+"start": 25.876,
+"end": 26.324
+},
+{
+"word": "suchen.",
+"start": 26.399,
+"end": 26.997
+},
+{
+"word": "Und",
+"start": 27.072,
+"end": 27.147
+},
+{
+"word": "dein",
+"start": 27.184,
+"end": 27.371
+},
+{
+"word": "Sitz",
+"start": 27.446,
+"end": 27.67
+},
+{
+"word": "wird",
+"start": 27.745,
+"end": 27.894
+},
+{
+"word": "wertvoll.",
+"start": 27.969,
+"end": 28.727
+}
+],
+"end": 28.742
+},
+{
+"id": "s8",
+"start": 28.742,
+"words": [
+{
+"word": "Hundert",
+"start": 28.792,
+"end": 29.091
+},
+{
+"word": "Euro?",
+"start": 29.165,
+"end": 29.801
+},
+{
+"word": "Niemand.",
+"start": 29.913,
+"end": 30.623
+},
+{
+"word": "Dreihundert?",
+"start": 30.661,
+"end": 31.521
+},
+{
+"word": "Da",
+"start": 31.558,
+"end": 31.782
+},
+{
+"word": "zuckt",
+"start": 31.857,
+"end": 32.081
+},
+{
+"word": "eine",
+"start": 32.119,
+"end": 32.306
+},
+{
+"word": "Augenbraue.",
+"start": 32.38,
+"end": 33.215
+}
+],
+"end": 33.228
+},
+{
+"id": "s9",
+"start": 33.228,
+"words": [
+{
+"word": "Meldet",
+"start": 33.278,
+"end": 33.502
+},
+{
+"word": "sich",
+"start": 33.577,
+"end": 33.726
+},
+{
+"word": "niemand,",
+"start": 33.801,
+"end": 34.287
+},
+{
+"word": "bleibt",
+"start": 34.324,
+"end": 34.549
+},
+{
+"word": "jemand",
+"start": 34.586,
+"end": 34.848
+},
+{
+"word": "stehen.",
+"start": 34.922,
+"end": 35.483
+},
+{
+"word": "Dem",
+"start": 35.521,
+"end": 35.67
+},
+{
+"word": "stehen",
+"start": 35.745,
+"end": 35.969
+},
+{
+"word": "meist",
+"start": 36.007,
+"end": 36.268
+},
+{
+"word": "zweihundertfünfzig",
+"start": 36.343,
+"end": 37.24
+},
+{
+"word": "bis",
+"start": 37.315,
+"end": 37.464
+},
+{
+"word": "sechshundert",
+"start": 37.539,
+"end": 37.988
+},
+{
+"word": "Euro",
+"start": 38.063,
+"end": 38.362
+},
+{
+"word": "zu.",
+"start": 38.436,
+"end": 38.895
+}
+],
+"end": 38.910000000000004
+},
+{
+"id": "s10",
+"start": 38.910000000000004,
+"words": [
+{
+"word": "Der",
+"start": 38.96,
+"end": 39.109
+},
+{
+"word": "Held",
+"start": 39.184,
+"end": 39.408
+},
+{
+"word": "des",
+"start": 39.521,
+"end": 39.633
+},
+{
+"word": "Tages",
+"start": 39.707,
+"end": 40.007
+},
+{
+"word": "ist",
+"start": 40.081,
+"end": 40.156
+},
+{
+"word": "also",
+"start": 40.231,
+"end": 40.455
+},
+{
+"word": "der,",
+"start": 40.53,
+"end": 40.717
+},
+{
+"word": "der",
+"start": 40.754,
+"end": 40.904
+},
+{
+"word": "fehlt.",
+"start": 40.979,
+"end": 41.539
+},
+{
+"word": "Er",
+"start": 41.577,
+"end": 41.651
+},
+{
+"word": "schläft",
+"start": 41.726,
+"end": 42.025
+},
+{
+"word": "noch.",
+"start": 42.1,
+"end": 42.549
+}
+],
+"end": 42.999
+}
+]
+}

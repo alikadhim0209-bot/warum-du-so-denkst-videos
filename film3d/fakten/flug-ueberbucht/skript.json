@@ -1,0 +1,255 @@
+{
+ "slug": "flug-ueberbucht",
+ "kanal": "goat",
+ "fps": 30,
+ "title": "180 Sitze, 186 verkauft: Warum dein Flug überbucht ist",
+ "question": "Warum verkaufen Airlines mehr Plätze, als sie haben?",
+ "description": "Überbuchen ist Rechnen: Fast immer fehlt jemand, und ein leerer Sitz bringt nach dem Start kein Geld mehr. In der EU muss die Airline zuerst Freiwillige suchen. Zahlen im Film sind ein Beispiel, keine Rechtsberatung.",
+ "hashtags": [
+  "#Fliegen",
+  "#Geld",
+  "#Wirtschaft",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Flug überbucht",
+  "Überbuchung",
+  "Fluggastrechte",
+  "Airline Geld",
+  "Wirtschaft einfach erklärt",
+  "EU 261",
+  "Entschädigung Flug",
+  "3D Animation"
+ ],
+ "first_comment": "Für wie viel Euro würdest du deinen Sitz abgeben und erst morgen fliegen?",
+ "cover_text": "186 Tickets, 180 Sitze",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "When a Flight is Overbooked",
+   "views": 45958448,
+   "url": "https://www.youtube.com/watch?v=R1bN5kbIcAA"
+  },
+  {
+   "title": "Family Gets KICKED OFF Delta Flight Due To Being OVERBOOKED",
+   "views": 7869997,
+   "url": "https://www.youtube.com/watch?v=B5Ws574enPw"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Airlines überbuchen seit Jahrzehnten, weil Reisende mit Ticket nicht erscheinen.",
+   "url": "https://nzherald.co.nz/business/airlines-have-overbooked-since-the-1940s/XG3KJWK5JGXZT7PLLYL7ZYGEZU",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "EU: Die Airline muss zuerst Freiwillige gegen Gegenleistung suchen.",
+   "url": "https://nexvyra.de/fakten/nichtbefoerderung-ueberbuchung-flug-261-2004",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Ausgleich je nach Strecke 250, 400 oder 600 Euro.",
+   "url": "https://www.test.de/Reform-der-Fluggastrechte-Was-sich-fuer-Flugpassagiere-aendert-6321673-0/",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Dieses Flugzeug hat hundertachtzig Sitze. Verkauft wurden hundertsechsundachtzig.",
+   "ort": "wie beschrieben",
+   "bild": "Aufgeschnittenes Flugzeug von schräg oben, alle Sitze zu sehen, voll besetzt mit einfachen bunten Spielfiguren. Sechs Figuren stehen übrig im Gang.",
+   "bewegung": "Die letzten Figuren hüpfen auf ihre Sitze, sechs suchen und finden keinen; auf \"hundertsechsundachtzig\" drehen sich alle zu ihnen um.",
+   "kamera": "fliegt über den offenen Rumpf nach vorn zu den sechs",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 1,
+     "sekunden": 1.8,
+     "prompt": "klick_reihe"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Das ist kein Versehen. Das ist Absicht.",
+   "ort": "wie beschrieben",
+   "bild": "Flugsteig am Morgen, große Fenster, Flugzeug draußen. Ruth hinter dem Schalter lächelt zu freundlich.",
+   "bewegung": "Sie stempelt oder legt noch eine Bordkarte auf den Stapel, Lächeln bleibt stehen.",
+   "kamera": "langsam auf Ruth zu",
+   "sfx": [
+    {
+     "name": "menge_flughafen",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "menge_flughafen"
+    },
+    {
+     "name": "papier_leicht",
+     "wort": 5,
+     "sekunden": 0.6,
+     "prompt": "papier_leicht"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Denn fast immer fehlt jemand. Einer steckt im Stau, eine sucht ihren Pass. Und Karim schläft noch.",
+   "ort": "wie beschrieben",
+   "bild": "Drei schnelle Bilder: Taxi im Stau bei Regen; Koffer auf dem Boden, Lena wühlt; Karim im Bett, Wecker daneben.",
+   "bewegung": "Je ein Schnitt auf \"Stau\", \"Pass\", \"Karim\". Wecker rüttelt über den Nachttisch, Karim zieht die Decke höher.",
+   "kamera": "drei Fahrten in gleicher Richtung",
+   "sfx": [
+    {
+     "name": "autohupe",
+     "wort": 6,
+     "sekunden": 0.7,
+     "prompt": "autohupe"
+    },
+    {
+     "name": "wecker",
+     "wort": 12,
+     "sekunden": 1.4,
+     "prompt": "wecker"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Und ein leerer Sitz ist nichts mehr wert, sobald das Flugzeug abhebt.",
+   "ort": "wie beschrieben",
+   "bild": "Leerer Fensterplatz mit einem Preisschild am Gurt; draußen saust die Startbahn vorbei.",
+   "bewegung": "Auf \"abhebt\" kippt der Horizont, das Preisschild zerfällt zu Staub und rieselt vom Sitz.",
+   "kamera": "nah am Sitz, Kabine neigt sich",
+   "sfx": [
+    {
+     "name": "flugzeug_startet",
+     "wort": 5,
+     "sekunden": 2.5,
+     "prompt": "flugzeug_startet"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Also wettet die Airline: Ein paar von euch kommen nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Spieltisch mit kleinem Flugzeugmodell; eine Hand oder ein Schieber legt sechs zusätzliche Tickets wie Spielchips dazu. Keine Casino-Marke.",
+   "bewegung": "Tickets gleiten auf den Stapel, sechs Figuren am Tisch verschwinden mit kleinem Plopp auf \"nicht\".",
+   "kamera": "flach über den Tisch",
+   "sfx": [
+    {
+     "name": "papier_schieben",
+     "wort": 2,
+     "sekunden": 0.7,
+     "prompt": "papier_schieben"
+    },
+    {
+     "name": "plopp_hohl",
+     "wort": 9,
+     "sekunden": 0.5,
+     "prompt": "plopp_hohl"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Meistens geht das auf. Aber heute kommen zu viele.",
+   "ort": "wie beschrieben",
+   "bild": "Flugsteig: dichte Reihe wartender Figuren, alle halten ihre Bordkarte. Ruths Lächeln fällt.",
+   "bewegung": "Eine nach der anderen heben sie die Bordkarte; Ruth schaut nach links, nach rechts, in die Kamera.",
+   "kamera": "fährt die Reihe entlang bis zu Ruth",
+   "sfx": [
+    {
+     "name": "menge_flughafen",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "menge_flughafen"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Jetzt muss sie in der EU zuerst Freiwillige suchen. Und dein Sitz wird wertvoll.",
+   "ort": "wie beschrieben",
+   "bild": "Viktor in der ersten Wartereihe, vor ihm schwebt sein Sitz und beginnt golden zu glänzen.",
+   "bewegung": "Auf \"wertvoll\" wandert der Glanz über den Sitz, Viktor zieht ihn mit dem Arm ein Stück näher.",
+   "kamera": "von Ruth herum zu Viktor",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 11,
+     "sekunden": 1.2,
+     "prompt": "schimmer"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Hundert Euro? Niemand. Dreihundert? Da zuckt eine Augenbraue.",
+   "ort": "wie beschrieben",
+   "bild": "Ruth legt Scheine auf den Tresen, Gegenschnitt Viktor.",
+   "bewegung": "Bei \"Hundert\" keine Regung. Bei \"Dreihundert\" wächst der Stapel, ganz nah hebt sich genau eine Braue von Viktor.",
+   "kamera": "Stapel, dann ganz nah auf die Braue",
+   "sfx": [
+    {
+     "name": "schein",
+     "wort": 0,
+     "sekunden": 0.6,
+     "prompt": "schein"
+    },
+    {
+     "name": "schein",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "schein"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "ping_glas"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Meldet sich niemand, bleibt jemand stehen. Dem stehen meist zweihundertfünfzig bis sechshundert Euro zu.",
+   "ort": "wie beschrieben",
+   "bild": "Eine Spielfigur bleibt mit Koffer hinter der Glasscheibe, draußen rollt das Flugzeug weg.",
+   "bewegung": "Drei Geldstapel wachsen neben ihr, klein, mittel, groß, passend zu drei verschieden langen Fluglinien am Boden.",
+   "kamera": "langsam zurück",
+   "sfx": [
+    {
+     "name": "scheine_zaehlen",
+     "wort": 8,
+     "sekunden": 1.6,
+     "prompt": "scheine_zaehlen"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Der Held des Tages ist also der, der fehlt. Er schläft noch.",
+   "ort": "wie beschrieben",
+   "bild": "Karim im Bett, Morgensonne, durch das Fenster steigt klein das Flugzeug auf. Wecker liegt umgefallen am Boden.",
+   "bewegung": "Er dreht sich, lächelt im Schlaf, die Decke hebt und senkt sich. Der Wecker zuckt noch einmal.",
+   "kamera": "gleiche Fahrt wie im dritten Bild, endet nah",
+   "sfx": [
+    {
+     "name": "schnurren",
+     "wort": 7,
+     "sekunden": 1.5,
+     "prompt": "schnurren"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Aufgeschnittenes Flugzeug ohne Marke mit 30 Reihen zu sechs Sitzen als Instanzen, etwa 186 Spielfiguren als Instanzen in leicht verschiedenen Farben",
+  "Flugsteig mit Schalter, Fensterfront, Sitzreihe, Flugzeug draußen",
+  "Schlafzimmer (Wohnung aus lib/ nutzen), mechanischer Wecker",
+  "Scheine nur aus lib (keine echten Scheine nachbauen)"
+ ]
+}

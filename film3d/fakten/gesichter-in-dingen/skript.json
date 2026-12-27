@@ -1,0 +1,262 @@
+{
+ "slug": "gesichter-in-dingen",
+ "kanal": "psyche",
+ "fps": 30,
+ "title": "Warum dich deine Waschmaschine anschreit",
+ "question": "Warum sehen wir Gesichter in Dingen?",
+ "description": "Pareidolie: Dinge mit zwei Augen und einem Mund lösen im Gehirn nach etwa 165 Millisekunden eine ähnliche Antwort aus wie echte Gesichter (Hadjikhani und andere, 2009). Warum das so ist, wird vermutet, nicht bewiesen.",
+ "hashtags": [
+  "#Psychologie",
+  "#Gehirn",
+  "#Pareidolie",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Pareidolie",
+  "Gesichter in Dingen",
+  "Gehirn Fakten",
+  "Psychologie",
+  "Wahrnehmung",
+  "optische Täuschung",
+  "3D Animation",
+  "face pareidolia"
+ ],
+ "first_comment": "Welches Ding bei dir zu Hause guckt am bösesten? Meine Wette: der Toaster.",
+ "cover_text": "Sie schaut dich an",
+ "musik": "verspielt",
+ "nachfrage": [
+  {
+   "title": "Why You See Faces in Things",
+   "views": 3882606,
+   "url": "https://www.youtube.com/watch?v=L4zFS0RPP7c"
+  },
+  {
+   "title": "pareidolia comedy short",
+   "views": 2179938,
+   "url": "https://www.youtube.com/watch?v=jAucO38ZIVE"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Dinge, die wie Gesichter wirken, lösen nach 165 ms eine frühe Antwort im Gyrus fusiformis aus, ähnlich in Zeit und Ort wie echte Gesichter; gewöhnliche Dinge nicht.",
+   "url": "https://www.nmr.mgh.harvard.edu/nouchinelab/pdfs/Hadjikhani&alNeuroReport2009.pdf",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Schon ein Hauch von Gesicht reicht, damit das Gehirn eines deutet.",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24583223/",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Deine Waschmaschine schreit dich an.",
+   "ort": "wie beschrieben",
+   "bild": "Kleiner Waschraum bei Nacht. Eine Waschmaschine frontal: zwei runde Drehknöpfe als Augen, das offene Bullauge als aufgerissener Mund. Sie ist nur ein Gerät, trotzdem sieht man sofort ein Gesicht.",
+   "bewegung": "Ab Bild 1 rüttelt sie im Schleudern, die Klappe schwingt, Licht flackert sanft (nicht blitzend).",
+   "kamera": "schneller Schub frontal in den Mund",
+   "sfx": [
+    {
+     "name": "waschmaschine",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "waschmaschine"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Du weißt, da ist niemand. Du siehst ihn trotzdem.",
+   "ort": "wie beschrieben",
+   "bild": "Lena mit Wäschekorb in der Tür, starrt die Maschine an.",
+   "bewegung": "Sie neigt den Kopf nach links; im Gegenschnitt wirkt die Maschine, als neige sie den Kopf mit (Kamera kippt).",
+   "kamera": "Blickduell: Lena, Maschine, Lena",
+   "sfx": [
+    {
+     "name": "waschmaschine",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "waschmaschine"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "Denn in deinem Gehirn sitzt ein Suchtrupp nur für Gesichter.",
+   "ort": "wie beschrieben",
+   "bild": "Kopf im Schnitt mit Gehirn, unten hinten eine kleine leuchtende Stelle. Darin winzige Figuren mit Taschenlampen auf einem Wachturm.",
+   "bewegung": "Auf \"Suchtrupp\" gehen kleine Lampen an, Lichtkegel schwenken durch das Gehirn.",
+   "kamera": "in den Kopf hinein bis zur leuchtenden Stelle",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "schimmer"
+    },
+    {
+     "name": "klick_reihe",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "klick_reihe"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Zwei Punkte und ein Strich. Mehr braucht er nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Leere warme Holzfläche: zwei Knöpfe und ein Löffel oder Stift.",
+   "bewegung": "Zwei Knöpfe fallen, hüpfen und bleiben liegen, der Stift rollt darunter. Auf \"nicht\" ist es ein Gesicht.",
+   "kamera": "von oben, sinkt langsam",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 0,
+     "sekunden": 0.4,
+     "prompt": "klick_trocken"
+    },
+    {
+     "name": "klick_trocken",
+     "wort": 1,
+     "sekunden": 0.4,
+     "prompt": "klick_trocken"
+    },
+    {
+     "name": "holzball_rollt",
+     "wort": 4,
+     "sekunden": 0.7,
+     "prompt": "holzball_rollt"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Im Versuch schlug er bei solchen Dingen schon nach einer Sechstelsekunde an. Etwa so früh wie bei echten Menschen.",
+   "ort": "wie beschrieben",
+   "bild": "Zwei Bahnen nebeneinander: links läuft ein Lichtsignal vom Ding (Knopfgesicht), rechts eins vom Gesicht von Jonas ins Gehirn.",
+   "bewegung": "Beide Lichtpunkte rasen gleichzeitig los und kommen auf \"früh\" fast gleichzeitig an, zwei Lampen gehen an.",
+   "kamera": "fährt mit den Lichtpunkten mit",
+   "sfx": [
+    {
+     "name": "nerv_zap",
+     "wort": 6,
+     "sekunden": 0.8,
+     "prompt": "nerv_zap"
+    },
+    {
+     "name": "ping_glas",
+     "wort": 11,
+     "sekunden": 0.6,
+     "prompt": "ping_glas"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Du entscheidest das also nicht. Es ist längst passiert.",
+   "ort": "wie beschrieben",
+   "bild": "Lena in der Küche, überall Dinge mit Gesicht: Reibe, Tasse, Steckdose, aufgeschnittene Paprika.",
+   "bewegung": "Sie dreht den Kopf; bei jedem Ding rastet das Gesicht genau dann ein, wenn ihr Blick es trifft.",
+   "kamera": "schwenkt mit ihrem Blick",
+   "sfx": []
+  },
+  {
+   "id": "s7",
+   "text": "Warum so übereifrig? Vermutlich, weil Irren billig ist. Ein Gesicht zu viel im Gebüsch kostet dich nur einen Schreck.",
+   "ort": "wie beschrieben",
+   "bild": "Dämmriger Waldrand, dichtes Gebüsch, zwei Beeren und ein Astloch bilden ein Gesicht.",
+   "bewegung": "Wind bewegt die Blätter, das Gesicht erscheint; ein kleiner Vogel fliegt heraus, das Gesicht zerfällt.",
+   "kamera": "langsam auf das Gebüsch zu, kurzer Ruck zurück",
+   "sfx": [
+    {
+     "name": "atem",
+     "wort": 0,
+     "sekunden": 1.5,
+     "prompt": "atem"
+    },
+    {
+     "name": "gefieder",
+     "wort": 14,
+     "sekunden": 0.8,
+     "prompt": "gefieder"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Eins zu wenig vielleicht viel mehr.",
+   "ort": "wie beschrieben",
+   "bild": "Dasselbe Gebüsch, noch dunkler, ganz still.",
+   "bewegung": "Hinter den Blättern öffnen sich langsam zwei echte leuchtende Tieraugen.",
+   "kamera": "bleibt stehen, schiebt kaum merklich vor",
+   "sfx": [
+    {
+     "name": "hund_knurrt",
+     "wort": 1,
+     "sekunden": 1.6,
+     "prompt": "hund_knurrt"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Darum gucken Autos böse, Häuser müde und Tassen beleidigt.",
+   "ort": "wie beschrieben",
+   "bild": "Drei Bilder: Autofront ohne Marke mit schmalen Scheinwerfern; altes Haus mit halb gesenkten Rollläden; Tasse mit Milchschaum-Gesicht.",
+   "bewegung": "Auf jedes Wort ein Schnitt: Scheinwerfer gehen an, Rollläden sinken wie Lider, der Schaum zieht die Mundwinkel nach unten.",
+   "kamera": "drei gleiche langsame Schübe",
+   "sfx": [
+    {
+     "name": "klick_trocken",
+     "wort": 2,
+     "sekunden": 0.4,
+     "prompt": "klick_trocken"
+    },
+    {
+     "name": "jalousie",
+     "wort": 4,
+     "sekunden": 0.9,
+     "prompt": "jalousie"
+    },
+    {
+     "name": "tasse_ab",
+     "wort": 6,
+     "sekunden": 0.5,
+     "prompt": "tasse_ab"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Und du? Du wirst ab jetzt beim Wäschewaschen beobachtet.",
+   "ort": "wie beschrieben",
+   "bild": "Wieder der Waschraum. Lena hängt vorsichtig ein Tuch über die Maschine. Unter dem Tuch bleiben zwei runde Beulen und das Bullauge glüht.",
+   "bewegung": "Sie geht rückwärts aus dem Bild oder steht schon in der Tür; das Tuch rutscht auf \"beobachtet\" ein Stück herunter, ein Knopf-Auge schaut hervor.",
+   "kamera": "gleicher Schub wie im ersten Bild, langsamer",
+   "sfx": [
+    {
+     "name": "stoff_wolle",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "stoff_wolle"
+    },
+    {
+     "name": "waschmaschine",
+     "wort": 5,
+     "sekunden": 2.0,
+     "prompt": "waschmaschine"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Waschmaschine ohne Marke 60 x 85 cm, zwei Drehknöpfe, Bullauge mit Glas, Gummimanschette, nasser Wäsche",
+  "Waschraum mit Fliesen, Rohren, Regal, Lampe",
+  "Kopf im Schnitt aus fakten/hirnfrost/kopf.py",
+  "Gebüsch mit Instanzen-Blättern und Wind",
+  "Küchendinge mit Gesicht, Autofront, Hausfassade, Tasse"
+ ]
+}

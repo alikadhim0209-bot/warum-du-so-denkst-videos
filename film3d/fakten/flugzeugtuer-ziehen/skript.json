@@ -1,0 +1,258 @@
+{
+ "slug": "flugzeugtuer-ziehen",
+ "kanal": "ali",
+ "fps": 30,
+ "title": "Jemand zieht im Flug an der Flugzeugtür. Was passiert?",
+ "question": "Kann man eine Flugzeugtür in elf Kilometern Höhe öffnen?",
+ "description": "Warum eine Flugzeugtür in Reiseflughöhe nicht aufgeht: Der Luftdruck in der Kabine presst sie mit rund zehn Tonnen in den Rahmen.",
+ "hashtags": [
+  "#Flugzeug",
+  "#Fliegen",
+  "#Physik",
+  "#3DAnimation",
+  "#Shorts"
+ ],
+ "tags": [
+  "Flugzeugtür öffnen",
+  "Kabinendruck",
+  "Notausgang Flugzeug",
+  "Fliegen Fakten",
+  "Physik Fakten",
+  "3D Animation",
+  "Was passiert wenn",
+  "Flugangst"
+ ],
+ "first_comment": "Fliegst du jetzt ruhiger oder nervöser? Und bitte: Das Klo ist hinten links.",
+ "cover_text": "Zieh ruhig",
+ "musik": "spannung",
+ "nachfrage": [
+  {
+   "title": "Pulling The Emergency Door On A Plane",
+   "views": 50627262,
+   "url": "https://www.youtube.com/watch?v=44TCORZG6fo"
+  },
+  {
+   "title": "What if a Plane Door Opened Mid-flight",
+   "views": 18932515,
+   "url": "https://www.youtube.com/watch?v=fYA4pDjAXt0"
+  }
+ ],
+ "quellen": [
+  {
+   "aussage": "Bei rund 36.000 Fuß wären gegen den Kabinendruck mehr als 24.000 Pfund (etwa elf Tonnen) zu überwinden.",
+   "url": "https://www.cbsnews.com/amp/boston/news/is-it-possible-to-open-an-airplanes-emergency-exit-door-mid-flight",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Viele Kabinentüren sind Stöpsel-Türen: geschlossen größer als ihre Öffnung.",
+   "url": "https://www.airlineratings.com/articles/can-you-open-an-aircraft-door-mid-flight",
+   "beleg": "Auszug aus der Websuche"
+  },
+  {
+   "aussage": "Mai 2023, Südkorea: Tür ging in rund 200 Metern Höhe kurz vor der Landung auf, der Druckunterschied war dort gering; das Flugzeug landete, alle überlebten.",
+   "url": "https://www.flightglobal.com/ops-safety/2023/05/asiana-passenger-reportedly-opens-a321-emergency-exit-during-approach-to-daegu/",
+   "beleg": "Auszug aus der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Elf Kilometer hoch, und einer zieht an der Flugzeugtür.",
+   "ort": "wie beschrieben",
+   "bild": "Flugzeugkabine bei Nacht, warmes Leselicht, Jonas steht vor der großen Kabinentür und zieht mit beiden Händen am Griff. Im kleinen Türfenster Sterne und Wolken im Mondlicht.",
+   "bewegung": "Er lehnt sich ab Bild 1 mit Gewicht nach hinten, die Tür bewegt sich keinen Millimeter; Vorhang und Wasserbecher zittern leicht.",
+   "kamera": "nah am Griff, zieht zurück auf die ganze Figur",
+   "sfx": [
+    {
+     "name": "flugzeug_kabine",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "flugzeug_kabine"
+    },
+    {
+     "name": "gummi_spannen",
+     "wort": 5,
+     "sekunden": 1.0,
+     "prompt": "gummi_spannen"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Keine Panik. Er schafft es nicht.",
+   "ort": "wie beschrieben",
+   "bild": "Ruth sitzt mit Gurt auf dem ersten Platz und schaut ihm trocken zu, Tasse in der Hand.",
+   "bewegung": "Ruth hebt nur eine Braue, hinten rutscht Jonas ein Stück mit den Schuhen, zieht weiter.",
+   "kamera": "ruhig, leichte Fahrt über Ruths Schulter",
+   "sfx": []
+  },
+  {
+   "id": "s3",
+   "text": "Draußen ist die Luft zu dünn zum Atmen. Darum wird die Kabine aufgepumpt wie ein Ballon.",
+   "ort": "wie beschrieben",
+   "bild": "Flugzeug von außen über mondhellen Wolken, erfundene Bemalung ohne Marke. Rumpf wird durchscheinend, innen dichte helle Luftteilchen, außen fast keine.",
+   "bewegung": "Auf \"aufgepumpt\" strömen Teilchen in den Rumpf und füllen ihn, der Rumpf spannt sich kaum sichtbar.",
+   "kamera": "fliegt am Flugzeug entlang und in den Rumpf hinein",
+   "sfx": [
+    {
+     "name": "windstoss_kabine",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "windstoss_kabine"
+    },
+    {
+     "name": "ballon_pumpen",
+     "wort": 12,
+     "sekunden": 1.6,
+     "prompt": "ballon_pumpen"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Und diese Luft drückt auf jeden Zentimeter der Tür.",
+   "ort": "wie beschrieben",
+   "bild": "Tür im Schnitt: links Kabine voller Luftteilchen, rechts die leere Nacht. Feine Pfeile zeigen nach außen.",
+   "bewegung": "Teilchen prasseln gegen die Innenseite, die Dichtung wird platt gedrückt.",
+   "kamera": "gleitet ganz nah an der Dichtung entlang",
+   "sfx": [
+    {
+     "name": "druck_welle",
+     "wort": 2,
+     "sekunden": 1.2,
+     "prompt": "druck_welle"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Zusammen sind das rund zehn Tonnen. Wie zwei Elefanten, die sich dagegenstemmen.",
+   "ort": "wie beschrieben",
+   "bild": "In der Kabine stemmen sich zwei echte Elefanten mit der Stirn gegen die Tür. Zwischen ihnen klemmt Jonas und zieht immer noch.",
+   "bewegung": "Auf \"Elefanten\" schieben sie an, Ohren schlagen, Boden federt, Becher hüpft.",
+   "kamera": "schnelle Fahrt zurück, die beiden kommen ins Bild",
+   "sfx": [
+    {
+     "name": "elefant",
+     "wort": 6,
+     "sekunden": 2.0,
+     "prompt": "elefant"
+    },
+    {
+     "name": "dumpf_weich",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "dumpf_weich"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "Und viele Türen sitzen wie ein Stöpsel im Rahmen. Sie müssten erst nach innen.",
+   "ort": "wie beschrieben",
+   "bild": "Tür als Modell im Schnitt, keilförmig wie ein Badewannenstöpsel, größer als das Loch.",
+   "bewegung": "Der Druck presst sie in den Rahmen; auf \"innen\" ruckt sie einen Hauch nach innen und wird zurückgepresst.",
+   "kamera": "von der Seite, langsam herum",
+   "sfx": [
+    {
+     "name": "stahl_schlag",
+     "wort": 11,
+     "sekunden": 0.8,
+     "prompt": "stahl_schlag"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Also genau dahin, wo die Elefanten stehen.",
+   "ort": "wie beschrieben",
+   "bild": "Wieder Kabine: Die Elefanten schauen Jonas an.",
+   "bewegung": "Jonas dreht langsam den Kopf zum linken, dann zum rechten Elefanten; ein Rüssel legt sich auf seine Schulter.",
+   "kamera": "halbnah, bleibt fast ruhig",
+   "sfx": [
+    {
+     "name": "elefant",
+     "wort": 4,
+     "sekunden": 1.0,
+     "prompt": "elefant"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Nur ganz tief unten ist der Druck fast weg. Zweitausenddreiundzwanzig ging in Südkorea kurz vor der Landung eine auf.",
+   "ort": "wie beschrieben",
+   "bild": "Flugzeug im Landeanflug am Tag, niedrig über Feldern und Fluss, ohne Marke, vordere Tür offen.",
+   "bewegung": "Die Teilchen im Rumpf sind innen und außen gleich dicht; in der Kabine flattern Haare, Kopfstützen-Tücher und Papier im Sturm (nur Sitze oder angeschnallte Personen, niemand in Gefahr nahe der Tür).",
+   "kamera": "von außen an der offenen Tür vorbei, dann Blick den Gang entlang",
+   "sfx": [
+    {
+     "name": "windstoss_kabine",
+     "wort": 7,
+     "sekunden": 4.0,
+     "prompt": "windstoss_kabine"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Alle überlebten.",
+   "ort": "wie beschrieben",
+   "bild": "Räder setzen auf der Landebahn auf.",
+   "bewegung": "Reifen setzen mit Rauch auf, Fahrwerk federt ein, Klappen gehen hoch.",
+   "kamera": "tief neben der Bahn, fährt mit",
+   "sfx": [
+    {
+     "name": "reifen_landung",
+     "wort": 0,
+     "sekunden": 1.2,
+     "prompt": "reifen_landung"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "text": "Aber hier oben gewinnt immer die Tür.",
+   "ort": "wie beschrieben",
+   "bild": "Zurück in der Nachtkabine: Jonas lässt erschöpft los, Hände auf den Knien.",
+   "bewegung": "Er pustet, richtet sich auf; die Tür glänzt unberührt.",
+   "kamera": "wie s1, etwas weiter",
+   "sfx": [
+    {
+     "name": "flugzeug_kabine",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "flugzeug_kabine"
+    },
+    {
+     "name": "seufzer_mann",
+     "wort": 4,
+     "sekunden": 0.8,
+     "prompt": "seufzer_mann"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Und falls du nur aufs Klo wolltest: Das ist die andere.",
+   "ort": "wie beschrieben",
+   "bild": "Jonas dreht den Kopf. Direkt neben ihm eine kleine Falttür mit leuchtendem WC-Männchen-Symbol (ohne Text).",
+   "bewegung": "Kabinengong, er blickt vom Symbol zur großen Tür und dann in die Kamera, peinlich berührtes Lächeln. Ruth im Hintergrund trinkt.",
+   "kamera": "Schwenk mit seinem Blick zur kleinen Tür und zurück",
+   "sfx": [
+    {
+     "name": "kabine_gong",
+     "wort": 5,
+     "sekunden": 1.2,
+     "prompt": "kabine_gong"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kabine und Rumpfschnitt aus loch-im-flugzeugfenster übernehmen und zur Türzone mit Galley, Vorhang, Klapptür ergänzen",
+  "Kabinentür etwa 1,85 x 1,0 m, mit Keilform, Dichtung, Griff, kleinem Fenster; Griff nicht als Anleitung zeigen, keine Bedienschritte",
+  "Flugzeug von außen ohne Marke, Wolkenmeer bei Mond, Landebahn am Tag",
+  "zwei Elefanten (Schulterhöhe für die Kabine verkleinert, faltige Haut mit Relief, bewegliche Ohren und Rüssel)"
+ ]
+}

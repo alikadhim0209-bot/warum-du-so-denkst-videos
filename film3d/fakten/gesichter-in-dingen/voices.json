@@ -1,0 +1,528 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Deine",
+    "start": 0.067,
+    "end": 0.24
+   },
+   {
+    "text": "Waschmaschine",
+    "start": 0.32,
+    "end": 1.04
+   },
+   {
+    "text": "schreit",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "dich",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "an.",
+    "start": 1.68,
+    "end": 2.12
+   },
+   {
+    "text": "Du",
+    "start": 2.4,
+    "end": 2.56
+   },
+   {
+    "text": "weißt,",
+    "start": 2.72,
+    "end": 3.093
+   },
+   {
+    "text": "da",
+    "start": 3.147,
+    "end": 3.2
+   },
+   {
+    "text": "ist",
+    "start": 3.28,
+    "end": 3.52
+   },
+   {
+    "text": "niemand.",
+    "start": 3.6,
+    "end": 4.16
+   },
+   {
+    "text": "Du",
+    "start": 4.32,
+    "end": 4.4
+   },
+   {
+    "text": "siehst",
+    "start": 4.48,
+    "end": 4.68
+   },
+   {
+    "text": "ihn",
+    "start": 4.72,
+    "end": 4.88
+   },
+   {
+    "text": "trotzdem.",
+    "start": 4.92,
+    "end": 5.64
+   },
+   {
+    "text": "Denn",
+    "start": 5.904,
+    "end": 6
+   },
+   {
+    "text": "in",
+    "start": 6.04,
+    "end": 6.08
+   },
+   {
+    "text": "deinem",
+    "start": 6.16,
+    "end": 6.4
+   },
+   {
+    "text": "Gehirn",
+    "start": 6.44,
+    "end": 6.88
+   },
+   {
+    "text": "sitzt",
+    "start": 6.92,
+    "end": 7.2
+   },
+   {
+    "text": "ein",
+    "start": 7.28,
+    "end": 7.36
+   },
+   {
+    "text": "Suchtrupp",
+    "start": 7.44,
+    "end": 8
+   },
+   {
+    "text": "nur",
+    "start": 8.16,
+    "end": 8.4
+   },
+   {
+    "text": "für",
+    "start": 8.48,
+    "end": 8.56
+   },
+   {
+    "text": "Gesichter.",
+    "start": 8.64,
+    "end": 9.4
+   },
+   {
+    "text": "Zwei",
+    "start": 9.6,
+    "end": 9.76
+   },
+   {
+    "text": "Punkte",
+    "start": 9.92,
+    "end": 10.24
+   },
+   {
+    "text": "und",
+    "start": 10.32,
+    "end": 10.4
+   },
+   {
+    "text": "ein",
+    "start": 10.48,
+    "end": 10.56
+   },
+   {
+    "text": "Strich.",
+    "start": 10.64,
+    "end": 11.16
+   },
+   {
+    "text": "Mehr",
+    "start": 11.28,
+    "end": 11.44
+   },
+   {
+    "text": "braucht",
+    "start": 11.52,
+    "end": 11.76
+   },
+   {
+    "text": "er",
+    "start": 11.8,
+    "end": 11.84
+   },
+   {
+    "text": "nicht.",
+    "start": 11.88,
+    "end": 12.32
+   },
+   {
+    "text": "Im",
+    "start": 12.56,
+    "end": 12.64
+   },
+   {
+    "text": "Versuch",
+    "start": 12.76,
+    "end": 13.04
+   },
+   {
+    "text": "schlug",
+    "start": 13.12,
+    "end": 13.28
+   },
+   {
+    "text": "er",
+    "start": 13.36,
+    "end": 13.44
+   },
+   {
+    "text": "bei",
+    "start": 13.52,
+    "end": 13.6
+   },
+   {
+    "text": "solchen",
+    "start": 13.68,
+    "end": 13.92
+   },
+   {
+    "text": "Dingen",
+    "start": 14,
+    "end": 14.24
+   },
+   {
+    "text": "schon",
+    "start": 14.28,
+    "end": 14.4
+   },
+   {
+    "text": "nach",
+    "start": 14.44,
+    "end": 14.56
+   },
+   {
+    "text": "einer",
+    "start": 14.6,
+    "end": 14.88
+   },
+   {
+    "text": "Sechstelsekunde",
+    "start": 14.92,
+    "end": 15.76
+   },
+   {
+    "text": "an.",
+    "start": 15.92,
+    "end": 16.24
+   },
+   {
+    "text": "Etwa",
+    "start": 16.4,
+    "end": 16.64
+   },
+   {
+    "text": "so",
+    "start": 16.72,
+    "end": 16.8
+   },
+   {
+    "text": "früh",
+    "start": 16.84,
+    "end": 17.04
+   },
+   {
+    "text": "wie",
+    "start": 17.12,
+    "end": 17.2
+   },
+   {
+    "text": "bei",
+    "start": 17.28,
+    "end": 17.36
+   },
+   {
+    "text": "echten",
+    "start": 17.44,
+    "end": 17.68
+   },
+   {
+    "text": "Menschen.",
+    "start": 17.76,
+    "end": 18.44
+   },
+   {
+    "text": "Du",
+    "start": 18.48,
+    "end": 18.56
+   },
+   {
+    "text": "entscheidest",
+    "start": 18.64,
+    "end": 19.12
+   },
+   {
+    "text": "das",
+    "start": 19.2,
+    "end": 19.28
+   },
+   {
+    "text": "also",
+    "start": 19.36,
+    "end": 19.6
+   },
+   {
+    "text": "nicht.",
+    "start": 19.64,
+    "end": 20.133
+   },
+   {
+    "text": "Es",
+    "start": 20.187,
+    "end": 20.24
+   },
+   {
+    "text": "ist",
+    "start": 20.32,
+    "end": 20.4
+   },
+   {
+    "text": "längst",
+    "start": 20.48,
+    "end": 20.72
+   },
+   {
+    "text": "passiert.",
+    "start": 20.8,
+    "end": 21.64
+   },
+   {
+    "text": "Warum",
+    "start": 21.872,
+    "end": 22
+   },
+   {
+    "text": "so",
+    "start": 22.08,
+    "end": 22.24
+   },
+   {
+    "text": "übereifrig?",
+    "start": 22.32,
+    "end": 23.58
+   },
+   {
+    "text": "Vermutlich,",
+    "start": 23.64,
+    "end": 24.107
+   },
+   {
+    "text": "weil",
+    "start": 24.133,
+    "end": 24.32
+   },
+   {
+    "text": "Irren",
+    "start": 24.4,
+    "end": 24.64
+   },
+   {
+    "text": "billig",
+    "start": 24.72,
+    "end": 25.04
+   },
+   {
+    "text": "ist.",
+    "start": 25.12,
+    "end": 25.64
+   },
+   {
+    "text": "Ein",
+    "start": 25.68,
+    "end": 25.84
+   },
+   {
+    "text": "Gesicht",
+    "start": 25.88,
+    "end": 26.16
+   },
+   {
+    "text": "zu",
+    "start": 26.24,
+    "end": 26.32
+   },
+   {
+    "text": "viel",
+    "start": 26.4,
+    "end": 26.56
+   },
+   {
+    "text": "im",
+    "start": 26.64,
+    "end": 26.72
+   },
+   {
+    "text": "Gebüsch",
+    "start": 26.773,
+    "end": 27.12
+   },
+   {
+    "text": "kostet",
+    "start": 27.2,
+    "end": 27.52
+   },
+   {
+    "text": "dich",
+    "start": 27.573,
+    "end": 27.68
+   },
+   {
+    "text": "nur",
+    "start": 27.72,
+    "end": 27.84
+   },
+   {
+    "text": "einen",
+    "start": 27.893,
+    "end": 28
+   },
+   {
+    "text": "Schreck.",
+    "start": 28.08,
+    "end": 28.813
+   },
+   {
+    "text": "Eins",
+    "start": 28.88,
+    "end": 29.12
+   },
+   {
+    "text": "zu",
+    "start": 29.2,
+    "end": 29.36
+   },
+   {
+    "text": "wenig",
+    "start": 29.48,
+    "end": 29.84
+   },
+   {
+    "text": "vielleicht",
+    "start": 29.92,
+    "end": 30.32
+   },
+   {
+    "text": "viel",
+    "start": 30.48,
+    "end": 30.72
+   },
+   {
+    "text": "mehr.",
+    "start": 30.76,
+    "end": 31.371
+   },
+   {
+    "text": "Darum",
+    "start": 31.44,
+    "end": 31.84
+   },
+   {
+    "text": "gucken",
+    "start": 31.947,
+    "end": 32.16
+   },
+   {
+    "text": "Autos",
+    "start": 32.24,
+    "end": 32.64
+   },
+   {
+    "text": "böse,",
+    "start": 32.72,
+    "end": 33.307
+   },
+   {
+    "text": "Häuser",
+    "start": 33.333,
+    "end": 33.76
+   },
+   {
+    "text": "müde",
+    "start": 33.84,
+    "end": 34.24
+   },
+   {
+    "text": "und",
+    "start": 34.36,
+    "end": 34.48
+   },
+   {
+    "text": "Tassen",
+    "start": 34.52,
+    "end": 34.88
+   },
+   {
+    "text": "beleidigt.",
+    "start": 34.96,
+    "end": 35.8
+   },
+   {
+    "text": "Und",
+    "start": 35.84,
+    "end": 36
+   },
+   {
+    "text": "du?",
+    "start": 36.28,
+    "end": 36.613
+   },
+   {
+    "text": "Du",
+    "start": 36.667,
+    "end": 36.72
+   },
+   {
+    "text": "wirst",
+    "start": 36.8,
+    "end": 37.04
+   },
+   {
+    "text": "ab",
+    "start": 37.12,
+    "end": 37.2
+   },
+   {
+    "text": "jetzt",
+    "start": 37.28,
+    "end": 37.44
+   },
+   {
+    "text": "beim",
+    "start": 37.52,
+    "end": 37.68
+   },
+   {
+    "text": "Wäschewaschen",
+    "start": 37.76,
+    "end": 38.32
+   },
+   {
+    "text": "beobachtet.",
+    "start": 38.4,
+    "end": 39.36
+   }
+  ]
+ }
+]

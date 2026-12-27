@@ -1,0 +1,568 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Elf",
+    "start": 0.267,
+    "end": 0.32
+   },
+   {
+    "text": "Kilometer",
+    "start": 0.4,
+    "end": 0.96
+   },
+   {
+    "text": "hoch,",
+    "start": 1,
+    "end": 1.6
+   },
+   {
+    "text": "und",
+    "start": 1.72,
+    "end": 1.84
+   },
+   {
+    "text": "einer",
+    "start": 1.88,
+    "end": 2.16
+   },
+   {
+    "text": "zieht",
+    "start": 2.24,
+    "end": 2.4
+   },
+   {
+    "text": "an",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "der",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "Flugzeugtür.",
+    "start": 2.76,
+    "end": 3.68
+   },
+   {
+    "text": "Keine",
+    "start": 3.92,
+    "end": 4.24
+   },
+   {
+    "text": "Panik.",
+    "start": 4.4,
+    "end": 5.12
+   },
+   {
+    "text": "Er",
+    "start": 5.2,
+    "end": 5.28
+   },
+   {
+    "text": "schafft",
+    "start": 5.32,
+    "end": 5.6
+   },
+   {
+    "text": "es",
+    "start": 5.68,
+    "end": 5.76
+   },
+   {
+    "text": "nicht.",
+    "start": 5.867,
+    "end": 6.24
+   },
+   {
+    "text": "Draußen",
+    "start": 6.48,
+    "end": 6.88
+   },
+   {
+    "text": "ist",
+    "start": 6.96,
+    "end": 7.04
+   },
+   {
+    "text": "die",
+    "start": 7.08,
+    "end": 7.12
+   },
+   {
+    "text": "Luft",
+    "start": 7.2,
+    "end": 7.36
+   },
+   {
+    "text": "zu",
+    "start": 7.44,
+    "end": 7.6
+   },
+   {
+    "text": "dünn",
+    "start": 7.68,
+    "end": 7.84
+   },
+   {
+    "text": "zum",
+    "start": 7.92,
+    "end": 8.16
+   },
+   {
+    "text": "Atmen.",
+    "start": 8.24,
+    "end": 8.88
+   },
+   {
+    "text": "Darum",
+    "start": 9,
+    "end": 9.2
+   },
+   {
+    "text": "wird",
+    "start": 9.28,
+    "end": 9.36
+   },
+   {
+    "text": "die",
+    "start": 9.44,
+    "end": 9.52
+   },
+   {
+    "text": "Kabine",
+    "start": 9.56,
+    "end": 10
+   },
+   {
+    "text": "aufgepumpt",
+    "start": 10.08,
+    "end": 10.72
+   },
+   {
+    "text": "wie",
+    "start": 10.8,
+    "end": 10.96
+   },
+   {
+    "text": "ein",
+    "start": 11.04,
+    "end": 11.12
+   },
+   {
+    "text": "Ballon.",
+    "start": 11.2,
+    "end": 11.92
+   },
+   {
+    "text": "Und",
+    "start": 12,
+    "end": 12.08
+   },
+   {
+    "text": "diese",
+    "start": 12.16,
+    "end": 12.32
+   },
+   {
+    "text": "Luft",
+    "start": 12.4,
+    "end": 12.72
+   },
+   {
+    "text": "drückt",
+    "start": 12.76,
+    "end": 12.96
+   },
+   {
+    "text": "auf",
+    "start": 13.04,
+    "end": 13.28
+   },
+   {
+    "text": "jeden",
+    "start": 13.36,
+    "end": 13.68
+   },
+   {
+    "text": "Zentimeter",
+    "start": 13.76,
+    "end": 14.32
+   },
+   {
+    "text": "der",
+    "start": 14.44,
+    "end": 14.56
+   },
+   {
+    "text": "Tür.",
+    "start": 14.68,
+    "end": 15.2
+   },
+   {
+    "text": "Zusammen",
+    "start": 15.28,
+    "end": 15.68
+   },
+   {
+    "text": "sind",
+    "start": 15.76,
+    "end": 15.92
+   },
+   {
+    "text": "das",
+    "start": 16,
+    "end": 16.08
+   },
+   {
+    "text": "rund",
+    "start": 16.16,
+    "end": 16.4
+   },
+   {
+    "text": "zehn",
+    "start": 16.48,
+    "end": 16.76
+   },
+   {
+    "text": "Tonnen.",
+    "start": 16.88,
+    "end": 17.52
+   },
+   {
+    "text": "Wie",
+    "start": 17.6,
+    "end": 17.68
+   },
+   {
+    "text": "zwei",
+    "start": 17.76,
+    "end": 18
+   },
+   {
+    "text": "Elefanten,",
+    "start": 18.12,
+    "end": 18.6
+   },
+   {
+    "text": "die",
+    "start": 18.64,
+    "end": 18.72
+   },
+   {
+    "text": "sich",
+    "start": 18.76,
+    "end": 18.88
+   },
+   {
+    "text": "dagegenstemmen.",
+    "start": 18.96,
+    "end": 20
+   },
+   {
+    "text": "Und",
+    "start": 20.12,
+    "end": 20.24
+   },
+   {
+    "text": "viele",
+    "start": 20.347,
+    "end": 20.56
+   },
+   {
+    "text": "Türen",
+    "start": 20.6,
+    "end": 20.96
+   },
+   {
+    "text": "sitzen",
+    "start": 21.04,
+    "end": 21.28
+   },
+   {
+    "text": "wie",
+    "start": 21.36,
+    "end": 21.52
+   },
+   {
+    "text": "ein",
+    "start": 21.6,
+    "end": 21.68
+   },
+   {
+    "text": "Stöpsel",
+    "start": 21.76,
+    "end": 22.16
+   },
+   {
+    "text": "im",
+    "start": 22.24,
+    "end": 22.32
+   },
+   {
+    "text": "Rahmen.",
+    "start": 22.4,
+    "end": 23.04
+   },
+   {
+    "text": "Sie",
+    "start": 23.08,
+    "end": 23.12
+   },
+   {
+    "text": "müssten",
+    "start": 23.2,
+    "end": 23.44
+   },
+   {
+    "text": "erst",
+    "start": 23.52,
+    "end": 23.68
+   },
+   {
+    "text": "nach",
+    "start": 23.76,
+    "end": 23.92
+   },
+   {
+    "text": "innen.",
+    "start": 24.08,
+    "end": 24.48
+   },
+   {
+    "text": "Also",
+    "start": 24.754,
+    "end": 24.8
+   },
+   {
+    "text": "genau",
+    "start": 24.88,
+    "end": 25.28
+   },
+   {
+    "text": "dahin,",
+    "start": 25.36,
+    "end": 25.76
+   },
+   {
+    "text": "wo",
+    "start": 25.84,
+    "end": 25.92
+   },
+   {
+    "text": "die",
+    "start": 25.96,
+    "end": 26
+   },
+   {
+    "text": "Elefanten",
+    "start": 26.12,
+    "end": 26.56
+   },
+   {
+    "text": "stehen.",
+    "start": 26.64,
+    "end": 27.28
+   },
+   {
+    "text": "Nur",
+    "start": 27.36,
+    "end": 27.52
+   },
+   {
+    "text": "ganz",
+    "start": 27.6,
+    "end": 27.92
+   },
+   {
+    "text": "tief",
+    "start": 28.027,
+    "end": 28.24
+   },
+   {
+    "text": "unten",
+    "start": 28.32,
+    "end": 28.64
+   },
+   {
+    "text": "ist",
+    "start": 28.72,
+    "end": 28.8
+   },
+   {
+    "text": "der",
+    "start": 28.88,
+    "end": 28.96
+   },
+   {
+    "text": "Druck",
+    "start": 29,
+    "end": 29.2
+   },
+   {
+    "text": "fast",
+    "start": 29.28,
+    "end": 29.6
+   },
+   {
+    "text": "weg.",
+    "start": 29.72,
+    "end": 30.24
+   },
+   {
+    "text": "Zweitausenddreiundzwanzig",
+    "start": 30.293,
+    "end": 31.52
+   },
+   {
+    "text": "ging",
+    "start": 31.6,
+    "end": 31.76
+   },
+   {
+    "text": "in",
+    "start": 31.84,
+    "end": 31.92
+   },
+   {
+    "text": "Südkorea",
+    "start": 31.96,
+    "end": 32.64
+   },
+   {
+    "text": "kurz",
+    "start": 32.72,
+    "end": 32.96
+   },
+   {
+    "text": "vor",
+    "start": 33.04,
+    "end": 33.12
+   },
+   {
+    "text": "der",
+    "start": 33.2,
+    "end": 33.28
+   },
+   {
+    "text": "Landung",
+    "start": 33.36,
+    "end": 33.68
+   },
+   {
+    "text": "eine",
+    "start": 33.72,
+    "end": 33.92
+   },
+   {
+    "text": "auf.",
+    "start": 34.12,
+    "end": 34.64
+   },
+   {
+    "text": "Alle",
+    "start": 34.8,
+    "end": 34.96
+   },
+   {
+    "text": "überlebten.",
+    "start": 35.08,
+    "end": 35.92
+   },
+   {
+    "text": "Aber",
+    "start": 36,
+    "end": 36.16
+   },
+   {
+    "text": "hier",
+    "start": 36.2,
+    "end": 36.4
+   },
+   {
+    "text": "oben",
+    "start": 36.48,
+    "end": 36.72
+   },
+   {
+    "text": "gewinnt",
+    "start": 36.88,
+    "end": 37.36
+   },
+   {
+    "text": "immer",
+    "start": 37.48,
+    "end": 37.6
+   },
+   {
+    "text": "die",
+    "start": 37.68,
+    "end": 37.84
+   },
+   {
+    "text": "Tür.",
+    "start": 38,
+    "end": 38.48
+   },
+   {
+    "text": "Und",
+    "start": 38.56,
+    "end": 38.72
+   },
+   {
+    "text": "falls",
+    "start": 38.8,
+    "end": 39.04
+   },
+   {
+    "text": "du",
+    "start": 39.12,
+    "end": 39.2
+   },
+   {
+    "text": "nur",
+    "start": 39.24,
+    "end": 39.36
+   },
+   {
+    "text": "aufs",
+    "start": 39.44,
+    "end": 39.6
+   },
+   {
+    "text": "Klo",
+    "start": 39.68,
+    "end": 39.84
+   },
+   {
+    "text": "wolltest:",
+    "start": 39.88,
+    "end": 40.72
+   },
+   {
+    "text": "Das",
+    "start": 40.88,
+    "end": 41.04
+   },
+   {
+    "text": "ist",
+    "start": 41.28,
+    "end": 41.36
+   },
+   {
+    "text": "die",
+    "start": 41.44,
+    "end": 41.52
+   },
+   {
+    "text": "andere.",
+    "start": 41.6,
+    "end": 42.24
+   }
+  ]
+ }
+]

@@ -1,0 +1,642 @@
+{
+"dur": 39.771,
+"shots": [
+{
+"id": "s1",
+"start": 0.0,
+"words": [
+{
+"word": "Elf",
+"start": 0.093,
+"end": 0.143
+},
+{
+"word": "Kilometer",
+"start": 0.218,
+"end": 0.741
+},
+{
+"word": "hoch,",
+"start": 0.779,
+"end": 1.339
+},
+{
+"word": "und",
+"start": 1.451,
+"end": 1.564
+},
+{
+"word": "einer",
+"start": 1.601,
+"end": 1.863
+},
+{
+"word": "zieht",
+"start": 1.937,
+"end": 2.087
+},
+{
+"word": "an",
+"start": 2.162,
+"end": 2.236
+},
+{
+"word": "der",
+"start": 2.311,
+"end": 2.386
+},
+{
+"word": "Flugzeugtür.",
+"start": 2.423,
+"end": 3.283
+}
+],
+"end": 3.4570000000000003
+},
+{
+"id": "s2",
+"start": 3.4570000000000003,
+"words": [
+{
+"word": "Keine",
+"start": 3.507,
+"end": 3.807
+},
+{
+"word": "Panik.",
+"start": 3.956,
+"end": 4.629
+},
+{
+"word": "Er",
+"start": 4.704,
+"end": 4.779
+},
+{
+"word": "schafft",
+"start": 4.816,
+"end": 5.078
+},
+{
+"word": "es",
+"start": 5.152,
+"end": 5.227
+},
+{
+"word": "nicht.",
+"start": 5.327,
+"end": 5.676
+}
+],
+"end": 5.8500000000000005
+},
+{
+"id": "s3",
+"start": 5.8500000000000005,
+"words": [
+{
+"word": "Draußen",
+"start": 5.9,
+"end": 6.274
+},
+{
+"word": "ist",
+"start": 6.349,
+"end": 6.423
+},
+{
+"word": "die",
+"start": 6.461,
+"end": 6.498
+},
+{
+"word": "Luft",
+"start": 6.573,
+"end": 6.722
+},
+{
+"word": "zu",
+"start": 6.797,
+"end": 6.947
+},
+{
+"word": "dünn",
+"start": 7.021,
+"end": 7.171
+},
+{
+"word": "zum",
+"start": 7.246,
+"end": 7.47
+},
+{
+"word": "Atmen.",
+"start": 7.545,
+"end": 8.143
+},
+{
+"word": "Darum",
+"start": 8.255,
+"end": 8.442
+},
+{
+"word": "wird",
+"start": 8.517,
+"end": 8.592
+},
+{
+"word": "die",
+"start": 8.666,
+"end": 8.741
+},
+{
+"word": "Kabine",
+"start": 8.779,
+"end": 9.19
+},
+{
+"word": "aufgepumpt",
+"start": 9.264,
+"end": 9.863
+},
+{
+"word": "wie",
+"start": 9.937,
+"end": 10.087
+},
+{
+"word": "ein",
+"start": 10.162,
+"end": 10.236
+},
+{
+"word": "Ballon.",
+"start": 10.311,
+"end": 10.984
+}
+],
+"end": 11.008999999999999
+},
+{
+"id": "s4",
+"start": 11.008999999999999,
+"words": [
+{
+"word": "Und",
+"start": 11.059,
+"end": 11.134
+},
+{
+"word": "diese",
+"start": 11.208,
+"end": 11.358
+},
+{
+"word": "Luft",
+"start": 11.433,
+"end": 11.732
+},
+{
+"word": "drückt",
+"start": 11.769,
+"end": 11.956
+},
+{
+"word": "auf",
+"start": 12.031,
+"end": 12.255
+},
+{
+"word": "jeden",
+"start": 12.33,
+"end": 12.629
+},
+{
+"word": "Zentimeter",
+"start": 12.704,
+"end": 13.227
+},
+{
+"word": "der",
+"start": 13.339,
+"end": 13.451
+},
+{
+"word": "Tür.",
+"start": 13.564,
+"end": 14.05
+}
+],
+"end": 14.074
+},
+{
+"id": "s5",
+"start": 14.074,
+"words": [
+{
+"word": "Zusammen",
+"start": 14.124,
+"end": 14.498
+},
+{
+"word": "sind",
+"start": 14.573,
+"end": 14.722
+},
+{
+"word": "das",
+"start": 14.797,
+"end": 14.872
+},
+{
+"word": "rund",
+"start": 14.947,
+"end": 15.171
+},
+{
+"word": "zehn",
+"start": 15.246,
+"end": 15.507
+},
+{
+"word": "Tonnen.",
+"start": 15.62,
+"end": 16.218
+},
+{
+"word": "Wie",
+"start": 16.293,
+"end": 16.367
+},
+{
+"word": "zwei",
+"start": 16.442,
+"end": 16.666
+},
+{
+"word": "Elefanten,",
+"start": 16.779,
+"end": 17.227
+},
+{
+"word": "die",
+"start": 17.264,
+"end": 17.339
+},
+{
+"word": "sich",
+"start": 17.377,
+"end": 17.489
+},
+{
+"word": "dagegenstemmen.",
+"start": 17.564,
+"end": 18.536
+}
+],
+"end": 18.598
+},
+{
+"id": "s6",
+"start": 18.598,
+"words": [
+{
+"word": "Und",
+"start": 18.648,
+"end": 18.76
+},
+{
+"word": "viele",
+"start": 18.86,
+"end": 19.059
+},
+{
+"word": "Türen",
+"start": 19.096,
+"end": 19.433
+},
+{
+"word": "sitzen",
+"start": 19.507,
+"end": 19.732
+},
+{
+"word": "wie",
+"start": 19.807,
+"end": 19.956
+},
+{
+"word": "ein",
+"start": 20.031,
+"end": 20.106
+},
+{
+"word": "Stöpsel",
+"start": 20.18,
+"end": 20.554
+},
+{
+"word": "im",
+"start": 20.629,
+"end": 20.704
+},
+{
+"word": "Rahmen.",
+"start": 20.779,
+"end": 21.377
+},
+{
+"word": "Sie",
+"start": 21.414,
+"end": 21.451
+},
+{
+"word": "müssten",
+"start": 21.526,
+"end": 21.75
+},
+{
+"word": "erst",
+"start": 21.825,
+"end": 21.975
+},
+{
+"word": "nach",
+"start": 22.05,
+"end": 22.199
+},
+{
+"word": "innen.",
+"start": 22.349,
+"end": 22.722
+}
+],
+"end": 22.929
+},
+{
+"id": "s7",
+"start": 22.929,
+"words": [
+{
+"word": "Also",
+"start": 22.979,
+"end": 23.021
+},
+{
+"word": "genau",
+"start": 23.096,
+"end": 23.47
+},
+{
+"word": "dahin,",
+"start": 23.545,
+"end": 23.919
+},
+{
+"word": "wo",
+"start": 23.993,
+"end": 24.068
+},
+{
+"word": "die",
+"start": 24.106,
+"end": 24.143
+},
+{
+"word": "Elefanten",
+"start": 24.255,
+"end": 24.666
+},
+{
+"word": "stehen.",
+"start": 24.741,
+"end": 25.339
+}
+],
+"end": 25.364
+},
+{
+"id": "s8",
+"start": 25.364,
+"words": [
+{
+"word": "Nur",
+"start": 25.414,
+"end": 25.564
+},
+{
+"word": "ganz",
+"start": 25.638,
+"end": 25.937
+},
+{
+"word": "tief",
+"start": 26.037,
+"end": 26.236
+},
+{
+"word": "unten",
+"start": 26.311,
+"end": 26.61
+},
+{
+"word": "ist",
+"start": 26.685,
+"end": 26.76
+},
+{
+"word": "der",
+"start": 26.835,
+"end": 26.909
+},
+{
+"word": "Druck",
+"start": 26.947,
+"end": 27.134
+},
+{
+"word": "fast",
+"start": 27.208,
+"end": 27.507
+},
+{
+"word": "weg.",
+"start": 27.62,
+"end": 28.106
+},
+{
+"word": "Zweitausenddreiundzwanzig",
+"start": 28.155,
+"end": 29.302
+},
+{
+"word": "ging",
+"start": 29.377,
+"end": 29.526
+},
+{
+"word": "in",
+"start": 29.601,
+"end": 29.676
+},
+{
+"word": "Südkorea",
+"start": 29.713,
+"end": 30.349
+},
+{
+"word": "kurz",
+"start": 30.423,
+"end": 30.648
+},
+{
+"word": "vor",
+"start": 30.722,
+"end": 30.797
+},
+{
+"word": "der",
+"start": 30.872,
+"end": 30.947
+},
+{
+"word": "Landung",
+"start": 31.021,
+"end": 31.321
+},
+{
+"word": "eine",
+"start": 31.358,
+"end": 31.545
+},
+{
+"word": "auf.",
+"start": 31.732,
+"end": 32.218
+}
+],
+"end": 32.317
+},
+{
+"id": "s9",
+"start": 32.317,
+"words": [
+{
+"word": "Alle",
+"start": 32.367,
+"end": 32.517
+},
+{
+"word": "überlebten.",
+"start": 32.629,
+"end": 33.414
+}
+],
+"end": 33.439
+},
+{
+"id": "s10",
+"start": 33.439,
+"words": [
+{
+"word": "Aber",
+"start": 33.489,
+"end": 33.638
+},
+{
+"word": "hier",
+"start": 33.676,
+"end": 33.863
+},
+{
+"word": "oben",
+"start": 33.937,
+"end": 34.162
+},
+{
+"word": "gewinnt",
+"start": 34.311,
+"end": 34.76
+},
+{
+"word": "immer",
+"start": 34.872,
+"end": 34.984
+},
+{
+"word": "die",
+"start": 35.059,
+"end": 35.208
+},
+{
+"word": "Tür.",
+"start": 35.358,
+"end": 35.807
+}
+],
+"end": 35.831
+},
+{
+"id": "s11",
+"start": 35.831,
+"words": [
+{
+"word": "Und",
+"start": 35.881,
+"end": 36.031
+},
+{
+"word": "falls",
+"start": 36.106,
+"end": 36.33
+},
+{
+"word": "du",
+"start": 36.405,
+"end": 36.479
+},
+{
+"word": "nur",
+"start": 36.517,
+"end": 36.629
+},
+{
+"word": "aufs",
+"start": 36.704,
+"end": 36.853
+},
+{
+"word": "Klo",
+"start": 36.928,
+"end": 37.078
+},
+{
+"word": "wolltest:",
+"start": 37.115,
+"end": 37.9
+},
+{
+"word": "Das",
+"start": 38.05,
+"end": 38.199
+},
+{
+"word": "ist",
+"start": 38.423,
+"end": 38.498
+},
+{
+"word": "die",
+"start": 38.573,
+"end": 38.648
+},
+{
+"word": "andere.",
+"start": 38.722,
+"end": 39.321
+}
+],
+"end": 39.771
+}
+]
+}
