@@ -203,3 +203,11 @@ Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige
 - Vor dem Zeigen jeden gesprochenen Satz im fertigen Video prüfen: Jedes Wort ist ganz da, vor allem erste und letzte Silbe. Nichts ist abgeschnitten, zu schnell oder von Geräusch, Musik oder Herzrasen verdeckt.
 - Dafür den fertigen Ton (nicht nur die Aufnahme) in Schrift umwandeln und Wort für Wort mit dem Drehbuch vergleichen. Jede Abweichung einzeln klären.
 - Vor und nach jedem Satz etwas Luft lassen, nie im Ausklang eines Wortes schneiden. Texte kurz genug schreiben, damit niemand hetzen muss.
+
+## Sieht echt aus (Ali, 27.12.2026, für alle Videos)
+
+„WICHTIG: Man darf nicht erkennen, dass es KI ist. Menschen, Erde und Bewegungen sehen echt und natürlich aus.“
+
+- Gemeint ist das Bild. Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen.
+- Jede Hand, jeden Boden und jede Bewegung einzeln ansehen. Niemand steht fast still, Erde und Staub haben Körnung, Unebenheit und Spuren.
+- Die KI-Kennzeichnung bei TikTok und YouTube bleibt immer an.
