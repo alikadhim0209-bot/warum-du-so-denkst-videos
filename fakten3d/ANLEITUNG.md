@@ -39,7 +39,7 @@ Der Film landet in `fertig/<id>.mp4`.
 - `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
 ## Feste Regeln (gelten für jedes neue Video)
-- **Zuerst drei Dateien ganz lesen:** `REGELN_NATUERLICH.md` (Logik, Körper, Hände, Gesicht, Welt, Sounds), `REGELN_PHYSIK.md` (Fallen, Gewicht, Stöße, Stoff, Wasser, Licht) und `REGELN_ZUSCHAUER.md` (Anfang, Tempo, Schluss, Film am Stück). Sie gehen dieser Anleitung vor.
+- **Zuerst fünf Dateien ganz lesen:** `REGELN_WELT3D.md` (12 Techniken, je Szene festlegen, welche sie braucht), `REGELN_VORSCHAUBILD.md` (eine Idee je Video für Bild 1 oder Titelbild), `REGELN_NATUERLICH.md` (Logik, Körper, Hände, Gesicht, Welt, Sounds), `REGELN_PHYSIK.md` (Fallen, Gewicht, Stöße, Stoff, Wasser, Licht) und `REGELN_ZUSCHAUER.md` (Anfang, Tempo, Schluss, Film am Stück). Sie gehen dieser Anleitung vor.
 - **Fall, Sprung und Wurf mit der Formel** (h − 4,905·t²), nie mit `stufe` oder weichem Anfang und Ende. Hilfe: `python3 engine/werkzeug/physik.py`.
 - **Geräusche und Musik nur von ElevenLabs.** Die berechneten Töne aus `engine/ton.py` (Abschnitt „Ton“) sind für neue Filme nicht mehr erlaubt.
 - **Keine Standbilder.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar: Figur, Umgebung oder ruhige Kamerafahrt. Weich, ohne Ruckeln und Zappeln. Jedes Bild rechnen, mindestens 30 pro Sekunde, nie Bilder doppeln.
