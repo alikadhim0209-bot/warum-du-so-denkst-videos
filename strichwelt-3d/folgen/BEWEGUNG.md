@@ -108,3 +108,21 @@ Ein verschlafener Mann geht zur Arbeit und merkt nicht, dass um ihn die Zombies 
 
 ### Wofür es gilt
 Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige Videos nicht deswegen neu bauen. Verbessert ihr eins ohnehin, nehmt mit, was leicht geht (bessere Anschlüsse, Ton über den Schnitt, Erklärung kürzen). Nicht mehr Reparaturrunden als bisher.
+
+---
+
+## Regel 10: Echte Physik und Natur (Ali, 27.12.2026, alle Kanäle)
+Ganz in PHYSIK.md, vor jedem neuen Bau lesen. Für unsere Three.js-Szenen heißt das: Fall, Sprung und Wurf mit der Formel rechnen (g = 9,81), nie mit weichem Anfang und Ende. Haare, Ketten und Stoff als Feder mit Dämpfung. Füße rutschen nicht. Jeder Fuß und Gegenstand hat einen Kontaktschatten. Eine Windrichtung pro Szene. Prüfen mit `python3 werkzeug/physik.py pruefen hoehen.txt 30` (rund 9,8 ist echt, 2 bis 5 schwebt). Stickman darf übertreiben, aber Gewicht, Richtung und Folge stimmen. Fertige Videos deswegen nicht neu bauen.
+
+## Kurven lesen (Faustregeln, ergänzt am 27.12.2026)
+Anlass: Ali hat ein Marketing-Reel dazu geschickt (DhXVHNzuQ88) und gefragt, ob wir das umsetzen können. Der Schlüssel zeigt, wo man nachsehen soll. Er beweist keine Ursache, deshalb immer die Stelle im Video selbst ansehen.
+
+| Kurve | Wahrscheinlicher Grund | Was tun |
+|---|---|---|
+| Steil runter in den ersten Sekunden | Anfang zieht nicht (ein kleiner Abfall ist normal) | Stärkstes Bild und offene Frage in Sekunde 0 bis 2 |
+| Gleichmäßig runter | Zu wenig Neues, zu lang | Kürzen, alle 3 Sekunden etwas Neues, Frage offen halten |
+| Knick in der Mitte | Eine schwache oder verwirrende Stelle | Genau diese Stelle schneiden oder ersetzen |
+| Abfall erst ganz am Ende | Schluss zu lang oder Aufruf bremst (teils normal) | Direkt nach dem stärksten Moment enden |
+| Lange fast flach | Leute bleiben dran | Machart merken und wiederverwenden |
+
+Eine flache Kurve ist ein gutes Zeichen, aber keine Garantie für viele Aufrufe. Thema, Titel, Teilen und Zufall zählen mit.
