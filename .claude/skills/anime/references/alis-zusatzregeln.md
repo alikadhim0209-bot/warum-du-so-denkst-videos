@@ -153,3 +153,23 @@ Laut Videozentrale von Ali: „Guck warum und verbessere es für alle Videos.“
 - Kurze Teile: Jeder Teil braucht seinen eigenen Haken, auch Teil 2 und Teil 3 fangen nicht nur mit „und dann“ an.
 - Lange Videos: Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel. Vor jedem Kapitelende eine neue offene Frage, keine stillen Titelkarten.
 - Ani.Verse: Stark war das Schicksal einer bekannten Figur in Du-Form (Sanji Teil 1: im Schnitt 74 s). Schwach war ein Kampf unbekannter Figuren ohne Erzähler (im Schnitt 5 s). Hochformat ganz füllen, bei Kämpfen in 3 Sekunden sagen, wer gegen wen und warum, und immer erzählen lassen.
+
+## 14. Wie ein Film am Stück (27.12.2026)
+
+Ali zu einem Beispiel-Reel: „Dass das wie eine Art Film ist, durchgehend. Da sollen sich bitte auch die anderen Chats ein Beispiel nehmen und das auch teilweise umsetzen und das Beste daraus machen.“ Nur die Machart übernehmen, nichts nachbauen. Gilt für neue Filme, fertige nicht deswegen neu bauen.
+
+Im Skript und Bauplan festlegen:
+
+- **Ein Satz:** Wer will was, und was steht im Weg?
+- **„Deshalb“ oder „aber“:** Zwischen zwei Szenen passt eines davon, nie nur „und dann“. Auch bei einer Lebensgeschichte der Reihe nach.
+- **Zwei bis drei Dinge kommen wieder:** früh nebenbei zeigen, später entscheidend (bei Ace: die Frage, der Zettel, der Hut).
+
+Beim Bauen der Szenen:
+
+- **Anschluss im Bild:** Eine Bewegung geht in der nächsten Einstellung weiter. Wer rechts hinausgeht, kommt links herein. Ort, Uhrzeit, Kleidung, Hand und Richtung stimmen von Schnitt zu Schnitt.
+- **Kämpfe und Gespräche** an einem Ort, der erkennbar bleibt. Jeder Schlag hat eine Folge im nächsten Bild.
+- **Hinten läuft die Welt weiter:** in jeder Einstellung bewegt sich etwas.
+- **Zeigen statt erklären:** Der Erzähler sagt nicht, was man ohnehin sieht.
+- **Kamera mit Sinn:** weit für den Ort, nah für das Gefühl, mitfahrend beim Gehen.
+- **Ton über den Schnitt:** Raumklang und Musik laufen weiter, jedes Ding hat sein Geräusch.
+- **Ende:** großes Finale, in dem die Dinge von vorher zusammenkommen, dann kurz Schluss (siehe Abschnitt 13).
