@@ -1,12 +1,14 @@
 // Erstes Bild der Folge: DU mit Gesicht mitten in der Handlung, dahinter der Maehdrescher, am Steuer Papa mit dem Schirm im Gesicht.
-module.exports = (S, X) => { const { kegel, schirm } = require('./_gedanke.js')(X);
-  S(1, 'maisnacht_a', k => {
+// Bewegte Fassung (8 s, echte Einzelbilder): probe/bewegung/
+module.exports = (S, X) => { const { kegel, lenken } = require('./_gedanke.js')(X);
+  S(1, 'maisnacht_a', { amb: [.88, .92, 1] }, k => {
+    const t = k.t, A = n => k.a(n), L = [0, 1, 2, 3, 4, 5].map(i => A('lampe' + i)), f = A('fahrer'), m = f.ppm, s = [-1, -.45, .45, 1, -1, 1];
     k.cam([960, 560, 1.03]);
-    k.ctx.save(); k.ctx.beginPath(); k.ctx.rect(700, 150, 560, 340); k.ctx.clip(); // sitzt hinter der Bruestung der Kabine
-    const p = k.actor('papa', { sp: { hat: undefined }, at: [958, 716, 205], ruhig: true, dreh: 0, pitch: .4, look: [0, 1], emo: 'neutral', legs: 'stand', arms: { L: [.05, .42, 'fist', 0, 'front'], R: [.05, .42, 'fist', 0, 'front'] }, shadow: false });
-    schirm(k, p, 0, .9); k.ctx.restore();
-    k.fg();
-    kegel(k, [[806, 234, 420, 900, 230], [878, 234, 700, 980, 230], [1016, 230, 1230, 980, 230], [1090, 226, 1540, 900, 230], [764, 562, 300, 980, 170], [1158, 562, 1640, 980, 170]], .15);
-    k.actor('du', { at: [640, 1130, 455], ruhig: true, dreh: 24, kopf: -8, lean: -10, legs: 'sitfloor', arms: { L: [.7, .55, 'open'], R: [.95, -.62, 'open'] }, emo: 'scared', look: [.5, -.3], talk: true });
+    k.ctx.save(); k.ctx.beginPath(); k.ctx.rect(f.x - m, f.y - 1.7 * m, 2 * m, 1.55 * m); k.ctx.clip(); // nur der Raum ueber der Bruestung
+    lenken(k, { at: [f.x, f.y + .39 * m, .85 * m], dreh: 3 * Math.sin(t * .8), kopf: 2, tief: .92, rad: { x: f.x, y: f.y - .35 * m, rx: .17 * m, ry: .055 * m, phi: .08 * Math.sin(t * 1.4) }, figur: { pitch: .4, look: [0, 1], emo: 'awkward' } });
+    k.ctx.restore(); k.fg();
+    kegel(k, L.map((p, i) => [p.x, p.y, p.x + s[i] * 330, p.y + (i < 4 ? 640 : 380), i < 4 ? 190 : 130, i < 4 ? .9 : .7]), .30, 84);
+    const w = Math.sin(t * 9.7);
+    k.actor('du', { at: [600, 1130, 440], ruhig: true, dreh: 24, kopf: -8, lean: -10 + 1.5 * w, legs: 'sitfloor', arms: { L: [.7, .55, 'open'], R: [.95 + .12 * w, -.62, 'open', 0, 'front'] }, emo: 'scared', look: [.5, -.3], talk: true });
   });
 };

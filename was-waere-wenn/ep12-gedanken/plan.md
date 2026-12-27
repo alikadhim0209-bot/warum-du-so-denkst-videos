@@ -83,7 +83,7 @@ Stand: Skript gegengelesen und einmal überarbeitet, vier Testbilder gerechnet. 
 | 22 nachhauseweg | strasse bei Regen | 3, 5, 8 | Pfützen spiegeln die Laternen |
 | 23 epilog | garten, wohnzimmer, bushalt, gehweg | 1, 4, 7, 12 | Tag, warmes Licht, Eimer |
 
-**Neu zu bauen:** Maisfeld bei Nacht (Probe fertig: `probe/maisnacht.py`), Kabine innen, Festplatz mit Bühne. Alles andere gibt es.
+**Neu gebaut:** Maisfeld bei Nacht (`sets/maisnacht.py`), Kabine innen (`sets/kabine.py`), Festplatz mit Bühne (`sets/festplatz.py`). Alles andere gibt es.
 
 ## Ton (erst nach Freigabe)
 Mähdrescher als Dauerton, der in 21 abbricht, danach fünf Sekunden fast Stille mit Grillen. Funkgerät: Knacken vor und nach jedem Satz. Gedankenbild: weiches Aufglimmen, je größer desto tiefer. Klingel aus dem Eisbär-Versuch kommt ganz leise wieder, wenn der Bär in 14 und 18 erscheint. Herz nur `d_herzrasen`/`d_herzschlag`, nur Kap. 20.
@@ -114,12 +114,37 @@ Regieangaben in eckigen Klammern sind nicht mitgezählt. Geschätzte Länge: **1
 ## Testbilder (`testbilder/`, 1920×1080)
 1. `1_hook_erstes_bild.jpg`: erstes Bild der Folge
 2. `2_kueche_pudding.jpg`: Kap. 03, zwei Meter Pudding
-3. `3_eisbaer_30_meter.jpg`: Kap. 19, Bär im Maßstab 30 m über dem Feld
+3. `3_eisbaer_30_meter.jpg`: Kap. 19, Bär im Maßstab 30 m, steht im Mais
 4. `4_schirm_hoch.jpg`: Kap. 21, Papa guckt zum ersten Mal hoch
+5. `5_kabine_fahrer.jpg`, `6_kabine_nach_vorn.jpg`: neue Kulisse Kabine
+7. `7_festplatz_buehne.jpg`, `8_festplatz_publikum.jpg`: neue Kulisse Festplatz
 
-Neu rechnen: `python3 ep12-gedanken/probe/maisnacht.py --final`, `python3 ep12-gedanken/probe/zeiten.py` (stumme Platzhalter-Zeiten, keine Aufnahme), dann `V2=1 node engine/cli.js still ep12-gedanken 'hook#1@1' --out bild.png` (ebenso `regel#1@1`, `dreissigmeter#1@2`, `hochgucken#1@1`).
+Dazu `bewegungsprobe.mp4`: 8 s, 60 Bilder/s, stumm, aus dem Hook.
 
-**An den Probebildern noch offen:** Es sind stehende Einstellungen ohne Kamerafahrt, je Kapitel eine. Der Bär ist flach vor das Feld gesetzt und verdeckt darum ein paar Halme. In Bild 1 steht ein Lichtkegel vor der Kabine etwas zu hart.
+**Neu rechnen**
+```
+python3 sets/maisnacht.py --final      # ebenso sets/kabine.py, sets/festplatz.py (je Ansicht 2 bis 4 min)
+python3 ep12-gedanken/probe/zeiten.py  # stumme Platzhalter-Zeiten, keine Aufnahme
+V2=1 node engine/cli.js still ep12-gedanken 'hook#1@1' --out bild.png      # ebenso regel#1@1, dreissigmeter#1@2, hochgucken#1@1
+python3 ep12-gedanken/probe/kulissen/zeiten.py; V2=1 FPS=60 node engine/cli.js still ep12-gedanken/probe/kulissen 'kulissen#1@1' --out bild.png   # 1/2 Kabine, 3/4 Festplatz
+```
+**Bewegungsprobe** (in dieser Reihenfolge)
+```
+python3 ep12-gedanken/probe/bewegung/zeiten.py
+node ep12-gedanken/probe/bewegung/papa.js                               # Papa als Bildfolge, sitzt spaeter als Tafel in der Kabine
+python3 sets/maisfahrt.py --bahn                                        # Orte von DU und Lampen je Bild
+python3 sets/maisfahrt.py --bilder 0 480 --mass 0.6667 --spp 6          # 480 Einzelbilder, rund 12 s je Bild, fertige werden uebersprungen
+V2=1 FPS=60 node engine/render.js ep12-gedanken/probe/bewegung --jobs 1 --crf 18 --out ep12-gedanken/bewegungsprobe.mp4
+```
+
+## Kulissen und Bausteine (neu, für die ganze Folge)
+- `sets/mais.py`: gemeinsame Bausteine. `acker` (Höhenfeld mit Reihendämmen, Schollen, Krümeln, helle trockene Kuppen, dunkle feuchte Mulden), `schollen` (lose Erdklumpen), `reste` (Blätter, Lieschen, Stiele), `stoppeln`, `mais_mesh` (Stiel mit Knoten, geknickte und gedrehte Blätter, die Gegenlicht durchlassen, Kolben, Fahne), `Maschine` (Schnecke und Räder drehen sich über den gefahrenen Weg).
+- `sets/maisnacht.py` a/b, `sets/kabine.py` a/b, `sets/festplatz.py` a/b, `sets/maisfahrt.py` (bewegt).
+- `shots3d/_gedanke.js`: `kegel` (weiche Lichtkegel), `lenken` (Hände werden je Bild genau an den Lenkradkranz gerechnet, eine Hand kann an den Schirm), `kappe` (Mütze unter der Hand).
+- Papas Pflaster: `nasenPflaster: true` in `cast.js` (neu in `engine/rig2.js`, andere Figuren unverändert). `plaster` sitzt weiter auf der Wange.
+- **Rechenzeit einplanen:** Szenen mit fahrender Maschine und fallendem Mais brauchen echte Einzelbilder, rund 12 min je Filmsekunde bei 60 Bildern/s. Für Kap. 1 und 18 bis 20 möglichst dieselben Fahrten mehrfach schneiden; alles andere über normale Kamerafahrten.
+
+**Noch offen:** Bewegungsprobe wird gerade gerechnet.
 
 ## Feste Regel von Ali (27.12., über das Büro)
 „WICHTIG: Man darf nicht erkennen, dass es KI ist. Menschen, Erde und Bewegungen sehen echt und natürlich aus.“ Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen. Die KI-Kennzeichnung bei den Plattformen bleibt eingeschaltet.

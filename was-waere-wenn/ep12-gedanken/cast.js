@@ -2,7 +2,7 @@
 // PAPA traegt in dieser Folge immer die gruene Schirmmuetze; das ist sein Zeichen (Schirm runter = guckt nicht).
 const E1 = require('../ep01-ein-bein/cast.js');
 const DU = { ...E1.du13, voice: 'DU', free: true, plaster: undefined, bags: .35, freckles: 1 };
-const PAPA = { ...E1.papa, voice: 'PAPA', hat: 'cap', hatC: '#3f8a4e', plaster: [40, 0], outfit: 'overall', top: '#fff0cf', over: '#2f5f7a', pants: '#2f5f7a', shoes: '#4a2f22' };
+const PAPA = { ...E1.papa, voice: 'PAPA', hat: 'cap', hatC: '#3f8a4e', plaster: undefined, nasenPflaster: true, outfit: 'overall', top: '#fff0cf', over: '#2f5f7a', pants: '#2f5f7a', shoes: '#4a2f22' };
 module.exports = {
   du: DU, du4: { ...DU, bags: .2, build: 'toddler', h: 1.05 }, du7: { ...DU, bags: .3, build: 'kid', h: 1.25 }, du9: { ...DU, bags: .3, build: 'kid', h: 1.32 }, du11: { ...DU, build: 'kid', h: 1.45 },
   papa: PAPA, papafrei: { ...PAPA, hatC: '#3f8a4e' }, mama: E1.mama, jule: { ...E1.jule14, voice: 'JULE' }, jule7: { ...E1.jule10, voice: 'JULE' },

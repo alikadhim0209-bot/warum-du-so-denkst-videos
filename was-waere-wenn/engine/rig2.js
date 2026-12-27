@@ -191,6 +191,10 @@ function nase(c, sp, st, w, ey) {
   const [A, B, C] = R1.intern.parse(sp.skin || '#f3c6a0'), nc = `rgb(${Math.round(A * .97)},${Math.round(B * .84)},${Math.round(C * .80)})`;
   const N = { knopf: k => k.ellipse(nx, ny, 15, 12, 0, 0, 7), rund: k => k.ellipse(nx, ny, 24 * (.8 + .2 * b), 21, 0, 0, 7), breit: smooth([[-32, 4], [-15, -14], [0, -20], [15, -14], [32, 4], [14, 15], [0, 17], [-14, 15]].map(p => [nx + p[0] * b, ny + p[1]])), lang: smooth([[-11, -30], [5, -24], [25, 8], [17, 22], [-14, 16]].map(p => [nx + p[0] * nd, ny + p[1]])), haken: smooth([[-12, -34], [13, -30], [29, 2], [20, 26], [-14, 15]].map(p => [nx + p[0] * nd, ny + p[1]])) }[nt];
   if (!N || Math.abs(w) > 111) return; shape(c, N, sp.noseC || nc, { lw: 6.5, shW: 10 }); if (nt === 'rund' || nt === 'breit') { c.beginPath(); c.ellipse(nx + 6 * b, ny - 8, 6 * b, 4, -.5, 0, 7); c.fillStyle = col('rgba(255,255,255,.5)'); c.fill(); }
+  if (sp.nasenPflaster) { // quer ueber dem Nasenruecken, biegt sich seitlich nach unten (Folge 12)
+    const h = 13 * (.55 + .45 * Math.abs(z)), py = ny - 11, dx = nx - 3 * s, bw = 34 * (.5 + .5 * Math.abs(z)), F = [[-bw, 9], [-bw * .5, -4], [0, -9], [bw * .5, -4], [bw, 9], [bw * .94, 9 + h], [bw * .45, h - 2], [0, h - 7], [-bw * .45, h - 2], [-bw * .94, 9 + h]].map(q => [dx + q[0], py + q[1]]);
+    shape(c, smooth(F), sp.nasenPflaster === true ? '#f6dcb4' : sp.nasenPflaster, { lw: 3.6, sh: false, ink: '#a8683f' }); c.fillStyle = col('rgba(190,130,80,.45)'); c.beginPath(); c.ellipse(dx, py - 1 + h * .1, bw * .3, h * .42, 0, 0, 7); c.fill();
+    for (const q of [-.68, .68]) { c.beginPath(); c.arc(dx + q * bw, py + h * .5 + 5, 1.8, 0, 7); c.fillStyle = col('rgba(150,90,50,.7)'); c.fill(); } }
 }
 function ohr(c, sp, d, w, skin, oben, haar) { // oben: Ohr liegt auf dem Kopf (nahe Seite)
   const e = sp.ears === undefined ? 1 : sp.ears; if (!e) return; const L = norm(d * 97 + w), S = Math.sin(L * D), z = Math.cos(L * D); const rueck = Math.abs(w) > 100; if (oben !== z > 0) return; if (oben && haar !== undefined && haar !== (rueck && z < .42)) return;
