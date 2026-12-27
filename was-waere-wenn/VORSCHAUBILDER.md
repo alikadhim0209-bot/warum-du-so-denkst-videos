@@ -30,3 +30,4 @@ Gilt für neue Titelbilder (Long) und für das erste Bild oder Titelbild von Sho
 | Folge | Idee |
 |---|---|
 | 1 bis 4 | vor dieser Regel gebaut |
+| 12 (Gedanken) | 10, Kopf offen: Eisbär klettert aus dem aufgeklappten Kopf, „NICHT GUCKEN!“ |

@@ -1,0 +1,344 @@
+# Was wäre, wenn JEDER deine GEDANKEN sehen kann?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+N: Du sitzt im Mais fest. Auf dich fährt ein Mähdrescher zu. [p0.3]
+DU: Halt! Hier ist wer!
+N: Zwanzig Tonnen. Acht Reihen breit. Und am Steuer sitzt dein Vater. [p0.4]
+DU: Papa!
+N: Er hört dich nicht. Sehen könnte er dich. Über deinem Kopf steht nämlich ein Eisbär, dreißig Meter hoch, und leuchtet. [p0.4]
+N: Dein Vater merkt, dass da was leuchtet. Und zieht sich die Mütze ins Gesicht. [p0.7]
+N: Drüben auf dem Erntefest klatschen dreihundert Leute.
+BECKER: Im Sommer war er dünner. [p0.6]
+N: Warum er nicht hochguckt, dafür müssen wir dreizehn Jahre zurück. Da passt der erste Gedanke noch auf eine Untertasse.
+
+## 02 geburt
+N: Du bist vier Minuten alt. Über deinem Kopf geht ein kleines Bild an. [p0.3]
+AERZTIN: Was ist das?
+N: Eine Lampe. Du guckst gerade in die Lampe.
+AERZTIN: Und jetzt?
+N: Jetzt ist es die Ärztin. Von unten. Mit sehr viel Nase. [p0.5]
+AERZTIN: So sehe ich nicht aus.
+PAPA: Doch. [p0.4]
+N: Dann kommt Milch. Dann noch mal Milch. Dabei bleibt es bis August.
+
+## 03 regel
+N: Die Regel hast du mit sechs verstanden. Jeder sieht, was du denkst. Nur du nicht. [p0.3]
+N: Im Spiegel ist nichts. Auf Fotos ist nichts. Du merkst es immer nur an den Gesichtern. [p0.4]
+N: Denkst du an einen Apfel, hängt da ein Apfel. So groß wie ein Apfel. Das interessiert keinen.
+N: Aber wehe, du willst was verstecken. Je mehr du es versteckst, desto größer wird es. [p0.4]
+MAMA: Wer hat den Pudding gegessen?
+DU: Keine Ahnung.
+N: Der Pudding über dir ist zwei Meter breit. Er stößt an die Lampe. [p0.5]
+MAMA: Und wo ist der Löffel?
+N: Der Löffel kommt ins Bild. Er liegt unter deinem Bett. [p0.6]
+N: Mach mal mit. Denk fünf Sekunden lang an nichts, wofür du dich schämst. [p2.0]
+N: Ja. Das hätten jetzt alle gesehen. [p0.5]
+
+## 04 vierjahre
+N: Mit vier Jahren machst du deine erste Überraschung. Papa hat Geburtstag. Im Schrank steht ein Kuchen, und nur du weißt davon. [p0.3]
+N: Du und die ganze Straße. Der Kuchen über dir ist so groß wie ein Traktorreifen.
+PAKETBOTE: Oh. Schokolade.
+BECKER: Mit Gummibärchen. Die würde ich weglassen.
+DU: Nicht gucken! [p0.3]
+N: Alle gucken.
+DU: Nicht gucken!
+N: Alle gucken und finden es süß. Du heulst, bis die Kerzen aus sind. [p0.8]
+N: Seitdem macht in eurem Haus keiner mehr Überraschungen. Lohnt sich nicht.
+
+## 05 verstecken
+N: Mit sieben spielst du Verstecken. Genau ein Mal. [p0.3]
+JULE: Neunundneunzig, hundert!
+N: Du sitzt im Schrank. Über dem Schrank hängt ein Bild. Darauf ist ein Schrank von innen. [p0.5]
+JULE: Du musst wenigstens an einen anderen Schrank denken.
+N: Mit neun schenkt Frau Becker dir einen Pullover. Selbst gestrickt. Drei Ärmel. [p0.3]
+DU: Danke. Der ist schön.
+N: Über dir geht langsam eine Mülltonne auf. [p0.6]
+BECKER: Der dritte ist ein Ersatzärmel.
+N: Mit elf kennt der ganze Ort deine Badewanne, deine Zeugnisse und deine Meinung zu Rosenkohl.
+
+## 06 kuecheanmais
+N: Nur einer kriegt nie was mit. Dein Vater. [p0.3]
+N: Wenn du reinkommst, zieht er den Mützenschirm runter und guckt auf seine Schuhe. Immer. Darum läuft er auch gegen Sachen. [p0.2]
+PAPA: Aua.
+N: Türrahmen. [p0.3]
+PAPA: Aua.
+N: Laterne. Er hat ein Pflaster auf der Nase, seit du denken kannst. [p0.4]
+N: Jeden Freitag spielt ihr Mau-Mau. Mama gewinnt gegen dich. Jule gewinnt gegen dich. Der Paketbote hat ein Mal gewonnen, durchs Fenster.
+DU: Mau-Mau!
+PAPA: Schon wieder. Du bist einfach zu gut.
+N: Papa verliert. Seit neun Jahren. [p0.4]
+N: Und Geschenke kann er nur eins. Schuhe. Die passen dafür auf den Millimeter. [p0.4]
+N: Im Herbst sitzt er bis nachts auf dem Mähdrescher. Dann steht in der Küche das Funkgerät.
+MAMA: Küche an Mais. Essen steht im Ofen.
+PAPA: Mais hört. Gib mir mal das Kind.
+N: Und dann fragt er dich das, was sonst kein Mensch fragt. Weil alle anderen einfach hochgucken.
+PAPA: Und? Was denkst du? [p0.4]
+DU: Nix. [p0.5]
+PAPA: Na gut. Over.
+N: Über dir hängt groß dein Vater, wie er auf seine Schuhe guckt. Mama sieht es. [p0.3]
+MAMA: Das kannst du ihm auch sagen.
+DU: Was denn? [p0.4]
+N: Du weißt ja nicht, was da gerade hängt. [p0.9]
+
+## 07 eisbaer
+N: Jule hat eine Idee. Jule hat immer ein Buch dabei, dann sieht eine Idee nach mehr aus. [p0.3]
+JULE: Hier. Neunzehnhundertsiebenundachtzig, in Amerika. Die Leute sollten fünf Minuten lang nicht an einen Eisbären denken.
+DU: Und?
+JULE: Wenn doch, mussten sie klingeln. [p0.3]
+N: Es klingelte. Mehr als ein Mal pro Minute. Das ist wirklich so gewesen.
+JULE: Der Bär ist stärker als alles andere. Also nimmst du den als Deckel. [p0.3]
+N: Ihr übt eine Woche. Was dir peinlich ist, da kommt ein Eisbär davor.
+MAMA: Wer hat die Vase kaputt gemacht?
+N: Bär. [p0.4]
+MAMA: Wo warst du bis sieben?
+N: Bär. Er winkt. [p0.4]
+MAMA: Warum steht da ein Bär?
+DU: Ich mag Bären.
+N: Das Dumme ist nur: Verstecken bleibt Verstecken. Je peinlicher die Sache, desto größer der Bär. Bei der Vase guckte er noch aus dem Fenster. Beim Zeugnis saß er auf dem Dach. [p0.6]
+
+## 08 klassenarbeit
+N: Montag, Mathe. Herr Brandt gibt Sport und Mathe. Beides mit Trillerpfeife. [p0.2]
+BRANDT: Jeder rechnet für sich!
+N: Du sitzt extra hinten. Hinter dir sitzt trotzdem jeder. Sie haben über Nacht die Tische gedreht. [p0.4]
+N: Sieben mal acht. Über dir erscheint eine Vierundfünfzig. [p0.3]
+N: Siebenundzwanzig Stifte schreiben Vierundfünfzig. [p0.5]
+JULE: Bist du sicher?
+N: Du denkst noch mal nach. Fünfundfünfzig. Siebenundzwanzig Radiergummis. [p0.6]
+BRANDT: Wer denkt hier an Pizza?
+N: Alle gucken zu dir. Du guckst auch zu dir. Bringt nichts. [p0.4]
+N: Am Mittwoch gibt er die Hefte zurück.
+BRANDT: Achtundzwanzig Mal derselbe Fehler. Und bei Aufgabe vier ein Stück Salami. [p0.7]
+
+## 09 broetchen
+N: Es hat auch Vorteile. Beim Bäcker musst du nichts mehr sagen. Du kommst rein, und die Tüte ist schon zu.
+N: Im Bus drückt einer für dich auf Halt. Und der Paketbote gibt dir den Stift, bevor er klingelt.
+PAKETBOTE: Unterschreiben. Und ja, ich hab zugenommen. [p0.4]
+N: Du hast gar nichts gesagt. Das ist ja das Praktische. [p0.6]
+
+## 10 traumkino
+N: Richtig groß wird es im Schlaf. Im Schlaf versteckst du nämlich alles auf einmal. [p0.3]
+N: Eines Nachts im Juni sitzt Frau Becker im Klappstuhl vor deinem Fenster. Über dem Dach fliegt ein Drache. Vierzehn Meter. Auf ihm reitet Herr Brandt. [p0.3]
+BECKER: Setzen Sie sich, es hat gerade angefangen.
+N: In der zweiten Nacht sind es elf Stühle. In der dritten verkauft einer Mais.
+PAKETBOTE: Was hab ich verpasst?
+BECKER: Der Drache hat jetzt eine Schwester. [p0.4]
+N: Um vier musst du aufs Klo. Der Film ist weg. [p0.3]
+BECKER: Och nö. [p0.5]
+N: Am Morgen liegt ein Zettel im Briefkasten. Bitte abends keinen Käse. Dann ist die Handlung wirr. [p0.6]
+N: Nur Papa steht mit dem Rücken zum Haus und fegt. Nachts um drei. Er hat keinen einzigen gesehen. [p0.9]
+
+## 11 kopfkino
+N: Jule rechnet das durch. Elf Stühle mal ein Euro. [p0.3]
+JULE: Du musst nur dasitzen.
+N: Samstag auf dem Marktplatz. Ein Hocker, ein Schild, eine Dose. Kopfkino. Ein Gedanke ein Euro, Drachen zwei. [p0.3]
+BECKER: Meinen Garten. Aber mit Meer.
+N: Du denkst. Über dir liegt Frau Beckers Garten am Meer. Die Gartenzwerge haben Badehosen an. [p0.5]
+BECKER: Der dritte von links ist mein Mann. [p0.6]
+PAKETBOTE: Einmal mich. Aber alle sind zu Hause. [p0.4]
+N: Du denkst ihm eine ganze Straße. Jede Tür geht auf. Er nimmt die Kappe ab. [p0.6]
+N: Um zwölf ist die Dose voll. Um eins habt ihr einen Eimer.
+N: Im September kommen sie mit Bussen. Und am dritten Oktober steht der Bürgermeister vor dem Hocker.
+BUERGERMEISTER: Das Erntefest. Große Bühne, dreihundert Plätze. [p0.3]
+JULE: Wir nehmen auch Wurst.
+
+## 12 dienstag
+N: Dienstag früh. Mama stellt dir Müsli hin, ohne Rosinen. Hast du ja gedacht. [p0.3]
+N: Bus. Bäcker. Schule. Jeder guckt kurz über dich drüber, nickt und geht weiter. Keiner guckt dahin, wo dein Gesicht ist. [p0.5]
+N: Am Freitag willst du Jule was erzählen. Es kommt nur ein Krächzen. [p0.4]
+DU: Jule. Wann hab ich das letzte Mal was gesagt?
+JULE: Oh. [p0.4]
+JULE: Dienstag? [p0.9]
+N: Am Dienstag hast du geniest. [p0.6]
+N: Ein einziges Wort sagst du noch jeden Tag. Abends, ins Funkgerät. [p0.4]
+PAPA: Und? Was denkst du?
+N: Du denkst: Guck halt hoch. Du denkst: Wie alle. [p0.3]
+DU: Nix.
+PAPA: Na gut. [p0.5]
+N: Er sagt nicht Over. Er wartet noch ein bisschen. Dann knackt es. [p1.0]
+
+## 13 erntefest
+N: Samstag, Erntefest. Die Bühne steht am Ortsrand. Direkt dahinter fängt der Mais an, zwölf Hektar, zweieinhalb Meter hoch. [p0.3]
+N: Da drin fährt Papa. Die Hälfte steht noch, und heute Nacht soll es regnen.
+PAPA: Und passt auf die Löcher auf. Die Wildschweine graben mir den ganzen Acker um.
+N: Sagt er zu deinen Schuhen. [p0.5]
+N: Um acht gehst du raus. Dreihundert Leute. Es wird dunkel, und deine Gedanken leuchten.
+BUERGERMEISTER: Einen Wal, bitte!
+N: Der Wal schwimmt über die Wurstbude. [p0.4]
+BRANDT: Mich! Aber mit Haaren!
+N: Herr Brandt steht am Himmel, und seine Haare wehen bis zum Kirchturm. Er macht ein Foto. Auf dem Foto ist nichts. [p0.5]
+BECKER: Und jetzt der Drache mit der Schwester!
+N: Sie kommen beide. Dreihundert Leute stehen auf. Hinten weint einer in seine Pommes. So laut hat noch nie jemand für dich geklatscht. [p0.8]
+
+## 14 maedchen
+N: In der ersten Reihe sitzt ein Mädchen mit Gummistiefeln. Es meldet sich. [p0.4]
+MAEDCHEN: Und was denkst du, wenn keiner was bestellt? [p1.2]
+N: Es wird still. Über dir ist der Himmel leer. [p0.3]
+N: Schnell. Bär. [p0.4]
+N: Der Bär kommt. Er ist so groß wie du. Dann so groß wie die Bühne. Alle lachen. [p0.3]
+N: Dann so groß wie die Kirche. Keiner lacht mehr. Die Leute biegen sich nach hinten. [p0.3]
+N: Und dann rutscht der Bär zur Seite. [p1.0]
+N: Dahinter steht dein Vater. Zwanzig Meter hoch. Mütze im Gesicht. Er guckt auf seine Schuhe. Davor stehst du, ganz klein, und hältst ihm eine Zeichnung hin. [p0.5]
+N: Er guckt nicht. [p1.4]
+MAEDCHEN: Ist das dein Papa? [p0.8]
+N: Du siehst dreihundert Gesichter. Du weißt sofort, was da oben hängt. [p0.6]
+N: Dann drehen sich alle um. Hinten an der Wurstbude steht er. Er holt sich ein Brötchen. Er hat den Schirm unten. [p0.4]
+PAPA: Was ist denn? [p1.0]
+N: Du rennst. Dreihundert Leute gucken zu Papa. Keiner sieht, wohin. [p0.8]
+
+## 15 immais
+N: Im Mais sieht dich keiner. Zum ersten Mal in deinem Leben denkst du ohne Publikum. [p0.3]
+N: Es ist dunkel, es raschelt, und es riecht nach Popcorn, das noch nicht so weit ist. [p0.6]
+N: Du gehst zehn Minuten geradeaus. Da steht eine Vogelscheuche. Sie hat eine alte Jacke von Papa an. [p0.4]
+N: Du gehst noch mal zehn Minuten geradeaus. Da steht eine Vogelscheuche. [p0.4]
+DU: Bist du dieselbe? [p0.5]
+N: Es ist dieselbe Jacke. [p0.5]
+N: Beim dritten Mal findest du etwas Neues. Ein Loch. Wildschwein. [p0.3]
+DU: Au! [p0.5]
+N: Knöchel. Auftreten geht. Ein Mal. [p0.6]
+N: Und irgendwo hinter dem Mais springt ein Motor an. [p0.8]
+
+## 16 dreiversuche
+N: Erstens rufst du.
+DU: Hallo! Hier bin ich!
+N: Drüben spielt die Blaskapelle. Sie hat acht Tuben. [p0.4]
+N: Zweitens denkst du. Du denkst, so fest du kannst: Hilfe. [p0.4]
+N: Über dir leuchtet das Wort Hilfe. Es ist so groß wie eine Streichholzschachtel. [p0.4]
+DU: Größer!
+N: Willst du es zeigen, bleibt es klein. Das ist die Regel. Kein Mensch versteckt ein Hilfe. [p0.5]
+N: Drittens kriechst du. In der Reihe geht das gut. Quer nicht. Zwischen zwei Pflanzen sind fünfzehn Zentimeter Platz. Dein Kopf hat sechzehn. [p0.4]
+N: Also kannst du nur längs. [p0.3]
+N: Längs fährt aber auch der Mähdrescher. [p1.0]
+
+## 17 abgemacht
+N: Zehn Minuten vorher, an der Wurstbude. Frau Becker hält Papa am Ärmel fest.
+BECKER: Haben Sie das nicht gesehen? Da oben?
+PAPA: Ich gucke da nicht hin.
+BECKER: Alle gucken da hin.
+PAPA: Ich nicht. Das ist abgemacht. [p0.4]
+BECKER: Mit wem denn? [p0.8]
+N: Mit einem Kind, das vier war. [p0.6]
+N: Papas Geburtstag. Der Kuchen so groß wie ein Traktorreifen. Die ganze Straße steht da und guckt.
+DU: Nicht gucken! [p0.4]
+N: Alle gucken. Einer nicht. Einer nimmt seine Mütze und zieht den Schirm runter, bis er nur noch deine Schuhe sieht. [p0.6]
+PAPA: Ich gucke nicht. Erst wenn du sagst, ich darf.
+DU: Abgemacht?
+PAPA: Abgemacht. [p1.0]
+N: Du hast es am nächsten Tag vergessen. Du warst vier. [p0.5]
+N: Er nicht. [p1.2]
+BECKER: Neun Jahre? Sie sind gegen meinen Briefkasten gelaufen!
+PAPA: Einer muss den Kopf ja mal in Ruhe lassen. [p0.6]
+BECKER: Und woher wissen Sie dann, was los ist?
+PAPA: Ich frage jeden Abend. [p0.4]
+BECKER: Und?
+PAPA: Nix. [p1.0]
+BECKER: Vorhin war das aber ein sehr großes Nix. [p0.6]
+N: Papa guckt fast hoch. Dann guckt er auf die Uhr. Eine Bahn noch, vor dem Regen. Danach fragt er noch mal. [p0.8]
+
+## 18 licht
+N: Über dem Mais wird es hell. Sechs Scheinwerfer. Der Boden zittert, und die Körner tanzen vor deiner Nase. [p0.4]
+N: Er fährt sechs Kilometer pro Stunde. Zu dir sind es zweihundert Meter. Das macht zwei Minuten. [p0.4]
+DU: Halt! Hier ist wer! [p0.3]
+N: Er sieht nur Mais. So ein Feld ist von oben zu wie ein Teppich. [p0.4]
+N: Denk nach. Was du zeigen willst, bleibt klein. Was du verstecken willst, wird riesig. [p0.6]
+N: Also musst du was verstecken. Das Schlimmste, was du hast. Etwas, was Papa auf gar keinen Fall sehen darf. [p0.8]
+N: Da musst du nicht lange suchen. [p0.5]
+DU: Nicht an Papa denken. Nicht an Papa denken. [p0.3]
+N: Und der Deckel geht drauf. [p0.6]
+
+## 19 dreissigmeter
+N: Zuerst gucken zwei Ohren aus dem Mais. Dann ein Kopf. Dann Schultern, breit wie ein Haus. [p0.4]
+N: Zehn Meter Eisbär. Zwanzig. Dreißig. Es wird so hell, dass im Ort die Hähne anfangen. [p0.6]
+N: Noch hundert Meter. [p0.3]
+N: Vorne in der Kabine sieht Papa ein Leuchten am Rand von seiner Mütze. Das Leuchten kennt er. [p0.4]
+N: Und er macht das, was er seit neun Jahren macht. [p0.6]
+N: Er zieht den Schirm runter. [p1.0]
+DU: Nein! Nein, nein, nein!
+N: Du hast Angst. Der Bär wird größer. Papa zieht den Schirm noch tiefer. [p0.6]
+N: Drüben auf dem Fest springen dreihundert Leute auf.
+BUERGERMEISTER: Zugabe!
+BECKER: Im Sommer war er dünner. [p0.5]
+N: Nur eine klatscht nicht. Jule guckt auf die Bühne. Da steht dein Hocker. Er ist leer. [p0.8]
+
+## 20 beiihnen
+N: Mama hat das Funkgerät dabei, für den Kuchen. Jule reißt es ihr aus der Tasche. Noch vierzig Meter.
+JULE: Küche an Mais!
+PAPA: Mais hört. Du bist nicht die Küche.
+JULE: Gucken Sie hoch!
+PAPA: Mach ich nicht. [p0.2]
+JULE: Da steht ein Eisbär!
+PAPA: Das geht mich nichts an. Das ist abgemacht. [p0.3]
+N: Zwanzig Meter. Der Mais vor dir fällt um. Reihe für Reihe. [p0.3]
+JULE: Der steht aber nicht bei uns. [p0.3]
+JULE: Der steht bei Ihnen. [p1.2]
+
+## 21 hochgucken
+N: Zwanzig Tonnen bremsen. [p0.6]
+N: Der letzte Halm kippt um. Dahinter ist Licht. Und dahinter dein Schuh. [p0.4]
+N: Ein Meter vierzig. [p1.2]
+N: Der Motor geht aus. Zum ersten Mal seit heute Nachmittag ist es still auf dem Feld. [p0.6]
+N: Papa kommt die Leiter runter. Er nimmt drei Stufen auf einmal, und die letzte verfehlt er. Dann steht er vor dir, mit dem Schirm im Gesicht. [p0.4]
+PAPA: Größe neununddreißig. Du bist es. [p0.5]
+JULE: Mais? Mais, bitte kommen!
+PAPA: Mais hört. Ist noch alles dran. [p0.6]
+N: Er guckt deinen Schuh an. Den Knöchel. Das Knie. Den Ellbogen. Am Kinn hört er auf. [p0.6]
+N: Er atmet ziemlich schnell. Trotzdem fragt er, was er immer fragt.
+PAPA: Und? Was denkst du? [p1.4]
+N: Neun Jahre lang hast du darauf dasselbe gesagt. [p0.8]
+DU: Guck hoch. [p0.6]
+PAPA: Darf ich? [p0.6]
+DU: Ja. [p1.0]
+N: Zwei Finger an den Schirm. [p0.8]
+N: Hoch. [p2.0]
+N: Der Bär ist weg. Da oben steht nur noch er selbst. Mütze im Gesicht. Und davor ein Kind mit einer Zeichnung. [p1.4]
+PAPA: Das sind ja meine Schuhe. [p0.8]
+DU: Du guckst mich nie an. [p1.0]
+PAPA: Du hast gesagt, nicht gucken. [p0.4]
+DU: Wann?
+PAPA: An meinem Geburtstag. Da warst du vier. [p1.0]
+DU: Das weiß ich gar nicht mehr. [p0.5]
+PAPA: Ich schon. [p1.4]
+N: Er setzt sich zu dir in den Dreck. Und jetzt guckt er. Nicht nach oben. Er guckt dahin, wo dein Gesicht ist. [p0.8]
+PAPA: Seit wann hast du Sommersprossen?
+DU: Seit der zweiten Klasse. [p0.6]
+PAPA: Stehen dir. [p1.0]
+N: Das Bild über dir wird kleiner. Wie ein Haus. Wie ein Tisch. Wie ein Apfel. Dann geht es aus. [p0.6]
+DU: Was ist da jetzt? [p0.5]
+PAPA: Nix. [p0.4]
+N: Und diesmal stimmt es. [p1.4]
+
+## 22 nachhauseweg
+N: Er trägt dich nach Hause. Es fängt an zu regnen, und der halbe Mais steht noch. [p0.4]
+MAMA: Küche an Mais. Wo bleibt ihr?
+PAPA: Mais hört. Wir reden gerade. [p0.6]
+N: Du erzählst ihm alles. Den Drachen. Die Vase. Den Ersatzärmel. Neun Jahre dauern bis zur Haustür, und ihr geht zwei Mal um den Block. [p0.6]
+N: An der ersten Laterne ist der Lack ab. An der zweiten auch. Immer genau so hoch wie Papas Nase. [p0.5]
+N: Es sind elf Laternen. [p0.4]
+DU: Tat das weh?
+PAPA: Nur die erste. [p1.0]
+DU: Und Mau-Mau?
+PAPA: Was ist mit Mau-Mau?
+DU: Alle gucken in meine Karten. Alle gewinnen. [p0.4]
+PAPA: Ich spiel halt schlecht. [p1.0]
+
+## 23 epilog
+N: Das Kopfkino hat jetzt sonntags zu. Frau Becker fragt manchmal über den Zaun.
+BECKER: Und was macht der Drache?
+DU: Geht so. Die Schwester zieht aus.
+BECKER: Setz dich. Erzähl. [p0.6]
+N: Freitags verlierst du beim Mau-Mau. Jetzt guckt Papa auch. [p0.4]
+PAPA: Mau-Mau! Ha! [p0.6]
+N: Und Aua sagt er nur noch selten. Jetzt guckt er nach oben und tritt dafür in Eimer. [p0.7]
+N: Im März kommt ihr zusammen vom Bus. Da geht über dir ein Licht an. Weißes Fell. Zwei Ohren. Er ist so groß wie die Bushaltestelle. [p0.5]
+PAPA: Da oben ist ein Bär. [p0.5]
+N: Morgen hat Papa Geburtstag. Im Schrank steht ein Kuchen. [p0.6]
+DU: Nicht gucken! [p0.6]
+N: Zwei Finger an den Schirm. Runter. [p0.5]
+PAPA: Ich guck ja gar nicht. [p0.8]
+N: Die zwölfte Laterne ist ganz neu. [p0.4]
+PAPA: Aua.
+
+# Titel 1: Was wäre, wenn JEDER deine GEDANKEN sehen kann?
+# Titel 2: ALLE sehen, was du denkst… nur EINER guckt nie hin
+# Titel 3: Je mehr du es VERSTECKST, desto GRÖSSER wird es
+# Thumbnail: Dein Kopf ist aufgeklappt wie eine Keksdose, ein Eisbär klettert heraus und hält sich den Finger vor den Mund; du hältst mit beiden Händen den Deckel fest; hinten zieht Papa sich die Mütze ins Gesicht. Text: NICHT GUCKEN!
