@@ -82,3 +82,8 @@ Kein schwarzes oder stehendes Schlussbild. Das Video endet direkt nach dem letzt
   6. Kapitelzeiten aus `kapitel_neu.txt` in `BESCHREIBUNG.txt` und Metricool übernehmen.
 - `pc`-Szene (dafür/dagegen) liegt in `neu_szenen.js`, eigene Überschriften mit `h=['…','…']`.
 - Vor dem Rendern alte Teile löschen, weil sich Bildrate und Länge geändert haben.
+
+## 3D-Welten und Vorschaubilder (27.12.2026, über die Videozentrale von Ali weitergegeben; nur neue Videos)
+- Vor dem Bauen je Szene festlegen, welche Techniken aus `REGELN_WELT3D.md` sie braucht. Fast immer: Material, feine Rillen, Hände und Füße richtig auf ihrem Platz. Höchstens 3 Blitze pro Sekunde.
+- Vorschaubild: eine Idee aus `REGELN_VORSCHAUBILDER.md`, bei Mordakte nur 2 (eine Figur in Farbe, Rest grau), 4 (Blick von oben mit Uhrzeit) oder 6 (Zeitung). Alis direkte Vorgaben in CLAUDE.md gehen vor: nur echte Fotos, sein eigener Stil, helles Gelb.
+- `sh kurz_anfang.sh <short>`: nur den Anfang eines fertigen Shorts austauschen (erst `plan.json` ändern), Rest bleibt gleich.

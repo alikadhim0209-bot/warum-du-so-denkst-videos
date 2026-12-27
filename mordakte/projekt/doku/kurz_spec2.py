@@ -25,7 +25,7 @@ dj4=dict(film='djatlow',mus='c',titel='Djatlow-Pass, 1959',haken=['67 JAHRE.','K
  FO('Und jetzt','auspija',z0=1.05,z1=1.15,t='In dieser Gegend',t2='Tal der Auspija, 2015'),D3('GIFTIGES GAS','hang','gehen',3,20,amb='sturm'),D3('nach einem','hang','nacht',9,dreh=[-.1,.14,-.1,.22],amb='sturm'),
  D3('Fachleute widersprechen','buero','akten',8),D3('Wer hat','hang','gehen',13,20,amb='sturm'),D3('Die ganze','hang','nacht',3)]),
 fl1=dict(film='flannan',mus='a',titel='Die Flannan-Inseln, 1900',haken=['DREI MÄNNER.','EINFACH WEG.'],shots=[
- D3('Die Uhr','kueche','leer',3,snd=[['tick',0,.5],['tick',.6,.5]]),D3('Der Kamin','kueche','leer',9,dreh=[.1,-.06]),D3('Und die','turm','dunkel',4,amb='wind',snd=[['boom','WEG',.5]]),
+ D3('Die Uhr','kueche','tuer',2,snd=[['tick',0,.5],['tick',.6,.5]]),D3('Der Kamin','kueche','leer',9,dreh=[.1,-.06]),D3('Und die','turm','dunkel',4,amb='wind',snd=[['boom','WEG',.5]]),
  FO('Schottland','anfahrt',z0=1.02,z1=1.15,t='Eilean Mòr',t2='die echte Insel'),D3('Ein Schiff','see','tag',2,amb='see'),D3('Niemand winkt','treppe','leer',3,amb='wind'),D3('Der Kapitän','see','tag',9,amb='see',snd=[['whoosh','RAKETE',.6]]),D3('Nichts','turm','tag',8,amb='wind'),
  D3('Ein Mann','treppe','moore',2,amb='wind',snd=[['schritte_kies',0,.5,2.5]]),FO('hinauf zum','turm',voll=False,t='Der echte Leuchtturm'),D3('Das Tor','turm','ankunft',4,amb='wind'),D3('Die Tür','kueche','tuer',2,snd=[['tuer_knarrt',0,.5,2]]),
  D3('Drinnen sind','kueche','betten',3),D3('Aber die','kueche','leer',5),D3('Drei Wärter','treppe','abschied',3,amb='wind'),FO('von einer','west',z0=1.05,z1=1.2,t='Der westliche Landeplatz'),
