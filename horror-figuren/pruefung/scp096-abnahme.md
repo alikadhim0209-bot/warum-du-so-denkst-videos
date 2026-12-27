@@ -10,13 +10,13 @@ Geprüft am ganzen Film (2:11,2). Hand- und Bewegungsszenen als dichte Bildfolge
 
 **Zweite Runde (nach Durchsicht im Horror-Chat):**
 - 0:24 bis 0:26, Dia einsetzen: Handgelenk gerade, Daumen und Zeigefinger halten den Rahmen an beiden Seiten, übrige Finger eingerollt, die Hand geht danach ruhig nach oben weg. Handprüfung bestanden (`scp096-einsetzen.jpg`).
-- 1:44 bis 1:46, Handy: Sie greift es jetzt sichtbar vom Tisch und hebt es an, halbweit statt Nahaufnahme (`scp096-handy-aufnehmen.jpg`).
+- 1:44 bis 1:46, Handy: Griff neu gebaut. Daumen an der vorderen langen Kante, Zeige-, Mittel- und Ringfinger nebeneinander an der hinteren. Erst schließt sich die Hand (gut 0,2 s, das Handy liegt still), dann hebt sie es an und der Bildschirm dreht sich zu ihrem Gesicht. Die linke Hand liegt durchgehend auf dem Tisch. Schnitt jetzt bei 1:45,6 statt 1:45,9 (`scp096-handy-aufnehmen.jpg`).
 - 1:56 bis 2:00, Sitzen: Kamera tief von schräg vorn, Beine und Hände vorn, Kopf auf den Knien, Blut und Blindenstock im Bild (`scp096-sitzen.jpg`).
 - Griff-, Hand- und Laufprüfung danach wiederholt: Griff- und Laufprüfung am ganzen Film, Handprüfung an den geänderten Stellen. Ton unverändert.
 
 | Nr. | Ergebnis | Anmerkung |
 |---|---|---|
-| 1 | offen (klein) | 0:22,3 bis 0:22,5 tippt der Daumen rechnerisch 4 bis 6 mm in den Handyrand, 1:47,5 ein Finger 6 mm. Beim Zugreifen meldet die Handprüfung außerdem Überschneidungen: Fernbedienung 0:00 bis 0:10 (bis 12 mm), Dia im Schlitz 0:17 und 1:39 (19 bis 31 mm), Fenstergriff 0:38 (6 mm), Riegel 1:34 (10 mm), Hände des Wesens im Gesicht 2:06 bis 2:10 (16 mm), Aufnehmen des Handys 1:45 (3 einzelne Hautpunkte, bis 9 mm an der Kante). In den Bildern umschließen die Finger das Ding, ein Finger kommt nirgends auf der anderen Seite heraus. |
+| 1 | offen (klein) | 0:22,3 bis 0:22,5 tippt der Daumen rechnerisch 4 bis 6 mm in den Handyrand, 1:47,5 ein Finger 6 mm. Beim Zugreifen meldet die Handprüfung außerdem Überschneidungen: Fernbedienung 0:00 bis 0:10 (bis 12 mm), Dia im Schlitz 0:17 und 1:39 (19 bis 31 mm), Fenstergriff 0:38 (6 mm), Riegel 1:34 (10 mm), Hände des Wesens im Gesicht 2:06 bis 2:10 (16 mm), Aufnehmen des Handys 1:45 (Gehäuse höchstens 2,9 mm im letzten Bild vor dem Schnitt; die gemeldeten 8,9 mm sind ein Fehlalarm, weil das Handy schräg liegt und die Finger neben der Kante mitgezählt werden). In den Bildern umschließen die Finger das Ding, ein Finger kommt nirgends auf der anderen Seite heraus. |
 | 2 | gut | Fernbedienung, Dia, Nadel, Handy, Riegel |
 | 3 | gut | 0:22 und 0:24 behoben. Am Fenstergriff (0:38 bis 0:40) ist das Gelenk leicht angewinkelt, wie beim echten Drehen. |
 | 4 | kommt nicht vor | niemand zeigt jemandem das Handy |
@@ -28,7 +28,7 @@ Geprüft am ganzen Film (2:11,2). Hand- und Bewegungsszenen als dichte Bildfolge
 | 10 | kommt nicht vor | Schlüssel steckt nur |
 | 11 | gut | Dia 0:17 und 1:39, Nadel 1:09, Handy 1:45: Hand kommt, greift, dann erst bewegt es sich |
 | 12 | gut | Die Laufprüfung meldet 1:24 und 1:25 den Fuß beim Rennen im Schnee, in der Bildfolge sitzt der Tritt. |
-| 13 | gut | Behoben: 1:44 bis 1:46 nimmt sie das Handy sichtbar vom Tisch. Das Umgreifen auf die Haltehand liegt im Schnitt bei 1:45,9, und das Handy liegt in dieser Einstellung etwa 20 cm näher bei ihr als in der Nahaufnahme davor. |
+| 13 | gut | Behoben: 1:44 bis 1:46 nimmt sie das Handy sichtbar vom Tisch. Das Umgreifen auf die Haltehand liegt im Schnitt bei 1:45,6, und das Handy liegt in dieser Einstellung etwa 20 cm näher bei ihr als in der Nahaufnahme davor. |
 | 14 | gut | Fenster 0:38, Riegel 1:34 |
 | 15 | gut | Sitzen 1:56 bis 2:07. Bei 1:56 bis 2:00 sitzt es um 58 Grad gedreht (damit Beine vorn und Blut im Bild sind), ab 2:02 schaut es zur Wand. Dazwischen liegt das Handybild. |
 | 16 | gut | 0:27, 1:36 |
