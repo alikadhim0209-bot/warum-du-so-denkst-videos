@@ -26,12 +26,14 @@ def bauen():
     schneiden(SY)
     # Flurseite ohne Klinke und Beschlag: aussen gibt es nur das Vierkantloch (innen bleibt die Klinke)
     import bmesh
+    platte, griff = [], []
     bpy.context.view_layer.update()
     for o in [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.data.vertices]:
         V = [o.matrix_world @ v.co for v in o.data.vertices]
         if min(v.x for v in V) < -.2 or max(v.x for v in V) > .2 or max(v.x for v in V) < -.02 or min(v.y for v in V) < -.6 or max(v.z for v in V) > 1.25 or min(v.z for v in V) < .8:
             continue
         print('KLINKE', o.name, len(V), [round(f(v[i] for v in V), 3) for i in range(3) for f in (min, max)], flush=True)
+        platte += [v for v in V if -.029 < v.x < -.012]; griff += [v for v in V if v.x > 0]
         bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
         bmesh.ops.delete(bm, geom=[bm.verts[i] for i, v in enumerate(V) if v.x > -.029], context='VERTS'); bm.to_mesh(o.data); bm.free()
     sm = mat(SCHNITT, .8)                                              # saubere Schnittflaechen der Wand, des Rahmens und des Tuerblatts (4 mm vor dem Schnitt)
@@ -39,6 +41,9 @@ def bauen():
     kiste(-.05, -.028, .008, .044, .064, 1.99, mat('#66854c', .6), 0); kiste(-.05, -.058, -.32, .1, .124, .325, sm, 0)
     kiste((NX0 + FX) / 2, -.012, -.2, FX - NX0, .034, .199, sm, 0)      # Bodenkante: deckt die offenen Dielenfugen
     kiste(1.05, -.0, -.001, .86, .012, .0155, mat('#2f6b5c', .9), 0); kiste(-2.0, -.0, -.001, 1.52, .012, .0155, mat('#a8433c', .9), 0)      # Kanten von Laeufer und Teppich
+    if platte and griff:                                                 # Vierkantloch, 9 mm, im gedachten Mittelpunkt des Beschlags
+        ly, lz = (min(v.y for v in platte) + max(v.y for v in platte)) / 2, sum(v.z for v in griff) / len(griff)
+        print('LOCH', round(ly, 3), round(lz, 3), flush=True); kiste(-.0285, ly, lz - .0045, .003, .009, .009, mat('#1c1420', .9), 0)
     for x0, x1 in ((FX + .1, FX + 3), (NX0 - 3, NX0 - .1)):                              # Mauer neben beiden Raeumen
         kiste((x0 + x1) / 2, -.2, -.6, x1 - x0, .4, 4.2, mat(SCHNITT, .8), 0)
     # Licht: beide Seiten warm, links eine Spur heller Flur, rechts Werkstattlampe; dazu weiches Licht von vorn
