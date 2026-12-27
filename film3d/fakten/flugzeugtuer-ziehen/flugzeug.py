@@ -132,7 +132,7 @@ def baeume(P, z=0., gross=1., blaetter=7):
     g = np.random.RandomState(9); v, f = _ikos(1); V_, F_ = [], []; m = 0
     for x, y in P:
         h = gross*g.uniform(3.2, 8.5); r = h*g.uniform(.30, .42)
-        for j in range(blaetter): a, q = g.uniform(0, 6.28), math.sqrt(g.uniform(0, 1))*r*.75; s = r*g.uniform(.38, .68)*(7/blaetter)**.45; V_.append(v*(1+.35*g.uniform(-1, 1, (len(v), 1)))*np.array((s, s, s*g.uniform(.7, 1.05)))+np.array((x+q*math.cos(a), y+q*math.sin(a), z+h*g.uniform(.38, .85)))); F_.append(f+m); m += len(v)
+        for j in range(blaetter): a, q = g.uniform(0, 6.28), math.sqrt(g.uniform(0, 1))*r*.75; s = r*g.uniform(.38, .68)*(7/blaetter)**.45; V_.append(v*(1+.35*g.uniform(-1, 1, (len(v), 1)))*np.array((s, s, s*g.uniform(.7, 1.05)))+np.array((x+q*math.cos(a), y+q*math.sin(a), z+h*g.uniform(.14, .85)))); F_.append(f+m); m += len(v)
     return K._mesh('baeume', np.concatenate(V_), np.concatenate(F_), mat('laub2', '#3a4a2a', .95, relief=1., korn=1.6, fleck=.8, fleck_farbe='#66703f'))
 def dunst(name, farbe=(.60, .70, .82), weit=1500.):
     """Luft zwischen Kamera und Boden: ferne Teile werden heller und blauer"""
