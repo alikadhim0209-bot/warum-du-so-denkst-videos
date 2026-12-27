@@ -5,7 +5,8 @@ module.exports = (S, T) => {
   const DU = 'du13sr', VORN = -90;
 
   // ---------- eigene Requisiten ----------
-  P.reg('e6a_hook_auto', (c, o, t) => { c.scale(o.q || 1, 1); for (const [w, h, d] of [[900, 62, .22], [820, 34, .34]]) { c.beginPath(); c.ellipse(0, -4, w, h, 0, 0, 7); c.fillStyle = `rgba(24,20,60,${d})`; c.fill(); } if (o.nick) { c.translate(500, 0); c.rotate(o.nick * Math.PI / 180); c.translate(-500, 0); } P.draw(c, 'e6_auto', o, t); }); // q = Verkuerzung in der Kurve, negativ = faehrt nach links
+  const reifen = (c, x, w) => { shape(c, ell(x, -146, 146), '#33344e', { lw: 10, shW: 36 }); shape(c, ell(x, -146, 82), '#dfe4ee', { lw: 7, shW: 10 }); for (let i = 0; i < 5; i++) { const a = w + i * 1.2566; c.beginPath(); c.arc(x + Math.cos(a) * 50, -146 + Math.sin(a) * 50, 11.7, 0, 7); c.fillStyle = col(INK); c.fill(); } }; // Raeder wie in e6_auto: bleiben beim Bremsnicken auf der Strasse, nur die Karosserie neigt sich
+  P.reg('e6a_hook_auto', (c, o, t) => { c.scale(o.q || 1, 1); for (const [w, h, d] of [[900, 62, .22], [820, 34, .34]]) { c.beginPath(); c.ellipse(0, -4, w, h, 0, 0, 7); c.fillStyle = `rgba(24,20,60,${d})`; c.fill(); } if (o.fest) { for (const [x, y, w, h, d] of [[0, -14, 660, 40, .5], [-520, -2, 150, 17, .75], [520, -2, 150, 17, .75]]) { c.beginPath(); c.ellipse(x, y, w, h, 0, 0, 7); c.fillStyle = `rgba(20,14,48,${d})`; c.fill(); } } if (!o.nick) return P.draw(c, 'e6_auto', o, t); c.save(); c.beginPath(); c.rect(-1500, -2000, 3000, 1895); c.clip(); c.translate(0, -200); c.rotate(o.nick * Math.PI / 180); c.translate(0, 200); P.draw(c, 'e6_auto', o, t); for (const x of [-520, 520]) { c.beginPath(); c.arc(x, -150, 170, Math.PI, 0); c.lineTo(x + 170, -147); c.lineTo(x - 170, -147); c.fillStyle = col('#33344e'); c.fill(); } c.restore(); for (const x of [-520, 520]) reifen(c, x, o.rad || 0); }); // q = Verkuerzung in der Kurve, negativ = faehrt nach links
   P.reg('e6a_hook_uhr', c => { shape(c, rr(-15, -34, 30, 68, 8), '#33344e', { lw: 6, sh: false }); shape(c, ell(0, 0, 27), '#fffdf4', { lw: 7, sh: false }); line(c, [[0, 0], [-10, 9]], 7); line(c, [[0, 0], [-19, 8]], 5, '#e2453a'); });
 
   P.reg('e6a_hook_schatten', (c, o) => { const w = o.w || 60; for (const [q, a] of [[1, .25], [.8, .4]]) { c.beginPath(); c.ellipse(0, 0, w * q, (o.h || 14) * q, 0, 0, 7); c.fillStyle = `rgba(24,16,50,${a})`; c.fill(); } }); // Kontaktschatten direkt an der Sohle
@@ -21,6 +22,7 @@ module.exports = (S, T) => {
   const RI = 16.5, RA = 19.5, CX = .6, CY = 10, NI = 24, NA = 28, G = .82, V = 5.2;
   const FAHR = ['fahrer1', 'fahrer2', 'fahrer3', 'fahrer4', 'fahrer5', 'fahrer6'], F = H.AUTOF.filter(f => f !== '#e2453a');
   const ort = (s, R) => [CX + R * Math.sin(s / R), CY - R * Math.cos(s / R)];
+  const NICK = t => [[0, 0], [t, 0], [t + .2, 1.8, 'out'], [t + .48, 1.8], [t + .68, -.5, 'io'], [t + .9, 0, 'io']]; // Bremsnicken: taucht ein, solange gebremst wird, federt beim Stehen zurueck
   const weg = (t, v, stop) => { if (stop === undefined || t < stop) return v * t; const d = .5, u = Math.min(d, t - stop); return v * stop + v * (u - u * u / (2 * d)); };
   const auto = (k, s, R, o = {}) => {
     const f = s / R; if (f < -1.9 || f > 2.1) return; const p = ort(s, R), z = k.p3(p[0], p[1], .8); if (z.z < 1.3 || z.x < -3 * z.ppm || z.x > 1920 + 3 * z.ppm) return;
@@ -30,10 +32,10 @@ module.exports = (S, T) => {
   };
   // rot: Bogenmeter des roten Autos bei t = 0 (0 = genau vor der Haustuer), v: m/s, stop: Bremszeitpunkt, innen/aussen: Versatz oder null (leer), ohne: (Spur, s) => true laesst weg
   const verkehr = (k, o = {}) => {
-    const { rot = 60, v = V, stop, innen = 1.7, aussen = 1, ohne = () => false, roto = {}, je = () => ({}), nick } = o, d = weg(k.t, v, stop), roll = stop !== undefined && k.t > stop ? { rad: d * 2.2, bremst: 1 } : { rad: d * 2.2 };
+    const { rot = 60, v = V, stop, innen = 1.7, aussen = 1, ohne = () => false, roto = {}, je = () => ({}), nick, fest } = o, d = weg(k.t, v, stop), roll = { rad: d * 2.2, ...(fest ? { fest } : {}), ...(stop !== undefined && k.t > stop ? { bremst: 1 } : {}) }; // fest: dunkler Kontaktschatten unter den Raedern
     const spur = (n, R, s0, wer) => { const U = 2 * Math.PI * R, sp = U / n; for (let i = 0; i < n; i++) { if (wer && !i) continue; let s = s0 + i * sp + (rnd(i + (wer ? 40 : 0)) - .5) * .5; s = ((s + U / 2) % U + U) % U - U / 2; if (ohne(R, s)) continue; s += d; if (s > U / 2) s -= U;
-      const t0 = nick !== undefined ? nick + Math.max(0, Math.min(1, (s + 7) / 14)) * 1.0 + (wer ? .2 : 0) : 0;
-      auto(k, s, R, { f: F[(i * 3 + (wer ? 1 : 0)) % F.length], fahrer: FAHR[(i * 5 + (wer ? 2 : 0)) % 6], ...roll, ...(nick !== undefined ? { nick: [[0, 0], [t0, 0], [t0 + .12, 6.5, 'out'], [t0 + .36, 0, 'io']] } : {}), ...je(R, s, i) }); } };
+      const t0 = nick !== undefined ? nick + (i % 3) * .05 + (wer ? .04 : 0) : 0;
+      auto(k, s, R, { f: F[(i * 3 + (wer ? 1 : 0)) % F.length], fahrer: FAHR[(i * 5 + (wer ? 2 : 0)) % 6], ...roll, ...(nick !== undefined ? { nick: NICK(t0) } : {}), ...je(R, s, i) }); } };
     if (innen !== null) spur(NI, RI, innen, 0); if (aussen !== null) spur(NA, RA, rot, 1);
     return rot === null ? null : auto(k, rot + d, RA, { f: '#e2453a', fahrer: 'schirip', ...roll, ...roto });
   };
@@ -46,7 +48,13 @@ module.exports = (S, T) => {
   const matti = (k, o = {}) => A(k, 'matti', 'mattifenster', VORN, { emo: 'neutral', ...o });
 
   // ==================== 1-2: Dasselbe Haus, dieselbe Kamera, anderer Boden ====================
-  Z(1, 'eis_t_tot', k => { k.sfx('wind', 0, .3); k.prop('e6_robbe', { welt: [6.7, -2.2], flip: true, zu: k.t > .7 && k.t < .82 ? 1 : 0, look: [Math.sin(k.t * .9), 0] }); /* wie Kapitel 12 */ du(k); H.schnee(k, 110); }, { mood: 'neugierig' });
+  // Bild 1: DU gross in der Haustuer, bibbert, schaut vom Eis auf in die Kamera; bei "waere" die Totale
+  const kalt = { L: [-.3, .3, 'fist', 0, 'front', undefined, .8], R: [-.3, .42, 'fist', 0, 'front', undefined, .8] };
+  Z(1, 'eis_t_tuer', k => { k.sfx('wind', 0, .3); const z = Math.sin(k.t * 46);
+    const d = du(k, { emo: 'scared', arms: kalt, lean: 1.2 * z, tilt: 1.6 * z, pitch: [[0, .12], [.3, 0, 'out']], look: [[0, 0, .5], [.12, 0, .5], [.26, 0, 0, 'out']] });
+    k.draw(c => { const u = (k.t + .12) / .7; if (u > 1) return; for (const [x, y, q] of [[-.5, .1, .7], [0, -.15, 1], [.55, .1, .6]]) { const r = d.r * (.14 + .2 * u); c.beginPath(); c.arc(d.head[0] + d.r * (1.0 + .8 * u) + x * r, d.head[1] + d.r * (.55 - .2 * u) + y * r, r * q, 0, 7); c.fillStyle = `rgba(255,255,255,${.85 * (1 - u * u)})`; c.fill(); } }); // Atem
+    H.schnee(k, 60); }, { mood: 'neugierig', cam: [960, 520, 1.18] });
+  Z([1, 'wäre'], 'eis_t_tot', k => { k.prop('e6_robbe', { welt: [6.7, -2.2], flip: true, zu: k.t > .7 && k.t < .82 ? 1 : 0, look: [Math.sin(k.t * .9), 0] }); /* wie Kapitel 12 */ du(k); H.schnee(k, 110); });
   Z([1, 'dein'], 'strand_t_tot', k => { k.sfx('whoosh', 0, .3); du(k); sand(k); moewe(k, 1330, 1760, 330, 1.1); });
   Z([1, 'Nacht'], 'stadion_m_tot', k => { k.sfx('whoosh', 0, .3); sprenger(k, 330, 960, 260, 0); sprenger(k, 1610, 930, 230, 1.6); du(k, { kopf: [[0, 0], [.12, 0], [.5, 68]], look: [[0, 0, 0], [.1, .8, 0]] }); });
   Z(2, 'kreisel_t_tot', k => { k.sfx('engine', 0, .5); du(k, { kopf: 0 }); verkehr(k, { rot: 45, innen: 2.6, aussen: 1 }); });
@@ -71,18 +79,18 @@ module.exports = (S, T) => {
   Z([5, 'vielleicht'], 'kreisel_t_halb', k => { k.sfx('engine', 0, .5); du(k, { kopf: 20 }); mama(k, { emo: 'neutral', kopf: [[0, -25], [1.1, 5]] }); verkehr(k, { rot: 60, innen: null });
     auto(k, -7.6 + 3.2 * k.t, RI, { f: '#e2453a', fahrer: 'schirip', rad: k.t * 8, fw: [[0, 85], [.35, 85], [.9, 128]] }); });
   Z(6, 'kreisel_t_quer', k => { mama(k, { arm: [[0, { L: [-.14, .52, 'grip', 0, 'front', undefined, .8], R: [-.1, .2, 'grip', 0, 'front', undefined, .8] }], [.7, { L: [-.14, .52, 'grip', 0, 'front', undefined, .8], R: [.75, -.1, 'grip', 0, 'front', undefined, .5] }]], kopf: [[0, 0], [1.6, 45]] });
-    du(k, { kopf: [[0, 0], [1.4, 45]] }); verkehr(k, { rot: -.6, v: 3.6, innen: null, ohne: (R, s) => s < 0 && s > -12, roto: { fw: 100 } }); });
+    du(k, { kopf: [[0, 0], [1.4, 45]] }); verkehr(k, { fest: 1, rot: -.6, v: 3.6, innen: null, ohne: (R, s) => s < 0 && s > -12, roto: { fw: 100 } }); });
   Z([6, 'Nach'], 'kreisel_t_tot', k => { k.sfx('engine', 0, .4); du(k); mama(k); verkehr(k, { rot: -7.5, innen: null, v: 4.6 }); });
-  Z(7, 'kreisel_t_quer', k => { du(k); mama(k); verkehr(k, { rot: -1.2, v: 1.1, innen: null, roto: { fw: 48, fpose: { emo: 'deadpan', noblink: true, talk: H.stimme(k, 'SCHIRI') } } }); }, { weg: .5, cam: [960, 560, 1.15] });
+  Z(7, 'kreisel_t_quer', k => { du(k); mama(k); verkehr(k, { fest: 1, rot: -1.2, v: 1.1, innen: null, roto: { fw: 48, fpose: { emo: 'deadpan', noblink: true, talk: H.stimme(k, 'SCHIRI') } } }); }, { weg: .5, cam: [960, 560, 1.15] });
   Z(8, 'kreisel_t_kfen', k => { mama(k, { noblink: true, kopf: [[0, 5], [1.08, 58]], look: [[0, 0, 0], [1, .8, 0]] }); });
   Z(9, 'kreisel_t_halb', k => { k.sfx('engine', 0, .5); du(k, { kopf: 20 }); mama(k, { emo: 'neutral', kopf: -20 }); verkehr(k, { rot: 60, innen: null }); auto(k, -7.8 + 3.4 * k.t, RI, { f: '#e2453a', fahrer: 'schirip', rad: k.t * 8, fw: 125 }); });
-  Z(10, 'kreisel_t_quer', k => { k.sfx('brake', .55, .7); du(k, { kopf: 15 }); mama(k); verkehr(k, { rot: -4.4, v: 4.2, stop: .75, innen: null, roto: { fw: 70, nick: [[0, 0], [.85, 0], [1.13, 5.5, 'out'], [1.5, 0, 'io']], fpose: { emo: 'deadpan', noblink: true } } }); }, { weg: .5 });
-  Z([10, 'Sechzig'], 'kreisel_t_tot', k => { k.sfx('brake', 0, .5); k.sfx('skid', .15, .3); du(k); mama(k, { ruehr: 0, arm: { x: -.12, y: [[0, .2]] && .16 + .06 * Math.sin(Math.min(1, k.t / 1.4) * 9) } }); verkehr(k, { rot: 1.2, v: 3, stop: 0, nick: .15, roto: { nick: [[0, 0], [1.0, 0], [1.12, 6.5, 'out'], [1.38, 0, 'io']] } }); });
+  Z(10, 'kreisel_t_quer', k => { k.sfx('brake', .55, .7); du(k, { kopf: 15 }); mama(k); verkehr(k, { rot: -4.4, v: 4.2, stop: .75, innen: null, fest: 1, roto: { fw: 70, nick: NICK(.77), fpose: { emo: 'deadpan', noblink: true } } }); }, { weg: .5 });
+  Z([10, 'Sechzig'], 'kreisel_t_tot', k => { k.sfx('brake', 0, .5); k.sfx('skid', .15, .3); du(k); mama(k, { ruehr: 0, arm: { x: -.12, y: [[0, .2]] && .16 + .06 * Math.sin(Math.min(1, k.t / 1.4) * 9) } }); verkehr(k, { rot: 1.2, v: 3, stop: 0, nick: 0, fest: 1, roto: { nick: NICK(0) } }); });
   Z([10, 'Das'], 'kreisel_t_kfen', k => { k.sfx('swish', 0, .5); const m = mama(k, { ruehr: 0, arm: { x: .3, y: .5 }, kopf: 40, look: [.8, 0], noblink: true }), t1 = .8, u = k.t / t1; k.sfx('plopp', t1, .5);
     const X = 951, Y = 812, q = 1.25, x = -60 + (X + 60) * u, y = 760 + (Y + 45 - 760) * u - 4 * 420 * u * (1 - u); // X, Y = Mitte der Schuesseloeffnung im Bild (Kamera steht)
     if (u < 1) k.draw(c => { if (u > .6) { c.beginPath(); c.rect(-200, -400, 3000, Y + 400); c.ellipse(X, Y, 78, 15, 0, 0, 7); c.clip(); } const s = q * (2.1 - .85 * u); c.translate(x, y); c.scale(s, s); P.draw(c, 'e6_ei', { spin: 500 * u }, 0); }); // ab dem Rand hinter der Vorderwand
     const p = (k.t - t1) / .38; if (p > 0 && p < 1) k.draw(c => { for (const [w, h, g] of [[-34, 95, 1.1], [-9, 150, .7], [16, 70, .85], [41, 120, .6]]) { const q = g * (1 - .3 * p); shape(c, ell(X + w * (1 + 1.6 * p), Y - 1.7 * h * p * (1 - p), 10 * q, 12 * q), '#ffe9a8', { lw: 4, sh: false }); } }); }, { weg: .15 });
-  Z([10, 'und'], 'kreisel_t_quer', k => { mama(k, { ruehr: 0 }); verkehr(k, { rot: 5.2, v: 0, stop: 0, innen: 2.9, ohne: (R, s) => s > -3 && s < 1.2 });
+  Z([10, 'und'], 'kreisel_t_quer', k => { mama(k, { ruehr: 0 }); verkehr(k, { fest: 1, rot: 5.2, v: 0, stop: 0, innen: 2.9, ohne: (R, s) => s > -3 && s < 1.2 });
     A(k, DU, [[0, [-.35, -7.7]], [1.8, [-.62, -10.2], 'lin']], -97, { legs: 'walk', emo: 'smile', arms: [[0, 'walk'], [.45, { L: [.18, .93, 'relax'], R: [.5, -.62, 'open', 0, 'front', undefined, .3] }]] }); });
   Z([10, 'In'], 'kreisel_t_boden', k => { k.sfx('thud', .1, .5); k.sfx('thud', .6, .5); sohle(k, [[0, -.62, -9.15], [.75, -.1, -9.5, 'lin']], 125, { h: 26 }); A(k, DU, [[0, [-.62, -9.15]], [.75, [-.1, -9.5], 'lin']], -36, { legs: [[0, 'walk'], [.75, 'stand']], arms: 'down', breit: .42 }); }, { cam: [1000, 630, 1.2] });
 

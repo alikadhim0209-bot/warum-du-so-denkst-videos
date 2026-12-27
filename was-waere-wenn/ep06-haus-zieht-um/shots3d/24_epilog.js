@@ -59,7 +59,7 @@ P.reg('e6d_papaschuhe', c => { for (const x of [-39, 39]) { shape(c, q => { q.mo
     A(k, 'mattiz', [2.88, .6, 3.3], -105, { schatten: 0, arms: [[0, z], [.35, zeig]], dreh: -8, kopf: [[0, 0], [.3, -30], [1.2, -30], [1.6, 8]], look: [[0, 0, .5], [.3, -.7, 0], [1.2, -.7, 0], [1.6, 0, .9]], pitch: [[0, .2], [.3, 0], [1.2, 0], [1.6, .35]] });
   });
   Z(7, 'kreisel_t_halb', k => { tonne(k); A(k, 'mama', 'kueche', -100, { arms: 'down', look: [-.5, 0] }); auto(k, 0, -10, 5, -.15, 1.55, -5.4, { f: ROT, fahrer: 'schirip' }); k.sfx('engine', .1, .5); }, { weg: .5 });
-  P.reg('e6d_autoschatten', c => { c.save(); c.filter = 'none'; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(0, 6, 860 - i * 34, 74 - i * 11, 0, 0, 7); c.fillStyle = 'rgba(26,20,60,.13)'; c.fill(); } c.restore(); });
+  P.reg('e6d_autoschatten', c => { c.save(); c.filter = 'none'; for (let i = 0; i < 6; i++) { c.beginPath(); c.ellipse(0, 6, 860 - i * 34, 74 - i * 11, 0, 0, 7); c.fillStyle = 'rgba(26,20,60,.13)'; c.fill(); } for (const [x, y, w, h, d] of [[0, -14, 660, 40, .5], [-520, -2, 150, 17, .75], [520, -2, 150, 17, .75]]) { c.beginPath(); c.ellipse(x, y, w, h, 0, 0, 7); c.fillStyle = `rgba(20,14,48,${d})`; c.fill(); } c.restore(); }); // zuletzt: Kontakt unter den Raedern
   Z(8, 'kreisel_t_quer', k => {
     k.prop('e6d_autoschatten', { welt: [[0, -2.7, -9.5], [k.d + .1, -.2, -9.5, 'lin']], schatten: 0, weit: 2.6, unten: .7, tiefe: .06 });
     tonne(k); A(k, 'mama', 'kueche', -90, { look: [-.3, .2] }); auto(k, 0, -2.7, -.2, 0, k.d + .1, -9.5, { schlag: 0, f: ROT, fahrer: 'schirip', offen: 1, fw: 45, fpose: { emo: 'deadpan', talk: H.stimme(k, 'SCHIRI') } });

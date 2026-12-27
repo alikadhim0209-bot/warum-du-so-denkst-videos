@@ -81,8 +81,8 @@ module.exports = (S, T) => {
     k.sfx('paper', .8, .3); k.sfx('paper', 1.9, .3);
   }, { weg: 0 });
   const unten = (k, o = {}, striche = 0) => A(k, 'stolls', 'stoll', -90, { hold: { ...KLEMM, L: { ...KLEMM.L, striche } }, arms: SCHREIBT, ...o });
-  // Ziegel: rutscht vom Dach (t0), faellt ueber die Traufe (t0 + .45) und steckt ab t0 + .85 schief im Sand. ort = Landeplatz
-  const ziegel = (k, i, t0, ort) => { const t = k.t - t0, x = ort[0], y0 = .75, tr = -.62, zt = 5.86; let w, hoch, rot = 0; if (t < 0) return; if (t < .45) { const y = y0 + (tr - y0) * (t / .45) ** 1.6; w = [x, y - .05]; hoch = 5.75 + (y + .55) * .741 + .1; rot = 4; } else { const u = clamp((t - .45) / .4); w = [x, tr - .05 + (ort[1] - tr + .05) * u]; hoch = zt - (zt - .16) * u * u; rot = (i ? -1 : 1) * 205 * u; } k.prop('e6_ziegel', { welt: [w[0], w[1], 0], hoch, rot, s: 1.7, schatten: t < .45 ? 0 : 1, unten: 1, gross: 8 }); if (t > .85) { k.prop('strand_haufen', { welt: [x, ort[1] - .1], schatten: 0 }); H.staub(k, [ort[0] - .4, ort[1] - .15], t0 + .85, { s: .8 }); } };
+  // Ziegel: rutscht vom Dach (t0), faellt ueber die Traufe (t0 + .9, 5,7 m in .9 s) und steckt ab t0 + 1.8 schief im Sand. ort = Landeplatz
+  const ziegel = (k, i, t0, ort) => { const t = k.t - t0, x = ort[0], y0 = .75, tr = -.62, zt = 5.86; let w, hoch, rot = 0; if (t < 0) return; if (t < .9) { const y = y0 + (tr - y0) * (t / .9) ** 1.6; w = [x, y - .05]; hoch = 5.75 + (y + .55) * .741 + .1; rot = 4; } else { const u = clamp((t - .9) / .9); w = [x, tr - .05 + (ort[1] - tr + .05) * u]; hoch = zt - (zt - .16) * (.285 * u + .715 * u * u); rot = (i ? -1 : 1) * 205 * u; } k.prop('e6_ziegel', { welt: [w[0], w[1], 0], hoch, rot, s: 1.7, schatten: t < .9 ? 0 : 1, unten: 1, gross: 8 }); if (t > 1.8) { k.prop('strand_haufen', { welt: [x, ort[1] - .1], schatten: 0 }); H.staub(k, [ort[0] - .4, ort[1] - .15], t0 + 1.8, { s: .8 }); } };
   P.reg('strand_haufen', c => shape(c, smooth([[-78, 8], [-46, -22], [-8, -12], [30, -26], [80, 8], [0, 18]]), '#ecca90', { lw: 6, shW: 8 }));
   const LA = [.45, -2.0], LB = [1.1, -2.5];
   Z([6, 'Die'], 'strand_t_tot', k => { bus(k, -9.9); dach(k); unten(k, { pitch: [[.8, 0], [1.3, -.4]], look: [[.8, 0, .5], [1.1, .5, -.8]], blick: [[.7, -90], [1.3, -30]] }); });
@@ -97,10 +97,10 @@ module.exports = (S, T) => {
   Z(7, 'strand_t_dachv', k => { dach(k, (i, n) => n === 'du13t' ? {} : {}, { juleb: { emo: 'curious', arms: 'lap', lean: [[0, 0], [.5, 3]], blick: [[0, -90], [.45, -62]], look: [.7, 0] } }); }, {});
   const TIPP = q => ({ L: [.18, .93, 'relax'], R: [.33 + q, -.66, 'point', 0, 'front', undefined, .62] });
   Z(8, 'strand_t_dachv', k => { dach(k, () => ({}), { juleb: { emo: 'neutral', arms: 'lap', lean: 3, blick: -62, look: [.7, 0], noblink: true }, du13t: { noblink: true, look: [0, 0], emo: 'smug', arms: [[0, 'hips'], [.75, TIPP(0)], [1.2, TIPP(.1)], [1.6, TIPP(0)]] } }); }, { cam: [1060, 452, 1.2], weg: .5 });
-  Z(9, 'strand_t_tot', k => { bus(k, -9.9); const an = i => .04 + rnd(i + 60) * .22; dach(k, i => ({ arms: [[0, 'lap'], [an(i), 'cheer']], emo: [[0, 'happy'], [an(i), i % 3 ? 'laugh' : 'joy']] })); unten(k); ziegel(k, 0, 1.12, LA); k.sfx('applause', 0, .6); });
+  Z(9, 'strand_t_tot', k => { bus(k, -9.9); const an = i => .04 + rnd(i + 60) * .22; dach(k, i => ({ arms: [[0, 'lap'], [an(i), 'cheer']], emo: [[0, 'happy'], [an(i), i % 3 ? 'laugh' : 'joy']] })); unten(k); ziegel(k, 0, .17, LA); ziegel(k, 1, .69, LB); k.sfx('applause', 0, .6); });
   Z([9, 'dass'], 'strand_t_halb', k => {
     const s1 = clamp((k.t - 1.4) / .16), s2 = clamp((k.t - 1.82) / .16);
-    ziegel(k, 0, -.42, LA); ziegel(k, 1, .1, LB);
+    ziegel(k, 0, -1.37, LA); ziegel(k, 1, -.85, LB);
     unten(k, { blick: [[.45, -70], [.75, 10], [1.1, 10], [1.4, -60]], pitch: [[1.1, .1], [1.4, .45]], look: [[.45, 0, .6], [.6, .6, .5], [1.1, .6, .5], [1.3, 0, .9]], noblink: true, emo: 'deadpan' }, s1 + s2);
     k.sfx('crack', 0, .5); k.sfx('thud', .43, .4); k.sfx('thud', .95, .4);
   }, { weg: .8 });
