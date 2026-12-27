@@ -106,3 +106,9 @@ Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzt
 6. Wasser: der Himmel im Spiegelbild ist oben geschlossen, die gerade Kante ist weg.
 7. Filmanfang: ein Punkt, ein Zug zurück, ab Bild 1 See, Ufer und Handyrand.
 8. Handyschrift „Noch 12 / 8 / 3 m“ mittig, auch auf Titelbild 1.
+
+### Nachtrag: drei letzte Stellen
+
+1. Aufprall 104,1 bis 104,75: ganz neu als weiches Wasser (`web/schaum-standort.js`): helle Schaumkrone, Strähnen in Bögen, feine Tropfen, Sprühnebel. Keine Zacken, keine Plättchen, die zweite Reihe am Steg ist nur noch ein kleiner weicher Schwall.
+2. Rollkragen 44,67 bis 45,1: liegt hinten an.
+3. Seil 103,0 bis 103,6: der grüne Zipfel war der Pullisaum, den das Seil mitzog; er bleibt jetzt unter der Weste.

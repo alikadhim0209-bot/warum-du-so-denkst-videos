@@ -41,7 +41,7 @@ Datei: `horror-figuren/standort.mp4`, 1:48,1. Zeiten sind Filmzeiten in Sekunden
 | 31 | gut | ganzer Film |
 | 32 | gut | Auto, Stiefel, Boot, Knoten, Handy, See sind im Bild |
 | 33 | gut | rotes Band, Tränen und Holgers Zustand bleiben. Kein Blut |
-| 34 | gut | Aufprall 104,1–104,8: unregelmäßiger Wasserkranz, matte Fetzen statt Kügelchen, Schaum, Welle an der Stegkante; der See spiegelt ohne gerade Kante |
+| 34 | gut | Aufprall 104,1–104,8: weiche Schaumkrone, Strähnen in Bögen, feine Tropfen, Sprühnebel; der See spiegelt ohne gerade Kante |
 | 35 | offen | Nur ungefähr ein Drittel ist weit oder halbweit, und an einigen Stellen folgen zwei Nahaufnahmen aufeinander (58,4–68,8). Das ist der Schnitt der freigegebenen Fassung, nicht geändert |
 | 36 | gut | Küche, Auto, Steg, Wald |
 | 37 | gut | 8,4, 15,2–17,4, 43,9–44,4 |
