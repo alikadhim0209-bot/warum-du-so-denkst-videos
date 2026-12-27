@@ -43,7 +43,7 @@ def lines(z,n,idc,a,strength=1.0,scale=1.0):
     for dx,dy in ((1,0),(0,1),(1,1),(1,-1)):
         s=lambda q: np.roll(np.roll(q,dx,1),dy,0); t=lambda q: np.roll(np.roll(q,-dx,1),-dy,0)
         lap=np.abs(s(iz)+t(iz)-2*iz)*d; e=np.maximum(e,sm(lap,0.05,0.13)); dn=1-(n*s(n)).sum(-1); e=np.maximum(e,sm(dn,0.42,0.85)*0.85*(d<40)*(np.abs(idc-0.35)>0.02)); e=np.maximum(e,sm(np.abs(idc-s(idc)),0.05,0.10)*0.9*(d<60))
-    e[0]=e[-1]=0; e[:,0]=e[:,-1]=0; e=cv2.GaussianBlur(e.astype(np.float32),(0,0),0.65*scale)*1.35; return np.clip(e,0,1)*strength*(0.25+0.75*np.exp(-d/70))*(a>0.02)
+    st=idc>.85; e=np.where(st,e*.0,np.where(cv2.dilate(st.astype(np.uint8),np.ones((3,3),np.uint8))>0,e*.45,e)); e=np.where(cv2.dilate((idc>.975).astype(np.uint8),np.ones((5,5),np.uint8))>0,e*.08,e); e[0]=e[-1]=0; e[:,0]=e[:,-1]=0; e=cv2.GaussianBlur(e.astype(np.float32),(0,0),0.65*scale)*1.35; return np.clip(e,0,1)*strength*(0.25+0.75*np.exp(-d/70))*(a>0.02)
 def rays(m,cx,cy,n=6,decay=0.90,span=0.55):
     h,w=m.shape[:2]; q=4; s=cv2.resize(m,(w//q,h//q),interpolation=cv2.INTER_AREA); cx/=q; cy/=q; acc=s.copy(); 
     st=span/2
@@ -63,9 +63,13 @@ def particles(im,z,cam,campos,t,wind,n,col,size,seed=1,box=(9,9,6),streak=0.03,a
         cv2.line(L,(int(x*8),int(y*8)),(int(x2*8),int(y2*8)),float(tmp),max(1,int(round(r*2))),cv2.LINE_AA,3)
     L=L[...,None]*np.array(col,np.float32); return im+L if add else im*(1-L.max(-1,keepdims=True))+L
 _gr=[None]
+def entkoernen(q):
+    """einzelne verirrte Bildpunkte (nur 1 Abtastung) durch den Mittelwert der Nachbarn ersetzen"""
+    q=q.astype(np.float32); m=cv2.medianBlur(q[...,:3].copy(),3); d=np.abs(q[...,:3]-m).max(-1); aus=(d>.10).astype(np.float32); n=cv2.boxFilter(aus,-1,(3,3),normalize=False); w=np.clip((d-.10)/.10,0,1)*np.clip((5.5-n)/2,0,1); o=q.copy(); o[...,:3]=q[...,:3]*(1-w[...,None])+m*w[...,None]; return o
 def finish(exr,W_,cam,campos,P,t):
     """P: Parameter der Einstellung"""
     rgb,a,z,n,idc=read_exr(exr); h0,w0=a.shape
+    if P.get('korn1'): rgb=entkoernen(rgb)
     if P.get('haar'):   # Haare beruhigen
         hm=(np.abs(idc-0.35)<0.02).astype(np.uint8); hm=cv2.erode(cv2.morphologyEx(hm,cv2.MORPH_CLOSE,np.ones((7,7),np.uint8)),np.ones((3,3),np.uint8)); ys,xs=np.where(hm>0)
         if len(ys):
