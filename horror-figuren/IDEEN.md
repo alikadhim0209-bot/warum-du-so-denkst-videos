@@ -22,10 +22,12 @@
 | 8 | Jemand liegt neben dir | elfnaechte | fertig |
 | 9 | Die Frau im Bett wird angerufen | nachtbus | fertig |
 | 10 | Jemand singt und lacht | lacht | fertig |
-| 11 | Papa-Video 1 (lang) | halbpapa | fertig |
-| 12 | Papa-Video 2 (lang) | holmichab | fertig |
-| 13 | Letzte Raunacht, Teil 2 | raunacht2 | Entwurf in `buecher/kurz-e-raunacht.md` |
-| 14 | An beiden Türen (viraler Clip) | familienwort | fertig; ähnelt den Papa-Videos, deshalb zuletzt und mit anderem Ablauf |
+| 11 | Letzte Raunacht, Teil 2 | raunacht2 | Entwurf in `buecher/kurz-e-raunacht.md`, Stimmen fehlen (rund 1.400 Zeichen) |
+| 12 | An beiden Türen (viraler Clip) | familienwort | fertig; ähnelt den Papa-Videos, deshalb mit anderem Ablauf |
+| 13 | Papa-Video 1 (lang) | halbpapa | fertig |
+| 14 | Papa-Video 2 (lang) | holmichab | fertig |
+
+**Guthaben ElevenLabs (27.12.):** 93.859 von 131.000 verbraucht, rund 37.100 frei bis in die Nacht auf den 26.1., geteilt mit den anderen Kanälen. Kurzfilme vor den beiden langen. Fertige Stimmen nicht neu aufnehmen, nichts nachkaufen.
 
 Danach die eigenen Bücher für den Plan bis 15.01.: gaestebuch, tunnel, stausee (lang); hebebuehne, sauerteig, rauchmelder, tuerfoto, ebenedrei, hochsitz, zeltlampe (kurz).
 
