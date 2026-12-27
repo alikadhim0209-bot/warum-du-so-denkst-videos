@@ -13,6 +13,7 @@ const ich = X.ich = await ichBauen(), handy = X.handy = handyBauen(), lade = asy
 const nur = new URLSearchParams(location.search).get('nur') || (window.NUR ?? ''); X.S = {};
 [X.S.mama, X.S.cop1, X.S.cop2, X.S.cop3, X.S.cop4] = await Promise.all([lade('mama', { atem: .4, unruhe: .9 }), lade('cop1', { atem: .4, breit: .13 }), lade('cop2', { atem: .4 }), lade('cop3', { breit: .13 }), lade('cop4', { atem: .45 })]);
 { const f = await M.ladeFigur('/modelle/mm-kind.glb'); f.nm = 'kind'; for (const o of f.netze) if (/^kleidung|^kapuze|^haare/.test(o.name)) { o.material.color.setScalar(o.name === 'haare' ? 1.7 : 2.6); if (o.name === 'kleidung0') o.material.color.setRGB(.6, 1.13, 2.72); /* Hose im Blau des Pullovers */ } /* nur fuers Foto: der dunkle Pullover muss von hinten zu erkennen sein */ X.kind = new Spieler(f, {}, []); f.obj.visible = false; }
+const { neuerGurt } = await import('/gurt-mama.js'), gurtM = [M.stoff ? M.stoff('#4a505b', { rau: .85, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ color: '#4a505b', roughness: .85, side: THREE.DoubleSide }), new THREE.MeshStandardMaterial({ color: '#9aa0a8', metalness: .6, roughness: .35 })]; X.gurtFuer = (szene) => neuerGurt(THREE, szene, ...gurtM);
 const hm = await import('/hilfen-mama.js'); Object.assign(X.S, await hm.wesenLaden(plan));
 X.REQ = [handy]; X.FIG = Object.values(X.S).filter(Boolean); X.obj = (s) => s.obj || s.f.obj; X.ORTE = {};
 X.ort = (n, w) => { X.ORTE[n] = w; w.nm = n; return w; };
