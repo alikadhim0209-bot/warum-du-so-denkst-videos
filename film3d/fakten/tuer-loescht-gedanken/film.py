@@ -78,7 +78,7 @@ def fridge(b0):
     k += [kugel(.034, (FX+x, y-.03*i, 1.753), mat('tomate', '#d92b1c', .15, lack=.9), (1, 1, .88), 4) for i, x in enumerate((-.18, -.11, -.145))]+[box((.13, .09, .055), (FX+.13, y-.02, 1.746), mat('dose', '#dfeef2', .15, lack=.7, alpha=.6), .012), box((.135, .095, .014), (FX+.13, y-.02, 1.779), mat('dosendeckel', '#3f8fc4', .3, lack=.4), .006)]
     k += [box((.16, .11, .05), (FX+.08, y-.06, .963), mat('kaeseblock', '#f6c23c', .4, sss=.1, lack=.2), .006), zyl(.11, .012, (FX-.12, y-.10, .942), mat('teller', '#ffffff', .12, lack=.9), n=48), kugel(.07, (FX-.12, y-.10, .985), mat('salat', '#6fa63a', .5, relief=.9, korn=30, fleck=.5, fleck_farbe='#b7d873'), (1, 1, .7), 5)]
     from innen import pil_picture, picmat; from world import MB; b = MB(77); yv = y1+.0765                                          # drawing and notes on the door
-    for x, z, w_, h_, art, n_, k_ in ((.05, 1.56, .17, .23, 'kind', 1, -.04), (-.10, 1.60, .10, .10, 'notiz', 0, .06), (.18, 1.50, .10, .13, 'foto_meer', 4, .05), (.02, 1.32, .11, .11, 'notiz', 2, -.05)):
+    for x, z, w_, h_, art, n_, k_ in ((.05, 1.56, .17, .23, 'kind', 1, -.04), (-.10, 1.60, .10, .10, 'notiz', 0, .06), (.02, 1.32, .11, .11, 'notiz', 2, -.05)):
         cs, sn = math.cos(k_), math.sin(k_); q = lambda u, v: (FX+x-(u*cs-v*sn), yv, z+u*sn+v*cs); b.quad([q(-w_/2, -h_/2), q(w_/2, -h_/2), q(w_/2, h_/2), q(-w_/2, h_/2)], picmat(pil_picture(art, n_, 400, int(400*h_/w_))), [(0, 0), (1, 0), (1, 1), (0, 1)])
         T.append(zyl(.011, .008, (FX+x, yv+.004, z+h_*.43), mat('magnet%d' % n_, ['#2f7fd6', '#d8382c', '#3c9a58', '', '#7b4fc0'][n_], .3, lack=.6), 'y', n=28))
     T.append(b.obj('zettel', bpy.context.scene.collection))
