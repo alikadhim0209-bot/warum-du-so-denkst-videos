@@ -8,11 +8,11 @@ Pulloverfarbe und Bewegung der Figuren sind an Stichproben gemessen, alles ander
 
 | Nr | Zeit | Fehler | Aufwand |
 |---|---|---|---|
-| 1 | 0:21, 0:28, 0:31, 0:40–0:41, 0:42–0:45, 0:51–0:54, 1:11, 1:20–1:22, 1:26–1:28, 1:41–1:49 | **Pullover wechselt die Farbe.** Sonst grün, hier deutlich blau, am offenen Fenster fast schwarzblau. Gemessen: Farbton 154–166 (grün) gegen 194–200 (blau). In 0:18–1:49 springt es mehrmals von Schnitt zu Schnitt. | groß (rund 26 s Bilder neu), Ursache vermutlich nur das farbige Licht |
+| 1 | 0:21, 0:28, 0:31, 0:40–0:41, 0:42–0:45, 0:51–0:54, 1:11, 1:20–1:22, 1:26–1:28, 1:41–1:49 | **Pullover wechselt die Farbe.** Sonst grün, hier deutlich blau, am offenen Fenster fast schwarzblau. Gemessen: Farbton 154–166 (grün) gegen 194–200 (blau). Zwischen 0:21 und 1:49 springt es mehrmals von Schnitt zu Schnitt. | groß (rund 25 s Bilder neu), Ursache vermutlich nur das farbige Licht |
 | 2 | 1:49,2 → 1:49,8 | **Ronja springt.** Eben hinter dem Tisch mit Handy in der Hand, nach der Tür steht ihr Schatten vor der Leinwand, also vor dem Projektor, Hand leer. Kein Weg, kein fallendes Handy; später liegt es am Teppich. | groß (Weg und Handyfall bauen) |
 | 3 | 1:23,9–1:25,9 | **Wesen im Schnee sieht aus wie ein Skelett,** nicht wie dünne Haut. Am Schienbein ein dunkler Ring wie ein Loch (1:24,6). Keine Fußspuren hinter ihm, Schneestaub nur als weiße Punkte. | groß |
 | 4 | 1:56–2:00 | **Sitzendes Wesen:** harte hell-dunkle Flecken wie abgeplatzte Farbe, unter dem Gesäß ein runder schwarzer Fleck, dadurch wirkt es schwebend. | groß |
-| 5 | 0:41–0:42, 0:45–0:47, 0:49–0:51, 0:59–1:01, 1:22–1:24, 1:29–1:31 | **Schnee draußen:** glatte verwaschene Fläche ohne Körnung und ohne Spuren. Berge mit eckigen Treppenkanten. Lampenschein als harte runde Scheibe. Pfosten unten mit gelbem Stück und scharfem Strich. | groß (rund 11 s) |
+| 5 | 0:41–0:42, 0:45–0:47, 0:49–0:51, 0:59–1:01, 1:22–1:24, 1:29–1:31 | **Schnee draußen:** glatte verwaschene Fläche ohne Körnung und ohne Spuren. Berge mit eckigen Treppenkanten. Lampenschein als harte runde Scheibe. Pfosten unten mit gelbem Stück und scharfem Strich. | groß (rund 10 s) |
 | 6 | 0:54,3 → 0:54,5 | **Fenster zu, ohne dass sie es schließt.** Eben lehnt sie am offenen Fenster, im nächsten Bild steht sie davor und es ist zu. | klein bis mittel (kurze Einstellung dazu) |
 | 7 | 1:18,7 → 1:20,5 | **Weg zum Fenster und Öffnen fehlen.** Eben am Tisch, dann am wieder offenen Fenster. | mittel |
 | 8 | 1:32,6 | **Fenster bleibt offen,** sie rennt nur zur Tür, obwohl das Wesen kommt. Später sieht man es nicht mehr. Zuschauer fragen sich, warum. | klein (Fenster im Vorbeigehen zudrücken) |
