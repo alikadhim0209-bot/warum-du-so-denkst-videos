@@ -80,3 +80,22 @@ Der Film soll durchgehend wirken, auch wenn oft geschnitten wird. Nur diese Mach
 - Hindernisse werden größer, in der Mitte kippt die Lage, am Schluss kommen die Dinge von vorher zusammen. Dann eine kurze letzte Überraschung, kein Nachwort.
 - Raumklang und Musik laufen über die Schnitte weiter.
 Fertige Filme deswegen nicht neu bauen.
+
+ECHTE PHYSIK UND NATUR (Auftrag vom 27.12.2026, gilt für alle neuen Filme)
+Alles wird in echten Metern gebaut (Mensch 1,75, Tür 2, Tischplatte 0,75, Stuhlsitz 0,45). Schwerkraft 9,81 nach unten.
+- Fallen wird immer schneller und endet hart, nie gleich schnell und nie weich gebremst. Höhe nach t Sekunden: h minus 4,905 mal t mal t. Dauer: vom Tisch 0,39 s (12 Bilder bei 30/s), aus 1 m 0,45 s (14), aus Kopfhöhe 0,60 s (18). Nur Blätter, Papier, Federn und Stoff bremst die Luft.
+- Sprung 20 cm hoch dauert 0,40 s, 40 cm 0,57 s. Vorher in die Knie, bei der Landung nachgeben. Geworfenes fliegt im Bogen. Zeitlupe gilt immer für das ganze Bild samt Ton.
+- Weiches Anfahren und Abbremsen (ease) nur für Bewegungen aus eigener Kraft und die Kamera, nie für Fallendes.
+- Gewicht: Der Schwerpunkt liegt über den Füßen. Schweres nah am Körper mit Beinen heben, es kommt langsam in Gang. Wer schiebt oder zieht, lehnt sich hinein. Kissen, Polster und Haut geben nach.
+- Gehen: Ferse zuerst, Körper hebt und senkt sich etwa 5 cm, Arme gegengleich, Füße rutschen nie (Schrittlänge mal Schritte pro Sekunde = Tempo). Blinzeln 0,1 bis 0,4 s, etwa 10 bis 20 Mal pro Minute. Atem ruhig alle 4 bis 5 s, bei Angst viel schneller. Erschrecken: Lider, Kopf, dann Körper.
+- Stoß: Beide Seiten reagieren, das Leichte fliegt weiter. Bälle springen jedes Mal niedriger, Glas, Holz und Metall klappern und bleiben liegen. Splitter fliegen in Stoßrichtung und fallen im Bogen.
+- Haare, Stoff, Ketten folgen verzögert und schwingen nach. Pendel: 25 cm lang 1 s, 1 m lang 2 s hin und her; der Ausschlag wird kleiner, der Takt bleibt.
+- Flüssigkeit bleibt im Gefäß waagerecht, auch wenn man kippt, schwappt nach und sucht den tiefsten Punkt. Dampf und Rauch steigen, werden breiter und dünner. Regen sind Striche, Schnee taumelt.
+- Wind: eine Richtung pro Szene für Haare, Kleidung, Rauch, Regen und Bäume, in Böen.
+- Licht: Jede Quelle ist bekannt, alle Schatten passen dazu. Unter jedem Fuß und Gegenstand liegt ein Kontaktschatten. Spiegel und Fenster zeigen, was wirklich davor ist. Ferne ist blasser.
+- Klang: Weit weg leiser und dumpfer, hinter Wänden ohne Höhen, Hall passt zum Raum, Schritte passen zum Boden. Schweres klingt tief, Leichtes hell.
+- Blender: Fallendes, Splitter und Stoff simulieren oder nach der Formel rechnen. Kollisionsabstand etwa 0,001 m, sonst schweben Dinge. Simulation vor dem Rendern festschreiben.
+Beim ersten Testbild jeder Einstellung mitprüfen: Schwebt etwas? Kontakt und Schatten überall? Wirkung auf beiden Seiten? Größe und Tempo passend? Keine zusätzlichen Reparaturrunden, fertige Filme deswegen nicht neu bauen.
+
+ZUSCHAUERKURVEN LESEN (Faustregeln, sie zeigen nur, wo man nachsehen soll)
+Steil runter am Anfang: stärkstes Bild und offene Frage in Sekunde 0 bis 2. Gleichmäßig runter: kürzen, öfter etwas Neues. Knick in der Mitte: genau diese Stelle ersetzen. Abfall erst am Schluss: direkt nach dem stärksten Moment enden. Lange flach: Machart merken.
