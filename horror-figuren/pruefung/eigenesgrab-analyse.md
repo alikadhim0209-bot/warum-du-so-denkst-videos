@@ -71,3 +71,24 @@ Stand: **nur Proben gerechnet, der ganze Film noch nicht.** Nichts hochgeladen, 
 - Nach der letzten Lichtänderung im Sarg sind nur die Proben 5, 6, 9 und 17 neu gerechnet, die übrigen Sargbilder an vier Standbildern geprüft.
 - Einstellungen ab 98 s nur an einzelnen Bildern und den Proben geprüft, nicht jede am Anfang und Ende.
 - Ton, Standbilder über die ganze Länge und Mitschrift erst nach dem Rechnen des ganzen Films.
+
+## Dritte Runde: 14 Punkte (27.12., abends)
+
+| Nr. | Was geändert wurde | Geprüft an |
+|---|---|---|
+| 1 | Gerät liegt in der Handfläche, vier Finger an einer Seite, Daumen an der anderen. Eines wird hingehalten, das andere hängt tief am Körper | Bild, 3 s |
+| 2 | Hintere Hand ruht mit dem Gerät auf dem Sargrand. Vordere legt es hinein, der Arm geht über den Rand statt durch die Wand | Bild, 3 s |
+| 3 | Daumen liegt sichtbar oben auf der linken Vorderkante | Bild |
+| 4 | Erde neu: dunkler Humus, unten lehmig, Klumpen, nasse Stellen, Steine halb verdeckt, bröckelige Kanten, keine Streifen | Bild, Standbilder |
+| 5 | Loch wirklich offen: Stofffetzen, Füllung, Holzsplitter, Tiefe. Hand weiter weg vom Kinn | Bild, 3 s |
+| 6 | Schacht breiter, Vater etwas höher: Ellenbogen, Falten und Risse, kein Arm mehr in der Erde | Bild |
+| 7 | Einzelne Haarsträhnen bei Lena, Mutter, Bruder, Mädchen; Wirbel statt Loch | Standbilder |
+| 8 | Haut im Schatten wird nicht mehr grau oder braun, gilt für alle Figuren | Standbilder |
+| 9 | Tränen: dünne nasse Spur | Standbilder |
+| 10 | Schirm und Baum versetzt | zwei Standbilder |
+| 11 | Lärchen mit feinen Nadeln | Standbilder |
+| 12 | Gerät weiter unten am Bauch, Fäuste gleich hell | ein Standbild |
+| 13 | Goldenes Kreuz mit Holzplatte, im Querschnitt ausgeblendet | ein Standbild |
+| 14 | Ausschnitt höher, Antworten unter dem Vater | Bild |
+
+Dabei gefunden: Lena wirkte beim Schreck, als ob sie lacht; ihr Gesicht wechselt jetzt nach dem Schrei zu Schreck. Bilder und Bewegungen liegen in `eigenesgrab-proben/runde-3/`.

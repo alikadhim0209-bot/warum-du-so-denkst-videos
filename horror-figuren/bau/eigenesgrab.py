@@ -10,7 +10,7 @@ def kopf_(n, *a, **w): koepfe.KOEPFE['eigenesgrab.' + n] = K_(*a, **w)
 
 # ------------------------------------------------------------------ Koepfe
 kopf_('du', dict(kopf=[('schmal', .75), ('oval', .5)], kiefer=[('spitz', .35), ('grube', 1.1)], augen=[('mandel', .7), ('mittel', .5)], nase=[('schmal', .5), ('gerade', .35)], mund=('voll', .45), ohr='klein', wange=[('hoch', .6)], koerper='schmal'),
-    dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='nur_loch', wimpern=3, ecken=0, kinn='grube'), dict(haut='#e9d3c6', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
+    dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='nur_loch', wimpern=3, ecken=0, kinn='grube'), dict(haut='#d9bbaa', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
 kopf_('mutter', dict(kopf=[('rund', .9), ('breit', .3)], kiefer=[('weich', .6), ('doppel', .35)], augen=[('mittel', .9), ('haengend', .45)], nase=[('stups', .35), ('knolle', .25)], mund=[('hoch', .5), ('voll', .25)], ohr=('rund', .4), wange=('pausbacken', .8), koerper='birne'),
     dict(form='bogen', brauen=.034, braue='#8d8a8c', lidform='haengend', nase='knolle', falten=1, stirn=1, ecken='hoch', kinn=0, wimpern=2), dict(haut='#e8bfa6', lippe='#b4565e', wange='#de8f80', ringstark=.08), augen=dict(rp=.15, ri=.42, iris='#6f93b4', weiss='#f3eee6'))
 kopf_('bruder', dict(kopf=[('breit', .8), ('eckig', .4)], kiefer=[('kantig', .7), ('breit', .5)], augen=[('klein', .3), ('tief', .5)], nase=[('breit', .5), ('lang', .25)], mund=('breit', .4), ohr=('kurz', .4), stirn=('wulst', .5), koerper=['v', 'stiernacken']),
@@ -67,9 +67,42 @@ def tinte(f, seite='Right'):
 def schwarz(f, farbe, bis=3.4, weite=.12): mantel(f, farbe, .20, bis, weite)
 
 # ------------------------------------------------------------------ Hauptfiguren
+def feinhaar(f, o, seed, n=300, breite=2.6, hell=(.70, 1.28), wirbel=.9, auf=1.5, wild=1.):
+    """Einzelne duenne Straehnen ueber der Grundfrisur: sie laufen ueber den Scheitelpunkt (kein Loch), unterschiedlich dunkel, enden unregelmaessig."""
+    K = f.kf; rng = np.random.default_rng(seed); g = dict(pony=14, seite=-8, hinten=-42, lang=0, langvorn=0, dicke=.12, farbe='#16131a'); g.update(o); S = K.skal; col = hexc(g['farbe']); D = np.radians; V = []; T = []; C = []; n0 = 0
+    for i in range(n):
+        a = 2*np.pi*(i*.61803398875 % 1); ad = abs((np.degrees(a) + 180) % 360 - 180)
+        e1 = np.interp(ad, [0, 38, 62, 88, 112, 140, 180], [g['pony'], g['pony']-1, g['pony']*.35+g['seite']*.65, g['seite'], g['seite']*.6+g['hinten']*.4, g['hinten'], g['hinten']]) + rng.uniform(-3, 9)*wild
+        fall = np.interp(ad, [0, 50, 75, 100, 180], [0, 0, g['langvorn'], g['lang'], g['lang']])*rng.uniform(.75, 1.0); e0 = rng.uniform(58, 104) if i % 3 else rng.uniform(88, 106); dr = rng.uniform(-.10, .10)*wild; P = []; N = []
+        for u in np.linspace(0, 1, 18):
+            e = e0 + (e1 - e0)*u; x = np.clip((82 - e)/max(82 - e1, 1), 0, 1); az = a + dr*u + wirbel*np.clip((e - 40)/50, 0, 1.2)**2; q = g['dicke']*auf*np.sin(np.pi*min(1, x*.55 + .3))**.7*(1 - .35*x**6) + .02
+            P.append(K.p(az, D(e), q)); N.append(K.richt(az, D(e)))
+        if fall > .05:
+            b = P[-1].copy(); r = np.array([b[0] - K.c[0], 0, b[2] - K.c[2]]); r /= max(np.linalg.norm(r), 1e-6); k = int(5 + fall*4); w0 = rng.uniform(0, 6)
+            for j in range(1, k + 1):
+                u = j/k; q = b + np.array([0, -fall*S*u, 0]) + r*S*(g.get('bausch', .4)*np.sin(u*np.pi*.9)*.25 + .05 + .035*np.sin(u*6 + w0)); q[2] = min(q[2], K.c[2] + r[2]*1.05*S - .10*u*S) if r[2] < .3 else q[2]; P.append(q); N.append(r)
+        P = np.array(P); N = np.array(N); L = len(P); tg = np.gradient(P, axis=0); tg /= np.maximum(np.linalg.norm(tg, axis=1, keepdims=True), 1e-9); qv = np.cross(tg, N); qv /= np.maximum(np.linalg.norm(qv, axis=1, keepdims=True), 1e-9); u = np.linspace(0, 1, L)
+        w = breite/57.3*S*1.25*rng.uniform(.6, 1.3)*np.minimum(1, .15 + u*5)*np.sqrt(np.clip((1 - u)/.35, 0, 1)); h = g['dicke']*.30*S*np.minimum(1, u*5 + .1)*np.clip((1 - u)*3, 0, 1); c = np.clip(col*rng.uniform(*hell), 0, 1)
+        for s_, hh in ((-1, -.5), (0, 1.), (1, -.5)): V.append(P + qv*(w*s_*.5)[:, None] + N*(h*hh)[:, None]); C.append(np.tile(c*(1 if s_ == 0 else .82), (L, 1)))
+        for k in range(2):
+            for j in range(L - 1): A, B = n0 + k*L + j, n0 + (k + 1)*L + j; T += [(A, B, A + 1), (A + 1, B, B + 1)]
+        n0 += 3*L
+    V = np.vstack(V); f.dazu('straehnen', Teil(V, T, np.vstack(C), np.tile(f.nur('Head'), (len(V), 1)), art='stoff', kante=.22))
+
+def nasse_wangen(f):
+    """Traenen als duenne nasse Spur auf der Haut statt weisser Streifen (waechst mit dem Muskel traene)."""
+    for i, (o, I, B, w) in enumerate(f.st.G):
+        if 'traene' in w: f.st.G[i] = (o, I, B, {})
+    H = f.hautfarbe[f.W0[:, f.names.index('mixamorig:Head')] > .9].mean(0); hx = lambda k, h=0: '#%02x%02x%02x' % tuple(int(255*x) for x in np.clip(H*k + h, 0, 1)); w = {'traene': 1}
+    for sg in (1, -1):
+        for x0, l, z in ((.285, .56, 1.7), (.425, .33, 2.6)):
+            q = [(sg*(x0 + .030*np.sin(u*z*2 + sg) + .012*np.sin(u*9)), 7.195 - l*u) for u in (0, .2, .42, .64, .82, 1.)]
+            f.st.strich(q, .030, hx(.86), 22, 'mitte', False, .016, w); f.st.strich([(x + .004, y) for x, y in q[1:]], .0075, hx(1.02, .16), 20, 'mitte', False, .022, w)
+        f.st.strich([(sg*.21, 7.208), (sg*.31, 7.190), (sg*.44, 7.220)], .012, hx(1.0, .20), 16, 'mitte', False, .022, w)
+
 def du():
     f = Figur(dict(id='eigenesgrab.du', name='Du', kopf=1.08, makro=dict(gender=0, age=.46, muscle=.38, weight=.30, height=.56)))
-    f.striche_gesicht(); f.st.strich([(.045, 6.888), (.062, 6.894), (.078, 6.889)], .011, '#7a4a42', 8, 'mitte', True); f.augen().mund(zahn='#f4efe4'); f.haar(dict(pony=34, seite=-14, hinten=-44, langvorn=2.1, lang=2.5, farbe='#b4532a', wild=.55, dicke=.13, breite=13, scheitel=18, reihen=3, stirn=42, bausch=.35), 21)
+    f.striche_gesicht(); f.st.strich([(.045, 6.888), (.062, 6.894), (.078, 6.889)], .011, '#7a4a42', 8, 'mitte', True); f.augen().mund(zahn='#f4efe4'); FR = dict(pony=34, seite=-14, hinten=-44, langvorn=2.1, lang=2.3, farbe='#b4532a', wild=.55, dicke=.13, breite=13, scheitel=18, reihen=3, stirn=42, bausch=.35); f.haar(FR, 21); feinhaar(f, FR, 121, n=340, wild=.9)
     g = '#1f5a40'; f.kleid('toigo_ballet_flats', ['#171a1a']); strumpf(f, '#3b3a40', 'UpLeg')
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'ForeArm', 'Shoulder', 'Hips', ab=.6), .13, g, falten=.03, glatt=5); rock(f, 2.3, .10, g, falten=.35); f.teile['kleidung'][-1].V += (f.teile['kleidung'][-1].N*[1, 0, 1])*.06; kragenring(f, '#174632', .14, .04, .58, .66)
     P = f.teile['kleidung'][-2].V; hy = f.g('Spine')[1]; P = P[abs(P[:, 0]) < 1.25]; ys = [np.array([np.sin(a)*1.0, 0, np.cos(a)]) for a in np.linspace(0, 2*PI, 40)]; c = np.array([0, hy, P[abs(P[:, 1] - hy) < .4][:, 2].mean()]); V = []; T = []   # Guertel
@@ -79,7 +112,7 @@ def du():
     f.an('Spine', (np.array(V), np.array(T), np.tile(hexc('#123526'), (len(V), 1))), name='guertel', kante=.6); f.fertig(AUS + 'du.glb')
 def mutter():
     f = Figur(dict(id='eigenesgrab.mutter', name='Mutter', kopf=1.09, makro=dict(gender=0, age=.74, muscle=.38, weight=.86, height=.36)))
-    f.striche_gesicht().augen().mund(zahn='#f0ead8'); f.haar(dict(pony=22, seite=-42, hinten=-46, langvorn=.55, lang=.25, farbe='#c9ccd2', wild=.28, dicke=.17, breite=15, scheitel=26, reihen=4, stirn=40, bausch=.9), 31)
+    f.striche_gesicht().augen().mund(zahn='#f0ead8'); FR = dict(pony=22, seite=-42, hinten=-46, langvorn=.55, lang=.25, farbe='#c9ccd2', wild=.28, dicke=.17, breite=15, scheitel=26, reihen=4, stirn=40, bausch=.9); f.haar(FR, 31); feinhaar(f, FR, 131, n=300, hell=(.74, 1.12))
     tinte(f); strumpf(f, '#4a4148', 'UpLeg'); f.kleid('toigo_flats', ['#15131a']); schwarz(f, '#25242e', 3.2, .20); kragenring(f, '#3a3846', .34, .10, .70, .92)
     n = f.g('Neck'); P = np.vstack([t.V for t in f.teile['kleidung'] + f.teile['kragen']]); m = 23
     for i in range(m):   # Perlenkette liegt auf dem Mantel
@@ -87,14 +120,14 @@ def mutter():
     f.fertig(AUS + 'mutter.glb')
 def bruder():
     f = Figur(dict(id='eigenesgrab.bruder', name='Bruder', kopf=1.05, makro=dict(gender=1, age=.52, muscle=.80, weight=.62, height=.60)))
-    f.striche_gesicht().augen().mund(zahn='#efe6d2'); rng = np.random.default_rng(11); V0 = base()[0]; X, Y, Z = V0.T; ax = np.abs(X)
+    f.striche_gesicht(); nasse_wangen(f); f.augen().mund(zahn='#efe6d2'); rng = np.random.default_rng(11); V0 = base()[0]; X, Y, Z = V0.T; ax = np.abs(X)
     oben = np.interp(ax, [0, .30, .40, .50, .62, .75], [6.84, 6.84, 6.80, 6.92, 7.12, 7.20]); mu = (X/.31)**2 + ((Y - 6.60)/np.where(Y > 6.6, .125, .115))**2; m = np.clip((oben - Y)/.05, 0, 1)*np.clip((mu - 1)/.25, 0, 1)*np.clip((Y - 5.95)/.12, 0, 1)*(Z > .10)*(f.W0[:, f.names.index('mixamorig:Head')] > .4)
     f.hautfarbe[:] = f.hautfarbe*(1 - m[:, None]) + hexc('#5a2c17')*m[:, None]; f.V[:] = f.V + f.Nk*(m*.055)[:, None]   # Vollbart: gefaerbt und leicht erhaben, darueber Straehnen
     for i in range(520):
         x = rng.uniform(-.56, .56); y = rng.uniform(6.10, 6.95); o = np.interp(abs(x), [0, .30, .40, .50, .62], [6.84, 6.84, 6.80, 6.92, 7.12])
         if y > o or (x/.33)**2 + ((y - 6.60)/.17)**2 < 1 or y < 6.12 + max(0, abs(x) - .30)*1.3: continue
         f.st.strich([(x, y), (x*1.01, y - .05), (x*1.04, y - .11)], .016, ['#7a4224', '#3e1d0f', '#6b371d'][i % 3], 4, 'ende')
-    f.haar(dict(pony=26, seite=0, hinten=-30, farbe='#5a2c17', wild=1.3, dicke=.15, breite=13, scheitel=-20, reihen=3, stirn=40), 41); hose(f); schwarz(f, '#2d333d', 5.0, .06); krawatte(f); f.fertig(AUS + 'bruder.glb')
+    FR = dict(pony=26, seite=0, hinten=-30, farbe='#5a2c17', wild=1.3, dicke=.15, breite=13, scheitel=-20, reihen=3, stirn=40); f.haar(FR, 41); feinhaar(f, FR, 141, n=300, wild=1.3); hose(f); schwarz(f, '#2d333d', 5.0, .06); krawatte(f); f.fertig(AUS + 'bruder.glb')
 def regenmantel(f, farbe, bis):
     """Gerader Kinder-Regenmantel aus einem Stueck: faellt weit von den Schultern, keine Taille, vorn glatt."""
     mantel(f, farbe, .20, bis, .24); K = f.teile['kleidung']; h, r = K[-2], K[-1]; N = f.names; b = f.V[:, 1].min(); A = f.g('LeftArm'); sx, yo, yu = abs(A[0]), A[1], b + bis; cz = f.g('Spine1')[2] + .18
@@ -116,7 +149,7 @@ def regenmantel(f, farbe, bis):
 
 def nichte():
     f = Figur(dict(id='eigenesgrab.nichte', name='Nichte', kopf=1.10, makro=dict(gender=.15, age=.165, muscle=.4, weight=.50, height=.44)))
-    f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); f.haar(dict(pony=12, seite=-46, hinten=-46, langvorn=.10, farbe='#6a4322', wild=.22, dicke=.15, breite=16, scheitel=0, reihen=4, stirn=40, bausch=.7), 51)
+    f.striche_gesicht().augen().mund(zahn='#f8f4ea', gross=.9); FR = dict(pony=12, seite=-46, hinten=-46, langvorn=.10, farbe='#6a4322', wild=.22, dicke=.15, breite=16, scheitel=0, reihen=4, stirn=40, bausch=.7); f.haar(FR, 51); feinhaar(f, FR, 151, n=320)
     t = f.teile['mund'][0]; T = t.T; el = np.arange(len(t.V))   # Zahnluecke: ein oberer Schneidezahn fehlt
     for _ in range(40): m = np.minimum.reduce([el[T[:, 0]], el[T[:, 1]], el[T[:, 2]]]); [np.minimum.at(el, T[:, k], m) for k in range(3)]
     ym = np.median(t.V[:, 1]); best = min((r for r in np.unique(el) if t.V[el == r, 1].mean() > ym), key=lambda r: abs(t.V[el == r, 0].mean() - .05)); T_ = T[el[T[:, 0]] != best]; t.T = T_
@@ -179,6 +212,16 @@ def vater():
     for t in f.teile['kleidung'][-6:]:   # die Jacke haengt gerade herunter, statt sich an die Taille zu legen
         V = t.V; k = np.clip((V[:, 1] - ya) / (yb - ya), 0, 1); m = (V[:, 1] > ya) & (V[:, 1] < yb) & (abs(V[:, 0]) < 1.5)
         soll = unten + (oben - unten) * k; ist = np.array([breit(y) if q else 1. for y, q in zip(V[:, 1], m)]); fx = np.where(m, np.maximum(1, soll / ist), 1.); V[:, 0] *= fx
+    for t in f.teile['kleidung'][-6:]:   # Aermel: Falten quer zum Arm, am Ellenbogen gestaucht, dazu Risse
+        V = t.V; N_ = t.N
+        for sd in ('Left', 'Right'):
+            A, E, H = (f.g(sd + n) for n in ('Arm', 'ForeArm', 'Hand')); l1, l2 = np.linalg.norm(E - A), np.linalg.norm(H - E); d1, d2 = (E - A)/l1, (H - E)/l2; u1, u2 = (V - A) @ d1, (V - E) @ d2; vor = u2 > 0; u = np.where(vor, l1 + u2, u1); r = V - np.where(vor[:, None], E + u2[:, None]*d2, A + u1[:, None]*d1); ab = np.linalg.norm(r, axis=1); m = np.clip((u - .55)/.5, 0, 1)*(ab < 1.5)*(u > 0); an = np.arctan2(r[:, 2], r[:, 1]); el = np.exp(-((u - l1)/.75)**2)
+            q_ = np.sin(u*9 + 1.7*np.sin(an + 1) + .6*np.sin(an*3))*(.035 + .075*el) + np.sin(u*4.1 + an*2)*.045 + .07*el*np.cos(an*2 + 1); V += N_*(q_*m)[:, None]
+            c = V[np.asarray(t.T)].mean(1); T_ = np.asarray(t.T); uu, aa, mm = u[T_].mean(1), an[T_].mean(1), m[T_].min(1); L_ = l1 + l2
+            riss = np.zeros(len(T_), bool)
+            for ur, ar, la, br in ((l1 - .15, .4, .42, .30), (l1 + 1.0, 2.2, .50, .22), (.9, -1.2, .35, .2), (l1 + .6, -2.2, .34, .3)): riss |= (((uu - ur)/la)**2 + ((np.angle(np.exp(1j*(aa - ar))))/br)**2 < 1) & (mm > .5)
+            saum = (uu > L_ - .55 + .22*np.sin(aa*5) + .12*np.sin(aa*11)) & (mm > .5); weg = riss | saum
+            if weg.any() and not weg.all(): t.T = T_[~weg]
     f.fertig(AUS + 'vater.glb')
 
 ALLE = dict(du=du, mutter=mutter, bruder=bruder, nichte=nichte, pfarrer=pfarrer, vater=vater, g1=g1, g2=g2, g3=g3, g4=g4, g5=g5, g6=g6, t1=t1, t2=t2, t3=t3, t4=t4, blaeser=blaeser)
