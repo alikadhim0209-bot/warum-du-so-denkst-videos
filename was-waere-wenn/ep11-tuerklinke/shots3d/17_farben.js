@@ -41,7 +41,7 @@ module.exports = (S, T) => {
   // 5 DU sieht vom Aermel auf, die rechte Hand geht in die Jackentasche, findet etwas, haelt inne · Kopf senkt sich · Stoff, Holz klackt in der Tasche
   S(2, L, { fahrt: 'e11_leuchtturm_s_sitz' }, k => {
     k.weg([.7, .95, 'lin']); k.cam([[0, 930, 560, 1.12], [k.d, 930, 560, 1.17]]); k.hand(3, .8); sturm(k); k.sfx('stoff', .3, .6, { dist: 2 }); k.sfx('holz', .95, .35, { dist: 2 }); X.meer(k); tuer(k);
-    sitz(k, { sp: OBEN, arms: [[0, 'lap'], [.2, { L: [.2, .66, 'relax', 0, 'front', undefined, .2], R: [-.2, .8, 'relax', 0, 'front', undefined, .4] }]], emo: [[0, 'c_falten'], [.95, 'c_auge']], look: [[0, 0, .3], [.3, -.4, .8], [1.0, 0, .1]], pitch: [[0, .15], [.5, .3], [1.1, .1]], lean: [[0, 0], [.6, 4]] }); karton(k); wetter(k);
+    sitz(k, { sp: OBEN, arms: [[0, X.RUHE], [.2, { L: [.2, .66, 'relax', 0, 'front', undefined, .2], R: X.RUHE.R }]], greif: { L: X.knie(k, -1, { k: [[.15, 1], [.5, 0]] }), R: X.knie(k, 1) }, emo: [[0, 'c_falten'], [.95, 'c_auge']], look: [[0, 0, .3], [.3, -.4, .8], [1.0, 0, .1]], pitch: [[0, .15], [.5, .3], [1.1, .1]], lean: [[0, 0], [.6, 4]] }); karton(k); wetter(k);
   });
   // 6 Stein von oben: die bunte Hand legt drei Keile nacheinander hin, der dritte liegt verkehrt, zwei Finger drehen ihn, bis alle drei Dreiecke in dieselbe Richtung zeigen · danach bleibt es liegen, nur Regen · Holz auf Stein
   S([2, 'Drei'], L, { fahrt: 'e11_leuchtturm_s_keile', off: -.1 }, k => {
@@ -51,7 +51,7 @@ module.exports = (S, T) => {
     let hand = [.0, -.84, .232]; Z.forEach(([x, y], i) => { const u = (k.t - t0[i]) / .62; if (u < 0) return; const w = gl(clamp(u)), z = .012 + .2 * (1 - w) ** 1.0 * (1 - w) + .1 * Math.sin(Math.PI * w), px = mix(0, x, w), py = mix(-.84, y, w), wi = i === 2 ? DIR + 118 * (1 - gl((k.t - dreh) / .62)) : DIR; E.push([[px, py, u >= 1 ? 0 : z], wi]); const weg = i < 2 ? gl((u - 1.1) / .23) : gl((k.t - dreh - .85) / .5), sw = i === 2 ? Math.sin(clamp((k.t - dreh) / .62) * Math.PI) * .03 : 0; hand = [mix(px + sw, .0, weg), mix(py, -.84, weg), z + .02 + .2 * weg]; k.sfx('ablegen', t0[i] + .62, .5, { dist: 1.5 }); k.sfx('holz', t0[i] + .63, .4, { dist: 1.5 }); });
     k.sfx('holz', dreh + .1, .3, { dist: 1.5 });
     E.forEach(([p, r]) => H.keil(k, p, r, { g: 1.6, schatten: p[2] > .004 ? 0 : 1 })); const los = dreh + 1.3;
-    A(k, 'duhut', [.29, -.86], { blick: -50, legs: 'sitfloor', sp: { ...OBEN, aermel: 3 }, arms: { L: [.5, .5, 'pinz', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, greif: { L: { welt: hand, k: [[los, 1], [los + .45, 0]] }, R: { welt: [.46, -.93, .16], k: 1 } }, look: [0, .8], pitch: .3 }); wetter(k, .25);
+    sitz(k, { x: .29, y: -.86, blick: -50, beinblick: 4, sp: OBEN, arms: { L: [.5, .5, 'pinz', 0, 'front'], R: X.RUHE.R }, greif: { L: { welt: hand, k: [[los, 1], [los + .45, 0]] }, R: X.knie(k, 1, { x: .29, y: -.86, blick: 4 }) }, look: [0, .8], pitch: .3 }); wetter(k, .25);
   });
   // 7 UEBERBLENDUNG: der Keil unter der Kinderzimmertuer von frueher, Dreieck, Lichtstreifen · 1 s nichts als Staub im Licht · Nacht, ganz still
   S([2, 'oben'], 'e11_klein_zimmerk', { fahrt: 'e11_klein_zimmerk_c_keil' }, k => {
@@ -89,7 +89,7 @@ module.exports = (S, T) => {
   S(5, L, NAH, k => {
     const f = k.w('fest'); k.weg([0, .2, 'sanft']); k.hand(2.5, .7); sturm(k); k.sfx('stoff', .1, .6, { dist: 1.5 }); k.sfx('stoff', f, .4, { dist: 1.5 }); X.meer(k); tuer(k); karton(k);
     const ab = .36, z = k.kf([[0, HK], [ab, HK], [ab + .24, HK + .17, 'io'], [ab + .85, .2, 'io']]), m = k.kf([[ab + .2, 2.42], [ab + .8, HM, 'io']]), y = k.kf([[ab, -.55], [ab + .5, -.86]]);
-    if (k.t < ab) sitz(k, { sp: { hutTief: k.kf([[.08, X.OB], [.32, .2]]) }, traenen: .35, emo: 'c_falten', arms: [[-1, 'lap'], [-.05, X.FAUST]], greif: { L: { welt: [-.3, -.55, HK], k: [[0, .35], [.22, 1]] }, R: { welt: [.3, -.55, HK], k: [[0, .35], [.22, 1]] } }, look: [0, 0], noblink: 1 });
+    if (k.t < ab) sitz(k, { sp: { hutTief: k.kf([[.08, X.OB], [.32, .2]]) }, traenen: .35, emo: 'c_falten', arms: X.FAUST, greif: { L: { welt: [-.3, -.55, HK], k: [[0, .35], [.22, 1]] }, R: { welt: [.3, -.55, HK], k: [[0, .35], [.22, 1]] } }, look: [0, 0], noblink: 1 });
     else sitz(k, { wer: 'du', traenen: .3, emo: [[0, 'c_falten'], [ab + .8, 'c_feucht']], arms: X.FAUST, greif: X.greifHut([0, y, z], m), front: X.hutHand(m, k.kf([[ab, 60], [ab + .5, 0]])), look: [[0, 0, -.2], [ab + .5, 0, .7], [k.d, 0, .7]], pitch: [[ab + .3, 0], [ab + .9, .2]], lean: [[f - .1, 0], [f + .3, 4]], noblink: k.t < 1.4 ? 1 : 0 });
     KEILE.forEach(([x, q]) => H.keil(k, [x, q, 0], X.KEILDIR, { g: 1.6 })); wetter(k);
   });
@@ -98,6 +98,8 @@ module.exports = (S, T) => {
   // 15 DU steht auf, Hut fest in beiden Haenden: Oberkoerper vor, Knie druecken, steht, Kopf dreht sich zur Tuer hinter ihm · Stoff, Schritt auf Stein · Anschluss an Kapitel 18
   S([6, 'sechs'], L, { fahrt: 'e11_leuchtturm_s_sitz', off: .12 }, k => {
     k.weg([.55, .75, 'lin']); k.hand(3.5, 1); sturm(k, .55); k.sfx('stoff', .05, .6, { dist: 2 }); k.sfx('schritte_stein', .45, .5, { dist: 2, dauer: .3 }); X.meer(k); tuer(k); karton(k);
-    A(k, 'du', [[0, 0, -.5], [.5, .02, -.68, 'sanft']], { blick: [[0, -90], [.6, -90], [1.2, -50]], sp: { aermel: 3, ...X.wehen(k, .8) }, legs: [[0, 'sitfloor'], [.08, 'crouch'], [.38, 'stand']], lean: [[0, 4], [.15, 14], [.6, 0]], arms: X.FAUST, greif: X.greifHut([k.kf([[.55, 0], [1.1, .1]]), -.86, k.kf([[0, .2], [.12, .19], [.5, .5, 'io']])], HM), front: X.hutHand(HM), traenen: .2, noblink: 1, emo: [[0, 'c_falten'], [.45, 'determined']], look: [[0, 0, .3], [.4, 0, 0], [.6, .7, 0]] }); wetter(k);
+    const hz = [k.kf([[.55, 0], [1.1, .1]]), -.86, k.kf([[0, .2], [.12, .19], [.5, .5, 'io']])];
+    if (k.t < .1) sitz(k, { wer: 'du', lean: k.kf([[0, 4], [.1, 9]]), arms: X.FAUST, greif: X.greifHut(hz, HM), front: X.hutHand(HM), traenen: .2, noblink: 1, emo: 'c_falten', look: [0, .3] });
+    else A(k, 'du', [[.1, 0, -.55], [.5, .02, -.68, 'sanft']], { blick: [[0, -90], [.6, -90], [1.2, -50]], sp: { aermel: 3, ...X.wehen(k, .8) }, legs: [[0, 'crouch'], [.36, 'stand']], lean: [[0, 4], [.15, 14], [.6, 0]], arms: X.FAUST, greif: X.greifHut(hz, HM), front: X.mehr(X.hutHand(HM), X.uhram), traenen: .2, noblink: 1, emo: [[0, 'c_falten'], [.45, 'determined']], look: [[0, 0, .3], [.4, 0, 0], [.6, .7, 0]] }); wetter(k);
   });
 };

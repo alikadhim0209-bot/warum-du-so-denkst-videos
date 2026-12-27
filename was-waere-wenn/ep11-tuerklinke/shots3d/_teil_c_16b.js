@@ -6,10 +6,13 @@ const hilfe = (T, H, W) => {
   Object.assign(T.EMO, { c_auge: { eyes: 'open', brow: [14, 12], mouth: 'flat' }, c_falten: { eyes: 'open', brow: [2, 22], mouth: 'flat' }, c_feucht: { eyes: 'half', brow: [10, 28], mouth: 'flat' } });   // leise Gesichter fuer 16 und 17: der Mund bleibt gerade
   X.tuer = (k, o = {}) => k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'leuchtturm', oeffnet: 'aussen', anschlag: 'links', ring: 1, klinke: 0, ...o });
   const wehen = (k, a) => ({ kopfteil: (c, vorn, i) => { if (!vorn) i.st.schwH = (i.st.schwH || 0) + a * (9 + 7 * W.wind(k)) + a * 2.5 * Math.sin(k.T * 17); } }); X.wehen = wehen;   // Haar im Wind wie in Teil a
-  X.sitz = (k, o = {}) => { const { wer, sp, ...r } = o; return A(k, wer || 'duhut', [0, -.5], { blick: -90, legs: 'sitfloor', ...r, sp: { aermel: 3, ...(wer ? wehen(k, .8) : {}), ...(sp || {}) } }); };
+  // Sitzbild wie in Teil a: eigene Beine, Uhr am linken Handgelenk. arms fehlt oder 'lap' = Haende ruhen auf den Knien. o.beinblick: Richtung der Beine, wenn sich nur der Oberkoerper dreht
+  const Q = require('./_teil_c_16a').hilfe(T, H), mehr = (...f) => (c, i) => f.forEach(q => q && q(c, i)); X.uhram = Q.uhram; X.mehr = mehr; X.RUHE = { L: [.1, .7, 'relax', 0, 'front'], R: [.1, .7, 'relax', 0, 'front'] };
+  X.knie = (k, d, o = {}) => ({ welt: Q.beine(k, o.x || 0, o.y === undefined ? -.5 : o.y, 'sitz', { blick: o.blick }).knie(d), k: o.k || 1 });
+  X.sitz = (k, o = {}) => { const { wer, sp, arms, greif, front, beinblick, x = 0, y = -.5, ...r } = o, ruhe = !arms || arms === 'lap', p = { x, y, blick: beinblick }; return A(k, wer || 'duhut', [x, y], { blick: -90, legs: 'sitfloor', mid: Q.beine(k, x, y, 'sitz', { blick: beinblick }).mid, ...r, front: mehr(front, Q.uhram), arms: ruhe ? X.RUHE : arms, greif: ruhe ? { L: X.knie(k, -1, p), R: X.knie(k, 1, p), ...greif } : greif, sp: { aermel: 3, ...Q.SITZSP, ...(wer ? wehen(k, .8) : {}), ...(sp || {}) } }); };
   X.meer = (k, a = .3) => { W.meer(k, { sturm: 1 }); W.regen(k, a, { tiefe: 'hinten' }); };
   X.wetter = (k, a = .3) => W.regen(k, a, { tiefe: 'vorn' });
-  X.HOCH = { L: [.62, -.62, 'griff', 0, 'front', undefined, .5], R: [-.2, .8, 'relax', 0, 'front', undefined, .4] };       // rechte Hand an der Krempe
+  X.HOCH = { L: [.62, -.62, 'griff', 0, 'front', undefined, .5], R: [.1, .7, 'relax', 0, 'front'] };       // rechte Hand an der Krempe
   X.HOCH2 = { L: [.78, -.86, 'griff', 0, 'front', undefined, .45], R: X.HOCH.R };
   X.REICH = { L: [.8, .3, 'stift', 0, 'front', undefined, .55], R: [-.1, .42, 'griff', 0, 'front', undefined, .5] };       // Stift hinhalten
   X.bote = (k, o) => A(k, 'bote', [3.9, -2.9, .03], { blick: 205, ...o });
@@ -89,14 +92,14 @@ module.exports = (S, T, H, C, W) => {
   // 8 DU schiebt mit der rechten Hand die Krempe hoch, blinzelt ins Licht, sieht neben sich auf den Karton · neu: das Gesicht kommt frei · Sturm wieder offen, Stoff
   S(8, 'e11_leuchtturm_s', NAH, k => {
     k.weg([.12, .3, 'lin']); k.hand(3, .8); sturm(k); k.sfx('stoff', .3, .5); X.meer(k); tuer(k); const u = [[0, 1], [.28, 1], [.8, -.08, 'io']];
-    sitz(k, { sp: { hutTief: k.kf(u), hutSchief: k.kf([[.28, 0], [.8, -5]]) }, arms: [[0, X.HOCH], [1.0, 'lap']], greif: { L: { welt: [[0, -.31, -.62, .73], [.28, -.31, -.62, .73], [.8, -.31, -.62, 1.0, 'io']], k: [[.92, 1], [1.15, 0]] } }, emo: [[0, 'neutral'], [.7, 'tired'], [1.0, 'neutral']], kopf: [[0, 0], [.85, 0], [1.25, 24]], look: [[0, 0, .1], [.8, 0, .1], [.92, .7, .55]], pitch: [[.9, 0], [1.3, .25]] }); karton(k); wetter(k);
+    sitz(k, { sp: { hutTief: k.kf(u), hutSchief: k.kf([[.28, 0], [.8, -5]]) }, arms: [[0, X.HOCH], [1.0, X.RUHE]], greif: { L: { welt: [[0, -.31, -.62, .73], [.28, -.31, -.62, .73], [.8, -.31, -.62, 1.0, 'io'], [.95, -.31, -.62, 1.0], [1.4, ...X.knie(k, -1).welt, 'io']], k: 1 }, R: X.knie(k, 1) }, emo: [[0, 'neutral'], [.7, 'tired'], [1.0, 'neutral']], kopf: [[0, 0], [.85, 0], [1.25, 24]], look: [[0, 0, .1], [.8, 0, .1], [.92, .7, .55]], pitch: [[.9, 0], [1.3, .25]] }); karton(k); wetter(k);
   });
 
   // 9 Nah am Karton: der gelbe Zettel flattert an der losen Ecke, ein Finger faehrt hin und drueckt sie fest · DUs Knie links im Bild · neu: die Ecke liegt still, man sieht Schrift · Papier, Wind
   S([8, 'Zettel'], 'e11_leuchtturm_s', ZET, k => {
     const p = k.w('hast') - .05; k.weg([[0, 0], [.55, .06, 'lin'], [p, .85, 'io'], [k.d, .92, 'lin']]); k.hand(3, .8); k.sfx('papier', .15, .35, { dist: 1.5 }); k.sfx('papier', p, .5, { dist: 1 }); tuer(k);
     const E = karton(k, { flatter: [[0, 1], [p, 1], [p + .25, .12]] });
-    sitz(k, { sp: { hutTief: X.OB }, blick: -72, arms: [[0, 'lap'], [p - .95, { L: [-.1, .85, 'relax', 0, 'front'], R: [.55, .84, 'point', 0, 'front', undefined, .05] }]], greif: { R: { px: [E.innen[0] + 46, E.innen[1] - 78], k: [[p - .4, 0], [p, 1]] } }, emo: 'neutral', look: [.6, .8], pitch: .3 }); wetter(k, .2);
+    sitz(k, { sp: { hutTief: X.OB }, blick: -72, beinblick: -82, arms: [[0, X.RUHE], [p - .95, { L: X.RUHE.L, R: [.55, .84, 'point', 0, 'front', undefined, .05] }]], greif: { L: X.knie(k, -1, { blick: -82 }), R: k.t < p - .45 ? X.knie(k, 1, { blick: -82, k: [[p - .95, 1], [p - .65, 0]] }) : { px: [E.innen[0] + 46, E.innen[1] - 78], k: [[p - .4, 0], [p, 1]] } }, emo: 'neutral', look: [.6, .8], pitch: .3 }); wetter(k, .2);
   });
 
   // 10 Zettel bildfuellend, Handschrift: „Di 7:54", darunter „angetroffen" unterstrichen · Daumen haelt die Ecke, das Papier zittert im Wind · Stimme des Boten · Musik kommt ganz leise

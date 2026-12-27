@@ -1,15 +1,10 @@
 // Kapitel 16 leuchtturm, Zeilen 1 bis 6 (Teil C). Heller Nachmittag (n), ab „halb fuenf" Sturm (s). Aufruf aus 16_leuchtturm.js.
 // Durchlaeufer: Paket steht ab Z2 rechts neben der Tuer (.62, -.62). Klinke ab Z2 in der Jacke, Tuer zu, schwarzer Ring. DU sitzt auf der Schwelle, rueckt in Z4 nach links, damit die Tuer Platz hat.
 // Wind immer nach +x (im Bild von vorn nach rechts). Moewe sitzt auf dem rechten Gelaender (2,85, -1,3), solange es noch geht.
-module.exports = (S, T, H, C, W) => {
-  const { P, shape, line, ell, poly, rr, smooth, tube, rnd, clamp, shade, INK } = T, D = Math.PI / 180, { mix, gl } = H, N = 'e11_leuchtturm_n', ST = 'e11_leuchtturm_s';
+// Gemeinsam mit Teil b und Kapitel 17: Beine im Sitzen und die Uhr am linken Handgelenk. Aufruf: require('./_teil_c_16a').hilfe(T, H)
+const hilfe = (T, H) => {
+  const { shape, line, ell, rr, tube, INK } = T, D = Math.PI / 180;
   const HOSE = '#3b3f63', SCHUH = '#ff7a3d';
-  const f = (n, o) => ({ fahrt: 'e11_leuchtturm_' + n, ...o }), W3 = L => L.map(([t, x, y, z, e]) => e ? [t, [x, y, z], e] : [t, [x, y, z]]), PAK = [.62, -.62], MOE = [2.85, -1.48, 1.03], FLUR = 'e11_flur_tk_kreis', X = require('./_teil_c_16b').hilfe(T, H, W);
-  // Wind im Haar: schert den Schopf nach rechts, in Boeen
-  const wehen = (k, a) => ({ kopfteil: (c, vorn, i) => { if (!vorn) i.st.schwH = (i.st.schwH || 0) + a * (9 + 7 * W.wind(k)) + a * 2.5 * Math.sin(k.T * 17); } });
-  const du = (k, welt, o = {}) => { const { wind, ...r } = o; return H.du(k, 16, welt, { ...r, sp: { ...(wind ? wehen(k, wind) : {}), ...(o.sp || {}) } }); };
-  const tuer = (k, o) => k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'leuchtturm', oeffnet: 'aussen', anschlag: 'links', ring: 1, klinke: 0, ...o });
-  const paket = (k, o) => k.prop('c11_karton', { welt: PAK, dreh: -14, offen: 0, u: .35 + .35 * Math.max(0, W.wind(k)), breit: .24, ...o });
   // Eigene Beine fuer alle Sitzhaltungen: Punkte in Metern in der Welt, Sohlen stehen auf dem Stein. Die Rig-Beine sind mit SITZSP ausgeblendet.
   // lage: 'sitz' Knie leicht hoch | 'schoss' Oberschenkel flach, tragen den Karton | 'kinn' angezogen. Rueckgabe { mid, knie(d, hoch) = Weltpunkt auf dem Knie }
   const BK = T.BUILDS.kid, U1 = 1.45 / T.unitsTall(BK), SITZSP = { dims: { leg: 1, lw: .01 }, shoes: 'none', h: 1.45 * T.unitsTall({ ...BK, leg: 1, lw: .01 }) / T.unitsTall(BK) };
@@ -20,14 +15,28 @@ module.exports = (S, T, H, C, W) => {
     return { knie: (d, hoch = .03) => V(d * kl, kv, kh + hoch), mid: (c, i) => { const w = i.dreh * D; for (const d of Math.sin(w) > 0 ? [1, -1] : [-1, 1]) { const h = [i.hip[0] + d * 26 * Math.cos(w), i.hip[1] - 2], K = L(...V(d * kl, kv, kh)), F = L(...V(d * fl, fv, .07)), A = L(...V(d * fl, fv - .02, .035)), B = L(...V(d * fl * 1.18, fv + .10, .03)), m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; 
       const schuh = () => { line(c, [[A[0], A[1] + 5], [B[0], B[1] + 5]], 52, INK); line(c, [[A[0], A[1] + 7], [B[0], B[1] + 7]], 38, '#fff6e6'); line(c, [[A[0], A[1] - 3], [B[0], B[1] - 4]], 36, SCHUH); line(c, [[A[0] - 9, A[1] - 12], [B[0] - 9, B[1] - 13]], 6, 'rgba(255,255,255,.4)'); line(c, [m(A, B).map((q, j) => q - (j ? 14 : 9)), m(A, B).map((q, j) => q + (j ? -14 : 9))], 5, '#fff6e6'); };
       const ob = () => tube(c, h, m(h, K), K, 50, HOSE), un = () => tube(c, K, m(K, F), F, 44, HOSE); if (lage === 'schoss') { schuh(); un(); ob(); } else { ob(); schuh(); un(); } } } }; };
-  const mehr = (...f) => (c, i) => f.forEach(q => q && q(c, i));
-  const uhrzeit = { t: 0 };
   // kleine Armbanduhr am linken Handgelenk (R): auf der Haut zwischen Buendchen und Hand, Band quer ueber den Arm
   const uhram = (c, i) => { const a = i.aR; c.save(); c.translate(...a.h); c.rotate(a.ang); shape(c, rr(4, -18, 24, 36, 7), '#e9b48a', { lw: 5, sh: false }); shape(c, rr(8, -20, 15, 40, 5), '#7a4a34', { lw: 5, sh: false }); shape(c, ell(15, 0, 13.5), '#fffdf4', { lw: 6, sh: false }); line(c, [[15, 0], [22, 4]], 4); line(c, [[15, 0], [15, -8]], 3.2); c.restore(); };
-  // Straehnen und Jackensaum, die im Sturm nach rechts wehen (hinter Kopf und Rumpf angesetzt). a 0..1
-  const HAAR = '#7a3b1e';
-  const flattern = (k, a) => ({ kopfteil: (c, vorn, i) => { if (vorn) return; i.st.schwH = (i.st.schwH || 0) + a * (12 + 8 * W.wind(k)) + a * 3 * Math.sin(k.T * 17); for (let n = 0; n < 6; n++) { const y = -190 + n * 34, x = 60 + 62 * Math.sin((n + .6) / 6 * Math.PI), l = a * (128 + 60 * rnd(n + 3)) * (.8 + .3 * W.wind(k)), w1 = 15 * Math.sin(k.T * (12 + n) + n * 1.7), w2 = 26 * Math.sin(k.T * (12 + n) + n * 1.7 - 1.1); shape(c, q => { q.moveTo(x - 30, y - 30); q.quadraticCurveTo(x + l * .5, y - 24 + w1, x + l, y - 6 + w2 + (n % 2 ? 22 : -20)); q.quadraticCurveTo(x + l * .45, y + 20 + w1, x - 30, y + 32); q.closePath(); }, HAAR, { lw: 8, shW: 8 }); } } });
-  const saum = (k, a) => (c, i) => { const z = Math.max(.35, Math.abs(Math.cos(i.dreh * D))), x = i.hip[0] + 58 * z, y = i.hip[1] - 26, l = a * (78 + 26 * W.wind(k)), w1 = 10 * Math.sin(k.T * 13), w2 = 20 * Math.sin(k.T * 13 - 1.2); shape(c, q => { q.moveTo(x - 24, y - 62); q.bezierCurveTo(x + l * .4, y - 46 + w1, x + l * .7, y - 40 + w1, x + l, y - 30 + w2); q.lineTo(x + l * .92, y + 12 + w2); q.bezierCurveTo(x + l * .6, y + 14 + w1, x + l * .3, y + 24 + w1, x - 24, y + 24); q.closePath(); }, '#3f6fc0', { lw: 8, shW: 14 }); line(c, [[x + l * .97, y - 26 + w2], [x + l * .9, y + 9 + w2]], 6, '#dfe6f2'); };
+  return { SITZSP, U1, LAGE, lok, bild, beine, uhram };
+};
+module.exports = (S, T, H, C, W) => {
+  const { P, shape, line, ell, poly, rr, smooth, tube, rnd, clamp, shade, INK } = T, D = Math.PI / 180, { mix, gl } = H, N = 'e11_leuchtturm_n', ST = 'e11_leuchtturm_s';
+  const HOSE = '#3b3f63', SCHUH = '#ff7a3d'; const { SITZSP, U1, LAGE, lok, bild, beine, uhram } = hilfe(T, H);
+  const f = (n, o) => ({ fahrt: 'e11_leuchtturm_' + n, ...o }), W3 = L => L.map(([t, x, y, z, e]) => e ? [t, [x, y, z], e] : [t, [x, y, z]]), PAK = [.62, -.62], MOE = [2.85, -1.48, 1.03], FLUR = 'e11_flur_tk_kreis', X = require('./_teil_c_16b').hilfe(T, H, W);
+  // Wind im Haar: schert den Schopf nach rechts, in Boeen
+  const wehen = (k, a) => ({ kopfteil: (c, vorn, i) => { if (!vorn) i.st.schwH = (i.st.schwH || 0) + a * (9 + 7 * W.wind(k)) + a * 2.5 * Math.sin(k.T * 17); } });
+  const du = (k, welt, o = {}) => { const { wind, ...r } = o; return H.du(k, 16, welt, { ...r, sp: { ...(wind ? wehen(k, wind) : {}), ...(o.sp || {}) } }); };
+  const tuer = (k, o) => k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'leuchtturm', oeffnet: 'aussen', anschlag: 'links', ring: 1, klinke: 0, ...o });
+  const paket = (k, o) => k.prop('c11_karton', { welt: PAK, dreh: -14, offen: 0, u: .35 + .35 * Math.max(0, W.wind(k)), breit: .24, ...o });
+  const mehr = (...f) => (c, i) => f.forEach(q => q && q(c, i));
+  const uhrzeit = { t: 0 };
+  // Drei runde Locken und Jackensaum, die im Sturm nach rechts wehen. a 0..1. Die Locke liegt mit dunklem Rand hinter der Frisur, ihre Farbe noch einmal davor: so gibt es an der Wurzel keine Naht
+  const HAAR = '#7a3b1e', LOCKEN = [[28, 168, 38, 34, 0], [47, 170, 46, 36, 1.1], [65, 172, 36, 30, 2.3]];
+  const locke = (k, a, [w0, r, l, b, ph], rand) => { const n = 14, L = [], R = [], M = [], w = w0 * D, x0 = Math.sin(w) * r, y0 = -Math.cos(w) * r - 6, len = 46 + l * a * (.9 + .1 * W.wind(k)), auf = (w0 - 47) * .010; for (let i = 0; i <= n; i++) { const u = i / n, sch = 13 * a * u * u * Math.sin(k.T * 5.2 + ph - u * 2.1) + 9 * u * Math.sin(u * 5.4 + ph), x = x0 + u * len * .97, y = y0 + auf * u * len + sch; M.push([x, y, b * (1 - .5 * u ** 1.6) * Math.sqrt(1 - (1 - Math.min(1, u / .34)) ** 2 * .97)]); }
+    for (let i = 0; i <= n; i++) { const p = M[Math.max(0, i - 1)], q = M[Math.min(n, i + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, h = M[i][2] + rand; L.push([M[i][0] - (q[1] - p[1]) / d * h, M[i][1] + (q[0] - p[0]) / d * h]); R.push([M[i][0] + (q[1] - p[1]) / d * h, M[i][1] - (q[0] - p[0]) / d * h]); }
+    const e = M[n], v = M[n - 1], wi = Math.atan2(e[1] - v[1], e[0] - v[0]), bo = []; for (let j = 1; j < 9; j++) { const t = wi + Math.PI / 2 - j / 9 * Math.PI; bo.push([e[0] + Math.cos(t) * (e[2] + rand), e[1] + Math.sin(t) * (e[2] + rand)]); } const U = [...L, ...bo, ...R.slice().reverse()]; return { form: c => { c.beginPath(); U.forEach((q, i) => i ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); }, oben: R, mitte: M }; };
+  const flattern = (k, a) => ({ kopfteil: (c, vorn, i) => { if (!vorn) i.st.schwH = (i.st.schwH || 0) + a * (12 + 8 * W.wind(k)) + a * 2 * Math.sin(k.T * 9); const lw = 5.5 * Math.min(1.4, T.Look.strich || 1); for (const q of LOCKEN) { const f = locke(k, a, q, vorn ? -lw : lw); f.form(c); c.fillStyle = T.col(vorn ? HAAR : INK); c.fill(); if (!vorn) continue; c.save(); f.form(c); c.clip(); c.lineCap = c.lineJoin = 'round'; c.beginPath(); f.oben.slice(4).forEach((p, j) => j ? c.lineTo(...p) : c.moveTo(...p)); c.strokeStyle = 'rgba(255,255,255,.24)'; c.lineWidth = 17; c.stroke(); c.beginPath(); f.mitte.slice(3, -2).forEach((p, j) => j ? c.lineTo(p[0], p[1] + 7) : c.moveTo(p[0], p[1] + 7)); c.strokeStyle = 'rgba(60,20,30,.35)'; c.lineWidth = 5; c.stroke(); c.restore(); } } });
+  const saum = (k, a) => (c, i) => { const z = Math.max(.35, Math.abs(Math.cos(i.dreh * D))), x = i.hip[0] + 46 * z, y = i.hip[1] - 20, l = a * (54 + 14 * W.wind(k)), w1 = 5 * Math.sin(k.T * 7), w2 = 11 * Math.sin(k.T * 7 - 1.3); shape(c, q => { q.moveTo(x - 24, y - 56); q.bezierCurveTo(x + l * .4, y - 38 + w1, x + l * .75, y - 30 + w1, x + l, y - 14 + w2); q.quadraticCurveTo(x + l + 9, y + 2 + w2, x + l - 5, y + 11 + w2); q.bezierCurveTo(x + l * .6, y + 13 + w1, x + l * .3, y + 18 + w1, x - 24, y + 18); q.closePath(); }, shade('#3f6fc0', -.12), { lw: 8, shW: 14 }); };
   T.EMO.c16_kalt = { eyes: 'half', brow: [2, 22], mouth: 'teeth' };
 
   // ---------- Moewe, sitzt: 42 cm hoch, Ursprung = Fuesse. kopf -1 Profil links .. 0 zu uns .. 1 Profil rechts, lid 0..1, neig Grad, wind 0..1 ----------
@@ -164,13 +173,12 @@ module.exports = (S, T, H, C, W) => {
   });
 
   // ================================================== Zeile 5 ==================================================
-  // 13 VIER: selbe Stelle, Wolken ziehen auf, Schaumkronen, Boeen · DU haelt sich an den Knien, Haare und Jacke reissen nach rechts · die Moewe duckt sich, macht die Fluegel auf, wird weggetragen · am Ende steht DU auf und sieht zur Treppe
+  // 13 VIER: selbe Stelle, Wolken ziehen auf, Schaumkronen, Boeen · DU haelt sich an den Knien, Haare und Jacke reissen nach rechts · die Moewe duckt sich, macht die Fluegel auf, wird weggetragen · am Ende beugt sich DU vor und sieht zur Treppe
   const kronen = (k, n = 110) => k.draw(c => { c.lineCap = 'round'; for (let i = 0; i < n; i++) { const y = 14 - rnd(i) * 60, x = -5 - rnd(i + 40) * 60, leb = Math.sin(k.T * (1 + .5 * rnd(i + 7)) + rnd(i + 80) * 9); if (leb < .1) continue; const b = .5 + 1.5 * rnd(i + 9), xx = x + k.T * .9 % 4, p = k.p3(xx, y - b / 2, -.9), q = k.p3(xx, y + b / 2, -.9), m = k.p3(xx, y, -.7); if (p.z < 3 || q.z < 3 || !W.sicht(k, p) || !W.sicht(k, q)) continue; c.globalAlpha = .85 * leb * clamp(1.3 - p.z / 70); c.strokeStyle = '#eef4f8'; c.lineWidth = Math.min(9, Math.max(1.5, p.ppm * .09)); c.beginPath(); c.moveTo(p.x, p.y); c.quadraticCurveTo(m.x, m.y - 2, q.x, q.y); c.stroke(); } });
   S(5, N, f('n_seite', { tint: '#a4aec6' }), k => {
-    const w = k.w('Wind') - .1, auf = k.d - .62, B = beine(k, -.5, -.5, 'sitz', { blick: -84 }), kn = d => ({ welt: B.knie(d), k: 1 }); k.weg([.3, .46, 'lin']); k.hand(5, 1.2); k.mood('keine'); k.sfx('raum', 0, 1, { was: 'r_sturm' }); k.sfx('r_brandung', 0, .5, { dauer: 2.4 }); k.sfx('stoff', .5, .5, { dist: 2.5 }); k.sfx('stoff', w, .6, { dist: 2.5 }); k.sfx('stoff', auf, .5, { dist: 2.5 }); k.sfx('wusch_sanft', w + .3, .5, { dist: 1.5 });
-    W.wolken(k, { a: .92 }); kronen(k); const t = tuer(k); paket(k, { u: 1 }); const g = { blick: [[0, -84], [auf, -84], [k.d, -100]], ruhig: true, emo: [[0, 'neutral'], [.4, 'worried'], [w + .3, 'annoyed'], [auf, 'curious']], noblink: 1 };
-    if (k.t < auf) t.figur('du', { ...g, welt: [-.5, -.5], sp: { aermel: 3, ...SITZSP, ...flattern(k, .55 + .45 * gl((k.t - w + .4) / .5)) }, behind: saum(k, 1), mid: B.mid, legs: 'sitfloor', arms: { L: [.1, .7, 'relax', 0, 'front'], R: [.1, .7, 'relax', 0, 'front'] }, front: uhram, greif: { L: kn(-1), R: kn(1) }, look: [[0, .6, .1], [.9, 0, -.1], [w + .3, .7, 0]], lean: [[0, 0], [w, 2], [w + .35, 8], [auf - .1, 4]] });
-    else t.figur('du', { ...g, welt: [[auf, -.5, -.56], [k.d, -.46, -.72, 'sanft']], sp: { aermel: 3, ...flattern(k, 1) }, behind: saum(k, 1), legs: [[0, 'crouch'], [auf + .08, 'stand']], arms: { L: [.3, .8, 'open'], R: [.34, .78, 'open'] }, front: uhram, look: [0, .2], lean: [[auf, 14], [auf + .5, 5]] }); t.davor();
+    const w = k.w('Wind') - .1, auf = k.d - .62, B = beine(k, -.5, -.5, 'sitz', { blick: -84 }), kn = d => ({ welt: B.knie(d), k: 1 }); k.weg([.3, .46, 'lin']); k.hand(5, 1.2); k.mood('keine'); k.sfx('raum', 0, 1, { was: 'r_sturm' }); k.sfx('r_brandung', 0, .5, { dauer: 2.4 }); k.sfx('stoff', .5, .5, { dist: 2.5 }); k.sfx('stoff', w, .6, { dist: 2.5 }); k.sfx('stoff', auf, .4, { dist: 2.5 }); k.sfx('wusch_sanft', w + .3, .5, { dist: 1.5 });
+    W.wolken(k, { a: .92 }); kronen(k); const t = tuer(k); paket(k, { u: 1 }); const g = { blick: -84, ruhig: true, emo: [[0, 'neutral'], [.4, 'worried'], [w + .3, 'annoyed'], [auf, 'curious']], noblink: 1 };
+    t.figur('du', { ...g, welt: [-.5, -.5], sp: { aermel: 3, ...SITZSP, ...flattern(k, .55 + .45 * gl((k.t - w + .4) / .5)) }, behind: saum(k, 1), mid: B.mid, legs: 'sitfloor', arms: { L: [.1, .7, 'relax', 0, 'front'], R: [.1, .7, 'relax', 0, 'front'] }, front: uhram, greif: { L: kn(-1), R: kn(1) }, look: [[0, .6, .1], [.9, 0, -.1], [w + .3, .7, 0], [auf, .7, 0], [auf + .25, -.2, .35]], lean: [[0, 0], [w, 2], [w + .35, 8], [auf, 4], [auf + .4, 12, 'sanft']] }); t.davor();
     const q = k.t - w; if (q < .34) moewe(k, { kopf: -1, neig: 8 * Math.sin(k.t * 9), wind: 1, hock: gl(q / .16), fl: gl((q - .16) / .16), schlag: mix(-8, -38, gl((q - .16) / .18)), blinz: [.6] });
     else { const v = q - .34, schl = -30 + 42 * Math.sin(v * 15 - 1.4); if (v < 1.2) moewe(k, { welt: [MOE[0] + .1 * v + .5 * v * v, MOE[1] + .25 * v + .9 * v * v, MOE[2] + .05], hoch: .75 * v + .3 * v * v, kopf: -1, neig: -10, rot: 12 * v + 5 * Math.sin(v * 9), fl: 1, flug: 1, schlag: schl, schatten: 0 }); }
     H.wehen(k, [-3, 4], [-3.2, 0], .02, 50, { farbe: '#e8f4fa', tempo: 5, hoch: 2 });
@@ -248,3 +256,4 @@ module.exports = (S, T, H, C, W) => {
     t.davor(); W.regen(k, .3, { tiefe: 'vorn' });
   });
 };
+module.exports.hilfe = hilfe;
