@@ -46,7 +46,7 @@ module.exports = (S, T) => {
   S(3, G, F('kreis'), k => {
     k.weg([.90, .72, 'sanft']); k.hand(4, 1.1); hinten(k); ankunft(k); regal(k); const t = muster(k, { lauf: T.folge(T.oeffnen(0, .8, { von: .22, bis: .86, klinke: false }), T.zufallen(1.6, 1.0, { von: .86 })) });
     t.figur('haendler', { welt: [[0, .56, 5.15], [.1, .56, 5.1], [1.0, .56, 4.2, 'lin'], [1.4, .74, 3.88]], blick: [[.9, -90], [1.5, -160]], ruhig: true, legs: [[0, 'walk'], [1.5, 'stand']], arms: [[0, 'walk'], [1.5, 'hipL']], emo: 'smile', pitch: .25, kopf: -10 }); t.davor();
-    du(k, [[0, .1, 3.35], [.5, .1, 3.35], [1.3, -.42, 3.42]], { blick: [[0, 40], [.7, 25]], legs: [[0, 'stand'], [.5, 'walk'], [1.3, 'stand']], arms: [[0, 'down'], [1.4, 'behind']], emo: [[0, 'surprised'], [1.2, 'awkward']], pitch: -.2 }); B.schritte(k, 'schritte_flur', .2, 1.4, .42, .5);
+    du(k, [[0, -.12, 3.35], [.5, -.12, 3.35], [1.2, -.46, 3.42]], { blick: [[0, 40], [.7, 25]], legs: [[0, 'stand'], [.5, 'walk'], [1.3, 'stand']], arms: [[0, 'down'], [1.4, 'behind']], emo: [[0, 'surprised'], [1.2, 'awkward']], pitch: -.2 }); B.schritte(k, 'schritte_flur', .2, 1.4, .42, .5);
   });
   // 6  Koerper: DU richtet sich auf, sagt es wie eine Bestellung · Haende: zeigt eine Tuerbreite · Gesicht: treuherzig, Blick hinauf · Haendler hoert zu, eine Braue hoch
   S(4, G, F('klinke'), k => {
