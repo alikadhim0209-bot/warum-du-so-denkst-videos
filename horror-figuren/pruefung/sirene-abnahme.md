@@ -67,3 +67,12 @@ Bei dieser Abnahme noch gefunden und behoben:
 | 53 | gut | gemessen: kein Blitzen. Der wackelnde Lichtkegel ändert höchstens 15 % des Bildes |
 | 54 | gut | Tabelle in `pruefung/sirene-logik.md`, neu durchgegangen |
 | 55 | gut | alle 16 Punkte aus der Prüfung behoben. Grenze: Es bleibt ein gezeichneter Stil, flache Schattenkanten im Gesicht gehören dazu |
+
+## Nachbesserung: vier kurze Stellen (27.12.)
+
+| Stelle | Vorher | Jetzt |
+|---|---|---|
+| 72,6 bis 76,4 und 79,8 bis 82,5 | Strahl lief quer hinter dem Körper durch und sah aus wie links gehalten | Lampe immer rechts, Hand weiter außen, Strahl rechts am Körper vorbei. Der linke Arm hält nur das Gleichgewicht |
+| 114,3 bis 130,4 (Marten) | Halsausschnitt zackig, Kragen lose, Gitter am Ärmelansatz | Zwei Stoffbahnen übereinander mit festem Kragen, darunter ein hellblaues Hemd mit sauberem Rand, saubere Ärmelnaht, ruhiger Stoff |
+| 82,5 bis 87,6 (Rennen) | Lampe leuchtete beim Armschwung ins eigene Gesicht | Handgelenk gedreht, Strahl geht nach vorn und außen am Kopf vorbei |
+| 45,9 bis 46,5 | Hand sprang vom Funkgerät auf die Brust | Loslassen und Weg sichtbar, etwa 0,4 s, weiches Ende |
