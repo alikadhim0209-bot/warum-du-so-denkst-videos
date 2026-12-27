@@ -68,7 +68,7 @@ else:
     # tot: ganzes Zimmer, DU kommt mit dem Paket herein (04)
     _F('tot', *zug((1.45, -3.6, 1.5), (-.4, 0, .9), (1.0, -3.1, 1.42), (-.35, 0, .95), 24, 2), puppen=[P(DU, .55, -.95)])
     # paket: tief ueber den Boden unters Bett (Karton als Probe)
-    _F('paket', *zug((.9, -2.35, .5), (-1.6, -1.55, .28), (.1, -2.0, .32), (-1.7, -1.5, .2), 27, 2), puppen=[P(DU, -.75, -1.15)])
+    _F('paket', *zug((.9, -2.35, .5), (-1.6, -1.55, .28), (.1, -2.0, .32), (-1.7, -1.5, .2), 27, 2), puppen=[P(DU, -.75, -1.15)], ohne=[o for o in __import__('bpy').data.objects if o.type == 'MESH' and len(o.data.polygons) == 24 and len(o.data.vertices) == 240])  # ohne die Deckensterne: flach gesehen stehen sie schwarz ueber die Kante
     # tuer: DU vor der eigenen Tuer
     _F('tuer', *zug((-.6, -2.9, 1.4), (.9, 0, 1.08), (-.05, -2.35, 1.38), (.95, 0, 1.12), 27, 2), puppen=[P(DU, .8, -.7)])
     # bett: DU sitzt auf dem Bett, Bogen davor
@@ -82,6 +82,12 @@ if A in ('oma', 'omal'):
     _F('b_klopf', *zug((2.0, -1.75, 1.32), (-.75, -.62, 1.02), (1.72, -1.95, 1.28), (-.8, -.6, 1.04), 27, 2), puppen=[P((1.27, '#f2b63c'), .1, -.5), P(DU, -.95, -1.35, -.1)])
     # b_tor: gerade auf den Hauseingang, nur als Blick durch die Schultuer
     _F('b_tor', *zug((.1, -4.4, 1.35), (-.2, 0, 1.2), (.1, -4.1, 1.35), (-.2, 0, 1.2), 24, 2))
+# ---- Teil C (Kap. 15) ----
+if A == 'zimmer':
+    # c_bett: DU pfeift am Bett vorbei, der Karton schaut darunter hervor
+    _F('c_bett', *zug((1.65, -2.75, .8), (-1.3, -1.6, .66), (1.4, -2.35, .78), (-1.3, -1.5, .66), 24, 2), puppen=[P(DU, -.9, -1.55)])
+    # c_schoss: DU auf der Bettkante, Karton auf dem Schoss, langsam heran
+    _F('c_schoss', *zug((1.35, -2.2, 1.3), (-1.08, -1.42, 1.13), (.8, -1.95, 1.27), (-1.08, -1.42, 1.17), 31, 2), puppen=[P(DU, -1.1, -1.4)])
 if A == 'zimmerk':
     # a_keil (Kap. 04): dicht am Boden vor dem Spalt, ohne den gebauten Keil (den zeichnet die Szene)
     _F('a_keil', *zug((.02, -1.2, .46), (.6, -.2, .07), (.2, -.92, .36), (.59, -.22, .05), 34, 2), ohne=gruppen('keil'))
@@ -99,3 +105,7 @@ elif A == 'dusche':
     # a_tot / a_duscher: wie tot und duscher, aber ohne Vorhang (den zieht die Engine, Kapitel 05)
     _F('a_tot', *zug((-1.0, -2.8, 1.5), (.35, 0, 1.05), (-.8, -2.45, 1.46), (.45, 0, 1.08), 24, 2), puppen=[P(BECKER, -1.0, -1.0), P(DU, .8, -.6, .1)], ohne=gruppen('vorhang'))
     _F('a_duscher', *zug((-.25, -2.75, 1.4), (.82, -.6, 1.15), (.15, -2.35, 1.36), (.82, -.6, 1.2), 30, 2), puppen=[P(DU, .8, -.65, .1)], ohne=gruppen('vorhang'))
+# ---- Teil C (Kap. 17) ----
+if A == 'zimmerk':
+    # c_keil: der Keil von schraeg oben, bildfuellend; Dreieck zeigt wie bei den drei Keilen am Leuchtturm im Bild nach unten (Ueberblendung)
+    _F('c_keil', *zug((.44, -1.08, .6), (.55, -.24, .05), (.5, -.86, .5), (.56, -.24, .04), 36, 2))

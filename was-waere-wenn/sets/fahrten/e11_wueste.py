@@ -40,3 +40,11 @@ F = {
     't_a_aermel': ([((5.5, -2.2, .9), (5.4, -.95, .74), 46), ((5.36, -2.12, .88), (5.35, -.95, .74), 46)], [_rot, (5.1, -1.0, 0, 1.45, 90, _D)]),
 }
 fahrten('e11_wueste', F)
+# ---- Teil C (Kap. 16, 17) ----
+_N, _P = ('tuer', 2.6, -2.6, .3, -90, '#d8362f'), (3.9, -2.9, 0, 1.85, 180, _B)
+fahrten('e11_wueste', {
+    # c_bote: der Paketbote trifft in der Wueste eine Tuer auf zwei Beinen (0 bis .25), am Ende (.5 bis 1) sieht man dahinter DU an der Huettentuer ruetteln
+    't_c_bote': ([((2.2, -5.9, 1.35), (3.2, -2.7, 1.12), 28), ((2.7, -5.2, 1.12), (3.15, -2.65, .95), 28), ((3.2, -5.5, 1.3), (3.1, -2.5, 1.1), 28), ((3.8, -5.95, 1.45), (2.8, -2.1, 1.18), 28), ((4.4, -6.3, 1.5), (2.37, -1.73, 1.2), 28)], [_T, _du, _N, _P]),
+    # c_trag: rote Tuer steht oder geht; gleicher Bildaufbau wie e11_strand_t_c_trag und e11_eis_t_c_trag
+    't_c_trag': ([((4.72, -5.2, 1.2), (4.82, -.9, 1.12), 28), ((5.02, -5.0, 1.2), (5.02, -.9, 1.12), 28)], [_rot]),
+})

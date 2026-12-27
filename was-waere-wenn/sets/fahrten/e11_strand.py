@@ -57,3 +57,8 @@ if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf
     # DU hockt zwischen Bademeister und Spuren, Fuesse im Bild
     't_b_hock': ([((-.3, -7.5, 1.22), (-.78, -3.95, .8), 30), ((-.6, -7.35, 1.18), (-.8, -3.95, .8), 30)], [_K]),
 })
+# ---- Teil C (Kap. 17) ----
+fahrten('e11_strand', {
+    # c_trag: gruene Tuer im Wasser, Blick vom Strand hinaus; gleicher Bildaufbau wie e11_wueste_t_c_trag
+    't_c_trag': ([((TX + .28, TY + 4.3, TZ + 1.32), (TX + .18, TY, TZ + 1.14), 28), ((TX - .02, TY + 4.1, TZ + 1.32), (TX - .02, TY, TZ + 1.14), 28)], [_G]),
+})

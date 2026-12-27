@@ -63,3 +63,8 @@ if 'alle' not in sys.argv: fahrten('e11_eis', {
 })
 # b_thermo3: von rechts oben ueber das Gelaender auf DU und das Thermometer, nichts davor
 if 'alle' not in sys.argv: fahrten('e11_eis', {'t_b_thermo3': ([((1.95, -2.7, 2.32), (.58, -.25, 1.56), 36), ((1.72, -2.55, 2.26), (.60, -.25, 1.57), 36)], [_T, (.42, -.46, Z0, 1.45, 35, _D)])})
+# ---- Teil C (Kap. 17) ----
+fahrten('e11_eis', {
+    # c_trag: gelbe Doppeltuer auf dem Eis; gleicher Bildaufbau wie e11_wueste_t_c_trag
+    't_c_trag': ([((5.32, -9.5, 1.2), (5.42, -5.2, 1.12), 28), ((5.62, -9.3, 1.2), (5.62, -5.2, 1.12), 28)], [_G]),
+})
