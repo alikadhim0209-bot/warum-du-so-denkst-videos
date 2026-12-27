@@ -11,6 +11,8 @@ for p in (HIER, ROOT, ROOT+'/lib'):
     if p not in sys.path: sys.path.insert(0, p)
 import numpy as np
 FPS = 24; W = ROOT+'/cache/fakten'; SR = 48000
+try: FPS = int(json.load(open(f'{HIER}/{[a for a in sys.argv[1:] if "=" not in a][1]}/skript.json')).get('fps', 24))      # new films (from 27 Dec): "fps": 30 in skript.json
+except (IndexError, OSError, ValueError): pass
 norm = lambda s: re.sub(r'\W', '', s).lower()
 # ================================================================= scene kit (metres are free: build small things 10x or 100x larger, light scales with `s`)
 def _bpy(): import bpy; return bpy
@@ -164,7 +166,7 @@ def kamera(wege, lens=60, fstop=None, scharf=None, hand=.6):
     bpy.context.scene.camera = c; return c
 def mensch(key_, outfit=None, pose='steht', loc=(0, 0), dreh=0., detail='mid', seed=1):
     """real person from the film3d cast, faces -Y, metres. Then use motion as Mo: Mo.idle / emotion / look / talk / set_pose (docs/API_motion.md)"""
-    import actors; h = actors.actor(key_, outfit, pose=pose, seed=seed, detail=detail); sit = pose == 'sitzt'; actors.place(h, (loc[0], loc[1], actors.SEAT if sit else 0, dreh, 'sit' if sit else 'stand')); return h  # seat height .46 m
+    import actors, motion; motion.FPS = FPS; h = actors.actor(key_, outfit, pose=pose, seed=seed, detail=detail); sit = pose == 'sitzt'; actors.place(h, (loc[0], loc[1], actors.SEAT if sit else 0, dreh, 'sit' if sit else 'stand')); return h  # seat height .46 m
 def gesichtslicht(ziel, staerke=1., seite=-1):
     """soft warm light from the front for faces and hands at world point `ziel` (metres)"""
     from common import area; from mathutils import Vector; z = Vector(ziel); a = area(z+Vector((.55*seite, -1.7, .45)), z, .9, 42*staerke, (1, .95, .89), 'gesicht'); b = area(z+Vector((-.9*seite, -1.4, .1)), z, 1.1, 14*staerke, (.93, .97, 1), 'gesicht2'); a.visible_camera = b.visible_camera = False; return a, b

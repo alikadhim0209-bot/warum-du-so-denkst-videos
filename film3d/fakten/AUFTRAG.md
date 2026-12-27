@@ -12,3 +12,13 @@ You make ONE finished 30-second German 3D fact short (vertical, cutaway style, c
 Target: finished within about 3 to 5 hours, sooner is better. Subagents for separate models are fine. Commands finish within about a minute or run in the background. Do not publish, schedule or open pull requests, do not touch other folders.
 
 When the finished film is pushed, call send_message (claude-code-remote) to session session_01VT7CFDz4aGiqXenEJtMdis with commit id, duration, loudness, and what is weakest in the film. Also write there if something in kern.py is broken for everybody.
+
+## Zusatz für neue Filme ab 27.12. (geht bei Widerspruch vor)
+- **30 echte Bilder pro Sekunde:** `"fps": 30` steht in `skript.json`, `kern.py` und `motion.py` richten sich danach. Zeiten immer mit `t.sek()` und `t.wort()`, nie feste Bildzahlen aus alten Filmen. Bei kopierten Teilen Bildzahlen mit `FPS/24` malnehmen.
+- **Wie ein Film am Stück:** eine Figur, ein Ziel, ein Weg. Jede Einstellung folgt mit „deshalb“ oder „aber“ aus der davor. Bewegung geht über den Schnitt weiter (gleiche Richtung, gleiche Hand, gleiches Wetter), ein Ding vom Anfang kommt am Schluss wieder, hinten bewegt sich immer etwas.
+- **Echte Physik:** Fallen, Gewicht, Aufprall, Nachfedern, Reibung, Flüssigkeit und Rauch wie in Wirklichkeit; nichts startet oder stoppt ruckartig, nichts schwebt. Lies `BEWEGUNG.md`.
+- **12 Techniken, je Einstellung vorher festlegen und oben in `film.py` als Liste notieren** (`# s1: 1, 3, 4, 8, 9, 10`): 1 Noise Displacement (Boden, Wellen), 2 Raycast (Räder und Füße stehen auf dem Boden), 3 Teilchen (Regen, Gischt, Staub, Funken), 4 PBR-Material (nichts wie Plastik), 5 Normal Maps oder Bump (feine Rillen), 6 Stoffsimulation, 7 Instanzen (Größe, Drehung, Farbe leicht verschieden), 8 Spiegelung (Pfützen, Wasser), 9 Nebel und Rauch als Volumen, 10 verästelte Blitze (höchstens 3 Lichtstöße je Sekunde), 11 Voronoi-Bruch, 12 Inverse Kinematik (Hand greift, Fuß steht). Fast immer 4, 5, 12; draußen dazu 1, 3, 7. Nur was man sieht. Fester Zufall, damit nichts flackert.
+- **Hintergrund:** Orte sind detailreich und schön. Der hellblaue Studio-Hintergrund ist nur noch für Schnittbilder da.
+- **Erstes Bild** trägt genau eine starke Idee (steht im Auftrag des Chats) und ist auch klein auf dem Handy sofort zu verstehen.
+- **Ende:** direkt nach dem letzten starken Moment, kein schwarzes Bild, kein Standbild.
+- **Sparsam arbeiten:** je Einstellung ein Testbild in voller Größe vor dem langen Rendern, Bögen statt vieler Einzelbilder, kurze Ausgaben, keine Unteragenten, höchstens drei Runden Proben und eine Runde Reparatur. Ist eine Bildidee zu teuer oder sieht sie falsch aus, einfacher erzählen. Ziel je Bild höchstens 10 Sekunden Rechenzeit.

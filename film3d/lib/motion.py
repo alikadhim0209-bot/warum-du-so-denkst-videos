@@ -76,9 +76,9 @@ def look(h, target, frame=1, head=.5, blend=4):
     elif isinstance(target, bpy.types.Object): target = target.matrix_world.translation.copy()
     T = None if target is None else h.rig.matrix_world.inverted() @ Vector(target)
     m.look = [e for e in m.look if e['f'] != frame]; m.look.append(dict(T=T, f=frame, head=head, bl=max(1, blend))); m.look.sort(key=lambda e: e['f']); _changed(h)
-def talk(h, words, fps=24, loud=1., energy=1., offset=0.):
+def talk(h, words, fps=None, loud=1., energy=1., offset=0.):
     """words = [{'word','start','end'}] in seconds from the start of the shot (frame 0 = 0 s, frame = seconds*fps); offset (s) is added.  loud: jaw amount, energy: nods, brows and small hand beats."""
-    m = _mo(h); W = [dict(word=w['word'], start=float(w['start'])+offset, end=float(w['end'])+offset) for w in words if str(w.get('word', '')).strip()]
+    fps = fps or FPS; m = _mo(h); W = [dict(word=w['word'], start=float(w['start'])+offset, end=float(w['end'])+offset) for w in words if str(w.get('word', '')).strip()]
     if W: m.talk.append(dict(words=W, fps=fps, loud=loud, en=energy)); _changed(h)
 def idle(h, f0, f1, seed=1, amount=1., blinks=True):
     """breathing, weight shift, small head drift, saccades, blinks between the frames.  Call it for the whole shot."""
