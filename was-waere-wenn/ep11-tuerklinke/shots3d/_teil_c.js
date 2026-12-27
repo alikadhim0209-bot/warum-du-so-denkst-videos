@@ -6,7 +6,7 @@
 // C.warm(k, staerke, x, y, r)      weicher warmer Lichtfleck ueber dem Bild (Licht im Takt)
 module.exports = (T, H) => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, D = Math.PI / 180, C = {};
-  C.nilstuer = (k, o = {}) => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: '#7a8f5f', schild: 'ANKLOPFEN', spalt: 1, schein: '#ffd27a', ...o });
+  C.nilstuer = (k, o = {}) => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, raum: true, oeffnet: 'innen', farbe: '#7a8f5f', schild: 'ANKLOPFEN', spalt: 1, schein: '#ffd27a', ...o });
   // Fallhoehe h0 in m, freier Fall mit 9,81, dann zwei bis drei kleine Spruenge
   C.fall = (t, t0, h0, o = {}) => {
     const g = 9.81, e = o.e === undefined ? .3 : o.e, auf = []; let v = Math.sqrt(2 * g * h0), z = t0 + Math.sqrt(2 * h0 / g), h = h0, i = 0; auf.push(z);

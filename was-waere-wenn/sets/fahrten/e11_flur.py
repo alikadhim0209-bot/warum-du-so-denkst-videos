@@ -53,7 +53,7 @@ if ANSICHT == 's':
     _F('c_nils', *zug((-.16, 1.75, 1.12), (-.72, -.35, .62), (-.2, 1.5, 1.08), (-.74, -.35, .62), 33, 2))
 elif ANSICHT in ('ak', 'tk'):
     # c_faust: Leitbild, Tuerblatt rechts, Faust von links
-    _F('c_faust', *zug((.27, .66, 1.09), (.12, .1, .98), (.235, .6, 1.08), (.11, .1, .985), 27, 2), puppen=[_t])
+    _F('c_faust', *zug((.26, .68, 1.13), (.135, .1, 1.045), (.245, .64, 1.125), (.13, .1, 1.045), 24, 2), puppen=[_t])
     # c_gesicht: von der Tuer aus auf DUs Gesicht, hinten der Flur
     _F('c_gesicht', *zug((.28, 1.55, 1.2), (.76, -.1, 1.0), (.33, 1.3, 1.2), (.76, -.1, 1.02), 29, 2), puppen=[_t])
     # c_topf: tief ueber dem Laeufer, DU mit den Toepfen vor der Tuer
@@ -73,11 +73,11 @@ if ANSICHT == 'ak':
 # ---- Teil C (Kap. 14) ----
 if ANSICHT == 'tk':
     # c_bote: an DU vorbei auf den Paketboten, hinter ihm Frau Beckers Tuer
-    _F('c_bote', *zug((-.55, -9.3, 1.45), (1.85, -9.9, 1.35), (-.2, -9.35, 1.43), (1.85, -9.9, 1.38), 36, 2), puppen=[P(DU, 1.05, -9.12), P(BOTE, 1.85, -9.95)])
+    _F('c_bote', *zug((-.55, -9.3, 1.45), (1.85, -9.9, 1.35), (-.2, -9.35, 1.43), (1.85, -9.9, 1.38), 36, 3), puppen=[P(DU, 1.05, -9.12), P(BOTE, 1.85, -9.95)])
     # c_rueck: DU mit dem Ruecken an der Wohnungstuer, vom Boten aus
-    _F('c_rueck', *zug((2.1, -10.65, 1.3), (1.05, -9.1, 1.08), (1.85, -10.3, 1.24), (1.05, -9.1, 1.1), 32, 2), puppen=[P(DU, 1.05, -9.12)])
+    _F('c_rueck', *zug((2.1, -10.65, 1.3), (1.05, -9.1, 1.08), (1.85, -10.3, 1.24), (1.05, -9.1, 1.1), 32, 3), puppen=[P(DU, 1.05, -9.12)])
     # c_treppe: ueber das Podest auf die Treppe, DU rechts an der Tuer
-    _F('c_treppe', *zug((2.5, -9.3, 1.5), (-.5, -10.1, .85), (2.25, -9.35, 1.48), (-.5, -10.15, .8), 27, 2), puppen=[P(DU, 1.05, -9.12), P(BOTE, -.3, -10.75)])
+    _F('c_treppe', *zug((2.5, -9.3, 1.5), (-.5, -10.1, .85), (2.25, -9.35, 1.48), (-.5, -10.15, .8), 27, 3), puppen=[P(DU, 1.05, -9.12), P(BOTE, -.3, -10.75)])
 # ---- Teil C (Kap. 15) ----
 if ANSICHT == 'tk':
     # c_duz: von der Wohnungstuer aus auf DU, dahinter der ganze Flur
