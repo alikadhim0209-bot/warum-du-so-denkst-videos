@@ -22,14 +22,13 @@ function leiste(g, uhr, akku = .34) { g.fillStyle = '#fff'; F(g, 38, 700); g.tex
 const umbruch = (g, s, b) => { const Z = []; let z = ''; for (const w of s.split(' ')) { if (z && g.measureText(z + ' ' + w).width > b) { Z.push(z); z = w; } else z = z ? z + ' ' + w : w; } return [...Z, z]; };
 // Text einer Nachricht mit Markierungen: mark = [{ab, bis (Zeichen im Text), art, k 0..1}]
 //   'welle' rote Wellenlinie laeuft von links unter das Wort (Rechtschreibpruefung) | 'farbe' Zeichen faerbt sich rot und leuchtet kurz auf, Punkte wachsen dabei zu einer gut sichtbaren Kugel
-const ROT = '#ff1f1f';
+const ROT = '#ff5642', ROTS = 'rgba(255,90,70,.5)';
 function textMit(g, Z, x, y, zh, mark) {
-  let n = 0; Z.forEach((z, i) => { const by = y + zh * (i + .72), w = (k) => g.measureText(z.slice(0, k)).width; g.fillText(z, x, by);
-    for (const q of mark || []) { const a = Math.max(0, q.ab - n), b = Math.min(z.length, q.bis - n), k = cl(q.k); if (b <= a || k <= 0) continue; const x0 = x + w(a), x1 = x + w(b); g.save(); g.shadowColor = 'rgba(255,50,55,.95)';
-      if (q.art === 'welle') { const e = x0 + (x1 - x0) * k; g.strokeStyle = ROT; g.lineWidth = 6.5; g.lineCap = g.lineJoin = 'round'; g.shadowBlur = 5 + 16 * k * (1 - k) * 4; g.beginPath(); for (let v = x0; v <= e; v += 1.5) { const yy = by + 13 + 4.6 * Math.sin((v - x0) / 17 * Math.PI * 2); v === x0 ? g.moveTo(v, yy) : g.lineTo(v, yy); } g.stroke(); }
-      else { const t = z.slice(a, b), st = 1 + .55 * Math.sin(Math.PI * Math.min(1, k * 1.0)) * (k < 1 ? 1 : 0); g.shadowBlur = 16 + 26 * (st - 1); g.fillStyle = g.strokeStyle = ROT; g.globalAlpha *= Math.min(1, k * 2.5);
-        if (t === '.') { g.beginPath(); g.arc((x0 + x1) / 2, by - 6, 8.5 * st, 0, 7); g.fill(); } else { g.translate((x0 + x1) / 2, by - 18); g.scale(st, st); g.lineWidth = 2.6; g.textAlign = 'center'; g.fillText(t, 0, 18); g.strokeText(t, 0, 18); } }
-      g.restore(); } n += z.length + 1; });
+  let n = 0; const M = (mark || []).filter((q) => q.k > 0); Z.forEach((z, i) => { const by = y + zh * (i + .72), w = (k) => g.measureText(z.slice(0, k)).width, F = M.filter((q) => q.art === 'farbe').map((q) => [Math.max(0, q.ab - n), Math.min(z.length, q.bis - n), cl(q.k)]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
+    let c = 0; for (const [a, b, k] of F) { g.fillText(z.slice(c, a), x + w(c), by); g.save(); g.globalAlpha *= 1 - Math.min(1, k * 2.5); g.fillText(z.slice(a, b), x + w(a), by); g.restore(); c = b; } g.fillText(z.slice(c), x + w(c), by);
+    for (const [a, b, k] of F) { const t = z.slice(a, b), xm = x + (w(a) + w(b)) / 2, st = 1 + .35 * Math.sin(Math.PI * k); g.save(); g.globalAlpha *= Math.min(1, k * 2.5); g.fillStyle = ROT; const male = () => { if (t === '.') { g.beginPath(); g.arc(xm, by - 6, 7.5 * st, 0, 7); g.fill(); } else { g.save(); g.translate(xm, by - 18); g.scale(st, st); g.textAlign = 'center'; g.fillText(t, 0, 18); g.restore(); } }; g.shadowColor = ROTS; g.shadowBlur = 5; male(); g.shadowBlur = 0; male(); g.restore(); }
+    for (const q of M) { const a = Math.max(0, q.ab - n), b = Math.min(z.length, q.bis - n), k = cl(q.k); if (q.art !== 'welle' || b <= a) continue; const x0 = x + w(a), e = x0 + (w(b) - w(a)) * k; g.save(); g.strokeStyle = ROT; g.lineWidth = 3.6; g.lineCap = g.lineJoin = 'round'; g.shadowColor = ROTS; g.shadowBlur = 3; g.beginPath(); for (let v = x0; v <= e; v += 1) { const yy = by + 14 + 5 * Math.sin((v - x0) / 20 * Math.PI * 2); v === x0 ? g.moveTo(v, yy) : g.lineTo(v, yy); } g.stroke(); g.restore(); }
+    n += z.length + 1; });
 }
 const ANZEIGE = {
   aus: (g) => { g.fillStyle = '#05060a'; g.fillRect(0, 0, BR, HO); },
