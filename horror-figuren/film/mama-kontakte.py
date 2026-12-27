@@ -24,7 +24,8 @@ def kontakte(B):
                     a = max(0, k - 14); hub = y[a:k + 1].max() - y[k]
                     if hub < (.030 if not hand else .05) or k - letzt < 5: continue
                     faellt = y[k - 1] - y[k] > .0045 or y[k - 2] - y[k] > .010; ruht = abs(y[min(k + 1, len(y) - 1)] - y[k]) < .006 and abs(y[min(k + 2, len(y) - 1)] - y[k]) < .012
-                    if not (faellt and ruht): continue
+                    galopp = hub > .10 and y[k] <= y[k - 1] and y[k] < y[k + 1] and y[k] <= y[max(0, k - 24):k + 25].min() + .07   # schneller Lauf: der Fuss ist nur einen Augenblick am Boden
+                    if not (faellt and ruht or galopp): continue
                     if hand and y[k] - fuss[k] > .16: continue
                     if not hand and y[k] - np.min(fuss[max(0, k - 3):k + 4]) > .30: continue
                     letzt = k; n, sz, c, g = Q[k]; d = P[i][k] - np.array(c[:3]); weit = float(np.linalg.norm(d)); re = float(d[0]*c[3] + d[2]*c[4]); v = (y[a:k + 1].max() - y[k])

@@ -151,11 +151,13 @@ for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0,
 schwelle(e('schrank_knarrt'), e('schrank_knarrt', 1) + .3, K('tuer_knarrt', 2.4, 4.4, aus=.4), .32, .2); G(e('hand_winkt', 0, -.3), K('stoff', 1.0, 1.9), .06, .2)
 # Im Schrank
 G(e('schrank_zu_leise'), K('tuer_zu', hi=1800), .12)
-_h = K('mensch-herzschlag_laut', 0, .62, hi=2600, ein=.01, aus=.16)
+# Herz, das auch auf dem Handy zu hoeren ist: einzelne Schlaege aus herzschlag_handy (langsam) und herzrasen_handy (schnell), Anschlag genau auf dem Takt
+_hl = [K('herzschlag_handy', t - .06, t + .52, ein=.01, aus=.16) for t in (1.18, 2.10, 3.02, 3.92, 4.90)]; _hs = [K('herzrasen_handy', t - .05, t + .33, ein=.01, aus=.10) for t in (.12, .58, 1.50, 1.94, 3.36, 3.86, 4.32, 4.76)]
 def herz(a, b, g0, g1, bpm0, bpm1):   # echter Doppelschlag, wird lauter und schneller
-    a, b = N_(a), N_(b); t = a
-    while t < b: q = (t - a)/(b - a); leg(hz, Neu(t), _h, 1.22*(g0 + (g1 - g0)*q)); t += 60/(bpm0 + (bpm1 - bpm0)*q)
-for h_ in ((49.5, 61.4, .10, .20, 70, 92), (61.8, 73.5, .20, .42, 92, 142), (74.9, 79.2, .34, .40, 150, 160), (79.7, 93.4, .38, .16, 138, 88), (93.8, 107, .16, .20, 88, 100), (107.4, 125, .34, .24, 118, 104), (125, 137, .22, .34, 104, 128), (137.1, 143.4, .34, .50, 128, 156), (143.6, 157.8, .40, .46, 150, 152), (159.9, 172.2, .44, .36, 146, 128), (172.6, 182.2, .38, .50, 134, 158), (186.9, 207.5, .34, .20, 132, 96), (208, 214.3, .22, .34, 96, 126), (215.2, 228, .40, .44, 140, 156), (244.4, 257, .18, .34, 100, 136), (258.2, 270.9, .36, .30, 146, 126), (271.8, 291, .36, .30, 146, 132), (291.6, 304, .32, .28, 140, 128), (311, 344, .20, .44, 88, 146), (345, 361, .44, .40, 146, 138), (361, 374, .38, .34, 150, 136), (416, 428, .16, .34, 100, 138), (453.7, 470, .22, .34, 104, 126), (470, 482, .34, .40, 126, 140), (498.6, 509.6, .30, .48, 128, 160), (514.6, 518.0, .34, .26, 118, 96), (529.6, 544.5, .30, .40, 130, 150)): herz(*h_)
+    a, b = N_(a), N_(b); t = a; n = 0
+    while t < b: q = (t - a)/(b - a); bpm = bpm0 + (bpm1 - bpm0)*q; L_ = _hl if bpm < 112 else _hs; leg(hz, Neu(t - .05), L_[n*3 % len(L_)], HERZ*(g0 + (g1 - g0)*q)); t += 60/bpm; n += 1
+HERZ = 1.5
+for h_ in ((49.5, 61.4, .10, .20, 70, 92), (61.8, 73.5, .20, .42, 92, 142), (74.9, 79.2, .34, .40, 150, 160), (79.7, 93.4, .38, .16, 138, 88), (93.8, 107, .16, .20, 88, 100), (107.4, 125, .34, .24, 118, 104), (125, 137, .22, .34, 104, 128), (137.1, 143.55, .34, .50, 128, 156), (143.6, 157.8, .40, .46, 150, 152), (159.9, 172.2, .44, .36, 146, 128), (172.6, I('SPRUNG', .9), .38, .50, 134, 158), (186.9, 207.5, .34, .20, 132, 96), (208, I('TUER_BRICHT', 2.3), .22, .34, 96, 126), (215.2, 228, .40, .44, 140, 156), (244.4, 257, .18, .34, 100, 136), (258.2, 270.9, .36, .30, 146, 126), (271.8, 291, .36, .30, 146, 132), (291.6, 304, .32, .28, 140, 128), (311, 344, .20, .44, 88, 146), (345, 361, .44, .40, 146, 138), (361, 374, .38, .34, 150, 136), (416, 428, .16, .34, 100, 138), (453.7, 470, .22, .34, 104, 126), (470, 482, .34, .40, 126, 140), (498.6, 509.6, .30, .48, 128, 160), (514.6, 518.0, .34, .26, 118, 96), (529.6, 544.5, .30, .40, 130, 150)): herz(*h_)
 for a, von, g in ((-.4, .1, .05), (3.4, 2.9, .04), (6.6, 4.8, .045)): G(e('herz', 0, a), K('atem_frau', von, von + 1.1, 200, 4000, tempo=1.1), g, -.15, .3)
 for n, t in enumerate(alle('schritte_treppe_runter')): G(t, K('schritte_treppe', *((4.2, 4.6), (5.0, 5.4), (6.2, 6.7), (12.5, 12.95))[n % 4], hi=700, aus=.15), .20 - .02*n, -.2, 1.5, 'haus')
 G(e('haustuer_auf'), K('tuer_knarrt', 2.5, 4.4, hi=900, aus=.4), .22, -.2, 1.5, 'haus'); G(e('haustuer_auf', 0, 1.5), K('tuer_zu', hi=700), .16, -.2, 1.5, 'haus')
@@ -254,6 +256,9 @@ def sorte(n):
             for d in KD:
                 for f in sorted(glob.glob(f'{d}/{m}.ogg') + glob.glob(f'{d}/{m}.mp3')):
                     y, r = sf.read(f, dtype='float32'); y = y.mean(1) if y.ndim > 1 else y; y = np.interp(np.arange(0, len(y), r/SR), np.arange(len(y)), y) if r != SR else y; BENUTZT.add(os.path.basename(f)[:-4]); L += einzeln(y.astype(float))
+        if n == 'gras':   # weiche Schritte lassen sich nicht von selbst trennen: Stellen von Hand, etwas Erde darunter
+            for t in (1.50, 2.44, 4.00, 5.00, 6.12, 7.00): x = K('alltag-schritte_gras', t - .10, t + .32, 80, 9000, ein=.03, aus=.14); L.append(x)
+            for k in (1, 2, 3, 4): x = K('schritt_kies_%d' % k, 0, .35, 60, 1500, aus=.12); L.append(x)
         assert len(L) >= 3, n; _s[n] = [x/np.abs(x).max() for x in L]
     return _s[n]
 def TR(t, x, g, pan=0, nass=1, ort=None): leg(fx, nach(t, -anschlag(x)), np.asarray(x, F4), g, pan, ort or wo(t), nass)   # der hoerbare Anschlag liegt genau auf t
