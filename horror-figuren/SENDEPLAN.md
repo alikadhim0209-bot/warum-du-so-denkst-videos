@@ -157,3 +157,12 @@ Diese Fassungen lösen die älteren Ton-Fassungen ab. Tausch in Metricool nur na
 - entweder: überholt, neue Fassung wird gebaut (nicht einplanen)
 - nachtwache: `af2f59917fe3ccc75c1fb6ddfafb677ecdfaa4ec/horror-figuren/ton-neu/nachtwache.mp4`
 - nachtwache-teil3: `98d46293c081efe7378c7652a0375ad8f3e95cc7/horror-figuren/ton-neu/nachtwache-teil3.mp4`
+
+## Stand 27.12., 02:30 Uhr
+**Eingeplant nach Alis „Ja, einplanen“ (Zentrale, amy5560gg9bhk):** Kamera neun, Teil 1 bis 3 am Fr 08.01. 10/16/22 Uhr (487568671, 487569154, 487569188), ganzer Film Sa 09.01. 10 Uhr (YouTube 487569236, TikTok 487569263).
+
+**Schnellerer Anfang oder Schluss, geprüft (Schreckton bestanden):**
+- klassentreffen-teil1, klassentreffen-teil3, klassentreffen: `4caec12a1ec323a525dab889397007b905838d3a/horror-figuren/ton-neu/<name>.mp4` (29.12. 10 und 22 Uhr, 30.12. 10 Uhr)
+- aufzug, grabzwoelf, besichtigung: `4063dda95e2eb45b47c4f1e404df43fe0b1dbd8f/horror-figuren/ton-neu/<name>.mp4` (01.01. 16 Uhr, 03.01. 16 und 22 Uhr)
+
+Alle anderen geplanten Filme sind auf Anfang, Mitte und Schluss geprüft und bleiben. Der Mama-Film (04. und 05.01.) wird neu gebaut.

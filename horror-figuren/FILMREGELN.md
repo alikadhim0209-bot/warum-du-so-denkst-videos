@@ -6,6 +6,16 @@
 
 Aus dem Feedback zu „Einmal Hawaii“. Vor jedem neuen Film lesen, vor der Abgabe jeden Punkt prüfen.
 
+## Leute länger halten (Nutzer über die Zentrale, 27.12., gilt für jeden Film)
+„Guck dir auch andere Videos von allen Kanälen an, long und short. Und guck warum und verbessere es für alle Videos.“
+1. **Bild 1:** Figur mit Gesicht mitten in der Handlung, nie Landschaft, leerer Raum, Karte oder Logo. Widerspruch oder Frage bis Sekunde 3, das Unheimliche bis Sekunde 5, erster Haken bis Sekunde 8. Gesichter hell genug.
+2. Erst die Handlung, dann die Erklärung.
+3. Alle 10 bis 15 s eine Steigerung, nie länger dieselbe Einstellung. Leere Räume höchstens 1,5 bis 2 s.
+4. Shorts nicht strecken.
+5. Auflösung so spät wie möglich, danach höchstens 5 bis 6 s. Keine Zusammenfassung, keine Schlusskarte, kein Schwarz. Am besten führt der letzte Satz zum ersten Bild zurück.
+6. **Lange Filme:** Sekunde 0 bis 30 stärkste Szene und offenes Rätsel, vor jedem Teilende eine neue offene Frage, keine stillen Titelkarten. Jeder Teil ist allein verständlich und beginnt mit einem Schreck oder einer starken Zeile.
+7. Fertige Filme nur ändern, wenn sie wirklich zu langsam sind. Nie einen Satz oder Ton abhacken; Schreck und Stille davor bleiben. Was online steht, bleibt.
+
 ## Hände und Gegenstände
 - **Taschenlampe gerade halten.** Lampe, Handgelenk und Unterarm bilden eine Linie, die Lampe zeigt dorthin, wo die Figur hinschaut, der Lichtkegel kommt sichtbar vorne heraus. Griff wie im echten Leben: locker neben der Hüfte oder auf Brusthöhe nach vorn, alternativ Obergriff neben der Schulter. Das Handgelenk darf nie abknicken. In „Einmal Hawaii“ (`lichtHand` in `web/film-hawaii.js`) hing sie schief: nicht übernehmen. Von vorn, von der Seite und in jeder Einstellung ansehen.
 - Dasselbe gilt für alles, was gehalten wird (Funkgerät, Schlüssel, Becher, Zapfhahn): gerade, mit geschlossenen Fingern, wie ein Mensch es hielte.
