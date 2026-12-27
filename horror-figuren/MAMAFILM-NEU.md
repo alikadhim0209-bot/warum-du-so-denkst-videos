@@ -8,11 +8,22 @@ Wortlaut und Befund: Zweig `claude/affectionate-gates-2uiy6z`, `horror-figuren/p
 |---|---|
 | 1 Handy | gebaut: `MARK` in `web/mama-teil1.js`, `textMit` in `web/handy-mama.js`, Bild `vorschau/mama-punkt1-handy.jpg` |
 | 2 Kopf | gebaut: `GROSS` in `web/wesen-kopf.js` (einzeln 1,36- bis 1,86-fach, je länger der Hals, desto größer; Doppelwesen 1,69-fach), Bild `vorschau/mama-punkt2-alt-oben-neu-unten.jpg` |
-| 9 Decke | Hals knickt ab (`unterDecke` in `web/wesen-mama.js`), gemessen mit `film/mama-decke.js`: mindestens 3,5 cm; Kopf berührt im Kinderzimmer noch die Lampe |
+| 9 Decke | Hals knickt ab (`unterDecke` in `web/wesen-mama.js`), gemessen mit `film/mama-decke.js`: mindestens 3,5 cm; Deckenlampe im Kinderzimmer jetzt flach, wird nicht mehr berührt |
 | Untertitel | Wort für Wort mit der Stimme, auf 70 % der Bildhöhe (am Handy 72,5 %) |
-| 3–8, 10–45 | offen |
+| 3 Treppe | gebaut: `TREPPE_HOCH`, ein Aufsetzen je Fuß und Hand, Vorschau `vorschau/mama-punkte-3-4-8.mp4` |
+| 4 Tür | gebaut: `TUER_ZU` (Zuschlagen, Klinke, Schlüssel, mit Hand, Schulter und Rücken dagegen), gleiche Vorschau |
+| 5 Arm der Mutter | gebaut: weiße Stelle weg, Hände fassen um das Kind |
+| 6 Schrank | gebaut: `SCHRANK_REIN`, `SCHRANK_RAUS` |
+| 7 Finger | gebaut: `A.FINGER`, `X.krallen`; Finger gehen gebogen durch die Spalten, Lamelle bricht |
+| 8 Seitschritte | gebaut: `SEITLICH`, Füße rutschen in der Messung 0,00 cm |
+| 10 Häuser | gebaut: `nachbarDetails` in `web/welten-mama-haus.js` (Ziegel, Rinnen, Vorhänge, Hecken, Zaun, Autos, Tonnen, Briefkästen, Pfützen); Waldstraße und Brücke folgen dort |
+| 11 Sturz und Bein | gebaut: `SPRUNG`, `GARTEN` in `web/mama-teil2.js`, Verletzung in `web/wunden-mama.js`; bleibt an der Figur; Ton offen |
+| 12–45 | offen |
 
-Verletzungsliste (Figur, Zeitpunkt, Ursache, Stelle): noch leer
+Eingefügte Szenen stehen in `EIN` (`film/mama-ereignisse.py`); alle anderen Szenen behalten ihre alten Sekunden. Der Ton ist darauf noch nicht umgestellt.
+
+Verletzungsliste (Figur, Zeitpunkt, Ursache, Stelle):
+- Sohn, alte Zeit 186,75, Sturz aus dem Fenster: rechter Unterschenkel (Fehlstellung, Riss in der Hose, Blut zieht bis 194,8 in den Stoff und bleibt)
 
 # Mama-Film, neue Fassung (ab 26.12.)
 
