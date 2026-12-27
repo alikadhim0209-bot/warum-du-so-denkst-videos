@@ -22,3 +22,4 @@ When the finished film is pushed, call send_message (claude-code-remote) to sess
 - **Erstes Bild** trägt genau eine starke Idee (steht im Auftrag des Chats) und ist auch klein auf dem Handy sofort zu verstehen.
 - **Ende:** direkt nach dem letzten starken Moment, kein schwarzes Bild, kein Standbild.
 - **Sparsam arbeiten:** je Einstellung ein Testbild in voller Größe vor dem langen Rendern, Bögen statt vieler Einzelbilder, kurze Ausgaben, keine Unteragenten, höchstens drei Runden Proben und eine Runde Reparatur. Ist eine Bildidee zu teuer oder sieht sie falsch aus, einfacher erzählen. Ziel je Bild höchstens 10 Sekunden Rechenzeit.
+- **Texte für den Kanalbesitzer** (auch der Schlusstext im Chat): Deutsch, höchstens 3 Stichpunkte, je höchstens 12 einfache Wörter, keine Fachwörter, keine Dateinamen. Einzelheiten nur an den Haupt-Chat.
