@@ -195,3 +195,11 @@ Ab jetzt für neue Videos, bei Videos in Arbeit ab dem jetzigen Schritt. Fertige
 ## Herzrasen am Handy hörbar (27.12.2026)
 
 - Nur `mensch-herzrasen_handy` oder `mensch-herzschlag_handy` aus der Sammlung nehmen. Die alten Herzgeräusche hört man am Handy nicht. Mit Filter ab 300 Hz nachmessen.
+
+## Kein Wort verschluckt (Ali, 27.12.2026, zu „Biss oder Schnitt?“)
+
+„Ja einplanen, aber beim nächstem mal drauf axhte es wurden wörter verscjluckt“
+
+- Vor dem Zeigen jeden gesprochenen Satz im fertigen Video prüfen: Jedes Wort ist ganz da, vor allem erste und letzte Silbe. Nichts ist abgeschnitten, zu schnell oder von Geräusch, Musik oder Herzrasen verdeckt.
+- Dafür den fertigen Ton (nicht nur die Aufnahme) in Schrift umwandeln und Wort für Wort mit dem Drehbuch vergleichen. Jede Abweichung einzeln klären.
+- Vor und nach jedem Satz etwas Luft lassen, nie im Ausklang eines Wortes schneiden. Texte kurz genug schreiben, damit niemand hetzen muss.
