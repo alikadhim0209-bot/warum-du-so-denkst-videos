@@ -66,7 +66,7 @@
     {
      "name": "sturm_see",
      "wort": 0,
-     "sekunden": 3.0,
+     "sekunden": 3.6,
      "prompt": "storm at sea"
     },
     {
@@ -111,6 +111,13 @@
    "kamera": "Schnittansicht, fährt mit dem Wasserspiegel hoch",
    "sfx": [
     {
+     "name": "feuer_an",
+     "wort": 0,
+     "sekunden": 1.4,
+     "gain": 0.7,
+     "prompt": "fire"
+    },
+    {
      "name": "wasser_flutet",
      "wort": 5,
      "sekunden": 3.5,
@@ -127,6 +134,13 @@
    "kamera": "nah über dem Wasser",
    "sfx": [
     {
+     "name": "gas_strahl",
+     "wort": 3,
+     "sekunden": 0.9,
+     "gain": 0.5,
+     "prompt": "steam hiss"
+    },
+    {
      "name": "nass_gleiten",
      "wort": 7,
      "sekunden": 1.0,
@@ -142,6 +156,14 @@
    "bewegung": "Auf \"zahlen alle mit\" wandert von jedem heilen Container eine Münze zum dunklen Laderaum, auch vom gelben.",
    "kamera": "von oben, leicht kreisend",
    "sfx": [
+    {
+     "name": "wasser_flutet",
+     "wort": 8,
+     "versatz": 0.5,
+     "sekunden": 0.9,
+     "gain": 0.7,
+     "prompt": "splash"
+    },
     {
      "name": "muenzen_lawine",
      "wort": 12,
@@ -169,6 +191,12 @@
      "wort": 4,
      "sekunden": 1.5,
      "prompt": "wood creak"
+    },
+    {
+     "name": "nass_gleiten",
+     "wort": 7,
+     "sekunden": 0.8,
+     "prompt": "jars fall into water"
     }
    ]
   },
@@ -220,7 +248,7 @@
     },
     {
      "name": "riegel",
-     "wort": 9,
+     "wort": 10,
      "sekunden": 0.6,
      "prompt": "bolt"
     }
