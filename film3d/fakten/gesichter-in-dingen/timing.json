@@ -46,7 +46,14 @@
 "word": "weißt,",
 "start": 2.573,
 "end": 2.921
+}
+],
+"end": 2.922
 },
+{
+"id": "s2b",
+"start": 2.922,
+"words": [
 {
 "word": "da",
 "start": 2.972,
@@ -61,7 +68,14 @@
 "word": "niemand.",
 "start": 3.395,
 "end": 3.919
+}
+],
+"end": 4.018
 },
+{
+"id": "s2c",
+"start": 4.018,
+"words": [
 {
 "word": "Du",
 "start": 4.068,
@@ -324,7 +338,14 @@
 "word": "nicht.",
 "start": 18.386,
 "end": 18.847
+}
+],
+"end": 18.846999999999998
 },
+{
+"id": "s6b",
+"start": 18.846999999999998,
+"words": [
 {
 "word": "Es",
 "start": 18.897,
@@ -366,7 +387,14 @@
 "word": "übereifrig?",
 "start": 20.891,
 "end": 22.068
+}
+],
+"end": 22.073999999999998
 },
+{
+"id": "s7b",
+"start": 22.073999999999998,
+"words": [
 {
 "word": "Vermutlich,",
 "start": 22.124,
@@ -510,7 +538,14 @@
 "word": "böse,",
 "start": 30.61,
 "end": 31.159
+}
+],
+"end": 31.133
 },
+{
+"id": "s9b",
+"start": 31.133,
+"words": [
 {
 "word": "Häuser",
 "start": 31.183,
@@ -520,7 +555,14 @@
 "word": "müde",
 "start": 31.657,
 "end": 32.031
+}
+],
+"end": 32.093
 },
+{
+"id": "s9c",
+"start": 32.093,
+"words": [
 {
 "word": "und",
 "start": 32.143,
