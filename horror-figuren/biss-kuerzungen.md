@@ -1,6 +1,6 @@
-# „Biss oder Schnitt?“ – neuer Anfang und Kürzungen (Vorschlag, noch nicht gerechnet)
+# „Biss oder Schnitt?“ – neuer Anfang und Kürzungen (eingebaut, noch nicht gerechnet)
 
-Vorschaubilder 0 bis 4 s: `biss-anfang-vorschau.jpg`. Der fertige Film `biss-oder-schnitt.mp4` ist noch die Fassung mit 113 s.
+Vorschaubilder (Anfang, Flucht, Biss, Romy): `biss-anfang-vorschau.jpg`. Der fertige Film `biss-oder-schnitt.mp4` ist noch die Fassung mit 113 s.
 
 ## Zeitplan Anfang
 | Sekunde | Bild | Ton |

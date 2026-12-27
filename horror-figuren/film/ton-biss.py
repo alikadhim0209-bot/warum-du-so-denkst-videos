@@ -25,8 +25,8 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 SCH = Schritte(KL); SL = json.load(open(B + '/schritte.json')); BEF = {'wart', 'p', 'q', 'r', 's', 'p2', 'q2', 'r2', 's2'}; ende = a('NAEHER')
 def nah(t, wer):
     if t >= ende: return .30 + .40*np.clip((t - ende)/(D - ende), 0, 1)
-    if wer in BEF or (wer == 'enno' and t > 22) or (wer == 'harms' and t > 51): return .9 if t < 12 or 25 < t < 30 else .75 if 72.6 < t < 76.6 else .45
-    return .55 if t < 3.3 else 1.
+    if wer in BEF or (wer == 'enno' and t > 21.26) or (wer == 'harms' and t > 47.14): return .9 if t < 11.26 or 24.26 < t < 29.26 else .75 if 67.94 < t < 71.94 else .45
+    return .55 if t < 2.9 else 1.
 lauf = np.zeros((N, 2)); PR = {}
 for wer in sorted({q[1] for q in SL}): x = np.zeros((N, 2)); E_ = SCH.setze(x, [q for q in SL if q[1] == wer], 'stein', .085, naehe=nah, seed=3 + sum(map(ord, wer))); lauf += x; PR['schritt_' + wer] = (x, E_)
 fr = int(a('TUERZU')*SR); kl0, kl1 = int(59.5*SR), int(62.75*SR); trock = lauf.copy(); trock[fr:] = 0; fx += np.stack([hall(trock[:, c], .35, 3000, .10)[:N] + hall((lauf - trock)[:, c], .8, 2600, .25)[:N] for c in (0, 1)], 1)
@@ -41,16 +41,15 @@ def laut(t, n, g, ab_=0., d=None, pan=0., q=1., wo='flur'):
     if (n, q) not in LT: x = F(n, 60, 8000); LT[n, q] = x if q == 1 else tief(x, q)
     x = LT[n, q]; x = x[int(ab_*SR):int((ab_ + d)*SR) if d else None]; x = rand(x, .02, min(.25, len(x)/SR/3)); leg(at, t, hall(x, .7 if wo == 'flur' else .35, 2800, .16 if wo == 'flur' else .06), g, pan)
 FLUR = lambda x: hall(x, .8, 2600, .22)
-# ---- 0 bis 3,4 Klasse: Murmeln, Kreide, Stuhl. Im Gang rennt etwas heran, Schluessel klirren
+# ---- 0 bis 3 Klasse: Murmeln, Stift. Ab Sekunde 0 rennt im Gang etwas heran, Schluessel klirren, links im Bild wie die hintere Tuer; kurz vor der Tuer still
 mu = rms(F('murmeln', 150, 5500)); leg(fx, 0, rand(mu[int(.2*SR):int((.2 + ZT['tuer'] - .05)*SR)], .02, .06), .020)
-kr = F('klassentreffen_kreide_schreibt', 300, 6000); kq = kr[int(2.3*SR):int(2.95*SR)]; leg(fx, .92, rand(np.concatenate([kq, kq[::-1][:int(.35*SR)]]), .01, .06), .10, .15)
-leg(fx, .45, stueck(F('stuhl_ruecken_1', 150, 2600), 0, .45, .08, .2), .035, -.4); leg(fx, .55, stueck(F('papier', 300, 6000), .1, .5, .05, .2), .04, .3); leg(fx, 2.42, stueck(F('stift_schreibt_1', 300, 6500), .3, 1.0, .08, .25), .055, -.3)
+leg(fx, .45, stueck(F('stuhl_ruecken_1', 150, 2600), 0, .45, .08, .2), .035, -.4); leg(fx, .55, stueck(F('papier', 300, 6000), .1, .5, .05, .2), .04, .3); leg(fx, .05, stueck(F('stift_schreibt_1', 300, 6500), .3, 1.6, .05, .2), .05, -.15)
 T0 = ZT['tuer']; bund = [F(f'schluesselbund_{i}', 400, 8000) for i in (1, 2, 3)]
-for i in range(6): t = T0 - 1.30 + i*.215; treffer(fx, t, norm(filt(ab('schritt_stein_2', .16), 60, 1400)), .03 + .03*i, .5, .9 + .05*(i % 2)); treffer(fx, t + .05, bund[i % 3][:int(.35*SR)]*np.linspace(1, 0, int(.35*SR)), .012 + .014*i, .5)
+NG = 11; [(treffer(fx, .06 + i*.225, hall(norm(filt(ab('schritt_stein_2', .16), 60, 1100 + 110*i)), .7, 1800, .30 - .02*i), .046*1.13**i, -.5, .9 + .05*(i % 2)), treffer(fx, .11 + i*.225, filt(bund[i % 3][:int(.35*SR)]*np.linspace(1, 0, int(.35*SR)), 300, 2500 + 450*i), .018*1.14**i, -.5)) for i in range(NG)]
 # ---- SCHOCK
-tr(T0 + .15, hall(ab('klassentreffen_fluegeltuer_knallt', 1.2, .01, .5), .4, 4200, .12), .62, 'Tuer schlaegt auf', .35); S1 = T0 + .17; kurz = lambda x, d: rand(x[:int(d*SR)], .001, d*.5); schlag(sch, S1, [kurz(k('schreck_schlag_1'), 1.5), kurz(k('schrei_verzerrt_1'), 1.1), kurz(k('geigen_reissen_1'), .9), k('klassentreffen_fluegeltuer_knallt')[:int(1.2*SR)]], [.65, 1.25, 1.2, 1.])
-laut(T0 + .18, 'haus_angriff', .46, 0, 1.6, .2, wo='klasse'); leg(at, T0 + .35, norm(filt(k('schreie_kurz'), 180, 7000)), .17, -.2)
-for i in range(5): treffer(fx, T0 + .1 + i*.2, bund[i % 3][:int(.4*SR)]*np.linspace(1, 0, int(.4*SR)), .10, .2)
+tr(T0 + .15, hall(ab('klassentreffen_fluegeltuer_knallt', 1.2, .01, .5), .4, 4200, .12), .62, 'Tuer schlaegt auf', -.3); S1 = T0 + .17; kurz = lambda x, d: rand(x[:int(d*SR)], .001, d*.5); schlag(sch, S1, [kurz(k('schreck_schlag_1'), 1.5), kurz(k('schrei_verzerrt_1'), 1.1), kurz(k('geigen_reissen_1'), .9), k('klassentreffen_fluegeltuer_knallt')[:int(1.2*SR)]], [.65, 1.25, 1.2, 1.])
+laut(T0 + .18, 'haus_angriff', .46, 0, 1.6, -.2, wo='klasse'); leg(at, T0 + .35, norm(filt(k('schreie_kurz'), 180, 7000)), .17, -.2)
+for i in range(5): treffer(fx, T0 + .1 + i*.2, bund[i % 3][:int(.4*SR)]*np.linspace(1, 0, int(.4*SR)), .10, -.2)
 tr(ZT['prall'] + .02, norm(filt(ab('klassentreffen_schlaege_schrank', .5), 60, 3400)), .44, 'Aufprall am Tisch', .1); leg(fx, ZT['prall'] + .04, stueck(F('klassentreffen_schrank_schrammt', 120, 4600), .3, .55, .01, .15), .20, .1); leg(fx, ZT['prall'] + .1, stueck(F('stuhl_ruecken_1', 120, 4600), .1, .7, .01, .15), .20, -.1); leg(fx, ZT['prall'] + .5, F('stuhl_1', 100, 4500), .16, -.4)
 st_(ZT['griff'] + .1, .5, .20); laut(ZT['griff'] + .15, 'haus_leise', .20, .3, .8, .1, wo='klasse')
 tr(ZT['biss'], norm(filt(k('biss'), 60, 7500)), .55, 'Biss', .05); laut(ZT['biss'] + .5, 'haus_leise', .22, 1.2, .9, .1, wo='klasse'); st_(ZT['los'] - .1, .5, .20)
@@ -89,11 +88,11 @@ tr(ZT['zu1'] + .05, FLUR(ab('tuer_knallt', .8, .01, .3)), .62, 'Tuer zu'); st_(Z
 # Schlagen gegen die 13 b: weit weg, immer weiter, bis kurz vor Harms' Verwandlung
 fa = [norm(filt(ab(f'faust_tuer_{i}', .22), 50, 3200)) for i in (1, 3, 2)]; t = ZT['zu1'] + .5; i = 0; aus = ZT['hv'] - 1.1
 while t < aus: g = .30*np.interp(t, [ZT['zu1'], a('FLUCHT'), e('FLUCHT'), aus], [1, .8, .26, .20]); x = fa[i % 3] if t < a('FLUCHT', .8) else norm(filt(fa[i % 3], 50, 900)); tr(t, hall(x, 1.1, 1500, .35), g, 'Schlag gegen 13 b', .1, .85 + .06*(i % 3), pruef=t < a('FLUCHT')); t += (.42, .66, .38, 1.05, .55)[i % 5]; i += 1
-for t, g in ((ZT['zu1'] + .8, .16), (e('L1') - .1, .035), (e('R1') + .05, .035)): laut(t, 'haus_leise', g, .8, 1.5, .1)
+for t, g in ((ZT['zu1'] + .8, .16), (e('L1') - .1, .035)): laut(t, 'haus_leise', g, .8, 1.5, .1)
 AT = [q for q in json.load(open(B + '/atem.json')) if q[1] - q[0] < .6 and q[0] > a('TUERZU')]
 for wer, s, g in (('frau', ['romy'], .070), ('mann', ['levin'], .070)): x = np.zeros((N, 2)); PR['atem_' + wer] = (x, atme(x, [q for q in AT if q[2] in s], wer, g, ordner=KL, saat=4 if wer == 'frau' else 5)); fx += x
-for z, f, g in ((e('L1') + .02, 'keuchen_frau', .05), (e('R1') + .02, 'keuchen_mann', .04)): leg(at, z, rand(norm(filt(k(f), 150, 5200))[int(1.0*SR):int(1.4*SR)], .06, .15), g)
-leg(at, e('R1') - .15, rand(norm(filt(k('schluchzen'), 200, 6000))[:int(.6*SR)], .05, .2), .05)
+for z, f, g in ((e('L1') + .02, 'keuchen_frau', .05),): leg(at, z, rand(norm(filt(k(f), 150, 5200))[int(1.0*SR):int(1.4*SR)], .06, .15), g)
+leg(at, e('L1') - .05, rand(norm(filt(k('schluchzen'), 200, 6000))[:int(.45*SR)], .05, .2), .05)
 # ---- Tropfen: einzeln hoerbar
 fall = .40
 for i, t in enumerate(ZT['d']): tr(t + fall, FLUR(tp[i % 2]), .26 if i < 2 else .12, 'Tropfen', -.1)
@@ -130,8 +129,8 @@ for i, q in enumerate(ZT['greift']): st_(q - .10, .28, .16, -.1); laut(q, ('z_an
 S4 = ZT['schluss']; SW = ZT['schwarz']; schlag(sch, S4 + .03, [kurz(k('schreck_schlag_2'), 1.0), k('schrei_verzerrt_1'), k('geigen_reissen_2'), k('knochen_brechen_2')], [1.2, 1.4, 1.1, 1.1]); schlag(sch, SW - .02, [k('schreck_schlag_1'), k('schrei_verzerrt_2'), k('geigen_reissen_1'), k('knochen_brechen_1')], [1.7, 1.8, 1.4, 1.4]); leg(sch, S4 - .02, stueck(F('z_angriff', 60, 8000), 0, .95, .01, .1), .5)
 # ---- Herzrasen von Romy und Levin: laut vorn, mit der Angst schneller, alles andere geht dabei zurueck. (Zeit, Schlaege je Minute, Kraft)
 hz = np.zeros((N, 2)); hx = k('herzschlag')[:int(.75*SR)]; hx = norm(filt(hx, 32, 900)); hx = norm(np.tanh(3.2*hx)*.45 + hx*.55); hx = norm(filt(hx, 38, 1400)); zurueck = np.zeros(N)
-for st__ in ([(9.9, 140, .40), (11.0, 125, .35), (15.3, 105, .42), (19.3, 115, .50), (22.7, 140, .65), (26.4, 150, .55)], [(31.3, 150, .75), (36.9, 112, .60), (40.6, 98, .45), (44.6, 100, .70), (46.5, 120, .85), (48.5, 112, .60), (51.3, 122, .75), (h + 1.55, 150, .95)],
-    [(f2, 155, .70), (60.6, 125, .70), (66.1, 116, .85), (69.5, 110, .70), (72.5, 135, .95), (75.2, 150, .80), (BR - .95, 155, .80)], [(80.7, 155, .80), (84.6, 128, .75), (86.8, 112, .95), (91.9, 102, .70), (97.5, 116, .90), (102.6, 128, 1.05), (106.4, 138, 1.25), (ZT['still'] - .05, 168, 1.55)]):
+for st__ in ([(9.16, 140, .40), (10.26, 125, .35), (14.56, 105, .42), (18.56, 115, .50), (21.96, 140, .65), (25.66, 150, .55)], [(30.56, 150, .75), (36.16, 112, .60), (36.77, 98, .45), (40.74, 100, .70), (42.64, 120, .85), (44.64, 112, .60), (47.44, 122, .75), (h + 1.55, 150, .95)],
+    [(f2, 155, .70), (56.74, 125, .70), (62.24, 116, .85), (64.84, 110, .70), (67.84, 135, .95), (70.54, 150, .80), (BR - .95, 155, .80)], [(76.04, 155, .80), (79.94, 128, .75), (82.14, 112, .95), (86.64, 102, .70), (92.24, 116, .90), (96.54, 128, 1.05), (100.34, 138, 1.25), (ZT['still'] - .05, 168, 1.55)]):
     T_, M_, G_ = zip(*st__); t = T_[0]
     while t < T_[-1]: b = 60/np.interp(t, T_, M_); g = np.interp(t, T_, G_); y = tief(hx, float(np.clip(.62/b, 1, 1.35))); leg(hz, t, rand(y[:int(b*1.05*SR)], .003, .12), .34*g); t += b
     n = np.arange(N)/SR; zurueck = np.maximum(zurueck, np.interp(n, [T_[0] - .3, *T_, T_[-1] + .4], [0, *G_, 0]))
@@ -145,7 +144,7 @@ def geigen(t1, d, g, n='geigen_steigen_1', spitze_=8.0): x = filt(k(n), 150, 700
 flaeche(te, T0 + .3, a('RAUS', 1.6), [(T0 + .3, .5), (T0 + 1, 1), (e('H1'), .9), (a('RAUS', 1.6), 0)], .034)
 flaeche(dr, a('RAUS', .6), ZT['hebt'], [(a('RAUS', .6), 0), (a('R0'), .8), (W0, 1.0), (W0 + 1.6, 1.8), (ZT['hebt'], .3)], .013); geigen(ZT['hebt'] + .1, 3.0, .07)
 flaeche(te, z0 - .1, e('FLUCHT', 1.0), [(z0 - .1, .5), (z0 + .5, 1), (e('FLUCHT', -.3), 1), (e('FLUCHT', 1.0), 0)], .036)
-flaeche(dr, e('FLUCHT'), S2, [(e('FLUCHT'), 0), (a('R1'), .8), (a('TROPF'), .6), (e('TROPF'), 1.0), (a('H3'), .9), (h, 1.2), (h + 1.6, 2.0), (S2, 1)], .012); geigen(S2 - .95, 2.0, .06, 'geigen_steigen_2', 9.0)
+flaeche(dr, e('FLUCHT'), S2, [(e('FLUCHT'), 0), (e('L1'), .8), (a('TROPF'), .6), (e('TROPF'), 1.0), (a('H3'), .9), (h, 1.2), (h + 1.6, 2.0), (S2, 1)], .012); geigen(S2 - .95, 2.0, .06, 'geigen_steigen_2', 9.0)
 flaeche(te, S2 + .3, e('L3', .4), [(S2 + .3, .6), (f2, 1), (e('FLUCHT2'), .9), (e('L3', .4), 0)], .036)
 flaeche(te2, a('TUER13'), kt + 1.5, [(a('TUER13'), .2), (q0, .9), (q0 + 2, 1.6), (e('KLASSE'), 1.2), (a('L5'), .9), (kt, 1.2), (kt + 1.5, 1.6)], .015); geigen(ZT['rennt'], 1.6, .08)
 flaeche(te, ZT['rennt'], e('KOMMT', .5), [(ZT['rennt'], .8), (a('L6', 1), .8), (BR - .3, .8), (r0, .6), (a('KOMMT'), 1), (e('KOMMT'), .7), (e('KOMMT', .5), 0)], .034)
