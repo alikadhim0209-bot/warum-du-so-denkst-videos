@@ -101,13 +101,15 @@ def faellt(f, weit=.30, saum=.24):
             return b
         c, e = nah(X); soll = np.interp(sa, [0, .25, .5, .85, 1], [weit + .14, weit + .06, weit + .02, saum + .03, saum]); e2 = e*(1 - arm*.86) + soll*arm*.86; X = c + (X - c)*(e2/np.maximum(e, 1e-6))[:, None]; return X*np.stack([sd, 1 + 0*sd, 1 + 0*sd], 1)
     return form
-def parka(f, F='#33543b'):
+def parka(f, F='#33543b', nacht=False):
+    # nacht: weites Schlafoberteil, gleicher gerader Rumpf wie die Jacke, schmalere Schultern und Aermel, keine Kapuze, kein Schoss
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); unt = .12
     def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, *RUMPF, ab=.4), V[:, 1] - hy + unt, np.where(a, Lg - .06 - ar(V), 9), (np.sqrt((V[:, 0]/.72)**2 + (np.clip(ny + .30 - V[:, 1], 0, 9)/np.where(vo, .44, .26))**2) - 1)*.5)
     vorn = lambda P: (P[:, 2] > mz + .1) & (aw(P) > .95); tx, ty = .92, hy - .75; ta = lambda P: np.maximum(abs(abs(P[:, 0]) - tx)/.40, abs(P[:, 1] - ty)/.42); bt = lambda P: np.maximum(abs(abs(P[:, 0]) - .80)/.32, abs(P[:, 1] - ny + 1.55)/.30); bund = lambda P: np.exp(-((P[:, 1] - hy - .95)/.07)**2)*(aw(P) > .95)
-    q = stoffz(f, j, lambda P: .17 + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=faellt(f), polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
+    q = stoffz(f, j, lambda P: .17 + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=faellt(f, .15, .16) if nacht else faellt(f), weg=None if nacht else .12, polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
         ton=lambda P: (1 - .32*bund(P))*(1 - .32*((abs(ta(P) - 1) < .06) & vorn(P)))*(1 - .30*((abs(bt(P) - 1) < .07) & vorn(P)))*(1 - .25*(vorn(P) & (abs(P[:, 1] - ty - .26) < .02) & (ta(P) < 1)))*(1 - .24*(vorn(P) & (abs(abs(P[:, 0] - .04) - .16) < .018)))*(1 - .10*np.clip(np.sin(P[:, 0]*3.1 + 1)*np.sin(P[:, 1]*2.3), 0, 1)))
     P = q.V; q.C[(aw(P) < 1.) & (ar(P) > Lg - .42)] *= .72
+    if nacht: f.teile['nacht'] = [f.teile['kleidung'].pop()]; return
     L = [knopf(aussen(f, .05, y, 1, .012, [q]), .062, '#8d8a7c') for y in np.arange(hy + .55, ny - .5, .62)] + [knopf(aussen(f, s*.80, ny - 1.40, 1, .012, [q]), .045, '#8d8a7c') for s in (1, -1)]
     # Schoss: eine Glocke um beide Beine bis zur Mitte der Oberschenkel, mit Pattentaschen und geradem Saum
     hz = f.g('Hips')[2] + .02; n, m = 120, 26; V = []; C = []; T = []; W = []; y0, y1 = hy + .22, hy - 1.85; B = q.V[(abs(q.V[:, 1] - y0) < .14) & (aw(q.V) > 1.05)]; w = np.arctan2(B[:, 0], B[:, 2] - hz); r = np.hypot(B[:, 0], B[:, 2] - hz); iw = [f.kn.index('mixamorig:' + k) for k in ('Hips', 'LeftUpLeg', 'RightUpLeg')]
@@ -131,12 +133,34 @@ def parka(f, F='#33543b'):
     for i in range(n):
         for k in range(m): a, b = i*m + k, i*m + (k+1) % m; T += [(a, b, a+m), (b, b+m, a+m)]
     V = np.array(V); f.dazu('kleidung', Teil(V, np.array(T), np.array(C), np.tile(f.nur('Spine2')*.8 + f.nur('Neck')*.2, (len(V), 1)), kante=.8)); v, t, c_ = viele(fell); f.dazu('fell', Teil(v, t, c_, np.tile(f.nur('Spine2')*.8 + f.nur('Neck')*.2, (len(v), 1)), kante=.1)); return q
+def wimpern_mit_lid(f):
+    # Beim Lidschlag wandert der Wimpernstrich mit der Lidkante hinab. Ohne das bleibt er oben stehen und das Auge wirkt leer
+    alt = f.st.teil
+    def teil(V, N, W, M, skal):
+        q = alt(V, N, W, M, skal)
+        if q is None: return q
+        I, B = np.vstack(f.st.I), np.vstack(f.st.B)[..., None]; G = (base()[0][I]*B).sum(1); BV = base()[0]
+        for sd, sg in (('l', 1), ('r', -1)):
+            k = 'lid_' + sd; D = M[k]; s_ = np.where((BV[:, 0]*sg > .08) & (BV[:, 0]*sg < .62) & (abs(BV[:, 1] - 7.27) < .16) & (BV[:, 2] > 0) & (D[:, 1] < -.004))[0]; L = np.where((G[:, 0]*sg > .10) & (G[:, 0]*sg < .62) & (G[:, 1] > 7.235) & (G[:, 1] < 7.46))[0]; MM = q.M[k]
+            for i in L:
+                n = s_[np.argsort(abs(BV[s_, 0] - np.clip(G[i, 0]*sg, .17, .47)*sg))[:14]]; j = n[np.argsort(D[n, 1])[:3]]; rand = np.interp(G[i, 0]*sg, [.10, .20, .44, .56], [.25, 1, 1, .15]); MM[i] = MM[i]*(1 - rand) + (D[j].mean(0) + np.array([0, 0, .012]))*rand
+        return q
+    f.st.teil = teil
+def zehen_zu(P):
+    # Socke: ueber den Zehen spannt sich der Stoff als eine glatte Kappe (konvexe Huelle des Vorfusses, weich eingeblendet)
+    from scipy.spatial import ConvexHull
+    P = P.copy()
+    for sg in (1, -1):
+        m = P[:, 0]*sg > 0; z0, z1 = P[m][:, 2].min(), P[m][:, 2].max(); g = z0 + .42*(z1 - z0); v = np.where(m & (P[:, 2] > g))[0]; H = ConvexHull(P[v]).equations; c = P[v].mean(0); c[2] = g + .02
+        d = P[v] - c; l = np.linalg.norm(d, axis=1, keepdims=True); d /= np.maximum(l, 1e-6); nd = d @ H[:, :3].T; a = -(H[:, :3] @ c + H[:, 3]); q = np.where(nd > 1e-6, a/np.maximum(nd, 1e-6), 1e9).min(1); k = np.clip((P[v][:, 2] - g)/(.22*(z1 - z0)), 0, 1)[:, None]; k = k*k*(3 - 2*k); P[v] = P[v]*(1 - k) + (c + d*q[:, None]*.985)*k
+        w = cKDTree(P[v]).query(P[v], k=14)[1]; P[v] = P[v]*(1 - k) + P[v][w].mean(1)*k
+    return P
 def jule():
-    f = Figur(dict(id='hm.jule', name='Jule', kopf=1.15, makro=MJ, farben=dict())); zarte_striche(f, '#8a4a40').augen().mund(zahn='#f3eee2'); zopfhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#8a4422', '#a25630', '#74381c'], n=230, lang=.050, dick=.0062, flach=1)
+    f = Figur(dict(id='hm.jule', name='Jule', kopf=1.15, makro=MJ, farben=dict())); zarte_striche(f, '#8a4a40').augen().mund(zahn='#f3eee2'); wimpern_mit_lid(f); zopfhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#8a4422', '#a25630', '#74381c'], n=230, lang=.050, dick=.0062, flach=1)
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]
     stoffz(f, lambda V: mn(ab_(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', ab=.4), V[:, 1] - hy - .2, abs(f.g('LeftArm')[0]) - .1 - abs(V[:, 0]), (np.sqrt((V[:, 0]/.60)**2 + (np.clip(ny + .22 - V[:, 1], 0, 9)/np.where(V[:, 2] > mz, .52, .2))**2) - 1)*.6), .05, '#cfc8bd', gl=5)
-    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); b0 = f.V[:, 1].min(); q = stoffz(f, lambda V: mn(ab_(f, 'Foot', 'ToeBase', 'Leg', ab=.4), b0 + 1.25 - V[:, 1]), .035, '#d9d2c0', n=1, gl=5, dick=.03, weg=None, ton=lambda P: np.where((P[:, 1] > b0 + .98) | (P[:, 2] > np.percentile(P[:, 2], 90)), .62, 1.) * (1 + .05*np.sin(P[:, 1]*60)))
-    f.teile['socken'] = [f.teile['kleidung'].pop()]; f.kleid('toigo_ankle_boots_female', ['#4a3226'], lift=.03); parka(f); f.fertig(AUS + 'jule.glb')
+    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); b0 = f.V[:, 1].min(); q = stoffz(f, lambda V: mn(ab_(f, 'Foot', 'ToeBase', 'Leg', ab=.4), b0 + 1.25 - V[:, 1]), .075, '#d9d2c0', n=1, gl=8, dick=.03, weg=None, form=zehen_zu, ton=lambda P: np.where((P[:, 1] > b0 + .98) | (P[:, 2] > np.percentile(P[:, 2], 90)), .62, 1.) * (1 + .05*np.sin(P[:, 1]*60)))
+    f.teile['socken'] = [f.teile['kleidung'].pop()]; f.kleid('toigo_ankle_boots_female', ['#4a3226'], lift=.03); parka(f, '#d8c6ae', nacht=True); parka(f); f.fertig(AUS + 'jule.glb')
 
 # ------------------------------------------------------------ Papa
 def stoppeln(f, farben=('#8e8a85', '#a8a49e', '#6f6b66'), n=1500, grau=.26):
@@ -202,7 +226,7 @@ def lederjacke(f, F='#4a3226', name='jacke', leib=None, ab=.32):
 def papagrund(id_, zahn='#dcd2b6', **o):
     f = Figur(dict(id=id_, name='Papa', kopf=1.02, makro=MP, farben=dict(), **o)); zarte_striche(f, '#5d382c').augen().mund(zahn=zahn); stoppeln(f); brauenhaar(f, [(.07, 7.52), (.22, 7.575), (.37, 7.60), (.55, 7.49)], ['#8a8681', '#a7a39d', '#6b6762'], n=170, lang=.105, dick=.0082); return f
 def papa():
-    f = papagrund('hm.papa'); schiefer_zahn(f); wirrhaar(f); schlafanzug(f); f.kleid('shoes05', ['#6b4a34']); lederjacke(f); f.fertig(AUS + 'papa.glb')
+    f = papagrund('hm.papa'); wimpern_mit_lid(f); schiefer_zahn(f); wirrhaar(f); schlafanzug(f); f.kleid('shoes05', ['#6b4a34']); lederjacke(f); f.fertig(AUS + 'papa.glb')
 
 # ------------------------------------------------------------ die Kopie
 def muetze(f, tief=30):
