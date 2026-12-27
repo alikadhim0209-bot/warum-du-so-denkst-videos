@@ -120,7 +120,7 @@ module.exports = (S, T, H, C, W) => {
   S(12, 'e11_wueste_t', WUE, k => {
     const d = k.w('Kind') - .15; k.weg([[0, .31], [k.w('sagt'), .34, 'lin'], [k.w('Kind') + .15, .98, 'io'], [k.d, 1, 'lin']]); k.hand(3, .8); k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, .7, { was: 'r_wueste' }); X.duenen(k);
     const L = T.folge(T.ruetteln(.2, 1.1), T.ruetteln(1.7, k.d - 1.75)); k.tuer({ welt: [0, 0, .05], freistehend: false, farbe: 'huette', ring: 1, klinke: 1, lauf: L });
-    H.du(k, 1, [-.2, -.5], { blick: 52, arms: 'ruetteln', greif: { B: [.3, -.08, .97] }, ruetteln: [[.15, 0], [.25, 1], [1.3, 1], [1.4, 0], [1.65, 0], [1.75, 1], [9, 1]], emo: 'strain' });
+    H.du(k, 1, [-.08, -.5], { blick: 62, dx: k.t > 1.75 || k.t < 1.3 ? 3 * Math.sin(k.t * 24) : 0, arms: 'ruetteln', greif: { B: [.3, -.08, 1] }, ruetteln: [[.15, 0], [.25, 1], [1.3, 1], [1.4, 0], [1.65, 0], [1.75, 1], [9, 1]], emo: 'determined' });
     H.traegt(k, 'rot', [2.6, -2.6, 0], { blick: -8, legs: 'stand', sp: { hair: 'nilsflach' }, neig: k.kf([[0, 1], [k.d, 4.5, 'lin']]) });
     X.bote(k, { arms: [[0, 'unterschreiben'], [d, { L: [.92, -.42, 'stift', 0, 'front', undefined, .4], R: [.1, .45, 'griff', 0, 'front', undefined, .5] }]], hold: { L: 'stift', R: 'klemmbrett' }, schreiben: [-2, -1], kopf: [[0, 0], [.35, 0], [.9, 14]], emo: [[0, 'smile'], [.4, 'curious'], [d + .3, 'smile']], look: [[0, 0, .1], [.3, 0, .1], [.45, -.4, -.35], [k.d, -.4, -.35]], noblink: k.t > d ? 1 : 0 }); X.sand(k);
   });
