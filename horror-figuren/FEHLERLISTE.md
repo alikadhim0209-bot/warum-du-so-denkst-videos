@@ -67,6 +67,8 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 40. Herzrasen laut und **auf dem Handy hörbar**, wenn jemand Angst hat, nur mit `herzrasen_handy` / `herzschlag_handy`. (Mast: „Ich höre nirgens herzen rasen“)
 41. Schrecke extrem laut, davor Stille, der letzte ist der stärkste. Keine Trommeln.
 42. Jedes Geräusch passt genau zum Bild, vor allem Schritte, Türen, Schlüssel. Umgebung leise hörbar, kein Dauerrauschen, kein lauter Hintergrund am Anfang.
+52. Was jemand sagt, dass er hört, hört man auch wirklich: Weinen, Klopfen, Schritte, Stimmen. Das Geräusch kommt zuerst allein (1 bis 1,5 Sekunden), läuft leiser unter dem Satz weiter und ist auch am Handy deutlich. (SCP-096: „Mach wein geräusch, weiö ich hlre keine wemn sie sagt da weint ein menscj“)
+53. Kein schnelles Hell-Dunkel-Blitzen: nie mehr als 3 Blitze in einer Sekunde, lieber einmal weich dunkler werden. (Eigene Prüfung, Beerdigung)
 43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt). Vorsicht: Nach einer Pause in der Aufnahme kann die Wortzeit zu spät liegen, dann fehlt der Anfang des Satzes (Kopfüber, „Moment.“). Jeden Zeilenanfang und jedes Zeilenende am fertigen Ton nachmessen.
 44. Nur ElevenLabs, keine doppelte Stimme für zwei Figuren.
 
