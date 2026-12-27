@@ -46,10 +46,10 @@ export function tonliste(VON,LX,skala){
   // ---- 9 sie geht weiter, der Keks
   an(24.55,'alltag-stoff_jacke',.16),...tritte(VON[9],w9,.45,3.2,.20,skala),an(25.75,'alltag-stoff_wolle',.16,{dauer:1.2,raus:.3}),stk(24.98,'alltag-papier_schieben',0,.5,.20),an(25.42,'alltag-papier_leicht',.26),an(25.56,'alltag-ablegen_leicht',.20),an(26.75,'alltag-keks_bricht',.20),stk(27.36,'effekt-munch',.5,.42,.28,{rein:.02,raus:.1}),
   // ---- 10 Kekskrümel fallen, der Besen macht Feierabend
-  ...[[28.46,1],[28.70,1.1],[28.92,1.18],[29.10,1.25]].flatMap(([t,p])=>[an(t,'effekt-plopp_2',.22,{tempo:p}),an(t,'alltag-keks_bricht',.14,{tempo:p})]),
+  an(28.46,'effekt-plopp_2',.24),an(28.46,'alltag-keks_bricht',.16),an(28.72,'alltag-keks_bricht',.07,{tempo:1.25}),
   an(29.16,'alltag-holzklotz',.22,{tempo:.95}),an(29.78,'effekt-creak',.22,{tempo:.9}),an(30.03,'alltag-holzklotz',.36,{tempo:.9}),an(30.03,'effekt-thud',.14),
   // ---- 11 Stille, Ausatmen, dann das ganz große Knurren
   an(31.12,'mensch-seufzer_frau',.17,{tempo:.82,dauer:.75,rein:.12,raus:.3}),...duck(31.08,'neu-knurren_tief',[[31.50,31.76,.80],[31.76,32.75,.42]],{rein:.03}),...duck(32.25,'neu-knurren_tief',[[32.55,33.50,.55]],{tempo:.9,rein:.25}),an(31.62,'horror-weinglas_4',.16,{tempo:1.2}),an(31.95,'horror-weinglas_4',.12,{tempo:1.3}),
   an(32.55,'alltag-stoff_wolle',.18,{dauer:1.2}),an(32.76,'alltag-stoff_jacke',.2),an(32.96,'alltag-stuhl_knarrt',.18),an(33.10,'alltag-stoff_jacke_3',.18),
   // ---- 12 die Lehrerin
-  stk(33.52,'neu-knurren_tief',.58,.46,1.15,{rein:.08,raus:.12}),...duck(33.31,'neu-knurren_tief',[[33.92,34.16,.50],[34.16,35.30,.60]]),an(34.80,'alltag-stoff_wolle',.14,{dauer:1}),an(35.25,'mensch-lachen_leise_frau_2',.22),an(35.75,'effekt-wisch_schnell',.34)]}
+  stk(33.52,'neu-knurren_tief',.58,.46,1.15,{rein:.08,raus:.12}),...duck(33.31,'neu-knurren_tief',[[33.92,34.16,.50],[34.16,35.30,.60]]),an(34.60,'alltag-stoff_wolle',.14,{dauer:1}),an(35.25,'mensch-lachen_leise_frau_2',.22),an(35.75,'effekt-wisch_schnell',.34)]}

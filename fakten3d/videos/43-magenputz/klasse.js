@@ -2,6 +2,8 @@
 import {T,V,kf,lerp,clamp,stufe,zufall,rausch} from 'fakten3d';
 import {Mensch} from 'mensch';
 import * as W from 'welt';
+import {PERSONEN} from '/engine/gesichter.js';
+import './frisur.js';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,Q=()=>new T.Quaternion();
 export const TH=.735;                       // Tischhöhe
 
@@ -88,7 +90,10 @@ export const raum=W.ort((B,o,b)=>{const zm=(ZH+ZV)/2,l=[-3.0,-.55,1.9,4.05].map(
 },{});
 
 // ================= Figuren
-export const MAEDCHEN={gesicht:'Soraya',alter:18,groesse:1.68,haar:'schulter',outfit:'pullover',farben:{oben:'#e9b43a',hose:'#3d5570'}};
+// Schülerin, 18: Mirelas Züge, jünger und feiner (schmaleres Gesicht, große Augen, kleine Nase, kleiner Mund), voller Bob mit luftigem Pony bis knapp über die Brauen
+const JUNG={'mouth/mouth-scale-horiz':-.28,'mouth/mouth-upperlip-volume':.3,'mouth/mouth-lowerlip-volume':.3,'mouth/mouth-laugh-lines':-.2,'cheek/cheek-volume':-.10,'cheek/cheek-bones':.10,'chin/chin-width':-.25,'chin/chin-height':-.15,'eyes/eye-scale':.8,'nose/nose-scale-horiz':-.65,'nose/nose-flaring':-.35,'nose/nose-volume':-.4,'nose/nose-scale-vert':-.42,'nose/nose-scale-depth':-.45,'nose/nose-point':.05,'nose/nose-point-width':-.3,'head/head-fat':-.10,'head/head-scale-horiz':-.30,'head/head-invertedtriangular':.15,'head/head-oval':.45,'head/head-round':.12,'head/head-age':-.6,'forehead/forehead-scale-vert':-.45};
+const MIRELA=PERSONEN.find(p=>p.name==='Mirela');
+export const MAEDCHEN={...MIRELA.optionen,gesicht:{...MIRELA.formen,...JUNG},alter:18,groesse:1.68,haar:'luftponybob',haarfarbe:'#64381f',sommersprossen:.15,lippenfarbe:'#cf8478',lippenstaerke:.6,wimpern:3,brauen:1,outfit:'pullover',farben:{oben:'#e9b43a',hose:'#3d5570'}};
 export const LEHRERIN={gesicht:'Birgit',haar:'dutt',haarfarbe:'#8d8883',brille:'halbrand',teile:[{schnitt:'strumpfhose',farbe:'#8f7466'},{schnitt:'stiefel',farbe:'#43263a'},{schnitt:'rolli',farbe:'#efe6d8',rein:'rock'},{schnitt:'rock',farbe:'#5a2f4a'},{schnitt:'sakko',farbe:'#5a2f4a'}]};
 // Sitzplätze: x,z, Haltung, Tempo. Alle anders, keiner im Gleichtakt
 export const PLAETZE=[
