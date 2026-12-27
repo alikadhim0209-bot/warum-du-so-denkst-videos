@@ -65,7 +65,7 @@ const fuell = (q, k, p, z, f = '#ffeedd', w = .5) => licht(q, { fuell: [k, p, z,
 const kopf = (P, x = 0, y = -.03, z = 0) => P.kopfW.clone().add(V(x, y, z));
 
 // Handy gross: Kamera zwischen Gesicht und Geraet; oder schraeg hinter der Schulter
-const handyNah = (fov = 50, d = .24) => { const h = HDY.position, n = V(0, 0, 1).applyQuaternion(HDY.quaternion), y = V(0, 1, 0).applyQuaternion(HDY.quaternion); cam(h.clone().addScaledVector(n, d).addScaledVector(y, .03), h.clone().addScaledVector(y, -.012), fov); };
+const handyNah = (fov = 50, d = .24, tief = 0) => { const h = HDY.position, n = V(0, 0, 1).applyQuaternion(HDY.quaternion), y = V(0, 1, 0).applyQuaternion(HDY.quaternion); cam(h.clone().addScaledVector(n, d).addScaledVector(y, .03 - tief), h.clone().addScaledVector(y, -.012 - tief), fov); };
 const schulter = (fov = 42, o = {}) => cam(JU.kopfW.clone().add(JU.rd(o.x ?? -.27, o.y ?? .07, o.z ?? -.20)), HDY.position.clone().add(V(0, o.zy ?? .02, 0)), fov);
 // ------------------------------------------------------------ Bild im Bild: Videoanruf und Ueberwachung werden als eigene 3D-Aufnahme gerechnet
 const innenBild = (q, fn, b, h, ziel, look) => { const alt = ORT, k = { p: kam.position.clone(), q: kam.quaternion.clone(), f: kam.fov, a: kam.aspect, u: kam.up.clone() }; ORT = q; fn(); rechne(); if (look) ma.look(look); ma.zeichne(q.s, kam, 0); if (look) ma.look(LOOK); const s = max(b / W, h / H), sw = b / s, sh = h / s; ziel.drawImage(c0, (W - sw) / 2, (H - sh) / 2, sw, sh, 0, 0, b, h); ORT = alt; kam.position.copy(k.p); kam.quaternion.copy(k.q); kam.fov = k.f; kam.up.copy(k.u); kam.updateProjectionMatrix(); kam.updateMatrixWorld(); };
