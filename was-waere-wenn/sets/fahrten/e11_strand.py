@@ -28,3 +28,8 @@ F = {
     't_flug': ([(tuple(a + (b - a) * i / 8 for a, b in zip((13, -30, 9.5), (3.6, -11.2, 2.0))), tuple(a + (b - a) * i / 8 for a, b in zip((-1, -2, .5), (-.4, -1.0, 1.3))), 25 + i / 4) for i in range(9)], [_K, _G, _ws, _si]),
 }
 fahrten('e11_strand', F)
+# ---- Teil C (Kap. 17) ----
+fahrten('e11_strand', {
+    # c_trag: gruene Tuer im Wasser, Blick vom Strand hinaus; gleicher Bildaufbau wie e11_wueste_t_c_trag
+    't_c_trag': ([((TX + .28, TY + 4.3, TZ + 1.32), (TX + .18, TY, TZ + 1.14), 28), ((TX - .02, TY + 4.1, TZ + 1.32), (TX - .02, TY, TZ + 1.14), 28)], [_G]),
+})

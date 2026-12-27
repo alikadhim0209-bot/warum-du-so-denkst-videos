@@ -3,7 +3,7 @@
 // Seiten: DU schaut nach -x, die eigene rechte Hand (L, bunter Aermel) liegt zur Kamera. Nils schaut zur Tuer und halb von uns weg: sein Gesicht sieht man bis Kapitel 19 nicht. Er traegt noch die Arbeitssachen, die Kluft haengt im Flur.
 module.exports = (S, T) => {
   const H = require('./_h')(T), C = require('./_teil_c')(T, H), { A } = H, { P, clamp, rnd } = T;
-  const FL = { fahrt: 'e11_flur_ak_ueber' }, f = (n, o) => ({ fahrt: 'e11_flur_' + n, ...o });
+  const FL = { fahrt: 'e11_flur_ak_c_ueber' }, f = (n, o) => ({ fahrt: 'e11_flur_' + n, ...o });
   const TX = -.03, HZ = .98;                                             // Tuerflaeche zum Flur, Hoehe der Knoechel
   const du = (k, welt, o) => H.du(k, 13, welt, o), nils = (k, welt, o) => A(k, 'nilsa', welt, { blick: -56, sp: { haende: 3 }, ...o });
   P.reg('c11_topf2', (c, o) => { if (!o.leer) { c.save(); c.translate(0, -30); c.scale(.86, .86); P.draw(c, 'c11_topf', { farbe: '#4f86b8' }); c.restore(); } c.save(); c.scale(1.14, 1.14); c.beginPath(); c.rect(-90, -53, 180, 70); c.clip(); P.draw(c, 'c11_topf', { farbe: '#e0a83e' }); c.restore(); c.strokeStyle = '#2a1a5e'; c.lineWidth = 5; c.beginPath(); c.ellipse(0, -66, 52, 10, 0, 0, Math.PI); c.stroke(); });   // gelber Topf, darin der blaue
@@ -23,13 +23,18 @@ module.exports = (S, T) => {
   // Die Zimmerseite des Tuerblatts ist in der Schnittkulisse stellenweise tiefschwarz (kein Licht): nur diese Bildpunkte bekommen das dunkle Gruen des Blatts. Vor den Figuren aufrufen
   const tuerkante = k => { const c = k.ctx; if (c.canvas.width < 100) return; const m = c.getTransform(), L = [[-.072, .02], [-.1, .02], [-.072, -.92], [-.1, -.92]].map(([x, y]) => { const q = k.p3(x, y, 1); return q.x * m.a + m.e; }).filter(isFinite), x0 = Math.max(0, Math.floor(Math.min(...L)) - 12), x1 = Math.min(c.canvas.width, Math.ceil(Math.max(...L)) + 12); if (x1 - x0 < 2) return;
     const d = c.getImageData(x0, 0, x1 - x0, c.canvas.height), a = d.data; for (let i = 0; i < a.length; i += 4) { const h = Math.max(a[i], a[i + 1], a[i + 2]); if (h < 46) { const u = 1 - h / 46; a[i] += (74 - a[i]) * u; a[i + 1] += (96 - a[i + 1]) * u; a[i + 2] += (58 - a[i + 2]) * u; } } c.putImageData(d, x0, 0); };
+  // Handy gross in DUs rechter Hand: Finger liegen links um den Rand, der Daumen kommt von rechts unten ueber den Schirm und tippt zu den Zeiten tipp
+  const chat = (k, liste, o = {}) => { const c = k.ctx, { tipp = [], ...r } = o, Z = 1.42, HAUT = '#e8b28a', q = Math.max(0, ...tipp.map(t => Math.max(0, 1 - Math.abs(k.t - t) / .09))); c.save(); c.translate(960, 20 + Math.sin(k.t * 1.7) * 3); c.scale(Z, Z); c.translate(-960, -170); H.chat(k, liste, r);
+    k.draw(g => { g.translate(960, 540); g.rotate((r.kipp || 0) * Math.PI / 180); g.translate(-960, -540); g.lineCap = g.lineJoin = 'round'; const strang = (P, w, f) => { for (const [b, col] of [[w + 13, '#2a1a5e'], [w, f]]) { g.beginPath(); g.moveTo(...P[0]); g.quadraticCurveTo(...P[1], ...P[2]); g.lineWidth = b; g.strokeStyle = col; g.stroke(); } };
+      for (const y of [560, 640, 718]) strang([[520, y + 26], [556, y + 4], [590, y + 2]], 58, HAUT);
+      const x = 1236 - q * 14, y = 762 - q * 16; strang([[1500, 1010], [1370, 850], [x, y]], 92, HAUT); g.beginPath(); g.ellipse(x - 8, y - 8, 30, 21, .75, 0, 7); g.fillStyle = '#f7d3b4'; g.fill(); g.lineWidth = 5; g.strokeStyle = '#b57a58'; g.stroke(); }); c.restore(); };
   const NILSFAUST = { R: [.24, .3, 'klopfen', 0, 'front', undefined, .7], L: [.2, .92, 'relax'] };
   const schnittstaub = k => H.staub(k, [-2.6, 1.9], [-1.4, -.2], [.4, 2.2], 34);
   const sitzDU = (k, o) => du(k, [.4, -.76], { blick: 0, legs: 'sitfloor', ...o }), sitzNILS = (k, o) => nils(k, [-.52, -.76], { blick: 224, legs: 'sitfloor', ...o });
 
   // 1 DU von hinten vor der Tuer · Arme haengen, rechte Hand hebt sich bei „hebst" · Kopf auf Hoehe des Schilds · neu: die Hand · Raumklang Flur, Uhr, eine Diele · Holzmaserung, Lichtspalt mit Staub
   S(1, 'e11_flur_ak', FL, k => {
-    k.weg([0, .62, 'sanft']); k.hand(3, .8); k.schaerfe(3.4, 3); k.mood('keine'); k.sfx('hall', 0, 1, { was: 'flur' }); k.sfx('raum', 0, .8, { was: 'r_flur' }); k.sfx('r_uhr', 0, .4, { dist: 5 }); k.sfx('diele', .35, .5);
+    k.weg([0, .9, 'sanft']); k.hand(3, .8); k.schaerfe(3.4, 3); k.mood('keine'); k.sfx('hall', 0, 1, { was: 'flur' }); k.sfx('raum', 0, .8, { was: 'r_flur' }); k.sfx('r_uhr', 0, .4, { dist: 5 }); k.sfx('diele', .35, .5);
     const h = k.w('hebst'), t = C.nilstuer(k);
     t.figur('du', { welt: [[0, .86, -.42], [.7, .62, -.42, 'sanft']], blick: 180, ruhig: true, sp: { aermel: 3 }, legs: [[0, 'walk'], [.7, 'stand']], arms: [[0, 'down'], [h - .1, 'klopfen_anL']], klopfen: [], greif: { L: { welt: [TX, .06, HZ + .04], k: [[h - .1, 0], [h + .3, 1]] } }, abstand: [[h, 0], [h + .3, 10], [h + .7, 6]], emo: 'neutral', look: [0, -.2] }); t.davor(); C.kluft(k); staub(k);
   });
@@ -105,7 +110,7 @@ module.exports = (S, T) => {
 
   // 11 Handybild: Hi. steht da, die drei Punkte kommen · Display atmet leicht
   S(7, 'e11_flur_ak', f('ak_c_sitz'), k => { k.weg([0, .3, 'lin']); k.hand(4, .8); k.schaerfe(.1, 14); k.sfx('plopp', k.w('Drei') - .02, .4); k.sfx('tippen', .1, .3, { dumpf: .8 });
-    C.nilstuer(k).davor(); C.kluft(k); H.chat(k, [{ von: 'du', t: -1, text: 'Hi.' }], { kipp: -3 + Math.sin(k.t * .8) * .6, tippt: [[k.w('Drei') - .05, 9]] });
+    C.nilstuer(k).davor(); C.kluft(k); chat(k, [{ von: 'du', t: -1, text: 'Hi.' }], { kipp: -3 + Math.sin(k.t * .8) * .6, tippt: [[k.w('Drei') - .05, 9]], tipp: [.12] });
   });
 
   // 12 Nils nah am Boden, halb von hinten: tippt, haelt inne, loescht, tippt wieder, laesst den Kopf an die Wand fallen · Daumen schnell, dann Pause · Tippen
@@ -122,7 +127,7 @@ module.exports = (S, T) => {
 
   // 14 Handybild: Punkte, dann „Was." mit Brummen
   S(8, 'e11_flur_ak', f('ak_c_sitz'), k => { const w = k.w('Was') - .04; k.weg([.3, .5, 'lin']); k.hand(4, .8); k.schaerfe(.1, 14); k.sfx('vibriert', w, .6, { dist: 1.5 }); k.sfx('plopp', w, .4);
-    C.nilstuer(k).davor(); C.kluft(k); H.chat(k, [{ von: 'du', t: -1, text: 'Hi.' }, { von: 'nils', t: w, text: 'Was.' }], { kipp: -3 + Math.sin(k.t * .8) * .6, tippt: [[-1, w - .12]] });
+    C.nilstuer(k).davor(); C.kluft(k); chat(k, [{ von: 'du', t: -1, text: 'Hi.' }, { von: 'nils', t: w, text: 'Was.' }], { kipp: -3 + Math.sin(k.t * .8) * .6, tippt: [[-1, w - .12]] });
   });
 
   // 15 DUs Gesicht: die Freude geht langsam weg, erst die Augen, dann der Mund
@@ -133,11 +138,11 @@ module.exports = (S, T) => {
 
   // 16 Handybild: DU schreibt Nix. · gesendet
   S(9, 'e11_flur_ak', f('ak_c_sitz'), k => { const w = k.w('Nix') - .04; k.weg([.5, .7, 'lin']); k.hand(4, .8); k.schaerfe(.1, 14); k.sfx('tippen', .1, .5, { dist: 1.5 }); k.sfx('plopp', w, .4);
-    C.nilstuer(k).davor(); C.kluft(k); H.chat(k, [{ von: 'du', t: -1, text: 'Hi.' }, { von: 'nils', t: -1, text: 'Was.' }, { von: 'du', t: w, text: 'Nix.' }], { kipp: -3 + Math.sin(k.t * .8) * .6 });
+    C.nilstuer(k).davor(); C.kluft(k); chat(k, [{ von: 'du', t: -1, text: 'Hi.' }, { von: 'nils', t: -1, text: 'Was.' }, { von: 'du', t: w, text: 'Nix.' }], { tipp: [w - .62, w - .44, w - .26, w - .04], kipp: -3 + Math.sin(k.t * .8) * .6 });
   });
 
   // 17 Beide an derselben Wand: DUs Handy sinkt, bei Nils leuchtet es, seins sinkt auch, beide Koepfe lehnen sich zurueck an dieselbe Stelle · Kamera zieht langsam weg · am Ende nur die Uhr
-  S([9, 'Nix'], 'e11_flur_s', f('s_c_boden', { off: .45 }), k => {
+  S([9, 'Nix'], 'e11_flur_s', f('s_c_boden', { off: .58 }), k => {
     const s = .3; k.weg([.75, .1, 'sanft']); k.hand(2, .6); k.sfx('vibriert', .05, .4, { dumpf: .5, dist: 2.5 }); k.sfx('stoff', s, .3); k.sfx('stille', .3, 1, { dauer: 1.6 }); k.sfx('r_uhr', .1, .5, { dist: 4 }); radio(k, 0);
     sitzDU(k, { arms: [[0, TIPP], [s, { L: [.3, .6, 'handy', 0, 'front', undefined, .5], R: [.3, .62, 'relax', 0, 'front', undefined, .4] }]], hold: { L: HANDY }, emo: [[0, 'deadpan'], [s, 'sad']], look: [[0, 0, .7], [s, 0, .7], [s + .35, 0, -.3]], pitch: [[0, .3], [s + .1, .3], [s + .75, -.5]], lean: [[s, 2], [s + .75, -7]] }); toepfe(k);
     sitzNILS(k, { arms: [[0, NTIPP], [s + .45, NLIEGT]], hold: { L: HANDYN }, emo: 'sad', kopf: [[0, -16], [s + .4, -16], [s + .9, 0]], pitch: [[0, .35], [s + .45, .35], [s + 1.05, -.5]], lean: [[s + .4, 2], [s + 1.05, -7]] }); schnittstaub(k);

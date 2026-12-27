@@ -40,4 +40,22 @@ S_ = {
     # Nils macht auf: DU und Nils im Profil, Licht faellt heraus
     's_offen': (_f(((-2.6, -2.5, 1.5), (0, -.35, 1.25), 30), ((-2.0, -2.2, 1.45), (0, -.3, 1.3), 31), 1), [(.0, -.95, 0, 1.45, 90, _D), (0, .15, 0, 1.85, -90, '#f3eee2')]),
 }
+# ---------- Teil C, Kapitel 16 Zeile 1 bis 6 ----------
+N.update({
+    # Tuer nah von vorn: DU in der Oeffnung, Klack, Gesichter
+    'n_c_tuer': (_f(((-1.0, -2.45, 1.24), (.04, -.1, .98), 29), ((-.7, -2.2, 1.2), (.06, -.1, 1.0), 30), 1), [_T, _st]),
+    # Schloss von rechts: Ring brennt ein, die Hand zieht die Klinke ab
+    'n_c_schloss': ([((1.02, -.95, 1.2), (.3, -.05, .97), 38), ((.92, -.98, 1.18), (.3, -.05, .97), 40)], [_T, (-.12, -.45, 0, 1.45, 80, _D)]),
+})
+S_.update({
+    # Paket auf dem Schoss, Hut heraus und auf die Nase
+    's_c_schoss': (_f(((-.85, -2.45, 1.32), (.05, -.7, .64), 31), ((-.55, -2.3, 1.22), (.05, -.7, .66), 32), 1), [_T, _si]),
+})
+# ---------- Teil C, Kapitel 16 Zeile 7 bis 12 und Kapitel 17 ----------
+S_.update({
+    # DU auf der Schwelle, Gesicht unter der Krempe, sehr langsam heran (mehrfach genutzt)
+    's_c_nah': (_f(((-.55, -2.6, .92), (0, -.5, .72), 33), ((-.26, -1.8, .84), (0, -.5, .74), 35), 1), [_T, _si]),
+    # Finger am gelben Zettel auf dem Karton
+    's_c_zettel': (_f(((.12, -2.05, .8), (.5, -.62, .34), 34), ((.42, -1.62, .56), (.64, -.72, .2), 36), 1), [_T, _si]),
+})
 fahrten('e11_leuchtturm', S_ if ANSICHT == 's' else N)
