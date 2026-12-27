@@ -39,7 +39,7 @@ Gemeinsam ist nur `_h.js` (gehört A). Eigene Helfer in `_teil_b.js`, `_teil_c.j
 - 18 Z1 anstecken, sie bleibt dort bis 19 Z11.
 - 23 Tür hinten links von innen nach außen, Ankunft Klo; abziehen, Tasche.
 
-**Türen:** immer `k.tuer`. Farben `rot`, `gruen`, `gelb` (2 Flügel). **Nils' Zimmertür** überall gleich: `farbe: '#7a8f5f'`, ab 02 Z6 `schild: 'ANKLOPFEN'`, außen ohne Klinke nur das Vierkantloch (außer im Rückblick 02 vor dem Abreißen und solange DU sie ansteckt), innen immer mit Klinke. Andere Wohnungstüren in der Farbe, die `loch(…)` in der Kulisse nennt. In allen Innenkulissen `raum: true` an `k.tuer` (beide Seiten gleich hell). Freistehende Türen haben hinten zwei Stützen und unten ein Holzkeil-Loch. Verbraucht = `ring: 1`, Klinke dreht leer. Der Ring erscheint nur mit `T.verbrauchen`, nie von selbst.
+**Türen:** immer `k.tuer`. Farben `rot`, `gruen`, `gelb` (2 Flügel). **Nils' Zimmertür** überall gleich: `farbe: '#7a8f5f'`, ab 02 Z6 `schild: 'ANKLOPFEN'`, außen ohne Klinke nur das Vierkantloch (außer im Rückblick 02 vor dem Abreißen und solange DU sie ansteckt), innen immer mit Klinke. Andere Wohnungstüren in der Farbe, die `loch(…)` in der Kulisse nennt. In allen Innenkulissen `raum: true` an `k.tuer` (beide Seiten gleich hell). **Aufschlag:** Nils' Zimmertür geht ins Zimmer auf, Band auf der Seite des Bündels. Die Turmtür geht nach außen auf, Klinke rechts (von außen gesehen). Freistehende Türen haben hinten zwei Stützen und unten ein Holzkeil-Loch. Verbraucht = `ring: 1`, Klinke dreht leer. Der Ring erscheint nur mit `T.verbrauchen`, nie von selbst.
 **`hinter`** (was man durch die offene Tür sieht):
 | Ziel | Fahrt |
 |---|---|
@@ -294,3 +294,5 @@ Technik: Bodennebel in zwei Schichten, Tau, Pfützen spiegeln, Atem, Rauch aus d
 
 ## 6. Fertig heißt
 `check` ohne Fehler · Kapitel stumm gerendert (1920×1080, 60 Bilder/s) · mit 4 Bildern je Sekunde ganz angesehen, auch von jemandem, der es nicht gebaut hat · `engine/standbild.py` ohne Meldung · Datei nach `uebergabe/ep11/NN_kapitel.mp4` (unter 90 MB) und Geräusche `uebergabe/ep11/events_<teil>.json` · gepusht · eine kurze Meldung an die Leitung.
+
+**Endfahrten:** Nach jeder `--final`-Fahrt die letzte Zeile `Luecken` ansehen. Über 0,15 % eine Stütze an der schlechtesten Stelle ergänzen und neu rechnen, sonst verschmiert der Bildrand. Kreisfahrten sind am heikelsten.
