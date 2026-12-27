@@ -54,7 +54,7 @@ module.exports = (S, T) => {
   const BUSHAND = k => Q(k, 4.6, 1.89, 1.71);
   Z('1', 'SR.t_hof', k => {
     const d = k.d, r = .2 * d, z1 = .34 * d, z2 = .5 * d, z3 = .66 * d; k.sfx('skid', 0, .4); k.sfx('crack', r, .3); k.sfx('thud', r + .16, .35);
-    const fall = h => [[0, -h * 330], [r, -h * 300], [r + .18, 0, 'in']], von = x => [[0, x - .55], [r * .9, x, 'out']], ort = (tiefe, s) => { const v = von(s); return v.map(([t, x, e]) => [t, ...Q(k, tiefe, x), 0, e || 'lin']); };
+    const fall = h => [[0, -h * 330], [r - .16, -h * 326], [r + .18, 0, 'fall'], [r + .25, -h * 14, 'steig'], [r + .32, 0, 'fall']], von = x => [[0, x - .55], [r * .9, x, 'out']], ort = (tiefe, s) => { const v = von(s); return v.map(([t, x, e]) => [t, ...Q(k, tiefe, x), 0, e || 'lin']); };
     k.prop('a_regel_bus', { welt: [[0, ...Q(k, 4.7, 1.42), 0, 'lin'], [.22 * d, ...Q(k, 4.7, 1.62), 0, 'out']], weit: 9, gross: 4, schlaufe: k.t < z2 + .2 ? 1 : 0 });
     k.prop('e10_waeschekorb', { welt: Q(k, 5.0, -2.1), s: 1 });
     const lp = [15.4, 1.55, 1.9], rp = [18.8, 1.55, 1.9];
@@ -188,7 +188,7 @@ module.exports = (S, T) => {
   const spur = (k, w, von, y0 = w[1]) => k.draw(c => { for (const s of [-.12, .12]) { const a = k.p3(von, y0 - .02 + s * .9, 0), b = k.p3(w[0] + s * .4, w[1] - .02 + s * .9, 0); c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(70,52,60,.42)'; c.lineWidth = .05 * b.ppm; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); c.restore(); } });
   Z('8.rutscht', 'SR.t_haus', k => {
     const x = lerp(7.35, 8.6, clamp(k.t / k.d)), w = [x, 1.3, 0]; 
-    staender(k); spur(k, w, 6.4); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); const r = rohrbach(k, w, { lean: 5, look: [[0, 0, 0], [.6 * k.d, 0, 0], [.65 * k.d, .5, .5]], noblink: true }); sieben(k, r, { weit: 46 }); k.sfx('creak', .05, .35);
+    staender(k); spur(k, w, 6.4); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); const r = rohrbach(k, w, { lean: -11, look: [[0, 0, 0], [.6 * k.d, 0, 0], [.65 * k.d, .5, .5]], noblink: true }); sieben(k, r, { weit: 46 }); k.sfx('creak', .05, .35);
     const b = vorn(A(k, 'blumenmann', Q(k, 5.3, -2.0), bl(k, 25), { emo: 'worried', arms: H.BEIDE(.42, .7) }), 'L', 'R'); for (let i = 0; i < 7; i++) for (const s of ['links', 'rechts']) H.schnur(k, [b, s], ['links', b.gel.L.y + (i - 3) * 13 + 40 + (s === 'links' ? 6 : 0)], { farbe: ['rot', 'gelb', 'blau', 'orange'][(i + (s === 'links' ? 2 : 0)) % 4], dick: .7, zug: .4, nr: i * .6, schatten: 0, vorn: 1, randz: 4 }); H.an(k, b, 'links', 'a_regel_blumenberg', { s: .85, dx: 50, dy: 20, gross: .9 });
   }, { weg: .5, cam: [960, 550, 1.12] });
   Z('9', 'SR.t_quer', k => {
@@ -202,7 +202,7 @@ module.exports = (S, T) => {
   Z('10.Schnur', 'SR.t_haus', k => {
     const weg = Math.max(.7, k.d - .65), sp = Math.min(4, 1.2 + 1.85 * k.t / weg), w = [...Q(k, 5.6, sp), 0], v0 = Q(k, 5.6, .5); // gleitet hinaus, die letzten .6 s ist DU allein
     staender(k); spur(k, w, v0[0], v0[1]); k.prop('e10_werkzeug', { welt: Q(k, 4.5, .85), s: 1 }); // der Kasten bleibt allein zurueck
-    { const r = rohrbach(k, w, { emo: 'deadpan', noblink: true, lean: 5 }); sieben(k, r, { weit: 46, ohneRechts: r.gel.R.x > 1900 }); }
+    { const r = rohrbach(k, w, { emo: 'deadpan', noblink: true, lean: -11 }); sieben(k, r, { weit: 46, ohneRechts: r.gel.R.x > 1900 }); }
     H.du(k, Q(k, 4.3, -.55), bl(k, 58), { emo: 'deadpan', noblink: true, look: [.5, 0], schnuere: BROT(k, 4.3, -.55) }); k.sfx('creak', .1, .2);
   }, { weg: .5, cam: [860, 550, 1.14] });
 };

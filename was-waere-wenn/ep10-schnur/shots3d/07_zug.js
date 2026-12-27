@@ -32,7 +32,7 @@ module.exports = (S, T) => {
     B.zug(k, 0); mann(k, 0, { emo: 'smile', kopf: [[0, 0], [.35, 7], [.8, 0]], arms: { L: [.35, .1, 'open', 0, 'front', undefined, .6], R: [.2, .3, 'relax', 0, 'front', undefined, .6] } });
   }, { cam: [[0, 1010, 500, 1.95], [2, 1010, 490, 2.1, 'lin']] });
   // Knoten bei ihm, Schlaufe bei ihr: hier wird aus dem Versprechen die Schnur
-  H.bild('2.dass', k => { const z = H.zupp(k, '2.anruft', { wort: 0 }); H.handgelenk(k, { wer: 'zugmann', wer2: 'zugfrau', ran: 1, schnuere: [{ farbe: 'blau', dick: 1, ende: 'knoten', t0: z.t0 }], ende2: 'schlaufe', ort: 'bahnhof' }); }, { cam: [[0, 960, 540, 1.02], [2, 960, 540, 1.06, 'lin']] });
+  H.bild('2.dass', k => { const z = H.zupp(k, '2.anruft', { wort: 0 }); H.handgelenk(k, { wer: 'zugmann', wer2: 'zugfrau', ran: 1, schnuere: [{ farbe: 'blau', dick: 1, zug: .1, ende: 'knoten', t0: z.t0 }], ende2: 'schlaufe', ort: 'bahnhof' }); }, { cam: [[0, 960, 540, 1.02], [2, 960, 540, 1.06, 'lin']] });
 
   Z('2.Der', 'BH.t_paar', k => {
     k.sfx('horn', .05, .3); k.sfx('engine', .3, .3); const dx = k.kf([[0, 0], [.2, 0], [Math.max(1.1, k.d), 1.9, 'in']]); B.zug(k, dx);

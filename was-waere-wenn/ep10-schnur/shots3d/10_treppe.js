@@ -39,7 +39,7 @@ module.exports = (S, T) => {
   Z('6.Aber', 'TH.t_boden', k => { unten(k); strich(k, [-2.3, -.1], [-2.75, .25], .15, 1.6); }, { weg: .5, cam: [[0, 960, 540, 1.02], [2, 985, 560, 1.14, 'lin']] });
   Z('6.Schöne', 'TH.t_haus', k => { const r = rohr(k, { emo: [[0, 'calm'], ['6.Fliesen#2', 'sleep']], pitch: .3, look: [0, .6] }); void r; const a = k.at('6.Fliesen#2') + .12, b = Math.max(a + .6, k.d - .4), u = B.gl((k.t - a) / (b - a)), v = (p, q) => p.map((w, n) => lerp(w, q[n], u));
     // ganz VOR ihm vorbei, hoch ueber ihn weg; die Schnuere liegen hinter ihm und fuehren voraus zur Haustuer
-    H.du(k, [[0, -.95, -.02], [a, -1.45, -.2, 'lin'], [b, -3.45, -.22, 'lin']], 180, { legs: [[0, 'walk'], [a, 'high'], [b, 'stand']], arms: 'walk', emo: 'neutral', dy: [[0, 0], [a, 0], [(a + b) / 2, -215, 'out'], [b, 0, 'in']], schnuere: { alle: { nach: [-4.35, -.1, .02], ueber: [v([-1.75, .5, .02], [-3.72, .12, .02]), v([-3.3, .5, .02], [-3.85, .05, .02]), [-4.05, -.12, .02]] } } }); }, { weg: .5 });
+    H.du(k, [[0, -.95, -.02], [a, -1.45, -.2, 'lin'], [b, -3.45, -.22, 'lin']], 180, { legs: [[0, 'walk'], [a, 'high'], [b, 'stand']], arms: 'walk', emo: 'neutral', dy: [[0, 0], [a, 0], [(a + b) / 2, -215, 'steig'], [b, 0, 'fall']], schnuere: { alle: { nach: [-4.35, -.1, .02], ueber: [v([-1.75, .5, .02], [-3.72, .12, .02]), v([-3.3, .5, .02], [-3.85, .05, .02]), [-4.05, -.12, .02]] } } }); }, { weg: .5 });
 
   // Waescheplatz
   const LEINE = ['#f4ecd8', '#b3a68c'], rest = k => { H.schnur(k, [15.42, 1.52, 1.9], [15.95, 1.3, .02], { farbe: LEINE, dick: 1, zug: .5, enden: ['band', 'leer'], ueber: [[15.44, 1.5, .5]], boden: 0 }); H.liegend(k, [[16.5, .75], [17.0, .5], [17.6, .8], [18.1, .55]], { farbe: LEINE, dick: 1 }); };
