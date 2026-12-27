@@ -11,6 +11,7 @@ GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Bal
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const EASE = {
   lin: x => x, io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  fall: x => x * x, steig: x => 1 - (1 - x) * (1 - x), // Schwerkraft: frei fallen (immer schneller) und hochfliegen (immer langsamer)
   back: x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), hold: x => x < 1 ? 0 : 1,
   bounce: x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; },
 };

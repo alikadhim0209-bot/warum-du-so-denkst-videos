@@ -57,7 +57,7 @@ Das Repository ist öffentlich: keine privaten Angaben, keine Schlüssel. Kein P
 - Fehlen die Ausschnitte (`fokus_*.json`), schreibt `engine/fokus.js` sie aus den Szenen. Es kennt nur Köpfe, keine Uhrzeiten, Schilder, Hände und Gegenstände: danach immer jede nahe Einstellung mit `engine/fokus_bogen.py` ansehen, im Zweifel `"ganz": true`.
 
 ## Alles natürlich, logisch und hochwertig (Vorgabe vom 26.12.2026, ab Folge 11, geht älteren Regeln vor)
-Ziel: Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 bleiben, wie sie sind. Jeder Unterchat bekommt diesen Abschnitt vollständig.
+Ziel: Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anschauen fällt kein Fehler auf. Nicht durch mehr Reparaturrunden, sondern weil es von Anfang an richtig gebaut wird. Folgen 1 bis 10 werden nur nach der Physik-Regel unten nachgebessert. Jeder Unterchat bekommt diesen Abschnitt vollständig.
 
 **Logik**
 1. Alles hat einen Grund, den man sieht. Nichts passiert aus dem Nichts.
@@ -112,5 +112,33 @@ Ziel: Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anscha
 - Blinzeln läuft je Figur in festem Takt und muss unregelmäßig werden.
 - Fließende Tränen und Tropfen, Skelette für Tiere und Fahrzeuge mit Federung, sobald eine Folge sie braucht.
 - Ton: 32 Geräusche aus `audio/sfx.py` und alle 11 Stücke aus `audio/musik.py` sind selbst berechnet und dürfen ab Folge 11 nicht mehr benutzt werden. Ersatz von ElevenLabs. Herzrasen und Umgebung mit Entfernung und Dämpfung fehlen im Mischer `engine/mix.py`.
+
+
+## Echte Physik (feste Regel vom 27.12.2026, gilt auch für alles Fertige, das noch nicht online ist)
+Übertreiben ist erlaubt, Gewicht, Richtung und Folge stimmen immer. Superkräfte folgen in der ganzen Geschichte derselben Regel.
+- **Maßstab zuerst:** Mensch 1,75 m, Tür 2 m, Tischplatte 0,75 m, Sitz 0,45 m, Auto 4,5 m. Schwerkraft 9,81.
+- **Fallen** wird immer schneller, landet hart, nie weich abgebremst: 0,75 m = 0,39 s, 1 m = 0,45 s, 1,75 m = 0,60 s, 3 m = 0,78 s, 10 m = 1,43 s. Leicht und schwer gleich schnell, nur Blätter, Federn, Papier und Stoff bremst die Luft. In der Engine: `fall` und `steig`.
+- **Springen:** 20 cm hoch = 0,40 s in der Luft, 40 cm = 0,57 s, 60 cm = 0,70 s. Vorher in die Knie, bei der Landung Knie beugen, dann aufrichten. Geworfenes fliegt im Bogen. Zeitlupe nur für alles im Bild zugleich.
+- **Gewicht:** Schwerpunkt über den Füßen. Schweres kommt langsam in Gang und hält langsam an, der Körper lehnt sich dagegen. Weiches drückt sich ein. Beim Losgehen, Bremsen und Abbiegen neigt sich der Körper.
+- **Gehen:** Füße rutschen nie, Schrittlänge mal Schritte je Sekunde ist genau das Tempo. Beim Rennen kurz beide Füße in der Luft.
+- **Stoß:** Beide Seiten reagieren, das Leichte fliegt weiter. Ein Ball springt gut auf die halbe Fallhöhe zurück, jeder Sprung niedriger und kürzer. Glas, Holz und Metall kippeln und bleiben liegen. Gleitendes wird langsamer.
+- **Haare, Stoff, Seile** folgen mit Verzögerung und schwingen aus. Pendel: 25 cm = 1 s hin und her, 1 m = 2 s, 4 m = 4 s, der Takt bleibt gleich.
+- **Flüssiges** sucht den tiefsten Punkt, bleibt waagerecht und schwappt nach. Rauch und Dampf steigen, werden breiter und dünner. Regen sind schnelle Striche, Schnee taumelt mit 0,5 bis 1 m/s.
+- **Wind:** eine Richtung je Szene für alles zugleich, in Böen.
+- **Licht:** eine bekannte Quelle, alle Schatten passen dazu, unter jedem Fuß und Gegenstand ein Kontaktschatten.
+- **Klang:** erst der Blitz, dann der Donner. Weit weg leiser und dumpfer. Schwer klingt tief, leicht hell. Schritte passen zum Boden.
+- **Groß und klein:** Große Dinge bewegen sich langsamer (12 m groß: 2,6-mal so lang wie ein Mensch), kleine Tiere schnell und ruckweise.
+
+## Leute länger halten (feste Regel vom 27.12.2026)
+- **Bild 1:** eine Figur mit Gesicht mitten in der Handlung, nie Landschaft, leerer Raum, Hand allein, Karte oder Logo. Frage oder Widerspruch bis Sekunde 3, der erste Haken bis Sekunde 8. Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel, erst danach die Erklärung.
+- Alle 10 bis 15 Sekunden wird es schlimmer: Einwand, Zahl, neue Gefahr. Vor jedem Kapitelende eine neue offene Frage, keine stillen Titelkarten.
+- Auflösung so spät wie möglich, danach höchstens 5 bis 6 Sekunden, kein Nachwort. Der letzte Satz führt am besten zum ersten Bild zurück.
+
+## Wie ein Film am Stück (Vorbild vom 27.12.2026, nur die Machart)
+- Eine Figur, ein Ziel, ein Weg. Zwischen zwei Szenen passt „deshalb“ oder „aber“, nie nur „und dann“.
+- Anschluss im Bild: Eine Bewegung läuft über den Schnitt weiter, rechts hinaus heißt links herein. Raumklang und Musik laufen über die Schnitte.
+- Zwei bis drei Dinge tauchen früh nebenbei auf und werden am Ende entscheidend. Hinten läuft die Welt immer weiter.
+- Zeigen statt erklären, der Erzähler sagt nie, was man ohnehin sieht. Die Kamera wechselt mit Sinn, meist 1,5 bis 5 Sekunden.
+- Hindernisse werden größer, in der Mitte kippt es, im Finale kommt alles zusammen. Kurzer Schluss mit letzter Überraschung.
 
 **Fragen an Ali** sind ohne Nachlesen verständlich: erst Kanal und Video, dann was zu entscheiden ist, dann was ohne Antwort passiert. Keine Fachwörter, zwei bis vier klare Antworten zur Auswahl, die Empfehlung dazu.

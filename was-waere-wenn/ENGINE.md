@@ -12,7 +12,7 @@ Die Funktion wird für jedes Bild neu aufgerufen: reine Funktion von `k.t`. Kein
 
 ## Zeit
 - `k.t` Sekunden seit Shot-Beginn, `k.d` Dauer, `k.w('Wort', n)` lokaler Zeitpunkt des n-ten Vorkommens AB SHOT-BEGINN (Wortanfang genügt; Zahlen stehen als Wörter da), `k.we()` Wortende, `k.l(zeile)`/`k.le(zeile)` Zeilenanfang/-ende.
-- Keyframes überall: `[[t, wert], [t, wert, 'ease'], ...]`; ease (Weg zu diesem Punkt): `io` (Standard), `lin`, `out`, `in`, `back`, `bounce`, `hold`. Zahlen werden interpoliert, Namen (emo, arms, legs, hold, back) schalten um und überblenden kurz.
+- Keyframes überall: `[[t, wert], [t, wert, 'ease'], ...]`; ease (Weg zu diesem Punkt): `io` (Standard), `lin`, `out`, `in`, `back`, `bounce`, `hold`, `fall` (frei fallen, wird immer schneller) und `steig` (hochgeworfen, wird langsamer). Alles, was fällt, springt oder geworfen wird, nimmt nur `fall`/`steig` und die echte Dauer, nie `io` oder `out`. Zahlen werden interpoliert, Namen (emo, arms, legs, hold, back) schalten um und überblenden kurz.
 - `k.kf(liste)` / `k.wkf(liste)` (Weltzeit) liefert den aktuellen Wert, `k.on(a,b)`, `k.p01(a,b,ease)`.
 
 ## Pause (Zeit steht)
@@ -172,3 +172,5 @@ Machart nach der Auswertung des Vorbilds vom 26.12.2026. Regel: **Nichts steht s
 - Vor dem Abgeben `python3 engine/standbild.py <folge> <video.mp4>`: jede gemeldete Stelle beheben.
 
 **Grenzen:** Figuren sind flache Tafeln: Kamera nicht steiler als etwa 35 Grad von oben. Fuesse, die zwischen Moebelbeinen stehen, koennen knapp angeschnitten wirken (`tiefe: -.1`). Spiegelungen und Glanz wandern nicht mit. Geht eine Figur durch ein Moebel, sieht man das: Weg um Moebel herum legen.
+
+**Einzelne Stellen im fertigen Film tauschen:** `python3 engine/flicken.py <folge> <film> <ziel> --stellen 11-15,40.2-43` rechnet nur diese Sekunden neu, alles andere und der Ton bleiben unverändert. Fehlende Fahrten vorher mit `sets/<set>.py --fahrt <name> --final`.
