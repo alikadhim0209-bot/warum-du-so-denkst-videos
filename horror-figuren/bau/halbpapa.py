@@ -17,7 +17,7 @@ for n in ('hp.papa', 'hp.kopie'): reg(n, _papa, SP, FP, augen=AP)
 ME, MP = dict(gender=1, age=.385, muscle=.40, weight=.30, height=.50), dict(gender=1, age=.70, muscle=.60, weight=.88, height=.60)
 
 # ------------------------------------------------------------ Emil
-def stoppelhaar(f, farben=('#d9bd84', '#c9a96c', '#e6cf9c', '#b8955a')):
+def stoppelhaar(f, farben=('#dcbd88', '#d3b27c', '#e2c696', '#caa872')):
     """helles kurzes Haar aus einzelnen Bueschelchen mit Wirbel hinten rechts, vorn eine aufstehende Ecke"""
     K = kform(f); S = K.skal; rng = np.random.default_rng(18); L = []; wi = K.richt(D(205), D(62))
     ans = lambda a: np.interp(abs((a + 180) % 360 - 180), [0, 22, 40, 52, 62, 74, 86, 97, 110, 128, 150, 180], [40, 39, 35, 22, 6, -5, -10, 4, -4, -24, -35, -37]) + 1.6*np.sin(a*.31) + 1.1*np.sin(a*.83 + 1)
@@ -28,15 +28,19 @@ def stoppelhaar(f, farben=('#d9bd84', '#c9a96c', '#e6cf9c', '#b8955a')):
         for j in range(ne + 1): e = e0 + (90 - e0)*j/ne; G.append(K.p(D(a), D(e), dick(a, e)*.62*min(1, j/2 + .04)))
     for i in range(na):
         for j in range(ne): a, b = i*(ne+1)+j, ((i+1) % na)*(ne+1)+j; T += [(a, b, a+1), (a+1, b, b+1)]
-    qh = np.tile(np.clip((np.arange(ne + 1) - .6)/3.4, 0, 1), na)[:, None]; L.append((np.array(G), np.array(T), hexc('#e6bf9c')*(1 - qh) + hexc('#cfae76')*qh)); g = np.pi*(3 - np.sqrt(5)); n = 2600
-    for i in range(n):
-        e = np.degrees(np.arcsin(1 - 1.70*(i + .5)/n)); a = np.degrees(i*g) % 360; da = e - ans(a)
+    qh = np.tile(np.clip((np.arange(ne + 1) - .6)/3.4, 0, 1), na)[:, None]; L.append((np.array(G), np.array(T), hexc('#e6bf9c')*(1 - qh) + hexc('#cfae76')*qh)); g = np.pi*(3 - np.sqrt(5)); n = 2100
+    for i in range(n + 1500):   # dazu ein dichter, kurzer Kranz am Haaransatz
+        e = np.degrees(np.arcsin(1 - 1.70*(i + .5)/n)) if i < n else 0; a = np.degrees(i*g) % 360
+        if i >= n: e = ans(a) + 1 + 15*rng.random()**1.2
+        da = e - ans(a)
         if da < .8: continue
         nn = K.richt(D(a), D(e)); r = nn - wi*(nn @ wi); rl = np.linalg.norm(r); r = r/max(rl, 1e-6); tw = np.cross(wi, nn); tw /= max(np.linalg.norm(tw), 1e-6); w = np.arccos(np.clip(nn @ wi, -1, 1)); dr = r*(.35 + .65*min(1, w/1.0)) + tw*(1.1*np.exp(-(w/.55)**2) + .12); v0 = abs((a + 180) % 360 - 180)
         if v0 < 48 and e < 62: dr = dr*.35 + np.array([.25*np.sign(np.sin(D(a)) + .3), .95, .55])*(.8 + .5*(-10 < (a + 180) % 360 - 180 < 35))
-        dr = dr - nn*(dr @ nn)*.75; dr /= max(np.linalg.norm(dr), 1e-6); dr += rng.normal(0, .16, 3); l = rng.uniform(.13, .22)*S*np.clip(.45 + da/28, .45, 1.15)*(1.25 if v0 < 40 and e < 55 else 1); p = K.p(D(a), D(e), dick(a, e)*.45); m = 6; q = np.linspace(0, 1, m)
-        P = p + np.outer(q*l, dr) + np.outer(np.sin(q*2.2)*l*.38, nn); v, t, c = rohr(P, np.interp(q, [0, .3, .75, 1], [.7, 1, .7, .12])*.030*S*np.clip(.5 + da/20, .5, 1), farben[int(rng.integers(len(farben)))], 5); L.append((v, t, np.clip(c*rng.uniform(.90, 1.10), 0, 1)))
-    V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=.12))
+        dr = dr - nn*(dr @ nn)*.75; dr /= max(np.linalg.norm(dr), 1e-6); dr += rng.normal(0, .10, 3); l = rng.uniform(.14, .23)*(1 if i < n else .72)*S*np.clip(.45 + da/28, .45, 1.15)*(1.25 if v0 < 40 and e < 55 else 1); p = K.p(D(a), D(e), dick(a, e)*.45); m = 6; q = np.linspace(0, 1, m)
+        P = p + np.outer(q*l, dr) + np.outer(np.sin(q*2.4)*l*.27, nn); fb = farben[int(rng.integers(len(farben)))]; hb = rng.uniform(.95, 1.04)
+        for k in range(6):   # ein Bueschel: feine Haare, unten auseinander, oben zusammen
+            o = tw*rng.normal(0, .030) + np.cross(tw, nn)*rng.normal(0, .030); lk = rng.uniform(.72, 1.06); K6 = P[0] + (P - P[0])*lk + np.outer(1 - .55*q, o*S) + np.outer(q**2, rng.normal(0, .010*S, 3)); v, t, c = rohr(K6, np.interp(q, [0, .3, .75, 1], [.8, 1, .7, .15])*.0085*S*np.clip(.5 + da/20, .5, 1), fb, 3); L.append((v, t, np.clip(c*hb*rng.uniform(.95, 1.05)*np.repeat(np.interp(q, [0, .4, 1], [.90, 1.0, 1.06]), 3)[:, None], 0, 1)))
+    V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=0))
 def mitte_w(f, y): hy, ny = f.g('Hips')[1], f.g('Neck')[1]; w = np.clip((y - hy)/(ny - hy), 0, 1)[:, None]; return np.where(w < .33, f.nur('Hips')*(1 - w*3) + f.nur('Spine')*w*3, np.where(w < .66, f.nur('Spine')*(2 - w*3) + f.nur('Spine1')*(w*3 - 1), f.nur('Spine1')*(3 - 3*w) + f.nur('Spine2')*(3*w - 2)))
 PJ, PJ2, PASP = '#efe6d3', '#a5483f', '#f3ecdd'; PH = '#a5483f'   # Oberteil hell (rote Streifen malt web/muster-halbpapa.js), Kragen und Hose rot
 def huelle(P, cx, cz, yo, yu, ab, m=56, dy=.12, eng=.012, zu=1.6, rand=None):
@@ -92,7 +96,7 @@ def ohrmuschel(f):
     for s_ in (1, -1): p = lappen(f, s_); K = kform(f); m |= (np.linalg.norm((X - p - [0, .42, -.12])*[.8, .85, 1.0], axis=1) < .62) & (X[:, 0]*s_ > abs(p[0]) - .28) & np.isin(np.arange(len(X)), np.unique(T))
     G = glatt(X, T, 6, .6); k = ((G - X)*f.Nk).sum(1); q = k[m]; a = np.percentile(q, 92) + 1e-9; w = np.clip(k/a, 0, 1)*m; h = np.clip(-k/a, 0, 1)*m; print('Ohr', m.sum(), a); C = f.hautfarbe; f.hautfarbe = np.clip(C*(1 - w[:, None]*np.array([.34, .46, .46]))*(1 + .05*h[:, None]), 0, 1)
 def emilgrund(id_):
-    f = Figur(dict(id=id_, name='Emil', kopf=1.04, makro=ME, farben=dict())); zarte_striche(f, '#8a5544').augen().mund(zahn='#f3eee0'); stoppelhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.595), (.36, 7.61), (.50, 7.54)], ['#a5824c', '#b8965e', '#8f6e3e'], n=120, lang=.072, dick=.0070)
+    f = Figur(dict(id=id_, name='Emil', kopf=1.04, makro=ME, farben=dict())); zarte_striche(f, '#8a5544').augen().mund(zahn='#f3eee0'); stoppelhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.595), (.36, 7.61), (.50, 7.54)], ['#a5824c', '#b8965e', '#8f6e3e'], n=300, lang=.066, dick=.0036)
     p = lappen(f, 1); f.an('Head', kugel(p + np.array([.045, .10, .015]), .030, '#4a2a1e', 8, (1, 1, .8)), name='leberfleck', kante=0)   # Leberfleck am linken Ohr
     ohrmuschel(f); schlafanzug(f); return f
 
