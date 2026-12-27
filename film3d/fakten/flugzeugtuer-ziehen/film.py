@@ -155,7 +155,7 @@ def s9(t):
 # ================================================================= Schluss
 def aufrichten(f, a, b):
     """nach dem Loslassen: vorgebeugt, Hände auf den Knien, dann aufrecht. a = gebeugt da, b = beginnt aufzustehen"""
-    vor = haltung(.72); u = st(a-15, a, f); w = st(b, b+15, f); K1 = dict(neig=20, huefte=(0, .33, .79), ruecken=9, nacken=-12); K2 = dict(neig=0, huefte=(0, .11, .925), ruecken=0, nacken=0); at = .5+.5*math.sin(f/FPS*7.5); m = lambda i, j, k: (i*(1-u)+j*u)*(1-w)+k*w
+    vor = haltung(.72); u = st(a-15, a, f); w = st(b, b+15, f); K1 = dict(neig=20, huefte=(0, .33, .79), ruecken=9, nacken=-12); K2 = dict(neig=0, huefte=(0, .11, .945), ruecken=0, nacken=0); at = .5+.5*math.sin(f/FPS*7.5); m = lambda i, j, k: (i*(1-u)+j*u)*(1-w)+k*w
     return dict(neig=m(vor['neig'], K1['neig']+1.5*at, 0), huefte=tuple(m(p, q, r) for p, q, r in zip(vor['huefte'], K1['huefte'], K2['huefte'])), ruecken=m(4, 9+2.5*at, 0), nacken=m(vor['nacken'], -12, 0), dreh=0, fuss_L=(.12, vor['fuss_L'][1]+.09*w, 10), fuss_R=vor['fuss_R'], schulter=m(vor['schulter'], -3, 0))
 KNIE = dict(space='thigh', at=(.004, .055, .062), dir=(-.12, -.96, -.25), palm=(.05, .10, -1), pole=(.9, .3, .1), **Q._h((16, 18, 20, 24), (10, 12, 12), 14))
 def s10(t):
