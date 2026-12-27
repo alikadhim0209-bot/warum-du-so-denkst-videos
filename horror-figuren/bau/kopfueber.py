@@ -108,9 +108,10 @@ def finger(f, mx, duenn=.70, haut='#8d9093', gelenk='#5c5860', kuppe='#2e2a30'):
     for s in ('Left', 'Right'):
         for fi in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb'):
             for i in (1, 2, 3):
-                k = s + 'Hand' + fi + str(i); w = f.W0[:, n.index('mixamorig:' + k)]; a, b = f.J['mixamorig:' + k]; l = np.linalg.norm(b - a); ax = (b - a)/l; u = (f.V - a) @ ax; ac = a + np.outer(u, ax); kn = np.exp(-(u/(.24*l))**2) + (np.exp(-((u - l)/(.24*l))**2) if i < 3 else 0)
-                z = duenn + .42*np.clip(kn, 0, 1); f.V += (ac - f.V)*(w*(1 - z))[:, None]; mx(haut, .55*w); mx(gelenk, .60*w*np.clip(kn, 0, 1)*(1 if i > 1 else .8)); 
+                k = s + 'Hand' + fi + str(i); w = f.W0[:, n.index('mixamorig:' + k)]; a, b = f.J['mixamorig:' + k]; l = np.linalg.norm(b - a); ax = (b - a)/l; u = (f.V - a) @ ax; ac = a + np.outer(u, ax); kn = np.exp(-(u/(.13*l))**2) + (np.exp(-((u - l)/(.13*l))**2) if i < 3 else 0)
+                z = duenn + .16*np.clip(kn, 0, 1) - (.12*np.clip(u/l, 0, 1) if i == 3 else 0); f.V += (ac - f.V)*(w*(1 - z))[:, None]; mx(haut, .55*w); mx(gelenk, .60*w*np.clip(kn, 0, 1)*(1 if i > 1 else .8)); 
                 if i == 3: mx(kuppe, .85*w*SK((u - .30*l)/(.6*l)))
+    I = [j for j, q in enumerate(n) if 'Hand' in q and q[-1].isdigit()]; fing = f.W0[:, I].sum(1) > .5; w4 = f.W[fing]**5; f.W[fing] = w4/w4.sum(1, keepdims=True)   # klare Knicke
     f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen()
 def knochig(f, dicke, seed, flecken, rippen=.055, bauch=.42, wirbel=True, schief=0.):
     """Haut und Knochen: Glieder duenn, Rippen, eingefallener Bauch, verschobene Halswirbel, fleckige nasse Haut."""
@@ -192,21 +193,21 @@ def taenzer():
 
 # ------------------------------------------------------------------ Die Partnerin: keine Augen, vergilbtes Kleid, haengt an der Decke
 koepfe.KOEPFE[KN + 'partnerin'] = K_(dict(kopf=[('oval', .8), ('lang', .4)], kiefer=[('spitz', .6)], augen=['tief', ('klein', .5)], nase=[('schmal', .8), ('kurz', .3)], mund=['duenn', ('breit', .5)], ohr=('anliegend', .8), wange=('hohl', 1.5), stirn='schlaefen'),
-    dict(brauen=0, nase='punkte', falten=0, ringe=0, lidform='zart', lid=0, unter=0, ecken=0, kinn=0, mund=0), dict(haut='#b9b7ae', lippe='#6f5f63', wange=None, ringstark=.7, ring='#6d6872', mund='#0c0406'), mund=dict(zahn='#c9bb92', gross=1.1))
+    dict(brauen=0, nase='punkte', falten=0, ringe=0, lidform='zart', lid=0, unter=0, ecken=0, kinn=0, mund=0), dict(haut='#b9b7ae', lippe='#6f5f63', wange=None, ringstark=.7, ring='#6d6872', mund='#0c0406'), augen=dict(rp=.13, ri=.14, iris='#0a0608', weiss='#fff2c4', pupille='#0a0608', rand='#0a0608', adern=False), mund=dict(zahn='#c9bb92', gross=1.1))
 def partnerin():
     f = Figur(dict(id=KN + 'partnerin', name='Partnerin', kopf=1.02, makro=dict(gender=0, age=.60, muscle=.14, weight=.02, height=.70), strecken=dict(Neck=1.45, Arm=1.38, ForeArm=1.5, Hand=1.35, UpLeg=1.12, Leg=1.18, **FINGER)))
     rng, w, mx = knochig(f, (('Arm', .62), ('ForeArm', .58), ('UpLeg', .62), ('Leg', .60), ('Neck', .72)), 29, ['#8f8c92', '#9a8f90', '#cfcdc2', '#868d88', '#a59a86'], .05, .30, True, .6); finger(f, mx, .72, '#94938f', '#625c60', '#332d31'); f.f['nagel'] = '#211c1e'
-    for x in ('l', 'r'):   # straffe Haut statt Augen
-        if 'lid_' + x in f.M: f.V = f.V + f.M['lid_' + x]*1.0
-        for q in ('lid_', 'auf_', 'kneif_'):
-            if q + x in f.M: f.M[q + x] = f.M[q + x]*0
+    for q in ('lid_l', 'lid_r', 'kneif_l', 'kneif_r'):
+        if q in f.M: f.M[q] = f.M[q]*0
     for q in ('blinzeln', 'weit', 'schmal'):
         if q in f.M: f.M[q] = f.M[q]*0
-    f.striche_gesicht().mund(); S = f.st; V0 = base()[0]; kf = w('Head')*(V0[:, 2] > .3)
+    V0 = base()[0]; kf = SK((w('Head')*(V0[:, 2] > .05) - .3)/.5)
+    for s in (1, -1):   # schmale schwarze Hoehlen, gelbliche Augen, mit Faeden ueberspannt
+        d = np.sqrt(((V0[:, 0] - .315*s)/.235)**2 + ((V0[:, 1] - 7.275)/.215)**2); mx('#6a4650', .75*kf*SK((1.45 - d)/.5)); mx('#0a0608', kf*SK((1.05 - d)/.30)); f.V[:, 2] -= .06*kf*SK((1.05 - d)/.7)
+    f.Nk = normalen(f.V, koerper()); f.Ng = f.glatte_normalen(); f.striche_gesicht().augen(glanz=False, art='licht', r=1.12).mund(); S = f.st
     for s in (1, -1):
-        g = kf*np.exp(-(((V0[:, 0] - .31*s)/.17)**4 + ((V0[:, 1] - 7.28)/.12)**4)); f.hautfarbe[:] = f.hautfarbe*(1 - .75*g[:, None]) + hexc('#8a848a')*.75*g[:, None]; f.V[:, 2] -= .05*g
-        for i in range(7): x = s*(.14 + .058*i); S.strich([(x, 7.44 + .02*np.sin(i*2)), (x + .016*s, 7.29), (x - .004*s, 7.13 - .03*np.cos(i))], .009, '#5d545c', 14, 'mitte', heben=.012)
-        monster.ader(f, [(.40*s, 7.12), (.45*s, 6.96), (.40*s, 6.80)], rng, .011, '#55526a', 3); monster.ader(f, [(.34*s, 7.62), (.38*s, 7.84), (.30*s, 8.04)], rng, .011, '#55526a', 3)
+        for i in range(5): x = s*(.16 + .078*i); S.strich([(x, 7.50 + .02*np.sin(i*2)), (x + .014*s, 7.40)], .013, '#1d1216', 8, 'mitte', heben=.014); S.strich([(x + .01*s, 7.14), (x - .004*s, 7.03 - .02*np.cos(i))], .013, '#1d1216', 8, 'mitte', heben=.014)
+        monster.ader(f, [(.40*s, 7.02), (.45*s, 6.92), (.40*s, 6.80)], rng, .011, '#55526a', 3); monster.ader(f, [(.34*s, 7.62), (.38*s, 7.84), (.30*s, 8.04)], rng, .011, '#55526a', 3)
     ohrmaul(f, rng, ['#cbbd94', '#b9a878', '#d8cda8'], bis=.50, hoch=6.90, tief=6.54, n=11, l=.085, lippe='#6a585e')
     kl = '#c9b98a'; f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Arm', 'Shoulder', 'Hips', ab=.6), .05, kl, falten=.03, mu=['spitze', '#9a875a', 3.4])
     def saum(P, C): y = P[:, 1]; k = np.clip((y.min() + 1.9 - y)/1.9, 0, 1)[:, None]; r = np.random.default_rng(3).uniform(.5, 1, len(P))[:, None]; return C*(1 - .55*k*r) + hexc('#4a4030')*.55*k*r
@@ -221,7 +222,19 @@ def polizist():
     haut_leben(f, 61, '#cc8168', '#c0937a'); f.striche_gesicht().augen().mund(zahn='#f0e9da')
     f.haar(dict(pony=36, seite=0, hinten=-24, farbe='#5a4028', wild=.25, dicke=.045, reihen=3, stirn=44, breite=10), 3)
     f.kleid('toigo_wool_pants', ['#1a2136'], teilung=lambda c: c[:, 1] > f.g('Hips')[1] - .1, nur=[0]).kleid('shoes03', ['#101014']).kleid('toigo_fisherman_sweater', ['#1b2744'], lift=.10, falten=.03); kragenring(f, '#16203a', .40, 18, .64, .80)
-    kragenring(f, '#101a30', .16, 0, .82, .92)
+    kragenring(f, '#101a30', .16, 0, .82, .92); knoepfe(f, '#cfd4dc', 5, .5, einreihig=True)
+    P = np.vstack([t.V for t in f.teile['kleidung']]); na = f.g('Neck')
+    def vorn(x, y, r=.30): q = P[np.hypot(P[:, 0] - x, P[:, 1] - y) < r]; return q[:, 2].max()
+    def oben(x, z, r=.30): q = P[(np.hypot(P[:, 0] - x, P[:, 2] - z) < r)]; return q[:, 1].max()
+    for s, S_ in ((1, 'Left'), (-1, 'Right')):
+        sa = f.g(S_ + 'Arm'); u = lambda k: na*(1 - k) + sa*k; a, b = u(.42), u(1.0); za = sa[2]; ya, yb = oben(a[0], za), oben(b[0], za); w = np.arctan2(yb - ya, abs(b[0] - a[0])); L = np.hypot(b[0] - a[0], yb - ya); m = [(a[0] + b[0])/2, (ya + yb)/2 + .05, za]
+        f.an(S_ + 'Shoulder', quader(L, .07, .52, m, '#0c1424', rotz(np.degrees(w)*s)), name='klappe', kante=1.)   # Schulterklappe mit Balken und Knopf
+        for k in (-.22, -.06): f.an(S_ + 'Shoulder', quader(.07, .09, .44, [m[0] - s*k*L, m[1] - k*(yb - ya) + .01, za], '#d8dde6', rotz(np.degrees(w)*s)), name='klappe', kante=.6)
+        x, y = s*.78, na[1] - 1.75; z = vorn(x, y); f.an('Spine2', quader(.86, .34, .07, [x, y, z], '#111b33', rotx(-14)), name='klappe', kante=1.); f.an('Spine2', dreh([(0, .05), (.07, .04), (.08, 0)], 12, p=[x, y - .06, z + .03], farbe='#cfd4dc', rot=rotx(76)), name='knopf')
+        # Aermelabzeichen
+        fo = f.g(S_ + 'ForeArm'); c = sa*.62 + fo*.38; q = P[np.linalg.norm(P - c, axis=1) < 1.1]; h = q[np.abs((q - c) @ ((fo - sa)/np.linalg.norm(fo - sa))) < .15]; yo = h[:, 1].max(); f.an(S_ + 'Arm', quader(.52, .05, .52, [c[0], yo + .0, c[2]], '#e6b93a'), name='klappe', kante=1.); f.an(S_ + 'Arm', quader(.40, .06, .40, [c[0], yo + .015, c[2]], '#1b3fa8'), name='klappe', kante=.6); f.an(S_ + 'Arm', quader(.12, .07, .30, [c[0], yo + .03, c[2]], '#f2f4f8'), name='klappe', kante=.4)
+    x, y = .78, na[1] - 1.18; z = vorn(x, y); f.an('Spine2', dreh([(0, .09), (.20, .07), (.24, 0)], 8, p=[x, y, z - .01], farbe='#e2b63c', rot=rotx(76)), name='marke', kante=1.); f.an('Spine2', dreh([(0, .13), (.10, .11), (.11, 0)], 12, p=[x, y, z], farbe='#1b3fa8', rot=rotx(76)), name='marke', kante=.6)
+    f.an('Spine2', quader(.80, .20, .05, [-.78, na[1] - 1.28, vorn(-.78, na[1] - 1.28)], '#e9edf4', rotx(-14)), name='marke', kante=1.)
     f.fertig(AUS + 'polizist.glb')
 
 ALLE = dict(lorenz=lorenz, notruf=notruf, taenzer=taenzer, partnerin=partnerin, polizist=polizist)
