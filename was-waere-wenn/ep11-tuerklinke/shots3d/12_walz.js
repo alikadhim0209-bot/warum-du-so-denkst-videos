@@ -12,7 +12,8 @@ module.exports = (S, T) => {
   const HANDY = { p: 'handy', schirm: '#cfeaff' };
   const bad = k => k.tuer({ welt: [-.05, -2.6, 0], blick: 0, freistehend: false, raum: true, klinke: 1, ring: 1, ring2: 1, farbe: '#8fbfd2' });
   // Tueren im Hintergrund. Verbraucht (Ring): Wohnung, DU, Bad. Frei ist nur noch die Abstellkammer.
-  const tueren = k => { const o = { freistehend: false, raum: true, klinke: 1 }, r = { ring: 1, ring2: 1 }; k.tuer({ welt: [1.05, -8.75, 0], blick: 90, farbe: '#3f6f8f', ...o, ...r }); k.tuer({ welt: [2.15, -7.2, 0], blick: 180, farbe: '#c9a86a', ...o }); k.tuer({ welt: [2.15, -4.8, 0], blick: 180, farbe: '#4f7fb0', ...o, ...r }); bad(k); };
+  // In der Endfahrt ak_c_gesicht (gemeinsam mit Kapitel 13) sind die uebrigen Tueren fest eingebaut, dort nur Nils' Tuer
+  const tueren = k => { if (/c_gesicht/.test(k.shot.opt.fahrt)) { C.nilstuer(k).davor(); return; } const o = { freistehend: false, raum: true, klinke: 1 }, r = { ring: 1, ring2: 1 }; k.tuer({ welt: [1.05, -8.75, 0], blick: 90, farbe: '#3f6f8f', ...o, ...r }); k.tuer({ welt: [2.15, -7.2, 0], blick: 180, farbe: '#c9a86a', ...o }); k.tuer({ welt: [2.15, -4.8, 0], blick: 180, farbe: '#4f7fb0', ...o, ...r }); bad(k); C.nilstuer(k).davor(); };
   // Gesicht mit stufenlosem Uebergang: L = [[t, Braue hoch, Braue traurig, Lid, Mundwinkel, Mundbreite], ...]; Name des Ausdrucks = w12g
   const HAUT_DU = require('../cast.js').du.skin || '#ecb98a', karton = C.karton;
   const miene = (k, L, auge = 'half', offen = 1) => { let i = 0; while (i + 1 < L.length && k.t >= L[i + 1][0]) i++; const a = L[i], b = L[i + 1] || a, u = b === a ? 0 : H.gl((k.t - a[0]) / (b[0] - a[0])), v = a.map((x, j) => H.mix(x, b[j], u)); EMO.w12g = { eyes: auge, brow: [v[1], v[2]], lid: v[3], mouth: 'w12g' }; MIENE.w12g = { e: v[4], w: 1, o: offen, Rbr: v[5], y: 4 }; return 'w12g'; };
@@ -175,7 +176,7 @@ module.exports = (S, T) => {
   // 1 Totale: DU geht mit leeren Haenden den Flur hinunter, stutzt · ganz hinten steht Mama schon an etwas Schwarzem · neu: hinten stehen Kartons · Schritte, Uhr, Raum · Licht unter Nils' Tuer, Staub
   S(1, AK, f('lang'), k => {
     k.weg([0, .75, 'sanft']); k.hand(3, .8); k.mood('keine'); k.sfx('hall', 0, 1, { was: 'flur' }); k.sfx('raum', 0, .8, { was: 'r_wohnung' }); k.sfx('r_uhr', 0, .35, { dist: 6 }); for (let i = 0; i < 5; i++) k.sfx('schritte_flur', .25 + i * .5, .45, { dist: 3.5 });
-    kalender(k); tueren(k); C.nilstuer(k); C.kluft(k); mama(k, [1.22, 1.3], { arms: [[0, 'front']], emo: 'neutral', look: [0, .1] }); du(k, [[0, .46, -5.0], [2.75, .46, -2.35, 'lin']], { blick: 90, legs: 'walk', arms: 'walk', emo: 'neutral' }); staub(k, 40);
+    kalender(k); tueren(k); C.kluft(k); mama(k, [1.22, 1.3], { arms: [[0, 'front']], emo: 'neutral', look: [0, .1] }); du(k, [[0, .46, -5.0], [2.75, .46, -2.35, 'lin']], { blick: 90, legs: 'walk', arms: 'walk', emo: 'neutral' }); staub(k, 40);
   });
 
   // 2 Karton mit Herz und Glas im Vordergrund, DU kommt heran, wird langsamer · eine Hand fast am Karton · Blick auf den Karton, dann hoch zu etwas neben der Kamera · Schritte, Karton · Tiefe des Flurs

@@ -36,7 +36,7 @@ module.exports = (S, T) => {
   S(1, 'e11_flur_ak', FL, k => {
     k.weg([0, .9, 'sanft']); k.hand(3, .8); k.schaerfe(3.4, 3); k.mood('keine'); k.sfx('hall', 0, 1, { was: 'flur' }); k.sfx('raum', 0, .8, { was: 'r_flur' }); k.sfx('r_uhr', 0, .4, { dist: 5 }); k.sfx('diele', .35, .5);
     const h = k.w('hebst'), t = C.nilstuer(k);
-    t.figur('du', { welt: [[0, .86, -.42], [.7, .62, -.42, 'sanft']], blick: 180, ruhig: true, sp: { aermel: 3 }, legs: [[0, 'walk'], [.7, 'stand']], arms: [[0, 'down'], [h - .1, 'klopfen_anL']], klopfen: [], greif: { L: { welt: [TX, .06, HZ + .04], k: [[h - .1, 0], [h + .3, 1]] } }, abstand: [[h, 0], [h + .3, 10], [h + .7, 6]], emo: 'neutral', look: [0, -.2] }); t.davor(); C.kluft(k); staub(k);
+    t.figur('du', { welt: [[0, .86, -.42], [.7, .62, -.42, 'sanft']], blick: 180, ruhig: true, sp: { aermel: 3 }, legs: [[0, 'walk'], [.7, 'stand']], arms: [[0, 'down'], [h - .1, 'klopfen_anL']], klopfen: [], greif: { L: { welt: [TX, .06, HZ + .04], k: [[h - .1, 0], [h + .3, 1]] } }, abstand: [[h, 0], [h + .3, 10], [h + .7, 6]], emo: 'neutral', look: [0, -.2] }); t.davor(); C.karton(k); C.kluft(k); staub(k);
   });
 
   // 2 LEITBILD Faust: Tuerblatt rechts, Faust von links, Luecke in der Mitte · DUs Auge unscharf links oben · die Faust kommt naeher, bleibt stehen, ein Finger zuckt · Stille, Atem
