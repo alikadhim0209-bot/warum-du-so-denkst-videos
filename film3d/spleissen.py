@@ -10,7 +10,7 @@ def grenze(P, k):
     """picture change next to the expected frame k"""
     if k <= 1: return 0
     if k >= len(P)-1: return len(P)
-    b = max(range(max(1, k-3), min(len(P), k+4)), key=lambda q: dif(P, q)-.4*abs(q-k)); return b if dif(P, b) > 4 else k
+    b = max(range(max(1, k-3), min(len(P), k+4)), key=lambda q: dif(P, q)-.4*abs(q-k)); return b if dif(P, b) > max(4, 3*float(np.median([dif(P, q) for q in range(max(1, k-4), min(len(P), k+5))]))) else k      # a new caption is no picture change
 def text(im, t, G, y0):
     for g in G:
         if g[0] <= t < g[1]:
@@ -39,7 +39,7 @@ def main(stem, neu, ids, ruhe=1):
         P.append(cv2.resize(im, (108, 192), interpolation=cv2.INTER_AREA).astype('f4'))
     c.release(); n = len(P); E = {}; os.makedirs(f'{R}/cache/spleiss', exist_ok=True)
     for sid in ids:
-        B, a, x, y = fakt(stem, sid, ruhe) if fk else geschichte(stem, sid, fps); u, v = grenze(P, x), grenze(P, y); d = u-x if abs(u-x) <= 3 else 0; k0 = u-(a+d); print(f'{sid}: erwartet {x}-{y}, Bildwechsel {u}-{v}, neue Bilder {len(B)}, ab Bild {k0}', flush=True)
+        B, a, x, y = fakt(stem, sid, ruhe) if fk else geschichte(stem, sid, fps); u, v = (x, y) if fk else (grenze(P, x), grenze(P, y)); d = u-x if abs(u-x) <= 3 else 0; k0 = u-(a+d); print(f'{sid}: erwartet {x}-{y}, Bildwechsel {u}-{v}, neue Bilder {len(B)}, ab Bild {k0}', flush=True)
         for q in range(u, v): E[q] = B[min(len(B)-1, max(0, k0+q-u))]
         z = [cv2.resize(E[q], (108, 192), interpolation=cv2.INTER_AREA).astype('f4') for q in (u, (u+v)//2, v-1)]; print('   Abstand alt/neu Anfang Mitte Ende:', [round(float(np.abs(z[i]-P[q]).mean()), 1) for i, q in enumerate((u, (u+v)//2, v-1))])
     br = max(4, round(os.path.getsize(f)*8/(n/fps)/1e6*1.25)); o = f'{os.path.dirname(f)}/{neu}.mp4'; K = sorted(E); w = 1080*1920*3//2; roh = f'{R}/cache/spleiss/{neu}.yuv'      # old frames stay in YUV: a detour over RGB makes the whole film 2 levels darker
