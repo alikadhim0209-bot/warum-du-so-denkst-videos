@@ -1,0 +1,30 @@
+// Richtige Ohren: Muschel mit Rand (Helix), innerer Leiste, Vertiefung, Knorpel vorn und Laeppchen. Sitzt am Kopfknochen, alte Ohrstriche der Tuschelinien fallen weg
+import * as THREE from 'three';
+const PI = Math.PI, sin = Math.sin, cos = Math.cos, cl = (x) => Math.max(0, Math.min(1, x)), w = (x, a, b) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); }, bu = (x, m, s) => Math.exp(-(((x - m) / s) ** 2));
+// Umriss in Ohr-Ebene: u nach hinten, h nach oben (Meter), th = 0 hinten, PI/2 oben, PI vorn
+const rand = (th) => { const c = cos(th), s = sin(th), breit = (c > 0 ? .0195 : .0125) * (s < 0 ? 1 - .42 * w(-s, .25, 1) : 1), hoch = s > 0 ? .0310 : .0320; return [breit * c + (s < 0 ? -.0035 * w(-s, .3, 1) : .0015 * s), hoch * s]; };
+const hoehe = (r, th) => { const s = sin(th), c = cos(th), vorn = w(-c, .55, .95), unten = w(-s, .55, .9); const helix = .0046 * bu(r, .90, .10) * (1 - .85 * vorn * (1 - w(s, .1, .6))) * (1 - .55 * unten), anti = .0034 * bu(r, .58, .11) * w(c, -.35, .35) * (1 - .6 * unten), mulde = -.0030 * (1 - w(r, .15, .48)), tragus = .0040 * bu(r, .72, .16) * vorn * bu(s, -.10, .30), lapp = .0022 * unten * bu(r, .70, .30); return helix + anti + mulde + tragus + lapp; };
+const NR = 22, NT = 72, tuschM = new THREE.MeshBasicMaterial({ color: '#0b0a0d' });
+function eins(sg, haut, x0) {
+  const pos = [], ix = [], P = (r, th) => { const [u, h] = rand(th), q = u * r, aus = .0012 + .20 * Math.max(0, q + .010) + hoehe(r, th); return [sg * (x0 + aus), h * r, -q]; };
+  for (let i = 0; i <= NR; i++) for (let j = 0; j <= NT; j++) pos.push(...P(i / NR, j / NT * 2 * PI));
+  // Rand nach hinten umgeschlagen bis zum Kopf
+  for (const [k, e] of [[.97, .0030], [.84, .0055], [.58, .0110], [.46, .030]]) for (let j = 0; j <= NT; j++) { const th = j / NT * 2 * PI, a = P(1, th), [u, h] = rand(th); pos.push(sg * Math.max(x0 - .022, Math.abs(a[0]) - e), h * k, -u * k); }
+  const L = NR + 4; for (let i = 0; i < L; i++) for (let j = 0; j < NT; j++) { const a = i * (NT + 1) + j, b = a + NT + 1; sg > 0 ? ix.push(a, a + 1, b, b, a + 1, b + 1) : ix.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); const G = new THREE.Group(), m = new THREE.Mesh(g, haut); m.castShadow = true; G.add(m);
+  const strich = (f, a, b, n = 40, d = .00055) => { const K = []; for (let i = 0; i <= n; i++) { const [r, th] = f(a + (b - a) * i / n), p = P(r, th); K.push(new THREE.Vector3(p[0] + sg * .0002, p[1], p[2])); } const t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(K), n * 2, d, 5); const pp = t.attributes.position, c = new THREE.CatmullRomCurve3(K); for (let i = 0; i <= n * 2; i++) { const z = c.getPointAt(i / (n * 2)), k = .25 + .75 * sin(PI * i / (n * 2)) ** .6; for (let j = 0; j <= 5; j++) { const q = i * 6 + j; pp.setXYZ(q, z.x + (pp.getX(q) - z.x) * k, z.y + (pp.getY(q) - z.y) * k, z.z + (pp.getZ(q) - z.z) * k); } } G.add(new THREE.Mesh(t, tuschM)); };
+  strich((x) => [1, x], -PI * .62, PI * 1.02, 60, .0008);                                  // Aussenkante
+  strich((x) => [.755, x], -PI * .28, PI * .86);                                            // Rinne unter dem Rand
+  strich((x) => [.42 + .05 * sin(x * 2), x], -PI * .52, PI * .42, 30, .0005);               // Rand der Mulde
+  strich((x) => [.60, x], PI * .86, PI * 1.22, 20, .0005); return G;                        // Knorpel vorn
+}
+export function ohren(s) {
+  if (s.ohrenDa) return; s.ohrenDa = true; const p = s.p || s, ye = p.ruhe.Auge_L.y, K = p.haut.filter((q) => q.x > 0 && q.y - ye > -.075 && q.y - ye < .02 && q.z > -.01 && q.z < .06), xm = Math.max(...K.map((q) => q.x)), E = K.filter((q) => q.x > xm - .011), mi = (f) => (Math.max(...E.map(f)) + Math.min(...E.map(f))) / 2, cy = Math.max(ye - .032, Math.min(ye - .016, mi((q) => q.y))), cz = Math.max(.018, Math.min(.034, mi((q) => q.z)));
+  const kopf = p.f.netze.find((m) => m.name === 'kopf'), M0 = Array.isArray(kopf.material) ? kopf.material[0] : kopf.material, haut = M0.clone(); haut.userData = { ...M0.userData }; haut.side = THREE.DoubleSide; // Hautton wie am Kopf neben dem Ohr
+  const kc = kopf.geometry.attributes.color, kp = kopf.geometry.attributes.position; if (kc && haut.vertexColors) { const c = [0, 0, 0]; let n = 0; for (let i = 0; i < kp.count; i++) { const x = Math.abs(kp.getX(i) - p.w0.Head.x), y = kp.getY(i) - p.w0.Head.y - cy, z = kp.getZ(i) - p.w0.Head.z - cz; if (x > xm - .02 && Math.abs(y) < .03 && Math.abs(z) < .03) { c[0] += kc.getX(i); c[1] += kc.getY(i); c[2] += kc.getZ(i); n++; } } haut.vertexColors = false; if (n) haut.color.setRGB(c[0] / n * M0.color.r, c[1] / n * M0.color.g, c[2] / n * M0.color.b); }
+  for (const [sg] of [[1], [-1]]) { const g = eins(sg, haut, xm - .001); g.position.set(0, cy, cz); g.rotation.x = -.16; g.name = 'ohr'; p.k.Head.add(g); }
+  // den alten flachen Ohrhoecker im Kopf einebnen, sonst zeichnet die Kantenlinie ein zweites Ohr
+  { const h = p.w0.Head, S_ = Math.max(.070, xm - .0125), kn_ = kopf.geometry.attributes.normal; for (let i = 0; i < kp.count; i++) { const X_ = kp.getX(i) - h.x, y = kp.getY(i) - h.y - cy, z = kp.getZ(i) - h.z - cz, d = Math.hypot(y / .052, z / .036); if (Math.abs(X_) > S_ - .004 * d && d < 1) { kp.setX(i, h.x + Math.sign(X_) * (S_ - .004 * d)); kn_.setXYZ(i, Math.sign(X_) * .985, 0, -.17); } } kp.needsUpdate = kn_.needsUpdate = true; }
+  // alte Ohrstriche weg
+  const h0 = p.w0.Head; for (const o of p.f.netze) { if (o.userData.art !== 'tusche') continue; const g = o.geometry, a = g.attributes.position, I = g.index ? [...g.index.array] : [...Array(a.count).keys()], N = []; for (let i = 0; i < I.length; i += 3) { let weg = true; for (let q = 0; q < 3; q++) { const e = I[i + q], x = Math.abs(a.getX(e) - h0.x), y = a.getY(e) - h0.y - cy, z = a.getZ(e) - h0.z - cz; if (x < .050 || Math.abs(y) > .066 || z < -.050 || z > .034) weg = false; } if (!weg) N.push(I[i], I[i + 1], I[i + 2]); } g.setIndex(N); }
+}

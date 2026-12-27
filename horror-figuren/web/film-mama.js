@@ -1,6 +1,6 @@
 // "Mama, warum siehst du so aus": Ich-Perspektive, 83 Einstellungen aus mama-plan.json. Zeiten: plan.json (Woerter) + plan.E (feste Ereignisse).
 // Einstellungen: mama-teil1.js (Haus), mama-teil2.js (Garten bis Wald), mama-teil3.js (Fahrt und Bruecke). Jede liefert (t, u, a, b) -> {ort, look, schwarz, blitz, ...}.
-import * as M from '/maschine.js'; import { anziehen } from '/kleidung-mama.js'; import { LOOKS } from '/paare.js'; import { Spieler, SICHT, woerter, v, ns, cl, zug, spur, HALT } from '/bewegung.js'; import { ichBauen, KAM, FI, mix, weich } from '/sicht-mama.js'; import { handyBauen } from '/handy-mama.js';
+import * as M from '/maschine.js'; import { anziehen } from '/kleidung-mama.js'; import { ohren } from '/ohren-mama.js'; import { LOOKS } from '/paare.js'; import { Spieler, SICHT, woerter, v, ns, cl, zug, spur, HALT } from '/bewegung.js'; import { ichBauen, KAM, FI, mix, weich } from '/sicht-mama.js'; import { handyBauen } from '/handy-mama.js';
 const { THREE } = M, O = document.getElementById('o'), G = O.getContext('2d'), W = 1080, H = 1920, PI = Math.PI; await Promise.all([document.fonts.load('800 80px Mont'), document.fonts.load('80px Anton')]);
 const plan = await (await fetch('/plan.json')).json(), E = plan.E, ma = new M.Maschine(document.getElementById('c'), { w: W, h: H, erhalten: true });
 const X = window.X = { M, THREE, plan, E, ma, KAM, FI, v, ns, cl, zug, spur, mix, weich, PI, G: PI / 180, Z: plan.zeilen, HALT };
@@ -11,7 +11,7 @@ X.im = (t, [a, b]) => t >= a && t < b;
 // ------------------------------------------------------------ Besetzung
 const ich = X.ich = await ichBauen(), handy = X.handy = handyBauen(), lade = async (n, art, wer) => { const f = await M.ladeFigur(`/modelle/mm-${n}.glb`); f.nm = n; const s = new Spieler(f, art, woerter(plan, wer || n)); s.nm = n; f.obj.visible = false; return s; };
 const nur = new URLSearchParams(location.search).get('nur') || (window.NUR ?? ''); X.S = {};
-[X.S.mama, X.S.cop1, X.S.cop2, X.S.cop3, X.S.cop4] = await Promise.all([lade('mama', { atem: .4, unruhe: .9 }), lade('cop1', { atem: .4, breit: .13 }), lade('cop2', { atem: .4 }), lade('cop3', { breit: .13 }), lade('cop4', { atem: .45 })]);
+[X.S.mama, X.S.cop1, X.S.cop2, X.S.cop3, X.S.cop4] = await Promise.all([lade('mama', { atem: .4, unruhe: .9 }), lade('cop1', { atem: .4, breit: .13 }), lade('cop2', { atem: .4 }), lade('cop3', { breit: .13 }), lade('cop4', { atem: .45 })]); for (const n of ['mama', 'cop1', 'cop2', 'cop3', 'cop4']) ohren(X.S[n]);
 X.hut = (an) => { X.S.cop2.f.netze.forEach((m) => { if (/^hut|^kappenschrift/.test(m.name)) m.visible = an; }); };
 // Muetze des Polizisten als loser Gegenstand (liegt waehrend der Fahrt auf dem Armaturenbrett)
 X.muetze = () => { const g = new THREE.Group(), T = X.S.cop2.f.netze.filter((m) => /^hut|^kappenschrift/.test(m.name)), bx = new THREE.Box3(); T.forEach((m) => { m.geometry.computeBoundingBox(); bx.union(m.geometry.boundingBox); }); const c = bx.getCenter(new THREE.Vector3()); T.forEach((m) => { const n = new THREE.Mesh(m.geometry, m.material); n.name = 'muetze'; n.position.set(-c.x, -bx.min.y, -c.z); g.add(n); }); return g; };
