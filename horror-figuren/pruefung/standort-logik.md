@@ -1,0 +1,61 @@
+# Standort · Logik-Durchgang (Regeln 54 und 55), 27.12.
+
+Geprüft: Fassung e3e41b1b (`ton-neu/standort.mp4`). Nur geschaut, nichts gerechnet, nichts geändert.
+Zeiten sind Filmzeiten. klein = eine Einstellung anpassen und neu rechnen. groß = neu bauen oder viele Einstellungen neu rechnen.
+
+## A. Muss vor dem Hochladen weg
+
+| Nr | Zeit | Fehler | Aufwand |
+|---|---|---|---|
+| 1 | 1:19 bis 1:45 | Karins Handy verschwindet. Bei 1:16 hält Karin es noch in der linken Hand, ab 1:20 ist diese Hand leer, am Ende liegt es auf dem Steg. Man sieht nie, wie es fällt. Vorschlag: bei „Drehen Sie sich nicht um“ oder beim ersten Blick auf Holger rutscht es aus der Hand und schlägt auf. | klein bis mittel |
+| 2 | 1:44 | Sturz ins Wasser: Die Körper gehen nicht unter. Während es schon spritzt, liegen beide noch auf dem Wasser und rutschen links aus dem Bild, Karins Teile sind bis 1:44,5 am Rand zu sehen. | mittel |
+| 3 | 1:20 bis 1:43 | Die Kommissarin steht keine zwei Meter daneben und ist ab 1:20 einfach weg: kein Ruf, kein Schritt, kein Licht, auch nicht, als Karin ins Wasser gerissen wird. Kleinste Lösung ohne neue Aufnahme: Im Schlussbild läuft ihr Lampenlicht über Handy und Steg, dazu schnelle Schritte aus dem Vorrat. | klein bis mittel |
+| 4 | 1:20 und 1:37 | Holgers Hände sind offen und leer, vier Sekunden später hält Holger das Seil, das um Karins Handgelenk geknotet ist. Es taucht aus dem Nichts auf. Seil schon ab 1:37 in die Faust, bei 1:20 die Hände aus dem Bild. | klein bis mittel |
+| 5 | 0:47 bis 0:49 | Die Kommissarin spricht („Ich fahre Ihnen seit fünf Tagen nach“), im Bild ist Karin, und Karins Mund geht dabei auf und zu. Es wirkt, als würde Karin den Satz sagen. Mund ruhig halten. | klein |
+| 6 | 1:11 bis 1:12 | Karins Zähne und Ohrringe sind knallblau, die Weste auch. Das blaue Licht ist zu stark. | klein |
+| 7 | 0:44 | Licht trifft Karin von hinten: Weste fast ohne Zeichnung gelb-weiß, unten eine Kerbe im Saum, auf dem Wasser eine harte gerade Kante. | klein |
+| 8 | 1:09 bis 1:11 | Weites Bild: Karins blaue Hose wird weiß, der Lichtfleck liegt mit scharfer Kante wie ausgeschnitten auf dem Wasser. | klein |
+| 9 | 0:31 bis 1:43, fast alle Bilder am See | Die Sterne sind breite, flache weiße Ovale. Sie wirken wie schwebende Plättchen, auch als Flecken im Wasser. Das fällt am häufigsten auf. Die Änderung selbst ist klein, aber fast alle Seebilder müssen neu gerechnet werden. | groß (nur Rechenzeit) |
+| 10 | 0:15 bis 0:17 | An Karins Haken hängt keine Jacke, sondern ein flaches grünes Tuch ohne Ärmel und Kragen. | klein |
+
+## B. Feinschliff
+
+| Nr | Zeit | Fehler | Aufwand |
+|---|---|---|---|
+| 11 | 1:44 bis 1:45 | Wasser beim Aufschlag: Ringe wie flache weiße Bänder, Krone wie gezacktes Blech, Tropfen wie Perlen. | groß |
+| 12 | 0:41 bis 0:44 | Blasen auf dem See als flache weiße Doppelkreise, Spiegelung der Bäume als harte Zacken. | mittel |
+| 13 | 0:31 bis 0:36 | Karin läuft mit leerer rechter Hand, die linke ist verdeckt. Danach ist das Handy in der Hand. Herausholen wird nicht gezeigt. | klein |
+| 14 | 0:43 bis 0:44 | Die Uhr springt von 23:02 auf 23:04, obwohl „Drei“ über den Schnitt läuft. | klein |
+| 15 | 0:44,8 bis 0:45, 1:20, 1:43 | Westensaum an der Hüfte ausgefranst, grüne und blaue Flecken vom Pullover und von der Hose kommen durch. | mittel |
+| 16 | 0:58 bis 1:00 | Kommissarin im Handylicht: Kragen und Schultern sehr grell blau. | klein |
+| 17 | 0:45 bis 0:51, 1:17 bis 1:20 | Taschenlampe: Der helle Schein liegt hinter der Hand in der Luft, das Glas selbst ist eine flache Scheibe. | klein |
+| 18 | 1:21 bis 1:26 | Holger ist fünf Sekunden fast starr. Zur Spannung gewollt, ein leichtes Schwanken oder tropfendes Wasser würde helfen. | klein |
+| 19 | 1:06 bis 1:07 | Kommissarin fast unbewegt, nur ein Lidschlag. | klein |
+| 20 | 1:37 bis 1:43 | Fische in Holgers Bauch sind flache Schablonen. | mittel |
+| 21 | 0:18 bis 0:21 | Waldboden: braune Flecken mit Blättern, kein richtiger Fahrweg erkennbar. | mittel |
+| 22 | 0:17 bis 0:19 | Schlamm an den Stiefeln als weiche Flecken. | klein |
+| 23 | 0:12 bis 0:15 | Fingerspitzen wirken dunkel und schmutzig. | klein |
+| 24 | alle Nahaufnahmen | Gesichter gezeichnet: große Ohren, einzelne dicke Wimpernstriche, grobe Brauen, dunkle Augenringe. Gehört zum bisher abgenommenen Stil, ein Umbau hieße alle Nahaufnahmen neu. | groß |
+
+## C. Wer ist wo, und was ist in der Hand
+
+| Zeit | Wer und wo | In der Hand | Ergebnis |
+|---|---|---|---|
+| 0:00 bis 0:08 | Küche, Handy und Vermisstenblatt auf dem Tisch | nichts | stimmt |
+| 0:08 bis 0:15 | Karin und Kommissarin am Tisch | Karins Hand am Handy | stimmt, 23 |
+| 0:15 bis 0:19 | Flur, Rücklicht des wegfahrenden Autos an der Wand, danach steigt Karin in die Stiefel | nichts | 10, 22 |
+| 0:19 bis 0:31 | Karin fährt, angeschnallt, Handy im Halter | Lenkrad | stimmt, 21 |
+| 0:31 bis 0:35 | Karin geht auf dem Steg, Boot links | rechts leer | 9, 13 |
+| 0:35 bis 0:44 | Karin steht am Stegende | Handy links, rotes Band links | 12, 14 |
+| 0:44 bis 0:51 | Karin dreht sich um, Kommissarin kommt vom Ufer. Abstand passt, kein Rücksprung | Karin Handy links, Kommissarin Lampe | 5, 7, 15, 17 |
+| 0:51 bis 1:07 | Kommissarin tritt dicht an Karin heran | Handy links, Lampe | 16, 19 |
+| 1:07 bis 1:09 | Handgelenk mit Band, Knoten am Boot | Handy links | stimmt |
+| 1:09 bis 1:13 | beide auf dem Steg, Karin am Ende | Handy links, Lampe | 6, 8 |
+| 1:13 bis 1:17 | Handy groß | Handy links | stimmt |
+| 1:17 bis 1:20 | Kommissarin weicht zurück, gewollt | Lampe | 17 |
+| 1:20 bis 1:37 | Holger hinter Karin, Kommissarin nicht mehr zu sehen | Karin links leer, Holger leer | 1, 3, 4, 18 |
+| 1:37 bis 1:43 | Holger und Karin, Seil an Karins rechtem Handgelenk | Holger das Seil | 1, 3, 4, 20 |
+| 1:43 bis 1:45 | beide fallen ins Wasser | Seil | 2, 11 |
+| 1:45 bis 1:48 | Handy liegt auf dem Steg | – | 1, 3 |
+
+Ton: gemessen, nicht angehört. Die Lücke bei 1:05 bis 1:07 ist gefüllt. Ganz still ist es nur noch kurz vor dem Schluss (1:33,5 bis 1:34,3 und 1:43,3), das sind Pausen vor dem Schreck.
