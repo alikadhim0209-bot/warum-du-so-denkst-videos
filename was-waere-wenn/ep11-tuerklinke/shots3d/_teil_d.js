@@ -5,6 +5,8 @@ module.exports = (T, H) => {
   const R2 = require('../../engine/rig2.js'), R1 = require('../../engine/rig.js'); R2.V4.d_hut = { ...R2.V4.hut_aufsetzen, streck: 2.3 }; R1.ARMS.d_hut = R1.ARMS.hut_aufsetzen; R2.V4.d_klopf = { ...R2.V4.klopfen_an, streck: 1.75 }; R1.ARMS.d_klopf = R1.ARMS.klopfen_an;
   // Gesichter ohne aufgemalten Schweisstropfen
   for (const n of ['strain', 'scared']) R1.EMO['d_' + n] = { ...R1.EMO[n], sweat: 0 };
+  R1.EMO.d_gross = { ...R1.EMO.surprised, mouth: 'flat' };                                  // grosse Augen, Mund zu (wenn der andere spricht)
+  R2.V4.d_hutR = { L: { o: B => [-B.tw * .5 - 6, -B.th * .16, 34], hand: 'relax' }, R: { o: B => [30, -B.th - B.hr * 1.4, B.tw * .5 + 60], hand: 'griff' }, streck: 2.3 }; R1.ARMS.d_hutR = R1.ARMS.klopfen_an;   // nur noch die ferne Hand an der Krempe
   // Nils' Zimmer: Standorte, auf derselben Achse (DU links, Nils rechts im Bild)
   Q.DU = [-1.12, -.02]; Q.NILS = [-2.05, .12];
   // Zimmertuer in der Wand, vom Zimmer aus gesehen: geht ins Zimmer auf, aussen das Schild, aussen fehlt DUs Klinke, innen steckt die von Nils

@@ -34,3 +34,6 @@ if ANSICHT == 'a':
     _F('a_boden', *zug((-3.5, 1.55, .85), (-1.05, -.18, 1.0), (-3.1, 1.3, .85), (-1.05, -.15, .96), 24, 2), puppen=[P(DU, -1.05, .1), P(NILS, -1.75, -.45)])
     # a_platte (Kap. 04): dicht ueber der Hobelbank, dort entsteht der Keil
     _F('a_platte', *zug((-3.55, 1.5, 1.4), (-4.45, .95, .88), (-3.68, 1.42, 1.34), (-4.45, .95, .88), 38, 2))
+# 21: Hut hinter DUs Ruecken von der Seite, nah auf Hand und Krempe
+if ANSICHT == 'l':
+    _F('d_hutseite', *zug((-1.02, 1.5, .92), (-.88, 0, .72), (-.98, 1.25, .9), (-.86, 0, .7), 36, 2), puppen=[P(DU, -1.12, -.02)])

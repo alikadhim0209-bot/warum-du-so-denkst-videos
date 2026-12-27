@@ -24,7 +24,7 @@ module.exports = (S, T) => {
   S([2, 'dran'], L_, { ...F_('uebernils'), off: .12 }, k => {
     k.weg([.3, .6, 'lin']); k.hand(3); Q.zimmertuer(k);
     du(k, { welt: [-1.12, .48], kopf: [[0, 0], [.16, 0], [.5, 88], [.95, 88]], look: [[0, 0, 0], [.1, .9, -.4], [.5, .2, -.5]], emo: [[0, 'neutral'], [.4, 'worried']] });
-    nils(k, { welt: [-2.0, -.3], arms: { L: [.12, .9, 'relax'], R: [.75, -.3, 'point', 0, 'front'] }, greif: { R: [-1.35, -.3, 1.72] }, weich: 2 }); luft(k); Q.tropft(k, DU, 2);
+    nils(k, { welt: [-2.0, -.3], arms: { L: [.12, .9, 'relax'], R: [.8, -.02, 'point', 0, 'front'] }, weich: 2 }); luft(k); Q.tropft(k, DU, 2);
   });
   // 4  Erklaerung mit dem Finger: 'eine' auf DUs Klinke, 'andere' auf die eigene an der Tuer · Klinke hebt sich, beide sehen auf dieselbe Stelle · neu nach 2 s: der Finger wandert
   S(3, L_, F_('kreis'), k => {
@@ -43,17 +43,17 @@ module.exports = (S, T) => {
     nils(k, { arms: [[0, 'hips'], [w - .25, { L: [.42, .5, 'palm', 0, 'front'], R: [.42, .5, 'palm', 0, 'front'] }]], emo: [[0, 'smile'], [k.w('wie'), 'tired'], [w - .1, 'deadpan']], tilt: [[0, 0], [1.2, 5], [w, -4]], lean: [[0, 0], [w - .1, 5], [w + .4, 2]], look: [[0, 0, .3], [1.1, .4, -.5], [1.9, 0, .3]] }); luft(k, 40);
   });
   // Rueckblende: Nils reisst von innen auf. Knie zusammen, Hand schon an der Klinke; dahinter liegt, wo DU gerade steckt
-  const auf = (k, hinter, o = {}) => { const t0 = o.t0 || .25; k.hand(4); const t = Q.zimmertuer(k, { blick: 180, oeffnet: 'aussen', anschlag: 'rechts', schild: undefined, klinke: 1, klinke2: 0, lauf: T.oeffnen(t0, .7, { von: 0, bis: .8 }), hinter, mitbringsel: o.mit }); return t; };
+  const auf = (k, hinter, o = {}) => { const t0 = o.t0 || .25; k.hand(4); const t = Q.zimmertuer(k, { blick: 180, oeffnet: 'aussen', anschlag: 'rechts', schild: undefined, klinke: 1, klinke2: 0, lauf: T.oeffnen(t0, .6, { von: .5, bis: .82, klinke: false }), hinter, mitbringsel: o.mit }); t.hand = k.p3(...t.blatt(.78, .98)); return t; };
   // 7  Dienstag: Tuer auf, Wueste. Sand weht ihm auf die Hausschuhe. Er sieht hinunter, dann hinaus, die Knie gehen enger zusammen · tuer_auf, Sand, Wind
   S(5, L_, { ...RT('tuer'), lead: .14 }, k => {
-    k.weg([.1, .5, 'lin']); k.sfx('raum', 0, .4, { was: 'r_wueste' }); k.sfx('schlurfen', 0, .5); auf(k, 'e11_wueste_t_links', { mit: 'sand' });
-    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 0 }, zu: [.1, .1], kopf: 30, legs: 'stand', arms: [[0, { L: [.2, .9, 'relax'], R: [.5, .3, 'grip', 0, 'front'] }], [.75, 'down']], emo: [[0, 'd_strain'], [.8, 'surprised'], [1.35, 'deadpan']], crouch: [[0, .1], [1.1, .1], [1.4, .16]], lean: [[0, 6], [.7, -4], [1.2, 0]], look: [[0, 0, .3], [.8, 0, 0], [1.2, 0, .9]] });
+    k.weg([.1, .5, 'lin']); k.sfx('raum', 0, .4, { was: 'r_wueste' }); k.sfx('schlurfen', 0, .5); const t = auf(k, 'e11_wueste_t_links', { mit: 'sand' });
+    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 0 }, zu: [.1, .1], kopf: 30, legs: 'stand', arms: [[0, 'd_klopfL'], [1.05, 'down']], klopfen: {}, abstand: 0, greif: { L: { px: [t.hand.x, t.hand.y], k: [[0, 1], [.85, 1], [1.15, 0]] } }, emo: [[0, 'd_strain'], [.8, 'surprised'], [1.35, 'deadpan']], crouch: [[0, .1], [1.1, .1], [1.4, .16]], lean: [[0, 6], [.7, -4], [1.2, 0]], look: [[0, 0, .3], [.8, 0, 0], [1.2, 0, .9]] });
     H.staub(k, [-1.6, .2], [-.6, .8], [.1, 1.6], 40, { farbe: '#ffe0a0', wind: -.7 });
   });
   // 8  Mittwoch: dieselbe Tuer, dieselbe Haltung, jetzt mit Klopapier unterm Arm: Baumarkt. Er zaehlt die Bohrmaschinen, sieht auf die Rolle
   S([5, 'Mittwoch'], L_, RT('tuer'), k => {
-    const w = k.w('Mit') - .1; k.weg([.45, .85, 'lin']); k.sfx('raum', 0, .4, { was: 'r_baumarkt' }); auf(k, 'e11_baumarkt_a_gegen', { t0: .12 });
-    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 1 }, zu: [.1, .1], arms: [[0, { L: [.2, .5, 'grip', 0, 'front'], R: [.5, .3, 'grip', 0, 'front'] }], [.7, { L: [.2, .5, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }], [w, { L: [.36, .08, 'grip', 0, 'front'], R: [.12, .9, 'relax'] }]], hold: { L: 'klopapier' }, kopf: [[.7, 24], [1.0, 52], [1.4, 52], [1.75, 10], [w - .05, 10], [w + .25, 40]], emo: [[0, 'd_strain'], [.6, 'surprised'], [1.3, 'deadpan'], [w, 'annoyed']], look: [[w - .05, 0, 0], [w + .1, .3, .3]], crouch: [[0, .1], [1, .1], [w, .02]], lean: [[0, 6], [.6, -4], [1.1, 1]] });
+    const w = k.w('Mit') - .1; k.weg([.45, .85, 'lin']); k.sfx('raum', 0, .4, { was: 'r_baumarkt' }); const t = auf(k, 'e11_baumarkt_a_gegen', { t0: .12 });
+    A(k, 'nilsa', [-1.24, -.5], { talk: false, sp: { haende: 1 }, zu: [.1, .1], arms: [[0, { R: [.2, .5, 'grip', 0, 'front'], L: [.5, .3, 'grip', 0, 'front'] }], [.9, { R: [.2, .5, 'grip', 0, 'front'], L: [.12, .9, 'relax'] }], [w, { R: [.36, .08, 'grip', 0, 'front'], L: [.12, .9, 'relax'] }]], greif: { L: { px: [t.hand.x, t.hand.y], k: [[0, 1], [.72, 1], [1.0, 0]] } }, hold: { R: 'klopapier' }, kopf: [[.7, 24], [1.0, 52], [1.4, 52], [1.75, 10], [w - .05, 10], [w + .25, 40]], emo: [[0, 'd_strain'], [.6, 'surprised'], [1.3, 'deadpan'], [w, 'annoyed']], look: [[w - .05, 0, 0], [w + .1, .3, .3]], crouch: [[0, .1], [1, .1], [w, .02]], lean: [[0, 6], [.6, -4], [1.1, 1]] });
   });
   // 9  Bis zum Knie im Meer: Nils neben der gruenen Tuer, die er gerade aufgestellt hat, Hosenbeine nass, ein Hausschuh schwimmt davon. Er sieht ihm nach
   S([5, 'Dann'], 'e11_strand_t', { fahrt: 'e11_strand_t_gruen', ...H.rueck }, k => {
@@ -70,12 +70,12 @@ module.exports = (S, T) => {
   // 11  Wieder jetzt: Nils macht DU nach, ruettelt mit beiden Faeusten in der Luft, voellig ernst
   S([6, 'und', 2], L_, F_('d_nilsf'), k => {
     const r = k.w('rüttelst') - .25; k.weg([.5, .8, 'lin']); k.hand(3); k.sfx('stoff', r, .7); k.sfx('stoff', r + .35, .6);
-    nils(k, { arms: [[0, 'down'], [.35, { L: [.12, .3, 'fist', 0, 'front'], R: [.12, .3, 'fist', 0, 'front'] }]], ruetteln: [[r - .1, 0], [r + .1, .9], [r + .8, .9], [r + 1, 0]], emo: [[0, 'deadpan'], [r, 'd_strain'], [r + .85, 'deadpan']], look: [[0, 0, .3]] }); luft(k, 40);
+    nils(k, { arms: [[0, 'down'], [.35, { L: [.16, -.04, 'fist', 0, 'front'], R: [.16, -.04, 'fist', 0, 'front'] }]], ruetteln: [[r - .1, 0], [r + .1, .9], [r + .8, .9], [r + 1, 0]], emo: [[0, 'deadpan'], [r, 'd_strain'], [r + .85, 'deadpan']], look: [[0, 0, .3]] }); luft(k, 40);
   });
   // 12  DU ganz leise. Der Arm mit der Klinke sinkt. Kamera kommt von der Seite, beide im Bild; Nils hoert zu, sein Laecheln geht weg
   S(7, L_, { ...F_('kreis'), lead: .14 }, k => {
     const g = k.w('gebaut'); k.weg([.72, .95, 'lin']); k.hand(3); Q.zimmertuer(k); nils(k, { arms: 'down', emo: [[0, 'deadpan'], [1, 'neutral'], [g, 'worried']], look: [[0, 0, .3], [g, .2, .5]] });
-    du(k, { arms: [[0, KL], [.7, TIEF], [1.7, { L: [.02, .72, 'grip', 0, 'mid'], ...hut }]], hold: [[0, { L: 'klinke', R: { p: 'hut', s: .95, x: 70 } }], [2.05, { R: { p: 'hut', s: .95, x: 70 } }]], emo: [[0, 'surprised'], [.8, 'touched']], look: [[0, 0, -.3], [.6, 0, .6], [g - .5, 0, -.4]], lean: [[0, 0], [1.2, 3]] }); luft(k);
+    du(k, { arms: [[0, KL], [.7, TIEF], [1.7, { L: [.02, .72, 'grip', 0, 'mid'], ...hut }]], hold: [[0, { L: 'klinke', R: { p: 'hut', s: .95, x: 70 } }], [2.05, { R: { p: 'hut', s: .95, x: 70 } }]], emo: [[0, 'surprised'], [.5, 'worried']], look: [[0, 0, -.3], [.6, 0, .6], [g - .5, 0, -.4]], lean: [[0, 0], [1.2, 3]] }); luft(k);
   });
   // 13  Nils zuckt mit den Schultern, sieht weg, als waere es nichts
   S(8, L_, { ...F_('d_nils'), lead: .12 }, k => {
@@ -89,7 +89,7 @@ module.exports = (S, T) => {
   });
   // 15  Nils ehrlich empoert, zieht den Kopf zurueck. 0,6 s stehen
   S(10, L_, { ...F_('ueberdu'), lead: .12 }, k => {
-    k.weg([.1, .5, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.12, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }], [1.35, 'down']], emo: [[0, 'neutral'], [.1, 'shocked'], [1.15, 'deadpan']], lean: [[0, 0], [.3, -6], [1.3, -2]], look: [0, .3] }); du2(k, { welt: [-1.22, -.27], weich: 3, emo: 'neutral' }); luft(k);
+    k.weg([.1, .5, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.12, { L: [.5, .3, 'open', 0, 'front'], R: [.5, .3, 'open', 0, 'front'] }], [1.35, 'down']], emo: [[0, 'neutral'], [.1, 'shocked'], [1.15, 'deadpan']], lean: [[0, 0], [.3, -6], [1.3, -2]], look: [0, .3] }); du2(k, { welt: [-1.2, -.4], weich: 3, emo: 'neutral' }); luft(k);
   });
   // 16  Rueckblende: die rote Tuer steht fertig mitten im Zimmer. Nils wischt mit dem Aermel den letzten Staub ab, tritt zurueck, stolz. Dann klappert hinten die Klinke
   S(11, L_, { ...RT('tot'), lead: .1 }, k => {
@@ -99,7 +99,7 @@ module.exports = (S, T) => {
   });
   // 17  Nils, trocken: fuer die Pruefung. Ein Finger hebt sich
   S([11, 'Für'], L_, F_('d_nilsf'), k => {
-    k.weg([.3, .55, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.3, .06, 'point', 0, 'front'] }]], emo: [[0, 'neutral'], [.6, 'deadpan']], look: [0, .3] }); luft(k, 40);
+    k.weg([.3, .55, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.42, .02, 'thumb', 0, 'front'] }]], emo: [[0, 'neutral'], [.6, 'deadpan']], look: [0, .3] }); luft(k, 40);
   });
   // 18  DU schuldbewusst, sieht auf den gelben Streifen am eigenen Aermel, dann hoch
   S(12, L_, { ...F_('d_du'), lead: .1 }, k => {
@@ -107,7 +107,7 @@ module.exports = (S, T) => {
   });
   // 19  Zweiter Finger. Kein Vorwurf, nur Buchhaltung
   S(13, L_, { ...F_('ueberdu'), lead: .1 }, k => {
-    const z = k.w('zweites') - .12; k.weg([.45, .85, 'lin']); k.hand(3); nils(k, { arms: [[0, { L: [.12, .9, 'relax'], R: [.3, .06, 'point', 0, 'front'] }], [z, { L: [.12, .9, 'relax'], R: [.3, .02, 'peace', 0, 'front'] }]], emo: [[0, 'neutral'], [z + .5, 'deadpan'], [k.le(13) + .1, 'smug']], look: [0, .3] }); du2(k, { welt: [-1.22, -.27], weich: 3, pitch: [[k.le(13), 0], [k.le(13) + .4, .3]] }); luft(k);
+    const z = k.w('zweites') - .12; k.weg([.45, .85, 'lin']); k.hand(3); nils(k, { arms: [[0, { L: [.12, .9, 'relax'], R: [.42, .02, 'thumb', 0, 'front'] }], [z, { L: [.12, .9, 'relax'], R: [.42, -.14, 'peace', 0, 'front'] }]], emo: [[0, 'neutral'], [z + .5, 'deadpan'], [k.le(13) + .1, 'smug']], look: [0, .3] }); du2(k, { welt: [-1.2, -.4], weich: 3, pitch: [[k.le(13), 0], [k.le(13) + .4, .3]] }); luft(k);
   });
   // 20  beide seitlich, DU traut sich kaum
   S(14, L_, { ...F_('kreis'), lead: .1 }, k => {
@@ -122,10 +122,10 @@ module.exports = (S, T) => {
   // 22  DU: alles haengt an diesem Wort
   S(16, L_, { ...F_('d_du'), lead: .1 }, k => { k.weg([.8, 1, 'lin']); k.hand(2.5); Q.zimmertuer(k); du2(k, { emo: 'worried', noblink: true, lean: [[0, 0], [.5, 5]], look: [0, -.35] }); luft(k, 40); });
   // 23  Rueckblende: der Stempel kommt herunter. Pock.
-  S(17, L_, { ...R_('tot'), lead: .1 }, k => { k.weg([.6, .75, 'lin']); k.hand(3); const t0 = k.w('Bestanden') + .06; k.sfx('klopfen', t0, .8, { halbton: -4, dauer: .3 }); k.shake(t0, .2, 9); k.cam([960, 540, 1.15]); k.prop('d_protokoll', { at: [960, 590, 400], t0, s: 1.45, rot: -3, schatten: 0, shadow: 0 }); });
+  S(17, L_, { ...R_('tot'), lead: .1 }, k => { k.weg([.6, .75, 'lin']); k.hand(3); const t0 = k.w('Bestanden') + .06; k.sfx('klopfen', t0, .8, { halbton: -4, dauer: .3 }); k.shake(t0, .2, 9); k.cam([960, 540, 1.15]); k.prop('d_protokoll', { at: [960, 520, 400], t0, s: 1.36, rot: -3, schatten: 0, shadow: 0 }); });
   // 24  Nils: stolz, dann die Einschraenkung mit wackelnder Hand. 0,7 s stehen
   S([17, 'Klemmt'], L_, F_('d_nilst'), k => {
-    k.weg([.55, .85, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.36, .28, 'flat', 0, 'front'] }], [1.05, 'down']], emo: [[0, 'proud'], [.55, 'smug']], tilt: [[0, 0], [.4, 6], [.7, -2], [1, 4]], look: [0, .3] }); luft(k, 40);
+    k.weg([.55, .85, 'lin']); k.hand(3); nils(k, { arms: [[0, 'down'], [.1, { L: [.12, .9, 'relax'], R: [.5, -.08, 'flat', 0, 'front'] }], [1.05, 'down']], emo: [[0, 'proud'], [.55, 'smug']], tilt: [[0, 0], [.4, 6], [.7, -2], [1, 4]], look: [0, .3] }); luft(k, 40);
   });
   // 25  DU: und heute? Nils' Laecheln bleibt stehen. Kamera zieht um beide
   S(18, L_, { ...F_('kreis'), lead: .12 }, k => {
@@ -133,12 +133,12 @@ module.exports = (S, T) => {
   });
   // 26  Totale zur Tuerwand: das Holzregal ist leer, zwei Latten, helle Stellen an der Wand. Nils zeigt mit offener Hand hin
   S(19, L_, { ...F_('tuer'), lead: .1 }, k => {
-    k.weg([.1, .55, 'lin']); k.hand(3.5); Q.zimmertuer(k); du2(k, { kopf: [[.35, 0], [.75, 42]], emo: 'neutral' });
-    nils(k, { welt: [-1.98, -.2], kopf: [[.05, 0], [.5, 66], [1.15, 66], [1.5, 20]], arms: 'hipL', emo: [[0, 'neutral'], [.9, 'tired']] }); luft(k);
+    k.weg([.1, .55, 'lin']); k.hand(3.5); Q.zimmertuer(k); du2(k, { kopf: [[.35, 0], [.8, -62], [1.4, -62]], emo: 'neutral' });
+    nils(k, { welt: [-1.98, -.2], kopf: [[.05, 0], [.45, 66], [1.25, 66], [1.6, 30]], arms: [[0, 'hipL'], [.1, { L: [.9, -.35, 'palm', 0, 'front'], R: [.12, .9, 'relax'] }], [1.35, 'down']], emo: [[0, 'neutral'], [.9, 'tired']] }); luft(k);
   });
   // 27  Zum ersten Mal sieht er DU lange an. Hocke halb, Haende auf den Knien, damit die Gesichter naeher sind
   S(20, L_, { ...F_('ueberdu'), lead: .12 }, k => {
-    const e = k.w('Einmal'); k.weg([.2, 1, 'sanft']); k.hand(2.5); nils(k, { arms: 'down', emo: [[0, 'neutral'], [e, 'smile']], look: [0, .35], lean: [[0, 0], [e + .3, 6]], tilt: [[0, 0], [e + .3, 5]] }); du2(k, { welt: [-1.22, -.27], weich: 3 }); luft(k);
+    const e = k.w('Einmal'); k.weg([.2, 1, 'sanft']); k.hand(2.5); nils(k, { arms: 'down', emo: [[0, 'neutral'], [e, 'smile']], look: [0, .35], lean: [[0, 0], [e + .3, 6]], tilt: [[0, 0], [e + .3, 5]] }); du2(k, { welt: [-1.2, -.4], weich: 3 }); luft(k);
   });
   // 28  DU: die Angst von eben, ganz nah
   S(21, L_, { ...F_('d_du'), lead: .1 }, k => {
@@ -151,6 +151,6 @@ module.exports = (S, T) => {
   // 30  Kleiner: er sieht auf seine bunten Finger und reibt an einem Fleck. 0,8 s stehen
   S(23, L_, { ...F_('d_nils'), lead: .3 }, k => {
     const e = k.le(23), r = Math.sin(k.t * 9) * (k.t > .3 ? .035 : 0); k.weg([.7, 1, 'sanft']); k.hand(2); k.cam([[0, 960, 520, 1.06], [k.d, 960, 510, 1.13]]); k.sfx('stoff', .4, .35); k.sfx('stoff', 1.2, .3);
-    nils(k, { arms: { L: [-.1, .04, 'open', 0, 'front'], R: [-.06 + r, 0 + r, 'pinz', 0, 'front'] }, emo: [[0, 'neutral'], [e + .1, 'smile']], pitch: [[0, 0], [.3, .35], [e + .15, .35], [e + .55, .05]], look: [[0, .4, .4], [.25, 0, .8], [e + .2, 0, .8], [e + .4, 0, .3]] }); luft(k, 40);
+    nils(k, { arms: { L: [-.1, .04, 'open', 0, 'front'], R: [-.06 + r, 0 + r, 'pinz', 0, 'front'] }, emo: [[0, 'neutral'], [e + .1, 'smile']], pitch: [[0, 0], [.3, .7], [e + .3, .7], [e + .7, .05]], look: [[0, .4, .4], [.2, -.2, 1], [e + .3, -.2, 1], [e + .5, 0, .3]] }); luft(k, 40);
   });
 };
