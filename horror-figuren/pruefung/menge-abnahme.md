@@ -50,7 +50,7 @@ Film `menge.mp4`, 96,96 s. Jede Einstellung mit 8 Bildern je Sekunde angesehen, 
 | 27 | kommt nicht vor | – |
 | 28 | kommt nicht vor | – |
 | 29 | kommt nicht vor | – |
-| 30 | kommt nicht vor | Handwagen rollt 89,5 s mit drehenden Rädern |
+| 30 | kommt nicht vor | keine Autos; beim Wegstoßen des Handwagens (89,5 s) sind die Räder nicht im Bild |
 | 31 | gut | Lampe hängt am Wagen, Kopfhörer fällt und bleibt liegen |
 | 32 | gut | Weste, Chip, Uhr, Ratte, Lampe, Schild TIMO |
 | 33 | gut | Schleifspuren bleiben 90,6–93,7 s, kein Blut |
@@ -61,7 +61,7 @@ Film `menge.mp4`, 96,96 s. Jede Einstellung mit 8 Bildern je Sekunde angesehen, 
 | 38 | gut | Wort für Wort, Abstand bleibt, Anzeige 85,8–87,5 s aus; 89,4–93,6 s liegt sie oben links neben dem Gesicht |
 | 39 | gut | kein schwarzes Bild, dunkelste Stelle 90,4 s bleibt lesbar |
 | 40 | gut | 47 Schläge, 24–32 · 57–63 · 70–82 · 93–95 s |
-| 41 | gut | 33,0 · 85,3 · 87,8 · 96,1 s, je mindestens 5 dB über allem davor, davor 0,6 bis 1,2 s Stille; der letzte ist am Handy am lautesten |
+| 41 | gut | 33,0 · 85,3 · 87,8 · 96,1 s, je mindestens 5 dB über allem davor, davor 0,6 bis 1,2 s Stille; der letzte ist über 0,4 s gemessen der stärkste, auch am Handy, aber nur knapp |
 | 42 | gut | 52 Geräusche, mittlerer Versatz 3 ms; Schrittgeräusche beim Schleifen entfernt |
 | 43 | gut | 180 Wörter; 176 in der Mitschrift des ganzen Films, „Gang neun. Menge: null.“ (57,5 s) einzeln mitgeschrieben und vollständig da |
 | 44 | gut | nur vorhandene ElevenLabs-Stimmen, vier verschiedene |
