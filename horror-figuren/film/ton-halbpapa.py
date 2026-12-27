@@ -206,7 +206,11 @@ for t, d in SCH:
     if t > D - 12: stille(fx, t, .30, .1, 0.)
 q = int(b('schwarz')*SR); q2 = int(b('renn1')*SR)
 for z in (mus, bett, herz, fx): z[q:q2] = 0
-mus *= (1 - .45*rede)*(1 - .5*hz); bett *= (1 - .35*rede)*(1 - .3*hz); fx *= (1 - .45*rede)*(1 - .3*hz); herz *= 1 - .66*rede
+mus *= (1 - .45*rede)*(1 - .5*hz); bett *= (1 - .35*rede)*(1 - .3*hz); fx *= (1 - .62*rede)*(1 - .3*hz); herz *= 1 - .66*rede
+# der Nachklang eines Schrecks geht unter den Satz, der danach kommt (sonst fehlen dessen erste Woerter)
+rv = np.max([np.roll(rede, -int(k*SR), axis=0) for k in (0, .06, .12, .18)], axis=0); frei = np.ones((N, 1), F4)
+for t, _ in SCH: frei[int(t*SR):int((t + .95)*SR)] = 0
+u = np.convolve(frei[::48, 0], np.ones(150)/150, 'same'); sch *= 1 - .88*rv*np.interp(np.arange(N), np.arange(len(u))*48, u).astype(F4)[:, None]
 m = st*.95 + mus + bett + fx + herz*.52; print('Pegel  Stimme %.1f  Musik %.1f  Raum %.1f  Geraeusche %.1f  Herz %.1f  Schreck %.1f' % tuple(nl(x) for x in (st, mus, bett, fx, herz, sch)))
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 # Lautheit ebnen: kein Wort und kein Geraeusch ausserhalb der Schrecks ragt heraus, damit die Schrecks deutlich lauter sind
