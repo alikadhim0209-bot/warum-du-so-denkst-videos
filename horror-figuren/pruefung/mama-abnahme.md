@@ -1,0 +1,139 @@
+# Abnahme „Mama, warum siehst du so aus?“, neue Fassung (27./28.12.)
+
+Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ heißt: im fertig gerechneten Bild nachgesehen. Der ganze Film wurde alle 10 bis 17 Bilder durchgesehen, die Griffe und Stürze alle 1 bis 7 Bilder. Ton ist gemessen und mit Spracherkennung geprüft, nicht mit Ohren gehört.
+
+## Die 45 Punkte
+| Punkt | Stand | Zeit im Film |
+|---|---|---|
+| 1 Handy | erfüllt | 0:19–0:30, 0:50–1:01 |
+| 2 Kopf größer | erfüllt | 1:05–1:21, 3:15, 4:44 |
+| 3 Treppe hoch | erfüllt | 1:16–1:21 |
+| 4 Tür zu, abschließen, dagegenstemmen | erfüllt | 1:21–1:43 |
+| 5 weiße Stelle am Arm | erfüllt | 1:58–2:06 |
+| 6 Schranktür | erfüllt | 1:43–1:59, 2:36–2:49 |
+| 7 Finger durch die Lamellen | erfüllt | 2:49–2:56 |
+| 8 Schritte zur Seite | erfüllt | 3:10–3:15 |
+| 9 Kopf nie in der Decke | erfüllt, kleinster Abstand 6,8 cm | 1:05–3:27 |
+| 10 Häuser und Straße | erfüllt | 3:27–4:43 |
+| 11 Sprung, Sturz, Bein | erfüllt, kein Knochen, keine Wunde nah | 3:29–3:41 |
+| 12 Haustür bricht | erfüllt, Trümmer bleiben | 4:02–4:09 |
+| 13 Polizist steigt aus | erfüllt | 4:21–4:25 |
+| 14 Kopf flackert nicht | erfüllt | 4:09–5:00 |
+| 15 Arm des Wesens | erfüllt | 4:09–5:00 |
+| 16 Jagdklänge nach Entfernung | gemessen, nicht gehört | 4:09–5:00 |
+| 17 Kopf nicht im Autodach | erfüllt | 4:58–5:12 |
+| 18 Laptop fest | erfüllt | 4:37, 4:57 |
+| 19 Schüsse durchs Dach | erfüllt, Löcher bleiben | 5:07–5:12 |
+| 20 Fenster bricht, Herausziehen | erfüllt | 5:12–5:23 |
+| 21 Funk und Pistole | erfüllt | 5:23–5:36 |
+| 22 Rennen in den Wald | erfüllt | 5:46–5:52 |
+| 23 eine Aufnahme in den Wald | erfüllt | 5:42–5:52 |
+| 24 Kriechen und Einsteigen | erfüllt | 6:47–7:02 |
+| 25 Beine und Pedale | erfüllt | 7:04–7:20 |
+| 26 Hände am Lenkrad | erfüllt | 7:11, 7:27–8:39 |
+| 27 Funkgerät greifen und halten | erfüllt | 7:20–7:42 |
+| 28 Sprache vollständig | @28@ | ganzer Film |
+| 29 Innenspiegel | erfüllt, echte gespiegelte Sicht | 7:15–7:18 |
+| 30 Laufgeräusche | gemessen (jeder Bodenkontakt), nicht gehört | 4:09–6:06 |
+| 31 Fahrt zur Brücke | erfüllt | 8:23–8:40 |
+| 32 Autotüren | Bild erfüllt, Klänge gemessen | 4:21, 4:38–4:42, 6:54–7:10, 8:50–8:54 |
+| 33 Polizisten reagieren verschieden | erfüllt | 9:02–9:20, 9:53–10:03 |
+| 34 Lärm steigert sich | erfüllt | 9:08–9:18 |
+| 35 Verletzungen bleiben | erfüllt | ab 3:34, ab 5:12, ab 6:09 |
+| 36 Hände nicht durch eigene Beine | erfüllt | 6:12–6:21, 9:24–9:45 |
+| 37 Kampf ganz gezeigt | erfüllt | 9:31–9:44 |
+| 38 Mutter wird festgehalten, Finger lösen sich | erfüllt | 8:41–9:18 |
+| 39 Feuer | Bild erfüllt, Klänge gemessen | 9:45–10:23 |
+| 40 brennendes Wesen ohne Schwarzbild | erfüllt, kein schwarzes Bild im ganzen Film | 9:45–10:07 |
+| 41 Sprung auf den Träger | erfüllt | 10:05–10:07 |
+| 42 Sturz ins Wasser | Bild erfüllt, Klänge gemessen | 10:21–10:33 |
+| 43 Ton zu jeder Handlung | gemessen, nicht gehört | ganzer Film |
+| 44 Bewegungsregeln | erfüllt, soweit im Bild gesehen | ganzer Film |
+| 45 ganzes Video noch einmal durchgegangen | erfüllt, dabei neue Fehler gefunden und behoben (einzelne falsche Bilder an 8 Nahtstellen, Arm vor der Kamera 10:08, Brauen 2:20–2:30, Fenstergriff 3:28) | ganzer Film |
+
+## Was mir selbst noch nicht gefällt
+- **Gurte der beiden Polizisten:** gebaut, aber aus der Sicht des Jungen von hinten so gut wie nicht zu sehen (4:41–5:36). Der Junge selbst schnallt sich sichtbar an (7:47–7:50).
+- **Mütze des Beifahrers:** Bei der Abfahrt (4:41) trägt er sie, ab 4:58 liegt sie auf dem Armaturenbrett. Dass er sie abnimmt, sieht man nicht.
+- **Blau zu Blau:** Mutter, Wesen, Polizisten und Ärmel des Jungen sind alle blau. Streifen, Ausweisband und Blut trennen sie, bei Nacht liegen sie trotzdem nah beieinander. Die Kleidung ist von Anfang an so festgelegt.
+- **Nahe Bilder hintereinander:** Im Schrank (2:15–2:37) und bei der Tür (1:24–1:43) folgen nahe Bilder aufeinander, weil die 45 Punkte das so verlangen.
+- **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
+
+## Messwerte
+- Ton −16,3 LUFS, Spitze −1,3 dB, Schreckton @SCH@
+- Herz: im ganzen Film 4 frei stehende Schläge unter 8 dB Abstand, sonst darüber
+- Blitze: höchstens 3 in einer Sekunde (kleine Fläche), über ein Viertel des Bildes höchstens 2
+- Kein schwarzes Bild, kein Standbild, kein Abschnitt doppelt (jede Folge von 30 Bildern mit allen anderen verglichen)
+- Bildgrößen, 1 Bild je Sekunde, mit dem Auge gezählt: nah rund 23 %, weit und halbweit zusammen rund 77 %
+- Mitschrift: @ASR@
+
+## Fehlerliste 1 bis 55
+| Nr. | Stand | Bemerkung |
+|---|---|---|
+| 1–3 | gut | Handstellen dicht angesehen: 1:22–1:43, 2:49–2:56, 6:54–7:02, 7:20–7:28, 7:47–7:50, 8:50–8:54 |
+| 4 | kommt nicht vor | niemand zeigt jemandem ein Handy |
+| 5–9 | gut | Lenkrad 7:11–8:39 |
+| 10 | gut | Schlüssel 1:24, 1:39 |
+| 11 | gut | Handy 3:43, Funkgerät 7:24 |
+| 12 | gut | Füße gemessen bei 3:10–3:15, sonst gesehen |
+| 13 | gut | neu: Polizisten steigen ein und fahren ab, 4:38–4:44 |
+| 14 | gut | Zimmertür, Schrank, Fenster 3:28, Wagentür 6:54 |
+| 15, 16 | gut | 1:23–1:30, 1:13–1:16 |
+| 17, 18 | gut | |
+| 19 | gut | Brücke 9:02–10:20 |
+| 20–22 | gut | Mundbewegung gesehen, nicht Wort für Wort gemessen |
+| 23 | gut | 2:01–2:06, 9:22–9:25 |
+| 24 | gut | |
+| 25 | gut | Foto auf dem Handy 0:57 |
+| 26 | gut | |
+| 27 | kommt nicht vor | kein Seil |
+| 28, 49 | offen | Junge gut, Gurte der Polizisten kaum zu sehen, siehe oben |
+| 29 | gut | 7:15–7:18 |
+| 30–34 | gut | |
+| 35 | teilweise | nah unter einem Viertel, aber nahe Bilder folgen teils aufeinander, siehe oben |
+| 36, 37 | gut | |
+| 38 | gut | Schriftmitte bei 70 % |
+| 39 | gut | |
+| 40, 41 | gut (gemessen) | |
+| 42 | gemessen | |
+| 43 | @43@ | |
+| 44 | gut | nur ElevenLabs |
+| 45, 46 | gut | |
+| 47 | gut | |
+| 48 | kommt fast nicht vor | nur im Sturz 10:22 Kopf voran, Haare brennen nach oben |
+| 50 | gut | |
+| 51 | offen | blau zu blau, siehe oben |
+| 52 | gut (gemessen) | Summen 0:00 allein, dann leiser; Brüllen 3:55 |
+| 53 | gut | |
+| 54 | offen in einem Punkt | Mütze des Beifahrers, sonst Tabelle unten ohne Sprung |
+| 55 | gut, mit Einschränkung | gezeichneter Stil; die lange Fahrt 7:20–7:47 ist gleichförmig |
+
+## Logik-Durchgang
+| Zeit | Wer und wo | Hände, Kleidung, Türen, Auto |
+|---|---|---|
+| 0:00–0:08 | falsche Mutter steht am Herd, Rücken zu uns | blauer Kittel, Pfanne an |
+| 0:08–0:19 | Junge schleicht den Flur entlang zur Treppe, sieht hinunter | Herd, Pfanne, Teppich wie zuvor |
+| 0:19–1:03 | Junge oben an der Treppe, sie unten | Handy in seiner Hand, drei Nachrichten nacheinander, Foto von ihr |
+| 1:03–1:16 | sie dreht sich um, Hals wächst | Ausweis am Band |
+| 1:16–1:24 | sie rennt die Treppe hoch, Junge rennt ins Zimmer | Handy seit 1:01 nicht mehr im Blick (Einstecken sieht man nicht) |
+| 1:24–1:43 | Junge an der Zimmertür | Tür zu, Schlüssel im Schloss, Rücken und Hände dagegen |
+| 1:43–1:59 | echt wirkende Mutter im Schrank, Junge klettert hinein | Schranktür auf, dann von innen zu |
+| 1:59–2:36 | beide im Schrank, sie wird böse | Blick durch Lamellen, Zimmer leer |
+| 2:36–2:57 | Junge stürzt hinaus, hält den Schrank zu | Finger brechen eine Lamelle |
+| 2:57–3:27 | sie steigt heraus, zweite kommt zur Tür herein, beide springen aufeinander zu | Junge rückwärts zum Fenster |
+| 3:27–3:41 | Fenster auf, Sprung, Landung im Gras | rechtes Bein verletzt, ab hier in jeder Einstellung |
+| 3:41–4:01 | Junge kriecht, ruft 911 | holt das Handy unten ins Bild, Gesprächsuhr läuft nur vorwärts |
+| 4:01–4:19 | Haustür bricht, Doppelwesen kommt | Türloch und Trümmer bleiben, Handy fällt ins Gras |
+| 4:19–4:38 | Streifenwagen, Polizist steigt aus, schießt, hebt den Jungen in den Wagen | Tür offen |
+| 4:38–4:44 | beide Polizisten steigen vorn ein, Türen zu, Abfahrt, Wesen hinterher | Fahrer links, Beifahrer rechts mit Mütze |
+| 4:44–5:12 | Fahrt im Wald, Wesen springt aufs Dach | Sitzordnung gleich, Mütze jetzt auf dem Armaturenbrett |
+| 5:12–5:36 | Beifahrer wird herausgezogen, Fahrer funkt | Scheibe und Dach bleiben kaputt, rechter Sitz leer |
+| 5:36–5:52 | Halt, Junge unter das Auto, Fahrer lockt das Wesen in den Wald | Wagen steht, Motor läuft |
+| 5:52–6:47 | Wesen kommt zurück, zieht sich die Kralle heraus, kriecht heran | Wunden im Bauch bleiben |
+| 6:47–7:15 | Polizist schießt aus dem Wald, Junge kriecht zur Fahrertür, steigt ein, holt das Bein herein | Tür auf, dann zu |
+| 7:15–8:40 | Junge fährt allein, Wesen läuft im Wald mit | Funkgerät in der Hand, zurückgelegt, Gurt an |
+| 8:40–8:54 | Halt auf der Brücke, Wesen hält die echte Mutter | Junge steigt aus, Tür bleibt offen |
+| 8:54–9:25 | Polizei macht Lärm, Mutter kommt frei, umarmt ihn | Sperre und Wagen an derselben Stelle |
+| 9:25–9:45 | Wesen greift Polizisten an | zwei Polizisten liegen danach am Boden |
+| 9:45–10:23 | Feuer, Sprung auf den Träger, Rückkehr, Sturz | verkohlt und bleibt es |
+| 10:23–10:33 | Wasser, Augen unter der Oberfläche | |
+| 10:33–10:41 | Mutter hält den Jungen, oben zieht sich das Wesen hoch | nass und verkohlt |
