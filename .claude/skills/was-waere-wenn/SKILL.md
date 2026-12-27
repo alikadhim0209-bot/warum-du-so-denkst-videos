@@ -27,6 +27,10 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - **Keine Standbilder, alles flüssig** (Regel von Ali, 26.12., für alle Videos): In jeder Einstellung bewegt sich dauernd etwas Sichtbares: Figur atmet, blinzelt, verlagert das Gewicht, die Umgebung lebt oder die Kamera fährt ruhig. Weich anfangen und enden, kein Ruckeln, kein Gezappel. Jedes Bild wirklich rechnen, nie Bilder verdoppeln. Vor dem Abliefern `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`: Jede gemeldete Stelle beheben.
 - **Ab der nächsten neuen Folge** (Regel von Ali, 26.12.): 60 Bilder je Sekunde (`FPS=60` vor jeden Befehl der Engine setzen) und die Hauptfigur spricht **Ben** statt Thomas. Der Erzähler bleibt. Fertige und eingeplante Videos, auch Folge 1 bis 4, bleiben, wie sie sind.
 - **Fertige Videos kommen nur in „Nicht geplant“** (Regel von Ali, 26.12.): als Entwurf in Metricool (`draft: true`), Folgen wie Teile. Kein Chat vergibt selbst Termine. Erst wenn Ali es erlaubt, einplanen, dann der Reihe nach. Was in Metricool schon einen Termin hat, nicht anfassen.
+- **So mit Ali reden** (Ali, 27.12.), gilt auch für Unterchats:
+  - Fragen: höchstens 3 Stichpunkte mit je höchstens 12 einfachen Wörtern (worum es geht, was zu entscheiden ist, mein Rat). Nur eine Frage auf einmal, dazu 2 oder 3 kurze Antworten. Keine Fachwörter, keine Dateinamen.
+  - Bei jeder Frage zu Video, Probe, Figur oder Bild zuerst hochladen, dann den direkten Link zu jeder Datei darunter, am besten ohne Download abspielbar.
+  - Am Ende jedes Arbeitsschritts: höchstens 5 Stichpunkte, was fertig ist, was neu ist, was als Nächstes kommt und was nicht geklappt hat.
 - **3D-Welten wie im Film** (Ali, 27.12.): `was-waere-wenn/WELT3D.md` ganz lesen, je Szene die passenden Techniken festlegen, erst Testbild, dann rechnen. Jedem Unterchat ganz mitgeben.
 - **Vorschaubilder** (Ali, 27.12.): `was-waere-wenn/VORSCHAUBILDER.md`, eine Bildidee je Video, höchstens 4 Wörter, nie zweimal hintereinander dieselbe.
 - **Echte Physik und Natur** (Ali, 27.12.): `was-waere-wenn/PHYSIK.md` vor jedem neuen Video ganz lesen und jedem Unterchat ganz mitgeben.
