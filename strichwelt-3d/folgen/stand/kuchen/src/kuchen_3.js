@@ -36,7 +36,7 @@ const quitt = (plan) => ({ id: 'quitt', ab: plan.an('Am Morgen') - 0.08, rein: {
   const tL = plan.an('Sie liest'), tH = plan.an('Dann holt'), tZ = plan.an('zwei Kuchen') - 0.1, t1 = plan.an('Einer', 2), t2 = plan.an('Der andere'), tG = plan.an('geschenkt', 2), tB = plan.an('Er wird'), tT = 1e6, hx = TX - 0.95, hz = 17.0;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
     haus.tuer(1);
-    fliege(cam, [[S.ab, [47.4, 1.9, 12.0], [49.2, 1.65, 18.2], 47], [tL, [48.3, 1.85, 12.3], [49.35, 1.55, 18.2], 46], [tH + 0.4, [49.6, 1.85, 12.6], [49.4, 1.6, 18.2], 46], [t2, [50.9, 1.85, 12.7], [48.9, 1.55, 18.2], 46], [tB + 0.3, [51.4, 1.9, 13.2], [48.4, 1.5, 17.4], 47], [S.bis, [51.0, 1.9, 12.6], [48.6, 1.45, 17.4], 47]], t, { wackeln: 0.006 });
+    fliege(cam, [[S.ab, [47.4, 1.9, 12.0], [49.2, 1.65, 18.2], 47], [plan.an('Fenster') - 0.35, [47.6, 1.9, 12.1], [49.1, 1.6, 18.0], 47], [plan.an('Fenster') + 0.4, [47.75, 1.5, 13.9], [48.55, 0.88, 17.0], 44], [plan.an('Dach') + 0.35, [48.0, 1.4, 14.1], [48.6, 0.8, 17.0], 43], [tL + 0.3, [48.7, 1.75, 14.2], [49.85, 1.55, 18.35], 44], [tH - 0.1, [48.9, 1.75, 14.4], [49.85, 1.55, 18.35], 43], [tH + 0.4, [49.6, 1.85, 12.6], [49.4, 1.6, 18.2], 46], [t2, [50.9, 1.85, 12.7], [48.9, 1.55, 18.2], 46], [tB + 0.3, [51.4, 1.9, 13.2], [48.4, 1.5, 17.4], 47], [S.bis, [51.0, 1.9, 12.6], [48.6, 1.45, 17.4], 47]], t, { wackeln: 0.006 });
     held.g.position.set(hx, VY, hz);
     const weg = weich(tH, tH + 0.45, t) * (1 - weich(tZ, tZ + 0.5, t)), kommt = t > tH + 0.45; oma.g.position.set(TX + 0.22, VY, 18.35 + 1.7 * weg); 
     const gib = weich(t1 - 0.1, t1 + 0.35, t), gib2 = weich(t2 - 0.05, t2 + 0.35, t), liste = 1 - weich(t1 - 0.45, t1 - 0.15, t);

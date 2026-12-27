@@ -19,8 +19,12 @@ T = {
  'dampf': [('effekt-hiss', 0, 2)], 'tropfen': [('effekt-drip', .3, 1), ('alltag-wassertropfen', .89, 1.6)], 'kasse': [('effekt-kasse', .07, 2)], 'stoppuhr': [('alltag-uhr_tickt', 0, 4)],
  'holzbruch': [('effekt-crack', .62, 1.6)], 'donner': [('eigene-donnerschlag', .27, 2.48)], 'kuss': [('mensch-kuss', .3, .6)], 'kirchenglocke': [('effekt-kirchenglocke', .05, 4)], 'klangteppich': [('musik-warmer_klang', 0, 6)],
  'vogelzwitschern': [('raum-voegel_garten', 0, 20)], 'grillen': [('raum-grillen_nacht', 0, 20)], 'gemurmel': [('raum-menge_murmelt', 0, 10)], 'wind': [('effekt-wind', .5, 19.5)], 'raumton': [('effekt-wind', .5, 19.5)],
- 'stadtbett': [('alltag-amb_altstadt', .2, 12.7)], 'regen': [('raum-regen_draussen', 0, 19.5)]}
-BETT = {'vogelzwitschern', 'grillen', 'gemurmel', 'wind', 'raumton', 'stadtbett', 'regen'}; FEST = {'schritte', 'stempel', 'plopp', 'klick', 'boing', 'klingeln'}; _D = {}
+ 'stadtbett': [('alltag-amb_altstadt', .2, 12.7)], 'regen': [('raum-regen_draussen', 0, 19.5)],
+ 'zischen': [('effekt-hiss', 0, 2.6)], 'platschen': [('effekt-splash', .15, 1.3), ('effekt-wasser_platsch', .3, 1.3)], 'platschen:kuchen': [('effekt-splat', 0, .5)], 'glasbruch': [('alltag-tasse_laut', 0, .5)], 'kette': [('effekt-kette', .15, .85)],
+ 'klavier': [('musik-warm_1', 0, .9), ('musik-warm_1', 4, 4.9)], 'klavierkrach': [('effekt-crash', 3.2, 4.6)], 'tuer_auf': [('alltag-tuer_auf', 0, .62)], 'hund': [('effekt-bark', .05, .4)], 'funkgeraet': [('effekt-funken', .3, 1)],
+ 'wasserstrahl': [('raum-regen_offen', .5, 7.5)], 'wischer': [('effekt-squeak', 0, .45)], 'tuerklingel': [('alltag-tuerklingel', 0, 1.7)], 'motorstart': [('alltag-sportwagen_kommt', .5, 2.5)], 'hammer': [('effekt-holz_treffer', 0, .35)],
+ 'vorbeifahrt': [('alltag-auto_vorbei', 2.6, 4.6)], 'autobahnbett': [('alltag-auto_faehrt', 0, 11.9)], 'fahrgeraeusch': [('alltag-auto_faehrt', 0, 11.9)], 'motor:pkw': [('alltag-auto_faehrt', 1, 11)], 'kameraverschluss': [('alltag-kamera_klick', 0, .4)], 'kamerablitz': [('effekt-shutter', 0, .3)]}
+BETT = {'vogelzwitschern', 'grillen', 'gemurmel', 'wind', 'raumton', 'stadtbett', 'regen', 'autobahnbett', 'fahrgeraeusch'}; FEST = {'schritte', 'stempel', 'plopp', 'klick', 'boing', 'klingeln', 'hammer', 'hund', 'wischer', 'kamerablitz', 'kameraverschluss'}; _D = {}
 def datei(f):
     if f not in _D:
         r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{O}/{f}.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout; _D[f] = np.frombuffer(r, np.float32).reshape(-1, 2).astype(float)
@@ -39,9 +43,9 @@ def klang(name, dauer=None, seed=0, **o):
     if abs(h - 1) > .004: x = resample_poly(x, 100, int(round(100 * h)), axis=0)
     if dauer and n not in FEST and N(dauer) < len(x): x = rand(x[:N(dauer + .12)], .001, min(.25, dauer * .4))
     else: x = rand(x, .001, .03)
-    m = int(o.get('mal', 1) if n == 'hupe' else o.get('n', 1) if n == 'klingeln' else 1)
+    m = int(o.get('mal', 1) if n == 'hupe' else o.get('n', 1) if n in ('klingeln', 'hammer', 'hund') else 1)
     if m > 1:
-        s = N(.32 if n == 'hupe' else .16); aus = np.zeros((s * (m - 1) + len(x), 2))
+        s = N({'hupe': .32, 'hammer': .2, 'hund': .38}.get(n, .16)); aus = np.zeros((s * (m - 1) + len(x), 2))
         for i in range(m): aus[i * s:i * s + len(x)] += (rand(x[:s], .001, .05) if n == 'hupe' and i < m - 1 else x)[:len(aus) - i * s]  if not (n == 'hupe' and i < m - 1) else np.concatenate([rand(x[:s], .001, .05), np.zeros((len(x) - min(s, len(x)), 2))])
         x = aus
     return pegel(x)
