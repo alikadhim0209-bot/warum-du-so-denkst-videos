@@ -114,7 +114,7 @@ F(b('zurueck1', .1), K('stoff', 0, 2.7), .16, -.1); F(b('notruf1', .3), K('stoff
 for i, d in enumerate((0, .42, .84, 1.5, 1.95, 2.5, 3.0)): H(e('schrei', .15 + d), EIN('faust_tuer_%d' % (1 + i % 5), hi=3200), .62 if i < 3 else .38, 'Faust Kellertuer', -.15, 1.6)
 F(b('stimme', .15), K('stoff', 0, 1.6), .11); leg(fx, e('dschlag', .30), EIN('faust_tuer_4', .6, hi=3000), .5, 0, 1.4); H(e('dschlag', .30), K('faust_tuer_2', 0, 1.2, hi=2600, aus=.3), .95, 'Schlag durch den Boden', 0, 1.4)
 H(b('klinke1', .95), K('klinke_1', 0, 1.0, aus=.2), .34, 'Klinke runter', -.05, 1.0); H(b('klinke1', 1.75), K('klinke_ruettelt', 0, .7, aus=.2), .26, 'Klinke am Anschlag', -.05); H(b('klinke1', 2.85), K('klinke_2', 0, .6, aus=.2), .20, 'Klinke hoch', -.05)
-H(e('schlag', 1.6), FZ(3), .40, 'Schlag nach', -.15, 1.6); F(e('schlag', .95), K('stromausfall_1', 0, 1.6, aus=.7), .16)
+H(e('schlag', 1.6), FZ(3), .55, 'Schlag nach', -.15, 1.6); F(e('schlag', .95), K('stromausfall_1', 0, 1.6, aus=.7), .16)
 tippen(za('K2b', -.12)); ticken(b('jede', .3), b('jede', 3.2), .10, .29, 0)
 F(b('schatten1', .5), K('diele_knarrt', .6, 2.0, hi=2600, aus=.4), .14, -.1); F(b('arm1', .25), K('papier', .1, 3.2, aus=.4), .24, -.1); F(b('arm1', 2.6), K('kratzen_1', 1.0, 3.6, hi=5200, aus=.5), .13, -.1); F(b('arm2', .2), K('papier', .6, 3.3, tempo=.85, aus=.5), .17); F(b('arm2', 2.6), K('kratzen_1', 3.0, 5.0, hi=4600, aus=.5), .11)
 H(b('stoss1', 1.05), K('schaufel_holz_1', 0, .8, hi=4200), .42, 'Knie am Schreibtisch', .15)
@@ -127,6 +127,11 @@ F(b('kletter1', .3), K('mama_blech', .3, 1.7, hi=2400, aus=.5), .12, .2)
 for i, d in enumerate((.35, 1.05, 1.75)): H(b('kletter1', d), EIN('turm_schritt_eisen', .3, hi=2600, tempo=1 + .06*i), .20, 'Tritt am Lkw', .1)
 F(b('kletter2', .1), K('stoff', 0, 1.8), .13); H(b('zu1', .93), K('autotuer_1'), .60, 'Tuer zu', -.2, .8); H(b('zu1', 1.65), K('riegel_1', hi=6000), .30, 'Knopf', -.2, .4)
 for i, d in enumerate((.5, .95, 1.35)): H(b('rums1', .25 + d), FZ(i + 1), .58, 'Faeuste', -.3 + .3*i)
+# Handy: hinlegen, aufnehmen, in die Tasche und heraus
+H(b('stoss1', .56), K('schaufel_holz_1', 0, .25, hi=2600), .17, 'Handy auf den Tisch', .1, .5)
+F(b('wahl0', .15), K('stoff', .2, .8), .07); F(b('schleicht', .2), K('stoff', .4, 1.2), .05); F(b('boden', .3), K('stoff', 0, 1.8), .10); F(b('schlag1', .15), K('stoff', .8, 2.0, hi=2600), .08, -.1, 1.4)
+for t_ in (b('draussen', 1.1), b('tuer2', .65), b('daumen1', .1), b('klingel1', .95)): F(t_, K('stoff', .3, 1.1, lo=300), .12, -.05, .5)
+for t_ in (b('spiegel1', .4), b('klapp1', .4), b('neu2', .3), b('auf1', .5)): F(t_, K('stoff', 0, 1.4), .09)
 def pochen(a, z, g, takt=.62):
     t, i = a, 0
     while t < z: H(t, FZ(i), g, 'Klopfen', (-.4, .4)[i % 2]); t += takt*(1 + .2*((i*5 % 3) - 1)); i += 1
@@ -161,7 +166,7 @@ while t < D - .4: leg(fx, t, K('klassentreffen_klapphandy', .75, min(2.55, .75 +
 SJ = json.load(open(B + '/schritte.json')) if os.path.exists(B + '/schritte.json') else []
 barf = {'emil': 'hausschuh'}; laut = lambda t, wer: {'platz': .8, 'garten': .6, 'schnitt': .5}.get(ort(t), 1)
 if SJ:
-    f2 = np.zeros((N, 2)); ER += Schritte(KO).setze(f2, SJ, {'zimmer': 'dielen', 'schnitt': 'dielen', 'flur': 'holz', 'garten': 'kies', 'strasse': 'stein', 'platz': 'stein', 'kabine': 'holz', 'land': 'kies'}, .10, {}, laut); fx += f2.astype(F4)
+    f2 = np.zeros((N, 2)); ER += Schritte(KO).setze(f2, SJ, {'zimmer': 'dielen', 'schnitt': 'dielen', 'flur': 'holz', 'garten': 'kies', 'strasse': 'stein', 'platz': 'stein', 'kabine': 'holz', 'land': 'kies'}, .14, {}, laut); fx += f2.astype(F4)
 AJ = json.load(open(B + '/atem.json')) if os.path.exists(B + '/atem.json') else []
 if AJ:   # nur Papa keucht hoerbar; der rennende Junge ist die Kopie und atmet nicht
     from atem import atme
