@@ -76,16 +76,18 @@ ton:[{sfx:'kratzen',ab:{satz:0},vol:.35,versatz:-.12},{sfx:'metall',ab:{satz:0},
 {sfx:'whoosh',ab:{satz:6},vol:.4,versatz:.6},{sfx:'klack',ab:{satz:6,wort:'Zehntel'},vol:.6,versatz:-.1},{sfx:'falsch',ab:{satz:6,wort:'Zehntel'},vol:.3,versatz:.1},{sfx:'spannung',ab:{satz:7},vol:.35,versatz:-.1},{sfx:'knall',ab:{satz:7},vol:.6,versatz:.24},{sfx:'grollen',ab:{satz:7,wort:'aufgehen'},vol:.35,versatz:-.2},
 {sfx:'zisch',ab:{satz:8},vol:.5,versatz:-.05},{sfx:'whoosh',ab:{satz:8,wort:'Wasser'},vol:.5},{sfx:'blubb',ab:{satz:8,wort:'Gewebe'},vol:.4},{sfx:'knack',ab:{satz:8,wort:'zerlegt'},vol:.35},{sfx:'klick',ab:{satz:8,wort:'Stück'},vol:.6,versatz:.1},{sfx:'klick',ab:{satz:8,wort:'für'},vol:.6,versatz:.1},{sfx:'klick',ab:{satz:8,wort:'Stück',nr:1},vol:.6,versatz:.12},
 {sfx:'puff',ab:{satz:9,wort:'schwächer'},vol:.35},{sfx:'richtig',ab:{satz:9,wort:'stärker'},vol:.35,versatz:.1},{sfx:'trommeln',ab:{satz:10},vol:.4,versatz:-.1},{sfx:'wumms',ab:{satz:10,wort:'Darm'},vol:.6,versatz:.1},{sfx:'plopp',ab:{satz:11},vol:.35},{sfx:'whoosh',ab:{satz:11,wort:'Tier'},vol:.35,versatz:.1},{sfx:'boing',ab:{satz:11,wort:'Glück'},vol:.35,versatz:.15}]};
-function riss(b,D,rueck){b.look('kalt',{saett:.82,kontrast:1.16});schnittLicht(b,{grund:['#3f77ad','#081a30'],warm:'#cfe4ff',st:3.0});b.s.traverse(o=>{});const n=nahtBlock(b,{zs:[1.2,.3,-.6]});const g=n.g;const A=new Faden(.042,n.mat,{seg:150}),B=new Faden(.042,n.mat,{seg:90});g.add(A,B);
+function riss(b,D,rueck){b.look('kalt',{saett:.82,kontrast:1.16});schnittLicht(b,{grund:['#3f77ad','#081a30'],warm:'#cfe4ff',st:3.0});b.s.traverse(o=>{});const n=nahtBlock(b,{zs:[1.2,.3,-.6]});const g=n.g;const A=new Faden(.042,n.mat,{seg:150}),B=new Faden(.042,n.mat,{seg:90});g.add(A,B);const HA=[1,2].map(()=>{const q=new Faden(.042,n.mat,{seg:90});g.add(q);return q}),HT=[.14,.30],HU=[.63,.57];
   const fr=Array.from({length:12},(_,i)=>{const f=new Faden(.009,n.mat,{seg:14,n:1,rund:5});g.add(f);return f});
   const br=new Bruecken(18,faserMat('#fff0dc'),i=>({y:-.25-.19*(i%6),z:Z2-.03-.55*(i/6|0),dicke:.017,schief:.12*Math.sin(i*2.7)}));g.add(br);const tr=.30,te=D-.62;
   const wau=b.punkt([.7,-.2,2.4],'#dff0ff',0,4);
-  const tick=t=>{const tt=Math.min(t,te),a=Math.max(0,tt-tr),o=1-Math.exp(-a*1.15),gap=lerp(.018,.36,o*o*(3-2*o)*.9+.1*o);n.setze(gap,1,{nur:a>.35?[]:[1,2]});if(a>.35)n.setze(gap,1,{nur:[]});
-    // vordere Schlaufe mit Riss rechts unten; hintere reißen kurz danach mit (unsichtbar, sobald offen)
+  const tick=t=>{const a=Math.max(0,t-tr),o=1-Math.exp(-a*1.15),gap=lerp(.018,.36,o*o*(3-2*o)*.9+.1*o);n.setze(gap,1);n.f[0].visible=false;
+    // hintere Schlaufen reißen nacheinander und schnellen genauso zurück; Enden bleiben liegen
+    HA.forEach((q,j)=>{const i=j+1,h=a-HT[j];q.visible=h>0;if(h<=0)return;const Q=schlaufe(gap,[1.2,.3,-.6][i],1,{weite:.60}),w=.03+.10*(1-Math.exp(-h*7));n.f[i].setze(Q,{bis:HU[j]-w});q.setze(Q,{von:HU[j]+w})});
+    // vordere Schlaufe mit Riss rechts unten
     const P=schlaufe(gap,1.2,1,{weite:.60}),ub=.60,rz=a>0?.030+.10*(1-Math.exp(-a*7)):0;A.visible=B.visible=true;n.k[0].visible=true;n.k[0].position.set(0,.075,1.2);n.k[0].scale.setScalar(1);A.setze(P,{bis:ub-rz});B.setze(P,{von:ub+rz});
     const bl=a>0?Math.exp(-a*9):0;wau.intensity=bl*26;
     [[A.kurve.getPointAt(ub-rz),A.kurve.getTangentAt(ub-rz)],[B.kurve.getPointAt(ub+rz),B.kurve.getTangentAt(ub+rz).negate()]].forEach(([p,d],s)=>{for(let i=0;i<6;i++){const f=fr[s*6+i];f.visible=a>0;const w=i/6*2*PI,q=V(Math.cos(w),Math.sin(w),.6*Math.sin(w*2)),L=.17*(.6+.7*zufall(i,s))*stufe(0,.12,a);if(a>0)f.setze([p.clone().addScaledVector(d,-.02),p.clone().addScaledVector(d,L*.5).addScaledVector(q,.03),p.clone().addScaledVector(d,L).addScaledVector(q,.09+.03*Math.sin(a*9+i))])}});
-    br.setze(gap,1,lerp(1.15,.55,o));for(const [i,f] of n.f.entries())if(i>0&&a>.35){}
+    br.setze(gap,1,lerp(1.15,.55,o));
     return a};
   if(rueck)return tick;
-  return t=>{const a=tick(t),z=stufe(0,tr,t);b.fokus(null);const s=a>0?.05*Math.exp(-a*8):0;b.kamera(kf(Math.min(t,te),[[0,[2.4,.9,6.2]],[tr,[1.5,.1,4.9]],[te,[.4,.1,5.9]]]),kf(Math.min(t,te),[[0,[.1,-.85,.5]],[tr,[.22,-1.0,1]],[te,[.05,-1.05,.6]]]),34,{t:Math.min(t,te),schuettel:s})}}
+  return t=>{const a=tick(t),z=stufe(0,tr,t);b.fokus(null);const s=a>0?.05*Math.exp(-a*8):0;const w=lerp(stufe(tr,te,t),clamp((t-tr)/(D-tr)),.8);b.kamera(t<tr?kf(t,[[0,[2.4,.9,6.2]],[tr,[1.5,.1,4.9]]]):[lerp(1.5,.3,w),lerp(.1,.16,w),lerp(4.9,6.0,w)],t<tr?kf(t,[[0,[.1,-.85,.5]],[tr,[.22,-1.0,1]]]):[lerp(.22,.03,w),lerp(-1.0,-1.05,w),lerp(1,.56,w)],34,{t,schuettel:s})}}
