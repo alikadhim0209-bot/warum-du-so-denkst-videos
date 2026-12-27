@@ -67,13 +67,13 @@ SCH = []
 def schreck(t, L, laut=None, still=1.0, nach=0.):
     s = np.zeros_like(sch); schlag(s, t, L, laut); sch[:] += s; SCH.append((t, still)); ER.append([round(float(t), 3), 'Schreck'])
 S1, S2 = K('schreck_schlag_1', aus=1), K('schreck_schlag_2', aus=1); V1, V2 = K('schrei_verzerrt_1', aus=.6), K('schrei_verzerrt_2', aus=.6); G1, G2 = K('geigen_reissen_1', aus=.6), K('geigen_reissen_2', aus=.6); KN1, KN2 = K('knochen_brechen_1', aus=.4), K('knochen_brechen_2', aus=.4); FA = K('klassentreffen_faeuste_stahl', 0, 1.6, aus=.3); GL1, GL2 = K('glas_zerbricht_1', aus=.3), K('glas_zerbricht_2', aus=.3)
-schreck(b('schreck1', .235), [S1, FA, G1, V1], [.62, .8, .55, .40])
-schreck(e('schlag', .9), [S2, FA, G2], [.66, .85, .45], .7)
-schreck(b('stoss1', .55), [S1, G1, KN1], [.6, .6, .6], .5)
-schreck(b('kipp1', 1.0), [S2, KN2, G2, V1], [.66, .85, .62, .45], .85)
-schreck(b('rums1', .25), [S1, FA, G1, V2], [.72, .95, .6, .5], 1.6)
-schreck(b('kopf1', .62), [S2, GL1, V1, G2], [.76, .95, .80, .7], 1.4)
-schreck(b('reiss1', .12), [S1, V2, KN1, G1, V1], [1.0, 1.2, 1.1, 1.0, .9], .9)
+schreck(b('schreck1', .235), [S1, FA, G1, V1], [.95, 1.25, .95, .75], .5)
+schreck(e('schlag', .9), [S2, FA, G2], [.95, 1.35, .9], .7)
+schreck(b('stoss1', .55), [S1, G1, KN1], [.9, 1.1, 1.1], .5)
+schreck(b('kipp1', 1.0), [S2, KN2, G2, V1], [.95, 1.2, 1.0, .75], .85)
+schreck(b('rums1', .25), [S1, FA, G1, V2], [.95, 1.25, .95, .8], 1.6)
+schreck(b('kopf1', .62), [S2, GL1, V1, G2], [.95, 1.1, 1.0, .85], 1.4)
+schreck(b('reiss1', .12), [S1, V2, KN1, G1, V1], [1.35, 1.6, 1.45, 1.3, 1.3], .9)
 # ---------------------------------------------------------------- Handlungen
 FZ = lambda i: K('faust_tuer_%d' % (1 + i % 5), 0, .9, aus=.2)
 for i, d in enumerate((.55, 1.0)): H(b('schreck1', .235 + d), FZ(i), .55, 'Hand an Scheibe')
@@ -185,8 +185,8 @@ for q in anf[1:-1]: i = max(0, q*480 - int(.06*SR)); x = np.array(hx[i:i + int(.
 def pump(a, z, s0, s1, g0=.6, g1=.9):
     t, i = a, 0
     while t < z - .1: q = (t - a)/(z - a); x = DOPPEL[i % len(DOPPEL)]; leg(herz, t - anschlag(x), x, g0 + (g1 - g0)*q, 0, 0); HZ.append(round(t, 3)); t += s0 + (s1 - s0)*q; i += 1
-for q in [(1.0, b('schreck1', -.6), .72, .56), (b('schreck1', .9), b('haus1', -.1), .48, .58), (b('knall1', 1.3), b('kalender', 1.2), .6, .75), (e('still', .1), b('fuss1', -.3), .8, .7), (b('begreift', .3), b('auflegt', 1.3), .7, .55), (e('gehen', .2), b('buecken', 1.6), .66, .56), (b('loch2', .2), za('N0', -.2), .62, .46), (za('N0'), za('N3', 1), .52, .55), (b('stimme', .3), e('schlag', .1), .62, .5),
-          (e('still2', .1), za('K2b', -.4), .62, .72), (b('schatten1', .1), b('stoss1', -.1), .62, .44), (b('stoss1', 1.4), za('K3', -.1), .42, .5), (za('E20'), b('griff', .2), .58, .62), (b('rasen1', .4), b('kipp1', .05), .66, .5), (b('kipp1', 1.7), b('schwarz', -.2), .42, .56), (b('renn1', .3), b('kletter1'), .44, .42), (b('zu1', 1.9), b('rums1', -1.7), .5, .62), (b('rums1', 1.9), b('daumen1', 1.6), .42, .52),
+for q in [(1.0, b('schreck1', -.6), .72, .56), (b('schreck1', 2.1), b('haus1', -.1), .48, .58), (b('knall1', 1.3), b('kalender', 1.2), .6, .75), (e('still', .1), b('fuss1', -.3), .8, .7), (b('begreift', .3), b('auflegt', 1.3), .7, .55), (e('gehen', .2), b('buecken', 1.6), .66, .56), (b('loch2', .2), za('N0', -.2), .62, .46), (za('N0'), za('N3', 1), .52, .55), (b('stimme', .3), e('schlag', .1), .62, .5),
+          (e('still2', .1), za('K2b', -.4), .62, .72), (b('schatten1', .1), b('stoss1', -.1), .62, .44), (b('stoss1', 2.6), za('K3', -.1), .42, .5), (za('E20'), b('griff', .2), .58, .62), (b('rasen1', .4), b('kipp1', .05), .66, .5), (b('kipp1', 1.7), b('schwarz', -.2), .42, .56), (b('renn1', .3), b('kletter1'), .44, .42), (b('zu1', 1.9), b('rums1', -1.7), .5, .62), (b('rums1', 2.4), b('daumen1', 1.6), .42, .52),
           (b('andere', .3), b('still51', .2), .52, .42), (b('kopf1', 1.8), b('papa1', .8), .42, .56), (b('klopf1', 1.4), b('schalter1'), .48, .5), (b('inne1', .5), b('klingel1'), .8, .7), (b('starr1', .2), b('klick1', -.9), .74, .46)]: pump(*q)
 # ---------------------------------------------------------------- Mischung: Sprache immer vorn, Herz darunter, Rest leiser
 nl = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
@@ -197,10 +197,15 @@ for t, d in SCH:
     if t > D - 12: stille(fx, t, .30, .1, 0.)
 q = int(b('schwarz')*SR); q2 = int(b('renn1')*SR)
 for z in (mus, bett, herz, fx): z[q:q2] = 0
-mus *= (1 - .45*rede)*(1 - .5*hz); bett *= (1 - .35*rede)*(1 - .3*hz); fx *= 1 - .38*rede; herz *= 1 - .45*rede
-m = st*.95 + mus + bett + fx + herz*.62; print('Pegel  Stimme %.1f  Musik %.1f  Raum %.1f  Geraeusche %.1f  Herz %.1f  Schreck %.1f' % tuple(nl(x) for x in (st, mus, bett, fx, herz, sch)))
+mus *= (1 - .45*rede)*(1 - .5*hz); bett *= (1 - .35*rede)*(1 - .3*hz); fx *= (1 - .45*rede)*(1 - .3*hz); herz *= 1 - .66*rede
+m = st*.95 + mus + bett + fx + herz*.52; print('Pegel  Stimme %.1f  Musik %.1f  Raum %.1f  Geraeusche %.1f  Herz %.1f  Schreck %.1f' % tuple(nl(x) for x in (st, mus, bett, fx, herz, sch)))
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
-m = np.tanh(m*1.1)/1.1; sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); sf.write(B + '/effekte.wav', (fx + sch*.8).astype(F4), SR)
+# Lautheit ebnen: kein Wort und kein Geraeusch ausserhalb der Schrecks ragt heraus, damit die Schrecks deutlich lauter sind
+from schreckton import moment
+for _ in range(2):
+    L = moment(m); laut0 = np.median(L[L > -45]); zu = np.clip(L - (laut0 + 3.5), 0, None); g = np.convolve(np.maximum.reduce([np.roll(zu, k) for k in range(-9, 10, 3)]), np.hanning(17)/np.hanning(17).sum(), 'same')
+    m *= np.interp(np.arange(N)/480, np.arange(len(g)), 10**(-g*.95/20)).astype(F4)[:, None]
+m = np.tanh(m*1.1)/1.1; [stille(m, t, .28, .1, .05) for t, _ in SCH]; sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); sf.write(B + '/effekte.wav', (fx + sch*.8).astype(F4), SR)
 json.dump(sorted(ER), open(B + '/ereignisse.json', 'w')); open(B + '/schreck.txt', 'w').write(' '.join('%.3f' % t for t, _ in SCH)); json.dump(HZ, open(B + '/herz.json', 'w')); json.dump([[z['a'], z['b']] for z in Z.values()], open(B + '/sprache.json', 'w'))
 b1 = lambda x: filt(x.mean(1), 300, 4000); s1, r1 = b1(st), b1(m - st*.95); A = [(k, nl(s1[int(z['a']*SR):int(z['b']*SR)]) - nl(r1[int(z['a']*SR):int(z['b']*SR)])) for k, z in Z.items()]
 print('Saetze unter 10 dB Abstand:', ', '.join(f'{k} {d:.0f}' for k, d in A if d < 10) or 'keine')
