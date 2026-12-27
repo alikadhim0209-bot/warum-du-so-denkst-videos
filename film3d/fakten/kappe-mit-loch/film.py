@@ -277,6 +277,7 @@ import motion as Mo, _poses
 _poses.EMO['kau_zu'] = _poses._e(puller=.10, up=.20, inn=.25, pa=.35, op=.065, _keep=.05); _poses.EMO['kau_auf'] = _poses._e(puller=.06, up=.26, inn=.30, pa=.40, op=.23, _keep=.05)
 _poses.EMO['kau_lacht'] = _poses._e(puller=.55, ur=.42, dr=.15, el=.12, op=.09, pa=.3, slit=.42, clo=.05, nel=.08, inn=.12, _blink=.8); _poses.EMO['saugt'] = _poses._e(up=.55, inn=.4, wide=.35, op=.11, pu=.45, pa=.2, _keep=0, _brow=.1); _poses.EMO['ertappt'] = _poses._e(up=(.95, .95), inn=(.7, .7), down=(-.6, -.6), wide=(1.0, 1.0), pa=.32, op=.07, _keep=0, _brow=.1, _blink=.5); _poses.EMO['schock'] = _poses._e(up=(.95, .95), inn=(.9, .9), down=(-.7, -.7), wide=(1.25, 1.25), op=.30, pa=.3, el=.1, _keep=0, _brow=.1, _blink=.4)
 _poses.GRIPS['kuli'] = dict(at=(-.019, .050, .028), up=(1, 0, .12), front=(0, 1, 0), **_poses._h((50, 58, 64, 70), (16, 20, 20), 0, (1., .8, .5)))
+_poses.GRIPS['klein'] = dict(_poses.GRIPS['klein'], up=(1, 0, .12))          # pen along the fingers, between the tips of thumb and index finger
 ACHSE = np.array([.66, .58, .48])/np.linalg.norm([.66, .58, .48])                    # from the hand to the mouth
 def arm_mund(at): f = ACHSE; return dict(space='head', at=tuple(at), dir=(-f[0], f[1], f[2]), palm=(-.35, .55, .75), pole=(.55, .15, -1), **{k: v for k, v in _poses.GRIPS['kuli'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
 def mund(h):
@@ -284,7 +285,7 @@ def mund(h):
     pb = h.rig.pose.bones; mw = h.rig.matrix_world; return np.array((mw @ pb['oris05'].tail+mw @ pb['oris01'].tail)/2)
 def jonas(t, seed=2, blinzeln=True):
     """Jonas chews on the cap: pen in the right hand, cap end between the teeth. Returns (human, pen, cap)"""
-    import bpy, motion as Mo; h = mensch('jonas', 'drinnen'); g, K = kuli(); a = gruppe([], name='halter'); g.parent = a; g.location = (0, 0, .105); g.rotation_euler = (math.pi, 0, math.radians(75)); Mo.idle(h, 0, t.N, seed=seed, amount=.7, blinks=blinzeln); at = np.array([.09, -.21, -.16]); Mo.emotion(h, 'kau_zu', 0); Mo.set_pose(h, 'steht', 0, arm_R=arm_mund(at)); Mo.attach(h, a, 'R', 'kuli')
+    import bpy, motion as Mo; h = mensch('jonas', 'drinnen'); g, K = kuli(); a = gruppe([], name='halter'); g.parent = a; g.location = (0, 0, .105); g.rotation_euler = (math.pi, 0, math.radians(75)); Mo.idle(h, 0, t.N, seed=seed, amount=.7, blinks=blinzeln); at = np.array([.09, -.21, -.16]); Mo.emotion(h, 'kau_zu', 0); Mo.set_pose(h, 'steht', 0, arm_R=arm_mund(at)); Mo.attach(h, a, 'R', 'klein', fingers='neu')
     for _ in range(4):
         bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); m = mund(h)+np.array([-.007, .009, .000]); e = m-np.array(g.matrix_world.translation); print('MUND', np.round(m, 3), 'Fehler mm', np.round(e*1000, 1), flush=True)
         if np.linalg.norm(e) < .0015: break
@@ -309,7 +310,8 @@ def s2(t):          # laughs, breathes in, the cap is gone
     import bpy; studio(s=1.2, mitte=(0, 0, 1.5)); h, g, K, a = jonas(t, 2, False); e = gesicht(h); l, hol, w = t.wort('lachen'), t.wort('holen'), t.wort('weg'); m = mund(h)
     Mo.look(h, (e[0]+.15, -3, e[2]), 0, head=.4); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'kau_lacht', l-2, blend=5); Mo.emotion(h, 'saugt', t.wort('Luft'), blend=5); Mo.emotion(h, 'schock', w+2, blend=4)
     arm = dict(space='sh', at=(-.108, -.300, .150), dir=(-.62, -.10, .78), palm=(-.10, .98, .10), pole=(.55, .30, -1), **{k: v for k, v in _poses.GRIPS['kuli'].items() if k in ('curl', 'thumb', 'thumb_in', 'joints', 'spread')})
-    Mo.set_pose(h, 'steht', hol+4, blend=11, arm_R=arm); Mo.look(h, (e[0]-.13, e[1]-.33, e[2]+.03), w+1, head=.5); Mo.look(h, (0, e[1]-.9, e[2]+.01), w+12, head=.6)
+    bpy.context.scene.frame_set(1); bpy.context.view_layer.update(); q = K.matrix_world; ax = np.array(q.to_quaternion() @ __import__('mathutils').Vector((0, 0, 1))); weg_ = np.array(h.arm_kau['at'])+.055*np.array([-ax[0], ax[1], ax[2]])          # the pen first leaves the cap lengthwise, then the hand sinks
+    print('ACHSE', np.round(ax, 2)); Mo.set_pose(h, 'steht', hol+4, blend=4, arm_R=arm_mund(weg_)); Mo.set_pose(h, 'steht', hol+8, blend=9, arm_R=arm); Mo.look(h, (e[0]-.13, e[1]-.33, e[2]+.03), w+1, head=.5); Mo.look(h, (0, e[1]-.9, e[2]+.01), w+12, head=.6)
     K2 = kappe(); bpy.context.scene.frame_set(hol+3); bpy.context.view_layer.update(); W = K.matrix_world.copy(); K2.matrix_world = W; v = W.to_quaternion() @ __import__('mathutils').Vector((0, 0, -1)); p0 = W.translation.copy(); f = hol+4
     for q, i in ((K, 0), (K2, 1)): 
         for c in q.children: key(c, 'hide_render', [(1, bool(i)), (f-1, bool(i)), (f, not i)]+([(w+1, True)] if i else []), 'ruck')

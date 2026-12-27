@@ -174,15 +174,19 @@ def s4(t):          # the price falls: flaps rattle, the sign drops in jerks
     for f in range(1, t.N+1): u = sum(math.exp(-(f-q)/3.)*math.sin((f-q)*1.7) for q in (fa+3, fa+8, fa+13, fa+18) if f >= q); K.g.rotation_euler = (math.radians(1.5*u), math.radians(3.2*u+1.2*math.sin(f*.3)), 0); K.g.keyframe_insert('rotation_euler', frame=f)
     kam([(1, (.02, 0, 1.28), .90, 7, 1), (fa, (.02, 0, 1.24), .86, 5, 1), (fa+20, (.02, 0, .88), .80, -1, 2), (t.N, (.02, 0, .87), .77, -3, 2)], 58, hand=.4)
 def s5(t):          # three equal bicycles roll up, 300 on the first one, Karim pops up behind it
-    platz(None); markise(); gl, dr = t.wort('gleiche'), t.wort('dreihundert'); w = -58; d = Vector((math.cos(math.radians(w)), math.sin(math.radians(w)), 0)); q = Vector((-d.y, d.x, 0)); Rr = []
+    platz(None); markise()
+    for o in list(bpy.data.objects):          # the wall stands half a metre further back than in the other shots: room for whole bicycles in front of it
+        if re.match(r'(wand|box|markise)', o.name) and o.location.y+max(v[1] for v in o.bound_box) > 1.2 and 'fuge' not in str([m.name for m in o.data.materials]): o.location.y += .5
+    q = bpy.data.objects['pflaster'].copy(); bpy.context.scene.collection.objects.link(q); q.location.y += 18*.165; bpy.data.objects.remove(next(o for o in bpy.data.objects if o.data and o.type == 'MESH' and 'fuge' in [m.name for m in o.data.materials])); box((9, 5, .02), (0, .5, -.022), mat('fuge', '#a89f90', .95), 0)
+    gl, dr = t.wort('gleiche'), t.wort('dreihundert'); w = -58; d = Vector((math.cos(math.radians(w)), math.sin(math.radians(w)), 0)); q = Vector((-d.y, d.x, 0)); Rr = []
     for i in range(3):
-        r = fahrrad(tuple((Vector((-.16, .28, 0))+q*.0+Vector((.52, .30, 0))*i-d*.55).xy), w, einschlag=[0, -4, 5][i], staender=False); f0 = 1+4*i; rollen(r, [(1, 0), (f0, 0), (f0+15, .55), (t.N, .55)], 'weich', t.N); Rr.append(r)
+        r = fahrrad(tuple((Vector((-.16, .28, 0))+q*.0+Vector((.60, .06, 0))*i-d*.55).xy), w, einschlag=[0, -4, 5][i], staender=False); f0 = 1+4*i; rollen(r, [(1, 0), (f0, 0), (f0+15, .55), (t.N, .55)], 'weich', t.N); Rr.append(r)
     v = Rr[0]; W = v['wurzel']; p = pappschild('500 €', '300 €', w=.34, h=.20); p.parent = v['basis']; bx, bz = v['bar']; p.location = (bx+.045, 0, bz+.012); p.rotation_euler = (0, 0, math.radians(90))
     f1 = dr; p.rotation_mode = 'QUATERNION'                                                    # hangs from the first frame; on the word it flaps up on its string until it is seen edge-on and drops back with the new price
     for f in range(1, t.N+1):
         n = f-f1-5; auf = ez((f-f1+5)/5) if f <= f1 else 1-max(0, min(1, (f-f1)/5))**2; nick = -32-61*auf+5*math.exp(-f/16)*math.sin(f*.5)-(abs(26*math.exp(-n/6)*math.sin(n*.7)) if n > 0 else 0)
         p.rotation_quaternion = (Matrix.Rotation(math.radians(90), 3, 'Z') @ Matrix.Rotation(math.radians(nick), 3, 'X') @ Matrix.Rotation(math.pi*(f > f1), 3, 'Z')).to_quaternion(); p.keyframe_insert('rotation_quaternion', frame=f)
-    X, Y = -.27, 1.13; k, e, Mo = person(t, 'karim', X, Y, 8, 4, licht_=0); haltung(k, 0, 'haengt', 'haengt', chest=(6, 0, 0)); zeig = lambda z: arm((X-.17, Y-.42, 1.30+z), (.45, -.75, .35), (.1, .5, .9), (-.7, .3, -.8), OFFEN); haltung(k, dr+4, zeig(.0), 'haengt', 8, chest=(9, 0, 0)); haltung(k, dr+14, zeig(.05), 'haengt', 7, chest=(4, 0, 0))
+    X, Y = -.27, 1.32; k, e, Mo = person(t, 'karim', X, Y, 8, 4, licht_=0); haltung(k, 0, 'haengt', 'haengt', chest=(6, 0, 0)); zeig = lambda z: arm((X-.17, Y-.42, 1.30+z), (.45, -.75, .35), (.1, .5, .9), (-.7, .3, -.8), OFFEN); haltung(k, dr+4, zeig(.0), 'haengt', 8, chest=(9, 0, 0)); haltung(k, dr+14, zeig(.05), 'haengt', 7, chest=(4, 0, 0))
     Mo.emotion(k, 'strahlt', 0, 1.4); Mo.look(k, (.10, -.75, 1.05), 0); Mo.look(k, (-.02, -3, 1.45), dr+13)
     for f in range(1, t.N+1): u = min(1, max(0, (f-dr)/11)); q = 1-(1-u)**2; k.rig.location = (X-1.35*(1-q), Y, .030*abs(math.sin(u*TAU))*(1-u*.5)); k.rig.keyframe_insert('location', frame=f)      # he hurries in behind the bicycles
     gesichtslicht(e, .8)

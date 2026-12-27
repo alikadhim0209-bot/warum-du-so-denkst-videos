@@ -314,10 +314,15 @@ def hemd_zu():                        # skin below the shirt collar shows betwee
     print('hemd_zu', n, 'faces')
 def karim(t, x=.30, y=-.62, dr=0):
     import motion as Mo; from actors import eyes; h = mensch('karim', None, loc=(x, y), dreh=dr); Mo.idle(h, 0, t.N, seed=4); hemd_zu(); return h, eyes(h), Mo
+def pendeln(h, Mo, E, N, stoss):
+    """the keys hang down from the ring and swing out (6 cm long: 10 frames to and fro, weaker and weaker); at frame `stoss` the hand shakes them once"""
+    m = (len(E)-1)/2; a = FINGER['arm_R']; mit = lambda dx, dz: dict(FINGER, arm_R=dict(a, at=(a['at'][0]+dx, a['at'][1], a['at'][2]+dz)))
+    Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); Mo.set_pose(h, 'haelt_hoch', stoss, blend=4, **mit(.006, .022)); Mo.set_pose(h, 'haelt_hoch', stoss+4, blend=4, **mit(0, .004))
+    s = lambda f, f0, A, p, w: A*math.exp(-(f-f0)/15)*math.sin((f-f0)*w+p) if f >= f0 else 0.
+    for i, k in enumerate(E): w = .62*(1+.05*math.sin(i*2.1)); key(k, 'rotation_euler', [(f, math.radians((i-m)*2.6+s(f, 0, 11, .8+.35*i, w)+s(f, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)-s(stoss+3, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)*max(0, min(1, (f-stoss)/3))*(f < stoss+3)*-1)) for f in range(1, N+1)], 'linear', i=1)
 def s2(t):                            # fits, but it is the wrong one
     studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(False); h, e, Mo = karim(t); ff = t.wort('falsche'); g, E = bund(7); g.rotation_euler.z = math.radians(-8)
-    Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'genervt', ff-3, 1.55); Mo.look(h, (e[0]+.05, -4, e[2]), ff-2)
-    for i, k in enumerate(E): z = k.rotation_euler.y; key(k, 'rotation_euler', [(f, z+math.radians(9*math.exp(-abs(f-ff-3)/22))*math.sin(f*.42+i*.5)) for f in range(1, t.N+1, 2)], i=1)
+    pendeln(h, Mo, E, t.N, ff-3); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'genervt', ff-3, 1.55); Mo.look(h, (e[0]+.05, -4, e[2]), ff-2)
     s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS
     kamera([(1, (e[0]-.20, e[1]-1.45, e[2]-.04), (e[0]-.05, e[1], e[2]-.15)), (t.N, (e[0]-.10, e[1]-1.14, e[2]-.02), (e[0]-.06, e[1], e[2]-.14))], 58)
 def sprung(cam, f, N, K, lens=52):       # hard cut inside the shot: camera jumps to K at frame f, small push until N
@@ -327,10 +332,9 @@ def sprung(cam, f, N, K, lens=52):       # hard cut inside the shot: camera jump
         for c in kurven(o):
             if c.data_path == was:
                 for q in c.keyframe_points: q.interpolation = 'CONSTANT' if abs(q.co.x-(f-1)) < .5 else 'SINE'
-def s12(t):                           # picks one with full conviction; last picture = first picture
+def s12(t):                           # shakes the bunch with full conviction, then the wrong one goes in; last picture = first picture
     studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(); vor = set(bpy.data.objects); h, e, Mo = karim(t); fe = t.wort('erwischst'); fi = t.wort('zuerst'); g, E = bund(8); g.rotation_euler.z = math.radians(-8)
-    Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'schmunzelt', fe, 1.7); Mo.look(h, (e[0]+.05, -4, e[2]), fe+4)
-    for i, k in enumerate(E): u = math.radians(-52-i*2.5); q = 1+i*(fe-6)/8; v = math.radians(24-i*3.4); key(k, 'rotation_euler', [(1, u), (q, u), (q+5, v), (fe+2, v)]+([(fe+6, math.radians(-78)), (fe+10, math.radians(-66)), (t.N, math.radians(-68))] if i == 5 else [(t.N, v)]), i=1)
+    pendeln(h, Mo, E, t.N, fe); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'misstrauisch', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'schmunzelt', fe, 1.7); Mo.look(h, (e[0]+.05, -4, e[2]), fe+4)
     weg_ = [o for o in bpy.data.objects if o not in vor or o.type == 'LIGHT']; wl = bpy.context.scene.world.node_tree.nodes['Background'].inputs['Strength']; w0 = wl.default_value
     s = stecke(schluessel(FALSCH, 'schluesselstahl')); s.location = SCHLOSS; bpy.context.view_layer.update(); H = gruppe([s]+hand_am_schluessel(), SCHLOSS); key(H, 'location', [(1, SCHLOSS+Vector((.006, -.064, -.005))), (fi, SCHLOSS+Vector((.006, -.064, -.005))), (t.N, SCHLOSS+Vector((0, START-.0008, 0)))], 'linear')
     for o in H.children_recursive: o.hide_render = True; o.keyframe_insert('hide_render', frame=1); o.hide_render = False; o.keyframe_insert('hide_render', frame=fi)

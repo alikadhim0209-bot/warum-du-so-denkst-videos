@@ -437,9 +437,7 @@ def s7(t):
     for f in range(1, t.N+1):
         d = weg(f); los = float(glatt(f1+8, f1+20, f)); q = P1+d+np.array((.004, -.002, .0010))+los*np.array((.03, -.02, .035)); p.location = q; p.keyframe_insert('location', frame=f); oeff = .0+.05*float(glatt(f1+4, f1+8, f))
         for s, o in zip((-1, 1), arme): o.rotation_euler = (-s*oeff, 0, 0); o.keyframe_insert('rotation_euler', frame=f)
-    c = (.026, -.036, z0); h = aschehaufen(c, .019, .009, 110); key(h, 'scale', [(1, (1, 1, 1)), (v, (1, 1, 1)), (v+12, (1.0, 1.0, .55))]); h.location.z = 0; fl = flocken((c[0], c[1], z0), .025, 260, 4, (.0006, .0030)); g = random.Random(6)
-    for o in fl:
-        l = o.location.copy(); r = Vector((l.x-c[0], l.y-c[1], 0)); n = r.length+1e-5; z2 = z0+.0008+(l.z-z0)*.42; z_ = l+r/n*g.uniform(.002, .022); key(o, 'location', [(1, l), (v, l), (v+5+g.randint(0, 9), Vector((z_.x, z_.y, z2)))], 'raus')
+    c = (.026, -.036, z0); h = aschehaufen(c, .019, .009, 110); h.location.z = 0; flocken((c[0], c[1], z0), .025, 260, 4, (.0006, .0030)); g = random.Random(6)
     ra = bpy.data.materials.new('rauch'); ra.use_nodes = True; T = ra.node_tree; N = T.nodes; L = T.links.new; o_ = next(q for q in N if q.type == 'OUTPUT_MATERIAL'); tr = N.new('ShaderNodeBsdfTransparent'); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (.62, .70, .78, 1); lw = N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .5; mr = N.new('ShaderNodeMapRange'); mr.inputs[1].default_value = .0; mr.inputs[2].default_value = .9; mr.inputs[3].default_value = .5; mr.inputs[4].default_value = 0; mx = N.new('ShaderNodeMixShader'); L(lw.outputs['Facing'], mr.inputs[0]); L(mr.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(e.outputs[0], mx.inputs[2]); L(mx.outputs[0], o_.inputs[0])
     n, m = 60, 12; V0 = np.zeros((n*m, 3)); F = [(j*m+i, j*m+(i+1) % m, (j+1)*m+(i+1) % m, (j+1)*m+i) for j in range(n-1) for i in range(m)]; ro = _mesh('rauch', V0, F, ra); ro.visible_shadow = False
     def rauch(f):
@@ -448,30 +446,21 @@ def s7(t):
 # ================================================================= on purpose (s9)
 def s9(t):
     licht(.15, (0, 0, 0)); z = t.wort('zerreißt'); l = t.wort('leer'); r0 = z+1; kl, gr = Blatt('klein', .070, 9), Blatt('gross', .070, 9); yt = lambda f: NH*(1.02-1.06*float(glatt(r0, r0+8, f))); auf = lambda f, y: glatt(0, .010, y-yt(f)) if f < r0+9 else np.ones_like(y)
+    los = lambda s: l+(0 if s < 0 else 3)          # let go: first the left, then the right half
+    def flattern(s, f, X, Y, Z):
+        """a half falls through the air: speeds up to about .6 m/s, tips over and swings from side to side"""
+        u = (f-los(s))/24; v = .60 if s < 0 else .52; an = 1-math.exp(-u/.10); a = an*(.75+.40*math.sin(8.5*u)); b = -s*(.42*math.sin(7.5*u+(.4 if s > 0 else 0))-(.42*math.sin(.4) if s > 0 else 0)*math.exp(-u/.1)); mx = s*.042+s*.020; Y = Y+.004*an*np.sin((X-mx)*70+u*14)
+        X, Z = X-mx, Z; Z, Y = Z*math.cos(a)-Y*math.sin(a), Z*math.sin(a)+Y*math.cos(a); X, Z = dreh2(X, Z, b, 0, 0); return X+mx-s*.016*math.sin(7.5*u), Y, Z-v*(u-.07*(1-math.exp(-u/.07)))+.006*math.sin(7.5*u)**2
     def seite(s):
         def fn(f, x, y):
-            q = float(glatt(r0, r0+8, f)); u = max(0, f-r0-7); w = s*(.20*q)*(1 if u == 0 else math.exp(-u/6)); X = x-NB/2; Z = y-MITTE; Y = -((.0035+.002*math.sin(f*.45))*np.sin(x*50+f*.12)+.0012*np.sin(y*80+x*30)); Y = Y*(.10+.90*glatt(.022, .055, x if s < 0 else NB-x)); a = GX(.012 if s < 0 else NB-.012); X, Z = dreh2(X, Z, w*.8, a, 0); weg = .004*q+.018*(1-math.exp(-u/5)); inn = glatt(.02, .07, x) if s < 0 else glatt(NB-.02, .07, x); Y = Y-.006*(1-math.exp(-u/5))*inn*1.2; return X+s*weg, Y, Z
+            q = float(glatt(r0, r0+8, f)); u = max(0, f-r0-7); w = s*(.20*q)*(1 if u == 0 else math.exp(-u/6)); X = x-NB/2; Z = y-MITTE; Y = -((.0035+.002*math.sin(f*.45))*np.sin(x*50+f*.12)+.0012*np.sin(y*80+x*30)); Y = Y*(.10+.90*glatt(.022, .055, x if s < 0 else NB-x)); a = GX(.012 if s < 0 else NB-.012); X, Z = dreh2(X, Z, w*.8, a, 0); weg = .004*q+.018*(1-math.exp(-u/5)); inn = glatt(.02, .07, x) if s < 0 else glatt(NB-.02, .07, x); Y = Y-.006*(1-math.exp(-u/5))*inn*1.2; X = X+s*weg; return (X, Y, Z) if f <= los(s) else flattern(s, f, X, Y, Z)
         return fn
     fk, fg = seite(-1), seite(1); kl.lauf(fk, auf); gr.lauf(fg, auf); H = []
     for s, sd in ((-1, 'L'), (1, 'R')): p = (s*(NB/2-.010), 0, .010); H.append(gruppe(greif(p, dir=(-s, 0, .12), side=sd, wr=(s*.116, .008, -.045), tips=fass('REISS', p, -s), who='mann', sleeve='#2f4b78'), p, 'hand'))
     for f in range(1, t.N+1):
         q = float(glatt(r0, r0+8, f)); u = max(0, f-r0-7); weg = .004*q+.018*(1-math.exp(-u/5))
-        for s, h in zip((-1, 1), H): k = float(glatt(l-1, l+9, f)); h.location = (s*(NB/2-.010+weg+.13*k), 0, .010-.010*k); h.rotation_euler = (0, 0, 0); h.keyframe_insert('location', frame=f)
-    # both halves fall apart into scraps
-    for b in (kl, gr): b.ob.keyframe_insert('hide_render', frame=1); b.ob.hide_render = True; b.ob.keyframe_insert('hide_render', frame=l+1); b.ob.hide_render = False; b.ob.keyframe_insert('hide_render', frame=l)
-    g = np.random.default_rng(4); nx, ny = 14, 8; V = []; F = []; UV = []; info = []
-    for j in range(ny):
-        for i in range(nx):
-            cx, cy = (i+.5)*NB/nx, (j+.5)*NH/ny; n = 9; k = len(V); pts = []
-            for q in range(n): a = 2*math.pi*q/n; sq = max(abs(math.cos(a)), abs(math.sin(a))); pts.append((math.cos(a)/sq*NB/nx/2*g.uniform(.70, 1.25), math.sin(a)/sq*NH/ny/2*g.uniform(.70, 1.25)))
-            V += pts; F.append([k+q for q in range(n)]); info.append((cx, cy, k, n))
-    o = _mesh('fetzen', [(a, b, 0) for a, b in V], F, papiermat(), False); uv = o.data.uv_layers.new(name='UVMap'); li = np.zeros(len(o.data.loops), 'i4'); o.data.loops.foreach_get('vertex_index', li); ce = np.concatenate([np.tile((c[0], c[1]), (c[3], 1)) for c in info]); lo = np.array(V); uv.data.foreach_set('uv', ((ce+lo)/(NB, NH))[li].ravel().astype('f4')); a_ = o.data.attributes.new('weiss', 'FLOAT', 'POINT'); a_.data.foreach_set('value', np.zeros(len(V), 'f4')); m = len(info); ax = g.normal(size=(m, 3)); ax /= np.linalg.norm(ax, axis=1)[:, None]; sp = g.uniform(.10, .32, m)*g.choice((-1, 1), m); vx = g.normal(0, .0021, m); vy = g.normal(-.0015, .0016, m); st = g.uniform(0, 7, m)**1.0; ph = g.random(m)*6; C = np.array([(c[0], c[1]) for c in info])
-    def fall(f):
-        o.hide_render = f <= l; u = np.maximum(0, f-l-st); P = np.zeros((len(V), 3)); fn = [fk if c[0] < .070 else fg for c in info]
-        for i, c in enumerate(info):
-            X, Y, Z = fn[i](f, np.array([c[0]]), np.array([c[1]])); w = sp[i]*u[i]; k = ax[i]; q = np.c_[lo[c[2]:c[2]+c[3]], np.zeros(c[3])][:, (0, 2, 1)]*(1, 1, 1); cs, sn = math.cos(w), math.sin(w); q = q*cs+np.cross(k, q)*sn+np.outer(q@k, k)*(1-cs); fz = .0013*u[i]**2 if u[i] < 4 else .0208+.0060*(u[i]-4); P[c[2]:c[2]+c[3]] = q+(X[0]+vx[i]*u[i]+.004*math.sin(u[i]*.35+ph[i])*min(1, u[i]/5), Y[0]+vy[i]*u[i], Z[0]-fz)
-        o.data.vertices.foreach_set('co', P.ravel().astype('f4')); o.data.update()
-    handler(fall); kamera([(1, (.03, -.50, .02), (0, 0, -.012)), (z, (.01, -.46, .02), (0, 0, -.012)), (r0+9, (0, -.54, .015), (0, 0, -.014)), (t.N, (-.01, -.52, .0), (0, 0, -.030))], 62)
+        for s, h in zip((-1, 1), H): k = float(glatt(los(s)-1, los(s)+8, f)); h.location = (s*(NB/2-.010+weg+.13*k), 0, .010-.010*k); h.rotation_euler = (0, 0, 0); h.keyframe_insert('location', frame=f)
+    kamera([(1, (.03, -.50, .02), (0, 0, -.012)), (z, (.01, -.46, .02), (0, 0, -.012)), (r0+9, (0, -.54, .015), (0, 0, -.014)), (t.N, (-.01, -.52, .0), (0, 0, -.030))], 62)
 # ================================================================= balance (s10)
 def s10(t):
     studio(s=.30, mitte=(0, 0, .16), key=.9, fuell=1.5); me = M('messing', rau=.34, farbe='#f0bf55'); f1 = t.wort('einer'); mh = t.wort('Mehr')

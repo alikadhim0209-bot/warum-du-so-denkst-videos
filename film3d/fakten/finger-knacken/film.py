@@ -437,10 +437,15 @@ def s11(t):
     haarton(h, [(1, 2.6), (k1, 2.6), (k1+3, .55), (k2, .55), (k2+3, .03)]); e = eyes(h); gesichtslicht(e, .45); Mo.look(h, (e[0], -3, e[2]-.05), 0); kamera([(1, (.18, e[1]-1.95, e[2]-.05), (0, 0, e[2]-.20)), (N, (-.05, e[1]-1.55, e[2]-.03), (0, 0, e[2]-.17))], 60)
 def sitzend(k, x, seed=1, y=0., z=0.):
     import actors; h = actors.actor(k, 'drinnen', pose='sitzt', seed=seed, detail='mid'); actors.place(h, (x, y, actors.SEAT+z, 0, 'sit')); return h
+def saum(h):
+    """seated: the waistband of the jeans goes under the hem of the shirt (they passed through each other, the hem looked frayed)"""
+    import actors; tr = h.parts['trousers']; c = h.parts.get('coat'); h.parts['coat'] = h.parts['top']
+    for _ in range(4): tr['tucked'] = 0; actors.tuck(h, gap=.007, reach=.035)
+    h.parts['coat'] = c
 def s14(t):
     import motion as Mo, innen; from props import MB; from actors import eyes; studio(s=1.5, mitte=(0, 0, 1.), key=.5, fuell=.6); N = t.N; w, l = t.wort('neben'), t.wort('leidet')
     b = MB(12); innen.sofa(b, dict(sofa=innen.fabric('sofa', '#e9b53c', 'floor.carpet-wool', 2.6, .9, .9, .3, .35, .8), eiche=M('holz')), w=1.9, seed=4); so = b.obj('sofa', bpy.context.scene.collection)
-    j = sitzend('jonas', -.27); a = sitzend('lena', .29, 2, -.07, .025); e, g = eyes(j), eyes(a)
+    j = sitzend('jonas', -.27); saum(j); a = sitzend('lena', .29, 2, -.07, .025); e, g = eyes(j), eyes(a)
     import _poses as PO; Mo.EMO['ekel'] = PO._e(clo=.80, slit=.75, down=.45, nel=.35, el=.35, op=.03, rt=.45, _keep=0, _brow=0, _blink=.2); PO.EMO_BODY['ekel'] = (-2, 8, 6, -4, 0, 0, -3, 9, 5, 0, 0, .3)          # squeezed eyes, shoulders up
     bl0 = Mo._blinks; Mo._blinks = lambda h, *q: list(bl0(h, *q))+(list(range(l+2, l+18, 2)) if h is a else [])          # she keeps her eyes shut
     with Mo.batch(j, a):

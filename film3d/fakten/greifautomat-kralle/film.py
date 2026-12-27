@@ -104,15 +104,15 @@ def s1(t, letzte=False):               # the claw carries the fox to the chute, 
     from actors import eyes; innenlicht(); automat(frei=S1FREI, flach=S1FLACH); K = Kralle(False, .5); F = Tier(haare=90000); la, lo = t.wort('lässt'), t.wort('los'); N = t.N
     h, Mo = lena_da(t, .78, .03, (('strahlt', 0), ('geschockt', la+8))); Mo.look(h, tuple(B(.1, 0, .45)), 0); gesichtslicht(eyes(h), .12); leicht(h)
     def wo(f): x = s1_zug(f) if f < 40 else s1_zug(40)+.010*(1-math.exp(-(f-40)/6)); a = .085*math.sin(f*.21+.6)*(1 if f < 40 else math.exp(-(f-40)/20)); return B(x, -.10, S1Z), (0, a)
-    def zu(f): return .97 if f < la else .97-.42*ein(f, la, la+5)-.45*ein(f, la+6, la+13)
-    ab = la+4; tr = lo-1               # starts to slide, hits the rim
+    tr = lo-1; g_ = 4.905/FPS**2; P0 = np.array(B(s1_zug(40)+.008, -.10, S1Z-.0635)); RAND = np.array(B(SCHACHT[0]-RS-.012, -.105, .152+.118)); ab = tr-math.sqrt((P0[2]-RAND[2])/g_)      # free fall from the open claw onto the rim: 4.9 m/s2 * t^2
+    def zu(f): return .97-.42*ein(f, ab-4, ab+.5)-.45*ein(f, ab+.5, ab+6)
     def fuchs(f):
         sw = .20*math.sin(f*.21-.5)*(1 if f < 40 else math.exp(-(f-40)/20))
         if f < ab: return dict(ort=S1K, dreh=(4, 3*math.sin(f*.17), 6), bein=(-sw, .10*math.sin(f*.3)), ohr=.12*math.sin(f*.42), druck=.05, raus=.12)
-        p0 = np.array(B(s1_zug(40)+.008, -.10, S1Z-.0635)); rand = np.array(B(SCHACHT[0]-RS-.012, -.105, .152+.118)); ziel = np.array(B(.02, -.140, .152))
-        if f <= tr: u = (f-ab)/(tr-ab); w = p0+(rand-p0)*np.array((u, u, u**1.9)); return dict(welt=w, dreh=(4-6*u, 14*u, 6), bein=(-.25*u, -.2*u), ohr=-.75*u, druck=.05*(1-u), raus=.12)
-        u = min(1, (f-tr)/11); w = rand+(ziel-rand)*u+np.array((0, 0, .075*math.sin(math.pi*u)*(1-.25*u))); g = f-tr-11; w[2] += abs(federn(f, tr+11, .012, .5, 4)); sz = 1-.22*math.exp(-((f-tr)/1.8)**2)-(.16*math.exp(-((g-1)/2.)**2) if g > -4 else 0)
-        return dict(welt=w, dreh=(-2-34*u, 14-62*u, 6+10*u), bein=(.35*math.sin(u*3.1), .2), ohr=.7*math.cos(u*4)*(1-u)+federn(f, tr+11, .5), sz=sz, raus=.25)
+        p0, rand = P0, RAND; ziel = np.array(B(.02, -.140, .152)); tl = 6.5          # up again and down into the pile in 6.5 frames, thrown parabola
+        if f <= tr: u = (f-ab)/(tr-ab); w = p0+(rand-p0)*np.array((u, u, 0)); w[2] = p0[2]-g_*(f-ab)**2; return dict(welt=w, dreh=(4-6*u, 14*u, 6), bein=(-.25*u, -.2*u), ohr=-.75*u, druck=.05*(1-u), raus=.12)
+        u = min(1, (f-tr)/tl); s = min(f-tr, tl); w = rand+(ziel-rand)*u; w[2] = rand[2]+(ziel[2]-rand[2])*u+g_*s*(tl-s); g = f-tr-tl; sz = 1-.22*math.exp(-((f-tr)/1.4)**2)-(.18*math.exp(-((g-.8)/1.6)**2) if g > -1 else 0)
+        return dict(welt=w, dreh=(-2-34*u, 14-62*u, 6+10*u), bein=(.35*math.sin(u*3.1), .2), ohr=.7*math.cos(u*4)*(1-u)+federn(f, tr+tl, .5), sz=sz, raus=.25)
     S = Spiel(K, F, wo, zu, fuchs)
     kamera_folgt(lambda f: s1_kamera(f, ab, tr, N), N, 40, 2.6)
 def s1_kamera(f, ab, tr, N):
@@ -216,10 +216,11 @@ def s7(t):                             # the operator turns the strength down; h
 def s8(t):                             # strong at first, weaker on the way: he slips and hangs by one ear
     innenlicht(1.05); automat(36, frei=((-.12, -.10, .09),), seed=11); K = Kralle(True, .5); F = Tier(haare=90000); pa, fe, sc, N = t.wort('packen'), t.wort('fest'), t.wort('schwächer'), t.N
     x = lambda f: float(kurve([(1, -.125), (fe-6, -.125), (N+8, .115)], f)[0]); z = lambda f: float(kurve([(1, .29), (pa+2, .285), (fe+6, .455), (N, .46)], f)[0]); a = lambda f: .07*math.sin((f-fe)*.24)*ein(f, fe-4, fe+6)
-    zu = lambda f: float(kurve([(1, .40), (pa-2, .55), (pa+3, .98), (fe-3, 1.0), (fe+2, 1.15), (sc-3, 1.10), (sc+3, .52), (sc+7, .55), (sc+10, .93), (N, .92)], f)[0])
-    OHRORT = np.array((.0, .2, -13.9))
+    zu = lambda f: float(kurve([(1, .40), (pa-2, .55), (pa+3, .98), (fe-3, 1.0), (fe+2, 1.15), (sc-5, 1.10), (sc, .52), (sc+3, .55), (sc+6, 1.22), (N, 1.20)], f)[0])
+    OHR_ = np.array((4.25, .75, 6.1))*SK; KLEMM = np.array((0, 0, -8.9)); ROT = lambda d: np.array(Matrix.Rotation(math.radians(d[2]), 3, 'Z') @ Matrix.Rotation(math.radians(d[1]), 3, 'Y') @ Matrix.Rotation(math.radians(d[0]), 3, 'X'))       # the ear stays between the finger tips, the body hangs straight below it
     def fuchs(f):
-        d = ein(f, fe-3, fe+2)*(1-ein(f, sc-3, sc+2)); u = ein(f, sc+1, sc+10); sw = -.22*math.sin((f-fe)*.24-.9)*ein(f, fe-4, fe+6); o = np.array(KS)*(1-u)+OHRORT*u; o[2] += .9*federn(f, sc+10, 1, .8, 6)*(f > sc+10); return dict(ort=o, dreh=(4*(1-u), -33*u+7*federn(f, sc+8, 1, .5, 14), 5+10*u), bein=(sw*(1-u)-.1*u, .25*u+.25*federn(f, sc+8, 1, .5, 14)), ohr=.12*math.sin(f*.4)*(1-u), druck=.04+.20*d, raus=.10+.45*d, sz=1+.06*math.sin(math.pi*u))
+        d = ein(f, fe-3, fe+2)*(1-ein(f, sc-5, sc-1)); u = min(1, max(0, (f-sc+.5)/6))**1.7; sw = -.22*math.sin((f-fe)*.24-.9)*ein(f, fe-4, fe+6); pe = 6*federn(f, sc+5, 1, .5, 14); dr = (4-1*u, -18*u+pe-math.degrees(a(f))*u, 5+7*u); o = np.array(KS)*(1-u)+(KLEMM-ROT(dr) @ OHR_)*u
+        return dict(ort=o, dreh=dr, bein=(sw*(1-u), -.12*u*0+.02*pe), ohr=.12*math.sin(f*.4)*(1-u), druck=.04+.20*d, raus=.10+.45*d, sz=1+.05*u)
     Spiel(K, F, lambda f: (B(x(f), -.10, z(f)), (0, a(f))), zu, fuchs, lichtpunkte(K, [(1, .4), (pa, 1.2), (sc-3, 1.3), (sc+6, .25), (N, .2)], 40)); wert(kupfer(), 'strom', [(1, .1), (pa, .4), (fe, .8), (fe+6, .55), (sc-2, .55), (sc+7, .03), (N, .02)]); L = feldlinien([(1, .2), (pa, .8), (sc-2, .9), (sc+7, .12), (N, .1)], 4); L.parent = K.g
     def cam(f): u = ein(f, sc, N); return B(x(f)*.92-.05, -.60, z(f)+.04-.03*u), B(x(f)*.92+.01, -.10, z(f)-.045-.045*u), B(x(f), -.12, z(f)-.05)
     kamera_folgt(cam, N, 42, 4.)

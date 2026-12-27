@@ -412,10 +412,8 @@ def fantasiemuenze():
     for s in (-1, 1): P.append(text('1', 11, (0, 0, s*1.0), g, (0 if s > 0 else pi, 0, 0), .18)); P += [kugel(.45, (9.4*cos(a), 9.4*sin(a), s*1.0), g, (1, 1, .5), 2) for a in np.linspace(0, 2*pi, 24, endpoint=False)]
     return P
 def eine_muenze(): return vereint(fantasiemuenze(), 'muenze')
-def s9(t):          # a coin rolls up and falls over; the cart hops; the coin grows into a tower of a hundred
+def s9(t):          # a coin rolls up and falls over beside the standing cart; the coin grows into a tower of a hundred
     import bpy; B = parkplatz(x_linien=(-1.1,), hinten=7.); B.location = (0, 0, 0); C = einkaufswagen(); G = C['G']; w = t.wort('Wagen'); hu = t.wort('hundert'); me = t.wort('mehr'); rng = random.Random(3); T0 = A_((.305, -.475, 0)); h = .0023
-    def hopp(f): u = (f-w+3)/9; return .045*4*u*(1-u) if 0 < u < 1 else (abs(stoss(f, w+6, .008, 3, 1.6)))
-    z0 = G.location.copy(); bahn(G, 'location', lambda f: (z0.x, z0.y, z0.z+hopp(f)), t.N); bahn(G, 'rotation_euler', lambda f: (-.05*sin(pi*max(0, min(1, (f-w+3)/9)))+stoss(f, w+6, .012, 4, 1.3), stoss(f, w+6, .010, 4, 1.7), 0), t.N)
     c0 = eine_muenze(); c0.scale = (.001,)*3; me_ = c0.data; O = [c0]
     for i in range(1, 105): o = bpy.data.objects.new('muenze', me_); bpy.context.scene.collection.objects.link(o); o.scale = (.001,)*3; O.append(o)
     # first coin: rolls in on its edge, wobbles down flat
@@ -440,7 +438,7 @@ def s9(t):          # a coin rolls up and falls over; the cart hops; the coin gr
         else:
             f1 = me+(i-100)*2.2
             bahn(o, 'location', lambda f, i=i, a=a, b=b, f1=f1: (T0[0]+3*a+sway(f, i/100), T0[1]+3*b+.4*sway(f+3, i/100), h/2+i*h+.16*max(0, 1-((f-f1+5)/5)**2) if f >= f1-5 else -.03), t.N)
-    c = kamera([(1, (.62, -.93, .085), (.258, -.43, .040)), (w, (.58, -.93, .100), (.255, -.43, .042)), (hu, (.57, -.95, .115), (.258, -.43, .050)), (hu+12, (.57, -1.14, .170), (.250, -.43, .072)), (t.N, (.50, -1.14, .210), (.250, -.43, .072))], 58, fstop=8, scharf=tuple(T0+A_((0, 0, .03)))); ruck(c, lambda f: (0, 0, stoss(f, w+6, .006, 3, 2.2)), t.N)
+    c = kamera([(1, (.62, -.93, .085), (.258, -.43, .040)), (w, (.58, -.93, .100), (.255, -.43, .042)), (hu, (.57, -.95, .115), (.258, -.43, .050)), (hu+12, (.57, -1.14, .170), (.250, -.43, .072)), (t.N, (.50, -1.14, .210), (.250, -.43, .072))], 58, fstop=8, scharf=tuple(T0+A_((0, 0, .03))))
 def schlosskasten():
     """coin lock on the handle, 1 unit = 1 cm, cut open at y = 0. returns dict"""
     k = mat('schlossgrau', '#5c656f', .4); ks = mat('schlossschnitt', '#aeb8c2', .55, relief=.06, korn=20); H = [platte([rund([(-4.6, 1.38), (-3.4, 1.38), (1.75, 1.38), (1.75, 2.35), (2.55, 2.35), (2.55, .98), (4.6, .98), (4.6, 2.85), (-4.6, 2.85)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(-6.9, -.95), (-6.7, -.95), (-6.55, -1.19), (4.6, -1.19), (4.6, -2.7), (-4.8, -2.7), (-6.9, -1.75)], .10, 4)], 0, 1.35, k, .05, ks), platte([rund([(1.4, -1.22), (4.6, -1.22), (4.6, -.75), (1.4, -.75)], .06, 4)], .02, 1.33, k, .04, ks), platte([rechteck(-4.6, 4.6, -2.7, 2.85, .35)], 1.34, 1.62, k, .05)]
