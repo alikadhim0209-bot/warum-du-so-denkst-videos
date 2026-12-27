@@ -43,15 +43,15 @@ F = Funkgerät in der Hand, W = Funkgerät in der Tasche an der Weste, L = Lampe
 | 4 | 8,9 | Jette, Fahrt aufs Funkgerät | F | L |
 | 5 | 13,3 | Jette geht in den Wald | F | L |
 | 6 | 17,8 | Jette von hinten, geht weiter | F, Arm hängt | L |
-| 7 | 20,5 | Jette am Zettel | F (wieder da) | L |
+| 7 | 20,5 | Jette am Zettel | F | L |
 | 8 | 21,2 | Zettel groß | nicht im Bild | nicht im Bild |
 | 9 | 21,8 | Jette nah am Zettel | F | nicht im Bild |
 | 10 | 24,5 | Jette am Kasten | F, Arm hängt | L |
 | 11 | 26,8 | Kabel groß | nicht im Bild | nicht im Bild |
-| 12 | 28,6 | Jette vor dem Kasten | F (wieder da) | nicht im Bild |
+| 12 | 28,6 | Jette vor dem Kasten | F | nicht im Bild |
 | 13 | 31,8 | Jette erschrickt | F | nicht im Bild |
 | 14 | 32,6 | Jette von hinten | F, Arm hängt | L |
-| 15 | 34,4 | Jette nah | F (wieder da) | nicht im Bild |
+| 15 | 34,4 | Jette nah | F | nicht im Bild |
 | 16 | 37,3 | Funkgerät groß | F | nicht im Bild |
 | 17 | 40,4 | Jette halbnah | F | L |
 | 18 | 42,3 | Jette weit von hinten, zwei Masten | F, Arm hängt | L |
