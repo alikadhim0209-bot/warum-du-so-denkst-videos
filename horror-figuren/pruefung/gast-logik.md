@@ -4,7 +4,9 @@ Dritte Runde. Fehlerliste aus Stand 5b96fc55, danach behoben, ganzer Film neu ge
 
 ## Fehler, das Wichtigste zuerst
 
-Ergebnis: 20 behoben, 4 teilweise oder nur besser (8, 14, 16, 17), 2 offen (24, 26).
+Ergebnis: 24 behoben, 2 nur besser (8, 16), keiner offen.
+
+Vierte Runde dazu (acht Stellen aus der Durchsicht): Autotür mit echtem Türloch, Sitz, Lenkrad und sichtbarem Einsteigen (91,7–93,7), Griff an den Hausschuhen, Scheibenwischer, eigene Schuhe, weiße Punkte vor dem Fenster weg (34–36), kein Lidschlag wie Lächeln mehr (58,0), Vater und du essen verschieden, Schrittgeräusche neu auf das Bild gelegt (82,5–93,5).
 
 | Nr. | Zeit | Fehler | Aufwand | Stand jetzt |
 |---|---|---|---|---|
@@ -21,19 +23,19 @@ Ergebnis: 20 behoben, 4 teilweise oder nur besser (8, 14, 16, 17), 2 offen (24, 
 | 11 | 72,2–73,5 | Bei „Lena?“ lächelst du fast und hältst ruhig die Gabel, obwohl Lena in Panik ist. | klein | behoben: Angst im Gesicht, Gabel liegt |
 | 12 | 77,8 und 86–116 | Drinnen geht das Licht aus, draußen leuchten Fenster und Tür weiter hell. | klein bis mittel (dunkler, nur Kerzenschein) | behoben: Fenster nur schwach, die Laterne an der Haustür brennt weiter |
 | 13 | 32,0 und 43,5 | Enno blinzelt nur mit einem Auge, sieht aus wie Zwinkern. | klein | behoben: beide Augen gleichzeitig |
-| 14 | 15,7–21,0 | Schuhwechsel fehlt: erst dunkle Schuhe, dann rote Hausschuhe. Deine eigenen Schuhe sind nirgends zu sehen. | klein (eigene Schuhe neben den Teppich) bis mittel (Anziehen zeigen) | teilweise: eigene Schuhe stehen am Regal, das Anziehen selbst sieht man nicht |
+| 14 | 15,7–21,0 | Schuhwechsel fehlt: erst dunkle Schuhe, dann rote Hausschuhe. Deine eigenen Schuhe sind nirgends zu sehen. | klein (eigene Schuhe neben den Teppich) bis mittel (Anziehen zeigen) | behoben, soweit im Bild: zwei einzelne eigene Schuhe mit Sohle, Öffnung und Schnürung stehen am Regal; das Anziehen selbst wird nicht gezeigt |
 | 15 | 84,9–85,6 | Beim Türöffnen knickt der Arm stark ein, die Hand verschwindet am Körper, das Loslassen sieht man nicht. | mittel | behoben: Hand lässt die Klinke früher los |
 | 16 | 51,0–51,8 | Enno taucht halb hinter dem Vater auf und wirkt klein statt riesig, ein Ellbogen steht spitz ab. | mittel | teilweise: Enno frei neben dem Vater, Ellbogen steht noch etwas ab |
-| 17 | 21–29, 53,8–56,7 | Am Tisch bewegt sich kaum jemand. Vater und du haltet Gabel und linke Hand fast gleich. | mittel | teilweise: jeder verlagert sein Gewicht im eigenen Takt; Vater und du halten die Gabel noch ähnlich |
+| 17 | 21–29, 53,8–56,7 | Am Tisch bewegt sich kaum jemand. Vater und du haltet Gabel und linke Hand fast gleich. | mittel | behoben 21–29 und 53–58: Vater schneidet mit dem Messer, du stocherst im Teller; sonst hält der Vater die Gabel |
 | 18 | 88,9–91,7 | Rücklichter leuchten, obwohl niemand im Auto sitzt. | klein | behoben: Rücklichter aus |
 | 19 | 88,9–91,5 | Spritzer an den Füßen sind weiße Kügelchen statt Wasser. | klein | behoben: längliche Tropfen |
 | 20 | 49,5–51,8 | Über Vaters Faust steht ein schwarzer Stab, die Laterne hängt nicht erkennbar an der Hand. | klein | behoben: Stab weg, Laterne hängt am Bügel |
 | 21 | 22–80 | Neben den Fenstern stehen schmale grüne Bretter, die wie schwebende Balken aussehen. | klein, aber viele Bilder | behoben: Läden gehen nach außen auf |
 | 22 | 86,3–88,9 und 110–116 | Dunkle Mulde im Gras sieht aus wie ein Loch. | klein | behoben |
 | 23 | 97,3–98,7 | Spiegelungen im Wasser sind harte Flecken statt weicher Wellen. | mittel | behoben: weiche Spiegelbilder |
-| 24 | 13,2–14,6 | Die Mutter hält die Hausschuhe nur an der Ferse, sie stehen waagerecht vor den Fingern. | klein bis mittel | offen |
+| 24 | 13,2–14,6 | Die Mutter hält die Hausschuhe nur an der Ferse, sie stehen waagerecht vor den Fingern. | klein bis mittel | behoben: Daumen hinten im Schuh, Finger unter der Sohle, Spitzen hängen leicht |
 | 25 | 34–36 | Die Kerben im Brot sind aufgesetzte Klötzchen, es sieht aus wie eine Wurst. | klein | behoben: flache Kerben |
-| 26 | 2,9–7,1 und 93,5–95,1 | Die Scheibenwischer stehen trotz Regen still. | klein | offen |
+| 26 | 2,9–7,1 und 93,5–95,1 | Die Scheibenwischer stehen trotz Regen still. | klein | behoben: Wischer laufen in der Fahrt; ab Licht an wischen sie mit Pausen, damit die Gesichter frei bleiben; am geparkten Auto stehen sie |
 
 Unsicher, nicht als Fehler gezählt: Die Stube steht unter Wasser, die Diele ist trocken (83–84). Eine Türschwelle erklärt es, zu sehen ist das kaum.
 

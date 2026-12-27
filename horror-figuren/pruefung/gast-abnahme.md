@@ -1,6 +1,6 @@
 # Abnahme „Das erste Essen bei ihrer Familie“ (Kennwort gast)
 
-Film `gast.mp4`: 116,3 s, 1080×1920, 30 Bilder je Sekunde, 75,9 MB, −14,9 LUFS, Spitze −1,7 dB. Kein Standbild, kein Schwarz gefunden.
+Film `gast.mp4`: 116,3 s, 1080×1920, 30 Bilder je Sekunde, 75,9 MB, −14,9 LUFS, Spitze −1,6 dB. Kein Standbild, kein Schwarz gefunden. Hände groß in `gast-gross-6.jpg`. 50 von 51 Geräuschen sitzen auf dem Bild; der eine Schritt bei 85,31 geht im Sturm an der Tür unter.
 Weit 52 %, halbweit 44 %, nah 4 %.
 
 Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen-2.jpg` und `gast-reihen-3.jpg` (zweite Runde). Alles Übrige als Bogen mit 1 bis 2 Bildern je Sekunde.
@@ -21,7 +21,7 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 11 | gut | Hausschuhe werden hingestellt 13,3–14,6 (Sprung beim Loslassen behoben) |
 | 12 | gut | Rennen 83,2–84,0, 84,1–84,7, 86,4–91,7; Spritzer genau am aufsetzenden Schuh |
 | 13 | gut | Aufstehen, Rennen, Tür, Einsteigen 80,4–94,0. Das Aufstehen vom Stuhl sieht man ganz 81,7–83,0 |
-| 14 | gut | Klinke 84,6–85,3; Autotür: rechte Hand am Griff bis rund 40 Grad (92,1–92,75, zuletzt etwa 6 cm daneben), dann linke Hand an der Türkante (92,8–93,2). Das Zuziehen von innen (93,5–94,0) liegt am Bildrand und ist kaum zu sehen |
+| 14 | gut | Klinke 84,6–85,3; Autotür: rechte Hand am Griff, linke an der Türkante, dann rechter Fuß über den Schweller, Kopf einziehen, setzen, linkes Bein nachziehen (91,9–93,7); Tür zu bei 94,25, die Hand an der Tür liegt am Bildrand |
 | 15 | gut (Bogen) | Tisch 21–43, Dach 45,8–51,7, Auto |
 | 16 | gut | Schreck 2: 80,4 zusammenzucken, Aufstehen ab 81,7, Rennen ab 82,3 |
 | 17 | gut (Bogen) | Enno über dem Tisch 80,4–83,1 unter der Decke. Laufprüfung meldet nur 9,70–10,03 und 12,23–12,37 (4 Meldungen), dort sitzen beide im fahrenden Auto (Fehlalarm) |
@@ -61,10 +61,10 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 51 | gut | grün karierte Jacke, graue Hose, rote Schuhe; Hose im Haus und draußen erkennbar dieselbe |
 | 52 | kommt nicht vor | niemand sagt, dass er etwas hört; Lenas „Hörst du?“ (69,7) heißt „hör mir zu“ |
 | 53 | gut | Helligkeit im ganzen Film gemessen: höchstens 2 starke Blitze je Sekunde (Gewitter). Lampenflackern bei 37 und 77 s und in der Diele 83 s durch weiches Dunklerwerden ersetzt. Bei 105,9 schlägt die feine Messung viermal an: Schnitt und Bildwackeln, kein Blitz |
-| 54 | gut, Rest offen | Logik-Durchgang in `gast-logik.md`: 20 von 26 Fehlern behoben, 4 teilweise, 2 offen (Hausschuhe nur an der Ferse 13,2–14,6; Scheibenwischer still) |
-| 55 | gut, Rest offen | alle am Tisch verlagern ihr Gewicht verschieden; Gabelhaltung von Vater und dir noch ähnlich; Lidschlag mit ganz geschlossenen Augen sieht kurz wie Lächeln aus (58,0) |
+| 54 | gut | Logik-Durchgang in `gast-logik.md`: 24 von 26 Fehlern behoben, 2 nur besser |
+| 55 | gut | alle am Tisch verlagern ihr Gewicht verschieden; Vater schneidet, du stocherst; Hausschuhe mit Daumen im Schuh und Fingern unter der Sohle |
 
 ## Offen, ehrlich
+- Beim Einsteigen (92,5–93,2) sieht der Pullover-Saum hinten etwas ausgefranst aus.
 - Das Zuziehen der Autotür von innen ist kaum zu sehen (Nr. 14).
 - Am Hang (86,4–88,9) ist die Figur jetzt heller, bleibt aber klein; in der ersten halben Sekunde ist sie kaum zu erkennen.
-- Scheibenwischer stehen still, Hausschuhe werden nur an der Ferse gehalten.

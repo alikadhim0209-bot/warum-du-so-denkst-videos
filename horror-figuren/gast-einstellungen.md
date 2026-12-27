@@ -42,8 +42,8 @@ Länge 116.3 s · **weit 52 % · halb 44 % · nah 4 %**
 | 36 | 84.1–86.3 | 2.3 s | halb | halb: Hand auf die Klinke, die Tuer geht nach innen auf, draussen der Sturm |
 | 37 | 86.3–88.9 | 2.6 s | weit | ganz weit: winzig rennst du vom Haus den Huegel hinunter, unten das Auto, dahinter nur noch Meer |
 | 38 | 88.9–91.7 | 2.8 s | weit | weit, hinter dir her: nasses Gras spritzt, Auto und Meer kommen naeher |
-| 39 | 91.7–93.5 | 1.7 s | halb | halb: Fahrertuer auf, hinein |
-| 40 | 93.5–95.1 | 1.7 s | halb | halb, durch die Scheibe: er faellt in den Sitz, zieht die Tuer zu, greift das Lenkrad |
+| 39 | 91.7–93.8 | 2.0 s | halb | halb von der Seite: Fahrertuer auf, dahinter Sitz und Lenkrad, er steigt ein und setzt sich |
+| 40 | 93.8–95.1 | 1.4 s | halb | halb, durch die Scheibe: er sitzt, zieht die Tuer zu, das Licht im Wagen geht aus, er greift das Lenkrad |
 | 41 | 95.1–97.3 | 2.2 s | weit | weit: Scheinwerfer an, die Strasse ist weg, sieben Maenner stehen im Meer |
 | 42 | 97.3–98.7 | 1.4 s | weit | weit, tief am Wasser: rote Hausschuhe, Beine, dahinter das Auto mit seinen Lichtern |
 | 43 | 98.7–100.9 | 2.2 s | weit | weit, aus dem Wagen an dir vorbei: alle drehen die Koepfe |
