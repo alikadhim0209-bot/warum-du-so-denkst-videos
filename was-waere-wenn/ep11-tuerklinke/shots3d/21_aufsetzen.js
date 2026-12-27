@@ -17,7 +17,7 @@ module.exports = (S, T) => {
   });
   // 2  Von hinten: der Hut hinter DUs Ruecken, beide Haende an der Krempe. DU wippt auf den Fersen. Nils gegenueber, freundlich, ahnungslos
   S([1, 'Du'], L_, F_('kreis'), k => {
-    k.weg([.98, .84, 'lin']); k.hand(3); k.cam([[0, 930, 612, 1.16], [k.d, 940, 606, 1.13]]); Q.zimmertuer(k); nils(k, { arms: 'hipL', emo: 'smile', look: [0, .35] }); du(k, { lean: [[0, 0], [.6, 3], [1.3, -2], [1.9, 1]], emo: 'neutral' }); luft(k);
+    k.weg([.87, .8, 'lin']); k.hand(3); k.cam([[0, 930, 612, 1.16], [k.d, 940, 606, 1.13]]); Q.zimmertuer(k); nils(k, { arms: 'hipL', emo: 'smile', look: [0, .35] }); du(k, { lean: [[0, 0], [.6, 3], [1.3, -2], [1.9, 1]], emo: 'neutral' }); luft(k);
   });
   // 3  Nils: die Augen gehen an DU vorbei nach unten, bleiben an der Krempe haengen, kommen hoch. Er macht den Mund auf, laesst es
   S([1, 'Nils'], L_, F_('d_nils'), k => {
