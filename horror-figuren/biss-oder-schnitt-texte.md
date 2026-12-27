@@ -1,7 +1,7 @@
 # „Biss oder Schnitt?“ – Texte und Drehbuch (`biss-oder-schnitt.mp4`)
 
 Kanal „Was wählst du?“ (TikTok und YouTube), Folge 1, neue Fassung. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, bis Ali es für genau dieses Video erlaubt.** Die alte Fassung `wer-sich-meldet` bleibt liegen.
-Stand: fertig gerechnet, `biss-oder-schnitt.mp4`. 113 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
+Stand: fertig gerechnet, `biss-oder-schnitt.mp4`. 107 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
 **Titel:** Biss oder nur ein Schnitt? Er will zu dir rein.
 
@@ -25,7 +25,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Erster Kommentar:** Biss oder Schnitt, woran habt ihr es gesehen? Schreibt A oder B.
 
-**Titelbild, ohne Text:** Sekunde 97,6, Levin weinend vor der Tür, Blut am hellen Ärmel, hinter ihm die anderen (verrät keinen Ausgang).
+**Titelbild, ohne Text:** Sekunde 92,4, Levin weinend vor der Tür, Blut am hellen Ärmel, hinter ihm die anderen (verrät keinen Ausgang).
 
 ## Die Geschichte
 **Regel:** Wer gebissen wird, verwandelt sich. Bei jedem dauert es verschieden lang.
@@ -51,43 +51,41 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 ## Drehbuch
 | Sekunde | Bild | Text |
 |---|---|---|
-| 0,0 | Matheunterricht: zwei tuscheln, Romy und Levin sitzen über den Heften, Harms zieht an der Tafel einen Strich und dreht sich um | Harms: Kurz vorm Abi, und keiner weiß es? |
-| 2,4 | Romy schreibt, Levin beugt sich zu ihr. Im Flur rennt etwas heran, Schlüssel klirren | Levin: Ich auch nicht. |
-| **3,7** | **Schock:** Die hintere Tür fliegt auf, der Hausmeister rennt herein und prallt an Ennos Tisch. Enno weicht zurück und hebt die Hände | |
-| 4,7 | Er packt Ennos Arm und beißt in den Unterarm, Tropfen fallen | Enno: Ah! Der hat mich gebissen! |
-| 7,9 | Enno reißt sich los, der Hausmeister greift wieder nach ihm. **Levin holt mit einem Stuhl aus und schlägt ihn nieder** (9,0). Er fliegt nach hinten, schlägt hart auf und bleibt liegen, der Stuhl scheppert weg | |
-| 10,8 | Harms reißt die vordere Tür auf, die Mitschüler sprinten zur Tür und den Flur hinunter | Harms: Raus hier! Alle raus! |
-| 15,2 | Romy bleibt bei Enno, Blut läuft an seiner Hand hinunter | Romy: Enno? Was ist mit deinem Arm? |
-| 17,8 | Er friert und wird blass | Enno: Mir ist so kalt. |
-| 19,4 | Verwandlung: Haut, Adern vom Hals bis zur Stirn, Augen, Kopf sinkt, Stille, Kopf kommt hoch | |
-| 23,8 | Der Hausmeister war nicht tot: Er reißt den Kopf herum und schnellt hoch. Levin reißt Romy weg, beide sprinten durch die Klasse, der Hausmeister und Enno hinterher | |
-| 27,1 | Levin und Romy rennen an Harms vorbei. Er will die Tür zuziehen, da stürzt der Hausmeister heraus. Harms reißt den Arm hoch, **der Hausmeister packt ihn mit beiden Händen, beißt hinein und schüttelt den Kopf** (28,6). Harms schreit, reißt sich los, knallt die Tür zu und verdeckt den Arm | |
-| 31,3 | Flucht durch den Flur, die Schläge an der Tür werden leiser und laufen weiter | |
-| 33,9 | Auskeuchen um die Ecke | Levin: Der hat ihn gebissen! Und dann war Enno auch so einer! |
-| 37,3 | Romy weint | Romy: Und er wollte das nicht. Hast du sein Gesicht gesehen? |
-| 40,5 | Harms zählt, den rechten Arm hält er hinter sich | Harms: Ganz ruhig. Ich zähle euch durch. Eins, zwei … |
-| 44,8 | Blut läuft über seine Hand, zwei Tropfen | |
-| 46,3 | Romy sieht es | Romy: Herr Harms? Ihr Arm. |
-| 48,5 | Er lächelt und zittert | Harms: Das ist nichts. Nur ein Kratzer. |
-| 51,4 | Verwandlung an der Wand. Die Schläge hinten verstummen | |
-| 55,0 | Weiter, hinter ihnen Harms, der Hausmeister und Enno | Levin: Lauf! Er war gebissen! Und er hat nichts gesagt! |
-| 60,6 | Levin öffnet die dunkle 13 a | Levin: Da sind noch welche! Hallo? |
-| 64,0 | | Romy: Leise. Guck auf ihre Arme. |
-| 66,1 | Eine Klasse steht im Dunkeln und schwankt, an den Armen Bisse | |
-| 69,4 | Levin verliert die Nerven | Levin: Ich bin neunzehn. Ich sterbe doch nicht in der Schule! |
-| 72,5 | Ein Kopf nach dem anderen dreht sich, die Erste rennt los | |
-| 74,8 | Levin wirft die Tür zu und stemmt sich dagegen, Romy rennt | Levin: Geh rein! Ich halte sie auf! |
-| **78,2** | **Die Scheibe bricht,** zugleich schnappt ein Mund durch das Loch | Levin: Ah! |
-| 78,9 | Rot am Mund dahinter, die Hand greift nach ihm. An einer Glaskante läuft ein wenig Blut herunter | |
-| 80,6 | Levin rennt, die Tür springt auf | Romy: Levin! Komm jetzt! |
-| 84,5 | Er steht vor ihr | Levin: Romy? Warum guckst du so? |
-| 87,5 | Blut am hellen Ärmel, über die Hand, ein Tropfen | |
-| 89,1 | | Romy: Du blutest. Haben sie dich gebissen? |
-| 91,8 | Er weint | Levin: Nein. Nein, das war die Scheibe! Ich schwöre es dir! Bitte. Mach die Tür nicht zu. |
-| 97,5 | Hinter ihm kommen sie | |
-| 99,8 | Karten A und B erscheinen | Romy: Was soll ich tun? A: Tür zu? Oder B: Reinlassen? |
-| 104,3 | Sie sieht den Zuschauer an | Romy: Schreib A oder B! Schnell! |
-| 106,4 bis 113,0 | **Die Wahl:** Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Kurz fast still, dann stürzt die Vorderste mit offenem Mund auf Levin und die Kamera zu, Schluss mitten im Schlag, ohne Schwarzbild. Ob sie ihn erwischt, bleibt offen | |
+| 0,0 | Matheunterricht: zwei tuscheln, Romy und Levin sitzen über den Heften, Harms zieht an der Tafel einen Strich und dreht sich um. Im Flur rennt etwas heran, Schlüssel klirren | Harms: Kurz vorm Abi, und keiner weiß es? |
+| **3,0** | **Schock:** Die hintere Tür fliegt auf, der Hausmeister rennt herein und prallt an Ennos Tisch. Enno weicht zurück und hebt die Hände | |
+| 4,0 | Er packt Ennos Arm und beißt in den Unterarm, Tropfen fallen | Enno: Ah! Der hat mich gebissen! |
+| 7,1 | Enno reißt sich los, der Hausmeister greift wieder nach ihm. **Levin holt mit einem Stuhl aus und schlägt ihn nieder** (8,3). Er fliegt nach hinten, schlägt hart auf und bleibt liegen, der Stuhl scheppert weg | |
+| 10,3 | Harms reißt die vordere Tür auf, die Mitschüler sprinten zur Tür und den Flur hinunter | Harms: Raus hier! Alle raus! |
+| 14,6 | Romy bleibt bei Enno, Blut läuft an seiner Hand hinunter | Romy: Enno? Was ist mit deinem Arm? |
+| 17,2 | Er friert und wird blass | Enno: Mir ist so kalt. |
+| 18,6 | Verwandlung: Haut, Adern vom Hals bis zur Stirn, Augen, Kopf sinkt, Stille, Kopf kommt hoch | |
+| 23,0 | Der Hausmeister war nicht tot: Er reißt den Kopf herum und schnellt hoch. Levin reißt Romy weg, beide sprinten durch die Klasse, der Hausmeister und Enno hinterher | |
+| 26,3 | Levin und Romy rennen an Harms vorbei. Er greift die Klinke und zieht, da rammt der Hausmeister die Tür auf. Harms reißt den Arm hoch, **der Hausmeister packt ihn mit beiden Händen, beißt hinein und schüttelt den Kopf** (27,9). Harms schreit, stößt ihn weg, greift noch einmal zu und zieht die Tür zu (29,9) | |
+| 30,5 | Flucht durch den Flur, die Schläge an der Tür werden leiser und laufen weiter | |
+| 33,2 | Auskeuchen um die Ecke | Levin: Der hat ihn gebissen! Und dann war Enno auch so einer! |
+| 36,8 | Harms zählt, den rechten Arm hält er hinter sich | Harms: Ganz ruhig. Ich zähle euch durch. Eins, zwei … |
+| 40,9 | Blut läuft über seine Hand, zwei Tropfen | |
+| 42,6 | Romy sieht es | Romy: Herr Harms? Ihr Arm. |
+| 44,8 | Er lächelt und zittert | Harms: Das ist nichts. Nur ein Kratzer. |
+| **50,1** | Verwandlung an der Wand (ab 47,5). Die Schläge hinten verstummen, dann schnappt er zu | |
+| 51,3 | Weiter, hinter ihnen Harms, der Hausmeister und Enno | Levin: Lauf! Er war gebissen! Und er hat nichts gesagt! |
+| 56,7 | Levin reißt die Tür der dunklen 13 a auf | Levin: Da sind noch welche! Hallo? |
+| 60,3 | | Romy: Leise. Guck auf ihre Arme. |
+| 62,2 | Eine Klasse steht im Dunkeln und schwankt, an den Armen Bisse | |
+| 64,8 | Levin verliert die Nerven | Levin: Ich bin neunzehn. Ich sterbe doch nicht in der Schule! |
+| 67,9 | Ein Kopf nach dem anderen dreht sich, die Erste rennt los | |
+| 70,2 | Levin drückt die Tür mit beiden Händen zu und stemmt sich dagegen, Romy rennt | Levin: Geh rein! Ich halte sie auf! |
+| **73,5** | **Die Scheibe bricht,** zugleich schnappt ein Mund durch das Loch | Levin: Ah! |
+| 74,4 | Rot am Mund dahinter, die Hand greift nach ihm. An einer Glaskante läuft ein wenig Blut herunter | |
+| 76,1 | Levin rennt, die Tür springt auf | Romy: Levin! Komm jetzt! |
+| 80,0 | Er steht vor ihr | Levin: Romy? Warum guckst du so? |
+| 82,1 | Blut am hellen Ärmel, über die Hand, ein Tropfen | |
+| 83,9 | | Romy: Du blutest. Haben sie dich gebissen? |
+| 86,7 | Er weint | Levin: Nein. Nein, das war die Scheibe! Ich schwöre es dir! Bitte. Mach die Tür nicht zu. |
+| 92,3 | Hinter ihm kommen sie | |
+| 93,9 | Karten A und B erscheinen | Romy: Was soll ich tun? A: Tür zu? Oder B: Reinlassen? |
+| 98,3 | Sie sieht den Zuschauer an | Romy: Schreib A oder B! Schnell! |
+| 100,4 bis 106,9 | **Die Wahl:** Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Kurz fast still, dann stürzt die Vorderste mit offenem Mund auf Levin und die Kamera zu (106,3), Schluss direkt nach dem Schlag, ohne Schwarzbild. Ob sie ihn erwischt, bleibt offen | |
 
 ## Hinweise für beide Seiten
 | Für A, es war ein Biss | Für B, es war das Glas |
@@ -96,7 +94,7 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 | Levin zittert vor der Tür wie Enno und Harms | Kleine Splitter glitzern noch in seinem Ärmel |
 | Auch Harms sagte: „Nur ein Kratzer“ | Er hat bis zum Schluss keine Adern am Hals |
 
-Sicher ist keiner: Enno brauchte rund 14 Sekunden, Harms rund 23, Zittern kann Angst sein, und am Rot am Mund kann das Glas schuld sein.
+Sicher ist keiner: Enno brauchte rund 14 Sekunden, Harms rund 20, Zittern kann Angst sein, und am Rot am Mund kann das Glas schuld sein.
 
 ## Logik
 1. **Erster Zombie:** Er war schon im Haus. Schritte und Schlüssel hört man vorher, seine alte Bissspur sieht man.
@@ -114,7 +112,7 @@ Romy drückt die Tür zu. Draußen ruft Levin noch einmal, dann rennt er weiter.
 Romy zieht Levin herein und verriegelt. Er schiebt den Ärmel hoch: ein langer, glatter Schnitt. Beide atmen auf. Dann setzt er sich, reibt sich die Arme und sagt: „Ist dir auch so kalt?“
 
 ## Klang
-Alles kommt von ElevenLabs: Stimmen, Geräusche und Spannung (Klangteppiche und steigende Geigen aus der eigenen Sammlung). Romys und Levins Herzrasen liegt laut vorn und wird mit der Angst schneller. Regen nur leise, wo Fenster im Bild sind. Vier laute Schreckmomente bei 3,9 / 54,0 / 78,2 / 112,3 s, davor wird es still.
+Alles kommt von ElevenLabs: Stimmen, Geräusche und Spannung (Klangteppiche und steigende Geigen aus der eigenen Sammlung). Romys und Levins Herzrasen (heller Schlag aus der eigenen Sammlung, auch am Handy hörbar) liegt laut vorn und wird mit der Angst schneller. Regen nur leise, wo Fenster im Bild sind. Vier laute Schreckmomente bei 3,2 / 50,1 / 73,5 / 106,3 s, davor wird es still.
 
 **19 neue Geräusche** (alle hier: https://elevenlabs.io/app/flows/1KcYAy74MOqCruQrWBJL, der Schrei von Harms hier: https://elevenlabs.io/app/flows/3xkAb0gHciffwHcN1YAA)
 
