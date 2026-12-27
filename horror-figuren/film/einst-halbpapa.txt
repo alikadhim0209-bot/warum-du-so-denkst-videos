@@ -1,0 +1,177 @@
+# ---- TEIL 1
+koje1|anf|kabine|weit|Blick aus der Schlafkoje über die Sitze nach vorn: Emil in der Mitte, links und rechts zieht sich je ein Papa an der Seitenscheibe hoch|Papas Hände an Haltegriff und Fensterkante
+platz1|E0:5+.5|platz|weit|Der ganze Lkw von vorn am dunklen Wendeplatz, an jeder Tür hängt derselbe Mann im blauen Overall|Hände am Griff, Füße auf dem Tritt
+front1|E0:10|platz|halb|Durch die Frontscheibe: beide Köpfe an den Scheiben, von jedem nur eine Gesichtshälfte im Licht|
+schreck1|b1|kabine|weit|Beide schlagen gleichzeitig mit der flachen Hand an die Scheiben, Emil fährt zusammen|flache Hände auf dem Glas
+emil1|E1|kabine|halb|Vom Armaturenbrett: Emil auf der Mittelkante, der Blick springt links, rechts|Hände am Sitzrand
+links1|E1:5|kabine|halb|Emil von hinten, Papa an der linken Scheibe klopft, Atem beschlägt das Glas|Knöchel klopfen auf dem Glas
+haus1|haus|schnitt|weit|Zwanzig Minuten vorher: das Haus aufgeschnitten wie ein Puppenhaus. Oben schläft Emil, in der Küche liegt ein Handy, im Keller geht Licht|
+schlaeft|E2:3-.75|zimmer|weit|Vorn der Wecker 3:00, dahinter schläft Emil|
+knall1|E2:6|zimmer|weit|Ganzes Zimmer im Mondlicht. Knall. Emil fährt im Bett hoch|Hände stützen sich auf die Matratze
+kalender|E3|zimmer|halb|Emil auf der Bettkante sieht zur Wand: Kalender „Papa Spanien“, Schreibtisch, Helm|Hände auf den Knien
+foto|E3:3|zimmer|nah|Foto auf dem Schreibtisch: Papa und Emil vor dem Lkw|
+allein|E3:9|zimmer|weit|Von oben aus der Ecke: ein kleiner Junge in einem großen dunklen Zimmer|
+chat1|E4|zimmer|nah|Über die Schulter: Chat mit Papa, er tippt „Bist du wach?“|Handy in der Rechten, Daumen tippt
+lauscht1|tippt|zimmer|halb|Er senkt das Handy und hört in die Stille|Handy in der Rechten
+pling1|still+1.1|schnitt|weit|Schnitt durchs Haus: unten in der Küche leuchtet ein Handy auf dem Tisch auf. Pling|
+fuss1|E5|zimmer|weit|Emil steht auf, sieht auf den Boden unter seinen Füßen|Handy in der Rechten
+waehl1|waehlt|zimmer|nah|Display: Anruf Papa, es klingelt|Handy in der Rechten, Daumen drückt
+kueche1|waehlt+1.8|schnitt|weit|In der dunklen Küche klingelt Papas Handy. Eine halbe Gestalt steht am Tisch und nimmt ab|Kopie hält das Handy, Daumen oben
+hoert1|K0|zimmer|halb|Emil mit dem Handy am Ohr, erleichtert|Handy am Ohr
+zweimal|E6:4|zimmer|weit|Er nimmt das Handy vom Ohr und sieht langsam zum Fußboden|Handy in der Rechten
+codewort|D0|zimmer|halb|Emil flüstert in das Handy|Handy am Ohr
+schnitt3|E7|schnitt|weit|Beide im selben Bild: Emil oben, die Gestalt genau unter ihm, reglos|Handy am Ohr
+tickt|E7:7|zimmer|halb|Emil hört ein Ticken, sieht aufs Handy|Handy in der Rechten
+kastanie|D1-.45|zimmer|nah|Display: Anrufzeit läuft, die Wellenlinie zuckt|Handy in der Rechten
+begreift|E8|zimmer|halb|Emils Gesicht: er begreift langsam|Handy am Ohr
+deine|E8:8|zimmer|weit|Durchs ganze Zimmer: er steht starr im Mondlicht|Handy am Ohr
+gestern|E8:15|schnitt|weit|Die Gestalt in der Küche hebt den Kopf und sieht genau zu ihm hinauf|Handy am Ohr
+auflegt|tick|zimmer|halb|Er drückt den roten Knopf|Daumen auf dem Display
+schleicht|gehen|zimmer|weit|Er schleicht barfuß zur Tür|Handy in der Rechten
+schluessel|E9:2|zimmer|nah|Hand dreht den Schlüssel im Schloss|Daumen und Zeigefinger am Schlüssel
+treppe1|E9:6-.3|flur|weit|Leerer Flur mit Tapete und Geländer. Eine Hand legt sich von unten auf den Handlauf|Hand am Handlauf
+treppe2|treppe+.8|flur|weit|Stufe für Stufe steigt Papa herauf, das Gesicht im Dunkeln|Hand am Handlauf
+tuer1|K1|zimmer|weit|Emil weicht einen Schritt von der Tür zurück, unter der Tür ein Lichtstreifen mit zwei Schatten|Handy in der Rechten
+buecken|E10|zimmer|halb|Er kniet sich hin und legt das Auge ans Schlüsselloch|Hand flach auf dem Türblatt
+loch1|E10:4|flur|weit|Runder Blick durchs Schlüsselloch: Papa im Flur, Brille, Schnurrbart, Daumen hoch, reglos|Daumen hoch
+profil|E10:10|zimmer|nah|Sein Profilbild auf dem Handy: genau dieselbe Haltung|Handy in der Rechten
+loch2|E11|flur|halb|Durchs Schlüsselloch: der Kopf dreht sich langsam ins Licht der Lampe|Daumen hoch
+half1|half|flur|halb|Das Gesicht hört in der Mitte auf. Dahinter sieht man die Tapete|
+flur3|E12|flur|weit|Weit durch den Flur: der halbe Mann lächelt die Tür an, seine Kante ist eine dunkle Fläche|Daumen hoch
+zurueck1|zurueck|zimmer|weit|Emil kriecht rückwärts bis ans Bett|Hände auf dem Teppich
+notruf1|N0|zimmer|halb|Er sitzt mit dem Rücken am Bett, das Handy am Ohr|Handy am Ohr
+da|D2|zimmer|halb|Emil flüstert, zittert, Atem steht in der Luft|Handy am Ohr
+notruf2|N1|zimmer|nah|Display: 110, Anrufzeit, Wellenlinie|Handy in der Rechten
+ruhig1|K2|flur|weit|Von der Seite durch den Flur: der halbe Mann spricht ganz nah an der Tür|flache Hand am Türblatt
+gibihn|N2|zimmer|weit|Emil klein vor dem Bett, die Tür groß, darunter der Schatten|Handy am Ohr
+nicht|D3|zimmer|halb|Er schreit in das Handy|Handy am Ohr
+wagen|N3|zimmer|weit|Von oben: der Junge am Bett, der Lichtstreifen an der Tür|Handy am Ohr
+keller1|schrei|schnitt|weit|Schnitt durchs Haus: im Keller hämmert Papa an die Eisentür, oben steht die Kopie vor dem Zimmer|Fäuste an der Eisentür
+boden|E13|zimmer|halb|Emil sieht zum Boden, dann zur Tür|Handy in der Rechten
+stimme|E13:5|zimmer|weit|Er legt sich hin und drückt das Ohr auf die Dielen|Hände flach auf dem Boden
+stimme2|E13:9|zimmer|halb|Das Ohr auf den Dielen: ein Schlag, dann nichts|Hände flach auf dem Boden
+klinke1|klinke|zimmer|halb|Die Türklinke geht langsam nach unten. Es ist abgeschlossen|
+spalt|E14|zimmer|nah|Unter der Tür zwei Schuhspitzen. Eine ist nur halb|
+zwei1|E14:6|schnitt|weit|Das ganze Haus: der halbe Papa vor der Tür, der andere unten im Keller|
+schlag1|schlag|schnitt|weit|Ein Schlag gegen die Kellertür, alle Lampen flackern|Fäuste an der Eisentür
+# ---- TEIL 2
+wach2|still2|zimmer|weit|Das Zimmer, Emil am Bett, das Display ist das einzige Licht|Handy in der Rechten
+sprach1|still2+2.0|zimmer|nah|Lange Reihe Sprachnachrichten, der Daumen tippt eine an|Daumen tippt
+gleich1|K2b|schnitt|weit|Beide im selben Bild: das Handy spricht, die Gestalt vor der Tür spricht, genau gleichzeitig|Handy in der Rechten
+gleich2|gleich|zimmer|halb|Emil starrt vom Handy zur Tür|Handy in der Rechten
+jede|E15:6|flur|weit|Flur: der halbe Mann steht reglos vor der Tür, der Mund klappt zu|
+nichtsneu|E16|zimmer|weit|Emil sieht über die Bettkante zur Tür|Handy in der Rechten
+gehoert|E16:8|zimmer|halb|Er versteht: es sind nur Aufnahmen|Handy in der Rechten
+aber|E17|zimmer|weit|Er richtet sich auf|Hand stützt sich aufs Bett
+neu1|E17:5|schnitt|weit|Im Keller: Papa lehnt an der Eisentür, hält sich die Stirn|Hand an der Stirn
+echt|E18|zimmer|halb|Emils Gesicht wird fest|Handy in der Rechten
+schatten1|still3|zimmer|weit|Boden vor der Tür: der Lichtstreifen wird dunkel|
+arm1|arm|zimmer|halb|Eine flache Hand schiebt sich unter der Tür durch, dann ein Ärmel|flache Hand auf den Dielen
+arm2|E19:3|zimmer|weit|Von oben: der Papierarm wird immer länger, tastet über den Teppich auf Emil zu|flache Hand auf dem Teppich
+stoss1|stoss|zimmer|weit|Der Arm schnellt vor. Emil springt zurück und stößt mit dem Knie an den Schreibtisch|Hand am Knie, Hand am Tisch
+pustet1|K3|flur|weit|Flur: die Gestalt liegt halb auf dem Boden, Mund am Türspalt|Hand flach auf dem Boden
+eis|E20|zimmer|halb|Eisblumen wachsen die Tür hinauf, die Vorhänge wehen|
+kalt|E20:5|zimmer|weit|Emil am Schreibtisch, sein Atem steht weiß im Zimmer|Hand am Tisch
+wahl0|wahl|zimmer|halb|Am Schreibtisch hebt er das Handy|Handy in der Rechten
+wahl1|wahl+1.7|zimmer|nah|Zitternder Daumen drückt auf Papa|Handy in der Rechten, Daumen drückt
+klingelt2|E21:1|zimmer|halb|Handy am Ohr, er sieht zur Tür|Handy am Ohr
+draussen|E21:7|zimmer|weit|Hinter dem Vorhang flackert blaues Licht. Er dreht sich zum Fenster|Handy in der Rechten
+griff|fenster|zimmer|halb|Seine Hand dreht den Fenstergriff und reißt das Fenster auf|Hand am Fenstergriff
+haus2|fenster+2.2|garten|weit|Haus von außen bei Nacht: oben geht das Fenster auf, darunter Carport und Rasen|Hand am Rahmen
+rasen1|E22:5|garten|weit|Emils Blick nach unten: Carportdach, Rasen, dort steht noch ein Papa|
+zwei2|E22:12|garten|halb|Emil am Fenster, starr|Hand auf der Fensterbank
+handyhoch|E23|garten|weit|Der auf dem Rasen hebt Papas Handy, das Display leuchtet auf|Daumen oben, Finger hinten
+licht1|E23:5|garten|halb|Das Licht fällt ihm von unten ins Gesicht|Handy in der Hand
+kante1|E24|garten|halb|Das halbe Gesicht von der offenen Seite, dahinter sieht man den Zaun|Handy in der Hand
+klammern1|E24:8|garten|nah|Klammern Reihe um Reihe, sie greifen ins Leere|
+suchen|E24:11|garten|weit|Er steht allein mitten auf dem Rasen, das Licht in der Hand|Handy in der Hand
+kipp1|kipp|garten|halb|Der Kopf kippt ruckartig hoch, genau zu Emil|Handy in der Hand
+lange|E25|garten|weit|Von oben über Emils Schulter: er steht unten und schaut|Hand auf der Fensterbank
+lernt|E25:7|garten|halb|Im halben Gesicht tauchen nacheinander Sommersprossen auf|
+sprossen|E25:11|garten|nah|Emils Sommersprossen|
+pyjama|E25:13|garten|halb|Emils Schlafanzug, Hand auf der Fensterbank|Hand auf der Fensterbank
+leberfleck|E25:15|garten|nah|Der Leberfleck an Emils Ohr|
+sagwas|K4|garten|weit|Er spricht nach oben, das Handy vor sich|Handy in der Hand
+nichts|E26|garten|halb|Emil presst die Lippen zusammen|Hand auf der Fensterbank
+schwarz|schwarz|schwarz|weit|Zehn Bilder Schwarz, kein Ton|
+renn1|renn0|strasse|weit|Volle Straße mit Laternen, Häusern, Autos: Emil sprintet barfuß auf uns zu|Handy links
+renn2|renn0+2.6|strasse|halb|Seitlich neben ihm her, die Hecken fliegen vorbei. Kein Atem in der Luft|Handy links
+barfuss|E27:3|strasse|halb|Die nackten Füße auf dem Asphalt|
+renn3|E27:4+.3|strasse|weit|Von hinten: hinter ihm huscht etwas seitwärts wie eine Krabbe über die Straße|Handy links
+schatten2|schatten|strasse|weit|Von oben unter der Laterne: sein Schatten hat nur eine Hälfte|
+wende1|E28|platz|weit|Der Lkw am Wendeplatz, Emil rennt darauf zu, die Fahrertür steht offen|
+tuer2|E28:7|platz|weit|Seitlich am Lkw entlang zur offenen Tür|
+kletter1|klettern|platz|halb|Er greift beide Haltegriffe und steigt hoch|beide Hände um die Griffstangen
+kletter2|klettern+2.8|kabine|weit|Von innen: er schwingt sich in die Kabine|Hand am Griff, Hand am Sitz
+zu1|E29:3|kabine|halb|Er zieht die Tür zu und drückt den Knopf|Daumen auf dem Türknopf
+spiegel1|still4|kabine|halb|Im Innenspiegel sieht man ihn nur zur Hälfte|
+still41|still4+1.6|platz|weit|Der dunkle Lkw. Von links und rechts läuft je ein Papa darauf zu|
+rums1|rums|kabine|weit|Fäuste schlagen links und rechts an die Scheiben|Fäuste am Glas
+machauf|P1|platz|weit|Von vorn durch die Scheibe: links Papa, rechts Papa, dieselben Worte|flache Hände auf dem Glas
+links2|E30|kabine|halb|Links Papa, heile Hälfte, Beule|Hand auf dem Glas
+rechts2|E30:1|kabine|halb|Rechts Papa, heile Hälfte, dieselbe Beule|Hand auf dem Glas
+dreisek|E30:6|kabine|weit|Aus der Koje: Emil zwischen beiden|Hände am Sitzrand
+ende21|ende2|platz|weit|Von hoch oben: der Lkw als einziger Gegenstand im Dunkel, zwei Gestalten daran|
+# ---- TEIL 3
+daumen1|daumen|kabine|weit|Aus der Koje: Emil hebt das Handy, beide Papas hängen an den Scheiben|Handy links, Daumen darüber
+huelle|E31:2|kabine|nah|Das Handy von hinten: schwarze zerkratzte Hülle mit Lkw-Aufkleber|Daumen oben, Finger hinten
+spielt|E31:7|kabine|halb|Er tippt eine Sprachnachricht an|Daumen tippt
+mit1|K0b|kabine|halb|Rechts bewegen sich die Lippen genau mit|Hand auf dem Glas
+mit2|E32|kabine|weit|Links schüttelt Papa den Kopf, rechts redet der andere stumm weiter|Hände auf dem Glas
+scheibe1|E33|kabine|weit|Emil streckt das leuchtende Handy an die rechte Scheibe|Handy flach an der Scheibe
+andere|E33:7|kabine|halb|Das Licht fällt auf die andere Seite: da ist keine. Dahinter sieht man die Bäume|
+nurklam|E33:17|kabine|nah|Klammern greifen ins Leere|
+klapp1|klapp|platz|weit|Die Gestalt klappt sich zusammen wie ein Buch und huscht seitwärts davon|
+flieht|E34:2|platz|weit|Sie krabbelt am Auflieger entlang nach hinten ins Dunkle|
+lang1|lang|platz|weit|Der ganze Lkw von der Seite: sie zieht sich lang an der Wand hoch, der Rücken wölbt sich über das Dach|
+dach1|dach|kabine|weit|Innen drückt sich das Dach ein, Schritt für Schritt von rechts nach links|
+still51|still5|kabine|halb|Emil sieht nach oben. Nichts|
+kopf1|kopf|kabine|weit|Ein halbes Gesicht fällt kopfüber von oben vor die Frontscheibe, das Glas reißt|Finger auf dem Glas
+leer1|leer|kabine|weit|Die Scheibe ist leer. Die Risse bleiben|
+papa1|P2|kabine|halb|Links sieht Papa ihn an, Tränen in den Augen|Hand auf dem Glas
+neu2|E35|kabine|halb|Emil zieht den Knopf links hoch|Daumen und Finger am Türknopf
+auf1|auf|kabine|weit|Papa fällt ins Fahrerhaus, zieht die Tür zu, sie umarmen sich|Hand am Türgriff, Hände auf dem Rücken
+umarm1|P3|kabine|halb|Papa hält Emil im Arm und spricht außer Atem|Hände auf dem Rücken
+selbst|P3:7|kabine|weit|Beide klein zwischen den Sitzen, durch die gesprungene Scheibe der leere Platz|Hände auf dem Rücken
+gewendet|P4|land|weit|Vortag, Abendlicht, Landstraße: der Lkw wendet|Hände am Lenkrad
+klopf1|klopf|kabine|weit|Beide fahren herum: es klopft rechts, tiefer unten|
+junge1|E36:3|platz|weit|Außen an der rechten Tür zieht sich ein schmaler Junge hoch|Hände an Griff und Fensterkante
+junge2|E36:13|kabine|halb|An der Scheibe: Emils Schlafanzug, Emils Sommersprossen|Finger über der Fensterkante
+junge3|E36:17|kabine|halb|Er hat nur eine Hälfte. Er lächelt|Finger über der Fensterkante
+code2|P5|kabine|halb|Papa fragt über Emils Kopf hinweg|Hand am Lenkrad
+antwort|E37|kabine|weit|Vom Armaturenbrett: Papa, Emil im Schatten, draußen der halbe Junge|
+dann|E37:7|kabine|halb|Papa sieht langsam zu Emil neben sich. Auch von ihm sieht er nur eine Hälfte|
+licht2|D4|kabine|halb|Emil schreit|Hand hält sich am Sitz
+schalter1|schalter|kabine|nah|Papas Finger drückt den Schalter am Armaturenbrett|Zeigefinger auf dem Schalter
+fern1|E38:2|platz|weit|Von vorn: Fernlicht und Arbeitsscheinwerfer springen an|
+fern2|E38:4|platz|weit|Von oben: der Lkw als einzige helle Insel in der Nacht|
+rollt1|licht|platz|weit|Der halbe Junge im Licht, seine Ränder werden braun|
+rollt2|E39:6|platz|halb|Er rollt sich ein wie ein brennendes Foto|
+hand1|E39:10|kabine|halb|Drinnen hält sich Emil die Hand vor die Augen|Hand vor dem Gesicht
+asche1|E39:14|platz|weit|Asche schwebt, Klammern klappern auf den Asphalt|
+vorbei1|D5|kabine|weit|Aus der Koje: beide allein, vor der Scheibe Licht und Asche|Papas Hand auf Emils Rücken
+vorbei2|P6|kabine|halb|Papa lächelt müde, die Hand auf Emils Rücken|Hand auf dem Rücken
+inne1|inne|kabine|halb|Die Hand hält inne|Hand auf dem Rücken
+kalt2|P7|kabine|weit|Papa sieht ihn an. Nur vor Papas Mund steht Atem|Hand auf dem Rücken
+klingel1|klingel|kabine|halb|Das Handy in Emils Hand klingelt und leuchtet|Handy links
+papasH|E40:10|kabine|nah|Schwarze Hülle, Lkw-Aufkleber, Display: Großer ruft an, mit Emils Foto|Handy links
+nimmt1|nimmt|kabine|weit|Papa nimmt ihm das Handy langsam aus der Hand, ohne wegzusehen|Übergabe: erst greift Papa, dann lässt Emil los
+echt1|D6|zimmer|weit|Der echte Emil in seinem Zimmer hinter der verschlossenen Tür, Handy am Ohr|Handy mit grüner Hülle in der Rechten
+echt2|D6:7|zimmer|halb|Er flüstert. Vor seinem Mund steht Atem|Handy am Ohr
+starr1|starr|kabine|halb|Papas Gesicht. Nichts bewegt sich darin|Handy am Ohr
+fenster2|E41|garten|weit|Rückblende: Emil am Fenster, unten hebt die Gestalt den Kopf|Hand am Rahmen
+fenster3|E41:10|garten|weit|Er springt nicht. Er zieht das Fenster zu|Hand am Fenstergriff
+fasst1|E42|kabine|halb|Emils Finger tasten von der Schläfe zur Nase zur Mitte|Fingerkuppen auf der Haut
+kante2|E42:7|kabine|nah|Die Finger finden eine Kante, darunter klicken Klammern|Fingerkuppen an der Kante
+gelernt|kante+.3|kabine|weit|Vom Armaturenbrett: Papa rückt langsam ab, Emil starrt auf seine Finger|Hand am Lenkrad
+geglaubt|E43:6|strasse|weit|Rückblende: die leere Straße, der rennende Junge, daneben sein halber Schatten|
+haelfte|E44|platz|weit|Von außen durch die Frontscheibe: Papa und der Junge nebeneinander|
+mund1|E44:6|kabine|halb|Er öffnet den Mund|
+stimme2|K2c|kabine|halb|Heraus kommt Papas Stimme|
+haelt1|haelt|kabine|halb|Er hält sich den Mund zu, Tränen laufen|Hand auf dem Mund
+schalt2|E45|kabine|weit|Papas Hand am Schalter der Innenleuchte, sie zittert|Finger am Schalter
+drei2|E45:6|kabine|halb|Papas Gesicht und seine Hand am Schalter|Finger am Schalter
+klick1|klick|kabine|weit|Klick. Volles Licht: Emils Gesicht hört in der Mitte auf|Finger am Schalter
+reiss1|reiss|kabine|halb|Die Klammern gehen auf, der Mund reißt bis zum Ohr|
+ende1|ende|platz|weit|Der Lkw allein am Wendeplatz, die Innenleuchte flackert. „Ab wann warst du nicht mehr du?“|
+ende3|ende+3.4|kabine|weit|Leere Kabine, das Handy am Boden: „Großer ruft an“|
