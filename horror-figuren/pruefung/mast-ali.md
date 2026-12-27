@@ -1,6 +1,6 @@
 # Der Mast im Wald: Alis Auftrag vom 27.12. (Kennwort sirene)
 
-Grundlage: fertiger Film @9068fbb, 2:04. **Grafikstil, Charaktere, Atmosphäre, Kameraperspektive und Handlung bleiben. Nur die genannten Punkte ändern, diese aber überall im Film.** Zeiten gelten für die alte Fassung.
+Grundlage: fertiger Film @9068fbb, 2:04. **Grafikstil, Charaktere, Atmosphäre, Kameraperspektive und Handlung bleiben. Nur die genannten Punkte ändern, diese aber überall im Film.** Zeiten gelten für die alte Fassung. Voller Wortlaut: `pruefung/mast-ali-original.md`.
 
 ## Alis Punkte (vollständig) und was ich im Bild sehe
 
