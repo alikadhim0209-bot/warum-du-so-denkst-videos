@@ -90,7 +90,7 @@ module.exports = (S, T) => {
       const u = gl(k.t / .3), tast = Math.sin(k.t * 15) * 26 * u, hx = mix(1330, 1060, u) + tast, hy = mix(y + 60, 790, u) + Math.abs(Math.sin(k.t * 15)) * -16;
       const brief = (x, yy, r, f2, m) => { c.save(); c.translate(x, yy); c.rotate(r * D); shape(c, rr(-250, -150, 500, 300, 8), f2, { lw: 8, shW: 30 }); if (m) { shape(c, rr(150, -120, 70, 84, 3), m, { lw: 5, sh: false }); for (const q of [-10, 24, 58]) line(c, [[-60, q], [130 - q, q]], 7, '#6a6f94'); } else line(c, [[-246, -146], [0, 20], [246, -146]], 7); c.restore(); };
       brief(470, 1040, -9, '#f7efe0', '#e2453a'); brief(1450, 1060, 7, '#dfeaf6'); brief(960, 1050 + tast * .15, 2 + tast * .1, '#fff8ea', '#4db4ff');
-      c.translate(1920, 0); c.scale(-1, 1); const sx = 1400, sy = y + 40, dx = hx - sx, dy = hy - sy, L = Math.hypot(dx, dy), w = Math.atan2(dy, dx); c.save(); c.beginPath(); c.rect(-20, y - h + 6, 1960, 1200); c.clip(); c.translate(sx, sy); c.rotate(w); shape(c, rr(-160, -92, L + 60, 184, 34), '#3f6fc0', { lw: 14, shW: 44 }); ['#d23b2f', '#3f9b57', '#f0b92e'].forEach((q, i) => { c.fillStyle = q; c.fillRect(L - 330 + i * 62, -86, 34, 172); }); shape(c, rr(L - 108, -98, 34, 196, 14), shade('#3f6fc0', -.18), { lw: 10, sh: false }); c.restore();
+      c.translate(1920, 0); c.scale(-1, 1); const sx = 1400, sy = y + 40, dx = hx - sx, dy = hy - sy, L = Math.hypot(dx, dy), w = Math.atan2(dy, dx); c.save(); c.beginPath(); c.rect(-20, y - h + 6, 1960, 1200); c.clip(); c.translate(sx, sy); c.rotate(w); shape(c, rr(-160, -92, L + 60, 184, 34), '#3f6fc0', { lw: 14, shW: 44 }); ['#d23b2f', '#3f9b57', '#f0b92e'].forEach((q, i) => { if (L - 330 + i * 62 < -140) return; c.fillStyle = q; c.fillRect(L - 330 + i * 62, -86, 34, 172); }); shape(c, rr(L - 108, -98, 34, 196, 14), shade('#3f6fc0', -.18), { lw: 10, sh: false }); c.restore();
       c.save(); c.translate(hx - Math.cos(w) * 40, hy - Math.sin(w) * 40); c.rotate(w - Math.PI / 2 + tast * .004); c.scale(-4.6, 4.6); HA.teile(c, HA.seite('open', false), 'DKRMZP', k.E.cast.du.skin, false); c.restore(); });
   });
 
@@ -146,7 +146,7 @@ module.exports = (S, T) => {
 
   // 11 Frau Becker in ihrer Tuer, Lockenwickler, Tasse: denkt kurz nach, schuettelt den Kopf · Mama davor, DU hinter Mama · Lampe in der Diele
   const HB = [2.98, -9.95], MB = [2.1, -10.7], MB2 = [1.95, -10.42], DB = [2.1, -9.3];
-  const tasse = { R: { p: 'tasse' } }, TA = [-.1, .42, 'griff', 0, 'front', undefined, .55], TR = [.1, .9, 'relax'];
+  const tasse = { R: { p: 'tasse' } }, TA = [.42, .4, 'griff', 0, 'front', undefined, .45], TR = [.1, .9, 'relax'];
   S(5, 'e11_flur_tk', f('flur_tk_c_becker'), k => {
     const n = k.w('Nein'); k.weg([0, .4, 'lin']); k.hand(3, .8); k.sfx('stoff', .1, .3); const t = becker(k);
     beckerin(k, HB, { zu: MB, arms: { R: TA, L: TR }, hold: tasse, emo: [[0, 'confused'], [n - .1, 'deadpan']], tilt: [[0, 6], [n - .1, 6], [n + .05, -4], [n + .22, 4], [n + .4, 0]], look: [0, -.1] }); t.davor();
@@ -172,7 +172,7 @@ module.exports = (S, T) => {
   // 14 Frau Becker zeigt mit dem Finger an Mama vorbei auf DU · Mama folgt dem Finger · DU erstarrt, nur die Augen wandern vom Finger zu Mama
   S(6, 'e11_flur_tk', f('flur_tk_c_becker'), k => {
     const i = k.w('Ihr'); k.weg([.4, .8, 'lin']); k.hand(3, .8); k.sfx('stoff', i - .1, .4); const t = becker(k);
-    beckerin(k, HB, { zu: MB, arms: [[0, { R: TA, L: TR }], [i - .4, { R: TA, L: [.95, .16, 'point', 0, 'front', undefined, .5] }]], greif: { L: { welt: [2.74, -9.6, .87], k: [[i - .4, 0], [i - .1, 1]] } }, tiefe: -1.2, hold: tasse, emo: 'deadpan', look: [[0, 0, 0], [i - .3, 0, 0], [i - .15, -.7, .2]] }); t.davor();
+    beckerin(k, HB, { zu: MB, arms: [[0, { R: TA, L: TR }], [i - .4, { R: TA, L: [.74, .1, 'point', 0, 'front', undefined, .3] }]], tiefe: -1.2, hold: tasse, emo: 'deadpan', look: [[0, 0, 0], [i - .3, 0, 0], [i - .15, -.7, .2]] }); t.davor();
     mama(k, MB, { zu: HB, kopf: [[0, 0], [i - .1, 0], [i + .3, 58]], talk: false, arms: 'down', emo: [[0, 'curious'], [i + .2, 'surprised']] });
     du(k, DB, { blick: -122, talk: false, arms: 'behind', emo: [[0, 'smile'], [i, 'c15_starr']], look: [[0, .5, -.1], [i, .5, -.1], [i + .12, .1, .3], [i + .55, .1, .3], [i + .66, .8, -.2]], noblink: 1 });
   });
@@ -201,13 +201,13 @@ module.exports = (S, T) => {
   // 16 DU auf dem Bett, Paket auf dem Schoss, Haende an den Seiten, Fuesse haengen · Blick auf den Karton, bei „Dann geht er“ hoch ins Leere · Licht wandert · Uhr, Atem
   S(7, 'e11_klein_zimmer', f('klein_zimmer_kreis'), k => {
     const g = k.w('geht'); k.weg([.18, .5, 'lin']); k.hand(2.5, .6); k.mood('m_abschied'); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('raum', 0, .6, { was: 'r_wohnung' }); k.sfx('r_uhr', 0, .35, { dist: 4 }); k.sfx('atem', g + .5, .35, { dist: 2 });
-    sitzt(k, { emo: 'worried', look: [[0, 0, .8], [1.9, 0, .8], [2.1, .35, .5], [g - .1, .35, .5], [g + .1, .1, -.1]], pitch: [[0, .5], [g, .5], [g + .5, .1]], lean: [[0, 3], [g + .3, 3], [g + .9, 0]] }); mond(k); sonne(k, .34, 0); staub(k, [-1.4, 1], [-2.6, -.6], 30, [.4, 1.7]);
+    sitzt(k, { blick: 6, emo: 'worried', look: [[0, 0, .8], [1.9, 0, .8], [2.1, .35, .5], [g - .1, .35, .5], [g + .1, .1, -.1]], pitch: [[0, .5], [g, .5], [g + .5, .1]], lean: [[0, 3], [g + .3, 3], [g + .9, 0]] }); mond(k); sonne(k, .34, 0); staub(k, [-1.4, 1], [-2.6, -.6], 30, [.4, 1.7]);
   });
 
   // 17 „Drei Jahre und einen Tag.“ DU dreht den Kopf zur Wand, dahinter packt Nils leise sein Werkzeug ein · Augen zuerst, dann der Kopf · Hammer, Schublade gedaempft
   S([7, 'Drei'], 'e11_klein_zimmer', f('klein_zimmer_kreis'), k => {
     k.weg([.5, .4, 'lin']); k.hand(2.5, .6); for (const [n, t, v] of [['ablegen', .1, .5], ['schublade', .75, .45], ['ablegen', 1.45, .45], ['holz', 1.95, .4]]) k.sfx(n, t, v, { dumpf: .8, dist: 5 });
-    sitzt(k, { emo: 'worried', look: [[0, 0, .3], [.2, 0, .3], [.32, .8, -.1]], kopf: [[.3, 0], [.95, 52]] }); mond(k, [.1, 1.45, 1.95]); sonne(k, .34, .3); staub(k, [-1.4, 1], [-2.6, -.6], 30, [.4, 1.7]);
+    sitzt(k, { blick: 6, emo: 'worried', look: [[0, 0, .3], [.2, 0, .3], [.32, .8, -.1]], kopf: [[.3, 0], [.95, 52]] }); mond(k, [.1, 1.45, 1.95]); sonne(k, .34, .3); staub(k, [-1.4, 1], [-2.6, -.6], 30, [.4, 1.7]);
   });
 
   // 18 Enger, nur Gesicht, Haende, Karton: Die Haende rutschen nach und greifen enger, die Schultern gehen hoch · nur Angst, bei „kurz“ die Augen kurz zu, danach auf den Karton · langsam heran · Karton knarrt, Herz leise
@@ -229,7 +229,7 @@ module.exports = (S, T) => {
   S([9, 'steckst'], 'e11_flur_tk', f('flur_tk_c_klinke'), k => {
     const z = k.w('Klinke') + .3; k.weg([0, .45, 'lin']); k.hand(3, .8); k.sfx('klinke_einstecken', z, 1, { dist: 1.5 }); k.sfx('stoff', .1, .3);
     dutuer(k, { auf: .8, oeffnet: 'innen' }); const t = kammer(k, { klinke: [[z - .12, 0], [z, 1, 'lin']] });
-    t.figur('du', { welt: [[0, KX - .16, KY + .16], [.35, KX, KY, 'sanft']], blick: -14, ruhig: true, talk: false, sp: { aermel: 3 }, legs: [[0, 'walk'], [.35, 'stand']], arms: { L: [.2, .5, 'pinz', 0, 'front', undefined, .5], R: UNTERM }, hold: k.t < z - .1 ? { R: PAKET, L: { p: 'klinke' } } : { R: PAKET }, greif: hand(k, t, .3, z - .15), emo: [[0, 'worried'], [z, 'determined']], look: [0, .4] }); t.davor();
+    t.figur('du', { welt: [[0, KX - .16, KY + .16], [.35, KX, KY, 'sanft']], blick: -14, ruhig: true, talk: false, sp: { aermel: 3 }, legs: [[0, 'walk'], [.35, 'stand']], arms: { L: [.2, .5, 'pinz', 0, 'front', undefined, .5], R: UNTERM }, hold: k.t < z - .1 ? { R: PAKET, L: { p: 'klinke', innen: true } } : { R: PAKET }, greif: hand(k, t, .3, z - .15), emo: [[0, 'worried'], [z, 'determined']], look: [0, .4] }); t.davor();
   });
 
   // 21 „Die letzte freie Tuer“: DU haelt die Klinke fest und sieht ueber die Schulter zurueck zur Tuer hinten links · nur Augen und Kopf · Stille, eine Diele
