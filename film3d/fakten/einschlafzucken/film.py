@@ -220,7 +220,7 @@ def s6(t):
     takt(bew); kamera([(1, (-.50, -.66, 1.80), (.0, -.02, 1.70)), (ra, (-.52, -.64, 1.66), (.0, .0, 1.60)), (rm+3, (-.62, -.72, 1.42), (.0, .0, 1.36)), (be-6, (-.70, -.86, 1.12), (-.05, -.0, 1.02)), (be+3, (-.84, -1.12, .92), (-.12, -.10, .74)), (t.N, (-.80, -1.14, .90), (-.12, -.12, .73))], 46, hand=.5)
 def s7(t):
     import bpy; anfang(); tr, fl = t.wort('tritt'), t.wort('fliegt'); k = Glas(); licht_nacht(.9); D = fensterbein(k, 'L', mitte_u=.62); halb = bettgestell(False); w = mat('beinhaut', '#dfa283', .48, sss=.12, sss_r=.008, relief=.12, korn=140, fleck=.2, fleck_farbe='#d18c70'); rd = mat('hautrand', '#ffcf9a', .4, lack=.4); b = _netz('bein', D['V'], D['T'].tolist(), [w, rd]); b.data.polygons.foreach_set('material_index', D['mi'].astype('i4')); mus = Muskeln(k, seiten='L', nur='rectus vastL vastM addu beugA beugI'.split()); mo = mus.obj(); kn = [(_netz('kn', v, f, knochen_mat()), v)+k.gewicht(v) for v, f in knochen(k, Wirbel_(k))[:3]]; [att(q[0], 'schnitt', np.zeros(len(q[1]))) for q in kn]
-    a = tr-2; hoch = lambda f: raus(f, a, a+6)-.55*ez(f, a+9, a+22)+.05*wipp(f, a+6, 5, 6); y_ = LIEGE-.088
+    a = tr-2; hoch = lambda f: raus(f, a, a+6)-.98*ez(f, a+8, a+19)+.05*wipp(f, a+6, 5, 6); y_ = LIEGE-.088
     def K_(f): h = hoch(f); return k.pose(bein_L=(.05, -.46-.10*h-.012*math.sin(f*.3), -1), knie_L=(.05, .44-1.10*h, -1), ort=(-.10, y_, 0), hand_L=None)
     from scipy.ndimage import gaussian_filter, minimum_filter; dk = Decke(oben=.52, unten=-.12, breite=.70); wi, ww = D['wi'], D['ww']; ho0 = None; r1 = rausch(3, 6, 3, 8)
     HH = {}; alt = None; v = 0.
@@ -233,7 +233,7 @@ def s7(t):
         K = K_(f); h = puls(f, a-1, 3, 12); setz(b, k.lbs(D['V'], wi, ww, K)); setz(mo, mus.form(K, {n: 1.25*h for n in ('rectus.L', 'vastL.L', 'vastM.L')}, .25*(1-h))); mus.wert(mo, 'an', lambda n: .55*h if n[:4] in ('rect', 'vast') else 0)
         for o, V, i_, w_ in kn: setz(o, k.lbs(V, i_, w_, K))
         V = dk.V(HH[min(f, fw)]); x = max(0, f-fw)/24; q = ez(f, fw, fw+9); c = V.reshape(-1, 3).mean(0)
-        if x > 0: ph = f*.42; U = V-c; U[..., 1] = U[..., 1]*(1-.45*q)+q*(.07*np.sin(U[..., 0]*6+ph)+.06*np.sin(U[..., 2]*7-ph*1.1)+.10*(U[..., 0]**2+U[..., 2]**2)/.3*math.cos(ph*.5)); R = achsdreh((.5, .1, 1), -.42*q*math.sin(min(x, 1.6)*1.5)); V = U@R.T+c+A([-(.18*x+.42*x*x), -(1.05*(1-math.exp(-3.6*x))-.42*x), -.10*x])
+        if x > 0: ph = f*.42; U = V-c; U[..., 1] = U[..., 1]*(1-.45*q)+q*(.07*np.sin(U[..., 0]*6+ph)+.06*np.sin(U[..., 2]*7-ph*1.1)+.10*(U[..., 0]**2+U[..., 2]**2)/.3*math.cos(ph*.5)); R = achsdreh((.5, .1, 1), -.42*q*math.sin(min(x, 1.6)*1.5)); V = U@R.T+c+A([-(.15*x+.24*x*x), -(1.05*(1-math.exp(-3.6*x))-.66*x), -.10*x])
         setz(dk.o, V)
     dk.bauen(dk.V(HH[1])); takt(bew); wa = box((6, .05, 6), (-2.2, 0, 1), mat('wand', '#26498c', .8, relief=.1, korn=20), 0); wa.rotation_euler = (0, 0, PI/2); liegend([o for o in bpy.context.scene.objects if o.type != 'CAMERA']); from common import area; q = area((.2, -1.9, 1.3), (.55, 0, .1), .8, 30, (1, .9, .8), 'beinlicht'); q.visible_camera = False
     kamera([(1, (-.42, -1.02, .92), (.50, .0, .06)), (a, (-.40, -.98, .88), (.50, .0, .08)), (a+9, (-.74, -1.50, 1.02), (.40, .0, .36)), (t.N, (-.66, -1.36, .92), (.42, .0, .28))], 40, hand=.8)
