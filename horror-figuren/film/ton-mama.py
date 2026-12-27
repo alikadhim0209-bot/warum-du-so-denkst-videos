@@ -60,7 +60,7 @@ def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
 RAUM = {'haus': (.9, 3600, .20), 'zimmer': (.45, 4200, .12), 'schrank': (.16, 2600, .10), 'draussen': (.7, 2600, .06), 'auto': (.12, 3400, .10), 'bruecke': (1.5, 2400, .10)}; _r = {}   # Nachklang s, Helligkeit, Anteil
 ORT = {**{b: 'haus' for b in 'KUECHE FLUR TREPPE BLICK_KUECHE HANDY1 HANDY2 HANDY3 RUECKEN_NAH PFANNE UMDREHEN GESICHT RENNEN_FLUR'.split()}, **{b: 'zimmer' for b in 'ZIMMERTUER SCHRANK SCHRANK_ZU FINGER HERAUS ZURUECK ZWEITE STARREN FENSTER'.split()}, **{b: 'schrank' for b in 'IM_SCHRANK LAMELLEN_INNEN HALS'.split()},
        **{b: 'auto' for b in 'HECK HECK_SPRUNG WAGEN_INNEN DECKE KRALLEN FUNK FAHRERSITZ LOSFAHREN FUNKGERAET FAHREN LENKRAD WALD_NEBEN'.split()}, **{b: 'bruecke' for b in 'BRUECKE_WEIT BRUECKE_STEHT GEISEL AUSSTEIGEN POLIZEI_BRUECKE DROEHNEN UMARMUNG KOMMT_ZU_DIR GEPACKT FEUER FEUER_STILL TRAEGER FLUSS SCHLUSS'.split()}}
-EORT = dict(SUMMEN='haus', BRUELLEN='draussen', TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', GURT='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
+EORT = dict(SUMMEN='haus', BRUELLEN='draussen', ABFAHRT='auto', TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', GURT='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
 def szene(t): z, n = altz(N_(t)); return n or next((b['bild'] for b in reversed(P['bilder']) if b['a'] <= z + .01), '')
 def wo(t): n = szene(t); return EORT.get(n) or ORT.get(n, 'draussen')
 def fahne(ort, seite):
@@ -206,7 +206,7 @@ for a in (-3.6, -2.5, -1.3): G(e('gehoben', 0, a), K('schaufel_erde_%d' % (3 + (
 G(e('gehoben'), K('stoff', 0, 1.5), .14); G(e('wagentuer'), K('autotuer_2'), .34, .1, .8)
 # Fahrt: tiefer Motor nur im Wagen, unter den Stimmen kaum da
 def motor(a, b, g, hi=260, von=0, ein=.5, aus=.6): flaeche(a, b, 'auto_innen', g, 35, hi, von, ein, aus)
-motor(e('wagen_faehrt'), e('bremst', 0, .4), .050); G(e('wagen_faehrt'), K('motor_start_1', .4, 3.0, hi=1400, aus=1.2), .15)
+motor(I('ABFAHRT', 3.05), e('bremst', 0, .4), .050); G(I('ABFAHRT', 2.9), K('motor_start_1', .4, 3.0, hi=1400, aus=1.2), .19)
 G(e('hocke'), K('atem_mann', 0, 1.3, hi=900, tempo=.75), .05); G(e('springt'), schlag(70, .4, .05), .10); G(e('springt', 0, .1), K('wind', 6, 7.0, 150, 1100, ein=.5, aus=.1), .12)
 G(e('dach_knall'), K('blech', .95, 1.9, aus=.4), .70); G(e('dach_knall'), schlag(44, 1.4, .3), .42)
 s, t = alle('schlingern'); G(s, K('reifen', 1.6, 4.4, hi=3000, aus=.2), .22, -.3); G(s + 3.1, K('reifen', 2.3, 4.3, hi=2600, tempo=1.12, aus=.2), .20, .3)
@@ -294,7 +294,7 @@ def jagdlaut(a, b, g, von=0, hi=6000, nahbei=3.0, name='jagdlaute'):
     y = y[:m]; k = np.arange(m)/SR + a; b_ = np.arange(int(a*30), int(b*30) + 2); d = [WEG.get(int(j)) for j in b_]; letzt = next((v for v in d if v), (6., 0.)); D_ = []
     for v in d: letzt = v or letzt; D_.append(letzt)
     gn = np.interp(k*30, b_, [min(1.4, (nahbei/max(1., v[0]))**1.1) for v in D_]); pn = np.interp(k*30, b_, [v[1]*.75 for v in D_]); y = raute(y*gn, .25, .35); w = np.stack([y*np.sqrt((1 - pn)/2)*1.414, y*np.sqrt((1 + pn)/2)*1.414], 1)*g; i = int(a*SR); fx[i:i + m] += w[:max(0, N - i)].astype(F4)
-jagdlaut(e('doppel_rennt'), e('doppel_rennt', 1), .30, 0); jagdlaut(e('wagen_faehrt', 0, .5), 254.4, .34, 3, 2400, 4.5); jagdlaut(302.4, 307.6, .26, 6, 4200); jagdlaut(420.9, 431.2, .30, 1.5, 2200, 3.5); jagdlaut(505.0, nach(I('KAMPF', 0), 1.0), .34, 4)
+jagdlaut(e('doppel_rennt'), e('doppel_rennt', 1), .30, 0); jagdlaut(I('ABFAHRT', 3.6), 254.4, .34, 3, 2400, 4.5); jagdlaut(302.4, 307.6, .26, 6, 4200); jagdlaut(420.9, 431.2, .30, 1.5, 2200, 3.5); jagdlaut(505.0, nach(I('KAMPF', 0), 1.0), .34, 4)
 # ---------------------------------------------------------------- Haus: Treppe, Tuer, Schrank, Seitschritte
 for l in (.45, .95): schritt(I('TREPPE_HOCH', l), 'holz', .10)
 for l in (1.45, 1.75, 2.05, 2.35): schritt(I('TREPPE_HOCH', l), 'holz', .13)
@@ -305,6 +305,12 @@ for i, l in enumerate((.35, 1.0, 1.95, 2.55, 3.35, 3.95, 4.5, 5.35)):
     if i > 1: G(I('TUER_ZU', l + .06), K('diele_knarrt', (.0, .85)[i % 2], (.5, 1.3)[i % 2], 200, 3600, tempo=1.15, aus=.15), .10); G(I('TUER_ZU', l + .03), K('klinke_ruettelt', .1*i, .1*i + .22, 400, 4500, aus=.08), .10, .1)
 for l in (3.86, 4.42): schritt(I('TUER_ZU', l), 'holz', .09)
 G(I('TUER_ZU', 1.7), K('stoff', .4, 1.4), .09); G(I('TUER_ZU', 2.75), K('stoff', 0, 1.0), .11); jagd_ = K('monster-zombie_ruhig_2', 0, 4.6, 80, 1100, tempo=.9, aus=.6); G(I('TUER_ZU', .9), jagd_, .20, -.05, 1.4)
+# Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
+for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.35, .09, .3), (.72, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
+autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
+for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.55, .12, .25), (2.05, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
+autotuer_zu(I('ABFAHRT', 2.49), .50, -.2, nass=.6); autotuer_zu(I('ABFAHRT', 2.74), .44, .25, nass=.6); G(I('ABFAHRT', 3.0), K('taxi_gurt_klickt', .20, .47, aus=.04), .13, -.2, .3); G(I('ABFAHRT', 3.2), K('taxi_gurt_klickt', .20, .47, aus=.04), .11, .2, .3)
+G(I('ABFAHRT', 3.42), K('reifen', 3.0, 4.1, hi=2600, ein=.05, aus=.3), .20); G(I('ABFAHRT', 3.5), K('stoff', 0, 1.4), .09); flaeche(I('ABFAHRT', .2), I('ABFAHRT', 6.4), 'regen_fenster', .012, 350, 3200, 5, .8, 1.2)
 G(I('SCHRANK_REIN', .52), K('alltag-treffer_tief', 0, .3, hi=2200), .06, .3); G(I('SCHRANK_REIN', 2.45), K('tuer_knarrt', 2.6, 3.4, 200, 3000, aus=.25), .11, .25); G(I('SCHRANK_REIN', 3.22), K('tuer_zu', hi=1600), .07, .2); G(I('SCHRANK_REIN', 2.92), K('alltag-treffer_tief', 0, .3, hi=2200), .06, -.3); G(I('SCHRANK_REIN', 2.99), K('tuer_knarrt', .5, 1.3, 200, 2800, tempo=1.05, aus=.3), .11, -.3); G(I('SCHRANK_REIN', .75), K('tuer_knarrt', 1.4, 2.1, hi=2600, tempo=1.05, aus=.2), .13, .2)
 for l, g in ((.30, .08), (.75, .08), (1.60, .15), (2.05, .15)): schritt(I('SCHRANK_REIN', l), 'holz', g, .05, 3000)
 G(I('SCHRANK_REIN', 1.0), K('stoff', 0, 1.5), .11); G(I('SCHRANK_REIN', 1.7), K('vorhang_2', 0, 1.4, hi=3500), .08); G(I('SCHRANK_REIN', 2.5), K('alltag-stoff_jacke', 0, 1.0, 200, 3800), .10, -.2)
