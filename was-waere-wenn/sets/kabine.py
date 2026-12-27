@@ -148,5 +148,5 @@ if 'b' in ansicht:
         if o.name.startswith('sterne'): o.rotation_euler = (0, 0, math.pi)
     point(0, -.35, Z + HOCH - .30, 4, '#ffd9a0', .12); area(0, -.7, Z + .9, .4, 3, '#ffcf90', (0, 0, 0))
     nacht(.42, .3)
-    camera((.46, .52, Z + 1.36), (-.04, -3.6, Z + .02), 18)
+    camera((.46, .52, Z + 1.36), (-.04, -3.6, Z + .24), 18)
     render('kabine', 'b', {'fahrer': (0, .02, Z), 'sitz': (0, .02, Z + .5), 'rad': (0, -.50, Z + .80), 'gasse': (0, -7.5, 0)}, samples=64 if FIN else 14, exposure=.42)

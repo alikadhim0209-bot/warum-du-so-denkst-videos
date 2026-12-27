@@ -123,7 +123,7 @@ Dazu `bewegungsprobe.mp4`: 8 s, 60 Bilder/s, stumm, aus dem Hook.
 
 **Neu rechnen**
 ```
-python3 sets/maisnacht.py --final      # ebenso sets/kabine.py, sets/festplatz.py (je Ansicht 2 bis 4 min)
+python3 sets/maisnacht.py --final      # ebenso sets/kabine.py, sets/festplatz.py (je Ansicht 7 bis 12 min)
 python3 ep12-gedanken/probe/zeiten.py  # stumme Platzhalter-Zeiten, keine Aufnahme
 V2=1 node engine/cli.js still ep12-gedanken 'hook#1@1' --out bild.png      # ebenso regel#1@1, dreissigmeter#1@2, hochgucken#1@1
 python3 ep12-gedanken/probe/kulissen/zeiten.py; V2=1 FPS=60 node engine/cli.js still ep12-gedanken/probe/kulissen 'kulissen#1@1' --out bild.png   # 1/2 Kabine, 3/4 Festplatz
@@ -134,7 +134,9 @@ python3 ep12-gedanken/probe/bewegung/zeiten.py
 node ep12-gedanken/probe/bewegung/papa.js                               # Papa als Bildfolge, sitzt spaeter als Tafel in der Kabine
 python3 sets/maisfahrt.py --bahn                                        # Orte von DU und Lampen je Bild
 python3 sets/maisfahrt.py --bilder 0 480 --mass 0.6667 --spp 6          # 480 Einzelbilder, rund 12 s je Bild, fertige werden uebersprungen
-V2=1 FPS=60 node engine/render.js ep12-gedanken/probe/bewegung --jobs 1 --crf 18 --out ep12-gedanken/bewegungsprobe.mp4
+V2=1 FPS=60 node engine/render.js ep12-gedanken/probe/bewegung --jobs 1 --crf 6 --out roh.mp4
+# zweiter Durchgang mit nur einem Schluesselbild, sonst pulsiert der Mais sichtbar jede Sekunde
+ffmpeg -i roh.mp4 -an -c:v libx264 -preset slow -crf 17 -x264-params keyint=600:min-keyint=600:scenecut=0:aq-mode=3 -pix_fmt yuv420p -movflags +faststart ep12-gedanken/bewegungsprobe.mp4
 ```
 
 ## Kulissen und Bausteine (neu, für die ganze Folge)
@@ -144,7 +146,16 @@ V2=1 FPS=60 node engine/render.js ep12-gedanken/probe/bewegung --jobs 1 --crf 18
 - Papas Pflaster: `nasenPflaster: true` in `cast.js` (neu in `engine/rig2.js`, andere Figuren unverändert). `plaster` sitzt weiter auf der Wange.
 - **Rechenzeit einplanen:** Szenen mit fahrender Maschine und fallendem Mais brauchen echte Einzelbilder, rund 12 min je Filmsekunde bei 60 Bildern/s. Für Kap. 1 und 18 bis 20 möglichst dieselben Fahrten mehrfach schneiden; alles andere über normale Kamerafahrten.
 
-**Noch offen:** Bewegungsprobe wird gerade gerechnet.
+- **Hände springen bei 30° Drehung:** `engine/rig2.js` spiegelt die Hand, sobald `dreh` über 30° geht (Daumen oben, im nächsten Bild unten). In der Probe bleibt der Körper darunter, mehr Blickrichtung kommt über `kopf`. Für die Folge genauso machen oder die Engine ändern.
+- **Lidschläge:** `emo`-Wechsel, Kopfdrehung und normales Blinzeln lösen je einen Lidschlag aus. Liegen sie knapp nebeneinander, flackern die Augen. Zeiten so legen, dass sie zusammenfallen.
+
+**Bewegungsprobe geprüft:** 480 Bilder, 60 Bilder/s, keine Tonspur, freezedetect (n=0.001, d=0.02) 0 Standbilder, 0 gleiche Bilder. DU auf Bögen mit allen 480 Bildern angesehen, Papa in der zweiten Hälfte jedes fünfte Bild, dazu die Bildunterschiede für Figur, Kabine, Boden und Himmel.
+
+**Noch offen**
+- Testbilder 1 bis 8 sind Standbilder. Bewegt und geprüft ist nur die Probe.
+- Der Hintergrund der Probe ist mit 1280×720 gerechnet und hochgezogen, dadurch etwas weicher als die Testbilder.
+- Der Schweißtropfen von DU erscheint und verschwindet in einem Bild (Engine), nicht weich.
+- Von der Folge gibt es erst 4 Kapitel als je eine Probe-Einstellung. `cli.js check` lief für `regel` und `dreissigmeter` ohne Fehler, `hook` und `hochgucken` konnte es nicht auswerten (Zeitgrenze 1,5 s).
 
 ## Feste Regel von Ali (27.12., über das Büro)
 „WICHTIG: Man darf nicht erkennen, dass es KI ist. Menschen, Erde und Bewegungen sehen echt und natürlich aus.“ Anlass: falsche Handhaltung, viele kleine Fehler, unechte Erde, komische oder kaum Bewegungen. Die KI-Kennzeichnung bei den Plattformen bleibt eingeschaltet.
