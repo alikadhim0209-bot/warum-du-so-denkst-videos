@@ -60,8 +60,8 @@ def zopfhaar(f):
     for sg in (1, -1):
         ziel = ri(sg*112, -33)
         for r in range(4):
-            for i in range(68):   # vom Scheitel und vom Haaransatz hinab zum Zopf hinter dem Ohr
-                u0 = (i + .25*r)/68
+            for i in range(116):   # vom Scheitel und vom Haaransatz hinab zum Zopf hinter dem Ohr
+                u0 = (i + .25*r)/116
                 if u0 < .65: q = u0/.65; a, e = (sg*3.0, 38 + 176*q) ; e = e if e <= 90 else 180 - e; a = a if 38 + 176*q <= 90 else sg*177
                 else: q = (u0 - .65)/.35; a = sg*(3 + 80*q); e = ans(a) + 1.2*r
                 if u0 < .65 and 38 + 176*q > 90: pass
@@ -70,9 +70,9 @@ def zopfhaar(f):
                 m = 20; P = []; N = []
                 for u in np.linspace(0, .985, m):
                     v = (np.sin((1-u)*w)*p + np.sin(u*w)*ziel)/np.sin(w); v /= np.linalg.norm(v); aa, ee = np.arctan2(v[0], v[2]), np.arcsin(v[1]); da = abs(np.degrees(aa)); P.append(K.p(aa, ee, .035 + .016*r + .030*np.sin(np.pi*min(1, u*1.1))**.6 + .10*np.exp(-((da - 82)/16)**2 - ((np.degrees(ee) + 8)/20)**2) + rng.normal(0, .003))); N.append(v)
-                P, N = np.array(P), np.array(N); tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); qv = np.cross(tg, N); qv /= np.linalg.norm(qv, axis=1, keepdims=True); u = np.linspace(0, 1, m); b = S*.070*np.interp(u, [0, .08, .3, .7, 1], [.35, .8, 1.1, .9, .5]); h = S*.026
+                P, N = np.array(P), np.array(N); tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); qv = np.cross(tg, N); qv /= np.linalg.norm(qv, axis=1, keepdims=True); u = np.linspace(0, 1, m); b = S*rng.uniform(.030, .050)*np.interp(u, [0, .08, .3, .7, 1], [.25, .7, 1.1, .95, .6]); h = S*.022
                 V = np.vstack([P - qv*b[:, None] - N*h*.6, P - qv*b[:, None]*.5 + N*h*.6, P + N*h, P + qv*b[:, None]*.5 + N*h*.6, P + qv*b[:, None] - N*h*.6]); t = [z for k in range(4) for j in range(m-1) for z in ((k*m+j, (k+1)*m+j, k*m+j+1), (k*m+j+1, (k+1)*m+j, (k+1)*m+j+1))]
-                dazu((V, np.array(t), np.clip(np.tile(hexc(KUPFER[int(rng.integers(4))])*rng.uniform(.9, 1.08), (5*m, 1)), 0, 1)))
+                dazu((V, np.array(t), np.clip(np.tile((hexc(KUPFER[int(rng.integers(4))])*.38 + hexc('#b9592d')*.62)*rng.uniform(.93, 1.06), (5*m, 1))*np.tile(np.interp(u, [0, .10, .35, .85, 1], [.74, .90, 1.04, .97, .82]), 5)[:, None], 0, 1)))
         # Zopf: drei Straenge, dick, endet mit Haargummi und Pinsel vor der Schulter
         p0 = K.p(D(sg*112), D(-33), .10); sh = f.g('LeftArm')*[sg, 1, 1]; e_ = np.array([sg*.80, f.g('Neck')[1] - .52, f.g('Neck')[2] + 1.02]); mi = kurve(np.array([p0, p0 + [sg*.10, -.34, .12], [sg*.84, f.g('Neck')[1] + .30, f.g('Neck')[2] + .62], e_]), 46); n = len(mi); tg = np.gradient(mi, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); aus = np.array([sg*.75, 0, .66]); q1 = np.cross(tg, aus); q1 /= np.linalg.norm(q1, axis=1, keepdims=True); q2 = np.cross(q1, tg); u = np.linspace(0, 1, n); R = .115*S*np.interp(u, [0, .15, .8, 1], [.75, 1.08, .95, .62]); ph = u*2*np.pi*3.1
         kw = lambda y: np.clip((p0[1] - y)/(p0[1] - e_[1]), 0, 1)[:, None]; we = lambda V: nk*(1 - .93*kw(V[:, 1])**.75) + f.nur('Spine2')*.93*kw(V[:, 1])**.75
@@ -81,8 +81,20 @@ def zopfhaar(f):
             for z in range(5): off = q1*(np.cos(z*1.257)*R*.38)[:, None] + q2*(np.sin(z*1.257)*R*.38)[:, None]; v, t, c = rohr(P + off, R*.42, KUPFER[(k + z) % 4], 6); dazu((v, t, c), we(v))
         g = rohr(np.array([mi[-3], mi[-1]]), .098*S, '#2e5a63', 12); dazu(g, we(g[0]))
         for i in range(26): d = tg[-1] + rng.normal(0, .22, 3); d /= np.linalg.norm(d); x = np.linspace(0, 1, 5); P = mi[-1] + rng.normal(0, .028, 3) + np.outer(x*.36*rng.uniform(.75, 1.1), d) + np.outer(x**2*.05, [0, -1, 0]); v, t, c = rohr(P, np.array([.03, .036, .030, .018, .003]), KUPFER[i % 4], 5); dazu((v, t, c), we(v))
-    for i in range(54):   # feine lose Haare an Stirn und Schlaefen
-        a = rng.uniform(-66, 66); e = ans(a) + rng.uniform(0, 3); dl = rng.uniform(5, 15); P = [K.p(D(a), D(e), .03), K.p(D(a + np.sign(a)*3), D(e - dl*.5), .075), K.p(D(a + np.sign(a)*8), D(e - dl), .05)]; v, t, c = rohr(kurve(np.array(P), 7), np.array([.4, .9, 1, 1, .8, .5, .15])*.0085*S, KUPFER[i % 4], 4); dazu((v, t, c))
+    for sg in (1, -1):   # Haaransatz: feine kurze Haare wachsen aus der Haut und legen sich in die Straehnen, so gibt es keine harte Kante
+        ziel = ri(sg*112, -33)
+        for i in range(230):
+            a = sg*(1.5 + 100*(i + rng.uniform(0, 1))/230); e = ans(a) - rng.uniform(.3, 4.2)*(.55 + .45*np.sin(i*1.7)**2); p = ri(a, e); w = np.arccos(np.clip(p @ ziel, -1, 1))
+            if w < .25: continue
+            hoch = ri(a, min(88, e + 14)); P = []; ln = rng.uniform(.09, .20)
+            for u in np.linspace(0, 1, 6): v = (np.sin(w - u*ln)*p + np.sin(u*ln)*ziel)/np.sin(w) + (hoch - p)*.55*np.sin(np.pi*min(1, u*.8))*.6; v /= np.linalg.norm(v); P.append(K.p(np.arctan2(v[0], v[2]), np.arcsin(v[1]), .012 + .075*u))
+            v, t, c = rohr(kurve(np.array(P), 8), np.interp(np.linspace(0, 1, 8), [0, .3, .8, 1], [.25, 1, 1, .5])*rng.uniform(.0070, .0125)*S, KUPFER[int(rng.integers(3))], 4); dazu((v, t, c))
+    for i in range(40):   # ein paar lose Haare an Stirn und Schlaefen
+        a = rng.choice([-1, 1])*rng.uniform(4, 74); e = ans(a) + rng.uniform(0, 3); dl = rng.uniform(6, 19); P = [K.p(D(a), D(e), .03), K.p(D(a + np.sign(a)*rng.uniform(1, 5)), D(e - dl*.5), .10), K.p(D(a + np.sign(a)*rng.uniform(3, 12)), D(e - dl), .055)]; v, t, c = rohr(kurve(np.array(P), 9), np.array([.4, .9, 1, 1, .9, .8, .6, .4, .12])*.0085*S, KUPFER[i % 4], 4); dazu((v, t, c))
+    for i in range(46):   # und im Nacken
+        a = 180 + rng.uniform(-58, 58); e = ans(a) + rng.uniform(-1, 4); dl = rng.uniform(10, 24)*rng.uniform(.5, 1); q = rng.uniform(-14, 14); P = [K.p(D(a), D(e), .04), K.p(D(a + q*.5), D(e - dl*.5), .075), K.p(D(a + q), D(e - dl), .06)]; v, t, c = rohr(kurve(np.array(P), 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0075*S, KUPFER[i % 4], 4); dazu((v, t, c))
+    for i in range(22):   # abstehende Haare am Scheitel
+        a = rng.uniform(0, 360); e = rng.uniform(48, 84); p = K.p(D(a), D(e), .07); d = ri(a, e); b = ri(a + rng.uniform(-40, 40), e - 30); P = np.array([p, p + d*.030 + b*.10, p + d*.030 + b*.22, p - d*.005 + b*.34]); v, t, c = rohr(kurve(P, 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0070*S, KUPFER[i % 4], 4); dazu((v, t, c))
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.vstack(W), kante=.28))
 def piercing(f):
     I, B = anheften([(.085, 6.515), (.095, 6.47)]); P = (f.V[I]*B[..., None]).sum(1); N = (f.Nk[I]*B[..., None]).sum(1); N /= np.linalg.norm(N, axis=1, keepdims=True); c = P.mean(0) + N[0]*.012; w = np.linspace(0, 2*np.pi, 25); a = np.array([0, 1., 0]); X = c + np.outer(np.cos(w)*.050, a) + np.outer(np.sin(w)*.050, N[0]); v, t, c_ = rohr(X, .0125, '#c9ced6', 7); k = {q: v_[I[0][0]] for q, v_ in f.M.items()}
@@ -107,7 +119,7 @@ def faellt(f, weit=.30, saum=.24):
     return form
 def gerade(f):
     """Weites Schlafoberteil: schmale Aermel, der Rumpf haengt als glatte, gerade Roehre vom Kragen herab, ohne Koerperform"""
-    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); alt = faellt(f, .08, .10)
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); alt = faellt(f, .27, .23)   # Aermel weit und weich wie bei der Jacke, nicht am Arm klebend
     def form(P):
         ru = np.clip((aw(P) - .85)/.35, 0, 1); y0 = P[:, 1].copy(); P = alt(P); q = P[:, [0, 2]] - [0, mz]; m = (ru > .9) & (y0 < ny - .5) & (abs(P[:, 0]) < abs(f.g('LeftArm')[0])*.95)
         bx, vo, hi = np.percentile(abs(q[m, 0]), 97), np.percentile(q[m, 1], 99.5) + .03, -np.percentile(q[m, 1], 1); R = np.hypot(*q.T) + 1e-6; w = np.arctan2(q[:, 0], q[:, 1]); tz = np.where(q[:, 1] > 0, vo, hi); n = 2.6
@@ -118,7 +130,7 @@ def parka(f, F='#33543b', nacht=False):
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); unt = .12
     def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, *RUMPF, ab=.4), V[:, 1] - hy + unt, np.where(a, Lg - .06 - ar(V), 9), (np.sqrt((V[:, 0]/.72)**2 + (np.clip(ny + .30 - V[:, 1], 0, 9)/np.where(vo, .44, .26))**2) - 1)*.5)
     vorn = lambda P: (P[:, 2] > mz + .1) & (aw(P) > .95); tx, ty = .92, hy - .75; ta = lambda P: np.maximum(abs(abs(P[:, 0]) - tx)/.40, abs(P[:, 1] - ty)/.42); bt = lambda P: np.maximum(abs(abs(P[:, 0]) - .80)/.32, abs(P[:, 1] - ny + 1.55)/.30); bund = lambda P: np.exp(-((P[:, 1] - hy - .95)/.07)**2)*(aw(P) > .95)
-    q = stoffz(f, j, lambda P: (np.where(aw(P) < 1.05, .085, .13) if nacht else .17) + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=gerade(f) if nacht else faellt(f), weg=None if nacht else .12, polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + (0 if nacht else .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P)) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
+    q = stoffz(f, j, lambda P: (np.where(aw(P) < 1.05, .13, .15) if nacht else .17) + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=14 if nacht else 8, dick=.08, form=gerade(f) if nacht else faellt(f), weg=None if nacht else .12, polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + (0 if nacht else .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P)) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
         ton=lambda P: (1 - .30*(np.sin(np.where(aw(P) > 1, P[:, 0], P[:, 2] - mz)*15) > .45) if nacht else 1)*(1 - .32*bund(P))*(1 if nacht else (1 - .32*((abs(ta(P) - 1) < .06) & vorn(P)))*(1 - .30*((abs(bt(P) - 1) < .07) & vorn(P)))*(1 - .25*(vorn(P) & (abs(P[:, 1] - ty - .26) < .02) & (ta(P) < 1))))*(1 - .24*(vorn(P) & (abs(abs(P[:, 0] - .04) - .16) < .018)))*(1 - .10*np.clip(np.sin(P[:, 0]*3.1 + 1)*np.sin(P[:, 1]*2.3), 0, 1)))
     P = q.V; q.C[(aw(P) < 1.) & (ar(P) > Lg - .42)] *= .72
     if nacht: f.teile['nacht'] = [f.teile['kleidung'].pop()]; return
