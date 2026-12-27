@@ -89,14 +89,56 @@ def tageshimmel(richt=(-.55, .45, -.75), kraft=3.6):
     w = bpy.data.worlds.new('tag'); bpy.context.scene.world = w; w.use_nodes = True; nt = w.node_tree; n = nt.nodes; L = nt.links.new; b = n['Background']; g = n.new('ShaderNodeTexCoord'); s = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Generated'], s.inputs[0]); mr = n.new('ShaderNodeMapRange'); mr.inputs[1].default_value = -.05; mr.inputs[2].default_value = .55; L(s.outputs[2], mr.inputs[0]); r = n.new('ShaderNodeValToRGB'); e = r.color_ramp; e.elements[0].color = (*rgb('#dcebf5'), 1); e.elements[1].color = (*rgb('#3f8fd8'), 1); mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, 3.2); L(g.outputs['Generated'], mp.inputs[0]); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.6; nz.inputs['Detail'].default_value = 7; L(mp.outputs[0], nz.inputs['Vector']); c = n.new('ShaderNodeMapRange'); c.inputs[1].default_value = .52; c.inputs[2].default_value = .70; c.inputs[4].default_value = .8; L(nz.outputs[0], c.inputs[0]); a = n.new('ShaderNodeMix'); a.data_type = 'RGBA'; L(mr.outputs[0], r.inputs[0]); L(c.outputs[0], a.inputs[0]); L(r.outputs[0], a.inputs[6]); a.inputs[7].default_value = (1, 1, 1, 1); L(a.outputs[2], b.inputs[0]); b.inputs[1].default_value = .85; sonne(richt, kraft, (1, .95, .86)); return w
 def land(t, z=-75, tempo=62.):
     """Felder, Wege, Fluss, Bäume von oben; zieht nach hinten"""
-    m = mat('felder', '#7fa050', .95); n, L, p = _nt(m); g = n.new('ShaderNodeTexCoord'); mp = n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.016, .0085, 1); mp.inputs['Rotation'].default_value = (0, 0, .3); L(g.outputs['Object'], mp.inputs[0]); vo = n.new('ShaderNodeTexVoronoi'); vo.distance = 'CHEBYCHEV'; vo.inputs['Scale'].default_value = 1; vo.inputs['Randomness'].default_value = .75; L(mp.outputs[0], vo.inputs['Vector']); s = n.new('ShaderNodeSeparateColor'); L(vo.outputs['Color'], s.inputs[0]); r = n.new('ShaderNodeValToRGB'); e = r.color_ramp; e.interpolation = 'CONSTANT'; e.elements[0].color = (*rgb('#6f9a45'), 1); e.elements[1].position = .85; e.elements[1].color = (*rgb('#8a7a4c'), 1)
-    for q, c in ((.2, '#a9b85a'), (.38, '#4f7f3a'), (.55, '#d6c070'), (.7, '#84ab52')): x = e.elements.new(q); x.color = (*rgb(c), 1)
-    L(s.outputs[0], r.inputs[0]); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = .25; nz.inputs['Detail'].default_value = 8; L(g.outputs['Object'], nz.inputs['Vector']); mu = n.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'OVERLAY'; mu.inputs[0].default_value = .6; L(r.outputs[0], mu.inputs[6]); L(nz.outputs[0], mu.inputs[7]); L(mu.outputs[2], p.inputs['Base Color'])
-    T = [box((1500, 1900, 1), (0, 200, z-.5), m, 0, 'land')]; ys = np.linspace(-700, 1100, 160); fl = lambda y: 62+30*math.sin(y*.012)+14*math.sin(y*.031+1); T.append(K._mesh('fluss', [(fl(y)+s*(13+3*math.sin(y*.05)), y, z+.15) for y in ys for s in (-1, 1)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(159)], mat('flusswasser', '#3f7f9c', .06, lack=1., relief=.2, korn=.6)))
-    T.append(K._mesh('strasse', [(-60+.35*y*.3+s*3.2, y, z+.12) for y in ys for s in (-1, 1)], [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(159)], mat('strasse', '#b7b4ab', .9))); g_ = np.random.RandomState(3); v, f = _ikos(2); N = 420; P = []
-    for i in range(N): y = g_.uniform(-300, 900); x = fl(y)+g_.choice((-1, 1))*g_.uniform(17, 26) if i % 3 else g_.uniform(-260, 330); P.append((x, y, g_.uniform(2.4, 5)))
-    vv = np.concatenate([(v*(1+.22*g_.uniform(-1, 1, (len(v), 1))))*np.array((r, r, r*1.15))+np.array((x, y, z+r*.95)) for x, y, r in P]); T.append(K._mesh('baeume', vv, np.concatenate([f+i*len(v) for i in range(N)]), mat('laub', '#3d6a2c', .9, relief=.9, korn=.7, fleck=.5, fleck_farbe='#5d8a3a')))
+    m = mat('felder', '#7fa050', .95); n, L, p = _nt(m); g = n.new('ShaderNodeTexCoord')
+    def neu(typ, **k):
+        q = n.new('ShaderNode'+typ)
+        for a, b in k.items():
+            if a in q.inputs: q.inputs[a].default_value = b
+            else: setattr(q, a, b)
+        return q
+    def misch(a, b, w, art='MIX'):
+        q = neu('Mix', data_type='RGBA', blend_type=art)
+        for i, x in ((0, w), (6, a), (7, b)):
+            if hasattr(x, 'links'): L(x, q.inputs[i])
+            else: q.inputs[i].default_value = x
+        return q.outputs[2]
+    wz = neu('TexNoise', Scale=.02, Detail=3); L(g.outputs['Object'], wz.inputs['Vector']); ver = neu('VectorMath', operation='MULTIPLY_ADD'); L(wz.outputs['Color'], ver.inputs[0]); ver.inputs[1].default_value = (26, 26, 0); L(g.outputs['Object'], ver.inputs[2])      # Feldgrenzen leicht krumm
+    mp = neu('Mapping'); mp.inputs['Scale'].default_value = (.020, .0105, 0); mp.inputs['Rotation'].default_value = (0, 0, .3); L(ver.outputs[0], mp.inputs[0]); vo = neu('TexVoronoi', Scale=1., Randomness=.8); L(mp.outputs[0], vo.inputs['Vector']); s = neu('SeparateColor'); L(vo.outputs['Color'], s.inputs[0]); r = neu('ValToRGB'); e = r.color_ramp; e.interpolation = 'CONSTANT'; e.elements[0].color = (*rgb('#66794a'), 1); e.elements[1].position = .85; e.elements[1].color = (*rgb('#7d7054'), 1)
+    for q, c in ((.2, '#8f9660'), (.38, '#56693f'), (.55, '#b0a272'), (.7, '#738353')): x = e.elements.new(q); x.color = (*rgb(c), 1)
+    L(s.outputs[0], r.inputs[0]); c = r.outputs[0]
+    for sk, a, b, w in ((.012, .62, 1.25, .8), (.12, .72, 1.22, .8), (1.3, .70, 1.25, .8)):               # grosse, mittlere und feine Unterschiede im Boden
+        nz = neu('TexNoise', Scale=sk, Detail=7); L(g.outputs['Object'], nz.inputs['Vector']); q = neu('MapRange'); q.inputs[1].default_value = .3; q.inputs[2].default_value = .7; q.inputs[3].default_value = a; q.inputs[4].default_value = b; L(nz.outputs[0], q.inputs[0]); k = neu('CombineColor'); [L(q.outputs[0], k.inputs[i]) for i in range(3)]; c = misch(c, k.outputs[0], w, 'MULTIPLY')
+    ro = neu('VectorRotate', rotation_type='Z_AXIS'); L(ver.outputs[0], ro.inputs['Vector']); wi = neu('Math', operation='MULTIPLY'); wi.inputs[1].default_value = 3.1; L(s.outputs[1], wi.inputs[0]); L(wi.outputs[0], ro.inputs['Angle']); wv = neu('TexWave', Scale=.11, Distortion=.6); L(ro.outputs[0], wv.inputs['Vector']); po = neu('Math', operation='POWER'); po.inputs[1].default_value = 9; L(wv.outputs['Fac'], po.inputs[0]); mu = neu('Math', operation='MULTIPLY'); mu.inputs[1].default_value = .30; L(po.outputs[0], mu.inputs[0]); c = misch(c, (*rgb('#6a5c42'), 1), mu.outputs[0])      # Fahrspuren
+    L(c, p.inputs['Base Color'])
+    T = [box((3000, 3600, 1), (0, 200, z-.5), m, 0, 'land')]; ys = np.linspace(-1100, 1500, 260); fl = lambda y: 62+30*math.sin(y*.012)+14*math.sin(y*.031+1); nb = len(ys)-1; band = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(nb)]
+    T.append(K._mesh('ufer', [(fl(y)+s*(17+3*math.sin(y*.05)+2*math.sin(y*.21+s)), y, z+.08) for y in ys for s in (-1, 1)], band, mat('ufer', '#6f6a4c', .95, relief=1., korn=.8, fleck=.5, fleck_farbe='#4f5a37'))); T.append(K._mesh('fluss', [(fl(y)+s*(13+3*math.sin(y*.05)+1.5*math.sin(y*.19+s)), y, z+.15) for y in ys for s in (-1, 1)], band, mat('flusswasser', '#33565c', .12, relief=.25, korn=.6)))
+    st_ = lambda y: -60+.105*y+9*math.sin(y*.008); T.append(K._mesh('strasse', [(st_(y)+s*2.6, y, z+.12) for y in ys for s in (-1, 1)], band, mat('strasse', '#77756f', .92, relief=.4, korn=1., fleck=.3)))
+    T.append(baeume([(fl(y)+q*g_, y) for q, g_, y in _ufer()]+_hecken(st_), z)); [dunst(q) for q in ('felder', 'ufer', 'flusswasser', 'strasse', 'laub2')]
     e = gruppe(T, name='welt'); key(e, 'location', [(1, (0, 0, 0)), (t.N, (0, -tempo*t.T, 0))], 'linear'); return e
-def rauchstoff(farbe='#e9e7e2', deck=.34):
+def _ufer():
+    g = np.random.RandomState(3); return [(g.choice((-1, 1)), 18+abs(g.normal(0, 4)), g.uniform(-700, 1100)) for _ in range(900)]
+def _hecken(strasse):
+    """Baumreihen an Feldrändern und der Straße, kleine Wäldchen"""
+    g = np.random.RandomState(5); P = []
+    for i in range(46):
+        x, y, a, l = g.uniform(-420, 420), g.uniform(-500, 1000), .3+g.choice((0, math.pi/2))+g.normal(0, .08), g.uniform(50, 170); k = 0
+        while k < l: k += g.uniform(2.5, 9)*(3 if g.uniform() < .08 else 1); P.append((x+math.cos(a)*k+g.normal(0, 1.2), y+math.sin(a)*k+g.normal(0, 1.2)))
+    for i in range(16):
+        x, y, r = g.uniform(-420, 420), g.uniform(-450, 1000), g.uniform(16, 42); P += [(x+r*1.5*g.normal(0, .5), y+r*g.normal(0, .5)) for _ in range(int(r*4))]
+    for y in np.arange(-600, 1000, 17): P.append((strasse(y)+7+g.normal(0, .5), y+g.normal(0, 3)))
+    return P
+def baeume(P, z=0., gross=1., blaetter=7):
+    """Laubbäume aus vielen kleinen Blattballen, jeder anders"""
+    g = np.random.RandomState(9); v, f = _ikos(1); V_, F_ = [], []; m = 0
+    for x, y in P:
+        h = gross*g.uniform(3.2, 8.5); r = h*g.uniform(.30, .42)
+        for j in range(blaetter): a, q = g.uniform(0, 6.28), math.sqrt(g.uniform(0, 1))*r*.75; s = r*g.uniform(.38, .68)*(7/blaetter)**.45; V_.append(v*(1+.35*g.uniform(-1, 1, (len(v), 1)))*np.array((s, s, s*g.uniform(.7, 1.05)))+np.array((x+q*math.cos(a), y+q*math.sin(a), z+h*g.uniform(.38, .85)))); F_.append(f+m); m += len(v)
+    return K._mesh('baeume', np.concatenate(V_), np.concatenate(F_), mat('laub2', '#3a4a2a', .95, relief=1., korn=1.6, fleck=.8, fleck_farbe='#66703f'))
+def dunst(name, farbe=(.60, .70, .82), weit=1500.):
+    """Luft zwischen Kamera und Boden: ferne Teile werden heller und blauer"""
+    m = K._M.get(name)
+    if not m or m.get('dunst'): return
+    m['dunst'] = 1; n = m.node_tree.nodes; L = m.node_tree.links.new; o = next(q for q in n if q.type == 'OUTPUT_MATERIAL'); alt = o.inputs[0].links[0].from_socket; c = n.new('ShaderNodeCameraData'); a = n.new('ShaderNodeMath'); a.operation = 'DIVIDE'; a.inputs[1].default_value = -weit; L(c.outputs['View Distance'], a.inputs[0]); e = n.new('ShaderNodeMath'); e.operation = 'EXPONENT'; L(a.outputs[0], e.inputs[0]); em = n.new('ShaderNodeEmission'); em.inputs[0].default_value = (*farbe, 1); em.inputs[1].default_value = .9; x = n.new('ShaderNodeMixShader'); L(e.outputs[0], x.inputs[0]); L(em.outputs[0], x.inputs[1]); L(alt, x.inputs[2]); L(x.outputs[0], o.inputs[0])
+def rauchstoff(farbe='#e9e7e2', deck=.13):
     if 'rauch' in K._M: return K._M['rauch']
     m = bpy.data.materials.new('rauch'); m.use_nodes = True; n = m.node_tree.nodes; L = m.node_tree.links.new; n.clear(); o = n.new('ShaderNodeOutputMaterial'); t = n.new('ShaderNodeBsdfTransparent'); d = n.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value = (*rgb(farbe), 1); w = n.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .5; r = n.new('ShaderNodeMapRange'); r.inputs[1].default_value = .1; r.inputs[2].default_value = .85; r.inputs[3].default_value = deck; r.inputs[4].default_value = 0; r.interpolation_type = 'SMOOTHSTEP'; L(w.outputs['Facing'], r.inputs[0]); nz = n.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 5; nz.inputs['Detail'].default_value = 5; u = n.new('ShaderNodeMath'); u.operation = 'MULTIPLY'; L(r.outputs[0], u.inputs[0]); L(nz.outputs[0], u.inputs[1]); u2 = n.new('ShaderNodeMath'); u2.operation = 'MULTIPLY'; u2.inputs[1].default_value = 1.8; L(u.outputs[0], u2.inputs[0]); x = n.new('ShaderNodeMixShader'); L(u2.outputs[0], x.inputs[0]); L(t.outputs[0], x.inputs[1]); L(d.outputs[0], x.inputs[2]); L(x.outputs[0], o.inputs[0]); K._M['rauch'] = m; return m

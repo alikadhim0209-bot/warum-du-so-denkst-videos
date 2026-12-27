@@ -179,5 +179,5 @@ def gebrauch(name, dreck=.30, kratzer=.35, boden=True):
     else: x.inputs[6].default_value = c.default_value
     L(x.outputs[2], c); q = p.inputs['Roughness']
     if not q.is_linked: L(rech('ADD', rech('MULTIPLY', wisch, .20), q.default_value), q)
-def gebraucht():
-    for k, a, b in (('tuerlack', .62, .95), ('verkleidung', .55, .6), ('sockel', .45, .7), ('falttuer', .55, .8), ('petrol', .5, .8), ('rahmen', .4, .6), ('trittmatte', .5, .5)): gebrauch(k, a, b)
+def gebraucht(q=1.):
+    for k, a, b in (('tuerlack', .62, .95), ('verkleidung', .55, .6), ('sockel', .45, .7), ('falttuer', .55, .8), ('petrol', .5, .8), ('rahmen', .4, .6), ('trittmatte', .5, .5)): gebrauch(k, a*q, b*q)
