@@ -11,6 +11,7 @@ def dB(x): m = SR//100; e = (x[:len(x)//m*m].reshape(-1, m)**2).mean(1); return 
 h0, _ = sf.read(f'{KD}/herzschlag_handy.ogg')
 def schlag(x): x = x[:int(.55*SR)].copy(); x[-int(.12*SR):] *= np.linspace(1, 0, int(.12*SR)); return x*10**(-dB(hp(x, 250)).max()/20)
 hoch, voll = schlag(hp(h0, 180)), schlag(h0)      # hoch: nur Obertoene auf alte tiefe Schlaege; voll: neue Stelle ohne alten Schlag (8. Zahl = 1)
+for t0, t1, d in R.get('leiser', []): a *= np.interp(np.arange(len(a))/SR, [t0 - .3, t0, t1, t1 + .15], [1, 10**(d/20), 10**(d/20), 1])[:, None]      # freiwillig: Stelle vor einem Schreck absenken
 L = dB(hp(a.mean(1), 250)); neu = np.zeros(len(a) + SR); Z = []
 still = [(s['t'] - s.get('still', 1) - .1, s['t'] + .3) for s in R.get('schreck', [])]
 for t0, t1, d0, d1, v0, v1, *x in R.get('herz', []):      # 7. Zahl (freiwillig): eigener DECKEL, z. B. -15 fuer laute Stellen ohne Sprache
@@ -22,7 +23,7 @@ for t0, t1, d0, d1, v0, v1, *x in R.get('herz', []):      # 7. Zahl (freiwillig)
         t += n
 w = aus + '.wav'; sf.write(w, a + neu[:len(a), None], SR, subtype='FLOAT')
 br = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=bit_rate', '-of', 'csv=p=0', ein], capture_output=True, text=True).stdout.strip() or '192000'
-for grenze in (.79, .74, .69, .64):      # Packen schwingt manchmal ueber, dann Begrenzer enger
+for grenze in (.84, .79, .74, .69, .64):      # Packen schwingt manchmal ueber, dann Begrenzer enger
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ein, '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', f'lowpass=f=15500,aresample=192000,alimiter=limit={grenze}:attack=2:release=60:level=false,aresample=48000', '-c:a', 'aac', '-aac_coder', 'fast', '-b:a', br, '-movflags', '+faststart', aus], check=True)
     y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', aus, '-vn', '-ac', '2', '-ar', '192000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     if abs(y).max() < .85: break

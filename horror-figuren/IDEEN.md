@@ -18,9 +18,9 @@
 | 3 | Das erste Essen bei ihrer Familie | gast | TikTok @signalost0, 7720011730667048231 (nur als Idee, eigene Geschichte, Figuren und Texte) |
 | 4 | Du wachst auf deiner eigenen Beerdigung auf | eigenesgrab | TikTok @signalost0, 7722911889096772897 (nur als Idee, eigene Geschichte, Figuren und Texte) |
 | 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` | **27.12. abends gestartet, claude/langfilm-halbpapa**
-| 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` |
+| 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` | **27.12. 18:30 Uhr gestartet, claude/langfilm-holmichab**
 
-Stand 27.12., 18:20 Uhr: 1 und 2 rechnen, 3 (session_01SHYkbggvUFiq9dzccN4eZ5) und 4 (session_01SHYkbgahReKGFyAhsKqmLj) seit 17:11 Uhr im Bau, 5 und 6 warten auf einen freien Platz (Bücher und Stimmen fertig). Mast im Wald und SCP-096 sind fertig und warten auf Alis Urteil.
+Stand 27.12., 19:45 Uhr: 1 fertig, 2 bis 6 im Bau (3: session_01SHYkbggvUFiq9dzccN4eZ5, 4: session_01SHYkbgahReKGFyAhsKqmLj, 5: session_01SHYkbfCe6PRApNnSDnHgSt, 6: session_01SHYkbdLbm2ykQvd5EmsvVq). Mast im Wald, SCP-096, Nachahmer und Standort sind fertig und warten auf Alis Urteil.
 
 ## Warteliste, in dieser Reihenfolge
 **SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
