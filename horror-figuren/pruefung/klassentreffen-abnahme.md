@@ -19,7 +19,7 @@ Alles außerhalb der fünf Stellen ist Bild für Bild gleich geblieben (Prüfsum
 | 10 Schlüssel | kommt nicht vor | gut: T2 2:49–2:52, steckt und dreht mit der Hand |
 | 11 Aufheben | gut: Glas 1:29, erst greifen, dann heben | T2 2:06–2:07 Reihenfolge gut, Berührung siehe 1 |
 | 12 Füße | gut: 0:26, 2:12–2:16, 2:34 | gut: T2 2:10, 2:46 (stemmt sich ein), T3 2:19; ganz 5:31–5:33 |
-| 13 Nichts überspringen | **offen:** 1:04, zwischen „alle sitzen“ und „Dennis an der Tür“ fehlt das Aufstehen | **offen:** T2 1:05, alle sitzen plötzlich in den Bänken. Im Drehbuch gehört das zum Spuk |
+| 13 Nichts überspringen | **offen:** 1:04, zwischen „alle sitzen“ und „Dennis an der Tür“ fehlt das Aufstehen | **offen:** T2 1:05, alle sitzen plötzlich in den Bänken. So steht es im Drehbuch (Zeitsprung) |
 | 14 Hand am Griff | gut: 1:04–1:07. 1:01 und 2:07 gehen Türen gewollt von selbst (Spuk) | gut: T2 0:06, T3 2:25. T3 0:57 und 2:35 gewollt von selbst (Spuk); er fährt herum und greift nach der Klinke |
 | 15 Sitzen mit Gewicht | gut: 0:22, 0:52, 1:24 | gut: T2 1:05, 1:49 |
 | 16 Erschrecken | gut: 1:58–2:01, erst Starre, dann Reaktion | gut: T2 0:23, 1:58; T3 0:58, 1:30. Gerannt wird nicht |
