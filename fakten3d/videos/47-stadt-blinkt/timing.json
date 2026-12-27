@@ -1,0 +1,594 @@
+{
+ "dauer": 34.59,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Er knipst eine ganze Stadt aus.",
+   "start": 0.257,
+   "ende": 2.6,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 0.257,
+     "ende": 0.28
+    },
+    {
+     "w": "knipst",
+     "start": 0.36,
+     "ende": 0.68
+    },
+    {
+     "w": "eine",
+     "start": 0.76,
+     "ende": 1.08
+    },
+    {
+     "w": "ganze",
+     "start": 1.2,
+     "ende": 1.48
+    },
+    {
+     "w": "Stadt",
+     "start": 1.64,
+     "ende": 1.96
+    },
+    {
+     "w": "aus.",
+     "start": 2.04,
+     "ende": 2.6
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und wieder an.",
+   "start": 2.84,
+   "ende": 3.68,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 2.84,
+     "ende": 3.0
+    },
+    {
+     "w": "wieder",
+     "start": 3.08,
+     "ende": 3.24
+    },
+    {
+     "w": "an.",
+     "start": 3.32,
+     "ende": 3.68
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Über ihm irrt mitten im Luftrennen ein Flugzeug durchs Gewitter, der Funk versagt.",
+   "start": 3.96,
+   "ende": 8.44,
+   "woerter": [
+    {
+     "w": "Über",
+     "start": 3.96,
+     "ende": 4.2
+    },
+    {
+     "w": "ihm",
+     "start": 4.28,
+     "ende": 4.52
+    },
+    {
+     "w": "irrt",
+     "start": 4.56,
+     "ende": 4.76
+    },
+    {
+     "w": "mitten",
+     "start": 4.84,
+     "ende": 5.08
+    },
+    {
+     "w": "im",
+     "start": 5.16,
+     "ende": 5.24
+    },
+    {
+     "w": "Luftrennen",
+     "start": 5.32,
+     "ende": 5.72
+    },
+    {
+     "w": "ein",
+     "start": 5.8,
+     "ende": 5.96
+    },
+    {
+     "w": "Flugzeug",
+     "start": 6.0,
+     "ende": 6.44
+    },
+    {
+     "w": "durchs",
+     "start": 6.493,
+     "ende": 6.68
+    },
+    {
+     "w": "Gewitter,",
+     "start": 6.733,
+     "ende": 7.24
+    },
+    {
+     "w": "der",
+     "start": 7.32,
+     "ende": 7.4
+    },
+    {
+     "w": "Funk",
+     "start": 7.44,
+     "ende": 7.64
+    },
+    {
+     "w": "versagt.",
+     "start": 7.72,
+     "ende": 8.44
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Also morst er mit den Straßenlampen den Namen der Stadt.",
+   "start": 8.52,
+   "ende": 11.48,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 8.52,
+     "ende": 8.76
+    },
+    {
+     "w": "morst",
+     "start": 8.84,
+     "ende": 9.08
+    },
+    {
+     "w": "er",
+     "start": 9.12,
+     "ende": 9.16
+    },
+    {
+     "w": "mit",
+     "start": 9.24,
+     "ende": 9.32
+    },
+    {
+     "w": "den",
+     "start": 9.36,
+     "ende": 9.4
+    },
+    {
+     "w": "Straßenlampen",
+     "start": 9.48,
+     "ende": 10.2
+    },
+    {
+     "w": "den",
+     "start": 10.28,
+     "ende": 10.44
+    },
+    {
+     "w": "Namen",
+     "start": 10.52,
+     "ende": 10.68
+    },
+    {
+     "w": "der",
+     "start": 10.76,
+     "ende": 10.84
+    },
+    {
+     "w": "Stadt.",
+     "start": 10.88,
+     "ende": 11.48
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Aber oben rüttelt es so wild, dass der Pilot nichts lesen kann!",
+   "start": 11.56,
+   "ende": 15.08,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 11.56,
+     "ende": 11.8
+    },
+    {
+     "w": "oben",
+     "start": 11.88,
+     "ende": 12.12
+    },
+    {
+     "w": "rüttelt",
+     "start": 12.16,
+     "ende": 12.44
+    },
+    {
+     "w": "es",
+     "start": 12.56,
+     "ende": 12.68
+    },
+    {
+     "w": "so",
+     "start": 12.8,
+     "ende": 12.92
+    },
+    {
+     "w": "wild,",
+     "start": 13.04,
+     "ende": 13.187
+    },
+    {
+     "w": "dass",
+     "start": 13.213,
+     "ende": 13.32
+    },
+    {
+     "w": "der",
+     "start": 13.4,
+     "ende": 13.48
+    },
+    {
+     "w": "Pilot",
+     "start": 13.52,
+     "ende": 13.88
+    },
+    {
+     "w": "nichts",
+     "start": 13.933,
+     "ende": 14.12
+    },
+    {
+     "w": "lesen",
+     "start": 14.2,
+     "ende": 14.52
+    },
+    {
+     "w": "kann!",
+     "start": 14.6,
+     "ende": 15.08
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Unten hört man ihn kreisen.",
+   "start": 15.16,
+   "ende": 16.92,
+   "woerter": [
+    {
+     "w": "Unten",
+     "start": 15.16,
+     "ende": 15.56
+    },
+    {
+     "w": "hört",
+     "start": 15.6,
+     "ende": 15.8
+    },
+    {
+     "w": "man",
+     "start": 15.84,
+     "ende": 15.88
+    },
+    {
+     "w": "ihn",
+     "start": 15.96,
+     "ende": 16.12
+    },
+    {
+     "w": "kreisen.",
+     "start": 16.2,
+     "ende": 16.92
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Da ruft das Radio:",
+   "start": 17.057,
+   "ende": 18.12,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 17.057,
+     "ende": 17.08
+    },
+    {
+     "w": "ruft",
+     "start": 17.12,
+     "ende": 17.24
+    },
+    {
+     "w": "das",
+     "start": 17.32,
+     "ende": 17.4
+    },
+    {
+     "w": "Radio:",
+     "start": 17.48,
+     "ende": 18.12
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Alle Autos zur Rennbahn!",
+   "start": 18.2,
+   "ende": 19.8,
+   "woerter": [
+    {
+     "w": "Alle",
+     "start": 18.2,
+     "ende": 18.36
+    },
+    {
+     "w": "Autos",
+     "start": 18.44,
+     "ende": 18.76
+    },
+    {
+     "w": "zur",
+     "start": 18.84,
+     "ende": 18.92
+    },
+    {
+     "w": "Rennbahn!",
+     "start": 19.0,
+     "ende": 19.8
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Dutzende Scheinwerfer leuchten ins Gras, und das Flugzeug setzt auf.",
+   "start": 19.869,
+   "ende": 24.04,
+   "woerter": [
+    {
+     "w": "Dutzende",
+     "start": 19.869,
+     "ende": 20.28
+    },
+    {
+     "w": "Scheinwerfer",
+     "start": 20.36,
+     "ende": 20.92
+    },
+    {
+     "w": "leuchten",
+     "start": 21.0,
+     "ende": 21.32
+    },
+    {
+     "w": "ins",
+     "start": 21.44,
+     "ende": 21.56
+    },
+    {
+     "w": "Gras,",
+     "start": 21.64,
+     "ende": 22.2
+    },
+    {
+     "w": "und",
+     "start": 22.337,
+     "ende": 22.36
+    },
+    {
+     "w": "das",
+     "start": 22.44,
+     "ende": 22.52
+    },
+    {
+     "w": "Flugzeug",
+     "start": 22.6,
+     "ende": 23.08
+    },
+    {
+     "w": "setzt",
+     "start": 23.16,
+     "ende": 23.4
+    },
+    {
+     "w": "auf.",
+     "start": 23.56,
+     "ende": 24.04
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Aber morgens steckt es im Schlamm, und das Rennen läuft noch!",
+   "start": 24.109,
+   "ende": 27.48,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 24.109,
+     "ende": 24.28
+    },
+    {
+     "w": "morgens",
+     "start": 24.36,
+     "ende": 24.76
+    },
+    {
+     "w": "steckt",
+     "start": 24.84,
+     "ende": 25.0
+    },
+    {
+     "w": "es",
+     "start": 25.08,
+     "ende": 25.16
+    },
+    {
+     "w": "im",
+     "start": 25.24,
+     "ende": 25.32
+    },
+    {
+     "w": "Schlamm,",
+     "start": 25.4,
+     "ende": 25.88
+    },
+    {
+     "w": "und",
+     "start": 25.96,
+     "ende": 26.04
+    },
+    {
+     "w": "das",
+     "start": 26.12,
+     "ende": 26.2
+    },
+    {
+     "w": "Rennen",
+     "start": 26.28,
+     "ende": 26.52
+    },
+    {
+     "w": "läuft",
+     "start": 26.68,
+     "ende": 26.84
+    },
+    {
+     "w": "noch!",
+     "start": 26.92,
+     "ende": 27.48
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Rund dreihundert Leute ziehen es heraus.",
+   "start": 27.56,
+   "ende": 29.88,
+   "woerter": [
+    {
+     "w": "Rund",
+     "start": 27.56,
+     "ende": 27.8
+    },
+    {
+     "w": "dreihundert",
+     "start": 27.88,
+     "ende": 28.44
+    },
+    {
+     "w": "Leute",
+     "start": 28.52,
+     "ende": 28.76
+    },
+    {
+     "w": "ziehen",
+     "start": 28.84,
+     "ende": 29.08
+    },
+    {
+     "w": "es",
+     "start": 29.12,
+     "ende": 29.16
+    },
+    {
+     "w": "heraus.",
+     "start": 29.24,
+     "ende": 29.88
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Es wird trotzdem Zweiter!",
+   "start": 29.96,
+   "ende": 31.64,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 29.96,
+     "ende": 30.12
+    },
+    {
+     "w": "wird",
+     "start": 30.173,
+     "ende": 30.28
+    },
+    {
+     "w": "trotzdem",
+     "start": 30.32,
+     "ende": 30.76
+    },
+    {
+     "w": "Zweiter!",
+     "start": 30.84,
+     "ende": 31.64
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Der Mann am Schalter lässt das Licht lieber an.",
+   "start": 31.777,
+   "ende": 34.04,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 31.777,
+     "ende": 31.8
+    },
+    {
+     "w": "Mann",
+     "start": 31.88,
+     "ende": 31.96
+    },
+    {
+     "w": "am",
+     "start": 32.04,
+     "ende": 32.12
+    },
+    {
+     "w": "Schalter",
+     "start": 32.2,
+     "ende": 32.52
+    },
+    {
+     "w": "lässt",
+     "start": 32.6,
+     "ende": 32.76
+    },
+    {
+     "w": "das",
+     "start": 32.84,
+     "ende": 33.0
+    },
+    {
+     "w": "Licht",
+     "start": 33.04,
+     "ende": 33.24
+    },
+    {
+     "w": "lieber",
+     "start": 33.32,
+     "ende": 33.48
+    },
+    {
+     "w": "an.",
+     "start": 33.56,
+     "ende": 34.04
+    }
+   ]
+  }
+ ]
+}

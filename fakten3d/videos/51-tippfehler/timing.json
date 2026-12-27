@@ -1,0 +1,584 @@
+{
+ "dauer": 33.79,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Heimlich malt diese Sekretärin auf einem Brief herum.",
+   "start": 0.28,
+   "ende": 3.08,
+   "woerter": [
+    {
+     "w": "Heimlich",
+     "start": 0.28,
+     "ende": 0.68
+    },
+    {
+     "w": "malt",
+     "start": 0.76,
+     "ende": 1.0
+    },
+    {
+     "w": "diese",
+     "start": 1.08,
+     "ende": 1.24
+    },
+    {
+     "w": "Sekretärin",
+     "start": 1.28,
+     "ende": 1.88
+    },
+    {
+     "w": "auf",
+     "start": 1.96,
+     "ende": 2.04
+    },
+    {
+     "w": "einem",
+     "start": 2.12,
+     "ende": 2.28
+    },
+    {
+     "w": "Brief",
+     "start": 2.44,
+     "ende": 2.6
+    },
+    {
+     "w": "herum.",
+     "start": 2.68,
+     "ende": 3.08
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Da kommt der Chef!",
+   "start": 3.373,
+   "ende": 4.24,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 3.373,
+     "ende": 3.4
+    },
+    {
+     "w": "kommt",
+     "start": 3.44,
+     "ende": 3.56
+    },
+    {
+     "w": "der",
+     "start": 3.64,
+     "ende": 3.72
+    },
+    {
+     "w": "Chef!",
+     "start": 3.88,
+     "ende": 4.24
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er merkt nichts.",
+   "start": 4.507,
+   "ende": 5.4,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 4.507,
+     "ende": 4.52
+    },
+    {
+     "w": "merkt",
+     "start": 4.6,
+     "ende": 4.84
+    },
+    {
+     "w": "nichts.",
+     "start": 4.88,
+     "ende": 5.4
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Sie vertippt sich oft, und Radieren macht Flecken.",
+   "start": 5.72,
+   "ende": 8.36,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 5.72,
+     "ende": 5.8
+    },
+    {
+     "w": "vertippt",
+     "start": 5.92,
+     "ende": 6.2
+    },
+    {
+     "w": "sich",
+     "start": 6.24,
+     "ende": 6.44
+    },
+    {
+     "w": "oft,",
+     "start": 6.52,
+     "ende": 6.84
+    },
+    {
+     "w": "und",
+     "start": 6.92,
+     "ende": 7.08
+    },
+    {
+     "w": "Radieren",
+     "start": 7.2,
+     "ende": 7.56
+    },
+    {
+     "w": "macht",
+     "start": 7.64,
+     "ende": 7.8
+    },
+    {
+     "w": "Flecken.",
+     "start": 7.84,
+     "ende": 8.36
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Aber am Bankfenster merkt sie:",
+   "start": 8.6,
+   "ende": 10.36,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 8.6,
+     "ende": 8.76
+    },
+    {
+     "w": "am",
+     "start": 8.84,
+     "ende": 9.0
+    },
+    {
+     "w": "Bankfenster",
+     "start": 9.12,
+     "ende": 9.56
+    },
+    {
+     "w": "merkt",
+     "start": 9.64,
+     "ende": 9.88
+    },
+    {
+     "w": "sie:",
+     "start": 10.08,
+     "ende": 10.36
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Maler radieren nie, die malen einfach drüber!",
+   "start": 10.44,
+   "ende": 13.16,
+   "woerter": [
+    {
+     "w": "Maler",
+     "start": 10.44,
+     "ende": 10.68
+    },
+    {
+     "w": "radieren",
+     "start": 10.76,
+     "ende": 11.16
+    },
+    {
+     "w": "nie,",
+     "start": 11.24,
+     "ende": 11.64
+    },
+    {
+     "w": "die",
+     "start": 11.72,
+     "ende": 11.8
+    },
+    {
+     "w": "malen",
+     "start": 11.88,
+     "ende": 12.04
+    },
+    {
+     "w": "einfach",
+     "start": 12.12,
+     "ende": 12.36
+    },
+    {
+     "w": "drüber!",
+     "start": 12.44,
+     "ende": 13.16
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Also füllt sie weiße Farbe in ein Fläschchen.",
+   "start": 13.24,
+   "ende": 15.72,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 13.24,
+     "ende": 13.48
+    },
+    {
+     "w": "füllt",
+     "start": 13.56,
+     "ende": 13.76
+    },
+    {
+     "w": "sie",
+     "start": 13.8,
+     "ende": 13.96
+    },
+    {
+     "w": "weiße",
+     "start": 14.04,
+     "ende": 14.28
+    },
+    {
+     "w": "Farbe",
+     "start": 14.44,
+     "ende": 14.68
+    },
+    {
+     "w": "in",
+     "start": 14.72,
+     "ende": 14.76
+    },
+    {
+     "w": "ein",
+     "start": 14.84,
+     "ende": 15.0
+    },
+    {
+     "w": "Fläschchen.",
+     "start": 15.04,
+     "ende": 15.72
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Bald will jede Kollegin eins.",
+   "start": 15.8,
+   "ende": 17.56,
+   "woerter": [
+    {
+     "w": "Bald",
+     "start": 15.8,
+     "ende": 15.96
+    },
+    {
+     "w": "will",
+     "start": 16.08,
+     "ende": 16.2
+    },
+    {
+     "w": "jede",
+     "start": 16.24,
+     "ende": 16.44
+    },
+    {
+     "w": "Kollegin",
+     "start": 16.52,
+     "ende": 16.92
+    },
+    {
+     "w": "eins.",
+     "start": 17.0,
+     "ende": 17.56
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Da gründet sie eine Firma, und ihr Sohn füllt ab.",
+   "start": 17.693,
+   "ende": 20.44,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 17.693,
+     "ende": 17.72
+    },
+    {
+     "w": "gründet",
+     "start": 17.8,
+     "ende": 18.12
+    },
+    {
+     "w": "sie",
+     "start": 18.16,
+     "ende": 18.2
+    },
+    {
+     "w": "eine",
+     "start": 18.28,
+     "ende": 18.52
+    },
+    {
+     "w": "Firma,",
+     "start": 18.68,
+     "ende": 19.053
+    },
+    {
+     "w": "und",
+     "start": 19.107,
+     "ende": 19.16
+    },
+    {
+     "w": "ihr",
+     "start": 19.2,
+     "ende": 19.4
+    },
+    {
+     "w": "Sohn",
+     "start": 19.48,
+     "ende": 19.64
+    },
+    {
+     "w": "füllt",
+     "start": 19.72,
+     "ende": 19.96
+    },
+    {
+     "w": "ab.",
+     "start": 20.04,
+     "ende": 20.44
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Doch dann setzt sie den Firmennamen unter einen Bankbrief, übersieht es und fliegt raus.",
+   "start": 20.509,
+   "ende": 25.8,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 20.509,
+     "ende": 20.68
+    },
+    {
+     "w": "dann",
+     "start": 20.76,
+     "ende": 20.92
+    },
+    {
+     "w": "setzt",
+     "start": 21.0,
+     "ende": 21.24
+    },
+    {
+     "w": "sie",
+     "start": 21.28,
+     "ende": 21.32
+    },
+    {
+     "w": "den",
+     "start": 21.4,
+     "ende": 21.56
+    },
+    {
+     "w": "Firmennamen",
+     "start": 21.64,
+     "ende": 22.2
+    },
+    {
+     "w": "unter",
+     "start": 22.32,
+     "ende": 22.44
+    },
+    {
+     "w": "einen",
+     "start": 22.52,
+     "ende": 22.68
+    },
+    {
+     "w": "Bankbrief,",
+     "start": 22.84,
+     "ende": 23.48
+    },
+    {
+     "w": "übersieht",
+     "start": 23.52,
+     "ende": 23.96
+    },
+    {
+     "w": "es",
+     "start": 24.04,
+     "ende": 24.28
+    },
+    {
+     "w": "und",
+     "start": 24.72,
+     "ende": 24.76
+    },
+    {
+     "w": "fliegt",
+     "start": 24.8,
+     "ende": 25.0
+    },
+    {
+     "w": "raus.",
+     "start": 25.08,
+     "ende": 25.8
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Jetzt hat sie Zeit für ihre Firma.",
+   "start": 25.88,
+   "ende": 27.88,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 25.88,
+     "ende": 26.12
+    },
+    {
+     "w": "hat",
+     "start": 26.2,
+     "ende": 26.28
+    },
+    {
+     "w": "sie",
+     "start": 26.36,
+     "ende": 26.44
+    },
+    {
+     "w": "Zeit",
+     "start": 26.52,
+     "ende": 26.68
+    },
+    {
+     "w": "für",
+     "start": 26.8,
+     "ende": 26.92
+    },
+    {
+     "w": "ihre",
+     "start": 27.0,
+     "ende": 27.24
+    },
+    {
+     "w": "Firma.",
+     "start": 27.32,
+     "ende": 27.88
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Die bringt später fast fünfzig Millionen Dollar.",
+   "start": 28.017,
+   "ende": 30.84,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 28.017,
+     "ende": 28.04
+    },
+    {
+     "w": "bringt",
+     "start": 28.12,
+     "ende": 28.28
+    },
+    {
+     "w": "später",
+     "start": 28.36,
+     "ende": 28.68
+    },
+    {
+     "w": "fast",
+     "start": 28.84,
+     "ende": 29.0
+    },
+    {
+     "w": "fünfzig",
+     "start": 29.08,
+     "ende": 29.56
+    },
+    {
+     "w": "Millionen",
+     "start": 29.64,
+     "ende": 30.04
+    },
+    {
+     "w": "Dollar.",
+     "start": 30.2,
+     "ende": 30.84
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Ein Glück, dass sie den Fehler nicht übermalt hat.",
+   "start": 30.92,
+   "ende": 33.24,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 30.92,
+     "ende": 31.08
+    },
+    {
+     "w": "Glück,",
+     "start": 31.16,
+     "ende": 31.4
+    },
+    {
+     "w": "dass",
+     "start": 31.453,
+     "ende": 31.56
+    },
+    {
+     "w": "sie",
+     "start": 31.6,
+     "ende": 31.64
+    },
+    {
+     "w": "den",
+     "start": 31.72,
+     "ende": 31.8
+    },
+    {
+     "w": "Fehler",
+     "start": 31.88,
+     "ende": 32.12
+    },
+    {
+     "w": "nicht",
+     "start": 32.173,
+     "ende": 32.28
+    },
+    {
+     "w": "übermalt",
+     "start": 32.4,
+     "ende": 32.76
+    },
+    {
+     "w": "hat.",
+     "start": 32.88,
+     "ende": 33.24
+    }
+   ]
+  }
+ ]
+}

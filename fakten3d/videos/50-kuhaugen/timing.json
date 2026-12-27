@@ -1,0 +1,588 @@
+{
+ "dauer": 34.75,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Ein Bauer malt seiner Kuh zwei Augen auf den Hintern.",
+   "start": 0.2,
+   "ende": 3.44,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 0.2,
+     "ende": 0.36
+    },
+    {
+     "w": "Bauer",
+     "start": 0.6,
+     "ende": 0.92
+    },
+    {
+     "w": "malt",
+     "start": 0.96,
+     "ende": 1.16
+    },
+    {
+     "w": "seiner",
+     "start": 1.2,
+     "ende": 1.48
+    },
+    {
+     "w": "Kuh",
+     "start": 1.56,
+     "ende": 1.72
+    },
+    {
+     "w": "zwei",
+     "start": 1.8,
+     "ende": 2.04
+    },
+    {
+     "w": "Augen",
+     "start": 2.12,
+     "ende": 2.44
+    },
+    {
+     "w": "auf",
+     "start": 2.52,
+     "ende": 2.6
+    },
+    {
+     "w": "den",
+     "start": 2.68,
+     "ende": 2.76
+    },
+    {
+     "w": "Hintern.",
+     "start": 2.88,
+     "ende": 3.44
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Kein Streich:",
+   "start": 3.784,
+   "ende": 4.64,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 3.784,
+     "ende": 3.96
+    },
+    {
+     "w": "Streich:",
+     "start": 4.04,
+     "ende": 4.64
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "In Botswana holen sich Löwen immer wieder Rinder.",
+   "start": 4.84,
+   "ende": 7.64,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 4.84,
+     "ende": 4.92
+    },
+    {
+     "w": "Botswana",
+     "start": 5.04,
+     "ende": 5.48
+    },
+    {
+     "w": "holen",
+     "start": 5.56,
+     "ende": 5.72
+    },
+    {
+     "w": "sich",
+     "start": 5.8,
+     "ende": 5.96
+    },
+    {
+     "w": "Löwen",
+     "start": 6.04,
+     "ende": 6.44
+    },
+    {
+     "w": "immer",
+     "start": 6.52,
+     "ende": 6.76
+    },
+    {
+     "w": "wieder",
+     "start": 6.84,
+     "ende": 7.0
+    },
+    {
+     "w": "Rinder.",
+     "start": 7.08,
+     "ende": 7.64
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und da schleicht sich schon einer an.",
+   "start": 8.008,
+   "ende": 9.52,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 8.008,
+     "ende": 8.04
+    },
+    {
+     "w": "da",
+     "start": 8.12,
+     "ende": 8.2
+    },
+    {
+     "w": "schleicht",
+     "start": 8.28,
+     "ende": 8.52
+    },
+    {
+     "w": "sich",
+     "start": 8.6,
+     "ende": 8.68
+    },
+    {
+     "w": "schon",
+     "start": 8.72,
+     "ende": 8.84
+    },
+    {
+     "w": "einer",
+     "start": 8.92,
+     "ende": 9.08
+    },
+    {
+     "w": "an.",
+     "start": 9.16,
+     "ende": 9.52
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Aber dieser Hintern starrt zurück!",
+   "start": 9.789,
+   "ende": 11.56,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 9.789,
+     "ende": 9.96
+    },
+    {
+     "w": "dieser",
+     "start": 10.04,
+     "ende": 10.28
+    },
+    {
+     "w": "Hintern",
+     "start": 10.36,
+     "ende": 10.68
+    },
+    {
+     "w": "starrt",
+     "start": 10.76,
+     "ende": 11.0
+    },
+    {
+     "w": "zurück!",
+     "start": 11.04,
+     "ende": 11.56
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dabei frisst die Kuh nur.",
+   "start": 11.8,
+   "ende": 13.573,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 11.8,
+     "ende": 12.2
+    },
+    {
+     "w": "frisst",
+     "start": 12.28,
+     "ende": 12.52
+    },
+    {
+     "w": "die",
+     "start": 12.6,
+     "ende": 12.68
+    },
+    {
+     "w": "Kuh",
+     "start": 12.76,
+     "ende": 12.92
+    },
+    {
+     "w": "nur.",
+     "start": 13.0,
+     "ende": 13.573
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Der Löwe versucht es von vorn.",
+   "start": 13.64,
+   "ende": 15.33,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 13.64,
+     "ende": 13.72
+    },
+    {
+     "w": "Löwe",
+     "start": 13.8,
+     "ende": 14.04
+    },
+    {
+     "w": "versucht",
+     "start": 14.12,
+     "ende": 14.36
+    },
+    {
+     "w": "es",
+     "start": 14.44,
+     "ende": 14.52
+    },
+    {
+     "w": "von",
+     "start": 14.6,
+     "ende": 14.68
+    },
+    {
+     "w": "vorn.",
+     "start": 14.72,
+     "ende": 15.33
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Da sind auch Augen!",
+   "start": 15.4,
+   "ende": 16.853,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 15.4,
+     "ende": 15.48
+    },
+    {
+     "w": "sind",
+     "start": 15.56,
+     "ende": 15.72
+    },
+    {
+     "w": "auch",
+     "start": 15.8,
+     "ende": 15.96
+    },
+    {
+     "w": "Augen!",
+     "start": 16.04,
+     "ende": 16.853
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Klappt das wirklich?",
+   "start": 16.92,
+   "ende": 18.24,
+   "woerter": [
+    {
+     "w": "Klappt",
+     "start": 16.92,
+     "ende": 17.16
+    },
+    {
+     "w": "das",
+     "start": 17.28,
+     "ende": 17.4
+    },
+    {
+     "w": "wirklich?",
+     "start": 17.48,
+     "ende": 18.24
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Forscher prüften es vier Jahre lang.",
+   "start": 18.28,
+   "ende": 20.533,
+   "woerter": [
+    {
+     "w": "Forscher",
+     "start": 18.28,
+     "ende": 18.68
+    },
+    {
+     "w": "prüften",
+     "start": 18.76,
+     "ende": 19.0
+    },
+    {
+     "w": "es",
+     "start": 19.08,
+     "ende": 19.32
+    },
+    {
+     "w": "vier",
+     "start": 19.44,
+     "ende": 19.56
+    },
+    {
+     "w": "Jahre",
+     "start": 19.64,
+     "ende": 19.88
+    },
+    {
+     "w": "lang.",
+     "start": 19.96,
+     "ende": 20.533
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Von den Rindern ohne Farbe holten Raubkatzen fünfzehn.",
+   "start": 20.6,
+   "ende": 23.971,
+   "woerter": [
+    {
+     "w": "Von",
+     "start": 20.6,
+     "ende": 20.68
+    },
+    {
+     "w": "den",
+     "start": 20.76,
+     "ende": 20.84
+    },
+    {
+     "w": "Rindern",
+     "start": 20.92,
+     "ende": 21.32
+    },
+    {
+     "w": "ohne",
+     "start": 21.4,
+     "ende": 21.64
+    },
+    {
+     "w": "Farbe",
+     "start": 21.76,
+     "ende": 22.04
+    },
+    {
+     "w": "holten",
+     "start": 22.12,
+     "ende": 22.36
+    },
+    {
+     "w": "Raubkatzen",
+     "start": 22.44,
+     "ende": 23.08
+    },
+    {
+     "w": "fünfzehn.",
+     "start": 23.12,
+     "ende": 23.971
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Von denen mit Augen kein einziges!",
+   "start": 24.04,
+   "ende": 26.56,
+   "woerter": [
+    {
+     "w": "Von",
+     "start": 24.04,
+     "ende": 24.2
+    },
+    {
+     "w": "denen",
+     "start": 24.28,
+     "ende": 24.44
+    },
+    {
+     "w": "mit",
+     "start": 24.56,
+     "ende": 24.68
+    },
+    {
+     "w": "Augen",
+     "start": 24.76,
+     "ende": 25.16
+    },
+    {
+     "w": "kein",
+     "start": 25.24,
+     "ende": 25.56
+    },
+    {
+     "w": "einziges!",
+     "start": 25.68,
+     "ende": 26.56
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Vermutlich, weil Löwen die Überraschung brauchen.",
+   "start": 26.667,
+   "ende": 29.171,
+   "woerter": [
+    {
+     "w": "Vermutlich,",
+     "start": 26.667,
+     "ende": 27.267
+    },
+    {
+     "w": "weil",
+     "start": 27.293,
+     "ende": 27.48
+    },
+    {
+     "w": "Löwen",
+     "start": 27.52,
+     "ende": 27.72
+    },
+    {
+     "w": "die",
+     "start": 27.8,
+     "ende": 27.88
+    },
+    {
+     "w": "Überraschung",
+     "start": 27.92,
+     "ende": 28.44
+    },
+    {
+     "w": "brauchen.",
+     "start": 28.52,
+     "ende": 29.171
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Und der hier fühlt sich ertappt.",
+   "start": 29.24,
+   "ende": 31.173,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 29.24,
+     "ende": 29.48
+    },
+    {
+     "w": "der",
+     "start": 29.6,
+     "ende": 29.72
+    },
+    {
+     "w": "hier",
+     "start": 29.76,
+     "ende": 29.96
+    },
+    {
+     "w": "fühlt",
+     "start": 30.04,
+     "ende": 30.2
+    },
+    {
+     "w": "sich",
+     "start": 30.24,
+     "ende": 30.36
+    },
+    {
+     "w": "ertappt.",
+     "start": 30.48,
+     "ende": 31.173
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Der Bauer greift wieder zum Pinsel.",
+   "start": 31.24,
+   "ende": 33.267,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 31.24,
+     "ende": 31.4
+    },
+    {
+     "w": "Bauer",
+     "start": 31.44,
+     "ende": 31.72
+    },
+    {
+     "w": "greift",
+     "start": 31.8,
+     "ende": 32.12
+    },
+    {
+     "w": "wieder",
+     "start": 32.2,
+     "ende": 32.36
+    },
+    {
+     "w": "zum",
+     "start": 32.413,
+     "ende": 32.52
+    },
+    {
+     "w": "Pinsel.",
+     "start": 32.56,
+     "ende": 33.267
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Die Nächste, bitte!",
+   "start": 33.293,
+   "ende": 34.2,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 33.293,
+     "ende": 33.32
+    },
+    {
+     "w": "Nächste,",
+     "start": 33.4,
+     "ende": 33.693
+    },
+    {
+     "w": "bitte!",
+     "start": 33.747,
+     "ende": 34.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,625 @@
+{
+ "dauer": 36.99,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Er will seine eigenen Augen beim Bewegen erwischen.",
+   "start": 0.253,
+   "ende": 3.0,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 0.253,
+     "ende": 0.28
+    },
+    {
+     "w": "will",
+     "start": 0.36,
+     "ende": 0.52
+    },
+    {
+     "w": "seine",
+     "start": 0.56,
+     "ende": 0.84
+    },
+    {
+     "w": "eigenen",
+     "start": 0.92,
+     "ende": 1.32
+    },
+    {
+     "w": "Augen",
+     "start": 1.48,
+     "ende": 1.72
+    },
+    {
+     "w": "beim",
+     "start": 1.76,
+     "ende": 1.88
+    },
+    {
+     "w": "Bewegen",
+     "start": 1.96,
+     "ende": 2.44
+    },
+    {
+     "w": "erwischen.",
+     "start": 2.52,
+     "ende": 3.0
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Linkes Auge, rechtes Auge.",
+   "start": 3.4,
+   "ende": 5.6,
+   "woerter": [
+    {
+     "w": "Linkes",
+     "start": 3.4,
+     "ende": 3.8
+    },
+    {
+     "w": "Auge,",
+     "start": 3.88,
+     "ende": 4.52
+    },
+    {
+     "w": "rechtes",
+     "start": 4.6,
+     "ende": 5.0
+    },
+    {
+     "w": "Auge.",
+     "start": 5.08,
+     "ende": 5.6
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Aber im Spiegel starren sie ihn nur an.",
+   "start": 5.96,
+   "ende": 8.2,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 5.96,
+     "ende": 6.2
+    },
+    {
+     "w": "im",
+     "start": 6.28,
+     "ende": 6.36
+    },
+    {
+     "w": "Spiegel",
+     "start": 6.44,
+     "ende": 6.84
+    },
+    {
+     "w": "starren",
+     "start": 6.92,
+     "ende": 7.24
+    },
+    {
+     "w": "sie",
+     "start": 7.32,
+     "ende": 7.4
+    },
+    {
+     "w": "ihn",
+     "start": 7.48,
+     "ende": 7.56
+    },
+    {
+     "w": "nur",
+     "start": 7.6,
+     "ende": 7.72
+    },
+    {
+     "w": "an.",
+     "start": 7.8,
+     "ende": 8.2
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "softly] Seine Schwester lacht:",
+   "start": 8.68,
+   "ende": 10.36,
+   "woerter": [
+    {
+     "w": "softly]",
+     "start": 8.68,
+     "ende": 9.2
+    },
+    {
+     "w": "Seine",
+     "start": 9.24,
+     "ende": 9.4
+    },
+    {
+     "w": "Schwester",
+     "start": 9.48,
+     "ende": 9.88
+    },
+    {
+     "w": "lacht:",
+     "start": 9.96,
+     "ende": 10.36
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Die hüpfen doch wie Flummis!",
+   "start": 10.52,
+   "ende": 12.32,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 10.52,
+     "ende": 10.68
+    },
+    {
+     "w": "hüpfen",
+     "start": 10.76,
+     "ende": 11.08
+    },
+    {
+     "w": "doch",
+     "start": 11.16,
+     "ende": 11.24
+    },
+    {
+     "w": "wie",
+     "start": 11.36,
+     "ende": 11.48
+    },
+    {
+     "w": "Flummis!",
+     "start": 11.56,
+     "ende": 12.32
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Ist der Spiegel kaputt?",
+   "start": 12.587,
+   "ende": 13.92,
+   "woerter": [
+    {
+     "w": "Ist",
+     "start": 12.587,
+     "ende": 12.68
+    },
+    {
+     "w": "der",
+     "start": 12.76,
+     "ende": 12.84
+    },
+    {
+     "w": "Spiegel",
+     "start": 12.92,
+     "ende": 13.24
+    },
+    {
+     "w": "kaputt?",
+     "start": 13.32,
+     "ende": 13.92
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Sie tauschen die Plätze.",
+   "start": 14.2,
+   "ende": 15.36,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 14.2,
+     "ende": 14.28
+    },
+    {
+     "w": "tauschen",
+     "start": 14.36,
+     "ende": 14.6
+    },
+    {
+     "w": "die",
+     "start": 14.68,
+     "ende": 14.76
+    },
+    {
+     "w": "Plätze.",
+     "start": 14.8,
+     "ende": 15.36
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Jetzt sieht er ihre Augen hüpfen, aber sie sieht nichts.",
+   "start": 15.72,
+   "ende": 19.013,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 15.72,
+     "ende": 15.92
+    },
+    {
+     "w": "sieht",
+     "start": 15.96,
+     "ende": 16.12
+    },
+    {
+     "w": "er",
+     "start": 16.24,
+     "ende": 16.36
+    },
+    {
+     "w": "ihre",
+     "start": 16.44,
+     "ende": 16.68
+    },
+    {
+     "w": "Augen",
+     "start": 16.76,
+     "ende": 16.92
+    },
+    {
+     "w": "hüpfen,",
+     "start": 17.0,
+     "ende": 17.52
+    },
+    {
+     "w": "aber",
+     "start": 17.56,
+     "ende": 17.8
+    },
+    {
+     "w": "sie",
+     "start": 17.88,
+     "ende": 18.04
+    },
+    {
+     "w": "sieht",
+     "start": 18.08,
+     "ende": 18.28
+    },
+    {
+     "w": "nichts.",
+     "start": 18.32,
+     "ende": 19.013
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Also filmt er sich mit dem Handy.",
+   "start": 19.08,
+   "ende": 20.851,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 19.08,
+     "ende": 19.32
+    },
+    {
+     "w": "filmt",
+     "start": 19.48,
+     "ende": 19.64
+    },
+    {
+     "w": "er",
+     "start": 19.72,
+     "ende": 19.8
+    },
+    {
+     "w": "sich",
+     "start": 19.853,
+     "ende": 19.96
+    },
+    {
+     "w": "mit",
+     "start": 20.0,
+     "ende": 20.04
+    },
+    {
+     "w": "dem",
+     "start": 20.12,
+     "ende": 20.2
+    },
+    {
+     "w": "Handy.",
+     "start": 20.28,
+     "ende": 20.851
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Und da hüpfen sie!",
+   "start": 20.92,
+   "ende": 22.4,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 20.92,
+     "ende": 21.16
+    },
+    {
+     "w": "da",
+     "start": 21.28,
+     "ende": 21.4
+    },
+    {
+     "w": "hüpfen",
+     "start": 21.48,
+     "ende": 21.8
+    },
+    {
+     "w": "sie!",
+     "start": 21.88,
+     "ende": 22.4
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Wer versteckt das dann vor ihm?",
+   "start": 22.52,
+   "ende": 24.44,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 22.52,
+     "ende": 22.68
+    },
+    {
+     "w": "versteckt",
+     "start": 22.8,
+     "ende": 23.24
+    },
+    {
+     "w": "das",
+     "start": 23.32,
+     "ende": 23.4
+    },
+    {
+     "w": "dann",
+     "start": 23.44,
+     "ende": 23.64
+    },
+    {
+     "w": "vor",
+     "start": 23.72,
+     "ende": 23.8
+    },
+    {
+     "w": "ihm?",
+     "start": 23.88,
+     "ende": 24.44
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Sein eigener Kopf!",
+   "start": 24.653,
+   "ende": 26.3,
+   "woerter": [
+    {
+     "w": "Sein",
+     "start": 24.653,
+     "ende": 24.92
+    },
+    {
+     "w": "eigener",
+     "start": 25.0,
+     "ende": 25.48
+    },
+    {
+     "w": "Kopf!",
+     "start": 25.56,
+     "ende": 26.3
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Bei jedem Sprung dämpft er kurz das Sehen, vermutlich, damit die Welt nicht verwischt.",
+   "start": 26.42,
+   "ende": 31.04,
+   "woerter": [
+    {
+     "w": "Bei",
+     "start": 26.42,
+     "ende": 26.44
+    },
+    {
+     "w": "jedem",
+     "start": 26.52,
+     "ende": 26.76
+    },
+    {
+     "w": "Sprung",
+     "start": 26.92,
+     "ende": 27.24
+    },
+    {
+     "w": "dämpft",
+     "start": 27.32,
+     "ende": 27.56
+    },
+    {
+     "w": "er",
+     "start": 27.64,
+     "ende": 27.72
+    },
+    {
+     "w": "kurz",
+     "start": 27.8,
+     "ende": 27.96
+    },
+    {
+     "w": "das",
+     "start": 28.04,
+     "ende": 28.2
+    },
+    {
+     "w": "Sehen,",
+     "start": 28.28,
+     "ende": 28.813
+    },
+    {
+     "w": "vermutlich,",
+     "start": 28.867,
+     "ende": 29.44
+    },
+    {
+     "w": "damit",
+     "start": 29.48,
+     "ende": 29.64
+    },
+    {
+     "w": "die",
+     "start": 29.72,
+     "ende": 29.8
+    },
+    {
+     "w": "Welt",
+     "start": 29.84,
+     "ende": 30.04
+    },
+    {
+     "w": "nicht",
+     "start": 30.08,
+     "ende": 30.2
+    },
+    {
+     "w": "verwischt.",
+     "start": 30.28,
+     "ende": 31.04
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Jetzt weiß er Bescheid und schaut noch mal genau hin.",
+   "start": 31.213,
+   "ende": 33.891,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 31.213,
+     "ende": 31.32
+    },
+    {
+     "w": "weiß",
+     "start": 31.4,
+     "ende": 31.56
+    },
+    {
+     "w": "er",
+     "start": 31.6,
+     "ende": 31.64
+    },
+    {
+     "w": "Bescheid",
+     "start": 31.76,
+     "ende": 32.12
+    },
+    {
+     "w": "und",
+     "start": 32.2,
+     "ende": 32.36
+    },
+    {
+     "w": "schaut",
+     "start": 32.4,
+     "ende": 32.6
+    },
+    {
+     "w": "noch",
+     "start": 32.68,
+     "ende": 32.76
+    },
+    {
+     "w": "mal",
+     "start": 32.84,
+     "ende": 32.92
+    },
+    {
+     "w": "genau",
+     "start": 33.08,
+     "ende": 33.4
+    },
+    {
+     "w": "hin.",
+     "start": 33.64,
+     "ende": 33.891
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Und der da drin tut wieder, als wäre nichts.",
+   "start": 33.96,
+   "ende": 36.44,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 33.96,
+     "ende": 34.12
+    },
+    {
+     "w": "der",
+     "start": 34.2,
+     "ende": 34.28
+    },
+    {
+     "w": "da",
+     "start": 34.36,
+     "ende": 34.44
+    },
+    {
+     "w": "drin",
+     "start": 34.52,
+     "ende": 34.76
+    },
+    {
+     "w": "tut",
+     "start": 34.84,
+     "ende": 35.08
+    },
+    {
+     "w": "wieder,",
+     "start": 35.16,
+     "ende": 35.373
+    },
+    {
+     "w": "als",
+     "start": 35.427,
+     "ende": 35.48
+    },
+    {
+     "w": "wäre",
+     "start": 35.56,
+     "ende": 35.8
+    },
+    {
+     "w": "nichts.",
+     "start": 35.88,
+     "ende": 36.44
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,636 @@
+{
+ "dauer": 36.67,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Drei Uhr nachts, er will schlafen, aber irgendwo piept es.",
+   "start": 0.187,
+   "ende": 4.44,
+   "woerter": [
+    {
+     "w": "Drei",
+     "start": 0.187,
+     "ende": 0.36
+    },
+    {
+     "w": "Uhr",
+     "start": 0.44,
+     "ende": 0.68
+    },
+    {
+     "w": "nachts,",
+     "start": 0.72,
+     "ende": 1.24
+    },
+    {
+     "w": "er",
+     "start": 1.48,
+     "ende": 1.56
+    },
+    {
+     "w": "will",
+     "start": 1.68,
+     "ende": 1.8
+    },
+    {
+     "w": "schlafen,",
+     "start": 1.84,
+     "ende": 2.6
+    },
+    {
+     "w": "aber",
+     "start": 2.72,
+     "ende": 2.84
+    },
+    {
+     "w": "irgendwo",
+     "start": 3.0,
+     "ende": 3.56
+    },
+    {
+     "w": "piept",
+     "start": 3.64,
+     "ende": 3.88
+    },
+    {
+     "w": "es.",
+     "start": 3.96,
+     "ende": 4.44
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Er horcht am Wecker, am Kühlschrank.",
+   "start": 4.808,
+   "ende": 7.0,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 4.808,
+     "ende": 4.84
+    },
+    {
+     "w": "horcht",
+     "start": 4.92,
+     "ende": 5.08
+    },
+    {
+     "w": "am",
+     "start": 5.16,
+     "ende": 5.24
+    },
+    {
+     "w": "Wecker,",
+     "start": 5.32,
+     "ende": 6.04
+    },
+    {
+     "w": "am",
+     "start": 6.12,
+     "ende": 6.2
+    },
+    {
+     "w": "Kühlschrank.",
+     "start": 6.28,
+     "ende": 7.0
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Piep!",
+   "start": 7.366,
+   "ende": 7.76,
+   "woerter": [
+    {
+     "w": "Piep!",
+     "start": 7.366,
+     "ende": 7.76
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Aber jetzt kommt es aus dem Schlafzimmer.",
+   "start": 8.04,
+   "ende": 10.08,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 8.04,
+     "ende": 8.2
+    },
+    {
+     "w": "jetzt",
+     "start": 8.28,
+     "ende": 8.52
+    },
+    {
+     "w": "kommt",
+     "start": 8.56,
+     "ende": 8.68
+    },
+    {
+     "w": "es",
+     "start": 8.76,
+     "ende": 8.84
+    },
+    {
+     "w": "aus",
+     "start": 8.92,
+     "ende": 9.0
+    },
+    {
+     "w": "dem",
+     "start": 9.04,
+     "ende": 9.08
+    },
+    {
+     "w": "Schlafzimmer.",
+     "start": 9.16,
+     "ende": 10.08
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Fast eine Minute wartet das Ding, bis er im falschen Raum steht.",
+   "start": 10.547,
+   "ende": 13.68,
+   "woerter": [
+    {
+     "w": "Fast",
+     "start": 10.547,
+     "ende": 10.6
+    },
+    {
+     "w": "eine",
+     "start": 10.76,
+     "ende": 10.92
+    },
+    {
+     "w": "Minute",
+     "start": 11.0,
+     "ende": 11.4
+    },
+    {
+     "w": "wartet",
+     "start": 11.48,
+     "ende": 11.8
+    },
+    {
+     "w": "das",
+     "start": 11.88,
+     "ende": 11.96
+    },
+    {
+     "w": "Ding,",
+     "start": 12.04,
+     "ende": 12.16
+    },
+    {
+     "w": "bis",
+     "start": 12.2,
+     "ende": 12.36
+    },
+    {
+     "w": "er",
+     "start": 12.4,
+     "ende": 12.44
+    },
+    {
+     "w": "im",
+     "start": 12.52,
+     "ende": 12.6
+    },
+    {
+     "w": "falschen",
+     "start": 12.653,
+     "ende": 12.92
+    },
+    {
+     "w": "Raum",
+     "start": 13.0,
+     "ende": 13.16
+    },
+    {
+     "w": "steht.",
+     "start": 13.24,
+     "ende": 13.68
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Dann blinkt es über ihm:",
+   "start": 13.994,
+   "ende": 15.12,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 13.994,
+     "ende": 14.04
+    },
+    {
+     "w": "blinkt",
+     "start": 14.12,
+     "ende": 14.32
+    },
+    {
+     "w": "es",
+     "start": 14.36,
+     "ende": 14.52
+    },
+    {
+     "w": "über",
+     "start": 14.64,
+     "ende": 14.76
+    },
+    {
+     "w": "ihm:",
+     "start": 14.84,
+     "ende": 15.12
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "der Rauchmelder!",
+   "start": 15.24,
+   "ende": 16.32,
+   "woerter": [
+    {
+     "w": "der",
+     "start": 15.24,
+     "ende": 15.32
+    },
+    {
+     "w": "Rauchmelder!",
+     "start": 15.4,
+     "ende": 16.32
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Doch als er morgens die Leiter holt, ist Ruhe.",
+   "start": 16.634,
+   "ende": 19.12,
+   "woerter": [
+    {
+     "w": "Doch",
+     "start": 16.634,
+     "ende": 16.68
+    },
+    {
+     "w": "als",
+     "start": 16.76,
+     "ende": 16.84
+    },
+    {
+     "w": "er",
+     "start": 16.88,
+     "ende": 16.92
+    },
+    {
+     "w": "morgens",
+     "start": 17.0,
+     "ende": 17.32
+    },
+    {
+     "w": "die",
+     "start": 17.36,
+     "ende": 17.4
+    },
+    {
+     "w": "Leiter",
+     "start": 17.48,
+     "ende": 17.8
+    },
+    {
+     "w": "holt,",
+     "start": 17.84,
+     "ende": 18.16
+    },
+    {
+     "w": "ist",
+     "start": 18.2,
+     "ende": 18.36
+    },
+    {
+     "w": "Ruhe.",
+     "start": 18.44,
+     "ende": 19.12
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Also räumt er sie weg.",
+   "start": 19.16,
+   "ende": 20.32,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 19.16,
+     "ende": 19.4
+    },
+    {
+     "w": "räumt",
+     "start": 19.48,
+     "ende": 19.64
+    },
+    {
+     "w": "er",
+     "start": 19.68,
+     "ende": 19.72
+    },
+    {
+     "w": "sie",
+     "start": 19.8,
+     "ende": 19.88
+    },
+    {
+     "w": "weg.",
+     "start": 19.96,
+     "ende": 20.32
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Nächste Nacht, drei Uhr:",
+   "start": 20.6,
+   "ende": 22.32,
+   "woerter": [
+    {
+     "w": "Nächste",
+     "start": 20.6,
+     "ende": 20.92
+    },
+    {
+     "w": "Nacht,",
+     "start": 21.0,
+     "ende": 21.4
+    },
+    {
+     "w": "drei",
+     "start": 21.48,
+     "ende": 21.72
+    },
+    {
+     "w": "Uhr:",
+     "start": 21.8,
+     "ende": 22.32
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Piep!",
+   "start": 22.36,
+   "ende": 22.88,
+   "woerter": [
+    {
+     "w": "Piep!",
+     "start": 22.36,
+     "ende": 22.88
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Warum immer nachts?",
+   "start": 23.16,
+   "ende": 24.44,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 23.16,
+     "ende": 23.48
+    },
+    {
+     "w": "immer",
+     "start": 23.6,
+     "ende": 23.72
+    },
+    {
+     "w": "nachts?",
+     "start": 23.8,
+     "ende": 24.44
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Die Batterie ist fast leer, und in der Kälte macht sie schlapp.",
+   "start": 24.667,
+   "ende": 27.84,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 24.667,
+     "ende": 24.68
+    },
+    {
+     "w": "Batterie",
+     "start": 24.72,
+     "ende": 25.08
+    },
+    {
+     "w": "ist",
+     "start": 25.16,
+     "ende": 25.32
+    },
+    {
+     "w": "fast",
+     "start": 25.44,
+     "ende": 25.56
+    },
+    {
+     "w": "leer,",
+     "start": 25.64,
+     "ende": 26.08
+    },
+    {
+     "w": "und",
+     "start": 26.12,
+     "ende": 26.2
+    },
+    {
+     "w": "in",
+     "start": 26.28,
+     "ende": 26.32
+    },
+    {
+     "w": "der",
+     "start": 26.36,
+     "ende": 26.44
+    },
+    {
+     "w": "Kälte",
+     "start": 26.52,
+     "ende": 26.84
+    },
+    {
+     "w": "macht",
+     "start": 26.893,
+     "ende": 27.0
+    },
+    {
+     "w": "sie",
+     "start": 27.08,
+     "ende": 27.16
+    },
+    {
+     "w": "schlapp.",
+     "start": 27.2,
+     "ende": 27.84
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Morgens ist es wärmer, da reicht es knapp wieder.",
+   "start": 27.88,
+   "ende": 30.61,
+   "woerter": [
+    {
+     "w": "Morgens",
+     "start": 27.88,
+     "ende": 28.2
+    },
+    {
+     "w": "ist",
+     "start": 28.28,
+     "ende": 28.36
+    },
+    {
+     "w": "es",
+     "start": 28.44,
+     "ende": 28.52
+    },
+    {
+     "w": "wärmer,",
+     "start": 28.6,
+     "ende": 29.04
+    },
+    {
+     "w": "da",
+     "start": 29.08,
+     "ende": 29.24
+    },
+    {
+     "w": "reicht",
+     "start": 29.32,
+     "ende": 29.56
+    },
+    {
+     "w": "es",
+     "start": 29.64,
+     "ende": 29.72
+    },
+    {
+     "w": "knapp",
+     "start": 29.76,
+     "ende": 29.96
+    },
+    {
+     "w": "wieder.",
+     "start": 30.173,
+     "ende": 30.61
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Neue Batterie rein, Licht aus, endlich Schlaf.",
+   "start": 30.67,
+   "ende": 33.89,
+   "woerter": [
+    {
+     "w": "Neue",
+     "start": 30.67,
+     "ende": 30.84
+    },
+    {
+     "w": "Batterie",
+     "start": 30.88,
+     "ende": 31.24
+    },
+    {
+     "w": "rein,",
+     "start": 31.32,
+     "ende": 31.84
+    },
+    {
+     "w": "Licht",
+     "start": 31.88,
+     "ende": 32.12
+    },
+    {
+     "w": "aus,",
+     "start": 32.2,
+     "ende": 32.64
+    },
+    {
+     "w": "endlich",
+     "start": 32.68,
+     "ende": 33.08
+    },
+    {
+     "w": "Schlaf.",
+     "start": 33.16,
+     "ende": 33.89
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Piep.",
+   "start": 33.96,
+   "ende": 34.611,
+   "woerter": [
+    {
+     "w": "Piep.",
+     "start": 33.96,
+     "ende": 34.611
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Im Flur hängt noch einer.",
+   "start": 34.68,
+   "ende": 36.12,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 34.68,
+     "ende": 34.84
+    },
+    {
+     "w": "Flur",
+     "start": 35.0,
+     "ende": 35.24
+    },
+    {
+     "w": "hängt",
+     "start": 35.28,
+     "ende": 35.48
+    },
+    {
+     "w": "noch",
+     "start": 35.56,
+     "ende": 35.64
+    },
+    {
+     "w": "einer.",
+     "start": 35.72,
+     "ende": 36.12
+    }
+   ]
+  }
+ ]
+}

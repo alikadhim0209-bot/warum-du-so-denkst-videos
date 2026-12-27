@@ -3582,5 +3582,954 @@
     "anschluss": "Fäden, Knie, Schlüssel und Blick sind wie im ersten Bild, der Tanz beginnt von vorn."
    }
   ]
+ },
+ "47-stadt-blinkt": {
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein Mann im Schalthaus will ein verirrtes Flugzeug aus dem Gewitter lotsen, aber sein Lichtcode ist oben im Geschaukel nicht zu lesen, und selbst nach der Landung steckt die Maschine fest, während das Rennen weiterläuft.",
+  "skript": "Er knipst eine ganze Stadt aus. Und wieder an. Über ihm irrt mitten im Luftrennen ein Flugzeug durchs Gewitter, der Funk versagt. Also morst er mit den Straßenlampen den Namen der Stadt. Aber oben rüttelt es so wild, dass der Pilot nichts lesen kann! Unten hört man ihn kreisen. Da ruft das Radio: Alle Autos zur Rennbahn! Dutzende Scheinwerfer leuchten ins Gras, und das Flugzeug setzt auf. Aber morgens steckt es im Schlamm, und das Rennen läuft noch! Rund dreihundert Leute ziehen es heraus. Es wird trotzdem Zweiter! Der Mann am Schalter lässt das Licht lieber an.",
+  "hook_text": "Warum blinkt die Stadt?",
+  "erstes_bild": "Halbnah in einem kleinen Schalthaus: Ein Mann in Hemd und Hosenträgern reißt mit beiden Händen einen großen Hebel herunter und starrt mit aufgerissenen Augen nach oben. Nur er steht in warmem Licht. Im Fenster hinter ihm erlöschen im selben Moment die Straßenlampen der ganzen Stadt, darüber blinkt winzig ein Flugzeug.",
+  "vorschaubild_idee": "Nummer 2, Mittelpunkt: Nur der Mann am Hebel hat Farbe, von seiner Handlampe beleuchtet. Die Stadt hinter ihm ist grau und schwarz, weil er ihre Straßenlampen gerade selbst ausgeschaltet hat. Der Farbunterschied entsteht also aus der Handlung.",
+  "schleife": "Am Schluss löst er die Hände vom Hebel und atmet auf. Da brummt es wieder am Himmel, seine Hände schnellen zurück an den Hebel, der Blick geht nach oben. Gleiche Haltung und gleicher Ausschnitt wie im ersten Bild, der nächste Klack startet den Film neu.",
+  "titel": "Er knipste eine ganze Stadt aus, um ein Flugzeug zu retten",
+  "beschreibung": "Albury, Australien, Oktober 1934: Das niederländische Passagierflugzeug Uiver verirrt sich beim Luftrennen von England nach Melbourne nachts im Gewitter. Mit den Straßenlampen wird der Name der Stadt gemorst, ein Radiosprecher ruft Autofahrer zur Rennbahn, und am Morgen ziehen rund dreihundert Leute die Maschine aus dem Schlamm. Sie wurde Zweite im Geschwindigkeitsrennen und gewann die Handicap-Wertung. Am Schalter waren mehrere Männer beteiligt, im Film steht eine erfundene Figur für sie. #Geschichte #Luftfahrt #Shorts",
+  "kommentar": "Wärst du mitten in der Nacht aufgestanden und mit dem Auto zur Rennbahn gefahren? Wenn dir Albury jetzt auch sympathisch ist, lass gern ein Like da.",
+  "tags": [
+   "Geschichte",
+   "Flugzeug",
+   "Albury",
+   "Uiver",
+   "Australien",
+   "Luftrennen",
+   "Gewitter",
+   "Morsecode",
+   "wahre Geschichte",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Uiver_Collection",
+   "https://en.wikipedia.org/wiki/MacRobertson_Air_Race",
+   "https://uivermemorial.org.au/story.html",
+   "https://alburycity.nsw.gov.au/leisure/museum-and-libraries/collections/local-and-social-history/the-uiver",
+   "https://www.flyalbury.com.au/the-uiver-story",
+   "https://storyplace.org.au/story/the-uiver-incident/",
+   "https://blog.klm.com/the-legendary-victory-of-the-uiver/"
+  ],
+  "belege": [
+   {
+    "aussage": "Die Uiver verlor im Gewitter die brauchbare Funkverbindung in beide Richtungen und verirrte sich bei Albury.",
+    "quelle": "Wikipedia, Uiver Collection (in dieser Runde geöffnet): lost effective two-way radio contact"
+   },
+   {
+    "aussage": "Über den Hauptschalter in einem nahen Umspannwerk wurde mit den Straßenlampen der Name ALBURY gemorst.",
+    "quelle": "Wikipedia, Uiver Collection (in dieser Runde geöffnet). Der Artikel zum Luftrennen spricht von einer power station, deshalb im Text kein Ort"
+   },
+   {
+    "aussage": "Die Besatzung sah die blinkenden Lampen, konnte den Code wegen der Turbulenzen aber nicht lesen. Am Boden wusste das niemand.",
+    "quelle": "Wikipedia, Uiver Collection, mit Aussage von Kapitän Parmentier (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Einwohner hörten das Flugzeug tief über den Wolken kreisen.",
+    "quelle": "Wikipedia, Uiver Collection (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Der Radiosprecher Arthur Newnham bat Autobesitzer, zur Rennbahn zu fahren und mit ihren Scheinwerfern eine Landebahn zu beleuchten.",
+    "quelle": "Wikipedia, Uiver Collection (in dieser Runde geöffnet). Die Zahl von rund 70 bis 80 Autos stammt aus Suchauszügen der Prüfrunde, daher Dutzende"
+   },
+   {
+    "aussage": "Am Morgen steckte die etwa acht Tonnen schwere Maschine im Schlamm, der Bürgermeister holte rund dreihundert Leute zum Ausgraben und Ziehen.",
+    "quelle": "Mehrere übereinstimmende Suchauszüge, darunter Uiver-Seiten zur Stadt Albury (in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Die Maschine flog nur mit Kapitän und Erstem Offizier weiter, wurde Zweite im Geschwindigkeitsrennen und gewann die Handicap-Wertung.",
+    "quelle": "Wikipedia, Uiver Collection (in dieser Runde geöffnet)"
+   }
+  ],
+  "aenderungen": "Ort des Hebels ist ein kleines Schalthaus im Umspannwerk: Schalttafel, Messuhren, Hebel, Trafobrummen, ein Fenster zur Stadt. Keine Turbinen, Kessel oder Schornsteine. Der Mann am Schalter ist erfunden, ohne Namen und ohne Ähnlichkeit. Funk nicht als totes Gerät zeigen: Die Nadel zittert, es knackt, einzelne Stimmfetzen kommen durch. Niemand am Boden weiß, dass der Code nicht zu lesen ist, das Radio meldet sich unabhängig davon. Kein Studio zeigen: Der Sprecher ist nur aus dem Radio neben dem Hebel zu hören, mit Telefonklang, denn er sprach wirklich durch einen Telefonhörer. Im Fenster verlöschen vor allem die Straßenlampen, einzelne Fenster dürfen hell bleiben. Morsetakt langsam, höchstens drei Lichtwechsel in der Sekunde, Blitze kurz und einzeln. A ist kurz lang, L ist kurz lang kurz kurz, nur den Anfang des Namens zeigen. Flugzeug: zweimotoriger silberner Tiefdecker der Dreißiger mit Spornrad und Landelichtern in der Nase, ohne Logo und Aufschrift, muss neu gebaut werden. Autos der zwanziger und dreißiger Jahre, Lenkrad rechts, Linksverkehr. Die Autos stehen im Halbmond am Rand der Pferderennbahn, alle Lichter zeigen nach innen aufs Gras. Landung sauber mit nur einem Aufsetzer, weicher Boden bremst. Beim Ziehen zwei Seile, Motoren aus, vorn vier bis fünf Figuren, der Rest verschwindet im Morgennebel. Zurück bleiben höchstens drei Passagiere und zwei Leute der Besatzung mit Koffern und Postsäcken. Platz zwei stand erst in Melbourne fest, die zwei Finger sind Hoffnung eines Einheimischen. Das Brummen am Ende ist ein Bildspaß, nichts dazu sagen. Dieselbe Maschine verunglückte später auf einem anderen Flug, deshalb nichts über ein langes Leben des Flugzeugs schreiben. Nicht direkt neben Film 41 veröffentlichen, Wolkenbilder kurz halten. Wiederkehrende Dinge: der Hebel, das Radio daneben und die Rennkarte mit der roten Linie.",
+  "bilder": [
+   {
+    "satz": "Er knipst eine ganze Stadt aus. Und wieder an.",
+    "bild": "Der Mann reißt den großen Hebel mit beiden Händen herunter, hinter ihm im Fenster gehen alle Straßenlampen aus. Er drückt ihn hoch, alles leuchtet wieder. Sein Blick klebt am Himmel. Neben dem Hebel steht ein altes Radio.",
+    "kamera": "Halbnah von vorn, langsam auf sein Gesicht zu, das Fenster bleibt groß im Bild",
+    "ton": "Schweres metallisches Klacken, Trafo brummt ab und wieder an, Regen am Fenster",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Er schaut nach oben, deshalb folgt die Kamera seinem Blick durchs Fenster in den Himmel."
+   },
+   {
+    "satz": "Über ihm irrt mitten im Luftrennen ein Flugzeug",
+    "bild": "Im Cockpit klemmt eine Rennkarte mit einer dicken roten Linie, die kurz vor dem Ziel endet. Der Pilot fährt sie mit dem Finger nach, schaut hinaus und sieht nur Schwarz.",
+    "kamera": "Nah auf Karte und Finger, dann hoch auf sein ratloses Gesicht",
+    "ton": "Zwei Motoren dröhnen gedämpft, Blech klappert, Papier knistert",
+    "technik": "4, 5, 12",
+    "anschluss": "Er sucht draußen nach einem Zeichen, aber draußen tobt es."
+   },
+   {
+    "satz": "durchs Gewitter, der Funk versagt.",
+    "bild": "Das silberne Flugzeug schwankt aus einer Wolke, ein einzelner Blitz erhellt es. Drinnen dreht der Funker am Gerät, die Nadel zittert, im Kopfhörer sind nur Fetzen. Er schüttelt den Kopf.",
+    "kamera": "Kurze Mitfahrt neben dem Flugzeug, dann durch die Seitenscheibe hinein",
+    "ton": "Donner, Motoren jaulen auf, Knacken und abgerissene Stimmfetzen",
+    "technik": "3, 4, 9, 10",
+    "anschluss": "Reden geht nicht, deshalb bleibt nur Licht."
+   },
+   {
+    "satz": "Also morst er mit den Straßenlampen den Namen der Stadt.",
+    "bild": "Am Hebel klemmt ein Zettel mit sechs Buchstaben, Punkten und Strichen. Er arbeitet im Takt: kurz, lang. Unten blinken ganze Straßenzüge mit, eine Frau im Nachthemd schaut verwundert aus dem Fenster.",
+    "kamera": "Nah auf Zettel und Hände, dann Schwenk hinaus über die blinkenden Dächer",
+    "ton": "Klack, langes Klack im Takt, Trafobrummen setzt aus und ein, ein Hund bellt",
+    "technik": "4, 7, 12",
+    "anschluss": "Das Blinken der Straßen setzt sich als Lichtfleck in der Cockpitscheibe fort."
+   },
+   {
+    "satz": "Aber oben rüttelt es so wild, dass der Pilot nichts lesen kann!",
+    "bild": "Unten pulsiert zwischen Wolkenfetzen ein heller Fleck, sein Gesicht hellt sich auf. Er will mitschreiben, aber das Cockpit bockt, und der Bleistift zieht nur eine Zickzacklinie. Verzweifelt starrt er auf den Block.",
+    "kamera": "Über seine Schulter durch die nasse Scheibe, dann nah auf Block und Hand, leicht mitgeschüttelt",
+    "ton": "Klappern, Ächzen im Blech, Bleistift kratzt, dumpfer Schlag",
+    "technik": "3, 4, 5, 8, 12",
+    "anschluss": "Er findet keinen Platz zum Landen, deshalb dreht er die nächste Runde."
+   },
+   {
+    "satz": "Unten hört man ihn kreisen.",
+    "bild": "Der Mann im Schalthaus hält inne, die Hände noch am Hebel. Sein Kopf folgt langsam dem Brummen von links nach rechts über die Decke. Hinten im Fenster stehen Leute auf der Straße und schauen auch nach oben.",
+    "kamera": "Halbnah, dreht mit seinem Blick mit",
+    "ton": "Motorengeräusch wandert von links nach rechts über das Dach, Regen, angehaltener Atem",
+    "technik": "3, 4, 7, 12",
+    "anschluss": "Er lauscht ins Dunkel, aber die Antwort kommt von direkt neben ihm."
+   },
+   {
+    "satz": "Da ruft das Radio: Alle Autos zur Rennbahn!",
+    "bild": "Die Skala des Radios flackert, er fährt herum und beugt sich zum Lautsprecher. Dann schaut er aus dem Fenster: Unten springt ein Scheinwerferpaar an, dann noch eins, die ersten Autos fahren los.",
+    "kamera": "Nah am Radio, Schwenk mit ihm zum Fenster und hinunter auf die Straße",
+    "ton": "Blecherne Stimme wie durchs Telefon, Türen schlagen, alte Motoren springen an",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Die Lichter fahren in eine Richtung, deshalb fliegt die Kamera mit ihnen zur Rennbahn."
+   },
+   {
+    "satz": "Dutzende Scheinwerfer leuchten ins Gras,",
+    "bild": "Von oben: Auto um Auto stellt sich im Halbmond an den Rand der Rennbahn. Lichtkegel für Lichtkegel wird aus der schwarzen Mitte eine helle Fläche, weiße Zäune blitzen auf.",
+    "kamera": "Hoch von oben, langsam über den wachsenden Lichterbogen",
+    "ton": "Viele alte Motoren, Reifen in Pfützen, kurze Rufe",
+    "technik": "2, 3, 5, 7, 8",
+    "anschluss": "Aus dem Dunkel über den Lichtern wächst das Brummen des Flugzeugs."
+   },
+   {
+    "satz": "und das Flugzeug setzt auf.",
+    "bild": "Mit hellen Landelichtern in der Nase kommt es zwischen Bäumen herein, setzt sauber auf, Wasser spritzt, der weiche Boden bremst es bis zum Stand. Hüte fliegen in die Luft.",
+    "kamera": "Flach am Boden, das Flugzeug rollt auf die Kamera zu und bleibt groß im Bild stehen",
+    "ton": "Motoren drosseln, ein satter Aufsetzer, Gischt, dann Jubel",
+    "technik": "2, 3, 4, 8",
+    "anschluss": "Alle jubeln, aber unter dem schweren Rad gibt der Boden schon langsam nach."
+   },
+   {
+    "satz": "Aber morgens steckt es im Schlamm, und das Rennen läuft noch!",
+    "bild": "Überblendung am selben Rad zu grauem Morgenlicht: Es sitzt tief im Schlamm. Der Pilot steht daneben mit derselben Rennkarte, bis zum Ziel fehlt nur ein kurzes Stück der roten Linie. Er tippt nervös auf seine Uhr.",
+    "kamera": "Startet nah am Rad, fährt hoch zu Uhr, Karte und Gesicht",
+    "ton": "Schmatzender Schlamm, ein Vogelruf in der Ferne, tickende Uhr",
+    "technik": "1, 4, 5, 12",
+    "anschluss": "Die Zeit läuft, deshalb greift neben ihm eine Hand nach einem dicken Seil."
+   },
+   {
+    "satz": "Rund dreihundert Leute ziehen es heraus.",
+    "bild": "An zwei Seilen stemmen sich vorn fünf Leute in Mänteln und Schiebermützen in den Schlamm, dahinter verschwinden die Reihen im Nebel. Die Seile straffen sich, das Rad löst sich ruckweise, einer landet lachend auf dem Hosenboden.",
+    "kamera": "Am Seil entlang von den Händen bis zum Rad, das sich hebt",
+    "ton": "Hauruck vieler Stimmen, Seil knarrt, Schlamm löst sich mit lautem Schmatzen",
+    "technik": "1, 2, 5, 7, 9, 12",
+    "anschluss": "Das Rad ist frei, deshalb rollt es im nächsten Bild über festes Gras und hebt ab."
+   },
+   {
+    "satz": "Es wird trotzdem Zweiter!",
+    "bild": "Das schlammige Flugzeug hebt ab. Unten winken drei Passagiere neben Koffern und Postsäcken, sie mussten zurückbleiben. Ein Mann aus der Stadt reckt hoffnungsvoll zwei Finger hoch.",
+    "kamera": "Tief hinter den Passagieren, das Flugzeug steigt über ihren Köpfen auf",
+    "ton": "Motoren steigen auf, Jubel, Wind in Mänteln",
+    "technik": "2, 3, 4, 12",
+    "anschluss": "Das Flugzeug wird zum kleinen Punkt, genau wie im Fenster über dem Hebel."
+   },
+   {
+    "satz": "Der Mann am Schalter lässt das Licht lieber an.",
+    "bild": "Wieder Nacht im Schalthaus, die Stadt leuchtet ruhig. Er löst Finger für Finger vom Hebel, tätschelt ihn und atmet aus. Da brummt es am Himmel, seine Augen schießen nach oben und die Hände zurück an den Hebel.",
+    "kamera": "Gleicher Ausschnitt wie im ersten Bild, langsam auf das Gesicht zu",
+    "ton": "Ruhiges Trafobrummen, Seufzer, dann ferner Motor",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Hände am Hebel, Blick nach oben, die Schleife beginnt mit dem nächsten Klacken von vorn."
+   }
+  ]
+ },
+ "48-augen-im-spiegel": {
+  "kanal": "Die Psyche",
+  "geschichte": "Ein Junge will im Spiegel sehen, wie seine eigenen Augen sich bewegen, aber irgendwer versteckt es vor ihm, und am Ende ist es sein eigener Kopf.",
+  "skript": "Er will seine eigenen Augen beim Bewegen erwischen. Linkes Auge, rechtes Auge. Aber im Spiegel starren sie ihn nur an. Seine Schwester lacht: Die hüpfen doch wie Flummis! Ist der Spiegel kaputt? Sie tauschen die Plätze. Jetzt sieht er ihre Augen hüpfen, aber sie sieht nichts. Also filmt er sich mit dem Handy. Und da hüpfen sie! Wer versteckt das dann vor ihm? Sein eigener Kopf! Bei jedem Sprung dämpft er kurz das Sehen, vermutlich, damit die Welt nicht verwischt. Jetzt weiß er Bescheid und schaut noch mal genau hin. Und der da drin tut wieder, als wäre nichts.",
+  "hook_text": "Sein Spiegelbild schummelt",
+  "erstes_bild": "Blick über die Schulter eines Jungen im Schlafanzug in den beschlagenen Badspiegel, sein Gesicht füllt das Glas. Ein Streifen Dampf liegt genau über den Augen seines Spiegelbilds. Seine Hand wischt ihn gerade weg, und zwei weit aufgerissene Augen kommen zum Vorschein.",
+  "vorschaubild_idee": "Nummer 5, Augen verdeckt: Der Balken über den Augen ist ein Streifen Dampf auf dem Spiegel. Das passt genau, denn auch später bleibt ihm die Bewegung seiner Augen verborgen, nur dann durch den eigenen Kopf. Im Schlussbild zieht der Dampf wieder zu.",
+  "schleife": "Er schaut siegessicher in den Spiegel, sein Spiegelbild starrt stur zurück. Aus dem Waschbecken steigt Dampf auf, der Streifen legt sich wieder über die Augen, und er hebt die Hand zum Wischen wie im ersten Bild.",
+  "titel": "Im Spiegel siehst du deine Augen niemals springen",
+  "beschreibung": "Probier es gleich aus: Geh nah an einen Spiegel und schau abwechselnd in dein linkes und dein rechtes Auge. Du siehst sie nie springen, wer neben dir steht aber schon. Fachleute nennen das sakkadische Suppression: Bei schnellen Blicksprüngen ist das Sehen kurz gedämpft, aber nicht aus. Beschrieben wurde das Spiegelrätsel schon 1898. Wie viel davon im Gehirn und wie viel schon in der Netzhaut passiert, wird noch erforscht. #Psychologie #Gehirn #Shorts",
+  "kommentar": "Hast du es gerade am Spiegel ausprobiert? Schreib mal, was du gesehen hast. Wenn dein Kopf dich auch erwischt hat, lass gern ein Abo da.",
+  "tags": [
+   "Psychologie",
+   "Gehirn",
+   "Augen",
+   "Spiegel",
+   "Wahrnehmung",
+   "Experiment",
+   "Selbsttest",
+   "Sakkaden",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Saccadic_masking",
+   "https://michaelbach.de/ot/lum-saccadicSuppression/",
+   "https://www.cell.com/current-biology/fulltext/S0960-9822(09)02137-X",
+   "https://www.spektrum.de/magazin/wahrnehmung-die-flinken-spruenge-der-augen/1063851",
+   "https://idw-online.de/de/news746604"
+  ],
+  "belege": [
+   {
+    "aussage": "Wer im Spiegel von einem Auge zum anderen schaut, sieht die eigenen Augen nie in Bewegung, ein Außenstehender sieht sie deutlich.",
+    "quelle": "Wikipedia, Saccadic masking (in dieser Runde geöffnet), dazu Suchauszüge aus deutschen Wissenschaftsportalen"
+   },
+   {
+    "aussage": "Der Spiegelversuch wurde 1898 von Erdmann und Dodge beschrieben (nur in der Beschreibung).",
+    "quelle": "Wikipedia, Saccadic masking (Volltext in der Prüfrunde geöffnet)"
+   },
+   {
+    "aussage": "Während der Blicksprünge ist das Sehen gedämpft, aber nicht ganz aus.",
+    "quelle": "Michael Bach, Saccadic Suppression (Suchauszug der Prüfrunde): Dämpfung je nach Studie um das Drei- bis Zehnfache"
+   },
+   {
+    "aussage": "In einem aufgenommenen Film von sich selbst sieht man die Sprünge.",
+    "quelle": "Michael Bach schlägt diesen Versuch vor (Suchauszug der Prüfrunde, in dieser Runde nicht erneut bestätigt). Folgt auch daraus, dass Außenstehende die Bewegung sehen"
+   },
+   {
+    "aussage": "Der Nutzen dürfte sein, dass man das Verwischen nicht bemerkt.",
+    "quelle": "Wikipedia, Saccadic masking, und Michael Bach (in dieser Runde geprüft). Im Text mit vermutlich gekennzeichnet"
+   },
+   {
+    "aussage": "Ob die Dämpfung vor allem im Gehirn entsteht oder schon in der Netzhaut beginnt, ist umstritten.",
+    "quelle": "idw und Bernstein-Netzwerk zur Studie von 2020 (Suchauszüge, in dieser Runde geprüft). Deshalb sagt der Text sein eigener Kopf statt sein Gehirn"
+   }
+  ],
+  "aenderungen": "Wichtigste Bildregel: Blick über seine Schulter ins Spiegelbild, dann stehen die gespiegelten Augen immer still. Kamera seitlich neben der Schwester auf sein echtes Gesicht, dann springen sie schnell und knackig. Nie beides in einer Einstellung mischen, nie aus dem Spiegel heraus filmen. Erstes und letztes Bild haben beide den Blick über die Schulter. Dasselbe gilt nach dem Platztausch für die Schwester. Spiegelbild am besten als zweite Figur mit stillen Augen hinter offener Spiegelfläche bauen, Seiten richtig spiegeln. Augen springen immer beide zusammen in dieselbe Richtung, etwa zwei Sprünge pro Sekunde, dazwischen Ruhe. Die Zahnbürste steckt von Anfang an im Becher, nie im Mund. Das Handy liegt schon in Bild eins sichtbar am Beckenrand. Beim Platztausch kein Drängeln: Er zieht die Schwester am Ärmel einen Schritt, dann Schnitt. Beim Handy erst aufnehmen, hörbar stoppen, dann das fertige Video ansehen, keine Live-Ansicht. Der Blick im Kopf wird bei jedem Sprung nur blass und weich, nie schwarz. Kopf innen als freundliches Sinnbild mit einem Regler, keine Hirnregion benennen. Warmes Wasser läuft leise ins Becken, daher der Dampf, die Schwester dreht den Hahn nicht zu. Keine Finger nah an den Augen. Wiederkehrende Dinge: Dampfstreifen und Handy.",
+  "bilder": [
+   {
+    "satz": "Er will seine eigenen Augen beim Bewegen erwischen.",
+    "bild": "Seine Hand wischt den Dampfstreifen vom Spiegel, im Glas erscheinen zwei riesige Augen. Er schiebt die Nase näher und zieht angriffslustig die Brauen zusammen. Das Handy liegt am Beckenrand, daneben der Becher mit der Zahnbürste.",
+    "kamera": "Über seine Schulter auf das Gesicht im Spiegel, langsam näher",
+    "ton": "Quietschendes Wischen auf Glas, leise laufendes Wasser, konzentriertes Schnaufen",
+    "technik": "4, 5, 8, 12",
+    "anschluss": "Er lauert auf die Augen, deshalb gehen wir ganz nah an sein Spiegelbild."
+   },
+   {
+    "satz": "Linkes Auge, rechtes Auge. Aber im Spiegel starren sie ihn nur an.",
+    "bild": "Aus seiner Sicht: Ein kleiner Lichtpunkt springt auf das eine Auge im Spiegel, dann auf das andere, dorthin schaut er gerade. Die gespiegelten Augen stehen trotzdem jedes Mal still. Er zieht die Stirn kraus.",
+    "kamera": "Sehr nah über die Schulter auf die gespiegelten Augen",
+    "ton": "Zwei leise Ticks für jeden Blick, dann ein fragendes Brummen",
+    "technik": "4, 8, 12",
+    "anschluss": "Er sieht nichts, aber neben ihm platzt jemand vor Lachen."
+   },
+   {
+    "satz": "Seine Schwester lacht: Die hüpfen doch wie Flummis!",
+    "bild": "Seitlich aus Sicht der Schwester auf sein echtes Gesicht: Seine Augen springen blitzschnell hin und her. Sie biegt sich vor Lachen und lässt die flache Hand wie einen Ball hüpfen. Hinter ihnen schaukelt ein Handtuch.",
+    "kamera": "Von der Seite nah auf seine Augen, dann auf die lachende Schwester",
+    "ton": "Kleiner Gummiball-Hüpfer zu jedem Augensprung, Kinderlachen hallt im Bad",
+    "technik": "4, 5, 12",
+    "anschluss": "Er glaubt ihr nicht, deshalb gerät der Spiegel unter Verdacht."
+   },
+   {
+    "satz": "Ist der Spiegel kaputt? Sie tauschen die Plätze.",
+    "bild": "Er klopft misstrauisch an den Spiegelrahmen, tritt einen Schritt zurück und zieht seine Schwester am Ärmel an seine Stelle. Sie stützt grinsend beide Hände auf den Beckenrand.",
+    "kamera": "Halbtotale, dreht mit den beiden mit, dann Schnitt nah auf den Spiegel, sie steht schon davor",
+    "ton": "Klopf klopf auf Holz, nackte Füße auf Fliesen, kurzes Kichern",
+    "technik": "4, 5, 8, 12",
+    "anschluss": "Jetzt sind die Rollen vertauscht, deshalb schaut sie, und er beobachtet."
+   },
+   {
+    "satz": "Jetzt sieht er ihre Augen hüpfen, aber sie sieht nichts.",
+    "bild": "Er schaut ihr von der Seite ins Gesicht, ihre Augen springen wild, sein Mund klappt auf. Schnitt über ihre Schulter in den Spiegel: Dort stehen ihre Augen still, und ihr Lachen verschwindet.",
+    "kamera": "Erst nah auf ihr echtes Gesicht mit ihm dahinter, dann über ihre Schulter in den Spiegel",
+    "ton": "Wieder Gummibälle, dann plötzlich Stille und ein verdutztes Hä",
+    "technik": "4, 8, 12",
+    "anschluss": "Beiden geht es gleich, deshalb braucht er einen Zeugen, der nicht schummeln kann."
+   },
+   {
+    "satz": "Also filmt er sich mit dem Handy.",
+    "bild": "Er greift das Handy vom Beckenrand, hält es sich vors Gesicht, schaut hin und her und drückt auf Stopp. Die Schwester reckt gespannt den Hals.",
+    "kamera": "Folgt dem Handy vom Beckenrand vor sein Gesicht, wir sehen nur die Rückseite des Geräts",
+    "ton": "Aufnahmeton, angehaltener Atem, zweiter Ton zum Stopp",
+    "technik": "4, 12",
+    "anschluss": "Die Aufnahme ist fertig, deshalb tippt er auf Abspielen."
+   },
+   {
+    "satz": "Und da hüpfen sie! Wer versteckt das dann vor ihm?",
+    "bild": "Auf dem Bildschirm springen seine Augen wie verrückt. Beide reißen den Mund auf. Dann lässt er das Handy sinken und schaut misstrauisch durchs ganze Bad: Spiegel, Schwester, Dusche.",
+    "kamera": "Über beide Köpfe auf den Bildschirm, dann hoch auf sein grübelndes Gesicht",
+    "ton": "Gummibälle leise aus dem Handy, Jubelschrei, dann ein nachdenkliches Hm",
+    "technik": "4, 5, 12",
+    "anschluss": "Alle anderen scheiden aus, deshalb rollt sein Blick langsam nach oben zur eigenen Stirn."
+   },
+   {
+    "satz": "Sein eigener Kopf! Bei jedem Sprung dämpft er kurz das Sehen,",
+    "bild": "Im Kopf wie in einem kleinen Kino: Auf der Leinwand das Badezimmer, davor sitzt ertappt eine kleine freundliche Gehirnfigur am Regler. Bei jedem Augensprung schiebt sie ihn herunter, das Bild wird blass und weich, bleibt aber erkennbar, danach ist es sofort wieder klar.",
+    "kamera": "Schneller Sprung durch die Stirn, dann hinter der Figur auf die Leinwand",
+    "ton": "Plopp, ertapptes Quietschen, Schieberegler, Raumklang kurz dumpf und wieder klar",
+    "technik": "4, 5, 12",
+    "anschluss": "Aber was würde passieren, wenn die Figur den Regler vergisst?"
+   },
+   {
+    "satz": "vermutlich, damit die Welt nicht verwischt.",
+    "bild": "Sie lässt den Regler einmal los: Auf der Leinwand reißt das ganze Bad zu bunten Streifen, sie klammert sich schwindelig an den Sessel und schiebt schnell wieder.",
+    "kamera": "Die Leinwand füllt das Bild, kurzes Verwischen zur Seite",
+    "ton": "Schwirrendes Wusch, schwindeliger Laut, erleichtertes Klick",
+    "technik": "4, 5",
+    "anschluss": "Das Verwischen zur Seite geht über in die Drehung des Jungen zurück zum Spiegel."
+   },
+   {
+    "satz": "Jetzt weiß er Bescheid und schaut noch mal genau hin.",
+    "bild": "Er baut sich breit vor dem Spiegel auf, das Handy wie eine Urkunde in der Hand, und beugt sich mit wissendem Grinsen ans Glas. Die Schwester hält hinten schon die Luft an.",
+    "kamera": "Fährt mit seiner Drehung herum bis hinter seine Schulter",
+    "ton": "Kleine Siegesfanfare, die abrupt leiser wird, Wasser läuft",
+    "technik": "4, 8, 12",
+    "anschluss": "Er schaut hin und her, aber drüben bleibt alles beim Alten."
+   },
+   {
+    "satz": "Und der da drin tut wieder, als wäre nichts.",
+    "bild": "Im Spiegel stehen die Augen stur still. Das Grinsen fällt ihm aus dem Gesicht. Dampf steigt auf und legt sich als Streifen wieder über die Augen, seine Hand hebt sich zum Wischen.",
+    "kamera": "Gleicher Ausschnitt wie im ersten Bild, über die Schulter in den Spiegel",
+    "ton": "Zwei leise Ticks, langer Seufzer, Wasser läuft, Finger berühren das Glas",
+    "technik": "4, 8, 9, 12",
+    "anschluss": "Dampfstreifen über den Augen und Hand am Glas, das Wischen startet die Schleife neu."
+   }
+  ]
+ },
+ "49-rauchmelder": {
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein müder Mann will nur schlafen, aber irgendwo piept es, und immer wenn er davorsteht oder am Morgen die Leiter holt, ist es still.",
+  "skript": "Drei Uhr nachts, er will schlafen, aber irgendwo piept es. Er horcht am Wecker, am Kühlschrank. Piep! Aber jetzt kommt es aus dem Schlafzimmer. Fast eine Minute wartet das Ding, bis er im falschen Raum steht. Dann blinkt es über ihm: der Rauchmelder! Doch als er morgens die Leiter holt, ist Ruhe. Also räumt er sie weg. Nächste Nacht, drei Uhr: Piep! Warum immer nachts? Die Batterie ist fast leer, und in der Kälte macht sie schlapp. Morgens ist es wärmer, da reicht es knapp wieder. Neue Batterie rein, Licht aus, endlich Schlaf. Piep. Im Flur hängt noch einer.",
+  "hook_text": "Immer nachts um drei",
+  "erstes_bild": "Blick schräg von oben über dem Fußende wie aus einer Überwachungskamera: Ein Mann mit wirren Haaren sitzt kerzengerade im Bett, das erschrockene Gesicht voll zu sehen, neben ihm schläft seine Freundin selig. In der Ecke läuft die Uhrzeit 03:07, ein dünner Rahmen folgt seinem Kopf.",
+  "vorschaubild_idee": "Nummer 4, Überwachungskamera: Blick von oben mit Uhrzeit und Rahmen um den Mann. Später stellt sich heraus, dass es der Blick des Rauchmelders ist, der die ganze Zeit über ihm hängt. Das erste Bild verrät also schon den Täter.",
+  "schleife": "Licht aus, er sinkt ins Kissen. Piep. Er sitzt wieder kerzengerade im Bett, gleicher Blick schräg von oben, wieder 03:07 in der Ecke. Diesmal blinkt es im Flur, und die Suche beginnt von vorn.",
+  "titel": "Warum Rauchmelder so gern mitten in der Nacht piepen",
+  "beschreibung": "Ein kurzer Piep alle dreißig bis sechzig Sekunden heißt meist: Batterie schwach. In den kühlsten Stunden der Nacht liefert sie weniger Strom, morgens kann das Piepen von selbst aufhören. Trotzdem bitte gleich handeln: Batterie wechseln, und bei fest eingebauter Zehnjahresbatterie den ganzen Melder tauschen. Nach spätestens zehn Jahren muss er ohnehin raus. Bei Daueralarm nicht suchen, sondern raus und die Feuerwehr rufen. #Alltag #Rauchmelder #Shorts",
+  "kommentar": "Wo hast du nachts zuerst gesucht, beim Handy, beim Kühlschrank oder gleich beim Nachbarn? Wenn du den Piep jetzt auch im Ohr hast, lass gern ein Like da.",
+  "tags": [
+   "Alltag",
+   "Rauchmelder",
+   "Piepen",
+   "Nacht",
+   "Batterie",
+   "Wohnung",
+   "Technik erklärt",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://www.kidde.com/support/smoke-alarms/nighttime-alarm-chirps",
+   "https://kidde.com/home-safety/en/us/support/help-center/browse-articles/articles/smoke_alarm_beeping_overnight.html",
+   "https://www.firstalert.com/blogs/safety-corner/why-does-your-smoke-alarm-chirp-in-the-middle-of-the-night",
+   "https://www.farmersalmanac.com/why-smoke-alarms-chirp-at-night",
+   "https://www.homeandsmart.de/rauchmelder-piept-ohne-rauch-0007-531789",
+   "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/rauchmelder-austauschen-wann-es-noetig-ist-und-worauf-sie-achten-sollten-116728"
+  ],
+  "belege": [
+   {
+    "aussage": "Fällt die Raumtemperatur, steigt der Innenwiderstand der Batterie, und eine schwache Batterie löst die Warnung aus. Die meisten Wohnungen sind zwischen zwei und sechs Uhr am kühlsten.",
+    "quelle": "Kidde (Suchauszug, in dieser Runde geprüft). Drei Uhr ist eine Zuspitzung innerhalb dieses Fensters"
+   },
+   {
+    "aussage": "Wird es ein paar Grad wärmer, kann das Piepen von selbst aufhören. Die Batterie muss trotzdem gewechselt werden.",
+    "quelle": "Kidde (Suchauszug, in dieser Runde geprüft), Farmers' Almanac (Prüfrunde)"
+   },
+   {
+    "aussage": "Der Warnpiep kommt etwa alle dreißig bis sechzig Sekunden, je nach Modell.",
+    "quelle": "Kidde (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Bei fest eingebauter Batterie wird der ganze Melder getauscht, spätestens nach zehn Jahren ist er ohnehin dran.",
+    "quelle": "Verbraucherzentrale und Homeandsmart (Suchauszüge der Prüfrunde), Kidde nennt ebenfalls zehn Jahre. Steht nur in der Beschreibung"
+   }
+  ],
+  "aenderungen": "Der Melder hängt im Schlafzimmer über dem Fußende, die Kamera sitzt dort und schaut etwa 40 bis 45 Grad nach unten. Er starrt geradeaus zur Tür, so ist das Gesicht voll zu sehen und nicht der Scheitel. Gleicher Kamerastand in Bild eins, fünf und zwölf. Er trägt durchgehend Schlafhose, T-Shirt und Socken, nie barfuß. Bild vier nicht als Grundriss von oben, sondern als drei schnelle feste Einstellungen in Einzelräumen. Der Melder ist nie ohne Batterie, wird nie abgeklebt oder abgehängt. Modell mit offenem Batteriefach und Neun-Volt-Block. Nur ein einzelner kurzer Piep, nie ein Daueralarm. Dass das Ding wartet, ist Witz aus Sicht des Mannes, der Melder hat kein Gesicht. Batterie mit Pegel und fester roter Warnlinie: Nach dem Piep steht der Pegel knapp unter der Linie, morgens knapp darüber, mit wenig Abstand, nie voll oder leer. Zimmer nachts nur leicht kühl, kein Eis, kein sichtbarer Atem. Die Leiter lehnt in der ersten Nacht zusammengeklappt hinten im Flur, der zweite Melder hängt dort in Bild zwei schon unauffällig an der Decke. Beim Wechseln steht er hoch genug auf einer Stehleiter, Hände höchstens auf Kopfhöhe, die Freundin hält unten fest. Das Einsetzen nur kurz zeigen: Der Daumen drückt die Klappe zu, dann kommt der Prüfton. Uhr: 03:07, in Bild vier 03:08, morgens 07:30, nächste Nacht 03:07, letzte Nacht wieder 03:07. Wiederkehrende Dinge: die Leiter und das rote Lämpchen.",
+  "bilder": [
+   {
+    "satz": "Drei Uhr nachts, er will schlafen, aber irgendwo piept es.",
+    "bild": "Er liegt mit geschlossenen Augen, da piept es kurz. Er schießt hoch und sitzt kerzengerade, Haare wirr, Augen aufgerissen. Die Freundin schläft weiter. In der Ecke läuft 03:07.",
+    "kamera": "Schräg von oben über dem Fußende, ein dünner Rahmen folgt seinem Kopf",
+    "ton": "Ruhiger Atem, ein kurzer heller Piep, Bettdecke raschelt heftig",
+    "technik": "4, 5, 12",
+    "anschluss": "Es hat gepiept, deshalb greift er sofort nach dem ersten Verdächtigen."
+   },
+   {
+    "satz": "Er horcht am Wecker, am Kühlschrank.",
+    "bild": "Er drückt sich den Wecker ans Ohr und schielt. Schnitt: Er steht auf Socken in der Küche, das Ohr an der Kühlschranktür. Im Flur dahinter lehnt eine Leiter, darüber hängt klein ein weißer Kasten an der Decke.",
+    "kamera": "Nah am Wecker, dann nah an der Kühlschranktür mit Blick in den Flur",
+    "ton": "Ticken laut am Ohr, Socken schlurfen über Dielen, Kühlschrank brummt",
+    "technik": "4, 5, 12",
+    "anschluss": "Er lauscht gespannt, aber der Kühlschrank ist unschuldig."
+   },
+   {
+    "satz": "Piep! Aber jetzt kommt es aus dem Schlafzimmer.",
+    "bild": "Er zuckt zusammen, der Kopf fährt herum. Er rennt zurück und rutscht mit den Socken fast an der Schlafzimmertür vorbei, eine Hand fängt ihn am Türrahmen.",
+    "kamera": "Reißschwenk mit seinem Kopf zur Tür, dann hinter ihm her",
+    "ton": "Piep gedämpft aus der Ferne, Socken rutschen, Hand klatscht an den Türrahmen",
+    "technik": "2, 4, 12",
+    "anschluss": "Er kommt an, aber natürlich ist es jetzt wieder still."
+   },
+   {
+    "satz": "Fast eine Minute wartet das Ding, bis er im falschen Raum steht.",
+    "bild": "Drei schnelle Einstellungen: Er wartet im Schlafzimmer und tippt mit dem Fuß, die Uhr springt auf 03:08. Er schaut im Bad hinter den Duschvorhang. Piep aus der Ferne, und er lehnt die Stirn langsam an die Fliesen.",
+    "kamera": "Drei feste Bilder, jedes etwas näher an seinem Gesicht",
+    "ton": "Ticken, das langsamer wird, Vorhangringe klappern, ferner Piep, gequältes Stöhnen",
+    "technik": "4, 5, 12",
+    "anschluss": "Jetzt reicht es ihm, deshalb bleibt er stur mitten im Schlafzimmer stehen."
+   },
+   {
+    "satz": "Dann blinkt es über ihm: der Rauchmelder!",
+    "bild": "Er steht still, die Augen wandern ganz langsam nach oben. Ein rotes Licht spiegelt sich kurz auf seiner Stirn. Sein Blick trifft genau in die Kamera, davor schiebt sich der Rand des Rauchmelders ins Bild.",
+    "kamera": "Wieder der Blick schräg von oben, zieht leicht zurück und zeigt den Melder im Vordergrund",
+    "ton": "Piep direkt am Ohr, tiefes Einatmen",
+    "technik": "4, 5, 12",
+    "anschluss": "Der Täter ist gefunden, deshalb holt er am Morgen die Leiter aus dem Flur."
+   },
+   {
+    "satz": "Doch als er morgens die Leiter holt, ist Ruhe.",
+    "bild": "Morgenlicht, 07:30. Er steht neben der aufgeklappten Leiter und wartet mit erhobenem Finger auf den Piep. Nichts. Die ausgeschlafene Freundin schaut mit Kaffee aus der Tür und hebt die Brauen.",
+    "kamera": "Halbtotale, dann nah auf seinen erhobenen Finger und ihr Gesicht",
+    "ton": "Vögel draußen, Leiter klappert auf, lange Stille, Schluck Kaffee",
+    "technik": "4, 5, 12",
+    "anschluss": "Er kommt sich albern vor, deshalb klappt er die Leiter wieder zu."
+   },
+   {
+    "satz": "Also räumt er sie weg.",
+    "bild": "Er trägt die Leiter mit rotem Kopf zurück in den Flur und lehnt sie an die Wand. Hinter ihm kippt das Licht in einem Schwung von Tag auf Nacht.",
+    "kamera": "Folgt der Leiter in den Flur, das Fenster dahinter wird dunkel",
+    "ton": "Leiter schrammt am Boden, Vogelgesang geht in Nachtstille über",
+    "technik": "4, 5, 12",
+    "anschluss": "Er glaubt, es sei vorbei, aber draußen ist es schon wieder dunkel."
+   },
+   {
+    "satz": "Nächste Nacht, drei Uhr: Piep! Warum immer nachts?",
+    "bild": "Er liegt im Bett, 03:07. Piep. Beide Augen gehen auf. Er dreht den Kopf ganz langsam und starrt wütend zum Melder hoch, zieht dabei die Decke bis ans Kinn.",
+    "kamera": "Nah auf seine Augen, dann seinem Blick nach hinauf bis an den Melder",
+    "ton": "Piep, scharfes Ausatmen, Decke raschelt",
+    "technik": "4, 5, 12",
+    "anschluss": "Er will es wissen, deshalb fahren wir durch die Schlitze in den Melder hinein."
+   },
+   {
+    "satz": "Die Batterie ist fast leer, und in der Kälte macht sie schlapp.",
+    "bild": "Im aufgeschnittenen Melder glimmt das rote Lämpchen nach. In der Batterie steht der leuchtende Pegel ganz niedrig. Ein kurzer Blick zurück auf den Abend zeigt ihn noch knapp über der roten Linie, dann zieht bläuliche Nachtluft herein, und er sinkt darunter.",
+    "kamera": "Fahrt durch die Lüftungsschlitze bis nah an Pegel und Linie",
+    "ton": "Müdes Summen, Hauch von Zugluft, dann der Piep von innen dröhnend laut",
+    "technik": "3, 4, 5",
+    "anschluss": "Der Pegel liegt unter der Linie, aber draußen vor den Schlitzen wird es schon hell."
+   },
+   {
+    "satz": "Morgens ist es wärmer, da reicht es knapp wieder.",
+    "bild": "Durch die Schlitze fällt Morgensonne, die Heizung knackt. Der Pegel klettert gerade so über die Linie, das Lämpchen schweigt. Unten steht der Mann mit der Leiter und zuckt ratlos mit den Schultern.",
+    "kamera": "Vorn groß der Pegel, dann Blick durch die Schlitze hinunter auf den Mann",
+    "ton": "Heizkörper knackt, Vögel, Stille, ratloses Schnaufen",
+    "technik": "3, 4, 5, 9, 12",
+    "anschluss": "Still heißt also nicht repariert, deshalb klappt er die Leiter diesmal wirklich auf."
+   },
+   {
+    "satz": "Neue Batterie rein, Licht aus, endlich Schlaf.",
+    "bild": "Er steht auf der Leiter, die Freundin hält sie fest, sein Daumen drückt die Batterieklappe zu, der Prüfton kommt. Schnitt: Er liegt schon im Bett, knipst die Nachttischlampe aus und sinkt selig ins Kissen.",
+    "kamera": "Nah auf Daumen und Klappe, dann Schnitt nah auf Lampe und zufriedenes Gesicht",
+    "ton": "Sattes Klick, Prüfton, Lichtschalter, seliges Seufzen",
+    "technik": "4, 5, 12",
+    "anschluss": "Alles ist still, aber die Stille hält nur einen Atemzug."
+   },
+   {
+    "satz": "Piep. Im Flur hängt noch einer.",
+    "bild": "Piep, weiter weg. Er sitzt sofort wieder kerzengerade, 03:07. Durch die offene Tür blinkt im dunklen Flur ein zweites rotes Licht. Seine Augen werden riesig.",
+    "kamera": "Gleicher Blick schräg von oben wie am Anfang, kippt kurz zur Flurtür und zurück",
+    "ton": "Piep aus dem Flur, Decke raschelt, verzweifeltes Lachen",
+    "technik": "4, 5, 12",
+    "anschluss": "Er sitzt wie im ersten Bild kerzengerade im Bett, die Schleife startet mit dem nächsten Piep."
+   }
+  ]
+ },
+ "50-kuhaugen": {
+  "kanal": "Ali.Clips",
+  "geschichte": "Ein Löwe will sich an eine Kuh anschleichen, aber ihr angemalter Hintern starrt ihn an.",
+  "skript": "Ein Bauer malt seiner Kuh zwei Augen auf den Hintern. Kein Streich: In Botswana holen sich Löwen immer wieder Rinder. Und da schleicht sich schon einer an. Aber dieser Hintern starrt zurück! Dabei frisst die Kuh nur. Der Löwe versucht es von vorn. Da sind auch Augen! Klappt das wirklich? Forscher prüften es vier Jahre lang. Von den Rindern ohne Farbe holten Raubkatzen fünfzehn. Von denen mit Augen kein einziges! Vermutlich, weil Löwen die Überraschung brauchen. Und der hier fühlt sich ertappt. Der Bauer greift wieder zum Pinsel. Die Nächste, bitte!",
+  "hook_text": "Dieser Hintern schaut zurück",
+  "erstes_bild": "Nah und tief von hinten: Ein Kuhhintern mit zwei riesigen gemalten Augen füllt das Bild, der Schwanz hängt dazwischen wie eine lange Nase. Daneben groß das Gesicht des Bauern, der mit der Zungenspitze im Mundwinkel den letzten Glanzpunkt setzt.",
+  "vorschaubild_idee": "Nummer 7, anderer Kopf: Statt eines Kopfes schaut dich ein Kuhhintern mit zwei Augen an, der Schwanz ist die Nase. Genau darauf fällt später auch der Löwe herein, das falsche Gesicht ist also der Kern der Geschichte.",
+  "schleife": "Die fertige Kuh trottet kauend aus dem Bild, die nächste schiebt sich mit leerem Hintern vor die Kamera. Der Pinsel setzt an, die Augen wachsen, gleicher Ausschnitt wie im ersten Bild.",
+  "titel": "Warum Bauern Kühen Augen auf den Hintern malen",
+  "beschreibung": "In Botswana wurden vier Jahre lang Rinder in vierzehn Herden bemalt. Ergebnis: Von 683 Tieren mit Augen wurde keines von Löwen oder Leoparden gerissen, von 835 ohne Farbe waren es 15, von 543 mit einfachen Kreuzen 4. Auch Kreuze halfen also etwas. Offen ist noch, ob sich Löwen daran gewöhnen und ob es klappt, wenn die ganze Herde Augen trägt. Studie: Communications Biology, 2020. #Tiere #Löwe #Shorts",
+  "kommentar": "Was hättest du der Kuh gemalt, damit der Löwe umdreht? Schreib deine beste Idee, und wenn dich der Hintern auch angestarrt hat, freu ich mich über ein Abo.",
+  "tags": [
+   "Tiere",
+   "Kuh",
+   "Löwe",
+   "Botswana",
+   "Okavango",
+   "Augen",
+   "Naturschutz",
+   "Forschung",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://link.springer.com/10.1038/s42003-020-01156-0",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414152",
+   "https://www.unsw.edu.au/newsroom/news/2020/08/eye-catching-conservation-tool-protects-livestock--lions-and-liv",
+   "https://www.smithsonianmag.com/smart-news/painting-eyes-cow-butts-could-save-cow-and-lion-lives-180975601/",
+   "https://theconversation.com/lions-are-less-likely-to-attack-cattle-with-eyes-painted-on-their-backsides-142488",
+   "https://www.npr.org/2020/08/23/905181717/study-finds-painting-eyes-on-cows-butts-can-save-their-lives"
+  ],
+  "belege": [
+   {
+    "aussage": "Von 683 Rindern mit gemalten Augen wurde keines von Löwen oder Leoparden getötet, von 835 unbemalten 15, von den Tieren mit Kreuzen 4.",
+    "quelle": "Radford und andere 2020, Communications Biology (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Der Versuch lief vier Jahre in 14 Herden im Norden Botswanas, nahe dem Okavangodelta.",
+    "quelle": "Communications Biology 2020 und UNSW Newsroom (Suchauszüge, Herden und Ort in dieser Runde geprüft, vier Jahre in der Prüfrunde)"
+   },
+   {
+    "aussage": "Löwen sind Schleichjäger und auf Überraschung angewiesen. Werden sie von der Beute gesehen, geben sie die Jagd oft auf. Das ist die Erklärung der Forscher.",
+    "quelle": "Neil Jordan, UNSW Newsroom (Suchauszug, in dieser Runde geprüft). Im Text mit vermutlich gekennzeichnet"
+   },
+   {
+    "aussage": "Nur einer von 19 Verlusten ging auf einen Leoparden, alle anderen auf Löwen.",
+    "quelle": "Suchauszug zur Studie (in dieser Runde geprüft). Deshalb Raubkatzen im Text"
+   },
+   {
+    "aussage": "Die meisten Angriffe passieren tagsüber beim Weiden, morgens wurden die Rinder bemalt und dann frei losgelassen.",
+    "quelle": "Big Think und Hyperallergic zur Studie (Suchauszüge der Prüfrunde)"
+   }
+  ],
+  "aenderungen": "Alles spielt bei Tag und im warmen Licht, nicht nachts. Die Rinder laufen frei, sie sind nie angebunden in einer Reihe: Morgens ziehen sie aus dem Gatter zur Weide. Verlust nur zeigen durch eine Glocke im Staub, kein Angriff, kein totes Tier, kein Blut. Nicht behaupten, das Tier des Leoparden sei unter den fünfzehn gewesen. In der Studie wurden Verluste gezählt, keine abgebrochenen Jagden, die Löwenszene ist gespielt. Im Projekt wurden die Augen mit Schablonen aufgetragen: Neben dem Eimer liegt eine Schablone in Augenform, der Pinsel setzt nur Konturen und Glanzpunkt. Augen sitzen auf beiden Hinterbacken, schwarz und weiß, der Schwanz bleibt frei. Im Schlussbild grasen hinten sichtbar Rinder ohne Farbe weiter, denn ob es bei einer ganz bemalten Herde klappt, ist offen. Im ersten Bild nur Hintern und Bauerngesicht zeigen, der Kuhkopf kommt erst ins Bild, wenn die Kamera zur Seite rückt, sonst müsste sich der Hals unnatürlich verdrehen. Die Forscherin steht neben unserem Bauern am Zaun, kein Jahreszeitenwechsel, nur ihr Klemmbrett blättert viermal um. Hinten in der Zählreihe darf ein Rind mit Kreuz stehen, ohne Erklärung. Bauer würdevoll und fröhlich, moderne Arbeitskleidung mit Strohhut, keine Klischees. Rind mit kurzem Fell und Hörnern, keine schwarzweiße Milchkuh. Löwe und Kuh brauchen ein eigenes Skelett, Grundlage sind die Pferde aus Film 19 und 24. Schleichen vor allem im hohen Gras zeigen, das die Pfoten verdeckt, Mähne als feste, leicht wippende Masse, kein Pfotenlecken. Wie lange die Farbe hält, nicht sagen. Wiederkehrende Dinge: Pinsel mit Eimer und der Grashalm im Maul unserer Kuh.",
+  "bilder": [
+   {
+    "satz": "Ein Bauer malt seiner Kuh zwei Augen auf den Hintern.",
+    "bild": "Der Pinsel tupft den letzten Glanzpunkt in die Pupille. Der Schwanz schlenkert, der Bauer weicht aus und nickt ernst wie ein Künstler. Erst jetzt schaut der Kuhkopf an der Flanke vorbei fragend nach hinten, ein Halm hängt aus dem Maul.",
+    "kamera": "Tief und nah auf Hintern und Bauerngesicht, rückt dann zur Seite, bis der Kuhkopf im Bild ist",
+    "ton": "Schmatzender Pinsel, Kauen, Grillen, fragendes Muhen",
+    "technik": "4, 5, 12",
+    "anschluss": "Es sieht nach einem Scherz aus, aber der Bauer schaut plötzlich ernst zur Weide."
+   },
+   {
+    "satz": "Kein Streich: In Botswana holen sich Löwen immer wieder Rinder.",
+    "bild": "Die Herde zieht frei aus dem Gatter. Er zählt sie mit dem Pinsel ab und stockt. Vor seinen Stiefeln liegt eine einzelne Glocke im Staub. Er hebt sie auf und senkt den Pinsel.",
+    "kamera": "Mitfahrt neben ihm an den Rindern vorbei, dann hinunter auf die Glocke",
+    "ton": "Glocken der Rinder, Hufe im Sand, dann ein einzelner matter Glockenschlag, Wind",
+    "technik": "1, 2, 3, 4, 5, 12",
+    "anschluss": "Sein Blick geht ins hohe Gras, deshalb schauen wir dort nach."
+   },
+   {
+    "satz": "Und da schleicht sich schon einer an.",
+    "bild": "Zwischen gelben Halmen öffnen sich zwei goldene Augen, dann das ganze Löwengesicht. Er schiebt sich flach durchs Gras, nur Rücken und Schultern heben sich im Wechsel. Vorn grast die bemalte Kuh, noch seitlich.",
+    "kamera": "Durch die Halme auf die Augen zu, dann auf Bodenhöhe neben ihm her",
+    "ton": "Gras raschelt, Grillen verstummen, tiefer ruhiger Atem",
+    "technik": "3, 4, 5, 7, 12",
+    "anschluss": "Er setzt zum Sprung an, aber die Kuh dreht sich beim Fressen."
+   },
+   {
+    "satz": "Aber dieser Hintern starrt zurück!",
+    "bild": "Der Hintern schwenkt herum, zwei riesige Augen schauen ihn direkt an. Der Löwe friert mitten im Schritt ein, die Ohren klappen zurück.",
+    "kamera": "Schneller Blick aus Löwensicht auf den Hintern, dann sein erschrockenes Gesicht",
+    "ton": "Musik bricht ab, ein Schwanzwedeln, ertapptes Schlucken",
+    "technik": "4, 5, 12",
+    "anschluss": "Er hält es für ein Gesicht, aber am anderen Ende sieht es ganz anders aus."
+   },
+   {
+    "satz": "Dabei frisst die Kuh nur.",
+    "bild": "Vorn rupft sie gemütlich Gras und hat keine Ahnung, was hinter ihr los ist.",
+    "kamera": "Fahrt vom starrenden Hintern über den Rücken bis zum kauenden Maul",
+    "ton": "Rupfen und Kauen, zufriedenes Schnaufen, Glöckchen",
+    "technik": "4, 5, 12",
+    "anschluss": "Hinten wird er angestarrt, deshalb macht der Löwe einen weiten Bogen."
+   },
+   {
+    "satz": "Der Löwe versucht es von vorn. Da sind auch Augen!",
+    "bild": "Er schiebt den Kopf vor ihr aus dem Gras. Sie hebt langsam den Kopf, beide schauen sich an, der Halm hängt ihr aus dem Maul. Er blinzelt, sie kaut einmal.",
+    "kamera": "Von oben auf seinen Bogen im Gras, dann beide Gesichter im Profil ganz nah",
+    "ton": "Rascheln im Halbkreis, Stille, ein einzelnes Kaugeräusch",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Er dreht ab, aber war das nur Glück? Das muss jemand nachzählen."
+   },
+   {
+    "satz": "Klappt das wirklich? Forscher prüften es vier Jahre lang.",
+    "bild": "Am Zaun steht eine Forscherin neben unserem Bauern, er hält noch den Farbeimer. Vor ihnen ziehen Rinder vorbei, ohne Farbe, mit Kreuz, mit Augen. Auf ihrem Klemmbrett blättern vier volle Seiten um.",
+    "kamera": "Über beide Schultern auf die Herde, dann nah auf das Klemmbrett",
+    "ton": "Viele Hufe, Bleistift hakt ab, viermal schnelles Blättern",
+    "technik": "1, 5, 7, 12",
+    "anschluss": "Vier Jahre sind voll, deshalb wird jetzt gezählt."
+   },
+   {
+    "satz": "Von den Rindern ohne Farbe holten Raubkatzen fünfzehn.",
+    "bild": "Eine lange Gruppe unbemalter Rinder auf der Weide. Fünfzehn davon verblassen nacheinander zu leeren Umrissen im Staub, daneben zählt eine Zahl bis 15. Der Bauer nimmt langsam den Hut ab.",
+    "kamera": "Schräg von oben über die Tiere, am Rand bleibt der Bauer im Bild",
+    "ton": "Trockener Ton für jeden leeren Platz, der immer schneller kommt, Wind",
+    "technik": "3, 5, 7, 12",
+    "anschluss": "Die Kamera fährt weiter zur Gruppe daneben und erwartet dasselbe."
+   },
+   {
+    "satz": "Von denen mit Augen kein einziges!",
+    "bild": "Hier fehlt keins. Dutzende bemalte Hintern starren gleichzeitig in die Kamera, die Schwänze wedeln versetzt. In der Mitte dreht sich unsere Kuh mit dem Halm im Maul um.",
+    "kamera": "Von oben hinunter bis auf Augenhöhe mit den Hintern, endet auf unserer Kuh",
+    "ton": "Der trockene Ton bleibt aus, dann ein vielstimmiges Muhen",
+    "technik": "4, 5, 7",
+    "anschluss": "Das ist erstaunlich, aber warum? Hinter unserer Kuh raschelt es schon wieder."
+   },
+   {
+    "satz": "Vermutlich, weil Löwen die Überraschung brauchen.",
+    "bild": "Der Löwe liegt geduckt im Gras, nur Augen und Mähne schauen heraus, und schiebt sich einen Halm als Deckung vors Gesicht. Der Hintern schwenkt wieder zu ihm.",
+    "kamera": "Nah auf den Löwen, im Vordergrund unscharf der Hintern, der sich dreht",
+    "ton": "Leises Rascheln, Trommelwirbel, der plötzlich abbricht",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Er war so leise, aber die beiden Augen haben ihn schon wieder."
+   },
+   {
+    "satz": "Und der hier fühlt sich ertappt.",
+    "bild": "Er setzt sich auf, schaut betont unschuldig zur Seite, gähnt und trottet davon.",
+    "kamera": "Nah auf sein Gesicht, bleibt stehen, während er nach hinten weggeht",
+    "ton": "Verlegenes Brummen, Gähnen, Pfoten entfernen sich, Grillen setzen wieder ein",
+    "technik": "2, 4, 5, 12",
+    "anschluss": "Er geht hinten aus dem Bild, deshalb hat der Bauer vorn wieder zu tun."
+   },
+   {
+    "satz": "Der Bauer greift wieder zum Pinsel. Die Nächste, bitte!",
+    "bild": "Er taucht den Pinsel in den Eimer und winkt. Unsere Kuh trottet weg, die nächste schiebt sich rückwärts mit leerem Hintern vor die Kamera, hinten grasen Rinder ohne Farbe. Der erste Tupfer landet, dazu die Zungenspitze im Mundwinkel.",
+    "kamera": "Endet tief und nah auf Hintern und Bauerngesicht wie im ersten Bild",
+    "ton": "Pinsel im Eimer, Hufe, Glocke, fragendes Muhen",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Gleicher Ausschnitt und gleiches Muhen wie am Anfang, das Malen beginnt von vorn."
+   }
+  ]
+ },
+ "51-tippfehler": {
+  "kanal": "Ali.Clips",
+  "geschichte": "Eine Sekretärin will ihre Tippfehler verschwinden lassen, bevor der Chef sie sieht, und fliegt am Ende ausgerechnet wegen des einen Fehlers raus, den sie nicht übermalt.",
+  "skript": "Heimlich malt diese Sekretärin auf einem Brief herum. Da kommt der Chef! Er merkt nichts. Sie vertippt sich oft, und Radieren macht Flecken. Aber am Bankfenster merkt sie: Maler radieren nie, die malen einfach drüber! Also füllt sie weiße Farbe in ein Fläschchen. Bald will jede Kollegin eins. Da gründet sie eine Firma, und ihr Sohn füllt ab. Doch dann setzt sie den Firmennamen unter einen Bankbrief, übersieht es und fliegt raus. Jetzt hat sie Zeit für ihre Firma. Die bringt später fast fünfzig Millionen Dollar. Ein Glück, dass sie den Fehler nicht übermalt hat.",
+  "hook_text": "Das darf keiner sehen",
+  "erstes_bild": "Eine Sekretärin sitzt eingeklemmt zwischen schwankenden Türmen aus Briefen, auf jedem Blatt leuchtet ein Tippfehler. Zungenspitze im Mundwinkel, tupft sie mit einem feinen Pinsel weiße Farbe auf einen Buchstaben. Ihre Augen schielen zur Seite, denn auf der Milchglastür hinter ihr wächst der Schatten des Chefs.",
+  "vorschaubild_idee": "Nummer 9, zu viel auf einmal: Statt Bildschirmen umgibt sie eine Wand aus Briefen mit Tippfehlern. Das ist genau ihr Problem in der Geschichte, und in diesen Türmen verschwindet später auch der eine Brief, den sie nicht verbessert.",
+  "schleife": "Am Schluss sitzt sie im eigenen Büro zwischen Papieren, entdeckt einen Tippfehler, greift grinsend zum alten Fläschchen und tupft. Haltung, Pinsel und Papier sind wie im ersten Bild, und schon wächst auf der Glastür wieder ein Schatten.",
+  "titel": "Ein Tippfehler kostete sie den Job und machte sie reich",
+  "beschreibung": "Bette Nesmith Graham war in den Fünfzigern Sekretärin bei einer Bank in Dallas. Beim Bemalen der Bankfenster zur Weihnachtszeit lernte sie: Fehler übermalt man. Manche Quellen sagen, sie malte selbst, andere, sie schaute Malern zu. Entlassen wurde sie, weil unter einem Bankbrief der Name ihrer eigenen Firma stand, andere nennen als Grund, dass sie zu viel Zeit in ihre Firma steckte. 1979 ging die Firma für mindestens 47,5 Millionen Dollar an einen Konzern, ihr selbst gehörte da nur noch ein Teil. #Erfindung #Geschichte #Shorts",
+  "kommentar": "Was war dein peinlichster Tippfehler? Je schlimmer, desto besser. Und wenn du dich hier wiedererkannt hast, lass gern ein Like da, Fehler inklusive.",
+  "tags": [
+   "Geschichte",
+   "Erfindung",
+   "Büro",
+   "Schreibmaschine",
+   "Tippfehler",
+   "Bette Nesmith Graham",
+   "Korrekturflüssigkeit",
+   "Erfinderin",
+   "wahre Geschichte",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Bette_Nesmith_Graham",
+   "https://www.uspto.gov/learning-and-resources/journeys-innovation/historical-stories/perseverance-thy-name-bette",
+   "https://lemelson.mit.edu/resources/bette-graham",
+   "https://www.dmagazine.com/frontburner/2021/04/the-true-story-of-the-dallas-secretary-who-invented-liquid-paper/",
+   "https://www.historyinthemargins.com/?p=9599",
+   "https://www.womenshistory.org/articles/three-every-day-items-invented-women",
+   "https://www.cnbc.com/make-it/2018/07/19/inventing-liquid-paper-got-a-secretary-fired-and-then-made-her-rich.html"
+  ],
+  "belege": [
+   {
+    "aussage": "Am Bankfenster kam sie darauf, dass man Malfehler übermalt statt radiert. Ob sie selbst malte oder zusah, erzählen die Quellen verschieden.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet: sie malte selbst) und Suchauszüge mit ihrem Zitat, an artist never corrects by erasing but always paints over the error. Der Satz im Skript stimmt in beiden Fassungen"
+   },
+   {
+    "aussage": "Tippfehler ließen sich auf der neuen elektrischen Schreibmaschine schlecht verbessern, Radieren verschmierte.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet) und Greatpatent (Suchauszug der Prüfrunde)"
+   },
+   {
+    "aussage": "Sie hielt die Farbe lange geheim, der Chef bemerkte nichts.",
+    "quelle": "Suchauszüge mit ihrem Zitat, I tried to keep it a secret (in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Etwa ein Dutzend Kolleginnen und Kollegen wollten das Mittel auch, daraus entstand das Etikett Mistake Out. 1956 gründete sie die Mistake Out Company.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet)"
+   },
+   {
+    "aussage": "Ihr Sohn und seine Freunde füllten die Fläschchen ab, für einen Dollar die Stunde.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet, nennt die Garage)"
+   },
+   {
+    "aussage": "1958 wurde sie entlassen, nachdem sie einen Brief der Bank versehentlich mit The Mistake Out Company unterzeichnet hatte. Danach hatte sie ganz Zeit für ihre Firma.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet) und mehrere Suchauszüge. Lemelson nennt allgemeiner, sie sei zu sehr mit ihrer Firma beschäftigt gewesen"
+   },
+   {
+    "aussage": "1979 ging die Firma für mindestens 47,5 Millionen Dollar an Gillette, sie hielt noch 49 Prozent.",
+    "quelle": "Wikipedia (in dieser Runde geöffnet). Im Text gerundet als fast fünfzig Millionen"
+   }
+  ],
+  "aenderungen": "Keine Marke nennen oder zeigen, Fläschchen und Schreibmaschine ohne Aufschrift. Tipp-Ex ist eine andere Firma. Einzige Ausnahme: Der erste Firmenname Mistake Out steht auf einem Schild an der Küchenkiste und später unter dem Bankbrief, nur so versteht man den Fehler. Keine Jahreszahl sprechen. Der Chef an der Tür ist gespielt: Er nimmt den Brief, hält ihn ans Licht, nickt und geht, so ist vorbereitet, dass er später einen Brief genau liest. Der Maler auf der Leiter am Fenster ist eine der beiden Überlieferungen, passt aber zum Satz. Jede Kollegin wird im Bild mit drei Köpfen hinter der Schreibmaschine erzählt, nur eine Hand greift zu. Sohn und zwei Freunde sind Jugendliche von etwa vierzehn Jahren, keine kleinen Kinder, ohne Ähnlichkeit mit echten Personen. Ob sie den Firmennamen tippte oder darunterschrieb, ist offen, deshalb sagt der Text setzt. Im Bild tippt sie ihn unter die Grußzeile. Der Zuschauer entdeckt ihn vor ihr. Verkauf: Mehrere Leute sitzen am Tisch, sie unterschreibt als eine von ihnen, kein Handschlag, kein Konzernname, auf dem Papier 47,5 Millionen. Papier nie beim Knüllen zeigen: Sie hält das fleckige Blatt hoch, Schnitt, eine fertige Papierkugel fällt auf den vollen Korb. Figur ohne Ähnlichkeit mit der echten Person, Bluse und Rock der Fünfziger, kein Computer, Telefon mit Wählscheibe. Pinsel wie einen Stift führen, die weiße Farbe wächst genau unter der Spitze, erst nass glänzend, dann matt. Fläschchen klein wie Nagellack. Rauswurf würdevoll. Wiederkehrende Dinge: Pinsel, das Fläschchen mit dem weißen Fingerabdruck und das Schild mit dem Firmennamen.",
+  "bilder": [
+   {
+    "satz": "Heimlich malt diese Sekretärin auf einem Brief herum.",
+    "bild": "Zwischen wackligen Brieftürmen tupft sie mit feinem Pinsel weiße Farbe auf einen getippten Buchstaben. Er verschwindet, sie grinst und pustet darüber. Neben ihr steht ein Fläschchen mit weißem Fingerabdruck.",
+    "kamera": "Startet auf ihrem Gesicht zwischen den Papiertürmen, kippt hinunter zur Pinselspitze",
+    "ton": "Tippgeklapper im Raum, winziges Tupfen, vorsichtiges Pusten",
+    "technik": "4, 5, 12",
+    "anschluss": "Sie pustet noch, aber hinter ihr wächst ein Schatten auf der Glastür."
+   },
+   {
+    "satz": "Da kommt der Chef! Er merkt nichts.",
+    "bild": "Sie schiebt Pinsel und Fläschchen unter ein Blatt und lächelt viel zu breit. Er nimmt den Brief, hält ihn ans Licht, nickt und geht. Sie sackt erleichtert zusammen.",
+    "kamera": "Über ihre Schulter auf die Glastür, dann durch das Papier im Gegenlicht auf ihr angespanntes Gesicht",
+    "ton": "Schwere Schritte, Klinke, Papier raschelt, Herzschlag, zufriedenes Brummen, langes Ausatmen",
+    "technik": "4, 5, 12",
+    "anschluss": "Er ist weg, aber warum macht sie das überhaupt? Ihr Blick fällt in den vollen Papierkorb."
+   },
+   {
+    "satz": "Sie vertippt sich oft, und Radieren macht Flecken.",
+    "bild": "Rückblick am selben Tisch, noch ohne Fläschchen: Sie tippt, stockt, radiert, und aus dem kleinen Fehler wird ein grauer Schmierfleck. Sie hält das Blatt entsetzt hoch. Schnitt: Eine Papierkugel landet auf dem übervollen Korb und rollt herunter.",
+    "kamera": "Nah auf Radierer und wachsenden Fleck, dann auf den Korb",
+    "ton": "Anschläge, falsches Klack, Radiergummi reibt, Papierkugel plumpst",
+    "technik": "4, 5, 12",
+    "anschluss": "Die Papierkugel rollt bis ans Fenster, deshalb schaut sie hinaus."
+   },
+   {
+    "satz": "Aber am Bankfenster merkt sie: Maler radieren nie,",
+    "bild": "Draußen auf der Leiter bemalt ein Mann die große Scheibe mit Weihnachtsschmuck. Ein Stern gerät krumm. Sie wartet darauf, dass er wischt, aber er zuckt nur mit den Schultern.",
+    "kamera": "Von innen durch die Scheibe auf den Maler, ihr Gesicht spiegelt sich im Glas",
+    "ton": "Straßenlärm gedämpft, Pinsel auf Glas, kleines Ups",
+    "technik": "4, 5, 8, 12",
+    "anschluss": "Er wischt nicht weg, deshalb taucht er den Pinsel neu ein."
+   },
+   {
+    "satz": "die malen einfach drüber!",
+    "bild": "Mit einem breiten Strich deckt er den krummen Stern zu, darüber entsteht ein schöner. Ihre Augen werden riesig.",
+    "kamera": "Nah auf den Pinselstrich, Schärfe wandert auf ihr Gesicht hinter dem Glas",
+    "ton": "Satter Pinselstrich, heller Glockenton",
+    "technik": "4, 5, 8, 12",
+    "anschluss": "Der weiße Pinselstrich geht direkt über in weiße Farbe, die in ein Fläschchen läuft."
+   },
+   {
+    "satz": "Also füllt sie weiße Farbe in ein Fläschchen.",
+    "bild": "Abends am Küchentisch gießt sie weiße Farbe in ein kleines Fläschchen und hält es prüfend gegen die Lampe. Ein weißer Fingerabdruck bleibt daran kleben.",
+    "kamera": "Nah auf den weißen Strahl, dann um das Fläschchen herum auf ihr Gesicht",
+    "ton": "Zäher Farbstrahl, Gluckern, Glas klirrt leise auf Holz",
+    "technik": "4, 5, 12",
+    "anschluss": "Dasselbe Fläschchen mit dem Fingerabdruck steht im nächsten Bild auf dem Bürotisch."
+   },
+   {
+    "satz": "Bald will jede Kollegin eins.",
+    "bild": "Sie tupft, da taucht hinter der Schreibmaschine ein Kopf auf, dann ein zweiter, dann ein dritter, alle schauen sehnsüchtig auf das Fläschchen. Eine Hand schiebt sich langsam darauf zu.",
+    "kamera": "Von vorn über die Schreibmaschine, die Köpfe tauchen im Rhythmus auf",
+    "ton": "Drei kleine Stuhlrollen, Tuscheln, das anschwillt, Absätze klackern",
+    "technik": "4, 5, 12",
+    "anschluss": "Alle wollen das Zeug, deshalb braucht sie zu Hause Verstärkung."
+   },
+   {
+    "satz": "Da gründet sie eine Firma, und ihr Sohn füllt ab.",
+    "bild": "Am Küchentisch hängt sie ein Schild mit Mistake Out an eine Kiste. Ihr jugendlicher Sohn gießt Farbe ab, zwei Freunde schieben fertige Fläschchen in einen Karton, einer hat Farbe auf der Nase. Sie nickt daneben müde ein.",
+    "kamera": "Startet am Schild, dann tiefe Fahrt an der Fläschchenreihe entlang bis zu ihr",
+    "ton": "Hammerschlag, Fließbandtakt aus Gluckern und Klirren, Kichern, leises Schnarchen",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Nachts Firma, tags Büro, deshalb sind ihre Augen am Morgen sehr klein."
+   },
+   {
+    "satz": "Doch dann setzt sie den Firmennamen unter einen Bankbrief,",
+    "bild": "Im Büro tippt sie mit halb offenen Augen. Unter der Grußzeile erscheint Buchstabe für Buchstabe Mistake Out, genau wie auf dem Schild. Sie gähnt und merkt nichts, der Pinsel liegt unbenutzt daneben.",
+    "kamera": "Von vorn auf ihr müdes Gesicht, dann sehr nah auf die entstehenden Buchstaben",
+    "ton": "Langsames Tippen, Gähnen, die letzten Anschläge einzeln und schwer",
+    "technik": "4, 5, 12",
+    "anschluss": "Sie legt das Blatt auf den Stapel, aber eine fremde Hand nimmt es weg."
+   },
+   {
+    "satz": "übersieht es und fliegt raus.",
+    "bild": "Der Chef hält den Brief wieder ans Licht. Diesmal nickt er nicht, er zeigt auf den Namen. Sie wird rot. Schnitt: Sie geht mit einem Karton durch die Glastür, darin klimpern Fläschchen.",
+    "kamera": "Über den Rand des Briefes auf ihr Gesicht, dann hinter ihr durch die Tür",
+    "ton": "Finger tippt aufs Papier, Räuspern, Tür schwingt, Fläschchen klirren",
+    "technik": "4, 5, 12",
+    "anschluss": "Die Tür schließt sich, aber das Klimpern im Karton bringt sie auf eine Idee."
+   },
+   {
+    "satz": "Jetzt hat sie Zeit für ihre Firma.",
+    "bild": "Sie stellt den Karton auf den Küchentisch, krempelt die Ärmel hoch und klebt Etiketten. Mit jedem Schnitt wird die Reihe länger, bis aus dem Küchentisch ein Laufband in einer Halle geworden ist.",
+    "kamera": "Gleiche Seitenfahrt an den Fläschchen, die Umgebung wächst hinter ihr mit",
+    "ton": "Karton plumpst, Takt der Fläschchen wird schneller und größer, Laufband setzt ein",
+    "technik": "4, 5, 7, 12",
+    "anschluss": "Die Reihe endet an einem großen Tisch, deshalb liegt dort jetzt ein Vertrag."
+   },
+   {
+    "satz": "Die bringt später fast fünfzig Millionen Dollar.",
+    "bild": "Mehrere Leute sitzen am Tisch. Sie, elegant und mit grauen Strähnen, setzt den Füller an und schielt auf die Zahl: 47,5 Millionen. Hinten an der Wand hängt gerahmt der alte Bankbrief.",
+    "kamera": "Nah auf Füller und Zahl, dann hoch auf ihr Gesicht mit dem Rahmen dahinter",
+    "ton": "Füller kratzt, Stühle knarren, warmer Applaus, Laufband in der Ferne",
+    "technik": "4, 5, 12",
+    "anschluss": "Der Applaus klingt aus, deshalb wandert ihr Blick zum Brief im Rahmen."
+   },
+   {
+    "satz": "Ein Glück, dass sie den Fehler nicht übermalt hat.",
+    "bild": "Hinter Glas der Brief mit dem falschen Namen. Sie zwinkert ihm zu, entdeckt auf dem nächsten Blatt einen Tippfehler, holt das alte Fläschchen mit dem Fingerabdruck heraus und tupft, Zungenspitze im Mundwinkel. An der Glastür wächst ein Schatten.",
+    "kamera": "Vom Rahmen hinunter auf Gesicht und Pinsel, Ausschnitt wie im ersten Bild",
+    "ton": "Leises Lachen, Tupfen, Pusten, ferne Schritte",
+    "technik": "4, 5, 12",
+    "anschluss": "Pinsel, Zungenspitze und Schatten wie am Anfang, die Schleife schließt sich."
+   }
+  ]
+ },
+ "52-nasse-socke": {
+  "kanal": "Ali.Clips",
+  "geschichte": "Eine Frau im letzten sauberen Kleid will ihre Wäsche vor dem Regen abnehmen, aber ihre Haut kann ihr nicht sagen, ob sie nass oder nur kalt ist.",
+  "skript": "Ihr letztes sauberes Kleid, und die Wäsche ist immer noch nass. Jede Stunde drückt sie dieselbe Socke. Nass! Aber der Nachbar fasst hin und sagt: trocken. Und gleich regnet es! Wer hat recht? Ihre Haut kann das nicht wissen. Sie hat Fühler für Kälte und Druck, aber keinen für Nässe. Den Rest rät ihr Gehirn: Kalt? Dann wohl nass. In einem kleinen Versuch spürte etwa die Hälfte Nässe, dabei war es nur kalt! Also haucht sie den Stoff warm und drückt noch mal. Trocken, und zwar längst! Glücklich greift sie zum Korb. Platsch. Jetzt ist sie wirklich nass.",
+  "hook_text": "Nass oder nur kalt?",
+  "erstes_bild": "Ganz nah: Eine Frau drückt sich eine graue Socke an die Wange, ein Auge zugekniffen. Aus ihrem Scheitel ploppt ein dicker leuchtend blauer Tropfen als Gedanke heraus. Die Kamera zieht auf und zeigt den Widerspruch: rotes Abendkleid, Gummistiefel, volle Wäscheleine.",
+  "vorschaubild_idee": "Nummer 10, Kopf offen: Aus ihrem Kopf kommt ein großer blauer Tropfen, ihre Vermutung nass. Später zeigt der Film, dass genau dort die Nässe entsteht, nämlich im Kopf und nicht in der Haut. Am Schluss fällt an derselben Stelle ein echter Tropfen auf sie.",
+  "schleife": "Die Kamera fährt so nah heran, dass nur noch Wange, Socke und das zugekniffene Auge im Bild sind, der Regen klingt hörbar aus. Der blaue Tropfen ploppt aus dem Kopf. Genau mit diesem Ausschnitt beginnt der Film und zieht dann wieder auf.",
+  "titel": "Deine Haut hat gar keinen eigenen Fühler für Nässe",
+  "beschreibung": "Ist die Wäsche noch feucht oder nur kalt? In unserer Haut gibt es keine bekannten eigenen Fühler für Nässe. Das Gehirn schließt aus Kälte und Berührung darauf, und meistens liegt es richtig. In einem kleinen Versuch von 2013 hielten 5 von 9 Frauen kalte, trockene Reize für nass. Der Tipp von Fachleuten für kalte Wäsche: eine kleine Stelle mit Föhn oder Atem anwärmen und noch einmal fühlen. #Körper #Alltag #Shorts",
+  "kommentar": "Wie testest du, ob die Wäsche trocken ist: Wange, Hand oder einfach anziehen und hoffen? Wenn du heute eine Socke anhauchst, lass gern ein Abo da.",
+  "tags": [
+   "Körper",
+   "Haut",
+   "Wäsche",
+   "Alltag",
+   "Gehirn",
+   "Nässe",
+   "Kälte",
+   "Wissenschaft",
+   "Fakten",
+   "Shorts"
+  ],
+  "quellen": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843859",
+   "https://dspace.lboro.ac.uk/2134/12887",
+   "https://journals.physiology.org/doi/pdf/10.1152/jn.00120.2014",
+   "https://www.livescience.com/health/can-humans-sense-wetness",
+   "https://www.unsw.edu.au/student/student-life/news/2026/12/is-the-laundry-damp-or-cold-why-skin-cant-tell-difference",
+   "https://www.sciencedaily.com/releases/2014/10/141001133416.htm"
+  ],
+  "belege": [
+   {
+    "aussage": "Die menschliche Haut hat keine bekannten eigenen Fühler für Nässe.",
+    "quelle": "Filingeri und Havenith 2015, Live Science, ScienceDaily (Suchauszüge, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Das Gehirn setzt Nässe aus Temperatur, vor allem Kälte, und Berührung zusammen.",
+    "quelle": "Filingeri und andere 2014, Journal of Neurophysiology (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Bei kalten, trockenen Reizen auf dem Unterarm nahmen 5 von 9 Frauen Nässe wahr, 4 gar nicht.",
+    "quelle": "Filingeri und andere 2013, Neuroscience Letters (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Die Versuchspersonen trugen eine Augenbinde, ein trockener kalter Fühler wurde auf den Unterarm gedrückt.",
+    "quelle": "Live Science zum Versuch von 2013 (Suchauszug, in dieser Runde geprüft)"
+   },
+   {
+    "aussage": "Kalte Wäsche ist schwer von feuchter zu unterscheiden. Eine kleine Stelle mit Föhn oder Atem anzuwärmen hilft.",
+    "quelle": "Poole und Aplin, UNSW, Übernahme von The Conversation, Dezember 2026 (Suchauszug, in dieser Runde geprüft)"
+   }
+  ],
+  "aenderungen": "Reiben ist aus dem Text gestrichen, weil es sich in dieser Runde nicht bestätigen ließ, das Anwärmen mit dem Atem schon. Die Wange nie als empfohlene Methode ausgeben. Versuch: Frauen mit Augenbinde, keine Trennwand, Unterarm liegt auf dem Tisch. Die Forscherin wischt die kleine kalte Platte vorher sichtbar trocken. Die Hälfte wird mit zwei Frauen nebeneinander erzählt: Bei einer ploppt der Tropfen auf, die andere schüttelt den Kopf. Keine Reihe mit neun Leuten nötig, die genaue Zahl steht in der Beschreibung. Der blaue Gedankentropfen ploppt glatt aus dem Scheitel, wippt kurz und zerplatzt wie eine Seifenblase, kein aufklappender Schädel. In der Haut nur freundliche Sinnbilder: Kältefühler leuchten blau, Druckfühler wackeln, ein leerer Platz mit einem Schildchen. Beim ersten Drücken ist die Wäsche wirklich noch feucht, später nur kalt: Die Tropfen an der Leine hören im Zeitraffer auf. Grauer kühler Herbsttag, der Himmel wird ab Bild drei immer dunkler, zwischen den Erklärbildern grummelt es zweimal leise. Durchgehend ein niedriger Lattenzaun zwischen den beiden, keine Hecke. Die Socke hängt in Bild drei und vier an der Leine zwischen ihnen, niemand zieht daran, keine Umarmung. Am Ende flüchtet der Nachbar unter sein Vordach. Wäschekorb steht schon in Bild eins neben den Stiefeln. Socke immer in der rechten Hand, Finger drücken sichtbar in den Stoff, kurz und trocken hauchen. Leine nie durchs Gesicht führen. Kleid knielang, Saum über den Stiefeln, nach dem Regen dunkler, aber blickdicht. Schleife nur über den ganz nahen Ausschnitt bauen, damit trockenes und nasses Kleid nicht aneinanderstoßen. Wiederkehrende Dinge: der blaue Tropfen und der Korb.",
+  "bilder": [
+   {
+    "satz": "Ihr letztes sauberes Kleid, und die Wäsche ist immer noch nass.",
+    "bild": "Sie drückt sich die Socke an die Wange, ein Auge zu. Ein blauer Tropfen ploppt aus ihrem Scheitel, sie verzieht das Gesicht. Jetzt sieht man alles: rotes Abendkleid, Gummistiefel, volle Leine, daneben der leere Korb.",
+    "kamera": "Startet ganz nah auf Wange, Socke und Auge, zieht zurück bis zu Kleid und Stiefeln",
+    "ton": "Wäsche flattert, kleines Plopp am Kopf, enttäuschtes Stöhnen",
+    "technik": "4, 5, 6, 12",
+    "anschluss": "Nass, deshalb hängt sie die Socke wieder auf und wartet."
+   },
+   {
+    "satz": "Jede Stunde drückt sie dieselbe Socke. Nass!",
+    "bild": "Zeitraffer an der Leine: Der Schatten des Pfostens wandert, die Tropfen am Stoff werden weniger und hören auf. Immer wieder kommt ihre Hand und drückt, und jedes Mal ploppt der blaue Tropfen.",
+    "kamera": "Fest auf die Socke, ihr Gesicht dahinter wird immer genervter",
+    "ton": "Klammer auf, Klammer zu im Takt, Plopp, Plopp, das Tropfen verstummt",
+    "technik": "3, 4, 5, 6, 12",
+    "anschluss": "Sie stöhnt so laut, dass am Lattenzaun ein Kopf auftaucht."
+   },
+   {
+    "satz": "Aber der Nachbar fasst hin und sagt: trocken.",
+    "bild": "Der Nachbar im Strickpulli beugt sich über den niedrigen Zaun, befühlt die Socke mit der ganzen Hand, zuckt gemütlich mit den Schultern und hebt den Daumen. Sie starrt ihn fassungslos an.",
+    "kamera": "Über die Leine auf beide, die Socke hängt genau zwischen ihnen",
+    "ton": "Zaun knarrt, brummiges Mhm, Wind",
+    "technik": "4, 5, 6, 12",
+    "anschluss": "Er sagt trocken, sie sagt nass, aber da zeigt er plötzlich nach oben."
+   },
+   {
+    "satz": "Und gleich regnet es! Wer hat recht?",
+    "bild": "Hinter den Dächern schiebt sich eine dunkle Wolke heran. Beide zeigen auf die Socke und reden durcheinander, dann hält sie ihm überzeugt ihre Fingerspitze hin.",
+    "kamera": "Kurzer Blick hinauf zur Wolke, zurück zu beiden, dann auf die Fingerspitze zu",
+    "ton": "Erstes leises Grummeln, zwei Stimmen durcheinander, Klammern klappern",
+    "technik": "4, 5, 6, 9, 12",
+    "anschluss": "Sie vertraut ihrem Finger, deshalb schauen wir nach, ob er das darf."
+   },
+   {
+    "satz": "Ihre Haut kann das nicht wissen.",
+    "bild": "Die Kamera kommt der Fingerspitze immer näher, bis die Rillen wie Hügel aussehen, und taucht zwischen zwei Rillen ein.",
+    "kamera": "Eine einzige Fahrt vom Finger bis in die Haut hinein",
+    "ton": "Der Streit wird dumpf, tiefes Eintauchen, ruhiger Puls",
+    "technik": "1, 4, 5",
+    "anschluss": "Die Haut öffnet sich, deshalb sehen wir, wer darin arbeitet."
+   },
+   {
+    "satz": "Sie hat Fühler für Kälte und Druck, aber keinen für Nässe.",
+    "bild": "Blaue Kältefühler leuchten auf, daneben wackeln Druckfühler, als der Stoff auf sie drückt. Der dritte Platz ist leer, nur ein Schildchen mit einem Tropfen baumelt dort, eine Spinnwebe hängt daran.",
+    "kamera": "Fahrt an den Fühlern entlang, bleibt am leeren Platz hängen",
+    "ton": "Kristallenes Klingen, dumpfes Bumm, dann ein quietschendes Schildchen",
+    "technik": "3, 4, 5",
+    "anschluss": "Einer fehlt, aber eine Meldung muss trotzdem nach oben."
+   },
+   {
+    "satz": "Den Rest rät ihr Gehirn: Kalt? Dann wohl nass.",
+    "bild": "Ein blaues Signal schießt den Nerv hinauf zu einem kleinen Gehirn am Schreibtisch. Es liest die Meldung, zuckt mit den Schultern und stempelt einfach einen blauen Tropfen darauf.",
+    "kamera": "Mit dem Signal nach oben, dann nah auf den Stempel",
+    "ton": "Surren, ratloses Hm, satter Stempelschlag, draußen grummelt es wieder",
+    "technik": "4, 5, 12",
+    "anschluss": "Es war nur geraten, deshalb stellten Forscher genau dieser Vermutung eine Falle."
+   },
+   {
+    "satz": "In einem kleinen Versuch spürte etwa die Hälfte Nässe,",
+    "bild": "Im Labor sitzen zwei Frauen mit Augenbinde, die Unterarme auf dem Tisch. Eine Forscherin drückt jeder eine kleine Metallplatte auf die Haut. Bei der einen ploppt der blaue Tropfen aus dem Kopf und sie schüttelt sich, die andere zuckt nur mit den Schultern.",
+    "kamera": "Von vorn auf beide Gesichter, die Platten im Vordergrund",
+    "ton": "Ruhiges Laborsummen, scharfes Einatmen, ein Plopp",
+    "technik": "4, 5, 12",
+    "anschluss": "Sie wischt sich den Arm am Kittel ab, aber da ist gar nichts."
+   },
+   {
+    "satz": "dabei war es nur kalt!",
+    "bild": "Die Forscherin tupft mit einem weißen Tuch über Platte und Haut und hält es hoch: völlig trocken. Die Frau schiebt die Augenbinde hoch und staunt.",
+    "kamera": "Nah auf Tuch und Platte, dann auf das verblüffte Gesicht",
+    "ton": "Tuch auf Metall, verblüfftes Lachen",
+    "technik": "4, 5, 12",
+    "anschluss": "Nur kalt! Deshalb muss die Kälte aus der Socke, das weiße Tuch wird im Schnitt zur grauen Socke."
+   },
+   {
+    "satz": "Also haucht sie den Stoff warm und drückt noch mal.",
+    "bild": "Zurück im Garten: Sie nimmt die Socke in beide Hände, haucht kurz hinein und drückt den Stoff zwischen den Fingern. Der blaue Tropfen über ihrem Kopf fängt an zu wackeln. Hinten ist der Himmel fast schwarz.",
+    "kamera": "Sehr nah auf Mund und Hände, dann hoch zum wackelnden Tropfen",
+    "ton": "Langer warmer Hauch, leises Rascheln von Baumwolle, Wind frischt auf",
+    "technik": "4, 5, 6, 9, 12",
+    "anschluss": "Der Stoff ist warm und fühlt sich ganz anders an, deshalb hält der Tropfen nicht mehr."
+   },
+   {
+    "satz": "Trocken, und zwar längst!",
+    "bild": "Der Gedankentropfen zerplatzt wie eine Seifenblase. Sie reißt die Socke in die Luft, der Nachbar streckt ihr stolz beide Daumen entgegen.",
+    "kamera": "Springt von nah auf halbnah, folgt der Socke nach oben",
+    "ton": "Platzendes Plopp, Jubel, Zaun knarrt",
+    "technik": "4, 5, 12",
+    "anschluss": "Endlich, deshalb dreht sie sich sofort zum Korb um."
+   },
+   {
+    "satz": "Glücklich greift sie zum Korb. Platsch.",
+    "bild": "Sie bückt sich summend nach dem Korb. Ein einzelner dicker Tropfen landet genau auf ihrem Scheitel, dort, wo eben der Gedanke war. Sie erstarrt.",
+    "kamera": "Folgt dem Tropfen vom dunklen Himmel hinab auf ihren Kopf",
+    "ton": "Fröhliches Summen, Pfeifen im Fall, sattes Platsch, Stille",
+    "technik": "3, 4, 12",
+    "anschluss": "Auf den ersten Tropfen folgt aber der ganze Rest."
+   },
+   {
+    "satz": "Jetzt ist sie wirklich nass.",
+    "bild": "Platzregen, die Leine hängt schwer durch, der Nachbar flüchtet unter sein Vordach. Sie drückt sich die Socke an die Wange, ein Auge zu. Die Kamera kommt ganz nah, der Regen lässt nach, und der blaue Tropfen ploppt aus dem Kopf.",
+    "kamera": "Von halbnah bis auf Wange, Socke und Auge, genau der Ausschnitt vom Anfang",
+    "ton": "Regen prasselt auf Stoff und Stiefel, klingt aus, langer Seufzer, Plopp",
+    "technik": "3, 4, 5, 6, 8, 12",
+    "anschluss": "Socke an der Wange und der Tropfen aus dem Kopf wie am Anfang, die Schleife beginnt neu."
+   }
+  ]
  }
 }
