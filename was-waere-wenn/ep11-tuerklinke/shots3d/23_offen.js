@@ -4,13 +4,13 @@ module.exports = (S, T) => {
   const W = 'e11_wagen_m', F = (n, o) => ({ fahrt: 'e11_wagen_m_' + n, ...o }), TUETE = { R: { p: 'broetchentuete', offen: .4 } }, ARM = [.26, .42, 'grip', 0, 'front'];
   const du = (k, w, o = {}) => H.du(k, 23, w, { hold: TUETE, arms: { L: [.12, .9, 'relax'], R: ARM }, ...o });
   // Bauwagentuer: geht nach aussen auf, steht einen Spalt offen, der Keil klemmt darunter, warmes Licht faellt heraus
-  const wagen = (k, o = {}) => k.tuer({ welt: [0, .02, .55], blick: -90, freistehend: false, farbe: 'bauwagen', klinke: 1, klinke2: 1, auf: .075, keil: true, spalt: .8, seed: 9, hinter: { fahrt: 'e11_nils_a_ueberdu', bei: .5, hell: 1.15 }, schein: '#ffd27a', scheinKraft: 1.4, ...o });
+  const wagen = (k, o = {}) => { const t = k.tuer({ welt: [0, .02, .55], blick: -90, freistehend: false, farbe: 'bauwagen', klinke: 1, klinke2: 1, auf: .11, keil: true, spalt: .8, seed: 9, hinter: { fahrt: 'e11_nils_a_ueberdu', bei: .5, hell: 1.15 }, schein: '#ffd27a', scheinKraft: 1.4, ...o }); Q.spaltlicht(k, t, [.43, -.04], .55, .11, .92); return t; };
   const klo = (k, o = {}) => k.tuer({ welt: [-4.2, .02, .14], blick: -90, freistehend: false, breite: .62, hoehe: 1.94, farbe: 'blau', klinke: 1, klinke2: 1, seed: 3, ...o });
   const rauch = k => k.draw(c => { const t = k.wt; for (let i = 0; i < 16; i++) { const u = ((i / 16 + t * .09) % 1), p = k.p3(3.2 - 1.6 * u * u - .35 * u, 1.5, 4.08 + 1.9 * u + Math.sin(i * 2 + t) * .04); if (p.z < 1) continue; const r = p.ppm * (.06 + .3 * u); c.globalAlpha = .34 * Math.sin(Math.PI * Math.min(1, u * 1.15 + .04)); c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fillStyle = '#f3ece6'; c.fill(); } });
   // Bodennebel in zwei Schichten, zieht langsam nach -x
   const nebel = (k, y, z, a = .3) => k.draw(c => { const t = k.wt; for (let i = 0; i < 12; i++) { const x = ((i * 1.7 - t * .16 + 40) % 20.4) - 11, p = k.p3(x, y + Math.sin(i * 3) * .4, z + .08 * Math.sin(i * 1.7)); if (p.z < 1) continue; const b = p.ppm * (1.3 + .5 * rnd(i)), h = p.ppm * .26, g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(255,244,226,${a})`); g.addColorStop(1, 'rgba(255,240,220,0)'); c.save(); c.translate(p.x, p.y); c.scale(b, h); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); } });
   const dampf = (k, f) => k.draw(c => { const s = f.ppm / 400, h = f.handR, t = k.wt; for (let i = 0; i < 5; i++) { const u = (t * .5 + i / 5) % 1; c.globalAlpha = .4 * Math.sin(Math.PI * u); c.beginPath(); c.arc(h[0] + Math.sin(t * 2 + i * 2) * 9 * s - u * 26 * s, h[1] - (70 + 110 * u) * s, (9 + 20 * u) * s, 0, 7); c.fillStyle = '#fffaf0'; c.fill(); } });
-  const lichtstreif = (k, f, u, breit = .5) => k.draw(c => { const r = f.r * 1.02, x = f.head[0] + r * u, b = r * breit; c.beginPath(); c.ellipse(f.head[0], f.head[1], r * .97, r * .98, 0, 0, 7); c.clip(); const g = c.createLinearGradient(x - b, 0, x + b, 0); g.addColorStop(0, 'rgba(255,206,112,0)'); g.addColorStop(.3, 'rgba(255,214,130,.85)'); g.addColorStop(.75, 'rgba(255,214,130,.8)'); g.addColorStop(1, 'rgba(255,206,112,0)'); c.fillStyle = g; c.globalCompositeOperation = 'soft-light'; c.fillRect(x - b, f.head[1] - r * 1.3, b * 2, r * 2.6); c.globalAlpha = .42; c.globalCompositeOperation = 'screen'; c.fillRect(x - b, f.head[1] - r * 1.3, b * 2, r * 2.6); });
+  const lichtstreif = (k, f, u, breit = .5) => Q.gesichtslicht(k, f, (x, r) => { const X = r * u, b = r * breit, g = x.createLinearGradient(X - b, 0, X + b, 0); g.addColorStop(0, 'rgba(255,206,112,0)'); g.addColorStop(.28, 'rgba(255,216,134,.95)'); g.addColorStop(.78, 'rgba(255,216,134,.9)'); g.addColorStop(1, 'rgba(255,206,112,0)'); x.fillStyle = g; x.fillRect(X - b, -r * 1.2, b * 2, r * 2.4); }, .5);
 
   // 1  Postkarte unter dem Magneten am Kuehlschrank, DU daneben im Profil, liest, dreht den Kopf schief, tippt mit dem Finger auf das eine Wort · papier, tippen, Uhr
   S(1, 'e11_kueche_t', { fahrt: 'e11_kueche_t_d_karte', lead: .24 }, k => {
@@ -35,8 +35,8 @@ module.exports = (S, T) => {
     const f = du(k, [[0, -3.7, -1.3, -.02], [2.0, -1.55, -1.45, -.02, 'lin']], { blick: 0, legs: 'walk', arms: { L: [.2, .8, 'relax'], R: ARM }, emo: 'smile', look: [.1, -.1], kopf: 12 }); dampf(k, f); H.atem(k, f, { t0: .2, takt: 1.6 }); nebel(k, -2.3, .1, .28);
   });
   // 5  Tief an der Schwelle: der fuenfte Keil unter der Tuer, Dreieck nach vorn, daneben der Lichtstreifen mit Staub
-  S([3, 'Unter'], W, F('keil'), k => {
-    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); k.prop('holzkeil', { welt: [.24, -.09, .55], s: 1.3, rot: 0 }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
+  S([3, 'Unter'], W, F('d_keil'), k => {
+    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); k.prop('holzkeil', { welt: [.3, -.13, .55], s: 1.2, rot: 0 }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
   });
   // 6  DU geht die zwei Stufen hoch, langsam. Oben bleibt der Fuss stehen. Die Hand geht zur Klinke, haelt an, wird zur Faust
   S(4, W, F('kreis'), k => {
@@ -46,7 +46,7 @@ module.exports = (S, T) => {
   // 7  Nah an der Tuer: DU klopft, drei Schlaege wie in 19 und 22. Dann wartet DU. Kamera ganz langsam heran, der Lichtspalt liegt auf dem Gesicht. "Ist offen." Laecheln. Ende auf dem Gesicht
   S([4, 'rein'], W, F('d_licht', { off: .36 }), k => {
     const e = k.le(4), K = [e + .42, e + .74, e + 1.06], o = k.l(5), oe = k.le(5); k.weg([[0, 0], [o, .55, 'lin'], [k.d, 1, 'lin']]); k.hand(1.6, .7); k.mood('keine'); k.sfx('raum', 0, .3, { was: 'r_garten' }); K.forEach(t => k.sfx('klopfen', t, .85, { dauer: .4 })); k.sfx('stimme', o - .05, 1, { dauer: 1, was: 'tuer' }); wagen(k);
-    const z = k.p3(.04, -.03, 1.5), f = du(k, [-.14, -.58, .185], { blick: 36, kopf: -8, arms: [[0, 'd_klopfL'], [K[2] + .3, { L: [.16, .55, 'relax', 0, 'front'], R: ARM }]], greif: { L: { px: [z.x, z.y], k: [[0, .3], [.35, 1], [K[2] + .25, 1], [K[2] + .7, 0]] } }, klopfen: { L: K }, abstand: 2, emo: [[0, 'neutral'], [K[2] + .4, 'worried'], [oe - .15, 'touched'], [oe + .3, 'smile']], look: [[0, .2, 0], [K[2] + .3, .3, .1], [K[2] + 1.0, .1, .3], [o + .1, .35, -.1]], squash: [[o, 0], [o + .2, -.02], [o + .6, 0]], pitch: [[K[2] + .5, 0], [K[2] + 1, .08], [o + .1, 0]] });
-    lichtstreif(k, f, .34, .42); H.atem(k, f, { t0: K[2] + .5, takt: 2.4 }); H.staub(k, [-.6, .3], [-.8, -.1], [1.0, 2.0], 26, { farbe: '#ffe2a0', r: .004, wind: -.04 });
+    const z = k.p3(.1, -.05, 1.33), f = du(k, [-.14, -.58, .185], { blick: 36, kopf: -8, arms: [[0, 'd_klopfL'], [K[2] + .3, { L: [.16, .55, 'relax', 0, 'front'], R: ARM }]], greif: { L: { px: [z.x, z.y], k: [[0, .3], [.35, 1], [K[2] + .25, 1], [K[2] + .7, 0]] } }, klopfen: { L: K }, abstand: 2, emo: [[0, 'neutral'], [K[2] + .4, 'worried'], [oe - .15, 'touched'], [oe + .3, 'smile']], look: [[0, .2, 0], [K[2] + .3, .3, .1], [K[2] + 1.0, .1, .3], [o + .1, .35, -.1]], squash: [[o, 0], [o + .2, -.02], [o + .6, 0]], pitch: [[K[2] + .5, 0], [K[2] + 1, .08], [o + .1, 0]] });
+    lichtstreif(k, f, .34, .42); H.staub(k, [-.6, .3], [-.8, -.1], [1.0, 2.0], 26, { farbe: '#ffe2a0', r: .004, wind: -.04 });
   });
 };

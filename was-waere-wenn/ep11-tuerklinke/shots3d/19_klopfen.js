@@ -9,7 +9,7 @@ module.exports = (S, T) => {
   // Lichtstreifen aus dem Spalt: faellt auf den Boden vor der Tuer (u = Oeffnung 0..1)
   const schein = (k, u) => k.draw(c => { if (u <= .001) return; const b = .06 + 1.1 * u, L = [[-.40, .0], [-.40 + b * .8, .0], [-.40 + b * 1.9, -2.2], [-.62, -2.2]].map(([x, y]) => k.p3(x + (y === 0 ? .42 : .3), y, .01)); if (L.some(p => p.z < .3)) return; const g = c.createLinearGradient(L[0].x, L[0].y, L[3].x, L[3].y); g.addColorStop(0, 'rgba(255,214,130,.62)'); g.addColorStop(1, 'rgba(255,200,110,0)'); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.beginPath(); L.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.fill(); });
   // Warmes Licht wandert als senkrechter Streifen ueber DUs Gesicht (nur innerhalb des Kopfes)
-  const gesichtslicht = (k, f, u, breit) => k.draw(c => { if (u <= 0) return; const r = f.r, x = f.head[0] + r * (1.15 - .75 * u), y = f.head[1] + r * .22; c.beginPath(); c.ellipse(f.head[0], f.head[1] + r * .1, r * .84, r * .8, 0, 0, 7); c.clip(); const g = c.createRadialGradient(x, y, 0, x, y, r * (.35 + .85 * u)); g.addColorStop(0, 'rgba(255,220,140,.75)'); g.addColorStop(.55, 'rgba(255,210,120,.36)'); g.addColorStop(1, 'rgba(255,205,112,0)'); c.fillStyle = g; c.globalCompositeOperation = 'soft-light'; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); c.globalAlpha = .55; c.globalCompositeOperation = 'screen'; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4); });
+  const gesichtslicht = (k, f, u) => { if (u > 0) Q.gesichtslicht(k, f, (x, r) => { const X = r * (1.15 - .75 * u), g = x.createRadialGradient(X, r * .22, 0, X, r * .22, r * (.4 + .95 * u)); g.addColorStop(0, 'rgba(255,220,140,.8)'); g.addColorStop(.55, 'rgba(255,210,120,.4)'); g.addColorStop(1, 'rgba(255,205,112,0)'); x.fillStyle = g; x.fillRect(-2 * r, -2 * r, 4 * r, 4 * r); }); };
 
   // 1  Leitbild: Faust von links, Tuerblatt rechts, zwei Zentimeter dazwischen. DUs Auge unscharf links oben. 1 s nichts. Dann drei Schlaege, nicht laut, aus dem Handgelenk · klopfen_turm genau auf dem Aufschlag · nasses Eisen, Regen nur fern
   S(1, M, F('d_faust'), k => {
@@ -38,8 +38,8 @@ module.exports = (S, T) => {
   // 6  Riegel. Dann der Spalt: warmer senkrechter Streifen rechts der Mitte, Staub darin. Das Licht wandert ueber DUs Gesicht, der Sturm wird leise
   S(6, M, F('d_ohr', { lead: .16 }), k => {
     const sp = k.w('Spalt') - .1, l = k.w('Licht') - .2; k.weg([[0, 1], [k.d, .55, 'io']]); k.hand(1.6, .7); k.sfx('turm_riegel', .12, .9); k.sfx('raum', 0, .25, { was: 'r_sturm', dumpf: .4 }); k.sfx('raum', sp + .3, .1, { was: 'r_sturm', dumpf: .9 }); k.sfx('tuer_knarrt', sp, .5); k.mood('m_warm');
-    const auf = k.kf([[sp, 0], [sp + 1.1, .05, 'io'], [l, .06, 'lin'], [l + 1.0, .17, 'io']]); schein(k, auf); Q.turmtuer(k, { auf, ...zimmer, scheinKraft: 1.3 });
-    const f = du(k, { arms: [[0, { L: [.42, .02, 'flach', 0, 'front'], R: HA }], [.3, RUHE]], emo: [[0, 'neutral'], [.2, 'surprised'], [l, 'touched']], licht: [.045, .0, '#ffd27a', clamp(auf * 6.5)], look: [[0, .2, 0], [sp + .3, .4, 0], [l + .3, .4, -.35]], lean: [[0, 6], [.25, -4], [1, 0]], pitch: [[l, 0], [l + .8, -.15]] });
+    const auf = k.kf([[sp, 0], [sp + 1.1, .05, 'io'], [l, .06, 'lin'], [l + 1.0, .17, 'io']]); schein(k, auf); const t = Q.turmtuer(k, { auf, ...zimmer, scheinKraft: 1.3 }); Q.spaltlicht(k, t, [.43, .05], 0, auf, clamp(auf * 14) * (1 - .45 * clamp((auf - .08) / .09)));
+    const f = du(k, { arms: [[0, { L: [.42, .02, 'flach', 0, 'front'], R: HA }], [.3, RUHE]], emo: [[0, 'neutral'], [.2, 'surprised'], [l, 'touched']], licht: [.02, .0, '#ffd27a', clamp(auf * 6.5)], look: [[0, .2, 0], [sp + .3, .4, 0], [l + .3, .4, -.35]], lean: [[0, 6], [.25, -4], [1, 0]], pitch: [[l, 0], [l + .8, -.15]] });
     gesichtslicht(k, f, clamp(auf * 6.5), .9); Q.regen(k, .35, { dach: 1 });
   });
   // 7  Die Tuer geht ganz auf: Nils, zum ersten Mal ganz. DU von hinten, klein, tropft. Totale der beiden, 0 Worte
@@ -66,7 +66,7 @@ module.exports = (S, T) => {
   });
   // 12  "Ja." DU, das ganze Licht im Gesicht, nickt einmal
   S(9, M, F('d_ohr', { lead: .08 }), k => {
-    k.weg([.5, .7, 'lin']); k.hand(1.6); schein(k, .82); Q.turmtuer(k, { auf: .86, ...zimmer }); const f = du(k, { emo: [[0, 'touched'], [.3, 'neutral']], licht: [.045, 0, '#ffd27a', 1], look: [.4, -.35], pitch: [[0, -.15], [.12, .12], [.35, -.15]], noblink: true }); gesichtslicht(k, f, 1, .9); Q.regen(k, .35, { dach: 1 });
+    k.weg([.5, .7, 'lin']); k.hand(1.6); schein(k, .82); Q.turmtuer(k, { auf: .86, ...zimmer }); const f = du(k, { emo: [[0, 'touched'], [.3, 'neutral']], licht: [.02, 0, '#ffd27a', 1], look: [.4, -.35], pitch: [[0, -.15], [.12, .12], [.35, -.15]], noblink: true }); gesichtslicht(k, f, 1, .9); Q.regen(k, .35, { dach: 1 });
   });
   // 13  "Geht doch." Erst nach dem Satz die Mundwinkel. 0,8 s stehen
   S(10, M, F('d_nils', { lead: .1 }), k => {
