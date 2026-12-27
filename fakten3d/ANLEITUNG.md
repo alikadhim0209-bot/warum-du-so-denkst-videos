@@ -219,5 +219,14 @@ Folgen: Kameraziele auf Gesichter 5–7 cm höher. Bei Männern reicht der Arm 1
 **Reihenfolge beim Umstellen:** Szene unverändert rendern → Konsolenmeldungen zu Händen beheben → Figuren auf `gesicht` + `outfit` → Ort aus `welt` → `gestik`, `mimik`, `reden` → Schärfe, Look, Effekte.
 Alte Figur zum Vergleich: `engine/mensch_v1.js`.
 
+## Häufige Fehler aus Film 41–46 (vor der Abgabe prüfen)
+- **Kopf, Blick und Miene nie hart umschalten** (`t<1.2?zielA:zielB`): Das ruckt in einem einzigen Bild. Immer `m.schauFolge(t,[[0,zielA,.8],[1.2,zielB,.75,.3]])` (Beginn, Ziel, Anteil, Dauer der Drehung; Augen gehen voraus) und `m.mimikFolge(...)`. Gilt auch für Körper, Arme, Ellbogenrichtung, Schärfepunkt (`b.fokus`) und Kamera: jede Größe läuft stetig, außer am Szenenschnitt.
+- **Bild-für-Bild-Probe:** An jedem Umschaltpunkt 8 aufeinanderfolgende Bilder ansehen.
+- **Rütteln** in Innenräumen und Nahaufnahmen klein halten (`schuettel` ≤ .003), sonst zittert das ganze Bild.
+- **Leuchtlinien und Pfeile** dürfen nicht durch Schuhe, Hände oder Körper gehen.
+- **Kleidung bei gehobenen Beinen und Armen** aus der Nähe prüfen (Oberschenkel durch Saum, Haut an der Achsel, gezackter Ärmel). Notfalls Ausschnitt oder Pose ändern.
+- **Anschlüsse:** Was in der Hand ist, bleibt über den Schnitt in der Hand, oder man sieht das Ablegen. Türen brauchen mindestens 8 Bilder zum Öffnen.
+- **Schluss:** Ton läuft bis zum letzten Bild weiter, kein leises Loch vor der Schleife.
+
 ## Abgabe
 Nur die eigenen Ordner `videos/<id>/` und `fertig/<id>.mp4` anfassen. Fehler in `engine/` nicht selbst ändern (andere bauen parallel darauf), sondern in `szene.js` umgehen und im Bericht nennen. `git add` nur diese Pfade. Vor dem Push: `git pull --no-rebase --no-edit origin <branch>`. Nichts auf YouTube o. Ä. hochladen.
