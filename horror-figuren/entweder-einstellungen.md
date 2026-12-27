@@ -13,8 +13,8 @@
 | 7,7 | **Schreck 1** | „Oder du stirbst!“ | Spritzer im Gesicht | Schlag, Schrei |
 | 9,3 | über Hanas Schulter auf Ken | er fleht | rote Hand auf der Lehne | Herzrasen |
 | 12,4 | dunkler Fernseher | die beiden sitzen an ihr | | feuchter Atem links und rechts |
-| 14,6 | Schwarz „Zwei Tage vorher“ | | | Tür fällt zu |
-| 15,9 | Flur ganz, dann von oben | Mila kommt an, Hana sitzt auf der Treppe | | Tasche, Stoff |
+| 14,6 | Flur ganz, darüber „Zwei Tage vorher“ | Mila ist gerade angekommen, die Haustür fällt zu | | Tür fällt zu |
+| 17,2 | Flur von oben | Hana sitzt auf der Treppe | | Tasche, Stoff |
 | 24,4 | Treppe mit Wandspiegel | im Spiegel sitzen die beiden an ihren Ohren | | nur links, nur rechts |
 | 30,4 | Treppe | „Entweder, oder“, Hana geht Stufe für Stufe hinunter | | Stufen |
 | 37,4 | Küche | Licht, Tür auf und zu, zwei Becher | | Schalter, Klinke, Becher |
