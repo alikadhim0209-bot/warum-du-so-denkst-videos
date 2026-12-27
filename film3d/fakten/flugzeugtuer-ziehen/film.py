@@ -90,14 +90,14 @@ def zwei_elefanten(t, druck, zurueck=lambda f: 0., drehung=lambda f: 0., formen=
     for i, s in enumerate((-1, 1)):
         e = elefant(f'E{s}', formen[i]); w = e['w']; w.scale = (EG,)*3; E.append(e)
         for f in range(1, t.N+2):
-            d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); w.rotation_euler = (0, math.radians(1.3)*d, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
-            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .12)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
+            d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); wi = math.sin(f/FPS*2.1+i*2.2)+.4*math.sin(f/FPS*3.4+i); w.rotation_euler = (math.radians(.55)*wi*(.5+.5*d), math.radians(1.3)*d+math.radians(.25)*wi, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
+            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .12)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(3.1+i*.5)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
     return E
 def fronthalle(t):
-    kabine(t, 0, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
+    kabine(t, 0, wandweg=True); gebraucht(); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
     licht((1.9, -1.2, 1.7), (-.4, 0, 1.2), .8, 85, (1, .90, .76), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 45, (.72, .83, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
 def s5(t):
-    fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.42)); zwei_elefanten(t, druck)
+    fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.21)); zwei_elefanten(t, druck)
     h = jonas(t, lambda f: haltung(zug(f, (3, t.wort('zehn'), d)), nacken=-4), seed=4)
     with Mo.batch(h): Mo.emotion(h, 'wuetend', 0, .9); Mo.emotion(h, 'geschockt', e+6, .7, blend=8); Mo.look(h, (.6, 0, 1.3), 0, head=.4)
     kamera([(1, (1.05, .08, 1.45), (-.5, 0, 1.36), 46), (w-3, (1.15, .02, 1.43), (-.5, 0, 1.33), 45), (e+2, (2.62, -.98, 1.48), (-.5, -.05, 1.12), 34), (t.N, (2.62, -1.22, 1.48), (-.5, -.06, 1.11), 34)], 32, hand=.6)
@@ -112,10 +112,10 @@ def s7(t):
 # ================================================================= tief unten, bei Tag
 def s8(t):
     """erst aussen neben dem Rumpf (innen und aussen gleich dicht), ab 'ging' der Gang mit Sturm"""
-    c = t.wort('ging')-1; a = set(); tageshimmel(); L = land(t); g, auf = flugzeug(t, blick=True, innen_=True, tag=True); auf.outputs[0].default_value = 1.; n = 520; A = gas(3, n, (CX-1.45, -8.2, .05), (CX+1.45, 3.0, 2.25), .9); schwarm(t, n, lambda T: (A(T), np.full(n, .032 if T*FPS+1 < c else 0)), mat('luftteilchen', '#5fd0ff', .35, leucht=.7)); m = 1500; B = gas(8, m, (CX-4.5, -9.5, -2.6), (3.0, 5.5, 4.6), .9)
+    c = t.wort('ging')-1; a = set(); tageshimmel(); L = land(t); g, auf = flugzeug(t, blick=True, innen_=True, tag=True); auf.outputs[0].default_value = .62; n = 520; A = gas(3, n, (CX-1.45, -8.2, .05), (CX+1.45, 3.0, 2.25), .9); schwarm(t, n, lambda T: (A(T), np.full(n, .032 if T*FPS+1 < c else 0)), mat('luftteilchen', '#5fd0ff', .35, leucht=.7)); m = 900; B = gas(8, m, (CX-4.5, -9.5, -2.6), (3.0, 5.5, 4.6), .9)
     def fn(T): p = B(T); r = np.hypot(p[:, 0]-CX, p[:, 2]-CZ); return p, np.where(r < 2.05, 0, .032) if T*FPS+1 < c else np.zeros(m)
     schwarm(t, m, fn, luftstoff(), 'aussenluft'); aussen = [o for o in bpy.data.objects if o.type != 'LIGHT']
-    A_ = kabine(t, 5, tuer_=False, nacht=False); innen_ = [o for o in bpy.data.objects if o not in aussen and o.type != 'LIGHT']
+    A_ = kabine(t, 5, tuer_=False, nacht=False); gebraucht(.45); innen_ = [o for o in bpy.data.objects if o not in aussen and o.type != 'LIGHT']
     for O, zu in ((aussen, True), (innen_, False)):
         for o in O:
             if o.type in ('MESH', 'CURVE'): key(o, 'hide_render', [(1, not zu), (c-1, not zu), (c, zu)], 'ruck')
@@ -136,10 +136,10 @@ def s8(t):
     key(c2, 'location', [(c, (-1.72, -4.35, 1.62)), (t.N, (-1.72, -2.9, 1.60))]); key(z2, 'location', [(c, (-1.0, .5, 1.05)), (t.N, (-.75, .6, 1.02))]); q = c2.constraints.new('TRACK_TO'); q.target = z2; q.track_axis = 'TRACK_NEGATIVE_Z'; q.up_axis = 'UP_Y'; wackeln(z2, 'location', .028, 4.5, 5)
     for f, k in ((1, cam), (c, c2)): bpy.context.scene.timeline_markers.new(k.name, frame=f).camera = k
 def s9(t):
-    tageshimmel((-.75, -.25, -.38), 4.2); T0 = t.wort('überlebten')/FPS-.03; v = 62.; as_ = mat('bahn', '#5b5f63', .88, relief=.6, korn=22, fleck=.4, fleck_farbe='#45494d'); T = [box((46, 420, .2), (-6, 60, -.1), as_, 0, 'bahn'), box((700, 900, .1), (0, 100, -.16), mat('gras', '#6f9447', .95, relief=1., korn=2., fleck=.6, fleck_farbe='#8fa850'), 0, 'gras')]
+    tageshimmel((-.75, -.25, -.38), 4.2); T0 = t.wort('überlebten')/FPS-.03; v = 62.; as_ = mat('bahn', '#5b5f63', .88, relief=1., korn=45, fleck=.35, fleck_farbe='#4a4e52'); T = [box((46, 420, .2), (-6, 60, -.1), as_, 0, 'bahn'), box((700, 900, .1), (0, 100, -.16), mat('gras', '#6b7f4c', .95, relief=1., korn=2., fleck=.6, fleck_farbe='#8b9160'), 0, 'gras')]
     for i in range(18): T.append(box((.9, 30, .012), (-6, -120+i*50, .004), mat('markierung', '#f2f2ee', .7, relief=.2, korn=20), 0, 'strich'))
     T.append(box((.9, 420, .012), (3.4+2.2, 60, .004), mat('markierung'), 0, 'rand')); T += [zyl(.10, .30, (7.2, -100+i*15, .15), leuchte('bahnlicht', '#fff0c8', 3.), 'z', .02, 20, 'lampe') for i in range(26)]; rg = np.random.RandomState(4); vv, ff = K._mesh, None
-    for i in range(60): T.append(kugel(rg.uniform(3, 6), (-70-rg.uniform(0, 60), rg.uniform(-80, 330), 3), mat('laub', '#3d6a2c', .9, relief=.9, korn=.7, fleck=.5, fleck_farbe='#5d8a3a'), (1, 1, 1.1), 2))
+    T.append(baeume([(-75-abs(rg.normal(0, 22)), rg.uniform(-120, 380)) for i in range(520)], 0, 1.35, 22)); mat('gras', '#6b7f4c', .95, relief=1., korn=2., fleck=.6, fleck_farbe='#8b9160'); dunst('gras', weit=900.); dunst('laub2', weit=900.)
     b = gruppe(T, name='bahn'); key(b, 'location', [(1, (0, 0, 0)), (t.N, (0, -v*t.T, 0))], 'linear')
     r = .56; R, A, O = fahrwerk((0, 0, r)); G_ = gruppe(R+A, name='ungefedert'); hoehe = lambda s: .34*max(0, 1-s/T0) if s < T0 else 0.; ein = lambda s: 0 if s < T0 else .20*(1-math.exp(-(s-T0)*9))*(1+.22*math.exp(-(s-T0)*4)*math.cos((s-T0)*16))
     fl = fluegel((-7, 2.6, 2.05), (9, -2.2, 3.1), 6.0, 3.6, .75, .4, mat('fluegelgrau', '#c5ccd1', .35, .2, lack=.3)); kl = [box((3.2, .9, .05), (x, -.55, 2.75+.06*(x+2)), mat('fluegelgrau'), .02, 'klappe') for x in (-3.4, 0., 3.4)]; W = gruppe([fl]+O, name='gefedert'); [setattr(q, 'parent', W) for q in kl]
