@@ -24,3 +24,8 @@ Folge 2: Fensterflügel (07_startschuss:58). Folge 3: Gabel (08_kuchen:46), Blum
 ## Noch offen: am Bild ansehen
 Kontaktschatten (viele Requisiten mit `schatten: 0`), Haare und Stoff, eine Windrichtung je Szene (Folge 2 See, Folge 3 Ballon, Folge 4 Schnee und Gewitter), Licht, Wasser, rutschende Füße. Dazu Folge 4 und Shorts-Entwürfe ganz.
 Die Shorts sind Ausschnitte: enthalten sie eine der Szenen oben, werden sie nach der Folge neu geschnitten.
+
+## Danach: Folge 12
+- Folge 5 bis 10 sind fertig, 11 ist in Vorbereitung (Branch `claude/nifty-bell-q7o6h4`, `was-waere-wenn/`). Vergeben: 5 Temperatur, 6 Haus zieht um, 7 Zeitung, 8 Talent per Händedruck, 9 Schatten, 10 Versprechen an der Schnur, 11 Türklinke. Vor dem Start dort Themen und Neuerungen ansehen.
+- Folge 12 braucht ein neues Thema: Thema, Skript, Testbilder. Zeichen zählen und der Zentrale melden, bevor aufgenommen wird (27.12.: 37.321 frei, neu in der Nacht auf den 26. Januar, geteilt mit anderen Kanälen).
+- Stimme Ben: Ali wird dazu schon bei Folge 11 gefragt, nicht noch einmal fragen, bis dahin nichts mit Ben aufnehmen.
