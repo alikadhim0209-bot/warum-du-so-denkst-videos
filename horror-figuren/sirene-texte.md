@@ -1,6 +1,6 @@
 # „Der Mast im Wald“ – Texte zum Veröffentlichen (`sirene.mp4`)
 
-Kurzer Film: ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Noch nicht eingeplant, erst nach Erlaubnis.**
+Kurzer Film (2:10 Minuten, umgebaute Fassung vom 27.12.): ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Noch nicht eingeplant, erst nach Erlaubnis.**
 
 **Titel:** Auf der Karte steht ein Mast. Im Wald stehen drei.
 
