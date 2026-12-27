@@ -1,7 +1,7 @@
 // Kern: Zeitleiste + Kulissen + Kamera + Pause-Look + Shot-Sprache. Jedes Bild ist eine reine Funktion der Zeit.
 const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
-const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'); // F3: Version 2, echte Kamera
+const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'), MUND = require('./mund'), V4 = require('./version4'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
 const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate'), LEBEN = process.env.LEBEN ? process.env.LEBEN === '1' : FPS === 60;
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
@@ -150,6 +150,11 @@ class K {
   weg(v) { if (this.rec) this.rec.weg = v; }                              // Lauf der Kamera: [u0, u1, ease] oder [[t, u, ease], ...]
   schaerfe(m, px = 6) { if (this.rec) this.rec.schaerfe = m ? [m, px] : null; } // scharf bei m Metern, Hintergrund bis px weich
   p3(x, y, z) { if (!this.q3) throw new Error(this.shot.id + ': p3/welt nur in Shots mit { fahrt }'); return F3.projekt(this.q3.kam, x === undefined ? [0, 0, 0] : typeof x === 'string' || Array.isArray(x) ? F3.ortWelt(this, x, this.wt) : [x, y, z || 0]); } // Weltpunkt -> { x, y, z, ppm }
+  // Mundstellung jetzt: eigene Laute der Figur (o.laute, Shot-Zeit), sonst die Zeile, die ihre Stimme gerade spricht (engine/laute.py)
+  mund(o, sp, talk, tt) {
+    if (o.laute) return MUND.werte(o.laute, tt); if (o.talk === false) return null; if (typeof o.talk === 'number' || isKf(o.talk)) return MUND.ausEnv(talk); if (!sp.voice) return null;
+    let r = null; for (const l of this.shot.ch.lines) if (l.sp === sp.voice && this.T > l.t0 - .3 && this.T < l.t1 + .4) { const m = l.laute ? MUND.werte(l.laute, this.T) : l === this.E.active ? MUND.ausEnv(talk) : null; if (m && (!r || m.an > r.an)) r = m; } return r;
+  }
   // --- Figur ---
   actor(name, o = {}) {
     const sp = o.sp ? { ...this.E.cast[name], ...o.sp } : this.E.cast[name]; if (!sp) throw new Error('Figur fehlt in cast.js: ' + name);
@@ -170,9 +175,11 @@ class K {
     if (LEBEN && o.leben === undefined && (this.q3 || o.ruhig)) o = { ...o, leben: true, ruhig: o.ruhig === undefined ? true : o.ruhig }; // ab Folge 11: ENGINE.md, "Version 3: Bewegung"
     const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
     if (v2) st.nah = o.nah;
+    if (v2 && (o.neu === undefined ? LEBEN : o.neu)) { st.neu = 1; st.mund = frozen ? null : this.mund(o, sp, talk, tt); } // ab Folge 11: Mund je Laut, fuenf Finger, Lider (ENGINE.md, "Version 4")
     if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
     const [hold] = disc(o.hold || null);
-    if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
+    if (st.neu) V4.vorbereiten(this, o, sp, st, { p3, p, s, dx, dy, tt, num, hold, B, kf });
+    else if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
     if (v2 && sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, n0 = st.nah; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'hinten'); if (b0) b0(c, i); }; st.nah = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'vorn'); if (n0) n0(c, i); }; }
     else if (sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, f0 = st.front; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.chairBack(c, st.yaw, wa, o); if (b0) b0(c, i); }; st.front = (c, i) => { PROPS.chairFront(c, st.yaw, wa, o); if (f0) f0(c, i); }; }
     if (p3) { // Tafel in der Welt: Schatten, Verdeckung, Schaerfe macht F3.setzen
@@ -180,7 +187,7 @@ class K {
       F3.setzen(this, p3, c => { c.save(); c.scale(s * (o.flip ? -1 : 1), s); r = R.drawChar(c, sp, st, tt + (o.phase || 0)); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: o.shadow === false ? 0 : num(o.schatten, 1), schlag: o.schlag, breit: o.breit || (sp.chair && o.chair !== false ? .42 : .3) * clamp((sp.h || B.h) / 1.7, .6, 1.3), dick: o.dick === undefined && sp.chair && o.chair !== false ? .4 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, unten: o.unten, kontakt: o.kontakt, ton: o.ton, umriss: o.umriss }); R.Look.freeze = keep; R.Look.strich = 1;
       if (!r) r = R.drawChar(createCanvas(4, 4).getContext('2d'), sp, st, tt + (o.phase || 0));
       const cn = Math.cos(p3.nei), sn = Math.sin(p3.nei), W3 = q => { const a = q[0] * s * (o.flip ? -1 : 1), b = dy + q[1] * s * p3.ys; return [p.x + dx + a * cn - b * sn, p.y + a * sn + b * cn]; };
-      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh, scheitel: p.y + dy - (p.y + dy - W3(r.head)[1] + B.hr * s) * (1 - (st.squash || 0)) }; // scheitel: echte Hoehe des Kopfes ohne Haare, mit Hocke und Stauchen (top ist nur die Ruhehoehe)
+      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), ...(st.neu ? { spitzeL: W3(r.spitzeL || r.handL), spitzeR: W3(r.spitzeR || r.handR), ruck: r.ruck, W: W3 } : {}), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh, scheitel: p.y + dy - (p.y + dy - W3(r.head)[1] + B.hr * s) * (1 - (st.squash || 0)) }; // scheitel: echte Hoehe des Kopfes ohne Haare, mit Hocke und Stauchen (top ist nur die Ruhehoehe)
     }
     const c = this.ctx; c.save();
     const keep = R.Look.freeze; if (free) R.Look.freeze = 0;
@@ -190,7 +197,7 @@ class K {
     const r = R.drawChar(c, sp, st, tt + (o.phase || 0));
     c.restore(); R.Look.freeze = keep;
     const W2 = q => [p.x + dx + q[0] * s * (o.flip ? -1 : 1), p.y + dy + q[1] * s];
-    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah };
+    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), ...(st.neu ? { spitzeL: W2(r.spitzeL || r.handL), spitzeR: W2(r.spitzeR || r.handR), ruck: r.ruck, W: W2 } : {}), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah };
   }
   // --- Requisite: k.prop('ball', {at, dx, dy, s, rot, flip, free, alpha, shadow, ...eigene Werte}) ; 400 Einheiten = 1 m am Ort `at`
   prop(name, o = {}) {
@@ -219,6 +226,7 @@ class K {
   // Text in der Welt (Schild, Sprechblase): mit Kamera
   bubble(str, o = {}) { const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; FX.bubble(this.ctx, str, o, this.t); R.Look.freeze = keep; }
   screen(fn) { this.hud.push(c => { c.save(); fn(c, this.t); c.restore(); }); }
+  sprung(...a) { return V4.sprung(...a); } // Sprung mit echter Schwerkraft: k.sprung(t0, von, bis, hoch) -> { welt, t1, spitze }
   fx(name, o = {}) { const tt = o.free === false ? this.wt : (o.free || !this.frozen ? this.t : this.wt), c = this.ctx; if (!FX[name]) throw new Error('FX fehlt: ' + name); const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; c.save(); FX[name](c, o, tt, this); c.restore(); R.Look.freeze = keep; }
 }
 
