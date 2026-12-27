@@ -116,3 +116,15 @@ Keine fehlende oder nachweislich falsche Zeile, nichts nachgesprochen. Rollen: e
 ## hochsitz (66 s Sprache)
 
 Rollen: erz, du, frauke (frauke mit Telefonfilter). Bitte kurz anhoeren: 'Es ist dein Handy' (erz, Zeile 8) versteht die Erkennung als 'ein Handy'. Nicht eindeutig falsch, nicht nachgesprochen. Plan 78,3 s mit Standardpausen (Buch rund 1:35). Summe aller sieben Filme: hoechstens 4926 Credits, jede Rolle genau einmal aufgenommen.
+
+# Bestellung 26.12.: acht Filme im neuen Stil
+Alle Rollen einmal mit eleven_v4 aufgenommen, Text per Erkennung geprüft, keine Zeile fehlt, nichts nachgesprochen. Besetzung in `besetzung.json`. Zeitpläne laufen mit Standardpausen: kopfueber 83 s, elfnaechte 88 s, nachtbus 91 s, clown 76 s, lacht 88 s, entweder 80 s, halbpapa 311 s, holmichab 288 s; der Rest der Länge kommt aus den Bildstellen.
+- **Absichtlich gleiche Stimme:** nachtbus `jan` und `neben`, halbpapa `papa` und `kopie`, holmichab `papa` und `kopie`.
+- **Telefon und Radio:** ganze Rolle über `FILTER`, einzelne Zeilen über die neue Angabe `TELEFON = ['K0', …]` im Gerüst (plan.py filtert nur diese Zeilen).
+- **lacht `du` Zeile 1** ist nur Lachen und Weinen ohne Worte (Platzhalter „…“, kein Untertitel). `lene` lacht nach „der muss …“ weiter.
+- **halbpapa:** Die Wiederholungen („Na, Großer? …“ in Szene 8, „Alles gut. Papa ist da.“ in Szene 11) sind dieselben Aufnahmen wie vorher (Kopie 0 und 2), nicht neu aufnehmen.
+- Wortzeiten von `erz` bei elfnaechte, lacht, halbpapa und holmichab (Stück 1 und 2) stammen aus der Erkennung, nicht von ElevenLabs. Für Untertitel genau genug, Lippen braucht der Erzähler nicht.
+- Bitte anhören: clown `du` „Clown“, entweder `mila` „Mama lassen wir leben“ (geflüstert), lacht `erz` „Fass dir“; die Erkennung versteht sie undeutlich.
+
+## raunacht (87 s mit Standardpausen, 30 Bilder/s)
+Rollen: erz, du (Resi), oma, kammer. Text geprüft, keine Zeile fehlt, 1217 Zeichen. **oma und kammer haben absichtlich dieselbe Stimme**, das ist die Wendung. kammer klingt durch eine Holztür: dumpfer Filter im Film-Chat setzen (etwa lowpass 1800), aber verständlich lassen. Neue Geräusche: kuhglocken_zug_1, kuhglocke_einzeln_1, schritte_schnee_1, holz_frost_1.

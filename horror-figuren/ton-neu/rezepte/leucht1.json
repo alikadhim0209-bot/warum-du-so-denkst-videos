@@ -1,0 +1,75 @@
+{
+"basis": -19.6,
+"schreck": [
+{
+"t": 16.88,
+"k": [
+"schlag_tief",
+"turm_welle",
+"schreck",
+"geigen_reissen_1",
+"schreck_schlag_1"
+],
+"dB": -5,
+"still": 0.5,
+"l": 1.6
+},
+{
+"t": 90.14,
+"k": [
+"schlag_tief",
+"turm_tuer_zu",
+"tuer_knallt",
+"schreck",
+"schreck_schlag_1"
+],
+"dB": -5.2,
+"still": 0.6,
+"l": 1.3
+},
+{
+"t": 139.19,
+"k": [
+"schlag_tief",
+"turm_strom_aus",
+"geigen_reissen_1",
+"schreck",
+"schreck_schlag_2"
+],
+"dB": -5.2,
+"still": 0.6,
+"l": 1.6
+}
+],
+"herz": [
+[
+91.99,
+98.8,
+-21,
+-17,
+95,
+120
+],
+[
+140.13,
+143.96,
+-21,
+-17,
+100,
+130
+]
+],
+"lege": [],
+"flaeche": [
+[
+"turm_sturm",
+2.5,
+177.8,
+-27,
+{
+"hi": 1800,
+"aus": 0.6
+}
+]
+]
+}

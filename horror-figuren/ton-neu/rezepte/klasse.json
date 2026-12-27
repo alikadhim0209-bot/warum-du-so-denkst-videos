@@ -1,0 +1,10 @@
+{"basis":-18.3,
+"schreck":[
+ {"t":130.3,"k":["schlag_tief","schreck","geigen_reissen_1"],"dB":-6,"still":0.5,"l":0.9},
+ {"t":211.05,"k":["schlag_tief","schreck_schlag_1","schreck","schrei_verzerrt_2"],"dB":-5.8,"still":0.9,"l":1.3},
+ {"t":482.95,"k":["schlag_tief","klassentreffen_fluegeltuer_knallt","schreck"],"dB":-6,"still":0.9,"l":1.0},
+ {"t":499.15,"k":["schreck_schlag_1","geigen_reissen_1","schreck","schrei_verzerrt_1"],"dB":-5.4,"still":0.9,"l":1.6},
+ {"t":542.05,"k":["stahltuer_1","klassentreffen_fluegeltuer_knallt","schlag_tief","schreck"],"dB":-5.4,"still":0.7,"l":1.6},
+ {"t":567.8,"k":["schlag_tief","glas_zerbricht_1","schrei_verzerrt_1","geigen_reissen_1"],"dB":-3.8,"still":0.9,"rest":0.03,"l":2.6}],
+"herz":[[212.6,216.0,-19,-23,120,95],[380.0,389.2,-22,-17,85,120],[454.6,463.4,-20,-16,110,140],[484.1,498.2,-22,-15,100,160],[501.5,505.5,-18,-23,150,110],[534.8,541.2,-22,-16,100,140],[543.8,547.5,-16,-18,150,150]],
+"lege":[[318.06,"faust_tuer_1",-9,{"anschlag":true,"d":0.45}],[318.06,"schlag_tief",-13,{"d":0.6,"aus":0.4}],[318.52,"faust_tuer_2",-9,{"anschlag":true,"d":0.45}],[319.05,"faust_tuer_3",-8,{"anschlag":true,"d":0.8}],[319.05,"schlag_tief",-11,{"d":1.0,"aus":0.6}]]}

@@ -1,0 +1,41 @@
+{
+"basis": -18.9,
+"schreck": [
+{
+"t": 94.28,
+"k": [
+"schlag_tief",
+"schreck_schlag_1",
+"schreck"
+],
+"dB": -6.8,
+"still": 0.6,
+"l": 1.0
+},
+{
+"t": 124.24,
+"k": [
+"stahltuer_1",
+"faust_tuer_1",
+"schlag_tief",
+"schreck"
+],
+"dB": -4.8,
+"still": 0.7,
+"l": 0.8
+}
+],
+"herz": [],
+"lege": [],
+"flaeche": [
+[
+"klinikflur_2",
+2.5,
+177.6,
+-30,
+{
+"aus": 0.6
+}
+]
+]
+}
