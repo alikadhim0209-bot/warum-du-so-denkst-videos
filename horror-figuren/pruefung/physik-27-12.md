@@ -11,8 +11,8 @@ Ali: „Die sollen das auch bitte umsetzen für die Videos, die noch nicht gepla
 | 27.12. 10 Uhr | Sein Klopfen | ja | bleibt so. Wagen streift die Leitplanke mit Funken, das Wesen rutscht in Fahrtrichtung vom Dach, Milo wird mit schleifenden Füßen gezogen |
 | 27.12. 16 Uhr | Nachtflug | ja | bleibt so. Der schwarze Balken bei Sek. 5 ist das gewollte Augenöffnen |
 | 27.12. 22 Uhr bis 28.12. | Fenster (Teil 1 bis 3 und ganz) | ja | bleibt so. Tasse fällt, Tee läuft, Scherben bleiben liegen. Klein: der Mann steht nach dem Taser gut eine Sekunde, bevor er umfällt |
-| 29.12. | Klassentreffen | offen | |
-| 30.12. | Sie schläft doch neben dir, Frisch geflochten | offen | |
+| 29.12. | Klassentreffen | ja | fünf Handstellen zurück an den Bau-Chat (1:10 Klinke, 1:36 Weinglas, 3:47 Kragen, 6:08 Schrank schieben, 7:29 Kellertür) und Herzrasen; neue Dateien bis 28.12. abends, dann tauschen |
+| 30.12. | Sie schläft doch neben dir, Frisch geflochten | ja | Bild bleibt (sechs Finger sind gewollt). Herzschlag deutlicher gemacht mit `film/herz_dazu.py`, Dateien @7afbc895d40814a34d5ff710cbaee7a130a1adf9 am 27.12. im selben Beitrag getauscht (neue Nummern 488408717, 488408830) |
 | 31.12./1.1. | Leuchtturm | offen | |
 | 1.1. | Drei Personen, Fotoautomat | offen | |
 | 2./3.1. | Station vier | offen | |
@@ -26,3 +26,5 @@ Ali: „Die sollen das auch bitte umsetzen für die Videos, die noch nicht gepla
 
 **Bei jedem Film mitprüfen (27.12.):** Ist das Herzrasen auf dem Handy zu hören? Alle Filme vor dem 27.12., 15 Uhr nutzen vermutlich die alten, zu tiefen Herzschläge. Wo ein Film ohnehin neue Szenen bekommt, gleich auf `herzrasen_handy` / `herzschlag_handy` umstellen.
 Ebenfalls mitprüfen: im Auto angeschnallt, Seile richtig gebunden, Spiegelbilder gehen mit.
+
+**Fertige Filme ohne neue Bilder:** `film/herz_dazu.py` legt auf die alten, tiefen Herzschläge die handytauglichen drauf (Rezept aus `ton-neu/rezepte/`), Bild bleibt gleich. Danach `herzpruefe.py`, `schreckton.py pruefe` und Mitschrift.
