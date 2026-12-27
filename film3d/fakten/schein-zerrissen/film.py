@@ -446,7 +446,7 @@ def s7(t):
 # ================================================================= on purpose (s9)
 def s9(t):
     licht(.15, (0, 0, 0)); z = t.wort('zerreißt'); l = t.wort('leer'); r0 = z+1; kl, gr = Blatt('klein', .070, 9), Blatt('gross', .070, 9); yt = lambda f: NH*(1.02-1.06*float(glatt(r0, r0+8, f))); auf = lambda f, y: glatt(0, .010, y-yt(f)) if f < r0+9 else np.ones_like(y)
-    los = lambda s: l+(0 if s < 0 else 3)          # let go: first the left, then the right half
+    los = lambda s: l+(0 if s < 0 else 7)          # let go: first the left, then the right half
     def flattern(s, f, X, Y, Z):
         """a half falls through the air: speeds up to about .6 m/s, tips over and swings from side to side"""
         u = (f-los(s))/24; v = .60 if s < 0 else .52; an = 1-math.exp(-u/.10); a = an*(.75+.40*math.sin(8.5*u)); b = -s*(.42*math.sin(7.5*u+(.4 if s > 0 else 0))-(.42*math.sin(.4) if s > 0 else 0)*math.exp(-u/.1)); mx = s*.042+s*.020; Y = Y+.004*an*np.sin((X-mx)*70+u*14)
