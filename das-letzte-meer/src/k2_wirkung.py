@@ -38,11 +38,12 @@ class Splitter:
             else: o.aus()
 class Haut:
     """Oberflaeche des Schaedels im Kopfraum"""
-    def __init__(s,ob):
-        me=ob.data; s.b=BVHTree.FromPolygons([v.co.copy() for v in me.vertices],[tuple(p.vertices) for p in me.polygons])
+    def __init__(s,ob,nur=0):
+        me=ob.data; s.b=BVHTree.FromPolygons([v.co.copy() for v in me.vertices],[tuple(p.vertices) for p in me.polygons if not nur or max(p.vertices)<nur])   # nur=198: allein die glatte Haut, ohne Zaehne, Augen und Stacheln
     def nah(s,p): q=s.b.find_nearest(Vector(p)); return q[0],q[1]
-    def rund(s,y,w,zc=1.):
+    def rund(s,y,w,zc=None):
         """Punkt an der Stelle y, Winkel w um die Laengsachse (0 = +x, 90 = oben)"""
+        zc=float(np.interp(y,(-8.2,-7.7,-6.6,-5.0,-3.4,-2.0,-.6,1.0,2.6),(.55,.75,1.0,1.35,1.7,1.9,1.7,1.3,.6)))+.12 if zc is None else zc
         d=Vector((math.cos(w),0,math.sin(w))); q=s.b.ray_cast(Vector((0,y,zc))+d*9,-d); return (q[0],q[1]) if q[0] else s.nah(Vector((0,y,zc))+d*3)
 class Wunde:
     """gluehender Schnitt auf der Haut; waechst entlang der Linie, brennt hell und bleibt als dunkle Narbe"""

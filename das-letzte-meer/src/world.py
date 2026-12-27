@@ -166,15 +166,33 @@ def leviathan():
     O.append(loft(up,skin))
     lo=[(-7.5,-0.05,0.55,0.15,0.4),(-6.8,-0.10,1.25,0.18,0.65),(-5.4,-0.15,1.7,0.2,0.8),(-3.6,-0.15,2.1,0.25,0.95),(-1.8,0.0,2.5,0.4,1.2),(0.4,0.3,2.5,0.6,1.5),(1.8,0.4,2.2,0.8,1.6)]
     J.append(loft(lo,belly))
+    # Maul: dunkelroter Gaumen und Mundboden, Zahnfleischleisten, Zunge
+    mouth=toon('LevMaul','#6a2230','#38101f','#1a0812',brush=0.22,brush_scale=1.6,rim=0.3,line_id=0.42); gum=toon('LevFleisch','#9a4550','#5a2032','#2a0d1c',brush=0.18,brush_scale=2.0,rim=0.5,line_id=0.46); zunge=toon('LevZunge','#b04a55','#6a2036','#320e1e',brush=0.22,brush_scale=1.4,rim=0.6,line_id=0.52)
+    from mathutils.bvhtree import BVHTree
+    def innen(o,rauf):
+        o.data.materials.append(mouth)
+        for q in o.data.polygons:
+            if q.normal.z*rauf>.45 and q.center.y<.6: q.material_index=1
+        return BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices],[tuple(q.vertices) for q in o.data.polygons])
+    bo,bu=innen(O[0],-1),innen(J[0],1)
+    def zahn(P,R,k=9):
+        # waagerechte Ringe statt Rohr: nichts verdreht sich, leicht gebogener Reisszahn mit Kante nach vorn
+        V=[P[i]+Vector((math.cos(2*math.pi*j/k)*R[i],math.sin(2*math.pi*j/k)*R[i]*1.18,0)) for i in range(len(P)) for j in range(k)]; n=len(P); F=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(n-1) for j in range(k)]+[tuple(range(k)),tuple(range((n-1)*k,n*k))]
+        o=mesh_ob('Zahn',V,F,True); o.data.materials.append(tooth); fix_normals(o); return o
+    def haut(b,x,y,rauf): q=b.ray_cast(Vector((x,y,rauf*9)),Vector((0,0,-rauf)))[0]; return q.z if q else None
     rnd=random.Random(4)
     def edge(secs,y):
         for a,b in zip(secs,secs[1:]):
             if a[0]<=y<=b[0]: f=(y-a[0])/(b[0]-a[0]); return [lerp(p,q,f) for p,q in zip(a,b)]
         return secs[-1]
     for sd in (1,-1):
+        ZO=[]; ZU=[]
         for i in range(13):
-            y=-7.8+i*0.46; L=(1.25 if i in (1,4,7) else 0.75)*rnd.uniform(0.8,1.15)*(1-i*0.03); e=edge(up,y); x=sd*e[2]*0.86; z=e[1]-e[4]*0.45; O.append(tube([Vector((x,y,z+0.2)),Vector((x*1.02,y-0.08,z-L*0.5)),Vector((x*0.94,y-0.02,z-L))],[0.21,0.14,0.012],tooth,7))
-            y=-7.2+i*0.44; L=(1.35 if i in (0,3,6) else 0.7)*rnd.uniform(0.8,1.15)*(1-i*0.03); e=edge(lo,y); x=sd*e[2]*0.88; z=e[1]+e[3]*0.4; J.append(tube([Vector((x,y,z-0.2)),Vector((x*1.03,y-0.10,z+L*0.5)),Vector((x*0.96,y+0.02,z+L))],[0.21,0.14,0.012],tooth,7))
+            y=-7.8+i*0.46; L=(1.25 if i in (1,4,7) else 0.75)*rnd.uniform(0.8,1.15)*(1-i*0.03); e=edge(up,y); x=sd*e[2]*0.80; z=haut(bo,x,y,-1)
+            if z is not None: O.append(zahn([Vector((x,y,z+0.25)),Vector((x,y,z-0.03)),Vector((x*1.03,y-0.09,z-L*0.38)),Vector((x*1.02,y-0.10,z-L*0.72)),Vector((x*0.97,y-0.02,z-L))],[0.22,0.22,0.175,0.10,0.010])); ZO.append(Vector((x,y,z)))
+            y=-7.2+i*0.44; L=(1.35 if i in (0,3,6) else 0.7)*rnd.uniform(0.8,1.15)*(1-i*0.03); e=edge(lo,y); x=sd*e[2]*0.80; z=haut(bu,x,y,1)
+            if z is not None: J.append(zahn([Vector((x,y,z-0.25)),Vector((x,y,z+0.03)),Vector((x*1.03,y-0.09,z+L*0.38)),Vector((x*1.02,y-0.10,z+L*0.72)),Vector((x*0.97,y+0.0,z+L))],[0.22,0.22,0.175,0.10,0.010])); ZU.append(Vector((x,y,z)))
+        for Z_,L_ in((ZO,O),(ZU,J)): L_.append(tube([Z_[0]+Vector((-sd*.12,-.10,0))]+Z_+[Z_[-1]+Vector((0,.5,0))],[.10]+[.20+.03*(k%2) for k in range(len(Z_))]+[.06],gum,9))
         # Augen: vier gluehende Schlitze
         for (y,z,r) in ((-3.0,2.50,0.62),(-1.9,3.05,0.42),(-4.3,2.10,0.36)):
             e=edge(up,y); x=sd*e[2]*0.80; bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=r,location=(x,y,z)); o=bpy.context.object; o.scale=(0.75,1.5,0.62); bpy.ops.object.transform_apply(location=True,scale=True,rotation=True); o.data.materials.append(eye); o.data.shade_smooth(); O.append(o)
@@ -185,6 +203,7 @@ def leviathan():
     # Leuchtorgan
     P=[Vector((0.5*math.sin(t*3),-3.2-6.6*t**1.15,4.0+2.9*math.sin(t*2.75)-1.0*t*t)) for t in [k/14 for k in range(15)]]; O.append(tube(P,[0.20*(1-0.72*k/14) for k in range(15)],skin,8)); bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=10,radius=0.30,location=P[-1]); o=bpy.context.object; o.data.materials.append(lure); o.data.shade_smooth(); O.append(o)
     for i in range(9): y=-5.2+i*0.9; e=edge(up,min(2.5,y)); z=e[1]+e[3]*0.92; O.append(tube([Vector((0,y,z-0.2)),Vector((0,y+0.5,z+0.8)),Vector((0,y+1.2,z+1.5+0.12*i))],[0.32,0.2,0.02],skin,6,flat=0.45))
+    J.append(tube([Vector((0,.4-6.2*u,.12+.34*math.sin(u*math.pi*.9)+.10*u)) for u in[k/11 for k in range(12)]],[.34*(lerp(1.15,.98,k/11) if k<8 else (.92,.80,.58,.22)[k-8]) for k in range(12)],zunge,16,flat=2.9))
     head=join(O,'LevKopf'); jaw=join(J,'LevKiefer')
     # Hals: Rohr mit Bauchplatten und Stachelkamm
     N=44; P=[]; R=[]

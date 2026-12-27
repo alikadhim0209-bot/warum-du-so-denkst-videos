@@ -21,7 +21,7 @@ def bild(im,i):
     im=KS.schrift(im,T,[('灼',13.02),('熱',13.58),('輪',14.20),('舞',14.72)],884,330,240,'sonne','brand',15.40,16.15)
     im=KS.schrift(im,T,[('奥',19.12),('義',19.40)],170,330,190,'schwarz','brand',19.95,20.40)
     im=KS.schrift(im,T,[('黒',20.47),('陽',21.00),('両',21.72),('断',22.18)],878,330,250,'schwarz','spalt',22.40,23.05)
-    im=name(im,'OBORO ISSEN','Nebelmond-Blitzhieb',T-8.95,1.95); im=name(im,'SHAKUNETSU RINBU','Reigen der Glut',T-13.08,2.45); im=name(im,'ŌGI: KOKUYŌ RYŌDAN','Geheimtechnik: Schwarze Sonne, entzwei!',T-20.55,1.85)
+    im=name(im,'OBORO ISSEN','Nebelmond-Blitzhieb',T-8.95,1.95); im=name(im,'SHAKUNETSU RINBU','Reigen der Glut',T-13.08,2.45); im=name(im,'OGI: KOKUYO RYODAN','Schwarze Sonne, entzwei!',T-20.55,1.85)
     im=untertitel(im,['„Das Meer gehört MIR!“'],T-.08,1.90,1420,66); im=untertitel(im,['„Dann hol ich es','mir zurück.“'],T-2.02,1.48,1390,66); im=untertitel(im,['„Das war erst','der Anfang.“'],T-25.70,9.,1390,66)
     return im
 if __name__=='__main__':

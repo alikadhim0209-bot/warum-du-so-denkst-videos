@@ -193,7 +193,7 @@ class Funken:
         for d,v,l in s.d:
             u=t/(dauer*l)
             if u<0 or u>=1: V_+=[(0,0,-90)]*4; continue
-            r=weit*v*(1-(1-u)**3); L_=weit*v*.55*(1-u); a=p+d*r; q=d.cross(b).normalized()*dick*(1-u)*weit/4; e=p+d*(r+L_); m=a.lerp(e,.35); V_+=[tuple(a),tuple(m+q),tuple(e),tuple(m-q)]
+            r=weit*v*(1-(1-u)**3); L_=weit*v*.55*(1-u); a=p+d*r; e=p+d*(r+L_); m=a.lerp(e,.35); nah=min(1.,min((m-Vector(blick)).length,(e-Vector(blick)).length)/max(.8*(Vector(blick)-p).length,.1))**1.6; q=d.cross(b).normalized()*dick*(1-u)*weit/4*nah; V_+=[tuple(a),tuple(m+q),tuple(e),tuple(m-q)]
         netz(s.o,V_)
     def aus(s): netz(s.o,[(0,0,-90)]*(4*s.n))
 class Ring:

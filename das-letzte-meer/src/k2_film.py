@@ -60,7 +60,7 @@ class Film:
         for o in(w,k,k2): 
             for q in bpy.context.scene.objects:
                 if q.type=='MESH' and q.data==o.data: q.visible_shadow=False
-        s.G=Monster(MK); s.teile=abtrennen(s.G); s.haut=Haut(s.G.l['skull']); s.kief=Haut(s.G.jaw); s.H2=spalten(s.G)
+        s.G=Monster(MK); s.teile=abtrennen(s.G); s.haut=Haut(s.G.l['skull']); s.glatt=Haut(s.G.l['skull'],198); s.kief=Haut(s.G.jaw); s.H2=spalten(s.G)
         # Sandwulst um den Hals, wandert mit
         n,m=44,9; V_=[];F_=[]
         for j in range(m):
@@ -132,13 +132,15 @@ class Film:
         # Wunden: aus der wirklichen Klingenbahn auf die Haut gelegt
         s.wu=[]; hp=s.G.hp
         for k,(x,q_,c) in enumerate(((5.0,'r','mond'),(5.30,'l','sonne'),(5.93,'r','sonne'),(5.94,'l','mond'))):
-            PN=[]
-            for u in np.linspace(-.05,.06,16): e=x+u; PN.append(s.haut.nah(mon(e).inverted()@s.A.klinge_t(q_,e)@D.pkt(q_,.6,1.1)))
-            s.wu.append(Wunde(f'Wu{k}',PN,.24,x-.02,.07,hp,c))
+            # Hiebrichtung im Kopfraum: rauf oder runter, nach vorn oder hinten; der Schnitt liegt auf der glatten Wange, nicht auf Zaehnen
+            Q=[mon(x+u).inverted()@s.A.klinge_t(q_,x+u)@D.pkt(q_,.6,1.1) for u in(-.04,.04)]; v=Q[1]-Q[0]; hz=1 if v.z>=0 else -1; hy=1 if v.y>=0 else -1; yc,wc,ly,lw=((-5.1,15,.95,15),(-4.7,17,1.05,-15),(-3.4,12,1.25,16),(-3.1,13,1.20,-14))[k]
+            PN=[s.glatt.rund(yc+hy*ly*u,math.pi-rad(wc+hz*abs(lw)*u*(1 if k!=3 else -1)+5*math.sin(u*2.4))) for u in np.linspace(-1,1,26)]
+            print('WUNDE',k,[round(c,2) for c in v],[tuple(round(c,1) for c in q[0]) for q in PN[::6]]); s.wu.append(Wunde(f'Wu{k}',PN,.17,x-.02,.07,hp,c))
         for k,(y,a,b,e) in enumerate(((-6.8,-60,55,.6),(-5.0,-30,95,.9),(-3.3,-50,60,-.8),(-2.,-20,110,1.0),(-.7,-60,50,-.6),(-5.8,20,120,-.9),(-1.4,10,150,.8))):
-            for sd in(0,1): PN=[s.haut.rund(y+e*(u-.5)*2,rad(a+(b-a)*u) if not sd else math.pi-rad(a+(b-a)*u)) for u in np.linspace(0,1,20)]; s.wu.append(Wunde(f'Is{k}{sd}',PN,.20,9.02+.035*k,.05,hp,'mond'))
+            a=max(a,-14); b=max(b,-14)
+            for sd in(0,1): PN=[s.glatt.rund(y+e*(u-.5)*2,rad(a+(b-a)*u) if not sd else math.pi-rad(a+(b-a)*u)) for u in np.linspace(0,1,20)]; s.wu.append(Wunde(f'Is{k}{sd}',PN,.20,9.02+.035*k,.05,hp,'mond'))
         PN=[s.haut.rund(y,math.pi/2+.10*math.sin(y*3)) for y in np.linspace(-8.0,-4.3,40)]; s.wu.append(Wunde('Rad',PN,.42,12.46,.88,hp,'sonne'))
-        E=[(4.60,V(.4,2.0,.6),6.,.4,.09),(5.0,s.treff('r',5.0),3.4,.34,.07),(5.30,s.treff('l',5.30),3.6,.34,.07),(5.93,s.treff('r',5.93),5.,.42,.09),(6.36,s.ort(6.36)+V(.9,0,1.25),4.6,.45,.09),(12.02,s.ort(12.02)+V(0,1.5,1.),5.,.4,.08),(14.12,s.ort(14.12),5.,.45,.09),(16.86,s.ort(16.86)+V(0,0,2.),6.5,.6,.08),(18.40,V(0,4.6,19.),9.,.45,.12),(18.82,s.ort(18.82)+V(0,0,.3),7.,.45,.1),(20.70,V(0,16.,9.),24.,.8,.17)]+[(9.02+.05*i,mon(9.05+.05*i)@V((-1)**i*1.2,-7+1.6*i,1.6),5.,.35,.08) for i in range(5)]
+        E=[(4.60,V(.4,2.0,.6),6.,.4,.09),(5.0,s.treff('r',5.0),3.4,.34,.07),(5.30,s.treff('l',5.30),3.6,.34,.07),(5.93,s.treff('r',5.93),5.,.42,.09),(6.36,s.ort(6.36)+V(.9,0,1.25),4.6,.45,.09),(12.02,s.ort(12.02)+V(0,1.5,1.),5.,.4,.08),(14.12,s.ort(14.12),5.,.45,.09),(16.86,s.ort(16.86)+V(0,0,2.),6.5,.6,.08),(18.40,V(0,4.6,19.),9.,.45,.12),(18.82,s.ort(18.82)+V(0,0,.3),7.,.45,.1),(20.70,V(0,16.,9.),24.,.8,.11)]+[(9.02+.05*i,mon(9.05+.05*i)@V((-1)**i*1.2,-7+1.6*i,1.6),5.,.35,.08) for i in range(5)]
         t=3.50
         while t<4.02: P=s.spitze('l',t); P.z=max(.05,P.z); E.append((t,P,1.1,.22,.035)); t+=.05
         t=.05
@@ -225,7 +227,7 @@ class Film:
         R_=[(4.60,V(.4,2.2,.10),9.,1.2,1,0),(8.24,s.ort(8.22)+V(0,0,.08),5.,.7,1,0),(11.55,s.ort(11.5)+V(0,0,.1),3.,.4,2,0),(16.86,s.ort(16.86)+V(0,.4,1.6),8.,1.0,0,1),(18.82,s.ort(18.82)+V(0,0,.10),13.,2.2,0,0),(20.72,V(0,16,9.),26.,3.0,0,1),(20.80,V(0,16,.3),30.,3.0,1,0)]; bes=set()
         for a,p,r,b,k,art in R_:
             u=(t-a)/.55
-            if 0<u<1: s.rg[k].setze(T_(*p)@(Matrix.Rotation(math.pi/2,4,'X') if not art else Matrix.Rotation(-.15,4,'X')),.3+r*raus(u),b*(1-u),.06,ft); bes.add(k)
+            if 0<u<1: s.rg[k].setze(T_(*p)@(Matrix.Rotation(math.pi/2,4,'X') if not art else Matrix.Rotation(-.15,4,'X')),.3+r*raus(u),b*(1-u)*(1. if art else .20),.06 if art else .02,ft); bes.add(k)
         for k,x in enumerate(s.rg): 
             if k not in bes: x.aus()
         s.t1.setze(V(.4,2.4,0),t-4.60,8.,8.,2.5); s.t3.setze(V(0,5.6,0),t-18.82,8.,9.,1.2); s.t2.setze(V(0,16.,6.),t-20.70,11.,10.,2.5)
@@ -288,7 +290,7 @@ def render(idx,res=RES,smp=SMP,out=None):
             j=min(i,len(C['_seil'])-1); X={k:v[j]+p for k,v in C.items() if k[0]!='_'}
             s.H.h.cloth_set(X); bpy.context.view_layer.update()
             nah=(o-(Vector(p)+V(0,0,1.5))).length<7
-            if nah: X['Schalenden']=LB.schal_frei(s.H,X['Schalenden'],sc); s.H.h.cloth_set(X)
+            if nah: X['Schalenden']=LB.schal_frei(s.H,X['Schalenden'],sc,**(dict(seite=-1,r0=.80) if t>15.2 else {})); s.H.h.cloth_set(X)
             s.H.seil_zeigen(C['_seil'][j]+p)
         s.H.gesicht(a,ft,.7,.35); NA.gesicht(s.H.wahl['g'],luecke=False,**MI.werte(NAME,ft,a)); v=MI.kiefer(NAME,ft)
         for nm in('Kopf','Bart'): bpy.data.objects[nm].data.shape_keys.key_blocks['Kiefer'].value=v
