@@ -67,16 +67,18 @@ SCH = []
 def schreck(t, L, laut=None, still=1.0, nach=0.):
     s = np.zeros_like(sch); schlag(s, t, L, laut); sch[:] += s; SCH.append((t, still)); ER.append([round(float(t), 3), 'Schreck'])
 S1, S2 = K('schreck_schlag_1', aus=1), K('schreck_schlag_2', aus=1); V1, V2 = K('schrei_verzerrt_1', aus=.6), K('schrei_verzerrt_2', aus=.6); G1, G2 = K('geigen_reissen_1', aus=.6), K('geigen_reissen_2', aus=.6); KN1, KN2 = K('knochen_brechen_1', aus=.4), K('knochen_brechen_2', aus=.4); FA = K('klassentreffen_faeuste_stahl', 0, 1.6, aus=.3); GL1, GL2 = K('glas_zerbricht_1', aus=.3), K('glas_zerbricht_2', aus=.3)
-schreck(b('schreck1', .235), [S1, FA, G1, V1], [.95, 1.25, .95, .75], .5)
-schreck(e('schlag', .9), [S2, FA, G2], [.95, 1.35, .9], .7)
-schreck(b('stoss1', .55), [S1, G1, KN1], [.9, 1.1, 1.1], .5)
-schreck(b('kipp1', 1.0), [S2, KN2, G2, V1], [.95, 1.2, 1.0, .75], .85)
-schreck(b('rums1', .25), [S1, FA, G1, V2], [.95, 1.25, .95, .8], 1.6)
+schreck(e('b1', .55), [S1, FA, G1, V1], [.8, 1.4, 1.3, 1.1], .5)
+schreck(e('schlag', .9), [S2, FA, G2], [.8, 1.5, 1.4], .7)
+schreck(b('stoss1', .55), [S1, G1, KN1], [.8, 1.5, 1.4], .5)
+schreck(b('kipp1', 1.0), [S2, KN2, G2, V1], [.85, 1.3, 1.3, 1.0], .85)
+schreck(b('rums1', .25), [S1, FA, G1, V2], [.8, 1.4, 1.3, 1.1], 1.6)
 schreck(b('kopf1', .62), [S2, GL1, V1, G2], [.95, 1.1, 1.0, .85], 1.4)
 schreck(b('reiss1', .12), [S1, V2, KN1, G1, V1], [1.35, 1.6, 1.45, 1.3, 1.3], .9)
 # ---------------------------------------------------------------- Handlungen
-FZ = lambda i: K('faust_tuer_%d' % (1 + i % 5), 0, .9, aus=.2)
-for i, d in enumerate((.55, 1.0)): H(b('schreck1', .235 + d), FZ(i), .55, 'Hand an Scheibe')
+def EIN(n, lang=.36, **o):   # genau ein Schlag aus einer Aufnahme mit mehreren
+    x = K(n, **o); i = max(0, int((anschlag(x) - .006)*SR)); x = np.array(x[i:i + int(lang*SR)]); h = np.convolve(np.abs(x), np.ones(480)/480, 'same'); p = int(h[:int(.12*SR)].argmax()); T = np.arange(len(x))/SR; x *= np.exp(-np.clip(T - p/SR - .05, 0, None)*11); m = int(.04*SR); x[-m:] *= np.linspace(1, 0, m); return x/np.abs(x).max()
+FZ = lambda i: EIN('faust_tuer_%d' % (1 + i % 5))
+for i, d in enumerate((.55, 1.0)): H(e('b1', .55 + d), FZ(i), .55, 'Hand an Scheibe')
 for i, d in enumerate((.1, .4, .7, 1.5)): H(w('E1', 5, d), K('klopfen', 0, .5, hi=7000, tempo=1 + .04*i), .26, 'Klopfen Scheibe', -.4)
 H(w('E2', 6, .05), K('tuer_knallt', hi=1600, aus=.5), .55, 'Knall unten', 0, 1.3); F(w('E2', 6, .15), K('stoff', 0, 1.4), .16); F(b('kalender', .1), K('stoff', 1.4, 2.6), .07)
 def tippen(t): H(t, K('lichtschalter_2', hi=5200), .045, 'Tippen', .05, .3)
@@ -107,7 +109,7 @@ H(w('E9', 4, .1 + .38), K('schluessel_dreht', 0, 1.3), .34, 'Schluessel', -.05, 
 F(b('treppe1', .5), K('diele_knarrt', 0, 2.6, aus=.4), .22, .3, 1.3); F(b('treppe2', .9), K('diele_knarrt', .4, 2.8, aus=.4, tempo=1.07), .24, .1, 1.3); F(b('buecken', .1), K('stoff', .2, 1.8), .09)
 F(b('loch2', .9), K('kratzen_1', .4, 2.6, hi=4200, aus=.5), .07, 0, 1.2); ticken(b('half1', .3), b('half1', 2.2), .15, .19, 0); ticken(b('flur3', .5), b('flur3', 3.6), .08, .27, 0); F(b('half1', .0), K('sog_schnitt_1', 0, 2.2, aus=.8), .16)
 F(b('zurueck1', .1), K('stoff', 0, 2.7), .16, -.1); F(b('notruf1', .3), K('stoff', .8, 1.6), .06)
-for i, d in enumerate((0, .42, .84, 1.5, 1.95, 2.5, 3.0)): H(e('schrei', .15 + d), K('faust_tuer_%d' % (1 + i % 5), 0, 1.1, hi=3200, aus=.3), .62 if i < 3 else .38, 'Faust Kellertuer', -.15, 1.6)
+for i, d in enumerate((0, .42, .84, 1.5, 1.95, 2.5, 3.0)): H(e('schrei', .15 + d), EIN('faust_tuer_%d' % (1 + i % 5), hi=3200), .62 if i < 3 else .38, 'Faust Kellertuer', -.15, 1.6)
 F(b('stimme', .15), K('stoff', 0, 1.6), .11); H(w('E13', 11, .1), K('faust_tuer_2', 0, 1.2, hi=1100, aus=.3), .55, 'Schlag durch den Boden', 0, 1.4)
 H(b('klinke1', .95), K('klinke_1', 0, 1.0, aus=.2), .34, 'Klinke runter', -.05, 1.0); H(b('klinke1', 1.75), K('klinke_ruettelt', 0, .7, aus=.2), .26, 'Klinke am Anschlag', -.05); H(b('klinke1', 2.85), K('klinke_2', 0, .6, aus=.2), .20, 'Klinke hoch', -.05)
 H(e('schlag', 1.6), FZ(3), .40, 'Schlag nach', -.15, 1.6); F(e('schlag', .95), K('stromausfall_1', 0, 1.6, aus=.7), .16)
@@ -117,10 +119,10 @@ H(b('stoss1', 1.05), K('schaufel_holz_1', 0, .8, hi=4200), .42, 'Knie am Schreib
 F(b('eis', .1), K('holz_frost_1', 1, 5.2, aus=1), .22, -.1); F(b('eis', .1), K('wind', 4, 8.5, hi=2400, ein=.5, aus=1.2), .15); tippen(b('wahl1', .75)); F(b('draussen', .5), K('vorhang_1', 0, None), .12)
 H(b('griff', .95), K('riegel_2'), .26, 'Fenstergriff', 0, .7); F(b('griff', 1.35), K('klassentreffen_fenster_auf', .4, 3.2, aus=1.4), .24)
 ticken(b('kante1', .3), b('klammern1', 1.35), .10, .23, 0); F(b('lernt', .1), K('papier', .2, 2.8, lo=600, aus=.5), .14); ticken(b('lernt', .4), b('pyjama'), .07, .26, 0); F(b('nichts', .6), K('stoff', .3, 1.6), .05)
-F(b('renn3', 1.2), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .20, .3)
-for t0, t1 in ((b('renn3', .9), b('schatten2', .1)),): ticken(t0, t1, .15, .085, .3)
+F(b('renn3', 1.2), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .11, .3)
+for t0, t1 in ((b('renn3', .9), b('schatten2', .1)),): ticken(t0, t1, .09, .085, .3)
 F(b('kletter1', .3), K('mama_blech', .3, 1.7, hi=2400, aus=.5), .12, .2)
-for i, d in enumerate((.35, 1.05, 1.75)): H(b('kletter1', d), K('turm_eisen_knarrt', 0, .5, hi=3000, aus=.2, tempo=1 + .06*i), .16, 'Tritt am Lkw', .1)
+for i, d in enumerate((.35, 1.05, 1.75)): H(b('kletter1', d), EIN('turm_schritt_eisen', .3, hi=2600, tempo=1 + .06*i), .20, 'Tritt am Lkw', .1)
 F(b('kletter2', .1), K('stoff', 0, 1.8), .13); H(b('zu1', .93), K('autotuer_1'), .60, 'Tuer zu', -.2, .8); H(b('zu1', 1.65), K('riegel_1', hi=6000), .30, 'Knopf', -.2, .4)
 for i, d in enumerate((.5, .95, 1.35)): H(b('rums1', .25 + d), FZ(i + 1), .58, 'Faeuste', -.3 + .3*i)
 def pochen(a, z, g, takt=.62):
@@ -129,9 +131,9 @@ def pochen(a, z, g, takt=.62):
 F(b('ende21', .3), K('mast_aechzt_1', 0, 3.4, hi=1800, aus=.9), .07)
 F(b('daumen1', .1), K('stoff', .3, 1.3), .08); tippen(za('K0b', -.12)); ticken(b('andere', .5), b('klapp1'), .12, .2, .35)
 F(b('klapp1', .22), K('papier', 0, 1.2, aus=.2), .34, .3); H(b('klapp1', .82), K('knochen_brechen_1', 0, 1.0, aus=.3), .42, 'Klappt zusammen', .3)
-ticken(b('klapp1', .95), b('lang1'), .20, .08, .3); F(b('klapp1', 1.0), K('kratzen_1', 0, 5.0, hi=6000, aus=.8, tempo=1.2), .20, .25)
+ticken(b('klapp1', .95), b('lang1'), .11, .08, .3); F(b('klapp1', 1.0), K('kratzen_1', 0, 5.0, hi=6000, aus=.8, tempo=1.2), .11, .25)
 F(b('lang1', .3), K('holz_frost_1', 5, 9, hi=5000, aus=.8, tempo=.8), .26, .3); F(b('lang1', .4), K('papier', 0, 3.2, tempo=.8, aus=.6), .20, .3); F(b('lang1', 2.0), K('mama_blech', 1, 3.6, hi=3000, aus=.8), .15, .3)
-for i in range(5): H(b('dach1', .35 + .62*i), K('faust_tuer_%d' % (1 + i), 0, 1.0, hi=1500, aus=.3), .52, 'Schritt Dach', .5 - .25*i); leg(fx, b('dach1', .37 + .62*i), K('mama_blech', .5 + i, 1.2 + i, hi=3800, aus=.3), .26, .5 - .25*i, .4)
+for i in range(5): H(b('dach1', .35 + .62*i), EIN('faust_tuer_%d' % (1 + i), .45, hi=1500), .52, 'Schritt Dach', .5 - .25*i); leg(fx, b('dach1', .37 + .62*i), K('mama_blech', .5 + i, 1.2 + i, hi=3800, aus=.3), .26, .5 - .25*i, .4)
 F(b('kopf1', 1.1), K('glas_zerbricht_3', 0, None, lo=1200), .20); F(b('leer1', .2), K('holz_frost_1', 2, 4, lo=900, aus=.7), .08)
 H(za('E35', 1.55 + .14), K('riegel_3', hi=6000), .32, 'Knopf hoch', -.2, .4)
 H(b('auf1', .10), K('autotuer_2'), .40, 'Tuer auf', -.2); F(b('auf1', .6), K('stoff', 0, 1.8), .18, -.1); H(b('auf1', 2.03), K('autotuer_3'), .62, 'Tuer zu', -.2)
@@ -174,7 +176,7 @@ for q in [(.0, b('schreck1'), 'spannung_teppich_1', 2, .040, 1), (b('schreck1', 
           (b('schleicht'), b('buecken'), 'drone_dunkel', 2, .040), (b('loch2'), b('half1', .3), 'geigen_steigen_2', 4, .045, 1.5, .1), (b('half1', .3), b('notruf1'), 'spannung_teppich_2', 8, .046, .1), (za('K2', -.3), za('N3'), 'spannung_teppich_1', 10, .032), (b('keller1'), za('E13', 3), 'drone_dunkel', 10, .040, .3), (b('klinke1'), e('schlag', .2), 'geigen_steigen_1', 0, .036),
           (b('sprach1', 1), b('gehoert'), 'spannung_teppich_2', 2, .032), (b('neu1'), b('schatten1'), 'drone_dunkel', 14, .030), (b('arm1', .4), b('stoss1', .1), 'geigen_steigen_2', 0, .044), (b('pustet1'), b('griff'), 'spannung_teppich_1', 3, .030), (b('haus2', 1), b('kipp1', .3), 'spannung_teppich_2', 6, .034), (b('kipp1', 1.4), b('schwarz', -.3), 'drone_dunkel', 6, .044, .5, .4),
           (b('renn1', .05), b('spiegel1', .3), 'spannung_teppich_1', 0, .058, .3), (b('machauf'), b('spielt'), 'spannung_teppich_2', 4, .036, 1), (b('scheibe1'), b('klapp1'), 'geigen_steigen_1', 1, .038), (b('klapp1'), b('still51'), 'spannung_teppich_1', 8, .050, .3, .4), (b('klopf1', .5), b('schalter1'), 'spannung_teppich_2', 10, .036, .4), (b('rollt1'), b('vorbei1'), 'drone_dunkel', 8, .036, .6),
-          (b('inne1', .4), b('nimmt1'), 'geigen_steigen_2', 1, .030), (b('starr1'), b('mund1'), 'spannung_teppich_1', 4, .034), (b('mund1'), b('klick1', -.6), 'geigen_steigen_1', 5, .042, 3, .2), (b('ende1', .3), D, 'drone_dunkel', 16, .040, .8, .8)]: teppich(*q)
+          (b('inne1', .4), b('nimmt1'), 'geigen_steigen_2', 1, .030), (b('starr1'), b('mund1'), 'spannung_teppich_1', 4, .034), (b('mund1'), b('klick1', -.6), 'geigen_steigen_1', 5, .026, 3, .2), (b('ende1', .3), D, 'drone_dunkel', 16, .040, .8, .8)]: teppich(*q)
 # ---------------------------------------------------------------- Herz: laut in jedem Angstmoment, nur die beiden Handy-Aufnahmen
 hx = K('herzschlag_handy', aus=0); hh = np.convolve(np.abs(hx), np.ones(960)/960, 'same')[::480]; gross = np.flatnonzero((hh[1:-1] > hh[:-2]) & (hh[1:-1] >= hh[2:]) & (hh[1:-1] > .45*hh.max())) + 1
 anf = [gross[0]]
@@ -187,7 +189,7 @@ def pump(a, z, s0, s1, g0=.6, g1=.9):
     while t < z - .1: q = (t - a)/(z - a); x = DOPPEL[i % len(DOPPEL)]; leg(herz, t - anschlag(x), x, g0 + (g1 - g0)*q, 0, 0); HZ.append(round(t, 3)); t += s0 + (s1 - s0)*q; i += 1
 for q in [(1.0, b('schreck1', -.6), .72, .56), (b('schreck1', 2.1), b('haus1', -.1), .48, .58), (b('knall1', 1.3), b('kalender', 1.2), .6, .75), (e('still', .1), b('fuss1', -.3), .8, .7), (b('begreift', .3), b('auflegt', 1.3), .7, .55), (e('gehen', .2), b('buecken', 1.6), .66, .56), (b('loch2', .2), za('N0', -.2), .62, .46), (za('N0'), za('N3', 1), .52, .55), (b('stimme', .3), e('schlag', .1), .62, .5),
           (e('still2', .1), za('K2b', -.4), .62, .72), (b('schatten1', .1), b('stoss1', -.1), .62, .44), (b('stoss1', 2.6), za('K3', -.1), .42, .5), (za('E20'), b('griff', .2), .58, .62), (b('rasen1', .4), b('kipp1', .05), .66, .5), (b('kipp1', 1.7), b('schwarz', -.2), .42, .56), (b('renn1', .3), b('kletter1'), .44, .42), (b('zu1', 1.9), b('rums1', -1.7), .5, .62), (b('rums1', 2.4), b('daumen1', 1.6), .42, .52),
-          (b('andere', .3), b('still51', .2), .52, .42), (b('kopf1', 1.8), b('papa1', .8), .42, .56), (b('klopf1', 1.4), b('schalter1'), .48, .5), (b('inne1', .5), b('klingel1'), .8, .7), (b('starr1', .2), b('klick1', -.9), .74, .46)]: pump(*q)
+          (b('andere', .3), b('still51', .2), .52, .42), (b('kopf1', 1.8), b('papa1', .8), .42, .56), (b('klopf1', 1.4), b('schalter1'), .48, .5), (b('inne1', .5), b('klingel1'), .8, .7), (b('starr1', .2), b('mund1', 1.3), .74, .56), (b('haelt1', .1), b('klick1', -.9), .52, .42)]: pump(*q)
 # ---------------------------------------------------------------- Mischung: Sprache immer vorn, Herz darunter, Rest leiser
 nl = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9)
 h = np.sqrt(np.convolve(st.mean(1)[::48]**2, np.hanning(121)/np.hanning(121).sum(), 'same')); rede = np.interp(np.arange(N), np.arange(len(h))*48, np.clip(h/.04, 0, 1)).astype(F4)[:, None]
@@ -203,7 +205,7 @@ for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 # Lautheit ebnen: kein Wort und kein Geraeusch ausserhalb der Schrecks ragt heraus, damit die Schrecks deutlich lauter sind
 from schreckton import moment
 for _ in range(2):
-    L = moment(m); laut0 = np.median(L[L > -45]); zu = np.clip(L - (laut0 + 3.5), 0, None); g = np.convolve(np.maximum.reduce([np.roll(zu, k) for k in range(-9, 10, 3)]), np.hanning(17)/np.hanning(17).sum(), 'same')
+    L = moment(m); laut0 = np.median(L[L > -45]); zu = np.clip(L - (laut0 + 2.7), 0, None); g = np.convolve(np.maximum.reduce([np.roll(zu, k) for k in range(-9, 10, 3)]), np.hanning(17)/np.hanning(17).sum(), 'same')
     m *= np.interp(np.arange(N)/480, np.arange(len(g)), 10**(-g*.95/20)).astype(F4)[:, None]
 m = np.tanh(m*1.1)/1.1; [stille(m, t, .28, .1, .05) for t, _ in SCH]; sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); sf.write(B + '/effekte.wav', (fx + sch*.8).astype(F4), SR)
 json.dump(sorted(ER), open(B + '/ereignisse.json', 'w')); open(B + '/schreck.txt', 'w').write(' '.join('%.3f' % t for t, _ in SCH)); json.dump(HZ, open(B + '/herz.json', 'w')); json.dump([[z['a'], z['b']] for z in Z.values()], open(B + '/sprache.json', 'w'))
