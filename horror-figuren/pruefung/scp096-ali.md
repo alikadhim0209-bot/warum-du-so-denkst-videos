@@ -22,3 +22,5 @@ Grundlage: fertiger Film @32bc873, 2:11. Regeln dazu: `REGELN-NATUERLICH.md`, �
 Geschichte, Stimmen und Länge bleiben. Schrecktöne neu prüfen, zum Blut ein nasses Klatschen aus der Sammlung.
 
 **Fassung 82f0d52 (27.12., 15:20 Uhr) geprüft, noch nicht an Ali:** Ton, Herzrasen, Untertitel im Chat gut. Zurückgegeben: Hand mit Dia stark geknickt (0:21–0:23, neu: Dia liegt auf dem Tisch), Sitzhaltung wirkt wie ein Beinstumpf (1:56–2:01, neue Kamera von schräg vorn), Hand beim Einsetzen des Dias (0:24–0:26). Erst Standbilder, dann rechnen.
+
+**27.12., 16:45 Uhr, cca2186:** Sitzen JA, Dia einsetzen JA, Ton gleich. Offen nur Handy aufnehmen 1:44,9–1:46,0 (hängt unter zwei Fingerspitzen, Hand schließt sich nicht). Danach an Ali.
