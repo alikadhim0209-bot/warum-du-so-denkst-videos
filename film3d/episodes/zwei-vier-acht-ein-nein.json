@@ -222,7 +222,7 @@
      "pose": "haende_tisch",
      "emotion": "schmunzelt",
      "look": "jonas",
-     "fuss": 0.16
+     "fuss": 0.22
     },
     {
      "key": "jonas",
@@ -231,7 +231,7 @@
      "pose": "haende_tisch",
      "emotion": "freundlich",
      "look": "hand",
-     "fuss": 0.16
+     "fuss": 0.22
     }
    ],
    "sfx": [],
