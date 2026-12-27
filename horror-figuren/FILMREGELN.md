@@ -234,7 +234,7 @@ Diese Punkte kamen in fast jedem Film vor. Jede Einstellung vorher vergrößert 
 - **Tränen:** dünn und durchsichtig, eine je Auge, sie laufen von oben nach unten und bleiben auf der Haut.
 - **Kleidung:** Haar, Kragen, Gurte und Taschen stoßen nicht durch Stoff oder Haut.
 - **Glas:** Hinter beschlagenem Glas keine Konturlinien, nur weiche Schatten.
-- **Untertitel:** liegen nie auf Augen oder Mund.
+- **Untertitel:** liegen nie auf Augen oder Mund. **Seit 27.12.:** animiert, Wort für Wort, Mitte bei 66 bis 72 % der Bildhöhe (`REGELN-NATUERLICH.md`, feste Regel 9).
 - **Erzähltes sehen:** Was der Sprecher sagt (Wind, Klopfen, Aufhören, offene Tür), ist in genau diesem Moment zu sehen.
 
 ## Dazu vom Nutzer (Videozentrale, 26.12.)
