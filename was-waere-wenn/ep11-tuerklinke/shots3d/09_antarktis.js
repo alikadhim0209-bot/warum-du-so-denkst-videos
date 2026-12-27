@@ -1,0 +1,2 @@
+// Kapitel 09 antarktis: Teil a = Z1 bis Z10 (Aufbruch, Eis, Stille), Teil b = Z11 bis Z19 (gelbe Tuer, Pruefer, Heimweg)
+module.exports = (S, T) => { const H = require('./_h')(T), B = require('./_teil_b')(T, H), E = require('./_antarktis_h')(T, H); for (const f of ['./_antarktis_a', './_antarktis_b']) { let m; try { m = require(f); } catch (e) { if (e.code === 'MODULE_NOT_FOUND' && e.message.includes(f)) continue; throw e; } m(S, T, H, B, E); } };

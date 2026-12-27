@@ -73,6 +73,15 @@ else:
     _F('tuer', *zug((-.6, -2.9, 1.4), (.9, 0, 1.08), (-.05, -2.35, 1.38), (.95, 0, 1.12), 27, 2), puppen=[P(DU, .8, -.7)])
     # bett: DU sitzt auf dem Bett, Bogen davor
     _F('kreis', *kreis(-1.1, -1.4, 2.5, -62, -8, 1.3, .95, 28, 5), puppen=[P(DU, -1.0, -1.45)])
+if A == 'zimmern':                                                  # Teil B, Kap. 08 (nachts)
+    # b_bett: quer durchs Zimmer auf das Bett, bis dicht an das Gesicht auf dem Kissen
+    _F('b_bett', *zug((.3, -2.25, 1.32), (-1.74, -1.3, .74), (-.62, -1.5, 1.08), (-1.74, -.98, .72), 29, 3), puppen=[P(DU, -1.74, -1.0, -.6)])
+# ---- Teil B, Kap. 11 (E11_ZU=oma) ----
+if A in ('oma', 'omal'):
+    # b_klopf: von der Seite an der Hauswand entlang, Ole an der Tuer, DU daneben, links hinten das Fenster
+    _F('b_klopf', *zug((2.0, -1.75, 1.32), (-.75, -.62, 1.02), (1.72, -1.95, 1.28), (-.8, -.6, 1.04), 27, 2), puppen=[P((1.27, '#f2b63c'), .1, -.5), P(DU, -.95, -1.35, -.1)])
+    # b_tor: gerade auf den Hauseingang, nur als Blick durch die Schultuer
+    _F('b_tor', *zug((.1, -4.4, 1.35), (-.2, 0, 1.2), (.1, -4.1, 1.35), (-.2, 0, 1.2), 24, 2))
 if A == 'zimmerk':
     # a_keil (Kap. 04): dicht am Boden vor dem Spalt, ohne den gebauten Keil (den zeichnet die Szene)
     _F('a_keil', *zug((.02, -1.2, .46), (.6, -.2, .07), (.2, -.92, .36), (.59, -.22, .05), 34, 2), ohne=gruppen('keil'))
