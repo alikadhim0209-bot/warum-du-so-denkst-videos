@@ -13,12 +13,18 @@ Stand 27.12. abends: Folge 2, 3, 4 und ihre Shorts durchgesehen (Code und Bild).
 
 Dazu in allen drei Folgen Szenen mit kurzem Stillstand: sehr ruhige Kamerafahrt (1,4 % je Sekunde).
 
+## Stand der Dateien (27.12., 19:35)
+- Folge 3 (2.1.) und Folge 4 (6.1.): im selben geplanten Beitrag getauscht, Datum, Titel, Text und Vorschaubild gleich. Datei dort Byte für Byte gleich mit unserer.
+- Entwürfe getauscht: Shorts Keks, Null, Schnarchen, Krokodil, Glocke, Müllauto, dazu Folge 2 Teil 1, Folge 4 Teil 2 und 3. Bleiben Entwürfe.
+- Folge 2 (Entwurf, 29.12.): neue Fassung liegt bereit, Tausch erst nach Alis Ja.
+
 ## In Ordnung
 Wandbild, Mülltonne, Antenne (Folge 4), Gabel, Blumenkasten (Folge 3), Tafel, Tasse und Toast, Hüte, Wasserspritzer (Folge 2). Schatten, Boden und Licht auf allen Bögen gesehen, keine groben Fehler.
 
 ## Gelernt
 - Aufprallton liegen lassen und den Fall SPÄTER beginnen: Dann bleibt der ganze Ton unverändert.
 - `engine/einsetzen.py` tauscht einzelne Bilder im fertigen Film (Ton bleibt, Rest wird kopiert). Danach immer prüfen: Bildzahl, gleichmäßige Zeitangaben, Ton-Prüfsumme. Beim ersten Versuch waren alle Bilder richtig, aber die Zeitangaben kaputt; das sieht man nur mit dieser Prüfung.
+- Beim Einsetzen die Farbwerte nicht umwandeln: Der Umweg über RGB machte die Stücke 1,7 Stufen dunkler, das kann flackern. `engine/ruck_vergleich.py` findet solche Sprünge.
 - Jeden fertigen Film Bild für Bild auf Platzhalterkarten prüfen: Im Bogen fällt ein einzelnes Bild kaum auf.
 
 ## Danach: Folge 12

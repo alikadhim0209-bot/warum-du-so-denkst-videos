@@ -18,12 +18,18 @@ for a,f,*q in L:
 gr=sorted({x for b in B for x in b[:2] if 0<x<N}); print('Bloecke',[(b[0],b[1]) for b in B])
 run(['ffmpeg','-v','error','-y','-i',film,'-map','0:v','-c','copy','-an','-f','segment','-segment_frames',','.join(map(str,gr)),'-reset_timestamps','1','-segment_format_options','video_track_timescale=30000',T+'/s%03d.mp4'])
 gr=[0]+gr; teil=[f'{T}/s{i:03d}.mp4' for i in range(len(gr))]
-C='-colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -g 60 -threads 3 -an -video_track_timescale 30000'.split(); Z=1920*1080*3
+C='-colorspace bt709 -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -g 60 -threads 3 -an -video_track_timescale 30000'.split(); Z=1920*1080*3//2  # gleiche Farbwerte rein und raus (yuv420p), sonst werden die Stuecke dunkler
+def fahr(b,z):
+    F=np.frombuffer(b,np.uint8); o=0; aus=[]
+    for w,h in ((1920,1080),(960,540),(960,540)):
+        P=F[o:o+w*h].reshape(h,w); o+=w*h
+        aus.append(cv2.warpAffine(P,np.float32([[z,0,(1-z)*(w-1)/2],[0,z,(1-z)*(h-1)/2*.9]]),(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).tobytes())
+    return b''.join(aus)
 for k1,k2,R in B:
     i=gr.index(k1); assert zahl(teil[i])==k2-k1,(zahl(teil[i]),k1,k2)
-    lies=lambda f:subprocess.Popen(['ffmpeg','-v','error','-i',f,'-vf','scale=in_color_matrix=bt709:in_range=tv','-f','rawvideo','-pix_fmt','bgr24','-'],stdout=subprocess.PIPE)
+    lies=lambda f:subprocess.Popen(['ffmpeg','-v','error','-i',f,'-f','rawvideo','-pix_fmt','yuv420p','-'],stdout=subprocess.PIPE)
     q=lies(teil[i]); r={a:lies(f) for a,e,f in R if f not in '-~'}; vor=None
-    out=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,setsar=0','-c:v','libx264','-preset','faster','-crf','19','-maxrate','6M','-bufsize','12M']+C+[teil[i]+'.neu.mp4'],stdin=subprocess.PIPE)
+    out=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','yuv420p','-color_range','tv','-colorspace','bt709','-s','1920x1080','-r','30','-i','-','-vf','setsar=0','-color_range','tv','-c:v','libx264','-preset','faster','-crf','19','-maxrate','6M','-bufsize','12M']+C+[teil[i]+'.neu.mp4'],stdin=subprocess.PIPE)
     for n in range(k1,k2):
         b=q.stdout.read(Z); assert len(b)==Z
         for a,e,f in R:
@@ -32,7 +38,7 @@ for k1,k2,R in B:
         for a,e,f in R:
             if f=='~' and a<n<e:
                 z=1+min(.014,1.8/(e-a))*(n-a)/30
-                b=cv2.warpAffine(np.frombuffer(b,np.uint8).reshape(1080,1920,3),np.float32([[z,0,(1-z)*959.5],[0,z,(1-z)*539.5*.9]]),(1920,1080),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).tobytes()
+                b=fahr(b,z)
         out.stdin.write(b)
     out.stdin.close(); out.wait(); teil[i]+='.neu.mp4'
 open(T+'/l.txt','w').write(''.join(f"file '{t}'\n" for t in teil))
