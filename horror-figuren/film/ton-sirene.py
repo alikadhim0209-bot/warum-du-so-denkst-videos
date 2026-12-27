@@ -26,13 +26,13 @@ WN = rms(filt(k('wald_nacht_tropfen_1'), 180, 7500)); WI = rms(filt(k('wind'), 1
 teppich(fx, WN, 0, DO, [(0, 1), (DO, 1)], .012, 0, 0, .02, .05); teppich(fx, WI, 0, DO, [(0, .7), (20, 1), (60, .8), (DO, 1)], .006, 3); teppich(fx, WI, DO, D, [(DO, 1), (T4, 1), (D, .7)], .010, 12)
 # ---- Der Mast arbeitet: leises Aechzen, immer wenn er sich im Bild neigt
 AE = norm(filt(k('mast_aechzt_1'), 60, 3800)); ta = lambda t, t0, d, g, p, n=None: tr(t, norm(rand(filt(k('mast_aechzt_1')[int(t0*SR):int((t0 + d)*SR)], 60, 3800), .15, min(.6, d*.4))), g, n, p)
-for t, t0, d, g, p in ((a('M0', .15), 0, 1.9, .11, .25), (w('J3', 7, .1), .8, 1.6, .10, .3), (a('MAST', .5), .3, 1.6, .06, .3), (a('J8', 2.2), .5, 1.5, .06, .3), (a('KLETTERT', 1.0), 0, 2.6, .10, .1), (a('R2', 1.2), .2, 1.5, .11, .3)): leg(fx, t, norm(rand(filt(k('mast_aechzt_1')[int(t0*SR):int((t0 + d)*SR)], 60, 3800), .15, min(.6, d*.4))), g, p)
+for t, t0, d, g, p in ((a('M0', .15), 0, 1.9, .11, .25), (w('J3', 7, .1), .8, 1.6, .10, .3), (a('MAST', .5), .3, 1.6, .06, .3), (a('J8', 2.2), .5, 1.5, .06, .3), (a('KLETTERT', 1.0), 0, 2.6, .10, .1), (a('STARR', -.15), .4, 1.6, .13, .1), (a('R2', 1.2), .2, 1.5, .11, .3)): leg(fx, t, norm(rand(filt(k('mast_aechzt_1')[int(t0*SR):int((t0 + d)*SR)], 60, 3800), .15, min(.6, d*.4))), g, p)
 # ---- Funk: Knacken und Rauschen gehoeren zur nachgemachten Stimme
 FN = rms(filt(k('taxi_funk_rauscht'), 500, 3600))
 for q in ('M0', 'M1', 'M2', 'M3', 'F0', 'M4'): leg(fx, a(q, -.16), rand(np.take(FN, int(a(q)*7000) + np.arange(int((e(q) - a(q) + .30)*SR)), mode='wrap'), .004, .02), .0075, .15); leg(fx, e(q, .14), ab('funk_1', .16, 300, 4000, .08), .05, .15)
 # ---- Handgriffe: Stoff, Karte, Kasten, Geraet umdrehen
 sf_ = lambda t0, d, lo=250, hi=4500: norm(filt(st('stoff', t0, t0 + d, .05, min(.2, d*.4)), lo, hi))
-for t, t0, d, g, p in ((.05, .8, .5, .045, 0), (a('J1', .12), .9, .45, .05, -.1), (a('J4', -.05), .3, .5, .045, 0), (T1 + .02, .8, .5, .10, 0), (a('J8', -.10), .9, .4, .05, .1), (a('J9', -.02), .5, .5, .05, 0), (a('J10', .55), .9, .3, .05, .1), (a('GERAET', .40), .85, .45, .06, 0), (T3, .7, .5, .06, 0)): leg(fx, t, sf_(t0, d), g, p)
+for t, t0, d, g, p in ((.05, .8, .5, .045, 0), (a('J1', .12), .9, .45, .05, -.1), (a('J4', -.05), .3, .5, .045, 0), (T1 + .02, .8, .5, .10, 0), (a('J8', -.10), .9, .4, .05, .1), (a('J9', -.02), .5, .5, .05, 0), (a('J10', .55), .9, .3, .05, .1), (a('GERAET', .40), .85, .45, .06, 0), (T3, .7, .5, .06, 0), (a('SIEHT', .28), .8, .45, .10, 0), (a('STARR', .66), .7, .5, .09, 0)): leg(fx, t, sf_(t0, d), g, p)
 tr(a('GERAET', .84), ab('riegel_2', .22, 300, 6000, .12), .09, 'Geraet liegt umgedreht in der Hand')
 tr(a('TROPFEN', .62), ab('wassertropfen_1', .35, 200, 7000, .2), .17, 'Tropfen auf die Wange', -.15)
 # ---- Schritte: jeder genau auf dem Bild; die Riesenschritte beben
@@ -52,8 +52,8 @@ def puste(t, d, g):
 t = .2; reden = [(q['a'] - .25, q['b'] + .05) for q in Z.values() if q.get('wer') == 'jette']
 EV += AT.atme(at, [q for q in json.load(open(B + '/atem.json')) if RA - .1 < q[0] < a('J10')], 'frau', .11, None, KL)   # beim Rennen genau zum Mund
 while t < T3:
-    s = .72 if 76 < t < 92 else 1.25 if 31 < t < 42 else 2.3
-    if not RA - .5 < t < a('J10') and not any(x < t + .3 and t < y for x, y in reden): puste(t, .34 if s < 1 else .8, .060 if s < 1 else .050 if s < 2 else .030)
+    s = .72 if a('STARR') < t < a('GERAET') else 1.25 if 31 < t < 42 else 2.3
+    if not a('SIEHT') < t < a('J10') and not any(x < t + .3 and t < y for x, y in reden): puste(t, .34 if s < 1 else .8, .060 if s < 1 else .050 if s < 2 else .030)
     t += s
 # ---- Musik und Spannung: tiefer Ton, Herz wird schneller, Geigen steigen; vor jedem Schreck reisst alles ab
 dr = rms(filt(k('drone_dunkel'), 34, 420)[int(2*SR):int(24*SR)]); tp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; hz_ = [rms(filt(k(f'herz_schneller_{i}'), 40, 2500)) for i in (1, 2)]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
@@ -76,6 +76,8 @@ teppich(sch, rms(VM), T4 + 1.2, D, [(T4 + 1.2, 0), (T4 + 2.0, 1), (D - 1, .8), (
 sp = np.zeros((N, 2)); SPUR = {}
 for n_, gn, pan in (('jette', 1.05, 0), ('marten', 1., .12), ('funkw', 1., .12), ('wanderer', 1.05, .12), ('ruf', 1.08, 0), ('heim', 1.05, 0)):
     x = sf.read(f'{B}/spur_{n_}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 80); SPUR[n_] = x.copy()
+    if n_ == 'jette':   # erschrocken Luft holen, genau zum Zusammenzucken
+        q = lade(H + '/stimme/sirene-schreckatem.mp3'); q = filt(q if q.ndim == 1 else q.mean(1), 120); q = q/np.sqrt(np.mean(np.sort(q**2)[-len(q)//2:]))*.085; i = int((a('SIEHT') + .27)*SR); x[i:i + len(q)] += q[:max(0, N - i)]; EV.append([round(a('SIEHT') + .30, 3), 'Sie zieht erschrocken die Luft ein'])
     if n_ in ('jette', 'heim'): x = hall(x, .35, 2800, .07)[:N]
     if n_ == 'wanderer': x = hall(filt(x, 160, 5200), 1.4, 2200, .34)[:N]
     if n_ == 'ruf': i = int(DO*SR); y = hall(filt(x, 120, 7000), 1.1, 2600, .22)[:N]; q = filt(x, 330, 3400); u = hall(q, 1.3, 2400, .30)[:N]; o = np.zeros(N); m = int(.19*SR); o[m:] = u[:-m]; u = u + .28*o; u *= np.sqrt((x[i:]**2).sum()/max(1e-9, (u[i:]**2).sum())); x = np.concatenate([y[:i], u[i:]])
