@@ -43,3 +43,10 @@ else:
     _F('becker', *zug((.35, -9.05, 1.5), (2.7, -9.9, 1.25), (.75, -9.15, 1.46), (2.75, -9.88, 1.28), 28, 2), puppen=[P(MAMA, 1.95, -10.1), P(BECKER, 2.95, -9.85)])
     # 16 opa: Mama vor OPAs Tuer, Besetzt! (Kap. 15)
     _F('opa', *zug((1.75, -9.0, 1.48), (.62, -11.4, 1.2), (1.5, -9.4, 1.45), (.62, -11.4, 1.24), 28, 2), puppen=[P(MAMA, .85, -10.65)])
+if ANSICHT == 'n':                                                  # Teil B, Kap. 08 (nachts)
+    # b_gesicht: vom Fenster her auf DU vor Nils' Tuer, dahinter kommt Mama den Flur herauf
+    _F('b_gesicht', *zug((1.85, 1.0, 1.28), (.72, -1.0, 1.03), (1.55, .72, 1.24), (.68, -1.0, 1.05), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, 1.05, -1.85)], ohne=_h)
+    # b_paar: quer durch den Flur, Mama links, DU und die Farbe rechts, ganze Koerper bis zu den Zehen
+    _F('b_paar', *zug((3.35, -1.2, 1.12), (.55, -1.0, .86), (2.9, -1.1, 1.05), (.52, -.9, .86), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, .85, -1.8)], ohne=_r)
+    # b_zehen: tief ueber den Dielen auf die nackten Fuesse, rechts kommt die Farbe unter der Tuer hervor
+    _F('b_zehen', *zug((1.35, .28, .46), (.36, -.52, .09), (1.12, .1, .38), (.4, -.56, .09), 32, 2), puppen=[P(DU, .5, -.72)], ohne=_h)

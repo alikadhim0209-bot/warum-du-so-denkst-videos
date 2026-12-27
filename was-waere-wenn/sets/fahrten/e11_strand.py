@@ -28,3 +28,26 @@ F = {
     't_flug': ([(tuple(a + (b - a) * i / 8 for a, b in zip((13, -30, 9.5), (3.6, -11.2, 2.0))), tuple(a + (b - a) * i / 8 for a, b in zip((-1, -2, .5), (-.4, -1.0, 1.3))), 25 + i / 4) for i in range(9)], [_K, _G, _ws, _si]),
 }
 fahrten('e11_strand', F)
+# ---- Teil B (Kapitel 07) ----
+_sB, _sD = (-2.3, -3.3, H_(-2.3, -3.3), 1.82, 55, _B), (.62, -.5, .12, 1.45, 160, _D)
+if 'alle' not in sys.argv or '--final' in sys.argv:   # im Entwurf nur auf Zuruf (nicht mit 'alle')
+  fahrten('e11_strand', {
+    # DU steht in der offenen Kabinentuer, Terminkarte in der Hand
+    't_b_schwelle': ([((1.0, -2.55, 1.36), (.02, 0, 1.08), 30), ((.72, -2.3, 1.33), (.02, 0, 1.1), 30)], [_K, (.05, -.12, .12, 1.45, -80, _D)]),
+    # DU vorn mit ausgebreiteten Armen, Kabinentuer frei dahinter
+    't_b_klack': ([((2.0, -5.6, 1.42), (-.05, -1.2, 1.12), 30), ((1.6, -5.1, 1.38), (-.02, -1.2, 1.12), 30)], [_K, (.45, -2.3, _z(.45, -2.3), 1.45, -60, _D)]),
+    # DU ruettelt im Profil, dahinter der Bademeister vor seinem Stuhl
+    't_b_seit': ([((3.65, -1.5, 1.36), (-.7, -1.12, 1.12), 30), ((3.35, -1.7, 1.33), (-.7, -1.12, 1.12), 30)], [_K, _sB, _sD]),
+    # ueber die Schulter des Bademeisters zur Kabine
+    't_b_schulter': ([((-3.25, -6.15, 1.8), (-.75, -.9, 1.22), 31), ((-2.95, -5.95, 1.76), (-.7, -.9, 1.22), 31)], [_K, _sB, _sD]),
+    # Bademeister halbnah, Meer dahinter
+    't_b_waerter': ([((-.55, -.75, 1.58), (-2.25, -3.2, 1.36), 31), ((-.8, -1.05, 1.56), (-2.25, -3.2, 1.38), 31)], [(-2.3, -3.3, H_(-2.3, -3.3), 1.82, 48, _B)]),
+    # Blick aufs Meer vor der Kabine: erst leer, dann steht die gruene Tuer da
+    't_b_meer': ([((-.25, -.95, 1.62), (1.05, -14, .42), 35), ((.1, -2.3, 1.52), (1.1, -14, .45), 35)], [_G, (-.5, -4.6, _z(-.5, -4.6), 1.45, -85, _D)]),
+    # ein einzelner Hausschuhabdruck, von schraeg oben
+    't_b_abdruck': ([((.98, -5.75, 1.0), (.36, -4.75, -.05), 35), ((.86, -5.55, .86), (.36, -4.78, -.05), 35)], []),
+    # Holzkeil am Spuelsaum, DU hockt dahinter
+    't_b_keil': ([((2.75, -10.3, .82), (1.28, -8.0, .24), 32), ((2.5, -9.95, .74), (1.28, -8.0, .26), 32)], [(1.12, -7.7, H_(1.12, -7.7), 1.05, -60, _D)]),
+    # gruene Tuer halbnah: Zettel ankleben, Klinke anstecken, Aermel am Rahmen
+    't_b_tuer': ([((-.5, -10.2, 1.12), (.95, -14, .4), 31), ((.1, -11.3, 1.05), (1.05, -14, .4), 31), ((.3, -11.55, 1.0), (1.05, -14, .42), 31)], [_G, (.42, -13.7, _z(.42, -13.7), 1.45, -40, _D)]),
+})
