@@ -46,3 +46,11 @@ Je Punkt 1 bis 8 „erfüllt“ oder ehrlich „noch nicht gut“, mit dichten B
 Endfassung `50daf924d19d9c28f7ccf6c8e199d38a05f47d64/horror-figuren/standort.mp4`, 1:48. Schreckton bestanden (43,93 / 81,31 / 103,61 s), kein Standbild, kein Schwarzbild, „Hier … bin … ich“ in allen Mitschriften verständlich, Handy-Zeigen in dichter Bildfolge gut. Liegt bei Ali zum Ansehen, **nicht eingeplant**. Offen: Vermissten-Foto und animierte Untertitel (Frage an Ali).
 
 **Nachtrag 27.12., 15 Uhr:** Ali: „Warum redet Ihr Spiegelbild nicht oder bewegt sich nicht, wenn sie sich bewegt und redet?“ (0:12–0:15, Fenster). Wird als echte Spiegelung neu gebaut, dazu hörbares Herzrasen. Danach neu prüfen und zeigen.
+
+**Alis zweite Durchsicht, 27.12., direkt im Chat:** „Und Seil war nicht richtig gebunden bei ihr am Ende. Und als sie der Polizistin ihr Handy zeigt, ist ihre Hand richtig komisch gekrümmt und sie ist im Auto nicht angeschnallt.“
+- [ ] Seil: durchgehend von Holgers Faust, Windungen, Knoten wie am Boot (1:40–1:44)
+- [ ] Handy zeigen: neue weite Einstellung von der Seite, Arm und Handgelenk natürlich (0:55–0:58)
+- [ ] Gurt in jeder Autoeinstellung (0:21–0:32)
+- [ ] Spiegelbild im Fenster geht mit (0:12–0:15)
+- [ ] Herzrasen auf dem Handy hörbar
+Die Fassung 50daf92 ist damit nicht mehr die Endfassung.
