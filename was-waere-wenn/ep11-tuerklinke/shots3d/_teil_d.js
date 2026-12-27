@@ -58,7 +58,7 @@ module.exports = (T, H) => {
   // Croissant und Postkarte
   P.reg('d_croissant', c => { shape(c, smooth([[-46, 16], [-34, -14], [0, -26], [34, -14], [46, 16], [30, 6], [0, -2], [-30, 6]]), '#d9953f', { lw: 6, shW: 8 }); for (const x of [-22, -7, 8, 23]) line(c, [[x, -22 + Math.abs(x) * .3], [x * .8, 0]], 3.5, '#9a5a24'); });
   P.reg('d_karte', c => { shape(c, rr(-270, -180, 540, 360, 10), '#fffaf0', { lw: 9, shW: 20 }); line(c, [[20, -140], [20, 130]], 4, '#c9c0b0'); shape(c, rr(178, -152, 64, 78, 4), '#f0b06a', { lw: 5, sh: false }); shape(c, poly([[186, -88], [208, -122], [222, -104], [234, -88]]), '#5a7fa8', { lw: 3, sh: false }); c.strokeStyle = 'rgba(60,64,110,.55)'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(150, -110, 30 + i * 11, -.5, 2.2); c.stroke(); }
-    for (let i = 0; i < 4; i++) line(c, [[56, -36 + i * 44], [i === 3 ? 170 : 236, -36 + i * 44]], 4, '#b9b0a2'); c.fillStyle = '#33406e'; c.font = '700 74px Kalam, Baloo, sans-serif'; c.textAlign = 'center'; c.save(); c.translate(-126, 30); c.rotate(-.05); c.fillText('Hinterau', 0, 0); c.restore(); line(c, [[-224, 58], [-34, 46]], 6, '#33406e');
+    for (let i = 0; i < 4; i++) line(c, [[56, -36 + i * 44], [i === 3 ? 170 : 236, -36 + i * 44]], 4, '#b9b0a2'); c.fillStyle = '#33406e'; c.font = '700 58px Kalam, Baloo, sans-serif'; c.textAlign = 'center'; c.save(); c.translate(-126, 30); c.rotate(-.05); c.fillText('Hinterau', 0, 0); c.restore(); line(c, [[-224, 58], [-34, 46]], 6, '#33406e');
     shape(c, ell(0, -168, 26, 26), '#d8432f', { lw: 7, shW: 8 }); c.beginPath(); c.arc(-8, -176, 6, 0, 7); c.fillStyle = 'rgba(255,255,255,.7)'; c.fill(); });
   return Q;
 };

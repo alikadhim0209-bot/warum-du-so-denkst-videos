@@ -4,7 +4,7 @@ module.exports = (S, T) => {
   const W = 'e11_wagen_m', F = (n, o) => ({ fahrt: 'e11_wagen_m_' + n, ...o }), TUETE = { R: { p: 'broetchentuete', offen: .4 } }, ARM = [.26, .42, 'grip', 0, 'front'];
   const du = (k, w, o = {}) => H.du(k, 23, w, { hold: TUETE, arms: { L: [.12, .9, 'relax'], R: ARM }, ...o });
   // Bauwagentuer: geht nach aussen auf, steht einen Spalt offen, der Keil klemmt darunter, warmes Licht faellt heraus
-  const wagen = (k, o = {}) => { const t = k.tuer({ welt: [0, .02, .55], blick: -90, freistehend: false, farbe: 'bauwagen', klinke: 1, klinke2: 1, auf: .11, keil: true, spalt: .8, seed: 9, hinter: { fahrt: 'e11_nils_a_ueberdu', bei: .5, hell: 1.15 }, schein: '#ffd27a', scheinKraft: 1.4, ...o }); Q.spaltlicht(k, t, [.43, -.04], .55, .11, .92); return t; };
+  const wagen = (k, o = {}) => { const t = k.tuer({ welt: [0, .02, .55], blick: -90, freistehend: false, farbe: 'bauwagen', klinke: 1, klinke2: 1, auf: .11, keil: true, spalt: .8, seed: 9, hinter: { fahrt: 'e11_nils_t_ueberdu', bei: .5, hell: 1.15 }, schein: '#ffd27a', scheinKraft: 1.4, ...o }); Q.spaltlicht(k, t, [.43, -.04], .55, .11, .92); return t; };
   const klo = (k, o = {}) => k.tuer({ welt: [-4.2, .02, .14], blick: -90, freistehend: false, breite: .62, hoehe: 1.94, farbe: 'blau', klinke: 1, klinke2: 1, seed: 3, ...o });
   const rauch = k => k.draw(c => { const t = k.wt; for (let i = 0; i < 16; i++) { const u = ((i / 16 + t * .09) % 1), p = k.p3(3.2 - 1.6 * u * u - .35 * u, 1.5, 4.08 + 1.9 * u + Math.sin(i * 2 + t) * .04); if (p.z < 1) continue; const r = p.ppm * (.06 + .3 * u); c.globalAlpha = .34 * Math.sin(Math.PI * Math.min(1, u * 1.15 + .04)); c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fillStyle = '#f3ece6'; c.fill(); } });
   // Bodennebel in zwei Schichten, zieht langsam nach -x
@@ -14,9 +14,9 @@ module.exports = (S, T) => {
 
   // 1  Postkarte unter dem Magneten am Kuehlschrank, DU daneben im Profil, liest, dreht den Kopf schief, tippt mit dem Finger auf das eine Wort · papier, tippen, Uhr
   S(1, 'e11_kueche_t', { fahrt: 'e11_kueche_t_d_karte', lead: .24 }, k => {
-    const d = k.w('Da') - .1, o = k.w('Ort') - .05; k.weg([.0, 1, 'sanft']); k.hand(3); k.mood('m_warm'); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('papier', .3, .7); k.sfx('tippen', o + .12, .6);
-    k.prop('d_karte', { welt: [-2.96, 1.73, 1.2], s: .27, rot: [[0, -7], [.5, -3], [k.d, -4]], schatten: 0 }); const z = k.p3(-2.93, 1.7, 1.17);
-    H.du(k, 23, [-2.3, 1.2], { blick: [[0, 146], [k.d, 152]], kopf: 14, arms: [[0, 'down'], [o - .4, { L: [.9, .05, 'point', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { px: [z.x, z.y], k: [[o - .4, 0], [o + .12, 1], [o + .3, .94], [o + .5, 1]] } }, emo: [[0, 'curious'], [d, 'think'], [o + .3, 'smile']], tilt: [[d, 0], [d + .6, 7], [o, 0]], look: [0, .1] });
+    const d = k.w('Da') - .1, o = k.w('Ort') - .05; k.weg([.35, 1, 'sanft']); k.hand(3); k.mood('m_warm'); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('papier', .3, .7); k.sfx('tippen', o + .12, .6);
+    k.prop('d_karte', { welt: [-3.0, 1.73, 1.14], s: .36, rot: [[0, -7], [.5, -3], [k.d, -4]], schatten: 0 }); const z = k.p3(-2.93, 1.7, 1.1);
+    H.du(k, 23, [-2.28, 1.44], { noblink: k.t > o, blick: [[0, 146], [k.d, 152]], kopf: 14, arms: [[0, 'down'], [o - .4, { L: [.9, .05, 'point', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { px: [z.x, z.y], k: [[o - .4, 0], [o + .12, 1], [o + .3, .94], [o + .5, 1]] } }, emo: [[0, 'curious'], [d, 'think'], [o + .3, 'smile']], tilt: [[d, 0], [d + .6, 7], [o, 0]], look: [0, .1] });
   });
   // 2  Flur, sieben Uhr frueh: die Tuer hinten links. DU klopft zweimal kurz, obwohl keiner da ist, steckt an, nickt der Tuer zu
   S(2, 'e11_flur_t', { fahrt: 'e11_flur_t_d_klopf' }, k => {

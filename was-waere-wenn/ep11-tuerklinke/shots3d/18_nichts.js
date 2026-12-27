@@ -68,7 +68,7 @@ module.exports = (S, T) => {
   // 14  Rueckblende Eis: drei Klemmbretter gehen hoeflich in die alte Station hinein, der Letzte putzt sich die Schuhe ab
   S(8, 'e11_eis_t', { fahrt: 'e11_eis_t_ruettel', ...H.rueck }, k => {
     k.weg([.1, .8, 'lin']); k.hand(3); k.sfx('raum', 0, .4, { was: 'r_eis' }); k.sfx('schritte_schnee', 0, .6, { dauer: 1.6 });
-    const t = k.tuer({ welt: [0, .1, .4], freistehend: false, farbe: 'station', oeffnet: 'innen', klinke: 1, ring: 1, auf: [[.1, 0], [.8, .85]], hinter: 'e11_nils_a_ueberdu', schein: '#ffe2b0' });
+    const t = k.tuer({ welt: [0, .1, .4], freistehend: false, farbe: 'station', oeffnet: 'innen', klinke: 1, ring: 1, auf: [[.1, 0], [.8, .85]], hinter: 'e11_nils_t_ueberdu', schein: '#ffe2b0' });
     [['pruef1', .45], ['pruef2', 1.25], ['pruef3', 9]].forEach(([n, a], i) => t.figur(n, { welt: i < 2 ? [[a - .3, .12 + i * .15, -.75 - i * .4, .4], [a + 1, .0, 1.3, .4, 'lin']] : [.45, -.95, .4], blick: 92, legs: i < 2 ? 'walk' : 'stand', arms: i < 2 ? { R: [-.05, .35, 'platte', 0, 'front'], L: [.1, .9, 'relax'] } : 'down', hold: i < 2 ? { R: 'klemmbrett' } : undefined, ruhig: true, dx: i === 2 ? Math.sin(k.t * 9) * 5 : 0, emo: 'neutral' })); t.davor();
     k.fx('schneetreiben', { wind: 2, dichte: .3, tiefe: 'vorn' });
   });
@@ -83,14 +83,14 @@ module.exports = (S, T) => {
     k.prop('e11_stift', { at: [x, 540, 400], s: 6.2, dreh: [[0, 0], [k.w('hast') - .1, 0], [k.w('hast') + .3, 26], [k.w('hast') + .8, 0], [a, 0], [a + .4, 26], [a + 1, 0]], schatten: 0, shadow: 0 });
   });
   // 17 bis 19  Dieselbe Bewegung dreimal: Huette, Kabine, Station. Die verbrauchte Tuer geht auf, dahinter jedes Mal dasselbe warme Zimmer
-  const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg([.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .1], [.65, .9]], hinter: 'e11_nils_a_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
-    t.figur('nilsa', { welt: t.punkt(.05, 1.9).slice(0, 3), blick: -90, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } }); t.davor(); });
-  montage(10, 'e11_wueste_t', 'e11_wueste_t_ruettel', { welt: [0, .1, .05], farbe: 'huette' }, 'r_wueste');
+  const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg(raum === 'r_wueste' ? [.05, .3, 'lin'] : [.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .1], [.65, .9]], hinter: 'e11_nils_t_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
+    t.figur('nilsa', { welt: t.punkt(.5, 1.75).slice(0, 3), blick: -112, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } }); t.davor(); });
+  montage(10, 'e11_wueste_t', 'e11_wueste_t_auftakt', { welt: [0, .1, .05], farbe: 'huette' }, 'r_wueste');
   montage([10, 'Tür'], 'e11_strand_t', 'e11_strand_t_ruettel', { welt: [0, .1, .12], farbe: 'kabine' }, 'r_meer', { h: 2 });
   montage([10, 'verbraucht'], 'e11_eis_t', 'e11_eis_t_ruettel', { welt: [0, .1, .4], farbe: 'station' }, 'r_eis', { h: 3 });
   // 20  Und jetzt: dasselbe Zimmer, goldenes Licht. Nils sitzt auf der Bettkante und sieht auf seine Klinke an der Tuer. 1 s
   S([10, 'die', 2], 'e11_nils_l', { fahrt: 'e11_nils_l_d_vomfenster' }, k => {
-    k.weg([.0, .6, 'lin']); k.hand(2.5); k.sfx('raum', 0, .35, { was: 'r_uhr' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); Q.zimmertuer(k, { auf: 0 }); A(k, 'nils', [-2.38, -.46, .47], { blick: 58, legs: 'sit', seat: 16, dangle: 'tief', arms: 'stuetzen', schatten: 0, emo: [[0, 'calm'], [1.6, 'worried']], look: [[0, 0, .1], [1.5, 0, .1], [1.8, 0, .7]], pitch: [[1.6, 0], [2.1, .25]] }); H.strahl(k, 80);
+    k.weg([.0, .6, 'lin']); k.hand(2.5); k.sfx('raum', 0, .35, { was: 'r_uhr' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); Q.zimmertuer(k, { auf: 0 }); A(k, 'nils', [-2.38, -.46, .47], { blick: 58, legs: 'sit', seat: 16, dangle: 'tief', arms: 'stuetzen', schatten: 0, emo: [[0, 'neutral'], [1.6, 'worried']], look: [[0, 0, .1], [1.5, 0, .1], [1.8, 0, .7]], pitch: [[1.6, 0], [2.1, .25]] }); H.strahl(k, 80);
   });
   // 21  Drei harte Schnitte: ruetteln, ziehen, treten. Jedes Mal die Tuer, die nichts tut · Klang je Tat
   S(11, M, F('d_profil'), k => { k.weg([.5, 1, 'lin']); k.hand(4); k.sfx('raum', 0, .55, { was: 'r_sturm' }); k.sfx('hall', 0, 1, { was: 'aussen' }); k.schaerfe(3, 4); Q.turmtuer(k); du(k, [-.05, -.75], { blick: 40, kopf: [[0, 0], [1, 20]], arms: 'down', emo: [[0, 'think'], [1, 'tired']], look: [.2, .1], weich: 1 }); Q.regen(k, .6, { dach: 1 }); });
