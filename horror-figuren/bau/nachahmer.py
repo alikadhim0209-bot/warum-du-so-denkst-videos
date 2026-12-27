@@ -66,7 +66,7 @@ def zeichen_hand(f, seite, art='narbe'):
         L = [auf(.30 + .62*t, .17 - .34*t + .05*np.sin(t*5)) for t in np.linspace(0, 1, 7)]; f.an(seite + 'Hand', band(L, N, .085, .018, '#c9636a'), name='narbe', kante=.7); f.an(seite + 'Hand', band([p + N*.012 for p in L], N, .026, .016, '#8a2f3c'), name='narbe', kante=0)
         for t in (.2, .42, .64, .84): a = auf(.30 + .62*t - .055, .17 - .34*t - .085); b = auf(.30 + .62*t + .055, .17 - .34*t + .085); f.an(seite + 'Hand', band([a + N*.02, (a + b)/2 + N*.03, b + N*.02], N, .024, .014, '#a84a54'), name='narbe', kante=0)
     else:
-        L = [auf(.28 + .60*t, .16 - .30*t) for t in np.linspace(0, 1, 6)]; f.an(seite + 'Hand', band(L, N, .30, .022, '#f6d9ac'), name='pflaster', kante=.12); f.an(seite + 'Hand', band([L[2] + N*.02, (L[2] + L[3])/2 + N*.022, L[3] + N*.02], N, .20, .02, '#fffaf0'), name='pflaster', kante=0)
+        L = [auf(.28 + .60*t, .16 - .30*t) for t in np.linspace(0, 1, 6)]; f.an(seite + 'Hand', band(L, N, .46, .024, '#4db4f2'), name='pflaster', kante=.08); f.an(seite + 'Hand', band([L[2] + N*.02, (L[2] + L[3])/2 + N*.022, L[3] + N*.02], N, .30, .02, '#ffe04a'), name='pflaster', kante=0)
 def stehkragen(f, farbe):
     """Geschlossener Kragen: schliesst Hals und Mantel ohne Luecke, liegt vor der Kapuze und hat vorn einen Knick mit Reissverschluss."""
     f.teile['kragen'] = []; c = f.g('Neck'); sk = f.kopf*f.masst(); n = 56; V = []; T = []; Q = np.vstack([t.V for t in f.teile['kleidung']]); Q = Q[(Q[:, 1] > c[1] - 1.6) & (Q[:, 1] < c[1] + .2) & (abs(Q[:, 0]) < 1.6)]
@@ -123,7 +123,12 @@ def fuesse_um(f):
     H_ = f.teile['kleidung'][0]   # Hosensaum haengt am Schienbein, nicht am Fuss: sonst reisst er, wenn sich der Fuss dreht
     for s in ('Left', 'Right'):
         for x in ('Foot', 'ToeBase'): k = f.kn.index('mixamorig:' + s + x); H_.W[:, f.kn.index('mixamorig:' + s + 'Leg')] += H_.W[:, k]; H_.W[:, k] = 0
-        q = H_.V[:, 0]*(1 if s == 'Left' else -1) > 0; m = q & (H_.V[:, 1] < .24); c = H_.V[m & (H_.V[:, 1] < .14)][:, [0, 2]].mean(0); z = np.clip((.24 - H_.V[m, 1])/.12, 0, 1)[:, None]*.20; H_.V[np.ix_(m, [0, 2])] = c + (H_.V[np.ix_(m, [0, 2])] - c)*(1 + z)   # Saum etwas weiter: der Schuhschaft bleibt darunter
+        # Hosenbein schmaler, Knie zeichnet sich ab, Falten in der Kniekehle und ueber dem Schuh
+        sg = 1 if s == 'Left' else -1; kn_, fu_ = f.g(s + 'Leg'), f.g(s + 'Foot'); m = (H_.V[:, 0]*sg > .05) & (H_.V[:, 1] < kn_[1] + 2.0); V = H_.V[m]; u = (V[:, 1] - fu_[1])/(kn_[1] - fu_[1]); ax = fu_[[0, 2]] + np.clip(u, 0, 1.5)[:, None]*(kn_ - fu_)[[0, 2]]
+        d = V[:, [0, 2]] - ax; r_ = np.linalg.norm(d, axis=1) + 1e-6; w = np.arctan2(d[:, 0], d[:, 1]); g = lambda a, b: np.exp(-((u - a)/b)**2); hinten = .5 - .5*np.cos(w)
+        k = 1 - .20*g(.55, .30) + .13*g(.0, .10) - .06*g(1.25, .2) + .07*g(1.0, .08)*(1 - hinten); fa = .075*g(1.0, .16)*hinten*np.sin(u*62 + w*1.4) + .055*g(.07, .13)*np.sin(u*75 + 1.8*np.sin(w + 1)) + .03*g(.5, .3)*np.sin(u*13 + w*2.2)
+        H_.V[np.ix_(m, [0, 2])] = ax + d*(k + fa/r_)[:, None]
+        m = (f.V[:, 0]*sg > .05) & (f.V[:, 1] < kn_[1] + 2.0) & (f.V[:, 1] > fu_[1] + .5) & (f.W[:, [f.kn.index('mixamorig:' + s + x) for x in ('Leg', 'UpLeg')]].sum(1) > .5); V = f.V[m]; u = (V[:, 1] - fu_[1])/(kn_[1] - fu_[1]); ax = fu_[[0, 2]] + np.clip(u, 0, 1.5)[:, None]*(kn_ - fu_)[[0, 2]]; f.V[np.ix_(m, [0, 2])] = ax + (V[:, [0, 2]] - ax)*.55   # Bein bleibt unter dem Stoff
     for s in ('Left', 'Right'):
         p = f.g(s + 'Foot').copy(); k = [f.kn.index('mixamorig:' + s + x) for x in ('Foot', 'ToeBase')]; r = lambda V, m: np.where(m[:, None], (V - p)*[-1, 1, -1] + p + [0, 0, -.25], V)
         for t in f.teile['kleidung']:
