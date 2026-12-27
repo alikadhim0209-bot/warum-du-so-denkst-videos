@@ -1,0 +1,1 @@
+import * as MA from '/maschine.js'; import { lkw } from '/lkw-halbpapa.js'; import * as H from '/haus-halbpapa.js'; const { THREE } = MA; window.X = { MA, THREE, H, lkw, ma: new MA.Maschine(document.getElementById('c'), { w: 1080, h: 1920, erhalten: true }) }; window.bereit = true;
