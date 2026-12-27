@@ -50,6 +50,27 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 - `mimik.py` – Mundformen je Laut, Blinzeln, Blicksprünge, Brauen
 - `gesicht_nach.py` – rendert nur den Ausschnitt um das Gesicht (oder das Maul des Monsters) neu, `post.py` setzt ihn ein
 
+## Kampf „Oboro Issen“ (neu, eine einzige Kamerafahrt)
+
+`kampf-oboro-issen.mp4` – 27,2 Sekunden, 9:16, 30 Bilder pro Sekunde, kein einziger Schnitt. Ersetzt den ersten Kampf „Mond und Sonne“.
+
+Die Techniken heißen wie in echten Anime (eigene Namen):
+
+- 朧一閃 **Oboro Issen** – Nebelmond-Blitzhieb: ein Strich quer durch das Ungeheuer, der Schnitt öffnet sich erst danach
+- 灼熱輪舞 **Shakunetsu Rinbu** – Reigen der Glut: er wird zum Feuerrad, zerteilt den Strahl und fräst über den Schädel
+- 奥義・黒陽両断 **Ōgi: Kokuyō Ryōdan** – Geheimtechnik „Schwarze Sonne, entzwei“: Sturz aus dem Himmel, das Ungeheuer wird gespalten
+
+Aufbau:
+
+1. `k2_kern.py` – Bewegungskern: Schritte, Sprünge, Drehungen, Hiebe aus Hüfte, Brust und Arm, Federn für Gewicht und Nachschwingen
+2. `k2_tanz.py` – der ganze Ablauf als eine Bewegung, dazu die Kamera und das Zeitgefühl (Zeitlupe, Schlag)
+3. `k2_wirkung.py`, `k2_himmel.py` – Hiebspuren, Feuer, Tiefenstrahl, Staub, Trümmer, Spaltung, Sonnenfinsternis
+4. `k2_film.py sim | plan | test | fein | render vor|rueck 28` – Stoff und Kette rechnen, dann die Bilder; `k2_post.py alle 0 1` – Bildlook
+5. `k2_lippen.py` – Mund passend zu jedem Ruf; `k2_ton.py` – Ton, jeder Schritt und Hieb kommt aus der Bewegung selbst
+6. `k2_schrift.py`, `k2_schnitt.py teil 0 1 | film` – Pinsel-Schriftzeichen, Untertitel, fertiger Film
+
+Schrift: Yuji Boku (SIL Open Font License). Stimmen, Geräusche und Musik: ElevenLabs.
+
 ## Kampf „Mond und Sonne“
 
 `kampf-mond-und-sonne.mp4` – Held gegen das Ungeheuer, 28 Sekunden, 9:16, 30 Bilder pro Sekunde. Endet direkt nach dem letzten Satz, ohne schwarzes Bild (`ENDE` in `kampf_schnitt.py`). Mond-Angriffe: dunkel mit Silberrand. Sonnen-Angriffe: Gelb bis Rot.
