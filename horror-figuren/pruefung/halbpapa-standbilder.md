@@ -1,6 +1,8 @@
 # Halbpapa: neue Standbilder und bewegte Proben
 
-Bewegte Proben (73 s, Nummer steht oben links): [ansehen](../proben/halbpapa-proben.mp4)
+Bewegte Proben der geänderten Stellen (111 s mit Ton, Nummer steht oben links): [ansehen](../proben/halbpapa-proben.mp4)
+
+Logik-Tabelle mit allen Funden: [ansehen](halbpapa-logik.md)
 
 Alle 174 Einstellungen, je das mittlere Bild:
 

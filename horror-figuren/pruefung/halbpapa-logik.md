@@ -39,13 +39,13 @@ Ab Nummer 94 (Schwarz) ist „Emil“ die Kopie: er atmet nicht sichtbar, nur Pa
 | 31 | Flur oben | Papa steht | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Rechte Gesichtshälfte war zu sehen. Behoben: liegt im Dunkeln |
 | 32 | Flur oben | Papa steht, bewegt sich | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 33 | Emils Zimmer | Emil steht; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Emil rückte weg. Behoben: bleibt an der Tür |
-| 34 | Emils Zimmer | Emil steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
+| 34 | Emils Zimmer | Emil steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Kopf war am Anfang abgeschnitten. Behoben |
 | 35 | Flur oben | halber Papa steht | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 36 | Emils Zimmer | Emil steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Haltung passte nicht zu 35. Behoben: kniet |
 | 37 | Flur oben | halber Papa steht | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 38 | Flur oben | halber Papa steht | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 39 | Flur oben | halber Papa steht, bewegt sich | – | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Satz „Es lächelt“, aber nur Rücken im Bild. Behoben |
-| 40 | Emils Zimmer | Emil sitzt oder hockt, bewegt sich; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Handy lag allein da. Behoben: unter der Hand, Weg bis ans Bett |
+| 40 | Emils Zimmer | Emil sitzt oder hockt, bewegt sich; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | Handy lag allein da, Emil lief aus dem Bild. Behoben: unter der Hand, Weg bis ans Bett |
 | 41 | Emils Zimmer | Emil sitzt oder hockt; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 42 | Emils Zimmer | Emil sitzt oder hockt; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
 | 43 | Emils Zimmer | Emil sitzt oder hockt; halber Papa steht | grünes Handy: Emil rechts | Tür abgeschlossen, Schlüssel steckt, Fenster zu | passt |
