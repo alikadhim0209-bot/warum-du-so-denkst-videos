@@ -232,7 +232,7 @@ def actors(e, only, res=720, spp=12, step=2, fr=None, out=None):
                 if p.get('hand') == 'tisch': continue
                 import adapt; ob = adapt.prop(p)
                 if ob and p.get('als'): ob['prop'] = p['als']      # held like another thing: 'paket' = both hands at the sides
-                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)))      # rot [0, 0, 180] = front away from the holder
+                if ob: motion.attach(h, ob, hand=p.get('hand', 'R'), grip=p.get('grip') or adapt.GRIP.get(p['kind'], 'klein'), rot=tuple(p.get('rot') or (0, 0, 0)), offset=tuple(p.get('offset') or (0, 0, 0)), fingers=p.get('finger', True))      # finger 'neu' = fingers closed on the real shape; rot [0, 0, 180] = front away from the holder
         for d in s.get('deko', []):          # things that lie or hang in the shot: prop fields + at = [x, y, z], yaw, flat = 1 (sheet on a table)
             import adapt, props; ob = adapt.prop(d)
             if ob and d.get('flat'): props.lay(ob, *d['at'], yaw=d.get('yaw', 0))
