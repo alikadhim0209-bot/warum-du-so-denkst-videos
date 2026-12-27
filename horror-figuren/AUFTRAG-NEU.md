@@ -38,3 +38,6 @@ Vorher `FEHLERLISTE.md` Nummer für Nummer abhaken (`pruefung/<name>-abnahme.md`
 - Zuerst die Originalseite lesen (`https://scp-wiki.wikidot.com/scp-<nr>`, englisch). Nummer, Verhalten und Kernregel müssen genau stimmen. Eigene neue Geschichte über einen normalen Menschen, keinen Text abschreiben. Einzelheiten nur von der Hauptseite; wer etwas aus einer anderen Seite nimmt, nennt auch deren Autor.
 - Keine fremden Bilder, Modelle, Geräusche. Aussehen selbst nach der Beschreibung entwerfen. Bei SCP-173 nicht die bekannte Statue vom alten Foto.
 - In die Beschreibung: Nummer und Name, Autor (auf der Seite nachsehen, nicht raten), Link, „SCP Foundation, CC BY-SA 3.0“ und „Dieses Video steht unter derselben Lizenz (CC BY-SA 3.0).“ Deshalb in SCP-Filmen **nur ElevenLabs-Klänge**, nicht Alis Musikdateien.
+
+## So schreibst du dem Nutzer (27.12.)
+Stichpunkte in einfachen, kurzen Wörtern: höchstens 5 Punkte, jeder höchstens 12 Wörter. Fragen höchstens 3 Punkte, nur eine auf einmal, mit direktem Link zur Datei darunter. Technische Einzelheiten nur an den zentralen Horror-Chat.
