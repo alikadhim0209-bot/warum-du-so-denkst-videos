@@ -23,3 +23,5 @@ Ali: „Die sollen das auch bitte umsetzen für die Videos, die noch nicht gepla
 | 8./9.1. | Kamera neun | offen | |
 | ungeplant | Standort, Zähl nach, Entweder oder | offen | Entweder: Hanas Fuß rutscht bei 39,5 bis 39,9 s |
 | Entwurf 4./5.1. | Mama-Film, neue Fassung @1825b677ae0617e0b6f8b87790f05cff7478a39e (mama.mp4, mama-teil1 bis 3.mp4) | ja | in Ordnung. Sprung, Handy, Sprung aufs Autodach und Feuer angesehen, kein Standbild, Schwarz nur 0,1 s vor Schrecks. Wartet auf Alis Ja, dann die fünf Entwürfe tauschen (Vorschaubilder Teil 2 und 3 neu wählen) und auf geplant |
+
+**Bei jedem Film mitprüfen (27.12.):** Ist das Herzrasen auf dem Handy zu hören? Alle Filme vor dem 27.12., 15 Uhr nutzen vermutlich die alten, zu tiefen Herzschläge. Wo ein Film ohnehin neue Szenen bekommt, gleich auf `herzrasen_handy` / `herzschlag_handy` umstellen.

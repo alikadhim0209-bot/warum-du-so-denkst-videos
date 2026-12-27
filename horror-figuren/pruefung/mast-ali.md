@@ -33,3 +33,6 @@ Grundlage: fertiger Film @9068fbb, 2:04. **Grafikstil, Charaktere, Atmosphäre, 
 
 ## Ergebnis (27.12.)
 Fertig: `df084fc18cbd501dc3250b7232334bcb76454713/horror-figuren/sirene.mp4`, 2:10. Alle 8 Punkte umgesetzt und in dichten Bildfolgen geprüft, Schreckton bestanden. Zusätzlich behoben: Tränen verschwanden bei 1:37 im Schnitt, Gesicht wirkte dort wie ein Grinsen. Offen, nur weit hinten: leichtes Fußrutschen der Dorfleute 1:53 bis 1:54. Nicht eingeplant, wartet auf Alis Urteil. Für andere Filme nutzbar: `web/traenen.js` auf claude/kurz-sirene.
+
+## Alis Antwort über die Videozentrale, 27.12.
+„Ich höre nirgens herzen rasen“. Ursache: Der Herzschlag war im Film, lag aber fast ganz unter 200 Hz. Wird mit `herzrasen_handy` ersetzt, sonst nichts ändern. Noch kein Ja zum Einplanen.
