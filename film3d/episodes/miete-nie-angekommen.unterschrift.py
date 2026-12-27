@@ -32,6 +32,6 @@ def bewegt(S, d, rec):
     o = next(q for q in V.gruppe(rec, 'blatt') if 'bw' in q); alt = os.path.abspath(Q.quittung(Q.QT['nein'])); H = V.fest(V.gruppe(rec, 'hand', 'stift', 'stift_liegend')); t0 = Q.ecke(o, .20+.12*4.75*1.06, .885); B, A, T = bilder(alt); tmp = os.path.join(R, 'cache', 'unterschrift'); os.makedirs(tmp, exist_ok=True)
     def set_(f):
         n = f'{tmp}/{f:04d}.png'; Image.fromarray(np.where((T <= f)[..., None], A, B)).save(n); V.bild(alt, n); (x, y), ab = ort(f); V.setze(H, Matrix.Translation(Q.ecke(o, x/W, y/HH)-t0+Vector((0, -.002*ab, .006*ab))))
-    return V.schritte((0, 72, 2)), set_, None
+    return V.schritte((0, 72, 1)), set_, None
 if __name__ == '__main__':
     V.B[ID] = bewegt; O = dict(a.split('=') for a in sys.argv[1:]); e = N.eintraege('miete-nie-angekommen', ['s14'])[0]; V.film(e, O.get('out', R+'/inserts')+'/'+ID, 720, int(O.get('spp', 16)), [int(q) for q in O['nur'].split(',')] if 'nur' in O else None)
