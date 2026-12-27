@@ -40,7 +40,8 @@ module.exports = (S, T) => {
   }, { mood: 'gemuetlich', weg: [0, .7, 'lin'], scharf: [4, 4] });
   Z([1, 'Kegelbahn'], 'WO.e2w1', k => {
     H.sitz(k, 'opasteht', SOFA, { emo: 'sad', sp: { h: 1.6 }, tiefe: -.2, noblink: true, look: [[.3, .1, .8], [1.2, .9, .8]], pitch: .3, arms: { L: [-.1, .7, 'relax', 0, 'front', undefined, .55], R: [-.1, .7, 'relax', 0, 'front', undefined, .55] } });
-    k.prop('e7_kugel', { welt: [[0, -.95, 1.2, .56], [.15, -.95, 1.2, .56], [.45, -.6, 1.02, 0, 'in'], [1.45, .75, .8, 0, 'lin']], roll: [[0, 20], [.4, 40], [1.45, 460, 'lin']], breit: .12 });
+    // rollt vom Schoss, faellt frei (0,56 m = 0,34 s), kommt auf .42 auf (Geraeusch), ein kleiner Hopser, rollt aus
+    k.prop('e7_kugel', { welt: [[0, -.98, 1.22, 0], [.08, -.94, 1.19, 0, 'fall'], [.42, -.6, 1.02, 0, 'lin'], [2.2, .75, .8, 0, 'steig']], hoch: [[0, .56], [.08, .56], [.42, 0, 'fall'], [.51, .04, 'steig'], [.6, 0, 'fall']], roll: [[0, 20], [.42, 90, 'fall'], [2.2, 800, 'steig']], breit: .12 });
     k.sfx('slide_down', .1, .15); k.sfx('thud', .42, .35);
   }, { weg: .7, scharf: [4, 4] });
   Z([1, 'Also'], 'DR.block', k => {
@@ -56,8 +57,8 @@ module.exports = (S, T) => {
   }, { weg: [0, .8, 'lin'], off: .8 }); // der Zettel bleibt nach "drauf" gut eine Sekunde stehen
   Z([2, 'hebt'], 'WO.woh4', k => {
     uhrWO(k);
-    // Papa traegt Opa quer durchs Bild und senkt ihn dabei ab; von Opa sieht man nur Jacke und Beine
-    const a = H.vor(k, 2.9, -1.5, 0), b = H.vor(k, 2.9, 1.1, 0), u = k.t / k.d, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = 1.3 - .16 * u, T2 = { L: [.1, -.42, 'grip', 0, 'front', undefined, .62], R: [.1, -.42, 'grip', 0, 'front', undefined, .62] };
+    // Papa traegt Opa quer durchs Bild und senkt ihn dabei ab; er haelt ihn unter den Armen, Opas Beine baumeln
+    const a = H.vor(k, 2.9, -1.5, 0), b = H.vor(k, 2.9, 1.1, 0), u = k.t / k.d, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, z = .74 - .16 * u, T2 = { L: [.1, -.42, 'grip', 0, 'front', undefined, .62], R: [.1, -.42, 'grip', 0, 'front', undefined, .62] };
     A(k, 'papap', [[0, a[0], a[1], 0], [k.d, b[0], b[1], 0, 'lin']], 12, { legs: 'walk', arms: T2, emo: 'tired', noblink: true, look: [.3, -.5] });
     A(k, 'opasteht', [x + .56, y - .1, z], 12, { legs: 'stand', rot: [[0, 5], [k.d, -5, 'lin']], arms: 'down', schatten: 0, emo: 'happy' }); k.sfx('whoosh', .1, .18);
   }, { weg: .5, scharf: [2.9, 5] });

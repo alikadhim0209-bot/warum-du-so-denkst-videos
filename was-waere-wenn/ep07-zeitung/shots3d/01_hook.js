@@ -41,13 +41,15 @@ module.exports = (S, T) => {
   const uhrzeit = (k, h, m) => H.uhr(k, [-2.1, 3.38, 2.32], h, m, .27, { art: 'wand' });
 
   // ================= Zeile 1, 2: der Satz =================
-  Z(1, 'DR.block', k => { k.weg(.5); k.mood('neugierig'); maschine(k); k.sfx('zip', .1, .12); k.sfx('engine', 0, .1);
-    H.voll(k, 'e7_hand', { art: 'stift', wer: 'du', s: 1.2, x: [[0, 1000], [.12, 985], [.6, 690, 'io'], [.72, 672, 'io'], [1.2, 668]], y: [[0, 500], [.12, 470], [.4, 408, 'io'], [.6, 408, 'io'], [.74, 428, 'in'], [1.2, 426]], rot: [[0, 3], [.6, 1], [.74, 3], [1.2, 3]] });
-  }, { cam: [[0, 1010, 600, 1.3], [1.2, 1000, 590, 1.38, 'lin']] });
-  Z([1, 'wenn'], 'DR.nah', k => { k.weg(.5); maschine(k);
-    H.du(k, [-.75, -.4], 60, { emo: 'smug', arms: 'down', look: [[0, .1, .5], [1.0, .1, .5], [1.25, .1, 0]], kopf: 8, noblink: true });
-    H.voll(k, 'e7_zaehlhand', { wer: 'du', daumen: 0, s: .56, x: 960, y: [[0, 900], [.3, 875, 'out']], n: [[0, 1], [.15, 1], [1.15, 8, 'lin']] });
+  // Bild 1: DU mit Gesicht, mitten im Schreiben (Block in der einen, Stift in der anderen Hand); danach die Hand auf dem Block
+  Z(1, 'DR.nah', k => { k.weg(.5); k.mood('neugierig'); maschine(k); k.sfx('zip', .1, .12); k.sfx('engine', 0, .1); const w = Math.sin(k.t * 19) * .025, z = kf([[0, 0], [1.0, .1, 'lin']], k.t);
+    H.du(k, [-.75, -.4], 60, { emo: 'smug', look: [[0, -.1, .9], [.62, .05, .9], [.85, .1, .1]], kopf: 8, noblink: true, arms: { L: [.13, .1, 'grip', 0, 'front', undefined, .7], R: [-.02 + z + w, .0 + Math.abs(w), 'grip', 2, 'front', undefined, .72] }, hold: { L: H.halt('du14', 'e7_block', { s: 1.35, x: 52 }), R: H.halt('du14', 'e7_bleistift', { s: 1.5, rot: -55, x: -34, y: 34 }) } });
   }, { scharf: [2.2, 5] });
+  const KT = [[418, 263], [476, 264], [535, 266], [593, 268], [410, 296], [471, 299]].map(q => q.map(v => v * 1.905)); // Kaestchen des Blocks im Bild (DR.block, weg .5)
+  Z([1, 'wenn'], 'DR.block', k => { k.weg(.5); maschine(k); const n = kf([[0, .35], [k.d, 4.7, 'lin']], k.t), i = Math.floor(n), u = clamp(n - i);
+    k.draw(c => { for (let j = 0; j <= i; j++) { const [x, y] = KT[j], p = []; for (let q = 0; q <= 12 * clamp(n - j); q++) p.push([x - 34 + q * 5.6, y + 2 + Math.sin(q * 2.1 + j) * 9 - (q % 5 === 1 ? 10 : 0)]); if (p.length > 1) line(c, p, 6, '#2a2140'); } });
+    H.voll(k, 'e7_hand', { art: 'stift', wer: 'du', s: 1.2, x: KT[i][0] - 34 + 67 * u, y: KT[i][1] + 2 + Math.sin(u * 25) * 8 });
+  }, { cam: [[0, 1000, 570, 1.25], [1.7, 990, 560, 1.33, 'lin']] });
   const blattAufTisch = (c, z, y, rot, q) => { c.save(); c.translate(960, 540); c.rotate(rot * D); c.scale(z, z); c.translate(0, y); c.save(); c.shadowColor = 'rgba(30,12,70,.4)'; c.shadowBlur = 34; c.fillStyle = '#f7f0e0'; c.fillRect(-69, -99, 138, 198); c.restore(); P.draw(c, 'e7_zeitung', { fein: 1, seite: 'v', ...q }); c.restore(); };
   H.bild([1, 'Zeitung'], k => { k.sfx('paper', .02, .4); k.draw(c => { const u = gl(k.t / .4), g = k.t; c.save(); c.translate(lerp(1500, 0, u), lerp(260, 0, u)); blattAufTisch(c, 5.05 + g * .06, 0, lerp(16, -4, u), { leer: 1 }); c.restore(); }, true); }, { grund: 'holz' });
   H.bild(2, k => { const w = H.woerter(k, 2, 'Mathe', 'aus'), back = u => { u = clamp(u); return 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2); }, T8 = w[7][1]; w.forEach((q, i) => k.sfx('click', q[1], i < 7 ? .22 : .4)); k.sfx('thud', T8, .15);
@@ -88,7 +90,7 @@ module.exports = (S, T) => {
   // ================= Zeile 7, 8: Matten =================
   const LANG = (() => { const { sp, B: M, U } = H.mass('brandt'), leg = 370, d = { ...(sp.dims || {}), leg }; return { dims: d, h: (sp.h || M.h) + (leg - M.leg) / (U * 400) }; })(); // im Sitzen laengere Beine (sonst sieht man nur die Schuhe), Rumpf und Kopf gleich gross
   const B = [-.2, .86, .1], BL = -26, sitzt = (k, { sp = {}, ...o }, h = 0) => H.sitz(k, 'brandt', { welt: [B[0], B[1], B[2] + h], blick: BL, z: .24 }, { legs: 'sitfloor', arms: { L: [.3, .66, 'relax', 0, 'front', undefined, -.12], R: [.3, .66, 'relax', 0, 'front', undefined, -.12] }, ...o, sp: { ...LANG, ...sp } });
-  Z(7, 'K7.busch', k => { matten(k); const an = .62, t = k.t, h = t < an ? 2.7 * (1 - Math.pow((t - .28) / (an - .28), 2)) : 0; k.sfx('thud', an, .5); k.sfx('bigthud', an, .25); k.sfx('plopp', an + .62, .3); if (t > .28) sitzt(k, { sp: t < an + .62 ? { hat: undefined } : {}, noblink: true, emo: 'neutral', look: [[0, 0, 0], [an + .8, 0, 0], [an + 1.1, 0, .8]] }, h);
+  Z(7, 'K7.busch', k => { matten(k); const an = .62, t = k.t, hops = (a, d, v) => t > a && t < a + d ? v * (1 - Math.pow((t - a) / d * 2 - 1, 2)) : 0, h = t < an ? 2.7 * (1 - Math.pow((t - .28) / (an - .28), 2)) : hops(an, .34, .14) + hops(an + .34, .17, .035); k.sfx('thud', an, .5); k.sfx('bigthud', an, .25); k.sfx('plopp', an + .62, .3); if (t > .28) sitzt(k, { sp: t < an + .62 ? { hat: undefined } : {}, noblink: true, emo: 'neutral', look: [[0, 0, 0], [an + .8, 0, 0], [an + 1.1, 0, .8]] }, h);
     const p = k.p3(B[0], B[1], .1); if (t >= an) { k.fx('dust', { x: p.x - 190, y: p.y, t0: an }); k.fx('dust', { x: p.x + 190, y: p.y, t0: an }); }
     if (t > an && t < an + .62) { const u = (t - an) / .62; k.prop('e7a_kappe', { welt: [B[0] - .07, B[1] - .05, .1 + lerp(3.6, 1.21, u * u)], s: 2.1, flip: true, rot: 30 * (1 - u), schatten: 0 }); } }, { weg: [0, .3, 'lin'] });
   const NAH = (at, id, fn) => S(at, 'e7_klasse_b', { fahrt: 'e7_klasse_' + id }, fn); // eigene nahe Fahrten statt k.cam (scharf)
