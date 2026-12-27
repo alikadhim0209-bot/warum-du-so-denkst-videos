@@ -134,7 +134,7 @@ export default {stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
   // Linie „sein Geradeaus“ und Soll-Tritte
   const T1=b.zeit(9)-.12,wg=t=>.35+t*v-(t>T1?.18*(t-T1):0);
   const q0=Math.floor(m.gehPhase(wg(T1),op)*2),[ox,oz,or]=pf(m.gehWeg(q0/2,op)),gp=[];for(let i=0;i<=60;i++){const l=.28+i*.09;gp.push([ox+Math.sin(or)*l,oz+Math.cos(or)*l])}
-  const LI=spur(b,gp,{h:H,breite:.05,hoch:.075,farbe:CY});
+  const LI=spur(b,gp,{h:H,breite:.05,hoch:.022,farbe:CY});
   return t=>{w.licht(0);const s=wg(t);m.wandern(s,pf,op);traegt(m,k,t,pend(m,s,op));const zuck=stufe(.1,1.5,t);m.schau(m._p(.15*Math.sin(t*1.7),1.64,4),.8);m.mimik('zufrieden',.35,{t,regler:{mouthSmile:.3}});m.mimik(t<T1?'selbstsicher':'neutral',.8,{t});
     const ho=m.k.kopf.localToWorld(V(0,.40,0));AR.position.copy(ho).add(V(0,.17+.012*Math.sin(t*5),0));const ab=.62*stufe(.25,1.5,t)*(.8+.2*Math.sin(t*6));AR.rotation.set(-.95,m.rotation.y+ab*1.25,0,'YXZ');AR.scale.setScalar(1.1);RI.position.copy(AR.position);RI.rotation.set(-.95,m.rotation.y,0,'YXZ');{const qn=new T.Quaternion().setFromEuler(new T.Euler(-.95,m.rotation.y,0,'YXZ'));RI.quaternion.copy(qn);AR.quaternion.copy(qn).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),ab*1.25))}AR.visible=RI.visible=t<T1;
     LI.visible=t>=T1-.02;LI.laenge(LI.gesamt*stufe(T1-.02,T1+.30,t));
