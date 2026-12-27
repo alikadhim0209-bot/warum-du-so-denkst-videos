@@ -13,6 +13,8 @@ module.exports = (T, H) => {
   R2.V4.d_hutR = { L: { o: B => [-B.tw * .5 - 6, -B.th * .16, 34], hand: 'relax' }, R: { o: B => [30, -B.th - B.hr * 1.4, B.tw * .5 + 60], hand: 'griff' }, streck: 2.3 }; R1.ARMS.d_hutR = R1.ARMS.klopfen_an;   // nur noch die ferne Hand an der Krempe
   // Nils' Zimmer: Standorte, auf derselben Achse (DU links, Nils rechts im Bild)
   Q.DU = [-1.12, -.02]; Q.NILS = [-2.05, .12];
+  R2.V4.d_hutB = { L: { ...R2.V4.d_hutR.R }, R: { ...R2.V4.d_hutR.R }, streck: 2.3 }; R1.ARMS.d_hutB = R1.ARMS.klopfen_an;   // beide Haende greifen die Krempe, der Hut selbst ist eine Requisite
+  P.reg('d_hut', (c, o, t) => { const L = R1.Look, a = L.strich; L.strich = a * .55; P.draw(c, 'hut', {}, t); L.strich = a; });   // gross gezeigt, Strich so duenn wie am Kopf
   // Zimmertuer in der Wand, vom Zimmer aus gesehen: geht ins Zimmer auf, aussen das Schild, aussen fehlt DUs Klinke, innen steckt die von Nils
   Q.zimmertuer = (k, o = {}) => { const e = { welt: [-.05, 0, 0], blick: 0, freistehend: false, raum: true, farbe: '#7a8f5f', schild: 'ANKLOPFEN', oeffnet: 'innen', klinke: 0, klinke2: 1, auf: .84, seed: 4, ...o }; if (e.lauf) delete e.auf; return k.tuer(e); };
   Q.du = (k, kap, welt, o = {}) => H.du(k, kap, welt, o);

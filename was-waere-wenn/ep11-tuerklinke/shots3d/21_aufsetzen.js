@@ -40,8 +40,9 @@ module.exports = (S, T) => {
   S([3, 'Zehenspitzen'], L_, { ...F_('d_bettkreis'), off: -.35 }, k => {
     const z = k.w('setzt') - .1, a = k.w('auf', 2) + .15, X = -1.7, Y = -.02; k.weg([.0, .3, 'lin']); k.hand(2); k.sfx('diele', .3, .35); k.sfx('stoff', z, .5); k.sfx('ablegen', a, .3);
     const da = k.t >= a + .3, nl = { blick: 74, legs: 'sit', seat: 16, dangle: 'tief', arms: 'lap', schatten: 0, sp: da ? HUT : k.t > z + .72 * (a - z) ? { hair: 'nilsflach' } : {}, emo: [[0, 'calm'], [a + .2, 'smile']], look: [[0, .3, 0], [z, .1, -.5], [a, .3, .1]], lean: [[z - .4, 0], [z + .4, NEIG], [a + 1, NEIG], [a + 1.5, NEIG * .5]], pitch: [[z - .3, 0], [a - .3, .2], [a + .9, .1]], squash: [[a - .02, 0], [a + .1, .025], [a + .3, 0]] };
-    const f = A(k, 'nils', [KN[0], KN[1], KN[2] - .05], nl), s = f.ppm / 400, u = H.gl((k.t - z) / (a - z)), rein = H.gl((k.t - a + .15) / .42), zu = [f.head[0] - 2 * s + 172 * rein, f.head[1] - 150 * s + 6 * rein], w = [k.p3(X - .3, Y, .7).x, k.p3(X - .3, Y, .7).y], c = [H.mix(w[0], zu[0], u), H.mix(w[1], zu[1], u) - Math.sin(Math.PI * u) * 90 * s];
-    H.du(k, 21, [[.25, X, Y, 0], [.7, X, Y, .09]], { zu: [[0, [-2.5, -.3]], [a + .3, [-2.5, -.3]], [a + .8, [-2.5, .12]]], legs: [[0, 'stand'], [.25, 'zehen']], arms: [[0, 'd_hut'], [a + .3, 'd_hutR']], hold: da ? undefined : { B: { p: 'hut', rot: -7 * rein } }, greif: { L: { px: [c[0] - 78 * s, c[1] + 14 * s], k: [[a + .5, 1], [a + 1, 0]] }, R: { px: [c[0] - 30 * s - 125 * H.gl((k.t - a - .4) / .4), c[1] + 4 * s] } }, emo: [[0, 'determined'], [.5, 'neutral'], [a + .2, 'touched']], look: [[0, 0, 0], [z, 0, -.4], [a + .3, 0, -.2]], pitch: [[z, 0], [z + .4, -.25]] }); luft(k);
+    const f = A(k, 'nils', [KN[0], KN[1], KN[2] - .05], nl), s = f.ppm / 400, u = H.gl((k.t - z) / (a - z)), rein = H.gl((k.t - a + .15) / .42), zu = [f.head[0] - 2 * s + 65 * rein, f.head[1] - 150 * s + 33 * rein], w = [k.p3(X - .3, Y, .7).x, k.p3(X - .3, Y, .7).y], c = [H.mix(w[0], zu[0], u), H.mix(w[1], zu[1], u) - Math.sin(Math.PI * u) * 230 * s];
+    if (!da) k.prop('d_hut', { at: [c[0], c[1] + 40 * s, 400 * s], s: 2, rot: -7 * rein, schatten: 0, shadow: 0 });
+    H.du(k, 21, [[.25, X, Y, 0], [.7, X, Y, .09]], { zu: [[0, [-2.5, -.3]], [a + .3, [-2.5, -.3]], [a + .8, [-2.5, .12]]], legs: [[0, 'stand'], [.25, 'zehen']], arms: [[0, 'd_hutB'], [a + .5, 'd_hutR']], greif: { L: { px: [c[0] - 78 * s, c[1] + 14 * s], k: [[a + .5, 1], [a + 1, 0]] }, R: { px: [c[0] - 30 * s - 125 * H.gl((k.t - a - .4) / .4), c[1] + 4 * s] } }, emo: [[0, 'determined'], [.5, 'neutral'], [a + .2, 'touched']], look: [[0, 0, 0], [z, 0, -.4], [a + .3, 0, -.2]], pitch: [[z, 0], [z + .4, -.25]] }); luft(k);
   });
   // 8  "Passt." Zwei Finger an die Krempe, Kopf ein bisschen schief. Trocken, 0,5 s
   S(4, L_, { ...F_('d_kantenils'), lead: .22 }, k => {
@@ -51,7 +52,7 @@ module.exports = (S, T) => {
   S(5, L_, { ...F_('d_kante'), lead: .62 }, k => {
     const e = k.w('ganze'); k.weg([0, .22, 'lin']); k.hand(3); k.sfx('stoff', .3, .6); k.sfx('diele', .36, .4);
     sitzN(k, { kopf: [[.2, 0], [.7, -46]], emo: 'smile', squash: [[.34, 0], [.42, -.02], [.6, 0]], look: [-.4, .2] });
-    H.du(k, 21, [[0, -1.72, -.18, .06], [.14, -1.72, -.24, .3, 'steig'], [.2, -1.72, -.34, .52, 'lin'], [.32, ...KD, 'fall']], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', swing: .25, schatten: 0, arms: [[0, 'balance'], [.36, 'stuetzen']], emo: [[0, 'neutral'], [.7, 'worried']], squash: [[.3, 0], [.4, .06], [.58, 0]], kopf: [[.5, 0], [e - .2, 0], [e + .2, 44]], look: [[0, 0, .3], [e - .3, 0, .4], [e - .1, .5, -.2]] }); luft(k);
+    H.du(k, 21, [[0, KD[0], KD[1], KD[2] - .12], [.13, KD[0], KD[1], KD[2] + .07, 'out'], [.26, ...KD, 'fall']], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', swing: .25, schatten: 0, arms: 'stuetzen', emo: [[0, 'd_strain'], [.24, 'neutral'], [.7, 'worried']], squash: [[.25, 0], [.33, .11], [.5, -.02], [.62, 0]], kopf: [[.5, 0], [e - .2, 0], [e + .2, 44]], look: [[0, 0, .3], [e - .3, 0, .4], [e - .1, .5, -.2]] }); luft(k);
   });
   // 10  Nils: weiss er. Kein Blick rueber, nur die Mundwinkel. 1 s
   S(6, L_, { ...F_('d_kantenils'), lead: .1 }, k => { k.weg([.2, .7, 'lin']); k.hand(2.5); sitzN(k, { emo: [[0, 'neutral'], [.8, 'smug']], kopf: [[0, 0], [1.1, 0], [1.6, -34]], look: [[0, 0, .3], [1.0, -.6, .2]] }); luft(k, 40); });
@@ -73,7 +74,7 @@ module.exports = (S, T) => {
   });
   // 15  Nils: behalt sie. Zeigt mit dem Daumen auf die andere an der Tuer
   S(11, L_, { ...F_('d_kantenils'), lead: .1 }, k => {
-    const m = k.w('Meine') - .1; k.weg([.1, .75, 'lin']); k.hand(2.5); sitzN(k, { kopf: -40, look: [-.3, .2], emo: [[0, 'neutral'], [m, 'smile']], arms: [[0, 'lap'], [m, { R: [.12, .9, 'relax'], L: [.8, -.02, 'point', 0, 'front'] }], [m + 1.0, 'lap']] }); luft(k, 40);
+    const m = k.w('Meine') - .1; k.weg([.1, .75, 'lin']); k.hand(2.5); sitzN(k, { kopf: -40, look: [-.3, .2], emo: [[0, 'neutral'], [m, 'smile']], arms: [[0, 'lap'], [m, { R: [.12, .9, 'relax'], L: [1.02, -.02, 'point', 0, 'front'] }], [m + 1.0, 'lap']] }); luft(k, 40);
   });
   // 16  DU sieht auf die Klinke, dreht sie, versteht den Satz jetzt anders. 1 s danach
   S([11, 'Eine'], L_, F_('d_kantedu'), k => {
