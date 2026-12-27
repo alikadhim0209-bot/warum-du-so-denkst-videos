@@ -1,0 +1,113 @@
+# „Rote oder grüne Tür?“ – Texte und Drehbuch (`rote-oder-gruene-tuer`)
+
+Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 1, Drehbuch und Testbilder. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
+
+**Titel:** Rote oder grüne Tür? Nur hinter einer kommst du raus.
+
+**Beschreibung**
+
+#WasWählstDu #Horrorgeschichte #AoderB
+
+Ronja will nur noch einen Karton aus dem Keller holen. Dann greift etwas durch die Latten und nimmt ihr Handy.
+
+Die Kellertür ist abgeschlossen. Eine Lampe nach der anderen geht aus. Am Ende des Gangs sind zwei Türen: Hinter der roten atmet jemand. Hinter der grünen klingelt ihr eigenes Handy.
+
+A: Rote Tür. B: Grüne Tür. Welche machst du auf?
+
+Abonnier „Was wählst du?“, dann entscheidest du auch beim nächsten Mal mit.
+
+Erfundene Geschichte, mit KI-Hilfe erstellt.
+
+**Tags (YouTube):** Was wählst du, Entscheide selbst, A oder B, rote oder grüne Tür, Keller Horror, Horror Animation, Horror Kurzfilm, Horrorgeschichte, Gruselgeschichte, interaktive Geschichte, Monster im Keller, Horror deutsch
+
+**Hashtags (TikTok):** #WasWählstDu #Horrorgeschichte #Keller #AoderB
+
+**Erster Kommentar:** Was hat Herr Kolb gerufen, als es ihn geholt hat? Und würdest du ihm trotzdem aufmachen? A oder B?
+
+**Vorschaubild (Idee):** Ronja von vorn zwischen den beiden Türen, links das Rot, rechts das Grün, die letzte Birne über ihr. Von oben hängt eine viel zu lange, blasse Hand ins Bild, die sie noch nicht sieht. Ohne Text oder nur „A“ und „B“ auf den Türen. Verrät keinen Ausgang.
+
+## Die Geschichte
+**Regel:** Das Wesen im Keller frisst Licht. Es dreht die Birnen heraus und schluckt sie. Danach glimmt es eine Weile in seinem Hals.
+**Frage:** Hinter Rot sitzt der Mann mit dem Schlüssel, der sie opfern wollte. Hinter Grün liegt ihr Handy, und dort bewegt sich etwas.
+
+| Frage | Grund, den man im Film sieht |
+|---|---|
+| Warum ist Ronja im Keller? | Sie zieht ein. Karton mit Aufschrift „RONJA · KELLER“ |
+| Warum kann sie nicht zurück? | Herr Kolb schließt von innen ab, hängt den Schlüssel an den Gürtel und wird mitsamt Schlüssel weggezogen |
+| Wie kommt das Handy hinter die grüne Tür? | Es leuchtet. Das Wesen reißt es rechts hinter die Latten, und das helle Viereck rast dort bis ans Gangende |
+| Warum klingelt es? | Juri war gerade dran, die Verbindung brach ab, er ruft zurück |
+| Warum gehen die Lampen aus? | Das Wesen dreht eine Birne nach der anderen heraus und isst sie |
+| Warum ist Kolb hinter der roten Tür? | Er wird links hinter die Latten gezogen, die linke Seite endet am Heizraum |
+
+Was dreimal vorkommt: **Birnen** (Kolb dreht sie ein, das Wesen heraus, die letzte am Schluss), **Kolbs pfeifender Atem** (an der Treppe, beim Wegziehen, hinter Rot), **das helle Handy** (Regal, hinter den Latten, unter der grünen Tür).
+
+## Figuren und Stimmen (Vorschläge, noch nichts erzeugt)
+| Figur | Aussehen | Stimme (ElevenLabs) |
+|---|---|---|
+| Ronja Adam, 28, neue Mieterin | dunkelblondes Haar, cremefarbener Strickpulli, petrolfarbene Hose, breites Kinn, wache graue Augen | Ela v.2, sonst Nadine |
+| Herr Kolb, 63, Hausmeister | schwer, graublauer Arbeitsanzug, Glatze mit Haarkranz, glatt rasiert, **linkes Auge milchig**, Schlüsselbund | Alexander |
+| Juri, 30, ihr Freund | nur aus dem Handy, blecherner Lautsprecher | Ben, sonst Julius |
+| Das Wesen | spricht nicht | nur Geräusche |
+
+Ava, Markus, Christian Plasa und Timo bleiben frei, sie gehören zu Folge 1.
+
+**Das Wesen (neue Idee):** Zu lange Arme, Haut grau und dünn wie Pergament. Es hat keine Augen, dort ist die Haut zugewachsen. Der Kiefer hängt weit herunter, die Zähne sind **gebogene Scherben von Glühbirnen**. Hat es eine Birne geschluckt, leuchtet sie orange durch den Hals und beleuchtet sein Gesicht von unten. Kein Blut.
+
+**Sprechtext:** 644 Zeichen (Ronja 397, Herr Kolb 187, Juri 60). Grenze 1.250.
+
+## Drehbuch
+Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der Decke, links und rechts Verschläge aus Latten. Am anderen Ende zwei Türen nebeneinander, **links Rot („Heizung“), rechts Grün („Fahrräder · Hof“)**.
+
+| Zeit | Bild | Handlung | Text | Ton |
+|---|---|---|---|---|
+| 0:00 | Ronjas Gesicht, halbnah durch die Latten. Hinter ihr weit der Gang | Sie hebt einen Karton an. Das Handy lehnt hell auf dem Querbalken, Akku rot bei 3 %. Weit hinten geht lautlos eine Lampe aus, sie merkt es nicht | **Juri:** Bist du immer noch im Keller? · **Ronja:** Nur noch der eine Karton. | Karton schabt, Rohre knacken, dünnes Quietschen wie eine Birne in der Fassung |
+| 0:03 | gleiches Bild, dann weit | **Schreck 1.** Ein langer blasser Arm schießt durch die Latten und packt das Handy. Ronja zuckt zurück, der Karton fällt | – | Schlag aus drei Schichten: Latte, Griff, ihr Schreckatem |
+| 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
+| 0:09 | von der Seite, mitlaufend | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
+| 0:11 | halbnah auf Tür und Hand | Hand von oben um die Klinke, Tür in 0,45 s auf. Davor steht schon Herr Kolb. **Kleiner Schreck** | – | Klinke, Türblatt, Atem weg |
+| 0:13 | beide, weit | Er kommt herein, die Birne beleuchtet sein milchiges Auge | **Kolb:** Um zehn schließ ich ab, Frau Adam. · **Ronja:** Da ist jemand drin! Der hat mein Handy! | pfeifender Atem |
+| 0:18 | nah auf Schloss, dann Gürtel | Er schließt **von innen** ab und hängt den Schlüssel an den Gürtel. Er wirkt nicht überrascht | **Kolb:** Dann lassen wir ihn mal nicht raus. | Schloss, Schlüsselbund |
+| 0:22 | halbnah Ronja, Kolb hinter ihr | Sie sieht ihn an, macht einen kleinen Schritt weg | **Kolb:** Weiß wer, dass Sie hier unten sind? · **Ronja:** Mein Freund. Wieso? | Stille wird enger |
+| 0:27 | weit | Zwei Birnen weiter wird es dunkel. Kolb nimmt eine neue Birne aus der Tasche und geht hin | **Kolb:** Nur eine lockere Birne. Zwanzig Jahre dreh ich die schon rein. | Quietschen der Fassung |
+| 0:34 | von unten auf die Fassung | Seine Hand dreht die Birne ein, es wird hell. **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger | – | völlige Stille, dann Schlag |
+| 0:36 | halbnah, dann weit | Der Arm reißt Kolb nach **links** hinter die Latten. Er zeigt auf Ronja | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
+| 0:40 | halbnah an der Kellertür | Sie zieht an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
+| 0:45 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
+| 0:51 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die Birnen aus, eins, zwei, drei | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
+| 0:57 | weit, zwei Sekunden | Gangende. Zwei Türen, links Rot, rechts Grün, darüber die letzte Birne | – | nur Herzrasen und Atem |
+| 1:00 | halbnah links | Ohr an der roten Tür. Drinnen pfeift ein Atem wie der von Kolb. Als sie fragt, hört er auf. Darunter ein zweiter, viel tieferer | **Ronja:** Herr Kolb? Sind Sie das? | Pfeifatem, stockt, tiefes Brummen (Heizkessel oder nicht?) |
+| 1:07 | halbnah rechts | Es klingelt hinter Grün. Licht flackert unter der Tür. Ein Papier am Boden bewegt sich im Luftzug | **Ronja:** Mein Handy! Das ist Juri! Und da kommt Luft durch. Da geht es raus. | Klingeln durch Holz, Luftzug |
+| 1:13 | nah auf den Türspalt | Ein Schatten zieht langsam durch das Licht, hin und zurück | **Ronja:** Aber wer steht da? | leises Drehen, wie ein Rad |
+| 1:17 | weit, beide Türen, Ronja in der Mitte zum Zuschauer | Hinter der Kamera erlischt die vorletzte Birne, ihr Gesicht wird dunkler. Karte **A „Rote Tür“** erscheint | **Ronja:** Hinter Rot ist der Schlüssel. Und der Mann, der mich opfern wollte. | Herzrasen |
+| 1:23 | gleich, etwas näher | Karte **B „Grüne Tür“** erscheint | **Ronja:** Hinter Grün ist mein Handy. Und irgendwas bewegt sich da. | Klingeln |
+| 1:28 | gleich | „Schreib A oder B in die Kommentare!“, Balken läuft ab | **Ronja:** Es ist gleich dunkel! Welche Tür? | Herzrasen schneller |
+| 1:33 | gleich, Karten weg | Klingeln und Atem hören gleichzeitig auf. Alles wird still. Von oben senken sich lange Finger um die letzte Birne | – | alles klingt weich aus, eine Sekunde Stille, dann ein Quietschen |
+| 1:35 | halbnah, eine Einstellung | Dunkel bis auf Rot und Grün. Hinter ihrer Schulter glimmt langsam ein Hals auf. Das Gesicht hängt kopfüber direkt neben ihr. Sie dreht den Blick. **Schreck 4, der stärkste:** Es schnappt mit aufgerissenem Kiefer nach vorn, auf die Kamera zu. Letztes Bild: das Maul voller Glas, von innen beleuchtet | – | stärkster Schlag, klingt ganz aus |
+
+Kein schwarzer Schluss. Rund 98 Sekunden, dann beginnt das Video von vorn.
+
+## Hinweise (alle vor der Wahl zu sehen oder zu hören)
+| | Dafür | Dagegen |
+|---|---|---|
+| **A, Rot** | Der Pfeifatem gehört Kolb, er lebt. Er hat den Schlüssel. Er wurde nach links gezogen, dort liegt der Heizraum | Er schloss von innen ab und war nicht überrascht. „Weiß wer, dass Sie hier unten sind?“ „Nimm sie!“ Sein Atem hört auf, als sie fragt. Sein milchiges Auge |
+| **B, Grün** | Das Handy ist Hilfe. Schild „Hof“, Luftzug: dort geht es hinaus | Das Wesen hat das Handy dorthin gebracht, und es wird von Licht angezogen. Akku 3 %. Jemand oder etwas bewegt sich im Licht |
+
+## Fortsetzungen (Skizzen)
+**A, Rote Tür.** Herr Kolb sitzt unverletzt zwischen Hunderten leerer Birnenschachteln. Er gibt ihr sofort den Schlüssel, und sie begreift nicht, warum. „Zwanzig Jahre füttere ich es“, sagt er. „Wenn keine Birne mehr da ist, nimmt es das Nächste, was glänzt.“ Er tippt an sein milchiges Auge. In der Schachtel liegt noch genau eine Birne. Er dreht sie in die Lampe über Ronja, geht hinaus und schließt ab: Der Schlüssel in ihrer Hand ist für den Schrank mit dem Nachschub, und der ist leer. Draußen sagt er leise: „Jetzt sind Sie dran.“
+
+**B, Grüne Tür.** Ein Fahrradraum, niemand da. Der Schatten war nur ein Rad, das sich im Luftzug dreht. Hinten steht die Hoftür einen Spalt offen, Ronja lacht vor Erleichterung und hebt das Handy auf. Juri fragt: „Wo bist du?“, und ihr Gesicht wird hell vom Bildschirm. Da fällt ihr ein, was das Wesen frisst. Hinter ihr glimmt ein Hals auf. Sie ruft: „Leg nicht auf, Juri!“, wirft das leuchtende Handy in die Ecke und rennt. Das Wesen springt dem Licht nach, sie ist im Hof. Dann geht über ihr die Hoflampe an, mit Bewegungsmelder.
+
+## Geräusche
+**Aus der Sammlung** (`klaenge/KATALOG.json`): klinke_1, klinke_2, klinke_ruettelt, schluessel_dreht, schluesselbund_1 bis 3, riegel_1, tuer_knarrt, stahltuer_1, schritt_stein_1 bis 4, rennen_1, stoff, papier, atem_frau, atem_mann, telefon_klingelt, handy_vibriert, erschrecken_1 bis 3, koerper_faellt_1, stuhl_1 (Karton schabt), glas_zerbricht_2 (nur leise unter das Knirschen), faust_tuer_1, wind, wassertropfen_1, drone_dunkel, spannung_steigt, sog_schnitt_1, schlag_tief, schreck.
+**Aus der großen Sammlung:** mensch-herzrasen_handy, mensch-herzschlag_handy. Die Liste dort konnte dieser Chat nicht lesen, sie muss vor dem Ton abgeglichen werden.
+
+**Fehlt vermutlich, einzeln (6):**
+1. Glühbirne dreht sich quietschend in der Fassung (heraus und hinein)
+2. Glas wird im Mund zerkaut und geschluckt, ganz nah
+3. pfeifender Atem eines älteren Mannes, dazu das Stocken
+4. sehr tiefer Atem hinter Holz, halb Heizkessel
+5. Schnappen und Luftstoß des Wesens für den letzten Schreck
+6. Fahrradrad dreht langsam aus
+
+## Abgrenzung
+Keller gab es nur in „Klassentreffen“ (Schule, Stuhl im Keller). Zwei Türen gibt es im Drehbuch „An beiden Türen“, dort steht vor beiden dieselbe Frau. Hier gibt es keinen Doppelgänger, keine nachgemachte Stimme und keine Ich-Kamera.
