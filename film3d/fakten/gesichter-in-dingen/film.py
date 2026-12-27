@@ -73,9 +73,34 @@ def knuell(r, m, seed, loc=(0, 0, 0), gr=(1, 1, 1), falten=.24, sub=5):
     setze(o, v); return o
 # ================================================================= the machine
 MZ = .385; MR = .150; KX, KZ = .178, .742             # mouth: middle height, clear radius; eyes (knobs)
+def gebraucht(m, dreck='#a8895f', k=.75, rau=(.22, .52)):
+    """years of use on a painted surface: yellowed patches, run marks downwards, grime near the floor, uneven gloss"""
+    if m.get('alt'): return m
+    m['alt'] = 1; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); g = N('ShaderNodeTexCoord'); I = p.inputs['Base Color']; alt = I.links[0].from_socket if I.links else None; fa = tuple(I.default_value)
+    def rausch(sk, de, vec=None, von=.5, bis=.75):
+        a = N('ShaderNodeMapping'); a.inputs['Scale'].default_value = vec or (1, 1, 1); L(g.outputs['Object'], a.inputs[0]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = sk; n.inputs['Detail'].default_value = de; L(a.outputs[0], n.inputs['Vector']); r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = von; r.inputs['From Max'].default_value = bis; L(n.outputs[0], r.inputs[0]); return r.outputs[0]
+    def rech(op, a, b):
+        q = N('ShaderNodeMath'); q.operation = op; q.use_clamp = True
+        for i, v in enumerate((a, b)): (L(v, q.inputs[i]) if hasattr(v, 'node') else setattr(q.inputs[i], 'default_value', v))
+        return q.outputs[0]
+    sx = N('ShaderNodeSeparateXYZ'); L(g.outputs['Object'], sx.inputs[0]); u = N('ShaderNodeMapRange'); u.inputs['From Min'].default_value = -.20; u.inputs['From Max'].default_value = -.41; L(sx.outputs[2], u.inputs[0])
+    w = rech('ADD', rech('MULTIPLY', rausch(5, 5), .45), rech('MULTIPLY', rausch(6, 4, (7, 7, .5), .52, .74), .42)); w = rech('ADD', w, rech('MULTIPLY', u.outputs[0], rausch(16, 6, None, .30, .70))); w = rech('ADD', w, rech('MULTIPLY', rausch(120, 2, None, .68, .74), .5))
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; A, B = [q for q in mx.inputs if q.type == 'RGBA'][:2]; A.default_value = fa; B.default_value = (*rgb(dreck), 1); L(rech('MULTIPLY', w, k), mx.inputs[0])
+    if alt: L(alt, A)
+    L(next(q for q in mx.outputs if q.type == 'RGBA'), I); r = N('ShaderNodeMapRange'); r.inputs['To Min'].default_value = rau[0]; r.inputs['To Max'].default_value = rau[1]; L(rausch(9, 6, None, .35, .65), r.inputs[0]); L(r.outputs[0], p.inputs['Roughness']); return m
+def macke(ort, gr, m, seed, ebene='xz', d=.0006):
+    """chipped spot: small ragged flake lying on a surface"""
+    r = random.Random(seed); n = 11; P = [(math.cos(2*math.pi*i/n)*gr*r.uniform(.55, 1.2), math.sin(2*math.pi*i/n)*gr*r.uniform(.35, .95)) for i in range(n)]; return kern._mesh('macke', np.array([(ort[0]+a, ort[1]-d, ort[2]+b) for a, b in P]), [tuple(range(n))], m)
+def riss(P, m, b=.0009, seed=1):
+    """hair crack in a tile"""
+    r = random.Random(seed); Q = [P[0]]
+    for a, c in zip(P, P[1:]):
+        for i in range(1, 7): Q.append((a[0]+(c[0]-a[0])*i/6+r.uniform(-.0022, .0022), a[1], a[2]+(c[2]-a[2])*i/6+r.uniform(-.0022, .0022)))
+    return schlauch(Q, b, m)
 def maschine(t, ruettel=1., hoch=lambda f: 1., licht=1., dreh_v=15.):
     """washing machine without brand, 60 x 58 x 85 cm; returns the rocking group"""
     import bpy; we = mat('m_lack', '#dfe5e8', .26, lack=.6, relief=.02, korn=9); pa = mat('m_blende', '#54636e', .34, lack=.3, relief=.04, korn=300); ch = mat('m_chrom', '#d5dbe0', .16, metall=1.); du = mat('m_dunkel', '#15181b', .4); gu = mat('m_gummi', '#3b4146', .55, relief=.1, korn=60); st_ = mat('m_trommel', '#4b5358', .36, metall=1., relief=.05, korn=30); hell = mat('m_ring', '#f7f6f1', .3, lack=.5); sw = mat('m_knopf', '#121417', .22, lack=.9)
+    gebraucht(we); gebraucht(pa, '#8d8a80', .5, (.28, .60)); rost = mat('m_rost', '#6b3a22', .9, relief=.5, korn=400, fleck=.6, fleck_farbe='#2e2623')
     A = []; k = box((.60, .58, .82), (0, .29, .435), we, r=0, name='gehaeuse'); fase(k, .016, 4); lo = zyl(.172, .5, (0, .0, MZ), we, 'y', n=96); bohren(k, lo); k.modifiers.move(k.modifiers.find('loch'), 0); A += [k, lo]
     A += [box((.602, .012, .135), (0, -.003, .772), pa, .005), box((.602, .60, .022), (0, .288, .857), we, .008), box((.56, .52, .03), (0, .29, .03), du, .004)]+[zyl(.024, .032, (x, y, .016), gu, n=24) for x in (-.24, .24) for y in (.06, .52)]
     for s in (-1, 1):                                                             # knobs: chrome bezel, pale scale ring, dark grip
@@ -85,6 +110,7 @@ def maschine(t, ruettel=1., hoch=lambda f: 1., licht=1., dreh_v=15.):
         A += [box((.0035, .002, .010), (s*KX+.0425*math.sin(a), -.0160, KZ+.026+.0425*math.cos(a)), mat('m_strich', '#7d878e', .5), 0) for a in np.linspace(0, 2*math.pi, 12, endpoint=False)]
         for q in A[-12:]: q.rotation_euler.y = math.atan2(q.location.x-s*KX, q.location.z-KZ-.026)
         A.append(box((.004, .003, .013), (s*KX+.012, -.0455, KZ+.026+.013), mat('m_marke', '#f2f4f5', .4), .001)); A[-1].rotation_euler.y = math.radians(42)
+    A += [macke(o_, g_, rost, i) for i, (o_, g_) in enumerate((((-.283, 0, .052), .010), ((-.262, 0, .034), .006), ((.288, 0, .300), .005), ((.272, 0, .038), .009), ((-.289, 0, .560), .0045), ((.140, 0, .640), .0035), ((-.220, 0, .180), .0030), ((.030, 0, .036), .005)))]
     A += [box((.170, .014, .092), (0, -.008, .766), we, .006), box((.105, .012, .022), (0, -.013, .748), du, .006), box((.110, .010, .010), (0, -.018, .761), ch, .004)]      # detergent drawer = nose
     A += [box((.014, .006, .007), (x, -.012, .722), mat('m_led%d' % i, c, .3, leucht=l), .002) for i, (x, c, l) in enumerate(((-.105, '#ffb43a', 5.), (.105, '#59d98a', 1.)))]
     A += [box((.13, .008, .085), (.205, -.002, .095), we, .004), box((.03, .006, .012), (.205, -.007, .122), du, .002)]
@@ -115,6 +141,11 @@ def raum(t, tuer=False, flackern=1.):
     import bpy; rng = random.Random(4); wa = kacheln('wandkachel', '#8fb9b6', '#7fadab', '#d9ddd6', .10, .10); wo = mat('putz', '#c9bfa8', .9, relief=.35, korn=14, fleck=.45, fleck_farbe='#a99c84'); bo = kacheln('boden', '#6d5a4d', '#7d6656', '#3c3631', .20, .20, 'xy', .16, .5); hz = M('holz'); ro = mat('kupferrohr', '#c47a4c', .32, metall=1., relief=.1, korn=25, fleck=.3); wr = mat('weissrohr', '#dcdcd4', .45, relief=.05, korn=20)
     box((3.4, 3.6, .1), (0, -1., -.05), bo, 0); box((3.4, .1, 1.5), (0, .71, .75), wa, 0); box((3.4, .1, 1.2), (0, .72, 2.1), wo, 0); box((3.4, .022, .028), (0, .655, 1.51), mat('borte', '#2f6f72', .25, lack=.6), .008); box((3.4, 3.6, .1), (0, -1., 2.65), wo, 0)
     for s in (-1, 1): box((.1, 3.6, 1.5), (s*1.60, -1., .75), kacheln('wandkachel_s', '#8fb9b6', '#7fadab', '#d9ddd6', .10, .10, 'yz'), 0); box((.1, 3.6, 1.2), (s*1.61, -1., 2.1), wo, 0)
+    # worn tiles: replaced ones in a slightly different green, hair cracks, chipped corners with pale clay
+    for i, (a_, b_) in enumerate(((-6, 11), (4, 13), (-3, 14), (6, 9), (-8, 8), (1, 12))): box((.0955, .006, .0955), ((a_+.5)*.10, .6585, (b_+.5)*.10), gebraucht(mat('ersatz%d' % (i % 3), ('#9cc0b4', '#86b3b8', '#a3bfb0')[i % 3], .22, lack=.4), '#8a7f68', .5), .002)
+    dk = mat('riss', '#4a4a42', .9); ton = mat('scherbe', '#c9b79a', .95, relief=.6, korn=300)
+    for i, P in enumerate((((-.47, .6595, 1.20), (-.43, .6595, 1.25), (-.412, .6595, 1.30)), ((-.60, .6595, .70), (-.55, .6595, .66), (-.50, .6595, .60)), ((.61, .6595, 1.30), (.65, .6595, 1.36), (.70, .6595, 1.38)))): riss(P, dk, seed=i)
+    for i, (x, z, g_) in enumerate(((-.40, 1.20, .011), (.30, 1.20, .008), (.20, .90, .009), (-.50, 1.00, .012), (.10, 1.40, .007), (.60, 1.10, .010))): macke((x+.006, .6595, z-.006), g_, ton, 40+i)
     # pipes, valve, sockets
     schlauch([(-.62, .60, 2.6), (-.62, .60, 1.18), (-.60, .60, 1.12), (-.42, .60, 1.10), (1.55, .60, 1.10)], .013, ro); schlauch([(-.70, .60, 2.6), (-.70, .60, .1)], .026, wr); [zyl(.019, .03, (x, .60, 1.10), ro, 'x', n=24) for x in (-.2, .55)]; [box((.02, .06, .05), (x, .63, 1.10), M('stahl_matt'), .005) for x in (-.3, .8)]
     schlauch([(.44, .59, 1.10), (.44, .58, 1.02), (.42, .55, .97), (.36, .53, .80), (.30, .60, .66)], .012, mat('schlauchgrau', '#8a9196', .5, relief=.2, korn=90)); v = [zyl(.012, .05, (.44, .57, 1.10), M('messing'), 'y', n=24)]; rd = mat('ventilrot', '#c9261e', .35, lack=.5); schlauch([(.44+.030*math.cos(a), .535, 1.10+.030*math.sin(a)) for a in np.linspace(0, 6.28, 10, endpoint=False)], .006, rd, zyklisch=True); [box((.056, .006, .008), (.44, .535, 1.10), rd, .002), box((.008, .006, .056), (.44, .535, 1.10), rd, .002)]
@@ -357,7 +388,7 @@ class Laub:
         s.T = np.array(q); m = len(q); P = np.empty((0, 3))
         while len(P) < n:
             c = r.uniform((-1.25, -.62, .02), (1.25, .15, 2.35), (n*3, 3)); d = (c[:, 0]/1.25)**2+((c[:, 2]-1.0)/1.4)**2; b = r.uniform(size=len(c)); v = -.30-.24*np.sqrt(np.maximum(0, 1-d))+.10*np.sin(c[:, 0]*7+c[:, 2]*5); P = np.concatenate([P, c[(d < 1.0) & (c[:, 1] > v) & (c[:, 1] < v+.34) & (b < 1.05-.35*d)]])
-        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n)
+        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n); s.br = r.uniform(.72, 1.28, n)[:, None]; s.ro = r.uniform(-.4, 2.6, n)[:, None]; s.sb = r.normal(0, .16, n)[:, None]
         x, z = s.P[:, 0]-AST.x, s.P[:, 2]-(AST.z+.07); s.nah = np.exp(-((x/.27)**2+(z/.30)**2)**1.6); l = np.hypot(x, z)+1e-6; s.weg = np.stack([x/l, np.full(n, .25), z/l], 1)
         me = kern._mesh('laub', np.zeros((n*m, 3)), [[i*m+q for q in f] for i in range(n) for f in F], None); s.o = me; ma_, nt, p, N, L = _neu('blatt'); at = N('ShaderNodeAttribute'); at.attribute_name = 'ton'; rp = N('ShaderNodeValToRGB'); e = rp.color_ramp.elements; C = ('#24451f', '#3d6a2b', '#6d8f35', '#b48a2c')
         e[0].color = (*rgb(C[0]), 1); e[1].color = (*rgb(C[3]), 1); [setattr(e.new(p_), 'color', (*rgb(c), 1)) for p_, c in ((.4, C[1]), (.82, C[2]))]; L(at.outputs['Fac'], rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .38; p.inputs['Transmission Weight'].default_value = 0; out = next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL'); tl = N('ShaderNodeBsdfTranslucent'); L(rp.outputs[0], tl.inputs[0]); mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); me.data.materials.append(ma_)
@@ -365,7 +396,7 @@ class Laub:
     def lage(s, zeit, wind, auf, stoss=0.):
         """wind 0..1 from the left in gusts, auf = curtain in front of the knothole, stoss = push from the bird"""
         w = wind*(.55+.45*np.sin(zeit*1.9-s.P[:, 0]*2.2+s.P[:, 2]*.8)); zi = np.sin(zeit*6.5*s.fr+s.ph); P = s.P+s.weg*(s.nah*(auf*.23+stoss*.12))[:, None]; h = s.P[:, 2]/2.2; P = P+np.stack([.075*w*h+.012*wind*zi, .010*wind*np.sin(zeit*4*s.fr+s.ph), -.012*w], 1)
-        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
+        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; u_ = s.T[None, :, 2]; T = np.stack([T[..., 0]*s.br+s.sb*u_**2*s.g[:, None], T[..., 1]*s.ro, T[..., 2]], -1); c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
         c_, s_ = np.cos(k)[:, None], np.sin(k)[:, None]; Y, Zz = Y*c_-Zz*s_, Y*s_+Zz*c_; c_, s_ = np.cos(a)[:, None], np.sin(a)[:, None]; X, Zz = X*c_-Zz*s_, X*s_+Zz*c_; setze(s.o, (np.stack([X, Y, Zz], -1)+P[:, None]).reshape(-1, 3))
 def wald(t, nacht=False):
     """edge of the forest at dusk: old beech with a knothole, bush, mist, trunks behind"""
