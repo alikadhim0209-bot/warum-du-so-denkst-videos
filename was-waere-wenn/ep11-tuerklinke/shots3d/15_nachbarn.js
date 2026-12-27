@@ -206,7 +206,7 @@ module.exports = (S, T) => {
   const hand = (k, t, von, an) => ({ hand: 'L', an: [[von, 0], [an, 1]] });
   S([9, 'steckst'], 'e11_flur_tk', f('flur_tk_c_klinke'), k => {
     const z = k.w('Klinke') + .3; k.weg([0, .45, 'lin']); k.hand(3, .8); k.sfx('klinke_einstecken', z, 1, { dist: 1.5 }); k.sfx('stoff', .1, .3);
-    const t = kammer(k, { klinke: [[z - .12, 0], [z, 1, 'lin']] });
+    dutuer(k, { auf: .8, oeffnet: 'innen' }); const t = kammer(k, { klinke: [[z - .12, 0], [z, 1, 'lin']] });
     t.figur('du', { welt: [[0, KX - .16, KY + .16], [.35, KX, KY, 'sanft']], blick: -14, ruhig: true, talk: false, sp: { aermel: 3 }, legs: [[0, 'walk'], [.35, 'stand']], arms: { L: [.2, .5, 'pinz', 0, 'front', undefined, .5], R: UNTERM }, hold: k.t < z - .1 ? { R: PAKET, L: { p: 'klinke' } } : { R: PAKET }, greif: hand(k, t, .3, z - .15), emo: [[0, 'worried'], [z, 'determined']], look: [0, .4] }); t.davor();
   });
 
@@ -221,7 +221,7 @@ module.exports = (S, T) => {
   S([9, 'Und', 2], 'e11_flur_tk', f('flur_tk_c_klinke'), k => {
     const den = k.w('denkst'); k.weg([.45, .85, 'lin']); k.hand(2.5, .7);
     [den + .05, den + .42, den + .78].forEach((q, i) => k.sfx('schritte_flur', q, .35 + i * .1, { dist: 8 - i, dauer: .35, dumpf: .5 - i * .06 })); k.sfx('atem', den - .1, .5, { dist: 1.5 });
-    const t = kammer(k, { klinke: 1, druck: [[k.d - .18, 0], [k.d, .8, 'lin']] });
+    dutuer(k, { auf: .8, oeffnet: 'innen' }); const t = kammer(k, { klinke: 1, druck: [[k.d - .18, 0], [k.d, .8, 'lin']] });
     t.figur('du', { welt: [KX, KY], blick: -14, kopf: [[0, 26], [.4, 0]], ruhig: true, talk: false, sp: { aermel: 3 }, arms: { L: [.2, .5, 'fist', 0, 'front', undefined, .5], R: UNTERM }, hold: { R: PAKET }, greif: { hand: 'L', an: 1 }, emo: [[0, 'worried'], [den - .15, 'sleep']], look: [0, 0], pitch: [[den - .1, 0], [den + .3, .12]], squash: [[den, 0], [den + .5, -.03]] }); t.davor();
   });
 
