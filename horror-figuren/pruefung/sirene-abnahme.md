@@ -1,17 +1,22 @@
-# Der Mast im Wald: Abnahme nach FEHLERLISTE.md
+# Der Mast im Wald: Abnahme nach FEHLERLISTE.md (Nr. 1 bis 55)
 
-Geprüft: `sirene.mp4` in diesem Commit, 2:10, am 27.12. Ganzer Film mit rund 4 Bildern je Sekunde angesehen, auffällige Stellen groß. Zeiten in Sekunden.
-Ergebnis: **keine Nummer mehr offen.** Nr. 35 bleibt absichtlich so. Die 7 anderen Nummern aus der letzten Prüfung (3, 12, 14, 19, 21, 31, 39) sind erledigt.
+Geprüft: `sirene.mp4` in diesem Commit, 2:10, am 27.12. Ganzer Film mit 2 Bildern je Sekunde angesehen, dazu die Einstellungen mit großen Händen und Gesichtern mit 8 Bildern je Sekunde, auffällige Stellen groß. Zeiten in Sekunden.
+Ergebnis: **keine Nummer mehr offen.** Nr. 35 bleibt absichtlich so.
+
+Bei dieser Abnahme noch gefunden und behoben:
+- 92,1–95,3: Jettes Mund wirkte fast wie ein Lächeln (Nr. 21). Mundwinkel jetzt unten.
+- 87,7: Funkgerät war nach der Flucht einfach am Mund. Jetzt zieht sie es sichtbar aus der Tasche (Nr. 54).
+- 97,0: Funkgerät war nach dem Schnitt sofort weg. Jetzt steckt sie es am Bildrand weg, dazu ein leises Klicken (Nr. 54).
 
 ## Alle Nummern
 
 | Nr. | Ergebnis | Stelle und Bemerkung |
 |---|---|---|
 | 1 | gut | Lampe, Funkgerät, Hand am Mund (99,4–102,4), Hand auf der Brust (76,4–79,6) |
-| 2 | gut | Lampe und Funkgerät im ganzen Film, groß bei 11,5–13,3 und 92,1–96,9 |
+| 2 | gut | Lampe und Funkgerät im ganzen Film mit 8 Bildern je Sekunde. Finger greifen herum, der Daumen drückt beim Sprechen und hebt beim Zuhören |
 | 3 | gut | Mann im Dorf zeigt mit ausgestrecktem Zeigefinger, 118,9–120,5 |
 | 4 | kommt nicht vor | kein Handy |
-| 5 | gut | Lampenarm 68,5–69,3, Rennen 82,3–87,5 |
+| 5 | gut | Lampenarm: Ellbogen liegt am Körper, in allen Einstellungen |
 | 6 | gut | beide Arme durchgehend verbunden |
 | 7 | gut | groß bei 11,5–13,3 und 92,8–94,3 |
 | 8 | gut | Hand am Mund und auf der Brust liegt auf |
@@ -26,8 +31,8 @@ Ergebnis: **keine Nummer mehr offen.** Nr. 35 bleibt absichtlich so. Die 7 ander
 | 17 | gut | am Stamm 87,6–103,3 |
 | 18 | gut | keine Sprünge gefunden |
 | 19 | gut | 125,3–130,4: Arme hoch, zurückweichen, die Frau rechts stolpert |
-| 20 | gut | alle verschieden, Augenringe nur beim Mann im Dorf |
-| 21 | gut | 89,4–89,6 und die Nahaufnahme am Funkgerät 92,1–94,4: Mundwinkel unten, kein Lächeln mehr |
+| 20 | gut | alle verschieden, Augenringe nur beim Mann im Dorf. Schwarze Striche und Bögen an Schläfe und Wange sind weg |
+| 21 | gut | 92,1–95,3 neu: Mundwinkel unten, kein Lächeln |
 | 22 | gut | gemessen: Lippen zu 31 von 31, Mund offen 101 von 101, Versatz 10 ms |
 | 23 | gut | ab 95,4: laufen durchscheinend herunter, bleiben als Spuren. Sie tropfen nicht vom Kinn ab |
 | 24 | gut | 103,4–105,9 und 125,3–130,4 |
@@ -38,19 +43,27 @@ Ergebnis: **keine Nummer mehr offen.** Nr. 35 bleibt absichtlich so. Die 7 ander
 | 29 | kommt nicht vor | keine Spiegelung einer Person |
 | 30 | kommt nicht vor | das Auto fährt nicht |
 | 31 | gut | Sirenendach steht auf vier Streben, 109,5–111,4 |
-| 32 | gut | Karte 5,7, Zettel 20,5, Kabel 26,7, Loch 47,4, Nagel 69,4, Funkgerät 92,1 |
-| 33 | kommt nicht vor | kein Blut, keine Trümmer |
-| 34 | gut | Regen, Nebel und Atemwolken |
+| 32 | gut | Karte 5,7 (Finger auf dem roten Kreuz), Zettel 20,5, Kabel 26,7, Loch 47,4, Nagel 69,4, Funkgerät 92,1 |
+| 33 | gut | kein Blut. Das Loch vom Finger bleibt in der Einstellung sichtbar, 72,0–72,5 |
+| 34 | gut | Regen läuft jetzt ab 73 und im Dorf durchgehend, dazu Nebel, Atemwolken, Staub und fallende Erdklumpen |
 | 35 | **bleibt so** | nahe Einstellungen folgen aufeinander. Entscheidung des Horror-Chats: Der Nutzer wollte die Kamera in diesem Film behalten |
 | 36 | gut | Wald und Dorf. An der Wand des Mannes hängt jetzt ein richtiges Bild (See und Berge) |
 | 37 | gut | nichts Falsches gesehen |
 | 38 | gut | neu animiert: Wort für Wort, gesprochenes Wort farbig und größer. Verdeckt kein Gesicht. Bei 21,3–21,8 liegt die Schrift kurz auf dem Kleingedruckten des Zettels |
 | 39 | gut | kein Standbild, kein Schwarzbild. Türrahmen, Fensterrahmen, Baum bei 85,17 und Zacken an der Jacke behoben |
 | 40 | gut | `film/herzpruefe.py` bestanden. Zwischen den Sätzen bei 25–31, 34–35, 54–61, 69–71 und 74–76 s stärker, unter „Ich bin hier oben“ 3 dB leiser |
-| 41 | gut | +7,3 / +6,1 / +6,6 / +8,8 dB, letzter der stärkste |
-| 42 | gut | 79 Geräusche gemessen, 2 Atemzüge beim Losrennen (82,3 und 83,0) um 0,12 und 0,05 s versetzt |
-| 43 | gut | Stimme mindestens 9 dB über dem Hintergrund. Nur gemessen, nicht mit Spracherkennung geprüft |
+| 41 | gut | +7,3 / +6,2 / +6,7 / +8,9 dB, letzter der stärkste, davor je mindestens 1,2 s Stille |
+| 42 | gut | 90 Geräusche gemessen, 89 gefunden. Kleine Abweichungen: Tasche 45,7 (0,07 s), Schritte 72,6 und 85,8 (0,04 und 0,11 s), Atem 82,3 (0,12 s). Atem 86,2 geht im Rennen unter |
+| 43 | gut | alle 26 Sätze mit Spracherkennung nachgehört: kein Wort fehlt, nichts abgeschnitten. Das kleine Programm verhört sich bei Namen und bei „oben“ (62,2), das große versteht „oben“ richtig |
 | 44 | gut | nur ElevenLabs. Der Mast benutzt absichtlich Jettes und Martens Stimme, das ist die Geschichte |
 | 45 | gut | der Mast ahmt Stimmen nach und lockt Menschen heraus |
 | 46 | gut | Schluss 125,3–130,4 |
 | 47 | kommt nicht vor | kein altes Video |
+| 48 | gut | Haare und Kleidung hängen nach unten, niemand hängt kopfüber |
+| 49 | kommt nicht vor | niemand fährt |
+| 50 | gut | Ohren mit Muschel, von der Seite bei 11,0, 98,0 und 121 |
+| 51 | gut | Jette blau mit Leuchtstreifen, Marten rot gestreifter Bademantel, Frau hellblau, Mann links gelb und grau |
+| 52 | gut | Heulen, Ruf aus dem Wald und Mast sind zu hören. Das Heulen bei 31,8 kommt zuerst allein, der Satz dazu erst ab 34,4 |
+| 53 | gut | gemessen: kein Blitzen. Der wackelnde Lichtkegel ändert höchstens 15 % des Bildes |
+| 54 | gut | Tabelle in `pruefung/sirene-logik.md`, neu durchgegangen |
+| 55 | gut | alle 16 Punkte aus der Prüfung behoben. Grenze: Es bleibt ein gezeichneter Stil, flache Schattenkanten im Gesicht gehören dazu |

@@ -36,7 +36,7 @@ sf_ = lambda t0, d, lo=250, hi=4500: norm(filt(st('stoff', t0, t0 + d, .05, min(
 for t, t0, d, g, p in ((.05, .8, .5, .045, 0), (a('J1', .12), .9, .45, .05, -.1), (a('J4', -.05), .3, .5, .045, 0), (T1 + .02, .8, .5, .10, 0), (a('J8', -.10), .9, .4, .05, .1), (a('J9', -.02), .5, .5, .05, 0), (a('J10', .55), .9, .3, .05, .1), (a('GERAET', .40), .85, .45, .06, 0), (T3, .7, .5, .06, 0), (a('SIEHT', .28), .8, .45, .10, 0), (a('STARR', .66), .7, .5, .09, 0)): leg(fx, t, sf_(t0, d), g, p)
 tr(a('GERAET', .84), ab('riegel_2', .22, 300, 6000, .12), .09, 'Geraet liegt umgedreht in der Hand')
 tr(a('TROPFEN', .62), ab('wassertropfen_1', .35, 200, 7000, .2), .17, 'Tropfen auf die Wange', -.15)
-for t, n in ((w('J1', 4, .28), 'Funkgeraet aus der Tasche'), (w('J7', 5, .62), 'Funkgeraet in die Tasche')): leg(fx, t - .18, sf_(.8, .45), .06, .1); tr(t, ab('riegel_2', .16, 400, 5000, .09), .05, n, .1)
+for t, n in ((w('J1', 4, .28), 'Funkgeraet aus der Tasche'), (w('J7', 5, .62), 'Funkgeraet in die Tasche'), (a('TROPFEN', .19), 'Funkgeraet in die Tasche')): leg(fx, t - .18, sf_(.8, .45), .06, .1); tr(t, ab('riegel_2', .16, 400, 5000, .09), .05, n, .1)
 # ---- Schritte: jeder genau auf dem Bild; die Riesenschritte beben
 S_ = Schritte(KL); L = [q for q in json.load(open(B + '/schritte.json')) if 'jette' in q[1]]; EV += S_.setze(fx, L, boden='kies', laut=.075)
 RS = norm(filt(k('riesenschritt_wald_1'), 28, 6000)); RS = RS[max(0, int((anschlag(RS) - .02)*SR)):]; RS = norm(rand(RS[:int(2.2*SR)], .002, 1.0))
