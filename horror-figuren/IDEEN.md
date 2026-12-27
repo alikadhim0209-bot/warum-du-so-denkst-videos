@@ -26,6 +26,8 @@ Nachahmer, 27.12., 20 Uhr: Ali findet ihn „ganz gut“, will aber alle Fehler 
 
 Beerdigung, 27.12., 20 Uhr: Ali will viele kleine Fehler behoben, Funkgeräte richtig gehalten, echte Erde, natürliche Menschen. 19 Fundstellen geschickt, läuft in claude/kurz-eigenesgrab. Kein Ja zum Einplanen. „Ihr Onkel isst nichts“: gültig ist jetzt `5b96fc55f2df7769f781c1dfc26a3a796ed874cc/horror-figuren/gast.mp4` (Lampen flackern nicht mehr schnell).
 
+Strenge Prüfung nach Regel 54 und 55 (27.12., ab 20 Uhr), jeder Film wird danach neu gerechnet; bis dahin Ali nicht fragen und nichts einplanen, auch nicht Standort und Mast (Absprache mit der Zentrale). Listen auf dem Zweig des Films unter `pruefung/<name>-logik.md`: gast 26 Funde, Standort 24, Mast 16, SCP-096 24, alle freigegeben zum Beheben. Zähl nach (menge): Liste kommt noch. Danach die schon geplanten Filme genauso ansehen, den nächsten Termin zuerst.
+
 ## Warteliste, in dieser Reihenfolge
 **SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
 
