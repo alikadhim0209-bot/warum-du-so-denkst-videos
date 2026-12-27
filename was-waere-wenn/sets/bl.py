@@ -796,7 +796,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
         L = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, 'engine', 'fahrt.py'), '--luecken', '%s_%s' % (name, id)], stdout=subprocess.PIPE, check=True).stdout.splitlines()[-1])
         print('  Luecken %s %%' % L['prozent'], flush=True)
         F['luecken'] = L['prozent']
-        if L['max'] < .02 or not L['felder']:
+        if L['max'] < float(os.environ.get('FAHRT_GENUG', .02)) or not L['felder']:
             break
         k = {'pos': L['pos'], 'ziel': L['ziel'], 'linse': L['linse'], 'u': -1, 'nur_bild': True, 'felder': L['felder']}
         i = len(K)
