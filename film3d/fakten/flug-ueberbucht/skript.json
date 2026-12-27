@@ -95,21 +95,46 @@
   },
   {
    "id": "s3",
-   "text": "Denn fast immer fehlt jemand. Einer steckt im Stau, eine sucht ihren Pass. Und Karim schläft noch.",
+   "text": "Denn fast immer fehlt jemand. Einer steckt im Stau,",
    "ort": "wie beschrieben",
-   "bild": "Drei schnelle Bilder: Taxi im Stau bei Regen; Koffer auf dem Boden, Lena wühlt; Karim im Bett, Wecker daneben.",
-   "bewegung": "Je ein Schnitt auf \"Stau\", \"Pass\", \"Karim\". Wecker rüttelt über den Nachttisch, Karim zieht die Decke höher.",
+   "bild": "Taxi im Stau bei Regen.",
+   "bewegung": "Bremslichter, Wischer, Regen.",
    "kamera": "drei Fahrten in gleicher Richtung",
    "sfx": [
+    {
+     "name": "regen_autodach",
+     "wort": 0,
+     "sekunden": 3.0,
+     "prompt": "rain on car roof"
+    },
     {
      "name": "autohupe",
      "wort": 6,
      "sekunden": 0.7,
      "prompt": "autohupe"
-    },
+    }
+   ]
+  },
+  {
+   "id": "s3b",
+   "text": "eine sucht ihren Pass.",
+   "ort": "wie beschrieben",
+   "bild": "Lena wühlt im offenen Koffer, der Pass liegt vor ihr auf dem Boden.",
+   "bewegung": "Kleidung fliegt heraus.",
+   "kamera": "drei Fahrten in gleicher Richtung",
+   "sfx": []
+  },
+  {
+   "id": "s3c",
+   "text": "Und Karim schläft noch.",
+   "ort": "wie beschrieben",
+   "bild": "Karim im Bett, Wecker daneben.",
+   "bewegung": "Wecker rüttelt über den Nachttisch, Decke rutscht höher.",
+   "kamera": "drei Fahrten in gleicher Richtung",
+   "sfx": [
     {
      "name": "wecker",
-     "wort": 12,
+     "wort": 0,
      "sekunden": 1.4,
      "prompt": "wecker"
     }

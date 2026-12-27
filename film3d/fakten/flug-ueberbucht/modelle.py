@@ -125,7 +125,7 @@ YE = Y0+PITCH*REIHEN+.75
 def rumpfmat():
     """white paint with an orange and a dark blue band along the side"""
     if 'fluglack' in kern._M: return kern._M['fluglack']
-    m = mat('fluglack', '#f4f6f8', .25, lack=.6); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); g = N('ShaderNodeNewGeometry'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); r = N('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#d5dbe0'), 1); e[1].position = .40; e[1].color = (*rgb('#f4f6f8'), 1)
+    m = mat('fluglack', '#f4f6f8', .25, lack=.6); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); g = N('ShaderNodeTexCoord'); s = N('ShaderNodeSeparateXYZ'); L(g.outputs['Object'], s.inputs[0]); r = N('ShaderNodeValToRGB'); r.color_ramp.interpolation = 'CONSTANT'; e = r.color_ramp.elements; e[0].position = 0; e[0].color = (*rgb('#d5dbe0'), 1); e[1].position = .40; e[1].color = (*rgb('#f4f6f8'), 1)
     for q, c in ((.60, '#ee7a22'), (.655, '#1c3f6e'), (.68, '#f4f6f8')): x = e.new(q); x.color = (*rgb(c), 1)
     mr = N('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -2; mr.inputs['From Max'].default_value = 2; L(s.outputs['Z'], mr.inputs[0]); L(mr.outputs[0], r.inputs[0]); L(r.outputs[0], p.inputs['Base Color']); return m
 def tragflaeche(P, m, name='fluegel', dz=.0):
@@ -151,7 +151,7 @@ def flugzeug(offen=True, sitze=True):
     w0 = Y0+PITCH*11
     for s in (-1, 1):
         O.append(tragflaeche([(s*x, w0+y, t, z, d) for x, y, t, z, d in ((1.0, -.6, 5.4, -.78, .60), (3.3, .9, 3.6, -.60, .38), (7.5, 3.6, 2.2, -.25, .20), (11.5, 6.2, 1.3, .10, .10))], gr)); O.append(tragflaeche([(s*11.5, w0+6.2, 1.3, .10, .10), (s*11.85, w0+6.7, 1.0, .55, .06), (s*11.95, w0+7.1, .6, 1.15, .04)], mat('spitze', '#ee7a22', .3, lack=.5)))
-        O += [dreh([(.60, -1.2), (.72, -1.12), (.78, -.8), (.74, .4), (.50, 1.2), (.46, 1.2), (.60, 0)], m, 56, loc=(s*3.7, w0-.15, -1.35), achse='y'), dreh([(0, -.5), (.60, -.5), (.60, -.46), (0, -.46)], mat('fan', '#2a2f36', .35, .8), 56, loc=(s*3.7, w0-.35, -1.35), achse='y'), dreh([(0, -1.0), (.10, -.8), (.17, -.5), (0, -.5)], gr, 32, loc=(s*3.7, w0-.35, -1.35), achse='y'), box((.16, 1.5, .5), (s*3.7, w0+.7, -.80), gr, .05)]
+        O += [dreh([(.60, -1.2), (.72, -1.12), (.78, -.8), (.74, .4), (.50, 1.2), (.46, 1.2), (.60, 0)], mat('triebwerk', '#f4f6f8', .25, lack=.6), 56, loc=(s*3.7, w0-.15, -1.35), achse='y'), dreh([(0, -.5), (.60, -.5), (.60, -.46), (0, -.46)], mat('fan', '#2a2f36', .35, .8), 56, loc=(s*3.7, w0-.35, -1.35), achse='y'), dreh([(0, -1.0), (.10, -.8), (.17, -.5), (0, -.5)], gr, 32, loc=(s*3.7, w0-.35, -1.35), achse='y'), box((.16, 1.5, .5), (s*3.7, w0+.7, -.80), gr, .05)]
         O.append(tragflaeche([(s*x, YE+4.1+y, t, .75+z, d) for x, y, t, z, d in ((.3, 0, 2.2, 0, .22), (4.2, 1.9, 1.0, .25, .10))], gr))
     f = tragflaeche([(x, YE+2.6+y, t, 0, d) for x, y, t, d in ((1.2, 0, 3.7, .30), (2.4, 1.1, 2.9, .24), (5.2, 3.1, 1.6, .14))], mat('leitwerk', '#ee7a22', .28, lack=.6)); f.rotation_euler = (0, -PI/2, 0); O.append(f)
     return O
