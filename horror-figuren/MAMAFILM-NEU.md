@@ -1,3 +1,19 @@
+# Umbau nach Alis 45 Punkten (ab 27.12.)
+
+Wortlaut und Befund: Zweig `claude/affectionate-gates-2uiy6z`, `horror-figuren/pruefung/mama-ali-original.md` und `mama-ali.md`; Regeln: `REGELN-NATUERLICH.md` und `PHYSIK.md` dort. Der Wortlaut geht vor. Ältere Verbote unten (Blut, feste Länge) sind überholt. Kind: Fehlstellung, gerissene Hose, Blut im Stoff, aber kein Knochen und keine Wunde nah. Nichts hochladen, Metricool nicht anfassen. ElevenLabs höchstens 2.500 Zeichen, erst nach Bestätigung des zentralen Chats.
+
+„Gebaut“ heißt: in der Vorschau angesehen. „Erfüllt“ kommt erst nach der Kontrolle im fertigen Video.
+
+| Punkt | Stand |
+|---|---|
+| 1 Handy | gebaut: `MARK` in `web/mama-teil1.js`, `textMit` in `web/handy-mama.js`, Bild `vorschau/mama-punkt1-handy.jpg` |
+| 2 Kopf | gebaut: `GROSS` in `web/wesen-kopf.js` (einzeln 1,36- bis 1,86-fach, je länger der Hals, desto größer; Doppelwesen 1,69-fach), Bild `vorschau/mama-punkt2-alt-oben-neu-unten.jpg` |
+| 9 Decke | Hals knickt ab (`unterDecke` in `web/wesen-mama.js`), gemessen mit `film/mama-decke.js`: mindestens 3,5 cm; Kopf berührt im Kinderzimmer noch die Lampe |
+| Untertitel | Wort für Wort mit der Stimme, auf 70 % der Bildhöhe (am Handy 72,5 %) |
+| 3–8, 10–45 | offen |
+
+Verletzungsliste (Figur, Zeitpunkt, Ursache, Stelle): noch leer
+
 # Mama-Film, neue Fassung (ab 26.12.)
 
 Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und Ton neu, näher am Vorbild.
