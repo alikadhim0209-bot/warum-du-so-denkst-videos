@@ -85,8 +85,8 @@ module.exports = (S, T) => {
   });
   // 17 bis 19  Dieselbe Bewegung dreimal: Huette, Kabine, Station. Die verbrauchte Tuer geht auf, dahinter jedes Mal dasselbe warme Zimmer
   const montage = (ab, set, fahrt, tuer, raum, o = {}) => S(ab, set, { fahrt, ...H.rueck, ...o }, k => { k.weg(raum === 'r_wueste' ? [.05, .3, 'lin'] : [.35, .7, 'lin']); k.hand(3); if (raum === 'r_wueste') k.mood('m_teppich'); k.sfx('raum', 0, .4, { was: raum }); const t = k.tuer({ freistehend: false, klinke: 1, ring: 1, oeffnet: 'innen', auf: [[0, .1], [.65, .9]], hinter: 'e11_nils_t_ueberdu', schein: '#ffd27a', scheinKraft: 1.2, ...tuer });
-    t.figur('nilsa', { welt: t.punkt(.5, 1.75).slice(0, 3), blick: -112, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } }); t.davor(); });
-  montage(10, 'e11_wueste_t', 'e11_wueste_t_auftakt', { welt: [0, .1, .05], farbe: 'huette' }, 'r_wueste');
+    Q.hinterBlatt(k, t, () => t.figur('nilsa', { welt: t.punkt(o.px || .5, 1.75).slice(0, 3), blick: -112, ruhig: true, arms: 'hips', emo: 'tired', sp: { haende: o.h || 1 } })); t.davor(); });
+  montage(10, 'e11_wueste_t', 'e11_wueste_t_auftakt', { welt: [0, .1, .05], farbe: 'huette' }, 'r_wueste', { px: .95 });
   montage([10, 'Tür'], 'e11_strand_t', 'e11_strand_t_ruettel', { welt: [0, .1, .12], farbe: 'kabine' }, 'r_meer', { h: 2 });
   montage([10, 'verbraucht'], 'e11_eis_t', 'e11_eis_t_ruettel', { welt: [0, .1, .4], farbe: 'station' }, 'r_eis', { h: 3 });
   // 20  Und jetzt: dasselbe Zimmer, goldenes Licht. Nils sitzt auf der Bettkante und sieht auf seine Klinke an der Tuer. 1 s

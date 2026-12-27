@@ -36,7 +36,7 @@ module.exports = (S, T) => {
   });
   // 5  Tief an der Schwelle: der fuenfte Keil unter der Tuer, Dreieck nach vorn, daneben der Lichtstreifen mit Staub
   S([3, 'Unter'], W, F('d_keil'), k => {
-    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); H.keil(k, [.3, -.2, .55], -90, { g: 1.3 }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
+    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); H.keil(k, [.3, -.2, .55], -90, { g: 1.3, farbe: '#bd8344' }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
   });
   // 6  DU geht die zwei Stufen hoch, langsam. Oben bleibt der Fuss stehen. Die Hand geht zur Klinke, haelt an, wird zur Faust
   S(4, W, F('kreis'), k => {
