@@ -67,3 +67,18 @@ export function strand(t,d,m,p={}){const o=ort('strand',()=>{ /* einmal bauen, O
 - Herzklopfen laut bei Angst. Regen, Wind, Autos, Züge leise im Hintergrund.
 - Vor dem Rendern prüfen: maryceleste, dahlie (schon gebaut), dann borden, flight19, oetzi, isdal.
 Technik dazu: `lars/mensch/a1.glb` hat Kiefer-, Augen- und Fingerknochen und 34 Gesichtsformen (Blinzeln, Brauen, Lächeln, 14 Laute `viseme_*`). `lars/halle.js` Zeile 39 löscht diese Formen beim Laden (`morphAttributes={}`). Für neue Filme behalten und ansteuern, vorher Speicher mit allen Figuren testen. Für die übrigen Figuren noch prüfen.
+
+## Schluss (ab 26.12.2026, über die Videozentrale von Ali weitergegeben; neue Videos)
+Kein schwarzes oder stehendes Schlussbild. Das Video endet direkt nach dem letzten starken Moment. Frage an die Zuschauer und „Ganze Doku auf YouTube – auf meinem Kanal“ über der laufenden letzten Szene, nie allein auf einer Karte.
+
+## Neuer Schnitt (ab 27.12.2026, von Ali bestätigt: „erst besser machen“)
+- **Regeln:** Sekunde 0–3 stärkster Moment mit Bewegung und Geräusch, große Frage bis Sekunde 10, Titel höchstens 2,4 s und direkt über einer Szene. Lebensläufe kurz und später. Karten und Tafeln höchstens ca. 10 s. Neue offene Frage bei ca. 0:30, 1:00, 2:30 und vor jedem Kapitelende. Uhrzeiten klein über der Szene. Theorien als Szenen, die stärkste zuletzt. Schluss über laufender Szene, keine schwarze Karte. 30 Bilder pro Sekunde (`F=30`). Fakten und Quellen bleiben unverändert.
+- **Ablauf für einen Film:**
+  1. `<film>/schnitt_spec.py` schreiben: `V(beat,[bilder],von=,bis=)` alte Stimme, `N(id,[bilder])` neuer Satz, `X(sek,szene,p)` ohne Stimme, `KAP(name,m,id)`, `O(typ,text,u=,ab=,d=)` Einblendung. Alte Fassung vorher als `plan_v1.json` und `stimme/vo_v1.npz` sichern.
+  2. Neue Sätze holen: `stimme_neu.py <film> <session>` (Session aus dem ElevenLabs-Flow).
+  3. `python3 schnitt.py <film>` → `plan.json`, `kapitel_neu.txt`.
+  4. Ansehen: `sh blatt.sh <film> <ziel>` (ohne Render nebenher) oder `sh blatt1.sh <film> <ziel>` (neben einem Render, nur EINER gleichzeitig, sonst reicht der Speicher nicht).
+  5. `python3 ton.py <film>`, dann `sh lauf.sh <film> 2` (Teile von 300 Bildern, nach 2 Stunden einfach neu starten), dann `sh fertig.sh <film> <ziel.mp4> <kbit>`.
+  6. Kapitelzeiten aus `kapitel_neu.txt` in `BESCHREIBUNG.txt` und Metricool übernehmen.
+- `pc`-Szene (dafür/dagegen) liegt in `neu_szenen.js`, eigene Überschriften mit `h=['…','…']`.
+- Vor dem Rendern alte Teile löschen, weil sich Bildrate und Länge geändert haben.

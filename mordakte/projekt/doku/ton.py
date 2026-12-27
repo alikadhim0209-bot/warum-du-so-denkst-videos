@@ -56,7 +56,7 @@ for b in T:
     elif s=='title': w('riser',max(0,t-1.5),.18,3);w('boomtail',t+.6,.5)
     elif s=='words': [w('tick',t+(z[i] if i<len(z) else .35+i*min(1.6,d*.28)),.14) for i in range(len(p['t']))]
     elif s=='waage': [w('thud',t+q+.4,.2,.4) for q in z]
-    elif s in('liste','punkt','zeit','summary','akte','gegen'): [w('tick',t+max(0,q-.2),.13) for q in z]
+    elif s in('liste','punkt','zeit','summary','akte','gegen','pc'): [w('tick',t+max(0,q-.2),.13) for q in z]
     elif s=='zahl': w('thud',t+(z[0] if z else .4),.3)
     elif s in('foto','video'): w('swipe',t+.05,.08)
     if s=='video' and p.get('ton'):
