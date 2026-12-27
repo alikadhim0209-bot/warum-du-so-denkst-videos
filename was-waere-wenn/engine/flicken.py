@@ -19,22 +19,22 @@ for a, b in st:
     else: m.append([a, b])
 print('neu:', ', '.join(f'{a/FPS:.2f}-{b/FPS:.2f}' for a, b in m), f'= {sum(b-a for a, b in m)/FPS:.1f} s'); liste = []; z = 0
 def alt(a, b):
-    o = f'{T}/alt_{a:06d}_{b:06d}.ts'
-    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a/FPS:.6f}', '-i', film, '-frames:v', str(b - a), '-map', '0:v', '-c', 'copy', '-bsf:v', 'h264_mp4toannexb', '-f', 'mpegts', o]); return o
+    o = f'{T}/alt_{a:06d}_{b:06d}.mp4'
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{a/FPS:.6f}', '-i', film, '-frames:v', str(b - a), '-map', '0:v', '-c', 'copy', '-video_track_timescale', '15360', o]); return o
 def neu(a, b):
     r = f'{T}/neu_{a:06d}_{b:06d}.mp4'
     if not os.path.exists(r): run(['node', os.path.join(ROOT, 'engine/render.js'), ep, '--from', repr(a / FPS), '--to', repr(b / FPS), '--out', r, '--audio', '/keins', '--jobs', opt('--jobs', '4')], env={**os.environ, 'V2': '1'}, cwd=ROOT)
-    o = r[:-4] + '.ts'; run(['ffmpeg', '-v', 'error', '-y', '-i', r, '-map', '0:v', '-c', 'copy', '-bsf:v', 'h264_mp4toannexb', '-f', 'mpegts', o]); return o
+    o = r[:-4] + '_q.mp4'; run(['ffmpeg', '-v', 'error', '-y', '-i', r, '-map', '0:v', '-c', 'copy', '-video_track_timescale', '15360', o]); return o
 for a, b in m:
     if a > z: liste.append(alt(z, a))
     liste.append(neu(a, b)); z = b
 if z < n: liste.append(alt(z, n))
-# Rohstrom hintereinander, damit keine Zeitstempel klemmen
-roh = f'{T}/roh.h264'
-with open(roh, 'wb') as f:
-    for t in liste: f.write(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', t, '-c', 'copy', '-f', 'h264', '-'])); os.remove(t)
-ton = opt('--ton'); q = f'{T}/bild.mp4'
-run(['ffmpeg', '-v', 'error', '-y', '-fflags', '+genpts', '-r', str(FPS), '-i', roh, '-c', 'copy', '-video_track_timescale', '15360', q]); os.remove(roh)
-run(['ffmpeg', '-v', 'error', '-y', '-i', q, '-i', ton or film, '-map', '0:v', '-map', '1:a', '-c:v', 'copy'] + (['-t', str(n / FPS), '-c:a', 'aac', '-b:a', '192k'] if ton else ['-c:a', 'copy']) + ['-movflags', '+faststart', ziel]); os.remove(q)
+with open(f'{T}/l.txt', 'w') as f:
+    for t in liste: c = int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', t], text=True).strip().strip(',')); f.write(f"file '{os.path.abspath(t)}'\nduration {c / FPS:.6f}\n")
+ton = opt('--ton')
+run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{T}/l.txt', '-i', ton or film, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-video_track_timescale', '15360'] + (['-t', str(n / FPS), '-c:a', 'aac', '-b:a', '192k'] if ton else ['-c:a', 'copy']) + ['-movflags', '+faststart', ziel])
+for t in liste: os.remove(t)
+z = sorted(float(x.strip(',')) for x in subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', ziel], text=True).split())
+schief = [i for i, t in enumerate(z) if abs(t - z[0] - i / FPS) > .002]; print('Zeitstempel', 'OK' if not schief and z[0] < .001 else f'FALSCH ab Bild {schief[:3]}, Start {z[0]}')
 k = int(subprocess.check_output(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', ziel], text=True).strip().strip(','))
 print('fertig', ziel, k, 'Bilder', 'OK' if k == n else f'FALSCH, soll {n}')
