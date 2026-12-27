@@ -17,9 +17,12 @@ function quader(c, w, M, f, malen = {}, o = {}) {
 reg('tuerklinke', (c, o) => {
   const m = o.farbe || MESSING; const stift = o.stift !== false; c.lineJoin = 'round';
   if (stift) { shape(c, poly([[4, 8], [15, 8], [15, 47], [4, 47]]), '#9aa0b4', { lw: 6, sh: false }); c.fillStyle = col('rgba(255,255,255,.55)'); c.fillRect(5.5, 12, 3.4, 32); line(c, [[4.5, 30], [14.5, 34]], 2.4, 'rgba(42,20,104,.5)'); }
-  shape(c, rr(-1, -4, 21, 17, 5), shade(m, -.16), { lw: 6.5, sh: false }); // Hals mit Ring
-  shape(c, k => { k.moveTo(17, -9); k.quadraticCurveTo(20, 6, 8, 7); k.bezierCurveTo(-12, 6, -22, 11, -40, 9); k.bezierCurveTo(-52, 8, -57, 0, -55, -7); k.bezierCurveTo(-53, -13, -44, -13, -41, -7); k.bezierCurveTo(-26, -5, -14, -10, 2, -11); k.quadraticCurveTo(13, -12, 17, -9); k.closePath(); }, m, { lw: 6.5, shW: 7 });
-  line(c, [[-36, -1], [-20, -1.5], [-4, -5]], 3.6, 'rgba(255,248,205,.95)'); c.save(); c.globalAlpha *= .5; line(c, [[-34, 4], [-27, 3]], 2, '#7c5316'); line(c, [[-20, 3], [-12, 1]], 1.8, '#7c5316'); c.beginPath(); c.ellipse(-46, -1, 4, 3, .3, 0, 7); c.fillStyle = col('#8a5f1d'); c.fill(); c.restore();
+  // Griff wie gegossenes Messing: schlank, am Ende zurueckgebogen, harte Spiegelkanten (hell oben, dunkles Band, heller Rueckschein unten)
+  const G = k => { k.moveTo(19, -10); k.lineTo(19, 1); k.lineTo(-2, 1); k.bezierCurveTo(-16, 1, -26, 6, -40, 6); k.bezierCurveTo(-52, 6, -60, -2, -58, -11); k.bezierCurveTo(-57, -17, -49, -18, -47, -13); k.bezierCurveTo(-46, -9, -44, -7, -39, -7); k.bezierCurveTo(-26, -7, -16, -11, -2, -11); k.closePath(); };
+  shape(c, G, m, { lw: 6, sh: false }); c.save(); c.beginPath(); G(c); c.clip();
+  line(c, [[-57, -4], [-51, 2], [-40, 2.6], [-24, .8], [-8, -2.4], [20, -2.6]], 4.6, shade(m, -.42)); line(c, [[-50, 5.6], [-38, 6], [-18, 2.6], [-2, .4], [20, .4]], 2, shade(m, .35));
+  line(c, [[-54.5, -13], [-54, -7], [-49, -3], [-39, -2.9], [-24, -4.6], [-8, -7.4], [20, -7.6]], 3.2, '#fff6cf'); c.restore();
+  shape(c, rr(-3, -14, 7, 18, 2.5), shade(m, .12), { lw: 5, sh: false }); shape(c, rr(2, -13, 19, 23, 4), m, { lw: 6, sh: false }); c.fillStyle = shade(m, -.36); c.fillRect(14, -10, 4.4, 17); c.fillStyle = '#fff6cf'; c.fillRect(5.6, -10, 2.8, 16);
 });
 P.reg('klinke', (c, o, t) => P.draw(c, 'tuerklinke', o, t));
 // Tuerkeil, 12 cm, helles Holz, Bleistiftdreieck. Ursprung = Mitte der Unterkante, dickes Ende rechts
