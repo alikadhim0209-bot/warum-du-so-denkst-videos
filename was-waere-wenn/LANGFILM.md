@@ -4,6 +4,18 @@ Herkunft: 14 Tipps, die Ali ausgewählt hat, aus dem Video GNQA_3R_V8E über ein
 
 Geht etwas gegen `FORMAT-BIBEL.md`, gilt diese Datei. Das gilt auch für die ältere Angabe „Median 1,8 s" in anderen Dateien. Unser Look, der trockene Humor und das ruhige Spiel bleiben. Folgen, deren Skript schon feststeht, werden dafür nicht umgebaut; dort gelten nur die Bildregeln, soweit es noch geht, und die Prüfung.
 
+
+## Länger zuschauen (Regeln von Ali, 27.12.2026, gelten für Folgen und Shorts)
+Gemessen an allen Kanälen: Der Anfang entscheidet am meisten, nach der Auflösung gehen die Leute.
+1. **Bild 1: eine Figur mit Gesicht mitten in der Handlung.** Nie Landschaft, leerer Raum, Karte, Logo oder Gegenstand. Frage oder Widerspruch bis Sekunde 3 klar, bis Sekunde 8 geht etwas schief.
+2. Erst die Handlung, dann die Erklärung. Kein Aufbau mit Ort, Jahr und Vorgeschichte.
+3. Alle 10 bis 15 Sekunden eine Steigerung: Einwand, Zahl, neue Gefahr, Gegenprobe.
+4. Sekunde 0 bis 30 zeigt die stärkste Szene und das offene Rätsel. Vor jedem Kapitelende eine neue offene Frage, Kapitel ohne Pause verbinden, keine stillen Titelkarten.
+5. Die Auflösung so spät wie möglich. Danach keine Zusammenfassung und keine Schlusskarte, in Shorts höchstens 5 bis 6 Sekunden. Der letzte Satz führt am besten zum ersten Bild zurück.
+6. Shorts so lang, wie die Geschichte trägt, nichts strecken.
+- Beispiel Folge 2: Sie begann mit einem leeren Zimmer und einem Wecker. Jetzt beginnt sie mit dem Jungen, der in der Mathearbeit den Keks im Mund festhält (`ep02-lautstaerke/neuer_anfang/`). Gleicher Ton, nur das Bild getauscht.
+- Stillstehende Einstellungen in der ersten Minute bekommen eine langsame Fahrt von rund 4 %.
+
 ## Geschichte: vor dem Skript in `plan.md` ausfüllen
 Fehlt eine Zeile, wird nicht geschrieben.
 
