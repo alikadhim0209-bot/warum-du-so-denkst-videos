@@ -1,21 +1,52 @@
-# „Entweder, oder“ (Horror Stories): Texte
+# „Entweder, oder“ (Horror Stories): Texte zu Fassung 3
 
-**Titel:** Entweder du stirbst. Oder du stirbst.
+Ganzer Film 5:16, dazu zwei lückenlose Teile. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
+
+**Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment, Dunkle Akte
+
+## Ganzer Film, YouTube · `entweder.mp4`
+**Titel:** Die siebte Pflegerin blieb. Danach flüsterten drei 😱
 
 **Beschreibung:**
-#Horrorgeschichte #Gruselgeschichte #KopfOderZahl #Horror #Grusel
+#Horrorgeschichte #Gruselgeschichte #HorrorKurzfilm
 
-Hana kann sich nicht entscheiden. Also wirft sie eine Münze. Setz Kopfhörer auf, dann hörst du, wer ihr dabei hilft: der eine sitzt links, der andere rechts.
+Zwei Wesen sitzen auf Hanas Schultern. Der eine flüstert nur links, der andere nur rechts, und keiner außer ihr hört sie.
 
-Sechs Pflegerinnen haben keine Nacht in diesem Haus geschafft. Mila will die Erste sein. Sie ist die Einzige, die die beiden auch sieht. Dann klingelt es an der Tür, und Hana nimmt die Münze mit.
+Sechs Pflegerinnen haben keine Nacht in diesem Haus geschafft. Mila schafft sie. Sie nimmt Hana die Hände von den Ohren, und auf einmal ist es still. Hana darf wieder schlafen, essen, lachen. Nur Mila sieht jeden Tag ein bisschen schlechter aus. Und dann steht ihr Mann vor der Tür. Setz Kopfhörer auf, dann hörst du, wer auf welcher Seite sitzt.
+
+Auf wen hättest du gehört: links, rechts oder Mila? Schreib es in die Kommentare.
+
+Wenn du mehr solche Geschichten sehen willst, lass ein Abo da.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-**Tags:** Horrorgeschichte, Gruselgeschichte, Horror Kurzfilm, Horror deutsch, Gruselvideo, gruselige Geschichte, Kopf oder Zahl, Münze, Flüstern, Horror Kopfhörer, Horror Animation, Schreckmoment, Horror Shorts, Creepypasta deutsch, Horror Stories
-
 **Erster Kommentar:**
-Kopf oder Zahl? Schreib es rein, BEVOR sie wirft. Und dann schau dir die Münze noch einmal genau an. 🪙
-Links oder rechts: Auf wen hättest du gehört?
-Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken, der sich nie entscheiden kann, und den Kanal abonnieren. Die nächste Geschichte wartet schon.
+Links, rechts oder Mila: Wer von den dreien hat Hana belogen? 🪙
+Und achte beim zweiten Mal auf Milas Gesicht. Ab welchem Tag hättest du sie weggeschickt?
+In diesem Film steckt richtig viel Arbeit. Ein Like, ein Abo oder den Film weiterschicken hilft mir sehr. Danke dir! 🖤
 
-**Titelbilder:** `titelbilder/entweder-1.jpg` (Hanas Gesicht ganz nah mit den zwei Augenfarben, verrät nichts vom Schluss), `titelbilder/entweder-2.jpg` (die Hände auf ihren Schultern)
+## Teil 1 · `entweder-teil1.mp4`
+**Titel:** Sechs Pflegerinnen hielten keine Nacht durch. Sie bleibt 😱 | TEIL 1
+
+#horror #gruselgeschichte #horrorstory #stimmen #dunkleakte
+
+TEIL 1. Zwei Wesen flüstern Hana ins Ohr, eins links, eins rechts. Dann kommt Mila, und es wird still. Zu still. 😨 Kopfhörer auf!
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
+
+Erfundene Geschichte, mit KI-Hilfe erstellt.
+
+**Erster Kommentar:** Ab welchem Tag hättest du Mila nicht mehr vertraut? 😨 Wenn dich das gepackt hat: Like, teilen und abonnieren, Teil 2 wartet schon. 🖤
+
+## Teil 2 · `entweder-teil2.mp4`
+**Titel:** Sie ist tot. Und trotzdem steht sie hinter ihr 😱 | TEIL 2
+
+#horror #gruselgeschichte #horrorstory #geist #dunkleakte
+
+TEIL 2. Mila hat versprochen: „Wenn es still wird, bin ich bei dir.“ Sie hält ihr Wort. Schau bis zur letzten Sekunde hin. 😨
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
+
+Erfundene Geschichte, mit KI-Hilfe erstellt.
+
+**Erster Kommentar:** Hast du am Ende weggeschaut oder zurückgeschaut? 😨 Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken und den Kanal abonnieren. 🖤
+
+**Titelbilder:** `titelbilder/entweder-1.jpg` und `titelbilder/entweder-2.jpg`

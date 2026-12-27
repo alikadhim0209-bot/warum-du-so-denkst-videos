@@ -1,5 +1,28 @@
 # „Entweder, oder“: Einstellungen
 
+## Fassung 3 (Auftrag von Ali, 27.12., 14 Punkte)
+Bau: `web/teile-entweder4/` (`bau.sh` setzt `web/szenen-entweder4.js` zusammen), Film `web/film-entweder4.js`, Zeitplan `film/entweder4.py` und `film/plan-entweder4.py`, Ton `film/ton-entweder4.py`. Rechnen mit `FILM=entweder4 node film/render.js <ordner>`. 5:16, 30 Bilder je Sekunde, Teil 1 endet bei 2:43 nach den Augen in der Scheibe.
+
+**Feste Dinge.** Links und Rechts unverändert. Kein Blut vor dem ersten Stich (4:19). Links nur linker, Rechts nur rechter Lautsprecher. Milas Verfall in fünf Stufen: Ankunft, Tag 3, Tag 5, Tag 7, tot. Ihre Spange wandert an Tag 3 in Hanas Haar, sie reift, wenn Mila als Geist kommt.
+
+| Zeit | Ort | Eine Einstellung | Was passiert |
+|---|---|---|---|
+| 0:00 | Kens Zimmer | 0:00 bis 0:15 | Kens gefesselte Hand ohne Blut, Hana mit Münze, **Schreck 1** „Oder du stirbst!“, im Fernseher sitzen die beiden an ihr, Mila steht dabei |
+| 0:15 | Haustür, „Sieben Tage vorher“ | 0:15 bis 0:40 | Erika öffnet Mila, Hana auf der Treppe, die beiden im Spiegel |
+| 0:40 | Küche | 0:40 bis 1:11 | Tür auf, Tür zu, Licht aus, Tür auf, Tür zu, Licht an, dann hält sie sich die Ohren zu. Mila kommt herein, kniet sich hin und nimmt ihr die Hände seitlich herunter |
+| 1:11 | Küche | 1:11 bis 1:22 | die beiden lassen los, „Ich sehe alles, was dir wehtut“, Erika kommt herein |
+| 1:22 | Tag 3 | Tisch, Bett, Bad | Essen, Spange ins Haar, die beiden warnen Hana |
+| 1:43 | Tag 5 | Bett, Flur am Morgen | „Deine Mama denkt, du bist krank“, eiskalte Hand, Mila steht starr am Fenster |
+| 2:04 | Tag 7 | Handy, Haustür, Weg | Ken holt Mila ab, sie geht freiwillig mit, sein Haus schließt sich |
+| 2:30 | Küche | 2:30 bis 2:43 | Hana spült, alles wird dumpf, „Hana“, „Sie ist tot“, **Schreck 2** Augen in der Scheibe. Ende Teil 1 |
+| 2:43 | Bad, Flur, Bett | | Mila als Geist, jedes Mal näher |
+| 3:05 | Flur | 3:05 bis 3:37 | „Ich töte ihn“ sechsmal, vom Flüstern bis zum Schrei |
+| 3:37 | Weg, Kens Zimmer | 3:43 bis 3:57 | barfuß hin, sie fesselt den schlafenden Ken mit der Vorhangkordel |
+| 4:00 | Kens Zimmer | 4:00 bis 4:29 | Ken zerrt und weicht zurück, Hana kichert, lacht, **Schreck 3** Angriff nur als Schattenriss |
+| 4:32 | Küche, vor Sonnenaufgang | 4:32 bis 5:15 | „Jetzt ist es vorbei“, vier Rückblenden mit Mila, Erikas Schatten im Türspalt, „Töte Mama“, Milas Blick in die Kamera, abrupt schwarz |
+
+# Ältere Fassungen
+
 **Logik ohne neue Worte.** Milas Handy zeigt vor dem Klingeln „Ken, 23 verpasste Anrufe“, am Ringfinger ein heller Streifen: Ken ist der Mann, den sie verlassen hat. Ihr Blick fällt, bevor die Tür aufgeht. Er bringt sie draußen um (als Schatten an der Flurwand, dann ihre Hand auf der Schwelle, Haarspange, Messer und Blut). Links kennt sein Haus, „drei Häuser weiter“. Hana geht barfuß an drei Häusern vorbei, das dritte hat seine Terrassentür einen Spalt offen, sie schiebt sie auf. Anfang und Szene 4 sind dieselbe Nacht. Am Morgen trägt Hana die Spange, die Sirenen stehen drei Häuser weiter. Mila flüstert jetzt als Dritte: „Mama lassen wir leben. Nimm den, der zuguckt.“
 
 **Feste Dinge.** Hana links braunes, rechts graues Auge (links = ihre linke Seite). Entweder = ihre linke Gesichtshälfte führt, Kopf kippt nach links; Oder = rechte Hälfte, Kopf nach rechts. Wechsel 4 Bilder, danach atmet und blinzelt sie weiter. Links sitzt an ihrem linken Ohr, Rechts am rechten. Die Hände der beiden hängen am Pullover fest und drücken ihn ein.
