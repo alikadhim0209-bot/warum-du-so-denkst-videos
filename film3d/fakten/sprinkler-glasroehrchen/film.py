@@ -250,7 +250,7 @@ def s4(t):          # macro: red liquid, the camera climbs to the bubble at the 
     studio(s=2.2, mitte=(0, 0, -1.4)); fl, l = t.wort('Flüssigkeit'), t.wort('Luftblase'); D = sprinkler(); b = D['amp']['blase']; x, y, z0 = b.location
     key(b, 'location', [(f, (.010*math.sin(f*.23), y, z0-.008+.008*math.sin(f*.31))) for f in range(1, t.N+1, 4)]); key(b, 'scale', [(1, (1, .95, 1.1)), (l-2, (1, .95, 1.1)), (l+3, (1.08, .95, 1.0)), (l+8, (.97, .95, 1.13)), (t.N, (1, .95, 1.1))])          # air is always at the top of the tube
     rg = np.random.RandomState(2); n = 26; X = np.stack([rg.uniform(-.16, .16, n), np.full(n, -.215), rg.uniform(0, 1.5, n)], 1); s = rg.uniform(.006, .014, n); v = rg.uniform(.006, .014, n)
-    def fn(f): P = X.copy(); P[:, 2] = -2.3+(X[:, 2]+v*f*(1+.0*f)) % 1.5; P[:, 0] += .015*np.sin(f*.15+X[:, 2]*9); P[:, 1] = -np.sqrt(np.clip(.226**2-P[:, 0]**2, 0, 1)); return P, None, s
+    def fn(f): P = X.copy(); P[:, 2] = -2.3+(X[:, 2]+v*f*(1+.0*f)) % 1.5; P[:, 0] += .015*np.sin(f*.15+X[:, 2]*9); P[:, 1] = -np.sqrt(np.clip(.226**2-P[:, 0]**2, 0, 1)); return P, None, s*np.clip((-1.20-P[:, 2])/.08, 0, 1)*np.clip((P[:, 2]+2.26)/.04, 0, 1)          # beads only where the tube is straight
     schwarm(kugel(1, sub=2), n, fn, mat('perle', '#ff8a80', .2, leucht=.9))
     kamera([(1, (1.3, -3.6, -2.5), (0, 0, -2.05)), (fl+8, (.6, -3.9, -1.9), (0, 0, -1.75)), (t.N, (-.5, -3.1, -.9), (0, 0, -1.12))], 60, fstop=.28, scharf=(0, -.2, -1.4))
 def s6(t):          # heat: the liquid swells, the bubble is squeezed away, then pressure on the glass
