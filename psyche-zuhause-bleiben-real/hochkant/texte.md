@@ -3,7 +3,7 @@
 | Teil | Länge | Inhalt | Terminvorschlag |
 |---|---|---|---|
 | 1 | 2:44 | Einstieg, Stromschlag-Experiment, Zeichen 1 bis 4, Überleitung | 30.12. 15:15 |
-| 2 | 2:13 | Eigener Einstieg, Zeichen 5 bis 7, Zuhause oder Versteck, Mitternacht | 31.12. 15:15 |
+| 2 | 2:00 | Eigener Einstieg, Zeichen 5 bis 7, Zuhause oder Versteck, Mitternacht | 31.12. 15:15 |
 
 Nativ in 1080×1920 neu gerechnet, nicht zugeschnitten. Die Dateien hier sind 720p-Fassungen, die 1080p-Fassungen liegen in Metricool.
 
@@ -11,4 +11,10 @@ Nativ in 1080×1920 neu gerechnet, nicht zugeschnitten. Die Dateien hier sind 72
 **Titel 2:** Halten dich manche für ARROGANT? Das steckt dahinter (Teil 2)
 
 `quelle/hochkant/filmh/` ersetzt im Filmordner die gleichnamigen Dateien, alles Übrige ist gleich.
-Bildfolge Teil 1: 0 bis 4697, dann 30000 bis 30212. Teil 2: 60000 bis 60191, dann 4703 bis 8504.
+Bildfolge Teil 1: 0 bis 4697, dann 30000 bis 30212. Teil 2: 60000 bis 60191, dann 4703 bis 7972, dann 8238 bis 8372 (Schluss gekürzt, Ton: erst `ton.py`, dann `ton_kurz.py`).
+
+## Nachbesserung vom 27.12.
+- Becher: Daumen steckte im Becher, die zweite Hand schwebte daneben. Griff neu, sieben Szenen neu gerendert (`filmh/gesten.js`).
+- Schluss Teil 2: Buch tauchte aus dem Nichts auf, entfernt (`filmh/szenen_a.js`).
+- Schluss Teil 2: nach der Auflösung nur noch „Guten Rutsch. Auf dem Sofa.“ statt 18 Sekunden Abspann.
+- `filmh/gesten.js` und `filmh/szenen_a.js` gehören zur Hochkant-Fassung und ersetzen dort die gleichnamigen Dateien aus dem Querformat.
