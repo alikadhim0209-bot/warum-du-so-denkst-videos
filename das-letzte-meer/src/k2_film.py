@@ -164,7 +164,7 @@ class Film:
     def fx(s,i):
         t=float(F[i]); ft=i/FPS; G,H_=s.G,s.H; c=bpy.context.scene.camera.location; Hk,Rk,j=mon_teile(t); 
         if t<2.6: j+=17*MI.maul('K2M',ft)
-        z=.45*(th(t,1.7,1.95)*(1-th(t,2.0,2.2))+th(t,9.1,9.2)*(1-th(t,9.4,9.6))+th(t,14.2,14.3)*(1-th(t,14.8,15.2))+.7*th(t,9.7,9.85)*(1-th(t,12.3,12.5))+th(t,18.4,18.5)*(1-th(t,19.2,19.4))); Rk=(Rk[0]+z*math.sin(ft*61),Rk[1]+z*math.sin(ft*53+1),Rk[2]); fall=max(0.,t-20.35); Hn=V(*Hk)-V(0,-1.5,9.5)*min(1,(fall/1.3)**2) if fall>0 else V(*Hk); G.stelle(tuple(Hn),Rk,j,basis(t)); bb=basis(t); s.wulst.location=(bb[0]+(Hk[0]-bb[0])*.10,bb[1]+(Hk[1]-bb[1])*.12,0)
+        z=.45*(th(t,1.7,1.95)*(1-th(t,2.0,2.2))+th(t,9.1,9.2)*(1-th(t,9.4,9.6))+th(t,14.2,14.3)*(1-th(t,14.8,15.2))+.7*th(t,9.7,9.85)*(1-th(t,12.3,12.5))+th(t,18.4,18.5)*(1-th(t,19.2,19.4))); Rk=(Rk[0]+z*math.sin(ft*61),Rk[1]+z*math.sin(ft*53+1),Rk[2]); j=3.5+1.2*float(np.log1p(np.exp(min(60.,(j-3.5)/1.2)))) if j<14 else j; fall=max(0.,t-20.35); Hn=V(*Hk)-V(0,-1.5,9.5)*min(1,(fall/1.3)**2) if fall>0 else V(*Hk); G.stelle(tuple(Hn),Rk,j,basis(t)); G.zahn_tief(j); bb=basis(t); s.wulst.location=(bb[0]+(Hk[0]-bb[0])*.10,bb[1]+(Hk[1]-bb[1])*.12,0)
         G.glut(max(0.,misch(t,[(0,6.),(4.2,8.),(4.7,5.),(9.1,5.),(9.7,13.),(12.4,12.),(12.8,5.),(17.4,12.),(18.5,14.),(19.2,3.),(20.0,0.)])))
         # Spaltung
         auf=t>18.44; ex=20.70

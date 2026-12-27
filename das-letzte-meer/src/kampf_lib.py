@@ -100,6 +100,15 @@ class Monster:
         k=s.k; Q=(Matrix.Rotation(math.radians(R[2]),4,'Z')@Matrix.Rotation(math.radians(R[0]),4,'X')@Matrix.Rotation(math.radians(R[1]),4,'Y')); M=T_(*H)@Q@Matrix.Scale(k,4); s.M=M; s.hp.matrix_world=M if kopf_ab is None else kopf_ab; o=max(0,(jaw-4)/27); s.jaw.rotation_euler=(math.radians(jaw),0,0); s.jaw.location=(0,.2*o,-.35*o)
         a=np.array(M@Vector(s.P0[0])); hinten=np.array((Q@Vector((0,1,-.10))).normalized()); B=np.array(B,float); p1=a+hinten*zug[0]; p2=B+np.array((0,0,zug[1])); t=np.linspace(0,1,160)[:,None]; C=a*(1-t)**3+p1*3*t*(1-t)**2+p2*3*t*t*(1-t)+B*t**3; d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]; P=np.stack([np.interp(s.u0*d[-1],d,C[:,j]) for j in range(3)],1); s.C=P
         F=s.rahmen(P,np.array(Q@Vector((0,0,1)))*1.0 if 0 else np.array((Q.to_3x3()@Vector(s.F0[0][:,1])))); co=P[s.i]+np.einsum('nij,nj->ni',F[s.i],s.off)*k; s.nk.data.vertices.foreach_set('co',co.astype(np.float32).ravel()); s.nk.data.update(); bpy.context.view_layer.update()
+    def zahn_tief(s,jaw):
+        """Maul zu: die unteren Zaehne stecken im Oberkiefer und kommen nicht oben aus der Schnauze heraus. -> Zahl der gekuerzten Punkte"""
+        me=s.jaw.data
+        if not hasattr(s,'zi'):
+            k=[i for i,m in enumerate(me.materials) if m and m.name.startswith('LevZahn')]; s.zi=np.array(sorted({v for q in me.polygons if q.material_index in k for v in q.vertices})); c=np.zeros(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',c); s.zc=c.reshape(-1,3).copy()
+        o=max(0,(jaw-4)/27); a=math.radians(jaw); C=s.zc[s.zi]; y=C[:,1]*math.cos(a)-C[:,2]*math.sin(a)+.2*o; z=C[:,1]*math.sin(a)+C[:,2]*math.cos(a)-.35*o
+        lim=np.interp(y,(-8.2,-7.7,-6.6,-5.0,-3.4,-2.0,-.6,1.0,2.6),(.55,.75,1.0,1.35,1.7,1.9,1.7,1.3,.6))-.06; ex=np.maximum(0,z-lim); n=int((ex>.02).sum())
+        if n or getattr(s,'zv',0): X=s.zc.copy(); X[s.zi,2]-=ex*.86; me.vertices.foreach_set('co',X.ravel()); me.update()
+        s.zv=n; return n
     def pkt(s,x,y,z): return s.M@Vector((x,y,z))
     def oben(s,x,y):
         """Hoehe der Schaedeldecke im Kopfraum"""
