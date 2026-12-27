@@ -5,7 +5,7 @@ import k2_tanz as KT, world, post
 from k2_wirkung import *
 import mimik as MI, lebendig as LB
 EX=WD+'/exr_k2'; os.makedirs(EX,exist_ok=True); RES=(1080,1920); SMP=1; FPS=30; NAME='K2'
-F,filmzeit=zeit(TEMPO,DAUER); NB=len(F); STOFF=EX+'/stoff.npz'
+F,filmzeit,ALT,_=filmplan(); NB=len(F); STOFF=EX+'/stoff.npz'
 def th(t,a,b): return ez((t-a)/(b-a))
 def nach(t,m,d): return 0. if t<m else max(0.,1-(t-m)/d)
 def misch(t,K):
@@ -162,7 +162,7 @@ class Film:
         a=s.ort(t-.30 if t>9.85 else 9.55); a=V(a.x+.7*math.sin(t*7),a.y+1.0,.03); k=th(t,11.30,11.72); return a.lerp(s.ort(t)+V(0,.3,1.1),k)
     # ---- Effekte je Bild
     def fx(s,i):
-        t=float(F[i]); ft=i/FPS; G,H_=s.G,s.H; c=bpy.context.scene.camera.location; Hk,Rk,j=mon_teile(t); 
+        t=float(F[i]); ft=float(ALT[i])/FPS; G,H_=s.G,s.H; c=bpy.context.scene.camera.location; Hk,Rk,j=mon_teile(t); 
         if t<2.6: j+=17*MI.maul('K2M',ft)
         z=.45*(th(t,1.7,1.95)*(1-th(t,2.0,2.2))+th(t,9.1,9.2)*(1-th(t,9.4,9.6))+th(t,14.2,14.3)*(1-th(t,14.8,15.2))+.7*th(t,9.7,9.85)*(1-th(t,12.3,12.5))+th(t,18.4,18.5)*(1-th(t,19.2,19.4))); Rk=(Rk[0]+z*math.sin(ft*61),Rk[1]+z*math.sin(ft*53+1),Rk[2]); j=3.5+1.2*float(np.log1p(np.exp(min(60.,(j-3.5)/1.2)))) if j<14 else j; fall=max(0.,t-20.35); Hn=V(*Hk)-V(0,-1.5,9.5)*min(1,(fall/1.3)**2) if fall>0 else V(*Hk); G.stelle(tuple(Hn),Rk,j,basis(t)); G.zahn_tief(j); bb=basis(t); s.wulst.location=(bb[0]+(Hk[0]-bb[0])*.10,bb[1]+(Hk[1]-bb[1])*.12,0)
         G.glut(max(0.,misch(t,[(0,6.),(4.2,8.),(4.7,5.),(9.1,5.),(9.7,13.),(12.4,12.),(12.8,5.),(17.4,12.),(18.5,14.),(19.2,3.),(20.0,0.)])))
@@ -281,17 +281,19 @@ def grob(ts,ziel,res=(216,384)):
     k=min(10,len(R)); R+=[np.zeros_like(R[0])]*((-len(R))%k); cv2.imwrite(ziel,np.vstack([np.hstack(R[j:j+k]) for j in range(0,len(R),k)]),[1,88]); print('GROB',len(ts),f'{time.time()-t0:.0f}s',flush=True)
 def render(idx,res=RES,smp=SMP,out=None):
     s=Film(); sc=render_setup(res,smp); sc.eevee.shadow_step_count=2; C=dict(np.load(STOFF)) if os.path.exists(STOFF) else None; s.G_=1; LB.kiefer_bauen(); bpy.data.objects['Boden'].visible_shadow=False; s.ge.data.use_shadow=False; import narben_an as NA; print('BAU',flush=True)
-    if C is not None and (len(C['_F'])!=NB or np.abs(C['_F']-F).max()>1e-6): print('STOFF PASST NICHT',flush=True)
+    if C is not None:
+        q=np.clip(np.searchsorted(C['_F'],F)-1,0,len(C['_F'])-2); u=np.clip((F-C['_F'][q])/np.maximum(1e-9,C['_F'][q+1]-C['_F'][q]),0,1); STJ=(q,u)      # Stoff liegt je Bild der Berechnung vor, dazwischen gemischt
+        if F[-1]>C['_F'][-1]+.05: print('STOFF PASST NICHT',flush=True)
     for i in idx:
         dst=f'{out or EX}/{i:04d}'
         if os.path.exists(dst+'.json') and not out: continue
-        t=float(F[i]); ft=i/FPS; t0=time.time(); o,b,li,ro=s.K(t); kamera(o,b,li,ro); bpy.context.view_layer.update(); a=s.held(i); p=s.O[i]
+        t=float(F[i]); ft=float(ALT[i])/FPS; t0=time.time(); o,b,li,ro=s.K(t); kamera(o,b,li,ro); bpy.context.view_layer.update(); a=s.held(i); p=s.O[i]
         if C is not None:
-            j=min(i,len(C['_seil'])-1); X={k:v[j]+p for k,v in C.items() if k[0]!='_'}
+            j,u_=int(STJ[0][i]),float(STJ[1][i]); mi=lambda v: v[j]*(1-u_)+v[j+1]*u_; X={k:mi(v)+p for k,v in C.items() if k[0]!='_'}
             s.H.h.cloth_set(X); bpy.context.view_layer.update()
             nah=(o-(Vector(p)+V(0,0,1.5))).length<7
             if nah: X['Schalenden']=LB.schal_frei(s.H,X['Schalenden'],sc,**(dict(seite=-1,r0=.80) if t>15.2 else {})); s.H.h.cloth_set(X)
-            s.H.seil_zeigen(C['_seil'][j]+p)
+            s.H.seil_zeigen(mi(C['_seil'])+p)
         s.H.gesicht(a,ft,.7,.35); NA.gesicht(s.H.wahl['g'],luecke=False,**MI.werte(NAME,ft,a)); v=MI.kiefer(NAME,ft)
         for nm in('Kopf','Bart'): bpy.data.objects[nm].data.shape_keys.key_blocks['Kiefer'].value=v
         s.licht_setzen(t); s.fx(i); t1=time.time(); sc.render.filepath=dst+'.exr'; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); (R,f),cp=cam_info(sc.camera,sc); kl=[tuple(world_xy(sc,q)) for q in(Vector(p)+V(0,0,1.),)]
@@ -310,5 +312,5 @@ if __name__=='__main__':
     if m=='plan':   # Kamera, Heldenort und Zeiten fuer die Nachbearbeitung und den Ton
         s=Film(True); R_=[];p_=[];f_=[]
         for i in range(NB): o,b,li,ro=s.K(float(F[i])); q=(b-o).to_track_quat('-Z','Y')@Quaternion((0,0,1),math.radians(ro)); R_.append(np.array(q.to_matrix())); p_.append(tuple(o)); f_.append(li/36)
-        x=np.arange(0,DAUER+.001,.01); np.savez(WD+'/k2_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=s.O,tau=F,x=x,film=filmzeit(x)); print(NB,NB/30)
+        x=np.arange(0,DAUER+.001,.01); np.savez(WD+'/k2_kamera.npz',R=np.array(R_),p=np.array(p_),f=np.array(f_),held=s.O,tau=F,x=x,film=zeit(TEMPO,DAUER)[1](x),alt=ALT)     # film und alt: Zeiten des ersten Schnitts, damit Himmel und Regen durchlaufen; print(NB,NB/30)
     quit_()

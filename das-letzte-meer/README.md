@@ -56,7 +56,7 @@ Haare „A“ (flach gegelt) stehen fest, die Augen sind dunkellila, fast schwar
 
 ## Kampf „Oboro Issen“ (neu, eine einzige Kamerafahrt)
 
-`kampf-oboro-issen.mp4` – 27,2 Sekunden, 9:16, 30 Bilder pro Sekunde, kein einziger Schnitt. Ersetzt den ersten Kampf „Mond und Sonne“.
+`kampf-oboro-issen.mp4` – 26,4 Sekunden, 9:16, 30 Bilder pro Sekunde, kein einziger Schnitt. Zweite Fassung vom 27.12.2026 („bis zum Ende gucken“): Der ruhige Überschlag in der Luft ist gestrafft (`RAFFEN` in `k2_tanz.py`), Bremsen, Brüllen, Strahl und die Spannung vor der letzten Technik sind lauter. Ersetzt den ersten Kampf „Mond und Sonne“.
 
 Die Techniken heißen wie in echten Anime (eigene Namen):
 

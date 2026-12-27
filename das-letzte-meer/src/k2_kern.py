@@ -182,3 +182,6 @@ class Ablauf:
 def zeit(tempo,dauer,fps=30):
     """tempo: [(Handlungszeit, Geschwindigkeit)] -> Handlungszeit je Filmbild"""
     K=Kanal(tempo); t=np.arange(int(dauer*2000)+1)/2000.; r=np.maximum(K(t)[:,0],.02); T=np.concatenate([[0],np.cumsum(1/r[:-1]/2000.)]); n=int(T[-1]*fps); return np.interp(np.arange(n)/fps,T,t),(lambda x:np.interp(x,t,T))
+def raffen(F,a,b,n):
+    """Eine ruhige Stelle straffen: Filmbilder a..b in nur n Bildern, weich schneller und wieder langsamer. -> Handlungszeit je neuem Bild, altes Bild je neuem Bild"""
+    j=np.arange(n)+.5; w=np.minimum(1,np.minimum(j/6,(n-j)/9)); w=w*w*(3-2*w); r=(b-a-n)/w.sum(); x=np.concatenate([np.arange(a),a+np.concatenate([[0],np.cumsum(1+r*w)])[:-1],np.arange(b,len(F))]).astype(float); return np.interp(x,np.arange(len(F)),F),x

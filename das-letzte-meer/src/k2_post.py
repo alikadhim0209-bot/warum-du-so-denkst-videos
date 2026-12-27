@@ -40,7 +40,7 @@ def himmel(h,w,cam,t,tf,gw,fin,ueber):
 HITS=[(4.60,.45,.0085,.55),(5.0,.35,.0040,.25),(5.30,.35,.0040,.25),(5.93,.6,.0085,.40),(6.36,.5,.0080,.40),(8.26,.5,.0060,.30),(9.05,.8,.0060,.45),(11.98,.7,.0070,.40),(14.12,.6,.0080,.40),(16.86,.7,.0050,.45),(18.40,.9,.0090,.45),(18.82,.8,.0130,.80),(20.70,1.3,.0140,1.30)]
 SCHLAG=[(5.93,2),(8.36,2),(14.12,2),(18.42,3)]
 def look(i):
-    t=float(TAU[i]); T=i/30; rot=float(misch(t,[(11.4,0),(12.8,1),(18.9,1),(21.2,.30)])); fin=float(misch(t,[(15.0,0),(16.7,1),(18.6,1),(19.6,0)])); hell=float(misch(t,[(20.7,0),(22.2,.62)])); gw=dict(gold=(1-rot)*(1-fin)*(1-hell),rot=rot*(1-fin)*(1-hell),fin=fin*(1-hell),hell=hell)
+    t=float(TAU[i]); T=float(Z['alt'][i])/30; rot=float(misch(t,[(11.4,0),(12.8,1),(18.9,1),(21.2,.30)])); fin=float(misch(t,[(15.0,0),(16.7,1),(18.6,1),(19.6,0)])); hell=float(misch(t,[(20.7,0),(22.2,.62)])); gw=dict(gold=(1-rot)*(1-fin)*(1-hell),rot=rot*(1-fin)*(1-hell),fin=fin*(1-hell),hell=hell)
     m=lambda a,b,c,d=None: tuple(float(x) for x in ((1-fin)*((1-rot)*np.array(a,float)+rot*np.array(b,float))+fin*np.array(c,float)))
     fl=0; sh=[0,0,0]; col=(.45,.62,.95) if t<8 else (.75,.72,.70) if t<9.6 else (.72,.92,.62) if t<11.9 else (.35,.68,1.)
     for a,f,s,d in HITS:

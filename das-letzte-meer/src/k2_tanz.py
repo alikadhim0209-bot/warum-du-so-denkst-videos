@@ -124,6 +124,11 @@ class Kamera2:
     def __call__(s,t):
         z=lambda k: float(KK[k](t)[0,0]); x=np.clip(t*HZ,0,s.A.n-1.001); j=int(x); u=x-j; P=Vector(s.P[j]*(1-u)+s.P[j+1]*u); a,e,d=rad(z('az')),rad(z('el')),z('d'); m=P+V(0,0,1.05+z('oz')*.8); o=m+V(math.sin(a)*math.cos(e),-math.cos(a)*math.cos(e),math.sin(e))*d; wa=.012*d; o+=V(wa*math.sin(t*1.9),wa*math.sin(t*2.3+1),wa*math.sin(t*1.6+2)); g=s.A.boden(o.x,o.y)+.22; o.z=max(o.z,g) if P.z<6 else o.z; li=z('li'); q=lambda v: (math.atan2(v.x,v.y),math.atan2(v.z,math.hypot(v.x,v.y))); A0,E0=q(m-o); A1,E1=q(mon(t)@V(0,-3.,1.)-o); w=z('w'); da=(A1-A0+math.pi)%(2*math.pi)-math.pi; hw,hh=math.atan(10.1/li),math.atan(18/li); da=hw*.50*math.tanh(w*da/(hw*.50)); de=hh*.60*math.tanh(w*(E1-E0)/(hh*.60)); A2,E2=A0+da,E0+de; b=o+V(math.sin(A2)*math.cos(E2),math.cos(A2)*math.cos(E2),math.sin(E2))*max(d,3.); return o,b,li,z('ro')
 
+RAFFEN=(520,573,28)      # der Ueberschlag in der Luft: Bilder 520 bis 573 des ersten Schnitts in 28 Bildern (die Leute sollen nicht warten)
+def filmplan():
+    """Handlungszeit je Filmbild, Handlungszeit -> Filmzeit, Bild im ersten Schnitt je Filmbild, Zeit im ersten Schnitt -> Filmzeit. Rufe, Lippen und Schrift sind in Zeiten des ersten Schnitts notiert"""
+    from k2_kern import zeit,raffen
+    F0,f0=zeit(TEMPO,DAUER); F,x=raffen(F0,*RAFFEN); neu=lambda T: np.interp(np.asarray(T,float)*30,x,np.arange(len(x)),right=None)/30+np.maximum(0,np.asarray(T,float)-x[-1]/30); return F,(lambda t: neu(f0(t))),x,neu
 PK='/dev/shm/k2.pkl'
 def bodenF(x,y):
     """Boden der Buehne; Fels zum Abspringen bei (7.6,.35)"""

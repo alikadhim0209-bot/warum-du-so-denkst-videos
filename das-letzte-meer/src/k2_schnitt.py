@@ -5,7 +5,7 @@ cv2.setNumThreads(1)
 from titel import *
 from titel import _c
 import k2_schrift as KS
-WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_k2'; FE=WD+'/fertig_k2'; NB=816
+WD=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FR=WD+'/fr_k2'; FE=WD+'/fertig_k2'; ALT=np.load(WD+'/k2_kamera.npz')['alt']; NB=len(ALT)
 def name(im,rom,deu,t,d,y=1420,farbe=(250,244,236)):
     """kleiner Name unter den Schriftzeichen: Umschrift und Bedeutung"""
     if t<0 or t>d: return im
@@ -16,7 +16,7 @@ def name(im,rom,deu,t,d,y=1420,farbe=(250,244,236)):
     if dx: m,s=np.roll(m,dx,1),np.roll(s,dx,1)
     f=im.astype(np.float32); f*=(1-.74*a*s)[...,None]; f=f*(1-a*m)[...,None]+np.array(farbe,np.float32)*(a*m)[...,None]; return np.clip(f,0,255).astype(np.uint8)
 def bild(im,i):
-    T=i/30
+    T=float(ALT[i])/30      # Schrift und Untertitel sind in Zeiten des ersten Schnitts notiert
     im=KS.schrift(im,T,[('朧',8.90),('一',9.80),('閃',10.03)],868,350,290,'mond','schnitt',10.86,11.55)
     im=KS.schrift(im,T,[('灼',13.02),('熱',13.58),('輪',14.20),('舞',14.72)],884,330,240,'sonne','brand',15.40,16.15)
     im=KS.schrift(im,T,[('奥',19.12),('義',19.40)],170,330,190,'schwarz','brand',19.95,20.40)
