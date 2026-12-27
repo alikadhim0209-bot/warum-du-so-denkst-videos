@@ -4,6 +4,8 @@
 
 > **Regel 10, echte Physik und Natur (Nutzer über die Zentrale, 27.12.):** `PHYSIK.md` gehört dazu und ist genauso Pflicht, Helfer `film/physik.py`. „Dass alles sehr natürlich und echt aussieht.“ Für neue Filme und solche in Arbeit ab dem jetzigen Schritt.
 
+> **Zuerst `FEHLERLISTE.md` lesen:** die kurze Liste zum Abhaken mit allem, was Ali schon einmal gestört hat.
+
 **Ziel:** Alles sieht natürlich und logisch aus, klingt hochwertig, der Nutzer sieht keine Fehler.
 
 ## Feste Regeln aus Alis Durchsicht von SCP-096 (27.12., „für immer“, gehen allem Älteren vor)

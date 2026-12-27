@@ -1,0 +1,72 @@
+# Fehlerliste: Das hat Ali schon einmal gestört. Es darf nie wieder vorkommen.
+
+> Ali, 27.12.: „Kannst du das auch alles bitte immer, also egal was sich verändert in den Videos, eintragen als feste Regeln? Weil … wenn du beim nächsten Mal schon von Anfang an weißt, dass die nicht passieren sollen, dann kannst du das ja besser speichern.“
+
+**So wird sie benutzt (Pflicht, jeder Film):**
+1. **Vor dem Bauen:** ganze Liste lesen. In der Einstellungsliste bei jeder Einstellung die Nummern notieren, die dort zutreffen, und gleich so planen, dass der Fehler nicht entstehen kann. Ist eine Haltung schwierig: andere Einstellung wählen statt reparieren.
+2. **Vor der Abgabe:** `pruefung/<name>-abnahme.md` anlegen: jede Nummer mit „gut“, „kommt nicht vor“ oder „offen“ und der geprüften Zeit im Film. Ohne diese Datei gilt der Film als nicht fertig. „Gut“ nur nach dichter Bildfolge (mindestens 8 Bilder je Sekunde, groß genug, um Finger zu sehen).
+3. **Der zentrale Horror-Chat prüft selbst noch einmal nach dieser Liste**, bevor Ali den Film sieht. Frage bei jeder Haltung: Würde ein Mensch das so machen?
+4. **Neue Kritik von Ali:** noch am selben Tag hier eintragen (allgemein formuliert, mit seinen Worten und dem Film), an alle laufenden Film-Chats schicken und die anderen noch nicht veröffentlichten Filme darauf ansehen. Nummern bleiben, Neues kommt mit der nächsten freien Nummer dazu, nichts wird gelöscht.
+
+Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMREGELN.md`.
+
+## Hände und Arme
+1. Finger, Hand oder Arm gehen durch nichts hindurch: Handy, Flasche, Tisch, Tür, Boden, Gesicht, eigener Körper, andere Figur.
+2. Gehaltenes sitzt fest in der Hand, alle Finger und der Daumen liegen an. Taschenlampe, Funkgerät, Handy, Stift, Spritze schweben nie und rutschen nie.
+3. Handgelenk fast gerade, nie gekrümmt oder geknickt. Finger locker, kein Bündel, keine Krallen.
+4. Jemandem das Handy zeigen: Arm von der Schulter bis zur Hand zu sehen, Bildschirm zur anderen Person, von der Seite und weiter weg gefilmt. (Standort: „ihre Hand richtig komisch gekrümmt“)
+5. Der rechte Arm bewegt sich wie der eines Menschen: aus der Schulter, mit Grund, kein Wackeln.
+6. Hand, Unterarm, Ellenbogen und Schulter hängen immer zusammen. Kein Arm verschwindet, keine einzelne Hand, kein leerer Ärmel.
+7. Fünf Finger, echte Fingernägel (nie weiß aufgesetzt).
+8. Liegt eine Hand auf, dann berührt sie wirklich. Greift jemand ans Bein oder an die Türkante, umfasst er es.
+9. Lenkrad: beide Hände greifen darum, Finger zu sehen.
+10. Schlüssel: sauber zwischen Daumen und Zeigefinger, steckt sichtbar im Schloss und dreht sich mit der Hand.
+11. Aufheben: Hand kommt, Finger schließen sich, erst dann bewegt sich das Ding.
+
+## Körper und Bewegung
+12. Füße rutschen und schweben nie, jeder Schritt hat Gewicht. Rennen ist Rennen, nicht Joggen, und nie gegen eine Wand.
+13. Nichts überspringen: aufstehen, aussteigen, hinausgehen, fallen, gepackt werden ganz zeigen. Kein plötzliches Woanders-Sein.
+14. Türen, Fenster, Schränke: Hand am Griff, solange sich etwas bewegt. Finger sind nie in der Tür.
+15. Sitzen und Hocken in echtem 3D mit Gewicht am Boden.
+16. Erschrecken: stehen bleiben, zusammenzucken, einatmen, Schrecksekunde, dann erst rennen.
+17. Abstand zu Wänden. Köpfe, Hälse, Waffen gehen nie durch Decke, Lampe oder Autodach.
+18. Gießen, Kippen, Schieben, Aufstehen flüssig, kein Sprung.
+19. Niemand steht eingefroren im Hintergrund, alle reagieren.
+
+## Gesicht und Figuren
+20. Jede Figur einzigartig, keine zweimal, nicht jeder mit Augenringen. Haut und Haarfarbe bleiben im ganzen Film gleich.
+21. Gesichter leben: viel Mimik und Gestik, nie starr, auch beim Rennen.
+22. Der Mund passt genau zu jedem Wort.
+23. Tränen sind Tropfen, die laufen und fallen, keine weiße Schminke.
+24. Monster extrem eklig und verstörend, auch von Weitem mit vielen Einzelheiten, nie lächerlich, nie wie nackt.
+25. Fotos, Vermisstenbilder und Dias zeigen die echten Figuren, keine gemalten Gesichter.
+
+## Dinge und Physik
+26. Kabel, Schnüre und Riemen liegen auf, nie im Tisch, im Handy oder im Körper.
+27. Seile sind richtig gebunden: ein durchgehendes Seil, saubere Windungen, sichtbarer Knoten, straff beim Ziehen. (Standort: „Seil war nicht richtig gebunden bei ihr am Ende“)
+28. Im Auto sind alle angeschnallt, in jeder Einstellung. (Standort: „sie ist im Auto nicht angeschnallt“)
+29. Spiegelbilder in Spiegel, Fenster, Wasser und Glas machen Kopf, Mund und Hände im selben Moment mit. (Standort: „Warum redet Ihr Spiegelbild nicht“)
+30. Autos fahren echt: Räder drehen, Lenkung und Federung passen, Innenraum und Karosserie detailreich.
+31. Nichts schwebt: Laptop, Tassen, Bilder, Lampen stehen, hängen oder werden gehalten.
+32. Wird etwas erwähnt oder getan, ist es zu sehen (Spritze, Schlüssel, Messer).
+33. Verletzung, Blut, Trümmer, kaputte Tür bleiben danach da. Blut nur mit erkennbarer Ursache.
+34. Feuer, Wasser, Rauch bewegen sich echt.
+
+## Bild und Welt
+35. **Die Welt zeigen, nicht nur Gesichter:** halbe Laufzeit weit oder halbweit, nie zwei Nahaufnahmen hintereinander, jeder Ort beginnt weit.
+36. Umgebung detailreich: Häuser, Wald, Straße, Zimmer, Geräte. Keine Kegelbäume, keine glatten Klötze.
+37. Schatten hat dieselbe Form wie die Figur.
+38. Untertitel animiert, Wort für Wort, gut lesbar, verdecken kein Gesicht und nichts Wichtiges.
+39. Keine Standbilder, kein schwarzes Schlussbild, hell genug fürs Handy.
+
+## Ton
+40. Herzrasen laut und **auf dem Handy hörbar**, wenn jemand Angst hat, nur mit `herzrasen_handy` / `herzschlag_handy`. (Mast: „Ich höre nirgens herzen rasen“)
+41. Schrecke extrem laut, davor Stille, der letzte ist der stärkste. Keine Trommeln.
+42. Jedes Geräusch passt genau zum Bild, vor allem Schritte, Türen, Schlüssel. Umgebung leise hörbar, kein Dauerrauschen, kein lauter Hintergrund am Anfang.
+43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt).
+44. Nur ElevenLabs, keine doppelte Stimme für zwei Figuren.
+
+## Geschichte
+45. Alles ist logisch, und am Ende versteht man, was das Böse war.
+46. Das Ende ist gruselig, nie lahm.
+47. Alte Videos neu bauen: Original zuerst ganz ansehen und nah dran bleiben.
