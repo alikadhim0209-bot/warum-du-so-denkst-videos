@@ -53,7 +53,7 @@ so(HT + .3, .05, .3); so(HT + .55, .05, -.3)
 tr(T2 - 1.35, norm(filt(ab_('diele_knarrt', .8, aus=.3), 200, 3000)), .07, 'Diele knarrt vor dem Spiegel')
 tr(a('garten', 3.35), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .13, 'Nagel ritzt die Hand', -.1)
 tr(a('still', 3.5), norm(filt(ab_('diele_knarrt', .9, aus=.4), 90, 1800)), .10, 'Etwas unter dem Tisch', .1)
-tr(a('still', 4.36), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .15, 'Der Fuss dreht sich weiter', -.1)
+tr(a('still', 4.43), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .22, 'Der Fuss dreht sich weiter', -.1)
 stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .55), stu, .14, 'Er steht langsam auf', -.1)
 kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]
 tr(KT + 1.05, ab_('klinke_2', .4), .16, 'Hand an der Klinke', .2); tr(KT + 1.45, ab_('klinke_ruettelt', .5, aus=.2), .13, 'Klinke klemmt', .2)
@@ -95,6 +95,7 @@ def schlaege(x):   # Zeiten der einzelnen Schlaege fuer herzpruefe.py
 json.dump(schlaege(hs.mean(1)), open(B + '/herz.json', 'w'))
 stoer = norm(filt(st('schrei_verzerrt_1', .2, .55, .004, .03), 500, 7000)); tr(HT + 4.42, np.sign(stoer)*np.abs(stoer)**.6, .20, 'Bildstoerung, sein Gesicht')
 for d in (1.55, 1.71): tr(a('schluss', d), norm(filt(hz, 2200, 9000)), .09, 'Laterne flackert' if d < 1.6 else None, -.2)
+for z, r_ in ((mus, .06), (amb, .25), (hs, .12), (at, .1)): leer(z, a('still', 4.40), .75, .30, r_)   # fast still vor dem Knacken
 for t, d in V: leer(hs, t, d, .04); leer(mus, t, d, .04); leer(at, t, min(d, .6), .4); leer(fx, t, min(d, .45), .1); leer(wes, t, min(d, .45), .1); leer(amb, t, min(d, 1.4), .3, .30)
 # ---- Schreckmomente: jeder mit eigenem Klang, der letzte ist der staerkste
 kurz = lambda x: x[max(0, int((anschlag(x) - .03)*SR)):][:int(3.2*SR)]
