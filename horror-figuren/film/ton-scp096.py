@@ -49,7 +49,7 @@ kr = filt(k('kratzen_1'), 900, 9000); i0 = anschlag(kr); kr = norm(kr[int(max(0,
 leg(fx, x0, rand(lauf(kr, 0, int(1.60*SR), .05), .01, .06), .13); tr(101.9, norm(filt(hz, 500, 6000)), .05, 'Nadel abgelegt')
 nz = ZT['ges'][0]
 tr(104.2, hv, .20, 'Handy vibriert', .1)
-for i in range(1, 8): tr(ZT['ges'][i], hv[:int(.11*SR)] if i > 2 else hv[:int(.2*SR)], .13 + .012*i, 'Handy vibriert', 0)
+for i in range(1, len(ZT['ges'])): tr(ZT['ges'][i], hv[:int(.11*SR)] if i > 2 else hv[:int(.2*SR)], .13 + .012*i, 'Handy vibriert', 0)
 # ---- Lampen fallen aus: dumpfes Klacken, kommt naeher
 la = ab_('stromausfall_1', .5); lk = ab_('lichtschalter_2', .3)
 for i, t in enumerate(ZT['lampen']):
