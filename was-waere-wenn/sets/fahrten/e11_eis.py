@@ -28,6 +28,11 @@ F = {
     't_flug': (_f(((-21, -30, 12.5), (4, 14, 0), 24), ((-6.2, -13.2, 2.6), (.8, 0, 1.6), 26), 8), [_T, _G, _br] + _K),
 }
 fahrten('e11_eis', F)
+# ---- Teil C (Kap. 17) ----
+fahrten('e11_eis', {
+    # c_trag: gelbe Doppeltuer auf dem Eis; gleicher Bildaufbau wie e11_wueste_t_c_trag
+    't_c_trag': ([((5.32, -9.5, 1.2), (5.42, -5.2, 1.12), 28), ((5.62, -9.3, 1.2), (5.62, -5.2, 1.12), 28)], [_G]),
+})
 # --- Teil B, Kapitel 09 erste Haelfte (nur auf Namen, nicht bei 'alle') ---
 _BA = {
     't_b_thermo': ([((2.1, -3.1, 1.78), (.62, -.3, 1.52), 33), ((1.78, -2.95, 1.74), (.64, -.3, 1.52), 33)], [_T, (.48, -.45, Z0, 1.45, 35, _D)]),

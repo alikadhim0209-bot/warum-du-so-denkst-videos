@@ -73,6 +73,12 @@ else:
     _F('tuer', *zug((-.6, -2.9, 1.4), (.9, 0, 1.08), (-.05, -2.35, 1.38), (.95, 0, 1.12), 27, 2), puppen=[P(DU, .8, -.7)])
     # bett: DU sitzt auf dem Bett, Bogen davor
     _F('kreis', *kreis(-1.1, -1.4, 2.5, -62, -8, 1.3, .95, 28, 5), puppen=[P(DU, -1.0, -1.45)])
+# ---- Teil C (Kap. 15) ----
+if A == 'zimmer':
+    # c_bett: DU pfeift am Bett vorbei, der Karton schaut darunter hervor
+    _F('c_bett', *zug((1.65, -2.75, .8), (-1.3, -1.6, .66), (1.4, -2.35, .78), (-1.3, -1.5, .66), 24, 2), puppen=[P(DU, -.9, -1.55)])
+    # c_schoss: DU auf der Bettkante, Karton auf dem Schoss, langsam heran
+    _F('c_schoss', *zug((1.35, -2.2, 1.3), (-1.08, -1.42, 1.13), (.8, -1.95, 1.27), (-1.08, -1.42, 1.17), 31, 2), puppen=[P(DU, -1.1, -1.4)])
 if A == 'zimmern':                                                  # Teil B, Kap. 08 (nachts)
     # b_bett: quer durchs Zimmer auf das Bett, bis dicht an das Gesicht auf dem Kissen
     _F('b_bett', *zug((.3, -2.25, 1.32), (-1.74, -1.3, .74), (-.62, -1.5, 1.08), (-1.74, -.98, .72), 29, 3), puppen=[P(DU, -1.74, -1.0, -.6)])

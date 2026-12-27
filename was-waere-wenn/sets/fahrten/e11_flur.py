@@ -99,6 +99,13 @@ if ANSICHT == 'tk':
     _F('c_klinke', *zug((.72, -8.5, 1.38), (1.85, -7.2, 1.08), (.98, -8.42, 1.33), (1.95, -7.25, 1.08), 27, 2), puppen=[P(DU, 1.62, -7.15)])
     # Teil D (Kap. 23): DU klopft im Profil, Tuer daneben, Flur dahinter
     _F('d_klopf', *zug((1.12, -2.0, 1.32), (.3, .02, 1.1), (1.0, -1.6, 1.3), (.26, .04, 1.12), 31, 2), puppen=[_t])
+if ANSICHT == 'n':                                                  # Teil B, Kap. 08 (nachts)
+    # b_gesicht: vom Fenster her auf DU vor Nils' Tuer, dahinter kommt Mama den Flur herauf
+    _F('b_gesicht', *zug((1.85, 1.0, 1.28), (.72, -1.0, 1.03), (1.55, .72, 1.24), (.68, -1.0, 1.05), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, 1.05, -1.85)], ohne=_h)
+    # b_paar: quer durch den Flur, Mama links, DU und die Farbe rechts, ganze Koerper bis zu den Zehen
+    _F('b_paar', *zug((3.35, -1.2, 1.12), (.55, -1.0, .86), (2.9, -1.1, 1.05), (.52, -.9, .86), 29, 2), puppen=[P(DU, .5, -.72), P(MAMA, .85, -1.8)], ohne=_r)
+    # b_zehen: tief ueber den Dielen auf die nackten Fuesse, rechts kommt die Farbe unter der Tuer hervor
+    _F('b_zehen', *zug((1.35, .28, .46), (.36, -.52, .09), (1.12, .1, .38), (.4, -.56, .09), 32, 2), puppen=[P(DU, .5, -.72)], ohne=_h)
 if ANSICHT == 'a':
     # a_mama (Kap. 04): ueber DUs Schulter nah auf Mama, hinter ihr der Flur
     _F('a_mama', *zug((1.45, .62, 1.45), (.85, -1.45, 1.3), (1.3, .38, 1.44), (.88, -1.45, 1.34), 33, 2), puppen=[P(DU, .7, -.45), P(MAMA, .95, -1.5)])
@@ -109,6 +116,12 @@ if ANSICHT == 't':
 if ANSICHT in ('t', 'a'):
     # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
     _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])
+# ---- Teil C (Kap. 15, Nachtrag) ----
+if ANSICHT == 'tk':
+    # c_ntuer: DUs Blick den Flur hinunter auf Nils' Tuer hinten links
+    _F('c_ntuer', *zug((1.55, -3.3, 1.22), (.05, .05, 1.02), (1.45, -2.9, 1.2), (.02, .05, 1.02), 32, 2))
+    # c_becker: gerade auf Frau Beckers Tuer, links DU, rechts Mama, dazwischen Platz
+    _F('c_becker', *zug((.12, -9.97, 1.42), (2.95, -9.97, 1.1), (.4, -9.97, 1.4), (2.95, -9.97, 1.12), 24, 2), puppen=[P(DU, 2.1, -9.3), P(MAMA, 2.1, -10.7), P(BECKER, 2.98, -9.95)])
 if ANSICHT == 'n':                                                  # Teil B, Kap. 08, Nachbesserung
     # b_tapp: DU von hinten auf dem Weg zum Lichtstreifen, ganz im Bild vom Haar bis zu den Fersen
     _F('b_tapp', *zug((1.25, -4.6, .95), (.62, -1.0, .80), (1.18, -4.3, .9), (.56, -1.0, .80), 28, 2), puppen=[P(DU, .85, -1.7)])
