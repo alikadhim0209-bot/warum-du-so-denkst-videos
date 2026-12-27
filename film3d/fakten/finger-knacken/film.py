@@ -458,6 +458,12 @@ def saum(h, luft=.007):
             for q in range(14): a = np.zeros_like(P); np.add.at(a, E[:, 0], P[E[:, 1]]); np.add.at(a, E[:, 1], P[E[:, 0]]); P += (a/np.maximum(k, 1)[:, None]-P)*w
             to.data.vertices.foreach_set('co', P.ravel())
         to.data.update(); print('  saum', int((m0 > 0).sum()), round(float(m0.max())*1000, 1), 'mm', flush=True)
+    # the jeans were hidden under the old hem: show them again up to 6 cm above the new one
+    from mathutils.kdtree import KDTree; dg = bpy.context.evaluated_depsgraph_get(); me = to.evaluated_get(dg).data; F = {}
+    for p in me.polygons:
+        for e in p.edge_keys: F[e] = F.get(e, 0)+1
+    W_ = [to.matrix_world @ v.co for v in me.vertices]; zu = min(v.z for v in W_)+.22; rand = sorted({i for e, k in F.items() if k == 1 for i in e if W_[i].z < zu}); kd = KDTree(len(rand)); [kd.insert(W_[i], n) for n, i in enumerate(rand)]; kd.balance()
+    vt = tr.evaluated_get(dg).data.vertices; g = tr.vertex_groups['shown']; auf = [i for i in range(len(vt)) if kd.find(tr.matrix_world @ vt[i].co)[2] < .06]; g.add(auf, 1., 'REPLACE'); print('  rand', len(rand), 'auf', len(auf), flush=True)
     [setattr(m, 'show_viewport', b) for m, b in mods]
 def s14(t):
     import motion as Mo, innen; from props import MB; from actors import eyes; studio(s=1.5, mitte=(0, 0, 1.), key=.5, fuell=.6); N = t.N; w, l = t.wort('neben'), t.wort('leidet')
