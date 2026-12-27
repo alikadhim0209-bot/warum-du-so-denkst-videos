@@ -249,3 +249,14 @@ Gilt für alle Videos, die noch nicht online sind, kurz und lang:
 - Jeder Teil beginnt mit seinem eigenen starken Bild und zeigt am Anfang und Ende kein Stück der Nachbarszene.
 - Nachträglich kürzen ohne neues Rendern: `anime-saboleben01/werkzeug/kuerzen.py` (Schnitt in der Sprechpause, Musik läuft weich weiter). Danach Kapitelzeiten und Titelbild-Zeit anpassen.
 - Kein Tausch in den letzten 2 Stunden vor dem Termin.
+
+## 20. Welt mit mehr Tiefe (28.12.2026, über die Videozentrale)
+
+Nur für neue Videos und nur, wo es zum flachen Zeichenstil passt. Es geht nur um die Technik. Volltext: Repository Claude-AI, `zentrale/welt3d.md`, Nr. 13 bis 16.
+
+- **Häuser mit Details** statt glatter Kästen: Simse, Fensterläden, Rohre, Dachkanten, Balkone, Gebrauchsspuren. Gleiche Stücke in Größe, Drehung und Farbe leicht mischen.
+- **Nachts leuchten Fenster und Schilder**, nicht alle, unregelmäßig verteilt, mit weichem Schein auf Wand und Boden.
+- **Dunst mit Lichtkegeln** an Laternen und Fenstern, die Ferne heller und blasser.
+- **Regen als Streifen**, dazu das Licht der Fenster und Laternen in den Pfützen.
+- Nichts flackert: feste Zufallszahlen für Teilchen und Nebel. Blitze höchstens 3 pro Sekunde.
+- Regen und Stadt leise hörbar, nur ElevenLabs.
