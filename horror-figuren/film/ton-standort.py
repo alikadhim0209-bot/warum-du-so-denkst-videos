@@ -7,7 +7,7 @@ from scipy.signal import fftconvolve
 from schritte import lade, filt, treffer, anschlag, Schritte, SR
 B = sys.argv[1]; KL = os.environ.get('KL', '/home/user/claude-ai/klaenge'); P = json.load(open(B + '/plan.json')); Z = P['zeilen']; ZT = json.load(open(B + '/zeiten.json')); SC = ZT['s'] + [P['dauer']]; D = P['dauer']; N = int(D*SR)
 a = lambda k, d=0: Z[k]['a'] + d; e = lambda k, d=0: Z[k]['b'] + d; w = lambda k, i, d=0: Z[k]['w'][i]['a'] + d
-MU = P['mund']; WK, HK_ = float(os.environ.get('WK', .3)), float(os.environ.get('HK', .28)); schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
+MU = P['mund']; ZK = float(os.environ.get('ZK', .5)); WK, HK_ = float(os.environ.get('WK', .12)), float(os.environ.get('HK', .08)); schn = lambda t: min(SC, key=lambda q: abs(q - t)); nach = lambda t: min(q for q in SC if q > t + .02); _k = {}
 def k(n):
     if n not in _k: x = lade(f'{KL}/{n}.ogg'); _k[n] = x/np.abs(x).max()
     return _k[n]
@@ -63,8 +63,8 @@ for d_, a_, b_, g in ((.02, .24, .32, .30), (.30, .43, .55, .34), (.62, 1.32, 1.
 wl_ = MU['schnapp'] + .5 - MU['auf']; ma(MU['auf'] + .15, kur(rand(sw_[int(.6*SR):int((.6 + wl_)*SR)], .2, .4), (0, .3), (.5, 1), (1.3, .45), (wl_, .15)), .13); pf = norm(filt(k('nadel_handy_pfuetze')[:int(1.2*SR)], 120, 5000)); ma(MU['auf'] + .72, pf, .22, 0, 'Mundwasser klatscht')
 ma(MU['schnapp'] - .03, norm(filt(st('maul_schnappen_1', .84, 1.06, .002, .05), 80, 8000)), .55, 0, 'schnappt nach Luft'); ma(MU['schnapp'] + .02, norm(filt(lang(st('einatmen_nass_1', 1.68, 2.10, .02, .10), 1.05), 90, 6000)), .40); ma(MU['schnapp'] + .33, norm(filt(st('maul_schnappen_1', 1.56, 1.72, .002, .04), 80, 8000)), .42)
 ma(MU['hier'] + .05, filt(rand(g_[int(.9*SR):int(1.75*SR)], .1, .2), 60, 1400), .30); ma(MU['bin'] + .04, filt(rand(g_[int(1.5*SR):int(2.1*SR)], .05, .15), 60, 1400), .26)
-ma(MU['roechel'], norm(filt(lang(st('kehle_roecheln_1', .10, .66, .02, .12), .80), 45, 4200)), .42, 0, 'Roecheln'); bl = k('lippen_blasen_1'); ma(MU['blase'] - .42, norm(filt(bl[int(.60*SR):int(1.36*SR)], 60, 7000))*np.linspace(1, .8, int(1.36*SR) - int(.60*SR)), .52, 0, 'Blase platzt an der Lippe')
-ma(MU['rassel'], norm(filt(lang(st('kehle_roecheln_1', 2.02, 2.78, .06, .10), .96), 45, 4600)), .46, 0, 'rasselndes Einatmen'); ma(MU['rassel'] + .10, norm(filt(st('einatmen_nass_1', 1.62, 2.22, .1, .12), 90, 5200)), .24)
+ma(MU['roechel'], norm(filt(lang(st('kehle_roecheln_1', .10, .66, .02, .12), .80), 45, 4200)), .42*ZK, 0, 'Roecheln'); bl = k('lippen_blasen_1'); ma(MU['blase'] - .42, norm(filt(bl[int(.60*SR):int(1.36*SR)], 60, 7000))*np.linspace(1, .8, int(1.36*SR) - int(.60*SR)), .52*ZK, 0, 'Blase platzt an der Lippe')
+ma(MU['rassel'], norm(filt(lang(st('kehle_roecheln_1', 2.02, 2.78, .06, .10), .96), 45, 4600)), .46*ZK, 0, 'rasselndes Einatmen'); ma(MU['rassel'] + .10, norm(filt(st('einatmen_nass_1', 1.62, 2.22, .1, .12), 90, 5200)), .24*ZK)
 ma(MU['ich'] + .10, filt(rand(g_[int(.4*SR):int(1.0*SR)], .1, .2), 60, 700), .14); x = norm(filt(lang(k('ausatmen_wasser_1')[int(.22*SR):int(2.3*SR)], .90), 45, 6000)); ma(MU['aus'], rand(kur(x, (0, 1), (.4, 1), (.6, 1.6), (1.5, 3.2), (2.3, 3.2)), .01, .01), .46, 0, 'falsches Ausatmen'); ma(MU['aus'] + .45, norm(filt(rand(bl[int(.62*SR):int(.88*SR)], .01, .05), 60, 5000)), .22)
 hart = np.interp(np.arange(N)/SR, [MU['still'] - .006, MU['still']], [1, 0]); mund *= hart[:, None]
 wd = np.ones(N); _t = np.arange(N)/SR
@@ -136,7 +136,7 @@ for n_, gn, pan in (('erz', 1., 0), ('du', 1.05, -.05), ('kommissarin', 1.05, .0
     x = sf.read(f'{B}/spur_{n_}.wav')[0]; x = x if x.ndim == 1 else x.mean(1); x = np.pad(x[:N], (0, max(0, N - len(x)))); x = filt(x, 75 if n_ != 'holger' else 50)
     if n_ in ('du', 'kommissarin'): y = hall(x, .32, 3000, .10)[:N]; x = y*drin + hall(x, .7, 1800, .035)[:N]*(1 - drin)
     if n_ == 'erz': x = hall(x, .24, 3600, .05)[:N]
-    if n_ == 'holger': x = 1.33*(x + float(os.environ.get('SK', .9))*filt(x, 1400, 3200))   # 2,5 dB lauter und mehr Klarheit, bleibt tief und nass
+    if n_ == 'holger': x = 1.33*(x + float(os.environ.get('SK', 1.8))*filt(x, 1400, 3200))   # 2,5 dB lauter und mehr Klarheit, bleibt tief und nass
     if n_ == 'holger': nah = np.interp(np.arange(N)/SR, [MU['ich'] - .05, MU['ich'] - .04], [0, 1]); x = hall(x*(1 - nah), HK_, 1800, .09)[:N]*(1 - nah)*.92 + x*nah*1.12 + filt(x*nah, 45, 170)*.35   # das letzte Wort trocken und ganz nah
     x = x*(g if n_ != 'du' else np.maximum(g, np.interp(np.arange(N)/SR, [e('D3', .1), e('D3', .3)], [1, 0])*(np.arange(N)/SR < e('D3', .4)) )); sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .5*np.clip(h/.05, 0, 1)
