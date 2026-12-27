@@ -42,7 +42,7 @@ def main(stem, neu, ids, ruhe=1):
         B, a, x, y = fakt(stem, sid, ruhe) if fk else geschichte(stem, sid, fps); u, v = grenze(P, x), grenze(P, y); d = u-x if abs(u-x) <= 3 else 0; k0 = u-(a+d); print(f'{sid}: erwartet {x}-{y}, Bildwechsel {u}-{v}, neue Bilder {len(B)}, ab Bild {k0}', flush=True)
         for q in range(u, v): E[q] = B[min(len(B)-1, max(0, k0+q-u))]
         z = [cv2.resize(E[q], (108, 192), interpolation=cv2.INTER_AREA).astype('f4') for q in (u, (u+v)//2, v-1)]; print('   Abstand alt/neu Anfang Mitte Ende:', [round(float(np.abs(z[i]-P[q]).mean()), 1) for i, q in enumerate((u, (u+v)//2, v-1))])
-    o = f'{os.path.dirname(f)}/{neu}.mp4'; p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {fps} -i - -i "{f}" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -maxrate 8M -bufsize 16M -pix_fmt yuv420p -c:a copy -movflags +faststart "{o}"', shell=True, stdin=subprocess.PIPE); c = cv2.VideoCapture(f); i = 0
+    br = max(8, round(os.path.getsize(f)*8/(n/fps)/1e6*1.15)); o = f'{os.path.dirname(f)}/{neu}.mp4'; p = subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r {fps} -i - -i "{f}" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -maxrate {br}M -bufsize {2*br}M -pix_fmt yuv420p -c:a copy -movflags +faststart "{o}"', shell=True, stdin=subprocess.PIPE); c = cv2.VideoCapture(f); i = 0
     while True:
         ok, im = c.read()
         if not ok: break
