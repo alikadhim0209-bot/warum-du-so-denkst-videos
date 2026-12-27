@@ -67,7 +67,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 40. Herzrasen laut und **auf dem Handy hörbar**, wenn jemand Angst hat, nur mit `herzrasen_handy` / `herzschlag_handy`. (Mast: „Ich höre nirgens herzen rasen“)
 41. Schrecke extrem laut, davor Stille, der letzte ist der stärkste. Keine Trommeln.
 42. Jedes Geräusch passt genau zum Bild, vor allem Schritte, Türen, Schlüssel. Umgebung leise hörbar, kein Dauerrauschen, kein lauter Hintergrund am Anfang.
-43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt).
+43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt). Vorsicht: Nach einer Pause in der Aufnahme kann die Wortzeit zu spät liegen, dann fehlt der Anfang des Satzes (Kopfüber, „Moment.“). Jeden Zeilenanfang und jedes Zeilenende am fertigen Ton nachmessen.
 44. Nur ElevenLabs, keine doppelte Stimme für zwei Figuren.
 
 ## Geschichte
