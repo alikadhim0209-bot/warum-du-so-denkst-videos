@@ -29,6 +29,7 @@ node engine/render.mjs <id> --bilder szenen --aus <ordner>          # Anfang, Mi
 node engine/render.mjs <id> --bilder s4,7.2 --aus <ordner>          # Szene 4 und ein Zeitpunkt
 node engine/render.mjs <id> --bilder 3-3.8/.1 --aus <ordner>        # Folge von–bis/Schritt
 node engine/render.mjs <id> --bilder 7.2 --breite 1080 --aus <ordner>   # Filmgröße, für Hände und Gesichter
+node engine/render.mjs <id> --film --szenen 3,7                    # nur diese Szenen neu rechnen, der Rest kommt aus fertig/<id>.mp4 (Szenenzeiten müssen gleich geblieben sein)
 node engine/render.mjs <id> --film                                  # im Hintergrund; macht nach Abbruch weiter, nach Änderungen --neu
 ```
 Der Film landet in `fertig/<id>.mp4`.
@@ -38,14 +39,15 @@ Der Film landet in `fertig/<id>.mp4`.
 - `Mensch.hand('l'): Ziel … 8 cm außer Reichweite`: Die Hand kommt nicht an, sie greift in die Luft. Nicht ignorieren; Abhilfe unter „Anfassen“.
 
 ## Feste Regeln (gelten für jedes neue Video)
-- **Zuerst `REGELN_NATUERLICH.md` lesen** (Logik, Körper, Hände, Gesicht, Welt, Sounds). Sie geht dieser Anleitung vor.
+- **Zuerst drei Dateien ganz lesen:** `REGELN_NATUERLICH.md` (Logik, Körper, Hände, Gesicht, Welt, Sounds), `REGELN_PHYSIK.md` (Fallen, Gewicht, Stöße, Stoff, Wasser, Licht) und `REGELN_ZUSCHAUER.md` (Anfang, Tempo, Schluss, Film am Stück). Sie gehen dieser Anleitung vor.
+- **Fall, Sprung und Wurf mit der Formel** (h − 4,905·t²), nie mit `stufe` oder weichem Anfang und Ende. Hilfe: `python3 engine/werkzeug/physik.py`.
 - **Geräusche und Musik nur von ElevenLabs.** Die berechneten Töne aus `engine/ton.py` (Abschnitt „Ton“) sind für neue Filme nicht mehr erlaubt.
 - **Keine Standbilder.** In jeder Einstellung bewegt sich durchgehend etwas sichtbar: Figur, Umgebung oder ruhige Kamerafahrt. Weich, ohne Ruckeln und Zappeln. Jedes Bild rechnen, mindestens 30 pro Sekunde, nie Bilder doppeln.
 - Vor der Abgabe prüfen und jede gemeldete Stelle beheben: `ffmpeg -i VIDEO -vf freezedetect=n=-60dB:d=0.4 -an -f null -`
 - **Nur ElevenLabs-Stimmen**, auch nicht vorläufig etwas anderes.
 - Jedes lange Video wird zusätzlich in Clips von höchstens 3 Minuten im Hochformat geschnitten.
 - **Fertig heißt gemeldet.** Ist ein Video fertig und geprüft, sofort dem Hauptchat melden: Kanal, Titel, Short oder Long, fester raw-Link mit Commit. Er gibt es an die Videozentrale für die Liste „Ungeplant“. Auch verbesserte Fassungen melden, mit dem Termin der alten Fassung. Erst danach „fertig“ sagen. Zwischenstände und Proben nicht melden.
-- **Nichts ohne Freigabe einplanen** (seit 26.12.2026, geht allem Älteren vor). Fertige Videos kommen in Metricool nur als Entwurf (`draft: true`) oder auf die Liste „Nicht geplant“ der Videozentrale. Einen Termin gibt es erst, wenn er für genau dieses Video erlaubt wurde. Was vorher schon geplant war, nicht anfassen.
+- **Nichts ohne Freigabe einplanen** (seit 26.12.2026, geht allem Älteren vor). Fertige Videos kommen in Metricool nur als Entwurf (`draft: true`) oder auf die Liste „Nicht geplant“ der Videozentrale. Einen Termin gibt es erst, wenn er für genau dieses Video erlaubt wurde. **Ausnahme:** Videos, die vor dem 27.12.2026 schon einen Termin hatten, dürfen verbessert werden. Dann im selben Beitrag nur die Datei tauschen und den Entwurf wieder auf geplant stellen, keinen zweiten Beitrag anlegen, nichts löschen. In den letzten 2 Stunden vor dem Termin nichts tauschen. Das macht der Hauptchat.
 - **Höchstens 3 Videos am Tag je Kanal**, ein langes Video darf als viertes dazu (YouTube und TikTok zusammen zählen als eins, Entwürfe zählen nicht). 6 Stunden Abstand zwischen den Shorts, das letzte spätestens um 22 Uhr. Vor jedem Einplanen den Tag in Metricool ansehen, auch was schon online ist. Ist er voll, kommt der nächste freie Tag.
 
 ## Qualitätsregeln

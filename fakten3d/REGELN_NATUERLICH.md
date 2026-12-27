@@ -4,7 +4,7 @@ Gilt für jedes neue Video und geht jeder älteren Anleitung vor. Diese Fassung 
 
 **Ziel:** Alles sieht natürlich und logisch aus, klingt hochwertig, und beim Anschauen fällt kein Fehler auf. Nicht mit mehr Reparaturrunden, es bleibt bei so vielen wie bisher. Es muss von Anfang an richtig gebaut werden.
 
-**Nicht anfassen:** Fertige und schon geplante Videos bleiben, wie sie sind. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds; der eigene Ton bleibt.
+**Nicht anfassen:** Videos, die online sind. Fertige, die noch nicht online sind, werden seit 27.12.2026 nach `REGELN_PHYSIK.md` und `REGELN_ZUSCHAUER.md` geprüft und verbessert. Was gerade gebaut wird, ab dem jetzigen Schritt so machen. Bei echten Aufnahmen (Streamer-Clips, Fotos in Dokus) gelten nur Logik, Tempo, Flüssigkeit und Sounds; der eigene Ton bleibt.
 
 ## A. Logik
 1. **Alles hat einen Grund, den man sieht.** Nichts passiert „aus dem Nichts“. Beispiel: Niemand sitzt da und wird einfach zum Zombie. Die Klasse hat Unterricht und redet, die Tür geht auf, ein Zombie rennt rein, beißt einen, und der verwandelt sich dann.
