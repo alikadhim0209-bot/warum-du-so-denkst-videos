@@ -58,3 +58,5 @@ Die Fassung 50daf92 ist damit nicht mehr die Endfassung.
 **Standbilder e7ab458, 15:50 Uhr:** freigegeben Seil, Spiegelbild, Foto, Untertitel; Gurt mit hellerem Band. Handy zeigen noch nicht: Daumen zeigt nach unten, Arm verdreht. Neue Haltung wie beim Vorzeigen eines Ausweises, Kamera schräg hinter der Kommissarin.
 
 **27.12., 16:30 Uhr, Standbilder 6004de8:** Karins Hand beim Handy-Zeigen, Gurt und Bootsknoten JA. Zurückgegeben: Arm der Kommissarin mit Taschenlampe, „Noch 3 m“ frei, Karins Ohr von der Seite, Kragen.
+
+**27.12., 17:10 Uhr, 71ca958:** Handyszene, Ohren, Kragen und Lampe JA. Der ganze Film wird neu gerechnet, danach Endprüfung.
