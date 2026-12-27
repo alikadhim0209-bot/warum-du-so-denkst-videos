@@ -15,7 +15,7 @@ export const szenen = [
       { t: T(9, 'aber'), n: 'allein', o, f: [S(sabo, 540, 300, 'traurig', [900, 900])], k: { p: sabo, g: 0.15 }, tu(t, I) { sabo.zustand.hut = 0; hand(sabo, 'R', -0.35, -1.05, weich(I.s, 0.6, 1.2)); } },
       { t: T(10), n: 'plan', o, f: [S(sabo, 330, 340, 'ernst', vater), S(vater, 720, 400, 'ernst', sabo)], k: { auf: [vater], a: 0.6, x: 540 }, tu(t, I) { sabo.zustand.hut = 0; vater.zustand.stock = 1; hand(vater, 'L', 0.75, -0.7, weich(I.s, 0.3, 0.8), 'offen'); } },
       { t: T(10, 'Du'), n: 'befehl', o, f: [S(vater, 720, 400, 'wut', [300, 800])], k: { p: vater, g: 0.15 }, tu(t, I) { vater.zustand.stock = 1; hand(vater, 'L', 0.55, -0.55 + 0.07 * Math.sin(t * 6), weich(I.s, 0, 0.35), 'offen'); } },
-      { t: T(10, 'Königsfamilie'), n: 'trotz', o, f: [S(sabo, 330, 340, 'ernst', [900, 1000])], k: { p: sabo, g: 0.15 }, tu(t, I) { sabo.zustand.hut = 0; sabo.zustand.dreh = 0.14 * Math.sin(I.s * 7) * (1 - weich(I.s, 1.0, 1.4)); hand(sabo, 'L', 0.5, -1.35, 1); hand(sabo, 'R', -0.5, -1.35, 1); } },
+      { t: T(10, 'Königsfamilie'), n: 'trotz', o, f: [S(sabo, 330, 340, 'ernst', [900, 1000])], k: { p: sabo, g: 0.15 }, tu(t, I) { sabo.zustand.hut = 0; sabo.zustand.dreh = 0.14 * Math.sin(I.s * 7) * (1 - weich(I.s, 1.0, 1.4)); hand(sabo, 'L', 0.47, -1.75, 1); hand(sabo, 'R', -0.47, -1.75, 1); } },
       { t: T(11), n: 'weg', o, f: [S(sabo, 330, 330, 'ernst', null, { renn: [160, 1300] }), S(vater, 120, 400, 'schreck', [900, 700])], k: { x: 640, y: 880, zoom: 1.12, fahrt: [150, 0] }, tu(t, I) { sabo.zustand.hut = 1; hand(vater, 'L', 1.0, -0.8, weich(I.s, 0.1, 0.4), 'offen'); } },
     ];
   }),
