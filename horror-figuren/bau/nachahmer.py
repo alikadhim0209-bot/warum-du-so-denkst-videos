@@ -67,6 +67,17 @@ def zeichen_hand(f, seite, art='narbe'):
         for t in (.2, .42, .64, .84): a = auf(.30 + .62*t - .055, .17 - .34*t - .085); b = auf(.30 + .62*t + .055, .17 - .34*t + .085); f.an(seite + 'Hand', band([a + N*.02, (a + b)/2 + N*.03, b + N*.02], N, .024, .014, '#a84a54'), name='narbe', kante=0)
     else:
         L = [auf(.28 + .60*t, .16 - .30*t) for t in np.linspace(0, 1, 6)]; f.an(seite + 'Hand', band(L, N, .30, .022, '#f6d9ac'), name='pflaster', kante=.12); f.an(seite + 'Hand', band([L[2] + N*.02, (L[2] + L[3])/2 + N*.022, L[3] + N*.02], N, .20, .02, '#fffaf0'), name='pflaster', kante=0)
+def stehkragen(f, farbe):
+    """Geschlossener Kragen: schliesst Hals und Mantel ohne Luecke, liegt vor der Kapuze und hat vorn einen Knick mit Reissverschluss."""
+    f.teile['kragen'] = []; c = f.g('Neck'); sk = f.kopf*f.masst(); n = 56; V = []; T = []; Q = np.vstack([t.V for t in f.teile['kleidung']]); Q = Q[(Q[:, 1] > c[1] - 1.6) & (Q[:, 1] < c[1] + .2) & (abs(Q[:, 0]) < 1.6)]
+    for i in range(n):
+        a = 2*PI*i/n; d = np.array([np.sin(a), np.cos(a)]); v = (1 + np.cos(a))/2; y0 = -.20 - .30*v; w = np.abs((np.arctan2(Q[:, 0] - c[0], Q[:, 2] - c[2]) - a + PI) % (2*PI) - PI) < .22; q = Q[w & (abs(Q[:, 1] - c[1] - y0) < .30)]; ra = min(1.12, max(.95, np.percentile(np.hypot(q[:, 0] - c[0], q[:, 2] - c[2]), 60) + .03)) if len(q) > 2 else 1.05
+        for r_, y in ((ra, y0), (mix_(ra, .80, .45), y0*.45), (.80, -.02 - .10*v), (.78, .26 - .16*v), (.73, .31 - .16*v), (.66, .27 - .16*v), (.62, -.20 - .16*v)): V.append(c + np.array([d[0]*r_, y, d[1]*r_ + .06*v])*sk)
+    m = 7
+    for i in range(n):
+        for j in range(m - 1): a, b = i*m + j, (i + 1) % n*m + j; T += [(a, b, a+1), (a+1, b, b+1)]
+    V = np.array(V); T = np.array(T); nn = normalen(V, T); T = T[:, ::-1] if (nn[1::m]*(V[1::m] - c)*[1, 0, 1]).sum() < 0 else T; f.dazu('kragen', Teil(V, T, hexc(farbe), np.tile(f.nur('Spine2')*.7 + f.nur('Neck')*.3, (len(V), 1)))); return f
+mix_ = lambda a, b, t: a + (b - a)*t
 def rucksack(f, farbe='#2f6f86', dunkel='#1d4555'):
     c = (f.g('Spine1') + f.g('Neck'))/2; q = f.V[(f.W0[:, f.names.index('mixamorig:Spine2')] > .3) & (abs(f.V[:, 0]) < 1)]; zh = q[:, 2].min() - .28; zv = q[:, 2].max() + .30; y = c[1] - .35; kn = 'Spine2'
     f.an(kn, knubbel((0, y, zh - .62), 2.75, 3.9, 1.35, .42, farbe), name='rucksack'); f.an(kn, knubbel((0, y - .75, zh - 1.30), 2.1, 1.75, .62, .40, dunkel), name='rucksack', kante=.9); f.an(kn, knubbel((0, y + 1.55, zh - .68), 2.55, .95, 1.5, .5, dunkel), name='rucksack', kante=.9)
@@ -79,7 +90,7 @@ def rucksack(f, farbe='#2f6f86', dunkel='#1d4555'):
     ys = f.g('LeftArm')[1]
     for s in (1, -1):
         P = [np.array([.80*s, y + 1.75, zh - .10]), schulter(s, .84, ax - .45), schulter(s, .84, ax), schulter(s, .84, ax + .35), rum(s, 32, ys - .15), rum(s, 34, ys - .75), rum(s, 40, ys - 1.35), rum(s, 62, ys - 1.90), rum(s, 95, ys - 2.15), rum(s, 135, ys - 2.35), np.array([1.10*s, y - 1.55, zh - .20])]
-        K = kurve(np.array(P), 44); N = np.gradient(K, axis=0); mi = np.array([0, 0, ax]); aus = np.stack([K[:, 0], np.where(K[:, 1] > ys + .1, (K[:, 1] - ys)*3, 0), K[:, 2] - ax], 1); aus /= np.maximum(np.linalg.norm(aus, axis=1, keepdims=True), 1e-6); K = K + aus*.05; tg = N/np.linalg.norm(N, axis=1, keepdims=True); V = []; T = []
+        K = kurve(np.array(P[3:]), 44); N = np.gradient(K, axis=0); mi = np.array([0, 0, ax]); aus = np.stack([K[:, 0], np.where(K[:, 1] > ys + .1, (K[:, 1] - ys)*3, 0), K[:, 2] - ax], 1); aus /= np.maximum(np.linalg.norm(aus, axis=1, keepdims=True), 1e-6); K = K + aus*.05; tg = N/np.linalg.norm(N, axis=1, keepdims=True); V = []; T = []
         for i, q in enumerate(K):
             sd = np.cross(tg[i], aus[i]); sd /= np.linalg.norm(sd); n = np.cross(sd, tg[i])
             for a, b in ((-1, -.06), (-1, .07), (1, .07), (1, -.06)): V.append(q + sd*a*.17 + n*b)
@@ -109,6 +120,9 @@ def fuchs(f, y0, br):
     V = np.array(V); f.dazu('fuchs', Teil(V, np.array(T), np.array(C), np.tile(f.nur('Spine2')*.55 + f.nur('Spine1')*.45, (len(V), 1)), kante=.4))
 def fuesse_um(f):
     """Fuesse zeigen nach hinten."""
+    H_ = f.teile['kleidung'][0]   # Hosensaum haengt am Schienbein, nicht am Fuss: sonst reisst er, wenn sich der Fuss dreht
+    for s in ('Left', 'Right'):
+        for x in ('Foot', 'ToeBase'): k = f.kn.index('mixamorig:' + s + x); H_.W[:, f.kn.index('mixamorig:' + s + 'Leg')] += H_.W[:, k]; H_.W[:, k] = 0
     for s in ('Left', 'Right'):
         p = f.g(s + 'Foot').copy(); k = [f.kn.index('mixamorig:' + s + x) for x in ('Foot', 'ToeBase')]; r = lambda V, m: np.where(m[:, None], (V - p)*[-1, 1, -1] + p + [0, 0, -.25], V)
         for t in f.teile['kleidung']:
@@ -129,7 +143,7 @@ def fremde_haut(f):
         P = f.V[gruppe(grp)]; c = P.mean(0); rad = np.ptp(P[:, 0])/2*1.62; c = c + [0, 0, .075]; K = [c + np.array([np.cos(t)*rad*.99*(1 + .03*np.sin(5*t)), np.sin(t)*rad*.97, rad*(.22 + .05*np.sin(3*t))]) for t in np.linspace(0, 2*PI, 34)]; f.an('Head', MO._rohr(K, rad*.15, hexc('#7e2a2e'), 7), name='rand', kante=.5)
         K = [c + (q - c)*[1.13, 1.13, .55] for q in K]; f.an('Head', MO._rohr(K, rad*.13, hexc('#4a1820'), 7), name='rand', kante=.3)
     # Maul: ein Riss von Ohr zu Ohr, oben und unten Zahnfleisch, zwei Reihen kleiner Zaehne
-    M_ = [(-.63, 6.72), (-.50, 6.70), (-.30, 6.615), (0, 6.60), (.30, 6.59), (.49, 6.63), (.62, 6.76)]; K = kurve(np.array(M_), 60); t = np.linspace(0, 1, 60); g = np.gradient(K, axis=0); g /= np.linalg.norm(g, axis=1, keepdims=True); q = np.stack([-g[:, 1], g[:, 0]], 1); b = (.165*np.sin(PI*np.clip(t, 0, 1))**.8*(1 + .10*np.sin(t*17) + .06*np.sin(t*41)))[:, None]; o, u = K + q*b, K - q*b
+    M_ = [(-.55, 6.86), (-.45, 6.80), (-.27, 6.70), (0, 6.67), (.27, 6.68), (.44, 6.74), (.54, 6.89)]; K = kurve(np.array(M_), 60); t = np.linspace(0, 1, 60); g = np.gradient(K, axis=0); g /= np.linalg.norm(g, axis=1, keepdims=True); q = np.stack([-g[:, 1], g[:, 0]], 1); b = (.140*np.sin(PI*np.clip(t, 0, 1))**.8*(1 + .10*np.sin(t*17) + .06*np.sin(t*41)))[:, None]; o, u = K + q*b, K - q*b
     for w in (.75, .38, 0., -.38, -.75): L = K + q*b*w; S.strich([tuple(x) for x in L[::4]] + [tuple(L[-1])], .115, '#150406', 60, 'mitte', heben=.010)
     for R_, sg in ((o, 1), (u, -1)):
         S.strich([tuple(x) for x in R_[::4]] + [tuple(R_[-1])], .058, '#5c2528', 60, 'mitte', heben=.022); S.strich([tuple(x) for x in (R_ + q*sg*.03)[::4]] + [tuple(R_[-1])], .026, '#2c0d12', 60, 'mitte', heben=.034)
@@ -162,7 +176,7 @@ def _du(nm, ruck, narbe, um=False, wahr=False):
     f.kleid('toigo_wool_pants', ['#2f3a4e']).kleid('toigo_ankle_boots_male', ['#4a3222'])
     hy = f.g('Hips')[1]
     for t in f.teile['kleidung']: m = t.V[:, 1] > hy - 1.5; t.V[m] = t.V[m]*[.90, 1, .84]   # Hose unter dem Mantel schmaler, sonst sticht sie hinten durch
-    mantel(f, '#efb41c', .24, 7.7, .08); kragenring(f, '#c98f10', .20, .06, .56, .64); kapuze(f, '#efb41c', '#c98f10', unten=True); zeichen_hand(f, narbe)
+    mantel(f, '#efb41c', .24, 7.7, .08); kapuze(f, '#efb41c', '#c98f10', unten=True); stehkragen(f, '#efb41c'); zeichen_hand(f, narbe)
     for y in (0, 1, 2, 3): q = f.g('Hips')[1] + .35 + y*.95; P = f.teile['kleidung'][-1].V; m = P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - q) < .45)]; z = m[:, 2].max() if len(m) else 1.5; f.an('Spine1' if y > 1 else 'Hips', dreh([(0, 0), (.11, 0), (.11, .05), (0, .07)], 12, p=(-.16, q, z + .02), farbe='#3a3f46', rot=rotx(90)), name='knopf', kante=.5)
     if ruck: rucksack(f)
     if um: fuesse_um(f)
