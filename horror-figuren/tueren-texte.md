@@ -2,6 +2,12 @@
 
 Kanal „Was wählst du?“ (TikTok und YouTube), Folge 2. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, keine Stimmen erzeugt.** Stand: Schritt 2, stumme Bewegungsvorschau. Rund 98 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
 
+## Fühlt sich neu an (Regel 14)
+- **Was ist neu?** Etwas im Keller frisst Licht.
+- **Was glauben alle falsch?** Der Hausmeister hilft. In Wahrheit opfert er sie.
+- **Was läuft ab?** Eine Birne nach der anderen geht aus, am Ende brennt nur noch eine.
+- **Was ist der Beweis?** Die verschluckte Birne leuchtet durch den Hals des Wesens.
+
 **Titel:** Rote oder grüne Tür? Nur hinter einer kommst du raus.
 
 **Beschreibung**
