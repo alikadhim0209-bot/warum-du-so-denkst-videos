@@ -219,3 +219,20 @@ Nur für neue Videos. Volltext: Repository Claude-AI, `zentrale/welt3d.md` (Rege
 
 - **Je Szene im Bauplan aufschreiben, was man sieht.** „Mach es schöner“ reicht nie. Für unser 2D passt: Füße fest auf dem Boden, Staub und Funken, Stoff und Haare im Wind, Spiegelung im Wasser, Nebel und Dunst, Dinge zerbrechen in echte Stücke, Hände greifen wirklich zu. Blitze höchstens 3 pro Sekunde.
 - **Vorschaubild: eine Idee.** Für Anime passt: eine Figur farbig und der Rest grau, oder ein Gesicht ragt aus der Menge. Höchstens 4 Wörter, nur zeigen, was vorkommt, nie zweimal hintereinander dieselbe Idee.
+
+## 17. Der Text muss sich neu anfühlen (27.12.2026, über die Videozentrale)
+
+Nur für neue Videos. Volltext: Repository Claude-AI, `zentrale/neu-wirken.md` (Regel 14).
+
+Vor dem Skript vier Sätze aufschreiben. Fehlt eine Antwort, erst den Text ändern, dann bauen:
+
+1. **Was ist neu?** Ein Detail, das Fans übersehen. Damit beginnt der Film, nicht mit dem Thema.
+2. **Was glauben alle falsch?** Das Gegenteil zeigen, im Bild und nicht nur als Text. Nicht zweimal hintereinander derselbe Satzbau.
+3. **Was läuft ab?** Eine Zeit, eine Zahl oder eine Folge, die näher kommt. Keine falschen Fristen.
+4. **Was ist der Beweis?** Das genaue Kapitel oder die genaue Folge, vorher an einer guten Quelle geprüft. Ohne Quelle weglassen.
+
+Alles muss wahr sein, und der Anfang verspricht nur, was der Film zeigt.
+
+## 18. Echt und natürlich (27.12.2026, über die Videozentrale)
+
+Nur für neue Videos: Menschen, Welt und Bewegungen sehen echt und natürlich aus, nichts wirkt künstlich. Die KI-Angabe beim Hochladen (YouTube, Instagram, TikTok) bleibt trotzdem immer an.
