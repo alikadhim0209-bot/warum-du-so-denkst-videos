@@ -13,12 +13,18 @@
 
 | Nr. | Film | Kennwort | Vorlage |
 |---|---|---|---|
-| 1 | Der Nachahmer sitzt auf deinem Platz | nachahmer | Datei von Ali, 1:20, `vorlagen/nachahmer-original.mp4` |
+| 1 | Der Nachahmer sitzt auf deinem Platz | nachahmer | Datei von Ali, 1:20, `vorlagen/nachahmer-original.mp4` | **27.12. abends fertig, bei Ali zum Ansehen**
 | 2 | Kopfüber im Vorgarten | kopfueber | Alis Video AaCywEvAot8, 3:20, `static.metricool.com/planner/202612/8356396-file-2133650481109965472.mp4` |
 | 3 | Das erste Essen bei ihrer Familie | gast | TikTok @signalost0, 7720011730667048231 (nur als Idee, eigene Geschichte, Figuren und Texte) |
 | 4 | Du wachst auf deiner eigenen Beerdigung auf | eigenesgrab | TikTok @signalost0, 7722911889096772897 (nur als Idee, eigene Geschichte, Figuren und Texte) |
-| 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` |
-| 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` |
+| 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` | **27.12. abends gestartet, claude/langfilm-halbpapa**
+| 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` | **27.12. 18:30 Uhr gestartet, claude/langfilm-holmichab**
+
+Stand 27.12., 19:55 Uhr: 1, 3 und 4 fertig (4 „Du liegst in deinem Sarg. Und jemand klopft von unten.“, 2:06, geprüft und Ali gezeigt, `067449a87303b70687b676a98b3790dee1f6ade9/horror-figuren/eigenesgrab.mp4`, wartet auf Urteil), 3 „Ihr Onkel isst nichts. Er hebt sich Platz für dich auf.“, 1:56, geprüft und Ali gezeigt, `e8c9f893ef1da9cd1be4302b22549ebd43aa3e5b/horror-figuren/gast.mp4`, Titelbild 2, wartet auf Urteil; 2, 5, 6 im Bau (3: session_01SHYkbggvUFiq9dzccN4eZ5, 4: session_01SHYkbgahReKGFyAhsKqmLj, 5: session_01SHYkbfCe6PRApNnSDnHgSt, 6: session_01SHYkbdLbm2ykQvd5EmsvVq). Mast im Wald, SCP-096, Nachahmer und Standort sind fertig und warten auf Alis Urteil.
+
+Nachahmer, 27.12., 20 Uhr: Ali findet ihn „ganz gut“, will aber alle Fehler und Unlogisches raus (ganze Analyse). Läuft in claude/kurz-nachahmer, 14 Fundstellen geschickt. Kein Ja zum Einplanen. Zweite Fassung, Alis Original (1:20) eins zu eins im neuen Stil: erst beginnen, wenn Ali es der Zentrale bestätigt.
+
+Beerdigung, 27.12., 20 Uhr: Ali will viele kleine Fehler behoben, Funkgeräte richtig gehalten, echte Erde, natürliche Menschen. 19 Fundstellen geschickt, läuft in claude/kurz-eigenesgrab. Kein Ja zum Einplanen. „Ihr Onkel isst nichts“: gültig ist jetzt `5b96fc55f2df7769f781c1dfc26a3a796ed874cc/horror-figuren/gast.mp4` (Lampen flackern nicht mehr schnell).
 
 ## Warteliste, in dieser Reihenfolge
 **SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
@@ -54,4 +60,4 @@ Danach die eigenen Bücher für den Plan bis 15.01.: gaestebuch, tunnel, stausee
 - **Mädchen, das sich nicht entscheiden kann:** Entweder, oder (2:55, Short), geprüft am 27.12., `8d535334f4ac30b8590f56dd573d8d056a3e3880/horror-figuren/entweder.mp4`, liegt bei „Ungeplant“, wartet auf Alis Ja
 - **Mama, warum siehst du so aus (Neubau):** ganzer Film 9:16 und drei Teile, geprüft am 27.12., `1825b677ae0617e0b6f8b87790f05cff7478a39e/horror-figuren/mama.mp4` (mama-teil1 bis 3.mp4 daneben), wartet auf Alis Ja, dann die fünf Entwürfe vom 4./5.1. tauschen
 - **Eigenes Sirenen-Wesen:** Der Mast im Wald, „Auf der Karte steht ein Mast. Im Wald stehen drei.“ (2:10, Short), nach Alis 8 Punkten umgebaut und geprüft am 27.12., `df084fc18cbd501dc3250b7232334bcb76454713/horror-figuren/sirene.mp4`, Texte in `sirene-texte.md` auf claude/kurz-sirene, liegt bei „Ungeplant“, wartet auf Alis Ja
-- **SCP-096, der Scheue:** „Schau dir das letzte Dia nicht an. (SCP-096)“ (2:11, Short), geprüft am 27.12., `32bc8736f10765451b67d1f3f2206e61ca66c785/horror-figuren/scp096.mp4`, Texte mit Quelle und Lizenz in `scp096-texte.md` auf claude/kurz-scp096, **angehalten**, Ali will den Film erst sehen
+- **SCP-096, der Scheue:** „Schau dir das letzte Dia nicht an. (SCP-096)“ (2:11, Short), geprüft am 27.12., `32bc8736f10765451b67d1f3f2206e61ca66c785/horror-figuren/scp096.mp4`, Texte mit Quelle und Lizenz in `scp096-texte.md` auf claude/kurz-scp096, **angehalten**, Ali will den Film erst sehen **Ali 27.12. abends über die Zentrale: „Mach wein geräusch, weiö ich hlre keine wemn sie sagt da weint ein menscj“ → umgesetzt, 19:58 Uhr neu gezeigt: `cd14a0e5ea02ed7fc02ea1e6f0d8be8fb7bf6722/horror-figuren/scp096.mp4`, wartet auf Urteil, noch kein Ja.**

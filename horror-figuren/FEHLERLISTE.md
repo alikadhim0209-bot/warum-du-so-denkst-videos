@@ -45,7 +45,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 48. Haare und Kleidung hängen immer nach unten, auch wenn jemand kopfüber hängt. (Eigene Prüfung, Kopfüber)
 49. Polizisten, Beifahrer und Rückbank sind ebenso angeschnallt wie die Hauptfigur. (gehört zu 28)
 50. Ohren sind von der Seite richtige Ohren mit Muschel und Läppchen, nicht nur eine Linie. Ohrringe sitzen am Läppchen. (Eigene Prüfung, Standort)
-51. Kleidungsstücke einer Figur haben verschiedene Farben oder Muster (Hose, Ärmel, Schuhe), damit im Dunkeln nichts zu einer Fläche verschmilzt. (Eigene Prüfung, Mama-Film)
+51. Kleidungsstücke einer Figur haben verschiedene Farben oder Muster (Hose, Ärmel, Schuhe), damit im Dunkeln nichts zu einer Fläche verschmilzt. (Eigene Prüfung, Mama-Film) Das gilt auch zwischen den Figuren und zum Raum: Wer sich umarmt oder nebeneinander sitzt, trägt klar verschiedene Farben, nicht alles blau in blau. Schlafanzüge und Kleidung von Kindern immer weit und locker. (Eigene Prüfung, Papa-Film)
 26. Kabel, Schnüre und Riemen liegen auf, nie im Tisch, im Handy oder im Körper.
 27. Seile sind richtig gebunden: ein durchgehendes Seil, saubere Windungen, sichtbarer Knoten, straff beim Ziehen. (Standort: „Seil war nicht richtig gebunden bei ihr am Ende“)
 28. Im Auto sind alle angeschnallt, in jeder Einstellung. (Standort: „sie ist im Auto nicht angeschnallt“)
@@ -67,10 +67,19 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 40. Herzrasen laut und **auf dem Handy hörbar**, wenn jemand Angst hat, nur mit `herzrasen_handy` / `herzschlag_handy`. (Mast: „Ich höre nirgens herzen rasen“)
 41. Schrecke extrem laut, davor Stille, der letzte ist der stärkste. Keine Trommeln.
 42. Jedes Geräusch passt genau zum Bild, vor allem Schritte, Türen, Schlüssel. Umgebung leise hörbar, kein Dauerrauschen, kein lauter Hintergrund am Anfang.
-43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt).
+52. Was jemand sagt, dass er hört, hört man auch wirklich: Weinen, Klopfen, Schritte, Stimmen. Das Geräusch kommt zuerst allein (1 bis 1,5 Sekunden), läuft leiser unter dem Satz weiter und ist auch am Handy deutlich. (SCP-096: „Mach wein geräusch, weiö ich hlre keine wemn sie sagt da weint ein menscj“)
+53. Kein schnelles Hell-Dunkel-Blitzen: nie mehr als 3 Blitze in einer Sekunde, lieber einmal weich dunkler werden. (Eigene Prüfung, Beerdigung)
+43. Kein Wort abgeschnitten, jedes Wort verständlich, passende gute Stimme (tief, wenn tief verlangt). Vorsicht: Nach einer Pause in der Aufnahme kann die Wortzeit zu spät liegen, dann fehlt der Anfang des Satzes (Kopfüber, „Moment.“). Jeden Zeilenanfang und jedes Zeilenende am fertigen Ton nachmessen. Vor dem Zeigen den fertigen Film Wort für Wort mit dem Drehbuch vergleichen: nichts verschluckt, nicht zu schnell, nicht von Geräuschen verdeckt. (Ali, 27.12., zu zwei Videos anderer Kanäle: „es wurden wörter verscjluckt“)
 44. Nur ElevenLabs, keine doppelte Stimme für zwei Figuren.
 
 ## Geschichte
 45. Alles ist logisch, und am Ende versteht man, was das Böse war.
 46. Das Ende ist gruselig, nie lahm.
 47. Alte Videos neu bauen: Original zuerst ganz ansehen und nah dran bleiben.
+54. Logik-Durchgang vor dem Zeigen: Tabelle je Einstellung, wer wo ist, steht oder sitzt, was er in der Hand hat, Kleidung, Türen, Fenster, Tiere, Autos. Zwischen zwei Einstellungen springt nichts: Wer steht, steht danach noch, oder man sieht, wie er sich setzt. Abstände bleiben (wer durch einen Tisch getrennt ist, steht nicht plötzlich daneben). Jeder Weg hinaus oder hinein ist zu sehen. Was eine Regel oder ein Satz sagt, darf das Bild nicht widerlegen. Eine Jacke behält ihre Farbe auch im Dunkeln erkennbar. (Ali, 27.12., Nachahmer: „kuck die normal Fehler an. Sachen die unlobische machen ne komplette Analyse“)
+55. **WICHTIG: Man darf nicht erkennen, dass es KI ist.** Menschen, Hände, Gegenstände, Erde und Bewegungen sehen echt und natürlich aus. (Ali, 27.12., Beerdigung: „Das muss alles natürlich aussehen. […] man darf ich erkennt, dass es überhaupt KI ist“) Das heißt im Bild:
+   - Gegenstände hält man, wie ein Mensch sie hält: Funkgerät und Handy aufrecht, Antenne nach oben und weg vom Gesicht, Daumen vorn, Finger herum. Greifen, tragen, ablegen und loslassen sieht man.
+   - Menschen im Hintergrund stehen nie starr: Atmen, Blinzeln, Gewicht verlagern, kleine Gesten, jeder anders und nicht gleichzeitig. Keine ruckartigen, keine gleichförmigen Bewegungen.
+   - Erde, Sand, Schnee: viele Korngrößen, feuchte und trockene Stellen, unebene Kanten, weiche Übergänge. Keine Fleckenmuster, keine eckigen Brocken, keine glatten Blöcke. Beim Aufprall zerfällt, rutscht und staubt sie und häuft sich sichtbar an.
+   - Pfützen sind flach und spiegeln, Bahnen haben Gleise, Deckel haben kein Loch. Nichts schwebt.
+   - Die KI-Kennzeichnung beim Hochladen bleibt trotzdem immer an.

@@ -182,3 +182,20 @@ Pling, Klingelton zweimal (nah und durch den Boden), Ticken der Klammern, Treppe
 **Teile:** „Papa ruft an. Aber er ist unten in der Küche.“ (Teil 1) · „Sein Gesicht hört in der Mitte auf“ (Teil 2) · „Papa fragt: Warum bist du so kalt?“ (Teil 3)
 **Text:** Papa ist in Spanien. Trotzdem steht er vor deiner Tür. Und im Keller. Und auf dem Rasen. Erfundene Geschichte, mit KI-Hilfe erstellt. #Horrorgeschichte #Gruselgeschichte #Papa #DunkleAkte
 **Erster Kommentar:** „In welcher Sekunde hast du es gemerkt? Schreib die Zeit rein. Habt ihr zu Hause ein Codewort? Dann like, teilen mit Papa und abonnieren.“
+
+---
+## Nachtrag 27.12. (geht dem Text oben vor)
+Alis Original (7:54, `https://static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4`) ist jetzt ganz angesehen. Ali dazu: „WICHTIGE REGELN DIE DIE WELT ZEIGEN NICHT NUR ALLES SO NAH AN CHARS. DIE SIND GEIL GEMACHT GUCK“.
+
+**Aus dem Original übernehmen (ohne neue Sprache, nur Bild und Geräusch):**
+- Szene 8, nach „Es flieht vor dem Licht“: Außen weit, der ganze Lkw mit Auflieger. Die Gestalt zieht sich an der Seite lang, der Rücken wölbt sich über das Dach. Innen: Das Dach drückt sich ein, Schritte von rechts nach links.
+- Dann hängt das halbe Gesicht **kopfüber oben an der Windschutzscheibe**. Unter den Fingern reißt das Glas, Risse laufen quer durchs Bild (Schreck). Einen Augenblick später ist die Scheibe leer. Die Risse bleiben bis zum Schluss im Glas.
+- „Da hab ich gewendet“: kurzes weites Bild vom Vortag, Landstraße im Abendlicht, der Lkw wendet.
+- Fernlicht und Arbeitsscheinwerfer: von oben und von vorn weit, der Lkw als einzige helle Insel in der Nacht.
+- Weit und halbweit im Fahrerhaus: von hinten über die Sitze durch die Scheibe nach draußen, nicht nur Gesichter.
+
+**Neues Ende (keine Schlusstafel, kein weißes oder schwarzes Schlussbild):** Klick, die Innenleuchte geht an. Beide sitzen im vollen Licht. Emils Gesicht hört in der Mitte auf, die Klammern gehen auf, der Mund reißt bis zum Ohr. Er sieht aus, als wolle er „Papa“ sagen. Dann der stärkste Schreck des Films. Danach außen weit: der Lkw allein am Wendeplatz, die Innenleuchte flackert, auf dem Handy am Boden steht „Großer ruft an“. Darüber läuft die Frage „Ab wann warst du nicht mehr du?“.
+
+**Gewalt:** kein Blut, keine Wunde. Emil ist 18 und überall bekleidet.
+**Physik:** Barfuß rennen (volles Rennen, kein Joggen), Atem in der Kälte überall außer bei der Kopie, Gurt nur, wenn der Lkw fährt (er steht).
+**Stimmen:** alle fünf Rollen fertig in `film/stimme/halbpapa-*.mp3` mit Zeiten, nichts neu aufnehmen.
