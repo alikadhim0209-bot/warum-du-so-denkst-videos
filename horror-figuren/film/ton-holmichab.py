@@ -52,7 +52,8 @@ vib = norm(filt(st('handy_vibriert', 0, 1.1, .02, .12), 90, 6000)); stf = lambda
 anf = lambda t0, i, g: tr(t0, st('motor_start_%d' % i, 0, 2.6, .01, .6), g, 'Motor startet', pruef=False)
 kl_ = lambda i: st('klopfen', *[(0, .35), (.35, .8), (.8, 1.3)][i % 3], .002, .12)
 # Vorschau und Zimmer
-for i, q in enumerate((.30, .70, 1.10)): tr(w('E1', 7, q), hall(filt(k('klinke_1'), 700, 7000), .25, 3000, .15), .15, 'Klopfen ans Glas', .25, 1.25)
+for i, q in enumerate((-1.36, -1.07, -.78, .30, .70, 1.10)): tr(w('E1', 7, q), hall(filt(k('klinke_1'), 700, 7000), .25, 3000, .15), .15, 'Klopfen ans Glas', .25, 1.25)
+leg(fx, w('E1', 11, -.50), vib[:int(.5*SR)], .11, .1)
 for i in range(3): leg(fx, w('E1', 11, .05 + 1.15*i), vib, .11, .1) if w('E1', 11, .05 + 1.15*i) < a('KLING', .9) else None
 stf(a('KLING', .8)); klick(schn(a('K0', -.1)) + .04); stf(a('E4', .1), .07)
 stf(a('GRIFF', .35), .06, 1.2); stf(a('GRIFF', 1.05), .08)
@@ -77,6 +78,10 @@ anf(a('EIN2', .6), 2, .26); leg(fx, a('EIN2', 1.6), st('taxi_reifen_kurve', 0, 1
 for i in range(3): leg(fx, a('SPERRE', .6) + 1.3*i, st('taxi_blinker', 0, 1.2, .02, .05), .035)
 # Haltestelle, Verfolgung, Dach
 leg(fx, a('E20', .2), norm(filt(st('knochen_brechen_1', 0, 2.8, .02, .5), 200, 6000)), .09, .2); leg(fx, a('AUFST', .4), norm(filt(st('knochen_brechen_2', 0, 2.8, .02, .5), 200, 6000)), .12, .2); leg(fx, a('AUFST', 2.6), norm(filt(st('mama_blech', 0, 2.2, .02, .6), 120, 4000)), .10, .2)
+STEH = lambda t: (lambda u: 1.4*u*u + .3*u if u < .5 else 1 - .5*((1 - u)*2)**1.35)(min(1, max(0, (t - w('E20', 1, -.05))/(a('AUFST', 4.3) - w('E20', 1, -.05)))))
+BR = next(q for q in np.arange(w('E20', 1, -.05), a('AUFST', 4.3), .01) if STEH(q) >= .5); tr(BR + .01, filt(k('fenster_tuer_splittert'), 60, 7000), .24, 'Dach bricht', .1, pruef=False)
+for i, q in enumerate((.86, .97, 1.08, 1.22)): tr(BR + q, filt(st('schaufel_holz_%d' % (i + 1), 0, .7, .002, .2), 80, 5000), .13, 'Brett faellt', .1, pruef=False)
+leg(fx, a('BREMS', 1.9), norm(filt(st('klassentreffen_wein_eingiessen', 0, 2.0, .3, .8), 2500, 9000)), .02)
 t = a('LAUF', .1); i = 0
 while t < e('E21', .3):
     tr(t, filt(k('koerper_faellt_%d' % (1, 2, 4)[i % 3]), 70, 2600), .085*(.8 + .2*(i % 2)), 'Haende auf Asphalt', -.4, 1.35, False); t += .165 if i % 2 else .195; i += 1
@@ -134,7 +139,7 @@ def herz(t0, t1, p0, p1, g0, g1):
     while t + .33 <= t1: r = (t - t0)/(t1 - t0); pz = p0 + (p1 - p0)*r**1.3; A_ = HS[int(pz < .62)]; y, d_ = A_[(i*5 + 2) % len(A_)]; leg(hrz, t - .07, y, HG_*(g0 + (g1 - g0)*r)); HERZ.append([round(t, 3), round(t + d_, 3), t1]); t += pz; i += 1
     HP[:] = np.maximum(HP, np.interp(T, [t0 - .6, t0 + 1.2, t1 - .02, t1 + .1], [0, 1, 1, 0]))
 VOR = [1.4, 1.2, 1.2, 1.5, 1.4, 1.7]
-for q in ((a('E10', 1.0), a('ANKUNFT', -.1), .78, .55, .6, .95), (a('K5'), a('E12', 1.5), .80, .66, .6, .85), (a('K6'), TS[0] - VOR[0], .74, .46, .95, 1.15), (a('SCHUH'), a('EIN2', 2.), .60, .38, .8, 1.2), (a('AUFST'), TS[1] - VOR[1], .66, .40, .7, 1.15), (a('DACH', .3), a('GAS', .2), .44, .50, 1.45, 1.1), (a('E24', 1.8), TS[3] - VOR[3], .62, .45, .7, 1.1), (TS[3] + 2., e('E26'), .42, .60, 1.1, .8), (w('E28', 8), TS[4] - VOR[4], .66, .42, .7, 1.15), (TS[4] + 1.6, a('E33', -.5), .50, .60, 1.0, .75), (a('RENN'), a('EIN3', 1.5), .42, .50, 1.0, .8), (a('AUGEN', .6), a('E36'), .80, .60, .6, .85), (a('E37'), TS[5] - VOR[5], .60, .36, .8, 1.25)): herz(*q)
+for q in ((a('E10', 1.0), a('ANKUNFT', -.1), .78, .55, .6, .95), (a('K5'), a('E12', 1.5), .80, .66, .6, .85), (a('K6', -.6), TS[0] - VOR[0], .70, .46, 2.3, 1.35), (a('SCHUH'), a('EIN2', 2.), .60, .38, .8, 1.2), (a('AUFST'), TS[1] - VOR[1], .66, .40, .7, 1.15), (a('DACH', .3), a('GAS', .2), .44, .50, 1.45, 1.1), (a('E24', 1.8), TS[3] - VOR[3], .62, .45, .7, 1.1), (TS[3] + 2., e('E26'), .42, .60, 1.1, .8), (w('E28', 8), TS[4] - VOR[4], .66, .42, .7, 1.15), (TS[4] + 1.6, a('E33', -.5), .50, .60, 1.0, .75), (a('RENN'), a('EIN3', 1.5), .42, .50, 1.0, .8), (a('AUGEN', .6), a('E36'), .80, .60, .6, .85), (a('E37'), TS[5] - VOR[5], .60, .36, .8, 1.25)): herz(*q)
 json.dump([q[0] for q in HERZ], open(B + '/herz.json', 'w'))
 for t0, t1, n, g in ((a('FLUCHT', 1.5), a('FLUCHT', 8), 'keuchen_frau', .10), (a('RENN', 2.7), a('EIN3', 2.6), 'keuchen_frau', .10), (a('EIN2', .1), a('E17', .4), 'keuchen_frau', .08), (a('SPION', .3), a('SPION', 3.), 'atem_frau', .07), (a('TROPF', .2), a('TROPF', 2.1), 'atem_frau', .07), (a('KLACK', 1.3), a('K13', -.1), 'keuchen_frau', .10)): x = st(n, .5, .5 + t1 - t0, .3, .4); leg(fx, t0, norm(filt(x, 200, 7000)), g)
 for t, i in ((a('UMDREH', .5), 1), (a('FLUCHT', .1), 2), (TS[3] + .5, 3), (a('KLO', .4), 1)): leg(fx, t, norm(k('erschrecken_%d' % i)), .20)
@@ -152,9 +157,12 @@ for i, t0 in enumerate((a('KLO', .62), a('KLO', 1.12))): tr(t0, hall(st('faust_t
 leg(fx, a('WEIT', .2), st('auto_innen', 2, 7, .3, 3.5), .10, .1); leg(fx, a('WEIT', 1.0), st('motor_start_2', 2.4, 4.6, .3, 1.5), .04, .1)
 # ================================================================ Zusammen: Umgebung und Musik weichen der Stimme
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); duck = 1 - .84*np.clip(h/.030, 0, 1); leiser = (1 - .55*HP)[:, None]
-HG = fx*(.18 + .82*duck[:, None]) + at*duck[:, None]*leiser + mus*np.clip(1.3*duck - .30, .10, 1)[:, None]*leiser + hrz*(.35 + .65*duck[:, None]); m = sp*.92 + HG; L2 = np.sqrt(np.clip(fftconvolve((m**2).sum(1), np.hanning(12000)/np.hanning(12000).sum(), 'same'), 1e-12, None)); GR = np.sqrt((L2[L2 > .3*np.median(L2[h > .02])]**2).mean())*1.05; m *= np.minimum(1, (GR/L2)**.7)[:, None]   # laute Silben sanft herunter, damit der Schreck darueber steht
+HG = fx*(.18 + .82*duck[:, None]) + at*duck[:, None]*leiser + mus*np.clip(1.3*duck - .30, .10, 1)[:, None]*leiser ; RUH = np.zeros(N)
+for q, z in Z.items():   # jeder Satz mindestens 19 dB ueber Umgebung, Musik und Geraeuschen
+    if z.get('w'): i0, i1 = int(z['a']*SR), int(z['b']*SR); v = 20*np.log10(np.sqrt((sp[i0:i1]**2).mean())*.92/(np.sqrt((HG[i0:i1]**2).mean()) + 1e-9)); RUH = np.minimum(RUH, np.interp(T, [z['a'] - .25, z['a'], z['b'], z['b'] + .3], [0, 1, 1, 0])*min(0, v - 19.5))
+HG = HG*10**(RUH/20)[:, None] + hrz*(.58 + .42*duck[:, None]); m = sp*.92 + HG; L2 = np.sqrt(np.clip(fftconvolve((m**2).sum(1), np.hanning(12000)/np.hanning(12000).sum(), 'same'), 1e-12, None)); GR = np.sqrt((L2[L2 > .3*np.median(L2[h > .02])]**2).mean())*1.05; m *= np.minimum(1, (GR/L2)**.7)[:, None]   # laute Silben sanft herunter, damit der Schreck darueber steht
 ML = moment(m); mi = ML[ML > ML.max() - 25]; grenze = 10*np.log10((10**(mi/10)).mean()) + .3; gr = -np.clip(ML - grenze, 0, 9)*.97; gr = np.convolve(np.minimum.reduce([np.roll(gr, q) for q in range(-6, 7)]), np.hanning(13)/np.hanning(13).sum(), 'same'); m = m*10**(np.interp(T, np.arange(len(gr))*.01, gr)/20)[:, None]; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
 sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump(sorted([q[0], q[1]] for q in EV), open(B + '/ereignisse.json', 'w')); json.dump(TS, open(B + '/schreck.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); print('Schrecks', ' '.join(f'{q:.2f} {n};' for q, n in zip(TS, NAME)))
-V = {q: db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db((HG - hrz*(.35 + .65*duck[:, None]))[int(z['a']*SR):int(z['b']*SR)]) for q, z in Z.items() if z.get('w')}; print('Stimme ueber Hintergrund dB:', ' '.join(f'{q}:{v:.0f}' for q, v in V.items()))
+V = {q: db(sp[int(z['a']*SR):int(z['b']*SR)]*.92) - db((HG - hrz*(.58 + .42*duck[:, None]))[int(z['a']*SR):int(z['b']*SR)]) for q, z in Z.items() if z.get('w')}; print('Stimme ueber Hintergrund dB:', ' '.join(f'{q}:{v:.0f}' for q, v in V.items()))
 print('Hintergrund je 2 s:', ' '.join(f'{db((HG + sch)[int(t*SR):int((t+2)*SR)]):.0f}' for t in range(0, int(D) - 1, 2)))

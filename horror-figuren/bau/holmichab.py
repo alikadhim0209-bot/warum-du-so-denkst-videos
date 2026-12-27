@@ -93,8 +93,8 @@ def zopfhaar(f):
         a = rng.choice([-1, 1])*rng.uniform(4, 74); e = ans(a) + rng.uniform(0, 3); dl = rng.uniform(6, 19); P = [K.p(D(a), D(e), .03), K.p(D(a + np.sign(a)*rng.uniform(1, 5)), D(e - dl*.5), .10), K.p(D(a + np.sign(a)*rng.uniform(3, 12)), D(e - dl), .055)]; v, t, c = rohr(kurve(np.array(P), 9), np.array([.4, .9, 1, 1, .9, .8, .6, .4, .12])*.0085*S, KUPFER[i % 4], 4); dazu((v, t, c))
     for i in range(46):   # und im Nacken
         a = 180 + rng.uniform(-58, 58); e = ans(a) + rng.uniform(-1, 4); dl = rng.uniform(10, 24)*rng.uniform(.5, 1); q = rng.uniform(-14, 14); P = [K.p(D(a), D(e), .04), K.p(D(a + q*.5), D(e - dl*.5), .075), K.p(D(a + q), D(e - dl), .06)]; v, t, c = rohr(kurve(np.array(P), 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0075*S, KUPFER[i % 4], 4); dazu((v, t, c))
-    for i in range(22):   # abstehende Haare am Scheitel
-        a = rng.uniform(0, 360); e = rng.uniform(48, 84); p = K.p(D(a), D(e), .07); d = ri(a, e); b = ri(a + rng.uniform(-40, 40), e - 30); P = np.array([p, p + d*.030 + b*.10, p + d*.030 + b*.22, p - d*.005 + b*.34]); v, t, c = rohr(kurve(P, 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0070*S, KUPFER[i % 4], 4); dazu((v, t, c))
+    for i in range(12):   # abstehende Haare am Scheitel
+        a = rng.uniform(0, 360); e = rng.uniform(48, 84); p = K.p(D(a), D(e), .07); d = ri(a, e); b = ri(a + rng.uniform(-40, 40), e - 30); P = np.array([p, p + d*.004 + b*.10, p - d*.004 + b*.22, p - d*.05 + b*.34]); v, t, c = rohr(kurve(P, 8), np.array([.5, 1, 1, .9, .8, .6, .4, .1])*.0070*S, KUPFER[i % 4], 4); dazu((v, t, c))
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.vstack(W), kante=.28))
 def piercing(f):
     I, B = anheften([(.085, 6.515), (.095, 6.47)]); P = (f.V[I]*B[..., None]).sum(1); N = (f.Nk[I]*B[..., None]).sum(1); N /= np.linalg.norm(N, axis=1, keepdims=True); c = P.mean(0) + N[0]*.012; w = np.linspace(0, 2*np.pi, 25); a = np.array([0, 1., 0]); X = c + np.outer(np.cos(w)*.050, a) + np.outer(np.sin(w)*.050, N[0]); v, t, c_ = rohr(X, .0125, '#c9ced6', 7); k = {q: v_[I[0][0]] for q, v_ in f.M.items()}
