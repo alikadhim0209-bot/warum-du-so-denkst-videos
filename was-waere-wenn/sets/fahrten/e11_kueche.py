@@ -13,7 +13,7 @@ _F('kluft', *zug((1.5, -2.3, 1.4), (-.35, .6, 1.05), (.5, -2.15, 1.4), (-.35, .6
 # suchen: Kuehlschrank, Herdzeile, Waschmaschine quer (15)
 _F('suchen', *zug((-1.2, -1.3, 1.35), (-2.9, 1.9, 1.05), (.9, -1.3, 1.35), (2.95, 2.0, .95), 27, 5), puppen=[P(DU, -2.75, 1.25)])
 # Teil D (Kap. 23): Postkarte am Kuehlschrank, DU liest
-_F('d_karte', *zug((-2.05, .02, 1.34), (-2.86, 1.7, 1.2), (-2.32, .42, 1.3), (-2.9, 1.7, 1.2), 33, 2), puppen=[P(DU, -2.42, 1.12)])
+_F('d_karte', *zug((-3.38, -.12, 1.34), (-2.74, 1.7, 1.18), (-3.3, .3, 1.3), (-2.78, 1.7, 1.18), 32, 2), puppen=[P(DU, -2.32, 1.22)])
 # ---------- Teil A, Kapitel 03 ----------
 if ANSICHT == 't':
     # a_kuehl: Blick aus dem Kuehlschrank in die Kueche (das Kuehlschrankinnere malt die Engine)

@@ -16,13 +16,13 @@ module.exports = (S, T) => {
   S(1, 'e11_kueche_t', { fahrt: 'e11_kueche_t_d_karte', lead: .24 }, k => {
     const d = k.w('Da') - .1, o = k.w('Ort') - .05; k.weg([.0, 1, 'sanft']); k.hand(3); k.mood('m_warm'); k.sfx('raum', 0, .4, { was: 'r_wohnung' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('papier', .3, .7); k.sfx('tippen', o + .12, .6);
     k.prop('d_karte', { welt: [-2.96, 1.73, 1.2], s: .27, rot: [[0, -7], [.5, -3], [k.d, -4]], schatten: 0 }); const z = k.p3(-2.93, 1.7, 1.17);
-    H.du(k, 23, [-2.4, 1.16], { blick: [[0, 128], [k.d, 134]], arms: [[0, 'down'], [o - .4, { L: [.9, .05, 'point', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { px: [z.x, z.y], k: [[o - .4, 0], [o + .12, 1], [o + .3, .94], [o + .5, 1]] } }, emo: [[0, 'curious'], [d, 'think'], [o + .3, 'smile']], tilt: [[d, 0], [d + .6, 7], [o, 0]], look: [0, .1] });
+    H.du(k, 23, [-2.3, 1.2], { blick: [[0, 146], [k.d, 152]], kopf: 14, arms: [[0, 'down'], [o - .4, { L: [.9, .05, 'point', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { px: [z.x, z.y], k: [[o - .4, 0], [o + .12, 1], [o + .3, .94], [o + .5, 1]] } }, emo: [[0, 'curious'], [d, 'think'], [o + .3, 'smile']], tilt: [[d, 0], [d + .6, 7], [o, 0]], look: [0, .1] });
   });
   // 2  Flur, sieben Uhr frueh: die Tuer hinten links. DU klopft zweimal kurz, obwohl keiner da ist, steckt an, nickt der Tuer zu
   S(2, 'e11_flur_t', { fahrt: 'e11_flur_t_d_klopf' }, k => {
     const n = k.w('Du') - .1, z = k.p3(-.03, .05, 1.12); k.weg([.0, .7, 'lin']); k.hand(3); k.sfx('raum', 0, .35, { was: 'r_uhr' }); k.sfx('klopfen', .75, .8, { dauer: .4 }); k.sfx('klopfen', 1.05, .7, { dauer: .4 }); k.sfx('klinke_einstecken', n + .35, .8);
     const t = k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, raum: true, farbe: '#7a8f5f', schild: 'ANKLOPFEN', oeffnet: 'innen', seed: 4, klinke: k.t > n + .35 ? 1 : 0, klinke2: 0, auf: [[n + .75, 0], [n + 1.4, .7]], hinter: { fahrt: 'e11_wagen_m_gegen', bei: .5 }, schein: '#ffe6b8' }), g = t.griff(k);
-    t.figur('du', { welt: [.62, -.12, 0], blick: 172, ruhig: true, sp: { aermel: 3 }, hold: k.t < n + .35 && k.t > n - .1 ? { L: 'klinke', ...TUETE } : TUETE, arms: [[0, { L: [.12, .9, 'relax'], R: ARM }], [.1, 'd_klopfL'], [1.35, { L: [.4, .4, 'grip', 0, 'front'], R: ARM }]], klopfen: { L: [.75, 1.05] }, greif: { L: k.t < 1.35 ? { px: [z.x, z.y], k: [[.1, 0], [.5, 1], [1.15, 1], [1.35, 0]] } : { px: [g.x, g.y], k: [[1.35, 0], [n + .3, 1]] } }, emo: [[0, 'neutral'], [1.2, 'smile']], tilt: [[1.1, 0], [1.4, 5], [1.8, 0]] }); t.davor();
+    t.figur('du', { welt: [.74, -.12, 0], blick: 160, kopf: 30, ruhig: true, sp: { aermel: 3 }, hold: k.t < n + .35 && k.t > n - .1 ? { L: 'klinke', ...TUETE } : TUETE, arms: [[0, { L: [.12, .9, 'relax'], R: ARM }], [.1, 'd_klopfL'], [1.35, { L: [.4, .4, 'grip', 0, 'front'], R: ARM }]], klopfen: { L: [.75, 1.05] }, greif: { L: k.t < 1.35 ? { px: [z.x, z.y], k: [[.1, 0], [.5, 1], [1.15, 1], [1.35, 0]] } : { px: [g.x, g.y], k: [[1.35, 0], [n + .3, 1]] } }, emo: [[0, 'neutral'], [1.2, 'smile']], tilt: [[1.1, 0], [1.4, 5], [1.8, 0]] }); t.davor();
   });
   // 3  Bauwiese im Nebel: die blaue Tuer geht auf, DU kommt heraus, Duft voran, die Tuete dampft. Atem in der kalten Luft. Zieht die Klinke ab, Tasche
   S([2, 'und'], W, F('klo'), k => {
@@ -36,7 +36,7 @@ module.exports = (S, T) => {
   });
   // 5  Tief an der Schwelle: der fuenfte Keil unter der Tuer, Dreieck nach vorn, daneben der Lichtstreifen mit Staub
   S([3, 'Unter'], W, F('d_keil'), k => {
-    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); k.prop('holzkeil', { welt: [.3, -.13, .55], s: 1.2, rot: 0 }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
+    const s = k.w('Spalt'); k.weg([.0, 1, 'sanft']); k.hand(2); k.mood('m_warm'); wagen(k); H.keil(k, [.3, -.2, .55], -90, { g: 1.3 }); H.staub(k, [-.55, -.1], [-.5, .0], [.6, 1.6], 26, { farbe: '#ffe2a0', r: .005, wind: -.05 }); nebel(k, -1.3, .02, .16);
   });
   // 6  DU geht die zwei Stufen hoch, langsam. Oben bleibt der Fuss stehen. Die Hand geht zur Klinke, haelt an, wird zur Faust
   S(4, W, F('kreis'), k => {

@@ -75,7 +75,7 @@ module.exports = (S, T) => {
     k.weg([[0, 0], [k.l(7), .5, 'lin'], [k.d, 1, 'lin']]); k.hand(2.2); k.sfx('keil_faellt', t1, 1); k.sfx('schritte_stein', 1.0, .6, { dauer: 1.8 }); 
     leute.brandt(k); leute.becker(k); leute.mama(k); H.du(k, 22, [-.5, 2.3], { blick: 0, arms: 'down', emo: 'neutral' });
     if (t < 3) nils(k, [[.9, 38.55, 1.05, ho(38.55)], [3.2, 41.2, 1.5, ho(41.2), 'lin']], { blick: 8, legs: [[0, 'stand'], [.9, 'walk']], arms: 'walk', weich: 2 });
-    k.prop('holzkeil', { welt: [X, .5, z0], hoch: Math.max(0, z) + .012, rot, s: 1.15 }); luft(k, [34, 40], 24);
+    const liegt = t >= t1 + d2 + d3, u = t - t1 - d2 - d3; if (liegt) H.keil(k, [X, .5, z0], 208 + 7 * Math.exp(-7 * u) * Math.cos(38 * u), { g: 1.15 }); else k.prop('holzkeil', { welt: [X, .5, z0], hoch: Math.max(0, z) + .02, rot, s: 1.15 }); luft(k, [34, 40], 24);
   });
   // 19  Mama: sieht der Strasse nach, zaehlt es sich selbst vor. Haende halten einander
   S(8, W, F('d_reihe', { lead: .25 }), k => {
