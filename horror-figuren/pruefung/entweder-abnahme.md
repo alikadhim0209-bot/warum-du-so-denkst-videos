@@ -2,7 +2,7 @@
 
 Film 5:15,9 (9475 Bilder, 30 je Sekunde), Teil 1 2:44,9 und Teil 2 2:32,6.
 
-**So geprüft:** ganzer Film als dichte Bildfolge. 10 Bilder je Sekunde: 0:00 bis 0:09, 0:18 bis 1:12, 1:20 bis 1:34, 1:52 bis 2:30, 2:39 bis 5:16. 7,5 Bilder je Sekunde: 0:09 bis 0:18, 1:12 bis 1:20, 1:34 bis 1:52, 2:30 bis 2:39 (hier etwas unter den verlangten 8). Schwere Handgriffe zusätzlich groß herausgezogen. Füße und Hände außerdem mit `laufpruefe.js` und `handpruefe.js` gemessen.
+**So geprüft:** ganzer Film als dichte Bildfolge, 10 Bilder je Sekunde, ohne Lücke. Neu gerechnete Stellen danach noch einmal, schwere Handgriffe zusätzlich groß herausgezogen. Füße und Hände außerdem mit `laufpruefe.js` und `handpruefe.js` gemessen. Dabei gefunden und behoben: Hände an den Türen (0:21, 2:07, 2:26), Milas Hand an Hanas Gesicht (1:32, 1:35), Haarlücken (0:12, 0:42, 0:50), „Tag 5“ und „Tag 7“ auf Gesichtern, Spalt in Kens Ärmel (2:07 bis 2:14), flimmerndes Fensterkreuz (2:21 bis 2:30), schwebendes Kordelende (3:55), springende Blutlache (4:29).
 
 ## Alis 14 Punkte
 | Nr. | Punkt | Ergebnis | Zeit und Bemerkung |
@@ -28,9 +28,9 @@ Film 5:15,9 (9475 Bilder, 30 je Sekunde), Teil 1 2:44,9 und Teil 2 2:32,6.
 | 1 | gut | ganzer Film; nachgebessert: Hände an den Türen 0:21, 2:07, 2:26, Spange 1:32 und 1:35 |
 | 2 | gut | Messer 3:39 bis 4:28, Kordel 3:47 bis 3:58, Münze 0:03 und 3:58 bis 4:04 |
 | 3 | gut | Handgriffe 0:42, 0:52, 1:01, 3:47; Fäuste 3:19 bis 3:37 |
-| 4 | kommt nicht vor | kein Handy |
+| 4 | kommt nicht vor | niemand zeigt ein Handy; Milas Handy liegt 2:04 nur auf dem Tisch |
 | 5 | gut | ganzer Film |
-| 6 | gut | Loch in Kens Mantelärmel 2:06 bis 2:15 geschlossen |
+| 6 | gut | Spalt in Kens Mantelärmel 2:07 bis 2:14 geschlossen |
 | 7 | gut | nah zu sehen 0:00, 3:49, 3:58 |
 | 8 | gut | Kens Hände auf den Lehnen, Hanas Hand auf dem Tisch 4:32 |
 | 9 | kommt nicht vor | |
