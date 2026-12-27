@@ -36,7 +36,7 @@ const hilfe = (T, H, W) => {
     shape(c, rr(-60, -40, 130, 90, 1), '#c8935a', { lw: 1, sh: false }); for (let i = 0; i < 26; i++) line(c, [[-60, -39 + i * 3.4], [70, -39.4 + i * 3.4]], .35, i % 3 ? 'rgba(122,74,32,.16)' : 'rgba(255,230,190,.22)'); X.papier(c, u, t, 1); c.restore(); });
 
   // Aermel riesig: DUs rechter Unterarm quer durchs Bild (Hand rechts), der Zeigefinger der anderen Hand faehrt ueber die drei trockenen Farbstreifen. weg = Schluesselbilder 0 (rot, an der Hand) .. 1 (gelb)
-  const HA = require('../../engine/haende.js'), haut = '#e8b48a';
+  const HA = require('../../engine/haende.js'), haut = '#e9b48a';
   X.aermelnah = (k, weg, an) => k.draw(c => { const t = k.t, u = k.kf(weg), da = k.kf(an), f = '#3f6fc0', dk = shade(f, -.2); c.translate(960, 640 + 5 * Math.sin(t * 1.7)); c.rotate((-7 + .7 * Math.sin(t * 1.7 + 1)) * D);
     // Hand rechts, locker, Handruecken zu uns
     c.save(); c.translate(640, -4); c.rotate(-88 * D); c.scale(5.4, 5.4); HA.teile(c, HA.HAND.relax.r, 'KRMZPD', haut); c.restore();
@@ -51,9 +51,9 @@ const hilfe = (T, H, W) => {
     const x = 205 - 420 * u, y = 0 + 26 * Math.sin(u * 7) - 520 * (1 - da), dreh = 34 + 5 * u; c.save(); c.globalAlpha = .28 * da; c.beginPath(); c.ellipse(x + 26, y + 34, 66, 34, .5, 0, 7); c.fillStyle = '#120a30'; c.fill(); c.restore();
     c.save(); c.translate(x, y); c.rotate(dreh * D); c.translate(-8 * 5.2, -58 * 5.2); shape(c, p => { p.moveTo(-105, -70); p.lineTo(-165, -1100); p.lineTo(235, -1100); p.lineTo(118, -62); p.closePath(); }, f, { lw: 17, shW: 50 }); shape(c, rr(-118, -112, 244, 84, 28), dk, { lw: 16, shW: 18 }); c.scale(5.2, 5.2); HA.teile(c, HA.HAND.point.r, 'DKRMZP', haut); c.restore(); });
   X.uhrbild = (k, h, m) => { const y = 760 * (1 - H.gl(k.t / .22)), zi = Math.sin(k.t * 43) * 5 + Math.sin(k.t * 61 + 1) * 4, f = '#3f6fc0';     // gleiches Bild wie die Uhr in Teil a
-    k.draw(c => { c.translate(960 + zi, 560 + y + zi * .6); c.rotate(-9 * D); shape(c, rr(120, -150, 1300, 300, 60), '#f0b9a2', { lw: 15, shW: 46 }); shape(c, rr(-1500, -205, 1290, 410, 50), f, { lw: 15, shW: 60 }); shape(c, rr(-300, -222, 110, 444, 34), shade(f, -.18), { lw: 14, shW: 20 }); shape(c, rr(-196, -150, 420, 300, 30), '#f0b9a2', { lw: 0.01, sh: false }); line(c, [[-196, -150], [224, -150]], 15); line(c, [[-196, 150], [224, 150]], 15); });
+    k.draw(c => { c.translate(960 + zi, 560 + y + zi * .6); c.rotate(-9 * D); shape(c, rr(120, -150, 1300, 300, 60), haut, { lw: 15, shW: 46 }); shape(c, rr(-1500, -205, 1290, 410, 50), f, { lw: 15, shW: 60 }); shape(c, rr(-300, -222, 110, 444, 34), shade(f, -.18), { lw: 14, shW: 20 }); shape(c, rr(-196, -150, 420, 300, 30), haut, { lw: 0.01, sh: false }); line(c, [[-196, -150], [224, -150]], 15); line(c, [[-196, 150], [224, 150]], 15); });
     H.uhr(k, { at: [975 + zi, 555 + y + zi * .6, 400], s: 2.7, arm: 1, h, m, rot: -9 }); k.draw(c => { for (let n = 0; n < 16; n++) { const r = 5 + 9 * rnd(n + 3); shape(c, ell(560 + rnd(n) * 1000, 440 + rnd(n + 8) * 230 + y, r, r * .85), '#dff0fa', { lw: 4, sh: false }); } }); };
-  X.KEILDIR = -118;
+  X.KEILDIR = 62;   // zum dicken Ende: Spitze des Dreiecks im Bild nach oben
 
   // ---- Blick unter den Hut: Gesicht in Riesengroesse, fast schwarz; darueber Filzkuppel mit Schweissband, unten die Krempe mit schwachem kaltem Rand ----
   X.unterHut = (k, o) => { const t = k.t, au = k.kf([[0, 0], [o.auf, 0], [o.auf + .5, 1, 'io']]);
