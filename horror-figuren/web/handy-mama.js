@@ -22,7 +22,7 @@ function leiste(g, uhr, akku = .34) { g.fillStyle = '#fff'; F(g, 38, 700); g.tex
 const umbruch = (g, s, b) => { const Z = []; let z = ''; for (const w of s.split(' ')) { if (z && g.measureText(z + ' ' + w).width > b) { Z.push(z); z = w; } else z = z ? z + ' ' + w : w; } return [...Z, z]; };
 // Text einer Nachricht mit Markierungen: mark = [{ab, bis (Zeichen im Text), art, k 0..1}]
 //   'welle' rote Wellenlinie laeuft von links unter das Wort (Rechtschreibpruefung) | 'farbe' Zeichen faerbt sich rot und leuchtet kurz auf, Punkte wachsen dabei zu einer gut sichtbaren Kugel
-const ROT = '#ff5642', ROTS = 'rgba(255,90,70,.5)';
+const ROT = '#ff7a62', ROTS = 'rgba(255,110,90,.55)';
 function textMit(g, Z, x, y, zh, mark) {
   let n = 0; const M = (mark || []).filter((q) => q.k > 0); Z.forEach((z, i) => { const by = y + zh * (i + .72), w = (k) => g.measureText(z.slice(0, k)).width, F = M.filter((q) => q.art === 'farbe').map((q) => [Math.max(0, q.ab - n), Math.min(z.length, q.bis - n), cl(q.k)]).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
     let c = 0; for (const [a, b, k] of F) { g.fillText(z.slice(c, a), x + w(c), by); g.save(); g.globalAlpha *= 1 - Math.min(1, k * 2.5); g.fillText(z.slice(a, b), x + w(a), by); g.restore(); c = b; } g.fillText(z.slice(c), x + w(c), by);
