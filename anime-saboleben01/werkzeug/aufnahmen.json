@@ -1,0 +1,205 @@
+[
+ {
+  "id": "01-E",
+  "sprecher": "Erzähler",
+  "text": "[dramatically] Du liest in der Zeitung vom Tod eines Fremden und brichst schreiend zusammen. [serious] Drei Tage lang liegst du im Fieber. [pause] [softly] Doch, du kanntest ihn. [sad] Du hast ihn nur vergessen. [curious] In deinem Kopf fehlen die ersten zehn Jahre deines Lebens. [whispers] Und in diesen zehn Jahren steckt ein Versprechen. Merk dir das.",
+  "sende": "[dramatically] Du liest in der Zeitung vom Tod eines Fremden und brichst schreiend zusammen. [serious] Drei Tage lang liegst du im Fieber. [pause] [softly] Doch, du kanntest ihn. [sad] Du hast ihn nur vergessen. [curious] In deinem Kopf fehlen die ersten zehn Jahre deines Lebens. [whispers] Und in diesen zehn Jahren steckt ein Versprechen. Merk dir das.",
+  "teil": 1
+ },
+ {
+  "id": "01-R3",
+  "sprecher": "Koala",
+  "text": "[nervous] Er kannte den Mann doch gar nicht!",
+  "sende": "[nervous] Er kannte den Mann doch gar nicht!",
+  "teil": 1
+ },
+ {
+  "id": "02-E",
+  "sprecher": "Erzähler",
+  "text": "[warmly] Du heißt Sabo und kommst als Sohn von Adligen zur Welt. [serious] Dein Zimmer ist größer als andere Häuser, aber was du willst, fragt dich keiner. [sarcastic] Deine Eltern haben nur einen Plan: Du sollst in die Königsfamilie einheiraten. [excited] Also läufst du weg. [serious] Vom reichsten Ort der Insel in den dreckigsten: den Müllberg.",
+  "sende": "[warmly] Du heißt Sabo und kommst als Sohn von Adligen zur Welt. [serious] Dein Zimmer ist größer als andere Häuser, aber was du willst, fragt dich keiner. [sarcastic] Deine Eltern haben nur einen Plan: Du sollst in die Königsfamilie einheiraten. [excited] Also läufst du weg. [serious] Vom reichsten Ort der Insel in den dreckigsten: den Müllberg.",
+  "teil": 1
+ },
+ {
+  "id": "03-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Dort triffst du einen wütenden Jungen mit Sommersprossen. [warmly] Er heißt Ace. [mischievously] Ihr klaut zusammen, ihr kämpft zusammen, und ihr spart für ein Piratenschiff. [nervous] Nur eines verschweigst du ihm: woher du kommst. [happy] Dann kommt Ruffy dazu, der Kleine mit dem Strohhut.",
+  "sende": "[curious] Dort triffst du einen wütenden Jungen mit Sommersprossen. [warmly] Er heißt /eɪs/. [mischievously] Ihr klaut zusammen, ihr kämpft zusammen, und ihr spart für ein Piratenschiff. [nervous] Nur eines verschweigst du ihm: woher du kommst. [happy] Dann kommt Ruffy dazu, der Kleine mit dem Strohhut.",
+  "teil": 1
+ },
+ {
+  "id": "04-E",
+  "sprecher": "Erzähler",
+  "text": "[nervous] Eines Tages ruft mitten in der Stadt ein Mann deinen Namen. [serious] Es ist dein Vater. [shocked] Du rennst weg, aber die beiden haben alles gehört. [sad] Du gibst es zu: Du bist ein Adliger. [pause] [warmly] Zwei Worte, und deine größte Angst ist weg. [happy] Ihr trinkt drei Schalen Sake, und ab jetzt seid ihr Brüder. [pause] [softly] Das ist das Versprechen.",
+  "sende": "[nervous] Eines Tages ruft mitten in der Stadt ein Mann deinen Namen. [serious] Es ist dein Vater. [shocked] Du rennst weg, aber die beiden haben alles gehört. [sad] Du gibst es zu: Du bist ein Adliger. [pause] [warmly] Zwei Worte, und deine größte Angst ist weg. [happy] Ihr trinkt drei Schalen Sake, und ab jetzt seid ihr Brüder. [pause] [softly] Das ist das Versprechen.",
+  "teil": 1
+ },
+ {
+  "id": "04-R22",
+  "sprecher": "Ruffy Kind",
+  "text": "[happy] Na und?",
+  "sende": "[happy] Na und?",
+  "teil": 1
+ },
+ {
+  "id": "04-R25",
+  "sprecher": "Sabo Kind",
+  "text": "[excited] Egal, wo wir sind, dieses Band zerreißt keiner.",
+  "sende": "[excited] Egal, wo wir sind, dieses Band zerreißt keiner.",
+  "teil": 1
+ },
+ {
+  "id": "05-E",
+  "sprecher": "Erzähler",
+  "text": "[angry] Doch dein Vater bezahlt Piraten, und sie packen deine Brüder. [pause] [sad] Also gehst du mit. [sarcastic] In deinem alten Zuhause sitzt schon dein Ersatz: ein neuer Bruder namens Stelly. [nervous] Und der verrät dir grinsend, was heute Nacht passiert. [shocked] Der Müllberg soll brennen, mit allen Menschen darin. [angry] Ein Weltadliger kommt zu Besuch, und da soll die Insel sauber aussehen.",
+  "sende": "[angry] Doch dein Vater bezahlt Piraten, und sie packen deine Brüder. [pause] [sad] Also gehst du mit. [sarcastic] In deinem alten Zuhause sitzt schon dein Ersatz: ein neuer Bruder namens Stelly. [nervous] Und der verrät dir grinsend, was heute Nacht passiert. [shocked] Der Müllberg soll brennen, mit allen Menschen darin. [angry] Ein Weltadliger kommt zu Besuch, und da soll die Insel sauber aussehen.",
+  "teil": 1
+ },
+ {
+  "id": "05-R28",
+  "sprecher": "Vater",
+  "text": "[cold] Komm nach Hause, dann lasse ich sie leben.",
+  "sende": "[cold] Komm nach Hause, dann lasse ich sie leben.",
+  "teil": 1
+ },
+ {
+  "id": "06-E",
+  "sprecher": "Erzähler",
+  "text": "[excited] Du rennst zum Tor, aber es ist zu. [sad] Dahinter brennt alles, was du liebst. [curious] Da steht ein Fremder im grünen Umhang vor dir. [pause] [whispers] Er ist der Einzige, der dir zuhört. Merk dir sein Gesicht.",
+  "sende": "[excited] Du rennst zum Tor, aber es ist zu. [sad] Dahinter brennt alles, was du liebst. [curious] Da steht ein Fremder im grünen Umhang vor dir. [pause] [whispers] Er ist der Einzige, der dir zuhört. Merk dir sein Gesicht.",
+  "teil": 1
+ },
+ {
+  "id": "06-R37",
+  "sprecher": "Sabo Kind",
+  "text": "[crying] Ich schäme mich, dass ich als Adliger geboren bin!",
+  "sende": "[crying] Ich schäme mich, dass ich als Adliger geboren bin!",
+  "teil": 1
+ },
+ {
+  "id": "07-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Du schreibst deinen Brüdern einen Brief und segelst allein aufs Meer. [nervous] Dann kreuzt das Schiff des Weltadligen deinen Weg. [shocked] Ein Schuss, und dein Boot steht in Flammen. [sad] Noch ein Schuss, und auf dem Wasser schwimmt nur noch dein Hut.",
+  "sende": "[softly] Du schreibst deinen Brüdern einen Brief und segelst allein aufs Meer. [nervous] Dann kreuzt das Schiff des Weltadligen deinen Weg. [shocked] Ein Schuss, und dein Boot steht in Flammen. [sad] Noch ein Schuss, und auf dem Wasser schwimmt nur noch dein Hut.",
+  "teil": 1
+ },
+ {
+  "id": "08-E",
+  "sprecher": "Erzähler",
+  "text": "[dramatically] Alle halten dich für tot, aber eine Hand zieht dich aus dem Meer. [curious] Es ist der Fremde im grünen Umhang. [serious] Er heißt Dragon, und die Weltregierung jagt keinen Menschen so sehr wie ihn. Seine Revolutionsarmee kämpft gegen die Weltadligen. [sad] Du wachst auf und weißt nicht mehr, wer du bist. [softly] Kein Ace, kein Ruffy, kein Müllberg, alles ist weg. [serious] Nur eines weißt du sicher. [pause] [warmly] Also behält Dragon dich bei sich.",
+  "sende": "[dramatically] Alle halten dich für tot, aber eine Hand zieht dich aus dem Meer. [curious] Es ist der Fremde im grünen Umhang. [serious] Er heißt /ˈdræɡən/, und die Weltregierung jagt keinen Menschen so sehr wie ihn. Seine Revolutionsarmee kämpft gegen die Weltadligen. [sad] Du wachst auf und weißt nicht mehr, wer du bist. [softly] Kein /eɪs/, kein Ruffy, kein Müllberg, alles ist weg. [serious] Nur eines weißt du sicher. [pause] [warmly] Also behält /ˈdræɡən/ dich bei sich.",
+  "teil": 2
+ },
+ {
+  "id": "08-R50",
+  "sprecher": "Sabo Kind",
+  "text": "[shouting] Bringt mich nicht zurück zu meinen Eltern!",
+  "sende": "[shouting] Bringt mich nicht zurück zu meinen Eltern!",
+  "teil": 2
+ },
+ {
+  "id": "09-E",
+  "sprecher": "Erzähler",
+  "text": "[sad] Weit weg weinen zwei Jungen um dich. [softly] Und du weißt nicht einmal, dass es sie gibt. [serious] Du wächst unter Rebellen auf. [excited] Du lernst zu kämpfen, mit dem Rohr und mit bloßen Händen. [dramatically] Deine Finger werden zur Klaue eines Drachen. [excited] Damit zerdrückst du Schwerter wie Papier.",
+  "sende": "[sad] Weit weg weinen zwei Jungen um dich. [softly] Und du weißt nicht einmal, dass es sie gibt. [serious] Du wächst unter Rebellen auf. [excited] Du lernst zu kämpfen, mit dem Rohr und mit bloßen Händen. [dramatically] Deine Finger werden zur Klaue eines Drachen. [excited] Damit zerdrückst du Schwerter wie Papier.",
+  "teil": 2
+ },
+ {
+  "id": "10-E",
+  "sprecher": "Erzähler",
+  "text": "[warmly] An deiner Seite kämpft Koala. [sad] Sie war als Kind eine Sklavin der Weltadligen. [mischievously] Sie weiß genau, wofür ihr kämpft, und sie schimpft ständig mit dir, weil du nie auf jemanden wartest. [serious] Ihr befreit Menschen, die keiner sonst befreit. [excited] Du steigst immer höher, bis nur noch Dragon über dir steht. [dramatically] Der zweite Mann der ganzen Revolution. [softly] Und trotzdem kennst du deine eigene Geschichte nicht.",
+  "sende": "[warmly] An deiner Seite kämpft Koala. [sad] Sie war als Kind eine Sklavin der Weltadligen. [mischievously] Sie weiß genau, wofür ihr kämpft, und sie schimpft ständig mit dir, weil du nie auf jemanden wartest. [serious] Ihr befreit Menschen, die keiner sonst befreit. [excited] Du steigst immer höher, bis nur noch /ˈdræɡən/ über dir steht. [dramatically] Der zweite Mann der ganzen Revolution. [softly] Und trotzdem kennst du deine eigene Geschichte nicht.",
+  "teil": 2
+ },
+ {
+  "id": "11-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Dann kommt der Morgen mit der Zeitung. [shocked] Krieg in Marineford. Feuerfaust Ace ist tot. [nervous] Du siehst sein Foto. [softly] Sommersprossen. Drei Schalen. Ein Baumhaus. Ein Kleiner mit Strohhut. [dramatically] Zehn Jahre stürzen auf einmal auf dich ein. [pause] [nervous] Du brichst zusammen, und drei Tage lang weiß keiner, ob du wieder aufwachst.",
+  "sende": "[serious] Dann kommt der Morgen mit der Zeitung. [shocked] Krieg in Marineford. Feuerfaust /eɪs/ ist tot. [nervous] Du siehst sein Foto. [softly] Sommersprossen. Drei Schalen. Ein Baumhaus. Ein Kleiner mit Strohhut. [dramatically] Zehn Jahre stürzen auf einmal auf dich ein. [pause] [nervous] Du brichst zusammen, und drei Tage lang weiß keiner, ob du wieder aufwachst.",
+  "teil": 2
+ },
+ {
+  "id": "11-R71",
+  "sprecher": "Sabo",
+  "text": "[screaming] Ace!",
+  "sende": "[screaming] /eɪs/!",
+  "teil": 2
+ },
+ {
+  "id": "12-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Als du die Augen öffnest, ist alles wieder da. [sad] Und du begreifst das Schlimmste. [serious] Dein Bruder saß auf dem Schafott, und die ganze Welt sah zu. [sad] Du hattest eine Armee und bist nicht gekommen. Du wusstest nicht einmal, dass er dein Bruder ist. [serious] Einer ist noch übrig. [pause] [softly] Aber Ruffy glaubt seit Jahren, dass du tot bist.",
+  "sende": "[softly] Als du die Augen öffnest, ist alles wieder da. [sad] Und du begreifst das Schlimmste. [serious] Dein Bruder saß auf dem Schafott, und die ganze Welt sah zu. [sad] Du hattest eine Armee und bist nicht gekommen. Du wusstest nicht einmal, dass er dein Bruder ist. [serious] Einer ist noch übrig. [pause] [softly] Aber Ruffy glaubt seit Jahren, dass du tot bist.",
+  "teil": 2
+ },
+ {
+  "id": "12-R79",
+  "sprecher": "Sabo",
+  "text": "[serious] Ruffy verliere ich nicht auch noch.",
+  "sende": "[serious] Ruffy verliere ich nicht auch noch.",
+  "teil": 2
+ },
+ {
+  "id": "13-E",
+  "sprecher": "Erzähler",
+  "text": "[curious] Aces Feuer ist nicht verschwunden, es steckt wieder in einer Frucht. [excited] Wer ein Turnier auf der Insel Dressrosa gewinnt, darf sie essen. [angry] Diese Frucht bekommt kein Fremder, schwörst du dir. [curious] Doch im Kolosseum kämpft schon jemand um sie, mit goldenem Helm und falschem Bart. [mischievously] Er nennt sich Lucy. [warmly] Du erkennst ihn sofort. [serious] Du stellst dich vor ihn und sagst, dass du die Frucht holst.",
+  "sende": "[curious] /ˈeɪsɪs/ Feuer ist nicht verschwunden, es steckt wieder in einer Frucht. [excited] Wer ein Turnier auf der Insel Dressrosa gewinnt, darf sie essen. [angry] Diese Frucht bekommt kein Fremder, schwörst du dir. [curious] Doch im Kolosseum kämpft schon jemand um sie, mit goldenem Helm und falschem Bart. [mischievously] Er nennt sich /ˈluːsi/. [warmly] Du erkennst ihn sofort. [serious] Du stellst dich vor ihn und sagst, dass du die Frucht holst.",
+  "teil": 3
+ },
+ {
+  "id": "13-R88",
+  "sprecher": "Ruffy 19",
+  "text": "[angry] Vergiss es! Die gehört meinem Bruder!",
+  "sende": "[angry] Vergiss es! Die gehört meinem Bruder!",
+  "teil": 3
+ },
+ {
+  "id": "14-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Dann sagst du ihm, wer du bist. [sad] Ruffy starrt dich an, und seine Lippen zittern. [pause] [happy] Er springt dir um den Hals und heult wie damals auf dem Berg.",
+  "sende": "[softly] Dann sagst du ihm, wer du bist. [sad] Ruffy starrt dich an, und seine Lippen zittern. [pause] [happy] Er springt dir um den Hals und heult wie damals auf dem Berg.",
+  "teil": 3
+ },
+ {
+  "id": "14-R91",
+  "sprecher": "Ruffy 19",
+  "text": "[crying] Sabo? Du bist doch tot!",
+  "sende": "[crying] Sabo? Du bist doch tot!",
+  "teil": 3
+ },
+ {
+  "id": "14-R93",
+  "sprecher": "Sabo",
+  "text": "[softly] Danke, dass du noch lebst.",
+  "sende": "[softly] Danke, dass du noch lebst.",
+  "teil": 3
+ },
+ {
+  "id": "15-E",
+  "sprecher": "Erzähler",
+  "text": "[serious] Ruffy muss weiter, draußen wartet ein Krieg auf ihn. [excited] Also setzt du seinen Helm auf und kämpfst für ihn. [mischievously] Keiner im Stadion merkt, dass Lucy jetzt ein anderer ist. [serious] Dir gegenüber steht Burgess, ein Mann von Blackbeard. [angry] Von genau dem Blackbeard, der Ace an die Marine ausgeliefert hat. [dramatically] Du legst eine Klaue auf den Boden, und der ganze Ring zerbricht. [softly] Dann hältst du sie in der Hand: Aces Frucht. [serious] Du beißt hinein. [excited] Und aus deiner Hand schlägt das Feuer deines Bruders.",
+  "sende": "[serious] Ruffy muss weiter, draußen wartet ein Krieg auf ihn. [excited] Also setzt du seinen Helm auf und kämpfst für ihn. [mischievously] Keiner im Stadion merkt, dass /ˈluːsi/ jetzt ein anderer ist. [serious] Dir gegenüber steht /ˈbɜːdʒɪs/, ein Mann von Blackbeard. [angry] Von genau dem Blackbeard, der /eɪs/ an die Marine ausgeliefert hat. [dramatically] Du legst eine Klaue auf den Boden, und der ganze Ring zerbricht. [softly] Dann hältst du sie in der Hand: /ˈeɪsɪs/ Frucht. [serious] Du beißt hinein. [excited] Und aus deiner Hand schlägt das Feuer deines Bruders.",
+  "teil": 3
+ },
+ {
+  "id": "15-R103",
+  "sprecher": "Sabo",
+  "text": "[shouting] Feuerfaust!",
+  "sende": "[shouting] Feuerfaust!",
+  "teil": 3
+ },
+ {
+  "id": "16-E",
+  "sprecher": "Erzähler",
+  "text": "[warmly] Für einen Moment ist es, als wäre Ace wieder da. [nervous] Draußen will ein Admiral der Marine an Ruffy heran. [sad] In Marineford hast du gefehlt. [serious] Diesmal stehst du dazwischen. [dramatically] Und diesmal kommt keiner vorbei.",
+  "sende": "[warmly] Für einen Moment ist es, als wäre /eɪs/ wieder da. [nervous] Draußen will ein Admiral der Marine an Ruffy heran. [sad] In Marineford hast du gefehlt. [serious] Diesmal stehst du dazwischen. [dramatically] Und diesmal kommt keiner vorbei.",
+  "teil": 3
+ },
+ {
+  "id": "17-E",
+  "sprecher": "Erzähler",
+  "text": "[softly] Später stehst du an Aces Grab. [sad] Du kommst zu spät, und du bleibst lange. [serious] Dein Vater hat dir einen Namen und ein großes Haus gegeben. [warmly] Deine Brüder gaben dir eine Schale Sake. Familie ist nicht, wessen Namen du trägst, sondern wen dein Herz wiederfindet. [softly] Und deins fand sie an einem Morgen, an dem du nur die Zeitung lesen wolltest.",
+  "sende": "[softly] Später stehst du an /ˈeɪsɪs/ Grab. [sad] Du kommst zu spät, und du bleibst lange. [serious] Dein Vater hat dir einen Namen und ein großes Haus gegeben. [warmly] Deine Brüder gaben dir eine Schale Sake. Familie ist nicht, wessen Namen du trägst, sondern wen dein Herz wiederfindet. [softly] Und deins fand sie an einem Morgen, an dem du nur die Zeitung lesen wolltest.",
+  "teil": 3
+ }
+]

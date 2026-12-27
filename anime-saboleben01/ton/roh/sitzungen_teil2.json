@@ -1,0 +1,84 @@
+{
+ "aufnahmen": [
+  {
+   "id": "08-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[dramatically] Alle halten dich für tot, aber eine Hand zieht dich aus dem Meer. [curious] Es ist der Fremde im grünen Umhang. [serious] Er heißt Dragon, und die Weltregierung jagt keinen Menschen so sehr wie ihn. Seine Revolutionsarmee kämpft gegen die Weltadligen. [sad] Du wachst auf und weißt nicht mehr, wer du bist. [softly] Kein Ace, kein Ruffy, kein Müllberg, alles ist weg. [serious] Nur eines weißt du sicher. [pause] [warmly] Also behält Dragon dich bei sich.",
+   "sende_text": "[dramatically] Alle halten dich für tot, aber eine Hand zieht dich aus dem Meer. [curious] Es ist der Fremde im grünen Umhang. [serious] Er heißt /ˈdræɡən/, und die Weltregierung jagt keinen Menschen so sehr wie ihn. Seine Revolutionsarmee kämpft gegen die Weltadligen. [sad] Du wachst auf und weißt nicht mehr, wer du bist. [softly] Kein /eɪs/, kein Ruffy, kein Müllberg, alles ist weg. [serious] Nur eines weißt du sicher. [pause] [warmly] Also behält /ˈdræɡən/ dich bei sich."
+  },
+  {
+   "id": "08-R50",
+   "sprecher": "Sabo Kind",
+   "voice_id": "Jpm0FNvrnzdW3k4rnWVH",
+   "voice_name": "Rika Sturm - Young, Clear, Warm, Friendly",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[shouting] Bringt mich nicht zurück zu meinen Eltern!",
+   "sende_text": "[shouting] Bringt mich nicht zurück zu meinen Eltern!"
+  },
+  {
+   "id": "09-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[sad] Weit weg weinen zwei Jungen um dich. [softly] Und du weißt nicht einmal, dass es sie gibt. [serious] Du wächst unter Rebellen auf. [excited] Du lernst zu kämpfen, mit dem Rohr und mit bloßen Händen. [dramatically] Deine Finger werden zur Klaue eines Drachen. [excited] Damit zerdrückst du Schwerter wie Papier.",
+   "sende_text": "[sad] Weit weg weinen zwei Jungen um dich. [softly] Und du weißt nicht einmal, dass es sie gibt. [serious] Du wächst unter Rebellen auf. [excited] Du lernst zu kämpfen, mit dem Rohr und mit bloßen Händen. [dramatically] Deine Finger werden zur Klaue eines Drachen. [excited] Damit zerdrückst du Schwerter wie Papier."
+  },
+  {
+   "id": "10-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[warmly] An deiner Seite kämpft Koala. [sad] Sie war als Kind eine Sklavin der Weltadligen. [mischievously] Sie weiß genau, wofür ihr kämpft, und sie schimpft ständig mit dir, weil du nie auf jemanden wartest. [serious] Ihr befreit Menschen, die keiner sonst befreit. [excited] Du steigst immer höher, bis nur noch Dragon über dir steht. [dramatically] Der zweite Mann der ganzen Revolution. [softly] Und trotzdem kennst du deine eigene Geschichte nicht.",
+   "sende_text": "[warmly] An deiner Seite kämpft Koala. [sad] Sie war als Kind eine Sklavin der Weltadligen. [mischievously] Sie weiß genau, wofür ihr kämpft, und sie schimpft ständig mit dir, weil du nie auf jemanden wartest. [serious] Ihr befreit Menschen, die keiner sonst befreit. [excited] Du steigst immer höher, bis nur noch /ˈdræɡən/ über dir steht. [dramatically] Der zweite Mann der ganzen Revolution. [softly] Und trotzdem kennst du deine eigene Geschichte nicht."
+  },
+  {
+   "id": "11-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[serious] Dann kommt der Morgen mit der Zeitung. [shocked] Krieg in Marineford. Feuerfaust Ace ist tot. [nervous] Du siehst sein Foto. [softly] Sommersprossen. Drei Schalen. Ein Baumhaus. Ein Kleiner mit Strohhut. [dramatically] Zehn Jahre stürzen auf einmal auf dich ein. [pause] [nervous] Du brichst zusammen, und drei Tage lang weiß keiner, ob du wieder aufwachst.",
+   "sende_text": "[serious] Dann kommt der Morgen mit der Zeitung. [shocked] Krieg in Marineford. Feuerfaust /eɪs/ ist tot. [nervous] Du siehst sein Foto. [softly] Sommersprossen. Drei Schalen. Ein Baumhaus. Ein Kleiner mit Strohhut. [dramatically] Zehn Jahre stürzen auf einmal auf dich ein. [pause] [nervous] Du brichst zusammen, und drei Tage lang weiß keiner, ob du wieder aufwachst."
+  },
+  {
+   "id": "11-R71",
+   "sprecher": "Sabo",
+   "voice_id": "6taOlW305iZqVUkSN2mY",
+   "voice_name": "Maxim - Pleasant",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[screaming] Ace!",
+   "sende_text": "[screaming] /eɪs/!"
+  },
+  {
+   "id": "12-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[softly] Als du die Augen öffnest, ist alles wieder da. [sad] Und du begreifst das Schlimmste. [serious] Dein Bruder saß auf dem Schafott, und die ganze Welt sah zu. [sad] Du hattest eine Armee und bist nicht gekommen. Du wusstest nicht einmal, dass er dein Bruder ist. [serious] Einer ist noch übrig. [pause] [softly] Aber Ruffy glaubt seit Jahren, dass du tot bist.",
+   "sende_text": "[softly] Als du die Augen öffnest, ist alles wieder da. [sad] Und du begreifst das Schlimmste. [serious] Dein Bruder saß auf dem Schafott, und die ganze Welt sah zu. [sad] Du hattest eine Armee und bist nicht gekommen. Du wusstest nicht einmal, dass er dein Bruder ist. [serious] Einer ist noch übrig. [pause] [softly] Aber Ruffy glaubt seit Jahren, dass du tot bist."
+  },
+  {
+   "id": "12-R79",
+   "sprecher": "Sabo",
+   "voice_id": "6taOlW305iZqVUkSN2mY",
+   "voice_name": "Maxim - Pleasant",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[serious] Ruffy verliere ich nicht auch noch.",
+   "sende_text": "[serious] Ruffy verliere ich nicht auch noch."
+  }
+ ]
+}

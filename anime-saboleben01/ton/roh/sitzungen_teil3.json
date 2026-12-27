@@ -1,0 +1,94 @@
+{
+ "aufnahmen": [
+  {
+   "id": "13-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[curious] Aces Feuer ist nicht verschwunden, es steckt wieder in einer Frucht. [excited] Wer ein Turnier auf der Insel Dressrosa gewinnt, darf sie essen. [angry] Diese Frucht bekommt kein Fremder, schwörst du dir. [curious] Doch im Kolosseum kämpft schon jemand um sie, mit goldenem Helm und falschem Bart. [mischievously] Er nennt sich Lucy. [warmly] Du erkennst ihn sofort. [serious] Du stellst dich vor ihn und sagst, dass du die Frucht holst.",
+   "sende_text": "[curious] /ˈeɪsɪs/ Feuer ist nicht verschwunden, es steckt wieder in einer Frucht. [excited] Wer ein Turnier auf der Insel Dressrosa gewinnt, darf sie essen. [angry] Diese Frucht bekommt kein Fremder, schwörst du dir. [curious] Doch im Kolosseum kämpft schon jemand um sie, mit goldenem Helm und falschem Bart. [mischievously] Er nennt sich /ˈluːsi/. [warmly] Du erkennst ihn sofort. [serious] Du stellst dich vor ihn und sagst, dass du die Frucht holst."
+  },
+  {
+   "id": "13-R88",
+   "sprecher": "Ruffy 19",
+   "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+   "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[angry] Vergiss es! Die gehört meinem Bruder!",
+   "sende_text": "[angry] Vergiss es! Die gehört meinem Bruder!"
+  },
+  {
+   "id": "14-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[softly] Dann sagst du ihm, wer du bist. [sad] Ruffy starrt dich an, und seine Lippen zittern. [pause] [happy] Er springt dir um den Hals und heult wie damals auf dem Berg.",
+   "sende_text": "[softly] Dann sagst du ihm, wer du bist. [sad] Ruffy starrt dich an, und seine Lippen zittern. [pause] [happy] Er springt dir um den Hals und heult wie damals auf dem Berg."
+  },
+  {
+   "id": "14-R91",
+   "sprecher": "Ruffy 19",
+   "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+   "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[crying] Sabo? Du bist doch tot!",
+   "sende_text": "[crying] Sabo? Du bist doch tot!"
+  },
+  {
+   "id": "14-R93",
+   "sprecher": "Sabo",
+   "voice_id": "6taOlW305iZqVUkSN2mY",
+   "voice_name": "Maxim - Pleasant",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[softly] Danke, dass du noch lebst.",
+   "sende_text": "[softly] Danke, dass du noch lebst."
+  },
+  {
+   "id": "15-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[serious] Ruffy muss weiter, draußen wartet ein Krieg auf ihn. [excited] Also setzt du seinen Helm auf und kämpfst für ihn. [mischievously] Keiner im Stadion merkt, dass Lucy jetzt ein anderer ist. [serious] Dir gegenüber steht Burgess, ein Mann von Blackbeard. [angry] Von genau dem Blackbeard, der Ace an die Marine ausgeliefert hat. [dramatically] Du legst eine Klaue auf den Boden, und der ganze Ring zerbricht. [softly] Dann hältst du sie in der Hand: Aces Frucht. [serious] Du beißt hinein. [excited] Und aus deiner Hand schlägt das Feuer deines Bruders.",
+   "sende_text": "[serious] Ruffy muss weiter, draußen wartet ein Krieg auf ihn. [excited] Also setzt du seinen Helm auf und kämpfst für ihn. [mischievously] Keiner im Stadion merkt, dass /ˈluːsi/ jetzt ein anderer ist. [serious] Dir gegenüber steht /ˈbɜːdʒɪs/, ein Mann von Blackbeard. [angry] Von genau dem Blackbeard, der /eɪs/ an die Marine ausgeliefert hat. [dramatically] Du legst eine Klaue auf den Boden, und der ganze Ring zerbricht. [softly] Dann hältst du sie in der Hand: /ˈeɪsɪs/ Frucht. [serious] Du beißt hinein. [excited] Und aus deiner Hand schlägt das Feuer deines Bruders."
+  },
+  {
+   "id": "15-R103",
+   "sprecher": "Sabo",
+   "voice_id": "6taOlW305iZqVUkSN2mY",
+   "voice_name": "Maxim - Pleasant",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[shouting] Feuerfaust!",
+   "sende_text": "[shouting] Feuerfaust!"
+  },
+  {
+   "id": "16-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[warmly] Für einen Moment ist es, als wäre Ace wieder da. [nervous] Draußen will ein Admiral der Marine an Ruffy heran. [sad] In Marineford hast du gefehlt. [serious] Diesmal stehst du dazwischen. [dramatically] Und diesmal kommt keiner vorbei.",
+   "sende_text": "[warmly] Für einen Moment ist es, als wäre /eɪs/ wieder da. [nervous] Draußen will ein Admiral der Marine an Ruffy heran. [sad] In Marineford hast du gefehlt. [serious] Diesmal stehst du dazwischen. [dramatically] Und diesmal kommt keiner vorbei."
+  },
+  {
+   "id": "17-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[softly] Später stehst du an Aces Grab. [sad] Du kommst zu spät, und du bleibst lange. [serious] Dein Vater hat dir einen Namen und ein großes Haus gegeben. [warmly] Deine Brüder gaben dir eine Schale Sake. Familie ist nicht, wessen Namen du trägst, sondern wen dein Herz wiederfindet. [softly] Und deins fand sie an einem Morgen, an dem du nur die Zeitung lesen wolltest.",
+   "sende_text": "[softly] Später stehst du an /ˈeɪsɪs/ Grab. [sad] Du kommst zu spät, und du bleibst lange. [serious] Dein Vater hat dir einen Namen und ein großes Haus gegeben. [warmly] Deine Brüder gaben dir eine Schale Sake. Familie ist nicht, wessen Namen du trägst, sondern wen dein Herz wiederfindet. [softly] Und deins fand sie an einem Morgen, an dem du nur die Zeitung lesen wolltest."
+  }
+ ]
+}

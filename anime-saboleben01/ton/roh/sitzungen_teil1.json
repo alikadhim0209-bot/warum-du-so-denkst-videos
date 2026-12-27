@@ -1,0 +1,124 @@
+{
+ "aufnahmen": [
+  {
+   "id": "01-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[dramatically] Du liest in der Zeitung vom Tod eines Fremden und brichst schreiend zusammen. [serious] Drei Tage lang liegst du im Fieber. [pause] [softly] Doch, du kanntest ihn. [sad] Du hast ihn nur vergessen. [curious] In deinem Kopf fehlen die ersten zehn Jahre deines Lebens. [whispers] Und in diesen zehn Jahren steckt ein Versprechen. Merk dir das.",
+   "sende_text": "[dramatically] Du liest in der Zeitung vom Tod eines Fremden und brichst schreiend zusammen. [serious] Drei Tage lang liegst du im Fieber. [pause] [softly] Doch, du kanntest ihn. [sad] Du hast ihn nur vergessen. [curious] In deinem Kopf fehlen die ersten zehn Jahre deines Lebens. [whispers] Und in diesen zehn Jahren steckt ein Versprechen. Merk dir das."
+  },
+  {
+   "id": "01-R3",
+   "sprecher": "Koala",
+   "voice_id": "krYs4UGlOJ9RA8enVbqQ",
+   "voice_name": "Laura - Friendly & Calm",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[nervous] Er kannte den Mann doch gar nicht!",
+   "sende_text": "[nervous] Er kannte den Mann doch gar nicht!"
+  },
+  {
+   "id": "02-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[warmly] Du heißt Sabo und kommst als Sohn von Adligen zur Welt. [serious] Dein Zimmer ist größer als andere Häuser, aber was du willst, fragt dich keiner. [sarcastic] Deine Eltern haben nur einen Plan: Du sollst in die Königsfamilie einheiraten. [excited] Also läufst du weg. [serious] Vom reichsten Ort der Insel in den dreckigsten: den Müllberg.",
+   "sende_text": "[warmly] Du heißt Sabo und kommst als Sohn von Adligen zur Welt. [serious] Dein Zimmer ist größer als andere Häuser, aber was du willst, fragt dich keiner. [sarcastic] Deine Eltern haben nur einen Plan: Du sollst in die Königsfamilie einheiraten. [excited] Also läufst du weg. [serious] Vom reichsten Ort der Insel in den dreckigsten: den Müllberg."
+  },
+  {
+   "id": "03-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[curious] Dort triffst du einen wütenden Jungen mit Sommersprossen. [warmly] Er heißt Ace. [mischievously] Ihr klaut zusammen, ihr kämpft zusammen, und ihr spart für ein Piratenschiff. [nervous] Nur eines verschweigst du ihm: woher du kommst. [happy] Dann kommt Ruffy dazu, der Kleine mit dem Strohhut.",
+   "sende_text": "[curious] Dort triffst du einen wütenden Jungen mit Sommersprossen. [warmly] Er heißt /eɪs/. [mischievously] Ihr klaut zusammen, ihr kämpft zusammen, und ihr spart für ein Piratenschiff. [nervous] Nur eines verschweigst du ihm: woher du kommst. [happy] Dann kommt Ruffy dazu, der Kleine mit dem Strohhut."
+  },
+  {
+   "id": "04-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[nervous] Eines Tages ruft mitten in der Stadt ein Mann deinen Namen. [serious] Es ist dein Vater. [shocked] Du rennst weg, aber die beiden haben alles gehört. [sad] Du gibst es zu: Du bist ein Adliger. [pause] [warmly] Zwei Worte, und deine größte Angst ist weg. [happy] Ihr trinkt drei Schalen Sake, und ab jetzt seid ihr Brüder. [pause] [softly] Das ist das Versprechen.",
+   "sende_text": "[nervous] Eines Tages ruft mitten in der Stadt ein Mann deinen Namen. [serious] Es ist dein Vater. [shocked] Du rennst weg, aber die beiden haben alles gehört. [sad] Du gibst es zu: Du bist ein Adliger. [pause] [warmly] Zwei Worte, und deine größte Angst ist weg. [happy] Ihr trinkt drei Schalen Sake, und ab jetzt seid ihr Brüder. [pause] [softly] Das ist das Versprechen."
+  },
+  {
+   "id": "04-R22",
+   "sprecher": "Ruffy Kind",
+   "voice_id": "hiRIE2rUsBxDiYaYgOk2",
+   "voice_name": "Andy - High Pitch, Fantasy & Gaming",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[happy] Na und?",
+   "sende_text": "[happy] Na und?"
+  },
+  {
+   "id": "04-R25",
+   "sprecher": "Sabo Kind",
+   "voice_id": "Jpm0FNvrnzdW3k4rnWVH",
+   "voice_name": "Rika Sturm - Young, Clear, Warm, Friendly",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[excited] Egal, wo wir sind, dieses Band zerreißt keiner.",
+   "sende_text": "[excited] Egal, wo wir sind, dieses Band zerreißt keiner."
+  },
+  {
+   "id": "05-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[angry] Doch dein Vater bezahlt Piraten, und sie packen deine Brüder. [pause] [sad] Also gehst du mit. [sarcastic] In deinem alten Zuhause sitzt schon dein Ersatz: ein neuer Bruder namens Stelly. [nervous] Und der verrät dir grinsend, was heute Nacht passiert. [shocked] Der Müllberg soll brennen, mit allen Menschen darin. [angry] Ein Weltadliger kommt zu Besuch, und da soll die Insel sauber aussehen.",
+   "sende_text": "[angry] Doch dein Vater bezahlt Piraten, und sie packen deine Brüder. [pause] [sad] Also gehst du mit. [sarcastic] In deinem alten Zuhause sitzt schon dein Ersatz: ein neuer Bruder namens Stelly. [nervous] Und der verrät dir grinsend, was heute Nacht passiert. [shocked] Der Müllberg soll brennen, mit allen Menschen darin. [angry] Ein Weltadliger kommt zu Besuch, und da soll die Insel sauber aussehen."
+  },
+  {
+   "id": "05-R28",
+   "sprecher": "Vater",
+   "voice_id": "ndyktyz9kUWVz5ifOP2H",
+   "voice_name": "Christoph - Cold German precision",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[cold] Komm nach Hause, dann lasse ich sie leben.",
+   "sende_text": "[cold] Komm nach Hause, dann lasse ich sie leben."
+  },
+  {
+   "id": "06-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[excited] Du rennst zum Tor, aber es ist zu. [sad] Dahinter brennt alles, was du liebst. [curious] Da steht ein Fremder im grünen Umhang vor dir. [pause] [whispers] Er ist der Einzige, der dir zuhört. Merk dir sein Gesicht.",
+   "sende_text": "[excited] Du rennst zum Tor, aber es ist zu. [sad] Dahinter brennt alles, was du liebst. [curious] Da steht ein Fremder im grünen Umhang vor dir. [pause] [whispers] Er ist der Einzige, der dir zuhört. Merk dir sein Gesicht."
+  },
+  {
+   "id": "06-R37",
+   "sprecher": "Sabo Kind",
+   "voice_id": "Jpm0FNvrnzdW3k4rnWVH",
+   "voice_name": "Rika Sturm - Young, Clear, Warm, Friendly",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[crying] Ich schäme mich, dass ich als Adliger geboren bin!",
+   "sende_text": "[crying] Ich schäme mich, dass ich als Adliger geboren bin!"
+  },
+  {
+   "id": "07-E",
+   "sprecher": "Erzähler",
+   "voice_id": "NlRO8ABjJNJNYaRaLiPJ",
+   "voice_name": "KonradKlar - Deep, Warm and Storytelling",
+   "modell": "eleven_v4",
+   "flow_id": "maiFaH5viaWADk1BS1w1",
+   "skript_text": "[softly] Du schreibst deinen Brüdern einen Brief und segelst allein aufs Meer. [nervous] Dann kreuzt das Schiff des Weltadligen deinen Weg. [shocked] Ein Schuss, und dein Boot steht in Flammen. [sad] Noch ein Schuss, und auf dem Wasser schwimmt nur noch dein Hut.",
+   "sende_text": "[softly] Du schreibst deinen Brüdern einen Brief und segelst allein aufs Meer. [nervous] Dann kreuzt das Schiff des Weltadligen deinen Weg. [shocked] Ein Schuss, und dein Boot steht in Flammen. [sad] Noch ein Schuss, und auf dem Wasser schwimmt nur noch dein Hut."
+  }
+ ]
+}

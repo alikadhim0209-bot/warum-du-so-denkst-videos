@@ -1,6 +1,6 @@
 # saboleben01 – „Sabos Leben der Reihe nach“ · Skript v1
 
-Stand 27.12.2026 · Kanal Ani.Verse · Lebensgeschichte (wie Ace) · Stil 3 „Tusche Plus“ · wartet auf Alis „passt“
+Stand 27.12.2026 · Kanal Ani.Verse · Lebensgeschichte (wie Ace) · Stil 3 „Tusche Plus“ · von Ali freigegeben am 27.12.2026 (über die Videozentrale: „Passt, bau los“)
 
 ## Kopf
 
@@ -141,7 +141,7 @@ Stand 27.12.2026 · Kanal Ani.Verse · Lebensgeschichte (wie Ace) · Stil 3 „T
 
 ### I – Drei Schalen
 109. Später stehst du an Aces Grab.
-110. Du kommst zwei Jahre zu spät, und du bleibst lange.
+110. Du kommst zu spät, und du bleibst lange.
 111. Dein Vater hat dir einen Namen und ein großes Haus gegeben.
 112. Deine Brüder gaben dir eine Schale Sake.
 113. Familie ist nicht, wessen Namen du trägst, sondern wen dein Herz wiederfindet.
@@ -169,10 +169,10 @@ Kein verletztes Kind: Satz 41–42 zeigen nur Boot, Rauch und den schwimmenden H
 - **Neu, Figuren:** Koala, Dragon, Burgess, Sabos Vater mit Gesicht, kurz Stelly und der Admiral Fujitora. Ruffy bekommt Helm und Bart als Lucy.
 - **Neu, Orte:** Adelshaus mit Zimmer, Stadttor mit Mauer, Lager der Revolutionsarmee.
 
-## Geprüft und noch zu prüfen
+## Fakten
 
-- Im Netz bestätigt (27.12.2026): Eltern adlig, Rettung durch Dragon, Gedächtnisverlust, zweiter Mann der Revolution, Turnier als zweiter Lucy, zerstörter Ring, Feuerfrucht.
-- Noch nicht in einer Quelle gefunden, vor dem Bauen nachsehen: drei Tage Fieber, Stelly verrät den Brand, Koalas Vergangenheit, Kampf gegen den Admiral, Sabo am Grab (steht schon so im Ace-Film).
+- Im Netz bestätigt (27.12.2026): Eltern adlig, Rettung durch Dragon, Gedächtnisverlust, zweiter Mann der Revolution, Turnier als zweiter Lucy, zerstörter Ring, Feuerfrucht, Adlige lassen den Müllberg abbrennen und Sabo erfährt es von seinem Adoptivbruder, Dragon hält ihn auf, Koala war Sklavin, Kampf gegen den Admiral Fujitora.
+- Nur aus dem Gedächtnis, keine Quelle gefunden: drei Tage Fieber, Sabo am Grab. In Satz 110 darum „zwei Jahre“ gestrichen.
 
 ## Regel 11, was man je Szene sieht (nur was zu 2D passt)
 
