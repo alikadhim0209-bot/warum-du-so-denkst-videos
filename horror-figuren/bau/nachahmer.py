@@ -123,6 +123,7 @@ def fuesse_um(f):
     H_ = f.teile['kleidung'][0]   # Hosensaum haengt am Schienbein, nicht am Fuss: sonst reisst er, wenn sich der Fuss dreht
     for s in ('Left', 'Right'):
         for x in ('Foot', 'ToeBase'): k = f.kn.index('mixamorig:' + s + x); H_.W[:, f.kn.index('mixamorig:' + s + 'Leg')] += H_.W[:, k]; H_.W[:, k] = 0
+        q = H_.V[:, 0]*(1 if s == 'Left' else -1) > 0; m = q & (H_.V[:, 1] < .24); c = H_.V[m & (H_.V[:, 1] < .14)][:, [0, 2]].mean(0); z = np.clip((.24 - H_.V[m, 1])/.12, 0, 1)[:, None]*.20; H_.V[np.ix_(m, [0, 2])] = c + (H_.V[np.ix_(m, [0, 2])] - c)*(1 + z)   # Saum etwas weiter: der Schuhschaft bleibt darunter
     for s in ('Left', 'Right'):
         p = f.g(s + 'Foot').copy(); k = [f.kn.index('mixamorig:' + s + x) for x in ('Foot', 'ToeBase')]; r = lambda V, m: np.where(m[:, None], (V - p)*[-1, 1, -1] + p + [0, 0, -.25], V)
         for t in f.teile['kleidung']:

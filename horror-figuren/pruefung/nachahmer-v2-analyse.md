@@ -52,6 +52,15 @@ Du trägst überall den Rucksack, Narbe links. Der Nachahmer hat keinen Rucksack
 - Beim Eintreten ist zwischen Türschwelle und Flur ein Schnitt.
 - Das Pflaster ist klein, in dieser Größe erkennt man es nur knapp. Das Pusten macht die Szene klar.
 
+## Regel 55 (man darf nicht erkennen, dass es KI ist)
+- Die Familie lag nur mit flachen Händen am Tisch. Jetzt essen Mutter, Opa und Schwester mit der Gabel, jeder in eigenem Takt, und kauen. Wer erschrickt, hält inne oder legt die Gabel auf den Teller. Danach bewegen sich die Hände leicht und verschieden.
+- Schnee: viele Korngrößen, Mulden, hellere und dunklere Stellen. Fußspuren waren schon da.
+- Handy: Daumen und Finger liegen herum, es bleibt aufrecht.
+- Starr bleiben nur der Nachahmer und die Figuren an den Fenstern, das ist Absicht.
+
 ## Noch offen
+- FEHLERLISTE Nr. 1 bis 55 einzeln durchgehen, das ist noch nicht gemacht.
+- Kauen, Gabel und Schritte sind bisher nur an Standbildern geprüft, nicht in Bewegung.
+- Schnee hat noch glatte Kanten an Dach, Wall und Schneemann.
 - Neu rechnen nach der Freigabe, dann Handstellen mit 8 Bildern pro Sekunde ansehen.
 - Ton: neue Geräusche für Tür, Hinsetzen und Aufstehen setzen, alle Sätze am fertigen Film nachhören, Schrecke und Herz neu messen.
