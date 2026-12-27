@@ -28,7 +28,7 @@ def stoppelhaar(f, farben=('#d9bd84', '#c9a96c', '#e6cf9c', '#b8955a')):
         for j in range(ne + 1): e = e0 + (90 - e0)*j/ne; G.append(K.p(D(a), D(e), dick(a, e)*.62*min(1, j/2 + .04)))
     for i in range(na):
         for j in range(ne): a, b = i*(ne+1)+j, ((i+1) % na)*(ne+1)+j; T += [(a, b, a+1), (a+1, b, b+1)]
-    L.append((np.array(G), np.array(T), np.tile(hexc(farben[1])*.80, (len(G), 1)))); g = np.pi*(3 - np.sqrt(5)); n = 2600
+    qh = np.tile(np.clip((np.arange(ne + 1) - .6)/3.4, 0, 1), na)[:, None]; L.append((np.array(G), np.array(T), hexc('#e6bf9c')*(1 - qh) + hexc('#cfae76')*qh)); g = np.pi*(3 - np.sqrt(5)); n = 2600
     for i in range(n):
         e = np.degrees(np.arcsin(1 - 1.70*(i + .5)/n)); a = np.degrees(i*g) % 360; da = e - ans(a)
         if da < .8: continue
@@ -38,17 +38,43 @@ def stoppelhaar(f, farben=('#d9bd84', '#c9a96c', '#e6cf9c', '#b8955a')):
         P = p + np.outer(q*l, dr) + np.outer(np.sin(q*2.2)*l*.38, nn); v, t, c = rohr(P, np.interp(q, [0, .3, .75, 1], [.7, 1, .7, .12])*.030*S*np.clip(.5 + da/20, .5, 1), farben[int(rng.integers(len(farben)))], 5); L.append((v, t, np.clip(c*rng.uniform(.90, 1.10), 0, 1)))
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, np.clip(C, 0, 1), np.tile(f.nur('Head'), (len(V), 1)), kante=.12))
 def mitte_w(f, y): hy, ny = f.g('Hips')[1], f.g('Neck')[1]; w = np.clip((y - hy)/(ny - hy), 0, 1)[:, None]; return np.where(w < .33, f.nur('Hips')*(1 - w*3) + f.nur('Spine')*w*3, np.where(w < .66, f.nur('Spine')*(2 - w*3) + f.nur('Spine1')*(w*3 - 1), f.nur('Spine1')*(3 - 3*w) + f.nur('Spine2')*(3*w - 2)))
-PJ, PJ2, PASP = '#3d63a8', '#36599a', '#f1eee4'
+PJ, PJ2, PASP = '#efe6d3', '#a5483f', '#f3ecdd'; PH = '#a5483f'   # Oberteil hell (rote Streifen malt web/muster-halbpapa.js), Kragen und Hose rot
+def huelle(P, cx, cz, yo, yu, ab, m=56, dy=.12, eng=.012, zu=1.6, rand=None):
+    """Stoff faellt gerade: groesster Halbmesser je Richtung laeuft von oben nach unten weiter, Mulden werden ueberspannt. Gibt neue Punkte zurueck."""
+    ys = np.arange(yo, yu - dy, -dy); th = np.arctan2(P[:, 0] - cx(P[:, 1]), P[:, 2] - cz(P[:, 1])); R = np.hypot(P[:, 0] - cx(P[:, 1]), P[:, 2] - cz(P[:, 1])); E = np.zeros((len(ys), m)); tb = np.arange(m)*2*np.pi/m - np.pi
+    for i, y in enumerate(ys):
+        k = abs(P[:, 1] - y) < dy
+        if k.any(): d = abs((th[k][:, None] - tb[None] + np.pi) % (2*np.pi) - np.pi); E[i] = np.where(d < .10, R[k][:, None], 0).max(0)
+        for j in np.where(E[i] == 0)[0]: q = [E[i, (j + s_*z) % m] for z in range(1, m//2) for s_ in (1, -1) if E[i, (j + s_*z) % m] > 0]; E[i, j] = q[0] if q else 0
+        z = np.arange(m)[:, None]; w = (z - z.T)*2*np.pi/m; n_ = np.cos(w); ku = np.where(n_ > .25, 0, 0); X = E[i]*np.sin(tb); Z = E[i]*np.cos(tb)   # Stuetzlinie: spannt Mulden wie Stoff
+        h = (X[None]*np.sin(tb)[:, None] + Z[None]*np.cos(tb)[:, None]).max(1); E[i] = np.maximum(E[i], (h[None]/np.maximum(np.cos((tb[:, None] - tb[None] + np.pi) % (2*np.pi) - np.pi), .05)).min(1))
+        if i: E[i] = np.maximum(E[i], E[i-1] - eng)
+    for _ in range(3): E = .5*E + .25*(np.roll(E, 1, 1) + np.roll(E, -1, 1)); G_ = E.copy(); G_[1:-1] = .5*E[1:-1] + .25*(E[2:] + E[:-2]); E = G_
+    yi = np.clip((yo - P[:, 1])/dy, 0, len(ys) - 1.001); i0 = yi.astype(int); fy = yi - i0; ti = ((th + np.pi)/(2*np.pi)*m) % m; j0 = ti.astype(int) % m; ft = ti - ti.astype(int); j1 = (j0 + 1) % m
+    i1 = np.minimum(i0 + 1, len(ys) - 1); r_ = (E[i0, j0]*(1 - ft) + E[i0, j1]*ft)*(1 - fy) + (E[i1, j0]*(1 - ft) + E[i1, j1]*ft)*fy + ab; w = np.clip((yo - P[:, 1])/zu, 0, 1); w = w*w*(3 - 2*w); r2 = R*(1 - w) + np.maximum(R, r_)*w; Q = P.copy(); Q[:, 0] = cx(P[:, 1]) + np.sin(th)*r2; Q[:, 2] = cz(P[:, 1]) + np.cos(th)*r2; return Q
+def armteil(f, P):
+    """(Anteil Arm 0..1, Lauf ab Schulter, Abstand zur Achse, Achspunkt) fuer beide Arme, Achse Schulter - Ellbogen - Hand"""
+    a, e, h = f.g('LeftArm'), f.g('LeftForeArm'), f.g('LeftHand'); Q = np.stack([abs(P[:, 0]), P[:, 1], P[:, 2]], 1); B = []
+    for u, v, o in ((a, e, 0), (e, h + (h - e)*.3, np.linalg.norm(e - a))): d = v - u; L = np.linalg.norm(d); d = d/L; l = np.clip((Q - u) @ d, 0 if o else -9, L); p = u + l[:, None]*d; B.append((np.linalg.norm(Q - p, axis=1), l + o, p))
+    k = B[0][0] < B[1][0]; ab = np.where(k, B[0][0], B[1][0]); lauf = np.where(k, B[0][1], B[1][1]); p = np.where(k[:, None], B[0][2], B[1][2]); w = np.clip((lauf - .55)/.55, 0, 1)*np.clip((1.02 - ab)/.25, 0, 1); return w*w*(3 - 2*w), lauf, ab, p
+def lose(f, P, hose):
+    """dicker, weiter Baumwollstoff statt zweiter Haut"""
+    hy = f.g('Hips')[1]; null = lambda y: 0*y; mz = .02
+    if hose:
+        T = huelle(P, null, lambda y: 0*y + mz, hy + .7, hy - 2.4, .02, zu=.5); Q = P.copy(); kn = [f.g(k) for k in ('LeftUpLeg', 'LeftLeg', 'LeftFoot')]; yy = [k[1] for k in kn][::-1]
+        for s_ in (1, -1):
+            m = P[:, 0]*s_ > 0; cx = lambda y: s_*np.interp(y, yy, [k[0] for k in kn][::-1]); cz = lambda y: np.interp(y, yy, [k[2] - .02 for k in kn][::-1]); q = huelle(P[m], cx, cz, hy - 1.15, f.V[:, 1].min(), .02, eng=.016, zu=.9); q[:, 0] = s_*np.maximum(q[:, 0]*s_, np.minimum(P[m][:, 0]*s_, .06)); Q[m] = q
+        w = np.clip((hy - .9 - P[:, 1])/.9, 0, 1)[:, None]; w = w*w*(3 - 2*w); T = T*(1 - w) + Q*w; T[:, 0] = np.where(P[:, 1] < hy - 1.3, np.sign(P[:, 0])*np.maximum(abs(T[:, 0]), np.minimum(abs(P[:, 0]), .06)), T[:, 0]); return T
+    w, lauf, ab, p = armteil(f, P); ru = w < .5; T = P.copy(); T[ru] = huelle(P[ru], null, lambda y: 0*y + mz, 4.55, hy - 1.3, .04, eng=.016, zu=1.3); Q = np.stack([abs(P[:, 0]), P[:, 1], P[:, 2]], 1); so = np.interp(lauf, [.6, 1.6, 2.6, 4.6], [.62, .66, .62, .56]); r_ = np.sqrt(ab**2 + 1e-6); zi = .5*(r_ + so + np.sqrt((r_ - so)**2 + .02)); A = p + (Q - p)/r_[:, None]*zi[:, None]; A[:, 0] *= np.sign(P[:, 0]); w = w[:, None]; return T*(1 - w) + A*w
 def schlafanzug(f):
     """blauer Schlafanzug: weite Hose, Hemd mit Knopfleiste, weisse Paspel an Kragen, Leiste, Tasche, Aermel und Bein"""
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; b = f.V[:, 1].min(); ha, el = f.g('LeftHand'), f.g('LeftForeArm'); ax = ha - el; Lg = np.linalg.norm(ax); ax /= Lg; sx = abs(f.g('LeftArm')[0]); pas = hexc(PASP)
     ar = lambda P: (np.stack([abs(P[:, 0]), P[:, 1], P[:, 2]], 1) - el) @ ax; aw = lambda P: np.linalg.norm(np.cross(np.stack([abs(P[:, 0]), P[:, 1], P[:, 2]], 1) - el, ax), axis=1)
-    h = stoffz(f, lambda V: mn(ab_(f, 'Hips', 'UpLeg', 'Leg', 'Foot', 'Spine', ab=.4), hy + .75 - V[:, 1], V[:, 1] - b - .82), lambda P: .13 + .16*np.clip((hy - .4 - P[:, 1])/3, 0, 1), PJ, n=2, gl=8, dick=.08, polster=lambda P, N: .030*np.sin(P[:, 1]*3.4 + 2*np.sin(P[:, 0]*2 + P[:, 2]*2)) + .03*np.sin(P[:, 1]*8 + 3*P[:, 2])*np.exp(-((P[:, 1] - b - 1.2)/.6)**2) + .035*np.sin(P[:, 1]*9)*np.exp(-((P[:, 1] - b - 5.0)/.45)**2))
-    m = (h.V[:, 1] < b + 1.10) & (h.V[:, 1] > b + 1.02); h.C[m] = pas
-    def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', 'Arm', 'ForeArm', 'UpLeg', 'Hand', ab=.4), V[:, 1] - hy + .85, np.where(a, Lg - .10 - ar(V), 9), (np.sqrt((V[:, 0]/.60)**2 + (np.clip(ny + .20 - V[:, 1], 0, 9)/np.where(vo, .95, .24))**2) - 1)*.5)
+    h = stoffz(f, lambda V: mn(ab_(f, 'Hips', 'UpLeg', 'Leg', 'Foot', 'Spine', ab=.4), hy + .75 - V[:, 1], V[:, 1] - b - .82), lambda P: .13 + .16*np.clip((hy - .4 - P[:, 1])/3, 0, 1), PH, n=2, gl=8, dick=.08, form=lambda P: lose(f, P, 1), polster=lambda P, N: .045*np.sin(np.arctan2(P[:, 2], abs(P[:, 0]) - 1.4)*5 + .5*np.sin(P[:, 1]*1.3))*np.clip((hy - 1 - P[:, 1])/3, 0, 1) + .022*np.sin(P[:, 1]*2.6 + 2*np.sin(P[:, 0]*2 + P[:, 2]*2)) + .04*np.sin(P[:, 1]*8 + 3*P[:, 2])*np.exp(-((P[:, 1] - b - 1.2)/.6)**2) + .035*np.sin(P[:, 1]*9)*np.exp(-((P[:, 1] - b - 5.0)/.45)**2))
+    def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', 'Arm', 'ForeArm', 'UpLeg', 'Hand', ab=.4), V[:, 1] - hy + .84, np.where(a, Lg - .10 - ar(V), 9), (np.sqrt((V[:, 0]/.60)**2 + (np.clip(ny + .20 - V[:, 1], 0, 9)/np.where(vo, .95, .24))**2) - 1)*.5)
     vorn = lambda P: (P[:, 2] > mz + .1) & (aw(P) > .75); ta = lambda P: np.maximum(abs(P[:, 0] - .62)/.33, abs(P[:, 1] - (ny - 1.55))/.36)
-    q = stoffz(f, j, lambda P: .15 + .11*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), PJ, n=2, gl=8, dick=.07, polster=lambda P, N: .026*np.sin(P[:, 1]*3.6 + 2.2*np.sin(P[:, 0]*2.6)) + np.where(aw(P) < .8, .034*np.sin(ar(P)*7 + 1.7*np.sin(P[:, 1]*4))*np.exp(-(ar(P)/.9)**2), 0) + .022*np.exp(-((P[:, 0] - .02)/.10)**8)*vorn(P) + .022*(ta(P) < 1)*vorn(P))
-    P = q.V; W = lambda m, c=pas: q.C.__setitem__(m, c); W((aw(P) < .85) & (abs(ar(P) - (Lg - .34)) < .035)); W(vorn(P) & (abs(P[:, 0] - .15) < .016)); band = rohr([aussen(f, x_, ny - 1.24, 1, .004, [q]) for x_ in np.linspace(.31, .93, 14)], .030, PASP, 6); f.dazu('paspel', Teil(*band, np.tile(f.nur('Spine2')*.7 + f.nur('Spine1')*.3, (len(band[0]), 1)), kante=.3))
+    q = stoffz(f, j, lambda P: .15 + .11*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), PJ, n=2, gl=8, dick=.07, form=lambda P: lose(f, P, 0), polster=lambda P, N: (.055*np.sin(np.arctan2(P[:, 0], P[:, 2])*9 + 1.2*np.sin(P[:, 1]*.9))*np.clip((ny - 1.6 - P[:, 1])/3, 0, 1)*(armteil(f, P)[0] < .5) + .020*np.sin(P[:, 1]*3.1 + 2.2*np.sin(P[:, 0]*2.6))) + np.where(aw(P) < .8, .034*np.sin(ar(P)*7 + 1.7*np.sin(P[:, 1]*4))*np.exp(-(ar(P)/.9)**2), 0) + .022*np.exp(-((P[:, 0] - .02)/.10)**8)*vorn(P) + .022*(ta(P) < 1)*vorn(P))
+    P = q.V; W = lambda m, c=pas: q.C.__setitem__(m, c); W(vorn(P) & (abs(P[:, 0] - .15) < .016)); band = rohr([aussen(f, x_, ny - 1.24, 1, .004, [q]) for x_ in np.linspace(.31, .93, 14)], .030, PASP, 6); f.dazu('paspel', Teil(*band, np.tile(f.nur('Spine2')*.7 + f.nur('Spine1')*.3, (len(band[0]), 1)), kante=.3))
     knopf = lambda p, r, fa: [np.array(q_) if i else q_ + p for i, q_ in enumerate(dreh([(0, .010), (r*.55, .010), (r*.62, .022), (r*.95, .020), (r, 0), (r, -.03)], 18, farbe=fa, rot=rotx(90)))]
     V, T, C = viele([tuple(knopf(aussen(f, .02, y, 1, .012, [q]), .052, '#e9e4d6')) for y in np.arange(hy - .45, ny - .85, .62)]); f.dazu('knoepfe', Teil(V, T, C, mitte_w(f, V[:, 1]), kante=.35))
     # Umlegekragen mit Paspel
@@ -60,10 +86,15 @@ def schlafanzug(f):
         return V.reshape(-1, 3), np.array(T), np.array([pas if k >= m - 1 or i in (0, n - 1) else hexc(PJ2) for i in range(n) for k in range(m + 1)])
     V, T, C = viele([blatt([[(.05, ny - .74), (.22, ny - .44), (.40, ny - .14), (.50, ny + .12)], [(.34, ny - 1.02), (.56, ny - .70), (.70, ny - .34), (.72, ny + .04)]], s_) for s_ in (1, -1)]); f.dazu('revers', Teil(V, T, C, np.tile(f.nur('Spine2'), (len(V), 1)), kante=.7))
     kragenring(f, PJ2, h=.12, auf=40, r0=.58, r1=.68)
+def ohrmuschel(f):
+    """Rinnen der Ohrmuschel dunkler, Rand und Laeppchen heller: das Ohr ist auch von der Seite ein Ohr"""
+    T = koerper(); X = f.V; ix = [i for i in range(len(X)) if False]; m = np.zeros(len(X), bool)
+    for s_ in (1, -1): p = lappen(f, s_); K = kform(f); m |= (np.linalg.norm((X - p - [0, .42, -.12])*[.8, .85, 1.0], axis=1) < .62) & (X[:, 0]*s_ > abs(p[0]) - .28) & np.isin(np.arange(len(X)), np.unique(T))
+    G = glatt(X, T, 6, .6); k = ((G - X)*f.Nk).sum(1); q = k[m]; a = np.percentile(q, 92) + 1e-9; w = np.clip(k/a, 0, 1)*m; h = np.clip(-k/a, 0, 1)*m; print('Ohr', m.sum(), a); C = f.hautfarbe; f.hautfarbe = np.clip(C*(1 - w[:, None]*np.array([.34, .46, .46]))*(1 + .05*h[:, None]), 0, 1)
 def emilgrund(id_):
     f = Figur(dict(id=id_, name='Emil', kopf=1.04, makro=ME, farben=dict())); zarte_striche(f, '#8a5544').augen().mund(zahn='#f3eee0'); stoppelhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.595), (.36, 7.61), (.50, 7.54)], ['#a5824c', '#b8965e', '#8f6e3e'], n=120, lang=.072, dick=.0070)
     p = lappen(f, 1); f.an('Head', kugel(p + np.array([.045, .10, .015]), .030, '#4a2a1e', 8, (1, 1, .8)), name='leberfleck', kante=0)   # Leberfleck am linken Ohr
-    schlafanzug(f); return f
+    ohrmuschel(f); schlafanzug(f); return f
 
 # ------------------------------------------------------------ Papa
 def overall(f, fleck=1):
@@ -111,7 +142,7 @@ def glatze(f):
     V, T, C = viele(L); f.dazu('haare', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), kante=0))
 def papagrund(id_, fleck=1):
     f = Figur(dict(id=id_, name='Papa', kopf=1.03, makro=MP, farben=dict())); zarte_striche(f, '#5d382c').augen().mund(zahn='#d9ceb0'); glatze(f); schnauz(f, ['#8f8b86', '#a7a39d', '#77736e', '#bdb9b2'], n=230)
-    brauenhaar(f, [(.08, 7.53), (.22, 7.585), (.37, 7.60), (.53, 7.50)], ['#7d7973', '#98948d', '#66625d'], n=120, lang=.085, dick=.0072); brille(f); overall(f, fleck); f.kleid('shoes05', ['#2a2320']); return f
+    brauenhaar(f, [(.08, 7.53), (.22, 7.585), (.37, 7.60), (.53, 7.50)], ['#7d7973', '#98948d', '#66625d'], n=120, lang=.085, dick=.0072); brille(f); ohrmuschel(f); overall(f, fleck); f.kleid('shoes05', ['#2a2320']); return f
 
 # ------------------------------------------------------------ Haelften: senkrecht durchgeschnitten, Schnittflaeche wie dunkles Fotopapier, darauf Reihen von Klammern
 KLAMMER = ('klammer_a', 'klammer_b')
