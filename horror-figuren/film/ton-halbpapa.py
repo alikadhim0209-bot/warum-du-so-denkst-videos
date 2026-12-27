@@ -121,7 +121,7 @@ H(b('stoss1', 1.05), K('schaufel_holz_1', 0, .8, hi=4200), .42, 'Knie am Schreib
 F(b('eis', .1), K('holz_frost_1', 1, 5.2, aus=1), .22, -.1); F(e('pust', .0), K('wind', 4, 9.5, hi=3600, ein=.35, aus=1.2), .30); F(e('pust', .05), K('atem_schacht_1', 0, 1.35, lo=250, aus=.4), .42); tippen(b('wahl1', .75)); F(b('draussen', .5), K('vorhang_1', 0, None), .12)
 H(b('griff', .95), K('riegel_2'), .26, 'Fenstergriff', 0, .7); F(b('griff', 1.35), K('klassentreffen_fenster_auf', .4, 3.2, aus=1.4), .24)
 ticken(b('kante1', .3), b('klammern1', 1.35), .10, .23, 0); F(b('lernt', .1), K('papier', .2, 2.8, lo=600, aus=.5), .14); ticken(b('lernt', .4), b('pyjama'), .07, .26, 0); F(b('nichts', .6), K('stoff', .3, 1.6), .05)
-F(b('renn3', 1.2), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .11, .3)
+F(b('renn3', 1.8), K('kratzen_1', 0, 4.2, hi=5600, aus=.6, tempo=1.25), .11, .3)
 for t0, t1 in ((b('renn3', .9), b('schatten2', .1)),): ticken(t0, t1, .09, .085, .3)
 F(b('kletter1', .3), K('mama_blech', .3, 1.7, hi=2400, aus=.5), .12, .2)
 for i, d in enumerate((.35, 1.05, 1.75)): H(b('kletter1', d), EIN('turm_schritt_eisen', .3, hi=2600, tempo=1 + .06*i), .20, 'Tritt am Lkw', .1)
