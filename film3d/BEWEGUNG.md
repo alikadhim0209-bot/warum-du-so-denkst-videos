@@ -85,7 +85,7 @@ ECHTE PHYSIK UND NATUR (Auftrag vom 27.12.2026, gilt für alle neuen Filme)
 Alles wird in echten Metern gebaut (Mensch 1,75, Tür 2, Tischplatte 0,75, Stuhlsitz 0,45). Schwerkraft 9,81 nach unten.
 - Fallen wird immer schneller und endet hart, nie gleich schnell und nie weich gebremst. Höhe nach t Sekunden: h minus 4,905 mal t mal t. Dauer: vom Tisch 0,39 s (12 Bilder bei 30/s), aus 1 m 0,45 s (14), aus Kopfhöhe 0,60 s (18). Nur Blätter, Papier, Federn und Stoff bremst die Luft.
 - Sprung 20 cm hoch dauert 0,40 s, 40 cm 0,57 s. Vorher in die Knie, bei der Landung nachgeben. Geworfenes fliegt im Bogen. Zeitlupe gilt immer für das ganze Bild samt Ton.
-- Weiches Anfahren und Abbremsen (ease) nur für Bewegungen aus eigener Kraft und die Kamera, nie für Fallendes.
+- Weiches Anfahren und Abbremsen (ease) nur für Bewegungen aus eigener Kraft und die Kamera, nie für Fallendes. In den Faktenfilmen (fakten/kern.py) heißt das: `key(..., art='rein')` mit der Dauer von oben ist genau der freie Fall, die Voreinstellung `weich` dafür nicht nehmen.
 - Gewicht: Der Schwerpunkt liegt über den Füßen. Schweres nah am Körper mit Beinen heben, es kommt langsam in Gang. Wer schiebt oder zieht, lehnt sich hinein. Kissen, Polster und Haut geben nach.
 - Gehen: Ferse zuerst, Körper hebt und senkt sich etwa 5 cm, Arme gegengleich, Füße rutschen nie (Schrittlänge mal Schritte pro Sekunde = Tempo). Blinzeln 0,1 bis 0,4 s, etwa 10 bis 20 Mal pro Minute. Atem ruhig alle 4 bis 5 s, bei Angst viel schneller. Erschrecken: Lider, Kopf, dann Körper.
 - Stoß: Beide Seiten reagieren, das Leichte fliegt weiter. Bälle springen jedes Mal niedriger, Glas, Holz und Metall klappern und bleiben liegen. Splitter fliegen in Stoßrichtung und fallen im Bogen.
