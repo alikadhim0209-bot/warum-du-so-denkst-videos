@@ -27,7 +27,7 @@
 | 13 | Papa-Video 1 (lang) | halbpapa | fertig |
 | 14 | Papa-Video 2 (lang) | holmichab | fertig |
 
-**Guthaben ElevenLabs (27.12., 14:03 Uhr): fast leer, nur noch 5.768 Zeichen frei für alle Kanäle zusammen**, neu erst in der Nacht auf den 26.1. Aufgenommen wird nur, was den vier Umbauten (SCP-096, Entweder, Standort, Mama) wirklich fehlt, nach Freigabe durch den Horror-Chat. **Neue Reihenfolge:** zuerst die Filme mit fertigen Stimmen (clown, kopfueber, elfnaechte, nachtbus, lacht, familienwort, dann lang halbpapa, holmichab). SCP-173, 049, 106, 939, 087 und Raunacht 2 bekommen keine Aufnahmen, bis Ali über das Guthaben entschieden hat. Fertige Stimmen nicht neu aufnehmen, nichts nachkaufen, Geräusche nur aus den Sammlungen.
+**Guthaben ElevenLabs:** am 27.12. um 14:04 Uhr neu gestartet, 131.000 Zeichen frei, geteilt mit allen Kanälen, nächster Neustart am 27.1. Aufnahmen sind wieder erlaubt, die Reihenfolge oben gilt (SCP zuerst). Sparsam bleiben: fertige Stimmen nicht neu aufnehmen, Geräusche zuerst aus den Sammlungen, neue abspeichern, größere Mengen vorher der Zentrale melden, nichts nachkaufen.
 
 Danach die eigenen Bücher für den Plan bis 15.01.: gaestebuch, tunnel, stausee (lang); hebebuehne, sauerteig, rauchmelder, tuerfoto, ebenedrei, hochsitz, zeltlampe (kurz).
 
