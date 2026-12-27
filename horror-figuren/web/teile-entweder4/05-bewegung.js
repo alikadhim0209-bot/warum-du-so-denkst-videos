@@ -22,8 +22,11 @@ const STICH1 = D('LACHT', 7.7), SPW = D('TRAG', 1.15);
 mi.nach = (p, t) => { if (t < SPW && !p.ohneSp) spAm(p, [.118, .062, .062], [.86, .25, .55], [.1, 1, .1]); };
 // Von schraeg hinten (Tuer, 42 bis 46 s) klafft zwischen Pony und langem Haar eine Luecke: dahinter liegt dunkles Haar
 const HPOL = window.HPOL_ ||= (() => { const n = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: '#141210' })); n.scale.set(.026, .062, .042); n.visible = false; R.kueche.s.add(n); return n; })(); RAUM.push(() => { HPOL.visible = false; });
-const haarLuecke = (p, t) => { if (t < 42.0 || t > 45.75) return; rein(HPOL); HPOL.position.copy(p.kopfP(...(window.HPO || [-.049, .0, -.035]))); HPOL.quaternion.copy(p.k.Head.getWorldQuaternion(new Q())); };
+const haarLuecke = (p, t) => { const n_ = t > 50.05 && t < 51.3; if (!n_ && (t < 42.0 || t > 45.75)) return; HPOL.material.color.set(n_ ? '#04060f' : '#141210'); rein(HPOL); HPOL.position.copy(p.kopfP(...(window.HPO || [-.049, .0, -.035]))); HPOL.quaternion.copy(p.k.Head.getWorldQuaternion(new Q())); };
 ha.nach = (p, t) => { haarLuecke(p, t); if (t >= SPW) haarSp(p); if (t > STICH1 + 6) blut(p, 1.15, 1.1, .75, .9); };
+// Kens Mantel: der Aermelsaum hat ein Loch, ein umgeschlagener Aufschlag deckt es zu
+const KMA = window.KMA_ ||= ['Left', 'Right'].map((s) => { const n = new THREE.Mesh(new THREE.CylinderGeometry(.052, .048, .086, 28, 1, true), stoff('#37281c', { tx: 'stoff', gl: 6, k: .4 })); n.material.side = THREE.DoubleSide; n.castShadow = true; n.visible = false; n.userData.s = s; R.flur.s.add(n); return n; }); RAUM.push(() => { for (const n of KMA) n.visible = false; });
+kj.nach = (p) => { for (const n of KMA) { const h = kP(p, n.userData.s + 'Hand'), d = kP(p, n.userData.s + 'ForeArm').sub(h).normalize(); rein(n); n.position.copy(h).addScaledVector(d, -.010); n.quaternion.setFromUnitVectors(v(0, 1, 0), d); } };
 const HPOB = window.HPOB_ ||= (() => { const n = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshBasicMaterial({ color: '#1d2552' })); n.scale.set(.026, .062, .042); n.visible = false; R.wohn.s.add(n); return n; })(); RAUM.push(() => { HPOB.visible = false; });
 const haarLueckeB = (p, t) => { if (t < 12.3 || t > 13.3) return; rein(HPOB); HPOB.position.copy(p.kopfP(.049, 0, -.035)); HPOB.quaternion.copy(p.k.Head.getWorldQuaternion(new Q())); };
 hb.nach = (p, t) => { haarSpB(p, t); haarLueckeB(p, t); };
