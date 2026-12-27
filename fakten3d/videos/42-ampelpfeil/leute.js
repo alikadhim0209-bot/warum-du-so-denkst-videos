@@ -1,0 +1,20 @@
+// Er und sie, Langstock, genaue Handgriffe
+import {T,V,clamp,lerp,zufall} from 'fakten3d';import {Mensch} from 'mensch';import * as W from 'welt';
+export const er=(b,o={})=>{const m=new Mensch({gesicht:'Rafael',alter:36,groesse:1.78,outfit:'anzug',farben:{anzug:'#2f4a6d',hemd:'#eef1f5',krawatte:'#2f8f63',schuhe:'#4a2c1a',guertel:'#4a2c1a'},...o});b.add(m);return m};
+export const sie=(b,o={})=>{const m=new Mensch({gesicht:'Nadia',haar:'bob',haarfarbe:'#77736f',alter:52,lippenfarbe:'#b5605a',groesse:1.67,teile:[{schnitt:'halbschuh',farbe:'#3a2618'},{schnitt:'stoffhose',farbe:'#2f3440'},{schnitt:'rolli',farbe:'#eadfc9',gewebe:'jersey'},{schnitt:'mantel',farbe:'#a81f1c',gewebe:'wolle'}],...o});b.add(m);return m};
+// Fingerkuppe: d = Abstand zur Haut an der Beere
+export const kuppe=(m,n,f='zei',d=.0065,l=.019)=>{const r=m._r(f+'3_'+n).sub(m._r(f+'2_'+n)).normalize().multiplyScalar(l),H=m.form.hand[n];return m.k[f+'3_'+n].localToWorld(r.addScaledVector(H.p,d))};
+// Hand so lange nachführen, bis der Messpunkt auf dem Ziel liegt
+export function fuehre(m,n,ziel,op,fing,mess,k=4){let h=ziel.clone().addScaledVector(op.finger,-.17);for(let i=0;i<k;i++){m.hand(n,h,op);fing(m);m.updateMatrixWorld(true);h.add(ziel.clone().sub(mess()))}m.hand(n,h,op);fing(m);m.updateMatrixWorld(true);return h}
+// Zeigefinger von unten/oben auf Punkt
+export const tippe=(m,n,ziel,f,p,{ellbogen,je={zei:.06,mit:.80,rin:.88,kle:.92,dau:.72},d=.0065,schulter}={})=>fuehre(m,n,ziel,{finger:f.clone().normalize(),flaeche:p.clone().normalize(),ellbogen,schulter},m=>m.finger(n,.85,je),()=>kuppe(m,n,'zei',d));
+// Hammerfaust: Kleinfingerseite auf Punkt. Richtung d zeigt vom Ziel zum Daumen
+export const faust=(m,n,ziel,f,p,{ellbogen,schulter}={})=>fuehre(m,n,ziel,{finger:f.clone().normalize(),flaeche:p.clone().normalize(),ellbogen,schulter},m=>m.finger(n,1,{dau:.95}),()=>{const H=m.form.hand[n],k=m.k['ha_'+n];const a=m.k['kle1_'+n].getWorldPosition(V()),q=k.getWorldQuaternion(new T.Quaternion());return a.addScaledVector(H.d.clone().applyQuaternion(q),-.017).addScaledVector(H.p.clone().applyQuaternion(q),.020)});
+// linke/rechte Hand als Blende über den Brauen; schau() vorher aufrufen
+export const blende=(m,n,{vor=.092,hoch=.052,seite=.115,kipp=.10,ellbogen}={})=>{const s=n==='l'?1:-1,k=m.kopf;k.updateWorldMatrix(true,false);const p=k.localToWorld(V(s*seite,hoch,vor)),q=k.getWorldQuaternion(new T.Quaternion()),r=(x,y,z)=>V(x,y,z).applyQuaternion(q);m.hand(n,p,{finger:r(-s,.04,.10).normalize(),flaeche:r(0,-1,-kipp).normalize(),ellbogen:ellbogen||m._r_(s*.9,-.45,.25)});m.finger(n,.10,{dau:.25,spreiz:-.9,kle:.14});return p};
+export const LSTOCK=1.24;
+export function stock(b){const B=new W.Bauer(b,5),L=LSTOCK;B.dreh([[0,0],[.011,.004],[.0135,.016],[.0135,.034],[.010,.046],[.007,.05]],'plast:#e9e9e4',null,null,{seg:18,glatt:true});B.stab([0,.045,0],[0,L-.24,0],.0062,'glatt:#f4f4f0',{seg:14});for(const y of [.20,.38])B.stab([0,y,0],[0,y+.10,0],.0065,'glatt:#c3241c',{seg:14});for(const y of [.33,.64,.95])B.zyl(.0082,.03,'metall:#b5babd',[0,y,0],null,{seg:16});B.dreh([[.0085,L-.25],[.0125,L-.235],[.0125,L-.02],[.010,L-.004],[0,L]],'gummi:#1b1c1f',null,null,{seg:18});for(let i=0;i<9;i++)B.dreh([[.0127,0],[.0133,.002],[.0127,.004]],'gummi:#25272a',[0,L-.225+i*.022,0],null,{seg:16});B.rohr([[0,L-.006,0],[.016,L-.03,.008],[.022,L-.11,.012],[.013,L-.17,.010],[.009,L-.10,.012],[.004,L-.01,.004]],.0016,'gummi:#141414',{seg:22,rund:5});const g=B.ende();b.s.add(g);
+  // Spitze am Boden bei S, Griff Richtung G
+  g.stelle=(S,G)=>{g.position.copy(S);g.quaternion.setFromUnitVectors(V(0,1,0),G.clone().sub(S).normalize());return S.clone().addScaledVector(G.clone().sub(S).normalize(),L-.125)};return g}
+// Stock greifen: Achse a (nach oben), Handfläche p; G = Griffpunkt
+export function halte(m,n,G,a,p,{ellbogen,zei=.80}={}){const s=n==='l'?1:-1;p=p.clone().addScaledVector(a,-p.dot(a)).normalize();const f=a.clone().cross(p).multiplyScalar(s).normalize();return fuehre(m,n,G,{finger:f,flaeche:p,ellbogen},m=>m.finger(n,.80,{zei,dau:.62}),()=>m.handpunkt(n,.082,.030,.004))}
