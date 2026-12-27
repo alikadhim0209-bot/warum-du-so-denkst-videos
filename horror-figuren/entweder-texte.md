@@ -49,4 +49,4 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Erster Kommentar:** Hast du am Ende weggeschaut oder zurückgeschaut? 😨 Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken und den Kanal abonnieren. 🖤
 
-**Titelbilder:** `titelbilder/entweder-1.jpg` und `titelbilder/entweder-2.jpg`
+**Titelbilder (1280 × 720, ohne Blut):** `titelbilder/entweder-1.jpg` („Wer lügt?“, Hana zwischen den beiden, Mila dahinter) und `titelbilder/entweder-2.jpg` (Milas Gesicht geteilt, „Tag 1“ und „Tag 7“)
