@@ -60,3 +60,8 @@ if ANSICHT == 't':
 if ANSICHT in ('t', 'a'):
     # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
     _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])
+if ANSICHT == 'n':                                                  # Teil B, Kap. 08, Nachbesserung
+    # b_tapp: DU von hinten auf dem Weg zum Lichtstreifen, ganz im Bild vom Haar bis zu den Fersen
+    _F('b_tapp', *zug((1.25, -4.6, .95), (.62, -1.0, .80), (1.18, -4.3, .9), (.56, -1.0, .80), 28, 2), puppen=[P(DU, .85, -1.7)])
+    # b_paar2: wie b_paar, weiter weg, damit Mamas Dutt und die Farbe zugleich Platz haben, endet etwas naeher bei DUs Fuss
+    _F('b_paar2', *zug((3.85, -1.28, 1.12), (.55, -1.08, .84), (3.5, -1.1, 1.0), (.52, -.95, .80), 29, 2), puppen=[P(DU, .42, -.77), P(MAMA, .66, -1.92)], ohne=_r)

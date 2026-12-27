@@ -110,9 +110,9 @@ module.exports = (S, T) => {
   });
   // 15  dieselbe Fahrt, jetzt brennt Licht: Fenster, Lampe, warmer Schein auf dem Weg · Ole richtet sich auf, laechelt klein · DU sieht das Licht an, der Mund geht ein wenig auf, wird ruhig · nach dem Satz 0,8 s nichts als Gluehwuermchen
   S([7, 'Licht'], OL, { fahrt: OL + '_b_klopf' }, k => {
-    k.trans('dissolve', .45); k.weg([.62, 1, 'lin']); k.hand(2, .9); const W = [.03, .02, '#ffd08a', .5]; gluehen(k, 16, .85);
-    du(k, [-.98, -1.3, -.09], { ton: '#efdccb', licht: W, blick: [[0, 34], [.5, 34], [1.1, 24]], kopf: [[0, -14], [.5, -4]], arms: [[0, { L: [.0, .45, 'relax', 0, 'front'], R: [.02, .5, 'relax', 0, 'front'] }], [.8, 'down']], emo: [[0, 'worried'], [.3, 'surprised'], [.9, 'calm']], look: [[0, .3, -.2], [.3, .4, -.7]], pitch: [[.2, -.05], [.7, -.35]] });
-    ole(k, { ton: '#f2dfcd', licht: W, arms: 'down', kopf: [[0, 16], [.4, 0]], tilt: [[0, -9], [.4, 0]], emo: [[0, 'curious'], [.4, 'smile']], pitch: [[.2, 0], [.6, -.2]] }); k.sfx('diele', .25, .3, { dumpf: .6 });
+    k.trans('dissolve', .2); k.weg([.62, 1, 'lin']); k.hand(2, .9); const W = [.03, .02, '#ffd08a', .5]; gluehen(k, 16, .85);
+    du(k, [-.98, -1.3, -.09], { ton: '#efdccb', licht: W, blick: [[0, 34], [.5, 34], [1.1, 24]], kopf: [[0, -14], [.5, -4]], arms: [[0, { L: [.0, .45, 'relax', 0, 'front'], R: [.02, .5, 'relax', 0, 'front'] }], [.8, 'down']], emo: [[0, 'worried'], [.3, 'surprised'], [.85, 'touched']], look: [[0, .3, -.2], [.3, .4, -.7]], pitch: [[.2, -.05], [.7, -.35]] });
+    ole(k, { ton: '#f2dfcd', arms: 'down', kopf: [[0, 16], [.4, 0]], tilt: [[0, -9], [.4, 0]], emo: [[0, 'curious'], [.4, 'smile']], pitch: [[.2, 0], [.6, -.2]] }); k.sfx('diele', .25, .3, { dumpf: .6 });
   });
   // 16  DU mittendrin, von vorn; ringsum winkende Haende im Vordergrund · DU klatscht ab, dreht den Kopf hin und her, lacht · Stimmen laut, Musik wieder froehlich
   const drum = (k, L) => L.forEach(([n, x, y, b, a, o = {}]) => k.actor(n, { welt: [x, y], ruhig: true, talk: false, blick: b, arms: a, emo: 'joy', crouch: [[0, .1], [.22 + x * .1, 0], [.5, .1], [.8, 0]], ...o }));
@@ -123,23 +123,23 @@ module.exports = (S, T) => {
   });
   // 17  Tuer lila: Paris in der Morgensonne · Kind mit Baskenmuetze huepft hindurch, Kamera schwingt · DU steht daneben und winkt durch
   const halten = (k, o = {}) => du(k, [1.06, 7.42], { blick: [[0, 230], [.4, 250]], kopf: 10, arms: { L: RELAX, R: [.42, -.2, 'open', .6, 'front'] }, emo: 'happy', ...o });
-  const los = (k, t, o = {}) => ({ welt: [[0, ...t.punkt(-.12, -.45).slice(0, 2)], [k.d + .1, ...t.punkt(-.26, 2.2).slice(0, 2), 'lin']], blick: 0, ruhig: true, talk: false, legs: 'run', arms: 'run', emo: 'joy', ...o });
+  const los = (k, t, { zx = -.26, xs = -.12, ys = -.45, ...o } = {}) => ({ welt: [[0, ...t.punkt(xs, ys).slice(0, 2)], [k.d + .1, ...t.punkt(zx, 2.2).slice(0, 2), 'lin']], blick: 0, ruhig: true, talk: false, legs: 'run', arms: 'run', emo: 'joy', ...o });
   const reise = (k, farbe, nr, hinter, schein, wer, o = {}, ho = {}) => { const t = tuer(k, farbe, nr, { klinke: 1, auf: .74, hinter, schein, ...o.tuer }); halten(k, ho); t.figur(wer, los(k, t, o.kind)); t.davor(); B.schritte(k, o.schritt || 'schritte_flur', .05, .5, .2, .5); };
   S([8, 'reden'], s, F('b_durch'), k => { k.weg([.1, .8, 'lin']); k.hand(5, 1.3); reise(k, LILA, 8, 'e11_klein_paris_tot', '#ffe2a8', 'sk1'); });
-  // 18  Tuer petrol: Strand · Sonnenhut mit Schwimmring rennt los, wirft die Arme hoch · Wellen
-  S([8, 'dir'], s, F('klassetuer'), k => { k.weg([.7, .1, 'lin']); k.hand(5, 1.3); reise(k, PETROL, 9, 'e11_strand_t_gegen', '#e8fbff', 'sk2', { kind: { arms: 'cheer' }, tuer: { auf: .56 } }, { blick: 250, kopf: -10 }); k.sfx('welle', 0, .5); });
+  // 18  Tuer petrol: Strand · Sonnenhut mit Schwimmring rennt los, der Pferdeschwanz fliegt · Wellen
+  S([8, 'dir'], s, F('klassetuer'), k => { k.weg([.7, .1, 'lin']); k.hand(5, 1.3); reise(k, PETROL, 9, 'e11_strand_t_gegen', '#e8fbff', 'sk2', { kind: { zx: -1.15, xs: .02, ys: .35 }, tuer: { auf: .56 } }, { blick: 262, kopf: 34 }); k.sfx('welle', 0, .5); });
   // 19  Tuer orange: Schnee weht heraus · Kind mit Skibrille stapft hinein · Wind
   S([8, 'wollen'], s, F('b_durch'), k => { k.weg([.9, .2, 'lin']); k.hand(5, 1.3); reise(k, ORANGE, 10, 'e11_eis_t_gegen', '#e6f2ff', 'sk3', { schritt: 'schritte_schnee', tuer: { mitbringsel: { art: 'schnee', t: 0, dauer: 1.2 } } }, { emo: 'laugh' }); });
   // 20  Tuer zu, Ring wird schwarz, DU zieht die Klinke ab und haelt sie hoch · ringsum gehen alle Haende hoch · DU lacht, mittendrin · Zischen, Metall
   S([8, 'irgendwohin'], s, { ...F('b_anlauf'), off: .5 }, k => {
-    k.weg([.2, .8, 'lin']); k.hand(5, 1.2); tuer(k, ORANGE, 10, { klinke: [[.3, 1], [.32, 0]], lauf: T.verbrauchen(.02, .24) }); drum(k, [['sk7', .72, 7.95, -70, 'waveL'], ['sk10', .2, 7.3, -20, 'cheer']]);
+    k.weg([.2, .8, 'lin']); k.hand(5, 1.2); tuer(k, ORANGE, 10, { klinke: [[.3, 1], [.32, 0]], lauf: T.verbrauchen(.02, .24) }); drum(k, [['sk7', .34, 7.95, -70, 'waveL'], ['sk10', -.12, 7.7, -20, 'cheer']]);
     du(k, [1.25, 6.98], { blick: [[0, -48], [.3, -48], [.6, -110]], kopf: [[.3, 0], [.6, -20]], arms: [[0, { L: [.3, .4, 'grip', 0, 'front'], R: RELAX }], [.36, { L: [1.0, -.42, 'grip', 0, 'front'], R: [.3, .6, 'fist'] }]], hold: [[0, null], [.31, { L: 'klinke' }]], greif: { L: { welt: kl, k: [[0, 1], [.3, 1], [.5, 0]] } }, emo: 'joy' });
-    drum(k, [['sk12', -.16, 6.5, 14, 'waveR']]); k.sfx('klinke_einstecken', .3, .8);
+    drum(k, [['sk12', -.3, 6.55, 14, 'waveR']]); k.sfx('klinke_einstecken', .3, .8);
   });
   // 21  Abends, Flur leer. DU geht am Bild entlang, erst im Tempo des Tages, dann langsamer; vor Nils' Tuer kaum noch ein Schritt · Haende haengen · Blick: nach vorn, dann hinunter auf den Lichtstreifen · 0,7 s · keine Musik, Uhr, einzelne Schritte
   S(9, 'e11_flur_a', { fahrt: 'e11_flur_a_seite', tint: '#d9d0ea' }, k => {
     k.mood('keine'); k.sfx('raum', 0, .7, { was: 'r_wohnung' }); k.sfx('hall', 0, .3, { was: 'zimmer' }); k.sfx('r_uhr', 0, .5); k.hand(2, .8); k.weg([[0, .12, 'lin'], [1.5, .72, 'lin'], [k.d, .96, 'out']]);
-    B.innen(k, () => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: '#7a8f5f', schild: 'ANKLOPFEN', klinke: 0, spalt: 1, schein: '#ffd27a' }));
+    B.innen(k, () => k.tuer({ welt: [-.05, 0, 0], blick: 0, freistehend: false, farbe: '#7a8f5f', schild: 'ANKLOPFEN', anschlag: 'links', oeffnet: 'innen', klinke: 0, spalt: 1, schein: '#ffd27a' }));
     du(k, [[0, .85, -2.35], [1.45, .85, -.62, 'lin'], [2.3, .85, -.12, 'out'], [k.d, .85, .02, 'lin']], { blick: 90, kopf: [[0, 0], [1.3, 0], [2.2, 34]], legs: [[0, 'walk'], [2.5, 'stand']], arms: [[0, 'walk'], [2.3, 'down']], emo: [[0, 'calm'], [1.6, 'neutral'], [2.4, 'sad']], pitch: [[1.3, 0], [2.2, .45]], look: [[1.2, 0, 0], [1.5, .2, .8]] });
     for (const [t, v] of [[.1, .4], [.62, .4], [1.15, .36], [1.75, .3], [2.4, .22]]) k.sfx('schritte_holz', t, v);
   });

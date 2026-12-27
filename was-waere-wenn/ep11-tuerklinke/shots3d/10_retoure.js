@@ -30,13 +30,13 @@ module.exports = (S, T) => {
   const HALT = ['down', 'hug', 'hips', 'crossed', 'behind', { L: [.22, .32, 'relax', 0, 'front'], R: [.2, .9, 'relax'] }, 'down'], GES = ['happy', 'smile', 'curious', 'joy', 'neutral', 'surprised', 'laugh'];
   const kind = (k, i, welt, o = {}) => { const { fig, sp, ...r } = o, n = 'wk' + i, q = { welt, ruhig: true, talk: false, emo: [[0, GES[(i * 3) % 7]], [.9 + rnd(i) * 1.2, GES[(i * 3 + 2) % 7]]], tilt: (rnd(i + 2) - .5) * 9, ...schnee(k, i), ...r, sp: { streif: 1, ...(sp || {}) } }; return fig ? fig(n, q) : k.actor(n, q); };
   // Der Rest der Klasse hinten im Flur: 26 Kinder in lockeren Reihen, hinten kleiner, jedes mit eigener Haltung und eigenem Takt
-  const REST = Array.from({ length: 26 }, (_, j) => { const r = Math.floor(j / 4), s = j % 4; return { i: j + 1, x: [-1.28, -.62, .3, .98][s] + (rnd(j) - .5) * .26 + (r % 2 ? .12 : 0), y: 5.35 + r * .78 + (rnd(j + 50) - .5) * .3 }; }).sort((a, b) => b.y - a.y);
+  const REST = Array.from({ length: 26 }, (_, j) => { const r = Math.floor(j / 4), s = j % 4; return { i: j + 1, x: [-1.24, -.62, .28, .84][s] + (rnd(j) - .5) * .26 + (r % 2 ? .12 : 0), y: 5.35 + r * .78 + (rnd(j + 50) - .5) * .3 }; }).sort((a, b) => b.y - a.y);
   const rest = (k, o = {}) => { for (const { i, x, y } of REST) { if (o.ohne && o.ohne(x, y)) continue; const a = HALT[(i * 5 + 1) % 7], b = HALT[(i * 5 + 4) % 7], t = .5 + rnd(i + 11) * 1.8, w = (rnd(i + 5) - .5) * 60; kind(k, i, [x, y], { blick: -90 + (rnd(i + 21) - .5) * 70, kopf: [[0, w * .5], [t, w * .5], [t + .5, -w * .6]], arms: [[0, a], [t + .3, b]], crouch: Math.max(0, Math.sin(k.t * (4 + rnd(i) * 3) + i)) * (i % 5 === 0 ? .06 : 0), schatten: y > 7.5 ? .5 : 1 }); } };
   // Schmelzwasser am Boden, waechst; vor den Figuren zeichnen
   const pfuetze = (k, L, ab = -9) => { H.staub(k, [-1.7, .4], [.8, 7], [.4, 2.3], 34, { wind: .04 }); const m = clamp(.25 + kap(k) / 20) * clamp((k.t - ab) / 1.4); if (m <= 0) return; k.draw(c => { for (const [x, y, r, s] of L) { const Q = Array.from({ length: 18 }, (_, i) => { const w = i / 9 * Math.PI, e = r * m * (1 + .22 * Math.sin(w * 3 + s) + .1 * Math.sin(w * 5 + s * 2)); return k.p3(x + Math.cos(w) * e * 1.25, y + Math.sin(w) * e, .004); }); if (Q.some(q => q.z < .3)) continue; const pf = () => { c.beginPath(); Q.forEach((q, i) => { const n = Q[(i + 1) % 18]; i ? c.quadraticCurveTo(q.x, q.y, (q.x + n.x) / 2, (q.y + n.y) / 2) : c.moveTo((q.x + n.x) / 2, (q.y + n.y) / 2); }); c.closePath(); }; pf(); c.fillStyle = 'rgba(196,226,240,.62)'; c.fill(); c.lineWidth = 2; c.strokeStyle = 'rgba(80,110,150,.45)'; c.stroke(); const a = k.p3(x - r * m * .5, y + r * m * .35, .004), b = k.p3(x + r * m * .25, y + r * m * .5, .004); c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineWidth = 4; c.lineCap = 'round'; c.strokeStyle = 'rgba(255,255,255,.85)'; c.stroke(); } }); };
   const tropf = (k, x, y, z, t0, n = 2, takt = 1.1) => { k.fx('tropfen', { welt: [x, y, z], hoch: z, t0, n, takt }); for (let i = 0; i < n; i++) { const t = t0 + i * takt + .4 + Math.sqrt(2 * z / 9.81); if (t < k.d) k.sfx('tropfen', t, .22, { halbton: i * 2 }); } };
 
-  const Z27 = [-1.38, 3.55], ZDU = [.2, 3.5], ZPI = [.82, 3.5], PIN = [.55, 3.5], DUW = [-.12, 3.5], W27 = [-.8, 3.55], BRY = 4.05, KG = { L: [.24, .86, 'grip', 0, 'front'], R: [.24, .95, 'relax'] };
+  const Z27 = [-1.34, 2.95], ZDU = [.2, 2.85], ZPI = [.79, 2.85], PIN = [.55, 3.5], DUW = [-.12, 3.5], W27 = [-.8, 3.55], BRY = 3.4, KG = { L: [.24, .86, 'grip', 0, 'front'], R: [.24, .95, 'relax'] };
   const pinguin = (k, o) => k.prop('pinguin', { welt: PIN, blick: -90, streif: 1, ...o });
   const tuer = (k, o) => B.innen(k, () => k.tuer({ welt: [1.85, 2.4, 0], blick: 180, freistehend: false, farbe: '#c9a86a', anschlag: 'links', klinke: 1, hinter: EIS, ...o }));
   const brandt = (k, welt, o) => A(k, 'brandtw', welt, { talk: o.stumm ? false : undefined, ...o, sp: { streif: 1, pfeife: 'brust', eis: 0, ...(o.sp || {}) } });
@@ -77,7 +77,7 @@ module.exports = (S, T) => {
   S([1, 'Ärmel'], G, F('b_tuer'), k => {
     const zu = 1.0, ab = 1.7; k.weg([0, 1, 'sanft']); k.schaerfe(4, 4); k.hand(4, 1.1); k.shake(zu, .14, 4); pfuetze(k, [[1.0, 2.45, .28, 1], [.35, 3.0, .24, 4], [-.3, 3.5, .2, 2]]);
     const t = tuer(k, { klinke: k.t < ab ? 1 : 0, lauf: T.folge(T.zufallen(.35, zu - .35, { von: .88 }), T.verbrauchen(zu + .12)) }); rest(k, { ohne: (x, y) => y < 6 || x > .5 });
-    kind(k, 26, [[0, -.05, 3.9, 'lin'], [3, -.9, 5.6, 'lin']], { blick: 118, legs: 'walk', arms: 'walk' }); kind(k, 27, [[0, .35, 3.1], [1.6, -1.28, 3.55, 'lin'], [1.8, ...Z27]], { blick: [[0, 155], [1.4, 155], [2, 230]], legs: [[0, 'walk'], [1.65, 'stand']], arms: [[0, 'walk'], [1.65, 'down']] });
+    kind(k, 26, [[0, -.05, 3.9, 'lin'], [3, -.9, 5.6, 'lin']], { blick: 118, legs: 'walk', arms: 'walk' }); kind(k, 27, [[0, .35, 3.1], [1.6, -1.2, 3.6, 'lin'], [2, -1.3, 3.75]], { blick: [[0, 155], [1.4, 155], [2, 230]], legs: [[0, 'walk'], [1.65, 'stand']], arms: [[0, 'walk'], [1.65, 'down']] });
     brandt(k, [.72, 4.1], { blick: [[0, -118], [1.6, -125]], stumm: 1, arms: { L: [.62, .12, 'point', 0, 'front'], R: [.2, .95, 'relax'] }, emo: 'think', pitch: .3 });
     k.prop('pinguin', { welt: [[0, .62, 2.75, 'lin'], [4, .52, 4.4, 'lin']], blick: 95, streif: 1, gang: [[0, 0], [4, SCH(1.653), 'lin']], fluegel: .25 });
     t.figur('du', { welt: [[0, 1.5, 2.32, 'lin'], [.45, .9, 2.36, 'out'], [zu - .05, .9, 2.4], [zu + .32, 1.32, 2.52]], blick: [[0, 180], [.3, 180], [.85, -8]], ruhig: true, sp: { aermel: 3 }, legs: [[0, 'walk'], [.45, 'stand'], [zu - .05, 'walk'], [zu + .32, 'stand']], arms: [[0, 'walk'], [.6, 'front'], [ab + .1, KG]], greif: { L: { welt: [1.74, 2.05, .92], k: [[zu, 0], [zu + .38, 1], [ab, 1], [ab + .3, 0]] } }, hold: [[0, null], [ab, { L: 'klinke' }]], emo: [[0, 'smile'], [zu, 'neutral'], [ab, 'happy']] }); t.davor(); besen(k, 9);
@@ -86,47 +86,47 @@ module.exports = (S, T) => {
 
   const ZEIG = (a, u, v = 0) => ({ L: [a, u, 'point', 0, 'front', 'oben', v], R: [.2, .95, 'relax'] }); // Ellbogen oben, Finger nach links unten
   S(2, G, F('b_zaehl'), k => {
-    const a = k.w('Siebenundzwanzig') + .16, b = k.w('Achtundzwanzig') + .16, X1 = -.38, X2 = 1.4; k.weg([0, 1, 'sanft']); k.schaerfe(4, 5); k.hand(3, 1); pfuetze(k, [[-1.2, 3.3, .2, 1], [.3, 3.2, .22, 4], [.85, 3.25, .26, 2]]); rest(k);
+    const a = k.w('Siebenundzwanzig') + .16, b = k.w('Achtundzwanzig') + .16, X1 = -.38, X2 = 1.36; k.weg([0, 1, 'sanft']); k.schaerfe(4, 5); k.hand(3, 1); pfuetze(k, [[-1.2, 2.7, .2, 1], [.3, 2.6, .22, 4], [.85, 2.6, .26, 2]]); rest(k);
     const tipp = t => [[0, 0], [t, 0], [t + .08, .06, 'out'], [t + .4, 0]], hoch = t => [[0, 0, 0], [t, 0, 0], [t + .15, .3, -.9], [t + .6, .3, -.7], [t + .9, 0, 0]];
     brandt(k, [[0, X1, BRY], [a + .22, X1, BRY], [b - .22, X2, BRY]], { blick: [[0, -92], [a + .15, -92], [a + .4, -40], [b - .45, -40], [b - .15, -92]], legs: [[0, 'stand'], [a + .22, 'walk'], [b - .22, 'stand']], arms: [[0, ZEIG(.55, -.8)], [a - .12, ZEIG(.55, -.52)], [a + .2, ZEIG(.5, -.85)], [b - .14, ZEIG(.55, -.7)], [b + .2, ZEIG(.45, -.95)]], pitch: .3, kopf: [[0, -16], [a + .2, -16], [a + .5, 0], [b - .3, 0], [b - .1, -16]], emo: [[0, 'deadpan'], [b + .5, 'proud']] });
     kind(k, 27, Z27, { blick: [[0, -78], [a + .8, -78], [b, -45]], arms: 'down', crouch: tipp(a), tilt: [[0, 0], [a, 0], [a + .1, -5, 'out'], [a + .5, 0]], look: hoch(a), emo: [[0, 'smile'], [a, 'surprised'], [a + .7, 'happy']] });
     H.du(k, 10, ZDU, { blick: -90, arms: KG, hold: { L: 'klinke' }, crouch: tipp(b), tilt: [[0, 0], [b, 0], [b + .1, -6, 'out'], [b + .5, 0]], look: hoch(b), kopf: [[0, -25], [a + .6, -25], [b - .3, 25], [b + .5, 10]], emo: [[0, 'curious'], [b, 'surprised'], [b + .7, 'awkward']] });
     pinguin(k, { welt: ZPI, kopf: [[0, 0], [a, 0], [a + .3, -45], [b - .5, -45], [b - .1, -10]], blick: -88, blinz: [[b + .3, 0], [b + .38, 1], [b + .5, 0]] });
-    k.sfx('stoff', a, .6); k.sfx('stoff', b, .6); B.schritte(k, 'schritte_flur', a + .3, b - .2, .24, .6); tropf(k, .55, 3.45, 1.0, .5, 2, 1.2);
+    k.sfx('stoff', a, .6); k.sfx('stoff', b, .6); B.schritte(k, 'schritte_flur', a + .3, b - .2, .24, .6); tropf(k, .5, 2.8, 1.0, .5, 2, 1.2);
   });
 
   S(3, G, F('b_finger'), k => {
-    const n = k.w('Neunundzwanzig'), s = k.w('Schnabel'), f = n + .75; k.weg([[0, 0], [k.l(4) + .3, .07, 'lin'], [s - .15, .96, 'io'], [k.d, 1, 'lin']]); k.schaerfe(3, 5); k.hand(3, 1); pfuetze(k, [[.85, 3.25, .28, 2], [.3, 3.2, .24, 4]]); rest(k, { ohne: (x, y) => y > 7.3 });
-    brandt(k, [1.4, BRY], { blick: -92, arms: [[0, ZEIG(.45, -.95)], [n + .3, ZEIG(.45, -.95)], [f, ZEIG(.28, -.33, .42)]], noblink: k.t > f && k.t < f + .9, kopf: [[0, 0], [f + .75, 0], [f + 1.2, -26], [s - .6, -26], [s + .3, -18]], pitch: [[0, .1], [f + .75, .1], [f + 1.2, .8]], look: [[0, 0, .1], [f + .2, 0, 0], [f + .3, -.7, 1], [f + .9, -.7, 1]], emo: [[0, 'deadpan'], [f + .95, 'confused'], [s - .8, 'surprised']] });
+    const n = k.w('Neunundzwanzig'), s = k.w('Schnabel'), f = n + .75; k.weg([[0, 0], [k.l(4) + .3, .07, 'lin'], [s - .15, .96, 'io'], [k.d, 1, 'lin']]); k.schaerfe(3, 5); k.hand(3, 1); pfuetze(k, [[.85, 2.6, .28, 2], [.3, 2.6, .24, 4]]); rest(k, { ohne: (x, y) => y > 7.3 });
+    brandt(k, [1.36, BRY], { blick: -92, arms: [[0, ZEIG(.45, -.95)], [n + .3, ZEIG(.45, -.95)], [f, ZEIG(.28, -.33, .42)]], noblink: k.t > f && k.t < f + .9, kopf: [[0, 0], [f + .75, 0], [f + 1.2, -26], [s - .6, -26], [s + .3, -18]], pitch: [[0, .1], [f + .75, .1], [f + 1.2, .8]], look: [[0, 0, .1], [f + .2, 0, 0], [f + .3, -.7, 1], [f + .9, -.7, 1]], emo: [[0, 'deadpan'], [f + .95, 'confused'], [s - .8, 'surprised']] });
     H.du(k, 10, ZDU, { blick: [[0, -88], [f + .6, -88], [f + 1.1, -62]], arms: KG, hold: { L: 'klinke' }, kopf: [[0, 10], [f + .5, 10], [f + .9, 40], [f + 2.2, 40], [f + 2.7, -20], [s - .3, -20], [s + .2, 35]], pitch: [[f + .5, 0], [f + .9, .5], [f + 2.3, .5], [f + 2.7, 0], [s, 0], [s + .3, .4]], emo: [[0, 'smile'], [f + .6, 'surprised'], [f + 2.4, 'awkward'], [s + .15, 'shocked']] });
     pinguin(k, { welt: ZPI, blick: -92, kopf: [[0, -30], [f + .1, -30], [f + .5, 0], [s - 1.2, 0], [s - .8, 28], [s - .2, 4]], schnabel: [[s, 0], [s + .12, 1], [s + .42, .9], [s + .55, 0]], blinz: [[f + .02, 0], [f + .1, 1], [f + .22, 0]], fluegel: [[s - .1, 0], [s + .15, .5], [s + .7, 0]], neig: [[s - .1, 0], [s + .15, 3], [s + .7, 0]] });
-    k.sfx('stoff', f - .3, .4); k.sfx('pinguin', s + .02, .8); tropf(k, .55, 3.45, 1.0, f + .3, 3, 1.15);
+    k.sfx('stoff', f - .3, .4); k.sfx('pinguin', s + .02, .8); tropf(k, .5, 2.8, 1.0, f + .3, 3, 1.15);
   });
 
   const BOT = [1.46, 2.96], kiste = { B: { p: 'r_karton', M: KM, wie: 'seite', y: 20 } };
   S(5, G, F('b_bote'), k => {
-    const an = 1.55; k.weg([0, .8, 'lin']); k.schaerfe(4, 5); k.hand(4, 1.1); pfuetze(k, [[.62, 3.25, .3, 2], [0, 3.2, .26, 4], [-.7, 3.3, .2, 1]]); rest(k);
-    brandt(k, [[0, 1.3, 4.05, 'lin'], [.6, .88, 4.2]], { stumm: 1, blick: [[0, -95], [.7, -92], [1.3, -76]], legs: [[0, 'walk'], [.6, 'stand']], arms: [[0, ZEIG(.5, .1)], [.5, 'down']], emo: [[0, 'confused'], [1.2, 'deadpan']], pitch: [[0, .5], [.9, 0]] });
+    const an = 1.55; k.weg([0, .8, 'lin']); k.schaerfe(4, 5); k.hand(4, 1.1); pfuetze(k, [[.62, 3.25, .3, 2], [0, 3.2, .26, 4], [-.7, 3.3, .2, 1]]); rest(k); tuer(k, { klinke: 0, ring: 1 });
+    brandt(k, [[0, .98, 4.0, 'lin'], [.5, .88, 4.2]], { stumm: 1, blick: [[0, -95], [.7, -92], [1.3, -76]], legs: [[0, 'walk'], [.5, 'stand']], arms: [[0, ZEIG(.5, .1)], [.5, 'down']], emo: [[0, 'confused'], [1.2, 'deadpan']], pitch: [[0, .5], [.9, 0]] });
     kind(k, 27, W27, { blick: [[0, -70], [.5, -70], [1, -35]], arms: [[0, 'down'], [1.4, 'hips']] });
     H.du(k, 10, DUW, { blick: [[0, -78], [.6, -78], [1.1, -28]], arms: KG, hold: { L: 'klinke' }, emo: [[0, 'awkward'], [.9, 'surprised'], [1.7, 'smile']] });
     pinguin(k, { blick: [[0, -92], [1.0, -92], [1.8, -45]], gang: [[1.0, 0], [1.8, 2, 'lin']], kopf: [[0, 0], [.6, 30], [1.8, 20]] });
-    A(k, 'bote', [[0, .95, .75, 'lin'], [an, ...BOT, 'out']], { blick: [[0, 78], [an - .2, 78], [an + .4, 142]], legs: [[0, 'walk'], [an, 'stand']], arms: 'paket_tragen', hold: kiste, emo: [[0, 'happy'], [an + .4, 'smile']], kopf: [[0, 10], [an, 10], [an + .5, 0]] });
+    A(k, 'bote', [[0, .95, .75, 'lin'], [an, ...BOT, 'out']], { blick: [[0, 78], [an - .2, 78], [an + .4, 154]], legs: [[0, 'walk'], [an, 'stand']], arms: 'paket_tragen', hold: kiste, emo: [[0, 'happy'], [an + .4, 'smile']], kopf: [[0, 10], [an, 10], [an + .5, 0]] });
     B.schritte(k, 'schritte_flur', .1, an, .34, .75); k.sfx('karton', an + .1, .5);
   });
 
   S(6, G, F('b_retoure'), k => {
-    k.weg([0, 1, 'lin']); k.schaerfe(3.6, 5); k.hand(3, 1.1); pfuetze(k, []); rest(k); const w = k.w('Retoure');
+    k.weg([0, 1, 'lin']); k.schaerfe(3.6, 5); k.hand(3, 1.1); pfuetze(k, []); rest(k); tuer(k, { klinke: 0, ring: 1 }); const w = k.w('Retoure');
     brandt(k, [.88, 4.2], { stumm: 1, blick: -76, arms: 'down', emo: 'deadpan', look: [[0, .5, 0], [.8, -.3, .6]] });
     H.du(k, 10, DUW, { blick: -28, arms: KG, hold: { L: 'klinke' }, emo: 'awkward', kopf: [[0, 0], [.5, 15]] }); pinguin(k, { blick: -45, kopf: [[0, 20], [.35, 30]], neig: [[0, 0], [.5, -3]], blinz: [[.7, 0], [.78, 1], [.88, 0]] });
-    A(k, 'bote', BOT, { blick: 142, arms: 'paket_tragen', hold: kiste, emo: [[0, 'smile'], [w + .5, 'happy']], pitch: [[0, .15], [w, .5]], lean: [[0, 0], [w + .1, 5]], look: [0, .7] });
+    A(k, 'bote', BOT, { blick: 154, arms: 'paket_tragen', hold: kiste, emo: [[0, 'smile'], [w + .5, 'happy']], pitch: [[0, .15], [w, .5]], lean: [[0, 0], [w + .1, 5]], look: [0, .7] });
   });
 
   S(7, G, F('b_karton'), k => {
-    const ab = .5, KX = 1.2, KY = 3.1, h = k.kf([[0, .16], [.08, .16], [ab, 0, 'in']]), du = k.w('Karton') + .35; k.weg([0, 1, 'sanft']); k.schaerfe(3.4, 5); k.hand(3, 1.1); pfuetze(k, [[.55, 3.2, .3, 2], [-.1, 3.2, .26, 4]]); rest(k);
-    brandt(k, [.88, 4.2], { stumm: 1, blick: -80, arms: 'down', emo: 'deadpan', look: [[0, .4, .5], [du, .4, .5], [du + .5, -.6, .3]] });
-    H.du(k, 10, DUW, { blick: -55, arms: [[0, KG], [du + .35, { L: [.45, .42, 'grip', 0, 'front'], R: [.5, .35, 'palm', 0, 'front'] }]], hold: { L: 'klinke' }, kopf: [[0, 20], [du + .1, 20], [du + .5, 32]], pitch: [[0, 0], [du, 0], [du + .4, .45]], emo: [[0, 'curious'], [du + .2, 'awkward']] });
-    pinguin(k, { blick: -70, kopf: [[0, 20], [ab, 20], [ab + .3, 62], [du, 62], [du + .4, -58]], blinz: [[du + .75, 0], [du + .82, 1], [du + .94, 0]], neig: [[ab, 0], [ab + .3, 4], [du, 4], [du + .4, -3]] });
-    const kp = k.p3(KX, KY, h), s = kp.ppm / 400; A(k, 'bote', [1.5, 3.26], { blick: -128, lean: [[0, 14], [ab, 16], [ab + .5, 6]], crouch: [[0, .16], [ab, .24], [ab + .5, .08]], arms: 'front', greif: { L: { px: [kp.x - 92 * s, kp.y - 386 * s] }, R: { px: [kp.x + 108 * s, kp.y - 380 * s] } }, emo: [[0, 'smile'], [1.0, 'happy']], kopf: -14 });
+    const ab = .5, KX = 1.1, KY = 3.08, h = k.kf([[0, .16], [.08, .16], [ab, 0, 'in']]), du = k.w('Karton') + .35; k.weg([0, .5, 'sanft']); k.schaerfe(3.4, 5); k.hand(3, 1.1); pfuetze(k, [[.55, 3.2, .3, 2], [-.1, 3.2, .26, 4]]); rest(k); tuer(k, { klinke: 0, ring: 1 });
+    brandt(k, [.6, 4.25], { stumm: 1, blick: -80, arms: 'down', emo: 'deadpan', look: [[0, .4, .5], [du, .4, .5], [du + .5, -.6, .3]] });
+    H.du(k, 10, [-.2, 3.5], { blick: -55, arms: [[0, KG], [du + .35, { L: [.45, .42, 'grip', 0, 'front'], R: [.5, .35, 'palm', 0, 'front'] }]], hold: { L: 'klinke' }, kopf: [[0, 20], [du + .1, 20], [du + .5, 32]], pitch: [[0, 0], [du, 0], [du + .4, .45]], emo: [[0, 'curious'], [du + .2, 'awkward']] });
+    pinguin(k, { welt: [.46, 3.5], blick: -70, kopf: [[0, 20], [ab, 20], [ab + .3, 62], [du, 62], [du + .4, -58]], blinz: [[du + .75, 0], [du + .82, 1], [du + .94, 0]], neig: [[ab, 0], [ab + .3, 4], [du, 4], [du + .4, -3]] });
+    const kp = k.p3(KX, KY, h), s = kp.ppm / 400; A(k, 'bote', [1.31, 3.24], { blick: -128, lean: [[0, 1], [ab, 2], [ab + .5, 0]], crouch: [[0, .14], [ab, .3], [ab + .55, .06]], arms: 'front', greif: { L: { px: [kp.x - 92 * s, kp.y - 386 * s] }, R: { px: [kp.x + 108 * s, kp.y - 380 * s] } }, emo: [[0, 'smile'], [1.0, 'happy']], kopf: -14 });
     k.prop('r_karton', { welt: [KX, KY], hoch: h, dreh: -22 }); k.sfx('ablegen', ab, .7); k.sfx('karton', ab + .04, .6); k.sfx('pinguin', du + .55, .45, { halbton: 2 });
   });
 };
