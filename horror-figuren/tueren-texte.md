@@ -116,9 +116,9 @@ Kein schwarzer Schluss. Rund 98 Sekunden, dann beginnt das Video von vorn.
 Keller gab es nur in „Klassentreffen“ (Schule, Stuhl im Keller). Zwei Türen gibt es im Drehbuch „An beiden Türen“, dort steht vor beiden dieselbe Frau. Hier gibt es keinen Doppelgänger, keine nachgemachte Stimme und keine Ich-Kamera.
 
 ## Testbilder, Vorschau und was noch offen ist
-Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 0,8 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (14 Zeichen je Sekunde), bis es Stimmen gibt.
+Bögen: `tueren-figuren.jpg`, `tueren-bilder-1.jpg`, `tueren-bilder-2.jpg`, `tueren-tueroeffnung.jpg` (8 Bilder in 1,5 s), `tueren-wahl.jpg`. Zeiten sind geschätzt (14 Zeichen je Sekunde), bis es Stimmen gibt.
 
-Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (540 × 960, 15 Bilder je Sekunde, ohne Bewegungsunschärfe, Sprechzeiten geschätzt). Alle Szenen sind gebaut. Die Testbild-Bögen zeigen noch den Stand davor. Überarbeitete Stellen mit 30 Bildern je Sekunde: `tueren-vorschau-2.mp4` (0–5, 8,7–12,6, 18,75–20,4, 36,8–39,8, 53,85–60,2, 70,15–74,6 und 93–98 Sekunden hintereinander).
+Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (ganzer Film, 540 × 960, 30 Bilder je Sekunde, ohne Bewegungsunschärfe, Sprechzeiten geschätzt). Bögen und Vorschau zeigen denselben Stand.
 
 **Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
 
