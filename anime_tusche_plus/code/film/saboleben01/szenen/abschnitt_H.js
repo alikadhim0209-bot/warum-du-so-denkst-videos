@@ -1,12 +1,56 @@
-// abschnitt_H.js – sammelt die Szenen H01 bis H06. Jede Szene steht in ihrer eigenen Datei sz_<ID>.js
-// und exportiert dort `export const szene = { id, von, bis, ut, stark, ein, baue(b) }`.
-// Eine fehlende oder kaputte Datei wird übersprungen (Meldung in der Konsole), die anderen laufen weiter.
-// Nur einzelne Szenen laden:  --param "o=nur:H;sz:H01"  (mehrere: sz:H01,H06). Die Zeit bleibt Filmzeit.
-const IDS = ['H01', 'H02', 'H03', 'H04', 'H05', 'H06'];
-const wahl = /(?:^|;)sz:([A-Z0-9,]+)/.exec(new URLSearchParams(location.search).get('o') ?? '')?.[1]?.split(',');
-export const szenen = [];
-for (const id of IDS) {
-  if (wahl && !wahl.includes(id)) continue;
-  try { szenen.push((await import(`./sz_${id}.js`)).szene); }
-  catch (e) { console.error(`abschnitt_H.js: sz_${id}.js fehlt oder hat einen Fehler: ` + (e?.stack ?? e)); }
-}
+// abschnitt_H.js – H Die Faust (Sätze 94–108)
+import { kurz, feuerAce, klaue, lucyHelm, anKopf, T, S, hand, fasse, amKopf, erstelleSabo, erstelleRuffy19, erstelleBurgess, erstelleBlackbeard, erstelleAce, erstelleFujitora, erstelleFeuerfrucht, dressrosa, marineford, weich, mische, rede, knieSitz, flamme, risse, brocken, wolke, glut, flammen, hinfallen, schlag, handPunkt, kopfPunkt, halten, erschrecken, aufrecht } from './besetzung.js';
+import { ranken, V } from './abschnitt_G.js';
+
+const mitRang = (rang) => (e) => { const f = e.tu; e.tu = (t, I) => { rang(t, e.rang); f?.(t, I); }; return e; };
+export const szenen = [
+  kurz({ id: 'H01', von: 94, bis: 98, stark: ['Krieg', 'Helm', 'anderer', 'Burgess', 'Blackbeard', 'ausgeliefert'], ein: { art: 'schub', richtung: 'rechts' } }, (W, b) => {
+    const gang = W.ort(dressrosa, { teil: 'gang' }), st = W.ort(dressrosa, { teil: 'stadt' }), ar = W.ort(dressrosa, { teil: 'arena' }), mf = W.ort(marineford, { teil: 'platz' }), ruffy = W.f(erstelleRuffy19, V, 62), sabo = W.f(erstelleSabo, V, 64), burg = W.f(erstelleBurgess, 0.52, 60), bb = W.f(erstelleBlackbeard, 0.52, 58), ace = W.f(erstelleAce, 0.44, 62, { ketten: true, hut: false }), helm = lucyHelm(W, 71), rang = ranken(b);
+    const ohneHut = () => { sabo.zustand.hutAn = 0; }, tr = () => anKopf(helm, sabo);
+    return [
+      { t: T(94), n: 'winkt', o: gang, f: [S(ruffy, 0, 400, 'ernst', null, { renn: [420, -460, 0.3] }), S(sabo, 760, 400, 'laecheln', [0, 900])], k: { x: 520, y: 840, zoom: 1.08 }, tu(t, I) { hand(sabo, 'R', -0.75, 0.25 + 0.06 * Math.sin(t * 9), weich(I.s, 0.3, 0.6), 'offen'); } },
+      { t: T(94, 'draußen', -0.05), n: 'krieg', o: st, f: [S(ruffy, 0, 420, 'wut', null, { renn: [100, 900] })], k: { x: 500, y: 860, zoom: 1.0, fahrt: [170, 0] } },
+      { t: T(95), n: 'helm', o: gang, z: [helm], f: [S(sabo, 560, 400, 'ernst')], k: { p: sabo, g: 0.17 }, tu(t, I) { ohneHut(); const k = weich(I.s, 0.25, 1.05), h = mische(-1.5, 0.35, k), w = 1 - weich(I.s, 1.3, 1.6); hand(sabo, 'R', -0.62, h, w, 'offen'); hand(sabo, 'L', 0.62, h, w, 'offen'); }, nach(t, I) { const k = weich(I.s, 0.25, 1.05); anKopf(helm, sabo, mische(-1.85, 0, k)); } },
+      { t: T(95, 'kämpfst', -0.1), n: 'ring', o: ar, rang: 1, z: [helm], f: [S(sabo, 540, 400, 'ernst', null, { vorn: 2 })], k: { a: 0.5 }, tu: ohneHut, nach: tr },
+      { t: T(96), n: 'raenge', o: ar, rang: 1, f: [], k: { x: 480, y: 1010, zoom: 1.35, fahrt: [90, 0] } },
+      { t: T(96, 'dass', 0), n: 'anderer', o: ar, rang: 1, z: [helm], f: [S(sabo, 540, 400, 'laecheln', null, { wind: 0.7 })], k: { p: sabo, g: 0.2 }, tu(t, I) { ohneHut(); sabo.zustand.traenen = 0; sabo.zustand.lid = 1 - 0.95 * (Math.abs(I.s - 1.5) < 0.09 ? 1 : 0); }, nach: tr },
+      { t: T(97), n: 'burgess', o: ar, rang: 1, f: [S(burg, 560, 400, 'lachen')], k: { p: burg, g: 0.16 }, tu(t, I) { hand(burg, 'R', -0.85, 0.2, weich(I.s, 0.2, 0.6)); hand(burg, 'L', 0.85, 0.2, weich(I.s, 0.2, 0.6)); } },
+      { t: T(97, 'ein', -0.05), n: 'gegen', o: ar, rang: 1, z: [helm], f: [S(sabo, 280, 400, 'ernst', burg), S(burg, 790, 410, 'wut', sabo)], k: { auf: [burg], a: 0.62, x: 530 }, tu(t, I) { ohneHut(); hand(sabo, 'L', 0.75, -0.9, weich(I.s, 0.2, 0.5)); }, nach: tr },
+      { t: T(98), n: 'blackbeard', o: mf, f: [S(bb, 540, 400, 'lachen')], k: { p: bb, g: 0.17 } },
+      { t: T(98, 'an', -0.05), n: 'liefert', o: mf, f: [S(bb, 700, 420, 'lachen', ace), S(ace, 360, 395, 'ernst', [100, 700])], k: { auf: [bb], a: 0.62, x: 530 }, tu(t, I) { fasse(bb, 'R', amKopf(ace, 0.75, -0.75), weich(I.s, 0, 0.3), 'offen'); ace.knochen.kopf.rotation.z += 0.08; } },
+    ].map(mitRang(rang));
+  }),
+  kurz({ id: 'H02', von: 99, bis: 104, stark: ['Klaue', 'zerbricht', 'Aces', 'beißt', 'Feuer', 'Feuerfaust', 'Ace'], ein: { art: 'zoomPunkt', punkt: [540, 900] } }, (W, b) => {
+    const ar = W.ort(dressrosa, { teil: 'arena' }), sabo = W.f(erstelleSabo, V, 64), burg = W.f(erstelleBurgess, 0.52, 60), helm = lucyHelm(W, 71), kl = klaue(W, 74), fr = W.d(erstelleFeuerfrucht, 0.4, 66, { punkt: 'mitte' }), rang = ranken(b, 60);
+    const tK = T(99, 'Boden', -0.25), tZ = T(99, 'ganze', 0), tF = T(103, 0.42), ace = feuerAce(W, erstelleAce, flammen, 0.6, 58), r1 = W.z(risse(b, 56, 9)), r2 = W.z(risse(b, 56, 8)), st1 = W.z(wolke(b, 73, 9, 0xe0d4bc)), st2 = W.z(wolke(b, 73, 9, 0xe0d4bc)), gl = W.z(glut(b, 75, 16));
+    const b1 = W.z(brocken(b, { n: 20, t0: tZ, x: 620, y: 420, breite: 900, hoch: 560, farbe: [0xe6dcc8, 0xc8b898], groesse: 34, seed: 9, boden: 380 })), b2 = W.z(brocken(b, { n: 16, t0: tF, x: 760, y: 440, breite: 380, hoch: 520, farbe: [0xe6dcc8, 0xd8cab0], groesse: 24, seed: 5, boden: 390 }));
+    const feuer = (t, k, X = 'R') => { sabo.zustand.feuerHand = X; sabo.zustand.feuer = k; sabo.zustand.flammenT = t; };
+    const knie = (t, k) => { knieSitz(sabo, k, { hoch: 0.6 }); sabo.knochen.bauch.rotation.z -= 0.2 * k; };
+    return [
+      { t: T(99), n: 'klaue', o: ar, rang: 1, z: [helm, kl, r1], f: [S(sabo, 460, 400, 'ernst', [640, 380])], k: { x: 540, y: 660, zoom: 1.75 }, tu(t) { sabo.zustand.hutAn = 0; knie(t, 1); const h = weich(t, tK - 0.7, tK); fasse(sabo, 'L', [630, mische(760, 440, h)], 1); }, nach(t) { anKopf(helm, sabo); const p = handPunkt(sabo, 'L'); kl.setze(p[0], p[1], Math.PI, 0.62, 0.3 + 0.55 * weich(t, tK - 0.1, tK + 0.25)); r1.zeichne(t, tK + 0.15, 630, 402, 0.8); } },
+      { t: T(99, 'und', 0), n: 'bricht', o: ar, rang: 1, z: [helm, r1, b1, st1], f: [S(sabo, 260, 400, 'ernst', burg), S(burg, 720, 410, 'schreck', [500, 400])], k: { x: 620, y: 800, zoom: 0.86 }, tu(t) { sabo.zustand.hutAn = 0; knie(t, 1); fasse(sabo, 'L', [400, 440], 1); if (t > tZ + 0.25) hinfallen(burg, t, tZ + 0.25); }, nach(t) { anKopf(helm, sabo); r1.zeichne(t, tZ - 0.5, 420, 404, 2.6); b1.zeichne(t); st1.zeichne(t, tZ, [640, 430], { radius: 420, dauer: 1.6, hoch: 90 }); } },
+      { t: T(100), n: 'haelt', o: ar, rang: 1, z: [fr], f: [S(sabo, 540, 400, 'ernst', null, { wind: 0.8 })], k: { a: 0.58 }, tu(t, I) { const k = weich(I.s, 0.1, 0.8); hand(sabo, 'L', 0.95, mische(-2.4, -1.0, k)); aufrecht(sabo, 'L', fr); } },
+      { t: T(100, 'Aces', -0.1), n: 'frucht', o: ar, rang: 1, z: [fr], f: [S(sabo, 540, 400, 'laecheln_traenen')], k: { p: sabo, g: 0.2, dx: 60, tief: 0.55 }, tu() { hand(sabo, 'L', 0.95, -1.0, 1); aufrecht(sabo, 'L', fr); sabo.zustand.traenen = 0.3; sabo.zustand.blick = [0.5, -0.5]; } },
+      { t: T(101), n: 'biss', o: ar, rang: 1, z: [fr], f: [S(sabo, 540, 400, 'ernst')], k: { p: sabo, g: 0.24, tief: 0.35 }, tu(t, I) { const h = weich(I.s, 0, 0.4); hand(sabo, 'L', mische(0.9, 0.12, h), mische(-1.0, -0.78, h)); aufrecht(sabo, 'L', fr); sabo.zustand.mundAuf = weich(I.s, 0.22, 0.42) * (1 - 0.8 * weich(I.s, 0.5, 0.6)) + 0.25 * Math.max(0, Math.sin((I.s - 0.6) * 16)) * (I.s > 0.6 ? 1 : 0); } },
+      { t: T(102), n: 'glimmt', o: ar, rang: 1, z: [gl], f: [S(sabo, 540, 400, 'schreck', [380, 900], { wind: 0.8 })], k: { p: sabo, g: 0.17, dx: -70, tief: 0.8 }, tu(t, I) { hand(sabo, 'R', -0.7, -0.75, weich(I.s, 0, 0.4)); feuer(t, 0.75 * weich(I.s, 0.5, 1.5)); }, nach(t, I) { gl.zeichne?.(t, handPunkt(sabo, 'R'), weich(I.s, 0.5, 1)); } },
+      { t: T(102, 'Feuer', -0.05), n: 'brennt', o: ar, rang: 1, z: [gl], f: [S(sabo, 540, 400, 'ernst', null, { wind: 1 })], k: { a: 0.56 }, tu(t, I) { hand(sabo, 'R', -0.9, mische(-0.75, 0.35, weich(I.s, 0.1, 0.6))); feuer(t, 1); }, nach(t) { gl.zeichne?.(t, handPunkt(sabo, 'R'), 1); } },
+      { t: T(103), n: 'faust', o: ar, rang: 1, z: [...ace.z, r2, b2, st2], f: [S(sabo, 330, 400, 'schrei', [900, 500], { wind: 1 }), S(ace.fig, 800, 410, 'lachen')], k: { x: 600, y: 930, zoom: 0.92 }, utFrei: true, tu(t, I) { rede(sabo, t, 103, { staerke: 1.5 }); feuer(t, 1); ace.gross(Math.max(0.05, weich(t, tF, tF + 0.4))); const s = weich(t, tF - 0.18, tF), a = amKopf(sabo, -0.8, 0.1); fasse(sabo, 'R', [mische(a[0], 640, s), mische(a[1], 520, s)], weich(I.s, 0, 0.15)); sabo.knochen.brust.rotation.z -= 0.16 * s; sabo.knochen.bauch.rotation.z -= 0.14 * s; }, nach(t) { ace.zeichne(t, weich(t, tF, tF + 0.3)); r2.zeichne(t, tF, 760, 404, 2.2); b2.zeichne(t); st2.zeichne(t, tF, [760, 430], { radius: 260, dauer: 0.9, hoch: 40 }); } },
+      { t: T(104), n: 'umriss', o: ar, rang: 1, z: [...ace.z, r2], f: [S(sabo, 230, 400, 'laecheln_traenen', [800, 1100], { wind: 0.8 }), S(ace.fig, 790, 410, 'lachen')], k: { x: 560, y: 930, zoom: 0.96, fahrt: [40, 40] }, utFrei: true, tu(t) { feuer(t, 0.6); ace.gross(1); }, nach(t) { ace.zeichne(t, 1); r2.zeichne(t, tF, 760, 404, 2.2); } },
+      { t: T(104, 'als', -0.05), n: 'traene', o: ar, rang: 1, f: [S(sabo, 250, 400, 'laecheln_traenen', [800, 1200], { wind: 0.7 })], k: { p: sabo, g: 0.24, tief: 0.3 } },
+    ].map(mitRang(rang));
+  }),
+  kurz({ id: 'H03', von: 105, bis: 108, stark: ['Admiral', 'Marineford', 'gefehlt', 'dazwischen', 'keiner'], ein: { art: 'vordergrund', sorte: 'mantel' } }, (W, b) => {
+    const st = W.ort(dressrosa, { teil: 'stadt', leute: false }), sabo = W.f(erstelleSabo, 0.48, 64), fuji = W.f(erstelleFujitora, 0.5, 60), ruffy = W.f(erstelleRuffy19, V, 58), fl = [0, 1, 2].map((i) => W.z(flammen(b, 66, { n: 6, breite: 240, hoehe: 300, seed: 3 + i }))), gl = W.z(glut(b, 75, 16));
+    const feuer = (t, k) => { sabo.zustand.feuerHand = 'L'; sabo.zustand.feuer = k; sabo.zustand.flammenT = t; }, wand = (t, k, x) => fl.forEach((f, i) => f.zeichne(t, [x + (i - 1) * 60, 392 - Math.abs(i - 1) * 16], k * [0.75, 1, 0.7][i]));
+    const tL = T(107, 'dazwischen', -0.35);
+    return [
+      { t: T(105), n: 'admiral', o: st, f: [S(fuji, 0, 420, 'ernst', null, { geh: [900, 700] })], k: { x: 720, y: 880, zoom: 1.05, fahrt: [-60, 0] }, tu() { fuji.zustand.stock = 1; } },
+      { t: T(105, 'an', -0.05), n: 'ruffy', o: st, f: [S(ruffy, 420, 430, 'traurig', [1200, 900])], k: { x: 440, y: 690, zoom: 1.5 }, tu(t) { knieSitz(ruffy, 1, { hoch: 0.8 }); ruffy.zustand.traenen = 0; ruffy.zustand.mundAuf = 0.25 + 0.12 * Math.sin(t * 7); ruffy.knochen.bauch.rotation.z -= 0.12; } },
+      { t: T(106), n: 'gefehlt', o: st, f: [S(sabo, 540, 420, 'ernst', null, { wind: 0.9 })], k: { p: sabo, g: 0.25, tief: 0.2 } },
+      { t: T(107), n: 'landet', o: st, z: fl, f: [S(ruffy, 170, 430, 'schreck', sabo), S(sabo, 480, 415, 'ernst', fuji, { wind: 1 }), S(fuji, 900, 425, 'ernst', sabo)], k: { x: 540, y: 860, zoom: 0.98 }, tu(t, I) { fuji.zustand.stock = 1; knieSitz(ruffy, 1, { hoch: 0.8 }); ruffy.zustand.traenen = 0; const u = Math.min(1, Math.max(0, (t - I.t0 + 0.15) / (tL - I.t0 + 0.15))); sabo.wurzel.position.y += 620 * (1 - u * u); sabo.bodenY = 415; const l = weich(t, tL, tL + 0.12) * (1 - weich(t, tL + 0.2, tL + 0.6)); if (l > 0) knieSitz(sabo, 0.45 * l, { hoch: 0.8 }); feuer(t, weich(t, tL - 0.2, tL + 0.2)); hand(sabo, 'L', 1.0, -0.8, weich(t, tL + 0.1, tL + 0.5)); }, nach(t) { wand(t, weich(t, tL, tL + 0.5), 690); } },
+      { t: T(108), n: 'wand', o: st, z: [...fl, gl], f: [S(sabo, 400, 415, 'ernst', fuji, { wind: 1 }), S(fuji, 890, 425, 'ernst', sabo)], k: { auf: [fuji], a: 0.62, x: 600 }, tu(t) { fuji.zustand.stock = 1; feuer(t, 1); hand(sabo, 'L', 1.0, -0.8, 1); }, nach(t) { wand(t, 1, 660); gl.zeichne?.(t, [660, 520], 1); } },
+      { t: T(108, 'keiner', -0.1), n: 'blick', o: st, z: [gl], f: [S(sabo, 400, 415, 'ernst', [900, 1000], { wind: 1 })], k: { p: sabo, g: 0.23, tief: 0.4 }, tu(t) { feuer(t, 1); hand(sabo, 'L', 0.62, -0.6, 1); }, nach(t) { gl.zeichne?.(t, handPunkt(sabo, 'L'), 1); } },
+    ];
+  }),
+];
+void schlag; void kopfPunkt; void halten; void erschrecken;

@@ -90,7 +90,9 @@ const utBand = (t) => {
   }
   return null;
 };
-const male = (s, t) => { ue.gleich(s.sicht); s.sicht.__utBand = utBand(t); s.inst.zeichne?.(t, t - s.start); };
+const male = (s, t) => { ue.gleich(s.sicht); s.sicht.__utBand = utBand(t); const lage = UT.auto; s.inst.zeichne?.(t, t - s.start);
+  // ut: 'auto' hat die Schrift umgelegt: gleich noch einmal mit dem richtigen Band zeichnen, sonst zuckt die Kamera für ein Bild
+  if (UT.auto !== lage) { s.sicht.__utBand = utBand(t); s.inst.zeichne?.(t, t - s.start); } };
 const zahl = (v, alt, neu) => (typeof v === 'function' ? v(alt, neu) : v);
 
 b.registriere(() => {});

@@ -118,12 +118,14 @@ function stadt(b, opt) {
   { const mFa = sF.maler({ kontur: 3 }); for (const [x, y, c] of [[-1000, 1700, BLUME], [200, 1700, 0x4a8abe], [800, 1750, 0xe8b440], [1700, 1700, BLUME]]) { mFa.linie([[x, y - 360], [x, y + 200]], 10, 0x6a4a34); fahne(mFa, x, y, 380, 220, c, { kontur: 3 }); } }
   // Spielzeug-Passanten + gewöhnliche Dressrosa-Leute
   const sL = ort.schicht(52, 1);
+  if (opt.leute !== false) {
   leute(ort, sL, -700, 300, BO - 30, 600, { kopf: 'blech', hemd: 0x8a8a96, hose: 0x5a6a86, tempo: 0.3, phase: 0.2, tragen: 'speer', blech: true });
   leute(ort, sL, 1900, 700, BO - 70, 540, { kopf: 'mensch', hemd: 0x2f4a6a, hose: 0x4a3a2a, tempo: 0.28, phase: 1.5, tragen: 'korb' });
   leute(ort, sL, 600, 1700, BO - 20, 580, { kopf: 'mensch', hemd: 0x6a3a4a, hose: 0x2a3550, tempo: 0.3, phase: 3, tragen: 'kiste' });
   leute(ort, sL, -400, 200, BO - 80, 420, { kopf: 'mensch', hemd: 0x5a4a2a, hose: 0x3a3a4a, tempo: 0.4, phase: 2.2 });
+  }
   // Stoffbär (Spielzeug-Passant, wiegt beim Gehen)
-  { const kn = sL.knoten(), m = sL.maler({ kontur: 3.5, eltern: kn }); kn.scale.set(2.4, 2.4, 1); m.teil(ellipse(0, 70, 44, 54, 0, 16), 0xb88a5a, { schatten: 6, schraffur: false }); m.teil(ellipse(0, 150, 38, 34, 0, 16), 0xb88a5a, { schatten: 5 }); for (const sx of [-1, 1]) { m.kreis(sx * 28, 178, 15, 0xb88a5a, { n: 10 }); m.kreis(sx * 28, 178, 8, 0xe8b890, { n: 8, kontur: 0 }); m.rechteck(sx * 30 - 12, 0, 24, 30, 0x9a6e44, { kontur: 3 }); }
+  if (opt.leute !== false) { const kn = sL.knoten(), m = sL.maler({ kontur: 3.5, eltern: kn }); kn.scale.set(2.4, 2.4, 1); m.teil(ellipse(0, 70, 44, 54, 0, 16), 0xb88a5a, { schatten: 6, schraffur: false }); m.teil(ellipse(0, 150, 38, 34, 0, 16), 0xb88a5a, { schatten: 5 }); for (const sx of [-1, 1]) { m.kreis(sx * 28, 178, 15, 0xb88a5a, { n: 10 }); m.kreis(sx * 28, 178, 8, 0xe8b890, { n: 8, kontur: 0 }); m.rechteck(sx * 30 - 12, 0, 24, 30, 0x9a6e44, { kontur: 3 }); }
     m.flach(ellipse(-12, 154, 4, 4, 0, 6), 0x14101a); m.flach(ellipse(12, 154, 4, 4, 0, 6), 0x14101a); m.kreis(0, 138, 9, 0x3a2a24, { n: 8, kontur: 1.5 }); m.linie([[-44, 70], [-70, 40]], 12, 0xb88a5a); m.linie([[44, 70], [70, 40]], 12, 0xb88a5a); m.kreis(-20, 80, 6, 0xd04a4e, { n: 8, kontur: 1.5 });
     ort.jeBild((t) => { const u = mod(t * 40 + 400, 3000); kn.position.x = -900 + u; kn.rotation.z = Math.sin(t * 6) * 0.07; kn.position.y = BO - 60 + Math.abs(Math.sin(t * 6)) * 12; }); }
   // Tauben, Blütenblätter, Staub
