@@ -58,8 +58,10 @@ def glasig(name='glasig', ton='#bfe6f5', deck=.10, kante=.55, hell=.35):
 # ------------------------------------------------------------ Tür
 GX, GZ, GR = -.135, 1.08, .0165                                       # Griffstange: Achse, Höhe, Radius
 def griff():
-    m = chrom(); T = [zyl(GR, .40, (GX, 0, GZ), m, 'y', .004, 48, 'griffstange')]
-    for s in (-1, 1): T += [schlauch([(GX, s*.193, GZ), (GX+.03, s*.206, GZ), (-.03, s*.208, GZ)], GR*.98, m, name='griffarm'), zyl(.031, .014, (bow(GZ)-.005, s*.208, GZ), m, 'x', .004, 48, 'rosette')]
+    m = chrom(); e = .034; w = np.linspace(0, math.pi/2, 7)
+    ecke = lambda s: [(GX+e*(1-math.sin(a)), s*(.208-e*(1-math.cos(a))), GZ) for a in w]              # aus einem Stück gebogen: Arm, Bogen, Stange, Bogen, Arm
+    T = [schlauch([(-.03, -.208, GZ), (-.065, -.208, GZ)]+ecke(-1)+[(GX, y, GZ) for y in np.linspace(-.15, .15, 7)]+ecke(1)[::-1]+[(-.065, .208, GZ), (-.03, .208, GZ)], GR, m, name='griffstange')]
+    for s in (-1, 1): T.append(zyl(.031, .014, (bow(GZ)-.005, s*.208, GZ), m, 'x', .004, 48, 'rosette'))
     return T
 def tuer(D=.17, keil=.05, glas=False, fenster=True, griff_=True):
     """Stöpseltür: innen (x = 0) größer als aussen (x = D). Schichten: Verkleidung, Dämmung, Aussenhaut, Dichtung"""
@@ -76,6 +78,7 @@ def tuer(D=.17, keil=.05, glas=False, fenster=True, griff_=True):
 def fensterring(x, z, b=.105, h=.135):
     """kleines Fenster: gerundeter Rahmen und dunkles Glas mit Nachthimmel"""
     P = lambda k, X: [(X, k*b*np.sign(math.cos(a))*abs(math.cos(a))**.55, z+(h+(k-1)*b)*np.sign(math.sin(a))*abs(math.sin(a))**.55) for a in np.linspace(0, 2*math.pi, 56, endpoint=False)]
+    P0 = P; P = lambda k, X: [(a+bow(c)-bow(z), b_, c) for a, b_, c in P0(k, X)]              # folgt der Wölbung der Wand
     v = sum([P(1.34, x), P(1.30, x-.012), P(1.16, x-.016), P(1.02, x-.004), P(1., x+.012)], []); f = [(i*56+j, i*56+(j+1) % 56, (i+1)*56+(j+1) % 56, (i+1)*56+j) for i in range(4) for j in range(56)]
     o = K._mesh('fensterrahmen', v, f, tuerlack()); s = K._mesh('scheibe', P(1.01, x-.002), [tuple(range(56))], nachtscheibe()); s.parent = o; return o
 def nachtscheibe():
@@ -154,4 +157,27 @@ def licht(von, ziel, gr, kraft, farbe=(1, .86, .68), name='licht', winkel=None):
     return a
 def welt(farbe, k): w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (*farbe, 1); b.inputs[1].default_value = k
 def nachtlicht(k=1., ziel=(-.55, 0, 1.2)):
-    welt((.16, .22, .36), .55*k); licht((-1.0, -.35, 2.18), ziel, .22, 26*k, (1, .82, .58), 'leselicht', 120); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 16*k, (1, .84, .64), 'decke'); licht((-2.6, .5, 1.9), ziel, .7, 9*k, (.62, .78, 1), 'kuehl'); licht((-1.5, -2.6, 2.15), (-1.45, -2.2, .8), .5, 9*k, (1, .82, .58), 'reihen')
+    gebraucht(); welt((.16, .22, .36), .55*k); licht((-1.0, -.35, 2.18), ziel, .22, 26*k, (1, .82, .58), 'leselicht', 120); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 16*k, (1, .84, .64), 'decke'); licht((-2.6, .5, 1.9), ziel, .7, 9*k, (.62, .78, 1), 'kuehl'); licht((-1.5, -2.6, 2.15), (-1.45, -2.2, .8), .5, 9*k, (1, .82, .58), 'reihen')
+
+def gebrauch(name, dreck=.30, kratzer=.35, boden=True):
+    """Gebrauchsspuren auf einem vorhandenen Material: Wischflecken, feine Kratzer, Schuhschrammen und Staub unten"""
+    m = K._M.get(name)
+    if not m or m.get('alt'): return
+    m['alt'] = 1; n, L, p = _nt(m); g = n.new('ShaderNodeNewGeometry')
+    def rausch(sk, det, ma, a, b):
+        mp = n.new('ShaderNodeMapping'); L(g.outputs['Position'], mp.inputs[0]); mp.inputs['Scale'].default_value = ma; t = n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = sk; t.inputs['Detail'].default_value = det; L(mp.outputs[0], t.inputs['Vector']); q = n.new('ShaderNodeMapRange'); q.interpolation_type = 'SMOOTHSTEP'; q.inputs[1].default_value = a; q.inputs[2].default_value = b; L(t.outputs[0], q.inputs[0]); return q.outputs[0]
+    def rech(op, a, b):
+        q = n.new('ShaderNodeMath'); q.operation = op
+        for i, x in enumerate((a, b)):
+            if isinstance(x, (int, float)): q.inputs[i].default_value = x
+            else: L(x, q.inputs[i])
+        return q.outputs[0]
+    wisch = rausch(2.6, 5, (1, 1, .7), .46, .74); kr = rech('MULTIPLY', rausch(16, 2, (1, .10, 1.6), .66, .72), rausch(1.7, 2, (1, 1, 1), .48, .62)); d = rech('ADD', rech('MULTIPLY', wisch, dreck*.5), rech('MULTIPLY', kr, kratzer*.6))
+    if boden: s = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Position'], s.inputs[0]); u = n.new('ShaderNodeMapRange'); u.inputs[1].default_value = .55; u.inputs[2].default_value = 0; L(s.outputs[2], u.inputs[0]); d = rech('ADD', d, rech('MULTIPLY', rech('MULTIPLY', u.outputs[0], rausch(7, 6, (1, .5, 1.6), .40, .66)), dreck*1.1))
+    x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; c = p.inputs['Base Color']; x.inputs[7].default_value = (.42, .37, .31, 1); L(rech('MINIMUM', d, .8), x.inputs[0])
+    if c.is_linked: L(c.links[0].from_socket, x.inputs[6])
+    else: x.inputs[6].default_value = c.default_value
+    L(x.outputs[2], c); q = p.inputs['Roughness']
+    if not q.is_linked: L(rech('ADD', rech('MULTIPLY', wisch, .20), q.default_value), q)
+def gebraucht():
+    for k, a, b in (('tuerlack', .62, .95), ('verkleidung', .55, .6), ('sockel', .45, .7), ('falttuer', .55, .8), ('petrol', .5, .8), ('rahmen', .4, .6), ('trittmatte', .5, .5)): gebrauch(k, a, b)

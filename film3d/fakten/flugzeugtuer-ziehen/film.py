@@ -90,14 +90,14 @@ def zwei_elefanten(t, druck, zurueck=lambda f: 0., drehung=lambda f: 0., formen=
     for i, s in enumerate((-1, 1)):
         e = elefant(f'E{s}', formen[i]); w = e['w']; w.scale = (EG,)*3; E.append(e)
         for f in range(1, t.N+2):
-            d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); w.rotation_euler = (0, math.radians(1.3)*d, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
-            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .12)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(5.2+i*.6)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
+            d = druck(f)*(1 if i else .85); w.location = (-.115-.035*(1-d)-zurueck(f), s*EY, -.012*d); wi = math.sin(f/FPS*2.1+i*2.2)+.4*math.sin(f/FPS*3.4+i); w.rotation_euler = (math.radians(.55)*wi*(.5+.5*d), math.radians(1.3)*d+math.radians(.25)*wi, -s*(EW+drehung(f))); w.keyframe_insert('location', frame=f); w.keyframe_insert('rotation_euler', frame=f)
+            for j, o in enumerate(e['ohren']): q = (-1, 1)[j]; innen_ = (q != s); o.rotation_euler = (0, 0, q*((1.32 if innen_ else .12)+(.05 if innen_ else .34)*ohrtakt*math.sin(f/FPS*(3.1+i*.5)+i*1.4)*(.35+.65*d))); o.keyframe_insert('rotation_euler', frame=f)
     return E
 def fronthalle(t):
-    kabine(t, 0, wandweg=True); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
+    kabine(t, 0, wandweg=True); gebraucht(); nachthimmel(.8); rumpfschale(); tuer(glas=True, fenster=False)
     licht((1.9, -1.2, 1.7), (-.4, 0, 1.2), .8, 85, (1, .90, .76), 'front'); licht((1.6, 1.5, 1.2), (-.4, 0, 1.2), .8, 45, (.72, .83, 1), 'front2'); licht((-1.0, 0, 2.17), (-.6, 0, 1.0), .5, 26, (1, .82, .58), 'oben'); licht((-1.7, -1.4, 2.15), (-1.0, .3, .9), .8, 10, (1, .84, .64), 'decke')
 def s5(t):
-    fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.42)); zwei_elefanten(t, druck)
+    fronthalle(t); w, e, d = t.wort('Wie'), t.wort('Elefanten'), t.wort('dagegenstemmen'); druck = lambda f: .25+.55*st(e-4, e+5, f)+.35*st(d-3, d+5, f)*(.75+.25*math.sin((f-d)*.21)); zwei_elefanten(t, druck)
     h = jonas(t, lambda f: haltung(zug(f, (3, t.wort('zehn'), d)), nacken=-4), seed=4)
     with Mo.batch(h): Mo.emotion(h, 'wuetend', 0, .9); Mo.emotion(h, 'geschockt', e+6, .7, blend=8); Mo.look(h, (.6, 0, 1.3), 0, head=.4)
     kamera([(1, (1.05, .08, 1.45), (-.5, 0, 1.36), 46), (w-3, (1.15, .02, 1.43), (-.5, 0, 1.33), 45), (e+2, (2.62, -.98, 1.48), (-.5, -.05, 1.12), 34), (t.N, (2.62, -1.22, 1.48), (-.5, -.06, 1.11), 34)], 32, hand=.6)
@@ -115,7 +115,7 @@ def s8(t):
     c = t.wort('ging')-1; a = set(); tageshimmel(); L = land(t); g, auf = flugzeug(t, blick=True, innen_=True, tag=True); auf.outputs[0].default_value = 1.; n = 520; A = gas(3, n, (CX-1.45, -8.2, .05), (CX+1.45, 3.0, 2.25), .9); schwarm(t, n, lambda T: (A(T), np.full(n, .032 if T*FPS+1 < c else 0)), mat('luftteilchen', '#5fd0ff', .35, leucht=.7)); m = 1500; B = gas(8, m, (CX-4.5, -9.5, -2.6), (3.0, 5.5, 4.6), .9)
     def fn(T): p = B(T); r = np.hypot(p[:, 0]-CX, p[:, 2]-CZ); return p, np.where(r < 2.05, 0, .032) if T*FPS+1 < c else np.zeros(m)
     schwarm(t, m, fn, luftstoff(), 'aussenluft'); aussen = [o for o in bpy.data.objects if o.type != 'LIGHT']
-    A_ = kabine(t, 5, tuer_=False, nacht=False); innen_ = [o for o in bpy.data.objects if o not in aussen and o.type != 'LIGHT']
+    A_ = kabine(t, 5, tuer_=False, nacht=False); gebraucht(); innen_ = [o for o in bpy.data.objects if o not in aussen and o.type != 'LIGHT']
     for O, zu in ((aussen, True), (innen_, False)):
         for o in O:
             if o.type in ('MESH', 'CURVE'): key(o, 'hide_render', [(1, not zu), (c-1, not zu), (c, zu)], 'ruck')
