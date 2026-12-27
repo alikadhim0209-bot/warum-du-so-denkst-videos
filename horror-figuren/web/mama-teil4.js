@@ -2,7 +2,7 @@
 import { WELTEN_MAMA_STRASSE as WS } from '/welten-mama-strasse.js';
 export default function (X) {
   const { THREE, plan, E, A, S, v, ns, cl, zug, mix, weich, zw, li, im, ich, stell, H } = X, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, HOCH = v(0, 1, 0), plus = (p, ...x) => { p = v(p); for (let i = 0; i < x.length; i += 2) p.addScaledVector(v(x[i]), x[i + 1]); return p; };
-  const w = X.ort('bruecke', WS.bruecke()), a = w.auto, P = w.punkte, T = w.teile, D = S.doppel, C = 1.8; w.kam = [.06, 420]; a.dach('krallen'); a.fenster(1); a.loecher(6); a.delle(.4);
+  const w = X.ort('bruecke', WS.bruecke()), a = w.auto, P = w.punkte, T = w.teile, D = S.doppel, C = 1.8; w.kam = [.06, 420]; a.dach('krallen'); a.fenster(1); a.loecher(6); a.delle(.4); { const m = X.muetze(); m.position.set(-.47, 1.060, .865); m.rotation.set(.04, 2.5, .03); a.g.add(m); }
   const nah = new THREE.PointLight('#b9ccf2', 0, 10, 1.1), rotL = new THREE.PointLight('#ff3a2a', 0, 14, 1.1), inn = new THREE.PointLight('#ffd9b0', 0, 2.6, 1.2); w.s.add(nah, rotL, inn);
   const G0 = v(P.geisel), W0 = v(P.wesen), AN = 447.8, AD = 6, FA = X.fahrt;   // Einschub ANFAHRT: l = 0..6 laeuft als t = 441,8 .. 447,8 weiter
   // Fahrt aus dem Wald bis zum Halt: Tempo und Baumreihe schliessen genau an die Waldstrasse an
