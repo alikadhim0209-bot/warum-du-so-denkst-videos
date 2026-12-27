@@ -7,7 +7,7 @@ Länge 116.3 s · **weit 52 % · halb 44 % · nah 4 %**
 | 1 | 0.0–2.9 | 2.9 s | weit | weit (beginnt an den Gesichtern im fahrenden Wagen und fliegt hinaus in die Welt) |
 | 2 | 2.9–7.1 | 4.2 s | halb | halb: beide von vorn durch die Scheibe, hinter ihnen Meer und Damm |
 | 3 | 7.1–9.4 | 2.3 s | halb | halb: vom Ruecksitz an beiden vorbei auf Strasse, Insel und Haus |
-| 4 | 9.4–13.2 | 3.7 s | weit | weit: das Auto faehrt den Huegel hinauf, das Meer schliesst sich ueber der Strasse |
+| 4 | 9.4–13.2 | 3.7 s | weit | weit: das Auto faehrt hinauf, wendet auf dem Kiesplatz und parkt, das Meer schliesst sich ueber der Strasse |
 | 5 | 13.2–15.7 | 2.5 s | weit | weit: niedrige Diele, Mutter stellt die Hausschuhe hin, du und Lena in nassen Sachen vor ihr |
 | 6 | 15.7–18.3 | 2.6 s | halb | halb: Mutter richtet sich auf, neben ihr das Regal |
 | 7 | 18.3–21.0 | 2.7 s | halb | halb: Regal voll einzelner Maennerschuhe, davor gehen deine roten Hausschuhe vorbei |
@@ -37,7 +37,7 @@ Länge 116.3 s · **weit 52 % · halb 44 % · nah 4 %**
 | 31 | 73.5–75.0 | 1.5 s | nah | nah: Lena dreht nur den Kopf zu dir und fluestert |
 | 32 | 75.0–79.3 | 4.3 s | weit | weit, hinter dir: Enno spricht, dann geht das Licht aus (eine Einstellung bis zum Blitz) |
 | 33 | 79.3–81.7 | 2.3 s | weit | Schreck 2. Blitz 1: der Stuhl ist leer. Blitz 2: er haengt ueber dem ganzen Tisch |
-| 34 | 81.7–83.1 | 1.4 s | weit | weit von unten: er stemmt sich gegen Decke und Wand, der Mund bis auf die Brust |
+| 34 | 81.7–83.1 | 1.4 s | weit | weit von der Seite: er haengt ueber dem Tisch, du stoesst dich hoch, der Stuhl rutscht weg, du laeufst los |
 | 35 | 83.1–84.1 | 0.9 s | weit | weit, Kamera am Boden: du rennst durch die Diele auf uns zu, hinter dir faellt der Stuhl, in der Stube zuckt es |
 | 36 | 84.1–86.3 | 2.3 s | halb | halb: Hand auf die Klinke, die Tuer geht nach innen auf, draussen der Sturm |
 | 37 | 86.3–88.9 | 2.6 s | weit | ganz weit: winzig rennst du vom Haus den Huegel hinunter, unten das Auto, dahinter nur noch Meer |

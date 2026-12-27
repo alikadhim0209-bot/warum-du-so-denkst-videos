@@ -20,11 +20,11 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 10 | kommt nicht vor | kein Schlüssel im Bild |
 | 11 | gut | Hausschuhe werden hingestellt 13,3–14,6 (Sprung beim Loslassen behoben) |
 | 12 | gut | Rennen 83,2–84,0, 84,1–84,7, 86,4–91,7; Spritzer genau am aufsetzenden Schuh |
-| 13 | gut | Aufstehen, Rennen, Tür, Einsteigen 80,4–94,0. Das Aufstehen vom Stuhl liegt zwischen zwei Einstellungen bei 83,1 |
+| 13 | gut | Aufstehen, Rennen, Tür, Einsteigen 80,4–94,0. Das Aufstehen vom Stuhl sieht man ganz 81,7–83,0 |
 | 14 | gut | Klinke 84,6–85,3; Autotür: rechte Hand am Griff bis rund 40 Grad (92,1–92,75, zuletzt etwa 6 cm daneben), dann linke Hand an der Türkante (92,8–93,2). Das Zuziehen von innen (93,5–94,0) liegt am Bildrand und ist kaum zu sehen |
 | 15 | gut (Bogen) | Tisch 21–43, Dach 45,8–51,7, Auto |
-| 16 | gut | Schreck 2: 80,4 zusammenzucken, Rennen erst ab 83,1 |
-| 17 | gut (Bogen) | Enno über dem Tisch 80,4–83,1 unter der Decke. Laufprüfung meldet nur 10,30–10,63, 11,97–12,17 und 12,97–13,07 (6 Meldungen), dort sitzen beide im fahrenden Auto (Fehlalarm) |
+| 16 | gut | Schreck 2: 80,4 zusammenzucken, Aufstehen ab 81,7, Rennen ab 82,3 |
+| 17 | gut (Bogen) | Enno über dem Tisch 80,4–83,1 unter der Decke. Laufprüfung meldet nur 9,70–10,03 und 12,23–12,37 (4 Meldungen), dort sitzen beide im fahrenden Auto (Fehlalarm) |
 | 18 | gut | 13,3–15,7, 92,0–93,4 |
 | 19 | gut (Bogen) | alle am Tisch atmen, schauen und reagieren 36–43, 75–83 |
 | 20 | gut | Vergleich mit den fertigen Figuren wiederholt: alle deutlich verschieden |
@@ -61,8 +61,10 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 51 | gut | grün karierte Jacke, graue Hose, rote Schuhe; Hose im Haus und draußen erkennbar dieselbe |
 | 52 | kommt nicht vor | niemand sagt, dass er etwas hört; Lenas „Hörst du?“ (69,7) heißt „hör mir zu“ |
 | 53 | gut | Helligkeit im ganzen Film gemessen: höchstens 2 starke Blitze je Sekunde (Gewitter). Lampenflackern bei 37 und 77 s und in der Diele 83 s durch weiches Dunklerwerden ersetzt. Bei 105,9 schlägt die feine Messung viermal an: Schnitt und Bildwackeln, kein Blitz |
+| 54 | gut, Rest offen | Logik-Durchgang in `gast-logik.md`: 20 von 26 Fehlern behoben, 4 teilweise, 2 offen (Hausschuhe nur an der Ferse 13,2–14,6; Scheibenwischer still) |
+| 55 | gut, Rest offen | alle am Tisch verlagern ihr Gewicht verschieden; Gabelhaltung von Vater und dir noch ähnlich; Lidschlag mit ganz geschlossenen Augen sieht kurz wie Lächeln aus (58,0) |
 
 ## Offen, ehrlich
 - Das Zuziehen der Autotür von innen ist kaum zu sehen (Nr. 14).
 - Am Hang (86,4–88,9) ist die Figur jetzt heller, bleibt aber klein; in der ersten halben Sekunde ist sie kaum zu erkennen.
-- Enno wirkt hinter der Lampe im weiten Tischbild bräunlich statt blass.
+- Scheibenwischer stehen still, Hausschuhe werden nur an der Ferse gehalten.
