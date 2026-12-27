@@ -1,5 +1,5 @@
 // Kapitel 01 "wueste": die ersten 64 Sekunden. Ablauf und Regeln: plan.md, REGIE.md 4/01.
-// Fahrten: e11_wueste (mit E11_ROTOR=0 rechnen, das Windrad dreht die Engine): t_auftakt t_kreis t_a_ring t_spur t_hinten t_a_fern t_a_bote t_links t_rechts t_a_block t_rot t_rotnah
+// Fahrten: e11_wueste (mit E11_ROTOR=0 rechnen, das Windrad dreht die Engine): t_auftakt t_kreis t_a_ring t_spur t_hinten t_a_fern t_a_bote t_links t_rechts t_a_block t_rot t_rotnah t_a_aermel
 //          e11_klein: zimmera_tuer    e11_schule: k_tot k_brandt k_tuer k_klasse    nur als Blick durch eine Tuer: e11_nils_t_ueberdu
 // Wo steckt die Klinke? Zimmertuer (Z2) -> Huettentuer bis Z15 -> rote Tuer -> Klassentuer.   Paket: Bote bis Z9, danach DU unter dem linken Arm.   Keil: Z11 aufgehoben, in die Jackentasche.
 module.exports = (S, T) => {
@@ -235,14 +235,33 @@ module.exports = (S, T) => {
     for (let i = 0; i < 4; i++) stiebt(k, x((.05 + i * .18) / k.d) - .2, -1.72, .05 + i * .18, i);
     sand(k, [0, 8], [-3.6, -2.8], 30, { hoch: 1.6 });
   });
-  // 15c | Koerper: DU bremst neben der Klinke, steckt sie an, steht einen Moment ganz still, drueckt, drueckt mit der Schulter auf und ist durch; der rechte Aermel streift den nassen Rahmen. | Haende: rechte steckt, haelt, drueckt; links Paket. | Gesicht: Augen fest zu beim Denken, dann auf.
-  //       nach 1 s neu: Augen zu; nach 1,7 s geht die Tuer auf. | Geraeusche: Einstecken, Klinke, Tuer, Sand. | 3D: Durchblick in die Klasse, nasse Farbe, Licht.
+  // 15c | Koerper: DU bremst neben der Klinke, steckt sie an, steht einen Moment ganz still, drueckt und geht los. | Haende: rechte steckt, haelt, drueckt; links Paket. | Gesicht: Augen fest zu beim Denken, dann auf.
+  //       nach .6 s neu: Augen zu; nach 1,3 s geht die Tuer auf, dahinter die Klasse. | Geraeusche: Einstecken, Klinke, Tuer, Sand. | 3D: Durchblick in die Klasse, nasse Farbe, Licht.
   S([15, 'Klinke'], 'e11_wueste_t', { fahrt: 'e11_wueste_t_rotnah', lead: .06 }, k => {
-    const an = .32, zu = k.w('an') + .02, au = k.w('durch') - .28; k.weg([.35, 1, 'lin']); k.hand(3, 1.1); k.schaerfe(3.6, 3); k.sfx('klinke_einstecken', an, 1); k.sfx('sand_schuettet', au + .7, .5); sand(k, [3, 13], [0, 8], 60); spuren(k, ...HIN); spuren(k, ...HER);
-    const t = rot(k, { klinke: [[an - .13, 0], [an + .03, 1, 'in']], lauf: T.oeffnen(au, .62, { bis: .85 }), hinter: { fahrt: 'e11_schule_k_klasse' }, schein: '#fff0cf' }); tropft(k, -5);
+    const an = .32, zu = k.w('an') - .2, au = k.w('denken') - .16; k.weg([.35, 1, 'lin']); k.hand(3, 1.1); k.schaerfe(3.6, 3); k.sfx('klinke_einstecken', an, 1); k.sfx('sand_schuettet', au + .7, .5); sand(k, [3, 13], [0, 8], 60); spuren(k, ...HIN); spuren(k, ...HER);
+    const t = rot(k, { klinke: [[an - .13, 0], [an + .03, 1, 'in']], lauf: T.oeffnen(au, .54, { bis: .85 }), hinter: { fahrt: 'e11_schule_k_klasse' }, schein: '#fff0cf' }); tropft(k, -5);
     DU(k, [[0, 5.52, -1.46], [.2, 5.62, -1.36], [au + .34, 5.62, -1.36], [au + .6, 5.24, -1.25, 'lin'], [au + .84, 5.14, -.55, 'lin'], [au + 1.3, 5.02, .8, 'lin']], { fig: (n, q) => t.figur(n, q), blick: [[0, 100], [.25, 158], [au + .3, 158], [au + .62, 95]], hold: [[0, { R: PK, L: KL }], [an - .12, { R: PK }]], arms: [[0, { L: [.35, .35, 'grip', 0, 'front'], ...UNTER }], [au + .5, { L: [.55, .35, 'open', 0, 'front'], ...UNTER }]], greif: { L: { welt: halt(t, k, .45), k: [[0, .3], [an - .13, 1], [au + .3, 1], [au + .5, 0]] } },
-      legs: [[0, 'walk'], [.2, 'stand'], [au + .34, 'walk']], emo: [[0, 'determined'], [zu, 'calm'], [au, 'determined']], pitch: [[zu, 0], [zu + .2, .2], [au, 0]], lean: [[0, 8], [.3, 0], [au + .3, 0], [au + .6, 9]], sp: { aermel: k.t > au + .78 ? 1 : 0, nass: 1 } });
+      legs: [[0, 'walk'], [.2, 'stand'], [au + .34, 'walk']], emo: [[0, 'determined'], [zu, 'calm'], [au, 'determined']], pitch: [[zu, 0], [zu + .2, .2], [au, 0]], lean: [[0, 8], [.3, 0], [au + .3, 0], [au + .6, 9]], sp: { aermel: 0 } });
     t.davor(); sand(k, [2, 6], [-2.6, -2.2], 20, { hoch: 2 });
+  });
+
+  // Nasser Glanz und Farbnasen auf demselben Pfosten; der Glanz rutscht mit der Zeit
+  const pfostenglanz = k => { const y = ROT[1] - .052, q = (u, z) => { const p = k.p3(ROT[0] + mix(.432, .497, u), y, z); return [p.x, p.y]; }, m = k.p3(ROT[0] + .46, y, .75).ppm, g = .1 * k.t; k.draw(c => { c.lineCap = 'round';
+      for (const [u, a, b, w, al] of [[.24, 1.05, .8, .0075, .75], [.24, .77, .745, .0075, .75], [.22, .69, .45, .0065, .6], [.4, 1.02, .9, .003, .5]]) line(c, [q(u, a - g), q(u, b - g)], m * w, `rgba(255,255,255,${al})`);
+      for (const [u, z, l, v] of [[.72, .93, .05, .05], [.62, .63, .045, .06], [.8, .58, .03, .04]]) { const e = z - l - v * k.t, [x, y1] = q(u, e), R = m * .0062; line(c, [q(u, z), [x, y1]], R * 1.1, '#a8231d'); shape(c, ell(x, y1, R, R * 1.35), '#d8362c', { lw: m * .002, sh: false }); c.beginPath(); c.arc(x - R * .3, y1 - R * .2, R * .25, 0, 7); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill(); } }); };
+  // Wischspur auf der Vorderseite des rechten Pfostens, von z0 hinab bis z1: Farbe weggewischt, Streifen vom Stoff, am Ende ein Wulst
+  const wischspur = (k, z0, z1) => { const h = z0 - z1; if (h < .004) return; const x0 = ROT[0] + .432, x1 = ROT[0] + .497, y = ROT[1] - .053, q = (u, z) => { const p = k.p3(mix(x0, x1, u), y, z); return [p.x, p.y]; }, m = k.p3(x0, y, z1).ppm, n = 12, L = [], R = [];
+    for (let i = 0; i <= n; i++) { const v = i / n, z = z0 - v * h; L.push(q(.1 + .07 * Math.sin(i * 1.7), z)); R.push(q(.9 + .06 * Math.sin(i * 2.3 + 1), z)); }
+    k.draw(c => { shape(c, smooth([q(.45, z0 + .012), ...R, q(.5, z1 - .006), ...L.reverse()]), '#f08a78', { lw: m * .0028, sh: false }); c.lineCap = 'round';
+      for (let i = 0; i < 6; i++) { const u = .2 + i * .12, a = z0 - .012 - .02 * rnd(i), b = z1 + .008 + .02 * rnd(i + 9); if (a > b) line(c, [q(u, a), q(u + .03 * Math.sin(i), (a + b) / 2), q(u, b)], m * (.0025 + .003 * rnd(i + 3)), i % 2 ? '#c4362c' : '#f9b3a4'); }
+      shape(c, smooth([q(.02, z1 + .006), q(.5, z1 + .001), q(.98, z1 + .006), q(.92, z1 - .012), q(.5, z1 - .018), q(.08, z1 - .012)]), '#c62f27', { lw: m * .0028, sh: false }); line(c, [q(.25, z1 - .003), q(.6, z1 - .006)], m * .003, 'rgba(255,255,255,.8)'); }); };
+  // 15d | NAH: der rechte Aermel am nassen Pfosten. Koerper: DU geht am linken Bildrand vorbei in die Tuer, merkt nichts. | Haende: rechter Unterarm sinkt und schleift dabei am Pfosten hinab, loest sich, geht mit hinein. | Gesicht: nicht im Bild.
+  //       nach .4 s neu: Wischspur im Rahmen, roter Streifen auf dem Aermel. | Geraeusche: Stoff, leise. | 3D: Kamera dicht dran, Glanz wandert, Klasse unscharf hinter der Tuer.
+  S([15, 'durch'], 'e11_wueste_t', { fahrt: 'e11_wueste_t_a_aermel', lead: .12 }, k => {
+    const a = .1, b = .5, z = k.kf([[0, .84], [a, .84], [b, .66], [k.d, .6]]); k.weg([0, 1, 'lin']); k.cam([[0, 1180, 600, 1.32], [k.d, 1090, 640, 1.4]]); k.hand(2, 1); k.schaerfe(1.2, 4); k.sfx('stoff', a, .35); sand(k, [3, 9], [0, 6], 30);
+    const t = rot(k, { klinke: 1, auf: .85, hinter: { fahrt: 'e11_schule_k_klasse' }, schein: '#fff0cf' }); pfostenglanz(k); wischspur(k, .84, Math.max(z, .66));
+    DU(k, [[0, 4.98, -1.0, 'lin'], [b, 4.95, -1.0, 'lin'], [k.d, 4.82, -1.0, 'lin']], { blick: 100, legs: 'walk', hold: { R: PK }, arms: { L: [.7, .4, 'relax', 0, 'front'], ...UNTER }, greif: { L: { welt: [k.kf([[0, 5.6], [b, 5.57], [k.d, 5.4]]), -1.0, z - .02], k: 1 } }, emo: 'determined', sp: { aermel: k.t > a + .12 ? 1 : 0, nass: 1 } });
+    t.davor();
   });
 
   // ---------- Die Klasse ----------
@@ -254,9 +273,9 @@ module.exports = (S, T) => {
   // Zwei Eimer Sand: ein Faecher, der von der Schwelle ueber die Dielen laeuft
   const sandfaecher = (k, u) => { if (u <= 0) return; const L = [], n = 34, g = 1 - (1 - clamp(u)) ** 2.2; for (let i = 0; i <= n; i++) { const w = (182 + 176 * i / n) * D, r = (.35 + 1.5 * g) * (.9 + .07 * Math.sin(i * .9) + .05 * Math.sin(i * 2.1 + 1)) * (.62 + .38 * Math.abs(Math.sin(w))), p = k.p3(2.93 + Math.cos(w) * r * .62, 3.5 + Math.sin(w) * r, .012); L.push([p.x, p.y]); }
     const h = k.p3(2.9, 2.9, 0).ppm; k.draw(c => { shape(c, smooth(L), '#e3b56c', { lw: h * .012, shW: h * .05 }); for (let i = 0; i < 60; i++) { const a = (190 + 160 * rnd(i)) * D, r = (.3 + 1.75 * g) * (.3 + .85 * rnd(i + 40)), p = k.p3(2.93 + Math.cos(a) * r * .6, 3.5 + Math.sin(a) * r, .015); if (p.z < .4) continue; c.fillStyle = i % 3 ? '#c9954c' : '#f4d391'; c.beginPath(); c.ellipse(p.x, p.y, p.ppm * .012, p.ppm * .006, 0, 0, 7); c.fill(); } }); };
-  // 15d | Koerper: DU platzt durch die Klassentuer, stolpert zwei Schritte, eine Bugwelle Sand laeuft voraus ueber die Dielen. | Haende: rechte noch vorgestreckt, links das Paket. | Gesicht: Augen gerade wieder auf, "oh". Kinder vorn drehen die Koepfe zur Tuer.
+  // 15e | Koerper: DU platzt durch die Klassentuer, stolpert zwei Schritte, eine Bugwelle Sand laeuft voraus ueber die Dielen. | Haende: rechte noch vorgestreckt, links das Paket. | Gesicht: Augen gerade wieder auf, "oh". Kinder vorn drehen die Koepfe zur Tuer.
   //       nach 1 s neu: der Sand laeuft bis unter die erste Bank. | Geraeusche: Tuer, Sand (zwei Eimer), Murmeln reisst ab. | 3D: Wuestenlicht durch die Tuer, Staub.
-  S([15, 'Mit'], 'e11_schule_k', { fahrt: 'e11_schule_k_tot', lead: .08 }, k => {
+  S([15, 'Mit'], 'e11_schule_k', { fahrt: 'e11_schule_k_tot', lead: .02 }, k => {
     k.weg([0, .5, 'lin']); k.cam([[0, 1060, 560, 1.02], [k.d, 1150, 620, 1.2]]); k.hand(4, 1); k.shake(.18, .2, 6); k.mood('keine'); k.sfx('raum', 0, .7, { was: 'r_uhr' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('klasse_murmelt', 0, .5, { dauer: .6 }); k.sfx('sand_schuettet', .2, 1); k.sfx('sand_schuettet', 1.0, .7); k.sfx('schritte_holz', .3, .6, { dauer: .7 });
     const t = klassentuer(k, { lauf: T.oeffnen(-.12, .34, { bis: .95 }), mitbringsel: { art: 'sand', t: .08, dauer: 1.9, menge: 2 } }); sandfaecher(k, (k.t - .15) / 1.7);
     DU(k, [[0, 2.95, 4.15, 'lin'], [.32, 2.88, 3.35, 'lin'], [.75, 2.66, 2.55], [1.0, 2.62, 2.45]], { fig: (n, q) => t.figur(n, q), blick: [[0, -95], [.9, -110]], legs: [[0, 'run'], [.8, 'stand']], hold: { R: PK }, arms: [[0, { L: [.5, .1, 'open', 0, 'front'], ...UNTER }], [.7, { L: [.7, .2, 'open'], ...UNTER }], [1.4, { L: [.22, .9, 'relax'], ...UNTER }]], emo: [[0, 'determined'], [.35, 'surprised'], [1.5, 'nervous']], lean: [[0, 12], [.6, 14], [.95, -6], [1.3, 0]], look: [[1.2, 0, 0], [1.45, -.7, 0], [1.9, .6, 0]], sp: { aermel: 1, nass: 1 } });
@@ -275,7 +294,7 @@ module.exports = (S, T) => {
     const a = k.w('rechter') - .25, r = k.w('rot'); k.weg([0, 1, 'lin']); k.hand(3, 1); k.schaerfe(2.2, 3); k.cam([[0, 960, 560, 1.03], [k.d, 900, 610, 1.2]]); k.sfx('stoff', a, .5); k.sfx('tropfen', r - .1, .6); k.sfx('tropfen', r + .55, .5);
     const t = klassentuer(k, { lauf: T.oeffnen(-2, .5, { bis: .95 }) }); sandfaecher(k, 1);
     const f = DU(k, [2.72, 2.7], { blick: -118, hold: { R: PK }, arms: [[0, { L: [.2, .9, 'relax'], ...UNTER }], [a, { L: [.9, .22, 'open'], ...UNTER }], [r + .3, { L: [.93, .1, 'open'], ...UNTER }]], emo: [[0, 'nervous'], [a + .4, 'confused'], [r, 'worried']], look: [[0, 0, 0], [a + .1, -.8, .3]], tilt: [[a + .2, 0], [a + .5, -6]], pitch: [[a, 0], [a + .3, .3]], sp: { aermel: 1, nass: 1 } });
-    if (k.t > r - .45 && f.handL) farbtropfen(k, { x: mix(f.handL[0], f.hip[0], .15), y: f.handL[1] + f.ppm * .07, ppm: f.ppm, farbe: '#d23b2f', hoch: .7, r: .014, n: 2, takt: .65, t0: r - .4 });
+    if (k.t > r - .45 && f.handL) farbtropfen(k, { x: mix(f.handL[0], f.hip[0], .15), y: f.handL[1] + f.ppm * .07, ppm: f.ppm, farbe: '#d23b2f', hoch: .7, r: .024, n: 2, takt: .65, t0: r - .4 });
     H.staub(k, [1.2, 3.6], [1.6, 3.4], [.1, 1.8], 40, { farbe: '#ffe0a0' });
   });
   // 17b | Koerper: 28 Kinder sitzen oder stehen starr da, alle Koepfe zu DU; DU vorn angeschnitten von hinten, Arm noch oben. | Haende: DUs nasser Aermel gross im Bild; ein Kind laesst den Stift fallen. | Gesicht: 28-mal offener Mund, einer grinst.
