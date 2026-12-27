@@ -64,6 +64,7 @@ st, fx, mus, sum_, sch, hz = (np.zeros((N, 2), F4) for _ in range(6))   # sch = 
 # ---------------------------------------------------------------- Stimmen
 SPUR = {w: sf.read(f'{B}/spur_{w}.wav', dtype='float32')[0] for w in {z['wer'] for z in Z.values()}}; HOER = 'NOTRUF_HANDY HANDY_GRAS'.split()
 _a, _b, _d = int(271.42*SR), int(273.85*SR), int(.13*SR); SPUR['e'] = SPUR['e'].copy(); SPUR['e'][_a + _d:_b] = SPUR['e'][_a:_b - _d].copy(); SPUR['e'][_a:_a + _d] = 0   # Satz e53 0,13 s spaeter: im schnelleren Teil 2 bleibt es vor den Krallen lang genug still
+_a, _b, _d = int(266.8*SR), int(271.40*SR), int(.08*SR); SPUR['e'][_a:_b - _d] = SPUR['e'][_a + _d:_b].copy(); SPUR['e'][_b - _d:_b] = 0   # Satz e52 0,08 s frueher, aus demselben Grund
 def schmal(x, lo, hi, d=2.2): y = filt(x/np.abs(x).max(), lo, hi, 3); y = np.tanh(y*d)/d; return y*rms(x)/rms(y)*.92
 for k, z in Z.items():
     w, bild = z['wer'], z['bild']; x = raute(SPUR[w][int(max(0, z['a'] - .04)*SR):int((z['b'] + .06)*SR)], .008, .04); ort = ORT.get(bild, 'draussen'); g, nass, pan = 1., 1., 0.
