@@ -442,7 +442,7 @@ def saum(h, luft=.007):
     from mathutils.bvhtree import BVHTree; tr, to = h.parts['trousers'], h.parts['top']; n_ = len(to.data.vertices); E = np.empty(len(to.data.edges)*2, int); to.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
     mods = [(m, m.show_viewport) for o in (to, tr) for m in o.modifiers if m.type in ('SOLIDIFY', 'MASK')]
     for _ in range(5):
-        [setattr(m, 'show_viewport', False) for m, _ in mods]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(tr, dg); me = to.evaluated_get(dg).data; inv = tr.matrix_world.inverted() @ to.matrix_world; mv = np.zeros(n_)
+        [setattr(m, 'show_viewport', False) for m, b in mods]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(tr, dg); me = to.evaluated_get(dg).data; inv = tr.matrix_world.inverted() @ to.matrix_world; mv = np.zeros(n_)
         if len(me.vertices) != n_: raise RuntimeError('saum: Hemd hat andere Punktzahl')
         for i in range(n_):
             c = inv @ me.vertices[i].co; q, n, _, d = bv.find_nearest(c, .03)
@@ -450,9 +450,13 @@ def saum(h, luft=.007):
             s = (c-q).dot(n)
             if s < luft and (c-q-n*s).length < .012: mv[i] = min(luft-s, .02)
         m0 = mv.copy()
-        for _ in range(10): a = np.zeros(n_); k = np.zeros(n_); np.add.at(a, E[:, 0], mv[E[:, 1]]); np.add.at(a, E[:, 1], mv[E[:, 0]]); np.add.at(k, E.ravel(), 1); mv = np.maximum(m0, a/np.maximum(k, 1)*.97)
+        for q in range(10): a = np.zeros(n_); k = np.zeros(n_); np.add.at(a, E[:, 0], mv[E[:, 1]]); np.add.at(a, E[:, 1], mv[E[:, 0]]); np.add.at(k, E.ravel(), 1); mv = np.maximum(m0, a/np.maximum(k, 1)*.97)
         no = [v.normal.copy() for v in to.data.vertices]
         for i in np.nonzero(mv > .0002)[0]: v = to.data.vertices[i]; v.co = v.co+no[i]*mv[i]*.7
+        if _ < 4:          # iron the crumples out, the next round lifts it again where it touches
+            P = np.zeros(n_*3); to.data.vertices.foreach_get('co', P); P = P.reshape(-1, 3); k = np.zeros(n_); np.add.at(k, E.ravel(), 1); w = np.minimum(1, mv/.002)[:, None]*.6
+            for q in range(14): a = np.zeros_like(P); np.add.at(a, E[:, 0], P[E[:, 1]]); np.add.at(a, E[:, 1], P[E[:, 0]]); P += (a/np.maximum(k, 1)[:, None]-P)*w
+            to.data.vertices.foreach_set('co', P.ravel())
         to.data.update(); print('  saum', int((m0 > 0).sum()), round(float(m0.max())*1000, 1), 'mm', flush=True)
     [setattr(m, 'show_viewport', b) for m, b in mods]
 def s14(t):
