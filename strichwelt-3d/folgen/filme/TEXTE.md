@@ -58,7 +58,7 @@ _Beim Einplanen: Ist das lange Video noch nicht online, hinter „@die.psyche_22
 
 Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum Um-Hilfe-Bitten, der Nebelabend und die Ansprache nach der Pointe. Das Video endet mit „Man sammelt Stunden.“ Das Hochformat ist damit unter 3 Minuten und braucht keine Teile mehr.
 
-## freund_kurz (Querformat, 2:57) und freund_kurz_hoch (Hochformat, 2:57, ein Stück)
+## freund_kurz (Querformat, 2:38) und freund_kurz_hoch (Hochformat, 2:38, ein Stück)
 **Titel:** Warum bestellt er HUNDERT Freunde?
-**Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden. Echt sind die Studien: Jeffrey Hall 2018 zu den Stunden bis zur Freundschaft und Erica Boothby 2018 dazu, dass andere uns mehr mögen, als wir denken.)
+**Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden. Echt ist die Studie zu den Stunden bis zur Freundschaft: Jeffrey Hall, 2018.)
 **Erster Kommentar:** Bei welcher Stunde bist du mit deinem besten Freund? ⏱️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, den du mal wieder anrufen solltest, und abonniere den Kanal.
