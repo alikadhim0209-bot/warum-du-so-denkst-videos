@@ -224,3 +224,18 @@ Ali schickte ein Reel und schrieb: „Learn the wichtigsten Dinge“. Die Regel 
 Grenzen: Der Anfang verspricht nur, was das Video zeigt. Keine falschen Fristen. „Du denkst …, aber …“ nicht zweimal hintereinander. Zahlen nur mit geprüfter Quelle. Die Zahlen aus dem Reel sind kein Ziel und kein Beweis.
 
 **Vor dem Bauen vier Sätze aufschreiben:** Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, erst den Text ändern. Fertige Videos werden dafür nicht neu gebaut.
+
+## Bis zum Ende schauen (Ali, 27.12. abends, für alle Videos, die noch nicht online sind)
+
+Ali: „WICHTIG: Alle Videos, die noch nicht online sind, verbessern, so dass die Zuschauer bis zum Ende gucken.“ Daraus von der Zentrale:
+
+1. Sekunde 0 bis 3: ein Mensch mit Gesicht mitten in der Handlung. Kein Ort, kein Jahr, keine Titelkarte, keine Schrift auf leerem Grund.
+2. Gefahr und Frage stehen früh (Wahl-Folgen: bis Sekunde 5, spätestens 10). Die Frage bleibt bis kurz vor Schluss offen.
+3. Danach geht die Handlung sofort weiter. Erklären nur in kleinen Stücken, während etwas passiert, nie länger als 10 bis 15 Sekunden.
+4. Keine Rückblende und kein Aufruf zum Kommentieren in der ersten Hälfte.
+5. Jede Szene macht es schlimmer. Wiederholungen raus.
+6. Lieber kürzer und dicht als lang mit Leerlauf.
+7. Schluss direkt nach dem stärksten Moment, ohne Schlusskarte und leere Sekunden.
+8. Kein abgehackter Satz, kein Sprung in der Musik, nur ElevenLabs.
+
+Bessere Fassungen dem Büro mit festem Link melden. In Metricool nichts selbst tauschen.
