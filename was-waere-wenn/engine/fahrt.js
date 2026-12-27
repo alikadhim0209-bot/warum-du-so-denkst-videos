@@ -285,7 +285,7 @@ function umrissschatten(k, p, male, o, dx, dy) {
   const c = k.ctx; c.save(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.beginPath(); c.rect(0, 0, W, H); c.clip(); c.drawImage(halb, x0, y0, w, h, x0 * 2, y0 * 2, w * 2, h * 2); c.restore();
 }
 // Vorschau-Kamera, solange die Bilder noch nicht berechnet sind (Shot wird nur gelesen)
-function leer(s) { const F = laden(s.opt.fahrt); return { kam: kamAus(F.stuetzen[0]), F }; }
+function leer(s) { require('./tuer').anschliessen(s); /* Version 4: k.tuer */ const F = laden(s.opt.fahrt); return { kam: kamAus(F.stuetzen[0]), F }; }
 // Nicht mehr benutzte Clips loeschen (nur eigene c_*-Dateien)
 function aufraeumen(E, C) {
   const gut = new Set(); for (const s of E.shots) if (s.opt.fahrt) { C.recOf(E, s); const P = plan(s, C); gut.add(P.F.name + '/' + P.clip); } let n = 0, b = 0;
@@ -297,4 +297,5 @@ function aufraeumen(E, C) {
   if (geo.size) for (const f of fs.readdirSync(DIR)) { const m = /^(?:geo|sol)_([0-9a-f]{10})\.npy$/.exec(f); if (m && !geo.has(m[1])) { b += fs.statSync(path.join(DIR, f)).size; fs.rmSync(path.join(DIR, f)); n++; } }
   return [n, b];
 }
-module.exports = { laden, projekt, plan, vorbereiten, grobLaden, rahmen, hintergrund, kamera2d, strich, stand, drehung, schritte, setzen, ortWelt, leer, aufraeumen, bildNr };
+module.exports = { laden, projekt, plan, vorbereiten, grobLaden, rahmen, hintergrund, kamera2d, strich, stand, drehung, schritte, setzen, ortWelt, leer, aufraeumen, bildNr, bodenVon };
+require('./tuer'); // Version 4: Tueren (T.oeffnen, T.zufallen ... in Shots)

@@ -174,3 +174,58 @@ Machart nach der Auswertung des Vorbilds vom 26.12.2026. Regel: **Nichts steht s
 **Grenzen:** Figuren sind flache Tafeln: Kamera nicht steiler als etwa 35 Grad von oben. Fuesse, die zwischen Moebelbeinen stehen, koennen knapp angeschnitten wirken (`tiefe: -.1`). Spiegelungen und Glanz wandern nicht mit. Geht eine Figur durch ein Moebel, sieht man das: Weg um Moebel herum legen.
 
 **Einzelne Stellen im fertigen Film tauschen:** `python3 engine/flicken.py <folge> <film> <ziel> --stellen 11-15,40.2-43` rechnet nur diese Sekunden neu, alles andere und der Ton bleiben unverändert. Fehlende Fahrten vorher mit `sets/<set>.py --fahrt <name> --final`.
+
+## Version 4: Mund, Hände, Flüssiges (ab Folge 11)
+An, sobald `leben` an ist (60 Bilder/s) und die Figur `dreh`/`welt`/`ruhig` nutzt. Folgen 1 bis 10 bleiben Bild fuer Bild gleich. Einzeln erzwingen: `neu: 1|0` am `k.actor`.
+
+**Mund je Laut.** Nach jedem Ton-Bau `python3 engine/laute.py <folge>`: schreibt `laute: [[zeit, form, staerke], …]` je Zeile in beide `timeline.json`. Gemessen wird mit einem deutschen CTC-Modell (einmal holen: `python3 engine/laute.py --laden`, 355 MB, nur im Cache), ohne Modell oder mit `--regeln` aus Wortzeiten und Lautstaerke. `--zeig <zeilen-id>` druckt eine Zeile, `--alle` nimmt auch den Erzaehler. Im Shot nichts zu tun: es spricht nur `sprecher` der Zeile, der Ausdruck (`emo`) faerbt die Mundwinkel. Formen: `zu fw o u sch a e i s l r pause`. Von Hand: `laute: [[0, 'zu'], [.1, 'a'], [.3, 'pause']]` am `k.actor`.
+
+**Hände.** Fuenf Finger, Daumen auf der richtigen Seite, Finger vor und hinter dem Ding. `L`/`R` = links/rechts im Bild bei Blick zur Kamera, die Schreibhand (rechte Hand der Figur) ist also `L`.
+- Halten: `hold: { R: 'klinke' }`, mit Optionen `hold: { R: { p: 'handy', schirm: 1, rot: 10, s: 1.2 } }`. Griff kommt von selbst fuer `klinke holzkeil pinsel zahnbuerste hammer stab tasse tuete broetchentuete handy stift zettel blatt klemmbrett hut klopapier handscanner fork icecream cookie balloon`; `klinkefest` = nur der Griff, die Klinke gehoert zur Tuer.
+- Ueberschreiben: `griff` (Haltung), `lage` ('hand' dreht mit, 'steht', 'haengt', 'liegt'), `bei`/`an` (Punkt der Hand / am Ding), `innen` (true = Handflaeche zu uns), `knick`, `dreht`, `rot`, `x`, `y`, `s`.
+- Haltungen fuer eigene `arms`: `open flach relax fist klopfen point drei peace thumb kraft pinz platte handy stift kante`.
+- Mit beiden Haenden: `hold: { B: 'paket' }` (auch `brett`/`tuer`, `hut`, `klemmbrett`); die Armpose kommt von selbst. `M: [breit, hoch, tief]` und `wie: 'seite'|'unten'|'oben'|'krempe'` aendern Mass und Griff.
+- Beruehren: `greif: { R: [x, y, z] }` setzt die Hand auf einen Weltpunkt (`L`, `R` oder `B` = beide); `greif: { R: { welt|px, k: [[0, 0], [.4, 1]], hinten } }` = weich hin und weg. (`t.figur(…, { greif: { hand, an } })` an der Tuer bleibt, wie es ist.)
+
+**Körper.** `arms`: `ruetteln klopfen_an paket_tragen paket_schoss tuer_tragen tuer_quer hut_halten hut_ruecken hut_aufsetzen unterschreiben stuetzen aufsteigen` (Einhaendiges auch mit Endung `L R N F`). `legs`: `zehen klettern klettern2 absprung landen`.
+```js
+k.actor('du12', { …, arms: 'ruetteln', greif: { B: [.3, 0, 1.05] }, ruetteln: [[.4, 0], [.5, 1], [1.5, 0]] });      // Schultern und Kopf rucken mit
+k.actor('du12', { …, arms: 'klopfen_an', greif: { R: [.3, 0, 1.3] }, klopfen: [1.45, 1.72, 2.0], abstand: 2 });      // Faust wartet 2 cm davor, Zeiten = Aufschlag (Ton gleich setzen)
+k.actor('mama10', { …, arms: 'unterschreiben', hold: { L: 'stift', R: 'klemmbrett' }, schreiben: [.4, 1.9] });      // Spitze liegt auf dem Papier, der Name waechst mit
+k.actor('du12', { …, arms: 'paket_schoss', legs: 'sitfloor', hold: { B: 'paket' } });
+const sp = k.sprung(2.1, [0, 0, .5], [.5, 0, 0], .12);   // von, bis, Hoehe darueber -> { welt, t1, spitze } mit echter Schwerkraft
+k.actor('du12', { …, welt: sp.welt, legs: [[0, 'klettern'], [.6, 'klettern2'], [1, 'sit'], [2.05, 'absprung'], [2.25, 'jump'], [sp.t1, 'landen'], [sp.t1 + .3, 'stand']], seat: 16, dangle: 'tief' }); // 'tief': Ursprung = Sitzkante, Fuesse haengen darunter
+```
+`hut_aufsetzen` reicht nur bis etwa zur eigenen Stirn: Grosse sitzen oder beugen sich. Danach den Hut am Kopf zeigen: `sp: { hat: 'hut' }` (dazu `hatC hutBand hutS hutSchief hutTief`: 0..1 rutscht auf die Nase).
+
+**Augen.** Blinzeln unregelmaessig je Figur (2 bis 6 s, bei Angst 1 bis 2,5 s, manchmal doppelt), `noblink: 1` schaltet ab. Traenen: `traenen: [[0, 0], [1.2, 1]]`: bis etwa .35 nur feuchte, glaenzende Augen, darueber loesen sie sich (.5: alle 3 s, 1: alle 1,2 s), laufen die Wange hinunter, haengen am Kinn und fallen.
+
+**Farbe auf der Figur:** cast oder `sp: { farbstreifen: [{ farbe: '#e0392f', wo: 'aermelR', i: 0 }] }`, `wo`: `handL handR aermelL aermelR wange`; `i` = naechster Streifen daneben, `nass: 0` = trocken.
+
+**Requisiten** (`k.prop` und `hold`): `tuerklinke holzkeil pinsel zahnbuerste hammer stab stift paket{dreh, zettel, offen} brett{farbe, quer, dreh} hut klemmbrett{name: 0..1} klopapier{bahn} broetchentuete{offen} handscanner{strahl, piep} handy{schirm} zettel{text} blatt`.
+
+**Effekte** (`k.fx`, Ort als `welt` oder `x, y, ppm`; Laengen in Metern, Start `t0`): `tropfen{hoch, n, takt}` · `platscher{s}` · `spritzwasser{L: [Schrittzeiten], ri: 1|-1|0}` · `sand{hoch, dauer, menge}` · `gischt{s, breit, wind}` · `schneetreiben{wind, dichte, boeen, tiefe: 'hinten'|'vorn'}` (einmal hinter, einmal vor den Figuren).
+
+## Version 4: Türen (`engine/tuer.js`, ab Folge 11)
+`const t = k.tuer({ … })` in jeder Einstellung mit `{ fahrt }`. **Reihenfolge:** erst die Tür, dann `t.figur(…)`, zuletzt `t.davor()` (fliegende Teilchen vor den Figuren). Türmaße in Metern, `welt` = Mitte der Schwelle am Boden.
+
+- **Ort und Bau:** `welt: [x, y, z]`, `blick` (Grad, wohin die Vorderseite schaut, Vorgabe -90 wie bei Figuren), `breite .86 hoehe 2 dicke .04 rahmen .07 tiefe .1`, `fluegel: 2` (1,7 m), `anschlag: 'links'|'rechts'`, `oeffnet: 'aussen'|'innen'` (Vorgabe aussen = nach vorn), `griffHoehe .92` (niedrig, damit die kurzen Arme hinkommen).
+- **Frei oder in der Wand:** ohne Angabe freistehend mit zwei Stützen (`stuetzen: false` = ohne). `freistehend: false` = im Loch einer Kulisse; Loch in Blender etwa 1,00 × 2,07 m, Wandfläche in der Türebene. Im Wasser: `wasser: .45` und `welt.z` = Wasserspiegel - .45 (Ringe, Schaum und Spiegelbild kommen von selbst).
+- **Aussehen:** `farbe: 'rot gruen gelb blau huette wohnung kabine station leuchtturm bauwagen holz'` (eins davon) oder `'#hex'`; `nass 0..1`, `schild: 'ANKLOPFEN'`, `nummer: 14`, `seed`.
+- **Schloss:** `klinke 0..1` (0 = nur Vierkantloch; ohne Angabe 0), `klinke2` (Rückseite), `druck 0..1`, `wackel 0..1`, `leerdreh` (Umdrehungen), `ring 0..1` (schwarzer Ring, verbraucht), `ring2` (Rückseite).
+- **Bewegung:** `auf 0..1` (0 bis 110 Grad), `auf2` (zweiter Flügel), `keil: true`, `spalt 0..1` (Licht unter der Tür). Alle Zahlen auch als Schlüsselbilder.
+- **Anderer Ort:** `hinter: 'fahrtname'` oder `{ fahrt, bei: 0..1 }` oder `{ bild: 'pfad.jpg', horizont: .42, linse: 30 }`; fein: `zoom vor seit dreh weit neigung augen hell weich`. `hinter.nacht: true` = dort gilt dieselbe Nacht (`tint`) wie hier, sonst ist es drüben hell. `schein: '#ffe2b0'`, `scheinKraft`.
+- **Mitbringsel:** `mitbringsel: 'sand'|'schnee'|'wasser'|'blaetter'` oder `{ art, t, dauer, menge }`; beginnt, sobald die Tür aufgeht.
+- **Abläufe:** `T.oeffnen(t, dauer, { von, bis, klinke: false })`, `T.zufallen(t, dauer, { von })` (Aufschlag bei `t + dauer`, dort `k.shake`), `T.ruetteln(t, dauer)`, `T.leerdrehen(t, dauer, mal)`, `T.verbrauchen(t)`, zusammen mit `T.folge(…)` als `lauf:`. Geräusche werden selbst gesetzt: `klinke klinke_ruettelt tuer_auf tuer_zu zisch`.
+- **Figuren:** `t.figur(name, { …wie k.actor, greif: { hand: 'L', an: [[.2, 0], [.6, 1]] } })`: drüben nur in der Öffnung zu sehen, vom Blatt richtig verdeckt. Weg durch die Tür z. B. mit `t.punkt(0, 1.2)` (rechts, hindurch). `t.griff(k)` = Bildpunkt der Klinke (`{ x, y, z, welt }`), `t.griff(k, 'loch')`, `t.blatt(u, z)` = Punkt auf dem Blatt (zum Anklopfen). Zum Greifen neben die Klinke stellen, etwa `[.62, -.4]`, sonst verdeckt der Kopf alles.
+```js
+// Tür in der Wüste: rütteln, öffnen, hindurch, zu, Ring
+const L = T.folge(T.ruetteln(.7, .85), T.oeffnen(2.1, 1.2), T.zufallen(5.4, .8), T.verbrauchen(6.35)); k.shake(6.2, .2, 7);
+const t = k.tuer({ welt: [0, 0, 0], farbe: 'rot', nass: 1, klinke: 1, lauf: L, hinter: 'garten_gt1', mitbringsel: 'sand' });
+t.figur('du12', { welt: [[0, .62, -.4], [2.45, .62, -.4], [3.2, .62, -1.15], [3.7, .1, -1, 'lin'], [5.2, .05, 1.5, 'lin']], blick: [[2.45, 125], [3.2, 170], [3.7, 90]], ruhig: true, legs: [[0, 'stand'], [2.45, 'walk']], greif: { hand: 'L', an: [[.2, 0], [.6, 1], [2.58, 1], [2.95, 0]] } }); t.davor();
+// Tür im Meer
+k.tuer({ welt: [0, 0, -.45], wasser: .45, farbe: 'gruen', nass: 1, klinke: 1, auf: [[1.2, 0], [3.2, .8]], hinter: 'flur_cs1' });
+// Zimmertür in der Wand, nachts, mit Schild, Licht darunter, dann vom Keil offen gehalten
+k.tuer({ welt: [0, 0, 0], freistehend: false, farbe: 'wohnung', schild: 'ANKLOPFEN', klinke: 1, spalt: 1, auf: [[2, 0], [3, .12]], keil: k.t > 3, hinter: 'flur_cs1', schein: '#ffd27a' });
+```
+**Grenzen:** Die Fahrt des anderen Orts muss in `build/fahrten` liegen (nur ihr `fahrt.json` und das `k*.png`); sonst ein Standbild mit `{ bild }` nehmen. Drüben ist es ein gebogenes Bild, keine echte Kulisse: gut für 3 bis 6 m Tiefe, für die Einstellung *nach* dem Durchgehen auf die richtige Kulisse schneiden. Von hinten sieht man durch den leeren Rahmen. Keine Figur in den Schwenkbereich des Blatts stellen (0,86 m).
