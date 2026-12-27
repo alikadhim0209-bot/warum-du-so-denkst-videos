@@ -441,7 +441,7 @@ def saum(h, gap=.009, weit=.035):
     """seated: the waistband of the jeans goes under the shirt and also just past its hem (they passed through each other, the hem looked frayed)"""
     from mathutils.bvhtree import BVHTree; tr, to = h.parts['trousers'], h.parts['top']; n_ = len(tr.data.vertices); E = np.empty(len(tr.data.edges)*2, int); tr.data.edges.foreach_get('vertices', E); E = E.reshape(-1, 2)
     for _ in range(4):
-        sol = [(m, m.show_viewport) for o in (to, tr) for m in o.modifiers if m.type == 'SOLIDIFY']; [setattr(m, 'show_viewport', False) for m, _ in sol]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(to, dg); me = tr.evaluated_get(dg).data; inv = to.matrix_world.inverted() @ tr.matrix_world; mv = np.zeros(n_)
+        sol = [(m, m.show_viewport) for o in (to, tr) for m in o.modifiers if m.type == 'SOLIDIFY' or o is tr and m.type == 'MASK']; [setattr(m, 'show_viewport', False) for m, _ in sol]; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); bv = BVHTree.FromObject(to, dg); me = tr.evaluated_get(dg).data; inv = to.matrix_world.inverted() @ tr.matrix_world; mv = np.zeros(n_)
         for i in range(n_):
             c = inv @ me.vertices[i].co; q, n, _, d = bv.find_nearest(c, weit)
             if q is None: continue
