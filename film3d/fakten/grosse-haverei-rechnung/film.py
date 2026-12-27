@@ -500,9 +500,11 @@ def s8(t):          # the page falls over, the light catches the old line
 def staub(t, c, n=70):
     r = np.random.default_rng(3); P0 = r.uniform(-.25, .25, (n, 3))+np.array(c); V = r.normal(0, .012, (n, 3)); o = teilchen(n, lambda T: (P0+V*T+.006*np.sin(T*1.3+P0*40), V+1e-4, .0007, 1), mat('staub', '#ffe6b8', leucht=.6), 'staub'); o.visible_shadow = False
 # ================================================================= aufgeschnittener Laderaum
-def wasser_mat(N, tint=(.58, .88, .90), deck=.16):
+def wasser_mat(N, tint=(.58, .88, .90), deck=.16, flocken=False):
     class t: pass
-    t.N = N; s = Stoff_('laderaumwasser'); p = s.ort('Position'); z = s.zeit(t, .7); f = s.attr('schaum'); n = s.rausch(p, 3.2, 4, .6, w=z); n2 = s.rausch(p, 1.1, 5, .65, w=z); a = (f*1.3+n2*.7-.72).stufe(0, .35); s.setz(farbe=s.misch(a, '#17474f', '#c3d6da'), rau=.06+a*.5); s.bump(n+n2*.6, .8, .12)
+    t.N = N; s = Stoff_('laderaumwasser'); p = s.ort('Position'); z = s.zeit(t, .7); f = s.attr('schaum'); n = s.rausch(p, 3.2, 4, .6, w=z); n2 = s.rausch(p, 1.1, 5, .65, w=z); hell = '#c3d6da'; h = n+n2*.6; a = (f*1.3+n2*.7-.72).stufe(0, .35)
+    if flocken: fe = s.rausch(p, 4.5, 5, .7, w=z, verz=.8); fk = s.rausch(p, 15., 3, .6, w=z); a = (f*1.1+n2*.6+fe*1.9-1.82).stufe(0, .30); hell = s.misch((fe*1.6+fk*1.2-.95).clamp(), '#3f6a75', '#b4c8cd'); h = h*(1-a*.5)+a*(fe*.6+fk*.35)          # torn foam with water showing through, not a white sheet
+    s.setz(farbe=s.misch(a, '#17474f', hell), rau=.06+a*(.85 if flocken else .5)); s.bump(h, .8, .12)
     q = s.n('BsdfTransparent'); q.inputs[0].default_value = (*tint, 1); m = s.n('MixShader'); s.l((a+deck).clamp(), m.inputs[0]); s.l(q.outputs[0], m.inputs[1]); s.l(s.p.outputs[0], m.inputs[2]); g = s.n('BsdfGlossy'); g.inputs['Roughness'].default_value = .04; fr = s.n('Fresnel'); fr.inputs[0].default_value = 1.33; m2 = s.n('MixShader'); s.l(K(s.nt, fr.outputs[0])*(1-a), m2.inputs[0]); s.l(m.outputs[0], m2.inputs[1]); s.l(g.outputs[0], m2.inputs[2]); s.l(m2.outputs[0], s.out.inputs[0]); return s.m
 def wasserkoerper(m, x0, x1, y0, y1, hoehe, schaum, nx=110, ny=50, front=True, boden=0.):
     """rising water: top surface follows hoehe(X, Y, second); front = closed face at the cut plane"""
@@ -595,8 +597,8 @@ def s5(t):          # low over the water inside: the fire hisses out, then the s
         T = SEK(f); s = max(0, T-Th+.04); q = .10*min(1, max(0, (T-Tw)/(Th-Tw)))+(.9*min(1, s/.22)**2 if s < .22 else .9*(1+.05*math.exp(-(s-.22)*9)*math.sin((s-.22)*34))); u, v, w_ = V0.T; h = (w_+1)/2; x = u*(1+.10*q*np.sin(h*math.pi*.9)); kn = q*(.05*np.sin(u*4+w_*5)+.04*np.sin(v*5-w_*6+u*3)+.03*np.sin(w_*9+u*2)); x = x+kn*(np.abs(u) > .99); y = v*(1+.16*q*np.sin(h*math.pi*.9))-.75*q*h+kn*(np.abs(v) > .99); z = -1+2*h*(1-(.42+.22*u)*q)-.55*q*(1-u*u)*(1-v*v)*(h > .99)-.45*q*h*np.maximum(0, -v)+.05*q*np.sin(u*8+v*5)*h
         wme.vertices.foreach_set('co', (Cw+np.stack([x, y, z], 1)*Gw+0*zr).ravel()); wme.update()
     jedes(weich); hw = lambda T: .10+.24*min(1, max(0, T/1.2))
-    def hoehe(X, Y, T): su = 0.55*np.exp(-((X+3.2-6.4*(T-Ta+.42))/.8)**2)*np.exp(-((Y-2.1)/1.6)**2); return hw(T)+su+.045*np.sin(X*2.1+T*4.2+Y)+.028*np.sin(Y*3.3-T*5.5+X*1.4)+.016*np.sin(X*6.5+Y*4-T*9)
-    wasserkoerper(wasser_mat(t.N, (.20, .38, .40), .45), -5, 5, -1.5, 9, hoehe, lambda X, Y, T: .16+.75*np.exp(-((X+3.0-6.4*(T-Ta+.42))/.9)**2)*np.exp(-((Y-2.1)/1.8)**2)+.35*np.exp(-((T-Ta-.3)/.7)**2)*np.exp(-((Y-2.3)/1.4)**2), 150, 120, False)
+    def hoehe(X, Y, T): su = 0.55*np.exp(-((X+3.2-6.4*(T-Ta+.42))/.8)**2)*np.exp(-((Y-2.1)/1.6)**2); return hw(T)+su*(1+.16*np.sin(X*7.3+Y*4.1-T*17)+.13*np.sin(X*4.7-Y*8.3+T*11)+.08*np.sin(X*15+Y*11-T*23))+.045*np.sin(X*2.1+T*4.2+Y)+.028*np.sin(Y*3.3-T*5.5+X*1.4)+.016*np.sin(X*6.5+Y*4-T*9)
+    wasserkoerper(wasser_mat(t.N, (.20, .38, .40), .45, True), -5, 5, -1.5, 9, hoehe, lambda X, Y, T: .16+.75*np.exp(-((X+3.0-6.4*(T-Ta+.42))/.9)**2)*np.exp(-((Y-2.1)/1.8)**2)+.35*np.exp(-((T-Ta-.3)/.7)**2)*np.exp(-((Y-2.3)/1.4)**2), 150, 120, False)
     F = [(x, y, z, w_, h) for x, y, z, w_, h in ((-1.6, 2.7, .05, .9, 1.3), (-.1, 2.6, .05, 1.3, 1.2), (.75, 2.2, .0, .9, .9), (-.85, 2.15, .0, .8, .8), (1.65, 2.4, .05, .9, 1.2), (-1.25, 2.5, .05, 1.2, 1.9), (-.45, 2.3, .0, 1.1, 1.5), (.45, 2.4, .0, 1.2, 1.8), (1.3, 2.6, .05, 1.1, 2.0), (-.9, 2.9, .3, 1., 2.3), (.9, 2.95, .3, 1., 2.2), (.0, 2.9, .3, .9, 1.9))]; xF = np.array([q[0] for q in F]); st_ = lambda T: np.clip(1-(T-(Ta-.10+(xF+1.3)*.10))/.20, 0, 1)
     db = Bau(); dr_ = np.random.default_rng(6)          # charred cartons and boards under the flames
     for i in range(26): db.kiste((dr_.uniform(.2, .6), dr_.uniform(.08, .3), .03), (dr_.uniform(-1.7, 1.7), dr_.uniform(2.1, 2.9), dr_.uniform(.0, .22)), mat('kohle', '#15110e', .8, relief=.5, korn=20), Matrix.Rotation(dr_.uniform(0, 3), 3, 'Z') @ Matrix.Rotation(dr_.uniform(-.4, .4), 3, 'X'), fase=.005)
