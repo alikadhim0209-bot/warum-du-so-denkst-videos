@@ -1,0 +1,2 @@
+# Kopfüber im Vorgarten: Prüfung
+**27.12., 16:05 Uhr, Übersicht und Tanzvorschau e017efa:** Welt und Bewegung sehr gut. Vor dem Rechnen: zwei fehlende Bilder (9, 10), Polizist anschnallen, Haare hängen nach unten, Hände der Wesen mit Fingern, Hautton von Lorenz gleich, am Schluss alles außen an der Scheibe, Fußspuren, Untertitel nicht auf dem Gesicht, 30 heller. Stärker: Gesicht näher an der Wirkung von Alis Original, ganzer Handstand, Notruf abwechslungsreicher, Blaulicht.

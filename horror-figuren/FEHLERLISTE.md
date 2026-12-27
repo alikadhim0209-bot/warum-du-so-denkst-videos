@@ -42,6 +42,8 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 25. Fotos, Vermisstenbilder und Dias zeigen die echten Figuren, keine gemalten Gesichter.
 
 ## Dinge und Physik
+48. Haare und Kleidung hängen immer nach unten, auch wenn jemand kopfüber hängt. (Eigene Prüfung, Kopfüber)
+49. Polizisten, Beifahrer und Rückbank sind ebenso angeschnallt wie die Hauptfigur. (gehört zu 28)
 26. Kabel, Schnüre und Riemen liegen auf, nie im Tisch, im Handy oder im Körper.
 27. Seile sind richtig gebunden: ein durchgehendes Seil, saubere Windungen, sichtbarer Knoten, straff beim Ziehen. (Standort: „Seil war nicht richtig gebunden bei ihr am Ende“)
 28. Im Auto sind alle angeschnallt, in jeder Einstellung. (Standort: „sie ist im Auto nicht angeschnallt“)
@@ -56,7 +58,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 35. **Die Welt zeigen, nicht nur Gesichter:** halbe Laufzeit weit oder halbweit, nie zwei Nahaufnahmen hintereinander, jeder Ort beginnt weit.
 36. Umgebung detailreich: Häuser, Wald, Straße, Zimmer, Geräte. Keine Kegelbäume, keine glatten Klötze.
 37. Schatten hat dieselbe Form wie die Figur.
-38. Untertitel animiert, Wort für Wort, gut lesbar, verdecken kein Gesicht und nichts Wichtiges.
+38. Untertitel animiert, Wort für Wort, gut lesbar, verdecken kein Gesicht und nichts Wichtiges, auch kein Monstergesicht im Schreckmoment.
 39. Keine Standbilder, kein schwarzes Schlussbild, hell genug fürs Handy.
 
 ## Ton
