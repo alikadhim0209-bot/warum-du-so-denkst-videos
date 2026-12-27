@@ -77,3 +77,9 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 46. Das Ende ist gruselig, nie lahm.
 47. Alte Videos neu bauen: Original zuerst ganz ansehen und nah dran bleiben.
 54. Logik-Durchgang vor dem Zeigen: Tabelle je Einstellung, wer wo ist, steht oder sitzt, was er in der Hand hat, Kleidung, Türen, Fenster, Tiere, Autos. Zwischen zwei Einstellungen springt nichts: Wer steht, steht danach noch, oder man sieht, wie er sich setzt. Abstände bleiben (wer durch einen Tisch getrennt ist, steht nicht plötzlich daneben). Jeder Weg hinaus oder hinein ist zu sehen. Was eine Regel oder ein Satz sagt, darf das Bild nicht widerlegen. Eine Jacke behält ihre Farbe auch im Dunkeln erkennbar. (Ali, 27.12., Nachahmer: „kuck die normal Fehler an. Sachen die unlobische machen ne komplette Analyse“)
+55. **WICHTIG: Man darf nicht erkennen, dass es KI ist.** Menschen, Hände, Gegenstände, Erde und Bewegungen sehen echt und natürlich aus. (Ali, 27.12., Beerdigung: „Das muss alles natürlich aussehen. […] man darf ich erkennt, dass es überhaupt KI ist“) Das heißt im Bild:
+   - Gegenstände hält man, wie ein Mensch sie hält: Funkgerät und Handy aufrecht, Antenne nach oben und weg vom Gesicht, Daumen vorn, Finger herum. Greifen, tragen, ablegen und loslassen sieht man.
+   - Menschen im Hintergrund stehen nie starr: Atmen, Blinzeln, Gewicht verlagern, kleine Gesten, jeder anders und nicht gleichzeitig. Keine ruckartigen, keine gleichförmigen Bewegungen.
+   - Erde, Sand, Schnee: viele Korngrößen, feuchte und trockene Stellen, unebene Kanten, weiche Übergänge. Keine Fleckenmuster, keine eckigen Brocken, keine glatten Blöcke. Beim Aufprall zerfällt, rutscht und staubt sie und häuft sich sichtbar an.
+   - Pfützen sind flach und spiegeln, Bahnen haben Gleise, Deckel haben kein Loch. Nichts schwebt.
+   - Die KI-Kennzeichnung beim Hochladen bleibt trotzdem immer an.

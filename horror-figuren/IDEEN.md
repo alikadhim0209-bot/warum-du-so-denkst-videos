@@ -24,6 +24,8 @@ Stand 27.12., 19:55 Uhr: 1, 3 und 4 fertig (4 „Du liegst in deinem Sarg. Und j
 
 Nachahmer, 27.12., 20 Uhr: Ali findet ihn „ganz gut“, will aber alle Fehler und Unlogisches raus (ganze Analyse). Läuft in claude/kurz-nachahmer, 14 Fundstellen geschickt. Kein Ja zum Einplanen. Zweite Fassung, Alis Original (1:20) eins zu eins im neuen Stil: erst beginnen, wenn Ali es der Zentrale bestätigt.
 
+Beerdigung, 27.12., 20 Uhr: Ali will viele kleine Fehler behoben, Funkgeräte richtig gehalten, echte Erde, natürliche Menschen. 19 Fundstellen geschickt, läuft in claude/kurz-eigenesgrab. Kein Ja zum Einplanen. „Ihr Onkel isst nichts“: gültig ist jetzt `5b96fc55f2df7769f781c1dfc26a3a796ed874cc/horror-figuren/gast.mp4` (Lampen flackern nicht mehr schnell).
+
 ## Warteliste, in dieser Reihenfolge
 **SCP ist wieder frei (Ali, 27.12. mittags, Antwort auf die Frage im Horror-Chat: „SCP-Filme weiterbauen“):** Nummer 1 bis 5 ab 17:10 Uhr starten, zuerst SCP-173, Quelle und Autor in jede Beschreibung. SCP-096 wird nach Alis Durchsicht verbessert (Liste: `pruefung/scp096-ali.md`), danach zuerst Ali zeigen. Der Mast im Wald behält sein eigenes Monster und wird seit dem 27.12. nach Alis Liste verbessert (`pruefung/mast-ali.md`). **„Entweder, oder“ bekommt eine neue, längere Fassung** nach Alis Auftrag (`pruefung/entweder-ali.md`, Drehbuch `buecher/entweder-neu.md`). **„Seit 5 Tagen vermisst“ (standort)** wird nach `pruefung/standort-ali.md` verbessert.
 
