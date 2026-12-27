@@ -239,3 +239,14 @@ Ali: „WICHTIG: Alle Videos, die noch nicht online sind, verbessern, so dass di
 8. Kein abgehackter Satz, kein Sprung in der Musik, nur ElevenLabs.
 
 Bessere Fassungen dem Büro mit festem Link melden. In Metricool nichts selbst tauschen.
+
+## Aus Alis Fehlerliste vom 28.12. (für jedes neue Video)
+
+- Tonspitze höchstens −1 dBTP, gemessen an der fertigen Datei (`ffmpeg -i VIDEO -vn -af ebur128=peak=true -f null -`).
+- Untertitel, Karten und Aufruf verdecken nie Hände, Wunden, Schilder, Handys oder Zahlen. Bei der Wahl bleibt genau das frei, worüber entschieden wird.
+- Zahl im Bild und gesprochene Zahl stimmen überein. Schrift entsteht nur unter dem Stift.
+- Die Handlung passiert genau beim Wort dazu. Kleidung, Gegenstände und Hände sind vor und nach dem Schnitt gleich.
+- Keine abgebrochenen Laute, keine doppelten Vokale, kein Tonloch, kein schwarzes erstes Bild.
+- Nichts Wichtiges ist angeschnitten, kein Gegenstand geht durch Finger. Kleine Gegenstände erkennt man auf den ersten Blick.
+
+Zahlen des Kanals: Am besten liefen Katze und Schulglocke (2.920) und Aufhocker (1.052). Nicht liefen englische Videos und dieselben Videos wie bei Horror Stories. Also nur Deutsch und eigene Geschichten, Wahl oder Gefahr bis Sekunde 5.
