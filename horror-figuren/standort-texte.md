@@ -26,7 +26,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Titelbild, ohne Text**
 1. `titelbilder/standort-1.jpg`: das Handy über dem schwarzen See, „Noch 3 m“, davor steigen Blasen auf (verrät nichts vom Schluss)
-2. `titelbilder/standort-2.jpg`: Karin starrt in die Kamera, hinter ihr steht Holger (stärkster Schreck, verrät das Monster, aber nicht die Täterin)
+2. `titelbilder/standort-2.jpg`: Karin starrt in die Kamera, hinter ihr steht Holger (stärkster Schreck, verrät das Monster, aber nicht die Täterin). **Empfehlung (27.12., beide Bilder neu gerechnet)**
 
 ## Alles Erzählte im Bild (Sekunde)
 - 0.0 s: Blauer Punkt, dann das Handy auf dem Tisch
