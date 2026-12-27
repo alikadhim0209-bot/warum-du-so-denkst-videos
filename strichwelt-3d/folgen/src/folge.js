@@ -59,7 +59,7 @@ export function folge(R, plan, szenen) {
   const fertig = new Map();
   const hole = (s) => {
     if (!fertig.has(s.id)) {
-      if (fertig.size > 2) { const [k, a] = fertig.entries().next().value; a.scene.traverse((m) => { m.geometry?.dispose?.(); for (const q of [m.material].flat()) if (q) { q.map?.dispose?.(); q.dispose?.(); } }); fertig.delete(k); }
+      if (fertig.size > (S.some((q) => q.felder) ? 6 : 2)) { const [k, a] = fertig.entries().next().value; a.scene.traverse((m) => { m.geometry?.dispose?.(); for (const q of [m.material].flat()) if (q) { q.map?.dispose?.(); q.dispose?.(); } }); fertig.delete(k); }
       fertig.set(s.id, s.bau(R, plan, s));
     }
     return fertig.get(s.id);
@@ -67,7 +67,10 @@ export function folge(R, plan, szenen) {
   return {
     duration: plan.dauer, S,
     // Liste [{szene, alpha, dx, dy, zieh}] der zu mischenden Bilder
-    frames(t) {
+    frames(t) { return this.bilder(t).flatMap((b) => (b.szene.felder ? b.szene.felder.map((q, i) => ({ ...b, szene: { ...q, id: b.szene.id + '/' + i, ab: b.szene.ab, bis: b.szene.bis }, feld: q.feld })) : [b])); },
+    // Zeichnung ueber dem Bild (Balken, Alter, Trennlinien): szene.ueber(ctx, t, breite, hoehe)
+    ueber(x, t, B, H) { const s = S.find((q) => t < q.bis) || S[S.length - 1]; if (s.ueber) s.ueber(x, t, B, H); },
+    bilder(t) {
       let i = S.findIndex((s) => t < s.bis); if (i < 0) i = S.length - 1;
       const s = S[i], n = S[i + 1], bild = (q, o = {}) => ({ szene: q, alpha: 1, dx: 0, dy: 0, zieh: 0, ...o });
       // Uebergang liegt mittig auf der Schnittstelle
