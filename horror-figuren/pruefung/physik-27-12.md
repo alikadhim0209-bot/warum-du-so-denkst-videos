@@ -28,3 +28,12 @@ Ali: „Die sollen das auch bitte umsetzen für die Videos, die noch nicht gepla
 Ebenfalls mitprüfen: im Auto angeschnallt, Seile richtig gebunden, Spiegelbilder gehen mit.
 
 **Fertige Filme ohne neue Bilder:** `film/herz_dazu.py` legt auf die alten, tiefen Herzschläge die handytauglichen drauf (Rezept aus `ton-neu/rezepte/`), Bild bleibt gleich. Danach `herzpruefe.py`, `schreckton.py pruefe` und Mitschrift.
+
+**Weiter am 27.12. abends (Bild je Sekunde und Handstellen groß angesehen, überall blieb das Bild, nur der Herzschlag ist jetzt auf dem Handy hörbar, Dateien in Metricool getauscht und Größe bestätigt):**
+- Leuchtturm Teil 1 bis 3 und ganz (31.12., 1.1.)
+- Drei Personen im Aufzug, Fotoautomat (1.1.)
+- Zimmer 9 Teil 1 bis 3 und ganz (2.1., 3.1.). Teil 1 hatte gar keinen Herzschlag, dort und am laufenden Wasserhahn ist er neu dazugekommen.
+- Grab zwölf (3.1.)
+- Klassentreffen: fünf Szenen werden neu gebaut (Klinke, Weinglas, Kragen, Schrank, Kellertür), Kragen, Schrank und Kellertür sind freigegeben.
+
+Bei gekürzten Filmen passen die Zeiten im Tonrezept nicht mehr, vorher per Tonvergleich umrechnen (Aufzug: 5,454 s früher, Grab zwölf: 1,498 s früher). In `film/herz_dazu.py`: `ZIEL=16 DECKEL=-17` für laute Stellen, achte Zahl im Rezept = 1 für eine neue Stelle ohne alten Schlag.

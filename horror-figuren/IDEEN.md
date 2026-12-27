@@ -13,11 +13,11 @@
 
 | Nr. | Film | Kennwort | Vorlage |
 |---|---|---|---|
-| 1 | Der Nachahmer sitzt auf deinem Platz | nachahmer | Datei von Ali, 1:20, `vorlagen/nachahmer-original.mp4` |
+| 1 | Der Nachahmer sitzt auf deinem Platz | nachahmer | Datei von Ali, 1:20, `vorlagen/nachahmer-original.mp4` | **27.12. abends fertig, bei Ali zum Ansehen**
 | 2 | Kopfüber im Vorgarten | kopfueber | Alis Video AaCywEvAot8, 3:20, `static.metricool.com/planner/202612/8356396-file-2133650481109965472.mp4` |
 | 3 | Das erste Essen bei ihrer Familie | gast | TikTok @signalost0, 7720011730667048231 (nur als Idee, eigene Geschichte, Figuren und Texte) |
 | 4 | Du wachst auf deiner eigenen Beerdigung auf | eigenesgrab | TikTok @signalost0, 7722911889096772897 (nur als Idee, eigene Geschichte, Figuren und Texte) |
-| 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` |
+| 5 | Papa, warum siehst du so aus? (lang) | halbpapa | Alis Video rWkNR2M-Qq0, 7:54, `static.metricool.com/planner/202612/8356396-file-16631574185792777679.mp4` | **27.12. abends gestartet, claude/langfilm-halbpapa**
 | 6 | Hol mich ab / „Warum sieht Papa so aus“ (lang) | holmichab | Alis Video QyDu9DB_cBY, 10:58, `static.metricool.com/planner/202612/8356396-file-2799176848552614549.mp4` |
 
 Stand 27.12., 18:20 Uhr: 1 und 2 rechnen, 3 (session_01SHYkbggvUFiq9dzccN4eZ5) und 4 (session_01SHYkbgahReKGFyAhsKqmLj) seit 17:11 Uhr im Bau, 5 und 6 warten auf einen freien Platz (Bücher und Stimmen fertig). Mast im Wald und SCP-096 sind fertig und warten auf Alis Urteil.
