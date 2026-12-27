@@ -173,6 +173,12 @@ def vater():
     for t in f.teile['kleidung'][-6:]:
         V = t.V; m = np.asarray(t.T); c = V[m].mean(1); w = np.arctan2(c[:, 2], c[:, 0]); fetz = hy - .75 + .42*np.sin(w*7 + 1) + .26*np.sin(w*17); weg = (c[:, 1] < fetz) & (c[:, 1] < hy + .2) & (c[:, 1] > hy - 2.8) & (np.ptp(V[:, 1]) > 1.2)
         if weg.any() and not weg.all() and V[:, 1].min() > f.V[:, 1].min() + 5.0: t.T = m[~weg]
+    ya, yb = hy - .35, f.g('Spine2')[1]; al = np.vstack([t.V for t in f.teile['kleidung'][-6:] if np.ptp(t.V[:, 1]) > 1.2]); rumpf = al[(abs(al[:, 0]) < 1.5)]
+    def breit(y): q = abs(rumpf[abs(rumpf[:, 1] - y) < .15][:, 0]); return np.percentile(q, 97) if len(q) > 8 else 1.
+    oben, unten = breit(yb) * .97, breit(ya) * .97
+    for t in f.teile['kleidung'][-6:]:   # die Jacke haengt gerade herunter, statt sich an die Taille zu legen
+        V = t.V; k = np.clip((V[:, 1] - ya) / (yb - ya), 0, 1); m = (V[:, 1] > ya) & (V[:, 1] < yb) & (abs(V[:, 0]) < 1.5)
+        soll = unten + (oben - unten) * k; ist = np.array([breit(y) if q else 1. for y, q in zip(V[:, 1], m)]); fx = np.where(m, np.maximum(1, soll / ist), 1.); V[:, 0] *= fx
     f.fertig(AUS + 'vater.glb')
 
 ALLE = dict(du=du, mutter=mutter, bruder=bruder, nichte=nichte, pfarrer=pfarrer, vater=vater, g1=g1, g2=g2, g3=g3, g4=g4, g5=g5, g6=g6, t1=t1, t2=t2, t3=t3, t4=t4, blaeser=blaeser)

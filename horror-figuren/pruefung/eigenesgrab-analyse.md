@@ -1,0 +1,73 @@
+# eigenesgrab: Analyse der ersten Fassung (067449a) und Stand der neuen
+
+Grundlage: FEHLERLISTE Nr. 54 (Logik) und 55 (natürlich). Geprüft an Einzelbildern vom Anfang und Ende der Einstellungen bis 98 s, an den bewegten Proben und durch Messen aller Schirme.
+Stand: **nur Proben gerechnet, der ganze Film noch nicht.** Nichts hochgeladen, nichts eingeplant.
+
+## Wer ist wo und was hält er
+
+| Zeit | Einstellung | Lena | Mutter | Bruder | Mädchen | Funkgeräte | Übrige |
+|---|---|---|---|---|---|---|---|
+| 0–8 | Friedhof, zum Sarg hinab | liegt im offenen Sarg, Hände auf dem Bauch | steht am Sarg, Hand auf der Brust | neben ihr, Schirm | noch nicht im Bild | – | Gäste mit Schirmen, Bläser |
+| 8–11,5 | Lena, dann Trauernde | gelähmt, nur Augen und Atem | wie zuvor | wie zuvor | – | – | wie zuvor |
+| 11,5–14 | Blick aus dem Sarg | – | beugt sich vor, blauer Finger | weint, Schirm | – | – | Schirme ringsum |
+| 14–17 | Mutter am Sargrand | liegt | kniet, Hände am Rand | steht | – | – | – |
+| 17–28,9 | Brief | liegt | steht, hält den Brief mit zwei Händen, faltet ihn | steht, Schirm | – | – | Gast davor |
+| 29–33,5 | Brief verschwindet | liegt | steckt ihn in den Ausschnitt, Hände leer | steht | – | – | – |
+| 33,5–39,5 | Mädchen kommt | liegt | steht | steht | geht durch die Gasse zum Sarg | eines in jeder Hand, aufrecht | Gäste weichen |
+| 39,5–42,9 | Hineinlegen | rechte Hand offen | – | Beine sichtbar | kniet, legt eines in Lenas Hand, lässt los | eines bei Lena, eines beim Mädchen | – |
+| 43–45,2 | Hand zuckt | hält das Gerät, Finger herum | – | – | – | Antenne oben | – |
+| 45,2–49,5 | Mädchen, Mutter | liegt | steht hinter dem Mädchen | steht | kniet, eines in der Hand | wie zuvor | – |
+| 49,6–54 | Deckel zu, von innen | – | steht | steht | – | – | Träger schieben den Deckel |
+| 54–56,3 | Schraube | – | steht hinten | – | – | – | Bestatter dreht |
+| 56,4–72 | Hinablassen | im Sarg, Gerät in der Hand | oben | oben | oben, eines | wie zuvor | Träger an vier Seilen |
+| 72,9–78,3 | Zuschaufeln | im Sarg | oben | oben | am Rand, eines | wie zuvor | ein Schaufler |
+| 78,3–86,5 | Aufwachen, Hämmern | legt das Gerät sichtbar auf die Brust, zwei Fäuste | – | – | – | eines auf der Brust | – |
+| 86,6–91,2 | Alle gehen | – | steht hinter dem Mädchen | geht mit Schirm | am Hügel, Gerät am Ohr | wie zuvor | gehen den Weg hinunter |
+| 91,2–95,5 | Gerät weggenommen | – | nimmt es, dann am Mund | geht weiter | Hände leer | eines bei der Mutter | – |
+| 95,6–114 | Klopfen von unten | klopft mit rechts, Gerät auf der Brust | – | – | – | auf der Brust | – |
+| 114–118 | Hand von unten | liegt | – | – | – | auf der Brust | Hand des Vaters |
+| 118–126,5 | Vater | wie zuvor | – | – | – | auf der Brust | Vater kniet in seinem eigenen Sarg |
+
+## Die 19 Punkte
+
+| Nr. | Behoben | Womit geprüft |
+|---|---|---|
+| 1 | Geräte aufrecht, Antenne nach oben, Finger herum, Arme locker, eines wird hingehalten; Ausschnitt tiefer, damit Untertitel die Hände freilassen | Probe |
+| 2 | Tragen, Ablegen, Loslassen einzeln sichtbar; zweites Gerät aufrecht in der anderen Hand | Probe |
+| 3 | Kamera gedreht, ganzes Gerät mit Antenne oben, vier Finger am Rand. Der Daumen liegt auf der Rückseite und ist nicht zu sehen | Probe |
+| 4 | Gerät wird sichtbar auf die Brust gelegt und bleibt dort bis zum Schluss | Standbilder |
+| 5 | Zwei geschlossene Fäuste, abwechselnd oben, keine mehr grau gegen grün. Die vordere ist heller beleuchtet | Probe |
+| 6 | Fünf Finger, tiefer angesetzt, weiter vom Gesicht weg, Gerät und Antenne frei; Federn statt Plättchen | Probe |
+| 7 | Finger am Flügel, Flügel dreht sich sichtbar | Einzelbilder |
+| 8 | Schaufler, Schaufel, Klumpen vieler Größen, Krümel, Staub; Deckel verschwindet Schaufel für Schaufel | Probe |
+| 9 | Neue Erde, weiche Schichten, unebene Oberkante, eingebettete Steine | Probe |
+| 10 | Lockerer Hügel mit Brocken und Kranz. Schaufelspuren sind kaum zu erkennen | Probe |
+| 11 | Atmen, Blinzeln, Gewicht verlagern, Blicke, Tränen wischen, jeder zu anderer Zeit; Schirme wippen leicht | zwei Proben |
+| 12 | Zwei kurze Einstellungen: weit, dann hinter den Gehenden auf dem nassen Weg | Probe |
+| 13 | Bahn weggelassen; Pfützen flach mit Regenringen | Standbilder |
+| 14 | Deckel schiebt sich von der Seite zu, der Spalt wird schmaler | Probe |
+| 15 | Deckel, Schrauben und Kreuz oben sichtbar, nur die Seite ist offen | Standbilder |
+| 16 | Schwarze Nasenstriche entfernt. Der graue Ton an Stirn und Haaransatz kam von fehlendem Licht, das Umgebungslicht im Sarg ist angepasst | Standbilder |
+| 17 | Vater kniet in seinem Sarg, alte Jacke mit zerfetztem Saum, kein Loch | Probe |
+| 18 | Licht blasser, Haut und Stoff erkennbar | Standbilder |
+| 19 | **offen**: Mitschrift Wort für Wort erst am fertigen Film | – |
+
+## Zusätzlich selbst gefunden und behoben
+
+- Der Schirm eines Gastes sprang (bis etwa 14 cm in einer Sechstelsekunde), ein zweiter kippte schief. Nachgemessen: beide ruhig.
+- Haut schaute durch Hosenbeine (Bestatter an der Schraube, Bruder).
+- Die Mutter fehlte am Grab, als alle gehen, und stand gleich darauf hinter dem Mädchen. Jetzt steht sie vorher schon dort.
+- Die Berge endeten seitlich mit einer senkrechten Kante; am Himmel war eine Naht.
+- Krümel im Sarg sahen aus wie kleine Bälle mit schwarzem Rand.
+
+## Bewusst gelassen
+
+- Gezeichneter Stil mit Umrisslinien, weil alle Filme der Reihe so aussehen.
+- Schreckzeiten 53,15 / 92,37 / 115,67 und alle Stimmen unverändert.
+
+## Noch offen
+
+- Hand von unten: Beim Schließen kommt der Zeigefinger dem Kinn sehr nahe, im Bild berühren sie sich fast.
+- Nach der letzten Lichtänderung im Sarg sind nur die Proben 5, 6, 9 und 17 neu gerechnet, die übrigen Sargbilder an vier Standbildern geprüft.
+- Einstellungen ab 98 s nur an einzelnen Bildern und den Proben geprüft, nicht jede am Anfang und Ende.
+- Ton, Standbilder über die ganze Länge und Mitschrift erst nach dem Rechnen des ganzen Films.
