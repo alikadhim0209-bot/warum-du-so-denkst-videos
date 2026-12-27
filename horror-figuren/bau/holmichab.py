@@ -3,11 +3,12 @@ Aufruf: MH_DATA=<ordner> python3 bau/holmichab.py [jule papa kopie fahrer]  ->  
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figur import *
 import figur, koepfe
+from scipy.spatial import cKDTree
 from stoffe_holmichab import *
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/hm-'); D = np.radians
-ASPH, ASPH2 = '#3a3f45', '#23272c'
+ASPH, ASPH2 = '#4a4b4c', '#2b2c2e'
 def reg(n, g, s, f, **w): koepfe.KOEPFE[n] = koepfe.k(g, s, f, **w)
-reg('hm.jule', dict(kopf=[('rund', .55), ('breit', .22)], kiefer=[('weich', .5), ('breit', .25)], augen=[('gross', .55), ('haengend', .16)], nase=[('stups', .62)], mund=[('voll', .42)], ohr=[('klein', .5)], wange=[('pausbacken', .40)], koerper=[('v', .22)]),
+reg('hm.jule', dict(kopf=[('rund', .55), ('breit', .22)], kiefer=[('weich', .5), ('breit', .25)], augen=[('gross', .55), ('haengend', .16)], nase=[('stups', .62)], mund=[('voll', .42)], ohr=[('klein', .5)], wange=[('pausbacken', .40)], koerper=[]),
     dict(jung=1, form='normal', brauen=0, braue='#8a4422', lidform='rund', nase='fluegel', wimpern=3, falten=0, ecken=0, kinn=0, unter=.008, ringe=0, stirn=0), dict(haut='#efc9b0', lippe='#c0716a', wange='#e59a86', ringstark=.85, ring='#7d5870', nagel='#2b3a35', nagelrand='#2b3a35'), augen=dict(rp=.15, ri=.45, iris='#5f8f5c', rand='#26402a'))
 _papa = dict(kopf=[('hager', .85), ('lang', .55)], stirn=[('hoch', .35)], kiefer=[('lang', .45), ('kantig', .25)], augen=[('mittel', .9), ('tief', .45), ('haengend', .30)], nase=[('lang', .55), ('schmal', .25), ('haken', .22)], mund=[('duenn', .45), ('breit', .25)], ohr=[('gross', .55), ('lang', .45)], wange=[('hohl', .75)], koerper=[('schmal', .55)])
 SP = dict(form='normal', brauen=0, braue='#77736e', lidform='haengend', nase='fluegel', falten=0, ecken=0, kinn=0, unter=.010, ringe=0, stirn=0)
@@ -16,7 +17,7 @@ reg('hm.papa', _papa, SP, FP, augen=AP)
 MASKE = dict(haut='#d3a78c', lippe='#a5645a', wange='#c98a74', ringstark=.55, ring='#5d4a4a', nagel='#14161a', nagelrand='#0c0d10')
 reg('hm.fahrer', _papa, SP, MASKE, augen=dict(rp=.09, ri=.38, iris='#86a0ad', rand='#33434c', weiss='#e8e1d2'))
 reg('hm.kopie', {**_papa, 'kopf': [('hager', 1.35), ('lang', 1.0), ('schmal', .8)], 'wange': [('hohl', 1.4)], 'mund': [('breit', 1.0), ('duenn', .4)]}, SP, MASKE, augen=dict(rp=.07, ri=.30, iris='#cdd4cf', rand='#50584f', weiss='#d9d2bd'), mund=dict(zahn='#d3c9a6', gross=1.25))
-MP = dict(gender=1, age=.74, muscle=.42, weight=.24, height=.62); MJ = dict(gender=0, age=.45, muscle=.52, weight=.66, height=.50)
+MP = dict(gender=1, age=.74, muscle=.42, weight=.24, height=.62); MJ = dict(gender=0, age=.45, muscle=.30, weight=.55, height=.50)
 
 def achse(f):
     ha, el = f.g('LeftHand'), f.g('LeftForeArm'); ax = ha - el; L = np.linalg.norm(ax); ax /= L; q = lambda P: np.stack([abs(P[:, 0]), P[:, 1], P[:, 2]], 1) - el
@@ -82,11 +83,29 @@ def zopfhaar(f):
 def piercing(f):
     I, B = anheften([(.085, 6.515), (.095, 6.47)]); P = (f.V[I]*B[..., None]).sum(1); N = (f.Nk[I]*B[..., None]).sum(1); N /= np.linalg.norm(N, axis=1, keepdims=True); c = P.mean(0) + N[0]*.012; w = np.linspace(0, 2*np.pi, 25); a = np.array([0, 1., 0]); X = c + np.outer(np.cos(w)*.050, a) + np.outer(np.sin(w)*.050, N[0]); v, t, c_ = rohr(X, .0125, '#c9ced6', 7); k = {q: v_[I[0][0]] for q, v_ in f.M.items()}
     f.dazu('ring', Teil(v, t, c_, np.tile(f.nur('Head'), (len(v), 1)), {q: np.tile(x, (len(v), 1)) for q, x in k.items() if np.abs(x).max() > 1e-4}, kante=.25))
+def faellt(f, weit=.30, saum=.24):
+    """Stoff faellt gerade: Rumpf senkrecht von der weitesten Stelle herab, Aermel als lockere Roehre mit Falten statt Koerperform"""
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f)
+    Lo = np.linalg.norm(f.g('LeftArm') - f.g('LeftForeArm'))
+    def form(P):
+        P = P.copy(); a, r = ar(P), aw(P); sa = (a + Lo)/(Lo + Lg); rumpf = np.clip((r - .85)/.35, 0, 1); q = P[:, [0, 2]] - [0, mz]; w = np.arctan2(q[:, 0], q[:, 1]); R = np.hypot(*q.T); oben = ny - .55; ziel = R.copy()
+        from scipy.ndimage import map_coordinates, gaussian_filter
+        sx = abs(f.g('LeftArm')[0]); m = (r > .95) & (P[:, 1] < ny - .2) & (abs(P[:, 0]) < sx*.98) ; pm = np.where(m & (P[:, 1] < ny - .35 - .85*np.clip((abs(np.sin(w)) - .45)/.4, 0, 1)))[0]; nb, nv = 36, 30; hu = ny - hy + 1.2; wi = ((w + np.pi)/(2*np.pi)*nb).astype(int) % nb; yi = np.clip(((ny - P[:, 1])/hu*nv).astype(int), 0, nv - 1); H = np.zeros((nb, nv)); np.maximum.at(H, (wi[pm], yi[pm]), R[pm])
+        H = np.maximum.accumulate(H, 1); H = gaussian_filter(H, (1.3, 1.6), mode=('wrap', 'nearest'))
+        z = map_coordinates(np.pad(H, ((2, 2), (0, 0)), mode='wrap'), [((w + np.pi)/(2*np.pi)*nb + 1.5), np.clip((ny - P[:, 1])/hu*nv - .5, 0, nv - 1)], order=1, mode='nearest'); k = np.clip((ny - .8 - P[:, 1])/.9, 0, 1)*rumpf; k = k*k*(3 - 2*k); ziel = R*(1 - k) + np.maximum(z, R*1.0)*k; f_ = (ziel/np.maximum(R, 1e-6))[:, None]; P[:, [0, 2]] = q*f_ + [0, mz]
+        # Aermel: gleichmaessig rund, wird zur Hand hin schmaler, Stauchfalten in der Ellenbeuge und ueber dem Buendchen
+        sd = np.sign(P[:, 0]); arm = np.clip((a + Lo - .10)/.70, 0, 1)*(1 - rumpf); A = np.stack([f.g('LeftArm')*[1, 1, 1], f.g('LeftForeArm'), f.g('LeftHand')]); X = P*np.stack([sd, 1 + 0*sd, 1 + 0*sd], 1)
+        def nah(X):
+            b = None
+            for i in (0, 1): d = A[i+1] - A[i]; u = np.clip((X - A[i]) @ d/(d @ d), 0, 1); c = A[i] + np.outer(u, d); e = np.linalg.norm(X - c, axis=1); b = (c, e) if b is None else (np.where((e < b[1])[:, None], c, b[0]), np.minimum(e, b[1]))
+            return b
+        c, e = nah(X); soll = np.interp(sa, [0, .25, .5, .85, 1], [weit + .14, weit + .06, weit + .02, saum + .03, saum]); e2 = e*(1 - arm*.86) + soll*arm*.86; X = c + (X - c)*(e2/np.maximum(e, 1e-6))[:, None]; return X*np.stack([sd, 1 + 0*sd, 1 + 0*sd], 1)
+    return form
 def parka(f, F='#33543b'):
     hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]; ar, aw, Lg = achse(f); unt = .12
     def j(V): a = ab_(f, 'ForeArm', 'Hand', ab=.4) > 0; vo = V[:, 2] > mz + .1; return mn(ab_(f, *RUMPF, ab=.4), V[:, 1] - hy + unt, np.where(a, Lg - .06 - ar(V), 9), (np.sqrt((V[:, 0]/.72)**2 + (np.clip(ny + .30 - V[:, 1], 0, 9)/np.where(vo, .44, .26))**2) - 1)*.5)
     vorn = lambda P: (P[:, 2] > mz + .1) & (aw(P) > .95); tx, ty = .92, hy - .75; ta = lambda P: np.maximum(abs(abs(P[:, 0]) - tx)/.40, abs(P[:, 1] - ty)/.42); bt = lambda P: np.maximum(abs(abs(P[:, 0]) - .80)/.32, abs(P[:, 1] - ny + 1.55)/.30); bund = lambda P: np.exp(-((P[:, 1] - hy - .95)/.07)**2)*(aw(P) > .95)
-    q = stoffz(f, j, lambda P: .17 + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.12, polster=lambda P, N: .035*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3)) - .07*bund(P) + np.where(aw(P) < 1., .050*np.sin(ar(P)*6.2 + 1.7*np.sin(P[:, 1]*4))*np.exp(-(ar(P)/1.1)**2), 0) + .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
+    q = stoffz(f, j, lambda P: .17 + .10*np.clip((hy + 1.4 - P[:, 1])/2, 0, 1), F, n=2, gl=8, dick=.08, form=faellt(f), polster=lambda P, N: .022*np.sin(P[:, 1]*3.0 + 2.2*np.sin(P[:, 0]*2.3))*(aw(P) > 1) + .014*np.sin(P[:, 0]*4.2 + 1.2*np.sin(P[:, 1]*1.5))*np.clip((ny - .9 - P[:, 1])/1.5, 0, 1)*(aw(P) > 1) - .07*bund(P) + np.where(aw(P) < 1., .030*np.sin(ar(P)*9.5 + 1.3*np.sin(P[:, 2]*7))*(np.exp(-(ar(P)/.75)**2) + .8*np.exp(-((ar(P) - Lg + .35)/.35)**2) + .4*np.exp(-((ar(P) + 1.5)/.4)**2)), 0) + .040*(ta(P) < 1)*vorn(P) + .030*(bt(P) < 1)*vorn(P) + .03*np.exp(-((P[:, 0] - .04)/.15)**8)*vorn(P),
         ton=lambda P: (1 - .32*bund(P))*(1 - .32*((abs(ta(P) - 1) < .06) & vorn(P)))*(1 - .30*((abs(bt(P) - 1) < .07) & vorn(P)))*(1 - .25*(vorn(P) & (abs(P[:, 1] - ty - .26) < .02) & (ta(P) < 1)))*(1 - .24*(vorn(P) & (abs(abs(P[:, 0] - .04) - .16) < .018)))*(1 - .10*np.clip(np.sin(P[:, 0]*3.1 + 1)*np.sin(P[:, 1]*2.3), 0, 1)))
     P = q.V; q.C[(aw(P) < 1.) & (ar(P) > Lg - .42)] *= .72
     L = [knopf(aussen(f, .05, y, 1, .012, [q]), .062, '#8d8a7c') for y in np.arange(hy + .55, ny - .5, .62)] + [knopf(aussen(f, s*.80, ny - 1.40, 1, .012, [q]), .045, '#8d8a7c') for s in (1, -1)]
@@ -95,13 +114,13 @@ def parka(f, F='#33543b'):
     for j_ in range(m):
         u = j_/(m - 1); y = y0 + (y1 - y0)*u
         for i in range(n):
-            a = 2*np.pi*i/n; r0 = np.percentile(r[abs((w - a + np.pi) % (2*np.pi) - np.pi) < .28], 85) + .03; el = 1/np.sqrt((np.sin(a)/2.18)**2 + (np.cos(a)/1.56)**2); R = r0*(1 - u**.75) + el*u**.75 + .035*np.sin(a*9 + 1.2*np.sin(a*3))*u + .012*np.sin(y*3 + a*4); x, z = np.sin(a)*R, np.cos(a)*R + hz; tq = max(abs(abs(x) - tx)/.42, abs(y - ty)/.46) if z > hz else 9; R += .05*(tq < 1); x, z = np.sin(a)*R, np.cos(a)*R + hz; V.append([x, y, z]); t = 1 - .32*(abs(tq - 1) < .08) - .25*(abs(y - ty - .22) < .03 and tq < 1) - .18*(u > .955) - .22*(z > hz and abs(abs(x - .04) - .17) < .02) - .08*max(0, np.sin(a*9)); C.append(hexc(F)*t)
-            k = np.clip(u*1.1 - .1, 0, 1)*.62; li = np.clip(.5 + x/1.1, 0, 1); ww = np.zeros(len(f.kn)); ww[iw] = [1 - k, k*li, k*(1 - li)]; W.append(ww)
+            a = 2*np.pi*i/n; r0 = np.percentile(r[abs((w - a + np.pi) % (2*np.pi) - np.pi) < .28], 85) + .03; el = 1/np.sqrt((np.sin(a)/2.28)**2 + (np.cos(a)/1.72)**2); R = r0*(1 - u**.75) + el*u**.75 + .035*np.sin(a*9 + 1.2*np.sin(a*3))*u + .012*np.sin(y*3 + a*4); x, z = np.sin(a)*R, np.cos(a)*R + hz; tq = max(abs(abs(x) - tx)/.42, abs(y - ty)/.46) if z > hz else 9; R += .05*(tq < 1); x, z = np.sin(a)*R, np.cos(a)*R + hz; V.append([x, y, z]); t = 1 - .32*(abs(tq - 1) < .08) - .25*(abs(y - ty - .22) < .03 and tq < 1) - .18*(u > .955) - .22*(z > hz and abs(abs(x - .04) - .17) < .02) - .08*max(0, np.sin(a*9)); C.append(hexc(F)*t)
+            k = np.clip((u - .20)/.62, 0, 1); k = k*k*(3 - 2*k)*(.50 + .47*np.clip(.5 + (z - hz)/1.0, 0, 1)); li = np.clip(.5 + x/1.1, 0, 1); ww = np.zeros(len(f.kn)); ww[iw] = [1 - k, k*li, k*(1 - li)]; W.append(ww)
     for j_ in range(m - 1):
         for i in range(n): a, b = j_*n + i, j_*n + (i + 1) % n; T += [(a, a + n, b), (b, a + n, b + n)]
     V = np.array(V); Q = V[(m - 1)*n:]*[.93, 1, .93] + [0, .10, hz*.07]; o = len(V); T += [z for i in range(n) for z in ((o - n + i, o + i, o - n + (i + 1) % n), (o - n + (i + 1) % n, o + i, o + (i + 1) % n))]; f.dazu('kleidung', Teil(np.vstack([V, Q]), np.array(T), np.vstack([np.array(C), np.array(C)[-n:]*.5]), np.vstack([np.array(W), np.array(W)[-n:]]), kante=1.))
     V, T, C = viele([l for l in L if l[0][:, 1].mean() > hy + .1]); f.dazu('knoepfe', Teil(V, T, C, mitte_w(f, V[:, 1]), kante=.35)); sch = f.teile['kleidung'][-1]
-    V, T, C = viele([knopf(aussen(f, .05, y, 1, .012, [sch]), .062, '#8d8a7c') for y in (hy - .15, hy - .78, hy - 1.41)] + [knopf(aussen(f, s_*tx, ty + .14, 1, .012, [sch]), .050, '#8d8a7c') for s_ in (1, -1)]); f.dazu('knoepfe', Teil(V, T, C, np.tile(f.nur('Hips')*.8 + f.nur('LeftUpLeg')*.1 + f.nur('RightUpLeg')*.1, (len(V), 1)), kante=.35))
+    LS = [knopf(aussen(f, .05, y, 1, .012, [sch]), .062, '#8d8a7c') for y in (hy - .15, hy - .78, hy - 1.41)] + [knopf(aussen(f, s_*tx, ty + .14, 1, .012, [sch]), .050, '#8d8a7c') for s_ in (1, -1)]; V, T, C = viele(LS); mt = np.repeat([l[0].mean(0) for l in LS], [len(l[0]) for l in LS], axis=0); f.dazu('knoepfe', Teil(V, T, C, sch.W[cKDTree(sch.V).query(mt)[1]], kante=.35))
     # Kapuze liegt im Nacken: weicher Wulst mit hellem Fellrand
     c = f.g('Neck') + np.array([0, .10, .12]); V = []; T = []; C = []; n, m = 56, 12; fell = []; rng = np.random.default_rng(5)
     for i in range(n + 1):
@@ -113,10 +132,11 @@ def parka(f, F='#33543b'):
         for k in range(m): a, b = i*m + k, i*m + (k+1) % m; T += [(a, b, a+m), (b, b+m, a+m)]
     V = np.array(V); f.dazu('kleidung', Teil(V, np.array(T), np.array(C), np.tile(f.nur('Spine2')*.8 + f.nur('Neck')*.2, (len(V), 1)), kante=.8)); v, t, c_ = viele(fell); f.dazu('fell', Teil(v, t, c_, np.tile(f.nur('Spine2')*.8 + f.nur('Neck')*.2, (len(v), 1)), kante=.1)); return q
 def jule():
-    f = Figur(dict(id='hm.jule', name='Jule', kopf=1.15, makro=MJ, farben=dict())); zarte_striche(f, '#8a4a40').augen().mund(zahn='#f3eee2'); zopfhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#8a4422', '#a25630', '#74381c'], n=110, lang=.062, dick=.0066)
-    piercing(f); hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]
+    f = Figur(dict(id='hm.jule', name='Jule', kopf=1.15, makro=MJ, farben=dict())); zarte_striche(f, '#8a4a40').augen().mund(zahn='#f3eee2'); zopfhaar(f); brauenhaar(f, [(.10, 7.545), (.22, 7.60), (.36, 7.615), (.50, 7.545)], ['#8a4422', '#a25630', '#74381c'], n=230, lang=.050, dick=.0062, flach=1)
+    hy, ny = f.g('Hips')[1], f.g('Neck')[1]; mz = f.g('Spine1')[2]
     stoffz(f, lambda V: mn(ab_(f, 'Spine', 'Spine1', 'Spine2', 'Hips', 'Shoulder', 'Neck', ab=.4), V[:, 1] - hy - .2, abs(f.g('LeftArm')[0]) - .1 - abs(V[:, 0]), (np.sqrt((V[:, 0]/.60)**2 + (np.clip(ny + .22 - V[:, 1], 0, 9)/np.where(V[:, 2] > mz, .52, .2))**2) - 1)*.6), .05, '#cfc8bd', gl=5)
-    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); f.kleid('toigo_ankle_boots_female', ['#4a3226'], lift=.03); parka(f); f.fertig(AUS + 'jule.glb')
+    hose(f, '#aebfd2', mu=['punkte', '#f2efe4', 5.0], weit=.12); b0 = f.V[:, 1].min(); q = stoffz(f, lambda V: mn(ab_(f, 'Foot', 'ToeBase', 'Leg', ab=.4), b0 + 1.25 - V[:, 1]), .035, '#d9d2c0', n=1, gl=5, dick=.03, weg=None, ton=lambda P: np.where((P[:, 1] > b0 + .98) | (P[:, 2] > np.percentile(P[:, 2], 90)), .62, 1.) * (1 + .05*np.sin(P[:, 1]*60)))
+    f.teile['socken'] = [f.teile['kleidung'].pop()]; f.kleid('toigo_ankle_boots_female', ['#4a3226'], lift=.03); parka(f); f.fertig(AUS + 'jule.glb')
 
 # ------------------------------------------------------------ Papa
 def stoppeln(f, farben=('#8e8a85', '#a8a49e', '#6f6b66'), n=1500, grau=.26):
@@ -197,6 +217,17 @@ def muetze(f, tief=30):
     f.dazu('muetze', Teil(np.array(V), np.array(T), np.array(C), np.tile(f.nur('Head'), (len(V), 1)), kante=.6)); c = K.p(np.pi, D(86), .62); L = [kugel(c, .235*S, '#a81d23', 10)]
     for i in range(620): d = rng.normal(0, 1, 3); d /= np.linalg.norm(d); l = rng.uniform(.33, .42)*S; L.append(rohr(np.array([c + d*.18*S, c + d*l*.8, c + d*l + rng.normal(0, .02, 3)]), [.026, .024, .012], ['#c3262c', '#d63a3c', '#a51c22'][i % 3], 4))
     V, T, C = viele(L); f.dazu('bommel', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), kante=.12)); return f
+def straehnen(f, n=260):
+    """ohne Muetze: fast kahler Schaedel, nasse graue Straehnen kleben daran und haengen herab"""
+    K = kform(f); S = K.skal; rng = np.random.default_rng(31); L = []; fa = ['#5b5a57', '#74726d', '#45443f', '#66645f']
+    for i in range(n):
+        a = rng.uniform(-180, 180); d = abs(a); e0 = rng.uniform(38, 84) if d < 60 else rng.uniform(4, 84); l = rng.uniform(.35, 1.0)*(1.25 if d > 60 else .55); sg = np.sign(a) or 1; P = []; e = e0; aa = a; m = 10; frei = None
+        for k in range(m):
+            u = k/(m - 1)
+            if e > (-14 if d > 60 else 34): P.append(K.p(D(aa), D(e), .018 + .02*np.sin(u*3 + i))); e -= l*58/(m - 1); aa += (sg*(9 if d < 60 else 1.5) + rng.normal(0, 1.6))*1
+            else: q = P[-1] + np.array([rng.normal(0, .012), -l*.11*S, rng.normal(0, .012)]); P.append(q)
+        v, t, c = rohr(kurve(np.array(P), 18), np.interp(np.linspace(0, 1, 18), [0, .1, .6, 1], [.4, 1, .8, .1])*rng.uniform(.012, .021)*S, fa[i % 4], 4); L.append((v, t, np.clip(c*rng.uniform(.85, 1.1), 0, 1)))
+    V, T, C = viele(L); f.dazu('straehnen', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), kante=.12))
 FI = [f'{a}{b}' for a in ('Index', 'Middle', 'Ring', 'Pinky') for b in '123']
 def asphalt(f, ab=.0):
     """Haut wie nasser Asphalt ausser im Gesicht: koernig, mit dunklen Flecken, in die Regen einzieht"""
@@ -243,7 +274,7 @@ def kopie():
     for sd in ('Left', 'Right'):
         for kn, en, r, kni in (('ForeArm', 'Hand', .20, .16), ('Leg', 'Foot', .24, .20)):
             A, B = f.g(sd + kn), f.g(sd + en); d = B - A; l = np.linalg.norm(d); d /= l; w = f.W0[:, f.names.index('mixamorig:' + sd + kn)]; u = (V - A) @ d/l; q = V - A - np.outer((V - A) @ d, d); qn = np.linalg.norm(q, axis=1, keepdims=True); V = V + (q/np.maximum(qn, 1e-6)*(r*np.exp(-((u - .5)/.055)**2))[:, None] + np.outer(kni*np.clip(1 - abs(u - .5)/.5, 0, 1), [0, 0, 1 if kn == 'Leg' else -1.]))*w[:, None]
-    f.V = V; lange_finger(f); f.Nk = normalen(f.V, T0); f.Ng = f.glatte_normalen(); zarte_striche(f, '#3b2a26').augen().mund(zahn='#cfc6a4', gross=1.2, zunge='#2c1c1e', fleisch='#4a2628'); augenloecher(f, .055, 1.45); hinterzaehne(f, .22); stoppeln(f, n=700, grau=.18); brauenhaar(f, [(.07, 7.52), (.22, 7.575), (.37, 7.60), (.55, 7.49)], ['#8a8681', '#a7a39d', '#6b6762'], n=110, lang=.105, dick=.0082); asphalt(f); maskenrand(f, falten=6, tief=1.15, wild=.12); muetze(f, 34)
+    f.V = V; lange_finger(f); f.Nk = normalen(f.V, T0); f.Ng = f.glatte_normalen(); zarte_striche(f, '#3b2a26').augen().mund(zahn='#cfc6a4', gross=1.2, zunge='#2c1c1e', fleisch='#4a2628'); augenloecher(f, .055, 1.45); hinterzaehne(f, .22); stoppeln(f, n=700, grau=.18); brauenhaar(f, [(.07, 7.52), (.22, 7.575), (.37, 7.60), (.55, 7.49)], ['#8a8681', '#a7a39d', '#6b6762'], n=110, lang=.105, dick=.0082); asphalt(f); maskenrand(f, falten=6, tief=1.15, wild=.12); straehnen(f); muetze(f, 34)
     # nasse Haut haengt in Lappen von Armen und Rippen
     rng = np.random.default_rng(8); L = []; W = []
     for sd, sg in (('Left', 1), ('Right', -1)):
@@ -253,11 +284,19 @@ def kopie():
                 p = A + (B - A)*(.08 + .84*i/(n - 1)) + un*.16; b = rng.uniform(.10, .26); l = la*rng.uniform(.4, 1.15); X = []; m = 9
                 for k in range(m): u = k/(m - 1); X += [p + d*(z*b*(1 - .7*u**1.5) + .05*np.sin(u*6 + i)) + un*l*u + np.array([0, 0, .06*np.sin(u*4 + i*2)]) for z in (-1, -.3, .4, 1)]
                 t = [q for k in range(m - 1) for z in range(3) for q in ((k*4 + z, k*4 + z + 1, k*4 + z + 4), (k*4 + z + 1, k*4 + z + 5, k*4 + z + 4))]; c = np.array([hexc(ASPH2)*(1.35 - .6*k/(m - 1)) for k in range(m) for _ in range(4)]); L.append((np.array(X), np.array(t), c)); W.append(np.tile(f.nur(sd + kn), (len(X), 1)))
+    # um die Huefte haengt die alte Haut wie ein zerfetzter Schurz
+    hb = f.g('Hips'); mz = f.g('Spine1')[2]; B_ = f.V[(abs(f.V[:, 1] - hb[1] - .05) < .16) & (f.W0[:, f.names.index('mixamorig:Hips')] > .3)]; rx, rz = np.percentile(abs(B_[:, 0]), 96) + .05, np.percentile(abs(B_[:, 2] - mz), 96) + .06; ih = [f.kn.index('mixamorig:' + k) for k in ('Hips', 'LeftUpLeg', 'RightUpLeg')]
+    for i in range(30):
+        a = 2*np.pi*(i + rng.uniform(-.2, .2))/30; l = rng.uniform(1.5, 2.7); b = rng.uniform(.16, .26); q = np.array([np.sin(a), 0, np.cos(a)]); ta = np.array([np.cos(a), 0, -np.sin(a)]); o = np.array([0, hb[1] + .22, mz]) + np.array([np.sin(a)*rx, 0, np.cos(a)*rz]); X = []; w_ = []; m = 12
+        for k in range(m):
+            u = k/(m - 1)
+            for z in (-1, -.35, .35, 1): X.append(o + ta*(z*b*(1 - .72*u**2.2) + .06*np.sin(u*5 + i)) + q*(.05 + .14*u + .03*np.cos(z*2 + i)) + np.array([0, -l*u + .05*np.sin(z*3 + i*2)*u, 0])); g_ = np.zeros(len(f.kn)); li = np.clip(.5 + X[-1][0]/.9, 0, 1); kk = .55*np.clip(u*1.2 - .1, 0, 1); g_[ih] = [1 - kk, kk*li, kk*(1 - li)]; w_.append(g_)
+        t = [p_ for k in range(m - 1) for z in range(3) for p_ in ((k*4 + z, k*4 + z + 1, k*4 + z + 4), (k*4 + z + 1, k*4 + z + 5, k*4 + z + 4))]; c = np.array([hexc(ASPH)*(1.0 - .35*k/(m - 1))*(1 + .08*np.sin(i*2.1 + z)) for k in range(m) for z in range(4)]); L.append((np.array(X), np.array(t), c)); W.append(np.array(w_))
     V, T, C = viele(L); f.dazu('lappen', Teil(V, T, C, np.vstack(W), kante=.5)); f.fertig(AUS + 'kopie.glb')
 def fahrer():
     """dieselbe Kopie, am Ende: die Maske sitzt fast richtig. Jacke aus der eigenen Haut, Haende lang und dunkel"""
     f = papagrund('hm.fahrer', zahn='#e9e2cc', strecken=dict(Neck=1.18, ForeArm=1.10, Hand=1.12, HandIndex2=1.3, HandMiddle2=1.3, HandRing2=1.3, HandPinky2=1.3)); lange_finger(f, 1.6); f.Nk = normalen(f.V, koerper()); augenloecher(f, .018, 1.10, .38); hinterzaehne(f, .16); asphalt(f); f.hemd = None; del f.hemd
-    schlafanzug(f); f.kleid('shoes05', ['#6b4a34']); lederjacke(f, '#2e2f33'); maskenrand(f, falten=3, tief=.55, wild=.05); muetze(f, 32); f.fertig(AUS + 'fahrer.glb')
+    schlafanzug(f); f.kleid('shoes05', ['#6b4a34']); lederjacke(f, '#2e2f33'); maskenrand(f, falten=3, tief=.55, wild=.05); straehnen(f); muetze(f, 32); f.fertig(AUS + 'fahrer.glb')
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     L = sys.argv[1:] or ['jule', 'papa', 'kopie', 'fahrer']
