@@ -72,11 +72,12 @@ def s8(t):          # cut through the two plates, spark; then the whole spiral g
     kamera([(1, (2.0, -11.5, 4.2), (0, .2, -.35)), (la, (1.0, -9.6, 2.6), (.10, .1, -.25)), (C-1, (.6, -6.4, 1.3), (.30, 0, -.35)), (C, (3.2, -9.0, 1.6), (0, 0, -.25)), (N, (3.6, -11.2, 1.9), (0, 0, -.45))], 50)
 def s9(t):          # too fast past the pad: still alive
     studio(s=.30, mitte=(.1, 0, .05), key=.95, oben='#cfe9f8', unten='#f3fafe'); tisch(); fu, ni, N = t.wort('funkt'), t.wort('nicht'), t.N; g, p = packung(mitte=(-3, 0)); g.rotation_euler = (pi, 0, 0); G = gruppe([g]); G.scale = (.01,)*3; m = kern._M['etikettdruck']
-    X = lambda f: -.40+.86*(1-(1-min(1, (f+3)/(fu+2)))**2.0); bahn(G, 'location', lambda f: (X(f), -.215-.02*ss(f/fu), .0112), N); bahn(G, 'rotation_euler', lambda f: (0, 0, .10+.45*ss((f-4)/(fu-2))), N); impuls(-6, 14, 6, .16, 15)
+    G.location = (.46, -.235, .0112); G.rotation_euler = (0, 0, .55);          # already past the pad, lies still: only the camera travels
+    impuls(-6, 14, 6, .16, 15)
     beat = [fu, fu+9, fu+18]; zug_glut(m, beat, 1.1, 10, N); K = 1
     v = wellenform(.26, .26, .13, .03, HELL()); d_ = Vector((.62, -.78, 0)); [wellenzug(v, Vector((.45, -.22, .15))-d_*.42, Vector((.45, -.22, .15))+d_*.16, q-13, q-13, 19, 99, .8, 1., .8, dreh_=(0, 0, math.atan2(-.78, .62)), ende=.3) for q in beat]
     li = lampe((.40, -.27, .07), '#ff7a10', None, .02); bahn(li.data, 'energy', lambda f: .12*sum(exp(-(f-q)/4) for q in beat if f >= q), N)
-    kamera([(1, (-.16, -.92, .42), (-.14, -.13, -.03)), (fu-4, (.36, -.62, .30), (.40, -.215, -.01)), (N, (.40, -.485, .235), (.432, -.225, -.006))], 47)
+    kamera([(1, (.15, -.92, .42), (.24, -.13, -.02)), (fu-4, (.36, -.62, .30), (.40, -.215, -.01)), (N, (.40, -.485, .235), (.432, -.225, -.006))], 47)
 def s10(t):         # the sticker as a small figure in front of the receipt
     studio(s=5, mitte=(0, 0, 2.5), key=.9); we, ni, be, N = t.wort('weiß'), t.wort('nicht'), t.wort('bezahlt'), t.N; zyl(9.5, .5, (0, 1.5, -.25), mat('podest', '#d7ecf8', .45, lack=.2), kante=.1, n=160)
     p = papier(0, .10); form(p, 'bieg', lambda x, y, z: rolle(0, 1, -1.6, 3.2)(x, y, z)); form(p, 'dreh', lambda x, y, z: (x*cos(.32*(y+2))+0*z, y, z+x*sin(.32*(y+2)))); K = p.data.shape_keys.key_blocks; p.rotation_euler = (pi/2, 0, 0); p.location = (0, 0, 2.02); F = gruppe([p]); F.location = (-1.55, -1.0, 0); m = kern._M['etikettdruck']; zug_glut(m, [1+12*i for i in range(-1, 6)], .9, 12, N, .10)
