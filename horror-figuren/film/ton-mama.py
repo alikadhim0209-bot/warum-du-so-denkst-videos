@@ -60,7 +60,7 @@ def K(name, von=0, bis=None, lo=None, hi=None, ein=.004, aus=.06, tempo=1):
 RAUM = {'haus': (.9, 3600, .20), 'zimmer': (.45, 4200, .12), 'schrank': (.16, 2600, .10), 'draussen': (.7, 2600, .06), 'auto': (.12, 3400, .10), 'bruecke': (1.5, 2400, .10)}; _r = {}   # Nachklang s, Helligkeit, Anteil
 ORT = {**{b: 'haus' for b in 'KUECHE FLUR TREPPE BLICK_KUECHE HANDY1 HANDY2 HANDY3 RUECKEN_NAH PFANNE UMDREHEN GESICHT RENNEN_FLUR'.split()}, **{b: 'zimmer' for b in 'ZIMMERTUER SCHRANK SCHRANK_ZU FINGER HERAUS ZURUECK ZWEITE STARREN FENSTER'.split()}, **{b: 'schrank' for b in 'IM_SCHRANK LAMELLEN_INNEN HALS'.split()},
        **{b: 'auto' for b in 'HECK HECK_SPRUNG WAGEN_INNEN DECKE KRALLEN FUNK FAHRERSITZ LOSFAHREN FUNKGERAET FAHREN LENKRAD WALD_NEBEN'.split()}, **{b: 'bruecke' for b in 'BRUECKE_WEIT BRUECKE_STEHT GEISEL AUSSTEIGEN POLIZEI_BRUECKE DROEHNEN UMARMUNG KOMMT_ZU_DIR GEPACKT FEUER FEUER_STILL TRAEGER FLUSS SCHLUSS'.split()}}
-EORT = dict(TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
+EORT = dict(TREPPE_HOCH='haus', TUER_ZU='zimmer', SCHRANK_REIN='zimmer', SCHRANK_RAUS='schrank', SEITLICH='zimmer', SPRUNG='draussen', TUER_BRICHT='draussen', AUSSTIEG='draussen', FENSTER_BRUCH='auto', WALDLAUF='draussen', BEIN_REIN='auto', GURT='auto', ANFAHRT='auto', AUTO_RAUS='bruecke', KAMPF='bruecke', SPRUNG_HOCH='bruecke', STURZ='bruecke')
 def szene(t): z, n = altz(N_(t)); return n or next((b['bild'] for b in reversed(P['bilder']) if b['a'] <= z + .01), '')
 def wo(t): n = szene(t); return EORT.get(n) or ORT.get(n, 'draussen')
 def fahne(ort, seite):
@@ -322,11 +322,19 @@ G(e('bein', 0, .05), K('knochen_brechen_2', .05, .45, 200, 4200, aus=.15), .14, 
 for i, l in enumerate((.25, .95, 1.60)): TR(I('TUER_BRICHT', l), K('tuer_knallt', hi=2600), .42 + .08*i, .1, 1.8); TR(I('TUER_BRICHT', l), K('effekt-holz_treffer', hi=4200), .30 + .06*i, .1, 1.4); G(I('TUER_BRICHT', l), schlag(44, 1.0, .2), .34 + .05*i); G(I('TUER_BRICHT', l + .03), K('klinke_ruettelt', .3*i, .3*i + .4, 300, 5000, aus=.1), .16, .1)
 for l, g in ((.98, .10), (1.63, .18)): G(I('TUER_BRICHT', l), K('glas_zerbricht_2', 0, .45, 900, 7000, aus=.2), g, .15)
 G(I('TUER_BRICHT', 1.72), K('holz_frost_1', 0, .7, 200, 5000, aus=.2), .16, .1)
+# die Teile der Haustuer landen: Brett auf dem Podest, Scharnier und Schloss auf der Stufe, Splitter im Gras (bleiben liegen)
+for t_, d_, g_, p_ in ((215.55, .62, .16, .1), (215.78, .5, .11, -.1), (216.05, .4, .08, .2)): G(t_, K('alltag-holzklotz', 0, d_, hi=4200, aus=.15), g_, p_, .8)
+for t_, g_, p_ in ((215.70, .07, .15), (215.98, .05, -.1)): G(t_, K('alltag-schloss_klick', 0, .3, 700, 6500, aus=.08), g_, p_, .8)
 # Streifenwagen: beide Tueren, Aussteigen
 def autotuer_auf(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', .70, 1.35, hi=hi, aus=.12), g, pan, nass); G(nach(t, .16), K('autotuer', 1.35, 2.6, 150, hi, ein=.05, aus=.3), g*1.6, pan, nass)
 def autotuer_zu(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', 3.80, 5.0, hi=hi, aus=.3), g, pan, nass); G(t, schlag(62, .4, .1), g*.4, pan, nass)
 autotuer_auf(I('AUSSTIEG', .24), .30, .15); autotuer_auf(I('AUSSTIEG', .38), .22, -.15); G(I('AUSSTIEG', .9), K('stoff', 0, 1.2), .08, .1); G(I('AUSSTIEG', 2.35), K('gurt_1', 0, .4), .08, .1)
 for l, p_ in ((1.21, .15), (2.27, .15), (1.33, -.15), (2.39, -.15)): schritt(I('AUSSTIEG', l), 'kies', .14, p_)
+# Gurte der Polizisten gehen auf und rollen sich ein; oben im Wagen reisst der Gurt des Fahrers
+for t_, p_ in ((231.0, .12), (231.12, -.12)): G(t_, K('taxi_gurt_klickt', .20, .47, aus=.04), .10, p_, .5); G(nach(t_, .12), K('taxi_gurt_zieht', .1, .5, aus=.1, tempo=1.3), .05, p_, .4)
+TR(275.92, K('alltag-naht_reissen', 0, .6, hi=6000, aus=.12), .34, .25); G(275.90, K('taxi_gurt_klickt', .38, .5, aus=.05), .20, .2, .3)
+# Der Junge schnallt sich an: greift, zieht das Band ueber die Brust, Zunge rastet ein
+G(I('GURT', .20), K('stoff', 0, .7), .10, -.2); G(I('GURT', .72), K('taxi_gurt_zieht', 0, .85, aus=.1, tempo=.90), .20, -.15, .25); G(I('GURT', 1.15), K('stoff', .5, 1.2), .09); TR(I('GURT', 1.72), K('taxi_gurt_klickt', .20, .47, aus=.04), .30, .12, .3); G(I('GURT', 2.45), K('alltag-stoff_jacke', 0, .6, 200, 3800), .06)
 # Seitenfenster: drei Hiebe, dann zerrt es ihn hinaus
 for i, l in enumerate((.62, 1.12, 1.62)): TR(I('FENSTER_BRUCH', l), K('effekt-einschlag' if i == 2 else 'effekt-treffer', 0, 1.0, hi=5000, aus=.3), .40 + .08*i, .35, .8); TR(I('FENSTER_BRUCH', l), K('blech', .95, 1.5, hi=4000, aus=.2), .24, .35); G(I('FENSTER_BRUCH', l), schlag(52, .7, .2), .28, .2); G(I('FENSTER_BRUCH', l + .01), K('glas_zerbricht_%d' % (2, 3, 1)[i], 0, (.4, .5, 2.2)[i], (900, 700, 0)[i] or None, aus=.2), (.14, .20, .52)[i], .35)
 bruell(I('FENSTER_BRUCH', 1.70), 0, .30, 5200, .92, 2.0, .3); G(I('FENSTER_BRUCH', 2.35), K('koerper_faellt_2', 0, .6, hi=3000), .30, .3); G(I('FENSTER_BRUCH', 2.4), K('stoff', 0, 1.6, tempo=1.1), .18, .3); G(I('FENSTER_BRUCH', 2.6), K('gurt_2', 0, .8, hi=5000), .14, .2); G(I('FENSTER_BRUCH', 3.0), K('glas_zerbricht_4', .3, 1.2, 900, 7000, aus=.4), .10, .3)
@@ -352,6 +360,7 @@ for t, nm in ((391.75, 'taste_rekorder_1'), (392.05, 'alltag-klick_trocken'), (4
 G(407.35, K('gurt_3', 0, .5, 300, 4000), .06, .2, .3)
 for n in range(9): G(I('ANFAHRT', .25 + n*.62), schlag(80, .22, .1), .10, -.2 + .4*(n % 2)); G(I('ANFAHRT', .33 + n*.62), schlag(74, .2, .1), .07, -.2 + .4*(n % 2))
 # Aussteigen auf der Bruecke: Griff, Schloss, Scharnier; die Welt draussen wird hoerbar
+G(I('AUTO_RAUS', .42), K('taxi_gurt_klickt', .20, .47, aus=.04), .16, .12, .3); G(I('AUTO_RAUS', .55), K('taxi_gurt_zieht', .1, .6, aus=.12, tempo=1.25), .08, 0, .3)
 autotuer_auf(I('AUTO_RAUS', .86), .46, -.2, nass=.6); flaeche(I('AUTO_RAUS', .95), 556.0, 'wind', .016, 120, 1500, 2, 1.2, 1.5); G(I('AUTO_RAUS', 1.9), K('stoff', 0, 1.4), .10)
 for l, g in ((2.45, .15), (3.35, .13)): schritt(I('AUTO_RAUS', l), 'stein', g, 0, 5000)
 G(I('AUTO_RAUS', 3.3), K('atem_frau', 1.5, 2.4, 300, 4500, tempo=1.2), .07, 0, .2)
