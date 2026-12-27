@@ -8,41 +8,41 @@
 
 | Zeit | Bild im Raum | Was passiert | Blut und Messer | Geräusche |
 |---|---|---|---|---|
-| 0,0 | Kens Wohnzimmer von der Seite | Hana steht vor Ken im Sessel | Messer in der Hand, Ken blutet am Arm | Kens Atem, Tropfen |
-| 1,5 | Münze auf den Knöcheln, „Entweder“ | Hana wirft, im ganzen Raum zu sehen | Hände, Pullover, Gesicht | Münze, Pling, Klatsch |
-| 7,0 | **Schreck 1** | „Oder du stirbst!“ | Spritzer im Gesicht | Schlag, Schrei |
-| 8,8 | über Hanas Schulter auf Ken | er fleht | rote Hand auf der Lehne | Herzrasen |
-| 11,9 | dunkler Fernseher | die beiden stehen hinter ihr | | feuchter Atem links und rechts |
-| 14,1 | Schwarz „Zwei Tage vorher“ | | | Tür fällt zu |
-| 15,4 | Flur ganz, dann von oben | Mila kommt an, Hana sitzt auf der Treppe | | Tasche, Stoff |
-| 18,2 | Erika und Mila zu zweit | Gespräch | | |
-| 23,8 | Treppe mit Wandspiegel | im Spiegel sitzen die beiden an ihren Ohren | | nur links, nur rechts |
-| 29,8 | Treppe, nah und ganz | „Entweder, oder“, Hana geht Stufe für Stufe hinunter | | Stufen |
-| 37,0 | Küche | Licht, Tür auf und zu (Mila steht dahinter), zwei Becher | | Schalter, Klinke, Becher |
-| 42,7 | Küche ganz | Hana hält sich die Ohren zu, läuft los, der Stuhl kippt um | | Stuhl kracht |
-| 44,0 | vor der Tür am Boden | Mila kniet sich hin und nimmt ihr die Hände von den Ohren | | alle Stimmen, dann still |
-| 52,3 | Fensterscheibe | die beiden lassen los | | nasses Gleiten |
-| 57,6 | Tisch ganz, „Am nächsten Abend“ | zu dritt beim Essen | | Besteck, Uhr |
-| 62,3 | Milas Handy | Ken, 23 verpasste Anrufe | | Summen, Klingel |
-| 67,0 | Haustür von der Treppe | Ken in der Tür, Mila davor | | Wind |
-| 74,1 | Flurwand | Schatten von Ken und Mila: er packt sie, sticht zweimal zu, sie fällt, er geht | Messer im Schatten | dumpfe Stiche, Fall, Schritte |
-| 77,9 | Schwelle von oben | Milas Hand fällt, die Spange springt, das Messer fällt, Mila wird weggezogen | Lache und Schleifspur | Spange, Messer, Schleifen |
-| 81,3 | durch die offene Tür auf die Treppe | „Sie ist tot“ | Lache vorn | |
-| 87,2 | **Schreck 2** | die Hände schlagen auf ihre Schultern | blutige Hände, Spange, Messer auf der Stufe | Stille, Schlag |
-| 88,9 | Links, dann Rechts am Ohr | | | nur links, nur rechts |
-| 93,4 | Straße ganz, Füße, drittes Haus | barfuß zu Ken | Messer in der Hand | Füße, Wind |
-| 98,0 | Kens Zimmer über ihn hinweg | Hana schiebt die Tür auf | | Schiene, Dielen |
-| 100,7 | Wand gegenüber | Schatten: Hana sticht den schlafenden Ken in den Arm | nur Schatten | Stich, Schrei |
-| 103,3 | Münze im Mondlicht | beide Seiten gleich | rote Finger | |
-| 105,9 | Ken, dann Hana | „Ich weiß“ | | Herzrasen |
-| 109,8 | Wurf | | | Pling |
-| 111,3 | schwarze Umrisse vor der Lampe | Ken hebt die Arme, vier Stiche | Blut spritzt an die Wand | vier Stiche, Keuchen |
-| 115,7 | Dielen | Münze kreiselt und bleibt im Blut liegen | Lache wächst | Kreiseln, Schlag im Schwarz |
-| 118,5 | Küche nachts ganz | Hana allein am Tisch, die beiden hinter ihr | Messer und Tropfen auf dem Tisch | Tropfen, Uhr |
-| 121,3 | Küche morgens ganz | Erika steht am Telefon | Hana noch voller Blut, Messer auf dem Tisch | Sirenen fern |
-| 126,7 | Kaffeekanne, dann nah | Mila steht als dritte dabei, halb durchsichtig | | |
-| 138,0 | Hana dreht den Kopf in die Kamera | | | Herz |
-| 143,1 | **Schreck 3** | die Münze fliegt ins Bild und öffnet die Augen | | Stille, Schlag, Schrei |
-| 144,8 | Schwarz: „Oder?“, „Kopf oder Zahl?“ | | | ganz nah |
+| 0,0 | Kens Wohnzimmer von der Seite | „Wie bist du hier reingekommen?“ Hana steht vor Ken im Sessel | Messer in der Hand, Ken blutet am Arm | Tropfen, Kens Atem |
+| 2,1 | Münze auf den Knöcheln, dann ganzer Raum | „Entweder du stirbst“, sie wirft | Hände, Pullover, Gesicht | Münze, Pling, Klatsch |
+| 7,7 | **Schreck 1** | „Oder du stirbst!“ | Spritzer im Gesicht | Schlag, Schrei |
+| 9,3 | über Hanas Schulter auf Ken | er fleht | rote Hand auf der Lehne | Herzrasen |
+| 12,4 | dunkler Fernseher | die beiden sitzen an ihr | | feuchter Atem links und rechts |
+| 14,6 | Schwarz „Zwei Tage vorher“ | | | Tür fällt zu |
+| 15,9 | Flur ganz, dann von oben | Mila kommt an, Hana sitzt auf der Treppe | | Tasche, Stoff |
+| 24,4 | Treppe mit Wandspiegel | im Spiegel sitzen die beiden an ihren Ohren | | nur links, nur rechts |
+| 30,4 | Treppe | „Entweder, oder“, Hana geht Stufe für Stufe hinunter | | Stufen |
+| 37,4 | Küche | Licht, Tür auf und zu, zwei Becher | | Schalter, Klinke, Becher |
+| 43,3 | Küche ganz | Ohren zu, sie läuft los, der Stuhl kippt um | | Stuhl kracht |
+| 44,6 | vor der Tür am Boden | Mila nimmt ihr die Hände von den Ohren, „Bleib ruhig. Atme.“ | | alle Stimmen, dann still |
+| 55,5 | Fensterscheibe | die beiden lassen los | | nasses Gleiten |
+| 60,2 | Küche ganz | Erika sieht die beiden am Boden: „Wie haben Sie das gemacht?“ | | |
+| 62,3 | Tisch ganz, „Am nächsten Abend“ | „Mein Mädchen ist wieder da.“ | | Besteck, Uhr |
+| 68,3 | **Badezimmer** ganz, „Mitten in der Nacht“ | im Spiegel sitzen die beiden an ihr, sie streitet mit ihnen und fegt den Becher weg | | Röhre summt, Hahn tropft, Becher zerspringt |
+| 76,5 | Milas Handy, „Einen Tag später“ | Ken, 23 verpasste Anrufe | | Summen, Klingel |
+| 81,0 | Haustür von der Treppe | „Du verlässt mich? Für die Irre?“, „Ken. Geh. Sofort.“ | | Wind |
+| 93,3 | Flurwand | Schatten von Ken und Mila: er sticht zweimal zu, sie fällt, er geht | Messer im Schatten | dumpfe Stiche, Fall, Schritte |
+| 97,1 | Schwelle von oben | Hand fällt, Spange springt, Messer fällt, Mila wird weggezogen | Lache und Schleifspur | Spange, Messer, Schleifen |
+| 100,0 | durch die offene Tür auf die Treppe | „Sie ist tot. Sie ist nicht tot.“ | Lache vorn | |
+| 106,4 | **Schreck 2** | die Hände schlagen auf ihre Schultern | blutige Hände, Messer auf der Stufe | Stille, Schlag |
+| 108,0 | Links, dann Rechts am Ohr | „Drei Häuser weiter“, „Wirf!“ | | nur links, nur rechts |
+| 112,6 | Straße ganz | barfuß zu Ken | Messer in der Hand | Füße, Wind |
+| 117,2 | Kens Zimmer über ihn hinweg | Hana schiebt die Tür auf | | Schiene, Dielen |
+| 119,9 | Wand gegenüber | Schatten: Hana sticht den schlafenden Ken in den Arm | nur Schatten | Stich, Schrei |
+| 122,5 | Münze | beide Seiten gleich | rote Finger | |
+| 125,0 | Ken und Hana im Raum | „Ich weiß.“, „Ich will nicht sterben!“, „Falsch.“ | | Herzrasen |
+| 131,6 | schwarze Umrisse vor der Streifenwand | „Entweder du tötest ihn“, sie hebt das Messer, lacht, vier Stiche | Blut spritzt an die Wand | Lachen, Stiche, Keuchen |
+| 140,0 | Dielen | Münze kreiselt und bleibt liegen | Lache wächst | Kreiseln, Schlag |
+| 142,8 | Küche nachts ganz | allein am Tisch: „Er hat gelebt. Jetzt ist er tot.“ | Messer und Tropfen auf dem Tisch | Tropfen, Uhr |
+| 146,5 | Küche morgens ganz | Erika am Telefon: „Milas Mann? Tot?“ | Hana noch voller Blut | Sirenen fern |
+| 152,5 | Kaffeekanne, dann Tisch | die beiden wollen Mama, Hana: „Nein. Nicht Mama.“, Mila steht als Dritte dabei | | nur links, nur rechts |
+| 166,3 | Hana dreht den Kopf in die Kamera | „Entweder du stirbst“ | | Herz |
+| 171,5 | **Schreck 3** | die Münze fliegt ins Bild und öffnet die Augen | | Stille, Schlag, Schrei |
+| 172,3 | Hana ganz nah, die drei hinter ihr | „Oder?“, sie kommt grinsend näher, darunter „Kopf oder Zahl?“, kein Schwarz am Ende | | beide atmen, Herz |
 
 Wer die beiden sieht: nur Spiegelungen bis Schreck 2, danach direkt. Erika und Mila gucken nie hin, bis Mila in die Scheibe sieht.

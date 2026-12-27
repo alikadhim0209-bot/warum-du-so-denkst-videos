@@ -7,7 +7,7 @@
 
 Hana kann sich nicht entscheiden. Also wirft sie eine Münze. Setz Kopfhörer auf, dann hörst du, wer ihr dabei hilft: der eine sitzt links, der andere rechts.
 
-Sechs Pflegerinnen haben keine Nacht in diesem Haus geschafft. Mila will die Erste sein. Sie ist die Einzige, die die beiden auch sieht. Dann klingelt es an der Tür.
+Sechs Pflegerinnen haben keine Nacht in diesem Haus geschafft. Mila will die Erste sein. Sie ist die Einzige, die die beiden auch sieht. Dann klingelt es an der Tür, und Hana nimmt die Münze mit.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
