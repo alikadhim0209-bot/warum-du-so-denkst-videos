@@ -303,6 +303,8 @@ Gegner sind am besten Missverständnisse statt Bösewichte. Das erlaubt ein warm
 
 ### 5.6 Thumbnail (aus einem Beispiel abgeleitet)
 
+Seit 27.12. zusätzlich Pflicht: `VORSCHAUBILDER.md`.
+
 - Held links in Bewegung, **ein übergroßer Gegenstand** in der Mitte, Mitwisser mit heimlicher Geste rechts.
 - **Eine Zahl** in kräftigem Gelb auf dunkler Fläche, ein gelber Pfeil auf das Geheimnis.
 - Der Held ahnt nichts, der Zuschauer schon. Das Thumbnail zeigt also den Wissensvorsprung.
