@@ -11,7 +11,7 @@ module.exports = (S, T) => {
   const PFAD = [[0, -1.35], [.8, -9.0]], MASTEN = [[0, -.41, 3.36, 1], [-7.0, -3.4, 5.3, 1.5], [6.6, -1.6, 4.72, 1.4]], BOJEN = [[5.2, -17.5], [-3.6, -18.5]];
   // Zahnarzt: Kulisse e11_zahnarzt a, Orte aus sets/E11.md. Wanduhr ohne Zeiger, H.uhr deckt das Zifferblatt ab (16:00). Krebs sitzt auf dem Lampenruecken.
   const ZAHNARZT = { set: 'e11_zahnarzt_a', fahrt: 'e11_zahnarzt_a_b_nass', hinter: 'e11_zahnarzt_a_tot', sitz: [.3, 2.45, .20], blick: -110, arzt: [-.78, 2.55], lache: [.08, 1.95, .004], lampe: [.2, 2.14, 2.08], uhr: [-.2, 4.346, 2.14] };
-  const CAST = require('../cast.js'), ARZT = CAST.zahnarzt ? 'zahnarzt' : 'st_zahnarzt'; if (!CAST.zahnarzt) CAST.st_zahnarzt = { ...require('../../ep01-ein-bein/cast.js').arzt }; // in cast.js gibt es noch keinen Zahnarzt: Figur aus Folge 1, bis die Leitung einen eintraegt
+  const CAST = require('../cast.js'), ARZT = 'st_zahnarzt'; CAST.st_zahnarzt = { ...CAST.ehemann, outfit: 'coat', top: '#f6f8f8', collar: '#ffffff', btn: '#8fb8c0', pants: '#8fc4bc', shoes: '#f4f4ee', hair: 'side', hairC: '#c9ccd0', stubble: 0 }; // derselbe Zahnarzt wie in 03_bad.js (Z5)
   const BAUMARKT = { fahrt: 'e11_baumarkt_a_b_seite', bei: .15 };
 
   // ---------- Boden wie in sets/e11_strand.py (ohne feines Rauschen) ----------
