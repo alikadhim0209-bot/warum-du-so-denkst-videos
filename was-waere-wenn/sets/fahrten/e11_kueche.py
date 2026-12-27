@@ -15,9 +15,9 @@ _F('suchen', *zug((-1.2, -1.3, 1.35), (-2.9, 1.9, 1.05), (.9, -1.3, 1.35), (2.95
 # ---- Teil C (Kap. 14) ----
 if ANSICHT == 't':
     # c_mama: Mama hinter dem Buegelbrett, vom Tisch aus gesehen, langsam heran
-    _F('c_mama', *zug((.8, -1.15, 1.52), (-.42, .7, 1.2), (.42, -.72, 1.5), (-.47, .8, 1.3), 30, 3), puppen=[P(MAMA, -.5, .88)])
+    _F('c_mama', *zug((.8, -1.15, 1.52), (-.42, .7, 1.2), (.42, -.72, 1.5), (-.47, .8, 1.3), 30, 5), puppen=[P(MAMA, -.5, .88)])
     # c_muesli: DU auf dem rechten Stuhl am Tisch, Blick zu Mama
-    _F('c_muesli', *zug((1.0, -1.6, 1.38), (2.36, .6, 1.03), (1.4, -1.12, 1.28), (2.42, .6, 1.06), 29, 3), puppen=[P(DU, 2.66, .6)])
+    _F('c_muesli', *zug((1.0, -1.6, 1.38), (2.36, .6, 1.03), (1.4, -1.12, 1.28), (2.42, .6, 1.06), 29, 5), puppen=[P(DU, 2.66, .6)])
     # c_tisch: Kamera auf Hoehe der Tischkante: oben das Gesicht, unten die Faust
     _F('c_tisch', *zug((1.9, -1.65, .8), (2.46, .6, .93), (2.05, -1.35, .75), (2.46, .6, .93), 30, 3), puppen=[P(DU, 2.66, .6)])
 # ---- Teil C (Kap. 15) ----

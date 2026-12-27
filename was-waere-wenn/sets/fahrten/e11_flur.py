@@ -79,7 +79,7 @@ if ANSICHT == 'tk':
     # c_bote: an DU vorbei auf den Paketboten, hinter ihm Frau Beckers Tuer
     _F('c_bote', *zug((-.55, -9.3, 1.45), (1.85, -9.9, 1.35), (-.2, -9.35, 1.43), (1.85, -9.9, 1.38), 36, 3), puppen=[P(DU, 1.05, -9.12), P(BOTE, 1.85, -9.95)])
     # c_rueck: DU mit dem Ruecken an der Wohnungstuer, vom Boten aus
-    _F('c_rueck', *zug((2.1, -10.65, 1.3), (1.05, -9.1, 1.08), (1.85, -10.3, 1.24), (1.05, -9.1, 1.1), 32, 3), puppen=[P(DU, 1.05, -9.12)])
+    _F('c_rueck', *zug((2.1, -10.65, 1.3), (1.05, -9.1, 1.08), (1.85, -10.3, 1.24), (1.05, -9.1, 1.1), 32, 5), puppen=[P(DU, 1.05, -9.12)])
     # c_treppe: ueber das Podest auf die Treppe, DU rechts an der Tuer
     _F('c_treppe', *zug((2.5, -9.3, 1.5), (-.5, -10.1, .85), (2.25, -9.35, 1.48), (-.5, -10.15, .8), 27, 3), puppen=[P(DU, 1.05, -9.12), P(BOTE, -.3, -10.75)])
 # ---- Teil C (Kap. 15) ----
@@ -100,3 +100,7 @@ if ANSICHT == 't':
 if ANSICHT in ('t', 'a'):
     # a_gegen: wie gegen, aber naeher und mit Blick auf alle Tueren (03: Ringe morgens, drei freie abends)
     _F('a_gegen', *zug((1.5, -.35, 1.5), (.98, -6, 1.02), (1.3, -1.3, 1.42), (1.0, -7, 1.05), 24, 3), puppen=[P(DU, 1.0, -3.6)])
+# ---- Teil C (Kap. 15, Nachtrag) ----
+if ANSICHT == 'tk':
+    # c_ntuer: DUs Blick den Flur hinunter auf Nils' Tuer hinten links
+    _F('c_ntuer', *zug((1.55, -3.3, 1.22), (.05, .05, 1.02), (1.45, -2.9, 1.2), (.02, .05, 1.02), 32, 2))

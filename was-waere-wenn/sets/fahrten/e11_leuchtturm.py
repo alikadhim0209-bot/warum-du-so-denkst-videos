@@ -58,4 +58,9 @@ S_.update({
     # Finger am gelben Zettel auf dem Karton
     's_c_zettel': (_f(((.0, -2.8, 1.0), (.3, -.6, .6), 32), ((.42, -1.62, .56), (.64, -.72, .2), 36), 1), [_T, _si]),
 })
+# ---------- Teil C, Kapitel 15 Ende ----------
+N.update({
+    # Blick aus der Tuer: Steinplatten, Stufen, Gelaender, dahinter Meer (als `hinter` fuer die Abstellkammer)
+    'n_c_schwelle': ([((-.08, -.02, 1.5), (-.04, -3.6, .35), 17), ((.08, -.02, 1.5), (.04, -3.6, .35), 17)], [(.0, -1.5, 0, 1.45, -90, _D)]),
+})
 fahrten('e11_leuchtturm', S_ if ANSICHT == 's' else N)
