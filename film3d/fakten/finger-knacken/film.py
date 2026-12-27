@@ -464,6 +464,11 @@ def saum(h, luft=.007):
         for e in p.edge_keys: F[e] = F.get(e, 0)+1
     W_ = [to.matrix_world @ v.co for v in me.vertices]; zu = min(v.z for v in W_)+.22; rand = sorted({i for e, k in F.items() if k == 1 for i in e if W_[i].z < zu}); kd = KDTree(len(rand)); [kd.insert(W_[i], n) for n, i in enumerate(rand)]; kd.balance()
     vt = tr.evaluated_get(dg).data.vertices; g = tr.vertex_groups['shown']; auf = [i for i in range(len(vt)) if kd.find(tr.matrix_world @ vt[i].co)[2] < .06]; g.add(auf, 1., 'REPLACE'); print('  rand', len(rand), 'auf', len(auf), flush=True)
+    # the lap itself in jeans cloth, so that nothing shines through between waistband and hem
+    b = h.body; f = b.copy(); f.data = b.data.copy(); f.name = 'schoss'; b.users_collection[0].objects.link(f); z = h.body_info.J['upperleg01.L'][2]; co = np.array([v.co for v in f.data.vertices])
+    [f.modifiers.remove(m) for m in list(f.modifiers) if m.type in ('MASK', 'SUBSURF')]; g = f.vertex_groups.new(name='schoss_zone'); g.add(np.nonzero((abs(co[:, 0]) < .21) & (co[:, 2] > z-.10) & (co[:, 2] < z+.17))[0].tolist(), 1., 'REPLACE')
+    m = f.modifiers.new('zone', 'MASK'); m.vertex_group = 'schoss_zone'; f.data.materials.clear(); f.data.materials.append(tr.data.materials[0]); f.hide_render = False
+    f.data.polygons.foreach_set('material_index', np.zeros(len(f.data.polygons), int)); bpy.context.view_layer.update(); print('  schoss', len(f.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices), flush=True)
     [setattr(m, 'show_viewport', b) for m, b in mods]
 def s14(t):
     import motion as Mo, innen; from props import MB; from actors import eyes; studio(s=1.5, mitte=(0, 0, 1.), key=.5, fuell=.6); N = t.N; w, l = t.wort('neben'), t.wort('leidet')
