@@ -11,7 +11,7 @@ def bauen():
     P = lambda a, z: ((r*math.cos(math.radians(a)), r*math.sin(math.radians(a))*g_, z), (math.cos(math.radians(a)), math.sin(math.radians(a))*g_, 0)); f, p, a_ = g.f, g.p, g.a
     x = p; z = a_; y = np.cross(z, x); g_ = float(np.sign(y @ f)); O0 = np.eye(4); O0[:3, 0], O0[:3, 1], O0[:3, 2] = x, y, z; O0[:3, 3] = g.wr+(f*.088+p*.056-a_*.004)*g.k
     d = gr.scheibe_d(r, hh/2); D = lambda Z, k: d(np.c_[Z[:, :2], np.abs(Z[:, 2])], k)
-    O, A = g.loese({1: P(-115, .020), 2: P(85, .024), 3: P(89, .004), 4: P(87, -.016), 5: P(79, -.034)}, D, O0, {1: (14, 14, 16, 34), 2: (30, 34, 18), 3: (32, 36, 20), 4: (34, 38, 22), 5: (36, 40, 22)}, wo=.8, reg=.35)
+    O, A = g.loese({1: P(-52, .020), 2: P(46, .024), 3: P(52, .004), 4: P(50, -.016), 5: P(40, -.034)}, D, O0, {1: (14, 14, 16, 34), 2: (40, 44, 24), 3: (42, 46, 26), 4: (44, 48, 28), 5: (46, 50, 28)}, wo=.8, reg=.35)
     Oi = Matrix(O.tolist()).inverted(); x = gr.finger(A); PO = M._solve(h, 0); W0 = gr.hand_m(h, PO, sd); up = h.rig.matrix_world.inverted().to_3x3() @ Vector((0, 0, 1)); c0 = W0 @ (g.h.rig.data.bones['wrist.'+sd].head_local+Vector((g.f*.10+g.p*.04).tolist()))
     print('Mitte der Tasse im Rig', tuple(round(v, 3) for v in c0)); el = PO.pos('lowerarm01.'+sd); f_in = Vector(O[:3, :3].T @ g.f); al = math.atan2(f_in.y, f_in.x); ri = c0-el; yaw = math.atan2(ri.y, ri.x)+math.radians(-10)
     S0 = Matrix.Translation(c0+Vector((.03, -.01, .02))) @ Matrix.Rotation(yaw-al, 4, 'Z'); b = h.rig.data.bones['wrist.'+sd].head_local; ref = {}
