@@ -319,7 +319,8 @@ def pendeln(h, Mo, E, N, stoss):
     m = (len(E)-1)/2; a = FINGER['arm_R']; mit = lambda dx, dz: dict(FINGER, arm_R=dict(a, at=(a['at'][0]+dx, a['at'][1], a['at'][2]+dz)))
     Mo.set_pose(h, 'haelt_hoch', 0, **FINGER); Mo.set_pose(h, 'haelt_hoch', stoss, blend=4, **mit(.006, .022)); Mo.set_pose(h, 'haelt_hoch', stoss+4, blend=4, **mit(0, .004))
     s = lambda f, f0, A, p, w: A*math.exp(-(f-f0)/15)*math.sin((f-f0)*w+p) if f >= f0 else 0.
-    for i, k in enumerate(E): w = .62*(1+.05*math.sin(i*2.1)); key(k, 'rotation_euler', [(f, math.radians((i-m)*2.6+s(f, 0, 11, .8+.35*i, w)+s(f, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)-s(stoss+3, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)*max(0, min(1, (f-stoss)/3))*(f < stoss+3)*-1)) for f in range(1, N+1)], 'linear', i=1)
+    for i, k in enumerate(E): k.rotation_euler.z = math.radians((i-m)*13)          # side by side on the ring, every key turned a little differently
+    for i, k in enumerate(E): w = .62*(1+.05*math.sin(i*2.1)); key(k, 'rotation_euler', [(f, math.radians((i-m)*5.4+s(f, 0, 11, .8+.35*i, w)+s(f, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)-s(stoss+3, stoss+3, 12+2*math.sin(i*1.7), .25*i, w)*max(0, min(1, (f-stoss)/3))*(f < stoss+3)*-1)) for f in range(1, N+1)], 'linear', i=1)
 def s2(t):                            # fits, but it is the wrong one
     studio(s=1.2, mitte=(.2, -.6, 1.4), key=.36, fuell=.55); tuer(False); h, e, Mo = karim(t); ff = t.wort('falsche'); g, E = bund(7); g.rotation_euler.z = math.radians(-8)
     pendeln(h, Mo, E, t.N, ff-3); haelt(h, g); gesichtslicht(e); Mo.emotion(h, 'besorgt', 0); Mo.look(h, (e[0]-.14, e[1]-.30, e[2]-.26), 0); Mo.emotion(h, 'genervt', ff-3, 1.55); Mo.look(h, (e[0]+.05, -4, e[2]), ff-2)
