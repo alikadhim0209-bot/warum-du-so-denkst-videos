@@ -34,7 +34,7 @@ const misch = (a, b, u) => { if (a === undefined || b === undefined) return u < 
 const beiAlter = (T, a) => { if (a <= T[0][0]) return { ...T[0][1] }; for (let i = 1; i < T.length; i++) if (a < T[i][0]) { const [x, A] = T[i - 1], [y, B] = T[i], u = (a - x) / (y - x), r = {}; for (const n of new Set([...Object.keys(A), ...Object.keys(B)])) r[n] = misch(A[n], B[n], u); return r; } return { ...T[T.length - 1][1] }; };
 const BAU = ['hr', 'tw', 'th', 'leg', 'aw', 'lw'], bau = T => (a, x = {}) => { const k = beiAlter(T, a), d = { ...k, ...x }, f = mix(.8, 1, cl((a - 2) / 7)); d.arm = [k.a1 * f, k.a2 * f]; return d; };
 const masse = n => { const B = R.BUILDS[n]; return { hr: B.hr, tw: B.tw, th: B.th, leg: B.leg, aw: B.aw, lw: B.lw, a1: B.arm[0], a2: B.arm[1] }; };
-const einheiten = sp => R.unitsTall(sp.dims) / sp.h; // Einheiten je Meter
+const einheiten = sp => R.unitsTall(sp.dims || R.BUILDS[sp.build]) / sp.h; // Einheiten je Meter
 
 // ==================== Frisuren, die mitwachsen ====================
 // frisur('wirbel', fuelle, ecken, plus): fuelle 0..1 = wie weit der Schopf absteht, ecken 0..1 = Geheimratsecken, plus = oben mehr Haar

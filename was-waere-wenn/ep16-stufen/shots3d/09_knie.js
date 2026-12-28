@@ -6,8 +6,6 @@ module.exports = (S, T) => {
   const oma = (k, o = {}) => A(k, 'omaf70', OMA0, { blick: 88, arms: still, ...o });
   // Rueckblick: warmes Licht, weicher heller Rand, zum Schluss drueber
   const damals = (k, a = 1) => k.draw(c => { c.globalCompositeOperation = 'soft-light'; c.fillStyle = `rgba(255,190,96,${.42 * a})`; c.fillRect(0, 0, 1920, 1080); c.globalCompositeOperation = 'source-over'; const g = c.createRadialGradient(960, 520, 470, 960, 520, 1130); g.addColorStop(0, 'rgba(255,236,200,0)'); g.addColorStop(1, `rgba(255,232,190,${.9 * a})`); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });
-  const PYJ = { hose: 0, schuhe: 0, pyjama: 1 };
-  const kind = (k, o = {}) => A(k, 'zwa4', [.02, -.2, 0], { blick: 88, ...o });   // wird unten durch DU im Schlafanzug ersetzt
   const du4 = (k, o = {}) => { const { sp, ...r } = o; return A(k, 'du4', [.02, -.2, 0], { blick: 88, sp: { ...G.PYJAMA, ...(sp || {}) }, ...r }); };
 
   // 1a "Du warst vier.": DU mit vier kommt im Schlafanzug mit dem Kuscheltier in die Kellertuer getapst, sieht hinunter · Blick von unten · warm
@@ -21,9 +19,11 @@ module.exports = (S, T) => {
   S([1, 'Sie', 2], R, { ...fr('ruecknah'), off: -.15 }, k => { k.weg([0, .85, 'sanft']); k.hand(1.2); k.sfx('raum', 0, .3, { was: 'r_flur' }); const n = k.l(2), w = k.w('Wem'); A(k, 'oma58', FUENF, { blick: [[.1, 96], [1.1, -88]], kopf: [[0, 0], [.45, -34], [1.1, 0]], emo: [[0, 'neutral'], [1.0, 'curious'], [n - .1, 'smile'], [w, 'happy']], look: [[0, 0, 0], [1.0, 0, -.25]], tilt: [[0, 0], [n, 0], [n + .5, 7]], arms: still, lean: [[w - .2, 0], [w + .4, 3]] }); damals(k); });
   // 2b 0,9 s nur das Kind: die Arme sinken ganz langsam, das Laecheln bleibt noch einen Moment stehen und geht dann · kein Ton
   S([2, 'du'], R, { ...fr('rueckhoch'), off: .24 }, k => { k.weg([.8, 1, 'lin']); k.hand(1); du4(k, { emo: [[0, 'joy'], [.35, 'neutral'], [.85, 'sad']], arms: [[0, 'up'], [.3, { L: [.4, .1, 'relax'], R: [.4, .1, 'relax'] }], [.95, still]], look: [0, .5], traenen: [[.6, 0], [1.3, .3]] }); damals(k); });
-  // 3a Abend: DU liegt im Gitterbett, Oma sitzt davor auf dem Boden, haelt die kleine Hand durch das Gitter · Nachtlicht
-  // 3b "Sie schon.": das Fenster wird hell, das Kind schlaeft, Oma sitzt noch immer da und ist wach
-  S(3, 'e11_klein_zimmern', { fahrt: 'e11_klein_zimmern_g_bett', off: -.1 }, k => { k.weg([0, 1, 'lin']); k.hand(1.3); k.sfx('raum', 0, .35, { was: 'r_uhr' }); G.kinderbett(k); });
+  // 3a Abend: DU liegt im Bett, sieht zur Decke, Traene · Oma sitzt davor auf dem Boden und haelt die Hand · Uhr tickt
+  const bett = (k, o) => G.kinderbett(k, o);
+  S(3, 'e11_klein_zimmern', { fahrt: 'e11_klein_zimmern_g_bett', tint: '#d9dcff', off: -.1 }, k => { k.weg([0, .7, 'lin']); k.hand(1.3); k.sfx('raum', 0, .35, { was: 'r_uhr' }); bett(k, { emo: 'sad', traenen: .45, oma: 'worried' }); damals(k, .35); });
+  // 3b "Sie schon.": es ist hell geworden. DU schlaeft. Oma sitzt noch genauso da, wach
+  S([3, 'Sie'], 'e11_klein_zimmer', { fahrt: 'e11_klein_zimmer_g_bett', off: -.12 }, k => { k.weg([.7, 1, 'lin']); k.hand(1.2); k.sfx('raum', 0, .35, { was: 'r_garten' }); bett(k, { emo: 'sleep', oma: 'tired' }); damals(k, .6); });
 
   // 4 Heute. Oma an der Tuer, nah, sagt es zur Treppe hinunter, nicht zu Becker · Finger am Rahmen · Augen feucht, keine Traene faellt · bei "fremdes" schliesst sie kurz die Augen
   S(4, V, fv('omanah'), k => { k.weg([.2, .95, 'lin']); k.hand(1.1); k.mood('schallplatte'); const d = k.w('Dann'), f = k.w('fremdes'), e = k.le(4); oma(k, { emo: [[0, 'sad'], [d, 'worried'], [f, 'calm'], [e + .15, 'sad']], look: [[0, .12, .62], [d - .15, -.35, .25], [d + 1, .1, .6]], pitch: [[0, .2], [d, .08], [d + 1, .24]], traenen: .3, greif: { L: { welt: RAHMEN } }, arms: { L: [.3, .4, 'grip', 0, 'front'], R: [.1, .9, 'relax'] }, lean: .7 * Math.sin(k.wt * 1.8) }); });
@@ -39,8 +39,8 @@ module.exports = (S, T) => {
   // 7 bis 15: EIN Weg. Oma von vorn, die Kamera weicht vor ihr zurueck. Mit jeder Stufe aufrechter, heller, juenger; das Gesicht vergisst. Rechts von ihr die Fotos: jedes wird dunkel, wenn sie vorbei ist. Musik kommt naeher.
   // Zeiten im Kapitel (aus cli info): Stufe 2 bei 34.6, 3 bei 36.1, 4 bei 39.4, 5 bei 41.0, 6 bei 43.9, 7 bei 44.9, 8 bei 45.7, 9 bei 47.9, 10 bei 48.9
   const WEG = [[32.75, -1], [34.55, -2], [36.1, -3], [39.35, -4], [41.05, -5], [43.85, -6], [44.85, -7], [45.75, -8], [47.95, -9], [48.95, -10]];
-  const stueck = (ab, name, u, vol) => S(ab, K, { ...fk(name), off: -.12 }, k => { k.weg(u); k.hand(1.3); G.platte(k, vol); G.herz(k, .62, .45); const o = k.T - k.t - k.shot.ch.t0, L = WEG.map(([t, s]) => [t - o, s]), t = k.T - k.shot.ch.t0; G.fotos(k, t, WEG);
-    const g = (a, b, x) => clamp((x - a) / (b - a)), w = g(32.7, 49, t), hand = k.wkf ? 0 : 0; H.stufe(k, 'omaf', { lauf: L, ton: .55, leiter: 1, emo: [[36.1 - o - .01 < 0 ? 0 : 0, t < 36.2 ? 'determined' : t < 41.1 ? 'worried' : t < 45.8 ? 'neutral' : t < 49.4 ? 'smile' : 'curious']], look: [[0, 0, t < 41 ? .45 : .2]], greif: { R: { welt: [-.5, Math.max(.16, .27 * (H.wpos ? 0 : 0) + .0), 0], k: [[0, 0]] } } }); });
+  const stueck = (ab, name, u, vol) => S(ab, K, { ...fk(name), off: -.12 }, k => { k.weg(u); k.hand(1.3); G.platte(k, vol); G.herz(k, .62, .45); const t = G.tc(k), o = t - k.t, L = WEG.map(([a, s]) => [a - o, s]); G.fotos(k, G.dunkel(t, WEG)); let st = -1; for (const [a, s] of WEG) if (t >= a) st = s;
+    const auf = [[32, 'determined'], [36.6, 'worried'], [41.5, 'neutral'], [46.2, 'smile'], [49.5, 'curious']].map(([a, e]) => [Math.max(0, a - o), e]).filter((e, i, A) => i === A.length - 1 || A[i + 1][0] > 0); H.stufe(k, 'omaf', { lauf: L, ton: .55, leiter: 0, emo: auf, look: [[Math.max(0, 41 - o), 0, .4], [Math.max(.01, 46 - o), 0, .05]], lean: Math.max(0, 3 + st * .4), greif: { R: { welt: G.handlauf(t, WEG) } } }); });
   stueck([7, 'Kind', 2], 'weg1', [0, .5, 'lin'], .5);
   stueck(8, 'weg1', [.5, 1, 'lin'], .6);
   stueck(10, 'weg2', [0, .6, 'lin'], .72);
