@@ -1,7 +1,8 @@
 // 09 knie (Teil G). Kein Witz. Rueckblick e16_haus t (warm, weicher Rand), Kinderbett e11_klein zimmern, heute e16_haus v und e16_keller f.
 // Oma damals: 63 im Flur, auf der Fuenf 58, gruene Strickjacke. DU mit vier oben in der Tuer, Schlafanzug. Heute: Punktekleid.
-module.exports = (S, T) => {
+module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P, shape, line, rr, ell, poly } = T, V = 'e16_haus_v', R = 'e16_haus_r', K = G.K, Z = G.Z, fv = n => ({ fahrt: V + '_g_' + n }), fr = n => ({ fahrt: R + '_g_' + n }), fk = G.fk;
+  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const RAHMEN = [.47, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] }, FUENF = [0, 1.215, -1.1];
   const oma = (k, o = {}) => A(k, 'omaf70', OMA0, { blick: 88, arms: still, ...o });
   // Rueckblick: warmes Licht, weicher heller Rand, zum Schluss drueber
@@ -28,7 +29,7 @@ module.exports = (S, T) => {
   // 4 Heute. Oma an der Tuer, nah, sagt es zur Treppe hinunter, nicht zu Becker · Finger am Rahmen · Augen feucht, keine Traene faellt · bei "fremdes" schliesst sie kurz die Augen
   S(4, V, fv('omanah'), k => { k.weg([.2, .95, 'lin']); k.hand(1.1); k.mood('schallplatte'); const d = k.w('Dann'), f = k.w('fremdes'), e = k.le(4); oma(k, { emo: [[0, 'sad'], [d, 'worried'], [f, 'g_zu'], [e + .15, 'sad']], look: [[0, .12, .62], [d - .15, -.35, .25], [d + 1, .1, .6]], pitch: [[0, .2], [d, .08], [d + 1, .24]], traenen: .3, greif: { L: { welt: RAHMEN } }, arms: { L: [.3, .4, 'grip', 0, 'front'], R: [.1, .9, 'relax'] }, lean: .7 * Math.sin(k.wt * 1.8) }); });
   // 5 ZAEHLER eins · Herz schnell · es streckt schon eine Hand nach der Schnur
-  S(5, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.2); G.platte(k); G.herz(k, .46, .85); G.nebel(k, 1.2); G.fliesen(k, 1, .12); H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0 }); H.baby(k, { welt: [[0, 0, 6.3, Z], [k.d, 0, 6.52, Z, 'lin']], blick: 90, emo: 'laugh', look: [.4, -.5] }); });
+  S(5, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.2); G.platte(k); G.herz(k, .46, .85); G.nebel(k, 1.2); G.fliesen(k, 1, .12); H.baby(k, { welt: [[0, 0, 6.3, Z], [k.d, 0, 6.52, Z, 'lin']], blick: 90, emo: 'laugh', look: [.4, -.5] }); H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0 }); });
   // 6a Die Hand legt sich ans Gelaender, die Knoechel werden weiss · ganz nah
   S(6, K, fk('gelaender'), k => { k.weg([0, .8, 'lin']); k.hand(1); G.platte(k, .4); G.herz(k, .5, .6); oma(k, { blick: 84, emo: 'determined', look: [0, .6], greif: { R: { welt: [-.5, .16, .72], k: [[0, 0], [.55, 1]] } }, arms: { L: [.12, .9, 'relax'], R: [.3, .5, 'grip', 0, 'front'] } }); });
   // 6b "was sie immer macht": ihr Gesicht, sie atmet ein, schliesst die Augen, die Lippen ueben stumm · auf "vergessen darf" gehen die Augen auf

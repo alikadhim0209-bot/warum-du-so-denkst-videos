@@ -1,7 +1,8 @@
 // 11 hoch (Teil G). Oma traegt DU die zehn Stufen hinauf. Sie laesst nie los: die Haende bleiben von der ersten bis zur letzten Sekunde verschraenkt. Kein Witz ausser "Jetzt nicht."
 // Stufen im Kapitel (Sekunden aus cli info): unten -10 · erste -9 bei 6.8 · -8 11.5 · -7 12.1 · -6 12.65 · fuenfte -5 bei 15.4 · sechste -4 bei 21.55 · -3 35.2 · -2 36.3 · -1 37.1 · oben 0 bei 38.5. DU waechst .83 -> 10.83, Oma 60 -> 70.
-module.exports = (S, T) => {
+module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp } = T, K = G.K, Z = G.Z, V = 'e16_haus_v', fk = G.fk, fv = n => ({ fahrt: V + '_g_' + n });
+  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const WEG = [[-9, -10], [6.8, -9], [11.5, -8], [12.1, -7], [12.65, -6], [15.4, -5], [21.55, -4], [35.2, -3], [36.3, -2], [37.1, -1], [38.5, 0]];
   // Alter des Kindes: springt mit derselben Feder wie Oma
   const alter = t => { let i = 0; while (i + 1 < WEG.length && t >= WEG[i + 1][0]) i++; const a = H.alter('du', WEG[i][1]); return i ? mix(H.alter('du', WEG[i - 1][1]), a, H.FEDER(t - WEG[i][0]).a) : a; };

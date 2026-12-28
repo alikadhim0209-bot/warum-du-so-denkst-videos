@@ -1,7 +1,8 @@
 // 07 elfte (Teil G). Keller im Fest-Zustand, die Platte spielt froehlich weiter: das ist das Unheimliche. DU ist zehn Monate alt, nur Kopf, Haende, Fussspitzen schauen aus dem T-Shirt. Es lacht. Nie Angst zeigen.
 // Anschluss an 06: Stoffhaufen am Fuss der Treppe (0, 2.78), Hose auf Stufe 5, Schuhe auf 6 und 7. Tonarm laeuft nach H.TONARM.
-module.exports = (S, T) => {
+module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp } = T, K = G.K, Z = G.Z, fk = G.fk, START = [0, 2.78, Z];
+  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const ballon = (k, o = {}) => H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0, ...o });
 
   // 1a Der Stoffhaufen. Es regt sich etwas, eine Beule wandert nach oben, plopp: ein Kopf im Halsausschnitt, staunt, lacht · zwei kleine Haende patschen auf den Boden · Schrift gross · Stoff, Plopp, Brabbeln
@@ -24,7 +25,7 @@ module.exports = (S, T) => {
     if (k.t > e) { const u = k.t - e, g = Math.max(0, .5 * Math.sin(clamp(u / 1.5) * Math.PI) * (.6 + .4 * Math.sin(k.wt * 23))) * (k.t < n ? 1 : Math.max(0, 1 - (k.t - n) * 2)); G.kreideS(k, 11, g); G.dunkelelf(k, gl((k.t - n) / .8)); if (Math.abs(u) < 1) k.sfx('raum', e, .5, { was: 'r_kohlenkammer' }); } });
 
   // 4a ZAEHLER vier: Bodenbild, vier Fliesen leuchten nacheinander, das Baby sitzt vor der ersten
-  S(4, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.4); G.platte(k, .8); G.herz(k, .85, .55); G.nebel(k); G.fliesen(k, 4, .1, .2); ballon(k); const l = k.w('Du'); H.baby(k, { welt: [[0, 0, 3.28, Z], [l, 0, 3.28, Z], [k.d, 0, 3.4, Z, 'an']], blick: 90, pose: [[0, 'haelt'], [l, 'krabbelt']], emo: 'happy', look: [.4, -.4] }); });
+  S(4, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.4); G.platte(k, .8); G.herz(k, .85, .55); G.nebel(k); G.fliesen(k, 4, .1, .2); const l = k.w('Du'); H.baby(k, { welt: [[0, 0, 3.28, Z], [l, 0, 3.28, Z], [k.d, 0, 3.4, Z, 'an']], blick: 90, pose: [[0, 'haelt'], [l, 'krabbelt']], emo: 'happy', look: [.4, -.4] }); ballon(k); });
   // 4b "krabbelst los": tief am Boden vor ihm: Haende patschen auf uns zu, das Hemd schleift, die Augen haengen am Ballon ueber uns
   // 5a ... in der Luft haengt die Schnur ins Bild
   S([4, 'krabbelst'], K, fk('krabbel'), k => { k.weg([0, 1, 'lin']); k.hand(2.6); G.platte(k, .8); G.herz(k, .85, .5); k.sfx('krabbeln', .1, .7, { dauer: k.d }); H.baby(k, { welt: [[0, .02, 3.4, Z], [k.d, .06, 4.05, Z, 'lin']], blick: 90, emo: [[0, 'happy'], [.7, 'laugh']], look: [0, -.8] }); });

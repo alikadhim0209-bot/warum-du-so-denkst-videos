@@ -1,8 +1,9 @@
 // 08 helfer (Teil G). Oben e16_haus v (Regentag, Flur voll), unten e16_keller f. Oma blaues Punktekleid ohne Krone. Die Platte laeuft durch: unten froehlich laut, oben dumpf. Das Herz wird mit jedem Zaehler schneller.
 // Baby (y): 1b 3,75 · 5b unterm Tisch · 9 = drei Meter 4,43 · 12 hinter dem Schlauch der Waschmaschine · 13 = zwei Meter 5,43
 // Oma steht die ganze Zeit mit den Fussspitzen VOR der ersten Stufe (y -.3). Erst in 09 geht der Fuss darueber.
-module.exports = (S, T) => {
+module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P } = T, V = 'e16_haus_v', K = G.K, Z = G.Z, fv = n => ({ fahrt: V + '_g_' + n }), fk = G.fk;
+  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const RAHMEN = [.47, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] };
   const oben = k => G.platte(k, .3, 'oben');
   const oma = (k, o = {}) => A(k, 'omaf70', OMA0, { blick: 88, arms: still, ...o });
@@ -38,7 +39,7 @@ module.exports = (S, T) => {
   S(8, V, { ...fv('becker'), off: -.08 }, k => { k.weg([.6, 1, 'lin']); k.hand(2.6); oben(k); const f = .22, zF = k.t < f ? .74 : Math.max(0, .74 - 4.905 * (k.t - f) ** 2), l = f + .39; k.sfx('karton', l, .8); k.shake(l, .18, 6); oma(k, { welt: [-.72, -.86], blick: 40, emo: 'worried', arms: still, look: [.6, .3] });
     A(k, 'becker61', [.24, -.42], { blick: -120, emo: [[0, 'shocked'], [1.0, 'worried']], arms: [[0, { L: [-.02, .5, 'platte', 0, 'front'], R: [-.02, .5, 'platte', 0, 'front'] }], [f, 'cheeks']], look: [[0, 0, .6], [.7, -.5, 0]] }); k.prop('waeschekorb16', { welt: [.12, -.74, 0], hoch: zF, dampf: .7, neig: k.t < l ? (k.t > f ? (k.t - f) * 16 : 0) : 6 * Math.exp(-6 * (k.t - l)) * Math.cos((k.t - l) * 22) }); });
 
-  const zaehler = (z, n, y, takt, emo = 'happy') => S(z, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.4); G.platte(k); G.herz(k, takt, .75); G.nebel(k); G.fliesen(k, n, .12, .17); H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0 }); H.baby(k, { welt: [[0, 0, y - .12, Z], [k.d, 0, y + .1, Z, 'lin']], blick: 90, emo, look: [.4, -.4] }); });
+  const zaehler = (z, n, y, takt, emo = 'happy') => S(z, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.4); G.platte(k); G.herz(k, takt, .75); G.nebel(k); G.fliesen(k, n, .12, .17); H.baby(k, { welt: [[0, 0, y - .12, Z], [k.d, 0, y + .1, Z, 'lin']], blick: 90, emo, look: [.4, -.4] }); H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0 }); });
   // 9 ZAEHLER drei: gleiches Bodenbild wie in 07
   zaehler(9, 3, 4.43, .72);
 
