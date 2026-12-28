@@ -60,10 +60,10 @@ module.exports = (S, T) => {
   // 10c die Flanke des Busses, der Zaun rauscht vorbei, das Brot kommt naeher · - · - · der Bus wird langsamer und haelt dicht am Zaun · Reifen, Bremse, Druckluft · Kamera haengt am Bus, echte Parallaxe
   S([10, 'fährt'], 'e14_halt_os', { fahrt: 'e14_halt_os_flanke' }, k => { wegBus(k); k.hand(5, 1.5); C.brot(k); C.vorn(k, 'pa', huepf(k)); const t = HALT - (k.shot.t0 - k.shot.ch.t0); k.sfx('rad_quietscht', .7, .5); k.sfx('luftbremse', Math.min(k.d - .4, t - .1), .9); });
   // 10d Totale am Spalt entlang: Bus, Zaun, schiefes Brot, Haus · - · - · das Brot knarzt und sackt einen Fingerbreit · Motor im Leerlauf · alles 3D, Schatten faellt auf den Bus
-  const SACK = k => -22.4 - .6 * gl((k.t - .9) / .15);
+  const SACK = k => -21.0 - .5 * gl((k.t - .9) / .15);
   S([10, 'Dahinter'], 'e14_halt_o', { fahrt: 'e14_halt_o_schicht' }, k => { k.weg([0, 1, 'sanft']); k.hand(3); C.brot(k, { neig: SACK(k) }); k.sfx('schritt_kies', .9, .3); });
   // 10e der Spalt ganz nah: eine Handbreit zwischen Kruste und Dach · - · - · ein Kruemel loest sich und faellt durch den Spalt · - · Kruemel mit echter Fallzeit
-  S([10, 'Noch'], 'e14_halt_o', { fahrt: 'e14_halt_o_spalt' }, k => { k.weg([0, 1, 'sanft']); k.hand(2.5); C.brot(k, { neig: -23 }); const t = k.t - .35, h = 3.1 - (t > 0 ? 4.905 * t * t : 0); if (h > .15) { const p = k.p3(1.3, 4.5, h); k.draw(c => { c.translate(p.x, p.y); c.rotate(t * 7); shape(c, poly([[-.03, -.02], [.02, -.03], [.035, .012], [-.01, .03]].map(q => [q[0] * p.ppm, q[1] * p.ppm])), '#a5622c', { lw: 4, sh: false }); }); } });
+  S([10, 'Noch'], 'e14_halt_o', { fahrt: 'e14_halt_o_spalt' }, k => { k.weg([0, 1, 'sanft']); k.hand(2.5); C.brot(k, { neig: -21.5 }); const t = k.t - .35, h = 3.1 - (t > 0 ? 4.905 * t * t : 0); if (h > .15) { const p = k.p3(.52, 4.36, h); k.draw(c => { c.translate(p.x, p.y); c.rotate(t * 7); shape(c, poly([[-.03, -.02], [.02, -.03], [.035, .012], [-.01, .03]].map(q => [q[0] * p.ppm, q[1] * p.ppm])), '#a5622c', { lw: 4, sh: false }); }); } });
 
   // 11 DU ruettelt mit beiden Haenden an der Stange, der ganze Koerper ruckt; hinter der Scheibe fuellt das Brot den Himmel · beide Haende fest um die Stange · Augen weit, Mund gross, sieht zum Brot und zurueck zu Papa · bei "Bitte" laesst eine Hand los und faltet sich · Stange klappert · Brot hinter echtem Fenster
   const innen = k => { k.sfx('raum', 0, 1, { was: 'r_bus' }); };
