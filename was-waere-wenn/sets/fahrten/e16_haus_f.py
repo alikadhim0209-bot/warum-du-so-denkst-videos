@@ -1,13 +1,13 @@
 """Fahrten e16_haus, Teil F (01, 02). Wird am Ende von e16_haus.py ausgefuehrt: _F, zug, P, DU, MAMA, PA, _v ... kommen von dort."""
 # ==================== Teil F (Kapitel 01, 02) ====================
 if ANSICHT == 't':
-    # Kamera laeuft rueckwaerts vor DU her. Startet nah (T-Shirt), weicht ab Stufe 2 zurueck: Fuesse, Stufen und Gelaender im Bild, Ausschnitt haengt an der STUFE, nicht an DU: Er waechst sichtbar nach oben hinaus.
-    # Ab Stufe 6 kommt die Stirnwand (y -6.8) naeher: Die Kamera endet nah am Gesicht. (Stufe, Abstand, Zielhoehe ueber der Stufe, Ausschnitt in m, seitlich Kamera, seitlich Ziel)
+    # Bild 1 (01 Z1): Kamera laeuft rueckwaerts vor DU her, nah, Ausschnitt 1,5 m haengt an der STUFE. Stufe 0, 1,5, 3
     def _renn(s, ab, zh, hoch, kx=.1, zx=0):
         y, z = (-3.32, 0) if s <= 0 else (-3.6 - .28 * (s - .5), .18 * s)
         ky_ = max(y - ab, -6.64)
-        return ((kx, ky_, z + zh + .45), (zx, y, z + zh), (y - ky_) * 20.25 / hoch)
-    _F('f_renn', _renn(0, 1.75, 1.08, 1.5), _renn(1, 1.8, 1.04, 1.6), _renn(2, 1.9, .93, 1.98), _renn(3.6, 1.9, .93, 1.98), _renn(4.8, 1.8, .93, 1.98, .16, -.02), _renn(6, 1.5, .93, 1.98, .24, -.05), _renn(7, 1.22, .95, 1.95, .32, -.08), _renn(7.5, 1.06, 1.17, 1.6, .36, -.08), _renn(8, .9, 1.4, 1.22, .4, -.08), puppen=[P(DU, 0, -4.02, .36)])
+        return ((kx, ky_, z + zh + .4), (zx, y, z + zh), (y - ky_) * 20.25 / hoch)
+    _F('f_renn', _renn(0, 1.75, 1.07, 1.5), _renn(1.5, 1.8, 1.07, 1.5), _renn(3, 1.8, 1.08, 1.5), puppen=[P(DU, 0, -4.02, .36)])
+    _F('f_blitz', ((.1, -6.62, 2.86), (0, -5.5, 2.41), 11.6), ((.08, -6.6, 2.86), (0, -5.45, 2.41), 11.9), puppen=[P(DU, 0, -5.5, 1.44)])
     _F('f_unten', *zug((1.45, -.55, 1.45), (-.2, -5, 1.5), (1.2, -.85, 1.42), (-.15, -5, 1.55), 24, 2), puppen=[P(DU, 0, -5.86, 1.44)])
     _F('f_oben', *zug((.25, -3.6, 2.5), (.02, -5.86, 2.72), (.12, -3.95, 2.6), (.02, -5.86, 2.76), 27, 2), puppen=[P(DU, 0, -5.86, 1.44)])
     _F('f_rutsch', ((2.0, -3.75, 1.75), (.4, -5.45, 2.45), 17), ((2.05, -2.75, 1.65), (.38, -4.6, 1.95), 18.5), ((2.05, -1.6, 1.5), (.3, -3.7, 1.35), 21), ((1.95, -.5, 1.4), (.25, -3.0, 1.03), 25), puppen=[P(DU, .35, -2.85)])
@@ -32,3 +32,8 @@ elif ANSICHT == 'h2':
     _F('k02_schlau', *zug((-.75, -.9, 1.45), (.95, -2.35, 1.22), (-.5, -1.1, 1.45), (.95, -2.35, 1.27), 28, 2), puppen=[P(PA, .75, -2.2)])
 elif ANSICHT == 'd':
     _F('k02_schalter', *zug((1.05, -1.95, .92), (0, 0, .6), (.85, -1.7, .86), (0, 0, .64), 29, 2), puppen=[P(PA, 0, 0, -.75)])
+# Blitz durch die Stockwerke (01 Z1): DU kommt oben an der Treppe an, ueberall derselbe Bildpunkt: Fusspunkt (-1.2, -3.3), Ausschnitt 1,98 m
+if ANSICHT in ('h1', 'h2', 'h3'):
+    _F('f_blitz', ((-1.05, -1.4, 1.38), (-1.2, -3.3, .93), 19.4), ((-1.07, -1.36, 1.38), (-1.2, -3.26, .93), 19.4), puppen=[P(PA, -1.2, -3.3)])
+elif ANSICHT == 'd':
+    _F('f_blitz', ((.3, -1.75, 1.05), (0, 0, .78), 25), ((.22, -1.5, 1.02), (0, 0, .8), 25), puppen=[P(PA, 0, 0, -.75)])

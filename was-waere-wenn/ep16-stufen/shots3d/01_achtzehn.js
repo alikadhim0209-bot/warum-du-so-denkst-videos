@@ -1,15 +1,25 @@
 // 01 achtzehn (Teil F). Kulisse e16_haus: t = Flur Alltag, s = Schnitt durch das Haus. DU: T-Shirt, Jeans, Turnschuhe. Mama: Waeschekorb. Oma: gruene Jacke, strickt.
 module.exports = (S, T) => {
   const H = require('./_h')(T), { A, mix, gl } = H, FL = 'e16_haus_t', fa = n => ({ fahrt: 'e16_haus_t_' + n });
-  const RENN = [[-.2, 0], [.34, 1], [.88, 2], [1.42, 3], [1.96, 4], [2.5, 5], [3.04, 6], [3.58, 7], [4.12, 8]]; // Bild 1 ist mitten im Lauf
+  const RENN = [[-.3, 0], [.12, 1], [.58, 2], [1.04, 3], [1.6, 4]]; // Bild 1 ist mitten im Lauf; der vierte Schritt faellt schon in den Schnitt
   const mama = (k, welt, o = {}) => A(k, 'mama', welt, { hold: { B: 'waeschekorb16' }, ...o });
   const oma = (k, o = {}) => A(k, 'oma', [-1.0, -.62], { blick: -62, legs: 'sit', hold: { B: 'strick16' }, look: [0, .5], ...o });
 
-  // 1 Koerper: DU rennt die Treppe hoch, jede Stufe ein Jahr und ein Ruck · Haende: rudern beim Rennen · Gesicht: voller Vorfreude, Blick nach oben
-  //   neu: jede halbe Sekunde ein neues Alter, auf dem Absatz achtzehn · Geraeusche: acht Toene, immer einen halben hoeher · 3D: Kamera laeuft rueckwaerts vor DU her
+  // 1a Koerper: DU rennt die Treppe hoch, jede Stufe ein Jahr und ein Ruck (elf, zwoelf, dreizehn) · Haende: schwingen locker, T-Shirt frei · Gesicht: voller Vorfreude
+  //    3D: Kamera laeuft rueckwaerts nah vor DU her
   S(1, FL, fa('f_renn'), k => { k.mood('m_schleich'); k.sfx('r_flur', 0, .25, { dauer: k.d }); k.hand(4, 1.2); k.schaerfe(2.4, 4);
-    const ST = [0, 1, 2, 3.6, 4.8, 6, 7, 7.5, 8], u = s => { let i = 0; while (i + 2 < 9 && ST[i + 1] < s) i++; return (i + (s - ST[i]) / (ST[i + 1] - ST[i])) / 8; }; /* Stuetzen der Fahrt stehen bei diesen Stufen */ k.weg([[0, .05], ...RENN.slice(1).map(([t, s]) => [t + .2, u(s), 'lin'])]);
-    H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', sprung: 1.5, lauf: RENN, blick: -90, arms: 'walk', emo: [[0, 'happy'], [.9, 'joy'], [2.0, 'happy'], [4.15, 'smug']], look: [[0, 0, -.2], [4.2, 0, .1]] }); });
+    k.weg([[0, .04], [.36, .28, 'lin'], [.8, .62, 'lin'], [1.4, 1, 'lin']]);
+    H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', sprung: 1.5, lauf: RENN, blick: -90, arms: 'walk', leiter: 1, emo: [[0, 'happy'], [.7, 'joy']], look: [0, 0] }); });
+  // 1b Blitz durch das Leben: harte Schnitte mitten im Schritt, immer derselbe Bildpunkt und dieselbe Schrittphase: achtzehn (Absatz), sechsundzwanzig, zweiundvierzig, achtundfuenfzig
+  const blitz = (alter, set, fahrt, welt, blick, ab, ton, emo) => S(ab[0], set, { fahrt, off: ab[1] }, k => { k.weg([0, 1, 'lin']); k.hand(4, 1.2); k.sfx('aelter', 0, .6, { halbton: ton }); k.sfx('stufe', 0, .5); k.sfx('stufe', .28, .4);
+    const F = H.FEDER(k.wt + .1, 1); A(k, 'du' + alter, welt, { blick, legs: 'walk', arms: 'walk', freq: 3.4, phase: k.shot.t0, emo, s: 1 + (F.s - 1) * 1.6, squash: F.q * .8, haarschwung: F.haar * 1.3 }); });
+  blitz(18, FL, 'e16_haus_t_f_blitz', [0, -5.5, 1.44], -90, [[1, 'wenn'], 0], 3, 'smug');
+  blitz(26, 'e16_haus_h1', 'e16_haus_h1_f_blitz', [-1.2, -3.3, 0], 90, [[1, 'wenn'], .45], 5, 'happy');
+  blitz(42, 'e16_haus_h2', 'e16_haus_h2_f_blitz', [-1.2, -3.3, 0], 90, [[1, 'wenn'], .9], 7, 'neutral');
+  blitz(58, 'e16_haus_h3', 'e16_haus_h3_f_blitz', [-1.2, -3.3, 0], 90, [[1, 'wenn'], 1.35], 9, 'strain');
+  // 1c Koerper: siebenundsechzig, ganz oben in der Dachluke, keucht, Schultern heben sich · Haende: beide am Lukenrand · Gesicht: verdutzt in die Kamera
+  S([1, 'Jahr'], 'e16_haus_d', { fahrt: 'e16_haus_d_f_blitz' }, k => { k.weg([0, 1, 'aus']); k.hand(3); k.sfx('aelter', 0, .65, { halbton: 11 }); k.sfx('atem', .25, .6); const F = H.FEDER(k.wt + .1, 1), a = Math.sin(k.wt * 9) * .5 + .5;
+    A(k, 'du67', [0, 0, -.75], { blick: -84, s: 1 + (F.s - 1) * 1.6, squash: F.q * .8 + a * .022, haarschwung: F.haar * 1.3, arms: 'stuetzen', greif: { L: [-.36, -.36, .16], R: [.36, -.36, .16] }, emo: [[0, 'strain'], [.45, 'surprised'], [1.0, 'confused']], look: [[0, 0, .3], [.4, 0, 0]] }); });
 
   // 2 Koerper: Mama kommt mit dem Korb an die Treppe, legt den Kopf zurueck · Haende: Korb fest an beiden Seiten · Gesicht: muede, hoeflich
   S(2, FL, fa('f_unten'), k => { k.weg([0, .5, 'lin']); k.hand(3); k.sfx('schritte_flur', .1, .4); k.sfx('schritte_flur', .5, .35);
