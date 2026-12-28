@@ -40,6 +40,20 @@ module.exports = (T, H) => {
   // Hand am Gelaender: gleitet mit
   G.handlauf = (t, weg) => { let y = 0; for (let i = 0; i < weg.length; i++) { const Y = s => .27 * (-s - .5) + .22; if (t >= weg[i][0]) { y = Y(weg[i][1]); const n = weg[i + 1]; if (n) y = mix(y, Y(n[1]), gl((t - (n[0] - .5)) / .5)); } } y = clamp(y, .14, 2.36); return [-.5, y, .84 - y * .22 / .27]; };
 
+  // ---------- Oma traegt DU ---------- Das Kind sitzt vor ihr auf den Unterarmen, Arme um ihren Hals, Beine haengen. Es waechst, sie haelt.
+  // G.traegt(k, { wer, welt | lauf, alter (Zahl), blick, emo, kind (emo), kindlook, kindkopf, hoch 0..1 (0 = kniet und greift, 1 = steht mit Kind), hemd, ... })
+  const R2 = require('../../engine/rig2.js'), V4 = require('../../engine/version4.js');
+  G.traegt = (k, o = {}) => { const { wer = 'omaf60', alter = .83, kind = 'happy', kindlook = [0, 0], kindkopf, hoch, lauf, seite = 1, blick, sp = {}, kindlaute, ...r } = o, a = typeof alter === 'number' ? alter : k.wkf(alter), nm = 'du' + Math.max(.83, Math.round(a * 50) / 50), K = C[nm], h = hoch === undefined ? 1 : k.wkf(hoch), uK = C.TEILE.einheiten({ ...K });
+    const kin = (c, i) => { const uO = C.TEILE.einheiten({ ...C[wer.replace(/[\d.]+$/, '') + '60'] }), m = uO / uK, w = i.dreh || 0, D = Math.PI / 180, q = { ...K, hose: 0, schuhe: 0 }, bein = q.dims.leg, rumpf = q.dims.th, gr = clamp((a - .83) / 10); // hier haelt sie: Unterarme unter dem Po
+      const em = Array.isArray(kind) ? kind : [[0, kind]]; let j = 0; while (j + 1 < em.length && k.wt >= em[j + 1][0]) j++; const ek = j ? gl((k.wt - em[j][0]) / .24) : 1, sprichtJetzt = k.spricht ? 0 : 0;
+      const x0 = seite * mix(26, 62, gr) * Math.cos(w * D), y0 = i.hip[1] - mix(54, 26, gr) + (1 - h) * 0, kp = kindkopf === undefined ? -seite * mix(10, 24, gr) : k.wkf(kindkopf), schwung = Math.sin(k.wt * 2.1) * mix(3, 9, gr);
+      c.save(); c.translate(i.hip[0] + x0, y0); c.rotate(seite * mix(3, 7, gr) * D); c.scale(m, m);
+      const st = { emo: em[j][1], emo2: j ? em[j - 1][1] : undefined, emoK: ek, dreh: w + (o.kinddreh === undefined ? -seite * 14 : o.kinddreh), kopf: kp, look: k.wkf(kindlook) || [0, 0], pitch: 0, ruhig: true, neu: 1, leben: 1, squash: 0, lean: 0, talk: k.mundVon ? 0 : 0, arms: { L: [.06, .16, 'relax', 0, seite > 0 ? 'front' : 'mid'], R: [.1, .3, 'relax', 0, 'front'] }, legs: 'frei', noblink: 0, lidschlag: V4.blinzeln((k.shot ? k.shot.t0 : 0) + k.t, 77), schwH: schwung * .5,
+        bein: B => { const g = B.tw * .3, z = B.leg * mix(.35, .22, gr); return { L: [-g * 1.25, B.leg * 0 - 0, z + schwung, -18], R: [g * 1.25, 4, z - schwung, -18], hip: 0 }; } };
+      const mu = kindlaute || (o.kindspricht && k.stimme ? k.stimme(K.voice) : null); if (mu) st.mund = mu; c.translate(0, bein * mix(.55, .72, gr)); R2.drawChar(c, q, st, k.wt); c.restore(); };
+    const ARM = { L: [-.12, mix(.62, .5, clamp((a - 1) / 6)), 'flach', 0, 'front', undefined, .55], R: [-.12, mix(.5, .62, clamp((a - 1) / 6)), 'flach', 0, 'front', undefined, .6] }, gem = { blick, arms: ARM, nah: kin, lean: mix(0, -5, clamp((a - 3) / 8)), sp, ...r };
+    return lauf ? H.stufe(k, wer.replace(/[\d.]+$/, ''), { lauf, ...gem }) : A(k, wer, o.welt, gem); };
+
   // ---------- DU mit vier im Schlafanzug ----------
   G.PYJAMA = { _du: 0, koerperteil: undefined, short: undefined, hosenbein: undefined, unterhose: undefined, schulter: undefined, outfit: 'tshirt', pattern: 'stripes', top: '#7fb0dc', top2: '#eaf4ff', sleeve: '#7fb0dc', pants: '#7fb0dc', schuhe: 0 };
   // Kinderbett (e11_klein zimmer/zimmern, Fahrt g_bett, Blick nach -x): DU liegt, Kopf rechts, Decke; Oma sitzt davor auf dem Boden und haelt die Hand
