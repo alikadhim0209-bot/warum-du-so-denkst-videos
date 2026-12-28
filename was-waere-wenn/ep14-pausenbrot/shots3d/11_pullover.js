@@ -7,7 +7,7 @@ module.exports = (S, T) => {
   const stand = (k, o = {}) => ({ glas: tc(k) > 9.62 ? 1 : 0, kaeseDu: tc(k) > 9.62 && tc(k) < 12.0 ? 1 : 0, kaesePapa: tc(k) > 12.0 ? 1 : 0, papa: { butter: bp(k), marm: md(k) }, du: { butter: bd(k), ...(o.du || {}) }, ...o.r });
 
   // 1  zwei Ruecken am Tisch, der kleine auf dem Hocker, beide leicht vorgebeugt; Ellbogen gehen im Streichtakt, nicht im selben · je ein Messer · beide sehen nach unten, DU einmal kurz hoch zu Papa · die Kamera kommt heran, Uhr zeigt halb fuenf · Kuechenuhr, Schmieren · Lampenlicht, Nacht im Fenster
-  S(1, 'e14_kueche_l', { fahrt: 'e14_kueche_l_c11_ruecken' }, k => { k.weg([0, .9, 'sanft']); k.hand(2.5); k.mood('m_warm'); k.sfx('raum', 0, 1, { was: 'r_uhr' }); k.sfx('schmieren', .7, .6); k.sfx('schmieren', 2.4, .5, { halbton: 1 }); C.busuhr(k, 4, 30, 8, { kueche: 1, lauf: 1 });
+  S(1, 'e14_kueche_l', { fahrt: 'e14_kueche_l_c11_ruecken' }, k => { k.weg([0, .9, 'sanft']); k.hand(2.5); k.mood('m_warm'); k.sfx('raum', 0, 1, { was: 'r_uhr' }); k.sfx('hall', 0, 1, { was: 'zimmer' }); k.sfx('schmieren', .7, .6); k.sfx('schmieren', 2.4, .5, { halbton: 1 }); C.busuhr(k, 4, 30, 8, { kueche: 1, lauf: 1 });
     X.tisch(k, 0, { ...stand(k) }); X.hocker(k); const el = (t, f) => .5 + .06 * Math.sin(t * f), h = k.w('Licht');
     X.papa(k, { lean: 2 + .8 * Math.sin(k.t * 3.6), arms: { L: [.1, el(k.t, 7.2), 'fist', 0, 'front'], R: [.16, .52, 'relax', 0, 'front'] }, pitch: .55, emo: 'smile', kopf: [[0, 0], [h + .1, 0], [h + .5, -28]] });
     X.du(k, { lean: 2 + .9 * Math.sin(k.t * 4.3 + 1), arms: { L: [.12, el(k.t + 1, 8.4), 'fist', 0, 'front'], R: [.16, .5, 'relax', 0, 'front'] }, pitch: .5, emo: 'smile', kopf: [[0, 0], [1.5, 0], [1.9, 38], [2.7, 38], [3.1, 0]] }); });
@@ -42,7 +42,7 @@ module.exports = (S, T) => {
   const TUER = (k, o = {}) => H.haustuer(k, { auf: 1, raum: true, ...o });
   const boden = (x, y) => { const st = gl((y - 8.60) / .10) * gl((.86 - Math.abs(x)) / .08), weg = .035 * gl((.66 - Math.abs(x)) / .05); return Math.max(.165 * st, weg, .03); };
   const PW = [0, 7.55, .02], pulli = (k, o = {}) => PU.malen(k, { welt: PW, L: 3, blick: 90, auf: boden, ...o });
-  const vogel = (k) => k.sfx('raum', 0, 1, { was: 'r_garten' });
+  const vogel = (k) => { k.sfx('raum', 0, 1, { was: 'r_garten' }); k.sfx('hall', 0, 1, { was: 'aussen' }); };
   const MA = (k, w, o) => A(k, 'mamab', w, o), PA = (k, w, o) => A(k, 'papak', w, o), DU = (k, w, o) => H.du(k, 11, w, { ...o, sp: { klecks: .35 } });
   const SD = [-.72, 9.02, .15], SM = [.02, 9.30, .165], SP = [.72, 9.04, .15];
   // ab dem Telefon: Papa steht in der Tuer, Mama rechts auf der Stufe, der Hoerer haengt in der Luecke zu DU
