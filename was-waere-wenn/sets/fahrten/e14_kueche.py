@@ -14,7 +14,7 @@ if ANSICHT == 'h':       # b_zeile: an der Kuechenzeile entlang auf Papa (-.72, 
     _F('b_zeile', *zug((1.45, -1.3, 1.4), (-1.05, 1.85, 1.0), (.55, .35, 1.5), (-.85, 1.75, 1.34), 29, 4, 33), puppen=[P(PAPA, -.72, 1.6)])
 if ANSICHT in 'hn':      # b_brett: von oben auf das Brett (-.72, 2.04, .92)
     _F('b_brett', *zug((-.62, 1.60, 1.50), (-.72, 2.03, .92), (-.69, 1.70, 1.44), (-.72, 2.04, .92), 38, 2), puppen=[])
-if ANSICHT == 'm':       # b_du: DU am Tisch (1.1, .15), hinten Tuer und Waschmaschine
+if ANSICHT in 'mn':      # b_du: DU am Tisch (1.1, .15), hinten Tuer und Waschmaschine
     _F('b_du', *zug((-.35, -1.15, 1.3), (1.1, .5, 1.08), (.2, -.72, 1.22), (1.12, .3, 1.12), 30, 3, 33), puppen=[P(DU, 1.1, .15)])
 if ANSICHT == 'n':
     _F('b_vier', *zug((.45, -1.75, .95), (-.35, .6, .78), (-.15, -1.15, 1.0), (-.6, .6, .85), 30, 3), puppen=[P((1.02, '#4f7fb8'), -.05, .3), P((1.3, '#8fc4e8'), -.85, .5)])
