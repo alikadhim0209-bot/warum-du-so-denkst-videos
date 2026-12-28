@@ -23,7 +23,8 @@ if ANSICHT == 'a':
     F('a_maedchen', ((2.3, -5.7, 1.6), (.35, 1.4, 2.1), 28), ((1.95, -5.2, 1.6), (.3, 1.4, 2.1), 28))                                            # ueber die Schulter des Maedchens
     F('a_hoch', ((-2.2, -5.4, 1.25), (0, 3, 3.9), 21), ((-1.6, -4.5, 1.2), (0, 3, 4.3), 21))                                                      # von unten: Baer so gross wie die Buehne
     F('a_riese', ((0, -14.0, 2.3), (0, 6, 9.0), 19), ((.1, -12.0, 1.95), (0, 6, 9.8), 19))                                                        # 20 m hohes Bild ueber der Buehne
-    F('a_seite', ((9.6, -3.6, 2.3), (4.0, 6.5, 2.0), 26), ((8.7, -2.2, 2.1), (6.0, 7.5, 1.8), 26))                                               # Buehnenseite, dahinter der Mais
+    F('a_papa', ((0, -12.0, 1.95), (0, 6, 9.0), 30), ((0, -11.4, 1.95), (0, 6, 12.0), 30), ((0, -11.0, 1.95), (0, 6, 15.5), 30))                       # Kap. 19: am 20 m hohen Papabild hinauf bis zur Muetze
+    F('a_seite', ((9.9, -4.2, 2.4), (3.3, 4.4, 2.2), 25), ((9.2, -3.2, 2.2), (4.2, 5.4, 2.0), 25))                                               # Buehnenseite, dahinter der Mais
     F('a_flucht', ((8.6, -1.9, 1.7), (6.3, 6.5, 1.4), 27), ((8.5, -.9, 2.6), (6.3, 9, 2.2), 27), ((8.3, .3, 4.0), (6.2, 14, 3.3), 27))            # DU rennt in den Mais, Kamera steigt darueber
     F('a_hocker', ((-1.3, -1.6, 2.35), (0, 1.75, 1.62), 30), ((-.7, -.4, 2.1), (0, 1.75, 1.5), 30))                                              # leerer Hocker
     F('a_feld', ((-2.6, -12.6, 2.45), (6.5, 8, 5.2), 22), ((-1.8, -11.4, 2.35), (6.5, 8, 5.4), 22))                                              # Publikum von hinten, rechts neben der Buehne ueber dem Mais der Baer
