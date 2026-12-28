@@ -15,8 +15,8 @@
 | 3.1. | Zähl nach | Grab zwölf | Station vier ganz | Die Besichtigung |
 | 4.1. | Nachahmer | Neben dir schläft | **frei** | Du lebst allein |
 | 5.1. | **frei** (alter Mama-Entwurf) | Er hat meine Schuhe | **frei** | Das vierte Date |
-| 6.1. | **frei** | Wenn der Regen verstummt | **frei** | Der Schacht |
-| 7.1. | **frei** | **frei** | **frei** | Raunacht |
+| 6.1. | Standort (489197413) | Wenn der Regen verstummt | **frei** | Der Schacht |
+| 7.1. | Mast im Wald (489198487) | **frei** | **frei** | Raunacht |
 | 8.1. | Kamera neun 1 | Kamera neun 2 | **frei** | Kamera neun 3 |
 | 9.1. | Kamera neun ganz | **frei** | **frei** | **frei** |
 | ab 10.1. | **frei** | **frei** | **frei** | **frei** |
