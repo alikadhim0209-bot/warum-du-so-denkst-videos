@@ -32,3 +32,5 @@ if ANSICHT == 'v':                                       # 11: oben in der helle
     _F('g_angekommen', *zug((.42, -3.15, 1.12), (.06, -.3, .86), (.24, -2.35, 1.22), (.1, -.35, 1.12), 27, 3), puppen=[_o, P(DU, .35, -.35, .35)])
 if ANSICHT == 'sp':                                      # 10: links damals, rechts heute, Trennlinie in der Bildmitte bei y 3.0
     _F('g_paar', *zug((11.2, 3.0, -.1), (0, 3.0, -.55), (10.6, 3.0, -.1), (0, 3.0, -.55), 33, 2), puppen=_pp)
+if ANSICHT == 'sf':                                      # 07: naeher an die letzten Stufen, das Baby und die elfte
+    _F('g_elf', *zug((8.2, 5.6, -.7), (0, 5.6, -1.35), (7.0, 6.35, -1.05), (0, 6.35, -1.7), 31, 2), puppen=_pp)

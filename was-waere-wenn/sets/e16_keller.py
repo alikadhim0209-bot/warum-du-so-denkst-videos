@@ -182,7 +182,15 @@ def huelle():
 
 
 def flurstueck():
-    """Kurzes Stueck Flur hinter der Kellertuer (der echte Flur ist e16_haus)."""
+    """Hinter der Kellertuer: der echte Flur aus e16_haus (Haustreppe, Buntglas, Lampe), damit Blicke von unten zu den Blicken im Flur passen. E16_FLUR=kurz: das alte kurze Stueck."""
+    if os.environ.get('E16_FLUR') != 'kurz':
+        import e16_haus
+        with grp('flur'):
+            for s in (-1, 1):                                          # Leibung bis zum Schacht
+                B(min(s * .5, s * .7), max(s * .5, s * .7), .1, .11, -.0, 2.3, NEBEN)
+            B(-.5, .5, .1, .11, 2.07, 2.3, NEBEN)
+            e16_haus.flurblick(VIEW != 'g')
+        return
     X, Y, H = 1.35, -2.2, 2.7
     TAP = mat('#f6d49c', .9, noise=.05)
     with grp('flur'):

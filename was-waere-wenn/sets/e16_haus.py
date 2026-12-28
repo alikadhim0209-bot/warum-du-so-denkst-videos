@@ -525,7 +525,24 @@ for k_ in range(1, 9):
 for k_ in range(1, 11):
     ANK['runter%d' % k_] = (0, ky(k_) + KT / 2, -KH * k_)
 
-if __name__ == '__main__' or '--view' in sys.argv:
+def flurblick(voll=True):
+    """Fuer e16_keller: der echte Flur, wie man ihn von unten durch die offene Kellertuer sieht (Haustreppe, Buntglas, Haustuer, Decke, Kellertuerblatt), ohne Kellertreppe, Moebel nur links. Aufruf in grp('flur')."""
+    grundwand(hinten=(0, 1.45), rechts=[(-2.45, -1.35, 1.05, 2.15), (-5.2, -4.0, 0, 2.2)], vorn=(1.45,))
+    musterboden(XL, XR, SY, 0, .35); plattenboden(SB + .05, XR, YV, SY, .3); plattenboden(XL, -SB - .02, YV, SY, .3)
+    decke(); treppenhaus(); lauf(0, ST, -1, zu=False); kellertuer()
+    kiste(0, YV / 2 - .5, ST * 2 - .1, 6, 8, .1, mat('#fbeed3', .9), 0).visible_shadow = False
+    bau(lambda: tuer('fenster', '#7a4f2e', '#94633a', leucht=.35), 1.45, YV, 0, 180)
+    aufzug()
+    if voll:
+        with grp('boot'):
+            bau(lambda: bau(schlauchboot, 0, 0, 0, 0), XL + .36, -2.45, .52, 90, kipp=(78, 0))
+    for x, y in ((.25, -1.9), (1.45, -5.2)):
+        gd = mat(MESSING, .3, .65); cyl(x, y, HF - .16, .009, .14, gd); o = ball(x, y, HF - .29, .125, mat('#fff0cc', .4, emit=1.6), sub=4); o.visible_shadow = False
+        point(x, y, HF - .3, 46, '#ffe2b8', .16)
+    flaechenlicht(-.05, YV + .35, ZA + 1.7, 1.0, 1.6, 26, '#ffdba6', (0, -3.0, .5)); flaechenlicht(.3, -3.4, 2.55, 3.0, 1.0, 26, '#ffeed6', (.2, -.2, .9))
+
+
+if __name__ == '__main__':
     VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else None
     for v in ('t', 'r', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf', 'sp'):
         if VIEW and v != VIEW:
