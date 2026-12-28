@@ -33,7 +33,7 @@ module.exports = (S, X) => {
   // kurze Klangstriche dicht am Knopf, vor der Figur aufgerufen
   const striche = (k, L) => k.draw(c => { for (const t of L) { const u = k.t - t; if (u < 0 || u > .26) continue; const p = k.p3(KL[0], KL[1], TZ + .13), r = p.ppm * (.13 + u * .2), l = p.ppm * .045; c.save(); c.globalAlpha = clamp((.26 - u) / .1); c.lineCap = 'round'; for (const a of [-2.75, -2.3, -.84, -.39]) for (const [w, f] of [[.024, INK], [.014, '#ffd21f']]) { c.lineWidth = p.ppm * w; c.strokeStyle = f; c.beginPath(); c.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); c.lineTo(p.x + Math.cos(a) * (r + l), p.y + Math.sin(a) * (r + l)); c.stroke(); } c.restore(); } });
   // Hand schwebt zitternd ueber dem Knopf und schlaegt auf die Zeiten L zu
-  const DRUECK = [.1, .5, 'platte', 0, 'front', undefined, .1], schlag = (L, x, dz, hoch = .14, ruh = .09) => { const V = globalThis.V9 || { x, dz }, O = (h, q = 0) => [KL[0] + q, KL[1], TZ + KNOPF + h + V.dz], W = [[-1, O(ruh, .03)]]; for (let t = 0; t < L[0] - .36; t += .14) W.push([t, O(ruh + .008 * Math.sin(t * 40), .03 + .012 * Math.cos(t * 31))]); L.forEach((t, i) => { const a = i ? L[i - 1] : t - .5, d = t - a; W.push([t - Math.min(.13, d * .5), O(i ? hoch * .7 : hoch, .02), 'out'], [t, O(0), 'in'], [t + .05, O(-.02), 'out'], [t + .09, O(-.02)]); }); W.push([L[L.length - 1] + .4, O(ruh, .02)]); return { x: V.x, welt: W }; };
+  const DRUECK = [.1, .5, 'platte', 0, 'front', undefined, .1], schlag = (L, x, dz, hoch = .14, ruh = .09, neben = .02) => { const O = (h, q = 0) => [KL[0] + q, KL[1], TZ + KNOPF + h + dz], W = [[-1, O(ruh, neben + .01)]]; for (let t = 0; t < L[0] - .36; t += .14) W.push([t, O(ruh + .008 * Math.sin(t * 40), neben + .01 + .012 * Math.cos(t * 31))]); L.forEach((t, i) => { const a = i ? L[i - 1] : t - .5, d = t - a; W.push([t - Math.min(.13, d * .5), O(i ? hoch * .7 : hoch, neben), 'out'], [t, O(0), 'in'], [t + .05, O(-.02), 'out'], [t + .09, O(-.02)]); }); W.push([L[L.length - 1] + .4, O(ruh, neben)]); return { x, welt: W }; };
 
   // ---------- Wanduhr ----------
   P.reg('b09_uhr', (c, o) => { shape(c, ell(0, 0, 74), '#e07a3a', { shW: 20 }); shape(c, ell(0, 0, 60), '#fff6df', { lw: 6, shW: 10 }); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; line(c, [[Math.sin(a) * 46, -Math.cos(a) * 46], [Math.sin(a) * 53, -Math.cos(a) * 53]], 5); }
@@ -106,7 +106,7 @@ module.exports = (S, X) => {
     k.fx('sweatfly', { x: m.head[0], y: m.head[1] - m.r * .5, s: m.s }); H.denk(k, m, { p: 'denkbaer', breit: .3, hoch: .08, hell: .45, an: [[e, 0], [e + .28, 1.1, 'out'], [e + .45, 1]] }); klingel(k, [-9]); });
   // 6 Hand und Klingel
   S([2, 'Wenn'], LA, fl('klingel'), k => { const r = k.w('klingeln') + .06, L = [r, r + .5]; k.weg([0, .9, 'lin']); k.hand(3); k.schaerfe(1.8, 5); k.sfx('r_uhr', 0, .4, { dauer: k.d }); klang(k, L); striche(k, L); k.shake(r, .16, 4);
-    proband(k, 'm8', MANN, { emo: 'annoyed', arms: { L: [.05, .62, 'fist', 0, 'front'], R: globalThis.V9 && globalThis.V9.h ? DRUECK.map(v => v === 'platte' ? globalThis.V9.h : v) : DRUECK }, greif: { L: [-.26, .34, TZ + .05], R: schlag(L, 28, .1, .055, .035) }, lean: [[r - .4, 0], [r, 4], [r + .4, 1]] }); klingel(k, L); });
+    proband(k, 'm8', MANN, { emo: 'annoyed', arms: { L: [.05, .62, 'fist', 0, 'front'], R: DRUECK }, greif: { L: [-.26, .34, TZ + .05], R: schlag(L, 33, .07, .07, .05, .07) }, lean: [[r - .4, 0], [r, 4], [r + .4, 1]] }); klingel(k, L); });
 
   // ===== Z3 =====
   // 7, 8 Es klingelt und klingelt: gleiche Einstellung, andere Leute, der Leiter schreibt nur
