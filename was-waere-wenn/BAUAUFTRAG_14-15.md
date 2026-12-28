@@ -64,3 +64,7 @@ Jeder Schritt bringt ein neues Bild. Grenzen: Der Anfang verspricht nur, was das
 
 ## Melden (send_message an `session_01DQ8sE4YZuJkZV7CMiRLsrE`)
 1. Basis fertig (nur B und D, auch an C bzw. E). 2. Erstes Kapitel als Entwurf, mit einem Bogen unter `uebergabe/ep<NN>/bogen/`. 3. Alles fertig: Kapitel, Bildzahl, was wirklich geprüft wurde, was offen ist. Ehrlich, auch wenn etwas nicht klappt.
+
+**Name des Films:** Jede Frage und Meldung beginnt mit `Film: „Titel“ (Kanal, lang oder kurz)`, dann ein Satz „Darum geht es: …“, dann Frage und Rat. Nie nur „Folge 14“ oder „der Film“. Titel wie in `youtube.md`.
+
+**Hautton:** Gesicht, Hals und Hände einer Figur haben denselben Ton. Nacht- und Abendlicht darf die Haut nicht grau machen.

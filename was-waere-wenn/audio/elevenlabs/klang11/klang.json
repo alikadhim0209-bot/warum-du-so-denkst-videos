@@ -946,5 +946,43 @@
   "dateien": [
    "hydraulik.mp3"
   ]
+ },
+ "wuerfel_setzen": {
+  "art": "k",
+  "dateien": [
+   "wuerfel_setzen_1.mp3",
+   "wuerfel_setzen_2.mp3",
+   "wuerfel_setzen_3.mp3"
+  ]
+ },
+ "wuerfel_rutscht": {
+  "art": "k",
+  "dateien": [
+   "wuerfel_rutscht.mp3"
+  ]
+ },
+ "stift_kullert": {
+  "art": "k",
+  "dateien": [
+   "stift_kullert.mp3"
+  ]
+ },
+ "r_klasse": {
+  "art": "l",
+  "dateien": [
+   "r_klasse.mp3"
+  ]
+ },
+ "projektor": {
+  "art": "l",
+  "dateien": [
+   "projektor.mp3"
+  ]
+ },
+ "kette_klimpert": {
+  "art": "k",
+  "dateien": [
+   "kette_klimpert.mp3"
+  ]
  }
 }
