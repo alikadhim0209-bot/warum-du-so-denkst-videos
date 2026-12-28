@@ -119,3 +119,7 @@ Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzt
 2. 8,4 bis 10,4: Schrift oben neben dem Ärmel, das Vermisstenblatt ist ganz lesbar.
 3. 103,6 bis 103,8: die ersten fünf Bilder vom Ruck sind scharf, der Fall ist halb so stark verwischt wie vorher, der Aufprall bleibt gleich.
 4. Untertitel im ganzen Film durchgesehen und verschoben: 0,9 bis 1,6 unter das Handy, 4,5 bis 7,7 in den schwarzen See (Steg und Weg frei), 37,9 bis 40,8 unter Karins Hand, 73,3 bis 77,0 unter das Handy. Ausnahmen: 0 bis 0,9 und 22,8 bis 26,1 füllt das Handy das Bild, dort steht die Schrift auf leerem Grün; ebenso „werden.“ ab 98,4 unter dem Punkt.
+
+### Nachtrag 28.12.: Schrift höchstens bis 80 % der Bildhöhe
+
+Alle Untertitel gemessen (jedes Bild, Unterkante mit Rand): tiefster Wert 80,0 %. Dafür Handy am Anfang und bei „Noch 3 m / 0 Meter“ kleiner und höher, Schrift darunter; im Auto (21,0 bis 22,8) Kamera etwas tiefer, damit die Hände frei bleiben. „werden.“ steht über dem Handy im Bauch und bleibt nach dem Schnitt auf die Kommissarin noch eine halbe Sekunde stehen.
