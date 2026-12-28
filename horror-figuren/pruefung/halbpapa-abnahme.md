@@ -32,3 +32,12 @@
 | 68 Licht aus und an | **nicht umgesetzt**, wäre neue Handlung und neuer Ton |
 | 69 Häuser | **nicht umgebaut**, Häuser sind verschieden, aber ohne Erker und Gauben |
 | übrige | kommen nicht vor oder in den Bögen nichts Falsches gesehen |
+
+## Dritte Fassung (Funde des Horror-Chats)
+
+| Stelle | Ergebnis |
+|---|---|
+| 0:27 und 0:31 bis 0:37 Bett | Er steckte in der Matratze. Sitzt jetzt auf der Kante, Beine und Füße zu sehen, steht mit festen Füßen auf |
+| 6:28 bis 6:44 Scheinwerfer | Schein läuft weich aus, keine waagrechte Kante mehr |
+| Stirn in neun halbnahen Einstellungen | Schattenkante weich (0:31, 0:41, 0:49, 0:55, 1:01, 1:46, 1:49, 2:01, 3:28) |
+| Ton | unverändert; Schreckmomente und Herz noch einmal bestanden |

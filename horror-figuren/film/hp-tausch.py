@@ -31,7 +31,7 @@ for nm, a, b, teil in (('halbpapa', 0, len(L), 0), ('halbpapa-teil1', K[0], K[1]
                     im = Image.open(f'{B}/bilder/{L[m + a]:05d}.jpg').convert('RGB')
                     if teil: k2 = Image.open(T + '/marke.png'); im.paste(k2, (0, 0), k2)
                     im.save(f'{T}/{m - u:05d}.png', compress_level=1)
-            run('-framerate', 30, '-i', T + '/%05d.png', '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_inp+bitexact,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', 21 if teil else 25.5, '-maxrate', '9000k', '-bufsize', '18M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f'{T}/s{i}.ts')
+            run('-framerate', 30, '-i', T + '/%05d.png', '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_inp+bitexact,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', 23 if teil else 31, '-maxrate', '9000k', '-bufsize', '18M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', f'{T}/s{i}.ts')
         with open(T + '/v.txt', 'w') as w: [w.write(f"file 's{i}.ts'\nduration {(o - u) / 30:.6f}\n") for i, (u, o, n) in enumerate(ab)]
         v = T + '/v.txt'
     z = f'{T}/{nm}.mp4'; run(*(['-f', 'concat', '-safe', 0] if v != q else []), '-i', v, '-ss', a / 30, '-t', D, '-i', MIX2, '-map', '0:v', '-c:v', 'copy', '-filter_complex', f'[1:a]volume=0.75dB,alimiter=limit=0.83:level=false:attack=2:release=40,afade=t=in:d=0.01,afade=t=out:st={D-.04:.4f}:d=0.04[a]', '-map', '[a]', '-c:a', 'aac', '-b:a', '320k', '-ar', 48000, '-t', D, '-movflags', '+faststart', z)
