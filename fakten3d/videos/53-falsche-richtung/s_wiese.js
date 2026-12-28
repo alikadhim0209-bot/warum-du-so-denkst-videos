@@ -1,0 +1,63 @@
+// Szenen auf der Wiese: 7–10
+import {T,V,kf,lerp,clamp,stufe,feder,zufall} from 'fakten3d';import * as W from 'welt';import * as L from './leute.js';import * as F from './flieger.js';import * as D from './dinge.js';import {wiese,H} from './wiese.js';import {schrauber} from './luft.js';
+const PI=Math.PI,sin=Math.sin,cos=Math.cos,{s1,kamBahn}=L;
+const muetze=(b,eltern)=>{const g=new T.Group(),B=new W.Bauer(b,41),c='stoff:#6a6a58';B.polster(.25,.055,.27,c,[0,.012,0],null,{r:.026,n:8,bauch:.35});B.dreh([[.100,0],[.104,.006],[.103,.022],[.098,.026]],c,[0,0,0],null,{seg:36,kante:-1});B.in([0,.006,.115],[.16,0,0],1,()=>B.form([[-.075,-.02],[-.06,.035],[0,.055],[.06,.035],[.075,-.02]],.006,c,[0,0,0],[PI/2,0,0],{fase:.002}));B.kug(.009,c,[0,.075,0]);g.add(B.ende());(eltern||b.s).add(g);return g};
+const kaut=(m,t)=>m;
+// 7: hüpfende Landung, dann die Frage
+export const szene7=()=>({name:'Landung und Frage',ab:{satz:9},bau(b){const tL=b.zeit(9,'landet')+.02;const o=wiese(b,{ziel:[1,1,-1],weite:7,blick:[4.5,2],fest:false}),{G}=o;const d=L.douglas(b),w=L.wart(b),mu=muetze(b);const fr=b.zeit(9,'fragt'),wo=b.zeit(9,'wo');
+  const staub=b.teilchen(60,'ballen',(i,t)=>{const T0=[.28,.74][i%2],a=t-T0-.012*(i%30);if(a<0||a>.9||t>=tL)return null;const s=i%4<2?1:-1;return{p:[s*.86+(zufall(i,1)-.5)*.3+s*.4*a,.08+.35*a*zufall(i,3),zP(T0)+.8-(zufall(i,2))*.6-1.5*a],s:.10+.30*a,a:.22*(1-a/.9),c:[.62,.60,.42]}},{boden:null});
+  const zP=t=>-13.5+13.2*t-3.0*t*t;const hop=t=>{const P=[[-.4,.28,1.1],[.28,.74,.40],[.74,1.05,.14]];for(const [a,c,h] of P)if(t>=a&&t<c){const u=(t-a)/(c-a);return 4*h*u*(1-u)}return 0};
+  const ste=(P)=>{G.rotation.set(-F.STEH,0,0);G.position.set(0,F.BODEN,0);G.updateMatrixWorld(true)};
+  return t=>{o.tick(t);if(t<tL){d.visible=true;w.visible=false;mu.visible=false;const h=hop(t),kipp=lerp(-.02,F.STEH*.55,s1(t,.5,1.3))+.05*(hop(t+.03)-hop(t-.03));G.rotation.set(-kipp,0,.035*sin(t*9)*(h>.02?1:.4));const c=cos(kipp),s=sin(kipp);G.position.set(0,-(F.RAD[1]*c+F.RAD[2]*s)+F.RR+h+.012*sin(t*41)*(h<.02?1:0),zP(t));G.dreh(t,true);G.updateMatrixWorld(true);
+     if(d.parent!==G){d.parent.remove(d);G.add(d)}d.position.set(0,0,-.30);d.rotation.set(0,0,0);d.sitzen(t,.40,{beugen:.1+.25*hop(t),kopf:[0,0,0]});d.schau(G.localToWorld(V(.8,1,5)),.6);d.mimik('jubel53',.9);
+     const K=G.position.z;kamBahn(b,t,[[0,[4.4,.95,3.6],[0,1.25,K],33],[tL,[4.6,1.0,3.2],[0,1.15,K+.5],45]],{schuettel:.004})}
+   else{ste();G.dreh(t,false);if(d.parent===G){G.remove(d);b.s.add(d)}w.visible=mu.visible=true;const q=t-tL;
+     d.position.set(1.50,0,-2.02);d.rotation.y=.10;w.position.set(1.56,0,-.98);w.rotation.y=PI+.06;
+     d.stehen(t,{beugen:.05,neigen:.03*sin(t*3)});const f=kf(t,[[tL,0],[fr+.1,1],[wo-.05,.6],[wo+.18,1.15],[9,1.0]]);
+     // Hände offen nach außen: „wo bin ich?“
+     for(const [n,s] of [['l',1],['r',-1]]){d.hand(n,d._p(s*(.20+.15*f),1.10+.12*f+.012*sin(t*8+s),.32),{finger:d._r_(s*(.45+.35*f),.10,.8),flaeche:d._r_(s*.15,1,.1),ellbogen:d._r_(s*.7,-1,-.4)});d.finger(n,.22,{dau:0,spreiz:.35});if(f>1)d.k['sb_'+n].rotation.z+=s*.10*(f-1)*6}
+     w.stehen(t,{beugen:-.04});L.faust(w,'l',w._p(.13,1.10,.27),{finger:w._r_(-.8,.05,.6),flaeche:w._r_(-.45,.1,-.9),ellbogen:w._r_(.8,-1,-.2)},.75,.080,.018,.3);mu.position.copy(w.localToWorld(V(.02,1.045,.30)));mu.rotation.set(.5,PI+.06,.15);
+     {const A=w.localToWorld(V(.19,1.72,.03));const kr=.5+.5*sin(t*9);if(t<wo-.10)w._haengen('r',{});else L.kuppe(w,'r',w.localToWorld(V(-.10,1.735+.012*kr,.06)),{finger:w._r_(.45,.75,.1),flaeche:w._r_(.6,-.4,-.2),ellbogen:w._r_(-1,-.1,.2)},{f:.6,mit:.4,rin:.5,kle:.6})}
+     const wk=w.localToWorld(V(0,1.66,.1)),dk=d.localToWorld(V(0,1.62,.1)),HI=V(-6,1.6,-7);d.schauFolge(t,[[tL,HI,.7,.1],[fr,wk,.85,.25]]);w.schau(dk,.9);d.mimikFolge(t,[[tL,'grins53',.7,.05],[fr+.05,'unschuld53',1,.25]],{kopf:false});w.mimikFolge(t,[[tL,'staun53',.7,.05],[wo,'staun53',1.15,.25]],{kopf:false});
+     const tR=wo-.10;if(t<tR)kamBahn(b,t,[[tL,[2.30,1.70,-.50],[1.52,1.33,-2.0],42],[tR,[2.20,1.68,-.60],[1.52,1.35,-2.0],40]],{});else kamBahn(b,t,[[tR,[1.98,1.70,-2.42],[1.50,1.47,-.98],36],[b.dauer,[1.92,1.69,-2.30],[1.51,1.48,-.98],35]],{});b.fokus(t<tR?d.k.kopf:w.k.kopf)}}}});
+// 8: „In Irland.“ – der Finger fährt über den Kartenrand hinaus aufs Blech
+const KZ=-1.02,KY=.36,KB=.58,KH=.41;
+export const szene8=()=>({name:'Falsch herum',ab:{satz:10},bau(b){const o=wiese(b,{ziel:[1,1,-1],weite:4.5,blick:[3,-1],schafe:[[4.6,-3.4,1.2],[-9,-13,2.2]]}),{G}=o;const d=L.douglas(b),w=L.wart(b),mu=muetze(b);const tQ=b.zeit(11)-.08,tG=b.zeit(11,'genau'),tF=b.zeit(11,'falsch'),tH=b.zeit(11,'herum')-.14;
+  const ka=D.blatt(b,D.karteT(),{eltern:G,nx:30,ny:20});const auf=(z,y,ab=.010)=>[F.seite(z,y,ab),y,z];const an=(u,v)=>{const z=KZ-(u-.5)*KB,y=KY+(v-.5)*KH;const e=Math.max(Math.abs(u-.5),Math.abs(v-.5))*2;return auf(z,y,.009+.012*Math.pow(e,6)*(.5+.5*sin(u*9+v*5)))};
+  const [nu,nv]=D.uv(D.feld.karte,D.NY),zN=KZ-(nu-.5)*KB,yN=KY+(nv-.5)*KH,zE=-2.42,yE=.56;for(const s of [-1,1])for(const v of [.04,.96]){const p=an(.5+s*.46,v);b.quader(.012,.03,.05,b.mat('#d8cba2',{rau:.8}),[p[0]+.004,p[1],p[2]],[.3*s,0,0],{eltern:G,r:.001})}
+  return t=>{o.tick(t);const q1=t<tQ,q2=!q1&&t<tH;ka.setze(an);
+   if(q1){d.visible=false;w.visible=mu.visible=true;w.position.set(1.7,0,-2.0);w.rotation.y=1.35;w.stehen(t,{beugen:.05+.10*s1(t,.15,.45),kopf:[0,0,0]});const ti=.02*sin(clamp((t-.45)/.5)*PI*4)*s1(t,.4,.5);
+     L.kuppe(w,'r',w._p(-.20,.92+ti,.36),{finger:w._r_(.10,-1,.25),flaeche:w._r_(.6,0,-.7),ellbogen:w._r_(-1,.1,-.3)});L.faust(w,'l',w._p(.20,1.0,.18),{finger:w._r_(-.6,-.1,.7),flaeche:w._r_(-.6,0,-.6),ellbogen:w._r_(.9,-1,-.3)},.75,.08,.018,.3);mu.position.copy(w._p(.14,.95,.22));mu.rotation.set(.9,1.35,.3);
+     w.schauFolge(t,[[0,V(4.6,1.60,-1.9),.8,.1],[.35,w._p(-.20,.2,.5),.45,.22],[.80,V(4.6,1.60,-1.9),.85,.2]]);w.mimikFolge(t,[[0,'unschuld53',.6,.05],[.3,'staun53',.5,.2]],{kopf:false});
+     kamBahn(b,t,[[0,[4.0,1.48,-1.75],[1.75,1.16,-1.98],36],[tQ,[3.8,1.46,-1.80],[1.75,1.18,-1.98],35]],{});return}
+   if(q2){d.visible=mu.visible=false;w.visible=true;const u=kf(t,[[tQ,0],[tQ+.22,0],[tG+.05,1],[99,1]]),z=lerp(zN,zE,u),y=lerp(yN,yE,Math.pow(u,1.3));const tp=t>tG+.10?Math.max(0,sin(clamp((t-tG-.10)/(tH-tG-.14))*PI*2.0-PI/2))*.05:0;const Zi=o.w(auf(z,y,.014+tp)),aussen=V(1,0,0);
+     const zz=o.w([0,0,z]).z;w.position.set(.89,0,zz-.41);w.rotation.y=-PI/2+.45;w.stehen(t*1,{beugen:.44,neigen:-.04});L.kuppe(w,'r',Zi,{finger:V(-.72,.12,.62),flaeche:V(-.30,-.9,-.2),ellbogen:V(.5,-.8,-.7)});w.schau(Zi,.9);w.mimik('unschuld53',.6);
+     const c=lerp(.0,-.30,u);kamBahn(b,t,[[tQ,[1.85,1.46,zN+.35],[.5,1.02,zN-.05],50],[tQ+.22,[1.85,1.46,zN+.33],[.5,1.02,zN-.05],50],[tG+.05,[1.75,1.40,zE+.55],[.42,.96,zE-.02],46],[tH,[1.62,1.38,zE+.50],[.42,.95,zE-.04],43]],{});return}
+   // Schnitt: er hat die Karte abgenommen und auf den Kopf gestellt
+   d.visible=true;w.visible=true;mu.visible=false;d.position.set(1.45,0,-.62);d.rotation.y=PI/2-.12;w.position.set(1.05,0,-1.32);w.rotation.y=PI/2-.30;const a=t-tH;d.stehen(t,{kopf:[0,0,0],neigen:-.03});
+   const dr=PI*s1(t,tH-.12,tH+.34),M=V(0,1.27,.40);const X=d._r_(1,0,0),Y=V(0,.94,0).add(d._r_(0,0,-.34)).normalize(),N=X.clone().cross(Y).normalize();
+   w.stehen(t,{});w._haengen('r',{});w.schau(d.localToWorld(V(0,1.3,.4)),.8);w.mimik('staun53',.55);
+   ka.setze((u,v)=>{const p=(u-.5)*.50,r=(v-.5)*.355,c=cos(dr),s=sin(dr),x=p*c-r*s,y=p*s+r*c;const P=d.localToWorld(M.clone()).addScaledVector(X,x).addScaledVector(Y,y).addScaledVector(N,.03*cos(x*7)+.004*sin(y*20+t*5));return G.worldToLocal(P).toArray()});
+   for(const [n,s] of [['l',1],['r',-1]])L.haltBlatt(d,n,d.localToWorld(M.clone()).addScaledVector(X,s*lerp(.235,.235,1)).addScaledVector(Y,-.03).addScaledVector(N,.028),X.clone().multiplyScalar(-s),N.clone(),Y);
+   d.schauFolge(t,[[tH-1,d.localToWorld(M.clone()),.75,.1],[tH+.42,b.cam.position.clone(),.8,.2]]);d.mimikFolge(t,[[tH-1,'staun53',.6,.1],[tH+.36,'unschuld53',1.1,.2]],{kopf:false});
+   kamBahn(b,t,[[tH,[3.45,1.62,-.98],[1.35,1.32,-.70],38],[b.dauer,[3.3,1.62,-.94],[1.35,1.33,-.68],37]],{})}}});
+// 9: der alte Kompass unter der Nase
+export const szene9=()=>({name:'Der Kompass',ab:{satz:12},bau(b){const o=wiese(b,{ziel:[1.4,1.2,-.4],weite:4,blick:[3,0],schafe:[[-9,-11,2]]});const d=L.douglas(b),ko=D.kompass(b,{s:1.35}),sz=schrauber(b),tK=b.zeit(12,'Kompass'),tE=b.zeit(12,'sagt');
+  return t=>{o.tick(t);d.position.set(1.45,0,-.55);d.rotation.y=PI/2-.15;d.stehen(t,{beugen:.08,kopf:[0,0,0]});const vor=lerp(.40,.50,s1(t,.0,.45)),wi=.012*sin(t*9)*(1-s1(t,.3,.6));
+   const X=d._r_(1,0,0),Yn=d._r_(0,.62,.78).normalize();ko.position.copy(d._p(.045+wi,1.455,vor));{const Z=X.clone().cross(Yn);ko.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(X,Yn,Z))}ko.updateMatrixWorld(true);
+   L.faust(d,'l',ko.localToWorld(V(0,-.003,0)),{finger:d._r_(-.72,.40,.50),flaeche:Yn.clone(),ellbogen:d._r_(.8,-1,-.2)},.42,.082,.016,.55);
+   const ta=[tK+.02,tK+.30].reduce((a,z)=>a+Math.exp(-Math.pow((t-z)/.06,2)),0);const Sp=ko.localToWorld(V(-.012,.0275,.004)),ax=d._r_(-.55,.50,-.25).add(Yn.clone().multiplyScalar(.55)).normalize();sz.position.copy(Sp).addScaledVector(ax,.055*(1-Math.min(1,ta))*(1-0)+.001);sz.quaternion.setFromUnitVectors(V(0,1,0),ax);sz.updateMatrixWorld(true);
+   L.faust(d,'r',sz.localToWorld(V(0,.312,0)),{finger:d._r_(.55,.35,.75),flaeche:d._r_(.75,-.2,-.45),ellbogen:d._r_(-1,-.8,-.1)},.92);
+   const n=kf(t,[[0,.6],[tK,.9],[tK+.10,1.6],[tK+.75,1.6+2*PI*.98],[tK+1.0,1.3+2*PI],[9,1.55+2*PI]]);ko.nadel.rotation.y=n+.12*sin(t*17)*Math.exp(-Math.max(0,t-tK)*1.2);
+   d.schauFolge(t,[[0,ko.position.clone(),.7,.1],[tK+.55,b.cam.position.clone(),.85,.25]]);d.mimikFolge(t,[[0,'grins53',.4,.1],[tK+.5,'unschuld53',1.2,.25]],{kopf:false});
+   b.fokus(t<tK+.6?ko:d.k.kopf);kamBahn(b,t,[[0,[2.86,1.66,-.80],[1.6,1.39,-.50],40],[tK+.5,[2.74,1.65,-.78],[1.6,1.39,-.505],39],[b.dauer,[2.78,1.65,-.77],[1.6,1.42,-.50],38]],{})}}});
+// 10: drei lachen – und sein Blick wird schlau
+const LACH=[{gesicht:'Tomasz',alter:48,haar:'kurz',hut:{form:'schiebermuetze',farbe:'#5b5348'},teile:[{schnitt:'schnuerstiefel',farbe:'#33241a'},{schnitt:'hemd',farbe:'#cfc6b0',rein:true},{schnitt:'stoffhose',farbe:'#4c4a4a',gewebe:'wolle'},{schnitt:'weste',farbe:'#6a5a42',gewebe:'tweed'}]},{gesicht:'Clara',alter:30,haar:'dutttief',haarfarbe:'#8a5a34',teile:[{schnitt:'halbschuh',farbe:'#33241a'},{schnitt:'bluse',farbe:'#efe6d4',rein:'rock'},{schnitt:'rock',farbe:'#4d6a7c'},{schnitt:'strickjacke',farbe:'#a8553c'}]},{gesicht:'Finn',alter:22,groesse:1.80,haarfarbe:'#c09a5a',hut:{form:'schiebermuetze',farbe:'#6b7480'},teile:[{schnitt:'schnuerstiefel',farbe:'#33241a'},{schnitt:'hemd',farbe:'#aebccb',rein:true},{schnitt:'stoffhose',farbe:'#5a5040'},{schnitt:'hosentraeger',farbe:'#7a2f26'}]}];
+export const szene10=()=>({name:'Trottel, oder?',ab:{satz:13},bau(b){const o=wiese(b,{ziel:[5.2,1.1,5.2],weite:3.4,blick:[5.4,6.5],schafe:[[2.4,-3.5,1]]});const B=new W.Bauer(b,3);W.zaun(B,{pos:[4.6,H(4.6,4.6),4.95],l:5.2,h:.98,art:'latten'});b.add(B.ende());const d=L.douglas(b),P=LACH.map((q,i)=>{const m=new L.Mensch53(q);b.add(m);m.position.set([4.28,4.74,5.16][i],0,[4.52,4.42,4.50][i]);m.rotation.y=[.55,.35,.12][i];return m});const tO=b.zeit(13,'oder');
+  return t=>{o.tick(t);d.position.set(5.50,0,6.05);d.rotation.y=.10;d.stehen(t,{kopf:[0,0,0],neigen:.02});
+   P.forEach((m,i)=>{const s=[0,1.3,2.2][i],w=Math.max(0,sin(t*17+s*2));m.stehen(t+s,{beugen:.06+.10*(.5+.5*sin(t*2.8+s))+.012*w,neigen:.05*sin(t*2.2+s),kopf:[-.10*(.5+.5*sin(t*2.8+s+.6)),0,.05*sin(t*3+s)]});m.schau(d.localToWorld(V(0,1.6,0)),.45);m.mimik('lachen53',.85+.15*w);
+     if(i===0){L.kuppe(m,'l',m._p(.12,1.34,.62),{finger:m._r_(.05,.12,1),flaeche:m._r_(-.3,-1,0),ellbogen:m._r_(.8,-1,0)});L.flach(m,'r',m._p(-.10,1.10,.155),{finger:m._r_(.9,.1,.2),flaeche:m._r_(.1,0,-1),ellbogen:m._r_(-1,-.4,.1)},.2)}
+     if(i===1)L.flach(m,'r',m._p(-.02,1.52,.13),{finger:m._r_(.35,.9,.1),flaeche:m._r_(.2,-.1,-1),ellbogen:m._r_(-1,-.8,.4)},.18);
+     if(i===2)for(const [n,q] of [['l',1],['r',-1]])L.flach(m,n,m.worldToLocal(V(m.position.x+q*.20,.995,.75))&&V(m.position.x+q*.20,H(4.6,4.6)+1.0,4.96),{finger:V(-.1*q,-.2,1),flaeche:V(0,-1,-.1),ellbogen:m._r_(q,-.4,-.4)},.55)});
+   d._haengen('l',{});d._haengen('r',{});const KA=b.cam.position.clone();d.schauFolge(t,[[0,V(4.4,1.6,4.6),.55,.1],[tO-.42,KA,.8,.35]]);d.mimikFolge(t,[[0,'grins53',1.05,.1],[tO-.15,'schlau53',1.15,.4]],{kopf:false});
+   b.fokus(t<tO-.45?P[1].k.kopf:d.k.kopf);kamBahn(b,t,[[0,[5.30,1.60,7.95],[5.10,1.46,5.4],40],[tO-.45,[5.33,1.60,7.75],[5.14,1.47,5.4],40],[tO+.05,[5.42,1.61,7.45],[5.38,1.49,5.55],38],[b.dauer,[5.44,1.62,7.30],[5.40,1.50,5.6],38]],{})}}});

@@ -1,0 +1,3 @@
+// 53 Falsche Richtung – Szenenfolge
+import {tonliste} from './klang.js';import * as F from './s_flug.js';import * as W from './s_wiese.js';import * as A from './s_amt.js';import * as K from './deck.js';import * as P from './s_parade.js';import * as E from './s_ende.js';
+export default{stimmung:'neugier',musik:'musik-verspielt_1',ton:tonliste(),szenen:[F.szene0(),F.szene1(),F.szene2(),F.szene3(),F.szene4(),F.szene5(),F.szene6(),W.szene7(),W.szene8(),W.szene9(),W.szene10(),A.szene11(),K.szene11b(),A.szene12(),K.szene13(),P.szene14a(),P.szene14b(),P.szene15a(),P.szene15b(),P.szene15c(),A.szene16(),E.szene16b(),A.szene17(),E.szene18(),A.szene19(),A.szene20(),A.szene21(),A.szene22(),A.szene23(),A.szene24(),P.szene24b(),A.szene25(),E.szene26(),E.szene27()]}
