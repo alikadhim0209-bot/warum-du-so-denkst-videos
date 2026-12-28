@@ -40,8 +40,18 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - **Fertig heißt: bei „Ungeplant“ zu sehen** (Regel von Ali, 26.12.). Fertige, geprüfte Videos sofort dem Büro melden: Kanal, Titel, Short oder Long, fester raw-Link mit Commit. Auch eine verbesserte Fassung eines geplanten Videos, dann mit dem Termin der alten. Entwürfe in Metricool sind dort schon zu sehen und werden nicht gemeldet, Zwischenstände, Proben und einzelne Kapitel auch nicht. Ali erst „fertig“ sagen, wenn das Video dort steht. Kein Termin ohne sein Ja.
 - **Höchstens 3 Videos am Tag je Kanal** (Regel von Ali, 26.12.), nur eine lange Folge darf als viertes dazu. Vor jedem Einplanen den Tag in Metricool ansehen, auch was schon online ist; sind es 3, auf den nächsten freien Tag gehen. Zwischen Shorts 6 Stunden, letzter Termin 22 Uhr. Dieselbe lange Folge auf mehreren Plattformen zählt einmal, Entwürfe zählen nicht.
 
+- **Vier Regeln für neue Videos** (Ali, 28.12.; Dateien im Repo der Zentrale unter `zentrale/`, Weg steht in ihren Aufträgen):
+  - `lernen.md` vor jedem Video lesen, passende Punkte in den Plan. Nach dem Video höchstens 3 Zeilen „Gelernt: Fehler -> so von Anfang an" ans Büro. Fehler im Baustein beheben.
+  - `pruefer.md`: vor dem letzten Rechnen genau eine Runde mit einem unabhängigen Unteragenten (Vorschau reicht), grobe Fehler beheben, danach nur die geänderten Stellen ansehen.
+  - `viral.md`: ein Vorbild, nur das Muster. Mindestens 5 von 6 sind neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel.
+  - `figuren.md`: Gute hübsch und sympathisch, Böse gefährlich statt hässlich, keine zwei Hauptfiguren hintereinander mit gleichem Aussehen.
+- **Licht** (Ali, 28.12., nur neue Videos, wo es passt): Häuser mit Rahmen, Simsen und Rohren, nachts einzelne Fenster an, Nebel mit Lichtkegeln, Regen als Streifen mit Ringen in den Pfützen.
+- **Nach jedem Kürzen** Beschreibung, Kapitel und ersten Kommentar gegen die Untertitel der neuen Fassung prüfen: Genannt wird nur, was noch vorkommt.
+- Fertige Datei: Tonspitze höchstens −1 dBTP. Ablage auf GitHub in Stücken unter 100 MB mit sha256, dazu eine kleine ganze Fassung.
+
 ## Einstieg (erste 3 Sekunden, Folge und Short)
-- Folge: mit dem spannendsten Moment aus dem Höhepunkt anfangen, nach 20 bis 30 Sekunden zurückspringen, erst am Schluss auflösen (`LANGFILM.md`).
+- Folge: mit dem spannendsten Moment anfangen und dort **weitermachen**, kein langer Rückblick. Vorgeschichte und Regeln nur in Stücken von höchstens 10 bis 15 Sekunden. Bis Sekunde 10 ist klar, was auf dem Spiel steht, eine Frage bleibt bis kurz vor Schluss offen (Ali, 27.12., ersetzt das Zurückspringen in `LANGFILM.md`).
+- Kein Kommentar-Aufruf in der ersten Hälfte, jede Szene macht es schlimmer, Schluss direkt nach dem stärksten Moment.
 - Sofort mit der seltsamen Lage oder der Frage anfangen. Kein Logo, keine Begrüßung.
 - Konkret statt geheimnisvoll: „Seit neun Minuten sitzt du mit einem Keks im Mund in der Mathearbeit", nicht „Du glaubst nicht, was dann passiert".
 - Bild, Satz und Titel erzählen dasselbe. Was Titel und Thumbnail versprechen, kommt auch vor.
