@@ -11,6 +11,8 @@ for f in da:
 print('Bilder', len(da), '->', j)
 for n in ('mix', 'fx'):
     x, SR = sf.read(f'{B}/{n}.wav', always_2d=True)
+    if n == 'mix':   # leiser Raumton in der letzten Stille, damit sie nie ganz tot ist (Regel 85): 0,7 s aus der Stille vor dem ersten Schreck
+        r = x[round(66.3*SR):round(67.0*SR)].copy(); f = np.minimum(1, np.minimum(np.arange(len(r)), np.arange(len(r))[::-1])/(.09*SR))[:, None]; o = round(121.80*SR); x[o:o + len(r)] += .9*r*f
     for (a, b), u in list(zip(WEG, UB))[::-1]:
         i, k, m = round(a/FPS*SR), round(b/FPS*SR), int(u*SR); q = np.linspace(0, 1, m)[:, None]
         x = np.concatenate([x[:i - m], x[i - m:i]*np.cos(q*np.pi/2)**(1 if u > .2 else 1) + x[k - m:k]*np.sin(q*np.pi/2), x[k:]])
