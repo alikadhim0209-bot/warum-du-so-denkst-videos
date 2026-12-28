@@ -922,5 +922,23 @@
   "dateien": [
    "lichtschalter.mp3"
   ]
+ },
+ "kinder_los": {
+  "art": "k",
+  "dateien": [
+   "kinder_los.mp3"
+  ]
+ },
+ "stoehnen": {
+  "art": "k",
+  "dateien": [
+   "stoehnen.mp3"
+  ]
+ },
+ "kurbel": {
+  "art": "k",
+  "dateien": [
+   "kurbel.mp3"
+  ]
  }
 }
