@@ -19,7 +19,7 @@ module.exports = (S, T) => {
 
   // 1  Uhr 16:00 und Glocke. Auf "Alarm" schlaegt der Hammer: Glocke bebt, Licht dreht sich · neu: Kamerastoss · alarmglocke
   S(1, M, F('e_glocke'), k => {
-    const a = k.w('Alarm') - .05; k.weg([0, .85, 'lin']); k.hand(2); raum(k); k.mood('m_ukulele'); k.sfx('alarmglocke', a, .8, { dauer: k.d - a }); if (k.t > a) alarm(k); du(k, [1.0, 8.35], { zu: [.5, 9.2], kopf: [[a, 40], [a + .3, 0]], look: [[0, 0, 0], [a, 0, 0], [a + .15, -.2, -.8]], arms: [[0, 'down'], [a + .15, 'cheer']], emo: [[0, 'neutral'], [a + .1, 'joy']], sp: { helm: 0, serviette: 0 }, squash: [[a, 0], [a + .1, -.05], [a + .4, 0]] });
+    const a = k.w('Alarm') - .05; k.weg([0, .85, 'lin']); k.hand(2); raum(k); k.mood('m_ukulele'); k.sfx('alarmglocke', a, .8, { dauer: k.d - a }); if (k.t > a) alarm(k); du(k, [1.0, 8.0], { zu: [1.5, 6.4], kopf: [[a, 0], [a + .3, -52]], look: [[0, .2, .2], [1.0, -.2, .3], [a, 0, 0], [a + .12, -.6, -.8]], arms: [[0, 'down'], [a + .15, 'up']], emo: [[0, 'deadpan'], [a + .1, 'joy']], sp: { helm: 0, serviette: 0 }, squash: [[a, 0], [a + .1, -.05], [a + .4, 0]] });
     if (k.t > a) { const p = k.p3(.55, 9.0, 2.85), q = Math.sin(k.t * 90) * 5; k.draw(c => { c.lineCap = 'round'; for (let i = 0; i < 10; i++) { const w = i / 10 * 6.28 + .3, r = p.ppm * (.25 + .05 * ((k.t * 9 + i) % 1)); c.globalAlpha = .85; line(c, [[p.x + q + Math.cos(w) * r, p.y + Math.sin(w) * r], [p.x + q + Math.cos(w) * (r + p.ppm * .07), p.y + Math.sin(w) * (r + p.ppm * .07)]], 9, '#fff2b0'); } }); k.shake(a, .4, 7); }
   });
   // 2  "Endlich." DU strahlt, setzt den Helm mit beiden Haenden auf; hinten springen zwei auf und rennen · Augen leuchten · Schritte
@@ -52,11 +52,11 @@ module.exports = (S, T) => {
   // 6  Quast mit der Kiste kaputter Birnen; haelt eine hoch, schuettelt sie am Ohr, nickt zufrieden · birnen_klirren
   S(4, M, F('e_quast'), k => {
     const z = k.w('zweimal') - .1; k.weg([0, .7, 'lin']); k.hand(2.2); raum(k, .24); k.sfx('birnen_klirren', .5, .6); k.sfx('birnen_klirren', z + .5, .35, { dauer: .4 }); lampe(k, 3, .8 + .2 * Math.sin(k.t * 3.2));
-    const f = quast(k, [2.3, 8.15], { blick: -98, kopf: [[0, 0], [z, 0], [z + .4, 12]], arms: [[0, { L: [.22, .42, 'grip', 0, 'front'], R: [.22, .42, 'grip', 0, 'front'] }], [z, { L: [.55, -.62, 'grip', 7, 'front'], R: [.22, .42, 'grip', 0, 'front'] }]], hold: k.t > z + .1 ? { L: { p: 'e15_birne', s: 1.3, y: -20 } } : undefined, emo: [[0, 'smug'], [z + .4, 'proud']], look: [[0, -.3, .1], [z, -.6, -.1], [z + 1, 0, 0]], sp: {} });
+    const f = quast(k, [1.86, 8.5], { blick: -98, kopf: [[0, 0], [z, 0], [z + .4, 12]], arms: [[0, { L: [.22, .42, 'grip', 0, 'front'], R: [.22, .42, 'grip', 0, 'front'] }], [z, { L: [.55, -.62, 'grip', 7, 'front'], R: [.22, .42, 'grip', 0, 'front'] }]], hold: k.t > z + .1 ? { L: { p: 'e15_birne', s: 1.3, y: -20 } } : undefined, emo: [[0, 'smug'], [z + .4, 'proud']], look: [[0, -.3, .1], [z, -.6, -.1], [z + 1, 0, 0]], sp: {} });
     const s = f.ppm / 400; k.draw(c => { const a = k.t < z + .05 ? 1 : 0, X = f.handR[0] - 116 * s, Y = f.handR[1]; c.translate(X, Y + 22 * s); c.scale(s, s); P.draw(c, 'e06_kiste', { wackel: clamp((k.t - .45) * 5) * clamp((1.3 - k.t) * 4) }, k.t); for (const d of a ? [-1, 1] : [1]) for (let i = 0; i < 4; i++) shape(c, rr(d * 118 - 13, -52 + i * 17, 27, 17, 8), '#f0c4a4', { lw: 5, sh: false }); });
   });
   // 7  "Wer hat denn die Vier?" Quast in die Runde, Blick wandert von einem zum naechsten
-  S(5, M, F('e_quast'), k => { k.weg([.75, 1, 'lin']); k.hand(2); raum(k, .22); lampe(k, 3, .8 + .2 * Math.sin(k.t * 3.2)); quast(k, [2.15, 7.95], { blick: -98, kopf: [[0, -28], [.5, -10], [1.1, 26], [k.d, 30]], look: [[0, -.6, 0], [.5, -.2, 0], [.95, .6, .1]], arms: [[0, 'down'], [.12, 'shrug'], [1.35, 'down']], emo: 'curious' }); });
+  S(5, M, F('e_quast'), k => { k.weg([.75, 1, 'lin']); k.hand(2); raum(k, .22); lampe(k, 3, .8 + .2 * Math.sin(k.t * 3.2)); quast(k, [1.8, 8.4], { blick: -98, kopf: [[0, -28], [.5, -10], [1.1, 26], [k.d, 30]], look: [[0, -.6, 0], [.5, -.2, 0], [.95, .6, .1]], arms: [[0, 'down'], [.12, 'shrug'], [1.35, 'down']], emo: 'curious' }); });
   // 8  Niemand. Fuenf Gesichter, jedes sieht zum naechsten; am Ende DU, Blick auf die eigenen Schuhe. Nur ein Tropfen · Stille
   S(6, M, F('d_runde'), k => {
     k.weg([[0, .02], [k.d * .72, .93, 'io'], [k.d, 1, 'lin']]); k.hand(1.4); k.sfx('tropfen', k.d - .45, .7); regen(k); const L = ['fw1', 'fw2', 'fw3', 'fw4', 'quast']; const X = [-.90, -.26, .38, 1.02, 1.66];
