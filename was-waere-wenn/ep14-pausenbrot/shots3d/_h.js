@@ -11,7 +11,7 @@
 //   welt [x,y,z]     Ort des Punkts `um` (Vorgabe: liegend Mitte der Unterseite, stehend Mitte der Unterkante). Alle Zahlen auch als Schluesselbilder [[t, ...], ...].
 //   lage             'liegt' (Daumenabdruck oben) | 'steht' (hochkant, runde Seite oben, Daumenabdruck zeigt nach `blick`)
 //   blick            Welt-Grad. liegt: dorthin zeigt die runde Oberseite. steht: dorthin schaut die Seite mit dem Abdruck (-90 = Strasse)
-//   neig, roll       Grad. neig: kippt um die Breitachse, positiv = Abdruckseite nach unten (stehend: es kippt nach vorn). roll: dreht um die Dickachse (stehend: seitlich schief)
+//   neig, roll       Grad. neig: kippt um die Breitachse, stehend: positiv kippt es zum Haus, negativ zur Strasse. roll: dreht um die Dickachse (stehend: seitlich schief)
 //   um               Drehpunkt in eigenen Massen [u, v, w]: u -.4 .. .4, v 0 .. 1, w 0 .. .28 (alles mal Laenge)
 //   auf              0 .. 150 Grad: aufklappen wie ein Buch (Scharnier u = -.4)
 //   bisse            0 | 1  Kinderbisse (fr nach dem Essen, sa, so: Vorgabe an)
