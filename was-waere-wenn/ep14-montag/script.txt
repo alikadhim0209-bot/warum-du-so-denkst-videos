@@ -1,0 +1,134 @@
+# Was wäre, wenn jeden MONTAG alle den BERUF tauschen?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 zahnarzt
+N: Was wäre, wenn jeden Montag alle den Beruf tauschen?
+N: Montag, zehn nach sieben. Du liegst beim Zahnarzt. Er ist seit zehn Minuten Zahnarzt. [p0.4]
+FAHRER: Bitte festhalten. [p0.3]
+DU: Was waren Sie denn letzte Woche?
+FAHRER: Busfahrer. Türen auf. [p0.4]
+N: Du machst den Mund auf. Er guckt rein. Er findet den Knopf für den Bohrer nicht. Dann findet er ihn. [p0.4]
+FAHRER: Nächster Halt: hinten links.
+N: Du bist schon draußen. [p0.3]
+N: Draußen regnet es. Seit gestern, und es hört auch erst mal nicht mehr auf. [p0.4]
+N: Und in deiner Tasche steckt ein Zettel. Wenn den bis Donnerstag keiner findet, steht die ganze Stadt unter Wasser. [p0.4]
+N: Das weißt du aber noch nicht. [p0.5]
+
+## 02 losung
+N: Jeden Montag um sieben fällt bei allen ein Los durch den Briefschlitz. Da steht dein Beruf drauf. Für eine Woche. Tauschen verboten. [p0.3]
+N: Der Pilot backt. Der Bäcker schneidet Haare. Und dein Friseur fliegt nach Mallorca. Hoffentlich. [p0.4]
+N: Einer muss auch in die Schule. Diese Woche hat Frau Becker die vierte Klasse. Sie ist dreiundachtzig. [p0.3]
+BRANDT: Becker! Wo sind die Hausaufgaben?
+BECKER: Die hat der Hund.
+BRANDT: Sie haben gar keinen Hund!
+BECKER: Doch. Seit sieben. Ich bin auch noch Züchterin. [p0.6]
+N: Warum die Stadt das macht, weiß keiner. Das war schon immer so. Genau wie der blaue Strich an allen Häusern. Der ist so hoch wie der erste Stock. Sieht ja auch hübsch aus. [p0.5]
+
+## 03 zettel
+N: Mitlosen darf man ab zehn. Und du bist am Sonntag zehn geworden. [p0.4]
+N: Du willst zur Feuerwehr. Du willst seit sechs Jahren zur Feuerwehr. Punkt sieben. Klapp. Dein allererstes Los. [p0.6]
+N: Klappe vier. Hinsetzen und gucken. [p0.7]
+N: Mehr steht da nicht. Du drehst es nicht mal um. [p0.4]
+N: Du nimmst eine Serviette und schreibst dir selber eins. [p0.5]
+N: Am Tor von der Feuerwehr steht ein Kontrolleur.
+QUAST: Ist das echt?
+DU: Ja. [p0.4]
+QUAST: Gut. Ich mach das erst seit heute. [p0.5]
+N: Dann gibt er dir einen Helm. [p0.4]
+
+## 04 opa
+N: Opa hat diese Woche den Friseurladen. Er kann genau einen Haarschnitt. Den hat jetzt die halbe Straße. [p0.5]
+OPA: Und? Was hast du gezogen?
+DU: Feuerwehr!
+OPA: Schön. Und wer hat die Vier?
+DU: Welche Vier? [p0.4]
+OPA: Klappe vier. Die hat immer einer. [p0.4]
+N: Du guckst in den Spiegel. Du siehst jetzt aus wie alle. [p0.4]
+DU: Keine Ahnung. [p0.5]
+N: Opa fegt weiter. Er hat Gummistiefel an. Er hat immer Gummistiefel an, auch im Bett. Bei euch fragt da keiner mehr. [p0.6]
+
+## 05 feuerwehr
+N: Feuerwehr ist das Beste auf der Welt. Dienstag holt ihr eine Katze vom Baum. [p0.3]
+N: Die Katze macht das jede Woche mit neuen Leuten. Sie zeigt euch, wo die Leiter hinkommt. [p0.6]
+N: Mittwoch rutschst du siebenunddreißig Mal die Stange runter. Es gibt keinen Einsatz. Es gibt nur die Stange. [p0.4]
+N: Und es regnet. An der Brücke ist ein Messstab, da malt jemand jeden Morgen einen Strich. Montag einen Meter. Dienstag zwei. Mittwoch drei. [p0.4]
+N: Bei vier ist ein roter. [p0.4]
+MAMA: Weiß jemand, was passiert, wenn es bis Rot steht?
+N: Mama ist diese Woche Bürgermeisterin. Sie fragt den Chef vom Wasseramt. [p0.3]
+FAHRER: Ich bin Zahnarzt. [p0.5]
+MAMA: Und wer ist beim Wasseramt? [p0.3]
+N: Alle gucken in ihre Listen. Dann gucken sie sich an. [p0.5]
+
+## 06 alarm
+N: Donnerstag, vier Uhr nachmittags. Alarm! Endlich. Helm auf, Stange runter, achtunddreißig. [p0.3]
+N: Auf der Tafel in der Wache leuchten vier Lampen. Klappe eins, grün. Zwei, grün. Drei, grün. [p0.5]
+N: Vier ist rot. [p0.5]
+QUAST: Klappe vier meldet sich nicht. Schon seit Montag. Wer hat denn die? [p0.4]
+N: Keiner sagt was. [p0.3]
+N: Der Zettel in deiner Tasche ist inzwischen ganz weich. Du holst ihn raus. Und jetzt drehst du ihn um. [p0.5]
+N: Hinten steht, ganz klein: Wenn das Wasser bei Rot ist, Klappe auf. Sonst ist die Stadt weg. [p0.8]
+DU: Warum steht das denn hinten? [p0.5]
+QUAST: Wo steht was? [p0.6]
+N: Du rennst schon. [p0.3]
+
+## 07 klappe
+N: Klappe vier ist ein kleines Haus oben auf dem Damm. Ein Stuhl, ein Fenster, ein großes Rad. [p0.3]
+N: Auf der einen Seite ist die Stadt. Auf der anderen Seite ist der Fluss. Der Fluss ist höher. [p0.6]
+N: Noch zehn Zentimeter bis Rot. Du hängst dich an das Rad. Es bewegt sich nicht. Du hängst dich mit den Füßen dran. [p0.5]
+OPA: Links rum. [p0.5]
+N: Opa steht in der Tür. In Gummistiefeln. Zum ersten Mal passt es. [p0.6]
+DU: Woher weißt du das?
+OPA: Früher hat hier keiner gelost. Da hatte ich die Vier. Immer. Zwanzig Jahre lang. Außer mir konnte das niemand. [p0.6]
+OPA: Und dann hatte ich mal Fieber. Eine Nacht. [p0.8]
+N: Er zeigt aus dem Fenster. Auf die Häuser, und auf den blauen Strich. [p0.6]
+N: Der ist gar nicht hübsch. So hoch stand das Wasser. [p0.8]
+OPA: Seitdem soll jeder alles mal gemacht haben. Damit es nie wieder nur einer kann. [p0.8]
+
+## 08 rad
+N: Ihr dreht zusammen. Links rum. Es quietscht, es ruckt, und dann habt ihr das Rad in der Hand. Ganz ab. [p0.6]
+DU: Das ist jetzt nicht gut, oder?
+OPA: Nein. [p0.4]
+N: Noch fünf Zentimeter. Unter dir läuft Wasser durch die Wand, erst ein dünner Strahl, dann drei. [p0.3]
+N: Du nimmst das Telefon. Die Feuerwehr kannst du nicht rufen. Die bist du. [p0.6]
+N: Also rufst du alle an. [p0.5]
+N: Was wäre das Schlimmste, was du am Montag ziehen könntest? Schreib den Beruf in die Kommentare. Vielleicht braucht ihn gleich jemand. [p0.4]
+
+## 09 alle
+N: Zuerst kommt Frau Becker. Mit Schulranzen. Sie zieht eine Schutzbrille raus.
+BECKER: Ich war im März Schweißerin. Eine Woche.
+DU: Waren Sie gut?
+BECKER: Nein. [p0.4]
+N: Sie schweißt das Rad wieder dran. Es sitzt schief. Aber es sitzt. [p0.4]
+N: Herr Brandt war mal Bäcker. Er hat vierzig Kilo Teig dabei, den stopft er in die Löcher.
+BRANDT: Der war damals schon zu fest! [p0.5]
+N: Dein Friseur ist aus Mallorca zurück. Er leuchtet von oben mit dem Flugzeug. [p0.5]
+N: Noch einen Zentimeter. Alle hängen am Rad. Es rührt sich nicht. Der Bolzen ist festgerostet, hinten, ganz tief unten im Loch. [p0.4]
+N: Da kommt keiner ran. Da bräuchte man einen sehr kleinen, sehr langen Bohrer. [p0.7]
+N: Hinter euch geht die Tür auf. [p0.4]
+FAHRER: Nächster Halt: hinten links. [p0.8]
+
+## 10 auf
+N: Er findet den Knopf sofort. [p0.5]
+N: Rot. Das Wasser ist bei Rot. Es schwappt über die Kante. [p0.4]
+OPA: Jetzt alle. Links rum! [p0.3]
+FAHRER: Bitte festhalten! Türen auf! [p0.7]
+N: Klack. [p0.8]
+N: Klappe vier geht auf. Der Fluss biegt ab, einmal um die Stadt rum, in die große Wiese. Da ist sonst Minigolf. [p0.6]
+N: An der Brücke sinkt das Wasser. Einen Strich. Noch einen. Der blaue bleibt trocken. [p0.7]
+N: Alle sitzen auf dem Boden, voller Teig. Opa zieht die Gummistiefel aus. Zum ersten Mal, seit du ihn kennst. [p0.8]
+DU: Opa? Ich hatte die Vier. Von Anfang an. [p0.7]
+OPA: Ich weiß.
+DU: Seit wann?
+OPA: Seit du an dem Rad hingst. Und Feuerwehr schreibt man mit h. [p0.7]
+
+## 11 montag
+N: Montag, sieben Uhr. Klapp. Du nimmst das Los und drehst es als Erstes um. [p0.5]
+N: Klappe vier. Hinsetzen und gucken. [p0.6]
+N: Der Stuhl ist hart. Der Fluss ist langweilig. Du guckst ganz genau hin. [p0.5]
+N: Um acht klingelt das Telefon. Du bist sofort dran. [p0.4]
+DU: Klappe vier! Was ist passiert?! [p0.6]
+N: Am anderen Ende ist es sehr leise. [p0.4]
+OPA: Sieben mal acht? [p0.8]
+N: Opa hat diese Woche die vierte Klasse. [p0.5]
+DU: Sechsundfünfzig. [p0.4]
+BRANDT: Wer telefoniert da?!

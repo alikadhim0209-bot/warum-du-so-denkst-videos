@@ -1,0 +1,175 @@
+# Was wäre, wenn dein PAUSENBROT jeden Tag DOPPELT SO GROSS wird?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 muellauto
+N: Was wäre, wenn dein Pausenbrot jeden Tag doppelt so groß wird?
+N: Donnerstag, sechs Uhr. Du schiebst es gerade ins Müllauto. Und Papa darf das nie erfahren. Er hat es nämlich geschmiert. [p0.3]
+MUELLMANN: Moment. Ist das Papier oder Bio?
+DU: Käse. [p0.5]
+MUELLMANN: Dann Bio.
+N: Klappe zu. Weg. Jedenfalls bis morgen. [p0.3]
+N: Am Montag war es noch so groß wie deine Hand. Da hast du es auf dem Schulhof in die Tonne geworfen.
+N: Am Dienstag lag es wieder vor eurer Haustür. Punkt sechs, und doppelt so groß. Du hast es in die nächste Tonne gesteckt. [p0.3]
+N: Mittwoch. Doppelt so groß. In den Container. [p0.3]
+N: Papa macht dir natürlich jeden Tag ein neues. Die steckst du einfach mit rein. Fällt gar nicht auf. [p0.3]
+N: Heute ist es einen Meter lang. Und dein Abdruck vom Daumen ist auch mitgewachsen. [p0.4]
+MUELLMANN: Bis morgen!
+DU: Wieso bis morgen? [p0.6]
+
+## 02 gurke
+N: Papa fährt den ersten Bus. Er geht um fünf aus dem Haus, das Brot kommt um sechs. Bis jetzt hattest du Glück.
+N: Vorher steht er in der Küche und schmiert. Im Dunkeln, ganz leise. Butter, Käse, vier Scheiben Gurke. [p0.5]
+N: Du magst keine Gurke. [p0.6]
+N: Mit vier hast du mal gesagt, das ist das beste Brot der Welt. Seitdem macht er genau das. Seit sechs Jahren. [p0.3]
+N: Gegessen hat es immer Jule. Aber die hat seit Montag eine Zahnspange. [p0.4]
+N: Und jeden Nachmittag, wenn Papa nach Hause kommt, stellt er dieselbe Frage.
+PAPA: Na? War's gut?
+DU: Lecker. [p0.5]
+N: Er freut sich. Jedes Mal. Und spült die Dose. [p0.6]
+
+## 03 mathe
+DU: Herr Brandt? Wenn was doppelt so groß wird, ist es dann doppelt so schwer?
+N: Herr Brandt legt die Kreide hin. Das hat ihn noch nie jemand freiwillig gefragt. [p0.4]
+BRANDT: Nein! Doppelt so lang. Doppelt so breit. Doppelt so dick. Zwei mal zwei mal zwei. Das ist achtmal so schwer!
+BRANDT: Um was geht es denn?
+DU: Um ein Brot.
+BRANDT: Mit was drauf? [p0.6]
+N: Jule rechnet auf dem Tisch. Montag hundert Gramm. Dienstag achthundert. Mittwoch sechs Kilo. Heute einundfünfzig.
+JULE: Morgen vierhundertzehn.
+DU: Gramm? [p0.4]
+JULE: Kilo. [p0.5]
+N: Sie rechnet noch einen Tag weiter. Dann legt sie die Hand drauf. [p0.3]
+DU: Was steht da?
+JULE: Habt ihr einen großen Garten? [p0.6]
+
+## 04 aufessen
+N: Freitag, sechs Uhr. Es ist länger als Papa. Der Müllmann bleibt gleich im Auto sitzen. [p0.3]
+MUELLMANN: Das ist jetzt Sperrmüll. Da brauchen Sie einen Termin.
+DU: Wann ist denn einer frei?
+MUELLMANN: März. [p0.5]
+N: Also muss es weg, wie Brote eben wegmüssen. [p0.3]
+N: Nach der Schule steht die ganze Klasse vor eurer Haustür. Achtundzwanzig Kinder. Auf die Plätze, fertig, los. [p0.4]
+BECKER: Ist da Butter drauf?
+DU: Ja.
+BECKER: Dann nehm ich nichts. Ich achte ein bisschen. [p0.5]
+N: Nach einer Stunde liegen achtundzwanzig Kinder im Gras. Acht Kilo haben sie geschafft. [p0.4]
+JULE: Bleiben vierhundertzwei. [p0.5]
+N: Dann hält vorne ein Bus. Papa. [p0.4]
+
+## 05 liege
+N: Ihr habt genau ein Bettlaken. Und achtzehn Sekunden. [p0.5]
+PAPA: Oh. Eine Liege. [p0.4]
+N: Er setzt sich. Dann legt er sich hin. Er ist seit halb fünf wach. [p0.4]
+PAPA: Die ist gut. Die gibt so nach. [p0.5]
+PAPA: Riecht hier was nach Gurke?
+DU: Der Garten. [p0.4]
+PAPA: Na? War's gut heute?
+N: Unter ihm liegen vierhundertzwei Kilo Pausenbrot. [p0.5]
+DU: Lecker. [p0.3]
+N: Unterm Laken macht es ganz leise: Knack. [p0.6]
+PAPA: Morgen fahr ich den ganzen Tag. Stadtfest. Warte nicht auf mich.
+N: Dann schläft er ein. Vier Stunden lang, mit einem Lächeln. Keiner traut sich, ihn zu wecken. [p0.5]
+
+## 06 schuppen
+N: Samstag. Es ist so hoch wie die Regenrinne. Drei Tonnen, sagt Jule. Die Butter ist so dick wie eine Matratze. [p0.4]
+N: Ein Mann vom Amt misst einmal drumherum. [p0.3]
+AMT: Haben Sie dafür eine Genehmigung?
+DU: Das ist ein Brot.
+AMT: Mit Dach? [p0.4]
+N: Du guckst hoch. Oben drauf liegt die zweite Scheibe. [p0.3]
+DU: Ja.
+AMT: Dann ist es ein Gebäude. [p0.6]
+N: Eine Scheibe Gurke ist rausgerutscht. Die Nachbarskinder haben sie als Trampolin genommen. [p0.4]
+N: Mama steht mit einem Paket davor. Oma hat wieder gestrickt. [p0.3]
+MAMA: Ist das für die Schule?
+DU: Ja.
+MAMA: Gibt es da eine Note drauf? [p0.4]
+N: Sie guckt nach oben. Dann guckt sie dich an. [p0.4]
+MAMA: Weißt du, dass Papa zwanzig Minuten länger schlafen könnte? [p0.5]
+N: Mehr sagt sie nicht. Sie macht das Paket auf. Und macht es schnell wieder zu. [p0.5]
+N: Am Nachmittag triffst du sie am Altkleidercontainer. Ihr habt euch beide nicht gesehen. [p0.6]
+N: Nachts um elf kommt Papa vom Stadtfest. Im Dunkeln läuft er einmal drumherum.
+PAPA: Seit wann haben wir denn einen Schuppen? [p0.5]
+N: Er wartet nicht mal auf die Antwort. Er fragt heute gar nichts mehr. Er geht schlafen. [p0.5]
+
+## 07 sonntag
+N: Sonntag, sechs Uhr. Du machst die Augen zu und die Tür auf. [p0.6]
+N: Jule misst dreimal nach.
+JULE: Genauso groß wie gestern. [p0.4]
+DU: Es hat aufgehört! [p0.3]
+N: Ihr tanzt auf dem Brot, bis die Butter weich wird. [p0.4]
+JULE: Und warum? [p0.5]
+N: Das wisst ihr nicht. Weggeworfen hast du es am Freitag nicht. Und es ist trotzdem gewachsen. Am Samstag auch nicht. Und da ist es nicht gewachsen. [p0.4]
+JULE: Was war denn gestern anders? [p0.6]
+N: Papa hat heute frei. Er streicht den Schuppen. [p0.5]
+PAPA: Der nimmt die Farbe gar nicht gut an. [p0.4]
+BECKER: Das ist auch Roggen. [p0.7]
+N: Abends holt er die Dose aus dem Schrank.
+PAPA: Morgen wieder das beste Brot der Welt? [p0.4]
+N: Er strahlt so. [p0.4]
+DU: Lecker. [p0.5]
+N: Knack. [p0.8]
+N: Du guckst aus dem Fenster. Und jetzt weißt du, was gestern anders war. [p0.5]
+N: Gestern hat er nicht gefragt. Und du hast nicht gelogen. [p0.7]
+
+## 08 vorgarten
+N: Du rechnest, zum ersten Mal ohne Jule. Um sechs ist es so hoch wie euer Haus. Sechsundzwanzig Tonnen. Und euer Vorgarten hört vorher auf. [p0.4]
+N: Hinter dem Zaun ist die Bushaltestelle. Abfahrt: sechs Uhr null null. [p0.4]
+N: Und den Bus um sechs, den fährt Papa. [p0.7]
+N: Du musst es ihm nur sagen. Vier Wörter. Du stehst vor dem Schlafzimmer. Er schnarcht. Du sagst es der Tür. [p0.3]
+DU: Ich mag keine Gurke. [p0.5]
+N: Die Tür nimmt es gut auf. [p0.4]
+N: Du stellst dir den Wecker. Halb fünf. [p0.4]
+N: Welchen Satz sagst du immer, obwohl er gar nicht stimmt? Schreib ihn in die Kommentare. Da wächst er nicht. [p0.4]
+N: Dann wachst du auf, und es ist hell. Fünf Uhr einundvierzig. Auf dem Küchentisch steht die Dose. Papa ist weg. [p0.6]
+
+## 09 bus
+N: Barfuß, Schlafanzug, drei Straßen. Um acht vor sechs springst du an der Haltestelle vorher rein. [p0.3]
+DU: Papa! Ich muss dir was sagen!
+N: Papa zeigt auf das Schild. [p0.4]
+N: Während der Fahrt nicht mit dem Fahrer sprechen. [p0.5]
+DU: Es ist wichtig!
+PAPA: Das Schild auch. [p0.4]
+N: Rote Ampel. Der Bus steht.
+DU: Jetzt fährst du aber nicht! [p0.3]
+PAPA: Verkehrsbedingter Halt. Zählt als Fahrt. [p0.5]
+N: Zwei vor sechs. Nächster Halt: bei euch. Er fährt rechts ran, ganz dicht an den Zaun. Dahinter steht das Brot. Es knackt schon. [p0.4]
+DU: Fahr weiter! Bitte!
+PAPA: Ich fahr nie zu früh ab. Elf Jahre nicht. [p0.4]
+N: Er macht den Motor aus. Er dreht sich um. Jetzt darfst du reden. [p0.5]
+PAPA: Na? Hast du dein Brot dabei? [p0.7]
+
+## 10 wahrheit
+N: Noch vierzig Sekunden. Auf dem Zaun kippt die erste Latte. [p0.3]
+N: Ein Wort, und er freut sich. Das Wort kennst du. [p0.6]
+DU: Nein. [p0.7]
+DU: Ich mag keine Gurke. [p0.4]
+DU: Ich hab es weggeworfen. Und davor hat es immer Jule gegessen. Sechs Jahre lang. [p0.8]
+N: Papa sagt nichts. Die Uhr springt auf sechs. Du hältst dich an der Stange fest und machst die Augen zu. [p0.9]
+N: Kein Knack. [p0.6]
+N: Hinter dem Zaun steht euer Haus. Davor ist nichts. Doch, auf der Fußmatte. Da liegt ein Brot. So groß wie deine Hand. [p0.7]
+PAPA: Ich mag auch keine Gurke. [p0.8]
+DU: Und warum machst du sie dann drauf?
+PAPA: Du hast gesagt, das ist das beste Brot der Welt.
+DU: Da war ich vier! [p0.5]
+DU: Du hättest doch zwanzig Minuten länger schlafen können. [p0.5]
+PAPA: Wenn du aufwachst, bin ich weg. Und wenn ich komme, bist du schon groß. [p0.5]
+PAPA: Die zwanzig Minuten morgens, die waren für dich. [p0.8]
+BECKER: Fahren wir heute noch? [p0.5]
+N: Sechs Uhr eins. Papas erste Verspätung seit elf Jahren. Er guckt nicht mal auf die Uhr. [p0.6]
+
+## 11 pullover
+N: Dienstag, halb fünf. In der Küche brennt Licht. Zwei Leute, zwei Bretter. [p0.4]
+PAPA: Und was magst du wirklich?
+DU: Marmelade.
+PAPA: Mit Käse?
+DU: Papa. [p0.5]
+N: Seins schmierst du. Eine Gurke liegt auch da. Die guckt nur zu. [p0.5]
+N: Punkt sechs will Mama die Zeitung holen. Sie macht die Haustür auf. [p0.4]
+N: Davor liegt ein Pullover. Da passt ihr zu dritt rein. [p0.6]
+DU: Ist der nicht von Oma? [p0.5]
+N: Das Telefon klingelt. [p0.4]
+OMA: Na? Passt er? [p0.6]
+N: Mama guckt auf den Pullover. Sie holt Luft. [p0.5]
+MAMA: Wunderbar. [p0.4]
+N: Knack.
