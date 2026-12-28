@@ -3,7 +3,7 @@ module.exports = (S, T) => {
   const H = require('./_h')(T), { A } = H, W = require('./_teil_e')(T), { rnd, clamp } = T, IN = W.IN, AU = W.AU;
   const I = (n, o) => ({ fahrt: 'e15_klappe_d_' + n, ...o }), D_ = (n, o) => ({ fahrt: 'e15_damm_' + n, ...o }), KL = 'e15_klappe_d', DA = 'e15_damm_d';
   const draussen = p => p[0] < -2.12 || p[0] > 2.12 || p[1] < -.12;
-  const aussen = (k, o = {}) => { W.fern(k, IN.zehn); W.scheibe(k, IN.zehn, { welle: .016, ...o }); H.regen(k, 4, { nur: draussen }); };
+  const aussen = (k, o = {}) => { W.fern(k, IN.zehn, { schaum: .3 }); W.scheibe(k, IN.zehn, { welle: .016, ...o }); H.regen(k, 4, { nur: draussen }); };
   const raum = (k, v = .32) => { k.sfx('raum', 0, v, { was: 'r_regen', dumpf: .6 }); k.sfx('raum', 0, v * .55, { was: 'r_flut', dumpf: .85 }); };
   const wetter = (k, v = .55) => { k.sfx('raum', 0, v, { was: 'r_regen' }); k.sfx('raum', 0, v * .6, { was: 'r_sturm' }); };
   const du = (k, w, o) => H.du(k, 7, w, o), opa = (k, w, o = {}) => A(k, 'opa', w, { ...o, sp: { snass: 1, ...(o.sp || {}) } });
@@ -32,7 +32,7 @@ module.exports = (S, T) => {
   // 4  Hand misst den Abstand: flache Hand unter dem roten Strich, Wasser schwappt an die Fingerspitzen · DU halb im Bild, Blick auf das Wasser · neu: Schwappen fast bis Rot · Scheibe mit Tropfen
   S(3, KL, I('pegel'), k => {
     k.weg([.1, .75, 'lin']); k.hand(2.5); raum(k, .36); k.sfx('welle', 1.1, .4, { dumpf: .6 }); aussen(k, { schwall: .035 });
-    du(k, [1.62, 2.98], { blick: -50, kopf: 4, arms: [[0, 'down'], [.35, { L: [.3, .3, 'open', 0, 'front'], R: [.5, .1, 'open', 0, 'front'] }]], greif: { L: { welt: [1.95, 2.42, 1.06], k: [[.3, 0], [.8, 1]] } }, look: [.6, .4], emo: [[0, 'curious'], [1.2, 'worried']] });
+    du(k, [1.62, 2.98], { blick: -50, kopf: 4, arms: [[0, 'down'], [.35, { L: [.3, .3, 'open', 0, 'front'], R: [.5, .1, 'open', 0, 'front'] }]], greif: { L: { welt: [1.95, 2.42, .93], k: [[.3, 0], [.8, 1]] } }, look: [.6, .4], emo: 'worried' });
   });
   // 5  DU packt das Rad oben und zieht mit dem ganzen Gewicht, Fersen in den Boden · beide Haende am Kranz · Zaehne zusammen · Rad: 0 Grad · atem, stoff
   S([3, 'hängst'], KL, I('gesichter'), k => {
@@ -42,7 +42,7 @@ module.exports = (S, T) => {
   // 6  DU haengt wie ein Faultier am Rad: Haende oben, Fuesse auf dem Kranz, Helm rutscht ueber die Augen · 0,5 s stehen lassen · stoff, plopp vom Helm
   S([3, 'hängst', 2], KL, I('haengt'), k => {
     const e = k.le(3); k.weg([0, .4, 'lin']); k.hand(2); raum(k); k.sfx('sprung', .05, .4); k.sfx('plopp', e, .35); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }), sch = Math.sin(k.t * 3.4) * 3 * Math.exp(-k.t * .5);
-    du(k, [[0, 0, 2.95, 0], [.36, 0, 2.98, .46, 'steig'], [k.d, 0, 2.97, .43]], { blick: 90, legs: [[0, 'absprung'], [.28, 'sit']], arms: 'ruetteln', greif: { L: r.punkt(172), R: r.punkt(8) }, rot: sch, schatten: .5, emo: [[0, 'strain'], [e, 'deadpan']], sp: { rutsch: k.kf([[e - .2, 0], [e + .08, .75, 'fall']]) } });
+    du(k, [[0, .1, 3.0, 0], [.36, .1, 3.2, .5, 'steig'], [k.d, .1, 3.19, .47]], { blick: 90, legs: [[0, 'absprung'], [.28, 'sit']], arms: 'ruetteln', greif: { L: r.punkt(172), R: r.punkt(8) }, rot: sch, schatten: .5, emo: [[0, 'strain'], [e, 'deadpan']], sp: { rutsch: k.kf([[e - .2, 0], [e + .08, .75, 'fall']]) } });
   });
   // 7  "Links rum." Stimme von hinten. DU vorn, noch am Rad, friert ein; erst Augen, dann Kopf. Hinten in der Tuer nur ein Umriss gegen den Regen · Musik weg
   S(4, KL, I('ruecken'), k => {
@@ -80,7 +80,7 @@ module.exports = (S, T) => {
   S([8, 'Außer'], KL, I('kreis'), k => {
     const e = k.le(8); k.weg([.72, .82, 'lin']); k.hand(1.6); raum(k, .24); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }); opa(k, [.3, 2.95], { zu: [-.8, 1.2], kopf: -12, arms: 'down', greif: { L: r.punkt(70) }, emo: [[0, 'neutral'], [e - .2, 'neutral'], [e + .3, 'sad']], look: [[0, .1, -.1], [e, 0, .5]] });
   });
-  // 15  Fieber. Leiser, Blick faellt, Haende bleiben liegen. 0,8 s
+  // 15  Fieber. Die Hand geht an die Schlaefe. Leiser, Blick faellt, Haende bleiben liegen. 0,8 s
   S(9, KL, I('fieber'), k => {
     const e = k.le(9); k.weg([0, .9, 'sanft']); k.hand(1.2); k.mood('keine'); raum(k, .18); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }); opa(k, [.3, 2.95], { zu: [1.5, 1.6], kopf: 4, arms: 'down', greif: { R: r.punkt(20) }, emo: 'sad', look: [[0, 0, .5], [e - .9, 0, .5], [e + .1, -.6, .2]], pitch: [[0, .1], [e, .22]], lean: [[0, 0], [e, 4]] });
   });
@@ -90,9 +90,9 @@ module.exports = (S, T) => {
     opa(k, [-1.32, 2.72], { blick: 200, arms: [[0, 'down'], [.2, 'pointN']], emo: 'sad', look: [.2, .1] }); du(k, [[0, -.9, 1.1], [.6, -1.3, 1.2]], { blick: 165, legs: [[0, 'walk'], [.6, 'zehen']], arms: 'down', emo: 'curious' });
   });
   // 17  Hinaus: die Haeuser, an jedem der blaue Strich
-  S([10, 'Häuser'], DA, D_('d_fenster'), k => { k.weg([.05, .62, 'lin']); k.hand(1.4); k.sfx('raum', 0, .3, { was: 'r_regen' }); H.regen(k, 4); });
+  S([10, 'Häuser'], 'e15_stadt_do', { fahrt: 'e15_stadt_d_flutlang_do' }, k => { k.weg([.05, .62, 'lin']); k.hand(1.4); k.sfx('raum', 0, .3, { was: 'r_regen' }); H.regen(k, 4); });
   // 18  BIS DAHIN. Dieselbe Strasse, die Nacht damals, Wasser genau am Strich. 0,9 s ohne jeden Ton
-  S(11, 'e15_damm_n', D_('n_fenster'), k => {
+  S(11, 'e15_stadt_flut', { fahrt: 'e15_stadt_d_flutlang' }, k => {
     k.trans('dissolve', .3); k.mood('keine'); k.weg([.62, .72, 'lin']); W.flut(k, AU.strich, { welle: .025, schaum: .05, regen: 0, stroemt: [.03, .12] });
     // was treibt: Stuhl, Tuerblatt, eine Laterne spiegelt sich
     const wieg = i => Math.sin(k.T * 1.1 + i) * .02; for (const [x, y, i] of [[-12.5, 1.1, 1], [-17, 3.2, 2]]) { const p = k.p3(x + .1 * k.t, y, AU.strich + wieg(i)); k.draw(c => { c.translate(p.x, p.y); c.rotate(wieg(i + 1) * 3); const m = p.ppm; if (i === 1) { T.shape(c, T.poly([[-.2 * m, 0], [-.24 * m, -.5 * m], [-.19 * m, -.51 * m], [-.14 * m, 0]]), '#8a5a34', { lw: 1.6, sh: false }); T.shape(c, T.poly([[.14 * m, 0], [.1 * m, -.52 * m], [.15 * m, -.53 * m], [.2 * m, 0]]), '#8a5a34', { lw: 1.6, sh: false }); for (const h of [.42, .26]) T.shape(c, T.rr(-.22 * m, -h * m, .36 * m, .07 * m, 3), '#a66f42', { lw: 1.6, sh: false }); } else T.shape(c, T.poly([[-.9 * m, 0], [-.7 * m, -.16 * m], [.95 * m, -.13 * m], [.8 * m, .03 * m]]), '#3f7a56', { lw: 1.6, sh: false }); }); }

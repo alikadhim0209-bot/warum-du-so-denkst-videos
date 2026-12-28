@@ -125,16 +125,15 @@ def draussen():
         # Pflaster: Strasse auf uns zu, Gehwege
         stra = mat('#6f727a' if NEU else '#4c515b', .75 if NEU else .22, noise=.25, noise_scale=1.2, bump=.4); box(-27, 2, STRASSE, 41, 4.4, .02, stra, 0); box(-8.2, 0, STRASSE, 3.0, 90, .018, stra, 0)
         for s in (-1, 1): box(-28.6, 2 + s * 2.9, STRASSE, 36, 1.4, .13, mat('#a59d8f' if NEU else '#7b7a78', .8 if NEU else .4, noise=.15), .02)
-        W_ = [('#e8c98f', '#b9553a'), ('#d9a48a', '#8d4a3c'), ('#c9d3c0', '#a65a40'), ('#efe0c0', '#7b4a40'), ('#b9cbd6', '#a34d38'), ('#e3b56d', '#8a4636')]
+        W_ = [('#e2b48a', '#b5523f'), ('#e6cf96', '#7b4a40'), ('#c9d3cd', '#56708c'), ('#dda294', '#c0703f'), ('#d7cfe0', '#b5523f'), ('#e8dcbc', '#7b4a40')]        # Farben der Haeuser aus e15_stadt
         n = 0
         for j, x in enumerate((-12.8, -19.4, -26.2, -33, -40, -47)):
             for s in (-1, 1):
                 c, r_ = W_[(j * 2 + (s > 0)) % 6]; haus3(x, 2 + s * (3.7 + 2.6), 0 if s > 0 else 180, 6.0, 5.0, 5.2 + (j * 7 + s) % 3 * .25, c, r_, 40 + n); n += 1
         for j, y in enumerate((-5.4, -12.4, -19.6, -27, 12.6, 19.8, 27)):
             c, r_ = W_[(j + 3) % 6]; haus3(-13.4 - (4 if j in (0, 4) else 0) * 0, y - (3.6 if y < 0 else -3.0), 90, 6.0, 5.0, 5.3, c, r_, 80 + j)
-        # Turmuhr: d 16:20, m 8:00
-        box(-51, 2.6, STRASSE, 7, 7, 5, mat('#b58a6a', .9, noise=.1), .03); [box(-42.46, 2 + a, STRASSE + z, .06, .7, 1.3, mat('#2e3644', .5), .02) for a in (-.7, .7) for z in (3.2, 5.2)]; cyl(-42.44, 2, STRASSE + 7.9, .75, .08, mat('#f4ead0', .6, emit=.0 if NEU else .7), rot=(0, 90, 0)); [A.netz([(-42.36, 2 + math.sin(w) * L + math.cos(w) * q * e, STRASSE + 8.0 - .06 + math.cos(w) * L - math.sin(w) * q * e) for L, e in ((-.08, -1), (-.08, 1), (l, 1), (l, -1))], [(0, 1, 2, 3)], mat('#23211f', .6)) for w, l, q in ((math.radians(240 if NEU else 130), .36, .05), (math.radians(0 if NEU else 120), .58, .035))]; box(-42.42, 2, STRASSE, .1, 1.3, 2.4, mat('#5a3a28', wood=True), .02)
-        box(-44, 2, STRASSE + 0, 3, 3, 9.5, mat('#b98f74', .9, noise=.15), .03); box(-44, 2, STRICH - .075, 3.06, 3.06, .15, blaustrich('#b98f74'), 0); cyl(-44, 2, STRASSE + 9.5, 2.3, 4.5, mat('#5b7f78', .7), r2=.05, seg=4, rot=(0, 0, 45))        # Kirchturm am Strassenende
+        # Strassenende: Haeuserreihe quer (kein Turm: e15_stadt hat keinen)
+        for j, (y, c, r_) in enumerate(((-4.6, W_[3][0], W_[3][1]), (2.0, W_[1][0], W_[1][1]), (8.6, W_[4][0], W_[4][1]))): haus3(-50.5, y, 90, 6.4, 5.0, 5.3 + .3 * (j % 2), c, r_, 95 + j)
         for x, y in ((-9.5, -.9), (-9.5, 4.9), (-16, -.9), (-22.6, 4.9), (-29, -.9), (-36, 4.9), (-9.6, -9), (-9.6, -17), (-9.6, 11)): laterne(x, y)
         for x, y in ((-7.0, 5.6), (-6.9, -6.2), (-7.1, -14)): baum(x, y, STRASSE, .75, gras)
         # Auto, Bank, Muelltonnen, Fahrradstaender

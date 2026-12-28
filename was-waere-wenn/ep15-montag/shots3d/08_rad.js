@@ -12,15 +12,15 @@ module.exports = (S, T) => {
   // 1  Beide am Rad, Gesichter durch die Speichen, erster Druck · vier Haende am Kranz · Opa ruhig, DU verbissen · neu: Rad gibt nach · rad_quietscht
   S(1, KL, I('gesichter'), k => {
     const q = k.w('Links'); k.weg([.2, .6, 'lin']); k.hand(2.5); raum(k); k.mood('m_spannung'); k.sfx('stoff', .3, .4); k.sfx('atem', 1.1, .45); const R = { dreh: k.kf([[q, 14], [q + .9, 20, 'io']]) }, w = R.dreh - 14, r = W.radort(R);
-    opa(k, [-.42, 3.0], { blick: 86, arms: 'ruetteln', greif: { L: r.punkt(258 + w), R: r.punkt(176 + w) }, look: [.4, .2], emo: [[0, 'neutral'], [q, 'determined']] });
-    du(k, [.42, 3.0], { blick: 94, arms: 'ruetteln', greif: { L: r.punkt(4 + w), R: r.punkt(282 + w) }, look: [-.3, -.2], tilt: [[q, 0], [q + .5, 6]], emo: [[0, 'determined'], [q, 'strain']] }); W.rad(k, R); W.achse(k);
+    opa(k, [-.42, 3.0], { blick: 86, arms: 'ruetteln', greif: { L: r.punkt(258 + w), R: r.punkt(206 + w) }, look: [.4, .2], emo: [[0, 'neutral'], [q, 'determined']] });
+    du(k, [.42, 3.0], { blick: 94, arms: 'ruetteln', greif: { L: r.punkt(-34 + w), R: r.punkt(282 + w) }, look: [-.3, -.2], tilt: [[q, 0], [q + .5, 6]], emo: [[0, 'determined'], [q, 'strain']] }); W.rad(k, R); W.achse(k);
   });
   // 2  Es quietscht, es ruckt: Koerper rutschen nach · Rad 20 -> 34 Grad in Stoessen · neu: Ruck
   S([1, 'Es'], KL, I('seitel'), k => {
     const a = k.w('quietscht'), b = k.w('ruckt'); k.weg([.1, .8, 'lin']); k.hand(3.5); raum(k); aussen(k); W.stumpf(k); k.sfx('rad_quietscht', a - .05, .8); k.sfx('hammer', b, .5, { dauer: .3 }); k.shake(b, .3, 9);
     const dreh = k.kf([[0, 20], [a, 21], [b, 27, 'io'], [b + .1, 36, 'out'], [k.d, 38, 'lin']]), w = dreh - 20, r = W.rad(k, { dreh });
-    du(k, [.95, 2.85], { blick: 128, arms: 'ruetteln', greif: { L: r.punkt(-14 + w), R: r.punkt(-34 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
-    opa(k, [-.35, 2.8], { blick: 62, arms: 'ruetteln', greif: { L: r.punkt(150 + w), R: r.punkt(196 + w) }, legs: 'wide', emo: 'strain', lean: [[0, 6], [b, 10], [b + .12, -5], [b + .5, 5]] });
+    du(k, [.3, 2.92], { blick: 104, arms: 'ruetteln', greif: { L: r.punkt(-70 + w), R: r.punkt(-36 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
+    opa(k, [1.08, 3.0], { blick: 146, arms: 'ruetteln', greif: { L: r.punkt(8 + w), R: r.punkt(30 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -6], [b, -10], [b + .12, 5], [b + .5, -5]] });
   });
   // 3  "Und dann": ab. Beide stolpern zurueck, das Rad in vier Haenden, Achsstumpf blank. 0,6 s starr · Koerper: Ruecklage, zwei Schritte, Stand · k.shake, donner leise + hammer
   S([1, 'dann'], KL, I('tot'), k => {
@@ -47,8 +47,8 @@ module.exports = (S, T) => {
   // 7  Die Wand: erst ein duenner Strahl, DU haelt ihn mit der Handflaeche zu, sofort kommen zwei neue · Boden wird nass · wasserstrahl
   S([4, 'Unter'], KL, I('leckalle'), k => {
     const a = k.w('erst') - .35, d = k.w('drei') - .15, z = a + 1.15; k.weg([.05, .85, 'lin']); k.hand(2.6); raum(k, .34); strahl(k, a, .5); strahl(k, d, .75); k.shake(d, .2, 5); aussen(k); const zu = [[0, 0], [z, 0], [z + .05, 1, 'lin']];
-    W.boden(k, .004 + .006 * clamp((k.t - a) / 3)); W.leck(k, 0, { t0: a, kraft: .35, zu: k.t > z + .05 ? 1 : 0 }); W.leck(k, 1, { t0: d, kraft: 1 }); W.leck(k, 2, { t0: d + .22, kraft: .9 });
-    du(k, [[0, .7, 1.0], [a + .1, .7, 1.0], [a + .8, 1.5, 1.14]], { blick: [[0, 40], [a, 20], [d, -12], [d + .5, 40]], legs: [[0, 'stand'], [a + .1, 'walk'], [a + .8, 'crouch']], arms: [[0, 'down'], [a + .5, { L: [.4, .1, 'flach', 0, 'front'], R: [.2, .5, 'open', 0, 'front'] }]], greif: { R: { welt: [1.96, .82, .70], k: [[a + .55, 0], [z, 1]] } }, emo: [[0, 'neutral'], [a, 'surprised'], [z, 'proud'], [d + .12, 'shocked']], look: [[0, .6, 0], [z, .5, .3], [d + .15, .8, .2]] });
+    W.boden(k, .004 + .006 * clamp((k.t - a) / 3)); W.leck(k, 1, { t0: a, kraft: .35, zu: k.t > z + .05 ? 1 : 0 }); W.leck(k, 0, { t0: d, kraft: 1 }); W.leck(k, 2, { t0: d + .22, kraft: .9 });
+    du(k, [[0, .75, 3.05], [a + .1, .75, 3.05], [a + .8, 1.5, 2.66]], { blick: [[0, -30], [a, -30], [d, -42], [d + .5, -70]], legs: [[0, 'stand'], [a + .1, 'walk'], [a + .8, 'crouch']], arms: [[0, 'down'], [a + .5, { L: [.4, .1, 'flach', 0, 'front'], R: [.2, .5, 'open', 0, 'front'] }]], greif: { L: { welt: [1.96, 2.14, .43], k: [[a + .55, 0], [z, 1]] } }, emo: [[0, 'neutral'], [a, 'surprised'], [z, 'proud'], [d + .12, 'shocked']], look: [[0, .6, 0], [z, .5, .3], [d + .15, .8, .2]] });
   });
   // 8  Telefon: DU reisst den Hoerer ans Ohr, waehlt, wartet · hinten laufen die Strahlen · telefon
   S(5, KL, I('telefon'), k => {
