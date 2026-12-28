@@ -259,3 +259,8 @@ Zahlen des Kanals: Am besten liefen Katze und Schulglocke (2.920) und Aufhocker 
 4. **Schönere Menschen:** Gute sehen hübsch, sympathisch und trotzdem echt aus, ohne harte rote Wangen und dunkle Punkte. Böse sind gepflegt, aber etwas stimmt nicht: Blick ohne Wärme, Lächeln nur mit dem Mund, Augenringe, Licht von der Seite. **Böse nie über Behinderung, Hautfarbe, Gewicht, Alter oder Narben zeigen.** Hauptfiguren abwechseln, vor dem Bauen Testbild von vorn und schräg.
 
 Dazu: Keine Tür geht von selbst auf, man sieht immer eine Hand. Licht, wo es passt: Häuser mit Details, leuchtende Fenster, Dunst mit Lichtkegeln, Regen als Streifen.
+
+## Uhrzeit und Fragen (28.12.)
+
+- Nie zwei Videos in derselben Minute. Dieser Kanal lädt tagsüber in Minute **:22** hoch, abends um **21:38**. Nichts einplanen ohne Alis Ja.
+- Jede Frage nennt zuerst den Film: Titel, Kanal, kurz oder lang, dann in einem Satz, worum es geht. Ein Film heißt überall so, wie er online geht.
