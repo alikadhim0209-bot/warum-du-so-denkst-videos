@@ -1,5 +1,5 @@
 """Folge 16, Hauptkulisse: Flur im Erdgeschoss, Haustreppe, obere Stockwerke, Dach und der Schnitt durch das ganze Haus. Masse, Anker, Fahrten: sets/E16.md
-Ansichten (--view): t Flur Alltag (Sonne) | r wie t, Rueckblick vor sieben Jahren (nur zwei Fotos) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
+Ansichten (--view): t Flur Alltag (Sonne) | r wie t, Rueckblick vor sieben Jahren (nur zwei Fotos) | v Flur voll mit Kellersachen, Sonne (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
                     s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand | sp wie sf, Flur leer
 Schwelle der Kellertuer (0, 0, 0). Haustreppe in einer Linie mit der Kellertreppe: Stufe k auf z .18 k, Vorderkante y -3.6 - (k-1) .28; Stufe 8 = Absatz."""
 import os, sys
@@ -432,7 +432,7 @@ def rohbau(v):
         point(.6, 4.0, -.7, 26 if v != 't' else 16, '#ffc98a', .2)
     # Wohnungstuer (zu), Haustuer (zu, mit Glas), Aufzug
     bau(lambda: tuer('kassette', '#3f7f98', '#5a97ae'), 1.45, 0); klingel(2.08, 0, 0); matte(1.45, -.36)
-    bau(lambda: tuer('fenster', '#7a4f2e', '#94633a', leucht=.5 if v == 't' else .25), 1.45, YV, 0, 180); matte(1.45, YV + .38, 0, '#7f5a3a')
+    bau(lambda: tuer('fenster', '#7a4f2e', '#94633a', leucht=.5), 1.45, YV, 0, 180); matte(1.45, YV + .38, 0, '#7f5a3a')
     aufzug()
 
 
@@ -464,8 +464,8 @@ def grundkram(v):
         # Fenster in der rechten Wand
         bau(lambda: eh.fenster(-.55, .55, 1.05, 2.15, 0, tief=.12), XR, -1.9, 0, -90)
         def dr():
-            zt = {'t': [(0, '#a9d88a'), (.3, '#cfe8c0'), (.45, '#dff0fa'), (1, '#8ccdf5')]}.get(v, [(0, '#7f9a86'), (.32, '#a9b8b8'), (.5, '#c3ced6'), (1, '#93a5b8')])
-            licht_egal([box(0, .75, .2, 3.4, .03, 3.4, verlauf(zt, 1.0 if v == 't' else .8), 0)])
+            zt = [(0, '#a9d88a'), (.3, '#cfe8c0'), (.45, '#dff0fa'), (1, '#8ccdf5')]
+            licht_egal([box(0, .75, .2, 3.4, .03, 3.4, verlauf(zt, 1.0), 0)])
         bau(dr, XR, -1.9, 0, -90)
         if v == 't':
             bau(lambda: zimmerpflanze(.36, '#d9795c', '#5a9a62', 7), XR - .1, -1.62, 1.03)
@@ -478,7 +478,7 @@ def grundkram(v):
 
 def lampen(v):
     with grp('lampen'):
-        an = {'t': .5, 'v': 2.0, 'f': 2.4}[v]
+        an = {'t': .5, 'v': .7, 'f': 1.3}[v]                      # Freitag und Samstag scheint die Sonne
         for x, y in ((.25, -1.9), (1.45, -5.2)):
             gd = mat(MESSING, .3, .65)
             cyl(x, y, HF - .035, .075, .035, gd, bevel=.01); cyl(x, y, HF - .16, .009, .14, gd); cyl(x, y, HF - .19, .05, .035, gd, r2=.03)
@@ -488,14 +488,14 @@ def lampen(v):
 
 
 def flurlicht(v):
-    t = v == 't'
+    t, w = True, {'t': 0, 'v': .15, 'f': .45}[v]                # immer Sonne; w = wie viel Lampenlicht dazu kommt
     bl._world('#d8e6f2' if t else '#c3c9d8', '#f3e4cc', .55 if t else .46)
     o = bl._sun((58, 0, 104), 2.0, '#ffe6b8', 2.5) if t else None    # Sonne durchs rechte Fenster nach links
     flaechenlicht(XR + .3, -1.9, 1.7, 1.2, 1.2, 60 if t else 30, '#fff2dc' if t else '#cfdcf0', (0, -1.9, .6))
     dach(XL - .4, XR + .4, YV - .4, .5, ST * 2 + .1)
-    point(.25, -1.9, HF - .3, 34 if t else 62, '#ffe2b8', .16); point(1.45, -5.2, HF - .3, 24 if t else 40, '#ffe0b4', .16)
+    point(.25, -1.9, HF - .3, 34 + 28 * w, '#ffe2b8', .16); point(1.45, -5.2, HF - .3, 24 + 16 * w, '#ffe0b4', .16)
     flaechenlicht(-.05, YV + .35, ZA + 1.7, 1.0, 1.6, 46 if t else 26, '#ffdba6' if t else '#c9c6e6', (0, -3.0, .5))        # Buntglas
-    flaechenlicht(.3, -3.4, 2.55, 3.0, 1.0, 26 if t else 30, '#ffeed6', (.2, -.2, .9))
+    flaechenlicht(.3, -3.4, 2.55, 3.0, 1.0, 26 + 4 * w, '#ffeed6', (.2, -.2, .9))
     point(-.9, -4.6, ST + 1.4, 24, '#ffe6c4', .3)
     point(0, 1.0, .9, 5, '#ffdcae', .1)
 
