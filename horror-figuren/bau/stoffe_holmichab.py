@@ -85,12 +85,13 @@ def aussen(f, x, y, z=1, ab=0., teile=None):
     P = np.vstack([q.V for q in (teile or f.teile['kleidung'])]); m = np.hypot(P[:, 0] - x, P[:, 1] - y) < .16; Z = P[m][:, 2]*z; return np.array([x, y, z*(Z.max() + ab)])
 def brauenhaar(f, punkte, farben, n=70, lang=.075, dick=.0085, seed=2, flach=0):
     """Augenbrauen aus einzelnen Haaren, folgen der Mimik"""
-    rng = np.random.default_rng(seed); L = []; IX = []; K = kurve(np.array(punkte, float), 60)
+    rng = np.random.default_rng(seed); L = []; IX = []; BX = []; K = kurve(np.array(punkte, float), 60)
     for sg in (1, -1):
         for i in range(n):
             u = (i + rng.uniform(-.5, .5))/n; u = min(max(u, 0), 1); p = K[int(u*59)]; w = K[min(59, int(u*59) + 3)] - K[max(0, int(u*59) - 3)]; w = w[:2]/max(np.linalg.norm(w[:2]), 1e-9); br = np.interp(u, [0, .2, .6, 1], [.030, .038, .026, .008]); hoch = np.interp(u, [0, .25, 1], [.55, .22, .0] if flach else [1.1, .5, .05]); q = np.array([w[0] - w[1]*hoch, w[1] + w[0]*hoch]); q /= np.linalg.norm(q); l = lang*rng.uniform(.7, 1.15); st = p[:2] + np.array([-w[1], w[0]])*rng.uniform(-1, .7)*br
-            I, B = anheften([(sg*(st[0] + q[0]*l*k), st[1] + q[1]*l*k) for k in (0, .5, 1)]); P = (f.V[I]*B[..., None]).sum(1) + (f.Nk[I]*B[..., None]).sum(1)*np.array([[.002], [.007], [.002]] if flach else [[.004], [.016], [.010]]); v, t, c = rohr(kurve(P, 5), np.array([.8, 1.1, 1., .7, .15])*dick, farben[i % len(farben)], 4); L.append((v, t, c)); IX.append(np.full(len(v), I[1][0]))
-    V, T, C = viele(L); i_ = np.concatenate(IX); f.dazu('brauen', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), {q_: v[i_] for q_, v in f.M.items()}, kante=0))
+            I, B = anheften([(sg*(st[0] + q[0]*l*k), st[1] + q[1]*l*k) for k in (0, .5, 1)]); P = (f.V[I]*B[..., None]).sum(1) + (f.Nk[I]*B[..., None]).sum(1)*np.array([[.002], [.007], [.002]] if flach else [[.004], [.016], [.010]]); v, t, c = rohr(kurve(P, 5), np.array([.8, 1.1, 1., .7, .15])*dick, farben[i % len(farben)], 4); L.append((v, t, c)); IX.append(np.tile(I[1], (len(v), 1))); BX.append(np.tile(B[1], (len(v), 1)))
+    # Mimik genau an der Hautstelle abgegriffen (28.12.): sonst springen Nachbarhaare auf verschiedene Netzpunkte und die Braue zerfaellt in Flecken
+    V, T, C = viele(L); i_ = np.concatenate(IX); b_ = np.concatenate(BX)[..., None]; f.dazu('brauen', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), {q_: (v[i_]*b_).sum(1) for q_, v in f.M.items()}, kante=0))
 FALT = []   # Hautfalten kommen weich und je Bildpunkt aus web/haut-standort.js, im Netz bleiben nur Lidstrich, Wimpern, Nasenloecher
 def zarte_striche(f, linie, nur=lambda x, y: (y > 7.17 and y < 7.45 and x < .60) or (y > 6.84 and y < 6.93 and x < .12)):
     alt = Striche.strich
