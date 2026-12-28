@@ -700,7 +700,7 @@ def dunstkegel(x, y, z, kalt=False, unten=0.):
         f = mitte_
         if art == 'kegel':
             f = K.r('MULTIPLY', f, K.r('POWER', K.r('DIVIDE', K.r('SUBTRACT', p.outputs[2], unten - .1), z - unten + .1, True), 1.5)); f = K.r('MULTIPLY', f, K.r('ADD', .55, K.r('MULTIPLY', K.rauschen(1.3, 3), .9)))
-        e = K.n('Emission'); e.inputs['Color'].default_value = rgb('#ffdca6'); K.l(K.r('MULTIPLY', f, st * (1. if art == 'kegel' else 1.5)), e.inputs['Strength'])
+        e = K.n('Emission'); e.inputs['Color'].default_value = rgb('#ffdca6'); K.l(K.r('MULTIPLY', f, st * ((1. if NACHT else 2.) if art == 'kegel' else 1.5)), e.inputs['Strength'])
         ad = K.n('AddShader'); K.l(K.n('BsdfTransparent').outputs[0], ad.inputs[0]); K.l(e.outputs[0], ad.inputs[1]); K.l(ad.outputs[0], aus.inputs['Surface'])
         n = 40; hz = z - unten
         if art == 'kegel':

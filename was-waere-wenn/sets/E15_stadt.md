@@ -9,10 +9,10 @@ Eine Welt, eine Straße längs x, Meter, x rechts, y hinten, z hoch. Links die L
 | Ansicht | Straße | Pegel, Wasser z am Stab | gemalte Striche |
 |---|---|---|---|
 | `so` | trocken, grau, Lampen an | 0,8 m, −0,50 | nur rote 4 |
-| `mo` | nass, einzelne Pfützen | 1 m, −0,30 | 1 |
-| `di` | mehr Pfützen, Rinnstein läuft | 2 m, 0,70 | 1, 2 |
-| `mi` | Pfützen verbunden | 3 m, 1,70 | 1, 2, 3 |
-| `do` | Wasser z 0,05: etwa 8 cm über der Fahrbahn, 5 cm über dem Gehweg | 3,9 m, 2,60 | 1, 2, 3 (unter Wasser) |
+| `mo` | matt nass, wenige kleine Pfützen | 1 m, −0,30 | 1 |
+| `di` | mehr Pfützen, der Rinnstein läuft | 2 m, 0,70 | 1, 2 |
+| `mi` | Pfützen größer, zum Teil verbunden | 3 m, 1,70 | 1, 2, 3 |
+| `do` | Fahrbahn unter einem dünnen klaren Film (z −0,014, 1 bis 3 cm), Pflaster und Bordstein sichtbar, Rinnstein läuft stark; Gehweg frei, viele Pfützen | 3,9 m, 2,60 | 1, 2, 3 (unter Wasser) |
 | `rot` | wie `do` | 4 m, 2,70 | 1, 2, 3 (unter Wasser) |
 | `gut` | Sonne von links vorn, trocken | 0,8 m, −0,50 | 1, 2, 3 |
 | `flut` | Nacht, Wasser überall z 2,70, Mitte des Strichs; obere Hälfte bleibt sichtbar | 4 m, 2,70 | nur rote 4 |
@@ -52,5 +52,7 @@ In der Grundansicht heißt die Fahrt `d_name`, in jeder anderen `d_name_<ansicht
 Probebogen mit Testpuppen wie in `E11.md`: `E11_PROBE=<ordner> E11_BILDER=enden|alle python3 sets/e15_stadt.py --view di --fahrt d_katze,d_leiter`. Aufbau rund 35 s je Ansicht.
 
 ## Vorschlag für BODEN in engine/fahrt.js (nicht eingetragen)
-`e15_stadt: { rgb: [30, 26, 44], schlag: .3, kontakt: .74 }, e15_stadt_gut: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 }, e15_stadt_do: { rgb: [22, 20, 30], schlag: .16, kontakt: .5 }, e15_stadt_rot: { rgb: [22, 20, 30], schlag: .16, kontakt: .5 }, e15_stadt_flut: { rgb: [10, 14, 36], schlag: 0, kontakt: .3 }`
-In `do` und `rot` stehen die Füße unter der Wasserfläche (z 0,05): `welt` mit z 0 geben und Ringe an den Beinen dazumalen.
+`e15_stadt: { rgb: [30, 26, 44], schlag: .3, kontakt: .74 }, e15_stadt_gut: { rgb: [34, 24, 58], schlag: .54, kontakt: .74 }, e15_stadt_flut: { rgb: [10, 14, 36], schlag: 0, kontakt: .3 }`
+**Fußhöhe:** in allen Ansichten von heute gleich, auch `do` und `rot`: Gehweg z 0, Fahrbahn z −0,03. Auf der Fahrbahn reicht der Film in `do`/`rot` nur bis an die Sohle, keine Füße unter Wasser mehr.
+
+**Licht:** Fenster und Läden leuchten zum Teil, warm und kalt gemischt (Friseur und Spielzeug kalt, Bücher und Angelbedarf fast dunkel). Laternen haben Hof und schwachen Lichtkegel (nicht in `gut`); sie zählen nicht zur Tiefe, eine Figur dahinter bekommt keinen Schein. Nur die Pfützen spiegeln, das Pflaster ist matt nass.
