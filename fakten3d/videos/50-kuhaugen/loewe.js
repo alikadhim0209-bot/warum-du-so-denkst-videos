@@ -61,9 +61,12 @@ const extra=(x,y,z,q)=>{if(z<.70||y<.85)return;const [u,v]=kUV(y,z),a=Math.abs(x
   return q};
 // ---------- Farbe
 const G0=F('#b98a50'),G1=F('#d8b57c'),G2=F('#8d6136'),WE=F('#f0e4cb'),SW=F('#17100c'),NA=F('#7d4a3f'),MA1=F('#9c6a34'),MA2=F('#593418'),MA3=F('#2c190e');
-const maehneF=(x,y,z,i=0)=>{const [u,v]=kUV(y,z),q=ss(.10,-.16,u)*.75+ss(1.0,.62,y)*.35+.35*rausch(x*9,y*9,z*9);let c=misch(MA1,MA2,clamp(q));c=misch(c,MA3,clamp((q-.55)*1.4));if(zufall(i,31)>.86)c=misch(c,G1,.35);return c};
+const maehneF=(x,y,z,i=0)=>{const [u,v]=kUV(y,z),q=ss(.10,-.18,u)*.36+ss(-.06,-.50,u)*.30+ss(1.02,.68,y)*.34+.22*rausch(x*9,y*9,z*9);let c=misch(MA1,MA2,clamp(q));c=misch(c,MA3,clamp((q-.60)*1.2));if(zufall(i,31)>.88)c=misch(c,G1,.30*ss(-.45,-.12,u));return c};
 // wo wächst Mähne: 0..1
-const maehne=(x,y,z)=>{const [u,v]=kUV(y,z),a=Math.abs(x);const rand=.050+.024*ss(.07,.0,v)+.072*ss(-.045,-.095,v);if(z<.05||y<.56)return 0;let m=ss(.02,.16,z+.10*ss(.8,1.0,y))*ss(.54,.66,y);if(z>.66)m*=ss(rand+.018,rand-.012,u);if(y<.80)m*=ss(.175,.13,a)*ss(.20,.34,z);return m};
+const maehne=(x,y,z)=>{const [u,v]=kUV(y,z),a=Math.abs(x);const rand=.050+.024*ss(.07,.0,v)+.072*ss(-.045,-.095,v);if(z<.05||y<.56)return 0;const yu=lerp(.55,.74,ss(.02,.15,a));let m=ss(.02,.16,z+.10*ss(.8,1.0,y))*ss(yu,yu+.12,y);if(z>.66)m*=ss(rand+.018,rand-.012,u);if(y<.80)m*=ss(.175,.13,a)*ss(.20,.34,z);return m};
+// Masse unter den Haaren: Hals und Brust, liegt am Körper an, unten Mitte spitz zulaufend. Strähnen als Rippen.
+const dicke=(x,y,z)=>{const a=Math.abs(x),yu=lerp(.55,.74,ss(.02,.15,a));return ss(.02,.24,z+.12*ss(.8,1.0,y))*ss(yu,yu+.20,y)*ss(.75,.60,z)*lerp(.052,.082,ss(.72,.98,y))};
+const sdMasse=(x,y,z)=>{const k=dicke(x,y,z);let d=smin(sdRumpfL(x,y,z),sdHals(x,y,z),.10)-k+.005+.012*ss(.03,.0,k);if(k>.004&&Math.abs(d)<.06){const w=Math.atan2(x,z+.10),s=y+.55*z,v=ss(.0,.05,k);d+=v*(.016*rausch(w*7+2.2*rausch(x*4,s*5,1),s*5,3)+.007*rausch(w*19,s*9,7))}return d};
 const farbe=(x,y,z,nx=0,ny=0,nz=0)=>{const a=Math.abs(x),n=rausch(x*5,y*5,z*5),n2=rausch(x*18,y*18,z*18);let c=misch(G0,G1,clamp(.30+.4*n+.55*ss(.70,.52,y)));c=misch(c,G2,clamp(.55*ss(.88,1.02,y)*(z<.6?1:0)+.18*n2));c=misch(c,WE,.55*ss(.18,.10,a)*ss(.66,.56,y)*ss(-.45,-.3,z)*ss(.4,.2,z));
   const m=maehne(x,y,z);if(m>0)c=misch(c,maehneF(x,y,z),m*.95);
   if(z>.76&&y>.88){const [u,v]=kUV(y,z);if(u>.02){const g=(du,dv,da,r)=>Math.exp(-(du*du+dv*dv+da*da)/r/r);
@@ -91,11 +94,13 @@ const haare=()=>merk('loewenfell',()=>{const G=koerper('fein'),L=[];
   L.push(halme(G[3],{n:34000,l:(x,y,z)=>{const [u,v]=kUV(y,z),a=Math.abs(x);if(maehne(x,y,z)>.6)return 0;const q=[a-E.x,u-E.u,v-E.v];if(Math.hypot(...q)<.030)return 0;if(Math.abs(v-mundV(u,a))<.007&&u>.13)return 0;if(u>.296&&v>-.012+a*.6)return 0;if(v<-.078&&u>.16)return .018;return u>.2?.006:.0095},breit:.0016,kamm:strich,steh:.32,wirr:.35,krumm:.4,farbe,wurzel:.85,spitze:1.12}));
   L.push(halme(G[0],{n:42000,l:(x,y,z)=>maehne(x,y,z)>.7?0:.015,breit:.0026,kamm:strich,steh:.28,wirr:.35,krumm:.45,farbe,wurzel:.85,spitze:1.12}));
   L.push(halme(G[1],{n:9000,l:(x,y,z)=>y<.04?0:.011,breit:.0022,kamm:strich,steh:.28,wirr:.3,krumm:.4,farbe,wurzel:.85}));return L});
+const masseG=lod=>merk('maehnenmasse'+lod,()=>{const g=netz(sdMasse,[[-.34,.52,-.16],[.34,1.32,.80]],lod==='fein'?.011:.02);{const p=g.attributes.position,x=g.index.array,I=[],k=i=>dicke(p.getX(i),p.getY(i),p.getZ(i));for(let i=0;i<x.length;i+=3)if(Math.max(k(x[i]),k(x[i+1]),k(x[i+2]))>.006)I.push(x[i],x[i+1],x[i+2]);g.setIndex(I)}gewichte(g,K,N,.11,extra);return fell(g,sdMasse,(x,y,z)=>maehneF(x,y,z,1),(x,y,z)=>[Math.sign(x)*.25,-.62,-.72],1)});
 const maehneG=lod=>merk('maehne'+lod,()=>{const G=koerper(lod),f=lod==='fein'?1:.42;const kamm=(x,y,z)=>{const [u,v]=kUV(y,z),a=Math.abs(x),s=x/(a+.02),am=Math.atan2(a,y-1.06);// rund um den Kopf nach außen, dann nach hinten unten
       const vorn=ss(.62,.72,z);const o=[Math.sin(am)*(x<0?-1:1),Math.cos(am),0];const auss=[o[0],o[1]*.9-.25,-.55],hint=[s*.25,-.62,-.72];return misch(hint,auss,vorn)};
   const lang=(x,y,z)=>{const m=maehne(x,y,z);if(m<.12)return 0;const [u,v]=kUV(y,z);let l=lerp(.125,.21,ss(.07,-.07,u));l=lerp(l,.25,ss(1.0,.80,y));l*=1-.22*ss(.05,.10,v)*(z>.6?1:0);return l*(.55+.45*m)};
+  const M=masseG(lod);const kurz=(x,y,z)=>{const k=dicke(x,y,z);return k<.006?0:lerp(.045,.105,ss(.006,.06,k))};
   const o={l:lang,breit:lod==='fein'?.0062:.013,kamm,steh:(x,y,z)=>lerp(.50,1.15,ss(.62,.74,z)*ss(.86,.94,y)),wirr:.60,krumm:.30,fall:.30,farbe:(x,y,z,a,b,c,i)=>maehneF(x,y,z,i),wurzel:.50,spitze:1.28,form:[[0,.8],[.35,1],[.72,.55]],lang:true,flach:false};
-  return[halme(G[0],{...o,n:Math.round(15000*f),dichte:(x,y,z)=>maehne(x,y,z)>.1?1:0}),halme(G[3],{...o,n:Math.round(21000*f),dichte:(x,y,z)=>maehne(x,y,z)>.1?1:0})]});
+  return[halme(M,{...o,l:kurz,steh:.16,wirr:.34,krumm:.16,fall:.10,breit:lod==='fein'?.0050:.011,wurzel:.74,spitze:1.14,n:Math.round(30000*f),dichte:(x,y,z)=>dicke(x,y,z)>.006?1:0}),halme(G[3],{...o,n:Math.round(21000*f),dichte:(x,y,z)=>maehne(x,y,z)>.1?1:0})]});
 const ohrG=()=>merk('loewohr',()=>{// Blatt nach +y, Öffnung +z
   const f=(x,y,z)=>{let d=ellipsoid(x,y,z,[0,.032,0],[.042,.048,.020]);d=smax(d,-ellipsoid(x,y,z,[0,.036,.018],[.031,.036,.018]),.005);return smin(d,ellipsoid(x,y,z,[0,-.012,0],[.034,.02,.018]),.015)};
   const g=netz(f,[[-.06,-.045,-.035],[.06,.095,.035]],.0036);const fa=(x,y,z,nx,ny,nz)=>{const vo=nz>.15&&Math.hypot(x,y-.036)<.034;let c=misch(G0,SW,vo?0:ss(-.002,-.010,z)*ss(.005,.03,y)*.9);if(vo)c=misch(F('#c99a78'),WE,.35);return c};fell(g,f,fa,()=>[0,1,0]);
@@ -104,7 +109,7 @@ export class Loewe extends Tier{
   constructor(b,{lod='fein',haar=true}={}){super(K);this.uni={uSchw:{value:V()},uZeit:b._uhr||{value:0}};const M=(g,m)=>new T.Mesh(g,m);
     const mat=fellShader(new T.MeshPhysicalMaterial({vertexColors:true,roughness:.68,sheen:.18,sheenRoughness:.5,sheenColor:new T.Color('#e8c48c')}),{fein:lod==='fein'?340:240,staerke:.62});koerper(lod).forEach(g=>this.haut(g,mat));
     const hm=fellShader(new T.MeshStandardMaterial({vertexColors:true,roughness:.7,side:T.DoubleSide}),{strich:false});if(haar)haare().forEach(g=>this.haut(g,hm,false));
-    const mm=fellShader(new T.MeshStandardMaterial({vertexColors:true,roughness:.92,envMapIntensity:.6,side:T.DoubleSide}),{strich:false,schwung:true,uni:this.uni});maehneG(lod).forEach(g=>this.haut(g,mm));
+    const mm=fellShader(new T.MeshStandardMaterial({vertexColors:true,roughness:.92,envMapIntensity:.6,side:T.DoubleSide}),{strich:false,schwung:true,uni:this.uni});maehneG(lod).forEach(g=>this.haut(g,mm));this.haut(masseG(lod),fellShader(new T.MeshStandardMaterial({vertexColors:true,roughness:.92,envMapIntensity:.6}),{fein:170,staerke:.85}));
     // Augen
     const basis=s=>new T.Matrix4().makeBasis(V(EF.h.x,EF.h.y*AX[0],EF.h.y*AX[1]).multiplyScalar(1),V(EF.o.x,EF.o.y*AX[0]+EF.o.z*NO[0],EF.o.y*AX[1]+EF.o.z*NO[1]),V(EF.f.x,EF.f.y*AX[0]+EF.f.z*NO[0],EF.f.y*AX[1]+EF.f.z*NO[1]));
     this.lider=[];this.unten=[];this.pup=[];this.augen=[1,-1].map(s=>{const g=new T.Group();const f=V(EF.f.x*s,EF.f.y*AX[0]+EF.f.z*NO[0],EF.f.y*AX[1]+EF.f.z*NO[1]).normalize(),up=V(s*.12,1,0),x=up.clone().cross(f).normalize(),y=f.clone().cross(x);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,f));

@@ -33,7 +33,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_2',ton:TON,szenen:[
   return t=>{S.herde(t);const kop=ss(2.05,2.75,t),fl=puls(t,1.02,1.62,.16);
    r.stand(t);r.hals({gier:2.18*kop+.10*Math.sin(t*1.3)*(1-kop),senk:.02+.10*kop,roll:-.12*kop,...r.kauen(t*1.5)});r.ohr(.1+.1*Math.sin(t*2),.05,0,.3*puls(t,2.9,3.15)).lid(r.blinzeln(t+.6)).wedel(t,{a:.05+.05*ss(1.6,2.2,t),f:.8,schlag:-.55*Math.sin(clamp((t-1.02)/.62)*PI)+.18*Math.sin(clamp((t-1.6)/.5)*PI)}).haengGlocke(t,.10+.12*puls(t,2.1,3.2,.3));
    r.mal(1,1,1,ss(.30,.50,t));
-   const weg=ss(.62,.98,t),rueck=puls(t,1.06,1.75,.18);kniet(m,t,{beug:.02-.05*weg-.14*rueck,neig:-.10*rueck,dreh:.06*weg});
+   const weg=ss(.62,.98,t),rueck=puls(t,1.06,1.75,.18);kniet(m,t,{beug:.02-.05*weg-.015*rueck,neig:-.01*rueck,dreh:.06*weg});
    const H=r.backe(GL.x,GL.y),w=t*13,ro=.0075*(1-weg);H.add(V(Math.cos(w)*ro,Math.sin(w)*ro,-.002+.006*0));
    malt(m,p,H,.20*weg+.10*rueck);linksAufKnie(m);
    const kn=.09*Math.max(0,Math.sin(clamp((t-1.78)/.62)*PI*2));m.schauFolge(t,[[0,H.clone().add(V(0,0,-.10)),.75],[.70,r.p(-.05,.97,-1.05),.7,.25],[1.06,r.p(-.2,.75,-1.1),.8,.16],[1.70,r.p(0,1.0,-.85),.75,.25],[2.35,r.kopfpunkt(.3,0),.8,.35]]);m.k.kopf.rotateX(kn);
@@ -70,7 +70,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_2',ton:TON,szenen:[
   return t=>{const c=1.02,zw=t>=c,s=.52*t+.05*Math.sin(t*2);l.position.set(0,0,-.55+s);l.rotation.y=.03*Math.sin(t*1.7);l.pirsch(s/.62+.1,{tief:1});const auf=ss(.02,.26,t);l.hals({senk:.62-.12*ss(.2,.9,t),nick:-.10,gier:.03*Math.sin(t*1.3)});l.mimik({lid:lerp(-.0,.90,auf)*l.blinzel(t+2),unt:.45,bi:-1.1,ba:.1,ohr:.75,mw:[0,-.2],pup:.9}).schwung(0,0,-.4*Math.sin(t*4)).wedel(t,{a:.18,heb:-.15});
    const kp=l.punkt('k',[0,1.1,.9]);gr.druck(0,kp.x,kp.z,.42,.95);gr.druck(1,l.position.x,l.position.z,.55,.9);gr.druck(2,l.position.x,l.position.z-.6,.5,.9);vor.visible=!zw;k.visible=zw;
    if(!zw){vor.druck(0,-.25*0,1.7,.30,.75*ss(.05,.8,t));b.fokus(l.punkt('k',[0,1.15,1.0]),{blende:1.05});b.kamera([.24,.70,lerp(2.35,2.15,t)],[0,.585,.3],30,{t,wackeln:.004})}
-   else{k.stand(t);k.hals({senk:1,...k.kauen(t*1.4)});lebt(k,t,2);k.haengGlocke(t,.08);const u=t-c;b.fokus(V(0,.8,lerp(.6,4.0,ss(.1,.5,u))),{blende:.8});b.kamera([.62,1.28,-2.1+.25*u],[-.10,.62,2.2],36,{t,wackeln:.004})}}}},
+   else{k.stand(t);k.hals({senk:1,...k.kauen(t*1.4)});lebt(k,t,2);k.haengGlocke(t,.08);const u=t-c;b.fokus(V(0,.8,lerp(.6,3.4,ss(.1,.5,u))),{blende:.5});b.kamera([.62,1.28,-2.1+.25*u],[-.10,.62,2.2],36,{t,wackeln:.004})}}}},
 
  {name:'Starrt zurück',ab:{satz:4},bau(b){const D=b.zeit(4,'zurück')-.02;G.weide(b,{blick:[0,-1],halme:3600,busch:9,licht:{ziel:[0,.8,0],weite:2.8}});b.look('natur',{});
   const k=new Rind(b,{haar:['hinten'],augen:1,glocke:true,halm:true});b.add(k);const vor=G.hochgras(b,{n:150,h:.74,breit:.006,feld:(x)=>ss(.05,.5,Math.abs(x)),bereich:[[-1.0,2.0],[1.0,2.5]],saat:3});
@@ -91,10 +91,10 @@ export default{stimmung:'neugier',musik:'musik-verspielt_2',ton:TON,szenen:[
   const k=new Rind(b,{haar:['kopf'],augen:1,glocke:true,halm:true});b.add(k);const l=new Loewe(b);b.add(l);const lich=(x,z)=>ss(1.0,1.9,Math.hypot(x*1.15,(z-.05)*.72));
   const gr=G.hochgras(b,{n:19000,h:.80,breit:.014,feld:(x,z)=>lich(x,z)*ss(3.3,2.6,Math.max(Math.abs(x),Math.abs(z-.2)*.8)),bereich:[[-3.4,-3.6],[3.4,4.2]],saat:1,aehre:.25});
   const bo=new T.CatmullRomCurve3([[1.2,0,-3.2],[-1.0,0,-2.8],[-2.05,0,-1.3],[-2.05,0,.8],[-1.2,0,2.4],[-.15,0,2.95]].map(p=>v3(p)));
-  return t=>{k.position.set(0,0,0);const zw=t>=c,s=t-c;const heb=zw?ss(.28,.72,s):0;k.stand(t);k.hals({senk:lerp(1,.18,heb),gier:.0,roll:.06*heb*Math.sin(t*2),...k.kauen(t*1.6)});lebt(k,t,2);k.lid(zw?lerp(.8,1,heb)*(1-puls(s,1.18,1.42,.08)):1);k.haengGlocke(t,.10+.15*puls(t,c+.25,c+.9));
+  return t=>{k.position.set(0,0,0);const zw=t>=c,s=t-c;const heb=zw?ss(-.22,.42,s):0;k.stand(t);k.hals({senk:lerp(1,.18,heb),gier:.0,roll:.06*heb*Math.sin(t*2),...k.kauen(t*1.6)});lebt(k,t,2);k.lid(zw?lerp(.8,1,heb)*(1-puls(s,1.18,1.42,.08)):1);k.haengGlocke(t,.10+.15*puls(t,c+.25,c+.9));
    if(!zw){const u=ss(-.25,c+.1,t)*.94+.02,P=bo.getPointAt(u),D=bo.getTangentAt(u);l.position.copy(P);l.rotation.y=Math.atan2(D.x,D.z);l.pirsch(u*bo.getLength()/.80,{L:.8,tief:.85});l.hals({senk:.4,gier:.45});l.mimik({lid:.7,bi:-.8,ohr:.5}).schwung(0,.3*Math.sin(t*9),-.6).wedel(t,{a:.35,heb:.35});const h=l.p(0,0,.8),h2=l.p(0,0,.2),h3=l.p(0,0,-.5);gr.druck(0,h.x,h.z,.42,1);gr.druck(1,h2.x,h2.z,.50,1);gr.druck(2,h3.x,h3.z,.48,1);
     b.fokus(V(0,.5,0),{blende:.15});{const g=ss(.2,c,t);b.kamera([lerp(3.5,2.9,g),lerp(5.6,5.4,g),lerp(-.8,1.5,g)],[lerp(-.35,-.10,g),.1,lerp(-.55,1.86,g)],lerp(43,54,g),{t,wackeln:.003})}}
-   else{const vo=ss(-.1,.34,s);l.rotation.y=PI;l.position.set(.0,0,lerp(3.15,2.62,vo));l.beine({vl:{x:.115,z:.40},vr:{x:-.115,z:.52},hl:{x:.12,z:-.45},hr:{x:-.12,z:-.6}},{hub:lerp(-.30,-.05,vo),neig:-.02,mt:.3});const bl=1-puls(s,.92,1.10,.07)-puls(s,1.16,1.34,.07);const w=ss(.62,.76,s);l.hals({senk:.18-.08*w,nick:.0,roll:.14*ss(1.0,1.3,s),gier:0});l.mimik({lid:lerp(.75,1.5,w)*clamp(bl),unt:lerp(.3,0,w),bi:lerp(-.8,1.3,w),ba:.4*w,ohr:lerp(.6,-.45,w),mw:[.8*w,-.4*w],pup:lerp(1,.8,w)}).schwung(0,.4*spring(s,.64,.5),-1.0*spring(s,.64,.5)).wedel(t,{a:.1,heb:.3});
+   else{const vo=ss(-.1,.34,s);l.rotation.y=PI;l.position.set(.0,0,lerp(2.82,2.62,vo));l.beine({vl:{x:.115,z:.40},vr:{x:-.115,z:.52},hl:{x:.12,z:-.45},hr:{x:-.12,z:-.6}},{hub:lerp(-.16,-.05,vo),neig:-.02,mt:.3});const bl=1-puls(s,.92,1.10,.07)-puls(s,1.16,1.34,.07);const w=ss(.62,.76,s);l.hals({senk:.18-.08*w,nick:.0,roll:.14*ss(1.0,1.3,s),gier:0});l.mimik({lid:lerp(.75,1.5,w)*clamp(bl),unt:lerp(.3,0,w),bi:lerp(-.8,1.3,w),ba:.4*w,ohr:lerp(.6,-.45,w),mw:[.8*w,-.4*w],pup:lerp(1,.8,w)}).schwung(0,.4*spring(s,.64,.5),-1.0*spring(s,.64,.5)).wedel(t,{a:.1,heb:.3});
     const h=l.p(0,0,.8),h2=l.p(0,0,.2);gr.druck(0,h.x,h.z,.55,1);gr.druck(1,h2.x,h2.z,.6,1);gr.druck(2,2.2,1.9,1.5,1);b.fokus(V(.05,1.05,1.6),{blende:.55});b.kamera([lerp(3.75,3.45,ss(0,1.9,s)),1.12,1.50],[0,.98,1.43],33,{t,wackeln:.003})}}}},
 
  {name:'Forscher',ab:{satz:8},bau(b){const c=b.zeit(9,'vier')-b.zeit(8,'Klappt')-.12;G.weide(b,{blick:[-.05,-1],halme:4200,busch:9,licht:{ziel:[.2,.9,-.8],weite:3.6},spur:(x,z)=>ss(1.0,.4,Math.abs(x-.75))*.8});b.look('natur',{});
@@ -119,10 +119,11 @@ export default{stimmung:'neugier',musik:'musik-verspielt_2',ton:TON,szenen:[
  {name:'Fünfzehn',ab:{satz:10},bau(b){G.weide(b,{blick:[0,-1],mitte:[0,-2],halme:3800,busch:0,akazien:22,licht:{ziel:[0,.5,-3.2],weite:5.2},frei:(x,z)=>false,fels:false});b.look('natur',{});
   const art=['braun','creme','schwarz','scheck','grau','unsere'];const P=[[-2.19,-0.88],[-0.25,-0.62],[1.71,-0.10],[-1.26,-2.35],[0.03,-2.46],[2.73,-3.03],[-3.05,-4.48],[-0.58,-4.46],[0.88,-4.09],[-1.39,-6.10],[0.94,-6.24],[2.65,-5.93],[-2.03,-7.70],[-0.38,-8.05],[1.85,-8.29]];// so verteilt, dass kein Kopf in einem Nachbarn steckt
   const R=P.map(([x,z],i)=>{const r=new Rind(b,{art:art[(i*5+Math.floor(i/3))%6],lod:'grob'});r.position.set(x,0,z);r.rotation.y=.5+1.1*(zufall(i,3)-.5)+(i%2?PI:0);b.add(r);return r}),U=R.map(r=>X.umriss(b,r));
+  const REST=[[-3.7,-10.1],[-1.5,-10.5],[.7,-10.7],[3.1,-10.2],[-2.7,-12.9],[-.4,-13.2],[1.9,-12.8],[4.3,-12.7],[-5.0,-12.2]].map(([x,z],i)=>{const r=new Rind(b,{art:art[(i*5+2)%6],lod:'grob'});r.position.set(x,0,z);r.rotation.y=.4+1.0*(zufall(i,13)-.5)+(i%2?0:PI);b.add(r);return r});
   const t0=b.zeit(10,'holten')-b.zeit(10,'Von')+.06,t1=b.zeit(10,'fünfzehn')-b.zeit(10,'Von')+.30,Tz=P.map((_,i)=>lerp(t0,t1,Math.pow(i/14,.92)));const folge=[7,1,12,5,9,3,14,0,10,6,2,13,4,11,8];const rang=folge.reduce((a,v,i)=>(a[v]=i,a),[]);
   const Z=Array.from({length:15},(_,i)=>{const s=b.schrift(String(i+1),{hoehe:.62,farbe:i===14?'#ffd21f':'#ffffff',rand:'#141414',dicke:.17,immerVorn:true});return s});b.s.add(b.cam);Z.forEach(z=>{b.cam.add(z);z.visible=false});
   b.teilchen(15*14,'ballen',(i,t)=>{const k=Math.floor(i/14),u=(t-Tz[rang[k]])/1.0,r=P[k],a=zufall(i,1)*6.28,w=.35+.5*zufall(i,2);return{p:[r[0]+Math.cos(a)*w*(1+.4*u)+.25*u,.15+.9*zufall(i,3)*(1-.55*u),r[1]+Math.sin(a)*w*(1+.4*u)],s:.18+.55*clamp(u),a:u<=0||u>=1?0:.30*Math.sin(Math.sqrt(u)*PI),c:[.80,.62,.40]}},{boden:0});
-  return t=>{R.forEach((r,i)=>{const u=clamp((t-Tz[rang[i]]+.05)/.42);r.aufloesen(u);if(u<.985){r.stand(t+i);r.hals({senk:.3+.65*zufall(i,6),gier:.25*Math.sin(t*.8+i)});lebt(r,t,i)}U[i].zeig(ss(.35,1,u))});
+  return t=>{R.forEach((r,i)=>{const u=clamp((t-Tz[rang[i]]+.05)/.42);r.aufloesen(u);if(u<.985){r.stand(t+i);r.hals({senk:.3+.65*zufall(i,6),gier:.25*Math.sin(t*.8+i)});lebt(r,t,i)}U[i].zeig(ss(.35,1,u))});REST.forEach((r,i)=>{r.stand(t+i*1.3);r.hals({senk:.3+.65*zufall(i,16),gier:.25*Math.sin(t*.8+i*2)});lebt(r,t,i+4)});
    let n=0;Tz.forEach(z=>{if(t>=z)n++});Z.forEach((z,i)=>{const on=i===n-1;z.visible=on;if(on){const k=1+.22*Math.exp(-(t-Tz[i])*11)*(i===14?1.6:1);z.position.set(0,.235,-1);z.scale.setScalar(.30*k)}});
    const u=ss(0,3.4,t);b.fokus(V(0,.5,-3),{blende:.12});b.kamera([lerp(-.5,.35,u),lerp(5.0,5.7,u),lerp(3.9,3.4,u)],[0,.0,-3.35],lerp(51,51,u),{t,wackeln:.003})}}},
 
@@ -149,17 +150,19 @@ export default{stimmung:'neugier',musik:'musik-verspielt_2',ton:TON,szenen:[
    gr.druck(0,0,.25,.6,.95);gr.druck(1,0,-.4,.6,.95);gr.druck(2,0,.7,.4,.8);b.fokus(l.punkt('k',[0,1.15,1.0]),{blende:.8});b.kamera([.12,1.16,lerp(2.75,2.55,ss(0,1.9,t))],[0,1.03,.1],33,{t,wackeln:.004})}}},
 
  {name:'Die Nächste',ab:{satz:14},bau(b){const E=b.dauer,S=malplatz(b),{m,p,e}=S,alt=new Rind(b,{haar:['hinten'],augen:1,glocke:true,halm:true}),neu=new Rind(b,{haar:['hinten'],augen:0,glocke:true});b.add(alt);b.add(neu);const l=new Loewe(b,{lod:'grob',haar:false});b.add(l);
-  const tA=E-1.02;// erster Tupfer der Neuen
+  const tA=E-1.02;// erster Strich der Neuen; Bahn rund um die Pupille, beginnt innen
+  const BAHN=[[-.082,.004],[-.045,.046],[0,.060],[.045,.050],[.080,.012],[.050,-.030],[.006,-.049],[-.042,-.036],[-.070,-.006]];
   return t=>{S.herde(t+1.4);
    {const s=Math.max(0,t-.42),w=2.0*s*s/(s+.45);alt.visible=w<9;alt.position.set(-1.25*ss(.25,3.2,w)*(w/2.6),0,w);alt.rotation.y=-.42*ss(.1,2,w);if(w>.001)alt.gang(w/1.12,{L:1.12*ss(0,.6,w)});else alt.stand(t);alt.hals({senk:-.02,gier:1.2*(1-ss(.3,.8,t))});lebt(alt,t,1);alt.haengGlocke(t,.22,1.4);alt.mal(1,1,1,1)}
-   {const u=ss(1.05,tA-.10,t),w=(1-u)*2.6;neu.visible=t>1.0;neu.position.set(.85*(1-u)**1.0*1.6,0,w*.9);neu.rotation.y=.55*(1-u);neu.gang(-w/.9+.05,{L:.9*ss(0,.5,w)});neu.hals({senk:0,gier:.10*Math.sin(t*1.3)});neu.ohr(0).lid(1).wedel(t-E,{a:.05+.12*(1-u),f:.8});neu.haengGlocke(t,.15);const g=clamp((t-tA)/.86);neu.mal(ss(0,1,g*1.06),ss(0,1,g*1.0),ss(.86,.97,g),0)}
+   {const u=ss(1.05,tA-.10,t),w=(1-u)*2.6;neu.visible=t>1.0;neu.position.set(.85*(1-u)**1.0*1.6,0,w*.9);neu.rotation.y=.55*(1-u);neu.gang(-w/.9+.05,{L:.9*ss(0,.5,w)});neu.hals({senk:0,gier:.10*Math.sin(t*1.3)});neu.ohr(0).lid(1).wedel(t-E,{a:.05+.12*(1-u),f:.8});neu.haengGlocke(t,.15);}
+   const [mx,my]=neu.bahn(BAHN,clamp((t-tA)/(E-tA-.03)));
    {const s=t*1.15;l.visible=t<2.6;l.position.set(-1.5-s*.75,S.w.boden(-1.5-s*.75,8.2+s*.5),8.2+s*.5);l.rotation.y=-1.0;l.geh(s/1.05);l.hals({senk:.6,gier:.0}).mimik({}).wedel(t,{a:.3})}
    const taucht=puls(t,.10,1.00,.30),win=puls(t,1.12,2.0,.18),ma=ss(tA-.42,tA-.06,t);
    kniet(m,t,{beug:.02*ma+.30*taucht,dreh:.55*taucht,neig:-.10*taucht});e.updateMatrixWorld(true);
-   const hin=neu.haut0(GL.x,GL.y),HZ=V(GL.x,GL.y,hin[2]),q=t-tA,w=(t-E)*13;const r1=(1-ss(.62,.92,q))*.055+.0075,Pm=HZ.clone().add(V((-.02)*(1-ss(.6,.9,q))+Math.cos(w)*r1,Math.sin(w)*r1-.02*(1-ss(.6,.9,q)),-.002));
+   const HZ=neu.backe(mx,my),Pm=HZ.clone().add(V(0,0,-.002-.03*(1-ss(tA-.10,tA,t))));
    const Ei=e.localToWorld(V(-.02,.17,.0)),st1=V(-.25,1,.10).normalize(),st2=V(-.80,.10,-.58).normalize();const ruhe=m._p(-.10,.98,.42);const P=ruhe.clone().lerp(Ei.clone().add(V(0,.02*Math.sin(t*9),0)),ss(.12,.42,t)*(1-ss(.72,1.05,t))).lerp(Pm,ma);const st=st2.clone().lerp(st1,ss(.0,.3,t)*(1-ss(.8,1.1,t))).normalize();
    X.haeltPinsel(m,'r',p,P,st,{pol:V(-.55,-.8,.25),flaeche:[.15,-.55,.85]});
    if(win>0){const wk=.5+.5*Math.sin(t*13);const A=m._p(.27,1.17+.03*wk,.55),B=m._p(.135,.545,.24);const Q=B.clone().lerp(A,win),fi=nr(m,lerp(-.25,.15,win),lerp(-.35,lerp(.95,.55,wk),win),lerp(.9,.25,win)),fl=nr(m,0,lerp(-1,.15,win),lerp(-.25,-1,win));const g=griffziel(Q,fi,fl,{vor:.07,ab:.022});m.hand('l',g.ziel,{finger:g.finger,flaeche:g.flaeche,ellbogen:nr(m,.8,-.5,-.3)});m.finger('l',.22+.45*wk*win,{dau:.2,spreiz:.2})}else linksAufKnie(m);
-   const auge=neu.p(-.1,.97,-.9);m.schauFolge(t,[[0,Ei.clone(),.85],[.55,Ei.clone(),.85],[.98,V(.4,1.0,1.6),.8,.3],[tA-.35,HZ.clone().add(V(0,0,-.10)),.75,.3]]);m.mimikFolge(t,[[0,'zufrieden',.6],[1.0,'freude',.8,.25],[tA-.25,'konzentriert',.95,.25]]);
+   const auge=neu.p(-.1,.97,-.9);m.schauFolge(t,[[0,Ei.clone(),.85],[.55,Ei.clone(),.85],[.98,V(.4,1.0,1.6),.8,.3],[tA-.35,V(-.16,.96,-.95),.75,.3]]);m.mimikFolge(t,[[0,'zufrieden',.6],[1.0,'freude',.8,.25],[tA-.25,'konzentriert',.95,.25]]);
    b.fokus(V(0,1,-.95),{blende:.9});b.kamera(HOOKKAM.pos,HOOKKAM.ziel,HOOKKAM.fov,{t:t-E,wackeln:.003})}}}
 ]};

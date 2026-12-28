@@ -271,6 +271,13 @@ Vor jedem Film die gemeinsame Fehlerliste lesen und Passendes in den Plan schrei
 - Handlung und Gegenstand erst auf dem Wort, gezeigte Menge = gesprochene Menge. Türen brauchen eine Hand am Griff.
 - Tränen, Blut, Wasser laufen nach unten und hören auf. Kleine helle Dinge formen, sonst wirken sie wie Klötze. Ärmel bis zum Handgelenk.
 
+- Genannte Sache groß im Bild: Kamera höchstens 45 Grad schräg vor die Fläche (Tür, Schrank), Griff zur Kameraseite, Person auf die hintere Hälfte.
+- Streben, Seile, Stäbe an beiden Enden befestigen, flach und in der Farbe des Gegenstands. Dünne schwarze Zylinder wirken wie Darstellungsfehler.
+- Decke erst nachziehen, wenn der Körper fast liegt, sonst sticht die Kleidung durch.
+- Mähne und langes Fell als feste, geschlossene Masse mit kurzen anliegenden Haaren, nie als einzelne Stacheln.
+- Radscheiben, Hüte und andere dünne Schalen von beiden Seiten sichtbar bauen (`side: DoubleSide` oder echte Dicke). Räder stecken im Schlamm, wenn der Text es sagt.
+- Ziehen heißt: Das Gezogene bewegt sich sichtbar, alle Hände liegen auf der Seillinie.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 

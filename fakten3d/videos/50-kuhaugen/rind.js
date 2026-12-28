@@ -94,14 +94,15 @@ function farbe(A){const g=F(A.g),h=F(A.h),d=F(A.d),w=F('#efe6d6'),sw=F('#1a1210'
   return c}}
 const strich=(x,y,z)=>{let d=[0,-.5,-.87];const m=(q,g)=>{d=misch(d,q,g)};if(z<-.55)m([Math.sign(x)*.25,-.95,-.1],ss(-.55,-.75,z));if(z>.3)m([0,-.6,-.6],ss(.3,.55,z));m([0,-1,0],ss(.75,.55,y));if(z>.72&&y>.8){const q=sdHals(x,y,z)-sdKopf(x,y,z);m([Math.sign(x)*.15,-.25*AX[0]*0+AX[0],AX[1]],ss(-.03,.04,q))}return d};
 // ---------- Bemalung (GLSL): uA = Fortschritt links/rechts, Glanz links/rechts; uK = Kreuz
+const leer=()=>merk('maskleer',()=>{const t=new T.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;return t});
 export const AUGM=[.142,.955];// Mitte der gemalten Augen (|x|, y)
-const MAL=`uniform vec4 uA;uniform float uK;uniform float uWeg;
+const MAL=`uniform sampler2D uMask;uniform float uMa;uniform vec4 uA;uniform float uK;uniform float uWeg;
 vec3 malen(vec3 c,vec3 p,inout float be){if(uWeg>0.){float dn=n3(p*17.)*.65+n3(p*60.)*.35;if(dn<uWeg*1.05)discard;if(dn<uWeg*1.05+.05)c=mix(c,vec3(.75,.58,.38),.8);}if(p.z>-.52||p.y<.78||p.y>1.13)return c;float l=p.x>0.?1.:0.;float g=mix(uA.y,uA.x,l),gl=mix(uA.w,uA.z,l);float r1=n3(p*55.)-.5,r2=n3(p*vec3(240.,150.,240.))-.5,no=.0055*r1+.0045*r2;
  vec2 q=vec2(abs(p.x)-.142,p.y-.955);float st=n3(p*vec3(420.,60.,420.));float deck=.97-.30*smoothstep(.62,.95,st);
  if(uK>0.){vec2 k=vec2(q.x+q.y,q.x-q.y)*.7071;float d=min(max(abs(k.x)-.014,abs(k.y)-.085),max(abs(k.y)-.014,abs(k.x)-.085))+no;float m=smoothstep(.003,-.003,d);c=mix(c,vec3(.80,.78,.72),m*deck);be=max(be,m);}
- if(g<=0.)return c;float ca=.985,sa=.173;vec2 w=vec2(q.x*ca+q.y*sa,-q.x*sa+q.y*ca);
+ bool ma=uMa>.5&&l<.5;if(g<=0.&&!ma)return c;float ca=.985,sa=.173;vec2 w=vec2(q.x*ca+q.y*sa,-q.x*sa+q.y*ca);
  const float A=.100,HO=.080,HU=.064;float RO=(A*A+HO*HO)/(2.*HO),RU=(A*A+HU*HU)/(2.*HU);float d=max(length(w-vec2(0.,HO-RO))-RO,length(w-vec2(0.,RU-HU))-RU)+no;
- float wa=smoothstep(.0,.012,g*.30-length(w)+no*3.);wa*=smoothstep(-.60,-.655,p.z);float ws=smoothstep(.0025,-.0025,d)*wa;c=mix(c,vec3(.83,.81,.75)*(.93+.12*st),ws*deck);
+ float wa=smoothstep(.0,.012,g*.30-length(w)+no*3.);wa*=smoothstep(-.60,-.655,p.z);if(ma)wa=smoothstep(.42,.58,texture2D(uMask,w/vec2(.26,.20)+.5).r+no*12.)*smoothstep(-.60,-.655,p.z);float ws=smoothstep(.0025,-.0025,d)*wa;c=mix(c,vec3(.83,.81,.75)*(.93+.12*st),ws*deck);
  float an=atan(w.y,-w.x)/6.2832+.5;float um=smoothstep(.0,.03,smoothstep(.38,.98,g)*1.05-an);float br=mix(.011,.021,smoothstep(-.02,.04,w.y))+.003*r1;float ko=smoothstep(.0025,-.0025,abs(d-.004)-br)*um*step(.38,g)*smoothstep(-.60,-.655,p.z);float dd=mix(deck,1.,.7);c=mix(c,vec3(.018,.016,.015),ko*dd);
  vec2 iq=w-vec2(-.006,.006);float ir=length(iq)+no*.8;float pr=.054*smoothstep(.45,.92,g);float pu=smoothstep(.0025,-.0025,ir-pr)*smoothstep(.004,-.002,d)*step(.45,g);c=mix(c,vec3(.018,.016,.015),pu*dd);
  vec2 gq=vec2(p.x-(l>.5?.142:-.142)-.020,p.y-.981);float gd=length(gq*vec2(1.,.9))+no*.5;float gm=smoothstep(.002,-.002,gd-.0165*gl)*step(.02,gl);c=mix(c,vec3(.93,.92,.88),gm);
@@ -141,7 +142,7 @@ const bandG=()=>merk('halsband',()=>{const n=60,P=[],I=[],q=[];const M=[0,1.125,
 // ---------- Klasse
 export class Rind extends Tier{
   // lod fein|grob; haar: Liste aus 'hinten','kopf','rumpf'; augen 0|1; kreuz; glocke; halm
-  constructor(b,{art='unsere',lod='fein',haar=[],augen=0,kreuz=0,glocke:gl=false,halm=false,hornkurz=false}={}){super(K);const A=ARTEN[art];this.uni={uA:{value:new T.Vector4(augen,augen,augen,augen)},uK:{value:kreuz},uWeg:{value:0}};
+  constructor(b,{art='unsere',lod='fein',haar=[],augen=0,kreuz=0,glocke:gl=false,halm=false,hornkurz=false}={}){super(K);const A=ARTEN[art];this.uni={uA:{value:new T.Vector4(augen,augen,augen,augen)},uK:{value:kreuz},uWeg:{value:0},uMask:{value:leer()},uMa:{value:0}};
     const mat=fellShader(new T.MeshPhysicalMaterial({vertexColors:true,roughness:.70,specularIntensity:.26,sheen:.06,sheenRoughness:.5,sheenColor:new T.Color(A.h)}),{fein:lod==='fein'?330:210,staerke:.72,mal:MAL,uni:this.uni});this.mat=mat;
     koerper(lod,art).forEach(g=>this.haut(g,mat));
     if(haar.length){const hm=fellShader(new T.MeshStandardMaterial({vertexColors:true,roughness:.66,side:T.DoubleSide}),{strich:false,mal:MAL,uni:this.uni});for(const h of haar)haarLage(art,h).forEach(g=>this.haut(g,hm,false))}
@@ -157,6 +158,10 @@ export class Rind extends Tier{
     this.stand()}
   // u 0…1: Körper zerfällt zu Staub
   aufloesen(u){this.uni.uWeg.value=u;this._rest??=(()=>{const L=[];this.traverse(o=>{if(o.isMesh&&!(o.material===this.mat||o.material.customProgramCacheKey?.().includes?.(String(MAL.length))))L.push(o)});return L})();this._rest.forEach(o=>o.visible=u<.42);this.traverse(o=>{if(o.isMesh&&o.material===this.mat)o.castShadow=u<.5});this.visible=u<.985;return this}
+  // Pinselbahn auf der rechten Backe: P = Punkte [nach außen, hoch] um die Augenmitte, u 0..1 gemalter Anteil. Gibt die Spitze in Ruhekoordinaten zurück.
+  bahn(P,u,b=.040){const W=260,H=200;if(!this._ma){const c=document.createElement('canvas');c.width=W*2;c.height=H*2;this._ma={c,g:c.getContext('2d'),t:new T.CanvasTexture(c)};this._ma.k=new T.CatmullRomCurve3(P.map(p=>V(p[0],p[1],0)),false,'centripetal')}const {g,t,k}=this._ma;g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,W*2,H*2);g.setTransform(2000,0,0,-2000,W,H);g.lineCap=g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=b;
+    if(u>0){g.beginPath();const n=Math.max(1,Math.ceil(u*90));for(let i=0;i<=n;i++){const p=k.getPointAt(Math.min(1,u*i/n));i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)}g.stroke();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(-.006,.006,.037,0,7);g.fill();g.globalCompositeOperation='source-over'}
+    t.needsUpdate=true;this.uni.uMask.value=t;this.uni.uMa.value=1;const p=k.getPointAt(clamp(u)),x=p.x*.985-p.y*.173,y=p.x*.173+p.y*.985;return[-(.142+x),.955+y]}
   mal(l,r=l,gl=0,gr=gl){this.uni.uA.value.set(l,r,gl,gr);return this}
   blinzeln(t,s=0){const T0=3.1+s*.37,q=((t+s*1.7)%T0+T0)%T0;return 1-puls(q,.0,.26,.09)}
   // Hals: senk 0 (Ruhe) … 1 (grast), gier = seitlich gesamt in rad (+ = nach links/+x), roll; kopf = zusätzliches Nicken

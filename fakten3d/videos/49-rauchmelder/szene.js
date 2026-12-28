@@ -52,14 +52,19 @@ const horcht={name:'wecker',ab:{satz:1},bau(b){const r=wohnung(b),m=er(),B=bettz
 
 // ---------- 2: Ohr am Kühlschrank, hinten im Flur Leiter und weißer Kasten. Piep: er fährt herum
 const kuehl={name:'kuehlschrank',ab:{satz:1,wort:'am',nr:1},bau(b){const r=wohnung(b,{raeume:['flur','kueche'],blick:'kueche'}),m=er(),P=b.zeit(2),L=leiter(b);b.add(m);L.setze(0);L.position.set(LEITERPLATZ[0],0,2.31);L.rotation.set(-.155,0,0);const M2=melder(b,MELDER2,{licht:0,led:.2});
-  b.punkt([1.9,1.40,5.55],'#ffcf8f',3.4,3.2);const fl=b.punkt([.2,1.5,2.9],'#9fb8ff',2.2,3.4);
-  return t=>{const nah=1-s1(t,P+.02,P+.12),zu=exp(-(((t-P-.09)/.05)**2)),um=s1(t,P+.22,P+.62);m.position.set(1.76,0,4.42);m.rotation.y=-um*2.0;const kn=.05*nah+.05*um+.05*zu;
-    m.pose({beugen:.10*nah+.12*um,neigen:-.27*nah,tief:.03+kn+.012*zu,atem:sin(t*(3+4*s1(t,P,P+.2))),becken:[0,0,.05*nah]});for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,V(1.76+s*(.13+(s<0?.09:0))+(s<0?-.05*um:0),0,4.42+(s<0?.05:-.06)),{drehung:.18+um*(s<0?.9:-.5),spitze:s>0?.45*um:0});
-    m.schau(V(1.2,1.45,6.2),.4);m.k.kopf.rotation.z-=.10*nah;m.updateMatrixWorld(true);const o=ohr(m,'l'),dx=(2.056-o.x)*nah;m.position.x+=dx;for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,V(1.76+s*(.13+(s<0?.09:0)),0,4.42+(s<0?.05:-.06)),{drehung:.18+um*(s<0?.9:-.5),spitze:s>0?.5*um:0});
-    m.schauFolge(t,[[0,V(1.2,1.42,6.2),.45],[P+.08,V(.4,1.9,4.6),.85,.14],[P+.26,V(.35,1.9,3.2),.9,.2]]);m.k.kopf.rotation.z-=.10*nah;m.k.kopf.updateMatrixWorld(true);
-    const hz=1-s1(t,P+.05,P+.20);const hl=V(lerp(1.95,2.072,hz),1.40+.012*sin(t*3),4.72-.05*(1-hz)),hr=V(lerp(1.72,2.070,hz),1.16,4.70);flach(m,'l',hl,{finger:V(0,1,.35),flaeche:V(1,0,0),ellbogen:V(.1,-1,.5)},.06,{spreiz:.35});flach(m,'r',hr,{finger:V(0,.65,.75),flaeche:V(1,0,0),ellbogen:V(-1,-.7,.2)},.08,{spreiz:.3});
-    const w=s1(t,P+.36,P+.66)**2;const c=kamBahn(b,t,[[0,[1.90,1.30,6.05],[1.68,1.55,4.3],59],[.55,[1.92,1.30,5.98],[1.68,1.55,4.3],58],[P,[1.90,1.33,5.80],[1.76,1.53,4.3],54],[P+.36,[1.90,1.34,5.84],[1.70,1.52,4.3],50],[P+.66,[1.90,1.34,5.84],[-.8,1.50,4.6],47]]);
-    const au=kf(t,[[0,0],[.35,1],[.8,1],[1.05,0]]);augen(m,V(.6,2.0,5.4),au*nah);
+  r.kuehl.scale.x=-1;// Griff auf der Seite der Kamera
+  b.punkt([1.05,1.55,5.35],'#ffcf8f',3.2,3.0);const fl=b.punkt([.2,1.5,2.9],'#9fb8ff',2.2,3.4),Z0=4.20,TX=2.058;
+  return t=>{const nah=1-s1(t,P+.02,P+.14),zu=exp(-(((t-P-.09)/.05)**2)),um=s1(t,P+.20,P+.62),X0=1.60;m.position.set(X0,0,Z0);m.rotation.y=lerp(.80,-1.5,um);
+    m.pose({beugen:.17*nah+.06*um,neigen:-.10*nah,tief:.05*nah+.03+.02*zu,atem:sin(t*(3+4*s1(t,P,P+.2)))});
+    const fuesse=()=>{for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,m._p(s*.12,0,s*.09-.04),{drehung:.15})};
+    m.schauFolge(t,[[0,V(TX-.75,1.30,6.2),.95],[P+.08,V(.4,1.9,4.6),.85,.14],[P+.26,V(.35,1.9,3.2),.9,.2]]);
+    // Kopf kippt zur Tür, das linke Ohr liegt an: ganze Figur so weit schieben, bis es die Tür berührt
+    m.k.kopf.rotation.z-=.26*nah;m.updateMatrixWorld(true);const o=ohr(m,'l');m.position.x+=(TX-o.x)*nah;m.updateMatrixWorld(true);fuesse();
+    const hz=1-s1(t,P+.05,P+.20),rz=.010*sin(t*3);const hr=V(lerp(1.62,2.070,hz),1.40+rz-.05*(1-hz),lerp(4.62,4.50,hz)),hl=V(lerp(1.85,2.070,hz),1.12,4.24);
+    const lo=s1(t,P+.20,P+.46);hr.lerp(m._p(-.33,1.22,.30),lo);hl.lerp(m._p(.33,1.18,.28),lo);
+    flach(m,'r',hr,{finger:V(-.3*lo,1,.12),flaeche:V(1-1.6*lo,0,-.5*lo),ellbogen:V(-.5,-1,.5)},.06,{spreiz:.3});flach(m,'l',hl,{finger:V(-.3*lo,.8,.5*(1-lo)),flaeche:V(1-1.6*lo,0,-.5*lo),ellbogen:V(-.1,-.8,-.7)},.08,{spreiz:.3});
+    kamBahn(b,t,[[0,[.62,1.42,5.52],[1.96,1.36,4.36],50],[P,[.72,1.43,5.42],[1.96,1.40,4.35],46],[P+.16,[.71,1.43,5.43],[1.83,1.42,4.32],47],[P+.36,[.70,1.43,5.44],[1.74,1.43,4.28],48],[P+.66,[.70,1.43,5.44],[.92,1.45,3.0],48]]);
+    const au=kf(t,[[0,0],[.35,1],[.8,1],[1.05,0]]);augen(m,V(1.0,2.1,5.3),au*nah);
     m.mimikFolge(t,[[0,'lauschend',1],[P+.05,'schock',1,.07]],{kopf:false,regler:{eyeWide:.2,mouthPucker:.15*nah}});b.fokus(m.kopf,{blende:.12});M2.setze(0)}}};
 
 // ---------- 3: rennt über den Flur, rutscht auf Socken an der Tür vorbei, eine Hand fängt den Rahmen
@@ -110,7 +115,7 @@ const aufloesung={name:'melder',ab:{satz:5},bau(b){const r=wohnung(b),m=er(),B=b
 // ---------- 6: Morgen. Er klappt die Leiter auf, hebt den Finger, lauscht: nichts
 const LX=-.20,LZ=.50;// Leiter unter dem Melder, Stufen zeigen nach +x
 const tasseIn=(b)=>{const g=W.tasse(b,{farbe:'#cf4a2c'});return g};
-const morgen={name:'morgen',ab:{satz:7},bau(b){const r=wohnung(b,{zeit:'morgen'}),m=er(),f=sie(),TI=tischchen(b,{z:['07','29','30'],dreh:.30}),D=decke(b),k1=kissen(b,-.42,-1.86,'#efe6d2',1),k2=kissen(b,.40,-1.84,'#d9e0d6',3),L=leiter(b),M1=melder(b,MELDER,{licht:0,led:-2.4}),TA=tasseIn(b);b.add(m);b.add(f);k1.setze(.5,.05,.1);k2.setze(.4,-.05,.1);k2.rotation.y=.12;
+const morgen={name:'morgen',ab:{satz:7},bau(b){const r=wohnung(b,{zeit:'morgen'}),m=er(),f=sie(),TI=tischchen(b,{z:['07','29','30'],dreh:.30}),D=decke(b),k1=kissen(b,-.42,-1.86,'#efe6d2',1),k2=kissen(b,.40,-1.84,'#d9e0d6',3),L=leiter(b,{fest:true}),M1=melder(b,MELDER,{licht:0,led:-2.4}),TA=tasseIn(b);b.add(m);b.add(f);k1.setze(.5,.05,.1);k2.setze(.4,-.05,.1);k2.rotation.y=.12;
   const RU=b.zeit(7,'Ruhe'),AU=1.12,IN=.44;L.rotation.y=PI/2;b.punkt([-.45,1.7,2.7],'#ffe2b4',2.4,3);const fa=b.punkt([.5,1.7,-.7],'#ffe9cf',1.5,2.8);b.staub({mitte:[.6,1.3,-.2],groesse:[2.2,1.8,2.2],n:60,hell:.5});
   return t=>{TI.u.setze('07','29','30',clamp((t-.02)/.15));M1.setze(0);const auf=clamp((t-.30)/(AU-.34)),k=auf*auf*(3-2*auf)-.05*exp(-Math.max(0,t-AU)*14)*sin(Math.max(0,t-AU)*50)*(t>AU?1:0);L.setze(Math.max(.02,k));L.position.set(LX,0,LZ);
     const he=s1(t,AU+.10,AU+.48),rat=s1(t,RU+.05,RU+.4);m.position.set(.27,0,.62);m.rotation.y=PI+.30;m.pose({beugen:.10*(1-he)-.04*he,drehen:-.16*(1-he),neigen:.05*he,tief:.03*(1-he)+.01,atem:sin(t*2.2)*(1-.8*s1(t,AU+.4,AU+.7)),becken:[0,0,.04*he]});m.fuss('l',m._p(.12,0,.04),{});m.fuss('r',m._p(-.12,0,-.05),{drehung:.25});
@@ -142,7 +147,7 @@ const wieder={name:'naechste-nacht',ab:{satz:9},bau(b){const r=wohnung(b),m=er()
     imBett(m,t,{x:EX,z:EZ,a:1,rund:.22+.03*zie,atem:sin(t*(t<P?1.6:3.2)),kopf:[.14,0,0],hoch:.006*zk});const er0=kante(1)-.17*zie;B.D.setze([...kapseln(m,1),...B.frauTick(t)],{er:er0,sie:-1.28,wulst:.5*zie,t});B.k1.setze(1,.04,.12);B.k2.setze(1,0,.12);B.frauArm(t);
     for(const [n,s] of [['l',1],['r',-1]]){const x=EX+s*lerp(.13,.115,zie),z=er0+.035,y=B.D.oben(x,z);faust(m,n,V(x,y+.012,z),{finger:V(-s*.30,.35,-.75*zie+.5*(1-zie)),flaeche:V(0,-1,-.25*zie),ellbogen:V(s,.05,.45)},lerp(.45,.88,zie),.070,.022,.1)}
     const oben=V(MELDER[0],2.45,MELDER[2]);m.schauFolge(t,[[0,V(EX,3,-1.7),.3],[P+.30,oben,.95,.62]]);m.mimikFolge(t,[[0,'schlafen',1],[P+.04,'ueberrascht',.75,.06],[P+.50,'wut',.9,.4]],{kopf:false,regler:{eyeWide:.45*s1(t,P,P+.08)*(1-s1(t,P+.5,P+.8)),mouthPress:.4*s1(t,P+.05,P+.2),jawOpen:-.35*s1(t,P,P+.08),eyeBlinkLeft:-.8*(s1(t,P+.25,P+.35)-s1(t,W1+.1,W1+.2)),eyeBlinkRight:-.8*(s1(t,P+.25,P+.35)-s1(t,W1+.1,W1+.2))}});
-    const T0=P-.42,Q=[-.06,1.16,-1.22];const c=kamBahn(b,t,[[0,[-1.92,.92,-1.42],[-.84,.45,-1.77],48],[T0,[-1.86,.83,-1.59],[-.79,.48,-1.77],44],[P+.10,[-.30,1.18,-1.20],[-.40,.70,-1.74],38],[W1+.46,[-.22,1.12,-1.16],[-.39,.69,-1.73],36],[W1+.53,[-.22,1.14,-1.14],[-.30,1.6,-.95],36],[W1+.60,[-.22,1.18,-1.10],[-.22,2.40,-.12],30],[W1+.88,[-.23,1.75,-.62],[-.22,2.46,-.06],28],[4.1,[-.235,2.27,-.225],[-.222,2.475,-.05],34]]);
+    B.k1.scale.y=1.14;const T0=P-.20,Q=[-.06,1.16,-1.22];const c=kamBahn(b,t,[[0,[-1.92,.92,-1.42],[-.84,.45,-1.77],48],[T0,[-1.90,.88,-1.50],[-.83,.46,-1.77],47],[P+.10,[-.30,1.18,-1.20],[-.40,.70,-1.74],38],[W1+.46,[-.22,1.12,-1.16],[-.39,.69,-1.73],36],[W1+.53,[-.22,1.14,-1.14],[-.30,1.6,-.95],36],[W1+.60,[-.22,1.18,-1.10],[-.22,2.40,-.12],30],[W1+.88,[-.23,1.75,-.62],[-.22,2.46,-.06],28],[4.1,[-.235,2.27,-.225],[-.222,2.475,-.05],34]]);
     ge.intensity=.95*(1-s1(t,T0,P));ge2.intensity=.95*s1(t,T0,P);if(t>P-.02)augen(m,oben,s1(t,P+.10,P+.26));const bl=blitz(t,[P,W1+.78]);rot.intensity=1.0*blitz(t,[P]);oL.intensity=.55*s1(t,W1+.45,W1+.55);M1.setze(bl);const F=t>W1+.55;b.fokus(F?V(MELDER[0],2.46,MELDER[2]-.05):m.kopf,{blende:F?.3:.22})}}};
 
 // ---------- 9 und 10: im Melder. Abends knapp über der roten Linie, Kälte zieht ein, Pegel sinkt darunter; morgens klettert er wieder darüber
@@ -165,21 +170,21 @@ const knapp=inneres('knapp',{satz:13},b=>{const I=innen(b),J=b.zeit(13,'knapp')-
     if(t<CU){kamBahn(b,t,[[0,[.02,.605,-.93],[.02,.10,-3.0],50],[CU,[.02,.630,-1.12],[.02,-.10,-3.0],46]]);b.fokus(m.kopf,{blende:.10})}else{kamBahn(b,t,[[CU,[-.20,.80,2.62],[-.02,.29,.2],50],[J+.3,[-.06,.70,2.30],[-.05,.28,.2],50],[4,[-.04,.68,2.18],[-.06,.28,.2],49]]);b.fokus(V(-.1,.4,.38),{blende:.16})}}});
 
 // ---------- 11: Auf der Leiter drückt der Daumen die Lade zu, Prüfton; Schnitt: Licht aus, er sinkt ins Kissen
-const neu={name:'neue-batterie',ab:{satz:14},bau(b){const r=wohnung(b),m=er(),f=sie(),B=bettzeug(b,{frau:false}),TI=tischchen(b,{an:1,z:['03','07'],licht:3.4}),L=leiter(b),LW=PI/2+.30,M1=melder(b,MELDER,{licht:.22,led:PI+.75,lade:LW,glut:.07}),C=b.zeit(14,'Licht')-.06,A=b.zeit(14,'aus'),E=b.zeit(14,'endlich');b.add(m);b.add(f);
-  const o1=b.punkt([-.15,1.9,-.95],'#ffd9a8',2.6,3.2),o2=b.punkt([-.75,1.35,-1.1],'#cfdcff',0,2.0);const ZU=.62;
-  return t=>{TI.u.setze('03','07');if(t<C){f.visible=L.visible=true;TI.l.setze(1);o1.position.set(-.35,1.75,-.95);o1.intensity=2.4;o2.intensity=0;L.position.set(-.31,0,.30);L.rotation.y=PI/2;L.setze(1);const st=L.localToWorld(L.stufe(2)),offen=1-raus(clamp((t-ZU+.10)/.10)),hin=s1(t,.05,.45);
+const neu={name:'neue-batterie',ab:{satz:14},bau(b){const r=wohnung(b),m=er(),f=sie(),B=bettzeug(b,{frau:false}),TI=tischchen(b,{an:1,z:['03','07'],licht:3.4}),L=leiter(b,{fest:true}),LW=PI/2+.30,ZG=.054,M1=melder(b,MELDER,{licht:.22,led:PI+.75,lade:LW,glut:.07,zug:ZG}),C=b.zeit(14,'Licht')-.06,A=b.zeit(14,'aus'),E=b.zeit(14,'endlich');b.add(m);b.add(f);
+  const o1=b.punkt([-.15,1.9,-.95],'#ffd9a8',2.6,3.2),o2=b.punkt([-.75,1.35,-1.1],'#cfdcff',0,2.0);const ZU=.76;
+  return t=>{TI.u.setze('03','07');if(t<C){f.visible=L.visible=true;TI.l.setze(1);o1.position.set(-.35,1.75,-.95);o1.intensity=2.4;o2.intensity=0;L.position.set(-.31,0,.30);L.rotation.y=PI/2;L.setze(1);const st=L.localToWorld(L.stufe(2)),offen=1-s1(t,ZU-.20,ZU),hin=s1(t,.05,.45);
       m.position.set(st.x+.03,st.y,.30);m.rotation.y=PI+.62;m.updateMatrixWorld(true);m.pose({beugen:.02,drehen:-.06,neigen:0,tief:.01,atem:sin(t*2.3),kopf:[0,0,0]});for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,V(st.x+.02,st.y,.30-s*.105),{drehung:-.4});
-      const LD=V(sin(LW),0,cos(LW)),FR=V(MELDER[0],2.475-.002,MELDER[2]).add(V(0,0,0)).addScaledVector(LD,.0655+.036*offen);M1.setze(blitz(t,[ZU+.30])*1,offen);
+      const LD=V(sin(LW),0,cos(LW)),FR=V(MELDER[0],2.475-.002,MELDER[2]).add(V(0,0,0)).addScaledVector(LD,.0655+ZG*offen);M1.setze(blitz(t,[ZU+.30])*1,offen);
       // rechte Hand: Daumen drückt auf die Lade; linke stützt den Melder von der anderen Seite
       kuppe(m,'r',FR.clone().addScaledVector(LD,.012+.05*(1-hin)),{finger:V(-.35,.22,-1),flaeche:LD.clone().multiplyScalar(-1).add(V(0,.15,0)),ellbogen:V(1,-.55,.35)},{zei:.7,mit:.8,rin:.85,kle:.9,dau:.0},'dau');
       flach(m,'l',L.localToWorld(V(-.10,L.L*cos(.245)+.030,.01)),{finger:V(-.8,-.1,-.5),flaeche:V(0,-1,0),ellbogen:V(-.9,-.5,.5)},.25,{dau:.2},.09,.016);
       m.schau(FR,.75);m.mimikFolge(t,[[0,'konzentriert',1],[ZU+.34,'freude',.9,.25]],{kopf:false});
       f.position.set(-.94,0,.42);f.rotation.y=PI/2-.12;f.pose({beugen:.16,tief:.03,atem:sin(t*1.9)});for(const [n,s] of [['l',1],['r',-1]])f.fuss(n,f._p(s*.12,0,s*-.08),{});const y1=1.10;for(const [n,s] of [['l',-1],['r',1]]){const w=.245,q=L.localToWorld(V(-s*.232,1.12,-(L.L*cos(w)-1.12)*Math.tan(w)-.018));faust(f,n,q,{finger:V(1,.1,-s*-.25),flaeche:V(.2,0,-s*-1*-1),ellbogen:V(-.4,-.9,s*.6)},.62,.068,.02,.2)}f.schau(m.k.kopf.getWorldPosition(V()),.75);f.mimikFolge(t,[[0,'besorgt',.7],[ZU+.36,'schmunzeln',1,.25]],{kopf:false});
       B.D.setze([{a:[.3,.44,-1.2],b:[.6,.44,-.7],ra:.14,rb:.12}],{er:-.78,sie:-1.05,wulst:.9,t:0});B.k1.setze(.4,.04,.12);B.k2.setze(.4,0,.12);
-      kamBahn(b,t,[[0,[-1.30,1.45,-1.85],[-.42,1.50,.30],62],[.34,[-1.22,1.50,-1.72],[-.40,1.56,.30],60],[.3401,[-.62,2.22,-.86],[-.115,2.30,.08],44],[C,[-.58,2.24,-.78],[-.11,2.315,.08],42]]);b.fokus(FR,{blende:.10})}
+      kamBahn(b,t,[[0,[-1.30,1.45,-1.85],[-.42,1.50,.30],62],[.34,[-1.22,1.50,-1.72],[-.40,1.56,.30],60],[.3401,[-.62,2.20,-.86],[-.165,2.322,.05],33.5],[C,[-.58,2.22,-.78],[-.15,2.325,.06],33]]);b.fokus(FR,{blende:.10})}
     else{f.visible=true;L.visible=false;TI.u.position.set(-.995,.50,-2.045);TI.u.rotation.y=.12;const an=t<A+.02?1:0,k=lerp(1,0,clamp((t-A-.02)/.05)),si=s1(t,A+.16,A+.95),a=lerp(.52,1,si);TI.l.setze(k,an?s1(t,A-.10,A):0);o1.position.set(-.80,1.35,-1.05);o1.intensity=1.3*k;o2.intensity=lerp(.5,.95,1-k);M1.setze(0,0);
       const gr=1-s1(t,A+.10,A+.42);imBett(m,t,{x:EX-.20*gr,z:EZ-.13*gr,a,rund:lerp(.30,.22,si),neigen:.50*gr,drehen:.10*gr,atem:sin(t*lerp(2,1.4,si)),kopf:[lerp(.12,.24,si),0,0]});B.f=null;imBett(f,t,{x:SX,z:SZ,a:1,rund:.20,atem:sin(t*1.45),kopf:[.10,.42,.10]});
-      B.D.setze([...kapseln(m,a),...kapseln(f,1)],{er:kante(lerp(.45,1,si)),sie:-1.28,wulst:.7*(1-si),t});B.k1.setze(si,.04,.12);B.k2.setze(1,0,.12);
+      const KM=kapseln(m,lerp(a,1,s1(si,.25,.65))),hb=.03*s1(si,.3,.65)*(1-s1(si,.88,1));for(const c of KM.slice(-5)){c.a[1]+=hb;c.b[1]+=hb}B.D.setze([...KM,...kapseln(f,1)],{er:kante(lerp(.45,1,si**3)),sie:-1.28,wulst:.7*(1-si),t});B.k1.setze(si,.04,.12);B.k2.setze(1,0,.12);
       const ta=TI.l.taste();if(gr>.02){const op={finger:V(-.62,-.12,-.78),flaeche:V(.1,-1,.1),ellbogen:V(-.5,-.5,.9)};if(gr>.98)kuppe(m,'r',ta.clone().add(V(0,0,.004)),op,{zei:.05});else{const y=B.D.oben(EX-.15,EZ-.10),z1=V(EX-.15,y+.05,EZ-.02);m.hand('r',ta.clone().add(V(.10,.03,.14)).lerp(z1,1-gr),{finger:V(lerp(.5,-.62,gr),-.12,lerp(.7,-.78,gr)),flaeche:V(.1,-1,.1),ellbogen:V(-.8,-.2,.5)});m.finger('r',.4)}}else nachtHand(m,B.D,'r',EX-.14,EZ-.10,.3);nachtHand(m,B.D,'l',EX+lerp(.17,.12,si)-.14*gr,EZ+lerp(.05,-.06,si)-.06*gr,.3);
       const at=sin(t*1.45),y1=B.D.oben(SX-.02,-1.19);flach(f,'l',V(SX+.02,y1+.016+.004*at,-1.20),{finger:V(-1,-.05,.25),flaeche:V(0,-1,0),ellbogen:V(1,.05,.3)},.16);const y2=B.D.oben(SX-.15,-1.06);flach(f,'r',V(SX-.13,y2+.016+.002*at,-1.08),{finger:V(.35,-.05,1),flaeche:V(0,-1,0),ellbogen:V(-1,.05,-.2)},.18);f.mimikFolge(t,[[0,'schlafen',1]],{kopf:false,regler:{mouthSmileLeft:.35,mouthSmileRight:.35}});
       m.schauFolge(t,[[0,ta,.7],[A+.12,V(EX+.1,2.6,-1.0),.5,.5]]);m.mimikFolge(t,[[0,'schmunzeln',1],[A+.45,'schlafen',1,.45]],{kopf:false,regler:{mouthSmileLeft:.55,mouthSmileRight:.55}});
@@ -236,7 +241,7 @@ const TON=[
   // 10 Morgensonne
   am(10,28.02,'neu-heizung_knackt',.37),am(10,28.38,'mensch-schnauben_wut_3',.24),am(10,28.80,'effekt-whoosh_sanft',.22),am(10,29.55,'neu-heizung_knackt',.25),
   // 11 neue Batterie, Licht aus
-  am(11,30.74,'alltag-diele_knarrt',.19),am(11,31.27,'alltag-schloss_klick',.59),am(11,31.55,'neu-melder_pruefton',.56),am(11,32.20,'horror-lichtschalter_1',.59),am(11,32.75,'alltag-stoff_wolle',.37),am(11,33.15,'mensch-aufatmen_mann',.46),
+  am(11,30.74,'alltag-diele_knarrt',.19),am(11,31.39,'alltag-schloss_klick',.59),am(11,31.67,'neu-melder_pruefton',.56),am(11,32.20,'horror-lichtschalter_1',.59),am(11,32.75,'alltag-stoff_wolle',.37),am(11,33.15,'mensch-aufatmen_mann',.46),
   // 12 noch einer
   am(12,33.98,'neu-melder_piep',.43),am(12,34.12,'mensch-erschrecken_mann',.50),am(12,34.2,'alltag-stoff_jacke',.50),am(12,34.99,'effekt-wisch_schnell',.25),am(12,35.26,'neu-melder_piep',.29),am(12,35.88,'effekt-wisch_schnell',.25),am(12,36.42,'mensch-lachen_leise_mann_2',.37)];
 export default {stimmung:'lustig',musik:'musik-verspielt_1',szenen:FILM,ton:TON};
