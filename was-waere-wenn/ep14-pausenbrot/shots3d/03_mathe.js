@@ -179,9 +179,9 @@ module.exports = (S, T) => {
     const s = k.w('sechs'); k.weg([0, .3, 'lin']); k.hand(3); raum(k); kratzen(k); schrift(k); klasse(k, q => q[2] >= 8, (q, i) => ({ kopf: clamp(um(winkel(q, JUP) - 90), -45, 45), lean: 4, emo: ['curious', 'neutral', 'surprised'][i % 3] })); schreibend(k);
     du(k, { tiefe: -.5, arms: { L: [.15, .35, 'drei', 0, 'front', undefined, .6], R: AMTISCH.R }, greif: { R: [.56, -1.22, .74] }, kopf: [[0, 22], [s, 22], [s + .3, 40]], look: [[0, .3, .8], [s + .25, .4, .8], [s + .5, .8, 0]], pitch: [[0, .4], [s + .3, .1]], emo: [[0, 'think'], [s + .2, 'shocked']], lean: [[0, 4], [s + .25, 4], [s + .4, -5]] });
   });
-  // 16  Wieder von oben, naeher: die 51 kg, vier Zeilen untereinander, jede dicker gerechnet als die davor · Hand rutscht in die letzte Zeile, macht einen Punkt · - · neu: DUs Fingerspitze kommt ins Bild und faehrt zur 51 · Kratzen, Fingertippen · Kamera kriecht heran
+  // 16  Wieder von oben, naeher: die 51 kg, vier Zeilen untereinander, jede dicker gerechnet als die davor · Hand rutscht in die letzte Zeile · - · neu: vierte Zahl, alle vier stehen da · Kratzen · Kamera kriecht heran
   S([7, 'Heute'], SET, F('tisch'), k => { k.weg([.5, .85, 'lin']); k.hand(3); raum(k); kratzen(k); detail(k); });
-  // 17  Schraeg von DUs Platz: rechts daneben, groesser, die Zahl fuer morgen: 410, ohne Einheit · Stift im Dreifingergriff, Handballen auf dem Holz; DUs Zeigefinger schiebt sich an die Tischkante heran und zuckt zurueck · - · neu: neue Spalte, dann DUs Finger · Kratzen, Fingertippen · andere Kamerahoehe, Zahlenkolonne laeuft in die Tiefe
+  // 17  Schraeg von DUs Platz: rechts daneben, groesser, die Zahl fuer morgen: 410, ohne Einheit · Stift im Dreifingergriff, Handballen auf dem Holz · - · neu: neue Spalte, groessere Zahl · Kratzen · andere Kamerahoehe, Zahlenkolonne laeuft in die Tiefe
   S(8, SET, F('schulter'), k => { k.weg([0, 1, 'lin']); k.hand(3); raum(k); kratzen(k); detail(k); });
   // 18  Zweier von vorn: DU hofft, zieht die Schultern hoch; Jule haengt, ohne aufzusehen, zwei Buchstaben an: kg; DUs Hoffnung faellt langsam herunter, 0,6 s · DU Haende gefaltet auf dem Tisch; Jule schreibt · DU: bittendes Laecheln, dann leer; Jule: nichts · neu: „Kilo.“ und das kg entsteht · Kratzen, Ausatmen · Kamera ganz langsam heran, hinten nickt ein Kind anerkennend
   S(9, SET, F('zwei'), k => {
