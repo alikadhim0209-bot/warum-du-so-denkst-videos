@@ -12,7 +12,7 @@ FOLGE = [
   ('riegel', 0, .10), (R, 12, .10), ('kratz', 0, .15), (R, 13, .10), ('blick', 0, .10), (R, 14, .0),
   ('bruch', 0, .0),                    # SCHRECK 3, dann leere Huette
   (F, 10, .0), ('sitzt', 0, .20), (F, 11, .0), ('gesehen', 0, .10), (F, 12, .0), ('schluss', 0, .15)]
-EXTRA = dict(bild=2.5, schrei=.9, fenster=6.9, lauf=2.0, riegel=2.2, kratz=3.4, blick=1.6, bruch=5.2, sitzt=1.8, gesehen=1.7, schluss=6.6)
+EXTRA = dict(bild=2.5, schrei=.9, fenster=6.9, lauf=2.0, riegel=2.2, kratz=3.4, blick=2.6, bruch=10.2, sitzt=1.8, gesehen=1.7, schluss=6.6)
 FILTER = {R: 'highpass=f=80,equalizer=f=3000:t=q:w=1:g=2', F: 'highpass=f=80'}
 TELEFON = {f'F{i}' for i in range(13)}   # Flo ist nur im Handy zu hoeren
 NACH = 0.0
