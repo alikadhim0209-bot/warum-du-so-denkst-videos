@@ -11,10 +11,10 @@ module.exports = (S, X) => {
   const MIK = [.1, -.1, 'grip', 0, 'front', undefined, .5], mikro = R => ({ L: MIK, R });
 
   // ---------- Figuren ----------
-  const du = (k, o = {}) => H.A(k, 'du', HOCKER, { blick: -90, legs: 'sitzbank', seat: SITZ, kipp: .2, tiefe: -.24, beine: { L: { vor: .4, aus: 1.15 }, R: { vor: .5 + .05 * Math.sin(k.t * 5), aus: 1.3 } }, arms: KNIEE, emo: 'happy', ...o });
+  const du = (k, o = {}) => H.A(k, 'du', HOCKER, { blick: -90, legs: 'sitzbank', seat: SITZ, kipp: .2, tiefe: -.3, beine: { L: { vor: .4, aus: 1.15 }, R: { vor: .5 + .05 * Math.sin(k.t * 5), aus: 1.3 } }, arms: KNIEE, emo: 'happy', ...o });
   const jule = (k, o = {}) => H.A(k, 'jule', JO, { blick: -64, hold: { L: 'fest_mikro' }, arms: mikro([.6, .2, 'open']), emo: 'happy', ...o });
-  // Arm geht kerzengerade hoch. u 0..1: beim Strecken wird der kurze Kinderarm so lang, dass die Hand ueber den Kopf reicht
-  const kind = (k, u, o = {}) => { const v = clamp(u, 0, 1.08), B = BUILDS.toddler, l = 1 + 1.7 * v; return H.A(k, 'maedchen', KI, { blick: 90, sp: { ...FE.STIEFEL, dims: { ...B, arm: [B.arm[0] * l, B.arm[1] * l] } }, legs: 'sitzbank', seat: sitz('maedchen'), kipp: .2, tiefe: -.3, beine: { L: { vor: .4, aus: 1.05 }, R: { vor: .46, aus: 1.1 } }, arms: { L: [-.02 / l, .92 / l, 'relax', 0, 'front', undefined, .5 / l], R: [mix(.05, .44, v), mix(.62, -.9, v), 'flach', 0, v > .3 ? 'mid' : 'front', undefined, mix(.5, .06, v)] }, tilt: -7 * v, ...o }); };
+  // Arm geht kerzengerade hoch. u 0..1: schraeg am Kopf vorbei, damit das Gesicht frei bleibt; der kurze Kinderarm streckt sich dabei etwas
+  const kind = (k, u, o = {}) => { const v = clamp(u, 0, 1.08), B = BUILDS.toddler, l = 1 + 1.25 * v; return H.A(k, 'maedchen', KI, { blick: 90, sp: { ...FE.STIEFEL, dims: { ...B, arm: [B.arm[0] * l, B.arm[1] * l] } }, legs: 'sitzbank', seat: sitz('maedchen'), kipp: .2, tiefe: -.3, schlag: 0, beine: { L: { vor: .4, aus: 1.05 }, R: { vor: .46, aus: 1.1 } }, arms: { L: [-.02 / l, .92 / l, 'relax', 0, 'front', undefined, .5 / l], R: [mix(.05, .63, v) + .3 * Math.sin(Math.PI * clamp(v)), mix(.62, -.81, v), 'flach', 0, v > .3 ? 'mid' : 'front', undefined, mix(.5, -.3, v)] }, tilt: -7 * v, ...o }); };
 
   // ---------- Bilder ueber DU ----------
   const hell = f => { const a = X.Look.amb; X.Look.amb = null; try { f(); } finally { X.Look.amb = a; } }; // Bilder leuchten selbst: ohne die warme Faerbung der Szene
@@ -49,15 +49,15 @@ module.exports = (S, X) => {
     const a = du(k, { emo: 'happy' }); baer(k, a, .48); FE.menge(k, { hoch: .35, extra: lacht(k, .8, .5) }); FE.lichter(k, 30); });
   // 2 Koerper: 300 wippen, werfen sich zurueck · Haende: viele klatschen, einige halten sich den Mund · Gesicht: lachen, alle Augen nach oben zum Bild
   //   neu: alle von vorn, weisser Schimmer des Baeren auf den ersten Reihen · Geraeusche: Dorf lacht, Klatschen
-  S([1, 'Erntefest'], 'festplatz_b', FA('b_saal'), k => { k.weg([0, .8, 'lin']); k.hand(3); platz(k, .5); k.sfx('dorf_lacht', .05, .6, { dauer: k.d }); k.sfx('klatsch', .5, .4); k.sfx('klatsch', 1.1, .35); funkeln(k);
+  S([1, 'Erntefest'], 'festplatz_b', FA('b_saal'), k => { k.weg([0, .8, 'lin']); k.hand(3); platz(k, .5); k.sfx('dorf_lacht', .05, .6, { dauer: k.d }); k.sfx('applaus_menge', .1, .6, { dauer: k.d - .1 }); funkeln(k);
     FE.menge(k, { hoch: .45, emo: FROH, ohne: frei, extra: lacht(k, 1, .55) }); kind(k, 0, { emo: 'smile', arms: KNIEE, look: [0, -.4] }); FE.weiss(k, .16, { von: [960, 1200], r: 1500 }); FE.lichter(k, 24); });
   // 3 Koerper: DU setzt sich gerade hin, ein Fuss wippt · Haende: rechte winkt klein ins Publikum, linke liegt am Knie · Gesicht: stolz, dann ein nervoeses Schlucken
   //   neu: DU winkt, der Baer winkt mit · Geraeusche: Kapelle leiser
   S([1, 'du'], 'festplatz_a', FA('a_zwei'), k => { k.weg([.55, 1, 'lin']); k.hand(3); platz(k, .38); k.sfx('stoff', .3, .25);
     jule(k, { blick: -40, emo: 'happy', arms: mikro([.5, .5, 'open']) });
     const a = du(k, { emo: [[0, 'happy'], [1.0, 'smile']], look: [[0, 0, .1], [.7, .5, .2], [1.2, -.4, .3]], squash: [[0, .02], [.4, -.02]], arms: [[0, KNIEE], [.3, { L: KNIE, R: [.62 + .06 * Math.sin(k.t * 10), -.12, 'open', 0, 'front', undefined, .3, [.7, .8, .1]] }], [1.15, KNIEE]] }); baer(k, a, .42); FE.lichter(k, 22); });
-  // 4 Koerper: Buehne von der Seite, am Rand die leere Ecke, vorn sitzt eine Katze mit dem Ruecken zum Fest · Haende: keine · DU und Jule klein im Licht ganz links, bis die Kamera weiterschwenkt · neu: gleich hinter der Buehne steht das Feld; die Katze reckt den Kopf hinein, Schwanz schlaegt · Geraeusche: Kapelle gedaempft, Grillen
-  S([1, 'Direkt'], 'festplatz_a', FA('a_seite'), k => { k.weg([0, 1, 'lin']); k.hand(3); platz(k, .2); k.sfx('r_grillen', 0, .5, { dauer: k.d });
+  // 4 Koerper: Buehne von der Seite, am Rand die leere Ecke, vorn sitzt eine Katze mit dem Ruecken zum Fest · Haende: keine · DU und Jule klein im Licht links, bleiben im Bild · neu: gleich hinter der Buehne steht das Feld; die Katze reckt den Kopf hinein, Schwanz schlaegt · Geraeusche: Kapelle gedaempft, Grillen
+  S([1, 'Direkt'], 'festplatz_a', FA('a_seite'), k => { k.weg([0, .55, 'lin']); k.hand(3); platz(k, .2); k.sfx('r_grillen', 0, .5, { dauer: k.d });
     jule(k, { arms: [[0, mikro([.5, .4, 'open'])], [.7, mikro([.9, -.2, 'open'])]] }); const a = du(k); baer(k, a, .48); FE.inWelt(k, [7.2, 4.3], c => katze(c, k.t, k.kf([[.7, 0], [1.05, 1]])), { schatten: 1, breit: .2, s: 1.15 }); FE.lichter(k, 34, { hoch: 900 }); });
 
   // ===== Z2 =====
@@ -71,8 +71,8 @@ module.exports = (S, X) => {
   S([2, 'Dusche'], 'festplatz_a', FA('a_zwei'), k => { const b = k.l(3) - .02; k.weg([.05, .45, 'lin']); k.hand(3); platz(k, .22); k.sfx('leuchten', .06, .4, { dauer: b }); k.sfx('r_dusche', .15, .35, { dauer: k.d - .15 }); k.sfx('plopp', b, .9); k.sfx('boing', b + .05, .3);
     jule(k, { blick: -20, emo: [[0, 'smug'], [.8, 'joy']], arms: { L: [.35, .1, 'grip', 0, 'front', undefined, .8], R: [.24, .9, 'relax'] } });
     const a = du(k, { emo: [[0, 'smile'], [.15, 'shocked'], [b + .15, 'awkward']], look: [[0, -.3, 0], [.3, .7, .2], [b + .2, 0, .15]], squash: [[.08, 0], [.22, -.05], [.5, .02], [b, .03], [b + .15, 0]] });
-    const gross = k.kf([[b, 0], [b + .16, 1.08], [b + .3, .95], [b + .42, 1]]); H.denk(k, a, { breit: .66, hoehe: 1.1, hoch: .14, dx: [[b, .1], [b + .22, .3]], an: [[.06, 0], [.24, 1.12], [.38, .96], [.48, 1]], mal: (c, w) => hell(() => { c.translate(0, w * .55); c.scale(-w / 1000, w / 1000); ente(c, k.t); }) });
-    baer(k, a, .38 + .34 * gross, { dx: [[.06, 0], [.24, -.62], [b, -.62], [b + .16, -.12]], schein: 0 }); FE.lichter(k, 18); });
+    const gross = k.kf([[b, 0], [b + .26, 1.07], [b + .4, .97], [b + .52, 1]]); H.denk(k, a, { breit: .66, hoehe: 1.1, hoch: .14, dx: [[b, .1], [b + .28, .3]], an: [[.14, 0], [.36, 1.1], [.48, .97], [.58, 1]], mal: (c, w) => hell(() => { c.translate(0, w * .55); c.scale(-w / 1000, w / 1000); ente(c, k.t); }) });
+    baer(k, a, .38 + .34 * gross, { dx: [[.02, 0], [.32, -.62], [b, -.62], [b + .28, -.12]], schein: 0 }); FE.lichter(k, 18); });
 
   // ===== Z3 =====
   // 7 Koerper: alle biegen sich, einer schlaegt sich aufs Knie · Haende: Knieklopfen, Klatschen · Gesicht: lachen mit geschlossenen Augen · Geraeusche: grosses Lachen, Klaps im Takt
@@ -84,7 +84,7 @@ module.exports = (S, X) => {
   //   neu: Arm, dann Stiefel gross · Geraeusche: Lachen wird leiser, Stoff beim Armheben
   S(4, 'festplatz_b', FA('b_weg'), k => { const m = k.w('meldet'); k.weg([0, 1, 'sanft']); k.hand(3); platz(k, .42); k.sfx('stoff', m, .5); funkeln(k);
     const l = lacht(k, [[0, 1], [3, .45]], .35); FE.menge(k, { hoch: .35, ohne: frei, emo: FROH, extra: (p, t) => p.nr === 1 && p.seite === 1 && p.i === 1 ? { emo: [[0, 'laugh'], [2.3, 'smile'], [3, 'curious']], kopf: k.kf([[2.1, 0], [2.8, -52]]), look: [0, k.kf([[2.1, -.3], [2.9, .3]])], lean: k.kf([[2.1, 0], [2.9, 4]]) } : l(p, t) });
-    kind(k, k.kf([[m, 0], [m + .13, -.08], [m + .42, 1.07], [m + .6, 1]]), { emo: [[0, 'neutral'], [2.4, 'curious']], look: [0, -.45], squash: [[m, .03], [m + .3, -.05], [m + .7, 0]] }); FE.lichter(k, 22); });
+    kind(k, k.kf([[m, 0], [m + .13, -.08], [m + .62, 1.05], [m + .82, 1]]), { emo: [[0, 'neutral'], [2.4, 'curious']], look: [0, -.45], squash: [[m, .03], [m + .45, -.05], [m + .85, 0]] }); FE.lichter(k, 22); });
 
   // ===== Z5 =====
   // 9 Koerper: Maedchen aufrecht, Arm oben · Haende: linke flach auf dem Knie · Gesicht: voellig sachlich · neu: hinter ihr hoert schon einer auf zu lachen · Geraeusche: Lachen ebbt ab

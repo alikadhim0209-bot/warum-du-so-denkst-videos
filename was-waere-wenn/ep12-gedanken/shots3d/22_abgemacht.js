@@ -10,7 +10,7 @@ module.exports = (S, X) => {
   const FA = n => ({ fahrt: 'festplatz_' + n, amb: [1, .94, .86] }), PA = [-7.7, -7.4], BE = [-7.55, -5.9], TIEF = 1.12;
   const BROT = [.16, .36, 'grip', 0, 'front', undefined, .62], LOCKER = [.22, .92, 'relax'], HAELT = { L: BROT, R: LOCKER }, HOCH = [.16, .22, 'grip', 0, 'front', undefined, .66];
   X.EMO.papa_still = { eyes: 'closed', brow: [0, 0], mouth: 'flat' }; // Lider gesenkt, Mund gerade
-  const papa = (k, o = {}) => { const { kipp = 0, ...r } = o; return H.papa(k, { welt: PA, zu: r.blick === undefined ? BE : undefined, tief: TIEF, hold: { L: { p: 'fest_brot', biss: 1, kipp: H.wert(k, kipp) } }, arms: HAELT, pitch: .7, look: [0, 1], emo: 'papa_still', ...r }); };
+  const papa = (k, o = {}) => { const { kipp = 0, ...r } = o; return FE.papa(k, { welt: PA, zu: r.blick === undefined ? BE : undefined, tief: TIEF, hold: { L: { p: 'fest_brot', biss: 1, kipp: H.wert(k, kipp) } }, arms: HAELT, pitch: .7, look: [0, 1], emo: 'papa_still', ...r }); };
   const BA = BUILDS[C.becker.build].arm, becker = (k, o = {}) => { const { lang = 0, ...r } = o, l = 1 + .4 * H.wert(k, lang); return H.A(k, 'becker', BE, { zu: r.blick === undefined ? PA : undefined, emo: 'curious', sp: { dims: { arm: BA.map(q => q * l) } }, ...r }); }; // lang 0..1: Arm streckt sich beim Zeigen
   const baer = (k, o = {}) => FE.baer(k, { welt: [-6.3 - .28 * k.t, 17], h: 3, heb: 3.1 + .12 * Math.sin(k.t * 1.3), kipp: 4 * Math.sin(k.t * .9), ...o });
   // Die Leute: immer zwei stecken die Koepfe zusammen, der Rest sieht zum Baeren
@@ -20,7 +20,7 @@ module.exports = (S, X) => {
   // ===== Z1 =====
   // 1 Koerper: Becker kommt die letzten Schritte angelaufen, bleibt stehen, dreht sich halb zum Mais; Papa kaut, dreht sich nicht · Haende: ihr Arm schiesst schraeg nach oben hinten; seine haelt das Broetchen · Gesicht: sie fassungslos, er Schirm, Blick auf ihre Schuhe
   //   neu: Fingerzeig · Geraeusche: Schritte im Gras, Kauen, Stoff
-  S(1, 'festplatz_c', FA('c_zwei'), k => { const h = k.w('Haben'), d = k.w('oben') - .22; k.weg([0, 1, 'lin']); k.hand(3); platz(k); k.sfx('schritte_gras', 0, .55, { dauer: 1.0 }); k.sfx('munch', .1, .35, { dauer: .9 }); k.sfx('stoff', d - .15, .4);
+  S(1, 'festplatz_c', FA('c_zwei'), k => { const h = k.w('Haben'), d = k.w('oben') - .22; k.weg([0, 1, 'lin']); k.hand(3); platz(k); k.sfx('tuscheln', 0, .35, { dauer: k.d }); k.sfx('schritte_gras', 0, .55, { dauer: 1.0 }); k.sfx('munch', .1, .35, { dauer: .9 }); k.sfx('stoff', d - .15, .4);
     leute(k); papa(k, { squash: k.t < 1.5 ? .012 * Math.sin(k.t * 13) : 0, kipp: 3 * Math.sin(k.t * 1.6), pitch: [[0, .6], [1.0, .6], [1.5, .85]] });
     becker(k, { welt: [[0, -7.35, -4.85], [.95, ...BE, 'aus']], blick: [[d - .4, -92], [d + .3, 2]], kopf: [[d - .4, 0], [d + .15, 34], [d + .3, 34], [d + .68, -56]], lang: [[d - .2, 0], [d + .15, 1]], legs: [[0, 'walk'], [.95, 'stand']], emo: [[0, 'surprised'], [d + .3, 'curious']], lean: [[h, 4], [d, -4]], arms: [[0, 'walk'], [.95, { L: [.42, .52, 'palm'], R: [.42, .55, 'palm'] }], [d - .15, { L: [.34, .5, 'palm'], R: [.72, -.66, 'point'] }]] }); FE.weiss(k, .1, { von: [2100, -100], r: 1500 }); FE.lichter(k, 24); });
   // ===== Z2 =====
@@ -75,6 +75,6 @@ module.exports = (S, X) => {
       for (let i = 0; i < 70; i++) { const b = Math.floor(rnd(i) * 5), x = ((b * 15 + (rnd(i + 3) - .5) * 17 + k.wt * 1.1) - 34) * m, y = (-[14, 27, 18, 33, 22][b] + (rnd(i + 9) - .5) * 8) * m, r = (3.5 + 4 * rnd(i + 5)) * m; c.save(); c.translate(x, y); c.scale(1.7, .75); const g = c.createRadialGradient(0, 0, 0, 0, 0, r), f = blitz > .01 ? `${46 + 34 * blitz | 0},${50 + 36 * blitz | 0},${92 + 46 * blitz | 0}` : '46,50,92'; g.addColorStop(0, `rgba(${f},.5)`); g.addColorStop(.6, `rgba(${f},.28)`); g.addColorStop(1, `rgba(${f},0)`); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore(); } }); });
   // 9 Koerper: Papa geht zur Maschine, bleibt stehen, Kopf halb zum Mais (nie nach oben), geht weiter; Becker sieht ihm nach · Haende: das angebissene Broetchen nimmt er mit · neu: er bleibt eine Sekunde stehen · Geraeusche: Schritte, Stille, Schritte
   S([6, 'Danach'], 'festplatz_c', FA('c_weg'), k => { k.weg([0, .5, 'lin']); k.hand(2.5); platz(k, .06); const h = .75, w = 1.72; k.sfx('schritte_gras', 0, .5, { dauer: h }); k.sfx('schritte_gras', w, .4, { dauer: k.d - w });
-    baer(k, { welt: [-9.1 - .15 * k.t, 18] }); papa(k, { welt: [[0, -7.6, -3.75], [h, -8.05, -2.95, 'lin'], [w, -8.05, -2.95], [k.d, -8.5, -2.15, 'lin']], blick: 118, kopf: [[h - .2, 0], [h + .3, 48], [w - .35, 48], [w + .1, 0]], legs: [[0, 'walk'], [h, 'stand'], [w, 'walk']], arms: { L: [.46, .42, 'grip', 0, 'front', undefined, .5], R: LOCKER } });
+    baer(k, { welt: [-9.1 - .15 * k.t, 18] }); papa(k, { welt: [[0, -7.6, -3.75], [h, -8.05, -2.95, 'lin'], [w, -8.05, -2.95], [k.d, -8.5, -2.15, 'lin']], blick: 118, kopf: [[h - .2, 0], [h + .3, -48], [w - .35, -48], [w + .1, 0]], legs: [[0, 'walk'], [h, 'stand'], [w, 'walk']], arms: { L: [.46, .42, 'grip', 0, 'front', undefined, .5], R: LOCKER } });
     becker(k, { blick: 95, emo: 'curious', arms: { L: LOCKER, R: LOCKER } }); FE.lichter(k, 20); });
 };

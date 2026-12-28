@@ -44,6 +44,15 @@ module.exports = (X, H) => {
     const hl = z.handL, hr = z.handR, b = Math.max(Math.hypot(hr[0] - hl[0], hr[1] - hl[1]), n * .16), mx = (hl[0] + hr[0]) / 2, my = (hl[1] + hr[1]) / 2; c.save(); c.translate(mx, my - n * .15); c.rotate(.07 + .03 * Math.sin(k.t * 2.3)); FE.zeichnung(c, n * .38 / 100); c.restore();
     for (const [x, y, w] of [[mx + n * .135, my - n * .03, -.25], [mx - n * .05, my + n * .035, 1.2]]) { c.save(); c.translate(x, y); c.rotate(w); shape(c, ell(0, 0, n * .034, n * .02), '#e8a877', { lw: n * .01, sh: false }); c.restore(); }
     k.ctx = g; k.q3 = q3; k.zb = zb; return z; };
+  // FE.papa(k, o)   wie H.papa, aber der Schirm folgt der wirklichen Drehung (welt + blick/zu): von der Seite ragt er nach vorn, von hinten verdeckt ihn der Kopf
+  const { stand, drehung } = require('../../engine/fahrt.js');
+  const muetze = (c, d, tief, f = '#3f8a4e') => { const w = d * Math.PI / 180, sx = Math.sin(w), cx = Math.cos(w), t = tief * (cx > 0 ? 1 : 1 + .55 * cx), H0 = -62; c.save(); c.translate(0, 62 * t);
+    const schirm = () => shape(c, g => { const m = sx * 128, b = 150 - Math.abs(sx) * 38; g.moveTo(m - b, H0); g.bezierCurveTo(m - b * .95, 12, m + b * .95, 12, m + b, H0); g.quadraticCurveTo(m, -30, m - b, H0); g.closePath(); }, '#357544', { shW: 16 });
+    if (cx <= .02) { c.save(); c.beginPath(); c.rect(-600, -600, 1200, 1200); c.ellipse(0, -62 * t, 153, 153, 0, 0, 7); c.clip('evenodd'); schirm(); c.restore(); }
+    shape(c, g => { g.moveTo(-164, -58); g.bezierCurveTo(-166, -292, 166, -292, 164, -58); g.quadraticCurveTo(0, -34, -164, -58); g.closePath(); }, f, { shW: 24 });
+    for (const l of [-120, -60, 0, 60, 120, 180]) { const q = w + l * Math.PI / 180, x = Math.sin(q); if (Math.cos(q) > .1) line(c, [[sx * 20, -230], [x * 122, -178], [x * 158, -60]], 4, '#2f6a3c'); } shape(c, ell(sx * 20, -233, 14, 8), f, { lw: 6, sh: false });
+    if (cx > .02) schirm(); c.restore(); };
+  FE.papa = (k, o = {}) => { const { tief = .95, wer = 'papa', ...r } = o, p = stand(k, r, k.t, 1.5), d = wert(k, drehung(k, r, p, k.t), 0) + wert(k, r.kopf, 0); return k.actor(wer, { ruhig: true, ...r, sp: { hat: undefined, ...(r.sp || {}) }, overHead: c => { muetze(c, d, wert(k, tief)); if (r.overHead) r.overHead(c); } }); };
   FE.papabild = (k, o) => { const h = wert(k, o.h, 20), heb = wert(k, o.heb, 0), p = k.p3(...o.welt), al = wert(k, o.alpha, 1); if (al < .01) return; k.draw(c => schein(c, p.x, p.y - (heb + h * .5) * p.ppm, Math.min(2600, h * p.ppm * 1.0), '215,232,255', .5 * al)); return FE.inWelt(k, o.welt, c => eigen(() => rand(c, 16 * wert(k, o.rand, 1), g => { g.save(); g.translate(0, -heb * 400); const z = bildMalen(k, g, h * 400 / 1.78, o); g.restore(); return z; })), { alpha: al }); };
   FE.papabildBei = (k, x, y, ppm, o = {}) => { let z; k.draw(c => { c.translate(x, y); z = eigen(() => rand(c, 16 * wert(k, o.rand, 1), g => bildMalen(k, g, ppm, o))); }); return z; };
 
