@@ -5,7 +5,32 @@ Der Kulissenname in der Engine ist `e15_klein_<fahrt>`, z. B. `{ fahrt: 'e15_kle
 
 **Alle Koordinaten stehen auch als Anker in `fahrt.json`.** Fensterscheiben: Anker `scheibe1_lu`, `_ru`, `_ro`, `_lo` (links unten, rechts unten, rechts oben, links oben, von innen gesehen), Zählung unten links, unten rechts, oben links, oben rechts. Tropfen dort malen. Draußen steht überall der blaue Strich 2,70 m über der Straße.
 
-@@SCHEIBEN@@
+| Ansicht | Scheibe | links unten | rechts oben |
+|---|---|---|---|
+| haustuer (rechts neben der Tür) | `scheibe1` | (0,85, 0,13, 0,99) | (1,21, 0,13, 1,48) |
+| haustuer (rechts neben der Tür) | `scheibe2` | (0,85, 0,13, 1,52) | (1,21, 0,13, 2,00) |
+| geburtstag, geburtstagr | `scheibe1` | (0,50, 2,03, 0,93) | (1,11, 2,03, 1,74) |
+| geburtstag, geburtstagr | `scheibe2` | (1,25, 2,03, 0,93) | (1,86, 2,03, 1,74) |
+| geburtstag, geburtstagr | `scheibe3` | (0,50, 2,03, 1,79) | (1,11, 2,03, 2,13) |
+| geburtstag, geburtstagr | `scheibe4` | (1,25, 2,03, 1,79) | (1,86, 2,03, 2,13) |
+| feuerzimmer | `scheibe1` | (−1,20, 0,06, 0,96) | (−0,69, 0,06, 1,70) |
+| feuerzimmer | `scheibe2` | (−0,55, 0,06, 0,96) | (−0,04, 0,06, 1,70) |
+| feuerzimmer | `scheibe3` | (−1,20, 0,06, 1,74) | (−0,69, 0,06, 2,06) |
+| feuerzimmer | `scheibe4` | (−0,55, 0,06, 1,74) | (−0,04, 0,06, 2,06) |
+| rathaus | `fenster1_scheibe1` | (−3,25, 2,46, 1,02) | (−2,77, 2,46, 2,28) |
+| rathaus | `fenster1_scheibe2` | (−2,63, 2,46, 1,02) | (−2,15, 2,46, 2,28) |
+| rathaus | `fenster1_scheibe3` | (−3,25, 2,46, 2,33) | (−2,77, 2,46, 2,88) |
+| rathaus | `fenster1_scheibe4` | (−2,63, 2,46, 2,33) | (−2,15, 2,46, 2,88) |
+| rathaus | `fenster2_scheibe1` | (−0,56, 2,46, 1,02) | (−0,07, 2,46, 2,28) |
+| rathaus | `fenster2_scheibe2` | (0,07, 2,46, 1,02) | (0,56, 2,46, 2,28) |
+| rathaus | `fenster2_scheibe3` | (−0,56, 2,46, 2,33) | (−0,07, 2,46, 2,88) |
+| rathaus | `fenster2_scheibe4` | (0,07, 2,46, 2,33) | (0,56, 2,46, 2,88) |
+| rathaus | `fenster3_scheibe1` | (2,15, 2,46, 1,02) | (2,63, 2,46, 2,28) |
+| rathaus | `fenster3_scheibe2` | (2,77, 2,46, 1,02) | (3,25, 2,46, 2,28) |
+| rathaus | `fenster3_scheibe3` | (2,15, 2,46, 2,33) | (2,63, 2,46, 2,88) |
+| rathaus | `fenster3_scheibe4` | (2,77, 2,46, 2,33) | (3,25, 2,46, 2,88) |
+
+Alle Scheiben sind senkrecht und rechteckig (y gleich), die anderen beiden Ecken ergeben sich daraus. Dazu im Türblatt der Haustür Milchglas x ±0,19, z 1,30…1,84.
 
 ## haustuer (Kap. 03, Z2)
 Regenmorgen. Flur x −1,35…1,5, y −5…0, Tür in der Wand y 0, Innenseite schaut nach −y.

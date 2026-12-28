@@ -218,6 +218,8 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
     H_ = {'r': [(0, '#c3ccd2'), (.4, '#a3b0ba'), (1, '#8593a0')], 't': [(0, '#eef4f6'), (.35, '#c5dff0'), (1, '#8fbfe4')], 'g': [(0, '#ccd2d6'), (.4, '#aab4bc'), (1, '#8a96a2')]}[zeit]
     r = random.Random(seed); W = welt(x, y, z, rot); st = z + boden + 2.7 if False else boden + 2.7
 
+    GL = {'r': .8, 't': .95, 'g': .8}[zeit]                              # Eigenleuchten draussen, gleicht den hellen Innenraum aus
+
     def f():
         himmel(0, weit + 14, 60, 24, H_, {'r': .95, 't': 1.05, 'g': .95}[zeit], -3)
         k = K('nass'); p = _pos(k); w = k.rampe(k.rauschen(.9, 5), (.42, 1.), (.56, 0.)) if zeit != 't' else None
@@ -229,8 +231,18 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
             kiste(0, q, boden, 40, 1.6, .1, g, .01)
         if weit >= 12:                                                    # Vorgaerten mit Hecke und Baeumen auf beiden Seiten
             ra = flausch('#6f9a4e', '#4f7a38', 9, .1); kiste(0, 1.75, boden, 40, 3.3, .07, ra, 0); kiste(0, weit - 2.2, boden, 40, 4.4, .07, ra, 0)
-            bau(lambda: (bl.hedge(-9, 3.1, 9, 3.1, .75, .5, '#4f8a44'), bl.hedge(-19, weit - 4.1, 19, weit - 4.1, .7, .5, '#5a8f4a'), [bl.tree(x_, weit - 2.3, h_, c_) for x_, h_, c_ in ((-15.5, 4.2, '#5f9a44'), (-7.6, 3.6, '#7aa84a'), (-1.4, 3.1, '#5f9a44'), (6.4, 4.0, '#4f8a44'), (13., 3.4, '#7aa84a'))]), 0, 0, boden)
-        u = -13. if weit < 12 else -20.; GL = {'r': .8, 't': .95, 'g': .8}[zeit]
+            gr = bau(lambda: (bl.hedge(-9, 3.1, 9, 3.1, .75, .5, '#4f8a44'), bl.hedge(-19, weit - 4.1, 19, weit - 4.1, .7, .5, '#5a8f4a'), [bl.tree(x_, weit - 2.3, h_, c_) for x_, h_, c_ in ((-15.5, 4.2, '#5f9a44'), (-7.6, 3.6, '#7aa84a'), (-1.4, 3.1, '#5f9a44'), (6.4, 4.0, '#4f8a44'), (13., 3.4, '#7aa84a'))]), 0, 0, boden)
+            for o in gr:                                                   # Laub nicht schwarz absaufen lassen
+                for m_ in o.data.materials:
+                    b_ = m_.node_tree.nodes.get('Principled BSDF')
+                    if not b_.inputs['Emission Strength'].default_value:
+                        n_ = b_.inputs['Base Color']
+                        if n_.is_linked:
+                            m_.node_tree.links.new(n_.links[0].from_socket, b_.inputs['Emission Color'])
+                        else:
+                            b_.inputs['Emission Color'].default_value = n_.default_value
+                        b_.inputs['Emission Strength'].default_value = GL * .55
+        u = -13. if weit < 12 else -20.
         cols = ['#d9b98a', '#b8c4b4', '#d8a88c', '#c9c2b0', '#c98f7a', '#a9b8c4', '#e0cfa8']; r.shuffle(cols); i = 0
         while u < (13 if weit < 12 else 20):
             b = r.uniform(4.2, 5.8); h = r.choice((5.6, 6.0, 6.4)); c = cols[i % len(cols)]; i += 1
