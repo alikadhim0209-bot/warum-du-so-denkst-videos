@@ -278,6 +278,12 @@ Vor jedem Film die gemeinsame Fehlerliste lesen und Passendes in den Plan schrei
 - Radscheiben, Hüte und andere dünne Schalen von beiden Seiten sichtbar bauen (`side: DoubleSide` oder echte Dicke). Räder stecken im Schlamm, wenn der Text es sagt.
 - Ziehen heißt: Das Gezogene bewegt sich sichtbar, alle Hände liegen auf der Seillinie.
 
+- Stoff in der Hand: von Anfang an als geknüllter Bausch mit Fingerdellen, in Kontrastfarbe zur Kleidung dahinter. Nie als flaches Rechteck.
+- Spritzer: feine, durchsichtige Teilchen, wenig Tempo zur Kamera, nach 0,4 s verblasst.
+- Bei jedem Gerät fragen, womit man es verwechseln kann, und Griff und Form danach wählen.
+- Papier: echter, neutraler Text, Rückseite fast leer, Blatt undurchsichtig und unter dem Kinn.
+- Gefäße und Pinsel eine Handbreit neben dem Gesicht führen. Farbspur als Maske aus dem Weg des Pinsels.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 
@@ -288,3 +294,12 @@ Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offe
 
 ## Stadt und Nacht (wo es zur Szene passt)
 Häuser mit Fensterrahmen, Simsen, Rohren und Dachkanten (`InstancedMesh`). Nachts leuchten nur manche Fenster, warm und kalt gemischt. Laternen und Scheinwerfer bekommen weiche Lichtkegel im Dunst. Regen als kurze Streifen an der Kamera vorbei, Ringe und Spiegellicht in Pfützen. Feste Zufallszahl, damit nichts flackert.
+
+## Hautfarbe (für alle neuen Filme mit Menschen)
+- Haut ist warm und lebendig: nicht grau, nicht orange, nicht wie Plastik. Wangen, Nase, Ohren und Finger nur leicht rötlicher, weicher Übergang, keine Flecken.
+- Das regelt `engine/haut.js` seit dem 28.12. selbst: neue wärmere Töne, sanftere Röte, und `treu` (Vorgabe .55): blaues Licht entfärbt die Haut kaum noch, Lampenlicht färbt sie weniger orange. Soll jemand absichtlich blau oder grün leuchten: `m.hautMat.userData.haut.uTreu.value=.1`.
+- Trotzdem vor dem Rechnen ein Probebild mit Gesicht und Hand bei Tag und bei Nacht ansehen. Gesicht, Hals und Hände haben denselben Ton.
+- Verschiedene Hauttöne nehmen (Namen in `HAUT`), jeder natürlich.
+
+## Sagen, welcher Film gemeint ist (Regel 20)
+- Jede Meldung und Frage beginnt mit: Film: „Titel“ (Kanal, kurz oder lang). Dann „Darum geht es: …“, dann die Frage, dann ein Rat. Nie nur eine Nummer.
