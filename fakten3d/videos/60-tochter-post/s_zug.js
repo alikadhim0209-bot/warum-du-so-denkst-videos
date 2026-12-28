@@ -3,7 +3,7 @@ import {T,V,kf,lerp,clamp,stufe,feder,zufall} from 'fakten3d';import * as W from
 import {s1,mix,kamBahn,mf,PI,sin,cos,abs,exp} from './leute.js';import {tagHaengt,knopf} from './s_raum1.js';
 const {ZW,WB,BO,HK}=Z,G=Z.FE;
 export const winter=(b,o={})=>{W.himmelswelt(b,{art:'winter',oben:'#8fa3b8',mitte:'#b9c6d2',unten:'#dfe0dd',sf:'#ffe6c8',st:2.1,um:.72,sonne:[.45,.62,.55],nebelWeite:60,nebelfarbe:'#d2d9df',weite:4.2,ziel:[1,1,-4.2],...o})};
-const s13={name:'13_abfahrt',ab:{satz:14},bau(b){winter(b);const w=Z.wagen(b,{tuer:0});w.g.position.set(-.60,0,ZW);Z.bahnsteig(b);Z.gleis(b,ZW,{l:26});b.schneefall({staerke:.7,weite:4});b.aufheller(.7,'#ffe9d2');
+const s13={name:'13_abfahrt',ab:{satz:14},bau(b){winter(b);const w=Z.wagen(b,{tuer:0,schrift:{x:1.250,y:2.05,breite:.55}});w.g.position.set(-.60,0,ZW);Z.bahnsteig(b);Z.gleis(b,ZW,{l:26});b.schneefall({staerke:.7,weite:4});b.aufheller(.7,'#ffe9d2');
   N.schneeflaeche(b,{mitte:[4,ZW-22],B:40,L:20,nx:60,nz:40,h:(x,z)=>-1.0+.5*W.fbm(x*.1,z*.1,2)+1.6*clamp((ZW-8-z)/20)});N.tannen(b,Array.from({length:44},(_,i)=>[lerp(-16,34,zufall(i,1)),-1.0,ZW-9-18*zufall(i,2),.8+.6*zufall(i,3)]),{value:1});
   const M=L.may(b),P=L.leo(b),A=L.mama(b),tag=D.schild(b,{stempel:true}),za=.30,weg=t=>{const q=Math.max(0,t-za);return .085*q*q};// gleichmäßig beschleunigt
   Z.dampfwolken(b,{n:46,ort:(i,t)=>[lerp(-1.0,5.6,zufall(i,1)),-.55,ZW+WB+.15],st:t=>.55+.55*s1(t,.2,.9),wind:[-.35,0,.55],gross:1.0,steig:.62,leben:2.8});

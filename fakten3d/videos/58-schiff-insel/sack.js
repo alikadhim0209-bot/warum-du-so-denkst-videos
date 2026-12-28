@@ -25,16 +25,3 @@ export function sack(b,{spitze=false,eltern,saat=1}={}){const g=new T.Group();(e
   g.setze();g.kordel(0);
   // Kanal-Zeichen (Regel 21): Schablonendruck auf dem Bauch, unter der Kordel
   aufGeo(m,'ali-clips',{breite:.28,stil:'schablone',pos:[.004,.155,0],tiefe:.16});return g}
-
-// Der leere Sack, über einen Unterarm gelegt: flacher Schlauch, vorn hängt der Boden mit dem Zeichen, hinten die Öffnung mit der Kordel
-export function leersack(b,{r=.052,vorn=.40,hinten=.20,breit=.33}={}){const g=new T.Group();b.s.add(g);const NA=88,NV=64,th=.008,R=r+th,LG=vorn+PI*R+hinten,P=[],U=[],I=[];
-  for(let j=0;j<=NV;j++){const l=j/NV*LG;let y,z,ny,nz;if(l<vorn){y=l-vorn;z=R;ny=0;nz=1}else if(l<vorn+PI*R){const a=(l-vorn)/R;y=R*sin(a);z=R*cos(a);ny=sin(a);nz=cos(a)}else{y=-(l-vorn-PI*R);z=-R;ny=0;nz=-1}
-    const tief=clamp(-y/vorn),saum=clamp(Math.min(l,LG-l)/.016),w=breit*lerp(.80,1.0,pow(tief,.7))*(.965+.035*Math.sqrt(saum));
-    for(let i=0;i<=NA;i++){const a=i/NA*2*PI,c=cos(a),s=sin(a),x=Math.sign(c)*pow(abs(c),.45)*w/2,d=Math.sign(s)*pow(abs(s),.6)*th*(.12+.88*Math.sqrt(saum));const f=(.015*sin(x*33+.9+y*2.6)+.007*sin(x*66-y*7+.4))*lerp(1,.62,tief)*(nz>=0?1:.6)+.014*sin(clamp(tief)*PI)*(nz>0?1:0)-(nz>=0?.030*pow(abs(2*x/breit),2.4)*tief:0);const o=d+f;P.push(x+.010*sin(y*9),y+ny*o-.012*tief*cos(x*17+.5)-.006*tief*sin(x*41),z+nz*o);U.push(i/NA*breit*2,l)}}
-  for(let j=0;j<NV;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;I.push(a,a+NA+2,a+1,a,a+NA+1,a+NA+2)}
-  const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(P,3));ge.setAttribute('uv',new T.Float32BufferAttribute(U,2));ge.setIndex(I);ge.computeVertexNormals();const mt=b.stoff('leinen',{farbe:'#cdb588'});mt.side=T.DoubleSide;const m=new T.Mesh(ge,mt);m.castShadow=m.receiveShadow=true;g.add(m);
-  const KO=new T.Group();g.add(KO);const km=new T.MeshStandardMaterial({color:ROTK,roughness:.82});[[.122,.17],[.112,.215]].forEach(([x,l],i)=>{const k=new T.CatmullRomCurve3([V(x-.01,-.02,-R-.012),V(x,R+.012,0),V(x+.004,-.01,R+.022),V(x+.006+.01*i,-l*.6,R+.026),V(x+.004+.014*i,-l,R+.024)]);const o=new T.Mesh(new T.TubeGeometry(k,40,.0050,8),km);o.castShadow=true;KO.add(o);const q=new T.Mesh(new T.SphereGeometry(.0125,12,10),km);q.scale.y=1.5;q.position.set(x+.004+.014*i,-l-.012,R+.024);q.castShadow=true;KO.add(q)});
-  aufGeo(m,'ali-clips',{breite:.28,stil:'schablone',pos:[-.012,-vorn+.155,0],tiefe:.12});
-  const Q=ge.attributes.position,P0=Float32Array.from(P);
-  // E = Ellbogen, H = Handgelenk (Welt), pend = Pendelwinkel
-  g.haenge=(E,H,pend=0,u=.66)=>{const a=E.clone().sub(H),st=Math.atan2(a.y,Math.hypot(a.x,a.z));a.y=0;a.normalize();const z=a.clone().cross(V(0,1,0));g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(a,V(0,1,0),z)).multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),pend));/* oben folgt der Stoff der Schräge des Arms, unten hängt er lotrecht */const k=Math.tan(st);for(let i=0;i<Q.count;i++){const y=P0[i*3+1],f=clamp(1+y/(vorn*.55));Q.setY(i,y+P0[i*3]*k*(.12+.88*f*f*(3-2*f)))}Q.needsUpdate=true;KO.position.y=.115*k;g.position.copy(H).lerp(E,u)};return g}

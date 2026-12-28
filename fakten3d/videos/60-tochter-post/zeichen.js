@@ -7,7 +7,7 @@ export function kistchen(b,{pos=[0,0,0],rot=0,eltern}={}){const G=new T.Group();
   W.requisit(B=>{B.q(ZB-.004,.012,ZT2-.004,d,[0,0,0],null,{r:.002});for(const x of [-1,1])B.q(.012,ZH2-.012,ZT2-.024,s,[x*(ZB/2-.006),.006,0],null,{r:.002});B.q(ZB,ZH2-.012,.012,s,[0,.004,-ZT2/2+.006],null,{r:.002});for(let i=0;i<2;i++)B.q(ZB+.006,.012,ZT2/2-.001,s,[0,ZH2-.012,(i-.5)*(ZT2/2+.002)],null,{r:.003,streu:.10});for(const x of [-1,1])for(const y of [.022,.128])B.kug(.0032,'eisen:#4a4640',[x*(ZB/2-.008),y,ZT2/2+.0008],{seg:8,ringe:5})})(b,{eltern:G});
   const v=W.requisit(B=>B.q(ZB,ZH2-.013,.012,f,[0,.004,ZT2/2-.006],null,{r:.002}))(b,{eltern:G});aufGeo(v,K,{breite:.298,stil:'schablone'});G.front=v;return G}
 // Aufschrift am Postwagen zwischen Tür und Fenster, auf die Bretter gemalt
-export const wagenSchrift=(g,z)=>aufGeo(g,K,{breite:.86,stil:'gemalt',farbe:'#ecdcae',pos:[1.08,1.77,z]});
+export const wagenSchrift=(g,z,{x=1.08,y=1.77,breite=.86}={})=>aufGeo(g,K,{breite,stil:'gemalt',farbe:'#ecdcae',pos:[x,y,z]});
 // Emailleschild; pos = Punkt auf der Fläche
 export const schildEmaille=(eltern,breite,pos,rot)=>marke(K,{breite,stil:'emaille',pos,rot,eltern});
 // Geschnitztes Holzschild an der Haustür
