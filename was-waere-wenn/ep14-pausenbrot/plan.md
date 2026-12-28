@@ -39,5 +39,5 @@ Papa geht um 5:00 aus dem Haus, das Brot kommt um 6:00. Fr nachmittags kommt er 
 - **muellmann**: orange Latzhose, Handschuhe, unverwüstlich gründlich. **amt**: grauer Anzug, Maßband, Klemmbrett, Dienstausweis. Klasse: 28 Kinder. **oma** nur am Telefon (Strickzeug im Bildausschnitt).
 
 ## Was früh nebenbei auftaucht und später zählt
-- Der Daumenabdruck (01) · die Uhr über der Haustür, immer genau (01, 07, 10) · Papas Fahrplan am Kühlschrank, die Linie „Gartenweg 6:00“ ist neu eingekreist (02, 08) · Omas Paket (06 → 11) · das Schild im Bus (09) · „Knack“ (05, 07, 11).
+- Der Daumenabdruck (01) · die Uhr über der Haustür, immer genau (01, 07, 10) · Papas Fahrplan am Kühlschrank, in 02 ohne Kreis, in 08 ist „Gartenweg 6:00“ neu eingekreist · Omas Paket (06 → 11) · das Schild im Bus (09) · „Knack“ (05, 07, 11).
 - **Leitbild „Lecker“:** Papa mit der leeren Dose links, DU rechts, gleicher Bildaufbau in 02, 05, 07. In 10 steht DU links und Papa rechts.
