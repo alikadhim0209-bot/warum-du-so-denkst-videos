@@ -596,7 +596,7 @@ def waescheleine():
 # ---------- Geruempel ----------
 def schlitten():
     """Alter Rodel, steht hochkant, Schauseite -y, 1.1 hoch."""
-    m, k = mat('#b5773f', .6, wood=True), mat('#c8433a', .5)
+    m, k = mat('#b5773f', .6, wood=True), mat('#c98746', .5, wood=True)
     for s in (-1, 1):
         tube(weich([(s * .16, -.2, .016), (s * .16, -.24, .25), (s * .16, -.24, .8), (s * .16, -.18, 1.0), (s * .16, -.06, 1.12), (s * .15, .02, 1.06)], 8), .016, k)
         for z in (.2, .5, .8):
@@ -614,14 +614,14 @@ def stehlampe():
 
 
 def schlauchboot():
-    """Zusammengerollt: dicke Rolle in Gelb und Blau, laengs x, 1.05 lang, mit Seil."""
+    """Zusammengerollt: dicke Rolle in Orange und Beige wie im Flur (e16_haus), laengs x, 1.05 lang, mit Seil."""
     V, n = [], 150
     for i in range(25):
         x = -.52 + 1.04 * i / 24
         for j in range(n):
             a = j / n * 6.283 * 3.2; r = .235 - .062 * a / 6.283 + .012 * mn.noise(Vector((x * 5, a * 2, 2))); e = 1 - .1 * abs(x / .52) ** 6
             V.append((x + .02 * math.sin(a * 2 + 1), math.cos(a) * r * e, .245 + math.sin(a) * r * e * .94))
-    o = A.netz(V, [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(24) for j in range(n - 1)], [mat('#f2b52c', .4, noise=.08), mat('#2f78b8', .4, noise=.08)], True, idx=[1 if i in (3, 4, 5, 18, 19, 20) else 0 for i in range(24) for j in range(n - 1)], name='schlauchboot')
+    o = A.netz(V, [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(24) for j in range(n - 1)], [mat('#f2903c', .4, noise=.08), mat('#e0dccb', .4, noise=.08)], True, idx=[1 if i in (3, 4, 5, 18, 19, 20) else 0 for i in range(24) for j in range(n - 1)], name='schlauchboot')
     q = o.modifiers.new('s', 'SOLIDIFY'); q.thickness = .035
     for x in (-.2, .22):
         A.ring(x, 0, .245, .245, .011, '#f7ead0', 'x', 40)

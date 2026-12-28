@@ -54,8 +54,36 @@ elif ANSICHT == 'd':
 if ANSICHT == 'v':
     _F('k06_haustuer', *zug((1.3, -2.95, 1.5), (1.42, -6.6, 1.12), (1.31, -3.15, 1.49), (1.43, -6.6, 1.1), 25, 2), puppen=[P(MAMA, 1.75, -6.0), P((1.84, '#b0492f'), 1.05, -5.7)])
     _F('k06_oma', *zug((.85, -2.7, 1.42), (1.42, 0, 1.1), (.92, -2.5, 1.42), (1.42, 0, 1.12), 29, 2), puppen=[P((1.58, '#3f9360'), 1.45, .1)])
-# ==================== Kapitel 05 schlauchboot (Flur voll, v) ====================
-if ANSICHT == 'v':
-    _F('k05_voll', *zug((.3, -.35, 1.6), (-.25, -4.0, .95), (.2, -.6, 1.58), (-.3, -4.0, .95), 20, 2), puppen=[P(PA, -1.5, -2.9), P(MAMA, .45, -2.5)])
-    _F('k05_papa', *zug((-.35, -1.0, 1.45), (-1.45, -2.9, 1.18), (-.45, -1.15, 1.42), (-1.45, -2.9, 1.2), 28, 2), puppen=[P(PA, -1.5, -2.9)])
-    _F('k05_dir', *zug((.75, -.45, 1.45), (-.75, -2.7, 1.12), (.65, -.6, 1.43), (-.75, -2.7, 1.14), 25, 2), puppen=[P(PA, -1.5, -2.9), P(MAMA, .05, -1.9)])
+# ==================== Kapitel 05 schlauchboot (Flur voll, v): Freitag ist es noch viel voller. Eigene Sachen, nur in diesen Fahrten sichtbar; das Boot steht hier hoeher und quer ====================
+if ANSICHT == 'v' and any('k05_' in w for w in sys.argv):
+    _vorher = set(bpy.data.objects)
+    _K = lambda x, y, w, d, h, rot=0, z=0, **k: bau(lambda: karton(w, d, h, **k), x, y, z, rot)
+    def _koffer(c, b=.62, h=.2, d=.42):
+        box(0, 0, 0, b, d, h, mat(c, .6, noise=.12, bump=.1), .03); m = mat('#e0b878', .6)
+        for s in (-1, 1):
+            box(s * b * .3, 0, -.001, .05, d + .008, h + .006, m, .004)
+        box(0, -d / 2 - .01, h * .42, .14, .03, .02, '#5a3a28', .008)
+    with grp('k05'):
+        # Boot quer vor Papa, auf drei Kartons; Papa ist bis zur Brust dahinter, nur Kopf und Arme frei. Oberkante z 1.16
+        _K(-1.6, -2.5, .5, .4, .2, 6); _K(-1.03, -2.46, .5, .42, .21, -5, c='#d3a56a'); _K(-.46, -2.48, .5, .4, .2, 8, c='#c08a52')
+        bau(lambda: bau(schlauchboot, 0, 0, 0, 0), -1.02, -2.5, .2 + .48, -6, kipp=(80, 0))
+        # Turm rechts von ihm (im Bild links), Turm links an der Wand
+        _K(-.16, -3.05, .58, .5, .5, 7, zeichen=1); _K(-.18, -3.07, .5, .44, .42, -10, .5, c='#d3a56a', zeichen=2); bau(lambda: _koffer('#4f7f8f'), -.16, -3.05, .92, 12); bau(lambda: _koffer('#a8502f', .5), -.18, -3.05, 1.125, -9)
+        _K(-1.66, -3.35, .42, .5, .55, -4); _K(-1.66, -3.33, .4, .44, .45, 5, .55, c='#c08a52', zeichen=0); _K(-1.68, -3.33, .34, .36, .3, -8, 1.0, c='#d3a56a')
+        # Vordergrund links im Bild, angeschnitten (x > 1.4: sieht keine Kamera aus 06 bis 11)
+        _K(1.72, -1.78, .6, .55, .52, 5, zeichen=2); _K(1.7, -1.8, .52, .48, .42, -9, .52, c='#d3a56a', zeichen=1); bau(lambda: _koffer('#d9a03a', .56), 1.7, -1.78, .94, 14); bau(lambda: _koffer('#3f8f86', .5), 1.7, -1.78, 1.145, -6)
+        # flach auf dem Boden, unter .35 (steht in 06 bis 11 unter der Bildkante)
+        bau(lambda: _koffer('#8a3f3a', .62, .17), -.32, -1.86, 0, 24); bau(lambda: _koffer('#d9a03a', .5, .15), -.3, -1.84, .175, 6); _K(-1.02, -1.78, .5, .42, .3, -16, offen=True, c='#c08a52'); _K(.3, -3.2, .44, .36, .26, 14, c='#d3a56a', zeichen=0); _K(.16, -2.5, .4, .34, .28, -20, zeichen=1)
+    _mein = [o for o in bpy.data.objects if o not in _vorher and o.type != 'LIGHT']
+    for o in gruppen('boot'):
+        o.hide_render = True
+    _F('k05_voll', *zug((-.08, -.2, 1.34), (.02, -3.0, .84), (-.16, -.42, 1.32), (-.16, -3.0, .88), 19, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .72, -2.35)])
+    _F('k05_papa', *zug((-.3, -.7, 1.34), (-1.0, -2.95, 1.2), (-.4, -.95, 1.34), (-1.0, -2.95, 1.23), 24, 2), puppen=[P(PA, -1.02, -2.98)])
+    _F('k05_dir', *zug((.72, -.3, 1.4), (-.3, -2.6, 1.14), (.64, -.42, 1.39), (-.33, -2.6, 1.15), 23, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .4, -1.9)])
+    for o in gruppen('boot'):
+        o.hide_render = False
+    for o in _mein:                                      # die Fahrten danach sehen davon nichts
+        o.hide_render = True
+# ==================== Kapitel 03 skischuhe ====================
+if ANSICHT == 't':   # nah an Papas Zettel, dann zurueck in den Ausschnitt von t_tot
+    _F('k03_zettel', ((1.02, -2.45, 1.3), (1.24, -.62, 1.27), 29), ((.93, -2.75, 1.36), (.95, -.42, 1.23), 28), ((.84, -3.05, 1.42), (.55, -.2, 1.16), 27), ((.75, -3.4, 1.47), (.1, 0, 1.05), 25), puppen=[P(PA, 1.3, -.62)])
