@@ -96,7 +96,7 @@ leg(at, OH + .2, filt(st('keuchen_frau', 7.8, 11.6, .1, .3), 250, 5200), .13); l
 SB = a('SCHEIBE'); leg(wz, SB + 1.3, tempo(gleit, .9), .11, .75); leg(wz, SB + 1.6, tempo(gleit, 1.15), .10, -.75); HR = a('HEREIN'); leg(fx, HR + .7, stoffe[2], .05, .2)
 # ---- 3 Tag 3
 ES = a('ESSEN'); uhr = norm(filt(k('wanduhr'), 300, 6000)); UHR = lambda t0, t1, g=.035: leg(fx, t0, rand(np.concatenate([uhr]*4)[int(1*SR):int((1 + t1 - t0)*SR)], .3, .4), g, .3)
-UHR(ES, e('H5'), .035); becher = ab('tasse_1', 4.6, 5.1, d=.22)
+UHR(ES, e('LAECHELT', -.05), .035); leg(at, a('LAECHELT', -.1), rand(norm(filt(tempo(k('drone_dunkel')[int(3*SR):int(12*SR)], 1.9), 90, 900))[:int(1.6*SR)], .5, .3), .05); becher = ab('tasse_1', 4.6, 5.1, d=.22)
 for t, g, p in ((ES + .30, .06, -.3), (ES + .92, .05, .3), (ES + 1.75, .055, -.25), (a('E2', 1.2), .045, .3), (a('H5', .5), .04, -.3)): tr(t, norm(filt(ab('weinglas_4', 0, .5, d=.18), 900, 9000)), g, 'Gabel am Teller', p, .8, pruef=False)
 BE_ = a('BETT'); klack = norm(filt(ab('taxi_gurt_klickt', 0, .5, d=.14), 700, 9000)); leg(fx, BE_ + .2, stoffe[3], .07); leg(fx, BE_ + 1.9, stoffe[2], .07); tr(BE_ + 1.9, klack, .10, 'Spange auf', .1, 1.25, pruef=False); tr(BE_ + 4.4, klack, .16, 'Spange klickt', -.1, 1.25); leg(at, BE_, rand(filt(k('raum-grillen_nacht'), 900, 6500)[:int((e('TRAG') - BE_)*SR)], .5, .5), .035, .3)
 BA = a('BAD'); summt = norm(filt(tempo(k('drone_dunkel')[int(3*SR):int(12*SR)], 1.9), 90, 900)); leg(at, BA - .05, rand(summt[:int((e('H10') - BA)*SR)], .1, .12), .045)
@@ -110,7 +110,7 @@ TK = a('TUERKEN'); tr(TK + .02, klinkA, .20, 'Klinke Ken', .1); leg(fx, TK + .14
 GH, GE = a('GEHEN'), e('GEHEN'); leg(at, GH, rand(np.concatenate([wind, wind])[int(1*SR):int(10.1*SR)], .3, .5), .11); tr(GE - .12, norm(filt(st('tuer_knallt', 0, 1.3, .002, .4), 45, 1700)), .30, 'Kens Tuer faellt zu', -.2)
 # ---- 6 Sie spuert es: Wasser, dann dumpf, weit weg ein Fluestern, zuletzt nichts
 SPU, RU, STO, H6_, AU = a('SPUELT'), a('RUFT'), a('STOCKT'), a('H6'), a('AUGEN'); was = np.concatenate([rand(k('wasser_schiesst_1'), .2, .2)]*6)
-W0 = rand(filt(was, 400, 7000)[:int((RU + .3 - SPU)*SR)], .15, .35); leg(at, SPU, W0, .075, -.2); leg(at, RU - .1, rand(filt(was, 60, 420)[:int((STO + 1.82 - RU)*SR)], .4, .75), .11, -.1); [tr(t, norm(filt(becher, 250, 6500)), .10, 'Tasse', -.2, pruef=False) for t in (SPU + .8, SPU + 2.1, SPU + 3.4)]
+W0 = rand(filt(was, 400, 7000)[:int((RU + .3 - SPU)*SR)], .15, .35); leg(at, SPU, W0, .075, -.2); WD = filt(was, 60, 420)[:int((STO + 3.75 - RU)*SR)]; WH = filt(was, 400, 6000)[:len(WD)]; zw = RU - .1 + np.arange(len(WD))/SR; leg(at, RU - .1, rand(WD, .4, .15)*np.interp(zw, [STO + .5, STO + .9, STO + 2.4, STO + 3.0, STO + 3.7], [1, 1, 1, .5, 0]), .11, -.1); leg(at, RU - .1, rand(WH, .4, .15)*np.interp(zw, [STO + .6, STO + 1.1, STO + 2.4, STO + 2.95, STO + 3.25, STO + 3.7], [0, 1, 1, .5, .4, 0]), .055, -.1); [tr(t, norm(filt(becher, 250, 6500)), .10, 'Tasse', -.2, pruef=False) for t in (SPU + .8, SPU + 2.1, SPU + 3.4)]
 UHR(SPU, RU + .4, .03); leg(at, STO + .3, eb(filt(tempo(k('fluestern_1'), .85), 200, 1300))[:int(2.2*SR)]*np.linspace(1, 0, int(2.2*SR)), .012, .5); leg(at, STO + .15, filt(st('erschrecken_1', .1, .75, .02, .08), 250, 3800), .16); leg(at, STO + 1.6, filt(st('atem_frau', 3.1, 4.4, .1, .5), 250, 4500), .10)
 leg(fx, STO + .6, norm(filt(tempo(st('holz_frost_1', 0, 2.0, .1, .4), .8), 400, 6000)), .09, .1)
 # ---- 7 Geist: Kaelte (Frost), Atem, Lampe flackert
@@ -126,8 +126,8 @@ for i, (z0, z1) in enumerate((('T1', 'T2'), ('T2', 'T3'), ('T3', 'T4'), ('T4', '
     leg(fx, e(z0, .5), stoffe[i], .06 + .02*i)
 leg(at, e('T6', .15), filt(tempo(KE, 1.25), 200, 5200), .24); lauern(a('T4'), e('SECHS', -.2), .8); lauern(e('T6'), e('SECHS', -.2), .9)
 # Tasse abstellen, Hahn zudrehen, es tropft nach
-tr(STO + 1.15, norm(filt(becher, 200, 5200)), .10, 'Tasse steht', -.25); HZU = norm(filt(k('hahn_zu_1'), 200, 5200)); leg(fx, STO + 1.0, rand(HZU[:int(.8*SR)], .02, .2), .10, .1)
-for i in range(3): leg(fx, STO + 2.45 + 1.15*i, tempo(tropf, (.62, .66, .60)[i]), .05, -.05) if STO + 2.45 + 1.15*i < AU - 1.1 else None
+tr(STO + .835, norm(filt(st('glas_zerbricht_2', 0, 1.2, .002, .3)[max(0, int((anschlag(st('glas_zerbricht_2', 0, 1.2, .002, .3)) - .004)*SR)):], 200, 6500)), .30, 'Tasse zerbricht', -.15); leg(fx, STO + .60, tempo(gleit, 1.6)[:int(.22*SR)], .10, -.15); HZU = norm(filt(k('hahn_zu_1'), 200, 5200)); [leg(fx, STO + d_, rand(HZU[:int(.6*SR)], .02, .2), .13, .15) for d_ in (2.38, 3.25)]
+for i in range(3): leg(fx, STO + 4.05 + .75*i, tempo(tropf, (.62, .66, .60)[i]), .05, -.05) if STO + 4.05 + .75*i < AU - 1.1 else None
 # ---- 7b Messer aus dem Block, Haustuer auf, barfuss hinaus
 MES, HIN, HEI = a('MESSER'), a('HINAUS'), a('HEIM'); block = norm(filt(tempo(st('schublade_auf_1', .3, 1.3, .05, .2), 1.5), 500, 5200))
 leg(at, MES, filt(st('atem_frau', 3.1, 4.4, .1, .4), 250, 4500), .10); leg(fx, MES + 1.1, stoffe[2], .07); tr(MES + 1.55, norm(filt(st('stoff', .85, 1.0, .004, .08), 120, 2600)), .10, 'greift zu', pruef=False)
@@ -141,10 +141,12 @@ for i, (t, wer, s_f, o_, a_) in enumerate(S_):
 WG = a('WEG'); leg(at, WG - .1, rand(wind[int(10*SR):int(18.0*SR)], .4, .8), .15); leg(at, WG - .1, rand(filt(k('raum-grillen_nacht'), 900, 6500)[:int(6.4*SR)], .4, .8), .06, .2); geist(WG + 2.0, .7, .3)
 KT = a('KENTUER'); BI = a('BINDET'); schn = rand(tempo(filt(k('atem_mann'), 110, 1500), .8), .3, .4); leg(at, KT, rand(np.concatenate([schn, schn])[:int((e('BINDET') - KT)*SR)], .3, .6), .17, .1)
 leg(fx, KT + .40, norm(filt(rand(k('schublade_auf_1')[int(.3*SR):int(1.5*SR)], .15, .25), 120, 3200)), .18, -.4); tr(KT + 1.45, norm(filt(st('koerper_faellt_4', 0, .3, .002, .1), 60, 900)), .10, 'Tuer haelt', -.4, pruef=False); leg(fx, KT + 3.15, stoffe[4], .14, -.4); leg(fx, KT + 3.4, SEIL[1], .12, -.4)
-for t0, t1, p in ((BI + 1.75, BI + 4.55, -.1), (BI + 7.25, BI + 9.45, .1)):
-    for i in range(4): leg(fx, t0 + (t1 - t0)*(i + .35)/4, SEIL[i % 2], .13, p); leg(fx, t0 + (t1 - t0)*(i + .7)/4, stoffe[i], .05, p)
-    tr(t1 + .05, norm(filt(st('taxi_gurt_zieht', .1, .6, .005, .1), 150, 3500)), .30, 'Knoten fest', p); leg(wz, t1 - .1, tempo(gleit, .9), .10, -.9 if p < 0 else .9)
-leg(at, BI + 9.5, filt(st('schluck_tief_1', 1.3, 2.0, .05, .2), 120, 3000), .08, .1); lauern(BI + .3, BI + 9.6, .55)
+for S0, p, (u_, f_, z1_, z2_) in ((0, -.1, ((2.35, 3.5, 4.45, 5.35), 5.55, 6.95, 8.10)), (9.05, .1, ((-.75, .10, .95, 1.75), 1.95, 3.05, 4.05))):   # Seil: dreimal herum, zwei halbe Knoten, jeder Zug hoerbar
+    for i in range(3): leg(fx, BI + S0 + u_[i] + .25, SEIL[i % 2], .12, p); leg(fx, BI + S0 + u_[i] + .6, stoffe[i], .05, p)
+    tr(BI + S0 + f_ - .02, norm(filt(st('taxi_gurt_zieht', .1, .6, .005, .1), 150, 3200)), .20, 'Seil straff', p, pruef=False)
+    for z_, g_ in ((z1_, .26), (z2_, .32)): leg(fx, BI + S0 + z_ - .5, SEIL[1], .11, p); tr(BI + S0 + z_, norm(filt(st('taxi_gurt_zieht', .1, .6, .005, .1), 150, 3500)), g_, 'Knoten fest', p)
+    leg(wz, BI + S0 + z2_ - .1, tempo(gleit, .9), .10, -.9 if p < 0 else .9)
+leg(at, e('BINDET', -.9), filt(st('schluck_tief_1', 1.3, 2.0, .05, .2), 120, 3000), .08, .1); lauern(BI + .3, e('BINDET', -.3), .55)
 SE = a('SEITEN'); [leg(fx, SE + d, norm(filt(m_taps[i % 3], 2500)), .06) for i, d in enumerate((.60, .95, 1.5, 1.85))]; lauern(SE + .1, e('SEITEN'), .55)
 K3, ZR, GL, K6, LA = a('K3'), a('ZERRT'), a('GELACHT'), a('K6'), a('LACHT'); HI = [LA + d for d in (7.7, 9.0, 10.1, 11.1, 12.0)]
 for t, g in ((K3 + .25, .6), (K3 + 1.3, .7), (K3 + 2.0, .9), (a('H7', .5), .5), (ZR + .2, 1.2), (ZR + .75, 1.3), (ZR + 1.3, 1.4), (ZR + 1.95, 1.2), (ZR + 2.6, 1.4), (GL + .7, .7), (GL + 2.0, .9), (K6 + .85, 1.0), (LA + 1.2, .8), (LA + 2.4, .9), (LA + 3.3, 1.0), (LA + 4.3, 1.1), (LA + 5.6, 1.2), ): ruck(t, g)
@@ -177,7 +179,7 @@ spur('drone_dunkel', NA, e('NURMICH', .2), [(NA, .6), (a('FASST'), 1.1), (e('NUR
 spur('drone_dunkel', TK, GE, [(TK, .6), (a('K1'), 1.), (GH, .9), (GE, 1.5)], .020, 9, 32, 700, aus=.1); spur('geigen_steigen_2', GH + 3, GE - .2, [(GH + 3, .2), (GE - .2, 1.2)], .011, 5, 200, 5000, aus=.05)
 spur('drone_dunkel', GS, e('SCHLAEFT'), [(GS, .5), (GS + 2, 1.2), (GF, .6), (GF + 2, 1.3), (GB, .6), (GB + 3, 1.2)], .021, 1, 32, 800); spur('spannung_teppich_1', GF, SX + 2, [(GF, .5), (GB, .7), (SX, 1.)], .014, 3, 32, 2400)
 spur('geigen_steigen_1', a('T3'), a('T6', -.5), [(a('T3'), .15), (a('T5'), .8), (a('T6', -.5), 1.6)], .013, 3, 200, 6500, ein=2, aus=.05); spur('drone_dunkel', SX, e('SECHS'), [(SX, .7), (a('T5'), 1.2), (e('SECHS'), 1.4)], .020, 11, 32, 700)
-spur('drone_dunkel', MES, WG + .5, [(MES, .7), (MES + 2.3, 1.2), (WG, 1.)], .020, 5, 32, 800); spur('drone_dunkel', WG, KT + 4, [(WG, .9), (WG + 3, 1.3), (KT + 4, 1.0)], .021, 1, 32, 800); spur('spannung_teppich_2', KT + 1, K3, [(KT + 1, .5), (K3, 1.2)], .017, 3, 32, 2600, ein=1.5, aus=.4); spur('geigen_steigen_1', K3, S3 - .7, [(K3, .15), (ZR, .6), (K6, .8), (S3 - .7, 2.)], .013, 1, 180, 6500, ein=2, aus=.03)
+spur('drone_dunkel', MES, WG + .5, [(MES, .7), (MES + 2.3, 1.2), (WG, 1.)], .020, 5, 32, 800); spur('drone_dunkel', WG, KT + 4, [(WG, .9), (WG + 3, 1.3), (KT + 4, 1.0)], .021, 1, 32, 800); spur('spannung_teppich_2', KT + 1, K3, [(KT + 1, .5), (BI + 9, .75), (K3, 1.2)], .017, 3, 32, 2600, ein=1.5, aus=.4); spur('geigen_steigen_1', K3, S3 - .7, [(K3, .15), (ZR, .6), (K6, .8), (S3 - .7, 2.)], .013, 1, 180, 6500, ein=2, aus=.03)
 spur('spannung_teppich_2', HI[0] + 1.6, LA + 15.1, [(HI[0] + 1.6, .8), (LA + 15.1, 1.5)], .018, 9, 32, 2600, aus=.05); spur('drone_dunkel', KR, a('LICHT'), [(KR, .5), (DA, .7), (e('PAUSE'), .8), (VI, 1.2), (e('VIER'), 1.6)], .019, 3, 32, 700); spur('spannung_teppich_1', LI, a('ERSCHEINT', 3.), [(LI, .5), (a('TML'), 1.), (a('ERSCHEINT', 1.), 1.2), (a('ERSCHEINT', 3.), .3)], .016, 6, 32, 2600, aus=1.4)
 # ---- Herzrasen vorn, wo jemand Angst hat
 herz = np.zeros((N, 2), np.float32); SCHL = []; _h = k('herzschlag_handy'); HZ = [[norm(rand(_h[int((q - .035)*SR):int((q + .165)*SR)], .006, .06)) for q in L] for L in ((.26, 1.19, 2.11, 3.02, 3.92, 4.91), (.50, 1.42, 2.34, 3.26, 4.17, 5.14))]   # fuers Handy: Klopfen auch ueber 250 Hz
@@ -200,6 +202,21 @@ leg(at, a('NIMMT'), filt(np.concatenate([uhr]*3), 200, 5000)[:int((e('E3') - a('
 ZU = np.interp(T, [a('LEBEN', -.4), a('LEBEN', .2)], [1, 0])[:, None]; ST = np.interp(T, [a('NEIN', -1.2), a('NEIN', -.2)], [1, .35])[:, None]
 for z in (mus, at, wz, herz, fx): z *= ZU*ST
 SPM = np.interp(T, [RU, RU + .4, H6_ - .3, H6_ + .1], [1, .0, .0, 1])[:, None]; mus *= SPM
+# ---- Mila fluestert Hana ins Ohr: ab Tag 5 ohne Pause, auch wenn sie an der Tuer steht oder mit Ken geht. Reisst mit ihrem Tod ab, kommt als Geist kaelter zurueck
+FL, FT = filt(lade(KS + '/mila_fluestert.mp3'), 260, 7500), RU + .55; PH = [norm(rand(FL[int(x*SR):int(y*SR)], .03, .08)) for x, y in ((.10, 1.66), (1.86, 2.95), (3.06, 4.34), (4.66, 6.24), (6.56, 8.12), (8.26, 9.44), (9.54, 11.38), (11.46, 13.08), (13.30, 14.99))]
+flu = np.zeros((N, 2), np.float32); murm = np.zeros((N, 2), np.float32)
+def fluester(t0, t1, folge, q, seite, g, luecke, d, hell):
+    r = np.random.default_rng(int(t0)); t = t0; i = 0
+    while t < t1:
+        x = tempo(PH[folge[i % len(folge)]], q); x = hall(filt(eb(x), 350, hell), d, hell, .5); p = seite(i); leg(flu, t, x[:max(1, int((t1 - t)*SR))], g*r.uniform(.8, 1.1), p); t += len(PH[folge[i % len(folge)]])/q/SR + r.uniform(*luecke); i += 1
+    for n, v_, p in (('fluestern_2', 0, .75), ('fluestern_4', 4., .45)):   # darunter dasselbe Gemurmel ohne Worte, damit es nie abreisst
+        x = eb(filt(tempo(k(n), q*.92), 400, hell)); f = int(.8*SR); x = x[int(.3*SR):-int(.3*SR)]; t_ = t0 - v_
+        while t_ < t1: y = rand(x, .8, .8); y = y[:max(1, int((t1 - t_)*SR))]; leg(murm, t_, y, g*.38, p*(1 if seite(0) > 0 else -1)); t_ += (len(x) - f)/SR
+fluester(a('NACHT', .5), FT, (0, 2, 3, 1, 5, 4, 6, 2, 1, 3), 1., lambda i: .82 if i % 4 else .55, 1., (.25, .8), .25, 5200)
+fluester(a('GEISTS', 1.9), a('LEBEN', -.1), (7, 5, 8, 2, 0, 7, 1, 6, 3), .88, lambda i: (.85, -.6, .7, .3)[i % 4], 1., (.4, 1.1), 1.5, 3600)
+flu = (flu + murm)*.030*np.interp(T, [a('NACHT', .5), a('NACHT', 3), FT - .05, FT, FT + .001, a('GEISTS', 1.9), a('GEISTS', 3.5), a('SECHS'), a('LICHT'), a('LEBEN')], [0, 1, 1.15, 0, 0, 0, .95, 1.05, 1., .9])[:, None]
+STUM = np.interp(T, [FT - .03, FT, STO + .55, STO + .62], [1, .10, .10, 1])[:, None]; [z.__imul__(STUM) for z in (at, wz, mus)]
+flu *= LEI**.8; [stille(flu, s_, l_, .06) for s_, l_ in ((S2, 1.), (S3, .76))]
 # ---- Stimmen
 sp = np.zeros((N, 2), np.float32); LQ = Z['LACHT']['lach0']; LE = LQ + len(Z['LACHT']['lach'])/P['fps']
 def pansp(x, p, g): return np.stack([x*np.sqrt((1 - p)/2), x*np.sqrt((1 + p)/2)], 1)*1.414*g
@@ -224,8 +241,8 @@ def raumton(q, versatz, lo, hi):
     y = np.roll(y[:N], int(versatz*SR)); return y/np.sqrt((y**2).mean())
 boden = np.stack([raumton('klassentreffen_keller_raumton', 0, 60, 2600), raumton('klassentreffen_keller_raumton', 3.1, 60, 2600)], 1).astype(np.float32)*10**(-51/20)
 for s_, l_ in ((S1, .55), (S2, .85), (S3, .30)): stille(boden, s_, l_, .12)
-H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos, 'boden': boden}; hg = sum(H.values()).astype(np.float32); m = (sp*.92 + hg).astype(np.float32); assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
+H = {'flu': flu*(1 - .72*np.clip(maximum_filter1d(h, int(.25*SR))/.03, 0, 1))[:, None], 'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos, 'boden': boden}; hg = sum(H.values()).astype(np.float32); m = (sp*.92 + hg).astype(np.float32); assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
 json.dump(SCHL, open(B + '/herzschlaege.json', 'w')); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([float(q) for q in (S1, S2, S3)], open(B + '/schreckzeiten.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'Schreck'], open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sn = lambda x, q: x[int(q['a']*SR):int(q['b']*SR)]
-for nm, X in (('Stimme zu allem', hg), ('Stimme zu Musik', H['mus'])): print(nm, 'dB:', ' '.join(f"{q}:{db(sn(sp, z)*.92) - db(sn(X, z)):.0f}" for q, z in Z.items() if z.get('w')))
+for nm, X in (('Stimme zu allem', hg), ('Stimme zu Musik', H['mus']), ('Stimme zu Fluestern', H['flu'])): print(nm, 'dB:', ' '.join(f"{q}:{db(sn(sp, z)*.92) - db(sn(X, z)):.0f}" for q, z in Z.items() if z.get('w')))
 print('Pausen dB:', ' '.join(f"{q}:{db(sn(m, z)):.0f}" for q, z in Z.items() if not z.get('w'))); print('Pegel Stimme', ' '.join(f"{q}:{db(sn(sp, z)):.0f}" for q, z in Z.items() if z.get('w')))
