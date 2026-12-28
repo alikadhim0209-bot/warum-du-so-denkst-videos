@@ -304,8 +304,10 @@ def innenleben():
             tube([(-3.72, y * .6, 2.42), (-3.4, y, 2.42), (4.6, y, 2.42)], .016, m)
             for x in range(-3, 5):
                 tube([(x + .1, y, 2.42), (x + .1, y, DECKE_Z)], .01, m)
+    with grp('windfang'):
         # halbhohe Wand an der Vordertuer, Entwerter, Papierkorb
         _k(-3.98, -3.94, .62, 1.17, BODEN_Z, BODEN_Z + .78, mat('#dfe3dc', .6), .012); tube([(-3.96, .62, BODEN_Z), (-3.96, .62, BODEN_Z + 1.0), (-3.96, 1.16, BODEN_Z + 1.0)], .016, m)
+    with grp('stangen'):
         box(-3.72, .1, BODEN_Z + .72, .11, .12, .2, mat('#ff9a3c', .45), .025); _box0(-3.78, .1, BODEN_Z + .86, .004, .07, .012, mat('#2a2540', .5), 0)
         _k(-3.9, -3.78, .82, 1.04, BODEN_Z + .3, BODEN_Z + .62, mat('#3d8f86', .6), .02)
     with grp('sitze'):
