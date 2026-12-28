@@ -152,3 +152,14 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 98. **Auto: richtig aussteigen, richtiger Griff.** Griff ziehen, Tür auf, Bein raus, aufstehen, Tür zu, in Eile schnell. Niemand geht durch Tür, Sitz oder Dach. Innen und außen echte Türgriffe.
 99. **Opfer wehren sich und haben Angst.** Wer gepackt wird, schreit, strampelt, hält sich fest, auch wenn man es nur im Spiegel sieht. Wen das Monster greift, mit dem tut es etwas. Jede Wunde hat vorher einen sichtbaren Schlag, Blut bleibt am Boden (bei Kindern nicht drastisch).
 100. **Monster gehen durch nichts, auch nicht durch sich selbst.** Mund, Hals und Hände nie durch eigenen Körper, Beine oder Kleidung. Sie kommen durch die Türöffnung, nicht durch die Wand daneben, klettern außen an Trägern. Absperrungen umgeht man. Brennende rennen schnell mit einem Ziel.
+
+## Aus „Die siebte Pflegerin blieb“, zweite Durchsicht (Ali, 28.12.)
+
+101. **Die Auflösung nie vorher zeigen** („das soll der Plot sein am Ende“). Kein Bild, kein Spiegel, kein Titelbild am Anfang verrät, wer der Geist oder das Monster ist.
+102. **Wahn und Wut steigern sich schnell.** Wiederholte Wörter und Handgriffe kommen immer dichter, höchstens rund 14 Sekunden bis zum Höhepunkt. Gehen ist zügig, nie Schlendern ohne Grund.
+103. **Der direkte Weg.** Wer zu jemandem will, dreht im Gehen zu ihm und kniet in einer Bewegung hin. Nie erst zum Tisch laufen und umkehren. Drehen: Kopf, Schultern, Hüfte, dann der Fuß.
+104. **Zwei gehen nie gleichzeitig durch eine Tür.** Einer zuerst, der andere mit mindestens einem Schritt Abstand.
+105. **Wer am Ohr sitzt, wandert nicht mit herum.** Dreht die Figur uns den Rücken zu, ist der Geist weg. Sieht man ihr Gesicht, ist er wieder da, an derselben Stelle. Nie den Rücken des Geistes zeigen.
+106. **Wesen folgen einer Regel.** Entweder verschwinden sie immer, wenn ein anderes kommt, oder nie. Nicht mischen.
+107. **Messer fest in der Faust.** Hand zum Griff, vier Finger herum, Daumen dagegen, dann ziehen. In jeder Einstellung derselbe Griff, die Klinge in Verlängerung der Faust.
+108. **Jeder Stich trifft sichtbar, macht ein Geräusch, und das Opfer schreit.** Auch im Schatten. Der letzte Hieb ist der deutlichste, danach Stille.
