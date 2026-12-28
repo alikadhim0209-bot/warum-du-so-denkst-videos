@@ -46,10 +46,10 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 36 | gut (Bogen) | Damm, Insel, Diele, Stube |
 | 37 | gut (Bogen) | Schreck 1 (37,1): Ennos Schatten hat absichtlich eine andere Form, das ist der Schreck |
 | 38 | gut | Wort für Wort. „zurückgebracht“ 52,5–54 liegt über Ennos Mantel, kein Gesicht verdeckt |
-| 39 | gut | Einfrier- und Schwarzprüfung ohne Fund. Dunkelste Stelle: 77,8–80,3 (Licht aus, gewollt) und 86,4–88,9 (Flucht am Hang, Figur klein) |
+| 39 | gut | Einfrier- und Schwarzprüfung ohne Fund. Dunkelste Stelle: 78,4–79,3 (Lampe aus, gewollt) und 86,4–88,9 (Flucht am Hang) |
 | 40 | gut | Herzprüfung bestanden |
-| 41 | gut | 37,12 s −5,7 dB, 80,36 s −4,4 dB, 104,66 s −2,5 dB; Stille davor 1,6 / 2,2 / 1,4 s; bestanden, keine Trommeln |
-| 42 | gut | 52 von 52 Geräuschen am Bild, größter Versatz 22 ms |
+| 41 | gut | 37,12 s −5,7 dB, 80,36 s −4,4 dB, 104,66 s −2,6 dB; Stille davor 1,6 / 1,2 / 1,4 s; bestanden, Spitze −1,6 dB |
+| 42 | gut | 55 von 56 Geräuschen am Bild; ein Schritt bei 85,3 geht im Sturm unter |
 | 43 | gut | 101 Wörter geprüft, Stimme 10 bis 18 dB über dem Hintergrund |
 | 44 | gut | nur ElevenLabs, jede Figur eigene Stimme |
 | 45 | gut | Enno sagt selbst, was er ist und was er will (43–56, 109) |
@@ -60,11 +60,19 @@ Dicht angesehen (10 Bilder je Sekunde, Hang 15): `gast-reihen.jpg`, `gast-reihen
 | 50 | gut (Bogen) | du von der Seite 57, 84, 94 |
 | 51 | gut | grün karierte Jacke, graue Hose, rote Schuhe; Hose im Haus und draußen erkennbar dieselbe |
 | 52 | kommt nicht vor | niemand sagt, dass er etwas hört; Lenas „Hörst du?“ (69,7) heißt „hör mir zu“ |
-| 53 | gut | Helligkeit im ganzen Film gemessen: höchstens 2 starke Blitze je Sekunde (Gewitter). Lampenflackern bei 37 und 77 s und in der Diele 83 s durch weiches Dunklerwerden ersetzt. Bei 105,9 schlägt die feine Messung viermal an: Schnitt und Bildwackeln, kein Blitz |
+| 53 | gut | Helligkeit im ganzen Film gemessen: höchstens 2 starke, 3 schwache Wechsel je Sekunde. Die Lampe bei 77,7–82,8 schaltet höchstens dreimal je Sekunde |
 | 54 | gut | Logik-Durchgang in `gast-logik.md`: 24 von 26 Fehlern behoben, 2 nur besser |
 | 55 | gut | alle am Tisch verlagern ihr Gewicht verschieden; Vater schneidet, du stocherst; Hausschuhe mit Daumen im Schuh und Fingern unter der Sohle |
 
+## Fünfte Runde: vier Wünsche des Nutzers (28.12.)
+- Ennos Stimme: alle sechs Sätze 4 bis 5,5 Halbtöne tiefer, tiefe Lage darunter, letzter Satz neu aufgenommen. Spracherkennung versteht alle Sätze (im fertigen Film hört sie „hiebe“ statt „hebe“ in Satz 1, in der reinen Stimme richtig).
+- Lampe 77,7–82,8: an und aus mit Klacken und Brummen, Stuhl leer, dann hängt Enno da. Wand leuchtet im Dunkeln nicht mehr. Streifen `gast-5-lampe.jpg`.
+- Hausschuhe 13,3–15,7: klar vor der Mutter, Spitzen zu dir. Streifen `gast-5-schuhe.jpg`.
+- Hand 105,9–109,9: Enno kommt zwischen den Sitzen vor, Arm frei, Finger nacheinander, Wischer steht. Streifen `gast-5-hand.jpg`.
+- Nebenbei: Untertitel der Mutter (16–18) nicht mehr über ihrer Hand, schwarzes Flimmern am Türrahmen weg.
+
 ## Offen, ehrlich
+- Ennos Ärmel streift bei 106–110 noch die innere obere Kante des leeren Beifahrersitzes (im Bild nicht als Durchdringung zu sehen).
 - Beim Einsteigen (92,5–93,2) sieht der Pullover-Saum hinten etwas ausgefranst aus.
 - Das Zuziehen der Autotür von innen ist kaum zu sehen (Nr. 14).
 - Am Hang (86,4–88,9) ist die Figur jetzt heller, bleibt aber klein; in der ersten halben Sekunde ist sie kaum zu erkennen.

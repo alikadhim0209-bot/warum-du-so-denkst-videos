@@ -16,7 +16,7 @@ def k(n):
 def rand(x, ein=.01, aus=.05): x = x.copy(); i, o = max(1, int(ein*SR)), max(1, int(aus*SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o)**1.5; return x
 st = lambda n, t0, t1, ein=.01, aus=.05: rand(k(n)[int(t0*SR):int(t1*SR)], ein, aus); norm = lambda x: x/np.abs(x).max(); rms = lambda x: x/np.sqrt((x**2).mean())
 def hall(x, d=.5, hell=2600, g=.2): r = np.random.default_rng(2).standard_normal(int(d*SR)); h = filt(r*np.exp(-np.arange(len(r))/SR*6.9/d), 160, hell); h /= np.sqrt((h**2).sum()); y = np.pad(x, (0, len(h))); return y + g*fftconvolve(y, h)[:len(y)]
-def ab(n, d, lo=60, hi=7000, aus=.3): x = k(n); i = max(0, int((anschlag(x) - .02)*SR)); return norm(rand(filt(x[i:i + int(d*SR)], lo, hi), .002, min(aus, d*.6)))
+def ab(n, d, lo=60, hi=7000, aus=.3): x = k(n); i = max(0, int((anschlag(x) - .02)*SR)); x = x[i:i + int(d*SR)]; return norm(rand(filt(x, lo, hi), .002, min(aus, len(x)/SR*.6)))
 fx, at, mus, sch, um, hz = (np.zeros((N, 2)) for _ in range(6)); EV = []
 def tr(t, x, g, name=None, pan=0., tempo=1.): treffer(fx, t, x, g, pan, tempo); EV.append([round(t, 3), name]) if name else None
 def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i+len(x), 0] += x*g*np.sqrt((1 - pan)/2)*1.414; z[i:i+len(x), 1] += x*g*np.sqrt((1 + pan)/2)*1.414
@@ -40,7 +40,7 @@ for t, g in ((a('FLUT', .60), .13), (w('E2', 2, .05), .09), (a('HANG', 1.05), .1
 OF = rms(filt(k('turm_ofen'), 80, 3500)); UH = rms(filt(k('wanduhr'), 250, 5000))
 for t0, t1 in ((a('DIELE'), a('STILL1') + .05), (T1 + 1.5, FL), (FE, a('E4', 1.2))): teppich(fx, OF, t0, t1, [(t0, 1), (t1, 1)], .0042, 1, -.3, .1, .12); teppich(fx, UH, t0, t1, [(t0, 1), (t1, 1)], .0030, 2, .3, .1, .12)
 G_ = rms(filt(k('geschirr_tablett_1'), 350, 6500)); teppich(fx, G_, a('STUBE'), TG_ if (TG_ := a('GABEL', .50)) else 0, [(a('STUBE'), 1), (24.0, 1), (24.6, .45), (28.6, .5), (31, .28), (TG_, .7)], .0070, 1, .1, .2, .03)
-leg(fx, a('DIELE', .95), norm(filt(st('hausschuhe_1', 0, min(.5, len(k('hausschuhe_1'))/SR - .05), .01, .1), 90, 4000)), .10, .1)
+leg(fx, a('DIELE', 1.22), norm(filt(st('hausschuhe_1', 0, min(.5, len(k('hausschuhe_1'))/SR - .05), .01, .1), 90, 4000)), .10, .1)
 tp_ = ab('wassertropfen_1', .35, 200, 7000, .2)
 for t in (32.65, 33.35, 34.02, 36.45, 36.95): tr(t, tp_, .10 if t < 36 else .13, None, 0)
 for t in (a('LEER', 1.0), a('LEER', 1.45), 78.35, 78.95): leg(fx, t, tp_, .11, .1)
@@ -48,8 +48,11 @@ leg(fx, a('GABEL', .45), ab('turm_welle', 1.4, 90, 6500, .7), .11, -.4)
 for i, t in enumerate(np.arange(a('FOTOS', 1.5), e('FOTOS') - .3, .82)): leg(fx, t, norm(rand(filt(k('diele_knarrt')[int((.2 + .3*i)*SR):int((.65 + .3*i)*SR)], 120, 3000), .06, .2)), .025, -.1)
 # ---- Lena springt auf, Stuhl faellt
 tr(a('SPRINGT', .10), ab('stuhl_1', .55, 120, 6500, .2), .20, 'Stuhl rueckt', -.2); tr(a('SPRINGT', .56), ab('koerper_faellt_1', .22, 70, 5500, .2), .20, 'Stuhl kippt um', -.2)
-# ---- Licht aus
-tr(a('AUS', .12), ab('lichtschalter_1', .25, 200, 7000, .1), .20, 'Licht geht aus'); leg(fx, a('AUS', .12), norm(rand(filt(k('stromausfall_1'), 60, 5000)[:int(1.0*SR)], .01, .7)), .09)
+# ---- Lampe ueber dem Tisch: flackert, aus, an (Stuhl leer), aus, an (Enno), aus. Jeder Wechsel klackt, solange sie brennt, brummt sie
+LA = a('AUS'); LZ = ((LA + .02, 0), (LA + .37, 1), (LA + .71, 0), (TB, 1), (TB + .37, 0), (T2 + 2.40, 0)); BR = rms(filt(k('neonroehre'), 90, 3200)); KN_ = [ab(n, .25, 200, 7000, .1) for n in ('lichtschalter_1', 'lichtschalter_2', 'lichtschalter_4')]
+for i, (t, an) in enumerate(LZ): tr(t, KN_[i % 3], .22 if an else .19, 'Lampe an' if an else 'Lampe aus', .05)
+for t0, t1, g in ((LA - .9, LA + .02, .010), (LA + .37, LA + .71, .022), (TB, TB + .37, .026)): teppich(fx, BR, t0, t1, [(t0, .5 if t0 < LA else 1), (t1, 1.3)], g, 1, .05, .02 if t0 > LA else .5, .03)
+leg(fx, LA + .71, norm(rand(filt(k('stromausfall_1'), 60, 5000)[:int(.55*SR)], .01, .4)), .08)
 # ---- Rennen, Haustuer
 S_ = Schritte(KL); L = json.load(open(B + '/schritte.json')); dr_ = [q for q in L if 'wahr' not in q[1] and q[0] < TH]; na = [q for q in L if TH <= q[0] < TE + 1.72]; EV += S_.setze(fx, [q for q in dr_ if q[0] > TR], boden='stein', laut=.085); EV += S_.setze(fx, [q for q in dr_ if q[0] < TR], boden='hausschuh', laut=.075); EV += S_.setze(fx, na, boden='kies', laut=.080, naehe=lambda t, f: .55 + .3*(t - TH)/2.6 if t < TH + 2.6 else 1.)
 for q in na:   # nasses Gras und Pfuetzen unter jedem Schritt
@@ -98,7 +101,6 @@ leer(um, T2, .75, .15, .2); leer(mus, T2, .95, .05)
 def schreck(t, L, g, halten, weg, laut=None): z = np.zeros((N, 2)); schlag(z, t, [k(q) if isinstance(q, str) else q for q in L], laut or [.65] + [1]*(len(L) - 1)); z = np.tanh(z*3.2)*.32; z *= np.interp(q_, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
 VM = norm(filt(k('viele_muender_schrei_1'), 90, 9000)); BL = k('blitz_1')
 schreck(T1, ['schreck_schlag_1', 'tuer_knallt', 'geigen_reissen_1', 'schrei_verzerrt_2'], .92, .7, 1.5, [.7, 1.2, 1.1, .8])
-z0 = sch.copy(); leg(sch, TB - .01, norm(rand(filt(k('blitz_2')[int(anschlag(k('blitz_2'))*SR):][:int(.8*SR)], 60, 8000), .002, .6)), .09)
 schreck(T2, ['schreck_schlag_2', 'schrei_verzerrt_1', 'knochen_brechen_1', 'geigen_reissen_2', 'kehle_roecheln_1', 'blitz_1'], .97, 1.0, 1.6, [.6, 1.2, 1.2, 1, .8, .8])
 schreck(T3, ['schreck_schlag_2', VM, 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_2', 'schrei_verzerrt_2', 'schreck_schlag_1'], 1.08, 1.8, 1.4, [.7, 1.2, 1.1, 1.2, 1, 1, .6])
 for t, n in ((T1, 'Laden schlaegt zu'), (T2, 'Enno ueber dem Tisch'), (T3, 'Enno im Rueckspiegel')): EV.append([round(t, 3), n])

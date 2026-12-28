@@ -41,11 +41,13 @@ Unsicher, nicht als Fehler gezählt: Die Stube steht unter Wasser, die Diele ist
 
 ## Tabelle je Einstellung (neuer Film; letzte Spalte = alte Fehlernummer, Stand oben)
 
+Fünfte Runde (vier Wünsche des Nutzers, 28.12.): Ennos Stimme viel tiefer, die Lampe geht vor dem Schreck an und aus, die Hausschuhe stehen vor der Mutter statt auf ihren Füßen, Ennos Arm kommt frei zwischen den Sitzen nach vorn.
+
 | Nr. | Zeit | Wer und wo | Hände | Tür, Licht, Auto | Fehler vorher |
 |---|---|---|---|---|---|
 | 1–3 | 0,0–9,4 | du am Steuer, Lena daneben, angeschnallt | du Lenkrad | Auto fährt, Regen | 26 |
 | 4 | 9,4–13,2 | beide im Auto | – | Auto hält auf dem Weg, Nase zum Meer, Haustür zu | keiner |
-| 5 | 13,2–15,7 | Mutter bückt sich, du und Lena stehen | Mutter Hausschuhe, stellt sie ab | Diele hell | 24 |
+| 5 | 13,2–15,7 | Mutter geht in die Hocke, du und Lena stehen | Mutter stellt die Hausschuhe klar vor sich ab, Spitzen zu dir, lässt erst los, wenn sie stehen | Diele hell | 24 |
 | 6 | 15,7–18,3 | Mutter steht | Hand am Kinn, dann offene Hand | – | 14 |
 | 7 | 18,3–21,0 | du gehst am Regal vorbei | leer | – | 14 |
 | 8–9 | 21,0–27,4 | alle fünf sitzen: Enno am Kopfende, du gegenüber, Lena an der Fensterseite, Eltern gegenüber von ihr | du und Vater Gabel, Lena zeigt | Lampe an | 7, 17, 21 |
@@ -60,7 +62,7 @@ Unsicher, nicht als Fehler gezählt: Die Stube steht unter Wasser, die Diele ist
 | 25 | 62,9–65,1 | Lena und Enno sitzen | auf dem Tisch | – | 7 |
 | 27 | 66,0–66,9 | du sitzt, rote Hausschuhe | auf dem Tisch | Wasser am Boden | keiner |
 | 28–31 | 66,9–75,0 | Lena springt auf, steht vor Enno, die anderen sitzen | Lena Arme ausgestreckt, du Gabel | Lenas Stuhl kippt sichtbar | 11, 21 |
-| 32 | 75,0–79,3 | Lena steht, die anderen sitzen | Eltern Hände vor dem Gesicht | Licht aus bei 77,8 | 7, 12 |
+| 32 | 75,0–80,4 | Lena steht, die anderen sitzen; 79,3 ist Ennos Stuhl leer | Eltern Hände vor dem Gesicht | Lampe über dem Tisch: 77,7 fast aus, 78,0 an, 78,4 aus, 79,3 an, 79,7 aus, 80,4 an, 82,8 aus | 7, 12 |
 | 33–34 | 79,3–83,1 | Enno weg, dann über dem Tisch; du sitzt, stehst auf, läufst los; Lena am Fenster | Hände am Kopf, auf dem Tisch, frei | nur Blitz | 6 |
 | 35 | 83,1–84,1 | du rennst, Enno hängt hinten weiter | leer | Diele dunkel und trocken | 6 |
 | 36 | 84,1–86,3 | du an der Haustür | rechte Hand an der Klinke | Tür geht nach innen auf | 1, 15 |
@@ -69,5 +71,5 @@ Unsicher, nicht als Fehler gezählt: Die Stube steht unter Wasser, die Diele ist
 | 41–43 | 95,1–100,9 | sieben Männer im Meer, du im Auto | du Lenkrad | Scheinwerfer an, Haustür offen | 2, 4, 8, 10, 23 |
 | 44 | 100,9–102,6 | Lena in der Haustür | Hände am Mund | Haustür offen | 2, 12 |
 | 45–46 | 102,6–105,8 | du im Auto, Enno taucht hinten auf | Lenkrad | Haustür offen, Lena steht darin, Männer da | 2, 5, 10 |
-| 47–48 | 105,8–109,9 | Enno hinter dir | Ennos Hand auf deiner Schulter, du Lenkrad | Haustür offen | 2, 10 |
+| 47–48 | 105,8–109,9 | Enno beugt sich zwischen den Vordersitzen vor | Ennos rechte Hand kommt durch die Lücke und legt sich Finger für Finger auf deine Schulter, du Lenkrad | Wischer steht, Haustür offen | 2, 10 |
 | 49 | 109,9–116,3 | du und Enno im Auto, Lena in der Tür, Männer kommen näher | – | Haustür offen | 2, 4, 5, 12, 22 |
