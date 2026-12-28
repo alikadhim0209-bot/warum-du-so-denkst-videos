@@ -1,0 +1,171 @@
+# Was wäre, wenn du bei JEDER LÜGE doppelt so GROSS wirst?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+# WUMMS = einmal doppelt so groß, PLOPP = einmal halb so groß (steht im Drehplan an der Zeile)
+
+## 01 hook
+DU: Klar hab ich die Hausaufgaben! [p1.1]
+N: Das war gelogen. Darum steckt dein Kopf jetzt in der Decke. [p0.3]
+N: Seit heute früh wird jeder, der lügt, doppelt so groß. [p0.4]
+N: Und draußen vor der Stadt steht einer, von dem sieht man nur die Beine. Der Rest ist in den Wolken. [p0.3]
+N: Keiner weiß, wer das ist. Aber wenn der umfällt, dann auf uns. [p0.6]
+
+## 02 decke
+N: Über deiner Klasse ist das Lehrerzimmer. Da guckst du jetzt raus. Direkt neben dem Kopierer. [p0.5]
+BRANDT: Ist das angemeldet? [p0.5]
+BECKER: Ich bin überhaupt nicht böse! [p1.0]
+N: Jetzt guckt Frau Becker auch raus. [p0.6]
+BECKER: Ein bisschen böse. [p0.8]
+N: So kommt man wieder runter. Man muss sagen, wie es wirklich ist.
+DU: Ich hab sie nicht gemacht. [p0.8]
+N: Eins fünfzig. Die Hose ist zum Glück jedes Mal mitgekommen. Auch die Schuhe. Links ist der Schnürsenkel rot, rechts blau. Der blaue ist von Papa, deiner ist gestern gerissen. [p0.2]
+N: Er hat gesagt, er braucht ihn nicht. [p0.4]
+BRANDT: Und wer verputzt das? [p0.5]
+
+## 03 stadt
+N: Im Radio sagen sie, man soll heute einfach nicht lügen. [p0.2]
+N: Das klappt ungefähr vier Minuten. [p0.3]
+MANN: Bin gleich da! Ich such nur noch einen Parkplatz. [p0.9]
+FRAU: Nein. Ich bin nicht sauer. [p0.9]
+ZAHNARZT: Das tut jetzt gar nicht weh. [p0.9]
+N: Der Autohändler hat heute schon zwei Autos verkauft. Er ist sieben Meter groß. [p0.5]
+N: Und vor dem Rathaus steht der Bürgermeister auf dem Balkon.
+BUERGERMEISTER: Es besteht kein Grund zur Sorge! [p0.9]
+BUERGERMEISTER: Ich habe alles im Griff! [p0.9]
+N: Jetzt steht der Balkon vor dem Bürgermeister. [p0.5]
+
+## 04 zucker
+DU: Ist doch super. Drei Lügen, und ich spiel Basketball im Sitzen.
+N: Deine Freundin Jule holt Zuckerwürfel raus.
+JULE: Das bist du. Einer. Und jetzt doppelt so hoch, doppelt so breit und doppelt so tief. [p0.3]
+N: Du zählst nach. Acht.
+JULE: Acht Mal so schwer. Deine Knochen tragen aber nur vier Mal so viel. [p0.3]
+DU: Und wenn man das öfter macht? [p0.5]
+N: Vor dem Rathaus knackt es. [p0.4]
+BUERGERMEISTER: Das war der Balkon! [p1.0]
+N: Es war nicht der Balkon. [p0.4]
+BUERGERMEISTER: Das war mein Knie. [p0.8]
+N: Er setzt sich lieber hin. Auf die Bücherei. [p0.6]
+
+## 05 tropfen
+N: Dann fällt ein Tropfen auf den Marktplatz. Nur einer. [p0.7]
+N: Fast eine Badewanne voll. Der Polizist steht genau darunter.
+POLIZIST: Es regnet. [p0.4]
+N: Jule hält den Finger rein.
+JULE: Salzig. [p0.6]
+N: Alle gucken zu den Beinen. Eins davon zittert.
+BRANDT: Das ist einer aus der Politik.
+BECKER: Das ist mein Exmann. [p0.4]
+N: Jule hält den Daumen vor den Kirchturm und rechnet.
+JULE: Zweihundertdreißig Meter. Das ist eins achtzig, sieben Mal verdoppelt. [p0.2]
+N: Sieben Lügen. Und es ist noch nicht mal elf. [p0.2]
+JULE: Forscher haben Leute mal alles aufschreiben lassen. Normal sind eine oder zwei am Tag.
+BECKER: Dann ist er es nicht. Der hätte mehr. [p0.5]
+N: Zweihundertdreißig Meter ist er hoch. Bis zum Rathaus sind es zweihundert. [p0.8]
+
+## 06 leiter
+N: Die Feuerwehr fährt raus auf den Acker. Die Schuhe stecken acht Meter tief in der Erde. Die Leiter ist dreißig Meter lang. Das reicht bis über die Socke. [p0.4]
+N: Der Feuerwehrmann nimmt das Megafon.
+FEUERWEHR: Hallo, Sie da oben! Ich wollte nur mal fragen!
+JULE: Nicht fragen! [p0.6]
+N: Alle halten sich den Mund zu. Auf „Wie geht's?“ lügt jeder. Immer dasselbe. [p0.4]
+N: Noch einmal doppelt, und er wiegt acht Mal so viel. Das hält der Acker nicht. [p0.4]
+N: Von oben kommt nichts. Nur unter den Schuhen knackt es. [p0.8]
+
+## 07 schnur
+N: Du stehst vor dem linken Schuh. Er ist so lang wie drei Busse. Der Schnürsenkel ist blau. [p0.6]
+N: Du guckst auf deinen eigenen. [p0.8]
+N: Dann rennst du zum rechten. Da ist gar kein Schnürsenkel drin. Der ist mit Paketschnur zugebunden. [p1.0]
+DU: Papa? [p1.2]
+N: Er braucht ihn nicht, hat er gesagt. [p0.8]
+
+## 08 hoch
+N: Das Ohr ist zweihundert Meter weiter oben. Es gibt nur einen Weg dahin.
+JULE: Lügen. [p0.3] Sieben Stück.
+DU: Halten das meine Knochen aus?
+JULE: Ja. [p1.0]
+N: Jule ist jetzt drei Meter groß. [p0.5]
+DU: Danke. [p0.3]
+JULE: Keine Ahnung, ob sie das halten. [p0.8]
+N: Eins. Du holst Luft.
+DU: Ich geh gern zum Zahnarzt! [p0.8]
+DU: Ich mag Rosenkohl! [p0.8]
+DU: Ich hab das Kleingedruckte gelesen! [p0.8]
+N: Zwölf Meter. Du siehst über die Dächer.
+DU: Ich war das nicht mit deinem Fahrrad! [p0.8]
+JULE: Was? [p0.5]
+DU: Mir ist überhaupt nicht schwindlig! [p0.9]
+N: Achtundvierzig Meter. In deinen Knien knirscht es, und Jule ist ein Punkt.
+DU: Ich… ich krieg das locker hin! [p0.9]
+N: Sechsundneunzig. Dein Kopf steckt in der Wolke. Alles weiß. Es fehlt noch eine, und dir fällt keine mehr ein. [p0.8]
+N: Du denkst an Papa. An das, was der immer sagt. [p0.5]
+DU: Alles gut. [p1.4]
+
+## 09 wolken
+N: Oben scheint die Sonne. [p0.8]
+N: Da steht Papa. Bis zum Bauch in den Wolken. Du gehst ihm bis zur Schulter, wie zu Hause. [p0.8]
+PAPA: Hast du nicht Schule? [p0.4]
+DU: Die hat ein Loch. [p0.8]
+N: Er wischt sich schnell übers Gesicht. Jetzt weißt du auch, was da geregnet hat. [p0.5]
+DU: Papa, wie geht's dir? [p0.4]
+PAPA: Alles… [p0.1]
+N: Du hältst ihm den Mund zu. [p0.8]
+DU: Nicht sagen. Bitte. [p0.6]
+PAPA: Ich wollte nicht, dass du dir Sorgen machst. [p0.7]
+N: Er ist zweihundertdreißig Meter groß. [p0.7]
+DU: Hat nicht geklappt. [p0.8]
+
+## 10 kippt
+N: Da bricht unter ihm der Acker weg. [p0.5]
+N: Papa kippt. Nach vorne. Richtung Rathaus. [p0.4]
+N: Du kriegst ihn an der Jacke. Du stemmst dich dagegen, mit allem, was du hast. Früher hat er das bei dir gemacht, beim Fahrradfahren. [p0.4]
+DU: Papa! Du musst kleiner werden! Sag was Echtes!
+N: Er macht den Mund auf. Es kommt nichts. Er weiß nicht mehr, wie das geht. [p0.6]
+DU: Dann fang ich an. [p0.4]
+DU: Bei mir ist nicht alles gut. Ich hab Angst. [p1.0]
+N: Du wirst kleiner. Jetzt hältst du ihn nur noch am Gürtel. Und du rutschst. [p0.8]
+PAPA: Ich hab auch Angst. Ich hatte nichts im Auge vorhin. Ich hab geweint. [p1.2]
+
+## 11 sieben
+N: Hundertfünfzehn Meter. Er steht wieder. [p0.3]
+DU: Weiter!
+PAPA: Dem Hubschrauber hab ich gesagt, ich steh hier gern. Tu ich nicht. [p0.8]
+DU: Ich krieg das auch nicht locker hin! [p0.7]
+PAPA: Dem Nachbarn hab ich gesagt, das täuscht. [p0.3]
+DU: Was täuscht?
+PAPA: Dass ich gewachsen bin. [p0.9]
+DU: Mir ist total schwindlig! [p0.7]
+PAPA: Ich hab nicht gefrühstückt. Es war nur noch ein Brötchen da. [p0.8]
+N: Das hattest du. [p0.7]
+DU: Das mit dem Fahrrad war ich!
+JULE: Weiß ich! [p0.7]
+PAPA: Und die Miete ist nicht unterwegs. [p0.8]
+DU: Keiner liest das Kleingedruckte! [p0.6]
+PAPA: Weil mein Chef mich nach Hause geschickt hat. Für immer. Und ich hab gesagt: kein Problem. [p0.5]
+PAPA: Es ist ein Problem. [p1.0]
+N: Drei Meter sechzig. Eine fehlt noch. Es ist die erste von heute früh. Mama hat angerufen und gefragt, was man immer fragt. [p0.6]
+PAPA: Mir geht's nicht gut. [p1.6]
+N: Eins achtzig. [p0.8]
+
+## 12 loch
+N: Ihr sitzt in einem Loch. Acht Meter tief. Es hat die Form von seinem Schuh. Papa geht dir jetzt bis zum Knie. [p0.5]
+DU: Zum Zahnarzt geh ich auch nicht gern. [p0.8]
+DU: Und Rosenkohl ist eklig. [p0.8]
+PAPA: Ich weiß. Ich ess den nur wegen dir. [p0.8]
+N: Oben am Rand steht die ganze Stadt. Und Frau Becker rutscht es raus.
+BECKER: Geht's euch gut? [p0.7]
+N: Alle halten die Luft an. [p0.7]
+PAPA: Nein. [p1.2]
+N: Keiner wächst. [p0.6]
+N: Dann räuspert sich jemand auf der Bücherei.
+BUERGERMEISTER: Mir auch nicht. Ich hab gar nichts im Griff. [p0.9]
+FRAU: Ich bin stinksauer. [p0.7]
+ZAHNARZT: Das tut immer weh. [p0.7]
+MANN: Ich bin noch gar nicht losgefahren. [p0.7]
+N: So geht das bis zum Abend. Es ploppt in der ganzen Stadt. Beim Autohändler dauert es am längsten. [p0.6]
+
+## 13 kueche
+N: Abends kochst du. Zum ersten Mal. Papa sitzt am Tisch, eins achtzig, mit deiner Decke um die Schultern. Morgen kommt die halbe Straße und hilft ihm, Arbeit zu finden. [p0.4]
+DU: Und? Schmeckt's? [p0.9]
+N: Papa kaut. [p0.9]
+PAPA: Ja. [p1.4]
+BRANDT: Ist das angemeldet? [p0.8]
