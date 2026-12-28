@@ -10,7 +10,7 @@ module.exports = (S, T) => {
   const atmet = (k, a = 1) => a * .5 * Math.sin(k.t * 2.6);
 
   // 1a - · - · Uhr: 5:59 und zwanzig Sekunden, der Sekundenzeiger laeuft · - · tick, Herz · -
-  SH(1, 'uhr', k => { k.weg([0, .8, 'lin']); k.hand(1.5); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_garten' }); k.sfx('herz', 0, 1); C.busuhr(k, 5, 59, 20, { lauf: 1, bus: B }); });
+  SH(1, 'uhr', k => { k.weg([0, .8, 'lin']); k.hand(1.5); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_garten' }); k.sfx('herz', 0, 1); C.busuhr(k, 5, 59, 20, { lauf: 1, bus: B }); C.tick(k, .7); });
   // 1b Bild in Schichten: Bus, Zaun, Brot, Haus · - · - · die Kamera gleitet am Zaun vorbei · Herz · Schatten des Brots auf dem Busdach
   SH([1, 'Zwischen'], 'schicht', k => { k.weg([.35, 1, 'sanft']); k.hand(1.5); C.brot(k, { neig: 24.5 }); });
   // 2a DU steht klein vor Papa, Schultern eng · eine Hand an der Stange, die andere zupft am Schlafanzug · sieht zu Boden, dann zu Papa hoch · Papas Ruecken bleibt still · Herz · Brot gross hinter der Scheibe
@@ -29,7 +29,7 @@ module.exports = (S, T) => {
   // 6a Papa sagt nichts · Haende auf der Muetze · der Blick geht einmal zu Boden und zurueck · Adamsapfel, ein Atemzug · Stille, nur Herz · -
   SH(6, 'papa', k => { k.weg([.75, 1, 'lin']); k.hand(1); papa(k, { lean: atmet(k, 1.4), emo: 'neutral', tilt: 3, look: [[0, 0, .1], [.55, 0, .85], [1.15, 0, .1]], pitch: [[0, 0], [.6, .2], [1.2, .05]] }); });
   // 6b - · - · Uhr: der Sekundenzeiger nimmt die letzten drei Striche, der Minutenzeiger springt auf sechs · - · tick, tick, tock · -
-  SH([6, 'Uhr'], 'uhr', k => { k.weg([.5, 1, 'lin']); k.hand(1.2); const j = k.w('sechs') - .02, r = k.t - j, t = r < 0 ? 57 + (r + 3) : r; k.sfx('klack', j, .5); C.busuhr(k, r < 0 ? 5 : 6, r < 0 ? 59 : 0, Math.max(0, t), { bus: B }); });
+  SH([6, 'Uhr'], 'uhr', k => { k.weg([.5, 1, 'lin']); k.hand(1.2); const j = k.w('sechs') - .02, r = k.t - j, t = r < 0 ? 57 + (r + 3) : r; k.sfx('klack', j, .5); for (const q of [-2, -1]) if (j + q > 0) k.sfx('tick', j + q, .8); C.busuhr(k, r < 0 ? 5 : 6, r < 0 ? 59 : 0, Math.max(0, t), { bus: B }); });
   // 6c, 7 DU klammert sich mit beiden Haenden an die Stange, zieht die Schultern hoch, wartet auf den Schlag · Finger fest · Augen fest zu; nichts; bei "Kein Knack" zittert erst das eine Lid, dann geht es auf · die Haare hoeren auf zu zittern · Herz laut, dann weg, ein Vogel · nur Businneres im Bild
   SH([6, 'Du'], 'dug', k => { k.weg([.2, 1, 'sanft']); k.hand(1.2); const a = k.w('Augen'), z = k.l(7), e = k.le(7), zi = k.t < z ? .45 * Math.sin(k.t * 41) : 0, G = z => ({ welt: [STANGE[0], STANGE[1], z], k: [[0, 0], [.35, 1]] }); k.sfx('herz_schnell', 0, 1); k.sfx('stopp', z - .1, 1, { was: 'herz_schnell' }); k.sfx('raum', z + .1, .8, { was: 'r_garten' });
     du(k, { ort: [-3.36, .32, .36], blick: [[0, 162], [.4, 168]], kopf: [[0, 0], [.4, -4]], greif: { L: G(.90), R: G(1.06) }, arms: 'front', lean: zi, dy: [[0, 0], [a, 0], [a + .3, 9], [z + .3, 9], [e + .1, 0]], emo: [[0, 'worried'], [a - .05, 'zu14'], [e - .1, 'worried']], look: [0, 0] }); });
@@ -72,7 +72,7 @@ module.exports = (S, T) => {
   // 17 Papa ueber DUs Schulter: "Gleich." Augen noch zu, dann auf; sieht zum Fenster hinaus · Arme bleiben um DU · Stirn runzelt sich ehrlich erstaunt · 0,6 s suchender Blick · - · -
   SH(17, 'schuppen', k => { k.weg([0, .9, 'sanft']); k.hand(1.3); const w = k.w('Wo'), e = k.le(17); arm(k, { p: { emo: [[0, 'calm'], [w - .3, 'neutral'], [w + .2, 'confused']], look: [[0, 0, 0], [w - .25, .5, 0], [e + .1, -.4, -.1], [e + .35, .5, .1]], kopf: [[0, 0], [w - .2, 0], [w + .3, -62]], tiefe: -.15 }, d: { tiefe: .12 } }); });
   // 18a - · - · Uhr: 6:01, laeuft weiter · - · tick · -
-  SH(18, 'uhr', k => { k.weg([.1, .7, 'lin']); k.hand(1.4); C.busuhr(k, 6, 1, 2, { lauf: 1, bus: B }); });
+  SH(18, 'uhr', k => { k.weg([.1, .7, 'lin']); k.hand(1.4); C.busuhr(k, 6, 1, 2, { lauf: 1, bus: B }); C.tick(k, .4); });
   // 18b Totale im Gang: unten die beiden, umarmt, oben die Uhr; Papa sieht nicht hin, er drueckt DU nur fester · Hand streicht einmal ueber den Ruecken · Augen zu · Sonne steigt, Licht wird waermer · Voegel, Musik · Staub im Licht
   SH([18, 'Papas'], 'schluss', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); C.busuhr(k, 6, 1, 4, { lauf: 1, bus: B }); arm(k, { p: { lean: 3 + atmet(k), welt: [1.5, 3.44, .36] }, d: { lean: 5 + atmet(k) } }); });
 };

@@ -16,7 +16,7 @@ module.exports = (S, T) => {
   S([1, 'drei'], 'e14_bus_h', { fahrt: 'e14_bus_h_kommt' }, k => { k.weg([0, .8, 'lin']); k.hand(5, 1.4); H.schritte(k, 'schritte_barfuss', .05, k.d, .21, .55); 
     H.du(k, 9, [[0, 7.2, 3.4, .12, 'lin'], [1.3, 2.2, 2.9, .12, 'lin']], { blick: 184, sp: { klecks: .8 }, legs: 'run', arms: [[0, 'run'], [.35, 'waveR'], [1.2, 'run']], lean: 4 }); });
   // 1d  - · - · Uhr im Bus: 5:52, der Sekundenzeiger laeuft · Schild links angeschnitten · tick, Motor brummt · Glas, Rillen im Kunststoff
-  S([1, 'acht'], 'e14_bus_f', { fahrt: 'e14_bus_f_uhr' }, k => { k.weg([.2, .9, 'lin']); k.hand(3); FAHR(k, { s0: 40 }); C.busuhr(k, 5, 52, 4, { lauf: 1 }); k.sfx('raum', 0, 1, { was: 'r_bus' }); });
+  S([1, 'acht'], 'e14_bus_f', { fahrt: 'e14_bus_f_uhr' }, k => { k.weg([.2, .9, 'lin']); k.hand(3); FAHR(k, { s0: 40 }); C.busuhr(k, 5, 52, 4, { lauf: 1 }); C.tick(k, .5); k.sfx('raum', 0, 1, { was: 'r_bus' }); });
   // 1e  Anlauf, beide Fuesse weg vom Gehweg, landet in der Tuer, Knie beugen · greift die Tuerstange · Augen zu vor Anstrengung, dann auf · die Tuer schliesst sich (Zischen) · Absprung, Landung, bus_tuer · Sprung mit echter Schwerkraft
   S([1, 'springst'], 'e14_bus_h', { fahrt: 'e14_bus_h_sprung' }, k => { k.weg([.1, 1, 'sanft']); k.hand(5); k.sfx('raum', 0, 1, { was: 'r_strasse' }); H.schritte(k, 'schritte_barfuss', .04, .5, .21, .7); const t0 = .62, sp = k.sprung(t0, [-4.45, 2.35, .12], [-4.55, .72, .36], .16); k.sfx('sprung', t0, .6); k.sfx('landung', sp.t1, .7); k.sfx('bus_tuer', Math.min(k.d - .3, sp.t1 + .35), .8); k.shake(sp.t1, .2, 5);
     H.du(k, 9, [[0, -2.0, 3.1, .12, 'lin'], [t0 - .02, -4.35, 2.5, .12, 'lin'], ...sp.welt], { blick: [[0, 190], [t0 - .25, 190], [t0, 268]], sp: { klecks: .8 }, legs: [[0, 'run'], [t0 - .06, 'absprung'], [t0 + .1, 'jump'], [sp.t1, 'landen'], [sp.t1 + .3, 'stand']], arms: [[0, 'run'], [t0, 'up'], [sp.t1 + .1, 'down']], emo: 'strain' }); });
@@ -53,7 +53,7 @@ module.exports = (S, T) => {
   const HALT = 28.35, huepf = k => { const t = C.tc(k) - HALT + .15; return t < 0 ? -A(k) * .8 : 9 * Math.exp(-4 * t) * Math.cos(t * 11); };
 
   // 10a - · - · Uhr: 5:58, Zeiger ruckt · unten zieht die letzte Strasse vorbei · Motor, tick · -
-  S(10, 'e14_bus_f', { fahrt: 'e14_bus_f_uhr' }, k => { k.weg([0, 1, 'lin']); k.hand(3); FAHR(k); C.busuhr(k, 5, 58, 0, { lauf: 1 }); });
+  S(10, 'e14_bus_f', { fahrt: 'e14_bus_f_uhr' }, k => { k.weg([0, 1, 'lin']); k.hand(3); FAHR(k); C.busuhr(k, 5, 58, 0, { lauf: 1 }); C.tick(k, .6); });
   // 10b DU und Papa von hinten; vorn taucht das Haus auf, das Brot haengt schief ueber den Zaun · DUs Haende gehen an den Kopf · Rueckenansicht, Kopf ruckt hoch · das Brot wird groesser · Motor wird leiser · Kamera faehrt wirklich durch die Strasse, Bus als eigene Ebene
   S([10, 'Nächster'], 'e14_halt_os', { fahrt: 'e14_halt_os_innen' }, k => { wegBus(k); k.hand(4, 1.3); const r = REST(k); C.brot(k); C.vorn(k, 'pi', huepf(k)); const bus = [B[0] + r, B[1], B[2]]; C.busuhr(k, 5, 58, 6, { lauf: 1, bus });
     C.papaFahrt(k, { bus, lean: wiege(k), schatten: 0 }); C.duBus(k, { bus, ort: [-4.25, .78, .36], blick: 178, schatten: 0, arms: [[0, 'down'], [k.w('euch') - .1, 'face']], emo: 'shocked', lean: [[0, 0], [k.w('euch'), -5]] }); });
