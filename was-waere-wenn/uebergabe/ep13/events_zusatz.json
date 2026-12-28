@@ -1,0 +1,32 @@
+{
+ "total": 523.25,
+ "sfx": [
+  {
+   "name": "eis_glas",
+   "t": 138.45,
+   "vol": 0.45,
+   "id": "baecker#10"
+  },
+  {
+   "name": "eis_glas",
+   "t": 140.6,
+   "vol": 0.35,
+   "id": "baecker#11"
+  },
+  {
+   "name": "eis_glas",
+   "t": 155.4,
+   "vol": 0.5,
+   "id": "baecker#19"
+  },
+  {
+   "name": "eis_glas",
+   "t": 157.9,
+   "vol": 0.4,
+   "id": "baecker#20"
+  }
+ ],
+ "mood": [],
+ "freeze": [],
+ "shots": []
+}
