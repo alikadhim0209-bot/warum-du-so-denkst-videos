@@ -64,3 +64,6 @@ elif A == 'rathaus':
     _F('d5_quast', *zug((1.6, -1.5, 1.6), (3.41, .37, 1.14), (1.85, -1.25, 1.52), (3.6, .3, 1.18), 27, 2), puppen=AL)
     # an allen Gesichtern entlang, Hefter im Bild
     _F('d5_listen', *zug((-2.6, -2.2, 1.82), (-2.35, .8, .98), (2.6, -2.2, 1.82), (2.35, .8, .98), 26, 7), puppen=AL)
+# ---------- 03 zettel: aufs Fenster, wenn der Regen anfaengt
+if A == 'geburtstagr':
+    _F('d_fenster', *zug((.3, -.5, 1.46), (1.0, 1.9, 1.42), (.5, -.12, 1.5), (1.1, 1.9, 1.5), 30, 3))
