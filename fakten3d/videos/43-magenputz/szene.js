@@ -69,7 +69,7 @@ export default{stimmung:'neugier',musik:'musik-verspielt_1',szenen:[
     lehrerinHinten(l,T0);l.schau([lerp(1.5,.1,stufe(1.1,1.45,t)),1.2,-.6],.95);l.mimik('misstrauisch',.9*stufe(1.0,1.4,t),{t});
     o.alle(T0,i=>{const r=R.indexOf(i),s=1.0+.13*r+.05*zufall(i,3);return{heb:raus((t-s)/.32)*(t>s?1:0)*(i===4?.7:1),lehn:[.16,-.10,.08,-.12,.05,-.12,.14][i]*stufe(s+.15,s+.6,t),blick:[0,1.42,.9],mimik:t>s+.05?['misstrauisch','neugierig','schmunzeln','ueberrascht','skeptisch','neugierig','verwirrt'][i]:null}});
     o.wasser(T0,g);b.fokus([lerp(0,.05,e),lerp(1.17,1.1,e),lerp(.18,-.10,stufe(.9,1.8,t))],{blende:lerp(.9,.30,stufe(.3,1.3,t))});
-    fahre(b,t,t=>{const e=stufe(.0,2.5,t);return[[lerp(.02,.30,e),lerp(1.34,2.05,e),lerp(1.02,1.98,e)],[lerp(0,.20,e),lerp(1.08,.62,e),lerp(.1,-.75,e)],lerp(42,54,e),.02*sin(e*3)]})}}},
+    fahre(b,t,t=>{const e=stufe(.0,2.5,t);return[[lerp(.02,.30,e),lerp(1.29,2.05,e),lerp(1.02,1.98,e)],[lerp(0,.20,e),lerp(1.08,.62,e),lerp(.1,-.75,e)],lerp(42,54,e),.02*sin(e*3)]})}}},
 
 {name:'Husten',ab:{satz:1},bau(b){const o=klassenraum(b,{leute:[0,1,3,4,6]}),{m,l}=o,hu=[.24,.62,.92];return t=>{const T0=t+VON[2],g=K.knurr(T0);let c=0,ein=0;for(const h of hu){const u=t-h;c=Math.max(c,u>-.05?stufe(-.05,.075,u)*exp(-Math.max(0,u-.075)*7):0);ein=Math.max(ein,stufe(-.17,-.07,u)*(1-stufe(-.05,.04,u)))}/* vor jedem Huster kurz Luft holen */const arm=HUB(T0),an0=1-stufe(0,.26,t),lau=stufe(1.24,1.42,t),sen=stufe(1.5,1.9,t);
     sitz(m,T0,{beugen:.46+.08*an0+.24*c-.05*ein-.04*lau,neigen:.02,drehen:-.16*arm*(1-sen*.4)+.02*c,kopf:[.06+.24*c-.06*ein,-.42*arm*(1-sen),.06]});
