@@ -116,7 +116,7 @@ for n, g, pan in (('erz', 1., 0.), ('motor', 1., 0.), ('du', 1., 0.), ('kopie', 
     x = sf.read(f'{B}/spur_{n}.wav')[0]; x = np.pad(x, (0, max(0, N - len(x))))[:N]
     if n == 'kopie':   # Regel 67: solange es Papa nachmacht, Papas Stimme; wenn die Maske faellt, sehr tief (gleiche Aufnahme, gleiche Laenge)
         import subprocess, tempfile
-        for z_, h_ in (('K12', .82), ('K13', .66)):
+        for z_, h_ in (('K12', .60), ('K13', .60)):
             i0, i1 = int((a(z_) - .05)*SR), int((e(z_) + .06)*SR)
             with tempfile.TemporaryDirectory() as td:
                 sf.write(td + '/a.wav', x[i0:i1], SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', td + '/a.wav', '-af', f'rubberband=pitch={h_}:formant=shifted:pitchq=quality', td + '/b.wav'], check=True); y = sf.read(td + '/b.wav')[0]
