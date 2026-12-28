@@ -1,0 +1,388 @@
+{
+"total": 523.25,
+"sfx": [
+{
+"name": "raum",
+"t": 0,
+"vol": 0.55,
+"id": "musik#0",
+"was": "r_brunnen"
+},
+{
+"name": "r_menge",
+"t": 8.6,
+"vol": 0.3,
+"dauer": 9.8,
+"id": "musik#0"
+},
+{
+"name": "r_menge",
+"t": 18.7,
+"vol": 0.25,
+"dauer": 17.3,
+"id": "musik#0"
+},
+{
+"name": "schlurfen",
+"t": 18.8,
+"vol": 0.5,
+"id": "eiche#0"
+},
+{
+"name": "stoff",
+"t": 19.6,
+"vol": 0.4,
+"id": "eiche#0"
+},
+{
+"name": "stoehnen",
+"t": 20.4,
+"vol": 0.45,
+"id": "eiche#0",
+"dist": 4
+},
+{
+"name": "schlucken",
+"t": 23.9,
+"vol": 0.6,
+"id": "eiche#0"
+},
+{
+"name": "stoff",
+"t": 25.6,
+"vol": 0.5,
+"id": "eiche#0"
+},
+{
+"name": "stoff",
+"t": 27.5,
+"vol": 0.4,
+"id": "eiche#0"
+},
+{
+"name": "schlurfen",
+"t": 31.0,
+"vol": 0.35,
+"id": "eiche#0",
+"dist": 5
+},
+{
+"name": "stoff",
+"t": 32.9,
+"vol": 0.6,
+"id": "eiche#0"
+},
+{
+"name": "r_menge",
+"t": 122,
+"vol": 0.25,
+"dauer": 13,
+"id": "musik#0"
+},
+{
+"name": "r_menge",
+"t": 206,
+"vol": 0.4,
+"dauer": 19,
+"id": "musik#0"
+},
+{
+"name": "r_menge",
+"t": 233,
+"vol": 0.4,
+"dauer": 10,
+"id": "musik#0"
+},
+{
+"name": "r_menge",
+"t": 294.8,
+"vol": 0.35,
+"dauer": 18.0,
+"id": "musik#0"
+},
+{
+"name": "schlurfen",
+"t": 295.6,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "schlurfen",
+"t": 297.2,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "schlurfen",
+"t": 301.0,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "schlurfen",
+"t": 302.2,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "schlurfen",
+"t": 306.9,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "schlurfen",
+"t": 307.6,
+"vol": 0.6,
+"id": "seil#0"
+},
+{
+"name": "r_menge",
+"t": 316.9,
+"vol": 0.4,
+"dauer": 11.6,
+"id": "musik#0"
+},
+{
+"name": "r_menge",
+"t": 362,
+"vol": 0.3,
+"dauer": 16,
+"id": "musik#0"
+}
+],
+"mood": [
+[
+0,
+"m_spannung2",
+"musik#0"
+],
+[
+8.2,
+"m_schleich",
+"musik#0"
+],
+[
+35.4,
+"m_verspielt",
+"musik#0"
+],
+[
+43.6,
+"keine",
+"musik#0"
+],
+[
+48.0,
+"m_verspielt",
+"musik#0"
+],
+[
+68.2,
+"m_ukulele",
+"musik#0"
+],
+[
+84.9,
+"keine",
+"musik#0"
+],
+[
+95.3,
+"m_ukulele",
+"musik#0"
+],
+[
+107.2,
+"keine",
+"musik#0"
+],
+[
+114.6,
+"m_verspielt2",
+"musik#0"
+],
+[
+122.2,
+"m_schleich",
+"musik#0"
+],
+[
+155.0,
+"keine",
+"musik#0"
+],
+[
+159.9,
+"m_schleich",
+"musik#0"
+],
+[
+177.6,
+"keine",
+"musik#0"
+],
+[
+178.4,
+"m_verspielt",
+"musik#0"
+],
+[
+195.0,
+"keine",
+"musik#0"
+],
+[
+196.5,
+"m_verspielt2",
+"musik#0"
+],
+[
+205.4,
+"m_spannung",
+"musik#0"
+],
+[
+225.4,
+"keine",
+"musik#0"
+],
+[
+232.7,
+"m_spannung",
+"musik#0"
+],
+[
+259.0,
+"keine",
+"musik#0"
+],
+[
+261.7,
+"m_verspielt2",
+"musik#0"
+],
+[
+279.0,
+"m_schleich",
+"musik#0"
+],
+[
+285.6,
+"keine",
+"musik#0"
+],
+[
+294.6,
+"m_spannung2",
+"musik#0"
+],
+[
+312.9,
+"keine",
+"musik#0"
+],
+[
+316.7,
+"m_spannung",
+"musik#0"
+],
+[
+325.0,
+"keine",
+"musik#0"
+],
+[
+361.7,
+"m_spannung2",
+"musik#0"
+],
+[
+383.8,
+"keine",
+"musik#0"
+],
+[
+387.8,
+"m_spannung2",
+"musik#0"
+],
+[
+399.4,
+"keine",
+"musik#0"
+],
+[
+401.8,
+"m_klang",
+"musik#0"
+],
+[
+408.8,
+"keine",
+"musik#0"
+],
+[
+415.4,
+"m_verspielt2",
+"musik#0"
+],
+[
+430.6,
+"m_teppich",
+"musik#0"
+],
+[
+442.0,
+"keine",
+"musik#0"
+],
+[
+447.9,
+"m_traurig",
+"musik#0"
+],
+[
+462.3,
+"keine",
+"musik#0"
+],
+[
+468.5,
+"m_traurig",
+"musik#0"
+],
+[
+475.1,
+"keine",
+"musik#0"
+],
+[
+477.0,
+"m_teppich",
+"musik#0"
+],
+[
+486.4,
+"m_warm",
+"musik#0"
+],
+[
+505.2,
+"keine",
+"musik#0"
+],
+[
+509.3,
+"m_warm2",
+"musik#0"
+],
+[
+520.0,
+"keine",
+"musik#0"
+]
+],
+"freeze": [],
+"shots": []
+}
