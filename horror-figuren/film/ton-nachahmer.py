@@ -1,6 +1,6 @@
 """Ton fuer "Der Nachahmer sitzt auf deinem Platz": Stimmen und nur echte ElevenLabs-Aufnahmen aus klaenge/ im privaten Repo (Schnitt, Filter, Tonhoehe, Hall; nichts erzeugt).
 KL=<klaenge> python3 film/ton-nachahmer.py <build> -> roh.wav, schreck.wav, fx.wav, ereignisse.json"""
-import json, os, sys, numpy as np, soundfile as sf
+import json, os, subprocess, sys, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from scipy.signal import fftconvolve
 from scipy.ndimage import maximum_filter1d, uniform_filter1d
@@ -25,7 +25,7 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 def lauf(x, ab, n, ub=.6):
     u = min(int(ub*SR), len(x)//4); y = x.copy(); q = np.linspace(0, 1, u); y = np.concatenate([y[u:-u], y[-u:]*np.sqrt(1 - q) + y[:u]*np.sqrt(q)]); return np.take(y, int(ab*SR) + np.arange(n), mode='wrap')
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); q = t0 + np.arange(n)/SR; leg(z, t0, rand(lauf(x, ab, n)*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
-T1, T2, T3, T4 = a('hebt', 2.15), a('spiegel', 2.9), a('klinke', 2.35), a('hinten', .05); HT, KT, LT, WT = a('hand'), a('klinke'), a('lauf'), a('winkt')
+T1, T2, T3, T4 = a('hebt', 2.15), a('spiegel', 2.9), a('klinke', 8.75), a('hinten', .05); HT, KT, LT, WT = a('hand'), a('klinke'), a('lauf'), a('winkt')
 # ---- Raum: draussen Winterwind, drinnen Stube mit Uhr, Ofen und leisem Tischgemurmel (nur solange sie noch essen), im Garten frueher Vogelruhe aus dem Friedhof
 E = SC.index
 innen0, innen1, gart0, gart1, aus_ = schn(a('flur')), schn(LT), schn(a('garten')), schn(a('N1')), schn(LT)
@@ -54,12 +54,16 @@ so(w('E2', 6, .3), .04); so(w('E2', 8, .1), .05, .2); tr(a('dreh', .22), norm(fi
 for i in range(5): tr(a('teller', .35 + .34*i), tief(gl(0), 1/(1 + .06*i)), .12 + .02*i, f'Teller {i + 1}', -.3 + .15*i)
 so(HT + .3, .05, .3); so(HT + .55, .05, -.3)
 tr(T2 - 1.35, norm(filt(ab_('diele_knarrt', .8, aus=.3), 200, 3000)), .07, 'Diele knarrt vor dem Spiegel')
-tr(a('garten', 1.55), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .15, 'Nagel ritzt die Hand', -.1); [tr(a('garten', q), norm(filt(st('lippen_blasen_1', .85, 1.35, .06, .2), 500, 6000)), .085, 'Mama pustet' if i == 0 else None, .15) for i, q in enumerate((2.95, 4.15))]
+for i in range(4): tr(a('garten', .12 + .44*i), norm(filt(hz, 120, 3000)), .06, 'Er laeuft ueber die Bretter' if not i else None, -.1)
+leg(fx, a('garten', .75), norm(filt(st('stoff', .85, 1.7, .1, .15), 900, 7000)), .05)
+tr(a('garten', 1.62), norm(filt(ab_('kratzen_1', .18, aus=.1), 700, 9000)), .15, 'Nagel ritzt die Hand', -.1); [tr(a('garten', q), norm(filt(st('lippen_blasen_1', .85, 1.35, .06, .2), 500, 6000)), .085, 'Mama pustet' if i == 0 else None, .15) for i, q in enumerate((3.70,))]
 tr(a('still', 3.3), norm(filt(ab_('diele_knarrt', .9, aus=.4), 90, 1800)), .10, 'Etwas unter dem Tisch', .1)
-tr(a('still', 4.02), norm(filt(ab_('knochen_brechen_2', .35, aus=.2), 200, 7000)), .22, 'Der Fuss dreht sich weiter', -.1)
-stu = norm(filt(ab_('stuhl_3', .8, aus=.3), 120, 5000)); tr(w('E6', 3, .20), rand(stu[int(.055*SR):], .004, .02), .14, 'Er steht langsam auf', -.1)
-kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]
-tr(KT + 1.05, ab_('klinke_2', .4), .16, 'Hand an der Klinke', .2); tr(KT + 1.45, ab_('klinke_ruettelt', .5, aus=.2), .13, 'Klinke klemmt', .2)
+kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]; knl = [norm(np.tanh(2.2*norm(filt(tief(ab_(f'knochen_brechen_{1 + i % 2}', .6, aus=.25), .88), 70, 9000)))) for i in range(2)]
+for i, q in enumerate((4.02, 4.72, 5.42)): tr(a('still', q), knl[i % 2], (.42, .48, .60)[i], 'Beide Fuesse knacken nach hinten' if not i else 'noch ein Knacken', -.1)   # laut wie brechende Knochen, genau auf der Drehung
+tr(KT + 1.14, ab_('klinke_2', .4), .20, 'Hand findet die Klinke', .2); tr(KT + 1.48, ab_('klinke_ruettelt', .5, aus=.2), .20, 'Abgeschlossen', .2)
+so(KT + 3.2, .06, .1); tr(KT + 4.20, norm(filt(ab_('schluessel_dreht', .45, aus=.12), 200, 10000)), .20, 'Schluessel dreht sich', .2); tr(KT + 4.60, norm(ab_('riegel_2', .5, aus=.2)), .24, 'Riegel geht auf', .2)
+stu = norm(filt(ab_('stuhl_3', .9, aus=.3), 120, 5000)); tr(KT + 5.38, stu, .20, 'Er steht auf', -.1); tr(KT + 6.05, norm(kn[0]), .16, None, -.1)
+tr(T3 - .62, norm(filt(ab_('lichtschalter_1', .3, aus=.1), 200, 9000)), .16, 'Licht geht aus', -.2)
 for i, t in enumerate((T3 + 1.25, T3 + 1.7, T3 + 2.15)): tr(t, norm(kn[i % 2]), (.36, .15, .15)[i], 'Sein Kopf knackt herum', -.1)
 tr(LT + .15, ab_('tuer_knallt', .9, aus=.4), .26, 'Tuer fliegt auf', .3)
 so(a('waehlt', .1), .05)
@@ -70,13 +74,13 @@ so(WT + 2.2, .05); so(T4 + .75, .05, .1)
 puf = AT.zerlege(lade(f'{KL}/keuchen_mann.ogg') if os.path.exists(f'{KL}/keuchen_mann.ogg') else lade(f'{KL}/atem_mann.ogg')); r = np.random.default_rng(4)
 def puste(t, d, g, z=at, f=1.): s, m = puf[1][int(r.integers(len(puf[1])))]; leg(z, max(0, t + d*.45 - m/SR), tief(filt(s, 300, 4200), f), g); s, m = puf[0][int(r.integers(len(puf[0])))]; leg(z, max(0, t - .32 - m/SR), tief(filt(s, 400, 5000), f), g*.45)
 stumm = lambda t, d: any(z.get('w') and z['a'] - .05 < t + d*.5 < z['b'] for z in Z.values())
-AT_L = [(q[0] - .1, .35, .11) for q in json.load(open(B + '/atem.json'))] + [(t, .5, .07) for t in np.arange(LT + 2.9, a('E7') - .3, .95)] + [(t, .5, .05) for t in np.arange(WT + .4, T4 - 1.6, 1.4)] + [(t, .5, .05) for t in (HT + 1.2, HT + 2.6, HT + 4.6, a('spiegel', .4), a('still', 1.0), a('still', 2.6), KT + .2, KT + .9)]
+AT_L = [(q[0] - .1, .35, .11) for q in json.load(open(B + '/atem.json'))] + [(t, .5, .07) for t in np.arange(LT + 2.9, a('E7') - .3, .95)] + [(t, .5, .05) for t in np.arange(WT + .4, T4 - 1.6, 1.4)] + [(t, .5, .05) for t in (HT + 1.2, HT + 2.6, HT + 4.6, a('spiegel', .4), a('still', 1.0), a('still', 2.6), KT + .3, KT + 2.4, KT + 3.4, KT + 5.1, KT + 6.8)]
 for t, d, g in AT_L:
     if not stumm(t, d): puste(t, d, g)
-for t in (T2 + 1.0, T3 + 1.5, T3 + 2.4, T4 + 1.2, a('schluss', .9)): puste(t, .8, .09, wes, .72)      # er atmet tiefer als du
+for t in (T2 + 1.0, T3 + 1.5, T3 + 2.4, T4 + 3.0, a('schluss', .9)): puste(t, .8, .09, wes, .72)      # er atmet tiefer als du
 # ---- Spannung: vor jedem Schreck reisst alles ab
 dr = rms(filt(k('drone_dunkel'), 34, 420)); tp = [rms(filt(k(f'spannung_teppich_{i}'), 45, 5000)) for i in (1, 2)]; herz = [rms(filt(k(q), 40, 9000)) for q in ('herzschlag_handy', 'herzrasen_handy')]; ge = [rms(filt(k(f'geigen_steigen_{i}'), 160, 6500)) for i in (1, 2)]
-V = ((T1, 1.05), (T2, 1.25), (T3, .85), (T4, 1.8))
+V = ((T1, 1.05), (T2, 1.25), (T3, .95), (T4, 1.8))
 ab = [.05] + [t + 1.7 for t, _ in V]; bi = [t - d for t, d in V] + [D - .04]
 for i, (t0, t1) in enumerate(zip(ab, bi)):
     if t1 - t0 < 1: continue
@@ -86,7 +90,7 @@ def bis(x, t0, t1, g, kurve=(.25, 1)): n = min(len(x), int((t1 - t0)*SR)); leg(m
 bis(ge[0], 4.8, bi[0], .013); bis(ge[1], HT, bi[1], .012);
 bis(herz[0], a('still', -1), a('boden'), .022); bis(ge[0], a('still'), a('boden'), .013); bis(ge[1], a('E6'), bi[2], .016); bis(ge[0], a('M1', 2), bi[3], .019);
 # Herz: eigene Spur, klar im Vordergrund. Musik und Raum gehen dort zurueck, unter Sprache tritt es etwas zurueck, vor jedem Schreck reisst es ab
-hs = np.zeros((N, 2)); HERZ = [(0, T1 - 4.2, bi[0], (.6, 1)), (0, HT, HT + 4.3, (.6, 1)), (1, T2 - 4.6, bi[1], (.7, 1.1)), (0, a('still', -.1), a('boden', .2), (.7, 1)), (1, T3 - 4.4, bi[2], (.7, 1.1)), (1, T3 + 1.3, a('laterne', .6), (1.1, .8)), (0, a('waehlt'), a('waehlt', 1.5), (.7, .8)), (1, WT, bi[3], (.6, 1.25)), (1, T4 + 1.9, a('schluss', 1.5), (.45, .95))]
+hs = np.zeros((N, 2)); HERZ = [(0, T1 - 4.2, bi[0], (.6, 1)), (0, HT, HT + 4.3, (.6, 1)), (1, T2 - 4.6, bi[1], (.7, 1.1)), (0, a('still', -.1), a('boden', .2), (.7, 1)), (1, T3 - 4.4, bi[2], (.7, 1.1)), (1, T3 + 1.3, a('laterne', .6), (1.1, .8)), (0, a('waehlt'), a('waehlt', 1.5), (.7, .8)), (1, WT, bi[3], (.6, 1.25)), (1, T4 + 3.3, a('schluss', 1.5), (.45, .95))]
 for i, t0, t1, ku in HERZ: teppich(hs, herz[i], t0, t1, [(t0, ku[0]), (t1, ku[1])], .060, 0, 0, .35, .06)
 imh = np.clip(maximum_filter1d((abs(hs[:, 0]) > 1e-3).astype(float), int(.9*SR)), 0, 1); imh = uniform_filter1d(imh, int(.3*SR)); mus *= (1 - .72*imh)[:, None]; amb *= (1 - .60*imh)[:, None]
 def schlaege(x):   # Zeiten der einzelnen Schlaege fuer herzpruefe.py
@@ -98,16 +102,17 @@ def schlaege(x):   # Zeiten der einzelnen Schlaege fuer herzpruefe.py
 json.dump(schlaege(hs.mean(1)), open(B + '/herz.json', 'w'))
 stoer = norm(filt(st('schrei_verzerrt_1', .2, .55, .004, .03), 500, 7000)); tr(HT + 4.42, np.sign(stoer)*np.abs(stoer)**.6, .20, 'Bildstoerung, sein Gesicht')
 for d in (1.55, 1.71): tr(a('schluss', d), norm(filt(hz, 2200, 9000)), .09, 'Laterne flackert' if d < 1.6 else None, -.2)
-for z, r_ in ((mus, .06), (amb, .25), (hs, .12), (at, .1)): leer(z, a('still', 3.99), .60, .30, r_)   # fast still vor dem Knacken
+for z, r_ in ((mus, .06), (amb, .25), (hs, .12), (at, .1)): leer(z, a('still', 3.99), .70, .30, r_)   # fast still vor dem Knacken
 for t, d in V: leer(hs, t, d, .04); leer(mus, t, d, .04); leer(at, t, min(d, .6), .4); leer(fx, t, min(d, .45), .1); leer(wes, t, min(d, .45), .1); leer(amb, t, min(d, 1.4), .3, .30)
 # ---- Schreckmomente: jeder mit eigenem Klang, der letzte ist der staerkste
 kurz = lambda x: x[max(0, int((anschlag(x) - .03)*SR)):][:int(3.2*SR)]
 def schreck(t, Q, g, halten, weg, laut=None): z = np.zeros((N, 2)); schlag(z, t, [kurz(k(q) if isinstance(q, str) else q) for q in Q], laut or [.65] + [1]*(len(Q) - 1)); z = np.tanh(z*3.2)*.32; z *= np.interp(np.arange(N)/SR, [t + halten, t + halten + weg], [1, 0])[:, None]; sch[:] += z*g
 hd = norm(tief(ab_('knochen_brechen_1', 1.2, aus=.4), .8)); hol = norm(filt(ab_('fenster_tuer_splittert', 1.6, aus=.5), 90, 9000)); sh = norm(kurz(k('schrei_haende_1')))
 schreck(T1, ['schreck_schlag_1', 'geigen_reissen_1', 'schrei_verzerrt_2', hd], .82, .35, .45, [.6, 1, .8, 1.2])
-schreck(T2, ['schreck_schlag_2', 'glas_zerbricht_1', 'geigen_reissen_2', 'schrei_verzerrt_1'], .97, .65, 1.0, [.6, 1.2, 1, 1])
+schreck(T2, ['schreck_schlag_2', 'glas_zerbricht_1', 'geigen_reissen_2', 'schrei_verzerrt_1'], .97, 1.45, .9, [.6, 1.2, 1, 1])
 schreck(T3, ['schreck_schlag_1', hol, 'geigen_reissen_1', 'turm_schrei', 'knochen_brechen_2'], .92, .70, 1.0, [.8, .9, 1, 1.1, 1.2])
-schreck(T4, ['schreck_schlag_2', sh, 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1', 'schrei_verzerrt_2', 'glas_zerbricht_2'], 1., 1.30, .55, [.7, 1.4, 1, 1, 1.1, .9, .7])
+schreck(T4, ['schreck_schlag_2', sh, 'schrei_verzerrt_1', 'geigen_reissen_2', 'knochen_brechen_1', 'schrei_verzerrt_2', 'glas_zerbricht_2'], 1., 2.35, .80, [.7, 1.4, 1, 1, 1.1, .9, .7])
+for q, g_ in ((1.75, .20), (2.35, .26), (2.95, .30)): tr(T4 + q, knl[0 if q > 2 else 1], g_, 'Der Mund reisst auf' if q < 2 else None)
 for t, n in ((T1, 'Alle Haende gehen hoch'), (T2, 'Gesicht im Spiegel'), (T3, 'Er haengt kopfueber da'), (T4, 'Er steht hinter dir')): EV.append([round(t, 3), n])
 # ---- Stimmen: E8 beginnt als Erzaehler und kippt in die Stimme des Nachahmers (N2, gleiche Worte)
 sp = np.zeros((N, 2)); lies = lambda n: (lambda x: np.pad((x if x.ndim == 1 else x.mean(1))[:N], (0, max(0, N - len(x)))))(sf.read(f'{B}/spur_{n}.wav')[0]); T = np.arange(N)/SR
@@ -121,7 +126,9 @@ for n_, gn, pan in (('erz', 1.0, 0), ('du', 1.05, .05), ('nach', 1.05, -.12), ('
     elif n_ == 'mutter': y = filt(x, 330, 3600); y = np.tanh(y*4)/4; m = (T > a('M1', -.1)) & (T < e('M1', .2)); y *= pegel(x, a('M1'), e('M1'))/pegel(y, a('M1'), e('M1')); x = np.where(m, y, hall(x, .3, 3200, .08)[:N])
     else: x = hall(filt(x, 80), .30, 3200, .08)[:N]
     sp += np.stack([x*np.sqrt((1 - pan)/2), x*np.sqrt((1 + pan)/2)], 1)*1.414*gn
-y = n2(); y = hall(filt(y, 60), .5, 3000, .16); y = y/np.abs(y).max()*np.abs(lies('erz')).max(); print('N2 %.2f s ab %.2f' % (len(y)/SR, w('E8', 2))); n0 = w('E8', 2) - (ZW - Y0); q = np.arange(len(y))/SR + n0; leg(sp, n0, y*np.interp(q, [kip - .30, kip], [.0, 1.1]), 1.)
+def tiefer(x, f):   # Tonhoehe runter, Tempo gleich
+    q = B + '/tief-'; sf.write(q + 'a.wav', x, SR, subtype='FLOAT'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', q + 'a.wav', '-af', f'rubberband=pitch={f}:pitchq=quality:window=long:formant=shifted', '-c:a', 'pcm_f32le', q + 'b.wav'], check=True); y = sf.read(q + 'b.wav')[0]; return np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+y = n2(); y = tiefer(y, .80); y = filt(y, 45) + .55*filt(y, 60, 220) + .35*filt(y, 1800, 6500); y = hall(y, .5, 3000, .10); y = y/np.abs(y).max()*np.abs(lies('erz')).max(); print('N2 %.2f s ab %.2f' % (len(y)/SR, w('E8', 2))); n0 = w('E8', 2) - (ZW - Y0); q = np.arange(len(y))/SR + n0; leg(sp, n0, y*np.interp(q, [kip - .30, kip], [.0, 1.1]), 1.)
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); sp *= np.clip(.062/np.maximum(h, 1e-6), None, 1)[:, None]**.75*1.4; duck = 1 - .5*np.clip(h/.05, 0, 1)
 b = uniform_filter1d(np.clip(maximum_filter1d(h, int(.4*SR))/.03, 0, 1), int(.25*SR)); md = 1 - .84*b; wd = 1 - .80*b; sch *= (1 - .75*np.clip(h/.045, 0, 1))[:, None]
 HG = fx*(.45 + .55*duck[:, None]) + amb*(1 - .45*b)[:, None] + wes*wd[:, None] + at*duck[:, None] + mus*md[:, None] + hs*(1 - .45*b)[:, None]; m = sp*.92 + HG; assert np.isfinite(m).all(); m /= max(1, np.abs(m).max())
