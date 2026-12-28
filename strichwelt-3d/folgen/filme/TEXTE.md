@@ -62,3 +62,11 @@ Weggelassen: der zweite Teil der Zweihundert-Stunden-Erklärung, die Studie zum 
 **Titel:** Warum bestellt er HUNDERT Freunde?
 **Beschreibung:** Er ist neu in der Stadt, und niemand klingelt. Also versucht er es mit Sportwagen, Aushang, Riesenschild und hundert gemieteten Freunden. Was ihm wirklich fehlt, zeigt erst eine Nachbarin auf einer wackligen Leiter: gemeinsame Stunden. (Die Geschichte ist erfunden. Echt ist die Studie zu den Stunden bis zur Freundschaft: Jeffrey Hall, 2018.)
 **Erster Kommentar:** Bei welcher Stunde bist du mit deinem besten Freund? ⏱️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit jemandem, den du mal wieder anrufen solltest, und abonniere den Kanal.
+
+---
+
+## malgeld (28.12.2026, Hochformat, 1:07)
+**Titel:** Er bezahlt sein Kind fürs Malen. Plötzlich malt es NICHTS mehr.
+**Beschreibung:** Ein Euro für jedes Bild, was soll da schiefgehen? Am Mittwoch malt sie nur noch Striche, am Donnerstag gar nicht mehr. Denn ein Versprechen macht aus Spaß einen Job. Wie Papa das rettet? Mit einem Pferd, das fünf Beine hat. (Die Geschichte ist erfunden. Echt ist der Versuch: Mark Lepper, David Greene und Richard Nisbett zeigten 1973, dass Kinder, denen man fürs Malen eine Urkunde versprach, später von selbst weniger malten. Kinder, die sie als Überraschung bekamen, malten einfach weiter.)
+**Erster Kommentar:** Was hast du als Kind geliebt, bis es Pflicht wurde? 🖍️ Schreib es in die Kommentare! Lass ein Like da, teile das Video mit allen Eltern, die du kennst, und abonniere den Kanal.
+**Titelbild:** Bild aus dem Film: das Mädchen hält das Blatt mit dem einen Strich hoch, Papa staunt, daneben der Münzhaufen (Sekunde 1). Text: „1 € PRO STRICH?“

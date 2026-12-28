@@ -80,7 +80,18 @@ Nur ElevenLabs. Geräusche zuerst in der gemeinsamen Sammlung suchen, `ton/samml
 - Schluss höchstens 1 Sekunde nach dem letzten Wort, keine Schlusskarte, kein Schwarz.
 - Nachträglich kürzen ohne neue Stimme: `werkzeug/uebergang.sh` rechnet den neuen Übergang, `werkzeug/kuerzen.py` baut Bild und Ton neu zusammen (ganze Sätze, kein Sprung in der Musik). Beispiele stehen in der Datei.
 
-## 11. Vor dem Abgeben prüfen
+## 11. Fehlerliste vom 28.12.2026: gilt für jedes neue Video
+- Untertitel verdecken nie Hände, Zahlen, Schilder, Handys oder das, worum es gerade geht. Höhe je Eintrag in `KURZ.de.untertitel.json`: Feld `"y"` in Bildpunkten (ohne Angabe 1376 im Hochformat, 978 im Querformat). 1580 bis 1600 liegt meist frei auf dem Boden.
+- Zahl im Bild = gesprochene Zahl, zur selben Zeit. „Zehn Bilder“ sind zehn, „hundert“ sind hundert.
+- Was gezeichnet oder geschrieben wird, entsteht unter der Stiftspitze. Handlung genau beim Wort.
+- Schilder und Köpfe nicht am Rand anschneiden, Hände nicht durch Gegenstände.
+- Sitzt eine Figur hinter einem Tisch, verschwinden ihre Hände unter der Platte. Lösung: dieselbe Figur ein zweites Mal nur mit Armen zeichnen (Pose-Feld `nurArme: 'lr'`, Muster `AmTisch` in `stand/malgeld/src/malgeld_hilfe.js`).
+- Tische und andere Möbel nicht mit `clone()` verdoppeln, sonst scheinen Linien durch. Neu bauen.
+- Bemalte Flächen in jedem Bild neu setzen, auch wenn sich nichts ändert. Sonst sind sie schwarz, wenn das Rechnen mitten in der Szene beginnt.
+- Einzelne Stellen neu rechnen: `werkzeug/stueck.sh FOLGE ZIELORDNER [quer] -- VON:BIS`, danach den Film neu zusammensetzen.
+- Tonspitze höchstens −1 dBTP, Geräusche nur aus `ton/sammlung.py` (ElevenLabs).
+
+## 12. Vor dem Abgeben prüfen
 1. `werkzeug/standbild_pruefen.sh FILM.mp4` meldet nichts, `python3 werkzeug/film_pruefen.py arbeit/…/bilder` ebenso.
 2. Bögen vom fertigen Film ansehen (alle 0,4 Sekunden ein Bild): Hände, Gesichter, Schilder, Untertitel.
 3. Lautstärke, Länge, Größe unter 100 MB (sonst nimmt GitHub die Datei nicht).
