@@ -155,7 +155,7 @@ def fuelle(png, jpg, grund, kabine):
 
 ganz = set(s.objects); aussen = ganz - kab
 if LAUF:                                         # die Kabine ist Aussparung: dahinter wird nichts gerechnet
-    D = os.path.join(ROOT, 'build', 'kabine', VIEW); os.makedirs(D, exist_ok=True); s.cycles.seed = 3; GR = os.path.join(D, 'grund.png'); KP = os.path.join(OUT, 'e12d_kabine_' + VIEW + '_kab.png')
+    D = os.path.join(ROOT, 'build', 'kabine', VIEW); os.makedirs(D, exist_ok=True); s.cycles.seed = 3; GR = os.path.join(D, 'grund.jpg'); KP = os.path.join(OUT, 'e12d_kabine_' + VIEW + '_kab.png')
     stelle(pfl, 0)
     if not os.path.exists(GR): bild(GR, .62, 24, False, aussen - pfl_n)
     for o in kab: o.is_holdout = True
