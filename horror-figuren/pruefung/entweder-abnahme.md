@@ -138,6 +138,7 @@ Film 5:27,3 (9817 Bilder, 30 je Sekunde), Teil 1 2:44,9 und Teil 2 2:44,0. Der l
 | Stille bei der Erscheinung hinter Hana | behoben, leiser Raumton (5:09 bis 5:26) |
 | Tonspitzen | Film −1,2, Teil 1 −1,4, Teil 2 −1,3 dBTP |
 | Untertitel verdecken nichts Wichtiges | 29 Zeilen verschoben, alle 126 angesehen. Darum stehen einige höher als sonst (0:03, 1:06, 3:20, 4:08) |
+| Unterkante der Schrift höchstens 80 % der Höhe | erfüllt, tiefste Zeile bei 79,6 %, „Teil 2 folgt“ bei 78,5 % |
 | Schrift im Bild doppelt | kommt nicht vor |
 
 ## Bis zum Ende schauen (Nr. 56)
