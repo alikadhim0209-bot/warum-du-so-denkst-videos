@@ -42,6 +42,11 @@ def strassenrand(v):
     seite = 1 if v == 'l' else -1
     for fn, y in ((band.mitte, 6.3), (band.fern, 13.5)):
         random.seed(3); bau(fn, -26 if seite > 0 else 28, y if seite > 0 else y * -1 - 5.4, .1, 0 if seite > 0 else 180)
+    if v == 'h':                                                     # Hausseite hinter der Kamera und die Strasse hinunter
+        for fn, y in ((band.mitte, 7.7), (band.fern, 14.5)):
+            random.seed(3); bau(fn, -72, y, .1, 0)
+        for fn, y in ((band.mitte, -11.7), (band.fern, -18.9)):
+            random.seed(3); bau(fn, -36, y, .1, 180)
     if v == 'l':
         [(cyl(x, 2.3, .1, .07, 4.8, mat('#39405a', .5, .3), r2=.045), cyl(x, 2.3, .1, .12, .5, mat('#39405a', .5, .3), r2=.085), tube([(x, 2.3, 4.8), (x, 2.0, 5.25), (x, 1.2, 5.3)], .035, mat('#39405a', .5, .3)), box(x, 1.0, 5.22, .2, .6, .1, mat('#fff0c8', .4, emit=1.6), .03)) for x in (-10.5, 3.6, 17)]
 
@@ -59,8 +64,6 @@ if __name__ == '__main__':
                 bus(0, 0, tuer=1); buslicht(1.4)
                 cyl(-6.6, 2.6, .12, .045, 2.6, mat('#8a93a3', .4, .5)); cyl(-6.6, 2.6, 0, .32, .05, mat('#f2c53d', .5), rot=(90, 0, 0), bevel=.01).location = (-6.6, 2.6, 2.7); text('H', -6.6, 2.64, 2.7, .42, mat('#3d8f56', .5), rot=(90, 0, 180)); _k(-6.85, -6.35, 2.57, 2.63, 1.5, 2.2, mat('#fff6e4', .6), .01); text('SCHULSTRASSE', -6.6, 2.64, 2.3, .13, mat('#2a2540', .6), rot=(90, 0, 180))
                 bau(lambda: bench(0, 0), -9.0, 4.6, .12, 180)
-            himmel_ = verlauf([(0, '#ffd9a8'), (.2, '#ffcfae'), (.45, '#eec6c8'), (1, '#a9bfe6')], 1.0)
-            licht_egal(neu(lambda: box(0, 60 if v == 'l' else -60, -4, 260, .1, 60, himmel_, 0)))
-            bl._world('#c4d0ec', '#ffd6b8', .8); bl._sun((74, 0, 118 if v == 'l' else 62), 2.6, '#ffc48e', 1.5)
+            bl._world('#a9bfe6', '#ffd2a8', .8); bl._sun((74, 0, 118 if v == 'l' else 62), 2.6, '#ffc48e', 1.5)
         camera(*{'f': ((-1.6, .1, 1.75), (-5.2, 0, 1.6), 24), 'h': ((-1.5, 6.6, 1.6), (-4.2, 1.2, 1.5), 27), 'l': ((-.5, -2.4, 1.3), (-1.2, 3.2, 1.3), 27)}[v])
         render('e14_bus', v, ANK)

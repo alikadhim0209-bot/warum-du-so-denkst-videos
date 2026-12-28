@@ -281,7 +281,7 @@ def kabine():
         # Bordkasse (Pult) und halbhohe Tuer der Kabine
         _k(-4.72, -4.36, -.2, -.02, z + .1, z + .86, gr, .02); _k(-4.76, -4.32, -.24, .02, z + .86, z + .93, du, .015)
         _k(-4.72, -4.58, -.2, -.04, z + .97, z + 1.09, mat('#5b6478', .5), .02); _k(-4.583, -4.575, -.18, -.06, z + 1.02, z + 1.075, mat('#9fd0b0', .3, emit=.5), .003)
-        _k(-4.36, -3.88, -.16, -.12, z + .1, z + .88, mat('#dfe3dc', .6), .015); _k(-4.38, -3.86, -.175, -.105, z + .86, z + .91, du, .012)
+# (Kabine ist zum Gang offen: Papa geht in 10 dort hinaus)
         cyl(-4.46, -.1, z + .93, .045, .02, mat('#c9ced6', .3, .7))
     with grp('kabine'):
         # Trennwand hinter dem Fahrer: unten Holz, oben Glas
@@ -309,6 +309,9 @@ def innenleben():
         box(-3.72, .1, BODEN_Z + .72, .11, .12, .2, mat('#ff9a3c', .45), .025); _box0(-3.78, .1, BODEN_Z + .86, .004, .07, .012, mat('#2a2540', .5), 0)
         _k(-3.9, -3.78, .82, 1.04, BODEN_Z + .3, BODEN_Z + .62, mat('#3d8f86', .6), .02)
     with grp('sitze'):
+        for x in (-2.9, 3.0):                                        # Radkaesten innen
+            for s in (-1, 1):
+                _k(x - .6, x + .6, s * .86, s * 1.18, BODEN_Z, BODEN_Z + .66, mat('#8793a0', .75, noise=.08, noise_scale=20), .07)
         for i, x in enumerate((-3.1, -2.3, -1.5, 1.6, 2.4, 3.2)):
             sitzreihe(x, -1, i * 3)
         for i, x in enumerate((-2.9, -2.1, -1.3, 1.6, 2.4, 3.2)):

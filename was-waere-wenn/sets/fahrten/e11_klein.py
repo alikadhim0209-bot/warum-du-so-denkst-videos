@@ -115,3 +115,9 @@ elif A == 'dusche':
 if A == 'zimmerk':
     # c_keil: der Keil von schraeg oben, bildfuellend; Dreieck zeigt wie bei den drei Keilen am Leuchtturm im Bild nach unten (Ueberblendung)
     _F('c_keil', *zug((.44, -1.08, .6), (.55, -.24, .05), (.5, -.86, .5), (.56, -.24, .04), 36, 2))
+# ---- Folge 14, Teil C, Kapitel 08 vorgarten: DUs Bett und der Wecker auf dem Nachttisch (-1.10, -.31, .485), Nacht und Morgen gleich ----
+if A in ('zimmern', 'zimmer'):
+    _F('c8_wecker', *zug((-.98, -1.30, .86), (-1.10, -.30, .575), (-1.02, -1.12, .80), (-1.10, -.30, .575), 34, 2))
+    _F('c8_schalter', *zug((-1.02, -.88, .68), (-1.10, -.31, .555), (-1.05, -.76, .64), (-1.10, -.31, .545), 36, 2))
+    _F('c8_bett', *zug((-.85, -3.15, 1.42), (-1.52, -.7, .92), (-1.05, -2.75, 1.36), (-1.55, -.7, .95), 29, 2), puppen=[P(DU, -1.74, -.75, .1)])
+    _F('c8_kissen', *zug((-.72, -1.95, 1.12), (-1.62, -.62, .82), (-.86, -1.72, 1.08), (-1.62, -.62, .84), 30, 2), puppen=[P(DU, -1.74, -.75, .1)])
