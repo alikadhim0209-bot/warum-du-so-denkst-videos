@@ -18,9 +18,10 @@ export function treu(m, o = {}) { if (m.userData.treu) return m; m.userData.treu
         float k=mix(1.,mix(.62,1.10,ma),nah*.85); k*=mix(1.,mix(.72,1.06,smoothstep(.15,.6,ri)),bund*.8); k*=mix(.66,1.,falte)*bausch; diffuseColor.rgb*=k; }`);
     f = f.replace(/vec3 outgoingLight = [^;]+;/, (z) => z + `
       { vec3 alb=max(diffuseColor.rgb,vec3(.006)); vec3 li=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/alb; float g=dot(li,vec3(.30,.55,.15));
-        float fl=uFl*${o.k ?? '1.'}; float z2=fl+(1.0-fl)*(1.-exp(-g*1.35)); vec3 neu=alb*uFt*z2*.96; outgoingLight=mix(outgoingLight,neu+totalEmissiveRadiance,uFk*${o.k ?? '1.'}); }`);
+        float fl=uFl*${o.k ?? '1.'}; float z2=fl+(1.0-fl)*(1.-exp(-g*1.35)); vec3 neu=alb*uFt*z2*.96; ${o.haut ? `{ // Haut: Schatten werden warm und rosig statt grau, an der Lichtgrenze schimmert Blut durch, blaues Nachtlicht faerbt kaum
+          float hell=smoothstep(.38,.92,z2), gr=smoothstep(.05,.45,g)*(1.-smoothstep(.45,1.5,g)); vec3 to=mix(vec3(1.02,.885,.85),vec3(1.04,.982,.965),hell); to*=mix(vec3(1.),vec3(1.05,.95,.93),gr); neu=alb*to*(z2*.95+.03); }` : ''} outgoingLight=mix(outgoingLight,neu+totalEmissiveRadiance,uFk*${o.k ?? '1.'}); }`);
     s.fragmentShader = f; };
-  m.customProgramCacheKey = () => 'treu' + (o.weich ?? '') + (o.k ?? '') + (strick ? 'S' : '') + key; m.needsUpdate = true; return m; }
+  m.customProgramCacheKey = () => 'treu' + (o.weich ?? '') + (o.k ?? '') + (strick ? 'S' : '') + (o.haut ? 'H' : '') + key; m.needsUpdate = true; return m; }
 export function figurTreu(f, wer = () => ({})) { for (const n of f.netze) { const m = n.material; if (!m.isMeshToonMaterial || n.userData.auge) continue; treu(m, wer(n) || {}); } }
 
 // Gewichte aus der Nachbarschaft weich mitteln, damit Kanten beim Beugen glatt bleiben

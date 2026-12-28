@@ -248,6 +248,17 @@ def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9
     Tk = koerper(); ce = f.V[Tk]; aw = np.degrees(np.arctan2(ce[..., 0], ce[..., 2] - f.g('Neck')[2])); mi = np.interp(aw, AW, mitte); dy = ce[..., 1] - mi; vo_ = (ce[..., 2] > f.g('Neck')[2] - .05).all(1) & (np.abs(aw) < breit + rand - 6).all(1) & (np.abs(dy) < .93).all(1) & (dy < hoch).all(1); kern = (np.abs(aw).min(1) < breit + 9) & (np.abs(dy).min(1) < .50); drin = vo_ & (kern | (np.abs(dy) < .66).all(1)) & (f.W0[Tk][:, :, f.names.index('mixamorig:Neck')].max(1) > .02); f.falsch = drin; print('Halsdreiecke herausgenommen', drin.sum(), 'y0', y0, 'Hals', ny, hk)
     uq, inv = np.unique(Tk[drin], return_inverse=True); f.dazu('halsdeckel', Teil(f.V[uq], inv.reshape(-1, 3), f.hautfarbe[uq], f.W[uq], N=f.Nk[uq], kante=1.)); f.halsmitte = y0
 
+def haut_rosig(f, k=1.):
+    """Regel 92: Wangen, Nase, Ohren, Kinn, Knoechel und Fingerkuppen kaum merklich roetlicher, alles mit weichem Uebergang."""
+    V = base()[0]; n = f.names; kopf = f.W0[:, n.index('mixamorig:Head')]; ax = np.abs(V[:, 0]); g = np.zeros(len(V)); G = lambda x, y, dx, dy: np.exp(-((ax - x)/dx)**2 - ((V[:, 1] - y)/dy)**2)
+    vorn = SK((V[:, 2] - .25)/.5)*kopf; zm = V[kopf > .9][:, 2].max(); g = np.maximum(g, .75*G(.43, 6.86, .24, .17)*vorn); g = np.maximum(g, .60*np.exp(-(ax/.16)**2 - ((V[:, 1] - 6.95)/.13)**2)*SK((V[:, 2] - zm + .42)/.35)*kopf); g = np.maximum(g, .30*G(0, 6.36, .22, .12)*vorn)
+    xo = np.percentile(ax[kopf > .9], 99.6); g = np.maximum(g, .85*SK((ax - xo + .17)/.14)*kopf*(V[:, 2] < .35))
+    for s in ('Left', 'Right'):
+        for fi in ('Index', 'Middle', 'Ring', 'Pinky', 'Thumb'):
+            for i in (1, 2, 3): q = 'mixamorig:' + s + 'Hand' + fi + str(i); w = f.W0[:, n.index(q)]; a, b = f.J[q]; l = np.linalg.norm(b - a); u = np.clip((f.V - a) @ (b - a)/l/l, 0, 1); g = np.maximum(g, w*(.40*np.exp(-(u/.30)**2) + (.70*SK((u - .30)/.7) if i == 3 else 0)))
+        a, b = f.J['mixamorig:' + s + 'ForeArm']; g = np.maximum(g, .30*np.exp(-(np.linalg.norm(f.V - a, axis=1)/.45)**2))
+    f.hautfarbe[:] = f.hautfarbe*(1 - np.outer(g*k, [.0, .125, .12]))
+
 # ================================================================== Du, 29
 DH = '#e8bfa4'
 koepfe.KOEPFE[KN + 'du'] = K_(dict(kopf=[('oval', .8)], kiefer=[('kantig', .55)], augen=[('gross', .55), ('mandel', .2)], nase=[('gerade', .35)], mund=[('voll', .35), ('breit', .25)], ohr=('abstehend', .30), wange=[('hoch', .6)], koerper=('v', .25)),
@@ -266,7 +277,7 @@ def du():
     f.striche_gesicht().augen().mund(zahn='#f5f1e6'); kurz(f, '#94643a', 2700, 3, 31, lang=(.34, .5), hoch=.13)
     hose(f, '#5a6472', ['karo', '#7f8a99', 2.2]); hose_eng(f); oberteil(f, '#6d7440', '#5b6135', arm=.55)
     halsmund(f, -.14, 40, .30, lippe='#b07a6e', hoch=.22, oben=.12)
-    f.fertig(AUS + 'du.glb')
+    haut_rosig(f); f.fertig(AUS + 'du.glb')
 
 # ================================================================== Lene, 33
 koepfe.KOEPFE[KN + 'lene'] = K_(dict(kopf=[('rund', .55)], kiefer=[('weich', .5)], augen=[('gross', .9)], nase=[('stups', .5)], mund=[('voll', .5), ('herz', .3)], ohr=('klein', .5), wange=[('pausbacken', .45), ('hoch', .3)], koerper='normal'),
@@ -295,7 +306,7 @@ def lene():
     for i in range(na - 1):
         for j in range(ne - 1): a, b = i*ne + j, (i + 1)*ne + j; T += [(a, b, a + 1), (a + 1, b, b + 1)]
     f.dazu('maske', Teil(np.array(V), np.array(T), np.array(C), np.tile(f.nur('Head'), (len(V), 1)), kante=.6)); P = [f.kf.p(D(a), D(np.interp(abs(a - 180), [0, 122], [24, 43])), .16) for a in np.linspace(56, 304, 40)]; V, T, C = _rohr(P, .045, hexc('#1e4a62'), 8); f.dazu('maske', Teil(V, T, C, np.tile(f.nur('Head'), (len(V), 1)), kante=.4))
-    f.fertig(AUS + 'lene.glb')
+    haut_rosig(f); f.fertig(AUS + 'lene.glb')
 
 # ================================================================== Herr Petri, 78
 koepfe.KOEPFE[KN + 'petri'] = K_(dict(kopf=[('lang', .5), ('hager', .5)], kiefer=[('kurz', .4)], augen=[('haengend', .5), ('mittel', .6)], nase=[('knolle', .5), ('lang', .4)], mund=[('breit', .7), ('duenn', .5)], ohr=[('gross', 1.2), ('abstehend', 1.0)], wange='hohl', koerper=[('rundruecken', .6)]),
@@ -315,7 +326,7 @@ def petri():
         P = []; ys = np.linspace(hy - .50, ny - .22, 26)
         for y in ys: x = s*np.interp(y, [hy - .5, ny - .22], [.62, .80]); q = AL[(abs(AL[:, 0] - x) < .20) & (abs(AL[:, 1] - y) < .20)]; P.append([x, y, (q[:, 2].max() if len(q) else AL[np.argmin(abs(AL[:, 0] - x) + 1.5*abs(AL[:, 1] - y) + 9*(AL[:, 2] < 0)), 2]) + .035])
         P = np.array(P); P[:, 2] = np.convolve(np.pad(P[:, 2], 2, 'edge'), np.ones(5)/5, 'valid'); V = np.vstack([P + [-.10, 0, -.01], P + [0, 0, .012], P + [.10, 0, -.01]]); n = len(P); T = [t3 for j in (0, 1) for x in range(n - 1) for t3 in ((j*n + x, (j + 1)*n + x, j*n + x + 1), (j*n + x + 1, (j + 1)*n + x, (j + 1)*n + x + 1))]; f.dazu('traeger', Teil(V, np.array(T), hexc('#8c2f2a'), gewichte_nah(f, V) @ np.eye(f.W.shape[1]), kante=.6))
-    f.fertig(AUS + 'petri.glb')
+    haut_rosig(f); f.fertig(AUS + 'petri.glb')
 
 # ================================================================== Die Saengerin
 SH = '#dccfca'
@@ -374,30 +385,30 @@ def saengerin():
     for i in range(na - 1):
         for j in range(nh - 1): a, b = i*nh + j, (i + 1)*nh + j; T += [(a, b, a + 1), (a + 1, b, b + 1)]
     f.dazu('mkragen', Teil(np.array(V), np.array(T), np.array(C), np.array(W), {'kragen_auf': np.array(M)}, kante=.8))
-    f.f['nagel'] = '#d9cfd0'; f.fertig(AUS + 'saengerin.glb')
+    f.f['nagel'] = '#d9cfd0'; haut_rosig(f, .45); f.fertig(AUS + 'saengerin.glb')
 
 # ================================================================== Nachbarn: jeder anders
-koepfe.KOEPFE[KN + 'n1'] = K_(dict(kopf=[('eckig', .6)], kiefer=[('breit', .6)], augen=[('mittel', .8)], nase=[('breit', .8)], mund=[('voll', .9)], ohr=('rund', .4), koerper=['fass', ('stiernacken', .5)]), dict(form='gerade', brauen=.06, braue='#17100d', lidform='normal', nase='breit', ecken=0, kinn=0, stirn=1), dict(haut='#7a4e38', lippe='#7a3f3a', wange='#8c5a42'), augen=dict(rp=.16, ri=.44, iris='#2e1a10', weiss='#f1e9dc'))
+koepfe.KOEPFE[KN + 'n1'] = K_(dict(kopf=[('eckig', .6)], kiefer=[('breit', .6)], augen=[('mittel', .8)], nase=[('breit', .8)], mund=[('voll', .9)], ohr=('rund', .4), koerper=['fass', ('stiernacken', .5)]), dict(form='gerade', brauen=.06, braue='#17100d', lidform='normal', nase='breit', ecken=0, kinn=0, stirn=1), dict(haut='#775243', lippe='#7a3f3a', wange='#8c5a42'), augen=dict(rp=.16, ri=.44, iris='#2e1a10', weiss='#f1e9dc'))
 def n1():
     f = Figur(dict(id=KN + 'n1', name='Nachbar 1', kopf=1.08, makro=dict(gender=1, age=.66, muscle=.62, weight=.74, height=.70, african=.8))); haut_leben(f, 9, '#8c5a42', '#6b4532', 24, .14); f.striche_gesicht().augen().mund(zahn='#f6f1e4'); f.haar(dict(glatze=True, dicke=.0, reihen=0, farbe='#7a4e38'), 2); f.teile.pop('haare', None)
-    hose(f, '#33558a', ['streifen', '#c9d6ea', 3.0]); hose_eng(f); oberteil(f, '#33558a', '#c9d6ea', unterarm=.82, ab=.18, mu=['streifen', '#c9d6ea', 3.0]); knopfleiste(f, '#efe9da', 5); f.fertig(AUS + 'n1.glb')
+    hose(f, '#33558a', ['streifen', '#c9d6ea', 3.0]); hose_eng(f); oberteil(f, '#33558a', '#c9d6ea', unterarm=.82, ab=.18, mu=['streifen', '#c9d6ea', 3.0]); knopfleiste(f, '#efe9da', 5); haut_rosig(f); f.fertig(AUS + 'n1.glb')
 koepfe.KOEPFE[KN + 'n2'] = K_(dict(kopf=[('birne', .4)], kiefer=[('kurz', .5)], augen=[('schlupf', .5)], nase=[('haken', .35)], mund=[('duenn', .5)], ohr=('lang', .6), wange=[('haengend', .6)], koerper=[('birne', .6)]), dict(form='duenn', brauen=.030, braue='#9a8f96', lidform='schlupf', nase='fluegel', falten=2, stirn=1, wimpern=2, ecken=0, kinn=0), dict(haut='#e8c3ac', lippe='#c04e5c', wange='#e09a8c'), augen=dict(iris='#6a7d52'))
 def n2():
     f = Figur(dict(id=KN + 'n2', name='Nachbarin 2', kopf=1.08, makro=dict(gender=0, age=.86, muscle=.35, weight=.62, height=.34))); haut_leben(f, 19, '#dea08c', '#d0ab98', 26, .14); f.striche_gesicht().augen().mund(zahn='#f2ead8'); f.haar(dict(pony=42, seite=4, hinten=-32, farbe='#c8bcc6', dicke=.13, wild=.6, reihen=2, stirn=41), 3); wickler(f, '#e58aa6', '#a84a6c')
-    nachthemd(f, '#f0d8a4', '#d9a95a', 3.4, .16, ['punkte', '#d98a6a', 2.4]); f.fertig(AUS + 'n2.glb')
+    nachthemd(f, '#f0d8a4', '#d9a95a', 3.4, .16, ['punkte', '#d98a6a', 2.4]); haut_rosig(f); f.fertig(AUS + 'n2.glb')
 koepfe.KOEPFE[KN + 'n3'] = K_(dict(kopf=[('oval', .6)], kiefer=[('spitz', .3)], augen=[('epikanthus', .8)], nase=[('flach', .4)], mund=[('herz', .6)], ohr=('klein', .5), koerper=('schmal', .4)), dict(jung=1, form='gerade', brauen=.040, braue='#14121a', lidform='mandel', nase='punkte', wimpern=3, ecken=0, kinn=0), dict(haut='#eec7a2', lippe='#c5606a', wange='#e6a088'), augen=dict(iris='#2c1a12', rp=.16))
 def n3():
     f = Figur(dict(id=KN + 'n3', name='Nachbarin 3', kopf=1.05, makro=dict(gender=0, age=.48, muscle=.45, weight=.38, height=.44, asian=.9))); haut_leben(f, 29, '#e8ac8e', '#dcb594', 20, .11); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); f.haar(dict(pony=22, seite=-20, hinten=-44, langvorn=1.5, lang=2.6, farbe='#1b1820', wild=.35, breite=11, dicke=.09, reihen=4), 5)
-    hose(f, '#d9b23e'); hose_eng(f); oberteil(f, '#e3c04c', '#fff3c4', arm=.6, ab=.17); f.fertig(AUS + 'n3.glb')
+    hose(f, '#d9b23e'); hose_eng(f); oberteil(f, '#e3c04c', '#fff3c4', arm=.6, ab=.17); haut_rosig(f); f.fertig(AUS + 'n3.glb')
 koepfe.KOEPFE[KN + 'n4'] = K_(dict(kopf=[('dreieck', .5)], kiefer=[('spitz', .4)], augen=[('gross', .5)], nase=[('lang', .4)], mund=[('breit', .6)], ohr=('abstehend', .6), koerper=('langbeinig', .6)), dict(jung=1, form='kurz', brauen=.045, braue='#a8803e', lidform='normal', nase='gerade', ecken=0, kinn=0), dict(haut='#f0cdb4', lippe='#c47468', wange='#e8a08c'), augen=dict(iris='#4a86a8'))
 def n4():
     f = Figur(dict(id=KN + 'n4', name='Nachbar 4', kopf=1.07, makro=dict(gender=1, age=.42, muscle=.42, weight=.26, height=.66))); haut_leben(f, 39, '#eba892', '#dfb79e', 20, .11); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); kappe(f, '#c9a05a', 39, .05); locken(f, '#d9b064', 1150, 12)
-    hose(f, '#3f7a58'); hose_eng(f); oberteil(f, '#c94b3c', '#f0e6d2', arm=.62, ab=.17); f.fertig(AUS + 'n4.glb')
-koepfe.KOEPFE[KN + 'n5'] = K_(dict(kopf=[('breit', .5), ('rund', .4)], kiefer=[('doppel', .7)], augen=[('klein', .6)], nase=[('knolle', .9)], mund=[('breit', .4)], ohr=('gross', .5), wange=('pausbacken', .6), koerper=['bauch', ('kurzhals', .5)]), dict(form='tief', brauen=.095, braue='#241a16', lidform='normal', nase='knolle', falten=1, stirn=1, ecken=0, kinn=0), dict(haut='#d3a07c', lippe='#a0584e', wange='#cf7f66'), augen=dict(iris='#3a2618'))
+    hose(f, '#3f7a58'); hose_eng(f); oberteil(f, '#c94b3c', '#f0e6d2', arm=.62, ab=.17); haut_rosig(f); f.fertig(AUS + 'n4.glb')
+koepfe.KOEPFE[KN + 'n5'] = K_(dict(kopf=[('breit', .5), ('rund', .4)], kiefer=[('doppel', .7)], augen=[('klein', .6)], nase=[('knolle', .9)], mund=[('breit', .4)], ohr=('gross', .5), wange=('pausbacken', .6), koerper=['bauch', ('kurzhals', .5)]), dict(form='tief', brauen=.095, braue='#241a16', lidform='normal', nase='knolle', falten=1, stirn=1, ecken=0, kinn=0), dict(haut='#cda287', lippe='#a0584e', wange='#cf7f66'), augen=dict(iris='#3a2618'))
 def n5():
     f = Figur(dict(id=KN + 'n5', name='Nachbar 5', kopf=1.07, makro=dict(gender=1, age=.62, muscle=.45, weight=.86, height=.48))); haut_leben(f, 49, '#cc8568', '#bd9070', 26, .14); f.striche_gesicht().augen().mund(zahn='#f1ead8'); f.haar(dict(pony=44, seite=2, hinten=-30, farbe='#2a201c', dicke=.07, wild=.4, reihen=3, stirn=44, breite=13, scheitel=24), 6); rng = np.random.default_rng(4)
     for i in range(420): x = rng.uniform(-.34, .34); y = 6.79 - .22*max(0, abs(x) - .12)**1.2 + rng.uniform(-.035, .035); f.st.strich([(x, y + .03), (x*1.04, y - .01), (x*1.10, y - .045)], .014, ['#1c1411', '#2e211b', '#3c2c24'][i % 3], 5, 'ende', heben=.022)
-    hose(f, '#8a4a3a', ['karo', '#d9b48a', 2.0]); hose_eng(f); oberteil(f, '#dfe3e2', '#c4cac9', arm=.5, ab=.14); f.fertig(AUS + 'n5.glb')
+    hose(f, '#8a4a3a', ['karo', '#d9b48a', 2.0]); hose_eng(f); oberteil(f, '#dfe3e2', '#c4cac9', arm=.5, ab=.14); haut_rosig(f); f.fertig(AUS + 'n5.glb')
 
 if __name__ == '__main__':
     for n in sys.argv[1:] or ['du', 'lene', 'petri', 'saengerin', 'n1', 'n2', 'n3', 'n4', 'n5']: globals()[n](); print('fertig', n)
