@@ -6,7 +6,7 @@ const MO=[.14,.47,.80,1.80,2.13,2.46,2.79].map(x=>8.46+x);
 export const ton=[
  // Schalthaus: Regen am Fenster, Trafo-Brummen (steigt und fällt mit dem Licht), Funkrauschen
  bett('raum-regen_offen',0,3.95,.55,{rein:.02}),bett('neu-trafo_brummen',0,.16,.5,{rein:.01,raus:.05}),bett('neu-trafo_brummen',3.30,3.95,.5,{rein:.05}),bett('horror-turm_rauschen',0,3.95,.10,{rein:.02}),bett('neu-propeller_fern',0,3.95,.42,{rein:.02}),
- k('neu-hebelschalter',.13,.85),k('effekt-funken',.13,.30,{dauer:.6}),k('mensch-erschrecken_mann',.42,.32),k('effekt-donner',2.05,.42),k('horror-stoff',2.95,.22),k('neu-hebelschalter',3.30,.85),k('effekt-funken',3.31,.28,{dauer:.6}),
+ {ende:.015,ab:0},{stimme:'radio',ab:{satz:7},bis:{satz:8,versatz:-.03}},k('neu-hebelschalter',.13,.85),k('effekt-funken',.13,.30,{dauer:.6}),k('mensch-erschrecken_mann',.42,.32),k('effekt-donner',2.05,.42),k('horror-stoff',2.95,.22),k('neu-hebelschalter',3.30,.85),k('effekt-funken',3.31,.28,{dauer:.6}),
  // Führerraum: Karte, Finger auf Papier
  bett('neu-propeller_innen',3.88,6.45,.42),bett('raum-regen_draussen',3.88,6.45,.35),k('alltag-papier_leicht',4.05,.42),{klang:'alltag-stift_schreibt',ab:4.0,dauer:1.0,vol:.22},k('alltag-papier_leicht',5.45,.30),k('alltag-ruetteln',5.75,.28),
  // Gewitter außen, dann Funkerplatz

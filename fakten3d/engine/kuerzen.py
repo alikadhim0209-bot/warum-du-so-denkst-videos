@@ -47,6 +47,7 @@ def main():
     v2=np.concatenate(st);n2=int(d2*SR);v2=np.pad(v2,(0,max(0,n2-len(v2))))[:n2]
     E=[];zaehl={}
     for e in p['ton']:
+        if 'ende' in e:continue
         k=e.get('sfx');e=dict(e)
         if k:
             m=zaehl.get(k,0);zaehl[k]=m+1;r=plan.get('klang',{});r=r[f'{k}#{m}'] if f'{k}#{m}' in r else r.get(k,ERSATZ.get(k))
@@ -61,7 +62,7 @@ def main():
             u,w=max(s,c),min(b,f)
             if w-u>.05:E.append(dict(e,zeit=z+u-c,bisZeit=z+w-c))
     st=plan.get('musik') or p['stimmung'];alt_v=ton.saetze_angleichen;ton.saetze_angleichen=lambda _i,x:x
-    x=ton.neu({'ton':E,'stimmung':st},i,v2,n2);ton.saetze_angleichen=alt_v;wav=aus+'.wav';ton.schreibe(x,wav)
+    x=ton.neu({'ton':E,'stimmung':st},i,v2,n2);ton.saetze_angleichen=alt_v;wav=aus+'.wav';ton.schreibe(x,wav,ton.endblende(p))
     m=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;g=-13.8-float(re.findall(r'I: +(-?[0-9.]+) LUFS',m)[-1])
     m=len(teile);fc=''.join(f"[{k}:v]trim=end_frame={round((b-a)*FPS)},setpts=PTS-STARTPTS[v{k}];" for k,(a,b) in enumerate(teile))+''.join(f'[v{k}]' for k in range(m))+f"concat=n={m}:v=1:a=0,setpts=N/{FPS}/TB[v]"
     ein=[x for a,b in teile for x in ('-ss',f'{max(0,a-.5/FPS):.5f}','-t',f'{b-a+.2:.3f}','-i',f'{W}/fertig/{i}.mp4')]

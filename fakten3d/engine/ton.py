@@ -139,6 +139,7 @@ def musik(d,st,saat):
 def pegel(x,rms):return x/(np.sqrt(np.mean(x**2))+1e-9)*rms
 # ===== Ab Film 41: nur gespeicherte ElevenLabs-Klänge. Ordner in der Umgebungsvariable KLAENGE (nie in dieses öffentliche Repository legen)
 # Eintrag im Film: {klang:'alltag-tuer_zu',ab:{satz,wort},versatz,vol,von,dauer|bis:{satz,wort},schleife,rein,raus,tempo}; Musik: film.musik='musik-verspielt_1'
+# Sondereinträge: {stimme:'radio',ab:{satz:7},bis:{satz:8}} = diese Worte klingen aus Radio, Telefon oder Lautsprecher | {ende:.015,ab:0} = Ton läuft bis zum letzten Bild durch (Schleife), statt 0,3 s auszublenden
 MUSIK={'neugier':'musik-verspielt_1','lustig':'musik-verspielt_2','spannung':'musik-spannung_1','dunkel':'musik-spannung_2'}
 def ordner():
     o=os.environ.get('KLAENGE','')
@@ -162,10 +163,16 @@ def saetze_angleichen(i,v):  # leise gesprochene Sätze höchstens 7 dB anheben,
     for a,b,l in L:
         if l>-60:g[max(0,int((a-.06)*SR)):int((b+.08)*SR)]=np.clip(mitte-1.5-l,0,7)
     m=int(.05*SR);g=np.convolve(np.pad(g,(m,m),'edge'),np.ones(2*m+1)/(2*m+1),'valid')[:len(v)];return v*10**(g/20)
+def radio(x):  # enges Band, leicht übersteuert, gleich laut wie vorher
+    y=bp(np.pad(x,(0,SR//10)),380,3100,4)[:len(x)];y=np.tanh(3.2*y/(np.abs(y).max()+1e-9));y=bp(y,300,3800);return y*np.sqrt(np.mean(x**2))/(np.sqrt(np.mean(y**2))+1e-9)
 def neu(p,i,v,n):
     v=saetze_angleichen(i,v)
+    for e in p['ton']:
+        if e.get('stimme')=='radio':
+            a,b=max(0,int(e['zeit']*SR)),min(n,int(e['bisZeit']*SR));m=int(.015*SR);h=np.ones(b-a);h[:m]=np.linspace(0,1,m);h[-m:]=np.linspace(1,0,m);v=v.copy();v[a:b]=v[a:b]*(1-h)+radio(v[a:b])*h
     fx=np.zeros(n+SR*8);bett=np.zeros(n)
     for e in p['ton']:
+        if 'stimme' in e or 'ende' in e:continue
         if 'klang' not in e:raise SystemExit(f"Ab Film 41 nur gespeicherte Klänge (klang:'…'), gefunden: {e}")
         s=lade(e['klang'],e.get('tempo',1))[int(e.get('von',0)*SR):];a=max(0,int(e['zeit']*SR));d=e['bisZeit']-e['zeit'] if e.get('bisZeit') is not None else e.get('dauer');s=s/laut(s)
         if d:
@@ -180,13 +187,14 @@ def neu(p,i,v,n):
     if st!='ohne':m=schleife(lade(MUSIK.get(st,st)),n);m=pegel(m,.022)*(1-.5*env)
     fx=fx[:n];spitze=np.abs(fx);fx=np.where(spitze>.55,np.sign(fx)*(.55+np.tanh((spitze-.55)*2)/4),fx)
     return v*.95+fx*(1-.45*env)+bett*(1-.5*env)+m
-def schreibe(x,aus):
-    ende=int(.3*SR);x[-ende:]*=np.linspace(1,0,ende);x=np.tanh(x*1.05)/1.05;x=x/max(1,np.abs(x).max()/.95);wavfile.write(aus,SR,(np.stack([x,x],1)*32767).astype(np.int16))
+def endblende(p):return next((e['ende'] for e in p['ton'] if 'ende' in e),.3)
+def schreibe(x,aus,blende=.3):
+    ende=int(blende*SR);x[-ende:]*=np.linspace(1,0,ende);x=np.tanh(x*1.05)/1.05;x=x/max(1,np.abs(x).max()/.95);wavfile.write(aus,SR,(np.stack([x,x],1)*32767).astype(np.int16))
 def main():
     if sys.argv[1]=='--liste':print(' '.join(sorted(os.path.splitext(f)[0] for f in os.listdir(ordner()) if f.endswith(('.mp3','.ogg','.wav')))) if '--alt' not in sys.argv else ' '.join(sorted(G)));return
     i,tj,aus=sys.argv[1:4];W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');p=json.load(open(tj));d=p['dauer'];n=int(d*SR)
     raw=subprocess.run(['ffmpeg','-v','error','-i',f'{W}/videos/{i}/stimme.mp3','-f','f32le','-ac','1','-ar',str(SR),'-'],capture_output=True,check=True).stdout;v=np.frombuffer(raw,'<f4').astype(float);v=np.pad(v,(0,max(0,n-len(v))))[:n]
-    if int(i[:2])>40:x=neu(p,i,v,n);return schreibe(x,aus)
+    if int(i[:2])>40:x=neu(p,i,v,n);return schreibe(x,aus,endblende(p))
     fx=np.zeros(n+SR*4)
     for e in p['ton']:
         if e['sfx'] not in G:raise SystemExit(f"Geräusch '{e['sfx']}' gibt es nicht. Vorhanden: {' '.join(sorted(G))}")
