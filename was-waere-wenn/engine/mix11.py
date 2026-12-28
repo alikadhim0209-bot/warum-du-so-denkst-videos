@@ -104,13 +104,23 @@ for i, (t, name) in enumerate(M):
 still = huelle(fenster('stille'), .1, .7); vorn = huelle(fenster('vorn', 3), .35, .7)
 music *= ((1 - duck * (1 - db(-9))) * (1 - still))[:, None] * db(float(os.environ.get('MUSIK_DB', '0')))
 # --- Raumklang
-raum = np.zeros((N, 2), np.float32); R = st['raum'] + [dict(t=T1, was='keine', vol=0)]
-for v, w in zip(R, R[1:]):
-    if v['was'] == 'keine' or not v['vol']: continue
-    if v['was'] not in J: print('Raumklang fehlt:', v['was']); continue
-    a = int(max(0, v['t'] - .15) * SR); b = min(N, int((w['t'] + .35) * SR)); x = schleife(lade(v['was'], 0), b - a) * db(-11) * v['vol']
-    if v.get('dumpf'): x = tief(x, 5000 * (.06 ** v['dumpf']))
-    raum[a:b] += x * rampe(b - a, .3, .5)
+# Mehrere 'raum' zur selben Zeit klingen zusammen; gleicher Klang ueber mehrere Einstellungen laeuft ohne Neustart durch, nur die Lautstaerke gleitet
+raum = np.zeros((N, 2), np.float32); G = []
+for v in st['raum']:
+    if not G or v['t'] - G[-1][0] > .03: G.append((v['t'], {}))
+    if v['was'] != 'keine' and v['vol']: G[-1][1][v['was']] = (v['vol'], round(v.get('dumpf') or 0, 2))
+for was in sorted({w for _, d in G for w in d}):
+    if was not in J: print('Raumklang fehlt:', was); continue
+    for du in sorted({d[was][1] for _, d in G if was in d}):
+        n5 = SR // 100; h = np.zeros(N // n5 + 2, np.float32)
+        for (t, d), (u, _) in zip(G, G[1:] + [(T1 + 1, {})]):
+            if was in d and d[was][1] == du: h[int(max(0, t) * 100):int(min(u, T1 + 1) * 100)] = d[was][0]
+        w = np.hanning(43); h = np.convolve(np.pad(h, 21, mode='edge'), w / w.sum(), 'valid'); i = np.flatnonzero(h > 1e-4)
+        if not len(i): continue
+        for q in np.split(i, np.flatnonzero(np.diff(i) > 1) + 1):
+            a, b = q[0] * n5, min(N, (q[-1] + 1) * n5); x = schleife(lade(was, 0), b - a) * db(-11)
+            if du: x = tief(x, 5000 * (.06 ** du))
+            raum[a:b] += x * np.interp(np.arange(a, b), np.arange(len(h)) * n5, h).astype(np.float32)[:, None]
 raum *= ((1 - duck * (1 - db(-4))) * (1 - .6 * still))[:, None]
 # --- Geraeusche
 sfx = np.zeros((N, 2), np.float32); herz = np.zeros((N, 2), np.float32); miss = set(); wie = {}
@@ -140,6 +150,6 @@ mix = voice + rest + herz * (1 - .3 * duck)[:, None]; mix = hoch(mix, 30); k = i
 tmp = B + '/mix_raw.wav'; pk = np.abs(mix).max(); wavfile.write(tmp, SR, (mix / max(1, pk / .98) * 32767).astype(np.int16))
 mess = lambda f: subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', mess(tmp))[-1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=%.2fdB,alimiter=limit=%s:attack=3:release=60:level=0' % (-14 - I, os.environ.get('GRENZE', '0.80')), '-ar', '48000', B + '/mix.wav'], check=True); os.remove(tmp)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'aresample=192000,volume=%.2fdB,alimiter=limit=%s:attack=3:release=60:level=0,aresample=48000' % (-14 - I, os.environ.get('GRENZE', '0.80')), '-ar', '48000', B + '/mix.wav'], check=True); os.remove(tmp)
 r = mess(B + '/mix.wav'); rms = lambda x, m: 20 * np.log10(np.sqrt((x[m] ** 2).mean()) + 1e-9); m = duck > .8; o = ~m
 print('Lautheit', re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], 'Spitze', re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1], '| waehrend Sprache: Stimme %.1f Musik %.1f Raum %.1f Geraeusch %.1f dB' % tuple(rms(x, m) for x in (voice, music, raum, sfx)), '| in Pausen: Musik %.1f Raum %.1f Geraeusch %.1f' % (tuple(rms(x, o) for x in (music, raum, sfx)) if o.any() else (0, 0, 0)))
