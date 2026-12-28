@@ -1,0 +1,63 @@
+// 05 schlagloch: Papa faehrt rueber, vier Minuten spaeter ist er wieder da. Ab dem Wagenheber hat er ihn in der Hand, bis Kapitel 13.
+// Geparkt steht das Auto in der Kulisse (_sl5 in sets/fahrten/klomarkt_b.py). Fahrend: Bildfolge aus demselben Modell und derselben Kamera (teile/auto_bilder.py), hier nur eingesetzt.
+module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 17, fan: 0 }), { A, O, gl, mix } = H, { shape, ell, clamp, rnd, col } = X, f = n => ({ fahrt: 'klomarkt_b_sl' + n });
+  const fs = require('fs'), path = require('path'), { Image, createCanvas } = require('@napi-rs/canvas'), marke = require('../../engine/marke.js'), T = path.join(__dirname, '../teile'), LAGER = new Map(), lade = (n, fn) => { if (!LAGER.has(n)) LAGER.set(n, fn(fs.readFileSync(path.join(T, n)))); return LAGER.get(n); };
+  const daten = n => lade(`auto_${n}.json`, b => JSON.parse(b)), bild = n => lade(n, b => { const i = new Image(); i.src = b; return i; });
+  const rahmen = e => { const n = 'rahmen ' + e.d; if (!LAGER.has(n)) { const a = bild(e.d), c = createCanvas(a.width, a.height), x = c.getContext('2d'); x.drawImage(a, 0, 0); x.globalCompositeOperation = 'destination-out'; x.drawImage(bild(e.frei), 0, 0); LAGER.set(n, c); } return LAGER.get(n); };
+  // Lage des Autos (3 x 4): Punkt im Auto -> Welt
+  const lage = platt => { const c = Math.cos(Math.PI * 200 / 180), s = Math.sin(Math.PI * 200 / 180), a = platt ? -2.2 * Math.PI / 180 : 0, C = Math.cos(a), N = Math.sin(a); return [c, -s * C, s * N, 8.2, s, c * C, -c * N, -1.2, 0, N, C, 0]; }, PLATT = lage(true), GANZ = lage(false);
+  const im = (m, x, y, z) => [0, 1, 2].map(i => m[i * 4] * x + m[i * 4 + 1] * y + m[i * 4 + 2] * z + m[i * 4 + 3]);
+  // Papa am Steuer: sitzt an (-.20, .33) im Auto, Haende am Lenkrad. Die Kulisse verdeckt ihn von selbst (Tuer, Saeulen, Dach)
+  const fahrer = (k, m, o = {}) => { const { hand = {}, ...r } = o, w = .10 * (o.dreht || 0); return A(k, 'papa', im(m, -.20, .33, r.tief === undefined ? .25 : r.tief), { blick: 200, s: .62, legs: 'stand', schatten: 0, sp: { dims: { arm: [196, 182] } }, arms: 'open', greif: { L: im(m, .40, .46, .95 + w), R: im(m, .40, .20, .95 - w) }, leben: .5, ...r }); };
+  // fahrendes Auto: Schatten, Bild, Papa dahinter im Fenster
+  const fahrt = (k, n, o = {}) => { const J = daten(n), B = J.bilder, q = clamp(((o.ab || 0) + k.t * (o.tempo || 1)) * J.fps, 0, B.length - 1), i = Math.min(B.length - 2, Math.floor(q)), u = q - i, m = B[i].m.map((v, j) => mix(v, B[i + 1].m[j], u)), r = B[i].r.map((v, j) => mix(v, B[i + 1].r[j], u)); if (n === 'weg' && k.t * J.fps > B.length) return null;
+    const eck = [[1.62, .78], [1.62, -.78], [-1.62, -.78], [-1.62, .78]].map(([x, y]) => k.p3(...im(r, x, y, .01))), M = k.p3(...im(r, 0, 0, .6)); if (M.z < .5) return null;
+    if (eck.every(p => p.z > .3)) k.draw(c => { for (const [g, a] of [[.16, .42], [.05, .34]]) { c.filter = `blur(${(g * M.ppm).toFixed(1)}px)`; c.fillStyle = `rgba(26,18,40,${a})`; c.beginPath(); eck.forEach((p, j) => j ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.fill(); } c.filter = 'none'; });
+    if (o.hinten) o.hinten(m);
+    let auto = () => 0; const e = B[Math.min(B.length - 1, Math.round(q))]; if (e.d) { const K = e.kam, z0 = im(e.r, 0, 0, .6), a = z0.map((v, j) => v - K[j]), z = K[9] * a[0] + K[10] * a[1] + K[11] * a[2], x0 = 960 + K[12] * (K[3] * a[0] + K[4] * a[1] + K[5] * a[2]) / z, y0 = 540 + K[12] * (K[6] * a[0] + K[7] * a[1] + K[8] * a[2]) / z, s = M.ppm / (K[12] / z); auto = vorn => k.draw(c => { c.imageSmoothingQuality = 'high'; c.translate(M.x, M.y); c.scale(s, s); c.drawImage(vorn ? rahmen(e) : bild(e.d), e.x - x0, e.y - y0); }); } auto(false);
+    // Papa: erst ganz, dann das Auto noch einmal darueber, ausgespart, wo er zwischen Saeulen, Spiegel und Tuer frei zu sehen ist (_frei = Tafel an seinem Platz)
+    const c = k.ctx; c.save(); c.beginPath(); [[-1.6, .76, .5], [1.6, .76, .5], [1.6, .76, 1.9], [-1.6, .76, 1.9]].map(v => k.p3(...im(m, ...v))).forEach((v, j) => j ? c.lineTo(v.x, v.y) : c.moveTo(v.x, v.y)); c.closePath(); c.clip(); if (e.frei) fahrer(k, m, { tiefe: -1, ...(o.papa || {}) }); c.restore(); if (e.frei) auto(true); return m; };
+  // Rauchwoelkchen aus dem Auspuff
+  const rauch = (k, p, T0) => k.draw(c => { T0.forEach((t0, i) => { const u = k.t - t0; if (u < 0 || u > 1.5) return; const q = k.p3(p[0] + (.5 * u + .1 * i) * 1, p[1] + .1 * u + .12 * Math.sin(i * 2), .28 + .45 * u), g = q.ppm * (.07 + .20 * Math.sqrt(u)); if (q.z < .3) return; c.globalAlpha = clamp(1.5 - u) * .9; c.save(); c.translate(q.x, q.y); for (const [w, f] of [[Math.max(2, g * .09), X.INK], [0, '#e6e2ea']]) { c.fillStyle = col(f); for (let j = 0; j < 6; j++) { const a = j / 6 * 6.283 + i, v = .5 + .14 * rnd(i * 7 + j); c.beginPath(); c.arc(Math.cos(a) * g * .55, Math.sin(a) * g * .42, g * v + w, 0, 7); c.fill(); } }; c.restore(); }); });
+  // Papiertuete mit dem Kanalzeichen, vor der Brust getragen (hold: { B: 'tuete5' }); dreh = Koerperdrehung, die Schrift liegt auf der Vorderseite und wird nie gespiegelt
+  require('../../engine/haende.js').TRAGEN.tuete5 = { M: [310, 300, 110], wie: 'seite' };
+  X.P.reg('tuete5', (c, o) => { const [w, h, d] = o.M || [310, 300, 110], q = (o.dreh || 0) * Math.PI / 180, z = Math.cos(q), n = Math.sin(q), b = w / 2 * z, v = n * d / 2, y = h / 2; if (z < .1) return;
+    const eck = (x0, x1, f) => { const P = []; for (let i = 0; i <= 10; i++) P.push([x0 + (x1 - x0) * i / 10, -y + (i % 2 ? 9 : 0)]); shape(c, X.poly([...P, [x1, y], [x0, y]]), f, { lw: 9, shW: 16 }); };
+    if (Math.abs(n) > .05) { const e = n > 0 ? -b : b; eck(Math.min(e + v, e - v), Math.max(e + v, e - v), '#b98a55'); } eck(v - b, v + b, '#dcb27a');
+    c.save(); c.translate(v, (o.tief || 16)); c.scale(z, 1); marke(c, w * .81, col('#4a2f22')); c.restore(); });
+  // drei Leute am Marktstand, damit hinten etwas lebt. schau = [x, y] oder Keyframes fuer zu. Die Frau mit der Tuete steht das ganze Kapitel am selben Fleck
+  const stand = (k, zu = [8.2, -1.2], o = {}) => { for (const [i, n, x, y, l] of [[0, 'm21', 5.5, 1.75, 'muss'], [1, 'm4', 4.75, 1.2, 'kreuz']]) A(k, n, [x, y], { zu, legs: l, freq: 1 + .2 * i, phase: i * 2, emo: ['strain', 'worried'][i], arms: ['crossed', { L: [-.06, .52, 'fist', 0, 'front'], R: [-.06, .52, 'fist', 0, 'front'] }][i], ...o });
+    if (!o.ohneFrau) A(k, 'm3', [6.62, 1.7], { s: 1.12, blick: -86, kopf: 8 + 5 * Math.sin(k.wt * .9), legs: 'steif', emo: 'curious', leben: .4, hold: { B: { p: 'tuete5', y: 0 } } }); };
+  const TAG = 'klomarkt_a', KZ = 40;
+
+  // 1 Papa sitzt schon im Auto. Die Kamera faehrt ans offene Fenster
+  S(1, TAG, f('auto'), k => { const r = k.w('rüber'); k.weg([0, 1]); k.hand(3); k.schaerfe(4.6, 4); stand(k); fahrer(k, GANZ, { kopf: [[0, 6], [.9, 6], [1.5, KZ]], emo: [[0, 'strain'], [1.4, 'determined'], [r, 'smile']], lean: [[r - .1, 0], [r + .2, -4], [r + .7, 0]], dreht: .3 * Math.sin(k.t * 1.3) }); k.sfx('auto', .1, .35); });
+  // 2 er faehrt los, die Kamera schaut ihm nach und dann hoch zur Turmuhr: 9.31, vier Minuten springen
+  S([2, 'Sind'], TAG, f('weg'), k => { const v = k.w('Vier'); k.weg(daten('weg').weg); k.hand(3); H.schlange(k, 0, 70); H.bm(k); H.du(k); stand(k, [[0, [8, -1.2]], [.35, [8, -1.2]], [1.35, [3.4, -3.4]]]); H.uhr(k, 9, 31 + Math.min(4, [0, .08, .16, .24].filter(q => k.t > v + q).length));
+    rauch(k, im(GANZ, -1.75, -.45, .3), [.16, .30, .46, .62]); fahrt(k, 'weg', { papa: { kopf: [[0, KZ + 10], [.9, 10]], emo: 'smile', lean: [[.4, 0], [.6, -8], [1.2, -3]] } }); k.sfx('auto', .2, .9); for (let i = 0; i < 4; i++) k.sfx('tick', v + i * .08, .6); });
+  // 3 wieder da: von rechts, bei jeder Umdrehung sackt es durch
+  S([3, 'ist'], TAG, f('da'), k => { k.weg([.18 / 1.46, 1, 'lin']); k.hand(4); stand(k, [10, -.6]); fahrt(k, 'da', { ab: .18, tempo: 1.28 / k.d, papa: { kopf: 30, emo: 'strain', arms: 'open' } }); k.sfx('auto_platt', 0, .9); });
+  // 4 ganz unten am platten Reifen, das Auto bleibt stehen
+  S([3, 'Das'], TAG, f('rad'), k => { k.weg(daten('rad').weg); k.hand(3); fahrt(k, 'rad'); k.sfx('motor_aus', .95, .7); });
+  // 5 Papa sitzt sehr gerade
+  S([3, 'Papa'], TAG, f('seite'), k => { const g = k.w('gerade'); k.weg([0, 1, 'lin']); k.hand(2); k.schaerfe(4.4, 4); stand(k); fahrer(k, PLATT, { kopf: 0, pitch: -.12, emo: [[0, 'strain'], [.3, 'deadpan']], look: [[0, 0, 0], [g + .3, .5, 0]], tief: .275, leben: 0 }); });
+  // 6 Da ist ein Schlagloch.
+  S(4, TAG, f('sagt'), k => { k.weg([0, 1, 'lin']); k.hand(2); k.schaerfe(2.4, 5); stand(k); const s = k.w('Schlagloch'); fahrer(k, PLATT, { kopf: [[0, 4], [.35, KZ - 6]], emo: [[0, 'deadpan'], [s + .5, 'awkward']], look: [[0, 0, 0], [s + .6, 0, .4]], leben: .3 }); });
+  // 7 Schlimm? DU ruft von der Tuer hinueber, der Buergermeister hoert mit
+  S(5, TAG, f('du'), k => { k.weg([0, 1, 'lin']); k.hand(4); H.haufen(k); H.tauben(k); H.bm(k, { blick: -40, look: [.9, -.05], emo: 'deadpan', talk: false }); H.du(k, { welt: [.05, 6.74], blick: -46, kopf: 6, emo: 'worried', look: [.35, .05], lean: [[0, 0], [.2, 6]], freq: 1.6 }); });
+  // 8 Noch so eins
+  S(6, TAG, f('vorn'), k => { k.weg([0, 1, 'lin']); k.hand(2.5); k.schaerfe(3.4, 4); A(k, 'm7', [[0, 11.4, .6], [2.2, 11.4, -.9, 'lin']], { blick: -90, legs: 'walk' }); fahrer(k, PLATT, { kopf: [[0, 4], [.6, -14]], emo: [[0, 'awkward'], [.7, 'worried']], leben: .4 }); });
+  // 9 einen neuen Sitz: nur die Augen
+  S([6, 'neuen'], TAG, f('auge'), k => { const s = k.w('Sitz'); k.weg([0, 1, 'lin']); k.hand(1.5); k.schaerfe(1.6, 6); fahrer(k, PLATT, { kopf: KZ - 14, emo: 'worried', noblink: true, look: [[0, 0, 0], [s, 0, 0], [s + .10, -.1, 1.7], [s + .52, -.1, 1.7], [s + .64, 0, 0]], pitch: [[0, 0], [s, 0], [s + .14, .6], [s + .52, .6], [s + .68, 0]], leben: .3 }); });
+  // 10 Das Schlagloch ist bekannt.
+  S(7, TAG, f('bm'), k => { const b = k.w('bekannt'); k.weg([0, 1, 'lin']); k.hand(2.5); k.schaerfe(1.9, 4); H.schlange(k, 0, 16); H.bm(k, { blick: -78, look: [[0, 0, 0], [b, 0, 0], [b + .08, 1, 0], [b + .5, 1, 0], [b + .6, 0, 0]], emo: [[0, 'proud'], [b, 'smug'], [b + .55, 'proud']] }); H.du(k, { blick: [[0, -30], [.4, -30], [1.0, -145]], emo: [[0, 'worried'], [1, 'confused']] }); });
+  // 11 Das steht auf der Liste: Papa hoert es
+  S([7, 'Das', 2], TAG, f('sagt'), k => { const l = k.w('Liste'); k.weg([1, .4, 'lin']); k.hand(2); k.schaerfe(2.4, 5); stand(k); fahrer(k, PLATT, { kopf: [[0, 2], [l + .1, 2], [l + .6, KZ - 6]], emo: [[0, 'annoyed'], [l + .2, 'deadpan']], leben: .3 }); });
+  // 12 Kofferraum: er taucht hinter der offenen Klappe auf, den Wagenheber in der Hand
+  S(8, TAG, f('heck'), k => { const w = k.w('Wagenheber'), z = w + .25; k.weg([0, 1]); k.hand(3); stand(k, undefined, { ohneFrau: 1 }); A(k, 'papa', im(PLATT, -1.98, .20, 0).slice(0, 2), { blick: [[0, 200], [z + .5, 200], [z + 1.1, 236]], legs: 'steif', hold: { R: 'heber' }, greif: { R: { welt: im(PLATT, -1.42, .2, .84), k: [[0, 1], [z - .05, 1], [z + .35, 0]] } }, lean: [[0, -24], [z - .1, -27], [z + .45, 5], [z + .8, 0]], arms: [[0, { L: [.0, .55, 'relax', 0, 'front'], R: [.0, .72, 'grip', 0, 'front', undefined, .9] }], [z, { L: [-.02, .55, 'relax', 0, 'front'], R: [-.05, .30, 'grip', 0, 'front', undefined, .5] }]], emo: [[0, 'strain'], [z + .4, 'determined']] }); k.sfx('stange', z, .5); });
+  // 13 Fuer den Reifen muesste er sich jetzt buecken
+  const amReifen = [8.12, -2.78];
+  S([8, 'Für'], TAG, f('bueck'), k => { const b = k.w('bücken'); k.weg([0, 1, 'lin']); k.hand(2.5); stand(k); A(k, 'm7', [[0, 11.4, -2.2], [3, 11.4, -5.4, 'lin']], { blick: -90, legs: 'walk' }); A(k, 'papa', [[0, 8.75, -2.72], [.75, ...amReifen, 'aus']], { blick: [[0, 180], [.7, 180], [1.2, 158]], legs: [[0, 'walk'], [.75, 'steif']], hold: { R: 'heber' }, arms: { L: [.02, .62, 'relax', 0, 'side'], R: [-.02, .46, 'grip', 0, 'front'] }, look: [[0, 0, 0], [.9, 0, 0], [1.2, .1, 1]], pitch: [[.9, 0], [1.3, .7]], noblink: k.t > .8, crouch: [[b - .15, 0], [b + .2, .22], [b + .5, .22], [b + .64, 0]], lean: [[b - .15, 0], [b + .2, -18], [b + .5, -18], [b + .64, 5], [b + .85, 0]], emo: [[0, 'determined'], [1.2, 'neutral'], [b + .1, 'worried'], [b + .5, 'scared']] }); k.sfx('schritte_stein', 0, .5); });
+  // 14 Er bleibt lieber stehen: langer Blick zum Reifen
+  S(9, TAG, f('steht'), k => { k.weg([0, 1, 'lin']); k.hand(2); stand(k); A(k, 'papa', amReifen, { blick: 215, legs: 'steif', hold: { R: 'heber' }, arms: { L: [.02, .62, 'relax', 0, 'side'], R: [-.02, .46, 'grip', 0, 'front'] }, kopf: [[0, 14], [.45, 14], [1.0, -16]], look: [[0, 0, 0], [.4, 0, 0], [.75, -.5, 1]], pitch: [[.4, 0], [1.0, .75]], noblink: true, emo: [[0, 'awkward'], [.6, 'neutral']] }); });
+};
