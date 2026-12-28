@@ -49,3 +49,18 @@ elif A == 'rathaus':
     _F('quast', *zug((1.75, -1.05, 1.58), (3.75, .02, 1.36), (2.15, -.85, 1.5), (3.75, .02, 1.36), 26, 2), puppen=AL)
     # listen: seitlich an allen Gesichtern entlang, von links nach rechts
     _F('listen', *zug((-3.2, -.85, 1.48), (-2.8, .95, 1.13), (3.2, -.85, 1.48), (2.8, .95, 1.13), 27, 9), puppen=AL)
+# ---- Kapitel 02 (Teil D): Baecker ganz im Bild, Fuesse und Kabinendach zu sehen ----
+if A == 'aufzug':
+    _F('d_mitte', *zug((-1.05, -3.2, 1.62), (.68, 1., 1.62), (-.85, -2.6, 1.72), (.66, 1., 1.66), 27, 2), puppen=[(.0, .76, .92, 1.72, '#f0ece0', 'steh')])
+# ---------- Kapitel 05 feuerwehr, Z12 und Z16 bis Z20 (shots3d/_05b.js) ----------
+if A == 'kino':
+    # rolle: Tierarzt und grosse Rolle samt Halskrause, Kopf und Haende ganz
+    _F('d5_rolle', *zug((-.95, -2.75, 1.62), (-.5, 0, 1.58), (-.75, -2.4, 1.64), (-.46, 0, 1.62), 28, 2), puppen=[P((1.8, '#5f8a7a'), -1.0, -.25)])
+elif A == 'rathaus':
+    # ganzer Tisch mit beiden Enden
+    _F('d5_tot', *zug((.35, -3.8, 2.1), (0, .8, 1.1), (-.1, -3.62, 2.0), (0, .8, 1.12), 15.5, 2), puppen=AL)
+    # Mama mit dem ersten Nachbarn, Quast mit dem letzten; Haende und Hefter im Bild
+    _F('d5_mama', *zug((-1.6, -1.5, 1.6), (-3.41, .37, 1.14), (-1.85, -1.25, 1.52), (-3.6, .3, 1.18), 27, 2), puppen=AL)
+    _F('d5_quast', *zug((1.6, -1.5, 1.6), (3.41, .37, 1.14), (1.85, -1.25, 1.52), (3.6, .3, 1.18), 27, 2), puppen=AL)
+    # an allen Gesichtern entlang, Hefter im Bild
+    _F('d5_listen', *zug((-2.6, -2.2, 1.82), (-2.35, .8, .98), (2.6, -2.2, 1.82), (2.35, .8, .98), 26, 7), puppen=AL)

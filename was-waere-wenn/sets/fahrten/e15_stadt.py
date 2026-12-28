@@ -65,3 +65,63 @@ for _n in list(_F):
     if _a: _a()
     fahrten('e15_stadt', {_n: _F[_n]})
     if _b: _b()
+# ---- Folge 15, Kapitel 02 (Teil D) ----
+_E02 = {
+    # Pilot (43.0, 2.75) und Friseur (44.2, 2.75) vor Haus 11, beide drehen ihr Los um
+    'd_nachbarn': (_zw(((43.15, -.75, 1.42), (43.6, 2.8, 1.28), 27), ((43.5, .0, 1.4), (43.62, 2.8, 1.3), 27), 2), [(43.0, 2.75, 0, 1.86, -70, _K), (44.2, 2.75, 0, 1.8, -110, _RO)], {}),
+    # nah auf den Mann bei (2.55, 1.2), Hand im Bild vor dem Strich, DU links
+    'd_handstrich': (_zw(((1.75, -1.75, 1.38), (2.2, 1.2, 1.68), 28), ((1.95, -1.25, 1.4), (2.3, 1.2, 1.72), 28), 2), [(1.5, .75, 0, 1.45, 60, _D), (2.55, 1.2, 0, 1.8, -120, _RO)], {}),
+}
+for _n, _q in _E02.items():
+    if ANSICHT == 'mo' and _n in _w:
+        bpy.context.scene.view_settings.exposure = EX
+        fahrten('e15_stadt', {_n: _q})
+
+
+# ---------- Kapitel 05 feuerwehr, Z14 (shots3d/_05b.js): Fahrten d5_…_<ansicht>. Die Marke des Tages fehlt hier, die Engine malt sie unter dem Pinsel ----------
+def _d5_ohne_marke(n):
+    L = []; bpy.context.view_layer.update()
+    for o in bpy.data.objects:
+        if o.type not in ('MESH', 'FONT', 'CURVE') or o.hide_render:
+            continue
+        B = [o.matrix_world @ mathutils_Vector(q) for q in o.bound_box]; lo, hi = [min(b[i] for b in B) for i in range(3)], [max(b[i] for b in B) for i in range(3)]
+        if lo[0] > SX - .4 and hi[0] < SX + .4 and SY - .1 < lo[1] and hi[1] < SY + .1 and PEGEL0 + n - .13 < lo[2] and hi[2] < PEGEL0 + n + .7 and not (hi[0] - lo[0] > .05 and hi[2] - lo[2] < .02):
+            L.append(o)
+    return L
+
+
+from mathutils import Vector as mathutils_Vector
+_D5 = {'mo': 1, 'di': 2, 'mi': 3}.get(ANSICHT)
+if _D5 and any(q.startswith('d5_') for q in _w):
+    _m5 = _d5_ohne_marke(_D5); print('d5: Marke', _D5, len(_m5), 'Teile aus', flush=True)
+    for _o in _m5:
+        _o.hide_render = True
+    bpy.context.view_layer.update()
+    _w5, _e5 = FLUSS_Z, dict(exposure=EX + .3)
+    fahrten('e15_stadt', {k + '_' + ANSICHT: v for k, v in {
+        # vom Damm schraeg hinunter: Boot kommt von rechts vorn; die rote 4 liegt ueber der Bildkante
+        'd5_damm': (_zw(((67.6, -10.6, 4.3), (74.0, -5.6, -.35), 29), ((68.1, -10.1, 4.0), (74.0, -5.5, -.25), 29), 2), [(73.0, -5.4, _w5 + .1, 1.7, 0, _RO)], _e5),
+        # Malerin im Boot, halbnah; Oberkante bleibt unter der roten 4
+        'd5_mal': (_zw(((75.1, -8.5, _w5 + 1.6), (73.5, -5.0, _w5 + .78), 30), ((74.8, -8.1, _w5 + 1.45), (73.55, -5.0, _w5 + .76), 30), 2), [(73.0, -5.4, _w5 + .1, 1.7, 0, _RO)], _e5),
+        # Hand und Pinsel nah
+        'd5_hand': (_zw(((74.75, -6.75, _w5 + .75), (73.95, -4.66, _w5 + .22), 32), ((74.55, -6.45, _w5 + .68), (73.97, -4.66, _w5 + .25), 32), 2), [], _e5),
+        # feste Kamera fuer Mo und Di: das Wasser steigt im Bild, Oberkante unter der roten 4
+        'd5_stab': (_zw(((75.7, -9.5, 2.5), (73.55, -4.7, .93), 30), ((75.45, -9.0, 2.4), (73.6, -4.7, .95), 30), 2), [(73.0, -5.4, _w5 + .1, 1.7, 0, _RO)], _e5),
+        # Mi: Hand malt die 3, danach hinauf zur roten 4
+        'd5_drei': ([((75.45, -7.35, 2.35), (74.8, -4.66, 1.82), 30), ((75.4, -7.3, 2.45), (74.72, -4.66, 1.88), 30), ((75.0, -7.3, 2.85), (74.3, -4.64, 2.5), 31), ((74.75, -7.2, 3.1), (74.05, -4.64, 3.0), 32)], [], _e5),
+    }.items()})
+    for _o in _m5:
+        _o.hide_render = False
+# ---------- Kapitel 05a: eigene nahe Fahrten (di): Katze nah, DU fragt (Strich darueber), Quast sehr sicher ----------
+_G5a = {'d_katzenah': _zw(((30.1, -.35, 3.05), (30.95, 2.35, 3.6), 32), ((30.35, .1, 3.25), (31.0, 2.35, 3.58), 32), 2),
+        'd_frage': _zw(((39.95, .15, .95), (39.3, 2.9, 1.38), 29), ((39.75, .55, 1.02), (39.35, 2.9, 1.44), 29), 2),
+        'd_sicher': _zw(((38.1, .4, 1.3), (37.5, 3.2, 1.7), 31), ((37.85, .85, 1.38), (37.5, 3.2, 1.74), 31), 2)}
+for _k, _S in _G5a.items():
+    if ANSICHT == 'di' and _k in _w:
+        fahrten('e15_stadt', {_k: (_S, [(AST[0], AST[1], AST[2], .45, 180, '#c98a4a')] if _k == 'd_katzenah' else [(37.45, 3.2, 0, 1.8, -80, _K), (39.6, 2.6, 0, 1.45, 170, _D)], {})})
+# ---------- Kapitel 01: DU halbnah im Regen (Strich ueber dem Kopf), Jackentasche ohne halbes Gesicht ----------
+_G01 = {'d1_nah': _zw(((12.45, -2.35, 1.12), (10.9, 1.2, 1.08), 29), ((12.1, -1.95, 1.12), (10.9, 1.2, 1.06), 29), 2),
+        'd1_tasche': _zw(((10.45, -.62, .66), (10.82, .9, .47), 42), ((10.6, -.4, .62), (10.8, .9, .46), 42), 2)}
+for _k, _S in _G01.items():
+    if ANSICHT == 'mo' and _k in _w:
+        fahrten('e15_stadt', {_k: (_S, [(*DUR, 1.45, -95, _D)], {})})

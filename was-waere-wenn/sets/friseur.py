@@ -110,6 +110,7 @@ def platz():
 
 MX = (-2.15, 0.0, 2.15)
 MX = (-2.35, -.75, .85)
+_vor_platz = set(bpy.data.objects)            # Folge 15: Ansicht r verschiebt die Spiegelplaetze
 for x in MX:
     placed(platz, x, D / 2 - .05, 0)
     for i in range(7):
@@ -130,6 +131,7 @@ def foen():
 
 
 placed(foen, .55, D / 2 - .36, 25, z=.92)
+G_PLATZ = [o for o in bpy.data.objects if o not in _vor_platz]
 
 
 # ---------- Salonstuhl ----------
@@ -156,7 +158,7 @@ def stuhl():
 
 
 SX, SY = .1, .55
-placed(stuhl, SX, SY, 0, s=1.16)
+G_STUHL = placed(stuhl, SX, SY, 0, s=1.16)
 
 
 # ---------- Friseurstange ----------
@@ -215,7 +217,7 @@ def ausblick(w, h, frame='#fff3df'):
 
 
 FX = 2.75
-placed(lambda: ausblick(1.35, 1.35), FX, D / 2 - .02, 0, z=1.15)
+G_AUSBLICK = placed(lambda: ausblick(1.35, 1.35), FX, D / 2 - .02, 0, z=1.15)
 for i, x in enumerate((-.45, -.12, .4)):
     if i < 2:
         flasche(FX + x, D / 2 - .22, 1.11, 1.5, 3 - i * 2)
@@ -242,7 +244,7 @@ def haube():
             cyl(s * .26, q, 0, .02, .17, gold, r2=.03, seg=10)
 
 
-placed(haube, 2.85, 1.25, -28)
+G_HAUBE = placed(haube, 2.85, 1.25, -28)
 
 
 def wagen():
@@ -262,7 +264,7 @@ def wagen():
     box(-.05, 0, .195, .3, .24, .12, mat('#f4b942', .8), .02)
 
 
-placed(wagen, -1.35, 1.35, 8, s=1.05)
+G_WAGEN = placed(wagen, -1.35, 1.35, 8, s=1.05)
 # Handtuchregal + Poster linke Wand, Garderobe
 box(-W / 2 + .17, 1.0, 1.95, .3, 1.5, .05, mat('#b8743c', .7, wood=True), .012)
 box(-W / 2 + .17, 1.0, 1.4, .3, 1.5, .05, mat('#b8743c', .7, wood=True), .012)
@@ -297,7 +299,7 @@ placed(poster('#f4b942', '#7a4522', stil=0), -W / 2 + .03, -.35, 90, z=1.35)
 placed(poster('#8f5ad8', '#e2703a', stil=1), W / 2 - .03, .3, -90, z=1.45)
 plant(-3.25, 1.95, 1.2, pot='#f4b942'); plant(3.35, .15, .8, pot='#e23f45')
 # Besen, Haare am Boden
-cyl(2.12, 2.27, .1, .017, .88, mat('#e0a052', wood=True), seg=12, rot=(-9, 5, 0)); box(2.08, 2.19, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)
+G_BESEN = [cyl(2.12, 2.27, .1, .017, .88, mat('#e0a052', wood=True), seg=12, rot=(-9, 5, 0)), box(2.08, 2.19, .012, .34, .1, .12, mat('#f4b942', 1, noise=.3), .03)]
 hm = [mat('#7a4522', .9), mat('#9a5c2e', .9)]
 for i in range(46):
     a, r = random.random() * 6.28, random.uniform(.5, .98)
@@ -315,3 +317,135 @@ entflimmern()
 light_room(sun=(50, 0, 32), power=2.2, ambient=.62, fill=36, h=2.85)
 camera((.05, -4.45, 1.42), (.05, 1, 1.2), 28)
 render('friseur', 'a', {'stuhl': (SX, SY - .1, 0), 'stuhlsitz': (SX, SY - .1, .7), 'links': (-1.35, .05, 0), 'rechts': (1.5, .05, 0), 'hinterstuhl': (.95, .95, 0), 'mitte': (0, -.4, 0), 'warten': (2.75, 1.05, .5), 'vorne': (0, -.9, 0)})
+
+
+# ==================== Folge 15 "Montag": Ansicht r = Regentag, mit vierter Wand (y -2.5): Schaufenster, Ladentuer, graue Strasse ====================
+# Der Stuhl steht umgedreht (Blick +y zum Spiegel), Spiegel bei x -.37. Besen und Haare kommen aus der Engine. Alles andere wie in a. Nur gebaut, wenn --view r verlangt ist.
+R_FENSTER = (-2.95, .95, .62, 2.36)                                   # Loch: x0, x1, z0, z1; Scheibe bei y -2.55
+R_TUER = (1.75, 2.75)
+R_SITZE = ((-1.95, -2.0), (-1.02, -2.0), (1.45, -1.98))                # Hocker der Wartenden, Sitz z .45
+if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] == 'r':
+    for o in G_STUHL + G_AUSBLICK + G_BESEN + G_HAUBE + [o for o in bpy.data.objects if o.type == 'LIGHT']:
+        bpy.data.objects.remove(o)
+    for o in G_PLATZ:                                                    # Platz in der Mitte breiter: ein Spiegel fuer zwei (Mitte x -.37, Glas 1.2 breit)
+        o.location.x -= 1.22; o.location.z -= .28
+    bpy.context.view_layer.update()
+    for o in G_PLATZ:
+        if -1.12 < o.matrix_world.translation.x < .5:
+            o.matrix_world = Matrix.Translation((-.37, 0, 0)) @ Matrix.Scale(1.4, 4, (1, 0, 0)) @ Matrix.Translation((.37, 0, 0)) @ o.matrix_world
+    for o in G_WAGEN:
+        o.location.x -= .45; o.location.y -= .25
+    placed(stuhl, SX, SY, 180, s=.84)
+    # echte Spiegel: Glas durch spiegelndes Metall ersetzen, die gemalten Glanzstreifen weg
+    glas = mat('#e8f1f4', .03, 1.0)
+    for x in MX:
+        x -= 1.22; f_ = 1.4 if x > -.5 else 1
+        if x < -3:
+            continue
+        prism([(p_[0] * f_, p_[1]) for p_ in rect(.86, 1.16, .23)], .012, glas, (x, D / 2 - .05 - .052, 1.58))
+    for o in G_PLATZ:
+        if o.type == 'MESH' and abs(o.rotation_euler.y - .5) < .02 and o.dimensions.y < .02:
+            o.hide_render = True
+    for o in G_PLATZ:                                                    # der Platz ganz links steckte in der Wand
+        if o.matrix_world.translation.x < -2.72:
+            o.hide_render = True
+    # Fenster hinten rechts: dasselbe Fenster, aber draussen regnet es
+    def grau(o):
+        for i, m in enumerate(o.data.materials):
+            b = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'); c = b.inputs['Base Color'].default_value
+            h = [v ** (1 / 2.2) for v in c[:3]]; g = sum(h) / 3
+            o.data.materials[i] = mat('#%02x%02x%02x' % tuple(int(255 * min(1, (g * .75 + v * .25) * q)) for v, q in zip(h, (.72, .8, .88))), 1, emit=.22)
+    neu_ = placed(lambda: ausblick(1.35, 1.35), FX, D / 2 - .02, 0, z=1.15)
+    for o in neu_:
+        if o.type == 'MESH' and o.dimensions.y < .06 and o.data.materials:
+            grau(o)
+        elif o.type == 'FONT':
+            bpy.data.objects.remove(o)
+    # ---- vierte Wand ----
+    before = set(bpy.data.objects)
+    WM, FL, RA = mat('#7fd0c6', noise=.05, noise_scale=1.5), mat('#ff9f9a', .5), mat('#8a4b24', .5, wood=True)
+    x0, x1, z0, z1 = R_FENSTER; yo, t = -2.6, .2
+    cx = -W / 2 - .2
+    for a, b, u, v in ((x0, x1, z0, z1), (R_TUER[0], R_TUER[1], 0, 2.1)):
+        box((cx + a) / 2, yo, 0, a - cx, t, H, WM, 0); box((a + b) / 2, yo, v, b - a, t, H - v, WM, 0)
+        if u > 0:
+            box((a + b) / 2, yo, 0, b - a, t, u, WM, 0)
+        cx = b
+    box((cx + W / 2 + .2) / 2, yo, 0, W / 2 + .2 - cx, t, H, WM, 0)
+    for a, b in ((-W / 2, R_TUER[0] - .07), (R_TUER[1] + .07, W / 2)):   # Fliesen, Leiste
+        box((a + b) / 2, -2.488, 0, b - a, .024, .52, FL, 0); box((a + b) / 2, -2.47, .52, b - a, .06, .05, '#fff3df', .015); box((a + b) / 2, -2.47, 0, b - a, .06, .1, '#fff3df', .01)
+        for j in range(3):
+            box((a + b) / 2, -2.474, .1 + j * .15, b - a, .006, .012, '#fff0e0', 0)
+    box(0, -2.44, H - .13, W, .12, .13, '#fff3df', .03)
+    # Schaufenster: Rahmen, Sprossen, Bank mit Kleinkram
+    for z in (z0 + .02, z1 - .05):
+        box((x0 + x1) / 2, -2.55, z - .03, x1 - x0 + .1, .16, .08, RA, .012)
+    for x in (x0, x1):
+        box(x, -2.551, z0, .08, .165, z1 - z0, RA, .012)
+    for x in (x0 + (x1 - x0) / 3, x0 + (x1 - x0) * 2 / 3):
+        box(x, -2.552, z0, .05, .08, z1 - z0, RA, .01)
+    box((x0 + x1) / 2, -2.42, z0 - .05, x1 - x0 + .16, .26, .05, '#fff3df', .015)
+    for i, x in enumerate((-2.78, -2.62, .62, .78)):
+        flasche(x, -2.4, z0, 1.3, i)
+    # Scheibengardine oben: schmaler Streifen Markise innen
+    for i in range(26):
+        x = x0 + .07 + (i + .5) * (x1 - x0 - .14) / 26
+        cyl(x, -2.47, z1 - .3, .075, .3, mat('#fff3df' if i % 2 else '#e4685f', .95), r2=.06, seg=12)
+    # Ladentuer mit Glas
+    a, b = R_TUER; m = (a + b) / 2
+    for x in (a + .02, b - .02):
+        box(x, -2.55, 0, .09, .2, 2.12, '#fff3df', .012)
+    box(m, -2.55, 2.06, b - a + .06, .2, .1, '#fff3df', .012)
+    TB_ = mat('#e23f45', .45)
+    for x in (a + .13, b - .13):
+        box(x, -2.56, .02, .14, .05, 2.03, TB_, .012)
+    for z, h_ in ((.02, .5), (1.92, .13)):
+        box(m, -2.561, z, b - a - .16, .05, h_, TB_, .012)
+    box(m, -2.53, .1, .52, .03, .32, mat('#ee5a58', .45), .02)
+    ball(a + .15, -2.49, 1.0, .036, gold, sub=3)
+    ball(m + .3, -2.46, 1.98, .05, gold, (1, 1, .8), sub=3); tube([(m + .3, -2.52, 2.05), (m + .3, -2.46, 2.03)], .008, gold)       # Ladenglocke
+    box(m, -2.3, .002, .9, .5, .02, mat('#4a5a5a', 1, noise=.4, noise_scale=30), .008)
+    # Garderobe mit nassen Jacken links neben der Tuer? nein: rechts der Tuer, roter Helm von hinten auf dem Haken
+    box(3.25, -2.46, 1.5, .7, .04, .09, RA, .01)
+    for x, c in ((3.05, '#5f8f7a'), (3.42, '#c98a4a')):
+        ball(x, -2.4, 1.52, .022, gold, sub=2)
+        o = cyl(x, -2.37, .72, .15, .78, mat(c, .6, noise=.1), r2=.09, seg=20); o.scale = (1, .5, 1)
+    # Hocker der Wartenden
+    for x, y in R_SITZE:
+        cyl(x, y, .37, .2, .08, mat('#8f5ad8', .8), bevel=.03); cyl(x, y, .02, .03, .36, chrome); cyl(x, y, 0, .17, .03, chrome, bevel=.01)
+    # Schirmstaender mit Pfuetze
+    cyl(1.12, -2.3, 0, .1, .42, mat('#3a86e0', .5), r2=.12, bevel=.01)
+    for i, c in enumerate(('#d8382f', '#3b3f55')):
+        cyl(1.1 + i * .05, -2.3, .1, .03, .66, mat(c, .6), r2=.012, seg=12, rot=(0, -6 + i * 12, 0))
+    for o in bpy.data.objects:
+        if o not in before:
+            o.visible_shadow = False
+    # ---- Strasse draussen: nass, grau, gegenueber Haeuser mit dem blauen Strich ----
+    drau = set(bpy.data.objects)
+    box(0, -3.7, -.1, 40, 2.2, .1, mat('#77808a', .3, noise=.2, noise_scale=3), 0); box(0, -4.85, -.12, 40, .14, .13, mat('#9aa2aa', .45), .02)
+    box(0, -7.6, -.16, 40, 5.4, .1, mat('#4c545e', .14, noise=.18, noise_scale=1.4), 0); box(0, -11, -.1, 40, 1.6, .1, mat('#77808a', .3, noise=.2, noise_scale=3), 0)
+    STR = mat('#2f6fc0', .9, noise=.35, noise_scale=7)
+    for i, (x, w_, c, d_) in enumerate(((-14.5, 6, '#a89a94', '#6a5a5c'), (-8.2, 6.2, '#b8ab96', '#7a5a50'), (-1.9, 6, '#9aa8a6', '#5c5a66'), (4.4, 6.2, '#b3a0a0', '#6f5650'), (10.8, 6, '#a4a894', '#5a5f6a'))):
+        house(x, -14.4, w_, 5, 5.6, c, d_, 180, 2, 3, True, None, .45)
+        for k_ in range(int(w_ / .32)):
+            if random.random() < .88:
+                box(x - w_ / 2 + .16 + k_ * .32, -11.89, 2.655 + random.uniform(-.008, .008), .33, .012, .09, STR, 0)
+    for x in (-5.0, 7.6):
+        cyl(x, -4.6, 0, .05, 3.6, '#2f3550', seg=12); ball(x, -4.6, 3.7, .16, mat('#ffe6b0', .5, emit=2.4), sub=3)
+    for o in bpy.data.objects:
+        if o not in drau:
+            o.visible_shadow = False
+    # ---- Licht: grauer Tag durchs Schaufenster, innen warme Lampen ----
+    import bl; bl._world('#aeb8c4', '#c3cad2', .5)
+    area(-1.0, -2.42, 1.5, 2.6, 58, '#cfe0f2', rot=(90, 0, 0))
+    area(0, -.2, 2.86, 3.2, 44, '#ffe6c4')
+    area(.1, 1.0, 2.8, 1.6, 15, '#ffe9cc')
+    area(0, -5.2, 7.5, 9, 1500, '#d4e0ee', rot=(-52, 0, 0))                 # grauer Himmel auf die Haeuser gegenueber
+    for o in bpy.data.objects:
+        if o.type == 'LIGHT':
+            o.visible_glossy = False                                     # Leuchtflaechen nicht im Spiegel sehen
+    for x in (-1.75, .1, 1.95):
+        point(x, .8, 2.25, 10)
+    entflimmern()
+    render('friseur', 'r', {'stuhl': (SX, SY, 0), 'opa': (-.84, .42, 0), 'spiegel': (-.37, 2.39, 1.58), 'fenster': (-1.0, -2.5, 1.5), 'tuer': (2.25, -2.5, 0), 'sitz1': (-1.95, -2.0, .45), 'sitz2': (-1.02, -2.0, .45), 'sitz3': (1.45, -1.98, .45),
+           'scheibe_lo': (.91, -2.55, 2.28), 'scheibe_ro': (-2.91, -2.55, 2.28), 'scheibe_ru': (-2.91, -2.55, .7), 'scheibe_lu': (.91, -2.55, .7)})

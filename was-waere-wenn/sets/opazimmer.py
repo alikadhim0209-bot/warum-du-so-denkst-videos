@@ -438,3 +438,44 @@ render('opazimmer', 'a', A)
 camera((SX + .12, -1.3, 1.12), (SX + .1, 2, 1.0), 33)
 render('opazimmer', 'b', {'schrankinnen': (SX, SY - .15, SB), 'prothese': (FREI, SY - .08, SB), 'kruecken': (FREI, SY - .02, SB),
                           'kruecken2': (FREI + .16, SY, SB), 'davor': (SX + .2, yf - .55, 0), 'links': (SX - .8, yf - .6, 0), 'rechts': (SX + 1.0, yf - .6, 0)})
+
+
+# ==================== Folge 15 "Montag": Ansicht f = Fruehstueck an Opas Bett (nur mit --view f gebaut) ====================
+# Bett laengs x, Kopfende rechts, kein Fussbrett: Opas Stiefel ragen links heraus bis fast an den Tisch. Opa, Decke, Geschirr in Bewegung kommen aus der Engine.
+BX0, BX1, BY, BZF = -.22, 1.62, -.06, .56                            # Matratze x von/bis, Mitte y, Oberkante
+FTX, FTY = -1.22, -.2                                                # Tischmitte, Platte .72, Radius .5
+if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] == 'f':
+    HB = mat('#9a5a30', .5, wood=True)
+    for y in (BY - .5, BY + .5):
+        box((BX0 + BX1) / 2, y, .2, BX1 - BX0, .05, .17, HB, .015)
+        for x in (BX0 + .06, BX1 - .03):
+            cyl(x, y, 0, .035, .24 if x < 0 else .3, HB, bevel=.006)
+    box(BX1 + .03, BY, .1, .07, 1.08, .98, HB, .03); box(BX1 + .03, BY, 1.04, .1, 1.14, .07, mat('#7a4526', .5), .025)
+    box((BX0 + BX1) / 2, BY, .33, BX1 - BX0, .98, BZF - .33, mat('#f2ecdc', .95, noise=.05, noise_scale=12), .07, seg=5)
+    for i in range(6):
+        box(BX0 - .001, BY - .38 + i * .15, .37, .012, .05, .16, mat('#86a6c4', .95), 0)
+    o = box(BX1 - .3, BY, BZF - .03, .44, .74, .17, mat('#ffffff', .95, noise=.04, noise_scale=8), .08, seg=6); o.rotation_euler = (0, math.radians(-12), 0)
+    # Tisch mit Decke und Fruehstueck
+    cyl(FTX, FTY, .685, .5, .035, mat('#c27a3f', .5, wood=True), bevel=.01, seg=56); cyl(FTX, FTY, .06, .045, .63, mat(W2, .5)); cyl(FTX, FTY, 0, .26, .06, mat(W2, .5), r2=.08, bevel=.012)
+    cyl(FTX, FTY, .716, .505, .008, mat('#fbefd8', .95, noise=.05), seg=56)
+    for i in range(28):
+        a = i / 28 * 6.283
+        box(FTX + .505 * math.cos(a), FTY + .505 * math.sin(a), .62, .008, .112, .104, mat('#fbefd8' if i % 2 else '#d9573f', .95), .002, math.degrees(a))
+    WE, BL = mat('#ffffff', .25), mat('#4f8fc0', .3)
+    for x, y in ((FTX - .28, FTY - .04), (FTX + .02, FTY + .26)):         # Teller mit Brot
+        cyl(x, y, .724, .07, .012, WE, r2=.11, seg=32); box(x, y, .738, .1, .09, .02, mat('#c98748', .9, noise=.3, noise_scale=20), .012, 20); box(x, y, .757, .085, .075, .008, mat('#c03a4a', .3), .004, 20)
+    for x, y in ((FTX - .12, FTY + .24), (FTX + .24, FTY + .24)):         # Tassen
+        cyl(x, y, .724, .032, .075, BL, r2=.04, seg=24, bevel=.004); tube([(x + .036, y, .785), (x + .066, y, .775), (x + .062, y, .745), (x + .034, y, .74)], .007, BL); cyl(x, y, .79, .034, .004, '#6b3a1c', seg=20)
+    cyl(FTX - .02, FTY - .06, .724, .075, .15, BL, r2=.055, seg=30, bevel=.012); ball(FTX - .02, FTY - .06, .885, .02, BL, sub=2)             # Kanne
+    tube([(FTX - .09, FTY - .06, .77), (FTX - .14, FTY - .06, .83), (FTX - .155, FTY - .06, .87)], .013, BL); tube([(FTX + .04, FTY - .06, .85), (FTX + .1, FTY - .06, .84), (FTX + .09, FTY - .06, .77), (FTX + .05, FTY - .06, .76)], .01, BL)
+    cyl(FTX + .2, FTY - .22, .724, .1, .05, mat('#d9a25a', .9, noise=.3, noise_scale=30), r2=.14, seg=24)
+    for i in range(5):
+        ball(FTX + .2 + .06 * math.cos(i * 1.26), FTY - .22 + .06 * math.sin(i * 1.26), .785, .05, mat('#d08a45', .8, noise=.25, noise_scale=10), (1.2, .9, .75), sub=3)
+    cyl(FTX - .2, FTY - .26, .724, .035, .07, mat('#b8303f', .2), seg=20); cyl(FTX - .2, FTY - .26, .792, .038, .018, mat('#f3c24a', .4), seg=20)
+    for i, (x, y) in enumerate(((FTX - .84, FTY), (FTX + .5, FTY + .62))):      # Hocker, Sitz .45
+        cyl(x, y, .41, .17, .04, mat('#c27a3f', .5, wood=True), bevel=.012)
+        for a in (.8, 2.4, 3.9, 5.5):
+            o = cyl(x + .12 * math.cos(a), y + .12 * math.sin(a), 0, .016, .42, mat(W2, .5)); o.scale = (1, 1, 1)
+    # Morgenlicht, etwas heller als a
+    import bl; bl._world('#fff7ea', '#fff4e2', .6)
+    render('opazimmer', 'f', {'opa': (.18, BY, BZF), 'tisch': (FTX, FTY, .724), 'du': (FTX + .5, FTY + .62, 0), 'mama': (FTX - .84, FTY, 0)}, exposure=.2)

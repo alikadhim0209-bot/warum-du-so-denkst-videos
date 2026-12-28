@@ -28,12 +28,14 @@ def _teil(a, b):
 exec(compile(_e10[:_e10.index('\n# ---------- Boden ----------') + 1], 'e10-kopf', 'exec'), globals())
 VIEW = sys.argv[sys.argv.index('--view') + 1]
 ST_ = leihen('strasse', ['mesh', 'lines3d', 'tint', 'lowwall', 'picket', 'geranien', 'bike', 'tonne'])
+LK = random.Random(9)                                                      # welches Licht: warm, gelblich, kalt
 LE = random.Random(4)                                                      # eigene Zufallszahl: die Welt ist in allen Ansichten gleich
 
 
 def win_mesh(w, h, sh, box_):
     """Fenster wie markt.win_mesh, ein Teil ist erleuchtet."""
     an = LE.random() < .42
+    an = an and ('warm', 'kalt', 'warm', 'gold', 'kalt', 'warm')[LK.randrange(6)]
     k = (w, h, sh, box_, an)
     if k in _wp:
         return _wp[k]
@@ -41,12 +43,12 @@ def win_mesh(w, h, sh, box_):
 
     def f():
         fr = mat('#efe3cc', .55, noise=.08, noise_scale=5)
-        g = mat('#ffc978', .3, emit=dict(gut=.12, so=.7, flut=1.5).get(VIEW, 1.25)) if an else mat('#4d6e88' if not NACHT else '#1c2440', .06, emit=.03)
+        g = mat(dict(warm='#ffc978', gold='#ffb05a', kalt='#a9cdf5')[an], .3, emit=dict(gut=.12, so=.7, flut=1.5).get(VIEW, 1.25) * (.72 if an == 'kalt' else 1)) if an else mat('#4d6e88' if not NACHT else '#1c2440', .06, emit=.03)
         box(0, .0, 0, w, .06, h, g, 0)
         for s in (-1, 1):
-            box(s * w * .36, -.032, h * .02, w * .22, .012, h * .96, mat('#ffe0ae' if an else '#d9ccb8', .9, emit=.35 if an and VIEW != 'gut' else 0), 0)
+            box(s * w * .36, -.032, h * .02, w * .22, .012, h * .96, mat(('#d3e2f4' if an == 'kalt' else '#ffe0ae') if an else '#d9ccb8', .9, emit=.35 if an and VIEW != 'gut' else 0), 0)
         if an:                                                             # Ahnung vom Zimmer: Lampe, Topf
-            ball(w * .06, -.036, h * .62, .09, mat('#fff0c4', .5, emit=1.6), (1, .1, .8), sub=2); box(-w * .1, -.036, 0, .12, .012, .16, mat('#8a5a3a', .8), .004); ball(-w * .1, -.04, .22, .1, mat('#5d7a4a', .9), (1, .1, 1), sub=2)
+            ball(w * .06, -.036, h * .62, .09, mat('#fff0c4' if an != 'kalt' else '#eef5ff', .5, emit=1.6), (1, .1, .8), sub=2); box(-w * .1, -.036, 0, .12, .012, .16, mat('#8a5a3a', .8), .004); ball(-w * .1, -.04, .22, .1, mat('#5d7a4a', .9), (1, .1, 1), sub=2)
         for s in (-1, 1):
             box(s * w / 2, -.045, -.04, .09, .11, h + .08, fr, .015, seg=2)
         for z in (-.05, h - .04):
@@ -77,7 +79,7 @@ def buckel(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     st = (y < Y_N) & (y > Y_S); q = (y + 2.6) / 2.6
     r = A.fbm(x * .42, y * .42, 3, 3)
-    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r - sum(t * np.exp(-((x - a) / b) ** 2 - ((y - c) / d) ** 2) for a, b, c, d, t in ((10.3, 1.0, .75, .55, .020), (43.7, 1.1, .8, .45, .018), (.6, 1.2, .55, .4, .016))))   # feste Mulden: vor der Praxis, vor Haus 11, bei d_fragen
+    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r - sum(t * np.exp(-((x - a) / b) ** 2 - ((y - c) / d) ** 2) for a, b, c, d, t in ((10.9, 1.85, 1.0, .42, .022), (9.0, 1.75, .6, .36, .02), (43.7, 1.1, .8, .45, .018), (1.7, 1.95, .8, .4, .02), (-6.8, 1.0, .8, .4, .018), (-9.6, 1.1, .7, .4, .018))))   # feste Mulden: vor der Praxis, vor Haus 11, bei d_fragen
 
 
 def uneben(o):
@@ -131,8 +133,19 @@ for x, y in ((27.6, -2.3), (46.5, -3.4), (-9.6, -2.9)):
 
 # ---------- Ladenstrasse (e10): die Schilder haengen hoeher, damit der Strich frei bleibt ----------
 q = _teil('# ---------- Bildzeichen', '# ---------- links weiter')
-for a, b in (("((0, 2.6, 1.0, -.1), (.79, 1.62, .62, -.04))", "((0, 3.34, .8, -.26), (.79, 1.62, .62, -.04))"), ("emit=.42)", "emit=SF)"), ("point(m_, .3, 2.05, 5, '#ffe2b0', .12)", "point(m_, .3, 2.05, SFP, '#ffd9a0', .12)")):
+for a, b in (("((0, 2.6, 1.0, -.1), (.79, 1.62, .62, -.04))", "((0, 3.34, .8, -.26), (.79, 1.62, .62, -.04))"), ("mat('#ffe0a8', .8, emit=.42)", "mat(LF[n][0], .8, emit=SF * LF[n][1])"), ("mat('#fff0d0', .8, emit=.35)", "mat(LF[n][0], .8, emit=.35 * LF[n][1])"), ("seg=48).location.z = z\n            with Bei(x, y - .06", "seg=48).location.z = z\n            schildlicht(n, x, y, z, k)\n            with Bei(x, y - .06"), ("point(m_, .3, 2.05, 5, '#ffe2b0', .12)", "point(m_, .3, 2.05, SFP * LF[n][1], LF[n][0], .12)")):
     assert q.count(a) == 1, (a, q.count(a)); q = q.replace(a, b)
+LF = {1: ('#ffd79a', 1.), 2: ('#cfe4ff', 1.1), 3: ('#ffd096', 1.), 4: ('#ffe2c0', .55), 5: ('#ffd08c', .8), 6: ('#ffc98a', .35), 7: ('#d8e8ff', .9), 8: ('#ffd79a', .3)}   # Friseur und Spielzeug kalt, Buecher und Angelbedarf fast dunkel
+
+
+def schildlicht(n, x, y, z, k):
+    """Leuchtscheibe im runden Schild ueber der Tuer; nicht jeder Laden hat eine."""
+    if VIEW in ('gut', 'flut') or n not in (2, 3, 5, 7) or x:
+        return
+    c = '#e3efff' if n in (2, 7) else '#ffe3b0'
+    cyl(x, y - .034, 0, .262 * k, .016, mat(c, .6, emit=.75), rot=(90, 0, 0), seg=48).location.z = z
+
+
 SF, SFP = dict(gut=.3, so=.55, flut=.0).get(VIEW, .75), dict(gut=5, so=8, flut=.01).get(VIEW, 14)
 exec(compile(q, 'e10-laeden', 'exec'), globals())
 for i, (x, a) in enumerate(((-31.2, dict(w=6.2, d=6, fl=2, wall='#e8dcb4', roof=ROT, tm=T1, sh='#4a78b8', gable=False, cols=3, door='#b8433a')), (-37.9, dict(w=6.4, d=6, fl=1, wall='#e0b096', roof=BRN, tm=T2, sh='#3d8f96', gable=True, cols=3, door='#3f6fa0')))):
@@ -163,9 +176,21 @@ def zahn(s=1.):
     return prism([(a * s, b * s) for a, b in P], .06 * s, mat('#fbf6ea', .3), bevel=.018 * s)
 
 
+ZINK, SCH = mat('#7f8790', .45, .6, noise=.2), mat('#5f666e', .5, .6)
+for x in (.95 + 1.55, -2.65 - .02, -9.87, -17.07, -24.27):                 # Fallrohre zwischen den Laeden, vor dem ueberstehenden Stock
+    x = min(x, 2.36); y = 2.6
+    cyl(x, y, .1, .042, 5.3, ZINK, seg=20); tube([(x, y, .16), (x, y - .02, .07), (x, y - .2, .04)], .042, ZINK)
+    for z in (.9, 2.3, 4.1):
+        cyl(x, y, z, .053, .04, SCH, seg=20); box(x, (y + (2.98 if z < 3 else 2.8)) / 2, z + .01, .025, (2.98 if z < 3 else 2.8) - y, .02, SCH, 0)
+for x in (5.75, 13.45):                                                    # Praxis: Fallrohre und Rinne
+    if x > 6:
+        cyl(x, 2.88, .1, .05, 8.55, ZINK, seg=20); tube([(x, 2.88, .16), (x, 2.85, .07), (x, 2.66, .04)], .05, ZINK)
+        for z in (1., 2.35, 4.2, 6.2, 8.1):
+            cyl(x, 2.88, z, .062, .04, SCH, seg=20)
+cyl(9.5, 2.56, 0, .085, 9.8, ZINK, rot=(0, 90, 0)).location.z = 8.72; box(9.5, 2.94, 8.42, 9.2, .2, .14, mat('#e4d6bd', .8, noise=.12, noise_scale=5), .025)
 tube([(9.55, 3.0, 3.72), (9.55, 2.2, 3.72)], .02, '#2f3550'); tube([(9.55, 3.0, 3.42), (9.55, 2.5, 3.72)], .012, '#2f3550')
 with Bei(9.55, 2.42, 3.42, 90):
-    cyl(0, 0, 0, .27, .05, mat('#2f7f8f', .5), rot=(90, 0, 0), seg=48, bevel=.012).location.z = 0
+    cyl(0, 0, 0, .27, .05, mat('#2f7f8f', .5), rot=(90, 0, 0), seg=48, bevel=.012).location.z = 0; cyl(0, 0, 0, .235, .062, mat('#7fc6d4', .5, emit=0. if VIEW in ('gut', 'flut') else .7), rot=(90, 0, 0), seg=48).location.z = 0
     for s_ in (0, 180):
         with Bei(0, 0, 0, s_):
             o = zahn(.95); o.location = (0, -.045, 0)
@@ -199,7 +224,7 @@ def _golf(im, d, F):
         d.polygon([(cx + c * 14 - s * 3, cy + s * 14 + c * 3), (cx + c * R - s * B, cy + s * R + c * B), (cx + c * R + s * B, cy + s * R - c * B), (cx + c * 14 + s * 3, cy + s * 14 - c * 3)], fill='#8a4a30')
     d.ellipse((cx - 11, cy - 11, cx + 11, cy + 11), fill='#3a2a30')
     d.line((w * .22, h * .5, w * .22, h * .8), fill='#fff4dc', width=9); d.polygon([(w * .22, h * .5), (w * .36, h * .54), (w * .22, h * .58)], fill='#c8402f'); d.ellipse((w * .3, h * .785, w * .3 + 34, h * .785 + 34), fill='#ffffff')
-    for t, y, s, c in (('MINIGOLF', .135, 118, '#c8402f'), ('Große Wiese', .895, 76, '#fff6e2')):
+    for t, y, s, c in (('MINIGOLF', .135, 100, '#c8402f'), ('Große Wiese', .895, 76, '#fff6e2')):
         d.text((w / 2, h * y), t, font=F(s), fill=c, anchor='mm')
 
 
@@ -308,6 +333,11 @@ def wohnhaus(x, w, wall, roof, sh, tc, nr, tx=0., fen=(-2., 2.), gable=False, fl
                 prism([(-d / 2, 0), (d / 2, 0), (0, rh)], w, wm, (0, 0, ho)); dach(d, w, ho, rh, roof, over=.35)
             cyl(0, -.44, 0, .075, w + .75, mat('#7f8790', .45, .6, noise=.2), rot=(0, 90, 0)).location.z = ho - .02
         cx = w * .27; box(cx, d * .62, ho + .5, .6, .6, rh * 1.0, mat('#a5533c', .9, noise=.25, noise_scale=8), .02); box(cx, d * .62, ho + .5 + rh, .74, .74, .12, tr, .02)
+        for fx in fen:                                                     # Fensterverdachung, Traufgesims
+            box(fx, -.06, 2.37, 1.24, .2, .07, tr, .015); box(fx, -.035, 2.31, 1.14, .12, .06, tr, .01)
+        for i in range(3 * fl):
+            box((i % 3 - 1) * w / 3 * .98, -.055, H1 + 2.09 + i // 3 * FH, 1.16, .18, .07, tr, .015)
+        box(0, -.04, ho - .2, w + .1, .16, .1, tr, .02); box(0, -.08, ho - .1, w + .14, .24, .08, tr, .02)
         rx = w / 2 - .5; cyl(rx, -.09, .06, .045, ho - .1, mat('#7f8790', .45, .6, noise=.2)); tube([(rx, -.09, .12), (rx, -.12, .05), (rx, -.3, .03)], .045, mat('#7f8790', .45, .6, noise=.2))
         for z in (1.0, 3.4, 5.0):
             cyl(rx, -.09, z, .056, .04, mat('#5f666e', .5, .6))
@@ -576,11 +606,11 @@ def strich(m, dreck=True):
         b = K.n('Bump'); b.inputs['Strength'].default_value = .35; b.inputs['Distance'].default_value = .008; K.l(K.r('ADD', K.r('ADD', K.rauschen(55, 3), K.rauschen(7, 4)), K.r('MULTIPLY', f, .5)), b.inputs['Height']); K.l(b.outputs[0], K.b.inputs['Normal'])
 
 
-def nass(m, k, dunkel=.66, glatt=.1, rauh=.42):
-    """Nasser Boden: dunkler, fleckig glatt."""
+def nass(m, k, dunkel=.66, glatt=.36, rauh=.68):
+    """Nasser Boden: dunkler, matt; spiegeln sollen nur die Pfuetzen."""
     K = huelle(m); s = K.b.inputs['Base Color']; c = s.links[0].from_socket if s.links else tuple(s.default_value)
     f = K.rampe(K.rauschen(.8, 5), (.38, 1.), (.62, 0.)); v = K.r('SUBTRACT', 1., K.r('MULTIPLY', K.r('ADD', K.r('MULTIPLY', f, .4), .6), (1 - dunkel) * k)); cc = K.n('CombineColor'); [K.l(v, cc.inputs[i]) for i in range(3)]
-    K.l(K.mix(1., c, cc.outputs[0], 'MULTIPLY'), s); K.l(K.r('SUBTRACT', rauh, K.r('MULTIPLY', f, rauh - glatt)), K.b.inputs['Roughness']); K.b.inputs['Specular IOR Level'].default_value = .7
+    K.l(K.mix(1., c, cc.outputs[0], 'MULTIPLY'), s); K.l(K.r('SUBTRACT', rauh, K.r('MULTIPLY', f, rauh - glatt)), K.b.inputs['Roughness']); K.b.inputs['Specular IOR Level'].default_value = .45
 
 
 for k_, m in list(bl._mats.items()):                                       # alle Fassaden der e10-Haeuser und der Praxis
@@ -598,7 +628,7 @@ for m in PUTZ:
 if NASS:
     for k_ in ((.72, .1, 9, 0.), (.8, .08, 7, 0.)):
         nass(vmat(*k_), NASS)
-    nass(ASPH.data.materials[0], NASS, .6, .1, .42)
+    nass(ASPH.data.materials[0], NASS, .64, .36, .66)
     for k_, d in (((.75, .06, 8, 0.), .75),):
         nass(vmat(*k_), NASS, d, .28, .55)
     for m in ST1:
@@ -623,17 +653,18 @@ def stand(y0, y1, basis, q_):
 
 
 WASSER = {}
-if VIEW in ('mo', 'di', 'mi'):
-    WASSER['strasse'] = stand(-5.1, -.1, -.036, dict(mo=.24, di=.4, mi=.68)[VIEW]); WASSER['gehweg'] = stand(.2, 3, .0, dict(mo=.2, di=.28, mi=.48)[VIEW])
-    pf = wassermat('#2a2a31', '#34333a', dict(mo=.42, di=.5, mi=.62)[VIEW], .025, .06, 9., ior=1.75)
+if VIEW in ('mo', 'di', 'mi', 'do', 'rot'):                                # heute: einzelne Pfuetzen, taeglich mehr und groesser; Pflaster und Bordstein bleiben sichtbar
+    W_ = 'do' if VIEW == 'rot' else VIEW
+    WASSER['strasse'] = stand(-5.1, -.1, -.036, dict(mo=.09, di=.17, mi=.29, do=.42)[W_]); WASSER['gehweg'] = stand(.2, 3, .0, dict(mo=.09, di=.13, mi=.19, do=.26)[W_])
+    pf = wassermat('#2a2a31', '#34333a', dict(mo=.42, di=.45, mi=.5, do=.5)[W_], .03, .06, 9., ior=1.9)
     flaeche(X0, X1, Y_S + .03, -.36, WASSER['strasse'], pf)
-    lauf = wassermat('#33343c', '#3f3f46', .55, .04, dict(mo=.12, di=.6, mi=.55)[VIEW], 9., .012, (.35, 2.2, 1), 1.75)                     # die Rinne laeuft
-    flaeche(X0, X1, -.36, -.0, WASSER['strasse'] + dict(mo=-.002, di=.006, mi=.004)[VIEW], lauf); 
+    lauf = wassermat('#4a4a50', '#5a5a5e', dict(mo=.3, di=.4, mi=.44, do=.46)[W_], .09, dict(mo=.12, di=.6, mi=.65, do=.7)[W_], 9., .014, (.35, 2.2, 1), 1.6)     # die Rinne laeuft
+    flaeche(X0, X1, -.36, -.0, WASSER['strasse'] + dict(mo=-.002, di=.007, mi=.008, do=.012)[W_], lauf)
     for a, b in ((.2, 3.0), (-8.3, -5.4)):
         flaeche(X0, X1, a, b, WASSER['gehweg'], pf)
-elif VIEW in ('do', 'rot'):
-    WASSER['strasse'] = WASSER['gehweg'] = .05                             # 8 bis 9 cm ueber der Fahrbahn, 5 cm ueber dem Gehweg
-    flaeche(-48, 61.1, -9.35, YW - .02, .05, wassermat('#3b3835', '#4a453f', .8, .04, .35, 3.2, .02, (1, .6, 1), 1.6)); flaeche(2.4, 5, 3, 14, .05, wassermat('#3b3835', '#4a453f', .8, .04, .35, 3.2, .02, (1, .6, 1), 1.6))
+    if W_ == 'do':                                                         # duenner klarer Film ueber der Fahrbahn, 1 bis 3 cm, mehr nicht
+        WASSER['film'] = -.014
+        flaeche(X0, X1, Y_S + .03, -.0, WASSER['film'], wassermat('#5b5a5c', '#66645f', .16, .16, .5, 5., .016, (.5, 1.6, 1), 1.4))
 elif VIEW == 'flut':
     WASSER['strasse'] = WASSER['gehweg'] = STRICH_Z
     flaeche(-75, 160, -90, 100, STRICH_Z, wassermat('#141a26', '#1d2433', 1., .06, .55, 1.6, .06, (.5, 1.4, 1), 1.5))
@@ -657,6 +688,35 @@ else:
     H_ = dict(so=[(0, '#cfcfd6'), (.15, '#b4b4c0'), (.6, '#9697a8')], mo=[(0, '#c9c5d2'), (.15, '#aaa6bb'), (.6, '#86829c')], di=[(0, '#bfbacb'), (.15, '#9f9ab2'), (.6, '#7b7693')], mi=[(0, '#b3aec2'), (.15, '#928da8'), (.6, '#6f6a88')], do=[(0, '#a8a2ba'), (.15, '#86809e'), (.6, '#635d7d')])
     A.himmel(H_['do' if VIEW == 'rot' else VIEW], dict(so=1.6, mo=1.8, di=1.85, mi=1.95).get(VIEW, 2.1)); A.sonne(-128, 52, 1.5, '#fff0e0', 30)
 A.nebel(*dict(gut=('#d3e6f0', .0012), flut=('#2f3763', .006), so=('#c4c4ce', .003)).get(VIEW, ({'mo': '#b8b3c4', 'di': '#aba6ba', 'mi': '#9e99b0'}.get(VIEW, '#928ca6'), dict(mo=.005, di=.0055, mi=.0075).get(VIEW, .009))), h0=3, h1=40, start=12, oben=.55)
+
+
+def dunstkegel(x, y, z, kalt=False, unten=0.):
+    """Schwacher Lichtkegel und Hof um eine Laterne. Nur fuer Kamera und Spiegelung, wirft keinen Schatten, zaehlt nicht zur Tiefe."""
+    st = dict(so=.05, mo=.10, di=.12, mi=.13, flut=.10).get(VIEW, .14)
+    for art in ('kegel', 'hof'):
+        K = A.Knoten('dunst'); N = K.t.nodes; aus = next(n for n in N if n.type == 'OUTPUT_MATERIAL'); N.remove(K.b)
+        lw = K.n('LayerWeight'); lw.inputs['Blend'].default_value = .5; mitte_ = K.r('POWER', K.r('SUBTRACT', 1., lw.outputs['Facing']), 2.2 if art == 'kegel' else 3.)
+        p = K.n('SeparateXYZ'); K.l(K.n('NewGeometry').outputs['Position'], p.inputs[0])
+        f = mitte_
+        if art == 'kegel':
+            f = K.r('MULTIPLY', f, K.r('POWER', K.r('DIVIDE', K.r('SUBTRACT', p.outputs[2], unten - .1), z - unten + .1, True), 1.5)); f = K.r('MULTIPLY', f, K.r('ADD', .55, K.r('MULTIPLY', K.rauschen(1.3, 3), .9)))
+        e = K.n('Emission'); e.inputs['Color'].default_value = rgb('#ffdca6'); K.l(K.r('MULTIPLY', f, st * (1. if art == 'kegel' else 1.5)), e.inputs['Strength'])
+        ad = K.n('AddShader'); K.l(K.n('BsdfTransparent').outputs[0], ad.inputs[0]); K.l(e.outputs[0], ad.inputs[1]); K.l(ad.outputs[0], aus.inputs['Surface'])
+        n = 40; hz = z - unten
+        if art == 'kegel':
+            V = [(math.cos(i / n * 6.2832) * q, math.sin(i / n * 6.2832) * q, h) for q, h in ((.16, hz), (.62 + .27 * hz, 0.)) for i in range(n)]
+            o = A.netz(V, [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], K.m, True); o.location = (x, y, unten)
+        else:
+            o = ball(x, y, z + .18, .85, K.m, sub=4)
+        o.visible_shadow = o.visible_diffuse = False
+
+
+LATERNEN = [(-34.6, 2.6), (-20.2, 2.6), (-10.35, 2.6), (14.4, 2.6), (25.55, .55), (47.0, .55), (54.0, .55)]
+if VIEW != 'gut':
+    for x, y in LATERNEN:
+        dunstkegel(x, y, 3.52, unten=STRICH_Z if NACHT else max(.0, WASSER.get('gehweg', 0.)) + .02)
+        if not NACHT:                                                      # warmer Fleck auf dem nassen Boden
+            A.lampe(x, y - .02, 3.42, dict(so=10).get(VIEW, 34), '#ffc27a', .1)
 _g = bl._mats.get(('#ffe9b0', .3, 0.0, .9, 0.0, 6.0, 1.0, None, 0.0, False))
 if _g:
     next(n for n in _g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = dict(gut=.5, flut=5., so=1.2).get(VIEW, 2.6)
