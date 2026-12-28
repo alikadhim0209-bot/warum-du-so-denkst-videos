@@ -58,7 +58,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | A2, Polizisten | Weste rundum in jeder Einstellung, Haar bis in den Nacken und vor dem Ohr, Ohr mit Form und Farbe, Kragen am Hals, Kamera im Wagen etwas weiter |
 | A3, 7:08–7:10 | beide Knie liegen unter dem Lenkradkranz |
 | A4 | Haaransatz der Mutter weich mit vielen einzelnen Härchen |
-| A5 | nasse Tränenspur bleibt über alle Schnitte (2:00–2:30, 9:20 bis Schluss) |
+| A5 | dünne nasse Spur bleibt über alle Schnitte (2:00–2:30, 9:20 bis Schluss), darauf laufen Tropfen herunter, auch in der Wangenfalte ohne Lücke |
 | A6, 3:12 | heller Fleck auf dem Hosenbein weg |
 | A7, 9:42 | „Rest“ waren die Schuhe des liegenden Polizisten am Bildrand, er landet jetzt ganz außerhalb |
 | A8 | Schrift frei von Händen, Bein, Handy, Anzeigen und Gesicht der Mutter, nie tiefer als 80 % |
@@ -67,8 +67,33 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | B10, 5:50–6:04 | heller |
 | B11, 6:24–6:40 | gemessen: Köpfe immer mindestens 30 cm neben dem Wagen, nichts geht durch den Unterboden |
 
+## Prüfer mit frischen Augen (Regel 59), 28.12.
+| Stelle | Fund | Stand |
+|---|---|---|
+| 2:05, 2:20, 2:27 | grob: Tränen klebten starr | behoben, Tropfen laufen |
+| 4:22 | klein: Wagentür geht auf, bevor man eine Hand am Griff sieht | gelassen, danach liegt die Hand an der Tür |
+| 0:00–0:04 | klein: Anfang zeigt nur den Rücken | gelassen, gehört zur Geschichte |
+
+## Regeln 63 bis 90, an den betroffenen Stellen angesehen
+| Nr. | Stand |
+|---|---|
+| 64 | Schlüssel, Türgriffe, Funkgerät und Gurt mit Hand am Gegenstand |
+| 66 | Arme im Wagen gehen nicht durch Lehne oder Kopfstütze |
+| 67 | Das Wesen ahmt durchgehend Mamas Stimme nach, deshalb bewusst nicht tief |
+| 69 | Türen sitzen im Rahmen, Häuser mit Fenstern, Läden, Zaun, Büschen |
+| 71, 75 | Handy liegt ruhig in der Hand; beim Fallen (4:15) jetzt ganze Hand statt nur Fingerspitzen |
+| 74 | jede Handlung hat vorher einen Grund (Nachricht, Geräusch, Ruf) |
+| 81 | Liegender Polizist (9:42) ganz außerhalb des Bildes, Hände nirgends im Körper |
+| 85 | kein Satz zerschnitten, Stille vor dem Schreck liegt nach dem Satz |
+| 87 | Haar der Mutter hochgesteckt, Strähnen liegen vor Hals und Kleidung |
+| 89 | Lenkrad, Funkgerät, Klinke und Schlüssel werden berührt |
+| 68 | nicht umgesetzt: vor keinem Schreck geht eine Lampe aus und wieder an |
+| 72 | der Beifahrer wird in Schüben gepackt und hinausgezogen (5:12–5:22), keine Wunde zu sehen |
+| 63, 65, 70, 73, 76–80, 82–84, 86, 88, 90 | kommt hier nicht vor oder in Stichproben ohne Auffälligkeit |
+
 ## Was mir selbst noch nicht gefällt
 - **Blau zu Blau:** Mutter, Wesen, Polizisten und Ärmel des Jungen sind alle blau. Streifen, Ausweisband und Blut trennen sie, bei Nacht liegen sie trotzdem nah beieinander. Die Kleidung ist von Anfang an so festgelegt.
+- **Schrift über dem Handy:** Wenn das Handy ins Bild kommt (0:20, 3:42), liegt die Schrift für etwa eine halbe Sekunde darüber.
 - **Nahe Bilder hintereinander:** Im Schrank (2:15–2:37) und bei der Tür (1:24–1:43) folgen nahe Bilder aufeinander, weil die 45 Punkte das so verlangen.
 - **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
 - **Bildfeinheit des ganzen Films:** 10:41 passen nur stark verkleinert unter 95 MB, in dunklen schnellen Stellen ist er etwas weicher als die vier Teile.

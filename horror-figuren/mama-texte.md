@@ -57,7 +57,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Text:** Teil 4 von 4: Auf der Brücke steht etwas auf der Straße. Und es hält die echte Mama fest. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
 **Kommentar:** Wärst du aus dem Auto gestiegen?
 
-**Sekunde für das Titelbild im Video:** wird nach dem letzten Rechnen eingetragen
+**Sekunde für das Titelbild im Video:** Teil 1: 66,0 s · Teil 2: 71,2 s · Teil 3: 47,0 s · Teil 4: 13,7 s · ganzer Film: 66,0 s
 
 ## TikTok, ganzer Film
 **Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Ganze Geschichte)
