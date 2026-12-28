@@ -92,7 +92,7 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
    - Schluss direkt nach dem stärksten Moment, keine Schlusskarte, keine leeren letzten Sekunden.
    - Beim Kürzen bleiben Schreckmomente, die Stille davor und alle Geräusche ganz. Kein abgehackter Satz, kein Sprung in der Musik. Was Ali für einen Film ausdrücklich verlangt hat, wird nie weggekürzt.
 57. **Alis Fehlerliste vom 28.12., gilt für jeden Film.** An der fertigen Datei prüfen, bei jeder neuen Fassung noch einmal:
-   - Untertitel verdecken nie Hände, Handys, Geräte, Schilder, Zahlen oder das wichtigste Ding im Bild. Sie wiederholen keine Schrift, die schon im Bild steht. Steht im Bild etwas zu lesen, liegt der Untertitel darunter oder kommt erst danach.
+   - Untertitel verdecken nie Hände, Handys, Geräte, Schilder, Zahlen oder das wichtigste Ding im Bild. Sie wiederholen keine Schrift, die schon im Bild steht. Steht im Bild etwas zu lesen, liegt der Untertitel darunter oder kommt erst danach. Die Unterkante der Schrift liegt nie tiefer als 80 % der Bildhöhe, dort steht bei TikTok und Shorts die Beschreibung. Fehlt der Platz, rückt das Ding im Bild höher.
    - Die Spitze im Ton liegt höchstens bei −1 dBTP, auch bei den Schreckmomenten.
    - Zahl im Bild und gesprochene Zahl sind gleich und kommen zur selben Zeit.
    - Schrift entsteht nur unter der Stiftspitze. Jede Handlung passiert genau beim Wort dazu.
