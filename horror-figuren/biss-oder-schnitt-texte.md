@@ -1,4 +1,4 @@
-# „Biss oder Schnitt?“ – Texte und Drehbuch (`biss-oder-schnitt.mp4`)
+# „Biss oder nur ein Schnitt? Er will zu dir rein.“ – Texte und Drehbuch (`biss-oder-schnitt.mp4`)
 
 Kanal „Was wählst du?“ (TikTok und YouTube), Folge 1, neue Fassung. KI-Kennzeichnung an, „nicht für Kinder“. **Kein Termin, nichts hochgeladen, bis Ali es für genau dieses Video erlaubt.** Die alte Fassung `wer-sich-meldet` bleibt liegen.
 Stand: fertig gerechnet, `biss-oder-schnitt.mp4`. 107 Sekunden, 1080 × 1920, 30 Bilder je Sekunde.
