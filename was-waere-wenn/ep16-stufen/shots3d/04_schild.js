@@ -70,7 +70,7 @@ module.exports = (S, T) => {
     figur(c, 965, FB, 1.14, ph, { haar: '#a8a4b8', frisur: 'dutt', kleid: BLAU, rock: 1, brille: 1, arm: [.95 + .25 * Math.sin(tk / 2), .95 - .25 * Math.sin(tk / 2)], hop: h(1.4) * 1.5, neig: n(1.4) * 1.3, seed: 2 }); // Oma in der Mitte, huepft am hoechsten
     figur(c, 1190, FB, 1.2, ph, { haar: '#d9772e', frisur: 'lang', kleid: ROT, rock: 1, arm: [w(1), w(3)], hop: h(.7), neig: n(3), seed: 3 });                                      // Mama
     figur(c, 1395, FB, 1.06, ph, { haar: LILA, frisur: 'dutt', kleid: GRUEN, rock: 1, arm: [w(2), w(0)], hop: h(2.1), neig: n(2), seed: 4 });                                        // Becker
-    figur(c, 1580, FB, 1.2, ph, { haar: GELB, frisur: 'muetze', kleid: GELB, arm: [w(3), w(1)], hop: h(2.8), neig: n(1), seed: 5 });                                                // Postbote
+    figur(c, 1580, FB, 1.2, ph, { haar: '#e8752c', frisur: 'muetze', kleid: '#e8752c', arm: [w(3), w(1)], hop: h(2.8), neig: n(1), seed: 5 });                                                // Postbote
     // DU auf der Treppe (dritte Stufe), Beine baumeln, winkt
     figur(c, -150, 500, 1.3, ph, { haar: BRAUN, kleid: GELB, sitzt: 1, bein: 9 * Math.sin(tk / 2), arm: [-.5, 1.0 + .35 * Math.sin(tk * .8)], neig: 3 * Math.sin(tk / 2), seed: 6, extra: (q, b, y0) => { for (const x of [-15, 7]) b([[x - 6, y0 - 58], [x + 5, y0 - 60], [x + 5, y0 - 46], [x - 6, y0 - 30], [x + 7, y0 - 31]], DUNKEL, 4.5, 50 + x); } });
     c.restore(); kornig(c); });
