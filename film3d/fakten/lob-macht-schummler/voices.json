@@ -1,0 +1,743 @@
+[
+ {
+  "who": "erzaehler",
+  "file": "erzaehler.mp3",
+  "words": [
+   {
+    "text": "Emil",
+    "start": 0,
+    "end": 0.4
+   },
+   {
+    "text": "hat",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "genau",
+    "start": 0.76,
+    "end": 1.2
+   },
+   {
+    "text": "eine",
+    "start": 1.24,
+    "end": 1.44
+   },
+   {
+    "text": "Minute.",
+    "start": 1.52,
+    "end": 2.2
+   },
+   {
+    "text": "Dann",
+    "start": 2.4,
+    "end": 2.56
+   },
+   {
+    "text": "ist",
+    "start": 2.64,
+    "end": 2.72
+   },
+   {
+    "text": "Papa",
+    "start": 2.8,
+    "end": 3.04
+   },
+   {
+    "text": "wieder",
+    "start": 3.08,
+    "end": 3.36
+   },
+   {
+    "text": "da.",
+    "start": 3.48,
+    "end": 3.8
+   },
+   {
+    "text": "Er",
+    "start": 4,
+    "end": 4.08
+   },
+   {
+    "text": "hat",
+    "start": 4.16,
+    "end": 4.24
+   },
+   {
+    "text": "versprochen,",
+    "start": 4.36,
+    "end": 4.827
+   },
+   {
+    "text": "nicht",
+    "start": 4.853,
+    "end": 5.04
+   },
+   {
+    "text": "zu",
+    "start": 5.12,
+    "end": 5.2
+   },
+   {
+    "text": "schauen.",
+    "start": 5.28,
+    "end": 5.68
+   },
+   {
+    "text": "Gleich",
+    "start": 6,
+    "end": 6.32
+   },
+   {
+    "text": "tut",
+    "start": 6.4,
+    "end": 6.56
+   },
+   {
+    "text": "er",
+    "start": 6.6,
+    "end": 6.64
+   },
+   {
+    "text": "es",
+    "start": 6.72,
+    "end": 6.8
+   },
+   {
+    "text": "trotzdem.",
+    "start": 6.84,
+    "end": 7.68
+   },
+   {
+    "text": "Und",
+    "start": 7.76,
+    "end": 7.84
+   },
+   {
+    "text": "schuld",
+    "start": 7.92,
+    "end": 8.16
+   },
+   {
+    "text": "daran",
+    "start": 8.24,
+    "end": 8.56
+   },
+   {
+    "text": "ist",
+    "start": 8.72,
+    "end": 8.88
+   },
+   {
+    "text": "ein",
+    "start": 8.96,
+    "end": 9.04
+   },
+   {
+    "text": "Lob.",
+    "start": 9.12,
+    "end": 9.52
+   },
+   {
+    "text": "Kurz",
+    "start": 9.92,
+    "end": 10.24
+   },
+   {
+    "text": "vorher",
+    "start": 10.36,
+    "end": 10.72
+   },
+   {
+    "text": "raten",
+    "start": 10.8,
+    "end": 11.12
+   },
+   {
+    "text": "die",
+    "start": 11.16,
+    "end": 11.2
+   },
+   {
+    "text": "beiden",
+    "start": 11.28,
+    "end": 11.52
+   },
+   {
+    "text": "noch",
+    "start": 11.6,
+    "end": 11.68
+   },
+   {
+    "text": "zusammen:",
+    "start": 11.76,
+    "end": 12.36
+   },
+   {
+    "text": "Ist",
+    "start": 12.56,
+    "end": 12.64
+   },
+   {
+    "text": "die",
+    "start": 12.68,
+    "end": 12.72
+   },
+   {
+    "text": "Karte",
+    "start": 12.8,
+    "end": 13.12
+   },
+   {
+    "text": "hoch",
+    "start": 13.2,
+    "end": 13.52
+   },
+   {
+    "text": "oder",
+    "start": 13.6,
+    "end": 13.76
+   },
+   {
+    "text": "niedrig?",
+    "start": 13.84,
+    "end": 14.72
+   },
+   {
+    "text": "Emil",
+    "start": 14.8,
+    "end": 15.12
+   },
+   {
+    "text": "liegt",
+    "start": 15.2,
+    "end": 15.36
+   },
+   {
+    "text": "richtig.",
+    "start": 15.44,
+    "end": 16.08
+   },
+   {
+    "text": "Und",
+    "start": 16.24,
+    "end": 16.4
+   },
+   {
+    "text": "Papa",
+    "start": 16.48,
+    "end": 16.72
+   },
+   {
+    "text": "sagt:",
+    "start": 16.8,
+    "end": 17.12
+   },
+   {
+    "text": "Du",
+    "start": 17.36,
+    "end": 17.52
+   },
+   {
+    "text": "bist",
+    "start": 17.6,
+    "end": 17.92
+   },
+   {
+    "text": "so",
+    "start": 18.04,
+    "end": 18.16
+   },
+   {
+    "text": "schlau!",
+    "start": 18.32,
+    "end": 18.88
+   },
+   {
+    "text": "Klingt",
+    "start": 19.28,
+    "end": 19.52
+   },
+   {
+    "text": "schön.",
+    "start": 19.6,
+    "end": 20.32
+   },
+   {
+    "text": "Nur",
+    "start": 20.36,
+    "end": 20.48
+   },
+   {
+    "text": "hat",
+    "start": 20.56,
+    "end": 20.72
+   },
+   {
+    "text": "Emil",
+    "start": 20.8,
+    "end": 21.2
+   },
+   {
+    "text": "jetzt",
+    "start": 21.28,
+    "end": 21.52
+   },
+   {
+    "text": "etwas",
+    "start": 21.6,
+    "end": 21.84
+   },
+   {
+    "text": "zu",
+    "start": 21.92,
+    "end": 22
+   },
+   {
+    "text": "verlieren.",
+    "start": 22.08,
+    "end": 22.72
+   },
+   {
+    "text": "Rät",
+    "start": 22.88,
+    "end": 23.04
+   },
+   {
+    "text": "er",
+    "start": 23.12,
+    "end": 23.2
+   },
+   {
+    "text": "gleich",
+    "start": 23.28,
+    "end": 23.44
+   },
+   {
+    "text": "falsch,",
+    "start": 23.52,
+    "end": 24.08
+   },
+   {
+    "text": "ist",
+    "start": 24.16,
+    "end": 24.24
+   },
+   {
+    "text": "er",
+    "start": 24.32,
+    "end": 24.4
+   },
+   {
+    "text": "vielleicht",
+    "start": 24.44,
+    "end": 24.8
+   },
+   {
+    "text": "gar",
+    "start": 24.88,
+    "end": 24.96
+   },
+   {
+    "text": "nicht",
+    "start": 25.013,
+    "end": 25.12
+   },
+   {
+    "text": "der",
+    "start": 25.16,
+    "end": 25.2
+   },
+   {
+    "text": "Schlaue.",
+    "start": 25.28,
+    "end": 25.96
+   },
+   {
+    "text": "Jetzt",
+    "start": 26.24,
+    "end": 26.56
+   },
+   {
+    "text": "drehen",
+    "start": 26.6,
+    "end": 26.8
+   },
+   {
+    "text": "wir",
+    "start": 26.827,
+    "end": 26.88
+   },
+   {
+    "text": "die",
+    "start": 26.96,
+    "end": 27.04
+   },
+   {
+    "text": "Zeit",
+    "start": 27.12,
+    "end": 27.36
+   },
+   {
+    "text": "zurück.",
+    "start": 27.4,
+    "end": 27.84
+   },
+   {
+    "text": "Dasselbe",
+    "start": 28.16,
+    "end": 28.56
+   },
+   {
+    "text": "Kind,",
+    "start": 28.64,
+    "end": 29.12
+   },
+   {
+    "text": "dieselbe",
+    "start": 29.16,
+    "end": 29.6
+   },
+   {
+    "text": "Karte.",
+    "start": 29.68,
+    "end": 30.4
+   },
+   {
+    "text": "Nur",
+    "start": 30.44,
+    "end": 30.64
+   },
+   {
+    "text": "sagt",
+    "start": 30.68,
+    "end": 30.88
+   },
+   {
+    "text": "Papa",
+    "start": 30.96,
+    "end": 31.2
+   },
+   {
+    "text": "diesmal:",
+    "start": 31.24,
+    "end": 31.84
+   },
+   {
+    "text": "Das",
+    "start": 32,
+    "end": 32.16
+   },
+   {
+    "text": "hast",
+    "start": 32.24,
+    "end": 32.4
+   },
+   {
+    "text": "du",
+    "start": 32.44,
+    "end": 32.48
+   },
+   {
+    "text": "gut",
+    "start": 32.64,
+    "end": 32.8
+   },
+   {
+    "text": "gemacht.",
+    "start": 32.88,
+    "end": 33.76
+   },
+   {
+    "text": "Wieder",
+    "start": 33.8,
+    "end": 34.16
+   },
+   {
+    "text": "eine",
+    "start": 34.24,
+    "end": 34.4
+   },
+   {
+    "text": "Minute",
+    "start": 34.48,
+    "end": 34.88
+   },
+   {
+    "text": "allein.",
+    "start": 35,
+    "end": 35.68
+   },
+   {
+    "text": "Wieder",
+    "start": 35.76,
+    "end": 36.08
+   },
+   {
+    "text": "juckt",
+    "start": 36.24,
+    "end": 36.48
+   },
+   {
+    "text": "es",
+    "start": 36.56,
+    "end": 36.64
+   },
+   {
+    "text": "in",
+    "start": 36.68,
+    "end": 36.72
+   },
+   {
+    "text": "den",
+    "start": 36.8,
+    "end": 36.88
+   },
+   {
+    "text": "Fingern.",
+    "start": 36.96,
+    "end": 37.6
+   },
+   {
+    "text": "Genau",
+    "start": 37.84,
+    "end": 38.16
+   },
+   {
+    "text": "das",
+    "start": 38.24,
+    "end": 38.48
+   },
+   {
+    "text": "haben",
+    "start": 38.56,
+    "end": 38.8
+   },
+   {
+    "text": "Forscher",
+    "start": 38.88,
+    "end": 39.2
+   },
+   {
+    "text": "mit",
+    "start": 39.28,
+    "end": 39.44
+   },
+   {
+    "text": "dreihundert",
+    "start": 39.52,
+    "end": 40
+   },
+   {
+    "text": "Kindern",
+    "start": 40.08,
+    "end": 40.4
+   },
+   {
+    "text": "gespielt.",
+    "start": 40.48,
+    "end": 41.2
+   },
+   {
+    "text": "Mit",
+    "start": 41.28,
+    "end": 41.36
+   },
+   {
+    "text": "versteckter",
+    "start": 41.44,
+    "end": 41.92
+   },
+   {
+    "text": "Kamera.",
+    "start": 42,
+    "end": 42.6
+   },
+   {
+    "text": "Nach",
+    "start": 42.8,
+    "end": 43.04
+   },
+   {
+    "text": "„gut",
+    "start": 43.2,
+    "end": 43.44
+   },
+   {
+    "text": "gemacht“",
+    "start": 43.52,
+    "end": 44.08
+   },
+   {
+    "text": "schauten",
+    "start": 44.16,
+    "end": 44.56
+   },
+   {
+    "text": "einundvierzig",
+    "start": 44.68,
+    "end": 45.28
+   },
+   {
+    "text": "von",
+    "start": 45.36,
+    "end": 45.52
+   },
+   {
+    "text": "hundert",
+    "start": 45.56,
+    "end": 45.84
+   },
+   {
+    "text": "heimlich",
+    "start": 46,
+    "end": 46.4
+   },
+   {
+    "text": "nach.",
+    "start": 46.48,
+    "end": 47.12
+   },
+   {
+    "text": "Nach",
+    "start": 47.28,
+    "end": 47.44
+   },
+   {
+    "text": "„du",
+    "start": 47.6,
+    "end": 47.76
+   },
+   {
+    "text": "bist",
+    "start": 47.84,
+    "end": 48
+   },
+   {
+    "text": "so",
+    "start": 48.08,
+    "end": 48.16
+   },
+   {
+    "text": "schlau“:",
+    "start": 48.24,
+    "end": 48.8
+   },
+   {
+    "text": "sechzig.",
+    "start": 48.96,
+    "end": 49.72
+   },
+   {
+    "text": "Also",
+    "start": 49.92,
+    "end": 50.24
+   },
+   {
+    "text": "lob",
+    "start": 50.48,
+    "end": 50.72
+   },
+   {
+    "text": "nicht",
+    "start": 50.76,
+    "end": 50.96
+   },
+   {
+    "text": "nur,",
+    "start": 51.04,
+    "end": 51.2
+   },
+   {
+    "text": "was",
+    "start": 51.28,
+    "end": 51.36
+   },
+   {
+    "text": "dein",
+    "start": 51.4,
+    "end": 51.52
+   },
+   {
+    "text": "Kind",
+    "start": 51.6,
+    "end": 51.84
+   },
+   {
+    "text": "ist.",
+    "start": 51.92,
+    "end": 52.48
+   },
+   {
+    "text": "Lob,",
+    "start": 52.64,
+    "end": 53.12
+   },
+   {
+    "text": "was",
+    "start": 53.2,
+    "end": 53.28
+   },
+   {
+    "text": "es",
+    "start": 53.36,
+    "end": 53.44
+   },
+   {
+    "text": "gerade",
+    "start": 53.56,
+    "end": 53.84
+   },
+   {
+    "text": "getan",
+    "start": 53.96,
+    "end": 54.32
+   },
+   {
+    "text": "hat.",
+    "start": 54.44,
+    "end": 54.76
+   },
+   {
+    "text": "Und",
+    "start": 54.96,
+    "end": 55.12
+   },
+   {
+    "text": "der",
+    "start": 55.2,
+    "end": 55.28
+   },
+   {
+    "text": "schlaue",
+    "start": 55.36,
+    "end": 55.68
+   },
+   {
+    "text": "Emil?",
+    "start": 55.76,
+    "end": 56.28
+   },
+   {
+    "text": "Dreht",
+    "start": 56.48,
+    "end": 56.72
+   },
+   {
+    "text": "die",
+    "start": 56.8,
+    "end": 56.88
+   },
+   {
+    "text": "Karte",
+    "start": 56.92,
+    "end": 57.2
+   },
+   {
+    "text": "um.",
+    "start": 57.28,
+    "end": 57.84
+   }
+  ]
+ }
+]
