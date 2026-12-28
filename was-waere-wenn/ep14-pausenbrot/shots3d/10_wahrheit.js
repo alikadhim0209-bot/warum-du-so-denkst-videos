@@ -3,9 +3,10 @@
 // Je Einstellung: Koerper · Haende · Gesicht und Blick · neu nach 3 s · Geraeusche · 3D-Technik
 module.exports = (S, T) => {
   const H = require('./_h')(T), C = require('./_teil_c')(T, H), { mix, gl } = H, { clamp } = T, B = C.B, FA = 'e14_halt_o', W = q => [q[0] + B[0], q[1] + B[1], q[2] + B[2]];
-  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, k => { if (/^(du|ueber|hocke|raus)$/.test(f)) { const t = C.tc(k) - 20.9; t < 0 ? C.hausuhr(k, 5, 59, 20 + 40 * clamp(C.tc(k) / 20.9) - k.t) : C.hausuhr(k, 6, 0, Math.min(50, t) - k.t); } fn(k); }), MU = { L: { p: 'muetze14', s: 1.05 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.47];
+  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, k => { if (/^(du|ueber|hocke|raus)$/.test(f)) { const t = C.tc(k) - 20.9; t < 0 ? C.hausuhr(k, 5, 59, 20 + 40 * clamp(C.tc(k) / 20.9) - k.t) : C.hausuhr(k, 6, 0, Math.min(50, t) - k.t); } fn(k); }), MU = { L: { p: 'muetze14', s: 1.05 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.02];
   const papa = (k, o = {}) => C.papaFahrt(k, { bus: B, wer: 'papa', lenkt: false, blick: 84, arms: RUHE, hold: MU, ...o });
-  const du = (k, o = {}) => C.duBus(k, { bus: B, ort: [-4.12, .56, .36], arms: { L: [.24, .95, 'relax'], R: [.4, .3, 'fist', 0, 'front'] }, greif: { R: STANGE }, ...o });
+  const du = (k, o = {}) => C.duBus(k, { bus: B, arms: { L: [.24, .95, 'relax'], R: [.4, .3, 'fist', 0, 'front'] }, greif: { R: STANGE }, ...o });
+  T.EMO && (T.EMO.zu14 = { eyes: 'closed', brow: [2, 22], mouth: 'wavy' });
   const atmet = (k, a = 1) => a * .5 * Math.sin(k.t * 2.6);
 
   // 1a - · - · Uhr: 5:59 und zwanzig Sekunden, der Sekundenzeiger laeuft · - · tick, Herz · -
@@ -13,7 +14,7 @@ module.exports = (S, T) => {
   // 1b Bild in Schichten: Bus, Zaun, Brot, Haus · - · - · die Kamera gleitet am Zaun vorbei · Herz · Schatten des Brots auf dem Busdach
   SH([1, 'Zwischen'], 'schicht', k => { k.weg([.35, 1, 'sanft']); k.hand(1.5); C.brot(k, { neig: 24.5 }); });
   // 2a DU steht klein vor Papa, Schultern eng · eine Hand an der Stange, die andere zupft am Schlafanzug · sieht zu Boden, dann zu Papa hoch · Papas Ruecken bleibt still · Herz · Brot gross hinter der Scheibe
-  SH(2, 'ueber', k => { k.weg([0, .7, 'sanft']); k.hand(1.5); C.brot(k, { neig: 24.5 }); du(k, { lean: atmet(k), emo: 'worried', look: [[0, 0, .8], [1.3, 0, -.1]], pitch: [[0, .55], [1.2, .5], [1.6, -.05]] }); papa(k, { weich: 3, hold: undefined }); });
+  SH(2, 'ueber', k => { k.weg([0, .7, 'sanft']); k.hand(1.5); C.brot(k, { neig: 24.5 }); du(k, { greif: undefined, arms: { L: [-.1, .62, 'pinz', .02, 'front'], R: [-.1, .66, 'relax', .02, 'front'] }, lean: atmet(k), emo: 'worried', look: [[0, 0, .8], [1.3, 0, -.1]], pitch: [[0, .55], [1.2, .5], [1.6, -.05]] }); papa(k, { weich: 3, hold: undefined }); });
   // 2b Papa wartet: ein kleines, hoffnungsvolles Laecheln, das groesser wird · Haende auf der Muetze · Augen warm auf DU · Brauen gehen einen Hauch hoch · - · -
   SH([2, 'dann'], 'papa', k => { k.weg([.45, .8, 'lin']); k.hand(1.3); papa(k, { lean: 2 + atmet(k), emo: [[0, 'smile'], [.7, 'happy']], look: [0, .1] }); });
   // 2c DU nah: der Mund geht auf, nichts kommt, geht wieder zu; dann holt DU Luft · Finger um die Stange · Blick haelt Papa fest · 0,6 s nichts · Herz lauter · Brot hinter dem Fenster
@@ -31,7 +32,7 @@ module.exports = (S, T) => {
   SH([6, 'Uhr'], 'uhr', k => { k.weg([.5, 1, 'lin']); k.hand(1.2); const j = k.w('sechs') - .02, r = k.t - j, t = r < 0 ? 57 + (r + 3) : r; k.sfx('klack', j, .5); C.busuhr(k, r < 0 ? 5 : 6, r < 0 ? 59 : 0, Math.max(0, t), { bus: B }); });
   // 6c, 7 DU klammert sich mit beiden Haenden an die Stange, zieht die Schultern hoch, wartet auf den Schlag · Finger fest · Augen fest zu; nichts; bei "Kein Knack" zittert erst das eine Lid, dann geht es auf · die Haare hoeren auf zu zittern · Herz laut, dann weg, ein Vogel · nur Businneres im Bild
   SH([6, 'Du'], 'dug', k => { k.weg([.2, 1, 'sanft']); k.hand(1.2); const a = k.w('Augen'), z = k.l(7), e = k.le(7), zi = k.t < z ? .45 * Math.sin(k.t * 41) : 0, G = z => ({ welt: [STANGE[0], STANGE[1], z], k: [[0, 0], [.35, 1]] }); k.sfx('herz_schnell', 0, 1); k.sfx('stopp', z - .1, 1, { was: 'herz_schnell' }); k.sfx('raum', z + .1, .8, { was: 'r_garten' });
-    du(k, { blick: [[0, 162], [.4, 172]], kopf: [[0, 0], [.4, -6]], greif: { L: G(1.34), R: G(1.52) }, arms: 'front', lean: zi, dy: [[0, 0], [a, 0], [a + .3, 9], [z + .3, 9], [e + .1, 0]], emo: [[0, 'worried'], [a - .05, 'strain'], [e - .1, 'worried']], look: [0, 0] }); });
+    du(k, { ort: [-3.36, .32, .36], blick: [[0, 162], [.4, 168]], kopf: [[0, 0], [.4, -4]], greif: { L: G(.90), R: G(1.06) }, arms: 'front', lean: zi, dy: [[0, 0], [a, 0], [a + .3, 9], [z + .3, 9], [e + .1, 0]], emo: [[0, 'worried'], [a - .05, 'zu14'], [e - .1, 'worried']], look: [0, 0] }); });
 
   // 8a DUs Blick durch die Tuerscheibe: Haus im ersten Licht, davor nichts · - · - · Kamera geht bis an die Scheibe · Voegel · Glas, Morgensonne
   SH(8, 'raus', k => { k.weg([0, .95, 'sanft']); k.hand(2); });

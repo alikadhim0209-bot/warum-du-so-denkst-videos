@@ -20,7 +20,7 @@ else:
     # du: DU nah, dahinter Tuer, Fenster und das Brot
     _F('du', *zug((-.25, 1.75, 1.72), (.85, 3.62, 1.50), (-.08, 2.05, 1.68), (.83, 3.62, 1.52), 30, 3), puppen=[_du], ohne=_li + _ka + _fr + _fa + _rd + _ks)
     # dug: DU gegen das Businnere (kein Fenster zum Garten im Bild)
-    _F('dug', *zug((-.92, 4.08, 1.64), (.80, 3.50, 1.50), (-.68, 3.99, 1.62), (.80, 3.50, 1.51), 33, 3), puppen=[_du], ohne=_fr + _fa + _ka + _ks + _re)
+    _F('dug', *zug((-.92, 4.08, 1.64), (.80, 3.50, 1.50), (-.68, 3.99, 1.62), (.80, 3.50, 1.51), 33, 3), puppen=[_du], ohne=_fr + _fa + _ka + _ks + _re + _g('windfang'))
     # papa: Papa nah, von DUs Seite, er schaut her
     _F('papa', *zug((.95, 4.75, 1.72), (.5, 2.38, 1.66), (.88, 4.4, 1.70), (.5, 2.38, 1.68), 32, 3), puppen=[_pa], ohne=_re + _ks + _rd)
     # papav: Papa schraeg von vorn, er schaut auf die Strasse
