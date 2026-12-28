@@ -391,7 +391,7 @@ def schnitt_eigen():
         def __add__(q, o): return jetzt['y']+o
     def hoehe(sid, f):
         if sid in ('s5', 's9'): return 1090 if f < Z[sid].wort('so' if sid == 's5' else 'hast')+4 else 1420
-        return dict(s1=1530, s2=1420, s3=90, s4=1160, s6=1420, s7=1500, s8=1500, s10=1530, s15=1420).get(sid, 1395)
+        return dict(s1=1530, s2=1420, s3=90, s4=190, s6=1420, s7=1500, s8=1500, s10=1530, s15=1420).get(sid, 1395)
     def cap(tx, *a, **k):
         if (tx, jetzt['sid']) != jetzt['tx']: jetzt['tx'] = (tx, jetzt['sid']); jetzt['y'] = hoehe(jetzt['sid'], jetzt['f'])
         return c0(tx, *a, **k)
