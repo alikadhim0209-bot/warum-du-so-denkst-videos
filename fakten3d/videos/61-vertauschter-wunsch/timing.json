@@ -1,0 +1,1339 @@
+{
+ "dauer": 73.823,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Hatschi!“ Preisrichter Pfeffer niest, und zack, vertauscht Oma auf dem Drehteller die Töpfe!",
+   "start": 0.193,
+   "ende": 5.039,
+   "woerter": [
+    {
+     "w": "„Hatschi!“",
+     "start": 0.193,
+     "ende": 0.602
+    },
+    {
+     "w": "Preisrichter",
+     "start": 0.938,
+     "ende": 1.62
+    },
+    {
+     "w": "Pfeffer",
+     "start": 1.629,
+     "ende": 2.003
+    },
+    {
+     "w": "niest,",
+     "start": 2.012,
+     "ende": 2.366
+    },
+    {
+     "w": "und",
+     "start": 2.43,
+     "ende": 2.585
+    },
+    {
+     "w": "zack,",
+     "start": 2.703,
+     "ende": 2.966
+    },
+    {
+     "w": "vertauscht",
+     "start": 3.121,
+     "ende": 3.594
+    },
+    {
+     "w": "Oma",
+     "start": 3.594,
+     "ende": 3.821
+    },
+    {
+     "w": "auf",
+     "start": 3.848,
+     "ende": 3.975
+    },
+    {
+     "w": "dem",
+     "start": 3.975,
+     "ende": 4.121
+    },
+    {
+     "w": "Drehteller",
+     "start": 4.121,
+     "ende": 4.557
+    },
+    {
+     "w": "die",
+     "start": 4.557,
+     "ende": 4.666
+    },
+    {
+     "w": "Töpfe!",
+     "start": 4.666,
+     "ende": 5.039
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Sie beschummelt ihren eigenen Enkel!",
+   "start": 5.394,
+   "ende": 7.113,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 5.394,
+     "ende": 5.521
+    },
+    {
+     "w": "beschummelt",
+     "start": 5.521,
+     "ende": 6.049
+    },
+    {
+     "w": "ihren",
+     "start": 6.049,
+     "ende": 6.276
+    },
+    {
+     "w": "eigenen",
+     "start": 6.358,
+     "ende": 6.731
+    },
+    {
+     "w": "Enkel!",
+     "start": 6.758,
+     "ende": 7.113
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Dabei hat Milos Marmelade gerade gewonnen!",
+   "start": 7.431,
+   "ende": 9.458,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 7.431,
+     "ende": 7.685
+    },
+    {
+     "w": "hat",
+     "start": 7.685,
+     "ende": 7.84
+    },
+    {
+     "w": "Milos",
+     "start": 7.867,
+     "ende": 8.213
+    },
+    {
+     "w": "Marmelade",
+     "start": 8.213,
+     "ende": 8.758
+    },
+    {
+     "w": "gerade",
+     "start": 8.758,
+     "ende": 9.104
+    },
+    {
+     "w": "gewonnen!",
+     "start": 9.104,
+     "ende": 9.458
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Wer verliert, schrubbt den Topfberg!",
+   "start": 9.777,
+   "ende": 11.605,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 9.777,
+     "ende": 9.923
+    },
+    {
+     "w": "verliert,",
+     "start": 9.923,
+     "ende": 10.332
+    },
+    {
+     "w": "schrubbt",
+     "start": 10.486,
+     "ende": 10.85
+    },
+    {
+     "w": "den",
+     "start": 10.85,
+     "ende": 11.005
+    },
+    {
+     "w": "Topfberg!",
+     "start": 11.05,
+     "ende": 11.605
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Jetzt steht Omas Topf an der Siegerschleife.",
+   "start": 11.941,
+   "ende": 14.224,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 11.941,
+     "ende": 12.277
+    },
+    {
+     "w": "steht",
+     "start": 12.286,
+     "ende": 12.586
+    },
+    {
+     "w": "Omas",
+     "start": 12.65,
+     "ende": 13.014
+    },
+    {
+     "w": "Topf",
+     "start": 13.014,
+     "ende": 13.278
+    },
+    {
+     "w": "an",
+     "start": 13.287,
+     "ende": 13.378
+    },
+    {
+     "w": "der",
+     "start": 13.378,
+     "ende": 13.515
+    },
+    {
+     "w": "Siegerschleife.",
+     "start": 13.524,
+     "ende": 14.224
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Aber halt:",
+   "start": 14.56,
+   "ende": 14.987,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 14.56,
+     "ende": 14.724
+    },
+    {
+     "w": "halt:",
+     "start": 14.724,
+     "ende": 14.987
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Pfeffer muss noch mal kosten und seine Wahl erklären!",
+   "start": 15.305,
+   "ende": 17.443,
+   "woerter": [
+    {
+     "w": "Pfeffer",
+     "start": 15.305,
+     "ende": 15.596
+    },
+    {
+     "w": "muss",
+     "start": 15.596,
+     "ende": 15.76
+    },
+    {
+     "w": "noch",
+     "start": 15.76,
+     "ende": 15.869
+    },
+    {
+     "w": "mal",
+     "start": 15.869,
+     "ende": 16.042
+    },
+    {
+     "w": "kosten",
+     "start": 16.051,
+     "ende": 16.451
+    },
+    {
+     "w": "und",
+     "start": 16.451,
+     "ende": 16.542
+    },
+    {
+     "w": "seine",
+     "start": 16.542,
+     "ende": 16.76
+    },
+    {
+     "w": "Wahl",
+     "start": 16.76,
+     "ende": 16.987
+    },
+    {
+     "w": "erklären!",
+     "start": 16.997,
+     "ende": 17.443
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Milos Marmelade ist süßer Apfel mit Zimt.",
+   "start": 17.779,
+   "ende": 20.043,
+   "woerter": [
+    {
+     "w": "Milos",
+     "start": 17.779,
+     "ende": 18.106
+    },
+    {
+     "w": "Marmelade",
+     "start": 18.106,
+     "ende": 18.661
+    },
+    {
+     "w": "ist",
+     "start": 18.688,
+     "ende": 18.879
+    },
+    {
+     "w": "süßer",
+     "start": 18.925,
+     "ende": 19.261
+    },
+    {
+     "w": "Apfel",
+     "start": 19.288,
+     "ende": 19.561
+    },
+    {
+     "w": "mit",
+     "start": 19.561,
+     "ende": 19.715
+    },
+    {
+     "w": "Zimt.",
+     "start": 19.743,
+     "ende": 20.043
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Omas ist bittere Pampelmuse.",
+   "start": 20.379,
+   "ende": 21.935,
+   "woerter": [
+    {
+     "w": "Omas",
+     "start": 20.379,
+     "ende": 20.789
+    },
+    {
+     "w": "ist",
+     "start": 20.798,
+     "ende": 20.953
+    },
+    {
+     "w": "bittere",
+     "start": 20.98,
+     "ende": 21.298
+    },
+    {
+     "w": "Pampelmuse.",
+     "start": 21.325,
+     "ende": 21.935
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Das merkt doch jeder!",
+   "start": 22.125,
+   "ende": 23.08,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 22.125,
+     "ende": 22.316
+    },
+    {
+     "w": "merkt",
+     "start": 22.325,
+     "ende": 22.544
+    },
+    {
+     "w": "doch",
+     "start": 22.544,
+     "ende": 22.698
+    },
+    {
+     "w": "jeder!",
+     "start": 22.725,
+     "ende": 23.08
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Er kaut.",
+   "start": 23.416,
+   "ende": 24.098,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 23.416,
+     "ende": 23.571
+    },
+    {
+     "w": "kaut.",
+     "start": 23.635,
+     "ende": 24.098
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Er stutzt.",
+   "start": 24.435,
+   "ende": 25.153,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 24.435,
+     "ende": 24.571
+    },
+    {
+     "w": "stutzt.",
+     "start": 24.616,
+     "ende": 25.153
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "„Moment!",
+   "start": 25.489,
+   "ende": 25.953,
+   "woerter": [
+    {
+     "w": "„Moment!",
+     "start": 25.489,
+     "ende": 25.953
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Da stimmt was nicht!“ Oma hält die Luft an.",
+   "start": 26.307,
+   "ende": 28.699,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 26.307,
+     "ende": 26.444
+    },
+    {
+     "w": "stimmt",
+     "start": 26.525,
+     "ende": 26.853
+    },
+    {
+     "w": "was",
+     "start": 26.853,
+     "ende": 27.062
+    },
+    {
+     "w": "nicht!“",
+     "start": 27.071,
+     "ende": 27.335
+    },
+    {
+     "w": "Oma",
+     "start": 27.671,
+     "ende": 27.899
+    },
+    {
+     "w": "hält",
+     "start": 27.945,
+     "ende": 28.126
+    },
+    {
+     "w": "die",
+     "start": 28.126,
+     "ende": 28.254
+    },
+    {
+     "w": "Luft",
+     "start": 28.254,
+     "ende": 28.499
+    },
+    {
+     "w": "an.",
+     "start": 28.508,
+     "ende": 28.699
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Fliegt sie auf?",
+   "start": 29.035,
+   "ende": 29.735,
+   "woerter": [
+    {
+     "w": "Fliegt",
+     "start": 29.035,
+     "ende": 29.29
+    },
+    {
+     "w": "sie",
+     "start": 29.29,
+     "ende": 29.445
+    },
+    {
+     "w": "auf?",
+     "start": 29.472,
+     "ende": 29.735
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Mit so einem Tausch haben Forscher im Supermarkt Kunden reingelegt!",
+   "start": 30.072,
+   "ende": 33.1,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 30.072,
+     "ende": 30.226
+    },
+    {
+     "w": "so",
+     "start": 30.29,
+     "ende": 30.426
+    },
+    {
+     "w": "einem",
+     "start": 30.49,
+     "ende": 30.708
+    },
+    {
+     "w": "Tausch",
+     "start": 30.708,
+     "ende": 30.999
+    },
+    {
+     "w": "haben",
+     "start": 30.999,
+     "ende": 31.245
+    },
+    {
+     "w": "Forscher",
+     "start": 31.272,
+     "ende": 31.6
+    },
+    {
+     "w": "im",
+     "start": 31.6,
+     "ende": 31.718
+    },
+    {
+     "w": "Supermarkt",
+     "start": 31.727,
+     "ende": 32.209
+    },
+    {
+     "w": "Kunden",
+     "start": 32.218,
+     "ende": 32.545
+    },
+    {
+     "w": "reingelegt!",
+     "start": 32.545,
+     "ende": 33.1
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Viele schleckten die falsche Marmelade und erklärten, warum sie die gewählt hatten!",
+   "start": 33.418,
+   "ende": 36.865,
+   "woerter": [
+    {
+     "w": "Viele",
+     "start": 33.418,
+     "ende": 33.682
+    },
+    {
+     "w": "schleckten",
+     "start": 33.691,
+     "ende": 34.055
+    },
+    {
+     "w": "die",
+     "start": 34.055,
+     "ende": 34.191
+    },
+    {
+     "w": "falsche",
+     "start": 34.2,
+     "ende": 34.509
+    },
+    {
+     "w": "Marmelade",
+     "start": 34.509,
+     "ende": 35.018
+    },
+    {
+     "w": "und",
+     "start": 35.018,
+     "ende": 35.145
+    },
+    {
+     "w": "erklärten,",
+     "start": 35.145,
+     "ende": 35.637
+    },
+    {
+     "w": "warum",
+     "start": 35.637,
+     "ende": 35.874
+    },
+    {
+     "w": "sie",
+     "start": 35.874,
+     "ende": 36.028
+    },
+    {
+     "w": "die",
+     "start": 36.037,
+     "ende": 36.21
+    },
+    {
+     "w": "gewählt",
+     "start": 36.237,
+     "ende": 36.583
+    },
+    {
+     "w": "hatten!",
+     "start": 36.583,
+     "ende": 36.865
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Selbst bei Apfel und Pampelmuse flog höchstens jeder zweite Tausch auf!",
+   "start": 37.237,
+   "ende": 40.611,
+   "woerter": [
+    {
+     "w": "Selbst",
+     "start": 37.237,
+     "ende": 37.51
+    },
+    {
+     "w": "bei",
+     "start": 37.51,
+     "ende": 37.646
+    },
+    {
+     "w": "Apfel",
+     "start": 37.728,
+     "ende": 37.983
+    },
+    {
+     "w": "und",
+     "start": 37.983,
+     "ende": 38.092
+    },
+    {
+     "w": "Pampelmuse",
+     "start": 38.092,
+     "ende": 38.701
+    },
+    {
+     "w": "flog",
+     "start": 38.728,
+     "ende": 38.946
+    },
+    {
+     "w": "höchstens",
+     "start": 38.946,
+     "ende": 39.338
+    },
+    {
+     "w": "jeder",
+     "start": 39.347,
+     "ende": 39.593
+    },
+    {
+     "w": "zweite",
+     "start": 39.638,
+     "ende": 40.029
+    },
+    {
+     "w": "Tausch",
+     "start": 40.038,
+     "ende": 40.356
+    },
+    {
+     "w": "auf!",
+     "start": 40.365,
+     "ende": 40.611
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Und Pfeffer?",
+   "start": 40.893,
+   "ende": 41.429,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 40.893,
+     "ende": 41.02
+    },
+    {
+     "w": "Pfeffer?",
+     "start": 41.02,
+     "ende": 41.429
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "„Der Löffel ist zu klein!",
+   "start": 41.784,
+   "ende": 43.085,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 41.784,
+     "ende": 41.956
+    },
+    {
+     "w": "Löffel",
+     "start": 42.002,
+     "ende": 42.311
+    },
+    {
+     "w": "ist",
+     "start": 42.311,
+     "ende": 42.465
+    },
+    {
+     "w": "zu",
+     "start": 42.475,
+     "ende": 42.593
+    },
+    {
+     "w": "klein!",
+     "start": 42.638,
+     "ende": 43.085
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Mmh!",
+   "start": 43.275,
+   "ende": 43.503,
+   "woerter": [
+    {
+     "w": "Mmh!",
+     "start": 43.275,
+     "ende": 43.503
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "So schön bitter!",
+   "start": 43.875,
+   "ende": 44.848,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 43.875,
+     "ende": 44.048
+    },
+    {
+     "w": "schön",
+     "start": 44.148,
+     "ende": 44.448
+    },
+    {
+     "w": "bitter!",
+     "start": 44.512,
+     "ende": 44.848
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Genau deshalb habe ich die gewählt!“ Er hebt den Topf hoch.",
+   "start": 45.039,
+   "ende": 47.958,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 45.039,
+     "ende": 45.375
+    },
+    {
+     "w": "deshalb",
+     "start": 45.439,
+     "ende": 45.803
+    },
+    {
+     "w": "habe",
+     "start": 45.803,
+     "ende": 45.966
+    },
+    {
+     "w": "ich",
+     "start": 45.966,
+     "ende": 46.075
+    },
+    {
+     "w": "die",
+     "start": 46.075,
+     "ende": 46.239
+    },
+    {
+     "w": "gewählt!“",
+     "start": 46.239,
+     "ende": 46.63
+    },
+    {
+     "w": "Er",
+     "start": 46.985,
+     "ende": 47.113
+    },
+    {
+     "w": "hebt",
+     "start": 47.113,
+     "ende": 47.331
+    },
+    {
+     "w": "den",
+     "start": 47.331,
+     "ende": 47.458
+    },
+    {
+     "w": "Topf",
+     "start": 47.458,
+     "ende": 47.713
+    },
+    {
+     "w": "hoch.",
+     "start": 47.713,
+     "ende": 47.958
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Unten steht:",
+   "start": 48.204,
+   "ende": 48.813,
+   "woerter": [
+    {
+     "w": "Unten",
+     "start": 48.204,
+     "ende": 48.476
+    },
+    {
+     "w": "steht:",
+     "start": 48.476,
+     "ende": 48.813
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Oma!",
+   "start": 49.149,
+   "ende": 49.467,
+   "woerter": [
+    {
+     "w": "Oma!",
+     "start": 49.149,
+     "ende": 49.467
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Milo schluckt.",
+   "start": 49.804,
+   "ende": 50.505,
+   "woerter": [
+    {
+     "w": "Milo",
+     "start": 49.804,
+     "ende": 50.067
+    },
+    {
+     "w": "schluckt.",
+     "start": 50.113,
+     "ende": 50.505
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Er hat doch den ganzen Tag gerührt!",
+   "start": 50.877,
+   "ende": 52.523,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 50.877,
+     "ende": 50.968
+    },
+    {
+     "w": "hat",
+     "start": 50.968,
+     "ende": 51.095
+    },
+    {
+     "w": "doch",
+     "start": 51.095,
+     "ende": 51.241
+    },
+    {
+     "w": "den",
+     "start": 51.241,
+     "ende": 51.377
+    },
+    {
+     "w": "ganzen",
+     "start": 51.405,
+     "ende": 51.75
+    },
+    {
+     "w": "Tag",
+     "start": 51.75,
+     "ende": 51.977
+    },
+    {
+     "w": "gerührt!",
+     "start": 52.005,
+     "ende": 52.523
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Trotzdem drückt er seine Oma.",
+   "start": 52.914,
+   "ende": 54.305,
+   "woerter": [
+    {
+     "w": "Trotzdem",
+     "start": 52.914,
+     "ende": 53.395
+    },
+    {
+     "w": "drückt",
+     "start": 53.441,
+     "ende": 53.695
+    },
+    {
+     "w": "er",
+     "start": 53.695,
+     "ende": 53.805
+    },
+    {
+     "w": "seine",
+     "start": 53.805,
+     "ende": 54.05
+    },
+    {
+     "w": "Oma.",
+     "start": 54.059,
+     "ende": 54.305
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Kommt sie damit durch?",
+   "start": 54.678,
+   "ende": 55.56,
+   "woerter": [
+    {
+     "w": "Kommt",
+     "start": 54.678,
+     "ende": 54.878
+    },
+    {
+     "w": "sie",
+     "start": 54.878,
+     "ende": 54.987
+    },
+    {
+     "w": "damit",
+     "start": 54.987,
+     "ende": 55.242
+    },
+    {
+     "w": "durch?",
+     "start": 55.242,
+     "ende": 55.56
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Sie tanzt so wild, dass der Tisch wackelt.",
+   "start": 55.896,
+   "ende": 57.961,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 55.896,
+     "ende": 56.051
+    },
+    {
+     "w": "tanzt",
+     "start": 56.06,
+     "ende": 56.433
+    },
+    {
+     "w": "so",
+     "start": 56.478,
+     "ende": 56.633
+    },
+    {
+     "w": "wild,",
+     "start": 56.715,
+     "ende": 56.951
+    },
+    {
+     "w": "dass",
+     "start": 56.951,
+     "ende": 57.133
+    },
+    {
+     "w": "der",
+     "start": 57.133,
+     "ende": 57.269
+    },
+    {
+     "w": "Tisch",
+     "start": 57.315,
+     "ende": 57.578
+    },
+    {
+     "w": "wackelt.",
+     "start": 57.587,
+     "ende": 57.961
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Dann löffelt sie den Siegertopf leer und schwärmt:",
+   "start": 58.261,
+   "ende": 60.434,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 58.261,
+     "ende": 58.488
+    },
+    {
+     "w": "löffelt",
+     "start": 58.515,
+     "ende": 58.806
+    },
+    {
+     "w": "sie",
+     "start": 58.806,
+     "ende": 58.915
+    },
+    {
+     "w": "den",
+     "start": 58.915,
+     "ende": 59.07
+    },
+    {
+     "w": "Siegertopf",
+     "start": 59.097,
+     "ende": 59.615
+    },
+    {
+     "w": "leer",
+     "start": 59.625,
+     "ende": 59.852
+    },
+    {
+     "w": "und",
+     "start": 59.861,
+     "ende": 59.988
+    },
+    {
+     "w": "schwärmt:",
+     "start": 59.988,
+     "ende": 60.434
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "„So schön bitter!",
+   "start": 60.788,
+   "ende": 61.816,
+   "woerter": [
+    {
+     "w": "„So",
+     "start": 60.788,
+     "ende": 60.943
+    },
+    {
+     "w": "schön",
+     "start": 61.079,
+     "ende": 61.415
+    },
+    {
+     "w": "bitter!",
+     "start": 61.461,
+     "ende": 61.816
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Das kann nur ich!“ Milo soll ihn spülen.",
+   "start": 62.025,
+   "ende": 64.562,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 62.025,
+     "ende": 62.271
+    },
+    {
+     "w": "kann",
+     "start": 62.353,
+     "ende": 62.616
+    },
+    {
+     "w": "nur",
+     "start": 62.625,
+     "ende": 62.816
+    },
+    {
+     "w": "ich!“",
+     "start": 62.916,
+     "ende": 63.144
+    },
+    {
+     "w": "Milo",
+     "start": 63.48,
+     "ende": 63.762
+    },
+    {
+     "w": "soll",
+     "start": 63.825,
+     "ende": 63.989
+    },
+    {
+     "w": "ihn",
+     "start": 63.989,
+     "ende": 64.125
+    },
+    {
+     "w": "spülen.",
+     "start": 64.135,
+     "ende": 64.562
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Er dreht ihn um.",
+   "start": 64.825,
+   "ende": 65.435,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 64.825,
+     "ende": 64.935
+    },
+    {
+     "w": "dreht",
+     "start": 64.935,
+     "ende": 65.135
+    },
+    {
+     "w": "ihn",
+     "start": 65.135,
+     "ende": 65.262
+    },
+    {
+     "w": "um.",
+     "start": 65.262,
+     "ende": 65.435
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "„Oma?",
+   "start": 65.808,
+   "ende": 66.09,
+   "woerter": [
+    {
+     "w": "„Oma?",
+     "start": 65.808,
+     "ende": 66.09
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "text": "Da steht ja Milo drauf!“ Ihr Tanz hat den Drehteller zurückgedreht!",
+   "start": 66.463,
+   "ende": 70.109,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 66.463,
+     "ende": 66.581
+    },
+    {
+     "w": "steht",
+     "start": 66.608,
+     "ende": 66.845
+    },
+    {
+     "w": "ja",
+     "start": 66.845,
+     "ende": 66.963
+    },
+    {
+     "w": "Milo",
+     "start": 67.045,
+     "ende": 67.345
+    },
+    {
+     "w": "drauf!“",
+     "start": 67.372,
+     "ende": 67.781
+    },
+    {
+     "w": "Ihr",
+     "start": 68.135,
+     "ende": 68.272
+    },
+    {
+     "w": "Tanz",
+     "start": 68.299,
+     "ende": 68.608
+    },
+    {
+     "w": "hat",
+     "start": 68.608,
+     "ende": 68.735
+    },
+    {
+     "w": "den",
+     "start": 68.735,
+     "ende": 68.872
+    },
+    {
+     "w": "Drehteller",
+     "start": 68.899,
+     "ende": 69.418
+    },
+    {
+     "w": "zurückgedreht!",
+     "start": 69.427,
+     "ende": 70.109
+    }
+   ]
+  },
+  {
+   "nr": 36,
+   "text": "Jetzt schrubbt Oma!",
+   "start": 70.318,
+   "ende": 71.273,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 70.318,
+     "ende": 70.609
+    },
+    {
+     "w": "schrubbt",
+     "start": 70.609,
+     "ende": 70.927
+    },
+    {
+     "w": "Oma!",
+     "start": 71.009,
+     "ende": 71.273
+    }
+   ]
+  },
+  {
+   "nr": 37,
+   "text": "„Revanche!“ „Ha … ha …“",
+   "start": 71.664,
+   "ende": 73.273,
+   "woerter": [
+    {
+     "w": "„Revanche!“",
+     "start": 71.664,
+     "ende": 72.364
+    },
+    {
+     "w": "„Ha",
+     "start": 72.7,
+     "ende": 72.736
+    },
+    {
+     "w": "…",
+     "start": 72.736,
+     "ende": 72.818
+    },
+    {
+     "w": "ha",
+     "start": 73.155,
+     "ende": 73.191
+    },
+    {
+     "w": "…“",
+     "start": 73.191,
+     "ende": 73.273
+    }
+   ]
+  }
+ ]
+}

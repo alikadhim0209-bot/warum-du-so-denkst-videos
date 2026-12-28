@@ -1,0 +1,1313 @@
+{
+ "dauer": 68.88,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Wo ist denn der Tank?“ Dieser Mann entwickelt Autos und findet den Tank nicht!",
+   "start": 0.16,
+   "ende": 4.831,
+   "woerter": [
+    {
+     "w": "„Wo",
+     "start": 0.16,
+     "ende": 0.31
+    },
+    {
+     "w": "ist",
+     "start": 0.36,
+     "ende": 0.5
+    },
+    {
+     "w": "denn",
+     "start": 0.5,
+     "ende": 0.66
+    },
+    {
+     "w": "der",
+     "start": 0.66,
+     "ende": 0.81
+    },
+    {
+     "w": "Tank?“",
+     "start": 0.82,
+     "ende": 1.21
+    },
+    {
+     "w": "Dieser",
+     "start": 1.861,
+     "ende": 2.231
+    },
+    {
+     "w": "Mann",
+     "start": 2.241,
+     "ende": 2.461
+    },
+    {
+     "w": "entwickelt",
+     "start": 2.461,
+     "ende": 2.931
+    },
+    {
+     "w": "Autos",
+     "start": 3.021,
+     "ende": 3.461
+    },
+    {
+     "w": "und",
+     "start": 3.461,
+     "ende": 3.631
+    },
+    {
+     "w": "findet",
+     "start": 3.641,
+     "ende": 3.921
+    },
+    {
+     "w": "den",
+     "start": 3.921,
+     "ende": 4.091
+    },
+    {
+     "w": "Tank",
+     "start": 4.121,
+     "ende": 4.451
+    },
+    {
+     "w": "nicht!",
+     "start": 4.501,
+     "ende": 4.831
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Dabei gießt es wie aus Eimern!",
+   "start": 5.121,
+   "ende": 6.752,
+   "woerter": [
+    {
+     "w": "Dabei",
+     "start": 5.121,
+     "ende": 5.392
+    },
+    {
+     "w": "gießt",
+     "start": 5.422,
+     "ende": 5.742
+    },
+    {
+     "w": "es",
+     "start": 5.742,
+     "ende": 5.872
+    },
+    {
+     "w": "wie",
+     "start": 5.882,
+     "ende": 6.002
+    },
+    {
+     "w": "aus",
+     "start": 6.002,
+     "ende": 6.192
+    },
+    {
+     "w": "Eimern!",
+     "start": 6.302,
+     "ende": 6.752
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Er rennt ums Auto.",
+   "start": 7.242,
+   "ende": 8.072,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 7.242,
+     "ende": 7.342
+    },
+    {
+     "w": "rennt",
+     "start": 7.342,
+     "ende": 7.562
+    },
+    {
+     "w": "ums",
+     "start": 7.562,
+     "ende": 7.752
+    },
+    {
+     "w": "Auto.",
+     "start": 7.762,
+     "ende": 8.072
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Da!",
+   "start": 8.362,
+   "ende": 8.532,
+   "woerter": [
+    {
+     "w": "Da!",
+     "start": 8.362,
+     "ende": 8.532
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Auf der falschen Seite!",
+   "start": 8.943,
+   "ende": 10.053,
+   "woerter": [
+    {
+     "w": "Auf",
+     "start": 8.943,
+     "ende": 9.083
+    },
+    {
+     "w": "der",
+     "start": 9.083,
+     "ende": 9.233
+    },
+    {
+     "w": "falschen",
+     "start": 9.243,
+     "ende": 9.653
+    },
+    {
+     "w": "Seite!",
+     "start": 9.663,
+     "ende": 10.053
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Also wieder rein, umparken, wieder raus.",
+   "start": 10.503,
+   "ende": 12.514,
+   "woerter": [
+    {
+     "w": "Also",
+     "start": 10.503,
+     "ende": 10.683
+    },
+    {
+     "w": "wieder",
+     "start": 10.683,
+     "ende": 10.903
+    },
+    {
+     "w": "rein,",
+     "start": 10.903,
+     "ende": 11.213
+    },
+    {
+     "w": "umparken,",
+     "start": 11.363,
+     "ende": 11.913
+    },
+    {
+     "w": "wieder",
+     "start": 11.963,
+     "ende": 12.184
+    },
+    {
+     "w": "raus.",
+     "start": 12.184,
+     "ende": 12.514
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Platsch!",
+   "start": 12.684,
+   "ende": 13.174,
+   "woerter": [
+    {
+     "w": "Platsch!",
+     "start": 12.684,
+     "ende": 13.174
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Dann ab in die Besprechung!",
+   "start": 13.384,
+   "ende": 14.574,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 13.384,
+     "ende": 13.634
+    },
+    {
+     "w": "ab",
+     "start": 13.684,
+     "ende": 13.844
+    },
+    {
+     "w": "in",
+     "start": 13.844,
+     "ende": 13.944
+    },
+    {
+     "w": "die",
+     "start": 13.944,
+     "ende": 14.044
+    },
+    {
+     "w": "Besprechung!",
+     "start": 14.044,
+     "ende": 14.574
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Da sitzt er und tropft.",
+   "start": 14.924,
+   "ende": 16.415,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 14.924,
+     "ende": 15.074
+    },
+    {
+     "w": "sitzt",
+     "start": 15.124,
+     "ende": 15.444
+    },
+    {
+     "w": "er",
+     "start": 15.444,
+     "ende": 15.615
+    },
+    {
+     "w": "und",
+     "start": 15.785,
+     "ende": 15.945
+    },
+    {
+     "w": "tropft.",
+     "start": 15.945,
+     "ende": 16.415
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Der Wagen gehört der Firma.",
+   "start": 16.825,
+   "ende": 18.035,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 16.825,
+     "ende": 16.985
+    },
+    {
+     "w": "Wagen",
+     "start": 16.985,
+     "ende": 17.285
+    },
+    {
+     "w": "gehört",
+     "start": 17.285,
+     "ende": 17.525
+    },
+    {
+     "w": "der",
+     "start": 17.525,
+     "ende": 17.675
+    },
+    {
+     "w": "Firma.",
+     "start": 17.685,
+     "ende": 18.035
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Ständig sitzt ein anderer drin, und jeder muss raten:",
+   "start": 18.305,
+   "ende": 21.016,
+   "woerter": [
+    {
+     "w": "Ständig",
+     "start": 18.305,
+     "ende": 18.705
+    },
+    {
+     "w": "sitzt",
+     "start": 18.705,
+     "ende": 18.966
+    },
+    {
+     "w": "ein",
+     "start": 18.966,
+     "ende": 19.116
+    },
+    {
+     "w": "anderer",
+     "start": 19.126,
+     "ende": 19.486
+    },
+    {
+     "w": "drin,",
+     "start": 19.486,
+     "ende": 19.756
+    },
+    {
+     "w": "und",
+     "start": 20.066,
+     "ende": 20.206
+    },
+    {
+     "w": "jeder",
+     "start": 20.206,
+     "ende": 20.446
+    },
+    {
+     "w": "muss",
+     "start": 20.446,
+     "ende": 20.626
+    },
+    {
+     "w": "raten:",
+     "start": 20.626,
+     "ende": 21.016
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "links oder rechts?",
+   "start": 21.266,
+   "ende": 22.316,
+   "woerter": [
+    {
+     "w": "links",
+     "start": 21.266,
+     "ende": 21.636
+    },
+    {
+     "w": "oder",
+     "start": 21.746,
+     "ende": 21.926
+    },
+    {
+     "w": "rechts?",
+     "start": 21.926,
+     "ende": 22.316
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Moment!",
+   "start": 22.667,
+   "ende": 23.157,
+   "woerter": [
+    {
+     "w": "Moment!",
+     "start": 22.667,
+     "ende": 23.157
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Noch im nassen Mantel zeichnet er los.",
+   "start": 23.567,
+   "ende": 25.477,
+   "woerter": [
+    {
+     "w": "Noch",
+     "start": 23.567,
+     "ende": 23.727
+    },
+    {
+     "w": "im",
+     "start": 23.727,
+     "ende": 23.877
+    },
+    {
+     "w": "nassen",
+     "start": 23.907,
+     "ende": 24.287
+    },
+    {
+     "w": "Mantel",
+     "start": 24.287,
+     "ende": 24.677
+    },
+    {
+     "w": "zeichnet",
+     "start": 24.687,
+     "ende": 25.087
+    },
+    {
+     "w": "er",
+     "start": 25.087,
+     "ende": 25.187
+    },
+    {
+     "w": "los.",
+     "start": 25.187,
+     "ende": 25.477
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Ein winziges Auto, von oben.",
+   "start": 25.687,
+   "ende": 27.498,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 25.687,
+     "ende": 25.858
+    },
+    {
+     "w": "winziges",
+     "start": 25.948,
+     "ende": 26.498
+    },
+    {
+     "w": "Auto,",
+     "start": 26.528,
+     "ende": 26.838
+    },
+    {
+     "w": "von",
+     "start": 27.008,
+     "ende": 27.198
+    },
+    {
+     "w": "oben.",
+     "start": 27.208,
+     "ende": 27.498
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Und was malt er da an die Seite?",
+   "start": 27.868,
+   "ende": 29.439,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 27.868,
+     "ende": 28.058
+    },
+    {
+     "w": "was",
+     "start": 28.108,
+     "ende": 28.318
+    },
+    {
+     "w": "malt",
+     "start": 28.348,
+     "ende": 28.568
+    },
+    {
+     "w": "er",
+     "start": 28.568,
+     "ende": 28.668
+    },
+    {
+     "w": "da",
+     "start": 28.668,
+     "ende": 28.778
+    },
+    {
+     "w": "an",
+     "start": 28.788,
+     "ende": 28.888
+    },
+    {
+     "w": "die",
+     "start": 28.888,
+     "ende": 29.028
+    },
+    {
+     "w": "Seite?",
+     "start": 29.028,
+     "ende": 29.439
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Schnell zum Chef!",
+   "start": 29.789,
+   "ende": 30.479,
+   "woerter": [
+    {
+     "w": "Schnell",
+     "start": 29.789,
+     "ende": 30.029
+    },
+    {
+     "w": "zum",
+     "start": 30.029,
+     "ende": 30.189
+    },
+    {
+     "w": "Chef!",
+     "start": 30.189,
+     "ende": 30.479
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Der sagt:",
+   "start": 30.769,
+   "ende": 31.279,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 30.769,
+     "ende": 30.959
+    },
+    {
+     "w": "sagt:",
+     "start": 30.969,
+     "ende": 31.279
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "nichts.",
+   "start": 31.569,
+   "ende": 31.959,
+   "woerter": [
+    {
+     "w": "nichts.",
+     "start": 31.569,
+     "ende": 31.959
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Es wird Sommer.",
+   "start": 32.229,
+   "ende": 32.82,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 32.229,
+     "ende": 32.349
+    },
+    {
+     "w": "wird",
+     "start": 32.349,
+     "ende": 32.509
+    },
+    {
+     "w": "Sommer.",
+     "start": 32.509,
+     "ende": 32.82
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Nichts!",
+   "start": 33.21,
+   "ende": 33.66,
+   "woerter": [
+    {
+     "w": "Nichts!",
+     "start": 33.21,
+     "ende": 33.66
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Es wird Herbst.",
+   "start": 33.93,
+   "ende": 34.72,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 33.93,
+     "ende": 34.07
+    },
+    {
+     "w": "wird",
+     "start": 34.07,
+     "ende": 34.24
+    },
+    {
+     "w": "Herbst.",
+     "start": 34.25,
+     "ende": 34.72
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Unser Ingenieur hat die Sache längst vergessen.",
+   "start": 35.09,
+   "ende": 37.261,
+   "woerter": [
+    {
+     "w": "Unser",
+     "start": 35.09,
+     "ende": 35.35
+    },
+    {
+     "w": "Ingenieur",
+     "start": 35.35,
+     "ende": 35.85
+    },
+    {
+     "w": "hat",
+     "start": 35.85,
+     "ende": 35.97
+    },
+    {
+     "w": "die",
+     "start": 35.97,
+     "ende": 36.091
+    },
+    {
+     "w": "Sache",
+     "start": 36.091,
+     "ende": 36.361
+    },
+    {
+     "w": "längst",
+     "start": 36.431,
+     "ende": 36.751
+    },
+    {
+     "w": "vergessen.",
+     "start": 36.751,
+     "ende": 37.261
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Da kommt Post vom Chef, nach sieben Monaten:",
+   "start": 37.551,
+   "ende": 39.842,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 37.551,
+     "ende": 37.681
+    },
+    {
+     "w": "kommt",
+     "start": 37.711,
+     "ende": 37.911
+    },
+    {
+     "w": "Post",
+     "start": 37.911,
+     "ende": 38.191
+    },
+    {
+     "w": "vom",
+     "start": 38.191,
+     "ende": 38.351
+    },
+    {
+     "w": "Chef,",
+     "start": 38.351,
+     "ende": 38.641
+    },
+    {
+     "w": "nach",
+     "start": 38.771,
+     "ende": 38.961
+    },
+    {
+     "w": "sieben",
+     "start": 39.031,
+     "ende": 39.351
+    },
+    {
+     "w": "Monaten:",
+     "start": 39.351,
+     "ende": 39.842
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Das wird gebaut!",
+   "start": 40.052,
+   "ende": 41.022,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 40.052,
+     "ende": 40.342
+    },
+    {
+     "w": "wird",
+     "start": 40.352,
+     "ende": 40.552
+    },
+    {
+     "w": "gebaut!",
+     "start": 40.552,
+     "ende": 41.022
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Nur viel einfacher.",
+   "start": 41.272,
+   "ende": 42.162,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 41.272,
+     "ende": 41.452
+    },
+    {
+     "w": "viel",
+     "start": 41.452,
+     "ende": 41.662
+    },
+    {
+     "w": "einfacher.",
+     "start": 41.692,
+     "ende": 42.162
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Heute steckt es in fast jedem Auto!",
+   "start": 42.492,
+   "ende": 44.343,
+   "woerter": [
+    {
+     "w": "Heute",
+     "start": 42.492,
+     "ende": 42.802
+    },
+    {
+     "w": "steckt",
+     "start": 42.832,
+     "ende": 43.113
+    },
+    {
+     "w": "es",
+     "start": 43.113,
+     "ende": 43.233
+    },
+    {
+     "w": "in",
+     "start": 43.233,
+     "ende": 43.363
+    },
+    {
+     "w": "fast",
+     "start": 43.413,
+     "ende": 43.703
+    },
+    {
+     "w": "jedem",
+     "start": 43.733,
+     "ende": 44.023
+    },
+    {
+     "w": "Auto!",
+     "start": 44.033,
+     "ende": 44.343
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Wetten, du hast schon oft draufgeschaut und nichts gemerkt?",
+   "start": 44.753,
+   "ende": 47.684,
+   "woerter": [
+    {
+     "w": "Wetten,",
+     "start": 44.753,
+     "ende": 45.093
+    },
+    {
+     "w": "du",
+     "start": 45.093,
+     "ende": 45.213
+    },
+    {
+     "w": "hast",
+     "start": 45.213,
+     "ende": 45.393
+    },
+    {
+     "w": "schon",
+     "start": 45.393,
+     "ende": 45.603
+    },
+    {
+     "w": "oft",
+     "start": 45.713,
+     "ende": 45.913
+    },
+    {
+     "w": "draufgeschaut",
+     "start": 45.913,
+     "ende": 46.644
+    },
+    {
+     "w": "und",
+     "start": 46.654,
+     "ende": 46.804
+    },
+    {
+     "w": "nichts",
+     "start": 46.874,
+     "ende": 47.174
+    },
+    {
+     "w": "gemerkt?",
+     "start": 47.174,
+     "ende": 47.684
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Wieder so ein Regentag:",
+   "start": 48.034,
+   "ende": 49.084,
+   "woerter": [
+    {
+     "w": "Wieder",
+     "start": 48.034,
+     "ende": 48.294
+    },
+    {
+     "w": "so",
+     "start": 48.294,
+     "ende": 48.394
+    },
+    {
+     "w": "ein",
+     "start": 48.394,
+     "ende": 48.554
+    },
+    {
+     "w": "Regentag:",
+     "start": 48.554,
+     "ende": 49.084
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Eine Frau springt aus dem Mietwagen.",
+   "start": 49.334,
+   "ende": 50.945,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 49.334,
+     "ende": 49.534
+    },
+    {
+     "w": "Frau",
+     "start": 49.534,
+     "ende": 49.784
+    },
+    {
+     "w": "springt",
+     "start": 49.815,
+     "ende": 50.135
+    },
+    {
+     "w": "aus",
+     "start": 50.135,
+     "ende": 50.275
+    },
+    {
+     "w": "dem",
+     "start": 50.275,
+     "ende": 50.415
+    },
+    {
+     "w": "Mietwagen.",
+     "start": 50.415,
+     "ende": 50.945
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Falsche Seite!",
+   "start": 51.175,
+   "ende": 51.925,
+   "woerter": [
+    {
+     "w": "Falsche",
+     "start": 51.175,
+     "ende": 51.525
+    },
+    {
+     "w": "Seite!",
+     "start": 51.535,
+     "ende": 51.925
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Sie fährt um die Säule herum.",
+   "start": 52.335,
+   "ende": 53.526,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 52.335,
+     "ende": 52.495
+    },
+    {
+     "w": "fährt",
+     "start": 52.495,
+     "ende": 52.715
+    },
+    {
+     "w": "um",
+     "start": 52.715,
+     "ende": 52.815
+    },
+    {
+     "w": "die",
+     "start": 52.815,
+     "ende": 52.935
+    },
+    {
+     "w": "Säule",
+     "start": 52.935,
+     "ende": 53.216
+    },
+    {
+     "w": "herum.",
+     "start": 53.216,
+     "ende": 53.526
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Wieder falsch!",
+   "start": 53.856,
+   "ende": 54.566,
+   "woerter": [
+    {
+     "w": "Wieder",
+     "start": 53.856,
+     "ende": 54.146
+    },
+    {
+     "w": "falsch!",
+     "start": 54.196,
+     "ende": 54.566
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Hinter ihr hupt es schon!",
+   "start": 54.796,
+   "ende": 55.946,
+   "woerter": [
+    {
+     "w": "Hinter",
+     "start": 54.796,
+     "ende": 55.096
+    },
+    {
+     "w": "ihr",
+     "start": 55.096,
+     "ende": 55.246
+    },
+    {
+     "w": "hupt",
+     "start": 55.256,
+     "ende": 55.536
+    },
+    {
+     "w": "es",
+     "start": 55.536,
+     "ende": 55.656
+    },
+    {
+     "w": "schon!",
+     "start": 55.656,
+     "ende": 55.946
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "„Das hätte mir mal einer sagen können!“ Hat doch einer!",
+   "start": 56.196,
+   "ende": 58.927,
+   "woerter": [
+    {
+     "w": "„Das",
+     "start": 56.196,
+     "ende": 56.416
+    },
+    {
+     "w": "hätte",
+     "start": 56.416,
+     "ende": 56.657
+    },
+    {
+     "w": "mir",
+     "start": 56.657,
+     "ende": 56.777
+    },
+    {
+     "w": "mal",
+     "start": 56.777,
+     "ende": 56.937
+    },
+    {
+     "w": "einer",
+     "start": 56.937,
+     "ende": 57.187
+    },
+    {
+     "w": "sagen",
+     "start": 57.217,
+     "ende": 57.607
+    },
+    {
+     "w": "können!“",
+     "start": 57.617,
+     "ende": 57.927
+    },
+    {
+     "w": "Hat",
+     "start": 58.237,
+     "ende": 58.417
+    },
+    {
+     "w": "doch",
+     "start": 58.417,
+     "ende": 58.607
+    },
+    {
+     "w": "einer!",
+     "start": 58.617,
+     "ende": 58.927
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "text": "Direkt vor ihrer Nase!",
+   "start": 59.157,
+   "ende": 60.448,
+   "woerter": [
+    {
+     "w": "Direkt",
+     "start": 59.157,
+     "ende": 59.657
+    },
+    {
+     "w": "vor",
+     "start": 59.657,
+     "ende": 59.807
+    },
+    {
+     "w": "ihrer",
+     "start": 59.837,
+     "ende": 60.058
+    },
+    {
+     "w": "Nase!",
+     "start": 60.058,
+     "ende": 60.448
+    }
+   ]
+  },
+  {
+   "nr": 36,
+   "text": "Links oder rechts?",
+   "start": 60.818,
+   "ende": 61.828,
+   "woerter": [
+    {
+     "w": "Links",
+     "start": 60.818,
+     "ende": 61.168
+    },
+    {
+     "w": "oder",
+     "start": 61.218,
+     "ende": 61.418
+    },
+    {
+     "w": "rechts?",
+     "start": 61.418,
+     "ende": 61.828
+    }
+   ]
+  },
+  {
+   "nr": 37,
+   "text": "Schau auf die Tankanzeige:",
+   "start": 62.118,
+   "ende": 63.348,
+   "woerter": [
+    {
+     "w": "Schau",
+     "start": 62.118,
+     "ende": 62.338
+    },
+    {
+     "w": "auf",
+     "start": 62.338,
+     "ende": 62.478
+    },
+    {
+     "w": "die",
+     "start": 62.478,
+     "ende": 62.598
+    },
+    {
+     "w": "Tankanzeige:",
+     "start": 62.598,
+     "ende": 63.348
+    }
+   ]
+  },
+  {
+   "nr": 38,
+   "text": "Das zeigt dir ein winziger Pfeil!",
+   "start": 63.499,
+   "ende": 65.289,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 63.499,
+     "ende": 63.749
+    },
+    {
+     "w": "zeigt",
+     "start": 63.799,
+     "ende": 64.039
+    },
+    {
+     "w": "dir",
+     "start": 64.039,
+     "ende": 64.159
+    },
+    {
+     "w": "ein",
+     "start": 64.159,
+     "ende": 64.329
+    },
+    {
+     "w": "winziger",
+     "start": 64.399,
+     "ende": 64.919
+    },
+    {
+     "w": "Pfeil!",
+     "start": 64.919,
+     "ende": 65.289
+    }
+   ]
+  },
+  {
+   "nr": 39,
+   "text": "Nebenan ruft schon der Nächste:",
+   "start": 65.599,
+   "ende": 66.97,
+   "woerter": [
+    {
+     "w": "Nebenan",
+     "start": 65.599,
+     "ende": 66.079
+    },
+    {
+     "w": "ruft",
+     "start": 66.079,
+     "ende": 66.279
+    },
+    {
+     "w": "schon",
+     "start": 66.279,
+     "ende": 66.459
+    },
+    {
+     "w": "der",
+     "start": 66.459,
+     "ende": 66.579
+    },
+    {
+     "w": "Nächste:",
+     "start": 66.579,
+     "ende": 66.97
+    }
+   ]
+  },
+  {
+   "nr": 40,
+   "text": "„Wo ist denn der Tank?“",
+   "start": 67.24,
+   "ende": 68.33,
+   "woerter": [
+    {
+     "w": "„Wo",
+     "start": 67.24,
+     "ende": 67.39
+    },
+    {
+     "w": "ist",
+     "start": 67.44,
+     "ende": 67.58
+    },
+    {
+     "w": "denn",
+     "start": 67.58,
+     "ende": 67.74
+    },
+    {
+     "w": "der",
+     "start": 67.74,
+     "ende": 67.91
+    },
+    {
+     "w": "Tank?“",
+     "start": 67.92,
+     "ende": 68.33
+    }
+   ]
+  }
+ ]
+}

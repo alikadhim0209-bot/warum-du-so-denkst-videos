@@ -1,0 +1,1357 @@
+{
+ "dauer": 73.661,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Vorsicht, Tür!“ Zwei Männer tragen eine Tür mitten durch Gustavs Gespräch.",
+   "start": 0.175,
+   "ende": 4.275,
+   "woerter": [
+    {
+     "w": "„Vorsicht,",
+     "start": 0.175,
+     "ende": 0.638
+    },
+    {
+     "w": "Tür!“",
+     "start": 0.72,
+     "ende": 0.965
+    },
+    {
+     "w": "Zwei",
+     "start": 1.538,
+     "ende": 1.784
+    },
+    {
+     "w": "Männer",
+     "start": 1.811,
+     "ende": 2.066
+    },
+    {
+     "w": "tragen",
+     "start": 2.066,
+     "ende": 2.375
+    },
+    {
+     "w": "eine",
+     "start": 2.375,
+     "ende": 2.585
+    },
+    {
+     "w": "Tür",
+     "start": 2.594,
+     "ende": 2.839
+    },
+    {
+     "w": "mitten",
+     "start": 2.957,
+     "ende": 3.248
+    },
+    {
+     "w": "durch",
+     "start": 3.248,
+     "ende": 3.448
+    },
+    {
+     "w": "Gustavs",
+     "start": 3.448,
+     "ende": 3.812
+    },
+    {
+     "w": "Gespräch.",
+     "start": 3.812,
+     "ende": 4.275
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Dahinter steht plötzlich ein anderer Mann!",
+   "start": 4.575,
+   "ende": 6.276,
+   "woerter": [
+    {
+     "w": "Dahinter",
+     "start": 4.575,
+     "ende": 4.921
+    },
+    {
+     "w": "steht",
+     "start": 4.921,
+     "ende": 5.148
+    },
+    {
+     "w": "plötzlich",
+     "start": 5.157,
+     "ende": 5.503
+    },
+    {
+     "w": "ein",
+     "start": 5.503,
+     "ende": 5.658
+    },
+    {
+     "w": "anderer",
+     "start": 5.685,
+     "ende": 6.049
+    },
+    {
+     "w": "Mann!",
+     "start": 6.049,
+     "ende": 6.276
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Andere Jacke, andere Haare, andere Stimme!",
+   "start": 6.558,
+   "ende": 8.913,
+   "woerter": [
+    {
+     "w": "Andere",
+     "start": 6.558,
+     "ende": 6.84
+    },
+    {
+     "w": "Jacke,",
+     "start": 6.867,
+     "ende": 7.185
+    },
+    {
+     "w": "andere",
+     "start": 7.34,
+     "ende": 7.64
+    },
+    {
+     "w": "Haare,",
+     "start": 7.667,
+     "ende": 8.004
+    },
+    {
+     "w": "andere",
+     "start": 8.213,
+     "ende": 8.513
+    },
+    {
+     "w": "Stimme!",
+     "start": 8.558,
+     "ende": 8.913
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und Gustav?",
+   "start": 9.377,
+   "ende": 10.023,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 9.377,
+     "ende": 9.55
+    },
+    {
+     "w": "Gustav?",
+     "start": 9.577,
+     "ende": 10.023
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Erklärt einfach weiter!",
+   "start": 10.25,
+   "ende": 11.259,
+   "woerter": [
+    {
+     "w": "Erklärt",
+     "start": 10.25,
+     "ende": 10.623
+    },
+    {
+     "w": "einfach",
+     "start": 10.632,
+     "ende": 10.923
+    },
+    {
+     "w": "weiter!",
+     "start": 10.923,
+     "ende": 11.259
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Merkt er das wirklich nicht?",
+   "start": 11.668,
+   "ende": 12.859,
+   "woerter": [
+    {
+     "w": "Merkt",
+     "start": 11.668,
+     "ende": 11.886
+    },
+    {
+     "w": "er",
+     "start": 11.886,
+     "ende": 11.977
+    },
+    {
+     "w": "das",
+     "start": 11.977,
+     "ende": 12.15
+    },
+    {
+     "w": "wirklich",
+     "start": 12.195,
+     "ende": 12.568
+    },
+    {
+     "w": "nicht?",
+     "start": 12.577,
+     "ende": 12.859
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Am Brunnen links!“ Studentin Mila prustet los.",
+   "start": 13.215,
+   "ende": 16.369,
+   "woerter": [
+    {
+     "w": "„Am",
+     "start": 13.215,
+     "ende": 13.342
+    },
+    {
+     "w": "Brunnen",
+     "start": 13.342,
+     "ende": 13.633
+    },
+    {
+     "w": "links!“",
+     "start": 13.633,
+     "ende": 13.933
+    },
+    {
+     "w": "Studentin",
+     "start": 14.615,
+     "ende": 15.169
+    },
+    {
+     "w": "Mila",
+     "start": 15.196,
+     "ende": 15.46
+    },
+    {
+     "w": "prustet",
+     "start": 15.542,
+     "ende": 16.06
+    },
+    {
+     "w": "los.",
+     "start": 16.069,
+     "ende": 16.369
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Wie blöd kann man sein?",
+   "start": 16.761,
+   "ende": 18.043,
+   "woerter": [
+    {
+     "w": "„Wie",
+     "start": 16.761,
+     "ende": 16.934
+    },
+    {
+     "w": "blöd",
+     "start": 16.997,
+     "ende": 17.361
+    },
+    {
+     "w": "kann",
+     "start": 17.361,
+     "ende": 17.506
+    },
+    {
+     "w": "man",
+     "start": 17.506,
+     "ende": 17.697
+    },
+    {
+     "w": "sein?",
+     "start": 17.725,
+     "ende": 18.043
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Versucht das mal bei mir!“ Ein Fremder fragt nach dem Bahnhof.",
+   "start": 18.288,
+   "ende": 21.28,
+   "woerter": [
+    {
+     "w": "Versucht",
+     "start": 18.288,
+     "ende": 18.579
+    },
+    {
+     "w": "das",
+     "start": 18.579,
+     "ende": 18.725
+    },
+    {
+     "w": "mal",
+     "start": 18.725,
+     "ende": 18.87
+    },
+    {
+     "w": "bei",
+     "start": 18.87,
+     "ende": 19.006
+    },
+    {
+     "w": "mir!“",
+     "start": 19.015,
+     "ende": 19.225
+    },
+    {
+     "w": "Ein",
+     "start": 19.725,
+     "ende": 19.879
+    },
+    {
+     "w": "Fremder",
+     "start": 19.906,
+     "ende": 20.253
+    },
+    {
+     "w": "fragt",
+     "start": 20.253,
+     "ende": 20.489
+    },
+    {
+     "w": "nach",
+     "start": 20.489,
+     "ende": 20.635
+    },
+    {
+     "w": "dem",
+     "start": 20.635,
+     "ende": 20.789
+    },
+    {
+     "w": "Bahnhof.",
+     "start": 20.816,
+     "ende": 21.28
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Da kommt die Tür!",
+   "start": 21.562,
+   "ende": 22.244,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 21.562,
+     "ende": 21.68
+    },
+    {
+     "w": "kommt",
+     "start": 21.725,
+     "ende": 21.889
+    },
+    {
+     "w": "die",
+     "start": 21.889,
+     "ende": 22.016
+    },
+    {
+     "w": "Tür!",
+     "start": 22.016,
+     "ende": 22.244
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Jetzt pass genau auf!",
+   "start": 22.58,
+   "ende": 23.771,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 22.58,
+     "ende": 22.862
+    },
+    {
+     "w": "pass",
+     "start": 22.871,
+     "ende": 23.08
+    },
+    {
+     "w": "genau",
+     "start": 23.089,
+     "ende": 23.444
+    },
+    {
+     "w": "auf!",
+     "start": 23.507,
+     "ende": 23.771
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Halt!",
+   "start": 24.09,
+   "ende": 24.354,
+   "woerter": [
+    {
+     "w": "„Halt!",
+     "start": 24.09,
+     "ende": 24.354
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Du bist ein anderer!“ Erwischt!",
+   "start": 24.617,
+   "ende": 26.317,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 24.617,
+     "ende": 24.726
+    },
+    {
+     "w": "bist",
+     "start": 24.726,
+     "ende": 24.872
+    },
+    {
+     "w": "ein",
+     "start": 24.872,
+     "ende": 25.017
+    },
+    {
+     "w": "anderer!“",
+     "start": 25.017,
+     "ende": 25.39
+    },
+    {
+     "w": "Erwischt!",
+     "start": 25.745,
+     "ende": 26.317
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Etwas hat sie trotzdem übersehen.",
+   "start": 26.726,
+   "ende": 28.227,
+   "woerter": [
+    {
+     "w": "Etwas",
+     "start": 26.726,
+     "ende": 27.035
+    },
+    {
+     "w": "hat",
+     "start": 27.035,
+     "ende": 27.181
+    },
+    {
+     "w": "sie",
+     "start": 27.181,
+     "ende": 27.308
+    },
+    {
+     "w": "trotzdem",
+     "start": 27.308,
+     "ende": 27.745
+    },
+    {
+     "w": "übersehen.",
+     "start": 27.745,
+     "ende": 28.227
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Du vielleicht auch.",
+   "start": 28.527,
+   "ende": 29.282,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 28.527,
+     "ende": 28.645
+    },
+    {
+     "w": "vielleicht",
+     "start": 28.691,
+     "ende": 29.027
+    },
+    {
+     "w": "auch.",
+     "start": 29.055,
+     "ende": 29.282
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Den Trick haben Forscher wirklich getestet.",
+   "start": 29.655,
+   "ende": 31.592,
+   "woerter": [
+    {
+     "w": "Den",
+     "start": 29.655,
+     "ende": 29.827
+    },
+    {
+     "w": "Trick",
+     "start": 29.836,
+     "ende": 30.082
+    },
+    {
+     "w": "haben",
+     "start": 30.091,
+     "ende": 30.318
+    },
+    {
+     "w": "Forscher",
+     "start": 30.327,
+     "ende": 30.664
+    },
+    {
+     "w": "wirklich",
+     "start": 30.709,
+     "ende": 31.055
+    },
+    {
+     "w": "getestet.",
+     "start": 31.055,
+     "ende": 31.592
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Etwa die Hälfte merkte nichts!",
+   "start": 31.783,
+   "ende": 33.265,
+   "woerter": [
+    {
+     "w": "Etwa",
+     "start": 31.783,
+     "ende": 32.001
+    },
+    {
+     "w": "die",
+     "start": 32.001,
+     "ende": 32.137
+    },
+    {
+     "w": "Hälfte",
+     "start": 32.183,
+     "ende": 32.592
+    },
+    {
+     "w": "merkte",
+     "start": 32.619,
+     "ende": 32.937
+    },
+    {
+     "w": "nichts!",
+     "start": 32.946,
+     "ende": 33.265
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Wer es merkte, war jung.",
+   "start": 33.546,
+   "ende": 34.792,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 33.546,
+     "ende": 33.737
+    },
+    {
+     "w": "es",
+     "start": 33.765,
+     "ende": 33.901
+    },
+    {
+     "w": "merkte,",
+     "start": 33.91,
+     "ende": 34.265
+    },
+    {
+     "w": "war",
+     "start": 34.383,
+     "ende": 34.537
+    },
+    {
+     "w": "jung.",
+     "start": 34.546,
+     "ende": 34.792
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "„Sag ich doch“, grinst Mila.",
+   "start": 35.165,
+   "ende": 36.502,
+   "woerter": [
+    {
+     "w": "„Sag",
+     "start": 35.165,
+     "ende": 35.411
+    },
+    {
+     "w": "ich",
+     "start": 35.456,
+     "ende": 35.602
+    },
+    {
+     "w": "doch“,",
+     "start": 35.602,
+     "ende": 35.847
+    },
+    {
+     "w": "grinst",
+     "start": 35.911,
+     "ende": 36.238
+    },
+    {
+     "w": "Mila.",
+     "start": 36.238,
+     "ende": 36.502
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "„Nur Opas fallen drauf rein!“ Da setzen die Fremden Bauhelme auf.",
+   "start": 36.784,
+   "ende": 40.23,
+   "woerter": [
+    {
+     "w": "„Nur",
+     "start": 36.784,
+     "ende": 36.975
+    },
+    {
+     "w": "Opas",
+     "start": 37.056,
+     "ende": 37.402
+    },
+    {
+     "w": "fallen",
+     "start": 37.402,
+     "ende": 37.62
+    },
+    {
+     "w": "drauf",
+     "start": 37.62,
+     "ende": 37.875
+    },
+    {
+     "w": "rein!“",
+     "start": 37.875,
+     "ende": 38.156
+    },
+    {
+     "w": "Da",
+     "start": 38.475,
+     "ende": 38.612
+    },
+    {
+     "w": "setzen",
+     "start": 38.639,
+     "ende": 38.93
+    },
+    {
+     "w": "die",
+     "start": 38.93,
+     "ende": 39.057
+    },
+    {
+     "w": "Fremden",
+     "start": 39.057,
+     "ende": 39.43
+    },
+    {
+     "w": "Bauhelme",
+     "start": 39.475,
+     "ende": 39.957
+    },
+    {
+     "w": "auf.",
+     "start": 39.985,
+     "ende": 40.23
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Schon erklärt Mila einem Bauarbeiter den Weg.",
+   "start": 40.475,
+   "ende": 42.504,
+   "woerter": [
+    {
+     "w": "Schon",
+     "start": 40.475,
+     "ende": 40.73
+    },
+    {
+     "w": "erklärt",
+     "start": 40.73,
+     "ende": 41.103
+    },
+    {
+     "w": "Mila",
+     "start": 41.112,
+     "ende": 41.339
+    },
+    {
+     "w": "einem",
+     "start": 41.385,
+     "ende": 41.585
+    },
+    {
+     "w": "Bauarbeiter",
+     "start": 41.585,
+     "ende": 42.13
+    },
+    {
+     "w": "den",
+     "start": 42.13,
+     "ende": 42.267
+    },
+    {
+     "w": "Weg.",
+     "start": 42.276,
+     "ende": 42.504
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Kichernd erzählt sie ihm von Gustav:",
+   "start": 43.385,
+   "ende": 44.958,
+   "woerter": [
+    {
+     "w": "Kichernd",
+     "start": 43.385,
+     "ende": 43.804
+    },
+    {
+     "w": "erzählt",
+     "start": 43.804,
+     "ende": 44.149
+    },
+    {
+     "w": "sie",
+     "start": 44.149,
+     "ende": 44.24
+    },
+    {
+     "w": "ihm",
+     "start": 44.24,
+     "ende": 44.367
+    },
+    {
+     "w": "von",
+     "start": 44.367,
+     "ende": 44.531
+    },
+    {
+     "w": "Gustav:",
+     "start": 44.531,
+     "ende": 44.958
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "„Der redet einfach weiter!“ Rums, Tür!",
+   "start": 45.149,
+   "ende": 47.577,
+   "woerter": [
+    {
+     "w": "„Der",
+     "start": 45.149,
+     "ende": 45.358
+    },
+    {
+     "w": "redet",
+     "start": 45.385,
+     "ende": 45.722
+    },
+    {
+     "w": "einfach",
+     "start": 45.749,
+     "ende": 46.086
+    },
+    {
+     "w": "weiter!“",
+     "start": 46.114,
+     "ende": 46.486
+    },
+    {
+     "w": "Rums,",
+     "start": 46.859,
+     "ende": 47.214
+    },
+    {
+     "w": "Tür!",
+     "start": 47.332,
+     "ende": 47.577
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Neuer Bauarbeiter.",
+   "start": 47.914,
+   "ende": 48.85,
+   "woerter": [
+    {
+     "w": "Neuer",
+     "start": 47.914,
+     "ende": 48.232
+    },
+    {
+     "w": "Bauarbeiter.",
+     "start": 48.241,
+     "ende": 48.85
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Und Mila?",
+   "start": 49.132,
+   "ende": 49.633,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 49.132,
+     "ende": 49.305
+    },
+    {
+     "w": "Mila?",
+     "start": 49.35,
+     "ende": 49.633
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Redet einfach weiter!",
+   "start": 49.933,
+   "ende": 50.996,
+   "woerter": [
+    {
+     "w": "Redet",
+     "start": 49.933,
+     "ende": 50.233
+    },
+    {
+     "w": "einfach",
+     "start": 50.296,
+     "ende": 50.651
+    },
+    {
+     "w": "weiter!",
+     "start": 50.66,
+     "ende": 50.996
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Auch die Forscher hatten sich so verkleidet.",
+   "start": 51.333,
+   "ende": 53.033,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 51.333,
+     "ende": 51.478
+    },
+    {
+     "w": "die",
+     "start": 51.478,
+     "ende": 51.615
+    },
+    {
+     "w": "Forscher",
+     "start": 51.66,
+     "ende": 51.987
+    },
+    {
+     "w": "hatten",
+     "start": 51.987,
+     "ende": 52.224
+    },
+    {
+     "w": "sich",
+     "start": 52.224,
+     "ende": 52.351
+    },
+    {
+     "w": "so",
+     "start": 52.351,
+     "ende": 52.487
+    },
+    {
+     "w": "verkleidet.",
+     "start": 52.496,
+     "ende": 53.033
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Da merkte es nur noch etwa jeder Dritte!",
+   "start": 53.243,
+   "ende": 54.979,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 53.243,
+     "ende": 53.361
+    },
+    {
+     "w": "merkte",
+     "start": 53.388,
+     "ende": 53.661
+    },
+    {
+     "w": "es",
+     "start": 53.661,
+     "ende": 53.797
+    },
+    {
+     "w": "nur",
+     "start": 53.806,
+     "ende": 53.934
+    },
+    {
+     "w": "noch",
+     "start": 53.934,
+     "ende": 54.061
+    },
+    {
+     "w": "etwa",
+     "start": 54.061,
+     "ende": 54.27
+    },
+    {
+     "w": "jeder",
+     "start": 54.315,
+     "ende": 54.579
+    },
+    {
+     "w": "Dritte!",
+     "start": 54.588,
+     "ende": 54.979
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Und diesmal waren alle jung!",
+   "start": 55.243,
+   "ende": 56.779,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 55.243,
+     "ende": 55.379
+    },
+    {
+     "w": "diesmal",
+     "start": 55.388,
+     "ende": 55.87
+    },
+    {
+     "w": "waren",
+     "start": 55.897,
+     "ende": 56.161
+    },
+    {
+     "w": "alle",
+     "start": 56.297,
+     "ende": 56.506
+    },
+    {
+     "w": "jung!",
+     "start": 56.552,
+     "ende": 56.779
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Viele sahen wohl nur den Bauarbeiter, nicht den Menschen.",
+   "start": 57.135,
+   "ende": 59.689,
+   "woerter": [
+    {
+     "w": "Viele",
+     "start": 57.135,
+     "ende": 57.398
+    },
+    {
+     "w": "sahen",
+     "start": 57.425,
+     "ende": 57.662
+    },
+    {
+     "w": "wohl",
+     "start": 57.662,
+     "ende": 57.807
+    },
+    {
+     "w": "nur",
+     "start": 57.807,
+     "ende": 57.935
+    },
+    {
+     "w": "den",
+     "start": 57.935,
+     "ende": 58.089
+    },
+    {
+     "w": "Bauarbeiter,",
+     "start": 58.098,
+     "ende": 58.762
+    },
+    {
+     "w": "nicht",
+     "start": 59.007,
+     "ende": 59.189
+    },
+    {
+     "w": "den",
+     "start": 59.189,
+     "ende": 59.316
+    },
+    {
+     "w": "Menschen.",
+     "start": 59.316,
+     "ende": 59.689
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Da lacht Gustav sie aus.",
+   "start": 60.025,
+   "ende": 61.308,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 60.025,
+     "ende": 60.198
+    },
+    {
+     "w": "lacht",
+     "start": 60.262,
+     "ende": 60.499
+    },
+    {
+     "w": "Gustav",
+     "start": 60.499,
+     "ende": 60.872
+    },
+    {
+     "w": "sie",
+     "start": 60.881,
+     "ende": 61.035
+    },
+    {
+     "w": "aus.",
+     "start": 61.045,
+     "ende": 61.308
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Du auch?",
+   "start": 61.499,
+   "ende": 61.908,
+   "woerter": [
+    {
+     "w": "Du",
+     "start": 61.499,
+     "ende": 61.617
+    },
+    {
+     "w": "auch?",
+     "start": 61.663,
+     "ende": 61.908
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Dann sag mal:",
+   "start": 62.154,
+   "ende": 62.763,
+   "woerter": [
+    {
+     "w": "Dann",
+     "start": 62.154,
+     "ende": 62.335
+    },
+    {
+     "w": "sag",
+     "start": 62.335,
+     "ende": 62.526
+    },
+    {
+     "w": "mal:",
+     "start": 62.554,
+     "ende": 62.763
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Wer sitzt hinten auf der Bank?",
+   "start": 63.008,
+   "ende": 64.327,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 63.008,
+     "ende": 63.217
+    },
+    {
+     "w": "sitzt",
+     "start": 63.226,
+     "ende": 63.499
+    },
+    {
+     "w": "hinten",
+     "start": 63.499,
+     "ende": 63.799
+    },
+    {
+     "w": "auf",
+     "start": 63.808,
+     "ende": 63.935
+    },
+    {
+     "w": "der",
+     "start": 63.935,
+     "ende": 64.081
+    },
+    {
+     "w": "Bank?",
+     "start": 64.081,
+     "ende": 64.327
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "Eine Oma mit Zeitung.",
+   "start": 64.682,
+   "ende": 65.873,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 64.682,
+     "ende": 64.891
+    },
+    {
+     "w": "Oma",
+     "start": 64.955,
+     "ende": 65.218
+    },
+    {
+     "w": "mit",
+     "start": 65.282,
+     "ende": 65.436
+    },
+    {
+     "w": "Zeitung.",
+     "start": 65.464,
+     "ende": 65.873
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "text": "Aber am Anfang saß da ein Mann mit Hut!",
+   "start": 66.227,
+   "ende": 67.946,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 66.227,
+     "ende": 66.409
+    },
+    {
+     "w": "am",
+     "start": 66.409,
+     "ende": 66.527
+    },
+    {
+     "w": "Anfang",
+     "start": 66.555,
+     "ende": 66.864
+    },
+    {
+     "w": "saß",
+     "start": 66.864,
+     "ende": 67.064
+    },
+    {
+     "w": "da",
+     "start": 67.064,
+     "ende": 67.164
+    },
+    {
+     "w": "ein",
+     "start": 67.173,
+     "ende": 67.318
+    },
+    {
+     "w": "Mann",
+     "start": 67.318,
+     "ende": 67.482
+    },
+    {
+     "w": "mit",
+     "start": 67.482,
+     "ende": 67.636
+    },
+    {
+     "w": "Hut!",
+     "start": 67.645,
+     "ende": 67.946
+    }
+   ]
+  },
+  {
+   "nr": 36,
+   "text": "Heimlich ausgetauscht, als ich sagte:",
+   "start": 68.301,
+   "ende": 70.055,
+   "woerter": [
+    {
+     "w": "Heimlich",
+     "start": 68.301,
+     "ende": 68.71
+    },
+    {
+     "w": "ausgetauscht,",
+     "start": 68.737,
+     "ende": 69.401
+    },
+    {
+     "w": "als",
+     "start": 69.446,
+     "ende": 69.592
+    },
+    {
+     "w": "ich",
+     "start": 69.592,
+     "ende": 69.701
+    },
+    {
+     "w": "sagte:",
+     "start": 69.701,
+     "ende": 70.055
+    }
+   ]
+  },
+  {
+   "nr": 37,
+   "text": "„Jetzt pass genau auf!“ Glaubst du nicht?",
+   "start": 70.301,
+   "ende": 72.529,
+   "woerter": [
+    {
+     "w": "„Jetzt",
+     "start": 70.301,
+     "ende": 70.574
+    },
+    {
+     "w": "pass",
+     "start": 70.574,
+     "ende": 70.792
+    },
+    {
+     "w": "genau",
+     "start": 70.792,
+     "ende": 71.146
+    },
+    {
+     "w": "auf!“",
+     "start": 71.228,
+     "ende": 71.474
+    },
+    {
+     "w": "Glaubst",
+     "start": 71.811,
+     "ende": 72.12
+    },
+    {
+     "w": "du",
+     "start": 72.12,
+     "ende": 72.229
+    },
+    {
+     "w": "nicht?",
+     "start": 72.229,
+     "ende": 72.529
+    }
+   ]
+  },
+  {
+   "nr": 38,
+   "text": "Schau hin!",
+   "start": 72.702,
+   "ende": 73.111,
+   "woerter": [
+    {
+     "w": "Schau",
+     "start": 72.702,
+     "ende": 72.911
+    },
+    {
+     "w": "hin!",
+     "start": 72.92,
+     "ende": 73.111
+    }
+   ]
+  }
+ ]
+}

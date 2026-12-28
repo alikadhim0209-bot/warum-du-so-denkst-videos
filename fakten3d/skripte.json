@@ -6954,5 +6954,1276 @@
    "Kein Postsack im Bild 14, nur die Decke: Der Postmann legt sie wortlos über May.",
    "May wirkt immer sicher und fröhlich, nie ängstlich oder allein."
   ]
+ },
+ "61-vertauschter-wunsch": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Man kann jemandem heimlich die falsche Marmelade unterschieben, und er erklärt begeistert, warum er genau die gewählt hat.",
+   "irrtum": "Alle denken: Süßer Apfel mit Zimt gegen bittere Pampelmuse, das merkt doch jeder! Im Versuch flog selbst da höchstens jeder zweite Tausch auf.",
+   "uhr": "Pfeffer muss noch einmal kosten und seine Wahl erklären, dann stutzt er. Fliegt Oma auf? Daneben wartet der Topfberg auf den Verlierer.",
+   "beweis": "Versuch der Universität Lund an einem Probierstand im Supermarkt, 2010 veröffentlicht. Merkbild: Oma schwärmt, wie schön bitter ihre Marmelade ist, und unter dem leeren Topf steht Milo."
+  },
+  "muster": "Vorbild: Paket (Trading.Goat, TikTok 326.741) | Muster: 1. Sekunde 0 bis 3 sieht man den Trick mitten in der Tat, 2. offene Frage: Fliegt sie auf? 3. ein einziger einfacher Trick, der immer enger wird, 4. rund 72 Sekunden, Gegenbeweis erst kurz vor Schluss, 5. Titel nennt nur die freche Tat | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6 neu). Neu für den Kanal: Niemand hatte recht und niemand war schlauer. Die Tricksterin macht mit ihrem eigenen Siegestanz alles rückgängig und fällt auf denselben Tausch herein.",
+  "geschichte": "Beim Marmeladen-Wettbewerb hat Enkel Milo gerade gewonnen. Doch während Preisrichter Pfeffer niest, dreht Oma heimlich den Drehteller mit den zwei gleichen Töpfen. Pfeffer muss zur Begründung noch einmal kosten, stutzt gefährlich, meckert dann aber nur über den kleinen Löffel und lobt die falsche Marmelade, weil sie so schön bitter ist. Milo verliert, soll den Topfberg schrubben und drückt seine Oma trotzdem. Beim wilden Siegestanz stößt Oma den Drehteller unbemerkt zurück. Nun löffelt sie Milos süßen Apfel leer und schwärmt, wie schön bitter er ist. Erst als Milo den leeren Siegertopf zum Spülen umdreht, steht unten sein Name. Jetzt muss Oma schrubben, und sie hält Pfeffer sofort wieder die Blumen unter die Nase.",
+  "skript": "„Hatschi!“ Preisrichter Pfeffer niest, und zack, vertauscht Oma auf dem Drehteller die Töpfe! Sie beschummelt ihren eigenen Enkel! Dabei hat Milos Marmelade gerade gewonnen! Wer verliert, schrubbt den Topfberg! Jetzt steht Omas Topf an der Siegerschleife. Aber halt: Pfeffer muss noch mal kosten und seine Wahl erklären! Milos Marmelade ist süßer Apfel mit Zimt. Omas ist bittere Pampelmuse. Das merkt doch jeder! Er kaut. Er stutzt. „Moment! Da stimmt was nicht!“ Oma hält die Luft an. Fliegt sie auf? Mit so einem Tausch haben Forscher im Supermarkt Kunden reingelegt! Viele schleckten die falsche Marmelade und erklärten, warum sie die gewählt hatten! Selbst bei Apfel und Pampelmuse flog höchstens jeder zweite Tausch auf! Und Pfeffer? „Der Löffel ist zu klein! Mmh! So schön bitter! Genau deshalb habe ich die gewählt!“ Er hebt den Topf hoch. Unten steht: Oma! Milo schluckt. Er hat doch den ganzen Tag gerührt! Trotzdem drückt er seine Oma. Kommt sie damit durch? Sie tanzt so wild, dass der Tisch wackelt. Dann löffelt sie den Siegertopf leer und schwärmt: „So schön bitter! Das kann nur ich!“ Milo soll ihn spülen. Er dreht ihn um. „Oma? Da steht ja Milo drauf!“ Ihr Tanz hat den Drehteller zurückgedreht! Jetzt schrubbt Oma! „Revanche!“ „Ha … ha …“",
+  "stimme": "[sneezing] „Hatschi!“ [excited] Preisrichter Pfeffer niest, und zack, vertauscht Oma auf dem Drehteller die Töpfe! Sie beschummelt ihren eigenen Enkel! Dabei hat Milos Marmelade gerade gewonnen! Wer verliert, schrubbt den Topfberg! [mischievously] Jetzt steht Omas Topf an der Siegerschleife. [worried] Aber halt: Pfeffer muss noch mal kosten und seine Wahl erklären! Milos Marmelade ist süßer Apfel mit Zimt. Omas ist bittere Pampelmuse. Das merkt doch jeder! [slowly] Er kaut. Er stutzt. [suspicious] „Moment! Da stimmt was nicht!“ [whispers] Oma hält die Luft an. Fliegt sie auf? [curious] Mit so einem Tausch haben Forscher im Supermarkt Kunden reingelegt! Viele schleckten die falsche Marmelade und erklärten, warum sie die gewählt hatten! Selbst bei Apfel und Pampelmuse flog höchstens jeder zweite Tausch auf! Und Pfeffer? [delighted] „Der Löffel ist zu klein! Mmh! So schön bitter! Genau deshalb habe ich die gewählt!“ Er hebt den Topf hoch. Unten steht: Oma! [sad] Milo schluckt. Er hat doch den ganzen Tag gerührt! Trotzdem drückt er seine Oma. [curious] Kommt sie damit durch? [amused] Sie tanzt so wild, dass der Tisch wackelt. Dann löffelt sie den Siegertopf leer und schwärmt: [proudly] „So schön bitter! Das kann nur ich!“ Milo soll ihn spülen. Er dreht ihn um. [surprised] „Oma? Da steht ja Milo drauf!“ [laughing] Ihr Tanz hat den Drehteller zurückgedreht! Jetzt schrubbt Oma! [defiant] „Revanche!“ [inhales] „Ha … ha …“",
+  "hook_text": "Beim eigenen Enkel!",
+  "erstes_bild": "Pfeffer niest mit voller Wucht in ein großes weißes Taschentuch, das wie ein Balken über seinen Augen liegt (Vorschaubild-Idee 5, Augen verdeckt). Direkt neben ihm hinter dem Tisch grinst Oma mit funkelnder Brille, eine Hand schon am gläsernen Drehteller mit zwei gleichen cremeweißen Töpfen. Hinten ducken sich die Gäste hinter ihre Strohhüte. Alles ist bereits in Bewegung. Auf Omas gelber Schürze steht das Zeichen des Kanals.",
+  "schleife": "Milo hat seinen Topf vorn an die Schleife zurückgestellt. Oma schiebt Pfeffer wieder den Blumenstrauß unter die Nase und legt die Hand an den Drehteller. Er holt mit „Ha … ha …“ Luft und hebt das Taschentuch. Der Film springt auf den Anfang, und dort kommt das fertige „Hatschi!“ in derselben Kamera, derselben Haltung und derselben Bewegung.",
+  "titel": "Oma betrügt ihren eigenen Enkel um den Sieg",
+  "beschreibung": "Würdest du merken, wenn dir jemand heimlich das Falsche gibt? Ein Team um Lars Hall und Petter Johansson von der Universität Lund in Schweden bot in einem Supermarkt Marmelade zum Kosten und Tee zum Riechen an. Die Gefäße hatten zwei Kammern mit zwei verschiedenen Sorten und wurden nach der Wahl heimlich umgedreht. Viele Leute kosteten danach die Sorte, die sie gerade abgelehnt hatten, und begründeten trotzdem ihre Wahl. Manche merkten den Tausch. Aber selbst bei Apfel-Zimt und bitterer Pampelmuse flog er höchstens in der Hälfte der Durchgänge auf (veröffentlicht 2010). Schon 2005 hatte das Team Ähnliches mit vertauschten Fotos gezeigt. Fachleute nennen das Wahlblindheit. Oma, Milo und Herr Pfeffer sind frei erfunden, und ihr Wettbewerb ist gespielt. #Psychologie #Wahlblindheit #Familie #Shorts",
+  "kommentar": "Hast du gesehen, wann sich der Teller zurückgedreht hat? Und wer in deiner Familie würde für den Sieg genauso schummeln wie diese Oma?",
+  "tags": [
+   "Psychologie",
+   "Wahlblindheit",
+   "Choice Blindness",
+   "Oma",
+   "Enkel",
+   "Marmelade",
+   "Familie",
+   "Experiment",
+   "Gehirn",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Oma",
+    "aussehen": "Um die siebzig, groß, drahtig und elegant, schönes Gesicht mit hohen Wangenknochen und Lachfalten, helle, leicht gebräunte Haut. Langer schneeweißer Zopf vorn über der Schulter, blaugraue Augen mit Lichtpunkt, Brille mit kräftigem türkisem Rahmen. Kirschrote Bluse mit kleinen weißen Punkten, sonnengelbe Schürze mit gesticktem Zeichen des Kanals auf der Brust, dunkelblaue Hose, weiße Turnschuhe. Kleidung im ganzen Film gleich.",
+    "rolle": "Hauptfigur und freche Tricksterin. Schnelle Finger, Unschuldsblick, große Siegerpose. Liebenswert, nie böse. Macht ihren eigenen Betrug kaputt und lernt nichts daraus."
+   },
+   {
+    "name": "Milo, der Enkel",
+    "aussehen": "Neun Jahre, sandblonde, zerzauste halblange Haare mit einem abstehenden Wirbel, blaugraue Augen wie Oma, helle Haut, etwas abstehende Ohren, freundliches rundes Gesicht. Himmelblaues Hemd mit hochgekrempelten Ärmeln, viel zu große weiße Schürze ohne Aufdruck, am Bauch ein goldbrauner Marmeladenklecks, braune kurze Hose, feste Schuhe. Keine Locken, keine Zahnlücke, keine Latzhose (hatten die letzten Filme).",
+    "rolle": "Hat seine erste eigene Marmelade gekocht und gerade gewonnen. Verliert den Sieg, ohne den Betrug zu ahnen, gönnt ihn Oma trotzdem und findet den Beweis nur, weil er spülen muss."
+   },
+   {
+    "name": "Herr Pfeffer, der Preisrichter",
+    "aussehen": "Um die fünfzig, stattlich und rund, dunkelbraune Haut, kurze schwarze Locken mit grauen Strähnen, sauber gestutzter Kinnbart, warme braune Augen, sehr bewegliche Nase. Pflaumenlila Anzug, weißes Hemd, große weiß gepunktete dunkelgrüne Fliege, großes weißes Stofftaschentuch.",
+    "rolle": "Feierlicher Feinschmecker, der bei Blumen niesen muss. Bemerkt den kleinen Löffel, aber nicht die falsche Marmelade. Bleibt würdevoll und nett."
+   },
+   {
+    "name": "Forscherin und Kundschaft (Statisten)",
+    "aussehen": "Forscherin um dreißig mit schwarzem kurzem Haar, hellgrauer Bluse und petrolfarbener Schürze ohne Aufdruck. Dazu ein junger Mann mit rotem Pullover und eine Frau mit grünem Mantel. Frei erfunden, keine Ähnlichkeit mit den echten Forschern.",
+    "rolle": "Zeigen den echten Versuch kurz und ohne Worte."
+   },
+   {
+    "name": "Festgäste (Statisten)",
+    "aussehen": "Fünf bis sechs einfache Figuren verschiedenen Alters und mit verschiedenen Hauttönen, helle Sommerkleidung, Strohhüte.",
+    "rolle": "Sitzen hinten auf Bänken, ducken sich vor dem Niesen, halten den Atem an und klatschen. Kein Text."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Hatschi!“",
+    "bild": "Sommerwiese unter einem offenen Festdach. Pfeffer niest mit voller Wucht in sein Taschentuch, es liegt breit über seinen Augen. Vor ihm steht ein dicker Blumenstrauß, Blütenstaub fliegt. Oma steht neben ihm hinter dem Tisch und grinst, die Hand schon am Drehteller. Hinten ducken sich die Gäste hinter ihre Strohhüte. ZEICHEN: gestickt auf Omas gelber Schürze, nahe der Bildmitte.",
+    "kamera": "Frontal, nah auf Pfeffer und Oma, ein kleiner Stoß nach hinten beim Niesen",
+    "ton": "Kräftiges Niesen, Taschentuch flattert, Gäste murmeln, Vögel"
+   },
+   {
+    "satz": "Preisrichter Pfeffer niest, und zack, vertauscht Oma auf dem Drehteller die Töpfe!",
+    "bild": "Der gläserne Drehteller steht auf einem hohen Fuß wie ein Tortenständer. Auf das Wort zack saust er mit den zwei gleichen cremeweißen Töpfen eine halbe Runde herum und steht. Davor auf der Tischdecke liegt unbewegt eine rote Schleife. Oma zieht die Hand weg und schaut unschuldig in die Luft.",
+    "kamera": "Flach schräg von vorn auf den Drehteller, kein Blick in die Töpfe, dann schneller Schwenk hoch auf ihr Gesicht",
+    "ton": "Glasteller surrt, zwei Töpfe klacken, kurzes Wusch"
+   },
+   {
+    "satz": "Sie beschummelt ihren eigenen Enkel!",
+    "bild": "Vor dem Tisch hüpft Milo mit dem Rücken zu allem und reißt jubelnd seinen riesigen Kochlöffel hoch. Er hat nichts gesehen. Hinter ihm hebt Oma einen Finger an die Lippen. ZEICHEN: auf ihrer Schürze.",
+    "kamera": "Milo vorn unscharf hüpfend, Schärfe auf Oma dahinter, langsame Fahrt auf sie zu",
+    "ton": "Zupfstreicher, Hüpfer im Gras, leises Lachen von Oma"
+   },
+   {
+    "satz": "Dabei hat Milos Marmelade gerade gewonnen!",
+    "bild": "Milo dreht sich strahlend zu uns, die Gäste kommen hinter ihren Hüten hervor und klatschen ihm zu. Die Augen leuchten, am Bauch klebt der Marmeladenklecks.",
+    "kamera": "Nah auf Milos Gesicht, leichte Bewegung mit seinem Hüpfen nach oben",
+    "ton": "Applaus, heller Glitzerton"
+   },
+   {
+    "satz": "Wer verliert, schrubbt den Topfberg!",
+    "bild": "Neben dem Tisch türmt sich ein gewaltiger Berg klebriger Kupfertöpfe in einer Zinkwanne. Ganz oben rutscht ein Topf, der Berg wackelt, daneben lehnt eine große Bürste. ZEICHEN: Schablone groß auf der Zinkwanne, in der Bildmitte, die Klebespuren enden darüber.",
+    "kamera": "Von der Wanne schnell am Berg hinauf bis zum wackelnden Topf",
+    "ton": "Töpfe scheppern, ein Klecks Marmelade klatscht"
+   },
+   {
+    "satz": "Jetzt steht Omas Topf an der Siegerschleife.",
+    "bild": "Omas Finger rückt die rote Schleife auf der Tischdecke noch einen Millimeter gerade, genau vor den vorderen Topf. Durch den Glasteller sieht man von unten seinen Boden, dort steht in schwungvoller Schrift OMA. Darüber ihr zufriedenes Gesicht.",
+    "kamera": "Knapp über der Tischdecke, schräg hinauf durch den hohen Glasteller, langsam gleitend",
+    "ton": "Stoff raschelt, kleines Ding"
+   },
+   {
+    "satz": "Aber halt: Pfeffer muss noch mal kosten und seine Wahl erklären!",
+    "bild": "Pfeffer steckt das Taschentuch ein, hebt feierlich einen Finger und taucht einen winzigen Löffel in den vorderen Topf. Oma fällt das Lächeln aus dem Gesicht. ZEICHEN: auf ihrer Schürze.",
+    "kamera": "Halbnah mit Pfeffer vorn, Fahrt am Löffel vorbei auf Oma",
+    "ton": "Löffel klingt am Topfrand, Musik stockt"
+   },
+   {
+    "satz": "Milos Marmelade ist süßer Apfel mit Zimt. Omas ist bittere Pampelmuse.",
+    "bild": "Eine Reihe auf dem Tisch: links rote Äpfel und Zimtstangen, darüber ein Löffel mit goldbrauner Marmelade und Apfelstücken. Auf das Wort Omas gleitet die Kamera weiter zu halbierten Pampelmusen und einem Löffel mit rosa, glatter Marmelade. Eine Biene schnuppert daran, schüttelt sich und dreht ab.",
+    "kamera": "Nah, eine durchgehende Fahrt von links nach rechts",
+    "ton": "Weiches Tropfen, dann Summen und ein komisches Boing"
+   },
+   {
+    "satz": "Das merkt doch jeder! Er kaut. Er stutzt.",
+    "bild": "Der Löffel mit der rosa Marmelade verschwindet in Pfeffers Mund, hinten beugen sich alle Gäste gleichzeitig vor. Seine Backe wandert nach links, nach rechts, dann bleibt sie stehen. Eine Augenbraue geht hoch.",
+    "kamera": "Mitfahrt mit dem Löffel bis ganz nah auf Pfeffers Gesicht",
+    "ton": "Trommelwirbel, Schmatzen, plötzlich Stille"
+   },
+   {
+    "satz": "„Moment! Da stimmt was nicht!“",
+    "bild": "Pfeffer reißt die Augen auf und hebt langsam den Löffel. Milo schaut verwundert zu ihm hoch. Oma krallt sich in ihre Schürze, der Stoff wirft Falten.",
+    "kamera": "Harter Schnitt auf die Dreiergruppe, Pfeffer in der Mitte",
+    "ton": "Tiefer Streicherton, eine Frau erschrickt"
+   },
+   {
+    "satz": "Oma hält die Luft an. Fliegt sie auf?",
+    "bild": "Omas Backen werden immer dicker, die Brille beschlägt, ihr Zopf zittert. Hinter ihr hält die ganze Gästereihe mit ihr die Luft an.",
+    "kamera": "Ranfahrt bis ganz nah auf ihre Augen hinter der Brille",
+    "ton": "Einatmen, lauter Herzschlag"
+   },
+   {
+    "satz": "Mit so einem Tausch haben Forscher im Supermarkt Kunden reingelegt!",
+    "bild": "Ein Probierstand vor einem Supermarktregal. Der Kunde im roten Pullover schaut kurz auf ein Kärtchen, da kippt die Forscherin ein Glas mit zwei Deckeln geschickt auf den Kopf. Man sieht eine Trennwand und zwei Kammern, goldbraun und rosa. ZEICHEN: Druck auf der Vorderseite des Standes, in der Bildmitte.",
+    "kamera": "Reißschwenk hinein, halbnah auf die Hände, dann ein Stück zurück",
+    "ton": "Supermarkt-Raumklang, Glas klackt, schneller Wisch"
+   },
+   {
+    "satz": "Viele schleckten die falsche Marmelade und erklärten, warum sie die gewählt hatten!",
+    "bild": "Der Mann schleckt am Löffel und erklärt mit großen Gesten, die Hand auf dem Herzen. Neben ihm nickt die Frau im grünen Mantel selig und deutet schwärmend auf ihren Löffel.",
+    "kamera": "Halbnah seitlich an beiden entlang, leichte Mitfahrt",
+    "ton": "Schlecken, zustimmendes Brummen, Löffel klingt"
+   },
+   {
+    "satz": "Selbst bei Apfel und Pampelmuse flog höchstens jeder zweite Tausch auf!",
+    "bild": "Auf dem Stand liegen vorn ein halber Apfel und eine halbe Pampelmuse. Dahinter die zwei: Die Frau stutzt und schaut misstrauisch unter ihr Glas, der Mann schleckt selig weiter. Keine Zahl im Bild. ZEICHEN: am Stand, etwas kleiner.",
+    "kamera": "Von den Früchten hoch auf die beiden Gesichter",
+    "ton": "Zwei Töne, einer richtig, einer daneben"
+   },
+   {
+    "satz": "Und Pfeffer?",
+    "bild": "Zurück auf der Wiese. Pfeffer starrt noch immer auf seinen Löffel. Oma ist inzwischen fast lila im Gesicht. ZEICHEN: auf ihrer Schürze.",
+    "kamera": "Reißschwenk vom Supermarktlöffel auf Pfeffers Löffel, Oma daneben",
+    "ton": "Wusch, Herzschlag kommt zurück"
+   },
+   {
+    "satz": "„Der Löffel ist zu klein! Mmh! So schön bitter! Genau deshalb habe ich die gewählt!“",
+    "bild": "Pfeffer hält empört den winzigen Löffel hoch. Dann schleckt er ihn ab, strahlt, wirft die Arme hoch und küsst seine Fingerspitzen. Oma lässt die ganze Luft auf einmal ab, das Blütenpapier flattert.",
+    "kamera": "Nah auf den winzigen Löffel, dann mit seinem Armschwung nach hinten auf beide",
+    "ton": "Musik stoppt für den Löffel, lautes Ausatmen, Kuss, Musik setzt wieder ein"
+   },
+   {
+    "satz": "Er hebt den Topf hoch. Unten steht: Oma!",
+    "bild": "Er hebt den vorderen Topf aufrecht über Kopfhöhe, alle schauen von unten auf den Boden. Dort steht in schwungvoller Schrift OMA. Danach stellt er ihn auf denselben Platz an der Schleife zurück.",
+    "kamera": "Froschperspektive auf den Topfboden, Name im oberen Bilddrittel",
+    "ton": "Kurzer Tusch, Applaus"
+   },
+   {
+    "satz": "Milo schluckt. Er hat doch den ganzen Tag gerührt!",
+    "bild": "Milos Lächeln bröckelt. Er schaut auf seinen riesigen verklebten Kochlöffel, dann auf den Topfberg neben ihm. ZEICHEN: Schablone auf der Zinkwanne, nahe der Bildmitte.",
+    "kamera": "Nah auf Milo, langsame Fahrt, Jubel nur unscharf hinten",
+    "ton": "Schlucken, Musik wird kurz warm und leise"
+   },
+   {
+    "satz": "Trotzdem drückt er seine Oma. Kommt sie damit durch?",
+    "bild": "Milo schlingt die Arme um Oma, sein Kopf verdeckt das Zeichen auf ihrer Schürze. Sie tätschelt seinen Rücken, und über seinen Kopf hinweg wandert ihr schlechtes Gewissen einmal durchs Gesicht. Dann grinst sie doch wieder.",
+    "kamera": "Halbnah auf die Umarmung, langsam hoch zu Omas Gesicht",
+    "ton": "Stoff drückt, warmes Klavier, ein kleiner schiefer Ton"
+   },
+   {
+    "satz": "Sie tanzt so wild, dass der Tisch wackelt.",
+    "bild": "Oma tanzt mit wirbelndem Zopf am Tisch entlang. Ihre Hüfte rempelt die Kante, im Drehen wischt ihr Ellbogen über den Glasrand, und der Drehteller läuft hinter ihr eine halbe Runde weiter. Pfeffer putzt sich die Nase, Milo geht zur Wanne, die Gäste schauen nur auf Oma. ZEICHEN: auf ihrer Schürze.",
+    "kamera": "Halbtotale, folgt Oma, der Drehteller bleibt klein, aber scharf und unverdeckt im Bild",
+    "ton": "Ukulele, Klatschen, dumpfer Stoß, leises Surren vom Glasteller"
+   },
+   {
+    "satz": "Dann löffelt sie den Siegertopf leer und schwärmt:",
+    "bild": "Oma steigt mit dem Topf von der Schleife auf eine Holzkiste und schaufelt los. Auf ihrem Löffel liegt goldbraune Marmelade mit Apfelstücken, das ist der faire Hinweis. ZEICHEN: Schablone vorn auf der Holzkiste, der Topf verdeckt das Zeichen auf der Schürze.",
+    "kamera": "Von leicht unten wie bei einer Rednerin, dann nah auf den Löffel",
+    "ton": "Löffel klopft an den Topf, Schlecken"
+   },
+   {
+    "satz": "„So schön bitter! Das kann nur ich!“",
+    "bild": "Oma schließt genießerisch die Augen, küsst ihre Fingerspitzen genau wie vorhin Pfeffer und zeigt stolz auf sich selbst. Pfeffer nickt feierlich, die Nase noch im Taschentuch.",
+    "kamera": "Nah auf ihr Gesicht, Pfeffer unscharf dahinter",
+    "ton": "Kuss, Gäste murmeln anerkennend"
+   },
+   {
+    "satz": "Milo soll ihn spülen.",
+    "bild": "Oma drückt Milo den blitzblanken leeren Topf in die Hände und tänzelt davon. Hinter ihm wartet der Topfberg, der obere Rand der Wanne ist gerade noch zu sehen.",
+    "kamera": "Mitfahrt mit dem Topf von Omas zu Milos Händen",
+    "ton": "Finger quietscht an Keramik, Topf landet in Händen"
+   },
+   {
+    "satz": "Er dreht ihn um. „Oma? Da steht ja Milo drauf!“",
+    "bild": "Milo kippt den leeren Topf um und erstarrt. Auf dem Boden steht in Kinderschrift MILO. Dahinter friert Oma mitten im Tanzschritt ein, den Löffel noch im Mund. Pfeffers Augen wandern vom Topf zu ihr. Kein Zeichen in diesem Bild.",
+    "kamera": "Topfboden groß im oberen Bild, Schärfe wandert auf Omas erstarrtes Gesicht",
+    "ton": "Musik bricht ab, ein Tropfen fällt, Löffel klirrt"
+   },
+   {
+    "satz": "Ihr Tanz hat den Drehteller zurückgedreht! Jetzt schrubbt Oma!",
+    "bild": "Omas Hand rutscht verlegen auf den Glasrand, der Teller dreht sich ein Stückchen, alle starren darauf. Pfeffer reicht Milo feierlich die rote Schleife, Milo lacht los und hält Oma die große Bürste hin.",
+    "kamera": "Vom Drehteller hoch auf die Gruppe, dann schnell auf die Bürste vor Omas Nase",
+    "ton": "Glasteller surrt, Kinderlachen, kurzer Tusch"
+   },
+   {
+    "satz": "„Revanche!“ „Ha … ha …“",
+    "bild": "Milos leerer Topf steht wieder vorn, die Schleife liegt davor. Oma schiebt die Bürste weg, hält Pfeffer den Blumenstrauß unter die Nase und legt die Hand an den Teller. Er hebt das Taschentuch vor die Augen, die Gäste ducken sich schon. ZEICHEN: auf ihrer Schürze wie in Bild 1.",
+    "kamera": "Kurzer Schwenk zu Oma, endet genau in der Einstellung von Bild 1",
+    "ton": "Blumen rascheln, Luftholen vor dem Niesen, Musik läuft in den Anfang weiter"
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_2",
+   "musik-spannung_1",
+   "musik-froehlich_ukulele",
+   "musik-warm_2",
+   "raum-menge_murmelt",
+   "raum-voegel_garten",
+   "alltag-amb_supermarkt",
+   "effekt-whoosh_sanft",
+   "effekt-wisch_schnell",
+   "effekt-ding",
+   "effekt-boing",
+   "effekt-glitzer",
+   "effekt-squeak",
+   "effekt-splat",
+   "effekt-munch",
+   "effekt-trommel",
+   "effekt-thud",
+   "effekt-tada",
+   "effekt-applause",
+   "effekt-drip",
+   "alltag-loeffel_ab",
+   "alltag-stoff_jacke",
+   "alltag-tasse_ab",
+   "alltag-tasse_laut",
+   "alltag-ablegen_weich",
+   "neu-bienen_summen",
+   "neu-einatmen_schreck_frau",
+   "neu-mann_mhm",
+   "neu-frau_hm",
+   "neu-hauch",
+   "mensch-herzschlag_laut",
+   "mensch-lachen_leise_oma",
+   "mensch-kuss",
+   "NEU: runder Glas-Drehteller auf Kugellager surrt schnell eine halbe Runde und stoppt, zwei Keramiktöpfe klacken dabei, 1,5 Sekunden",
+   "NEU: derselbe Drehteller dreht sich leise und langsam, 2 Sekunden",
+   "NEU: hoher Stapel Kupfertöpfe wackelt und scheppert, ohne umzufallen, 2 Sekunden",
+   "NEU: Mann niest einmal sehr kräftig und komisch, ohne Worte, 1 Sekunde",
+   "NEU: Mann holt zitternd Luft kurz vor dem Niesen, ohne Worte, 1,5 Sekunden",
+   "NEU: Marmeladenglas mit zwei Deckeln wird schnell in der Hand umgedreht und abgestellt, 1 Sekunde",
+   "NEU: neunjähriger Junge lacht kurz und herzlich los, ohne Worte, 1,5 Sekunden"
+  ],
+  "quellen": [
+   "https://lup.lub.lu.se/record/1644868",
+   "https://pubmed.ncbi.nlm.nih.gov/20637455/",
+   "https://bps.org.uk/research-digest/what-do-i-want-dont-ask-me-choice-blindness-market-stall",
+   "https://gwern.net/doc/psychology/cognitive-bias/illusion-of-depth/2010-hall.pdf",
+   "https://www.lucs.lu.se/fileadmin/user_upload/lucs/2011/01/Hall-et-al.-2010-Magic-at-the-Marketplace-Choice-Blindness-for-the-Taste-of-Jam-and-the-Smell-of-Tea.pdf",
+   "https://cordis.europa.eu/project/id/237794/reporting",
+   "https://www.scientificamerican.com/article/when-free-choice-is-an-illusion/",
+   "https://courses.lumenlearning.com/suny-hvcc-psychology-1/chapter/psych-in-real-life-choice-blindness/"
+  ],
+  "belege": [
+   {
+    "aussage": "Mit so einem Tausch haben Forscher im Supermarkt Kunden reingelegt.",
+    "quelle": "Hall, Johansson, Tärning, Sikström und Deutgen 2010, Cognition 117(1), Seiten 54 bis 61, Universität Lund. Selbst nachgesucht, Suchauszüge zu PubMed und British Psychological Society: Probierstand in einem Supermarkt, vorbeikommende Kunden, Gefäße mit zwei Kammern wurden unbemerkt umgedreht. Seiten nicht geöffnet"
+   },
+   {
+    "aussage": "Viele schleckten die falsche Marmelade und erklärten, warum sie die gewählt hatten. Pfeffer muss noch einmal kosten und seine Wahl erklären: derselbe Ablauf wie im Versuch.",
+    "quelle": "Suchauszug der Zusammenfassung bei PubMed: Direkt nach der Wahl sollten die Leute die gewählte Sorte noch einmal kosten und mündlich erklären, warum sie so gewählt hatten. British Psychological Society, Suchauszug: Weniger als 20 Prozent merkten bei Apfel-Zimt und Pampelmuse, dass sie gerade die abgelehnte Marmelade gekostet hatten"
+   },
+   {
+    "aussage": "Selbst bei Apfel (mit Zimt) und Pampelmuse flog höchstens jeder zweite Tausch auf.",
+    "quelle": "Suchauszug der Zusammenfassung (PubMed, Universität Lund): selbst bei so verschiedenen Sorten wie Cinnamon-Apple und bitter Grapefruit wurde nicht mehr als die Hälfte aller Durchgänge entdeckt. Suchauszug zum Volltext: insgesamt höchstens 26 Prozent"
+   },
+   {
+    "aussage": "Der Tee wurde gerochen, nicht getrunken (nur Beschreibung).",
+    "quelle": "Titel und Suchauszug der Arbeit: taste of jam and the smell of tea"
+   },
+   {
+    "aussage": "2005 zeigte das Team Ähnliches mit vertauschten Fotos (nur Beschreibung).",
+    "quelle": "Johansson, Hall, Sikström und Olsson 2005, Science 310, Seiten 116 bis 119. Suchauszüge zu Scientific American und Lumen Learning: 120 Personen, vertauschte Porträtfotos, nur ein kleiner Teil der Täuschungen fiel auf"
+   }
+  ],
+  "offen": "Fakten: Der Kern hält der Nachprüfung stand (vier eigene Suchen). PubMed und gwern.net ließen sich nicht öffnen, es zählen also nur Suchauszüge, die aber zusammenpassen. Die genauen Entdeckungsquoten schwanken je nach Zählweise: unter 20 Prozent bei diesem Marmeladenpaar, höchstens 26 Prozent insgesamt. Darum sagt der Film nur „höchstens jeder zweite Tausch“. Gezählt wurden Durchgänge, nicht Menschen. Einige Auszüge zur Quote stammen aus derselben Arbeit, sind also nicht völlig unabhängig.\n\nGespielt, nicht belegt: der Wettbewerb, Niesen, Drehteller, Topfberg und alle Sätze von Oma, Milo und Pfeffer. Dass Oma ihre eigene Marmelade verwechselt, ist eine Zuspitzung. Der Versuch prüfte fremde Marmelade, nicht selbst gekochte. Pfeffer niest nur wegen der Blumen und ist nicht erkältet, sonst wäre die Nase schuld. Deshalb zwischen Bild 2 und Bild 19 kein Schniefen.\n\nGeändert gegenüber der ersten Fassung: Pfeffer merkt den Tausch jetzt wirklich nicht. Vorher sagte er, es schmecke anders, und lobte es dann, das passte nicht zum Versuch. Sein Stutzen gilt nur dem kleinen Löffel. Omas „So schön bitter!“ wiederholt genau seine Worte. Milo hat schon gewonnen und jubelt mit dem Rücken zum Tisch, statt noch zu hoffen. Die Gäste ducken sich vor dem Niesen, darum sieht niemand den Tausch. Am Ende ist geklärt, wer schrubbt.\n\nFür den Bau, die Töpfe: Beide sind außen völlig gleich, klein, cremeweiß und undurchsichtig. Namen stehen nur unten auf dem Boden. Milos Marmelade ist goldbraun mit Apfelstücken, Omas rosa und glatt. Vor Bild 1 steht Milo vorn an der Schleife. Ab Bild 2 steht Oma vorn. In Bild 17 stellt Pfeffer den Topf auf denselben Platz zurück. In Bild 20 dreht der Teller genau eine halbe Runde, danach steht Milo vorn. Die rote Schleife liegt auf der Tischdecke, nie auf dem Drehteller. In Bild 17 wird der Topf nur gehoben und nicht gekippt, er ist noch voll. Erst der leere Topf in Bild 24 wird umgedreht. In Bild 25 gibt Pfeffer Milo die Schleife in die Hand, vor Bild 26 legt Milo sie samt Topf wieder an den alten Platz.\n\nDer Drehteller steht auf einem hohen Fuß, damit man in Bild 6 ohne Trick von unten durchs Glas sehen kann. Dort nur den vorderen Namen lesbar zeigen, nicht gespiegelt. Zwischen Bild 20 und Bild 24 nie einen Topfboden zeigen. In Bild 1, 2 und 26 nicht von oben in die Töpfe sehen lassen, denn am Ende ist Milos Topf leer.\n\nBild 20 ist der faire Hinweis: sichtbar, aber nicht hervorgehoben. Reihenfolge: Hüfte trifft die Kante, Tisch ruckt, Ellbogen wischt über den Glasrand, erst dann dreht sich der Teller. Omas Zopf darf nicht durch Schulter oder Schürze gehen.\n\nOrte: nur zwei. Die Festwiese (Welt-Baustein wiese mit eigenem offenem Festdach, Tisch, Bänken, Zinkwanne) und der Probierstand vor einem einfachen Supermarktregal, das selbst gebaut werden muss. Keine echten Marken auf dem Regal.\n\nZeichen: Schürze, Zinkwanne, Probierstand und Holzkiste tragen es immer gleich. Wo zwei davon ins Bild kämen, eines verdecken. In Bild 6, 17, 24 und 25 keines zeigen.\n\nLänge: 201 Wörter, rechnerisch rund 72 Sekunden bei 2,8 Wörtern je Sekunde. Nach der Auflösung bleiben rund 5 Sekunden. Wird die Aufnahme länger als 74 Sekunden, zuerst „Trotzdem drückt er seine Oma.“ streichen. „Ha … ha …“ muss wie Luftholen klingen, nicht wie Lachen. Das nach der Aufnahme anhören. „Noch mal!“ sagt Oma, das muss man im Bild an ihrem Mund sehen.",
+  "aenderungen": [
+   {
+    "alt": "vertauscht Oma die Töpfe!",
+    "neu": "vertauscht Oma auf dem Drehteller die Töpfe!"
+   },
+   {
+    "alt": "„Mein Löffel ist zu klein! So schön bitter!",
+    "neu": "„Der Löffel ist zu klein! Mmh! So schön bitter!"
+   },
+   {
+    "alt": "Ihr Tanz hat den Teller zurückgedreht!",
+    "neu": "Ihr Tanz hat den Drehteller zurückgedreht!"
+   },
+   {
+    "alt": "„Noch mal!“",
+    "neu": "„Revanche!“"
+   }
+  ]
+ },
+ "62-zu-kleiner-rekrut": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Ein Rekrut ist jeden Abend zu klein und jeden Morgen groß genug. Ein englischer Pfarrer berichtete vor rund dreihundert Jahren wirklich von diesem Unterschied und von Soldaten, die knapp unter dem Mindestmaß lagen und entlassen wurden.",
+   "irrtum": "Alle glauben, Erwachsene seien immer gleich groß. Der Sergeant glaubt deshalb erst an Schummeln und dann an ein verstelltes Messbrett. Er prahlt sogar: „Ich passe jeden Morgen!“ und merkt nicht, dass genau darin die Lösung steckt.",
+   "uhr": "Jede Messung kann die letzte sein: abends zu klein, morgens letzte Chance. Die Tafel mit der Regel hängt immer im Messraum, und in der Nachtwache brennt eine Kerze herunter.",
+   "beweis": "Brief des Pfarrers Joseph Wasse, gedruckt 1724 in den Philosophical Transactions. Dazu eine Studie von 1985: Mit Schlafentzug waren Männer kleiner, erst nach der nächsten Nacht im Bett war der Verlust wieder aufgeholt. Merkbild: Nach der Nacht im Stehen steht der Zeiger beim Sergeanten genau dort, wo er abends bei Tom stand, einen Fingerbreit unter dem roten Strich."
+  },
+  "muster": "Vorbild: Zug (Ali.Clips, YouTube 351.000), nur das Grundmuster „Einer wirkt frech, dann dreht es sich“ | Muster: 1. Sekunde 0 bis 3: Einer wird mitten beim Schummeln angebrüllt. 2. Offene Frage: Warum ist er abends zu klein und morgens nicht? 3. Der strenge Gegner macht es mit jeder Messung schlimmer. 4. NEUE Art der Wendung: Keiner hatte recht. Der Strenge stellt sich mit seinem eigenen Misstrauen die Falle und fällt unter seine eigene Regel. 5. Gut 70 Sekunden, der Titel nennt nur den Widerspruch. | neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel (6 von 6)",
+  "geschichte": "Tom will nur wegen der warmen Suppe zur Armee, ist aber abends einen Fingerbreit zu klein und morgens plötzlich groß genug. Der Sergeant wittert Betrug, durchsucht ihn und lässt ihn Säcke schleppen. Schließlich bewacht er das Messbrett eine ganze Nacht im Stehen, weil er glaubt, dass jemand es verstellt. Genau deshalb ist am Morgen er selbst zu klein, obwohl er sonst jeden Morgen passt: Tom hat gelegen, er nicht. Am Ende steht der Sergeant heimlich auf den Zehenspitzen, und Tom sagt ihm, mit der Suppe in der Hand, seinen eigenen Satz vom Anfang.",
+  "skript": "„Fersen runter!“, brüllt der Sergeant. Tom plumpst von den Zehenspitzen, und das Messbrett knallt auf seinen Kopf. Zu klein! Nur ein Fingerbreit fehlt. „Wer zu klein ist, fliegt raus!“ Dabei will Tom nur Soldat werden, weil es Suppe gibt! Am nächsten Morgen steht er wieder da. Klack! Passt! Über Nacht gewachsen? „Du schummelst!“ Der Sergeant sucht Stroh in seinen Schuhen. Nichts! Und in den Haaren? Nur ein alter Keks. „Heute Abend noch mal!“ Bis dahin schleppt Tom schwere Säcke. Abends, klack: wieder zu klein! „Morgen früh ist deine letzte Chance!“ Wegen so wenig flogen vor rund dreihundert Jahren wirklich Soldaten raus! Das schrieb ein englischer Pfarrer auf. Tom lässt sich lang ziehen. Länger wird nur die Hose. Der Sergeant wittert Betrug: „Nachts verstellt einer mein Messbrett!“ Also bewacht er es. Im Stehen. Bis es hell wird! Dann kommt Tom. Klack! Passt schon wieder! „Suppe, bitte!“ „Das Brett spinnt!“ Der Sergeant stellt sich selbst darunter. „Ich passe jeden Morgen!“ Klack! Zu klein! Fliegt er jetzt selbst raus? Warum schrumpft er? In deinem Rücken sitzen weiche Polster. Im Stehen drückt dein Gewicht etwas Wasser heraus. Im Liegen saugen sie sich wieder voll. Tom hat gelegen. Der Sergeant nicht! Heimlich geht er auf die Zehenspitzen. Da grinst Tom: „Fersen runter!“",
+  "stimme": "[shouting] „Fersen runter!“, brüllt der Sergeant. [amused] Tom plumpst von den Zehenspitzen, und das Messbrett knallt auf seinen Kopf. Zu klein! Nur ein Fingerbreit fehlt. [stern] „Wer zu klein ist, fliegt raus!“ [sad] Dabei will Tom nur Soldat werden, weil es Suppe gibt! [curious] Am nächsten Morgen steht er wieder da. Klack! [surprised] Passt! Über Nacht gewachsen? [angry] „Du schummelst!“ Der Sergeant sucht Stroh in seinen Schuhen. Nichts! Und in den Haaren? [amused] Nur ein alter Keks. [stern] „Heute Abend noch mal!“ Bis dahin schleppt Tom schwere Säcke. Abends, klack: wieder zu klein! [stern] „Morgen früh ist deine letzte Chance!“ [serious] Wegen so wenig flogen vor rund dreihundert Jahren wirklich Soldaten raus! Das schrieb ein englischer Pfarrer auf. Tom lässt sich lang ziehen. [amused] Länger wird nur die Hose. Der Sergeant wittert Betrug: [angry] „Nachts verstellt einer mein Messbrett!“ [whispers] Also bewacht er es. Im Stehen. Bis es hell wird! [excited] Dann kommt Tom. Klack! Passt schon wieder! „Suppe, bitte!“ [angry] „Das Brett spinnt!“ Der Sergeant stellt sich selbst darunter. [proud] „Ich passe jeden Morgen!“ Klack! [surprised] Zu klein! [curious] Fliegt er jetzt selbst raus? Warum schrumpft er? In deinem Rücken sitzen weiche Polster. Im Stehen drückt dein Gewicht etwas Wasser heraus. Im Liegen saugen sie sich wieder voll. Tom hat gelegen. [amused] Der Sergeant nicht! [whispers] Heimlich geht er auf die Zehenspitzen. [mischievously] Da grinst Tom: „Fersen runter!“",
+  "hook_text": "Abends klein, morgens groß",
+  "erstes_bild": "Mitten in der Bewegung: Tom steht unter dem hölzernen Messbrett, wackelt auf den Zehenspitzen, macht den Hals lang und hält mit dicken Backen die Luft an. Neben ihm reißt der Sergeant mit dem riesigen Hut den Mund auf und zeigt auf Toms Fersen. Warmes Abendlicht. Vorschaubild-Idee 2, Mittelpunkt: Nur Tom in seiner sonnengelben Weste ist kräftig farbig, Raum und Leute dahinter sind graublau und matt.",
+  "schleife": "Schluss und Anfang sind dasselbe Bild mit vertauschten Rollen: gleiche Kamera, gleiches Messbrett. Zuletzt wackelt der Sergeant ohne Hut und Stiefel auf den Zehenspitzen und hält die Luft an, und Tom zeigt mit dem riesigen Hut auf dem Kopf auf seine Fersen. Toms „Fersen runter!“ geht direkt in das gebrüllte „Fersen runter!“ vom Anfang über. Der Schnitt sitzt in dem Moment, in dem das Brett gerade losrutscht.",
+  "titel": "Dieser Rekrut ist abends zu klein und morgens groß genug",
+  "beschreibung": "Tom, der Sergeant und die ganze Kaserne sind erfunden, auch alle Gespräche. Der Kern ist echt: 1724 erschien in den Philosophical Transactions, der Zeitschrift der Royal Society in London, ein Brief des Pfarrers Joseph Wasse aus Aynho. Er schrieb von Soldaten, die entlassen wurden, weil sie knapp unter dem Mindestmaß lagen, und davon, dass Menschen morgens größer sind als abends. Er erzählte es einem Offizier, und das bewahrte nach seinen Worten einige vor der Entlassung. Der Hauptgrund nach heutigem Wissen: Die Bandscheiben im Rücken geben unter Last etwas Wasser ab und nehmen es im Liegen wieder auf. Meist geht es um ein bis zwei Zentimeter. Auch zur Nachtwache gibt es etwas: In einer Studie von 1985 waren Männer mit Schlafentzug kleiner, in der nächsten Nacht mit Schlaf holten sie den Verlust wieder auf. #Geschichte #Körper #Fakten #Shorts",
+  "kommentar": "Mach heute Abend einen Bleistiftstrich am Türrahmen und morgen direkt nach dem Aufstehen noch einen. Wie viel liegt bei dir dazwischen?",
+  "tags": [
+   "Geschichte",
+   "Körper",
+   "Körpergröße",
+   "Bandscheiben",
+   "Rücken",
+   "Schlaf",
+   "Wissen",
+   "kurios",
+   "Fakten",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Tom, der Rekrut (erfunden)",
+    "aussehen": "Etwa zwanzig, schlank und drahtig, eher klein. Honigblondes glattes Haar, zu einem kurzen Zopf mit Lederband gebunden. Leicht gebräunte warme Haut, graugrüne wache Augen mit Lichtpunkt, Kinngrübchen, schiefes freches Grinsen. Cremefarbenes Leinenhemd mit Ärmeln bis zum Handgelenk, sonnengelbe Weste, braune Kniehose, graue Strümpfe, flache Schnallenschuhe. Gemessen wird er immer in Strümpfen. Ab der Zieh-Szene hängt die Hose sichtbar länger herunter und bleibt bis zum Schluss so.",
+    "rolle": "Hauptfigur. Frech, verfressen, gibt nie auf. Schummelt am Anfang wirklich mit den Zehenspitzen, weiß aber selbst nicht, warum er morgens passt."
+   },
+   {
+    "name": "Der Sergeant (erfunden)",
+    "aussehen": "Mitte vierzig, breitschultrig, gepflegt, lange gerade Nase, kräftiges Kinn, pechschwarzes Haar im Nackenzopf mit blauer Schleife, dichte schwarze Brauen, dunkelbraune Augen. Langer taubenblauer Fantasierock mit Messingknöpfen, ohne Wappen und Abzeichen, weiße Halsbinde, hohe Stiefel mit auffällig dicken Absätzen, sehr hoher schwarzer Hut mit weißer Feder. Steht im Messraum fast immer auf einer flachen Holzkiste. Ohne Kiste, Hut und Stiefel ist er genauso klein wie Tom. Keine Waffe.",
+    "rolle": "Hauptfigur und Gegenspieler. Laut, eitel, misstrauisch. Misst sich selbst jeden Morgen und ist stolz darauf. Mit seiner Nachtwache macht er sich zu klein und fällt unter die eigene Regel."
+   },
+   {
+    "name": "Der Pfarrer",
+    "aussehen": "Frei erfundene Comicfigur, keine Ähnlichkeit mit Joseph Wasse. Um die fünfzig, schmal, rosige helle Haut, silbergraue kinnlange Locken, kleine runde Brille, neugierige blaue Augen, schwarzer Talar mit zwei weißen Stoffstreifen am Hals, Notizbuch und Federkiel.",
+    "rolle": "Nebenfigur. Sitzt schon ab dem ersten Bild unscharf am Fenster und schreibt mit. Greift nie ein, staunt nur. Steht für den echten Bericht von 1724."
+   },
+   {
+    "name": "Zwei Kameraden (Statisten)",
+    "aussehen": "Ein großer junger Mann mit dunkler Haut und kurzen schwarzen Locken in grünem Wams, ein rundlicher mit kastanienbraunem Lockenkopf in rostrotem Wams. Einfache Leinenhemden, keine Waffen.",
+    "rolle": "Schleppen Säcke, ziehen an Toms Hosenbeinen, reichen die Suppe und staunen stellvertretend für den Zuschauer."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Fersen runter!“, brüllt der Sergeant.",
+    "bild": "Messraum im Abendlicht. Tom wackelt in Strümpfen unter dem Messbrett auf den Zehenspitzen und hält die Luft an. Der Sergeant beugt sich ins Bild und zeigt nach unten auf Toms Fersen, seine Hutfeder zittert. Hinten am Fenster schreibt unscharf der Pfarrer. ZEICHEN: @alis.clips_22 mit 22 darunter, eingebrannt in eine Vorratskiste auf dem Regal direkt hinter den beiden, knapp neben der Bildmitte.",
+    "kamera": "Nah auf Toms verkniffenes Gesicht, in einer Sekunde zurück, bis beide zu sehen sind",
+    "ton": "Dielen knarren, gebrüllter Satz, Musik setzt sofort ein"
+   },
+   {
+    "satz": "Tom plumpst von den Zehenspitzen, und das Messbrett knallt auf seinen Kopf.",
+    "bild": "Toms Fersen klappen auf die Dielen. Das Brett klemmt noch einen Wimpernschlag oben am Pfosten, dann rutscht es herunter und landet mit einem Hopser auf seinen Haaren. Tom kneift ein Auge zu. Komisch, nicht schmerzhaft.",
+    "kamera": "Kurz auf die Fersen, dann mit dem Brett von oben nach unten bis zu Toms Gesicht",
+    "ton": "Zwei Fersen auf Holz, Holz rutscht, trockenes Klack, kleines Boing"
+   },
+   {
+    "satz": "Zu klein! Nur ein Fingerbreit fehlt.",
+    "bild": "Am Pfosten ist ein dicker roter Strich, der Zeiger des Bretts steht darunter. Der Sergeant legt genau einen Finger in die Lücke, er passt haargenau. Tom schielt nach oben. Neben dem roten Strich sieht man unauffällig eine Reihe kleiner Kreidestriche auf gleicher Höhe, sie werden später wichtig.",
+    "kamera": "Groß auf Strich, Zeiger und Finger im oberen Bilddrittel, Toms Augen darunter. Diese Einstellung kommt bei jeder Messung wieder",
+    "ton": "Finger tippt auf Holz"
+   },
+   {
+    "satz": "„Wer zu klein ist, fliegt raus!“",
+    "bild": "Der Sergeant steht breitbeinig auf seiner flachen Kiste und klopft auf eine Tafel an der Wand. Darauf nur eine gemalte Regel: kleines Männchen unter rotem Strich, Pfeil zur Tür. ZEICHEN: @alis.clips_22 mit 22 als Schablonenschrift vorn auf der flachen Kiste. Die Kamera steht so tief, dass es über den Untertiteln liegt.",
+    "kamera": "Von unten nach oben, der hohe Hut stößt fast an die Balken",
+    "ton": "Klopfen auf Holztafel, wütendes Schnauben"
+   },
+   {
+    "satz": "Dabei will Tom nur Soldat werden, weil es Suppe gibt!",
+    "bild": "Tom wird am Kragen zur Tür geschoben, seine Schuhe in der Hand. Im Vorbeigehen schnuppert er sehnsüchtig am dampfenden Suppenkessel neben dem Kamin und streckt den Hals danach, bis der Sergeant die Tür hinter ihm zuzieht.",
+    "kamera": "Seitlich mitfahrend, der Kessel zieht groß im Vordergrund vorbei",
+    "ton": "Suppe blubbert, Schnuppern, Tür fällt zu"
+   },
+   {
+    "satz": "Am nächsten Morgen steht er wieder da.",
+    "bild": "Goldenes Morgenlicht, ein Huhn läuft durch den Hof. Tom steht gähnend vor der Tür, Strohhalme an der Weste. Hinter ihm sieht man durch das offene Stalltor die platt gelegene Kuhle im Stroh. Der Sergeant öffnet mit der Hand am Griff und erstarrt, in der anderen Hand hält er noch ein Stück Kreide. ZEICHEN: @alis.clips_22 mit 22 in die Holztür geschnitzt, in Brusthöhe neben Tom.",
+    "kamera": "Über die Schulter des Sergeanten durch die aufgehende Tür auf Toms Grinsen",
+    "ton": "Huhn gackert, Vögel, Tür knarrt auf"
+   },
+   {
+    "satz": "Klack! Passt! Über Nacht gewachsen?",
+    "bild": "Das Brett landet auf Toms Kopf, die Fersen stehen flach. Der Zeiger liegt genau auf dem roten Strich. Der Sergeant sucht mit dem Finger die Lücke von gestern und findet keine. Hinten hebt der Pfarrer den Kopf.",
+    "kamera": "Dieselbe Großaufnahme wie am Vorabend, nur im Morgenlicht, dann Schwenk auf die riesigen Augen des Sergeanten",
+    "ton": "Klack, helles Ding, kurze Stille"
+   },
+   {
+    "satz": "„Du schummelst!“ Der Sergeant sucht Stroh in seinen Schuhen. Nichts!",
+    "bild": "Tom steht in Strümpfen da. Der Sergeant schüttelt einen von Toms Schuhen aus, schaut mit einem Auge hinein und zuckt vom Geruch zurück. Aus dem Schuh fällt gar nichts.",
+    "kamera": "Aus dem Schuh heraus auf das eine große Auge, dann Schnitt nach vorn auf beide",
+    "ton": "Schuh klopft, angewidertes Schnauben"
+   },
+   {
+    "satz": "Und in den Haaren? Nur ein alter Keks.",
+    "bild": "Der Sergeant wühlt in Toms Zopf und zieht einen harten runden Keks heraus. Tom strahlt, nimmt ihn und beißt sofort ab.",
+    "kamera": "Nah auf beide Gesichter, der Keks genau in der Mitte zwischen ihnen",
+    "ton": "Haare rascheln, Plopp, Keks kracht"
+   },
+   {
+    "satz": "„Heute Abend noch mal!“",
+    "bild": "Der Sergeant zeigt mit gestrecktem Arm durch die offene Tür in den Hof. Tom verschluckt sich am Keks, der Pfarrer schreibt schneller.",
+    "kamera": "Schnelle Fahrt auf das Gesicht des Sergeanten",
+    "ton": "Stoff schnalzt, Feder kratzt"
+   },
+   {
+    "satz": "Bis dahin schleppt Tom schwere Säcke.",
+    "bild": "Hof am Mittag. Tom trägt einen Mehlsack auf der Schulter, bei jedem Schritt staubt es. Neben ihm laufen die zwei Kameraden. Die Sonne wandert, der Sackstapel wächst, Tom geht immer krummer. ZEICHEN: @alis.clips_22 mit 22 als Mühlenstempel auf dem vordersten Sack, knapp neben der Bildmitte.",
+    "kamera": "Mitfahrt auf Brusthöhe, die Schatten werden in einer weichen Fahrt lang",
+    "ton": "Schwere Schritte auf Stein, Säcke plumpsen, Keuchen"
+   },
+   {
+    "satz": "Abends, klack: wieder zu klein!",
+    "bild": "Rotes Abendlicht. Der Zeiger steht wieder genau einen Finger unter dem Strich. Der Sergeant hüpft vor Freude auf seiner Kiste, sein Finger passt wieder in die Lücke.",
+    "kamera": "Dieselbe Großaufnahme zum dritten Mal, dann auf Toms fassungsloses Gesicht",
+    "ton": "Klack, triumphierendes tiefes Lachen"
+   },
+   {
+    "satz": "„Morgen früh ist deine letzte Chance!“",
+    "bild": "Der Sergeant stellt Toms kleines Bündel schon neben die Tür und tippt auf die Regeltafel mit dem Pfeil. Tom schluckt.",
+    "kamera": "Vom Bündel hoch zu Tom, hinter ihm der Sergeant und die Tafel",
+    "ton": "Ein tiefer Trommelschlag, Schlucken"
+   },
+   {
+    "satz": "Wegen so wenig flogen vor rund dreihundert Jahren wirklich Soldaten raus!",
+    "bild": "Reißschwenk zum Tisch am Fenster. Jetzt wird das Blatt scharf, an dem der Pfarrer die ganze Zeit sitzt. Seine Feder zeichnet drei schlichte Männchen, die knapp unter einem Strich stehen, danach einen Pfeil zu einer Tür. Die Linien entstehen nur unter der Spitze.",
+    "kamera": "Reißschwenk, dann über seine Schulter auf das Blatt, höchstens 45 Grad, Zeichnung im oberen Bildteil",
+    "ton": "Wischen, Feder kratzt auf Papier"
+   },
+   {
+    "satz": "Das schrieb ein englischer Pfarrer auf.",
+    "bild": "Der Pfarrer schaut vom Blatt auf, schiebt die Brille hoch und blickt nachdenklich zu Tom, der hinten mit seinem Bündel hinausschleicht. Er tunkt die Feder ein und schreibt weiter.",
+    "kamera": "Vom Blatt hoch auf sein Gesicht, Tom klein im Hintergrund",
+    "ton": "Feder kratzt, Musik kurz ruhiger"
+   },
+   {
+    "satz": "Tom lässt sich lang ziehen. Länger wird nur die Hose.",
+    "bild": "Stall mit Strohlager, Kerzenlicht. Tom liegt im Stroh und hält sich locker an einem Holzpfosten fest. Die zwei Kameraden ziehen nur an den Hosenbeinen. Der Stoff dehnt sich wie Gummi, Tom bleibt gleich lang. Er steht auf, und die Hosenbeine schlackern über die Schuhe. ZEICHEN: @alis.clips_22 mit 22 auf dem Holzfass direkt hinter Tom, nahe der Bildmitte.",
+    "kamera": "Seitlich weit, beim Aufstehen von den Hosenbeinen hoch zu Toms ratlosem Blick",
+    "ton": "Stoff ächzt und dehnt sich, Quietschen, kleines Boing"
+   },
+   {
+    "satz": "Der Sergeant wittert Betrug: „Nachts verstellt einer mein Messbrett!“",
+    "bild": "Im Messraum rüttelt der Sergeant am Pfosten, schaut dahinter und schnüffelt sogar daran. Dann blickt er misstrauisch in alle Ecken. ZEICHEN: @alis.clips_22 mit 22 auf der Vorratskiste im Regal dahinter, dieselbe wie im ersten Bild.",
+    "kamera": "Halbnah mitdrehend um den Pfosten herum",
+    "ton": "Holz rüttelt, wütendes Schnauben"
+   },
+   {
+    "satz": "Also bewacht er es. Im Stehen. Bis es hell wird!",
+    "bild": "Nacht, Mondlicht. Der Sergeant steht kerzengerade mit Hut neben dem Pfosten, angelehnt ist er nicht, die Augen mit Mühe offen, sein Hut sinkt immer tiefer. Neben ihm brennt eine Kerze zum Stummel herunter. Dazwischen ein kurzer Schnitt auf Tom, der ausgestreckt im Stroh schnarcht. Zurück beim Sergeanten wird das Fenster von Dunkelblau zu Rosa. ZEICHEN: @alis.clips_22 mit 22 auf der Wolldecke über Toms Beinen, nahe der Bildmitte.",
+    "kamera": "Langsame Fahrt auf den müden Sergeanten, Zwischenschnitt von schräg oben auf Tom, zurück",
+    "ton": "Grillen, Schnarchen von nebenan, Uhr tickt, beim Hellwerden die ersten Vögel"
+   },
+   {
+    "satz": "Dann kommt Tom. Klack! Passt schon wieder! „Suppe, bitte!“",
+    "bild": "Tom kommt frisch aus dem Stroh herein, die zu langen Hosenbeine flattern. Schuhe aus, darunter gestellt, Klack: Der Zeiger liegt genau auf dem roten Strich. Ein Kamerad schöpft am Kessel und drückt ihm sofort eine dampfende Schüssel in die linke Hand.",
+    "kamera": "Mit Tom hinein, die Großaufnahme auf Strich und Zeiger, dann auf Tom und die Schüssel",
+    "ton": "Tür auf, leichte Schritte, Klack, helles Ding, kurzer Jubel"
+   },
+   {
+    "satz": "„Das Brett spinnt!“ Der Sergeant stellt sich selbst darunter.",
+    "bild": "Der Sergeant steigt von seiner Kiste und wird gleich ein Stück kleiner. Den riesigen Hut stülpt er Tom auf den Kopf, dann zieht er die Stiefel mit den dicken Absätzen aus. Jedes Mal schrumpft er weiter, bis er Tom gerade in die Augen schaut. ZEICHEN: @alis.clips_22 mit 22 auf der leeren flachen Kiste, auf der er bis eben stand, neben ihm im Bild.",
+    "kamera": "Halbtotale auf Augenhöhe, fest auf beiden nebeneinander, leichte Fahrt nach vorn",
+    "ton": "Absatz auf Holz, Hut ab, zwei Stiefel plumpsen"
+   },
+   {
+    "satz": "„Ich passe jeden Morgen!“",
+    "bild": "Der Sergeant stellt sich in Strümpfen an den Pfosten und tippt stolz auf die Reihe kleiner Kreidestriche, die alle genau auf Höhe des roten Strichs sitzen. Neben jedem ist ein winziger Hut gemalt. Er drückt die Brust heraus, unter seinen Augen sind müde Ringe.",
+    "kamera": "Nah auf Finger und Kreidestriche, dann auf sein siegessicheres Gesicht",
+    "ton": "Finger tippt auf Holz, stolzes Schnauben"
+   },
+   {
+    "satz": "Klack! Zu klein!",
+    "bild": "Tom lässt mit der rechten Hand das Brett herunter. Der Zeiger steht einen Finger unter dem roten Strich und unter allen Kreidestrichen, genau wie abends bei Tom. Tom legt seinen eigenen Finger in die Lücke. Der Blick des Sergeanten wandert langsam zur Regeltafel mit dem Pfeil zur Tür.",
+    "kamera": "Dieselbe Großaufnahme wie am Anfang, dann hart auf die entsetzten Augen des Sergeanten. Kein Zeichen in diesem Bild",
+    "ton": "Klack, dann völlige Stille, ein Löffel klirrt"
+   },
+   {
+    "satz": "Fliegt er jetzt selbst raus? Warum schrumpft er? In deinem Rücken sitzen weiche Polster. Im Stehen drückt dein Gewicht etwas Wasser heraus.",
+    "bild": "Schnitt auf ein großes, freundliches Modell: drei helle Wirbel übereinander, dazwischen zwei runde blaue Polster. Von oben sinkt das Gewicht herunter, die Polster werden flacher, feine Tröpfchen treten seitlich aus und laufen nach unten. Sauber und ohne Blut.",
+    "kamera": "Kurze Fahrt auf den Rücken des Sergeanten, dann weicher Übergang ins Modell, alles im oberen Bildteil",
+    "ton": "Weiches Einsaugen beim Hineinfahren, Schwamm wird gedrückt, Tropfen"
+   },
+   {
+    "satz": "Im Liegen saugen sie sich wieder voll.",
+    "bild": "Dasselbe Modell kippt in die Waagerechte. Die Tröpfchen wandern zurück, die Polster werden prall und schieben die Wirbel ein wenig auseinander.",
+    "kamera": "Kamera hält ruhig, nur das Modell kippt",
+    "ton": "Sanftes Gluckern, zufriedenes Ausatmen"
+   },
+   {
+    "satz": "Tom hat gelegen. Der Sergeant nicht!",
+    "bild": "Zwei Bilder nebeneinander: links Tom schlafend im Stroh, daneben sein pralles blaues Polster. Beim zweiten Satz rechts der Sergeant bei der Nachtwache, daneben sein flaches Polster.",
+    "kamera": "Ruhiger Zweierblick, beide Polster gleichzeitig sichtbar",
+    "ton": "Schnarchen links, trockenes Quietschen rechts"
+   },
+   {
+    "satz": "Heimlich geht er auf die Zehenspitzen. Da grinst Tom: „Fersen runter!“",
+    "bild": "Der Sergeant pfeift unschuldig, seine Strumpffersen heben sich langsam, der Zeiger wandert am roten Strich vorbei nach oben. Tom beugt sich ins Bild, hat den riesigen Hut auf und die Suppenschüssel in der linken Hand und zeigt mit der rechten auf die Fersen. Genau die Haltung aus Bild 1 mit vertauschten Rollen, die Fersen sinken, das Brett rutscht gerade los. Kein neues Zeichen, das am Regal vom Anfang bleibt nur klein im Hintergrund.",
+    "kamera": "Kurz auf die Fersen, dann exakt die Einstellung von Bild 1 mit derselben Rückfahrt",
+    "ton": "Dielen knarren leise, Musik kommt zurück, Brett beginnt zu rutschen, nahtlos in den Anfang"
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_1",
+   "alltag-diele_knarrt",
+   "effekt-holz_treffer",
+   "alltag-holzklotz",
+   "effekt-boing",
+   "mensch-schnauben_wut",
+   "mensch-schnauben_wut_2",
+   "neu-blubbern_darm",
+   "alltag-kind_schnuppert",
+   "alltag-tuer_zu",
+   "effekt-creak",
+   "neu-huhn",
+   "raum-voegel_garten",
+   "effekt-ding",
+   "neu-holz_klopf",
+   "alltag-stoff_jacke",
+   "effekt-plopp",
+   "alltag-keks_bricht",
+   "alltag-stift_schreibt",
+   "alltag-schritte_stein",
+   "effekt-thud",
+   "neu-mann_lacht_tief",
+   "effekt-trommel",
+   "horror-schluck_tief_1",
+   "neu-seil_ziehen",
+   "effekt-squeak",
+   "alltag-kerzen_flackern",
+   "effekt-whoosh2",
+   "alltag-ruetteln",
+   "raum-grillen_nacht",
+   "effekt-snore",
+   "alltag-uhr_tickt",
+   "alltag-loeffel_ab",
+   "alltag-ablegen_weich",
+   "effekt-whoosh_sanft",
+   "neu-stoff_auswringen",
+   "effekt-drip",
+   "mensch-aufatmen_mann",
+   "NEU: Holzbrett rutscht an einem Holzpfosten herunter und schlägt trocken an, kurzes klares Klack, etwa 1 Sekunde",
+   "NEU: Schwerer Mehlsack plumpst auf einen Sackstapel, dumpf mit feinem Staub",
+   "NEU: Zwei Lederstiefel fallen nacheinander auf Holzdielen",
+   "NEU: Kurzer fröhlicher Jubel von zwei Männern in einem kleinen Holzraum",
+   "NEU: Mann pfeift unschuldig zwei leise Töne"
+  ],
+  "quellen": [
+   "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-103746/",
+   "https://scilit.com/publications/b5de0533ca40c3ac2647cc153edf702e",
+   "https://makingscience.royalsociety.org/items/el_w3_138",
+   "https://makingscience.royalsociety.org/items/clp_14ii_19/letter-some-remarks-upon-the-observation-mentioned-in-the-foregoing-letter-from-william-beckett-to-the-royal-society",
+   "https://link.springer.com/article/10.1007/BF01964792",
+   "https://scilit.com/publications/e20d1caff7572c176d8e06df83ddb091",
+   "https://pubmed.ncbi.nlm.nih.gov/19937492/",
+   "https://pubmed.ncbi.nlm.nih.gov/12546302/",
+   "https://pubmed.ncbi.nlm.nih.gov/10332795/",
+   "https://archive.rsna.org/2003/3103199.html",
+   "https://scienceblog.com/measurably-taller-wake-go-bed-lose-again-nightfall/"
+  ],
+  "belege": [
+   {
+    "aussage": "Vor rund dreihundert Jahren flogen wirklich Soldaten raus, weil ein kleines Stück fehlte. Das schrieb ein englischer Pfarrer auf.",
+    "quelle": "Joseph Wasse, Rektor von Aynho in Northamptonshire, Brief an Dr. Mead, Philosophical Transactions Band 33, Nr. 383, Seiten 87 bis 88, 1724. Zwei Suchläufe gaben aus der Textfassung auf jimclifford.ca wörtlich wieder: „Several Soldiers discharged for being a little under the Standard“. Titel, Band und Seiten zusätzlich bei scilit, der Briefwechsel im Katalog der Royal Society. Ganze Seite hier gesperrt"
+   },
+   {
+    "aussage": "Wasse erzählte einem Offizier davon, und das bewahrte einige vor der Entlassung (nur Beschreibung).",
+    "quelle": "Wörtlicher Suchauszug derselben Textfassung: „I mentioned it to an Officer, and thereby kept some Persons from being turn'd out of the Service“"
+   },
+   {
+    "aussage": "Menschen sind morgens größer als abends, ein Fingerbreit ist glaubwürdig.",
+    "quelle": "Wasse nennt laut Suchauszug fast einen Zoll. Kurzfassung der RSNA 2003: etwa 17 Millimeter. Populäre Darstellungen nennen ein bis zwei Zentimeter. Alles aus Suchauszügen"
+   },
+   {
+    "aussage": "Im Stehen drückt das Gewicht etwas Wasser aus den Polstern im Rücken, im Liegen nehmen sie es wieder auf.",
+    "quelle": "Suchauszüge: PubMed 19937492 (Last am Tag presst Flüssigkeit aus den Bandscheiben, bei geringer Last strömt sie zurück), PubMed 12546302 (MRT: Bandscheiben nach einer Nacht im Bett rund 10,6 Prozent größer), PubMed 10332795 (Volumen steigt nach Ende der Belastung)"
+   },
+   {
+    "aussage": "Der Sergeant ist nach einer Nacht im Stehen nicht wieder größer geworden.",
+    "quelle": "Jazwinska und Adam, Experientia 41, 1985, Seiten 1533 bis 1535, Kurzfassung im Suchauszug: Schlafentzug ging mit geringerer Körpergröße einher, der Verlust war nach der ersten Erholungsnacht aufgeholt, der Tagesrhythmus hängt vom Liegen ab und nicht von einer inneren Uhr. Der Sergeant selbst ist gespielt"
+   },
+   {
+    "aussage": "Schwere Säcke zu schleppen passt dazu, dass Tom abends wieder kleiner ist.",
+    "quelle": "Folgt aus dem Mechanismus der Belastung (PubMed 19937492). Der Film behauptet nicht, dass die Säcke allein schuld sind"
+   }
+  ],
+  "offen": "1. Der Originalbrief von 1724 war nicht selbst zu öffnen (jimclifford.ca gesperrt). Die Soldaten-Stelle steht aber in zwei getrennten Suchläufen wörtlich gleich im Auszug derselben Textfassung. Eine unabhängige zweite Quelle zu den Soldaten wurde nicht gefunden, deshalb nennt der Film ausdrücklich den Pfarrer als Quelle. 2. Von der Studie zum Schlafentzug (1985) liegt nur die Kurzfassung vor. Ob die Männer dabei standen oder saßen und wie viele es waren, ist nicht bekannt. 3. Wasse nennt fast einen Zoll, heutige Angaben liegen meist bei ein bis zwei Zentimetern, darum keine genaue Zahl im Film. 4. Ein großer Teil des Unterschieds geht laut Suchauszug in der ersten Zeit nach dem Aufstehen verloren. Tom muss im Bild also frisch aus dem Stroh kommen. 5. Geändert gegenüber der ersten Fassung: Der Satz „Morgens sind Menschen größer als abends“ verriet die Lösung in der Mitte und ist raus. „Latte“ heißt jetzt „Messbrett“, weil das Wort zusammen mit „morgens“ zweideutig ist. Neu ist „Ich passe jeden Morgen!“, sonst könnte der Sergeant einfach immer zu klein gewesen sein. 6. Das Aussehen der Figuren in 61, 63 und 64 war nicht bekannt, bitte vor dem Bauen abgleichen. 7. 199 Wörter ergeben etwa 71 Sekunden. Wird es zu lang, zuerst „Tom lässt sich lang ziehen. Länger wird nur die Hose.“ streichen, dann bleibt die Hose im ganzen Film normal.",
+  "aenderungen": [
+   {
+    "alt": "Dabei will Tom bloß die warme Suppe!",
+    "neu": "Dabei will Tom nur Soldat werden, weil es Suppe gibt!"
+   },
+   {
+    "alt": "Vor rund dreihundert Jahren flogen wirklich Soldaten raus, weil ein kleines Stück fehlte.",
+    "neu": "Wegen so wenig flogen vor rund dreihundert Jahren wirklich Soldaten raus!"
+   },
+   {
+    "alt": "Warum? In deinem Rücken sitzen weiche Polster.",
+    "neu": "Fliegt er jetzt selbst raus? Warum schrumpft er? In deinem Rücken sitzen weiche Polster."
+   }
+  ]
+ },
+ "63-ausgetauschter-fremder": {
+  "kanal": "Die Psyche",
+  "vier_saetze": {
+   "neu": "Man kann mitten im Gespräch den Menschen gegenüber austauschen, und etwa die Hälfte erklärt einfach weiter den Weg.",
+   "irrtum": "Alle glauben: So etwas merke ich sofort, nur andere fallen darauf rein. Gustav fällt rein, Mila lacht ihn aus und fällt selbst rein, und wer im Film über beide lacht, ist als Nächster dran.",
+   "uhr": "Die Tür kommt dreimal durchs Bild, und jedes Mal erwischt sie jemanden: erst Gustav, dann heimlich den Zuschauer, dann Mila. Ab der Mitte läuft die offene Frage mit: Was haben Mila und du übersehen?",
+   "beweis": "Der Beweis steckt im Film selbst: Auf der Bank saß am Anfang ein Mann mit Hut, seit der zweiten Tür sitzt dort eine Oma. Getauscht wurde genau bei dem Satz „Jetzt pass genau auf!“. Man kann zurückspulen und nachsehen. Dazu der echte Versuch von Simons und Levin, veröffentlicht 1998."
+  },
+  "muster": "Vorbild: Kasse (Die Psyche, TikTok 206.286, Alltagstrick) | Muster: 1. Sekunde 0 bis 3 platzt etwas mitten in eine Alltagsszene, 2. offene Frage: Merkt er das wirklich nicht? 3. ab der Mitte eine zweite offene Frage: Was habe ich übersehen? 4. Wendung rund 7 Sekunden vor Schluss trifft den Zuschauer selbst, 5. gut 70 Sekunden, Titel nennt nur die verrückte Lage | neu: Thema, Figuren, Ort, Wendung (wer lacht, ist als Nächster dran, am Ende du), erster Satz, Titel (6 von 6 neu). Niemand hatte die ganze Zeit recht.",
+  "geschichte": "Gustav merkt nicht, dass hinter einer Tür sein Gesprächspartner ausgetauscht wurde. Studentin Mila lacht ihn aus, besteht die erste Tür und fällt bei der nächsten selbst herein, ausgerechnet während sie über Gustav lästert. Am Ende hat auch der lachende Zuschauer etwas verpasst: Auf der Bank dahinter sitzt längst jemand anderes, getauscht genau in dem Moment, als der Erzähler sagte, man solle gut aufpassen.",
+  "skript": "„Vorsicht, Tür!“ Zwei Männer tragen eine Tür mitten durch Gustavs Gespräch. Dahinter steht plötzlich ein anderer Mann! Andere Jacke, andere Haare, andere Stimme! Und Gustav? Erklärt einfach weiter! Merkt er das wirklich nicht? „Am Brunnen links!“ Studentin Mila prustet los. „Wie blöd kann man sein? Versucht das mal bei mir!“ Ein Fremder fragt nach dem Bahnhof. Da kommt die Tür! Jetzt pass genau auf! „Halt! Du bist ein anderer!“ Erwischt! Etwas hat sie trotzdem übersehen. Du vielleicht auch. Den Trick haben Forscher wirklich getestet. Etwa die Hälfte merkte nichts! Wer es merkte, war jung. „Sag ich doch“, grinst Mila. „Nur Opas fallen drauf rein!“ Da setzen die Fremden Bauhelme auf. Schon erklärt Mila einem Bauarbeiter den Weg. Kichernd erzählt sie ihm von Gustav: „Der redet einfach weiter!“ Rums, Tür! Neuer Bauarbeiter. Und Mila? Redet einfach weiter! Auch die Forscher hatten sich so verkleidet. Da merkte es nur noch etwa jeder Dritte! Und diesmal waren alle jung! Viele sahen wohl nur den Bauarbeiter, nicht den Menschen. Da lacht Gustav sie aus. Du auch? Dann sag mal: Wer sitzt hinten auf der Bank? Eine Oma mit Zeitung. Aber am Anfang saß da ein Mann mit Hut! Heimlich ausgetauscht, als ich sagte: „Jetzt pass genau auf!“ Glaubst du nicht? Schau hin!",
+  "stimme": "[urgent] „Vorsicht, Tür!“ Zwei Männer tragen eine Tür mitten durch Gustavs Gespräch. [surprised] Dahinter steht plötzlich ein anderer Mann! Andere Jacke, andere Haare, andere Stimme! [amused] Und Gustav? Erklärt einfach weiter! [curious] Merkt er das wirklich nicht? [cheerfully] „Am Brunnen links!“ [laughing] Studentin Mila prustet los. „Wie blöd kann man sein? Versucht das mal bei mir!“ [mischievously] Ein Fremder fragt nach dem Bahnhof. Da kommt die Tür! [urgent] Jetzt pass genau auf! [excited] „Halt! Du bist ein anderer!“ Erwischt! [whispers] Etwas hat sie trotzdem übersehen. Du vielleicht auch. [curious] Den Trick haben Forscher wirklich getestet. Etwa die Hälfte merkte nichts! Wer es merkte, war jung. [smug] „Sag ich doch“, grinst Mila. „Nur Opas fallen drauf rein!“ [mischievously] Da setzen die Fremden Bauhelme auf. Schon erklärt Mila einem Bauarbeiter den Weg. [giggling] Kichernd erzählt sie ihm von Gustav: „Der redet einfach weiter!“ [excited] Rums, Tür! Neuer Bauarbeiter. [amused] Und Mila? Redet einfach weiter! [curious] Auch die Forscher hatten sich so verkleidet. Da merkte es nur noch etwa jeder Dritte! Und diesmal waren alle jung! [calm] Viele sahen wohl nur den Bauarbeiter, nicht den Menschen. [amused] Da lacht Gustav sie aus. Du auch? [mischievously] Dann sag mal: Wer sitzt hinten auf der Bank? Eine Oma mit Zeitung. [surprised] Aber am Anfang saß da ein Mann mit Hut! [whispers] Heimlich ausgetauscht, als ich sagte: „Jetzt pass genau auf!“ [mischievously] Glaubst du nicht? Schau hin!",
+  "hook_text": "Er merkt es nicht!",
+  "erstes_bild": "Sonniger kleiner Stadtplatz, Kamera A. Gustav steht vorn links, sein Körper zeigt in die Tiefe zum Fremden, sein Gesicht ist im Profil zu sehen, weil er seinem ausgestreckten Arm nachschaut. Eine Armlänge hinter ihm, Bildmitte rechts, steht ein junger blonder Mann im roten Pullover mit Stadtplan, Gesicht zur Kamera. Von rechts schiebt sich eine himmelblaue Haustür quer durchs Bild genau zwischen die beiden, der vordere Träger ruft, die Türkante verdeckt dem Fremden schon das halbe Gesicht (Vorschaubild-Idee Nummer 5, Augen verdeckt). Weiter hinten, oben zwischen den beiden, sitzt ganz nebenbei ein Mann mit dunkelblauem Hut und Zeitung auf einer Bank.",
+  "schleife": "Bei „Glaubst du nicht?“ spult das Bild sichtbar zurück: Die Tür fährt rückwärts hinaus, auf der Bank sitzt wieder der Mann mit Hut, Gustav und der blonde Fremde stehen in der Haltung von Bild 1. Das letzte Bild ist genau der Moment vor Bild 1, dann ruft der Träger wieder „Vorsicht, Tür!“. Wer jetzt auf die Bank schaut, erwischt den Tausch selbst.",
+  "titel": "Sein Gegenüber wird ausgetauscht, und er redet einfach weiter",
+  "beschreibung": "Beim zweiten Ansehen ist es ein anderer Film. Und den Trick mit der Tür gab es wirklich: Daniel Simons und Daniel Levin veröffentlichten den Versuch 1998. An einer Universität in den USA fragte ein Mann Fußgänger nach dem Weg. Dann wurde eine Tür zwischen ihnen durchgetragen, und danach stand ein anderer Mann da. Der Versuch war klein: 15 Leute, 7 merkten den Tausch, alle sieben waren Studierende. Danach fragten dieselben Männer als Bauarbeiter verkleidet 12 junge Leute, da merkten es nur 4. Ob das bei allen Menschen so ist, kann so ein kleiner Versuch nicht sagen. Gustav, Mila und alle Gespräche sind frei erfunden. Quelle: Psychonomic Bulletin & Review, 1998. #Psychologie #Experiment #Shorts",
+  "kommentar": "Ganz ehrlich: Beim wievielten Ansehen hast du es bemerkt? Und wem in deiner Familie würde es nie auffallen?",
+  "tags": [
+   "Psychologie",
+   "Experiment",
+   "Wahrnehmung",
+   "Aufmerksamkeit",
+   "Veränderungsblindheit",
+   "Tür Experiment",
+   "Simons und Levin",
+   "Gehirn",
+   "Test",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Gustav",
+    "aussehen": "Mitte sechzig, groß und aufrecht, gepflegte Glatze, glatt rasiert, kräftige schneeweiße Augenbrauen, helle Haut mit rosigen Wangen, wache blaue Augen mit Lichtpunkt, runde Hornbrille, viele Lachfalten. Senfgelbe Strickjacke, weißes Hemd, moosgrüne Fliege, dunkle Cordhose, braune Schuhe. Beige Stofftasche über der Schulter. Trägt nie einen Hut, damit ihn keiner mit dem Mann auf der Bank verwechselt.",
+    "rolle": "Hauptfigur. Wirkt zuerst wie der Dumme, hilfsbereit, mit großen Gesten. Hatte nicht heimlich recht, er ist nur nicht der Einzige und lacht am Ende mit. Bleibt nach seinem Auftritt am Brunnenrand und schaut zu."
+   },
+   {
+    "name": "Mila, die Studentin",
+    "aussehen": "Anfang zwanzig, sportlich, hübsches herzförmiges Gesicht mit klarer Kieferlinie, helle warme Haut ohne Sommersprossen, langes gewelltes kupferrotes Haar offen über einer Schulter, dunkle Brauen, blaugrüne Augen mit Lichtpunkt, Grübchen im Kinn. Weißes Sommerkleid mit großen grünen Blättern, kurze Jeansjacke, weiße Turnschuhe. Pappbecher mit Eis und Holzlöffel, ab Bild 14 immer in der linken Hand.",
+    "rolle": "Hauptfigur, frech und laut. Lacht Gustav aus, besteht die erste Tür und fällt bei der nächsten selbst herein, während sie über ihn lästert."
+   },
+   {
+    "name": "Die zwei Fremden",
+    "aussehen": "Beide etwa fünfundzwanzig, frei erfunden, ohne Ähnlichkeit mit den echten Forschern, beide mit ähnlich heller Haut. Fremder A: schlank, kleiner, glattes blondes Haar, glatt rasiert, roter Kapuzenpullover, helle Hose, helle Turnschuhe, Stadtplan in der Hand. Fremder B: einen halben Kopf größer, breiter, schwarze Locken, kurzer dunkler Bart, dunkelgrüne Jacke, dunkle Stiefel, der gleiche Stadtplan. Als Bauarbeiter tragen beide weißen Helm und orange Weste über ihrer Kleidung, Gesichter, Größe, Haare und Bart bleiben klar verschieden.",
+    "rolle": "Dritte Hauptrolle als Paar, die Austauscher. Ganz ernst, nur nach dem Tausch grinsen sie kurz."
+   },
+   {
+    "name": "Zwei Türträger (Statisten)",
+    "aussehen": "Zwei Männer in grauen Arbeitsoveralls, vorn ein kräftiger mit dunkelbraunem Schnurrbart, hinten ein schlaksiger junger. Große himmelblaue Haustür mit Messingklinke, aufrecht getragen, etwa 2,10 m hoch und 1,20 m breit, unten eine Handbreit Luft. Beide halten sie an den schmalen Kanten. In allen Szenen auf dem Platz genau dieselbe Tür.",
+    "rolle": "Marschieren stur durch jedes Gespräch."
+   },
+   {
+    "name": "Mann mit Hut (Statist auf der Bank, nur bis zur zweiten Tür)",
+    "aussehen": "Um die fünfzig, dunkelblauer Filzhut, grauer Schnurrbart, helle Haut, petrolblaue Jacke, graue Hose. Hält eine aufgeschlagene Zeitung ohne lesbare Schrift, Gesicht und Hut bleiben darüber sichtbar.",
+    "rolle": "Unauffälliger Hintergrund. Blättert nur um, wird nie erwähnt und von niemandem angesehen."
+   },
+   {
+    "name": "Oma (Statistin auf der Bank, ab der zweiten Tür)",
+    "aussehen": "Um die siebzig, silberner Dutt, kein Hut, rosige Wangen, taubenblaue Strickjacke, langer grauer Rock. Gleiche Zeitung, gleiche Sitzstelle, gleiche Haltung wie der Mann vorher.",
+    "rolle": "Der Tausch, auf den der Zuschauer selbst hereinfällt. Winkt erst nach der Auflösung."
+   },
+   {
+    "name": "Versuchspersonen (Statisten)",
+    "aussehen": "Schlichte Kleidung der späten neunziger Jahre: eine ältere Frau mit Regenmantel, ein junger Mann mit Rucksack, drei Studierende in Türkis, Gelb und Rosa. Die Austauscher dort sind zwei schlichte Männer in Beige und Blau, nicht Fremder A und B.",
+    "rolle": "Zeigen den echten Versuch ohne Worte."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Vorsicht, Tür!“",
+    "bild": "Gustav schaut seinem ausgestreckten Arm nach und erklärt mit großer Geste. Die himmelblaue Tür schiebt sich von rechts genau zwischen ihn und den blonden Fremden A, der vordere Träger ruft. Hinten auf der Bank der Mann mit Hut und Zeitung, scharf genug zu erkennen. Zeichen @die.psyche_22 mit 22 groß auf der Tür.",
+    "kamera": "Kamera A: schräg hinter Gustavs Schulter, er vorn links, Fremder dahinter rechts der Mitte, Bank oben zwischen beiden. Tür läuft quer von rechts nach links",
+    "ton": "Stadtplatz leise, Ruf, Türholz klappert, Schritte auf Pflaster"
+   },
+   {
+    "satz": "Zwei Männer tragen eine Tür mitten durch Gustavs Gespräch.",
+    "bild": "Unter der Türkante hindurch gesehen: Die hellen Turnschuhe von Fremdem A laufen hinter der Tür mit weg, die dunklen Stiefel von Fremdem B, die mit der Tür gekommen sind, bleiben stehen. Gustavs brauner Schuh wippt vorn weiter.",
+    "kamera": "Ganz tief am Boden, fährt mit der Tür mit. Schuhe im oberen Bildteil, Bank nicht im Bild",
+    "ton": "Schuhe trippeln schnell, Stiefel setzt auf, kleines Boing"
+   },
+   {
+    "satz": "Dahinter steht plötzlich ein anderer Mann!",
+    "bild": "Die Tür gleitet links aus dem Bild. Dort steht Fremder B mit schwarzen Locken und grüner Jacke, den gleichen Stadtplan in der Hand, und nickt höflich. Hinten blättert der Mann mit Hut um.",
+    "kamera": "Kamera A, ruckt kurz auf Fremden B",
+    "ton": "Whoosh, Plopp"
+   },
+   {
+    "satz": "Andere Jacke, andere Haare, andere Stimme!",
+    "bild": "Auf jedes Wort ein kurzer Ausschnitt: Jacke grüner Ärmel, Haare schwarze Locken im Wind, Stimme der bärtige Mund brummt tief. Beim letzten schaut links hinter der stehenden Tür der blonde Fremde A im roten Pullover hervor, damit man beide gleichzeitig vergleichen kann.",
+    "kamera": "Drei schnelle Nahaufnahmen, die letzte zieht auf",
+    "ton": "Drei Tupfer im Takt, kurzes tiefes Männerlachen"
+   },
+   {
+    "satz": "Und Gustav? Erklärt einfach weiter!",
+    "bild": "Gustavs Gesicht groß: freundlich, die Hand malt Kurven in die Luft. Er schaut Fremdem B direkt ins Gesicht und redet weiter. Zeichen auf Gustavs Stofftasche.",
+    "kamera": "Nah auf Gustav von vorn, langsame Fahrt heran",
+    "ton": "Musik verspielt, Stoff raschelt"
+   },
+   {
+    "satz": "Merkt er das wirklich nicht? „Am Brunnen links!“",
+    "bild": "Erst stutzt Gustav, beugt sich vor, rückt die Brille zurecht und mustert Fremden B, der die Luft anhält. Dann strahlt er und zeigt zum Brunnen. Fremder B geht erleichtert los. Bank mit Hutmann im Hintergrund frei zu sehen, er kratzt sich am Knie.",
+    "kamera": "Seitlich auf beide Profile, Bank mittig dahinter mit wenig Unschärfe, auf Brunnen weiter Schnitt auf den Platz: Bank links oben, Brunnen rechts",
+    "ton": "Uhr tickt, Mann zieht Luft ein, dann Brunnen plätschert"
+   },
+   {
+    "satz": "Studentin Mila prustet los. „Wie blöd kann man sein? Versucht das mal bei mir!“",
+    "bild": "Mila lehnt am Laternenpfahl und prustet in ihren Eisbecher, ein Klecks landet auf ihrer Nase. Schnitt: Sie hat sich den Klecks abgewischt, stellt den Becher auf den Pfosten, winkt die Träger heran und stellt sich breitbeinig auf Gustavs Platz. Gustav setzt sich an den Brunnenrand rechts und schaut zu. Hinter ihr noch einmal deutlich der Mann mit Hut. Zeichen auf dem Eisbecher.",
+    "kamera": "Nah auf Mila mit kurzem Ruck, dann mit ihr mitfahren bis genau in Kamera A",
+    "ton": "Frau prustet, kleines Platsch, Schritte auf Stein"
+   },
+   {
+    "satz": "Ein Fremder fragt nach dem Bahnhof. Da kommt die Tür!",
+    "bild": "Fremder A hält Mila den Stadtplan hin, sie lässt sein Gesicht nicht aus den Augen. Auf Tür erscheint rechts die himmelblaue Tür mit den Trägern. Der Hutmann sitzt noch frei und gut sichtbar da. Zeichen auf der Tür.",
+    "kamera": "Kamera A, völlig ruhig",
+    "ton": "Papier raschelt, Trommelwirbel steigt, Türholz klappert"
+   },
+   {
+    "satz": "Jetzt pass genau auf!",
+    "bild": "Die Tür zieht durch und verdeckt Fremden A und die ganze Bank vollständig, mindestens eine Sekunde lang genau auf diesen Worten. Nur in dieser Zeit werden Fremder und Banksitzer getauscht. Milas zusammengekniffene Augen im Profil lenken den Blick auf sie. Kein Ton und kein Blick weist auf die Bank hin.",
+    "kamera": "Kamera A, völlig ruhig, damit der Tausch fair ist. Tür nah an der Kamera, dadurch deckt sie die weit entfernte Bank ganz ab",
+    "ton": "Trommelwirbel stoppt auf das letzte Wort, kein Klang für die Bank"
+   },
+   {
+    "satz": "„Halt! Du bist ein anderer!“ Erwischt!",
+    "bild": "Die Tür gibt Fremden B frei. Mila packt den Stadtplan und zeigt mit dem Finger auf ihn, er hebt ertappt die freie Hand. Hinten, frei und scharf zu sehen, sitzt jetzt die Oma mit silbernem Dutt und Zeitung.",
+    "kamera": "Kamera A, dann kurzer Schub auf Mila und Fremden B, die Bank bleibt am Rand im Bild",
+    "ton": "Papier knistert, Ding"
+   },
+   {
+    "satz": "Etwas hat sie trotzdem übersehen. Du vielleicht auch.",
+    "bild": "Mila tanzt einen kleinen Siegestanz mit dem Rücken zur Bank, dahinter blättert die Oma um. Auf Du erstarrt Mila, schaut nach links, nach rechts und dann genau in die Kamera. Nur nicht hinter sich.",
+    "kamera": "Halbtotale mit Bank rechts oben, dann nah auf Milas wandernde Augen",
+    "ton": "Fröhliche Musik setzt ein und hält an, einzelner Vogelpieps"
+   },
+   {
+    "satz": "Den Trick haben Forscher wirklich getestet.",
+    "bild": "Weg vor einem Backsteingebäude, Kleidung der späten Neunziger. Ein Mann in Beige fragt eine ältere Frau im Regenmantel, eine braune Tür geht dazwischen durch, der Mann in Blau steht da. Zeichen auf der Holzkiste mit Werkzeug neben dem Weg, über dem Untertitelband.",
+    "kamera": "Schräg von oben, man sieht den Trick hinter der Tür",
+    "ton": "Reißschwenk, Vögel, Schritte"
+   },
+   {
+    "satz": "Etwa die Hälfte merkte nichts! Wer es merkte, war jung.",
+    "bild": "Zwei Fußgänger nebeneinander, vor jedem steht ein ausgetauschter Mann. Auf Hälfte rückt die ältere Frau ins Licht, die seelenruhig weiter den Weg zeigt. Auf jung wandert das Licht zum jungen Mann mit Rucksack, der erschrocken zurückspringt. Beide bleiben gleichzeitig sichtbar.",
+    "kamera": "Frontal auf beide, langsame Fahrt von links nach rechts",
+    "ton": "Plopp, Mann zieht Luft ein"
+   },
+   {
+    "satz": "„Sag ich doch“, grinst Mila. „Nur Opas fallen drauf rein!“",
+    "bild": "Zurück auf dem Platz: Mila hat ihren Eisbecher wieder in der linken Hand und klopft Gustav am Brunnenrand gönnerhaft auf die Schulter. Er schaut verwirrt durch die Brille. Dahinter die Bank mit der Oma. Zeichen auf dem Eisbecher.",
+    "kamera": "Zweier-Einstellung, Bank zwischen beiden Köpfen",
+    "ton": "Frau lacht leise, Klaps auf Stoff"
+   },
+   {
+    "satz": "Da setzen die Fremden Bauhelme auf.",
+    "bild": "Hinter einem Bauzaun am Rand des Platzes setzen Fremder A und Fremder B nebeneinander weiße Helme auf, orange Westen sind schon zu. Beide Gesichter sind klar verschieden, einer blond und glatt, einer mit Locken und Bart. Sie nicken sich zu. Zeichen auf dem Schild am Bauzaun.",
+    "kamera": "Frontal über den Zaun, kurze Fahrt seitwärts",
+    "ton": "Klettverschluss, Helm klopft, Trommelschlag"
+   },
+   {
+    "satz": "Schon erklärt Mila einem Bauarbeiter den Weg.",
+    "bild": "Fremder A mit Helm hält Mila den Stadtplan hin. Sie zeigt mit dem Eislöffel zum Brunnen und streift nur Helm und Weste mit dem Blick, sein Gesicht sieht sie kaum an.",
+    "kamera": "Kamera A, Bank mit Oma oben zwischen beiden",
+    "ton": "Papier raschelt, Platz leise"
+   },
+   {
+    "satz": "Kichernd erzählt sie ihm von Gustav: „Der redet einfach weiter!“",
+    "bild": "Mila macht Gustavs große Gesten mit dem Löffel nach, kichert und schließt dabei die Augen. Rechts wächst schon die blaue Tür heran. Gustav am Brunnenrand sieht sie kommen und zieht die Augenbrauen hoch.",
+    "kamera": "Nah auf Mila von vorn, Gustav und Tür unscharf dahinter",
+    "ton": "Frau kichert, Türholz klappert näher"
+   },
+   {
+    "satz": "Rums, Tür! Neuer Bauarbeiter. Und Mila? Redet einfach weiter!",
+    "bild": "Die Tür fegt zwischen den beiden durch, Milas Haare wehen. Danach steht dort Fremder B: größer, Bart, schwarze Locken unter dem Helm. Auf Mila wischt sie sich eine Lachträne ab und tippt ihm mit dem Löffelstiel an die Weste. Fremder A lugt mit Helm hinter der Tür hervor, Gustav hält sich die Hand vor den Mund. Zeichen auf der Tür, stärkste Szene.",
+    "kamera": "Schnelle Mitfahrt mit der Tür, hält auf Fremdem B, dann seitlich auf Mila und beide Bauarbeiter gleichzeitig",
+    "ton": "Holzschlag, Whoosh, Boing, Frau lacht"
+   },
+   {
+    "satz": "Auch die Forscher hatten sich so verkleidet.",
+    "bild": "Wieder der Weg vor dem Backsteingebäude: Der Mann in Beige und der Mann in Blau treten in Helm und Weste hinter der braunen Tür hervor, einer links, einer rechts. Eine Studentin in Türkis kommt des Weges.",
+    "kamera": "Reißschwenk vom Platz, dann frontal auf die Tür",
+    "ton": "Reißschwenk, Vögel, Helm klopft"
+   },
+   {
+    "satz": "Da merkte es nur noch etwa jeder Dritte! Und diesmal waren alle jung!",
+    "bild": "Drei Studierende in Türkis, Gelb und Rosa nebeneinander, vor jedem ein frisch getauschter Bauarbeiter. Auf Dritte reißt genau eine die Augen auf, die zwei anderen zeigen weiter den Weg. Auf jung fährt die Kamera an den drei jungen Gesichtern entlang. Kein Zeichen im Bild.",
+    "kamera": "Frontal auf alle drei, dann seitliche Fahrt auf Gesichtshöhe",
+    "ton": "Drei Plopps, einmal Ding"
+   },
+   {
+    "satz": "Viele sahen wohl nur den Bauarbeiter, nicht den Menschen.",
+    "bild": "So sieht Mila ihn: Helm und Weste leuchten bunt, das Gesicht darunter ist nur weich verschwommen. Auf Menschen wird es scharf, und Fremder B grinst sie an. Ihr Löffel bleibt in der Luft stehen und fällt.",
+    "kamera": "Aus Milas Augen, dann Gegenschuss auf ihr Gesicht",
+    "ton": "Musik dünn, Herzschlag, Löffel fällt"
+   },
+   {
+    "satz": "Da lacht Gustav sie aus. Du auch? Dann sag mal: Wer sitzt hinten auf der Bank?",
+    "bild": "Gustav hält sich den Bauch vor Lachen, Mila wird rot. Auf Du drehen sich alle vier, Gustav, Mila und beide Fremden, auf einmal zur Kamera. Auf Bank stehen sie Schulter an Schulter und verdecken sie ganz. Kein Zeichen im Bild.",
+    "kamera": "Nah auf Gustav, zieht auf zur Vierergruppe",
+    "ton": "Mann lacht tief, dann abrupt Stille, Uhr tickt"
+   },
+   {
+    "satz": "Eine Oma mit Zeitung.",
+    "bild": "Die vier treten zur Seite wie ein Vorhang. Dort sitzt die Oma und winkt freundlich über der Zeitung.",
+    "kamera": "Fahrt durch die Lücke auf die Bank",
+    "ton": "Oma lacht leise, Papier raschelt"
+   },
+   {
+    "satz": "Aber am Anfang saß da ein Mann mit Hut!",
+    "bild": "Auf Mann schiebt sich der Bankausschnitt aus Bild 1 daneben: gleiche Bank, gleiche Zeitung, aber der Mann mit dem dunkelblauen Hut. Beide gleich groß und gleichzeitig zu sehen, damit man vergleichen kann. Kein Zeichen beim Beweis.",
+    "kamera": "Geteiltes Bild, beide Hälften über dem Untertitelband, langsame Fahrt heran",
+    "ton": "Schneller Übergang, Ding"
+   },
+   {
+    "satz": "Heimlich ausgetauscht, als ich sagte: „Jetzt pass genau auf!“",
+    "bild": "Derselbe Moment von hinter der Bank: Vorn zieht die blaue Tür an Mila vorbei, der Hutmann schlüpft geduckt von der Bank hinter die Hecke, und die Oma rutscht mit ihrer eigenen Zeitung auf seinen Platz. Auf das letzte Wort sitzt sie, schlägt die Zeitung auf und tut unschuldig.",
+    "kamera": "Gegenrichtung zu Kamera A, von schräg hinter der Bank über die Hecke",
+    "ton": "Trippelschritte, Papier, Trommelwirbel wie vorher ganz leise"
+   },
+   {
+    "satz": "Glaubst du nicht? Schau hin!",
+    "bild": "Das Bild spult sichtbar zurück bis kurz vor Bild 1: Die Tür fährt rückwärts nach rechts hinaus, auf der Bank sitzt wieder der Mann mit Hut, Gustav und der blonde Fremde A stehen in der Haltung vom Anfang. Zeichen nur auf der Tür, wie in Bild 1.",
+    "kamera": "Exakt Kamera A für den nahtlosen Anschluss",
+    "ton": "Kurzes Zurückspulen, dann Stadtplatz und Türholz wie am Anfang"
+   }
+  ],
+  "klaenge": [
+   "raum-einkaufsstrasse",
+   "raum-voegel_garten",
+   "musik-verspielt_1",
+   "musik-verspielt_2",
+   "musik-froehlich_ukulele",
+   "alltag-schritte_stein",
+   "alltag-schritte_stein_2",
+   "horror-schritte_leicht_1",
+   "horror-schritt_absatz_2",
+   "effekt-holz_treffer",
+   "effekt-whoosh_sanft",
+   "effekt-whoosh2",
+   "effekt-boing",
+   "effekt-plopp",
+   "effekt-plopp_2",
+   "effekt-ding",
+   "effekt-splat",
+   "effekt-trommel",
+   "alltag-uhr_tickt",
+   "alltag-papier_leicht",
+   "alltag-papier_schieben",
+   "alltag-stoff_jacke",
+   "neu-klaps_stoff",
+   "neu-faust_kunststoff",
+   "neu-vogel_piep",
+   "neu-zurueckspulen",
+   "mensch-erschrecken_mann",
+   "mensch-erschrecken_mann_2",
+   "mensch-lachen_leise_frau",
+   "mensch-lachen_leise_frau_2",
+   "mensch-lachen_leise_oma",
+   "mensch-lachen_leise_mann_2",
+   "neu-mann_lacht_tief",
+   "mensch-herzschlag_laut",
+   "NEU: junge Frau prustet laut los und lacht, ohne Worte, 1,5 Sekunden",
+   "NEU: hölzerne Haustür wird getragen, Klinke klappert, Schritte dazu, 3 Sekunden",
+   "NEU: kleiner Trommelwirbel, steigt an und stoppt abrupt, 3,5 Sekunden",
+   "NEU: kleiner Steinbrunnen plätschert ruhig, Schleife, 8 Sekunden",
+   "NEU: Klettverschluss einer Warnweste wird zugedrückt, 0,6 Sekunden",
+   "NEU: kleiner Holzlöffel fällt auf Pflasterstein, 0,5 Sekunden"
+  ],
+  "quellen": [
+   "https://link.springer.com/article/10.3758/bf03208840",
+   "https://experts.illinois.edu/en/publications/failure-to-detect-changes-to-people-during-a-real-world-interacti/",
+   "https://www.apa.org/monitor/oct06/eyes",
+   "https://las.illinois.edu/news/2003-10-01/now-you-see-it",
+   "https://scienceblogs.com/mixingmemory/2006/12/14/coolest-experiment-ever",
+   "https://spacedaily.com/s-researchers-stopped-people-to-ask-for-directions-swapped-in-a-different-man-while-a-door-passed-between-them-and-fewer-than-half-noticed-the-person-they-were-talking-to-had-changed/",
+   "https://isle.hanover.edu/isle3/Ch09Attention/Ch09ChangeBlindness.html",
+   "https://mdschulkind.people.amherst.edu/psych233/readingresponse/rrdata/simonslevin.txt",
+   "https://adastra.fit.edu/blog/podcast/214-social-blindness/"
+  ],
+  "belege": [
+   {
+    "aussage": "Ein Fremder fragte Fußgänger nach dem Weg, eine Tür wurde dazwischen durchgetragen, und dahinter wurde der Fremde gegen einen anderen Mann getauscht.",
+    "quelle": "Simons und Levin 1998, Psychonomic Bulletin & Review 5(4), 644 bis 649. Selbst nachgesucht: Zusammenfassung bei Illinois Experts und Springer, dazu APA Monitor (Suchauszüge)"
+   },
+   {
+    "aussage": "Etwa die Hälfte merkte nichts.",
+    "quelle": "Zusammenfassung des Originals: nur die Hälfte bemerkte den Tausch. APA Monitor: fast 50 Prozent bemerkten ihn nicht. Genauer: 7 von 15 bemerkten ihn (Spacedaily, Suchauszug)"
+   },
+   {
+    "aussage": "Andere Jacke, andere Haare, andere Stimme.",
+    "quelle": "Universität Illinois (Now You See It): andere Kleidung, andere Größe und Statur, deutlich andere Stimme. Florida Tech: andere Frisur (Suchauszüge)"
+   },
+   {
+    "aussage": "Wer den Tausch merkte, war jung.",
+    "quelle": "Zwei Suchauszüge: Alle, die es bemerkten, gehörten zur jungen Gruppe, und alle sieben waren Studierende (ScienceBlogs und eine Studienarbeit am Amherst College)"
+   },
+   {
+    "aussage": "Auch die Forscher hatten sich so verkleidet, nämlich als Bauarbeiter, und diesmal waren alle Befragten jung.",
+    "quelle": "Suchauszüge: zweiter Versuch mit denselben Männern als Bauarbeiter, 12 Personen, alle aus der jüngeren Altersgruppe (ScienceBlogs, Amherst College, Spacedaily)"
+   },
+   {
+    "aussage": "Da merkte es nur noch etwa jeder Dritte.",
+    "quelle": "Spacedaily (Suchauszug, zweimal gefunden): Nur 4 von 12 bemerkten den Tausch"
+   },
+   {
+    "aussage": "Viele sahen wohl nur den Bauarbeiter, nicht den Menschen.",
+    "quelle": "Deutung der Forscher, im Text deshalb mit wohl: Menschen aus der eigenen Gruppe schaut man genauer an als Menschen aus einer fremden Gruppe (Zusammenfassung des Originals, ScienceBlogs)"
+   }
+  ],
+  "offen": "Der Kern ist belegt, aber nur über Suchauszüge: Das Original und die Seiten waren hier gesperrt. Sieben normale Suchen, keine ausführliche.\n\nNoch unsicher:\n- 4 von 12 steht nur in einem populären Artikel (Spacedaily). Die alte Begründung mit 33 Prozent war falsch zugeordnet: In meinen Treffern gehören 33 Prozent zu einem anderen Versuch, einem Filmversuch mit 40 Leuten. Die Aussage bleibt trotzdem richtig, weil 4 von 12 ein Drittel ist.\n- Einzelne könnten den Tausch bemerkt und aus Höflichkeit nichts gesagt haben (Einwand bei Spacedaily).\n- Beide Versuche waren sehr klein, das steht in der Beschreibung.\n- Helm und Weste der echten Forscher fand ich in keinem Auszug. Der Text sagt nur, dass sie sich als Bauarbeiter verkleideten.\n\nErfunden: Im echten Versuch wurde niemand vorgewarnt, und die Leute im zweiten Versuch waren andere als im ersten. Dass Mila beide Türen erlebt, ist gespielt. Die Bank gab es dort nicht.\n\nGeändert:\n- Tür: Von rechts zwischen zwei nebeneinander stehenden Leuten ging nicht auf. Jetzt schaut Kamera A über Gustavs Schulter, der Fremde steht dahinter, die Tür zieht quer dazwischen durch und verdeckt Fremden und Bank zugleich. Dafür muss sie aufrecht getragen und etwa 1,20 m breit sein.\n- Pointe: Getauscht wird jetzt genau bei „Jetzt pass genau auf!“, und der Schluss sagt das. Der letzte Satz ist eine Frage, die ins erste Bild zurückspult.\n- Bauarbeiter: Erst passiert es Mila, danach kommt der echte Versuch. Vorher sprang der Text zwischen beiden hin und her.\n- Aussehen: Fremder B hat jetzt eine ähnlich helle Haut wie Fremder A, sonst hätte der Text einen auffälligen Unterschied verschwiegen. Mila und Gustav ähnelten der Mechanikerin aus Film 57 und dem Kapitän aus Film 58.\n- Beschreibung und Kommentar verraten die Bank nicht mehr.\n\nWichtig für den Bau:\n- Der Tausch muss fair sein. Mann mit Hut in Bild 1, 3, 6, 7 und 8 klar erkennbar, Oma in Bild 10, 11, 14 und 16. Immer gleiche Stelle, nicht stark unscharf, nie im Untertitelband.\n- Getauscht wird nur, während die Tür in Bild 9 die ganze Bank verdeckt. Sie muss auf die Wortzeit von „Jetzt pass genau auf!“ liegen. Drei Bilder davor und danach einzeln ansehen.\n- In Bild 25 dieselben Bewegungen und Zeiten wie in Bild 9 benutzen. Hinter der Bank steht dafür in allen Szenen eine Hecke.\n- Der Prüfer sieht den Film einmal ohne Vorwissen. Merkt er den Tausch sofort, die Oma farblich näher an den Mann rücken. Findet er ihn auch beim zweiten Mal nicht, die Bank größer oder heller machen.\n- Sprechzeit rund 72 Sekunden bei 2,8 Wörtern je Sekunde, also am oberen Rand.\n\nFilm 57 hat ebenfalls einen Auslacher, der selbst hereinfällt. Die beiden nicht direkt nacheinander zeigen. Die Hauptfiguren der Filme 61, 62 und 64 lagen mir nicht vor, bitte Gustav und Mila damit abgleichen.",
+  "aenderungen": [
+   {
+    "alt": "Nur eins hat sie übersehen.",
+    "neu": "Etwas hat sie trotzdem übersehen."
+   },
+   {
+    "alt": "Da lacht Gustav.",
+    "neu": "Da lacht Gustav sie aus."
+   },
+   {
+    "alt": "Getauscht, als ich sagte:",
+    "neu": "Heimlich ausgetauscht, als ich sagte:"
+   },
+   {
+    "alt": "Glaubst du nicht?",
+    "neu": "Glaubst du nicht? Schau hin!"
+   }
+  ]
+ },
+ "64-pfeil-tankanzeige": {
+  "kanal": "Ali.Clips",
+  "vier_saetze": {
+   "neu": "Ausgerechnet ein Mann, der selbst Autos entwickelt, steht im strömenden Regen auf der falschen Seite der Zapfsäule, und aus diesem Missgeschick steckt heute etwas Winziges in fast jedem Auto.",
+   "irrtum": "Alle denken: Auf welcher Seite der Tank sitzt, muss man eben wissen oder raten. In Wirklichkeit sagt es einem das Auto die ganze Zeit, direkt vor der Nase.",
+   "uhr": "Erst drängt die Besprechung im strömenden Regen. Dann vergehen Sommer und Herbst ohne Antwort, bis er seine Idee selbst vergisst. Am Ende steht die Frau zweimal falsch, und hinter ihr wird schon gehupt.",
+   "beweis": "Der kleine Pfeil an der Tankanzeige. Fast jeder kann im eigenen Auto nachsehen, ob er da ist und wohin er zeigt."
+  },
+  "muster": "Vorbild: Zug (Ali.Clips, YouTube 351.000) | Muster: 1. Sekunde 0 bis 3 ein Mensch in einer peinlichen Notlage, die man sofort versteht. 2. Offene Frage ab dem ersten Drittel: Was zeichnet er da? 3. Es wird schlimmer, dann kippt es: Keiner antwortet, er vergisst es selbst. 4. Auflösung erst rund vier Sekunden vor Schluss, auf dem letzten Wort des vorletzten Satzes. 5. Titel ist ein Widerspruch in einem Satz. | neu: Thema, Figuren, Ort, Wendung (niemand hatte still recht: Der Erfinder vergisst die eigene Idee, und die Lösung sitzt unbemerkt vor aller Augen), erster Satz, Titel (6 von 6 neu)",
+  "geschichte": "Ein Autoentwickler steht im strömenden Regen auf der falschen Seite der Zapfsäule, sitzt danach tropfend in der Besprechung und zeichnet noch im nassen Mantel etwas Winziges. Der Chef schweigt monatelang, er selbst vergisst die Sache, und dann landet sie in fast jedem Auto, ohne dass jemand seinen Namen kennt. Was es ist, zeigt der Film erst ganz am Ende: Heute steht eine Frau genauso nass da, fährt um die Säule herum, steht wieder falsch und schimpft, dass ihr das mal einer hätte sagen können. Dabei zeigt es ihr der kleine Pfeil die ganze Zeit.",
+  "skript": "„Wo ist denn der Tank?“ Dieser Mann entwickelt Autos und findet den Tank nicht! Dabei gießt es wie aus Eimern! Er rennt ums Auto. Da! Auf der falschen Seite! Also wieder rein, umparken, wieder raus. Platsch! Dann ab in die Besprechung! Da sitzt er und tropft. Der Wagen gehört der Firma. Ständig sitzt ein anderer drin, und jeder muss raten: links oder rechts? Moment! Noch im nassen Mantel zeichnet er los. Ein winziges Auto, von oben. Und was malt er da an die Seite? Schnell zum Chef! Der sagt: nichts. Es wird Sommer. Nichts! Es wird Herbst. Unser Ingenieur hat die Sache längst vergessen. Da kommt Post vom Chef, nach sieben Monaten: Das wird gebaut! Nur viel einfacher. Heute steckt es in fast jedem Auto! Wetten, du hast schon oft draufgeschaut und nichts gemerkt? Wieder so ein Regentag: Eine Frau springt aus dem Mietwagen. Falsche Seite! Sie fährt um die Säule herum. Wieder falsch! Hinter ihr hupt es schon! „Das hätte mir mal einer sagen können!“ Hat doch einer! Direkt vor ihrer Nase! Links oder rechts? Schau auf die Tankanzeige: Das zeigt dir ein winziger Pfeil! Nebenan ruft schon der Nächste: „Wo ist denn der Tank?“",
+  "stimme": "[panicked] „Wo ist denn der Tank?“ [amused] Dieser Mann entwickelt Autos und findet den Tank nicht! Dabei gießt es wie aus Eimern! Er rennt ums Auto. Da! Auf der falschen Seite! [rushed] Also wieder rein, umparken, wieder raus. Platsch! Dann ab in die Besprechung! [deadpan] Da sitzt er und tropft. Der Wagen gehört der Firma. Ständig sitzt ein anderer drin, und jeder muss raten: links oder rechts? [surprised] Moment! [excited] Noch im nassen Mantel zeichnet er los. Ein winziges Auto, von oben. [curious] Und was malt er da an die Seite? Schnell zum Chef! [serious] Der sagt: nichts. Es wird Sommer. Nichts! Es wird Herbst. [amused] Unser Ingenieur hat die Sache längst vergessen. [excited] Da kommt Post vom Chef, nach sieben Monaten: Das wird gebaut! Nur viel einfacher. Heute steckt es in fast jedem Auto! [mischievously] Wetten, du hast schon oft draufgeschaut und nichts gemerkt? [rushed] Wieder so ein Regentag: Eine Frau springt aus dem Mietwagen. Falsche Seite! Sie fährt um die Säule herum. Wieder falsch! Hinter ihr hupt es schon! [annoyed] „Das hätte mir mal einer sagen können!“ [mischievously] Hat doch einer! Direkt vor ihrer Nase! [curious] Links oder rechts? [excited] Schau auf die Tankanzeige: Das zeigt dir ein winziger Pfeil! [amused] Nebenan ruft schon der Nächste: [panicked] „Wo ist denn der Tank?“",
+  "hook_text": "Wo ist der Tank?",
+  "erstes_bild": "Strömender Regen an einer Tankstelle ohne Dach. Ein Mann im kräftig rostorangen Mantel hält sich die Aktentasche über den Kopf und tastet mit der anderen Hand verzweifelt über das glatte Blech hinten rechts an seinem kantigen Wagen, genau dort, wo der Tankdeckel sein müsste. Da ist keiner. Wasser läuft ihm von Nase und Brille, der Mund steht offen. Die Kamera steht auf der Säulenseite schräg hinter dem Heck, sein Gesicht ist zu uns gedreht. Vorschaubild-Idee 2, Mittelpunkt: Nur der Mantel leuchtet, alles um ihn herum ist blaugrau.",
+  "schleife": "Im letzten Bild steht an der Säule nebenan der Nächste im rostorangen Mantel neben einem alten, kantigen Wagen in derselben Farbe wie in Bild 1. Er steht mit dem Rücken zu uns, die Tasche über dem Kopf, und tastet über glattes Blech. Beim Rufen dreht er sich herum, der Schnitt sitzt in der Drehung, und wir sind in Bild 1: gleiche Kamera, gleiche Handbewegung, gleicher Regen, gleicher Satz.",
+  "titel": "Er entwickelt Autos und findet den Tank nicht",
+  "beschreibung": "Schau beim nächsten Einsteigen auf die Tankanzeige: Meist zeigt dort ein kleiner Pfeil, auf welcher Seite dein Tankdeckel sitzt. Der Vorschlag dafür stammt von James Moylan, der bei einem Autohersteller in den USA Innenräume entwickelte. Im April 1986 stand er mit einem Firmenwagen im Regen auf der falschen Seite der Zapfsäule. Zurück im Büro fing er mit dem Vorschlag an, ohne vorher den Mantel auszuziehen, gab ihn ab und vergaß ihn nach eigenen Worten völlig. Seine erste Zeichnung zeigte ein kleines Auto von oben mit übergroßer Tankklappe, daraus wurde der Pfeil. Im November 1986 kam die Zusage, ab dem Modelljahr 1989 war er in den ersten Autos zu sehen. Breiter bekannt wurde Moylan erst 2018, auch durch einen Podcast. Er starb im Dezember 2025 mit 80 Jahren. Manche vermuten einen ähnlichen Hinweis schon in einem deutschen Auto der siebziger Jahre, bestätigt ist das nicht. Gesichter, Sätze und viele Szenen sind frei nachgespielt. #Auto #Alltag #WahreGeschichte #Shorts",
+  "kommentar": "Ehrlich: Hast du ihn gekannt? Schau beim nächsten Einsteigen nach und schreib, links oder rechts. Und wem schickst du das, weil er jedes Mal falsch ranfährt?",
+  "tags": [
+   "Auto",
+   "Tankanzeige",
+   "Tanken",
+   "Tankstelle",
+   "Erfindung",
+   "wahre Geschichte",
+   "Alltag",
+   "Autofahren",
+   "Moylan",
+   "Shorts"
+  ],
+  "figuren": [
+   {
+    "name": "Der Ingenieur",
+    "aussehen": "Frei erfundene Comicfigur, keine Ähnlichkeit mit dem echten Mann. Anfang vierzig, mittelgroß, kräftig gebaut, warme mittelbraune Haut, dichte schwarze Locken mit einer silbernen Strähne über der Stirn, nass angeklatscht, große eckige Brille mit dunklem Rand (achtziger Jahre), bernsteinbraune wache Augen mit Lichtpunkt, klare Kieferlinie, Dreitagebart, Lachfalten. Rostoranger langer Mantel, hellblaues Hemd, breite türkis gemusterte Krawatte, graue Hose, braune Halbschuhe. Braune Aktentasche mit aufgeprägtem Kanalzeichen. In Bild 18 dieselbe Figur mit silbernen Locken, gleicher Brillenform und demselben, etwas verblichenen Mantel.",
+    "rolle": "Hauptfigur. Wirkt wie der größte Trottel an der Tankstelle. Hektisch, ausdrucksstark, sofort Feuer und Flamme für eine Idee und kurz darauf ebenso schnell woanders. Vergisst die eigene Idee."
+   },
+   {
+    "name": "Der Chef",
+    "aussehen": "Frei erfunden. Anfang sechzig, sehr groß und hager, helle Haut, kurzes schneeweißes Haar mit exaktem Scheitel, glatt rasiert, schmale lange Nase, hellblaue Augen, gerade Brauen. Weißes Hemd, burgunderrote Hosenträger, graue Fliege. Gepflegt, sitzt immer völlig reglos.",
+    "rolle": "Gegenspieler ohne ein einziges Wort. Man weiß nie, ob er die Zeichnung gut oder lächerlich findet."
+   },
+   {
+    "name": "Die Frau im Mietwagen",
+    "aussehen": "Ende zwanzig, sportlich, tiefbraune Haut, viele feine schwarze Zöpfe zu einem hohen Knoten gebunden (falls nicht baubar: Afro-Knoten), hohe Wangenknochen, dunkelbraune Augen mit Lichtpunkt, kleine Zahnlücke beim Lachen, goldene Creolen. Kobaltblauer Blazer, weißes Shirt, cremeweiße Hose mit Matschspritzern ab dem ersten Aussteigen, weiße Turnschuhe.",
+    "rolle": "Hauptfigur des Schlussteils, erfunden. Schnell, selbstbewusst, schimpft laut und übersieht genau das, was ihr geholfen hätte."
+   },
+   {
+    "name": "Statisten",
+    "aussehen": "Büro und Firmenwagen: eine kleine Kollegin um die fünfzig mit rotbraunem Bob und lila Strickpulli, ein sehr großer junger Kollege mit Glatze und gelber Weste. Passanten in gedämpften Farben. Hupender Fahrer nur als Umriss hinter nasser Scheibe. Letztes Bild: ein Mann von hinten im rostorangen Mantel.",
+    "rolle": "Reagieren ohne Worte und zeigen, dass das Problem jeden trifft."
+   }
+  ],
+  "bilder": [
+   {
+    "satz": "„Wo ist denn der Tank?“",
+    "bild": "Tankstelle ohne Dach, strömender Regen. Der Ingenieur steht zwischen Zapfsäule und Wagen, hält sich die Aktentasche über den Kopf und tastet hektisch über das glatte Blech hinten rechts. Kein Tankdeckel. Er schaut mit offenem Mund hoch, Wasser läuft von der Brille. Zeichen: @alis.clips_22 mit 22 groß auf der Seitenfläche der Aktentasche über seinem Kopf, nahe der Bildmitte.",
+    "kamera": "Halbnah von der Säulenseite, schräg hinter dem Heck, schneller Ranzoom auf sein Gesicht. Nur die glatte rechte Wagenseite ist zu sehen, nie die linke",
+    "ton": "Starker Regen, Hand quietscht über nasses Blech, erschrockenes Einatmen"
+   },
+   {
+    "satz": "Dieser Mann entwickelt Autos und findet den Tank nicht!",
+    "bild": "Er klopft auf das Blech, geht in die Hocke und schaut sogar hinter das Hinterrad. Seine Brille beschlägt. Hinter ihm kreisen die Scheibenwischer eines wartenden Wagens, dessen Fahrer den Kopf schüttelt.",
+    "kamera": "Seitlich mitgehend auf Augenhöhe, wartender Wagen unscharf hinten",
+    "ton": "Klopfen auf Blech, Scheibenwischer, Regen"
+   },
+   {
+    "satz": "Dabei gießt es wie aus Eimern! Er rennt ums Auto.",
+    "bild": "Er kippt die Aktentasche, und ein ganzer Schwall Wasser läuft ihm in den Kragen. Dann rennt er mit wehendem Mantel um den Wagen, rutscht an der Ecke kurz weg und fängt sich mit der Hand am Kofferraum.",
+    "kamera": "Kurz nah auf den Schwall, dann hohe Schrägsicht, die sich mit seinem Lauf mitdreht, bis kurz vor die linke Wagenseite",
+    "ton": "Wasserschwall, schnelle nasse Schritte, Rutschen, Donner weit weg"
+   },
+   {
+    "satz": "Da! Auf der falschen Seite!",
+    "bild": "Auf Da sieht er die Tankklappe hinten links und reißt die Arme hoch. Dann schwenkt die Kamera über das Auto: Die Zapfsäule steht genau auf der anderen Seite. Seine Arme sinken. Zeichen: Emailleschild @alis.clips_22 mit 22 an der Seite der Zapfsäule, hinter dem Autodach nahe der Bildmitte.",
+    "kamera": "Nah auf die Klappe, Schwenk über das Dach zur Säule und zurück auf sein Gesicht",
+    "ton": "Kurzes Ding, dann abfallender komischer Ton, Regen"
+   },
+   {
+    "satz": "Also wieder rein, umparken, wieder raus. Platsch!",
+    "bild": "Vier schnelle Schnitte: Tür zu mit der Hand am Griff. Kurz die alte Tankanzeige mit der Nadel ganz unten, daneben auffällig viel leerer Platz. Der Wagen rollt gewendet an die Säule, jetzt steht die Klappe auf ihrer Seite. Tür auf, und auf Platsch landet sein Schuh bis zum Knöchel in einer Pfütze.",
+    "kamera": "Innen, nah auf die Anzeige, von oben, dann ganz tief an der Pfütze",
+    "ton": "Autotür, Motor, Reifen auf nasser Straße, großer Platscher"
+   },
+   {
+    "satz": "Dann ab in die Besprechung! Da sitzt er und tropft.",
+    "bild": "Großer Tisch im Büro. Alle sitzen trocken und ordentlich da, der Chef reglos am Kopfende. Mittendrin der Ingenieur im klatschnassen Mantel. Unter seinem Stuhl wächst eine Pfütze, aus dem Ärmel läuft Wasser. Zeichen: gedruckt auf der Kaffeetasse des Chefs, mittig auf dem Tisch.",
+    "kamera": "Reißschwenk von der Pfütze an der Tankstelle auf die Pfütze unter dem Stuhl, dann hoch in die Totale des Tisches",
+    "ton": "Tür, plötzlich Stille, Uhr tickt, einzelne Tropfen"
+   },
+   {
+    "satz": "Der Wagen gehört der Firma. Ständig sitzt ein anderer drin,",
+    "bild": "Er schaut auf den Autoschlüssel in der Tischmitte, dann auf die Kollegen. In schnellen Schnitten sitzen sie nacheinander im selben Wagen am Steuer: die kleine Kollegin, die kaum über das Lenkrad schaut, der Riese mit dem Kopf am Dachhimmel.",
+    "kamera": "Nah auf den Schlüssel, dann feste Position vor der Windschutzscheibe, nur die Fahrer wechseln",
+    "ton": "Schlüssel klimpert, Sitzklicks, Gurt"
+   },
+   {
+    "satz": "und jeder muss raten: links oder rechts? Moment!",
+    "bild": "Beide Kollegen drehen im Wagen ratlos den Kopf, erst links, dann rechts. Zurück am Tisch dreht der Ingenieur den Kopf genau im selben Takt. Auf Moment erstarrt er mit erhobenem Finger. Seine Augen werden groß.",
+    "kamera": "Kopfbewegungen im Rhythmus der Worte, Schnitt in der Drehung, langsames Heranfahren an sein Gesicht",
+    "ton": "Blinker tickt links und rechts, dann feines Glitzern, ein letzter Tropfen"
+   },
+   {
+    "satz": "Noch im nassen Mantel zeichnet er los.",
+    "bild": "Er sitzt schon an seinem Schreibtisch und zeichnet wie besessen, der Mantel tropft weiter. Die Kollegin schiebt ihm mit dem Fuß einen Blecheimer unter den Mantelsaum, ohne von ihrer Akte aufzusehen. Zeichen: aufgemalt auf dem Blecheimer, sonst kein Zeichen im Bild.",
+    "kamera": "Schnelle Mitfahrt am Tisch entlang, endet halbnah mit dem Eimer nahe der Bildmitte über dem Untertitelband",
+    "ton": "Schreibmaschinen im Raum, nasse Schritte, Tropfen im Eimer, Bleistift"
+   },
+   {
+    "satz": "Ein winziges Auto, von oben. Und was malt er da an die Seite?",
+    "bild": "Unter der Bleistiftspitze entsteht ein kleines Auto von oben. Als der Stift an die Seite wandert, schiebt sich der nasse Mantelärmel davor und verdeckt alles. Die beiden Kollegen recken die Hälse und schauen sich ratlos an.",
+    "kamera": "Schräg von oben auf das Blatt, dann aus Blattsicht hoch in die neugierigen Gesichter",
+    "ton": "Bleistift kratzt, Tropfen fällt auf Papier, fragendes Hm"
+   },
+   {
+    "satz": "Schnell zum Chef! Der sagt: nichts.",
+    "bild": "Er legt dem Chef das Blatt mit Schwung hin, wir sehen nur die Rückseite. Der Chef schaut darauf, dann auf den nassen Mann, dann wieder aufs Blatt. Kein Muskel bewegt sich. Er nimmt nur einen Schluck aus der Tasse. Zeichen: wieder auf der Tasse des Chefs, nahe der Bildmitte.",
+    "kamera": "Reißschwenk zum Chef, dann symmetrisch zwischen beiden, sehr langsame Fahrt auf den Chef",
+    "ton": "Papier auf Holz, dann Stille, Uhr tickt, Tasse wird abgestellt"
+   },
+   {
+    "satz": "Es wird Sommer. Nichts!",
+    "bild": "Der Platz des Ingenieurs am Fenster: Draußen wechselt der Regen zu greller Sonne, ein Ventilator dreht sich. Er sitzt im hellblauen Hemd mit hochgekrempelten Ärmeln da und schaut hoffnungsvoll in seinen Postkorb. Leer. Der Mantel hängt trocken am Haken. Zeichen: Schild vorn am Postkorb, nahe der Bildmitte.",
+    "kamera": "Feste Position, das Licht am Fenster wandert durch, dann aus dem leeren Korb hoch in sein Gesicht",
+    "ton": "Ventilator surrt, Vögel, Finger klopft auf den leeren Korb"
+   },
+   {
+    "satz": "Es wird Herbst. Unser Ingenieur hat die Sache längst vergessen.",
+    "bild": "Vor demselben Fenster fallen gelbe Blätter. Er lacht mit den Kollegen über etwas ganz anderes und stellt seinen Kaffeebecher ohne hinzusehen auf seinen alten Entwurf, der mit der Rückseite nach oben liegt und schon lauter Kaffeeringe hat.",
+    "kamera": "Gleiche feste Position, dann langsam nah auf den Becher und die vielen Ringe",
+    "ton": "Wind draußen, Bürogemurmel, Lachen, Becher wird abgestellt"
+   },
+   {
+    "satz": "Da kommt Post vom Chef, nach sieben Monaten: Das wird gebaut!",
+    "bild": "Ein Umschlag landet vor ihm. Er liest und versteht kein Wort. Er liest noch einmal, hebt langsam den Becher hoch und schaut unter das fleckige Blatt. Da fällt es ihm wieder ein! Er springt auf, der Stuhl rollt davon. Hinten hebt der Chef, ohne die Miene zu verziehen, einen Daumen. Schrift im Brief nicht lesbar, Vorderseite der Zeichnung nicht sichtbar.",
+    "kamera": "Nah auf den Umschlag, hoch in sein Gesicht, dann Schärfe nach hinten zum Daumen",
+    "ton": "Papier, kurze Pause, Stuhl rollt, Tusch"
+   },
+   {
+    "satz": "Nur viel einfacher.",
+    "bild": "Eine Hand setzt mit einer Pinzette etwas Winziges in ein Armaturenbrett ein. Man sieht nur ein helles Pünktchen, die Fingerspitzen verdecken die Form. Der Ingenieur späht mit der Brille ganz nah heran.",
+    "kamera": "Makro, die Schärfe liegt auf Pinzette und Brille",
+    "ton": "Winziges Klick, feines Glitzern, Musik wird geheimnisvoll"
+   },
+   {
+    "satz": "Heute steckt es in fast jedem Auto!",
+    "bild": "Belebte Straße. Ein Auto nach dem anderen fährt vorbei, die Formen werden von kantig zu modern. In fast jedem glimmt am Armaturenbrett kurz derselbe kleine Lichtpunkt auf, nie die Form. Keine Marken, neutrale Kennzeichen. Zeichen: auf der Seitenwand eines Lieferwagens, der durch die Bildmitte fährt.",
+    "kamera": "Seitliche Fahrt entgegen dem Verkehr, vorbeiwischende Autos verdecken die Formwechsel",
+    "ton": "Autos fahren vorbei, bei jedem Lichtpunkt ein feines Ding"
+   },
+   {
+    "satz": "Wetten, du hast schon oft draufgeschaut und nichts gemerkt?",
+    "bild": "Blick durch eine Windschutzscheibe: Die Kollegin von damals, jetzt grauhaarig, sitzt am Steuer eines modernen Wagens. Sie schaut auf ihre Anzeigen, der Lichtpunkt spiegelt sich in ihren Augen. Sie zuckt mit den Schultern und schaut dann direkt zu uns.",
+    "kamera": "Von der Anzeige aus auf ihr Gesicht, langsames Heranfahren, direkter Blick in die Kamera. Die Anzeige selbst ist nicht im Bild",
+    "ton": "Straße wird leise, ein feines Ding, Glitzern"
+   },
+   {
+    "satz": "Wieder so ein Regentag: Eine Frau springt aus dem Mietwagen. Falsche Seite!",
+    "bild": "Moderne Tankstelle, strömender Regen, das Dach reicht nicht bis zu ihrem Platz. Die Frau springt schwungvoll heraus, der Matsch spritzt auf die cremeweiße Hose. Sie läuft mit aufgespanntem Schirm um den Wagen zur Säule und steht vor glattem Blech. Zeichen: groß auf dem Regenschirm, nahe der Bildmitte.",
+    "kamera": "Aus dem Himmel mit dem Regen herunter zu ihr, dann gleiche Kamerabewegung wie in Bild 1. Beide Male steht die Säule rechts vom Wagen",
+    "ton": "Regen setzt schlagartig ein, Autotür, Platscher, nasse Schritte"
+   },
+   {
+    "satz": "Sie fährt um die Säule herum. Wieder falsch!",
+    "bild": "Von oben: Der Wagen fährt einen schönen Bogen einmal ganz um die Säule. Weil er nur im Kreis fährt, bleibt die Säule die ganze Zeit rechts. Sie steigt siegessicher aus, und wieder glattes Blech. Ihr Schirm klappt im Wind um.",
+    "kamera": "Senkrechte Aufsicht auf den Bogen, dann Schnitt in ihr entgeistertes Gesicht",
+    "ton": "Reifen auf nasser Straße, Bremse, Autotür, Schirm schnappt um"
+   },
+   {
+    "satz": "Hinter ihr hupt es schon! „Das hätte mir mal einer sagen können!“",
+    "bild": "Scheinwerfer blenden hinter ihr auf, ein Wagen wartet. Sie wirft die Arme hoch und schimpft in den Himmel, den kaputten Schirm in der Hand, ein Zopf fällt ihr nass ins Gesicht. Zeichen: das gleiche Emailleschild wie in Bild 4 an der Säule neben ihrer Schulter. Der umgeklappte Schirm zeigt sein Zeichen nicht mehr zur Kamera.",
+    "kamera": "Frontal nah auf ihr Gesicht, leicht von unten, Regen zieht an der Kamera vorbei",
+    "ton": "Zweimal Hupen, Regen prasselt, wütendes Schnauben"
+   },
+   {
+    "satz": "Hat doch einer! Direkt vor ihrer Nase!",
+    "bild": "Sie lässt sich nass auf den Fahrersitz fallen und pustet sich den Zopf aus dem Gesicht. Ihr Blick bleibt an etwas hinter dem Lenkrad hängen. Sie erstarrt, dann beugt sie sich ganz langsam vor, bis die Nase fast das Lenkrad berührt.",
+    "kamera": "Von der Anzeige aus auf ihr Gesicht, warmes Licht von unten. Was sie sieht, ist noch nicht im Bild",
+    "ton": "Sitz quietscht nass, der Regen wird plötzlich gedämpft"
+   },
+   {
+    "satz": "Links oder rechts? Schau auf die Tankanzeige: Das zeigt dir ein winziger Pfeil!",
+    "bild": "Bei Links oder rechts dreht sie den Kopf genauso hin und her wie vorhin die Kollegen. Dann fährt die Kamera zur Tankanzeige, ihr Finger verdeckt noch die entscheidende Stelle. Auf das Wort Pfeil geht der Finger weg: Neben dem kleinen Zapfsäulen-Symbol leuchtet scharf und groß ein Pfeil nach links. Im linken Außenspiegel sieht man hinten genau dort die Tankklappe. Sie schlägt sich die Hand vor die Stirn. Kein Kanalzeichen im Bild, das ist der Beweis.",
+    "kamera": "Ihr Gesicht, dann Makrofahrt über das Lenkrad auf den Pfeil in der oberen Bildhälfte, danach kurzer Schwenk in Pfeilrichtung zum linken Außenspiegel",
+    "ton": "Blinker tickt links und rechts wie in Bild 8, klares Ding genau auf Pfeil, Klaps"
+   },
+   {
+    "satz": "Nebenan ruft schon der Nächste: „Wo ist denn der Tank?“",
+    "bild": "Sie schaut durch die nasse Scheibe. An der Säule nebenan steht ein Mann im rostorangen Mantel neben einem alten, kantigen Wagen, mit dem Rücken zu uns, die Aktentasche über dem Kopf, und tastet über glattes Blech. Er dreht sich um, und in der Drehung beginnt Bild 1. Zeichen: auf der Aktentasche, exakt wie in Bild 1.",
+    "kamera": "Durch die Scheibe, dann nahtlos hinaus und in dieselbe Position wie Bild 1",
+    "ton": "Frau prustet los, Regen wird wieder laut, Hand quietscht über Blech, läuft ohne Loch in den Anfang"
+   }
+  ],
+  "klaenge": [
+   "musik-verspielt_1",
+   "musik-spannung_1",
+   "musik-warm_1",
+   "raum-regen_offen",
+   "alltag-regen_fenster",
+   "effekt-donner",
+   "effekt-squeak",
+   "mensch-erschrecken_mann",
+   "neu-scheibenwischer",
+   "neu-schritte_nass",
+   "effekt-skid",
+   "effekt-ding",
+   "effekt-boing",
+   "alltag-autotuer_zu",
+   "horror-motor_start_1",
+   "neu-auto_nass_vorbei",
+   "neu-auto_bremst_nass",
+   "effekt-wasser_platsch",
+   "alltag-tuer_auf",
+   "alltag-uhr_tickt",
+   "alltag-wassertropfen",
+   "alltag-amb_buero",
+   "alltag-schluessel",
+   "horror-gurt_1",
+   "horror-taxi_blinker",
+   "effekt-glitzer",
+   "neu-schreibmaschine_raum",
+   "alltag-stift_schreibt",
+   "neu-frau_hm",
+   "effekt-whoosh2",
+   "alltag-papier_schieben",
+   "alltag-tasse_ab",
+   "raum-voegel_garten",
+   "effekt-wind",
+   "mensch-lachen_leise_mann",
+   "effekt-paper",
+   "alltag-stuhl_rollt",
+   "effekt-tada",
+   "alltag-klick_trocken",
+   "raum-einkaufsstrasse",
+   "alltag-auto_vorbei",
+   "alltag-schritte_stein",
+   "neu-autohupe_kurz",
+   "neu-autohupe_lang",
+   "mensch-schnauben_wut",
+   "neu-klaps_stoff",
+   "mensch-lachen_leise_frau",
+   "NEU: kleiner Tischventilator surrt gleichmäßig, 3 Sekunden",
+   "NEU: Regenschirm klappt bei Sturm mit einem Schnappen um, Stoff flattert, 1 Sekunde",
+   "NEU: Wassertropfen fallen langsam in einen leeren Blecheimer, 4 Sekunden",
+   "NEU: flache Hand klopft und reibt suchend über nasses Autoblech, 2 Sekunden"
+  ],
+  "quellen": [
+   "https://en.wikipedia.org/wiki/Fuel_gauge",
+   "https://www.designnews.com/automotive-engineering/how-your-car-got-its-fuel-fill-arrow-on-the-gas-gauge",
+   "https://fordauthority.com/2025/12/ford-engineer-that-designed-gas-tank-indicator-passes-away",
+   "https://phoebewallhoward.substack.com/p/jeopardy-spotlights-ford-engineer",
+   "https://www.thedrive.com/news/the-moylan-arrow-is-one-of-fords-best-contributions-to-car-design",
+   "https://www.autonews.com/executives/an-obituary-james-moylan-1223/",
+   "https://www.jalopnik.com/the-inventor-of-the-little-arrow-that-tells-you-what-si-1829601068/",
+   "https://jalopnik.com/2061179/inventor-little-arrow-what-side-fuel-filler-is-on-dies",
+   "https://www.podm8.com/episodes/every-little-thing/do-you-need-to-warm-up-your-car-plus-a-teeny-glorious-car-hack",
+   "https://www.theautopian.com/rip-the-guy-who-put-the-little-arrow-on-your-fuel-gauge-though-i-think-there-was-an-earlier-one/",
+   "https://www.auto-motor-und-sport.de/verkehr/ingenieur-james-moylan-verstorben-seine-erfindung-half-millionen-autofahrern/"
+  ],
+  "belege": [
+   {
+    "aussage": "Der Mann entwickelte selbst Autos: James Moylan arbeitete von 1968 bis Juli 2003 bei einem amerikanischen Autohersteller an Innenräumen.",
+    "quelle": "Wikipedia (geöffnet: designer), Suchauszüge: Ford Authority und Auto Motor und Sport nennen ihn Ingenieur, 34 Jahre bis Juli 2003 in mehreren Auszügen"
+   },
+   {
+    "aussage": "Im April 1986 stand er an einem Regentag mit einem Firmenwagen auf der falschen Seite der Zapfsäule und wurde klatschnass.",
+    "quelle": "Suchauszüge Jalopnik und Ford Authority übereinstimmend. April 1986 auch bei Wikipedia (geöffnet), der Vorschlag trägt das Datum 17. April 1986 (Design News, Substack von Phoebe Wall Howard)"
+   },
+   {
+    "aussage": "Er holte den Wagen für eine Besprechung in einem anderen Gebäude, die Tankanzeige stand auf leer.",
+    "quelle": "Design News, Suchauszug. Besprechung auch bei The Drive und Ford Authority"
+   },
+   {
+    "aussage": "Gleich nach der Besprechung, zurück im Büro, fing er mit dem Vorschlag an, ohne den Mantel auszuziehen.",
+    "quelle": "Moylans eigene Aussage gegenüber Design News (2020), in Suchauszügen auch bei Ford Authority und im Substack. Mehrere Berichte, aber wohl eine gemeinsame Ursprungsquelle"
+   },
+   {
+    "aussage": "Die erste Zeichnung zeigte ein kleines Auto von oben mit übergroßer Tankklappe. Daraus wurde ein einfacher Pfeil.",
+    "quelle": "The Drive, Suchauszug"
+   },
+   {
+    "aussage": "Er gab den Vorschlag ab und vergaß ihn völlig.",
+    "quelle": "Moylans eigene Worte: I typed it up and turned it in and forgot completely about it. Ford Authority nach Design News, Suchauszug"
+   },
+   {
+    "aussage": "Nach sieben Monaten kam die Zusage vom Chef, an den der Vorschlag gerichtet war (17. April bis 18. November 1986).",
+    "quelle": "Design News und Autopian-Suche, Suchauszüge mit demselben Datum. Der Empfänger R. F. Zokas leitete die Innenraumgestaltung"
+   },
+   {
+    "aussage": "Der Hinweis kam ab dem Modelljahr 1989 in die ersten Autos, andere Hersteller übernahmen ihn.",
+    "quelle": "Wikipedia, geöffnet. Dazu Suchauszüge Fox News und Design News"
+   },
+   {
+    "aussage": "Heute steckt der Pfeil oder ein ähnlicher Hinweis in fast jedem Auto.",
+    "quelle": "Jalopnik, Suchauszug (kaum noch ein Auto ohne ihn oder etwas Ähnliches). Auto Motor und Sport, nur aus der Suche"
+   },
+   {
+    "aussage": "Über dreißig Jahre lang wusste kaum jemand, von wem die Idee stammt. 2018 machte ihn ein Podcast ausfindig, 32 Jahre nach der Idee.",
+    "quelle": "Suchauszüge: Folge des Podcasts Every Little Thing (tracks down the inventor, Gast Jim Moylan) und die Jalopnik-Überschrift, er sei endlich gefunden"
+   },
+   {
+    "aussage": "Der Pfeil zeigt auf die Seite, auf der die Tankklappe sitzt.",
+    "quelle": "Wikipedia, geöffnet"
+   },
+   {
+    "aussage": "Moylan starb am 11. Dezember 2025 mit 80 Jahren.",
+    "quelle": "Automotive News und Ford Authority, Suchauszüge"
+   }
+  ],
+  "offen": "Fakten: Geöffnet werden konnte nur Wikipedia, und auch das nur als Zusammenfassung. Alle anderen Seiten waren gesperrt, dort zählen Suchauszüge. Verbraucht: 7 Suchen, davon eine ausführliche. Der nasse Mantel und das Vergessen sind jetzt besser belegt als in der ersten Fassung: Beides hat Moylan selbst erzählt (Design News 2020), mehrere Berichte geben es wieder.\n\nNicht ganz sicher: 1. Ob er der Allererste war. Ein Autojournalist hält ein Dreieck in einem deutschen Wagen von 1976 für einen Vorläufer, der Hersteller hat das nicht bestätigt. Deshalb sagt der Film nie „erfunden“ oder „als Erster“, und die Beschreibung nennt den Zweifel. 2. Dass der Chef sieben Monate gar nichts sagte, ist zugespitzt. Belegt ist nur, dass die Zusage nach sieben Monaten kam. 3. „Findet den Tank nicht“ ist eine Zuspitzung für „stand auf der falschen Seite“.\n\nGespielt, nicht belegt: der Satz am Tank, das Rennen, die Pfütze, das Tropfen in der Besprechung und dass ihm die Idee genau dort kam, der Eimer, der reglose Chef, die Kaffeeringe, der Daumen, der Spaziergang und die ganze Szene mit der Frau.\n\nWas geändert wurde: Der verratende Satz „Das könnte einem das Auto doch sagen“ ist raus. Der Podcast ist aus dem Sprechtext raus, er bremste kurz vor dem Finale und kostete einen fünften Ort. Die Besprechung wird jetzt gezeigt statt nur angekündigt. Die Frau bekommt eine Steigerung: Sie fährt um die Säule und steht wieder falsch. „Pfeil“ ist das letzte Wort vor dem Schlusssatz und greift „links oder rechts?“ wieder auf. Die Kamera in Bild 1 stand über dem Autodach und hätte die Tankklappe gezeigt, das ist behoben. Aus der weggeworfenen Notiz wurde der Entwurf unter dem Kaffeebecher, damit er beim Brief wieder auftaucht.\n\nNicht in den Film: Name, Autofirma, Automodelle, das Wort Erfinder, Geld oder Belohnung. Der echte Mann ist im Dezember 2025 gestorben, also freundlich und ohne Ähnlichkeit zeigen.\n\nFür den Bau: Vier Orte: Tankstelle (früher ohne Dach, heute mit kurzem Dach), Auto innen, Büro mit Besprechungstisch, an dessen Kopfende der Chef sitzt, Straße. In videos/27-zapfpistole/tankstelle.js gibt es schon Säule und Tankstelle, bitte andere Farben und anderen Aufbau nehmen und die Zapfpistole nie groß zeigen.\nPointe schützen: Vor Bild 23 darf nirgends ein Pfeil zu sehen sein, auch nicht auf Straße, Schildern oder Blinkerhebel. In Bild 5 ist an der alten Anzeige kein Pfeil, nur leerer Platz. In Bild 10 verdeckt der Ärmel die gezeichnete Klappe, in Bild 11, 13 und 14 sieht man nur die Blattrückseite, in Bild 15 bis 18 nur einen Lichtpunkt.\nSeiten: Beide Autos sind Linkslenker mit Tankklappe hinten links. In Bild 1 bis 4 steht die Säule rechts vom Wagen, nach dem Umparken links. In Bild 19 und 20 steht sie rechts, und beim Kreisen im Uhrzeigersinn um die Säule bleibt sie rechts. In Bild 23 zeigt der Pfeil aus Fahrersicht nach links, die Klappe ist im linken Spiegel zu sehen. Bild 23 nicht spiegeln.\nDie Zeichen auf Aktentasche, Säulenschild, Chef-Tasse, Eimer, Postkorb, Lieferwagen und Schirm haben die 22 immer darunter und sind nie zu zweit groß im Bild. In Bild 22 und 23 steht kein Zeichen.\nAnschlüsse: Mantel in Bild 1 bis 11 nass und dunkler, ab Bild 12 trocken am Haken. Matsch auf der Hose der Frau ab Bild 19 durchgehend, Schirm ab Bild 20 kaputt. Beim Tanken Motor aus, kein Handy, keine Zigarette.\n\nNebenbei: Auch Film 59 endet mit seinem ersten Satz. Das ist ein anderer Kanal, Film 60 auf diesem Kanal macht es nur ähnlich. Die Hauptfiguren der Filme 61 bis 63 lagen nicht vor, bitte vor dem Bau auf gleiche Typen prüfen.\n\nLänge: 201 Wörter, bei 2,8 Wörtern je Sekunde rund 72 Sekunden. Nach dem Wort Pfeil kommen noch 10 Wörter, knapp 4 Sekunden. Zahlen im Sprechtext: nur zwei (sieben Monate, über dreißig Jahre).",
+  "aenderungen": [
+   {
+    "alt": "Wetten, du hast schon oft draufgeschaut?",
+    "neu": "Wetten, du hast schon oft draufgeschaut und nichts gemerkt?"
+   },
+   {
+    "alt": "Doch wer dahintersteckt, wusste über dreißig Jahre lang kaum einer.",
+    "neu": ""
+   },
+   {
+    "alt": "Das verrät an der Tankanzeige ein winziger Pfeil!",
+    "neu": "Schau auf die Tankanzeige: Das zeigt dir ein winziger Pfeil!"
+   }
+  ]
  }
 }

@@ -25,10 +25,11 @@ def eins(m):
     if int(i[:2])>40:
         TEMPO=1.0 if int(i[:2])<53 else round(min(1.10,max(1.0,w[-1]['end']/71)),3);q=subprocess.run(['ffmpeg','-hide_banner','-i',roh,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;LAUT=f"volume={-15-float(re.findall(r'I: +(-?[0-9.]+) LUFS',q)[-1]):.2f}dB,alimiter=limit=.84:level=false"
     else:LAUT='loudnorm=I=-15:TP=-1.5:LRA=7'
-    if 20<int(i[:2])<=40:
+    lang=int(i[:2])>=61 and w[-1]['end']/1.10>74.5  # ab Film 61: nur wenn die Aufnahme trotz Tempo 1,10 zu lang ist, Pausen über 0,38 s kürzen
+    if 20<int(i[:2])<=40 or lang:
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',roh,'-f','s16le','-ar','48000','-ac','1','-'],check=True,capture_output=True).stdout,np.int16).astype(np.float32);t=[];pos=0;weg=0;f=480
         for p,q in zip(w,w[1:]):
-            p0,q0=p['end'],q['start'];zu=q0-p0-PAUSE
+            p0,q0=p['end'],q['start'];zu=q0-p0-(.38 if lang else PAUSE)
             if zu>.05:
                 m0=(p0+q0)/2;x,y=int((m0-zu/2)*48000),int((m0+zu/2)*48000);t.append((x,y,q0,zu))
         aus=[];z=0
@@ -38,7 +39,7 @@ def eins(m):
         for k in aus[1:]:b=np.concatenate([b[:-f],b[-f:]*(1-r)+k[:f]*r,k[f:]])
         for x in w:
             d0=sum(zu+f/48000 for _,_,q0,zu in t if x['start']>=q0-1e-6);x['start']-=d0;x['end']-=d0
-        roh=f'/tmp/{i}.wav';wavfile.write(roh,48000,np.clip(b,-32768,32767).astype(np.int16));TEMPO=round(min(TMAX,max(1.16,w[-1]['end']/ZIEL)),3)
+        roh=f'/tmp/{i}.wav';wavfile.write(roh,48000,np.clip(b,-32768,32767).astype(np.int16));TEMPO=1.10 if lang else round(min(TMAX,max(1.16,w[-1]['end']/ZIEL)),3)
     subprocess.run(['ffmpeg','-v','error','-y','-i',roh,'-af',f'atempo={TEMPO},adelay={int(VOR*1000)}:all=1,{LAUT}','-ar','48000','-ac','1','-b:a','160k',f'{d}/stimme.mp3'],check=True)
     sa=[];cur=[]
     for x in w:

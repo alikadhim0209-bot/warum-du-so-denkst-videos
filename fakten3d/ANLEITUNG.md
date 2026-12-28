@@ -284,6 +284,17 @@ Vor jedem Film die gemeinsame Fehlerliste lesen und Passendes in den Plan schrei
 - Papier: echter, neutraler Text, Rückseite fast leer, Blatt undurchsichtig und unter dem Kinn.
 - Gefäße und Pinsel eine Handbreit neben dem Gesicht führen. Farbspur als Maske aus dem Weg des Pinsels.
 
+Aus Film 57 bis 60:
+- Hand nahe am Hals wirkt wie ein Griff an die Kehle: an Oberarm oder Taille greifen, mindestens eine Handbreit unter dem Kinn.
+- Werkzeug oder Handy nie ohne Hand im Bild: erst den Gegenstand setzen, dann die Hand auf die Rückseite, beide gemeinsam herein- und hinausführen.
+- Hand vom Kopf zur Hüfte (oder zum Kopf hin) immer im Bogen nach außen und vorn, sonst läuft sie durch Gesicht oder Brust. Mitte der Bewegung ansehen.
+- Quer greifender Arm: Ellbogen nach vorn, sonst taucht er in den Brustkorb. Reichweite schon beim Stellen der Figur prüfen.
+- Etwas im Vordergrund verdeckt beim Gegenschuss das Gesicht: hinter die Kamera setzen. Hand am Hut oben auf den Hut legen.
+- Ding aus einem Behälter holen: in einer Einstellung, gleiche Größe vorher und nachher, Behälter bleibt stehen.
+- Lackschirme und glänzende Flächen spiegeln Schnee und Himmel und wirken wie Glas: mattes Tuch. Wasser: Spiegelfarbe je Tageszeit setzen.
+- Zeigender Arm verdeckt die gezeigte Sache: Arm von unten oder von der Seite, das Wichtige liegt auf der freien Seite.
+- Lampen (`b.licht`) nur einmal beim Bau anlegen, nie im Tick. Geräusche immer mit gemessener Spitze eintragen.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 
