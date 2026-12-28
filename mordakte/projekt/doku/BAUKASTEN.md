@@ -109,7 +109,7 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - Neue lange Filme: in den ersten 60 s keine Schrift auf leerem Grund, Titel nur kurz über einer Szene, nach dem Anfang nicht dasselbe noch einmal erzählen.
 - Cooper kurz: Verlust bei Sekunde 4 bis 11 (Erklärung nach dem Haken) und in den letzten 5 Sekunden (Schlusskarte, 60 auf 36 %).
 - Neue Fälle: mit einem wenig bekannten, belegten Detail anfangen; Beweis = echtes Dokument mit Quelle. Ruhig bleiben.
-- Schlusskarte bei Shorts weglassen: nur, wenn Ali das direkt erlaubt (seine Regel in CLAUDE.md verlangt sie).
+- Schlusskarte und Werbesatz bei Shorts weglassen (Ali direkt, 28.12.). Alte Shorts: `python3 kurz_ohne.py <short>`. Neue Texte ohne den Satz „Die ganze Doku findest du auf meinem Kanal“ schreiben.
 
 ## Hinweise für NEUE Videos (28.12.2026, von der Videozentrale weitergegeben, nicht direkt von Ali)
 - Vor dem letzten Rendern schaut ein unabhängiger Prüfer einmal drüber: höchstens 6 Fehler mit Sekunde und Tipp (Physik, Hände, Logik, Schrift, Ton). Fehler im Baustein beheben.

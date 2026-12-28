@@ -25,7 +25,7 @@ Außerdem:
 - **Viele echte Fotos in jedem Video (sehr wichtig für Ali, soll realistisch wirken):** in jedem Kapitel mindestens ein echtes Foto oder Dokument (Orte, Akten, Zeitungen, Porträts), nur frei nutzbare Bilder, immer mit Quelle. Echte Aufnahmen, wo möglich.
 - **Fehlende Fotos:** alles frei Nutzbare selbst herunterladen (Autos, Gebäude, Orte immer selbst). Was nicht zu finden ist, Ali als kurze Liste pro Video nennen. Das Video erst hochladen oder einplanen, wenn Ali die Bilder geschickt hat.
 - Englischer Originalton: deutsche Übersetzung zeitgenau unten einblenden.
-- Shorts: im Bild „Ganze Doku auf YouTube – auf meinem Kanal“ plus Endkarte, dasselbe in der Beschreibung.
+- Shorts: im Bild oben „Ganze Doku auf YouTube – auf meinem Kanal“, dasselbe in der Beschreibung. **Keine Werbung am Ende** (Vorgabe von Ali, 28.12.: „das verschlechtert unsere Views“): keine Endkarte, kein gesprochener Hinweis.
 - Kanal für Krimi-Dokus: Mordakte (Metricool-Brand 8891949).
 
 ## 3D-Stil (Pflicht für alle Dokus, Vorbild: Anfang der Lars-Mittank-Doku)
@@ -42,7 +42,7 @@ Außerdem:
 - Echtes Vollbild 9:16 (1080×1920), nie ein kleiner Streifen mit Balken und nie ein bloßer Ausschnitt aus der Doku. Baukasten: `/home/user/doku/kurz.js`, `kurz.mjs`, `kurz_spec.py`, `kurz_plan.py`, `kurz_ton.py`, `kurz_bau.sh`.
 - 35 bis 45 Sekunden, eigener Text, eigene Stimme. Der stärkste Satz zuerst, ab dem ersten Bild steht der Aufhänger groß da. Kein Intro.
 - Schnitt alle 1 bis 4 Sekunden, 3D-Szenen und echte Fotos im Wechsel, Fotos beschriften.
-- Große Wort-Untertitel in der Mitte, das gesprochene Wort gelb. Oben immer „Ganze Doku auf YouTube – auf meinem Kanal“, am Ende Endkarte und derselbe Satz gesprochen.
+- Große Wort-Untertitel in der Mitte, das gesprochene Wort gelb. Oben immer „Ganze Doku auf YouTube – auf meinem Kanal“. Keine Endkarte und kein Werbesatz am Ende: Der Short endet direkt nach der letzten Frage.
 - Mit einer offenen Frage enden, die erst die lange Doku beantwortet. Nichts behaupten, was die Doku nicht belegt.
 - Short erst nach der langen Doku veröffentlichen.
 
