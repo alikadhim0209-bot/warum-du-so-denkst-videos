@@ -59,10 +59,10 @@ const POSE = {
   schoss: (t, s, p) => { const sg = p.hand[s].sg, h = p.k.Hips.getWorldPosition(new THREE.Vector3()); return { p: h.add(ld(p, sg * .115, .135, .25)), F: ld(p, -sg * .55, -.25, 1), N: ld(p, 0, -1, -.1), pol: ld(p, sg * .9, -.3, -.6), fi: 'locker' }; },
   verschraenkt: (t, s, p) => { const sg = p.hand[s].sg; return { p: p.brust(-sg * .02, -.10 + sg * .025, .20 + (sg < 0 ? .035 : 0)), F: p.dir(-sg, .12, -.10), N: p.dir(0, 0, -1), pol: ld(p, sg, -.9, .2), fi: 'flach' }; },
   fassen: (t, s, p) => { const sg = p.hand[s].sg; return { p: p.brust(-sg * .06, -.13 + sg * .02, .19 + (sg < 0 ? .03 : 0)), F: p.dir(-sg, .25, -.25), N: p.dir(0, 0, -1), pol: ld(p, sg, -1, .1), fi: 'locker' }; },
-  nacken: (t, s, p) => { const sg = p.hand[s].sg, w = sin(t * 7) * .012; return { p: p.kopfP(sg * .150, -.135 + w, -.020), F: p.dir(-sg * .42, .45, -.80, 'Head'), N: p.dir(-sg * .55, 0, .85, 'Head'), pol: ld(p, sg, .1, .5), fi: 'locker' }; },
+  nacken: (t, s, p) => { const sg = p.hand[s].sg, w = sin(t * 5) * .010; return { p: p.kopfP(sg * .135, -.255 + w, .060), F: p.dir(-sg * .22, .72, -.62, 'Head'), N: p.dir(-sg, .05, -.25, 'Head'), pol: ld(p, sg * .5, -1, .5), fi: FI.anliegend }; },
   // Hand liegt ruhig an: Finger locker beieinander statt gespreizt
   brust: (t, s, p) => { const sg = p.hand[s].sg; return { p: p.brust(sg * .105, p.n === 'M' ? -.075 : -.025, .175), F: p.dir(-sg * .80, .58, .02), N: p.dir(-sg * .15, 0, -1), pol: ld(p, sg * .9, -1, .05), fi: FI.anliegend }; },
-  trichter: (t, s, p) => { const sg = p.hand[s].sg, F = p.dir(-sg * .10, .86, .42, 'Head').normalize(); return { p: p.mundP(sg * .066, .012, .012).addScaledVector(F, -.085), F, N: p.dir(-sg, .05, -.25, 'Head'), pol: ld(p, sg * .8, -1, .2), fi: FI.hohl }; },
+  trichter: (t, s, p) => { const sg = p.hand[s].sg, F = p.dir(-sg * .10, .86, .42, 'Head').normalize(); return { p: p.mundP(sg * .066, -.030, .012).addScaledVector(F, -.085), F, N: p.dir(-sg, .05, -.25, 'Head'), pol: ld(p, sg * .8, -1, .2), fi: FI.hohl }; },
   stirn: (t, s, p) => { const sg = p.hand[s].sg, F = p.dir(-sg * .85, .50, -.08, 'Head').normalize(); return { p: p.kopfP(sg * .010, .045, p.gesichtsZ(0, .05) + .020).addScaledVector(F, -.085), F, N: p.dir(-sg * .12, -.05, -1, 'Head'), pol: ld(p, sg, -.5, .4), fi: FI.anliegend }; },
   haengen: 'haengen' };
 // ------------------------------------------------------------ Kamera
