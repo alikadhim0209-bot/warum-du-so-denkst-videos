@@ -10,7 +10,7 @@ module.exports = (S0, T) => {
 
   // 1a Oma tritt an die Kellertuer, bleibt an der Kante stehen · eine Hand sucht den Rahmen · Augen suchen unten, Brauen gehen zusammen · Kamera von der Treppe, steigt ihr entgegen · Schritte, Platte
   S(1, V, fv('oma'), k => { k.weg([0, .7, 'sanft']); k.hand(2.2); oben(k); k.sfx('schritte_flur', .15, .4, { dauer: .8 });
-    oma(k, { welt: [[0, .02, -1.0, 0], [.95, ...OMA0, 'out']], legs: [[0, 'walk'], [.95, 'stand']], greif: { L: { welt: RAHMEN, k: [[0, 0], [.8, 0], [1.25, 1]] } }, emo: [[0, 'smile'], [1.3, 'curious'], [1.9, 'worried']], look: [[0, 0, 0], [1.1, 0, .7], [1.7, .35, .9]], pitch: [[0, 0], [1.2, .35]], lean: [[0, 0], [1.2, 5]] }); });
+    oma(k, { welt: [[0, .02, -1.0, 0], [.95, ...OMA0, 'out']], legs: [[0, 'walk'], [.95, 'stand']], greif: { L: { welt: RAHMEN, k: [[0, 0], [.8, 0], [1.25, 1]] } }, emo: [[0, 'g_nett'], [1.3, 'curious'], [1.9, 'worried']], look: [[0, 0, 0], [1.1, 0, .7], [1.7, .35, .9]], pitch: [[0, 0], [1.2, .35]], lean: [[0, 0], [1.2, 5]] }); });
   // 1b Ihr Blick: Treppe hinab, unten auf dem hellen Streifen wandert ganz allein ein grosses gelbes T-Shirt; ab "allein" verschwindet es hinter dem Tischtuch · Kreidezahlen · Stoff schleift
   S([1, 'nur'], K, fk('vonoben'), k => { k.weg([0, .8, 'lin']); k.hand(2); oben(k); k.sfx('krabbeln', .2, .35, { dauer: k.d - .3 }); H.baby(k, { welt: [[0, .15, 3.05, Z], [k.d, -.32, 3.95, Z, 'lin']], blick: 112, emo: 'happy' }); });
   // 2 Sie ruft: beugt sich vor, Hand am Mund · Augen weit · der Koerper will los, der Fuss nicht
