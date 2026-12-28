@@ -37,5 +37,5 @@ if ANSICHT == 't':
 # ---------- Folge 16, Kapitel 04 schild ----------
 if ANSICHT == 't':
     # k04_du: DU am Tisch, der Kalender steht vor ihm; k04_blatt: ueber die Schulter auf das Blatt (nur Tischplatte, das Blatt malt die Engine)
-    _F('k04_du', *zug((1.0, -.9, 1.28), (2.4, .56, .93), (1.2, -.7, 1.22), (2.42, .56, .96), 28, 2), puppen=[P(DU, 2.66, .6)])
-    _F('k04_blatt', ((2.6, .46, 1.32), (2.06, .55, .745), 27), ((2.54, .48, 1.24), (2.06, .55, .745), 27), puppen=[])
+    _F('k04_du', *zug((1.0, -.9, 1.3), (2.36, .56, 1.0), (1.17, -.73, 1.25), (2.38, .56, 1.03), 26, 2), puppen=[P(DU, 2.66, .6)])
+    _F('k04_blatt', ((2.78, .46, 1.22), (2.25, .55, .745), 31), ((2.72, .48, 1.16), (2.26, .55, .745), 31), puppen=[])
