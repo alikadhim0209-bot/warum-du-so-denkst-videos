@@ -880,5 +880,29 @@
   "dateien": [
    "tick.mp3"
   ]
+ },
+ "schuh_gras": {
+  "art": "k",
+  "dateien": [
+   "schuh_gras.mp3"
+  ]
+ },
+ "schnueffeln": {
+  "art": "k",
+  "dateien": [
+   "schnueffeln.mp3"
+  ]
+ },
+ "gaehnen": {
+  "art": "k",
+  "dateien": [
+   "gaehnen.mp3"
+  ]
+ },
+ "r_grillen": {
+  "art": "l",
+  "dateien": [
+   "r_grillen.mp3"
+  ]
  }
 }
