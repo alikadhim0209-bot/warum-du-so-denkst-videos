@@ -32,6 +32,8 @@ module.exports = (T, H) => {
   // ---------- vor dem Haus (e14_halt): Bus-Nullpunkt, das schiefe Brot, freigestellter Bus fuer die fahrende Kamera ----------
   C.B = [4.9, 3.08, 0];
   C.brot = (k, o = {}) => H.brot(k, 'so', { neig: 24, farbe: { k: .5, nass: 0 }, licht: H.LICHT.a, ...o });
+  // Uhr ueber eurer Haustuer, nur wenn man sie wirklich sieht (nichts davor)
+  C.hausuhr = (k, h, m, s = 0) => { const q = k.q3; if (!q) return; const p = k.p3(0, 9.42, 2.62); if (p.z < .5 || p.x < 8 || p.x > 1912 || p.y < 8 || p.y > 1072) return; if (q.tiefe) { q.tiefe(); if (q.z[Math.round(p.y) * 1920 + Math.round(p.x)] < p.z - .35) return; } H.uhr(k, h, m, s, { lauf: true }); };
   const bilder = {}; C.vorbild = n => bilder[n] || (bilder[n] = (() => { const { createCanvas, ImageData } = require('@napi-rs/canvas'), path = require('path'), r = require('child_process').spawnSync('ffmpeg', ['-v', 'error', '-i', path.join(__dirname, '..', '..', 'build', 'plates', `e14_halt_${n}.png`), '-vf', 'scale=1920:1080:flags=lanczos', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], { maxBuffer: 1e8 }); if (!r.stdout || r.stdout.length !== 1920 * 1080 * 4) throw new Error('fehlt: python3 sets/e14_halt.py --view ' + n + ' --final'); const c = createCanvas(1920, 1080); c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.stdout), 1920, 1080), 0, 0); return c; })());
   C.vorn = (k, n, dy = 0) => { const im = C.vorbild(n); k.draw(c => c.drawImage(im, 0, dy, 1920, 1080)); };
   // Dienstmuetze in der Hand (papam ohne Muetze = papa)
