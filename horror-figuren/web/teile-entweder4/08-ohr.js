@@ -10,7 +10,10 @@ const OHRN = {}; const ohrM = (t, w, o = {}, L, Re) => { const sd = o.seite ?? -
 // Haende ruhen dicht am eigenen Koerper, nie in der anderen Figur
 const beiSich = (t, s, p) => { const sg = p.hand[s].sg; return { p: p.brust(sg * .19, -.30, .10), F: p.rd(-sg * .20, -.85, .55), N: p.rd(-sg, -.15, .05), pol: p.rd(sg * .8, .1, -1), fi: 'locker' }; };
 // Mila als Geist an Hanas Ohr. Links und Rechts ruecken dafuer ihre Koepfe nach aussen an die Schultern (tief = wie weit)
-const geistO = (t, w, o = {}) => { stufe(5); GEIST.an = o.an ?? .80; const s = .008 * sin(t * 1.3); ohrM(t, w, { y: .035 + s, emo: [[0, 'leer', .5]], ...o }); sanft(mi, 1); if (GEIST.an < .01) mi.f.obj.visible = false; };
+const OHRW = { w: null }; RAUM.push(() => { OHRW.w = null; }); // Alis Regel vom 28.12.: zeigt Hana uns den Ruecken, ist Mila weg. Sieht man ihr Gesicht, ist sie wieder an ihrem Ohr. Weich dazwischen
+function GSICHT() { const w = OHRW.w; if (!w || !mi.f.obj.visible) return; const wi = (r, von) => { const c = KAM.position.clone().sub(von); return Math.abs(((Math.atan2(c.x, c.z) - Math.atan2(r.x, r.z)) / RAD + 540) % 360 - 180); }, a = Math.max(wi(w.dir(0, 0, 1, 'Head'), w.kopfW), wi(w.rd(0, 0, 1), w.kopfW) - 8), b = Math.max(wi(mi.dir(0, 0, 1, 'Head'), mi.kopfW), wi(mi.rd(0, 0, 1), mi.kopfW) - 8), k = (1 - weich((a - 84) / 22)) * (1 - weich((b - 104) / 22)); GEIST.an *= k;   // Kopf und Rumpf zaehlen, auch Mila selbst sehen wir nie von hinten
+  window.GSW = [a, b, k]; if (GEIST.an < .01) mi.f.obj.visible = false; }
+const geistO = (t, w, o = {}) => { stufe(5); GEIST.an = o.an ?? .80; const s = .008 * sin(t * 1.3); ohrM(t, w, { y: .035 + s, emo: [[0, 'leer', .5]], ...o }); sanft(mi, 1); OHRW.w = w; if (GEIST.an < .01) mi.f.obj.visible = false; };
 // seite wie bei ohrM: dort weicht der Kopf ganz, auf der anderen Seite nur ein wenig. Gilt fuer das ganze Bild, egal ob vor oder nach wesen()
 const TIEFM = { tiefL: 0, tiefR: 0 }, tiefAn = () => { for (const o of WES.netze) for (const nm in TIEFM) o.morphTargetInfluences[o.morphTargetDictionary[nm]] = TIEFM[nm]; };
 if (!WES.mimikAlt) { WES.mimikAlt = WES.mimik.bind(WES); WES.mimik = (m) => { const r = WES.mimikAlt(m); WES.tiefAn?.(); return r; }; } WES.tiefAn = tiefAn;

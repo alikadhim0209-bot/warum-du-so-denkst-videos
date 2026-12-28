@@ -24,7 +24,7 @@ RO = {}
 for key, (n, d, a, b, txt) in BU.NEU.items():
     if d not in RO: RO[d] = (lade(f'{ST}/{d}.mp3', d), [w for w in json.load(open(f'{ST}/{d}.json')) if not w['text'].startswith('[') and not w['text'].endswith(']')])
     x, W = RO[d]; w = [q for q in W if a - .06 <= q['start'] < b - .02 and any(c.isalpha() for c in q['text'])]; t = [q for q in txt.split() if any(c.isalpha() for c in q)]; assert len(w) == len(t), (key, [q['text'] for q in w], t)
-    C[key] = (n, *fertig(x, max(0, a - .10), min(len(x)/SR, b + .14), [dict(t=u, a=q['start'], b=q['end']) for u, q in zip(t, w)]))
+    g = d in BU.GENAU; C[key] = (n, *fertig(x, max(0, a - (0 if g else .10)), min(len(x)/SR, b + (0 if g else .14)), [dict(t=u, a=q['start'], b=q['end']) for u, q in zip(t, w)]))
 VOK = {'a': (1, 0), 'ä': (.85, .2), 'e': (.5, .35), 'i': (.28, .6), 'o': (.72, 0), 'ö': (.55, 0), 'u': (.36, 0), 'ü': (.33, 0), 'y': (.3, .3), 'm': (0, 0), 'b': (0, 0), 'p': (0, 0), 'f': (.1, .3), 'w': (.12, .3), 'v': (.1, .3)}
 Z = {}; spur = {n: [] for n in ROLLEN}; t = 0
 def satz(key, t):
@@ -40,16 +40,19 @@ def satz(key, t):
     f = lambda x: np.convolve(np.pad(x, 1, 'edge'), [.22, .56, .22], 'valid'); Z[key] = dict(a=round(t, 3), b=round(t + d, 3), wer=n, w=ws, offen=[round(float(x), 2) for x in np.clip(f(o)*(.35 + .75*env)*(env > .06), 0, 1.1)], zaehne=[round(float(x), 2) for x in f(za)*np.clip(env, 0, 1)]); return d
 for q in BU.FOLGE:
     if q[0] in C: t += q[1]; t += satz(q[0], t); continue
-    Z[q[0]] = dict(a=round(t, 3), b=round(t + q[1], 3)); [satz(k, t + d) for k, d in (q[2] if len(q) > 2 else {}).items()]; t += q[1]
+    Z[q[0]] = dict(a=round(t, 3), b=round(t + q[1], 3)); X = q[2] if len(q) > 2 else {}
+    if isinstance(X, str): X = {k: C[k][2] + q[3] for k, v in BU.NEU.items() if v[1] == X[1:] and k not in [f[0] for f in BU.FOLGE]}   # Aufnahme am Stueck: jeder Satz genau an seiner Stelle
+    [satz(k, t + d) for k, d in X.items()]; t += q[1]
 for k, (n, d) in BU.MIT.items(): satz(k, Z[n]['a'] + d)
 # Das Lachen im Block LACHT: aus lach1/lach2, Schnitte in LACHER = [(Datei, von, bis, Versatz, Pegel)]
 LH = np.zeros(1)
 for d, a, b, v, g0, g1 in BU.LACHER: x = RO[d][0] if d in RO else lade(f'{ST}/{d}.mp3', d); s = x[int(a*SR):int(b*SR)].copy(); s[:480] *= np.linspace(0, 1, 480); s[-960:] *= np.linspace(1, 0, 960); s = np.tanh(s*np.linspace(g0, g1, len(s))); s = s/max(.86, np.abs(s).max())*.86; q0, dq = BU.LACHPAUSE; en = np.convolve(s**2, np.ones(1920), 'same'); j = int((q0 - .12)*SR) + int(np.argmin(en[int((q0 - .12)*SR):int((q0 + .12)*SR)])); print('Atempause bei', round(j/SR, 3), 'Pegel', round(float(np.sqrt(en[j]/1920)), 4)); s[j-480:j] *= np.linspace(1, 0, 480); s[j:j+480] *= np.linspace(0, 1, 480); s = np.concatenate([s[:j], np.zeros(int(dq*SR)), s[j:]]); spur['hana'].append((Z['LACHT']['a'] + v, s)); LH = np.array([np.sqrt(np.mean(s[int(k/FPS*SR):int((k + 1)/FPS*SR)]**2)) for k in range(int(len(s)/SR*FPS))]); LH = LH/np.percentile(LH, 95)
 Z['LACHT']['lach'] = [round(float(q), 2) for q in np.clip(LH, 0, 1.2)]; Z['LACHT']['lach0'] = round(Z['LACHT']['a'] + BU.LACHER[0][3], 3)
+Z['LACHT']['stiche'] = list(BU.STICHE)
 plan = dict(fps=FPS, zeilen=dict(sorted(Z.items(), key=lambda q: q[1]['a'])), unter=[], ende=round(t, 3), dauer=round(t + BU.NACH, 3)); tot = np.zeros(int(plan['dauer']*SR) + SR)
 for n, L in spur.items():
     y = np.zeros_like(tot)
     for a, s in L: i = int(a*SR); y[i:i+len(s)] += s
     sf.write(f'{B}/spur_{n}.wav', y, SR, subtype='FLOAT')
 json.dump(plan, open(f'{B}/plan.json', 'w'), ensure_ascii=False); print('Dauer', plan['dauer'], 'Bilder', int(plan['dauer']*FPS)); print(' | '.join(f"{k} {v['a']:.1f}-{v['b']:.1f}" for k, v in plan['zeilen'].items()))
-db = lambda s: 20*np.log10(np.sqrt(np.mean(np.sort(s**2)[-len(s)//2:]))); h = sf.read(f'{B}/spur_hana.wav')[0]; print('Sechs dB', [round(float(db(h[int(Z[k]['a']*SR):int(Z[k]['b']*SR)])), 1) for k in ('T1', 'T2', 'T3', 'T4', 'T5', 'T6')], 'Spitze', round(float(np.abs(h).max()), 2))
+db = lambda s: 20*np.log10(np.sqrt(np.mean(np.sort(s**2)[-len(s)//2:]))); h = sf.read(f'{B}/spur_hana.wav')[0]; print('Fuenf dB', [round(float(db(h[int(Z[k]['a']*SR):int(Z[k]['b']*SR)])), 1) for k in ('T1', 'T2', 'T3', 'T4', 'T5')], 'Spitze', round(float(np.abs(h).max()), 2))
