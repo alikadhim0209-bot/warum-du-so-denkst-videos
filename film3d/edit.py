@@ -15,6 +15,16 @@ def rd(p, extra=''):
 def wr(p, x):
     x = np.clip(x, -1, 1); w = wave.open(p, 'wb'); w.setnchannels(1 if x.ndim == 1 else 2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
 TEMPO = dict(erzaehler=1.10); PITCH = dict(emil=1.19); GAP_SAME, GAP_OTHER = .09, .16
+def rest_weg(y):
+    """a scrap of the next sentence at the end of a cut line (burst up to .2 s behind a pause, still loud at the cut) is taken out"""
+    m = SR//200; r = np.sqrt((y[:len(y)//m*m].reshape(-1, m)**2).mean(1)) > .005; n = len(r); i = n-1
+    while i > n-8 and not r[i]: i -= 1
+    j = i
+    while j > 0 and r[j]: j -= 1
+    g = j
+    while g > 0 and not r[g]: g -= 1
+    if i > n-8 and i-j < 44 and j-g >= 18: y = y.copy(); y[max(0, (j-3)*m):] = 0
+    return y
 def timing(slug, fac=1.):
     tp = f'{ROOT}/episodes/{slug}.timing.json'
     if os.path.exists(tp): os.remove(tp)
@@ -43,7 +53,7 @@ def timing(slug, fac=1.):
                 i0 = max(0, nz[0]-int(.02*SR)) if len(nz) else 0; i1 = min(len(y), nz[-1]+int(.05*SR)) if len(nz) else len(y); y = y[i0:i1]; f = int(.008*SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
                 for z in c: tw.append(dict(word=z['text'], start=pos+max(0, z['start']-a-i0/SR), end=pos+max(.03, z['end']-a-i0/SR)))
                 out.append(y); pos += len(y)/SR+.12; out.append(np.zeros(int(.12*SR), 'f4'))
-            y = np.concatenate(out[:-1]); sg = f'/tmp/_seg_{os.getpid()}.wav'; wr(sg, y); pi = v.get('pitch', PITCH.get(v['who'], 1.)); y = rd(sg, f'-af asetrate={int(SR*pi)},aresample={SR},atempo={tempo/pi:.4f}'); rms = np.sqrt((y[np.abs(y) > .01]**2).mean()) if (np.abs(y) > .01).any() else .1; y *= .13/rms
+            y = np.concatenate(out[:-1]); y = rest_weg(y); sg = f'/tmp/_seg_{os.getpid()}.wav'; wr(sg, y); pi = v.get('pitch', PITCH.get(v['who'], 1.)); y = rd(sg, f'-af asetrate={int(SR*pi)},aresample={SR},atempo={tempo/pi:.4f}'); rms = np.sqrt((y[np.abs(y) > .01]**2).mean()) if (np.abs(y) > .01).any() else .1; y *= .13/rms
             for z in tw: z['start'] /= tempo; z['end'] = min(z['end']/tempo, len(y)/SR)
             seg[li] = (y, tw)
     t = .0; T = dict(lines={}, shots={}); Y = []; last = None; first = True

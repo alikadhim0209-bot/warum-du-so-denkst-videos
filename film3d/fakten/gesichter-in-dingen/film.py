@@ -1,6 +1,6 @@
 """Gesichter in Dingen: Lena comes into the laundry room at night, the washing machine seems to scream at her; she learns why, hangs a cloth over it, and it still looks.
 Metres. Machine: front face y = 0, middle x = 0, wall behind it y = .66; Lena's door y = -2.55. s10 = same room, light, camera height as s1.
-techniques (AUFTRAG list): s1: 4, 5, 7, 8 | s2, s2c: 4, 5, 6, 12 | s2b: 4, 5, 7, 8 | s3, s7: 4, 5, 9 (light cones) | s4: 4, 5 | s5: 4, 5 | s6: 4, 5 | s6b: 4, 5, 12 | s7b, s8: 1, 3, 4, 5, 7, 9 | s9: 3, 4, 5, 8 | s9b: 4, 5, 7 | s9c: 4, 5, 9 | s10: 4, 5, 6 (own cloth solver), 12"""
+techniques (AUFTRAG list): s1: 4, 5, 7, 8 | s2, s2c: 4, 5, 6, 12 | s2b: 4, 5, 7, 8 | s3, s7: 4, 5, 9 | s4: 4, 5 | s5: 4, 5 | s6: 4, 5 | s6b: 4, 5, 12 | s7b, s8: 1, 3, 4, 5, 7, 9 | s9: 3, 4, 5, 8 | s9b: 4, 5, 7 | s9c: 4, 5, 9 | s10: 4, 5, 6 (own cloth solver), 12"""
 from kern import *
 import kern, os, sys, math, random
 import numpy as np
@@ -73,9 +73,34 @@ def knuell(r, m, seed, loc=(0, 0, 0), gr=(1, 1, 1), falten=.24, sub=5):
     setze(o, v); return o
 # ================================================================= the machine
 MZ = .385; MR = .150; KX, KZ = .178, .742             # mouth: middle height, clear radius; eyes (knobs)
+def gebraucht(m, dreck='#a8895f', k=.75, rau=(.22, .52)):
+    """years of use on a painted surface: yellowed patches, run marks downwards, grime near the floor, uneven gloss"""
+    if m.get('alt'): return m
+    m['alt'] = 1; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); g = N('ShaderNodeTexCoord'); I = p.inputs['Base Color']; alt = I.links[0].from_socket if I.links else None; fa = tuple(I.default_value)
+    def rausch(sk, de, vec=None, von=.5, bis=.75):
+        a = N('ShaderNodeMapping'); a.inputs['Scale'].default_value = vec or (1, 1, 1); L(g.outputs['Object'], a.inputs[0]); n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = sk; n.inputs['Detail'].default_value = de; L(a.outputs[0], n.inputs['Vector']); r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = von; r.inputs['From Max'].default_value = bis; L(n.outputs[0], r.inputs[0]); return r.outputs[0]
+    def rech(op, a, b):
+        q = N('ShaderNodeMath'); q.operation = op; q.use_clamp = True
+        for i, v in enumerate((a, b)): (L(v, q.inputs[i]) if hasattr(v, 'node') else setattr(q.inputs[i], 'default_value', v))
+        return q.outputs[0]
+    sx = N('ShaderNodeSeparateXYZ'); L(g.outputs['Object'], sx.inputs[0]); u = N('ShaderNodeMapRange'); u.inputs['From Min'].default_value = -.20; u.inputs['From Max'].default_value = -.41; L(sx.outputs[2], u.inputs[0])
+    w = rech('ADD', rech('MULTIPLY', rausch(5, 5), .45), rech('MULTIPLY', rausch(6, 4, (7, 7, .5), .52, .74), .42)); w = rech('ADD', w, rech('MULTIPLY', u.outputs[0], rausch(16, 6, None, .30, .70))); w = rech('ADD', w, rech('MULTIPLY', rausch(120, 2, None, .68, .74), .5))
+    mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; A, B = [q for q in mx.inputs if q.type == 'RGBA'][:2]; A.default_value = fa; B.default_value = (*rgb(dreck), 1); L(rech('MULTIPLY', w, k), mx.inputs[0])
+    if alt: L(alt, A)
+    L(next(q for q in mx.outputs if q.type == 'RGBA'), I); r = N('ShaderNodeMapRange'); r.inputs['To Min'].default_value = rau[0]; r.inputs['To Max'].default_value = rau[1]; L(rausch(9, 6, None, .35, .65), r.inputs[0]); L(r.outputs[0], p.inputs['Roughness']); return m
+def macke(ort, gr, m, seed, ebene='xz', d=.0006):
+    """chipped spot: small ragged flake lying on a surface"""
+    r = random.Random(seed); n = 11; P = [(math.cos(2*math.pi*i/n)*gr*r.uniform(.55, 1.2), math.sin(2*math.pi*i/n)*gr*r.uniform(.35, .95)) for i in range(n)]; return kern._mesh('macke', np.array([(ort[0]+a, ort[1]-d, ort[2]+b) for a, b in P]), [tuple(range(n))], m)
+def riss(P, m, b=.0009, seed=1):
+    """hair crack in a tile"""
+    r = random.Random(seed); Q = [P[0]]
+    for a, c in zip(P, P[1:]):
+        for i in range(1, 7): Q.append((a[0]+(c[0]-a[0])*i/6+r.uniform(-.0022, .0022), a[1], a[2]+(c[2]-a[2])*i/6+r.uniform(-.0022, .0022)))
+    return schlauch(Q, b, m)
 def maschine(t, ruettel=1., hoch=lambda f: 1., licht=1., dreh_v=15.):
     """washing machine without brand, 60 x 58 x 85 cm; returns the rocking group"""
     import bpy; we = mat('m_lack', '#dfe5e8', .26, lack=.6, relief=.02, korn=9); pa = mat('m_blende', '#54636e', .34, lack=.3, relief=.04, korn=300); ch = mat('m_chrom', '#d5dbe0', .16, metall=1.); du = mat('m_dunkel', '#15181b', .4); gu = mat('m_gummi', '#3b4146', .55, relief=.1, korn=60); st_ = mat('m_trommel', '#4b5358', .36, metall=1., relief=.05, korn=30); hell = mat('m_ring', '#f7f6f1', .3, lack=.5); sw = mat('m_knopf', '#121417', .22, lack=.9)
+    gebraucht(we); gebraucht(pa, '#8d8a80', .5, (.28, .60)); rost = mat('m_rost', '#6b3a22', .9, relief=.5, korn=400, fleck=.6, fleck_farbe='#2e2623')
     A = []; k = box((.60, .58, .82), (0, .29, .435), we, r=0, name='gehaeuse'); fase(k, .016, 4); lo = zyl(.172, .5, (0, .0, MZ), we, 'y', n=96); bohren(k, lo); k.modifiers.move(k.modifiers.find('loch'), 0); A += [k, lo]
     A += [box((.602, .012, .135), (0, -.003, .772), pa, .005), box((.602, .60, .022), (0, .288, .857), we, .008), box((.56, .52, .03), (0, .29, .03), du, .004)]+[zyl(.024, .032, (x, y, .016), gu, n=24) for x in (-.24, .24) for y in (.06, .52)]
     for s in (-1, 1):                                                             # knobs: chrome bezel, pale scale ring, dark grip
@@ -85,6 +110,7 @@ def maschine(t, ruettel=1., hoch=lambda f: 1., licht=1., dreh_v=15.):
         A += [box((.0035, .002, .010), (s*KX+.0425*math.sin(a), -.0160, KZ+.026+.0425*math.cos(a)), mat('m_strich', '#7d878e', .5), 0) for a in np.linspace(0, 2*math.pi, 12, endpoint=False)]
         for q in A[-12:]: q.rotation_euler.y = math.atan2(q.location.x-s*KX, q.location.z-KZ-.026)
         A.append(box((.004, .003, .013), (s*KX+.012, -.0455, KZ+.026+.013), mat('m_marke', '#f2f4f5', .4), .001)); A[-1].rotation_euler.y = math.radians(42)
+    A += [macke(o_, g_, rost, i) for i, (o_, g_) in enumerate((((-.283, 0, .052), .010), ((-.262, 0, .034), .006), ((.288, 0, .300), .005), ((.272, 0, .038), .009), ((-.289, 0, .560), .0045), ((.140, 0, .640), .0035), ((-.220, 0, .180), .0030), ((.030, 0, .036), .005)))]
     A += [box((.170, .014, .092), (0, -.008, .766), we, .006), box((.105, .012, .022), (0, -.013, .748), du, .006), box((.110, .010, .010), (0, -.018, .761), ch, .004)]      # detergent drawer = nose
     A += [box((.014, .006, .007), (x, -.012, .722), mat('m_led%d' % i, c, .3, leucht=l), .002) for i, (x, c, l) in enumerate(((-.105, '#ffb43a', 5.), (.105, '#59d98a', 1.)))]
     A += [box((.13, .008, .085), (.205, -.002, .095), we, .004), box((.03, .006, .012), (.205, -.007, .122), du, .002)]
@@ -115,6 +141,11 @@ def raum(t, tuer=False, flackern=1.):
     import bpy; rng = random.Random(4); wa = kacheln('wandkachel', '#8fb9b6', '#7fadab', '#d9ddd6', .10, .10); wo = mat('putz', '#c9bfa8', .9, relief=.35, korn=14, fleck=.45, fleck_farbe='#a99c84'); bo = kacheln('boden', '#6d5a4d', '#7d6656', '#3c3631', .20, .20, 'xy', .16, .5); hz = M('holz'); ro = mat('kupferrohr', '#c47a4c', .32, metall=1., relief=.1, korn=25, fleck=.3); wr = mat('weissrohr', '#dcdcd4', .45, relief=.05, korn=20)
     box((3.4, 3.6, .1), (0, -1., -.05), bo, 0); box((3.4, .1, 1.5), (0, .71, .75), wa, 0); box((3.4, .1, 1.2), (0, .72, 2.1), wo, 0); box((3.4, .022, .028), (0, .655, 1.51), mat('borte', '#2f6f72', .25, lack=.6), .008); box((3.4, 3.6, .1), (0, -1., 2.65), wo, 0)
     for s in (-1, 1): box((.1, 3.6, 1.5), (s*1.60, -1., .75), kacheln('wandkachel_s', '#8fb9b6', '#7fadab', '#d9ddd6', .10, .10, 'yz'), 0); box((.1, 3.6, 1.2), (s*1.61, -1., 2.1), wo, 0)
+    # worn tiles: replaced ones in a slightly different green, hair cracks, chipped corners with pale clay
+    for i, (a_, b_) in enumerate(((-6, 11), (4, 13), (-3, 14), (6, 9), (-8, 8), (1, 12))): box((.0955, .006, .0955), ((a_+.5)*.10, .6585, (b_+.5)*.10), gebraucht(mat('ersatz%d' % (i % 3), ('#9cc0b4', '#86b3b8', '#a3bfb0')[i % 3], .22, lack=.4), '#8a7f68', .5), .002)
+    dk = mat('riss', '#4a4a42', .9); ton = mat('scherbe', '#c9b79a', .95, relief=.6, korn=300)
+    for i, P in enumerate((((-.47, .6595, 1.20), (-.43, .6595, 1.25), (-.412, .6595, 1.30)), ((-.60, .6595, .70), (-.55, .6595, .66), (-.50, .6595, .60)), ((.61, .6595, 1.30), (.65, .6595, 1.36), (.70, .6595, 1.38)))): riss(P, dk, seed=i)
+    for i, (x, z, g_) in enumerate(((-.40, 1.20, .011), (.30, 1.20, .008), (.20, .90, .009), (-.50, 1.00, .012), (.10, 1.40, .007), (.60, 1.10, .010))): macke((x+.006, .6595, z-.006), g_, ton, 40+i)
     # pipes, valve, sockets
     schlauch([(-.62, .60, 2.6), (-.62, .60, 1.18), (-.60, .60, 1.12), (-.42, .60, 1.10), (1.55, .60, 1.10)], .013, ro); schlauch([(-.70, .60, 2.6), (-.70, .60, .1)], .026, wr); [zyl(.019, .03, (x, .60, 1.10), ro, 'x', n=24) for x in (-.2, .55)]; [box((.02, .06, .05), (x, .63, 1.10), M('stahl_matt'), .005) for x in (-.3, .8)]
     schlauch([(.44, .59, 1.10), (.44, .58, 1.02), (.42, .55, .97), (.36, .53, .80), (.30, .60, .66)], .012, mat('schlauchgrau', '#8a9196', .5, relief=.2, korn=90)); v = [zyl(.012, .05, (.44, .57, 1.10), M('messing'), 'y', n=24)]; rd = mat('ventilrot', '#c9261e', .35, lack=.5); schlauch([(.44+.030*math.cos(a), .535, 1.10+.030*math.sin(a)) for a in np.linspace(0, 6.28, 10, endpoint=False)], .006, rd, zyklisch=True); [box((.056, .006, .008), (.44, .535, 1.10), rd, .002), box((.008, .006, .056), (.44, .535, 1.10), rd, .002)]
@@ -309,7 +340,7 @@ def s5(t):
         l = punkt('birnenlicht%d' % n, (CX+.02, -.20, CZ+.05), 0, (1, .80, .4), .05); key(l.data, 'energy', [(1, 0), (ank-1, 0), (ank+3, 2.4), (t.N, 1.6)]); O.append(l)
         k = karte(b2 if n else b1, (.62, .72), (-.98, -.05, .02), .12); O.append(k); O += [box((.05, .05, .62), (-.98, .0, -.68), mat('sockel'), .01), box((.5, .36, .05), (-.98, .0, -1.01), mat('sockel'), .015)]
         pu = lambda f, n=n: 1+.06*math.exp(-((f-(sch+2 if n == 0 else me+4))/5.)**2); bahn_key(k, 'scale', lambda f, pu=pu: (pu(f),)*3, t.N, 2); gg = gruppe(O, name='reihe%d' % n); gg.location = (0, 0, z)
-    kamera([(1, (-.10, -8.1, -.25), (.16, 0, -.60)), (sch, (.0, -7.9, -.25), (.17, 0, -.60)), (an, (.55, -7.45, -.22), (.23, 0, -.55)), (fr, (.50, -7.4, -.22), (.23, 0, -.54)), (t.N, (.10, -7.6, -.25), (.20, 0, -.57))], 48)
+    kamera([(1, (-.10, -8.1, -.25), (.16, 0, -.60)), (sch, (.0, -7.9, -.25), (.17, 0, -.60)), (an, (.50, -7.75, -.20), (.18, 0, -.51)), (fr, (.46, -7.7, -.20), (.18, 0, -.505)), (t.N, (.10, -7.85, -.22), (.17, 0, -.53))], 48)
 # ================================================================= the kitchen wall that looks back
 HAKEN, DOSE, PAPRIKA, TOASTER = (-.36, -.02, 1.66), (-.375, -.012, 1.36), (.335, -.10, 1.325), (.395, -.13, 1.62)
 def kueche(t, rast):
@@ -357,7 +388,7 @@ class Laub:
         s.T = np.array(q); m = len(q); P = np.empty((0, 3))
         while len(P) < n:
             c = r.uniform((-1.25, -.62, .02), (1.25, .15, 2.35), (n*3, 3)); d = (c[:, 0]/1.25)**2+((c[:, 2]-1.0)/1.4)**2; b = r.uniform(size=len(c)); v = -.30-.24*np.sqrt(np.maximum(0, 1-d))+.10*np.sin(c[:, 0]*7+c[:, 2]*5); P = np.concatenate([P, c[(d < 1.0) & (c[:, 1] > v) & (c[:, 1] < v+.34) & (b < 1.05-.35*d)]])
-        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n)
+        s.P = P[:n]; s.g = r.uniform(.065, .125, n); s.a = r.uniform(0, 2*np.pi, n); s.k = r.uniform(.5, 2.0, n); s.ph = r.uniform(0, 6.28, n); s.fr = r.uniform(.8, 1.3, n); s.gi = r.uniform(-.5, .5, n); s.br = r.uniform(.72, 1.28, n)[:, None]; s.ro = r.uniform(-.4, 2.6, n)[:, None]; s.sb = r.normal(0, .16, n)[:, None]
         x, z = s.P[:, 0]-AST.x, s.P[:, 2]-(AST.z+.07); s.nah = np.exp(-((x/.27)**2+(z/.30)**2)**1.6); l = np.hypot(x, z)+1e-6; s.weg = np.stack([x/l, np.full(n, .25), z/l], 1)
         me = kern._mesh('laub', np.zeros((n*m, 3)), [[i*m+q for q in f] for i in range(n) for f in F], None); s.o = me; ma_, nt, p, N, L = _neu('blatt'); at = N('ShaderNodeAttribute'); at.attribute_name = 'ton'; rp = N('ShaderNodeValToRGB'); e = rp.color_ramp.elements; C = ('#24451f', '#3d6a2b', '#6d8f35', '#b48a2c')
         e[0].color = (*rgb(C[0]), 1); e[1].color = (*rgb(C[3]), 1); [setattr(e.new(p_), 'color', (*rgb(c), 1)) for p_, c in ((.4, C[1]), (.82, C[2]))]; L(at.outputs['Fac'], rp.inputs[0]); L(rp.outputs[0], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .38; p.inputs['Transmission Weight'].default_value = 0; out = next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL'); tl = N('ShaderNodeBsdfTranslucent'); L(rp.outputs[0], tl.inputs[0]); mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = .30; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0]); me.data.materials.append(ma_)
@@ -365,7 +396,7 @@ class Laub:
     def lage(s, zeit, wind, auf, stoss=0.):
         """wind 0..1 from the left in gusts, auf = curtain in front of the knothole, stoss = push from the bird"""
         w = wind*(.55+.45*np.sin(zeit*1.9-s.P[:, 0]*2.2+s.P[:, 2]*.8)); zi = np.sin(zeit*6.5*s.fr+s.ph); P = s.P+s.weg*(s.nah*(auf*.23+stoss*.12))[:, None]; h = s.P[:, 2]/2.2; P = P+np.stack([.075*w*h+.012*wind*zi, .010*wind*np.sin(zeit*4*s.fr+s.ph), -.012*w], 1)
-        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
+        a = s.a+.10*wind*zi; k = s.k+.38*w+.22*wind*zi+.3*stoss*s.nah; gi = s.gi+.20*wind*np.sin(zeit*5.1*s.fr+s.ph*2); T = s.T[None]*s.g[:, None, None]; u_ = s.T[None, :, 2]; T = np.stack([T[..., 0]*s.br+s.sb*u_**2*s.g[:, None], T[..., 1]*s.ro, T[..., 2]], -1); c_, s_ = np.cos(gi)[:, None], np.sin(gi)[:, None]; X = T[..., 0]*c_-T[..., 1]*s_; Y = T[..., 0]*s_+T[..., 1]*c_; Zz = T[..., 2]
         c_, s_ = np.cos(k)[:, None], np.sin(k)[:, None]; Y, Zz = Y*c_-Zz*s_, Y*s_+Zz*c_; c_, s_ = np.cos(a)[:, None], np.sin(a)[:, None]; X, Zz = X*c_-Zz*s_, X*s_+Zz*c_; setze(s.o, (np.stack([X, Y, Zz], -1)+P[:, None]).reshape(-1, 3))
 def wald(t, nacht=False):
     """edge of the forest at dusk: old beech with a knothole, bush, mist, trunks behind"""
@@ -387,16 +418,28 @@ def wald(t, nacht=False):
     if nacht: welt('#2a4480', .45); flaechenlicht('mond', (-1.9, -2.2, 3.4), (0, 0, 1.0), .8, 130, (.62, .78, 1.))
     else: flaechenlicht('vorn', (-.9, -3.4, 1.9), (0, -.2, 1.05), 1.2, 95, (.95, .95, 1.)); welt('#9fb0cc', .8); flaechenlicht('himmelslicht', (-1.6, -3.0, 3.4), (0, -.3, 1.), 1.8, 190, (.86, .92, 1.)); flaechenlicht('abend', (3.2, 1.6, 1.9), (0, -.2, 1.1), .9, 170, (1, .56, .26))
     return B
+def federkleid(name, P, D, NO, C, g, br=.36):
+    """many small feathers as one mesh: P root, D direction, NO outwards, C colour, g length"""
+    n = len(P); D = D/np.linalg.norm(D, axis=1, keepdims=True); S = np.cross(D, NO); S /= np.linalg.norm(S, axis=1, keepdims=True)+1e-9; U = np.cross(S, D); q = []
+    for u, w, h in ((0, .25, 0), (.35, .95, .05), (.7, 1., .06), (.92, .62, .02)): q += [(u, -w, h-.05*w), (u, 0, h+.02), (u, w, h-.05*w)]
+    q.append((1.06, 0, -.02)); q = np.array(q); m = len(q); g = np.broadcast_to(g, (n,)); b_ = np.broadcast_to(br, (n,)); X = P[:, None]+g[:, None, None]*(q[None, :, :1]*D[:, None]+q[None, :, 1:2]*(b_[:, None, None]*S[:, None])+q[None, :, 2:]*U[:, None])
+    f = [(3*i+a, 3*i+a+1, 3*i+a+4, 3*i+a+3) for i in range(3) for a in (0, 1)]+[(9, 10, 12), (10, 11, 12)]; ma_ = kern._M.get('feder')
+    if ma_ is None:
+        ma_, nt, p, N, L = _neu('feder'); at = N('ShaderNodeAttribute'); at.attribute_name = 'farbe'; L(at.outputs['Color'], p.inputs['Base Color']); p.inputs['Roughness'].default_value = .82; kern._M['feder'] = ma_
+    o = kern._mesh(name, X.reshape(-1, 3), [tuple(k*m+a for a in F_) for k in range(n) for F_ in f], ma_); c = np.repeat(C[:, None], m, 1).copy(); c[:, [1, 4, 7, 10]] *= .82; c[:, 9:] *= .90; a = o.data.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.concatenate([c, np.ones((n, m, 1))], -1).astype('f4').ravel()); return o
 def vogel():
-    """robin, 14 cm, flies towards -Y; returns (group, wings)"""
-    br = mat('vogelbraun', '#7a5a3c', .8, relief=.6, korn=160); ro = mat('vogelbrust', '#e0652a', .8, relief=.6, korn=160); we = mat('vogelbauch', '#efe6d6', .8, relief=.5, korn=160); du = mat('vogeldunkel', '#17130f', .2, lack=.8)
-    K = [kugel(.034, (0, 0, 0), br, (1, 1.55, 1), 4), kugel(.0325, (0, -.008, -.007), we, (.95, 1.45, .95), 4), kugel(.0245, (0, -.050, .016), br, sub=4), kugel(.0235, (0, -.054, .009), ro, (1, .95, .95), 4), kugel(.028, (0, -.030, -.003), ro, (1.02, 1.1, 1.02), 4), dreh([(0, 0), (.0045, 0), (0, .016)], du, 16, 'schnabel', (0, -.072, .015)), box((.026, .070, .004), (0, .078, .004), br, .0015)]; K[5].rotation_euler = (math.pi/2, 0, 0)
-    K += [kugel(.0042, (s*.0165, -.061, .021), du, sub=3) for s in (-1, 1)]; F = []
-    for s in (-1, 1):
-        v = []; f = []
-        for i in range(8):
-            u = i/7; c = .058*(1-u**2.2)**.5+.006; v += [(s*u*.125, -.020+.026*u-.0, .002*math.sin(u*3)), (s*u*.125, -.020+.026*u+c, -.003)]
-        f = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(7)]; o = kern._mesh('fluegel', v, f, br); o.modifiers.new('d', 'SOLIDIFY').thickness = .003; q = gruppe([o], name='schulter'); q.location = (s*.022, -.004, .014); F.append(q)
+    """robin, 14 cm, flies towards -Y; body, wings and tail covered with single feathers; returns (group, wings)"""
+    r = np.random.default_rng(3); du = mat('vogeldunkel', '#17130f', .2, lack=.8); haut_ = mat('vogelhaut', '#7a6248', .95); hell = np.array(rgb('#ece2d0')[:3]); br = np.array(rgb('#75583c')[:3]); ro = np.array(rgb('#cf6128')[:3]); gr = np.array(rgb('#8f9290')[:3])
+    Y_ = np.array([-.078, -.074, -.064, -.050, -.036, -.020, 0, .022, .042, .058, .068]); R_ = np.array([.001, .012, .0205, .0238, .0245, .0300, .0340, .0310, .0215, .0115, .003]); Z_ = np.array([.013, .013, .014, .0135, .008, .001, -.002, -.001, .002, .004, .005]); rad_ = lambda y: np.interp(y, Y_, R_); zm = lambda y: np.interp(y, Y_, Z_)
+    y = np.linspace(-.078, .068, 40); w = np.linspace(0, 2*np.pi, 28, endpoint=False); V_ = np.array([(rad_(a)*.93*math.sin(b), a, zm(a)+rad_(a)*.93*math.cos(b)) for a in y for b in w]); K = [kern._mesh('koerper', V_, [(i*28+k, i*28+(k+1) % 28, (i+1)*28+(k+1) % 28, (i+1)*28+k) for i in range(39) for k in range(28)], haut_)]
+    n = 9500; y = r.uniform(-.075, .062, n*3); y = y[r.uniform(size=n*3)*.036 < rad_(y)][:n]; n = len(y); b = r.uniform(0, 2*np.pi, n); NO = np.stack([np.sin(b), -np.gradient(R_, Y_)[np.clip(np.searchsorted(Y_, y), 0, 10)]*.6, np.cos(b)], 1); NO /= np.linalg.norm(NO, axis=1, keepdims=True); P = np.stack([rad_(y)*.95*np.sin(b), y, zm(y)+rad_(y)*.95*np.cos(b)], 1); D = np.array([0, 1., 0])-NO*NO[:, 1:2]+NO*.22+r.normal(0, .10, (n, 3))
+    h = -np.cos(b)+r.normal(0, .10, n); C = np.where((h > .05)[:, None], hell, br); gs = (y < -.004+r.normal(0, .004, n)) & (h > -.30-.45*(y < -.048)); ra = (~gs) & (h > -.55) & (y < .004) & (h < .25); C = np.where(ra[:, None], gr, C); C = np.where(gs[:, None], ro, C); C = C*r.normal(1, .11, (n, 1)); C = np.clip(C, .01, 1); K.append(federkleid('gefieder', P, D, NO, C, r.uniform(.0075, .0125, n)*np.clip(rad_(y)/.026, .40, 1.1), .25))
+    sn = dreh([(0, 0), (.0046, 0), (.0030, .009), (0, .0175)], du, 16, 'schnabel', (0, -.0745, .0125)); sn.rotation_euler = (math.pi/2, 0, 0); K.append(sn); K += [kugel(.0040, (sg*.0178, -.0635, .0185), du, sub=3) for sg in (-1, 1)]
+    k = 11; a = np.linspace(-.24, .24, k); K.append(federkleid('schwanz', np.stack([a*.03, np.full(k, .052), .004+.0006*np.abs(np.arange(k)-5.)], 1), np.stack([np.sin(a), np.cos(a), np.full(k, -.04)], 1), np.tile([0, 0, 1.], (k, 1)), np.clip(br*.8*r.normal(1, .08, (k, 1)), 0, 1), .062, .10)); F = []
+    for sg in (-1, 1):
+        def reihe(m, x0, x1, l0, l1, w0, w1, z, f, bb): u = np.linspace(0, 1, m); W_ = np.radians(w0+(w1-w0)*u**1.5); return np.stack([sg*(x0+(x1-x0)*u), -.012+.022*u-.030*np.sin(u*np.pi)*.4, np.full(m, z)+.0004*np.arange(m)], 1), np.stack([sg*np.sin(W_), np.cos(W_), np.full(m, -.03)], 1), np.tile([0, 0, 1.], (m, 1)), np.clip(f*r.normal(1, .10, (m, 1)), 0, 1), (l0+(l1-l0)*np.sin(u*np.pi*.62))*r.normal(1, .03, m), np.full(m, bb)
+        A = [reihe(19, .002, .078, .046, .068, 4, 72, 0, br*.62, .125), reihe(20, .002, .074, .024, .034, 4, 66, .0022, br*.9, .21), reihe(22, .000, .072, .013, .018, 4, 60, .0040, br*1.1, .32), reihe(22, .000, .070, .008, .010, 0, 50, .0052, br*1.15, .40)]
+        q = gruppe([federkleid('fluegel', *[np.concatenate(z) for z in zip(*A)])], name='schulter'); q.location = (sg*.022, -.004, .014); F.append(q)
     return gruppe(K+F, name='vogel'), F
 def s7b(t):
     ge, bu, ko, sr = t.wort('Gesicht'), t.wort('Gebüsch'), t.wort('kostet'), t.wort('Schreck'); B = wald(t); lb = Laub(5200); fl = ko+3
@@ -486,7 +529,7 @@ def s9c(t):
 # ================================================================= the cloth
 def tuchlauf(N, rutsch, H=None):
     """own cloth solver (position based), in the frame of the machine; result cached. The front half falls over the face, on `rutsch` it slides to the right and frees one knob"""
-    p = f'{ZW}/tuch_{N}_{rutsch}.npy'
+    p = f'{ZW}/tuch2_{N}_{rutsch}.npy'
     if os.path.exists(p): return np.load(p)
     nu, nv = 73, 97; W_, L_ = .90, 1.20; dx, dy = W_/(nu-1), L_/(nv-1); X, Y = np.meshgrid(np.linspace(-W_/2, W_/2, nu)+.05, np.linspace(.575, .575-L_, nv), indexing='ij'); r = np.random.default_rng(1); from scipy.ndimage import gaussian_filter as gf; Z = np.full(X.shape, .884)+gf(r.standard_normal(X.shape), 5)*.06
     c = np.clip((-Y-.02)/.30, 0, 1); Z = Z+.10*c-.30*np.clip(-Y-.28, 0, 1); P = np.stack([X, Y, Z], -1); Q = P.copy(); dt = 1/FPS/6
@@ -514,7 +557,7 @@ def tuchlauf(N, rutsch, H=None):
                         ax = 0 if a[0] != slice(None) else 1; A = P[a]; B = P[b]; d = B-A; l = np.linalg.norm(d, axis=-1, keepdims=True); c = d*(1-L0/np.maximum(l, 1e-9))*.5*k; ma_ = np.zeros(A.shape[:2]+(1,)); st2 = 2 if L0 < 1.6*max(dx, dy) else 4
                         idx = np.arange(A.shape[ax]); ma2 = ((idx//(st2//2)) % 2 == g).astype(float); ma_ = ma_+(ma2[:, None, None] if ax == 0 else ma2[None, :, None]); P[a] += c*ma_; P[b] -= c*ma_
                 P = stoss(P, Q, 0.)
-            P[:, 0, 1] = .575; P[:, 0, 2] = .874; P[:, 0, 0] = X[:, 0]+.235*st(rutsch-2, rutsch+22, f+_/6)
+            P[..., 1] = np.minimum(P[..., 1], .585); hz = np.abs(X[:, 0]) < .30; P[hz, 0, 1] = .575; P[hz, 0, 2] = .874; P[hz, 0, 0] = X[hz, 0]+.235*st(rutsch-2, rutsch+22, f+_/6)
             P = stoss(P, Q, .6*(1-sl)+.30*sl, .0011*(1-sl)+.0002*sl)
             if f >= rutsch-3: g0 = lambda q: .235*st(rutsch-2, rutsch+22, q); o_ = (Q[..., 2] > .862) & (Q[..., 1] > .0) & (np.abs(Q[..., 0]) < .285); P[o_] = Q[o_]+np.array([g0(f+(_+1)/6)-g0(f+_/6), 0, 0])       # the part on the lid creeps to the right with the shaking and stops
             if f < rutsch-3: h_ = (np.abs(P[..., 0]-.24) < .10) & (np.abs(P[..., 1]-.22) < .12) & (P[..., 2] > .85); P[h_] = Q[h_]       # hands press it down
@@ -525,7 +568,7 @@ def s10(t):
     m = stoff('geschirrtuch', '#efe7d6', 0., 700); nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); at = N('ShaderNodeAttribute'); at.attribute_name = 'farbe'; L(at.outputs['Color'], p.inputs['Base Color']); tl = N('ShaderNodeBsdfTranslucent'); L(at.outputs['Color'], tl.inputs[0]); mx = N('ShaderNodeMixShader'); mx.inputs[0].default_value = .42; L(p.outputs[0], mx.inputs[1]); L(tl.outputs[0], mx.inputs[2]); L(mx.outputs[0], next(q for q in nt.nodes if q.type == 'OUTPUT_MATERIAL').inputs[0])
     o = kern._mesh('tuch', A[0].reshape(-1, 3), F, m); c = np.tile(np.array([*rgb('#efe7d6'), 1.]), (nu, nv, 1)); ro = np.array([*rgb('#b8322f'), 1.]); [c.__setitem__((slice(a, b), slice(None)), ro) for a, b in ((4, 6), (8, 9), (nu-6, nu-4), (nu-9, nu-8))]; [c.__setitem__((slice(None), slice(a, b)), ro) for a, b in ((nv-7, nv-4), (nv-10, nv-9), (4, 7))]; at_ = o.data.attributes.new('farbe', 'FLOAT_COLOR', 'POINT'); at_.data.foreach_set('color', c.astype('f4').ravel()); o.modifiers.new('g', 'SUBSURF').render_levels = 1; o.parent = ma_
     pro_bild(lambda f: setze(o, A[min(len(A)-1, max(0, f))].reshape(-1, 3)))
-    h, e = lena(t, (.735, .14), -78, 11, .7); wi = t.wort('wirst')
+    h, e = lena(t, (.625, .14), -78, 11, .7); wi = t.wort('wirst')
     with Mo.batch(h):
-        Mo.set_pose(h, 'haende_tisch', 0, table=.881); Mo.set_pose(h, 'abwehr', wi-6, blend=14); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'aengstlich', wi-6, blend=8); Mo.look(h, (.05, -.05, .80), 0, head=.6); Mo.look(h, (-.1, -.1, .55), wi, head=.6, blend=6)
+        Mo.set_pose(h, 'haende_tisch', 0, table=.876, lean=17); Mo.set_pose(h, 'abwehr', wi-6, blend=14); Mo.emotion(h, 'besorgt', 0); Mo.emotion(h, 'aengstlich', wi-6, blend=8); Mo.look(h, (.05, -.05, .80), 0, head=.6); Mo.look(h, (-.1, -.1, .55), wi, head=.6, blend=6)
     flaechenlicht('gesicht', (.0, -1.0, 1.75), e, .5, 6, (1, .85, .62)); kam(t, [(1, (.17, -2.10, .84), (.16, 0, .82)), (wi, (.13, -1.80, .80), (.12, 0, .74)), (ru+2, (.03, -1.28, .72), (.03, 0, .53)), (t.N, (0, -1.10, .68), (.0, 0, .515))], 34)

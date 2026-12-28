@@ -1,0 +1,255 @@
+{
+ "slug": "lob-macht-schummler",
+ "kanal": "psyche",
+ "fps": 30,
+ "title": "Papa lobt ihn. Eine Minute später SCHUMMELT er. Warum?",
+ "question": "Warum schummeln Kinder nach diesem Lob eher?",
+ "description": "Zwei Sätze, die fast gleich klingen, und ein Kind allein mit einer Karte. In einem Versuch mit 300 Kindern (3 und 5 Jahre) schummelten nach „Du bist so schlau“ deutlich mehr als nach „Das hast du gut gemacht“. Emil ist eine erfundene Figur.",
+ "hashtags": [
+  "#Psychologie",
+  "#Eltern",
+  "#Kinder",
+  "#DiePsyche",
+  "#Shorts"
+ ],
+ "tags": [
+  "Kinder richtig loben",
+  "Lob Kinder",
+  "Schummeln",
+  "Erziehung Psychologie",
+  "Eltern und Kinder",
+  "Studie Kinder Lob",
+  "Psychologie einfach erklärt",
+  "3D Animation"
+ ],
+ "first_comment": "Welchen Satz hast du als Kind öfter gehört: „Du bist schlau“ oder „Das hast du gut gemacht“?",
+ "cover_text": "Dieses Lob schadet",
+ "musik": "spannung",
+ "nachfrage": [],
+ "quellen": [
+  {
+   "aussage": "300 Kinder (150 Dreijährige, 150 Fünfjährige), Ratespiel mit Karten, Versprechen nicht zu schauen, eine Minute allein. „You are so smart“ gegen „You did very well this time“. Heimlich geschaut: 60 Prozent gegen 41 Prozent, ohne Lob 40 Prozent. Versteckte Kamera.",
+   "url": "https://journals.sagepub.com/doi/full/10.1177/0956797617721529",
+   "beleg": "Zhao, Heyman, Chen, Lee 2017; Auszüge aus APS Observer, Tes und UC San Diego in der Websuche"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "text": "Emil hat genau eine Minute. Dann ist Papa wieder da.",
+   "ort": "wie beschrieben",
+   "bild": "Emil (Kind) ganz nah am Tisch, Gesicht groß im Bild, Kinn fast auf der Tischplatte. Vor ihm liegt eine einzelne verdeckte Karte. Seine Finger schieben sich an sie heran, die Augen gehen zur Tür.",
+   "bewegung": "Ab Bild 1 kriechen die Finger näher; auf \"Dann\" zuckt er zusammen, Blick zur Tür, Hand bleibt neben der Karte liegen.",
+   "kamera": "tief auf Tischhöhe, langsam näher",
+   "sfx": [
+    {
+     "name": "uhr_tickt",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "uhr_tickt"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "Er hat versprochen, nicht zu schauen. Gleich tut er es trotzdem.",
+   "ort": "wie beschrieben",
+   "bild": "Überwachungsbild von oben aus der Zimmerecke: kleiner Junge, großer Tisch, eine Karte. Leichtes Bildrauschen, Uhrzeit läuft 00:52, 00:51.",
+   "bewegung": "Emil rutscht auf dem Stuhl vor, auf \"trotzdem\" wandert die Hand wieder los.",
+   "kamera": "fest in der Ecke, ruckfreier langsamer Zoom",
+   "sfx": []
+  },
+  {
+   "id": "s3",
+   "text": "Und schuld daran ist ein Lob.",
+   "ort": "wie beschrieben",
+   "bild": "Emils Augen über der Kante der Karte, ganz nah.",
+   "bewegung": "Auf \"Lob\" hält er die Luft an und blinzelt.",
+   "kamera": "sehr nah",
+   "sfx": [
+    {
+     "name": "atem",
+     "wort": 0,
+     "sekunden": 1.2,
+     "prompt": "atem"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "Kurz vorher raten die beiden noch zusammen: Ist die Karte hoch oder niedrig?",
+   "ort": "wie beschrieben",
+   "bild": "Derselbe Tisch, warmes Licht. Papa (Jonas) sitzt gegenüber, zieht eine Karte mit einer einfachen gezeichneten Zahl.",
+   "bewegung": "Er dreht die Karte auf \"niedrig\" um (Zahl 9), Emil reißt die Augen auf: richtig geraten.",
+   "kamera": "halbnah, über Papas Schulter auf Emil",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 3,
+     "sekunden": 0.6,
+     "prompt": "papier_leicht"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "Emil liegt richtig. Und Papa sagt: Du bist so schlau!",
+   "ort": "wie beschrieben",
+   "bild": "Papa strahlt, beugt sich vor. Emil strahlt zurück.",
+   "bewegung": "Auf \"schlau\" setzt sich Emil gerade hin, Schultern hoch.",
+   "kamera": "von Papa zu Emil",
+   "sfx": []
+  },
+  {
+   "id": "s6",
+   "text": "Klingt schön. Nur hat Emil jetzt etwas zu verlieren.",
+   "ort": "wie beschrieben",
+   "bild": "Emil allein, stolzes Lächeln, das langsam verrutscht. An der Wand hinter ihm wächst sein Schatten mit einer Krone.",
+   "bewegung": "Auf \"verlieren\" beginnt die Schattenkrone zu kippen.",
+   "kamera": "ruhig näher",
+   "sfx": [
+    {
+     "name": "schimmer",
+     "wort": 1,
+     "sekunden": 1.0,
+     "prompt": "schimmer"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "Rät er gleich falsch, ist er vielleicht gar nicht der Schlaue.",
+   "ort": "wie beschrieben",
+   "bild": "Papa steht auf, geht zur Tür; Emil schaut auf die neue verdeckte Karte.",
+   "bewegung": "Tür fällt auf \"falsch\" zu, Emils Lächeln ist weg, die Schattenkrone rutscht vom Kopf.",
+   "kamera": "von der Karte hoch in Emils Gesicht",
+   "sfx": [
+    {
+     "name": "tuer_zu",
+     "wort": 3,
+     "sekunden": 0.8,
+     "prompt": "tuer_zu"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "Jetzt drehen wir die Zeit zurück. Dasselbe Kind, dieselbe Karte.",
+   "ort": "wie beschrieben",
+   "bild": "Die Wanduhr läuft rückwärts, Papa geht rückwärts durch die Tür herein, die Karte dreht sich zurück.",
+   "bewegung": "Alles läuft weich rückwärts, auf \"Karte\" liegt sie wieder da.",
+   "kamera": "gleitet von der Uhr zum Tisch",
+   "sfx": [
+    {
+     "name": "whoosh",
+     "wort": 2,
+     "sekunden": 0.8,
+     "prompt": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "text": "Nur sagt Papa diesmal: Das hast du gut gemacht.",
+   "ort": "wie beschrieben",
+   "bild": "Papa am selben Platz, gleicher Tisch, etwas anderes Licht (Nachmittag), er nickt ruhig.",
+   "bewegung": "Emil grinst, zuckt mit den Schultern.",
+   "kamera": "gleicher Winkel wie s5",
+   "sfx": []
+  },
+  {
+   "id": "s10",
+   "text": "Wieder eine Minute allein. Wieder juckt es in den Fingern.",
+   "ort": "wie beschrieben",
+   "bild": "Gleiches Bild wie s1, Emils Finger neben der Karte.",
+   "bewegung": "Finger tippen auf den Tisch, kriechen los; auf \"Fingern\" stoppt er, zieht die Hand zurück und setzt sich auf seine Hände.",
+   "kamera": "wie s1, Tischhöhe",
+   "sfx": [
+    {
+     "name": "uhr_tickt",
+     "wort": 0,
+     "sekunden": 2.5,
+     "prompt": "uhr_tickt"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "text": "Genau das haben Forscher mit dreihundert Kindern gespielt. Mit versteckter Kamera.",
+   "ort": "wie beschrieben",
+   "bild": "Dunkler Raum mit einer Wand aus vielen Bildschirmen: auf jedem ein Kind am Tisch mit einer Karte (Emil in verschiedenen Kleidern und Winkeln, klein, als Instanzen). Davor von hinten eine Forscherin (Lena).",
+   "bewegung": "Auf einzelnen Bildschirmen greift eine Hand zur Karte.",
+   "kamera": "fährt langsam rückwärts, immer mehr Bildschirme",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 4,
+     "sekunden": 1.5,
+     "prompt": "klick_reihe"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "text": "Nach „gut gemacht“ schauten einundvierzig von hundert heimlich nach.",
+   "ort": "wie beschrieben",
+   "bild": "Hundert Bildschirme als Raster, 41 davon werden orange.",
+   "bewegung": "Sie springen reihenweise um, fertig auf \"hundert\". Zahl 41 groß.",
+   "kamera": "frontal auf das Raster",
+   "sfx": [
+    {
+     "name": "klick_reihe",
+     "wort": 3,
+     "sekunden": 1.5,
+     "prompt": "klick_reihe"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "text": "Nach „du bist so schlau“: sechzig.",
+   "ort": "wie beschrieben",
+   "bild": "Dasselbe Raster, es werden 60.",
+   "bewegung": "19 weitere springen auf \"sechzig\" rot um. Zahl 60 groß.",
+   "kamera": "gleicher Winkel, kleiner Ruck näher",
+   "sfx": [
+    {
+     "name": "dumpf_weich",
+     "wort": 5,
+     "sekunden": 0.8,
+     "prompt": "dumpf_weich"
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "text": "Also lob nicht nur, was dein Kind ist. Lob, was es gerade getan hat.",
+   "ort": "wie beschrieben",
+   "bild": "Papa vor der Tür im Flur, Hand an der Klinke, er überlegt.",
+   "bewegung": "Auf \"getan\" nickt er und drückt die Klinke.",
+   "kamera": "nah auf Papa",
+   "sfx": []
+  },
+  {
+   "id": "s15",
+   "text": "Und der schlaue Emil? Dreht die Karte um.",
+   "ort": "wie beschrieben",
+   "bild": "Zurück zu s1: Emil, Finger unter der Kartenkante.",
+   "bewegung": "Auf \"Dreht\" klappt er sie um, die Vorderseite zeigt zur Kamera: keine Zahl, sondern in Kinderzimmer-Filzstift HAB ICH MIR GEDACHT. PAPA. Emil erstarrt, Augen groß, hinten geht langsam die Tür auf.",
+   "kamera": "Tischhöhe, Karte und Gesicht im selben Bild",
+   "sfx": [
+    {
+     "name": "papier_leicht",
+     "wort": 4,
+     "sekunden": 0.6,
+     "prompt": "papier_leicht"
+    }
+   ]
+  }
+ ],
+ "modelle": [
+  "Kinderzimmer oder Esstisch aus der Wohnung in lib/ mit Tür, Wanduhr, warmer Lampe",
+  "Spielkarten ohne Marke mit einfachen Zahlen, Rückseite blaues Muster; eine beschriftete Karte",
+  "Wand mit Bildschirmen (Bilder aus den eigenen fertigen Einstellungen, 100 Instanzen)"
+ ]
+}
