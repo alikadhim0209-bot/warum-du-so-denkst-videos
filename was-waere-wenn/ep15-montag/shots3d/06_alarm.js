@@ -67,7 +67,7 @@ module.exports = (S, T) => {
   S(7, M, F('e_du'), k => { k.weg([.5, .8, 'lin']); k.hand(1.8); raum(k, .16); du(k, [.55, 7.45], { zu: [2.3, 6.6], arms: [[0, 'down'], [.45, { L: [.05, .62, 'flach', 0, 'front'], R: [.12, .9, 'relax'] }]], emo: 'awkward', look: [[0, .3, 0], [.35, .3, 0], [.5, -.3, 1]], pitch: [[.35, 0], [.75, .35]] }); });
   S([7, 'inzwischen'], M, F('d_haken'), k => {
     const h = k.w('holst') - .75; k.weg([.2, .5, 'lin']); k.hand(1.6); raum(k, .16); k.sfx('raum', .4, .5, { was: 'herz' }); k.sfx('stoff', h, .5); k.sfx('papier', h + .2, .35);
-    const u = T.EASE.io(clamp((k.t - h + .15) / .75)); H.taschNah(k, { los: .85, nass: .75, farbe: FB, s: [[0, 6.6], [h, 7.4]], y: [[h, 640], [h + .8, 760]] });
+    const u = T.EASE.io(clamp((k.t - h + .15) / .75)); H.taschNah(k, { los: .85, nass: .2, farbe: FB, s: [[0, 6.6], [h, 7.4]], y: [[h, 640], [h + .8, 760]] });
     if (k.t > h - .35) H.losNah(k, { dreh: 0, weich: .85, s: 7.2, aermel: FB, hand: 'L', x: 960, y: W.mix(1330, 410, u) + (k.t < h ? 0 : 0), rot: W.mix(8, -5, u) + 2.5 * Math.sin(k.t * 7) * Math.exp(-3 * Math.max(0, k.t - h - .6)) });
   });
   // 10  UMDREHEN (Leitbewegung). DU halbnah, Karte vor der Brust in beiden Haenden, Blick faellt darauf · atem

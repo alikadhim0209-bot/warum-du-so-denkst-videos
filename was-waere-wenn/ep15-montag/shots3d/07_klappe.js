@@ -108,5 +108,5 @@ module.exports = (S, T) => {
   // 20  "Damit es nie wieder nur einer kann." DU sieht auf die eigene Tasche. Ecke vom Los. 0,8 s
   S([12, 'Damit'], KL, I('kreis'), k => { const e = k.le(12); k.weg([.3, .4, 'lin']); k.hand(1.2); raum(k, .2); aussen(k); W.stumpf(k); W.rad(k, { dreh: 14 }); du(k, [-.2, 2.55], { zu: [-.6, .9], kopf: 0, arms: [[0, 'down'], [e - .7, { L: [.05, .72, 'flach', 0, 'front'], R: [.12, .9, 'relax'] }]], emo: [[0, 'touched'], [e - 1.1, 'worried']], look: [[0, .3, -.4], [e - 1, .3, -.4], [e - .8, -.4, 1]], pitch: [[e - 1, 0], [e - .5, .4]] }); });
   // 21  Die Tasche: Ecke vom Los, weich vom Regen. Der Rest der 0,8 s
-  S([12, 'kann'], KL, I('kreis', { off: .42 }), k => { k.weg([.4, .45, 'lin']); k.hand(1.6); raum(k, .2); H.taschNah(k, { los: .85, nass: .8, farbe: '#2f3a5e' }); });
+  S([12, 'kann'], KL, I('kreis', { off: .42 }), k => { k.weg([.4, .45, 'lin']); k.hand(1.6); raum(k, .2); H.taschNah(k, { los: .85, nass: .2, farbe: '#2f3a5e', s: [[0, 6.7], [k.d, 7.5, 'lin']] }); });
 };
