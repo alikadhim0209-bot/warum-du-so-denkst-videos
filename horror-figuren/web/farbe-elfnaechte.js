@@ -1,12 +1,12 @@
 // Farbtreue: Haut und Kleidung behalten in jedem Licht ihre eigene Farbe, Schatten laufen weich aus und werden nie reinblau.
 // FARB.k (0..1) wird je Einstellung gesetzt; im Dunkeln und draussen kleiner. Dazu Strick und Falten fuer den Pullover und ein Rollkragen am Hals.
 import { THREE, mat } from '/maschine.js'; const { min, max, hypot, PI, cos, sin, abs } = Math, V3 = THREE.Vector3;
-export const FARB = { k: { value: .85 }, ton: { value: new THREE.Color(1.03, 1, .95) }, tief: { value: .34 } };
+export const FARB = { k: { value: .85 }, ton: { value: new THREE.Color(1.03, 1, .95) }, tief: { value: .34 }, haut: { value: new THREE.Vector4(1, 1, 1, 1) } };   // haut: xyz Ton, w Saettigung, nur fuer die Haut des Mannes, je Licht gesetzt
 const RAUSCH = `float fh(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float fn2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(fh(i),fh(i+vec2(1,0)),f.x),mix(fh(i+vec2(0,1)),fh(i+vec2(1,1)),f.x),f.y); }`;
 export function treu(m, o = {}) { if (m.userData.treu) return m; m.userData.treu = true; const alt = m.onBeforeCompile, key = m.customProgramCacheKey?.call(m) || ''; const strick = !!o.strick;
-  m.onBeforeCompile = (s, r) => { alt?.call(m, s, r); s.uniforms.uFk = FARB.k; s.uniforms.uFt = FARB.ton; s.uniforms.uFl = FARB.tief;
+  m.onBeforeCompile = (s, r) => { alt?.call(m, s, r); s.uniforms.uFk = FARB.k; s.uniforms.uFt = FARB.ton; s.uniforms.uFl = FARB.tief; if (o.haut) s.uniforms.uHa = FARB.haut;
     if (strick) s.vertexShader = 'varying vec3 vFr;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vFr = position;');
-    let f = 'uniform float uFk,uFl; uniform vec3 uFt;\n' + (strick ? 'varying vec3 vFr;\n' + RAUSCH + '\n' : '') + s.fragmentShader;
+    let f = 'uniform float uFk,uFl; uniform vec3 uFt;\n' + (o.haut ? 'uniform vec4 uHa;\n' : '') + (strick ? 'varying vec3 vFr;\n' + RAUSCH + '\n' : '') + s.fragmentShader;
     // weiche Lichtgrenze statt harter Stufe
     f = f.replace('#include <gradientmap_pars_fragment>', `vec3 getGradientIrradiance( vec3 normal, vec3 lightDirection ) { return vec3( smoothstep( -.02, ${o.weich ?? '.42'}, dot( normal, lightDirection ) ) ); }`);
     if (strick) f = f.replace('#include <color_fragment>', `#include <color_fragment>
@@ -18,9 +18,9 @@ export function treu(m, o = {}) { if (m.userData.treu) return m; m.userData.treu
         float k=mix(1.,mix(.62,1.10,ma),nah*.85); k*=mix(1.,mix(.72,1.06,smoothstep(.15,.6,ri)),bund*.8); k*=mix(.66,1.,falte)*bausch; diffuseColor.rgb*=k; }`);
     f = f.replace(/vec3 outgoingLight = [^;]+;/, (z) => z + `
       { vec3 alb=max(diffuseColor.rgb,vec3(.006)); vec3 li=(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/alb; float g=dot(li,vec3(.30,.55,.15));
-        float fl=uFl*${o.k ?? '1.'}; float z2=fl+(1.0-fl)*(1.-exp(-g*1.35)); vec3 neu=alb*uFt*z2*.96; outgoingLight=mix(outgoingLight,neu+totalEmissiveRadiance,uFk*${o.k ?? '1.'}); }`);
+        float fl=uFl*${o.k ?? '1.'}; float z2=fl+(1.0-fl)*(1.-exp(-g*1.35)); vec3 neu=alb*uFt*z2*.96;${o.haut ? ' neu=mix(vec3(dot(neu,vec3(.30,.59,.11))),neu,uHa.w)*uHa.xyz;' : ''} outgoingLight=mix(outgoingLight,neu+totalEmissiveRadiance,uFk*${o.k ?? '1.'}); }`);
     s.fragmentShader = f; };
-  m.customProgramCacheKey = () => 'treu' + (o.weich ?? '') + (o.k ?? '') + (strick ? 'S' : '') + key; m.needsUpdate = true; return m; }
+  m.customProgramCacheKey = () => 'treu' + (o.weich ?? '') + (o.k ?? '') + (strick ? 'S' : '') + (o.haut ? 'H' : '') + key; m.needsUpdate = true; return m; }
 export function figurTreu(f, wer = () => ({})) { for (const n of f.netze) { const m = n.material; if (!m.isMeshToonMaterial || n.userData.auge) continue; treu(m, wer(n) || {}); } }
 
 // Gewichte aus der Nachbarschaft weich mitteln, damit Kanten beim Beugen glatt bleiben

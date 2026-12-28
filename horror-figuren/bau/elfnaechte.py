@@ -49,8 +49,10 @@ def du():
     f = Figur(dict(id=KN + 'du', name='Du', kopf=1.06, makro=dict(gender=1, age=.5, muscle=.68, weight=.46, height=.56, african=.45)))
     haut_leben(f, 61, '#a56a4e', '#7c5240', 26, .14); V = base()[0]; C = f.hautfarbe; rng = np.random.default_rng(6); kopf = f.W0[:, f.names.index('mixamorig:Head')]
     # kurzer Vollbart: dunkler Schatten mit sauberer Kante, darauf dichte kurze Haare; Lippen bleiben frei
-    frei = 1 - np.exp(-((V[:, 0]/.27)**4 + ((V[:, 1] - 6.605)/.080)**4)); kante = 6.62 + .62*np.clip(np.abs(V[:, 0]) - .28, 0, 1); ba = SK((kante - V[:, 1])/.06)*SK((V[:, 2] - .05)/.4)*kopf*frei
-    ob = np.exp(-(((np.abs(V[:, 0]) - .16)/.15)**4 + ((V[:, 1] - 6.775)/.045)**4))*(V[:, 2] > 1)*kopf*frei; b = np.clip(ba + ob*.9, 0, 1)*.80; C[:] = C*(1 - b[:, None]) + hexc('#2a1a14')*b[:, None]
+    frei = 1 - np.exp(-((V[:, 0]/.27)**4 + ((V[:, 1] - 6.605)/.080)**4)); kante = 6.62 + .62*np.clip(np.abs(V[:, 0]) - .28, 0, 1); ba = SK((kante + .06 - V[:, 1])/.24)*SK((V[:, 2] + .10)/.9)*kopf*frei
+    ob = np.exp(-(((np.abs(V[:, 0]) - .16)/.15)**4 + ((V[:, 1] - 6.775)/.045)**4))*(V[:, 2] > 1)*kopf*frei; b = np.clip(ba + ob*.9, 0, 1)*.62; C[:] = C*(1 - b[:, None]) + hexc('#33221b')*b[:, None]
+    # Wangen und Nase ein wenig roetlicher, ganz weich
+    ro = (np.exp(-(((np.abs(V[:, 0]) - .42)/.24)**2 + ((V[:, 1] - 6.98)/.20)**2)) + .7*np.exp(-((V[:, 0]/.16)**2 + ((V[:, 1] - 6.93)/.13)**2)))*(V[:, 2] > .3)*kopf*.20; C[:] = C*(1 - ro[:, None]) + hexc('#a55a4c')*ro[:, None]
     for i in range(900):
         x = rng.uniform(-.70, .70); y = rng.uniform(6.10, 6.98); ax = abs(x)
         if (ax/.29)**4 + ((y - 6.605)/.090)**4 < 1: continue
