@@ -7,7 +7,7 @@ module.exports = (S0, T) => {
 
   // 1a Der Stoffhaufen. Es regt sich etwas, eine Beule wandert nach oben, plopp: ein Kopf im Halsausschnitt, staunt, lacht · zwei kleine Haende patschen auf den Boden · Schrift gross · Stoff, Plopp, Brabbeln
   S(1, K, fk('haufen'), k => { k.weg([0, .8, 'sanft']); k.hand(1.8); G.platte(k, .9); const p = 1.35; k.sfx('stoff', .3, .6); k.sfx('stoff', .9, .6); k.sfx('plopp', p, .6); k.sfx('baby_brabbelt', p + .5, .7);
-    if (k.t < p) H.tshirt(k, { welt: START, h: mix(.02, .75, gl((k.t - .7) / .65)), regt: clamp(k.t / .5) }); else { const u = k.t - p; H.baby(k, { welt: START, blick: 76, pose: 'sitzt', emo: [[0, 'surprised'], [p + .75, 'surprised'], [p + 1.0, 'joy']], look: [[0, 0, -.6], [p + .8, 0, -.2]], squash: .22 * Math.exp(-7 * u) * Math.cos(u * 20), tilt: [[p, 0], [p + .5, 6], [p + 1.2, -4]], arms: [[0, { L: [.3, .75, 'flach', 0, 'front'], R: [.3, .75, 'flach', 0, 'front'] }]] }); } });
+    if (k.t < p) H.tshirt(k, { welt: START, h: mix(.3, .75, gl((k.t - .7) / .65)), regt: mix(.4, 1, clamp(k.t / .6)) }); else { const u = k.t - p; H.baby(k, { welt: START, blick: 76, pose: 'sitzt', emo: [[0, 'surprised'], [p + .75, 'surprised'], [p + 1.0, 'joy']], look: [[0, 0, -.6], [p + .8, 0, -.2]], squash: .22 * Math.exp(-7 * u) * Math.cos(u * 20), tilt: [[p, 0], [p + .5, 6], [p + 1.2, -4]], arms: [[0, { L: [.3, .75, 'flach', 0, 'front'], R: [.3, .75, 'flach', 0, 'front'] }]] }); } });
   // 1b Sein Blick: die Lampions von ganz unten, riesig, sie schaukeln, das warme Licht wandert · Kamera auf 25 cm Hoehe
   S([1, 'weißt'], K, fk('kinderblick'), k => { k.weg([0, 1, 'lin']); k.hand(4); G.platte(k, .9); G.staub(k, [-1.2, 1.4], [3, 6], [-1.6, -.4], 26); });
   // 1c "wunderbar": es klatscht, das ganze Zelt wackelt
