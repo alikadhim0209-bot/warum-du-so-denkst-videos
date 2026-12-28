@@ -1,0 +1,78 @@
+# Abnahme „Nachtbus“ (28.12.)
+
+Datei `nachtbus.mp4`, 1:54, 1080x1920, 30 Bilder je Sekunde, 62 MB, −14,9 LUFS, Spitze −1,7 dB.
+
+Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel und Schluss dichter, dazu Messungen für Handgriffe, Schritte, Lippen, Ton, Standbild, Schwarz und Helligkeit. Nicht jede Stelle wurde mit 8 Bildern je Sekunde angesehen.
+
+| Nr. | Ergebnis | Zeit | Anmerkung |
+|---|---|---|---|
+| 1 | gut | 0:03, 0:45, 1:08, 1:27, 1:37 | Handy und Finger auch vermessen, 4 unsichtbare Einzelbilder mit bis 6 mm |
+| 2 | gut | 0:03–1:38 | Handy, Schlüssel, Tüte, Mütze |
+| 3 | gut | 0:45, 1:27 |  |
+| 4 | kommt nicht vor |  |  |
+| 5 | gut | 0:03–0:41, 1:19 | Arm mit Handy nach Prüferfund gerichtet |
+| 6 | gut | ganzer Film |  |
+| 7 | gut | 0:45, 1:30, 1:48 |  |
+| 8 | gut | 1:07–1:08 | Hand am Fensterrahmen: Daumen vorn, Finger dahinter |
+| 9 | kommt nicht vor |  |  |
+| 10 | gut | 0:44–0:46 | Schlüssel im Schloss, Hand dreht mit |
+| 11 | offen | 0:03 | Hand geht zum Handy, das Abheben selbst liegt im Schnitt |
+| 12 | gut | 0:41, 1:10 | Messung meldet 1:08,4 als Rutschen, da ist Nina noch in der Luft |
+| 13 | offen | 1:04–1:07 | Klettern aufs Fensterbrett liegt im Schnitt, danach sitzt sie dort und springt |
+| 14 | gut | 0:44, 1:04 |  |
+| 15 | gut | 0:03–0:37, 1:07 |  |
+| 16 | gut | 0:43, 1:42 |  |
+| 17 | gut | ganzer Film |  |
+| 18 | gut | 0:37, 1:08 |  |
+| 19 | gut | 1:13–1:33 | Polizist atmet, blickt, bewegt sich |
+| 20 | gut | ganzer Film | Nina, Jan, Polizist, Wesen je eigenes Gesicht |
+| 21 | gut | ganzer Film |  |
+| 22 | gut | ganzer Film | Messung vor dem letzten Rechnen: 47 von 47 zu, 102 von 102 offen; Mund und Stimmen danach unverändert |
+| 23 | offen | 1:27–1:36 | laufen herunter, wirken bei 1:29 leicht aufgelegt |
+| 24 | gut | 1:43, 1:49, 1:53 |  |
+| 25 | gut | 0:02, 1:43 | Anruferbild und Foto zeigen Jan |
+| 26 | kommt nicht vor |  |  |
+| 27 | kommt nicht vor |  |  |
+| 28 | kommt nicht vor |  | Auto nur von außen |
+| 29 | kommt nicht vor |  |  |
+| 30 | gut | 1:11–1:13 |  |
+| 31 | gut | ganzer Film | Nina schwebte bei 1:08, behoben |
+| 32 | gut | 0:19, 0:44, 1:25, 1:48 | Schlüssel, Fußspuren, Handy in der Tüte |
+| 33 | gut | 0:19–0:22, 1:25 |  |
+| 34 | gut | 1:12, 1:16 | nur Nebel und Tropfen |
+| 35 | gut | ganzer Film | weit 37, halb 53, nah 10 Prozent |
+| 36 | gut | 1:07–1:16 |  |
+| 37 | gut | 0:19, 1:08 |  |
+| 38 | gut | ganzer Film | nie über Gesicht, Handy, Tüte oder Schlüssel; bei 0:45 und 1:34 streift er den Unterarm |
+| 39 | gut | ganzer Film | kein Standbild, kein Schwarz gemessen |
+| 40 | gut | gemessen | bestanden |
+| 41 | gut | 0:43, 1:05, 1:43, 1:52 | +6,9 / +7,8 / +7,6 / +11,1 dB, bestanden |
+| 42 | gut | ganzer Film |  |
+| 43 | gut | ganzer Film |  |
+| 44 | gut | ganzer Film | Jan und das Wesen haben absichtlich dieselbe Stimme (Auftrag) |
+| 45 | gut | 1:43–1:49 |  |
+| 46 | gut | 1:48–1:54 |  |
+| 47 | kommt nicht vor |  |  |
+| 48 | gut | 0:11–0:19 |  |
+| 49 | kommt nicht vor |  | niemand sitzt sichtbar im Auto |
+| 50 | gut | 0:18, 1:14 |  |
+| 51 | gut | ganzer Film | Polizist fast schwarzblau, Busjacke hell |
+| 52 | gut | 0:15, 0:40 | Atmen |
+| 53 | gut | ganzer Film | höchstens 3 Helligkeitssprünge je Sekunde gemessen, Schnitte mitgezählt |
+| 54 | gut | Plan | Tabelle in nachtbus-plan.md |
+| 55 | gut | ganzer Film | im gezeichneten Stil, Kennzeichnung bleibt an |
+| 56 | gut | 0:00, 1:54 |  |
+| 57 | gut | fertige Datei |  |
+| 58 | gut | 0:00–1:38 |  |
+| 59 | gut | einmal | 4 Funde, 3 behoben, 1 klein geblieben (Tränen) |
+| 60 | gut | Bericht |  |
+| 61 | gut | Plan |  |
+| 62 | gut | 1:07–1:16 | Nebel, Laterne, helle Fenster |
+| 63 | kommt nicht vor |  |  |
+| 64 | offen | 0:44, 1:04 | Schlüssel ganz gezeigt, das Öffnen des Fensters liegt im Schnitt |
+| 65 | kommt nicht vor |  |  |
+| 66 | kommt nicht vor |  |  |
+| 67 | kommt nicht vor |  | Ausnahme: das Wesen macht durchgehend Jans Stimme nach |
+| 68 | gut | 1:50 aus, 1:52 an | der Schreck sitzt auf dem Angehen |
+| 69 | offen | 1:07, 1:33, 1:50 | Tür mit Rahmen und Flur dahinter gut; das Haus selbst ist eher schlicht |
+| 70 | kommt nicht vor |  |  |
