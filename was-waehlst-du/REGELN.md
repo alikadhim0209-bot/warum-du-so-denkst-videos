@@ -250,3 +250,12 @@ Bessere Fassungen dem Büro mit festem Link melden. In Metricool nichts selbst t
 - Nichts Wichtiges ist angeschnitten, kein Gegenstand geht durch Finger. Kleine Gegenstände erkennt man auf den ersten Blick.
 
 Zahlen des Kanals: Am besten liefen Katze und Schulglocke (2.920) und Aufhocker (1.052). Nicht liefen englische Videos und dieselben Videos wie bei Horror Stories. Also nur Deutsch und eigene Geschichten, Wahl oder Gefahr bis Sekunde 5.
+
+## Vier neue Regeln von Ali (28.12., für neue und noch nicht fertige Videos)
+
+1. **Prüfer:** An der fast fertigen Fassung mit Ton, vor dem letzten großen Rechnen, sieht ein kurzer Unteragent (`sonnet`) das Video einmal unabhängig an: höchstens 10 Bilder, höchstens 6 Fehler mit Sekunde und Tipp. Grobe beheben, nur diese Stellen nachsehen, keine zweite Runde. Der Boss liest den Bericht.
+2. **Aus Fehlern lernen:** Vor jedem Video die gemeinsame Fehlerliste durchgehen. Fehler im Baustein beheben. Danach höchstens 3 Zeilen „Gelernt: Fehler -> so von Anfang an“ ans Büro.
+3. **Von den Besten lernen, nie kopieren:** Ein starkes Video als Vorbild, nur das Muster. Mindestens 5 von 6 sind neu: Thema, Figuren, Ort, Wendung, erster Satz, Titel. In die Fertig-Meldung: `Vorbild | Muster | neu`.
+4. **Schönere Menschen:** Gute sehen hübsch, sympathisch und trotzdem echt aus, ohne harte rote Wangen und dunkle Punkte. Böse sind gepflegt, aber etwas stimmt nicht: Blick ohne Wärme, Lächeln nur mit dem Mund, Augenringe, Licht von der Seite. **Böse nie über Behinderung, Hautfarbe, Gewicht, Alter oder Narben zeigen.** Hauptfiguren abwechseln, vor dem Bauen Testbild von vorn und schräg.
+
+Dazu: Keine Tür geht von selbst auf, man sieht immer eine Hand. Licht, wo es passt: Häuser mit Details, leuchtende Fenster, Dunst mit Lichtkegeln, Regen als Streifen.
