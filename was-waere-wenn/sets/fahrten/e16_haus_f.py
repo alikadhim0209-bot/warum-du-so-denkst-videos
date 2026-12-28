@@ -11,7 +11,7 @@ if ANSICHT == 't':
     _F('f_unten', *zug((1.45, -.55, 1.05), (-.2, -5, 1.62), (1.2, -.85, 1.02), (-.15, -5, 1.67), 24, 2), puppen=[P(DU, 0, -5.86, 1.44)])
     _F('f_oben', *zug((.25, -3.6, 2.5), (.02, -5.86, 2.72), (.12, -3.95, 2.6), (.02, -5.86, 2.76), 27, 2), puppen=[P(DU, 0, -5.86, 1.44)])
     _F('f_los', ((.05, -3.6, 2.55), (.36, -5.6, 3.0), 17), ((.0, -3.55, 2.5), (.4, -5.4, 2.85), 17), puppen=[P(DU, .5, -5.4, 2.2)])   # 01 Z5: Absprung auf dem Handlauf, Haende und Haare im Bild
-    _F('f_rutsch', ((2.0, -3.75, 1.75), (.4, -5.45, 2.45), 17), ((2.05, -2.75, 1.65), (.38, -4.6, 2.1), 17.6), ((2.05, -1.6, 1.5), (.3, -3.7, 1.56), 20), ((1.95, -.5, 1.4), (.25, -3.0, 1.03), 25), puppen=[P(DU, .35, -2.85)])
+    _F('f_rutsch', ((2.0, -3.75, 1.75), (.4, -5.45, 2.45), 17), ((2.05, -2.75, 1.65), (.38, -4.6, 2.1), 17.6), ((2.05, -1.6, 1.5), (.3, -3.7, 1.7), 19), ((1.95, -.5, 1.4), (.25, -3.0, 1.03), 25), puppen=[P(DU, .35, -2.85)])
     _F('f_oma', *zug((.08, -2.2, 1.2), (-1.0, -.6, 1.06), (-.08, -2.02, 1.17), (-1.0, -.6, 1.08), 28, 2), puppen=[P(MAMA, -1.0, -.62)])
     _F('f_duoma', *zug((1.0, -2.75, 1.25), (-.5, -.5, .92), (.75, -2.5, 1.22), (-.5, -.5, .93), 30, 2), puppen=[P(DU, .0, -.8), P(MAMA, -1.0, -.62)])
 elif ANSICHT == 's':   # naeher am Flur als s_haus, gleiche Blickrichtung (01 Z6: eine hoch, eine runter)
@@ -20,7 +20,7 @@ elif ANSICHT == 's':   # naeher am Flur als s_haus, gleiche Blickrichtung (01 Z6
     _F('f_heran', ((15.7, 1.3, .75), (0, 1.3, .2), 34), ((12.0, -.3, .75), (0, -.3, .38), 34), ((8.6, -1.55, .75), (0, -1.55, .55), 34), ((8.2, -1.45, .72), (0, -1.45, .5), 34), puppen=[P(DU, 0, -1.0)])
 # ==================== Teil F, Kapitel 04 schild ====================
 if ANSICHT == 't':   # DU kniet links neben Omas leerem Stuhl, das Schild lehnt daran wie auf einer Staffelei
-    _F('k04_malen', *zug((-.25, -2.4, 1.0), (-1.2, -.62, .77), (-.36, -2.2, .97), (-1.19, -.62, .77), 29, 2), puppen=[P(DU, -1.56, -.8, -.35)])
+    _F('k04_malen', *zug((-.35, -2.45, 1.0), (-1.25, -.62, .86), (-.44, -2.3, .98), (-1.24, -.62, .86), 28, 2), puppen=[P(DU, -1.56, -.8, -.35)])
 # ==================== Kapitel 02 rente (k02_...) ====================
 if ANSICHT == 't':
     def _k02r(s):   # Kamera laeuft rueckwaerts die Treppe hoch, neun gleich weit entfernte Stuetzen (Stufe 0..8), Weg u = Stufe / 8. (Stufe, Abstand, Zielhoehe, seitlich Kamera, seitlich Ziel, Ausschnitt)
