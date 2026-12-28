@@ -1,10 +1,12 @@
 // 28 sommersprossen (Teil E): Papa setzt sich in den Dreck und sieht DU an. Das Bild am Himmel schrumpft und geht aus: das Licht nimmt in Stufen ab.
-module.exports = (S, X) => { const E = require('./_teil_e')(X), { fa, H } = E, { P, shape, line, ell, rnd, clamp, col } = X, M = 'maisnacht_a', AUF = -.2;
+module.exports = (S, X) => { const E = require('./_teil_e')(X), { createCanvas } = require('@napi-rs/canvas'), { fa, H } = E, { P, shape, line, ell, rnd, clamp, col } = X, M = 'maisnacht_a', AUF = -.55;   // Schirm oben wie am Ende von 26
   const atem = (k, v = 1.5, a = 1, p = 0) => a * Math.sin(k.T * v + p);
   // Haltungen: gleich in jeder Einstellung
   const DUARM = { L: [.60, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]], R: [.12, .40, 'relax', 0, 'front', undefined, .46, [.8, .5, -.2]] };
   const du = (k, o = {}) => E.du(k, { blick: -72, lean: -3 + atem(k, 1.5, .7), arms: DUARM, emo: 'neutral', ...o });
-  const pa = (k, o = {}) => E.sitzt(k, { tief: AUF, blick: -100, lean: 2 + atem(k, 1.25, .8, 2), pitch: 0, emo: 'touched', ...o });
+  const probe = k => { const kk = Object.create(k); kk.ctx = createCanvas(8, 8).getContext('2d'); kk.q3 = Object.create(k.q3, { tiefe: { value: null } }); kk.rec = null; return kk; };
+  const mitSchirm = (k, f, o) => f(k, { ...o, mdreh: f(probe(k), o).dreh + H.wert(k, o.kopf, 0) });   // der Schirm dreht mit dem Kopf
+  const pa = (k, o = {}) => mitSchirm(k, E.sitzt, { tief: AUF, blick: -100, lean: 2 + atem(k, 1.25, .8, 2), pitch: 0, emo: 'touched', ...o });
   const HAUS = .72, TISCH = .42, APFEL = .20;                         // Helligkeit je Groesse des Bildes
   // Das Bild direkt ueber DU, sobald es klein genug ist: m = Hoehe in Metern
   const klein = (k, m, o = {}) => { const h = k.kf(m); return h > .02 ? E.himmelbild(k, { m: h, welt: [-1.0, -2.75, 1.62 + .10 * h], ...o }) : null; };
@@ -15,7 +17,7 @@ module.exports = (S, X) => { const E = require('./_teil_e')(X), { fa, H } = E, {
     const d = E.du(k, { kopf: [[0, -14], [1.2, -8]], lean: -4 + atem(k, 1.6, .7), tilt: [[0, 0], [.5, -3], [1.5, 2]], emo: [[0, 'surprised'], [.45, 'worried'], [1.55, 'sad']], look: [[0, .7, -.1], [.5, .2, .5], [1.15, .85, -.15]] }); E.schein(k, d, .13); E.vorn(k); });
   // Z2 "Ich schon."
   S([2, 'Ich'], M, fa('papanah', { off: -.2 }), k => { k.weg([.3, .85, 'lin']); k.hand(2.5); E.hinten(k, 1); E.du(k, { emo: 'worried' });
-    const p = E.kniet(k, { tief: AUF, pitch: 0, kopf: [[0, 6], [1.2, 12], [1.7, 4]], lean: 1.5 + atem(k, 1.3, .9), tilt: [[0, 0], [1.1, 3]], emo: 'touched', look: [[0, -.7, .1], [.95, -.35, .75], [1.55, -.75, .05]] }); E.schein(k, p, .13); E.vorn(k); k.sfx('atem', .95, .35); });
+    const p = mitSchirm(k, E.kniet, { tief: AUF, pitch: 0, kopf: [[0, 6], [1.2, 12], [1.7, 4]], lean: 1.5 + atem(k, 1.3, .9), tilt: [[0, 0], [1.1, 3]], emo: 'touched', look: [[0, -.7, .1], [.95, -.35, .75], [1.55, -.75, .05]] }); E.schein(k, p, .13); E.vorn(k); k.sfx('atem', .95, .35); });
   // Z3 "Er setzt sich zu dir in den Dreck."
   S([3, 'Er'], M, fa('zwei', { off: -.12 }), k => { k.weg([0, .34, 'lin']); k.hand(3); E.hinten(k, 1); const t1 = 1.25;
     du(k, { zu: [[0, [.35, -3.3]], [1.4, [-.2, -6]]], blick: undefined, kopf: [[.2, 0], [1.5, 22]], emo: [[0, 'worried'], [1.0, 'surprised'], [1.7, 'curious']], look: [[0, .8, -.3], [1.2, .8, 0]], lean: [[0, -3], [t1, -3], [t1 + .15, -7], [t1 + .6, -3]] });

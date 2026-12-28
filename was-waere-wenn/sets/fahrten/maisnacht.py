@@ -3,7 +3,7 @@
 Orte: DU sitzt bei (-.95, -2.9), Schuhspitze y -2,45, Spitzen der Maschine y -1,05 (1,40 m). Papa kniet/steht bei (.35, -2.65), sitzt in 28 bei (-.12, -2.95).
 Alle Kameras stehen vor beiden (kleineres y) und schauen nach +y: DU immer links, Papa immer rechts, Maschine hinten."""
 if ANSICHT == 'c':
-    def f(id, *K, **o): fahrt('maisnacht', id, [{'pos': p, 'ziel': z, 'linse': l} for p, z, l in K], **{'samples': 20 if '--final' in sys.argv else 4, 'flicken': 4 if '--final' in sys.argv else 0, **o})
+    def f(id, *K, **o): fahrt('maisnacht', id, [{'pos': p, 'ziel': z, 'linse': l} for p, z, l in K], **{'samples': 20 if '--final' in sys.argv else 4, 'flicken': 0, **o})
     # Totale mit beiden und der Maschine, langsam heran
     f('e_totale', ((1.0, -6.7, 1.45), (-.05, -1.2, 1.15), 27), ((.45, -5.7, 1.2), (-.15, -1.6, 1.0), 27))
     # Schuh und Messer in einem Bild, Abstand sichtbar. Kamera rechts am Boden, schaut nach links
