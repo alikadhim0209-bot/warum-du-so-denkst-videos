@@ -130,3 +130,7 @@ Beim Ansehen in Bewegung zusätzlich gefunden und behoben: Omas Hand wanderte na
 | Schluss | 5,6 s | 4,3 s, beide Antworten 2 s lesbar |
 
 Länge 121,4 s statt 126,5 s. Schreckzeiten 50,88 / 88,60 / 111,90 s. Zeiten in den älteren Runden oben gelten für die alte Länge. Schnitt und Ton: `film/eigenesgrab-schnitt.py`.
+
+## Siebte Runde: Regel 57, Untertitel verdecken nichts (28.12.)
+
+Brief 18,2–24,7 s: Oma hält ihn höher, Kamera etwas tiefer gerichtet, Schrift steht darunter. Ebenso Lenas Hand (12,8–15,1 s) und das Funkgerät des Mädchens (42,9–45,5 s). An drei Schnitten blieb der alte Untertitel bis 0,2 s auf einer Hand stehen, er endet jetzt mit dem Schnitt. Ton, Schnitt und Länge gleich.

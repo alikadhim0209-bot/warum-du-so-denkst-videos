@@ -1,6 +1,6 @@
 # Abnahme eigenesgrab
 
-„Du wachst auf deiner eigenen Beerdigung auf“, 2:01,4 min, 1080 x 1920, 30 Bilder je Sekunde, 75 MB, gestraffte Fassung vom 28.12. (3643 Bilder: 205 neu gerechnet, sonst unveränderte Bilder; alle Zeiten auf die neue Länge umgerechnet, Hände und Bewegungen gelten aus der vorigen Prüfung). Nichts hochgeladen, nichts eingeplant.
+„Du wachst auf deiner eigenen Beerdigung auf“, 2:01,4 min, 1080 x 1920, 30 Bilder je Sekunde, 75 MB, gestraffte Fassung vom 28.12. (3643 Bilder: 560 neu gerechnet, sonst unveränderte Bilder; alle Zeiten auf die neue Länge umgerechnet, Hände und Bewegungen gelten aus der vorigen Prüfung). Nichts hochgeladen, nichts eingeplant.
 
 | Nr. | Ergebnis | Geprüfte Zeit und Bemerkung |
 |---|---|---|
@@ -60,6 +60,7 @@
 | 54 | gut | jede Einstellung im Bilderbogen durchgesehen; gefunden und behoben: loser Fetzen zwischen den Beinen des Vaters, Lücke zwischen Ärmel und Hand |
 | 55 | gut mit Rest | alle Einstellungen mit dem Mädchen mit 7,5 Bildern je Sekunde angesehen (31,3–47,4 s, 84,3–91,8 s), 73,5–76,0 s mit 3 Bildern je Sekunde. Figuren bleiben gezeichnet, nicht fotografisch |
 | 56 | gut | 0–1,8 s dein Gesicht im offenen Sarg mit Regen, Atem und Lidschlag; 1,8–3,9 s Friedhof weit; bei 6,8–10,2 s ist klar, dass es deine eigene Beerdigung ist, bei 12,9 s, dass du lebst. Längen heraus: Brief in die Tasche 1,0 s, alle gehen 1,5 s, Schluss 1,3 s. Schluss: beide Antworten stehen 2 s, dann Ende |
+| 57 | gut | jeder Untertitel einzeln angesehen: Brief 18,2–24,7 s frei (Brief höher gehalten, Schrift darunter), Lenas Hand 14,2 s, Funkgerät 43–45,4 s; an drei Schnitten (24,7 / 37,3 / 47,3 s) endet die Schrift mit dem Schnitt. Grabstein 69,9 s: Schrift unter den Namen |
 
 ## Messwerte
 - Schreckton: 50,88 s −4,6 dB (davor −10,2, +5,6, Handy +5,4, Stille 1,3 s) · 88,60 s −3,7 dB (davor −9,2, +5,5, Handy +5,3, Stille 1,1 s) · 111,90 s −2,6 dB (davor −16,3, +13,7, Handy +16,0, Stille 1,2 s). Bestanden.
@@ -72,4 +73,4 @@ Richtig erkannt: Das ist eine schöne Beerdigung. Es ist nur meine. · Ich bin n
 
 Abweichungen der Erkennung: „Das ist nur der Regen, Schatz“ als „Regenschatz“ · „Sie hat meinen Brief auch geschrieben“ als „mir einen Brief auch“ (raue Stimme des Vaters, Untertitel steht dabei). „Oma?“ wird erkannt. Über den ganzen Film gelesen erfindet die Erkennung beim Klopfen (91–103 s) mehrmals „Nein“; die Stellen einzeln geprüft: „Schlaf jetzt!“ und „Ist da oben jemand?“ stimmen.
 
-Bilder: `eigenesgrab-uebersicht.jpg` (ganzer Film), `eigenesgrab-haende.jpg` (39 s, 88 s, 112 s groß).
+Bilder: `eigenesgrab-uebersicht.jpg` (ganzer Film), `eigenesgrab-einstellungen-1.jpg` und `-2.jpg` (ein Bild je Einstellung), `eigenesgrab-haende.jpg` (39 s, 88 s, 112 s groß).
