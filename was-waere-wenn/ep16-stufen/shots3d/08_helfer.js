@@ -53,7 +53,7 @@ module.exports = (S, T) => {
   // 11c Er laeuft die Treppe hinunter: mit jeder Stufe schmaler, die Jacke groesser, er liest immer wieder die Hand · bei "fuenfzehn" laechelt er: Zahnspange
   S([11, 'Er', 2], K, { ...fk('runter'), off: -.1 }, k => { k.weg([0, 1, 'lin']); k.hand(2.4); G.platte(k); const tk = .235, f = k.w('fünfzehn'); H.stufe(k, 'post', { lauf: G.lauf(.3, tk, 0, -10), emo: [[0, 'determined'], [1.4, 'curious'], [f + .1, 'joy']], look: [[0, -.2, .8], [.7, 0, .1], [1.3, -.2, .8], [2.2, 0, 0]], arms: { L: [-.05, .3, 'open', 0, 'front'], R: [.2, .85, 'fist'] }, sp: { hand: 1 } }); });
   // 12 Unten: liest die Hand, dreht sie um, sieht sich um, Schultern hoch · hinter dem Schlauch der Waschmaschine grinst das Baby, er sieht genau darueber hinweg · 0,7 s stehen
-  S(12, K, fk('schlauch'), k => { k.weg([0, .8, 'lin']); k.hand(1.8); G.platte(k); const i = k.w('Ich'), e = k.le(12); H.baby(k, { welt: [1.62, 4.62, Z], blick: 205, pose: 'haelt', emo: [[0, 'happy'], [i + .5, 'laugh']], look: [-.3, -.5] });
+  S(12, K, fk('schlauch'), k => { k.weg([0, .8, 'lin']); k.hand(1.8); G.platte(k); const i = k.w('Ich'), e = k.le(12); H.baby(k, { welt: [1.9, 4.15, Z], blick: 205, pose: 'haelt', emo: [[0, 'happy'], [i + .5, 'laugh']], look: [-.3, -.5] });
     A(k, 'post15', [.55, 4.0, Z], { blick: [[0, -70], [i, -70], [i + .4, -20], [e - .1, -60]], sp: { hand: 1 }, arms: [[0, { L: [-.12, .16, 'open', 0, 'front'], R: [.16, .9, 'relax'] }], [i + .5, { L: [.1, .5, 'open', 0, 'front'], R: [.16, .9, 'relax'] }], [e - .15, 'shrug']], emo: [[0, 'confused'], [i + .4, 'curious'], [e - .1, 'deadpan']], look: [[0, -.2, .5], [i, .7, -.2], [i + .8, -.6, -.2], [e, 0, 0]] }); });
   // 13 ZAEHLER zwei
   zaehler(13, 2, 5.43, .6);
