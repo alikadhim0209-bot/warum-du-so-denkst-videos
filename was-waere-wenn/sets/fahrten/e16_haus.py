@@ -26,7 +26,7 @@ elif ANSICHT == 'h3':
 elif ANSICHT == 'd':
     _F('blick', *zug((1.9, -2.7, 1.25), (-.1, .2, .9), (1.2, -2.6, 1.15), (0, .2, 1.0), 27, 2), puppen=[P(PA, 0, 0, -.75)])
     _F('weit', *zug((.35, -2.3, .95), (0, .3, .85), (1.5, -6.5, 3.0), (0, 1, 1.1), 26, 4), puppen=[P(PA, 0, 0, -.75)])
-elif ANSICHT in ('s', 'sf'):
+elif ANSICHT in ('s', 'sf', 'sp'):
     _pp = [P(DU, 0, ky(q) + KT / 2, -KH * q) for q in (1, 5)] + [P(DU, 0, -1.0), P(DU, 0, -4.58, .72), P(DU, 0, 6.2, KZ)]
     # haus: DER Ausschnitt fuer 01, 04, 07, 11 (nur ein Hauch Bewegung). treppe: naeher an der Kellertreppe. linie: gleitet von oben links nach rechts unten zur elften Stufe
     _F('haus', ((15.7, 1.3, .75), (0, 1.3, .2), 34), ((15.3, 1.42, .75), (0, 1.42, .18), 34), puppen=_pp)

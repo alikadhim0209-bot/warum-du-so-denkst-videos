@@ -1,6 +1,6 @@
 """Folge 16, Hauptkulisse: Flur im Erdgeschoss, Haustreppe, obere Stockwerke, Dach und der Schnitt durch das ganze Haus. Masse, Anker, Fahrten: sets/E16.md
-Ansichten (--view): t Flur Alltag (Sonne) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
-                    s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand
+Ansichten (--view): t Flur Alltag (Sonne) | r wie t, Rueckblick vor sieben Jahren (nur zwei Fotos) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
+                    s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand | sp wie sf, Flur leer
 Schwelle der Kellertuer (0, 0, 0). Haustreppe in einer Linie mit der Kellertreppe: Stufe k auf z .18 k, Vorderkante y -3.6 - (k-1) .28; Stufe 8 = Absatz."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -11,6 +11,7 @@ import e11_bhilfe
 XL, XR, YV, HF, ST = -1.9, 2.3, -6.8, 2.7, 2.88                     # Flur links, rechts, Stirnwand, Deckenhoehe, Stockwerk
 SY, SR, SH, SB = -3.6, .28, .18, .55                                # Haustreppe: Fuss, Auftritt, Steigung, halbe Breite
 YA, ZA, X2 = SY - 7 * SR, 8 * SH, -1.2                              # Absatz: Vorderkante y -5.56, z 1.44; zweiter Lauf Mitte x -1.2
+RUECK = False
 RW, HELL, STU, STU2 = '#a5602c', '#fff3dc', '#c98746', '#fff0d2'
 
 
@@ -418,10 +419,11 @@ def rohbau(v):
     with grp('oben'):                                                # Anfang des naechsten Stocks, nur Andeutung
         lauf(0, ST, -1, zu=False); gelaender(-SB + .02, ST, -1); gelaender(SB - .02, ST, -1)
         box(X2, SY + .5, ST - .18, 2 * SB, 1.0, .18, mat('#fbeed3', .9), 0)
-        bruestung(X2 - SB, X2 + SB, SY + .1, SY + .1, ST) if False else None
+        w1 = mat('#f1dab6', .9, noise=.05, noise_scale=1.3)          # Waende des ersten Stocks: sonst sieht man vom Absatz aus neben der Decke den Himmel
+        kiste(XR + .06, YV / 2, HF + .01, .12, -YV + .3, ST * 2 - HF, w1, 0); kiste(.2, .06, HF + .01, XR - XL + .3, .1, ST * 2 - HF, w1, 0)
         kiste(0, YV / 2 - .5, ST * 2 - .1, 6, 8, .1, mat('#fbeed3', .9), 0).visible_shadow = False
     kellertuer()
-    kellertreppe()
+    kellertreppe(bilder=(2, 3) if RUECK else True)                 # im Rueckblick (09) haengen Fahrrad und Schultag noch nicht
     with grp('kellerblick'):                                         # was man von oben sieht: Kellerboden, Waende; der echte Keller ist e16_keller
         kiste(0, 4.2, KZ - .1, 5.6, 3.6, .1, mat('#d9cdb8', .6, noise=.1), 0); kiste(0, 6.0, KZ, 5.6, .1, 2.2, mat('#cbb492', .9, noise=.1), 0)
         for s in (-1, 1):
@@ -524,16 +526,34 @@ for k_ in range(1, 9):
 for k_ in range(1, 11):
     ANK['runter%d' % k_] = (0, ky(k_) + KT / 2, -KH * k_)
 
-if __name__ == '__main__' or '--view' in sys.argv:
+def flurblick(voll=True):
+    """Fuer e16_keller: der echte Flur, wie man ihn von unten durch die offene Kellertuer sieht (Haustreppe, Buntglas, Haustuer, Decke, Kellertuerblatt), ohne Kellertreppe, Moebel nur links. Aufruf in grp('flur')."""
+    grundwand(hinten=(0, 1.45), rechts=[(-2.45, -1.35, 1.05, 2.15), (-5.2, -4.0, 0, 2.2)], vorn=(1.45,))
+    musterboden(XL, XR, SY, 0, .35); plattenboden(SB + .05, XR, YV, SY, .3); plattenboden(XL, -SB - .02, YV, SY, .3)
+    decke(); treppenhaus(); lauf(0, ST, -1, zu=False); kellertuer()
+    kiste(0, YV / 2 - .5, ST * 2 - .1, 6, 8, .1, mat('#fbeed3', .9), 0).visible_shadow = False
+    bau(lambda: tuer('fenster', '#7a4f2e', '#94633a', leucht=.35), 1.45, YV, 0, 180)
+    aufzug()
+    if voll:
+        with grp('boot'):
+            bau(lambda: bau(schlauchboot, 0, 0, 0, 0), XL + .36, -2.45, .52, 90, kipp=(78, 0))
+    for x, y in ((.25, -1.9), (1.45, -5.2)):
+        gd = mat(MESSING, .3, .65); cyl(x, y, HF - .16, .009, .14, gd); o = ball(x, y, HF - .29, .125, mat('#fff0cc', .4, emit=1.6), sub=4); o.visible_shadow = False
+        point(x, y, HF - .3, 46, '#ffe2b8', .16)
+    flaechenlicht(-.05, YV + .35, ZA + 1.7, 1.0, 1.6, 26, '#ffdba6', (0, -3.0, .5)); flaechenlicht(.3, -3.4, 2.55, 3.0, 1.0, 26, '#ffeed6', (.2, -.2, .9))
+
+
+if __name__ == '__main__':
     VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else None
-    for v in ('t', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf'):
+    for v in ('t', 'r', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf', 'sp'):
         if VIEW and v != VIEW:
             continue
         G.clear(); LOCH.clear()
         reset(16); fein()
         bpy.context.scene.cycles.max_bounces = 6
-        if v in 'tvf':
-            flur(v)
+        RUECK = v == 'r'
+        if v in 'rtvf':
+            flur('t' if RUECK else v)
             camera((.9, -3.5, 1.5), (-.1, 0, 1.05), 25)
             render('e16_haus', v, ANK, exposure=.0)
         elif v in ('h1', 'h2', 'h3', 'd'):
