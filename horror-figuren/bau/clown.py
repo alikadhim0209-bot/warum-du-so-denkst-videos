@@ -158,11 +158,23 @@ def schuh_faktor(f, k, hoch=1.):
         for sg in (1, -1): m = q.V[:, 0]*sg > 0; V = q.V[m]; c = np.array([(V[:, 0].min() + V[:, 0].max())/2, V[:, 1].min(), V[:, 2].min()]); q.V[m] = c + (V - c)*[1 + (k - 1)*.7, hoch, k]
 
 # ------------------------------------------------------------------ Figuren
-MD = dict(gender=0, age=.45, muscle=.45, weight=.36, height=.80)
+MD = dict(gender=0, age=.45, muscle=.45, weight=.36, height=.55)
+def weg(t, m):
+    """Dreiecke loeschen, deren drei Ecken alle in der Maske liegen."""
+    T = np.asarray(t.T); t.T = T[~m[T].all(1)]
+def socke(f):
+    """Schaft der Turnschuhe kuerzen und schmaler, damit nichts durch die Hosenbeine sticht."""
+    y0 = f.g('LeftFoot')[1]
+    for t in f.teile['kleidung']:
+        if t.V[:, 1].max() > y0 + 2.5: continue
+        for sg in (1, -1):
+            m = (t.V[:, 0]*sg > 0) & (t.V[:, 1] > y0 + .02)
+            if m.any(): c = f.g(('Left' if sg > 0 else 'Right') + 'Foot'); k = 1 - .24*np.clip((t.V[m, 1] - y0 - .02)/.35, 0, 1); t.V[m, 0] = c[0] + (t.V[m, 0] - c[0])*k; t.V[m, 2] = c[2] + (t.V[m, 2] - c[2])*k
+        weg(t, t.V[:, 1] > y0 + .50)
 def du():
     f = Figur(dict(id='clown.du', name='Du', kopf=1.08, strecken=dict(Arm=1.06, ForeArm=1.06), makro=MD)); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); nasenring(f)
     zurueck(f, '#1d1722'); pferdeschwanz(f, '#17131c', BLAU)
-    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.02); h = f.g('Hips')[1]; o = f.g('Neck')[1]
+    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.02); socke(f); weg(f.teile['kleidung'][-1], f.teile['kleidung'][-1].V[:, 1] < f.g('Spine1')[1] - .25)
     f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', 'Spine', 'Spine1', ab=.5) & (V[:, 1] > f.g('LeftFoot')[1] + .35) & (V[:, 1] < f.g('Spine1')[1] + .1), lambda P: .15 + .10*np.clip((P[:, 1] - f.g('Hips')[1])/.5, 0, 1), '#4a6f9c', falten=.045, glatt=5)
     latz(f, '#4a6f9c'); f.fertig(AUS + 'du.glb')
 def latz(f, farbe):
@@ -196,15 +208,15 @@ def _clown(n, strecken, makro):
     y = f.g('Spine2')[1] + .35; P = np.vstack([t.V for t in f.teile['kleidung']]); q = P[(abs(P[:, 0] + .75) < .25) & (abs(P[:, 1] - y) < .25)]; f.an('Spine2', knubbel((-.75, y, q[:, 2].max() + .05), .78, .42, .05, .2, '#f0ead8'), name='schild', kante=.9)
     for i, (a, b) in enumerate(((-.29, .05), (-.24, -.08))): f.an('Spine2', MO._rohr(np.array([(-.75 + a, y + b, q[:, 2].max() + .09), (-.75 + a + (.5 if i == 0 else .34), y + b + .01, q[:, 2].max() + .09)]), .022, hexc('#2a3a6a'), 5), name='schrift', kante=0)
     f.fertig(AUS + n + '.glb')
-def sitz(): _clown('sitz', dict(Hand=1.25, ForeArm=1.06), dict(gender=1, age=.6, muscle=.35, weight=.30, height=.70))
-def lang(): _clown('lang', dict(Neck=1.6, Arm=1.55, ForeArm=1.65, UpLeg=1.75, Leg=1.85, Hand=1.45), dict(gender=1, age=.6, muscle=.32, weight=.22, height=.92))
+def sitz(): _clown('sitz', dict(Hand=1.25, ForeArm=1.06), dict(gender=1, age=.6, muscle=.35, weight=.30, height=.60))
+def lang(): _clown('lang', dict(Neck=1.6, Arm=1.5, ForeArm=1.6, UpLeg=1.42, Leg=1.48, Hand=1.45), dict(gender=1, age=.6, muscle=.32, weight=.22, height=.80))
 def behrens():
     f = Figur(dict(id='clown.behrens', name='Frau Behrens', kopf=1.07, makro=dict(gender=0, age=.66, muscle=.45, weight=.38, height=.56))); f.striche_gesicht().augen().mund(zahn='#efe8d8'); perlen(f)
     f.haar(dict(pony=30, seite=-30, hinten=-44, farbe='#c3c6cc', wild=.05, dicke=.13, breite=20, scheitel=-30, reihen=2, stirn=42, langvorn=.30, lang=.22, bausch=.35), 6)
     f.kleid('toigo_wool_pants', ['#2b2a33']).kleid('toigo_stiletto_booties', ['#5c1f28'])
-    from alle import mantel; mantel(f, '#c1935c', .15, 4.6, .16); kragenring(f, '#efe6d6', .46, 6, .58, .62); kragenring(f, '#a97c48', .40, 22, .72, .98); f.fertig(AUS + 'behrens.glb')
+    from alle import mantel; mantel(f, '#c1935c', .15, 4.6, .16); kragenring(f, '#efe6d6', .46, 6, .58, .62); kragenring(f, '#a97c48', .30, 26, .60, .74); f.fertig(AUS + 'behrens.glb')
 def neue():
-    f = Figur(dict(id='clown.neue', name='Die Neue', kopf=1.10, makro=dict(gender=0, age=.45, muscle=.45, weight=.66, height=.30))); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); locken(f, '#3a2016'); brille2(f, '#d8a02c')
+    f = Figur(dict(id='clown.neue', name='Die Neue', kopf=1.10, makro=dict(gender=0, age=.45, muscle=.45, weight=.60, height=.52))); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); locken(f, '#3a2016'); brille2(f, '#d8a02c')
     f.kleid('toigo_wool_pants', ['#3b4560']).kleid('toigo_ankle_boots_male', ['#7a3f2a'])
     f.huelle(lambda V: region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Arm', 'ForeArm', 'Hips', 'UpLeg', ab=.55) & (V[:, 1] > f.g('Hips')[1] - 1.3), lambda P: .16 + .30*np.clip((f.g('Neck')[1] - .6 - P[:, 1])/3.5, 0, 1)*(abs(P[:, 0]) < 1.5), '#2f8f5a', falten=.05, glatt=6); f.kf; kapuze(f, '#2f8f5a', '#1d5f3c', unten=True); kragenring(f, '#27784b', .24, 14, .66, .86); f.fertig(AUS + 'neue.glb')
 if __name__ == '__main__':
