@@ -19,7 +19,7 @@ elif ANSICHT == 's':   # naeher am Flur als s_haus, gleiche Blickrichtung (01 Z6
     _F('f_heran', ((15.7, 1.3, .75), (0, 1.3, .2), 34), ((12.0, -.3, .75), (0, -.3, .38), 34), ((8.6, -1.55, .75), (0, -1.55, .55), 34), ((8.2, -1.45, .72), (0, -1.45, .5), 34), puppen=[P(DU, 0, -1.0)])
 # ==================== Teil F, Kapitel 04 schild ====================
 if ANSICHT == 't':   # DU kniet links neben Omas leerem Stuhl, das Schild lehnt daran wie auf einer Staffelei
-    _F('k04_malen', *zug((-.25, -2.35, .98), (-1.2, -.62, .68), (-.4, -2.1, .94), (-1.18, -.62, .68), 30, 2), puppen=[P(DU, -1.56, -.8, -.35)])
+    _F('k04_malen', *zug((-.25, -2.4, 1.0), (-1.2, -.62, .77), (-.36, -2.2, .97), (-1.19, -.62, .77), 29, 2), puppen=[P(DU, -1.56, -.8, -.35)])
 # ==================== Kapitel 02 rente (k02_...) ====================
 if ANSICHT == 't':
     def _k02r(s):   # Kamera laeuft rueckwaerts die Treppe hoch, neun gleich weit entfernte Stuetzen (Stufe 0..8), Weg u = Stufe / 8. (Stufe, Abstand, Zielhoehe, seitlich Kamera, seitlich Ziel, Ausschnitt)
@@ -32,9 +32,11 @@ if ANSICHT == 't':
     _F('k02_renn', *[_k02r(i) for i in range(9)], puppen=[P(DU, 0, -4.02, .36)])
     _F('k02_heft', *zug((-.02, -6.1, 2.86), (.53, -6.1, 2.36), (.04, -6.1, 2.79), (.53, -6.09, 2.36), 47, 2), puppen=[])                      # auf das Heft am Gelaender des Absatzes, darunter der Flur
     _F('k02_aufzug', *zug((.82, -2.75, 1.38), (2.0, -4.75, 1.14), (.92, -3.05, 1.34), (2.0, -4.85, 1.12), 22, 2), puppen=[P(DU, 1.84, -5.45)])      # Gitter, Schild, Knopf, DU rechts
-    _F('k02_bank', *zug((.34, -4.2, 2.5), (-.02, -6.4, 2.34), (.18, -4.45, 2.48), (-.02, -6.4, 2.34), 19, 2), puppen=[P(PA, 0, -6.1, 1.44)])     # Bank am Absatz, ganze Figur
+    _F('k02_bank', *zug((.34, -4.1, 2.5), (-.02, -6.4, 2.13), (.2, -4.3, 2.48), (-.02, -6.4, 2.13), 18.5, 2), puppen=[P(PA, 0, -6.1, 1.44)])     # Bank am Absatz, ganze Figur
+    _F('k02_sitz', ((-1.62, -5.66, 2.72), (.02, -6.3, 2.18), 17), ((-1.5, -5.68, 2.6), (.0, -6.27, 2.0), 19.5), puppen=[P(PA, 0, -6.4, 1.44)])     # von der Seite: Oberschenkel waagerecht, Fuesse auf der Tasche
 elif ANSICHT == 'h2':
     _F('k02_rauf', *zug((.95, -1.5, 1.4), (-1.15, -3.75, .75), (.7, -1.75, 1.4), (-1.15, -3.7, .95), 26, 2), puppen=[P(PA, -1.2, -3.2)])
+    _F('k02_licht', *zug((-.2, -3.75, 1.5), (.45, 0, 1.0), (.1, -3.35, 1.45), (.5, 0, .98), 25, 2), puppen=[P(PA, 1.2, -.5)])      # Tuer der Zwillinge ganz bis zur Schwelle, Schalter
     _F('k02_tief', *zug((.2, -2.3, .36), (-.3, 0, .42), (.05, -2.1, .4), (-.24, 0, .46), 32, 2), puppen=[P(PA, -.33, -.5), P(PA, .36, -.45)])
     _F('k02_zwill', *zug((.2, -3.2, 1.38), (.02, -.3, 1.12), (.1, -2.85, 1.38), (.02, -.3, 1.16), 27, 2), puppen=[P(PA, -.36, -.5), P(PA, .38, -.45)])
     _F('k02_schlau', *zug((-.75, -.9, 1.45), (.95, -2.35, 1.22), (-.5, -1.1, 1.45), (.95, -2.35, 1.27), 28, 2), puppen=[P(PA, .75, -2.2)])
@@ -49,7 +51,7 @@ elif ANSICHT == 'd':
     _F('f_blitz', ((.3, -1.75, 1.05), (0, 0, .78), 25), ((.22, -1.5, 1.02), (0, 0, .8), 25), puppen=[P(PA, 0, 0, -.75)])
 # ==================== Kapitel 06 ballon (k06_...) ====================
 if ANSICHT == 'v':
-    _F('k06_haustuer', *zug((1.3, -2.95, 1.5), (1.42, -6.6, 1.12), (1.32, -3.4, 1.48), (1.43, -6.6, 1.1), 25, 2), puppen=[P(MAMA, 1.75, -6.0), P((1.84, '#b0492f'), 1.05, -5.7)])
+    _F('k06_haustuer', *zug((1.3, -2.95, 1.5), (1.42, -6.6, 1.12), (1.31, -3.15, 1.49), (1.43, -6.6, 1.1), 25, 2), puppen=[P(MAMA, 1.75, -6.0), P((1.84, '#b0492f'), 1.05, -5.7)])
     _F('k06_oma', *zug((.85, -2.7, 1.42), (1.42, 0, 1.1), (.92, -2.5, 1.42), (1.42, 0, 1.12), 29, 2), puppen=[P((1.58, '#3f9360'), 1.45, .1)])
 # ==================== Kapitel 05 schlauchboot (Flur voll, v) ====================
 if ANSICHT == 'v':
