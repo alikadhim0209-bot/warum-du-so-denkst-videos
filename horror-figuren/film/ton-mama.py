@@ -84,7 +84,6 @@ st, fx, mus, sum_, sch, hz = (np.zeros((N, 2), F4) for _ in range(6))   # sch = 
 # sum_ = Mamas Summen, eigene Spur: gehoert zur Handlung und bleibt unter den Saetzen hoerbar
 # ---------------------------------------------------------------- Stimmen
 SPUR = {w: sf.read(f'{B}/spur_{w}.wav', dtype='float32')[0] for w in {z['wer'] for z in Z.values()}}; HOER = 'NOTRUF_HANDY HANDY_GRAS'.split()
-_a, _b, _d = int(271.42*SR), int(273.85*SR), int(.13*SR); SPUR['e'] = SPUR['e'].copy(); SPUR['e'][_a + _d:_b] = SPUR['e'][_a:_b - _d].copy(); SPUR['e'][_a:_a + _d] = 0   # Satz e53 0,13 s spaeter: im schnelleren Teil 2 bleibt es vor den Krallen lang genug still
 _a, _b, _d = int(266.8*SR), int(271.40*SR), int(.08*SR); SPUR['e'][_a:_b - _d] = SPUR['e'][_a + _d:_b].copy(); SPUR['e'][_b - _d:_b] = 0   # Satz e52 0,08 s frueher, aus demselben Grund
 def schmal(x, lo, hi, d=2.2): y = filt(x/np.abs(x).max(), lo, hi, 3); y = np.tanh(y*d)/d; return y*rms(x)/rms(y)*.92
 # Satz beginnt genau auf der Grenze einer eingefuegten Szene: er gehoert dahinter (so stehen auch Bild und Untertitel)
@@ -104,9 +103,16 @@ for k, z in Z.items():
     if w in ('cop1',) and bild in ('UNTER_AUTO', 'KRIECHT', 'RAUSKRIECHEN'): x = filt(x, 140, 4200); nass = 2.2
     if w in ('cop3', 'cop4') and ort == 'bruecke': nass = 1.4; pan = -.15 if w == 'cop3' else .18
     tr = [q['bei'] for q in EIN if z['a'] + .1 < q['bei'] < z['b'] - .1]
-    if tr: c = int((tr[0] - z['a'] + .04)*SR); leg(st, z['a'] - .04, raute(x[:c], .001, .03), g, pan, ort, nass); leg(st, Neu(N_(tr[0] + .01) - .01), raute(x[c:], .03, .001), g, pan, ort, nass)
+    if 'film' in z: leg(st, Neu(z['film'] - .04), x, g, pan, ort, nass)
+    elif tr: c = int((tr[0] - z['a'] + .04)*SR); leg(st, z['a'] - .04, raute(x[:c], .001, .03), g, pan, ort, nass); leg(st, Neu(N_(tr[0] + .01) - .01), raute(x[c:], .03, .001), g, pan, ort, nass)
     else: leg(st, z['a'] - .04 if N_(z['a'] - .04) > N_(az(z)) - .05 else nach(az(z), -.04), x, g, pan, ort, nass)
 ZF = {k: (float(N_(az(z))), float(N_(az(z))) + (z['b'] - z['a'] if not any(z['a'] + .1 < q['bei'] < z['b'] - .1 for q in EIN) else float(N_(z['b'])) - float(N_(az(z))))) for k, z in Z.items()}   # Filmzeiten der Saetze
+for k, z in Z.items():
+    if 'film' in z: ZF[k] = (z['film'], z['film'] + z['b'] - z['a'])
+if P.get('zusatz'):   # neuer Satz in Filmzeit, Lautheit angeglichen wie in plan-mama.py
+    sx_ = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f"{H}/{P['zusatz']['datei']}", '-af', 'highpass=f=70', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, F4)
+    sq_ = np.concatenate([sx_[int(a*SR):int(b*SR)] for _, a, b in P['zusatz']['stuecke']]); sr_ = np.sqrt(np.mean(np.sort(sq_**2)[-len(sq_)//2:]))
+    for n, (t, a, b) in enumerate(P['zusatz']['stuecke']): y = raute(np.tanh(sx_[int(a*SR):int(b*SR)]*.115/sr_*1.15)/1.15, .01, .03); leg(st, Neu(t), y); Z[f'seite{n}'] = dict(a=float(t), b=float(t + b - a), wer='e', text='Links und rechts'); ZF[f'seite{n}'] = (float(t), float(t + b - a))
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]
 # ---------------------------------------------------------------- Geraeusche
 def G(t, x, g, pan=0, nass=1, ort=None): leg(fx, t, x, g, pan, ort or wo(max(0, t)), nass)
@@ -319,13 +325,19 @@ G(I('SCHRANK_RAUS', .75), K('alltag-stoff_jacke_2', 0, 1.0, 200, 3000), .07, .1)
 for l in (4.05, 4.60): schritt(I('SCHRANK_RAUS', l), 'holz', .11, .05, 3000); G(I('SCHRANK_RAUS', l + .03), K('diele_knarrt', .85, 1.2, 200, 2600, aus=.12), .06)
 G(I('SCHRANK_RAUS', .3), K('atem_frau', .1, 1.4, 300, 4000, tempo=1.1), .05, 0, .2); laut_w(I('SCHRANK_RAUS', .2), 'monster-zombie_ruhig', .14, tempo=.72, d=3.2, hi=2600, pan=-.1)
 TR(153.62, K('holz_frost_1', 0, .5, aus=.2), .34, .1); TR(153.63, K('biss_knacken_2', 0, .4, 300, 6000, aus=.15), .28, .1)   # die Lamelle bricht
-for l in (.45, .85, 1.12): schritt(I('SEITLICH', l), 'holz', .11, .15)
-for l in (2.65, 3.1, 3.55, 4.6): schritt(I('SEITLICH', l), 'holz', .11, -.15)
-laut_w(I('SEITLICH', .3), 'monster-zombie_ruhig_2', .20, tempo=.88, d=2.2); laut_w(I('SEITLICH', 2.75), 'monster-zombie_ruhig', .19, tempo=.80, d=2.0); G(I('SEITLICH', 2.72), K('knochen_brechen_1', .05, .4, 200, 4500, aus=.12), .10, -.1)
+SS = lambda s: Neu(N_(169.4) + s)   # gemeinsame Uhr der Seitschritte (wie S0 in web/mama-teil1.js)
+for l in (.30, .80): schritt(SS(l), 'holz', .11, -.2)
+for l in (3.10, 3.75, 6.75): schritt(SS(l), 'holz', .11, .2)
+for l, p_ in ((1.41, -.1), (1.73, -.1), (2.03, -.2), (2.35, -.2), (4.39, 0), (4.71, 0), (5.01, .1), (5.33, .1), (7.01, .1), (7.33, .1)): tritt(SS(l), 'holz', .10, p_, 3200, .5)
+laut_w(SS(2.3), 'monster-zombie_ruhig_2', .20, tempo=.88, d=2.2); laut_w(SS(5.3), 'monster-zombie_ruhig', .19, tempo=.80, d=2.0); G(SS(3.95), K('knochen_brechen_1', .05, .4, 200, 4500, aus=.12), .10, -.1)
+KNACK = [(0, 'biss_knacken_1', .47, .80, 250, 11000, .95), (.012, 'biss_knacken_4', .37, .62, 700, 12000, .75), (.075, 'biss_knacken_3', .30, .52, 400, 11000, .60), (.02, 'knochen_brechen_2', 1.12, 1.32, 200, 9000, .50), (.17, 'knochen_brechen_1', 2.25, 2.45, 300, 9000, .32)]
 # Sprung aus dem Fenster: Stoff, Luft, Aufprall, das Bein bricht
 G(186.10, K('stoff', .8, 1.5), .13); G(186.42, K('stoff', 0, .8, tempo=1.2), .16); G(186.44, K('wind', 6, 7.0, 150, 2600, ein=.12, aus=.10, tempo=1.7), .24); G(186.46, K('erschrecken_2', 0, .7, 200, 5000), .10, 0, .3)
-TR(I('SPRUNG', .18), K('koerper_faellt_1'), .70, 0, .8); G(I('SPRUNG', .18), schlag(54, .8, .2), .36); schritt(I('SPRUNG', .18), 'gras', .30)
-TR(I('SPRUNG', .45), K('knochen_brechen_1', .05, .5, 200, 5200, aus=.15), .52, .1, .4); TR(I('SPRUNG', .47), K('knochen_brechen_2', .05, .45, 300, 6500, aus=.15), .38, .05, .4); G(I('SPRUNG', .45), schlag(66, .5, .1), .20); TR(I('SPRUNG', .72), K('koerper_faellt_4', 0, .6, hi=2600), .34)
+# (Ali: das Knacken muss laut und klar ueber Aufprall und Musik liegen) eigene Spur kna, alles andere taucht kurz weg
+TR(I('SPRUNG', .18), K('koerper_faellt_1'), .46, 0, .8); G(I('SPRUNG', .18), schlag(54, .8, .2), .20); schritt(I('SPRUNG', .18), 'gras', .24)
+kna = np.zeros((N, 2), F4); BRUCH = I('SPRUNG', .45)
+for d, nm, a, b, lo, hi, g in KNACK: x = K(nm, a, b, lo, hi, ein=.002, aus=.10); x = x/np.abs(x).max(); leg(kna, nach(BRUCH, d - anschlag(x)), x, g*1.25, .05, 'draussen', .25)
+TR(I('SPRUNG', 1.05), K('koerper_faellt_4', 0, .6, hi=2600), .26)
 G(e('bein', 0, .2), K('stoff', 0, .7, hi=3500), .09, .1, .3)
 # Haustuer: drei schwere Schlaege, Glas bekommt Risse, Holz splittert, kurz Ruhe
 for i, l in enumerate((.25, .95, 1.60)): TR(I('TUER_BRICHT', l), K('tuer_knallt', hi=2600), .42 + .08*i, .1, 1.8); TR(I('TUER_BRICHT', l), K('effekt-holz_treffer', hi=4200), .30 + .06*i, .1, 1.4); G(I('TUER_BRICHT', l), schlag(44, 1.0, .2), .34 + .05*i); G(I('TUER_BRICHT', l + .03), K('klinke_ruettelt', .3*i, .3*i + .4, 300, 5000, aus=.1), .16, .1)
@@ -469,7 +481,7 @@ if os.environ.get('SPUREN'): [sf.write(f'{B}/bus_{n}.wav', x[::4].astype(F4), SR
 # Schreckmomente: davor fast still, dann mehrere Schichten genau auf dem Bild, der letzte am staerksten
 S3 = lambda *n: [K(q, aus=.4) for q in n]
 SCHRECK = [(e('ruck'), S3('schreck_schlag_1', 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_1'), 1.0, .62), (e('heraus_ruck'), S3('schreck_schlag_2', 'monster-zombie_angriff', 'geigen_reissen_2', 'schrei_verzerrt_2'), 1.0, .66), (e('haustuer_knall'), S3('schreck_schlag_1', 'fluegeltuer_knallt', 'monster-monster_bruellt', 'glas_zerbricht_1', 'geigen_reissen_1'), 1.0, .66),
-           (e('krallen'), S3('schreck_schlag_2', 'blech', 'schrei_verzerrt_1', 'geigen_reissen_2'), 1.02, .74), (e('regt_sich'), S3('schreck_schlag_1', 'monster-zombie_angriff_2', 'schrei_verzerrt_2', 'geigen_reissen_1', 'monster-monster_bruellt'), 1.05, 1.0), (e('letzter_blick'), S3('schreck_schlag_2', 'schreck_schlag_1', 'schrei_verzerrt_1', 'monster-zombie_angriff', 'geigen_reissen_2', 'monster-monster_bruellt'), 1.16, .95)]
+           (e('krallen'), S3('schreck_schlag_2', 'blech', 'schrei_verzerrt_1', 'geigen_reissen_2'), 1.20, .74), (e('regt_sich'), S3('schreck_schlag_1', 'monster-zombie_angriff_2', 'schrei_verzerrt_2', 'geigen_reissen_1', 'monster-monster_bruellt'), 1.05, 1.0), (e('letzter_blick'), S3('schreck_schlag_2', 'schreck_schlag_1', 'schrei_verzerrt_1', 'monster-zombie_angriff', 'geigen_reissen_2', 'monster-monster_bruellt'), 1.16, .95)]
 NACH = np.ones(N, F4)
 for t, L, g, w in SCHRECK:
     y = np.zeros((int(6*SR), 2)); schreckschlag(y, .5, L); y = np.tanh(y*2.2)/2.2; y *= np.interp(np.arange(len(y))/SR, [0, 1.6, 2.6, 5.5, 6], [1, 1, .55, 0, 0])[:, None]; t = N_(t); i = int((t - .5)*SR); m_ = min(len(y), N - i); sch[i:i + m_] += (y[:m_]*g).astype(F4)
@@ -491,7 +503,10 @@ for Z_ in TAKT:
 gt = np.arange(N//480 + 1)*.01; nd = np.zeros(len(gt))
 for t, d in zip(TK[1:], ND[1:]): nd = np.maximum(nd, d*np.clip(1.25 - np.abs(gt - t)/1.2, 0, 1))
 ke = np.hanning(80); nd = np.convolve(nd, ke/ke.sum(), 'same'); hz *= hoch(10**(nd*.45/20))[:, None]; [x.__imul__(hoch(10**(-nd*.55/20))[:, None]) for x in (grund, fx, sum_)]
-bg = (grund + fx + sum_ + hz)*NACH[:, None]; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
+_t = np.arange(N)/SR; _b = float(N_(BRUCH)); DU = np.interp(_t, [_b - .10, _b - .02, _b + .42, _b + .9], [1, .16, .22, 1]); _k = ZF['e53']; DU *= np.interp(_t, [_k[0] - .12, _k[0] - .02, _k[1], _k[1] + .2], [1, .45, .45, 1])
+_s = float(N_(e('krallen')))   # der Schreck selbst bleibt voll, sein Nachhall geht unter dem Satz weg
+SD = np.where(_t < _k[1] + 6, np.interp(_t, [_s + .30, _k[0] + .04, _k[1], _k[1] + 6], [1, .09, .05, 0]), 1); sch *= SD[:, None].astype(F4)
+bg = (grund + fx + sum_ + hz)*(NACH*DU)[:, None] + kna; an = int(1.2*SR); bg[:an] *= np.linspace(.0, 1, an)[:, None]; m = st*.95 + bg
 for c in (0, 1): m[:, c] = filt(m[:, c], 28)
 m = np.tanh(m*1.25)/1.25; n4 = int(.8*SR); m[-n4:] *= np.linspace(1, 0, n4)[:, None]; m = m/max(1, np.abs(m).max()); sf.write(B + '/roh.wav', m.astype(F4), SR, subtype='FLOAT'); sch[-n4:] *= np.linspace(1, 0, n4)[:, None]; sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([round(float(N_(q[0])), 3) for q in SCHRECK], open(B + '/schreck.json', 'w'))
 # ---------------------------------------------------------------- Pruefung
