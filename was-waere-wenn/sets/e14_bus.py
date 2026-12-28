@@ -37,8 +37,10 @@ def strassenrand(v):
     for i in range(-7, 8):
         _box0(i * 6, -3.9, .0, 3, .14, .004, mat('#f4eee0', .8), 0)
     for x, y, a in ((-1.0, 2.9, .75), (6.5, 3.3, .6), (.6, 1.15, .9), (-8, 3.0, .7)):                     # Pfuetzen
-        for dx, dy, q in ((0, 0, 1), (.5 * a, .12 * a, .62), (-.55 * a, -.1 * a, .5)):
-            ball(x + dx, y + dy, .132 if y > 1.9 else .004, a * q, mat('#6f86b4', .02, .55), scale=(1, .42, .004), sub=4)
+        zz = .132 if y > 1.9 else .004
+        for g_, dz, m_ in ((1.05, -.0012, mat('#f6e3d6', .5, emit=.35)), (1.0, 0, mat('#e9b9b4', .04, .15, emit=.42, noise=.35, noise_scale=1.1, color2='#9fb4e2'))):      # heller Rand, darin der Morgenhimmel
+            for dx, dy, q in ((0, 0, 1), (.5 * a, .12 * a, .62), (-.55 * a, -.1 * a, .5)):
+                ball(x + dx, y + dy, zz + dz, a * q * g_, m_, scale=(1, .42, .004), sub=4)
     seite = 1 if v == 'l' else -1
     for fn, y in ((band.mitte, 6.3), (band.fern, 13.5)):
         random.seed(3); bau(fn, -26 if seite > 0 else 28, y if seite > 0 else y * -1 - 5.4, .1, 0 if seite > 0 else 180)
