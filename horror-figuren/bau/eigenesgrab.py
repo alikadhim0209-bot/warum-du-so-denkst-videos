@@ -13,7 +13,7 @@ kopf_('du', dict(kopf=[('schmal', .75), ('oval', .5)], kiefer=[('spitz', .35), (
     dict(jung=1, lidform='mandel', form='normal', brauen=.032, braue='#8f4a28', nase='nur_loch', wimpern=3, ecken=0, kinn='grube'), dict(haut='#d9bbaa', lippe='#b98086', wange='#e0b3a4', ringstark=.10), augen=dict(rp=.14, ri=.43, iris='#5f8a6c', weiss='#f3efe8'))
 kopf_('mutter', dict(kopf=[('rund', .9), ('breit', .3)], kiefer=[('weich', .6), ('doppel', .35)], augen=[('mittel', .9), ('haengend', .45)], nase=[('stups', .35), ('knolle', .25)], mund=[('hoch', .5), ('voll', .25)], ohr=('rund', .4), wange=('pausbacken', .8), koerper='birne'),
     dict(form='bogen', brauen=.034, braue='#8d8a8c', lidform='haengend', nase='knolle', falten=1, stirn=1, ecken='hoch', kinn=0, wimpern=2), dict(haut='#e8bfa6', lippe='#b4565e', wange='#de8f80', ringstark=.08), augen=dict(rp=.15, ri=.42, iris='#6f93b4', weiss='#f3eee6'))
-kopf_('bruder', dict(kopf=[('breit', .8), ('eckig', .4)], kiefer=[('kantig', .7), ('breit', .5)], augen=[('klein', .3), ('tief', .5)], nase=[('breit', .5), ('lang', .25)], mund=('breit', .4), ohr=('kurz', .4), stirn=('wulst', .5), koerper=['v', 'stiernacken']),
+kopf_('bruder', dict(kopf=[('breit', .8), ('eckig', .4)], kiefer=[('kantig', .7), ('breit', .5)], augen=[('klein', .3), ('tief', .5)], nase=[('breit', .5), ('lang', .25)], mund=('breit', .4), ohr=('kurz', .4), stirn=('wulst', .5), koerper='schmal'),
     dict(form='angst', brauen=.095, braue='#4a2413', lidform='zart', nase='breit', ringe=3, ecken=0, kinn=0), dict(haut='#d9a98c', lippe='#a8615a', ringstark=.95, ring='#8a3f4c'), augen=dict(rp=.13, ri=.41, iris='#4f7a5e', weiss='#edc9bd', adern=True))
 kopf_('nichte', dict(kopf=('rund', .8), kiefer=[('kurz', .5), ('weich', .4)], augen=[('gross', .8), ('weit', .25)], nase=('stups', .6), mund=('normal', 1), ohr=('abstehend', .35), wange=('pausbacken', .7)),
     dict(jung=1, lidform='rund', form='kurz', brauen=.040, braue='#5a3a20', nase='punkte', wimpern=2, ecken='hoch', kinn=0, unter=0), dict(haut='#f0c9ae', lippe='#cd6f70', wange='#ec9684'), augen=dict(rp=.16, ri=.46, iris='#6a4a24'))
@@ -119,7 +119,7 @@ def mutter():
         a = np.radians(-78 + 156*i/(m - 1)); x = np.sin(a)*.86; y = n[1] + .05 - .62*np.cos(a)**1.5; q = P[(abs(P[:, 0] - x) < .16) & (abs(P[:, 1] - y) < .16)]; z = q[:, 2].max() if len(q) else n[2] + .9*np.cos(a); f.an('Spine2', kugel((x, y, z + .05), .085, '#f3ede2'), name='perlen', kante=.5)
     f.fertig(AUS + 'mutter.glb')
 def bruder():
-    f = Figur(dict(id='eigenesgrab.bruder', name='Bruder', kopf=1.05, makro=dict(gender=1, age=.52, muscle=.80, weight=.62, height=.60)))
+    f = Figur(dict(id='eigenesgrab.bruder', name='Bruder', kopf=1.12, makro=dict(gender=1, age=.52, muscle=.42, weight=.42, height=.58)))
     f.striche_gesicht(); nasse_wangen(f); f.augen().mund(zahn='#efe6d2'); rng = np.random.default_rng(11); V0 = base()[0]; X, Y, Z = V0.T; ax = np.abs(X)
     oben = np.interp(ax, [0, .30, .40, .50, .62, .75], [6.84, 6.84, 6.80, 6.92, 7.12, 7.20]); mu = (X/.31)**2 + ((Y - 6.60)/np.where(Y > 6.6, .125, .115))**2; m = np.clip((oben - Y)/.05, 0, 1)*np.clip((mu - 1)/.25, 0, 1)*np.clip((Y - 5.95)/.12, 0, 1)*(Z > .10)*(f.W0[:, f.names.index('mixamorig:Head')] > .4)
     f.hautfarbe[:] = f.hautfarbe*(1 - m[:, None]) + hexc('#5a2c17')*m[:, None]; f.V[:] = f.V + f.Nk*(m*.055)[:, None]   # Vollbart: gefaerbt und leicht erhaben, darueber Straehnen
