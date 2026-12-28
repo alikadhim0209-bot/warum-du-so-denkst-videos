@@ -2,7 +2,7 @@
 // Masse der Haustreppe: H.TREPPEN.haus (_h.js)
 // G.sitz(name, hoehe)   seat fuer eine Sitzhoehe in Metern       G.tc(k)  Sekunde im Kapitel       G.acht(t0, takt)  lauf 0..8
 module.exports = (T, H) => {
-  const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, C = require('../cast.js'), HA = require('../../engine/haende.js'), G = {}, A = H.A, mix = H.mix, gl = H.gl;
+  const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK, shade } = T, C = require('../cast.js'), HA = require('../../engine/haende.js'), { createCanvas } = require('@napi-rs/canvas'), G = {}, A = H.A, mix = H.mix, gl = H.gl;
   G.tc = k => k.T - k.shot.ch.t0;
   G.sitz = (n, h = .49) => h * C.TEILE.einheiten({ ...C[n] });
   // Sitzen mit wippendem rechtem Bein (Bildseite R): w 0..1. -> { legs, bein }
@@ -70,6 +70,12 @@ const KF = (k, v) => Array.isArray(v) && Array.isArray(v[0]) ? k.wkf(v) : v;
   G.zeichen = (k, art, n, u) => { if (u < 0) return; const o = zO(n), p = k.p3(o[0], o[1] - .42, o[2] - .34), s = p.ppm / 400 * 1.5, e = clamp(u / .35), f = 'rgba(255,246,222,.95)', l = (c, P) => line(c, P, 9, f); k.draw(c => { c.save(); c.translate(p.x, p.y); c.scale(s * (1 + .3 * Math.exp(-u * 8)), s * (1 + .3 * Math.exp(-u * 8))); c.globalAlpha = e; c.lineCap = c.lineJoin = 'round';
     if (art === 'tuete') { l(c, [[-26, -30], [0, 58], [26, -30], [-26, -30]]); l(c, [[-22, -32], [-14, -54], [0, -40], [14, -56], [22, -32]]); } else if (art === 'dreirad') { c.strokeStyle = f; c.lineWidth = 9; for (const [x, y, r] of [[30, 20, 26], [-34, 32, 14]]) { c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); } l(c, [[-34, 32], [-6, -8], [24, -14], [30, 20]]); l(c, [[24, -14], [18, -40], [38, -44]]); } else { c.strokeStyle = f; c.lineWidth = 9; c.beginPath(); c.arc(0, -22, 25, 0, 7); c.stroke(); l(c, [[0, 3], [0, 50]]); c.beginPath(); c.arc(0, 60, 10, 0, 7); c.stroke(); } c.restore(); }); };
   G.dunkelelf = (k, a) => { const p = k.p3(0, 8.3, -1.5), r = p.ppm * 1.9; k.draw(c => { const g = c.createRadialGradient(p.x, p.y, r * .2, p.x, p.y, r); g.addColorStop(0, `rgba(14,10,30,${.55 * a})`); g.addColorStop(1, 'rgba(14,10,30,0)'); c.fillStyle = g; c.fillRect(p.x - r, p.y - r, 2 * r, 2 * r); }); };
+
+  // ---------- Neues Schild ohne Buchstaben (12): gemalte Hand und durchgestrichener Ballon ----------
+  let nsch = null; G.neuesSchild = (k, o = {}) => { if (!nsch) { nsch = createCanvas(660, 510); const c = nsch.getContext('2d'); c.fillStyle = '#d9a866'; c.beginPath(); c.roundRect(8, 8, 644, 494, 26); c.fill(); c.lineWidth = 16; c.strokeStyle = '#2a1a4a'; c.stroke(); c.fillStyle = '#fff6df'; c.beginPath(); c.roundRect(40, 40, 580, 430, 14); c.fill(); c.lineCap = c.lineJoin = 'round';
+      const s = (w, f, P) => { c.lineWidth = w; c.strokeStyle = f; c.beginPath(); P.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); }; for (const [w, f] of [[62, '#b3241d'], [44, '#e0392f']]) { for (const P of [[[150, 260], [132, 128]], [[188, 250], [186, 96]], [[226, 250], [240, 104]], [[262, 268], [288, 146]], [[258, 330], [318, 252]]]) s(w, f, P); c.fillStyle = f; c.beginPath(); c.ellipse(206, 326, w > 50 ? 92 : 82, w > 50 ? 104 : 94, 0, 0, 7); c.fill(); }
+      c.fillStyle = '#4f8fd0'; c.beginPath(); c.ellipse(482, 190, 74, 88, 0, 0, 7); c.fill(); s(9, '#2a1a4a', [[482, 282], [470, 330], [492, 372], [478, 418]]); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.ellipse(456, 156, 14, 26, .4, 0, 7); c.fill(); s(34, '#e0392f', [[388, 100], [580, 372]]); }
+    return H.flaeche(k, nsch, { ...H.schildlage(o.schief === undefined ? 2 : o.schief), ton: [.96, .92, .86] }); };
 
   // ---------- Hand des Postboten, gross ---------- Ursprung Handmitte; u = wie weit KIND HOLEN geschrieben ist, stift 1 = die andere Hand schreibt
   P.reg('hand16', (c, o, t) => { const HAUT = C.post25.skin, dk = shade(HAUT, -.4), F = '#f2bd27', d = 1; c.save(); c.scale(1, 1);
