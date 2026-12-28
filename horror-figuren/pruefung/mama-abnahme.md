@@ -51,8 +51,23 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 44 Bewegungsregeln | erfüllt, soweit im Bild gesehen | ganzer Film |
 | 45 ganzes Video noch einmal durchgegangen | erfüllt, dabei neue Fehler gefunden und behoben (einzelne falsche Bilder an 8 Nahtstellen, Arm vor der Kamera 10:08, Brauen 2:20–2:30, Fenstergriff 3:28) | ganzer Film |
 
+## Rückmeldung des zentralen Chats vom 28.12.: was geändert wurde
+| Punkt | Was jetzt anders ist |
+|---|---|
+| A1, 0–7 s | Haar bedeckt den ganzen Hinterkopf bis in den Nacken und hinter die Ohren, Schatten weicher, Dutt ganz im Bild, Naht im Nacken weg |
+| A2, Polizisten | Weste rundum in jeder Einstellung, Haar bis in den Nacken und vor dem Ohr, Ohr mit Form und Farbe, Kragen am Hals, Kamera im Wagen etwas weiter |
+| A3, 7:08–7:10 | beide Knie liegen unter dem Lenkradkranz |
+| A4 | Haaransatz der Mutter weich mit vielen einzelnen Härchen |
+| A5 | nasse Tränenspur bleibt über alle Schnitte (2:00–2:30, 9:20 bis Schluss) |
+| A6, 3:12 | heller Fleck auf dem Hosenbein weg |
+| A7, 9:42 | „Rest“ waren die Schuhe des liegenden Polizisten am Bildrand, er landet jetzt ganz außerhalb |
+| A8 | Schrift frei von Händen, Bein, Handy, Anzeigen und Gesicht der Mutter, nie tiefer als 80 % |
+| Gurte | heller, an Schulter und Seite sichtbar |
+| B9, 5:38–5:46 | Waffe zeigt seitlich und hat Kantenlicht, Polizist verlagert Gewicht, Rückstoß, dreht den Kopf |
+| B10, 5:50–6:04 | heller |
+| B11, 6:24–6:40 | gemessen: Köpfe immer mindestens 30 cm neben dem Wagen, nichts geht durch den Unterboden |
+
 ## Was mir selbst noch nicht gefällt
-- **Gurte der beiden Polizisten:** gebaut, aber aus der Sicht des Jungen von hinten so gut wie nicht zu sehen (4:41–5:36). Der Junge selbst schnallt sich sichtbar an (7:47–7:50).
 - **Blau zu Blau:** Mutter, Wesen, Polizisten und Ärmel des Jungen sind alle blau. Streifen, Ausweisband und Blut trennen sie, bei Nacht liegen sie trotzdem nah beieinander. Die Kleidung ist von Anfang an so festgelegt.
 - **Nahe Bilder hintereinander:** Im Schrank (2:15–2:37) und bei der Tür (1:24–1:43) folgen nahe Bilder aufeinander, weil die 45 Punkte das so verlangen.
 - **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
@@ -90,7 +105,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 25 | gut | Foto auf dem Handy 0:57 |
 | 26 | gut | |
 | 27 | kommt nicht vor | kein Seil |
-| 28, 49 | offen | Junge gut, Gurte der Polizisten kaum zu sehen, siehe oben |
+| 28, 49 | gut | Junge schnallt sich an 7:47–7:50; Gurte der Polizisten jetzt heller und sichtbar |
 | 29 | gut | 7:15–7:18 |
 | 30–34 | gut | |
 | 35 | teilweise | nah unter einem Viertel, aber nahe Bilder folgen teils aufeinander, siehe oben |
