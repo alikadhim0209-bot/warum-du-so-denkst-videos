@@ -5,6 +5,34 @@ from kern import _mesh
 from mathutils import Vector, Matrix, Euler
 PI = math.pi; A = np.asarray; FONTS = kern.ROOT+'/assets/fonts/'
 def ez(f, a, b): x = min(1., max(0., (f-a)/max(1e-6, b-a))); return x*x*(3-2*x)
+kern.HAAR_SPP = 5
+# signs of use: (size of the patches, strength of the patches, scratches, extra roughness)
+SPUREN = dict(schalterplatte=(5, .30, .55, .30), schalter=(4, .14, .25, .15), schalterband=(4, .16, .40, .18), terrazzo=(1.6, .22, .25, .22), monitor=(6, .12, .15, .12), fensterrahmen=(5, .18, .25, .15), pfostenalu=(9, .12, .30, .20), spielhaut=(7, .13, .22, .16), spielhemd=(6, .20, .40, .16), tisch=(4, .16, .35, .15), tischrand=(5, .15, .35, .2), schieber=(9, .16, .35, .2), filz=(3, .16, .20, 0), bankalu=(9, .1, .3, .2), kabinenwand=(3, .07, .10, .1))
+def gebraucht():
+    """wear: uneven colour, fine scratches, dull patches; every toy gets its own pattern"""
+    for name, (gr, st, kr, ra) in SPUREN.items():
+        m = kern._M.get(name)
+        if not m or m.get('gebraucht'): continue
+        m['gebraucht'] = 1; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); tc = N('ShaderNodeTexCoord'); oi = N('ShaderNodeObjectInfo'); ad = N('ShaderNodeVectorMath'); sk = N('ShaderNodeVectorMath'); sk.operation = 'SCALE'; sk.inputs[0].default_value = (37, 53, 71); L(oi.outputs['Random'], sk.inputs['Scale']); L(tc.outputs['Object'], ad.inputs[0]); L(sk.outputs[0], ad.inputs[1])
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = gr; n.inputs['Detail'].default_value = 2; L(ad.outputs[0], n.inputs['Vector'])
+        mp = N('ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (.4, .7, .6); mp.inputs['Scale'].default_value = (gr*60, gr*1.6, gr*3.); L(ad.outputs[0], mp.inputs['Vector']); k = N('ShaderNodeTexNoise'); k.inputs['Scale'].default_value = 1; k.inputs['Detail'].default_value = 1; L(mp.outputs[0], k.inputs['Vector'])
+        a = N('ShaderNodeMapRange'); a.inputs['From Min'].default_value = .36; a.inputs['From Max'].default_value = .64; a.inputs['To Min'].default_value = 1-st; a.inputs['To Max'].default_value = 1.03; L(n.outputs[0], a.inputs[0])
+        b = N('ShaderNodeMapRange'); b.inputs['From Min'].default_value = .70; b.inputs['From Max'].default_value = .76; b.inputs['To Min'].default_value = 0; b.inputs['To Max'].default_value = kr*.14; L(k.outputs[0], b.inputs[0])
+        i = p.inputs['Base Color']; x = N('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1
+        if i.is_linked: L(i.links[0].from_socket, x.inputs[6])
+        else: x.inputs[6].default_value = i.default_value
+        L(a.outputs[0], x.inputs[7]); y = N('ShaderNodeMix'); y.data_type = 'RGBA'; y.inputs[7].default_value = (.62, .60, .56, 1); L(b.outputs[0], y.inputs[0]); L(x.outputs[2], y.inputs[6]); L(y.outputs[2], i)
+        r = p.inputs['Roughness']; r0 = r.default_value; c = N('ShaderNodeMapRange'); c.inputs['From Min'].default_value = .3; c.inputs['From Max'].default_value = .7; c.inputs['To Min'].default_value = r0+ra; c.inputs['To Max'].default_value = r0+.03
+        if not r.is_linked: L(n.outputs[0], c.inputs[0]); L(c.outputs[0], r)
+        q = p.inputs.get('Coat Weight')
+        if q and not q.is_linked: q.default_value *= .5
+def sparsam():
+    gebraucht()
+    """fewer noise octaves: a sixth less render time, no visible change at this picture size"""
+    for nt in [m.node_tree for m in bpy.data.materials if m.node_tree]+list(bpy.data.node_groups):
+        for n in nt.nodes:
+            if n.type == 'TEX_NOISE' and not n.inputs['Detail'].is_linked: n.inputs['Detail'].default_value = min(2., n.inputs['Detail'].default_value)
+def teile(h): return [o for o in bpy.data.objects if o.type in ('MESH', 'CURVES') and o.name.startswith(h.key+'_') and not o.hide_render]
 def takt(fn):
     """fn(f) runs before every frame"""
     bpy.app.handlers.frame_change_pre.append(lambda sc, dg=None: fn(sc.frame_current)); fn(1); return fn

@@ -36,3 +36,6 @@ def jonas_telefon(h, sit=False):
     PA.OUTFITS_EXTRA[('jonas', 'drinnen')](h, sit); B = h.body_info; tp = h.garments['top']; tr = tp.rest0; ta = tp.W[:, [B.ix[b+S] for S in ('.L', '.R') for b in ('upperarm01', 'upperarm02')]].sum(1)
     m = (ta > .30) | (np.abs(tr[:, 0]) > .150); tp.ob.vertex_groups['shown'].remove([int(i) for i in np.where(m)[0]]); print('  t-shirt sleeve hidden', int(m.sum()))
 OUTFITS_EXTRA.update({('jonas', 'strasse_aermel'): jonas_aermel, ('jonas', 'drinnen_telefon'): jonas_telefon})
+def emil_ohne(h, sit=False): PB._wear(h, 'schal', copy.deepcopy(EMIL), sit, k=PB._E); PB._finish(h)          # the same sweater after he has given the scarf away
+def jonas_schal_aermel(h, sit=False): jonas_aermel(h, sit); _schal(h, BLAU, rx=.122, ry=.158, height=.175, tail=(.026, .30, .125))
+OUTFITS_EXTRA.update({('emil', 'ohne_schal'): emil_ohne, ('jonas', 'schal_aermel'): jonas_schal_aermel})
