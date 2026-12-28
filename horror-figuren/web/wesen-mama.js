@@ -199,6 +199,7 @@ class Doppel {
     for (const [n, d] of [['kralle', 4.4], ['gesicht', 3.6]]) if (typeof o[n] === 'number' || typeof o[n] === 'function') { const k = wert(o[n], t); delete q[n]; if (n === 'gesicht') q.rutsch = Math.max(k, wert(o.rutsch, t)); else if (k > 0) q.kralle = { t0: t - k * d, finger: o.finger || 'Index' }; }
     this.r = this.wesen(t, q); return this;
   }
+  wegZ(w, t) { const q = weg({ an: .6, aus: .5, ...w }); return q.pos(q.s(t)).y; }
   haltung(t, z) { z = z || 'vier'; if (typeof z === 'function') z = z(t); if (typeof z === 'string') return HALTUNG[z]; return spur(z.map(([a, n, d]) => [a, HALTUNG[n], d]), t, mP, .9, .05); }
   wesen(t, o) {
     const f = this.f, K = this.K, A = this.A, B = this.B; for (const n in K) { K[n].quaternion.identity(); K[n].position.copy(this.ruhe[n]); K[n].scale.setScalar(1); } f.obj.visible = true;
