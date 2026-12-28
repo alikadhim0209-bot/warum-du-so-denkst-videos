@@ -20,7 +20,24 @@ An dir hängt aber noch ein Faden. Ganz dünn, und schon da, seit du denken kann
 🔔 Abonnieren kannst du auch. Aber versprich lieber nichts.
 
 KAPITEL
-@@
+0:00 Drei Versprechen, ein Marktplatz
+0:52 Jede Tür hat einen Schlitz
+1:17 Von wem ist der Faden?
+2:08 Zehn Runden für Herrn Brandt
+2:36 Er wünscht sich ein Pferd
+3:05 Auf Händen tragen. Immer.
+3:31 Kinn hoch, Knopf zu
+3:58 Eine weniger!
+4:48 Manchmal dauert das ein bisschen
+5:14 Großes Ehrenwort
+5:33 Vorne Mensch, hinten Pferd
+6:21 Kein Faden mehr
+6:53 Der Schnur nach
+7:33 Wer hält denn da zu?
+8:24 Durch den Schlitz
+9:39 Das brauchst du ni…
+10:53 Elf Uhr
+12:03 Mal gucken
 
 #waswärewenn #animation #versprochen
 

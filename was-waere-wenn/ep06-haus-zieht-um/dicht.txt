@@ -1,36 +1,36 @@
 @Im Kreisverkehr
 hook
 @Jede Nacht um zehn
-margherita 11
+margherita 11,4-7
 @Grund der Verspätung?
 formular 1-5
 @Steht das Haus noch?
-acht 3-17
+acht 3-12,15-17
 @Weckst du mich?
-schuhe 1w1-9,3,6-13
+schuhe 1w1-10,3,6-13
 halbsechs 1-6
 @Sechzigtausend leere Sitze
-stadion 1-5,11-20
-drin 1,4-7
+stadion 1-4,11-18,20
+drin 1,4-5
 @Ich lenke
-theorie
+theorie 1-2,4-9
 @Einer fehlt
-tasse
+tasse 1-2,5-9
 @Kein Rums
 zahnweh
 @Unverbaubarer Blick
-eis 1-3,7-12
+eis 1-3,7-8
 @Wandertag
 strand 1-3,5-6
 @Achtundzwanzig Möp
-gestern
+gestern 1-2,4-12
 @Der letzte Zug
 baumarkt 4-6
 bahnsteig
 @Fünf Postkarten
 luecke 1,6-13
 @Um sechs
-sechs
+sechs 1-3,5-14
 @Bis zehn
 stehen
 @Nur neun Zentimeter
@@ -40,6 +40,6 @@ dreirad
 @Halb sechs
 ausfahrt
 @Wie ist die Lage?
-lage 1-23,27-33
+lage 3-12,18-23,27-33
 @Dreizehn Stunden geschlafen
-epilog 5-14
+epilog 5,11-14

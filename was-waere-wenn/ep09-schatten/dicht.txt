@@ -1,6 +1,5 @@
 @Ente: keine
 hook
-@Nur den Umriss
 frueh 4,5w1-6
 @Ich bin keine Armlehne
 armlehne 3-7

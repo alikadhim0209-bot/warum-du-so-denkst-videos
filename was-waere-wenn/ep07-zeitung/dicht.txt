@@ -16,11 +16,11 @@ wanne 1-12
 broetchen 1-13,15
 butter 5-10
 @Alle hinter mir
-stadt
+stadt 1-9
 @Die Rede
-rede
+rede 1-9
 @Vier Minuten vor acht
-tapete 1-6,9-10
+tapete 1-5
 @Ein heller Fleck
 fleck
 @Farbe? Wert?
@@ -30,9 +30,9 @@ altpapier
 @Ist schon einer drin
 voll
 @Dreh trotzdem um
-rueckseite
+rueckseite 1-7,8w1-6,9-12
 @Das sechste Wort
-leise
+leise 1-10
 @Vierzig Kästen, zehn Minuten
 runde 1-2,8-15
 @Nummer vierzig
@@ -40,6 +40,6 @@ vierzig
 @Du hältst ja die Klappe
 nicht
 @Ein halbes Brötchen
-bordstein 5,9-25
+bordstein 5,12-14,17-25
 @Heute bist du dran
-epilog 8-19
+epilog 1-2,8-19

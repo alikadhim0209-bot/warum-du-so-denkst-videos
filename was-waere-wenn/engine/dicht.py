@@ -54,17 +54,19 @@ def bilder(ts):  # Bildnummern der echten Schnitte (groesster Sprung in +-4 Bild
         f = round(t * fps)
         if t <= 0: F[t] = 0
         elif t >= T['total'] - .02: F[t] = int(T['total'] * fps)
-        elif was == 'plan' or not any(abs(t - q) < .002 for _, q in SH): F[t] = f
+        elif was == 'plan': F[t] = f
         else: frag[t] = f
     if frag:
-        n = sorted({k for f in frag.values() for k in range(max(0, f - 5), f + 5)})
-        sel = '+'.join(f'between(n,{max(0, f - 5)},{f + 4})' for f in sorted(set(frag.values())))
+        n = sorted({k for f in frag.values() for k in range(max(0, f - 9), f + 9)})
+        sel = '+'.join(f'between(n,{max(0, f - 9)},{f + 8})' for f in sorted(set(frag.values())))
         open(K + '/s.txt', 'w').write(f"[0:v]select='{sel}',scale=96:54,format=gray[v]")
         r = sp.run(['ffmpeg', '-v', 'error', '-i', film, '-filter_complex_script', K + '/s.txt', '-map', '[v]', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-'], capture_output=True).stdout
         x = np.frombuffer(r, np.uint8).reshape(-1, 54 * 96).astype(float); assert len(x) == len(n), (len(x), len(n)); X = dict(zip(n, x))
         for t, f in frag.items():
-            d = {k: np.abs(X[k] - X[k - 1]).mean() for k in range(max(1, f - 4), f + 5)}; k = max(d, key=d.get); F[t] = k if d[k] > 3 else f
-            if d[k] <= 3: print('kein klarer Schnitt bei %.2f' % t)
+            sh = any(abs(t - q) < .002 for _, q in SH); r = 4 if sh else 8  # auch Nahtstellen in Sprechpausen auf einen nahen Bildschnitt ziehen (sonst blitzt ein Einzelbild)
+            d = {k: np.abs(X[k] - X[k - 1]).mean() for k in range(max(1, f - r), f + r + 1)}; k = max(d, key=d.get); F[t] = k if d[k] > max(3, 4 * np.median(list(d.values()))) else f
+            if sh and F[t] == f and d[k] <= 3: print('kein klarer Schnitt bei %.2f' % t)
+            if not sh and F[t] != f: print('Naht %.2f um %d Bilder auf den Bildschnitt gezogen' % (t, F[t] - f))
     return F
 
 
@@ -80,8 +82,8 @@ if was == 'plan': sys.exit()
 json.dump(dict(stuecke=S, versatz=[float(o) for o in O], kapitel=km, bilder=F), open(K + '/schnitt.json', 'w'))
 if was in ('ton', 'alles'):
     X = []; f = int(.012 * sr); ra = np.linspace(0, 1, f)[:, None]
-    for a, b in F:
-        x = V[round(a / fps * sr):round(b / fps * sr)].astype(np.float32); s = round((b - a) / fps * sr) - len(x); x = np.pad(x, ((0, max(0, s)), (0, 0))); x[:f] *= ra; x[-f:] *= ra[::-1]; X.append(x)
+    for (a, b), (a0, b0) in zip(F, neu):  # verschobene Bildnaht: Stimme trotzdem erst ab der Sprechpause (sonst Rest des vorigen Wortes)
+        x = V[round(a / fps * sr):round(b / fps * sr)].astype(np.float32); s = round((b - a) / fps * sr) - len(x); x = np.pad(x, ((0, max(0, s)), (0, 0))); u = max(0, int((a0 - a / fps) * sr)); w = len(x) - max(0, int((b / fps - b0) * sr)); x[:u] = 0; x[w:] = 0; x[u:u + f] *= ra; x[w - f:w] *= ra[::-1]; X.append(x)
     pe = lambda y: 20 * np.log10(np.sqrt((y.astype(float) ** 2).mean()) / 32768 + 1e-6)
     for i in range(len(X) - 1):
         n = int(.07 * sr); u, w = pe(X[i][-n:-f]), pe(X[i + 1][f:n])
@@ -117,4 +119,10 @@ if was in ('bild', 'alles'):
     if N:
         sel = '+'.join(f'between(n,{o - 2},{o + 1})' for o in N)
         sp.run(['ffmpeg', '-v', 'error', '-y', '-i', aus, '-vf', f"select='{sel}',scale=300:-1,tile=8x{(len(N) + 1) // 2}", '-frames:v', '1', aus[:-4] + '_naht.png'], check=True)
+    for _ in range(3):  # Tonspitze in der fertigen Datei hoechstens -1.2 dBTP (AAC schwingt ueber)
+        q = sp.run(['ffmpeg', '-hide_banner', '-nostats', '-i', aus, '-af', 'ebur128=peak=true', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        I, pk = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', q)[-1]), float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', q)[-1]); print('Datei: %.1f LUFS, Spitze %.1f dBTP' % (I, pk))
+        if pk <= -1.2: break
+        g = globals().get('g', 0) + pk + 1.4; os.replace(aus, aus + '.alt.mp4')
+        sp.run(['ffmpeg', '-v', 'error', '-y', '-i', aus + '.alt.mp4', '-i', K + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=%.2fdB' % -g, '-c:a', 'aac', '-b:a', '192k', '-t', str(tot), '-movflags', '+faststart', aus], check=True); os.remove(aus + '.alt.mp4')
     print('fertig', aus)
