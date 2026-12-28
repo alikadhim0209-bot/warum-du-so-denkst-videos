@@ -11,7 +11,7 @@ module.exports = (S, T) => {
   // ---------- Die Klasse: 26 Kinder an 13 Tischen (mit DU und Jule 28) ----------
   const TISCHE = [[-2.6, 1.15], [-.95, 1.15], [.95, 1.15], [2.6, 1.15], [-2.85, 0], [-1.58, 0], [1.58, 0], [2.85, 0], [-2.95, -1.1], [-1.72, -1.1], [1.72, -1.1], [-.75, -2.3], [.75, -2.3]], SITZ = TISCHE.flatMap(([x, y], b) => [-.27, .27].map(d => [x + d, y - .5, b]));
   const SCHOSS = { L: [.14, .5, 'relax', 0, 'front', undefined, .6], R: [.14, .5, 'relax', 0, 'front', undefined, .6] };
-  const klasse = (k, wahl, f) => SITZ.forEach((q, i) => { if (!wahl(q, i)) return; const o = f(q, i) || {}; A(k, 'k' + (i + 1), [q[0], q[1]], { legs: 'sit', seat: 150, arms: SCHOSS, blick: 90, ...o, sp: { rucksack: 0, ...(o.sp || {}) } }); });
+  const klasse = (k, wahl, f) => SITZ.forEach((q, i) => { if (!wahl(q, i) || Math.hypot(q[0] - k.q3.kam[0], q[1] - k.q3.kam[1]) < .95) return; const o = f(q, i) || {}; A(k, 'k' + (i + 1), [q[0], q[1]], { legs: 'sit', seat: 150, arms: SCHOSS, blick: 90, ...o, sp: { rucksack: 0, ...(o.sp || {}) } }); });
   // dreht sich ab Zeit t zu DU um: erst die Augen, dann der Kopf, dann der Koerper
   const umdrehen = (q, i, t, o = {}) => { const w = um(winkel(q, DUP) - 90), ri = w < 0 ? -1 : 1, kp = clamp(w * .52, -76, 76), koe = 90 + w - kp, d = .42 + .2 * rnd(i + 3); return { blick: [[0, 90], [t + .14, 90], [t + .2 + d, koe]], kopf: [[0, 0], [t, 0], [t + d, kp]], look: [[0, 0, 0], [t - .1, 0, 0], [t + .02, -ri * .8, 0], [t + d, 0, 0]], emo: [[0, 'neutral'], [t + d * .7, ['surprised', 'curious', 'confused', 'surprised', 'deadpan'][i % 5]]], lean: [[t, 0], [t + d, 3 * (i % 3 - 1)]], ...o }; };
   const gewendet = (q, i, o) => umdrehen(q, i, -3, o);
@@ -82,15 +82,15 @@ module.exports = (S, T) => {
   S(1, SET, F('melden'), k => {
     k.weg([0, .55, 'sanft']); k.hand(4); k.mood('m_verspielt'); raum(k); k.sfx('klasse_murmelt', 0, .28, { dauer: 1.6 }); k.sfx('stoff', .05, .6); const w = k.w('Wenn');
     klasse(k, q => q[2] >= 8, (q, i) => ({ arms: SCHOSS, pitch: [[0, .4], [w - .5 + rnd(i) * .7, .4], [w + rnd(i) * .7, 0]], blick: 90, look: [[0, 0, .5], [w + rnd(i) * .7, clamp((q[0] - .42) * .8, -.8, .8), 0]], emo: [[0, 'neutral'], [w + .4 + rnd(i) * .5, i % 2 ? 'curious' : 'neutral']] })); staub(k);
-    jule(k, { tiefe: -.5, arms: AMTISCH, greif: { L: [-.24, -1.24, .74], R: [-.6, -1.24, .74] }, pitch: [[0, .5], [w - .1, .5], [w + .4, .05]], kopf: [[0, 0], [w - .1, 0], [w + .5, -38]], look: [[0, 0, .7], [w - .2, 0, .7], [w, -.7, .1]], emo: [[0, 'neutral'], [w + .3, 'deadpan']] });
-    du(k, { tiefe: -.5, arms: [[0, { L: [.4, .1, 'relax', 0, 'front', undefined, .4], R: AMTISCH.R }], [.08, { L: [.22, -.97, 'point'], R: AMTISCH.R }]], greif: { R: [.2, -1.2, .74] }, emo: [[0, 'determined'], [w, 'curious']], lean: [[0, 4], [.35, -4], [w, -2], [w + .6, -5]], look: [0, -.15], pitch: -.05, squash: [[0, .03], [.3, -.03], [.7, 0]], sp: {} });
+    jule(k, { tiefe: -.5, arms: AMTISCH, greif: { L: [-.2, -1.12, .71], R: [-.64, -1.12, .71] }, pitch: [[0, .5], [w - .1, .5], [w + .4, .05]], kopf: [[0, 0], [w - .1, 0], [w + .5, -38]], look: [[0, 0, .7], [w - .2, 0, .7], [w, -.7, .1]], emo: [[0, 'neutral'], [w + .3, 'deadpan']] });
+    du(k, { tiefe: -.5, arms: [[0, { L: [.4, .1, 'relax', 0, 'front', undefined, .4], R: AMTISCH.R }], [.08, { L: [.72, -.78, 'point'], R: AMTISCH.R }]], greif: { R: [.2, -1.1, .71] }, emo: [[0, 'determined'], [w, 'curious']], lean: [[0, 4], [.35, -4], [w, -2], [w + .6, -5]], look: [0, -.15], pitch: -.05, squash: [[0, .03], [.3, -.03], [.7, 0]], sp: {} });
   });
   // 2  Totale von hinten: Brandt unterstreicht das Ergebnis, mitten im Strich bleibt die Kreide stehen; er dreht nur den Kopf · Kreide an der Tafel, Arm gehoben · man sieht nur eine Schirmmuetze, die langsam herumkommt · neu: Kreide stoppt bei „dann“, einzelne Koepfe heben sich · Kreide, dann nichts · Sonnenflecken, tiefe Klasse, Kamera seitlich
   S([1, 'wird'], SET, F('hinten'), k => {
     const st = k.w('dann') + .12; k.weg([0, .6, 'lin']); k.hand(4); raum(k); k.sfx('kreide', .05, .8, { dauer: st }); staub(k, 34); const p = strichTafel(k, k.kf([[0, .1], [st * .5, .55], [st, .84, 'out']]));
     brandt(k, [-1.62, 2.95], { blick: 90, arms: { L: [.5, -.2, 'pinz', 0, 'front', undefined, .7], R: [.2, .9, 'relax'] }, hold: { L: 'kreide14' }, greif: { L: [p[0] + .02, 3.3, p[2] - .06] }, kopf: [[0, 0], [st + .15, 0], [k.d + .1, -78]], look: [[0, 0, 0], [st + .1, .8, 0]], emo: [[0, 'neutral'], [st, 'surprised']] });
     klasse(k, q => q[2] < 11, (q, i) => ({ pitch: i % 3 ? 0 : .5, kopf: [[0, 0], [st + rnd(i) * .9, 0], [st + .5 + rnd(i) * .9, i % 4 === 1 ? clamp(um(winkel(q, DUP) - 90) * .5, -60, 60) : 0]] }));
-    jule(k, { kopf: -35 }); du(k, { arms: { L: [.22, -.97, 'point'], R: [.1, .6, 'relax', 0, 'front', undefined, .6] }, lean: -3 });
+    jule(k, { kopf: -35 }); du(k, { arms: { L: [.72, -.78, 'point'], R: [.1, .6, 'relax', 0, 'front', undefined, .6] }, lean: -3 });
   });
   // 3  Brandt am Pult, legt das Stueck Kreide auf das gefaltete Tuch, ganz langsam, zieht zwei Finger zurueck, haelt sie noch kurz schuetzend darueber · Spitzengriff, danach offene Hand · er sieht DU an, dann die Kreide, dann wieder DU; Augen immer groesser · neu: er richtet sich auf, Hand aufs Herz · winziges Ablegen · Heranfahrt, Tafel hinten weich
   S(2, SET, F('kreide'), k => {
@@ -105,13 +105,13 @@ module.exports = (S, T) => {
     k.weg([0, .8, 'lin']); k.hand(4); raum(k, .4); staub(k, 24); [.1, .34, .5, .86, 1.2].forEach((t, i) => k.sfx(i % 2 ? 'stoff' : 'diele', t, .35)); k.sfx('klasse_murmelt', 0, .3, { dauer: .7 });
     brandt(k, [-.6, 2.72], { arms: { L: [.1, .5, 'open', 0, 'front', undefined, .3], R: [.2, .9, 'relax'] }, emo: 'touched' });
     klasse(k, q => q[2] < 11, (q, i) => umdrehen(q, i, -.15 + .28 * ((q[0] + 3) / 6) + 1.15 * rnd(i * 3 + 1) * rnd(i + 11)));
-    du(k, { arms: { L: [.2, -.97, 'point'], R: [.1, .6, 'relax', 0, 'front', undefined, .6] }, weich: 2.5, kopf: [[0, 0], [.7, 0], [1.1, 16], [1.6, -18]], squash: [[.6, 0], [1.5, .03]] });
+    du(k, { arms: { L: [.72, -.78, 'point'], R: [.1, .6, 'relax', 0, 'front', undefined, .6] }, weich: 2.5, kopf: [[0, 0], [.7, 0], [1.1, 16], [1.6, -18]], squash: [[.6, 0], [1.5, .03]] });
   });
   // 5  DU nah: der Arm sinkt Stueck fuer Stueck, die Hand tut so, als haette sie nur am Kopf gekratzt · Finger im Haar · Augen links, rechts, geradeaus; schiefer Mund · neu: Jule daneben sieht als Einzige nach vorn · Stoff · langsam heran, hinten zwei Gesichter
   S([2, 'freiwillig'], SET, F('du'), k => {
     k.weg([0, .3, 'lin']); k.hand(3); raum(k, .5); k.sfx('stoff', .55, .5); klasse(k, q => q[2] >= 8, (q, i) => gewendet(q, i, { blick: 90, kopf: clamp(um(winkel(q, DUP) - 90), -50, 50), emo: 'curious' }));
-    jule(k, { tiefe: -.5, emo: 'deadpan', arms: AMTISCH, greif: { L: [-.24, -1.24, .74], R: [-.6, -1.24, .74] }, kopf: [[0, 0], [.9, 0], [1.3, -28]] });
-    du(k, { tiefe: -.5, arms: [[0, { L: [.2, -.97, 'point'], R: AMTISCH.R }], [.45, { L: [.34, -.9, 'relax', 0, 'front'], R: AMTISCH.R }], [.95, 'scratchL']], greif: { R: [.2, -1.2, .74] }, emo: [[0, 'curious'], [.4, 'awkward']], look: [[0, 0, 0], [.25, -.8, 0], [.62, .8, 0], [1.05, .1, .1]], squash: [[0, 0], [.6, .035]], lean: [[0, -3], [.6, 2]] });
+    jule(k, { tiefe: -.5, emo: 'deadpan', arms: AMTISCH, greif: { L: [-.2, -1.12, .71], R: [-.64, -1.12, .71] }, kopf: [[0, 0], [.9, 0], [1.3, -28]] });
+    du(k, { tiefe: -.5, arms: [[0, { L: [.72, -.78, 'point'], R: AMTISCH.R }], [.45, { L: [.34, -.9, 'relax', 0, 'front'], R: AMTISCH.R }], [.95, 'scratchL']], greif: { R: [.2, -1.1, .71] }, emo: [[0, 'curious'], [.4, 'awkward']], look: [[0, 0, 0], [.25, -.8, 0], [.62, .8, 0], [1.05, .1, .1]], squash: [[0, 0], [.6, .035]], lean: [[0, -3], [.6, 2]] });
   });
   // 6  Brandt schlaegt den ersten Wuerfel aufs Pult, sieht aus wie einer, der seit zwanzig Jahren darauf wartet · linke Hand haelt den Wuerfel von der Seite, setzt ihn hart ab · Brauen hoch, strahlt · neu: Zeigefinger der anderen Hand geht hoch · Holz auf Holz · Kamera nah, Pult bebt kurz
   S(3, SET, F('kreide'), k => {
@@ -156,7 +156,7 @@ module.exports = (S, T) => {
   // 11  DU nah: rueckt den Rucksackgurt zurecht, den es nicht gibt, sagt es so klein wie moeglich · Haende auf der Tischkante, Finger fassen sich · Blick weicht aus, dann hinein · neu: nach „Brot“ zieht DU die Lippe ein; Jule sieht zur Seite · Stoff · langsame Heranfahrt
   S(5, SET, F('du'), k => {
     const b = k.w('Brot'); k.weg([.3, .7, 'lin']); k.hand(3); raum(k, .45); k.sfx('stoff', .1, .3); klasse(k, q => q[2] >= 8, (q, i) => gewendet(q, i, { blick: 90, kopf: clamp(um(winkel(q, DUP) - 90), -50, 50), emo: 'curious' }));
-    jule(k, { tiefe: -.5, emo: 'deadpan', arms: AMTISCH, greif: { L: [-.24, -1.24, .74], R: [-.6, -1.24, .74] }, kopf: -34, look: [[0, -.4, 0], [b + .2, -.4, 0], [b + .4, .2, -.3]] });
+    jule(k, { tiefe: -.5, emo: 'deadpan', arms: AMTISCH, greif: { L: [-.2, -1.12, .71], R: [-.64, -1.12, .71] }, kopf: -34, look: [[0, -.4, 0], [b + .2, -.4, 0], [b + .4, .2, -.3]] });
     du(k, { tiefe: -.5, arms: AMTISCH, greif: { L: [.34, -1.22, .74], R: [.5, -1.22, .74] }, emo: [[0, 'awkward'], [b + .15, 'smile'], [b + .5, 'awkward']], look: [[0, .6, .3], [b - .1, .6, .3], [b + .05, 0, 0]], lean: [[0, 0], [b, 5]], tilt: [[0, 0], [b, -5]] });
   });
   // 12  Brandt auf Augenhoehe, gross: er fragt leise, wie ein Arzt; danach haelt er still, 0,6 s · Haende an der Tischkante, ein Finger tippt nicht mehr · die Brauen gehen zusammen, noch ernster als eben · neu: er kommt einen Zentimeter naeher; hinter ihm drehen sich die letzten zwei Koepfe · fast nichts, nur die Uhr · Tiefenschaerfe, Klasse weich
@@ -181,11 +181,8 @@ module.exports = (S, T) => {
   });
   // 16  Wieder von oben, naeher: die 51 kg, vier Zeilen untereinander, jede dicker gerechnet als die davor · Hand rutscht in die letzte Zeile, macht einen Punkt · - · neu: DUs Fingerspitze kommt ins Bild und faehrt zur 51 · Kratzen, Fingertippen · Kamera kriecht heran
   S([7, 'Heute'], SET, F('tisch'), k => { k.weg([.5, .85, 'lin']); k.hand(3); raum(k); kratzen(k); detail(k); });
-  // 17  Von DUs Seite: Jule im Profil, sagt die Zahl so, wie man eine Hausnummer sagt, und schreibt sie gross daneben: 410 · Stift, Handballen auf dem Holz · Blick nur auf den Tisch · neu: rechts die neue Spalte · Kratzen · ueber DUs Schulter, Zahlen lesbar, Licht vom Fenster
-  S(8, SET, F('schulter'), k => {
-    const m = k.w('vier'); k.weg([0, .7, 'lin']); k.hand(3); raum(k); kratzen(k); klasse(k, q => q[2] < 10, (q, i) => gewendet(q, i, { emo: ['curious', 'neutral', 'surprised', 'deadpan'][i % 4] })); schrift(k); schreibend(k, { tiefe: 0, kopf: [[0, -14], [m, -8]], pitch: [[0, .3], [m, .5]] });
-    du(k, { weich: 3, kopf: 30, lean: 5, pitch: .3 });
-  });
+  // 17  Schraeg von DUs Platz: rechts daneben, groesser, die Zahl fuer morgen: 410, ohne Einheit · Stift im Dreifingergriff, Handballen auf dem Holz; DUs Zeigefinger schiebt sich an die Tischkante heran und zuckt zurueck · - · neu: neue Spalte, dann DUs Finger · Kratzen, Fingertippen · andere Kamerahoehe, Zahlenkolonne laeuft in die Tiefe
+  S(8, SET, F('schulter'), k => { k.weg([0, 1, 'lin']); k.hand(3); raum(k); kratzen(k); detail(k); });
   // 18  Zweier von vorn: DU hofft, zieht die Schultern hoch; Jule haengt, ohne aufzusehen, zwei Buchstaben an: kg; DUs Hoffnung faellt langsam herunter, 0,6 s · DU Haende gefaltet auf dem Tisch; Jule schreibt · DU: bittendes Laecheln, dann leer; Jule: nichts · neu: „Kilo.“ und das kg entsteht · Kratzen, Ausatmen · Kamera ganz langsam heran, hinten nickt ein Kind anerkennend
   S(9, SET, F('zwei'), k => {
     const i0 = k.l(10), e = k.le(10); k.weg([.3, .85, 'sanft']); k.hand(2.5); k.mood('m_verspielt'); raum(k, .5); kratzen(k); k.sfx('atem', e + .15, .3); schrift(k); klasse(k, q => q[2] >= 8, (q, i) => ({ kopf: clamp(um(winkel(q, JUP) - 90), -45, 45), emo: ['curious', 'neutral', 'surprised'][i % 3], pitch: i === 23 ? [[e, 0], [e + .2, .4], [e + .4, 0], [e + .6, .3]] : 0 })); schreibend(k);

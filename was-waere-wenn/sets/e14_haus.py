@@ -1,7 +1,7 @@
 """Folge 14: euer Haus mit Vorgarten, Lattenzaun, Bushaltestelle und Strasse. Masse, Anker und Fahrten: sets/E14.md
 Zustaende (--view):  d Do 6:00 blaue Stunde mit Muellauto, Klappe offen | z wie d, Klappe zu | f Fr frueh | g Fr Nachmittag | s Sa Tag | n Sa Nacht
                      m So frueh | t So Tag | a So Abend | o Mo 6:00 Morgenrot, Abdruck im Rasen, Zettel | p Di 6:00
-Haltebucht: Fahrbahn bis y 4.4 zwischen x -9 und 4.5 (schraeg ein und aus), Gehweg dahinter 0,6 m, Mast (-6.9, 4.7).
+Haltebucht: Fahrbahn bis y 4.4 zwischen x -9 und 12 (schraeg ein und aus), Gehweg dahinter 0,6 m, Mast (-1.6, 4.7); der Bus steht mit Front x -.6, Vordertuer am Gartentor.
 Das BROT steht NICHT in der Kulisse, es kommt aus ep14-pausenbrot/shots3d/_h.js.
 Fahrten: sets/fahrten/e14_haus.py. Neue Fahrt: dort eine Zeile in ALLE (gilt in jedem Zustand) oder JE['s'] ergaenzen, dann
   python3 sets/e14_haus.py --view s --fahrt b_name            (Entwurf)      ... --final  (fertig)
@@ -145,8 +145,8 @@ def kante(y, s):
 
 
 kante(-2.65, -1)
-# Haltebucht vor dem Haus: Bordstein weicht zwischen x -9 und 4.5 bis y 4.4 zurueck, dahinter bis zum Zaun nur 0,6 m Gehweg
-BUCHT = [(-20, 3.45), (-9, 3.45), (-7.8, 4.4), (3.7, 4.4), (4.5, 3.45), (20, 3.45)]
+# Haltebucht vor dem Haus: Bordstein weicht zwischen x -9 und 12 bis y 4.4 zurueck, dahinter bis zum Zaun nur 0,6 m Gehweg
+BUCHT = [(-20, 3.45), (-9, 3.45), (-7.8, 4.4), (11.2, 4.4), (12, 3.45), (20, 3.45)]
 for (xa, ya), (xb, yb) in zip(BUCHT, BUCHT[1:]):
     L_ = math.hypot(xb - xa, yb - ya); n = max(1, round(L_)); w = math.degrees(math.atan2(yb - ya, xb - xa)); nx, ny = (yb - ya) / L_, -(xb - xa) / L_
     for i in range(n):
@@ -155,20 +155,17 @@ for (xa, ya), (xb, yb) in zip(BUCHT, BUCHT[1:]):
         k = (i + .5) / int(L_ / .25); box(xa + (xb - xa) * k + nx * .16, ya + (yb - ya) * k + ny * .16, -.05, .235, .15, .056, mat(tint('#8b8ea1', random.choice([.9, 1, 1.07])), .9), .01, w, seg=2)
 for q in (-70, 70):
     box(q, 3.45, -.06, 100, .15, .2, '#bdbbc0', .02)
-mesh([(-9, 3.36, .002), (4.5, 3.36, .002), (3.7, 4.36, .002), (-7.8, 4.36, .002)], [(0, 1, 2, 3)], mat('#6d7288' if NASS else '#858a9f', .35 if NASS else .9, color2='#5a6078' if NASS else '#777d94', noise=.12, noise_scale=1.8, bump=.2), 'bucht')
+mesh([(-9, 3.36, .002), (12, 3.36, .002), (11.2, 4.36, .002), (-7.8, 4.36, .002)], [(0, 1, 2, 3)], mat('#6d7288' if NASS else '#858a9f', .35 if NASS else .9, color2='#5a6078' if NASS else '#777d94', noise=.12, noise_scale=1.8, bump=.2), 'bucht')
 GELB_ = mat('#f0b93a', .7, noise=.22, noise_scale=14)
-Z_ = [(-7.4 + i * .7, 3.5 + (i % 2) * .62) for i in range(7)], [(-.9 + i * .7, 3.5 + (i % 2) * .62) for i in range(7)]
+Z_ = [(-7.4 + i * .7, 3.5 + (i % 2) * .62) for i in range(7)], [(-.9 + i * .7, 3.5 + (i % 2) * .62) for i in range(17)]
 for zz in Z_:                                     # gelbe Zickzacklinie, dazwischen BUS
-    for (xa, ya), (xb, yb) in zip(zz, zz[1:]):
-        box((xa + xb) / 2, (ya + yb) / 2, .001, math.hypot(xb - xa, yb - ya) + .07, .1, .005, GELB_, 0, math.degrees(math.atan2(yb - ya, xb - xa)))
+    for i, ((xa, ya), (xb, yb)) in enumerate(zip(zz, zz[1:])):
+        box((xa + xb) / 2, (ya + yb) / 2, .001 + (i % 2) * .0025, math.hypot(xb - xa, yb - ya) + .07, .1, .005, GELB_, 0, math.degrees(math.atan2(yb - ya, xb - xa)))
 text('BUS', -2.05, 3.83, .005, .78, GELB_, rot=(0, 0, 0), extrude=.001)
-for x0, x1, y0, y1 in ((-14, -9.4, 3.53, 4.88), (-7.8, 3.65, 4.475, 4.95), (5.0, 9, 4.02, 4.88), (9, 15, 3.53, 4.88)):
+for x0, x1, y0, y1 in ((-14, -9.4, 3.53, 4.88), (-7.8, 11.15, 4.475, 4.95), (12.6, 15, 3.53, 4.88)):
     paving(x0, x1, y0, y1, .14, .45, '#dcc3a0')
-for P in ([(-9.45, 3.53), (-9.03, 3.53), (-7.83, 4.47), (-7.75, 4.95), (-9.45, 4.9)], [(3.6, 4.95), (3.73, 4.47), (4.52, 3.53), (5.1, 3.53), (5.1, 4.9)]):
+for P in ([(-9.45, 3.53), (-9.03, 3.53), (-7.83, 4.47), (-7.75, 4.95), (-9.45, 4.9)], [(11.1, 4.95), (11.23, 4.47), (12.02, 3.53), (12.6, 3.53), (12.6, 4.9)]):
     prism([(a, -b) for a, b in P], .16, mat('#d6bd9a', .9, noise=.14, noise_scale=3, bump=.2), (0, 0, .054), (90, 0, 0))
-box(7.0, 3.765, -.04, 4.0, .47, .16, mat('#7a6a44', .95, noise=.3, bump=.5), .02)
-gelaende(5.02, 3.54, 8.98, 4.0, ERDE, lambda x, y: .135 + .4 * bodenhoehe(x + 20, y + 20))
-halme(5.02, 3.54, 8.98, 4.0, 1100, .085, lambda x, y: .135)
 paving(-14, 15, -4.0, -2.74, .14, .5, '#cfc0ae')
 for a, b in ((-110, -14.2), (15.2, 110)):
     for y0, y1 in ((3.53, 4.88), (-4.0, -2.74)):
@@ -409,7 +406,7 @@ picture(1.1, FY1, 1.45, .5, .62, '#8ec0e0', '#fff3d6')
 gruppe(lambda: (picture(-.3, 0, 1.45, .42, .52, '#f0b27a', '#fff3d6'), picture(.22, 0, 1.62, .34, .3, '#9cc7a4', '#ffffff', frame='#d9a04a'), box(.22, -.02, 1.36, .34, .03, .09, mat('#a86f3e', .6, wood=True), .01), [cyl(.1 + k * .08, -.05, 1.27, .008, .1, mat('#d9b04a', .3, .8)) for k in range(4)]), 1.05, 9.826, 0, 180)      # Bilder und Schluesselbrett neben der Tuer
 
 # ---------- Haltestelle ----------
-MX, MY = -6.9, 4.7
+MX, MY = -1.6, 4.72
 ga = mat('#9aa3b4', .4, .5)
 cyl(MX, MY, .12, .032, 2.75, ga); cyl(MX, MY, .13, .09, .04, '#6f7788', bevel=.01)
 for s in (-1, 1):
@@ -469,11 +466,11 @@ leafify(NAH, .09, 1.9)
 leafify(FERN, .19, 1.7)
 
 # ---------- Strassenmoebel ----------
-LATERNEN = ((-9.7, 3.8), (11.2, 3.75), (-21, 3.8), (26, 3.8), (3.4, -3.75), (-13, -3.75), (19, -3.75))
+LATERNEN = ((-9.7, 3.8), (13.0, 3.75), (-21, 3.8), (26, 3.8), (3.4, -3.75), (-13, -3.75), (19, -3.75))
 for x, y in LATERNEN:
     lamp_post(x, y, 4.2, on=LAMPE)
-for x in (6.3, 6.9):
-    tonne(x, 4.62, '#3f7fd1' if x < 6.5 else '#7a5a42', random.uniform(-6, 6))
+for x in (13.6, 14.2):
+    tonne(x, 4.62, '#3f7fd1' if x < 14 else '#7a5a42', random.uniform(-6, 6))
 tonne(-6.6, -3.5, '#4f9a45', 183)
 cyl(-11, 3.8, .14, .032, 2.6, '#b9c0cf'); box(-11, 3.77, 2.45, 1.0, .035, .22, mat('#2f6fd6', .4), .015); text('Gartenweg', -11, 3.74, 2.56, .16, '#ffffff'); text('Gartenweg', -11, 3.80, 2.56, .16, '#ffffff', rot=(90, 0, 180))
 if VIEW in 'dz':
@@ -554,4 +551,4 @@ if LAMPE:
         point(x, y + (-.3 if y > 0 else .3), 4.1, 100 if NACHT else 45, '#ffd08a', .15)
     point(.88, WY - .35, 2.15, 24 if NACHT else 12, '#ffc870', .08)
 camera((-1.2, -4.6, 1.7), (.4, 9, 2.4), 24)
-render('e14_haus', VIEW, {'tuer': (0, 8.9, .15), 'matte': (0, 9.05, .17), 'tor': (0, 4.6, .14), 'fr': (FR[0], FR[1], -TIEF_FR), 'sa': (SA[0], SA[1], -TIEF_SA), 'zwerg': (1.35, 5.75, 0), 'halte': (-6.4, 4.7, .14), 'muell': (2.6, 2.1, .85), 'fenster': (DX, 9.95, PODEST)}, exposure=EX)
+render('e14_haus', VIEW, {'tuer': (0, 8.9, .15), 'matte': (0, 9.05, .17), 'tor': (0, 4.6, .14), 'fr': (FR[0], FR[1], -TIEF_FR), 'sa': (SA[0], SA[1], -TIEF_SA), 'zwerg': (1.35, 5.75, 0), 'halte': (-1.2, 4.7, .14), 'muell': (2.6, 2.1, .85), 'fenster': (DX, 9.95, PODEST)}, exposure=EX)
