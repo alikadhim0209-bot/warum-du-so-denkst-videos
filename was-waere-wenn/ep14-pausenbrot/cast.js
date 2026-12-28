@@ -4,7 +4,7 @@
 // ACHTUNG SEITEN: 'L' und 'R' sind Bildseiten der Vorderansicht. Die EIGENE RECHTE Hand ist 'L' (hold: { L: ... }).
 //
 // DU (1,45 m)  du (roter Kapuzenpulli: 01 bis 05)   dur (dazu Rucksack)   dug (gelbes T-Shirt: 06, 07)   dus (Schlafanzug, barfuss: 08 bis 10)   duk (dazu Kochschuerze: 11)   du4 (vier Jahre: Rueckblick 02)
-//          Zustand:  sp: { klecks: 0..1 }  blauer Farbspritzer unten auf der (bildrechten) Wange und Tupfer im Haar, 1 frisch, .35 verblasst (07 ab dem Streichen 1, 08 bis 10 etwa .8, 11 etwa .35). Vorgabe 0 bei allen
+//          Zustand:  sp: { klecks: 0..1 }  blauer Farbklecks (FARBEN.ANSTRICH) auf der (bildrechten) Wange, 1 frisch, .35 verblasst (07 ab dem Streichen 1, 08 bis 10 etwa .8, 11 etwa .35). Vorgabe 0 bei allen
 //                    sp: { rucksack: 0 | 1 | '#farbe' }      sp: { aermelhoch: 1 }  Aermel hochgekrempelt (04; du, dur)
 // PAPA (1,82 m)  papa (hellblaues Hemd, Weste zu, Krawatte schief)   papaj (dazu Dienstjacke: 02)   papam (Dienstmuetze: 09, 10)   papao (Weste offen: 02, 05)   papas (wie papao, Socken ohne Schuhe: 05 liegend)
 //          papah (wie papao, Lebkuchenherz um den Hals: 06 Nacht)   papaz (Zeitungshut, altes Hemd: 07)   papazo (dasselbe ohne Hut, Farbe im Haar: 07 abends)   papak (Hemd, Schuerze: 11)   papa6 (sechs Jahre juenger, Hemd: Rueckblick 02)
@@ -24,10 +24,11 @@ const P = require('../engine/props.js'), HA = require('../engine/haende.js'), MU
 const E1 = require('../ep01-ein-bein/cast.js'), E6 = require('../ep06-haus-zieht-um/cast.js'), E10 = require('../ep10-schnur/cast.js'), E11 = require('../ep11-tuerklinke/cast.js');
 const { JACKE, RUCKSACK, HALBSCHUH, teile, koepfe } = E11.TEILE, SOCKE = E6.TEILE.SOCKE;
 const D = Math.PI / 180, mix = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), norm = w => ((w + 180) % 360 + 360) % 360 - 180;
-const C = {}; R.Look.fingerInk = 1; // Fingerlinien dunkelblau wie alle Umrisse for (const n in E10) C[n] = { ...E10[n], free: undefined };
+const C = {}; R.Look.fingerInk = 1; // Fingerlinien dunkelblau wie alle Umrisse
+for (const n in E10) C[n] = { ...E10[n], free: undefined };
 for (const n of Object.keys(C)) if (/^(du\d|jule|mama|kl\d|bm|rosi|rohrbach)/.test(n)) delete C[n]; // nur Statisten uebernehmen
 
-const ROT = '#d63a2f', GELB = '#ffcb3d', ANSTRICH = require('./farbe').ANSTRICH, HEMD = '#a9cdec', WESTE = '#35487e', WEISS = '#fbfaf4', ORANGE = '#f0792b';
+const ROT = '#d63a2f', GELB = '#ffcb3d', ANSTRICH = '#3f7fc4', HEMD = '#a9cdec', WESTE = '#35487e', WEISS = '#fbfaf4', ORANGE = '#f0792b';
 const OHNE = { cord: undefined, pattern: undefined, top2: undefined, badge: undefined, ruecken: undefined, whistle: undefined, tie: undefined, over: undefined, apron: undefined, backpack: undefined, short: undefined, shorts: undefined, belly: undefined, sleeve: undefined, cuff: undefined, collar: undefined, extra: undefined, koerperteil: undefined };
 
 // ==================== Bausteine ====================
@@ -36,11 +37,11 @@ const innen = (c, w, f) => { c.save(); c.beginPath(); w(c); c.clip(); f(); c.res
 const vorneweg = (...f) => (c, wo, i) => { if (wo === 'hinten') for (const q of f) q(i.sp, i); };                                   // Zustaende: laufen zu Beginn jeder Zeichnung
 const fleck = (c, x, y, r, f, k = 1) => { c.save(); c.globalAlpha *= k; shape(c, smooth([[x - r, y - r * .1], [x - r * .45, y - r * .85], [x + r * .5, y - r * .7], [x + r * 1.05, y - r * .05], [x + r * .5, y + r * .75], [x - r * .5, y + r * .8]]), f, { lw: 3.4 * k, sh: false }); c.restore(); };
 const aermel = sp => { sp.short = sp.aermelhoch ? 1 : undefined; };
-// Farbspritzer: klein, tief auf der Wange (weg vom Auge), dazu drei Tupfer im Haar. Wandert mit dem Kopf
-const KLECKS = (c, vorn, i) => { const k = i.sp.klecks || 0; if (!vorn || k < .02) return; const f = R.shade(ANSTRICH, (1 - k) * .3), al = .3 + .65 * k;
-  for (const [l, y, r] of [[16, -152, 12], [31, -140, 6.5], [-24, -146, 7.5]]) { const L = norm(l + i.w); if (Math.abs(L) > 80) continue; fleck(c, Math.sin(L * D) * 132, y, r * (.75 + .25 * k), f, al); }
-  if (Math.abs(norm(i.W + 38)) > 175) return; const g = i.g(156, i.W); c.save(); g.save(); g.globalAlpha = al;
-  shape(g, smooth([[80, 78], [92, 71], [105, 77], [103, 90], [92, 95], [81, 90]]), f, { lw: 2.6 * k + .01, sh: false }); shape(g, ell(111, 98, 3.4 * k + 1.4, 3 * k + 1.4), f, { lw: 2 * k + .01, sh: false }); shape(g, ell(76, 101, 2.6 * k + 1, 2.4 * k + 1), f, { lw: 2 * k + .01, sh: false }); g.restore(); c.restore(); };
+// Farbklecks auf der Wange, wandert mit dem Kopf
+const KLECKS = (c, vorn, i) => { const k = i.sp.klecks || 0; if (!vorn || k < .02) return;
+  for (const [l, y, r] of [[16, -152, 12], [31, -140, 6.5], [-24, -146, 7.5]]) { const L = norm(l + i.w); if (Math.abs(L) < 80) fleck(c, Math.sin(L * D) * 132, y, r * (.75 + .25 * k), R.shade(ANSTRICH, (1 - k) * .3), .3 + .65 * k); } // Tupfer im Haar
+  if (Math.abs(norm(i.W - -38 + 0)) > 175) return; const g = i.g(156, i.W); c.save(); g.save(); g.globalAlpha = .25 + .7 * k; const f = R.shade(ANSTRICH, (1 - k) * .3);
+  for (const [y, x0, x1, b] of [[74, 80, 108, 7], [83, 74, 111, 8.5], [92, 79, 103, 7]]) { g.beginPath(); g.moveTo(x0, y + 5); g.quadraticCurveTo((x0 + x1) / 2, y - 2, x1, y - 6); g.lineCap = 'round'; g.lineWidth = b; g.strokeStyle = R.col(f); g.stroke(); } g.restore(); c.restore(); };
 
 const schlafknoepfe = f => (c, r) => { r.line(c, [[0, -60], [0, 96]], 5, shade(f, -.3)); for (let i = 0; i < 3; i++) r.shape(c, r.ell(11, -34 + i * 42, 6), '#ffffff', { lw: 4, sh: false }); };
 const pyjama = (a, b, o = {}) => ({ ...OHNE, outfit: 'tshirt', pattern: 'stripes', top: a, top2: b, pants: a, badge: schlafknoepfe(a), ...o }), barfuss = s => ({ shoes: s, sole: s, shoeC2: undefined, schuh: FUSS });
@@ -141,7 +142,7 @@ const bild = [(c, r) => r.shape(c, r.ell(0, -4, 22), '#fff3d0', { lw: 5, sh: fal
 const KL = []; for (let i = 0; i < 28; i++) { const n = 'k' + (i + 1), a = E11[E11.WK[i]], g = {}; for (const q of GESICHT) if (a[q] !== undefined) g[q] = a[q]; g.hair = a.hairOhne || a.hair; if (g.hair === 'ponytail') g.hair = ['pigtails', 'bob', 'bun'][i % 3]; /* der Pferdeschwanz haengt von vorn ueber dem Auge */ let j = (i * 4 + Math.floor(i / 11)) % 11; if (j === 7 && !g.lash) j = 2; const [o, p] = KLEID[j], f = OF[(i * 5 + Math.floor(i / 14)) % 14], ov = HOSEN[(i * 3) % 7], kurz = (i * 5) % 3 === 0 && (o === 'tshirt' || o === 'dress');
   C[n] = { build: 'kid', h: +(1.34 + ((i * 9) % 21) * .0095).toFixed(3), ...g, outfit: o, pattern: p, top: o === 'overall' ? F2[(i + 1) % 5] : f, top2: o === 'overall' ? f : F2[i % 5], over: o === 'overall' ? ov : undefined, cord: '#ffffff', collar: o === 'shirt' ? '#ffffff' : undefined, btn: '#ffffff', short: kurz ? 1 : undefined, badge: o === 'tshirt' && !p ? bild[i % 3] : undefined, pants: o === 'overall' ? ov : HOSEN[(i * 3 + 2 + Math.floor(i / 7)) % 7], shorts: i % 9 === 4 && o !== 'dress' ? 1 : undefined, shoes: ['#f3efe4', '#c98a5a', '#6f8fc9', '#5a4b6e', '#d9604a'][(i * 3) % 5], sole: '#e6e2d8', rucksack: 0, koerperteil: teile(RUCKSACK(OF[(i * 3 + 6) % 14])), seed: 411 + i }; KL.push(n); }
 Object.defineProperty(C, 'K', { enumerable: false, value: KL });
-Object.defineProperty(C, 'FARBEN', { enumerable: false, value: { ROT, GELB, ANSTRICH, HEMD, WESTE, ORANGE, RANZEN } });
+Object.defineProperty(C, 'FARBEN', { enumerable: false, value: { ROT, GELB, ANSTRICH, WEINROT: ANSTRICH, HEMD, WESTE, ORANGE, RANZEN } });
 Object.defineProperty(C, 'TEILE', { enumerable: false, value: { SCHUERZE, KLECKS, SPANGE, HERZ, ZEITUNGSHUT, JACKE, RUCKSACK, SOCKE, teile, koepfe, fleck, amRumpf } });
 
 // ==================== Requisiten ====================
