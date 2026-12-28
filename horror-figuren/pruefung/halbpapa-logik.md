@@ -6,7 +6,7 @@ Ab Nummer 94 (Schwarz) ist „Emil“ die Kopie: er atmet nicht sichtbar, nur Pa
 
 | Nr. | Ort | Wer, Haltung | Handy | Tür, Fenster, Scheibe | Fund |
 |---|---|---|---|---|---|
-| 1 | Fahrerkabine | Emil sitzt; Papa steht; halber Papa steht | – | Türen zu, Scheibe heil | passt |
+| 1 | Fahrerkabine | Emil sitzt; Papa steht, bewegt sich; halber Papa steht, bewegt sich | – | Türen zu, Scheibe heil | passt |
 | 2 | Wendeplatz | Emil sitzt; Papa steht; halber Papa steht | – | Türen zu, Scheibe heil | passt |
 | 3 | Wendeplatz | Emil sitzt; Papa steht; halber Papa steht | – | Türen zu, Scheibe heil | passt |
 | 4 | Fahrerkabine | Emil sitzt; Papa steht; halber Papa steht | – | Türen zu, Scheibe heil | passt |
@@ -109,7 +109,7 @@ Ab Nummer 94 (Schwarz) ist „Emil“ die Kopie: er atmet nicht sichtbar, nur Pa
 | 101 | Wendeplatz | Emil rennt zur Tür | Papas Handy: Emil links | Fahrertür offen, wird zugezogen, Scheibe heil | Papas Handy verschwand. Behoben: steckt es ein |
 | 102 | Wendeplatz | Emil gebeugt oder kniet → steht | – | Fahrertür offen, wird zugezogen, Scheibe heil | passt |
 | 103 | Fahrerkabine | Emil sitzt, bewegt sich | – | Fahrertür offen, wird zugezogen, Scheibe heil | passt |
-| 104 | Fahrerkabine | Emil sitzt | – | Türen zu, Scheibe heil | passt |
+| 104 | Fahrerkabine | Emil sitzt, bewegt sich | – | Türen zu, Scheibe heil | passt |
 | 105 | Fahrerkabine | Emil sitzt, bewegt sich | – | Türen zu, Scheibe heil | Emil sprang in die Mitte. Behoben: rutscht hinüber |
 | 106 | Wendeplatz | Emil sitzt; Papa steht, bewegt sich; halber Papa steht, bewegt sich | – | Türen zu, Scheibe heil | passt |
 | 107 | Fahrerkabine | Emil sitzt; Papa steht; halber Papa steht | – | Türen zu, Scheibe heil | passt |

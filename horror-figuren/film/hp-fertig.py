@@ -13,7 +13,9 @@ def bau(a, b, ziel, rate, marke=None):
     if marke:
         im = Image.new('RGBA', (1080, 1920)); q = ImageDraw.Draw(im); f = ImageFont.truetype(TTF, 54); w = q.textlength(marke, font=f); q.rounded_rectangle((540 - w/2 - 30, 108, 540 + w/2 + 30, 192), 20, fill=(200, 22, 34, 235)); q.text((540, 151), marke, font=f, fill='#fff', anchor='mm'); im.save(f'{B}/marke.png')
         c += ['-i', f'{B}/marke.png']; v = '[0:v]scale=out_color_matrix=bt709:out_range=tv[x];[x][2:v]overlay,format=yuv420p[v]'
-    c += ['-filter_complex', v + f';[1:a]volume=0.6dB,afade=t=in:d=0.01,afade=t=out:st={D - .04:.4f}:d=0.04[a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', rate, '-bufsize', '8M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', f'{D:.5f}', '-movflags', '+faststart', ziel]
-    subprocess.run(c, check=True); print(ziel, round(D, 3), round(os.path.getsize(ziel)/1e6, 1), 'MB', flush=True)
-bau(0, len(L), f'{AUS}/halbpapa.mp4', '1000k')
-for n in (1, 2, 3): bau(K[n - 1], K[n], f'{AUS}/halbpapa-teil{n}.mp4', '3200k', f'TEIL {n}')
+    c += ['-filter_complex', v + f';[1:a]volume=0.5dB,afade=t=in:d=0.01,afade=t=out:st={D - .04:.4f}:d=0.04[a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-b:v', rate, '-maxrate', '9000k', '-bufsize', '18M', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-t', f'{D:.5f}', '-movflags', '+faststart', ziel]
+    i = c.index('-colorspace')   # zwei Durchgaenge: ruhige Bilder geben Platz an schnelle ab, sonst werden Laufszenen kloetzig
+    for q in (1, 2): subprocess.run(c[:i] + ['-pass', str(q), '-passlogfile', f'{B}/zwei'] + (c[i:] if q == 2 else c[i:-1] + ['-f', 'mp4', '/dev/null']), check=True)
+    print(ziel, round(D, 3), round(os.path.getsize(ziel)/1e6, 1), 'MB', flush=True)
+if 'teile' not in sys.argv: bau(0, len(L), f'{AUS}/halbpapa.mp4', '1015k')
+for n in (1, 2, 3): bau(K[n - 1], K[n], f'{AUS}/halbpapa-teil{n}.mp4', {1: '3500k', 2: '3500k', 3: '3300k'}[n], f'TEIL {n}')

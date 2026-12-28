@@ -1,6 +1,6 @@
 # Papa, warum siehst du so aus? (`halbpapa`): Texte zum Hochladen
 
-Langer Film (7:58), dazu drei Teile: 2:36, 2:34, 2:48. Noch **nicht** eingeplant, liegt bei „Nicht geplant“. Beim Hochladen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich.
+Langer Film (7:47), dazu drei Teile: 2:32, 2:31, 2:43. Noch **nicht** eingeplant, liegt bei „Nicht geplant“. Beim Hochladen: Kennzeichnung „KI-Inhalt“ an, „nicht für Kinder“, öffentlich.
 
 **Titelbilder (YouTube):** `titelbilder/halbpapa-1.jpg` (Empfehlung, Idee 5: Augen verdeckt), `titelbilder/halbpapa-2.jpg` (Idee 4: Überwachungskamera). Beide auch ohne Schrift: `halbpapa-1-ohne.jpg`, `halbpapa-2-ohne.jpg`
 
