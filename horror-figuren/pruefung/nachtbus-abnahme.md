@@ -110,3 +110,7 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 0:02–0:05 Nina am Bett | Ausschnitt geschlossen, Handy sichtbar am Ohr, Ärmel ohne Loch |
 
 Ton unverändert. Danach nur die geänderten Einstellungen und Stichproben der übrigen angesehen.
+
+## Nachtrag 28.12.: Regel 92 (Hautfarben)
+
+Gut. Alle Einstellungen draußen (1:07–1:27, 1:28–1:38, 1:44–1:46, 1:50–1:51, dazu die Hand am Handy): Haut von Nina und Polizist wärmer, weniger Lila und Blau, auch wenn das Blaulicht blitzt. Gesicht, Hals, Arme und Hände gleich behandelt. Umgebung, Haltung, Ton, Schnitt und Untertitel unverändert. Drinnen und das Wesen unverändert. Vergleich: `nachtbus-haut.jpg`.
