@@ -49,7 +49,7 @@ def kellertreppe(zahlen=True, gelaender=True, schacht=True, soffit=True, bis=10,
     # Stirnseiten: man sieht sie von unten, Zahl k steht direkt UEBER Stufe k
     for k in range(1, bis + 1):
         z = -KH * k
-        kiste(0, ky(k) - .004, z, 2 * KB, .012, KH - .04, mat('#c9bba6', .85, noise=.15, noise_scale=8), 0)
+        kiste(0, ky(k) - .004, z - .03, 2 * KB, .012, KH - .01, mat('#c9bba6', .85, noise=.15, noise_scale=8), 0)
         if zahlen:
             zahl(k, .0, ky(k) + .0045, z + .035, .15, (90, 0, 180))
     # Holzwange beidseitig
@@ -60,6 +60,7 @@ def kellertreppe(zahlen=True, gelaender=True, schacht=True, soffit=True, bis=10,
         for s in (-1, 1):
             x = s * (KB + .08)
             prism([(.1, KZ), (1.2, KZ), (1.2, -.15), (2.5, -.15), (.1, 2.2)], .1, w, (x, 0, 0), (0, 0, 90))
+            kiste(x, .05, -.9, .1, .12, .9, w, 0)                                # Spalt zwischen Schwelle und Schachtwand
     if soffit:
         a = [(.1, 2.12), (2.5, -.14)]
         prism([a[0], a[1], (2.5, .0), (.1, 2.3)], 2 * KB + .3, mat('#efdcb8', .92, noise=.06), (0, 0, 0), (0, 0, 90))
