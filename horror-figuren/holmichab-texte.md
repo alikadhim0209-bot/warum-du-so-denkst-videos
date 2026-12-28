@@ -7,8 +7,8 @@ Langer Film (7:40), dazu drei Teile. Noch **ohne Termin**, liegt bei „Nicht ge
 - TikTok, Instagram, YouTube Shorts: Teil 1, Teil 2, Teil 3, streng der Reihe nach.
 
 ## Titelbild (zwei Vorschläge)
-1. `titelbilder/holmichab-1.jpg`: ohne Schrift.
-2. `titelbilder/holmichab-2.jpg`: mit „WER FÄHRT DA?“.
+1. `titelbilder/holmichab-1.jpg`: ohne Schrift. Überwachungskamera, der Mann hinter Jules Auto (Idee 4).
+2. `titelbilder/holmichab-2.jpg`: „DAS IST NICHT PAPA“, Balken über seinen Augen (Idee 5). **Empfehlung**, weil man es auch klein sofort versteht.
 
 ## Titel (YouTube, ganzer Film)
 Papa holt dich ab. Aber hinter euch fährt auch Papa.
