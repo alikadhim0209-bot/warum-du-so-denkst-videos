@@ -46,3 +46,10 @@ was wäre wenn,was wäre wenn du,pausenbrot,riesiges brot,riesen essen,brot wäc
 
 ## Hashtags für Shorts und TikTok
 #waswärewenn #pausenbrot #animation #storytime #papa #geschichte #schule #familie
+
+## Thumbnails
+1. `thumbnail_1.jpg` – ES WÄCHST! Nachts, das Brot ist größer als das Haus, DU rennt (Favorit)
+2. `thumbnail_2.jpg` – PAPAS NEUER SCHUPPEN. Papa streicht das Riesenbrot blau
+3. `thumbnail_3.jpg` – TAG 1 / TAG 6. Brot in der Hand gegen Brot vor dem Haus
+
+Neu bauen: `V2=1 node ep14-pausenbrot/thumbs.js` (Hintergründe liegen in `uebergabe/ep14/platten`)
