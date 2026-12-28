@@ -15,7 +15,7 @@ _weg = dict(vorher=lambda: sued(False), nachher=lambda: sued(True))
 _an = {}
 G = {
     # DU rennt aus der Praxistuer (8.6, 3) und bleibt bei (10.9, .9) stehen, Blick zur Kamera; dahinter freie Hauswand mit Strich
-    'd_regen': ('mo', _zw(((9.75, -3.0, 1.2), (10.45, 1.4, 1.5), 29), ((10.35, -2.2, 1.25), (10.85, 1.4, 1.5), 29), 2), [(*DUR, 1.45, -95, _D)], _an),
+    'd_regen': ('mo', _zw(((9.6, -3.5, 1.35), (10.35, 1.4, 1.2), 28), ((10.3, -2.5, 1.3), (10.85, 1.4, 1.33), 28), 2), [(*DUR, 1.45, -95, _D)], _an),
     # DU steht wie in d_regen; Jackentasche rechts (im Bild links), Hoehe .62
     'd_tasche': ('mo', _zw(((10.55, -.75, .86), (10.86, .9, .72), 36), ((10.68, -.35, .8), (10.84, .9, .68), 36), 2), [(*DUR, 1.45, -95, _D)], _an),
     # dieselbe Strasse, gleiche Blickrichtung wie d_regen, Kamera ueber dem Wasser; Bett treibt von links nach rechts (Anker bett_von, bett_bis)
