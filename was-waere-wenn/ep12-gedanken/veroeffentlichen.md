@@ -7,8 +7,6 @@ Du sitzt nachts im Maisfeld fest. Ein Mähdrescher fährt auf dich zu, und am St
 
 Was würdest du gerade lieber nicht denken? Schreib es in die Kommentare.
 
-Neue Folge „Was wäre, wenn“: jeden Tag um 18 Uhr.
-
 #waswärewenn #gedanken #animation #geschichte #lustig
 
 **Schlagwörter:** was wäre wenn, gedanken lesen, gedanken sehen, animation deutsch, lustige geschichte, animierte geschichte, was wäre wenn du, maisfeld, mähdrescher, eisbär, vater und kind, erntefest

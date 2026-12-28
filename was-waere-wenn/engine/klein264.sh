@@ -1,0 +1,3 @@
+# klein264.sh <ein> <aus> <kbit>: H.264 in zwei Durchgaengen, langsamste Stufe, Statistik im Arbeitsspeicher. Fuer feine Muster (Mais, Laub). ~2x Laufzeit von klein.sh
+S=/dev/shm/x264_$$; V="-fps_mode cfr -r 60 -c:v libx264 -preset veryslow -tune animation -b:v $3k -maxrate $(( $3*5 ))k -bufsize $(( $3*10 ))k -x264-params aq-mode=3:rc-lookahead=100:keyint=600 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -passlogfile $S"
+ffmpeg -nostdin -v error -y -i $1 $V -pass 1 -an -f null - && ffmpeg -nostdin -v error -y -i $1 $V -pass 2 -c:a aac -b:a 144k -ar 48000 -movflags +faststart $2; rm -f $S*; echo KLEIN264 fertig $2 $(stat -c %s $2)
