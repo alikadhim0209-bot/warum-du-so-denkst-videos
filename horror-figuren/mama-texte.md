@@ -1,6 +1,6 @@
 # „Mama, warum siehst du so aus“ – Texte zum Veröffentlichen
 
-Titelbilder: `titelbilder/mama-titelbild-1.jpg` (Vorschlag) und `titelbilder/mama-titelbild-2.jpg`.
+Titelbild: `titelbilder/mama-titelbild-3.jpg` (neu, zeigt die Mutter aus der fertigen Fassung). Die Bilder 1 und 2 zeigen noch die alte Figur und bitte nicht mehr verwenden.
 Überall: als KI-Inhalt kennzeichnen, „nicht für Kinder“.
 
 ## YouTube, ganzer Film
