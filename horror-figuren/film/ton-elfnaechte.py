@@ -25,7 +25,7 @@ def lauf(x, ab, n, ub=.6): u = int(ub*SR); y = x.copy(); q = np.linspace(0, 1, u
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); q = t0 + np.arange(n)/SR; leg(z, t0, rand(lauf(x, ab, n)*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
 S1, S2, S3, S4, ANR = (ZT[q] for q in ('S1', 'S2', 'S3', 'S4', 'ANRUF'))
 idx = lambda t: max(i for i in range(len(SC) - 1) if SC[i] <= t + 1e-6)
-HAUS = [idx(a('E3')), idx(a('E8'))]; DACH = [idx(a('boden')), idx(a('E9'))]; BAD = [idx(a('bad'))]
+HAUS = [idx(a('E3')), idx(a('haus2', .3))]; DACH = [idx(a('boden')), idx(a('E9'))]; BAD = [idx(a('bad'))]
 # ---- Stimmen: Leitstelle erst im Kopfhoerer, ab "Dann rutsch mal" nah im Raum, von oben
 def spur(n): x = sf.read(f'{B}/spur_{n}.wav')[0]; return np.pad(x, (0, max(0, N - len(x))))[:N]
 leg(sti, 0, spur('erz'), 1.0)
@@ -52,8 +52,8 @@ bu = norm(filt(st('kratzen_1', .2, .42, .02, .06), 1200, 9000)); [leg(fx, t0 + .
 # ---- Bett, Stoff, Matratze
 so = lambda t, g, p=0., name=None, f=1.: leg(fx, t, norm(filt(tief(st('stoff', .85, 1.6, .04, .25), f), 180, 5000)), g, p, name)
 ma = norm(filt(tief(st('diele_knarrt', .1, 1.35, .05, .3), .8), 110, 1700))
-for t, g in ((.28, .06), (2.32, .05), (ZT['HB'] + .1, .10), (ZT['HB'] + 1.1, .07), (ZT['WG'], .08), (a('E5', -.2), .09), (a('E5', .9), .10), (ZT['ST'] + .22, .10), (ZT['ST'] + .92, .10)): so(t, g, .3)
-for t, g in ((ZT['HB'] + .3, .055), (a('E5', 1.25), .11), (ZT['ST'] + .30, .07), (ZT['ST'] + 1.0, .06), (a('E10', 2.6), .12)): leg(fx, t, ma, g, .2, 'Matratze')
+for t, g in ((.28, .06), (2.32, .05), (ZT['HB'] + .1, .10), (ZT['HB'] + 1.1, .07), (ZT['WG'], .08), (a('E5', -.2), .09), (a('E5', .9), .10), (w('E8', 1), .09), (w('E8', 3), .09), (ZT['ST'] + .22, .10), (ZT['ST'] + .92, .10)): so(t, g, .3)
+for t, g in ((ZT['HB'] + .3, .055), (a('E5', 1.25), .11), (w('E8', 3, .25), .11), (ZT['ST'] + .30, .07), (ZT['ST'] + 1.0, .06), (a('E10', 2.6), .12)): leg(fx, t, ma, g, .2, 'Matratze')
 kn = norm(filt(ab_('knochen_brechen_1', .3), 250, 6000)); [leg(fx, t, kn, g, .25) for t, g in ((.30, .10), (2.36, .07), (ZT['HB'] + .7, .05), (ZT['ST'] + .28, .09), (ZT['ST'] + .98, .08), (a('strich', .1), .06))]
 # ---- Luke, Kommode, Dachboden
 hz = norm(filt(ab_('schritt_holz_1', .3), 90, 3200)); tk = norm(filt(st('tuer_knarrt', .3, 2.2, .06, .4), 150, 4800)); kz = norm(filt(k('klappe_zu_1'), 60, 6000)); ka = norm(filt(k('klappe_auf_1'), 60, 8000))
