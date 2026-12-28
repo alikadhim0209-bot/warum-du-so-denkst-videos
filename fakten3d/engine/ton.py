@@ -10,7 +10,7 @@ def bp(x,lo,hi,o=2):return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x
 def lp(x,f,o=2):return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
 def hp(x,f,o=2):return sosfilt(butter(o,f,'high',fs=SR,output='sos'),x)
 def fade(x,a=.004,b=.02):
-    n=int(a*SR);m=int(b*SR);x=x.copy();x[:n]*=np.linspace(0,1,n);x[-m:]*=np.linspace(1,0,m);return x
+    n=int(a*SR);m=int(b*SR);x=x.copy();x[:n]*=np.linspace(0,1,n);x[len(x)-m:]*=np.linspace(1,0,m);return x
 def sweep(f0,f1,d,k=1):
     t=T(d);f=f0*(f1/f0)**((t/d)**k);return np.sin(2*np.pi*np.cumsum(f)/SR)
 R=np.random.default_rng(7);N=lambda d:R.standard_normal(int(d*SR))
