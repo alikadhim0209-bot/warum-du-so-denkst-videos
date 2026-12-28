@@ -32,13 +32,13 @@ if fehler: sys.exit('abgebrochen')
 tmp = tempfile.mkdtemp(dir=os.path.dirname(os.path.abspath(ziel)))
 def bau(x):
     k, a, b, flick = x; f, o = os.path.join(ordner, k + '.mp4'), os.path.join(tmp, k + '.mp4')
-    if not flick: shutil.copy(f, o); return
+    if not flick: os.symlink(os.path.realpath(f), o); return
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf', 'trim=start_frame=1,setpts=PTS-STARTPTS,tpad=start=1:start_mode=clone', '-an', '-r', str(FPS), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p',
                     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-g', '60', '-threads', '2', o], check=True)
     n = sonde(o)[1]; assert n == b - a, (k, n, b - a)
 with ThreadPoolExecutor(3) as p: list(p.map(bau, plan))
 open(tmp + '/l.txt', 'w').write('\n'.join(f"file '{k}.mp4'" for k, *_ in plan))
-ton = opt('--ton'); arg = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', tmp + '/l.txt']
+ton = opt('--ton'); arg = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp + '/l.txt']
 if ton: arg += ['-t', str(plan[-1][2] / FPS), '-i', ton, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k']
 subprocess.run(arg + ['-c:v', 'copy', '-movflags', '+faststart', ziel], check=True); shutil.rmtree(tmp)
 n = sonde(ziel)[1]; print('fertig', ziel, n, 'Bilder', 'OK' if n == plan[-1][2] else 'FALSCH, soll %d' % plan[-1][2])
