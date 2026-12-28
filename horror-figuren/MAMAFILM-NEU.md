@@ -102,3 +102,5 @@ Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, M
 
 **Endfassung nach Alis 30 Punkten, 28.12. abends:** 19.224 Bilder, 640,8 s. Teile bei 0 / 176,867 / 338,833 / 514,5 / 640,8 s (2:57, 2:42, 2:56, 2:06). Abnahme: `pruefung/mama-ali-2-abnahme.md`. Fertige Videos liegen im Repo `fertige-videos`, Ordner `horror-stories`.
 Beim Nachrechnen immer etwa zehn Bilder Vorlauf rechnen und wegwerfen: Die ersten ein, zwei Bilder eines Stücks können bei Köpfen und Licht des Wesens falsch sein.
+
+**Alis fünf Änderungen, 28.12. abends:** Bruch, Satz, Pistole, Ton bei 5:07, Losfahren. Abnahme im selben Papier wie oben. Teile und Kapitel unverändert. Vor dem Nachrechnen den alten Zwischenordner löschen, sonst werden alte Bilder übernommen.
