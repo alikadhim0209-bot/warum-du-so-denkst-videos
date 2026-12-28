@@ -18,7 +18,27 @@ def zahl(k, x, y, z, s=.13, rot=(90, 0, 0), m=None):
     return o
 
 
-def kellertreppe(zahlen=True, gelaender=True, schacht=True, soffit=True, bis=10):
+FOTOS = [(.42, .95), (.86, .56), (1.31, .19), (1.77, .10)]              # (y, z) Mitte der vier Familienfotos an der rechten Schachtwand (x .58): Fahrrad, Schultag, Dreirad, Baby
+
+
+def fotos():
+    ra = mat('#8a5a33', .5, wood=True)
+    for i, (y, z) in enumerate(FOTOS):
+        b, h, x = .30, .25, KB + .03 - .028
+        kiste(KB + .015, y, z - h / 2 - .022, .025, b + .044, h + .044, ra, .004)
+        me = bpy.data.meshes.new('foto'); me.from_pydata([(x, y + b / 2, z - h / 2), (x, y - b / 2, z - h / 2), (x, y - b / 2, z + h / 2), (x, y + b / 2, z + h / 2)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new()
+        for j, q in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[j].uv = q
+        m = bpy.data.materials.new('foto%d' % i); m.use_nodes = True; nt = m.node_tree; b_ = nt.nodes['Principled BSDF']; t = nt.nodes.new('ShaderNodeTexImage')
+        t.image = bpy.data.images.load(os.path.join(ROOT, 'sets', 'e16_foto%d.jpg' % (i + 1)), check_existing=True)
+        nt.links.new(t.outputs['Color'], b_.inputs['Base Color']); nt.links.new(t.outputs['Color'], b_.inputs['Emission Color']); b_.inputs['Emission Strength'].default_value = .22; b_.inputs['Roughness'].default_value = .35
+        me.materials.append(m); bpy.context.scene.collection.objects.link(bpy.data.objects.new('foto', me))
+
+
+def kellertreppe(zahlen=True, gelaender=True, schacht=True, soffit=True, bis=10, bilder=True):
+    if bilder:
+        fotos()
     st, st2 = mat('#a9713c', .6, wood=True), mat('#b9ab98', .85, noise=.2, noise_scale=9)
     for k in range(1, bis):
         y0, z = ky(k), -KH * k
