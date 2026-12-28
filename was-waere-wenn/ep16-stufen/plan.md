@@ -32,7 +32,7 @@
 - Von oben (Kellertür) sieht man die Treppe, einen Streifen Boden und den Tisch, nicht die Kohlenkammer.
 
 ## Zeit
-Schlauchboot = Freitag. Fest = Samstag, Nachmittag, draußen Regen am Kellerfenster, drinnen Lampions. Rückblick (09) = vor fast sieben Jahren, warmes Licht, DU 4 oben an der Tür, Oma auf Stufe fünf (damals 63, dort 58). Damals gab es DU aus ihrer Sicht noch nicht.
+Schlauchboot = Freitag. Fest = Samstag, Nachmittag, draußen Sonne, drinnen Lampions. Rückblick (09) = vor fast sieben Jahren, warmes Licht, DU 4 oben an der Tür, Oma auf Stufe fünf (damals 63, dort 58). Damals gab es DU aus ihrer Sicht noch nicht.
 
 ## Kostüme
 - **DU**: alle Alter dasselbe Gesicht (Augen, Brauen, Nasenform, Muttermal links am Kinn, Wirbel im Haar). Kleidung in allen Altern dieselbe: großes senfgelbes T-Shirt mit **@alis.clips_22 und 22**, Jeans, Turnschuhe. Mit 18: T-Shirt spannt, Hose Hochwasser, leichter Bartflaum. 26: Dreitagebart. 42: Bauchansatz, Geheimratsecken. 67: grau, Falten, sympathisch. Ab 5 abwärts: Hose bleibt auf der Stufe liegen, T-Shirt reicht bis zum Boden. Mit 10 Monaten: nur Kopf, Hände und Füße schauen aus dem T-Shirt, Windel nicht sichtbar, immer bedeckt.
