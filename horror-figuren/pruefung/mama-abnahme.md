@@ -106,7 +106,8 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 - Bildgrößen, 1 Bild je Sekunde, mit dem Auge gezählt: nah rund 23 %, weit und halbweit zusammen rund 77 %
 - Mitschrift: 150 von 150 Sätzen vollständig zu verstehen. Dabei gefunden und behoben: vier Sätze (1:59, 2:41, 5:52, 8:30) liefen vor der eingefügten Szene statt unter ihrem Untertitel. Kleine Hörfehler der Erkennung wie „Mal am Boden“ statt „Mann am Boden“ (9:53) bleiben, dort spricht der Polizist über Funk und Lärm
 
-- Teile: 2:56,8 / 2:42,9 / 2:55,9 / 2:05,2. Lückenlos, kein Satz angeschnitten, Ende jeweils: sie bricht aus dem Schrank, „Unter das Auto, los!“, Einfahrt auf die Brücke
+- Teile: 2:56,8 / 2:42,9 / 2:55,9 / 2:05,2, zusammen genau 19.225 Bilder wie der ganze Film. An jeder Grenze Bild und Ton gegen den ganzen Film geprüft: kein Bild und kein Satz fehlt. Ohne Tafel „folgt“. Ende jeweils: sie bricht aus dem Schrank, „Unter das Auto, los!“, Einfahrt auf die Brücke
+- Dateigrößen: Film 91,1 MB; Teile 94,6 / 87,2 / 94,2 / 67,2 MB. Spitzen −1,1 / −1,7 / −1,5 / −2,5 / −1,0 dB
 - ElevenLabs: 134 Credits, rund 1.200 von erlaubten 2.500 Zeichen
 - Übersicht mit 1 Bild je Sekunde: `mama-uebersicht-1.jpg` bis `-4.jpg` in diesem Ordner
 

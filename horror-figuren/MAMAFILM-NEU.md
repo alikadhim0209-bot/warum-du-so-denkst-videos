@@ -97,3 +97,5 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 
 ## Stand 28.12.: fertig
 Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, Messwerte und Logik-Tabelle: `pruefung/mama-abnahme.md`. Videos: oberster Ordner des Repos, `mama.mp4` und `mama-teil1.mp4` bis `mama-teil4.mp4`. Nichts hochgeladen, nichts eingeplant.
+
+**Endfassung 28.12., 08:00 dt. Zeit:** alle Rückmeldungen des zentralen Chats (A1 bis A8, B9 bis B11, Gurte, Mütze, Polizistenköpfe, Tränen) eingebaut, betroffene Einstellungen neu gerechnet, Prüfer einmal gelaufen, Film und vier Teile neu gebaut.
