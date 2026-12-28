@@ -1,0 +1,196 @@
+# Was wäre, wenn es nur EIN KLO für die GANZE STADT gäbe?
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 hook
+DU: Ich kann nicht mehr!
+N: Du hämmerst an die einzige Klotür der ganzen Stadt. [p0.2]
+N: Von innen klopft es zurück. [p0.4]
+BUERGERMEISTER: Besetzt. [p0.3]
+N: Seit drei Stunden. Und keiner weiß, wer da drin sitzt. [p0.4]
+N: Hinter dir stehen achtundfünfzig Leute. Die müssen auch.
+BECKER: Klopf noch mal! Aber höflich. [p0.5]
+
+## 02 eiche
+N: Vor dir ist nur noch der Bürgermeister. Der hat seit acht Uhr die Knie zusammen und will sich heute nicht mehr bewegen. Darum klopfst du. [p0.3]
+DU: Hallo? Wer ist denn da?
+BUERGERMEISTER: Das hört der nicht. Zehn Zentimeter Eiche. Damit man draußen nichts hört. [p0.4]
+BECKER: Papier gibt auch keiner aus! [p0.5]
+
+## 03 brunnen
+N: Direkt neben der Schlange steht der Brunnen. Er plätschert. Achtundfünfzig Leute gucken in die andere Richtung. [p0.4]
+DU: Kann den mal einer abstellen?
+BUERGERMEISTER: Der Hahn ist drinnen. [p0.3]
+N: Er zeigt mit den Augen auf die Klotür. [p0.5]
+N: Du kreuzt die Beine und rechnest. Beim Rechnen hörst du das Wasser nicht so. [p0.2]
+N: Drei Minuten für jeden. Macht zwanzig Leute in der Stunde und vierhundertachtzig am Tag. So viele Termine stehen auf dem Plan neben der Tür. Du hast den um drei nach sechs. [p0.3]
+N: Sonst heißt es da: Drei Minuten, junger Mann. Tür zu, fertig. Heute sagt das keiner. [p0.5]
+
+## 04 busch
+N: Zwanzig nach neun. Hinter dem Rathaus gibt es einen Busch. Deine Freundin Jule hält dir den Platz frei, und du gehst hin. In sehr kleinen Schritten. [p0.4]
+N: Vor dem Busch steht ein Polizist.
+POLIZIST: Weitergehen.
+DU: Ich muss aber!
+POLIZIST: Ich auch. [p0.7]
+N: Also wieder zurück.
+DU: Warum haben wir eigentlich nur eins?
+BUERGERMEISTER: Das hat der Stadtrat beschlossen. Eins reicht.
+DU: Wann war das?
+BUERGERMEISTER: Neunzehnhundertvier. [p0.3]
+BUERGERMEISTER: Da waren wir elf. [p0.5]
+
+## 05 schlagloch
+N: Papa sitzt schon im Auto.
+PAPA: Ich fahr rüber in den Nachbarort. Sind nur sieben Kilometer. [p0.3]
+N: Vier Minuten später ist er wieder da. Das Auto humpelt. Papa sitzt sehr gerade.
+PAPA: Da ist ein Schlagloch. [p0.3]
+DU: Schlimm?
+PAPA: Noch so eins, und ich brauch einen neuen Sitz. [p0.4]
+BUERGERMEISTER: Das Schlagloch ist bekannt. Das steht auf der Liste. [p0.4]
+N: Papa holt den Wagenheber aus dem Kofferraum. Für den Reifen müsste er sich jetzt bücken. [p0.6]
+N: Er bleibt lieber stehen. [p0.6]
+
+## 06 baecker
+N: Kurz vor zehn. Frau Becker hält dir einen Geldschein hin.
+BECKER: Zwanzig Euro für deinen Platz.
+DU: Da ist doch auch zu.
+BECKER: Aber weiter vorne zu. [p0.5]
+N: Zehn Uhr. Achtzig Leute. Jule fängt an zu ermitteln.
+JULE: Wer war als Letzter drin?
+N: Fünf Uhr siebenundfünfzig, der Bäcker. Er ist der Einzige hier mit guter Laune. Er hat eine große Apfelschorle dabei.
+BAECKER: Bei mir war alles normal. Eine Minute, Hände waschen, raus.
+JULE: Tür auf oder zu?
+BAECKER: Auf. [p0.3]
+N: Um sechs war sie zu. Dazwischen liegen zwei Minuten, die keinem gehören. Da ist einer rein. [p0.4]
+N: Der Bäcker trinkt aus. Achtzig Leute hören ihm beim Schlucken zu. [p0.6]
+
+## 07 elefant
+DU: Vielleicht ist es ja ein Tier.
+JULE: Kann nicht sein. Das haben Forscher gestoppt. Hund, Ziege, Elefant. Alle über drei Kilo brauchen ungefähr gleich lang. Einundzwanzig Sekunden.
+DU: Echt?
+JULE: Echt. [p0.3]
+N: Du guckst hoch zur Turmuhr. Vier Stunden. [p0.4]
+JULE: Dann ist es kein Elefant. [p0.6]
+
+## 08 schluckauf
+N: Halb elf. Dein Sportlehrer übernimmt die Schlange.
+BRANDT: Ab jetzt wird nicht gelacht! Nicht geniest! Und keiner sagt Wasserfall! [p0.6]
+BECKER: Hat er gerade Wasserfall gesagt?
+N: Neunzig Leute gehen in die Knie. Und du machst ein Geräusch, das du heute wirklich nicht brauchen kannst.
+DU: Hick. [p0.4]
+N: Jedes Hick drückt genau da, wo kein Platz mehr ist. [p0.3]
+JULE: Da hilft nur Erschrecken.
+DU: Nein!
+BRANDT: Nein!
+BUERGERMEISTER: Nein! [p0.6]
+
+## 09 zaehlen
+N: Elf Uhr. Der Bürgermeister lässt die Glocke läuten, bis die ganze Stadt auf dem Markt steht. Wer jetzt fehlt, der sitzt da drin. [p0.3]
+N: Herr Brandt zählt durch wie beim Schulausflug.
+BRANDT: Vierhundertachtundsiebzig. Vierhundertneunundsiebzig. Und ich. [p0.3]
+DU: Und wie viele sind wir?
+BUERGERMEISTER: Vierhundertachtzig. Steht doch auf dem Plan. [p0.8]
+N: Es fehlt keiner. Die ganze Stadt steht draußen. [p0.8]
+N: Und von innen klopft es. [p1.2]
+
+## 10 fremder
+BECKER: Dann ist das ein Fremder! [p0.2]
+BUERGERMEISTER: Auf unserem Klo! [p0.4]
+BUERGERMEISTER: Dem ziehen wir die Tür weg!
+N: Herr Brandt holt das dicke Seil aus der Turnhalle und knotet es an die Klinke.
+BRANDT: Wer heute schon war, nach vorne! Die anderen ziehen im Kopf mit! [p0.4]
+N: Du stehst so dicht an der Tür, dass du als Einziger den Riss siehst. Er fängt über der Tür an. Heute früh war er halb so lang.
+DU: Da rieselt was!
+BUERGERMEISTER: Der Turm ist alt. Der darf das. [p0.6]
+
+## 11 stuhl
+BRANDT: Und der Haufen da muss weg!
+N: Neben der Tür liegen die Jacken. Seit es warm ist, wirft jeder seine obendrauf. Du nimmst die erste weg, die zehnte, die dreißigste. [p0.3]
+N: Darunter steht ein Stuhl. [p0.5]
+N: Auf dem Sitz liegt ein Kissen, und auf das Kissen hat jemand einen Namen gestickt. Lore. Dahinter lehnt ein Fahrrad. Der Vorderreifen ist platt. [p0.4]
+DU: Hick. Wem gehört der Stuhl?
+BECKER: Der steht da immer.
+DU: Und wer ist Lore? [p0.7]
+N: Frau Becker guckt Papa an. Papa guckt den Bürgermeister an. Der Bürgermeister guckt auf den Plan.
+BUERGERMEISTER: Eine Lore haben wir nicht. [p0.8]
+
+## 12 seil
+N: Fünf vor zwölf. Hundertzwanzig Leute waren heute schon. Die nehmen jetzt das Seil.
+BRANDT: Und! Zieht! [p0.4]
+N: Die Tür knarrt. Der Riss läuft einen Meter nach oben. Ein Stein knallt neben deinen Schuh. [p0.3]
+BRANDT: Und! Zieht!
+N: Du guckst weg. Rüber zum Rathaus. Da hängt das Schild, das da schon dein ganzes Leben hängt. [p0.3]
+N: Einwohner: vierhunderteinundachtzig. [p1.0]
+DU: Halt! Hick! Das ist kein Fremder! Das ist einer von uns!
+BUERGERMEISTER: Wir sind doch vollzählig!
+DU: Da steht aber einer mehr! [p0.5]
+N: Das Seil wird locker. Vierhundertachtzig Köpfe drehen sich zum Schild.
+BUERGERMEISTER: Das ist vom Landkreis. Ich dachte, die haben sich verzählt. [p0.6]
+BECKER: Ja, wen haben wir denn vergessen? [p0.8]
+N: Alle gucken nach links und nach rechts. Keinem fällt jemand ein. [p0.8]
+N: Und jetzt klopft es auch nicht mehr. [p1.2]
+N: Dein Schluckauf ist weg. [p0.8]
+
+## 13 heben
+N: Du klopfst. Ein Mal. [p1.4]
+N: Nichts. [p0.6]
+N: Du guckst nach oben. Der große Stein über der Tür ist runtergerutscht. Er liegt auf der Tür, darum klemmt sie. Zieht man sie raus, fällt er. Genau dahin, wo einer steht, der endlich rauswill. [p0.4]
+DU: Nicht ziehen! Heben! Papa, den Wagenheber! [p0.3]
+N: Papa hat ihn immer noch in der Hand. Seit halb zehn. [p0.4]
+N: Neben der Tür ist eine Nische. Da passt Papa nicht rein, und Herr Brandt auch nicht. Du passt. Wagenheber auf den Boden, Balken vom Marktstand drauf, und der Balken unter den Stein. [p0.3]
+N: Jetzt musst du nur noch in die Hocke. [p0.8]
+JULE: Nicht an den Brunnen denken. [p0.4]
+N: Du warst seit dreißig Stunden nicht. Du gehst in die Hocke. [p0.4]
+N: Du kurbelst. Der Balken knackt. Du kurbelst. Dir läuft der Schweiß in die Augen, und du bist froh, dass es nur Schweiß ist. [p0.4]
+N: Oben knirscht es. Der Stein geht hoch. Einen Fingerbreit. [p1.0]
+N: Klack. [p1.2]
+
+## 14 lore
+N: In der Tür steht eine kleine Frau mit einer blauen Schürze. Vor ihr steht die ganze Stadt. Sie guckt auf ihre Stoppuhr. [p0.4]
+LORE: Herr Bürgermeister. Sie sind sechs Stunden zu spät. [p0.8]
+BECKER: Ach. Die. [p0.6]
+N: Die Stimme kennst du. Drei Minuten, junger Mann. Das sagt sie jeden Morgen zu dir und gibt dir das Papier. Wie sie heißt, hast du nie gefragt. [p0.5]
+DU: Sind Sie Lore?
+LORE: Steht doch auf dem Kissen. [p0.6]
+LORE: Ich hab sechs Stunden lang geklopft!
+BECKER: Wir auch. [p0.6]
+DU: Warum stehen Sie denn nicht auf dem Plan?
+LORE: Da passen vierhundertachtzig drauf. Ich bin eine zu viel. [p0.6]
+DU: Und wo gehen Sie dann?
+LORE: Drüben. Nach Feierabend, mit dem Rad. [p0.3]
+DU: Sieben Kilometer?
+LORE: Hin. [p0.6]
+DU: Jeden Tag?
+LORE: Einunddreißig Jahre. [p0.5]
+LORE: Gestern hab ich das Schlagloch erwischt. [p0.5]
+N: Papa guckt den Bürgermeister an. Der Bürgermeister guckt seine Schuhe an. [p0.4]
+LORE: Und heute früh war der Bäcker so schnell fertig. Da waren zwei Minuten übrig. Ich dachte, das merkt keiner. [p1.0]
+DU: Warum haben Sie nie was gesagt? [p0.4]
+LORE: Ich wollte mich nicht vordrängeln. [p1.4]
+
+## 15 sekunde
+N: Du rechnest. Vierzehn Kilometer am Tag, einunddreißig Jahre lang. Das ist fast vier Mal um die Erde. [p0.6]
+N: Fürs Klo. [p1.0]
+N: Der Bürgermeister hebt zum ersten Mal seit acht Uhr die Arme. Er nimmt den Hut ab. [p0.5]
+BUERGERMEISTER: Aber der Tag ist voll. Da sind keine drei Minuten mehr drin. [p0.6]
+N: Du rechnest weiter. [p0.6]
+DU: Dann gibt jeder eine Sekunde ab.
+BUERGERMEISTER: Was soll sie denn mit einer Sekunde?
+DU: Jeder eine. [p0.4]
+DU: Das sind acht Minuten. [p1.2]
+N: Papa hebt die Hand. Dann Jule. Dann der Polizist. Dann siehst du vor lauter Händen das Rathaus nicht mehr. [p0.8]
+LORE: Acht Minuten! [p0.4]
+LORE: Was mach ich denn da so lange?
+BECKER: Sitzen. [p0.9]
+
+## 16 stoppuhr
+N: Der Erste in der Schlange ist immer noch der Bürgermeister. Er guckt auf deine Beine.
+BUERGERMEISTER: Geh du. [p0.3]
+N: Lore setzt sich auf ihren Stuhl und gibt dir das Papier.
+DU: Drei Minuten?
+N: Sie drückt auf die Uhr. [p0.4]
+LORE: Zwei neunundfünfzig, junger Mann.
+
+# Titel 1: Was wäre, wenn es nur EIN KLO für die GANZE STADT gäbe?
+# Titel 2: Die GANZE Stadt muss… und das EINZIGE KLO ist seit 6 Stunden BESETZT
+# Titel 3: ALLE stehen draußen. Wer sitzt dann auf dem KLO?
+# Thumbnail: Du in Farbe, mit gekreuzten Beinen und beiden Fäusten an einer Klotür, hinter dir eine endlose graue Schlange quer über den Marktplatz; über der Tür das rote Schild. Text: BESETZT!
