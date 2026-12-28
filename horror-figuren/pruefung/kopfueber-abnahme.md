@@ -1,6 +1,6 @@
 # Kopfüber im Vorgarten: Abnahme
 
-Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: neuer Anfang, zwei Kürzungen, alle Bilder neu gerechnet, geprüft nach der Fehlerliste mit 90 Nummern.
+Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), vierte Fassung vom 28.12.: Hände und Haut verbessert (720 Bilder neu), Lorenz schreit beim Hochziehen, geprüft nach der Fehlerliste mit 100 Nummern. Vorher und nachher: `kopfueber-vergleich.jpg`.
 
 **Zeiten:** Alle Zeiten in dieser Datei zählen am ungekürzten Bau (125,6 s). Im fertigen Film ab 8,2 s 1,5 s abziehen, ab 31,5 s 2,5 s.
 
@@ -10,7 +10,7 @@ Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: ne
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
 | 56 | gut | 0–3, 5–9, 122–125,6 s | Gesicht im ersten Bild, zwei stumme Strecken gekürzt, Schluss 3 s nach dem stärksten Schreck |
-| 57 | gut | alle Untertitel, alle Schnitte | Hände, Handy und Zahlen frei, Unterkante über 80 %, Spitze −1,7 dBTP, 14 und 23 Minuten stimmen mit dem Ton überein |
+| 57 | gut | alle Untertitel, alle Schnitte | Hände, Handy und Zahlen frei, Unterkante über 80 %, Spitze −1,6 dBTP, 14 und 23 Minuten stimmen mit dem Ton überein |
 | 59 | gut | ganzer Film | nichts Grobes, drei kleine Punkte (siehe Schwächen) |
 | 64, 71, 75, 89 | gut | 53–54, 60–65, 88–95 s | Glas, Klinke, Riegel und Handy werden gefasst |
 | 67 | Ausnahme | 100,6–103 s | der Nachahmer spricht mit der Stimme von Lorenz, so verlangt es die Geschichte |
@@ -21,6 +21,17 @@ Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: ne
 | 85 | gut | alle Sätze, 121,8–122,5 s | jeder Satz ganz; leiser Raumton in der letzten Stille |
 | 87, 88, 90 | gut | 0–5, 34–49, 117–121 s | Haare über der Kleidung, Füße und Hände stehen im Schnee |
 | 58, 60–63, 65, 66, 70, 72, 73, 76–80, 82–84, 86 | kommt nicht vor oder gilt für neue Filme | | |
+
+## Neu geprüft: Nr. 92 bis 100
+| Nr | Ergebnis | Geprüft bei | Anmerkung |
+|---|---|---|---|
+| 92 | behoben | alle Bilder der Leitstelle, 114–115,3 s | Frau in der Leitstelle: natürliche Haut ohne harte Flecken, Gesicht und Hände gleich; Lorenz im Nachtlicht nicht mehr orange |
+| 93 | behoben | 95,3–97,2 · 122,5–125,6 s | vordere Hand liegt mit fünf Fingern außen am Kopf; Hände an der Scheibe ganz zu sehen |
+| 95 | gut | alle Sätze | |
+| 96 | mit Schwäche | 54,3 · 60,2 s | zwei Schnitte lassen ein Stück Weg weg, bleibt so |
+| 99 | behoben | 95,5–97,2 s | Lorenz schreit, strampelt und hält sich an ihren Handgelenken fest |
+| 100 | behoben | 122,5–125,6 s | Haare gehen nicht mehr durch die Hand |
+| 94, 97, 98 | kommt nicht vor | | |
 
 ## Hände und Arme
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
@@ -90,7 +101,7 @@ Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: ne
 |---|---|---|---|
 | 40 | gut | 37–120 s | Prüfung bestanden |
 | 41 | gut | 67,1 · 95,3 · 122,5 s | +5,7 · +6,8 · +10,7 dB, davor 1,7 · 1,0 · 0,6 s Stille |
-| 42 | gut | 42 Geräusche | mittlerer Versatz 1 ms, größter 22 ms |
+| 42 | gut | 42 Geräusche | mittlerer Versatz 1 ms, größter 3 ms |
 | 43 | gut | ganzer Film | Mitschrift des fertigen Films, jedes Wort erkannt. „Moment.“ (39,9 s) war vorn abgeschnitten und ist repariert |
 | 44 | gut | | nur vorhandene Aufnahmen, drei verschiedene Stimmen |
 
@@ -110,7 +121,7 @@ Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: ne
 | 47 | gut | | das alte Video vorher ganz angesehen, Ablauf und Sätze danach gebaut |
 
 ## Messwerte
-−14,8 LUFS, Spitze −1,7 dBTP, 1080 × 1920, 30 Bilder je Sekunde, 75 MB. Schreckton +5,7 · +6,8 · +10,7 dB, Herz bestanden, 42 von 42 Geräuschen, Mitschrift jedes Wort erkannt.
+−14,7 LUFS, Spitze −1,6 dBTP, 1080 × 1920, 30 Bilder je Sekunde, 75 MB. Schreckton +5,7 · +6,8 · +10,7 dB, Herz bestanden, 42 von 42 Geräuschen, Mitschrift jedes Wort erkannt.
 
 ## Schwächen, die geblieben sind
 - 57,6–59 s: Die Haare der Frau an der Decke hängen im Vordergrund zum Teil vor dem Gesicht von Lorenz (Prüfer, klein).
@@ -120,5 +131,7 @@ Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: ne
 - Bei der Frau in der Leitstelle schauen Hose und Hemd am Saum hervor (77,7–81 und 100,5–103 s).
 - Zwei Schnitte lassen ein Stück Weg weg: 54,3 s (vom Glas in den Flur) und 60,2 s (letzter Meter zur Hintertür).
 - Der Schlafanzug wirkt je nach Licht anders: am Fenster beige, in der Küche blau.
+- 95,3–97,2 s: Von der hinteren Hand an seinem Kopf sieht man nur den Handrücken, die Finger liegen verdeckt an der Stirn.
+- Der Schrei von Lorenz (95,5–97,2 s) ist nur gemessen: ob die Klangfarbe zu seiner Stimme passt, muss ein Mensch hören.
 - Niemand hat den Film mit Ohren gehört, der Ton ist nur gemessen und mitgeschrieben.
 - Der Tänzer steht bei 5,1–6,7 s teils hinter dem Fensterrahmen.
