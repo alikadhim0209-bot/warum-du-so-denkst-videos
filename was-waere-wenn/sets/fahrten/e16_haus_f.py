@@ -74,10 +74,23 @@ if ANSICHT == 'v' and any('k05_' in w for w in sys.argv):
         _K(1.72, -1.78, .6, .55, .52, 5, zeichen=2); _K(1.7, -1.8, .52, .48, .42, -9, .52, c='#d3a56a', zeichen=1); bau(lambda: _koffer('#d9a03a', .56), 1.7, -1.78, .94, 14); bau(lambda: _koffer('#3f8f86', .5), 1.7, -1.78, 1.145, -6)
         # flach auf dem Boden, unter .35 (steht in 06 bis 11 unter der Bildkante)
         bau(lambda: _koffer('#8a3f3a', .62, .17), -.32, -1.86, 0, 24); bau(lambda: _koffer('#d9a03a', .5, .15), -.3, -1.84, .175, 6); _K(-1.02, -1.78, .5, .42, .3, -16, offen=True, c='#c08a52'); _K(.3, -3.2, .44, .36, .26, 14, c='#d3a56a', zeichen=0); _K(.16, -2.5, .4, .34, .28, -20, zeichen=1)
+        # Fahrrad quer im Gang, Sessel in der Luecke, Ski flach ueber den Boden: es bleibt nur ein Spalt fuer Mama
+        from e10_g1hilfe import fahrrad as _rad
+        bau(lambda: _rad('#d9483f'), 1.35, -3.5, .01, 7)
+        def _sessel():
+            c, d = mat('#5f8f7a', .95, noise=.15, noise_scale=30, bump=.2), mat('#4c7563', .95, noise=.15, noise_scale=30)
+            box(0, 0, .1, .82, .74, .22, d, .05); box(0, -.05, .3, .5, .6, .16, c, .06); box(0, .3, .26, .8, .2, .68, c, .08)
+            for s in (-1, 1):
+                box(s * .34, -.02, .22, .17, .7, .4, c, .07)
+                for t in (-1, 1):
+                    cyl(s * .32, t * .28, 0, .03, .11, mat('#6b4326', .5), seg=16)
+        bau(_sessel, 1.3, -2.72, 0, -24)
+        for _i, _c in enumerate(('#2f8f86', '#e8a23c')):
+            bau(lambda: (box(0, 0, 0, 1.75, .075, .022, mat(_c, .35), .008), box(.05, 0, .022, .28, .07, .05, '#2a2d3f', .012)), .62 + .06 * _i, -1.98 - .11 * _i, .012, -9 + 6 * _i)
     _mein = [o for o in bpy.data.objects if o not in _vorher and o.type != 'LIGHT']
     for o in gruppen('boot'):
         o.hide_render = True
-    _F('k05_voll', *zug((-.08, -.2, 1.34), (.02, -3.0, .84), (-.16, -.42, 1.32), (-.16, -3.0, .88), 19, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .72, -2.35)])
+    _F('k05_voll', *zug((-.08, -.2, 1.34), (.02, -3.0, .84), (-.16, -.42, 1.32), (-.16, -3.0, .88), 19, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .6, -2.3)])
     _F('k05_papa', *zug((-.3, -.7, 1.34), (-1.0, -2.95, 1.2), (-.4, -.95, 1.34), (-1.0, -2.95, 1.23), 24, 2), puppen=[P(PA, -1.02, -2.98)])
     _F('k05_dir', *zug((.72, -.3, 1.4), (-.3, -2.6, 1.14), (.64, -.42, 1.39), (-.33, -2.6, 1.15), 23, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .4, -1.9)])
     for o in gruppen('boot'):

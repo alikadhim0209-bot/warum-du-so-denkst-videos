@@ -652,7 +652,7 @@ def koffer(c, b=.62):
 
 
 def geruempel(halb):
-    """g1 verschwindet zuerst (in h weg), g2 bleibt bis zuletzt."""
+    """g1 verschwindet zuerst (in h weg), g2 bleibt bis zuletzt. Ohne Skischuhe: die malt Kapitel 03 selbst (-.92, 2.78), danach stehen sie oben im Flur."""
     def K(x, y, w, d, h, rot=0, z=ZB, **k):
         bau(lambda: karton(w, d, h, **k), x, y, z, rot)
     q = random.Random(21)
@@ -661,7 +661,7 @@ def geruempel(halb):
             K(-1.05, 6.95, .55, .45, .42, 8, zeichen=0); K(-1.08, 6.98, .45, .4, .34, -12, ZB + .42, c='#d2a068', zeichen=1); K(-1.75, 7.05, .6, .5, .5, 3)
             bau(schlitten, .98, 7.33, ZB, -4, kipp=(-5, 0)); bau(schlauchboot, -1.15, 5.75, ZB, 24); bau(stehlampe, 1.55, 6.55, ZB)
             K(1.6, 4.35, .5, .42, .4, 14, offen=True, c='#c08a52'); K(2.3, 4.45, .55, .5, .5, -6); K(2.28, 4.45, .46, .4, .34, 9, ZB + .5, c='#d2a068', zeichen=2)
-            bau(skischuhe, -.92, 2.78, ZB, 28); bau(ski, -1.9, 1.2, ZB, 180)
+            bau(ski, -1.9, 1.2, ZB, 180)
             K(-2.3, 4.2, .4, .36, .3, 5, ZB + .752, c='#d2a068'); K(-1.55, 3.72, .45, .4, .36, -22, zeichen=1)
             bau(lambda: koffer('#4f7f8f'), 1.25, 5.95, ZB, 200); bau(lambda: koffer('#a8502f', .5), 1.28, 5.96, ZB + .2, 185)
     with grp('g2'):
