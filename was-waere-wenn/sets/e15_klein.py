@@ -999,10 +999,10 @@ def feuerzimmer(v):
 
 def flur_oben():
     """Stueck Flur hinter der offenen Zimmertuer: Wand, Bild, Kommode, warme Lampe."""
-    w = tapete('#d9d2bb', '#c6c8b4', .2, '#a8523f', .2); kiste(0, 1.55, 0, 3.4, .1, 2.55, w, 0); leiste('x', -1.7, 1.7, 1.5, -1)
-    for s in (-1, 1):
+    w = tapete('#d9d2bb', '#c6c8b4', .2, '#a8523f', .2); kiste(.4, 1.55, 0, 2.7, .1, 2.55, w, 0); leiste('x', -.95, 1.7, 1.5, -1)
+    for s in (-.56, 1):
         kiste(s * 1.7, .85, 0, .1, 1.5, 2.55, w, 0)
-    bretter(-1.7, 1.7, .12, 1.5, 'x', '#b5793f', .15, seed=3); licht_durch([kiste(0, .8, 2.55, 3.4, 1.5, .1, '#f4efe4', 0)]); box(0, .85, 0, 3.2, .7, .012, flausch('#3f6a72', '#2c4c54'), .004)
+    bretter(-.95, 1.7, .12, 1.5, 'x', '#b5793f', .15, seed=3); licht_durch([kiste(.38, .8, 2.55, 2.7, 1.5, .1, '#f4efe4', 0)]); box(.38, .85, 0, 2.5, .7, .012, flausch('#3f6a72', '#2c4c54'), .004)
     bau(lambda: fotokinder(.42, .34, 0), -.12, 1.5, 1.35); bau(lambda: bild(0, 0, 0, .3, .24, 2), .38, 1.5, 1.45); point(0, .8, 2.3, 26, '#ffd9a0', .15)
     # Gelaender der Treppe nach unten
     m = anstrich('#f6ecd8'); [cyl(.75 + i * .12, .35, 0, .013, .85, m, seg=10) for i in range(6)]; tube([(.7, .35, .87), (1.6, .35, .87)], .028, holz_('#8f5a30', 'x'))
@@ -1270,7 +1270,7 @@ def cockpit(v):
         bau(lambda: anzeige(.2, .26, 'motor', 4), -.0, 0, .17); [bau(lambda: rundinstrument(.036, 20 + i), -.06 + .12 * (i % 2), 0, .06 + .0 * i) for i in range(2)]
     bau(panel, 0, .74, .5, 0, 1, PK)
     o = box(0, .76, .985, 1.92, .26, .035, mat('#23262b', .95, noise=.2, noise_scale=30, bump=.2), .016); bau(lambda: knopffeld(1.1, .085, 61, .034, .5), 0, .635, .955, 0, 1, (-8, 0))
-    prism([(x * .95, (y - .0) * .95) for x, y, z in CS_U[1:4]] + [(.95, .66), (-.95, .66)], .03, dk, (0, 0, .985), (90, 0, 0)).location.z = .985
+    prism([(x * .96, -y * .96) for x, y, z in CS_U[1:4]] + [(.95, -.66), (-.95, -.66)], .03, dk, (0, 0, .985), (90, 0, 0))
     # Mittelkonsole mit Schubhebeln
     box(0, .2, 0, .36, 1.0, .52, anstrich('#59636a', .5, .3, .6, '#b9bec4'), .02); bau(lambda: knopffeld(.32, .42, 71, .036, .35), 0, -.28, .528, 0, 1, (-88, 0)); bau(lambda: knopffeld(.32, .22, 72, .036, .35), 0, .43, .535, 0, 1, (-72, 0))
     for i in range(4):

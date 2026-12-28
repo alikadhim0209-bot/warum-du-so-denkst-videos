@@ -71,5 +71,7 @@ elif A == 'haustuer':
     # wie gegen, weitwinkliger: Schuessel ganz im Bild, auch wenn DU sich streckt
     _F('d_gegen', *zug((.16, .42, .9), (-.02, -1.6, .68), (.09, .22, .84), (-.02, -1.6, .67), 23, 2), puppen=[P(DU, 0, -1.76, 0, 'sitz')], ohne=gruppen('tuer', 'klappe', 'h'))
 elif A == 'feuerzimmer':
+    # d_schrift: DUs Blick steil hinunter auf den Schreibplatz, nur Tischplatte im Bild
+    _F('d_schrift', *zug((-.6, -.98, 1.36), (-.6, -1.32, .7), (-.62, -1.0, 1.32), (-.62, -1.32, .7), 40, 2))
     # DU am Schreibtisch mit ganzem Kopf
     _F('d_tisch', *zug((.52, -3.05, 1.4), (-.5, -.9, .96), (.3, -2.75, 1.34), (-.53, -.9, .97), 28, 2), puppen=[P(DU, -.62, -.72, .435, 'sitz')])
