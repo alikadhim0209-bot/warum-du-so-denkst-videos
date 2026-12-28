@@ -30,7 +30,7 @@ module.exports = (S0, T) => {
   S(4, K, { ...fk('zaehler'), off: -.1 }, k => { k.weg([.1, .4, 'lin']); k.hand(1.4); G.platte(k, .8); G.herz(k, .85, .55); G.nebel(k); G.fliesen(k, 4, .1, .2); const l = k.w('Du'); H.baby(k, { welt: [[0, 0, 3.28, Z], [l, 0, 3.28, Z], [k.d, 0, 3.4, Z, 'an']], blick: 90, pose: [[0, 'haelt'], [l, 'krabbelt']], emo: 'happy', look: [.4, -.4] }); ballon(k); });
   // 4b "krabbelst los": tief am Boden vor ihm: Haende patschen auf uns zu, das Hemd schleift, die Augen haengen am Ballon ueber uns
   // 5a ... in der Luft haengt die Schnur ins Bild
-  S([4, 'krabbelst'], K, fk('krabbel'), k => { k.weg([0, 1, 'lin']); k.hand(2.6); G.platte(k, .8); G.herz(k, .85, .5); k.sfx('krabbeln', .1, .7, { dauer: k.d }); H.baby(k, { welt: [[0, .02, 3.4, Z], [k.d, .06, 4.05, Z, 'lin']], blick: 90, emo: [[0, 'happy'], [.7, 'laugh']], look: [0, -.8] }); });
+  S([4, 'krabbelst'], K, fk('krabbel'), k => { k.weg([0, 1, 'lin']); k.hand(2.6); G.platte(k, .8); G.herz(k, .85, .5); k.sfx('krabbeln', .1, .7, { dauer: k.d }); H.baby(k, { armhinten: 1, welt: [[0, .02, 3.4, Z], [k.d, .06, 4.05, Z, 'lin']], blick: 90, emo: [[0, 'happy'], [.7, 'laugh']], look: [0, -.8] }); });
   // 5b "Kind?" Vom Boden die Treppe hinauf: ganz oben die helle Tuer, Omas Schatten, eine Hand am Rahmen
   S([5, 0], K, { ...fk('hoch'), off: -.35 }, k => { k.weg([0, .8, 'sanft']); k.hand(1.6); G.platte(k, .9); k.sfx('raum', 0, .3, { was: 'r_keller' }); A(k, 'omaf70', [0, -.32, 0], { blick: 88, emo: 'worried', look: [.1, .7], greif: { L: [.43, .02, 1.05] }, arms: { L: [.3, .4, 'grip', 0, 'front'], R: [.14, .9, 'relax'] }, lean: 5, amb: [.42, .36, .46] }); });
 };
