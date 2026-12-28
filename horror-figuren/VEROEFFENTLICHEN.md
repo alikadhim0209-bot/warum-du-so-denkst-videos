@@ -46,3 +46,9 @@ Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Sh
 - Kennzeichnung als KI-Inhalt überall einschalten, „nicht für Kinder“, öffentlich.
 - Erster Kommentar kurz, mit einer echten Frage zur Geschichte.
 - Jeden fertigen Film vorher im zentralen Chat schicken.
+
+## Speicher für fertige Videos (seit 28.12.)
+- Alle neuen fertigen Videos und Titelbilder kommen in `alikadhim0209-bot/fertige-videos`, Ordner `horror-stories` (öffentlich, vorher `add_repo` mit push).
+- Jeder Chat auf eigenem Zweig, nur geprüfte Endfassungen, höchstens 95 MB je Datei. Nichts löschen, nichts umschreiben.
+- Link immer mit ganzem Commit: `https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/<ganzer Commit>/horror-stories/<Datei>`, danach die Größe prüfen.
+- Alte Videos und Links bleiben, wo sie sind. Programm, Texte und Proben bleiben in diesem Repo.
