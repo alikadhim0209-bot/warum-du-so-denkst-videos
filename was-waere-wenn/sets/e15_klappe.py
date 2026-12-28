@@ -117,6 +117,7 @@ def draussen():
             if ya > 1: G.setdefault('hinten', [])
             o = A.roh(np.stack([X, Y, Z], -1).reshape(-1, 3), Fq, A.punktfarbe(rough=.95, noise=.35, scale=1.5, bump=.6, bscale=7), 4, 'hang', True)
             if ya > 1: G['hinten'].append(o)
+            if xa == .72: G.setdefault('vorn', []).append(o)             # Boeschung rechts vor der Tuer: stand sonst in der Totalen im Bild
             xx = X.ravel(); g = A.misch(A.hexf(gras[0]), A.hexf(gras[1]), np.clip(.5 + A.fbm(xx * .7, Y.ravel() * .7, 5), 0, 1)); A.farbe(o, A.misch(g, A.hexf('#8a8478' if NEU else '#5f6166'), (xx < -6.2) * .9))
         A.halme(2600, lambda r, n: (r.uniform(-6, -2.4, n), r.uniform(-6, 9, n)), hoehe, gras, h=(.08, .22), je=4)
         # Weite: Wiesen und Baumreihen, damit unter dem Horizont kein Himmel steht

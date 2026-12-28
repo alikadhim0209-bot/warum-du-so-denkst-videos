@@ -32,7 +32,7 @@ module.exports = (S, T) => {
     W.rad(k, X); opa(k, [[0, .75, 2.9], [.6, .95, y - .02, 'out']], { ...G, blick: [[0, 130], [.5, 176]], freq: 3, lean: [[0, 0], [.15, -12], [.7, 4], [1.1, 0]], greif: { L: r.punkt(-24), R: r.punkt(12) }, look: [-.3, .2] });
   });
   // 4  "Das ist jetzt nicht gut, oder?" Beide halten das Rad wie ein Tablett. DU sieht zu Opa hoch, Opa aufs Rad · neu: ein Tropfen Rost faellt
-  const halten = (k, o = {}) => { aussen(k); W.stumpf(k, { bruch: 1 }); const X = { mitte: [0, 2.35, .92 + .006 * Math.sin(k.t * 2.4)], dreh: 58, schief: 78 }, pt = (g, y = 0) => { const a = g * Math.PI / 180, s = 78 * Math.PI / 180; return [Math.cos(a) * .55, 2.35 - Math.sin(a) * .55 * Math.sin(s), X.mitte[2] + Math.sin(a) * .55 * Math.cos(s)]; }; W.rad(k, X); return pt; };
+  const halten = (k, o = {}) => { aussen(k); W.stumpf(k, { bruch: 1 }); const X = { mitte: [0, 2.35, .72 + .006 * Math.sin(k.t * 2.4)], dreh: 58, schief: 78 }, pt = (g, y = 0) => { const a = g * Math.PI / 180, s = 78 * Math.PI / 180; return [Math.cos(a) * .55, 2.35 - Math.sin(a) * .55 * Math.sin(s), X.mitte[2] + Math.sin(a) * .55 * Math.cos(s)]; }; W.rad(k, X); return pt; };
   S(2, KL, I('kreis'), k => {
     k.weg([.44, .52, 'lin']); k.hand(1.8); raum(k, .26); const r = halten(k); k.sfx('tropfen', .9, .35);
     opa(k, [.78, 2.62], { blick: 205, arms: 'ruetteln', greif: { L: r(28), R: r(-10) }, emo: 'deadpan', look: [-.2, .8] }); du(k, [-.72, 2.6], { blick: -28, kopf: [[0, 0], [.35, 0], [.75, 22]], arms: 'ruetteln', greif: { L: r(190), R: r(214) }, emo: [[0, 'deadpan'], [1.2, 'worried']], look: [[0, .2, .7], [.45, .2, .7], [.65, .5, -.4]] });
@@ -40,9 +40,9 @@ module.exports = (S, T) => {
   // 5  "Nein." Opa allein, trocken. Danach nur ein Blinzeln
   S(3, KL, I('kreis', { lead: .08 }), k => { k.weg([.66, .7, 'lin']); k.hand(1.2); k.cam([1010, 500, 1.14]); raum(k, .24); const r = halten(k); opa(k, [.62, 2.6], { zu: [-.7, 2.0], kopf: 8, arms: 'ruetteln', greif: { L: r(28), R: r(-10) }, emo: 'deadpan', look: [[0, 0, .6], [.3, -.3, .3], [.75, -.3, .3], [.95, .1, .75]] }); });
   // 6  Fuenf Finger passen genau zwischen Wasser und Rot · Hand quer unter den Strich · neu: Wasser beruehrt den kleinen Finger · welle
-  S(4, KL, I('flussfenster'), k => {
+  S(4, KL, I('pegel'), k => {
     k.weg([.35, .85, 'lin']); k.hand(2.2); raum(k, .36); k.sfx('welle', .7, .45, { dumpf: .6 }); aussen(k, { schwall: .03 });
-    du(k, [1.6, 2.98], { blick: -38, kopf: 8, arms: [[0, 'down'], [.1, { L: [.3, .1, 'open', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { welt: [1.95, 2.4, 1.09], k: [[0, 0], [.45, 1]] } }, look: [.6, .3], emo: [[0, 'worried'], [1.0, 'scared']] });
+    du(k, [1.62, 2.94], { blick: -50, kopf: 4, arms: [[0, 'down'], [.1, { L: [.3, .1, 'flach', 0, 'front'], R: [.12, .9, 'relax'] }]], greif: { L: { welt: [1.98, 2.36, 1.1], k: [[0, 0], [.45, 1]] } }, look: [.6, .3], emo: [[0, 'worried'], [1.0, 'scared']] });
   });
   // 7  Die Wand: erst ein duenner Strahl, DU haelt ihn mit der Handflaeche zu, sofort kommen zwei neue · Boden wird nass · wasserstrahl
   S([4, 'Unter'], KL, I('leckalle'), k => {
@@ -78,7 +78,7 @@ module.exports = (S, T) => {
   // 12  Waehlscheibe bildfuellend: Finger dreht, sie schnurrt zurueck · waehlscheibe
   S(7, KL, I('telefon', { off: -.1 }), k => {
     k.weg([.9, 1, 'lin']); k.hand(1.6); raum(k, .2); k.sfx('waehlscheibe', .05, .9); const d = k.kf([[.05, 0], [.5, 165, 'io'], [k.d, 40, 'lin']]), a = (-60 + Math.min(165, d)) * Math.PI / 180; k.draw(c => { c.fillStyle = 'rgba(26,20,36,.55)'; c.fillRect(0, 0, 1920, 1080); });
-    k.draw(c => { c.translate(960, 560); c.scale(4.7, 4.7); P.draw(c, 'e15_wahl', { dreh: d }, k.t); if (k.t < .55) { const x = Math.cos(a) * 63, y = Math.sin(a) * 63; c.translate(x, y); c.rotate(.5); shape(c, k2 => { k2.moveTo(-11, 4); k2.quadraticCurveTo(-13, -12, 0, -13); k2.quadraticCurveTo(13, -12, 12, 4); k2.lineTo(19, 260); k2.lineTo(-15, 260); k2.closePath(); }, '#efb98a', { lw: 4, shW: 8 }); shape(c, k2 => { k2.moveTo(-6, -2); k2.quadraticCurveTo(0, -13, 7, -2); k2.quadraticCurveTo(0, 4, -6, -2); }, '#fbdcc0', { lw: 2.5, sh: false }); } });
+    k.draw(c => { c.translate(960, 560); c.scale(4.7, 4.7); P.draw(c, 'e15_wahl', { dreh: d }, k.t); if (k.t < .55) { const x = Math.cos(a) * 63, y = Math.sin(a) * 63; c.translate(x, y); c.rotate(.5); shape(c, k2 => { k2.moveTo(-11, 4); k2.quadraticCurveTo(-13, -12, 0, -13); k2.quadraticCurveTo(13, -12, 12, 4); k2.lineTo(15, 78); k2.lineTo(-15, 78); k2.closePath(); }, '#efb98a', { lw: 4, shW: 8 }); shape(c, k2 => { k2.moveTo(-6, -2); k2.quadraticCurveTo(0, -13, 7, -2); k2.quadraticCurveTo(0, 4, -6, -2); }, '#fbdcc0', { lw: 2.5, sh: false }); shape(c, T.smooth([[-20, 66], [22, 62], [58, 74], [66, 112], [48, 146], [-6, 150], [-28, 118]]), '#efb98a', { lw: 4, shW: 9 }); for (const [x0, y0] of [[26, 70], [42, 78], [54, 92]]) line(c, [[x0, y0], [x0 - 14, y0 + 30]], 3, 'rgba(120,64,40,.7)'); shape(c, T.smooth([[-26, 96], [-10, 82], [14, 92], [12, 108], [-14, 116]]), '#efb98a', { lw: 4, sh: false }); shape(c, T.poly([[-4, 146], [56, 134], [130, 330], [40, 340]]), '#2f3a5e', { lw: 4, shW: 10 }); line(c, [[2, 160], [62, 148]], 10, '#e9f0b8'); } });
   });
   // 13  Die Stadt: ein Fenster nach dem anderen geht an, ueberall klingelt es
   S([7, 'alle'], 'e15_damm_d', { fahrt: 'e15_damm_d_lichter' }, k => {
@@ -89,7 +89,7 @@ module.exports = (S, T) => {
   // 14  DU sagt nichts, sieht uns an und wartet, Hoerer am Ohr; hinten stopft Opa den Strahl mit dem Stiefel, der naechste trifft ihn im Gesicht
   S(8, KL, I('telefon'), k => {
     k.weg([.2, .75, 'lin']); k.hand(1.8); raum(k, .26); strahl(k, 0, .4); k.mood('m_spannung'); aussen(k); W.stumpf(k, { bruch: 1 }); lehnt(k); const s = 1.0, g = 1.9; W.boden(k, .016); W.leck(k, 0, { kraft: .9 }); W.leck(k, 1, { kraft: .9 }); W.leck(k, 2, { kraft: 1, zu: k.t > s ? 1 : 0 });
-    opa(k, [1.24, 2.92], { blick: 8, kopf: [[g + .5, 0], [g + .9, -50]], legs: [[0, 'stand'], [s - .4, 'sitkick'], [s - .39, 'stand']], arms: [[0, 'down'], [s - .3, 'balance'], [g + .1, 'face']], lean: [[s - .4, 0], [s, -10], [g, -10], [g + .15, -18], [g + .6, -8]], emo: [[0, 'determined'], [s, 'proud'], [g, 'shocked'], [g + .5, 'deadpan']] });
+    opa(k, [1.46, 2.98], { blick: 4, kopf: [[g + .5, 0], [g + .9, -50]], legs: [[0, 'stand'], [s - .4, 'high'], [g + .5, 'high'], [g + .9, 'stand']], arms: [[0, 'down'], [s - .3, 'balance'], [g + .1, 'face']], lean: [[s - .4, 0], [s, -10], [g, -10], [g + .15, -18], [g + .6, -8]], emo: [[0, 'determined'], [s, 'proud'], [g, 'shocked'], [g + .5, 'deadpan']] });
     if (k.t > g) W.leck(k, 0, { ort: [2, 2.86, 1.44], t0: g - .1, kraft: .5, boden: 1.2 }); if (k.t > g) k.draw(c => { for (let i = 0; i < 18; i++) { const u = ((k.t - g) * 2.6 + rnd(i)) % 1, p = k.p3(1.44 - .5 * u * (rnd(i + 2) - .2), 2.86, 1.36 + .5 * u * (rnd(i + 4) - .3) - 1.2 * u * u); c.globalAlpha = .85 * (1 - u) * clamp(1.6 - (k.t - g) * .8); c.fillStyle = '#d8f1f8'; c.beginPath(); c.arc(p.x, p.y, p.ppm * .012, 0, 7); c.fill(); } });
     du(k, TEL, { zu: [-.2, -.6], kopf: 0, arms: 'phoneL', greif: ohr, hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: [[0, 'deadpan'], [1.6, 'neutral'], [2.3, 'worried']], look: [[0, 0, 0], [g + .1, 0, 0], [g + .3, .9, 0], [g + .8, 0, 0]] });
   });
