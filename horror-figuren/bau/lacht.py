@@ -120,11 +120,14 @@ def oberteil(f, farbe, rand, arm=.62, ab=.15, tief=.62, unten=-.95, mu=None, fal
             if unterarm: a, b = f.g(s + 'ForeArm'), f.g(s + 'Hand'); u = (V - a) @ (b - a)/((b - a) @ (b - a)); o &= ~((u > unterarm) & region(f, s + 'ForeArm', s + 'Hand', ab=.4) & li)
             else: a, b = f.g(s + 'Arm'), f.g(s + 'ForeArm'); u = (V - a) @ (b - a)/((b - a) @ (b - a)); o &= ~((u > arm) & region(f, 'Arm', 'ForeArm', *(('Shoulder',) if arm < 0 else ()), ab=.5) & li)
         h = np.linalg.norm((V - f.g('Neck'))*[1, .85 if arm > 0 else .62, 1], axis=1); return o & (h > tief)
-    f.huelle(maske, ab, farbe, falten=falten*.6, glatt=9, mu=mu); t = f.teile['kleidung'][-1]; t.kante = .55; glatt_brust(f, t); t.V = t.V + t.N*[1, 0, 1]*(.22*np.clip((hy - .15 - t.V[:, 1])/.35, 0, 1)*(np.abs(t.V[:, 0]) < 2.2))[:, None]; f.weg -= set(np.where(np.linalg.norm((f.V - f.g('Neck'))*[1, .85 if arm > 0 else .62, 1], axis=1) < tief + .42)[0].tolist()); saum_glatt(f, t)
+    f.huelle(maske, ab, farbe, falten=falten*.6, glatt=9, mu=mu); t = f.teile['kleidung'][-1]; t.kante = .55; glatt_brust(f, t); t.V = t.V + t.N*[1, 0, 1]*(.22*np.clip((hy - .15 - t.V[:, 1])/.35, 0, 1)*(np.abs(t.V[:, 0]) < 2.2))[:, None]; f.weg -= set(np.where(np.linalg.norm((f.V - f.g('Neck'))*[1, .85 if arm > 0 else .62, 1], axis=1) < tief + .27)[0].tolist()); saum_glatt(f, t)
     if arm > 0 and not unterarm:   # kurzer Aermel faellt locker um den Arm: zum Saum hin weiter, dann schaut beim Heben keine Haut durch
         for sg, q in ((1, 'Left'), (-1, 'Right')):
             A, B = f.g(q + 'Arm'), f.g(q + 'ForeArm'); d = B - A; u = (t.V - A) @ d/(d @ d); rad = t.V - A - u[:, None]*d; l = np.linalg.norm(rad, axis=1, keepdims=True); g = np.clip((u - .12)/(arm - .12), 0, 1)*(np.sign(t.V[:, 0]) == sg)*(l[:, 0] < 1.3); t.V = t.V + rad/np.maximum(l, 1e-6)*(.17*g*g*(3 - 2*g))[:, None]
         t.N = normalen(t.V, t.T)
+    # Haut unter und dicht am Stoff bewegt sich genau wie der Stoff: nichts sticht am Kragen durch
+    from scipy.spatial import cKDTree
+    d, i = cKDTree(t.V).query(f.V, k=4); w = 1/(d + .02)**2; w /= w.sum(1, keepdims=True); k = np.clip((.42 - d[:, 0])/.20, 0, 1); k = (k*k*(3 - 2*k)*(f.W0[:, f.names.index('mixamorig:Head')] < .3)*(~region(f, 'Hand', 'ForeArm', ab=.3)))[:, None]; f.W = f.W*(1 - k) + k*(t.W[i]*w[..., None]).sum(1)
     saumring(f, t, rand); return t
 def glatt_brust(f, t, sig=.30):
     """Stoff faellt glatt ueber die Brust, nichts zeichnet sich ab: Vorderseite als weich gefilterte Hoehenflaeche."""
@@ -154,7 +157,7 @@ def halsflaeche(f):
         t = (y - a0[1])/(a1[1] - a0[1]); o = np.array([0, y, a0[2] + (a1[2] - a0[2])*np.clip(t, -.3, 1.1)]); d = np.array([np.sin(D(aw)), 0, np.cos(D(aw))]); p = np.cross(d, e2); det = (e1*p).sum(1); det = np.where(abs(det) < 1e-12, 1e-12, det); tv = o - A; u = (tv*p).sum(1)/det; q = np.cross(tv, e1); v = (q @ d)/det; s = (e2*q).sum(1)/det; ok = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (s > .05) & (s < 1.6)
         return (s[ok].min() if ok.any() else np.nan), o, d
     return R
-def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9e2cf', seed=4):
+def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9e2cf', seed=4, hoch=.93, oben=.42):
     """Quer ueber den Hals, breit wie eine Hand. Lippenspalte = feine Linie; Verschiebungen: maul (0..1 offen), hzunge (Zunge drueckt), hzitter.
     Halshaut dahinter kommt in ein eigenes Teil 'halsdeckel' (sichtbar, solange der Mund noch nicht da ist)."""
     from scipy.ndimage import gaussian_filter
@@ -173,7 +176,7 @@ def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9
     # Reihen: (Abstand von der Spalte in dm, Tiefe, Anteil der Oeffnung, Farbe: 0 Haut 1 Lippe 2 Fleisch 3 dunkel)
     RE = [(HO, .0, 0, 0), (.86, 0, 0, 0), (.74, -.001, .02, 0), (.62, -.002, .05, 0), (.51, -.006, .14, 0), (.40, -.012, .27, .04), (.30, -.020, .45, .10), (.215, -.030, .64, .20), (.15, -.040, .82, .38), (.105, -.048, .93, .62), (.066, -.052, 1., .9), (.034, -.044, 1.02, 1), (.012, -.022, 1.02, 1.15), (0, .015, 1., 1.7), (.01, .07, 1.0, 2.1), (.05, .16, 1.0, 2.6), (.12, .28, 1.0, 3), (.14, .40, .95, 3), (.06, .50, .55, 3), (0, .52, 0, 3)]
     alleV = []
-    for sg, tl in ((1, .42), (-1, .58)):   # oben, unten (Unterkiefer geht weiter auf)
+    for sg, tl in ((1, oben), (-1, 1 - oben)):   # oben, unten (Unterkiefer geht weiter auf)
         V = []; M = []; C = []; Mz = []; N0 = []; k = len(RE)
         for j, (ab, ti, an, fa) in enumerate(RE):
             for i, aw in enumerate(AW):
@@ -192,7 +195,7 @@ def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9
     # Zaehne: klein, dicht, ungleich, zwei Reihen hintereinander, jeder steckt im Zahnfleisch; der ganze Kranz geht mit der Lippe auf
     rng = np.random.default_rng(seed); ZB = breit*.93
     def lage(aw, sg, tl, ti, vor=.0): mi = np.interp(aw, AW, mitte); of = np.interp(aw, AW, oe); a_ = P(aw, mi + sg*(.080 + vor), ti); o_ = P(aw, mi + sg*(of*tl*2*.97 + .030 + vor), ti); return a_, o_ - a_
-    for sg, tl in ((1, .42), (-1, .58)):
+    for sg, tl in ((1, oben), (-1, 1 - oben)):
         for rh, (n, l0, ti0) in enumerate(((36, .118, .115), (31, .100, .200))):
             br = rng.uniform(.62, 1.35, n); ka = np.r_[0, np.cumsum(br)]; ka = ka/ka[-1]*2 - 1
             for i in range(n):
@@ -217,7 +220,7 @@ def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9
         f.dazu('halsnass', Teil(V, T, np.clip(np.array(C), 0, 1), gew(V), {'maul': np.array(M)}, N, kante=.10))
     # Speichelfaeden: haften oben und unten an den Zaehnen, werden beim Aufgehen lang und in der Mitte duenn
     for x, x2 in ((-.60, -.44), (-.27, -.33), (.18, .07), (.55, .66)):
-        a0, h0 = lage(x*ZB, 1, .42, .085, -.045); a1, h1 = lage(x2*ZB, -1, .58, .095, -.045); k = 15; m = 6; V = []; M = []; T = []; r0 = rng.uniform(.006, .010)
+        a0, h0 = lage(x*ZB, 1, oben, .085, -.045); a1, h1 = lage(x2*ZB, -1, 1 - oben, .095, -.045); k = 15; m = 6; V = []; M = []; T = []; r0 = rng.uniform(.006, .010)
         for i in range(k):
             t = i/(k - 1); c_ = a0 + (a1 - a0)*t; h_ = h0 + (h1 - h0)*t + np.array([.055*np.sin(np.pi*t)*(1 if x > 0 else -1), 0, .015*np.sin(np.pi*t)]); r = r0*(.38 + .62*abs(2*t - 1)**1.8 + (.55*np.exp(-((t - .42)/.06)**2) if x2 > 0 else 0))
             for j in range(m): z = 2*np.pi*j/m; V.append(c_ + np.array([np.cos(z), 0, np.sin(z)])*r); M.append(h_)
@@ -242,7 +245,7 @@ def halsmund(f, yv=.50, breit=50, auf=.40, lippe='#8d6f72', haut=None, zahn='#e9
     if (N*(V - c)).sum() < 0: T = T[:, ::-1]; N = -N
     f.dazu('halszunge', Teil(V, T, np.clip(np.array(C), 0, 1), gew(np.tile(P(0, y0), (len(V), 1))), {'maul': np.tile([0, -.10*auf/.4, 0], (len(V), 1)), 'hzunge': np.tile([0, .03, .13], (len(V), 1))}, N, kante=.2))
     # Halshaut unter dem Mund herausnehmen und als Deckel ablegen
-    Tk = koerper(); ce = f.V[Tk]; aw = np.degrees(np.arctan2(ce[..., 0], ce[..., 2] - f.g('Neck')[2])); mi = np.interp(aw, AW, mitte); dy = ce[..., 1] - mi; vo_ = (ce[..., 2] > f.g('Neck')[2] - .05).all(1) & (np.abs(aw) < breit + rand - 6).all(1) & (np.abs(dy) < .93).all(1); kern = (np.abs(aw).min(1) < breit + 9) & (np.abs(dy).min(1) < .50); drin = vo_ & (kern | (np.abs(dy) < .66).all(1)) & (f.W0[Tk][:, :, f.names.index('mixamorig:Neck')].max(1) > .02); f.falsch = drin; print('Halsdreiecke herausgenommen', drin.sum(), 'y0', y0, 'Hals', ny, hk)
+    Tk = koerper(); ce = f.V[Tk]; aw = np.degrees(np.arctan2(ce[..., 0], ce[..., 2] - f.g('Neck')[2])); mi = np.interp(aw, AW, mitte); dy = ce[..., 1] - mi; vo_ = (ce[..., 2] > f.g('Neck')[2] - .05).all(1) & (np.abs(aw) < breit + rand - 6).all(1) & (np.abs(dy) < .93).all(1) & (dy < hoch).all(1); kern = (np.abs(aw).min(1) < breit + 9) & (np.abs(dy).min(1) < .50); drin = vo_ & (kern | (np.abs(dy) < .66).all(1)) & (f.W0[Tk][:, :, f.names.index('mixamorig:Neck')].max(1) > .02); f.falsch = drin; print('Halsdreiecke herausgenommen', drin.sum(), 'y0', y0, 'Hals', ny, hk)
     uq, inv = np.unique(Tk[drin], return_inverse=True); f.dazu('halsdeckel', Teil(f.V[uq], inv.reshape(-1, 3), f.hautfarbe[uq], f.W[uq], N=f.Nk[uq], kante=1.)); f.halsmitte = y0
 
 # ================================================================== Du, 29
@@ -254,15 +257,15 @@ def du():
     haut_leben(f, 61, '#e39c84', '#d8ad94', 26, .13); V = base()[0]; C = f.hautfarbe; rng = np.random.default_rng(6); kopf = f.W0[:, f.names.index('mixamorig:Head')]
     frei = 1 - np.exp(-((V[:, 0]/.27)**4 + ((V[:, 1] - 6.605)/.080)**4)); kante = 6.60 + .60*np.clip(np.abs(V[:, 0]) - .28, 0, 1); ba = SK((kante - V[:, 1])/.10)*SK((V[:, 2] - .05)/.4)*kopf*frei; ob = np.exp(-(((np.abs(V[:, 0]) - .14)/.14)**4 + ((V[:, 1] - 6.775)/.045)**4))*(V[:, 2] > 1)*kopf*frei; b = np.clip(ba + ob*.8, 0, 1)*.34; C[:] = C*(1 - b[:, None]) + hexc('#b8875e')*b[:, None]
     for i in range(1100):   # rotblonde Stoppeln, sehr kurz
-        x = rng.uniform(-.68, .68); y = rng.uniform(6.25, 6.92); ax = abs(x)
+        x = rng.uniform(-.68, .68); y = rng.uniform(6.31, 6.92); ax = abs(x)
         if (ax/.29)**4 + ((y - 6.605)/.090)**4 < 1 or ax > np.interp(y, [6.10, 6.3, 6.5, 6.9], [.34, .46, .60, .68]): continue
         if ax < .30 and y > 6.66:
             if not 6.735 < y < 6.82: continue
         elif y > 6.57 + .60*max(0, ax - .28): continue
         f.st.strich([(x, y + .008), (x*1.015, y - .012)], .0075, ['#a06c40', '#8a5a36', '#b98a5a'][i % 3], 3, 'mitte', heben=.006)
     f.striche_gesicht().augen().mund(zahn='#f5f1e6'); kurz(f, '#94643a', 2700, 3, 31, lang=(.34, .5), hoch=.13)
-    halsmund(f, -.14, 40, .30, lippe='#b07a6e')
     hose(f, '#5a6472', ['karo', '#7f8a99', 2.2]); hose_eng(f); oberteil(f, '#6d7440', '#5b6135', arm=.55)
+    halsmund(f, -.14, 40, .30, lippe='#b07a6e', hoch=.22, oben=.12)
     f.fertig(AUS + 'du.glb')
 
 # ================================================================== Lene, 33
