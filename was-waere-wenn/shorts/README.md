@@ -9,6 +9,7 @@ Ein Short ist ein Appetithappen: ein Witz, der allein funktioniert und neugierig
 - Sekunde 0 bis 3: seltsame Lage oder klare Frage. Kein Logo, keine Begrüßung, kein langsamer Aufbau.
 - Muss jemand verstehen, der die Folge nicht kennt.
 - Ende auf der Pointe, danach sofort Schluss. Die Auflösung der Folge nie verraten.
+- **Erstes Bild = ein Gesicht mitten in der stärksten Handlung**, nie Wecker, Knopf, leerer Platz oder Rücken. Beginnt die Szene anders: im Plan `"vorn": [[Filmzeit, Sekunden, Ausschnitt]]` setzen, dann liegt dieses Bild 1 bis 1,5 s über dem Anfang, Ton und Untertitel laufen weiter. Mit den ersten Bildern prüfen, dass kein fremdes Bild aufblitzt.
 - Titel im Bild: zwei kurze Zeilen, macht neugierig, verspricht nichts, was der Clip nicht einlöst.
 - Nie nach einem Abo fragen. Der einzige Hinweis ist „Ganze Folge auf dem Kanal" in den letzten 2,6 Sekunden.
 

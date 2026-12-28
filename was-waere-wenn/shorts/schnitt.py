@@ -9,6 +9,7 @@
 # zusaetzlich fuer lange Clips: "teil":"TEIL 2 VON 6" (kleine Zeile unter dem Titel),
 #    "text_y":1455 = Hoehe der Untertitel (Standard 1340; tiefer laesst bei Nahaufnahmen die Augen frei), "crf":21 = Dateigroesse.
 #    "schnitte":[zeit,...] = je Einstellung eine sehr ruhige Zufahrt, damit nie ein Standbild entsteht.
+#    "vorn":[[zeit,sekunden,x],...] = starkes Gesicht aus dem Film ueber die ersten Sekunden legen (Ton und Untertitel laufen normal weiter).
 import sys, json, re, subprocess, cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import os; H = os.path.dirname(os.path.abspath(__file__)); L = lambda s: ImageFont.truetype(H+'/../fonts/LilitaOne.ttf', s)
@@ -57,8 +58,8 @@ def aussch(F, cx, bw, bh, qh=1080, y0=0, n=1):
     # vergroessern in zwei Schritten: ganzes Raster kubisch auf das Doppelte, dann stufenlos verschieben (sechsmal so schnell wie warpAffine kubisch)
     x0 = max(int(x)-3, 0); x1 = min(int(x+qw)+5, 1920); u = max(int(y0)-3, 0); o = min(int(y0+qh)+5, 1080); G = cv2.resize(F[u:o, x0:x1], None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC); k = bw/qw/2; m = bh/qh/2
     return cv2.warpAffine(G, np.float32([[k, 0, -(x-x0)*2*k+(k-1)/2], [0, m, -(y0-u)*2*m+(m-1)/2]]), (bw, bh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-def bild(F, t):
-    i = max([k for k, q in enumerate(X) if q[0] <= t+.02] or [0]); q = X[i]; n = nah(t)
+def bild(F, t, q=None):
+    i = max([k for k, w in enumerate(X) if w[0] <= t+.02] or [0]); n = nah(t) if q is None else 1+.02*q[2]; q = q or X[i]
     if isinstance(q[1], dict):
         if 'weit' in q[1]:
             q = [q[0], {'breit': q[1]['weit'], 'h': 1080, 'o': 150}]
@@ -69,14 +70,15 @@ def bild(F, t):
             R[o:o+h] = aussch(F, x, VB, h, n=n); return R
         h = VH//2; qh = 1080*.86; R = np.vstack([aussch(F, q[1]['oben'], VB, h, qh, n=n), aussch(F, q[1]['unten'], VB, VH-h, qh, n=n)]); R[h-5:h+5] = LILA[::-1]; return R
     x = q[1]
-    if len(q) > 2: e = X[i+1][0] if i+1 < len(X) else P['teile'][-1][1]; u = min(max((t-q[0])/max(e-q[0], .1), 0), 1); u = u*u*(3-2*u); x += (q[2]-x)*u
+    if len(q) == 2 or q is not X[i]: pass
+    else: e = X[i+1][0] if i+1 < len(X) else P['teile'][-1][1]; u = min(max((t-q[0])/max(e-q[0], .1), 0), 1); u = u*u*(3-2*u); x += (q[2]-x)*u
     return aussch(F, x, VB, VH, n=n)
 D = sum(b-a for a, b in P['teile'])
 BAND = np.empty((1920, 1080, 3), np.uint8); BAND[:] = LILA[::-1]; drauf(BAND, TI, 540, 200 if TE is None else 162)   # Titel nur einmal malen
 if TE is not None: drauf(BAND, TE, 540, 296)
 BAND = BAND[:B0].copy(); cv2.setNumThreads(2)
-def ganz(F, t, rest):
-    R = np.empty((1920, 1080, 3), np.uint8); R[:B0] = BAND; R[B0:] = bild(F, t); R[B0-6:B0] = GELB[::-1]
+def ganz(F, t, rest, q=None):
+    R = np.empty((1920, 1080, 3), np.uint8); R[:B0] = BAND; R[B0:] = bild(F, t, q); R[B0-6:B0] = GELB[::-1]
     for p, q, I in U:
         if p <= t < q:
             s = min(1, .86+.14*(t-p)/.1); drauf(R, I if s >= .995 else cv2.resize(I, None, fx=s, fy=s), 540, P.get('text_y', 1340)); break
@@ -107,11 +109,16 @@ for i, (a, b) in enumerate(P['teile']): fc += f'[1:a]atrim={a}:{b},asetpts=PTS-S
 fc += ''.join(f'[a{i}]' for i in range(n))+f'concat=n={n}:v=0:a=1,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]'
 E = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-', '-i', P['film'], '-filter_complex', fc, '-map', '0:v', '-map', '[a]',
     '-c:v', 'libx264', '-preset', P.get('preset', 'faster'), '-crf', str(P.get('crf', 18)), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', aus], stdin=subprocess.PIPE)
+V = [(t+k/FPS, x, k/FPS) for t, d, x in P.get('vorn', []) for k in range(round(d*FPS))]; vc = cv2.VideoCapture(P['film'])
 g = 0
 for a, b in P['teile']:
     c.set(cv2.CAP_PROP_POS_FRAMES, round(a*FPS))
     for k in range(round((b-a)*FPS)):
         ok, F = c.read()
         if not ok: break
-        E.stdin.write(ganz(F, a+k/FPS, D-g/FPS).tobytes()); g += 1
+        q = None
+        if g < len(V):
+            if V[g][2] == 0: vc.set(cv2.CAP_PROP_POS_FRAMES, round(V[g][0]*FPS))
+            F = vc.read()[1]; q = V[g]
+        E.stdin.write(ganz(F, a+k/FPS, D-g/FPS, q).tobytes()); g += 1
 E.stdin.close(); sys.exit(E.wait())
