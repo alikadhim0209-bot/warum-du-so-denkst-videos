@@ -60,8 +60,8 @@ if V in ('hin', 'her', 'reihe'):
         feld(-6, 6, .5, 5, NAH, kuhle); platt(26, -1.8, 1.8, .6, 2.1, lambda x, y: abs(x + .5) < .6 and y < 1.0)
     if V == 'reihe':                                  # zwei Staengel, 15 cm Luft dazwischen, direkt vor dem Kopf
         with lage(4):
-            ST = [mais_mesh('st%d' % i, [(0, 0)], 505 + i, 5, False, 9) for i in range(2)]
-            for i, x in enumerate((-.505, -.155)): setz(ST[i], x, -.60, -.05, (0, (.014, -.012)[i], (2.6, .5)[i]), 1.06)
+            ST = [mais_mesh('st%d' % i, [(0, 0)], 505 + i, 3, False, 9) for i in range(2)]
+            for i, x in enumerate((-.505, -.155)): setz(ST[i], x, -.60, -.05, (0, (.014, -.012)[i], (.9, 3.6)[i]), 1.06)
     with lage(3):
         for x, y in ((-1.75, -2.2), (1.9, -2.1), (2.15, -1.7), (-2.05, -1.8)): setz(rnd.choice(NAH), x, y, -.25, (rnd.uniform(-.08, .08), rnd.uniform(-.1, .1), rnd.uniform(0, 6.28)), 1)
     with licht('warm'):

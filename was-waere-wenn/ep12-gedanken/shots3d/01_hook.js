@@ -2,7 +2,7 @@
 module.exports = (S, X) => { const H = require('./_h')(X), { gl, mix } = H, { rnd, clamp } = X, KALT = { amb: [.88, .92, 1] };
   // 1 DU zieht am Bein, sieht das Licht, erschrickt · Hand hinten aufgestuetzt, andere am Knie · Licht schwillt an
   S(1, 'maisnacht_a', KALT, k => { const t = k.t, zug = Math.sin(Math.min(1, t / .55) * Math.PI) + .8 * gl(t, .75, .95) * (1 - gl(t, 1.05, 1.3)); k.hand(5); k.shake(.2, .25, 6);
-    H.mais(k, 'her', { kam: [[0, 650, 640, 2.0], [k.d, 610, 610, 2.45, 'lin']], warm: [[0, .55], [k.d, 1.15]], wind: 1.6 }, () => { const e = 1 + .0 * t; H.du(k, 'her', { dy: -4 * zug, dreh: [[0, -14], [.9, -10], [1.35, 26]], kopf: [[0, 4], [.95, 0], [1.3, 12]], lean: -8 - 9 * zug, tilt: 3 * zug, emo: [[0, 'strain'], [1.0, 'scared']], look: [[0, -.3, .9], [.95, -.2, .8], [1.2, .75, -.2]] }); }); k.sfx('stoff', .1, .5); k.sfx('stoehnen', .15, .35); k.sfx('r_nacht', 0, .4); });
+    H.mais(k, 'her', { kam: [[0, 650, 640, 2.0], [k.d, 610, 610, 2.45, 'lin']], warm: [[0, .55], [k.d, 1.15]], wind: 1.6 }, () => { const e = 1 + .0 * t; H.du(k, 'her', { dy: -4 * zug, dreh: [[0, -14], [.9, -10], [1.35, 26]], kopf: [[0, 4], [.95, 0], [1.3, 12]], lean: -8 - 9 * zug, tilt: 3 * zug, emo: [[0, 'strain'], [1.0, 'scared']], look: [[0, -.3, .9], [.95, -.2, .8], [1.2, .75, -.2]] }); }); k.sfx('stoff', .1, .5); k.sfx('stoehnen', .15, .35); });
   // 2 Tele auf die Maschine: Lampen ueber dem Mais, der Mais faellt
   S([1, 'auf'], 'maisnacht_a', KALT, k => { k.hand(4); H.fahrt(k, 150, 262, { zoom: [[0, 2.5], [k.d, 2.9]], mitte: [[0, 960, 400], [k.d, 960, 392]] }); });
   // 3 DU schreit und winkt
