@@ -24,13 +24,14 @@ const ort=W.ort((B,o,b)=>{
   fern([-12.5,0,-4.6],PI/2-.04,{b:7,stock:2,art:'altbau',farbe:'#cfd6c4',laden:1,laeden:true,dachfarbe:'#9c4f3a'});fern([-12.8,0,3.6],PI/2,{b:8.4,stock:2,art:'backstein',farbe:'#b5654a',laden:0,blumen:true,dachfarbe:'#6d4a40'});
   fern([12.0,0,-4.4],-PI/2,{b:7.4,stock:2,art:'altbau',farbe:'#e7cf9c',laden:1,laeden:true,dachfarbe:'#9c4f3a'});fern([12.2,0,4.4],-PI/2,{b:8.4,stock:2,art:'altbau',farbe:'#bcd0d6',laden:3,blumen:true,dachfarbe:'#8f4a38'});
   if(o.rund!==0){fern([-6.8,0,14.2],PI,{b:7.0,stock:2,art:'altbau',farbe:'#e6b7a0',laden:2,laeden:true,blumen:true,dachfarbe:'#a8563c'});fern([.4,0,14.6],PI,{b:7.2,stock:2,art:'altbau',farbe:'#f0dcae',laden:1,laeden:true,blumen:true,dachfarbe:'#9c4f3a'});fern([7.6,0,14.2],PI,{b:7.0,stock:1,art:'altbau',farbe:'#cddac6',laden:3,laeden:true,blumen:true,dachfarbe:'#8f4a38'})}
+  if(o.zu)for(const x of [-4.25,2.1])B.q(.9,9.2,.3,'putz:#c9b48c',[x,0,-12.6]);   // schließt den Spalt zwischen den Häusern
   // Cafétisch mit Schirm vor dem hinteren Haus
   for(const [x,z,f] of [[-4.4,-8.6,'#d9574a'],[2.6,-8.9,'#3f8fa8']]){W.cafetisch(B,{pos:[x,0,z]});W.schirm(B,{pos:[x+.1,0,z-.55],farbe:f,farbe2:'#f6efdf'})}
   return{}},{});
 export function platz(b,o={}){
   b.licht({sonne:SONNE,farbe:'#ffe9c8',staerke:2.7,umgebung:.52,weite:o.weite||6.5,ziel:o.ziel||[-.4,.8,-1.2],weich:4,kante:.30,karte:o.karte||2048});b.aufheller(o.auf??.42,'#ffe6cf');
   W.himmelswelt(b,{art:'tag',sonne:SONNE,licht:false,wolkenArt:'natur',...(o.himmel||{})});b.look('warm',{farbtreu:.75,bloom:.45,...(o.look||{})});
-  const G=ort(b,{licht:false,rund:o.rund,dicht:o.dicht});
+  const G=ort(b,{licht:false,rund:o.rund,dicht:o.dicht,zu:o.zu});
   W.baeume(b,[{art:'linde',hoehe:6.6,saat:3}],[{pos:[-5.4,0,-4.6],s:1},{pos:[4.9,0,-5.2],s:.92},{pos:[6.6,0,5.6],s:1.0},{pos:[-7.2,0,7.4],s:1.05}],{nah:4});
   const w=wasser(b);let schild=null;if(o.rund!==0&&o.schild!==0){const g=new T.Group();b.add(g);schild=marke('die-psyche',{breite:2.0,stil:'emaille',pos:[-5.75,3.22,13.72],rot:[0,PI,0],eltern:g})}
   return{schild,tick(t){G.tick(t);w(t)}}}

@@ -43,7 +43,7 @@ export const dame=(b,o={})=>neu(b,{gesicht:'Frau63',frau:true,alter:62,groesse:1
 export const rucksack=(b,o={})=>neu(b,{gesicht:27,alter:20,graue:0,bart:null,brille:false,groesse:1.80,gewicht:.34,haut:'braun',haar:'kraus',haarfarbe:'#1b1411',auge:'#3a2416',teile:[TT('sneaker','#e9e5da'),TT('jeans','#4a6488'),TT('hoodie','#7a8f52'),TT('rucksack','#c4572e')]},o);
 export const stud=(b,i,o={})=>neu(b,[
  {gesicht:52,frau:true,alter:21,graue:0,brille:false,groesse:1.66,gewicht:.36,haut:'bronze',haar:'naturlang',haarfarbe:'#231713',auge:'#46301e',lippenfarbe:'#a9554c',teile:[TT('sneaker','#efece4'),TT('jeans','#3d4c66'),TT('pullover','#1fb3ae')]},
- {gesicht:24,alter:22,graue:0,bart:null,brille:false,groesse:1.78,gewicht:.34,haut:'hell',haar:'strubbel',haarfarbe:'#7a5230',auge:'#5c7a86',teile:[TT('sneaker','#efece4'),TT('jeans','#5a6a80'),TT('hoodie','#f2c12e')]},
+ {gesicht:24,alter:22,graue:0,bart:null,brille:false,groesse:1.78,gewicht:.34,haut:'#d9a27e',haar:'tolle',haarfarbe:'#4a2f1d',brauenfarbe:'#3a2416',brauen:8,auge:'#5c7a86',teile:[TT('sneaker','#efece4'),TT('jeans','#5a6a80'),TT('hoodie','#f2c12e')]},
  {gesicht:61,frau:true,alter:20,graue:0,brille:false,groesse:1.64,gewicht:.40,haut:'dunkel',haar:'dutt',haarfarbe:'#17100d',auge:'#33211a',lippenfarbe:'#9c4b48',teile:[TT('sneaker','#efece4'),TT('jeans','#2f3848'),TT('pullover','#ee86ac')]}][i],o);
 // ---------- Ausdrücke
 const R=(n,r,o={})=>registriereAusdruck(n+'63',{r,rot:.08,blinz:.6,unruhe:.25,...o});

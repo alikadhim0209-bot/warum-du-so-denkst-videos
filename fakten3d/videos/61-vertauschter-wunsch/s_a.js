@@ -47,7 +47,7 @@ const omatopf=S('5_omatopf',4,b=>{const r=F.fest(b,{wanne:false}),gg=gaeste(b),O
     steh(O,OX+.06,OZ+.075,-.10,t+2,{beugen:.65,neigen:.02,drehen:-.10,kopf:[-.13,0,.05],tief:.04});flach(O,'l',V(.60,TH+.006,-.14),{finger:V(-.25,-.1,1).normalize(),flaeche:V(0,-1,0),ellbogen:O._r_(.8,.1,-.7)},.12);
     const Z=r.schleife.localToWorld(V(.060,.030,-.008));kuppe(O,'r',Z.clone().add(V(.10,.07,-.04).multiplyScalar(1-k)),{finger:V(-.62,-.42,.66).normalize(),flaeche:V(-.35,-.85,-.35).normalize(),ellbogen:O._r_(-.75,.15,-.5)});
     O.schauFolge(t,[[0,V(.1,1.0,.1),.55],[.8,V(.2,1.0,.8),.75,.3],[T2+.4,V(.12,.85,.25),.6,.25]]);mf(O,t,[[0,'schalk61',1.1],[T2+1.0,'zwinkern',.8,.2]]);gg(t,{blick:V(0,1.1,0)});
-    kamBahn(b,t,[[0,[.055,.835,.40],[.115,1.045,0],50],[T2-.25,[.050,.832,.43],[.125,1.045,0],50],[T2+.45,[-.10,.95,.84],[.165,1.045,-.05],51],[b.dauer,[-.11,.96,.81],[.17,1.045,-.05],51]],{wackeln:.0012});b.fokus(t<T2?V(.1,.99,.1):V(.12,.95,.2),{blende:.012})}});
+    kamBahn(b,t,[[0,[.085,.834,.214],[.118,1.075,.045],60],[T2-.0601,[.078,.834,.216],[.122,1.075,.040],60],[T2-.06,[-.085,.945,.89],[.16,1.045,-.05],51],[T2+.45,[-.10,.95,.84],[.165,1.045,-.05],51],[b.dauer,[-.11,.96,.81],[.17,1.045,-.05],51]],{wackeln:.0012});b.fokus(t<T2-.06?V(.1,1.0,.1):V(.12,.95,.2),{blende:.012})}});
 // ---------- Aber halt: Pfeffer muss kosten
 const halt=S('6_kosten',5,b=>{const r=F.fest(b,{wanne:false}),gg=gaeste(b),O=L.oma(b),P=L.pfeffer(b),tu=D.tuch(b),lo=D.loeffel(b,{last:'rosa'}),A=b.zeit(6,'Pfeffer')-.06,K=b.zeit(6,'kosten'),W=O.teile.schuerze;const X=V(TX,PY+TPH-.022,RT);
   return t=>{r.tick(t+14);const zu=s1(t,.05,.55);

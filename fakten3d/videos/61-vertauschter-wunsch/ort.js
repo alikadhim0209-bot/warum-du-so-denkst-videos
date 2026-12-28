@@ -24,11 +24,13 @@ export const handAmRand=(O,r,a,o={})=>{const P=RAND(r,a).add(V(0,.008,0));flach(
 export const NIES=.26;
 export function nieserPose(P,tu,z){const hol=s1(z,-1.15,-.05)*(1-s1(z,NIES-.05,NIES+.03)),zuck=z<0?.5+.5*sin(z*9.5):0,h=s1(z,NIES-.05,NIES+.05),nach=h*exp(-Math.max(0,z-NIES)*1.5),z2=.12*exp(-(((z-1.35)/.10)**2))+.05*exp(-(((z-2.0)/.09)**2));
   steh(P,PX,PZ,.10,z+5,{beugen:.06-.17*hol-.03*zuck*hol+.46*nach+z2+.06*h,kopf:[-.20*hol-.05*zuck*hol+.30*nach+z2*1.5+.08*h,0,.03*sin(z*2)],tief:.02+.05*nach,drehen:.05});
-  const {vor,li,auf}=achsen(P),C=auge(P).addScaledVector(vor,.030),hoch=s1(z,-1.35,-.35);// Tuch wandert vom Bauch vor die Augen
-  const Cu=P._p(0,1.18,.27),Z=Cu.lerp(C,hoch),q=.03*exp(-Math.max(0,z-NIES)*5)*h;const LL=Z.clone().addScaledVector(li,.128+q).addScaledVector(auf,.012),RR=Z.clone().addScaledVector(li,-.128-q).addScaledVector(auf,.012);
-  for(const [n,p,s] of [['l',LL,1],['r',RR,-1]])kneif(P,n,p,{finger:V(0,0,0).addScaledVector(auf,.80).addScaledVector(li,-s*.35).addScaledVector(vor,.10).normalize(),flaeche:li.clone().multiplyScalar(-s).addScaledVector(vor,-.45).normalize(),ellbogen:P._r_(s*.75,-.9,-.05)},{});
-  const puff=.13*s1(z,NIES-.02,NIES+.05)*exp(-Math.max(0,z-NIES)*4.2)+.012*sin(z*13)*exp(-Math.max(0,z-NIES)*1.2)*h-.018*hol*(.5+.5*zuck);tu.gesicht(LL,RR,vor,{h:.285,bauch:.062,puff,t:z,auf});
-  mf(P,z+4,[[0,z<NIES?'nase61':'niesen',1]])}
+  // Tuch in der rechten Faust: vom Bauch bis knapp unter den offenen Mund, beim Niesen fest vor Nase und Mund. Die Augen bleiben frei
+  const {vor,li,auf}=achsen(P),hoch=s1(z,-1.35,-.35),ran=s1(z,NIES-.10,NIES+.02),M=mund(P),zu=M.clone().addScaledVector(vor,.040).addScaledVector(auf,-.050),off=M.clone().addScaledVector(vor,.085).addScaledVector(auf,-.185).addScaledVector(li,-.020);
+  const G=P._p(-.10,1.12,.27).lerp(off,hoch).lerp(zu,ran).add(P._r_(-.10*sin(PI*hoch),0,.05*sin(PI*hoch)));
+  const puff=1.0*s1(z,NIES-.02,NIES+.04)*exp(-Math.max(0,z-NIES)*6);tu.bausch(G,{auf,vor,t:z,puff});faust(P,G,{li,auf,vor});haengt(P,'l',{vor:.14+.10*h*exp(-Math.max(0,z-NIES)*2)});
+  mf(P,z+4,[[0,'kribbel61',1],[4-1.42,'nase61',1,.28],[4-.16,'kniff61',1,.12],[4+NIES+.42,'schnief61',1,.25],[4+1.22,'kniff61',.9,.12],[4+1.55,'schnief61',1,.2],[4+1.88,'kniff61',.8,.12],[4+2.2,'schnief61',1,.25]])}
+// rechte Faust um den gerafften Hals des Tuchs
+export const faust=(P,G,{li,auf,vor})=>umfass(P,'r',G,{achse:auf,flaeche:li.clone().multiplyScalar(.80).addScaledVector(vor,-.60),ellbogen:P._r_(-.75,-1,.05)},{r:.016,f:.72,dau:.55,A:.074});
 // Blütenstaub um den Strauß: schwebt vor dem Nieser zur Nase, wird dann fortgeblasen
 export function pollen(b,n=120){const f=b.teilchen(n,'punkt',(i,t)=>{const z=b._z??t,a=i*2.4,q=Math.sqrt(zufall(i,1)),h=zufall(i,2),ru=V(F.KRUG[0]+cos(a+z*.25)*.17*q+.10*h,1.16+.36*h+.02*sin(z*1.3+i),.02+sin(a)*.15*q-.16*h),u=Math.max(0,z-NIES),k=1-exp(-u*3.2),d=V(.25+.75*(zufall(i,3)-.35),.10+.75*(zufall(i,4)-.35),.9+.5*zufall(i,5)).multiplyScalar(.75*k);ru.add(d);ru.y-=.05*u*u;const al=.85*clamp((z+2.2)/.6)*(1-s1(u,1.4,2.8));if(al<=.01)return null;return{p:[ru.x,ru.y,ru.z],s:.0028+.0030*zufall(i,6),a:al,c:[1,.80,.22]}},{boden:null});return z=>{b._z=z}}
 // Festbühne mit Oma, Pfeffer, Gästen

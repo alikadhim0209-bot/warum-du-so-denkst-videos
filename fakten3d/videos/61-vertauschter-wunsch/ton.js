@@ -39,4 +39,4 @@ export default[{ende:.015,ab:0},
   k('alltag-tasse_ab',63.72,.24),k('alltag-stoff_wolle',64.4,.18),
   k('alltag-stoff_jacke_2',65.25,.20),k('neu-einatmen_schreck_frau',65.98,.30),k('effekt-boing',67.35,.24,{tempo:.8}),
   k('neu-drehteller_langsam',69.15,.44),k('alltag-stoff_jacke_3',70.45,.24),k('effekt-applause',71.0,.18,{dauer:1.3,raus:.6}),k('effekt-squeak',71.0,.12,{tempo:1.2}),
-  k('neu-platte_schieben',71.72,.20,{dauer:.62,raus:.15}),k('neu-krug_holz',72.34,.22,{dauer:.4,raus:.2}),k('alltag-stoff_jacke',73.05,.22),k('alltag-einatmen_nase',73.74,.36)];
+  k('alltag-stoff_jacke_3',72.45,.18),k('neu-krug_holz',72.90,.24,{dauer:.4,raus:.2}),k('alltag-stoff_jacke',73.35,.20),k('alltag-einatmen_nase',73.42,.34,{von:.5})];

@@ -9,14 +9,14 @@ const tuer=S('0_tuer',null,b=>{const f=ersteTuer(b,{worte:b.worte(0).slice(0,2)}
   return t=>{f(t+Q0,t);b.fokus(f.G,{blende:.0035});h(t);mess(b,f.z.t.zeichen,t,'0 Tür')}});
 
 // ---------- Unter der Tür: Turnschuhe gehen mit, Stiefel bleiben stehen
-const schuhe=S('1_schuhe',0,b=>{const r=P.platz(b,{rund:0}),z=tuerZug(b),G=L.gustav(b),A=L.fremdA(b),B=L.fremdB(b);
-  return t=>{r.tick(t+2);const q=1.02+t*1.02;z(q);z.t.position.y+=.075;const e=E(q);
+const schuhe=S('1_schuhe',0,b=>{const r=P.platz(b,{rund:0}),z=tuerZug(b),G=L.gustav(b),A=L.fremdA(b),B=L.fremdB(b),H=L.hutmann(b),Z=D.zeitung(b);
+  return t=>{r.tick(t+2);bankgast(b,H,t+7.5,Z);const q=1.02+t*1.02;z(q);z.t.position.y+=.075;const e=E(q);
     steh(G,GX-.12,GZ-.05,yawZu(GX,GZ,SX,SZ)+.1,t,{});G.fuss('r',G._p(-.12,0,.10),{spitze:-.26*Math.max(0,sin(t*2*PI*1.9)),drehung:.2});
     // A: steht schon nach links gewandt und geht mit der Tür
     const T0=.50,s=Math.max(0,weg(t,[[T0,0],[T0+.35,.75],[3.2,1.25]])),mi=()=>{A.position.set(.02,0,-.78);A.rotation.set(0,-PI/2,0);A.updateMatrixWorld(true);A.stehen(t);A.updateMatrixWorld(true)};if(t<T0)mi();else misch(A,mi,()=>geht(A,.02-s,-.78,-PI/2,s,{laenge:.55}),s1(t,T0,T0+.22));
     // B: kommt mit der Tür, bleibt stehen, dreht sich nach vorn
     const T1=1.05,sb=Math.max(0,(T1-t))*.62,bx=.30+sb,bz=-.62-.0*sb;const gb=()=>geht(B,bx,bz,-PI/2,-sb,{laenge:.55}),st=()=>{steh(B,.30,bz,-PI/2+(PI/2-.12)*s1(t,T1+.05,T1+.5),t)};if(t<T1-.18)gb();else misch(B,gb,st,s1(t,T1-.18,T1+.08));
-    b.kamera([.70-.08*t,.115+.01*t,2.05-.05*t],[.06,-.02+.03*t,-.35],30,{t,wackeln:.002});b.fokus(V(.2,.1,-.5),{blende:.004})}},'Zwei');
+    b.kamera([.62-.07*t,.075,1.74-.05*t],[.05,.148+.006*t,-.35],34,{t,wackeln:.002});b.fokus(V(.2,.1,-.5),{blende:.004})}},'Zwei');
 // ---------- Ein anderer Mann
 const anderer=S('2_anderer',1,b=>{const f=ersteTuerB(b),T1=b.zeit(1,'anderer');return t=>{const u=s1(t,T1-.25,T1+.55);f(t);b.kamera([lerp(KA[0].x,.52,u),1.68,lerp(KA[0].z,1.35,u)],[lerp(KA[1].x,.06,u),lerp(1.5,1.60,u),lerp(-.52,-1,u)],lerp(KA[2],38,u),{t,wackeln:.0015});b.fokus(f.B,{blende:.0025})}});
 function ersteTuerB(b){const r=P.platz(b,{rund:0}),z=tuerZug(b),G=L.gustav(b),B=L.fremdB(b),H=L.hutmann(b),Z=D.zeitung(b),pl=D.plan(b);D.tasche(b,G);const f=t=>{r.tick(t+4);z(2.42+t*1.05);const u=1-s1(t,.35,1.0);gustavZeigt(G,t+6,u,{blick:u>.5?null:V(SX,1.72,SZ)});if(u<=.5)G.schauFolge(t,[[0,V(-2.6,1.58,2.0),1],[.5,V(SX,1.74,SZ),.95,.35]]);mf(G,t+6,[[0,'eifrig63',1]]);

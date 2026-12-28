@@ -34,7 +34,7 @@ const undp=S('14_undpfeffer',18,b=>{const r=F.fest(b,{wanne:false}),gg=gaeste(b)
   return t=>{r.tick(t+40);steh(P,PX,PZ,.15,t+3,{beugen:.06,kopf:[.05,0,0]});haengt(P,'r');pfefferLoeffel(P,lo,0,{heb:.12,brust:[.05,1.30,.36]});P.schau(lo.position.clone(),1);mf(P,t,[[0,'streng61',1.1]]);
     steh(O,OX+.003*sin(t*33),OZ,-.10,.3,{beugen:-.03,kopf:[-.05,0,.006*sin(t*30)]});haengt(O,'l');haengt(O,'r');O.schau(lo.position.clone(),.7);mf(O,t,[[0,'backen61',1.3]]);L.glut(O,1);be(.25);gg(t,{blick:auge(P),starr:.6});
     const lage=z=>{const e=1-exp(-Math.max(0,z)*13);return[[lerp(1.5,.07,e),1.38,1.46],[lerp(2.6,.07,e),1.17,-.4],45]},q=lage(t);b.kamera(q[0],q[1],q[2],{t,wackeln:.002});if(t<.28)wisch(b,t,lage);else b._wisch=null;b.fokus(P,{blende:.008});mess(b,W,t,'14 Schürze')}});
-const klein=S('15_klein',19,b=>{const r=F.fest(b,{wanne:false}),gg=gaeste(b),O=L.oma(b),P=L.pfeffer(b),lo=D.loeffel(b,{last:'rosa'}),W=O.teile.schuerze,be=O6.beschlag(O),M1=b.zeit(20),M2=b.zeit(21),M3=b.zeit(22),GE=b.zeit(22,'gewählt'),X=V(TX,PY+TPH-.016,RT);
+const klein=S('15_klein',19,b=>{const r=F.fest(b,{wanne:false}),gg=gaeste(b),O=L.oma(b,{druckHoch:.024}),P=L.pfeffer(b),lo=D.loeffel(b,{last:'rosa'}),W=O.teile.schuerze,be=O6.beschlag(O),M1=b.zeit(20),M2=b.zeit(21),M3=b.zeit(22),GE=b.zeit(22,'gewählt'),X=V(TX,PY+TPH-.016,RT);
   return t=>{r.tick(t+41);const E=s1(t,-.05,.2)*(1-s1(t,.95,1.15)),ta=s1(t,.98,1.18)*(1-s1(t,1.24,1.42)),u=s1(t,1.32,1.55)*(1-s1(t,2.02,2.30)),au=s1(t,M2-.02,M2+.28)*(1-s1(t,M3+.15,M3+.5)),ku=s1(t,M3+.45,M3+.85);
     lo.zeigLast(t>1.2&&t<1.75);
     steh(P,PX,PZ,.12+.12*ta,t+3,{beugen:.02+.20*ta-.05*au,neigen:.03*sin(t*7)*au,kopf:[-.06*E-.08*au,0,.05*sin(t*6)*au]});
