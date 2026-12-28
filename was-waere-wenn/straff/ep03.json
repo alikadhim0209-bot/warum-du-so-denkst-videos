@@ -1,0 +1,141 @@
+{
+ "crf": 18,
+ "preset": "fast",
+ "ep": "ep03-nein-verboten",
+ "film": "<fertiger Film>",
+ "build": "build/ep03-nein-verboten",
+ "neu": "build/ep03-kurz",
+ "raus": [
+  "hook.6",
+  "hook.13-14",
+  "regel.5-11",
+  "tafel.1:0-1",
+  "tafel.10",
+  "tafel.15-17",
+  "zuhause.3-7",
+  "zahnarzt",
+  "schule",
+  "kuchen.4-7",
+  "antwort.3",
+  "kuchen.13:3-16",
+  "kuchen.15-17",
+  "post",
+  "spiel.2",
+  "spiel.8-10",
+  "ohren",
+  "schild",
+  "fest.3:0-6",
+  "seile.7",
+  "draussen.3",
+  "boden.5-11",
+  "sonntag"
+ ],
+ "folge": [
+  "hook",
+  "regel",
+  "kuchen",
+  "tafel",
+  "zuhause",
+  "muetze",
+  "spiel",
+  "frage",
+  "fest",
+  "seile",
+  "drinnen",
+  "draussen",
+  "klettern",
+  "punkt",
+  "antwort",
+  "hin",
+  "boden",
+  "handstand"
+ ],
+ "kapitel": [
+  [
+   "hook.1",
+   "Hältst du mal kurz?"
+  ],
+  [
+   "regel.1",
+   "Die Glocke"
+  ],
+  [
+   "kuchen.1",
+   "Noch ein Stück Kuchen?"
+  ],
+  [
+   "tafel.1",
+   "Was auf der Tafel steht"
+  ],
+  [
+   "muetze.1",
+   "Die Mütze"
+  ],
+  [
+   "spiel.1",
+   "In beiden Toren"
+  ],
+  [
+   "frage.1",
+   "Die eine Frage"
+  ],
+  [
+   "fest.1",
+   "Das größte Ja der Welt"
+  ],
+  [
+   "seile.1",
+   "Zwölf Seile"
+  ],
+  [
+   "drinnen.1",
+   "Alle drin?"
+  ],
+  [
+   "draussen.1",
+   "Allein auf dem Platz"
+  ],
+  [
+   "klettern.1",
+   "Fünf Meter hoch"
+  ],
+  [
+   "punkt.1",
+   "Das letzte Wort"
+  ],
+  [
+   "antwort.1",
+   "Die Antwort"
+  ],
+  [
+   "hin.1",
+   "Das zwölfte Seil"
+  ],
+  [
+   "handstand.1",
+   "Der Handstand"
+  ]
+ ],
+ "vorn": [
+  [
+   906.0,
+   51
+  ]
+ ],
+ "klang": [
+  [
+   0.05,
+   905.96
+  ],
+  [
+   0.1,
+   903.94
+  ]
+ ],
+ "klang_weg": [
+  [
+   0,
+   1.7
+  ]
+ ]
+}

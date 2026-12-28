@@ -1,0 +1,137 @@
+{
+ "crf": 18,
+ "preset": "fast",
+ "ep": "ep04-strasse",
+ "film": "<fertiger Film>",
+ "build": "build/ep04-strasse",
+ "neu": "build/ep04-kurz",
+ "raus": [
+  "sechs",
+  "putzplan.8-13",
+  "jule",
+  "klassenfahrt",
+  "schnee.7-12",
+  "gurke",
+  "baeckerei",
+  "gewitter.5-8",
+  "schere.7",
+  "fenster.1:13-19",
+  "epilog.1:20-49"
+ ],
+ "kapitel": [
+  [
+   "hook.1",
+   "Zwölf nach drei"
+  ],
+  [
+   "teppich.1",
+   "Schwarze Füße"
+  ],
+  [
+   "laterne.1",
+   "Die Laterne mit Pulli"
+  ],
+  [
+   "petersen.1",
+   "Der Leuchtturmwärter"
+  ],
+  [
+   "wecken.1",
+   "Regel eins: nicht wecken"
+  ],
+  [
+   "putzplan.1",
+   "Der Putzplan"
+  ],
+  [
+   "schnee.1",
+   "Ein sehr großer Dachs"
+  ],
+  [
+   "gewitter.1",
+   "Das Gewitter"
+  ],
+  [
+   "schere.1",
+   "Schnipp"
+  ],
+  [
+   "birne.1",
+   "Morgen, ja?"
+  ],
+  [
+   "streit.1",
+   "Keinen Kuchen mehr"
+  ],
+  [
+   "wach.1",
+   "Wach"
+  ],
+  [
+   "fenster.1",
+   "Donnerstag Petersen"
+  ],
+  [
+   "kakao.1",
+   "Da bist du ja"
+  ],
+  [
+   "bling.1",
+   "Bling"
+  ],
+  [
+   "frage.1",
+   "Zwei mal drei"
+  ],
+  [
+   "papier.1",
+   "Papier"
+  ],
+  [
+   "koffer.1",
+   "Der Koffer"
+  ],
+  [
+   "epilog.1",
+   "Sechs Wochen später"
+  ]
+ ],
+ "vorn": [
+  [
+   204.8333,
+   76
+  ],
+  [
+   0,
+   84
+  ]
+ ],
+ "klang": [
+  [
+   0,
+   204.82
+  ],
+  [
+   0.06,
+   204.88
+  ],
+  [
+   0.2,
+   205.02
+  ],
+  [
+   3.05,
+   0.5
+  ],
+  [
+   4.05,
+   1.5
+  ]
+ ],
+ "klang_weg": [
+  [
+   0,
+   5
+  ]
+ ]
+}

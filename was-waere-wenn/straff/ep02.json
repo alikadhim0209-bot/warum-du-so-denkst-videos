@@ -1,0 +1,106 @@
+{
+ "ep": "ep02-lautstaerke",
+ "film": "<fertiger Film>",
+ "build": "build/ep02-lautstaerke",
+ "neu": "build/ep02-kurz",
+ "raus": [
+  "kueche.12-15",
+  "pelin.7-10",
+  "startschuss.4-8",
+  "katzen",
+  "null.8-10",
+  "schornstein.5"
+ ],
+ "kapitel": [
+  [
+   "hook.1",
+   "Der Keks in der Mathearbeit"
+  ],
+  [
+   "wecker.1",
+   "Der Radiowecker"
+  ],
+  [
+   "kueche.1",
+   "Einmal am Tag darfst du drehen"
+  ],
+  [
+   "fluestern.1",
+   "Dreimal Oslo"
+  ],
+  [
+   "abendbrot.1",
+   "Tante Irmi und die Lampe"
+  ],
+  [
+   "pelin.1",
+   "Pelin will zehn Prozent"
+  ],
+  [
+   "startschuss.1",
+   "Schnarchen mit 140 Dezibel"
+  ],
+  [
+   "reiher.1",
+   "Der Reiher"
+  ],
+  [
+   "null.1",
+   "Eingesperrt bei null"
+  ],
+  [
+   "hecke.1",
+   "Herr Quast hinter der Hecke"
+  ],
+  [
+   "auftrag.1",
+   "Achtzig Meter Schornstein"
+  ],
+  [
+   "kopfhoerer.1",
+   "Morgen geht's nicht"
+  ],
+  [
+   "schornstein.1",
+   "Zweihundert"
+  ],
+  [
+   "karten.1",
+   "Entschuldigung ist nicht dabei"
+  ],
+  [
+   "nacht.1",
+   "Die Nacht vor der Null"
+  ],
+  [
+   "schweigeangeln.1",
+   "Das Schweigeangeln"
+  ],
+  [
+   "schwan.1",
+   "Nummer sieben"
+  ],
+  [
+   "winken.1",
+   "Alle winken zurück"
+  ],
+  [
+   "irmi.1",
+   "Guck mich an"
+  ],
+  [
+   "auswerfen.1",
+   "Auswerfen!"
+  ],
+  [
+   "ufer.1",
+   "Am Ufer"
+  ],
+  [
+   "epilog.1",
+   "Zwei Becher"
+  ]
+ ],
+ "crf": 18,
+ "preset": "fast"
+}
