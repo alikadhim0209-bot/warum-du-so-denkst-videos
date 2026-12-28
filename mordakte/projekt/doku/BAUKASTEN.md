@@ -103,3 +103,10 @@ Gemeinsam haben die vier Treffer:
 Nicht nachmachen: KI-Gesichter echter Menschen im Vorschaubild, Verdächtige mit intimen Details, geschützte Musik.
 **Neue Fälle deshalb so auswählen:** modern, eine klare Hauptperson, freie echte Aufnahmen vorhanden (z. B. Notrufe und Bodycam von US-Behörden, Lizenz je Datei prüfen). Alte Rätsel nur noch dazwischen.
 Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` (Foto als halbe Bildfläche mit weichem Rand) und `unten` (dunkler Verlauf unten).
+
+## Hinweise aus den Zuschauerkurven (28.12.2026, von der Videozentrale weitergegeben, nicht direkt von Ali)
+- Djatlow lang: 91 % bei 0:09, 54 % bei 0:26, 36 % bei 0:52, danach fast gerade. Der Verlust liegt am Anfang: langes Zelt-Standbild, 20 s Schrift auf Grau, Titelkarte. Wenige Zuschauer, Gründe nur wahrscheinlich.
+- Neue lange Filme: in den ersten 60 s keine Schrift auf leerem Grund, Titel nur kurz über einer Szene, nach dem Anfang nicht dasselbe noch einmal erzählen.
+- Cooper kurz: Verlust bei Sekunde 4 bis 11 (Erklärung nach dem Haken) und in den letzten 5 Sekunden (Schlusskarte, 60 auf 36 %).
+- Neue Fälle: mit einem wenig bekannten, belegten Detail anfangen; Beweis = echtes Dokument mit Quelle. Ruhig bleiben.
+- Schlusskarte bei Shorts weglassen: nur, wenn Ali das direkt erlaubt (seine Regel in CLAUDE.md verlangt sie).
