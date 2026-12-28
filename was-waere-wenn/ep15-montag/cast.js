@@ -103,7 +103,7 @@ const HELM = (c, vorn, i) => { if (!i.sp.helm) return; const u = cl(+i.sp.rutsch
   const q = rand.map(r => P3(...r)).filter(Boolean); if (q.length < 8) return; shape(c, poly(q), n > .05 ? `rgb(${Math.round(255 - 34 * n)},${Math.round(253 - 38 * n)},${Math.round(244 - 34 * n)})` : '#fffdf4', { lw: 6, sh: false });
   for (const d of [-1, 1]) { const L = []; for (let a = 0; a <= 12; a++) { const r = P3(mix(-B + 6, B - 6, a / 12), M + d * (H - 7)); if (r) L.push(r); } if (L.length > 1) line(c, L, 3, 'rgba(216,120,110,.55)'); } // feiner Rand der Serviette
   if (n > .2) for (const [x, yy, r] of [[-52, -8, 17], [30, 12, 22], [66, -16, 13]]) { const a = P3(x, M + yy); if (a) { c.beginPath(); c.ellipse(a[0], a[1], r * n * 1.5, r * n, 0, 0, 7); c.fillStyle = 'rgba(120,140,170,.16)'; c.fill(); } }
-  maleSchrift(c, 8, n, (x, yy) => P3(x, M + yy * 1.12), 6.4);
+  maleSchrift(c, 8, n, (x, yy) => Math.cos(x / 152 + i.w * D) < .34 ? null : P3(x, M + yy * 1.12), 6.4); // am Rand der Woelbung keine zusammengeschobenen Buchstaben
   for (const [x, yy, w] of [[-B, M - H, -.7], [B, M - H, .7], [-B, M + H, .7], [B, M + H, -.7]]) { const a = P3(x, yy); if (!a) continue; c.save(); c.translate(...a); c.rotate(w); c.fillStyle = 'rgba(236,222,170,.85)'; c.fillRect(-17, -7, 34, 14); c.strokeStyle = 'rgba(150,130,80,.7)'; c.lineWidth = 2.5; c.strokeRect(-17, -7, 34, 14); c.restore(); } };
 // Salatschuessel als Helm (03): helles Holz-Gruen, rutscht ueber die Augen
 const SCHUESSEL = (c, vorn, i) => { if (!i.sp.schuessel) return; const u = cl(+i.sp.rutsch || 0), f = '#8ec5b4'; c.translate(i.s * 4, mix(-8, 74, u)); c.rotate(mix(-.05, .09, u)); if (!vorn) { shape(c, ell(0, -56, 182, 34), shade(f, -.3), { shW: 0 }); return; }

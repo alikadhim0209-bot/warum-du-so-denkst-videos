@@ -221,12 +221,15 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
     def f():
         himmel(0, weit + 14, 60, 24, H_, {'r': .95, 't': 1.05, 'g': .95}[zeit], -3)
         k = K('nass'); p = _pos(k); w = k.rampe(k.rauschen(.9, 5), (.42, 1.), (.56, 0.)) if zeit != 't' else None
-        k.b.inputs['Base Color'].default_value = rgb('#4f5359' if zeit != 't' else '#8a8783'); _bump(k, k.rauschen(60, 3), .3, .004)
-        if w: k.l(k.r('ADD', k.r('MULTIPLY', k.r('SUBTRACT', 1., w), .4), .05), k.b.inputs['Roughness'])
+        k.b.inputs['Base Color'].default_value = rgb('#666a6f' if zeit != 't' else '#8a8783'); _bump(k, k.rauschen(60, 3), .3, .004)
+        if w: k.l(k.r('ADD', k.r('MULTIPLY', k.r('SUBTRACT', 1., w), .3), .22), k.b.inputs['Roughness'])
         kiste(0, weit / 2 + 5, boden - .1, 40, weit + 14, .1, k.m, 0)
         g = fliesen(.4, .3, '#9a938a', '#8b857d', '#5f5a55', .5, .5 if zeit != 't' else .85)
-        for q in (1.0, weit - .8):
+        for q in (1.0, weit - .8) if weit < 12 else (4.3, weit - 5.2):
             kiste(0, q, boden, 40, 1.6, .1, g, .01)
+        if weit >= 12:                                                    # Vorgaerten mit Hecke und Baeumen auf beiden Seiten
+            ra = flausch('#6f9a4e', '#4f7a38', 9, .1); kiste(0, 1.75, boden, 40, 3.3, .07, ra, 0); kiste(0, weit - 2.2, boden, 40, 4.4, .07, ra, 0)
+            bau(lambda: (bl.hedge(-9, 3.1, 9, 3.1, .75, .5, '#4f8a44'), bl.hedge(-19, weit - 4.1, 19, weit - 4.1, .7, .5, '#5a8f4a'), [bl.tree(x_, weit - 2.3, h_, c_) for x_, h_, c_ in ((-15.5, 4.2, '#5f9a44'), (-7.6, 3.6, '#7aa84a'), (-1.4, 3.1, '#5f9a44'), (6.4, 4.0, '#4f8a44'), (13., 3.4, '#7aa84a'))]), 0, 0, boden)
         u = -13. if weit < 12 else -20.; GL = {'r': .8, 't': .95, 'g': .8}[zeit]
         cols = ['#d9b98a', '#b8c4b4', '#d8a88c', '#c9c2b0', '#c98f7a', '#a9b8c4', '#e0cfa8']; r.shuffle(cols); i = 0
         while u < (13 if weit < 12 else 20):

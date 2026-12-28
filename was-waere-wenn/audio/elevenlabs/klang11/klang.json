@@ -856,5 +856,95 @@
   "dateien": [
    "teig_hart.mp3"
   ]
+ },
+ "wasserhahn": {
+  "art": "l",
+  "dateien": [
+   "wasserhahn.mp3"
+  ]
+ },
+ "brotdose": {
+  "art": "k",
+  "dateien": [
+   "brotdose.mp3"
+  ]
+ },
+ "klatsch": {
+  "art": "k",
+  "dateien": [
+   "klatsch.mp3"
+  ]
+ },
+ "tick": {
+  "art": "k",
+  "dateien": [
+   "tick.mp3"
+  ]
+ },
+ "schuh_gras": {
+  "art": "k",
+  "dateien": [
+   "schuh_gras.mp3"
+  ]
+ },
+ "schnueffeln": {
+  "art": "k",
+  "dateien": [
+   "schnueffeln.mp3"
+  ]
+ },
+ "gaehnen": {
+  "art": "k",
+  "dateien": [
+   "gaehnen.mp3"
+  ]
+ },
+ "r_grillen": {
+  "art": "l",
+  "dateien": [
+   "r_grillen.mp3"
+  ]
+ },
+ "schlucken": {
+  "art": "k",
+  "dateien": [
+   "schlucken.mp3"
+  ]
+ },
+ "massband": {
+  "art": "k",
+  "dateien": [
+   "massband.mp3"
+  ]
+ },
+ "lichtschalter": {
+  "art": "k",
+  "dateien": [
+   "lichtschalter.mp3"
+  ]
+ },
+ "kinder_los": {
+  "art": "k",
+  "dateien": [
+   "kinder_los.mp3"
+  ]
+ },
+ "stoehnen": {
+  "art": "k",
+  "dateien": [
+   "stoehnen.mp3"
+  ]
+ },
+ "kurbel": {
+  "art": "k",
+  "dateien": [
+   "kurbel.mp3"
+  ]
+ },
+ "hydraulik": {
+  "art": "k",
+  "dateien": [
+   "hydraulik.mp3"
+  ]
  }
 }
