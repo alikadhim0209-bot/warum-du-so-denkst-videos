@@ -225,8 +225,7 @@ with At(-11.92, .42, 0, 90):                                                 # h
     for s_ in (-1, 1):
         tube([(s_ * .62, .02, 3.94), (s_ * .62, .06, 4.0), (s_ * .62, .1, 3.9)], .012, EISEN)
 with At():
-    for q, (x, y, r) in enumerate(((-11.25, 5.25, .34), (-11.0, 5.35, .28), (-11.48, 5.4, .27))):
-        ball(x, y, r * .85, r, mat(('#5a9a3c', '#6aa848', '#4f8c36')[q], .9, noise=.3, noise_scale=9), lumpy=.35, sub=4)
+    __import__('klo_busch').busch(((-11.25, 5.25, .34), (-11.0, 5.35, .28), (-11.48, 5.4, .27)))     # Einzelblaetter: sets/klo_busch.py
     cyl(-11.25, 5.3, -.02, .62, .05, mat('#7a5238', 1, noise=.3), seg=28)
 
 
