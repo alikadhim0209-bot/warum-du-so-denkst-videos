@@ -1,0 +1,1275 @@
+{
+ "dauer": 71.641,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "„Nicht zappeln!“, ruft Mama und setzt ihre Tochter auf die Paketwaage.",
+   "start": 0.197,
+   "ende": 3.977,
+   "woerter": [
+    {
+     "w": "„Nicht",
+     "start": 0.197,
+     "ende": 0.495
+    },
+    {
+     "w": "zappeln!“,",
+     "start": 0.562,
+     "ende": 1.053
+    },
+    {
+     "w": "ruft",
+     "start": 1.389,
+     "ende": 1.658
+    },
+    {
+     "w": "Mama",
+     "start": 1.658,
+     "ende": 1.937
+    },
+    {
+     "w": "und",
+     "start": 2.063,
+     "ende": 2.198
+    },
+    {
+     "w": "setzt",
+     "start": 2.198,
+     "ende": 2.486
+    },
+    {
+     "w": "ihre",
+     "start": 2.486,
+     "ende": 2.688
+    },
+    {
+     "w": "Tochter",
+     "start": 2.698,
+     "ende": 3.025
+    },
+    {
+     "w": "auf",
+     "start": 3.025,
+     "ende": 3.159
+    },
+    {
+     "w": "die",
+     "start": 3.159,
+     "ende": 3.275
+    },
+    {
+     "w": "Paketwaage.",
+     "start": 3.275,
+     "ende": 3.977
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Sie will May mit der Post verschicken!",
+   "start": 4.409,
+   "ende": 5.978,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 4.409,
+     "ende": 4.544
+    },
+    {
+     "w": "will",
+     "start": 4.544,
+     "ende": 4.717
+    },
+    {
+     "w": "May",
+     "start": 4.717,
+     "ende": 4.909
+    },
+    {
+     "w": "mit",
+     "start": 4.909,
+     "ende": 5.044
+    },
+    {
+     "w": "der",
+     "start": 5.044,
+     "ende": 5.188
+    },
+    {
+     "w": "Post",
+     "start": 5.198,
+     "ende": 5.487
+    },
+    {
+     "w": "verschicken!",
+     "start": 5.487,
+     "ende": 5.978
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Zu Oma, über hundert Kilometer weit weg!",
+   "start": 6.276,
+   "ende": 8.766,
+   "woerter": [
+    {
+     "w": "Zu",
+     "start": 6.276,
+     "ende": 6.439
+    },
+    {
+     "w": "Oma,",
+     "start": 6.526,
+     "ende": 6.843
+    },
+    {
+     "w": "über",
+     "start": 7.103,
+     "ende": 7.343
+    },
+    {
+     "w": "hundert",
+     "start": 7.41,
+     "ende": 7.833
+    },
+    {
+     "w": "Kilometer",
+     "start": 7.833,
+     "ende": 8.333
+    },
+    {
+     "w": "weit",
+     "start": 8.333,
+     "ende": 8.545
+    },
+    {
+     "w": "weg!",
+     "start": 8.545,
+     "ende": 8.766
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Das ist billiger als eine Fahrkarte.",
+   "start": 9.084,
+   "ende": 10.709,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 9.084,
+     "ende": 9.257
+    },
+    {
+     "w": "ist",
+     "start": 9.257,
+     "ende": 9.411
+    },
+    {
+     "w": "billiger",
+     "start": 9.411,
+     "ende": 9.757
+    },
+    {
+     "w": "als",
+     "start": 9.757,
+     "ende": 9.911
+    },
+    {
+     "w": "eine",
+     "start": 9.911,
+     "ende": 10.113
+    },
+    {
+     "w": "Fahrkarte.",
+     "start": 10.123,
+     "ende": 10.709
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Der Postmann verzieht keine Miene.",
+   "start": 11.104,
+   "ende": 12.883,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 11.104,
+     "ende": 11.267
+    },
+    {
+     "w": "Postmann",
+     "start": 11.277,
+     "ende": 11.786
+    },
+    {
+     "w": "verzieht",
+     "start": 11.796,
+     "ende": 12.209
+    },
+    {
+     "w": "keine",
+     "start": 12.238,
+     "ende": 12.575
+    },
+    {
+     "w": "Miene.",
+     "start": 12.585,
+     "ende": 12.883
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Die Waage:",
+   "start": 13.278,
+   "ende": 13.787,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 13.278,
+     "ende": 13.432
+    },
+    {
+     "w": "Waage:",
+     "start": 13.432,
+     "ende": 13.787
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "knapp unter der Grenze!",
+   "start": 14.105,
+   "ende": 15.364,
+   "woerter": [
+    {
+     "w": "knapp",
+     "start": 14.105,
+     "ende": 14.499
+    },
+    {
+     "w": "unter",
+     "start": 14.566,
+     "ende": 14.797
+    },
+    {
+     "w": "der",
+     "start": 14.797,
+     "ende": 14.912
+    },
+    {
+     "w": "Grenze!",
+     "start": 14.912,
+     "ende": 15.364
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Im Regelbuch steht:",
+   "start": 15.797,
+   "ende": 16.692,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 15.797,
+     "ende": 15.912
+    },
+    {
+     "w": "Regelbuch",
+     "start": 15.912,
+     "ende": 16.375
+    },
+    {
+     "w": "steht:",
+     "start": 16.375,
+     "ende": 16.692
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "keine lebenden Tiere, außer Bienen und Käfern!",
+   "start": 16.894,
+   "ende": 19.461,
+   "woerter": [
+    {
+     "w": "keine",
+     "start": 16.894,
+     "ende": 17.25
+    },
+    {
+     "w": "lebenden",
+     "start": 17.259,
+     "ende": 17.663
+    },
+    {
+     "w": "Tiere,",
+     "start": 17.663,
+     "ende": 17.981
+    },
+    {
+     "w": "außer",
+     "start": 18.183,
+     "ende": 18.5
+    },
+    {
+     "w": "Bienen",
+     "start": 18.548,
+     "ende": 18.856
+    },
+    {
+     "w": "und",
+     "start": 18.856,
+     "ende": 18.99
+    },
+    {
+     "w": "Käfern!",
+     "start": 18.99,
+     "ende": 19.461
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Da macht May:",
+   "start": 19.78,
+   "ende": 20.501,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 19.78,
+     "ende": 19.943
+    },
+    {
+     "w": "macht",
+     "start": 19.991,
+     "ende": 20.251
+    },
+    {
+     "w": "May:",
+     "start": 20.26,
+     "ende": 20.501
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "„Summ!“ Und der strenge Kerl stempelt!",
+   "start": 20.895,
+   "ende": 23.078,
+   "woerter": [
+    {
+     "w": "„Summ!“",
+     "start": 20.895,
+     "ende": 21.155
+    },
+    {
+     "w": "Und",
+     "start": 21.626,
+     "ende": 21.741
+    },
+    {
+     "w": "der",
+     "start": 21.741,
+     "ende": 21.876
+    },
+    {
+     "w": "strenge",
+     "start": 21.876,
+     "ende": 22.212
+    },
+    {
+     "w": "Kerl",
+     "start": 22.241,
+     "ende": 22.501
+    },
+    {
+     "w": "stempelt!",
+     "start": 22.53,
+     "ende": 23.078
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Warum macht der das?",
+   "start": 23.377,
+   "ende": 24.348,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 23.377,
+     "ende": 23.694
+    },
+    {
+     "w": "macht",
+     "start": 23.704,
+     "ende": 23.934
+    },
+    {
+     "w": "der",
+     "start": 23.934,
+     "ende": 24.088
+    },
+    {
+     "w": "das?",
+     "start": 24.088,
+     "ende": 24.348
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "May will die Marken auf die Nase.",
+   "start": 24.8,
+   "ende": 26.329,
+   "woerter": [
+    {
+     "w": "May",
+     "start": 24.8,
+     "ende": 25.021
+    },
+    {
+     "w": "will",
+     "start": 25.031,
+     "ende": 25.204
+    },
+    {
+     "w": "die",
+     "start": 25.204,
+     "ende": 25.338
+    },
+    {
+     "w": "Marken",
+     "start": 25.338,
+     "ende": 25.704
+    },
+    {
+     "w": "auf",
+     "start": 25.704,
+     "ende": 25.857
+    },
+    {
+     "w": "die",
+     "start": 25.857,
+     "ende": 25.973
+    },
+    {
+     "w": "Nase.",
+     "start": 25.973,
+     "ende": 26.329
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Er klebt sie auf ihr Köfferchen.",
+   "start": 26.646,
+   "ende": 27.945,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 26.646,
+     "ende": 26.742
+    },
+    {
+     "w": "klebt",
+     "start": 26.742,
+     "ende": 27.032
+    },
+    {
+     "w": "sie",
+     "start": 27.032,
+     "ende": 27.147
+    },
+    {
+     "w": "auf",
+     "start": 27.147,
+     "ende": 27.301
+    },
+    {
+     "w": "ihr",
+     "start": 27.301,
+     "ende": 27.435
+    },
+    {
+     "w": "Köfferchen.",
+     "start": 27.435,
+     "ende": 27.945
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Der Zug rollt los, und Mama bleibt einfach stehen.",
+   "start": 28.32,
+   "ende": 31.081,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 28.32,
+     "ende": 28.483
+    },
+    {
+     "w": "Zug",
+     "start": 28.512,
+     "ende": 28.753
+    },
+    {
+     "w": "rollt",
+     "start": 28.762,
+     "ende": 29.003
+    },
+    {
+     "w": "los,",
+     "start": 29.012,
+     "ende": 29.349
+    },
+    {
+     "w": "und",
+     "start": 29.628,
+     "ende": 29.791
+    },
+    {
+     "w": "Mama",
+     "start": 29.801,
+     "ende": 30.08
+    },
+    {
+     "w": "bleibt",
+     "start": 30.089,
+     "ende": 30.349
+    },
+    {
+     "w": "einfach",
+     "start": 30.379,
+     "ende": 30.715
+    },
+    {
+     "w": "stehen.",
+     "start": 30.725,
+     "ende": 31.081
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Was für eine Mutter!",
+   "start": 31.494,
+   "ende": 32.542,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 31.494,
+     "ende": 31.754
+    },
+    {
+     "w": "für",
+     "start": 31.763,
+     "ende": 31.927
+    },
+    {
+     "w": "eine",
+     "start": 31.936,
+     "ende": 32.157
+    },
+    {
+     "w": "Mutter!",
+     "start": 32.186,
+     "ende": 32.542
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Schickt ihr Kind mit so einem Griesgram weg!",
+   "start": 32.84,
+   "ende": 35.024,
+   "woerter": [
+    {
+     "w": "Schickt",
+     "start": 32.84,
+     "ende": 33.071
+    },
+    {
+     "w": "ihr",
+     "start": 33.071,
+     "ende": 33.206
+    },
+    {
+     "w": "Kind",
+     "start": 33.206,
+     "ende": 33.456
+    },
+    {
+     "w": "mit",
+     "start": 33.456,
+     "ende": 33.619
+    },
+    {
+     "w": "so",
+     "start": 33.706,
+     "ende": 33.85
+    },
+    {
+     "w": "einem",
+     "start": 33.976,
+     "ende": 34.216
+    },
+    {
+     "w": "Griesgram",
+     "start": 34.226,
+     "ende": 34.793
+    },
+    {
+     "w": "weg!",
+     "start": 34.822,
+     "ende": 35.024
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Er sagt kein Wort.",
+   "start": 35.418,
+   "ende": 36.428,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 35.418,
+     "ende": 35.533
+    },
+    {
+     "w": "sagt",
+     "start": 35.533,
+     "ende": 35.812
+    },
+    {
+     "w": "kein",
+     "start": 35.841,
+     "ende": 36.12
+    },
+    {
+     "w": "Wort.",
+     "start": 36.13,
+     "ende": 36.428
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Aber er deckt sie zu.",
+   "start": 36.822,
+   "ende": 37.89,
+   "woerter": [
+    {
+     "w": "Aber",
+     "start": 36.822,
+     "ende": 37.101
+    },
+    {
+     "w": "er",
+     "start": 37.207,
+     "ende": 37.303
+    },
+    {
+     "w": "deckt",
+     "start": 37.303,
+     "ende": 37.534
+    },
+    {
+     "w": "sie",
+     "start": 37.534,
+     "ende": 37.698
+    },
+    {
+     "w": "zu.",
+     "start": 37.727,
+     "ende": 37.89
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "An der Tür will sie kurz Luft schnappen.",
+   "start": 38.419,
+   "ende": 40.063,
+   "woerter": [
+    {
+     "w": "An",
+     "start": 38.419,
+     "ende": 38.515
+    },
+    {
+     "w": "der",
+     "start": 38.515,
+     "ende": 38.659
+    },
+    {
+     "w": "Tür",
+     "start": 38.669,
+     "ende": 38.909
+    },
+    {
+     "w": "will",
+     "start": 38.919,
+     "ende": 39.092
+    },
+    {
+     "w": "sie",
+     "start": 39.092,
+     "ende": 39.207
+    },
+    {
+     "w": "kurz",
+     "start": 39.207,
+     "ende": 39.448
+    },
+    {
+     "w": "Luft",
+     "start": 39.457,
+     "ende": 39.669
+    },
+    {
+     "w": "schnappen.",
+     "start": 39.669,
+     "ende": 40.063
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Da steht der Schaffner!",
+   "start": 40.381,
+   "ende": 41.314,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 40.381,
+     "ende": 40.525
+    },
+    {
+     "w": "steht",
+     "start": 40.554,
+     "ende": 40.765
+    },
+    {
+     "w": "der",
+     "start": 40.765,
+     "ende": 40.881
+    },
+    {
+     "w": "Schaffner!",
+     "start": 40.881,
+     "ende": 41.314
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "„Hat dieses Paket eine Fahrkarte?“ May hält ihr Köfferchen hoch:",
+   "start": 41.651,
+   "ende": 44.911,
+   "woerter": [
+    {
+     "w": "„Hat",
+     "start": 41.651,
+     "ende": 41.824
+    },
+    {
+     "w": "dieses",
+     "start": 41.824,
+     "ende": 42.112
+    },
+    {
+     "w": "Paket",
+     "start": 42.112,
+     "ende": 42.458
+    },
+    {
+     "w": "eine",
+     "start": 42.458,
+     "ende": 42.641
+    },
+    {
+     "w": "Fahrkarte?“",
+     "start": 42.67,
+     "ende": 43.218
+    },
+    {
+     "w": "May",
+     "start": 43.632,
+     "ende": 43.853
+    },
+    {
+     "w": "hält",
+     "start": 43.882,
+     "ende": 44.074
+    },
+    {
+     "w": "ihr",
+     "start": 44.074,
+     "ende": 44.208
+    },
+    {
+     "w": "Köfferchen",
+     "start": 44.208,
+     "ende": 44.671
+    },
+    {
+     "w": "hoch:",
+     "start": 44.671,
+     "ende": 44.911
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "„Nein, aber Briefmarken!“ Der Schaffner lacht nicht.",
+   "start": 45.171,
+   "ende": 48.007,
+   "woerter": [
+    {
+     "w": "„Nein,",
+     "start": 45.171,
+     "ende": 45.488
+    },
+    {
+     "w": "aber",
+     "start": 45.652,
+     "ende": 45.902
+    },
+    {
+     "w": "Briefmarken!“",
+     "start": 45.902,
+     "ende": 46.527
+    },
+    {
+     "w": "Der",
+     "start": 46.863,
+     "ende": 46.998
+    },
+    {
+     "w": "Schaffner",
+     "start": 46.998,
+     "ende": 47.431
+    },
+    {
+     "w": "lacht",
+     "start": 47.44,
+     "ende": 47.719
+    },
+    {
+     "w": "nicht.",
+     "start": 47.729,
+     "ende": 48.007
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Jetzt soll der Postmann Strafpunkte kriegen!",
+   "start": 48.345,
+   "ende": 50.412,
+   "woerter": [
+    {
+     "w": "Jetzt",
+     "start": 48.345,
+     "ende": 48.595
+    },
+    {
+     "w": "soll",
+     "start": 48.595,
+     "ende": 48.749
+    },
+    {
+     "w": "der",
+     "start": 48.749,
+     "ende": 48.893
+    },
+    {
+     "w": "Postmann",
+     "start": 48.903,
+     "ende": 49.326
+    },
+    {
+     "w": "Strafpunkte",
+     "start": 49.326,
+     "ende": 50.047
+    },
+    {
+     "w": "kriegen!",
+     "start": 50.057,
+     "ende": 50.412
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Außer, die Familie zahlt doch eine halbe Fahrkarte.",
+   "start": 50.883,
+   "ende": 53.452,
+   "woerter": [
+    {
+     "w": "Außer,",
+     "start": 50.883,
+     "ende": 51.22
+    },
+    {
+     "w": "die",
+     "start": 51.345,
+     "ende": 51.48
+    },
+    {
+     "w": "Familie",
+     "start": 51.48,
+     "ende": 51.932
+    },
+    {
+     "w": "zahlt",
+     "start": 51.961,
+     "ende": 52.211
+    },
+    {
+     "w": "doch",
+     "start": 52.211,
+     "ende": 52.413
+    },
+    {
+     "w": "eine",
+     "start": 52.423,
+     "ende": 52.615
+    },
+    {
+     "w": "halbe",
+     "start": 52.615,
+     "ende": 52.875
+    },
+    {
+     "w": "Fahrkarte.",
+     "start": 52.884,
+     "ende": 53.452
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Genau die wollte Mama sparen!",
+   "start": 53.75,
+   "ende": 55.722,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 53.75,
+     "ende": 54.202
+    },
+    {
+     "w": "die",
+     "start": 54.327,
+     "ende": 54.529
+    },
+    {
+     "w": "wollte",
+     "start": 54.577,
+     "ende": 54.894
+    },
+    {
+     "w": "Mama",
+     "start": 54.904,
+     "ende": 55.163
+    },
+    {
+     "w": "sparen!",
+     "start": 55.211,
+     "ende": 55.722
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Der Griesgram bringt May selbst bis an Omas Tür.",
+   "start": 56.039,
+   "ende": 58.51,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 56.039,
+     "ende": 56.193
+    },
+    {
+     "w": "Griesgram",
+     "start": 56.193,
+     "ende": 56.76
+    },
+    {
+     "w": "bringt",
+     "start": 56.789,
+     "ende": 57.039
+    },
+    {
+     "w": "May",
+     "start": 57.039,
+     "ende": 57.241
+    },
+    {
+     "w": "selbst",
+     "start": 57.289,
+     "ende": 57.635
+    },
+    {
+     "w": "bis",
+     "start": 57.635,
+     "ende": 57.808
+    },
+    {
+     "w": "an",
+     "start": 57.808,
+     "ende": 57.943
+    },
+    {
+     "w": "Omas",
+     "start": 57.943,
+     "ende": 58.26
+    },
+    {
+     "w": "Tür.",
+     "start": 58.27,
+     "ende": 58.51
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Oma drückt May.",
+   "start": 58.944,
+   "ende": 59.819,
+   "woerter": [
+    {
+     "w": "Oma",
+     "start": 58.944,
+     "ende": 59.204
+    },
+    {
+     "w": "drückt",
+     "start": 59.271,
+     "ende": 59.569
+    },
+    {
+     "w": "May.",
+     "start": 59.598,
+     "ende": 59.819
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Und dann drückt sie auch ihn!",
+   "start": 60.156,
+   "ende": 61.319,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 60.156,
+     "ende": 60.29
+    },
+    {
+     "w": "dann",
+     "start": 60.29,
+     "ende": 60.55
+    },
+    {
+     "w": "drückt",
+     "start": 60.579,
+     "ende": 60.809
+    },
+    {
+     "w": "sie",
+     "start": 60.809,
+     "ende": 60.925
+    },
+    {
+     "w": "auch",
+     "start": 60.925,
+     "ende": 61.098
+    },
+    {
+     "w": "ihn!",
+     "start": 61.098,
+     "ende": 61.319
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Moment, die kennen sich?",
+   "start": 61.675,
+   "ende": 63.089,
+   "woerter": [
+    {
+     "w": "Moment,",
+     "start": 61.675,
+     "ende": 62.127
+    },
+    {
+     "w": "die",
+     "start": 62.309,
+     "ende": 62.474
+    },
+    {
+     "w": "kennen",
+     "start": 62.483,
+     "ende": 62.839
+    },
+    {
+     "w": "sich?",
+     "start": 62.849,
+     "ende": 63.089
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Na klar:",
+   "start": 63.464,
+   "ende": 64.07,
+   "woerter": [
+    {
+     "w": "Na",
+     "start": 63.464,
+     "ende": 63.589
+    },
+    {
+     "w": "klar:",
+     "start": 63.657,
+     "ende": 64.07
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Er ist Mamas Cousin!",
+   "start": 64.483,
+   "ende": 65.532,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 64.483,
+     "ende": 64.618
+    },
+    {
+     "w": "ist",
+     "start": 64.618,
+     "ende": 64.791
+    },
+    {
+     "w": "Mamas",
+     "start": 64.791,
+     "ende": 65.118
+    },
+    {
+     "w": "Cousin!",
+     "start": 65.118,
+     "ende": 65.532
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Kinder verschicken ist in Amerika längst verboten.",
+   "start": 65.946,
+   "ende": 68.456,
+   "woerter": [
+    {
+     "w": "Kinder",
+     "start": 65.946,
+     "ende": 66.282
+    },
+    {
+     "w": "verschicken",
+     "start": 66.292,
+     "ende": 66.744
+    },
+    {
+     "w": "ist",
+     "start": 66.773,
+     "ende": 66.907
+    },
+    {
+     "w": "in",
+     "start": 66.907,
+     "ende": 67.023
+    },
+    {
+     "w": "Amerika",
+     "start": 67.023,
+     "ende": 67.532
+    },
+    {
+     "w": "längst",
+     "start": 67.619,
+     "ende": 67.946
+    },
+    {
+     "w": "verboten.",
+     "start": 67.946,
+     "ende": 68.456
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Bienen nicht.",
+   "start": 68.754,
+   "ende": 69.379,
+   "woerter": [
+    {
+     "w": "Bienen",
+     "start": 68.754,
+     "ende": 69.071
+    },
+    {
+     "w": "nicht.",
+     "start": 69.081,
+     "ende": 69.379
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "Und die zappeln viel mehr!",
+   "start": 69.601,
+   "ende": 71.091,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 69.601,
+     "ende": 69.783
+    },
+    {
+     "w": "die",
+     "start": 69.793,
+     "ende": 69.976
+    },
+    {
+     "w": "zappeln",
+     "start": 70.043,
+     "ende": 70.399
+    },
+    {
+     "w": "viel",
+     "start": 70.524,
+     "ende": 70.764
+    },
+    {
+     "w": "mehr!",
+     "start": 70.812,
+     "ende": 71.091
+    }
+   ]
+  }
+ ]
+}

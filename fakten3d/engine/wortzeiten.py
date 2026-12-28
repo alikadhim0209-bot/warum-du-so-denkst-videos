@@ -20,6 +20,8 @@ for m in st['media']:
         if s%2:
             n=wo[s//2]
             if n>=0:t0.setdefault(n,t);t1[n]=t
+    for n in range(len(W_)):  # Wort ohne Buchstaben (einzelnes „…“): hängt ohne eigene Länge am Wort davor
+        if n not in t0:t0[n]=t1[n]=t1.get(n-1,0)+1
     m['words']=[{'text':w,'type':'word','start':round(max(0,t0[n]*dt-.02),3),'end':round((t1[n]+1)*dt+.05,3)} for n,w in enumerate(W_)]
     for p,q in zip(m['words'],m['words'][1:]):p['end']=min(p['end'],q['start'])
     lang=[(p['text'],round(q['start']-p['end'],2)) for p,q in zip(m['words'],m['words'][1:]) if q['start']-p['end']>.5]
