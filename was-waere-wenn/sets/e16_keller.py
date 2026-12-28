@@ -628,7 +628,7 @@ def schlauchboot():
 
 
 def skischuhe():
-    r, d = mat('#d9402f', .35, noise=.05), mat('#33384c', .5)
+    r, d = mat('#2f7fd0', .35, noise=.05), mat('#33384c', .5)
     for s in (-1, 1):
         def f():
             box(0, 0, 0, .11, .31, .035, d, .012); ball(0, -.07, .075, .075, r, scale=(.78, 1.2, .78), sub=3); box(0, .05, .03, .11, .17, .1, r, .035)
