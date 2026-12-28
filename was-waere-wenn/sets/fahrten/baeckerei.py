@@ -63,3 +63,37 @@ if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1][:2] == 'sc':
 # ---------- Folge 15, Kapitel 02 (Teil D): Pilot backt, steht hinter der Theke (1.75, 1.5) ----------
 if ANSICHT == 'a':
     L('d_teig', ((.85, -1.6, 1.62), (1.7, 1.5, 1.62), 26), ((1.2, -1.3, 1.6), (1.72, 1.5, 1.64), 26))   # Pilot auf Tritt z .26
+# ---------- Folge 12, Kapitel 14 (Teil D): Oktober. innen Theke mit Baecker bei (1.5, 1.38), aussen Stufe vor der Tuer (Oberkante z .32, x 1.6 .. 3.04, y 1.12 .. 2.2) ----------
+_W12 = sys.argv[sys.argv.index('--fahrt') + 1]
+if _W12.startswith('e12d'):
+    def L12(id, *P, **k):
+        fahrt('baeckerei', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in P], **{'flicken': 3 if _FIN else 0, 'samples': 6 if _FIN else 3, **k})
+    if ANSICHT == 'a':
+        L12('e12d_i1', ((2.45, 1.62, 1.68), (-1.3, .5, 1.25), 25), ((2.3, 1.58, 1.66), (-1.3, .46, 1.25), 25))             # ueber die Schulter des Baeckers zur Tuer
+        L12('e12d_i2', ((3.05, -1.4, 1.5), (1.2, .65, 1.42), 28), ((2.75, -1.35, 1.46), (1.3, .65, 1.42), 29))              # Tuete ueber die Theke
+        L12('e12d_i3', ((.36, -1.35, 1.34), (.3, 1.4, 1.5), 24), ((.46, -1.0, 1.34), (.38, 1.4, 1.54), 24))                 # Augenhoehe von DU: alle gucken ueber die Linse
+        L12('e12d_i4', ((2.25, 1.72, 1.5), (1.5, -.7, 1.66), 30), ((2.05, 1.3, 1.44), (1.5, -.7, 1.42), 30))                        # vom Bild herunter auf DUs Gesicht
+    if ANSICHT == 'b':
+        bpy.context.view_layer.update()
+        for _o in list(bpy.data.objects):
+            if _o.type not in ('MESH', 'CURVE', 'FONT'): continue
+            _p = [_o.matrix_world @ Vector(_c) for _c in _o.bound_box]; _a, _b = [min(q[i] for q in _p) for i in range(3)], [max(q[i] for q in _p) for i in range(3)]
+            if _a[0] > 1.7 and _b[0] < 3.1 and _a[1] > 1.95 and _b[1] < 2.32 and _b[2] < 2.6: _o.location.z += .30          # Tuer sitzt auf der Stufe
+            elif _a[0] > .95 and _b[0] < 1.95 and _a[1] > .55 and _b[1] < 1.5 and _b[2] < 1.2: _o.location.x -= 1.15        # Aufsteller macht Platz
+            elif _b[2] > 1.2 and _a[2] > .6 and _a[2] < .8 and _b[1] < 2.15 and _b[0] - _a[0] > .55 and _b[0] - _a[0] < .95: _o.data = _o.data.copy(); _o.data.materials.clear(); _o.data.materials.append(mat('#e2902f', .9, noise=.35, noise_scale=5, bump=.6, color2='#c4552a'))   # Buchsbaeume herbstlich
+        _st = mat('#cbbfb0', .9, noise=.14, noise_scale=8, bump=.15)
+        box(2.32, 1.68, 0, 1.44, 1.06, .32, _st, .035); box(2.32, 1.68, .285, 1.50, 1.12, .045, mat('#ddd2c2', .85, noise=.12), .02)
+        for _i in range(3): box(1.85 + _i * .48, 1.145, .03, .46, .02, .25, mat(['#bfb2a2', '#c8bbab', '#b9ab9a'][_i], .9, noise=.15), .012)
+        def _kuerbis(r=.14, c='#ef7f22'):
+            for _j in range(9):
+                _q = _j / 9 * 6.283; ball(math.cos(_q) * r * .52, math.sin(_q) * r * .52, r * .72, r * .62, mat(c, .55, noise=.12), scale=(1, 1, 1.12), sub=3)
+            tube([(0, 0, r * 1.3), (.01, 0, r * 1.62), (.03, .01, r * 1.8)], r * .1, mat('#5d7a35', .9))
+        for _x, _y, _r, _c in ((3.2, 1.18, .17, '#ef7f22'), (3.5, 1.3, .12, '#f5a53a'), (-1.55, 1.5, .16, '#ef7f22'), (-1.2, 1.42, .11, '#e2642a')): placed(lambda: _kuerbis(_r, _c), _x, _y, 40 * _x, z=.02)
+        _R = random.Random(12)
+        for _i in range(170):                                                                                                  # Laub, am Haus und an der Stufe dichter
+            _x, _y = _R.uniform(-5, 5.4), (_R.uniform(.7, 1.9) if _i % 3 else _R.uniform(-1.5, 1.6)); _z = .33 if 1.6 < _x < 3.04 and _y > 1.15 else .025
+            if _z > .1 and _y < 1.7: continue
+            _o = box(0, 0, 0, _R.uniform(.05, .09), _R.uniform(.035, .06), .006, mat(_R.choice(['#e2902f', '#d5602a', '#f0b43c', '#b8472a', '#c98a3a']), .9), .003); _o.location = (_x, _y, _z); _o.rotation_euler = (_R.uniform(-.25, .25), _R.uniform(-.25, .25), _R.uniform(0, 6.28))
+        L12('e12d_a1', ((.9, -2.9, 1.5), (-.35, 1.2, 1.42), 26), ((2.1, -2.75, 1.5), (.75, 1.2, 1.42), 26))                      # mitgehen zur Ladentuer
+        L12('e12d_a2', ((1.8, -1.75, 1.22), (2.32, 1.2, 1.2), 28), ((2.1, -1.55, 1.2), (2.34, 1.2, 1.2), 28))                  # beide auf der Stufe
+        L12('e12d_a3', ((1.75, -.45, 1.12), (2.55, 1.2, 1.08), 31), ((1.95, -.3, 1.1), (2.56, 1.2, 1.08), 31))                     # Jule nah
