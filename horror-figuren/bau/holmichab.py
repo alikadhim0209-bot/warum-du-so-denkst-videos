@@ -53,7 +53,7 @@ def zopfhaar(f):
     na, ne = 100, 16; G = []; T = []
     for i in range(na):
         a = 360*i/na; e0 = ans(a); d = abs((a + 180) % 360 - 180)
-        for j in range(ne + 1): e = e0 + (90 - e0)*j/ne; G.append(K.p(D(a), D(e), .055*min(1, j/3 + .10)))
+        for j in range(ne + 1): e = e0 + (90 - e0)*j/ne; G.append(K.p(D(a), D(e), .055*min(1, j/3 + .10)*np.interp(abs(np.sin(D(a))*np.cos(D(e))), [0, .03, .16], [.12, .16, 1])))   # am Scheitel liegt die Kappe an der Haut
     for i in range(na):
         for j in range(ne): a, b = i*(ne+1)+j, ((i+1) % na)*(ne+1)+j; T += [(a, b, a+1), (a+1, b, b+1)]
     dazu((np.array(G), np.array(T), np.tile(hexc(KUPFER[2])*.80, (len(G), 1))))
@@ -65,11 +65,13 @@ def zopfhaar(f):
                 if u0 < .65: q = u0/.65; a, e = (sg*3.0, 38 + 176*q) ; e = e if e <= 90 else 180 - e; a = a if 38 + 176*q <= 90 else sg*177
                 else: q = (u0 - .65)/.35; a = sg*(3 + 80*q); e = ans(a) + 1.2*r
                 if u0 < .65 and 38 + 176*q > 90: pass
-                p = ri(a, e); w = np.arccos(np.clip(p @ ziel, -1, 1))
+                p = ri(a, e)
+                if u0 < .65: p = ri(0 if a in (3.0, -3.0) else 180, e) + np.array([sg*np.sin(D(np.interp(q, [0, .15, .4, 1], [.02, .30, .55, .7]))), 0, 0]); p /= np.linalg.norm(p)   # Scheitel: schmale Linie, vorn spitz, Haar liegt beidseits an
+                w = np.arccos(np.clip(p @ ziel, -1, 1))
                 if w < .2: continue
                 m = 20; P = []; N = []
                 for u in np.linspace(0, .985, m):
-                    v = (np.sin((1-u)*w)*p + np.sin(u*w)*ziel)/np.sin(w); v /= np.linalg.norm(v); aa, ee = np.arctan2(v[0], v[2]), np.arcsin(v[1]); da = abs(np.degrees(aa)); P.append(K.p(aa, ee, .035 + .016*r + .030*np.sin(np.pi*min(1, u*1.1))**.6 + .10*np.exp(-((da - 82)/16)**2 - ((np.degrees(ee) + 8)/20)**2) + rng.normal(0, .003))); N.append(v)
+                    v = (np.sin((1-u)*w)*p + np.sin(u*w)*ziel)/np.sin(w); v /= np.linalg.norm(v); aa, ee = np.arctan2(v[0], v[2]), np.arcsin(v[1]); da = abs(np.degrees(aa)); P.append(K.p(aa, ee, (.035 + .016*r)*np.interp(u, [0, .04, .10, .17], [.30, .50, .80, 1]) + .030*np.sin(np.pi*min(1, u*1.1))**(.6 if u0 >= .65 else .95) + .10*np.exp(-((da - 82)/16)**2 - ((np.degrees(ee) + 8)/20)**2) + rng.normal(0, .003))); N.append(v)
                 P, N = np.array(P), np.array(N); tg = np.gradient(P, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); qv = np.cross(tg, N); qv /= np.linalg.norm(qv, axis=1, keepdims=True); u = np.linspace(0, 1, m); b = S*rng.uniform(.030, .050)*np.interp(u, [0, .08, .3, .7, 1], [.25, .7, 1.1, .95, .6]); h = S*.022
                 V = np.vstack([P - qv*b[:, None] - N*h*.6, P - qv*b[:, None]*.5 + N*h*.6, P + N*h, P + qv*b[:, None]*.5 + N*h*.6, P + qv*b[:, None] - N*h*.6]); t = [z for k in range(4) for j in range(m-1) for z in ((k*m+j, (k+1)*m+j, k*m+j+1), (k*m+j+1, (k+1)*m+j, (k+1)*m+j+1))]
                 dazu((V, np.array(t), np.clip(np.tile((hexc(KUPFER[int(rng.integers(4))])*.38 + hexc('#b9592d')*.62)*rng.uniform(.93, 1.06), (5*m, 1))*np.tile(np.interp(u, [0, .10, .35, .85, 1], [.74, .90, 1.04, .97, .82]), 5)[:, None], 0, 1)))
