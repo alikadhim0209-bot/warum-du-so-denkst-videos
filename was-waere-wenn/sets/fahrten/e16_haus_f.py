@@ -64,22 +64,22 @@ if ANSICHT == 'v' and any('k05_' in w for w in sys.argv):
             box(s * b * .3, 0, -.001, .05, d + .008, h + .006, m, .004)
         box(0, -d / 2 - .01, h * .42, .14, .03, .02, '#5a3a28', .008)
     with grp('k05'):
-        # Boot quer vor Papa, auf zwei Kartons; dahinter ist er bis zur Brust zu
-        _K(-1.45, -2.46, .5, .4, .3, 6); _K(-.62, -2.42, .5, .4, .3, -8, c='#c08a52')
-        bau(lambda: bau(schlauchboot, 0, 0, 0, 0), -1.02, -2.5, .3 + .5, -6, kipp=(80, 0))
+        # Boot quer vor Papa, auf drei Kartons; Papa ist bis zur Brust dahinter, nur Kopf und Arme frei. Oberkante z 1.16
+        _K(-1.6, -2.5, .5, .4, .2, 6); _K(-1.03, -2.46, .5, .42, .21, -5, c='#d3a56a'); _K(-.46, -2.48, .5, .4, .2, 8, c='#c08a52')
+        bau(lambda: bau(schlauchboot, 0, 0, 0, 0), -1.02, -2.5, .2 + .48, -6, kipp=(80, 0))
         # Turm rechts von ihm (im Bild links), Turm links an der Wand
-        _K(-.2, -3.0, .58, .5, .5, 7, zeichen=1); _K(-.22, -3.02, .5, .44, .42, -10, .5, c='#d3a56a', zeichen=2); bau(lambda: _koffer('#4f7f8f'), -.2, -3.0, .92, 12); bau(lambda: _koffer('#a8502f', .5), -.22, -3.0, 1.125, -9)
-        _K(-1.68, -3.35, .4, .5, .55, -4); _K(-1.68, -3.33, .38, .44, .45, 5, .55, c='#c08a52', zeichen=0); _K(-1.7, -3.33, .34, .36, .3, -8, 1.0, c='#d3a56a')
-        # Vordergrund rechts vom Weg (im Bild links), angeschnitten
-        _K(1.98, -1.75, .6, .55, .52, 5, zeichen=2); _K(1.98, -1.78, .52, .48, .42, -9, .52, c='#d3a56a', zeichen=1); bau(lambda: _koffer('#d9a03a', .56), 1.98, -1.76, .94, 14); bau(lambda: _koffer('#3f8f86', .5), 1.98, -1.76, 1.145, -6)
-        # auf und neben der Treppe
-        _K(.98, -3.55, .52, .46, .44, 12, offen=True, c='#c08a52'); _K(.9, -2.95, .46, .4, .34, -14, zeichen=0); bau(lambda: _koffer('#8a3f3a', .58), .9, -2.95, .34, 5)
+        _K(-.16, -3.05, .58, .5, .5, 7, zeichen=1); _K(-.18, -3.07, .5, .44, .42, -10, .5, c='#d3a56a', zeichen=2); bau(lambda: _koffer('#4f7f8f'), -.16, -3.05, .92, 12); bau(lambda: _koffer('#a8502f', .5), -.18, -3.05, 1.125, -9)
+        _K(-1.66, -3.35, .42, .5, .55, -4); _K(-1.66, -3.33, .4, .44, .45, 5, .55, c='#c08a52', zeichen=0); _K(-1.68, -3.33, .34, .36, .3, -8, 1.0, c='#d3a56a')
+        # Vordergrund links im Bild, angeschnitten (x > 1.4: sieht keine Kamera aus 06 bis 11)
+        _K(1.72, -1.78, .6, .55, .52, 5, zeichen=2); _K(1.7, -1.8, .52, .48, .42, -9, .52, c='#d3a56a', zeichen=1); bau(lambda: _koffer('#d9a03a', .56), 1.7, -1.78, .94, 14); bau(lambda: _koffer('#3f8f86', .5), 1.7, -1.78, 1.145, -6)
+        # flach auf dem Boden, unter .35 (steht in 06 bis 11 unter der Bildkante)
+        bau(lambda: _koffer('#8a3f3a', .62, .17), -.32, -1.86, 0, 24); bau(lambda: _koffer('#d9a03a', .5, .15), -.3, -1.84, .175, 6); _K(-1.02, -1.78, .5, .42, .3, -16, offen=True, c='#c08a52'); _K(.3, -3.2, .44, .36, .26, 14, c='#d3a56a', zeichen=0); _K(.16, -2.5, .4, .34, .28, -20, zeichen=1)
     _mein = [o for o in bpy.data.objects if o not in _vorher and o.type != 'LIGHT']
     for o in gruppen('boot'):
         o.hide_render = True
-    _F('k05_voll', *zug((.28, .3, 1.28), (-.3, -3.0, .86), (.12, .02, 1.26), (-.42, -3.0, .9), 21, 3), puppen=[P(PA, -1.0, -2.95), P(MAMA, .55, -2.15)])
-    _F('k05_papa', *zug((-.25, -.75, 1.32), (-.98, -2.9, 1.24), (-.32, -.95, 1.32), (-.98, -2.9, 1.27), 25, 2), puppen=[P(PA, -1.0, -2.95)])
-    _F('k05_dir', *zug((.72, -.3, 1.4), (-.42, -2.7, 1.12), (.64, -.42, 1.39), (-.44, -2.7, 1.13), 23, 2), puppen=[P(PA, -1.0, -2.95), P(MAMA, .22, -1.75)])
+    _F('k05_voll', *zug((-.08, -.2, 1.34), (.02, -3.0, .84), (-.16, -.42, 1.32), (-.16, -3.0, .88), 19, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .72, -2.35)])
+    _F('k05_papa', *zug((-.3, -.7, 1.34), (-1.0, -2.95, 1.2), (-.4, -.95, 1.34), (-1.0, -2.95, 1.23), 24, 2), puppen=[P(PA, -1.02, -2.98)])
+    _F('k05_dir', *zug((.72, -.3, 1.4), (-.3, -2.6, 1.14), (.64, -.42, 1.39), (-.33, -2.6, 1.15), 23, 2), puppen=[P(PA, -1.02, -2.98), P(MAMA, .4, -1.9)])
     for o in gruppen('boot'):
         o.hide_render = False
     for o in _mein:                                      # die Fahrten danach sehen davon nichts
