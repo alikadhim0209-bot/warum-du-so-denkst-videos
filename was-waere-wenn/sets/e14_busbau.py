@@ -5,6 +5,7 @@ Eigene Achsen (rot=0): Front zeigt nach -x, rechte Seite mit den Tueren nach +y.
 Innenboden z .36, Decke 2.62. Fahrersitz (-4.35, -.62), Sitzhoehe .36 + .56. Vordertuer x -5.12..-4.02, Mitteltuer x -.6...6, tuer 0 zu..1 offen.
 Uhr vorn: Mitte (-5.285, .42, 2.50), Radius .105, ohne Zeiger (malt die Engine). Schild: Mitte (-5.285, -.32, 2.50), .98 x .2.
 Innenspiegel: Mitte (-5.12, .02, 2.2), .46 x .17. Haltestange vorn (-3.72, .16), Tuerstange (-3.93, .98).
+Halteschlaufen haengen nicht im Set, sondern schwingen als Requisite (C.schlaufen in _teil_c.js): x -3.1 + i * .55 (i 0..8), y +-.42, z 2.42.
 Gruppen G: links (Wand y -1.25 mit Fenstern), rechts, heck, front, decke, sitze, kabine, vorhang."""
 from e11_bhilfe import *
 from e11_bhilfe import _box0
@@ -203,7 +204,7 @@ def huelle(tuer, innen, aussen):
 
 def front(innen, aussen):
     la, cr, du, gu = mat(GELB, .38, noise=.05, noise_scale=2), mat(CREME, .4), mat(DUNKEL, .5), mat(GUMMI, .7)
-    with grp('front'):
+    with grp('frontaussen'):
         if aussen:
             _k(-5.55, -5.42, -1.25, 1.25, .3, 1.12, la, .05); _k(-5.62, -5.5, -1.22, 1.22, .3, .52, du, .04)
             _k(-5.56, -5.54, -1.1, 1.1, .9, 1.0, cr, .004)
@@ -217,6 +218,7 @@ def front(innen, aussen):
                 _k(-5.625, -5.615, -.6, .6, z, z + .02, mat('#5b6478', .6), .002)
             _k(-5.56, -5.38, -1.25, 1.25, 2.4, 2.72, cr, .05)
             _k(-5.575, -5.555, -.95, .95, 2.46, 2.66, mat('#1c1f2b', .4), .01); text('6  GARTENWEG', -5.577, 0, 2.56, .16, mat('#ffb13c', .4, emit=2.2), rot=(90, 0, -90), extrude=.001)
+    with grp('front'):
         for s in (-1, 1):
             _k(-5.52, -5.36, s * 1.13, s * 1.25, 1.12, 2.42, du, .03)
         _k(-5.47, -5.455, -1.13, 1.13, 1.1, 2.42, _scheibe())
@@ -275,11 +277,13 @@ def kabine():
         # Papas Sachen auf dem Armaturenbrett: Thermosbecher, gruener Kaktus, Foto von DU, Wackelhund
         cyl(-5.3, .12, 1.08, .04, .17, mat('#3d8f86', .4), r2=.036, bevel=.008); cyl(-5.3, .12, 1.25, .034, .035, mat('#fff1d6', .5), bevel=.006)
         cyl(-5.32, .72, 1.08, .045, .07, mat('#d9795c', .9), r2=.055); ball(-5.32, .72, 1.2, .05, mat('#5f9f5a', .9), scale=(1, 1, 1.35)); ball(-5.32, .72, 1.275, .014, '#ff8fb0', sub=2)
+    with grp('kasse'):
         # Bordkasse (Pult) und halbhohe Tuer der Kabine
         _k(-4.72, -4.36, -.2, -.02, z + .1, z + .86, gr, .02); _k(-4.76, -4.32, -.24, .02, z + .86, z + .93, du, .015)
         _k(-4.72, -4.58, -.2, -.04, z + .97, z + 1.09, mat('#5b6478', .5), .02); _k(-4.583, -4.575, -.18, -.06, z + 1.02, z + 1.075, mat('#9fd0b0', .3, emit=.5), .003)
         _k(-4.36, -3.88, -.16, -.12, z + .1, z + .88, mat('#dfe3dc', .6), .015); _k(-4.38, -3.86, -.175, -.105, z + .86, z + .91, du, .012)
         cyl(-4.46, -.1, z + .93, .045, .02, mat('#c9ced6', .3, .7))
+    with grp('kabine'):
         # Trennwand hinter dem Fahrer: unten Holz, oben Glas
         _k(-3.88, -3.84, -1.18, -.13, z, z + .95, hz, .008); _k(-3.88, -3.84, -1.18, -.13, z + .93, z + .98, du, .008); _k(-3.866, -3.856, -1.17, -.15, z + .98, 2.2, _scheibe())
         _k(-3.88, -3.84, -1.18, -.13, 2.18, 2.23, du, .008)
@@ -300,8 +304,6 @@ def innenleben():
             tube([(-3.72, y * .6, 2.42), (-3.4, y, 2.42), (4.6, y, 2.42)], .016, m)
             for x in range(-3, 5):
                 tube([(x + .1, y, 2.42), (x + .1, y, DECKE_Z)], .01, m)
-            for i in range(9):
-                schlaufe(-3.1 + i * .55, y)
         # halbhohe Wand an der Vordertuer, Entwerter, Papierkorb
         _k(-3.98, -3.94, .62, 1.17, BODEN_Z, BODEN_Z + .78, mat('#dfe3dc', .6), .012); tube([(-3.96, .62, BODEN_Z), (-3.96, .62, BODEN_Z + 1.0), (-3.96, 1.16, BODEN_Z + 1.0)], .016, m)
         box(-3.72, .1, BODEN_Z + .72, .11, .12, .2, mat('#ff9a3c', .45), .025); _box0(-3.78, .1, BODEN_Z + .86, .004, .07, .012, mat('#2a2540', .5), 0)
