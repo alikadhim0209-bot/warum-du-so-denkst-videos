@@ -1,0 +1,39 @@
+// Gewitterwolke von innen: Rauschhimmel, weiche Ballen in mehreren Tiefen, Hagel, Regen, ein verästelter Blitz
+import {T,V,clamp,lerp,stufe,zufall,rausch} from 'fakten3d';
+import {rausch as r3} from 'sdf';
+const lin=f=>{const c=new T.Color(f);return[c.r,c.g,c.b]},mod=(a,n)=>((a%n)+n)%n;
+let NT=null;const rt=()=>{if(NT)return NT;const N=128,d=new Uint8Array(N*N*4);const w=(x,y,o,s)=>{let a=0,k=.5,f=o;for(let i=0;i<5;i++){const u=x*f,v=y*f;/* kachelbar */const X=Math.floor(u),Y=Math.floor(v),fx=u-X,fy=v-Y,q=(i,j)=>zufall(((i%f)+f)%f+(((j%f)+f)%f)*57,s+o),sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);a+=k*(lerp(lerp(q(X,Y),q(X+1,Y),sx),lerp(q(X,Y+1),q(X+1,Y+1),sx),sy));k*=.52;f*=2}return a};
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=(y*N+x)*4;d[i]=255*clamp((w(x/N,y/N,3,1)-.2)*1.6,0,1);d[i+1]=255*clamp((w(x/N,y/N,5,7)-.2)*1.6,0,1);d[i+2]=0;d[i+3]=255}NT=new T.DataTexture(d,N,N);NT.wrapS=NT.wrapT=T.RepeatWrapping;NT.minFilter=NT.magFilter=T.LinearFilter;NT.needsUpdate=true;return NT};
+// Hagelkorn: buckelig, milchig, mit trüben Stellen
+let KG=null;export const kornGeo=()=>{if(KG)return KG;const q=new T.SphereGeometry(1,20,14),hp=q.attributes.position,c=new Float32Array(hp.count*3);for(let i=0;i<hp.count;i++){const v=V(hp.getX(i),hp.getY(i),hp.getZ(i)),a=r3(v.x*1.7+4,v.y*1.7,v.z*1.7),e=r3(v.x*3.9+9,v.y*3.9+2,v.z*3.9),k=1+.20*a+.08*e;hp.setXYZ(i,v.x*k*1.08,v.y*k*.88,v.z*k);const w=clamp(.80+.45*a+.35*e,.5,1);c.set([w*.96,w*.98,w],i*3)}q.computeVertexNormals();const N=q.attributes.normal;for(let j=0;j<=14;j++){const a=j*21,b=a+20;const m=V(N.getX(a)+N.getX(b),N.getY(a)+N.getY(b),N.getZ(a)+N.getZ(b)).normalize();N.setXYZ(a,m.x,m.y,m.z);N.setXYZ(b,m.x,m.y,m.z)}q.setAttribute('color',new T.BufferAttribute(c,3));return KG=q};
+// hoehe(t): Flughöhe in m, dunkel(t) 0..1, blitze [{t,dir:[x,y,z],k}] , farben
+export const blitzWert=(t,t0,k=1)=>{const x=t-t0;if(x<0||x>.62)return 0;return k*(x<.05?x/.05:Math.exp(-(x-.05)*7.5))*(1-stufe(.45,.62,x))};
+export function wolke(b,{hoehe=()=>0,dunkel=()=>.5,blitze=[],hell='#8f9cad',tief='#1c232e',ballen=44,mitte=[0,1.6,0],hagel=0,hagelV=()=>2.4,regen=0,nah=1,sicht=.045,licht=true,frei=null}={}){
+  b.effektBoden(null);b.s.fog=new T.FogExp2(new T.Color(tief).lerp(new T.Color(hell),.45),sicht);
+  const U={uR:{value:rt()},uH:{value:new T.Color(hell)},uT:{value:new T.Color(tief)},uS:{value:0},uD:{value:.5},uB:{value:new T.Vector4(0,0,1,0)},uZ:{value:0}};
+  const himmel=new T.Mesh(new T.SphereGeometry(120,40,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:U,vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`uniform sampler2D uR;uniform vec3 uH,uT;uniform float uS,uD,uZ;uniform vec4 uB;varying vec3 p;
+    float feld(vec3 d,float m,float s){vec3 w=abs(d);w=w*w*w;w/=w.x+w.y+w.z;vec2 o=vec2(uZ*.004,s*m*.03);return texture2D(uR,d.zy*m*vec2(.55,.7)+o).r*w.x+texture2D(uR,d.xy*m*vec2(.55,.7)+o+.3).r*w.z+texture2D(uR,d.xz*m*.6+uS*.01).r*w.y;}
+    void main(){vec3 d=normalize(p);float a=feld(d,.62,uS),b=feld(d,1.35,uS*1.5+3.),c=texture2D(uR,d.xy*3.1+d.z*1.7+vec2(uZ*.01,uS*.09)).g;float n=a*.55+b*.32+c*.13;
+      float l=smoothstep(.30,.72,n+.22*d.y-.02);vec3 k=mix(uT,uH,l*(1.-uD*.72))*(1.-.35*uD);k*=.82+.5*smoothstep(-.6,.9,d.y);
+      float g=max(0.,dot(d,normalize(uB.xyz)));float gl=uB.w*(pow(g,6.)*.85+pow(g,1.8)*.20)*(.30+1.15*smoothstep(.25,.75,b*.6+a*.4));k+=vec3(.72,.80,1.)*gl;gl_FragColor=vec4(k,1.);}`}));himmel.renderOrder=-10;himmel.frustumCulled=false;b.add(himmel);
+  const L=lin(hell),D=lin(tief),M=mitte;
+  // Ballen: 3 Tiefenschichten hinter und neben der Figur, eine dünne davor
+  const HB=15;const G=b.teilchen(ballen,'ballen',(i,t)=>{const s=i%4,z=[-13,-7.5,-4.2,1.6][s]+(zufall(i,1)-.5)*[6,3.4,2,.8][s],br=[11,7,4.4,2.5][s];let x=(zufall(i,2)-.5)*2*br;if(s===3){x=(zufall(i,2)<.5?-1:1)*(1.05+1.3*zufall(i,5));if(!nah)return null}
+    const H=s===3?9:HB,y=mod(zufall(i,3)*H-hoehe(t)*(s===3?1.15:1),H)-H/2;let ra=Math.min(1,(H/2-Math.abs(y))/2.2);if(ra<=0)return null;
+    // Schwaden laufen am Schirm aus, statt mit harter Kante durch das Tuch zu schneiden
+    if(frei){const f=frei(t),gs=[4.2,2.6,1.6,.95][s]*(.75+.5*zufall(i,4));const q=Math.hypot((M[0]+x-f[0])/(3.0+gs*.95),(M[1]+y-f[1])/(2.1+gs*.95),(M[2]+z-f[2])/(3.0+gs*.95));ra*=stufe(1.0,1.22,q);if(ra<=0)return null}
+    const d=dunkel(t),bl=blitzAn(t),nb=Math.max(0,V(x,y,z).normalize().dot(U._r||V(0,0,-1)));
+    const q=(1-.55*d)*(.35+1.15*zufall(i,6))*[.85,.95,1.1,.62][s]*(.8+.5*clamp(.5+y/H)),e=bl*(.14+.62*nb*nb);const c=[0,1,2].map(k=>lerp(D[k],L[k],clamp(q))*1.1+e*[.55,.62,.8][k]);
+    return{p:[M[0]+x+.3*Math.sin(t*.5+i),M[1]+y,M[2]+z],s:[4.2,2.6,1.6,.95][s]*(.75+.5*zufall(i,4)),r:zufall(i,7)*6.28+t*.12*(zufall(i,8)-.5),a:[.80,.72,.60,.20][s]*ra*nah**(s===3?1:0),e:.16+.26*zufall(i,9),c}},{boden:null});
+  let akt=0;const blitzAn=t=>{let s=0;for(const q of blitze)s=Math.max(s,blitzWert(t,q.t,q.k??1));return s};
+  // Hagel: milchige Körner, knapp schneller oder langsamer als er
+  if(hagel){const hm=new T.MeshPhysicalMaterial({color:'#e8f0f6',roughness:.52,transmission:0,clearcoat:.35,clearcoatRoughness:.35,vertexColors:true,emissive:'#5a6874',emissiveIntensity:.22});const hg=kornGeo();
+    b.viele(hagel,hg,hm,(i,t)=>{const vor=i%9===0,z=vor?.55+.75*zufall(i,1):-2.6+3.0*zufall(i,1),br=vor?.75:.5+1.5*(1+Math.abs(z)*.35);let x=(zufall(i,2)-.5)*2*br;if(z>-.45&&Math.abs(x)<.42)x=(x<0?-1:1)*(.44+.5*zufall(i,9));const H=5.2,s=.75+.6*zufall(i,3),y=mod(zufall(i,4)*H+hagelV(t)*s,H)-H/2;const r=(.006+.011*zufall(i,5)**2)*(vor?.9:1);return{p:[M[0]+x+.10*Math.sin(t*3.1+i)+.05*Math.sin(t*7+i*2),M[1]+y,M[2]+z+.08*Math.cos(t*2.7+i)],r:[t*(3+6*zufall(i,6)),i,t*(2+4*zufall(i,7))],s:r}},{schatten:false})}
+  if(regen)b.teilchen(regen,'strich',(i,t)=>{const H=6,z=-3.5+5*zufall(i,1),x=(zufall(i,2)-.5)*2*(1.2+Math.abs(z-1.5)*.6),v=hagelV(t)*(1.25+.5*zufall(i,3));return{p:[M[0]+x,M[1]+mod(zufall(i,4)*H+v,H)-H/2,M[2]+z],s:.0032,a:.34,c:[.62,.72,.86],h:0,v:[.004,.085,0]}});
+  return{himmel,U,setze(t){himmel.position.copy(b.cam.position);U.uS.value=hoehe(t);U.uZ.value=t;U.uD.value=dunkel(t);let k=0,q=blitze[0];for(const x of blitze){const w=blitzWert(t,x.t,x.k??1);if(w>k){k=w;q=x}}const d=q?.dir||[0,.2,-1];U.uB.value.set(...d,k);U._r=V(...d).normalize();return k}}}
+// Fraktaler Blitz: Hauptkanal und Äste, liegt hinten im Nebel, weich im Helligkeitsverlauf
+export function blitzast(b,von,nach,{saat=3,dick=.05}={}){const P=[];const teile=(a,c,k,s)=>{let L=[a,c];for(let g=0;g<6;g++){const N=[];for(let i=0;i<L.length-1;i++){const p=L[i],q=L[i+1],l=p.distanceTo(q),m=p.clone().lerp(q,.5+.14*(zufall(i+g*37,s)-.5));const w=.19*l;m.x+=(zufall(i*3+g*11,s+1)-.5)*2*w;m.y+=(zufall(i*5+g*13,s+2)-.5)*.8*w;m.z+=(zufall(i*7+g*17,s+3)-.5)*2*w;N.push(p,m)}N.push(L[L.length-1]);L=N}P.push([L,k]);if(k>.28)for(let q=0;q<(k>.9?7:3);q++){const i=Math.floor((.12+.72*zufall(q,s+5))*L.length),o=L[i],d=c.clone().sub(a),l=d.length()*(.22+.26*zufall(q,s+6));d.normalize().add(V((zufall(q,s+7)-.5)*2.4,-.1,(zufall(q,s+8)-.5)*1.4)).normalize();teile(o,o.clone().addScaledVector(d,l),k*.46,s+11+q*3)}};teile(V(...von),V(...nach),1,saat);
+  const G=new T.Group();b.add(G);const mk=(f,op)=>new T.MeshBasicMaterial({color:f,transparent:true,opacity:op,toneMapped:false,fog:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor});const A=mk('#ffffff',1),B=mk('#8fa8ff',.16);
+  for(const [L,k] of P){const c=new T.CatmullRomCurve3(L,false,'centripetal');const n=Math.min(110,L.length*2);G.add(new T.Mesh(new T.TubeGeometry(c,n,dick*(.28+.72*k)*.5,5),A));G.add(new T.Mesh(new T.TubeGeometry(c,n,dick*(1.2+2.4*k),7),B))}
+  G.traverse(o=>{o.renderOrder=-4;o.frustumCulled=false});G.setze=k=>{G.visible=k>.01;A.opacity=Math.min(1,k*1.15);B.opacity=.17*k};return G}
