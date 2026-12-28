@@ -109,3 +109,11 @@ Die Stellen in Teil 1 und Teil 2 waren nicht bestellt, sie kamen wegen Regel 40 
 Länge und Schnitte sind gleich, alles außerhalb der geplanten Bildgruppen ist bitgleich.
 
 Bekannt und so gelassen: Teil 2 ab etwa 164 s verdeckt Kais Kopf Marco teilweise (keine Berührung). Teil 3, Szene an der Klinke: feine dunkle Naht an Dennis' Achsel.
+
+### Lücke zwischen Teil 2 und Teil 3 geschlossen, 28.12.2026
+
+Teil 3 beginnt jetzt direkt nach dem letzten Bild von Teil 2 (Filmbild 9190 statt 9352): Lichtkegel an Wand und Tafel, der leere Stuhl, dann „Leer.“. Vorn dazu kamen 162 Bilder (6,48 s) aus den Originalbildern. Teil 3 hat jetzt 4401 Bilder, 2:56,04 lang, 86,2 MB, −16,5 LUFS, Spitze −1,7 dB.
+
+Alle Zeiten von Teil 3 weiter oben in dieser Datei gelten für die alte Fassung, für die neue 6,5 s dazurechnen. Schrecke jetzt: 1:36,2 (Licht aus), 2:33,3 (Tür fällt zu), 2:54,5 (letztes Bild), Lautstärke unverändert. Die alten Bilder sind bitgleich, die alten Tonpakete ab 0,4 s nach der Naht unverändert übernommen. Bildfolge: `pruefung/klassentreffen-4/teil3-neuer-anfang.jpg`.
+
+Gelernt: Ende von Teil n und Anfang von Teil n+1 immer gegen den ganzen Film prüfen.
