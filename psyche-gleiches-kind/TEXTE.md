@@ -26,22 +26,15 @@ Beide zeigen Zusammenhänge, keine Beweise.
 **Erster Kommentar:** Welcher Satz von deinen Eltern ist dir bis heute im Kopf geblieben? Ich lese alle. 👇
 
 # Teil 1
-**Titel:** Gleiches Kind, 3 Eltern: Wer gewinnt? (Teil 1/3)
-**Text:** Teil 1/3: Eine kaputte Scheibe. Einer brüllt, einer lacht, einer klingelt mit ihm nebenan. Auf wen tippst du?
+**Titel:** Gleiches Kind, 3 Eltern: Wer gewinnt? (Teil 1 von 2)
+**Text:** Teil 1/2: Eine kaputte Scheibe, eine Fünf in Mathe, drei Autos an derselben Laterne. Einer brüllt, einer lacht, einer bleibt ruhig. Bis jetzt.
 ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
 #Erziehung #Psychologie #Eltern
 **Erster Kommentar:** Was hätte dein Vater gemacht: brüllen, lachen oder mitgehen? 👀
 
 # Teil 2
-**Titel:** Der ruhige Vater rastet aus (Teil 2/3)
-**Text:** Teil 2/3: Drei Söhne, dieselbe Laterne, drei kaputte Autos. Und ausgerechnet der ruhige Vater sagt den schlimmsten Satz.
+**Titel:** Der ruhige Vater rastet aus (Teil 2 von 2)
+**Text:** Teil 2/2: Ausgerechnet der ruhige Vater sagt den schlimmsten Satz. Jahre später fliegt wieder ein Ball, und Leo ist selbst der Vater.
 ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
 #Erziehung #Psychologie #Eltern
 **Erster Kommentar:** Haben sich deine Eltern jemals bei dir entschuldigt? Ehrlich. 🚗
-
-# Teil 3
-**Titel:** Mit 30 brüllt er wie sein Vater (Teil 3/3)
-**Text:** Teil 3/3: Leo ist jetzt selbst Vater. Der Ball fliegt, die Scheibe klirrt. Und aus seinem Mund kommt eine Stimme, die er kennt.
-▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
-#Erziehung #Psychologie #Eltern
-**Erster Kommentar:** Welchen Satz wolltest du nie sagen und hast ihn dann doch gesagt? 🪞
