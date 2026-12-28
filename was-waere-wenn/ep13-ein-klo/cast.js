@@ -11,7 +11,7 @@ const ALLE = {
   fan: FAN,
   du: DU, jule: { ...E1.jule14, voice: 'JULE' }, papa: { ...E1.papa, voice: 'PAPA' }, mama: E1.mama,
   becker: E1.becker, brandt: E1.brandt, polizist: E1.polizist, bm: BM, bmohne: { ...BM, hat: undefined }, lore: LORE,
-  baecker: { voice: 'BAECKER', build: 'fat', h: 1.72, skin: '#f0b79a', nose: 'rund', noseC: '#e2836f', blush: .6, bags: .6, stache: 'big', stacheC: '#a8562f', hair: 'short', hairC: '#a8562f', hat: 'chef', outfit: 'apron', top: '#ffffff', apron: '#f2dcb4', pants: '#7a8496', shoes: '#ffffff', seed: 65 },
+  baecker: { voice: 'BAECKER', build: 'fat', h: 1.72, skin: '#f0b79a', nose: 'rund', noseC: '#e2836f', blush: .6, bags: .6, stache: 'big', stacheC: '#a8562f', hair: 'short', hairC: '#a8562f', hat: 'chef', outfit: 'apron', top: '#ffffff', apron: '#f2dcb4', schuerze: marke.shirt(148, '#8a3b22', { y: 6 }), pants: '#7a8496', shoes: '#ffffff', seed: 65 },
   ...Object.fromEntries(Array.from({ length: 24 }, (_, i) => ['m' + (i + 1), E1['m' + (i + 1)]])),
 };
 module.exports = Object.fromEntries(Object.entries(ALLE).map(([n, f]) => [n, { ...f, koerper2: true }]));
