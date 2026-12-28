@@ -37,7 +37,9 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 | 2 | Etwas auf meinem Autodach hat Papas Stimme. Teil 2/3 | Papas Frage nach dem Auto |
 | 3 | Eine Frage, die nur Papa beantworten kann. Teil 3/3 | Papa steht im Regen |
 
-**Text für jeden Teil:**
+**Text für jeden Teil** (Nummer anpassen):
+
+Teil 1 von 3.
 
 Papa holt dich ab. Silberner Kombi, rote Mütze. Aber hinter euch fährt noch einer.
 
