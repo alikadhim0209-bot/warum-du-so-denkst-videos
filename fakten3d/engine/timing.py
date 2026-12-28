@@ -15,7 +15,13 @@ def eins(m):
     if not i:return 'UNBEKANNT '+m['prompt'][:50]
     d=f'{W}/videos/{i}';os.makedirs(d,exist_ok=True);roh=f'/tmp/{i}.mp3'
     subprocess.run(['curl','-sS','-f','-m','60','-o',roh,m['url']],check=True)
-    w=[dict(x) for x in m['words'] if x.get('type')=='word' and not x['text'].startswith('[')];TEMPO=globals()['TEMPO']
+    w=[];regie=False  # Regieangaben überspringen, auch mehrteilige wie [laughs softly]
+    for x in m['words']:
+        if x.get('type')!='word':continue
+        regie=regie or x['text'].startswith('[')
+        if not regie:w.append(dict(x))
+        if ']' in x['text']:regie=False
+    TEMPO=globals()['TEMPO']
     if int(i[:2])>40:
         TEMPO=1.0;q=subprocess.run(['ffmpeg','-hide_banner','-i',roh,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;LAUT=f"volume={-15-float(re.findall(r'I: +(-?[0-9.]+) LUFS',q)[-1]):.2f}dB,alimiter=limit=.84:level=false"
     else:LAUT='loudnorm=I=-15:TP=-1.5:LRA=7'
