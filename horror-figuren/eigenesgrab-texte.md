@@ -18,8 +18,6 @@ Am Grab liest deine Mutter aus einem Brief vor, den du nie geschrieben hast. Nur
 
 Was tust du? 1 Mit ihm nach unten. 2 Allein nach oben.
 
-Abonniere Dunkle Akte, wenn du den blauen Finger gesehen hast.
-
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Für TikTok und Instagram:** derselbe Text, Hashtags ans Ende: #horror #gruselgeschichte #creepypasta #dunkleakte
