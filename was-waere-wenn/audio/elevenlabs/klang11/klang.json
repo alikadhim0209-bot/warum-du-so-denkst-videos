@@ -972,5 +972,17 @@
   "dateien": [
    "r_klasse.mp3"
   ]
+ },
+ "projektor": {
+  "art": "l",
+  "dateien": [
+   "projektor.mp3"
+  ]
+ },
+ "kette_klimpert": {
+  "art": "k",
+  "dateien": [
+   "kette_klimpert.mp3"
+  ]
  }
 }
