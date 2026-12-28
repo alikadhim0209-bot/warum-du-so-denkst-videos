@@ -1,7 +1,7 @@
 // 11 deckel: Jule trainiert mit DU, eine Woche. Montag: Topf und Deckel. Dann Unterhose, Babyfoto, Zeugnis; der Baer ist jedes Mal schneller. Samstag kommt Mama.
 // Fahrten: sets/fahrten/kinderzimmer_ep12b_deckel.py (b11_*). Seiten: DU sitzt links auf der Bettkante, Jule steht rechts daneben, Tuer rechts hinten.
 module.exports = (S, X) => {
-  const H = require('./_h')(X), { A, mix, gl } = H, { P, shape, line, ell, rr, smooth, poly, clamp, INK, T, oeffnen, folge } = X, KZ = 'kinderzimmer_a', fa = n => ({ fahrt: 'kinderzimmer_b11_' + n });
+  const H = require('./_h')(X), { A, mix, gl } = H, { P, shape, line, ell, rr, smooth, poly, clamp, INK } = X, KZ = 'kinderzimmer_a', fa = n => ({ fahrt: 'kinderzimmer_b11_' + n });
   const R = require('../../engine/rig.js'), GR = require('../../engine/haende.js'), cast = require('../cast.js'), e = n => { const f = cast[n], B = { ...R.BUILDS[f.build || 'teen'], ...(f.dims || {}) }; return (f.h || B.h) / R.unitsTall(B); };
   const DU = [-2.0, 1.3], JU = [-.95, 1.12], BETT = [-.98, 1.62, .6];
 
@@ -21,13 +21,16 @@ module.exports = (S, X) => {
     shape(c, smooth([[-20, -64], [-6, -78], [18, -76], [26, -62], [4, -56]]), '#ffd23e', { lw: 5, sh: false }); shape(c, ell(20, -80, 12, 11), '#ffd23e', { lw: 5, sh: false }); shape(c, poly([[30, -84], [44, -79], [30, -75]]), '#ff8a1f', { lw: 4, sh: false }); shape(c, ell(22, -83, 2.4, 3), INK, { lw: 0, sh: false });
     shape(c, smooth([[-96, 46], [-60, 38], [-30, 48], [0, 42], [34, 50], [64, 40], [96, 48], [96, 90], [-96, 90]]), '#ffffff', { lw: 5, sh: false }); c.restore(); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(-84, -99, 168, 166); });
   P.reg('e11_zeugnis', (c, o, t) => { c.save(); c.translate(0, 115); c.scale(.30, .30); P.draw(c, 'denkzeugnis', {}, t); c.restore(); });
+  // dieselbe Hose, links am Bund gehalten; kipp dreht sie um die Hand (Bogenmass)
+  P.reg('e11_hose1', (c, o, t) => { c.save(); c.rotate(o.kipp || 0); c.translate(90, 0); P.draw(c, 'e11_hose', { weh: o.weh }, t); c.restore(); });
+  GR.GRIFFE.e11_hose1 = { griff: 'pinz', bei: [13, 46], an: [0, 0], lage: 'steht' };
   for (const n of ['e11_hose', 'e11_foto', 'e11_zeugnis']) GR.TRAGEN[n] = { M: [200, 60, 10], wie: 'seite' };
   const HAELT = { hose: { p: 'e11_hose', M: [200, 56, 10] }, foto: { p: 'e11_foto', M: [200, 90, 10] }, zeugnis: { p: 'e11_zeugnis', M: [184, 90, 10] } };
   // Topf: Griff rechts, Socke schaut heraus. Ursprung = Griff. Deckel: Ursprung = Knauf
-  P.reg('e11_topf', (c, o, t) => { c.save(); c.translate(-128, 6); if (o.socke) { shape(c, smooth([[-66, -48], [-84, -72], [-112, -62], [-124, -26], [-104, -4], [-88, -18], [-86, -38]]), '#e23b30', { lw: 8, shW: 8 }); line(c, [[-116, -40], [-92, -30]], 7, '#fff3dc'); }
-    if (!o.zu) shape(c, ell(0, -44, 78, 15), '#33455f', { lw: 8, sh: false }); if (!o.zu && o.socke) shape(c, smooth([[-50, -40], [-62, -66], [-30, -78], [10, -70], [34, -48], [0, -38]]), '#e23b30', { lw: 8, shW: 8 }); shape(c, g => { g.moveTo(-78, -44); g.quadraticCurveTo(0, -22, 78, -44); g.lineTo(72, 38); g.quadraticCurveTo(0, 64, -72, 38); g.closePath(); }, '#3f9fd8', { lw: 9, shW: 18 }); line(c, [[-56, -16], [-52, 26]], 9, 'rgba(255,255,255,.5)'); c.restore(); line(c, [[-52, -8], [34, -2]], 30, INK); line(c, [[-50, -8], [32, -2]], 15, '#2b3350'); });
-  P.reg('e11_deckel', c => { shape(c, g => { g.moveTo(-88, 46); g.quadraticCurveTo(-70, 12, 0, 10); g.quadraticCurveTo(70, 12, 88, 46); g.quadraticCurveTo(0, 68, -88, 46); g.closePath(); }, '#59b8e6', { lw: 9, shW: 14 }); line(c, [[-56, 32], [-26, 22]], 8, 'rgba(255,255,255,.6)'); shape(c, ell(0, 0, 20, 16), '#ffd23e', { lw: 8, sh: false }); });
-  GR.GRIFFE.e11_topf = { griff: 'kraft', bei: [0, 18], an: [6, -4], lage: 'steht' }; GR.GRIFFE.e11_deckel = { griff: 'pinz', bei: [10, 40], an: [0, 0], lage: 'steht' };
+  P.reg('e11_topf', (c, o, t) => { c.save(); c.translate(-128, 6); if (o.socke) { shape(c, smooth([[-62, -50], [-84, -62], [-112, -48], [-128, -10], [-130, 30], [-110, 42], [-96, 24], [-92, -8], [-78, -34]]), '#e23b30', { lw: 8, shW: 8 }); line(c, [[-126, 2], [-96, 8]], 7, '#fff3dc'); }
+    if (!o.zu) shape(c, ell(0, -44, 78, 15), '#33455f', { lw: 8, sh: false }); if (!o.zu && o.socke) shape(c, smooth([[-50, -40], [-62, -66], [-30, -78], [10, -70], [34, -48], [0, -38]]), '#e23b30', { lw: 8, shW: 8 }); shape(c, g => { g.moveTo(-70, -42); g.quadraticCurveTo(0, -22, 70, -42); g.quadraticCurveTo(79, -42, 78, -32); g.lineTo(72, 38); g.quadraticCurveTo(0, 64, -72, 38); g.lineTo(-78, -32); g.quadraticCurveTo(-79, -42, -70, -42); g.closePath(); }, '#3f9fd8', { lw: 9, shW: 18 }); line(c, [[-56, -16], [-52, 26]], 9, 'rgba(255,255,255,.5)'); c.restore(); line(c, [[-52, -8], [34, -2]], 30, INK); line(c, [[-50, -8], [32, -2]], 15, '#2b3350'); });
+  P.reg('e11_deckel', c => { shape(c, g => { g.moveTo(-88, 46); g.quadraticCurveTo(-70, 12, 0, 10); g.quadraticCurveTo(70, 12, 88, 46); g.quadraticCurveTo(0, 68, -88, 46); g.closePath(); }, '#59b8e6', { lw: 9, shW: 14 }); line(c, [[-56, 32], [-26, 22]], 8, 'rgba(255,255,255,.6)'); shape(c, ell(0, -2, 27, 20), '#ffd23e', { lw: 8, sh: false }); });
+  GR.GRIFFE.e11_topf = { griff: 'kraft', bei: [0, 18], an: [6, -4], lage: 'steht' }; GR.GRIFFE.e11_deckel = { griff: 'pinz', bei: [13, 46], an: [0, -16], lage: 'steht' };
 
   // ---------- Gedanke mit Deckel: Sache geht auf, Baer waechst rechts daneben und schiebt sich davor. auf, baer, vor = Keyframes 0..1 ----------
   const SACHE = { hose: [(c, b) => { const s = b / 236; c.translate(0, -b * .30); c.scale(s, s); }, 'e11_hose', .70], foto: [(c, b) => { const s = b * .80 / 200; c.scale(s, s); }, 'e11_foto', .92], zeugnis: [(c, b) => { const s = b * .80 / 184; c.scale(s, s); }, 'e11_zeugnis', 1.06], apfel: [(c, b) => { c.translate(0, b * .34); c.scale(b * .62 / 1000, b * .62 / 1000); }, 'denkapfel', .72] };
@@ -46,12 +49,12 @@ module.exports = (S, X) => {
   // 1a Totale: DU denkt an einen Apfel, der Baer draengelt sich davor; Jule zeigt mit dem Deckel darauf
   S(1, KZ, fa('tot'), k => { const d = k.w('drängelt'); k.weg([0, .85, 'lin']); k.hand(4); k.schaerfe(4.2, 3); staub(k); k.sfx('plopp', d - .1, .4); k.sfx('wusch_sanft', d + .05, .4); k.sfx('schritte_holz', 0, .3);
     const a = du(k, { emo: [[0, 'neutral'], [d + .3, 'awkward']], look: [[0, .7, .05], [1.2, .5, .1]], kopf: 22 });
-    jule(k, { welt: [[0, -.45, .92], [.75, ...JU, 'lin']], legs: [[0, 'walk'], [.75, 'stand']], blick: [[0, 178], [.7, 178], [1.25, -120]], emo: [[0, 'proud'], [d + .3, 'smug']], look: [[0, -.5, -.1], [d, -.6, -.6], [d + .9, -.5, 0]], arms: [[0, 'down'], [d - .25, { L: [.62, -.36, 'pinz', 0, 'front'], R: [.12, .5, 'kraft', 0, 'front'] }]], hold: { L: 'e11_deckel', R: { p: 'e11_topf', socke: 1 } } });
+    jule(k, { welt: [[0, -.45, .92], [.75, ...JU, 'lin']], legs: [[0, 'walk'], [.75, 'stand']], blick: [[0, -182], [.7, -182], [1.2, -120]], emo: [[0, 'proud'], [d + .3, 'smug']], look: [[0, -.5, -.1], [d, -.6, -.6], [d + .9, -.5, 0]], arms: [[0, { L: [.12, .8, 'pinz', 0, 'front'], R: [.12, .5, 'kraft', 0, 'front'] }], [1.2, { L: [.62, -.36, 'pinz', 0, 'front'], R: [.12, .5, 'kraft', 0, 'front'] }]], hold: { L: 'e11_deckel', R: { p: 'e11_topf', socke: 1 } } });
     deck(k, a, { was: 'apfel', breit: .7, auf: 1, baer: [[0, 0], [d - .1, 0], [d + .15, 1, 'back']], vor: [[0, 0], [d + .1, 0], [d + .5, 1]] }); });
   // 1b Nah: Jule macht den Deckel auf den Topf, ein Zipfel schaut heraus
-  S([1, 'Also'], KZ, fa('jule'), k => { const w = k.w('Deckel'); k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(2.3, 5); staub(k); k.sfx('topf', w + .12, .7); k.sfx('stoff', .3, .25); const zu = k.t > w + .1;
-    const z = k.kf([[0, .96], [w - .35, 1.02], [w + .1, .79, 'in'], [w + .2, .81], [w + .34, .79]]);
-    jule(k, { blick: -92, emo: [[0, 'smug'], [w + .25, 'proud']], look: [[0, -.6, 0], [w - .3, 0, .6], [w + .35, -.5, 0]], tilt: [[0, 0], [w, 4], [w + .5, -4]], arms: { L: [.1, .4, 'pinz', 0, 'front'], R: [.1, .5, 'kraft', 0, 'front'] }, hold: { L: 'e11_deckel', R: { p: 'e11_topf', socke: 1, zu } }, greif: { R: [JU[0] + .1, JU[1] - .2, .69], L: [JU[0] - .22, JU[1] - .2, z] } }); });
+  S([1, 'Also'], KZ, fa('jule'), k => { const w = k.w('Deckel'); k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(2.3, 5); staub(k); k.sfx('topf', w, .7); k.sfx('stoff', .3, .25); const zu = k.t > w;
+    const z = k.kf([[0, .85], [w - .35, .88], [w, .865, 'in']]);
+    jule(k, { blick: -92, emo: [[0, 'smug'], [w + .25, 'proud']], look: [[0, -.6, 0], [w - .3, 0, .6], [w + .35, -.5, 0]], tilt: [[0, 0], [w, 4], [w + .5, -4]], arms: { L: [.1, .4, 'pinz', 0, 'front'], R: [.1, .5, 'kraft', 0, 'front'] }, hold: { L: 'e11_deckel', R: { p: 'e11_topf', socke: 1, zu } }, kopf: [[0, -14], [w - .3, -14], [w + .4, -18]], greif: { R: [JU[0] + .135, JU[1] - .2, .64], L: [JU[0] - k.kf([[0, .52], [w - .35, .50], [w, .392, 'in']]), JU[1] - .2, z] } }); });
 
   // ===== Z2: eine Woche Uebung =====
   const zeigt = (was, y = -75) => ({ hold: { B: { ...HAELT[was], y } } });
@@ -61,35 +64,46 @@ module.exports = (S, X) => {
     jule(k, { welt: BETT, schatten: .3, emo: [[0, 'smug'], [1.05, 'happy']], look: [[0, -.6, 0]], crouch: [[0, .12], [.2, 0]], ...zeigt('hose') });
     deck(k, a, { was: 'hose', breit: .76, hoehe: .98, auf: [[0, 0], [.22, 0], [.45, 1.08], [.6, 1]], baer: [[0, 0], [.62, 0], [.85, 1, 'back']], vor: [[0, 0], [.8, 0], [1.2, 1]] }); });
   // 2b Babyfoto: schon schneller
-  S([2, 'Was'], KZ, fa('ue2'), k => { k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(4, 3); k.sfx('papier', .02, .6); k.sfx('plopp', .18, .5); k.sfx('wusch_sanft', .42, .55);
+  S([2, 'Was'], KZ, fa('ue2'), k => { k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(4, 3); staub(k, '235,242,255'); k.sfx('kinder_lachen', .62, .14); k.sfx('papier', .02, .6); k.sfx('plopp', .18, .5); k.sfx('wusch_sanft', .42, .55);
     const a = du(k, { emo: [[0, 'neutral'], [.18, 'annoyed'], [.75, 'smile']], look: [[0, .6, .1], [.4, .1, .3], [.8, .6, 0]], kopf: [[0, 20], [.4, 4], [.9, 22]] });
     jule(k, { welt: BETT, schatten: .3, emo: [[0, 'happy'], [.6, 'laugh']], look: [-.6, 0], ...zeigt('foto', 5) });
     deck(k, a, { was: 'foto', breit: .76, auf: [[0, 0], [.1, 0], [.28, 1.08], [.38, 1]], baer: [[0, 0], [.3, 0], [.46, 1, 'back']], vor: [[0, 0], [.42, 0], [.66, 1]] }); });
   // 2c Zeugnis: DU isst dabei einen Apfel, der Baer ist sofort da
-  S([2, 'da'], KZ, fa('ue3'), k => { k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(4, 3); staub(k, '255,206,140'); k.sfx('papier', .02, .6); k.sfx('wusch_sanft', .12, .6); k.sfx('stoff', .8, .4); k.sfx('landung', 1.14, .4);
+  S([2, 'da'], KZ, fa('ue3'), k => { k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(4, 3); staub(k, '255,206,140'); k.sfx('papier', .02, .6); k.sfx('wusch_sanft', .2, .6); k.sfx('kinder_lachen', .95, .14); k.sfx('stoff', .8, .4); k.sfx('landung', 1.14, .4);
     const a = du(k, { emo: [[0, 'deadpan'], [.8, 'smug']], look: [[0, .5, .1], [.9, 0, 0]], kopf: [[0, 16], [.9, 0]], arms: 'crossed' });
-    jule(k, { welt: [[0, ...BETT], [.8, ...BETT], [.98, -.98, 1.62, .74, 'steig'], [1.16, -.98, 1.62, .57, 'fall'], [1.34, ...BETT]], legs: [[0, 'stand'], [.8, 'jump'], [1.16, 'stand']], schatten: .3, emo: [[0, 'smug'], [.45, 'surprised'], [.9, 'joy']], look: [[0, -.6, 0], [.4, -.6, -.5], [1.1, -.6, 0]], ...zeigt('zeugnis', -10) });
-    deck(k, a, { was: 'zeugnis', breit: .76, auf: [[0, 0], [.08, 0], [.2, 1]], baer: [[0, 0], [.1, 0], [.2, 1, 'back']], vor: [[0, 0], [.14, 0], [.28, 1]] }); });
+    jule(k, { welt: [[0, ...BETT], [.8, ...BETT], [.98, -.98, 1.62, .74, 'steig'], [1.16, -.98, 1.62, .57, 'fall'], [1.34, ...BETT]], legs: [[0, 'stand'], [.8, 'jump'], [1.16, 'stand']], schatten: .3, blick: -84, kopf: -34, emo: [[0, 'smug'], [.45, 'surprised'], [.9, 'joy']], look: [[0, -.6, 0], [.4, -.6, -.5], [1.1, -.6, 0]], ...zeigt('zeugnis', 18) });
+    deck(k, a, { was: 'zeugnis', breit: .76, auf: [[0, 0], [.12, 1]], baer: [[0, 0], [.16, 0], [.28, 1, 'back']], vor: [[0, 0], [.24, 0], [.4, 1]] }); });
 
   // ===== Z3, Z4: Mama =====
-  const TUER = { welt: [.46, 2.4, 0], breite: .86, freistehend: false, raum: true, farbe: { art: 'wohnung', f: '#ffe6ae', r: '#fff2d4', m: '#e0a83a' }, anschlag: 'rechts', klinke: 1, klinke2: 1, rahmen: .05 };
-  const schild = (k, t) => { const [a, b, d] = [t.blatt(.73, 1.6), t.blatt(.27, 1.6), t.blatt(.73, 1.42)].map(p => k.p3(...(p.welt || p))); if ((b.x - a.x) * (d.y - a.y) < 60) return; k.draw(c => { c.transform((b.x - a.x) / 230, (b.y - a.y) / 230, (d.x - a.x) / 90, (d.y - a.y) / 90, a.x, a.y); shape(c, rr(0, 0, 230, 90, 8), '#ff7a5a', { lw: 7, sh: false }); c.font = '800 56px Baloo, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#ffffff'; c.fillText('MEINS!', 115, 64); }); };
-  const hinterRuecken = (u = 1) => (c, i) => { c.save(); c.translate(i.neck[0] + mix(-14, -78, u), i.neck[1] + mix(112, 92, u)); c.rotate(.6 * u); P.draw(c, 'e11_hose', { weh: .5 }, 0); c.restore(); };
+  const TUER = { welt: [.46, 2.4, 0], breite: .9, hoehe: 2.05, griffHoehe: 1, freistehend: false, raum: true, farbe: { art: 'wohnung', f: '#f6e2b0', r: '#fbeccb', m: '#f6e2b0', kratzer: 0 }, anschlag: 'rechts', klinke: 0, klinke2: 0, rahmen: .012 };
+  // Blatt wie in der Kulisse: zwei Felder, rotes Schild, runder Messingknauf. Liefert den Knauf als Weltpunkt fuer Mamas Hand
+  const haut = (k, t) => { const B = t.e.blaetter[0], V = (u, z, h = .002) => B.f(u, z, h), Z = p => k.p3(...p), kr = f => { const [a, b, c] = [f(.1, .3), f(.8, .3), f(.8, 1.8)].map(Z); return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x); };
+    k.draw(c => { c.fillStyle = '#efe2bf'; c.beginPath(); [[-.03, .02], [.006, .02], [.006, 2.07], [-.03, 2.09]].forEach(([x, z], i) => { const p = k.p3(x, 2.3, z); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); c.fill(); });
+    const vorn = kr(V) > 0, F = vorn ? V : (u, z, h = .002) => B.r(u, z, h), fl = (c, u0, u1, z0, z1, f, h) => { c.fillStyle = f; c.beginPath(); [[u0, z0], [u1, z0], [u1, z1], [u0, z1]].forEach(([u, z], i) => { const p = Z(F(u, z, h)); i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y); }); c.closePath(); c.fill(); }, w = .9, knauf = F(w - .08, 1, .055);
+    if (Math.abs(kr(F)) > 400) k.draw(c => { fl(c, .008, w - .008, .012, 2.04, '#f6e2b0'); for (const [z0, z1] of [[.18, .9], [1.05, 1.87]]) { fl(c, .135, w - .135, z0 - .008, z1, '#dcae74'); fl(c, .135, w - .135, z0, z1, '#f7c887'); }
+      if (vorn) { const [a, b, d] = [[.68, 1.62], [.22, 1.62], [.68, 1.42]].map(q => Z(F(...q, .006))); c.save(); c.transform((b.x - a.x) / 230, (b.y - a.y) / 230, (d.x - a.x) / 100, (d.y - a.y) / 100, a.x, a.y); c.rotate(.05); c.fillStyle = '#c9603f'; c.fillRect(0, 4, 230, 100); c.fillStyle = '#f87b54'; c.fillRect(0, 0, 230, 100); c.font = '800 58px Baloo, sans-serif'; c.textAlign = 'center'; c.fillStyle = '#f6efd6'; c.fillText('MEINS!', 115, 70); c.restore(); }
+      const f = Z(F(w - .08, 1, .004)), p = Z(knauf), r = p.ppm * .036; c.lineCap = 'round'; c.strokeStyle = '#a8761c'; c.lineWidth = r * .9; c.beginPath(); c.moveTo(f.x, f.y); c.lineTo(p.x, p.y); c.stroke(); const g = c.createRadialGradient(p.x - r * .35, p.y - r * .4, r * .1, p.x, p.y, r); g.addColorStop(0, '#fff0b8'); g.addColorStop(.35, '#e9b244'); g.addColorStop(1, '#b27a1e'); c.fillStyle = g; c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fill(); });
+    return B.r(w - .08, 1, .055); };
+  // Jule und die Hose in einer Hand: q 0 = vor dem Bauch (rechte Hand hilft), 1 = hinter der Huefte
+  const einhand = (k, q, los) => { const [x, y] = JU, u = X.clamp(q); return { hold: { L: { p: 'e11_hose1', kipp: 1.25 * los, weh: 1 - .6 * u, s: 1 } },
+    arms: { L: [.2, .5, 'pinz', 0, 'front'], R: los > .5 ? [.2, .9, 'relax', 0, 'front'] : [.2, .5, 'pinz', 0, 'front'] },
+    greif: { L: { welt: [x - mix(.17, .35, u) - .20 * Math.sin(Math.PI * u), y - mix(.2, -.12, u), mix(.80, .92, u) + .04 * Math.sin(Math.PI * u)], hinten: u > .5 }, R: { welt: [x + .21, y - .2, .765], k: 1 - los } } }; };
   // 3a Mama macht die Tuer auf; Jule laesst die Unterhose hinter dem Ruecken verschwinden
   S([3, 'Warum'], KZ, { ...fa('tuer'), off: -.46 }, k => { k.weg([0, .9, 'lin']); k.hand(4); k.schaerfe(5, 3); staub(k); k.sfx('stoff', .62, .6); k.sfx('schritte_flur', 0, .35);
-    const a = du(k, { emo: [[0, 'smug'], [.35, 'shocked'], [.95, 'awkward']], look: [[0, .5, 0], [.3, .9, 0]], kopf: [[0, 14], [.3, 14], [.7, 45]] });
-    const t = k.tuer({ ...TUER, lauf: X.oeffnen(0, .6, { von: 0, bis: .82 }) }); schild(k, t);
-    t.figur('mama', { tiefe: k.kf([[.55, 0], [.72, -.5]]), welt: [[0, .45, 2.85], [.1, .45, 2.85], [.75, .4, 1.98, 'lin']], legs: [[0, 'walk'], [.75, 'stand']], blick: -110, ruhig: true, emo: [[0, 'neutral'], [.8, 'tired']], look: [[0, 0, 0], [.7, -.7, -.5]], greif: { hand: 'R', an: [[0, 1]] } }); t.davor();
-    const weg = k.t > .8; jule(k, { emo: [[0, 'happy'], [.32, 'shocked'], [1, 'awkward']], look: [[0, -.6, 0], [.3, .9, 0]], blick: [[0, -115], [.35, -115], [.95, -48]], ...(weg ? { arms: 'behind', behind: hinterRuecken(gl(k.t, .8, 1.02)) } : zeigt('hose')) });
+    const a = du(k, { emo: [[0, 'smug'], [.35, 'shocked'], [.95, 'awkward']], look: [[0, .5, 0], [.3, .9, 0]], kopf: [[0, 14], [.3, 14], [.7, 45]], blinz: 0 });
+    const t = k.tuer({ ...TUER, lauf: X.oeffnen(0, .6, { von: 0, bis: .82 }) }); const knauf = haut(k, t);
+    t.figur('mama', { tiefe: k.kf([[.55, .35], [.72, -.5]]), welt: [[0, .45, 2.85], [.1, .45, 2.85], [.75, .4, 1.98, 'lin']], legs: [[0, 'walk'], [.75, 'stand']], blick: -110, ruhig: true, emo: [[0, 'neutral'], [.7, 'curious']], look: [[0, 0, 0], [.7, -.6, -.9]], pitch: [[0, 0], [.7, 0], [1, -.5]], greif: { hand: 'R', punkt: knauf, an: [[0, 1]] } }); t.davor();
+    const los = gl(k.t, .42, .62), q = gl(k.t, .5, .86);
+    jule(k, { noblink: true, emo: [[0, 'happy'], [.32, 'shocked'], [1, 'awkward']], look: [[0, -.6, 0], [.3, .6, 0]], blick: [[0, -112], [.42, -112], [.9, -56]], kopf: [[0, 0], [.3, 0], [.6, 24], [.9, 10]], ...einhand(k, q, los) });
     deck(k, a, { was: 'hose', breit: .76, hoehe: .98 }); });
   // 3b Nah: Mama liest den Baeren
   S([3, 'da'], KZ, fa('mama'), k => { const b = k.w('Bär'); k.weg([0, .9, 'lin']); k.hand(3); k.schaerfe(3, 4);
-    const t = k.tuer({ ...TUER, auf: .82 }); t.figur('mama', { tiefe: -.5, welt: [.4, 1.98], blick: -118, ruhig: true, emo: [[0, 'curious'], [b + .1, 'tired']], pitch: [[0, -.5], [b + .1, -.5], [b + .5, 0]], look: [[0, -.6, -.9], [b + .1, -.6, -.8], [b + .35, -.8, .1]], tilt: [[0, 0], [b, -5]], greif: { hand: 'R', an: [[0, 1]] } }); t.davor(); });
+    const t = k.tuer({ ...TUER, auf: .82 }), knauf = haut(k, t); t.figur('mama', { tiefe: -.5, welt: [.4, 1.98], blick: -118, ruhig: true, emo: [[0, 'curious'], [b + .1, 'tired']], pitch: [[0, -.5], [b + .1, -.5], [b + .5, 0]], look: [[0, -.6, -.9], [b + .1, -.6, -.8], [b + .35, -.8, .1]], tilt: [[0, 0], [b, -5]], greif: { hand: 'R', punkt: knauf, an: [[0, 1]] } }); t.davor(); });
   // 4 "Ich mag Baeren." Mama nickt sehr langsam, hinter dem Baeren schaut der Zipfel heraus
   S(4, KZ, fa('ende'), k => { const b = k.w('Bären'); k.weg([0, .9, 'lin']); k.hand(3); k.schaerfe(4.5, 3); staub(k); k.sfx('stoff', b + .7, .4);
     const a = du(k, { emo: [[0, 'awkward'], [b + .45, 'smug']], look: [[0, .8, 0], [b + .6, 0, .05]], kopf: [[0, 40], [b + .5, 40], [b + 1, 12]] });
-    const t = k.tuer({ ...TUER, auf: .82 });
-    t.figur('mama', { tiefe: -.5, welt: [.4, 1.98], blick: -112, ruhig: true, emo: 'tired', look: [-.7, -.1], pitch: [[0, -.35], [b + .05, -.35], [b + .65, 1.1], [b + 1.3, -.2]], lean: [[0, 0], [b + .05, 0], [b + .65, -4], [b + 1.3, 0]], greif: { hand: 'R', an: [[0, 1]] } }); t.davor();
-    jule(k, { blick: -62, arms: 'behind', behind: hinterRuecken(), emo: [[0, 'awkward'], [b + .5, 'smile']], look: [[0, .7, 0], [b + .3, -.6, 0], [b + .8, .6, 0]] });
+    const t = k.tuer({ ...TUER, auf: .82 }), knauf = haut(k, t);
+    t.figur('mama', { tiefe: -.5, welt: [.4, 1.98], blick: -112, ruhig: true, emo: 'tired', look: [-.7, -.1], pitch: [[0, -.4], [b - .1, -.4], [b + .5, 1.5], [b + 1.25, -.1]], lean: [[0, 0], [b - .1, 0], [b + .5, -9], [b + 1.25, 0]], crouch: [[0, 0], [b - .1, 0], [b + .5, .1], [b + 1.25, 0]], greif: { hand: 'R', punkt: knauf, an: [[0, 1]] } }); t.davor();
+    jule(k, { blick: -56, kopf: 10, emo: [[0, 'awkward'], [b + 1.1, 'smile']], look: [[0, .6, 0], [b + .9, .6, 0], [b + 1.05, .2, 0]], ...einhand(k, 1, 1) });
     deck(k, a, { was: 'hose', breit: .76, hoehe: .98, rutsch: [[0, 0], [b + .62, 0], [b + .95, 1]] }); });
 };
