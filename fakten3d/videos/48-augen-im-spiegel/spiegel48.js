@@ -2,7 +2,7 @@
 // Weil das Glas die wirkliche Figur zeigt, stimmen Seiten, Hände und Blick von selbst.
 import {T,V} from 'fakten3d';
 const VS=`uniform mat4 uTM;out vec4 vR;out vec2 vP;void main(){vec4 w=modelMatrix*vec4(position,1.);vP=w.xy;vR=uTM*w;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS=`precision highp float;in vec4 vR;in vec2 vP;uniform sampler2D tS;uniform vec4 uF;uniform vec4 uStr;uniform vec4 uW;uniform vec4 uW2;uniform vec4 uH;uniform float uSt,uT,uRand,uR,uR2,uTr,uAlt;uniform vec3 uDf;
+const FS=`precision highp float;in vec4 vR;in vec2 vP;uniform sampler2D tS;uniform vec4 uF;uniform vec4 uStr;uniform vec4 uW;uniform vec4 uW2;uniform vec4 uH;uniform float uSt,uT,uRand,uR,uR2,uTr,uAlt;uniform vec3 uDf,uGe;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){return vec2(h1(p),h1(p+17.3));}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -25,6 +25,7 @@ void main(){vec2 uv=vR.xy/vR.w;vec2 p=vP;float n=fb(p*26.),nf=fb(p*95.+3.);
   // Tropfen am Glas
   vec3 t1=tropf(p,150.,.30*(1.-.75*dampf)*smoothstep(.45,1.0,rnd)+.10*w*uSt),t2=tropf(p+3.1,330.,.42*dampf+.22*w*uSt);
   // zwei laufende Rinnsale
+  {float ge=mix(1.-uGe.z*smoothstep(1.35,1.0,length((p-uGe.xy)/vec2(.088,.125))),1.,dampf*dampf);t1*=ge;t2*=ge;}/* keine Tropfen auf dem gespiegelten Gesicht: sehen dort wie Pickel aus */
   float ri=0.;vec2 rn=vec2(0.);for(int i=0;i<3;i++){float fi=float(i);float x0=uF.x+(i==0?-.215:i==1?.196:.335)+.0035*sin(p.y*70.+fi*2.)+.0025*sin(p.y*31.);float y0=uF.y+.30-mod(uT*(.030+.012*fi)+.21*fi,.62);float dx=(p.x-x0)/.0032;float an=step(y0,p.y)*smoothstep(.30,.0,p.y-y0);float b=an*max(0.,1.-dx*dx);float k=length((p-vec2(x0,y0))/vec2(.0046,.0062));if(k<1.)b=1.;if(b>ri){ri=b;rn=vec2(dx*.6,0.);if(k<1.)rn=(p-vec2(x0,y0))/vec2(.0046,.0062);}}
   ri*=uTr;dampf*=1.-.85*ri;
   vec2 off=(t1.xy*t1.z*.030+t2.xy*t2.z*.012)+rn*ri*.02;off+=(vec2(vn(p*14.),vn(p*14.+5.))-.5)*.0016;
@@ -40,13 +41,13 @@ void main(){vec2 uv=vR.xy/vR.w;vec2 p=vP;float n=fb(p*26.),nf=fb(p*95.+3.);
   gl_FragColor=vec4(max(c,0.),1.);}`;
 export function spiegelglas(b,{geo,mitte=[0,1.375],halb=[.40,.375],z=0,schaerfe=1}={}){
   const rt=new T.WebGLRenderTarget(Math.round(b.W*schaerfe),Math.round(b.H*schaerfe),{type:T.HalfFloatType,samples:2,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});
-  const u={tS:{value:rt.texture},uTM:{value:new T.Matrix4()},uF:{value:new T.Vector4(mitte[0],mitte[1],halb[0],halb[1])},uStr:{value:new T.Vector4(0,1.27,.2,.024)},uW:{value:new T.Vector4()},uW2:{value:new T.Vector4()},uH:{value:new T.Vector4(0,1.1,.05,0)},uSt:{value:0},uT:{value:0},uRand:{value:1},uR:{value:0},uR2:{value:0},uTr:{value:1},uAlt:{value:1},uDf:{value:new T.Color(.30,.285,.255)}};
+  const u={tS:{value:rt.texture},uTM:{value:new T.Matrix4()},uF:{value:new T.Vector4(mitte[0],mitte[1],halb[0],halb[1])},uStr:{value:new T.Vector4(0,1.27,.2,.024)},uW:{value:new T.Vector4()},uW2:{value:new T.Vector4()},uH:{value:new T.Vector4(0,1.1,.05,0)},uSt:{value:0},uT:{value:0},uRand:{value:1},uR:{value:0},uR2:{value:0},uTr:{value:1},uAlt:{value:1},uDf:{value:new T.Color(.30,.285,.255)},uGe:{value:new T.Vector3()}};
   const m=new T.ShaderMaterial({uniforms:u,vertexShader:VS.replace('out vec4 vR;out vec2 vP','varying vec4 vR;varying vec2 vP'),fragmentShader:FS.replace('in vec4 vR;in vec2 vP','varying vec4 vR;varying vec2 vP')});m.toneMapped=false;
   const me=new T.Mesh(geo||new T.PlaneGeometry(halb[0]*2,halb[1]*2),m);me.position.z=z;b.add(me);me.castShadow=me.receiveShadow=false;me.frustumCulled=true;me.name='spiegelglas';
-  const vc=new T.PerspectiveCamera(),pl=new T.Plane(),n=V(),rw=V(),cw=V(),ro=new T.Matrix4(),la=V(),vw=V(),tg=V(),cp=new T.Vector4(),q=new T.Vector4();let frisch=true;
+  const vc=new T.PerspectiveCamera(),pl=new T.Plane(),n=V(),rw=V(),cw=V(),ro=new T.Matrix4(),la=V(),vw=V(),tg=V(),gp=V(),cp=new T.Vector4(),q=new T.Vector4();let frisch=true;
   const S={mesh:me,u,rt,versteckt:[],nur:[],// Dinge, die im Spiegel nicht zu sehen sein sollen (Zeichen vor der Kamera)
     setze({t=0,st=0,rand=1,streif,wisch,r=0,hauch,rinn=1}={}){frisch=true;u.uT.value=t+7;u.uSt.value=st;u.uRand.value=rand;u.uTr.value=rinn;if(streif)u.uStr.value.set(...streif);if(wisch){u.uW.value.set(...wisch)}u.uR.value=wisch?r:0;if(hauch)u.uH.value.set(...hauch);else u.uH.value.w=0}};
-  me.onBeforeRender=(r,s,cam)=>{if(!frisch||s.overrideMaterial||cam!==b.cam)return;rw.setFromMatrixPosition(me.matrixWorld);cw.setFromMatrixPosition(cam.matrixWorld);n.set(0,0,1);vw.subVectors(rw,cw);if(vw.dot(n)>0)return;frisch=false;vw.reflect(n).negate().add(rw);ro.extractRotation(cam.matrixWorld);la.set(0,0,-1).applyMatrix4(ro).add(cw);tg.subVectors(rw,la).reflect(n).negate().add(rw);
+  me.onBeforeRender=(r,s,cam)=>{if(!frisch||s.overrideMaterial||cam!==b.cam)return;rw.setFromMatrixPosition(me.matrixWorld);cw.setFromMatrixPosition(cam.matrixWorld);n.set(0,0,1);vw.subVectors(rw,cw);if(vw.dot(n)>0)return;frisch=false;if(S.gesicht){gp.copy(S.gesicht());const g=amGlas(cam,gp,z);u.uGe.value.set(g.x,g.y,1)}vw.reflect(n).negate().add(rw);ro.extractRotation(cam.matrixWorld);la.set(0,0,-1).applyMatrix4(ro).add(cw);tg.subVectors(rw,la).reflect(n).negate().add(rw);
     vc.position.copy(vw);vc.up.set(0,1,0).applyMatrix4(ro).reflect(n);vc.lookAt(tg);vc.near=cam.near;vc.far=cam.far;vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);
     u.uTM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
     pl.setFromNormalAndCoplanarPoint(n,rw).applyMatrix4(vc.matrixWorldInverse);cp.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant);const P=vc.projectionMatrix;q.x=(Math.sign(cp.x)+P.elements[8])/P.elements[0];q.y=(Math.sign(cp.y)+P.elements[9])/P.elements[5];q.z=-1;q.w=(1+P.elements[10])/P.elements[14];cp.multiplyScalar(2/cp.dot(q));P.elements[2]=cp.x;P.elements[6]=cp.y;P.elements[10]=cp.z+1-.003;P.elements[14]=cp.w;vc.projectionMatrixInverse.copy(P).invert();

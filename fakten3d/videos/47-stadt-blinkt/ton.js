@@ -10,27 +10,27 @@ export const ton=[
  // Führerraum: Karte, Finger auf Papier
  bett('neu-propeller_innen',3.88,6.45,.42),bett('raum-regen_draussen',3.88,6.45,.35),k('alltag-papier_leicht',4.05,.42),{klang:'alltag-stift_schreibt',ab:4.0,dauer:1.0,vol:.22},k('alltag-papier_leicht',5.45,.30),k('alltag-ruetteln',5.75,.28),
  // Gewitter außen, dann Funkerplatz
- bett('raum-sturm',6.40,7.32,.60,{rein:.12,raus:.12}),bett('neu-propeller_fern',6.40,7.32,.80,{rein:.12,raus:.12}),k('eigene-donnerschlag',6.88,.80),
- bett('neu-propeller_innen',7.24,8.50,.38,{rein:.1}),bett('horror-turm_rauschen',7.24,8.20,.42,{rein:.05,raus:.10}),k('horror-funk_1',7.42,.45),k('horror-lichtschalter_1',7.36,.40),k('horror-lichtschalter_1',7.55,.36),k('horror-lichtschalter_1',7.73,.30),k('horror-funk_4',8.12,.42),k('alltag-seufzer_mann',8.25,.25),
+ bett('raum-sturm',6.40,7.32,.45,{rein:.12,raus:.12}),bett('neu-propeller_fern',6.40,7.32,.50,{rein:.12,raus:.12}),k('eigene-donnerschlag',6.88,.55,{dauer:.75,raus:.35}),
+ bett('neu-propeller_innen',7.24,8.50,.38,{rein:.1}),bett('horror-turm_rauschen',7.24,8.30,.17,{rein:.05,raus:.10}),k('horror-lichtschalter_1',7.34,.42),k('horror-lichtschalter_1',7.53,.40),k('horror-lichtschalter_1',7.71,.38),k('horror-funk_4',8.30,.22),k('alltag-seufzer_mann',8.25,.25),
  // Morsen: im Schalthaus nah, von der Straße aus nur Summen und dumpfes Klacken
  bett('raum-regen_offen',8.44,9.66,.50,{rein:.1,raus:.1}),...MO.slice(0,3).map((t,i)=>k('neu-hebelschalter',t,.80-.06*i)),...MO.slice(0,3).map(t=>k('effekt-funken',t+.01,.16,{dauer:.4})),
  bett('raum-regen_draussen',9.58,11.55,.50,{rein:.1}),bett('neu-propeller_fern',9.58,11.55,.40,{rein:.1}),bett('neu-trafo_brummen',9.60,10.24,.28,{rein:.05,raus:.06}),bett('neu-trafo_brummen',10.59,10.92,.28,{rein:.04,raus:.05}),bett('neu-trafo_brummen',11.25,11.55,.28,{rein:.04}),...MO.slice(3).map(t=>k('horror-turm_schalter',t,.24)),k('effekt-gasp',10.02,.22),k('effekt-bark',10.44,.34),k('effekt-bark',10.72,.26),
  // Rütteln im Führerraum, Bleistift springt
  bett('neu-propeller_innen',11.48,15.12,.46),bett('raum-regen_draussen',11.48,15.12,.40),k('alltag-ruetteln',11.95,.55),k('alltag-ruetteln',12.60,.50,{tempo:.92}),{klang:'alltag-stift_schreibt',ab:12.80,dauer:1.05,vol:.65,tempo:1.15},k('alltag-ruetteln',13.40,.42,{tempo:1.1}),k('alltag-papier_leicht',14.00,.35),k('alltag-ruetteln',14.55,.40),k('alltag-seufzer_mann',14.72,.35),
  // Er lauscht: Motoren ziehen von links nach rechts über das Dach
- bett('raum-regen_offen',15.08,18.38,.50,{raus:.08}),bett('neu-trafo_brummen',15.08,18.38,.32,{raus:.08}),bett('neu-propeller_fern',15.08,17.10,.85,{rein:.3,raus:.6}),k('horror-mast_aechzt_1',16.1,.20,{dauer:1.2,von:2.0,ab:15.6}),k('effekt-donner',16.72,.32),
+ bett('raum-regen_offen',15.08,18.38,.50,{raus:.08}),bett('neu-trafo_brummen',15.08,18.38,.32,{raus:.08}),bett('neu-propeller_fern',15.08,15.96,.45,{rein:.3,raus:.08}),bett('neu-propeller_fern',15.90,17.10,.55,{rein:.08,raus:.6}),k('effekt-donner',16.90,.24),
  // Radio ruft
- bett('horror-turm_rauschen',17.02,18.40,.50,{rein:.08,raus:.06}),k('horror-funk_2',17.16,.62),k('horror-funk_1',17.95,.50),k('mensch-aufatmen_mann',17.75,.25),
+ bett('horror-turm_rauschen',17.02,18.40,.50,{rein:.08,raus:.06}),k('horror-funk_2',17.16,.36),k('horror-funk_1',17.95,.50),k('mensch-aufatmen_mann',17.75,.25),bett('horror-turm_rauschen',18.36,19.84,.14,{rein:.05,raus:.08}),
  // Straße: Anlasser, Scheinwerfer, Reifen im Nassen, Hupe
  bett('raum-regen_draussen',18.30,22.32,.50,{rein:.08}),{klang:'neu-oldtimer_start',ab:18.32,dauer:1.6,vol:.70,raus:.2},bett('alltag-auto_faehrt',18.65,19.88,.40),k('horror-autotuer_1',18.40,.35),k('effekt-honk',19.28,.26,{dauer:.7,raus:.2}),k('neu-auto_nass_vorbei',19.62,.40),
  // Halbmond: ein Wagen nach dem anderen schaltet ein
- bett('alltag-auto_faehrt',19.80,22.30,.30),bett('neu-propeller_fern',20.6,22.32,.60,{rein:.8}),...[19.86,20.03,20.21,20.38,20.56,20.73,20.91,21.08,21.26,21.43].map((t,i)=>k('horror-lichtschalter_1',t,.34-.012*i,{tempo:.92+.03*(i%4)})),k('effekt-donner',21.95,.28),
+ bett('alltag-auto_faehrt',19.80,22.30,.30),bett('neu-propeller_fern',20.6,22.32,.60,{rein:.8}),...[19.86,20.03,20.21,20.38,20.56,20.73,20.91,21.08,21.26,21.43].map((t,i)=>k('horror-lichtschalter_1',t,.34-.012*i,{tempo:.92+.03*(i%4)})),k('effekt-donner',22.66,.16,{dauer:.62,raus:.3}),
  // Landung: Gas weg, Räder im Wasser, Hüte hoch
- bett('raum-regen_draussen',22.26,24.12,.45,{rein:.08}),k('neu-landung_motoren',23.30,.90),k('effekt-wasser_platsch',23.36,.75),k('effekt-splash',23.62,.50),k('effekt-landung',23.32,.55),k('eigene-crew-jubel',23.62,.42,{dauer:1.4,raus:.6}),k('effekt-whoosh_sanft',23.50,.25),
+ bett('raum-regen_draussen',22.26,24.12,.45,{rein:.08}),k('neu-landung_motoren',23.30,.24),k('effekt-wasser_platsch',23.44,.26),k('effekt-splash',23.62,.16),k('effekt-landung',23.42,.20),k('eigene-crew-jubel',24.00,.30,{dauer:1.0,raus:.5}),k('effekt-whoosh_sanft',23.50,.25),
  // Grauer Morgen: Rad schmatzt, Uhr tickt
- bett('neu-amb_herbstwald',24.02,31.78,.55,{rein:.3}),k('effekt-splat',24.20,.55),k('effekt-splat',24.78,.35,{tempo:.8}),k('neu-kraehe',25.25,.25),k('alltag-papier_leicht',25.55,.35),{klang:'alltag-uhr_tickt',ab:25.55,dauer:1.35,vol:.80,rein:.2,raus:.1},k('effekt-gasp',27.0,.28),
+ bett('neu-amb_herbstwald',24.02,31.78,.55,{rein:.3}),k('effekt-splat',24.20,.55),k('effekt-splat',24.78,.35,{tempo:.8}),k('neu-kraehe',25.25,.25),k('alltag-papier_leicht',25.55,.35),{klang:'alltag-uhr_tickt',ab:25.55,dauer:1.35,vol:.80,rein:.2,raus:.1},k('effekt-gasp',27.0,.17),
  // Tauziehen: Seile knarren, Schmatzen, Rad kommt frei, einer plumpst
- bett('raum-menge_murmelt',27.46,31.7,.35),k('horror-mast_aechzt_1',28.0,.55,{dauer:1.9,raus:.2}),k('mensch-held_kraft',28.45,.50),k('horror-schaufel_erde_1',27.85,.32,{dauer:.8}),k('horror-schaufel_erde_1',28.55,.32,{dauer:.8}),k('neu-schlamm_loest',29.20,.90),k('horror-koerper_faellt_1',29.66,.60),k('effekt-splat',29.68,.60),k('mensch-brueder_lachen',29.92,.40),
+ bett('raum-menge_murmelt',27.46,31.7,.35),k('horror-mast_aechzt_1',28.0,.35,{ab:27.55,von:1.6,dauer:1.5,raus:.25}),k('mensch-held_kraft',28.45,.34),k('horror-schaufel_erde_1',27.72,.28,{dauer:.5}),k('horror-schaufel_erde_1',28.14,.26,{dauer:.5}),k('horror-schaufel_erde_1',28.86,.32,{dauer:.4}),k('neu-schlamm_loest',29.24,.70),k('horror-koerper_faellt_1',29.72,.55),k('effekt-splat',29.73,.50),k('mensch-brueder_lachen',30.02,.36),
  // Start über die Köpfe hinweg
  {klang:'neu-ueberflug',ab:29.92,vol:.90,dauer:2.1,raus:.35},k('eigene-crew-jubel',30.75,.45,{dauer:1.2,raus:.5}),k('effekt-applause',30.95,.25,{dauer:.9,raus:.4}),
  // Schluss: Ruhe, Finger klopfen auf den Griff, dann brummt es wieder
