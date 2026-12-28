@@ -81,5 +81,5 @@ Schritte im Schnee im Dreivierteltakt, Quietschen auf Glas, Tropfen, Funk, Wisch
 
 ## Veröffentlichung
 **Titel:** 3 Uhr nachts: In seinem Vorgarten tanzt jemand. Barfuß.
-**Text:** Er ruft den Notruf, weil draußen einer tanzt. Als würde er jemanden im Arm halten. Zähl mal die Schatten. Erfundene Geschichte, mit KI-Hilfe erstellt. #Horrorgeschichte #Gruselgeschichte #Notruf #DunkleAkte
+**Text:** Er ruft den Notruf, weil draußen einer tanzt. Als würde er jemanden im Arm halten. Zähl mal die Schatten. Erfundene Geschichte, mit KI-Hilfe erstellt. #Horrorgeschichte #Gruselgeschichte #Notruf
 **Erster Kommentar:** „Wer hat die Hände an der Decke schon im Flur gesehen? Schreib die Sekunde rein. Und wenn du heute Nacht nicht aus dem Fenster guckst: Like, teilen, abonnieren.“

@@ -2,7 +2,7 @@
 
 Letzte Spalte: Nummern aus der Fehlerliste, auf die bei dieser Einstellung geachtet wird. Für alle Einstellungen gelten außerdem 20, 21, 31, 36, 39, 42 bis 45.
 
-Länge 2:06, 43 Einstellungen, 30 Bilder je Sekunde. Techniken nach WELT3D: immer 4, 5, 12, draußen auch 1, 3, 7, 9.
+Länge 2:03 (die Zeiten in der Tabelle zählen am ungekürzten Bau, 2:06), 43 Einstellungen, 30 Bilder je Sekunde. Techniken nach WELT3D: immer 4, 5, 12, draußen auch 1, 3, 7, 9.
 
 | Nr | ab | Größe | Bild | Neu, Hände, Ton | Fehlerliste |
 |---|---|---|---|---|---|
