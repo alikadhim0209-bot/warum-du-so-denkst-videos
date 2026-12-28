@@ -4,20 +4,22 @@ import * as W from 'welt';
 export const PI=Math.PI,TH=.755;const sin=Math.sin,cos=Math.cos,abs=Math.abs;
 export const s1=(t,a,b)=>stufe(a,b,t);
 const Q4=()=>new T.Quaternion(),Y=V(0,1,0);
-// ================= Schrift: gespiegelte Zeichen, als Schreibmaschinentext erkennbar, aber nicht lesbar
-const FO='"Courier 10 Pitch","FreeMono",monospace',ZE='eanrtsouhmcdkbgwzvqpfy';
+// ================= Schrift: aufrechter Schreibmaschinentext, schlichter Geschäftsbrief
+const FO='"Courier 10 Pitch","FreeMono",monospace';
+const TEXT='we thank you for your letter and are pleased to confirm that the new account has been opened in your name. all papers were checked by our office and may be collected at the front desk during the usual hours. please sign both copies and return one of them to us before the end of the month. the second copy is meant for your own records. should you have any further questions, our staff will be glad to help you at any time. the enclosed list shows every payment that was received since the last report. kindly compare it with your own books and let us know if anything is missing. we will then send you a corrected statement by mail. as agreed, the safe deposit box remains at your disposal and the yearly fee has already been settled.'.split(' ').map((w,i,A)=>!i||A[i-1].endsWith('.')?w[0].toUpperCase()+w.slice(1):w);
+const KOPFZ={1:'Monday, March 14',3:'To the Manager',4:'Main Street Office',5:'Second Floor',8:'Dear Sir or Madam,',31:'Yours sincerely,'};
 export const CW=.0124,LH=.0285,RA=.115;            // Zeichenbreite, Zeilenabstand, Rand (Blattbreite = 1)
 const GRUSS=31;                                    // Zeile der Grußformel
 export const NAMEZEILE=34,NAME='Mistake Out';
 export const zy=z=>.115+z*LH;                      // Grundlinie der Zeile z
-const zeichen=(g,c,x,y,s,dy=0,dunkel=1,gr=1)=>{g.save();g.translate(x+CW/2,y+dy);g.scale(gr,-gr);g.translate(0,.0062);g.rotate((zufall(s,3)-.5)*.05);g.globalAlpha=(.74+.26*zufall(s,7))*dunkel;g.font=`700 ${.0205}px ${FO}`;g.textAlign='center';g.textBaseline='alphabetic';g.scale(.05,.05);g.font=`700 .41px ${FO}`;g.fillText(c,0,0);g.restore()};
+const zeichen=(g,c,x,y,s,dy=0,dunkel=1,gr=1)=>{g.save();g.translate(x+CW/2,y+dy);g.scale(gr,gr);g.rotate((zufall(s,3)-.5)*.05);g.globalAlpha=(.74+.26*zufall(s,7))*dunkel;g.font=`700 ${.0205}px ${FO}`;g.textAlign='center';g.textBaseline='alphabetic';g.scale(.05,.05);g.font=`700 .41px ${FO}`;g.fillText(c,0,0);g.restore()};
 // malt den ganzen Brief in Einheiten der Blattbreite. o: nr, fehler:[zeile,stelle], name:Anzahl Zeichen, fleck 0..1, vergilbt
 export function brief(g,o={}){const nr=o.nr||1;g.fillStyle=o.papier||'#fbf8ef';g.fillRect(-.1,-.1,1.3,1.7);
   // Fasern
   for(let i=0;i<260;i++){g.fillStyle=`rgba(120,100,70,${.03+.05*zufall(i,nr)})`;g.fillRect(zufall(i,2),zufall(i,4)*1.42,.002+.006*zufall(i,5),.0011)}
   // Briefkopf: neutrales Zeichen, Zierlinie
   g.strokeStyle='#3c4a63';g.lineWidth=.0026;g.beginPath();g.arc(.5,.062,.021,0,7);g.stroke();g.beginPath();g.moveTo(.5,.047);g.lineTo(.513,.07);g.lineTo(.487,.07);g.closePath();g.stroke();g.fillStyle='#3c4a63';g.fillRect(.33,.0885,.34,.0018);g.fillRect(.38,.0935,.24,.0012);
-  g.fillStyle='#23252c';let k=nr*1000;const zeile=(z,x0,n,f)=>{let c=0,wort=3+Math.floor(6*zufall(k,1));for(let i=0;i<n;i++){k++;if(--wort<0){wort=2+Math.floor(8*zufall(k,2));continue}const x=RA+x0+i*CW,typ=f&&f===i;if(f&&abs(f-i)===1)continue;if(typ){const cx=x+CW/2,cy=zy(z)-.0055,R=o.glut||.040;g.save();const a=g.createRadialGradient(cx,cy,0,cx,cy,R);a.addColorStop(0,'rgba(255,84,30,.85)');a.addColorStop(.35,'rgba(255,112,44,.42)');a.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=a;g.fillRect(cx-R,cy-R,2*R,2*R);g.fillStyle='#c4170a';zeichen(g,'x',x,zy(z)+.002,k,-.0022,1,1.75);zeichen(g,'e',x+.0016,zy(z)+.002,k+1,.0008,1,1.6);g.restore();g.fillStyle='#23252c'}else zeichen(g,ZE[Math.floor(zufall(k,5)*ZE.length)],x,zy(z),k,(zufall(k,9)-.5)*.0011);c++}};
+  g.fillStyle='#23252c';let k=nr*1000,wn=nr*23;const zeile=(z,x0,n,f)=>{let S='';if(KOPFZ[z]&&(z<9||!o.voll))S=KOPFZ[z];else for(;;){const wo=TEXT[wn%TEXT.length];if(S.length+wo.length+1>n)break;S+=(S?' ':'')+wo;wn++}n=S.length;if(f>=n)f=n-1;for(let i=0;i<n;i++){k++;if(S[i]===' '&&f!==i)continue;const x=RA+x0+i*CW,typ=f&&f===i;if(f&&abs(f-i)===1)continue;if(typ){const cx=x+CW/2,cy=zy(z)-.0055,R=o.glut||.040;g.save();const a=g.createRadialGradient(cx,cy,0,cx,cy,R);a.addColorStop(0,'rgba(255,84,30,.85)');a.addColorStop(.35,'rgba(255,112,44,.42)');a.addColorStop(1,'rgba(255,140,60,0)');g.fillStyle=a;g.fillRect(cx-R,cy-R,2*R,2*R);g.fillStyle='#c4170a';zeichen(g,'x',x,zy(z)+.002,k,.0003,1,1.75);zeichen(g,'e',x+.0016,zy(z)+.002,k+1,.0028,1,1.6);g.restore();g.fillStyle='#23252c'}else zeichen(g,S[i],x,zy(z),k,(zufall(k,9)-.5)*.0011)}};
   const F=o.fehler||[-1,-1],fz=(z,x0,n)=>zeile(z,x0,n,F[0]===z?F[1]:0);
   fz(1,.50,20);fz(3,0,17);fz(4,0,21);fz(5,0,14);fz(8,0,24);let z=10;for(const L of [[61,58,60,33],[60,62,57,61,22],[59,61,60,44],[57,60,38]]){for(const n of L)if(z<GRUSS-2)fz(z++,0,n);z++}if(o.voll)for(z=29;z<44;z++){if(z%6!==4)fz(z,0,z%6===3?35:56+z%5)}
   else fz(GRUSS,0,25);
@@ -33,7 +35,9 @@ export const FEHLER=[[32,24],[35,33],[30,16],[33,38],[36,20],[31,36],[35,14],[32
 export const FEHLERV=[[22,22],[21,36],[23,44],[24,16],[26,30],[22,12]];
 export const FEHLERL=[[22,48],[21,46],[23,50],[24,47],[26,49],[22,45]];
 export const varianten=(n,px=640,F=FEHLER)=>Array.from({length:n},(_,i)=>randlos(briefTex('v'+(F===FEHLER?'':F===FEHLERL?'l':'v')+i+'-'+px,{nr:i+3,fehler:F[i%F.length],glut:.095,voll:1},px)));
-export const papierMat=(map,o={})=>{const m=new T.MeshStandardMaterial({map,roughness:.92,side:T.DoubleSide,...o});return m};
+export const papierMat=(map,o={})=>{const m=new T.MeshStandardMaterial({map,roughness:.92,side:T.DoubleSide,...o});
+  // Rückseite: die Schrift scheint nur schwach durch
+  if(map){m.onBeforeCompile=q=>{q.fragmentShader=q.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n#ifdef DOUBLE_SIDED\nif(!gl_FrontFacing)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.90,.81),.88);\n#endif')};m.customProgramCacheKey=()=>'papier51'}return m};
 // Leinwand, die mitläuft: zeichne(o) nur wenn sich der Schlüssel ändert
 export function lebendBrief(px,aus=[0,0,1,1.414]){const c=document.createElement('canvas');c.width=px;c.height=Math.round(px*aus[3]/aus[2]);const g=c.getContext('2d'),t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;let k='';t.zeichne=o=>{const s=JSON.stringify(o);if(s===k)return;k=s;g.setTransform(1,0,0,1,0,0);g.scale(px/aus[2],px/aus[2]);g.translate(-aus[0],-aus[1]);brief(g,o);t.needsUpdate=true};return t}
 // Blatt: liegt in der x-y-Ebene, Vorderseite +z, Mitte im Ursprung. biege(u,v)=> z

@@ -4,7 +4,7 @@ import {registriereAusdruck} from 'mimik';
 import {kopfPunkte} from '/engine/zubehoer.js';
 import {sie,er,greif,kapseln,mitte,feder,PI,s1} from './figuren.js';
 import {hof,SX,ZX,leineY,leineZ,korbBau} from './hof.js';
-import {socke,haengLinie,tropfen} from './socke.js';
+import {socke,bausch,haengLinie,tropfen} from './socke.js';
 import {hook} from './hook.js';
 const sin=Math.sin,cos=Math.cos,abs=Math.abs;
 registriereAusdruck('prueft',{r:{eyeBlinkRight:1,eyeSquintRight:.9,cheekSquintRight:.9,browDownRight:.85,eyeSquintLeft:.25,browOuterUpLeft:1,browInnerUp:.25,noseSneerRight:.75,mouthLeft:.55,mouthPucker:.25,mouthPress:.4,mouthFrownLeft:.35,mouthShrugLower:.35},kopf:[0,0,0],blinz:0});
@@ -18,7 +18,7 @@ export function garten(b,{korb=[-.86,.32],vol=false,nachbar=true,klammer=true,..
   // Stoff des Kleids: nass = dunkler, glänzender
   const km=[];m.traverse(x=>{const M=x.material;if(M&&M.userData&&M.userData.kleid&&!km.some(y=>y[0]===M))km.push([M,M.color.clone(),M.roughness])});
   const nass=k=>{for(const [M,c,r] of km){M.color.copy(c).multiplyScalar(lerp(1,.50,k));M.roughness=lerp(r,.42,k)}};
-  return{h,m,e,so,dr,k,nass}}
+  return{b,h,m,e,so,dr,k,nass}}
 // Socke an der Leine, Hand der Figur m (n) greift sie. zu 0..1 = Hand an der Socke, druck 0..1
 const OPL={r:{finger:V(.60,.16,.78),flaeche:V(.72,0,-.62),ellbogen:V(-.3,-.95,-.25)},l:{finger:V(-.60,.10,.79),flaeche:V(-.72,0,-.62),ellbogen:V(.3,-.95,-.25)}};
 // AL: Durchhang durch nasse, schwere Wäsche (jede Szene setzt ihn zuerst)
@@ -27,16 +27,19 @@ export function anLeine(G,t,L=[],{wind=.4,naeh=0,ab=.150}={}){const o=ankerS(t),
 // Griffpunkt an der hängenden Socke
 export const griffP=(t,dx=0)=>{const o=ankerS(t);return V(o.x-.004+dx,o.y-.132,o.z+.004)};
 export function handAnSocke(m,n,t,{zu=1,druck=1,weg}={}){const s=n==='r'?-1:1,Z=griffP(t),frei=weg||V(Z.x+s*.16,Z.y-.10,Z.z+.06),p=frei.clone().lerp(Z,zu),op=OPL[n],f=lerp(.22,lerp(.40,.72,druck),zu);greif(m,n,p,op,{f,dau:lerp(.1,.45,druck*zu)})}
-// Socke an der Wange (rechte Hand, Kopf muss fertig sein). Liefert Kapseln und Mittellinie
+// Socke an der Wange (rechte Hand, Kopf muss fertig sein): zusammengeknüllt unter den Fingern, der Fuß hängt aus der Faust. Liefert Mitte und Richtungen
 let WP=null;
-export function anWange(G,t,{druck=1,tief=0}={}){const {m,so}=G;m.updateMatrixWorld(true);const K=m.kopf,W0=K.localToWorld(V(-.0585,-.040+tief,.050)),nr=V(-.80,-.06,.60).transformDirection(K.matrixWorld),auf=V(.10,1,.02).transformDirection(K.matrixWorld);const M=W0.clone().addScaledVector(nr,.0125+.010*(1-druck));
-  // Hand: Handfläche drückt von außen
-  const fi=auf.clone().multiplyScalar(.90).add(V(.42,0,-.10).transformDirection(K.matrixWorld).multiplyScalar(.42)).normalize(),pa=nr.clone().negate();const Z=M.clone().addScaledVector(nr,.026-.004*druck).addScaledVector(fi,-.094);
-  m.hand('r',Z,{finger:fi,flaeche:pa,ellbogen:V(-.55,-.75,.45)});m.finger('r',.10+.05*sin(t*4)*druck,{zei:.06,mit:.10,rin:.14,kle:.18,dau:.05,spreiz:.25});m.updateMatrixWorld(true);
-  if(!WP){WP=kopfPunkte(m).filter(p=>!p[3]&&p[0]<-.02&&p[1]<.045&&p[1]>-.11&&p[2]>-.02)}const kap=kapseln(m,'r');for(let i=0;i<WP.length;i+=3){const p=WP[i],w=K.localToWorld(V(p[0]*m.kopfMass,p[1]*m.kopfMass,p[2]*m.kopfMass)).addScaledVector(nr,-.0095);if(w.distanceTo(M)<.10)kap.push([w,null,.0098])}
-  const vo=V(0,0,1).transformDirection(K.matrixWorld);const P=(u,q,z=0)=>M.clone().addScaledVector(auf,u).addScaledVector(vo,q).addScaledVector(nr,z);
-  const pts=[P(.105,-.052,.030),P(.082,-.030,.012),P(.040,-.006,.0),P(0,.004,0),P(-.045,.006,.004),P(-.090,.008,.018)];const u=pts[5];pts.push(V(u.x+.004*sin(t*3),u.y-.055,u.z+.012),V(u.x+.030,u.y-.105,u.z+.022),V(u.x+.072,u.y-.135+.006*sin(t*3.7),u.z+.030),V(u.x+.100,u.y-.168,u.z+.034));
-  so.setze({punkte:pts,flach:nr,kapseln:kap,raff:[],t,nass:G.sn??.4,falten:1.25});return{M,nr,auf}}
+export function anWange(G,t,{druck=1}={}){const {m,so}=G;m.updateMatrixWorld(true);if(!G.bau)G.bau=bausch(G.b,so);const K=m.kopf,R=(x,y,z)=>V(x,y,z).transformDirection(K.matrixWorld),nr=R(-.86,-.06,.50),auf=R(.06,1,.02).addScaledVector(nr,0),vo=auf.clone().cross(nr).multiplyScalar(-1).normalize();auf.copy(nr).cross(vo).multiplyScalar(-1).normalize();
+  const W0=K.localToWorld(V(-.0575,-.046,.054)),di=lerp(.036,.029,druck),M=W0.clone().addScaledVector(nr,di*.80);
+  // Hand umfasst den Bausch von außen: Finger über die Oberseite gekrümmt, Daumen unter dem Kiefer
+  const na=R(-.97,-.10,.22),fi=R(.10,.97,.14);const Z=M.clone().addScaledVector(na,.040-.006*(1-druck)*-1).addScaledVector(fi,-.082).addScaledVector(vo,-.012);
+  const f=.40+.05*druck;m.hand('r',Z,{finger:fi,flaeche:na.clone().negate(),ellbogen:V(-.62,-.75,.25)});m.finger('r',f,{zei:f*.92,mit:f,rin:f*1.04,kle:f*1.08,dau:.30,spreiz:.10});m.updateMatrixWorld(true);
+  if(!WP){WP=kopfPunkte(m).filter(p=>!p[3]&&p[0]<-.02&&p[1]<.045&&p[1]>-.11&&p[2]>-.02)}const haut=[];for(let i=0;i<WP.length;i+=3){const p=WP[i],w=K.localToWorld(V(p[0]*m.kopfMass,p[1]*m.kopfMass,p[2]*m.kopfMass)).addScaledVector(nr,-.0095);if(w.distanceTo(M)<.10)haut.push([w,null,.0098])}
+  const fing=kapseln(m,'r');G.bau.setze({M,auf,vor:vo,nr,kapseln:[...fing,...haut],a:.047,v:.049,d:di});
+  const P=(u,q,z=0)=>M.clone().addScaledVector(auf,u).addScaledVector(vo,q).addScaledVector(nr,z);
+  // im Bausch liegt der Schaft aufgerollt, Ferse, Fuß und Spitze hängen frei herunter
+  const pts=[P(.012,-.010),P(.014,.010),P(-.004,.014),P(-.010,-.006),P(-.018,.004),P(-.046,.012,.002)];const u=pts[5];pts.push(V(u.x-.002,u.y-.045,u.z+.012),V(u.x+.004+.003*sin(t*3),u.y-.090,u.z+.024),V(u.x+.026,u.y-.130,u.z+.032),V(u.x+.058,u.y-.165+.005*sin(t*3.7),u.z+.036),V(u.x+.082,u.y-.200,u.z+.036));
+  so.setze({punkte:pts,flach:nr,kapseln:fing,raff:[[0,.8,.12],[.14,.8,.12],[.28,.75,.10]],t,nass:G.sn??.4,falten:1.25});return{M,nr,auf}}
 // Socke frei in der Hand (Griff nahe am Bund)
 export function inHand(G,t,n='r',{w=0,sg=.17,raff=.72,dir=1}={}){const {m,so}=G,g=mitte(m,n);const c=cos(w),s=sin(w),q=(x,y,z=0)=>V(g.x+(x*c-y*s)*dir,g.y+x*s+y*c,g.z+z);const pts=[q(-.028,.062,.004),q(-.014,.036),q(0,0),q(.004,-.050,.003),q(.004,-.105,.006),q(.010,-.150,.008),q(.040,-.190,.010),q(.085,-.212,.012),q(.125,-.245,.014),q(.146,-.285,.016)];so.setze({punkte:pts,flach:V(0,0,1),kapseln:kapseln(m,n),raff:[[sg,raff,.10]],t,nass:G.sn??.3})}
 const nieder=(b,k,o={})=>{};
@@ -45,9 +48,9 @@ const aufKoerper=(b,m,n=60)=>{const P=['kopf','oa_l','oa_r'];return b.teilchen(n
 
 // Wasser im Gesicht: stehende Perlen und Tropfen, die über Stirn, Wangen und Kinn laufen
 const nassGesicht=(b,m,h)=>{const K=kopfPunkte(m).filter(p=>!p[3]&&p[2]>.015&&p[1]<.075&&p[1]>-.112).map(p=>V(p[0]*m.kopfMass,p[1]*m.kopfMass,p[2]*m.kopfMass));const nah=(x,y)=>{let e=null,d=9;for(const p of K){const q=Math.hypot(p.x-x,p.y-y);if(q<d-.0012||(q<d+.0012&&e&&p.z>e.z)){d=Math.min(d,q);e=p}}return e.clone()};
-  const frei=(x,y)=>!(abs(abs(x)-.031)<.022&&abs(y)<.016)&&!(abs(x)<.028&&abs(y+.062)<.016);const P=[];for(let i=0;P.length<46&&i<300;i++){const x=(zufall(i,41)-.5)*.13,y=lerp(-.10,.066,zufall(i,42));if(frei(x,y))P.push(nah(x,y))}
+  const frei=(x,y)=>!(abs(abs(x)-.031)<.022&&abs(y)<.016)&&!(abs(x)<.028&&y<-.044&&y>-.096);const P=[];for(let i=0;P.length<46&&i<300;i++){const x=(zufall(i,41)-.5)*.13,y=lerp(-.10,.066,zufall(i,42));if(frei(x,y))P.push(nah(x,y))}
   const L=[];for(let i=0;i<12;i++){const s=i%2?1:-1,x=i<4?s*(.004+.007*zufall(i,43)):s*(.052+.012*zufall(i,43)),w=[];for(let q=0;q<=14;q++)w.push(nah(x*(1-.10*q/14),lerp(.066,-.108,q/14)));for(let r=0;r<2;r++)for(let q=1;q<14;q++)w[q].multiplyScalar(2).add(w[q-1]).add(w[q+1]).multiplyScalar(.25);L.push(w)}
-  const M=h.wasserMat.clone();M.opacity=.55;const v=b.viele(46+36,new T.SphereGeometry(1,12,10),M,(i,t)=>{const k=b._nassG||0;if(k<.02)return null;if(i<46){if(zufall(i,45)>k)return null;const p=m.kopf.localToWorld(P[i].clone()),s=.0007+.0011*zufall(i,44);return{p:p.toArray(),s:[s,s*1.15,s*.9]}}const n=i-46,j=n%12,w=L[j],T0=.75+.55*zufall(n,46),u0=((t/T0+zufall(n,47))%1),u=clamp(u0+.05*sin(u0*18)),q=u*13.99,a=Math.floor(q);if(zufall(n,48)>k)return null;const p=m.kopf.localToWorld(w[a].clone().lerp(w[a+1],q-a)),s=.0011+.0008*zufall(n,49);return{p:p.toArray(),s:[s,s*2.1,s]}},{schatten:false});return v};
+  const M=h.wasserMat.clone();M.color.set('#c99a80');M.opacity=.20;M.envMapIntensity=1.3;M.specularIntensity=1;M.depthWrite=false;const v=b.viele(46+36,new T.SphereGeometry(1,12,10),M,(i,t)=>{const k=b._nassG||0;if(k<.02)return null;if(i<46){if(zufall(i,45)>k)return null;const p=m.kopf.localToWorld(P[i].clone()),s=.0007+.0011*zufall(i,44);return{p:p.toArray(),s:[s,s*1.15,s*.9]}}const n=i-46,j=n%12,w=L[j],T0=.75+.55*zufall(n,46),u0=((t/T0+zufall(n,47))%1),u=clamp(u0+.05*sin(u0*18)),q=u*13.99,a=Math.floor(q);if(zufall(n,48)>k||abs(w[a].x)<.028&&w[a].y<-.044&&w[a].y>-.092)return null;const p=m.kopf.localToWorld(w[a].clone().lerp(w[a+1],q-a)),s=.0011+.0008*zufall(n,49);return{p:p.toArray(),s:[s,s*2.1,s]}},{schatten:false});return v};
 // Regen mit regelbarer Dichte k(t) 0..1
 const regenK=(b,o,k)=>{const m=b.regen(o),s=m.setze;m.setze=t=>{s(t);m.geometry.instanceCount=Math.round(m.geometry.instanceCount*clamp(k(t)));m.visible=m.geometry.instanceCount>0};return m};
 // ============ 0 Aufhänger
@@ -143,27 +146,28 @@ export const trocken={name:'trocken',ab:{satz:14},bau(b){const G=garten(b,{klamm
 // ============ 11 Greift zum Korb – Platsch
 export const platsch={name:'korb-platsch',ab:{satz:15},bau(b){const KO=[-.17,.54],G=garten(b,{korb:KO,klammer:false}),{h,m,e,dr,k}=G;const KB=b.zeit(15,'Korb'),PL=b.zeit(16,'Platsch')+.04,FA=.47;G.sn=0;G.k.rotation.y=.30;const NG=nassGesicht(b,m,h),RG=regenK(b,{staerke:2.4,weite:3.2,wind:[.7,0,.15],boden:.02},t=>s1(t,PL+.10,PL+.50));
   // der erste dicke Tropfen: freier Fall, kommt oben ins Bild
-  const drop=b.netz(h.tropfGeo,h.wasserMat);drop.castShadow=false;const DR=.030;let treff=null;
-  const kr=b.viele(90,h.tropfGeo,h.wasserMat,(i,t)=>{const u=t-PL;if(u<0||u>.62||!treff)return null;const a=i/90*2*PI*7+zufall(i,1)*.5,v=.25+.95*zufall(i,2),vy=.55+1.45*zufall(i,3)*(1.15-.5*zufall(i,2)),y=treff.y+vy*u-4.905*u*u,s=(.0022+.0062*Math.pow(zufall(i,4),2.2))*(1-stufe(.45,.62,u))*stufe(0,.07,u);return{p:[treff.x+cos(a)*(.02+v*u),y,treff.z+sin(a)*(.02+v*u)],s:[s,s*1.2,s],r:[0,0,cos(a)*.6]}},{schatten:false});
+  const glasig=new T.MeshPhysicalMaterial({color:'#4fb0ee',roughness:.03,transparent:true,opacity:.80,envMapIntensity:1.5,clearcoat:1,clearcoatRoughness:.02,emissive:'#1f7fd0',emissiveIntensity:.22});const drop=b.netz(h.tropfGeo,glasig);drop.castShadow=false;const DR=.050;let treff=null;
+  // Spritzer: flacher Kranz feiner, durchsichtiger Tropfen, sie fallen und vergehen
+  const kr=b.teilchen(260,'tropfen',(i,t)=>{const u=t-PL;if(u<0||u>.48||!treff)return null;const a=i/260*2*PI*11+zufall(i,1)*.5,v=.25+.80*zufall(i,2),vy=.45+1.05*zufall(i,3),q=sin(a)>0?.30:.8,s=(.0011+.0024*Math.pow(zufall(i,4),3))*(1-.6*stufe(.25,.48,u))*stufe(0,.04,u);return{p:[treff.x+cos(a)*(.03+v*u),treff.y+vy*u-4.905*u*u,treff.z+sin(a)*(.03+v*q*u)],s,a:.85*(1-stufe(.26,.48,u)),c:[.80,.92,1]}},{boden:null});
   // Nachzügler
   return t=>{h.setze(t,{dunkel:.97,wind:.6,nass:0,tropf:0,zt:t*4+90});const bu=s1(t,.12,KB-.12),auf=s1(t,PL+.02,PL+.22),er2=t>PL?Math.exp(-(t-PL)*9)*sin((t-PL)*48)*.010:0;
     m.rotation.y=.30;b._nassG=s1(t,PL+.02,PL+.16);G.nass(.95*s1(t,PL+.02,PL+.55));const beu=lerp(.0,1.05,bu)-.66*auf;m.stehen(t,{beugen:beu,tief:.20*bu-.06*auf,kopf:[-.22*bu-.16*auf+er2*6,0,.06*sin(t*2.6)*(1-auf)],versatz:[er2,0,-.05*bu]});
     k.updateMatrixWorld(true);const rand=k.localToWorld(V(.285,.300,.0)),rl=rand.clone().add(V(.0,.035,.0));
     // Links greift den Korbrand, rechts hält die Socke über den Korb
-    const kH=k.localToWorld(V(-.12,.60,-.02));greif(m,'r',m._p(-.17,1.55,.22).lerp(kH,bu),{finger:m._r_(lerp(.45,.15,bu),lerp(.75,-.55,bu),lerp(.42,.8,bu)),flaeche:m._r_(.6,lerp(0,-.35,bu),-.5),ellbogen:m._r_(-.9,-.3,-.1)},{f:.72});{const kn=s1(t,.40,KB-.05)*(1-s1(t,PL+.05,PL+.35));m.hand('l',m._p(.24,.92,.12).lerp(m._p(.165,.60,.33),kn),{finger:m._r_(lerp(.05,-.35,kn),lerp(-1,-.55,kn),lerp(.25,.75,kn)),flaeche:m._r_(lerp(-1,-.15,kn),lerp(0,-.85,kn),lerp(0,-.5,kn)),ellbogen:m._r_(.9,.1,-.5)});m.finger('l',lerp(.3,.22,kn),{spreiz:.2})}m.updateMatrixWorld(true);
+    const kH=k.localToWorld(V(-.10,.62,-.06)).lerp(m._p(-.24,.82,.30),auf);greif(m,'r',m._p(-.17,1.55,.22).lerp(kH,bu),{finger:m._r_(lerp(.45,.15,bu),lerp(.75,-.55,bu),lerp(.42,.8,bu)),flaeche:m._r_(.6,lerp(0,-.35,bu),-.5),ellbogen:m._r_(-.9,-.3,-.1)},{f:.72});{const kn=s1(t,.40,KB-.05)*(1-s1(t,PL+.05,PL+.35));m.hand('l',m._p(.24,.92,.12).lerp(m._p(.165,.60,.33),kn),{finger:m._r_(lerp(.05,-.35,kn),lerp(-1,-.55,kn),lerp(.25,.75,kn)),flaeche:m._r_(lerp(-1,-.15,kn),lerp(0,-.85,kn),lerp(0,-.5,kn)),ellbogen:m._r_(.9,.1,-.5)});m.finger('l',lerp(.3,.22,kn),{spreiz:.2})}m.updateMatrixWorld(true);
     inHand(G,t,'r',{w:.18*sin(t*5)*(1-auf*.6)});
     m.schauFolge(t,[[0,e.kopf.getWorldPosition(V()),.4],[.28,k.position.clone().add(V(0,.25,0)),.6,.35],[PL+.06,m._p(-.05,1.35,1.6),.75,.2]]);m.mimikFolge(t,[[0,'freude',1],[.4,'geniessen',.7,.35],[PL+.02,'schock',.95,.07],[PL+.38,'klatschnass',1,.2]],{kopf:false});
     e.rotation.y=-.8;e.stehen(t+3);e.schauFolge(t,[[0,m.kopf.getWorldPosition(V()),.6],[KB+.2,[0,4,-1],.6,.3]]);e.mimikFolge(t,[[0,'freude',.8],[KB+.3,'schock',.8,.2]],{kopf:false});
-    m.updateMatrixWorld(true);const sch=m.kopf.localToWorld(V(.0,.112,.012));treff=sch.clone();kr.setze(t);NG.setze(t);const u=t-(PL-FA),vis=u>0&&t<PL;drop.visible=vis;if(vis){const g=9.81,Hh=.5*g*FA*FA,y=sch.y+Hh-.5*g*u*u;const w=.10*sin(u*30);drop.position.set(sch.x,y+DR,sch.z);drop.scale.set(DR*(1-w),DR*(1.12+w),DR*(1-w))}
+    m.updateMatrixWorld(true);const sch=m.kopf.localToWorld(V(.0,.112,.012));treff=sch.clone();NG.setze(t);const u=t-(PL-FA),vis=u>0&&t<PL;drop.visible=vis;if(vis){const g=9.81,Hh=.5*g*FA*FA,y=sch.y+Hh-.5*g*u*u;const w=.10*sin(u*30);drop.position.set(sch.x,y+DR,sch.z);drop.scale.set(DR*(1-w),DR*(1.12+w),DR*(1-w))}
     dr.setze(sch,{k:0});const Y=drop.visible?drop.position.y:sch.y;const f=s1(t,KB+.02,KB+.34),nah=s1(t,PL-.09,PL+.05);
-    const K0=[.50,1.24,3.0],Z0=[-.18,.84,.30];const p=V(...K0).lerp(V(sch.x+.35,sch.y+.36,sch.z+2.15),f).lerp(V(sch.x+.12,sch.y+.34,sch.z+1.02),nah).lerp(V(sch.x+.16,sch.y+.02,sch.z+1.02),auf),z=V(...Z0).lerp(V(sch.x+.02,sch.y+.13,sch.z),f).lerp(V(sch.x,sch.y+.02,sch.z),nah).lerp(V(sch.x+.01,sch.y-.20,sch.z+.02),auf);b.kamera(p.toArray(),z.toArray(),lerp(lerp(lerp(42,47,f),40,nah),35,auf),{t,wackeln:.003,schuettel:t>PL?.004*Math.exp(-(t-PL)*9):0});b.cam.updateMatrixWorld(true);b.fokus(f>.5?sch:[-.3,1,.2],{blende:lerp(.3,.6,f)})}}};
+    const K0=[.50,1.20,3.0],Z0=[-.18,.54,.30];const p=V(...K0).lerp(V(sch.x+.35,sch.y+.36,sch.z+2.15),f).lerp(V(sch.x+.12,sch.y+.34,sch.z+1.02),nah).lerp(V(sch.x+.16,sch.y+.02,sch.z+1.02),auf),z=V(...Z0).lerp(V(sch.x+.02,sch.y+.13,sch.z),f).lerp(V(sch.x,sch.y+.02,sch.z),nah).lerp(V(sch.x+.01,sch.y-.20,sch.z+.02),auf);b.kamera(p.toArray(),z.toArray(),lerp(lerp(lerp(42,47,f),40,nah),35,auf),{t,wackeln:.003,schuettel:t>PL?.004*Math.exp(-(t-PL)*9):0});b.cam.updateMatrixWorld(true);b.fokus(f>.5?sch:[-.3,1,.2],{blende:lerp(.3,.6,f)})}}};
 
 // ============ 12 Jetzt ist sie wirklich nass
 export const wirklichNass={name:'wirklich-nass',ab:{satz:17},bau(b){const G=garten(b,{klammer:false,vol:false}),{h,m,e,dr}=G;const NA=b.zeit(17,'nass'),D=b.dauer;b._regen=1;const NG=nassGesicht(b,m,h);const R=regenK(b,{staerke:2.4,weite:3.2,wind:[.7,0,.15],boden:.02},()=>b._regen);aufKoerper(b,m);
   // Pfützen auf den Platten und im Gras
   [[.12,1.02,.22,.13],[1.25,-.85,.30,.17],[1.0,.95,.26,.15]].forEach(([x,z,a,c],q)=>{const S=new T.Shape();for(let i=0;i<=60;i++){const w=i/60*2*PI,k=1+.16*sin(w*2+q)+.10*sin(w*3+q*2)+.05*sin(w*7+q);S[i?'lineTo':'moveTo'](cos(w)*a*k,sin(w)*c*k)}const w=b.netz(new T.ShapeGeometry(S,2),new T.MeshPhysicalMaterial({color:'#2f3532',roughness:.05,envMapIntensity:.9,transparent:true,opacity:.62}),[x,.030,z],[-PI/2,0,0]);w.castShadow=false});
   // Wasserfäden vom Kinn und vom Saum
-  const fl=b.viele(40,h.tropfGeo,h.wasserMat,(i,t)=>{if(zufall(i,30)>b._regen+.12)return null;const D0=.34+.3*zufall(i,31),u=((t/D0+zufall(i,32))%1)*D0;let p;if(i<14){p=m.kopf.localToWorld(V((zufall(i,33)-.5)*.05,-.115,.075))}else if(i<28){const a=zufall(i,34)*2*PI;p=m._p(.20*cos(a),.47,.17*sin(a))}else{p=m.k.ua_r.getWorldPosition(V()).add(V(0,-.045,0))}const y=p.y-4.905*u*u;if(y<.03)return null;const s=.0042;return{p:[p.x,y,p.z],s:[s,s*(1.2+u*3),s]}},{schatten:false});
+  const flM=h.wasserMat.clone();flM.color.set('#a9d3ea');flM.opacity=.42;flM.depthWrite=false;const fl=b.viele(40,new T.SphereGeometry(1,12,10),flM,(i,t)=>{if(zufall(i,30)>b._regen+.12)return null;const D0=.34+.3*zufall(i,31),u=((t/D0+zufall(i,32))%1)*D0;let p;if(i<14){p=m.kopf.localToWorld(V((zufall(i,33)-.5)*.05,-.115,.075))}else if(i<28){const a=zufall(i,34)*2*PI;p=m._p(.20*cos(a),.47,.17*sin(a))}else{p=m.k.ua_r.getWorldPosition(V()).add(V(0,-.045,0))}const y=p.y-4.905*u*u;if(y<.03)return null;const s=.0024;return{p:[p.x,y,p.z],s:[s,s*(1.2+u*7),s]}},{schatten:false});
   return t=>{const E=D-.02,ende=s1(t,E-.62,E-.04),reg=1-ende;b._regen=reg;b._nassG=1-s1(t,E-.50,E-.06);h.setze(t,{dunkel:lerp(.95,.15,s1(t,E-.75,E)),wind:lerp(.8,.55,ende),nass:1,last:.13*(1-ende),tropf:1,zt:t*3+lerp(90,0,0)});G.nass(lerp(.95,0,s1(t,E-.45,E-.02)));G.sn=lerp(.95,.5,ende);
     // Anschluss: Haltung läuft in Bild 0 hinein
     const T0=t-E;sieSteht(m,T0,{kopf:[lerp(.05,0,ende),.04*sin(T0*2.2),.10]});const a=m._p(.25,.86,.06);m.hand('l',a,{finger:m._r_(.10,-1,.15),flaeche:m._r_(-1,0,0),ellbogen:m._r_(.6,-.6,-.6)});m.finger('l',.30);
