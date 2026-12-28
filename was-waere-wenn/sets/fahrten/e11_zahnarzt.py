@@ -22,7 +22,7 @@ def _vor(v=False):                                                      # Moebel
     for o in gruppen('stuhl', 'wagen', 'hocker') + (gruppen('lampe') if v else []):
         o.hide_render = True
     for o in gruppen('v'):
-        o.visible_camera = v
+        d = o.dimensions; o.visible_camera = v and not (min(d) < .02 and .95 < sorted(d)[1] < 1.02 and max(d) > 2)   # Riegel im Tuerloch bleibt unsichtbar
 if ANSICHT == 'r':
     # d_start: Kamera faehrt mit dem Stuhl hoch, runter, dreht sich mit (0 / .25 / .5 / .75 / 1)
     _F('d_start', *[(*_um(a, h, d), 27) for a, h, d in ((-9, 1.18, 1.98), (-5, 1.40, 1.9), (0, 1.08, 1.86), (20, 1.18, 1.8), (-16, 1.25, 1.74))], ohne=_o, vorher=_vor)

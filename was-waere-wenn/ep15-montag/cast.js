@@ -54,8 +54,8 @@ const HALB = E11.TEILE.HALBSCHUH;
 const NASSBEIN = (schuh, f) => (c, i) => { if (i.sp.nass) { const S = SCHAFT(c, i, shade(f, -.34), .98, 26, 29); for (const [u, v] of [[.8, -.4], [.55, .2], [.35, -.5], [.68, .55]]) { const p = S(u, v); line(c, [p, [p[0], p[1] + 12]], 5, 'rgba(200,228,250,.75)'); } } schuh(c, i); };
 
 // ---- Los in der Tasche ----
-const losEcke = (c, i, y = -.2) => { const w = i.sp.los; if (!w) return; amRumpf(c, i, ({ W, h, s, z }) => { const l = (-31 + i.dreh) * D; if (Math.cos(l) < .12) return; const k = Math.max(.35, Math.cos(l)), x = Math.sin(l) * W * 1.1; c.translate(x, h * y); c.scale(k, 1); c.rotate(-.24);
-  shape(c, q => { q.moveTo(-17, 10); q.lineTo(-15, -20 + 5 * w); q.quadraticCurveTo(-6, -27 + 9 * w, 2, -25 + 3 * w); q.quadraticCurveTo(12 + 5 * w, -27 + 12 * w, 16 + 3 * w, -19 + 13 * w); q.lineTo(16, 10); q.closePath(); }, '#fff6dc', { lw: 6, sh: false }); if (w > .4) line(c, [[-10, -14], [8, -4]], 2.5, 'rgba(120,96,50,.6)');
+const losEcke = (c, i, y = -.2) => { const w = i.sp.los; if (!w) return; amRumpf(c, i, ({ W, h, s, z }) => { const l = (-40 + i.dreh) * D; if (Math.cos(l) < .12) return; const k = Math.max(.35, Math.cos(l)), x = Math.sin(l) * W * 1.1; c.translate(x, h * y); c.scale(k, 1); c.rotate(-.24);
+  shape(c, q => { q.moveTo(-21, 12); q.lineTo(-19 + 2 * w, -17 + 3 * w); q.quadraticCurveTo(-1, -24 + 3 * w, 14 - 5 * w, -29 + 2 * w); q.quadraticCurveTo(19 + 2 * w, -31 + 11 * w, 20 + w, -26 + 13 * w); q.lineTo(22, 12); q.closePath(); }, '#fff2cc', { lw: 5, sh: false }); line(c, [[-14, 10], [-13 + w, -11 + 3 * w], [13 - 3 * w, -21 + 3 * w], [15, 8]], 2.6, '#c8553d'); line(c, [[-6, 0], [8, -5]], 3.4, '#3a2a5a'); if (w > .4) line(c, [[-15, -9], [17, 3]], 2, 'rgba(120,96,50,.7)');
   c.rotate(.12); line(c, [[-28, 10], [27, 6]], 13, INK); line(c, [[-26, 10], [25, 6]], 6, i.sp.taschenrand || shade(GELB, -.28)); }); };
 const LOS = y => (c, wo, i) => { if (wo === 'mitte') losEcke(c, i, y); };
 

@@ -60,3 +60,6 @@ if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1][:2] == 'sc':
     L('sc2', ((-2.6, -1.7, 1.45), (.55, .75, 1.1), 28), ((-2.1, -1.95, 1.42), (.6, .75, 1.1), 28), **({'samples': 5} if _FIN else {}))      # Theke mit Verkaeuferin
     L('sc3', ((-.35, -.35, 1.3), (1.55, 1.35, 1.2), 32), ((-.2, -.45, 1.3), (1.55, 1.35, 1.2), 32), **({'samples': 5} if _FIN else {}))      # Verkaeuferin nah
     L('sc4', ((1.1, -.9, 1.45), (-.75, .5, 1.2), 32), ((.9, -1.0, 1.43), (-.75, .5, 1.2), 32), **({'samples': 5} if _FIN else {}))           # DU nah
+# ---------- Folge 15, Kapitel 02 (Teil D): Pilot backt, steht hinter der Theke (1.75, 1.5) ----------
+if ANSICHT == 'a':
+    L('d_teig', ((.85, -1.6, 1.62), (1.7, 1.5, 1.62), 26), ((1.2, -1.3, 1.6), (1.72, 1.5, 1.64), 26))   # Pilot auf Tritt z .26

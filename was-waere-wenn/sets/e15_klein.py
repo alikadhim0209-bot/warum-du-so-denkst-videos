@@ -227,7 +227,7 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
         g = fliesen(.4, .3, '#9a938a', '#8b857d', '#5f5a55', .5, .5 if zeit != 't' else .85)
         for q in (1.0, weit - .8):
             kiste(0, q, boden, 40, 1.6, .1, g, .01)
-        u = -13. if weit < 12 else -20.; GL = {'r': .3, 't': .42, 'g': .34}[zeit]
+        u = -13. if weit < 12 else -20.; GL = {'r': .8, 't': .95, 'g': .8}[zeit]
         cols = ['#d9b98a', '#b8c4b4', '#d8a88c', '#c9c2b0', '#c98f7a', '#a9b8c4', '#e0cfa8']; r.shuffle(cols); i = 0
         while u < (13 if weit < 12 else 20):
             b = r.uniform(4.2, 5.8); h = r.choice((5.6, 6.0, 6.4)); c = cols[i % len(cols)]; i += 1
@@ -240,7 +240,7 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
                 for et in range(2):
                     if et == 0 and s == 1:
                         box(X_, weit - .03, boden + .1, 1.0, .1, 2.1, anstrich(('#6a4030', '#2f5a5a', '#7a2f2a', '#39506e')[i % 4]), .02); box(X_, weit - .1, boden, 1.3, .5, .1, mat('#a39c92', .8), .02); continue
-                    an_ = r.random() < (.45 if zeit != 't' else .08)
+                    an_ = r.random() < (.3 if zeit != 't' else .08)
                     bl.window(X_, weit - .02, boden + .95 + et * 2.5, .95, 1.25, '#f2ede2', '#5f7484', lit=an_)
                     if r.random() < .6:
                         for t in (-1, 1):
@@ -1554,8 +1554,8 @@ def rathaus(v):
     L = []; b_, l_ = .11, .55; q = b_ / math.sqrt(2) * 2; s2 = l_ / math.sqrt(2)
     for i in range(int((X1 - X0) / s2) + 2):
         for j in range(int((Y1 - Y0) / q) + 5):
-            L.append((X0 + i * s2 + s2 / 2 - .2, Y0 + j * q - .3, -.03, l_, b_ - .002, .03, 45 if i % 2 else -45))
-    ah.kisten(L, holz_('#a5703c', 'x', .32), .001); kiste(0, (Y0 + Y1) / 2, -.15, X1 - X0 + .6, Y1 - Y0 + .6, .119, '#7d5230', 0)
+            L.append((X0 + i * s2 + s2 / 2 - .2, Y0 + j * q - .3, -.008, l_, b_ - .002, .008, 45 if i % 2 else -45))
+    ah.kisten(L, holz_('#a5703c', 'x', .32), .001); kiste(0, (Y0 + Y1) / 2, -.101, X1 - X0 + .6, Y1 - Y0 + .6, .1, holz_('#8a5a32', 'x', .4), 0)
     box(0, .1, .0, 8.3, 3.3, .014, flausch('#6e2a28', '#4e1c1c'), .005); box(0, .1, .001, 8.0, 3.0, .0145, flausch('#c9a868', '#a08048'), .004); box(0, .1, .002, 7.88, 2.88, .015, flausch('#6e2a28', '#4e1c1c'), .004)
     # Tisch
     with grp('tisch'):
