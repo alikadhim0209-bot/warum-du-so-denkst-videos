@@ -65,7 +65,7 @@ Auftrag: gleicher Text, gleiche Stimmen, gleiche Reihenfolge; Bild, Bewegung und
 
 - Zeiten und Ereignisse in den Bauordner: `python3 film/mama-ereignisse.py <bau>`; Stimmspuren: `python3 film/plan-mama.py <ordner>`, dann `spur_*.wav` in den Bauordner (die mitgelieferten Pläne danach mit git zurückholen, dort stehen die Mundbewegungen)
 - Ton: `KLAENGE=<klaenge>:<sounds> bash film/mama-ton.sh <bau>` (mischt und prüft die Schreckstellen)
-- Rechnen: `bash film/mama-stueck.sh <bau> 0..3`, zusammen `film/mama-zusammen.sh`; Ausschnitt `film/mama-ausschnitt.sh <bau> aus.mp4 1848-2286 ...`
+- Rechnen: `bash film/mama-stueck.sh <bau> 0..3`, Ton `film/mama-ton.sh <bau>`, zusammen `film/mama-film.sh <bilder/> <ton> <aus.mp4> <meister.mp4>`, Teile `film/teile.py`; Ausschnitt `film/mama-ausschnitt.sh <bau> aus.mp4 1848-2286 ...`
 
 ## Große Schrecks (davor Stille)
 74,25 Kopf schießt vor · 159,2 springt aus dem Schrank · 215,02 Haustür · 271,74 Krallen im Dach · 518,6 regt sich im Feuer · 553,2 letzter Blick (der lauteste)
@@ -76,12 +76,12 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 ## Vorgaben des zentralen Chats, 27.12. 19:51 UTC
 - Neue Szene ABFAHRT (alt 244,4 s, 6,6 s lang): Polizisten steigen ein, Wagen fährt ab. Film jetzt 640,844 s = 19.225 Bilder. Weitere Einschübe: SUMMEN 1,3 s am Anfang, BRUELLEN 1,5 s bei alt 209,57.
 - Lauf nicht mehr anhalten, Funde nur sammeln.
-- Vier Teile, lückenlos: 1 bis 3 je 2:30 bis 2:58, Teil 4 kürzer. Nie mitten im Satz, jedes Ende spannend. Geplante Grenzen: 176,8 / 340,4 / 515,63 s (noch am Ton zu prüfen). Ganzer Film nur YouTube, TikTok nur Teile.
+- Vier Teile, lückenlos: 1 bis 3 je 2:30 bis 2:58, Teil 4 kürzer. Nie mitten im Satz, jedes Ende spannend. Grenzen: 176,8 / 339,7 / 515,63 s (am Ton geprüft). Ganzer Film nur YouTube, TikTok nur Teile.
 - ABFAHRT am fertigen Bild dicht prüfen: Türen auf und zu, beide angeschnallt, Hände am Griff, Räder drehen sich, Wesen läuft flüssig, Sitzordnung danach gleich.
 - Gesprächsuhr darf über Schnitte nie rückwärts springen.
 - Zum Schluss: 45 Punkte, Fehlerliste 1 bis 55, Herz, Schreckton, Mitschrift Wort für Wort.
 
-### Gesammelte Funde (Code geändert, Bilder erst nach dem großen Lauf neu rechnen)
+### Gesammelte Funde (Code geändert, inzwischen alles neu gerechnet und im fertigen Bild gut)
 | Bilder | Fund | Stand |
 |---|---|---|
 | 8337–8534 | Türen fielen außerhalb des Blicks zu | Ablauf und Blick geändert, Vorschau gut |
@@ -89,9 +89,11 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 | 8937–9213, 9690–10084 | dunkle Dreiecke auf der Schulter des Fahrers (Unterhemd) | behoben, Vorschau gut |
 | 12440–12524 | Blick steckte zwei bis drei Bilder in der aufschwingenden Wagentür | Junge weicht aus, Hand bleibt am Griff, Türkante geschlossen, Vorschau gut |
 | Ausstieg der Polizisten | dieselbe Tür von außen, jetzt mit geschlossener Kante | Vorschau gut |
+| 4188–4510 | Brauen der bösen Mutter zu hoch gewölbt | eigene Form, gut |
+| 5861, 6373, 7949, 9546, 12932, 16023, 17385, 18222, 18837 | je ein falsches Einzelbild am Ende einer eingefügten Szene | behoben, gut |
+| 6247 | Ärmel vor der Kamera am Fenster | behoben, gut |
+| 18242–18251 | Arm der Mutter wischte durchs Bild | behoben, gut |
+| Ton 1:59, 2:41, 5:52, 8:30 | vier Sätze liefen vor der eingefügten Szene statt unter ihrem Untertitel | behoben, Mitschrift 150 von 150 |
 
-Gesprächsuhr 7580–7770: im gerechneten Bild 0:26 bis 0:31 vorwärts, kein Rücksprung gesehen.
-
-Durchgesehen bis Bild 13090 (Wagentür und Einsteigen alle 4 bis 5 Bilder, übrige Bilder alle 10 bis 15).
-
-Ton (22:00 UTC, neu gemischt): -16,3 LUFS, Spitze -1,3 dB, Schreckton bestanden (6 von 6), Herz: 4 freie Schläge im ganzen Film unter 8 dB Abstand (vorher 22). Teilgrenzen: 176,8 / 339,7 / 515.63 s. Durchgesehen bis Bild 15690, kein neuer Fund.
+## Stand 28.12.: fertig
+Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, Messwerte und Logik-Tabelle: `pruefung/mama-abnahme.md`. Videos: `vorschau`-Ordner des Repos, `mama.mp4` und `mama-teil1.mp4` bis `mama-teil4.mp4`. Nichts hochgeladen, nichts eingeplant.

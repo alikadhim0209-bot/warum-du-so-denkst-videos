@@ -32,7 +32,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 25 Beine und Pedale | erfüllt | 7:04–7:20 |
 | 26 Hände am Lenkrad | erfüllt | 7:11, 7:27–8:39 |
 | 27 Funkgerät greifen und halten | erfüllt | 7:20–7:42 |
-| 28 Sprache vollständig | @28@ | ganzer Film |
+| 28 Sprache vollständig | erfüllt, jeder der 150 Sätze einzeln geprüft | ganzer Film |
 | 29 Innenspiegel | erfüllt, echte gespiegelte Sicht | 7:15–7:18 |
 | 30 Laufgeräusche | gemessen (jeder Bodenkontakt), nicht gehört | 4:09–6:06 |
 | 31 Fahrt zur Brücke | erfüllt | 8:23–8:40 |
@@ -59,12 +59,16 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 - **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
 
 ## Messwerte
-- Ton −16,3 LUFS, Spitze −1,3 dB, Schreckton @SCH@
+- Ton −16,3 LUFS, Spitze −1,3 dB, Schreckton im ganzen Film und in den Teilen bestanden (1:15, 2:57, 4:05, 5:12, 9:53, 10:37). Teil 2 beginnt mit einem Schlag nach 0,5 s, davor kann es dort nicht länger still sein
 - Herz: im ganzen Film 4 frei stehende Schläge unter 8 dB Abstand, sonst darüber
 - Blitze: höchstens 3 in einer Sekunde (kleine Fläche), über ein Viertel des Bildes höchstens 2
 - Kein schwarzes Bild, kein Standbild, kein Abschnitt doppelt (jede Folge von 30 Bildern mit allen anderen verglichen)
 - Bildgrößen, 1 Bild je Sekunde, mit dem Auge gezählt: nah rund 23 %, weit und halbweit zusammen rund 77 %
-- Mitschrift: @ASR@
+- Mitschrift: 150 von 150 Sätzen vollständig zu verstehen. Dabei gefunden und behoben: vier Sätze (1:59, 2:41, 5:52, 8:30) liefen vor der eingefügten Szene statt unter ihrem Untertitel. Kleine Hörfehler der Erkennung wie „Mal am Boden“ statt „Mann am Boden“ (9:53) bleiben, dort spricht der Polizist über Funk und Lärm
+
+- Teile: 2:56,8 / 2:42,9 / 2:55,9 / 2:05,2. Lückenlos, kein Satz angeschnitten, Ende jeweils: sie bricht aus dem Schrank, „Unter das Auto, los!“, Einfahrt auf die Brücke
+- ElevenLabs: 134 Credits, rund 1.200 von erlaubten 2.500 Zeichen
+- Übersicht mit 1 Bild je Sekunde: `mama-uebersicht-1.jpg` bis `-4.jpg` in diesem Ordner
 
 ## Fehlerliste 1 bis 55
 | Nr. | Stand | Bemerkung |
@@ -95,7 +99,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 39 | gut | |
 | 40, 41 | gut (gemessen) | |
 | 42 | gemessen | |
-| 43 | @43@ | |
+| 43 | gut (gemessen) | |
 | 44 | gut | nur ElevenLabs |
 | 45, 46 | gut | |
 | 47 | gut | |
