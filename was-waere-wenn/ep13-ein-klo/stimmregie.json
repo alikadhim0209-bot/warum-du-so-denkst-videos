@@ -1,0 +1,944 @@
+[
+{
+"id": "hook.1",
+"sp": "DU",
+"text": "Ich kann nicht mehr!",
+"tag": "[urgent, shouting, clear and fast]"
+},
+{
+"id": "hook.2",
+"sp": "N",
+"text": "Du hämmerst an die einzige Klotür der ganzen Stadt.",
+"tag": "[urgent, brisk, right in the middle of it]"
+},
+{
+"id": "hook.3",
+"sp": "N",
+"text": "Von innen klopft es zurück.",
+"tag": "[dry, flat punchline]"
+},
+{
+"id": "hook.4",
+"sp": "BUERGERMEISTER",
+"text": "Besetzt.",
+"tag": "[curt, official, flat]"
+},
+{
+"id": "hook.5",
+"sp": "N",
+"text": "Seit drei Stunden. Und keiner weiß, wer da drin sitzt.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "hook.6",
+"sp": "N",
+"text": "Hinter dir stehen achtundfünfzig Leute. Die müssen auch.",
+"tag": "[brisk, dry, last sentence flat]"
+},
+{
+"id": "hook.7",
+"sp": "BECKER",
+"text": "Klopf noch mal! Aber höflich.",
+"tag": "[loud, pushy, then suddenly prim]"
+},
+{
+"id": "eiche.1",
+"sp": "N",
+"text": "Vor dir ist nur noch der Bürgermeister. Der hat seit acht Uhr die Knie zusammen und will sich heute nicht mehr bewegen. Darum klopfst du.",
+"tag": "[brisk, dry, explaining, last sentence flat]"
+},
+{
+"id": "eiche.2",
+"sp": "DU",
+"text": "Hallo? Wer ist denn da?",
+"tag": "[calling out loudly, clear and quick]"
+},
+{
+"id": "eiche.3",
+"sp": "BUERGERMEISTER",
+"text": "Das hört der nicht. Zehn Zentimeter Eiche. Damit man draußen nichts hört.",
+"tag": "[matter of fact, stiff, brisk]"
+},
+{
+"id": "eiche.4",
+"sp": "BECKER",
+"text": "Papier gibt auch keiner aus!",
+"tag": "[loud complaint, indignant]"
+},
+{
+"id": "brunnen.1",
+"sp": "N",
+"text": "Direkt neben der Schlange steht der Brunnen. Er plätschert. Achtundfünfzig Leute gucken in die andere Richtung.",
+"tag": "[dry, brisk, observing]"
+},
+{
+"id": "brunnen.2",
+"sp": "DU",
+"text": "Kann den mal einer abstellen?",
+"tag": "[strained, clear, fast]"
+},
+{
+"id": "brunnen.3",
+"sp": "BUERGERMEISTER",
+"text": "Der Hahn ist drinnen.",
+"tag": "[stiff, dry, short]"
+},
+{
+"id": "brunnen.4",
+"sp": "N",
+"text": "Er zeigt mit den Augen auf die Klotür.",
+"tag": "[dry, flat]"
+},
+{
+"id": "brunnen.5",
+"sp": "N",
+"text": "Du kreuzt die Beine und rechnest. Beim Rechnen hörst du das Wasser nicht so.",
+"tag": "[brisk, confiding]"
+},
+{
+"id": "brunnen.6",
+"sp": "N",
+"text": "Drei Minuten für jeden. Macht zwanzig Leute in der Stunde und vierhundertachtzig am Tag. So viele Termine stehen auf dem Plan neben der Tür. Du hast den um drei nach sechs.",
+"tag": "[quick, precise, counting it through]"
+},
+{
+"id": "brunnen.7",
+"sp": "N",
+"text": "Sonst heißt es da: Drei Minuten, junger Mann. Tür zu, fertig. Heute sagt das keiner.",
+"tag": "[dry, quoting briskly, last sentence flat]"
+},
+{
+"id": "busch.1",
+"sp": "N",
+"text": "Zwanzig nach neun. Hinter dem Rathaus gibt es einen Busch. Deine Freundin Jule hält dir den Platz frei, und du gehst hin. In sehr kleinen Schritten.",
+"tag": "[brisk, dry, last sentence amused]"
+},
+{
+"id": "busch.2",
+"sp": "N",
+"text": "Vor dem Busch steht ein Polizist.",
+"tag": "[brisk, flat]"
+},
+{
+"id": "busch.3",
+"sp": "POLIZIST",
+"text": "Weitergehen.",
+"tag": "[official, bored, curt]"
+},
+{
+"id": "busch.4",
+"sp": "DU",
+"text": "Ich muss aber!",
+"tag": "[urgent, clear, protesting]"
+},
+{
+"id": "busch.5",
+"sp": "POLIZIST",
+"text": "Ich auch.",
+"tag": "[flat, pained, quick]"
+},
+{
+"id": "busch.6",
+"sp": "N",
+"text": "Also wieder zurück.",
+"tag": "[dry, flat]"
+},
+{
+"id": "busch.7",
+"sp": "DU",
+"text": "Warum haben wir eigentlich nur eins?",
+"tag": "[exasperated, clear, quick]"
+},
+{
+"id": "busch.8",
+"sp": "BUERGERMEISTER",
+"text": "Das hat der Stadtrat beschlossen. Eins reicht.",
+"tag": "[proud, matter of fact]"
+},
+{
+"id": "busch.9",
+"sp": "DU",
+"text": "Wann war das?",
+"tag": "[quick, curious]"
+},
+{
+"id": "busch.10",
+"sp": "BUERGERMEISTER",
+"text": "Neunzehnhundertvier.",
+"tag": "[solemn but brisk]"
+},
+{
+"id": "busch.11",
+"sp": "BUERGERMEISTER",
+"text": "Da waren wir elf.",
+"tag": "[dry, completely serious]"
+},
+{
+"id": "schlagloch.1",
+"sp": "N",
+"text": "Papa sitzt schon im Auto.",
+"tag": "[brisk, a little hopeful]"
+},
+{
+"id": "schlagloch.2",
+"sp": "PAPA",
+"text": "Ich fahr rüber in den Nachbarort. Sind nur sieben Kilometer.",
+"tag": "[confident, practical, brisk]"
+},
+{
+"id": "schlagloch.3",
+"sp": "N",
+"text": "Vier Minuten später ist er wieder da. Das Auto humpelt. Papa sitzt sehr gerade.",
+"tag": "[dry, brisk, deadpan ending]"
+},
+{
+"id": "schlagloch.4",
+"sp": "PAPA",
+"text": "Da ist ein Schlagloch.",
+"tag": "[flat, very composed]"
+},
+{
+"id": "schlagloch.5",
+"sp": "DU",
+"text": "Schlimm?",
+"tag": "[quick, worried, clear]"
+},
+{
+"id": "schlagloch.6",
+"sp": "PAPA",
+"text": "Noch so eins, und ich brauch einen neuen Sitz.",
+"tag": "[stiff, controlled, dry]"
+},
+{
+"id": "schlagloch.7",
+"sp": "BUERGERMEISTER",
+"text": "Das Schlagloch ist bekannt. Das steht auf der Liste.",
+"tag": "[official, unbothered, brisk]"
+},
+{
+"id": "schlagloch.8",
+"sp": "N",
+"text": "Papa holt den Wagenheber aus dem Kofferraum. Für den Reifen müsste er sich jetzt bücken.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "schlagloch.9",
+"sp": "N",
+"text": "Er bleibt lieber stehen.",
+"tag": "[deadpan]"
+},
+{
+"id": "baecker.1",
+"sp": "N",
+"text": "Kurz vor zehn. Frau Becker hält dir einen Geldschein hin.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "baecker.2",
+"sp": "BECKER",
+"text": "Zwanzig Euro für deinen Platz.",
+"tag": "[brisk bargaining, eager]"
+},
+{
+"id": "baecker.3",
+"sp": "DU",
+"text": "Da ist doch auch zu.",
+"tag": "[quick, puzzled, clear]"
+},
+{
+"id": "baecker.4",
+"sp": "BECKER",
+"text": "Aber weiter vorne zu.",
+"tag": "[practical, quick, flat punchline]"
+},
+{
+"id": "baecker.5",
+"sp": "N",
+"text": "Zehn Uhr. Achtzig Leute. Jule fängt an zu ermitteln.",
+"tag": "[brisk, building suspense]"
+},
+{
+"id": "baecker.6",
+"sp": "JULE",
+"text": "Wer war als Letzter drin?",
+"tag": "[sharp, detective-like, brisk]"
+},
+{
+"id": "baecker.7",
+"sp": "N",
+"text": "Fünf Uhr siebenundfünfzig, der Bäcker. Er ist der Einzige hier mit guter Laune. Er hat eine große Apfelschorle dabei.",
+"tag": "[brisk, dry, amused]"
+},
+{
+"id": "baecker.8",
+"sp": "BAECKER",
+"text": "Bei mir war alles normal. Eine Minute, Hände waschen, raus.",
+"tag": "[cheerful, relaxed, chatty]"
+},
+{
+"id": "baecker.9",
+"sp": "JULE",
+"text": "Tür auf oder zu?",
+"tag": "[sharp, quick question]"
+},
+{
+"id": "baecker.10",
+"sp": "BAECKER",
+"text": "Auf.",
+"tag": "[cheerful, short]"
+},
+{
+"id": "baecker.11",
+"sp": "N",
+"text": "Um sechs war sie zu. Dazwischen liegen zwei Minuten, die keinem gehören. Da ist einer rein.",
+"tag": "[brisk, suspenseful, dry]"
+},
+{
+"id": "baecker.12",
+"sp": "N",
+"text": "Der Bäcker trinkt aus. Achtzig Leute hören ihm beim Schlucken zu.",
+"tag": "[dry, flat]"
+},
+{
+"id": "elefant.1",
+"sp": "DU",
+"text": "Vielleicht ist es ja ein Tier.",
+"tag": "[quick, thinking aloud, clear]"
+},
+{
+"id": "elefant.2",
+"sp": "JULE",
+"text": "Kann nicht sein. Das haben Forscher gemessen. Hund, Ziege, Elefant. Alle über drei Kilo brauchen ungefähr gleich lang. Einundzwanzig Sekunden.",
+"tag": "[clever, brisk, very sure]"
+},
+{
+"id": "elefant.3",
+"sp": "DU",
+"text": "Echt?",
+"tag": "[surprised, quick]"
+},
+{
+"id": "elefant.4",
+"sp": "JULE",
+"text": "Echt.",
+"tag": "[short, dry, certain]"
+},
+{
+"id": "elefant.5",
+"sp": "N",
+"text": "Du guckst hoch zur Turmuhr. Vier Stunden.",
+"tag": "[dry, flat]"
+},
+{
+"id": "elefant.6",
+"sp": "JULE",
+"text": "Dann ist es kein Elefant.",
+"tag": "[flat, logical conclusion]"
+},
+{
+"id": "schluckauf.1",
+"sp": "N",
+"text": "Halb elf. Dein Sportlehrer übernimmt die Schlange.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "schluckauf.2",
+"sp": "BRANDT",
+"text": "Ab jetzt wird nicht gelacht! Nicht geniest! Und keiner sagt Wasserfall!",
+"tag": "[barking orders, loud, brisk]"
+},
+{
+"id": "schluckauf.3",
+"sp": "BECKER",
+"text": "Hat er gerade Wasserfall gesagt?",
+"tag": "[confused, loud, quick]"
+},
+{
+"id": "schluckauf.4",
+"sp": "N",
+"text": "Neunzig Leute gehen in die Knie. Und du machst ein Geräusch, das du heute wirklich nicht brauchen kannst.",
+"tag": "[brisk, growing dread, dry ending]"
+},
+{
+"id": "schluckauf.5",
+"sp": "DU",
+"text": "Hick.",
+"tag": "[hiccup]"
+},
+{
+"id": "schluckauf.6",
+"sp": "N",
+"text": "Jedes Hick drückt genau da, wo kein Platz mehr ist.",
+"tag": "[precise, dry, brisk]"
+},
+{
+"id": "schluckauf.7",
+"sp": "JULE",
+"text": "Da hilft nur Erschrecken.",
+"tag": "[clever, matter of fact]"
+},
+{
+"id": "schluckauf.8",
+"sp": "DU",
+"text": "Nein!",
+"tag": "[shouting, alarmed, clear]"
+},
+{
+"id": "schluckauf.9",
+"sp": "BRANDT",
+"text": "Nein!",
+"tag": "[shouting, barking, alarmed]"
+},
+{
+"id": "schluckauf.10",
+"sp": "BUERGERMEISTER",
+"text": "Nein!",
+"tag": "[shouting, alarmed, quick]"
+},
+{
+"id": "zaehlen.1",
+"sp": "N",
+"text": "Elf Uhr. Der Bürgermeister lässt die Glocke läuten, bis die ganze Stadt auf dem Markt steht. Wer jetzt fehlt, der sitzt da drin.",
+"tag": "[brisk, businesslike]"
+},
+{
+"id": "zaehlen.2",
+"sp": "N",
+"text": "Herr Brandt zählt durch wie beim Schulausflug.",
+"tag": "[dry, brisk]"
+},
+{
+"id": "zaehlen.3",
+"sp": "BRANDT",
+"text": "Vierhundertachtundsiebzig. Vierhundertneunundsiebzig. Und ich.",
+"tag": "[counting loudly and fast, proud]"
+},
+{
+"id": "zaehlen.4",
+"sp": "DU",
+"text": "Und wie viele sind wir?",
+"tag": "[quick, tense, clear]"
+},
+{
+"id": "zaehlen.5",
+"sp": "BUERGERMEISTER",
+"text": "Vierhundertachtzig. Steht doch auf dem Plan.",
+"tag": "[matter of fact, brisk]"
+},
+{
+"id": "zaehlen.6",
+"sp": "N",
+"text": "Es fehlt keiner. Die ganze Stadt steht draußen.",
+"tag": "[flat, quiet but brisk]"
+},
+{
+"id": "zaehlen.7",
+"sp": "N",
+"text": "Und von innen klopft es.",
+"tag": "[dry, ominous, flat]"
+},
+{
+"id": "fremder.1",
+"sp": "BECKER",
+"text": "Dann ist das ein Fremder!",
+"tag": "[loud, outraged]"
+},
+{
+"id": "fremder.2",
+"sp": "BUERGERMEISTER",
+"text": "Auf unserem Klo!",
+"tag": "[indignant, loud]"
+},
+{
+"id": "fremder.3",
+"sp": "BUERGERMEISTER",
+"text": "Dem ziehen wir die Tür weg!",
+"tag": "[determined, rallying, loud]"
+},
+{
+"id": "fremder.4",
+"sp": "N",
+"text": "Herr Brandt holt das dicke Seil aus der Turnhalle und knotet es an die Klinke.",
+"tag": "[brisk, dry, mock-heroic]"
+},
+{
+"id": "fremder.5",
+"sp": "BRANDT",
+"text": "Wer heute schon war, nach vorne! Die anderen ziehen im Kopf mit!",
+"tag": "[loud commands, brisk]"
+},
+{
+"id": "fremder.6",
+"sp": "N",
+"text": "Du stehst so dicht an der Tür, dass du als Einziger den Riss siehst. Er fängt über der Tür an. Heute früh war er halb so lang.",
+"tag": "[brisk, growing concern]"
+},
+{
+"id": "fremder.7",
+"sp": "DU",
+"text": "Da rieselt was!",
+"tag": "[alarmed, clear, quick]"
+},
+{
+"id": "fremder.8",
+"sp": "BUERGERMEISTER",
+"text": "Der Turm ist alt. Der darf das.",
+"tag": "[calm, dismissive, dry]"
+},
+{
+"id": "stuhl.1",
+"sp": "BRANDT",
+"text": "Und der Haufen da muss weg!",
+"tag": "[barking order, brisk]"
+},
+{
+"id": "stuhl.2",
+"sp": "N",
+"text": "Neben der Tür liegen die Jacken. Seit es warm ist, wirft jeder seine obendrauf. Du nimmst die erste weg, die zehnte, die dreißigste.",
+"tag": "[brisk, rhythmic, counting up]"
+},
+{
+"id": "stuhl.3",
+"sp": "N",
+"text": "Darunter steht ein Stuhl.",
+"tag": "[short, surprised, flat]"
+},
+{
+"id": "stuhl.4",
+"sp": "N",
+"text": "Auf dem Sitz liegt ein Kissen, und auf das Kissen hat jemand einen Namen gestickt. Lore. Dahinter lehnt ein Fahrrad. Der Vorderreifen ist platt.",
+"tag": "[curious, brisk, observing closely]"
+},
+{
+"id": "stuhl.5",
+"sp": "DU",
+"text": "Hick. Wem gehört der Stuhl?",
+"tag": "[hiccup, then quick and curious, clear]"
+},
+{
+"id": "stuhl.6",
+"sp": "BECKER",
+"text": "Der steht da immer.",
+"tag": "[casual, shrugging, quick]"
+},
+{
+"id": "stuhl.7",
+"sp": "DU",
+"text": "Und wer ist Lore?",
+"tag": "[quick, puzzled, clear]"
+},
+{
+"id": "stuhl.8",
+"sp": "N",
+"text": "Frau Becker guckt Papa an. Papa guckt den Bürgermeister an. Der Bürgermeister guckt auf den Plan.",
+"tag": "[brisk, dry, chain of looks]"
+},
+{
+"id": "stuhl.9",
+"sp": "BUERGERMEISTER",
+"text": "Eine Lore haben wir nicht.",
+"tag": "[official, certain, flat]"
+},
+{
+"id": "seil.1",
+"sp": "N",
+"text": "Fünf vor zwölf. Hundertzwanzig Leute waren heute schon. Die nehmen jetzt das Seil.",
+"tag": "[brisk, tense]"
+},
+{
+"id": "seil.2",
+"sp": "BRANDT",
+"text": "Und! Zieht!",
+"tag": "[shouting a rowing command, loud]"
+},
+{
+"id": "seil.3",
+"sp": "N",
+"text": "Die Tür knarrt. Der Riss läuft einen Meter nach oben. Ein Stein knallt neben deinen Schuh.",
+"tag": "[brisk, tense, clipped]"
+},
+{
+"id": "seil.4",
+"sp": "BRANDT",
+"text": "Und! Zieht!",
+"tag": "[shouting a rowing command, louder]"
+},
+{
+"id": "seil.5",
+"sp": "N",
+"text": "Du guckst weg. Rüber zum Rathaus. Da hängt ein Schild, schon dein ganzes Leben lang.",
+"tag": "[brisk, realizing, building up]"
+},
+{
+"id": "seil.6",
+"sp": "N",
+"text": "Einwohner: vierhunderteinundachtzig.",
+"tag": "[flat, stunned, clear]"
+},
+{
+"id": "seil.7",
+"sp": "DU",
+"text": "Halt! Hick! Das ist kein Fremder! Das ist einer von uns!",
+"tag": "[shouting, hiccup, urgent, very clear]"
+},
+{
+"id": "seil.8",
+"sp": "BUERGERMEISTER",
+"text": "Wir sind doch vollzählig!",
+"tag": "[confused, protesting, brisk]"
+},
+{
+"id": "seil.9",
+"sp": "DU",
+"text": "Da steht aber einer mehr!",
+"tag": "[urgent, firm, clear]"
+},
+{
+"id": "seil.10",
+"sp": "N",
+"text": "Das Seil wird locker. Vierhundertachtzig Köpfe drehen sich zum Schild.",
+"tag": "[brisk, tense, then quiet fact]"
+},
+{
+"id": "seil.11",
+"sp": "BUERGERMEISTER",
+"text": "Das ist vom Landkreis. Ich dachte, die haben sich verzählt.",
+"tag": "[dry, sheepish, matter of fact]"
+},
+{
+"id": "seil.12",
+"sp": "BECKER",
+"text": "Ja, wen haben wir denn vergessen?",
+"tag": "[honestly puzzled, loud]"
+},
+{
+"id": "seil.13",
+"sp": "N",
+"text": "Alle gucken nach links und nach rechts. Keinem fällt jemand ein.",
+"tag": "[dry, brisk, flat ending]"
+},
+{
+"id": "seil.14",
+"sp": "N",
+"text": "Und jetzt klopft es auch nicht mehr.",
+"tag": "[flat, dry, brisk]"
+},
+{
+"id": "seil.15",
+"sp": "N",
+"text": "Dein Schluckauf ist weg.",
+"tag": "[short, flat]"
+},
+{
+"id": "heben.1",
+"sp": "N",
+"text": "Du klopfst. Ein Mal.",
+"tag": "[brisk, tense]"
+},
+{
+"id": "heben.2",
+"sp": "N",
+"text": "Nichts.",
+"tag": "[short, flat]"
+},
+{
+"id": "heben.3",
+"sp": "N",
+"text": "Du guckst nach oben. Der große Stein über der Tür ist runtergerutscht. Er liegt auf der Tür, darum klemmt sie. Zieht man sie raus, fällt er. Genau dahin, wo einer steht, der endlich rauswill.",
+"tag": "[brisk, clear, explaining, urgent]"
+},
+{
+"id": "heben.4",
+"sp": "DU",
+"text": "Nicht ziehen! Heben! Papa, den Wagenheber!",
+"tag": "[urgent, commanding, clear and fast]"
+},
+{
+"id": "heben.5",
+"sp": "N",
+"text": "Papa hat ihn immer noch in der Hand. Seit halb zehn.",
+"tag": "[dry, flat punchline]"
+},
+{
+"id": "heben.6",
+"sp": "N",
+"text": "Neben der Tür ist eine Nische. Da passt Papa nicht rein, und Herr Brandt auch nicht. Du passt. Wagenheber auf den Boden, Balken vom Marktstand drauf, und der Balken unter den Stein.",
+"tag": "[brisk, practical, confident]"
+},
+{
+"id": "heben.7",
+"sp": "N",
+"text": "Jetzt musst du nur noch in die Hocke.",
+"tag": "[dry, tense]"
+},
+{
+"id": "heben.8",
+"sp": "JULE",
+"text": "Nicht an den Brunnen denken.",
+"tag": "[calm, helpful, deadpan]"
+},
+{
+"id": "heben.9",
+"sp": "N",
+"text": "Du warst seit dreißig Stunden nicht. Du gehst in die Hocke.",
+"tag": "[dry, matter of fact]"
+},
+{
+"id": "heben.10",
+"sp": "N",
+"text": "Du kurbelst. Der Balken knackt. Du kurbelst. Dir läuft der Schweiß in die Augen, und du bist froh, dass es nur Schweiß ist.",
+"tag": "[rhythmic, effortful pace, brisk, dry joke]"
+},
+{
+"id": "heben.11",
+"sp": "N",
+"text": "Oben knirscht es. Der Stein geht hoch. Einen Fingerbreit.",
+"tag": "[tense, brisk, clipped]"
+},
+{
+"id": "heben.12",
+"sp": "N",
+"text": "Klack.",
+"tag": "[one word, crisp, flat]"
+},
+{
+"id": "lore.1",
+"sp": "N",
+"text": "In der Tür steht eine kleine Frau mit einer blauen Schürze. Vor ihr steht die ganze Stadt. Sie guckt auf ihre Stoppuhr.",
+"tag": "[brisk, plain, observing]"
+},
+{
+"id": "lore.2",
+"sp": "LORE",
+"text": "Herr Bürgermeister. Sie sind sechs Stunden zu spät.",
+"tag": "[calm, friendly, sober older woman, mildly reproachful]"
+},
+{
+"id": "lore.3",
+"sp": "BECKER",
+"text": "Ach. Die.",
+"tag": "[dry, unimpressed]"
+},
+{
+"id": "lore.4",
+"sp": "N",
+"text": "Die Stimme kennst du. Drei Minuten, junger Mann. Das sagt sie jeden Morgen zu dir und gibt dir das Papier. Wie sie heißt, hast du nie gefragt.",
+"tag": "[brisk, realizing, a little ashamed]"
+},
+{
+"id": "lore.5",
+"sp": "DU",
+"text": "Sind Sie Lore?",
+"tag": "[quick, surprised, clear]"
+},
+{
+"id": "lore.6",
+"sp": "LORE",
+"text": "Steht doch auf dem Kissen.",
+"tag": "[calm, friendly, matter of fact]"
+},
+{
+"id": "lore.7",
+"sp": "LORE",
+"text": "Ich hab sechs Stunden lang geklopft!",
+"tag": "[indignant but friendly, clear]"
+},
+{
+"id": "lore.8",
+"sp": "BECKER",
+"text": "Wir auch.",
+"tag": "[dry, flat, quick]"
+},
+{
+"id": "lore.9",
+"sp": "DU",
+"text": "Warum stehen Sie denn nicht auf dem Plan?",
+"tag": "[quick, honestly puzzled, clear]"
+},
+{
+"id": "lore.10",
+"sp": "LORE",
+"text": "Da passen vierhundertachtzig drauf. Ich bin eine zu viel.",
+"tag": "[calm, sober, plain fact]"
+},
+{
+"id": "lore.11",
+"sp": "DU",
+"text": "Und wo gehen Sie dann?",
+"tag": "[quick, curious, clear]"
+},
+{
+"id": "lore.12",
+"sp": "LORE",
+"text": "Drüben. Nach Feierabend, mit dem Rad.",
+"tag": "[calm, friendly, practical]"
+},
+{
+"id": "lore.13",
+"sp": "DU",
+"text": "Sieben Kilometer?",
+"tag": "[quick, disbelieving, clear]"
+},
+{
+"id": "lore.14",
+"sp": "LORE",
+"text": "Hin.",
+"tag": "[short, sober, flat]"
+},
+{
+"id": "lore.15",
+"sp": "DU",
+"text": "Jeden Tag?",
+"tag": "[quick, stunned, clear]"
+},
+{
+"id": "lore.16",
+"sp": "LORE",
+"text": "Einunddreißig Jahre.",
+"tag": "[calm, plain, without self-pity]"
+},
+{
+"id": "lore.17",
+"sp": "LORE",
+"text": "Gestern hab ich das Schlagloch erwischt.",
+"tag": "[matter of fact, mild]"
+},
+{
+"id": "lore.18",
+"sp": "N",
+"text": "Papa guckt den Bürgermeister an. Der Bürgermeister guckt seine Schuhe an.",
+"tag": "[dry, brisk, flat]"
+},
+{
+"id": "lore.19",
+"sp": "LORE",
+"text": "Und heute früh war der Bäcker so schnell fertig. Da waren zwei Minuten übrig. Ich dachte, das merkt keiner.",
+"tag": "[calm, honest, a little sheepish]"
+},
+{
+"id": "lore.20",
+"sp": "DU",
+"text": "Warum haben Sie nie was gesagt?",
+"tag": "[clear, serious, brisk]"
+},
+{
+"id": "lore.21",
+"sp": "LORE",
+"text": "Ich wollte mich nicht vordrängeln.",
+"tag": "[calm, honest, plain, no crying]"
+},
+{
+"id": "sekunde.1",
+"sp": "N",
+"text": "Du rechnest. Vierzehn Kilometer am Tag, einunddreißig Jahre lang. Das ist fast vier Mal um die Erde.",
+"tag": "[brisk, calculating, honestly impressed]"
+},
+{
+"id": "sekunde.2",
+"sp": "N",
+"text": "Fürs Klo.",
+"tag": "[flat, dry]"
+},
+{
+"id": "sekunde.3",
+"sp": "N",
+"text": "Der Bürgermeister hebt zum ersten Mal seit acht Uhr die Arme. Er nimmt den Hut ab.",
+"tag": "[brisk, plain, respectful]"
+},
+{
+"id": "sekunde.4",
+"sp": "BUERGERMEISTER",
+"text": "Aber der Tag ist voll. Da sind keine drei Minuten mehr drin.",
+"tag": "[regretful, official, brisk]"
+},
+{
+"id": "sekunde.5",
+"sp": "N",
+"text": "Du rechnest weiter.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "sekunde.6",
+"sp": "DU",
+"text": "Dann gibt jeder eine Sekunde ab.",
+"tag": "[quick, clear, sure of the idea]"
+},
+{
+"id": "sekunde.7",
+"sp": "BUERGERMEISTER",
+"text": "Was soll sie denn mit einer Sekunde?",
+"tag": "[baffled, brisk]"
+},
+{
+"id": "sekunde.8",
+"sp": "DU",
+"text": "Jeder eine.",
+"tag": "[clear, firm, quick]"
+},
+{
+"id": "sekunde.9",
+"sp": "DU",
+"text": "Das sind acht Minuten.",
+"tag": "[clear, proud, brisk]"
+},
+{
+"id": "sekunde.10",
+"sp": "N",
+"text": "Papa hebt die Hand. Dann Jule. Dann der Polizist. Dann siehst du vor lauter Händen das Rathaus nicht mehr.",
+"tag": "[brisk, building up, warm]"
+},
+{
+"id": "sekunde.11",
+"sp": "LORE",
+"text": "Acht Minuten!",
+"tag": "[surprised, happy, friendly]"
+},
+{
+"id": "sekunde.12",
+"sp": "LORE",
+"text": "Was mach ich denn da so lange?",
+"tag": "[honestly puzzled, friendly, sober]"
+},
+{
+"id": "sekunde.13",
+"sp": "BECKER",
+"text": "Sitzen.",
+"tag": "[dry, flat, deadpan]"
+},
+{
+"id": "stoppuhr.1",
+"sp": "N",
+"text": "Der Erste in der Schlange ist immer noch der Bürgermeister. Er guckt auf deine Beine.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "stoppuhr.2",
+"sp": "BUERGERMEISTER",
+"text": "Geh du.",
+"tag": "[short, generous, plain]"
+},
+{
+"id": "stoppuhr.3",
+"sp": "N",
+"text": "Lore setzt sich auf ihren Stuhl und gibt dir das Papier.",
+"tag": "[brisk, warm, dry]"
+},
+{
+"id": "stoppuhr.4",
+"sp": "DU",
+"text": "Drei Minuten?",
+"tag": "[quick, hopeful, clear]"
+},
+{
+"id": "stoppuhr.5",
+"sp": "N",
+"text": "Sie drückt auf die Uhr.",
+"tag": "[short, flat]"
+},
+{
+"id": "stoppuhr.6",
+"sp": "LORE",
+"text": "Zwei neunundfünfzig, junger Mann.",
+"tag": "[friendly, sober, precise, punchline flat]"
+}
+]

@@ -65,7 +65,7 @@ N: Der Bäcker trinkt aus. Achtzig Leute hören ihm beim Schlucken zu. [p0.6]
 
 ## 07 elefant
 DU: Vielleicht ist es ja ein Tier.
-JULE: Kann nicht sein. Das haben Forscher gestoppt. Hund, Ziege, Elefant. Alle über drei Kilo brauchen ungefähr gleich lang. Einundzwanzig Sekunden.
+JULE: Kann nicht sein. Das haben Forscher gemessen. Hund, Ziege, Elefant. Alle über drei Kilo brauchen ungefähr gleich lang. Einundzwanzig Sekunden.
 DU: Echt?
 JULE: Echt. [p0.3]
 N: Du guckst hoch zur Turmuhr. Vier Stunden. [p0.4]
@@ -118,7 +118,7 @@ N: Fünf vor zwölf. Hundertzwanzig Leute waren heute schon. Die nehmen jetzt da
 BRANDT: Und! Zieht! [p0.4]
 N: Die Tür knarrt. Der Riss läuft einen Meter nach oben. Ein Stein knallt neben deinen Schuh. [p0.3]
 BRANDT: Und! Zieht!
-N: Du guckst weg. Rüber zum Rathaus. Da hängt das Schild, das da schon dein ganzes Leben hängt. [p0.3]
+N: Du guckst weg. Rüber zum Rathaus. Da hängt ein Schild, schon dein ganzes Leben lang. [p0.3]
 N: Einwohner: vierhunderteinundachtzig. [p1.0]
 DU: Halt! Hick! Das ist kein Fremder! Das ist einer von uns!
 BUERGERMEISTER: Wir sind doch vollzählig!
