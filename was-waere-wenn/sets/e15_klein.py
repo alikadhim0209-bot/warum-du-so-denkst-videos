@@ -45,7 +45,7 @@ def anstrich(c, rough=.42, schmutz=.3, ab=.5, unter='#c9a878', unten=.0, coat=.0
     return k.m
 
 
-def putz(c, schmutz=.3, st=None, fein=1., rough=.92):
+def putz(c, schmutz=.3, st=None, fein=1., rough=.92, hell=0.):
     """Putz mit Flecken, Laufspuren und Koernung. st: Hoehe des blauen Strichs (nur draussen)."""
     k = K('putz'); p = _pos(k)
     col = k.mix(k.rampe(k.rauschen(.9, 6), (.35, 0.), (.7, 1.)), rgb(c), rgb(ton(c, .87)))
@@ -54,6 +54,8 @@ def putz(c, schmutz=.3, st=None, fein=1., rough=.92):
         d = k.r('ABSOLUTE', k.r('SUBTRACT', p[2], st)); d = k.r('ADD', d, k.r('MULTIPLY', k.r('SUBTRACT', k.rauschen(9, 4), .5), .03))
         col = k.mix(k.r('MULTIPLY', k.r('LESS_THAN', d, .06), k.rampe(k.rauschen(7, 7), (.5, 1.), (.54, .15))), col, rgb('#2f66ac'))
     k.l(col, k.b.inputs['Base Color']); k.b.inputs['Roughness'].default_value = rough
+    if hell:
+        k.l(col, k.b.inputs['Emission Color']); k.b.inputs['Emission Strength'].default_value = hell
     _bump(k, k.r('ADD', k.rauschen(70, 3), k.r('MULTIPLY', k.rauschen(6, 5), 1.4)), .3 * fein, .005)
     return k.m
 
@@ -117,12 +119,12 @@ def messing(rough=.27):
     return metall('#d9a94e', rough, .14)
 
 
-def scheibe(farbe='#dfeceb', dunst=.03, matt=0.):
+def scheibe(farbe='#dfeceb', dunst=.01, matt=0.):
     """Fensterglas, matt > 0 = Milchglas."""
     k = K('scheibe'); aus = next(n for n in k.t.nodes if n.type == 'OUTPUT_MATERIAL')
     tr, gl, mx, lw = k.n('BsdfTransparent'), k.n('BsdfAnisotropic') if hasattr(bpy.types, 'ShaderNodeBsdfAnisotropic') else k.n('BsdfGlossy'), k.n('MixShader'), k.n('LayerWeight')
     tr.inputs[0].default_value = rgb(farbe); gl.inputs['Roughness'].default_value = .04; lw.inputs['Blend'].default_value = .2
-    k.l(k.r('ADD', k.r('MULTIPLY', lw.outputs['Fresnel'], .75), .04 + dunst, True), mx.inputs[0]); k.l(tr.outputs[0], mx.inputs[1]); k.l(gl.outputs[0], mx.inputs[2])
+    k.l(k.r('ADD', k.r('MULTIPLY', lw.outputs['Fresnel'], .55), .015 + dunst, True), mx.inputs[0]); k.l(tr.outputs[0], mx.inputs[1]); k.l(gl.outputs[0], mx.inputs[2])
     aus_ = mx.outputs[0]
     if matt:
         em = k.n('Emission'); k.l(k.mix(k.rampe(k.rauschen(24, 3), (.35, 0.), (.65, 1.)), rgb(ton(farbe, .8)), rgb(farbe)), em.inputs[0]); em.inputs[1].default_value = matt
@@ -156,6 +158,21 @@ def bretter(x0, x1, y0, y1, achse='x', c='#b97f47', b=.14, z=0., seed=5, rough=.
                 m, t = (a + e) / 2, v0 + (i + .5) * b
                 L.append((m, t, z - .03 - r.uniform(0, .0012), e - a - .003, b - .003, .03) if achse == 'x' else (t, m, z - .03 - r.uniform(0, .0012), b - .003, e - a - .003, .03))
     ah.kisten(L, holz_(c, achse, rough), .002); kiste((x0 + x1) / 2, (y0 + y1) / 2, z - .16, x1 - x0 + .3, y1 - y0 + .3, .12, mat('#3a2618'), 0)
+
+
+_fl = flaechenlicht
+
+
+def flaechenlicht(*a, **k):
+    """Wie in e11_bhilfe, aber die Lichtflaeche selbst ist im Bild nie zu sehen."""
+    o = _fl(*a, **k); o.visible_camera = False
+    return o
+
+
+def zeigen(objs, an):
+    """Gruppe ganz aus der Welt nehmen (auch Schatten) oder zurueckholen; fuer vorher= in den Fahrten."""
+    for o in objs:
+        o.hide_render = not an
 
 
 # ================================================================ Raum und Fenster
@@ -210,11 +227,11 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
         g = fliesen(.4, .3, '#9a938a', '#8b857d', '#5f5a55', .5, .5 if zeit != 't' else .85)
         for q in (1.0, weit - .8):
             kiste(0, q, boden, 40, 1.6, .1, g, .01)
-        u = -13.
+        u = -13. if weit < 12 else -20.; GL = {'r': .3, 't': .42, 'g': .34}[zeit]
         cols = ['#d9b98a', '#b8c4b4', '#d8a88c', '#c9c2b0', '#c98f7a', '#a9b8c4', '#e0cfa8']; r.shuffle(cols); i = 0
-        while u < 13:
+        while u < (13 if weit < 12 else 20):
             b = r.uniform(4.2, 5.8); h = r.choice((5.6, 6.0, 6.4)); c = cols[i % len(cols)]; i += 1
-            kiste(u + b / 2, weit + 2.5, boden, b, 5, h, putz(c, .5, st if strich else None), .02); kiste(u + b / 2, weit - .02, boden, b, .1, .55, putz('#7f7a74', .5), .01)
+            kiste(u + b / 2, weit + 2.5, boden, b, 5, h, putz(c, .5, st if strich else None, hell=GL), .02); kiste(u + b / 2, weit - .02, boden, b, .1, .55, putz('#8f8a84', .5, hell=GL), .01)
             prism([(-b / 2 - .15, 0), (b / 2 + .15, 0), (b / 2 - .7, 1.9), (-b / 2 + .7, 1.9)], 5, fliesen(.3, .2, ('#8a4a38', '#6a5a56', '#7a4a3a')[i % 3], '#74402f', '#4a3028', .5, .6, lage='wand'), (u + b / 2, weit + 2.6, boden + h), bevel=.02)
             kiste(u + b / 2, weit - .2, boden + h - .06, b + .1, .16, .13, mat('#8d9298', .5, .3), .03)
             tube([(u + .2, weit - .1, boden + h), (u + .2, weit - .1, boden)], .045, mat('#8d9298', .5, .3))
@@ -228,7 +245,7 @@ def draussen(x, y, z, rot, zeit='r', seed=2, boden=-.15, weit=7.5, strich=True):
                     if r.random() < .6:
                         for t in (-1, 1):
                             box(X_ + t * .72, weit - .04, boden + .92 + et * 2.5, .36, .06, 1.32, anstrich(('#4f7a5f', '#8a4a3a', '#4f6a86')[i % 3]), .01)
-            u += b + .02
+            u += b + (.02 if i % 2 else r.uniform(1.6, 3.2))
         for q in (-3.4, 4.6):                                               # Laterne, Baum
             tube([(q, weit - 1.2, boden), (q, weit - 1.2, 3.6), (q + .3, weit - 1.25, 3.9), (q + .7, weit - 1.3, 3.9)], .045, mat('#39424a', .5, .4)); ball(q + .7, weit - 1.3, 3.82, .16, mat('#ffe2a8' if zeit != 't' else '#e8e4d8', .4, emit=2.2 if zeit != 't' else .1), (1.3, 1, .6), sub=3)
     return bau(f, x, y, z, rot)
@@ -408,15 +425,15 @@ def haustuerblatt():
             box(s * (SLB / 2 + r / 2), -.025, z0, r, .012, SLH, g, .003); cyl(s * (SLB / 2 + r / 2), -.031, SLZ - .004, .007, .006, metall('#a87f34', .4), rot=(90, 0, 0), seg=14); box(s * (SLB / 2 + r / 2), -.035, SLZ - .001, .01, .001, .002, '#4a3514', 0)
         for (cx, cz, sx, sz) in ((0, z0 - .002, SLB, .004), (0, z1 - .002, SLB, .004)):
             box(cx, .005, cz, sx, .05, sz, g, 0)
-        licht_durch([kiste(0, .028, z0, SLB, .003, SLH, mat('#c9d6de', emit=.7), 0)])
-        rr = random.Random(3); B = [[], []]; q = a0 + .003
-        while q < a1 - .003:
+        licht_durch([kiste(0, .028, z0, SLB - .07, .003, SLH, mat('#c9d6de', emit=.7), 0)])
+        rr = random.Random(3); B = [[], []]; q = a0 - .004
+        while q < a1:
             for lg in (0, .004, .008):                                    # drei Lagen Borsten, dazwischen schimmert es nur in der Mitte
                 t = SLZ + rr.uniform(-.005, .005); o = rr.uniform(-.003, .003); e = rr.uniform(0, .003)
                 for za, zb in ((z0, t - .0012), (z1, t + .0012)):
                     B[rr.random() < .4].append([(q + e, -.004 + lg, za), (q + e + .0036, -.004 + lg, za), (q + e + .0036 + o, -.006 + lg, zb), (q + e + o, -.006 + lg, zb)])
             q += .0036
-        flaeche(B[0], mat('#1d1a26', .9)); flaeche(B[1], mat('#3a3547', .9))
+        flaeche(B[0], mat('#2a2428', .9)); flaeche(B[1], mat('#5a4c42', .9))
         # Klinke (links), Schloss, Riegel, Kette, Baender, Spion
         box(-.37, -.028, .9, .05, .01, .27, g, .005); tube([(-.37, -.03, 1.03), (-.37, -.082, 1.03), (-.35, -.09, 1.03), (-.25, -.088, 1.026)], .012, g); ball(-.247, -.088, 1.026, .015, g, sub=3); cyl(-.37, -.036, .94 - .003, .009, .006, '#241d18', rot=(90, 0, 0), seg=14)
         tube([(-.37, -.035, .94), (-.37, -.06, .94)], .003, metall()); tube([(-.37 + math.sin(t) * .016, -.068, .922 + math.cos(t) * .018) for t in [i / 14 * 6.283 for i in range(14)]], .002, metall(), True); box(-.366, -.068, .85, .02, .006, .045, mat('#d9422f', .5), .004)
@@ -661,7 +678,7 @@ def geburtstag(v):
     bretter(X0, X1, Y0, Y1, 'x', '#b5793f', .15)
     cyl(0, .05, 0, 1.55, .012, flausch('#8f4a3c', '#6e342a'), seg=80, bevel=.004); cyl(0, .05, .001, 1.4, .0125, flausch('#d9b98a', '#b5925f'), seg=80); cyl(0, .05, .002, 1.33, .013, flausch('#8f4a3c', '#6e342a'), seg=80)
     # Tisch
-    h = holz_('#a8713c', 'x', .4); cyl(0, 0, .715, .62, .033, h, seg=80, bevel=.008); cyl(0, 0, .06, .05, .66, h, r2=.06, seg=24)
+    h = holz_('#a8713c', 'x', .4); cyl(0, 0, .715, .59, .03, h, seg=80, bevel=.008); cyl(0, 0, .06, .05, .66, h, r2=.06, seg=24)
     for i in range(4):
         a = i * 90 + 45; bau(lambda: prism([(0, .02), (.34, 0), (.36, .035), (.05, .2), (0, .2)], .06, h, bevel=.008), 0, 0, 0, a)
     tischdecke(.622, .2, .75, karomat('#f7efdd', '#c9564a', .12))
@@ -728,11 +745,11 @@ def geburtstag(v):
     bau(heiz, FE[0], Y1, 0)
     with grp('lampe'):
         lampe_decke(0, 0, 2.52, 1.4 if regen else .9); tube([(0, 0, 2.5), (0, 0, 2.6)], .008, messing())
-    lichtlos(draussen(FE[0], Y1 + .24, 0, 0, 'r' if regen else 't', 5))
+    lichtlos(draussen(FE[0], Y1 + .24, 0, 0, 'r' if regen else 't', 5, weit=17.))
     if regen:
-        bl._world('#d9e0e8', '#d9e0e8', .36); flaechenlicht(FE[0], Y1 + .3, 1.6, 1.4, 1.2, 120, '#d9e6f4', (-.4, -.6, .5)); point(0, 0, 1.98, 26, '#ffcf90', .12); point(-.69, Y1 - .22, 1.12, 9, '#ffc27a', .08); flaechenlicht(-.2, -1.5, H - .06, 2.4, 1.6, 40, '#ffe6c4', (0, .3, .6))
+        bl._world('#d9e0e8', '#d9e0e8', .36); flaechenlicht(FE[0], Y1 - .16, 1.6, 1.3, 1.1, 75, '#d9e6f4', (-.4, -.6, .5)); point(0, 0, 1.98, 26, '#ffcf90', .12); point(-.69, Y1 - .22, 1.12, 9, '#ffc27a', .08); flaechenlicht(-.2, -1.5, H - .06, 2.4, 1.6, 40, '#ffe6c4', (0, .3, .6))
     else:
-        bl._world('#eef2f4', '#eef2f4', .42); dach(X0 - .3, X1 + .3, Y0 - .3, Y1 + .27, H + .12); bl._sun((57, 0, 148), 3.0, '#fff0d0', 1.2); flaechenlicht(FE[0], Y1 + .3, 1.6, 1.4, 1.2, 150, '#eef5fb', (-.5, -.7, .5)); point(0, 0, 1.98, 12, '#ffd59a', .12); flaechenlicht(-.2, -1.5, H - .06, 2.4, 1.6, 52, '#fff0da', (0, .3, .6))
+        bl._world('#eef2f4', '#eef2f4', .42); dach(X0 - .3, X1 + .3, Y0 - .3, Y1 + .27, H + .12); bl._sun((57, 0, 148), 2.4, '#fff0d0', 1.2); flaechenlicht(FE[0], Y1 - .16, 1.6, 1.3, 1.1, 80, '#eef5fb', (-.5, -.7, .5)); point(0, 0, 1.98, 12, '#ffd59a', .12); flaechenlicht(-.2, -1.5, H - .06, 2.4, 1.6, 52, '#fff0da', (0, .3, .6))
     ANK.update({'du': (0, .82, .013), 'kuchen': (0, 0, .7515), 'tisch': (0, 0, .75), 'serviette': (-.42, .02, .77), 'fenster': (FE[0], Y1, 1.5), 'mama': (-.95, .75, .013), 'opa': (.95, .85, .013)})
     for i, (x, y, z) in enumerate(KERZEN):
         ANK['kerze%d' % (i + 1)] = (x, y, round(.7515 + z, 4))
@@ -803,7 +820,7 @@ def fw_poster(art, w=.6, h=.8):
         o = box(-.02, y - .004, z + .18, .36, .002, .012, w_, 0); o.rotation_euler = (0, -.25, 0); o = box(-.03, y - .004, z + .215, .36, .002, .012, w_, 0); o.rotation_euler = (0, -.25, 0); ball(.17, y - .003, z + .185, .018, p('#3f86e0'), (1, .15, 1), sub=3)
     elif art == 1:
         for i in range(12):
-            a = i / 12 * 6.283; prism([(0, .0), (-.03, .5), (.03, .5)], .001, p('#3f6296'), (0, y + .001, h * .5), (0, math.degrees(a), 0))
+            a = i / 12 * 6.283; prism([(0, .0), (-.03, min(h * .47, w * .46)), (.03, min(h * .47, w * .46))], .001, p('#3f6296'), (0, y + .001, h * .5), (0, math.degrees(a), 0))
         T = [(-.17, 0), (.17, 0), (.165, .06), (.13, .14), (.06, .19), (-.06, .19), (-.13, .14), (-.165, .06)]; prism(T, .004, rot, (0, y - .002, h * .42)); prism([(-.23, 0), (.23, 0), (.19, .035), (-.19, .035)], .004, p('#a01d18'), (0, y - .004, h * .4)); prism([(-.045, 0), (.045, 0), (.055, .08), (0, .115), (-.055, .08)], .003, p('#f2c84a'), (0, y - .006, h * .45)); box(0, y - .003, h * .6, .02, .004, .02, rot, 0); prism([(-.012, 0), (.012, 0), (.012, .15), (-.012, .15)], .003, p('#a01d18'), (0, y - .005, h * .47)) if 0 else None
         for s in (-1, 1):                                                    # gekreuzte Beile
             o = box(0, y + .0005, 0, .018, .002, .5, p('#d9a45c'), 0); o.location = (0, y, h * .3); o.rotation_euler = (0, s * .8, 0); prism([(0, 0), (.09, -.02), (.09, .09), (0, .06)][::s] if s > 0 else [(0, 0), (-.09, -.02), (-.09, .09), (0, .06)], .003, p('#d5d8dc'), (s * .175, y - .001, h * .3 + .13))
@@ -874,15 +891,15 @@ def schreibtisch(regen=True):
             box(s * .57, q, 0, .055, .055, .67, w, .01)
     box(.4, .0, .18, .32, .5, .46, w, .01); [box(.4, .258, .2 + i * .145, .28, .014, .13, anstrich('#e0b23c', .42), .006) for i in range(3)]
     r = random.Random(5); z = .701
-    for i in range(12):                                                  # Farbkleckse und Kratzer auf der Platte
-        ball(r.uniform(-.55, .55), r.uniform(-.28, .28), z, r.uniform(.004, .011), mat(r.choice(('#c4261f', '#3f6fa8', '#f2b63c')), .6), (1, 1, .06), sub=2)
+    for i in range(7):                                                   # Farbkleckse und Kratzer auf der Platte
+        ball(r.uniform(-.55, .55), r.uniform(-.28, .28), z, r.uniform(.002, .006), mat(r.choice(('#c4261f', '#3f6fa8', '#c9862f')), .6), (1, 1, .06), sub=2)
     def becher_():
         cyl(0, 0, 0, .038, .1, mat('#c4261f', .35, noise=.05), bevel=.005); cyl(0, 0, .03, .0385, .014, mat('#f6ecd6', .4))
         for i, c in enumerate(('#c4261f', '#3f6fa8', '#f2b63c', '#5f9f5a', '#2a2a30', '#e8792e')):
             t = i * 1.047; tube([(math.cos(t) * .01, math.sin(t) * .01, .03), (math.cos(t) * .034, math.sin(t) * .034, .165)], .0055, mat(c, .5)); tube([(math.cos(t) * .034, math.sin(t) * .034, .165), (math.cos(t) * .037, math.sin(t) * .037, .18)], .004, mat('#e8c890', .7))
-    bau(becher_, -.46, -.12, z); bau(lambda: spielauto(.26), .42, -.13, z, 158)
-    box(-.44, .14, z, .21, .29, .012, mat('#f8f2e4', .95), .002, 9); box(-.45, .13, z + .012, .21, .29, .002, mat('#fdf8ea', .95), .001, -4)  # Malblock: gemaltes Loeschauto
-    bau(lambda: (box(0, -.02, 0, .11, .045, .0012, mat('#c4261f', .9), 0), box(.075, -.012, 0, .035, .06, .0012, mat('#c4261f', .9), 0), [cyl(x, -.05, 0, .013, .0014, '#2a2a30', seg=16) for x in (-.03, .07)], tube([(-.05, .015, .001), (.05, .05, .001)], .0016, '#2a2a30'), tube([(-.05, .026, .001), (.05, .061, .001)], .0016, '#2a2a30')), -.45, .14, z + .014, -4)
+    bau(becher_, -.46, -.12, z); bau(lambda: spielauto(.24), .44, -.19, z, 158)
+    box(.44, .13, z, .21, .29, .012, mat('#f8f2e4', .95), .002, 9); box(.43, .12, z + .012, .21, .29, .002, mat('#fdf8ea', .95), .001, -4)  # Malblock: gemaltes Loeschauto
+    bau(lambda: (box(0, -.02, 0, .11, .045, .0012, mat('#c4261f', .9), 0), box(.075, -.012, 0, .035, .06, .0012, mat('#c4261f', .9), 0), [cyl(x, -.05, 0, .013, .0014, '#2a2a30', seg=16) for x in (-.03, .07)], tube([(-.05, .015, .001), (.05, .05, .001)], .0016, '#2a2a30'), tube([(-.05, .026, .001), (.05, .061, .001)], .0016, '#2a2a30')), -.0 + .43, .13, z + .014, -4)
     tube([(.13, -.2, z + .005), (.22, -.24, z + .005)], .0055, mat('#3f6fa8', .5)); box(-.2, -.24, z, .045, .02, .012, mat('#f4f0e6', .8), .004, 20)
     def lampe_():
         m = anstrich('#c4261f', .3, .2, .6, '#d8d0c0', 0, .4); cyl(0, 0, 0, .075, .018, m, bevel=.006); tube([(0, 0, .015), (.05, 0, .2), (-.02, 0, .37)], .008, metall()); ball(.05, 0, .2, .013, m, sub=3)
@@ -890,7 +907,7 @@ def schreibtisch(regen=True):
         for q in o:
             q.matrix_basis = Matrix.Translation((-.06, 0, .37)) @ Matrix.Rotation(.5, 4, 'Y') @ q.matrix_basis
         licht_durch(o)
-    bau(lampe_, .5, .18, z, 25)
+    bau(lampe_, -.52, .2, z, 200)
 
 
 def drehhocker():
@@ -970,9 +987,9 @@ def feuerzimmer(v):
     for s in (-1, 1):
         vorhang(FE[0] + s * .8 - .12, FE[0] + s * .8 + .12, .8, 2.28, vm, 4, .028, Y1 - .09); box(FE[0] + s * .8, Y1 - .09, 1.35, .22, .09, .045, K_stoff('#b8342b'), .014)
     tube([(FE[0] - .96, Y1 - .09, 2.3), (FE[0] + .96, Y1 - .09, 2.3)], .013, holz_('#8f5a30', 'x')); bau(lambda: spielauto(.2), FE[0] - .4, Y1 - .1, FE[2], 6); bau(lambda: zimmerpflanze(.3, '#c23a30', '#5a9a5a', 4), FE[0] + .42, Y1 - .1, FE[2], 0, .62)
-    lichtlos(draussen(FE[0], Y1 + .12, 0, 0, 'r', 7, -3.0, 9., True))
+    lichtlos(draussen(FE[0], Y1 + .12, 0, 0, 'r', 7, -3.0, 13., True))
     # Licht: heller Regenmorgen durchs Fenster, Schreibtischlampe, warmer Flur
-    bl._world('#e2eaf2', '#e2eaf2', .46); flaechenlicht(FE[0], Y1 + .2, 1.55, 1.2, 1.1, 190, '#e6f0fb', (.3, -2.2, .1)); flaechenlicht(0, -2.3, H - .06, 2.2, 2.2, 42, '#fff0da', (-.3, -1.8, 0)); point(TI_F[0] + .42, TI_F[1] + .12, 1.0, 7, '#ffd08a', .05); spot(XT, 1.0, 2.2, (XT - .5, -1.0, 0), 60, '#ffd9a0', 70, .6, .1)
+    bl._world('#e2eaf2', '#e2eaf2', .46); flaechenlicht(FE[0], Y1 - .14, 1.55, 1.1, 1.0, 105, '#e6f0fb', (.3, -2.2, .1)); flaechenlicht(0, -2.3, H - .06, 2.2, 2.2, 42, '#fff0da', (-.3, -1.8, 0)); point(TI_F[0] - .4, TI_F[1] + .14, 1.0, 7, '#ffd08a', .05); spot(XT, 1.0, 2.2, (XT - .5, -1.0, 0), 60, '#ffd9a0', 70, .6, .1)
     ANK.update({'du': (TI_F[0], TI_F[1] + .6, .435), 'du_boden': (TI_F[0], TI_F[1] + .6, 0), 'tisch': TI_F, 'papier': (TI_F[0] + .02, TI_F[1] + .08, .701), 'tuer': (XT, 0, 0), 'du_steht': (.75, -1.35, 0), 'bett': (X0 + .57, -2.5, .5), 'fenster': (FE[0], Y1, 1.5)})
     return dict(cam=((1.6, -3.7, 1.55), (-.5, -.6, .95), 21), exp=.05)
 
@@ -988,8 +1005,616 @@ def flur_oben():
     m = anstrich('#f6ecd8'); [cyl(.75 + i * .12, .35, 0, .013, .85, m, seg=10) for i in range(6)]; tube([(.7, .35, .87), (1.6, .35, .87)], .028, holz_('#8f5a30', 'x'))
 
 
-#TEIL3
-BAU = {'haustuer': haustuer, 'geburtstag': geburtstag, 'geburtstagr': geburtstag, 'feuerzimmer': feuerzimmer}
+# ================================================================ 4 Fahrstuhlschacht
+def beton(c='#a39d93', nass=.3, schalung=True, st=None):
+    """Sichtbeton: Schalbrettfugen, Poren, Rostfahnen, Kalkspuren."""
+    k = K('beton'); p = _pos(k); u = k.r('ADD', p[0], p[1])
+    col = k.mix(k.rampe(k.rauschen(1.2, 8), (.32, 0.), (.7, 1.)), rgb(c), rgb(ton(c, .74)))
+    col = k.mix(k.r('MULTIPLY', k.rampe(k.rauschen(4, 5, (1, 1, .05)), (.54, 0.), (.72, 1.)), nass), col, rgb('#5a544c'))
+    col = k.mix(k.r('MULTIPLY', k.rampe(k.rauschen(2.6, 5, (1, 1, .08)), (.64, 0.), (.74, 1.)), .35), col, rgb('#a8683c'))
+    f = k.r('MULTIPLY', k.r('LESS_THAN', k.r('FRACT', k.r('DIVIDE', k.r('ADD', p[2], 40.), .52)), .022), 1. if schalung else 0.)
+    col = k.mix(k.r('MULTIPLY', f, .55), col, rgb('#5f5a52')); k.l(col, k.b.inputs['Base Color']); _rauh(k, .82, .12)
+    po = k.rampe(k.rauschen(38, 2), (.66, 0.), (.7, 1.)); _bump(k, k.r('SUBTRACT', k.r('ADD', k.r('MULTIPLY', k.rauschen(12, 6), .8), k.r('MULTIPLY', f, -1.)), k.r('MULTIPLY', po, .7)), .5, .008)
+    return k.m
+
+
+def schnittbeton():
+    """Schnittflaeche: heller Beton mit Kieseln."""
+    k = K('schnitt'); v = k.n('TexVoronoi'); v.inputs['Scale'].default_value = 17; k.l(k.n('NewGeometry').outputs['Position'], v.inputs['Vector'])
+    s = k.r('LESS_THAN', v.outputs['Distance'], .36); hell = k.n('SeparateColor'); k.l(v.outputs['Color'], hell.inputs[0])
+    k.l(k.mix(s, rgb('#d8cbb0'), k.mix(hell.outputs[0], rgb('#a39a8c'), rgb('#c4a988'))), k.b.inputs['Base Color']); k.b.inputs['Roughness'].default_value = .9; _bump(k, k.r('ADD', s, k.rauschen(50, 3)), .3, .004)
+    return k.m
+
+
+GRIFF = (.42, .78, 2.78)                                                # hier fasst der Baecker das Seil
+KAB = (-.84, .84, .42, 1.74, -2.1, .2)                                  # Kabine x0 x1 y0 y1 Boden Dach
+
+
+def aufzug(v):
+    SX, SY, OG, UG = 1.15, 1.95, 1.2, -2.1; b, sch = beton(), schnittbeton(); g, st = metall('#b9bec6', .32, .14), metall('#7d8288', .42, .15); fett = metall('#8f8a80', .3, .2)
+    z0, z1 = -4.2, 6.2
+    kiste(0, SY + .1, z0, 2 * SX + .5, .2, z1 - z0, b, 0)
+    with grp('l'):
+        kiste(-SX - .12, SY / 2, z0, .24, SY, z1 - z0, b, 0)
+    with grp('r'):                                                       # rechte Wand mit offener Schachttuer oben, geschlossener unten
+        wand(0, SY, SX, z1, b, [(.38, 1.5, OG, OG + 2.12)], t=.24, achse='y', z0=z0)
+    # Schnittflaechen vorn (y 0): Mauerwerk links, Decken und Gaenge rechts
+    kiste(-SX - .12, -.012, z0, .24, .024, z1 - z0, sch, 0); zi = fliesen(.25, .083, '#b5694a', '#9c5840', '#c9bca4', .5, .85, lage='wand', mm=.01)
+    kiste(-SX - 1.9, .1, z0, 3.3, .2, z1 - z0, zi, 0)
+    with grp('gang'):
+        for q, bo in ((OG, '#c9a878'), (UG, '#b8a890')):
+            kiste(SX + 5.2, 1.0, q - .3, 10.0, 2.0, .3, sch, 0); kiste(SX + 5.2, 1.0, q - .012, 10.0, 1.96, .014, fliesen(.3, .3, bo, ton(bo, .86), '#7a7060', 0, .3, True), 0)
+            kiste(SX + 5.2, 2.0, q, 10.0, .1, 3.0, tapete('#c9d0c0', '#b8c2b2', .2, None, .3), 0); kiste(SX + 5.2, 1.945, q, 10.0, .02, .95, anstrich('#7f9a8c', .42, .4, .5, unten=.3), 0); kiste(SX + 5.2, 1.935, q + .95, 10., .04, .04, anstrich('#efe6d0'), 0)
+            kiste(SX + .12, -.012, q - .3 if q == OG else z0, .24, .024, .3 if q == OG else q - z0, sch, 0)
+        kiste(SX + .12, -.012, OG + 2.12, .24, .024, 4, sch, 0); kiste(SX + .12, -.012, UG, .24, .024, 3.0, sch, 0); kiste(SX + 5.2, 1.0, OG + 3., 10., 2., 2.5, sch, 0); kiste(SX + 5.2, 1.0, z0, 10., 2., UG - .3 - z0, sch, 0); kiste(SX + 10.2, 1., z0, .1, 2.2, 10, sch, 0)
+        x = SX + .24
+        # Schachttuer oben: Zarge, Blatt zurueckgeschoben, Lichtschein, Absperrung
+        for y in (.36, 1.52):
+            box(x - .1, y, OG, .3, .06, 2.16, g, .006)
+        box(x - .1, .94, OG + 2.1, .3, 1.2, .07, g, .006); box(x - .1, .94, OG - .02, .32, 1.16, .03, fett, .003)
+        for i in range(2):
+            box(x - .2 + i * .035, 1.36 + i * .05, OG + .01, .03, .34, 2.08, metall('#c9862f', .35, .15, (1, 1, .1)), .004)
+        def rufknopf():
+            box(0, -.01, 0, .1, .02, .2, g, .006); [cyl(0, -.022, .05 + i * .07, .022, .01, mat('#ffcf6a' if i else '#fff0d0', .3, emit=1.6 if i else .1), rot=(90, 0, 0), bevel=.003) for i in range(2)]
+        bau(rufknopf, x + .25, 1.94, OG + 1.05)
+        def kegel():
+            box(0, 0, 0, .32, .32, .025, mat('#2f2f34', .8), .02); cyl(0, 0, .02, .115, .5, mat('#e8662a', .55, noise=.12), r2=.025); cyl(0, 0, .2, .082, .1, mat('#f6f0e4', .5), r2=.064); cyl(0, 0, .38, .05, .06, mat('#f6f0e4', .5), r2=.04)
+        bau(kegel, x + .5, 1.2, OG); bau(kegel, x + .75, .35, OG, 20)
+        def werkzeug():                                                  # Werkzeugkasten eines Baeckers: Nudelholz, Schneebesen, Broetchen
+            r_ = anstrich('#c4392c', .35, .4, .8, '#9a9a9a'); box(0, 0, 0, .52, .24, .2, r_, .012); box(0, 0, .19, .49, .21, .012, mat('#3a2a26', .8), 0); tube([(-.22, 0, .2), (-.2, 0, .36), (.2, 0, .36), (.22, 0, .2)], .011, g)
+            o = walze(-.02, .02, .25, .04, .3, holz_('#d9a868', 'x', .5), 'x', .01); [walze(-.02 + s * .2, .02, .25, .017, .1, holz_('#b9824a', 'x', .5), 'x', .006) for s in (-1, 1)]
+            for i in range(5):
+                a = i / 5 * 3.14; tube([(.14 + math.sin(t) * .035 * math.cos(a), -.05 + math.sin(t) * .035 * math.sin(a), .27 + .075 * (1 - math.cos(t)) / 1.) for t in [k / 10 * 3.14 for k in range(11)]], .002, metall())
+            for q in ((.33, .02, .05), (.42, -.1, .05)):
+                ball(*q, .065, mat('#d9984a', .75, noise=.3, noise_scale=9, bump=.3), (1.3, .9, .72), lumpy=.1, sub=4)
+        bau(werkzeug, x + 1.0, .95, OG, 12); bau(lambda: bild(0, 0, 0, .5, .4, 1), x + .95, 1.95, OG + 1.4); bau(lambda: zimmerpflanze(.75, '#c96a4c', '#5a9a5a', 4), x + 1.75, 1.6, OG)
+        bau(lambda: tuer('vier', '#8a5a3a', '#9c6a46', rahmen='#efe6d0'), x + 1.4, 1.94, UG)
+        for q in (OG, UG):
+            for u in (1., 4.):
+                cyl(x + u, 1.0, q + 2.86, .16, .08, mat('#fff4d8', .5, emit=2.2), bevel=.02); point(x + u, 1.0, q + 2.6, 55, '#ffdca0', .15)
+            bau(lambda: tuer('vier', '#8a5a3a', '#9c6a46', rahmen='#efe6d0'), x + 3.3, 1.94, q); bau(lambda: bild(0, 0, 0, .44, .34, 2), x + 2.45, 1.95, q + 1.4)
+        # Fallrohr und Leitungen auf dem Mauerwerk links
+        tube([(-SX - .62, -.1, z0), (-SX - .62, -.1, z1)], .055, metall('#8d9298', .5, .2, matt=.4)); [box(-SX - .62, -.06, z, .16, .1, .03, metall('#7d8288', .5), .004) for z in (-2.4, -.4, 1.6, 3.6)]; tube([(-SX - .42, -.02, z0), (-SX - .42, -.02, 1.3), (-SX - .3, -.02, 1.4)], .013, mat('#3a3a40', .6)); box(-SX - .42, -.05, .6, .16, .1, .22, anstrich('#7f8a8c', .5, .4, .8), .008)
+    # Fuehrungsschienen, Halter, Gegengewicht, Kabel
+    for s in (-1, 1):
+        for a, c_ in ((.02, .1), (.055, .016)):
+            box(s * (SX - a), 1.08, z0, .02 if a == .02 else .06, c_, z1 - z0, st if a == .02 else metall('#d9dde2', .16, .1, (1, 1, .05)), 0)
+        for i in range(8):
+            z = z0 + .5 + i * 1.3; box(s * (SX - .025), 1.08, z, .05, .34, .09, st, .004); [cyl(s * (SX - .055), 1.08 + q, z + .035, .016, .02, g, rot=(0, 90, 0), seg=6) for q in (-.12, .12)]
+    for x in (-.42, .1):
+        box(x, SY - .07, z0, .05, .07, z1 - z0, st, .004)
+    box(-.16, SY - .1, 2.9, .5, .13, 1.7, anstrich('#4a5058', .5, .5, .9, '#8a5a3a'), .01); [box(-.16, SY - .17, 2.95 + i * .13, .46, .02, .115, anstrich('#5a6068', .5, .5, .9, '#8a5a3a'), .006) for i in range(12)]
+    for i in range(3):
+        tube([(-.24 + i * .08, SY - .1, 4.6), (-.24 + i * .08, SY - .1, z1)], .009, fett)
+    seil = metall('#8a8c90', .38, .2, (1, 1, 40))
+    for i in range(4):
+        tube([(-.24 + i * .06, 1.08, KAB[5] + .42), (-.24 + i * .06, 1.08, z1)], .0095, seil)
+    tube([(-.86, .55, z1), (-.88, .55, 2.4), (-.86, .55, .9), (-.72, .6, .45), (-.6, .7, .25)], .018, mat('#2a2a2e', .7)); [tube([(-SX + .03, .3 + i * .07, z0), (-SX + .03, .3 + i * .07, z1)], .014, mat(c, .6)) for i, c in enumerate(('#3a3a40', '#8a4a30', '#3a3a40'))]
+    for i in range(7):
+        box(-SX + .02, .37, z0 + .6 + i * 1.4, .05, .26, .03, st, .004)
+    def gitterlampe(an):                                                 # Kellerlampe mit Korb, Rueckseite y 0
+        cyl(0, -.03, -.03, .085, .06, st, rot=(90, 0, 0), bevel=.01); o = ball(0, -.1, 0, .06, mat('#fff2d0', .3, emit=an), (1, 1.2, 1), sub=3); licht_durch([o]); [tube([(math.sin(a) * .075, -.05, math.cos(a) * .075), (math.sin(a) * .085, -.13, math.cos(a) * .085), (0, -.19, 0)], .004, st) for a in [i * 1.047 for i in range(6)]]; tube([(math.sin(a) * .086, -.12, math.cos(a) * .086) for a in [i * .3927 for i in range(16)]], .004, st, True)
+    bau(lambda: gitterlampe(5), .78, SY, 3.95); point(.74, SY - .32, 3.9, 42, '#ffe2ac', .06); bau(lambda: gitterlampe(5), -SX, .95, 2.2, 90); point(-SX + .32, .92, 2.2, 14, '#ffe2ac', .06)
+    text('2', -.78, SY - .004, OG + 1.55, .5, mat('#e8dcc0', .85), extrude=.001, font='Baloo2-ExtraBold.ttf')
+    # Das lose Seil mit Knoten, an dem der Baecker haengt: Hanf, unten ausgefranst
+    ha = flausch('#d0ac72', '#8f6d3f', 40, .1); gx, gy, gz = GRIFF; r = random.Random(4)
+    with grp('seil'):
+        for k_ in range(3):                                              # drei Litzen, verdrillt
+            tube([(gx + .009 * math.cos(z * 60 + k_ * 2.094), gy + .009 * math.sin(z * 60 + k_ * 2.094), z) for z in [gz - .62 + i * .02 for i in range(int((z1 - gz + .62) / .02))]], .0105, ha)
+        ball(gx, gy, gz - .18, .038, ha, (1, 1, 1.1), lumpy=.35, sub=4); ball(gx, gy, gz - .58, .034, ha, lumpy=.35, sub=4)
+        for i in range(12):
+            a = r.uniform(0, 6.28); tube([(gx, gy, gz - .6), (gx + math.cos(a) * .02, gy + math.sin(a) * .02, gz - .68), (gx + math.cos(a) * .035, gy + math.sin(a) * .035, gz - .74 - r.uniform(0, .04))], .002, ha)
+    kabine(*KAB, g, st)
+    # Spinnweben, Mehlstaub auf dem Dach, ein Broetchen
+    for i in range(3):
+        ball(-.3 + i * .32, .7 + .1 * (i % 2), KAB[5] + .06, .055, mat('#d9984a', .75, noise=.3, noise_scale=9, bump=.3), (1.3, .95, .75), lumpy=.1, sub=4)
+    ball(.35, .75, KAB[5] + .028, .2, mat('#f3ece0', 1), (1.2, .7, .03), lumpy=.5, sub=4)
+    bl._world('#b9c4d0', '#b9c4d0', .3); flaechenlicht(-1.2, -3.6, 3.6, 2.2, 2.2, 290, '#e8eef6', (.3, 1.2, 1.6)); flaechenlicht(1.6, -3., -.2, 1.6, 1.6, 40, '#ffe2b8', (0, 1.2, .2)); spot(SX + 1.4, .95, OG + 1.9, (-.6, .95, OG + .6), 130, '#ffd896', 60, .5, .08)
+    ANK.update({'griff': GRIFF, 'baecker_fuesse': (gx, gy, round(gz - 2.08, 2)), 'dach': (0, 1.08, KAB[5]), 'kabine': (0, 1.1, KAB[4]), 'tuer_oben': (SX, .94, OG), 'gang': (SX + .75, .8, OG)})
+    return dict(cam=((-1.0, -4.6, 1.9), (.35, 1., 1.15), 22), exp=.05)
+
+
+def kabine(x0, x1, y0, y1, zb, zt, g, st):
+    """Kabine, vorn aufgeschnitten, warmes Licht."""
+    X, Y, B, T = (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0; h = zt - zb; w = holz_('#9a5f34', 'z', .35); w2 = holz_('#b9793f', 'z', .32); mg = messing()
+    box(X, Y, zt - .07, B + .08, T + .06, .07, st, .006); box(X, Y, zb - .1, B + .08, T + .06, .1, st, .006); kiste(X, Y, zb, B, T, .012, fliesen(.21, .21, '#d9c9a4', '#7a3a30', '#5a4a3a', 0, .3, True), 0)
+    kiste(X, y1 - .02, zb, B, .04, h - .07, w, 0); [kiste(s * (B / 2 - .02), Y, zb, .04, T, h - .07, w, 0) for s in (-1, 1)]; kiste(X, Y, zt - .09, B - .06, T - .04, .02, mat('#f6ead0', .6), 0)
+    for i in range(3):
+        box(x0 + .3 + i * .54, y1 - .045, zb + .12, .46, .02, .62, w2, .008)
+    box(X, y1 - .045, zb + .86, .98, .012, 1.05, mg, .006); box(X, y1 - .053, zb + .89, .92, .004, .99, mat('#8f9a98', .06, 1.), 0)
+    for s in (-1, 1):
+        box(s * (B / 2 - .045), Y, zb + .12, .02, T - .2, .62, w2, .008); box(s * (B / 2 - .045), Y, zb + .86, .02, T - .2, 1.05, w2, .008)
+    tube([(x0 + .1, y1 - .06, zb + .8), (x0 + .1, y1 - .11, zb + .8), (x1 - .1, y1 - .11, zb + .8), (x1 - .1, y1 - .06, zb + .8)], .016, mg)
+    box(x1 - .06, Y - .3, zb + .95, .02, .2, .6, metall('#c9a24a', .3), .006)
+    for i in range(8):
+        cyl(x1 - .075, Y - .345 + .09 * (i % 2), zb + 1.02 + .09 * (i // 2), .024, .012, mat('#ffd98a' if i == 5 else '#f6ead0', .3, emit=2. if i == 5 else .15), rot=(0, 90, 0), bevel=.003)
+    for q in (-.38, .38):
+        o = cyl(X + q, Y, zt - .115, .13, .025, mat('#fff0cc', .5, emit=4.), bevel=.006); licht_durch([o])
+    point(X, Y - .1, zt - .4, 60, '#ffc878', .15)
+    # Dach: Tragrahmen, Seilscheibe, Klappe offen, Inspektionskasten
+    for s in (-1, 1):
+        box(s * (B / 2 + .06), Y, zb - .12, .09, .14, h + .56, st, .006); [box(s * (B / 2 + .1), Y, z, .12, .24, .16, anstrich('#c9862f', .4, .4, .8, '#7a7a7a'), .01) for z in (zt + .05, zb + .02)]
+    box(X, Y, zt + .3, B + .2, .16, .13, anstrich('#c9862f', .4, .4, .8, '#7a7a7a'), .008); [cyl(X - .24 + i * .06 + .0, Y, zt + .38, .016, .08, g, seg=12) for i in range(4)]
+    walze(X - .55, Y + .4, zt + .14, .12, .3, mat('#5a6a70', .5, .3), 'x', .02); box(X + .52, Y + .42, zt, .3, .22, .2, anstrich('#6f7f86', .5, .4, .7), .01); box(X + .47, Y + .3, zt + .1, .05, .012, .05, mat('#d9382c', .3, emit=.8), .006)
+    o = box(X + .1, Y - .1, zt + .001, .42, .42, .02, anstrich('#8a9298', .5, .5, .8, '#a8683c'), .004); [tube([(x0 + .02, y0 + .05, zt), (x0 + .02, y0 + .05, zt + .42), (x1 - .02, y0 + .05, zt + .42), (x1 - .02, y0 + .05, zt)], .013, anstrich('#e0b23c', .4)) if 0 else None]
+
+
+# ================================================================ 5 Cockpit (Bug +y)
+SITZ_C = (.52, -.02, .46)                                               # Pilotensitz links (-.52), Copilot rechts (+.52)
+
+
+def anzeige(b, h, art, seed=1):
+    """Bildschirm im Panel, Rueckseite y 0, Mitte unten."""
+    r = random.Random(seed); y = -.012; e = lambda c, k_=1.: mat(c, .4, emit=k_)
+    box(0, -.006, 0, b, .02, h, mat('#1e2126', .5), .008); box(0, -.0165, .012, b - .024, .002, h - .024, mat('#0c1420', .12), 0); y = -.019; bb, hh = b - .03, h - .03; z0 = .015
+    if art == 'horizont':
+        kiste(0, y, z0, bb, .001, hh / 2, e('#8a5a30', .8), 0); kiste(0, y, z0 + hh / 2, bb, .001, hh / 2, e('#3a86d0', .9), 0); kiste(0, y - .001, z0 + hh / 2 - .001, bb, .001, .003, e('#ffffff', 1.), 0)
+        for i in range(-3, 4):
+            if i:
+                kiste(0, y - .001, z0 + hh / 2 + i * hh * .11, bb * (.3 if i % 2 == 0 else .16), .001, .002, e('#ffffff'), 0)
+        for s in (-1, 1):
+            kiste(s * bb * .22, y - .002, z0 + hh / 2 - .002, bb * .16, .001, .005, e('#ffd23e', 1.4), 0); kiste(s * bb * .43, y - .0015, z0, bb * .13, .001, hh, mat('#1a2430', .3, emit=.3), 0); [kiste(s * bb * .4, y - .003, z0 + .01 + i * hh / 8, bb * .05, .0005, .002, e('#ffffff'), 0) for i in range(8)]
+    elif art == 'karte':
+        for q in (.18, .32, .46):
+            tube([(math.sin(a) * q * hh * 1.5, y, z0 + hh * .12 + math.cos(a) * q * hh * 1.5) for a in [-.95 + i / 14 * 1.9 for i in range(15)] if abs(math.sin(a) * q * hh * 1.5) < bb / 2 and math.cos(a) * q * 1.5 < .85], .0009, e('#cfe8f0', .7))
+        tube([(0, y, z0 + hh * .12), (0, y, z0 + hh * .5), (bb * .16, y, z0 + hh * .7), (bb * .12, y, z0 + hh * .92)], .0013, e('#e45ad0', 1.5)); prism([(-.007, 0), (.007, 0), (0, .016)], .001, e('#ffd23e', 1.4), (0, y - .001, z0 + hh * .1)); [ball(r.uniform(-.4, .4) * bb, y, z0 + hh * r.uniform(.3, .9), .0024, e('#58e08a', 1.4), sub=1) for i in range(9)]
+        ball(bb * -.25, y + .0005, z0 + hh * .72, .02, e('#2f9a4a', .8), (1.5, .03, .7), lumpy=.5, sub=3)
+    elif art == 'motor':
+        for i in range(4):
+            cx, cz = bb * (-.25 + .5 * (i % 2)), z0 + hh * (.72 - .4 * (i // 2)); q = min(bb, hh) * .17; tube([(cx + math.sin(a) * q, y, cz + math.cos(a) * q) for a in [-2.2 + k / 18 * 4.4 for k in range(19)]], .0012, e('#58e08a' if i != 3 else '#ffb03a', 1.3)); a = r.uniform(-1.4, 1.2); tube([(cx, y - .001, cz), (cx + math.sin(a) * q * .9, y - .001, cz + math.cos(a) * q * .9)], .0013, e('#ffffff', 1.3))
+        [kiste(-bb * .4 + i * bb * .16, y, z0 + .003, bb * .1, .001, hh * r.uniform(.05, .13), e('#58e08a', 1.), 0) for i in range(6)]
+    else:
+        for i in range(7):
+            w = bb * r.uniform(.3, .85); kiste(-bb * .45 + w / 2, y, z0 + hh * (.88 - i * .13), w, .001, .0045, e(('#58e08a', '#cfe8f0', '#ffb03a')[r.choice((0, 0, 1, 2))], .9), 0)
+
+
+def rundinstrument(r_, seed=1, warn=False):
+    r = random.Random(seed); cyl(0, -.008, -.008, r_ * 1.13, .016, mat('#3a3d44', .45, .3), rot=(90, 0, 0), bevel=.004, seg=32); cyl(0, -.0135, -.0065, r_, .013, mat('#14161a', .5), rot=(90, 0, 0), seg=32); w = mat('#f4f0e2', .5, emit=.35)
+    for i in range(11):
+        a = -2.3 + i * .46; o = kiste(0, 0, 0, r_ * .05, .001, r_ * (.2 if i % 2 == 0 else .12), w, 0); o.location = (math.sin(a) * r_ * .82, -.0205, math.cos(a) * r_ * .82); o.rotation_euler = (0, a, 0)
+    tube([(math.sin(a) * r_ * .93, -.0205, math.cos(a) * r_ * .93) for a in [-2.3 + (3.4 + i * .2) * 1 for i in range(6)]], r_ * .035, mat('#d9382c', .4, emit=.5)); a = r.uniform(-1.8, 1.4); tube([(-math.sin(a) * r_ * .2, -.022, -math.cos(a) * r_ * .2), (math.sin(a) * r_ * .75, -.022, math.cos(a) * r_ * .75)], r_ * .035, mat('#ff9a3a', .4, emit=.7)); cyl(0, -.023, -.002, r_ * .11, .004, '#2a2d34', rot=(90, 0, 0), seg=16)
+
+
+def knopffeld(b, h, seed=1, dicht=.036, leucht=.3, rand=.02):
+    """Schalterfeld b x h mit Kippschaltern, Drehknoepfen, Drucktasten und Laempchen; Rueckseite y 0, Mitte unten. Ohne Schrift."""
+    r = random.Random(seed); m = anstrich('#6f7a80', .5, .3, .6, '#b9bec4'); box(0, -.005, 0, b, .014, h, m, .004); me = mat('#d5d8dc', .3, .8); sw = mat('#26282e', .55); w = mat('#e9e4d6', .6)
+    for x in (-b / 2 + .008, b / 2 - .008):
+        for z in (.008, h - .008):
+            cyl(x, -.0125, z - .001, .0035, .002, me, rot=(90, 0, 0), seg=8)
+    nx, nz = max(1, int((b - 2 * rand) / dicht)), max(1, int((h - 2 * rand) / dicht)); LC = ('#ff4a3a', '#ffb03a', '#58e08a', '#4ab0ff', '#fff2c8')
+    for j in range(nz):
+        art = r.choice((0, 0, 1, 2, 3, 3)); z = rand + (j + .5) * (h - 2 * rand) / nz
+        if j and r.random() < .3:
+            box(0, -.0125, z - (h - 2 * rand) / nz / 2, b - .03, .001, .0016, w, 0)
+        for i in range(nx):
+            x = -b / 2 + rand + (i + .5) * (b - 2 * rand) / nx; a = art if r.random() < .8 else r.choice((0, 1, 2, 3))
+            if a == 0:
+                cyl(x, -.015, z - .003, .006, .006, me, rot=(90, 0, 0), seg=10); s = r.choice((-1, 1)); tube([(x, -.016, z), (x, -.033, z + s * .008)], .0028, me); kiste(x, -.0125, z + .013, .012, .001, .002, w, 0)
+            elif a == 1:
+                cyl(x, -.02, z - .008, .011, .016, sw, rot=(90, 0, 0), r2=.0095, seg=20, bevel=.002); an_ = r.uniform(-2, 2); o = kiste(0, 0, 0, .0022, .001, .009, w, 0); o.location = (x + math.sin(an_) * .005, -.029, z + math.cos(an_) * .005); o.rotation_euler = (0, an_, 0)
+            elif a == 2:
+                an_ = r.random() < leucht; box(x, -.016, z - .009, .019, .01, .018, mat(r.choice(LC), .35, emit=1.5) if an_ else mat(r.choice(('#3a3e46', '#d9d4c4', '#8a2a24', '#4a5058')), .5), .003)
+            else:
+                an_ = r.random() < leucht * 1.5; c = r.choice(LC); cyl(x, -.014, z - .003, .0085, .006, me, rot=(90, 0, 0), seg=14); ball(x, -.018, z, .0065, mat(c if an_ else ton(c, .4), .2, emit=2.2 if an_ else .05), (1, .7, 1), sub=2)
+
+
+def steuerhorn():
+    """Steuerhorn auf Saeule: Nabe bei (0, 0, .82), Griffe bei x +-.17, z .86; Blick des Piloten +y."""
+    s = mat('#2a2c31', .5, noise=.1); me = metall('#8f949c', .35); tube([(0, .16, 0), (0, .12, .5), (0, .04, .78), (0, .02, .82)], .032, me); cyl(0, .13, .02, .07, .05, s, r2=.045, bevel=.01)
+    box(0, 0, .775, .13, .05, .09, s, .02); box(0, -.027, .79, .06, .006, .055, mat('#c9ccd2', .4, .6), .006)
+    for q in (-1, 1):
+        tube([(q * .05, 0, .8), (q * .14, 0, .79), (q * .185, -.005, .82), (q * .19, -.01, .9), (q * .165, -.012, .95)], .019, s); ball(q * .165, -.012, .955, .021, s, sub=3); cyl(q * .165, -.03, .935, .007, .01, mat('#d9382c', .3), rot=(90, 0, 0), seg=12)
+    box(0, -.036, .83, .1, .004, .07, mat('#f4ecd4', .9), .001, 0)
+
+
+def pilotensitz():
+    """Sitz, Mitte (0, 0), Flaeche z .46, schaut nach +y; Lammfell, Gurte."""
+    fe = flausch('#c9b48c', '#8f7a54', 18, .5); me = metall('#6a6f76', .4); st = K_stoff('#4a6478'); s = mat('#2f3238', .6)
+    box(0, 0, 0, .46, .5, .06, me, .01); box(0, .0, .06, .3, .34, .26, s, .02); box(0, 0, .32, .52, .5, .1, st, .035); box(0, .01, .4, .44, .44, .06, fe, .028)
+    o = box(0, -.27, .42, .5, .11, .62, st, .045); o.rotation_euler.x = .1; o = box(0, -.212, .48, .4, .05, .52, fe, .024); o.rotation_euler.x = .1; o = box(0, -.33, 1.045, .28, .085, .13, st, .035); o.rotation_euler.x = .1
+    for q in (-1, 1):
+        box(q * .29, -.02, .6, .065, .34, .045, s, .015); tube([(q * .29, -.17, .38), (q * .29, -.17, .61)], .016, me); tube([(q * .11, -.31, 1.03), (q * .11, -.18, .98), (q * .1, -.155, .8), (q * .16, -.1, .5)], .014, mat('#8a2a24', .8)).scale = (1, 1, 1)
+
+
+CS_U = [(-1.22, .3, 1.02), (-.8, 1.02, 1.02), (0, 1.26, 1.02), (.8, 1.02, 1.02), (1.22, .3, 1.02)]
+CS_O = [(-1.08, .02, 1.86), (-.62, .58, 1.9), (0, .74, 1.92), (.62, .58, 1.9), (1.08, .02, 1.86)]
+
+
+def cockpit(v):
+    grau, hell = anstrich('#8f9aa0', .55, .35, .6, '#c9ccd0'), anstrich('#b9c0c2', .55, .3, .5, '#d9dcde'); dk = mat('#2c3036', .8, noise=.12, noise_scale=14, bump=.15); me = metall('#a9aeb4', .35)
+    with grp('boden'):
+        kiste(0, -.3, -.06, 2.9, 3.9, .06, flausch('#4a5560', '#343c46', 24), 0); box(0, -1.4, .0, .7, .9, .008, mat('#2f3238', .7, noise=.2, noise_scale=30, bump=.4), .002)
+    with grp('waende'):
+        for s in (-1, 1):                                                 # Seitenwaende gewoelbt, mit Polstern, Ablage, Seitenfenster
+            P0 = [(s * 1.2, 0), (s * 1.3, .35), (s * 1.32, .8), (s * 1.24, 1.02)]; P1 = [(s * 1.09, 1.86), (s * .85, 2.0), (s * .4, 2.08), (0, 2.1)]
+            for P_, y0, y1 in ((P0, -2.2, .34), (P1, -2.2, .04)):
+                flaeche([[(a[0], y0, a[1]), (a[0], y1, a[1]), (b[0], y1, b[1]), (b[0], y0, b[1])] for a, b in zip(P_, P_[1:])], hell)
+            flaeche([[(s * 1.24, -2.2, 1.02), (s * 1.24, -.72, 1.02), (s * 1.09, -.72, 1.86), (s * 1.09, -2.2, 1.86)]], hell)
+            tube([(s * 1.23, -.72, 1.02), (s * 1.08, -.72, 1.86)], .045, grau); box(s * 1.13, -.4, .56, .22, 1.3, .06, grau, .015); bau(lambda: knopffeld(.8, .16, 21 + s, .035), s * 1.12, -.2, .625, 0, 1, (-88, 0))
+            box(s * 1.27, -1.5, .3, .05, .9, .5, K_stoff('#5a6a78'), .02); bau(lambda: knopffeld(.6, .42, 31 + s, .04), s * 1.19, -1.5, 1.12, -s * 90 * 1, 1, (-10, 0))
+        flaeche([[(-1.2, 1.3, 0), (1.2, 1.3, 0), (1.2, 1.2, .7), (-1.2, 1.2, .7)]], dk)
+        for s in (-1, 1):
+            flaeche([[(s * 1.3, .2, 0), (s * 1.0, 1.32, 0), (s * .82, 1.04, 1.02), (s * 1.24, .3, 1.02)], [(s * 1.32, .2, 0), (s * 1.32, .2, .8), (s * 1.24, .34, 1.02), (s * 1.3, .3, 0)]], dk)
+    with grp('hinten'):                                                   # Rueckwand mit Tuer, Sicherungen, Feuerloescher, Notsitz
+        kiste(0, -2.22, 0, 2.7, .06, 2.15, hell, 0); box(0, -2.18, .02, .72, .04, 1.88, anstrich('#7f8f98', .5, .35, .6, '#c9ccd0'), .02); box(0, -2.155, 1.2, .3, .012, .36, mat('#ffd9a0', .4, emit=.7), .02); box(.27, -2.15, .95, .04, .03, .14, me, .008)
+        for s in (-1, 1):
+            bau(lambda: knopffeld(.52, 1.0, 41 + s, .042, .12), s * .74, -2.19, .82, 180)
+        def loescher():
+            cyl(0, -.07, 0, .06, .34, anstrich(ROTL, .3, .3, .5, '#d9d0c0', 0, .4), bevel=.02); cyl(0, -.07, .34, .025, .05, me); tube([(0, -.07, .38), (.05, -.09, .38), (.07, -.09, .2)], .009, '#26262b'); box(0, -.02, .12, .14, .02, .03, me, .004)
+        bau(loescher, -1.0, -2.19, .3, 180); bau(lambda: (hakenleiste(.36, (0,), False) if 0 else tube([(0, 0, 0), (0, -.05, -.01), (0, -.06, .03)], .008, me)), .74, -2.19, 1.94, 180)
+        bau(lambda: mantel('#2f3f5c', '#d9b04a', .8, .19, 0, '#e8c050', seed=2), .74, -2.08, 1.93, 180)
+    # Frontscheiben: Holme, Glas
+    wm = anstrich('#eef0ee', .35, .3, .5, '#8f949a', 0, .3)
+    with grp('holme'):
+        for a, b in zip(CS_U[1:4], CS_O[1:4]):
+            tube([a, b], .036, grau)
+        for L in (CS_U, CS_O):
+            tube(L, .042, grau)
+    with grp('holme_s'):
+        for s in (-1, 1):
+            tube([CS_U[0 if s < 0 else 4], CS_O[0 if s < 0 else 4]], .036, grau); tube([(s * 1.23, .3, 1.02), (s * 1.23, -.72, 1.02)], .035, grau); tube([(s * 1.08, .02, 1.86), (s * 1.08, -.72, 1.86)], .035, grau)
+    with grp('glas'):
+        gl = scheibe('#eaf4f6', .015); flaeche([[CS_U[i], CS_U[i + 1], CS_O[i + 1], CS_O[i]] for i in range(4)] + [[(s * 1.24, -.72, 1.02), (s * 1.24, .3, 1.02), (s * 1.08, .02, 1.86), (s * 1.08, -.72, 1.86)] for s in (-1, 1)], gl)
+    # Hauptpanel, Blendschutz
+    box(0, .86, .5, 1.96, .12, .5, dk, .03); PK = (-14, 0)
+    def panel():
+        box(0, .03, 0, 1.92, .06, .46, anstrich('#59636a', .5, .3, .6, '#b9bec4'), .012)
+        for s in (-1, 1):
+            bau(lambda: anzeige(.25, .25, 'horizont'), s * .62, 0, .15); bau(lambda: anzeige(.25, .25, 'karte', 3 + s), s * .355, 0, .15)
+            for i in range(3):
+                bau(lambda: rundinstrument(.048, 5 * i + s + 2), s * .855, 0, .1 + i * .125)
+            bau(lambda: knopffeld(.5, .11, 51 + s, .035, .35), s * .49, 0, .02)
+        bau(lambda: anzeige(.2, .26, 'motor', 4), -.0, 0, .17); [bau(lambda: rundinstrument(.036, 20 + i), -.06 + .12 * (i % 2), 0, .06 + .0 * i) for i in range(2)]
+    bau(panel, 0, .74, .5, 0, 1, PK)
+    o = box(0, .76, .985, 1.92, .26, .035, mat('#23262b', .95, noise=.2, noise_scale=30, bump=.2), .016); bau(lambda: knopffeld(1.1, .085, 61, .034, .5), 0, .635, .955, 0, 1, (-8, 0))
+    prism([(x * .95, (y - .0) * .95) for x, y, z in CS_U[1:4]] + [(.95, .66), (-.95, .66)], .03, dk, (0, 0, .985), (90, 0, 0)).location.z = .985
+    # Mittelkonsole mit Schubhebeln
+    box(0, .2, 0, .36, 1.0, .52, anstrich('#59636a', .5, .3, .6, '#b9bec4'), .02); bau(lambda: knopffeld(.32, .42, 71, .036, .35), 0, -.28, .528, 0, 1, (-88, 0)); bau(lambda: knopffeld(.32, .22, 72, .036, .35), 0, .43, .535, 0, 1, (-72, 0))
+    for i in range(4):
+        x = -.075 + i * .05; box(x, .27, .52, .012, .2, .012, '#1a1c20', .002); tube([(x, .26, .5), (x, .22 + .012 * (i % 2), .66)], .008, me); box(x, .22 + .012 * (i % 2), .65, .038, .035, .05, mat('#e8e2d2' if i in (1, 2) else '#2a2c31', .45), .01)
+    for s, c in ((-1, '#d9382c'), (1, '#e0b23c')):
+        tube([(s * .14, .3, .5), (s * .14, .27, .6)], .007, me); ball(s * .14, .268, .61, .016, mat(c, .35), sub=3)
+    # Deckenpult
+    bau(lambda: (box(0, .03, 0, .92, .06, .66, anstrich('#59636a', .5, .3, .6, '#b9bec4'), .015), [bau(lambda: knopffeld(.28, .3, 81 + i + 3 * j, .036, .3), -.3 + i * .3, 0, .02 + j * .32) for i in range(3) for j in range(2)]), 0, .42, 1.84, 0, 1, (72, 0))
+    for s in (-1, 1):
+        with grp('sitz_l' if s < 0 else 'sitz_r'):
+            bau(pilotensitz, s * SITZ_C[0], SITZ_C[1], 0)
+        with grp('horn_l' if s < 0 else 'horn_r'):
+            bau(steuerhorn, s * SITZ_C[0], .5, 0)
+    # Kleinkram: Kaffeebecher, Kopfhoerer, Karte, Kamm liegt auf dem Blendschutz
+    cyl(-.98, .02, .66, .035, .09, mat('#f3e6cc', .5), r2=.042, bevel=.004); cyl(-.98, .02, .745, .038, .003, '#4a2a18'); bau(lambda: (box(0, 0, 0, .16, .012, .012, mat('#c4392c', .4), .002), [box(-.073 + i * .0086, -.02, 0, .003, .032, .01, mat('#c4392c', .4), 0) for i in range(18)]), .42, .82, 1.022, 14)
+    box(.92, -.15, .66, .16, .22, .012, mat('#efe2b8', .95, noise=.1), .002, 8); bau(lambda: (tube([(math.sin(a) * .09, 0, math.cos(a) * .09) for a in [-1.7 + i * .243 for i in range(15)]], .01, '#26282e'), [cyl(q * .088, 0, -.06, .04, .035, mat('#26282e', .6), rot=(0, 90, 0), bevel=.01) for q in (-1, 1)]), 1.0, -.62, .72, 90)
+    # Nase aussen (fuer den Blick von vorn), Scheibenwischer
+    with grp('nase'):
+        n = 14; tuch(lambda u, w: ((u - .5) * 2 * (1.3 - .55 * w ** 1.5), .3 + (.98 * (1 - abs(2 * u - 1) ** 2.2)) * (1) + w * 1.5 * (1 - .35 * abs(2 * u - 1) ** 2), .985 - .06 * abs(2 * u - 1) ** 3 - .62 * w ** 1.6 - .12 * w * abs(2 * u - 1) ** 2), 40, 20, wm)
+        for s in (-1, 1):
+            tube([(s * .16, 1.27, 1.03), (s * .42, 1.08, 1.32)], .009, '#26262b'); tube([(s * .33, 1.0, 1.42), (s * .5, 1.16, 1.2)], .008, '#26262b')
+        tuch(lambda u, w: ((u - .5) * 2 * (1.12 + .1 * w), .03 + .72 * (1 - abs(2 * u - 1) ** 2.2) - w * 2.2, 1.94 + .32 * math.sin(min(1, w * 1.6) * 1.57) * (1 - (2 * u - 1) ** 2 * .8)), 30, 14, wm)
+    # Himmel und Wolken
+    ah.himmel([(0, '#bfe1f6'), (.1, '#86c4f0'), (.35, '#4796e0'), (1, '#2468b8')], .85)
+    def wolken_():
+        k = K('wolke'); k.b.inputs['Base Color'].default_value = rgb('#ffffff'); k.b.inputs['Roughness'].default_value = 1.; k.b.inputs['Emission Color'].default_value = rgb('#f4f7fb'); k.b.inputs['Emission Strength'].default_value = .62; r = random.Random(6)
+        for (x, y, z, s) in ((-16, 42, 3.5, 3.6), (9, 48, 6, 4.2), (26, 40, 1.5, 3.4), (-34, 36, 7, 3.6), (-4, 60, 1., 4.6), (44, 30, 6, 3.8), (-44, 14, 2, 3.8), (3, 34, -2.5, 2.6)):
+            for i in range(24):                                              # flache Unterseite, oben Bluetentuerme
+                u = r.gauss(0, .55); q = max(.18, 1 - abs(u) * .55); ball(x + u * 2.3 * s, y + r.uniform(-.8, .8) * s, z + r.uniform(0, .75) * s * q, s * r.uniform(.28, .5) * (.5 + .5 * q), k.m, (1.1, 1, .9), lumpy=.13, sub=3)
+        for i in range(60):                                               # Wolkenmeer unten
+            a = r.uniform(-.35, 3.5); d = r.uniform(30, 90); s = r.uniform(4, 8); ball(math.cos(a) * d, math.sin(a) * d, -13 + r.uniform(-1, 1), s, k.m, (1.5, 1.2, .36), lumpy=.16, sub=4)
+    lichtlos(neu(wolken_))
+    bl._sun((52, 0, 128), 2.6, '#fff0d4', .8); flaechenlicht(0, 1.6, 2.3, 2., 1., 40, '#dfefff', (0, -.4, .8)); point(0, -1.2, 1.9, 9, '#ffe2b4', .1); flaechenlicht(0, -.9, 2.02, 1., 1., 9, '#fff0d8', (0, -.6, 0))
+    ANK.update({'sitz_pilot': (-SITZ_C[0], SITZ_C[1], SITZ_C[2]), 'sitz_copilot': SITZ_C, 'horn_l': (-SITZ_C[0] - .19, .49, .9), 'horn_r': (-SITZ_C[0] + .19, .49, .9), 'anleitung': (-SITZ_C[0], .3, 1.02), 'schubhebel': (0, .22, .68)})
+    return dict(cam=((.95, -1.9, 1.72), (-.35, .7, 1.05), 22), exp=.0)
+
+
+# ================================================================ 6 Vorfuehrraum
+ROLLE_O, ROLLE_U = (-.22, .02, 2.02, .33), (-.34, .02, .74, .29)          # Mitte x, y (vordere Flaeche siehe Anker), z, Radius
+LINSE_K, LUKE = (.62, .1, 1.36), (1.75, .1, 1.40)
+
+
+def filmrolle(r_, voll=.8, tiefe=.05, seed=1):
+    """Filmspule, Achse y, Mitte im Ursprung, vordere Scheibe bei y -tiefe/2."""
+    me = metall('#c4c8ce', .3, .14); k = K('film'); p = _pos(k); k.b.inputs['Base Color'].default_value = rgb('#2a2024'); _rauh(k, .3, .1, 30); k.b.inputs['Coat Weight'].default_value = .4
+    cyl(0, 0, -tiefe * .42, r_ * voll, tiefe * .84, k.m, rot=(90, 0, 0), seg=72); [tube([(math.cos(a) * r_ * q, s * tiefe * .43, math.sin(a) * r_ * q) for a in [i / 56 * 6.283 for i in range(56)]], .0012, mat('#5a4a4c', .4), True) for q in (voll * .55, voll * .7, voll * .86, voll * .97) for s in (-1, 1)]
+    for s in (-1, 1):                                                     # Speichenscheiben
+        y = s * tiefe / 2
+        for q, w in ((r_, .011), (r_ * .3, .007), (r_ * .68, .004)):
+            tube([(math.cos(a) * q, y, math.sin(a) * q) for a in [i / 64 * 6.283 for i in range(64)]], w, me, True)
+        for i in range(5):
+            a = i * 1.2566 + .3; c, d = math.cos(a), math.sin(a); prism([(r_ * .2, -.035), (r_ * .99, -.02), (r_ * .99, .02), (r_ * .2, .035)], .004, me, (0, y, 0), (0, math.degrees(a), 0), .0015)
+        cyl(0, y, -.004, r_ * .3, .008, me, rot=(90, 0, 0), seg=40)
+    cyl(0, -tiefe / 2 - .012, -.012, .03, .024, messing(), rot=(90, 0, 0), bevel=.005); box(0, -tiefe / 2 - .026, -.008, .05, .008, .016, messing(), .003)
+
+
+def projektor():
+    """Alter Filmprojektor, Linse nach +x."""
+    gr, gr2 = anstrich('#3f5f5a', .32, .4, .9, '#b9b4a4', .1, .4), anstrich('#2c4440', .4, .4, .8, '#b9b4a4'); me, br = metall('#c4c8ce', .28), messing(); sw = mat('#24262a', .6)
+    # Saeule und Fuss
+    prism([(-.42, 0), (.42, 0), (.3, .08), (-.3, .08)], .5, gr2, (-.05, .12, 0), bevel=.012); box(-.05, .12, .06, .34, .3, .9, gr, .03); box(-.05, .12, .93, .62, .34, .06, gr2, .012); [cyl(x, y, 0, .035, .03, sw, bevel=.006) for x in (-.4, .3) for y in (-.08, .32)]
+    # Lampenhaus links, Lueftungsschlitze, Kamin
+    box(-.45, .14, .98, .46, .36, .56, gr, .035); box(-.45, -.05, 1.04, .34, .02, .4, gr2, .012); box(-.45, -.062, 1.2, .1, .008, .12, mat('#ffb040', .2, emit=3.5), .02)
+    for i in range(5):
+        box(-.45, -.064, 1.36 + i * .015, .24, .008, .006, sw, 0)
+    ball(-.33, -.07, 1.12, .012, br, sub=2); cyl(-.45, .16, 1.53, .075, .16, gr2, bevel=.008); cyl(-.45, .16, 1.68, .1, .05, gr2, r2=.07); tube([(-.45, .16, 1.72), (-.45, .16, 2.3), (-.5, .3, 2.5), (-.55, .9, 2.55), (-.55, 1.6, 2.55)], .05, metall('#a9a49a', .45, .2))
+    # Mechanikkasten, Tuer offen, Zahntrommeln, Filmbahn
+    box(.06, .16, .98, .52, .26, .66, gr, .03); box(.06, .035, 1.02, .46, .02, .58, mat('#d9d2bc', .45, noise=.06), .008)
+    for x, z, r_ in ((-.06, 1.5, .045), (-.06, 1.14, .045), (.17, 1.32, .032), (.17, 1.2, .028)):
+        walze(x, -.005, z, r_, .07, me, 'y', .004, 32); walze(x, -.045, z, r_ * .5, .02, br, 'y', .004, 20)
+        for i in range(12):
+            a = i / 12 * 6.283; box(x + math.cos(a) * r_, -.005, z + math.sin(a) * r_ - .003, .006, .05, .006, me, 0)
+    box(.17, -.005, 1.25, .05, .05, .15, me, .006); box(.2, -.012, 1.33, .02, .03, .05, mat('#ffe9b0', .3, emit=3.), .002)
+    fi = K('filmband'); fi.b.inputs['Base Color'].default_value = rgb('#3a2820'); fi.b.inputs['Roughness'].default_value = .25; fi.b.inputs['Coat Weight'].default_value = .5
+    def band(P_):
+        V = []
+        for x, z in P_:
+            V += [(x, -.022, z), (x, .013, z)]
+        ah.netz(V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(P_) - 1)], fi.m, True)
+    ox, _, oz, orr = ROLLE_O; ux, _, uz, ur = ROLLE_U
+    band([(ox + orr * .78, oz - .05), (ox + orr * .72, oz - .25), (.0, 1.62), (-.015, 1.52), (-.03, 1.46), (.03, 1.44), (.12, 1.46), (.17, 1.4), (.2, 1.33), (.2, 1.24), (.15, 1.17), (.08, 1.19), (.0, 1.19), (-.012, 1.13), (-.03, 1.06), (-.06, .95), (ux + ur * .8, uz + .06)])
+    # Objektiv mit Messingringen
+    walze(.38, .1, 1.36, .075, .14, gr2, 'x', .008); walze(.5, .1, 1.36, .062, .18, br, 'x', .006); walze(.57, .1, 1.36, .07, .03, br, 'x', .004); walze(.6, .1, 1.36, .055, .02, mat('#fff6dc', .1, emit=6.), 'x')
+    # Arme und Rollen
+    tube([(-.02, .12, 1.62), (-.1, .12, 1.85), (ox, .1, oz)], .026, gr2); walze(ox, .07, oz, .035, .1, me, 'y', .006); tube([(-.05, .1, .84), (ux, .1, uz)], .026, gr2); walze(ux, .07, uz, .035, .1, me, 'y', .006)
+    with grp('rolle'):
+        bau(lambda: filmrolle(orr, .82), ox, .0, oz)
+    bau(lambda: filmrolle(ur, .45, seed=2), ux, .0, uz)
+    # Handrad, Schalter, Lampe, Kabel, Klebeband (repariert)
+    walze(.25, -.02, 1.08, .06, .02, sw, 'y', .006); tube([(.25 + math.cos(a) * .06, -.03, 1.08 + math.sin(a) * .06) for a in [i / 24 * 6.283 for i in range(24)]], .008, br, True); [box(-.2 + i * .06, -.035, .62, .03, .02, .04, mat(c, .35, emit=e), .006) for i, (c, e) in enumerate((('#d9382c', .4), ('#58c070', 1.6), ('#e8e0cc', .1)))]; box(-.12, -.031, .6, .24, .012, .08, gr2, .006)
+    box(-.6, -.043, 1.02, .16, .003, .05, mat('#d9c48a', .5), 0, 0); tube([(-.05, .28, .3), (-.1, .5, .02), (-.6, .8, .012), (-1.3, 1.2, .012)], .012, sw)
+
+
+def filmdose(r_=.18, h=.045, c='#c4c8ce', seed=1):
+    m = metall(c, .35, .2, matt=.4); cyl(0, 0, 0, r_, h, m, bevel=.005, seg=48); cyl(0, 0, h * .45, r_ * 1.02, h * .56, m, bevel=.004, seg=48); [tube([(math.cos(a) * r_ * q, math.sin(a) * r_ * q, h * 1.01) for a in [i / 40 * 6.283 for i in range(40)]], .003, m, True) for q in (.55, .85)]; bau(lambda: box(0, 0, h + .001, .13, .06, .001, mat('#f3e6c4', .95), 0), rot=seed * 37); bau(lambda: [box(0, .012 - i * .013, h + .002, .09 - .02 * i, .003, .0008, '#5a5060', 0) for i in range(3)], rot=seed * 37)
+
+
+def kinoplakat(art, w=.62, h=.88):
+    """Filmplakat ohne Titel: 0 Segelschiff im Sturm, 1 Rakete, 2 Hund vor Mond, 3 Saurier in der Stadt."""
+    p = lambda c: mat(c, .75, noise=.04, noise_scale=5); y = -.008; box(0, -.012, -.03, w + .06, .02, h + .06, holz_('#5a3a28', 'z'), .008); kiste(0, y - .016, 0, w, .003, h, p(('#2f5a72', '#2a3560', '#33386a', '#d9824a')[art]), 0); y = -.027
+    if art == 0:
+        prism([(-w / 2, 0), (w / 2, 0)] + [(w / 2 - w * i / 24, h * (.27 + .05 * math.sin(i * .9) * (1 + .5 * math.sin(i * .3)))) for i in range(25)], .002, p('#1f4256'), (0, y, 0)); prism([(-w / 2, 0), (w / 2, 0)] + [(w / 2 - w * i / 24, h * (.19 + .04 * math.sin(i * .8 + 2))) for i in range(25)], .002, p('#4f8a9a'), (0, y - .004, 0)); prism([(-.13, .0), (.12, .0), (.17, .07), (-.16, .06)], .002, p('#8a4a2c'), (0, y - .002, h * .27), (0, -8, 0)); [prism([(0, 0), (.1, .02), (.02, .2)] if s > 0 else [(0, 0), (-.09, .02), (-.01, .17)], .002, p('#f3e6c8'), (.0, y - .002, h * .37), (0, -8, 0)) for s in (-1, 1)]; prism([(0, 0), (.05, .12), (.02, .12), (.08, .3), (-.02, .15), (.02, .15), (-.03, 0)], .002, p('#ffe48a'), (-.18, y - .001, h * .58)); ball(.2, y, h * .85, .06, p('#4a6a80'), (2, .03, .8), lumpy=.3, sub=3)
+    elif art == 1:
+        ball(-.02, y + .001, h * -.05, .42, p('#c9603c'), (1, .008, .55), sub=4); [ball(random.Random(i).uniform(-.45, .45) * w, y, random.Random(i + 50).uniform(.35, .96) * h, .005, p('#fff6da'), (1, .3, 1), sub=1) for i in range(26)]; prism([(-.055, 0), (.055, 0), (.075, .16), (.05, .3), (0, .38), (-.05, .3), (-.075, .16)], .003, p('#f3e6c8'), (.02, y - .002, h * .4), (0, 14, 0)); ball(.075, y - .004, h * .4 + .2, .026, p('#4f9ac0'), (1, .1, 1), sub=3); prism([(-.04, 0), (.04, 0), (0, -.2)][::-1], .003, p('#f2a03a'), (.0, y - .001, h * .4), (0, 14, 0)); ball(.2, y, h * .82, .05, p('#f2cf86'), (1, .05, 1), sub=3)
+    elif art == 2:
+        cyl(.05, y, h * .58, .19, .002, p('#f6e6b0'), rot=(90, 0, 0), seg=48); prism([(-w / 2, 0), (w / 2, 0), (w / 2, h * .2), (0, h * .32), (-w / 2, h * .22)], .002, p('#1a1d38'), (0, y - .002, 0)); d = p('#14162c'); prism([(-.1, 0), (.09, 0), (.085, .1), (.06, .2), (-.02, .24), (-.08, .16)], .002, d, (.0, y - .003, h * .28)); ball(-.05, y - .003, h * .28 + .27, .062, d, (1, .04, .9), sub=3); prism([(0, 0), (-.1, .02), (-.1, .055), (0, .07)], .002, d, (-.07, y - .003, h * .28 + .23)); [prism([(0, 0), (.035, -.01), (.045, .08)], .002, d, (-.04 + .04 * i, y - .003, h * .28 + .31)) for i in range(2)]; tube([(.08, y - .003, h * .3), (.15, y - .003, h * .33), (.17, y - .003, h * .4)], .012, d)
+    else:
+        for i, (x, b, q) in enumerate(((-.24, .12, .4), (-.12, .1, .3), (.02, .13, .45), (.17, .12, .34), (.27, .08, .5))):
+            kiste(x, y, 0, b, .002, h * q, p('#5a3040'), 0); [kiste(x - .025 + .05 * (k % 2), y - .002, .05 + .055 * (k // 2), .018, .001, .025, p('#ffd98a'), 0) for k in range(int(h * q / .055) * 2 - 2)]
+        d = p('#3f7a4f'); prism([(-.16, 0), (.12, 0), (.14, .2), (.06, .36), (-.06, .38), (-.14, .2)], .002, d, (0, y - .001 + .0015, h * .28)); ball(-.05, y - .002, h * .28 + .42, .09, d, (1.35, .03, .75), sub=3); [prism([(-.02, 0), (.02, 0), (0, .05)], .002, p('#e0b23c'), (.03 + .035 * i, y - .001, h * .28 + .4 - .06 * i), (0, 40 + i * 8, 0)) for i in range(4)]; ball(-.09, y - .005, h * .28 + .45, .014, p('#fff6da'), (1, .2, 1), sub=2)
+
+
+def strahl(a, b, r0, r1, c='#fff0c4', k_=.2):
+    """Lichtkegel mit weichem Rand von a nach b, nur fuer die Kamera, zaehlt nicht zur Geometrie."""
+    m = bpy.data.materials.new('strahl'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda n: nt.nodes.new('ShaderNode' + n); L = nt.links.new
+    lw, rp, ns, mu, em, tr, mx, aus = N('LayerWeight'), N('ValToRGB'), N('TexNoise'), N('Math'), N('Emission'), N('BsdfTransparent'), N('MixShader'), N('OutputMaterial')
+    lw.inputs['Blend'].default_value = .5; e = rp.color_ramp.elements; e[0].position, e[0].color = 0., (k_, k_, k_, 1); e[1].position, e[1].color = .72, (0, 0, 0, 1); ns.inputs['Scale'].default_value = 3.; mu.operation = 'MULTIPLY'; em.inputs[0].default_value = rgb(c); em.inputs[1].default_value = 1.6
+    mr = N('MapRange'); L(ns.outputs[0], mr.inputs['Value']); mr.inputs['From Min'].default_value = .25; mr.inputs['From Max'].default_value = .75; mr.inputs['To Min'].default_value = .55; mr.inputs['To Max'].default_value = 1.25
+    L(lw.outputs['Facing'], rp.inputs[0]); L(rp.outputs[0], mu.inputs[0]); L(mr.outputs[0], mu.inputs[1]); L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], aus.inputs[0])
+    A_, B_ = Vector(a), Vector(b); d = B_ - A_; q = d.to_track_quat('Z', 'Y'); V, n = [], 40
+    for P_, r_ in ((A_, r0), (B_, r1)):
+        V += [P_ + q @ Vector((math.cos(i / n * 6.283) * r_, math.sin(i / n * 6.283) * r_, 0)) for i in range(n)]
+    o = ah.netz(V, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], m, True); o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+    return o
+
+
+def kino(v):
+    X0, X1, Y0, Y1, H = -2.5, 1.75, -3.0, 1.75, 2.75; wt = putz('#8a4a40', .45, fein=1.2); un = anstrich('#5a3230', .42, .4, .7, '#a8785a', .3); me, br = metall(), messing()
+    with grp('h'):
+        kiste((X0 + X1) / 2, Y1 + .05, 0, X1 - X0 + .2, .1, H, wt, 0); W_ = an_wand('x', Y1, -1); W_(X0, X1, 0, .012, 0, 1.0, un, 0); W_(X0, X1, 0, .035, 1.0, 1.045, un, .008)
+    with grp('l'):
+        kiste(X0 - .05, (Y0 + Y1) / 2, 0, .1, Y1 - Y0, H, wt, 0); W_ = an_wand('y', X0, 1); W_(Y0, Y1, 0, .012, 0, 1.0, un, 0); W_(Y0, Y1, 0, .035, 1.0, 1.045, un, .008)
+    with grp('r'):                                                         # Wand zum Saal mit Projektions- und Guckluke
+        wand(Y0, Y1, X1, H, wt, [(LUKE[1] - .17, LUKE[1] + .17, LUKE[2] - .14, LUKE[2] + .14), (.72, 1.0, 1.36, 1.6)], t=.22, achse='y'); W_ = an_wand('y', X1, -1); W_(Y0, Y1, 0, .012, 0, 1.0, un, 0); W_(Y0, Y1, 0, .035, 1.0, 1.045, un, .008)
+        for y, z, b, h in ((LUKE[1], LUKE[2], .34, .28), (.86, 1.48, .28, .24)):
+            for s in (-1, 1):
+                box(X1 - .012, y + s * (b / 2 + .02), z - h / 2 - .04, .034, .045, h + .08, br, .005); box(X1 - .012, y, z + s * (h / 2 + .02) - .02, .034, b + .08, .04, br, .005)
+        kiste(X1 + 3.4, .4, -1, .05, 9, 6, mat('#241a26', 1), 0); box(X1 + 3.3, .1, .4, .03, 3.2, 1.9, verlauf([(0, '#6f9ac0'), (.4, '#cfe0e8'), (1, '#8fb4d8')], .8), 0)
+    kiste((X0 + X1) / 2, (Y0 + Y1) / 2, H, X1 - X0 + .3, Y1 - Y0 + .3, .1, putz('#c9a88a', .4), 0); licht_durch([bpy.context.scene.collection.objects[-1]])
+    bretter(X0, X1, Y0, Y1, 'x', '#8a5a34', .13, rough=.42); box(-.1, -.35, 0, 2.0, 1.2, .012, flausch('#3f5a58', '#2c403f'), .004)
+    projektor(); strahl(LINSE_K, (LUKE[0] + 1.4, LUKE[1], LUKE[2] + .04), .05, .23, k_=.34); spot(LINSE_K[0] + .03, LINSE_K[1], LINSE_K[2], LUKE, 40, '#fff0c8', 14, .3, .02)
+    r = random.Random(6)
+    def regal():                                                          # Regal mit Filmdosen hinten
+        h = holz_('#7a4a2c', 'x', .45)
+        for z in (.05, .52, .98, 1.44):
+            box(0, -.2, z, 1.7, .4, .03, h, .006)
+        for s in (-1, 0, 1):
+            box(s * .84, -.2, 0, .03, .4, 1.47, h, .006)
+        for z, n in ((.08, 6), (.55, 7), (1.01, 6)):
+            for s in (-.42, .42):
+                q = 0
+                for i in range(n + r.choice((-2, 0, 0))):
+                    bau(lambda: filmdose(.17 + .012 * r.choice((-1, 0, 1)), .045, r.choice(('#c4c8ce', '#b9b4a4', '#c9a24a', '#a9b4b8', '#c4c8ce')), i), s + r.uniform(-.015, .015), -.2 + r.uniform(-.015, .015), z + q, 0); q += .048
+                if r.random() < .8:
+                    o = bau(lambda: filmdose(.18, .045, '#c4c8ce', 3), s + .3 * 0 + .23, -.06, z + .19, 0, 1, (86, 0))
+        for i in range(3):
+            bau(lambda: filmdose(.19, .05, ('#c9a24a', '#c4c8ce', '#b9b4a4')[i], i), -.5, -.2, 1.47 + i * .052)
+        bau(lambda: filmrolle(.2, .7, .04), .02, -.12, 1.68, 0); bau(lambda: karton(.34, .28, .24), .5, -.2, 1.47)
+    with grp('regal'):
+        bau(regal, -1.35, Y1, 0)
+    def umroller():                                                       # Umrolltisch rechts hinten
+        h = holz_('#8a5a34', 'x', .42); box(0, -.3, .74, 1.1, .56, .035, h, .01); [box(s * .5, q, 0, .05, .05, .74, h, .008) for s in (-1, 1) for q in (-.08, -.52)]; box(0, -.3, .2, 1.0, .46, .025, h, .006)
+        for s in (-1, 1):
+            tube([(s * .33, -.26, .77), (s * .33, -.26, 1.02)], .02, anstrich('#2c4440')); bau(lambda: filmrolle(.17, .6 if s < 0 else .85, .035), s * .33, -.31, 1.02)
+        tube([(.33, -.34, 1.02), (.42, -.38, 1.05), (.42, -.42, 1.05)], .008, me); box(0, -.36, .775, .24, .12, .02, me, .004); box(.0, -.36, .795, .3, .035, .001, '#3a2820', 0); [bau(lambda: filmdose(.17, .045, '#b9b4a4', i), -.28 + .5 * i, -.3, .225 + .0 * i) for i in range(2)]; bau(lambda: filmdose(.17, .045, '#c9a24a', 1), -.28, -.3, .272)
+        cyl(.12, -.16, .775, .04, .09, mat('#d9a03c', .4), bevel=.006); tube([(.16, -.16, .84), (.19, -.16, .83), (.19, -.16, .8), (.16, -.16, .79)], .006, mat('#d9a03c', .4))
+    with grp('umroller'):
+        bau(umroller, 1.1, Y1, 0)
+    for x, a, z in ((-2.12, 0, 1.62), (.42, 2, 1.62), (1.22, 3, 1.62)):
+        bau(lambda: kinoplakat(a), x if a else -.12, Y1, z if a else 1.62, 0, .92) if a else None
+    bau(lambda: kinoplakat(0), X0, .35, 1.4, 90); bau(lambda: kinoplakat(1), X0, -.6, 1.4, 90)
+    # Filmstreifen an einer Leine, Stuhl, Lampe, Schalttafel, Blechschild ohne Text
+    tube([(X0 + .3, Y1 - .5, 2.45), (-.9, Y1 - .52, 2.38), (.1, Y1 - .5, 2.45)], .004, '#efe2c4')
+    for i in range(6):
+        x = -2.0 + i * .19; l = r.uniform(.35, .6); m = mat('#4a3226', .3, noise=.1); tuch(lambda u, w: (x + (u - .5) * .035 + .02 * math.sin(w * 5 + i), Y1 - .51 + .03 * math.sin(w * 3.4 + i), 2.39 - l * w), 2, 16, m); flaechen([((x - .011 + .02 * math.sin(q * 5 / 12 + i), Y1 - .514 + .03 * math.sin(q * 3.4 / 12 + i), 2.385 - l * q / 12), (x + .011 + .02 * math.sin(q * 5 / 12 + i), Y1 - .514 + .03 * math.sin(q * 3.4 / 12 + i), 2.385 - l * q / 12), (x + .011 + .02 * math.sin((q + .7) * 5 / 12 + i), Y1 - .514 + .03 * math.sin((q + .7) * 3.4 / 12 + i), 2.385 - l * (q + .7) / 12), (x - .011 + .02 * math.sin((q + .7) * 5 / 12 + i), Y1 - .514 + .03 * math.sin((q + .7) * 3.4 / 12 + i), 2.385 - l * (q + .7) / 12)) for q in range(12)], mat('#d9a86a', .35, emit=.15)); box(x, Y1 - .51, 2.385, .014, .012, .05, holz_('#d9b27a'), .002)
+    bau(drehhocker, -1.35, .55, 0); bau(lambda: (box(0, -.05, 0, .5, .1, .62, anstrich('#6f7f86', .45, .4, .7), .012), [box(-.15 + .1 * (i % 4), -.105, .1 + .16 * (i // 4), .05, .02, .09, mat('#24262a', .5), .006) for i in range(8)], [cyl(-.15 + .1 * i, -.106, .5, .018, .012, mat(c, .3, emit=1.8), rot=(90, 0, 0), bevel=.003) for i, c in enumerate(('#58e08a', '#ffb03a', '#ff4a3a', '#58e08a'))]), X1, -.75, 1.25, -90)
+    lampe_decke(-1.55, .25, H, 1.4); point(-1.55, .25, H - .45, 34, '#ffca82', .1)
+    bau(lambda: karton(.4, .32, .28, True), 1.35, -1.15, 0, 20); [bau(lambda: filmdose(.18, .045, '#c4c8ce', i), 1.3, -.55, i * .05) for i in range(4)]
+    bl._world('#d8c4b4', '#d8c4b4', .24); flaechenlicht(-.6, -2.4, H - .1, 2.2, 1.4, 85, '#ffe2bc', (-.1, .2, 1.1)); flaechenlicht(1.2, -1.6, 2.4, 1., 1., 22, '#cfe0f4', (0, .2, 1.4)); point(-.45, -.3, 1.26, 3, '#ffb050', .05); flaechenlicht(X1 - .1, .1, 1.4, .4, .4, 8, '#dfeaf6', (-.4, -.4, 1.2))
+    ANK.update({'rolle': (ROLLE_O[0], -.03, ROLLE_O[2]), 'rolle_unten': (ROLLE_U[0], -.03, ROLLE_U[2]), 'linse': LINSE_K, 'luke': LUKE, 'klopfen': (-.45, -.06, 1.3), 'tierarzt': (-1.0, -.25, .012), 'tierarzt2': (.72, -.35, .012)})
+    return dict(cam=((-.9, -2.8, 1.6), (.05, .2, 1.35), 23), exp=.3)
+
+
+# ================================================================ 7 Rathaus
+TL, TB2 = 6.6, 1.15                                                      # Tisch: Laenge x, Breite y
+PLATZ = [(-3.68, 0., .47, 0)] + [(round(-2.73 + i * .91, 2), .93, .47, -90) for i in range(7)] + [(3.68, 0., .47, 180)]   # x, y, Sitz z, Blick (Grad)
+
+
+def ratsstuhl(gross=False):
+    """Eichenstuhl mit Leder, Lehne +y, Sitz z .47."""
+    h, hx = holz_('#6f4426', 'z', .38), holz_('#6f4426', 'x', .38); le = K('leder'); le.l(le.mix(le.rampe(le.rauschen(7, 6), (.4, 0.), (.7, 1.)), rgb('#7a2f28'), rgb('#54201c')), le.b.inputs['Base Color']); _rauh(le, .38, .2, 8); _bump(le, le.rauschen(45, 5), .3, .003); g = messing(); H_ = 1.34 if gross else 1.1
+    box(0, 0, .37, .5, .46, .06, hx, .01); box(0, -.01, .42, .45, .41, .055, le.m, .025)
+    for s in (-1, 1):
+        box(s * .22, -.2, 0, .05, .05, .4, h, .01); box(s * .22, .21, 0, .05, .055, H_, h, .01); ball(s * .22, .21, H_ + .02, .03, h, sub=3)
+        if gross:
+            box(s * .24, -.0, .64, .055, .42, .035, hx, .012); box(s * .24, -.18, .4, .04, .04, .26, h, .008)
+        for i in range(6):
+            ball(s * .19, .172, .62 + i * (H_ - .8) / 5, .007, g, sub=2)
+    box(0, .21, .54, .4, .04, H_ - .62, le.m, .018); box(0, .21, H_ - .09, .42, .045, .1, hx, .015); box(0, -.2, .2, .4, .025, .035, hx, .005)
+    if gross:
+        prism([(-.2, 0), (.2, 0), (.12, .09), (0, .13), (-.12, .09)], .045, hx, (0, .21, H_), bevel=.008)
+
+
+def akten(n=6, seed=1, schnur=True):
+    """Aktenstapel, Unterkante z 0: Mappen mit Papierkanten und Schnur."""
+    r = random.Random(seed); z = 0
+    for i in range(n):
+        h = r.uniform(.018, .05); a = r.uniform(-7, 7); c = r.choice(('#c9a06a', '#b5583c', '#6f8a7a', '#c9b48a', '#5f7690', '#d9b45a')); m = mat(c, .92, noise=.1, noise_scale=9); x, y = r.uniform(-.012, .012), r.uniform(-.012, .012)
+        box(x, y, z, .24, .33, .004, m, .001, a); box(x, y, z + .004, .225, .315, h, mat('#f3ead4', .95, noise=.14, noise_scale=60), .002, a); box(x, y, z + .004 + h, .24, .33, .004, m, .001, a)
+        if r.random() < .5:
+            bau(lambda: box(0, -.165, 0, .05, .004, .02, '#fff8e6', 0), x, y, z + .006, a)
+        z += h + .009
+    if schnur:
+        s = mat('#e0cfa0', .9)
+        for p, q in ((.125, 0), (0, .17)):
+            tube([(-p, -q, 0), (-p, -q, z + .002), (p, q, z + .002), (p, q, 0)], .0022, s)
+    return z
+
+
+def wappen(s=1.):
+    """Erfundenes Stadtwappen: Schild blau-rot geteilt, Welle, vier Klappen als goldene Balken, Turmkrone. Rueckseite y 0, Mitte unten."""
+    p = lambda c: anstrich(c, .4, .3, .6, '#e0c890'); g = messing()
+    F = [(0, 0), (.16, .08), (.26, .22), (.3, .4), (.3, .68), (-.3, .68), (-.3, .4), (-.26, .22), (-.16, .08)]
+    prism([(x * 1.09, (z - .35) * 1.09 + .35) for x, z in F], .03, g, (0, -.015, 0), bevel=.006); prism(F, .03, p('#f0e4c8'), (0, -.03, 0), bevel=.004)
+    prism([(-.285, .38), (.285, .38), (.285, .665), (-.285, .665)], .012, p('#a8322a'), (0, -.048, 0)); W_ = [(0, .02), (.15, .092), (.245, .225)] + [(.283 - .566 * i / 24, .36 + .016 * math.sin(i / 24 * 18.85)) for i in range(25)] + [(-.245, .225), (-.15, .092)]; prism(W_, .012, p('#2f6090'), (0, -.048, 0))
+    for q in (.27, .18):
+        tube([(-.2 + .4 * i / 20 * (1 if q > .2 else .8) + (0 if q > .2 else .04), -.056, q + .014 * math.sin(i * .95)) for i in range(21)], .009, p('#f0e4c8'))
+    for i in range(4):
+        box(-.195 + i * .13, -.058, .43, .055, .014, .19, g, .006); box(-.195 + i * .13, -.062, .5, .075, .014, .02, g, .004)
+    prism([(-.26, 0), (.26, 0), (.26, .16), (.18, .16), (.18, .1), (.1, .1), (.1, .2), (-.1, .2), (-.1, .1), (-.18, .1), (-.18, .16), (-.26, .16)], .035, g, (0, -.02, .71), bevel=.005); [box(x, -.04, .74, .035, .004, .05, '#4a3514', 0) for x in (-.14, 0, .14)]
+
+
+def wandkarte():
+    """Alte Landkarte: Stadt, Fluss, grosse Wiese, vier rote Klappen am Damm (Nr. 1 bis 4 von links). Rueckseite y 0, 1.5 x 1.05."""
+    h = holz_('#6f4426', 'x', .4); b, H_ = 1.5, 1.05; [walze(0, -.02, z, .022, b + .12, h, 'x', .006) for z in (0, H_)]; [ball(s * (b / 2 + .07), -.02, z, .03, messing(), sub=3) for s in (-1, 1) for z in (0, H_)]
+    k = K('karte'); k.l(k.mix(k.rampe(k.rauschen(2.4, 7), (.35, 0.), (.72, 1.)), rgb('#efdfb4'), rgb('#cdb27a')), k.b.inputs['Base Color']); k.b.inputs['Roughness'].default_value = .9; _bump(k, k.rauschen(5, 5), .3, .006)
+    kiste(0, -.012, .01, b, .006, H_ - .02, k.m, 0); p = lambda c: mat(c, .85, noise=.12, noise_scale=8); y = -.0165; fl = lambda u: .66 + .1 * math.sin(u * 4.2 + .6) + .03 * math.sin(u * 11)
+    ah.netz([(-b / 2 + .03 + (b - .06) * i / 40, y, fl(i / 40) + s * (.035 + .008 * math.sin(i))) for i in range(41) for s in (-1, 1)], [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(40)], p('#5a93b4')); ball(.42, y + .002, .3, .2, p('#93ae66'), (1.25, .008, .75), lumpy=.2, sub=4)   # Fluss, Wiese
+    tube([(-b / 2 + .03 + (b - .06) * i / 40, y - .001, fl(i / 40) - .055 + .008 * math.sin(i)) for i in range(41)], .005, p('#7a5a34')); r = random.Random(3)
+    for i in range(44):                                                    # Haeuschen der Stadt
+        x, z = -.36 + r.gauss(0, .13), .28 + r.gauss(0, .085); box(x, y, z, .026, .003, .02, p(r.choice(('#c98a5a', '#d9b27a', '#b5694a'))), 0); prism([(-.017, 0), (.017, 0), (0, .015)], .003, p('#8f3f30'), (x, y - .0005, z + .02))
+    for q in (.32, .42, .52):
+        tube([(-.68, y, q - .1), (-.4, y, q - .14), (-.1, y, q - .08), (.18, y, q - .12)], .0022, p('#a8885a'))
+    for i, u in enumerate((.2, .36, .52, .68)):
+        x, z = -b / 2 + .03 + (b - .06) * u, fl(u) - .055; box(x, y - .003, z - .022, .03, .008, .044, p('#c4261f'), .003); text(str(i + 1), x, y - .008, z - .055, .05, p('#5a2a20'), extrude=.0006, font='Baloo2-ExtraBold.ttf')
+    tube([(.585, y, .12 + .0), (.585, y, .22)], .003, p('#5a4a34')); prism([(-.02, 0), (.02, 0), (0, .05)], .002, p('#c4261f'), (.585, y, .2)); [tube([(-b / 2 + .02, y, z), (b / 2 - .02, y, z)], .002, p('#7a5a34')) for z in (.03, H_ - .035)]
+
+
+def tischlampe_gruen():
+    g = messing(); cyl(0, 0, 0, .08, .018, g, bevel=.006); tube([(0, 0, .015), (0, 0, .27)], .008, g); k = K('glasgruen'); k.b.inputs['Base Color'].default_value = rgb('#1d5a38'); k.b.inputs['Roughness'].default_value = .12; k.b.inputs['Coat Weight'].default_value = 1.; k.b.inputs['Emission Color'].default_value = rgb('#2f7a4a'); k.b.inputs['Emission Strength'].default_value = .22
+    o = walze(0, 0, .29, .062, .27, k.m, 'x', .03); i = walze(0, 0, .262, .04, .22, mat('#fff0c0', .4, emit=3.), 'x', .02); licht_durch([o, i])
+
+
+def rathaus(v):
+    X0, X1, Y0, Y1, H = -5.2, 5.2, -3.9, 2.3, 3.5; FX_ = (-2.7, 0, 2.7); FB, FZ, FH_ = 1.25, .98, 1.95
+    wt = tapete('#8fa392', '#83988a', .26, '#c9b27a', .2); h, hx = holz_('#7a4c2a', 'z', .4), holz_('#7a4c2a', 'x', .4); h2 = holz_('#8f5c34', 'z', .4); g = messing()
+    def taefel(achse, a0, a1, fest, nach, nl=()):
+        W_ = an_wand(achse, fest, nach); W_(a0, a1, 0, .02, 0, .92, h, 0); W_(a0, a1, 0, .06, .92, .97, hx, .012); W_(a0, a1, 0, .045, 0, .16, hx, .01); n = round((a1 - a0) / .62); q = (a1 - a0) / n
+        for i in range(n):
+            W_(a0 + i * q + .07, a0 + (i + 1) * q - .07, .015, .035, .24, .84, h2, .01); W_(a0 + i * q + .11, a0 + (i + 1) * q - .11, .03, .043, .28, .8, h, .008)
+        W_(a0, a1, 0, .1, H - .1, H, anstrich('#f3ead4', .5, .3, .4), .02); W_(a0, a1, 0, .05, H - .18, H - .09, anstrich('#f3ead4', .5, .3, .4), .012)
+    with grp('h'):
+        wand(X0 - .1, X1 + .1, Y1, H, wt, [(x - FB / 2, x + FB / 2, FZ, FZ + FH_) for x in FX_], t=.3); taefel('x', X0, X1, Y1, -1)
+        for i, x in enumerate(FX_):
+            fenster_ein('fenster%d_scheibe' % (i + 1), x, Y1, FZ, 0, FB, FH_, 2, (.68,), .3, '#efe4cc')
+        vm = mat('#7a2f2c', .95, noise=.12, noise_scale=6)
+        for x in FX_:
+            for s in (-1, 1):
+                vorhang(x + s * .84 - .13, x + s * .84 + .13, .12, 3.12, vm, 4, .04, Y1 - .12); box(x + s * .84, Y1 - .12, 1.4, .27, .12, .06, mat('#c9a24a', .7), .018)
+            tube([(x - 1.05, Y1 - .12, 3.14), (x + 1.05, Y1 - .12, 3.14)], .02, g); tuch(lambda u, w: (x + (u - .5) * 2.0, Y1 - .17 + .02 * math.sin(u * 40), 3.16 - w * (.2 + .06 * math.sin(u * 3.14 * 4) ** 2)), 60, 6, vm)
+    with grp('l'):
+        kiste(X0 - .05, (Y0 + Y1) / 2, 0, .1, Y1 - Y0, H, wt, 0); taefel('y', Y0, Y1, X0, 1); bau(wappen, X0, 0, 1.32, 90, 1.25)
+        for y in (-1.25, 1.25):
+            bau(lambda: wandlampe(), X0, y, 1.95, 90)
+        bau(lambda: fahne_(('#2f6f66', '#f0e4c8', '#2f6f66')), X0 + .35, 1.8, 0, 90)
+    with grp('r'):
+        kiste(X1 + .05, (Y0 + Y1) / 2, 0, .1, Y1 - Y0, H, wt, 0); taefel('y', Y0, Y1, X1, -1); bau(wandkarte, X1, 0, 1.32, -90, 1.2)
+        for y in (-1.45, 1.45):
+            bau(lambda: wandlampe(), X1, y, 1.95, -90)
+    with grp('v'):
+        kiste(0, Y0 - .05, 0, X1 - X0 + .2, .1, H, wt, 0); taefel('x', X0, X1, Y0, 1)
+    licht_durch([kiste(0, (Y0 + Y1) / 2, H, X1 - X0 + .3, Y1 - Y0 + .3, .1, putz('#f3ead4', .25), 0)])
+    # Fischgraet-Parkett
+    L = []; b_, l_ = .11, .55; q = b_ / math.sqrt(2) * 2; s2 = l_ / math.sqrt(2)
+    for i in range(int((X1 - X0) / s2) + 2):
+        for j in range(int((Y1 - Y0) / q) + 5):
+            L.append((X0 + i * s2 + s2 / 2 - .2, Y0 + j * q - .3, -.03, l_, b_ - .002, .03, 45 if i % 2 else -45))
+    ah.kisten(L, holz_('#a5703c', 'x', .32), .001); kiste(0, (Y0 + Y1) / 2, -.15, X1 - X0 + .6, Y1 - Y0 + .6, .119, '#7d5230', 0)
+    box(0, .1, .0, 8.3, 3.3, .014, flausch('#6e2a28', '#4e1c1c'), .005); box(0, .1, .001, 8.0, 3.0, .0145, flausch('#c9a868', '#a08048'), .004); box(0, .1, .002, 7.88, 2.88, .015, flausch('#6e2a28', '#4e1c1c'), .004)
+    # Tisch
+    with grp('tisch'):
+        t = holz_('#7f4c28', 'x', .25); ah.kisten([(0, -TB2 / 2 + (i + .5) * TB2 / 5, .7, TL, TB2 / 5 - .0015, .05) for i in range(5)], t, .004); box(0, 0, .6, TL - .3, TB2 - .24, .1, hx, .01)
+        for x in (-2.6, 0, 2.6):
+            box(x, 0, .0, .16, .8, .08, hx, .02); box(x, 0, .06, .12, .5, .56, h, .02); [cyl(x, s * .22, .06, .05, .55, h, r2=.04, seg=20) for s in (-1, 1)]
+        box(0, 0, .16, 5.2, .07, .1, hx, .01); box(0, -.02, .7502, 5.9, .5, .0025, K_stoff('#3f6a52'), 0)
+    with grp('stuehle'):
+        for i, (x, y, z, a) in enumerate(PLATZ):
+            bau(lambda: ratsstuhl(i == 0), x, y, .015, a + 90)
+    with grp('akten'):
+        r = random.Random(9); z = .7528
+        for x, y, n, s in ((-2.3, .1, 5, 1), (-1.0, -.2, 3, 2), (.45, .04, 7, 3), (1.45, -.16, 4, 4), (2.28, .1, 6, 5)):
+            bau(lambda: akten(n, s), x, y, z, r.uniform(-14, 14))
+        for i, (x, y, zz, a) in enumerate(PLATZ[1:8]):                        # vor jedem: Blaetter, Stift, Glas
+            box(x, .34, z - .002, .21, .29, .003, mat('#fbf5e6', .95), .001, r.uniform(-9, 9)); box(x + .012, .345, z + .001, .21, .29, .002, mat('#fdf9ee', .95), .001, r.uniform(-14, 14)); tube([(x + .15, .3, z + .004), (x + .18, .42, z + .004)], .0045, mat(r.choice(('#2f4a78', '#a8322a', '#2a2a30')), .4)); bau(lambda: glas_('#cfe6ea', .05), x - .17, .42, z)
+            for k_ in range(6):
+                bau(lambda: box(0, 0, 0, .13 - .015 * (k_ % 3), .003, .0006, '#6a6674', 0), x + .012, .43 - k_ * .032, z + .0032, 0)
+        for x, s in ((-1.3, 1), (1.05, -1)):
+            k = K('karaffe'); k.b.inputs['Base Color'].default_value = rgb('#e4f0f0'); k.b.inputs['Roughness'].default_value = .04; k.b.inputs['Alpha'].default_value = .35; cyl(x, -.1, z, .06, .15, k.m, bevel=.02); cyl(x, -.1, z + .15, .055, .06, k.m, r2=.025); cyl(x, -.1, z + .21, .025, .05, k.m, r2=.032); cyl(x, -.1, z + .004, .055, .1, mat('#bfe0e8', .1, noise=0), bevel=.01)
+        # Mama: Glocke, Stempel mit Kissen; Quast: Wasserstandsroehrchen und Ordner
+        cyl(-2.98, -.3, z, .045, .012, h, bevel=.004); cyl(-2.98, -.3, z + .012, .042, .05, messing(.2), r2=.02, bevel=.004); cyl(-2.98, -.3, z + .06, .009, .05, h, r2=.013); box(-2.96, .32, z, .12, .08, .018, metall('#5a5f66', .4), .006); box(-2.96, .32, z + .018, .1, .06, .003, '#7a2f4a', 0); cyl(-2.76, .32, z, .026, .02, h, bevel=.004); cyl(-2.76, .32, z + .02, .012, .05, h); ball(-2.76, .32, z + .08, .022, h, sub=3)
+        box(2.98, -.28, z, .3, .24, .05, mat('#3f5f7a', .7, noise=.1), .004, 12)
+        for x in (-1.75, 0.0, 1.9):
+            bau(tischlampe_gruen, x, -.12 if x else -.22, z); point(x, -.12 if x else -.22, z + .2, 3, '#ffd896', .06)
+    # Kronleuchter
+    with grp('leuchter'):
+        for x in (-1.9, 1.9):
+            tube([(x, .1, H), (x, .1, 2.75)], .012, g); cyl(x, .1, H - .04, .09, .04, g, bevel=.01); ball(x, .1, 2.72, .06, g, sub=3); tube([(x + math.cos(a) * .42, .1 + math.sin(a) * .42, 2.62) for a in [i / 40 * 6.283 for i in range(40)]], .014, g, True)
+            for i in range(6):
+                a = i * 1.047; X_, Y_ = x + math.cos(a) * .42, .1 + math.sin(a) * .42; tube([(x, .1, 2.72), (x + math.cos(a) * .25, .1 + math.sin(a) * .25, 2.56), (X_, Y_, 2.62)], .008, g); cyl(X_, Y_, 2.63, .03, .02, g, r2=.04); licht_durch([ball(X_, Y_, 2.7, .055, mat('#fff0cc', .4, emit=4.), sub=3)])
+            point(x, .1, 2.5, 60, '#ffd79c', .3)
+    # Anrichte, Buesten ohne Gesicht nein: Pokal, Globus, Pflanzen, Eimer fuer den Tropfen, nasse Schirme
+    bau(lambda: zimmerpflanze(1.15, '#8a5a3a', '#4f8a5a', 4), 4.7, 1.8, 0, 0, 1.2); bau(lambda: zimmerpflanze(.9, '#6f8a9a', '#5a9a5a', 7, 1), -1.35, 2.02, 0, 0, 1.1); bau(lambda: zimmerpflanze(.9, '#6f8a9a', '#5a9a5a', 9, 1), 1.35, 2.02, 0, 0, 1.1)
+    def eimer():
+        m = metall('#b4bcc0', .4, .2, matt=.4); k = cyl(0, 0, 0, .12, .26, m, r2=.155, seg=40); cyl(0, 0, .19, .146, .004, mat('#8fb4c0', .05), seg=40).location.z = .262; tube([(math.cos(a) * .157, math.sin(a) * .157, .26) for a in [i / 32 * 6.283 for i in range(32)]], .006, m, True); tube([(-.155, 0, .24), (-.12, -.06, .06), (0, -.1, .02), (.12, -.06, .06), (.155, 0, .24)], .004, m)
+    bau(eimer, -4.3, -.95, 0); fk = K('fleck')
+    bl._world('#dbe3ea', '#dbe3ea', .34)
+    for x in FX_:
+        flaechenlicht(x, Y1 - .3, 2.0, 1.1, 1.8, 70, '#dde8f4', (x * .7, -1.2, .5))
+    flaechenlicht(0, -2.4, H - .1, 5., 1.6, 130, '#ffe9cc', (0, .5, 1.0)); lichtlos(draussen(0, Y1 + .3, 0, 0, 'r', 9, -.9, 15.))
+    for i, (x, y, z, a) in enumerate(PLATZ):
+        ANK['platz%d' % (i + 1)] = (round(x, 3), y, z)
+    ANK.update({'mama': PLATZ[0][:3], 'quast': PLATZ[8][:3], 'karte': (X1 - .03, 0, 2.0), 'wappen': (X0 + .06, 0, 1.8), 'eimer': (-4.3, -.95, .26), 'tropfen': (-4.3, -.95, H)})
+    return dict(cam=((.6, -3.6, 1.95), (0, .8, 1.15), 21), exp=.05)
+
+
+def wandlampe():
+    g = messing(); cyl(0, -.012, -.05, .05, .024, g, rot=(90, 0, 0), bevel=.006).location.z = 0; tube([(0, -.02, 0), (0, -.1, -.03), (0, -.13, .02)], .009, g); licht_durch([cyl(0, -.13, .03, .055, .12, mat('#fff0cc', .5, emit=2.4), r2=.08)]); point(0, -.2, .1, 8, '#ffd59a', .08)
+
+
+def fahne_(cols):
+    """Stehende Stadtfahne, haengt in Falten."""
+    g = messing(); cyl(0, 0, 0, .16, .05, g, bevel=.01); tube([(0, 0, .04), (0, 0, 2.5)], .016, holz_('#6f4426')); ball(0, 0, 2.53, .035, g, sub=3)
+    for i, c in enumerate(cols):
+        tuch(lambda u, w: (.02 + (i + u) * .16 * (.55 + .45 * w) + .015 * math.sin(w * 4), .035 * math.sin((i + u) * 6.5) * (.4 + .6 * (1 - w)), 2.42 - (1 - w) * 1.35 - .1 * (i + u) * (1 - w) * .4), 10, 16, K_stoff(c))
+
+
+BAU = {'haustuer': haustuer, 'geburtstag': geburtstag, 'geburtstagr': geburtstag, 'feuerzimmer': feuerzimmer, 'aufzug': aufzug, 'cockpit': cockpit, 'kino': kino, 'rathaus': rathaus}
 
 
 # ================================================================ Bauen

@@ -404,7 +404,7 @@ def tafel(gruen):
         ball(x, y - .105, z, .13, g, scale=(1, .55, 1), sub=5)
         for q in range(1, 4):                                            # Glasrillen
             bau(lambda: ring_(0, 0, 0, .13 * math.sin(q * .42), .0028, g, 36), x, y - .105 - .0715 * math.cos(q * .42) - .001, z, 0, 1, (90, 0))
-        point(x, y - .26, z, 1.0 if an else 11, c, .05)
+        point(x, y - .26, z, 1.0 if an else 7, c, .05); bpy.context.scene.collection.objects[-1].visible_glossy = False      # nur Schein, kein Fleck auf dem Boden
         box(x, y - .068, z0 + .1, .42, .008, .16, mat('#f6ecd2', .5, noise=.1, noise_scale=6), .004)
         text('KLAPPE %d' % (i + 1), x, y - .074, z0 + .183, .098, '#2a2430', extrude=.001, font=FN)
         for s in (-1, 1):
@@ -608,6 +608,8 @@ def hallenwaende(v):
             box(x, .1, 0, .06, .24, THO, lack('#7d7f84', .5, .2), .008)
         box(TX, .1, THO - .03, TB_ + .06, .24, .06, lack('#7d7f84', .5, .2), .008)
     loch('tuer', MX, .15, 180, '#3f7f72', '#4f9385', 'fenster')
+    q = mat('#cfe6ec', .15, emit=.06).node_tree.nodes.get('Principled BSDF'); c, e = {'mo': ('#d9bd86', .25), 'mi': ('#a9b8bf', .15), 'mia': ('#2c3a66', .15), 'do': ('#77848e', .1), 'gruen': ('#c9cbc0', .2)}[v]   # Scheiben der Mannschaftstuer
+    q.inputs['Base Color'].default_value = q.inputs['Emission Color'].default_value = rgb(c); q.inputs['Emission Strength'].default_value = e
     with grp('hinten'):
         box((X0 + X1) / 2, Y1 + .1, 0, X1 - X0 + .6, .2, HH, innen, 0); box((X0 + X1) / 2, Y1 - .007, 0, X1 - X0, .014, 1.5 if False else 1.2, kac, 0); box((X0 + X1) / 2, Y1 - .011, 1.2, X1 - X0, .022, .07, br, .006); box((X0 + X1) / 2, Y1 - .013, 0, X1 - X0, .026, .12, br, .006)
     fy0, fy1, fz0, fz1 = 1.75, 3.95, 1.3, 2.65

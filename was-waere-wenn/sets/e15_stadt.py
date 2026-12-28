@@ -77,7 +77,7 @@ def buckel(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     st = (y < Y_N) & (y > Y_S); q = (y + 2.6) / 2.6
     r = A.fbm(x * .42, y * .42, 3, 3)
-    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r)
+    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r - sum(t * np.exp(-((x - a) / b) ** 2 - ((y - c) / d) ** 2) for a, b, c, d, t in ((10.3, 1.0, .75, .55, .020), (43.7, 1.1, .8, .45, .018), (.6, 1.2, .55, .4, .016))))   # feste Mulden: vor der Praxis, vor Haus 11, bei d_fragen
 
 
 def uneben(o):
@@ -236,7 +236,7 @@ def plakat(fn, x, y, z, b, h, r, mitte, px=(560, 800)):
 
 LX, LY = 4.05, 1.95
 cyl(LX, LY, -.02, .7, .16, mat('#8d8782', .9, noise=.15), bevel=.02); cyl(LX, LY, .12, .6, 2.5, mat('#b9ad98', .9, noise=.2, noise_scale=4), seg=64); cyl(LX, LY, 2.6, .72, .1, mat('#3f5a4e', .6, noise=.15), bevel=.02); cyl(LX, LY, 2.7, .66, .34, mat('#4c6b5d', .6, noise=.2), r2=.12, seg=48); ball(LX, LY, 3.08, .09, MESS, sub=3)
-plakat(_golf, LX, LY, .75, 1.05, 1.5, .606, -100); plakat(_zirkus, LX, LY, .5, .7, 1.0, .606, -193); plakat(_konzert, LX, LY, 1.05, .72, 1.05, .606, -8); plakat(_zirkus, LX, LY, 1.55, .6, .85, .604, -199)
+plakat(_golf, LX, LY, .8, .95, 1.4, .606, -116); plakat(_zirkus, LX, LY, .5, .7, 1.0, .606, -193); plakat(_konzert, LX, LY, 1.05, .72, 1.05, .606, -8); plakat(_zirkus, LX, LY, 1.55, .6, .85, .604, -199)
 
 
 # ---------- Wohnstrasse ----------
@@ -396,7 +396,7 @@ krone([(BX + 1.75, BY + .2, 4.9, .95), (BX - 1.35, BY + .65, 5.45, .95), (BX + 1
 cyl(BX, BY, -.02, .62, .05, mat('#5a4636', 1, noise=.35, noise_scale=12), bevel=.02)
 
 # ---------- Kleinkram auf der Strasse ----------
-for x in (-34.6, -20.2, -10.35, 14.4, 25.55, 40.0, 54.0):
+for x in (-34.6, -20.2, -10.35, 14.4, 25.55, 47.0, 54.0):
     laterne(x, 2.6 if x < 17 else .55, 0, 3.5)
 ST_.tonne(40.6, 3.6, '#3f6fa8', 4); ST_.tonne(41.25, 3.62, '#5a8a48', -5); ST_.tonne(19.2, 3.75, '#5b5f66', 2); ST_.tonne(48.4, 3.7, '#3f6fa8', -3)
 with Bei(26.9, 2.72, 0, 4):
@@ -638,16 +638,19 @@ elif VIEW == 'flut':
     WASSER['strasse'] = WASSER['gehweg'] = STRICH_Z
     flaeche(-75, 160, -90, 100, STRICH_Z, wassermat('#141a26', '#1d2433', 1., .06, .55, 1.6, .06, (.5, 1.4, 1), 1.5))
 if VIEW != 'flut':
-    flaeche(60, 100, -90, 100, FLUSS_Z, wassermat(*(('#5a5243', '#6b6250') if NASS else ('#46594f', '#55695c')), .93, .05, .5 if NASS else .3, 2.4, .03, (1.6, .5, 1), 1.4))
+    _y = np.linspace(-90, 100, 96); _v = .0022 * np.maximum(np.abs(_y + 2.6) - 8, 0) ** 2                                                   # Streifen folgt der Biegung, bleibt hinter dem Damm
+    A.roh(np.stack([np.stack([66.6 + _v, _y, 0 * _y + FLUSS_Z], 1), np.stack([87.4 + _v, _y, 0 * _y + FLUSS_Z], 1)], 1).reshape(-1, 3), [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(95)], wassermat(*(('#5a5243', '#6b6250') if NASS else ('#46594f', '#55695c')), .93, .05, .5 if NASS else .3, 2.4, .03, (1.6, .5, 1), 1.4), 4, 'wasser')
 
 # ---------- Himmel und Licht ----------
 EX = dict(so=.1, gut=.0, flut=.1, mo=.2, di=.22, mi=.25).get(VIEW, .32)
 if VIEW == 'gut':
     A.himmel([(0, '#dbeefa'), (.12, '#b4dcf6'), (.5, '#5aaeea')], .85); A.sonne(-128, 42, 3.5, '#ffe6c0', 1.6)
-    A.wolken([(62, 150, 48, 7), (95, 160, 62, 8), (130, 150, 50, 7), (35, 160, 54, 7)], '#ffffff', .45)
+    _w0 = set(bpy.data.objects); A.wolken([(62, 150, 48, 7), (95, 160, 62, 8), (130, 150, 50, 7), (35, 160, 54, 7)], '#ffffff', .45)
+    for o in set(bpy.data.objects) - _w0:
+        o.visible_glossy = False
 elif VIEW == 'flut':
     A.himmel([(0, '#3a4270'), (.1, '#2a3260'), (.5, '#141a3c')], .75, sonne=(.35, .8, .42), glut='#8f9fd0', breit=14, staerke=.7); A.sonne(-62, 46, .9, '#a9bcff', 3)
-    for x, an in ((14.4, 1), (25.55, 1), (-10.35, 1), (40.0, 0), (54., 1)):
+    for x, an in ((14.4, 1), (25.55, 1), (-10.35, 1), (47.0, 1), (54., 0)):
         if an:
             A.lampe(x, (2.6 if x < 17 else .55) - .35, 3.72, 26, '#ffc27a', .16)
 else:
