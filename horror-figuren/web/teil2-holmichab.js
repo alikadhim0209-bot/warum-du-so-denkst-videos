@@ -5,7 +5,7 @@ export default (X) => { const { handyNah, schulter, K, THREE, V, cl, mix, weich,
   const KZ = -3.775, S0 = A('SCHUH', 1.5), dreht = (t) => PI * zw(t, S0, S0 + 1.9);
   const amTel = (t, o = {}) => X.anruf(t, o);
   E('W', B('P0', -1.3), (t, u) => { amTel(t, {}); cam([-1.55, 1.75, -1.15 - .1 * u], [-.55, 1.0, -3.9], 58); }, {});
-  E('H', A('D6', -.3), (t, u) => { amTel(t, { emo: [[0, 'verwirrt', .8], [A('D6', .8), 'angst', .7]] }); licht(WC, { fuell: [2.0, [-.9, 1.9, -1.5], kopf(JU), '#eafbe8', .7] }); cam([-.50 + .1 * u, 1.46, KZ + 2.1], [-.62, 1.16, KZ], 48); }, {});
+  E('H', A('D6', -.3), (t, u) => { amTel(t, { emo: [[0, 'verwirrt', .8], [A('D6', .8), 'angst', .7]] }); licht(WC, { fuell: [2.4, [-.50, 1.50, KZ + 2.0], kopf(JU), '#fff0e4', .7] }); cam([-.50 + .1 * u, 1.46, KZ + 2.1], [-.62, 1.16, KZ], 48); }, {});
   E('H', A('P1', -.12), (t, u) => { amTel(t, { emo: [[0, 'angst', .8]] }); schulter(44 - 4 * u); licht(WC, { fuell: [1.4, [-1.2, 2.0, -3.6], HDY.position, '#eafbe8', .7] }); }, {});
   E('W', wz('P1', 5, -.05), (t, u) => { amTel(t, { emo: [[0, 'angst', .9]] }); cam([.35 - .1 * u, 1.75, -.55], [-.35, 1.0, -3.9], 60); }, {});
   E('W', A('SCHUH', -.05), (t, u) => { X.vorKab(t, { ort: [-1.05, KZ + .35, 80], blick: [[0, V(.95, .1, KZ)]], emo: [[0, 'angst', .9]], dreh: dreht(t), L: [[0, vorSich({ y: -.16, z: .30 })]] }); handyFest(); SM.schirm({ art: 'laeuft', dauer: '00:19' }); cam([-1.45, 1.80, KZ + 3.0], [-.20, .85, KZ + .1], 56); }, {});
