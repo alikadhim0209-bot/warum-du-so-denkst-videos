@@ -303,3 +303,36 @@ Häuser mit Fensterrahmen, Simsen, Rohren und Dachkanten (`InstancedMesh`). Nach
 
 ## Sagen, welcher Film gemeint ist (Regel 20)
 - Jede Meldung und Frage beginnt mit: Film: „Titel“ (Kanal, kurz oder lang). Dann „Darum geht es: …“, dann die Frage, dann ein Rat. Nie nur eine Nummer.
+
+## Wasserzeichen (Regel 21)
+**Regel (jedes neue Video):**
+- Das @ des Kanals und direkt darunter die 22 stehen auf Dingen **in** der Szene, nie als Aufkleber über dem Bild. Das Zeichen geht mit Falten, Licht, Schatten, Schärfe und Kamera mit und wird von Figuren verdeckt.
+- Schreibweise genau: `@alis.clips_22` (`'ali-clips'`) und `@die.psyche_22` (`'die-psyche'`), darunter `22`. Nie gespiegelt, nie anders geschrieben.
+- Mindestens einmal in den ersten 5 Sekunden, einmal in der Mitte, einmal in der stärksten Szene. In den meisten Szenen einmal, nie zweimal gleichzeitig groß im Bild.
+- Möglichst nahe der Bildmitte oder an der Hauptfigur. Die @-Zeile ist bei 1080 Breite mindestens 260 Pixel breit.
+- Mindestens zwei verschiedene Gegenstände je Video. Was ein Zeichen trägt, trägt es in allen Szenen gleich.
+- Nie über Gesicht, Untertitel (66 % Höhe), Zahlen, Beweis oder Pointe. Niemand schaut es an oder spricht darüber.
+- Es passt zu Welt und Zeit: Schablone auf Kiste und Sack, Stempel auf Papier, Emaille- oder Holzschild, Stickerei, Druck. Die 22 ist die einzige Ausnahme von „Zahl im Bild nur, wenn sie gesprochen wird“.
+
+**Aufrufe** (in `bau(b)`, nicht im Tick):
+```js
+import {marke,aufGeo,shirtMarke,markePixel} from '../../engine/marke.js';
+// Kleidung: teil = Name in m.teile. Farbe wählt sich hell oder dunkel nach dem Stoff
+shirtMarke(m,'oben','ali-clips');                                           // Brust
+shirtMarke(m,'oben','ali-clips',{ort:'ruecken',stil:'schablone'});          // Rücken
+shirtMarke(m,'latzhose','die-psyche',{stil:'gestickt'});                    // auf dem Latz
+// Gegenstand (eigenes Netz oder Requisit aus welt.js), erst Größe setzen, dann drucken
+aufGeo(W.kiste(b,{pos:[.4,0,0],b:.8,h:.5}),'ali-clips',{breite:.62,stil:'schablone',versatz:[0,.02]});
+aufGeo(sack,'ali-clips',{breite:.42,stil:'schablone',farbe:'#7a2318'});     // folgt den Beulen
+aufGeo(W.fass(b),'die-psyche',{breite:.42,stil:'gemalt',radius:.32});       // um das Fass gewickelt
+// Schild, Plakat, Tasse: eigene Lage, pos = Punkt auf der Fläche, +z zeigt von ihr weg
+marke('ali-clips',{breite:.62,stil:'emaille',pos:[0,1.9,0],eltern:b.s});    // mit Blechplatte
+marke('die-psyche',{breite:.5,stil:'plakat',pos:[.6,1.8,.002],eltern:b.s}); // 3:4 in Kanalfarbe
+marke('ali-clips',{breite:.068,radius:.0395,pos:[0,.052,.0395],eltern:tasse}); // Tasse aus welt.js
+// Prüfen, im Tick nach b.kamera: {breite: Pixel der @-Zeile bei 1080, mitte:[x,y] 0–1, richtig: nicht gespiegelt}
+console.log(markePixel(b,m.teile.oben));
+```
+- Stile: `druck schablone stempel emaille geschnitzt gemalt gestickt plakat`. Weitere Angaben: `farbe`, `grund` (Fläche hinter dem Zeichen, bei `marke`), `deck`, `rau`; bei `aufGeo` `richtung` (Vorgabe `[0,0,1]`), `versatz:[rechts,hoch]`; bei `shirtMarke` `breite` oder `hoehe`, `hoch`, `seite` in m.
+- `breite` ist die ganze Breite des Zeichens in m. Faustregel für das Bild: Pixel = 920 · breite / (Abstand · tan(fov/2)). Für 260 Pixel bei `fov` 36 und 27 cm Brustdruck (Vorgabe beim Mann) höchstens 2,9 m Abstand.
+- Meldungen ernst nehmen: `nur … % des Zeichens liegen auf der Fläche` (zu groß oder verrutscht), `Zeichen ist gespiegelt`. Ob Haare, Arme oder andere Lagen davor sind, sagt `markePixel` nicht: Bild ansehen.
+- Bei Bretterkisten `versatz` so wählen, dass die @-Zeile auf einem Brett liegt und nicht in der Fuge. Die Latzhose hat hinten nur Träger.
