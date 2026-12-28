@@ -58,7 +58,7 @@ if A == 'kino':
     _F('d5_rolle', *zug((-.95, -2.75, 1.62), (-.5, 0, 1.58), (-.75, -2.4, 1.64), (-.46, 0, 1.62), 28, 2), puppen=[P((1.8, '#5f8a7a'), -1.0, -.25)])
 elif A == 'rathaus':
     # ganzer Tisch mit beiden Enden
-    _F('d5_tot', *zug((.35, -3.8, 2.1), (0, .8, 1.1), (-.1, -3.62, 2.0), (0, .8, 1.12), 15.5, 2), puppen=AL)
+    _F('d5_tot', *zug((.3, -3.8, 2.0), (0, .8, 1.08), (-.1, -3.62, 1.92), (0, .8, 1.1), 22.5, 2), puppen=AL)
     # Mama mit dem ersten Nachbarn, Quast mit dem letzten; Haende und Hefter im Bild
     _F('d5_mama', *zug((-1.6, -1.5, 1.6), (-3.41, .37, 1.14), (-1.85, -1.25, 1.52), (-3.6, .3, 1.18), 27, 2), puppen=AL)
     _F('d5_quast', *zug((1.6, -1.5, 1.6), (3.41, .37, 1.14), (1.85, -1.25, 1.52), (3.6, .3, 1.18), 27, 2), puppen=AL)

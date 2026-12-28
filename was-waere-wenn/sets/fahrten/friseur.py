@@ -20,6 +20,9 @@ if ANSICHT == 'r':
         'd_tot': (_z(((-.95, -2.38, 2.2), (-.3, .9, .82), 23), ((-.45, -2.3, 2.1), (-.3, .9, .8), 23)), [_du, _op]),
         # Kamera = Spiegel, beide halbnah; laeuft langsam auf DU zu
         'd_spiegel': (_z(((-.22, 2.37, 1.42), (-.36, 0, 1.13), 21), ((-.16, 2.12, 1.36), (-.26, 0, 1.15), 23), 3), [_du, _op] + _w),
+        # Kamera = Spiegel, nah an Opas Gesicht (DUs Ohr und die Schere am Rand) und nah an DU
+        'd_opanah': (_z(((-.5, 2.12, 1.44), (-.72, .42, 1.3), 27), ((-.56, 1.98, 1.42), (-.75, .42, 1.31), 30)), [_du, _op] + _w),
+        'd_dunah': (_z(((-.02, 2.25, 1.38), (-.02, .6, 1.17), 27), ((.02, 2.02, 1.34), (.02, .6, 1.19), 29)), [_du, _op] + _w),
         # Kamera = Spiegel, weit: DU vorn, drei Wartende dahinter
         'd_vier': (_z(((-.05, 2.38, 1.46), (-.12, -1.2, 1.1), 24), ((-.05, 2.2, 1.43), (-.12, -1.2, 1.12), 24)), [_du] + _w),
         # ueber die Schulter in den Spiegel
