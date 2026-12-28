@@ -26,7 +26,7 @@ window.frame=(t,sub=true)=>{x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,BW
  if(cv)x.drawImage(zieh(cv,F[0].zieh*(F[0].hoch?1100:700),F[0].hoch),0,0);
  x.globalAlpha=1;if(M.ueber){x.save();M.ueber(x,f,BW,BH);x.restore()}
  const k=sub&&caps.find(k=>t>=k.t&&t<k.e);if(k){
-  x.save();x.font='900 72.75px "Libre Franklin"';x.letterSpacing='2.25px';x.wordSpacing='3px';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='miter';x.miterLimit=3;const X=QUER?961:541,y=QUER?978:1376;
+  x.save();x.font='900 72.75px "Libre Franklin"';x.letterSpacing='2.25px';x.wordSpacing='3px';x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='miter';x.miterLimit=3;const X=QUER?961:541,y=k.y||(QUER?978:1376);
   x.save();x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=7;x.shadowOffsetX=2;x.shadowOffsetY=5;x.strokeStyle='#000';x.lineWidth=13;x.strokeText(k.s,X,y);x.restore();
   x.fillStyle='#fff';x.fillText(k.s,X,y);x.restore()}};
 window.pageReady=1;

@@ -1,0 +1,75 @@
+{
+ "stimme": "de-DE-ChristophNeural",
+ "tempo": "+26%",
+ "hoehe": "+22Hz",
+ "nachlauf": 1.2,
+ "held": {
+  "besetzung": {
+   "held": {
+    "haar": "seite",
+    "haarfarbe": "#2a2230",
+    "kleidung": "strickjacke",
+    "farbe": "#1fa08f",
+    "innen": "#fff6e0",
+    "hose": "#46506e",
+    "krawatte": null,
+    "fliege": null,
+    "bart": null,
+    "brille": {
+     "art": "rund"
+    },
+    "brillensitz": "auf"
+   }
+  }
+ },
+ "saetze": [
+  {
+   "text": "Ein Strich. Ein Euro. Und Papa bezahlt das auch noch!",
+   "enno": "[amazed] EIN Strich. EIN Euro. [laughs] Und Papa BEZAHLT das auch noch!"
+  },
+  {
+   "text": "Dabei hat seine Tochter früher einfach so gemalt. Auf Papier. Auf die Wand. Sogar auf den Hund.",
+   "enno": "[warmly] Dabei hat seine Tochter früher EINFACH so gemalt. Auf PAPIER. Auf die WAND. [amused] Sogar auf den HUND."
+  },
+  {
+   "text": "Papa ist so stolz, dass er ihr etwas verspricht: einen Euro für jedes Bild!",
+   "enno": "[proudly] Papa ist SO stolz, dass er ihr etwas VERSPRICHT: einen EURO für JEDES Bild!"
+  },
+  {
+   "text": "Am Montag malt sie zehn Bilder. Am Dienstag hundert. Am Mittwoch nur noch Striche. Geht schneller.",
+   "enno": "[excited] Am MONTAG malt sie ZEHN Bilder. [building excitement] Am DIENSTAG HUNDERT! [dryly] Am MITTWOCH nur noch STRICHE. Geht schneller."
+  },
+  {
+   "text": "Am Donnerstag ist Papa pleite. „Heute mal ohne Geld“, sagt er. Sie legt den Stift hin. „Dann male ich nicht.“",
+   "enno": "[exhausted] Am DONNERSTAG ist Papa PLEITE. [nervously] „Heute mal OHNE Geld“, sagt er. [suspenseful] Sie legt den Stift hin. [coldly] „Dann male ich NICHT.“"
+  },
+  {
+   "text": "Moment. Sie hat das Malen doch geliebt! Wo ist das hin?",
+   "enno": "[shocked] MOMENT. Sie hat das Malen doch GELIEBT! [sad] Wo ist das HIN?"
+  },
+  {
+   "text": "Forscher haben das mit Kindern getestet, die gerne malten. Wem sie vorher eine Urkunde versprachen, der malte später weniger. Wer sie als Überraschung bekam, malte einfach weiter.",
+   "enno": "[curious] Forscher haben das mit KINDERN getestet, die GERNE malten. [conspiratorially] Wem sie VORHER eine Urkunde VERSPRACHEN, der malte später WENIGER. [surprised] Wer sie als ÜBERRASCHUNG bekam, malte einfach WEITER!"
+  },
+  {
+   "text": "Denn das Versprechen macht aus Spaß einen Job. Und wer arbeitet schon umsonst?",
+   "enno": "[softly] Denn das VERSPRECHEN macht aus SPASS einen JOB. [mischievously] Und wer arbeitet schon UMSONST?"
+  },
+  {
+   "text": "Also macht Papa etwas Verrücktes. Er malt selbst. Ein Pferd. Es hat fünf Beine.",
+   "enno": "[determined] Also macht Papa etwas VERRÜCKTES. Er malt SELBST! [proudly] Ein PFERD. [laughs] Es hat FÜNF Beine."
+  },
+  {
+   "text": "Sie hält es genau eine Minute aus. „Papa, gib mal her!“",
+   "enno": "[suspenseful] Sie hält es GENAU eine Minute aus. [exasperated] „PAPA, gib mal HER!“"
+  },
+  {
+   "text": "Am Abend ist die ganze Wand voll. Und keiner hat bezahlt.",
+   "enno": "[amazed] Am Abend ist die GANZE Wand voll! [warmly] Und KEINER hat bezahlt."
+  },
+  {
+   "text": "Fast keiner. Sie hält die Hand auf. „Die Malstunde kostet zehn Euro.“",
+   "enno": "[mischievously] FAST keiner. Sie hält die Hand auf. [cheekily] „Die MALSTUNDE kostet ZEHN Euro.“"
+  }
+ ]
+}

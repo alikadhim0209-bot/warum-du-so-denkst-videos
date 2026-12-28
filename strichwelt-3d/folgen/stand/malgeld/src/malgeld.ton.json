@@ -1,0 +1,1206 @@
+[
+{
+"name": "raumton",
+"von": 0,
+"bis": 67.13,
+"laut": -34
+},
+{
+"name": "vogelzwitschern",
+"von": 0,
+"bis": 57.4,
+"laut": -31
+},
+{
+"t": 0,
+"name": "malen",
+"laut": -7,
+"dauer": 0.36
+},
+{
+"name": "klangteppich",
+"von": 0.2,
+"bis": 10.5,
+"laut": -24,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 0.4,
+"name": "papier",
+"laut": -8
+},
+{
+"t": 1.5,
+"name": "muenze",
+"laut": -6
+},
+{
+"t": 1.84,
+"name": "muenze",
+"laut": -7,
+"optionen": {
+"hoehe": 0.95
+}
+},
+{
+"t": 2.1,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 2.85,
+"name": "tada",
+"laut": -14,
+"dauer": 1.1
+},
+{
+"t": 3.05,
+"name": "aufatmen",
+"laut": -16
+},
+{
+"t": 3.4,
+"name": "muenze",
+"laut": -6
+},
+{
+"t": 4.05,
+"name": "muenze",
+"laut": -6,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"t": 4.1,
+"name": "kichern",
+"laut": -13
+},
+{
+"t": 4.62,
+"name": "glitzer",
+"laut": -13,
+"dauer": 1.0
+},
+{
+"t": 4.9,
+"name": "malen",
+"laut": -9,
+"dauer": 3.0
+},
+{
+"t": 6.2,
+"name": "kinderlachen",
+"laut": -15,
+"dauer": 1.5
+},
+{
+"t": 8.02,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 8.1,
+"name": "malen",
+"laut": -8,
+"dauer": 0.85
+},
+{
+"t": 9.05,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 9.15,
+"name": "malen",
+"laut": -11,
+"dauer": 0.8
+},
+{
+"t": 10.02,
+"name": "hund",
+"laut": -8,
+"optionen": {
+"n": 2
+}
+},
+{
+"t": 10.05,
+"name": "kinderlachen",
+"laut": -13,
+"dauer": 0.7
+},
+{
+"name": "klangteppich",
+"von": 10.6,
+"bis": 21.4,
+"laut": -23,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 10.75,
+"name": "schluchzen",
+"laut": -13
+},
+{
+"t": 11.4,
+"name": "schluchzen",
+"laut": -15
+},
+{
+"t": 12.05,
+"name": "rascheln",
+"laut": -13,
+"dauer": 0.5
+},
+{
+"t": 12.4,
+"name": "abstellen",
+"laut": -10
+},
+{
+"t": 13.2,
+"name": "muenze",
+"laut": -7,
+"optionen": {
+"hoehe": 1.1
+}
+},
+{
+"t": 13.25,
+"name": "glitzer",
+"laut": -9
+},
+{
+"t": 13.75,
+"name": "schreck",
+"laut": -13,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"t": 15.3,
+"name": "papier",
+"laut": -9,
+"optionen": {
+"art": "zeitung"
+}
+},
+{
+"t": 15.48,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 15.5,
+"name": "malen",
+"laut": -11,
+"dauer": 1.9
+},
+{
+"t": 15.55,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 0.9
+}
+},
+{
+"t": 15.603,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 15.673,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 0.93
+}
+},
+{
+"t": 15.727,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 15.797,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 0.96
+}
+},
+{
+"t": 15.85,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 15.92,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 0.99
+}
+},
+{
+"t": 15.973,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.043,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.02
+}
+},
+{
+"t": 16.097,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.167,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.05
+}
+},
+{
+"t": 16.22,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.29,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.08
+}
+},
+{
+"t": 16.343,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.413,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.11
+}
+},
+{
+"t": 16.467,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.537,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.1400000000000001
+}
+},
+{
+"t": 16.59,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 16.66,
+"name": "muenze",
+"laut": -10,
+"optionen": {
+"hoehe": 1.17
+}
+},
+{
+"t": 17.4,
+"name": "wusch",
+"laut": -14
+},
+{
+"t": 17.62,
+"name": "malen",
+"laut": -7,
+"dauer": 1.4,
+"optionen": {
+"hoehe": 1.35
+}
+},
+{
+"t": 17.62,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 17.69,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 17.7,
+"name": "muenzen",
+"laut": -9
+},
+{
+"t": 17.76,
+"name": "papier",
+"laut": -15
+},
+{
+"t": 17.83,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 17.9,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 17.97,
+"name": "papier",
+"laut": -15
+},
+{
+"t": 18.04,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 18.11,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 18.18,
+"name": "papier",
+"laut": -15
+},
+{
+"t": 18.25,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 18.32,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 18.35,
+"name": "muenzen",
+"laut": -8
+},
+{
+"t": 18.39,
+"name": "papier",
+"laut": -15
+},
+{
+"t": 18.46,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 18.53,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 18.6,
+"name": "papier",
+"laut": -15
+},
+{
+"t": 18.6,
+"name": "schreck",
+"laut": -12
+},
+{
+"t": 18.67,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 19.05,
+"name": "wusch",
+"laut": -14
+},
+{
+"t": 19.78,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 19.97,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 19.98,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 20.09,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 20.28,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 20.29,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 20.4,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 20.59,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 20.6,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 20.71,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 20.9,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 20.91,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 21.02,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 21.21,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 21.22,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 21.33,
+"name": "malen",
+"laut": -9,
+"dauer": 0.17
+},
+{
+"t": 21.4,
+"name": "papier",
+"laut": -10,
+"optionen": {
+"art": "zeitung"
+}
+},
+{
+"t": 21.52,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 21.53,
+"name": "muenze",
+"laut": -12
+},
+{
+"t": 21.6,
+"name": "rascheln",
+"laut": -10,
+"dauer": 0.6
+},
+{
+"t": 22.89,
+"name": "schirm",
+"laut": -17,
+"dauer": 0.9,
+"optionen": {
+"hoehe": 1.8
+}
+},
+{
+"t": 23.0,
+"name": "schreck",
+"laut": -14,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"name": "klangteppich",
+"von": 23.2,
+"bis": 32,
+"laut": -20,
+"optionen": {
+"art": "traurig"
+}
+},
+{
+"t": 23.5,
+"name": "schirm",
+"laut": -19,
+"dauer": 0.9,
+"optionen": {
+"hoehe": 1.9
+}
+},
+{
+"t": 23.95,
+"name": "rascheln",
+"laut": -14,
+"dauer": 0.4
+},
+{
+"t": 24.4,
+"name": "klick",
+"laut": -20
+},
+{
+"t": 24.85,
+"name": "klick",
+"laut": -20
+},
+{
+"t": 25.3,
+"name": "klick",
+"laut": -20
+},
+{
+"t": 25.75,
+"name": "klick",
+"laut": -20
+},
+{
+"t": 26.2,
+"name": "klick",
+"laut": -20
+},
+{
+"t": 27.2,
+"name": "holzklotz",
+"laut": -9,
+"optionen": {
+"hoehe": 1.6
+}
+},
+{
+"t": 27.27,
+"name": "malen",
+"laut": -20,
+"dauer": 0.3
+},
+{
+"t": 27.4,
+"name": "rascheln",
+"laut": -14,
+"dauer": 0.4
+},
+{
+"t": 27.75,
+"name": "schreck",
+"laut": -13
+},
+{
+"t": 28.45,
+"name": "knarzen",
+"laut": -13
+},
+{
+"t": 29.15,
+"name": "papier",
+"laut": -11
+},
+{
+"t": 29.3,
+"name": "papier",
+"laut": -10,
+"optionen": {
+"art": "zeitung"
+}
+},
+{
+"t": 29.32,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 29.49,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 29.66,
+"name": "papier",
+"laut": -11
+},
+{
+"t": 29.83,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 30.0,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 30.17,
+"name": "papier",
+"laut": -11
+},
+{
+"t": 30.34,
+"name": "papier",
+"laut": -12
+},
+{
+"t": 30.51,
+"name": "papier",
+"laut": -13
+},
+{
+"t": 30.6,
+"name": "wusch",
+"laut": -15,
+"optionen": {
+"hoehe": 0.6
+}
+},
+{
+"t": 31.3,
+"name": "aufatmen",
+"laut": -15,
+"optionen": {
+"hoehe": 0.8
+}
+},
+{
+"t": 31.95,
+"name": "glitzer",
+"laut": -15,
+"dauer": 0.9
+},
+{
+"name": "klangteppich",
+"von": 32.1,
+"bis": 42.8,
+"laut": -25,
+"optionen": {
+"art": "spannung"
+}
+},
+{
+"t": 32.5,
+"name": "malen",
+"laut": -14,
+"dauer": 3.6
+},
+{
+"t": 33.0,
+"name": "klick",
+"laut": -17
+},
+{
+"t": 36.4,
+"name": "papier",
+"laut": -9
+},
+{
+"t": 36.65,
+"name": "ding",
+"laut": -12
+},
+{
+"t": 37.9,
+"name": "wusch",
+"laut": -15
+},
+{
+"t": 38.3,
+"name": "klick",
+"laut": -16
+},
+{
+"t": 38.72,
+"name": "klick",
+"laut": -16
+},
+{
+"t": 38.9,
+"name": "aufatmen",
+"laut": -16
+},
+{
+"t": 39.14,
+"name": "klick",
+"laut": -16
+},
+{
+"t": 39.56,
+"name": "klick",
+"laut": -16
+},
+{
+"t": 39.75,
+"name": "wusch",
+"laut": -13
+},
+{
+"t": 40.25,
+"name": "papier",
+"laut": -9
+},
+{
+"t": 40.35,
+"name": "tada",
+"laut": -10
+},
+{
+"t": 40.45,
+"name": "kinderlachen",
+"laut": -13,
+"dauer": 1.0
+},
+{
+"t": 41.5,
+"name": "wusch",
+"laut": -15
+},
+{
+"t": 41.55,
+"name": "malen",
+"laut": -9,
+"dauer": 1.3,
+"optionen": {
+"hoehe": 1.2
+}
+},
+{
+"t": 41.6,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 41.77,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 41.94,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 42.11,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 42.28,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 42.45,
+"name": "papier",
+"laut": -14
+},
+{
+"t": 42.62,
+"name": "papier",
+"laut": -14
+},
+{
+"name": "klangteppich",
+"von": 42.9,
+"bis": 45.2,
+"laut": -23,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 42.95,
+"name": "malen",
+"laut": -10,
+"dauer": 2.3
+},
+{
+"t": 44.45,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 44.55,
+"name": "kinderlachen",
+"laut": -13,
+"dauer": 0.7
+},
+{
+"t": 45.3,
+"name": "aufprall",
+"laut": -7,
+"optionen": {
+"art": "dumpf"
+}
+},
+{
+"t": 45.36,
+"name": "stempel",
+"laut": -9
+},
+{
+"t": 45.45,
+"name": "abstellen",
+"laut": -7
+},
+{
+"t": 45.5,
+"name": "abstellen",
+"laut": -8
+},
+{
+"t": 45.6,
+"name": "malen",
+"laut": -10,
+"dauer": 0.5
+},
+{
+"t": 46.25,
+"name": "holzklotz",
+"laut": -15,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 46.64,
+"name": "holzklotz",
+"laut": -15,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 47.03,
+"name": "holzklotz",
+"laut": -15,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 47.42,
+"name": "holzklotz",
+"laut": -15,
+"optionen": {
+"hoehe": 1.5
+}
+},
+{
+"t": 48.6,
+"name": "glitzer",
+"laut": -10,
+"dauer": 1.0
+},
+{
+"t": 48.75,
+"name": "tada",
+"laut": -13,
+"dauer": 1.0
+},
+{
+"t": 49.55,
+"name": "wusch",
+"laut": -13
+},
+{
+"name": "klangteppich",
+"von": 49.6,
+"bis": 67.13,
+"laut": -23,
+"optionen": {
+"art": "verspielt"
+}
+},
+{
+"t": 49.72,
+"name": "malen",
+"laut": -8,
+"dauer": 1.65
+},
+{
+"t": 52.0,
+"name": "malen",
+"laut": -6,
+"dauer": 0.55
+},
+{
+"t": 52.62,
+"name": "ding",
+"laut": -11
+},
+{
+"t": 52.7,
+"name": "kichern",
+"laut": -18
+},
+{
+"t": 53.3,
+"name": "stoppuhr",
+"laut": -9,
+"dauer": 2.2
+},
+{
+"t": 53.4,
+"name": "malen",
+"laut": -18,
+"dauer": 1.8
+},
+{
+"t": 54.0,
+"name": "holzklotz",
+"laut": -19.0,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 54.17,
+"name": "holzklotz",
+"laut": -18.4,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 54.34,
+"name": "holzklotz",
+"laut": -17.8,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 54.51,
+"name": "holzklotz",
+"laut": -17.2,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 54.68,
+"name": "holzklotz",
+"laut": -16.6,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 54.85,
+"name": "holzklotz",
+"laut": -16.0,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 55.0,
+"name": "knarzen",
+"laut": -13
+},
+{
+"t": 55.02,
+"name": "holzklotz",
+"laut": -15.4,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 55.19,
+"name": "holzklotz",
+"laut": -14.8,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 55.36,
+"name": "holzklotz",
+"laut": -14.2,
+"optionen": {
+"hoehe": 1.3
+}
+},
+{
+"t": 55.62,
+"name": "schritte",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"art": "stein",
+"n": 1
+}
+},
+{
+"t": 55.75,
+"name": "schritte",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"art": "stein",
+"n": 1
+}
+},
+{
+"t": 55.88,
+"name": "schritte",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"art": "stein",
+"n": 1
+}
+},
+{
+"t": 56.01,
+"name": "schritte",
+"laut": -11,
+"dauer": 0.3,
+"optionen": {
+"art": "stein",
+"n": 1
+}
+},
+{
+"t": 56.4,
+"name": "wusch",
+"laut": -10
+},
+{
+"t": 56.45,
+"name": "klick",
+"laut": -9
+},
+{
+"t": 56.6,
+"name": "schreck",
+"laut": -15
+},
+{
+"t": 56.95,
+"name": "malen",
+"laut": -9,
+"dauer": 0.5
+},
+{
+"name": "grillen",
+"von": 57.4,
+"bis": 67.13,
+"laut": -29
+},
+{
+"t": 57.45,
+"name": "glitzer",
+"laut": -12,
+"dauer": 1.5
+},
+{
+"t": 58.2,
+"name": "kinderlachen",
+"laut": -13,
+"dauer": 1.6
+},
+{
+"t": 59.6,
+"name": "hund",
+"laut": -12,
+"optionen": {
+"n": 1
+}
+},
+{
+"t": 61.6,
+"name": "boing",
+"laut": -15
+},
+{
+"t": 62.65,
+"name": "plopp",
+"laut": -9
+},
+{
+"t": 63.0,
+"name": "schreck",
+"laut": -13
+},
+{
+"t": 65.35,
+"name": "kasse",
+"laut": -9
+},
+{
+"t": 65.6,
+"name": "rascheln",
+"laut": -12,
+"dauer": 0.4
+},
+{
+"t": 65.95,
+"name": "schirm",
+"laut": -17,
+"dauer": 0.9,
+"optionen": {
+"hoehe": 1.8
+}
+},
+{
+"t": 66.4,
+"name": "schluchzen",
+"laut": -12
+}
+]

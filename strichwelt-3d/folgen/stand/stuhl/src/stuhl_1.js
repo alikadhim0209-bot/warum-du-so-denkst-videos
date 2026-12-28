@@ -8,21 +8,20 @@ import { werkstoffe } from './aussen_bau.js';
 import { raumlicht, malFigur } from './innen_teile.js';
 import * as H from './stuhl_hilfe.js';
 import { V, weich, klemm, stoss, licht, THREE, GH, mat, mesh, newId, rng, malflaeche, schreibe, CX, CZ } from './stuhl_hilfe.js';
-export const SH = GH + 0.14; // Stuhl steht auf einer Holzpalette
+export const SH = GH; // Stuhl steht wie am Abend direkt auf dem Pflaster
 export const WACHE = variante(LOOKS.polizistOhneHut, { kleidung: 'uniform', farbe: '#2b2f3a', hose: '#1d2029', haar: 'kurz', haarfarbe: '#2a2126', bart: 'schnauzer', hut: { art: 'kappe', farbe: '#2b2f3a' }, brille: { art: 'sonne', farbe: '#17161d' }, brillensitz: 'auf', groesse: 1.1, statur: { breit: 1.15, bauch: 0.1 } });
 // Bummler zwischen den Staenden: [x, z, Aussehen, Tun]
 const BUMMEL = [[-34.6, 8.1, 'passant2', 'denkt'], [-36.9, 8.0, 'nachbar4', 'steht'], [-35.6, 7.0, 'passant5', 'haelt'], [-38.6, 7.1, 'nachbar1', 'denkt'], [-40.4, 8.0, 'passant7', 'telefoniert'], [-42.0, 7.0, 'nachbar6', 'steht']];
 export const leute = (o, li, von = BUMMEL) => von.map(([x, z, l, h], i) => { const f = new Figur(LOOKS[l], { licht: li }); f.g.position.set(x, GH, z); o.scene.add(f.g); return { f, h, i, x, z }; });
 export const bummeln = (L, t, cam, guckt) => L.forEach(({ f, h, i, z }) => { const g = guckt && guckt(i); f.zeige({ haltung: g ? 'steht' : h, haelt: h === 'haelt' ? { r: 'einkaufstuete' } : undefined, nach: g ? g.nach : [f.g.position.x + (i % 2 ? 0.6 : -0.6), 1.2, z > 7.5 ? 12 : 3], stoss: 0.12 * Math.sin(t * 2.2 + i * 1.7), nick: 0.09 * Math.sin(t * 1.6 + i * 2), kopfneig: 0.08 * Math.sin(t * 1.1 + i), gesicht: g ? g.gesicht : i % 2 ? 'zufrieden' : 'freude', ...(g && g.extra ? g.extra : {}) }, cam, t); });
-const bank = (o) => { const p = H.kiste(o.W); p.position.set(CX, GH, CZ); o.scene.add(p); };
 
 // ---------- 1: eine Million, fuenf Euro, fast in Ohnmacht ----------
 const markt = (plan) => ({ id: 'markt', ab: 0, bau(R, plan, S) {
-  const st = 'nachmittag', o = H.stadtwelt(R, st), li = licht(o, st), cam = new Kamera(48), add = (...a) => o.scene.add(...a); H.markt(o); bank(o);
+  const st = 'nachmittag', o = H.stadtwelt(R, st), li = licht(o, st), cam = new Kamera(48), add = (...a) => o.scene.add(...a); H.markt(o);
   const m = new Figur(LOOKS.dale, { licht: li }), sie = new Figur(H.SIE, { licht: li }), L = leute(o, li), s = H.stuhl(o.W), p = H.preis(o.W, '1.000.000 €'); add(m.g, sie.g, s, p); s.position.set(CX, SH, CZ); s.rotation.y = 1.25; p.position.set(CX - 0.62, GH, CZ + 0.02); p.rotation.y = Math.PI / 2 - 0.08;
   const tM = plan.an('Million'), tF = plan.an('Für'), tE = plan.an('Er hat'), tB = plan.an('und eins'), tBe = plan.an('Besen'), tS = plan.an('Eine Frau'), t5 = plan.an('fünf'), tO = plan.an('Er fällt'), tOh = plan.an('Ohnmacht'), MZ = CZ + 0.92;
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    fliege(cam, [[0, [CX + 4.0, 1.35, CZ + 0.55], [CX, 1.42, CZ + 0.4], 50], [tM + 0.5, [CX + 4.5, 1.5, CZ + 0.4], [CX, 1.42, CZ + 0.36], 50], [tF + 0.2, [CX + 4.2, 1.2, CZ - 0.1], [CX, 1.2, CZ + 0.32], 49], [tB, [CX + 3.3, 0.95, CZ - 0.5], [CX, 0.95, CZ + 0.3], 47], [tBe + 0.35, [CX + 3.0, 0.85, CZ - 0.6], [CX, 0.86, CZ + 0.28], 47], [tS + 0.5, [CX + 5.5, 1.5, CZ - 0.1], [CX - 0.2, 1.4, CZ - 0.05], 49], [t5 + 0.3, [CX + 5.7, 1.5, CZ + 0.1], [CX - 0.2, 1.36, CZ - 0.03], 49], [tOh, [CX + 5.6, 1.4, CZ + 0.5], [CX, 1.3, CZ + 0.12], 49], [S.bis, [CX + 5.0, 1.4, CZ + 0.8], [CX, 1.3, CZ + 0.2], 49]], t, { wackeln: 0.006 });
+    fliege(cam, [[0, [CX + 4.0, 1.35, CZ + 0.55], [CX, 1.42, CZ + 0.4], 50], [tM + 0.5, [CX + 4.5, 1.5, CZ + 0.4], [CX, 1.42, CZ + 0.36], 50], [tF + 0.2, [CX + 4.3, 1.2, CZ - 0.05], [CX, 1.24, CZ + 0.27], 50], [tB, [CX + 4.0, 1.0, CZ - 0.25], [CX, 1.06, CZ + 0.2], 50], [tBe + 0.35, [CX + 3.7, 0.9, CZ - 0.35], [CX, 1.0, CZ + 0.17], 50], [tS + 0.5, [CX + 5.5, 1.5, CZ - 0.1], [CX - 0.2, 1.4, CZ - 0.05], 49], [t5 + 0.3, [CX + 5.7, 1.5, CZ + 0.1], [CX - 0.2, 1.36, CZ - 0.03], 49], [tOh, [CX + 5.6, 1.4, CZ + 0.5], [CX, 1.3, CZ + 0.12], 49], [S.bis, [CX + 5.0, 1.4, CZ + 0.8], [CX, 1.3, CZ + 0.2], 49]], t, { wackeln: 0.006 });
     // Stuhl wackelt bei jeder Beruehrung
     const wk = 0.11 + 0.05 * stoss(t, 0.35, 0.6, 3) + 0.05 * stoss(t, tF + 0.15, 0.6, 3) + 0.06 * stoss(t, tBe, 0.6, 3.2) + 0.05 * stoss(t, tOh + 0.25, 0.7, 3); s.userData.zeige({ kipp: wk, vor: 0.02 * Math.sin(t * 5) });
     // er: praesentiert, klopft auf die Lehne, zeigt auf den Besen, wird ohnmaechtig
@@ -70,7 +69,7 @@ const nacht = (plan) => ({ id: 'nacht', ab: plan.an('Denn er') - 0.06, rein: { a
 
 // ---------- 3: Absperrband, Wachmann, Hund ----------
 const wache = (plan) => ({ id: 'wache', ab: plan.an('Also') - 0.08, rein: { art: 'reiss', dauer: 0.35 }, bau(R, plan, S) {
-  const st = 'nachmittag', o = H.stadtwelt(R, st), li = licht(o, st), cam = new Kamera(48), add = (...a) => o.scene.add(...a); H.markt(o); bank(o);
+  const st = 'nachmittag', o = H.stadtwelt(R, st), li = licht(o, st), cam = new Kamera(48), add = (...a) => o.scene.add(...a); H.markt(o);
   const m = new Figur(LOOKS.dale, { licht: li }), w = new Figur(WACHE, { licht: li }), hund = H.dackel(o.W), L = leute(o, li), s = H.stuhl(o.W), p = H.preis(o.W, '1.000.000 €'); add(m.g, w.g, hund.g, s, p); s.position.set(CX, SH, CZ); s.rotation.y = 1.25; p.position.set(CX - 0.62, GH, CZ + 0.02); p.rotation.y = Math.PI / 2 - 0.08;
   const E = [[-0.75, 0.72], [0.72, 0.72], [0.72, -0.72], [-0.75, -0.72]].map(([x, z]) => new V(CX + x, GH, CZ + z)); E.forEach((e) => { const q = H.pfosten(o.W); q.position.copy(e); add(q); }); const Bd = [0, 1, 2].map(() => { const b = H.flatterband(); add(b); return b; }), oben = (e) => e.clone().add(new V(0, 0.8, 0));
   const tS = plan.an('spannt'), tA = plan.an('Absperrband'), tW = plan.an('Er holt'), tWa = plan.an('Wachmann'), tH = plan.an('Und der Hund'), tN = plan.an('nicht mal'), tSn = plan.an('schnuppern'), xm = CX + 1.05, z0 = CZ + 1.15, z1 = CZ - 0.75, a0 = S.ab + 0.05, a1 = tA + 0.35;

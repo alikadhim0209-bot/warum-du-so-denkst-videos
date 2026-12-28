@@ -167,6 +167,7 @@ const a = [S.fr[0] - S.h[0], S.fr[1] - S.h[1]], b = [S.fl[0] - S.h[0], S.fl[1] -
   const R = { dreh: z.koerper, lw: L.lw, px, licht, t, wind: z.wind, nass: z.nass, mantel };
   const fern = (k) => S['fern' + k] > 0.5, vorn = (k) => { if (S['vor' + k] > 0.5) return true; if (S['vor' + k] < -0.3) return false; const d = Math.hypot(S['h' + k][0] - S.kopf[0], S['h' + k][1] - S.kopf[1]); return d < 1.08 + (z.haelt[k] ? Math.min(0.9, (requisitenraum(z.haelt[k]) / 30) * 0.6) : 0); };
   const hint = Math.abs(z.koerper) > 1.9;
+  if (z.nurArme) { for (const k of z.nurArme) arm(k); return; } // Arme vor dem Tisch (Pose-Feld nurArme: 'lr')
   kopfum(() => malKopfHinten(c, K, look));
   if (z.nurKopf) { kopfum(() => malKopf(c, K, look)); return; }
   rumpfum(() => malHinten(c, R, look));
@@ -386,7 +387,7 @@ export class Figur {
     malFigur(c, S, { px: px * gute, gross: p1280, lwK, lw: lwK * 1.02, licht, t }, look, {
       gier, koerper, nick: (pose.nick || 0) * 0.7, kopfneig: pose.kopfneig || 0, gesicht: gG, wind: pose.wind || 0, nass: pose.nass || 0, schweiss: pose.schweiss || 0, traenen: pose.traenen || 0, stauch,
       brille: brillensitz === 'weg' || !brillensitz ? null : brillensitz, hut: hutart || null, hutopt: typeof pose.hut === 'object' ? pose.hut : {}, hutversatz: hutv, haelt, handform: pose.handform, uhr: pose.uhr, dir,
-      goldkette: pose.goldkette ?? look.goldkette, medaille: pose.medaille ?? look.medaille, halskrause: pose.halskrause ?? look.halskrause, lang, bein: bl, arm: look.arm, armdick: pose.armdick, gurt: pose.gurt, vorne: pose.vorne, nurKopf: pose.nurKopf,
+      goldkette: pose.goldkette ?? look.goldkette, medaille: pose.medaille ?? look.medaille, halskrause: pose.halskrause ?? look.halskrause, lang, bein: bl, arm: look.arm, armdick: pose.armdick, gurt: pose.gurt, vorne: pose.vorne, nurKopf: pose.nurKopf, nurArme: pose.nurArme,
     });
     c.restore();
     this.tex.needsUpdate = true;

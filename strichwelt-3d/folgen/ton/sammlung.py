@@ -28,7 +28,8 @@ T = {
  'stadtbett:einkauf': [('raum-einkaufsstrasse', 0, 24.5)], 'stadtbett:cafe': [('alltag-amb_cafe', 0, 12.9)], 'kauen': [('effekt-munch', .43, 1.7)], 'schritte:stein': [('alltag-schritte_stein', .65, 1.0), ('alltag-schritte_stein', 1.3, 1.65), ('alltag-schritte_stein_2', .75, 1.1), ('alltag-schritte_stein_2', 1.45, 1.8), ('alltag-schritte_stein', 1.95, 2.3)],
  'papier:zeitung': [('effekt-paper', .05, 1.6)], 'schreck': [('mensch-erschrecken_mann', 0, .5)], 'aufatmen': [('mensch-aufatmen_mann', 0, .88)], 'rascheln': [('alltag-stoff_jacke', .05, 1.07)], 'ding': [('effekt-ding', 0, 1.4)], 'gemurmel:nah': [('mensch-klasse_murmelt', .9, 3.9)],
  'kichern': [('mensch-lachen_leise_frau', 0, 1.14)], 'schnappen': [('monster-zaehne_schnappen', 0, .2)], 'schirm': [('effekt-flap', .74, 1.75)], 'schalter': [('alltag-knopf_gross', .44, .75)], 'klangteppich:verspielt': [('musik-verspielt_1', 0, 29.5)], 'klangteppich:spannung': [('musik-spannung_1', 0, 29.5)],
- 'abstellen': [('alltag-ablegen_weich', 0, .18)], 'vibriert': [('alltag-handy_vibriert', 0, 1)], 'herz': [('mensch-herzrasen', 0, 3.35)], 'hubschrauber': [('effekt-hubschrauber', 6, 19.5)], 'stuhl': [('alltag-stuhl_knarrt', 0, 1.05)]}
+ 'abstellen': [('alltag-ablegen_weich', 0, .18)], 'vibriert': [('alltag-handy_vibriert', 0, 1)], 'herz': [('mensch-herzrasen', 0, 3.35)], 'hubschrauber': [('effekt-hubschrauber', 6, 19.5)], 'stuhl': [('alltag-stuhl_knarrt', 0, 1.05)],
+ 'malen': [('alltag-stift_schreibt', .1, 2.4), ('alltag-filzstift', .05, 1.6)], 'muenze': [('alltag-muenze', 0, .2), ('effekt-muenze_hell', 0, .5)], 'muenzen': [('alltag-muenzen_rasseln', .28, 1.1)], 'muenzwurf': [('alltag-geldstapel', 0, .17)], 'kinderlachen': [('mensch-kinder_lachen', .75, 2.6)]}
 BETT = {'vogelzwitschern', 'grillen', 'gemurmel', 'wind', 'raumton', 'stadtbett', 'regen', 'autobahnbett', 'fahrgeraeusch'}; FEST = {'schnappen', 'schalter', 'abstellen', 'schreck', 'schritte', 'stempel', 'plopp', 'klick', 'boing', 'klingeln', 'hammer', 'hund', 'wischer', 'kamerablitz', 'kameraverschluss'}; _D = {}
 def datei(f):
     if f not in _D:
@@ -40,7 +41,7 @@ def klang(name, dauer=None, seed=0, **o):
     n = name.lower(); v = T.get(f"{n}:{o.get('art')}") or T.get(n)
     if not v: raise KeyError(f'Klang "{name}" {o} fehlt in der ElevenLabs-Sammlung: in zentrale/sounds suchen oder bei ElevenLabs machen und in ton/sammlung.py eintragen')
     f, a, b = v[seed % len(v)]; x = datei(f)[N(a):N(b)]
-    if n in BETT or (dauer and n in ('motor', 'stoppuhr') and dauer > len(x) / SR):
+    if n in BETT or (dauer and n in ('motor', 'stoppuhr', 'malen') and dauer > len(x) / SR):
         d = dauer or len(x) / SR; k = N(.8 if n in BETT else .03); r = np.sin(np.linspace(0, np.pi / 2, k))[:, None]; aus = np.roll(x, 0) if n not in BETT else x[N((seed * 2.7) % max(.1, len(x) / SR - 4)):]
         while len(aus) < N(d): aus = np.concatenate([aus[:-k], aus[-k:] * r[::-1] + x[:k] * r, x[k:]])
         return pegel(aus[:N(d)].copy())

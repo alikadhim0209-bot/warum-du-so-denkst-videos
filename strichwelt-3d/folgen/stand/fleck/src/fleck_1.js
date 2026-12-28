@@ -31,7 +31,7 @@ const weg = (plan) => ({ id: 'weg', ab: 0, bau(R, plan, S) {
     const x = xh(t), geht = t > tL; m.g.position.set(x, GH, HZ);
     fliege(cam, [K(0, 2.7, 1.55, 6.9, -0.6, 1.33, 7.95, 46), K(1.3, 2.35, 1.45, 6.95, -0.4, 1.2, 7.95, 44), K(3.0, 2.7, 1.55, 6.8, -0.6, 1.3, 7.9, 46), K(tL, 3.6, 1.6, 7.0, -1.2, 1.35), K(tA, 5.0, 1.75, 7.1, -2.4, 1.3, 7.9, 50), K(tP + 0.4, 3.9, 1.65, 7.75, -2.2, 1.35, 8.25, 45), K(tO + 0.3, 3.9, 1.6, 7.75, -2.2, 1.25, 7.4, 45), K(tH + 0.8, 4.1, 1.25, 7.5, -2.0, 0.95, 8.05, 46), K(tZ + 0.2, 4.0, 1.6, 7.2, -1.6, 1.35, 8.1, 47), K(tJ + 0.4, 4.6, 1.8, 7.3, -2.6, 1.3, 7.9, 51), K(tR, 4.3, 1.6, 7.1, -2, 1.3, 7.95, 48), K(tSo + 0.3, 4.9, 1.05, 7.0, -2.2, 1.95, 7.8, 53), K(tB + 0.2, 4.4, 1.5, 7.0, -1.8, 1.3, 8.1, 49), K(tBu, 3.9, 1.6, 7.1, -1.6, 1.3, 7.95, 47), K(S.bis, 2.9, 1.62, 7.4, -1, 1.45, 7.9, 40)], t, { wackeln: 0.007 });
     // --- er ---
-    const biss = 1 - weich(0.3, 0.75, t), zt = t > tZ + 0.28 && t < tR + 0.02, su = weich(tR + 0.18, tR + 0.52, t), schirm = t > tR + 0.22 && t < tB - 0.12, hebt = weich(tB, tB + 0.75, t);
+    const biss = 1 - weich(0.3, 0.75, t), zt = t > tZ + 0.28 && t < tR + 0.02, su = weich(tS - 0.12, tS + 0.24, t), schirm = t > tR + 0.22 && t < tB - 0.12, hebt = weich(tB, tB + 0.75, t);
     const wahn = weich(tA, tA + 0.4, t), gr = 0.27 * H.feder((t - 0.24) / 0.5) * (1 + 0.55 * weich(1.2, 1.7, t) * (1 - weich(2.6, 3.0, t)) + 0.55 * wahn + 0.3 * weich(tO, tH, t));
     let hand = { r: { ziel: [0.2 + 0.24 * (1 - biss), 1.34 - 0.36 * (1 - biss)], vor: true }, l: [-0.32, 0.8] }, haelt = { r: H.hotdog, l: null }, ges = 'schreck', kn = 0, extra = {};
     if (t < 0.32) ges = { augen: 'zu', brauen: 'hoch', mund: 'o' }; else if (t < 1.05) ges = 'schreck';
@@ -40,7 +40,7 @@ const weg = (plan) => ({ id: 'weg', ab: 0, bau(R, plan, S) {
     else { ges = t < tA ? 'nervoes' : 'panik'; extra = { schweiss: 0.6 + 0.4 * wahn }; hand.l = [-0.36 - 0.05 * Math.sin(t * 7), 0.78]; hand.r = { ziel: [0.42 + 0.03 * Math.sin(t * 7), 0.98 + 0.03 * Math.cos(t * 14)], vor: true }; extra.gier = 0.75 * Math.sin((t - tL) * 2.6) * wahn; }
     const greif = (u, p) => ({ ziel: p, vor: true, form: 'offen' });
     if (t > tZ - 0.15 && t <= tZ + 0.28) hand.l = greif(0, leser.g.position.clone().add(new V(0.1, 1.0, -0.25)));
-    if (zt) { hand.l = { ziel: [-0.24, 0.98], vor: true }; haelt.l = (c, z) => { c.translate(22, 0); H.zeitung(c, z); }; extra.nick = 0.05; ges = t > tJ ? 'panik' : 'nervoes'; }
+    if (zt) { hand.l = { ziel: [-0.36, 0.98], vor: true }; haelt.l = (c, z) => { c.translate(35, 0); H.zeitung(c, z); }; extra.nick = 0.05; ges = t > tJ ? 'panik' : 'nervoes'; }
     if (t > tR + 0.02 && t <= tR + 0.22) hand.l = greif(0, staender.position.clone().add(new V(0, 0.95, 0)));
     if (schirm) { hand.l = { ziel: [-0.1, 0.96], vor: true }; haelt.l = (c, z) => { c.translate(8, 0); H.schirmschild(su, (t - tS) * 0.9)(c, z); }; ges = t > tSo ? { augen: 'halb', brauen: 'normal', mund: 'schief' } : 'nervoes'; }
     if (t > tB - 0.12) { const P = H.beide(m, cam, { hoch: 0.48, halb: 0.18, vor: 0.34 }), u = hebt; bu.position.set(bx + (P.p.x - bx) * u, GH + 0.17 + (P.p.y - GH - 0.17) * u + 0.25 * Math.sin(Math.PI * u), 8.6 + (P.p.z - 8.6) * u); bu.rotation.set(0.04 * Math.sin(t * 9) * u, 0.3, 0.05 * Math.sin(t * 7) * u);
@@ -56,7 +56,7 @@ const weg = (plan) => ({ id: 'weg', ab: 0, bau(R, plan, S) {
     { const hx0 = -35.2, f = tH + 1.5, hx = t < f ? hx0 : Math.max(hx0, xh(t) - 1.25 - 0.7 * (1 - weich(f, f + 1.8, t))), q = weich(f, f + 1.6, t), lauf = t > f && hx > hx0 ? (hx - hx0) / 0.75 : null; hund.g.position.set(hx, GH, 8.6 - 1.35 * q); hund.g.rotation.y = 0.45 - 0.3 * q + 0.5 * Math.sin(Math.PI * q); hund.zeige({ blick: [0.4, 0.8], kopf: 0.2, wedel: 0.55 * weich(tA + 0.5, tA + 0.8, t), lauf }, t); }
     leser.zeige({ haltung: t > tZ + 0.28 ? 'fassungslos' : 'steht', nach: t > tZ ? m.g : cam, ...(t <= tZ + 0.28 ? { hand: { l: { ziel: [-0.12, 1.0], vor: true }, r: { ziel: [0.24, 0.98], vor: true } }, haelt: { l: (c, z) => { c.translate(12, 0); H.zeitung(c, z); } }, gesicht: 'zufrieden' } : { gesicht: 'staunt' }) }, cam, t);
     eis.zeige({ haltung: 'isst', haelt: 'eis', nach: m.g, brille: 'auf', gesicht: 'zufrieden' }, cam, t); wirt.zeige({ haltung: 'winkt', nach: m.g, gesicht: 'freude' }, cam, t);
-    faellt(zblatt, new V(xh(tR) + 0.3, 1.1, HZ - 0.1), t, tR + 0.02, { d: 0.95, weit: -0.4, seit: -0.35 }); faellt(sblatt, new V(xh(tB) + 0.3, 1.1, HZ - 0.1), t, tB - 0.12, { d: 0.6, weit: -0.5, seit: -0.7, rollt: 2 });
+    faellt(zblatt, new V(xh(tR) + 0.3, 1.1, HZ - 0.1), t, tR + 0.02, { d: 0.6, weit: 0.1, seit: -0.3 }); faellt(sblatt, new V(xh(tB) + 0.3, 1.1, HZ - 0.1), t, tB - 0.12, { d: 0.6, weit: -0.5, seit: -0.7, rollt: 2 });
     o.fokus = new V(x - 1, 0, HZ); o.zeige(t, cam);
   } };
 } });
@@ -75,7 +75,7 @@ const kopf = (plan) => ({ id: 'kopf', ab: plan.an('In seinem') - 0.05, rein: { a
   const he = H.heli(W); he.scale.setScalar(0.8); add(he); const tB = plan.an('Bildschirm'), tH = plan.an('Und ein'), tU = plan.an('leuchtet'), ke = H.kegel([0, 0, 0], [0, -1, 0], 0.2, { farbe: 0xfff3c8, k: 0.55, r0: 0.02 }); add(ke); const fl = H.lichtflecken([[0, 0, 1]], { farbe: 0xfff3c8, k: 1.1, y: 0.03 }); add(fl); const sp = o.licht([X, 3.4, Z0 - 1.4], { farbe: 0xfff3c8, k: 0, weite: 9 }); o.licht([X, 2.2, Z0 - 1.6], { farbe: 0xffb0c0, k: 9, weite: 8 });
   const G = [[-1.5, -3.6], [2.1, -3.2], [-1.75, -2.6], [1.7, -2.3], [-2.3, -0.9], [2.4, -0.6]].map(([x, z], i) => { const f = new Figur(LOOKS['passant' + (i + 1)], { licht: li }); f.g.position.set(X + x, 0, Z0 + z); add(f.g); return f; });
   return { scene: o.scene, look: o.look, cam, zeige(t) {
-    fliege(cam, [[S.ab, [X - 0.2, 1.6, Z0 - 2.0], [X, 1.42, Z0], 42], [tB, [X + 0.1, 1.75, Z0 - 4.0], [X, 1.65, Z0], 50], [tH, [X + 0.6, 1.9, Z0 - 5.6], [X, 2.0, Z0 + 0.4], 52], [tU, [X + 1.0, 1.75, Z0 - 6.7], [X, 2.62, Z0 + 0.6], 61], [S.bis, [X + 1.9, 2.0, Z0 - 6.8], [X, 2.68, Z0 + 0.4], 62]], t, { wackeln: 0.008 });
+    fliege(cam, [[S.ab, [X - 0.2, 1.6, Z0 - 2.0], [X, 1.42, Z0], 42], [tB, [X + 0.1, 1.75, Z0 - 4.2], [X, 1.75, Z0], 50], [tH - 0.1, [X + 0.6, 1.9, Z0 - 7.0], [X, 2.7, Z0 + 0.4], 59], [tU, [X + 1.0, 1.75, Z0 - 8.2], [X, 3.0, Z0 + 0.6], 63], [S.bis, [X + 1.7, 1.9, Z0 - 8.4], [X, 3.05, Z0 + 0.4], 63]], t, { wackeln: 0.008 });
     const an = weich(tU - 0.12, tU + 0.12, t), gr = 0.5 + 0.09 * Math.sin(t * 7);
     m.zeige({ haltung: t > tH ? 'haendehoch' : 'fassungslos', nach: cam, gier: t > tH ? 0 : 0.7 * Math.sin((t - S.ab) * 3), blick: t > tH ? [0.1, -0.9] : undefined, gesicht: 'panik', schweiss: 1, stoss: 0.3 * stoss(t, tU, 0.4, 4), vorne: H.fleck(gr, { wab: Math.sin(t * 9) }) }, cam, t);
     const hp = new V(X - 7 + 6.2 * weich(tH - 0.9, tU + 0.3, t) + 0.25 * Math.sin(t * 1.7), 5.9 + 0.12 * Math.sin(t * 2.3), Z0 + 1.2 + 1.5 * (1 - weich(tH - 0.9, tU + 0.3, t))); he.position.copy(hp); he.rotation.set(0, 0.5, -0.16 + 0.1 * weich(tU, tU + 0.6, t)); he.userData.zeige(t); he.visible = t > tH - 0.95;
