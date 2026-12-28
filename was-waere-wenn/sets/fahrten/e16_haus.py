@@ -32,3 +32,7 @@ elif ANSICHT in ('s', 'sf'):
     _F('haus', ((15.7, 1.3, .75), (0, 1.3, .2), 34), ((15.3, 1.42, .75), (0, 1.42, .18), 34), puppen=_pp)
     _F('treppe', ((8.2, 1.3, .1), (0, 1.3, -.45), 33), ((7.6, 1.5, .0), (0, 1.5, -.55), 33), puppen=_pp)
     _F('linie', *zug((8.4, -3.4, 1.7), (0, -3.4, 1.3), (8.2, 6.0, -.9), (0, 6.0, -1.3), 33, 5), puppen=_pp)
+for _t in ('f', 'g'):                                   # eigene Bloecke der Teile: e16_haus_f.py, e16_haus_g.py
+    _p = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), 'fahrten', 'e16_haus_%s.py' % _t)
+    if os.path.exists(_p):
+        exec(compile(open(_p, encoding='utf-8').read(), _p, 'exec'))

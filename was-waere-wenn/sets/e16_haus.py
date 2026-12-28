@@ -295,7 +295,7 @@ def skischuhe():
     """Die Skischuhe, in denen spaeter der Abholzettel steckt (Zettel malt JS): Oeffnung etwa z .3."""
     for s in (-1, 1):
         def f():
-            r, d, g = mat('#d9402f', .3), mat('#2a2d3f', .5), mat('#c9ced8', .3, .7)
+            r, d, g = mat('#2f7fd0', .3), mat('#2a2d3f', .5), mat('#c9ced8', .3, .7)
             box(0, -.03, 0, .11, .3, .03, d, .01); box(0, -.05, .03, .1, .25, .09, r, .035); cyl(0, .06, .08, .062, .22, r, r2=.07, seg=28, bevel=.01); cyl(0, .06, .285, .055, .03, d, seg=28)
             for z, y in ((.1, -.09), (.17, -.0), (.24, -.0)):
                 box(0, y, z, .118 if z < .12 else .13, .03, .018, g, .004)
