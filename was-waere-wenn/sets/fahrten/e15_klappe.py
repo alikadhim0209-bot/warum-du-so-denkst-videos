@@ -43,7 +43,7 @@ if ANSICHT == 'd':
     _F('fieber', *zug((1.35, 1.5, 1.5), (.25, 2.95, 1.42), (1.05, 1.85, 1.47), (.27, 2.95, 1.44), 31, 2), puppen=[_opa], ohne=gruppen('stuhl'))
 # Teil E, Kapitel 10 und 11
 if ANSICHT == 'd':
-    _F('e_sitz', *zug((1.0, 1.1, .74), (.3, 2.8, .52), (.82, 1.3, .7), (.3, 2.8, .5), 27, 2), puppen=[P(OPA, .35, 2.75, .0, 'sitz')] if 'OPA' in globals() else (), ohne=gruppen('stuhl'))
+    _F('e_sitz', *zug((1.0, .85, .86), (.3, 2.8, .62), (.86, 1.05, .82), (.3, 2.8, .62), 25, 2), puppen=[P(OPA, .35, 2.75, .0, 'sitz')] if 'OPA' in globals() else (), ohne=gruppen('stuhl'))
     _F('e_bohr', *zug((.35, 1.55, 1.25), (-.9, 3.4, .82), (.1, 1.7, 1.2), (-.92, 3.45, .8), 27, 2), ohne=gruppen('stuhl'))
 if ANSICHT == 'm':
     _F('e_gegen', *zug((1.97, 1.55, 1.12), (.9, 1.95, 1.02), (1.93, 1.75, 1.1), (.9, 1.93, 1.02), 21, 2), ohne=_r)
