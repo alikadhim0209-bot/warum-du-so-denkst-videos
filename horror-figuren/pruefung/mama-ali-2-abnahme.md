@@ -55,3 +55,15 @@ Kanalname auf dem Brückenträger, etwa 10:24 bis 10:30. Nur dort, weil die übr
 - 9:20: kurzer dunkler Strich am Hals der Mutter, wirkt wie ein Zeichenstrich.
 - 10:30: Rauchwolke mit einer geraden Kante.
 - Schlussfrage steht zwischen Augen und Maul des unteren Kopfes, ein freier Platz ist dort nicht.
+
+## Messwerte der hochgeladenen Fassung
+| Datei | Länge | Größe | Tonspitze |
+|---|---|---|---|
+| mama.mp4 | 10:41 | 91,4 MB | −1,1 dB |
+| mama-teil1.mp4 | 2:57 | 94,7 MB | −1,6 dB |
+| mama-teil2.mp4 | 2:42 | 86,7 MB | −1,4 dB |
+| mama-teil3.mp4 | 2:56 | 94,1 MB | −2,7 dB |
+| mama-teil4.mp4 | 2:06 | 67,7 MB | −1,2 dB |
+
+Die Teile schließen ohne fehlendes oder doppeltes Bild aneinander (Summe 19.224). Kein schwarzes Bild. Alle sechs Schreckstellen bestehen die Lautstärkeprüfung.
+Ablage: Repo fertige-videos, Commit 18fb1baa4a915d6327bc11b6810d3916e9daeddb, Ordner horror-stories. Das Titelbild ist neu, weil das alte noch die frühere Figur zeigte.
