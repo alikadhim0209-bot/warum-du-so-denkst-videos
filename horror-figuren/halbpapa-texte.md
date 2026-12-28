@@ -8,7 +8,7 @@ Langer Film (7:47), dazu drei Teile: 2:32, 2:31, 2:43. Noch **nicht** eingeplant
 **Titel:** Zwei Väter klopfen an die Scheibe. Einer ist nicht deiner.
 
 **Beschreibung:**
-#Horrorgeschichte #Gruselgeschichte #DunkleAkte
+#Horrorgeschichte #Gruselgeschichte
 
 Links klopft Papa an die Scheibe. Rechts klopft auch Papa. Und du hast drei Sekunden, um den richtigen reinzulassen.
 
@@ -20,40 +20,46 @@ Wenn du mehr solche Geschichten willst, lass ein Abo da.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-**Tags:** Doppelgänger Horror, falscher Papa, Papa ruft an, halbes Gesicht, Stimme kopiert, Codewort Familie, Lkw Horror, allein zu Hause, Horrorgeschichte, Gruselgeschichte, Horrorgeschichte deutsch, Creepypasta deutsch, Animation Horror, Dunkle Akte
+**Tags:** Doppelgänger Horror, falscher Papa, Papa ruft an, halbes Gesicht, Stimme kopiert, Codewort Familie, Lkw Horror, allein zu Hause, Horrorgeschichte, Gruselgeschichte, Horrorgeschichte deutsch, Creepypasta deutsch, Animation Horror
 
 **Erster Kommentar:** Links oder rechts? Du hast drei Sekunden. 👇 Wenn dir die Geschichte gefallen hat, lass ein Like da, teile sie mit jemandem, der nachts allein ist, und abonniere für die nächste.
 
 ## Teil 1 (TikTok, Instagram, YouTube Shorts)
 **Titel:** Papa ruft an. Aber er ist unten in der Küche. | Teil 1
 
-**Text:** Papa ist in Spanien. Trotzdem klingelt sein Handy unten in eurer Küche. Wen hättest du angerufen? Teil 2 folgt.
+**Text:** Teil 1. Papa ist in Spanien. Trotzdem klingelt sein Handy unten in eurer Küche. Wen hättest du angerufen? Teil 2 folgt.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-#Horrorgeschichte #Gruselgeschichte #Doppelgänger #DunkleAkte
+#Horrorgeschichte #Gruselgeschichte #Doppelgänger
 
 **Erster Kommentar:** Habt ihr zu Hause ein Codewort? 😳 Like, teile und folge, damit du Teil 2 nicht verpasst.
 
 ## Teil 2
 **Titel:** Sein Gesicht hört in der Mitte auf | Teil 2
 
-**Text:** Vor der Tür steht ein Papa. Im Keller liegt einer. Und auf dem Rasen wartet noch einer. Welcher ist echt? Teil 3 folgt.
+**Text:** Teil 2. Vor der Tür steht ein Papa. Im Keller liegt einer. Und auf dem Rasen wartet noch einer. Welcher ist echt? Teil 3 folgt.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-#Horrorgeschichte #Gruselgeschichte #Doppelgänger #DunkleAkte
+#Horrorgeschichte #Gruselgeschichte #Doppelgänger
 
 **Erster Kommentar:** Wärst du aus dem Fenster gesprungen oder im Zimmer geblieben? Like, teile und folge für Teil 3.
 
 ## Teil 3
 **Titel:** Papa fragt: Warum bist du so kalt? | Teil 3
 
-**Text:** Drei Sekunden, zwei Väter, eine Tür. Pass genau auf, wer am Ende das Handy in der Hand hält.
+**Text:** Teil 3. Drei Sekunden, zwei Väter, eine Tür. Pass genau auf, wer am Ende das Handy in der Hand hält.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-#Horrorgeschichte #Gruselgeschichte #Doppelgänger #DunkleAkte
+#Horrorgeschichte #Gruselgeschichte #Doppelgänger
 
 **Erster Kommentar:** Ab wann hast du es gemerkt? Schreib die Stelle in die Kommentare. 👀 Like, teile und folge für die nächste Geschichte.
 
