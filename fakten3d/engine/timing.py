@@ -7,7 +7,7 @@ W=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');TEMPO=1.16;VOR=.
 # Ab Video 21: Pausen über PAUSE s (roh) kürzen und Tempo so wählen, dass etwa ZIEL s herauskommen
 PAUSE=.30;ZIEL=31.0;TMAX=1.30
 S=json.load(open(f'{W}/skripte.json'));st=json.load(open(sys.argv[1]))
-# Ab Video 41: Aufnahme mit Gefühl (Regieangaben in eckigen Klammern stehen nur im Sprechtext), Tempo und Pausen bleiben, wie sie gesprochen sind
+# Ab Video 41: Aufnahme mit Gefühl (Regieangaben in eckigen Klammern stehen nur im Sprechtext), Tempo und Pausen bleiben, wie sie gesprochen sind. Ab Video 53 (lange Geschichten) leicht schneller, Ziel 71 s, höchstens 1,10
 norm=lambda t:' '.join(re.sub(r'\[[^\]]*\]',' ',t).split())
 by={norm(v['skript']):k for k,v in S.items()}
 def eins(m):
@@ -23,7 +23,7 @@ def eins(m):
         if ']' in x['text']:regie=False
     TEMPO=globals()['TEMPO']
     if int(i[:2])>40:
-        TEMPO=1.0;q=subprocess.run(['ffmpeg','-hide_banner','-i',roh,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;LAUT=f"volume={-15-float(re.findall(r'I: +(-?[0-9.]+) LUFS',q)[-1]):.2f}dB,alimiter=limit=.84:level=false"
+        TEMPO=1.0 if int(i[:2])<53 else round(min(1.10,max(1.0,w[-1]['end']/71)),3);q=subprocess.run(['ffmpeg','-hide_banner','-i',roh,'-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;LAUT=f"volume={-15-float(re.findall(r'I: +(-?[0-9.]+) LUFS',q)[-1]):.2f}dB,alimiter=limit=.84:level=false"
     else:LAUT='loudnorm=I=-15:TP=-1.5:LRA=7'
     if 20<int(i[:2])<=40:
         a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',roh,'-f','s16le','-ar','48000','-ac','1','-'],check=True,capture_output=True).stdout,np.int16).astype(np.float32);t=[];pos=0;weg=0;f=480
