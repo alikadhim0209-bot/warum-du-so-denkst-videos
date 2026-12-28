@@ -34,7 +34,8 @@
 - *Halbweit von oben: Erde fällt auf den Deckel. Dumpf, einmal, zweimal, dann immer leiser.*
 ### 5. Der erste Finger (1:18–1:40)
 - *Seitlich, der ganze Sarg aufgeschnitten: Der kleine Finger bewegt sich, dann die Hand, dann hämmerst du gegen den Deckel. Kissen, Holz, Schrauben, alles greifbar.*
-- **Du** (laut, zum ersten Mal mit Mund): Hilfe! Ich lebe!
+- **Du** (geflüstert, mit Mund): Ich … ich kann mich bewegen. *(lauter)* Ich kann mich wieder bewegen! *(Wunsch Ali, 28.12.)*
+- **Du** (laut): Hilfe! Ich lebe!
 - *Weit oben: leerer Friedhof, Regen, frischer Hügel. Alle gehen den Weg hinunter. Nur die Nichte bleibt stehen, das zweite gelbe Funkgerät ans Ohr gedrückt.* **Schreck 2:** *Eine Hand mit blauem Finger nimmt es ihr von hinten weg.*
 - **Mutter** (Funk, jetzt nicht mehr geflüstert): Schlaf jetzt.
 ### 6. Von unten (1:40–2:10)
