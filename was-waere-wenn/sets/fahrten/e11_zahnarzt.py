@@ -12,3 +12,18 @@ _F('nah', *zug((-.2, -.05, 1.38), (.27, 2.4, 1.48), (.0, .35, 1.34), (.27, 2.4, 
 # ---- Teil B ----
 # b_nass: wie tot, aber tiefer gezielt: Uhr oben, Lache auf dem Boden unten im Bild (07)
 _F('b_nass', *zug((-.52, -1.3, 1.48), (0, 2.5, 1.02), (-.34, -.98, 1.43), (.02, 2.5, 1.02), 24, 2), puppen=[_du, _arzt], ohne=gruppen('v'))
+# ---- Folge 15, Kapitel 01 (Teil D): ohne den festen Stuhl, der bewegte Stuhl kommt aus der Engine (ep15-montag/shots3d/01_zahnarzt.js) ----
+import math as _m
+def _um(a, h, d=1.45, zh=0, c=(.3, 2.45)):
+    a = _m.radians(a)
+    return (c[0] + _m.sin(a) * d, c[1] - _m.cos(a) * d, h), (c[0] - .16 * _m.cos(a), c[1] - .16 * _m.sin(a), h + zh)
+_o = gruppen('v', 'stuhl', 'wagen', 'hocker')
+# d_start: Kamera faehrt mit dem Stuhl hoch, runter, dreht sich mit (0 / .25 / .5 / .75 / 1)
+_F('d_start', *[(*_um(a, h, d), 27) for a, h, d in ((-9, 1.18, 1.98), (-5, 1.40, 1.9), (0, 1.08, 1.86), (20, 1.18, 1.8), (-16, 1.25, 1.74))], ohne=_o)
+_F('d_tot', *zug((-.62, -1.05, 1.42), (-.05, 2.6, 1.12), (-.36, -.6, 1.38), (-.05, 2.6, 1.16), 25, 3), ohne=_o)
+_F('d_gurt', *zug((-.75, .62, 1.3), (-.02, 2.5, 1.12), (-.45, .8, 1.26), (0, 2.5, 1.12), 27, 3), ohne=_o)
+# d_auf: DUs Blick hinauf zum Fahrer
+_F('d_auf', *zug((.62, 1.55, .98), (-.62, 2.6, 1.42), (.45, 1.65, 1.0), (-.62, 2.6, 1.42), 27, 3), ohne=_o)
+_F('d_knopf', *zug((.3, .72, 1.34), (-.45, 2.5, 1.22), (-.1, .95, 1.32), (-.45, 2.5, 1.24), 27, 3), ohne=_o)
+# d_leer: vom Fenster zur offenen Tuer, davor der leere Stuhl
+_F('d_leer', *zug((1.05, 4.3, 1.42), (.1, .1, .92), (.85, 4.1, 1.36), (.12, .1, .92), 25, 3), ohne=gruppen('h', 'stuhl', 'wagen', 'hocker', 'lampe'))
