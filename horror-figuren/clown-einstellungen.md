@@ -86,5 +86,5 @@ Schrei bei 52,8 s, Gesicht kopfüber bei 72 s, letzter Sprung bei 100,7 s (der s
 
 ## Geprüft vor dem Rechnen
 - Laufen: bestanden. Handy: 1503 Bilder, in keinem steckt eine Hand darin. Lippen: 29 von 29 zu, 68 von 68 offen.
-- Hände: Die Farbe liegt mit Absicht auf der Fingerkuppe (11 mm). Sonst höchstens 7,4 mm: in Nr. 24, weit weg, beim Heben der Hände, 7,1 mm am Anhänger im Auto (Nr. 38) und 5,6 mm an der Klinke (Nr. 26).
+- Hände: Die Farbe liegt mit Absicht auf der Fingerkuppe (11 mm). Sonst höchstens 7,4 mm: in Nr. 24, weit weg, beim Heben der Hände, 9,8 mm im Auto (Nr. 38, nicht zu sehen) und 5,6 mm an der Klinke (Nr. 26).
 - Offen: Ton, Schreckton, ganze Durchsicht am fertigen Film.
