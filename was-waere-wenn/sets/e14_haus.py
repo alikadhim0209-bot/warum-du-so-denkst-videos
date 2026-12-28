@@ -304,7 +304,7 @@ for x in (DX, 2.7):
 for s in (-1, 1):
     box(DX + s * .47, WY + .03, FZ0, .07, .12, 1.0, fr, .012); shutter(DX + s * .78, WY - .05, FZ0 - .03, .44, 1.06, '#3f9f98')
 for z in (FZ0 - .01, FZ1 - .06):
-    box(DX, WY + .03, z, 1.0, .12, .07, fr, .012)
+    box(DX, WY + .03, z, 1.0, .126, .07, fr, .012)   # 3 mm vor den Seitenleisten, sonst schwarze Ecken
 box(DX, WY - .1, FZ0 - .08, 1.2, .3, .07, fr, .015); box(DX, WY - .02, QT - .06, .5, .06, .02, HELL, 0)
 PODEST = 3.65
 iw = mat('#8fb4d8', .95, noise=.06)
