@@ -20,20 +20,20 @@ FOLGE = [
   ('TUER', 17.4, {'KA': 2.75, 'KB': 4.35, 'KC': 6.55, 'KD': 8.65, 'KE': 9.85, 'KF': 11.75, 'KG': 13.0, 'KH': 13.95, 'KI': 14.95, 'KJ': 15.70}),
   ('KOMMT', 3.7), ('NIMMT', 4.0), ('M1', .1), ('M5', .2), ('SCHEIBE', 2.9), ('H4', .1), ('SEHE', .35), ('HEREIN', 2.6), ('E3', 0),
   # 3 Tag 3
-  ('ESSEN', 2.1), ('E2', 0), ('H5', .25), ('BETT', 5.0), ('TRAG', 0), ('BAD', 1.0), ('LUEGT', 0), ('RAUS', .1), ('H10', .1),
+  ('ESSEN', 3.2), ('E2', 0), ('H5', .45), ('LAECHELT', 1.5), ('BETT', 5.0), ('TRAG', 0), ('BAD', 1.0), ('LUEGT', 0), ('RAUS', .1), ('H10', .1),
   # 4 Tag 5
   ('NACHT', 4.2), ('DENKT', 0), ('FASST', 2.3), ('EIS', 0), ('NURMICH', .3), ('MORGENS', 2.4), ('GUT', 0), ('BESSER', .7), ('STARR', 1.0),
   # 5 Tag 7
   ('HANDY', 2.2), ('TUERKEN', 1.6), ('K5', 0), ('K1', .25), ('KOMME', .5), ('BEUGT', 1.9), ('STILL', 0), ('GEHEN', 9.2),
   # 6 Sie spuert es
-  ('SPUELT', 4.8), ('RUFT', 0), ('STOCKT', 4.0), ('H6', 0), ('AUGEN', 2.4),
+  ('SPUELT', 7.0), ('RUFT', 0), ('STOCKT', 5.6), ('H6', 0), ('AUGEN', 2.4),
   # 7 Geist
   ('GEISTS', 4.0), ('GESAGT', 0), ('GEISTF', 6.0), ('WEHGETAN', 0), ('GEISTB', 5.2), ('SCHLAEFT', 0), ('GEISTH', 4.6), ('STERBEN', 0),
   ('SECHS', 26.6, {'T1': 1.3, 'T2': 5.1, 'T3': 9.0, 'T4': 12.9, 'T5': 16.6, 'T6': 21.2}),
   # Messer aus dem Block, barfuss zur Haustuer hinaus (Tuer bleibt offen)
   ('MESSER', 3.6), ('HINAUS', 3.8),
   # 8 Kens Haus
-  ('WEG', 6.0), ('KENTUER', 4.6), ('BINDET', 10.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 3.4), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.4),
+  ('WEG', 6.0), ('KENTUER', 4.6), ('BINDET', 15.0), ('SEITEN', 2.3), ('K3', 0), ('H7', .35), ('ZERRT', 3.4), ('GELACHT', 0), ('K6', .45), ('LACHT', 17.6), ('KREISELT', 3.4),
   # 9 Schluss
   ('HEIM', 4.0), ('DANACH', 5.6), ('VORBEI', 0), ('PAUSE', 3.6), ('REIF', 1.8), ('VIER', 6.0), ('LICHT', 1.3), ('E1', 0), ('BEUGEN', 1.5), ('TML', 0), ('ERSCHEINT', 4.0), ('NEIN', 0), ('LEBEN', .55), ('STARRT', 4.6), ('ZUSCHAUT', 0), ('HAELT', 1.5), ('SCHWARZ', .8),
 ]
