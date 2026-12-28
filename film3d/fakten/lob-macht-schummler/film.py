@@ -210,6 +210,7 @@ def s3(t):
     nur_nah(); S = zimmer(); verdeckt(); h = emil(t, SITZT); w = t.wort('Lob')
     with Mo.batch(h):
         Mo.set_pose(h, 'sitzt', 0, table=TOP, arm_R=arm(.030, -.405, form=FLACH), arm_L=arm(.150, -.300, form=FLACH, d=(-.75, -.66, -.06)), **dict(TIEF, lean=32)); Mo.emotion(h, 'lauert', 0); Mo.look(h, (HX-.03, EY, TOP), 0, head=.35); Mo.look(h, (3.4, -.9, 1.2), 14, head=.12, blend=4); Mo.look(h, (HX-.03, EY, TOP), 28, head=.35, blend=4); Mo.emotion(h, 'zu', w+1, blend=3); Mo.emotion(h, 'starr', w+7, strength=.6, blend=4)
+    auf_tisch(h, 'RL')
     e = Mo.eye_point(h, 20); gesichtlicht(e, .9); kamera([(1, (e.x-.58, e.y-.10, e.z-.03), (e.x, e.y, e.z-.035)), (t.N, (e.x-.50, e.y-.09, e.z-.03), (e.x, e.y, e.z-.03))], 62, 5.6, tuple(e), hand=.3)
 def aufdecken(o, f0, f1, phi0=0, phi1=180, **k):
     for f in range(f0-1, f1+2): setze(o, klapp(phi0+(phi1-phi0)*st(f0, f1, f), **k)); [o.keyframe_insert(p, frame=f) for p in ('location', 'rotation_quaternion')]
@@ -245,7 +246,8 @@ def s4(t):
     e = Mo.eye_point(h, 40); gesichtlicht(e, .8); kamera([(1, (.60, .40, 1.44), (2.12, -.05, .80)), (t.N, (.72, .36, 1.40), (2.14, -.05, .82))], 41, 6.3, tuple(e))
 def lob(t, satz, wort, zweite, licht):
     """s5 and s9: same camera, same places. From father to son"""
-    S = zimmer(licht=licht); stapel(); verdeckt(-.13, 1.80, name='offen', art='3'); setze(__import__('bpy').data.objects['offen'], klapp(180, -.10, 1.72)); h = emil(t, .45, seed=7); j = jonas_sitzt(t, 4); w = t.wort(wort); a = t.wort(satz); W0 = t.w[0]['start']
+    import set_wohnung as W; m0 = W.mug; W.mug = lambda b, M, p, *a, **k: None if abs(p[0]-1.25)+abs(p[1]-.08) < .001 else m0(b, M, p, *a, **k)          # no blue mug behind the father's mouth
+    S = zimmer(licht=licht); W.mug = m0; stapel(); verdeckt(-.13, 1.80, name='offen', art='3'); setze(__import__('bpy').data.objects['offen'], klapp(180, -.10, 1.72)); h = emil(t, .45, seed=7); j = jonas_sitzt(t, 4); w = t.wort(wort); a = t.wort(satz); W0 = t.w[0]['start']
     ws = [dict(word=q['word'], start=q['start']-t.f0/30, end=q['end']-t.f0/30) for q in t.w]; ws = ws[[norm(q['word']) for q in ws].index(norm(satz)):]
     with Mo.batch(h, j):
         Mo.set_pose(j, 'haende_tisch', 0, table=TOP, **HT(.10, -.40), lean=4); Mo.set_pose(j, 'haende_tisch', a-14, blend=12, table=TOP, **HT(.10, -.40), lean=12 if zweite == 'stolz' else 7); Mo.emotion(j, 'strahlt' if zweite == 'stolz' else 'freundlich', 0); Mo.look(j, h, 0, head=.6); Mo.talk(j, ws, energy=.8)
@@ -276,7 +278,8 @@ def s10(t):
     nur_nah(); S = zimmer(licht='nachmittag'); verdeckt(); stapel(); h = emil(t, SITZT, seed=8); w = t.wort('Wieder', 1); fi = t.wort('Fingern'); li = arm(.150, -.300, form=FLACH, d=(-.75, -.66, -.06))
     tipp = [(0, .040, -.345, FLACH), (8, .040, -.345, KRUMM), (13, .040, -.345, FLACH), (19, .040, -.345, KRUMM), (24, .040, -.345, FLACH), (30, .040, -.345, KRUMM), (35, .040, -.345, FLACH)]; los = [(w-12, .030, -.352, KRUMM), (w-4, .024, -.378, FLACH), (w+5, .020, -.386, KRUMM), (w+13, .014, -.412, FLACH), (w+22, .010, -.420, KRUMM)]
     with Mo.batch(h):
-        kriechen(h, tipp+los); Mo.set_pose(h, 'sitzt', fi, blend=7, table=TOP, arm_R=arm(.10, -.27, .075, d=(-.3, -.92, -.2)) | dict(frei=1), arm_L=li, **dict(TIEF, lean=22)); Mo.set_pose(h, 'sitzt', fi+8, blend=9, table=TOP, lean=4, clav=(0, -6, 0), neck=(0, 0, 0), head=(-2, 0, 0), arm_R='haengt', arm_L='haengt')
+        kriechen(h, tipp+los); Mo.set_pose(h, 'sitzt', fi, blend=7, table=TOP, arm_R=arm(.10, -.27, .075, d=(-.3, -.92, -.2)) | dict(frei=1), arm_L=li, **dict(TIEF, lean=22)); weg = lambda q: arm(q, -.13, .075, d=(-.3, -.9, -.3)) | dict(frei=1)          # first back over the edge of the table, only then down
+        Mo.set_pose(h, 'sitzt', fi+6, blend=6, table=TOP, lean=6, clav=(0, -3, 0), neck=(-3, 0, 0), head=(-6, 0, 0), arm_R=weg(.17), arm_L=weg(.17)); Mo.set_pose(h, 'sitzt', fi+12, blend=8, table=TOP, lean=4, clav=(0, -6, 0), neck=(0, 0, 0), head=(-2, 0, 0), arm_R='haengt', arm_L='haengt')
         Mo.emotion(h, 'lauert', 0); Mo.emotion(h, 'verlegen', fi+3, blend=8); Mo.look(h, (HX-.05, EY, TOP), 0, head=.4); Mo.look(h, (3.5, -.75, 1.25), 38, head=.35, blend=5); Mo.look(h, (HX-.05, EY, TOP), w-6, head=.4, blend=5); Mo.look(h, (.9, .2, 1.30), fi+8, head=.4, blend=8)
     auf_tisch(h, 'RL'); gesichtlicht((2.0, EY, 1.0)); nah_kamera(t)
 def s14(t):
