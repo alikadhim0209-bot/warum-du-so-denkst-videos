@@ -29,7 +29,7 @@ module.exports = (T, H) => {
   // Zaehler: eine Fliese nach der anderen bis zur Kante leuchtet auf. n = verbleibende Meter, t0 = Beginn. Das Baby sitzt vor der ersten.
   G.fliesen = (k, n, t0, takt = .2) => { for (let i = 0; i < n; i++) { const y0 = 7.43 - n + i, u = k.t - t0 - i * takt; if (u < 0) continue; const a = .62 * (u < .1 ? u / .1 : Math.max(.42, 1 - (u - .1) * .9)); const E = [[-.72, y0 + .03], [.72, y0 + .03], [.72, y0 + .97], [-.72, y0 + .97]].map(([x, y]) => k.p3(x, y, -2.196)); if (E.some(e => e.z < .2)) continue; k.draw(c => { c.globalCompositeOperation = 'lighter'; c.beginPath(); E.forEach((e, j) => j ? c.lineTo(e.x, e.y) : c.moveTo(e.x, e.y)); c.closePath(); c.fillStyle = `rgba(255,150,40,${a * .62})`; c.fill(); c.globalCompositeOperation = 'source-over'; c.lineWidth = Math.max(4, E[0].ppm * .034); c.lineJoin = 'round'; c.strokeStyle = `rgba(255,214,110,${Math.min(1, a * 1.5)})`; c.stroke(); }); if (Math.abs(k.t - t0 - i * takt) < 1) k.sfx('tick', t0 + i * takt, .5); } };
   // Was seit 04 und 06 auf der Kellertreppe haengt und liegt: Schild an der Fuenf, Hose auf 5, Schuhe auf 6 und 7. In 07 bis 11 vor den Figuren
-  G.deko = k => { H.schild(k); k.prop('hose16', { welt: [-.24, 1.23, -1.1], h: 0, s: .9, schatten: .5 }); k.prop('schuhe16', { welt: [.24, 1.5, -1.32], s: .9, schatten: .5 }); };
+  G.deko = k => { H.schild(k); H.liegt(k); };
   // Kamera g_runter laeuft immer knapp zwei Meter vor der Figur her (Stufe 1 bei t0, Takt tk)
   G.vorher = (t0, tk) => [[0, 0], [t0 + tk, .25, 'lin'], [t0 + 3.8 * tk, .52, 'lin'], [t0 + 7 * tk, .78, 'lin'], [t0 + 9 * tk + .35, 1, 'aus']];
   // Nebel aus der Kohlenkammer: fliesst ueber die Kante, wenige weiche Schwaden
