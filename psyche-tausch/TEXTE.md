@@ -28,6 +28,7 @@ Die Geschichte und der Heimweh-Punktestand sind erfunden. Die Forschung ist echt
 **Titel:** Reiches Kind und armes Kind tauschen 7 Tage (Teil 1 von 2)
 **Text:** Teil 1/2: Tom bekommt vier Sorten Eis. Clara bekommt kaltes Wasser und Pepe, 5. Wer zuerst nach Hause will, hat verloren.
 ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
+Die Geschichte ist erfunden. Studie: Luthar & Latendresse 2005, Development and Psychopathology (USA, 6. Klasse, Durchschnittswerte)
 #Familie #Psychologie #Kindheit
 **Erster Kommentar:** Wo würdest du es länger aushalten: allein in der Villa oder mit Pepe im halben Zimmer? 👇
 
@@ -35,6 +36,7 @@ Die Geschichte und der Heimweh-Punktestand sind erfunden. Die Forschung ist echt
 **Titel:** 31 Fragen an Papa, keine ist abgehakt (Teil 2 von 2)
 **Text:** Teil 2/2: An Claras Wand hängt eine Liste: „Fragen an Papa. Wenn er Zeit hat.“ Tom nimmt sie und klopft an die Tür, an der „Nicht stören“ steht.
 ▶️ Das ganze Video findest du auf YouTube: @die.psyche_22
+Die Geschichte ist erfunden.
 #Familie #Psychologie #Kindheit
 **Erster Kommentar:** Welche Frage hast du deinem Papa oder deiner Mama nie gestellt? 💬
 
