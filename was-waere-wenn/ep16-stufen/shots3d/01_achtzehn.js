@@ -1,0 +1,61 @@
+// 01 achtzehn (Teil F). Kulisse e16_haus: t = Flur Alltag, s = Schnitt durch das Haus. DU: T-Shirt, Jeans, Turnschuhe. Mama: Waeschekorb. Oma: gruene Jacke, strickt.
+module.exports = (S, T) => {
+  const H = require('./_h')(T), { A, mix, gl } = H, FL = 'e16_haus_t', fa = n => ({ fahrt: 'e16_haus_t_' + n });
+  const RENN = [[-.2, 0], [.34, 1], [.88, 2], [1.42, 3], [1.96, 4], [2.5, 5], [3.04, 6], [3.58, 7], [4.12, 8]]; // Bild 1 ist mitten im Lauf
+  const mama = (k, welt, o = {}) => A(k, 'mama', welt, { hold: { B: 'waeschekorb16' }, ...o });
+  const oma = (k, o = {}) => A(k, 'oma', [-1.0, -.62], { blick: -62, legs: 'sit', hold: { B: 'strick16' }, look: [0, .5], ...o });
+
+  // 1 Koerper: DU rennt die Treppe hoch, jede Stufe ein Jahr und ein Ruck · Haende: rudern beim Rennen · Gesicht: voller Vorfreude, Blick nach oben
+  //   neu: jede halbe Sekunde ein neues Alter, auf dem Absatz achtzehn · Geraeusche: acht Toene, immer einen halben hoeher · 3D: Kamera laeuft rueckwaerts vor DU her
+  S(1, FL, fa('f_renn'), k => { k.mood('m_schleich'); k.sfx('r_flur', 0, .25, { dauer: k.d }); k.hand(4, 1.2); k.schaerfe(2.4, 4);
+    k.weg([[0, .07], ...RENN.slice(1).map(([t, s]) => [t + .2, s / 8, 'lin'])]);
+    H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', lauf: RENN, blick: -90, arms: 'walk', emo: [[0, 'happy'], [.9, 'joy'], [2.0, 'happy'], [4.15, 'smug']], look: [[0, 0, -.2], [4.2, 0, .1]] }); });
+
+  // 2 Koerper: Mama kommt mit dem Korb an die Treppe, legt den Kopf zurueck · Haende: Korb fest an beiden Seiten · Gesicht: muede, hoeflich
+  S(2, FL, fa('t_treppe'), k => { k.weg([0, .5, 'lin']); k.hand(3); k.sfx('schritte_flur', .1, .4); k.sfx('schritte_flur', .5, .35);
+    H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 8]], blick: [[0, 80], [.8, 62]], arms: 'hipL', emo: 'smug' });
+    mama(k, [[0, .55, -1.5], [.75, .25, -2.35, 'out']], { blick: [[0, -104], [1, -96]], legs: [[0, 'walk'], [.75, 'stand']], emo: 'tired', look: [[0, 0, 0], [.7, 0, -.7]] }); });
+
+  // 3 Koerper: DU mit achtzehn lehnt am Gelaender, T-Shirt spannt · Haende: eine in der Huefte, eine auf dem Handlauf · Gesicht: sehr zufrieden mit sich
+  const oben = (k, o) => H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 8]], blick: 78, arms: 'hipL', lean: 4, ...o });
+  S(3, FL, fa('t_absatz'), k => { k.weg([.35, .8, 'lin']); k.hand(3); oben(k, { emo: 'smug', look: [0, .35], tilt: [[0, 0], [.7, 5]] }); });
+
+  // 4 Koerper: Mama hebt den Korb an, sofort munter · Gesicht: freundlich wie am Schalter
+  S(4, FL, fa('t_treppe'), k => { k.weg([.55, .8, 'lin']); k.hand(3); H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 8]], blick: 62, arms: 'hipL', emo: 'smug' });
+    mama(k, [.25, -2.35], { blick: -80, emo: [[0, 'happy']], look: [0, -.5], tilt: [[0, 0], [.5, -5]] }); });
+  // 5 das coole Gesicht faellt: Brauen hoch, Schultern sinken, der Blick geht zur Seite
+  S([4, 'Miete'], FL, fa('t_absatz'), k => { k.weg([.8, 1, 'lin']); k.hand(2.5); oben(k, { emo: [[0, 'smug'], [.4, 'surprised'], [.95, 'worried']], arms: [[0, 'hipL'], [.55, 'down']], look: [[0, 0, .35], [.75, .7, .1]], lean: [[0, 4], [.6, 0]] }); });
+
+  // 6 Koerper: DU sitzt auf dem Handlauf und rutscht hinunter, mit jeder Stufe juenger und kleiner, landet auf beiden Fuessen · Haende: hoch in der Luft · Gesicht: Freude
+  //   Geraeusche: Toene abwaerts, Landung
+  S(5, FL, fa('t_seite'), k => { k.weg([[0, 1], [1.7, .1, 'io'], [3.6, 0]]); k.hand(3.5); const t0 = .25, t1 = 1.55, u = Math.pow(T.clamp((k.wt - t0) / (t1 - t0)), 1.5), s = 8 * (1 - u), n = Math.min(8, Math.ceil(s)), tn = t0 + (t1 - t0) * Math.pow((8 - n) / 8, 1 / 1.5), F = H.FEDER(k.wt - tn, .4), alt = n === 8 ? 18 : H.alter('du', n + 1) + (H.alter('du', n) - H.alter('du', n + 1)) * F.a;
+    for (let i = 7; i >= 0; i--) k.sfx('juenger', t0 + (t1 - t0) * Math.pow((8 - i) / 8, 1 / 1.5), .5, { halbton: i - 7 });
+    k.sfx('stoff', t0, .4); k.sfx('landung', t1 + .24, .6); k.shake(t1 + .24, .2, 6);
+    const y = -3.6 - .28 * (s - .5), z = .18 * s + .84, nm = 'du' + Math.round(alt * 50) / 50, sp = k.sprung(t1, [.5, -3.46, .84], [.35, -2.85, 0], .05);
+    if (k.wt < t1) A(k, nm, [.53, y, z], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5 });
+    else A(k, 'du', sp.welt, { blick: [[0, 90], [sp.t1 + .4, 90], [sp.t1 + 1, -40]], legs: [[0, 'jump'], [sp.t1, 'landen'], [sp.t1 + .35, 'stand']], arms: [[0, 'cheer'], [sp.t1 + .3, 'hips']], emo: [[0, 'joy'], [sp.t1 + .6, 'smile']] }); });
+
+  // 7 Schnitt durch das Haus: DU geht eine hoch (aelter), zurueck, dann eine runter (juenger). Kreidezahlen leuchten
+  S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); const h = k.w('hoch'), a = k.w('runter');
+    H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 0], [h, 1], [h + 1.0, 0]], blick: -90, emo: 'curious', ...(k.wt > a - .9 ? { alpha: 0 } : {}) });
+    if (k.wt > a - .9) H.stufe(k, 'du', { treppe: 'keller', vor: [a - .9 - 1.6, 0, -3.3, 0], lauf: [[a - .1, 0], [a + .35, -1]], stil: 'geht', emo: 'happy' }); });
+
+  // 8 Alle draengen zur Kellertuer, nur Oma sitzt und strickt
+  S(7, FL, fa('t_tot'), k => { k.weg([0, 1, 'sanft']); k.hand(3); const n = k.w('Nur');
+    oma(k, { emo: [[0, 'smile'], [n + .5, 'calm']] });
+    A(k, 'papa', [[0, .5, -2.1], [2.2, .1, -.5, 'lin']], { blick: 95, legs: [[0, 'walk'], [2.2, 'stand']], emo: 'happy', arms: [[0, 'walk'], [2.2, 'down']] });
+    A(k, 'becker', [[0, 1.25, -1.9], [2.6, .62, -.62, 'lin']], { blick: [[0, 110], [2.6, 140]], legs: [[0, 'walk'], [2.6, 'stand']], hold: { B: 'waeschekorb16' }, emo: 'determined' });
+    A(k, 'post', [[0, 1.7, -2.5], [3.0, 1.15, -1.0, 'lin']], { blick: 128, legs: [[0, 'walk'], [3.0, 'stand']], arms: [[0, 'walk'], [3.0, 'hipL']], emo: 'smile' }); H.schritte(k, 'schritte_flur', .1, 2.8, .34, .35); });
+
+  // 9 DU fragt Oma
+  S(8, FL, fa('f_duoma'), k => { k.weg([0, .7, 'lin']); k.hand(3); oma(k, { emo: 'smile' }); A(k, 'du', [-.15, -1.05], { zu: [-1.0, -.62], emo: 'curious', arms: [[0, 'down'], [.3, 'shrug'], [1.2, 'down']], look: [0, .1] }); });
+  // 10 „Knie.“ Nadeln stehen still
+  S(9, FL, fa('f_oma'), k => { k.mood('keine'); k.weg([0, .8, 'lin']); k.hand(2); const e = k.we('Knie'); oma(k, { blick: -70, hold: { B: { p: 'strick16', still: k.t > .1 && k.t < e + .75 ? 1 : 0 } }, emo: [[0, 'deadpan'], [e + .3, 'awkward']], look: [[0, .3, .1], [e + .1, .9, .2]] }); });
+
+  // 11 Vorschau: der grosse Keller von oben, darin klein ein T-Shirt mit einem Babykopf · Gesicht: vergnuegt, dreht sich um
+  //    neu: erst nur Stoff, bei „ganz allein“ kommt der Kopf hoch · Geraeusche: Kellerraum, Brabbeln
+  S(10, 'e16_keller_f', { fahrt: 'e16_keller_oben_f' }, k => { k.mood('m_spannung'); k.sfx('r_keller', 0, .4, { dauer: k.d }); k.weg([0, 1, 'lin']); k.hand(2); const a = k.w('sitzt'), z = k.w('zehn');
+    if (k.wt < a) H.tshirt(k, { welt: [0, 5.4, -2.2], h: .25, regt: k.p01(a - .9, a - .1) }); else H.baby(k, { welt: [0, 5.4, -2.2], pose: 'sitzt', blick: [[a, -60], [z, -110]], emo: [[0, 'curious'], [z, 'joy']], squash: [[a, .3], [a + .14, -.1], [a + .4, 0]] }); k.sfx('baby_brabbelt', z, .5); });
+  // 12 Die Kante, die elf, kuehler Nebel. Der rote Ballon schwebt genau darueber und dreht sich langsam
+  S(11, 'e16_keller_f', { fahrt: 'e16_keller_kante2_f' }, k => { k.sfx('r_kohlenkammer', 0, .5, { dauer: k.d }); k.weg([0, 1, 'sanft']); k.hand(1.5); H.ballon(k, { welt: [[0, .02, 7.35, -1.62], [k.d, .06, 7.72, -1.68, 'lin']], faden: .62 }); });
+};
