@@ -45,7 +45,7 @@ module.exports = (S, T) => {
     if (t < t1) A(k, 'du' + Math.round(alt * 50) / 50, [.53, y, z], { blick: 2, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5, ...o });
     else A(k, 'du', sp.welt, { blick: [[0, 90], [e + .4, 90], [e + 1, 58]], legs: [[0, 'jump'], [e, 'landen'], [e + .35, 'stand']], arms: [[0, 'cheer'], [e + .3, 'hips']], emo: [[0, 'joy'], [e + .6, 'smile'], [e + 1.3, 'happy']] }); return e; };
   S(5, FL, fa('f_los'), k => { k.weg([0, 1, 'lin']); k.hand(4); k.sfx('stoff', .15, .4); rutsch(k, { tiefe: -1.6, blick: 68 }); });
-  S([5, 'runter'], FL, { ...fa('f_rutsch'), off: .2 }, k => { k.weg([[0, .5], [.75, .92, 'io'], [2.6, 1]]); k.hand(3.5); const e = rutsch(k); k.sfx('landung', e, .6); k.shake(e, .2, 6); });
+  S([5, 'runter'], FL, { ...fa('f_rutsch'), off: .28 }, k => { k.weg([[0, .57], [.75, .92, 'io'], [2.6, 1]]); k.hand(3.5); const e = rutsch(k); k.sfx('landung', e, .6); k.shake(e, .2, 6); });
 
   // 7 Schnitt durch das ganze Haus, nur kurz ganz, dann in einem Zug heran: DU winkt im Flur · eine Stufe hoch (aelter), zurueck, eine runter (juenger). Die Kreidezahl leuchtet
   S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_f_heran' }, k => { const h = k.w('hoch'), r = k.w('runter'); k.weg([[0, 0], [.7, .03, 'lin'], [1.75, .68, 'io'], [k.d, 1, 'lin']]); k.hand(1.2); k.sfx('wusch_sanft', .75, .35);
