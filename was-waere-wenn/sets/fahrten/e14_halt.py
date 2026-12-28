@@ -2,7 +2,12 @@
 from functools import partial
 import e11_bhilfe
 from e11_bhilfe import P, DU, zug, gruppen
-_F = partial(e11_bhilfe.F, 'e14_halt', ANSICHT)
+_AUSSEN = ('schicht', 'abdruck', 'matte', 'spalt', 'flanke', 'innen')
+
+
+def _F(n, *S, puppen=(), **k):      # alles im Bus wandert mit dem Bus-Nullpunkt (geplant fuer (4.9, 3.0, .08))
+    d = lambda p: p if n in _AUSSEN else (p[0], p[1] + B[1] - 3.0, p[2] + B[2] - .08)
+    e11_bhilfe.F('e14_halt', ANSICHT, n, *[(d(a), d(b), c) for a, b, c in S], puppen=[(*d(q[:3]), *q[3:]) for q in puppen], **k)
 PAPA, BECK = (1.85, '#8fc4e8'), (1.6, '#e2557a')
 _g = bb.gruppen
 if ANSICHT == 'os':

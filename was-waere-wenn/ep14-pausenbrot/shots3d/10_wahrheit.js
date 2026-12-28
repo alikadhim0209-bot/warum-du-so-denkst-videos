@@ -3,7 +3,7 @@
 // Je Einstellung: Koerper · Haende · Gesicht und Blick · neu nach 3 s · Geraeusche · 3D-Technik
 module.exports = (S, T) => {
   const H = require('./_h')(T), C = require('./_teil_c')(T, H), { mix, gl } = H, { clamp } = T, B = C.B, FA = 'e14_halt_o', W = q => [q[0] + B[0], q[1] + B[1], q[2] + B[2]];
-  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, fn), MU = { L: { p: 'muetze14', s: 1.5 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.55];
+  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, fn), MU = { L: { p: 'muetze14', s: 1.5 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.47];
   const papa = (k, o = {}) => C.papaFahrt(k, { bus: B, wer: 'papa', lenkt: false, blick: 84, arms: RUHE, hold: MU, ...o });
   const du = (k, o = {}) => C.duBus(k, { bus: B, ort: [-4.12, .56, .36], arms: { L: [.24, .95, 'relax'], R: [.4, .3, 'fist', 0, 'front'] }, greif: { R: STANGE }, ...o });
   const atmet = (k, a = 1) => a * .5 * Math.sin(k.t * 2.6);
@@ -31,7 +31,7 @@ module.exports = (S, T) => {
   SH([6, 'Uhr'], 'uhr', k => { k.weg([.5, 1, 'lin']); k.hand(1.2); const j = k.w('sechs') - .02, r = k.t - j, t = r < 0 ? 57 + (r + 3) : r; k.sfx('klack', j, .5); C.busuhr(k, r < 0 ? 5 : 6, r < 0 ? 59 : 0, Math.max(0, t), { bus: B }); });
   // 6c, 7 DU klammert sich mit beiden Haenden an die Stange, zieht die Schultern hoch, wartet auf den Schlag · Finger fest · Augen fest zu; nichts; bei "Kein Knack" zittert erst das eine Lid, dann geht es auf · die Haare hoeren auf zu zittern · Herz laut, dann weg, ein Vogel · nur Businneres im Bild
   SH([6, 'Du'], 'dug', k => { k.weg([.2, 1, 'sanft']); k.hand(1.2); const a = k.w('Augen'), z = k.l(7), e = k.le(7), zi = k.t < z ? .45 * Math.sin(k.t * 41) : 0, G = z => ({ welt: [STANGE[0], STANGE[1], z], k: [[0, 0], [.35, 1]] }); k.sfx('herz_schnell', 0, 1); k.sfx('stopp', z - .1, 1, { was: 'herz_schnell' }); k.sfx('raum', z + .1, .8, { was: 'r_garten' });
-    du(k, { blick: [[0, 180], [.4, 200]], kopf: [[0, 0], [.4, -14]], greif: { L: G(1.42), R: G(1.60) }, arms: 'front', lean: zi, dy: [[0, 0], [a, 0], [a + .3, 9], [z + .3, 9], [e + .1, 0]], emo: [[0, 'scared'], [a - .05, 'strain'], [e - .1, 'worried']], look: [0, 0], traenen: .3 }); });
+    du(k, { blick: [[0, 180], [.4, 200]], kopf: [[0, 0], [.4, -14]], greif: { L: G(1.34), R: G(1.52) }, arms: 'front', lean: zi, dy: [[0, 0], [a, 0], [a + .3, 9], [z + .3, 9], [e + .1, 0]], emo: [[0, 'scared'], [a - .05, 'strain'], [e - .1, 'worried']], look: [0, 0], traenen: .3 }); });
 
   // 8a DUs Blick durch die Tuerscheibe: Haus im ersten Licht, davor nichts · - · - · Kamera geht bis an die Scheibe · Voegel · Glas, Morgensonne
   SH(8, 'raus', k => { k.weg([0, .95, 'sanft']); k.hand(2); });
@@ -49,10 +49,10 @@ module.exports = (S, T) => {
   // 12 DU platzt heraus, halb lachend, halb weinend · Arme fallen an die Seiten · Augen glaenzen · 0,5 s · - · -
   SH(12, 'du', k => { k.weg([.55, .95, 'lin']); k.hand(1.6); const v = k.w('vier'), e = k.le(12); du(k, { greif: undefined, arms: [[0, { L: [.4, .4, 'open', 0, 'front'], R: [.4, .4, 'open', 0, 'front'] }], [v + .1, 'down']], emo: [[0, 'worried'], [v, 'touched'], [e + .25, 'sad']], look: [[0, 0, 0], [e + .2, 0, .5]], traenen: .34 }); });
   // 13 Papa steht vom Sitz auf, kommt in den Gang und geht vor DU in die Hocke: gleiche Augenhoehe · eine Hand am Knie · DU sieht zu Boden, dann zu ihm · - · Schritte, Stoff · beide ganz im Bild, hinter ihnen der Garten im Morgenlicht
-  const PU_ = [1.42, 3.36, .44], DU_ = [-4.4, .55, .36];
+  const PU_ = [1.42, 3.44, .36], DU_ = [-4.4, .55, .36];
   SH(13, 'hocke', k => { k.weg([0, .85, 'sanft']); k.hand(1.4); k.sfx('stoff', .1, .5); k.sfx('schritte_holz', .35, .3); k.sfx('schritte_holz', .85, .3); k.sfx('stoff', 1.35, .5);
     du(k, { ort: DU_, greif: undefined, blick: -8, kopf: [[0, -30], [1.2, -10]], arms: 'down', emo: 'sad', look: [[0, 0, .6], [k.w('schlafen'), 0, 0]], traenen: .34 });
-    k.actor('papa', { welt: [[0, 1.22, 2.62, .44, 'io'], [.25, 1.22, 2.66, .44, 'io'], [1.25, ...PU_, 'io'], [9, ...PU_]], blick: [[0, 60], [1.0, 70], [1.5, 172]], ruhig: true, legs: [[0, 'walk'], [1.25, 'stand'], [1.45, 'crouch']], arms: [[0, 'walk'], [1.45, { L: [-.1, .75, 'relax', 0, 'front'], R: [-.1, .75, 'relax', 0, 'front'] }]], emo: 'neutral' }); });
+    k.actor('papa', { welt: [[0, 1.22, 2.70, .36, 'io'], [.25, 1.22, 2.74, .36, 'io'], [1.25, ...PU_, 'io'], [9, ...PU_]], blick: [[0, 60], [1.0, 70], [1.5, 172]], ruhig: true, legs: [[0, 'walk'], [1.25, 'stand'], [1.45, 'crouch']], arms: [[0, 'walk'], [1.45, { L: [-.1, .75, 'relax', 0, 'front'], R: [-.1, .75, 'relax', 0, 'front'] }]], emo: 'neutral' }); });
   const hockt = (k, o = {}) => k.actor('papa', { welt: PU_, blick: 174, ruhig: true, legs: 'crouch', arms: { L: [-.1, .75, 'relax', 0, 'front'], R: [-.1, .75, 'relax', 0, 'front'] }, ...o });
   const duH = (k, o = {}) => du(k, { ort: DU_, greif: undefined, blick: -6, arms: 'down', traenen: .34, ...o });
   // 14a Papa auf einer Hoehe mit DU · Haende ruhig auf dem Knie · spricht leise, sieht dabei kurz auf seine Haende · - · nur Voegel, ganz leise Musik ab hier · -
@@ -64,10 +64,10 @@ module.exports = (S, T) => {
   // 15b DU macht einen Schritt und faellt Papa um den Hals; Papa schliesst die Arme · beide Haende auf dem Ruecken des anderen · Augen zu · - · Stoff · -
   const UM = [-3.93, .50, .36], arm = (k, o = {}) => { hockt(k, { arms: 'hug', emo: 'calm', lean: 3, ...o.p }); du(k, { ort: UM, greif: undefined, blick: 0, arms: 'hug', emo: 'calm', lean: 5, tiefe: -.2, traenen: .4, ...o.d }); };
   SH([15, 'dich'], 'hocke', k => { k.weg([.5, .95, 'sanft']); k.hand(1.2); const s = k.le(15) + .22; k.sfx('stoff', s + .25, .5); hockt(k, { arms: [[0, { L: [-.1, .75, 'relax', 0, 'front'], R: [.15, .3, 'open', 0, 'front', undefined, .7] }], [s + .15, 'hug']], emo: [[0, 'touched'], [s + .4, 'calm']], lean: [[0, 0], [s + .3, 3]] });
-    du(k, { greif: undefined, ort: UM, welt: [[0, B[0] - 4.4, B[1] + .55, .44], [s, B[0] - 4.4, B[1] + .55, .44, 'io'], [s + .42, B[0] + UM[0], B[1] + UM[1], .44, 'io']], blick: -6, legs: [[0, 'stand'], [s, 'walk'], [s + .42, 'stand']], arms: [[0, 'down'], [s + .05, 'hug']], emo: [[0, 'touched'], [s + .3, 'calm']], lean: [[0, 0], [s + .3, 5]], tiefe: -.2, traenen: .4 }); });
+    du(k, { greif: undefined, ort: UM, welt: [[0, B[0] - 4.4, B[1] + .55, .36], [s, B[0] - 4.4, B[1] + .55, .36, 'io'], [s + .42, B[0] + UM[0], B[1] + UM[1], .36, 'io']], blick: -6, legs: [[0, 'stand'], [s, 'walk'], [s + .42, 'stand']], arms: [[0, 'down'], [s + .05, 'hug']], emo: [[0, 'touched'], [s + .3, 'calm']], lean: [[0, 0], [s + .3, 5]], tiefe: -.2, traenen: .4 }); });
 
   // 16 Frau Becker beugt sich vom Sitz in den Gang, hoeflich · Einkaufsnetz auf dem Schoss · Brauen hoch, sachlich, sieht nach vorn · blinzelt · Netz raschelt · der ganze Bus hinter ihr, leer
-  SH(16, 'becker', k => { k.weg([.2, .9, 'lin']); k.hand(2); C.schlaufen(k, 0, { bus: B, ruhe: 1 }); const e = k.le(16); C.becker(k, { bus: B, welt: [B[0] - 2.9, B[1] + .53, .53], lean: [[0, 0], [.35, 13], [e + .3, 13]], blick: 184, emo: [[0, 'neutral'], [.3, 'curious'], [e + .12, 'deadpan']], look: [0, 0] }); });
+  SH(16, 'becker', k => { k.weg([.2, .9, 'lin']); k.hand(2); C.schlaufen(k, 0, { bus: B, ruhe: 1 }); const e = k.le(16); C.becker(k, { bus: B, welt: [B[0] - 2.9, B[1] + .53, .45], lean: [[0, 0], [.35, 13], [e + .3, 13]], blick: 184, emo: [[0, 'neutral'], [.3, 'curious'], [e + .12, 'deadpan']], look: [0, 0] }); });
   // 17 Papa ueber DUs Schulter: "Gleich." Augen noch zu, dann auf; sieht zum Fenster hinaus · Arme bleiben um DU · Stirn runzelt sich ehrlich erstaunt · 0,6 s suchender Blick · - · -
   SH(17, 'hpapa', k => { k.weg([.3, .9, 'sanft']); k.hand(1.3); const w = k.w('Wo'), e = k.le(17); arm(k, { p: { emo: [[0, 'calm'], [w - .3, 'neutral'], [w + .2, 'confused']], look: [[0, 0, 0], [w - .25, 1, 0], [e + .1, .7, -.2], [e + .35, 1, .1]], kopf: [[0, 0], [w - .2, 0], [w + .25, 30]] } }); });
   // 18a - · - · Uhr: 6:01, laeuft weiter · - · tick · -
