@@ -13,7 +13,7 @@ module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 0 }), { gl, 
   // 5 noch einmal
   S(4, 'klomarkt_a', f('s_hand'), k => { const z = k.w('Zieht'), Z = [[0, .5], [z - .1, .4], [z + .12, 1]]; k.weg([.5, 1]); k.hand(4); k.shake(z, .35, 8); H.rand(k, 90); H.zieher(k, 60, { zug: Z, hinten: 1 }); k.sfx('seil_spannt', z, 1); k.sfx('menge_stoehnt', z + .1, .9); });
   // 6 DU haelt es nicht aus und guckt weg, hinten das Rathaus
-  S(5, 'klomarkt_a', f('s_weg'), k => { const r = k.w('Rüber'); k.weg([0, 1]); k.hand(3); k.schaerfe([[0, 1.7], [r + .2, 1.7], [r + 1.1, 11]], 4); H.rand(k, 60); H.klopfzeichen(k, [.35, .62], { ton: .5, ruck: 2 }); H.du(k, { welt: [-.62, 6.66], blick: [[0, 60], [.45, 60], [.9, 176]], emo: [[0, 'scared'], [r, 'worried'], [r + .8, 'curious']], look: [[0, 0, .3], [r, .3, -.3]] }); });
+  S(5, 'klomarkt_a', f('s_weg'), k => { const r = k.w('Rüber'); k.weg([0, 1]); k.hand(3); k.schaerfe(6, 3); H.rand(k, 60); H.klopfzeichen(k, [.35, .62], { ton: .5, ruck: 2 }); H.du(k, { welt: [-.62, 6.66], blick: [[0, 60], [.45, 60], [.9, 176]], emo: [[0, 'scared'], [r, 'worried'], [r + .8, 'curious']], look: [[0, 0, .3], [r, .3, -.3]] }); });
   // 7 das Schild, langsam gross. Bei der Zahl steht nur noch die Zahl im Bild
   S([5, 'Da'], 'klomarkt_a', f('s_schild'), k => { k.weg([0, .55]); k.hand(2); H.rand(k, 60); });
   S(6, 'klomarkt_a', f('s_schild'), k => { k.weg([.55, 1]); k.hand(1.5); H.klopfzeichen(k, [2.95, 3.2], { ton: .45, ruck: 0 }); });

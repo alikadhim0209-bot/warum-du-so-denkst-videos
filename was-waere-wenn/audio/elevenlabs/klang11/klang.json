@@ -1133,5 +1133,28 @@
    "tauben_auf.mp3"
   ]
  },
- "niesen": {"art": "k", "dateien": ["niesen.mp3"]}
+ "niesen": {
+  "art": "k",
+  "dateien": [
+   "niesen.mp3"
+  ]
+ },
+ "applaus_menge": {
+  "art": "k",
+  "dateien": [
+   "applaus_menge.mp3"
+  ]
+ },
+ "tuscheln": {
+  "art": "k",
+  "dateien": [
+   "tuscheln.mp3"
+  ]
+ },
+ "baenke_rumpeln": {
+  "art": "k",
+  "dateien": [
+   "baenke_rumpeln.mp3"
+  ]
+ }
 }
