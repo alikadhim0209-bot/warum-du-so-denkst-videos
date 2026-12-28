@@ -5,7 +5,7 @@
 // E.hinten(k, hell, o)   hell 0..1 (Zahl oder Keyframes): wie stark das Gedankenbild ueber DU leuchtet. 1 = Kapitel 26, 0 = nur noch die Lampen. Faerbt Kulisse UND Figuren. o.kegel: 0 = ohne Lichtkegel
 // E.du(k, o)             DU sitzt links auf dem Boden (Ort 'du'), schaut zu Papa. o wie k.actor
 // E.steht(k, o) E.kniet(k, o) E.sitzt(k, o)   Papa rechts. o.tief = Schirm (E.ZU = Augen ganz weg, 0 normal, -.25 hochgeschoben), Zahl oder Keyframes
-// E.himmelbild(k, o)     Papa ohne Gesicht, davor ein Kind mit Zeichnung, gross am Himmel, leuchtend. o: { m (Hoehe in Metern, Standard 17), welt [x, y, z] der Fuesse, a, papa: {...}, kind: {...} }. Rueckgabe { x, y, ppm }
+// E.himmelbild(k, o)     Papa ohne Gesicht, davor ein Kind mit Zeichnung, gross am Himmel, leuchtend. o: { davor: 1 = ohne Verdeckung, m (Hoehe in Metern, Standard 17), welt [x, y, z] der Fuesse, a, papa: {...}, kind: {...} }. Rueckgabe { x, y, ppm }
 // E.schein(k, fig, a)    Licht des Bildes von oben auf einem Gesicht (kuehl, weich)
 module.exports = X => {
   const H = require('./_h')(X), { P, shape, line, ell, rr, poly, smooth, rnd, clamp, INK, Look } = X, { createCanvas } = require('@napi-rs/canvas'), { wert, mix, gl } = H, E = { ...H, H };
@@ -32,10 +32,13 @@ module.exports = X => {
   // ---------- Figuren ----------
   const RAND = [-.007, .014, '#ffe9b8', .42];
   E.du = (k, o = {}) => k.actor('du', { welt: E.DU, zu: [.35, -3.2], ruhig: true, legs: 'sitboden', lean: -5, licht: RAND, arms: { L: [.60, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]], R: [.12, .40, 'relax', 0, 'front', undefined, .46, [.8, .5, -.2]] }, emo: 'worried', look: [.8, -.2], ...o });
-  const papa = (k, o) => H.papa(k, { tief: E.ZU, licht: RAND, arms: 'down', emo: 'neutral', ...o });
+  const papa = (k, o) => H.papa(k, { tief: E.ZU, licht: RAND, arms: 'down', emo: 'neutral', ...o, sp: { sole: '#8a7458', ...(o.sp || {}) } }); // erdige Sohle: die weisse leuchtete neben dem Knie
   E.steht = (k, o = {}) => papa(k, { welt: E.PAPA, zu: [-.95, -3.2], pitch: .15, look: [-.4, 1], ...o });
   E.kniet = (k, o = {}) => papa(k, { welt: E.PAPA, zu: [-.95, -3.2], legs: 'kneel', arms: { L: [.10, .62, 'relax', 0, 'front', undefined, .4], R: [.16, .80, 'relax'] }, pitch: .15, look: [-.5, .9], ...o });
   E.sitzt = (k, o = {}) => papa(k, { welt: E.NEBEN, zu: [-.3, -6], legs: 'sitboden', tief: -.18, arms: { L: [.10, .52, 'relax', 0, 'front', undefined, .46], R: [.55, -.16, 'stuetz', 0, 'back', undefined, undefined, [.3, .2, -.6]] }, emo: 'touched', ...o });
+
+  // Der Schirm dreht mit dem Kopf: E.mitSchirm(k, E.kniet, {...}). H.papa kennt den Winkel bei zu/blick nicht, darum wird die Figur einmal probeweise gerechnet
+  E.mitSchirm = (k, f, o) => { const kk = Object.create(k); kk.ctx = createCanvas(8, 8).getContext('2d'); kk.q3 = Object.create(k.q3, { tiefe: { value: null } }); kk.rec = null; return f(k, { ...o, mdreh: f(kk, o).dreh + wert(k, o.kopf, 0) }); };
 
   // ---------- Zeichnung und grosses Bild ----------
   P.reg('e_zeichnung', c => { shape(c, rr(-150, -190, 300, 380, 12), '#fff7dc', { lw: 20, sh: false }); // Kinderbild: Mann mit gruener Muetze und sehr grossen braunen Schuhen
@@ -45,12 +48,12 @@ module.exports = X => {
     if (!tafel) { tafel = createCanvas(1920, 1080); sil = createCanvas(1920, 1080); rand = createCanvas(1920, 1080); } const g = tafel.getContext('2d'), s = sil.getContext('2d'), r = rand.getContext('2d'), alt = k.ctx, amb = Look.amb, q3 = k.q3; for (const c of [g, s, r]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; c.clearRect(0, 0, 1920, 1080); }
     const wie = Math.sin(t * .9) * q * .006, Y = F.y + wie; Look.amb = null; k.ctx = g;
     const p = H.papa(k, { at: [F.x + q * .12, Y, ppm], sp: { hat: undefined }, dreh: -20, tief: 1.12, pitch: .15, look: [0, 1], emo: 'neutral', arms: 'down', shadow: false, strich: .8, licht: undefined, talk: false, ...(o.papa || {}) });
-    const z = k.actor('du4', { at: [F.x - q * .34, Y, ppm], ruhig: true, dreh: 42, emo: 'smile', look: [.7, -.7], arms: { L: [-.35, .05, 'open', 0, 'front', undefined, .5], R: [.62, -.12, 'open', 0, 'front', undefined, .4] }, shadow: false, talk: false, ...(o.kind || {}) });
+    const z = k.actor('du4', { at: [F.x - q * .34, Y, ppm], ruhig: true, dreh: 42, emo: 'happy', look: [.7, -.7], arms: { L: [-.35, .05, 'open', 0, 'front', undefined, .5], R: [.62, -.12, 'open', 0, 'front', undefined, .4] }, shadow: false, talk: false, ...(o.kind || {}) });
     const zx = (z.handL[0] + z.handR[0]) / 2 + q * .012, zy = (z.handL[1] + z.handR[1]) / 2 + q * .01; k.prop('e_zeichnung', { at: [zx, zy, 400 * q * .00052], rot: 4 * Math.sin(t * 1.3), s: 1 });
     for (const [h, d] of [[z.handL, -1], [z.handR, 1]]) shape(g, ell(h[0], h[1], q * .017, q * .014), '#f2c49a', { lw: Math.max(1.5, q * .003), sh: false });
     k.ctx = alt; Look.amb = amb; s.drawImage(tafel, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = '#ffffff'; s.fillRect(0, 0, 1920, 1080); const b = clamp(q * .012, 2, 13); for (let i = 0; i < 20; i++) r.drawImage(sil, Math.cos(i / 20 * 6.283) * b, Math.sin(i / 20 * 6.283) * b);
     r.drawImage(tafel, 0, 0); r.globalCompositeOperation = 'source-atop'; r.fillStyle = 'rgba(225,238,255,.16)'; r.fillRect(0, 0, 1920, 1080); // selbst leuchtend: etwas aufgehellt
-    k.draw(c => { H.schein(c, F.x, Y - q * .5, q * 1.25, '205,226,255', .55 * a0); }); const Z = tiefe(k); if (Z) { const im = r.getImageData(0, 0, 1920, 1080), d = im.data; for (let i = 0; i < Z.length; i++) if (d[i * 4 + 3] && Z[i] < F.z) d[i * 4 + 3] = 0; r.putImageData(im, 0, 0); }
+    k.draw(c => { H.schein(c, F.x, Y - q * .5, q * 1.25, '205,226,255', .55 * a0); }); const Z = o.davor ? null : tiefe(k); if (Z) { const im = r.getImageData(0, 0, 1920, 1080), d = im.data; for (let i = 0; i < Z.length; i++) if (d[i * 4 + 3] && Z[i] < F.z) d[i * 4 + 3] = 0; r.putImageData(im, 0, 0); }
     k.draw(c => { c.globalAlpha = a0; c.drawImage(rand, 0, 0); }); return { x: F.x, y: Y, ppm, q, papa: p, kind: z, zeichnung: [zx, zy] }; };
   return E;
 };

@@ -25,16 +25,16 @@ module.exports = (S, X, E) => {
   S(12, MN, fa('papanah'), k => { const f = k.w('Schirm'), h = k.l(13) - .03, oben = h + .85; k.weg([[0, 0], [h, .16, 'lin'], [h + 1.2, .27], [k.d, .34, 'lin']]); k.hand(2); k.schaerfe(4.2, 4);
     k.sfx('stoff_1', .25, .22); k.sfx('stoff_3', h + .05, .3);
     E.hinten(k, 1); schulter(k);
-    const p = papa(k, { hand: [[.12, 0], [f + .05, 1], [oben + .25, 1], [oben + .95, 0]], zitter: [[f, 0], [f + .25, 3.2], [h, 4], [h + .35, 0]], tief: [[0, E.ZU], [h, E.ZU], [h + .12, E.ZU + .05], [oben, HOCH - .1], [oben + .5, HOCH]],
-      kopf: [[0, 4], [h, 2], [oben + .9, 0], [oben + 1.35, 6]], pitch: [[0, .22], [f, .1], [h, .16], [oben, -.02], [oben + .85, -.05], [oben + 1.35, -.6]], look: [[0, -.5, .8], [h, -.5, .7], [h + .5, -.35, .3], [oben + .1, -.55, .12], [oben + .8, -.5, .1], [oben + 1.02, .05, -1]],
-      emo: [[0, 'c_still'], [h + .15, 'c_fragt'], [oben + .1, 'c_staunt'], [oben + 1.1, 'c_offen']], traenen: [[0, 0], [oben + 1.3, 0], [k.d, .3]], lean: k.kf([[0, 3], [f, 1], [h, 2.5], [oben, -1], [k.d, -3]]) + .9 * atem(k, { f: .5 }) * (k.t > f && k.t < h ? .3 : 1),
+    const p = papa(k, { hand: [[.12, 0], [f + .05, 1], [oben - .12, 1], [oben + .38, 0]], zitter: [[f, 0], [f + .25, 3.2], [h, 4], [h + .35, 0]], tief: [[0, E.ZU], [h, E.ZU], [h + .12, E.ZU + .05], [oben, HOCH - .1], [oben + .5, HOCH]],
+      kopf: [[0, 4], [h, 2], [oben + .55, 0], [oben + .95, 6]], pitch: [[0, .22], [f, .1], [h, .16], [oben, -.02], [oben + .5, -.05], [oben + .95, -.6]], look: [[0, -.5, .8], [h, -.5, .7], [h + .5, -.35, .3], [oben + .1, -.55, .12], [oben + .42, -.5, .1], [oben + .62, .05, -1]],
+      emo: [[0, 'c_still'], [h + .15, 'c_fragt'], [oben + .1, 'c_staunt'], [oben + .75, 'c_offen']], noblink: true, traenen: [[0, 0], [oben + .9, 0], [k.d, .3]], lean: k.kf([[0, 3], [f, 1], [h, 2.5], [oben, -1], [k.d, -3]]) + .9 * atem(k, { f: .5 }) * (k.t > f && k.t < h ? .3 : 1),
       dy: 122, arms: { L: [.10, .62, 'c_zwei', 0, 'front', undefined, .4, [1, .7, .1]], R: [.16, .80, 'relax'] } });
     licht(k, p, [[0, .05], [h, .05], [oben, .1], [k.d, .13]], [[h, -.7], [k.d, .25]]); E.vorn(k); });
 
   // ===== Z14: hinauf zum Bild =====
   const punkte = (k, t0, w = [-1.2, 20, 13.5], m = 17) => k.draw(c => { c.globalCompositeOperation = 'screen'; for (let i = 0; i < 60; i++) { const u = (k.t - t0 - 1.3 * rnd(i + 3)) / (1.2 + 1.3 * rnd(i + 5)); if (u >= 1) continue; const v = clamp(u), x = w[0] + (rnd(i) - .5) * m * .95 * (1 + .5 * v) + .5 * Math.sin(k.t * 1.4 + i), z = w[2] + rnd(i + 11) * m * 1.02 + v * (2 + 4 * rnd(i + 8)), p = k.p3(x, w[1], z); if (!E.frei(k, p)) continue; const r = p.ppm * (.10 + .20 * rnd(i + 21)) * (1 - .6 * v), a = (1 - v) * (.75 + .25 * Math.sin(k.t * 9 + i)); H.schein(c, p.x, p.y, r * 4, '225,238,255', .5 * a); c.globalAlpha = a; c.fillStyle = '#ffffff'; c.beginPath(); c.arc(p.x, p.y, r, 0, 7); c.fill(); c.globalAlpha = 1; } });
   S(14, MN, fa('himmel'), k => { k.weg([[0, .0], [.55, .06, 'lin'], [2.1, .93], [k.d, 1, 'lin']]); k.hand(2.5); k.sfx('leuchten', .5, .4);
-    E.hinten(k, 1); E.himmelbild(k, { m: 15.6, welt: [-1.2, 20, 13.2], kind: { emo: 'c_kind' } }); punkte(k, .3, [-1.2, 20, 13.2], 15.6);
+    E.hinten(k, 1); E.himmelbild(k, { m: 14.6, welt: [-1.2, 20, 14.3], kind: { emo: 'c_kind' } }); punkte(k, .3, [-1.2, 20, 14.3], 14.6);
     E.du(k, { kopf: -26, lean: -5 + .8 * atem(k), look: [.8, -.1] }); papa(k, { tief: HOCH, kopf: 26, pitch: [[0, -.5], [1, -.8]], look: [-.2, -1], emo: 'c_staunt', lean: -4 + atem(k) }); E.vorn(k); });
   // Bild nah: x, y = Fuesse und q = Hoehe in Pixeln (vor k.cam). Es schwebt vor allem anderen, darum ohne Verdeckung
   const nah = (k, x, y, q, o = {}) => { const Q = Object.create(k); Q.q3 = Object.create(k.q3, { tiefe: { value: null } }); let w = [0, 20, 8]; for (let i = 0; i < 12; i++) { const p = k.p3(...w), a = k.p3(w[0] + .1, 20, w[2]), b = k.p3(w[0], 20, w[2] + .1), A = (a.x - p.x) * 10, B = (b.x - p.x) * 10, C = (a.y - p.y) * 10, G = (b.y - p.y) * 10, d = A * G - B * C, u = x - p.x, v = y - p.y; w = [w[0] + (u * G - v * B) / d, 20, w[2] + (A * v - C * u) / d]; } return E.himmelbild(Q, { ...o, welt: w, m: q / k.p3(...w).ppm }); };
@@ -62,6 +62,6 @@ module.exports = (S, X, E) => {
   // ===== Z19: An meinem Geburtstag. Da warst du vier. =====
   S(19, MN, fa('papanah'), k => { k.weg([.2, .5, 'lin']); k.hand(2); k.schaerfe(4.2, 4); E.hinten(k, 1); schulter(k);
     const p = papa(k, { tief: HOCH, pitch: .02, kopf: [[0, -3], [k.d, 2]], look: [[0, -.5, .05]], emo: 'c_begreift', blinz: 99, traenen: .33, dy: 118, lean: 2 + atem(k) }); licht(k, p, .12, 0); E.vorn(k); });
-  S([19, 'Da'], MN, fa('du'), k => { const v = k.w('vier'); k.weg([[0, .0], [k.d, .92, 'sanft']]); k.hand(2); E.hinten(k, 1);
+  S([19, 'Da'], MN, fa('du'), k => { const v = k.w('vier'); k.weg([[0, 0], [v - .1, .10, 'lin'], [k.d, .8, 'sanft']]); k.hand(2); E.hinten(k, 1);
     const d = E.du(k, { emo: [[0, 'c_wann'], [v + .15, 'c_dreht']], look: [[0, .75, -.1], [v + .3, .5, 0]], kopf: -14, lean: -3 + .6 * atem(k), blinz: 99, traenen: .34 }); papa(k, { welt: [.10, -1.80, 0], tief: HOCH, kopf: 14, pitch: .05, look: [-.5, .1], emo: 'c_begreift', blinz: 99, traenen: .3, lean: 2 + atem(k) }); licht(k, d, .12, 0); E.vorn(k); });
 };
