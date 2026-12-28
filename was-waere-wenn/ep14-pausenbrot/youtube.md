@@ -39,7 +39,7 @@ KAPITEL
 
 ## Angepinnter Kommentar
 Welchen Satz sagst du immer, obwohl er gar nicht stimmt? 🥒
-Bei DU ist es „Lecker.“ Hier wächst er nicht, versprochen.
+Im Film ist es „Lecker.“ Hier wächst er nicht, versprochen.
 
 ## Tags (zum Einfügen)
 was wäre wenn,was wäre wenn du,pausenbrot,riesiges brot,riesen essen,brot wächst,jeden tag doppelt so groß,verdoppelt sich,notlüge,papa und kind,vater und kind,schule geschichte,animierte geschichte,animation deutsch,zeichentrick deutsch,geschichte animiert,storytime animation,lustige geschichte,emotionale geschichte,familiengeschichte,gedankenexperiment,was wäre wenn animation
