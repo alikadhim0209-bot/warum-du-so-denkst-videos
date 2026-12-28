@@ -8,7 +8,8 @@ const OHRN = {}; const ohrM = (t, w, o = {}, L, Re) => { const sd = o.seite ?? -
   const miss = (q) => { mi.koerper(t, K(q)); const d = z.clone().sub(mi.kopfW); p[0] += d.x; p[1] += d.z; return d.y; }; rein(mi.f.obj); let a = 8, b = o.max ?? 78; miss(20); for (let i = 0; i < 9; i++) { n = (a + b) / 2; if (miss(n) < 0) a = n; else b = n; } miss(n); miss(n);
   mi.fluest = o.fl ?? 1; return spiel(mi, t, K(n), L || [[0, beiSich]], Re || [[0, beiSich]], [w]); };
 // Haende ruhen dicht am eigenen Koerper, nie in der anderen Figur
-const beiSich = (t, s, p) => { const sg = p.hand[s].sg; return { p: p.brust(sg * .19, -.30, .10), F: p.rd(-sg * .20, -.85, .55), N: p.rd(-sg, -.15, .05), pol: p.rd(sg * .8, .1, -1), fi: 'locker' }; };
+let ARMU = false; RAUM.push(() => { ARMU = false; });   // ARMU: tief gebueckt bleiben die Ellenbogen unten am Koerper, sonst ragt einer als Spitze hinter Hana hervor
+const beiSich = (t, s, p) => { const sg = p.hand[s].sg; if (ARMU) return { p: p.brust(sg * .10, -.26, .17), F: v(0, -1, 0), N: p.rd(-sg, 0, 0), pol: p.rd(sg * .15, -1, .1), fi: 'locker' }; return { p: p.brust(sg * .19, -.30, .10), F: p.rd(-sg * .20, -.85, .55), N: p.rd(-sg, -.15, .05), pol: p.rd(sg * .8, .1, -1), fi: 'locker' }; };
 // Mila als Geist an Hanas Ohr. Links und Rechts ruecken dafuer ihre Koepfe nach aussen an die Schultern (tief = wie weit)
 const OHRW = { w: null }; RAUM.push(() => { OHRW.w = null; }); // Alis Regel vom 28.12.: zeigt Hana uns den Ruecken, ist Mila weg. Sieht man ihr Gesicht, ist sie wieder an ihrem Ohr. Weich dazwischen
 function GSICHT() { const w = OHRW.w; if (!w || !mi.f.obj.visible) return; const wi = (r, von) => { const c = KAM.position.clone().sub(von); return Math.abs(((Math.atan2(c.x, c.z) - Math.atan2(r.x, r.z)) / RAD + 540) % 360 - 180); }, a = wi(w.dir(0, 0, 1, 'Head'), w.kopfW), b = wi(w.rd(0, 0, 1), w.kopfW), k = 1 - weich((a - 100) / 15); GEIST.an *= k;   // solange man Hanas Gesicht sieht, auch im Profil, ist Mila da
