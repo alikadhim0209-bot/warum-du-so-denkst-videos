@@ -53,7 +53,6 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 
 ## Was mir selbst noch nicht gefällt
 - **Gurte der beiden Polizisten:** gebaut, aber aus der Sicht des Jungen von hinten so gut wie nicht zu sehen (4:41–5:36). Der Junge selbst schnallt sich sichtbar an (7:47–7:50).
-- **Mütze des Beifahrers:** Bei der Abfahrt (4:41) trägt er sie, ab 4:58 liegt sie auf dem Armaturenbrett. Dass er sie abnimmt, sieht man nicht.
 - **Blau zu Blau:** Mutter, Wesen, Polizisten und Ärmel des Jungen sind alle blau. Streifen, Ausweisband und Blut trennen sie, bei Nacht liegen sie trotzdem nah beieinander. Die Kleidung ist von Anfang an so festgelegt.
 - **Nahe Bilder hintereinander:** Im Schrank (2:15–2:37) und bei der Tür (1:24–1:43) folgen nahe Bilder aufeinander, weil die 45 Punkte das so verlangen.
 - **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
@@ -71,7 +70,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 - ElevenLabs: 134 Credits, rund 1.200 von erlaubten 2.500 Zeichen
 - Übersicht mit 1 Bild je Sekunde: `mama-uebersicht-1.jpg` bis `-4.jpg` in diesem Ordner
 
-## Fehlerliste 1 bis 55
+## Fehlerliste 1 bis 57
 | Nr. | Stand | Bemerkung |
 |---|---|---|
 | 1–3 | gut | Handstellen dicht angesehen: 1:22–1:43, 2:49–2:56, 6:54–7:02, 7:20–7:28, 7:47–7:50, 8:50–8:54 |
@@ -109,8 +108,18 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 51 | offen | blau zu blau, siehe oben |
 | 52 | gut (gemessen) | Summen 0:00 allein, dann leiser; Brüllen 3:55 |
 | 53 | gut | |
-| 54 | offen in einem Punkt | Mütze des Beifahrers, sonst Tabelle unten ohne Sprung |
+| 54 | gut | Tabelle unten; die Mütze des Beifahrers liegt jetzt von Anfang an auf dem Armaturenbrett |
 | 55 | gut, mit Einschränkung | gezeichneter Stil; die lange Fahrt 7:20–7:47 ist gleichförmig |
+| 56 | teilweise | siehe „Bis zum Ende schauen“ |
+| 57 | gut | Schrift an rund 25 Stellen verschoben, Handys höher gerückt, Tonloch 7:05 geschlossen. Ausnahme: 2:59 berührt die Schrift kurz die Hand des Wesens |
+
+## Bis zum Ende schauen (Regel 56)
+- **0:00–0:03:** nicht ganz erfüllt. Man ist sofort in der Küche und das Summen läuft, aber man sieht die falsche Mutter nur von hinten, kein Gesicht.
+- **Bis 0:10:** erfüllt. Um 0:08 heißt es, dass Mama um diese Zeit im Krankenhaus arbeitet, also steht jemand anderes am Herd.
+- **Teilanfänge:** Teil 1 Summen, Teil 2 (2:57) Sturz und Schreckton, Teil 3 (5:40) Schüsse über dem Kopf, Teil 4 (8:36) „Und mitten auf der Brücke steht etwas auf der Straße.“
+- **Teilenden:** 2:57 sie bricht aus dem Schrank, 5:40 „Unter das Auto, los!“, 8:36 Einfahrt auf die Brücke (am ruhigsten von den dreien).
+- **Schluss:** erfüllt. Letzter Schlag 10:37, Ende 10:41, die Frage steht über laufendem Bild.
+- **Über 15 Sekunden ohne neue Handlung:** 7:27–7:47 (nur Funkgespräch beim Fahren), 2:08–2:30 (nur Gespräch im Schrank, sie wird dabei böse). Nichts gekürzt.
 
 ## Logik-Durchgang
 | Zeit | Wer und wo | Hände, Kleidung, Türen, Auto |
@@ -129,8 +138,8 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 3:41–4:01 | Junge kriecht, ruft 911 | holt das Handy unten ins Bild, Gesprächsuhr läuft nur vorwärts |
 | 4:01–4:19 | Haustür bricht, Doppelwesen kommt | Türloch und Trümmer bleiben, Handy fällt ins Gras |
 | 4:19–4:38 | Streifenwagen, Polizist steigt aus, schießt, hebt den Jungen in den Wagen | Tür offen |
-| 4:38–4:44 | beide Polizisten steigen vorn ein, Türen zu, Abfahrt, Wesen hinterher | Fahrer links, Beifahrer rechts mit Mütze |
-| 4:44–5:12 | Fahrt im Wald, Wesen springt aufs Dach | Sitzordnung gleich, Mütze jetzt auf dem Armaturenbrett |
+| 4:38–4:44 | beide Polizisten steigen vorn ein, Türen zu, Abfahrt, Wesen hinterher | Fahrer links, Beifahrer rechts, seine Mütze liegt auf dem Armaturenbrett |
+| 4:44–5:12 | Fahrt im Wald, Wesen springt aufs Dach | Sitzordnung und Mütze gleich |
 | 5:12–5:36 | Beifahrer wird herausgezogen, Fahrer funkt | Scheibe und Dach bleiben kaputt, rechter Sitz leer |
 | 5:36–5:52 | Halt, Junge unter das Auto, Fahrer lockt das Wesen in den Wald | Wagen steht, Motor läuft |
 | 5:52–6:47 | Wesen kommt zurück, zieht sich die Kralle heraus, kriecht heran | Wunden im Bauch bleiben |
