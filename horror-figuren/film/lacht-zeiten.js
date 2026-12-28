@@ -1,0 +1,2 @@
+// Schnittzeiten und Schreckzeiten aus dem Film holen: node film/lacht-zeiten.js <build> -> zeiten.json
+const seite = require('./lacht-seite.js'), fs = require('fs'); process.env.FILM ||= 'lacht'; const B = process.argv[2]; (async () => { await seite(B, 1, async (p) => { p.on('pageerror', (e) => console.log('[e]', e.message, (e.stack || '').slice(0, 400))); fs.writeFileSync(B + '/zeiten.json', JSON.stringify(await p.evaluate(() => window.klang()))); }); process.exit(0); })();
