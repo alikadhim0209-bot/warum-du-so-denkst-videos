@@ -1,4 +1,33 @@
-# Sendeplan Dunkle.Akte: 25.12. bis 15.01., 3 Videos am Tag (Nutzer, 25.12.)
+# Sendeplan Horror Stories (Metricool: Dunkle.Akte)
+
+**Takt seit 28.12. (Ali: „Horror soll auch täglich 1 langes und 3 kurze.“):** kurz um 10, 16 und 22 Uhr, lang um 18 Uhr. Einen Termin gibt es nur, wenn Ali es für genau dieses Video erlaubt. Eintragen und Tauschen macht die Zentrale. Fehlt ein gutes Video, bleibt der Platz leer. Nichts mit Standbildern, nichts ohne ElevenLabs.
+
+## Stand 28.12., 00:45 Uhr
+
+| Tag | 10 Uhr | 16 Uhr | 18 Uhr (lang) | 22 Uhr |
+|---|---|---|---|---|
+| 28.12. | Fenster Teil 2 | Fenster Teil 3 | Fenster ganz (TikTok) | Ihr Onkel isst nichts |
+| 29.12. | Klassentreffen 1 | Klassentreffen 2 | **frei** | Klassentreffen 3 |
+| 30.12. | Nachahmer | Neben dir schläft | Klassentreffen ganz | Du lebst allein |
+| 31.12. | Leuchtturm 1 | Leuchtturm 2 | **frei** | Leuchtturm 3 |
+| 1.1. | Beerdigung | Aufzug | Leuchtturm ganz | Fotoautomat |
+| 2.1. | Station vier 1 | Station vier 2 | **frei** (Konto 3) | Station vier 3 |
+| 3.1. | Zähl nach | Grab zwölf | Station vier ganz | Die Besichtigung |
+| 4.1. | Mama (Entwurf, alte Fassung) | Mama (Entwurf) | **frei** | Mama (Entwurf) |
+| 5.1. | Mama ganz (Entwurf) | Er hat meine Schuhe | **frei** | Das vierte Date |
+| 6.1. | **frei** | Wenn der Regen verstummt | **frei** | Der Schacht |
+| 7.1. | **frei** | **frei** | **frei** | Raunacht |
+| 8.1. | Kamera neun 1 | Kamera neun 2 | **frei** | Kamera neun 3 |
+| 9.1. | Kamera neun ganz | **frei** | **frei** | **frei** |
+| ab 10.1. | **frei** | **frei** | **frei** | **frei** |
+
+**Wartet auf Alis Ja:** Standort, Mast im Wald, SCP-096. **In Arbeit:** Kopfüber, Entweder oder, „Papa, warum siehst du so aus?“ (lang), „Warum sieht Papa so aus?“ (lang), Mama neu (lang).
+
+---
+
+# Alter Plan (überholt, nur zum Nachlesen)
+
+## Sendeplan Dunkle.Akte: 25.12. bis 15.01., 3 Videos am Tag (Nutzer, 25.12.)
 
 > **WICHTIG, geht allem hier vor (Nutzer, 26.12.):** „Alle Videos bei ungeplant legen, bis ich es auf geplant erlaube.“ Kein Termin und kein Austausch im Sendeplan ohne ausdrückliches Ja für genau dieses Video. Fertiges geht in die Liste „Nicht geplant“ an die Zentrale. Schon Geplantes nicht anfassen.
 
