@@ -2,26 +2,26 @@
 
 **Takt seit 28.12. (Ali: „Horror soll auch täglich 1 langes und 3 kurze.“):** kurz um 10, 16 und 22 Uhr, lang um 18 Uhr. Einen Termin gibt es nur, wenn Ali es für genau dieses Video erlaubt. Eintragen und Tauschen macht die Zentrale. Fehlt ein gutes Video, bleibt der Platz leer. Nichts mit Standbildern, nichts ohne ElevenLabs.
 
-## Stand 28.12., 00:45 Uhr
+## Stand 28.12., 02:00 Uhr (30.12., 31.12. und 4.1. neu von der Zentrale)
 
 | Tag | 10 Uhr | 16 Uhr | 18 Uhr (lang) | 22 Uhr |
 |---|---|---|---|---|
 | 28.12. | Fenster Teil 2 | Fenster Teil 3 | Fenster ganz (TikTok) | Ihr Onkel isst nichts |
 | 29.12. | Klassentreffen 1 | Klassentreffen 2 | **frei** | Klassentreffen 3 |
-| 30.12. | Nachahmer | Neben dir schläft | Klassentreffen ganz | Du lebst allein |
-| 31.12. | Leuchtturm 1 | Leuchtturm 2 | **frei** | Leuchtturm 3 |
+| 30.12. | Mama neu 1 | Mama neu 2 | Klassentreffen ganz | Mama neu 3 |
+| 31.12. | Leuchtturm 1 | Leuchtturm 2 | Mama neu, ganz (nur YouTube) | Leuchtturm 3 |
 | 1.1. | Beerdigung | Aufzug | Leuchtturm ganz | Fotoautomat |
 | 2.1. | Station vier 1 | Station vier 2 | **frei** (Konto 3) | Station vier 3 |
 | 3.1. | Zähl nach | Grab zwölf | Station vier ganz | Die Besichtigung |
-| 4.1. | Mama (Entwurf, alte Fassung) | Mama (Entwurf) | **frei** | Mama (Entwurf) |
-| 5.1. | Mama ganz (Entwurf) | Er hat meine Schuhe | **frei** | Das vierte Date |
+| 4.1. | Nachahmer | Neben dir schläft | **frei** | Du lebst allein |
+| 5.1. | **frei** (alter Mama-Entwurf) | Er hat meine Schuhe | **frei** | Das vierte Date |
 | 6.1. | **frei** | Wenn der Regen verstummt | **frei** | Der Schacht |
 | 7.1. | **frei** | **frei** | **frei** | Raunacht |
 | 8.1. | Kamera neun 1 | Kamera neun 2 | **frei** | Kamera neun 3 |
 | 9.1. | Kamera neun ganz | **frei** | **frei** | **frei** |
 | ab 10.1. | **frei** | **frei** | **frei** | **frei** |
 
-**Wartet auf Alis Ja:** Standort, Mast im Wald, SCP-096. **In Arbeit:** Kopfüber, Entweder oder, „Papa, warum siehst du so aus?“ (lang), „Warum sieht Papa so aus?“ (lang), Mama neu (lang).
+**Mama-Film:** Ali hat in der Videozentrale zugesagt (28.12.): „Mama-Video würde ich gerne sogar früher haben.“ Fertige Fassung bis 29.12., 18 Uhr. Er hat vier Teile, für Teil 4 muss die Zentrale noch einen Platz nennen. **Wartet auf Alis Ja:** Standort, Mast im Wald, SCP-096, Entweder oder (ganz und zwei Teile). **In Arbeit:** Kopfüber, „Papa, warum siehst du so aus?“ (lang), „Warum sieht Papa so aus?“ (lang), Mama neu (lang), neu gestartet: „Mein Mann ruft an. Er liegt neben mir.“ und „Seit 11 Nächten liegt jemand neben dir“.
 
 ---
 
