@@ -7,6 +7,9 @@ Länge 2:11,5 · 1080x1920 · 30 Bilder je Sekunde · 76,8 MB. Vorne und hinten 
 | Alle 58 Einstellungen angesehen (je drei Bilder) | gut |
 | Handy des Helden groß mit 8 Bildern je Sekunde | gut. Gemessen: 510 von 514 Bildern ohne Berührungsfehler, die 4 übrigen sind ganz am Ende weit weg, wenn es aus der Hand fällt |
 | Telefon der Mutter | Griff berechnet, 0 mm im Gerät. Im Film angesehen, nicht für jedes Bild gemessen |
+| Nagel (1:03) | nachgebessert: In der ersten fertigen Datei steckte er rund drei Bilder in der Hand. Jetzt fängt er sich zwischen Daumen und Zeigefinger. Jedes Bild angesehen und gemessen, der Daumen gibt unter 1 mm nach |
+| Schlüssel und Geländer (1:31, 1:35 bis 1:38) | groß angesehen, nichts geht durch |
+| Tonhöhe der Schlussstimme | vorher 108 Hz, jetzt 88 Hz |
 | Füße | vor dem Knacken richtig herum, danach immer falsch, Aufstehen erst danach |
 | Standbild und Schwarzbild | kein Fund |
 | Lautheit und Spitze der fertigen Datei | −15,0 LUFS, −1,5 dB |
