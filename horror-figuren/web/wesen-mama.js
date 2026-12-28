@@ -41,7 +41,7 @@ function weg(w) {
   const poly = (s) => { if (S < 1e-6) return P[0].clone(); let i = 1; while (i < P.length - 1 && s > l[i]) i++; return P[i - 1].clone().lerp(P[i], (s - l[i - 1]) / Math.max(l[i] - l[i - 1], 1e-6)); };   // ausserhalb geradlinig weiter
   const ecke = P.length > 2, pos = (s) => (ecke ? [-.5, -.25, 0, .25, .5].reduce((q, d) => q.add(poly(cl(s + d, 0, S) + (s < 0 ? s : s > S ? s - S : 0) * 1).multiplyScalar(.2)), new THREE.Vector2()) : poly(s)), ri = (s) => { const d = pos(s + .2).sub(pos(s - .2)); return Math.atan2(d.x, d.y) / G; };
   const s = (t) => { const u = cl(t - w.t0, 0, T); return u < a ? vm * u * u / (2 * a) : u > T - b ? S - vm * (T - u) ** 2 / (2 * Math.max(b, 1e-6)) : vm * (u - a / 2); }, tempo = (t) => { const u = t - w.t0; return u <= 0 || u >= T ? 0 : vm * Math.min(1, a ? u / a : 1, b ? (T - u) / b : 1); };
-  const wi = (p, q, k) => p + ((((q - p) % 360) + 540) % 360 - 180) * k; const grad = (t) => { let r = ri(cl(s(t), .05, Math.max(S - .05, .05))); if (w.start !== undefined) r = wi(w.start, r, zw(t, w.t0, w.t0 + Math.min(.9, T * .4))); if (w.blick !== undefined) r = wi(r, w.blick, zw(t, w.t1 - Math.min(.9, T * .4), w.t1)); return r; };
+  const wi = (p, q, k) => p + ((((q - p) % 360) + 540) % 360 - 180) * k; const grad = (t) => { if (w.rueck) return w.blick; let r = ri(cl(s(t), .05, Math.max(S - .05, .05))); if (w.start !== undefined) r = wi(w.start, r, zw(t, w.t0, w.t0 + Math.min(.9, T * .4))); if (w.blick !== undefined) r = wi(r, w.blick, zw(t, w.t1 - Math.min(.9, T * .4), w.t1)); return r; };
   return { s, tempo, pos, ri, grad, S, vm };
 }
 // Fussfolge ueber die Strecke: L = Laenge eines vollen Zyklus, off = Versatz 0..1, du = Anteil am Boden. ort = Stelle auf dem Weg, an der der Fuss steht
