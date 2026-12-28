@@ -1,8 +1,16 @@
 # Seit elf Nächten liegt jemand neben dir: Abnahme
 
-Film `elfnaechte.mp4`, 2:08 (127,6 s, 3828 Bilder), geprüft am 28.12. nach der Fehlerliste mit 90 Nummern.
+Film `elfnaechte.mp4`, 2:08 (128,1 s, 3843 Bilder), geprüft am 28.12. nach der Fehlerliste mit 90 Nummern.
 
 **Wie geprüft:** ganzer Film als Übersicht (etwa alle 3 s). Mit 7 bis 10 Bildern je Sekunde: 12,2–14,6 · 38,1–39,6 · 50,6–52,2 · 58,8–59,4 · 85,6–87,6 · 92,6–95,0 · 116,7–119,5 · 125,6–127,5 s. Die übrigen Stellen sind an Standbildern geprüft. Ton gemessen, nicht angehört.
+
+**Letzte Runde (sechs Punkte):** 3283 Bilder neu gerechnet; danach fertige Datei alle 2 s angesehen, dazu 24,6–26,6 s mit 8 und 112,8–118,8 s mit 4 Bildern je Sekunde. Die dichten Reihen oben stammen von der Fassung davor. Der neue Satz ist 0,5 s länger, darum liegen Stellen ab 108 s in den Tabellen 0,5 s später im Film.
+- Hose des Zweiten: Bund und Schritt geschlossen, Risse nur am Saum.
+- Neuer Satz „Du hast nie den Notruf erreicht.“, gleiche Stimme, Untertitel geändert.
+- Heller Ohrstöpsel in beiden Ohren, solange er im Bett liegt.
+- Decke liegt auf Brust und Arm auf, Saum flach.
+- Oberster Finger am Handy liegt an, Nagel sichtbar.
+- „Um sechs klettert“ steht rechts neben den Beinen; tiefer geht nicht (feste Grenze 72 %).
 
 ## Hände und Arme
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
@@ -38,13 +46,13 @@ Film `elfnaechte.mp4`, 2:08 (127,6 s, 3828 Bilder), geprüft am 28.12. nach der 
 | 21 | gut | 45–49, 63–65, 122–126 s | Mund angespannt, Lider zittern, Träne; nicht mehr lächelnd |
 | 22 | kommt nicht vor |  | man sieht niemanden sprechen: Erzähler, Telefon, zugenähter Mund |
 | 23 | gut, mit Schwäche | 59,7 s bis Schluss | die Träne ist gezeichnet und läuft kaum |
-| 24 | gut | 17–20, 72–75, 108–112, 126–127,6 s |  |
+| 24 | gut | 17–20, 72–75, 108–112, 126–128 s |  |
 | 25 | kommt nicht vor |  |  |
 
 ## Dinge und Physik
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
-| 26 | gut | 45–49 s | Kopfhörer ohne Kabel |
+| 26 | gut | 4–12, 45–49, 60–65, 95–97 s | heller Ohrstöpsel ohne Kabel sichtbar im Ohr |
 | 27 | kommt nicht vor |  |  |
 | 28 | kommt nicht vor |  |  |
 | 29 | gut | 40,7–44,8 s | die Kamera steht an der Stelle des Spiegels |
@@ -71,16 +79,16 @@ Film `elfnaechte.mp4`, 2:08 (127,6 s, 3828 Bilder), geprüft am 28.12. nach der 
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
 | 40 | gut | 45–72, 97–126 s |  |
-| 41 | gut | 18,5 · 71,5 · 109,6 · 126,1 s | +6,5 · +5,8 · +6,2 · +7,2 dB, davor 1,5 · 1,3 · 0,6 · 2,4 s Stille; der letzte ist der lauteste (−6,2 dB) |
+| 41 | gut | 18,5 · 71,5 · 110,1 · 126,6 s | +6,5 · +5,8 · +6,1 · +7,1 dB, davor 1,5 · 1,3 · 0,6 · 2,4 s Stille; der letzte ist der lauteste (−6,1 dB) |
 | 42 | gut | ganzer Film |  |
 | 43 | gut | 18 Sprechblöcke | jeder beginnt und endet leise, nichts abgeschnitten (gemessen). Kein Mitschreibprogramm vorhanden, also keine Mitschrift |
-| 44 | gut |  | drei fertige Stimmen, nichts neu aufgenommen |
+| 44 | gut |  | drei fertige Stimmen, ein Satz des Erzählers neu gesprochen (gleiche Stimme) |
 
 ## Geschichte
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
 | 45 | gut | 4,5, 97–105, 119,6–122 s | die Leitstelle sitzt über dem Bett |
-| 46 | gut | 122–127,6 s |  |
+| 46 | gut | 122–128 s |  |
 | 47 | gut |  | neue Fassung des eigenen Videos nach dem Buch |
 
 ## Regeln 52 bis 62
@@ -137,10 +145,9 @@ Film `elfnaechte.mp4`, 2:08 (127,6 s, 3828 Bilder), geprüft am 28.12. nach der 
 - 27 s, klein: loser Fuß auf dem Dachboden. Behoben: das Bein hängt zusammen.
 
 ## Messwerte
-−15,9 LUFS, Spitze −1,5 dB, 1080 × 1920, 30 Bilder je Sekunde, 78 MB.
+−16,0 LUFS, Spitze −1,5 dB, 1080 × 1920, 30 Bilder je Sekunde, 78 MB.
 
 ## Schwächen, die geblieben sind
-- Kleine Risse am Bauch des Zweiten zeigen Haut, das sieht wie zerrissene Kleidung aus (115 s).
 - Die Träne läuft kaum.
 - Vom Klettern bis ins Bett fehlt ein Stück Weg (Schnitt).
 - Beim Licht vor dem Schreck werden die Gesichter weniger dunkel als der Raum.
