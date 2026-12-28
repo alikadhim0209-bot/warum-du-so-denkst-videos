@@ -112,3 +112,10 @@ Ton: Schreckmomente bei 0:43,9, 1:21,3 und 1:43,6, Prüfung bestanden, der letzt
 1. Aufprall 104,1 bis 104,75: ganz neu als weiches Wasser (`web/schaum-standort.js`): helle Schaumkrone, Strähnen in Bögen, feine Tropfen, Sprühnebel. Keine Zacken, keine Plättchen, die zweite Reihe am Steg ist nur noch ein kleiner weicher Schwall.
 2. Rollkragen 44,67 bis 45,1: liegt hinten an.
 3. Seil 103,0 bis 103,6: der grüne Zipfel war der Pullisaum, den das Seil mitzog; er bleibt jetzt unter der Weste.
+
+### Nachtrag 28.12.: Fehlerliste des Nutzers (Nr. 22)
+
+1. 96,8 bis 98,7: Schrift steht über dem Handy im Bauch und wandert mit der Kamerafahrt nach oben, „werden.“ steht darunter. Der blaue Punkt ist immer frei.
+2. 8,4 bis 10,4: Schrift oben neben dem Ärmel, das Vermisstenblatt ist ganz lesbar.
+3. 103,6 bis 103,8: die ersten fünf Bilder vom Ruck sind scharf, der Fall ist halb so stark verwischt wie vorher, der Aufprall bleibt gleich.
+4. Untertitel im ganzen Film durchgesehen und verschoben: 0,9 bis 1,6 unter das Handy, 4,5 bis 7,7 in den schwarzen See (Steg und Weg frei), 37,9 bis 40,8 unter Karins Hand, 73,3 bis 77,0 unter das Handy. Ausnahmen: 0 bis 0,9 und 22,8 bis 26,1 füllt das Handy das Bild, dort steht die Schrift auf leerem Grün; ebenso „werden.“ ab 98,4 unter dem Punkt.
