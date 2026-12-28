@@ -40,7 +40,7 @@ module.exports = (T, H) => {
   // je Foto die Stufe, auf der Oma es vergisst: 3 Fahrrad, 5 Schultag, 8 Dreirad, 10 erstes Wort
   G.dunkel = (t, weg) => [-3, -5, -8, -10].map(s => { const e = weg.find(w => w[1] === s); return e ? gl((t - e[0] - .35) / .7) : 0; });
   // Hand am Gelaender: gleitet mit
-  G.handlauf = (t, weg) => { let y = 0; for (let i = 0; i < weg.length; i++) { const Y = s => .27 * (-s - .5) + .22; if (t >= weg[i][0]) { y = Y(weg[i][1]); const n = weg[i + 1]; if (n) y = mix(y, Y(n[1]), gl((t - (n[0] - .5)) / .5)); } } y = clamp(y, .14, 2.36); return [-.5, y, .84 - y * .22 / .27]; };
+  G.handlauf = (t, weg) => { let y = 0; for (let i = 0; i < weg.length; i++) { const Y = s => .27 * (-s - .5) + .22; if (t >= weg[i][0]) { y = Y(weg[i][1]); const n = weg[i + 1]; if (n) y = mix(y, Y(n[1]), gl((t - (n[0] - .5)) / .5)); } } y = clamp(y, .14, 2.5); return [-.5, y, y < 2.3 ? .84 - y * .22 / .27 : mix(-1.034, -1.17, clamp((y - 2.3) / .2))]; };
 
   // ---------- Oma traegt DU ---------- Das Kind sitzt vor ihr auf den Unterarmen, Arme um ihren Hals, Beine haengen. Es waechst, sie haelt.
   // G.traegt(k, { wer, welt | lauf, alter (Zahl), blick, emo, kind (emo), kindlook, kindkopf, hoch 0..1 (0 = kniet und greift, 1 = steht mit Kind), hemd, ... })
