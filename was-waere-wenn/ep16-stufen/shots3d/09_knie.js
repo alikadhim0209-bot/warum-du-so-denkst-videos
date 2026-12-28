@@ -41,12 +41,12 @@ module.exports = (S0, T) => {
   // Zeiten im Kapitel (aus cli info): Stufe 2 bei 34.6, 3 bei 36.1, 4 bei 39.4, 5 bei 41.0, 6 bei 43.9, 7 bei 44.9, 8 bei 45.7, 9 bei 47.9, 10 bei 48.9
   const WEG = [[32.75, -1], [34.55, -2], [36.1, -3], [39.35, -4], [41.05, -5], [43.85, -6], [44.85, -7], [45.75, -8], [47.95, -9], [48.95, -10]];
   const stueck = (ab, name, u, vol) => S(ab, K, { ...fk(name), off: -.12 }, k => { k.weg(u); k.hand(1.3); G.platte(k, vol); G.herz(k, .62, .45); const t = G.tc(k), o = t - k.t, L = WEG.map(([a, s]) => [a - o, s]); G.fotos(k, G.dunkel(t, WEG)); let st = -1; for (const [a, s] of WEG) if (t >= a) st = s;
-    const auf = [[32, 'determined'], [36.6, 'worried'], [41.5, 'neutral'], [46.2, 'smile'], [49.5, 'curious']].map(([a, e]) => [Math.max(0, a - o), e]).filter((e, i, A) => i === A.length - 1 || A[i + 1][0] > 0); H.stufe(k, 'omaf', { lauf: L, ton: .55, leiter: 0, emo: auf, look: [[Math.max(0, 41 - o), 0, .4], [Math.max(.01, 46 - o), 0, .05]], lean: Math.max(0, 3 + st * .4), greif: { R: { welt: G.handlauf(t, WEG) } } }); });
+    const auf = [[32, 'determined'], [36.6, 'worried'], [41.5, 'g_leer'], [46.2, 'g_nett'], [49.5, 'curious']].map(([a, e]) => [Math.max(0, a - o), e]).filter((e, i, A) => i === A.length - 1 || A[i + 1][0] > 0); H.stufe(k, 'omaf', { lauf: L, ton: .55, leiter: 0, emo: auf, look: [[Math.max(0, 41 - o), 0, .4], [Math.max(.01, 46 - o), 0, .05]], lean: Math.max(0, 3 + st * .4), greif: { R: { welt: G.handlauf(t, WEG) } } }); });
   stueck([7, 'Kind', 2], 'weg1', [0, .5, 'lin'], .5);
   stueck(8, 'weg1', [.5, 1, 'lin'], .6);
   stueck(10, 'weg2', [0, .6, 'lin'], .72);
   stueck(12, 'weg2', [.6, 1, 'lin'], .85);
   stueck(14, 'weg3', [0, .8, 'lin'], 1);
   // 15 "Hoch?" Die letzte Stufe. Eine schoene, wache Frau von sechzig, die nicht weiss, wo sie ist. Sie sieht sich freundlich um. 0,8 s. Kein Witz, kein Klang ausser der Platte.
-  S(15, K, { ...fk('unten'), off: -.3 }, k => { k.weg([0, .8, 'lin']); k.hand(1.1); G.platte(k, 1); const e = k.le(15); A(k, 'omaf60', [0, 2.62, Z], { blick: [[0, 88], [e + .15, 88], [e + .8, 55]], arms: still, greif: { R: { welt: G.handlauf(60, WEG), k: [[0, 1], [e + .2, 1], [e + .65, 0]] } }, emo: [[0, 'curious'], [e + .1, 'confused'], [e + .6, 'smile']], look: [[0, 0, .1], [e, .7, -.1], [e + .45, -.6, -.1]], kopf: [[e, 0], [e + .35, 22], [e + .8, -10]] }); });
+  S(15, K, { ...fk('unten'), off: -.3 }, k => { k.weg([0, .8, 'lin']); k.hand(1.1); G.platte(k, 1); const e = k.le(15); A(k, 'omaf60', [0, 2.62, Z], { blick: [[0, 88], [e + .15, 88], [e + .8, 55]], arms: still, greif: { R: { welt: G.handlauf(60, WEG), k: [[0, 1], [e + .2, 1], [e + .65, 0]] } }, emo: [[0, 'curious'], [e + .1, 'confused'], [e + .6, 'g_nett']], look: [[0, 0, .1], [e, .7, -.1], [e + .45, -.6, -.1]], kopf: [[e, 0], [e + .35, 22], [e + .8, -10]] }); });
 };
