@@ -1,5 +1,5 @@
 """Setzt eine komplette Figur zusammen: Haut, Augen, Zaehne, Tuschestriche, Haare, Kleidung, Requisiten."""
-import numpy as np
+import re, numpy as np
 from mensch import *
 import mensch as m
 
@@ -296,6 +296,10 @@ class Figur:
             ex = V[gruppe('helper-l-eye' if sx > 0 else 'helper-r-eye')].mean(0); d = (V - ex)/(s.ks*1.); q = np.sqrt((d[:, 0]/.30)**2 + ((d[:, 1]+.05)/.22)**2 + (np.minimum(0, d[:, 2])/.5)**2)
             C = mix(C, f['ring'], np.clip(1.25 - q, 0, 1)*f['ringstark'])
             if f['wange']: q = np.linalg.norm((V0 - np.array([.48*sx, 6.95, 1.25]))/np.array([.22, .2, .3]), axis=1); C = mix(C, f['wange'], np.clip(1.4-q, 0, 1)*.6 if f['wangestark'] is None else np.exp(-(q*.75)**2)*f['wangestark'])
+        if f.get('rosig'):   # Nase, Ohren, Finger und Knoechel ganz leicht roetlicher, weich auslaufend (Staerke 0..1)
+            nm = s.names; wf = sum((s.W0[:, i] for i, x in enumerate(nm) if re.search(r'Hand(Thumb|Index|Middle|Ring|Pinky)', x)), np.zeros(n)); g_ = lambda c, r: np.exp(-(((V0 - np.array(c))/np.array(r))**2).sum(1))
+            ro = .75*g_((0, 6.95, 1.55), (.17, .15, .28)) + .55*np.clip(wf, 0, 1) + sum(.65*g_((.80*sx, 7.12, .55), (.17, .30, .35)) for sx in (1, -1))
+            C = mix(C, '#c9705c', np.clip(ro, 0, 1)*.30*f['rosig'])
         # Lippenrot genau auf den Lippen: oben Amorbogen, unten voller, spitz zu den Mundwinkeln; reicht innen bis zum Mundrand
         q = np.clip(1 - (V0[:, 0]/.285)**2, 0, 1); o = 6.612 + .088*q**.75 - .014*np.exp(-(V0[:, 0]/.035)**2); u = 6.600 - .086*q**.80; k = np.where(V0[:, 1] > 6.606, o - V0[:, 1], V0[:, 1] - u)
         C = mix(C, f['lippe'], np.clip(k/.016 + .6, 0, 1)*(q > 0)*(V0[:, 2] > 1.3))
