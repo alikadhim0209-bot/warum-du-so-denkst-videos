@@ -8,6 +8,8 @@ Kanal in Metricool: **Dunkle.Akte** (`blogId` 8356396), Zeitzone Europe/Berlin. 
 
 Der Nutzer wörtlich: „Bei langen Videos, weil TikTok und Insta und YouTube Shorts es nicht annehmen, machst du bitte das als teilig, also 3 Teile am besten immer. Dann schreibst du auch Teil 1, 2 und 3. YouTube lädt Longformat hoch mit Thumbnail, aber richtig Clickbait-Thumbnail und richtig geile Titel jedes Mal. Die gute Beschreibung, Tags und alles drum und dran. In der Beschreibung oben Tags, die wichtig sind, bei YouTube Longformat nur. TikTok: wenn das Video passt, 3 Teile plus ein komplettes Video.“ – „Diese Regeln bitte auch für die Zukunft merken, das machst du immer so.“
 
+> **Uhrzeiten (Ali über die Zentrale, 28.12., geht älteren Zeiten vor):** tagsüber in Minute :05 (10:05, 16:05), abends 21:55. Nie zwei Videos in derselben Minute. Schon Geplantes verschiebt Büro 3, wir nicht.
+
 ## Welcher Film kommt wohin
 | Film | TikTok | Instagram | YouTube |
 |---|---|---|---|
