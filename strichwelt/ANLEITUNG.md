@@ -91,6 +91,12 @@ Nur ElevenLabs. Geräusche zuerst in der gemeinsamen Sammlung suchen, `ton/samml
 - Einzelne Stellen neu rechnen: `werkzeug/stueck.sh FOLGE ZIELORDNER [quer] -- VON:BIS`, danach den Film neu zusammensetzen.
 - Tonspitze höchstens −1 dBTP, Geräusche nur aus `ton/sammlung.py` (ElevenLabs).
 
+## 11b. Welt bei Nacht und Regen (Tipp vom 28.12.2026, nur neue Videos)
+Nur, wo es zum Stil passt; die Strichmännchen bleiben, wie sie sind. Genaue Anleitung: Claude-AI `zentrale/welt3d.md`, Nr. 13 bis 16 und „Rezept Stadt bei Nacht“.
+- Häuser mit Details statt glatter Kästen, nachts immer ein paar Fenster und Schilder an.
+- Nebel mit Lichtkegeln unter Laternen, Regen als Streifen mit Spiegelung in Pfützen.
+- Feste Zufallszahl, damit nichts flackert. Höchstens drei Blitze in einer Sekunde.
+
 ## 12. Vor dem Abgeben prüfen
 1. `werkzeug/standbild_pruefen.sh FILM.mp4` meldet nichts, `python3 werkzeug/film_pruefen.py arbeit/…/bilder` ebenso.
 2. Bögen vom fertigen Film ansehen (alle 0,4 Sekunden ein Bild): Hände, Gesichter, Schilder, Untertitel.
