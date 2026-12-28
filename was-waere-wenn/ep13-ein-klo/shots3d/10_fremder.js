@@ -54,7 +54,7 @@ module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 31 }), { gl,
   // 4a Brandt kommt durch die Gasse, das Seil schleift hinter ihm her
   S(4, 'klomarkt_a', f('gasse'), k => { k.weg([0, .7, 'lin']); k.hand(4); const T4 = k.d + .1, s = mix(5.05, 5.05 - 1.28 * T4, clamp(k.t / T4)), p = H.seilpunkt(s), e = H.seilpunkt(5.05 - 1.28 * T4), an = H.seilpunkt(5.05), w = p[3] * Math.PI / 180, m = k.p3(p[0], p[1], 1).ppm, takt = Math.sin(k.t * 11);
     const L = [['papa', -.40, 4.15], ['jule', 1.98, 4.75], ['becker', 2.45, 4.35]].map(([n, x, y], i) => [x, y, () => A(k, n, [x, y], { zu: [p[0], p[1]], legs: 'muss', emo: ['worried', 'curious', 'smug', 'surprised'][i], arms: FAUST, ...(n === 'papa' ? HEB : n === 'jule' ? HEFT : {}) })]);
-    const q3 = (s2, h) => [p[0] - Math.cos(w) * s2 + .16, p[1] - Math.sin(w) * s2, h], boden = [q3(.05, 1.0), q3(.22, .45), q3(.55, .04)]; for (let i = 0; i < 6; i++) { const q = H.seilpunkt(s + .9 + i * .5), v = .12 * Math.sin((s + i * .5) * 2.1) * Math.min(1, i / 3); boden.push([q[0] + v, q[1], .04]); }
+    const q3 = (s2, h) => [p[0] - Math.cos(w) * s2 + .16, p[1] - Math.sin(w) * s2, h], boden = [q3(.05, 1.0), q3(.22, .45), q3(.55, .04)]; for (let i = 0; i < 8; i++) { const q = H.seilpunkt(s + .9 + i * .5), v = .26 * Math.sin((s + i * .5) * 2.4) * Math.min(1, i / 3); boden.push([q[0] + v, q[1], .04]); }
     L.push([p[0], p[1], () => { D.seil(k, boden, { dick: .085, durch: .02 }); const sch = k.p3(p[0], p[1] + .05, 1.13), sx = sch.x + m * .24; A(k, 'brandt', [[0, an[0], an[1]], [T4, e[0], e[1], 'lin']], { blick: p[3], legs: 'walk', arms: { L: [.12, .86, 'fist', 0, 'mid'], R: [.02, .30, 'fist', 0, 'front'] }, greif: { R: { px: [sx + m * .02, sch.y + m * .20] } }, lean: 7, emo: 'determined' }); rolle(k, sx, sch.y - m * .04, m, .05 * takt); }]);
     stadt(k, 90, L, { emo: 'curious', ab: 2.7, frei: [[.3, 4.9, .9], [.2, 3.0, 1.0]] });
     for (let i = 0; i < 4; i++) k.sfx('schritte_stein', .1 + i * .46, .5); k.sfx('stoff', .3, .5); });
@@ -100,7 +100,7 @@ module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 31 }), { gl,
 
   // 7 DU ruft und zeigt hoch
   S(7, 'klomarkt_a', f('dicht'), k => { const z = k.w('rieselt'); k.weg([.5, 1, 'lin']); k.hand(4); ritze(k); k.schaerfe(2.6, 4); stadt(k, 40, [], { ab: 3.6 }); papa(k, { zu: [1, 5], emo: 'awkward' }); H.bm(k, { blick: 20, look: [.6, .1], emo: 'annoyed' }); seilDa(k);
-    const r = H.du(k, { welt: [.0, 6.94], blick: [[0, 40], [.3, -15]], legs: 'muss', noblink: true, emo: [[0, 'worried'], [.08, 'scared']], arms: [[0, FAUST], [.05, { L: [-.06, .52, 'fist', 0, 'front'], R: [.35, -1.15, 'point', 0, 'front'] }]], look: [[0, .2, -.9], [.35, -.2, 0], [1.1, .3, -.8]], lean: [[0, 0], [.1, 4], [.35, -4]] }); sandDu(k, r, k.p3(0, 6.94, 1.2).ppm, -1.5); });
+    const r = H.du(k, { welt: [.0, 6.94], blick: [[0, 40], [.3, -15]], legs: 'muss', noblink: true, emo: [[0, 'worried'], [.08, 'scared']], arms: [[0, FAUST], [.05, { L: [-.06, .52, 'fist', 0, 'front'], R: [.68, -1.08, 'point', 0, 'front'] }]], look: [[0, .2, -.9], [.35, -.2, 0], [1.1, .3, -.8]], lean: [[0, 0], [.1, 4], [.35, -4]] }); sandDu(k, r, k.p3(0, 6.94, 1.2).ppm, -1.5); });
 
   // 8 Buergermeister sieht nicht hoch; das Seil liegt bereit
   S(8, 'klomarkt_a', f('weg'), k => { k.weg([.35, 1, 'lin']); k.hand(3); k.schaerfe(3.4, 6); stadt(k, 60, [], { ab: 5 }); papa(k, { zu: O.bm }); vorn(k, i => ({ zu: i % 2 ? [.4, 7.4] : O.bm, emo: ['strain', 'worried', 'curious'][i % 3] }));
