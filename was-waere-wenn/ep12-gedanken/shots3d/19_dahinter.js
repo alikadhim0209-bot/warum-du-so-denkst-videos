@@ -54,7 +54,7 @@ module.exports = (S, X) => {
   // ===== Z4 =====
   // 6 Koerper: Papa haengt mit schweren Armen da, atmet, sonst nichts · Haende: offen, leer · Gesicht: Schirm tief, Pflaster, Blick auf die eigenen Schuhe
   //   neu: Kamera faehrt an ihm hoch bis zur Muetze · Geraeusche: Grillen, ein Klavierton
-  S(4, 'festplatz_a', FA('a_riese'), k => { const m = k.w('Mütze'); k.weg([.94, 1, 'lin']); k.cam([[0, 960, 700, 1.38], [1.4, 960, 640, 1.4], [m + .3, 965, 330, 1.62], [k.d, 965, 318, 1.68, 'lin']]); k.hand(2); still(k, .4); k.sfx('klavier', .15, .4);
+  S(4, 'festplatz_a', FA('a_papa'), k => { const m = k.w('Mütze'); k.weg([[0, 0], [1.2, .1], [m + .4, .9], [k.d, 1, 'lin']]); k.hand(2); still(k, .4); k.sfx('klavier', .15, .4);
     FE.weiss(k, .36, { von: [960, 260] }); hin(k, { ...PAPA, arm: 0 }, o => FE.papabild(k, o)); du(k); jule(k, { blick: 62 }); FE.menge(k, { hoch: 1 }); staub(k, 24); });
   // 7 Koerper: das echte DU auf dem Hocker, Schultern hoch · Gesicht: sieht nur die Gesichter unten, versteht nicht, Laecheln ist weg; dreht sich NICHT um
   //   neu: weisses Licht im Haar · Geraeusche: Atem
