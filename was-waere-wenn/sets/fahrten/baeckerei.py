@@ -63,3 +63,6 @@ if ANSICHT == 'a' and sys.argv[sys.argv.index('--fahrt') + 1][:2] == 'sc':
 # ---------- Folge 15, Kapitel 02 (Teil D): Pilot backt, steht hinter der Theke (1.75, 1.5) ----------
 if ANSICHT == 'a':
     L('d_teig', ((.85, -1.6, 1.62), (1.7, 1.5, 1.62), 26), ((1.2, -1.3, 1.6), (1.72, 1.5, 1.64), 26))   # Pilot auf Tritt z .26
+# ---------- Folge 16, Kapitel 08 (Teil G): Papa sucht den Abholzettel ----------
+if ANSICHT == 'a':
+    L('g_papa', ((-1.7, -2.2, 1.5), (-.45, .3, 1.15), 27), ((-1.35, -2.15, 1.46), (-.42, .3, 1.18), 27))

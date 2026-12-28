@@ -34,3 +34,8 @@ _F('d_karte', *zug((-3.38, -.12, 1.34), (-2.74, 1.7, 1.18), (-3.3, .3, 1.3), (-2
 if ANSICHT == 't':
     # a_kuehl: Blick aus dem Kuehlschrank in die Kueche (das Kuehlschrankinnere malt die Engine)
     _F('a_kuehl', *zug((-2.95, 1.5, 1.3), (-.2, -1.6, 1.05), (-2.9, 1.42, 1.28), (.1, -1.6, 1.05), 24, 2), puppen=[P(DU, -2.1, .55)])
+# ---------- Folge 16, Kapitel 04 schild ----------
+if ANSICHT == 't':
+    # k04_du: DU am Tisch, der Kalender steht vor ihm; k04_blatt: ueber die Schulter auf das Blatt (nur Tischplatte, das Blatt malt die Engine)
+    _F('k04_du', *zug((1.0, -.9, 1.3), (2.36, .56, 1.06), (1.13, -.77, 1.25), (2.38, .56, 1.1), 26, 2), puppen=[P(DU, 2.66, .6)])
+    _F('k04_blatt', ((2.78, .46, 1.22), (2.25, .55, .745), 31), ((2.72, .48, 1.16), (2.26, .55, .745), 31), puppen=[])
