@@ -1,0 +1,559 @@
+{
+ "total": 553.87,
+ "sfx": [
+  {
+   "name": "r_drescher",
+   "t": 417.69,
+   "vol": 0.7,
+   "dauer": 2.5,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "bremsen",
+   "t": 418.31,
+   "vol": 0.9,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "mais_brechen",
+   "t": 417.69,
+   "vol": 0.45,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "luftbremse",
+   "t": 419.68,
+   "vol": 0.5,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "sand_schuettet",
+   "t": 418.61,
+   "vol": 0.7,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "birnen_klirren",
+   "t": 419.73,
+   "vol": 0.3,
+   "id": "hochgucken#1"
+  },
+  {
+   "name": "r_drescher",
+   "t": 420.19,
+   "vol": 0.4,
+   "dauer": 1.3400000000000318,
+   "id": "hochgucken#2"
+  },
+  {
+   "name": "mais_rascheln",
+   "t": 420.19,
+   "vol": 0.4,
+   "id": "hochgucken#2"
+  },
+  {
+   "name": "atem",
+   "t": 420.94,
+   "vol": 0.5,
+   "id": "hochgucken#2"
+  },
+  {
+   "name": "r_drescher",
+   "t": 421.53000000000003,
+   "vol": 0.3,
+   "dauer": 3.8799999999999386,
+   "id": "hochgucken#3"
+  },
+  {
+   "name": "massband",
+   "t": 422.52,
+   "vol": 0.7,
+   "id": "hochgucken#3"
+  },
+  {
+   "name": "flap",
+   "t": 423.90999999999997,
+   "vol": 0.2,
+   "id": "hochgucken#3"
+  },
+  {
+   "name": "motor_aus",
+   "t": 425.40999999999997,
+   "vol": 0.9,
+   "id": "hochgucken#4"
+  },
+  {
+   "name": "zisch",
+   "t": 426.12,
+   "vol": 0.25,
+   "id": "hochgucken#4"
+  },
+  {
+   "name": "kabinentuer",
+   "t": 426.74,
+   "vol": 0.5,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "stange",
+   "t": 427.04,
+   "vol": 0.35,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "landung",
+   "t": 428.46134568754724,
+   "vol": 0.6,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "rad_quietscht",
+   "t": 429.8,
+   "vol": 0.25,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "hall_schlag",
+   "t": 430.15999999999997,
+   "vol": 0.45,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "topf",
+   "t": 430.21,
+   "vol": 0.5,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "stoff",
+   "t": 430.63,
+   "vol": 0.4,
+   "id": "hochgucken#5"
+  },
+  {
+   "name": "schritte_gras",
+   "t": 431.26,
+   "vol": 0.6,
+   "dauer": 0.85,
+   "id": "hochgucken#6"
+  },
+  {
+   "name": "atem",
+   "t": 432.26,
+   "vol": 0.6,
+   "id": "hochgucken#6"
+  },
+  {
+   "name": "stoff",
+   "t": 433.53000000000003,
+   "vol": 0.6,
+   "id": "hochgucken#7"
+  },
+  {
+   "name": "schuh_gras",
+   "t": 433.93,
+   "vol": 0.5,
+   "id": "hochgucken#7"
+  },
+  {
+   "name": "atem",
+   "t": 436.6,
+   "vol": 0.35,
+   "id": "hochgucken#9"
+  },
+  {
+   "name": "stoff",
+   "t": 436.81,
+   "vol": 0.3,
+   "id": "hochgucken#10"
+  },
+  {
+   "name": "stoff",
+   "t": 439.81,
+   "vol": 0.3,
+   "id": "hochgucken#11"
+  },
+  {
+   "name": "atem",
+   "t": 445.61,
+   "vol": 0.35,
+   "id": "hochgucken#14"
+  },
+  {
+   "name": "schlucken",
+   "t": 453.08,
+   "vol": 0.3,
+   "id": "hochgucken#17"
+  },
+  {
+   "name": "stoff_1",
+   "t": 461.25,
+   "vol": 0.22,
+   "id": "hochgucken#22"
+  },
+  {
+   "name": "stoff_3",
+   "t": 463.4,
+   "vol": 0.3,
+   "id": "hochgucken#22"
+  },
+  {
+   "name": "leuchten",
+   "t": 466.35,
+   "vol": 0.4,
+   "id": "hochgucken#23"
+  },
+  {
+   "name": "papier_1",
+   "t": 472.19,
+   "vol": 0.22,
+   "id": "hochgucken#25"
+  },
+  {
+   "name": "atem",
+   "t": 509.27,
+   "vol": 0.35,
+   "id": "sommersprossen#2"
+  },
+  {
+   "name": "stoff",
+   "t": 510.79,
+   "vol": 0.7,
+   "id": "sommersprossen#3"
+  },
+  {
+   "name": "landung",
+   "t": 511.74,
+   "vol": 0.5,
+   "id": "sommersprossen#3"
+  },
+  {
+   "name": "stoehnen",
+   "t": 511.24,
+   "vol": 0.35,
+   "id": "sommersprossen#3"
+  },
+  {
+   "name": "schlucken",
+   "t": 516.4900000000001,
+   "vol": 0.25,
+   "id": "sommersprossen#5"
+  },
+  {
+   "name": "stoff",
+   "t": 522.86,
+   "vol": 0.45,
+   "id": "sommersprossen#8"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 524.82,
+   "vol": 0.5,
+   "id": "sommersprossen#9"
+  },
+  {
+   "name": "plopp",
+   "t": 527.4200000000001,
+   "vol": 0.3,
+   "id": "sommersprossen#10"
+  },
+  {
+   "name": "plopp",
+   "t": 528.77,
+   "vol": 0.3,
+   "id": "sommersprossen#10"
+  },
+  {
+   "name": "lichtschalter",
+   "t": 530.51,
+   "vol": 0.35,
+   "id": "sommersprossen#10"
+  },
+  {
+   "name": "tropfen",
+   "t": 535.44,
+   "vol": 0.6,
+   "id": "sommersprossen#13"
+  },
+  {
+   "name": "tropfen",
+   "t": 536.1400000000001,
+   "vol": 0.4,
+   "id": "sommersprossen#13"
+  },
+  {
+   "name": "lachen_1",
+   "t": 534.84,
+   "vol": 0.22,
+   "id": "sommersprossen#13"
+  }
+ ],
+ "mood": [],
+ "freeze": [],
+ "shots": [
+  [
+   "hochgucken#1",
+   417.69,
+   2.5,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#2",
+   420.19,
+   1.34,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#3",
+   421.53,
+   3.88,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#4",
+   425.41,
+   1.33,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#5",
+   426.74,
+   4.52,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#6",
+   431.26,
+   2.17,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#7",
+   433.43,
+   1.19,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#8",
+   434.62,
+   1.08,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#9",
+   435.7,
+   0.96,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#10",
+   436.66,
+   0.72,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#11",
+   437.38,
+   2.84,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#12",
+   440.22,
+   0.67,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#13",
+   440.89,
+   3.62,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#14",
+   444.51,
+   3.07,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#15",
+   447.58,
+   2.63,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#16",
+   450.21,
+   1.72,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#17",
+   451.93,
+   1.54,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#18",
+   453.47,
+   2.55,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#19",
+   456.02,
+   1.66,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#20",
+   457.68,
+   1.52,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#21",
+   459.2,
+   1.8,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#22",
+   461,
+   4.85,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#23",
+   465.85,
+   3.48,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#24",
+   469.33,
+   2.18,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#25",
+   471.51,
+   2.1,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#26",
+   473.61,
+   2.51,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#27",
+   476.12,
+   2.06,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#28",
+   478.18,
+   2.3,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#29",
+   480.48,
+   1.47,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#30",
+   481.95,
+   1.54,
+   "maisnacht_a"
+  ],
+  [
+   "hochgucken#31",
+   483.49,
+   2,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#1",
+   506.34,
+   1.98,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#2",
+   508.32,
+   2.17,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#3",
+   510.49,
+   2.01,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#4",
+   512.5,
+   2.39,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#5",
+   514.89,
+   2.88,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#6",
+   517.77,
+   1.99,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#7",
+   519.76,
+   2.1,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#8",
+   521.86,
+   1.76,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#9",
+   523.62,
+   3.4,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#10",
+   527.02,
+   4.19,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#11",
+   531.21,
+   1.31,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#12",
+   532.52,
+   1.77,
+   "maisnacht_a"
+  ],
+  [
+   "sommersprossen#13",
+   534.29,
+   3.06,
+   "maisnacht_a"
+  ]
+ ]
+}
