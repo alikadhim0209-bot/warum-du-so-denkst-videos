@@ -18,3 +18,17 @@
 | Prüfer mit frischen Augen | ein grober Fehler: Laufszene 4:19 klötzchenhaft. Ursache: Datei zu eng gepackt. Behoben, in zwei Durchgängen neu gepackt |
 
 **Kapitel:** stehen in `halbpapa-texte.md`.
+
+## Nachtrag: neue Regeln 63 bis 90
+
+| Nr. | Ergebnis |
+|---|---|
+| 71, 89 Handy aufheben | war falsch bei 3:25 (Handy klebte an gespreizten Fingern, alles in 0,3 s). Neu gerechnet: Hand hin, zugreifen, heben |
+| 85 Sätze ganz, Stille nie tot | Stille kommt überall nach dem Satz. Sie war ganz tot, jetzt leiser Raumton darunter |
+| 67 tiefe Monsterstimme | Ausnahme: Das Wesen macht Papas Stimme nach, davon lebt die Geschichte |
+| 66 Hand auf Schulter | Arm geht vor der Lehne herum, nicht durch den Sitz |
+| 74 Grund, 75 Telefon, 83 Wendungen | erfüllt: jede Wendung wird gesprochen, beide halten ein Telefon |
+| 84 Kissen | Kopf liegt obenauf; das Kissen drückt sich kaum sichtbar ein |
+| 68 Licht aus und an | **nicht umgesetzt**, wäre neue Handlung und neuer Ton |
+| 69 Häuser | **nicht umgebaut**, Häuser sind verschieden, aber ohne Erker und Gauben |
+| übrige | kommen nicht vor oder in den Bögen nichts Falsches gesehen |
