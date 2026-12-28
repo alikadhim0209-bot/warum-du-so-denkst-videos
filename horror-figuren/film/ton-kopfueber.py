@@ -103,6 +103,8 @@ kl_ = norm(filt(ab_('faust_tuer_1', .5), 120, 9000)); vm = k('viele_muender_schr
 schreck(T1, ['schreck_schlag_1', kl_, 'geigen_reissen_1', 'schrei_verzerrt_2', kq], .84, .55, .9, [.7, 1.5, 1, 1, .8])
 schreck(T2, ['schreck_schlag_2', 'stromausfall_1', 'geigen_reissen_2', 'schrei_verzerrt_1', 'knochen_brechen_1'], .90, .60, .8, [.7, 1, 1, 1.2, .8])
 schreck(T3, ['schreck_schlag_2', kl_, vm, sh, 'schrei_verzerrt_1', 'geigen_reissen_1', 'schrei_verzerrt_2', 'knochen_brechen_2'], 1., 1.50, .9, [.7, 1.6, 1.3, 1, 1, 1, .8, 1])
+# Lorenz schreit, waehrend er hochgezogen wird: Mund geht mit dem Licht auf, der Schrei bricht mit dem Verschwinden ab
+WEG2 = min(q for q in SC if q > T2 + .5); mu = k('mann_schreit_1'); SCHREI = T2 + .16; mu = rand(filt(mu[int(.24*SR):int((.24 + WEG2 - SCHREI)*SR)], 90, 9000), .03, .07); leg(sch, SCHREI, hall(mu, .28, 3200, .08)[:len(mu)]*np.interp(np.arange(len(mu)), [len(mu) - int(.06*SR), len(mu)], [1, 0]), .60)
 teppich(wes, rms(filt(vm, 150, 3500)), T3 + 1.7, D - .02, [(T3 + 1.7, 1), (D, .7)], .022, 1.0, 0, .4, .12)
 for t, n in ((T1, 'Es klatscht an die Scheibe'), (T2, 'Das Licht geht aus'), (T3, 'Sie kleben an der Frontscheibe')): EV.append([round(t, 3), n])
 # ---- Stimmen: wer nicht im Bild ist, kommt aus dem Telefon oder dem Funk
