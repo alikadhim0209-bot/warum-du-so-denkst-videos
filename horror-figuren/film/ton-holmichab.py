@@ -104,7 +104,7 @@ tr(a('RENN', 1.80), hall(k('riegel_1'), .3, 3000, .12), .20, 'Riegel auf', pruef
 for q in (.1, .85, 1.5): tr(a('RUCK', q), hall(st('faust_tuer_1', 0, .5, .002, .2), .4, 2200, .2), .34, 'Tuer ruckt', pruef=False); leg(fx, a('RUCK', q + .05), norm(st('klinke_ruettelt', .1, .7, .01, .15)), .17)
 leg(fx, a('E33', -.2), st('auto_innen', 1, 3.4, .6, .9), .10); leg(fx, a('E33', 1.2), vib[:int(.5*SR)], .11)
 # Kombi
-tr(a('EIN3', 1.52), k('taxi_autotuer_zu'), .30, 'Autotuer zu'); leg(fx, a('EIN3', 2.0), k('taxi_gurt_zieht'), .10); tr(a('EIN3', 2.8), k('taxi_gurt_klickt'), .16, 'Gurt klickt', pruef=False)
+tr(a('RENN', 5.15), k('klinke_1'), .24, 'Er stoesst die Tuer auf', pruef=False); tr(a('EIN3', 1.52), k('taxi_autotuer_zu'), .30, 'Autotuer zu'); leg(fx, a('EIN3', 2.0), k('taxi_gurt_zieht'), .10); tr(a('EIN3', 2.8), k('taxi_gurt_klickt'), .16, 'Gurt klickt', pruef=False)
 leg(fx, a('E34', -.1), st('motor_start_2', 1.6, 4.4, .2, .6), .12); leg(fx, a('P6', -3.2), filt(st('motor_start_2', 1.6, 4.4, .4, .7), 60, 1800), .07, -.3); tr(a('P6', -.40), k('autotuer_1'), .12, 'Papas Autotuer', -.3, pruef=False); leg(fx, a('E36', -.35), vib[:int(.5*SR)], .10)
 for i in range(5): leg(fx, w('E37', 9) + .3*i, norm(filt(st('knochen_brechen_2', .3*i, .3*i + .28, .01, .08), 300, 6000)), .07)
 leg(fx, a('K12', -.6), norm(filt(st('knochen_brechen_1', 0, 2.8, .05, .5), 200, 6000)), .16); [tr(a('TIPP', q), norm(filt(st('stoff', .3, .5, .002, .1), 100, 2500)), .08, 'tippt auf den Bommel', pruef=False) for q in (.70, 1.2)]
