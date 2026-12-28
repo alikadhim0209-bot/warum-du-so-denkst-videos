@@ -1,0 +1,209 @@
+{
+"total": 553.87,
+"sfx": [
+{
+"name": "stille",
+"t": 131.4,
+"vol": 1,
+"dauer": 3.6,
+"id": "musik#0"
+},
+{
+"name": "stille",
+"t": 243.1,
+"vol": 1,
+"dauer": 1.0,
+"id": "musik#0"
+},
+{
+"name": "stille",
+"t": 261.8,
+"vol": 1,
+"dauer": 2.2,
+"id": "musik#0"
+},
+{
+"name": "stille",
+"t": 268.1,
+"vol": 1,
+"dauer": 2.4,
+"id": "musik#0"
+},
+{
+"name": "stille",
+"t": 290.5,
+"vol": 1,
+"dauer": 3.0,
+"id": "musik#0"
+}
+],
+"mood": [
+[
+0,
+"m_spannung",
+"musik#0"
+],
+[
+66.0,
+"m_verspielt",
+"musik#0"
+],
+[
+89.4,
+"m_spannung",
+"musik#0"
+],
+[
+95.5,
+"m_verspielt2",
+"musik#0"
+],
+[
+110.3,
+"m_spannung",
+"musik#0"
+],
+[
+117.6,
+"m_ukulele",
+"musik#0"
+],
+[
+136.6,
+"m_spannung",
+"musik#0"
+],
+[
+144.3,
+"m_schleich",
+"musik#0"
+],
+[
+164.9,
+"m_spannung2",
+"musik#0"
+],
+[
+171.1,
+"m_schleich",
+"musik#0"
+],
+[
+183.7,
+"m_spannung",
+"musik#0"
+],
+[
+209.6,
+"m_verspielt",
+"musik#0"
+],
+[
+227.9,
+"m_ukulele",
+"musik#0"
+],
+[
+246.4,
+"m_spannung",
+"musik#0"
+],
+[
+253.3,
+"m_warm",
+"musik#0"
+],
+[
+273.2,
+"keine",
+"musik#0"
+],
+[
+293.9,
+"m_spannung2",
+"musik#0"
+],
+[
+297.6,
+"m_klang",
+"musik#0"
+],
+[
+318.2,
+"keine",
+"musik#0"
+],
+[
+320.6,
+"m_spannung2",
+"musik#0"
+],
+[
+325.2,
+"keine",
+"musik#0"
+],
+[
+338.6,
+"m_traurig",
+"musik#0"
+],
+[
+354.6,
+"m_spannung2",
+"musik#0"
+],
+[
+388.6,
+"keine",
+"musik#0"
+],
+[
+393.8,
+"m_spannung2",
+"musik#0"
+],
+[
+414.6,
+"keine",
+"musik#0"
+],
+[
+464.9,
+"m_klang",
+"musik#0"
+],
+[
+474.2,
+"keine",
+"musik#0"
+],
+[
+485.4,
+"m_warm2",
+"musik#0"
+],
+[
+504.2,
+"keine",
+"musik#0"
+],
+[
+509.9,
+"m_warm",
+"musik#0"
+],
+[
+531.4,
+"keine",
+"musik#0"
+],
+[
+537.2,
+"m_warm2",
+"musik#0"
+]
+],
+"freeze": [],
+"shots": []
+}
