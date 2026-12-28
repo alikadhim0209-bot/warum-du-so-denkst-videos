@@ -9,7 +9,7 @@ module.exports = (S, T) => {
   //   neu: jede halbe Sekunde ein neues Alter, auf dem Absatz achtzehn · Geraeusche: acht Toene, immer einen halben hoeher · 3D: Kamera laeuft rueckwaerts vor DU her
   S(1, FL, fa('f_renn'), k => { k.mood('m_schleich'); k.sfx('r_flur', 0, .25, { dauer: k.d }); k.hand(4, 1.2); k.schaerfe(2.4, 4);
     k.weg([[0, .07], ...RENN.slice(1).map(([t, s]) => [t + .2, s / 8, 'lin'])]);
-    H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', lauf: RENN, blick: -90, arms: 'walk', emo: [[0, 'happy'], [.9, 'joy'], [2.0, 'happy'], [4.15, 'smug']], look: [[0, 0, -.2], [4.2, 0, .1]] }); });
+    H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', sprung: 1.5, lauf: RENN, blick: -90, arms: 'walk', emo: [[0, 'happy'], [.9, 'joy'], [2.0, 'happy'], [4.15, 'smug']], look: [[0, 0, -.2], [4.2, 0, .1]] }); });
 
   // 2 Koerper: Mama kommt mit dem Korb an die Treppe, legt den Kopf zurueck · Haende: Korb fest an beiden Seiten · Gesicht: muede, hoeflich
   S(2, FL, fa('f_unten'), k => { k.weg([0, .5, 'lin']); k.hand(3); k.sfx('schritte_flur', .1, .4); k.sfx('schritte_flur', .5, .35);
@@ -28,17 +28,23 @@ module.exports = (S, T) => {
 
   // 6 Koerper: DU sitzt auf dem Handlauf und rutscht hinunter, mit jeder Stufe juenger und kleiner, landet auf beiden Fuessen · Haende: hoch in der Luft · Gesicht: Freude
   //   Geraeusche: Toene abwaerts, Landung
-  S(5, FL, fa('f_rutsch'), k => { k.weg([[0, .02], [1.75, .85, 'io'], [3.7, 1]]); k.hand(3.5); const t0 = .25, t1 = 1.55, u = Math.pow(T.clamp((k.wt - t0) / (t1 - t0)), 1.5), s = 8 * (1 - u), n = Math.min(8, Math.ceil(s)), tn = t0 + (t1 - t0) * Math.pow((8 - n) / 8, 1 / 1.5), F = H.FEDER(k.wt - tn, .4), alt = n === 8 ? 18 : H.alter('du', n + 1) + (H.alter('du', n) - H.alter('du', n + 1)) * F.a;
-    for (let i = 7; i >= 0; i--) k.sfx('juenger', t0 + (t1 - t0) * Math.pow((8 - i) / 8, 1 / 1.5), .5, { halbton: i - 7 });
-    k.sfx('stoff', t0, .4); k.sfx('landung', t1 + .24, .6); k.shake(t1 + .24, .2, 6);
-    const y = -3.6 - .28 * (s - .5), z = .18 * s + .84, nm = 'du' + Math.round(alt * 50) / 50, sp = k.sprung(t1, [.5, -3.46, .84], [.35, -2.85, 0], .05);
-    if (k.wt < t1) A(k, nm, [.53, y, z], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5 });
-    else A(k, 'du', sp.welt, { blick: [[0, 90], [sp.t1 + .4, 90], [sp.t1 + 1, -40]], legs: [[0, 'jump'], [sp.t1, 'landen'], [sp.t1 + .35, 'stand']], arms: [[0, 'cheer'], [sp.t1 + .3, 'hips']], emo: [[0, 'joy'], [sp.t1 + .6, 'smile']] }); });
+  //   zwei Kameras: 6a vom Absatz (er kommt auf uns zu), 6b im Flur, sobald er unter der Decke hervorrutscht. Die Bewegung laeuft ueber den Schnitt weiter
+  const rutsch = (k, o = {}) => { const t = k.wt - k.l(5) + .12, da = t - k.wt, t0 = .2, t1 = 1.75, u = Math.pow(T.clamp((t - t0) / (t1 - t0)), 1.6), s = 8 * (1 - u), n = Math.min(8, Math.ceil(s)), zeit = m => t0 + (t1 - t0) * Math.pow((8 - m) / 8, 1 / 1.6), F = H.FEDER(t - zeit(n), .4), alt = n === 8 ? 18 : H.alter('du', n + 1) + (H.alter('du', n) - H.alter('du', n + 1)) * F.a;
+    const y = -3.6 - .28 * (s - .5), z = .18 * s + .84, sp = k.sprung(t1 - da, [.5, -3.46, .84], [.35, -2.85, 0], .05), e = sp.t1;
+    for (let i = 7; i >= 0; i--) if (zeit(i) - da >= 0 && zeit(i) - da < k.d) k.sfx('juenger', zeit(i) - da, .5, { halbton: i - 7 });
+    if (t < t1) A(k, 'du' + Math.round(alt * 50) / 50, [.53, y, z], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5, ...o });
+    else A(k, 'du', sp.welt, { blick: [[0, 90], [e + .4, 90], [e + 1, 58]], legs: [[0, 'jump'], [e, 'landen'], [e + .35, 'stand']], arms: [[0, 'cheer'], [e + .3, 'hips']], emo: [[0, 'joy'], [e + .6, 'smile'], [e + 1.3, 'happy']] }); return e; };
+  S(5, FL, fa('f_oben'), k => { k.weg([.2, .1, 'lin']); k.hand(4); k.sfx('stoff', .15, .4); rutsch(k, { tiefe: -1.6 }); });
+  S([5, 'runter'], FL, fa('f_rutsch'), k => { k.weg([[0, .5], [.75, .92, 'io'], [2.6, 1]]); k.hand(3.5); const e = rutsch(k); k.sfx('landung', e, .6); k.shake(e, .2, 6); });
 
-  // 7 Schnitt durch das Haus: DU geht eine hoch (aelter), zurueck, dann eine runter (juenger). Kreidezahlen leuchten
-  S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); const h = k.w('hoch'), a = k.w('runter');
-    H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 0], [h, 1], [h + 1.0, 0]], blick: -90, emo: 'curious', ...(k.wt > a - .9 ? { alpha: 0 } : {}) });
-    if (k.wt > a - .9) H.stufe(k, 'du', { treppe: 'keller', vor: [a - .9 - 1.6, 0, -3.3, 0], lauf: [[a - .1, 0], [a + .35, -1]], stil: 'geht', emo: 'happy' }); });
+  // 7a Schnitt durch das ganze Haus (Ausschnitt wie in 04, 07, 11): DU steht klein im Flur, winkt
+  const imFlur = (k, o) => A(k, 'du', [0, -3.0], { blick: 0, ...o });
+  S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); imFlur(k, { emo: 'happy', arms: [[0, 'down'], [.3, 'wave'], [1.4, 'down']] }); });
+  // 7b naeher: eine Stufe hoch (aelter), zurueck, dann eine runter (juenger). Die Kreidezahl leuchtet
+  S([6, 'Eine'], 'e16_haus_s', { fahrt: 'e16_haus_s_f_flur' }, k => { k.weg([0, .8, 'lin']); k.hand(1.5); const h = k.w('hoch'), r = k.w('runter');
+    if (k.wt < h + 1.05) H.stufe(k, 'du', { tiefe: -.95, treppe: 'haus', vor: [0, 0, -3.0, 0], lauf: [[h - .35, 0], [h, 1], [h + .75, 0]], emo: [[0, 'curious'], [h + .1, 'surprised'], [h + .8, 'happy']] });
+    else H.stufe(k, 'du', { tiefe: -.95, treppe: 'keller', vor: [h + 1.05, 0, -3.32, 0], lauf: [[r + .1, 0], [r + .55, -1]], stil: 'geht', kreide: 0, emo: [[0, 'happy'], [r + .65, 'joy']] });
+    H.zahl(k, 1, r + .55); });
 
   // 8 Alle draengen zur Kellertuer, nur Oma sitzt und strickt
   S(7, FL, fa('tot'), k => { k.weg([0, 1, 'sanft']); k.hand(3); const n = k.w('Nur');
