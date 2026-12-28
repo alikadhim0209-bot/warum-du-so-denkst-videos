@@ -1,5 +1,5 @@
 """Folge 16, Hauptkulisse: Flur im Erdgeschoss, Haustreppe, obere Stockwerke, Dach und der Schnitt durch das ganze Haus. Masse, Anker, Fahrten: sets/E16.md
-Ansichten (--view): t Flur Alltag (Sonne) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
+Ansichten (--view): t Flur Alltag (Sonne) | r wie t, Rueckblick vor sieben Jahren (nur zwei Fotos) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
                     s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand
 Schwelle der Kellertuer (0, 0, 0). Haustreppe in einer Linie mit der Kellertreppe: Stufe k auf z .18 k, Vorderkante y -3.6 - (k-1) .28; Stufe 8 = Absatz."""
 import os, sys
@@ -11,6 +11,7 @@ import e11_bhilfe
 XL, XR, YV, HF, ST = -1.9, 2.3, -6.8, 2.7, 2.88                     # Flur links, rechts, Stirnwand, Deckenhoehe, Stockwerk
 SY, SR, SH, SB = -3.6, .28, .18, .55                                # Haustreppe: Fuss, Auftritt, Steigung, halbe Breite
 YA, ZA, X2 = SY - 7 * SR, 8 * SH, -1.2                              # Absatz: Vorderkante y -5.56, z 1.44; zweiter Lauf Mitte x -1.2
+RUECK = False
 RW, HELL, STU, STU2 = '#a5602c', '#fff3dc', '#c98746', '#fff0d2'
 
 
@@ -421,7 +422,7 @@ def rohbau(v):
         bruestung(X2 - SB, X2 + SB, SY + .1, SY + .1, ST) if False else None
         kiste(0, YV / 2 - .5, ST * 2 - .1, 6, 8, .1, mat('#fbeed3', .9), 0).visible_shadow = False
     kellertuer()
-    kellertreppe()
+    kellertreppe(bilder=(2, 3) if RUECK else True)                 # im Rueckblick (09) haengen Fahrrad und Schultag noch nicht
     with grp('kellerblick'):                                         # was man von oben sieht: Kellerboden, Waende; der echte Keller ist e16_keller
         kiste(0, 4.2, KZ - .1, 5.6, 3.6, .1, mat('#d9cdb8', .6, noise=.1), 0); kiste(0, 6.0, KZ, 5.6, .1, 2.2, mat('#cbb492', .9, noise=.1), 0)
         for s in (-1, 1):
@@ -526,14 +527,15 @@ for k_ in range(1, 11):
 
 if __name__ == '__main__' or '--view' in sys.argv:
     VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else None
-    for v in ('t', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf'):
+    for v in ('t', 'r', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf'):
         if VIEW and v != VIEW:
             continue
         G.clear(); LOCH.clear()
         reset(16); fein()
         bpy.context.scene.cycles.max_bounces = 6
-        if v in 'tvf':
-            flur(v)
+        RUECK = v == 'r'
+        if v in 'rtvf':
+            flur('t' if RUECK else v)
             camera((.9, -3.5, 1.5), (-.1, 0, 1.05), 25)
             render('e16_haus', v, ANK, exposure=.0)
         elif v in ('h1', 'h2', 'h3', 'd'):

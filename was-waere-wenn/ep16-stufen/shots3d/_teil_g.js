@@ -56,12 +56,13 @@ const KF = (k, v) => Array.isArray(v) && Array.isArray(v[0]) ? k.wkf(v) : v;
     return lauf ? H.stufe(k, wer.replace(/[\d.]+$/, ''), { lauf, ...gem }) : A(k, wer, o.welt, gem); };
 
   // ---------- DU mit vier im Schlafanzug ----------
-  G.PYJAMA = { _du: 0, koerperteil: undefined, short: undefined, hosenbein: undefined, unterhose: undefined, schulter: undefined, outfit: 'tshirt', pattern: 'stripes', top: '#7fb0dc', top2: '#eaf4ff', sleeve: '#7fb0dc', pants: '#7fb0dc', schuhe: 0 };
+  G.PYJAMA = { _du: 0, koerperteil: undefined, short: undefined, hosenbein: undefined, unterhose: undefined, schulter: undefined, outfit: 'tshirt', pattern: 'stripes', top: '#7fb0dc', top2: '#eaf4ff', sleeve: '#7fb0dc', pants: '#7fb0dc', schuh: C.TEILE.FUSS, schuhS: 1 };
+  Object.assign(T.EMO, { g_zu: { eyes: 'closed', brow: [8, 26], mouth: 'frown' }, g_sammelt: { eyes: 'closed', brow: [2, 6], mouth: 'flat' }, g_ruhe: { eyes: 'closed', brow: [8, 12], mouth: 'smile' } });
   // Kinderbett (e11_klein zimmer/zimmern, Fahrt g_bett, Blick nach -x): DU liegt, Kopf rechts, Decke; Oma sitzt davor auf dem Boden und haelt die Hand
   G.kinderbett = (k, o = {}) => { k.actor('du4', { welt: [-1.72, -1.36, .16], ruhig: true, rot: 90, dreh: -30, arms: { L: [.1, .8, 'relax'], R: [.1, .8, 'relax'] }, legs: 'stand', schatten: 0, dick: 3, tiefe: -.2, weit: 2.4, sp: G.PYJAMA, emo: o.emo, traenen: o.traenen, noblink: o.emo === 'sleep' ? 1 : undefined });
     const at = Math.sin(k.wt * 1.6) * .008, L = []; for (let i = 0; i <= 14; i++) { const v = i / 14, y = -2.45 + v * 1.12; L.push(k.p3(-1.55, y, .70 + (.13 + at) * Math.sin(Math.PI * clamp(v * .95)) ** .6 + .012 * Math.sin(v * 17))); } const U = []; for (let i = 14; i >= 0; i--) U.push(k.p3(-1.22, -2.45 + i / 14 * 1.12, .40 + .012 * Math.sin(i * 1.3)));
     k.draw(c => { const f = p => { L.concat(U).forEach((q, i) => i ? p.lineTo(q.x, q.y) : p.moveTo(q.x, q.y)); p.closePath(); }; shape(c, f, '#e2a33f', { lw: 8, shW: 30 }); c.save(); c.beginPath(); f(c); c.clip(); for (let i = 2; i < 14; i += 3) line(c, [[L[i].x, L[i].y], [U[14 - i].x, U[14 - i].y]], 5, 'rgba(120,58,10,.3)'); c.restore(); });
-    k.actor('oma63', { welt: [-.82, -1.5, 0], ruhig: true, blick: [[0, 150], [1, 146]], legs: 'sitfloor', emo: o.oma, look: [.2, -.1], arms: { L: [.2, .6, 'relax', 0, 'front'], R: [.3, .3, 'flach', 0, 'front'] }, greif: { R: [-1.24, -1.22, .66] } }); };
+    k.actor('oma63', { welt: [-.92, -2.02, 0], ruhig: true, blick: 78, kopf: 12, legs: 'sitfloor', emo: o.oma, look: [.5, .1], arms: { L: [.2, .6, 'relax', 0, 'front'], R: [.3, .3, 'flach', 0, 'front'] }, greif: { L: [-1.18, -1.38, .7] } }); };
 
   // ---------- Schnitt durch das Haus ---------- Kreidezahlen auf der Schnittflaeche leuchten (n 1..11, kraft 0..1.5), kleine Kreidezeichen darunter, dunkle elfte Stufe
   const zO = n => n === 11 ? [.49, 7.73, -2.74] : [.49, .27 * (n - .5), -.22 * n - (n < 10 ? .41 : .36)];
