@@ -114,3 +114,16 @@ Ton unverändert. Danach nur die geänderten Einstellungen und Stichproben der �
 ## Nachtrag 28.12.: Regel 92 (Hautfarben)
 
 Gut. Alle Einstellungen draußen (1:07–1:27, 1:28–1:38, 1:44–1:46, 1:50–1:51, dazu die Hand am Handy): Haut von Nina und Polizist wärmer, weniger Lila und Blau, auch wenn das Blaulicht blitzt. Gesicht, Hals, Arme und Hände gleich behandelt. Umgebung, Haltung, Ton, Schnitt und Untertitel unverändert. Drinnen und das Wesen unverändert. Vergleich: `nachtbus-haut.jpg`.
+
+## Nachtrag 28.12.: Regeln 93 bis 100
+
+| Regel | Ergebnis |
+|---|---|
+| 93 Finger und Nägel | gut. 1:48: der weiße Wassertropfen am Finger sah wie ein loser Nagel aus, weg (Bild und Ton) |
+| 94 Handy | gut, die Anrufe kommen herein und sind ganz im Bild |
+| 95 Flucht und Geräusche | gut, Fenster und Landung sitzen auf dem Bild |
+| 96 kein Schnitt statt Bewegung | behoben, 1:07–1:09: Fenster auf, erstes Bein, zweites Bein, Sprung, Landung laufen durch (vorher saß Nina schon im Rahmen). Bild: `nachtbus-fenster.jpg` |
+| 97, 98, 99 | kommt im Film nicht vor |
+| 100 Wesen geht durch nichts | gut (das Gesicht in der Tür drückt sich absichtlich ins Holz) |
+
+Länge, Schnitte, Stimmen und Untertitel unverändert.

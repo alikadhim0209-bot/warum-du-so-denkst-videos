@@ -25,7 +25,7 @@ def leg(z, t, x, g, pan=0.): i = max(0, int(t*SR)); x = x[:max(0, N - i)]; z[i:i
 def lauf(x, ab, n, ub=.6):
     u = min(int(ub*SR), len(x)//4); y = x.copy(); q = np.linspace(0, 1, u); y = np.concatenate([y[u:-u], y[-u:]*np.sqrt(1 - q) + y[:u]*np.sqrt(q)]); return np.take(y, int(ab*SR) + np.arange(n), mode='wrap')
 def teppich(z, x, t0, t1, kurve, g, ab=0, pan=0., ein=.04, aus=.06): n = int((t1 - t0)*SR); q = t0 + np.arange(n)/SR; leg(z, t0, rand(lauf(x, ab, n)*np.interp(q, *zip(*kurve)), ein, aus), g, pan)
-T1, T2, T3, S0 = a('sitzt', 1.55), a('holz', .55), a('dreht', 1.35), a('schluss'); AUS, AUF, T4 = S0 + 1.55, S0 + 2.25, S0 + 3.95; F0, LL, KL_, LI = a('fenster'), a('lauf'), a('klick'), a('licht', .15); FS = F0 + 1.05; STOPP = a('J2', 2.05)
+T1, T2, T3, S0 = a('sitzt', 1.55), a('holz', .55), a('dreht', 1.35), a('schluss'); AUS, AUF, T4 = S0 + 1.55, S0 + 2.25, S0 + 3.95; F0, LL, KL_, LI = a('fenster'), a('lauf'), a('klick'), a('licht', .15); FS = F0 + 1.40; STOPP = a('J2', 2.05)
 bruecke = [(schn(a('J1')), schn(w('J1', 5))), (schn(w('P0', 7)), schn(w('P0', 13)))]; draussen = schn(F0); bad0 = schn(a('E4'))
 # ---- Raum: Schlafzimmer mit Uhr, Bad fast still, draussen Nachtwind, an der Bruecke mehr Wind und aechzendes Eisen
 wi = rms(filt(k('wind'), 110, 1700)); wd_ = rms(filt(k('wind'), 60, 420)); uh = rms(filt(k('wanduhr'), 250, 7000)); st_ = rms(filt(k('turm_sturm'), 90, 1500)); tr_ = rms(filt(k('wald_nacht_tropfen_1'), 250, 7000))
@@ -60,7 +60,7 @@ tr(LI, ab_('lichtschalter_1', .3), .24, 'Licht im Schlafzimmer', .3)
 for t in (a('E5', -.05), a('E5', 1.45), a('E5', 2.75)): tr(t, gum, .07, 'Zu Hause ruft an')
 tr(e('E5', .12), norm(filt(ab_('schritt_holz_2', .2), 900, 8000)), .07, 'Sie nimmt an')
 kn = [filt(ab_(f'knochen_brechen_{1 + i % 2}', .35, aus=.2), 200, 7000) for i in range(2)]; tr(a('dreht', .50), norm(kn[1]), .13, 'Der Kopf dreht sich an'); tr(T3 + .42, norm(kn[0]), .20, 'Knochen knackt')
-sb = lambda t0, d: norm(filt(st('schluesselbund_1', t0, t0 + d, .01, .3), 500, 11000)); tr(w('E6', 5, .1), sb(.2, .9), .10, 'Schluesselbund klirrt'); tr(S0 + .10, sb(.9, 1.1), .17, 'Schluesselbund klirrt'); [tr(t, trpf[0], .11, 'Tropfen vom Finger') for t in np.arange(.62*np.ceil(S0/.62) + .36, S0 + 1.2, .62)]
+sb = lambda t0, d: norm(filt(st('schluesselbund_1', t0, t0 + d, .01, .3), 500, 11000)); tr(w('E6', 5, .1), sb(.2, .9), .10, 'Schluesselbund klirrt'); tr(S0 + .10, sb(.9, 1.1), .17, 'Schluesselbund klirrt')
 tr(AUS, ab_('lichtschalter_2', .3), .26, 'Licht aus', .2); tr(T4 - .05, ab_('lichtschalter_2', .3), .20, 'Licht wieder an', 0.); leg(fx, AUS + .02, rand(norm(filt(k('stromausfall_1')[:int(1.2*SR)], 50, 2500)), .01, .8), .07); knr = norm(filt(k('tuer_knarrt'), 120, 5000)); i_ = anschlag(k('tuer_knarrt')); tr(AUF - .08, kl, .17, 'Haustuer geht auf', -.1); leg(fx, AUF + .05, rand(knr[int(max(0, i_ - .05)*SR):][:int(1.25*SR)], .08, .4), .12, -.1)
 tr(T4 - .62, norm(filt(trpf[1], 150, 3000)), .06)
 # ---- Atem. Er: wie ein Uhrwerk, genau zur Schulter im Bild, bis er eingeatmet aufhoert. Sie: nur wo man sie sieht
