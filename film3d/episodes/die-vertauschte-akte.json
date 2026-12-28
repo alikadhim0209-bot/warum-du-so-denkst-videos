@@ -816,7 +816,7 @@
      }
     }
    },
-   "note": "Rückseite des Blattes: Ruth schreibt mit der Hand eine neue, schwerere Aufgabe darauf.",
+   "note": "Ruth dreht das Blatt um (vorne schwach, hinten leer) und schreibt auf das Wort 9 ×.",
    "sfx": [
     {
      "name": "stift",
@@ -826,7 +826,7 @@
      "secs": 1.2
     }
    ],
-   "text_y": 1490
+   "text_y": 150
   },
   {
    "id": "s16",
@@ -897,6 +897,28 @@
     "b_papers",
     "b_mouse",
     "b_kabel"
+   ],
+   "zwischen": [
+    {
+     "id": "s16b",
+     "ab": 0.82,
+     "type": "insert",
+     "move": "ruhig",
+     "text_y": 150,
+     "insert": {
+      "kind": "papier",
+      "variant": "tag",
+      "surface": "schreibtisch",
+      "data": {},
+      "graphic": {
+       "kind": "zettel",
+       "data": {
+        "text": "9 × (8 + 5) = ?"
+       }
+      }
+     },
+     "note": "Nach Nein zurück aufs Blatt: Der Stift schreibt (8 + 5) = weiter."
+    }
    ]
   },
   {
