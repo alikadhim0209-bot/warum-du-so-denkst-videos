@@ -233,6 +233,7 @@ s, t = alle('gesicht_rutscht'); G(s, K('stoff', .3, 1.4, 100, 1500, tempo=.62), 
 G(e('bueckt'), K('diele_knarrt', 0, .8, 120, 1800, tempo=.75), .11); G(e('bueckt', 0, .4), K('atem_mann', 0, 2.4, hi=2000, tempo=.75, aus=.5), .09); G(e('legt_sich', 0, .5), K('koerper_faellt_2', hi=1600), .18); G(e('legt_sich', 0, .2), K('stoff', 0, 1.4), .09)
 for t in np.arange(e('schuss_ablenkung'), e('schuss_ablenkung', 1), .75): schuss(t, .20, 1500, .4, 2)
 # Er faehrt selbst
+motor(373.6, e('gas', 0, .4), .024, 230, 3, .8, .5)   # Wagen laeuft im Stand, waehrend der Junge sich hinuebersetzt und das Bein hereinholt (sonst Tonloch bei 7:05)
 G(e('gas'), K('motor_start_2', .3, 3.4, hi=1500, aus=1.4), .20); G(e('los'), K('reifen', 3.0, 4.1, hi=2600, ein=.05, aus=.3), .20); bruell(e('los', 0, .9), 0, .10, 900, .8, 1.8, 0, 2); s, t = alle('wagen2'); motor(s + .5, e('bremst2', 1), .044, 240, 9)
 for n, t in enumerate(alle('funk')): G(t, K('funk_%d' % (n % 4 + 1), .55, None, 400, 3400), .10, .2, .3)
 for a, d in ((0, 1.1), (.75, 1.15)): G(e('rutscht', 0, a), K('reifen', 3.1, 4.2, hi=1900, ein=.15, aus=.2, tempo=d), .13, -.3 + a*.7)
