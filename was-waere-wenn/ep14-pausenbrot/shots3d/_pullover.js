@@ -1,6 +1,7 @@
 // Folge 14, Teil C: Omas Pullover als Strick-Netz (Streifen, ein Hirsch), in jeder Groesse dieselbe Form. Eigene Masse: Rumpf .62 breit, Saum v 0, Schulter v .72; alles mal L.
 //   const PU = require('./_pullover')(T, H)
 //   PU.malen(k, { welt: [x, y, z], L: 1.1 Kind | 3.0 Finale, blick, naht: 0..1, ruck: 1.04, auf: (x, y) => z, luft: 0..1, seed })
+//        kontakt 0..1 weiche Dunkelheit am Boden (Vorgabe .3)
 //        liegt flach auf dem Boden (Punkt welt = Mitte des Saums), der Kragen zeigt nach blick (Welt-Grad). auf = Bodenhoehe je Ort (Stufe). naht = Seitennaht platzt auf. luft = wie bauschig
 //        Rueckgabe { P(u, v) -> Weltpunkt }
 //   k.prop('pullover14', { at|welt, L: 1.0, rot, falte: 0..1 })  haengt aufrecht (Ursprung = Kragen oben Mitte), auch in der Hand
@@ -41,7 +42,7 @@ function stoff(o) { const na = o.naht || 0, ax = o.achsen; return (m, C) => {
   if (teil === 0 && Math.abs(C.u) < .205 && iy > 24 && iy < 76) { c = F.creme; if (iy < 27 || iy > 73 || Math.abs(ix + .5) > 19) c = (ix + iy) % 2 ? F.rot : F.creme; const hx = Math.floor((ix + 18) / 2.0), hy = Math.floor((70 - iy) / 2.25), z = HIRSCH[hy] && HIRSCH[hy][hx]; if (z === '#') c = F.rot; if (z === 'o') c = F.pink; }
   const k = cl((px - 1.2) / 3), tief = 1 - k * (.32 * Math.pow(Math.abs(fx) * 2, 2) + .30 * Math.pow(Math.abs(fy - .5) * 2, 3)) - .09 * gr * k; C.r = c[0] * tief; C.g = c[1] * tief; C.b = c[2] * tief;
   if (ax && k > .05) { const g = -fx * .9 * k; C.nx += ax[0][0] * g; C.ny += ax[0][1] * g; C.nz += ax[0][2] * g; } C.sss = .5;
-  const du = Math.abs(C.u - .255), w = Math.exp(-Math.pow((C.v - .36) / .13, 2)); if (teil === 0 && Math.abs(C.v - .36) < .24 && C.u > .2) { const off = na * .045 * w * (1 + .25 * Math.sin(C.v * 300) + .2 * Math.sin(C.v * 131)); if (na > 0 && du < off) { const fa = Math.abs(((C.v * 62) % 1 + 1) % 1 - .5) < .12 && na < .97; const d = fa ? .75 : .035; C.r = fa ? F.pink[0] * d : .05; C.g = fa ? F.pink[1] * d : .02; C.b = fa ? F.pink[2] * d : .05; C.nx = C.ny = 0; C.nz = 1; } else if (du < .004) { C.r *= .55; C.g *= .55; C.b *= .55; } }
+  const du = Math.abs(C.u - .255), w = Math.exp(-Math.pow((C.v - .36) / .13, 2)); if (teil === 0 && Math.abs(C.v - .36) < .24 && C.u > .2) { const off = na * .045 * w * (1 + .25 * Math.sin(C.v * 300) + .2 * Math.sin(C.v * 131)); if (na > 0 && du < off) { const fn = Math.floor(C.v * 46), halt = .35 + .6 * ((fn * 37) % 11) / 11, bogen = .5 + .16 * Math.sin((C.u - .255) * 60 + fn), fa = Math.abs(((C.v * 46) % 1 + 1) % 1 - bogen) < .16 && (na < halt || du > off * (1 - .55 * Math.exp(-3 * (na - halt)))); const d = fa ? .85 : .035; C.r = fa ? F.pink[0] * d : .05; C.g = fa ? F.pink[1] * d : .02; C.b = fa ? F.pink[2] * d : .05; C.nx = C.ny = 0; C.nz = 1; } else if (du < .004) { C.r *= .55; C.g *= .55; C.b *= .55; } }
 }; }
 module.exports = (T, H) => {
   const D = Math.PI / 180, PU = {};
@@ -49,7 +50,7 @@ module.exports = (T, H) => {
   PU.malen = (k, o = {}) => { const L = zahl(k, o.L, 3) * zahl(k, o.ruck, 1), na = zahl(k, o.naht, 0), w = o.welt, a = (o.blick === undefined ? 90 : o.blick) * D, V = [Math.cos(a), Math.sin(a)], U = [Math.sin(a), -Math.cos(a)], M = o.mitte === undefined ? .36 : o.mitte, auf = o.auf || (() => w[2]);
     const ort = (u, v, h) => { const vv = v - M, x = w[0] + L * (u * U[0] + vv * V[0]) + V[0] * M * (o.L0 || 0), y = w[1] + L * (u * U[1] + vv * V[1]) + V[1] * M * (o.L0 || 0); return [x, y, auf(x, y) + .006 + L * h]; };
     const N = koerper({ ort, luft: zahl(k, o.luft, 1), naht: na, seed: o.seed }), R = { P: (u, v, h = .06) => ort(u, v, h), p: (u, v, h = .06) => k.p3(...ort(u, v, h)), L };
-    if (k.q3 && k.ctx.canvas.width > 100) { const m = k.p3(...ort(0, .4, .05)); R.F = N3.malen(k, N, stoff({ L, naht: na, achsen: [[U[0], U[1], 0]] }), H.licht(k, o.licht), { bodenz: w[2], kontakthoch: .03 * L, ppm: Math.min(k.q3.kam[12] / Math.max(.4, m.z), 420), schatten: o.schatten, trennt: { z: .05 * L / 3, stoff: () => 0 }, strich: o.strich }); } return R; };
+    if (k.q3 && k.ctx.canvas.width > 100) { const m = k.p3(...ort(0, .4, .05)); R.F = N3.malen(k, N, stoff({ L, naht: na, achsen: [[U[0], U[1], 0]] }), H.licht(k, o.licht), { bodenz: w[2], kontakthoch: .03 * L, kontakt: o.kontakt === undefined ? .3 : o.kontakt, schlag: o.schlag, ppm: Math.min(k.q3.kam[12] / Math.max(.4, m.z), 420), schatten: o.schatten, trennt: { z: .05 * L / 3, stoff: () => 0 }, strich: o.strich }); } return R; };
   const merk = new Map();
   T.P.reg('pullover14', (c, o) => { const m = c.getTransform ? c.getTransform() : { a: 1, b: 0 }, st = Math.pow(2, Math.round(Math.log2(Math.max(.2, Math.min(4, Math.hypot(m.a, m.b)))) * 3) / 3), L = o.L || 1.0, fa = Math.round((o.falte || 0) * 10) / 10, key = [st, L, fa].join(); let e = merk.get(key);
     if (!e) { const N = koerper({ luft: 1, seed: 3, ort: (u, v, h) => [L * u * (1 - .35 * fa * (1 - v)), -L * h - .001, L * (v - .775) * (1 - .1 * fa) + L * .03 * fa * Math.sin(u * 30)] }); e = N3.einzeln(N, stoff({ L, achsen: [[1, 0, 0]] }), { ...H.LICHT._ }, 400 * st, { trennt: { z: .02, stoff: () => 0 }, px: Math.max(2, 7 * st) }); if (merk.size > 24) merk.clear(); merk.set(key, e); }
