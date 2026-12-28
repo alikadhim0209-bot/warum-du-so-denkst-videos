@@ -79,7 +79,7 @@ module.exports = (S, T) => {
   const flur = k => { k.sfx('raum', 0, .16, { was: 'klasse_murmelt', dumpf: .3 }); };
 
   // 14  Geteiltes Bild, Trennlinie = Telefonkabel. Links DU, starr. Rechts Opa hinter dem aufgestellten Heft, Hand vor dem Mund, Schleife im Haar: "Sieben mal acht?" · 0,8 s
-  S(8, KS, SC('becker'), k => {
+  S(8, KS, SC('opa8'), k => {
     const e = k.le(8); k.weg([.1, .7, 'lin']); k.hand(1.2); flur(k); const f = opaK(k, { blick: 70, kopf: 0, arms: 'phoneL', hold: { L: hoerer() }, emo: [[0, 'worried'], [e, 'deadpan']], look: [[0, .7, .1], [.35, 0, .1], [e, 0, .1], [e + .4, .6, 0]], lean: 7, squash: .05 }); aufkopf(k, f); k.prop('e15e_heft', { welt: [-.5, -.72, .705], s: 1.0, schatten: 0 });
     const g = u => 880 + 26 * Math.sin(u * 9 + 1) - 60 * (u - .5); const ctx = k.ctx; ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); for (let i = 0; i <= 30; i++) ctx.lineTo(g(i / 30), i * 36); ctx.lineTo(0, 1080); ctx.closePath(); ctx.clip(); ctx.drawImage(kulisse('e15_klappe_m_e_ohr'), -40 - k.t * 6, -30, 2000, 1125);
     leitung(k, H.du(k, '11b', undefined, { welt: undefined, at: [450, 1330, 640], dreh: 26, arms: OHR, hold: { L: hoerer() }, emo: [[0, 'scared'], [e - .2, 'scared'], [e + .1, 'deadpan']], look: [[0, .4, 0], [e + .2, 0, 0]], schatten: 0, sp: { helm: 1, serviette: 0 } }), [120, 1100]); ctx.restore();
@@ -88,15 +88,15 @@ module.exports = (S, T) => {
   // 15  Totale: Opa in der zweiten Reihe, Knie hoeher als der Tisch, Stiefel ordentlich daneben, Ringelsocken wippen; Kinder rechnen
   S(9, KS, SC('klasse'), k => {
     k.weg([0, .85, 'lin']); k.hand(1.8); flur(k); k.sfx('stift', .3, .3); kinder(k, ['h1', 'h2', 'h3', 'h4', 'a', 'd']); const f = opaK(k, { blick: 86, kopf: 0, arms: 'phoneL', hold: { L: hoerer() }, look: [[0, .5, .1], [1.2, -.5, 0], [1.9, .3, 0]], emo: 'worried', swing: .8 }); aufkopf(k, f); kind(k, 'b', { look: [[0, .2, .8], [.9, .2, .8], [1.05, -.9, 0]], emo: [[0, 'neutral'], [1.2, 'curious']] }); k.prop('e15e_heft', { welt: [-.52, -.76, .705], s: .95, schatten: 0 }); for (const x of [.0, .14]) k.prop('e15e_stiefel', { welt: [x, -.95], s: .8 });
-    kinder(k, ['v1', 'v2']); // erste Reihe zuletzt
+    kinder(k, ['v2']);
   });
   // 16  "Sechsundfuenfzig." DU sofort, stolz, Augen schon wieder am Fernglas
   S(10, KM, IM('e_ohr'), k => { const e = k.le(10); k.weg([.1, .4, 'lin']); k.hand(2); raum(k); wand(k, 1); rad(k); leitung(k, du(k, [-1.4, 3.2], { zu: [.0, .8], arms: { L: OHR.L, R: [.2, .2, 'kraft', 0, 'front'] }, hold: { L: hoerer(), R: 'e15_fernglas' }, emo: 'smug', look: [[0, 0, 0], [e, .7, 0]], noblink: k.t < e, sp: { helm: 1, serviette: 0 } })); });
   // 17  Brandt schiesst vor der Tafel hoch, Kreide fliegt; vorn rutscht Opa unter den Tisch, das Kabel verraet ihn. 0,8 s nach dem Satz lebt das Bild weiter: Opas Schleife taucht vorsichtig wieder auf, Brandt beugt sich vor (die Leitung schneidet)
   S(11, KS, SC('opa11'), k => {
     const e = k.le(11); k.weg([.1, .8, 'an']); k.hand(3); flur(k); k.sfx('kreide', 0, .4); k.sfx('klasse_erschrickt', .25, .5); k.shake(.1, .3, 6); k.sfx('schublade', .55, .4); tafel(k);
-    kinder(k, ['v2', 'v1']); A(k, 'brandt', [.55, 2.75], { blick: [[0, -90], [.3, -108, 'io']], legs: [[0, 'crouch'], [.26, 'wide']], arms: [[0, 'down'], [.16, { L: [.7, -.3, 'fist', 0, 'mid'], R: [.7, -.1, 'fist', 0, 'mid'] }], [.7, 'pointL']], emo: [[0, 'neutral'], [.15, 'shocked'], [.5, 'angry']], squash: [[0, 0], [.12, .1], [.28, -.09], [.6, 0]], lean: [[.3, 0], [.6, 8], [e, 8], [e + .7, 15, 'io']] });
-    k.draw(c => { for (let i = 0; i < 5; i++) { const s = k.t - .16 - i * .01; if (s < 0) continue; const x = .4 + (rnd(i) - .4) * 2.4 * s, y = 2.5 - 1.8 * s * (1 + rnd(i + 2)), z = 1.5 + (2.4 + rnd(i + 4)) * s - 4.9 * s * s, p = k.p3(x, y, Math.max(.02, z)); if (p.z < .3) continue; c.save(); c.translate(p.x, p.y); c.rotate(z > .02 ? k.t * 14 + i * 2 : i); const m = p.ppm; shape(c, rr(-m * .035, -m * .009, m * .07, m * .018, m * .006), i % 3 ? '#fffdf4' : '#f4a6bc', { lw: Math.max(2, m * .006), sh: false }); c.restore(); } });
+    kinder(k, ['v2', 'v1']); A(k, 'brandt', [.2, 2.6], { blick: [[0, -90], [.3, -108, 'io']], legs: [[0, 'crouch'], [.26, 'wide']], arms: [[0, 'down'], [.16, { L: [.7, -.3, 'fist', 0, 'mid'], R: [.7, -.1, 'fist', 0, 'mid'] }], [.7, 'pointL']], emo: [[0, 'neutral'], [.15, 'shocked'], [.5, 'angry']], squash: [[0, 0], [.12, .1], [.28, -.09], [.6, 0]], lean: [[.3, 0], [.6, 8], [e, 8], [e + .7, 15, 'io']] });
+    k.draw(c => { for (let i = 0; i < 5; i++) { const s = k.t - .16 - i * .01; if (s < 0) continue; const x = .1 + (rnd(i) - .4) * 2.4 * s, y = 2.5 - 1.8 * s * (1 + rnd(i + 2)), z = 1.5 + (2.4 + rnd(i + 4)) * s - 4.9 * s * s, p = k.p3(x, y, Math.max(.02, z)); if (p.z < .3) continue; c.save(); c.translate(p.x, p.y); c.rotate(z > .02 ? k.t * 14 + i * 2 : i); const m = p.ppm; shape(c, rr(-m * .035, -m * .009, m * .07, m * .018, m * .006), i % 3 ? '#fffdf4' : '#f4a6bc', { lw: Math.max(2, m * .006), sh: false }); c.restore(); } });
     const z = k.kf([[.5, 0], [.7, -.03, 'io'], [1.2, -.75, 'in'], [e + .05, -.75], [e + .55, -.52, 'io'], [k.d + .3, -.5, 'lin']]), f = A(k, 'opa', [OPA[0], OPA[1] + .1 * clamp(k.t - .5), z], { blick: 88, legs: 'sit', seat: 186, arms: 'phoneL', hold: { L: hoerer() }, emo: 'scared', sp: { stiefel: 0 }, schatten: 0 }); aufkopf(k, f, -20, -140); kabel(k, [-.38, -1.0, mix(.95, .5, clamp((k.t - .6) * 2))], [-1.25, -.1, .1]); kinder(k, ['b', 'd', 'a'], { look: [[0, 0, .6], [.35, -.6, 0]] });
   });
 };
