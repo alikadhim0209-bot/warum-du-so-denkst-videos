@@ -14,7 +14,7 @@ za = lambda k: Z[k]['a']; zb = lambda k: Z[k]['b']
 # Zwei Uhren: alle alten Zeiten bleiben gueltig; Neu(...) ist schon Filmzeit. I(NAME, l) = Sekunde l in einer eingefuegten Einstellung, nach(T, d) = d Sekunden Filmzeit spaeter
 EIN = sorted(P.get('ein') or [], key=lambda q: q['bei'])
 class Neu(float): pass
-def N_(t): return t if isinstance(t, Neu) else Neu(t + sum(q['d'] for q in EIN if q['bei'] < t - 1e-6))
+def N_(t): return t if isinstance(t, Neu) else Neu(t + sum(max(q['d'], q['bei'] - t) for q in EIN if q['bei'] < t - 1e-6))
 def I(name, l=0.):
     o = 0
     for q in EIN:
@@ -146,8 +146,8 @@ G(e('foto', 0, -.05), K('sog_schnitt_2', 0, 2.2, hi=2500, aus=1), .09); G(e('fot
 G(e('gesicht_dreht', 0, .2), K('stoff', .4, 1.5), .09); G(e('gesicht_dreht', 1, -.3), K('koerper_faellt_4', 0, .3, 400, 4000, tempo=1.5), .05); schwelle(65.6, 69.2, K('turm_eisen_knarrt', 0, 3, 120, 1800, tempo=.72, aus=.4), .13); schwelle(e('maul1'), e('maul1', 1), K('tuer_knarrt', .4, 4, 200, 2600, tempo=.72, aus=.4), .20); laut_w(66.9, 'monster-zombie_ruhig', .15, tempo=.86); laut_w(70.7, 'monster-zombie_ruhig_2', .22, tempo=.80, d=2.6)
 for n, t in enumerate((66.35, 67.5, 68.7, 69.85, 71.0, 72.1)): G(t + .3, K('knochen_brechen_1', .05 + .3*(n % 3), .35 + .3*(n % 3), 200, 3500, tempo=.9, aus=.12), .05 + .012*n)
 G(e('rennt_los', 0, -.05), schlag(42, 1.6, .3), .34)
-for n in range(int((e('kind_rennt', 1) - e('kind_rennt'))/.27)): tritt(e('kind_rennt') + n*.27, 'holz', .13, .05, 4000, .6)
-G(e('tuer_auf_kind'), K('klinke_1'), .22, .1); G(e('tuer_knall'), K('tuer_knallt'), .75, 0, 1.2); G(e('tuer_knall'), schlag(48, 1.2, .3), .36)
+for n in range(int((e('kind_rennt', 1) - e('kind_rennt'))/.23)): tritt(e('kind_rennt') + n*.23, 'holz', .13, .05, 4000, .6)
+G(e('tuer_auf_kind'), K('klinke_1'), .22, .1); TR(e('tuer_knall'), K('tuer_knallt', .25), .80, 0, 1.2); G(e('tuer_knall'), schlag(48, 1.2, .3), .36)
 for n, t in enumerate((.9, 2.2)): G(e('tuer_knall', 0, t), K('atem_frau', *((.1, .9) if n else (1.5, 2.2)), 300, 4500, tempo=1.25), .05, 0, .2)      # eigener Atem, dann nichts
 schwelle(e('klinke'), e('klinke', 1), K('klinke_ruettelt', 0, 1.6, hi=3500, aus=.2), .20)
 for a, b, von in ((0, 1.9, .5), (3.1, 5.0, 2.6), (10.9, 12.6, 5.0), (14.0, 16.0, 3.2), (17.6, 19.0, 1.0), (21.3, 23.0, 4.4)): G(e('kratzen', 0, a), K('kratzen_1', von, von + b - a, 200, 2600, ein=.1, aus=.25), .10 if a < 10 or a > 21 else .055, -.15)
@@ -299,15 +299,17 @@ def jagdlaut(a, b, g, von=0, hi=6000, nahbei=3.0, name='jagdlaute'):
     gn = np.interp(k*30, b_, [min(1.4, (nahbei/max(1., v[0]))**1.1) for v in D_]); pn = np.interp(k*30, b_, [v[1]*.75 for v in D_]); y = raute(y*gn, .25, .35); w = np.stack([y*np.sqrt((1 - pn)/2)*1.414, y*np.sqrt((1 + pn)/2)*1.414], 1)*g; i = int(a*SR); fx[i:i + m] += w[:max(0, N - i)].astype(F4)
 jagdlaut(e('doppel_rennt'), e('doppel_rennt', 1), .30, 0); jagdlaut(I('ABFAHRT', 3.6), 254.4, .34, 3, 2400, 4.5); jagdlaut(302.4, 307.6, .26, 6, 4200); jagdlaut(420.9, 431.2, .30, 1.5, 2200, 3.5); jagdlaut(505.0, nach(I('KAMPF', 0), 1.0), .34, 4)
 # ---------------------------------------------------------------- Haus: Treppe, Tuer, Schrank, Seitschritte
-for l in (.45, .95): schritt(I('TREPPE_HOCH', l), 'holz', .10)
-for l in (1.45, 1.75, 2.05, 2.35): schritt(I('TREPPE_HOCH', l), 'holz', .13)
-schwelle(I('TREPPE_HOCH', 1.1), I('TREPPE_HOCH', 2.6), K('monster-zombie_angriff', 0, 1.6, 90, 5000, tempo=.95, aus=.2), .22)
-G(I('TUER_ZU', .80), K('schluessel_dreht', 0, .7, hi=5000), .26, -.05, .5); TR(I('TUER_ZU', 1.48), K('riegel_1'), .34, 0, .7)
-for i, l in enumerate((.35, 1.0, 1.95, 2.55, 3.35, 3.95, 4.5, 5.35)):
-    TR(I('TUER_ZU', l), K('faust_tuer_%d' % (1 + i % 5), 0, .45, 50, 3400, aus=.15), .34 + .03*i, -.05*(-1)**i, 1.1); TR(I('TUER_ZU', l), K('koerper_faellt_%d' % (1, 2, 4)[i % 3], 0, .5, hi=900), .20 + .02*i); G(I('TUER_ZU', l), schlag(52, .6, .15), .20 + .02*i)
-    if i > 1: G(I('TUER_ZU', l + .06), K('diele_knarrt', (.0, .85)[i % 2], (.5, 1.3)[i % 2], 200, 3600, tempo=1.15, aus=.15), .10); G(I('TUER_ZU', l + .03), K('klinke_ruettelt', .1*i, .1*i + .22, 400, 4500, aus=.08), .10, .1)
-for l in (3.86, 4.42): schritt(I('TUER_ZU', l), 'holz', .09)
-G(I('TUER_ZU', 1.7), K('stoff', .4, 1.4), .09); G(I('TUER_ZU', 2.75), K('stoff', 0, 1.0), .11); jagd_ = K('monster-zombie_ruhig_2', 0, 4.6, 80, 1100, tempo=.9, aus=.6); G(I('TUER_ZU', .9), jagd_, .20, -.05, 1.4)
+for l in (.45, .95): schritt(I('TREPPE_HOCH', l/1.3), 'holz', .10)
+for l in (1.45, 1.75, 2.05, 2.35): schritt(I('TREPPE_HOCH', l/1.3), 'holz', .13)
+schwelle(I('TREPPE_HOCH', .7), I('TREPPE_HOCH', 2.0), K('monster-zombie_angriff', 0, 1.6, 90, 5000, tempo=.95, aus=.2), .22)
+TZ = lambda m: .4 + (m - 1.10)/1.9 if m < 1.5 else .61 + (m - 1.5)/1.25   # dieselbe Uhr wie tuerUhr in mama-teil1.js: Bewegungszeit -> Zeit der Einstellung
+TR(I('TUER_ZU', .17), K('schluessel_dreht', 1.05, 1.3, 300, 8000), .20, -.05, .5); TR(I('TUER_ZU', .40), K('schluessel_dreht', 1.95, 2.35, 200, 8000), .42, -.05, .6); TR(I('TUER_ZU', .60), K('riegel_1', .8), .50, 0, .8)
+for i, m in enumerate((.35, 1.0, 1.95, 2.55, 3.35, 3.95, 4.5, 5.35)):
+    if m < 1.5: continue
+    l = TZ(m); TR(I('TUER_ZU', l), K('faust_tuer_%d' % (1 + i % 5), 0, .45, 50, 3400, aus=.15), .34 + .03*i, -.05*(-1)**i, 1.1); TR(I('TUER_ZU', l), K('koerper_faellt_%d' % (1, 2, 4)[i % 3], 0, .5, hi=900), .20 + .02*i); G(I('TUER_ZU', l), schlag(52, .6, .15), .20 + .02*i)
+    G(I('TUER_ZU', l + .06), K('diele_knarrt', (.0, .85)[i % 2], (.5, 1.3)[i % 2], 200, 3600, tempo=1.15, aus=.15), .10); G(I('TUER_ZU', l + .03), K('klinke_ruettelt', .1*i, .1*i + .22, 400, 4500, aus=.08), .10, .1)
+for m in (3.86, 4.42): schritt(I('TUER_ZU', TZ(m)), 'holz', .09)
+G(I('TUER_ZU', TZ(1.7)), K('stoff', .4, 1.4), .09); G(I('TUER_ZU', TZ(2.75)), K('stoff', 0, 1.0), .11); jagd_ = K('monster-zombie_ruhig_2', 0, 3.6, 80, 1100, tempo=.9, aus=.6); G(I('TUER_ZU', .5), jagd_, .20, -.05, 1.4)
 G(I('SCHRANK_REIN', .52), K('alltag-treffer_tief', 0, .3, hi=2200), .06, .3); G(I('SCHRANK_REIN', 2.45), K('tuer_knarrt', 2.6, 3.4, 200, 3000, aus=.25), .11, .25); G(I('SCHRANK_REIN', 3.22), K('tuer_zu', hi=1600), .07, .2); G(I('SCHRANK_REIN', 2.92), K('alltag-treffer_tief', 0, .3, hi=2200), .06, -.3); G(I('SCHRANK_REIN', 2.99), K('tuer_knarrt', .5, 1.3, 200, 2800, tempo=1.05, aus=.3), .11, -.3); G(I('SCHRANK_REIN', .75), K('tuer_knarrt', 1.4, 2.1, hi=2600, tempo=1.05, aus=.2), .13, .2)
 for l, g in ((.30, .08), (.75, .08), (1.60, .15), (2.05, .15)): schritt(I('SCHRANK_REIN', l), 'holz', g, .05, 3000)
 G(I('SCHRANK_REIN', 1.0), K('stoff', 0, 1.5), .11); G(I('SCHRANK_REIN', 1.7), K('vorhang_2', 0, 1.4, hi=3500), .08); G(I('SCHRANK_REIN', 2.5), K('alltag-stoff_jacke', 0, 1.0, 200, 3800), .10, -.2)
