@@ -1,0 +1,163 @@
+# Was wäre, wenn jede STUFE dich EIN JAHR ÄLTER macht?
+# DUG = 18, DUM = 42, DUA = 67, DUK = 5 und 6, DUB = 1 Jahr, POST = mit 15
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 achtzehn
+N: Was wäre, wenn jede Stufe dich ein Jahr älter macht?
+MAMA: Räumst du bitte dein Zimmer auf?
+DUG: Ich bin achtzehn. [p0.4]
+MAMA: Dann zahlst du Miete. [p0.5]
+N: Acht Stufen wieder runter. Zehn, fast elf. [p0.3]
+N: So ist das in eurem Treppenhaus. Eine Stufe hoch, ein Jahr älter. Eine runter, ein Jahr jünger. [p0.3]
+N: In den Keller gehen zehn Stufen. Da wollen alle hin. Nur Oma nicht. Nie.
+DU: Warum denn nicht?
+OMA: Knie. [p0.5]
+N: Das ist gelogen. Und am Samstag kommt es raus. Da sitzt du ganz allein da unten und bist zehn Monate alt. [p0.4]
+N: Und es geht noch eine Stufe tiefer. [p0.8]
+
+## 02 rente
+N: Hoch ist einfach. Die Fünf in Mathe unterschreibst du selbst. Du bist ja volljährig. [p0.4]
+N: Der Aufzug zählt leider nicht. Der ist auch kaputt. [p0.3]
+N: Erster Stock, sechsundzwanzig. Du findest Vorhänge auf einmal interessant. [p0.4]
+N: Zweiter Stock, zweiundvierzig.
+DUM: Wer hat denn hier das Licht angelassen? [p0.5]
+N: Hier wohnen die Zwillinge. Sie sind fünf. Zu Hause sind sie siebenunddreißig. [p0.5]
+N: Um sieben müssen sie trotzdem ins Bett. [p0.5]
+N: Klüger wirst du von der Treppe nicht. Nur dein Rücken weiß Bescheid. [p0.4]
+N: Ganz oben ist noch eine Leiter. Sprossen zählen auch. Siebenundsechzig. [p0.3]
+DUA: Ich hätte dann gern meine Rente. [p0.5]
+N: Das Amt schickt jemanden, der sich das ansieht. Er ist neunundfünfzig. Auf der achten Stufe bleibt er stehen. [p0.6]
+AMT: Ach. [p0.4]
+N: Er macht seine Tasche zu. Er setzt sich hin. Er ist jetzt auch in Rente. [p0.6]
+
+## 03 skischuhe
+N: Runter ist schwieriger. Denn runter vergisst man. [p0.3]
+N: Papa will Marmelade holen. Zehn Stufen, zehn Jahre jünger. Unten steht er im Keller und hat keine Ahnung, was er da soll. [p0.5]
+N: Er nimmt die Skischuhe. [p0.4]
+N: Oben fällt ihm alles wieder ein.
+PAPA: Marmelade! [p0.3]
+N: Er geht noch mal. [p0.6]
+PAPA: Marmelade! [p0.5]
+N: Darum steht man also im Keller und weiß nicht mehr, was man da wollte. [p0.4]
+N: Frau Becker wäscht dreimal am Tag. Immer dieselbe Wäsche. [p0.3]
+BECKER: Wer lässt die denn hier nass liegen? [p0.5]
+N: Und Oma steht oben an der Tür. Wenn sie etwas nicht vergessen darf, sagt sie es sich laut vor.
+OMA: Milch, Eier, Butter. Milch, Eier, Butter.
+DU: Oma, geh doch auch mal runter! Da bist du sechzig!
+OMA: Mein Knie. [p0.3]
+DU: Das wäre da unten doch auch zehn Jahre jünger. [p0.7]
+N: Dazu sagt sie nichts. [p0.6]
+
+## 04 schild
+N: Am Samstag wird Oma siebzig. Sie wünscht sich nichts. Also hast du die beste Idee der Welt. Du schenkst ihr zehn Jahre. [p0.3]
+N: Eine Feier. Unten im Keller. Du selbst guckst von der Treppe aus zu. [p0.4]
+N: Nur, wie weit kannst du runter? Du probierst es ganz vorsichtig. Erste Stufe, neun. Zweite, acht. Dritte, sieben. Da fehlt schon ein Zahn. Vierte, sechs. Fünfte, fünf. [p0.4]
+DUK: Ich bin schon groß. [p0.4]
+N: Mit fünf weißt du gerade noch, dass du wieder hochmusst. Weiter darfst du nicht. [p0.3]
+N: Damit du das nicht vergisst, hängst du ein Schild auf. Genau an die fünfte Stufe. In Rot. Hier stehen bleiben. [p0.5]
+N: Sehr klug. Du hast nur eine Sache übersehen. [p0.8]
+
+## 05 schlauchboot
+N: Runtertragen muss alles Papa. Unten weiß er nicht mehr, wohin damit. Also stehst du auf der fünften Stufe und rufst es ihm zu.
+DUK: Der Tisch muss auf den Stuhl! [p0.4]
+N: Du bist eben fünf. [p0.5]
+N: Und jedes Mal bringt er etwas anderes mit hoch. Den Schlitten holt er aus der alten Kohlenkammer. Die Tür macht er wieder zu. Glaubt er. [p0.5]
+N: Am Freitag steht der halbe Keller im Flur.
+PAPA: Wem gehört denn das Schlauchboot? [p0.4]
+MAMA: Dir. [p0.5]
+N: Aber unten ist es fertig. Lampions, Omas alter Plattenspieler, und am Stuhl ein roter Luftballon. Nur ganz locker angebunden. [p0.6]
+
+## 06 ballon
+N: Samstag. Mama und Papa holen die Torte. Oma zieht sich um. Papa hat unten schon die Musik angemacht. Und dann vergessen, dass sie an ist. [p0.4]
+N: Du willst nur kurz gucken. Fünf Stufen. Nicht weiter. [p0.5]
+N: Unten macht sich der Ballon los. [p0.5]
+N: Mit zehn denkt man: Na und. Mit fünf denkt man: Ballon. [p0.5]
+N: Neben dir hängt das Schild. Groß und rot. [p0.5]
+N: Mit fünf kannst du noch nicht lesen. [p0.8]
+N: Sechste Stufe. Vier Jahre. Der Ballon ist rot und will zu dir. [p0.3]
+N: Siebte Stufe. Drei. Ballon rot. [p0.3]
+N: Achte. Ballon. [p0.3]
+N: Neunte. Da! [p0.4]
+N: Zehnte. [p0.9]
+
+## 07 elfte
+N: Du bist zehn Monate alt. Dein T-Shirt ist ein Zelt. Du weißt nicht, wo du bist, und findest es wunderbar. [p0.5]
+N: Der Ballon schwebt in die Kohlenkammer. Und vor der Kohlenkammer geht es noch eine Stufe runter. Die elfte. [p0.5]
+N: Zehn Stufen, das ist dein ganzes Leben. Eine mehr, und dich gibt es noch gar nicht. [p0.8]
+N: Vier Meter sind es noch. Du krabbelst los. [p0.5]
+OMA: Kind? [p0.6]
+
+## 08 helfer
+N: Oma steht oben an der Treppe. Sie sieht nur ein großes T-Shirt, das sich ganz allein bewegt. [p0.4]
+OMA: Bleib sitzen!
+N: Aber die Musik ist viel zu laut. [p0.4]
+BECKER: Ich hol das Kind! [p0.2]
+N: Zehn Stufen, zehn Jahre. Du bist gerade unterm Tisch. Und die Waschmaschine piept. [p0.6]
+BECKER: So. Die Wäsche. [p0.5]
+OMA: Das Kind!
+BECKER: Ach Gott, das Kind! [p0.3]
+N: Drei Meter. [p0.4]
+N: Mama und Papa stehen noch beim Bäcker. Papa sucht den Abholzettel. Der steckt in den Skischuhen. [p0.5]
+N: Der Postbote ist klüger. Er schreibt es sich auf die Hand. Kind holen. Er ist fünfundzwanzig. Unten ist er fünfzehn. [p0.6]
+POST: Hä? Ich hab doch gar kein Kind. [p0.7]
+N: Zwei Meter. [p0.4]
+BECKER: Dann gehen Sie doch selber! Wegen dem bisschen Knie! [p0.5]
+OMA: Es ist nicht das Knie. [p0.9]
+
+## 09 knie
+N: Du warst vier. Oma wollte nur schnell Marmelade holen. Sie stand auf der fünften Stufe, und du hast von oben nach ihr gerufen. Sie hat sich umgedreht. [p0.4]
+OMA: Na? Wem gehörst du denn? [p0.9]
+N: Du hast den ganzen Abend geweint. Du weißt das gar nicht mehr. Sie schon. [p0.7]
+OMA: Da unten kenn ich das Kind nicht. Dann guck ich es wieder an wie ein fremdes. [p0.6]
+N: Ein Meter. [p0.6]
+N: Oma nimmt das Geländer. Und dann macht sie, was sie immer macht, wenn sie etwas auf keinen Fall vergessen darf. [p0.4]
+OMA: Kind, festhalten, hoch. Kind, festhalten, hoch.
+N: Dritte Stufe. Sie vergisst dein Fahrrad. [p0.2]
+OMA: Kind, festhalten, hoch.
+N: Fünfte. Deinen ersten Schultag. [p0.3]
+OMA: Festhalten. Hoch.
+N: Achte. Dein Dreirad. [p0.3]
+OMA: Hoch.
+N: Zehnte. Dein erstes Wort. [p0.7]
+OMA: Hoch? [p0.8]
+
+## 10 unten
+N: Unten im Keller steht eine Frau. Sechzig, gutes Knie. Und sie weiß nicht, was sie hier wollte. [p0.6]
+N: Sie guckt ins Regal. [p0.7]
+OMA: Marmelade. [p0.5]
+N: Sie nimmt ein Glas. Sie dreht sich um. Sie geht zur Treppe. [p0.9]
+N: Dann ist die Platte zu Ende. [p0.6]
+N: Und da lacht jemand. [p0.8]
+N: Du sitzt genau auf der Kante. Der Ballon hängt über der elften Stufe. Du machst dich lang. [p0.6]
+N: Sie hatte solche Angst, dass sie dich hier nicht kennt. Aber damals warst du oben und sie unten. [p0.4]
+N: Heute seid ihr beide unten. Für sie ist es zehn Jahre früher. Und da gab es dich schon. Seit zehn Monaten. [p0.7]
+OMA: Da bist du ja. [p1.0]
+
+## 11 hoch
+N: Sie hält dich fest. Sie weiß nicht, warum sie hier ist. Aber sie weiß, wohin mit dir. Hoch. [p0.4]
+N: Erste Stufe. Dein erstes Wort. [p0.3]
+DUB: Oma. [p0.8]
+N: Zweite, dritte, vierte. Du kriegst Zähne und Locken. [p0.3]
+N: Fünfte. Hier hat sie dich mal gefragt, wem du gehörst. Diesmal fragt sie nicht. [p0.7]
+N: Sechste. [p0.2]
+DUK: Hier. Stehen. Bleiben. [p0.3]
+OMA: Jetzt nicht. [p0.5]
+N: Du wirst mit jeder Stufe schwerer. Und sie mit jeder Stufe älter. Sie lässt nicht los. Sieben. Acht. Neun. [p0.5]
+N: Oben steht eine Frau, siebzig, mit einem zehnjährigen Kind auf dem Arm. [p0.7]
+DU: Oma? Du kannst mich runterlassen.
+OMA: Gleich. [p0.9]
+DU: Ich wollte dir zehn Jahre schenken. [p0.6]
+OMA: Die hab ich doch schon. [p1.1]
+
+## 12 torte
+N: Gefeiert wird im Flur. Erdgeschoss. Da ist jeder so alt, wie er ist. [p0.4]
+PAPA: Du hast Marmelade geholt? Wie hast du das gemacht? [p0.6]
+N: Sogar der Mann vom Amt kommt runter. Acht Stufen, für ein Stück Torte. [p0.4]
+AMT: Oh nein. Ich arbeite ja noch. [p0.5]
+N: Er nimmt die Torte mit nach oben. [p0.4]
+N: Und an der fünften Stufe hängt ein neues Schild. Ohne Buchstaben. [p0.7]
+MAMA: Und wer räumt das jetzt alles auf? [p0.5]
+N: Du gehst acht Stufen hoch. [p0.4]
+DUG: Ich bin achtzehn. [p0.6]
+MAMA: Oma? [p0.8]
+OMA: Knie.

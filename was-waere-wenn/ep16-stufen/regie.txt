@@ -1,0 +1,136 @@
+achtzehn.1 intrigued, mischievous, inviting
+achtzehn.2 tired, polite, she has asked this three times
+achtzehn.3 smug, deep, brand new adult
+achtzehn.4 instantly friendly, businesslike, checkmate
+achtzehn.5 quick, retreating, dry
+achtzehn.6 brisk, delighted by the rule
+achtzehn.7 tempting, then puzzled, last word firm
+achtzehn.8 curious, innocent
+achtzehn.9 short, closing the subject
+achtzehn.10 confidential, quickening, then suddenly serious
+achtzehn.11 low, ominous, slow
+rente.1 breezy, very pleased with himself
+rente.2 matter of fact aside
+rente.3 surprised, discovering a strange new interest
+rente.4 announcing like a lift attendant
+rente.5 indignant father, automatic, already switching it off
+rente.6 fond, then baffled
+rente.7 very dry
+rente.8 dry, a little ache in the back
+rente.9 climbing, slightly out of breath, proud
+rente.10 polite, confident pensioner at a counter
+rente.11 official, brisk, then slowing down with curiosity
+rente.12 a quiet, happy discovery
+rente.13 calm, unhurried, deeply content
+skischuhe.1 leaning in, a secret coming
+skischuhe.2 energetic, then slower and slower, completely lost
+skischuhe.3 deadpan
+skischuhe.4 quick, lively
+skischuhe.5 shouting in sudden realisation, annoyed with himself
+skischuhe.6 dry, patient
+skischuhe.7 even louder, despairing
+skischuhe.8 amused, as if solving an old mystery
+skischuhe.9 gossiping, amused
+skischuhe.10 outraged neighbour, scandalised
+skischuhe.11 warm, observant
+skischuhe.12 murmuring to herself in a steady rhythm, clearly audible
+skischuhe.13 excited, bright, persuading
+skischuhe.14 evasive, a bit too quick
+skischuhe.15 clever, logical, triumphant
+skischuhe.16 quiet, noticing something
+schild.1 warm, then bursting with excitement
+schild.2 whispering plan, thrilled
+schild.3 careful countdown, playful, getting younger with every step
+schild.4 childlike voice, five years old, very proud, stubborn
+schild.5 serious, sensible
+schild.6 careful, official, satisfied
+schild.7 mock praise, then ominous
+schlauchboot.1 brisk, organising
+schlauchboot.2 childlike voice, five years old, bossy, completely certain
+schlauchboot.3 shrugging, dry
+schlauchboot.4 lively, amused, last two words suspicious
+schlauchboot.5 deadpan report
+schlauchboot.6 honestly puzzled, a little accusing
+schlauchboot.7 flat, patient wife
+schlauchboot.8 enchanted, warm, last sentence quieter and worried
+ballon.1 festive, busy, then a shake of the head
+ballon.2 innocent, telling himself a lie
+ballon.3 hushed, slow
+ballon.4 reasonable, then pure wonder on the last word
+ballon.5 pointing, urgent
+ballon.6 dry, sinking feeling
+ballon.7 small child's delight, enchanted
+ballon.8 simpler, slower, enchanted
+ballon.9 tiny, breathless
+ballon.10 a squeal of joy, very short
+ballon.11 suddenly sober, cold
+elfte.1 tender, amused, blissfully clueless
+elfte.2 slow, dread creeping in
+elfte.3 very serious, close
+elfte.4 tense, ticking
+elfte.5 calling, uneasy
+helfer.1 alarmed, a trace of absurdity
+helfer.2 shouting down the stairs, frightened
+helfer.3 breathless
+helfer.4 heroic, loud, already on her way
+helfer.5 racing, then drily defeated
+helfer.6 content, humming housewife, all worries forgotten
+helfer.7 desperate shout
+helfer.8 horrified, slapping her forehead
+helfer.9 tense, clipped
+helfer.10 fast, exasperated, last sentence deadpan
+helfer.11 hopeful, admiring, then a warning
+helfer.12 bored teenager, confused, offended
+helfer.13 tense, quieter
+helfer.14 furious with fear, shouting
+helfer.15 barely holding together, honest, low
+knie.1 soft, remembering, slow approach
+knie.2 kind, friendly, the way you speak to a stranger's child
+knie.3 gentle, honest, hurting for her
+knie.4 trembling but clear, afraid of herself
+knie.5 whispered tension
+knie.6 resolute, building courage
+knie.7 determined, rhythmic, gripping the words
+knie.8 tense, sorry
+knie.9 determined, faster, holding on
+knie.10 tense, sorrowful
+knie.11 straining to remember
+knie.12 almost a whisper, tender
+knie.13 fighting for the last word
+knie.14 hollow, very quiet
+knie.15 lost, a real question, small
+unten.1 still, puzzled, light
+unten.2 waiting, slow
+unten.3 pleased, relieved, completely wrong
+unten.4 agonising, slow, step by step
+unten.5 sudden hush
+unten.6 barely breathing, hopeful
+unten.7 held breath, urgent, quiet
+unten.8 warm, tender, slow reasoning
+unten.9 wonder rising, joy underneath
+unten.10 overflowing with love, soft, as if she had just been looking for him
+hoch.1 deep relief, warm, last word firm
+hoch.2 bright, climbing
+hoch.3 childlike voice, tiny toddler, first word ever, delighted
+hoch.4 brisk, joyful
+hoch.5 slower, moved
+hoch.6 light
+hoch.7 childlike voice, six years old, reading aloud slowly, word by word, proud
+hoch.8 out of breath, loving, no time
+hoch.9 straining, effortful, rising
+hoch.10 quiet amazement, touched
+hoch.11 embarrassed, gentle
+hoch.12 holding on, voice thick, smiling
+hoch.13 a little sad, apologising
+hoch.14 simple, warm, looking straight at him
+torte.1 cheerful, settled
+torte.2 stunned admiration
+torte.3 delighted
+torte.4 sinking horror, fifty nine and employed again
+torte.5 dry, brisk
+torte.6 warm, proud, meaningful
+torte.7 hopeful, looking around the room
+torte.8 innocent, sly
+torte.9 smug, deep, brand new adult
+torte.10 last hope, sweetly pleading
+torte.11 instant, short, very satisfied

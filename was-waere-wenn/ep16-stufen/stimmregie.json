@@ -1,0 +1,818 @@
+[
+{
+"id": "achtzehn.1",
+"sp": "N",
+"text": "Was wäre, wenn jede Stufe dich ein Jahr älter macht?",
+"tag": "[intrigued, mischievous, inviting]"
+},
+{
+"id": "achtzehn.2",
+"sp": "MAMA",
+"text": "Räumst du bitte dein Zimmer auf?",
+"tag": "[tired, polite, she has asked this three times]"
+},
+{
+"id": "achtzehn.3",
+"sp": "DUG",
+"text": "Ich bin achtzehn.",
+"tag": "[smug, deep, brand new adult]"
+},
+{
+"id": "achtzehn.4",
+"sp": "MAMA",
+"text": "Dann zahlst du Miete.",
+"tag": "[instantly friendly, businesslike, checkmate]"
+},
+{
+"id": "achtzehn.5",
+"sp": "N",
+"text": "Acht Stufen wieder runter. Zehn, fast elf.",
+"tag": "[quick, retreating, dry]"
+},
+{
+"id": "achtzehn.6",
+"sp": "N",
+"text": "So ist das in eurem Treppenhaus. Eine Stufe hoch, ein Jahr älter. Eine runter, ein Jahr jünger.",
+"tag": "[brisk, delighted by the rule]"
+},
+{
+"id": "achtzehn.7",
+"sp": "N",
+"text": "In den Keller gehen zehn Stufen. Da wollen alle hin. Nur Oma nicht. Nie.",
+"tag": "[tempting, then puzzled, last word firm]"
+},
+{
+"id": "achtzehn.8",
+"sp": "DU",
+"text": "Warum denn nicht?",
+"tag": "[curious, innocent]"
+},
+{
+"id": "achtzehn.9",
+"sp": "OMA",
+"text": "Knie.",
+"tag": "[short, closing the subject]"
+},
+{
+"id": "achtzehn.10",
+"sp": "N",
+"text": "Das ist gelogen. Und am Samstag kommt es raus. Da sitzt du ganz allein da unten und bist zehn Monate alt.",
+"tag": "[confidential, quickening, then suddenly serious]"
+},
+{
+"id": "achtzehn.11",
+"sp": "N",
+"text": "Und es geht noch eine Stufe tiefer.",
+"tag": "[low, ominous, slow]"
+},
+{
+"id": "rente.1",
+"sp": "N",
+"text": "Hoch ist einfach. Die Fünf in Mathe unterschreibst du selbst. Du bist ja volljährig.",
+"tag": "[breezy, very pleased with himself]"
+},
+{
+"id": "rente.2",
+"sp": "N",
+"text": "Der Aufzug zählt leider nicht. Der ist auch kaputt.",
+"tag": "[matter of fact aside]"
+},
+{
+"id": "rente.3",
+"sp": "N",
+"text": "Erster Stock, sechsundzwanzig. Du findest Vorhänge auf einmal interessant.",
+"tag": "[surprised, discovering a strange new interest]"
+},
+{
+"id": "rente.4",
+"sp": "N",
+"text": "Zweiter Stock, zweiundvierzig.",
+"tag": "[announcing like a lift attendant]"
+},
+{
+"id": "rente.5",
+"sp": "DUM",
+"text": "Wer hat denn hier das Licht angelassen?",
+"tag": "[indignant father, automatic, already switching it off]"
+},
+{
+"id": "rente.6",
+"sp": "N",
+"text": "Hier wohnen die Zwillinge. Sie sind fünf. Zu Hause sind sie siebenunddreißig.",
+"tag": "[fond, then baffled]"
+},
+{
+"id": "rente.7",
+"sp": "N",
+"text": "Um sieben müssen sie trotzdem ins Bett.",
+"tag": "[very dry]"
+},
+{
+"id": "rente.8",
+"sp": "N",
+"text": "Klüger wirst du von der Treppe nicht. Nur dein Rücken weiß Bescheid.",
+"tag": "[dry, a little ache in the back]"
+},
+{
+"id": "rente.9",
+"sp": "N",
+"text": "Ganz oben ist noch eine Leiter. Sprossen zählen auch. Siebenundsechzig.",
+"tag": "[climbing, slightly out of breath, proud]"
+},
+{
+"id": "rente.10",
+"sp": "DUA",
+"text": "Ich hätte dann gern meine Rente.",
+"tag": "[polite, confident pensioner at a counter]"
+},
+{
+"id": "rente.11",
+"sp": "N",
+"text": "Das Amt schickt jemanden, der sich das ansieht. Er ist neunundfünfzig. Auf der achten Stufe bleibt er stehen.",
+"tag": "[official, brisk, then slowing down with curiosity]"
+},
+{
+"id": "rente.12",
+"sp": "AMT",
+"text": "Ach.",
+"tag": "[a quiet, happy discovery]"
+},
+{
+"id": "rente.13",
+"sp": "N",
+"text": "Er macht seine Tasche zu. Er setzt sich hin. Er ist jetzt auch in Rente.",
+"tag": "[calm, unhurried, deeply content]"
+},
+{
+"id": "skischuhe.1",
+"sp": "N",
+"text": "Runter ist schwieriger. Denn runter vergisst man.",
+"tag": "[leaning in, a secret coming]"
+},
+{
+"id": "skischuhe.2",
+"sp": "N",
+"text": "Papa will Marmelade holen. Zehn Stufen, zehn Jahre jünger. Unten steht er im Keller und hat keine Ahnung, was er da soll.",
+"tag": "[energetic, then slower and slower, completely lost]"
+},
+{
+"id": "skischuhe.3",
+"sp": "N",
+"text": "Er nimmt die Skischuhe.",
+"tag": "[deadpan]"
+},
+{
+"id": "skischuhe.4",
+"sp": "N",
+"text": "Oben fällt ihm alles wieder ein.",
+"tag": "[quick, lively]"
+},
+{
+"id": "skischuhe.5",
+"sp": "PAPA",
+"text": "Marmelade!",
+"tag": "[shouting in sudden realisation, annoyed with himself]"
+},
+{
+"id": "skischuhe.6",
+"sp": "N",
+"text": "Er geht noch mal.",
+"tag": "[dry, patient]"
+},
+{
+"id": "skischuhe.7",
+"sp": "PAPA",
+"text": "Marmelade!",
+"tag": "[even louder, despairing]"
+},
+{
+"id": "skischuhe.8",
+"sp": "N",
+"text": "Darum steht man also im Keller und weiß nicht mehr, was man da wollte.",
+"tag": "[amused, as if solving an old mystery]"
+},
+{
+"id": "skischuhe.9",
+"sp": "N",
+"text": "Frau Becker wäscht dreimal am Tag. Immer dieselbe Wäsche.",
+"tag": "[gossiping, amused]"
+},
+{
+"id": "skischuhe.10",
+"sp": "BECKER",
+"text": "Wer lässt die denn hier nass liegen?",
+"tag": "[outraged neighbour, scandalised]"
+},
+{
+"id": "skischuhe.11",
+"sp": "N",
+"text": "Und Oma steht oben an der Tür. Wenn sie etwas nicht vergessen darf, sagt sie es sich laut vor.",
+"tag": "[warm, observant]"
+},
+{
+"id": "skischuhe.12",
+"sp": "OMA",
+"text": "Milch, Eier, Butter. Milch, Eier, Butter.",
+"tag": "[murmuring to herself in a steady rhythm, clearly audible]"
+},
+{
+"id": "skischuhe.13",
+"sp": "DU",
+"text": "Oma, geh doch auch mal runter! Da bist du sechzig!",
+"tag": "[excited, bright, persuading]"
+},
+{
+"id": "skischuhe.14",
+"sp": "OMA",
+"text": "Mein Knie.",
+"tag": "[evasive, a bit too quick]"
+},
+{
+"id": "skischuhe.15",
+"sp": "DU",
+"text": "Das wäre da unten doch auch zehn Jahre jünger.",
+"tag": "[clever, logical, triumphant]"
+},
+{
+"id": "skischuhe.16",
+"sp": "N",
+"text": "Dazu sagt sie nichts.",
+"tag": "[quiet, noticing something]"
+},
+{
+"id": "schild.1",
+"sp": "N",
+"text": "Am Samstag wird Oma siebzig. Sie wünscht sich nichts. Also hast du die beste Idee der Welt. Du schenkst ihr zehn Jahre.",
+"tag": "[warm, then bursting with excitement]"
+},
+{
+"id": "schild.2",
+"sp": "N",
+"text": "Eine Feier. Unten im Keller. Du selbst guckst von der Treppe aus zu.",
+"tag": "[whispering plan, thrilled]"
+},
+{
+"id": "schild.3",
+"sp": "N",
+"text": "Nur, wie weit kannst du runter? Du probierst es ganz vorsichtig. Erste Stufe, neun. Zweite, acht. Dritte, sieben. Da fehlt schon ein Zahn. Vierte, sechs. Fünfte, fünf.",
+"tag": "[careful countdown, playful, getting younger with every step]"
+},
+{
+"id": "schild.4",
+"sp": "DUK",
+"text": "Ich bin schon groß.",
+"tag": "[childlike voice, five years old, very proud, stubborn]"
+},
+{
+"id": "schild.5",
+"sp": "N",
+"text": "Mit fünf weißt du gerade noch, dass du wieder hochmusst. Weiter darfst du nicht.",
+"tag": "[serious, sensible]"
+},
+{
+"id": "schild.6",
+"sp": "N",
+"text": "Damit du das nicht vergisst, hängst du ein Schild auf. Genau an die fünfte Stufe. In Rot. Hier stehen bleiben.",
+"tag": "[careful, official, satisfied]"
+},
+{
+"id": "schild.7",
+"sp": "N",
+"text": "Sehr klug. Du hast nur eine Sache übersehen.",
+"tag": "[mock praise, then ominous]"
+},
+{
+"id": "schlauchboot.1",
+"sp": "N",
+"text": "Runtertragen muss alles Papa. Unten weiß er nicht mehr, wohin damit. Also stehst du auf der fünften Stufe und rufst es ihm zu.",
+"tag": "[brisk, organising]"
+},
+{
+"id": "schlauchboot.2",
+"sp": "DUK",
+"text": "Der Tisch muss auf den Stuhl!",
+"tag": "[childlike voice, five years old, bossy, completely certain]"
+},
+{
+"id": "schlauchboot.3",
+"sp": "N",
+"text": "Du bist eben fünf.",
+"tag": "[shrugging, dry]"
+},
+{
+"id": "schlauchboot.4",
+"sp": "N",
+"text": "Und jedes Mal bringt er etwas anderes mit hoch. Den Schlitten holt er aus der alten Kohlenkammer. Die Tür macht er wieder zu. Glaubt er.",
+"tag": "[lively, amused, last two words suspicious]"
+},
+{
+"id": "schlauchboot.5",
+"sp": "N",
+"text": "Am Freitag steht der halbe Keller im Flur.",
+"tag": "[deadpan report]"
+},
+{
+"id": "schlauchboot.6",
+"sp": "PAPA",
+"text": "Wem gehört denn das Schlauchboot?",
+"tag": "[honestly puzzled, a little accusing]"
+},
+{
+"id": "schlauchboot.7",
+"sp": "MAMA",
+"text": "Dir.",
+"tag": "[flat, patient wife]"
+},
+{
+"id": "schlauchboot.8",
+"sp": "N",
+"text": "Aber unten ist es fertig. Lampions, Omas alter Plattenspieler, und am Stuhl ein roter Luftballon. Nur ganz locker angebunden.",
+"tag": "[enchanted, warm, last sentence quieter and worried]"
+},
+{
+"id": "ballon.1",
+"sp": "N",
+"text": "Samstag. Mama und Papa holen die Torte. Oma zieht sich um. Papa hat unten schon die Musik angemacht. Und dann vergessen, dass sie an ist.",
+"tag": "[festive, busy, then a shake of the head]"
+},
+{
+"id": "ballon.2",
+"sp": "N",
+"text": "Du willst nur kurz gucken. Fünf Stufen. Nicht weiter.",
+"tag": "[innocent, telling himself a lie]"
+},
+{
+"id": "ballon.3",
+"sp": "N",
+"text": "Unten macht sich der Ballon los.",
+"tag": "[hushed, slow]"
+},
+{
+"id": "ballon.4",
+"sp": "N",
+"text": "Mit zehn denkt man: Na und. Mit fünf denkt man: Ballon.",
+"tag": "[reasonable, then pure wonder on the last word]"
+},
+{
+"id": "ballon.5",
+"sp": "N",
+"text": "Neben dir hängt das Schild. Groß und rot.",
+"tag": "[pointing, urgent]"
+},
+{
+"id": "ballon.6",
+"sp": "N",
+"text": "Mit fünf kannst du noch nicht lesen.",
+"tag": "[dry, sinking feeling]"
+},
+{
+"id": "ballon.7",
+"sp": "N",
+"text": "Sechste Stufe. Vier Jahre. Der Ballon ist rot und will zu dir.",
+"tag": "[small child's delight, enchanted]"
+},
+{
+"id": "ballon.8",
+"sp": "N",
+"text": "Siebte Stufe. Drei. Ballon rot.",
+"tag": "[simpler, slower, enchanted]"
+},
+{
+"id": "ballon.9",
+"sp": "N",
+"text": "Achte. Ballon.",
+"tag": "[tiny, breathless]"
+},
+{
+"id": "ballon.10",
+"sp": "N",
+"text": "Neunte. Da!",
+"tag": "[a squeal of joy, very short]"
+},
+{
+"id": "ballon.11",
+"sp": "N",
+"text": "Zehnte.",
+"tag": "[suddenly sober, cold]"
+},
+{
+"id": "elfte.1",
+"sp": "N",
+"text": "Du bist zehn Monate alt. Dein T-Shirt ist ein Zelt. Du weißt nicht, wo du bist, und findest es wunderbar.",
+"tag": "[tender, amused, blissfully clueless]"
+},
+{
+"id": "elfte.2",
+"sp": "N",
+"text": "Der Ballon schwebt in die Kohlenkammer. Und vor der Kohlenkammer geht es noch eine Stufe runter. Die elfte.",
+"tag": "[slow, dread creeping in]"
+},
+{
+"id": "elfte.3",
+"sp": "N",
+"text": "Zehn Stufen, das ist dein ganzes Leben. Eine mehr, und dich gibt es noch gar nicht.",
+"tag": "[very serious, close]"
+},
+{
+"id": "elfte.4",
+"sp": "N",
+"text": "Vier Meter sind es noch. Du krabbelst los.",
+"tag": "[tense, ticking]"
+},
+{
+"id": "elfte.5",
+"sp": "OMA",
+"text": "Kind?",
+"tag": "[calling, uneasy]"
+},
+{
+"id": "helfer.1",
+"sp": "N",
+"text": "Oma steht oben an der Treppe. Sie sieht nur ein großes T-Shirt, das sich ganz allein bewegt.",
+"tag": "[alarmed, a trace of absurdity]"
+},
+{
+"id": "helfer.2",
+"sp": "OMA",
+"text": "Bleib sitzen!",
+"tag": "[shouting down the stairs, frightened]"
+},
+{
+"id": "helfer.3",
+"sp": "N",
+"text": "Aber die Musik ist viel zu laut.",
+"tag": "[breathless]"
+},
+{
+"id": "helfer.4",
+"sp": "BECKER",
+"text": "Ich hol das Kind!",
+"tag": "[heroic, loud, already on her way]"
+},
+{
+"id": "helfer.5",
+"sp": "N",
+"text": "Zehn Stufen, zehn Jahre. Du bist gerade unterm Tisch. Und die Waschmaschine piept.",
+"tag": "[racing, then drily defeated]"
+},
+{
+"id": "helfer.6",
+"sp": "BECKER",
+"text": "So. Die Wäsche.",
+"tag": "[content, humming housewife, all worries forgotten]"
+},
+{
+"id": "helfer.7",
+"sp": "OMA",
+"text": "Das Kind!",
+"tag": "[desperate shout]"
+},
+{
+"id": "helfer.8",
+"sp": "BECKER",
+"text": "Ach Gott, das Kind!",
+"tag": "[horrified, slapping her forehead]"
+},
+{
+"id": "helfer.9",
+"sp": "N",
+"text": "Drei Meter.",
+"tag": "[tense, clipped]"
+},
+{
+"id": "helfer.10",
+"sp": "N",
+"text": "Mama und Papa stehen noch beim Bäcker. Papa sucht den Abholzettel. Der steckt in den Skischuhen.",
+"tag": "[fast, exasperated, last sentence deadpan]"
+},
+{
+"id": "helfer.11",
+"sp": "N",
+"text": "Der Postbote ist klüger. Er schreibt es sich auf die Hand. Kind holen. Er ist fünfundzwanzig. Unten ist er fünfzehn.",
+"tag": "[hopeful, admiring, then a warning]"
+},
+{
+"id": "helfer.12",
+"sp": "POST",
+"text": "Hä? Ich hab doch gar kein Kind.",
+"tag": "[bored teenager, confused, offended]"
+},
+{
+"id": "helfer.13",
+"sp": "N",
+"text": "Zwei Meter.",
+"tag": "[tense, quieter]"
+},
+{
+"id": "helfer.14",
+"sp": "BECKER",
+"text": "Dann gehen Sie doch selber! Wegen dem bisschen Knie!",
+"tag": "[furious with fear, shouting]"
+},
+{
+"id": "helfer.15",
+"sp": "OMA",
+"text": "Es ist nicht das Knie.",
+"tag": "[barely holding together, honest, low]"
+},
+{
+"id": "knie.1",
+"sp": "N",
+"text": "Du warst vier. Oma wollte nur schnell Marmelade holen. Sie stand auf der fünften Stufe, und du hast von oben nach ihr gerufen. Sie hat sich umgedreht.",
+"tag": "[soft, remembering, slow approach]"
+},
+{
+"id": "knie.2",
+"sp": "OMA",
+"text": "Na? Wem gehörst du denn?",
+"tag": "[kind, friendly, the way you speak to a stranger's child]"
+},
+{
+"id": "knie.3",
+"sp": "N",
+"text": "Du hast den ganzen Abend geweint. Du weißt das gar nicht mehr. Sie schon.",
+"tag": "[gentle, honest, hurting for her]"
+},
+{
+"id": "knie.4",
+"sp": "OMA",
+"text": "Da unten kenn ich das Kind nicht. Dann guck ich es wieder an wie ein fremdes.",
+"tag": "[trembling but clear, afraid of herself]"
+},
+{
+"id": "knie.5",
+"sp": "N",
+"text": "Ein Meter.",
+"tag": "[whispered tension]"
+},
+{
+"id": "knie.6",
+"sp": "N",
+"text": "Oma nimmt das Geländer. Und dann macht sie, was sie immer macht, wenn sie etwas auf keinen Fall vergessen darf.",
+"tag": "[resolute, building courage]"
+},
+{
+"id": "knie.7",
+"sp": "OMA",
+"text": "Kind, festhalten, hoch. Kind, festhalten, hoch.",
+"tag": "[determined, rhythmic, gripping the words]"
+},
+{
+"id": "knie.8",
+"sp": "N",
+"text": "Dritte Stufe. Sie vergisst dein Fahrrad.",
+"tag": "[tense, sorry]"
+},
+{
+"id": "knie.9",
+"sp": "OMA",
+"text": "Kind, festhalten, hoch.",
+"tag": "[determined, faster, holding on]"
+},
+{
+"id": "knie.10",
+"sp": "N",
+"text": "Fünfte. Deinen ersten Schultag.",
+"tag": "[tense, sorrowful]"
+},
+{
+"id": "knie.11",
+"sp": "OMA",
+"text": "Festhalten. Hoch.",
+"tag": "[straining to remember]"
+},
+{
+"id": "knie.12",
+"sp": "N",
+"text": "Achte. Dein Dreirad.",
+"tag": "[almost a whisper, tender]"
+},
+{
+"id": "knie.13",
+"sp": "OMA",
+"text": "Hoch.",
+"tag": "[fighting for the last word]"
+},
+{
+"id": "knie.14",
+"sp": "N",
+"text": "Zehnte. Dein erstes Wort.",
+"tag": "[hollow, very quiet]"
+},
+{
+"id": "knie.15",
+"sp": "OMA",
+"text": "Hoch?",
+"tag": "[lost, a real question, small]"
+},
+{
+"id": "unten.1",
+"sp": "N",
+"text": "Unten im Keller steht eine Frau. Sechzig, gutes Knie. Und sie weiß nicht, was sie hier wollte.",
+"tag": "[still, puzzled, light]"
+},
+{
+"id": "unten.2",
+"sp": "N",
+"text": "Sie guckt ins Regal.",
+"tag": "[waiting, slow]"
+},
+{
+"id": "unten.3",
+"sp": "OMA",
+"text": "Marmelade.",
+"tag": "[pleased, relieved, completely wrong]"
+},
+{
+"id": "unten.4",
+"sp": "N",
+"text": "Sie nimmt ein Glas. Sie dreht sich um. Sie geht zur Treppe.",
+"tag": "[agonising, slow, step by step]"
+},
+{
+"id": "unten.5",
+"sp": "N",
+"text": "Dann ist die Platte zu Ende.",
+"tag": "[sudden hush]"
+},
+{
+"id": "unten.6",
+"sp": "N",
+"text": "Und da lacht jemand.",
+"tag": "[barely breathing, hopeful]"
+},
+{
+"id": "unten.7",
+"sp": "N",
+"text": "Du sitzt genau auf der Kante. Der Ballon hängt über der elften Stufe. Du machst dich lang.",
+"tag": "[held breath, urgent, quiet]"
+},
+{
+"id": "unten.8",
+"sp": "N",
+"text": "Sie hatte solche Angst, dass sie dich hier nicht kennt. Aber damals warst du oben und sie unten.",
+"tag": "[warm, tender, slow reasoning]"
+},
+{
+"id": "unten.9",
+"sp": "N",
+"text": "Heute seid ihr beide unten. Für sie ist es zehn Jahre früher. Und da gab es dich schon. Seit zehn Monaten.",
+"tag": "[wonder rising, joy underneath]"
+},
+{
+"id": "unten.10",
+"sp": "OMA",
+"text": "Da bist du ja.",
+"tag": "[overflowing with love, soft, as if she had just been looking for him]"
+},
+{
+"id": "hoch.1",
+"sp": "N",
+"text": "Sie hält dich fest. Sie weiß nicht, warum sie hier ist. Aber sie weiß, wohin mit dir. Hoch.",
+"tag": "[deep relief, warm, last word firm]"
+},
+{
+"id": "hoch.2",
+"sp": "N",
+"text": "Erste Stufe. Dein erstes Wort.",
+"tag": "[bright, climbing]"
+},
+{
+"id": "hoch.3",
+"sp": "DUB",
+"text": "Oma.",
+"tag": "[childlike voice, tiny toddler, first word ever, delighted]"
+},
+{
+"id": "hoch.4",
+"sp": "N",
+"text": "Zweite, dritte, vierte. Du kriegst Zähne und Locken.",
+"tag": "[brisk, joyful]"
+},
+{
+"id": "hoch.5",
+"sp": "N",
+"text": "Fünfte. Hier hat sie dich mal gefragt, wem du gehörst. Diesmal fragt sie nicht.",
+"tag": "[slower, moved]"
+},
+{
+"id": "hoch.6",
+"sp": "N",
+"text": "Sechste.",
+"tag": "[light]"
+},
+{
+"id": "hoch.7",
+"sp": "DUK",
+"text": "Hier. Stehen. Bleiben.",
+"tag": "[childlike voice, six years old, reading aloud slowly, word by word, proud]"
+},
+{
+"id": "hoch.8",
+"sp": "OMA",
+"text": "Jetzt nicht.",
+"tag": "[out of breath, loving, no time]"
+},
+{
+"id": "hoch.9",
+"sp": "N",
+"text": "Du wirst mit jeder Stufe schwerer. Und sie mit jeder Stufe älter. Sie lässt nicht los. Sieben. Acht. Neun.",
+"tag": "[straining, effortful, rising]"
+},
+{
+"id": "hoch.10",
+"sp": "N",
+"text": "Oben steht eine Frau, siebzig, mit einem zehnjährigen Kind auf dem Arm.",
+"tag": "[quiet amazement, touched]"
+},
+{
+"id": "hoch.11",
+"sp": "DU",
+"text": "Oma? Du kannst mich runterlassen.",
+"tag": "[embarrassed, gentle]"
+},
+{
+"id": "hoch.12",
+"sp": "OMA",
+"text": "Gleich.",
+"tag": "[holding on, voice thick, smiling]"
+},
+{
+"id": "hoch.13",
+"sp": "DU",
+"text": "Ich wollte dir zehn Jahre schenken.",
+"tag": "[a little sad, apologising]"
+},
+{
+"id": "hoch.14",
+"sp": "OMA",
+"text": "Die hab ich doch schon.",
+"tag": "[simple, warm, looking straight at him]"
+},
+{
+"id": "torte.1",
+"sp": "N",
+"text": "Gefeiert wird im Flur. Erdgeschoss. Da ist jeder so alt, wie er ist.",
+"tag": "[cheerful, settled]"
+},
+{
+"id": "torte.2",
+"sp": "PAPA",
+"text": "Du hast Marmelade geholt? Wie hast du das gemacht?",
+"tag": "[stunned admiration]"
+},
+{
+"id": "torte.3",
+"sp": "N",
+"text": "Sogar der Mann vom Amt kommt runter. Acht Stufen, für ein Stück Torte.",
+"tag": "[delighted]"
+},
+{
+"id": "torte.4",
+"sp": "AMT",
+"text": "Oh nein. Ich arbeite ja noch.",
+"tag": "[sinking horror, fifty nine and employed again]"
+},
+{
+"id": "torte.5",
+"sp": "N",
+"text": "Er nimmt die Torte mit nach oben.",
+"tag": "[dry, brisk]"
+},
+{
+"id": "torte.6",
+"sp": "N",
+"text": "Und an der fünften Stufe hängt ein neues Schild. Ohne Buchstaben.",
+"tag": "[warm, proud, meaningful]"
+},
+{
+"id": "torte.7",
+"sp": "MAMA",
+"text": "Und wer räumt das jetzt alles auf?",
+"tag": "[hopeful, looking around the room]"
+},
+{
+"id": "torte.8",
+"sp": "N",
+"text": "Du gehst acht Stufen hoch.",
+"tag": "[innocent, sly]"
+},
+{
+"id": "torte.9",
+"sp": "DUG",
+"text": "Ich bin achtzehn.",
+"tag": "[smug, deep, brand new adult]"
+},
+{
+"id": "torte.10",
+"sp": "MAMA",
+"text": "Oma?",
+"tag": "[last hope, sweetly pleading]"
+},
+{
+"id": "torte.11",
+"sp": "OMA",
+"text": "Knie.",
+"tag": "[instant, short, very satisfied]"
+}
+]
