@@ -33,7 +33,7 @@ P.reg('c11_hocker', c => { for (const d of [-1, 1]) { line(c, [[d * 56, -90], [d
   X.BP = [2.25, .36, TZ]; X.BD = [1.71, .36, TZ];
   X.tisch = (k, dreh, z = {}) => { const v = dreh === 180 ? 1 : -1; for (const [b, q, w] of [[X.BP, z.papa || {}, -4], [X.BD, z.du || {}, 5]]) { X.flach(k, b, dreh + w, 1, 'c11_brett', { dick: .02 }); X.flach(k, [b[0] + v * .025, b[1], b[2] + .02], dreh + w * 2.4, 1.0, 'c11_scheibe', { dick: .022, ...q }); }
     if (z.reihe !== 0) for (let i = 0; i < 4; i++) k.prop('c11_gurke', { welt: [X.BD[0] - .12 + i * .072, X.BD[1] - .135, TZ + .001], rot: (i % 2 ? 5 : -4) + (i === 3 ? k.kf(z.kipp || [[0, 0]]) : 0), dreh: [12, -8, 6, -14][i], s: 1.05, breit: .03, schlag: .2 });
-    for (const [x, y] of [[2.30, .92], [1.66, .92]]) if (z.dosen !== 0) k.prop('dose', { welt: [x, y, TZ], offen: 1, dreh: 0, breit: .08 }); k.prop('c11_glas', { welt: [1.985, .27, TZ], s: .95, breit: .05 }); };
+    for (const [x, y] of [[2.30, .92], [1.66, .92]]) if (z.dosen !== 0) k.prop('dose', { welt: [x, y, TZ], offen: 1, dreh: 0, breit: .08 }); if (z.glas) k.prop('c11_glas', { welt: [1.985, .27, TZ], s: .95, breit: .05 }); };
   X.RAND = [X.BD[0], X.BD[1] - .135];
   // Hand streicht: Punkt ueber der Scheibe b, u 0..1 Fortschritt, dazu kleines Hin und Her quer
   X.streich = (k, b, u, hoch = .105) => { const t = k.t, q = Math.sin(t * 7.2); return [b[0] - mix(-.06, .07, clamp(u)) - .03 + .012 * q, b[1] + .045 * q - .02, b[2] + hoch + .012 * Math.max(0, Math.cos(t * 7.2))]; };
