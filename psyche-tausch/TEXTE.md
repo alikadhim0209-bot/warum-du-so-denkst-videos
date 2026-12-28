@@ -18,7 +18,7 @@ Clara hat einen Pool, einen Fahrer und einen Kühlschrank, der spricht. Tom hat 
 4:33 Claras Idee
 
 Die Geschichte und der Heimweh-Punktestand sind erfunden. Die Forschung ist echt:
-• Luthar & Latendresse 2005, Sechstklässler in den USA, wie nah sie ihre Eltern erleben (Durchschnittswerte, vereinfacht gezeichnet): https://pmc.ncbi.nlm.nih.gov/articles/PMC1948879
+• Luthar & Latendresse 2005, Sechstklässler in den USA, wie nah sie ihre Eltern erleben (Durchschnittswerte, vereinfacht gezeichnet): https://www.cambridge.org/core/journals/development-and-psychopathology/article/comparable-risks-at-the-socioeconomic-status-extremes-preadolescents-perceptions-of-parenting/075A2420B922FAEB200408329E1ADBF1
 
 #Familie #Psychologie #Kindheit
 
