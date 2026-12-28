@@ -136,3 +136,5 @@ Am Film noch zu beachten:
 - Das Wesen steht nie steif: gebückt, tastend, immer in Bewegung. Gesicht erst beim Glühen (0:40).
 - 1:07 ist nur die Klinke wichtig, Ronja steht dort noch am Bildrand.
 - Bei der Nahaufnahme (0:18) Kinnschatten weich halten.
+
+**Für den Fertigbau gemerkt (28.12.):** Bei 0:18 teilt das Seitenlicht Kolbs Stirn mit einer senkrechten geraden Kante in zwei Hälften. Weicher oder schräg machen, erst vor dem großen Rechnen.
