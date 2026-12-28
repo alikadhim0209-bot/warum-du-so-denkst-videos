@@ -29,7 +29,7 @@ module.exports = (S0, T) => {
   S([5, 'Du'], K, fk('tisch'), k => { k.weg([0, .8, 'lin']); k.hand(2); G.platte(k); const p = k.w('piept') - .05; for (const q of [0, .28, .56]) k.sfx('waschmaschine_piept', p + q, .7); H.baby(k, { welt: [[0, -1.0, 3.62, Z], [k.d, -.84, 3.72, Z, 'lin']], blick: 62, emo: [[0, 'happy'], [1.4, 'laugh']], look: [0, -.6] });
     A(k, 'becker51', [.55, 2.95, Z], { blick: [[0, 95], [.8, 38], [1.4, 38], [p - .1, 62], [p + .3, 2]], emo: [[0, 'smile'], [p + .1, 'surprised'], [p + .5, 'happy']], arms: still, look: [[0, 0, -.1], [p, .8, 0]] }); });
   // 6 Becker nimmt den Korb auf die Huefte, sehr zufrieden, Kinn hoch · hinter ihr krabbelt das T-Shirt von links nach rechts vorbei · Waesche dampft · 0,5 s stehen
-  S(6, K, fk('masch'), k => { k.weg([0, .7, 'lin']); k.hand(2); G.platte(k); H.baby(k, { welt: [[0, .75, 3.95, Z], [k.d, .2, 4.35, Z, 'lin']], blick: 145, emo: 'happy' }); k.sfx('krabbeln', .3, .3, { dauer: 1.8 });
+  S(6, K, fk('masch'), k => { k.weg([0, .7, 'lin']); k.hand(2); G.platte(k); H.baby(k, { welt: [[0, 1.45, 2.5, Z], [k.d, .62, 2.62, Z, 'lin']], blick: 175, emo: 'happy' }); k.sfx('krabbeln', .3, .3, { dauer: 1.8 });
     A(k, 'becker51', [1.5, 3.3, Z], { blick: 138, hold: { B: { p: 'waeschekorb16', dampf: 1 } }, emo: [[0, 'smile'], [.5, 'proud'], [k.le(6), 'smug']], look: [0, .2], dy: [[0, 10], [.35, 0]] }); });
 
   // 7 Oben: Becker steht strahlend mit dem Korb in der Tuer · Oma zeigt mit ganzem Arm hinunter · Becker sieht den Korb an, sieht Oma an: es faellt ihr ein

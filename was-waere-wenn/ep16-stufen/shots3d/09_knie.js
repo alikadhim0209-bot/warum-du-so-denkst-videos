@@ -36,7 +36,7 @@ module.exports = (S0, T) => {
   S([6, 'Und'], V, { ...fv('omanah'), off: -.08 }, k => { k.weg([.5, 1, 'sanft']); k.hand(1.1); k.mood('schallplatte'); G.herz(k, .56, .5); const v = k.w('vergessen'); oma(k, { emo: [[0, 'worried'], [.5, 'g_sammelt'], [v, 'determined']], look: [0, .5], dy: [[.4, 0], [1.1, -8], [2.0, 0]], arms: still, greif: { R: { welt: [-.5, .16, .72] } }, laute: [[0, 'zu'], [1.3, 'i', .3], [1.55, 'zu'], [2.0, 'e', .3], [2.3, 'zu'], [2.8, 'o', .3], [3.0, 'zu']] }); });
   // 7a Der Fuss geht ueber die Kante. Dieselbe Hoehe wie in 03: Kante, Schuh, erste Kreidezahl. Er setzt auf.
   const T7 = [.55, 1.9];
-  S(7, K, { ...fk('fuss'), off: -.35 }, k => { k.weg([0, 1, 'lin']); k.hand(.8); G.platte(k, .45); H.stufe(k, 'omaf', { lauf: [[-9, 0], [.95, -1]], emo: 'determined', ton: .7, greif: { R: { welt: [-.5, .16, .72] } } }); });
+  S(7, K, { ...fk('fuss'), off: -.35 }, k => { k.weg([0, 1, 'lin']); k.hand(.8); G.platte(k, .45); H.stufe(k, 'omaf', { lauf: [[-9, 0], [.95, -1]], emo: 'determined', ton: .7, tiefe: -.25, greif: { R: { welt: [-.5, .16, .72] } } }); });
   // 7 bis 15: EIN Weg. Oma von vorn, die Kamera weicht vor ihr zurueck. Mit jeder Stufe aufrechter, heller, juenger; das Gesicht vergisst. Rechts von ihr die Fotos: jedes wird dunkel, wenn sie vorbei ist. Musik kommt naeher.
   // Zeiten im Kapitel (aus cli info): Stufe 2 bei 34.6, 3 bei 36.1, 4 bei 39.4, 5 bei 41.0, 6 bei 43.9, 7 bei 44.9, 8 bei 45.7, 9 bei 47.9, 10 bei 48.9
   const WEG = [[32.75, -1], [34.55, -2], [36.1, -3], [39.35, -4], [41.05, -5], [43.85, -6], [44.85, -7], [45.75, -8], [47.95, -9], [48.95, -10]];
