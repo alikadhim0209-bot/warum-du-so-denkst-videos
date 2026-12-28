@@ -940,5 +940,11 @@
   "dateien": [
    "kurbel.mp3"
   ]
+ },
+ "hydraulik": {
+  "art": "k",
+  "dateien": [
+   "hydraulik.mp3"
+  ]
  }
 }
