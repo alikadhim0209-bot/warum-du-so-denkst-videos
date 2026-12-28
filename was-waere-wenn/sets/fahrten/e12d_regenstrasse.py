@@ -12,7 +12,9 @@ G = {
     'r_lang': ([((_L[10] - .4, -2.9, 1.5), (_L[10] - .2, 1.2, 1.35), 27), ((_L[10] + .7, -2.9, 1.5), (_L[10] + .95, 1.1, 1.35), 27), ((_L[10] + 1.8, -2.85, 1.5), (_L[10] + 2.1, 1.0, 1.35), 27)], _P(_L[10]), {}),
     'r_bong': ([((_L[11] - 1.9, -4.3, 1.75), (_L[11] - .7, .55, 2.0), 22), ((_L[11] - 1.6, -3.9, 1.7), (_L[11] - .5, .55, 1.86), 23), ((_L[11] - 1.2, -2.35, 1.5), (_L[11] - .36, .55, 1.42), 26)], _P(_L[11] - .35, .6), {}),
 }
+WEG = {'r_bong': 11, 'r_lang': 10, 'r_schirm': 9}                         # diese Laterne fehlt im Bild: 9 und 10 wuerden genau dann vor den Gesichtern stehen, wenn sich die zwei ansehen
 for _n, _q in G.items():
-    for _o in L12:
-        _o.hide_render = _n == 'r_bong'
+    for _i, _O in LTEILE.items():
+        for _o in _O:
+            _o.hide_render = WEG.get(_n) == _i
     fahrten('e12d_regenstrasse', {_n: _q})

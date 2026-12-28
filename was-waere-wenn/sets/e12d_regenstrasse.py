@@ -72,6 +72,7 @@ def mast(x, y, delle):
     o = A.netz(V, F, K.m, True); o.location = (x, y, 0); return o
 
 
+LTEILE = {}                                                                # Teile je Laterne
 L12 = []                                                                   # Teile der zwoelften Laterne
 
 
@@ -87,8 +88,9 @@ def laternen12():
             for o in set(bpy.data.objects) - alt:                          # der Ring auf 1,2 m sass zu nah an der Delle
                 if o.type == 'MESH' and abs(o.location.z - 1.2) < .08 and o.dimensions.z < .1:
                     bpy.data.objects.remove(o)
-        else:
-            L12.extend(set(bpy.data.objects) - alt)
+        LTEILE[i] = [o for o in set(bpy.data.objects) - alt if o.type == 'MESH']
+        if i == 11:
+            L12.extend(LTEILE[i])
 
 
 exec(compile(_s, 'e12d_regenstrasse<e15_stadt', 'exec'), globals())
