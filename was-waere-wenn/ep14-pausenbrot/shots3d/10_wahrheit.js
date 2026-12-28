@@ -74,5 +74,5 @@ module.exports = (S, T) => {
   // 18a - · - · Uhr: 6:01, laeuft weiter · - · tick · -
   SH(18, 'uhr', k => { k.weg([.1, .7, 'lin']); k.hand(1.4); C.busuhr(k, 6, 1, 2, { lauf: 1, bus: B }); C.tick(k, .4); });
   // 18b Totale im Gang: unten die beiden, umarmt, oben die Uhr; Papa sieht nicht hin, er drueckt DU nur fester · Hand streicht einmal ueber den Ruecken · Augen zu · Sonne steigt, Licht wird waermer · Voegel, Musik · Staub im Licht
-  SH([18, 'Papas'], 'schluss', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); arm(k, { p: { lean: 5 + atmet(k), welt: [1.66, 3.46, .36], tiefe: .12 }, d: { lean: 7 + atmet(k), tiefe: -.1, traenen: .3 } }); });
+  SH([18, 'Papas'], 'schluss', k => { k.weg([.25, 1, 'sanft']); k.hand(1.6); arm(k, { p: { lean: 3 + atmet(k), welt: [1.38, 3.56, .36], dreh: -82, tiefe: .25 }, d: { lean: 5 + atmet(k), welt: [B[0] + UM[0], B[1] + UM[1] - .08, .36], dreh: 82, tiefe: -.3, traenen: .3 } }); });
 };
