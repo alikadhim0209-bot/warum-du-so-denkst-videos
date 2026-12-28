@@ -254,6 +254,9 @@ def kabine():
     du, gr, hz = mat(DUNKEL, .6), mat('#4a5568', .7), mat('#b9794a', .6, wood=True)
     z = BODEN_Z
     with grp('kabine'):
+        with grp('fahrersitz'):
+            pass
+        _alt = set(o.name for o in bpy.data.objects)
         # Podest und Fahrersitz
         _k(-4.75, -3.9, -1.16, -.18, z, z + .1, gr, .015)
         cyl(-4.35, -.62, z + .1, .13, .2, du, r2=.09); _k(-4.6, -4.12, -.86, -.38, z + .42, z + .54, mat('#3f7fb8', .95, noise=.1, noise_scale=30), .05); _k(-4.58, -4.14, -.84, -.4, z + .28, z + .43, du, .03)
@@ -261,6 +264,7 @@ def kabine():
         for i in range(5):                                           # Holzperlenauflage
             for j in range(9):
                 ball(-4.135 + j * .008, -.76 + i * .07, z + .56 + j * .058, .017, hz, sub=2)
+        G.setdefault('fahrersitz', []).extend(o for o in bpy.data.objects if o.name not in _alt)
         # Lenkrad flach geneigt
         a = math.radians(28)
         P_ = [(-4.92 + .25 * math.cos(w) * math.cos(a), -.62 + .25 * math.sin(w), z + .84 - .25 * math.cos(w) * math.sin(a) * -1) for w in [i * math.pi / 18 for i in range(36)]]
