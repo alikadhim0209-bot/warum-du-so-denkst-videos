@@ -119,3 +119,7 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - Termine neuer Videos: 10:09, 16:09, 21:51, damit nicht zwei Kanäle in derselben Minute hochladen.
 - Haut (28.12., weitergegeben): warm und lebendig, nicht grau, orange oder plastikhaft; Gesicht, Hals und Hände gleicher Ton; Wangen, Nase, Ohren, Finger leicht rötlicher; Blaulicht und Farblook dürfen sie nicht entfärben. Vor dem Rendern Probebild mit Gesicht und Hand bei Tag und Nacht. Verschiedene natürliche Hauttöne.
 - Meldungen an Ali: immer den Film mit Titel nennen, dann kurz worum es geht, dann Frage und Rat.
+
+## Wasserzeichen (über die Videozentrale weitergegeben, 28.12., nur NEUE Videos)
+- @mord.akteee und darunter 22 auf neutralen eigenen Dingen in der Szene (Aktenmappe, Kalender, Tasse). Nie auf echten Fotos, nachgebauten Beweisen, Opfern oder Tätern.
+- Bilder: Repo Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/wasserzeichen/ (mordakte-…). Beim nächsten neuen Film ansehen und Ali im Probebild zeigen.
