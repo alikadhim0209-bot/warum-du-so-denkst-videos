@@ -19,6 +19,7 @@
 //   farbe            { k: 0..1, bis: v, nass: 1 }  Papas Weinrot, Bahn fuer Bahn von links;  { streif: 1 }  der Strich auf dem kleinen Brot (10)
 //   druck            [{ u, v, ru, rv, t }]  weich eingedrueckt (t = Tiefe in eigenen Massen, .06 = sechs Hundertstel der Laenge)
 //   ruck             1.03 = kurz groesser (Knack);  beben 0..1 = zittert     weltform (x,y,z) => [x,y,z]  freie Verformung
+//   nur: 1           nichts zeichnen, nur die Rueckgabe (Figur greift ans Brot und soll VOR dem Brot gezeichnet werden: erst H.brot({nur:1}), Figur, dann H.brot)
 //   schatten, schlag, kontakt, strich, weich, alpha, licht {kraft, umgebung, farbe, himmel, boden, sonne}
 //   Rueckgabe b: b.P(u, v, w) Weltpunkt auf dem Brot, b.p(u, v, w) Bildpunkt {x, y, z, ppm}, b.L
 //   Punkte: H.DAUMEN = [.19, .60, .28] Daumenabdruck · [0, 1, .23] Kuppe der oberen Scheibe · [0, 0, .14] Unterkante · w .10 bis .135 Butter
@@ -43,7 +44,7 @@ module.exports = T => {
   const kf1 = (k, v) => Array.isArray(v) && Array.isArray(v[0]) && typeof v[0][0] === 'number' ? k.wkf(v) : v;
   H.brot = (k, tag, o = {}) => { const V = typeof tag === 'number' ? { L: tag, welt: [0, 0, 0] } : TAG[tag], q = { ...V, ...o }; for (const n of ['blick', 'neig', 'roll', 'auf', 'ruck', 'beben', 'L', 'welt']) if (q[n] !== undefined) q[n] = kf1(k, q[n]); if (q.riss) q.riss = { ...q.riss, k: kf1(k, q.riss.k) }; if (q.farbe) q.farbe = { ...q.farbe, k: kf1(k, q.farbe.k) }; if (q.druck) q.druck = q.druck.map(d => ({ ...d, t: kf1(k, d.t) }));
     const bodenz = q.bodenz === undefined ? q.welt[2] : q.bodenz; if (q.ruck) q.L *= q.ruck; if (q.beben) { const t = k.wt; q.neig = (q.neig || 0) + q.beben * .35 * Math.sin(t * 47); q.roll = (q.roll || 0) + q.beben * .3 * Math.sin(t * 61 + 1); }
-    const Z = B.stelle(q), S = { L: q.L, P: Z.P, p: (u, v, w) => k.p3(...Z.P(u, v, w)), N: Z.N, U: Z.U, V: Z.V, W: Z.W }; if (!k.q3 || !B.fertig() || k.ctx.canvas.width < 100) return S;
+    const Z = B.stelle(q), S = { L: q.L, P: Z.P, p: (u, v, w) => k.p3(...Z.P(u, v, w)), N: Z.N, U: Z.U, V: Z.V, W: Z.W }; if (q.nur || !k.q3 || !B.fertig() || k.ctx.canvas.width < 100) return S;
     const m = k.p3(...Z.P(0, .5, .14)); if (m.z > .06) S.F = N3.malen(k, Z.N, B.stoffe(q.L, Z.achse, B.zustand(q, Z)), licht(k, q.licht), { schatten: q.schatten, schlag: q.schlag, kontakt: q.kontakt, bodenz, kontakthoch: Math.max(.02, .07 * q.L), trennt: B.trennt(Z, q.L), px: strichpx(q.L * m.ppm), strich: q.strich, weich: q.weich, alpha: q.alpha, tiefe: q.tiefe }); return S; };
   // einzelne Gurkenscheibe: Ausschnitt des Netzes
   let GN = null; const gurkennetz = () => { if (GN) return GN; const G = B.form(0), neu = new Map(), P0 = [], UV = [], AA = [], R = [], TT = [], M = []; for (let t = 0; t < G.M.length; t++) if (G.M[t] === 5) { const e = [0, 1, 2].map(j => G.T[3 * t + j]); if (!e.every(i => Math.hypot(G.P[3 * i] + .13, G.P[3 * i + 1] - .30) < .145)) continue; for (const i of e) { if (!neu.has(i)) { neu.set(i, P0.length / 3); P0.push(G.P[3 * i] + .13, G.P[3 * i + 1] - .30, G.P[3 * i + 2] - .152); UV.push(G.UV[2 * i], G.UV[2 * i + 1]); AA.push(1); R.push(0); } TT.push(neu.get(i)); } M.push(5); } return GN = { n: AA.length, P0, UV: new Float32Array(UV), A: new Float32Array(AA), R: new Float32Array(R), T: new Uint32Array(TT), M: new Uint8Array(M) }; };
