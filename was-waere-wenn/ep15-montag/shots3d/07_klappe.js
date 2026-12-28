@@ -42,7 +42,7 @@ module.exports = (S, T) => {
   // 6  DU haengt wie ein Faultier am Rad: Haende oben, Fuesse auf dem Kranz, Helm rutscht ueber die Augen · 0,5 s stehen lassen · stoff, plopp vom Helm
   S([3, 'hängst', 2], KL, I('seite'), k => {
     const e = k.le(3); k.weg([0, .4, 'lin']); k.hand(2); raum(k); k.sfx('sprung', .05, .4); k.sfx('plopp', e, .35); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }), sch = Math.sin(k.t * 3.4) * 3 * Math.exp(-k.t * .5);
-    du(k, [[0, 0, 2.95, 0], [.32, 0, 2.98, .30, 'steig'], [k.d, 0, 2.97, .27]], { blick: 90, legs: [[0, 'absprung'], [.28, 'sit']], arms: 'ruetteln', greif: { L: r.punkt(172), R: r.punkt(8) }, rot: sch, schatten: .5, emo: [[0, 'strain'], [e, 'deadpan']], sp: { rutsch: k.kf([[e - .2, 0], [e + .08, .75, 'fall']]) } });
+    du(k, [[0, 0, 2.95, 0], [.36, 0, 2.98, .46, 'steig'], [k.d, 0, 2.97, .43]], { blick: 90, legs: [[0, 'absprung'], [.28, 'sit']], arms: 'ruetteln', greif: { L: r.punkt(172), R: r.punkt(8) }, rot: sch, schatten: .5, emo: [[0, 'strain'], [e, 'deadpan']], sp: { rutsch: k.kf([[e - .2, 0], [e + .08, .75, 'fall']]) } });
   });
   // 7  "Links rum." Stimme von hinten. DU vorn, noch am Rad, friert ein; erst Augen, dann Kopf. Hinten in der Tuer nur ein Umriss gegen den Regen · Musik weg
   S(4, KL, I('ruecken'), k => {
@@ -70,7 +70,7 @@ module.exports = (S, T) => {
   // 12  Opa legt beide Haende auf das Rad wie auf ein altes Pferd, spricht zum Rad · DU schaut zu ihm hoch · neu: Haende streichen
   S(8, KL, I('seitel'), k => {
     k.weg([.2, .75, 'lin']); k.hand(2); raum(k, .26); k.sfx('streichen', 1.0, .3, { dauer: 1.6 }); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }), s = 6 * Math.sin(k.t * 1.3);
-    du(k, [1.35, 2.35], { zu: [.35, 2.85], kopf: 6, arms: 'down', emo: 'curious', look: [-.4, -.55] }); opa(k, [[0, .75, 2.35], [1.0, .38, 2.82]], { blick: [[0, 130], [1, 104]], legs: [[0, 'walk'], [1, 'stand']], arms: 'ruetteln', greif: { L: { welt: r.punkt(152 + s), k: [[.7, 0], [1.3, 1]] }, R: { welt: r.punkt(12 + s), k: [[.8, 0], [1.4, 1]] } }, kopf: [[1.2, 0], [1.8, -28]], look: [0, .3], emo: 'touched' });
+    du(k, [1.55, 2.05], { zu: [.35, 2.85], kopf: 6, arms: 'down', emo: 'curious', look: [-.4, -.55] }); opa(k, [[0, .75, 2.35], [1.0, .38, 2.82]], { blick: [[0, 130], [1, 104]], legs: [[0, 'walk'], [1, 'stand']], arms: 'ruetteln', greif: { L: { welt: r.punkt(152 + s), k: [[.7, 0], [1.3, 1]] }, R: { welt: r.punkt(12 + s), k: [[.8, 0], [1.4, 1]] } }, kopf: [[1.2, 0], [1.8, -28]], look: [0, .3], emo: 'touched' });
   });
   // 13  "Immer. Zwanzig Jahre lang." Nah auf die Haende: Sie kennen jede Kerbe
   S([8, 'Immer'], KL, I('gesichter'), k => {
