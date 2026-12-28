@@ -379,7 +379,7 @@ function beine3(name, B, st, t, w) {
     case 'cast': case 'casthop': { const j = name === 'casthop' ? Math.max(0, Math.sin(ph * 2 * Math.PI)) : 0; r.L = P(-g * .15, 0, 0); r.R = P(g * 1.15, L * .14, L * .2); r.root = -j * L * .16; r.cast = 1; return r; }
     case 'baumelt': { const q = Math.sin(t * 2.3) * L * .09, u = Math.sin(t * 2.3 + .9) * L * .09; r.L = P(-g * .8, L * .03, L * .03 + q, -34); r.R = P(g * .8, L * .06, -L * .05 + u, -40); return r; } // haengt frei: Beine baumeln, Fussspitzen nach unten
     case 'fliegt': { const q = Math.sin(t * 8.3) * L * .08; r.L = P(-g * .55, L * .02, -L * .05 + q, -58); r.R = P(g * .55, L * .1, -L * .16 - q, -64); return r; } // wird waagerecht gezogen: Beine lang nach hinten, Fuesse gestreckt
-    case 'frei': { const q = st.bein ? st.bein(B, t) : null; r.L = q ? P(...q.L) : P(-g, 0, ab(-1)); r.R = q ? P(...q.R) : P(g, 0, ab(1)); if (q) for (const n of ['hip', 'lehn', 'roll', 'schwung', 'back']) if (q[n] !== undefined) r[n] = q[n]; return r; } // Folge 16: Fuesse aus k.actor({ legs: 'frei', bein: (B, t) => ({ L: [quer, hoch, vor, Neigung], R, hip, lehn }) }), z. B. Treppe
+    case 'frei': { const q = st.bein ? st.bein(B, t) : null; r.L = q ? P(...q.L) : P(-g, 0, ab(-1)); r.R = q ? P(...q.R) : P(g, 0, ab(1)); if (q) for (const n of ['hip', 'lehn', 'roll', 'schwung', 'back', 'hipAbs', 'sitz', 'kL', 'kR']) if (q[n] !== undefined) r[n] = q[n]; return r; } // Folge 16: Fuesse aus k.actor({ legs: 'frei', bein: (B, t) => ({ L: [quer, hoch, vor, Neigung], R, hip, lehn }) }), z. B. Treppe
     default: r.L = P(-g, 0, ab(-1)); r.R = P(g, 0, ab(1)); return r;
   }
 }

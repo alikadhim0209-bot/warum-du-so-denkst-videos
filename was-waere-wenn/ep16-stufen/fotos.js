@@ -1,0 +1,22 @@
+// Vier Familienfotos fuer die Wand der Kellertreppe (09: Fahrrad, erster Schultag, Dreirad, Baby).  node ep16-stufen/fotos.js -> sets/e16_foto1..4.jpg
+const fs = require('fs'), path = require('path'), { createCanvas } = require('@napi-rs/canvas'), T = require('../engine/core.js'), R = require('../engine/rig.js'), R2 = require('../engine/rig2.js'), C = require('./cast.js'), { shape, line, ell, poly, rr } = R;
+const W = 480, H = 400, D = Math.PI / 180;
+const grund = (himmel, boden, y = 268) => { const c = createCanvas(W, H), x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, y); g.addColorStop(0, himmel[0]); g.addColorStop(1, himmel[1]); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = boden; x.beginPath(); x.moveTo(0, y); x.quadraticCurveTo(W / 2, y - 22, W, y); x.lineTo(W, H); x.lineTo(0, H); x.fill(); return [c, x]; };
+const figur = (x, name, px, py, s, st, sp = {}) => { x.save(); x.translate(px, py); x.scale(s, s); const q = { ...C[name] }; Object.assign(q, sp); R2.drawChar(x, q, { emo: 'happy', arms: 'down', legs: 'stand', dreh: 0, kopf: 0, look: [0, 0], ruhig: true, talk: 0, pitch: 0, yaw: 0, noblink: 1, neu: 1, leben: 0, squash: 0, lean: 0, ...st }, 1); x.restore(); };
+const rad = (x, px, py, r, f = '#39405a') => { shape(x, ell(px, py, r, r), '#f3f0e6', { lw: 9, sh: false }); x.lineWidth = 9; x.strokeStyle = f; x.beginPath(); x.arc(px, py, r - 5, 0, 7); x.stroke(); shape(x, ell(px, py, 6, 6), f, { lw: 3, sh: false }); };
+const baum = (x, px, py, s, f = '#6fae5a') => { line(x, [[px, py], [px, py - 60 * s]], 12 * s, '#7a4f2e'); for (const [a, b, r] of [[-22, -78, 30], [22, -80, 30], [0, -104, 34]]) shape(x, ell(px + a * s, py + b * s, r * s, r * s), f, { lw: 5, sh: false }); };
+
+// damals natuerlich nicht das grosse gelbe T-Shirt
+const KL = (f, h, p) => ({ _du: 0, koerperteil: undefined, short: undefined, hosenbein: undefined, schulter: undefined, top: f, sleeve: f, pants: h, ...p });
+const G = []; let c, x;
+// 1 Fahrrad: DU mit acht, Arme hoch, faehrt freihaendig
+[c, x] = grund(['#8ecdf0', '#e8f4ea'], '#8fbf6a'); baum(x, 74, 262, 1); baum(x, 420, 256, .8, '#7fb85c'); x.fillStyle = '#d9c49a'; x.fillRect(0, 318, W, 50);
+rad(x, 158, 306, 44); rad(x, 316, 306, 44); figur(x, 'du8', 232, 318, .47, { dreh: 38, arms: 'up', legs: 'stand', emo: 'laugh' }, KL('#5fae8a', '#3f5f94')); line(x, [[158, 306], [206, 246], [276, 246], [316, 306]], 15); line(x, [[158, 306], [206, 246], [276, 246], [316, 306]], 8, '#d9402f'); line(x, [[276, 246], [292, 206], [312, 200]], 13); line(x, [[276, 246], [292, 206], [312, 200]], 6, '#d9402f'); G.push(c);
+// 2 Erster Schultag: DU mit sechs und Schultuete
+[c, x] = grund(['#f7d9a0', '#fbeed2'], '#c9a27a', 300); shape(x, rr(300, 60, 130, 236, 6), '#b5533a', { lw: 8 }); shape(x, rr(322, 96, 86, 200, 4), '#4f7fb0', { lw: 7 }); figur(x, 'du6', 200, 366, .63, { emo: 'joy', arms: 'hug' }, KL('#f4efe2', '#4a5a8a'));
+shape(x, poly([[170, 344], [238, 226], [286, 250]]), '#3f8f8f', { lw: 9, shW: 14 }); for (const [a, b, r, f] of [[232, 276, 10, '#ffd23e'], [212, 304, 7, '#e2557a'], [256, 262, 8, '#ffffff']]) shape(x, ell(a, b, r, r), f, { lw: 4, sh: false }); shape(x, poly([[234, 228], [230, 196], [256, 210], [276, 188], [282, 220], [300, 226], [288, 252]]), '#e2557a', { lw: 7, sh: false }); G.push(c);
+// 3 Dreirad: DU mit drei
+[c, x] = grund(['#a5dcc8', '#eaf6e6'], '#a9cf7f'); baum(x, 400, 268, 1.1); for (let i = 0; i < 7; i++) shape(x, rr(8 + i * 34, 200, 24, 70, 8), '#fff6e2', { lw: 5, sh: false }); figur(x, 'du3', 214, 336, .66, { dreh: 30, emo: 'happy', arms: 'front' }, KL('#d9604a', '#4f7fb0')); rad(x, 128, 338, 28); rad(x, 172, 344, 28); rad(x, 316, 324, 44, '#c2332d'); line(x, [[150, 338], [236, 306], [306, 250]], 15); line(x, [[150, 338], [236, 306], [306, 250]], 8, '#f2b63c'); line(x, [[306, 250], [316, 324]], 13); line(x, [[306, 250], [316, 324]], 6, '#f2b63c'); line(x, [[286, 240], [330, 252]], 15); line(x, [[286, 240], [330, 252]], 7, '#c2332d'); G.push(c);
+// 4 Baby: DU mit zehn Monaten auf Omas Arm
+[c, x] = grund(['#f3c6bd', '#fbe6de'], '#d99a8a', 330); figur(x, 'oma60', 300, 520, .72, { emo: 'happy', arms: 'down', look: [-.8, .3], kopf: -22 }); figur(x, 'du0.83', 176, 432, .8, { emo: 'laugh', dreh: 18 }, KL('#a9cfe8', '#a9cfe8', { schuhe: 0 })); G.push(c);
+G.forEach((c, i) => { const x = c.getContext('2d'); x.globalCompositeOperation = 'multiply'; x.fillStyle = 'rgba(255,240,214,.55)'; x.fillRect(0, 0, W, H); fs.writeFileSync(path.join(__dirname, '..', 'sets', `e16_foto${i + 1}.jpg`), c.toBuffer('image/jpeg', 90)); });
