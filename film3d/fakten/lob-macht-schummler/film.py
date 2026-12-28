@@ -17,8 +17,8 @@ def V(*a):
 def st(a, b, x): u = min(1, max(0, (x-a)/(b-a))); return u*u*u*(u*(6*u-15)+10)
 _ein0 = getattr(kern, '_ein0', kern.einstellen); kern._ein0 = _ein0
 def einstellen(res=.7, spp=6, blur=0):
-    """kern.einstellen, but 4 samples, short light paths and no subsurface (compared side by side: no visible difference, half the time); far furniture that no camera of the shot sees is left out"""
-    import bpy; _ein0(res, spp, blur); s = bpy.context.scene; c = s.cycles; c.samples = 4; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = 1; c.transmission_bounces = 2; c.transparent_max_bounces = 5
+    """kern.einstellen, but 5-7 samples, short light paths and no subsurface (compared side by side: no visible difference, half the time); far furniture that no camera of the shot sees is left out"""
+    import bpy; _ein0(res, spp, blur); s = bpy.context.scene; c = s.cycles; c.samples = 7 if s.get('nah') else 5; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = 1; c.transmission_bounces = 2; c.transparent_max_bounces = 5
     for m in bpy.data.materials:
         for n in (m.node_tree.nodes if m.node_tree else ()):
             if n.type == 'BSDF_PRINCIPLED': q = n.inputs['Subsurface Weight']; [m.node_tree.links.remove(l) for l in list(q.links)]; q.default_value = 0
@@ -141,7 +141,27 @@ def arm(x, y, z=.034, form=MITTEL, d=(-.18, -.97, -.10), palm=(-.06, 0, -1), pol
 def HT(x=.105, y=-.335): return dict(arm_R=arm(x, y, form=FLACH, d=(-.45, -.88, -.08)), arm_L=arm(x+.012, y+.012, form=FLACH, d=(-.55, -.82, -.08)))
 def person(wer, outfit, ort, dreh, sitz=None, seed=1, N=100):
     import actors, set_wohnung as W; h = actors.actor(wer, outfit, pose='sitzt' if sitz else 'steht', seed=seed, detail='mid'); actors.place(h, (*ort, sitz or 0, dreh, 'sit' if sitz else 'stand')); Mo.idle(h, 0, N+2, seed=seed); return h
-def emil(t, sitz=.45, outfit='drinnen', seed=5, ort=(EX, EY), dreh=-90): return person('emil', outfit, ort, dreh, sitz, seed, t.N)
+def kopfhaut(h):
+    """the skin under the hair takes the hair colour, so that no light spot shines through where the hair parts"""
+    import bpy; from scipy.spatial import cKDTree; b = h.body; K = [o for o in bpy.data.objects if o.type == 'CURVES' and len(o.data.curves) > 3000]
+    k = max(K, key=lambda o: len(o.data.curves)); P = np.empty(len(k.data.points)*3, 'f4'); k.data.attributes['position'].data.foreach_get('vector', P); off = np.empty(len(k.data.curves)+1, 'i4'); k.data.curve_offset_data.foreach_get('value', off); R = P.reshape(-1, 3)[off[:-1]]
+    V_ = np.empty(len(b.data.vertices)*3, 'f4'); b.data.vertices.foreach_get('co', V_); V_ = V_.reshape(-1, 3); T_ = cKDTree(R); n = np.array([len(q) for q in T_.query_ball_point(V_, .009)]); m = np.clip((n-20)/60, 0, 1).astype('f4')
+    far = T_.query_ball_point(V_, .011); c = np.array([np.linalg.norm(R[q].mean(0)-v) if len(q) > 3 else 1 for q, v in zip(far, V_)]); m *= np.clip((.0045-c)/.002, 0, 1)          # at the hairline the roots lie on one side only: skin stays skin
+    at = b.data.attributes.new('kopfhaut', 'FLOAT', 'POINT'); at.data.foreach_set('value', m.astype('f4')); print('ZEIT kopfhaut', k.name, len(R), int((m > .5).sum()), int((n > 0).sum()), flush=True)
+    for mt in {x for x in b.data.materials if x and x.node_tree}:
+        nt = mt.node_tree
+        for q in [x for x in nt.nodes if x.type == 'BSDF_PRINCIPLED']:
+            i = q.inputs['Base Color']; x = nt.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; f = nt.nodes.new('ShaderNodeAttribute'); f.attribute_name = 'kopfhaut'; x.inputs[6].default_value = i.default_value; x.inputs[7].default_value = (.030, .017, .010, 1)
+            if i.links: nt.links.new(i.links[0].from_socket, x.inputs[6])
+            nt.links.new(f.outputs['Fac'], x.inputs[0]); nt.links.new(x.outputs[2], i)
+def haarton(ton=(.90, 1.13, 1.)):
+    """with short light paths brown hair turns olive: a little less red and more green is absorbed"""
+    import bpy
+    for m in bpy.data.materials:
+        if m.name.startswith('emil') and 'hair' in m.name and m.node_tree:
+            for n in list(m.node_tree.nodes):
+                if n.type == 'BSDF_HAIR_PRINCIPLED': i = n.inputs['Absorption Coefficient']; nt = m.node_tree; v = nt.nodes.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY'; v.inputs[1].default_value = ton; nt.links.new(i.links[0].from_socket, v.inputs[0]); nt.links.new(v.outputs[0], i)
+def emil(t, sitz=.45, outfit='drinnen', seed=5, ort=(EX, EY), dreh=-90): import people_b; people_b.EMIL_LOOK['hair']['color'] = (.56, .22); h = person('emil', outfit, ort, dreh, sitz, seed, t.N); kopfhaut(h); haarton(); return h
 def jonas_sitzt(t, seed=3): return person('jonas', 'drinnen', (1.06, -.16), 90, .45, seed, t.N)
 def hautpunkte(h, seite, f=None):
     """world points of the skin of one hand (evaluated)"""
@@ -214,14 +234,14 @@ def karte_in_hand(h, o, phi, rig_ort, frames, umgedreht=False, z_mitte=.066, pol
     import griffe as GR; from mathutils import Matrix; O_, A = klemme(GR.Halt(h, 'R'), z_mitte); Oi = Matrix(O_.tolist()).inverted(); x = GR.finger(A); T = Matrix.Rotation(math.pi if umgedreht else 0, 4, 'Z')
     S_ = lambda f: Matrix.Translation(rig_ort(f)) @ Matrix.Rotation(math.radians(90-phi(f)), 4, 'X')
     GR.fuehre(h, 'R', lambda f, goal, fi, P: (GR.ziel(h, 'R', S_(f) @ Oi, V(pole)), x)); Mo.bake(h)
-    for f in frames: setze(o, h.rig.matrix_world @ S_(f) @ T); [o.keyframe_insert(p, frame=f) for p in ('location', 'rotation_quaternion')]
+    GR.folge(h, 'R', o, np.array(Matrix(O_.tolist()) @ T), frames)          # the card follows the real hand (the wrist has limits), so it never cuts through the fingers
 def s4(t):
     S = zimmer(); stapel(); h = emil(t, .45); j = jonas_sitzt(t); n = t.wort('niedrig'); o = karte('3', 'karte'); R = (0, 0, 0)
     with Mo.batch(h, j):
         Mo.set_pose(h, 'haende_tisch', 0, table=TOP, **HT(), lean=8); Mo.emotion(h, 'freundlich', 0); Mo.look(h, (1.75, -.10, TOP+.05), 0, head=.5); Mo.look(h, j, 24, head=.5); Mo.emotion(h, 'misstrauisch', t.wort('hoch')-3, strength=.5); Mo.look(h, (1.72, -.12, TOP+.05), t.wort('Ist'), head=.5); Mo.emotion(h, 'strahlt', n+9, blend=5); Mo.set_pose(h, 'haende_tisch', n+8, blend=7, table=TOP, **HT(), lean=-2)
         Mo.set_pose(j, 'haende_tisch', 0, table=TOP, **HT(.10, -.40), lean=6); Mo.look(j, h, 0, head=.5)
     # his right hand lifts a card and turns it: the picture side comes up towards the camera, Emil looks down at it
-    phi = lambda f: 174-114*st(n-2, n+12, f)+.8*math.sin(f*.13); ort = lambda f: V(.075, -.545-.03*st(n-2, n+12, f), TOP+.035+.125*st(n-4, n+12, f)+.002*math.sin(f*.09)); karte_in_hand(j, o, phi, ort, range(0, t.N+2), True, .072); auf_tisch(h, 'RL')
+    phi = lambda f: 174-114*st(n-2, n+12, f)+.8*math.sin(f*.13); ort = lambda f: V(.075, -.545-.03*st(n-2, n+12, f), TOP+.116+.044*st(n-4, n+12, f)+.002*math.sin(f*.09)); karte_in_hand(j, o, phi, ort, range(0, t.N+2), True, .072); auf_tisch(h, 'RL')
     e = Mo.eye_point(h, 40); gesichtlicht(e, .8); kamera([(1, (.60, .40, 1.44), (2.12, -.05, .80)), (t.N, (.72, .36, 1.40), (2.14, -.05, .82))], 41, 6.3, tuple(e))
 def lob(t, satz, wort, zweite, licht):
     """s5 and s9: same camera, same places. From father to son"""
@@ -247,7 +267,7 @@ def s7(t):
     with Mo.batch(h, j):
         Mo.set_pose(h, 'haende_tisch', 0, table=TOP, lean=14, arm_R=arm(.13, -.30, form=FLACH, d=(-.7, -.7, -.05)), arm_L=arm(.13, -.30, form=FLACH, d=(-.7, -.7, -.05))); Mo.emotion(h, 'schmunzelt', 0); Mo.emotion(h, 'leer', f+3, blend=8); Mo.emotion(h, 'besorgt', t.wort('gar'), blend=12, strength=.8); Mo.look(h, (HX-.05, EY, TOP), 0, head=.45); Mo.look(h, (1.5, -.1, .95), t.wort('vielleicht'), head=.4, blend=10); Mo.look(h, (HX-.05, EY, TOP), t.wort('Schlaue'), head=.6, blend=8)
         Mo.set_pose(j, 'steht_frei', 0); Mo.look(j, h, 0, head=.5); Mo.emotion(j, 'strahlt', 0, strength=.8)
-    auf_tisch(h, 'RL'); g = t.wort('gar'); schatten([(1, 1.1, .6, .020, 22), (g, 1.1, .6, .030, 30), (g+14, 1.1, .6, .155, 105), (g+20, 1.1, .0, .20, 130), (t.N, 1.1, .0, .20, 130)], (3.488, .42, 1.33), .62); e = Mo.eye_point(h, 50); gesichtlicht(e, .9); kamera([(1, (1.10, -.20, 1.12), (2.05, -.08, .85)), (f+6, (1.12, -.20, 1.12), (2.10, -.05, .88)), (t.N, (1.20, -.18, 1.12), (2.15, -.01, .90))], 37, 7.1, tuple(e))
+    auf_tisch(h, 'RL'); g = t.wort('gar'); schatten([(1, 1.1, .6, .020, 22), (g, 1.1, .6, .030, 30), (g+14, 1.1, .6, .155, 105), (g+20, 1.1, .0, .20, 130), (t.N, 1.1, .0, .20, 130)], (3.488, .42, 1.33), .62); e = Mo.eye_point(h, 50); gesichtlicht(e, .9); kamera([(1, (1.10, -.20, 1.12), (2.05, -.10, .865)), (f+6, (1.12, -.20, 1.12), (2.10, -.07, .865)), (t.N, (1.20, -.18, 1.12), (2.15, -.01, .85))], 30, 7.1, tuple(e))
 def s8(t):          # frames up to `zurück` and from `dieselbe` on; between them s7 runs backwards (see reihe_s8)
     a = t.wort('zurück'); b = t.wort('dieselbe'); k = t.wort('Karte'); S = zimmer(uhrzeit=lambda f: -6.5*max(0, f-3)**1.32*.42); o = karte('3', 'karte'); stapel(1.70, -.36)
     aufdecken(o, b-6, k+3, 180, 0, x=1.85); C = (3.474, 1.18, 1.92); zw = (a+b)//2
@@ -263,18 +283,19 @@ def s14(t):
     KL = dict(space='sh', at=(-.02, -.40, -.42), dir=(-.1, -.98, -.1), palm=(-.1, 0, -1), pole=(.6, .6, -.8), **MITTEL)
     S = zimmer(); g = t.wort('getan'); j = person('jonas', 'drinnen', (4.22, -.44), -98, None, 13, t.N); key(S['tuer'], 'rotation_euler', [(1, 0), (g+13, 0), (t.N, math.radians(-9))], 'rein', 2)
     with Mo.batch(j):
-        Mo.set_pose(j, 'steht_frei', 0, arm_R=KL); Mo.emotion(j, 'misstrauisch', 0, strength=.45); Mo.look(j, (3.6, -.3, 1.5), 0, head=.4); Mo.look(j, (3.7, .5, 1.95), t.wort('nur')-4, head=.4, blend=8); Mo.look(j, (3.6, -.4, 1.15), t.wort('ist')+4, head=.4, blend=8); Mo.emotion(j, 'schmunzelt', t.wort('Lob', 1), blend=10); Mo.look(j, (3.6, -.25, 1.5), t.wort('gerade'), head=.4, blend=6)
+        Mo.set_pose(j, 'steht_frei', 0, arm_R=KL); Mo.emotion(j, 'freundlich', 0, strength=.6); Mo.look(j, (3.6, -.3, 1.5), 0, head=.4); Mo.look(j, (3.7, .5, 1.95), t.wort('nur')-4, head=.4, blend=8); Mo.look(j, (3.6, -.4, 1.15), t.wort('ist')+4, head=.4, blend=8); Mo.emotion(j, 'schmunzelt', t.wort('Lob', 1), blend=10); Mo.look(j, (3.6, -.25, 1.5), t.wort('gerade'), head=.4, blend=6)
         for f, a in ((g, 9), (g+6, -2), (g+12, 6), (g+18, 0)): Mo.set_pose(j, 'steht_frei', f, blend=6, head=(a, 0, 0), lean=a*.3, arm_R=KL)
-    import bpy; [setattr(l, 'color', (1., .88, .74)) for l in bpy.data.lights if l.name.startswith('dielenlicht')]; e = Mo.eye_point(j, 20); from common import area; q = area(e+V(-.35, 1.1, .35), e, .6, 12, (1, .95, .88), 'gl'); q2 = area(e+V(.4, -1.2, .6), e, .5, 10, (1, .84, .62), 'kante'); [setattr(z, 'visible_camera', False) or setattr(z, 'visible_glossy', False) for z in (q, q2)]
+    import bpy; [setattr(l, 'color', (1., .88, .74)) for l in bpy.data.lights if l.name.startswith('dielenlicht')]; e = Mo.eye_point(j, 20); from common import area; q = area(e+V(-.45, 1.0, .25), e, .7, 20, (1, .95, .88), 'gl'); q2 = area(e+V(.4, -1.2, .6), e, .5, 10, (1, .84, .62), 'kante'); [setattr(z, 'visible_camera', False) or setattr(z, 'visible_glossy', False) for z in (q, q2)]
     kamera([(1, (4.10, .78, 1.58), (4.10, e.y, e.z-.10)), (t.N, (4.08, .66, 1.59), (4.10, e.y, e.z-.09))], 37, 5.6, tuple(e))
 def s15(t):
-    d, u = t.wort('Dreht'), t.wort('um'); nur_nah(); S = zimmer(tuer=[(1, 0), (u+16, 0), (u+30, 5), (t.N+20, 40)]); stapel(); h = emil(t, SITZT, seed=5); o = karte('papa', 'karte')
+    d, u = t.wort('Dreht'), t.wort('um'); nur_nah(); S = zimmer(tuer=[(1, 0), (u+14, 0), (u+26, 7), (t.N+4, 74)]); stapel(); h = emil(t, SITZT, seed=5); o = karte('papa', 'karte')
     with Mo.batch(h):
         li = arm(.150, -.300, form=FLACH, d=(-.75, -.66, -.06)); Mo.set_pose(h, 'sitzt', 0, table=TOP, arm_R=arm(.05, -.40), arm_L=li, **TIEF); Mo.set_pose(h, 'sitzt', d, blend=16, table=TOP, arm_R=arm(.05, -.40), arm_L=li, **dict(TIEF, lean=24)); Mo.set_pose(h, 'sitzt', u+6, blend=6, table=TOP, arm_R=arm(.05, -.40), arm_L=li, **dict(TIEF, lean=19, head=(-14, 0, 0)))
         Mo.emotion(h, 'lauert', 0); Mo.emotion(h, 'starr', u+5, blend=4); Mo.look(h, (HX-.05, EY, TOP), 0, head=.4); Mo.look(h, (1.75, -.62, 1.02), 10, head=.2, blend=4); Mo.look(h, (HX-.05, EY, TOP), 22, head=.4, blend=4); Mo.look(h, (HX, EY, TOP+.07), u-2, head=.4, blend=6); Mo.look(h, (.9, -.2, 1.02), u+38, head=.15, blend=4); Mo.look(h, (1.72, -.62, 1.02), u+56, head=.10, blend=4)
     kl = lambda f: math.exp(-(f-u-4)*.18)*math.sin((f-u-4)*.8) if f > u+4 else 0
-    phi = lambda f: 4+2*st(1, d, f)+math.sin(f*.33)*.7*(1-st(d, d+4, f))+126*st(d+2, u+5, f)+1.5*kl(f)+.4*math.sin(f*.19)*st(u, u+8, f); ort = lambda f: V(0, -(EX-HX)-.035*st(d, u+4, f), TOP+.0012+.032*(1-st(d+8, u+5, f)))
-    karte_in_hand(h, o, phi, ort, range(0, t.N+2)); auf_tisch(h, 'L'); gesichtlicht((2.0, EY, 1.0)); nah_kamera(t, 0, .06)
+    phi = lambda f: -14+2*st(1, d, f)+math.sin(f*.33)*.7*(1-st(d, d+4, f))+144*st(d+2, u+5, f)+1.5*kl(f)+.4*math.sin(f*.19)*st(u, u+8, f); ort = lambda f: V(0, -(EX-HX)-.035*st(d, u+4, f), TOP+.0282+.039*(1-st(d+8, u+5, f)))
+    karte_in_hand(h, o, phi, ort, range(0, t.N+2)); auf_tisch(h, 'L'); gesichtlicht((2.0, EY, 1.0)); p, z = V(KAM1[0]), V(KAM1[1]); hoch = p+V(-.02, 0, .235)          # from above first (only the back of the card is seen), down to the eye of the card while it turns
+    kamera([(1, hoch, z), (d, hoch+V(.01, 0, -.01), z), (u+7, p, z), (t.N, p.lerp(z, .06), z)], 50, 5.6, (2.03, EY, 1.0), hand=.4)
 # ----------------------------------------------------------------- the wall of screens
 ARTEN = 6
 def schirmbild(i, zu):
@@ -338,7 +359,7 @@ def schnitt_eigen():
     """kern.schnitt with: captions that never double the big number, camera look of s2, numbers of s12 / s13, reversed s7 inside s8"""
     import cv2, ruhe as RU; from PIL import Image, ImageDraw, ImageFont; _, T = lade(SLUG); Z = {s['id']: Zeit(T, i) for i, s in enumerate(T['shots'])}; g0 = kern.gruppen; r0 = RU.reihe; F9 = kern.ROOT+'/assets/fonts/Montserrat-900.ttf'; raus = ('einundvierzig', 'sechzig')
     def gruppen(T_):
-        G = g0(T_); out = []
+        G = [[a, b, re.sub('[„“”]', '', tx)] for a, b, tx in g0(T_)]; out = []
         for a, b, tx in G:
             ws = [w for w in tx.split() if norm(w) not in raus]
             if ws and len(ws) == len(tx.split()): out.append([a, b, tx])
@@ -360,7 +381,22 @@ def schnitt_eigen():
             elif sid == 's12': im = zahl(im, '41', f, z.wort('einundvierzig'), (255, 138, 18))
             elif sid == 's13': k = z.wort('sechzig'); im = zahl(im, '41', f, 1, (255, 138, 18)) if f < 0 else zahl(im, '60', f, k, (255, 52, 36))
             yield im
-    RU.reihe = reihe; kern.schnitt_film(SLUG, 1395)
+    # captions sit where neither hands nor cards are: a height per shot, kept as long as one caption stands
+    alt = sys.modules.pop('film', None); sys.path[:0] = [kern.ROOT, kern.ROOT+'/lib']; import edit; jetzt = dict(sid='s1', f=1, y=1395, tx=None); c0 = edit.cap_img
+    class Y:
+        def __index__(q): return jetzt['y']
+        def __add__(q, o): return jetzt['y']+o
+    def hoehe(sid, f):
+        if sid in ('s5', 's9'): return 1090 if f < Z[sid].wort('so' if sid == 's5' else 'hast')+4 else 1420
+        return dict(s1=1530, s2=1420, s3=90, s4=1160, s6=1420, s7=1500, s8=1500, s10=1530, s15=1420).get(sid, 1395)
+    def cap(tx, *a, **k):
+        if (tx, jetzt['sid']) != jetzt['tx']: jetzt['tx'] = (tx, jetzt['sid']); jetzt['y'] = hoehe(jetzt['sid'], jetzt['f'])
+        return c0(tx, *a, **k)
+    edit.cap_img = cap
+    def merk(P, r=2, st_=1.):
+        sid = os.path.basename(os.path.dirname(P[0]))
+        for i, im in enumerate(reihe(P, r, st_)): jetzt.update(sid=sid, f=i+1); yield im
+    RU.reihe = merk; kern.schnitt_film(SLUG, Y())
 if __name__ == '__main__':
     sys.modules['film'] = sys.modules['__main__']; c = sys.argv[1] if len(sys.argv) > 1 else ''
     if c == 'zeiten': zeiten()
