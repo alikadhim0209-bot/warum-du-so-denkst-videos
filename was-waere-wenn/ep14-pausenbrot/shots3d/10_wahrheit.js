@@ -10,11 +10,11 @@ module.exports = (S, T) => {
   const atmet = (k, a = 1) => a * .5 * Math.sin(k.t * 2.6);
 
   // 1a - · - · Uhr: 5:59 und zwanzig Sekunden, der Sekundenzeiger laeuft · - · tick, Herz · -
-  SH(1, 'uhr', k => { k.weg([0, .8, 'lin']); k.hand(1.5); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_garten' }); k.sfx('herz', 0, 1); C.busuhr(k, 5, 59, 20, { lauf: 1, bus: B }); C.tick(k, .7); });
+  SH(1, 'uhr', k => { k.weg([0, .8, 'lin']); k.hand(1.5); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_garten' }); k.sfx('hall', 0, 1, { was: 'trocken' }); k.sfx('herz', 0, 1); C.busuhr(k, 5, 59, 20, { lauf: 1, bus: B }); C.tick(k, .7); });
   // 1b Bild in Schichten: Bus, Zaun, Brot, Haus · - · - · die Kamera gleitet am Zaun vorbei · Herz · Schatten des Brots auf dem Busdach
-  SH([1, 'Zwischen'], 'schicht', k => { k.weg([.35, 1, 'sanft']); k.hand(1.5); C.brot(k, { neig: -21.5 }); });
+  SH([1, 'Zwischen'], 'schicht', k => { k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, 1, { was: 'r_garten' }); k.weg([.35, 1, 'sanft']); k.hand(1.5); C.brot(k, { neig: -21.5 }); });
   // 2a DU steht klein vor Papa, Schultern eng · eine Hand an der Stange, die andere zupft am Schlafanzug · sieht zu Boden, dann zu Papa hoch · Papas Ruecken bleibt still · Herz · Brot gross hinter der Scheibe
-  SH(2, 'ueber', k => { k.weg([0, .7, 'sanft']); k.hand(1.5); C.brot(k, { neig: -21.5 }); du(k, { greif: undefined, arms: { L: [-.1, .62, 'pinz', .02, 'front'], R: [-.1, .66, 'relax', .02, 'front'] }, lean: atmet(k), emo: 'worried', look: [[0, 0, .8], [1.3, 0, -.1]], pitch: [[0, .55], [1.2, .5], [1.6, -.05]] }); papa(k, { weich: 3, hold: undefined }); });
+  SH(2, 'ueber', k => { k.sfx('hall', 0, 1, { was: 'trocken' }); k.sfx('raum', 0, .5, { was: 'r_garten' }); k.weg([0, .7, 'sanft']); k.hand(1.5); C.brot(k, { neig: -21.5 }); du(k, { greif: undefined, arms: { L: [-.1, .62, 'pinz', .02, 'front'], R: [-.1, .66, 'relax', .02, 'front'] }, lean: atmet(k), emo: 'worried', look: [[0, 0, .8], [1.3, 0, -.1]], pitch: [[0, .55], [1.2, .5], [1.6, -.05]] }); papa(k, { weich: 3, hold: undefined }); });
   // 2b Papa wartet: ein kleines, hoffnungsvolles Laecheln, das groesser wird · Haende auf der Muetze · Augen warm auf DU · Brauen gehen einen Hauch hoch · - · -
   SH([2, 'dann'], 'papa', k => { k.weg([.45, .8, 'lin']); k.hand(1.3); papa(k, { lean: 2 + atmet(k), emo: [[0, 'smile'], [.7, 'happy']], look: [0, .1] }); });
   // 2c DU nah: der Mund geht auf, nichts kommt, geht wieder zu; dann holt DU Luft · Finger um die Stange · Blick haelt Papa fest · 0,6 s nichts · Herz lauter · Brot hinter dem Fenster
@@ -37,12 +37,12 @@ module.exports = (S, T) => {
   // 8a DUs Blick durch die Tuerscheibe: Haus im ersten Licht, davor nichts · - · - · Kamera geht bis an die Scheibe · Voegel · Glas, Morgensonne
   SH(8, 'raus', k => { k.weg([0, .95, 'sanft']); k.hand(2); });
   // 8b der leere Rasen: ein grosser Abdruck, der Zettel vom Amt liegt darin und hebt sich im Wind · - · - · - · Voegel, Papier · -
-  SH([8, 'Davor'], 'abdruck', k => { k.weg([0, 1, 'sanft']); k.hand(2); k.sfx('papier', .7, .3); });
+  SH([8, 'Davor'], 'abdruck', k => { k.sfx('hall', 0, 1, { was: 'aussen' }); k.sfx('raum', 0, 1, { was: 'r_garten' }); k.weg([0, 1, 'sanft']); k.hand(2); k.sfx('papier', .7, .3); });
   // 8c vom Tor den Weg entlang tief hinunter zur Fussmatte: da liegt ein Brot, handgross, mit einem blauen Strich · - · - · es wird erkennbar, dann nah · Voegel · Flug mit echter Parallaxe, Kontaktschatten
   SH([8, 'Doch'], 'matte', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); H.brot(k, 'mo', { farbe: { streif: 1 }, licht: H.LICHT.a, blick: 78, bisse: 0 }); });
 
   // 9 Papa sieht nach vorn durch die Scheibe, sagt es · Haende auf der Muetze · ganz ruhig, kein Laecheln, ein Mundwinkel · 0,8 s stehen lassen: nur ein Lidschlag · Stille · Morgensonne auf dem Gesicht
-  SH(9, 'papav', k => { k.weg([.1, .7, 'sanft']); k.hand(1.2); papa(k, { blick: 168, lean: atmet(k), emo: [[0, 'neutral'], [k.le(9) + .25, 'smile']], look: [[0, -.2, .1], [k.le(9) + .3, -.2, .3]] }); });
+  SH(9, 'papav', k => { k.sfx('hall', 0, 1, { was: 'trocken' }); k.sfx('raum', 0, .6, { was: 'r_garten' }); k.weg([.1, .7, 'sanft']); k.hand(1.2); papa(k, { blick: 168, lean: atmet(k), emo: [[0, 'neutral'], [k.le(9) + .25, 'smile']], look: [[0, -.2, .1], [k.le(9) + .3, -.2, .3]] }); });
   // 10 DU, verbluefft, macht einen halben Schritt zu Papa · Haende fragend offen · Brauen zusammen, Augen gross · - · - · im Fenster das Haus, der leere Garten
   SH(10, 'du', k => { k.weg([.3, .7, 'lin']); k.hand(1.4); const w = k.w('warum'); du(k, { greif: { R: { welt: STANGE, k: [[0, 1], [w - .1, 1], [w + .15, 0]] } }, arms: [[0, { L: [.24, .95, 'relax'], R: [.4, .3, 'fist', 0, 'front'] }], [w, { L: [.4, .4, 'open', 0, 'front'], R: [.4, .4, 'open', 0, 'front'] }]], emo: 'confused', lean: [[0, 0], [w, 4]] }); });
   // 11 Papa sieht DU an, fast entschuldigend · eine Hand hebt sich, faellt wieder auf die Muetze · Brauen innen hoch, kleines Laecheln · - · - · -
