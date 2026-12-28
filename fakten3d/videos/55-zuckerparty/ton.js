@@ -45,5 +45,5 @@ return[{ende:.015,ab:0},
   // Auflösung
   k('umgedreht','neu-krug_holz',.42,.44,{von:.39,dauer:.95,raus:.3}),k('umgedreht','effekt-ding',.94,.32,{dauer:1.2,raus:.6}),k('keiner','neu-frau_hm',.62,.28,{tempo:1.05}),k('keiner','alltag-stoff_jacke',.45,.28),
   k('mit-zucker-2','alltag-einschenken',.56,.74,{dauer:1.75,raus:.22}),k('mit-zucker-2','effekt-ding',1.40,.16,{dauer:.8,raus:.5}),k('mit-zucker-2','alltag-tasse_ab',2.34,.44),k('mit-zucker-2','neu-einatmen_schreck_frau',2.10,.44),
-  k('still','effekt-plopp_2',.12,.32),k('mama-rennt','alltag-schritte_gras',.05,.52,{von:1.56,dauer:1.95,tempo:1.35,raus:.02}),k('mama-rennt','effekt-whoosh2',1.70,.22),k('mama-rennt','effekt-sip',1.52,.30,{dauer:1.4})
+  k('still','effekt-plopp_2',.12,.32),k('mama-rennt','alltag-schritte_gras',.42,.52,{von:1.56,dauer:1.95,tempo:1.35,raus:.02}),k('mama-rennt','effekt-whoosh2',1.70,.22),k('mama-rennt','effekt-sip',1.52,.30,{dauer:1.4})
 ]};

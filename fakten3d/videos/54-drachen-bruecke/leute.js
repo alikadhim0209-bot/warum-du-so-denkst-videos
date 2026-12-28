@@ -74,3 +74,6 @@ export const ruhepunkt=(m,k,x,y,z)=>{const u=m.ur[m.skelett.bones.indexOf(m.k[k]
 
 // Mimik mit verschobener Uhr: kein Blinzeln im ersten Bild
 export const mf=(m,t,l,o={kopf:false},v=3.45)=>m.mimikFolge(t+v,l.map(([a,...r],i)=>[i?a+v:0,...r]),o);
+
+// Oberschenkel stechen bei gebeugten Beinen durch den Jackensaum: die Hose liegt dort in der Tiefe hinter der Jacke, die Form bleibt gleich
+export function saumfrei(m,y0=.70,y1=.80,tief=.07){m.traverse(o=>{if(!o.isSkinnedMesh||!/hose$/i.test(o.name))return;const vor=o.material,alt=vor.onBeforeCompile,ck=vor.customProgramCacheKey?.call(vor)??'',mt=o.material=vor.clone();mt.onBeforeCompile=(s,r)=>{alt&&alt.call(mt,s,r);s.vertexShader=s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>\nmvPosition.xyz+=normalize(mvPosition.xyz)*${tief.toFixed(4)}*smoothstep(${y0.toFixed(3)},${y1.toFixed(3)},position.y);gl_Position=projectionMatrix*mvPosition;`)};mt.customProgramCacheKey=()=>'sf54'+ck})}

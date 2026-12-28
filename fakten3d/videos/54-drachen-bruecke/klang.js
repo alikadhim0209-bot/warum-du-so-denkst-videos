@@ -28,15 +28,15 @@ export function tonliste(){return[
   // ---- 13/14 dunkel, kalt
   bett(25.5,29.6,SI,.12,{raus:.8}),an(26.1,FL,.16,{tempo:.9}),an(26.75,'horror-holz_frost_1',.16,{von:4.0,dauer:1.2,raus:.5}),an(27.95,'mensch-zaehneklappern',.30,{dauer:1.5,raus:.35}),bett(27.4,30.9,'alltag-kerzen_flackern',.06),
   // ---- 15 Mitternacht, der Wind schläft ein
-  an(29.35,'effekt-kirchenglocke',.20,{raus:.8,dauer:2.4}),an(30.55,'mensch-aufatmen_mann',.20),
+  an(29.35,'effekt-kirchenglocke',.14,{raus:.8,dauer:2.4}),an(30.55,'mensch-aufatmen_mann',.14),
   // ---- 16/17 er sinkt, Jubel
-  an(31.7,'effekt-whoosh_sanft',.16,{tempo:.8}),an(32.42,'alltag-stoff_jacke_2',.24),an(32.55,'mensch-held_kraft',.20,{tempo:1.12}),
+  an(31.7,'effekt-whoosh_sanft',.11,{tempo:.8}),an(32.42,'alltag-stoff_jacke_2',.24),an(32.55,'mensch-held_kraft',.20,{tempo:1.12}),
   // ---- 18/19 scheuern, reißen, plumps
-  stk(33.18,'neu-schnur_reisst_fels',.13,1.35,.34,{raus:.1}),stk(34.30,'neu-schnur_reisst_fels',.15,1.12,.42,{raus:.05,tempo:1.08}),an(35.52,'neu-schnur_reisst_fels',.62,{von:1.40,raus:.3,dauer:.9}),an(35.53,'neu-faden_schnappt',.36),an(35.60,'mensch-erschrecken_mann',.26),an(35.92,'effekt-thud',.40,{von:.60}),an(35.95,'horror-rennen_schnee_schwer_1',.30,{von:2.05,dauer:.5,raus:.2}),
+  stk(33.18,'neu-schnur_reisst_fels',.13,1.35,.34,{raus:.1}),stk(34.30,'neu-schnur_reisst_fels',.15,1.12,.42,{raus:.05,tempo:1.08}),an(35.52,'neu-schnur_reisst_fels',.36,{von:1.40,raus:.3,dauer:.9}),an(35.53,'neu-faden_schnappt',.24),an(35.60,'mensch-erschrecken_mann',.17),an(35.92,'effekt-thud',.34,{von:.60}),an(35.95,'horror-rennen_schnee_schwer_1',.30,{von:2.05,dauer:.5,raus:.2}),
   // ---- 20 das ausgefranste Ende
   an(36.85,'mensch-aufatmen_mann',.24,{tempo:.88}),
   // ---- 21/22 Fluss voller Eis, das Boot rührt sich nicht
-  bett(37.2,40.95,EI,.42,{von:2.6}),...[39.25,39.60,39.93].map((T,i)=>an(T,'effekt-creak',.34-.04*i,{tempo:1+.08*i})),an(40.35,'mensch-schnauben_wut',.28),
+  bett(37.2,40.95,EI,.27,{von:2.6}),...[39.25,39.60,39.93].map((T,i)=>an(T,'effekt-creak',.21-.03*i,{tempo:1+.08*i})),an(40.35,'mensch-schnauben_wut',.19),
   // ---- 23 acht Striche, Schnarchen
   ...Array.from({length:8},(_,i)=>stk(40.755+.08+i*.2925+.05,'horror-klassentreffen_kreide_schreibt',5.86,.13,.42,{rein:.01,raus:.04})),an(41.55,'effekt-snore',.34,{von:.8,dauer:1.7,raus:.4}),bett(40.75,43.4,'alltag-kerzen_flackern',.16),
   // ---- 24 zurück, der Schal
@@ -44,7 +44,7 @@ export function tonliste(){return[
   // ---- 25 aus dem Schnee, geflickt, wieder rüber
   an(44.82,'horror-rennen_schnee_schwer_1',.40,{von:2.0,dauer:.8,raus:.3}),an(45.0,FL,.26,{tempo:1.1}),...[45.95,46.075,46.20,46.32].map((T,i)=>an(T,'effekt-plopp',.07,{tempo:1.5+.08*i})),stk(45.80,'alltag-stoff_wolle',.4,.6,.16),an(46.95,'alltag-stoff_jacke_3',.26),
   // ---- 26 tippt an die Stirn, 27 fährt
-  ...[48.42,48.80].map((T,i)=>an(T,'neu-klaps_stoff',.34,{tempo:1.5-.1*i})),bett(49.65,51.05,'neu-ruderboot',.50,{schleife:false,von:.05}),an(50.35,'alltag-seufzer_mann',.24,{tempo:.9}),
+  ...[48.42,48.80].map((T,i)=>an(T,'neu-klaps_stoff',.34,{tempo:1.5-.1*i})),bett(49.65,51.05,'neu-ruderboot',.33,{schleife:false,von:.05}),an(50.35,'alltag-seufzer_mann',.18,{tempo:.9}),
   // ---- 28/29 die Schnur zittert und hält
   bett(50.95,54.55,SI,.26,{rein:.08}),an(52.55,FL,.18,{tempo:.9}),an(53.6,'effekt-whoosh_sanft',.22),an(54.12,'neu-faden_schnappt',.30,{tempo:.7}),
   // ---- 30 der Knoten

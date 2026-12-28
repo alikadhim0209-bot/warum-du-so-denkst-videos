@@ -7,10 +7,10 @@ export function stossHaltung(f,t,hub,tief,{ernst=1}={}){const {G,d,sz}=f,X=V(LO[
   d.sitzen(t,.40,{beugen:beug,neigen:-.20,drehen:.16,kopf:[0,0,0]});fuesse(f);
   // Achse des Schraubenziehers leicht zum Körper geneigt
   const ac=V(-.10,1,-.22).normalize(),sp=X.clone().add(V(-.02*hub,.26*hub-tief,-.05*hub));sz.position.copy(G.localToWorld(sp));sz.quaternion.setFromUnitVectors(V(0,1,0),ac);sz.updateMatrixWorld(true);const q=y=>sz.localToWorld(V(0,y,0));
-  L.faust(d,'r',q(.292),{finger:V(.75,-.05,.65),flaeche:V(.65,0,-.75),ellbogen:V(-1,.5,-.3)},.95);
-  L.faust(d,'l',q(.380),{finger:V(.10,-.1,1),flaeche:V(-1,0,.10),ellbogen:V(1,.5,-.2)},.95,.075,.03,.5)}
+  L.faust(d,'r',q(.292),{finger:V(.75,-.05,.65),flaeche:V(.65,0,-.75),ellbogen:V(-1,.5,-.3)},.95,.075,.03,.45);
+  L.faust(d,'l',q(.380),{finger:V(.10,-.1,1),flaeche:V(-1,0,.10),ellbogen:V(.8,.75,-.35)},.95,.075,.03,.5)}
 export const T2_=2.07;
-export const stoss=(b,{T2})=>{const f=A.flug(b),{G,d}=f;G.vorn.visible=false;G.knueppel.rotation.set(-.1,0,.42);const T1=.62;
+export const stoss=(b,{T2})=>{const f=A.flug(b),{G,d}=f;G.vorn.visible=false;G.knueppel.rotation.set(-.1,0,.42);G.gib(0);const T1=.62;
   const li=b.punkt([0,0,0],'#eaf6ff',0,1.6),strahl=lichtsaeule(b,G);
   const hub=t=>kf(t,[[0,.72],[.14,.95],[T1-.16,1.0],[T1,.0],[T1+.10,.10],[T1+.35,.25],[T1+.75,1.02],[T2-.17,1.05],[T2,0],[T2+.5,.0],[T2+.9,.35],[4.4,.55]]);
   return t=>{f.tick(t);const h=Math.max(0,hub(t)),of=t>=T2?clamp((t-T2)/.05):0,be=t<T1?0:t<T2?.62*clamp((t-T1)/.04):1;const ru=(a,k)=>t>a?Math.exp(-(t-a)*14)*sin((t-a)*90)*k:0;f.lb.setze(be,of,ru(T1,1)+ru(T2,1));

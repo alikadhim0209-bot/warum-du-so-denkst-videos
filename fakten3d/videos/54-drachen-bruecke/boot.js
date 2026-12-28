@@ -21,6 +21,8 @@ export function boot(b,{L=3.9,riemen=true}={}){const G=new T.Group();b.add(G);co
   if(riemen){G.R={};for(const s of [-1,1]){const g=riem();G.add(g);G.R[s]=g}}
   // Riemen stellen: sch Schwenk (+ = Blatt nach vorn), heb = Blatt aus dem Wasser
   G.ruder=(sch,heb)=>{for(const s of [-1,1]){const g=G.R[s];g.position.copy(G.dolle(s));g.rotation.set(0,0,0);g.rotation.order='YZX';const dir=V(s*cos(sch),-.30+heb,sin(sch)).normalize();const x=dir,z=V(0,0,1).addScaledVector(x,-x.z).normalize(),y=z.clone().cross(x);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));if(s<0){}}G.updateMatrixWorld(true)};
+  // Riemen eingezogen: sie liegen längs auf den Bänken
+  G.einlegen=()=>{for(const s of [-1,1]){const g=G.R[s];g.position.set(s*.27,.398,-.80);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(-s*.07,0,1).normalize(),V(1,0,s*.07).normalize(),V(0,1,0)))}G.updateMatrixWorld(true)};
   G.griffe=s=>{G.updateMatrixWorld(true);return G.R[s].localToWorld(V(-.50,0,0))};G.riemdir=s=>V(1,0,0).applyQuaternion(G.R[s].getWorldQuaternion(new T.Quaternion()));
   if(riemen)G.ruder(.2,.12);G.halb=halb;G.hoch=hoch;return G}
 

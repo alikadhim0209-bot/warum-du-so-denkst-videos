@@ -18,7 +18,7 @@ export function tonliste(){return[
   bett(39.3,43.95,ME,.85,{rein:.12}),bett(43.6,45.1,BU,.5),bett(43.6,45.1,ME,.40),
   bett(44.85,47.6,MO,.26,{rein:.1}),bett(45.6,47.6,WI,.22),
   bett(47.4,49.0,BU,.65),bett(48.8,53.6,BU,.40,{tempo:.9}),bett(53.4,64.3,BU,.65),
-  bett(64.1,65.65,BU,.5),bett(64.1,65.65,ME,.40),bett(65.45,66.9,ME,.85,{rein:.1}),bett(66.7,68.5,BU,.65),bett(68.3,71.0,BU,.35),
+  bett(64.1,65.65,BU,.5),bett(64.1,65.65,ME,.40),bett(65.45,68.55,ME,.85,{rein:.1}),bett(68.3,71.0,BU,.35),
   bett(70.9,ENDE,MO,.30,{rein:.08,raus:.02}),
   // ---- 0 Stoß, Stoß, Durchbruch, das Benzin zieht zum Loch
   an(.58,'mensch-held_kraft',.24,{von:.30}),an(.62,'effekt-metal',.46),an(1.86,'mensch-held_kraft',.26),an(2.07,'neu-blech_durchstossen',.72),an(2.09,'effekt-metal',.30,{tempo:.8}),

@@ -16,6 +16,8 @@ export const frei=(m,n,p,fi,fl,el,f=.25,je={})=>{const s=n==='l'?1:-1;m.hand(n,m
 export const richt=(m,x,y,z)=>m._r_(x,y,z);
 // zwei Haltungen mischen: fA und fB stellen die Figur vollständig, u = Anteil B
 export function misch(m,fA,fB,u){if(u<=0)return fA();if(u>=1)return fB();fA();const q=m.skelett.bones.map(k=>k.quaternion.clone()),h=m.k.huefte.position.clone(),p=m.position.clone(),r=m.quaternion.clone();fB();m.skelett.bones.forEach((k,i)=>{const z=k.quaternion.clone();k.quaternion.copy(q[i]).slerp(z,u)});m.k.huefte.position.lerpVectors(h,m.k.huefte.position.clone(),u);m.position.lerpVectors(p,m.position.clone(),u);const e=m.quaternion.clone();m.quaternion.copy(r).slerp(e,u);m.updateMatrixWorld(true)}
+// nur einen Arm zwischen zwei Haltungen mischen: fA und fB stellen den Arm, u = Anteil B
+export function armMisch(m,n,fA,fB,u){if(u<=0)return fA();if(u>=1)return fB();fA();const K=Object.keys(m.k).filter(k=>k.endsWith('_'+n)),q=K.map(k=>m.k[k].quaternion.clone()),p=K.map(k=>m.k[k].position.clone());fB();K.forEach((k,i)=>{const o=m.k[k],z=o.quaternion.clone();o.quaternion.copy(q[i]).slerp(z,u);o.position.lerpVectors(p[i],o.position.clone(),u)});m.updateMatrixWorld(true)}
 // ---------- Lauf auf einer Bahn: bahn = Kurve (CatmullRom), s = Weg in m. Füße rutschen nicht
 export function lauf(m,bahn,s,{laenge=1.0,rennen=1,ph0=0,beugen=.04,L}={}){const G=L??bahn.getLength(),u=clamp(s/G,0,1),p=bahn.getPointAt(u),d=bahn.getTangentAt(u);m.position.set(p.x,0,p.z);m.rotation.set(0,Math.atan2(d.x,d.z),0);const ph=ph0+m.gehPhase(s,{laenge});m.gehen(ph,{laenge,rennen,beugen});return ph}
 export const kurve=(P,zu=false)=>new T.CatmullRomCurve3(P.map(([x,z])=>V(x,0,z)),zu,'centripetal');
