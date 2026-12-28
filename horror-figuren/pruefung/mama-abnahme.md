@@ -107,7 +107,7 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 - Mitschrift: 150 von 150 Sätzen vollständig zu verstehen. Dabei gefunden und behoben: vier Sätze (1:59, 2:41, 5:52, 8:30) liefen vor der eingefügten Szene statt unter ihrem Untertitel. Kleine Hörfehler der Erkennung wie „Mal am Boden“ statt „Mann am Boden“ (9:53) bleiben, dort spricht der Polizist über Funk und Lärm
 
 - Teile: 2:56,8 / 2:42,9 / 2:55,9 / 2:05,2, zusammen genau 19.225 Bilder wie der ganze Film. An jeder Grenze Bild und Ton gegen den ganzen Film geprüft: kein Bild und kein Satz fehlt. Ohne Tafel „folgt“. Ende jeweils: sie bricht aus dem Schrank, „Unter das Auto, los!“, Einfahrt auf die Brücke
-- Dateigrößen: Film 91,1 MB; Teile 94,6 / 87,2 / 94,2 / 67,2 MB. Spitzen −1,1 / −1,7 / −1,5 / −2,5 / −1,0 dB
+- Dateigrößen: Film 91,4 MB; Teile 94,6 / 87,2 / 94,2 / 67,6 MB. Spitzen −1,1 / −1,7 / −1,5 / −2,5 / −1,0 dB
 - ElevenLabs: 134 Credits, rund 1.200 von erlaubten 2.500 Zeichen
 - Übersicht mit 1 Bild je Sekunde: `mama-uebersicht-1.jpg` bis `-4.jpg` in diesem Ordner
 
@@ -192,3 +192,6 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 | 9:45–10:23 | Feuer, Sprung auf den Träger, Rückkehr, Sturz | verkohlt und bleibt es |
 | 10:23–10:33 | Wasser, Augen unter der Oberfläche | |
 | 10:33–10:41 | Mutter hält den Jungen, oben zieht sich das Wesen hoch | nass und verkohlt |
+
+## Nachtrag 28.12.: Schwenk über Mamas Schulter (9:25, Teil 4 ab 0:49)
+Schwarzer Schlitz im Kittel und kleine schwarze Striche am Hals in 36 Einzelbildern entfernt (`film/mama-flicken.py`, als Bildkorrektur, nicht neu gerechnet). Eingesetzt in den ganzen Film und Teil 4. Bildzahl gleich (19.225 und 3.756), Tonspur unverändert, alle Bilder außerhalb des neu gepackten Abschnitts (112 Bilder im Film, 187 in Teil 4) exakt gleich.

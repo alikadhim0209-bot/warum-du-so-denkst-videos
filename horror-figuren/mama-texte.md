@@ -36,30 +36,46 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 8:35 Die Brücke
 9:44 Verbrennt es!
 
-**Tags:** Mama Horrorgeschichte, falsche Mutter, Doppelgänger Horror, Mimic Horror, nachts allein zu Hause, Monster im Haus, Horrorgeschichte deutsch, Gruselgeschichte, Gruselgeschichte zum Einschlafen, Creepypasta deutsch, Horror Animation deutsch, animierte Horrorgeschichte, Full Story, Dunkle Akte
+**Tags:** Mama Horrorgeschichte, falsche Mutter, Doppelgänger Horror, Mimic Horror, nachts allein zu Hause, Monster im Haus, Horrorgeschichte deutsch, Gruselgeschichte, Gruselgeschichte zum Einschlafen, Creepypasta deutsch, Horror Animation deutsch, animierte Horrorgeschichte, Full Story
 
 **Erster Kommentar:** Sie kannte das Passwort. Woran hättest du gemerkt, dass sie nicht Mama ist?
 
 ## TikTok, Instagram und Shorts: die vier Teile
 **Teil 1 – Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Teil 1)
-**Text:** Teil 1 von 4: Jemand macht mitten in der Nacht Pfannkuchen und summt Mamas Lied. Dann schreibt Mama: „Jemand ist im Haus.“ #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 1 von 4: Jemand macht mitten in der Nacht Pfannkuchen und summt Mamas Lied. Dann schreibt Mama: „Jemand ist im Haus.“
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab 31.12.)
+
+#horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Was hättest du sie gefragt?
 
 **Teil 2 – Titel:** Aus der Haustür kommt etwas mit Mamas Gesicht (Teil 2)
-**Text:** Teil 2 von 4: Du bist aus dem Fenster gesprungen, dein Bein ist gebrochen, und im Haus wird es plötzlich still. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 2 von 4: Du bist aus dem Fenster gesprungen, dein Bein ist gebrochen, und im Haus wird es plötzlich still.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab 31.12.)
+
+#horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Unter dem Auto bleiben oder rennen?
 
 **Teil 3 – Titel:** Unter dem Auto. Und sie kommt näher. (Teil 3)
-**Text:** Teil 3 von 4: Du liegst unter dem Streifenwagen, dein Bein ist gebrochen, und sie sagt: „Ich tue dir nichts, Schatz.“ #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 3 von 4: Du liegst unter dem Streifenwagen, dein Bein ist gebrochen, und sie sagt: „Ich tue dir nichts, Schatz.“
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab 31.12.)
+
+#horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Hättest du dich getraut, selbst zu fahren?
 
 **Teil 4 – Titel:** „Schatz, halt nicht an!“ (Teil 4, Ende)
-**Text:** Teil 4 von 4: Auf der Brücke steht etwas auf der Straße. Und es hält die echte Mama fest. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 4 von 4: Auf der Brücke steht etwas auf der Straße. Und es hält die echte Mama fest.
+
+▶️ Das ganze Video findest du auf YouTube: @horror.storys_22 (ab 31.12.)
+
+#horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Wärst du aus dem Auto gestiegen?
 
 **Sekunde für das Titelbild im Video:** Teil 1: 66,0 s · Teil 2: 71,2 s · Teil 3: 47,0 s · Teil 4: 13,7 s · ganzer Film: 66,0 s
 
 ## TikTok, ganzer Film
 **Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Ganze Geschichte)
-**Text:** Die ganze Geschichte am Stück: Die Frau in der Küche kennt sogar das geheime Passwort. Aber Mama ist auf der Arbeit. Wem glaubst du? #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Die ganze Geschichte am Stück: Die Frau in der Küche kennt sogar das geheime Passwort. Aber Mama ist auf der Arbeit. Wem glaubst du? #horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Sie kannte das Passwort. Woran hättest du gemerkt, dass sie nicht Mama ist?
