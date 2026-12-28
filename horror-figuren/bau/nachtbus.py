@@ -91,15 +91,18 @@ def schnitt(t, y, seite=2.2):
         k = [i for i in range(3) if o[i] == (sum(o) == 1)][0]; a, b, c = d[k], d[(k + 1) % 3], d[(k + 2) % 3]; p, q = punkt(a, b), punkt(a, c); T += [[a, p, q], [p, b, c], [p, c, q]]
     t.V, t.C, t.W, t.T = np.array(V), np.array(C), np.array(W), np.array(T); t.N = None if N is None else np.array(N)
 
-def jacke(f):
+def jacke(f, saum=0):
     """Busfahrerjacke: dunkles Blau, silbernes Band quer ueber Brust, Ruecken und Aermel, Kragen, runder gelber Aufnaeher. Jan traegt sie auf dem Foto, das Wesen im Bett: dieselbe Jacke."""
     na = f.g('Neck')[1]; f.kleid('toigo_fisherman_sweater', ['#25407c'], lift=.13, falten=.035); t = f.teile['kleidung'][-1]; y0, y1 = na - 2.72, na - 2.32
     for y in (y0, y1): schnitt(t, y)
+    if saum:   # Saum glatt abschneiden: der umgeschlagene Rand stach als schwarze Schlitze durch
+        A = [f.kn.index('mixamorig:' + s_ + n_) for s_ in ('Left', 'Right') for n_ in ('Arm', 'ForeArm', 'Hand')]; ys = na - saum; schnitt(t, ys)
+        arm = t.W[:, A].sum(1) > .35; m = t.V[t.T].mean(1); t.T = t.T[(m[:, 1] > ys) | arm[t.T].any(1)]
     m = t.V[t.T].mean(1); L = (m[:, 1] > y0) & (m[:, 1] < y1) & (abs(m[:, 0]) < 2.2) & (t.W[:, [f.kn.index('mixamorig:' + x + 'Arm') for x in ('Left', 'Right')] + [f.kn.index('mixamorig:' + x + 'ForeArm') for x in ('Left', 'Right')]].sum(1)[t.T].mean(1) < .35)
     u, inv = np.unique(t.T[L], return_inverse=True); st = f.dazu('streifen', Teil(t.V[u], inv.reshape(-1, 3), np.tile(hexc('#c9d2d8'), (len(u), 1)), t.W[u], N=None if t.N is None else t.N[u], kante=.6)); t.T = t.T[~L]
     kragenring(f, '#1b3060', .44, 10, .66, .84)
     P = np.vstack([t.V for t in f.teile['kleidung']]); W = np.vstack([t.W for t in f.teile['kleidung']])
-    z = [np.array([.02, y, P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - y) < .28)][:, 2].max() + .035]) for y in np.linspace(na - .75, f.g('Hips')[1] + .25, 9)]; V, T, C = band(z, (0, 0, 1), .10, .02, '#d9dee4'); w = np.array([W[np.argsort(((P - q)**2).sum(1))[:8]].mean(0) for q in V]); f.dazu('zip', Teil(V, T, C, w/w.sum(1, keepdims=True), kante=.5))
+    z = [np.array([.02, y, P[(abs(P[:, 0]) < .3) & (abs(P[:, 1] - y) < .28)][:, 2].max() + .035]) for y in np.linspace(na - .75, na - saum + .06 if saum else f.g('Hips')[1] + .25, 9)]; V, T, C = band(z, (0, 0, 1), .10, .02, '#d9dee4'); w = np.array([W[np.argsort(((P - q)**2).sum(1))[:8]].mean(0) for q in V]); f.dazu('zip', Teil(V, T, C, w/w.sum(1, keepdims=True), kante=.5))
     for S_ in ('Left',):
         sa, fo = f.g(S_ + 'Arm'), f.g(S_ + 'ForeArm'); c = sa*.66 + fo*.34; q = P[np.linalg.norm(P - c, axis=1) < 1.1]; h = q[np.abs((q - c) @ ((fo - sa)/np.linalg.norm(fo - sa))) < .15]; yo = h[:, 1].max()
         f.an(S_ + 'Arm', dreh([(0, .05), (.27, .05), (.29, 0)], 18, p=[c[0], yo + .01, c[2]], farbe='#f0c02e'), name='marke', kante=1.); f.an(S_ + 'Arm', quader(.30, .05, .16, [c[0], yo + .06, c[2]], '#1b3060'), name='marke', kante=.5)
@@ -143,7 +146,7 @@ def jan():
 def heimkehrer():
     f = Figur(dict(id=KN + 'heimkehrer', name='Der Heimkehrer', kopf=1.07, makro=dict(gender=1, age=.52, muscle=.46, weight=.42, height=.60), strecken=dict(Hand=1.18))); f.striche_gesicht(); nassgesicht(f); f.augen(r=1.35, adern=True)
     f.haar({**HAAR_J, 'farbe': '#6b5636', 'dicke': .055, 'lang': .35, 'langvorn': .55, 'wild': .9, 'bausch': .1, 'hinten': -36, 'seite': -16}, 7); schilf(f)
-    f.kleid('toigo_wool_pants', ['#20242e'], falten=.04); fuesse_um(f); jacke(f); f.fertig(AUS + 'heimkehrer.glb')
+    f.kleid('toigo_wool_pants', ['#20242e'], falten=.04); fuesse_um(f); jacke(f, 5.10); f.fertig(AUS + 'heimkehrer.glb')
 def polizist():
     f = Figur(dict(id=KN + 'polizist', name='Polizist', kopf=1.07, makro=dict(gender=1, age=.70, muscle=.52, weight=.66, height=.58), strecken=dict(Hand=1.12))); f.striche_gesicht().augen().mund(zahn='#ece4d2')
     f.haar(dict(pony=44, seite=-2, hinten=-28, farbe='#9a958c', wild=.3, dicke=.05, reihen=3, stirn=50, breite=10), 3); schnauzer(f, '#8d877c')

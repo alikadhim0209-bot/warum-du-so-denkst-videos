@@ -95,7 +95,7 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 87 | gut | ganzer Film | Nina hat kurzes Haar |
 | 88 | kommt nicht vor |  | niemand schaut unters Bett; niemand steckt mehr in der Decke |
 | 89 | gut | 0:03, 0:45, 1:25, 1:48 |  |
-| 90 | gut | 0:41, 1:09–1:12 | auf dem Saum der Busjacke bleiben bei 1:43 und 1:47 kleine dunkle Striche |
+| 90 | gut | 0:41, 1:09–1:12 | Saum der Busjacke bei 1:41–1:49 jetzt glatt, ohne dunkle Striche |
 
 ## Nachtrag 28.12.: fünf Stellen aus der Durchsicht
 
@@ -106,5 +106,7 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 1:27 Nina am Telefon | Ansicht von der Handyseite, Hand und Handy am Ohr sichtbar, Ärmel geschlossen |
 | 1:27–1:36 Tränen | siehe Nr. 23 |
 | Schlitz unten am Shirt | weg, alle Einstellungen mit Nina von vorn neu gerechnet |
+| 1:41–1:49 Hemd des Mannes | Saum glatt; Flimmern an den Ecken des Fensterrahmens auch weg |
+| 0:02–0:05 Nina am Bett | Ausschnitt geschlossen, Handy sichtbar am Ohr, Ärmel ohne Loch |
 
 Ton unverändert. Danach nur die geänderten Einstellungen und Stichproben der übrigen angesehen.
