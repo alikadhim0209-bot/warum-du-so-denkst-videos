@@ -19,8 +19,8 @@ module.exports = (S, T) => {
   S([1, 'Es'], KL, I('kreis'), k => {
     const a = k.w('quietscht'), b = k.w('ruckt'); k.weg([.47, .56, 'lin']); k.hand(3.5); raum(k); aussen(k); W.stumpf(k); k.sfx('rad_quietscht', a - .05, .8); k.sfx('hammer', b, .5, { dauer: .3 }); k.shake(b, .3, 9);
     const dreh = k.kf([[0, 20], [a, 21], [b, 27, 'io'], [b + .1, 36, 'out'], [k.d, 38, 'lin']]), w = dreh - 20, r = W.rad(k, { dreh });
-    du(k, [-.68, 2.9], { blick: 72, kopf: -30, arms: 'ruetteln', greif: { L: r.punkt(172 + w), R: r.punkt(222 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
-    opa(k, [.7, 2.88], { blick: 108, kopf: 30, arms: 'ruetteln', greif: { L: r.punkt(-44 + w), R: r.punkt(4 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -6], [b, -10], [b + .12, 5], [b + .5, -5]] });
+    du(k, [-.62, 3.0], { zu: [.9, 2.75], kopf: 0, arms: 'ruetteln', greif: { L: r.punkt(218 + w * .4), R: r.punkt(240 + w * .4) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
+    opa(k, [.78, 3.0], { zu: [-.9, 2.75], kopf: 0, arms: 'ruetteln', greif: { L: r.punkt(-62 + w * .4), R: r.punkt(-40 + w * .4) }, legs: 'wide', emo: 'strain', lean: [[0, -6], [b, -10], [b + .12, 5], [b + .5, -5]] });
   });
   // 3  "Und dann": ab. Beide stolpern zurueck, das Rad in vier Haenden, Achsstumpf blank. 0,6 s starr · Koerper: Ruecklage, zwei Schritte, Stand · k.shake, donner leise + hammer
   S([1, 'dann'], KL, I('tot'), k => {
@@ -100,6 +100,6 @@ module.exports = (S, T) => {
   });
   // 16  "Vielleicht braucht ihn gleich jemand." Unten auf der Strasse: Taschenlampen, viele, kommen naeher
   S([8, 'Vielleicht'], KL, I('stadtnah'), k => {
-    k.weg([.3, 1, 'lin']); k.hand(1.8); raum(k, .3); H.regen(k, 4, { nur: draussen }); for (let i = 0; i < 9; i++) { const x = Math.min(-9.5, -11 - rnd(i) * 13 + k.t * 2), y = 1.1 + (rnd(i + 5) - .3) * 3.0, z = -2.25 + 1.0 + .05 * Math.sin(k.t * 9 + i), an = clamp((k.t - rnd(i + 9) * .7) / .2); const p = k.p3(x, y, z); if (!W.sicht(k, p, .95)) continue; k.draw(c => { const m = p.ppm; c.globalAlpha = an; c.fillStyle = '#1b1a30'; c.beginPath(); c.ellipse(p.x, p.y - m * .55, m * .17, m * .19, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(p.x, p.y + m * .1, m * .2, m * .55, 0, 0, 7); c.fill(); }); W.licht(k, [x + .25, y, z], an, { b: .12, h: .12, r: 7 }); }
+    k.weg([.3, 1, 'lin']); k.hand(1.8); raum(k, .3); H.regen(k, 4, { nur: draussen }); const L = [[-21, 3.4], [-19, .6], [-17, 2.6], [-14.6, .7], [-13.4, 3.2], [-11.6, 1.7]]; L.forEach(([x0, y], i) => { const v = 1.7 + .2 * rnd(i), x = x0 + v * k.t; A(k, H.C.LEUTE[i], [[0, x0, y, -2.25], [4, x0 + v * 4, y, -2.25, 'lin']], { blick: 0, legs: 'walk', arms: { L: [.3, .1, 'fist', 0, 'front'], R: [.12, .9, 'relax'] }, emo: 'determined' }); W.licht(k, [x + .3, y - .2, -1.35], clamp((k.t - i * .12) / .15), { b: .1, h: .1, r: 8, sicht: 0 }); });
   });
 };

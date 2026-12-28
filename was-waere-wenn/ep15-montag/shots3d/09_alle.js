@@ -107,7 +107,7 @@ module.exports = (S, T) => {
   });
   // 20  HOEHEPUNKT: der Busfahrer bildfuellend von unten, Kittel ueber der Uniform, hebt den Bohrer wie einen Revolver, er surrt kurz an. "Naechster Halt: hinten links." 0,8 s stehen lassen · bohrer
   S(12, KL, I('held'), k => {
-    const e = k.le(12); k.weg([0, .7, 'lin']); k.hand(1.4); raum(k, .16); k.sfx('bohrer', .1, .5, { dauer: .35 }); k.sfx('bohrer', e + .12, .8, { dauer: .45 }); const an = (k.t > .1 && k.t < .45) || (k.t > e + .12 && k.t < e + .57) ? 1 : 0, t = tuer(k, { auf: .95 }); H.regen(k, 4, { nur: draussen }); gegen(k, .5);
+    const e = k.le(12); k.weg([0, .7, 'lin']); k.cam([[0, 960, 540, 1], [k.d, 930, 500, 1.18]]); k.hand(1.4); raum(k, .16); k.sfx('bohrer', .1, .5, { dauer: .35 }); k.sfx('bohrer', e + .12, .8, { dauer: .45 }); const an = (k.t > .1 && k.t < .45) || (k.t > e + .12 && k.t < e + .57) ? 1 : 0, t = tuer(k, { auf: .95 }); H.regen(k, 4, { nur: draussen }); gegen(k, .5);
     A(k, 'fahrer', [-.6, .16], { blick: 80, kopf: 4, arms: [[0, { L: [.34, .15, 'kraft', 0, 'front'], R: [.2, .85, 'relax'] }], [.1, { L: [.42, -.3, 'kraft', 0, 'front'], R: [.2, .85, 'relax'] }]], hold: { L: { p: 'e15_bohrer', an, s: 1.5 } }, emo: [[0, 'deadpan'], [e, 'smug']], look: [0, .05], noblink: k.t > e - .1, licht: [.025, .02, '#e6f0ff', .7] }); t.davor();
   });
 };

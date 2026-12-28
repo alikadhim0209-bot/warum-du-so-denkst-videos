@@ -9,13 +9,13 @@ _alle = [_du, _opa, P(MAMA, -.95, 2.75), P(BECKER, .98, 2.75), P(BRANDT, -1.3, 2
 # tot: Totale, ganz langsam heran, beide Fenster, Rad mittig, Platz fuer sieben
 _F('tot', *zug((-.25, -1.9, 1.62), (0, 3.2, 1.02), (-.1, -1.25, 1.55), (0, 3.2, 1.05), 23, 2), puppen=_alle if ANSICHT == 'd' else [P(DU, .95, 1.9, .45, 'sitz')], ohne=_v)
 _F('stuhl', *zug((.0, -.55, 1.34), (1.25, 2.1, 1.0), (.25, -.15, 1.28), (1.32, 2.1, 1.03), 27, 3), puppen=[P(DU, .95, 1.9, .45, 'sitz')], ohne=_v)
-_F('telefon', *zug((-.15, -.75, 1.46), (-.3, 3.2, 1.05), (-.22, -.45, 1.42), (-.28, 3.2, 1.08), 26, 3), puppen=[P(DU, -1.38, 2.75), P((1.72, '#7a8f5a'), 1.45, 2.7)], ohne=_v)
+_F('telefon', *zug((-.15, -.75, 1.46), (-.3, 3.2, 1.05), (-.22, -.45, 1.42), (-.28, 3.2, 1.08), 26, 3), puppen=[P(DU, -1.38, 2.75), P((1.72, '#7a8f5a'), 1.45, 2.7)], ohne=_v if ANSICHT == 'm' else gruppen('v', 'vk', 'vorn', 'stuhl'))
 _F('flussfenster', *zug((-.55, 1.45, 1.42), (2, 2.05, .98), (-.15, 1.65, 1.36), (2, 2.05, 1.0), 26, 2), puppen=[] if ANSICHT == 'd' else [P(DU, .95, 1.9, .45, 'sitz')], ohne=gruppen('stuhl') if ANSICHT == 'd' else ())
 if ANSICHT == 'd':
     # rad: halbnah schraeg, DU haengt daran
-    _F('rad', *zug((1.5, 1.25, 1.42), (-.12, 3.3, 1.02), (1.05, 1.0, 1.38), (-.1, 3.3, 1.05), 27, 3), puppen=[_du])
-    _F('radnah', *zug((.95, 2.0, 1.36), (-.1, 3.6, 1.14), (.72, 1.85, 1.33), (-.12, 3.6, 1.16), 30, 2), puppen=[_du])
-    _F('kreis', *kreis(0, 3.0, 2.35, 222, 318, 1.42, 1.18, 28, 9), puppen=_alle[:4])
+    _F('rad', *zug((1.5, 1.25, 1.42), (-.12, 3.3, 1.02), (1.05, 1.0, 1.38), (-.1, 3.3, 1.05), 27, 3), puppen=[_du], ohne=gruppen('stuhl'))
+    _F('radnah', *zug((.95, 2.0, 1.36), (-.1, 3.6, 1.14), (.72, 1.85, 1.33), (-.12, 3.6, 1.16), 30, 2), puppen=[_du], ohne=gruppen('stuhl'))
+    _F('kreis', *kreis(0, 3.0, 2.35, 222, 318, 1.42, 1.18, 28, 9), puppen=_alle[:4], ohne=gruppen('stuhl'))
     # ruecken: hinter dem Rad hervor zur Tuer, Vorderwand voll zu sehen
     _F('ruecken', *zug((.78, 3.78, 1.52), (-.55, .2, 1.15), (.55, 3.45, 1.48), (-.6, .2, 1.2), 25, 3), puppen=[_du, _opat])
     # gesichter: durch das Rad auf alle, Rueckwand weg
@@ -25,7 +25,7 @@ if ANSICHT == 'd':
     _F('stadtfenster', *zug((.55, 1.95, 1.5), (-2, 1.92, 1.22), (-.35, 1.92, 1.5), (-2.4, 1.94, 1.16), 27, 4), puppen=[P((1.72, '#7a8f5a'), -1.35, 2.62), P(DU, -1.3, 1.22)])
     _F('stadtnah', *zug((-1.2, 1.92, 1.52), (-6, 1.96, .55), (-1.72, 1.92, 1.5), (-6, 1.98, .5), 28, 3))
     _F('leck', *zug((.55, .55, .95), (2, 1.75, .62), (.75, 1.55, .9), (2, 2.05, .62), 27, 3), puppen=[P(DU, 1.42, .95)], ohne=gruppen('stuhl'))
-    _F('leckalle', *zug((-.2, .55, 1.25), (2, 2.1, .72), (.05, .85, 1.2), (2, 2.1, .72), 25, 2), puppen=[P(DU, 1.42, .95)])
+    _F('leckalle', *zug((-.2, .55, 1.25), (2, 2.1, .72), (.05, .85, 1.2), (2, 2.1, .72), 25, 2), puppen=[P(DU, 1.42, .95)], ohne=gruppen('stuhl'))
     _F('boden', *zug((-.2, -.55, .98), (0, 2.6, .62), (.15, .0, .92), (0, 2.7, .66), 24, 3), puppen=[P(w, x, y, .12, 'sitz') for w, x, y in ((DU, -.35, 2.7), (NILS, .35, 2.75), (MAMA, -1.05, 2.5), (BECKER, 1.0, 2.6), (BRANDT, -1.5, 1.95), (BOTE, 1.45, 1.95))], ohne=_v)
     # loch: vom Kasten bis ganz hinten an den Bolzen
     _y = (2.35, 3.0, 3.4, 3.62, 3.74, 3.84, 3.98, 4.15, 4.35, 4.55, 4.72)
