@@ -138,6 +138,19 @@ Film `elfnaechte.mp4`, 2:08 (128,1 s, 3843 Bilder), geprüft am 28.12. nach der 
 | 89 | gut | 49–54, 99,6–104,8 s |  |
 | 90 | gut | 24–26 s | Füße stehen auf der Kommode |
 
+## Neue Regeln vom 28.12. (92 bis 100)
+| Nr | Ergebnis | Geprüft bei | Anmerkung |
+|---|---|---|---|
+| 92 | gut | ganzer Film | Haut nachts nicht mehr orange, weicher Übergang am Bart, Wangen und Nase leicht rötlich |
+| 93 | gut | 49–54, 58,6–59,7, 93,5–95, 110–112,6 s | Nägel am obersten Finger und an der Hand des Zweiten sichtbar |
+| 94 | gut | 49–54, 58,6–59,7, 93,5–95 s | fünf Drücke, dann 112, Zeit läuft weiter und wird nie verdeckt |
+| 95 | kommt nicht vor |  |  |
+| 96 | gut, mit Schwäche | 24,5 · 115,5 s | bei 115,5 s sinkt der Zweite sichtbar ins Kissen; der Weg von der Kommode zum Bett bleibt ein Schnitt. Bei 24,5 s springt die Uhr von 23:12 auf 6:00 |
+| 97 | kommt nicht vor |  |  |
+| 98 | kommt nicht vor |  |  |
+| 99 | gut | 59,7–97 s | er stellt sich schlafend, Angst zeigen Träne und Lider |
+| 100 | gut | 110–115,4 s | war falsch: Hemd und Hand ragten durch die Decke. Neu gebaut; an 36 Bildern gemessen, nichts mehr außerhalb der Öffnung |
+
 ## Prüfer (ein Durchgang, Nr. 59)
 - 49–52 s, grob: Tastendruck passte nicht zu „Fünfmal“. Behoben: fünf Drücke genau auf dem Wort.
 - 97–102 s, klein: Handy an der Luke wirkte angeklebt. Behoben: Finger greifen davor.
