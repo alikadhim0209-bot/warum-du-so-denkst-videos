@@ -1,7 +1,14 @@
 """Kamerafahrten e14_haus. b_ = Teil B, c_ = Teil C (haengt unten an, eigene Zeilen in ALLE oder JE).
 Zeile: 'name': ([(kamera, ziel, linse), (kamera, ziel, linse)], [testfiguren]).   Testfigur (nur mit E7_PROBE=<ordner>): (x, y, z, hoehe, blick, farbe)
 Ordner danach: build/fahrten/e14_haus_<name>. Jede Fahrt gehoert zu EINEM Zustand: deshalb haengt der Zustand am Namen, z. B. b_tot_s."""
-from e8_g2hilfe import F
+from e8_g2hilfe import F as _F0
+import sys as _sys
+
+
+def F(name, D, **k):   # Endfahrten: bis zu 6 Flicken statt 2 (hoert von selbst auf, wenn keine Luecke mehr da ist)
+    return _F0(name, D, **({'flicken': 6, **k} if '--final' in _sys.argv else k))
+
+
 _du, _pa = (0, 8.9, .15, 1.45, -90, '#d8432f'), (-.2, 6.6, .0, 1.85, -90, '#7fb0dc')
 ALLE = {
     'b_tot': ([((-1.9, -3.4, 1.75), (.3, 9, 2.5), 24), ((-.9, -3.2, 1.7), (.4, 9, 2.4), 24)], [_du, (-1.2, 4.3, .14, 1.45, -60, '#3f6fc0')]),
