@@ -4,7 +4,7 @@ Ganzer Film 5:05, dazu zwei lückenlose Teile (2:34 und 2:31). KI-Kennzeichnung 
 
 **Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment
 
-## Ganzer Film, YouTube · `entweder.mp4`
+## Ganzer Film, YouTube · `siebte-pflegerin.mp4`
 **Titel:** Die siebte Pflegerin blieb. Danach flüsterten drei 😱
 
 **Beschreibung:**
@@ -25,7 +25,7 @@ Links, rechts oder Mila: Wer von den dreien hat Hana belogen? 🪙
 Und achte beim zweiten Mal auf Milas Gesicht. Ab welchem Tag hättest du sie weggeschickt?
 In diesem Film steckt richtig viel Arbeit. Ein Like, ein Abo oder den Film weiterschicken hilft mir sehr. Danke dir! 🖤
 
-## Teil 1 · `entweder-teil1.mp4`
+## Teil 1 · `siebte-pflegerin-teil1.mp4`
 **Titel:** Sechs Pflegerinnen hielten keine Nacht durch. Sie bleibt 😱 | TEIL 1
 
 #horror #gruselgeschichte #horrorstory #stimmen
@@ -37,7 +37,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Erster Kommentar:** Ab welchem Tag hättest du Mila nicht mehr vertraut? 😨 Wenn dich das gepackt hat: Like, teilen und abonnieren, Teil 2 wartet schon. 🖤
 
-## Teil 2 · `entweder-teil2.mp4`
+## Teil 2 · `siebte-pflegerin-teil2.mp4`
 **Titel:** Sie ist tot. Und trotzdem steht sie hinter ihr 😱 | TEIL 2
 
 #horror #gruselgeschichte #horrorstory #geist
@@ -50,3 +50,5 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 **Erster Kommentar:** Hast du am Ende weggeschaut oder zurückgeschaut? 😨 Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken und den Kanal abonnieren. 🖤
 
 **Titelbild (1280 × 720, ohne Blut):** nur `titelbilder/entweder-1.jpg` („Wer lügt?“, Hana zwischen Links und Rechts, mit der Münze). Mila ist darauf nicht zu sehen, sie ist die Auflösung am Ende. `entweder-2.jpg` nicht mehr verwenden, die kranke Mila verrät zu viel.
+
+**Endfassung (28.12.):** [ganzer Film](https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/39250fa9ed400fa35ee6534d72702efb718fd75c/horror-stories/siebte-pflegerin.mp4) · [Teil 1](https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/39250fa9ed400fa35ee6534d72702efb718fd75c/horror-stories/siebte-pflegerin-teil1.mp4) · [Teil 2](https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/39250fa9ed400fa35ee6534d72702efb718fd75c/horror-stories/siebte-pflegerin-teil2.mp4) · [Titelbild](https://raw.githubusercontent.com/alikadhim0209-bot/fertige-videos/39250fa9ed400fa35ee6534d72702efb718fd75c/horror-stories/siebte-pflegerin-titelbild.jpg)
