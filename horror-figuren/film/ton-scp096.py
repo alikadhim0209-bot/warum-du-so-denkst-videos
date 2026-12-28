@@ -130,7 +130,7 @@ sh_ = norm(rand(filt(sh, 120, 10000)[max(0, int((anschlag(sh) - .02)*SR)):][:int
 schreck(T1, ['schreck_schlag_1', 'geigen_reissen_1', 'schrei_verzerrt_2', 'knochen_brechen_1'], .84, .55, .9)
 schreck(T2, ['schreck_schlag_2', tl, 'geigen_reissen_2', 'schrei_verzerrt_1'], .88, .60, 1.0, [.6, 1.3, .7, .7])
 schreck(T3, ['schreck_schlag_1', holz, 'fenster_tuer_splittert', 'turm_schrei', 'geigen_reissen_2'], .92, .55, 1.0, [.8, 1.4, 1, 1, .8])
-schreck(GR, ['schreck_schlag_2', 'geigen_reissen_1', 'knochen_brechen_1'], .80, .22, .55, [.8, 1, .8])
+schreck(GR, ['schreck_schlag_2', 'geigen_reissen_1', 'knochen_brechen_1'], .98, .22, .55, [.8, 1, .8])
 schreck(T4, ['schreck_schlag_2', sh_, 'schrei_verzerrt_1', 'geigen_reissen_1', 'knochen_brechen_2', 'schrei_verzerrt_2', tl], 1., 1.40, .5, [.7, 1.5, 1.0, 1, 1.1, .8, 1.1])
 for i, q in enumerate(q for q in L if q[1] == 'wesen' and q[0] > T4): sx = norm(filt(ab_('schritt_holz_3', .30), 40, 2600)); tr(q[0], sx, .42 - .08*i, 'Das Wesen rennt hinaus', .2 + .2*i)
 teppich(wes, rms(filt(rs, 70, 3000)), T4 + 2.0, D - .05, [(T4 + 2.0, 1), (D, .15)], .030, .5, .5, .05, .3); leg(wes, T4 + 1.9, rand(rms(filt(s0[i5:i5 + int((D - T4 - 1.95)*SR)], 180, 1800)), .3, .4), .020, .5)

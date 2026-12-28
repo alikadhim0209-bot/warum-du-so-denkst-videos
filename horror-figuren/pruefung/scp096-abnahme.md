@@ -72,3 +72,14 @@ Schreckton danach: +7,8 / +6,7 / +7,2 / +10,9, bestanden.
 | 55 | gut | siehe scp096-logik.md |
 
 „Gut“ beim Ton heißt gemessen, nicht mit echten Ohren auf einem Handy gehört.
+
+## Dritte Runde, Alis drei Änderungen (28.12., Fassung 2:17,2, 4116 Bilder)
+1. **Wesen größer:** Beine 15 % länger, Oberkörper 11 % länger, Kopf, Arme und Hände gleich. Rennen, Schatten, Ecke, Schluss und alle Dias neu gerechnet. Arme und Beine beim Rennen getrennt.
+2. **Handy aufheben (104,5 bis 106,6):** ganz sichtbar, Handgelenk gerade, kommt über 0,8 s weich hoch. Mit 8 Bildern je Sekunde angesehen, Finger gehen nicht durch den Bildschirm (Messung: höchstens 3,9 mm an der verdeckten Seite).
+3. **Tötung (110,8 bis 118,2):** drei Rucke, Blut in drei Schüben, Beine schwingen nach.
+
+Schreckton: +7,9 / +6,8 / +7,2 / +6,1 (neu, der Griff) / +11,0, bestanden, der letzte ist der stärkste. Gesamt −15,2 LUFS, Spitze −1,6 dB. Gemessen, nicht mit Ohren gehört.
+
+Prüfer (Nr. 59), einmal: Mast stand ohne Übergang im Schnee (behoben, Schneewehe), Schneestaub leuchtete zu stark (behoben), Finger am Schluss dicht beieinander („klein, vielleicht“, so gelassen, Hände waren schon abgenommen).
+
+Fehlerliste 74 bis 90 an den geänderten Stellen: 74, 75, 85, 87, 89 und 90 passen, die übrigen kommen dort nicht vor.
