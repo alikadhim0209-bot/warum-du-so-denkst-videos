@@ -34,9 +34,9 @@ L.push(k('effekt-stempel',23.36,0,.42),k('neu-sand_schieben',23.55,1.24,.12,{von
 // ---------- 9 Kein einziges
 L.push(raum('neu-kuh_rupft_gras',23.95,26.6,.16),raum('horror-kuhglocken_zug_1',23.95,26.65,.13),k('effekt-swish',24.95,.38,.22),k('effekt-ding',25.27,0,.40),k('horror-kuhglocke_einzeln_1',25.38,.02,.18,{dauer:1.2,raus:.5}),k('neu-kuh_muh_fragend',26.05,.25,.34,{tempo:1.06}));
 // ---------- 10 Überraschung
-L.push(k('neu-laub_rascheln',26.98,.34,.46),k('neu-loewe_brummt_verlegen',27.35,.3,.22,{dauer:.8,raus:.25}),k('effekt-whoosh_sanft',28.12,.54,.26),k('neu-rinderhufe_sand',28.0,.1,.28,{dauer:.6,raus:.2}),k('effekt-gasp',28.42,1.14,.20,{von:.7,dauer:1.0,raus:.3}),k('neu-laub_rascheln',28.72,.34,.42,{tempo:.92}));
+L.push(k('neu-laub_rascheln',26.98,.34,.46),k('neu-loewe_brummt_verlegen',27.35,.05,.22,{dauer:.8,raus:.25}),k('effekt-whoosh_sanft',28.12,.54,.26),k('neu-rinderhufe_sand',28.0,.1,.28,{dauer:.6,raus:.2}),k('effekt-gasp',28.42,1.14,.20,{von:.7,dauer:1.0,raus:.3}),k('neu-laub_rascheln',28.72,.34,.42,{tempo:.92}));
 // ---------- 11 Ertappt
-L.push(k('neu-laub_rascheln',29.36,.34,.30),k('neu-loewe_brummt_verlegen',29.92,.3,.36),k('neu-loewe_gaehnt',30.52,.45,.50),k('effekt-swish',29.62,.38,.12));
+L.push(k('neu-laub_rascheln',29.36,.34,.30),k('neu-loewe_brummt_verlegen',29.92,.05,.36),k('neu-loewe_gaehnt',30.52,.45,.50),k('effekt-swish',29.62,.38,.12));
 // ---------- 12 Die Nächste
 L.push(k('alltag-stoff_jacke',31.42,.68,.18,{dauer:.9}),k('neu-pinsel_tupft_fell',31.66,.05,.40,{dauer:.5}),k('effekt-plopp_2',31.60,.22,.16,{tempo:.8}),raum('neu-rinderhufe_sand',31.6,33.55,.38),raum('horror-kuhglocken_zug_1',31.6,33.6,.18),k('neu-kuh_muh_mehrere',32.45,.4,.26),k('effekt-swish',32.42,.38,.10),k('alltag-stoff_jacke_2',33.40,.4,.14,{dauer:.7}));
 [0,.18,.36,.54,.72,.90].forEach((d,i)=>L.push(k('neu-pinsel_tupft_fell',tA+.03+d,.05,.46,{dauer:.17,raus:.05,tempo:1+.03*(i%3)})));
