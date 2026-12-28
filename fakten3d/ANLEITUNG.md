@@ -260,3 +260,24 @@ Grenzen: Das Neue muss wahr sein, jede Zahl vor dem Schreiben an einer guten Que
 - Beim Vergleich („falsch“, „mehr“, „weniger“) sind beide Werte gleichzeitig zu sehen.
 - Nichts wächst scheinbar aus einem Kopf: Figuren hintereinander um eine Kopfbreite versetzen.
 - Schrift entsteht nur unter dem Stift. Kleidung und Gegenstände sind vor und nach dem Schnitt gleich. Keine abgebrochenen Laute, nichts angeschnitten.
+
+## Ein kurzer Prüfer je Film (Regel 15, für neue Filme)
+Vor dem letzten großen Rechnen sieht **ein** kleiner Helfer, der den Film nicht gebaut hat, ihn **einmal** an und nennt höchstens 6 Fehler: `Sekunde | grob oder klein | was falsch ist | wie man es behebt`. Höchstens 10 Bilder und 12 Aufrufe, vorher Lautheit, Spitze, Schwarz- und Standbild messen. Der Bearbeiter behebt alles Grobe, Kleines nur unter 5 Minuten, und sieht danach nur die geänderten Stellen an. Kein zweiter Durchlauf.
+
+## Aus Fehlern lernen (Regel 16)
+Vor jedem Film die gemeinsame Fehlerliste lesen und Passendes in den Plan schreiben. Fehler im **Baustein** beheben (Griff, Figur, Tür, Untertitel, Mischung), nicht nur im einen Film. Nach jedem Film eine Zeile melden: `Gelernt: Fehler -> so von Anfang an`. Die wichtigsten Punkte:
+- Griffpunkt am Gegenstand festlegen, Hand dorthin, jeden Griff in 8 Bildern ansehen. Daumen nicht als Extrafinger hinter Stangen. Abgelegte Hand hat eine Ruheposition mit Kontakt.
+- Vor dem Bauen Anschluss-Liste je Szene (Kleidung, Gegenstand, Licht, Hand) und freie Zone für Untertitel. 3 Bilder vor und nach jedem Schnitt ansehen.
+- Handlung und Gegenstand erst auf dem Wort, gezeigte Menge = gesprochene Menge. Türen brauchen eine Hand am Griff.
+- Tränen, Blut, Wasser laufen nach unten und hören auf. Kleine helle Dinge formen, sonst wirken sie wie Klötze. Ärmel bis zum Handgelenk.
+
+## Vorbild nehmen, nie kopieren (Regel 17)
+Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
+
+## Schönere und abwechslungsreichere Menschen (Regel 18)
+- Gute: ausgewogenes Gesicht, klare Kieferlinie, wache Augen mit Lichtpunkt, gesunde Haut ohne harte Flecken, Frisur mit Form, Kleidung, die sitzt. Kleine Eigenheiten (Sommersprossen, Brille, Grübchen), kein Puppengesicht.
+- Böse: gepflegt, aber Blick ohne Wärme, Augenringe, Lächeln nur mit dem Mund, Licht von der Seite. Nie über Hautfarbe, Gewicht, Alter, Behinderung oder Narben.
+- Vor dem Bauen die letzten 5 Hauptfiguren ansehen und mindestens 4 Merkmale ändern. Testbild von vorn und schräg, bevor Szenen gebaut werden.
+
+## Stadt und Nacht (wo es zur Szene passt)
+Häuser mit Fensterrahmen, Simsen, Rohren und Dachkanten (`InstancedMesh`). Nachts leuchten nur manche Fenster, warm und kalt gemischt. Laternen und Scheinwerfer bekommen weiche Lichtkegel im Dunst. Regen als kurze Streifen an der Kamera vorbei, Ringe und Spiegellicht in Pfützen. Feste Zufallszahl, damit nichts flackert.
