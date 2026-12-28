@@ -125,15 +125,15 @@ def erde():
 
 
 def bauen(v, g):
-    fest = v == 'sf'
+    fest, voll = v in ('sf', 'sp'), v == 'sf'                          # sp: Keller im Fest-Zustand, Flur aufgeraeumt (10: links damals, rechts heute)
     g['grundwand'](hinten=(0, 1.45), rechts=[(-2.45, -1.35, 1.05, 2.15), (-5.2, -4.0, 0, 2.2)], vorn=(1.45,))
     musterboden(g['XL'], g['XR'], g['SY'], 0, .35); plattenboden(g['XL'], -g['SB'] - .02, g['YV'], g['SY'], .3)
     kiste(.2, g['YV'] / 2, -.17, 4.5, -g['YV'] + .2, .06, mat(SCHNITT, .85), 0)
     g['treppenhaus'](); g['lauf'](0, g['ST'], -1, zu=False); g['gelaender'](-g['SB'] + .02, g['ST'], -1); g['gelaender'](g['SB'] - .02, g['ST'], -1)
     kiste(.2, g['SY'] / 2, g['HF'], 4.4, -g['SY'], g['ST'] - g['HF'], mat(SCHNITT, .85), 0)
     kiste(-1.95, g['SY'] / 2, g['ST'], .1, -g['SY'], 2.7, mat('#f1dab6', .9), 0)
-    g['kellertuer'](); g['grundkram']('v' if fest else 't')
-    if fest:
+    g['kellertuer'](); g['grundkram']('v' if voll else 't')
+    if voll:
         g['kellersachen'](False)
     kellertreppe(zahlen=False)
     for o in [o for o in bpy.context.scene.objects if o.type == 'LIGHT']:

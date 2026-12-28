@@ -30,5 +30,5 @@ if ANSICHT == 'r':                                       # Rueckblick 09: Blick 
     _F('g_ruecknah', *zug((.3, -.3, .52), (-.02, 1.25, .06), (.24, -.12, .46), (-.02, 1.25, .08), 30, 2), puppen=[P((1.62, '#3f9360'), 0, 1.22, -1.1)])
 if ANSICHT == 'v':                                       # 11: oben in der hellen Tuer
     _F('g_angekommen', *zug((.42, -3.15, 1.12), (.06, -.3, .86), (.24, -2.35, 1.22), (.1, -.35, 1.12), 27, 3), puppen=[_o, P(DU, .35, -.35, .35)])
-if ANSICHT == 'sf':                                      # 10: links damals, rechts heute, Trennlinie in der Bildmitte bei y 3.0
+if ANSICHT == 'sp':                                      # 10: links damals, rechts heute, Trennlinie in der Bildmitte bei y 3.0
     _F('g_paar', *zug((11.2, 3.0, -.1), (0, 3.0, -.55), (10.6, 3.0, -.1), (0, 3.0, -.55), 33, 2), puppen=_pp)

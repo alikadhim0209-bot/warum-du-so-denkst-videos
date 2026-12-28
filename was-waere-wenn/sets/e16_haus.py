@@ -1,6 +1,6 @@
 """Folge 16, Hauptkulisse: Flur im Erdgeschoss, Haustreppe, obere Stockwerke, Dach und der Schnitt durch das ganze Haus. Masse, Anker, Fahrten: sets/E16.md
 Ansichten (--view): t Flur Alltag (Sonne) | r wie t, Rueckblick vor sieben Jahren (nur zwei Fotos) | v Flur voll mit Kellersachen, Regen (Freitag, Samstag) | f Fest im Flur | h1 h2 h3 erster, zweiter, dritter Stock (Boden jeweils z 0) | d Dach mit Luke
-                    s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand
+                    s Schnitt, Keller voll Geruempel | sf Schnitt, Keller im Fest-Zustand | sp wie sf, Flur leer
 Schwelle der Kellertuer (0, 0, 0). Haustreppe in einer Linie mit der Kellertreppe: Stufe k auf z .18 k, Vorderkante y -3.6 - (k-1) .28; Stufe 8 = Absatz."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -527,7 +527,7 @@ for k_ in range(1, 11):
 
 if __name__ == '__main__' or '--view' in sys.argv:
     VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else None
-    for v in ('t', 'r', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf'):
+    for v in ('t', 'r', 'v', 'f', 'h1', 'h2', 'h3', 'd', 's', 'sf', 'sp'):
         if VIEW and v != VIEW:
             continue
         G.clear(); LOCH.clear()
