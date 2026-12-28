@@ -136,6 +136,8 @@ def oben():
     if 'lid_l' in f.M:
         for q in ('lid_l', 'lid_r', 'blinzeln'): f.M[q] = f.M[q]*0
     f.kleid('toigo_wool_pants', ['#4b5548'], ueber=float(f.g('LeftLeg')[1] - f.V[:, 1].min()) - .3, falten=.05); hemd(f, '#cfc6ae', '#b3a88c', .24, .17)
+    hose_rein(f, ab=-2.6, luft=.13)      # Hose liegt ueberall aussen; was darunter ist, hat Hosenfarbe: nirgends Haut am Bund
+    ko = koerper(); u = (w('Hips', 'UpLeg', 'Spine') if 'mixamorig:UpLeg' in n else w('Hips', 'LeftUpLeg', 'RightUpLeg', 'Spine')) > .5; zone = u & (f.V[:, 1] < hy - .10) & (f.V[:, 1] > f.g('LeftLeg')[1] + .35) & ~(w('LeftHand', 'RightHand', 'LeftForeArm', 'RightForeArm', 'LeftArm', 'RightArm') > .05); f.hautfarbe[zone] = hexc('#4b5548')
     f.fertig(AUS + 'oben.glb')
 
 if __name__ == '__main__':
