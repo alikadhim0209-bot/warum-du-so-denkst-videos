@@ -216,7 +216,15 @@ for n, p, g in (('hana', 0, 1.), ('ken', .06, 1.), ('erika', -.06, 1.), ('mila',
 E_ = np.interp(T, [a('E1', -.05), a('E1'), e('E1'), e('E1', .05)], [0, 1, 1, 0])
 h = np.sqrt(np.clip(fftconvolve(sp.mean(1)**2, np.hanning(9600)/np.hanning(9600).sum(), 'same'), 0, None)); LM = np.interp(T, [LQ - .1, LQ, LE, LE + .1], [1, .35, .35, 1]); h = h*LM; duck = 1 - .50*np.clip(h/.05, 0, 1); mduck = 1 - .85*np.clip(maximum_filter1d(h, int(.5*SR))/.04, 0, 1); mduck = np.convolve(mduck[::48], np.hanning(301)/np.hanning(301).sum(), 'same').repeat(48)[:N]; mduck = np.pad(mduck, (0, N - len(mduck)), mode='edge'); mduck[:SR//4] = 1
 herz *= (1 - .78*np.clip(maximum_filter1d(h, int(.2*SR))/.022, 0, 1))[:, None]
-H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos}; hg = sum(H.values()).astype(np.float32); m = (sp*.92 + hg).astype(np.float32); assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
+# Leiser Raumton unter allem: nie ein ungewolltes Tonloch. Ganz still ist es nur direkt vor den drei Schrecks, und mit dem Schwarz bricht er hart ab
+def raumton(q, versatz, lo, hi):
+    x = filt(k(q)[int(.4*SR):], lo, hi); f = int(1.2*SR); x = x[:len(x) - len(x) % 2]; r = np.linspace(0, 1, f); st = len(x) - f; y = np.zeros(N + len(x), np.float32); p_ = 0
+    kern = x.copy(); kern[:f] *= np.sqrt(r); kern[-f:] *= np.sqrt(r[::-1])
+    while p_ < N: y[p_:p_ + len(kern)] += kern; p_ += st
+    y = np.roll(y[:N], int(versatz*SR)); return y/np.sqrt((y**2).mean())
+boden = np.stack([raumton('klassentreffen_keller_raumton', 0, 60, 2600), raumton('klassentreffen_keller_raumton', 3.1, 60, 2600)], 1).astype(np.float32)*10**(-51/20)
+for s_, l_ in ((S1, .55), (S2, .85), (S3, .30)): stille(boden, s_, l_, .12)
+H = {'herz': herz, 'fx': fx*(.45 + .55*duck[:, None]), 'at': at*duck[:, None], 'wz': wz*duck[:, None], 'mus': mus*mduck[:, None], 'chaos': chaos, 'boden': boden}; hg = sum(H.values()).astype(np.float32); m = (sp*.92 + hg).astype(np.float32); assert np.isfinite(m).all(); print('Spitze roh', round(np.abs(m).max(), 2)); m = np.tanh(m*.9)/.9 if np.abs(m).max() > 1 else m; m /= max(1, np.abs(m).max()); m[int(a('SCHWARZ')*SR):] = 0
 json.dump(SCHL, open(B + '/herzschlaege.json', 'w')); sf.write(B + '/roh.wav', m, SR, subtype='FLOAT'); sf.write(B + '/schreck.wav', sch, SR, subtype='FLOAT'); json.dump([float(q) for q in (S1, S2, S3)], open(B + '/schreckzeiten.json', 'w')); sf.write(B + '/fx.wav', fx/max(1, np.abs(fx).max()), SR, subtype='FLOAT'); json.dump([q for q in EV if q[1] != 'Schreck'], open(B + '/ereignisse.json', 'w'))
 db = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); sn = lambda x, q: x[int(q['a']*SR):int(q['b']*SR)]
 for nm, X in (('Stimme zu allem', hg), ('Stimme zu Musik', H['mus'])): print(nm, 'dB:', ' '.join(f"{q}:{db(sn(sp, z)*.92) - db(sn(X, z)):.0f}" for q, z in Z.items() if z.get('w')))
