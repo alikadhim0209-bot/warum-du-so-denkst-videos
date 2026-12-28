@@ -1,4 +1,9 @@
 """Kamerafahrten im Garten (Version 2). Achtung: je Ansicht (a, b, c) baut garten.py eine eigene Kulisse."""
+# ---------- Folge 12 Teil B: eigene Dateien <set>_ep12b*.py, Fahrten b* ----------
+if any(_w.startswith('b') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    import glob as _gl
+    for _p in sorted(_gl.glob(os.path.join(ROOT, 'sets', 'fahrten', 'garten_ep12b*.py'))):
+        exec(compile(open(_p).read(), _p, 'exec'), globals())
 if ANSICHT == 'a':
     # seitlich an der Feier entlang, leicht schraeg
     fahrt('garten', 'f1', [{'pos': (-2.6, -4.6, 1.7), 'ziel': (.5, .6, 1.15), 'linse': 28}, {'pos': (-1.5, -4.7, 1.6), 'ziel': (.6, .6, 1.15), 'linse': 28}])

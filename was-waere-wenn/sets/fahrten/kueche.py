@@ -1,4 +1,9 @@
 """Kamerafahrten kueche (Version 2)."""
+# ---------- Folge 12 Teil B: eigene Dateien <set>_ep12b*.py, Fahrten b* ----------
+if any(_w.startswith('b') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    import glob as _gl
+    for _p in sorted(_gl.glob(os.path.join(ROOT, 'sets', 'fahrten', 'kueche_ep12b*.py'))):
+        exec(compile(open(_p).read(), _p, 'exec'), globals())
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: vierte Wand eingerichtet, Esstisch fuer drei (Opas Platz rechts bleibt fuer den Rollstuhl frei).
 if ANSICHT == 'a' and any(_w.startswith(('pau', 'st')) for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):

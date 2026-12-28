@@ -1,4 +1,9 @@
 """Kamerafahrten auf der Wohnstrasse (Version 2)."""
+# ---------- Folge 12 Teil B: eigene Dateien <set>_ep12b*.py, Fahrten b* ----------
+if any(_w.startswith('b') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(',')):
+    import glob as _gl
+    for _p in sorted(_gl.glob(os.path.join(ROOT, 'sets', 'fahrten', 'strasse_ep12b*.py'))):
+        exec(compile(open(_p).read(), _p, 'exec'), globals())
 # ---------- Kapitel "pause" (shots3d/05_pause.js), Fahrten pau* ----------
 # Nur wenn eine pau-Fahrt verlangt ist: Gegenseite der Strasse, laengere Strasse, ein echtes 3D-Auto (AUTO: Kuehler bei x = 0, Spur y = -.85).
 _S4 = any(_w[:2] in ('sn', 'sd', 'sf', 'sp', 'sl') for _w in sys.argv[sys.argv.index('--fahrt') + 1].split(','))
