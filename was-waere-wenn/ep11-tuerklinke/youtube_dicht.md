@@ -21,7 +21,7 @@ Aber jedes Mal, wenn du irgendwo festsitzt, steht da auf einmal eine Tür. Frisc
 
 KAPITEL
 0:00 Acht vor acht in der Wüste
-1:00 Fünf Monate, ein Flur
+0:59 Fünf Monate, ein Flur
 1:32 Dranstecken, denken, aufmachen
 2:01 Der Teller vor der Tür
 3:02 Gang vierzehn
