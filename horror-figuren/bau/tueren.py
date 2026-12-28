@@ -3,20 +3,20 @@ Eigene Monsteridee: Das Wesen frisst Gluehbirnen. Zugewachsene Augen, haengender
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from melden import *
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/tueren-')
-K['tueren.ronja'] = k(dict(kopf=[('raute', .5), ('schmal', .35)], kiefer=[('spitz', .35), ('grube', .4)], augen=[('gross', .7), ('mandel', .5)], nase=[('gerade', .45), ('lang', .25)], mund=[('voll', .65), ('breit', .30)], ohr=('klein', .4), wange=('hoch', .6), koerper=[('langbeinig', .4)]),
-    dict(jung=1, lidform='mandel', form='gerade', brauen=.062, braue='#241a16', nase='fluegel', wimpern=3, ecken=0, kinn=0), dict(haut='#d3a07a', lippe='#a3584f', wange='#cc7f62', nagel='#d2a48a'), augen=dict(rp=.14, ri=.42, iris='#6b4a26'))
-K['tueren.kolb'] = k(dict(kopf=[('breit', .45), ('rund', .35)], kiefer=[('doppel', .8), ('breit', .4)], augen=[('haengend', .5), ('saecke', .5)], nase=[('knolle', .7), ('gross', .3)], mund=[('duenn', .5), ('breit', .5)], ohr=[('gross', .5), ('lang', .4)], stirn=('hoch', .5), wange=('haengend', .6), koerper=[('fass', .7), ('bauch', .5)]),
-    dict(form='gerade', brauen=.085, braue='#9a9288', nase='knolle', lidform='haengend', falten=2, stirn=2, ringe=0, ecken='runter', kinn=0), dict(haut='#d39a7c', lippe='#9a6458', wange='#c27860'), augen=dict(rp=.13, ri=.40, iris='#5d4630'))
+K['tueren.ronja'] = k(dict(kopf=[('raute', .5), ('schmal', .35)], kiefer=[('spitz', .35), ('grube', .4)], augen=[('gross', .7), ('mandel', .5)], nase=[('gerade', .45), ('schmal', .25)], mund=[('voll', .50), ('breit', .22)], ohr=('klein', .4), wange=('hoch', .6), koerper=[('langbeinig', .4)]),
+    dict(jung=1, schoen=1, lidform='mandel', form='gerade', brauen=.050, braue='#3a2a22', nase='fluegel', ecken=0, kinn=0), dict(haut='#d3a07a', lippe='#b06e5e', wange='#cf8a70', wangestark=.22, nagel='#d2a48a'), augen=dict(rp=.19, ri=.50, iris='#6b4a26'))
+K['tueren.kolb'] = k(dict(kopf=[('breit', .45), ('rund', .35)], kiefer=[('doppel', .35), ('breit', .4), ('kantig', .35)], augen=[('mittel', .7)], nase=[('gerade', .4), ('gross', .3)], mund=[('duenn', .4), ('breit', .4)], ohr=[('gross', .2)], stirn=('hoch', .3), wange=('hoch', .3), koerper=[('fass', .7), ('bauch', .5)]),
+    dict(schoen=1, form='tief', brauen=.062, braue='#8b8379', nase='fluegel', lidform='normal', falten=1, stirn=0, ringe=1, ecken=0, kinn=0), dict(haut='#cf9c80', lippe='#9a6a60', wange='#c2856c', wangestark=.10, ring='#7a5058', ringstark=.62), augen=dict(rp=.20, ri=.44, iris='#1f1712'))
 K['tueren.wesen'] = k(dict(kopf=[('lang', .9), ('hager', .7)], kiefer=[('lang', 1.1), ('spitz', .3)], augen=[('klein', .4), ('tief', .6)], nase=[('winzig', 1.2)], mund=[('breit', 1.9)], ohr='anliegend', wange=('hohl', 1.4), stirn=('hoch', .8), koerper=[('schmal', 1.), ('schwanenhals', .8)], extra={'chin/chin-jaw-drop-incr': 1.8}),
     dict(brauen=0, nase='punkte', lid=.010, unter=0, falten=1, lidform='zart', ecken=0, kinn=0, hohl=1.6), dict(haut='#b9b3a6', lippe='#6d5a58', wange='#a39a90', ringstark=.35, ring='#5a4a52', nagel='#5a5248'), mund=dict(zunge='#5a3030', fleisch='#4a1f18', zahn='#b9c4c2'))
 
 def ronja():
     f = Figur(dict(id='tueren.ronja', name='Ronja', kopf=1.06, makro=dict(gender=0, age=.43, muscle=.42, weight=.34, height=.52), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#f6f2ec').mund(zahn='#f6f2e8'); f.haar(dict(pony=38, seite=-6, hinten=-34, langvorn=.55, lang=.6, farbe='#2c201c', breite=9, wild=2.3, scheitel=14, dicke=.24, bausch=.55, reihen=4))
-    f.kleid('toigo_wool_pants', ['#23545c']).kleid('shoes05', ['#d9d2c2', '#a9a294']).kleid('toigo_fisherman_sweater', ['#e0d2b2'], lift=.09, falten=.05); f.fertig(AUS + 'ronja.glb')
+    f.striche_gesicht().augen(weiss='#f6f2ec', licht=.115).mund(zahn='#f6f2e8'); f.haar(dict(weich=1, welle=.075, schwung=.42, stirn=28, pony=17, seite=-14, hinten=-36, langvorn=.95, lang=.8, farbe='#38271f', breite=9, wild=.9, scheitel=22, dicke=.22, bausch=.55, reihen=4, kante=.4))
+    f.kleid('toigo_wool_pants', ['#23545c']).kleid('shoes05', ['#d9d2c2', '#a9a294']).kleid('toigo_fisherman_sweater', ['#e0d2b2'], lift=.05, falten=.05); f.fertig(AUS + 'ronja.glb')
 def kolb():
     f = Figur(dict(id='tueren.kolb', name='Herr Kolb', kopf=1.04, makro=dict(gender=1, age=.74, muscle=.45, weight=.74, height=.56), farben=dict(ringstark=0)))
-    f.striche_gesicht().augen(weiss='#ece4d4').mund(zahn='#d8cda8'); f.haar(dict(stirn=74, pony=70, seite=2, hinten=-26, dicke=.06, farbe='#a8a096', reihen=2, breite=12, wild=.6))
+    f.striche_gesicht().augen(weiss='#efe9dd', licht=.075).mund(zahn='#d8cda8'); f.haar(dict(weich=1, stirn=56, pony=52, seite=2, hinten=-26, dicke=.07, farbe='#a8a096', reihen=3, breite=9, wild=.4, kante=.4))
     f.kleid('male_worksuit01', ['#4f6478', '#626d70', '#2f3b46'], 3, falten=.03).kleid('shoes03', ['#1d1815']); f.fertig(AUS + 'kolb.glb')
 def scherbe(h, x, y, richt, l, b, krumm):
     """Zahn aus Birnenglas: duenn, gebogen, spitz gebrochen"""

@@ -51,7 +51,7 @@ Was dreimal vorkommt: **Birnen** (Kolb dreht sie ein, das Wesen heraus, die letz
 | Figur | Aussehen | Stimme (ElevenLabs) |
 |---|---|---|
 | Ronja Adam, 28, neue Mieterin | kurze dunkle Locken, braune Augen, warmer Hautton, cremefarbener Pulli, petrolfarbene Hose, helle Turnschuhe | Ela v.2, sonst Nadine |
-| Herr Kolb, 63, Hausmeister | schwer, graublaue Latzhose über grauem T-Shirt, Glatze mit Haarkranz, glatt rasiert, **linkes Auge milchig**, Schlüsselbund | Alexander |
+| Herr Kolb, 63, Hausmeister | schwer, graublaue Latzhose über grauem T-Shirt, Glatze mit Haarkranz, glatt rasiert, gepflegt, dunkle Augen mit Ringen darunter. Unheimlich nur durchs Verhalten: zu ruhig, zu nah, er lächelt nur mit dem Mund, Schlüsselbund | Alexander |
 | Juri, 30, ihr Freund | nur aus dem Handy, blecherner Lautsprecher | Ben, sonst Julius |
 | Das Wesen | spricht nicht | nur Geräusche |
 
@@ -71,13 +71,13 @@ Der Gang: hinten die Kellertür zur Treppe, sechs einzelne Glühbirnen an der De
 | 0:05 | weit, von der Kellertür in den Gang | Das helle Viereck rast rechts hinter den Latten nach hinten, Latte für Latte, und erlischt am Ende | **Juri** (wird leiser): Ronja? Wer ist denn da bei dir? | Stimme wandert weg, dann abgehackt |
 | 0:08 | von der Kellertür aus, sie kommt auf die Kamera zu | Sie rennt zur Kellertür, blickt einmal zurück | – | Schritte auf Beton, Atem |
 | 0:10 | erst ganz nah auf Hand und Klinke, dann halbnah auf die Tür | Hand von oben um die Klinke, sie drückt die Tür mit dem ganzen Körper zur Treppe hin auf (0,45 s). Dahinter steht schon Herr Kolb. **Kleiner Schreck** | – | Klinke, Türblatt, Atem weg |
-| 0:12 | beide, weit | Die Tür fällt hinter ihm zu, sein Auge glänzt milchig. Dann nah auf Ronja, sie zeigt in den Gang | **Ronja:** Herr Kolb! Da ist jemand drin! | pfeifender Atem |
+| 0:12 | beide, weit | Die Tür fällt hinter ihm zu, er steht nur ruhig da. Dann nah auf Ronja, sie zeigt in den Gang | **Ronja:** Herr Kolb! Da ist jemand drin! | pfeifender Atem |
 | 0:15 | nah auf Schloss, dann Gürtel | Er schließt **von innen** ab und hängt den Schlüssel an den Gürtel. Er wirkt nicht überrascht | **Kolb:** Dann lassen wir ihn mal nicht raus. | Schloss, Schlüsselbund |
-| 0:18 | nah auf Kolbs Gesicht, 3 s, dann nah auf Ronja, 1 s | Sein linkes Auge ist milchig, ohne Pupille. Ronja antwortet nicht, sie weicht zurück und sieht zur offenen Verschlagtür | **Kolb:** Weiß wer, dass Sie hier unten sind? | Stille wird enger |
+| 0:18 | nah auf Kolbs Gesicht, 3 s, dann nah auf Ronja, 1 s | Er kommt zu nah, den Kopf leicht gesenkt, das Licht nur von der Seite. Er lächelt mit dem Mund, die Augen nicht. Ronja antwortet nicht, sie weicht zurück und sieht zur offenen Verschlagtür | **Kolb:** Weiß wer, dass Sie hier unten sind? | Stille wird enger |
 | 0:22 | weit | Eine Birne flackert. Kolb bleibt **genau im Lichtkreis** stehen und dreht sie fest. Er fühlt sich hier sicher, darum hat er sich mit eingeschlossen. **Links steht eine Verschlagtür offen**, dahinter ist es schwarz. Ronja sieht hin, er nicht | **Kolb:** Im Licht tut es nichts. | Quietschen der Fassung |
-| 0:25 | nah auf den Verschlag links | Die Lattentür geht von selbst langsam weiter auf, innen ist es schwarz | – | Holz knarrt |
+| 0:25 | nah auf den Verschlag links | Lange graue Finger liegen um die Kante der Lattentür, ziehen sie langsam auf und gleiten zurück ins Schwarze (gut 1 s zu sehen) | – | Holz knarrt |
 | 0:27 | halbnah, Birne oben im Bild | **Schreck 2:** Um dieselbe Birne liegen schon lange graue Finger. Man sieht nur Hand und Unterarm, der gebückte Rest ist ein schwarzer Umriss. Die Finger drehen. Es wird dunkel | – | völlige Stille, dann Schlag |
-| 0:29 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann fällt die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
+| 0:29 | weit auf die offene Verschlagtür | Ein langer Arm greift ihm von hinten über die Schulter und zieht ihn in drei Rucken durch die **offene Tür links**. Er klammert sich an den Pfosten, zeigt auf Ronja, die Finger rutschen ab. Dann greifen dieselben Finger um die Kante und ziehen die Lattentür zu | **Kolb:** Nicht mich! Nimm sie! | Holz, Stoff, Körper, Schlüssel klirren nach links weg |
 | 0:32 | halbnah an der Kellertür | Sie rüttelt an der Klinke, drückt mit der Schulter. Zu | **Ronja:** Zu! Und er hat den Schlüssel. | Klinke, Schulter gegen Holz |
 | 0:38 | weit, über ihre Schulter | An der nächsten Lampe dreht die Hand die Birne heraus und führt sie ins Dunkel. Es knirscht. Ein Hals glimmt orange auf, darüber der hängende Kiefer: **erst jetzt sieht man das Gesicht.** Gebückt tastet es mit der freien Hand nach ihr | **Ronja:** Es frisst das Licht. | Quietschen, Glas knirscht, tiefes Schlucken |
 | 0:43 | mitlaufend von vorn | **Schreck 3.** Das Glimmen kommt auf sie zu. Sie rennt, hinter ihr gehen die letzten beiden Birnen im Gang aus, eine nach der anderen | – | Schritte, Birnen platzen nicht, sie quietschen und verstummen; Herzrasen setzt laut ein |
@@ -98,11 +98,11 @@ Kein schwarzer Schluss. Rund 84 Sekunden, dann beginnt das Video von vorn.
 ## Hinweise (alle vor der Wahl zu sehen oder zu hören)
 | | Dafür | Dagegen |
 |---|---|---|
-| **A, Rot** | Der Pfeifatem gehört Kolb, er lebt. Er hat den Schlüssel. Er wurde nach links gezogen, dort liegt der Heizraum | Er schloss von innen ab und war nicht überrascht. „Weiß wer, dass Sie hier unten sind?“ „Nimm sie!“ Sein Atem hört auf, als sie fragt. Sein milchiges Auge |
+| **A, Rot** | Der Pfeifatem gehört Kolb, er lebt. Er hat den Schlüssel. Er wurde nach links gezogen, dort liegt der Heizraum | Er schloss von innen ab und war nicht überrascht. „Weiß wer, dass Sie hier unten sind?“ „Nimm sie!“ Sein Atem hört auf, als sie fragt. Sein Lächeln bleibt am Mund, die Augen sind kalt |
 | **B, Grün** | Das Handy ist Hilfe. Schild „Hof“, Luftzug: dort geht es hinaus | Das Wesen hat das Handy dorthin gebracht, und es wird von Licht angezogen. Akku 3 %. Jemand oder etwas bewegt sich im Licht |
 
 ## Fortsetzungen (Skizzen)
-**A, Rote Tür.** Herr Kolb sitzt unverletzt zwischen Hunderten leerer Birnenschachteln. Er gibt ihr sofort den Schlüssel, und sie begreift nicht, warum. „Zwanzig Jahre füttere ich es“, sagt er. „Wenn keine Birne mehr da ist, nimmt es das Nächste, was glänzt.“ Er tippt an sein milchiges Auge. In der Schachtel liegt noch genau eine Birne. Er dreht sie in die Lampe über Ronja, geht hinaus und schließt ab: Der Schlüssel in ihrer Hand ist für den Schrank mit dem Nachschub, und der ist leer. Draußen sagt er leise: „Jetzt sind Sie dran.“
+**A, Rote Tür.** Herr Kolb sitzt unverletzt zwischen Hunderten leerer Birnenschachteln. Er gibt ihr sofort den Schlüssel, und sie begreift nicht, warum. „Zwanzig Jahre füttere ich es“, sagt er. „Wenn keine Birne mehr da ist, nimmt es das Nächste, was glänzt.“ Er hebt seinen Schlüsselbund ins Licht: Das Metall ist stumpf geschwärzt, nichts an ihm glänzt mehr. In der Schachtel liegt noch genau eine Birne. Er dreht sie in die Lampe über Ronja, geht hinaus und schließt ab: Der Schlüssel in ihrer Hand ist für den Schrank mit dem Nachschub, und der ist leer. Draußen sagt er leise: „Jetzt sind Sie dran.“
 
 **B, Grüne Tür.** Ein Fahrradraum, niemand da. Der Schatten war nur ein Rad, das sich im Luftzug dreht. Hinten steht die Hoftür einen Spalt offen, Ronja lacht vor Erleichterung und hebt das Handy auf. Juri fragt: „Wo bist du?“, und ihr Gesicht wird hell vom Bildschirm. Da fällt ihr ein, was das Wesen frisst. Hinter ihr glimmt ein Hals auf. Sie ruft: „Leg nicht auf, Juri!“, wirft das leuchtende Handy in die Ecke und rennt. Das Wesen springt dem Licht nach, sie ist im Hof. Dann geht über ihr die Hoflampe an, mit Bewegungsmelder.
 
@@ -128,7 +128,7 @@ Stumme Bewegungsvorschau: `tueren-vorschau.mp4` (ganzer Film, 540 × 960, 30 Bil
 
 **Regeln von Ali, 27.12.:** Kein Wort verschluckt (fertigen Ton in Schrift umwandeln und Wort für Wort vergleichen, nichts darf ein Wort verdecken). Bild wirkt echt: jede Hand groß ansehen, Boden mit Staub, Feuchte, Krümeln und Trittspuren, niemand steht fast still. Schwierige Griffe einfacher zeigen.
 
-**Bis zum Ende schauen (Ali, 27.12.):** Von 98 auf 84 s gestrafft. Das Gespräch mit Kolb dauert knapp 15 s, und jede Einstellung nimmt Ronja etwas: Tür zu, Schlüssel weg, das Auge, der Blick zur offenen Lattentür, die flackernde Lampe, die Tür geht weiter auf. An den Türen sagt sie nur, was sie bei der Wahl nicht wiederholt. Aufruf erst bei der Wahl, Schluss 1 s nach dem letzten Schreck.
+**Bis zum Ende schauen (Ali, 27.12.):** Von 98 auf 84 s gestrafft. Das Gespräch mit Kolb dauert knapp 15 s, und jede Einstellung nimmt Ronja etwas: Tür zu, Schlüssel weg, sein Lächeln, der Blick zur offenen Lattentür, die flackernde Lampe, graue Finger ziehen die Tür weiter auf. An den Türen sagt sie nur, was sie bei der Wahl nicht wiederholt. Aufruf erst bei der Wahl, Schluss 1 s nach dem letzten Schreck.
 
 **Für den Schnitt:** `film/tueren_plan.py` nennt oben, welche Abschnitte bleiben. Die Szenen selbst sind unverändert. Werden Sätze später länger gesprochen, dort die Abschnitte verlängern.
 
