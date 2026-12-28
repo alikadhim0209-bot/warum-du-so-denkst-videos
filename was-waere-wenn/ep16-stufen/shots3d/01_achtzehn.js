@@ -8,7 +8,7 @@ module.exports = (S, T) => {
   // 1 Koerper: DU rennt die Treppe hoch, jede Stufe ein Jahr und ein Ruck · Haende: rudern beim Rennen · Gesicht: voller Vorfreude, Blick nach oben
   //   neu: jede halbe Sekunde ein neues Alter, auf dem Absatz achtzehn · Geraeusche: acht Toene, immer einen halben hoeher · 3D: Kamera laeuft rueckwaerts vor DU her
   S(1, FL, fa('f_renn'), k => { k.mood('m_schleich'); k.sfx('r_flur', 0, .25, { dauer: k.d }); k.hand(4, 1.2); k.schaerfe(2.4, 4);
-    const ST = [0, 1, 2, 3.6, 4.8, 6, 7, 8], u = s => { let i = 0; while (i + 2 < 8 && ST[i + 1] < s) i++; return (i + (s - ST[i]) / (ST[i + 1] - ST[i])) / 7; }; /* Stuetzen der Fahrt stehen bei diesen Stufen */ k.weg([[0, .05], ...RENN.slice(1).map(([t, s]) => [t + .2, u(s), 'lin'])]);
+    const ST = [0, 1, 2, 3.6, 4.8, 6, 7, 7.5, 8], u = s => { let i = 0; while (i + 2 < 9 && ST[i + 1] < s) i++; return (i + (s - ST[i]) / (ST[i + 1] - ST[i])) / 8; }; /* Stuetzen der Fahrt stehen bei diesen Stufen */ k.weg([[0, .05], ...RENN.slice(1).map(([t, s]) => [t + .2, u(s), 'lin'])]);
     H.stufe(k, 'du', { treppe: 'haus', stil: 'rennt', sprung: 1.5, lauf: RENN, blick: -90, arms: 'walk', emo: [[0, 'happy'], [.9, 'joy'], [2.0, 'happy'], [4.15, 'smug']], look: [[0, 0, -.2], [4.2, 0, .1]] }); });
 
   // 2 Koerper: Mama kommt mit dem Korb an die Treppe, legt den Kopf zurueck · Haende: Korb fest an beiden Seiten · Gesicht: muede, hoeflich
