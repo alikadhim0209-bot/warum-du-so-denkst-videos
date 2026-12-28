@@ -17,7 +17,7 @@ const traeneX = (q, y, ey) => q.d * (62 + 10 * Math.sin(cl((y - ey - 30) / 80) *
 const wangeX = (map, q, y, ey) => { const a = map(q.d * 58, ey + 32)[0], b = map(traeneX(q, y, ey), y)[0], r = Math.sqrt(Math.max(400, 150 * 150 - y * y)) - 12; return cl(lerp(a, b, .3), -r, r); };
 function traenenGesicht(g, st, ey, es, sicht, typ) { // auf der Kopfkugel, innerhalb des Kopfumrisses
   const T = st.traene; if (!T) return;
-  if (T.nass > .02) for (const d of [-1, 1]) if (sicht(d * 54)) { const n = T.nass, zu = /closed|happy/.test(typ) || (st.lidschlag || 0) > .6, w = 34 * es, f = Math.sin((st.traenenT || 0) * 5 + d) * 1.2;
+  if (T.nass > .02) for (const d of [-1, 1]) if (sicht(d * 54)) { const n = T.nass, zu = /closed|happy/.test(typ) || Math.max(st.lidschlag || 0, st.zwinker || 0) > .6, w = 34 * es, f = Math.sin((st.traenenT || 0) * 5 + d) * 1.2;
     // feuchter Rand auf dem Unterlid, Glanzpunkte im Auge, geroetetes Lid
     g.beginPath(); g.ellipse(d * 54, ey + 6, 44 * es, 38 * es, 0, .25, Math.PI - .25); g.strokeStyle = col(`rgba(235,80,110,${.3 * n})`); g.lineWidth = 9; g.stroke();
     if (!zu) { g.beginPath(); g.moveTo(d * 54 - w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (40 + 2 * n) * es, d * 54 + w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (33 - 17 * n + f) * es, d * 54 - w * .86, ey + 15 * es); g.closePath(); g.fillStyle = col(`rgba(170,228,255,${.85 * n})`); g.fill();
