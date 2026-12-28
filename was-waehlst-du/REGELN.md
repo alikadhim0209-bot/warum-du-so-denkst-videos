@@ -273,6 +273,9 @@ Dazu: Keine Tür geht von selbst auf, man sieht immer eine Hand. Licht, wo es pa
 - **Haut:** warm und natürlich, nicht orange, nicht grau. Gesicht, Hals und Hände im selben Ton, auch im Dunkeln. Vor dem Rendern ein Probebild.
 - **Griffe:** Hände und Finger gehen nie durch Tisch, Klinke oder Arm. Erst fassen die Finger zu, dann bewegt sich etwas. Jeden Griff Bild für Bild groß ansehen, die Messung allein reicht nicht.
 - **Erstes Bild:** Alle wichtigen Gesichter ganz im Bild.
+- **Titel (Ali, 28.12.):** immer ein starker Neugier-Titel, der nur zeigt, was wirklich vorkommt. Lange Filme bekommen immer ein eigenes Titelbild (1280 x 720, JPG), nach derselben Regel.
+- **Schluss:** Kein Video hört mitten im Satz auf. Nach dem Schneiden die letzten 10 Sekunden prüfen.
+- **Kampf, Sprung, Sturz, Flucht:** Zuerst die Bewegung mit grauen Puppen bauen, dann schön machen (gemeinsame Anleitung `kampf.md`).
 
 ## Stand der Filme
 
