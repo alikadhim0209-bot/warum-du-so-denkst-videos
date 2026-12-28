@@ -1132,5 +1132,6 @@
   "dateien": [
    "tauben_auf.mp3"
   ]
- }
+ },
+ "niesen": {"art": "k", "dateien": ["niesen.mp3"]}
 }
