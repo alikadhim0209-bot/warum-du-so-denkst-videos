@@ -653,24 +653,28 @@
       "name": "Jonas",
       "messages": [
        {
-        "von": "ich",
-        "text": "Wie geht's dir?",
-        "zeit": "März"
-       },
-       {
-        "von": "er",
-        "text": "Mir geht's gut.",
-        "zeit": "März"
+        "von": "datum",
+        "text": "März"
        },
        {
         "von": "ich",
-        "text": "Und heute?",
-        "zeit": "Juni"
+        "text": "Wie geht's dir?"
        },
        {
         "von": "er",
-        "text": "Mir geht's gut.",
-        "zeit": "Juni"
+        "text": "Mir geht's gut."
+       },
+       {
+        "von": "datum",
+        "text": "Juni"
+       },
+       {
+        "von": "ich",
+        "text": "Und heute?"
+       },
+       {
+        "von": "er",
+        "text": "Mir geht's gut."
        }
       ],
       "uhr": "20:14"
@@ -680,7 +684,10 @@
    },
    "sfx": [],
    "note": "Ruths Handy: immer dieselbe Antwort von Jonas.",
-   "text_y": 1500
+   "text_y": 1290,
+   "ohne_text": [
+    "Mir geht's gut."
+   ]
   },
   {
    "id": "s11",

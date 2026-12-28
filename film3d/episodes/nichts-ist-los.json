@@ -564,7 +564,8 @@
      "at": 0.02
     }
    ],
-   "note": "EIGENES BILD: Lenas Tasse, hart abgestellt, Kaffee ist auf die Untertasse geschwappt."
+   "note": "EIGENES BILD: Lenas Tasse, hart abgestellt, Kaffee ist auf die Untertasse geschwappt.",
+   "text_y": 1490
   },
   {
    "id": "s6",
@@ -748,7 +749,8 @@
     }
    },
    "sfx": [],
-   "note": "EIGENES BILD: Karims volle Tasse, unberührt, kein Dampf, der Keks liegt noch daneben."
+   "note": "EIGENES BILD: Karims volle Tasse, unberührt, kein Dampf, der Keks liegt noch daneben.",
+   "text_y": 1490
   },
   {
    "id": "s10",
@@ -1608,7 +1610,8 @@
      "gain": 0.7
     }
    ],
-   "note": "EIGENES BILD: beide Tassen dicht nebeneinander."
+   "note": "EIGENES BILD: beide Tassen dicht nebeneinander.",
+   "text_y": 1490
   },
   {
    "id": "s23",

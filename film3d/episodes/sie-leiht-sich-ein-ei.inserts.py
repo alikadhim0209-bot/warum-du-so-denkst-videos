@@ -45,14 +45,15 @@ def dreher(S, x, y, yaw, griff, kreuz, z=.012):
     if kreuz: [b.box((0, 0, L+.096), (.0056, .0014, .012), st, rot=rz(a), bevel=.0004) for a in (0, 90)]; b.lathe([(.0031, L+.088), (.0026, L+.098), (.0006, L+.1045)], (0, 0, 0), st, 24)
     else: b.box((0, 0, L+.097), (.0072, .0012, .014), st, bevel=.0003); b.lathe([(.0031, L+.088), (.0016, L+.096)], (0, 0, 0), st, 24)
     o = b.obj('dreher', S.col); o.matrix_world = Matrix.Translation((x, y, z+.0145)) @ Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Rotation(math.radians(-90), 4, 'X') @ Matrix.Translation((0, 0, -.10)); bpy.context.view_layer.update(); return o
-def s2(S, d): becher(S, 0, 0); ei(S, 0, 0, .0625, 2, (2, 3)); I._deko(S, .16, .2); Q.kam(S, (0, 0, .046), .150, 14, -8, 85, .20)
+def s2(S, d): s9(S, d, False)      # the same mug as in s9, nothing else
 def s3(S, d): tuerzettel(S, edding('RUHE!\nSie duschen\nzu laut!', (170, 24, 22)))
 def s10(S, d): tuerzettel(S, edding('BITTE\nleiser\nduschen.', (24, 26, 38), seed=2), dreh=1.5)
-def s9(S, d):
+def s9(S, d, note=True):
     """mug with an egg on a paper napkin, a small note in front of it"""
     o = Q.ding('tasse', 0, .035, .0, yaw=-20, farbe='#33587e', drink=None); V = np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices]); c = V[V[:, 2] < .003, :2]; c = (c.min(0)+c.max(0))/2; o.matrix_world.translation += Vector((-c[0], .035-c[1], 0)); bpy.context.view_layer.update()      # centre of the foot, not of cup + handle
     r, a = np.meshgrid(np.linspace(0, 1, 26), np.linspace(0, 2*np.pi, 90), indexing='ij'); g = np.random.default_rng(3); h = sum(g.normal()*np.sin(k*a+g.random()*6)*r**2 for k in (3, 5, 7)); zz = .062+.012*r**2+.0018*h; rr = .0355*r
     b = MB(1); b.grid(np.stack([rr*np.cos(a), .035+rr*np.sin(a), zz], -1), pbr('serviette', '#efece4', .95, var=.03, bump=.5, bscale=500), None, True); b.obj('serviette', S.col); ei(S, 0, .035, .0885, 1, (3, -4))
+    if not note: I._deko(S, .20, .2); return Q.kam(S, (0, .030, .052), .170, 24, -8, 85, .16)
     img = edding('Genau\nEINS! V.', (24, 26, 38), seed=5); Q.blatt(S, img, .078, {}, yaw=5, deko=False, kamera=False, x=.004, y=-.072, curl=.001, wave=.0006); I._deko(S, .20, .2); Q.kam(S, (0, .010, .040), .185, 38, 0, 85, .12)
 def s13(S, d):
     """coir doormat with two screwdrivers and a note"""

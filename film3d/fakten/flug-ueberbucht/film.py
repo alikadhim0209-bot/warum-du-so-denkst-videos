@@ -27,7 +27,7 @@ def s1(t):          # flight over the open cabin; the last ones hop into their s
                 T = (f-hop[r, i])/30; h = 2.08*T-4.905*T*T if 0 <= T <= .424 else 0; e = T-.424; q.g.location.z = SITZ+max(0, h)-(.025*math.exp(-e*9)*math.cos(e*22) if e > 0 else 0)
         for n, q in enumerate(S):
             s = f*.11+n*1.7; g = math.sin(s)+.4*math.sin(s*1.9+n); q.kopf(1.15*g/1.4, .05); q.g.rotation_euler = (0, .035*math.sin(s*1.3), .30*math.sin(s*.6+n)); v = ez(f, w8+2, w8+12); q.k.rotation_euler.z *= 1-v; q.g.rotation_euler.z *= 1-v; q.k.rotation_euler.x = .05-.10*v
-    takt(lauf)
+    sparsam(); takt(lauf)
     kamera([(1, (1.1, -4.6, 7.9), (.0, 5.1, .0), 33), (t.wort('Verkauft'), (.8, -3.7, 6.2), (0, 4.6, .2), 35), (t.N, (.45, -2.6, 4.3), (0, 4.0, .35), 35)], hand=.3)
 from leute import *; from leute import _mesh
 # s2: 2, 4, 5, 8, 12 | s3: 1, 3, 4, 7, 8 | s3b: 4, 5, 12 | s3c, s10: 4, 5, 6 (blanket), 12 | s4: 3, 4, 5 | s5: 4, 5, 7 | s6: 2, 4, 7, 8, 12 | s7: 4, 5, 12 | s8: 4, 5, 12 | s9: 2, 4, 5, 7, 8
@@ -49,9 +49,9 @@ def ablegen(h, o, s, f_an, f_ab, ziel, von, dreh_=0., f0=1, rueck=(0, .16, .13),
 def s2(t):          # one more boarding pass on the pile; the smile stays
     anfang(); S = steig(); h, e = ruth(t); ab = t.wort('Versehen'); Z = Vector((-.15, 1.33, OBEN)); st = stapel(14, Z, seed=2); oben = OBEN+.0016*14+.002; hi = [Figur('steht', (x, y, 0), rng=random.Random(int(x*10+40)), sc=1.36, dreh=d) for x, y, d in ((-2.7, 2.6, 2.2), (-3.5, 2.2, 2.6), (2.6, 2.4, -2.3))]
     P = ablegen(h, None, 'R', 0, 0, (Z.x, Z.y, oben), None); Mo.emotion(h, 'maske', 0); Mo.look(h, (-.05, -1.5, 1.45), 0, head=.4)
-    ruhe = arm((.33, 1.47, OBEN+.030), (-.25, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); haltung(h, 0, R=P((-.10, .10, .16)), L=ruhe, blend=2); haltung(h, 5, R=P((0, 0, .010)), L=ruhe, blend=9); lo = ab+4; haltung(h, lo, R=P((-.04, .10, .10)), L=ruhe, blend=9)
+    ruhe = arm((.33, 1.47, OBEN+.030), (-.25, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); haltung(h, 0, R=P((-.10, .10, .16)), L=ruhe, blend=2); haltung(h, 5, R=P((0, 0, .010)), L=ruhe, blend=9); lo = ab+4; haltung(h, lo, R=P((-.06, .10, .09)), L=ruhe, blend=6); haltung(h, lo+9, R=arm((-.35, 1.47, OBEN+.030), (.2, -1, -.02), (0, .02, -1), (-.7, .5, -.4), AUFLEGEN, 'wrist'), L=ruhe, blend=9)
     k = bordkarte(name='letzte'); W = Matrix.Translation((Z.x, Z.y-.01, oben+.001)) @ Matrix.Rotation(.06, 4, 'Z') @ Matrix.Rotation(-PI/2, 4, 'X'); in_hand(k, h, 'R', 1, lo, ref=lo, W=W)
-    w8 = t.wort('Absicht'); Mo.look(h, (.0, -1.6, 1.56), w8-8, head=.7); takt(lambda f: (draussen(S, f), [q.kopf(.3*math.sin(f*.07+i*2)) for i, q in enumerate(hi)]))
+    w8 = t.wort('Absicht'); Mo.look(h, (.0, -1.6, 1.56), w8-8, head=.7); sparsam(); takt(lambda f: (draussen(S, f), [q.kopf(.3*math.sin(f*.07+i*2)) for i, q in enumerate(hi)]))
     kamera([(1, (.30, -.25, 1.66), (-.02, 1.60, 1.30), 38), (t.N, (.12, .20, 1.62), (0, 1.75, 1.40), 40)], hand=.3)
 def s3(t):          # taxi in the jam: rain, brake lights, wipers
     anfang(); p = kern.HIER+'/blitz-trifft-auto'; p in sys.path or sys.path.append(p); import welt as B; B.takt_an(t); B.himmel(); import importlib.util
@@ -71,7 +71,7 @@ def s3(t):          # taxi in the jam: rain, brake lights, wipers
     def lauf(F):
         u = ((F-t.f0)/19.) % 2; TX.wischen(B.w01(u if u < 1 else 2-u)); f = F-t.f0; fg.kopf(.5*math.sin(f*.14))
         TX.g.location.y = -.10*ez(f, 2, 14); 
-    B.TAKT.append(lauf); lauf(t.f0)
+    sparsam(); B.TAKT.append(lauf); lauf(t.f0)
 def s3b(t):         # Lena digs in the suitcase, the passport lies in front of it
     import set_wohnung as W; from actors import eyes; anfang(); w = W.build('tag'); gesichter(); O = w['obj']; bpy.context.scene.view_settings.exposure = w['exposure']
     for o in list(w['col'].objects):
@@ -92,7 +92,7 @@ def s3b(t):         # Lena digs in the suitcase, the passport lies in front of i
     def lauf(f):
         for o, U, V_, f0, sx, ph in TU:
             T = max(0, (f-f0)/30); k = f*.33+ph; o.hide_render = f < f0; o.data.vertices.foreach_set('co', np.stack([U*.13*(1-.25*np.cos(V_*2+k)), V_*.15, .045*np.sin(U*3+k)+.035*np.sin(V_*4-k*1.2)], -1).astype('f4').ravel()); o.data.update(); o.location = (X+sx*(.10+.62*T), yk+.05-.55*T, z+.16+3.3*T-4.4*T*T); o.rotation_euler = (T*4+ph, T*3*sx, ph+T*2)
-    takt(lauf); kamera([(1, (X-.55, yk-1.75, 1.52), (X-.03, yk, 1.10), 38), (t.N, (X-.34, yk-1.38, 1.46), (X-.05, yk, 1.10), 38)], hand=.5)
+    sparsam(); takt(lauf); kamera([(1, (X-.55, yk-1.75, 1.52), (X-.03, yk, 1.10), 38), (t.N, (X-.34, yk-1.38, 1.46), (X-.05, yk, 1.10), 38)], hand=.5)
 def nacht_kam(t, nah=0):
     A_, B_ = ((.80, -1.70, .02), (.39, .04, 1.60), 32), ((.58, -1.16, .52), (.34, .02, 1.61), 33); kamera([(1, *A_), (nah or t.N, *B_)]+([(t.N, (.30, -.82, .84), (.09, -.02, 1.62), 36)] if nah else []), hand=.3)
 def bett(t, traum=False):
@@ -106,13 +106,13 @@ def bett(t, traum=False):
         if traum:          # fallen over; one last twitch
             q = math.exp(-max(0, f-(b+8))/5.) if f >= b+8 else 0; k.rotation_euler = (0, math.radians(90)+.10*q*math.sin(f*2.3), .5+.10*q*math.sin(f*1.7)); k.location = (.0+.01*q*math.sin(f*2), 0, 1.25*.060+.004*q*abs(math.sin(f*2.2)))
         else: k.location = (-.10+.0022*f+.003*math.sin(f*2.6), .004*math.sin(f*2.1), .0035*abs(math.sin(f*1.9))); k.rotation_euler = (0, .055*math.sin(f*2.45), .10*math.sin(f*1.3))
-    takt(lauf); nacht_kam(t, b+8 if traum else 0)
+    sparsam(); takt(lauf); nacht_kam(t, b+8 if traum else 0)
     return h, r
 def s3c(t): bett(t)
 def s10(t):          # same bed, same move; the aircraft climbs behind the window
     h, r = bett(t, True); O = [o for o in flugzeug(False)]; g = gruppe(O, name='steigt'); g.parent = r; g.matrix_parent_inverse.identity()
     def lauf(f): u = f/t.N; g.location = (-62, -6.0+13*u, 9.5+13*u); g.rotation_euler = (math.radians(-14), 0, PI-.25)
-    takt(lauf)
+    sparsam(); takt(lauf)
 def s4(t):          # the empty window seat; price tag turns to dust at take-off
     anfang(); ab = t.wort('abhebt'); tag(3.2, (-.75, .35, -.62), himmel=.9); objekt(einnetz(sitz_netz(True), 'sitz'), (0, 0, 0)); objekt(einnetz(sitz_netz(True), 'sitz2'), (-.50, 0, 0)); objekt(bpy.data.meshes['sitz'], (0, .84, 0)); objekt(bpy.data.meshes['sitz'], (-.5, .84, 0))
     wm = mat('kabinenwand', '#eceae4', .5, relief=.05, korn=50); K = 40; fz, fy = .92, -.02; o = flaeche(lambda u, v: (.33+.10*math.sin(v*PI*.9+.25)-.0, -1.9+3.4*u, -.1+2.1*v), 60, 50, wm); s = o.modifiers.new('d', 'SOLIDIFY'); s.thickness = .05; s.offset = 1 if 0 else -1
@@ -138,7 +138,7 @@ def s4(t):          # the empty window seat; price tag turns to dust at take-off
         s = 1.55*f+.004*f*f; u = max(0, (f-ab)/30); hoch = 9.0*u*u if u < 1.4 else 17.64+25*(u-1.4); nk = math.radians(11)*ez(f, ab-4, ab+22); au.rotation_euler = (-nk, 0, 0); au.location = (0, 0, -hoch)
         for o, x, y, L in Zg: o.location = (x, (y+s) % L-L*.42, -2.5)
         T = np.maximum(0, (f-T0)/30); d_ = v0*T[:, None]*np.exp(-T*.5)[:, None]; d_[:, 2] -= 1.9*T*T; P = C+d_; auf = (P[:, 1] > -.21)*(np.abs(P[:, 0]) < .205); un = np.where(auf, zz+.002, .004); P[:, 2] = np.maximum(P[:, 2], un); a = w*T; c, sn = np.cos(a)[:, None], np.sin(a)[:, None]; k = (1-(1-gr)*np.clip(T*4, 0, 1))[:, None]; e = np.stack([E_[..., 0]*c-E_[..., 2]*sn, E_[..., 1]+0*c, E_[..., 0]*sn+E_[..., 2]*c], -1)*k[..., None]; me.data.vertices.foreach_set('co', (P[:, None]+e).astype('f4').ravel()); me.data.update();
-    takt(lauf); kamera([(1, (-1.04, -1.42, 1.16), (.11, .0, .69), 33), (ab, (-.96, -1.18, .93), (.13, .0, .71), 32), (t.N, (-.88, -1.06, .86), (.14, .0, .73), 32)], hand=.6)
+    sparsam(); takt(lauf); kamera([(1, (-1.04, -1.42, 1.16), (.11, .0, .69), 33), (ab, (-.96, -1.18, .93), (.13, .0, .71), 32), (t.N, (-.88, -1.06, .86), (.14, .0, .73), 32)], hand=.6)
 def s5(t):          # the bet: six more tickets are pushed onto the pile; six figures vanish
     anfang(); from common import area; ab = t.wort('nicht'); studio('#6b4a35', '#2c1d17', s=1, key=0, kante=0, fuell=.35); li = area(Vector((-.5, -.6, 2.2)), Vector((0, .1, .2)), .9, 62, (1, .90, .76), 'lampe'); li.visible_camera = False; q = area(Vector((1.7, .8, 1.3)), Vector((0, .1, .1)), 1., 24, (.75, .86, 1), 'kante'); q.visible_camera = False
     fi = mat('filz', '#2a5c7d', .95, relief=.6, korn=220, fleck=.12); ho = mat('tischrand', '#8a4f28', .3, relief=.12, korn=7, fleck=.5, fleck_farbe='#5f3216', lack=.5); dreh([(0, -.05), (.80, -.05), (.80, 0), (0, 0)], fi, 120); dreh([(.79, -.08), (.90, -.08), (.93, -.03), (.90, .025), (.84, .035), (.79, .008)], ho, 120)
@@ -159,7 +159,7 @@ def s5(t):          # the bet: six more tickets are pushed onto the pile; six fi
         for j, i in enumerate(weg):
             T_ = (f-ab-j*1.1-1)/9; T = max(0., T_); o0 = F[i].g.location
             for o, (a, r_, zz) in zip(PU[j], rs[j]): o.hide_render = not 0 < T_ < 1; o.location = (o0.x+.085*r_*math.cos(a)*T**.5, o0.y+.085*r_*math.sin(a)*T**.5, .10+.07*zz*T**.5+.03*T); o.scale = (max(.01, (1-T)*1.4) if 0 < T < 1 else .01,)*3
-    takt(lauf); kamera([(1, (.42, -1.40, .62), (0, .14, .11), 42), (t.N, (-.20, -1.22, .54), (0, .16, .11), 42)], hand=.4)
+    sparsam(); takt(lauf); kamera([(1, (.42, -1.40, .62), (0, .14, .11), 42), (t.N, (-.20, -1.22, .54), (0, .16, .11), 42)], hand=.4)
 def schlange(rng, n=9):
     """waiting row from the left towards the counter, everyone with a boarding pass"""
     F = []
@@ -167,29 +167,30 @@ def schlange(rng, n=9):
     for i in range(11): F.append(Figur('steht', (-1.5-.55*i, 1.85+.30*(i % 2), 0), rng=rng, sc=1.38, dreh=math.radians(30+rng.uniform(-20, 20)))); F[-1].arm = None
     return F
 def s6(t):          # along the waiting row to Ruth: the smile falls
-    anfang(); S = steig(banks=False); h, e = ruth(t, licht=1.); F = schlange(random.Random(3)); he, zu = t.wort('heute'), t.wort('viele'); Mo.emotion(h, 'maske', 0); Mo.emotion(h, 'faellt', he+2, blend=12); au = arm((.33, 1.47, OBEN+.030), (-.2, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); ar = arm((-.33, 1.47, OBEN+.030), (.2, -1, -.02), (0, .02, -1), (-.7, .5, -.4), AUFLEGEN, 'wrist'); 
+    anfang(); S = steig(banks=False); [setattr(o, 'hide_render', True) for o in bpy.data.objects if o.type in ('MESH', 'CURVE') and any(q.material and q.material.name.split('.')[0] in ('pfostenalu', 'gurt') for q in o.material_slots)]; h, e = ruth(t, licht=1.); F = schlange(random.Random(3)); he, zu = t.wort('heute'), t.wort('viele'); Mo.emotion(h, 'maske', 0); Mo.emotion(h, 'faellt', he+2, blend=12); au = arm((.33, 1.47, OBEN+.030), (-.2, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); ar = arm((-.33, 1.47, OBEN+.030), (.2, -1, -.02), (0, .02, -1), (-.7, .5, -.4), AUFLEGEN, 'wrist'); 
     Mo.look(h, (-2.4, .4, 1.35), 0, head=.7); Mo.look(h, (2.6, .2, 1.5), he+4, head=.8, blend=7); Mo.look(h, (.0, -1.5, 1.58), zu-1, head=.9, blend=7); haltung(h, 0, R=ar, L=au, blend=2); stapel(15, (-.15, 1.33, OBEN), seed=2)
     def lauf(f):
         draussen(S, f, -8.)
         for i, q in enumerate(F):
             q.kopf(.25*math.sin(f*.08+i*1.3), .04*math.sin(f*.11+i)); 
-            if q.arm: a = f-(4+(8-i)*5.5); u = ez(a, 0, 9)+.10*math.exp(-max(0, a-9)/5)*math.sin(max(0, a-9)*.8); q.arm.rotation_euler = (-2.35*u, 0, 0)
-    takt(lauf); kamera([(1, (-3.75, -1.55, 1.52), (-3.65, 1.0, 1.22), 34), (he-12, (-1.5, -1.1, 1.58), (-1.15, 1.2, 1.28), 36), (he+10, (-.10, .12, 1.60), (0, 1.8, 1.42), 40), (t.N, (0, .42, 1.60), (0, 1.85, 1.46), 42)], hand=.4)
+            if q.arm: a = f-(2+(5-i)*6); u = ez(a, 0, 9)+.10*math.exp(-max(0, a-9)/5)*math.sin(max(0, a-9)*.8); x = 2.35*u; x = x if x < 1.2 else 1.2+.3*math.tanh((x-1.2)/.3); q.arm.rotation_euler = (-x, 0, 0)
+    sparsam(); takt(lauf); kamera([(1, (-3.75, -1.55, 1.52), (-3.65, 1.0, 1.22), 34), (he-12, (-1.5, -1.1, 1.58), (-1.15, 1.2, 1.28), 36), (he+10, (-.10, .12, 1.60), (0, 1.8, 1.42), 40), (t.N, (0, .42, 1.60), (0, 1.85, 1.46), 42)], hand=.4)
 def goldkarte():
     """boarding pass that turns to gold: value `gold` 0..1, `glanz` = place of the shine"""
     o = bordkarte(.24, 'goldkarte'); m = bildmat(karte_bild(), 'goldpass', .4, .2); o.data.materials[0] = m; nt = m.node_tree; N = nt.nodes.new; L = nt.links.new; p = next(q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'); a = p.inputs['Base Color'].links[0].from_socket; g = N('ShaderNodeValue'); s = N('ShaderNodeValue'); g.outputs[0].default_value = 0; s.outputs[0].default_value = -1; bw = N('ShaderNodeRGBToBW'); L(a, bw.inputs[0]); r = N('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*rgb('#6b3d05'), 1); r.color_ramp.elements[1].color = (*rgb('#ffd25a'), 1); r.color_ramp.elements[0].position = .15; r.color_ramp.elements[1].position = .8; L(bw.outputs[0], r.inputs[0]); x = N('ShaderNodeMix'); x.data_type = 'RGBA'; L(g.outputs[0], x.inputs[0]); L(a, x.inputs[6]); L(r.outputs[0], x.inputs[7]); L(x.outputs[2], p.inputs['Base Color'])
     uv = N('ShaderNodeTexCoord'); se = N('ShaderNodeSeparateXYZ'); L(uv.outputs['UV'], se.inputs[0]); ad = N('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = .35; L(se.outputs[1], ad.inputs[0]); L(se.outputs[0], ad.inputs[2]); d = N('ShaderNodeMath'); d.operation = 'SUBTRACT'; L(ad.outputs[0], d.inputs[0]); L(s.outputs[0], d.inputs[1]); q = N('ShaderNodeMath'); q.operation = 'ABSOLUTE'; L(d.outputs[0], q.inputs[0]); mr = N('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs['From Min'].default_value = 0; mr.inputs['From Max'].default_value = .16; mr.inputs['To Min'].default_value = 2.2; mr.inputs['To Max'].default_value = 0; L(q.outputs[0], mr.inputs[0]); p.inputs['Emission Color'].default_value = (1, .85, .5, 1); es = N('ShaderNodeMath'); es.operation = 'MULTIPLY_ADD'; es.inputs[1].default_value = .30; L(g.outputs[0], es.inputs[0]); L(mr.outputs[0], es.inputs[2]); L(es.outputs[0], p.inputs['Emission Strength']); L(g.outputs[0], p.inputs['Metallic']) if 0 else None
     return o, g.outputs[0], s.outputs[0]
 def s7(t):          # Ruth asks around with raised hand; round to Viktor: his boarding pass turns to gold, he draws it closer
-    anfang(); S = steig(); h, e = ruth(t, licht=.9); v, ev = viktor(t); F = schlange(random.Random(3), 7)[:7]; we = t.wort('wertvoll'); un = t.wort('Und'); stapel(15, (-.15, 1.33, OBEN), seed=2)
+    anfang(); S = steig(); h, e = ruth(t, licht=.9); v, ev = viktor(t); ohne_manschette(v); F = schlange(random.Random(3), 7)[:7]; we = t.wort('wertvoll'); un = t.wort('Und'); stapel(15, (-.15, 1.33, OBEN), seed=2)
     au = arm((.33, 1.47, OBEN+.030), (-.2, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); Mo.emotion(h, 'maske', 0); Mo.look(h, (-1.8, -.6, 1.4), 0, head=.8); Mo.look(h, (1.0, -1.6, 1.4), t.wort('zuerst'), head=.8, blend=12); haltung(h, 0, R='haengt', L=au, blend=2); Mo.set_pose(h, 'hand_offen', 3, blend=12)
     k, gold, glanz = goldkarte(); Mo.emotion(v, 'still', 0); Mo.look(v, (0, -1.2, 1.0), 0, head=.4)
     def K(x, y, z, tief=.057): d = Vector((-.42, .21, 1)).normalized(); n = Vector((0, -1, 0)); n = (n-d*n.dot(d)).normalized(); return arm(Vector((x, y, z))-d*(.078+tief)-n*.018, tuple(d), tuple(n), (.55, -.45, -1.), GELD, 'wrist')
     V0 = Vector((ev.x, ev.y, ev.z)); haltung(v, 0, R=K(V0.x+.13, V0.y+.36, V0.z-.33), L=Po.POSES['sitzt'].get('arm_L', 'haengt'), blend=2, name='sitzt'); haltung(v, we+5, R=K(V0.x+.11, V0.y+.27, V0.z-.27), L=Po.POSES['sitzt'].get('arm_L', 'haengt'), blend=14, name='sitzt')
     k.data.transform(Matrix.Translation((.070, 0, .030))); in_hand(k, v, 'R', 1, t.N, 1, (0, -6, 180), a=(.057, .016, 0)); Mo.emotion(v, 'gier', we+2, blend=8); gl = None
     from common import area; q = area(ev+Vector((.7, 1.7, .5)), ev-Vector((0, 0, .1)), .9, 40, (1, .95, .88), 'gv'); q.visible_camera = False
-    def lauf(f): draussen(S, f, -8.); gold.default_value = ez(f, we-4, we+10); glanz.default_value = -.35+1.9*min(1, max(0, (f-we+2)/20)); [q.kopf(.3*math.sin(f*.08+i)) for i, q in enumerate(F)]; [setattr(q.arm, 'rotation_euler', (-2.35, 0, .04*math.sin(f*.1+i))) for i, q in enumerate(F)]
-    takt(lauf); E = ev; kamera([(1, (.35, .02, 1.60), (0, 1.8, 1.38), 38), (un-16, (-.10, .12, 1.58), (0, 1.8, 1.40), 38)]+[(un-1, (-.10, .14, 1.58), (0, 1.8, 1.40), 38), (un, (.62, E.y+1.55, E.z+.10), (-.03, E.y, E.z-.17), 40), (t.N, (.30, E.y+1.18, E.z+.04), (-.03, E.y, E.z-.14), 42)], hand=.3); schnitte(un)
+    ae = aermelende(v, 'R', t.N); TR, TV = teile(h), teile(v)+[ae]
+    def lauf(f): [setattr(o, 'hide_render', f >= un) for o in TR]; [setattr(o, 'hide_render', f < un) for o in TV]; k.hide_render = f < un; draussen(S, f, -8.); gold.default_value = ez(f, we-4, we+10); glanz.default_value = -.35+1.9*min(1, max(0, (f-we+2)/20)); [q.kopf(.3*math.sin(f*.08+i)) for i, q in enumerate(F)]; [setattr(q.arm, 'rotation_euler', (-2.35, 0, .04*math.sin(f*.1+i))) for i, q in enumerate(F)]
+    sparsam(); takt(lauf); E = ev; kamera([(1, (.35, .02, 1.60), (0, 1.8, 1.38), 38), (un-16, (-.10, .12, 1.58), (0, 1.8, 1.40), 38)]+[(un-1, (-.10, .14, 1.58), (0, 1.8, 1.40), 38), (un, (.62, E.y+1.55, E.z+.10), (-.03, E.y, E.z-.25), 40), (t.N, (.30, E.y+1.18, E.z+.04), (-.03, E.y, E.z-.23), 42)], hand=.3); schnitte(un)
 def schnitte(*F):
     """hard camera cuts inside a shot: the way before frame F is held"""
     c = bpy.context.scene.camera
@@ -199,15 +200,16 @@ def schnitte(*F):
                 if any(abs(k.co.x-(f-1)) < .4 for f in F): k.interpolation = 'CONSTANT'
 def s8(t):          # money on the counter; one eyebrow
     anfang(); S = steig(); h, e = ruth(t, licht=1.); v, ev = viktor(t); ni, dr, da = t.wort('Niemand'), t.wort('Dreihundert'), t.wort('Da'); zu = t.wort('zuckt'); C = Vector((-.04, 1.30, OBEN)); O = [schein_netz(100, i+1, 1.12) for i in range(3)]
-    Mo.emotion(h, 'maske', 0); Mo.look(h, (.0, -1.9, 1.15), 0, head=.5); au = arm((.36, 1.47, OBEN+.030), (-.2, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); P = ablegen(h, None, 'R', 0, 0, C, None); haltung(h, 0, R=P((-.05, .09, .12)), L=au, blend=2); haltung(h, 2, R=P((0, 0, 0)), L=au, blend=7); a1 = 17; haltung(h, a1, R=P((-.05, .16, .12)), L=au, blend=8); haltung(h, dr-12, R=P((-.06, .12, .12)), L=au, blend=5); haltung(h, dr-2, R=P((.0, -.005, .002)), L=au, blend=8); a2 = dr+13; haltung(h, a2, R=P((-.05, .16, .12)), L=au, blend=9)
+    Mo.emotion(h, 'maske', 0); Mo.look(h, (.0, -1.9, 1.15), 0, head=.5); au = arm((.36, 1.47, OBEN+.030), (-.2, -1, -.02), (0, .02, -1), (.7, .5, -.4), AUFLEGEN, 'wrist'); P = ablegen(h, None, 'R', 0, 0, C, None); haltung(h, 0, R=P((-.05, .09, .12)), L=au, blend=2); haltung(h, 2, R=P((0, 0, 0)), L=au, blend=7); a1 = 13; flach = arm((-.25, 1.47, OBEN+.030), (.06, -1, -.02), (0, .02, -1), (-.7, .5, -.4), AUFLEGEN, 'wrist'); haltung(h, a1, R=P((-.10, .05, .05)), L=au, blend=5); haltung(h, a1+6, R=flach, L=au, blend=7); haltung(h, dr-12, R=P((-.06, .12, .12)), L=au, blend=5); haltung(h, dr-2, R=P((.0, -.005, .002)), L=au, blend=8); a2 = dr+9; haltung(h, a2, R=P((-.10, .05, .05)), L=au, blend=5); haltung(h, a2+6, R=flach, L=au, blend=7)
     W = lambda dx, dy, a, z: Matrix.Translation(C+Vector((dx, dy, z))) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Scale(1.12, 4); in_hand(O[0], h, 'R', 1, a1, ref=a1, W=W(0, -.030, PI/2+.05, .0008)); [in_hand(O[i], h, 'R', dr-5, a2, ref=a2, W=W(.012*i, -.034, PI/2+(-.40, .42)[i-1], .0008+.0011*i)) for i in (1, 2)]
     v.extra = {k: [(0, 0), (zu, 0), (zu+5, q), (t.N, q*.92)] for k, q in (('eyebrows-right-up', 1.25), ('eyebrows-right-extern-up', 1.1), ('eyebrows-right-inner-up', .45))}; Mo.emotion(v, 'still', 0); Mo.look(v, (0, 1.2, 1.25), 0, head=.5);
     from common import area; q = area(ev+Vector((.7, 1.6, .5)), ev, .9, 40, (1, .95, .88), 'gv'); q.visible_camera = False
-    def lauf(f): draussen(S, f, -8.); O[1].hide_render = O[2].hide_render = f < dr-5
-    takt(lauf); E = ev; kamera([(1, (.30, .20, 1.70), (.02, 1.42, 1.18), 36), (ni-1, (.24, .30, 1.66), (.02, 1.42, 1.18), 36), (ni, (.10, E.y+1.30, E.z+.05), (0, E.y, E.z-.08), 46), (dr-7, (.05, E.y+1.20, E.z+.04), (0, E.y, E.z-.07), 46), (dr-6, (.20, .38, 1.66), (.0, 1.42, 1.20), 34), (da-1, (.14, .48, 1.62), (.0, 1.40, 1.18), 34), (da, (.10, E.y+.74, E.z+.04), (.0, E.y, E.z-.015), 50), (t.N, (.06, E.y+.52, E.z+.03), (.0, E.y, E.z+.0), 50)], hand=.25); schnitte(ni, dr-6, da)
+    TR, TV = teile(h), teile(v)
+    def lauf(f): z = ni <= f < dr-6 or f >= da; [setattr(o, 'hide_render', z) for o in TR]; [setattr(o, 'hide_render', not z) for o in TV]; draussen(S, f, -8.); O[1].hide_render = O[2].hide_render = f < dr-5
+    sparsam(); takt(lauf); E = ev; kamera([(1, (.30, .20, 1.70), (.02, 1.42, 1.18), 36), (ni-1, (.24, .30, 1.66), (.02, 1.42, 1.18), 36), (ni, (.10, E.y+1.30, E.z+.05), (0, E.y, E.z-.08), 46), (dr-7, (.05, E.y+1.20, E.z+.04), (0, E.y, E.z-.07), 46), (dr-6, (.20, .38, 1.66), (.0, 1.42, 1.20), 34), (da-1, (.14, .48, 1.62), (.0, 1.40, 1.18), 34), (da, (.10, E.y+.74, E.z+.04), (.0, E.y, E.z-.015), 50), (t.N, (.06, E.y+.52, E.z+.03), (.0, E.y, E.z+.0), 50)], hand=.25); schnitte(ni, dr-6, da)
 def s9(t):          # one stays behind the glass; three routes, three stacks: 5, 8 and 12 notes of fifty
     anfang(); S = steig(schalter=False, banks=False); X = -2.2; f0 = Figur('steht', (X+.28, 2.62, 0), '#e8352b', HAUT[0], 0, sc=1.38, dreh=PI*.92); kf = objekt(koffer('#f0c22e'), (.31, -.03, 0), (0, 0, PI/2), eltern=f0.g); me, zw = t.wort('meist'), t.wort('zweihundertfünfzig'); se = t.wort('sechshundert'); bl = t.wort('stehen')
-    H = Vector((X+.28, 2.10, .004)); Z = [Vector((X-.36, 1.74, .004)), Vector((X-.18, 1.10, .004)), Vector((X+.52, .52, .004))]; ROU = []; w = [zw-4, zw+16, se-6]; anz = [5, 8, 12]
+    H = Vector((X+.28, 2.10, .004)); Z = [Vector((X-.12, 1.84, .004)), Vector((X-.40, 1.42, .004)), Vector((X+.52, .52, .004))]; ROU = []; w = [zw-4, zw+16, se-6]; anz = [5, 8, 12]
     for z, fa in zip(Z, ('#ee7a22', '#1f8fb5', '#8a4bb0')):
         d = z-H; n = Vector((-d.y, d.x, 0)).normalized()*d.length*.22; P = [H.lerp(z, u)+n*math.sin(PI*u)*(1 if z.x < H.x else -1) for u in np.linspace(0, 1, 13)]; s = schlauch([tuple(q+Vector((0, 0, .006))) for q in P], .013, mat('route'+fa, fa, .45, lack=.2)); s.scale.z = .5; s.data.bevel_factor_mapping_end = 'SPLINE'; ROU.append(s)
     zyl(.045, .012, tuple(H), mat('startpunkt', '#20262c', .4), n=40); T = []; rng = random.Random(2)
@@ -222,4 +224,4 @@ def s9(t):          # one stays behind the glass; three routes, three stacks: 5,
             r = ez(f, w[i]-14, w[i]); ROU[i].data.bevel_factor_end = max(.001, r); ROU[i].hide_render = r <= 0; k = ez(f, w[i], w[i]+7); g.scale = (max(.001, k),)*3; g.location.z = .004+.060*k
             for j, (o, p, ph) in enumerate(L_):          # notes sail down from .5 m, air brakes them
                 a = (f-w[i]-j*(18/anz[i]))/11; o.hide_render = a < 0; q = min(1, max(0, a)); s_ = (1-q); o.location = p+Vector((.07*s_*math.sin(a*5+ph), .05*s_*math.cos(a*4+ph), .50*s_)); o.rotation_euler.x = .35*s_*math.sin(a*6+ph); o.rotation_euler.y = .30*s_*math.cos(a*5+ph)
-    takt(lauf); kamera([(1, (X+.55, .10, 1.62), (X+.10, 2.7, 1.0), 34), (bl+4, (X+.42, -.35, 1.75), (X+.08, 2.3, .82), 34), (zw, (X+.22, -1.05, 1.95), (X+.06, 1.75, .56), 35), (t.N, (X+.12, -1.35, 2.05), (X+.06, 1.65, .52), 35)], hand=.4)
+    sparsam(); takt(lauf); kamera([(1, (X+.55, .10, 1.62), (X+.10, 2.7, 1.0), 34), (bl+4, (X+.42, -.35, 1.75), (X+.08, 2.3, .82), 34), (zw, (X+.22, -1.05, 1.95), (X+.06, 1.75, .56), 35), (t.N, (X+.12, -1.35, 2.05), (X+.06, 1.65, .52), 35)], hand=.4)

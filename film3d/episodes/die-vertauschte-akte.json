@@ -816,8 +816,15 @@
      }
     }
    },
-   "note": "Rückseite des Blattes: Ruth schreibt mit der Hand eine neue, schwerere Aufgabe darauf.",
+   "note": "Ruth dreht das Blatt um (vorne schwach, hinten leer) und schreibt auf das Wort 9 ×.",
    "sfx": [
+    {
+     "name": "papier_umdrehen",
+     "line": "l16",
+     "word": 1,
+     "prompt": "sheet of paper turning over",
+     "secs": 0.9
+    },
     {
      "name": "stift",
      "line": "l16",
@@ -826,7 +833,7 @@
      "secs": 1.2
     }
    ],
-   "text_y": 1490
+   "text_y": 150
   },
   {
    "id": "s16",
@@ -892,11 +899,41 @@
    ],
    "note": "Ruth schaut Emil an, ganz selbstverständlich.",
    "partner": "neben",
-   "sfx": [],
+   "sfx": [
+    {
+     "name": "stift",
+     "line": "l17",
+     "word": 2,
+     "prompt": "pen writing on paper",
+     "secs": 1.4
+    }
+   ],
    "ohne": [
     "b_papers",
     "b_mouse",
     "b_kabel"
+   ],
+   "zwischen": [
+    {
+     "id": "s16b",
+     "ab": 0.82,
+     "type": "insert",
+     "move": "ruhig",
+     "text_y": 150,
+     "insert": {
+      "kind": "papier",
+      "variant": "tag",
+      "surface": "schreibtisch",
+      "data": {},
+      "graphic": {
+       "kind": "zettel",
+       "data": {
+        "text": "9 × (8 + 5) = ?"
+       }
+      }
+     },
+     "note": "Nach Nein zurück aufs Blatt: Der Stift schreibt (8 + 5) = weiter."
+    }
    ]
   },
   {

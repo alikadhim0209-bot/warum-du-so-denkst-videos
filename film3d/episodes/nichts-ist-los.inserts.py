@@ -19,12 +19,13 @@ def tasse_laut(S, d):
     """cup put down hard: coffee has jumped onto the saucer and the table"""
     tasse(S, 0, .02, 205); m = kaffee(); b = MB(3); lache(b, m, .030, -.032, .0128, .017, 4, .0014, (1.6, .8), .75); g = np.random.default_rng(8)
     for x, y, r in ((.056, -.080, .0165), (.026, -.092, .0075), (.090, -.058, .0065), (.018, -.083, .0030), (.076, -.090, .0024), (.092, -.078, .0018), (.052, -.103, .0020), (-.020, -.094, .0020)): lache(b, m, x, y, .0004, r, int(r*1e5), min(.0013, r*.22), (1.15, .9), g.random()*3)
-    b.obj('kaffee', S.col); deko(); Q.kam(S, (.012, -.012, .034), .215, 31, 6, 85, .14)
+    b.obj('kaffee', S.col); keks(S, -.058, -.068); deko(); Q.kam(S, (.012, -.012, .034), .215, 31, 6, 85, .14)
 def tasse_voll(S, d):
     """untouched cup, biscuit still beside it"""
     tasse(S, 0, .02, 210); b = MB(5); PD.keks(b, (.082, -.046, .0065), .024, 6); b.obj('keks', S.col); deko(); Q.kam(S, (.020, .002, .036), .215, 34, -8, 85, .14)
+def keks(S, x, y): b = MB(5); PD.keks(b, (x, y, .0065), .024, 6); b.obj('keks', S.col)      # every coffee comes with the same biscuit
 def tassen_beide(S, d):
-    tasse(S, -.078, .03, 200); tasse(S, .078, .012, 330); deko(); Q.kam(S, (0, .006, .034), .325, 32, 3, 85, .14)
+    tasse(S, -.078, .03, 200); tasse(S, .078, .012, 330); keks(S, -.026, -.066); keks(S, .100, -.092); deko(); Q.kam(S, (0, .006, .034), .325, 32, 3, 85, .14)
 def ausweis(S, d):
     """Lena's new staff badge on the table, beside her saucer"""
     img = karte(); o = p.make('ausweis', img=img); I.lay(o, 0, -.004, yaw=-7); tasse(S, -.050, .125, 200); Q.kam(S, (.0, -.004, .004), .108, 52, 4, 85, .16)
@@ -88,7 +89,7 @@ def rauch(B, f, c, br, ho, st, seed=3):
     k = 512/W; dx = L(x*k*.5+90, (y*k*.5+t*42))*.16*u; e = np.exp(-((v+dx*1.6-.10*np.sin(u*5-t*1.8))/(.30+.30*u))**2); d = np.clip(L((x+dx*w)*k*1.7, y*k*.75+t*95)*.5+.42, 0, 1.5); a = e*d*np.clip(u/.10, 0, 1)*np.clip((1-u)/.65, 0, 1)**1.4*np.clip((1-np.abs(v))/.2, 0, 1)*st
     a = cv2.GaussianBlur(a.astype('f4'), (0, 0), W/300)[..., None]; x0, y0 = int(c[0]*W-w/2), int(c[1]*H-h); ya = max(0, -y0); R_ = B[y0+ya:y0+h, x0:x0+w]; R_[:] = R_+(np.array((205, 214, 222), 'f4')-R_)*np.clip(a[ya:], 0, .75); return B
 rauch.T = None
-DAMPF = dict(s5=((.43, .335), .34, .62, .50, .50), s9=((.42, .345), .34, .62, .50, .10))      # middle of the coffee, width, height, strength at the start and at the end
+DAMPF = dict(s5=((.43, .335), .34, .62, .50, .50))      # s9: the coffee is cold, no steam      # middle of the coffee, width, height, strength at the start and at the end
 def film(s, w, spp, nur, od):
     """renders the key frames, then fills in every frame for the shots with steam"""
     import props_bewegt as V, cv2; id = f"{SL}/{s['id']}"; V.B[id] = BEW[s['id']]; out = f"{od}/{id}"; V.film(dict(slug=SL, shot=s['id'], insert=s['insert']), out, w, spp, nur)

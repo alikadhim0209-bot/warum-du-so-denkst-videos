@@ -495,7 +495,51 @@
      0.55,
      0.42
     ]
-   }
+   },
+   "zwischen": [
+    {
+     "id": "s7a",
+     "ab": 0,
+     "bis": 1.79,
+     "actors": [
+      {
+       "key": "jonas",
+       "outfit": "strasse_aermel",
+       "mark": "wand",
+       "pose": "steht",
+       "emotion": "misstrauisch",
+       "look": [
+        0.05,
+        1,
+        -0.8
+       ],
+       "empty": "RL",
+       "shift": [
+        -1.15,
+        -2.31,
+        0
+       ],
+       "staerke": 0.5
+      }
+     ],
+     "kamera": [
+      [
+       -0.5,
+       -2.02,
+       1.7
+      ],
+      [
+       0.64,
+       -0.845,
+       1.585
+      ],
+      0.68,
+      4.0
+     ],
+     "naeher": null,
+     "note": "Während der Frage noch ohne Schal, er schaut auf den Schal hinunter."
+    }
+   ]
   },
   {
    "id": "s8",
@@ -835,7 +879,7 @@
    "actors": [
     {
      "key": "emil",
-     "outfit": "schal",
+     "outfit": "ohne_schal",
      "mark": "raum",
      "pose": "steht",
      "emotion": "freundlich",
@@ -849,7 +893,7 @@
     },
     {
      "key": "jonas",
-     "outfit": "strasse_aermel",
+     "outfit": "schal_aermel",
      "mark": "wand",
      "pose": "steht",
      "emotion": "geruehrt",
@@ -863,7 +907,7 @@
     }
    ],
    "sfx": [],
-   "note": "Beide zusammen, Emil hat den Schal zurück. Dazu der Effekt.",
+   "note": "Beide zusammen, Jonas hat den Schal um (Emil bekommt ihn erst später zurück). Dazu der Effekt.",
    "schritt": 2,
    "kamera": [
     [
@@ -885,8 +929,8 @@
     "word": 7,
     "faktor": 1.65,
     "mitte": [
-     0.315,
-     0.42
+     0.69,
+     0.36
     ]
    }
   },

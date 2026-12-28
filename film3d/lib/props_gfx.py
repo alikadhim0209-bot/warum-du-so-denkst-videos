@@ -128,10 +128,12 @@ def chat(messages=(('sie', 'Bist du schon da?', '14:30'), ('ich', 'Bin in 5 Minu
     im = Image.new('RGB', (PW, PH), (236, 232, 226)); a = np.asarray(im, 'f4')+(fbm(PH, PW, 260, 5, 2)*2.2)[..., None]; im = Image.fromarray(a.clip(0, 255).astype('u1')); d = ImageDraw.Draw(im)
     f = F('inter6', groesse); ft = F('inter', 42); B = []; lh = groesse*1.24
     for m in messages:
+        if m[0] == 'datum': B.append((None, [m[1]], '', 0, 118)); continue          # separator in the middle of the chat, e.g. a month
         who, t = m[0], m[1]; tm = m[2] if len(m) > 2 else ''; ls = wrap(t, f, 830); w = max(max(tw(x, f) for x in ls), tw(tm, ft)+40)+84; h = len(ls)*lh+58+(50 if tm else 0); B.append((who == 'ich', ls, tm, w, h))
     if tippt: B.append((False, ['•  •  •'], '', 300, lh+50))
     tot = sum(b[4]+30 for b in B); top, bot = 330, PH-250; y = top if tot < bot-top else bot-tot
     for me, ls, tm, w, h in B:
+        if me is None: fd = F('inter7', 84); w = tw(ls[0], fd)+110; rr(d, ((PW-w)/2, y+4, (PW+w)/2, y+h-4), 55, fill=(52, 62, 82)); d.text((PW/2, y+h/2), ls[0], font=fd, fill=(250, 250, 252), anchor='mm'); y += h+30; continue
         x = PW-44-w if me else 44; c = (47, 98, 168) if me else (255, 255, 255); rr(d, (x+2, y+5, x+w+2, y+h+5), 46, fill=(212, 207, 200)); rr(d, (x, y, x+w, y+h), 46, fill=c); fg = (255, 255, 255) if me else (22, 24, 30)
         d.polygon([(x+w-60, y+h-1), (x+w+12, y+h-1), (x+w-1, y+h-50)] if me else [(x+60, y+h-1), (x-12, y+h-1), (x+1, y+h-50)], fill=c)
         for i, l in enumerate(ls): d.text((x+42, y+26+i*lh), l, font=f, fill=fg)

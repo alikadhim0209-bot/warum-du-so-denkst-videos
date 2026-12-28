@@ -139,7 +139,7 @@ def depot(gewinn='+100 €', datum='', zeilen=(), seed=3, uhr='14:32', **k):
     rr(d, (370, PH-38, 710, PH-26), 6, fill=(235, 238, 245)); return im
 def chat2(messages=(), name='Jonas', status='online', uhr=None, bild=None, **k):
     M = [(m.get('von', 'er'), m.get('text', ''), m.get('zeit', '')) if isinstance(m, dict) else m for m in messages]; uhr = uhr or (M[-1][2] if M and len(M[-1]) > 2 and M[-1][2] else '14:32')
-    if not any(m[1].startswith('Foto:') for m in M): return G.chat([('ich' if m[0] == 'ich' else 'sie',)+tuple(m[1:]) for m in M], name, status, uhr, groesse=118 if sum(len(m[1]) for m in M) < 90 else 104)
+    if not any(m[1].startswith('Foto:') for m in M): return G.chat([(m[0] if m[0] in ('ich', 'datum') else 'sie',)+tuple(m[1:]) for m in M], name, status, uhr, groesse=100 if any(m[0] == 'datum' for m in M) else 118 if sum(len(m[1]) for m in M) < 90 else 104)
     im = G.chat([], name, status, uhr); d = ImageDraw.Draw(im); y = 330
     for v, t, z in M:
         if t.startswith('Foto:'): p = Image.open(foto_fuer('hotelbett')).convert('RGB'); w = 800; h = 600; s = max(w/p.width, h/p.height); p = p.resize((int(p.width*s)+1, int(p.height*s)+1)); p = p.crop(((p.width-w)//2, (p.height-h)//2, (p.width-w)//2+w, (p.height-h)//2+h)); rr(d, (44, y, 44+w+24, y+h+24), 40, fill=(255, 255, 255)); k_ = Image.new('L', (w, h), 0); ImageDraw.Draw(k_).rounded_rectangle([0, 0, w-1, h-1], 32, fill=255); im.paste(p, (56, y+12), k_); y += h+54
