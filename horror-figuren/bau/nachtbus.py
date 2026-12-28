@@ -67,10 +67,10 @@ def nass(f):
     S.T = [t for t in S.T if not weg[list(t)].any()]
     N = {k: Striche() for k in ('nassspur', 'nassglanz', 'nassrot')}; w = {'traene': 1.6}
     for sg in (1, -1):
-        for x0, l, d in ((.285, .74, .058),):
+        for x0, l, d in ((.285, .74, .036),):
             P = lambda u, dx=0: (sg*(x0 + dx + .030*np.sin(u*3.1) + .02*u), 7.205 - l*u)
-            N['nassspur'].strich([P(u) for u in np.linspace(0, 1, 7)], d, '#8a4634', 40, 'voll', False, .010, w)
-            for a, b in ((.04, .22), (.34, .46), (.62, .93)) if l > .5 else ((.1, .6),): N['nassglanz'].strich([P(u, -.012) for u in np.linspace(a, b, 4)], .013, '#ffffff', 12, 'mitte', False, .016, w)
+            N['nassspur'].strich([P(u) for u in np.linspace(0, 1, 7)], d, '#fbe6e6', 40, 'voll', False, .010, w)
+            for a, b in ((.03, .97),): N['nassglanz'].strich([P(u, -.004) for u in np.linspace(a, b, 7)], .010, '#ffffff', 12, 'mitte', False, .016, w)
         lid = [(sg*.19, 7.215), (sg*.31, 7.188), (sg*.46, 7.225)]
         N['nassrot'].strich([(x, y - .012) for x, y in lid], .085, '#c23a34', 20, 'mitte', False, .008, w); N['nassglanz'].strich([(x, y + .004) for x, y in lid], .014, '#ffffff', 18, 'mitte', False, .018, w)
     for k, q in N.items(): f.dazu(k, q.teil(f.V, f.Nk, f.W, f.M, f.kopf))

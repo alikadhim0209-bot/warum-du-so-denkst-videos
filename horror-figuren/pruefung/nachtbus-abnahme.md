@@ -28,7 +28,7 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 20 | gut | ganzer Film | Nina, Jan, Polizist, Wesen je eigenes Gesicht |
 | 21 | gut | ganzer Film |  |
 | 22 | gut | ganzer Film | Messung vor dem letzten Rechnen: 47 von 47 zu, 102 von 102 offen; Mund und Stimmen danach unverändert |
-| 23 | offen | 1:27–1:36 | laufen herunter, wirken bei 1:29 leicht aufgelegt |
+| 23 | gut | 1:27–1:36 | heller, durchsichtig glänzend, ein Tropfen rinnt langsam |
 | 24 | gut | 1:43, 1:49, 1:53 |  |
 | 25 | gut | 0:02, 1:43 | Anruferbild und Foto zeigen Jan |
 | 26 | kommt nicht vor |  |  |
@@ -96,3 +96,15 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 88 | kommt nicht vor |  | niemand schaut unters Bett; niemand steckt mehr in der Decke |
 | 89 | gut | 0:03, 0:45, 1:25, 1:48 |  |
 | 90 | gut | 0:41, 1:09–1:12 | auf dem Saum der Busjacke bleiben bei 1:43 und 1:47 kleine dunkle Striche |
+
+## Nachtrag 28.12.: fünf Stellen aus der Durchsicht
+
+| Stelle | Stand |
+|---|---|
+| 1:15 Brücke | harte Nebelkanten weg, die Schwaden schneiden die Straße nicht mehr |
+| 1:34 Nina von oben | Loch am Scheitel geschlossen |
+| 1:27 Nina am Telefon | Ansicht von der Handyseite, Hand und Handy am Ohr sichtbar, Ärmel geschlossen |
+| 1:27–1:36 Tränen | siehe Nr. 23 |
+| Schlitz unten am Shirt | weg, alle Einstellungen mit Nina von vorn neu gerechnet |
+
+Ton unverändert. Danach nur die geänderten Einstellungen und Stichproben der übrigen angesehen.
