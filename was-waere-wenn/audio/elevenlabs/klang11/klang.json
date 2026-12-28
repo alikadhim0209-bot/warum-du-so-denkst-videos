@@ -1060,5 +1060,101 @@
   "dateien": [
    "vase_bricht.mp3"
   ]
+ },
+ "faust_tuer": {
+  "art": "k",
+  "dateien": [
+   "faust_tuer.mp3"
+  ]
+ },
+ "klopf_innen": {
+  "art": "k",
+  "dateien": [
+   "klopf_innen.mp3"
+  ]
+ },
+ "r_brunnen": {
+  "art": "l",
+  "dateien": [
+   "r_brunnen.mp3"
+  ]
+ },
+ "stein_knirscht": {
+  "art": "k",
+  "dateien": [
+   "stein_knirscht.mp3"
+  ]
+ },
+ "ziegel_faellt": {
+  "art": "k",
+  "dateien": [
+   "ziegel_faellt.mp3"
+  ]
+ },
+ "seil_spannt": {
+  "art": "k",
+  "dateien": [
+   "seil_spannt.mp3"
+  ]
+ },
+ "auto_platt": {
+  "art": "k",
+  "dateien": [
+   "auto_platt.mp3"
+  ]
+ },
+ "stoppuhr_klick": {
+  "art": "k",
+  "dateien": [
+   "stoppuhr_klick.mp3"
+  ]
+ },
+ "menge_stoehnt": {
+  "art": "k",
+  "dateien": [
+   "menge_stoehnt.mp3"
+  ]
+ },
+ "menge_dreht": {
+  "art": "k",
+  "dateien": [
+   "menge_dreht.mp3"
+  ]
+ },
+ "wagenheber": {
+  "art": "k",
+  "dateien": [
+   "wagenheber.mp3"
+  ]
+ },
+ "tauben_auf": {
+  "art": "k",
+  "dateien": [
+   "tauben_auf.mp3"
+  ]
+ },
+ "niesen": {
+  "art": "k",
+  "dateien": [
+   "niesen.mp3"
+  ]
+ },
+ "applaus_menge": {
+  "art": "k",
+  "dateien": [
+   "applaus_menge.mp3"
+  ]
+ },
+ "tuscheln": {
+  "art": "k",
+  "dateien": [
+   "tuscheln.mp3"
+  ]
+ },
+ "baenke_rumpeln": {
+  "art": "k",
+  "dateien": [
+   "baenke_rumpeln.mp3"
+  ]
  }
 }

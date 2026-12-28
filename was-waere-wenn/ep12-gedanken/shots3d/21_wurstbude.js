@@ -28,7 +28,7 @@ module.exports = (S, X) => {
 
   // ===== Z2 =====
   // 2 Koerper: einen Herzschlag lang nichts, dann drehen sich 300 auf einmal · Haende: bleiben liegen, wo sie sind · Gesicht: Staunen, dann nur noch Hinterkoepfe und Profile · neu: die ganze Wiese schaut in dieselbe Ecke · Geraeusche: ein einziges grosses Stoffrauschen, dann nichts
-  S(2, 'festplatz_b', FA('b_saal', KALT), k => { const d = k.w('drehen'); k.weg([.1, .8, 'lin']); k.hand(2.5); still(k, .4); k.sfx('stoff', d, .9); k.sfx('wusch_sanft', d - .05, .6);
+  S(2, 'festplatz_b', FA('b_saal', KALT), k => { const d = k.w('drehen'); k.weg([.1, .8, 'lin']); k.hand(2.5); still(k, .4); k.sfx('menge_dreht', d - .05, .9);
     FE.menge(k, { hoch: [[d - .1, 1], [d + .35, 0]], wende: { t: d, ziel: BUDE }, ohne: KIND, emo: p => [[0, p.q > .5 ? 'surprised' : 'worried'], [d + .5, p.q2 > .5 ? 'curious' : 'neutral']] });
     kind(k, 0, { blick: 132, kopf: 48, look: [.6, 0], emo: 'neutral' }); FE.weiss(k, .5, { von: [960, -260], r: 1700 }); FE.lichter(k, 18); });
   // 3 Koerper: Kamera zieht an den gedrehten Koepfen vorbei; Papa steht allein an der Theke und beisst ab · Haende: Broetchen zum Mund, zurueck vor die Brust · Gesicht: Schirm tief, volle Backen · neu: Papa, der als Einziger nichts merkt · Geraeusche: ein Biss, Kauen

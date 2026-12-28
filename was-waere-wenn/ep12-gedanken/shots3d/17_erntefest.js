@@ -49,7 +49,7 @@ module.exports = (S, X) => {
     const a = du(k, { emo: 'happy' }); baer(k, a, .48); FE.menge(k, { hoch: .35, extra: lacht(k, .8, .5) }); FE.lichter(k, 30); });
   // 2 Koerper: 300 wippen, werfen sich zurueck · Haende: viele klatschen, einige halten sich den Mund · Gesicht: lachen, alle Augen nach oben zum Bild
   //   neu: alle von vorn, weisser Schimmer des Baeren auf den ersten Reihen · Geraeusche: Dorf lacht, Klatschen
-  S([1, 'Erntefest'], 'festplatz_b', FA('b_saal'), k => { k.weg([0, .8, 'lin']); k.hand(3); platz(k, .5); k.sfx('dorf_lacht', .05, .6, { dauer: k.d }); k.sfx('klatsch', .5, .4); k.sfx('klatsch', 1.1, .35); funkeln(k);
+  S([1, 'Erntefest'], 'festplatz_b', FA('b_saal'), k => { k.weg([0, .8, 'lin']); k.hand(3); platz(k, .5); k.sfx('dorf_lacht', .05, .6, { dauer: k.d }); k.sfx('applaus_menge', .1, .6, { dauer: k.d - .1 }); funkeln(k);
     FE.menge(k, { hoch: .45, emo: FROH, ohne: frei, extra: lacht(k, 1, .55) }); kind(k, 0, { emo: 'smile', arms: KNIEE, look: [0, -.4] }); FE.weiss(k, .16, { von: [960, 1200], r: 1500 }); FE.lichter(k, 24); });
   // 3 Koerper: DU setzt sich gerade hin, ein Fuss wippt · Haende: rechte winkt klein ins Publikum, linke liegt am Knie · Gesicht: stolz, dann ein nervoeses Schlucken
   //   neu: DU winkt, der Baer winkt mit · Geraeusche: Kapelle leiser

@@ -81,7 +81,7 @@ module.exports = (S, X) => {
   // ===== Z4 =====
   // 5 Koerper: 300 sitzen geduckt, dann springt einer nach dem anderen auf, von vorn nach hinten wie eine Welle · Haende: Faeuste hoch, Klatschen, Finger zum Baeren · Gesicht: erst erschrocken, dann selig, alle weiss angeleuchtet
   //   neu: der ganze Platz steht · Geraeusche: Baenke, Jubel sehr laut, Kapelle setzt wieder ein, Tuba
-  S(4, 'festplatz_b', FA('b_saal'), k => { const j = k.w('springen'); k.weg([0, .85, 'lin']); k.hand(5); k.shake(j + .4, .8, 6); k.sfx('jubel', j, 1, { dauer: k.d - j }); k.sfx('dorf_erschrickt', .05, .3); k.sfx('holz', j, .5); k.sfx('r_kapelle', j + .5, .45, { dauer: k.d - j - .5 }); k.sfx('tuba', j + .6, .4);
+  S(4, 'festplatz_b', FA('b_saal'), k => { const j = k.w('springen'); k.weg([0, .85, 'lin']); k.hand(5); k.shake(j + .4, .8, 6); k.sfx('jubel', j, 1, { dauer: k.d - j }); k.sfx('dorf_erschrickt', .05, .3); k.sfx('baenke_rumpeln', j - .1, .8); k.sfx('r_kapelle', j + .5, .45, { dauer: k.d - j - .5 }); k.sfx('tuba', j + .6, .4);
     FE.tag(k, [[0, .55], [j, 1]]); const ab = p => j - .1 + .035 * p.nr + .5 * p.q2; menge(k, { hoch: [[0, .5], [j, .8]], extra: jubelt(k, ab) }); mama(k, { legs: [[0, 'sitzbank'], [j + .2, 'stand']], arms: [[0, KNIEE], [j + .25, 'clap']], emo: [[0, 'worried'], [j + .3, 'joy']] }); kind(k, {}); H.A(k, 'becker', BE, { schlag: 0, blick: feld(...BE), arms: 'crossed', pitch: -.3, look: [0, -.6] }); jule(k);
     hell(k, [[0, .5], [j, .75]], [420, -260]); FE.lichter(k, 18); staub(k); });
 
