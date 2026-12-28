@@ -108,7 +108,9 @@ def draussen():
     with grp('stadt'):
         # Boeschung vom Dammweg hinunter zur Strasse, Stadtboden
         def hoehe(x, y):
-            z = np.interp(x, [-60, -6.1, -2.3, .4, 2.4], [STRASSE, STRASSE, -.35, ROT, ROT]); return z + .05 * A.fbm(x * 1.1, y * 1.1, 3) * (x > -6.3)
+            z = np.interp(x, [-60, -6.1, -2.3, .4, 2.4], [STRASSE, STRASSE, -.35, ROT, ROT]); z = z + .05 * A.fbm(x * 1.1, y * 1.1, 3) * (x > -6.3)
+            weg = np.maximum(STRASSE - .1, -.32 - np.maximum(0, -y - 2.3) * .33)        # Schneise fuer die Treppe
+            return np.where((x > -2.25) & (x < -.52) & (y < -1.9), np.minimum(z, weg), z)
         for xa, xb, ya, yb, nx, ny in ((-60, -2.3, -60, 60, 200, 160), (-2.3, 2.35, -60, -2.0, 30, 160), (-2.3, 2.35, 4.35, 60, 30, 160), (.72, 2.35, -2.02, .0, 14, 14)):
             X, Y = np.meshgrid(np.concatenate([np.linspace(xa, max(xa, -8), 20, endpoint=False), np.linspace(max(xa, -8), xb, nx)]) if xa < -8 else np.linspace(xa, xb, nx), np.linspace(ya, yb, ny)); Z = hoehe(X, Y); n, m_ = X.shape
             i = np.arange(n * m_).reshape(n, m_); Fq = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
@@ -146,6 +148,17 @@ def draussen():
         st = mat('#a29a8c' if NEU else '#7d7a75', .8 if NEU else .32, noise=.25, noise_scale=4, bump=.4); A.kisten([(-1.9 + (i + .5) * .5 + r_.uniform(-.004, .004), -.36 - j * .54, -.12, .485, .525, .12 + r_.uniform(-.006, .004)) for r_ in [random.Random(4)] for i in range(5) for j in range(4)], st, .012)
         box(-.65, -1.15, -.5, 2.6, 2.3, .4, mat('#4d4740', .9), 0)
         A.kisten([(-1.35 + .02 * (i % 2), -2.55 - i * .52, -.2 - .17 * (i + 1), 1.5, .54, .3) for i in range(13)], st, .015)
+        hh = lambda x: float(np.interp(x, [-2.3, .4, 2.4], [-.35, ROT, ROT])); rr = random.Random(5); q = []       # Stuetzmauern: quer hinter dem Absatz, laengs neben der Treppe
+        for j in range(8):
+            z = -.2 + j * .19; x = -.52 + (j % 2) * -.12
+            while x < 2.35:
+                b = rr.uniform(.26, .44); xm = max(x + b / 2, -.5)
+                if z < hh(xm) - .02: q.append((xm, -2.06 + rr.uniform(-.02, .02), z, b - .012, .28, min(.178, hh(xm) + .05 - z)))
+                x += b
+            for i in range(20):
+                y = -2.3 - (i + .5 * (j % 2)) * .42; zz = z - max(0, -y - 2.3) * .33
+                if zz + .1 < hh(-.5) + .06: q.append((-.52 + rr.uniform(-.02, .02), y, zz - .1, .24, .41, .19))
+        A.kisten(q, mat('#a09787' if NEU else '#86817a', .85 if NEU else .5, noise=.3, bump=.4), .02)
         ms = [(.68 + rr.uniform(-.03, .03), -.1 - (i + .5 * (j % 2)) * .42 , -.1 + j * .2, .3, .40, .19, rr.uniform(-3, 3)) for rr in [random.Random(9)] for i in range(18) for j in range(6)]; A.kisten(ms, mat('#8d8578', .9, noise=.3, bump=.4), .03)
         for y in (-.5, -2.3, -4.1): tube([(-1.85, y, -.1 - max(0, -y - 2.2) * .33), (-1.85, y, .95 - max(0, -y - 2.2) * .33)], .025, rost(), False)
         tube([(-1.85, -.4, .95), (-1.85, -2.3, .92), (-1.85, -4.1, .32), (-1.85, -8, -.95)], .022, rost()); tube([(-1.85, -.4, .5), (-1.85, -2.3, .47), (-1.85, -4.1, -.12), (-1.85, -8, -1.4)], .015, rost())

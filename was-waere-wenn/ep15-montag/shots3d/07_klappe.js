@@ -12,7 +12,7 @@ module.exports = (S, T) => {
 
   // 1  Koerper: rennt die Treppe hoch, lehnt sich in den Wind · Haende: eine haelt den Helm · Gesicht: aufs Haus · neu: Haus kommt ins Bild · schritte_stein, Sturm · Regen in Schichten, IK-Fuesse auf den Stufen
   S(1, DA, D_('d_hoch'), k => {
-    k.weg([.08, .95, 'io']); k.hand(5); wetter(k); k.mood('m_spannung2'); H.regen(k, 4, { tiefe: 'hinten' });
+    k.weg([.16, .95, 'io']); k.hand(5); wetter(k); k.mood('m_spannung2'); H.regen(k, 4, { tiefe: 'hinten' });
     for (let t = .1; t < k.d; t += .28) k.sfx('schritte_stein', t, .5, { von: 0, dauer: .25 });
     du(k, [[0, -2.0, -8.3, -3.05], [k.d + .1, -2.0, -2.6, -1.3, 'lin']], { blick: 90, legs: 'run', arms: { L: [.1, -.75, 'grip', 0, 'front'], R: [.5, .3, 'fist', 2, 'mid'] }, lean: 9, emo: 'determined' }); H.regen(k, 4, { tiefe: 'vorn' });
   });
@@ -30,9 +30,9 @@ module.exports = (S, T) => {
     const u = T.EASE.io(clamp((k.t - h) / .8)); if (u > 0) k.draw(c => { const z = AU.zehn, p = k.p3(1.2, -11.62, z), q = k.p3(W.mix(1.2, -11.2, u), -11.62, z); c.setLineDash([26, 18]); c.lineCap = 'round'; c.lineWidth = 13; c.strokeStyle = 'rgba(33,27,60,.75)'; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(q.x, q.y); c.stroke(); c.lineWidth = 7; c.strokeStyle = '#dff6ff'; c.stroke(); c.setLineDash([]); if (u > .95) { const v = clamp((k.t - h - .8) / .35), o = k.p3(-9.2, -11.62, z), s = k.p3(-9.2, -11.62, W.mix(z, AU.strasse, v)); for (const [w, f] of [[15, 'rgba(33,27,60,.75)'], [8, '#ffd23e']]) { c.lineWidth = w; c.strokeStyle = f; c.beginPath(); c.moveTo(o.x, o.y); c.lineTo(s.x, s.y); if (v > .5) { c.moveTo(s.x - 20, s.y - 24); c.lineTo(s.x, s.y); c.lineTo(s.x + 20, s.y - 24); } c.stroke(); } } });
   });
   // 4  Hand misst den Abstand: flache Hand unter dem roten Strich, Wasser schwappt an die Fingerspitzen · DU halb im Bild, Blick auf das Wasser · neu: Schwappen fast bis Rot · Scheibe mit Tropfen
-  S(3, KL, I('flussfenster'), k => {
-    k.weg([.1, .75, 'lin']); k.hand(2.5); raum(k, .36); k.sfx('welle', 1.1, .4, { dumpf: .6 }); aussen(k, { schwall: .05 });
-    du(k, [1.6, 2.98], { blick: -38, kopf: 8, arms: [[0, 'down'], [.35, { L: [.3, .3, 'open', 0, 'front'], R: [.5, .1, 'open', 0, 'front'] }]], greif: { L: { welt: [1.95, 2.42, 1.06], k: [[.3, 0], [.8, 1]] } }, look: [.6, .4], emo: [[0, 'curious'], [1.2, 'worried']] });
+  S(3, KL, I('pegel'), k => {
+    k.weg([.1, .75, 'lin']); k.hand(2.5); raum(k, .36); k.sfx('welle', 1.1, .4, { dumpf: .6 }); aussen(k, { schwall: .035 });
+    du(k, [1.62, 2.98], { blick: -50, kopf: 4, arms: [[0, 'down'], [.35, { L: [.3, .3, 'open', 0, 'front'], R: [.5, .1, 'open', 0, 'front'] }]], greif: { L: { welt: [1.95, 2.42, 1.06], k: [[.3, 0], [.8, 1]] } }, look: [.6, .4], emo: [[0, 'curious'], [1.2, 'worried']] });
   });
   // 5  DU packt das Rad oben und zieht mit dem ganzen Gewicht, Fersen in den Boden · beide Haende am Kranz · Zaehne zusammen · Rad: 0 Grad · atem, stoff
   S([3, 'hängst'], KL, I('gesichter'), k => {
@@ -40,7 +40,7 @@ module.exports = (S, T) => {
     du(k, [[0, .27, 3.12], [.7, .27, 3.0], [k.d, .27, 2.97]], { blick: 90, greif: { L: r.punkt(-28 + z * 60), R: r.punkt(258 + z * 60) }, arms: 'ruetteln', legs: 'wide', tilt: [[0, 0], [.6, 5], [1.3, -4], [1.8, 6], [n + .3, 0]], squash: [[.3, 0], [.6, .06], [1.2, .02], [1.6, .07], [n + .3, 0]], look: [[n, 0, .2], [n + .3, .5, .3]], emo: [[0, 'determined'], [.4, 'strain'], [n + .3, 'deadpan']] }); W.rad(k, R); W.achse(k);
   });
   // 6  DU haengt wie ein Faultier am Rad: Haende oben, Fuesse auf dem Kranz, Helm rutscht ueber die Augen · 0,5 s stehen lassen · stoff, plopp vom Helm
-  S([3, 'hängst', 2], KL, I('seite'), k => {
+  S([3, 'hängst', 2], KL, I('haengt'), k => {
     const e = k.le(3); k.weg([0, .4, 'lin']); k.hand(2); raum(k); k.sfx('sprung', .05, .4); k.sfx('plopp', e, .35); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }), sch = Math.sin(k.t * 3.4) * 3 * Math.exp(-k.t * .5);
     du(k, [[0, 0, 2.95, 0], [.36, 0, 2.98, .46, 'steig'], [k.d, 0, 2.97, .43]], { blick: 90, legs: [[0, 'absprung'], [.28, 'sit']], arms: 'ruetteln', greif: { L: r.punkt(172), R: r.punkt(8) }, rot: sch, schatten: .5, emo: [[0, 'strain'], [e, 'deadpan']], sp: { rutsch: k.kf([[e - .2, 0], [e + .08, .75, 'fall']]) } });
   });
@@ -81,8 +81,8 @@ module.exports = (S, T) => {
     const e = k.le(8); k.weg([.72, .82, 'lin']); k.hand(1.6); raum(k, .24); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }); opa(k, [.3, 2.95], { zu: [-.8, 1.2], kopf: -12, arms: 'down', greif: { L: r.punkt(70) }, emo: [[0, 'neutral'], [e - .2, 'neutral'], [e + .3, 'sad']], look: [[0, .1, -.1], [e, 0, .5]] });
   });
   // 15  Fieber. Leiser, Blick faellt, Haende bleiben liegen. 0,8 s
-  S(9, KL, I('kreis'), k => {
-    const e = k.le(9); k.weg([.82, .92, 'lin']); k.hand(1.2); k.cam([960, 500, 1.12]); k.mood('keine'); raum(k, .18); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }); opa(k, [.3, 2.95], { zu: [-.8, 1.2], kopf: -6, arms: 'down', greif: { L: r.punkt(70) }, emo: 'sad', look: [[0, 0, .5], [e - .9, 0, .5], [e + .1, -.6, .2]], pitch: [[0, .1], [e, .22]], lean: [[0, 0], [e, 4]] });
+  S(9, KL, I('fieber'), k => {
+    const e = k.le(9); k.weg([0, .9, 'sanft']); k.hand(1.2); k.mood('keine'); raum(k, .18); aussen(k); W.stumpf(k); const r = W.rad(k, { dreh: 14 }); opa(k, [.3, 2.95], { zu: [1.5, 1.6], kopf: 4, arms: 'down', greif: { R: r.punkt(20) }, emo: 'sad', look: [[0, 0, .5], [e - .9, 0, .5], [e + .1, -.6, .2]], pitch: [[0, .1], [e, .22]], lean: [[0, 0], [e, 4]] });
   });
   // 16  Opas Arm hebt sich, der Finger zeigt hinaus; DU auf Zehenspitzen · neu: Kamera geht an der Hand vorbei zum Fenster
   S(10, KL, I('stadtfenster'), k => {

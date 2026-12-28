@@ -34,3 +34,10 @@ if ANSICHT == 'd':
 if ANSICHT == 'd':
     _F('seite', *zug((1.86, 2.05, 1.18), (-.12, 3.2, .92), (1.72, 2.3, 1.16), (-.1, 3.22, .94), 20, 2), puppen=[_du], ohne=gruppen('stuhl'))
     _F('seitel', *zug((-1.86, 1.75, 1.32), (.2, 3.25, 1.02), (-1.6, 1.95, 1.3), (.2, 3.25, 1.05), 23, 2), puppen=[_du, _opa], ohne=gruppen('stuhl'))
+# 09 Z12: Untersicht auf den Fahrer in der Tuer
+if ANSICHT == 'd':
+    _F('held', *zug((-.28, 1.9, .98), (-.6, .2, 1.3), (-.46, 1.5, 1.0), (-.6, .2, 1.36), 27, 2), puppen=[P((1.8, '#e8eef4'), -.6, .35)])
+if ANSICHT == 'd':
+    _F('pegel', *zug((.55, 1.75, 1.32), (2.03, 2.32, 1.1), (.82, 1.9, 1.28), (2.03, 2.32, 1.1), 27, 2), ohne=gruppen('stuhl'))
+    _F('haengt', *zug((1.9, 1.75, 1.12), (-.1, 3.2, 1.02), (1.84, 1.9, 1.1), (-.1, 3.2, 1.03), 18, 2), puppen=[_du], ohne=gruppen('stuhl'))
+    _F('fieber', *zug((1.35, 1.5, 1.5), (.25, 2.95, 1.42), (1.05, 1.85, 1.47), (.27, 2.95, 1.44), 31, 2), puppen=[_opa], ohne=gruppen('stuhl'))
