@@ -31,7 +31,7 @@ const ort=W.ort((B,o,b)=>{
 export function platz(b,o={}){
   b.licht({sonne:SONNE,farbe:'#ffe9c8',staerke:2.7,umgebung:.52,weite:o.weite||6.5,ziel:o.ziel||[-.4,.8,-1.2],weich:4,kante:.30,karte:o.karte||2048});b.aufheller(o.auf??.42,'#ffe6cf');
   W.himmelswelt(b,{art:'tag',sonne:SONNE,licht:false,wolkenArt:'natur',...(o.himmel||{})});b.look('warm',{farbtreu:.75,bloom:.45,...(o.look||{})});
-  const G=ort(b,{licht:false,rund:o.rund,dicht:o.dicht,zu:o.zu});
+  const G=ort(b,{licht:false,rund:o.rund,dicht:o.dicht,zu:o.zu??1});
   W.baeume(b,[{art:'linde',hoehe:6.6,saat:3}],[{pos:[-5.4,0,-4.6],s:1},{pos:[4.9,0,-5.2],s:.92},{pos:[6.6,0,5.6],s:1.0},{pos:[-7.2,0,7.4],s:1.05}],{nah:4});
   const w=wasser(b);let schild=null;if(o.rund!==0&&o.schild!==0){const g=new T.Group();b.add(g);schild=marke('die-psyche',{breite:2.0,stil:'emaille',pos:[-5.75,3.22,13.72],rot:[0,PI,0],eltern:g})}
   return{schild,tick(t){G.tick(t);w(t)}}}
