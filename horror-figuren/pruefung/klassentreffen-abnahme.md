@@ -94,3 +94,18 @@ Der letzte Schreck ist in Teil 3 rund 1 dB leiser als der lauteste. Das war scho
 | Ganz | alle Stellen | 10,5 dB und mehr | bestanden |
 
 Die Stellen in Teil 1 und Teil 2 waren nicht bestellt, sie kamen wegen Regel 40 dazu.
+
+## Vierte Liste, 28.12.2026
+
+21 Stellen aus der Durchsicht der geplanten Fassungen und sechs Funde des kurzen Prüfers neu gerechnet und eingesetzt. Vorher/nachher in `pruefung/klassentreffen-4/` (`teil1-…`, `teil2-…`, `teil3-…`, `pruefer-1` bis `pruefer-6`).
+
+| Datei | Bilder | davon neu | Ton | Größe |
+|---|---|---|---|---|
+| Teil 1 | 4277 | 678 | bitgleich | 87,2 MB |
+| Teil 2 | 4382 | 1240 | bitgleich | 88,9 MB |
+| Teil 3 | 4239 | 854 | bitgleich | 80,9 MB |
+| Ganz | 13470 | 2836 | bitgleich | 101,4 MB |
+
+Länge und Schnitte sind gleich, alles außerhalb der geplanten Bildgruppen ist bitgleich.
+
+Bekannt und so gelassen: Teil 2 ab etwa 164 s verdeckt Kais Kopf Marco teilweise (keine Berührung). Teil 3, Szene an der Klinke: feine dunkle Naht an Dennis' Achsel.
