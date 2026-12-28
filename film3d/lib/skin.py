@@ -283,12 +283,15 @@ def ear_maps(res=3072):
     z = np.load(fn); _ohr[res] = tuple(z[k] for k in ('ear', 'occ', 'e')); return _ohr[res]
 
 
+TON2 = np.array([1., .972, 1.])            # HAUT 2: a little rosier, less yellow-olive
+HAUT = int(os.environ.get('HAUT', 2))        # skin look: 2 = since 28 Dec 2026 (warm, even, only a breath of soft red), 1 = before (red patches on cheeks and nose, olive forehead); HAUT=1 for shots that are added to a film finished before that day
+
 def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles=.1, freckles=0., moles=.4, stubble=0., scalp_stubble=.35, redness=.5, under_eye=.4, lips=.5, lip_tint=None,
               pores=.5, blotches=.5, age_spots=None, hair_color=(.035, .022, .016), crease=1., seed=1, res=3072):
     """Paint the head maps. Returns dict(color=png, height=png16 (+-3 mm, bump), fold=png16 (+-3 mm, real displacement), rough=png(R rough offset, G wetness, B sss)). Cached by parameters."""
     import cv2
     age_spots = max(0., age_wrinkles-.45) if age_spots is None else age_spots
-    key = hashlib.md5(json.dumps([VERSION, BAKE, SRC.split('\n# ---BAKE-END')[0].split('\nclass _N')[0], skin, tone, age_wrinkles, freckles, moles, stubble, scalp_stubble, redness, under_eye, lips, lip_tint, pores, blotches, age_spots, hair_color, crease, seed, res]).encode()).hexdigest()[:12]
+    key = hashlib.md5(json.dumps([VERSION, BAKE, SRC.split('\n# ---BAKE-END')[0].split('\nclass _N')[0], skin, tone, age_wrinkles, freckles, moles, stubble, scalp_stubble, redness, under_eye, lips, lip_tint, pores, blotches, age_spots, hair_color, crease, seed, res]+([HAUT] if HAUT > 1 else [])).encode()).hexdigest()[:12]
     fn = {k: os.path.join(CACHE, f'{skin}_{key}_{k}.png') for k in ('color', 'height', 'rough', 'fold')}
     if all(os.path.exists(f) for f in fn.values()): return fn
     c = canon(res); P, rE, rM, mask, mm = c['pos'], c['rE'], c['rM'], c['mask'], float(c['mm']); h, w = mask.shape; rng = np.random.default_rng(seed); X, Y, Z = P[..., 0], P[..., 1], P[..., 2]; aX = np.abs(X)
@@ -318,10 +321,11 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     # ---- pigment (log absorbance) fields
     dark = 'african' in skin; he = np.zeros((h, w), 'f4'); me = he.copy(); bl = he.copy(); R = redness*(.45 if dark else .55 if 'asian' in skin else 1.); blotches = blotches*(.7 if 'asian' in skin else 1.)
     cheek = _blob(P, (.043, -.128, .692), (.021, .03, .019)); alar = _blob(P, (.0175, -.147, .690), (.006, .008, .010)); tip = _blob(P, (0, -.166, .692), (.013, .014, .013)); chin = _blob(P, (0, -.15, .636), (.018, .02, .012)); lid = 1-_ss(4.5, 10, rE)
-    front = 1-_ss(-.09, -.05, Y)
-    he += R*(.52*cheek+.46*alar+.40*tip+.20*chin+.20*ear2+.12*_blob(P, (0, -.15, .745), (.012, .02, .012)))*(1+.45*n2+.25*n3)
+    front = 1-_ss(-.09, -.05, Y); wk = 1.
+    if HAUT > 1: cheek = .62*_blob(P, (.046, -.122, .694), (.032, .045, .029)); alar *= .6; tip *= .7; wk = .35      # wide soft flush instead of patches
+    he += R*(.52*cheek+.46*alar+.40*tip+.20*chin+.20*ear2+.12*_blob(P, (0, -.15, .745), (.012, .02, .012)))*(1+wk*(.45*n2+.25*n3))
     he += blotches*(.10*n1+.11*n2+.075*n3+.05*n4)*mask; me += blotches*(.07*np.roll(n1, 371, 0)+.05*np.roll(n2, 211, 0)+.03*np.roll(n3, 97, 1))
-    me -= .10*_blob(P, (0, -.15, .775), (.03, .05, .018))*front; me += .10*_blob(P, (0, -.14, .655), (.040, .04, .022))
+    me -= .10*wk*_blob(P, (0, -.15, .775), (.03, .05, .018))*front; me += .10*_blob(P, (0, -.14, .655), (.040, .04, .022))
     ue = _blob(P, (.0265, -.138, .7145), (.0125, .02, .0048)); bl += under_eye*(.36*ue+.18*_blob(P, (.0165, -.135, .725), (.004, .02, .008))); he += under_eye*.30*ue; me += under_eye*.16*ue
     ul = lid*(Z > .7284); me += .14*ul; he += .03*lid; bl += .22*ul+.14*lid; me += .04*lid
     # lash line / waterline / canthus
@@ -347,7 +351,7 @@ def bake_head(skin='young_caucasian_female', tone=(.65, .42, .315), age_wrinkles
     if moles > 0: spots(max(1, int(9*moles)), .0005, .0012, 1.15, np.ones((h, w), 'f4')*(.3+front), .3, mo); spots(int(26*moles), .00025, .0005, .8, np.ones((h, w), 'f4'), .4, mo)
     me += ff+mo*1.1; he += ff*.12+mo*.3
     # tiny capillaries on cheeks / nose for older faces
-    if age_wrinkles > .3: cap = np.abs(_noise3(P, .0024, seed+61, 2)); he += (age_wrinkles-.3)*1.1*(1-_ss(.0, .10, cap))*np.clip(cheek+alar+tip, 0, 1)
+    if age_wrinkles > .3: cap = np.abs(_noise3(P, .0024, seed+61, 2)); he += (age_wrinkles-.3)*1.1*wk*(1-_ss(.0, .10, cap))*np.clip(cheek+alar+tip, 0, 1)
     # pores as dark specks
     f1, f2 = c['f1'], c['f2']; pr = np.random.default_rng(3).uniform(.25, 1, int(c['npore']))[c['cid']]; pore = np.exp(-(f1/.00016)**2)*pr; pzone = np.clip(.25+.9*tip+.9*alar+.7*_blob(P, (.030, -.14, .700), (.018, .03, .016))+.45*_blob(P, (0, -.15, .76), (.03, .04, .02))+.4*chin, 0, 1)*(1-lid)*front
     me += pores*.85*pore*pzone; he += pores*.25*pore*pzone
@@ -518,6 +522,10 @@ def apply_skin(human, skin='young_caucasian_female', tone=None, brightness=1., s
     dark = 'african' in skin; lips = (.62 if 'female' in skin else .30) if lips is None else lips
     tone = tone or ('dark' if dark else 'asian' if 'asian' in skin else 'fair' if 'female' in skin else 'light'); tone = TONES[tone] if isinstance(tone, str) else tone; tone = tuple(round(float(q), 4) for q in np.array(tone)*brightness*np.array([1+.10*warmth, 1, 1-.22*warmth]))
     if crease is None: crease = .55 if 'asian' in skin else 1.
+    knoechel = 1.
+    if HAUT > 1:
+        if not dark: tone = tuple(round(float(q), 4) for q in np.array(tone)*TON2)
+        redness, blotches, knoechel = redness*.55, blotches*.45, .6
     fn = bake_head(skin, tone, age_wrinkles=float(age_wrinkles), freckles=freckles, moles=moles, stubble=stubble, scalp_stubble=scalp_stubble, redness=redness, under_eye=under_eye, lips=lips, lip_tint=lip_tint,
                    pores=pores, blotches=blotches, hair_color=tuple(hair_color), crease=crease, seed=seed, res=res, **bake)
     ob = human.body; me = ob.data; T = topo(); seal and _seal_lips(human); _lid_fold(human, min(1.2, crease)); _rest_attr(human, ob, human.bl(human.V0)[:13380]); _hand_attr(human, ob)
@@ -529,7 +537,7 @@ def apply_skin(human, skin='young_caucasian_female', tone=None, brightness=1., s
     bc = N.mix(1., body, N.n('ShaderNodeCombineColor', {0: N.math('SUBTRACT', 1., N.math('MULTIPLY', mot, .25)), 1: N.math('SUBTRACT', 1., mot), 2: N.math('SUBTRACT', 1., mot)}), 'MULTIPLY')
     hs = N.n('ShaderNodeSeparateXYZ', {0: N.n('ShaderNodeAttribute', attribute_name='hand').outputs['Vector']}); kn, hm_ = hs.outputs[1], hs.outputs[2]      # knuckles
     nv = N.n('ShaderNodeCombineXYZ', {0: N.math('ADD', hs.outputs[0], N.math('MULTIPLY', a, .0022)), 1: N.math('MULTIPLY', N.n('ShaderNodeSeparateXYZ', {0: rest}).outputs[1], .10)}); cr = N.math('ABSOLUTE', N.math('SUBTRACT', N.noise(nv, 620, 1), .5)); cr = N.math('MULTIPLY', N.math('SUBTRACT', 1., N.math('MULTIPLY', cr, 7.), clamp=True), kn)
-    bc = N.mix(N.math('MULTIPLY', N.math('ADD', kn, N.math('MULTIPLY', cr, .5)), .55 if 'african' not in skin else .35, clamp=True), bc, N.mix(1., bc, (.90, .66, .62, 1), 'MULTIPLY'))
+    bc = N.mix(N.math('MULTIPLY', N.math('ADD', kn, N.math('MULTIPLY', cr, .5)), (.55 if 'african' not in skin else .35)*knoechel, clamp=True), bc, N.mix(1., bc, (.90, .66, .62, 1), 'MULTIPLY'))
     col = N.mix(head, bc, hc); col = N.n('ShaderNodeHueSaturation', {'Color': col, 'Saturation': saturation, 'Value': 1.}).outputs[0]
     # height in metres
     vor = N.math('ABSOLUTE', N.math('SUBTRACT', N.noise(rest, 900, 1), .5)); bh = N.math('ADD', N.math('MULTIPLY', N.math('MINIMUM', vor, .12), .00018), N.math('ADD', N.math('MULTIPLY', a, .00035), N.math('MULTIPLY', b, .00022+.0002*age_wrinkles)))

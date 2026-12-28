@@ -72,3 +72,6 @@ Long commands: run in the background with a log file and look at it now and then
 - Fast movements (a sheet lifted, an arm thrown up): the in-between frames of edit.py can tear flat things with text. Look at the odd frames of such a movement in the finished film; if torn, render just those: `python3 film.py actors <slug> s22 frames=39,41,43,45,47,49,51` (same folder, comp uses every frame it finds).
 - A close-up whose text fills the width: `"move": "ruhig"`, otherwise the second framing cuts the text at the edges.
 - edit.py cuts 5 % off every side of an actor shot (margin for the move, `rein` takes 4 % more), so heads near the edge of a test frame are cut in the film. `"rand": 1.03` in the shot uses almost the whole rendered width instead (default 1.10); combine it with `"move": "ruhig"`. No new render needed.
+
+## Hautfarbe (seit 28.12.)
+Warm, gleichmäßig, Röte nur als weicher Hauch; Gesicht, Hals und Hände im selben Ton; farbiges Licht verfärbt die Haut nicht. Steckt in `lib/skin.py` (HAUT 2). Vor dem Rechnen ein Probebild mit Gesicht und Hand ansehen. Einzelne Szenen für Filme von vor dem 28.12. mit `HAUT=1 python3 ...` rechnen, damit die Haut zum Rest passt.
