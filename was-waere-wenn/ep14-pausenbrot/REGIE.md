@@ -16,10 +16,10 @@ B pusht die Basis so früh wie möglich und meldet sie C. C baut bis dahin `e14_
 - Vorhanden, nur umbauen: Küche `e8_kueche` oder `kueche`, Klasse `e5_klasse` t, Müllauto `muellauto` (aussen, aussen_zu), Schulhof `e9_schulhof`, Schlafzimmertür `e11_flur`. Fahrten neu mit `b_`/`c_` am Dateiende.
 
 ## Ton und Musik
-Klänge zuerst aus `audio/elevenlabs/klang11/klang.json`. Fehlt etwas, sofort der Leitung melden (Name, Länge, wozu). Schon bestellt: `knack` (große Kruste, 3 Größen), `muellauto_laeuft`, `muellpresse`, `r_vorgarten` (Morgen, Vögel), `r_bus` (Innenraum, Motor), `bus_haelt` (Bremse, Druckluft), `bus_tuer`, `motor_aus`, `schnarchen`, `brotdose`, `schmieren`, `kauen_viele`, `streichen`, `telefon_alt`, `schritte_barfuss`.
+Klänge zuerst aus `audio/elevenlabs/klang11/klang.json`. Fehlt etwas, sofort der Leitung melden (Name, Länge, wozu). **Neu da:** `knack` (zwei Fassungen, groß), `r_muellauto`, `muellpresse`, `r_bus`, `bus_tuer`, `luftbremse`, `motor_aus`, `schmieren`, `kauen_viele`, `streichen`, `telefon_alt`, `aufgelegt`, `schritte_barfuss`, `klebeband`, `stempel`, `kirchenglocke`, `r_strasse`. Vögel: `r_garten`. Schnarchen: `schnarchen`.
 | Kap. | Raum | Musik |
 |---|---|---|
-| 01 | Vorgarten früh, Müllauto läuft | `m_schleich`, Z8 Tempo |
+| 01 | `r_garten`, dazu `r_muellauto` | `m_schleich`, Z8 Tempo |
 | 02 | Küche, `r_uhr` | `m_warm`, Z3 aus, Z8 aus |
 | 03 | Klasse | `m_verspielt`, ab Z10 leiser, Z12 aus |
 | 04 | Vorgarten, ab Z6 `r_menge` | `m_verspielt2`, letzte Zeile aus |
