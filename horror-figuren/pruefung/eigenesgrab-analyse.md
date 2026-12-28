@@ -134,3 +134,18 @@ Länge 121,4 s statt 126,5 s. Schreckzeiten 50,88 / 88,60 / 111,90 s. Zeiten in 
 ## Siebte Runde: Regel 57, Untertitel verdecken nichts (28.12.)
 
 Brief 18,2–24,7 s: Oma hält ihn höher, Kamera etwas tiefer gerichtet, Schrift steht darunter. Ebenso Lenas Hand (12,8–15,1 s) und das Funkgerät des Mädchens (42,9–45,5 s). An drei Schnitten blieb der alte Untertitel bis 0,2 s auf einer Hand stehen, er endet jetzt mit dem Schnitt. Ton, Schnitt und Länge gleich.
+
+## Achte Runde: Alis zehn Punkte und sechs Nachbesserungen (28.12.)
+
+| Stelle | Jetzt |
+|---|---|
+| Hände im Sarg, 6,8–10,3 s | ruhig auf dem Bauch, ganz im Bild |
+| Schirm, 18,3–21,6 s und 92,1–93,6 s | Ellbogen seitlich, Ärmel bis zur Faust zu sehen |
+| Brief, 21,7–33,4 s | lesen, zweimal falten, Tasche öffnen, einstecken, glattstreichen |
+| Funkgerät, 39,4–45 s | Haken am Handrücken weg, Zeigefinger bewegt sich leicht |
+| Seile und Schaufel, 61,8–78,5 s | Seile über die Rohre, ganze Schaufelzüge, niemand im Weg |
+| Aufwachen, 78,5–86,3 s | erst der Finger, dann „Ich … ich kann mich bewegen.“ |
+| Weggang, 90,6–93,6 s | Gäste gehen sichtbar |
+| Mädchen geht, 33,4–36,8 s | selbst gefunden: Hose stach durch den Mantelsaum, behoben |
+
+Länge 127,7 s. Schreckzeiten 53,00 / 94,85 / 118,10 s. Ältere Zeiten oben gelten für die alten Längen; `film/eigenesgrab-schnitt.py` gibt es nicht mehr, der Ton entsteht ganz in `film/ton-eigenesgrab.py`.
