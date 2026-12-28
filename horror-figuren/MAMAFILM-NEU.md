@@ -99,3 +99,6 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, Messwerte und Logik-Tabelle: `pruefung/mama-abnahme.md`. Videos: oberster Ordner des Repos, `mama.mp4` und `mama-teil1.mp4` bis `mama-teil4.mp4`. Nichts hochgeladen, nichts eingeplant.
 
 **Endfassung 28.12., 08:00 dt. Zeit:** alle Rückmeldungen des zentralen Chats (A1 bis A8, B9 bis B11, Gurte, Mütze, Polizistenköpfe, Tränen) eingebaut, betroffene Einstellungen neu gerechnet, Prüfer einmal gelaufen, Film und vier Teile neu gebaut.
+
+**Endfassung nach Alis 30 Punkten, 28.12. abends:** 19.224 Bilder, 640,8 s. Teile bei 0 / 176,867 / 338,833 / 514,5 / 640,8 s (2:57, 2:42, 2:56, 2:06). Abnahme: `pruefung/mama-ali-2-abnahme.md`. Fertige Videos liegen im Repo `fertige-videos`, Ordner `horror-stories`.
+Beim Nachrechnen immer etwa zehn Bilder Vorlauf rechnen und wegwerfen: Die ersten ein, zwei Bilder eines Stücks können bei Köpfen und Licht des Wesens falsch sein.

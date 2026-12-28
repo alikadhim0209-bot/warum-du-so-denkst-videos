@@ -1,5 +1,7 @@
 # Abnahme „Mama, warum siehst du so aus?“, neue Fassung (27./28.12.)
 
+> Diese Datei beschreibt die Fassung vor Alis zweiter Durchsicht. Die aktuelle Abnahme steht in `mama-ali-2-abnahme.md`.
+
 Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ heißt: im fertig gerechneten Bild nachgesehen. Der ganze Film wurde alle 10 bis 17 Bilder durchgesehen, die Griffe und Stürze alle 1 bis 7 Bilder. Ton ist gemessen und mit Spracherkennung geprüft, nicht mit Ohren gehört.
 
 ## Die 45 Punkte
