@@ -39,6 +39,6 @@ def bau(x):
 with ThreadPoolExecutor(3) as p: list(p.map(bau, plan))
 open(tmp + '/l.txt', 'w').write('\n'.join(f"file '{k}.mp4'" for k, *_ in plan))
 ton = opt('--ton'); arg = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', tmp + '/l.txt']
-if ton: arg += ['-t', str(plan[-1][2] / FPS), '-i', ton, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k']
+if ton: arg += ['-t', str(plan[-1][2] / FPS), '-i', ton, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '320k']
 subprocess.run(arg + ['-c:v', 'copy', '-movflags', '+faststart', ziel], check=True); shutil.rmtree(tmp)
 n = sonde(ziel)[1]; print('fertig', ziel, n, 'Bilder', 'OK' if n == plan[-1][2] else 'FALSCH, soll %d' % plan[-1][2])
