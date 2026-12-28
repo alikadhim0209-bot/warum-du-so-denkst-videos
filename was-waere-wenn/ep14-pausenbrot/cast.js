@@ -41,7 +41,7 @@ const aermel = sp => { sp.short = sp.aermelhoch ? 1 : undefined; };
 const KLECKS = (c, vorn, i) => { const k = i.sp.klecks || 0; if (!vorn || k < .02) return;
   for (const [l, y, r] of [[16, -152, 12], [31, -140, 6.5], [-24, -146, 7.5]]) { const L = norm(l + i.w); if (Math.abs(L) < 80) fleck(c, Math.sin(L * D) * 132, y, r * (.75 + .25 * k), R.shade(ANSTRICH, (1 - k) * .3), .3 + .65 * k); } // Tupfer im Haar
   if (Math.abs(norm(i.W - -38 + 0)) > 175) return; const g = i.g(156, i.W); c.save(); g.save(); g.globalAlpha = .25 + .7 * k; const f = R.shade(ANSTRICH, (1 - k) * .3);
-  for (const [y, x0, x1, b] of [[66, 96, 122, 7], [75, 92, 125, 8.5], [84, 97, 118, 7]]) { g.beginPath(); g.moveTo(x0, y + 5); g.quadraticCurveTo((x0 + x1) / 2, y - 2, x1, y - 6); g.lineCap = 'round'; g.lineWidth = b; g.strokeStyle = R.col(f); g.stroke(); } g.restore(); c.restore(); };
+  for (const [y, x0, x1, b] of [[54, 100, 125, 6.5], [62, 96, 128, 8], [70, 101, 122, 6.5]]) { g.beginPath(); g.moveTo(x0, y + 5); g.quadraticCurveTo((x0 + x1) / 2, y - 2, x1, y - 6); g.lineCap = 'round'; g.lineWidth = b; g.strokeStyle = R.col(f); g.stroke(); } g.restore(); c.restore(); };
 
 const schlafknoepfe = f => (c, r) => { r.line(c, [[0, -60], [0, 96]], 5, shade(f, -.3)); for (let i = 0; i < 3; i++) r.shape(c, r.ell(11, -34 + i * 42, 6), '#ffffff', { lw: 4, sh: false }); };
 const pyjama = (a, b, o = {}) => ({ ...OHNE, outfit: 'tshirt', pattern: 'stripes', top: a, top2: b, pants: a, badge: schlafknoepfe(a), ...o }), barfuss = s => ({ shoes: s, sole: s, shoeC2: undefined, schuh: FUSS });
