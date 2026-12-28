@@ -158,3 +158,23 @@ Film 5:38,9 (10165 Bilder, 30 je Sekunde), Teil 1 2:49,9 und Teil 2 2:49,0. Die 
 - Am Ohr steht im Profil eine kleine Haarschlaufe ab (2:34 bis 2:41).
 - Beim Loslassen der Haustür hängt Hanas Hand kurz schlaff herab (3:42,5).
 - Unter dem Pulloversaum ist der Schatten an der Hose kurz zackig (0:42).
+
+## Fassung vom 28.12., Vormittag (sechs Punkte des Horror-Chats)
+Vorher und nachher nebeneinander: `pruefung/entweder-vergleich-28-12.jpg`
+
+| Punkt | Ergebnis |
+|---|---|
+| Haut natürlich (Bad, Nacht, Ken) | behoben, Mila bleibt grau, die Räume bleiben nächtlich |
+| 3:00 Durchschein neben Hanas Nase | weg |
+| 4:02 bis 4:17 Mila und Hana | keine Überschneidung mehr (0 gemessen), Mund am Ohr |
+| 2:10 Klinke | Finger sichtbar. Bei 2:10,0 deckt der Ärmel einen Teil der Hand |
+| Kens Hände 0:00, 4:10, 4:24 | Daumen und Nägel sichtbar |
+| 2:09 Weg zur Tür | Mila geht zur Tür und greift die Klinke, ohne Schnitt; Länge und Ton gleich |
+
+| Datei | Bilder | Größe | Lautheit | Spitze |
+|---|---|---|---|---|
+| ganzer Film | 10165 | 77,1 MB | −15,5 LUFS | −1,2 dB |
+| Teil 1 | 5096 | 76,9 MB | −15,8 LUFS | −1,2 dB |
+| Teil 2 | 5069 | 74,8 MB | −15,3 LUFS | −1,1 dB |
+
+Schreckprüfung dreimal bestanden. Teil 1 endet mit Bild 5095, Teil 2 beginnt mit Bild 5096: nichts fehlt, nichts doppelt.
