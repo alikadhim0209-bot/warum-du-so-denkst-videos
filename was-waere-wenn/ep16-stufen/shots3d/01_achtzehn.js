@@ -40,8 +40,8 @@ module.exports = (S, T) => {
   S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); imFlur(k, { emo: 'happy', arms: [[0, 'down'], [.3, 'wave'], [1.4, 'down']] }); });
   // 7b naeher: eine Stufe hoch (aelter), zurueck, dann eine runter (juenger). Die Kreidezahl leuchtet
   S([6, 'Eine'], 'e16_haus_s', { fahrt: 'e16_haus_s_f_flur' }, k => { k.weg([0, .8, 'lin']); k.hand(1.5); const h = k.w('hoch'), r = k.w('runter');
-    if (k.wt < h + 1.05) H.stufe(k, 'du', { treppe: 'haus', vor: [0, 0, -3.0, 0], lauf: [[h - .35, 0], [h, 1], [h + .75, 0]], emo: [[0, 'curious'], [h + .1, 'surprised'], [h + .8, 'happy']] });
-    else H.stufe(k, 'du', { treppe: 'keller', vor: [h + 1.05, 0, -3.32, 0], lauf: [[r + .1, 0], [r + .55, -1]], stil: 'geht', kreide: 0, emo: [[0, 'happy'], [r + .65, 'joy']] });
+    if (k.wt < h + 1.05) H.stufe(k, 'du', { tiefe: -.95, treppe: 'haus', vor: [0, 0, -3.0, 0], lauf: [[h - .35, 0], [h, 1], [h + .75, 0]], emo: [[0, 'curious'], [h + .1, 'surprised'], [h + .8, 'happy']] });
+    else H.stufe(k, 'du', { tiefe: -.95, treppe: 'keller', vor: [h + 1.05, 0, -3.32, 0], lauf: [[r + .1, 0], [r + .55, -1]], stil: 'geht', kreide: 0, emo: [[0, 'happy'], [r + .65, 'joy']] });
     H.zahl(k, 1, r + .55); });
 
   // 8 Alle draengen zur Kellertuer, nur Oma sitzt und strickt
