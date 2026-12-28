@@ -1,6 +1,6 @@
 // Kapitel 09 "bus" (Teil C). Zeiten im Bus: 5:52 Einstieg, 5:58 vor eurem Haus. Je Einstellung: Koerper · Haende · Gesicht und Blick · neu nach 3 s · Geraeusche · 3D-Technik
 module.exports = (S, T) => {
-  const H = require('./_h')(T), C = require('./_teil_c')(T, H), { mix, gl } = H, { clamp, P, shape, ell, rr, poly, line } = T;
+  const H = require('./_h')(T), C = require('./_teil_c')(T, H), { mix, gl } = H, { clamp, P, shape, ell, rr, poly, line } = T, MARKE = require('./_marke')(T, P), TAFEL = { x: -.56, y: 5.75, z: .15, b: 1.2, h: .72 }, PF = [[-1, 2.9, .137, .75, 1], [6.5, 3.3, .137, .6, 2], [.6, 1.15, .009, .9, 3], [-8, 3, .137, .7, 4]];
   // Tempo des Busses ueber das ganze Kapitel: anfahren nach dem Einstieg, Rot, weiter, dann ganz langsam an den Zaun
   const F = C.fahren([[0, 0], [5.5, 0], [8.0, 8.5], [15.0, 8.5], [16.9, 0], [22.0, 0], [23.3, 7.5], [24.5, 3.6], [26.2, 3.2], [28.35, 0], [45, 0]]), FAHR = (k, o) => C.strasse(k, F, o), A = k => F.a(C.tc(k));
   const wiege = k => Math.sin(k.T * 5.1) * .35 * Math.min(1, F.v(C.tc(k)) / 5); // der ganze Koerper schwingt im Fahren leicht mit
@@ -8,13 +8,13 @@ module.exports = (S, T) => {
 
   // 1a  rennt nach links, Oberkoerper vor, barfuss · Faeuste pumpen · Augen weit nach vorn, Mund angespannt · die Haeuser wandern, Laterne streift vorn vorbei · schnelle nackte Schritte, Atem · echte Fahrt 9 m neben der Figur, Kontaktschatten
   S(1, 'e14_bus_l', { fahrt: 'e14_bus_l_lauf' }, k => { k.weg([.0, .43, 'lin']); k.hand(6, 1.6); k.mood('m_spannung'); k.sfx('raum', 0, 1, { was: 'r_strasse' }); k.sfx('hall', 0, 1, { was: 'aussen' }); H.schritte(k, 'schritte_barfuss', .05, k.d, .21, .7); k.sfx('atem', .2, .5);
-    H.du(k, 9, [[0, 7.6, 3.3, .12, 'lin'], [k.d + .1, 7.6 - (k.d + .1) * 3.95, 3.2, .12, 'lin']], { blick: 180, sp: { klecks: .8 }, legs: 'run', arms: 'run', lean: -7, emo: 'determined', look: [-.6, -.1] }); });
+    MARKE.plakat(k, TAFEL); MARKE.vorher(k); H.du(k, 9, [[0, 7.6, 3.3, .12, 'lin'], [k.d + .1, 7.6 - (k.d + .1) * 3.95, 3.2, .12, 'lin']], { blick: 180, sp: { klecks: .8 }, legs: 'run', arms: 'run', lean: -7, emo: 'determined', look: [-.6, -.1] });  MARKE.pfuetzen(k, PF.slice(0, 2)); });
   // 1b  nur die Beine: nackter Fuss platscht in die Pfuetze · - · - · Tropfen fliegen und fallen im Bogen · platsch, Schritt · Wasser spiegelt, Tropfen mit Schwerkraft
   S([1, 'Schlafanzug'], 'e14_bus_l', { fahrt: 'e14_bus_l_fuss' }, k => { k.weg([0, 1, 'lin']); k.hand(4); k.sfx('platsch', .42, .8); k.sfx('schritte_barfuss', .18, .7); k.sfx('schritte_barfuss', .64, .7); const v = 4.0, x0 = .75;
-    H.du(k, 9, [[0, x0, 3.0, .13, 'lin'], [1.2, x0 - 1.2 * v, 3.0, .13, 'lin']], { blick: 180, sp: { klecks: .8 }, legs: 'run', arms: 'run', lean: -7, emo: 'determined' }); k.fx('spritzwasser', { welt: [-.95, 2.95, .13], L: [.42], ri: -1 }); });
+    MARKE.plakat(k, TAFEL); MARKE.vorher(k); H.du(k, 9, [[0, x0, 3.0, .13, 'lin'], [1.2, x0 - 1.2 * v, 3.0, .13, 'lin']], { blick: 180, sp: { klecks: .8 }, legs: 'run', arms: 'run', lean: -7, emo: 'determined' }); MARKE.pfuetzen(k, PF.slice(0, 1), { ring: [-.95, 2.95, .42] }); k.fx('spritzwasser', { welt: [-.95, 2.95, .13], L: [.42], ri: -1 }); });
   // 1c  DU von hinten, schon klein, vorne steht der Bus mit offener Tuer · Arme hoch zum Zeichen · - · Blinker geht an · Schritte leiser, Motor im Stand · Bus als ganzes Modell mit Licht innen
   S([1, 'drei'], 'e14_bus_h', { fahrt: 'e14_bus_h_kommt' }, k => { k.weg([0, .8, 'lin']); k.hand(5, 1.4); H.schritte(k, 'schritte_barfuss', .05, k.d, .21, .55); 
-    H.du(k, 9, [[0, 7.2, 3.4, .12, 'lin'], [1.3, 2.2, 2.9, .12, 'lin']], { blick: 184, sp: { klecks: .8 }, legs: 'run', arms: k.t < .3 ? 'run' : { L: [.3, .45 + .25 * Math.sin(k.t * 15), 'fist', 0, 'front'], R: [1.15 + .12 * Math.sin(k.t * 17), -.55, 'open'] }, lean: 4 }); });
+    MARKE.vorher(k); H.du(k, 9, [[0, 7.2, 3.4, .12, 'lin'], [1.3, 2.2, 2.9, .12, 'lin']], { blick: 184, sp: { klecks: .8 }, legs: 'run', arms: k.t < .3 ? 'run' : { L: [.3, .45 + .25 * Math.sin(k.t * 15), 'fist', 0, 'front'], R: [1.15 + .12 * Math.sin(k.t * 17), -.55, 'open'] }, lean: 4 });  MARKE.pfuetzen(k, PF); });
   // 1d  - · - · Uhr im Bus: 5:52, der Sekundenzeiger laeuft · Schild links angeschnitten · tick, Motor brummt · Glas, Rillen im Kunststoff
   S([1, 'acht'], 'e14_bus_f', { fahrt: 'e14_bus_f_uhr' }, k => { k.weg([.2, .9, 'lin']); k.hand(3); FAHR(k, { s0: 40 }); C.busuhr(k, 5, 52, 4, { lauf: 1 }); C.tick(k, .5); k.sfx('raum', 0, 1, { was: 'r_bus' }); k.sfx('hall', 0, 1, { was: 'trocken' }); });
   // 1e  Anlauf, beide Fuesse weg vom Gehweg, landet in der Tuer, Knie beugen · greift die Tuerstange · Augen zu vor Anstrengung, dann auf · die Tuer schliesst sich (Zischen) · Absprung, Landung, bus_tuer · Sprung mit echter Schwerkraft
