@@ -110,6 +110,10 @@ ZF = {k: (float(N_(az(z))), float(N_(az(z))) + (z['b'] - z['a'] if not any(z['a'
 h = st.mean(1)[::48]**2; n5 = np.hanning(121); h = np.sqrt(np.convolve(h, n5/n5.sum(), 'same')); duck = 1 - np.clip(h/.055, 0, 1); duck = np.interp(np.arange(N), np.arange(len(duck))*48, duck).astype(F4)[:, None]
 # ---------------------------------------------------------------- Geraeusche
 def G(t, x, g, pan=0, nass=1, ort=None): leg(fx, t, x, g, pan, ort or wo(max(0, t)), nass)
+def schritt(t, boden, g, pan=0, hi=5000, nass=.8, tempo=1.):
+    L = sorte(boden); i = _l[boden] = (_l.get(boden, -1) + 1 + (len(L) > 6 and _l.get(boden, 0) % 3 == 1)) % len(L); x = L[i]; tp = tempo*(1 + .04*((i*7) % 5 - 2)); x = np.interp(np.arange(0, len(x) - 1, tp), np.arange(len(x)), x); TR(t, filt(x, 60, hi), g*(1 + .1*((i*3) % 4 - 1.5)), pan, nass)
+import glob, importlib; from schritte import einzeln, anschlag, treffer
+def TR(t, x, g, pan=0, nass=1, ort=None): leg(fx, nach(t, -anschlag(x)), np.asarray(x, F4), g, pan, ort or wo(t), nass)   # der hoerbare Anschlag liegt genau auf t
 def schlag(f=44, d=1.4, hart=.3): return .75*K('schlag_tief', 0, d*f/42, hi=300 + 5000*hart, ein=.001, aus=min(.5, d*.4), tempo=f/42)
 def laut_w(t, name, g, von=0, d=None, tempo=1, hi=6000, pan=0, nass=1, aus=.5):   # Laute des Wesens (ElevenLabs), tiefer gelegt
     G(t, K(name, von, None if d is None else von + d*tempo, 70, hi, ein=.03, aus=aus, tempo=tempo), g, pan, nass)
@@ -165,7 +169,7 @@ for a, von, g in ((-.4, .1, .05), (3.4, 2.9, .04), (6.6, 4.8, .045)): G(e('herz'
 for n, t in enumerate(alle('schritte_treppe_runter')): G(t, K('schritte_treppe', *((4.2, 4.6), (5.0, 5.4), (6.2, 6.7), (12.5, 12.95))[n % 4], hi=700, aus=.15), .20 - .02*n, -.2, 1.5, 'haus')
 G(e('haustuer_auf'), K('tuer_knarrt', 2.5, 4.4, hi=900, aus=.4), .22, -.2, 1.5, 'haus'); G(e('haustuer_auf', 0, 1.5), K('tuer_zu', hi=700), .16, -.2, 1.5, 'haus')
 schwelle(e('hals'), e('hals', 1), K('turm_eisen_knarrt', 0, 2.4, 120, 1800, tempo=.8, aus=.3), .13, 0); G(e('hals', 0, .1), K('stoff', .8, 2.4, tempo=.9), .20); schwelle(e('maul2'), e('maul2', 1), K('tuer_knarrt', .3, 4, 200, 2400, tempo=.66, aus=.4), .26); laut_w(139.4, 'monster-zombie_ruhig', .24, tempo=.78, d=3.4)
-for n, t in enumerate((137.5, 137.95, 138.3, 138.75, 139.1, 139.5)): G(t, K('knochen_brechen_%d' % (n % 2 + 1), .05 + .35*(n % 3), .40 + .35*(n % 3), 150, 4200, aus=.15), .13, .1)
+for n, t in enumerate((136.2, 136.55, 136.85, 137.15, 137.5, 137.95, 138.3, 138.75, 139.1, 139.5)): G(t, K('knochen_brechen_%d' % (n % 2 + 1), .05 + .35*(n % 3), .40 + .35*(n % 3), 150, 4200, aus=.15), .13, .1)
 G(141.3, K('schreck_schlag_1', .0, 2.2, aus=1.4), .20); G(141.3, K('schrei_verzerrt_2', 0, 1.6, 200, 4000, tempo=.8, aus=.8), .13)
 G(e('raus'), K('schrei_verzerrt_1', 0, 2.0, aus=.6), .30); G(e('raus'), K('geigen_reissen_2', 0, 1.8, aus=.7), .22); G(e('raus', 0, .15), K('stoff', 0, 1.2), .14); G(e('raus', 0, .5), K('koerper_faellt_1'), .22)
 G(e('schrank_knall'), K('tuer_knallt', tempo=1.12), .60); G(e('schrank_knall'), schlag(58, .9, .3), .26)
@@ -191,8 +195,9 @@ G(e('fenster_auf', 0, -.1), K('fenster_auf', 1.0, 2.0, aus=.25), .24, .1); G(e('
 so, s1_ = alle('schreien_oben')
 for a, i, tp, d, g in ((0, 1, 1.18, 1.5, .085), (2.0, 0, 1.0, 2.6, .095), (5.2, 1, .92, 3.0, .085)): bruell(so + a, i, g, 900, tp, min(d, s1_ - so - a), -.2, 2.4)
 for a in (0, 1.05, 2.0): G(e('schreien_oben', 0, 5.0 + a), K('schaufel_erde_2' if a else 'stoff', 0, .8, hi=2400, aus=.3), .08)
-for n, t in enumerate(alle('tippen')): G(t, K('lichtschalter_2' if n % 2 else 'lichtschalter_4', 0, .1, 900, 5000, tempo=1.7), .05, .1, .2)
-schwelle(e('klingelt'), e('klingelt', 1), K('freiton_1', .2, 2.2, 350, 3100, aus=.05), .06, .12, .3); G(e('abgehoben'), K('hoerer_ab', 0, .3, 350, 3100), .06, .12, .3)
+for n, t in enumerate(alle('tippen')): TR(t, K('taste_rekorder_1' if n % 2 else 'alltag-klick_trocken', 0, .3, 700, 6000), .15, .1, .2)
+G(196.30, K('stoff', .8, 1.1, 1200, 6000, ein=.05, aus=.15), .05, .1, .2); TR(196.84, K('alltag-klick_trocken', 0, .3, 700, 6000), .13, .1, .2); TR(I('RUFEN', .26), K('alltag-klick_trocken', 0, .3, 600, 6000), .16, .1, .2)   # Wischen, Telefon, gruener Hoerer
+schwelle(I('RUFEN', .38), e('klingelt', 1), K('freiton_1', .2, 2.2, 350, 3100, aus=.05), .06, .12, .3); G(e('abgehoben'), K('hoerer_ab', 0, .3, 350, 3100), .06, .12, .3)
 # Das Doppelwesen kommt
 bruell(e('bruellen'), 0, .40, 2400, .80, 3.8, 0, 2.2)   # erst gut 1,5 s allein, dann leiser unter dem Satz
 for n, t in enumerate(alle('poltern')): G(t, K('koerper_faellt_%d' % (1, 2, 4)[n % 3], hi=700), .30 + .05*n, 0, 1.8); G(t, schlag(48 + 3*(n % 2), .5, .05), .18 + .03*n)
@@ -250,7 +255,6 @@ G(e('umarmt'), K('stoff', 0, 1.8), .13, 0, .4)
 bruell(e('kommt', 1, -1.7), 1, .22, 4200, .86, 1.9)
 for n, t in enumerate(alle('schuesse_bruecke') + alle('schuesse3') + alle('schuesse4')): schuss(t, .30, 3200, -.35 + .2*(n % 4), 1.6)
 # ================================================================ Neu: jeder Bodenkontakt aus dem Bild (kontakte.json aus film/mama-spuren.js + mama-kontakte.py)
-import glob, importlib; from schritte import einzeln, anschlag, treffer
 KON = json.load(open(B + '/kontakte.json')); _s = {}; _l = {}
 MUSTER = {'holz': ['schritt_holz_*', 'schritte_holz'], 'stein': ['schritt_stein_*', 'schritte_flur', 'alltag-schritte_stein*'], 'kies': ['schritt_kies_1', 'schritt_kies_3'], 'gras': ['alltag-schritte_gras'], 'treppe': ['schritte_treppe', 'alltag-schritte_treppe*'], 'metall': ['turm_schritt_eisen']}
 def sorte(n):
@@ -265,9 +269,6 @@ def sorte(n):
             for k in (1, 2, 3, 4): x = K('schritt_kies_%d' % k, 0, .35, 60, 1500, aus=.12); L.append(x)
         assert len(L) >= 3, n; _s[n] = [x/np.abs(x).max() for x in L]
     return _s[n]
-def TR(t, x, g, pan=0, nass=1, ort=None): leg(fx, nach(t, -anschlag(x)), np.asarray(x, F4), g, pan, ort or wo(t), nass)   # der hoerbare Anschlag liegt genau auf t
-def schritt(t, boden, g, pan=0, hi=5000, nass=.8, tempo=1.):
-    L = sorte(boden); i = _l[boden] = (_l.get(boden, -1) + 1 + (len(L) > 6 and _l.get(boden, 0) % 3 == 1)) % len(L); x = L[i]; tp = tempo*(1 + .04*((i*7) % 5 - 2)); x = np.interp(np.arange(0, len(x) - 1, tp), np.arange(len(x)), x); TR(t, filt(x, 60, hi), g*(1 + .1*((i*3) % 4 - 1.5)), pan, nass)
 def boden_von(sz, wer, T):
     z, n = altz(T)
     if sz in ('HAUSTUER', 'DOPPEL') and z < 217.6: return 'holz'
@@ -321,9 +322,10 @@ for l in (.45, .85, 1.12): schritt(I('SEITLICH', l), 'holz', .11, .15)
 for l in (2.65, 3.1, 3.55, 4.6): schritt(I('SEITLICH', l), 'holz', .11, -.15)
 laut_w(I('SEITLICH', .3), 'monster-zombie_ruhig_2', .20, tempo=.88, d=2.2); laut_w(I('SEITLICH', 2.75), 'monster-zombie_ruhig', .19, tempo=.80, d=2.0); G(I('SEITLICH', 2.72), K('knochen_brechen_1', .05, .4, 200, 4500, aus=.12), .10, -.1)
 # Sprung aus dem Fenster: Stoff, Luft, Aufprall, das Bein bricht
-G(I('SPRUNG', .62), K('stoff', .8, 1.5), .13); G(I('SPRUNG', 1.02), K('stoff', 0, .8, tempo=1.2), .16); G(I('SPRUNG', 1.08), K('wind', 6, 7.0, 150, 2600, ein=.12, aus=.10, tempo=1.1), .24); G(I('SPRUNG', 1.1), K('erschrecken_2', 0, .7, 200, 5000), .10, 0, .3)
-TR(I('SPRUNG', 1.93), K('koerper_faellt_1'), .70, 0, .8); G(I('SPRUNG', 1.93), schlag(54, .8, .2), .36); schritt(I('SPRUNG', 1.93), 'gras', .30); TR(I('SPRUNG', 1.97), K('knochen_brechen_1', .05, .5, 200, 5200, aus=.15), .26, .1); TR(I('SPRUNG', 2.12), K('koerper_faellt_4', 0, .6, hi=2600), .34)
-G(e('bein', 0, .05), K('knochen_brechen_2', .05, .45, 200, 4200, aus=.15), .14, 0, .3); G(e('bein', 0, .2), K('alltag-naht_reissen', 0, .7, hi=5000), .10, .1, .3)
+G(186.10, K('stoff', .8, 1.5), .13); G(186.42, K('stoff', 0, .8, tempo=1.2), .16); G(186.44, K('wind', 6, 7.0, 150, 2600, ein=.12, aus=.10, tempo=1.7), .24); G(186.46, K('erschrecken_2', 0, .7, 200, 5000), .10, 0, .3)
+TR(I('SPRUNG', .18), K('koerper_faellt_1'), .70, 0, .8); G(I('SPRUNG', .18), schlag(54, .8, .2), .36); schritt(I('SPRUNG', .18), 'gras', .30)
+TR(I('SPRUNG', .45), K('knochen_brechen_1', .05, .5, 200, 5200, aus=.15), .52, .1, .4); TR(I('SPRUNG', .47), K('knochen_brechen_2', .05, .45, 300, 6500, aus=.15), .38, .05, .4); G(I('SPRUNG', .45), schlag(66, .5, .1), .20); TR(I('SPRUNG', .72), K('koerper_faellt_4', 0, .6, hi=2600), .34)
+G(e('bein', 0, .2), K('stoff', 0, .7, hi=3500), .09, .1, .3)
 # Haustuer: drei schwere Schlaege, Glas bekommt Risse, Holz splittert, kurz Ruhe
 for i, l in enumerate((.25, .95, 1.60)): TR(I('TUER_BRICHT', l), K('tuer_knallt', hi=2600), .42 + .08*i, .1, 1.8); TR(I('TUER_BRICHT', l), K('effekt-holz_treffer', hi=4200), .30 + .06*i, .1, 1.4); G(I('TUER_BRICHT', l), schlag(44, 1.0, .2), .34 + .05*i); G(I('TUER_BRICHT', l + .03), K('klinke_ruettelt', .3*i, .3*i + .4, 300, 5000, aus=.1), .16, .1)
 for l, g in ((.98, .10), (1.63, .18)): G(I('TUER_BRICHT', l), K('glas_zerbricht_2', 0, .45, 900, 7000, aus=.2), g, .15)
@@ -335,13 +337,14 @@ for t_, g_, p_ in ((215.70, .07, .15), (215.98, .05, -.1)): G(t_, K('alltag-schl
 def autotuer_auf(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', .70, 1.35, hi=hi, aus=.12), g, pan, nass); G(nach(t, .16), K('autotuer', 1.35, 2.6, 150, hi, ein=.05, aus=.3), g*1.6, pan, nass)
 def autotuer_zu(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', 3.80, 5.0, hi=hi, aus=.3), g, pan, nass); G(t, schlag(62, .4, .1), g*.4, pan, nass)
 # Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
-for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.65, .09, .3), (1.05, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
+for l, g, p_ in ((.12, .10, -.2), (.42, .10, .3), (.78, .11, -.25), (1.02, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
+TR(I('AUSSTIEG', 1.12), K('klinke_1', 0, .35, 500, 6000), .10, .15, .4); TR(240.10, K('klinke_1', 0, .35, 300, 3500), .08, .1, .4); TR(265.90, K('klinke_1', 0, .35, 500, 6000), .11, .15, .3)   # Dienstwaffe heraus, weg, heraus
 autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
 for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.95, .12, .25), (2.45, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
 autotuer_zu(I('ABFAHRT', 2.49), .50, -.2, nass=.6); autotuer_zu(I('ABFAHRT', 3.14), .44, .25, nass=.6); G(I('ABFAHRT', 3.28), K('taxi_gurt_klickt', .20, .47, aus=.04), .13, -.2, .3); G(I('ABFAHRT', 3.46), K('taxi_gurt_klickt', .20, .47, aus=.04), .11, .2, .3)
 G(I('ABFAHRT', 3.62), K('reifen', 3.0, 4.1, hi=2600, ein=.05, aus=.3), .20); G(I('ABFAHRT', 3.7), K('stoff', 0, 1.4), .09); flaeche(I('ABFAHRT', .2), I('ABFAHRT', 6.4), 'regen_fenster', .012, 350, 3200, 5, .8, 1.2)
-autotuer_auf(I('AUSSTIEG', .24), .30, .15); autotuer_auf(I('AUSSTIEG', .38), .22, -.15); G(I('AUSSTIEG', .9), K('stoff', 0, 1.2), .08, .1); G(I('AUSSTIEG', 2.35), K('gurt_1', 0, .4), .08, .1)
-for l, p_ in ((1.21, .15), (2.27, .15), (1.33, -.15), (2.39, -.15)): schritt(I('AUSSTIEG', l), 'kies', .14, p_)
+autotuer_auf(I('AUSSTIEG', .21), .32, .15); autotuer_auf(I('AUSSTIEG', .30), .24, -.15); G(I('AUSSTIEG', .5), K('stoff', 0, .9, tempo=1.3), .09, .1); G(I('AUSSTIEG', 1.05), K('gurt_1', 0, .4), .08, .1)
+for l, p_ in ((.71, .15), (1.33, .15), (.78, -.15), (1.41, -.15)): schritt(I('AUSSTIEG', l), 'kies', .14, p_)
 # Gurte der Polizisten gehen auf und rollen sich ein; oben im Wagen reisst der Gurt des Fahrers
 for t_, p_ in ((231.0, .12), (231.12, -.12)): G(t_, K('taxi_gurt_klickt', .20, .47, aus=.04), .10, p_, .5); G(nach(t_, .12), K('taxi_gurt_zieht', .1, .5, aus=.1, tempo=1.3), .05, p_, .4)
 TR(275.92, K('alltag-naht_reissen', 0, .6, hi=6000, aus=.12), .34, .25); G(275.90, K('taxi_gurt_klickt', .38, .5, aus=.05), .20, .2, .3)
@@ -350,6 +353,7 @@ G(I('GURT', .20), K('stoff', 0, .7), .10, -.2); G(I('GURT', .72), K('taxi_gurt_z
 # Seitenfenster: drei Hiebe, dann zerrt es ihn hinaus
 for i, l in enumerate((.62, 1.12, 1.62)): TR(I('FENSTER_BRUCH', l), K('effekt-einschlag' if i == 2 else 'effekt-treffer', 0, 1.0, hi=5000, aus=.3), .40 + .08*i, .35, .8); TR(I('FENSTER_BRUCH', l), K('blech', .95, 1.5, hi=4000, aus=.2), .24, .35); G(I('FENSTER_BRUCH', l), schlag(52, .7, .2), .28, .2); G(I('FENSTER_BRUCH', l + .01), K('glas_zerbricht_%d' % (2, 3, 1)[i], 0, (.4, .5, 2.2)[i], (900, 700, 0)[i] or None, aus=.2), (.14, .20, .52)[i], .35)
 bruell(I('FENSTER_BRUCH', 1.70), 0, .30, 5200, .92, 2.0, .3); G(I('FENSTER_BRUCH', 2.35), K('koerper_faellt_2', 0, .6, hi=3000), .30, .3); G(I('FENSTER_BRUCH', 2.4), K('stoff', 0, 1.6, tempo=1.1), .18, .3); G(I('FENSTER_BRUCH', 2.6), K('gurt_2', 0, .8, hi=5000), .14, .2); G(I('FENSTER_BRUCH', 3.0), K('glas_zerbricht_4', .3, 1.2, 900, 7000, aus=.4), .10, .3)
+G(I('FENSTER_BRUCH', 2.22), K('mann_schreit_1', .25, 4.9, 120, 9000, aus=.5), .46, .3, .8)   # Todesangst: es packt den Beifahrer
 flaeche(I('FENSTER_BRUCH', 1.62), 288.4, 'wind', .030, 200, 2600, 5, .15, 1.0, .25)   # Fahrtwind durch das offene Fenster
 G(275.6, K('blech', 5.55, 7.1, hi=4200, aus=.4, tempo=.95), .26, .35); G(275.7, K('stoff', 0, 1.5, tempo=1.05), .20, .3); G(276.5, K('knochen_brechen_2', .05, .5, 200, 4000, aus=.15), .14, .35); bruell(276.4, 1, .20, 3800, .85, 2.0, .35)
 TR(277.75, K('koerper_faellt_1', hi=1500), .44, .2); G(277.75, K('blech', .95, 1.6, hi=2400, aus=.3), .34, .2); G(278.1, K('effekt-wind', 2, 3.6, 150, 1500, ein=.1, aus=.6), .14, .3)
@@ -366,6 +370,7 @@ for t, g in ((371.0, .10), (372.6, .14), (374.3, .11)): G(t, K('stoff', 0, 1.3),
 for l, g in ((.95, .10), (1.75, .12), (2.35, .11)): G(I('BEIN_REIN', l - .15), K('stoff', .4, 1.2), g); TR(I('BEIN_REIN', l + .25), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.2)
 G(I('BEIN_REIN', 1.0), K('atem_frau', 1.5, 2.6, 300, 4500, tempo=1.2), .08, 0, .2); G(I('BEIN_REIN', 3.35), K('autotuer', 1.5, 2.3, 150, 5000, ein=.1, aus=.1), .22, -.2); autotuer_zu(I('BEIN_REIN', 4.05), .52, -.2, nass=.6); TR(I('BEIN_REIN', 4.98), K('lichtschalter_1', 0, .4), .22, .2); G(I('BEIN_REIN', 5.05), schlag(70, .3, .1), .08, .1)
 # Auf dem Ruecksitz faellt es ueber den Polizisten her
+G(381.45, K('mann_kampf_schrei_1', .1, 2.6, 150, 7000, aus=.15), .62, .2, .6); G(383.05, K('mann_kampf_schrei_1', 2.72, 4.9, 120, 7000, aus=.5), .46, .2, .6)   # er wehrt sich, schreit, verstummt
 G(381.80, K('effekt-hieb_schnell', 0, .9, hi=2400), .16, .2); TR(382.42, K('koerper_faellt_1', hi=1500), .38, .2); TR(382.95, K('koerper_faellt_2', hi=1200), .30, .2); bruell(382.3, 1, .18, 1800, .95, 2.4, .2)
 for n, t in enumerate((383.2, 383.65, 384.1, 384.5)): TR(t, K('effekt-hieb_schwer', 0, .5, hi=1500), .18 - .02*n, .2); G(t + .05, K('biss_knacken_%d' % (n % 4 + 1), 0, .35, 200, 1700, aus=.12), .13, .2)
 for t, nm in ((391.75, 'taste_rekorder_1'), (392.05, 'alltag-klick_trocken'), (407.95, 'taste_rekorder_1')): G(t, K(nm, 0, .3, 400, 5000), .14, .2, .3)
