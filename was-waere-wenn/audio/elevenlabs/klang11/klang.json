@@ -838,5 +838,23 @@
   "dateien": [
    "schnarchen.mp3"
   ]
+ },
+ "waehlscheibe": {
+  "art": "k",
+  "dateien": [
+   "waehlscheibe.mp3"
+  ]
+ },
+ "birnen_klirren": {
+  "art": "k",
+  "dateien": [
+   "birnen_klirren.mp3"
+  ]
+ },
+ "teig_hart": {
+  "art": "k",
+  "dateien": [
+   "teig_hart.mp3"
+  ]
  }
 }
