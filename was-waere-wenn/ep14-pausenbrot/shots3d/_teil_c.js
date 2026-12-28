@@ -19,6 +19,7 @@ module.exports = (T, H) => {
   // ---------- Uhr ----------
   C.busuhr = (k, h, m, s = 0, o = {}) => { const [bx, by, bz] = o.bus || [0, 0, 0], kue = o.kueche, M = kue ? [1.27, 2.43, 2.42] : [bx - 5.208, by + .42, bz + 2.5], r = kue ? .10 : .092, t = o.lauf ? k.t * (o.tempo || 1) : 0, S0 = s + t, tick = Math.floor(S0) + gl(((S0 % 1) + 1) % 1 * 7), mm = m + (o.springt ? 0 : S0 / 60), hh = h % 12 + mm / 60, W = (a, l) => { const w = a * D, p = kue ? k.p3(M[0] + Math.sin(w) * l * r, M[1], M[2] + Math.cos(w) * l * r) : k.p3(M[0], M[1] + Math.sin(w) * l * r, M[2] + Math.cos(w) * l * r); return [p.x, p.y]; }, p = k.p3(...M); if (p.z < .1) return; const e = p.ppm * r / 100;
     k.draw(c => { c.lineCap = 'round'; line(c, [W(hh * 30, -.12), W(hh * 30, .52)], 13 * e); line(c, [W(mm * 6, -.14), W(mm * 6, .80)], 8.5 * e); if (o.sek !== 0) line(c, [W(tick * 6, -.22), W(tick * 6, .84)], 3.8 * e, '#d23b2f'); const q = W(0, 0); shape(c, ell(q[0], q[1], 7 * e, 7 * e), '#d23b2f', { lw: 3 * e, sh: false }); }); };
+  C.tick = (k, vol = .5, von = 0) => { for (let t = von; t < k.d - .1; t += 1) k.sfx('tick', t, vol); };
   // ---------- Leute im Bus ----------
   const O = (o, p) => { const b = o.bus || [0, 0, 0]; return [p[0] + b[0], p[1] + b[1], p[2] + (b[2] || 0)]; };
   C.LENK = [[-4.86, -.40, 1.21], [-4.86, -.84, 1.21]];

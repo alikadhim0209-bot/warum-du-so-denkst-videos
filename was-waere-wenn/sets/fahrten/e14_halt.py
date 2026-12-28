@@ -13,7 +13,7 @@ _g = bb.gruppen
 if ANSICHT == 'os':
     for n, k in (('flanke', 'pa'), ('innen', 'pi')):      # genau die Kamera der freigestellten Busbilder, 14 m Anfahrt
         (x, y, z), (a, b, c), l = VOR[k]
-        _F(n, *[((x + d, y, z), (a + d, b, c), l) for d in (14, 10.5, 7.5, 4.8, 2.4, 1.0, 0)], flicken=12)
+        _F(n, *[((x + d, y, z), (a + d, b, c), l) for d in (14, 12, 10, 8, 6, 4, 2, 0)], flicken=12)
 else:
     _li, _heck, _fr, _ka, _re, _st, _fa, _rd, _ks, _da = [_g(q) for q in ('links', 'heck', 'front', 'kabine', 'rechts', 'stangen', 'frontaussen', 'raeder', 'kasse', 'dach')]
     _du, _pa, _be = P(DU, .65, 3.58, .44), P(PAPA, .57, 2.38, .44, 'sitz'), P(BECK, 2.0, 3.55, .44, 'sitz')
@@ -26,7 +26,7 @@ else:
     # papav: Papa schraeg von vorn, er schaut auf die Strasse
     _F('papav', *zug((-.62, 4.15, 1.76), (.5, 2.38, 1.68), (-.42, 3.95, 1.74), (.5, 2.38, 1.70), 32, 3), puppen=[_pa], ohne=_re + _fr + _fa + _rd + _ks)
     # ueber: ueber Papas Schulter auf DU
-    _F('ueber', *zug((2.15, .75, 1.98), (.80, 3.4, 1.50), (1.98, 1.0, 1.94), (.80, 3.4, 1.51), 30, 3), puppen=[_du, _pa], ohne=_li + _ka + _rd + _st + _da)
+    _F('ueber', *zug((2.35, .55, 1.98), (1.45, 3.4, 1.52), (2.20, .8, 1.94), (1.45, 3.4, 1.53), 25, 3), puppen=[_du, _pa], ohne=_li + _ka + _rd + _st + _da)
     # schicht: draussen am Spalt entlang: Haus, Brot, Zaun, Bus
     _F('schicht', *zug((-1.38, 4.86, 1.72), (3.0, 4.70, 1.95), (-.72, 4.80, 1.66), (3.0, 4.66, 2.05), 25, 4))
     # hocke: Papa hockt vor DU, Profil, dahinter Tuer und Garten
@@ -41,9 +41,9 @@ else:
     # ende: aus dem Gang auf die beiden, die Uhr darueber
     _F('ende', *zug((3.2, 3.02, 1.72), (-.3, 3.3, 1.95), (2.7, 3.05, 1.72), (-.3, 3.32, 1.98), 27, 3), puppen=[P(DU, .5, 3.55, .44), P((1.45, '#8fc4e8'), 1.2, 3.4, .44)], ohne=_st)
     # schuppen: von draussen durchs Fenster auf Papas Gesicht ueber DUs Schulter
-    _F('schuppen', *zug((1.48, 5.55, 1.62), (1.25, 3.5, 1.40), (1.42, 5.2, 1.60), (1.27, 3.5, 1.42), 33, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.55, 3.36, .44)], ohne=_re + _rd)
+    _F('schuppen', *zug((1.48, 5.55, 1.62), (1.25, 3.5, 1.40), (1.42, 5.2, 1.60), (1.27, 3.5, 1.42), 33, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.55, 3.36, .44)], ohne=_re + _rd + _st + _g('windfang'))
     # schluss: die beiden von der Seite, links oben die Uhr
-    _F('schluss', *zug((3.0, .75, 1.72), (.55, 3.4, 1.75), (2.6, 1.15, 1.70), (.55, 3.4, 1.80), 26, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.5, 3.36, .44)], ohne=_li + _st + _rd)
+    _F('schluss', *zug((3.0, .75, 1.72), (.55, 3.4, 1.75), (2.6, 1.15, 1.70), (.55, 3.4, 1.80), 26, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.5, 3.36, .44)], ohne=_li + _st + _rd + _g('sitzvorn'))
     # raus: DUs Blick durch die Tuer auf das Haus
     _F('raus', *zug((.98, 2.6, 1.72), (.25, 9.5, 1.85), (.66, 3.75, 1.66), (.12, 9.5, 1.72), 27, 4), ohne=_ks + _ka + _st)
     # abdruck: eingedrueckter Rasen, Zettel
@@ -51,6 +51,6 @@ else:
     # matte: vom Tor zur Fussmatte
     _F('matte', ((.25, 5.0, 1.45), (0, 9.1, .75), 29), ((.22, 6.1, 1.22), (0, 9.08, .55), 31), ((.19, 7.1, .95), (.01, 9.06, .38), 33), ((.16, 7.9, .72), (.04, 9.05, .24), 37), ((.14, 8.32, .58), (.05, 9.05, .20), 42))
     # spalt: ganz nah, wo die Kruste fast das Dach beruehrt
-    _F('spalt', *zug((-1.35, 5.0, 2.45), (1.9, 4.5, 2.95), (-.75, 4.85, 2.6), (1.9, 4.42, 3.0), 33, 3))
+    _F('spalt', *zug((-.50, 4.62, 2.42), (2.4, 4.44, 3.05), (.05, 4.58, 2.52), (2.4, 4.44, 3.10), 30, 3))
     # hand: Papas Hand am Schluessel
     _F('hand', *zug((.85, 3.35, 1.86), (-.02, 2.38, 1.26), (.78, 3.2, 1.80), (-.02, 2.38, 1.26), 34, 2), puppen=[_pa], ohne=_ks + _st)

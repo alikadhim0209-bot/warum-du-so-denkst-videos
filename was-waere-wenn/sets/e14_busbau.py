@@ -315,7 +315,8 @@ def innenleben():
             for s in (-1, 1):
                 _k(x - .6, x + .6, s * .86, s * 1.18, BODEN_Z, BODEN_Z + .66, mat('#8793a0', .75, noise=.08, noise_scale=20), .07)
         for i, x in enumerate((-3.1, -2.3, -1.5, 1.6, 2.4, 3.2)):
-            sitzreihe(x, -1, i * 3)
+            with grp('sitzvorn' if i < 2 else 'sitzhinten'):
+                sitzreihe(x, -1, i * 3)
         for i, x in enumerate((-2.9, -2.1, -1.3, 1.6, 2.4, 3.2)):
             sitzreihe(x, 1, 100 + i * 3)
         for i in range(5):
