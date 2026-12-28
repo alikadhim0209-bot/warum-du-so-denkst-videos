@@ -56,7 +56,7 @@ function misch(a, b, k) { // a -> b
   if (!a || k >= .999) return b; if (k <= .001) return a; const q = (u, v) => u.map((x, i) => Array.isArray(x) ? q(x, v[i]) : lerp(x, v[i], k)), n = k < .5 ? a : b, r = { ord: n.ord, weg: n.weg, fest: n.fest }; for (const f of FL) r[f] = q(a[f], b[f]); r.P = q(a.P, b.P); return r; }
 // Zeichnet die genannten Teile einer Haltung. haut = Farbe, stumpf = Handgelenk mitzeichnen (Hand ist gegen den Arm geknickt)
 function teile(c, h, welche, haut, gelenk) {
-  const o = [...h.ord].filter(f => welche.includes(f)); if (!o.length) return; const S = R1.Look.strich, hc = col(haut), duenn = col(shade(haut, -.48)); c.lineCap = c.lineJoin = 'round';
+  const o = [...h.ord].filter(f => welche.includes(f)); if (!o.length) return; const S = R1.Look.strich, hc = col(haut), fi = R1.Look.fingerInk, duenn = fi ? col(INK) : col(shade(haut, -.48)), ring = fi ? Math.min(4.6, 9 * S) : 4.6; /* fingerInk (ab Folge 14, setzt cast.js): Fingerlinien in Umrissfarbe, in Nahaufnahmen so duenn wie der Umriss */ c.lineCap = c.lineJoin = 'round';
   const weg = f => { const [a, b, e] = h[f]; c.beginPath(); c.moveTo(a[0], a[1]); const m = [lerp(a[0], b[0], .62), lerp(a[1], b[1], .62)], n = [lerp(b[0], e[0], .38), lerp(b[1], e[1], .38)]; c.lineTo(m[0], m[1]); c.quadraticCurveTo(b[0], b[1], n[0], n[1]); c.lineTo(e[0], e[1]); };
   const teller = () => { const [x, y, a, b] = h.P; c.beginPath(); c.roundRect(x - a, y - b, 2 * a, 2 * b, [a * .72, a * .72, a * .8, a * .62]); };
   const arm = w => { c.beginPath(); c.moveTo(0, -20); c.lineTo(h.P[0], h.P[1] - 4); c.lineWidth = w; c.stroke(); };
@@ -68,7 +68,7 @@ function teile(c, h, welche, haut, gelenk) {
     if (f === 'P') { if (i && o.slice(0, i).includes('D') && !h.weg.includes('D')) { teller(); c.strokeStyle = duenn; c.lineWidth = 3; } if (gelenk) { c.strokeStyle = hc; arm(30); } teller(); c.fillStyle = hc; c.fill(); c.save(); teller(); c.clip(); c.beginPath(); c.ellipse(h.P[0] - h.P[2] * .15, h.P[1] - h.P[3] * .62, h.P[2] * 1.25, h.P[3] * .72, 0, 0, 7); c.fillStyle = col('rgba(130,40,80,.13)'); c.fill(); c.restore();
       if (h.ord.indexOf('Z') < h.ord.indexOf('P')) for (const q of ['K', 'R', 'M', 'Z']) if (o.includes(q) && h.ord.indexOf(q) < h.ord.indexOf('P')) { const [a, b, , w] = h[q], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; c.strokeStyle = hc; c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(a[0] + (b[0] - a[0]) / n * Math.min(n, 7), a[1] + (b[1] - a[1]) / n * Math.min(n, 7)); c.stroke(); }
       return; }
-    c.strokeStyle = duenn; weg(f); c.lineWidth = h[f][3] + 4.6; c.stroke(); c.strokeStyle = hc; weg(f); c.lineWidth = h[f][3]; c.stroke();
+    c.strokeStyle = duenn; weg(f); c.lineWidth = h[f][3] + ring; c.stroke(); c.strokeStyle = hc; weg(f); c.lineWidth = h[f][3]; c.stroke();
     if (solo && f === 'D') { const [a, , , w] = h[f]; c.fillStyle = hc; c.beginPath(); c.arc(a[0] - 3, a[1] - 1, w / 2 + 3, 0, 7); c.fill(); }
     if (pi >= 0 && i > pi && !h.fest.includes(f) && h.ord.indexOf(f) > h.ord.indexOf('P') && f === 'D') { const [a, b, , w] = h[f]; c.fillStyle = hc; c.beginPath(); c.arc(lerp(a[0], b[0], .1) - 2, lerp(a[1], b[1], .1), w / 2 + 3, 0, 7); c.fill(); } // Daumenballen geht weich in den Teller ueber
   });
