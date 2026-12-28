@@ -26,7 +26,7 @@
 | Zwillinge | 5 | 2. Stock = 37, gleiche Schlafanzüge |
 
 ## Treppe (wichtigste Kulisse)
-- Kellertreppe: **genau zehn Stufen**, gerade, breit, Geländer links beim Hinuntergehen. Auf jeder Stirnseite klein die Zahl 1 bis 10, mit Kreide. Unten zehn Meter tiefer Kellerraum, am Ende die Kohlenkammer: Holztür halb offen, davor **eine** Stufe tiefer (11), Kreidezahl 11, darunter dunkel und kühl.
+- Kellertreppe: **genau zehn Stufen**, gerade, breit, Geländer links beim Hinuntergehen. Stufe zehn ist der Kellerboden. Auf jeder Stirnseite klein die Zahl 1 bis 10, mit Kreide. Unten der Kellerraum, fünf Meter bis zur Kohlenkammer: Holztür halb offen, davor **eine** Stufe tiefer (11), Kreidezahl 11, darunter dunkel und kühl.
 - Vom Fuß der Treppe bis Stufe elf sind es fünf Meter. DU krabbelt: 4 m, 3 m, 2 m, 1 m, Kante. Auf dem Boden helle Fliesen, je einen Meter lang: Man zählt mit.
 - Haustreppe: 16 Stufen je Stock, Altbau, Fenster mit buntem Glas auf dem Absatz, Aufzuggitter mit Schild „Außer Betrieb“.
 - Von oben (Kellertür) sieht man die Treppe, einen Streifen Boden und den Tisch, nicht die Kohlenkammer.
