@@ -2,7 +2,7 @@
 
 Ganzer Film 5:27, dazu zwei lückenlose Teile. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
 
-**Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment, Dunkle Akte
+**Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment
 
 ## Ganzer Film, YouTube · `entweder.mp4`
 **Titel:** Die siebte Pflegerin blieb. Danach flüsterten drei 😱
@@ -28,7 +28,7 @@ In diesem Film steckt richtig viel Arbeit. Ein Like, ein Abo oder den Film weite
 ## Teil 1 · `entweder-teil1.mp4`
 **Titel:** Sechs Pflegerinnen hielten keine Nacht durch. Sie bleibt 😱 | TEIL 1
 
-#horror #gruselgeschichte #horrorstory #stimmen #dunkleakte
+#horror #gruselgeschichte #horrorstory #stimmen
 
 TEIL 1. Zwei Wesen flüstern Hana ins Ohr, eins links, eins rechts. Dann kommt Mila, und es wird still. Zu still. 😨 Kopfhörer auf!
 ▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
@@ -40,7 +40,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 ## Teil 2 · `entweder-teil2.mp4`
 **Titel:** Sie ist tot. Und trotzdem steht sie hinter ihr 😱 | TEIL 2
 
-#horror #gruselgeschichte #horrorstory #geist #dunkleakte
+#horror #gruselgeschichte #horrorstory #geist
 
 TEIL 2. Mila hat versprochen: „Wenn es still wird, bin ich bei dir.“ Sie hält ihr Wort. Schau bis zur letzten Sekunde hin. 😨
 ▶️ Das ganze Video findest du auf YouTube: @horror.storys_22
