@@ -38,7 +38,7 @@ module.exports = (S, X) => {
   S([1, 'An'], SET, F('r_reihe'), k => { k.weg([0, 1, 'lin']); k.hand(3); k.schaerfe(1.7, 4); ton(k, { schritt: 0 }); k.sfx('tropfen', .3, .4); wetter(k, { x: [22, 34], y: [-3, 3] }); vorn(k); });
   // 1c Papas Nase zieht hinter der Delle vorbei: gleiche Hoehe
   S([1, 'genau'], SET, F('r_nase'), k => { const x = LX(6), n = k.w('Nase'); k.weg([0, 1]); k.hand(3); k.schaerfe(2.6, 3); ton(k); wetter(k, { x: [34, 44] });
-    const f = trag(k, [[0, x - .47 - .8 * k.d, 1.2], [k.d, x - .47, 1.2, 'lin']], { blick: 0, emo: 'smile', look: [.3, 0], du: { emo: [[0, 'smile'], [n - .5, 'curious']], kopf: -58, look: [.5, 0] } }); vorn(k, f); });
+    const f = trag(k, [[0, x - 1.98, 1.2], [k.d, x - 1.05, 1.2, 'lin']], { blick: 0, emo: 'smile', look: [.3, 0], du: { emo: [[0, 'smile'], [n - .5, 'curious']], kopf: -58, look: [.5, 0] } }); vorn(k, f); });
   // 2 DU fragt
   S(2, SET, { ...F('r_zwei'), lead: .28 }, k => { k.weg([0, 1, 'lin']); k.hand(4); k.schaerfe(2.8, 3); ton(k); wetter(k);
     const f = trag(k, gang(k, 42.35, 1.42), { seite: -1, blick: -8, emo: 'smile', kopf: [[0, 0], [.7, -14]], look: [-.2, 0], du: { emo: 'curious', kopf: 0, look: [.5, .1], tilt: -5 } }); vorn(k, f); });
