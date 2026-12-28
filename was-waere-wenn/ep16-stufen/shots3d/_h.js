@@ -38,7 +38,7 @@ module.exports = T => {
   // ==================== Treppen ====================
   H.TREPPEN = {
     keller: { ort: s => { const n = -s; return n <= 0 ? [0, -.16, 0] : n >= 11 ? [0, 7.6, -2.42] : n >= 10 ? [0, 2.62, -2.2] : [0, .27 * (n - .5), -.22 * n]; }, ri: [0, 1], tief: .27, hoch: .22 },   // Laufrichtung hinunter = +y
-    haus: { ort: s => s <= 0 ? [0, .16, 0] : [0, -.27 * (s - .5), .18 * s], ri: [0, -1], tief: .27, hoch: .18 }, // Platzhalter: Teil G setzt H.TREPPEN.haus auf die echten Masse
+    haus: { ort: s => s <= 0 ? [0, -3.32, 0] : s < 8 ? [0, -3.6 - .28 * (s - .5), .18 * s] : s === 8 ? [0, -5.86, 1.44] : [-1.2, -5.56 + .28 * (s - 8.5), .18 * s], ri: [0, -1], tief: .28, hoch: .18 }, // sets/E16.md: Stufe 8 = Absatz, ab 9 zweiter Lauf zurueck nach +y
   };
   H.BASIS = { du: 10.83, oma: 70, omaf: 70, papa: 43, becker: 61, post: 25, amt: 59 };
   H.alter = (wer, s) => wer === 'du' ? s === 0 ? 10.83 : s <= -10 ? .83 : 10 + s : H.BASIS[wer] + s; H.name = (wer, s) => wer + H.alter(wer, s);
@@ -46,7 +46,7 @@ module.exports = T => {
   H.ort = (t, s, x = 0) => { const q = treppe(t), p = q.ort(s), r = q.ri; return [p[0] - r[1] * -x * (r[1] ? 1 : 0) + 0, p[1], p[2]].map((v, i) => i === 0 && r[1] ? p[0] + x : i === 1 && !r[1] ? p[1] + x : v); };
 
   // Kreidezahl leuchtet auf: weicher Schein und die Ziffer noch einmal hell darueber
-  H.kreide = (k, stufe, kraft = 1) => { const n = Math.abs(Math.round(stufe)); if (!k.q3 || kraft < .02 || n < 1 || n > 10 || stufe > 0) return; const m = [.33, .27 * (n - 1) + .004, -.22 * n + .11], K = k.q3.kam; if (K[1] < m[1] + .05) return; const a = k.p3(...m); if (a.z < .3) return; if (k.q3.tiefe) { k.q3.tiefe(); const z = k.zb || k.q3.z, j = Math.round(a.y) * W + Math.round(a.x); if (a.x > 0 && a.y > 0 && a.x < W && a.y < HH && z && z[j] < a.z - .12) return; }
+  H.kreide = (k, stufe, kraft = 1) => { const n = Math.abs(Math.round(stufe)); if (!k.q3 || kraft < .02 || n < 1 || n > 10 || stufe > 0) return; const m = [0, .27 * (n - 1) + .008, -.22 * n + .088], K = k.q3.kam; if (K[1] < m[1] + .05) return; const a = k.p3(...m); if (a.z < .3) return; if (k.q3.tiefe) { k.q3.tiefe(); const z = k.zb || k.q3.z, j = Math.round(a.y) * W + Math.round(a.x); if (a.x > 0 && a.y > 0 && a.x < W && a.y < HH && z && z[j] < a.z - .12) return; }
     const px = k.p3(m[0] - .1, m[1], m[2]), py = k.p3(m[0], m[1], m[2] - .1), M = [(px.x - a.x) / 10, (px.y - a.y) / 10, (py.x - a.x) / 10, (py.y - a.y) / 10]; k.draw(c => { c.globalCompositeOperation = 'lighter'; const r = a.ppm * .2, g = c.createRadialGradient(a.x, a.y, 0, a.x, a.y, r); g.addColorStop(0, `rgba(255,206,110,${.34 * kraft})`); g.addColorStop(.45, `rgba(255,190,90,${.16 * kraft})`); g.addColorStop(1, 'rgba(255,180,80,0)'); c.fillStyle = g; c.fillRect(a.x - r, a.y - r, 2 * r, 2 * r); c.globalCompositeOperation = 'source-over'; c.globalAlpha = Math.min(1, kraft); c.transform(M[0], M[1], M[2], M[3], a.x, a.y); c.font = '800 15px Baloo'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fffbe2'; c.fillText(String(n), 0, 1); }); };
   H.leuchten = (k, L) => { const K = {}; for (const [t, s] of L) { const u = k.wt - t; if (u > -.02 && u < .9) K[s] = Math.max(K[s] || 0, u < .08 ? clamp((u + .02) / .1) : Math.pow(1 - (u - .08) / .82, 1.4)); } for (const s in K) H.kreide(k, +s, K[s]); };
 

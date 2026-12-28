@@ -158,7 +158,7 @@ function bart(c, f, w) { // Vollbart: sichtbares Kugelstueck von Ohr zu Ohr, am 
 }
 function gesicht2(c, sp, st, t, w, wm) {
   const e = { ...(EMO[st.emo] || EMO.neutral), ...(st.faceO || {}) }, e2 = st.emo2 ? EMO[st.emo2] || EMO.neutral : null, k = e2 ? cl(st.emoK === undefined ? 1 : st.emoK) : 1;
-  const br = [0, 1, 2].map(i => lerp((e2 ? e2.brow[i] : e.brow[i]) || 0, e.brow[i] || 0, k)), lid = lerp((e2 ? e2.lid : e.lid) || 0, e.lid || 0, k), typ = e2 && k < .5 ? e2.eyes : e.eyes, mt = e2 && k < .5 ? e2.mouth : e.mouth;
+  const br = [0, 1, 2].map(i => lerp((e2 ? e2.brow[i] : e.brow[i]) || 0, e.brow[i] || 0, k)), lid = lerp((e2 ? e2.lid || sp.lid : e.lid || sp.lid) || 0, e.lid || sp.lid || 0, k), /* sp.lid (Folge 16): Grundstellung der Lider, negativ = wacher */ typ = e2 && k < .5 ? e2.eyes : e.eyes, mt = e2 && k < .5 ? e2.mouth : e.mouth;
   const g = new Wickel(c, kugel(w)), gm = new Wickel(c, kugel(wm)), ey = 2 + st.pitch * 26, sp2 = 54, old = sp.old, es = sp.eyeS || (sp.kidEyes ? 1.12 : 1);
   if (e.red) { g.beginPath(); g.ellipse(0, 30, 120, 90, 0, 0, 7); g.fillStyle = col(`rgba(255,60,60,${.18 * e.red})`); g.fill(); }
   const bl = Math.max((e.blush || 0) * k, sp.blush || 0); if (bl) for (const d of [-1, 1]) { g.beginPath(); g.ellipse(d * sp2 * 1.42, ey + 42, 21, 13, 0, 0, 7); g.fillStyle = col(`rgba(255,110,150,${.42 * bl})`); g.fill(); }
@@ -171,7 +171,7 @@ function gesicht2(c, sp, st, t, w, wm) {
     const ex = d === 1 ? br[2] : 0, by = ey - 46 * es - br[0] - ex - (typ === 'wide' ? 12 : 0) + blink * 3 - spiel * 40, a = -br[1] * d;
     g.save(); g.translate(d * sp2, by); g.rotate(-a * D); line(g, [[-27, 3], [0, -5 - ex * .3], [27, 3]], sp.browW || 11, sp.browC || INK); g.restore();
   }
-  const wr = sp.wrinkles || (old ? 1 : 0), WC = a => `rgba(90,30,60,${a})`;
+  const wr = sp.wrinkles || (old ? 1 : 0), FA = sp.falten === undefined ? 1 : sp.falten, WC = a => `rgba(90,30,60,${a * FA})`; // falten 0..1 (Folge 16): blendet die Falten stufenlos
   if (wr) { for (const d of [-1, 1]) { for (const [a, b] of [[4, -6], [13, 4], [22, 16]].slice(0, wr > .7 ? 3 : 2)) line(g, [[d * (sp2 + 41), ey + a], [d * (sp2 + 58), ey + b]], 4.5, WC(.5)); line(gm, [[d * 27, ey + 38], [d * 50, ey + 58], [d * 53, ey + 84]], 5, WC(.5)); } if (!sp.noForehead) for (let i = 0; i < (wr > .7 ? 3 : 2); i++) line(g, [[-46 + i * 5, ey - 86 - i * 13], [0, ey - 93 - i * 13 + (i % 2) * 5], [46 - i * 5, ey - 86 - i * 13]], 4.5, WC(.42)); }
   if (sp.stubble && !sp.beard) bartschatten(c, g, sp, w);
   if (sp.mole && da(sp.mole[0])) { g.beginPath(); g.arc(sp.mole[0], ey + sp.mole[1], 5.5, 0, 7); g.fillStyle = col('#5b2f2a'); g.fill(); }
