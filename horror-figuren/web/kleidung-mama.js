@@ -26,7 +26,7 @@ const FALTEN = `uniform vec4 uDr[2];
 `;
 // Dreiecke um das rechte Knie teilen, damit die Falten echte Form haben
 function verfeinern(g) {
-  const A = g.attributes, ix = [...g.index.array], n0 = A.position.count, V = {}, nm = Object.keys(A), drin = (i) => A.position.getX(i) < 0 && A.position.getY(i) > .28 && A.position.getY(i) < .74; for (const n of nm) { V[n] = []; for (let i = 0; i < n0; i++) for (let j = 0; j < A[n].itemSize; j++) V[n].push(A[n].getComponent(i, j)); }
+  const A = g.attributes, ix = [...g.index.array], n0 = A.position.count, V = {}, nm = Object.keys(A), drin = (i) => A.position.getX(i) < 0 && A.position.getY(i) < .74; for (const n of nm) { V[n] = []; for (let i = 0; i < n0; i++) for (let j = 0; j < A[n].itemSize; j++) V[n].push(A[n].getComponent(i, j)); }
   let L = [], fest = []; for (let i = 0; i < ix.length; i += 3) (drin(ix[i]) && drin(ix[i + 1]) && drin(ix[i + 2]) ? L : fest).push([ix[i], ix[i + 1], ix[i + 2]]); let n = n0;
   for (let r = 0; r < 2; r++) { const K = {}, mitte = (a, b) => { const k = a < b ? a + '_' + b : b + '_' + a; if (k in K) return K[k]; for (const q of nm) { const z = A[q].itemSize; if (q === 'skinIndex' || q === 'skinWeight') continue; for (let j = 0; j < z; j++) V[q].push((V[q][a * z + j] + V[q][b * z + j]) / 2); }
       const w = new Map(); for (const e of [a, b]) for (let j = 0; j < 4; j++) { const x = V.skinWeight[e * 4 + j]; if (x > 0) w.set(V.skinIndex[e * 4 + j], (w.get(V.skinIndex[e * 4 + j]) || 0) + x); } const W = [...w].sort((x, y) => y[1] - x[1]).slice(0, 4), su = W.reduce((x, y) => x + y[1], 0); for (let j = 0; j < 4; j++) { V.skinIndex.push(W[j]?.[0] || 0); V.skinWeight.push((W[j]?.[1] || 0) / su); } return (K[k] = n++); };

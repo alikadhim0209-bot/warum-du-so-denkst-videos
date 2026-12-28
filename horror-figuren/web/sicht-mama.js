@@ -2,7 +2,7 @@
 // const ich = await ichBauen();  welt.s.add(ich.obj)
 // ich.kopf(t, {p, z, fov, roll, atem, zittern, gang}) -> Kamera; ich.haende(t, L, R)  L/R = null (nicht im Bild) oder Spur [[Zeit, Haltung, Dauer]]
 // Haltungen: stab(...) runde Stange, flach(...) Handflaeche auf einer Flaeche, amHandy, faust/abwehr/rennen im Blickrahmen. Alles reine Funktion der Zeit.
-import * as THREE from 'three'; import { ladeFigur } from '/maschine.js'; import { Spieler, spur, v, ns, cl, zug, amGeraet, geraetAn } from '/bewegung.js'; import { fleck, knick } from '/wunden-mama.js'; import { anziehen, DRUCK } from '/kleidung-mama.js';
+import * as THREE from 'three'; import { ladeFigur } from '/maschine.js'; import { Spieler, spur, v, ns, cl, zug, amGeraet, geraetAn } from '/bewegung.js'; import { knick } from '/wunden-mama.js'; import { anziehen, DRUCK } from '/kleidung-mama.js';
 const { Quaternion: Q, Vector3: V3, Euler, Matrix4 } = THREE, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos; export const mix = (a, b, k) => a + (b - a) * k, weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); };
 const GRIFFE = await import('/griffe-mama.js').then((m) => m.GRIFFE, () => ({}));
 const M_ = 1.35 / 1.5626, ARM = /^(Left|Right)(Arm|ForeArm|Hand)/, mV = (a, b, k) => v(a).lerp(v(b), k);
@@ -34,9 +34,12 @@ export class Ich {
   // L/R = { p: Punkt unter dem Knoechel auf dem Boden, yaw, neig (Zehen runter +), pol }: Fuesse stehen auf Weltpunkten, Knie zeigen nach pol
   // Verletztes rechtes Bein: Unterschenkel verdreht, Hose gerissen, Blut zieht in den Stoff. wundK 0/1, blutK 0..1 setzt der Film nach der Zeit
   wunde(k, blut) {
-    if (!this.wu && k <= 0) return; if (!this.wu) { const n = this.leibNetze, kn = knick(n, { bein: 'Right', winkel: [0, -38, -23], bei: .46 }); kn(1); const h = n.filter((m) => /kleidung/.test(m.name) && m.userData.art !== 'tusche'), F = (o) => h.map((m) => fleck(m, o)).filter((f) => f.geometry.attributes.position.count > 0), P = [-.166, .305, .06];
-// Hose bleibt heil: nur ein kleiner dunkler Fleck im Stoff, das Bein steht falsch
-      this.wu = { kn, blut: F({ p: P, r: .040, streck: [.9, 1.35, 1], rauh: .55, saat: 3, farbe: '#2a1420', hoch: .0010, lage: 1 }) }; for (const m of n) m.geometry.boundingSphere = null; }
+    if (!this.wu && k <= 0) return; if (!this.wu) { const n = this.leibNetze;
+      { const o = n.find((m) => m.name === 'leib_koerper'), P = o?.geometry.attributes.position, ix = o?.geometry.index; if (ix) { const L = []; for (let i = 0; i < ix.count; i += 3) { const q = [0, 1, 2].map((k) => ix.getX(i + k)); if (!q.every((j) => P.getX(j) < 0 && P.getY(j) < .42)) L.push(...q); } o.geometry.setIndex(L); } }   // Haut unter der Hose faellt weg, damit sie am Knick nicht durch den Stoff sticht
+      { const o = n.find((m) => m.name === 'leib_kleidung0'), g = o.geometry, bn = o.skeleton.bones.map((b) => b.name.replace(/mixamorig:?/, '')), un = bn.indexOf('RightLeg'), P = g.attributes.position, I = g.attributes.skinIndex; for (let i = 0; i < P.count; i++) if (P.getX(i) < 0 && P.getY(i) < .3) for (let k = 0; k < 4; k++) if (/^Right(Foot|Toe)/.test(bn[I.getComponent(i, k)] || '')) I.setComponent(i, k, un); I.needsUpdate = true; }   // der Hosensaum folgt dem Schienbein, nicht dem Fuss: offen am Knoechel
+      const kn = knick(n, { bein: 'Right', winkel: [0, -38, -23], bei: .46, saum: .62 }); kn(1);
+// Hose bleibt heil: kein Fleck, kein Riss, nur das Bein steht falsch
+      this.wu = { kn, blut: [] }; for (const m of n) m.geometry.boundingSphere = null; }
     this.wu.kn(k); for (const [n, g] of [['blut', mix(.35, 1, blut)]]) for (const f of this.wu[n]) { f.visible = k > .5; f.wachse(g); }
   }
   beine(t, L, R) { for (const u of DRUCK.uDr.value) u.w = 0; for (const m of this.leibNetze) m.visible = true; this.wunde(this.wundK || 0, this.blutK || 0); const p = this.sp; for (const [s, o] of [['Left', L], ['Right', R]]) { const z = v(o.p); z.y += p.w0[s + 'Foot'].y * M_ + sin(Math.max(0, o.neig || 0) * G) * .06; const yaw = o.yaw ?? this.yaw / G; p.kette(s + 'UpLeg', s + 'Leg', s + 'Foot', z, o.pol ? v(o.pol) : v(sin(yaw * G), .25, cos(yaw * G))); p.fuss(s, yaw, o.neig || 0); } this.obj.updateMatrixWorld(true); }
