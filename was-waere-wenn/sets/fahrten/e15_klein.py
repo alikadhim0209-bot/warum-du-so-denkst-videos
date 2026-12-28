@@ -67,3 +67,9 @@ elif A == 'rathaus':
 # ---------- 03 zettel: aufs Fenster, wenn der Regen anfaengt
 if A == 'geburtstagr':
     _F('d_fenster', *zug((.3, -.5, 1.46), (1.0, 1.9, 1.42), (.5, -.12, 1.5), (1.1, 1.9, 1.5), 30, 3))
+elif A == 'haustuer':
+    # wie gegen, weitwinkliger: Schuessel ganz im Bild, auch wenn DU sich streckt
+    _F('d_gegen', *zug((.16, .42, .9), (-.02, -1.6, .68), (.09, .22, .84), (-.02, -1.6, .67), 23, 2), puppen=[P(DU, 0, -1.76, 0, 'sitz')], ohne=gruppen('tuer', 'klappe', 'h'))
+elif A == 'feuerzimmer':
+    # DU am Schreibtisch mit ganzem Kopf
+    _F('d_tisch', *zug((.52, -3.05, 1.4), (-.5, -.9, .96), (.3, -2.75, 1.34), (-.53, -.9, .97), 28, 2), puppen=[P(DU, -.62, -.72, .435, 'sitz')])
