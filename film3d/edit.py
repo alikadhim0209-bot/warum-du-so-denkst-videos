@@ -147,6 +147,7 @@ def captions(e):
             if last or len(cur) == 3 or len(tx) > 13 or re.search(r'[.,!?:…]$', q['word']) or len(tx)+len(w[i+1]['word']) > 17: G.append([cur[0]['start'], q['end'], tx, l['who']]); cur = []
     for a, b in zip(G, G[1:]): a[1] = b[0] if b[0]-a[1] < .45 else a[1]+.15
     if G: G[-1][1] += .2
+    weg = [(*e['T']['shots'][s['id']], x) for s in e['shots'] for x in s.get('ohne_text', []) if s['id'] in e['T']['shots']]; G = [g for g in G if not any(a <= g[0] < b and g[2] == x for a, b, x in weg)]          # shot["ohne_text"] = ["…"]: this caption is left out (it is already written in the picture)
     for g in G:                                     # a caption does not reach into the next shot
         for x, y in e['T']['shots'].values():
             if x <= g[0] < y-.2: g[1] = min(g[1], y)
