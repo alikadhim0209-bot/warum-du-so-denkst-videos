@@ -104,7 +104,7 @@ tr(a('RENN', 1.80), hall(k('riegel_1'), .3, 3000, .12), .20, 'Riegel auf', pruef
 for q in (.1, .85, 1.5): tr(a('RUCK', q), hall(st('faust_tuer_1', 0, .5, .002, .2), .4, 2200, .2), .34, 'Tuer ruckt', pruef=False); leg(fx, a('RUCK', q + .05), norm(st('klinke_ruettelt', .1, .7, .01, .15)), .17)
 leg(fx, a('E33', -.2), st('auto_innen', 1, 3.4, .6, .9), .10); leg(fx, a('E33', 1.2), vib[:int(.5*SR)], .11)
 # Kombi
-tr(a('RENN', 5.15), k('klinke_1'), .24, 'Er stoesst die Tuer auf', pruef=False); tr(a('EIN3', 1.52), k('taxi_autotuer_zu'), .30, 'Autotuer zu'); leg(fx, a('EIN3', 2.0), k('taxi_gurt_zieht'), .10); tr(a('EIN3', 2.8), k('taxi_gurt_klickt'), .16, 'Gurt klickt', pruef=False)
+tr(a('SPIEGEL', -.355), k('lichtschalter_2'), .16, 'Licht geht aus', pruef=False); tr(a('SPIEGEL', .02), k('lichtschalter_1'), .10, 'Licht geht an', pruef=False); tr(a('RENN', 5.15), k('klinke_1'), .24, 'Er stoesst die Tuer auf', pruef=False); tr(a('EIN3', 1.52), k('taxi_autotuer_zu'), .30, 'Autotuer zu'); leg(fx, a('EIN3', 2.0), k('taxi_gurt_zieht'), .10); tr(a('EIN3', 2.8), k('taxi_gurt_klickt'), .16, 'Gurt klickt', pruef=False)
 leg(fx, a('E34', -.1), st('motor_start_2', 1.6, 4.4, .2, .6), .12); leg(fx, a('P6', -3.2), filt(st('motor_start_2', 1.6, 4.4, .4, .7), 60, 1800), .07, -.3); tr(a('P6', -.40), k('autotuer_1'), .12, 'Papas Autotuer', -.3, pruef=False); leg(fx, a('E36', -.35), vib[:int(.5*SR)], .10)
 for i in range(5): leg(fx, w('E37', 9) + .3*i, norm(filt(st('knochen_brechen_2', .3*i, .3*i + .28, .01, .08), 300, 6000)), .07)
 leg(fx, a('K12', -.6), norm(filt(st('knochen_brechen_1', 0, 2.8, .05, .5), 200, 6000)), .16); [tr(a('TIPP', q), norm(filt(st('stoff', .3, .5, .002, .1), 100, 2500)), .08, 'tippt auf den Bommel', pruef=False) for q in (.70, 1.2)]
@@ -114,6 +114,13 @@ for q in (1.6, 1.95, 2.2): leg(fx, a('KLACK', q), norm(st('klinke_ruettelt', .1,
 sp = np.zeros((N, 2))
 for n, g, pan in (('erz', 1., 0.), ('motor', 1., 0.), ('du', 1., 0.), ('kopie', 1.03, 0.), ('papa', 1., 0.)):
     x = sf.read(f'{B}/spur_{n}.wav')[0]; x = np.pad(x, (0, max(0, N - len(x))))[:N]
+    if n == 'kopie':   # Regel 67: solange es Papa nachmacht, Papas Stimme; wenn die Maske faellt, sehr tief (gleiche Aufnahme, gleiche Laenge)
+        import subprocess, tempfile
+        for z_, h_ in (('K12', .82), ('K13', .66)):
+            i0, i1 = int((a(z_) - .05)*SR), int((e(z_) + .06)*SR)
+            with tempfile.TemporaryDirectory() as td:
+                sf.write(td + '/a.wav', x[i0:i1], SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', td + '/a.wav', '-af', f'rubberband=pitch={h_}:formant=shifted:pitchq=quality', td + '/b.wav'], check=True); y = sf.read(td + '/b.wav')[0]
+            y = np.pad(y, (0, max(0, i1 - i0 - len(y))))[:i1 - i0]; y *= np.sqrt((x[i0:i1]**2).mean()/max(1e-12, (y**2).mean())); r_ = np.minimum(1, np.minimum(np.arange(len(y)), np.arange(len(y))[::-1])/(.012*SR)); x[i0:i1] = y*r_
     if n not in ('erz', 'motor'):   # Raum: Toiletten hallen, Auto ist trocken, Zimmer kurz
         nass = np.zeros(N); [nass.__setitem__(slice(int(t0*SR), int(t1*SR)), {'wc': .30, 'laden': .14, 'rast': .10, 'bruecke': .12, 'tunnel': .06, 'zimmer': .08, 'flur': .1, 'zimmer7': .10, 'motel': .07}.get(o, .03)) for t0, t1, o in O]; x = x + (hall(x, .8, 3000, 1.)[:N] - x)*nass
         if n == 'kopie': vt = (T > a('K10') - .2) & (T < e('K11') + .3); x = np.where(vt, filt(x, 90, 1500)*1.35, x)   # durch die Tuer
