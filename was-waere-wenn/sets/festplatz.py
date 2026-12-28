@@ -1,14 +1,17 @@
 """Festplatz am Ortsrand mit Buehne, Erntefest bei Nacht (Folge 12). Bausteine: sets/mais.py
-  python3 sets/festplatz.py [--view a|b] [--final]   -> build/plates/festplatz_<view>.jpg
+  python3 sets/festplatz.py [--view a|b|c] [--final]   -> build/plates/festplatz_<view>.jpg
 a = aus den Reihen auf die Buehne, dahinter faengt der Mais an. Anker 'hocker' und 'mikro' auf der Buehne, 'reihe1' bis 'reihe5' = Sitzplaetze, 'gang'; Vordergrund = letzte Bank
 b = von der Buehne in die Reihen: 30 Baenke zu 10 = 300 Plaetze, Buden, Kirche, Haeuser. Vordergrund = Hocker und Mikrofon. Anker 'hocker', 'reihe1' ... 'reihe15', 'gang'
+c = zur Seite nach -x auf die Wurstbude (nur fuer Fahrten, kein Standbild noetig): hinten Wiese, Hecke, Haeuser, der Maehdrescher parkt am Feldrand. Anker 'wurst' (davor steht Papa), 'kuchen', 'masch'
+Kamerafahrten: sets/fahrten/festplatz.py
 Buehne: x -5 bis 5, y 0 bis 6, 1,0 m hoch. Publikum sitzt bei y < -3 und schaut nach +y."""
 from mais import *
 import mais
 
 FIN = '--final' in sys.argv
-ansicht = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'ab'
+ansicht = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'abc'
 BH = 1.0
+HELL = .18 if '--fahrt' in sys.argv else 1   # in Fahrten Lampen nur knapp ueber Weiss: sonst strahlt der Rand in den Himmel und bleibt als Geisterbirne stehen
 REIHE = [-3.6 - i * 1.15 for i in range(15)]
 
 
@@ -106,7 +109,7 @@ def buehne(rnd):
     for q in (-2.6, 2.6): tube([(q, .02, 5.1), (q, .02, 4.8)], .012, alu)
     # Scheinwerfer an der Traverse, Boxen, Kabel
     for i, x in enumerate((-4.1, -3.55, 3.55, 4.1)):
-        o = cyl(0, 0, 0, .11, .24, '#1c1e24', bevel=.01); o.location = (x, .15, 4.62); o.rotation_euler = (math.radians(-40), 0, 0); ball(x, .24, 4.53, .08, mat('#ffe6b0', emit=7), sub=2)
+        o = cyl(0, 0, 0, .11, .24, '#1c1e24', bevel=.01); o.location = (x, .15, 4.62); o.rotation_euler = (math.radians(-40), 0, 0); ball(x, .24, 4.53, .08, mat('#ffe6b0', emit=7 * HELL), sub=2)
         l = bpy.data.lights.new('b', 'SPOT'); l.energy, l.spot_size, l.spot_blend, l.shadow_soft_size, l.color = 1150, math.radians(58), .6, .1, rgb('#ffdca4')[:3]; o = bpy.data.objects.new('b', l); o.location = (x, .3, 4.5); o.rotation_euler = Vector((-x * .75, 2.6, -3.4)).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.collection.objects.link(o)
     for q in (-1, 1):
         for k in range(2):
@@ -141,13 +144,13 @@ def bude(x, y, rot, dach, schrift, rnd):
     for i in range(6): cyl(-1.2 + i * .13, -.98, 1.05, .038, .12, mat(('#c8392a', '#e2ae2c')[i % 2], .4), r2=.03, bevel=.008)
     box(.6, -.95, 1.05, .8, .3, .06, mat('#b9bcc4', .35, .8), .01)
     for i in range(6): o = cyl(0, 0, 0, .018, .2, mat('#8a4320', .5), bevel=.008); o.location = (.32 + i * .11, -.95, 1.13); o.rotation_euler = (math.radians(90), 0, 0)
-    ball(0, 0, 2.15, .06, mat('#ffe2a8', emit=9), sub=2)
+    ball(0, 0, 2.15, .06, mat('#ffe2a8', emit=9 * HELL), sub=2)
     l = bpy.data.lights.new('p', 'POINT'); l.energy, l.shadow_soft_size, l.color = 70, .1, rgb('#ffcf8a')[:3]; o = bpy.data.objects.new('p', l); o.location = (0, -.2, 2.0); bpy.context.scene.collection.objects.link(o)
     e = leer('bude'); mais._an(e, alt | {e}); e.location = (x, y, 0); e.rotation_euler = (0, 0, math.radians(rot))
 
 
 def platz(rnd, vorne_y=-24):
-    kabel = mat('#22201c', .8); birnen = [mat(c, emit=6) for c in ('#ffd98a', '#ffcf70', '#ffe6b4')]
+    kabel = mat('#22201c', .8); birnen = [mat(c, emit=6 * HELL) for c in ('#ffd98a', '#ffcf70', '#ffe6b4')]
     mast = holz('#6b4a30')
     ys = [-1.6, -8.4, -15.2, -22]
     for y in ys:
@@ -172,10 +175,10 @@ def platz(rnd, vorne_y=-24):
     return B
 
 
-def maiswand(rnd, y0, y1, x1=26):
+def maiswand(rnd, y0, y1, x1=26, ab=None):   # ab: linker Rand (sonst -x1), fuer Stuecke neben der Hauptwand
     H = [mais_mesh('m%d' % i, [(0, 0)], 300 + i, 10, True, 6) for i in range(12)]
-    erde = mais._erde(); acker(-x1 - 4, y0 - .4, x1 + 4, y1 + 6, .12, erde)
-    for j in range(-int(x1 / .75), int(x1 / .75)):
+    erde = mais._erde(); xl = -x1 if ab is None else ab; acker(xl - (4 if ab is None else -4 if ab > 0 else 0), y0 - .4, x1 + (4 if ab is None else 0 if ab > 0 else -4), y1 + 6, .12 if ab is None else .4, erde)
+    for j in range(int(xl / .75), int(x1 / .75)):
         x0 = j * .75 + .375; y = y0
         while y < y1:
             y += .17 * rnd.uniform(.8, 1.25); x = x0 + rnd.uniform(-.04, .04)
@@ -195,8 +198,11 @@ def ort(rnd, y):
 for v in ansicht:
     reset(40 + ord(v)); mais.neu(); rnd = random.Random(17)
     if v == 'a':
-        wiese(-16, -17, 16, 7.4, rnd, 7000)
+        wiese(-16, -17, 16, 7.4, rnd, 7000); [wiese(q, -17, q + 10, 7.4, random.Random(int(31 + q)), 1500) for q in (15.5, -25.5)]
         maiswand(rnd, 7.4, 17)
+        r2 = random.Random(23); maiswand(r2, 7.4, 13, 54, 26); maiswand(r2, 7.4, 13, -26, -54)   # sonst endet der Mais in a_feld und a_julefeld im Nichts
+        gr = mat('#3c4a2a', .95, noise=.4, noise_scale=.6, color2='#4a4430'); acker(-80, 22.6, 80, 70, .9, gr)
+        for q in ((23, 70), (-70, -23)): o = acker(q[0], -40, q[1], 8, .5, gr); o.scale = (1, 1, .45); o.location.z = -.09
         buehne(rnd); B = platz(rnd)
         baeume(-60, 60, 48, 40, rnd); sterne(zmin=.1)
         area(0, -1.5, 6.2, 5, 330, '#ffd9a0', (-30, 0, 0)); [point(q * 9, 5.6, 4.4, 260, '#ffd08a', .3) for q in (-1, 1)]; nacht(.42, .4)
@@ -206,7 +212,7 @@ for v in ansicht:
         render('festplatz', 'a', A, fg=fg, samples=56 if FIN else 10, exposure=.6)
     if v == 'b':
         wiese(-16, -26, 16, 0, rnd, 9000)
-        acker(-60, -90, 60, -26, .8, mat('#3c4a2a', .95, noise=.4, noise_scale=.6, color2='#4a4430'))
+        gr = mat('#3c4a2a', .95, noise=.4, noise_scale=.6, color2='#4a4430'); acker(-60, -90, 60, -26, .8, gr); acker(-60, -26, -16, 4, .5, gr); acker(16, -26, 60, 4, .5, gr)
         vorn = buehne(rnd); platz(rnd)
         alt = set(bpy.data.objects); ort(rnd, 0); e = leer('ort'); mais._an(e, alt | {e}); e.rotation_euler = (0, 0, math.pi); e.location = (0, -44, 0)
         baeume(-70, 70, -74, 50, rnd)
@@ -218,3 +224,20 @@ for v in ansicht:
         camera((-1.15, 5.0, BH + 1.72), (.35, -9, 1.35), 24)
         A = {'hocker': (0, 1.7, BH), 'mikro': (.55, .95, BH), 'gang': (0, -4, 0), **{'reihe%d' % (i + 1): (3.3, REIHE[i], 0) for i in range(15)}, **{'links%d' % (i + 1): (-3.3, REIHE[i], 0) for i in range(15)}}
         render('festplatz', 'b', A, fg=vorn, samples=56 if FIN else 10, exposure=.6)
+    if v == 'c':
+        wiese(-24, -26, 8, 7.4, rnd, 9000)
+        acker(-90, -90, 60, -26, .8, mat('#3c4a2a', .95, noise=.4, noise_scale=.6, color2='#4a4430')); acker(-90, -26, -24, 7, .8, mat('#3c4a2a', .95, noise=.4, noise_scale=.6, color2='#4a4430'))
+        maiswand(rnd, 7.4, 15)
+        buehne(rnd); platz(rnd)
+        alt = set(bpy.data.objects); ort(rnd, 0); e = leer('ort'); mais._an(e, alt | {e}); e.rotation_euler = (0, 0, math.pi); e.location = (0, -44, 0)
+        for i in range(5): house(-46 + rnd.uniform(-2, 3), -23 + i * 10.5, rnd.uniform(6.5, 8.5), 6, rnd.uniform(4.6, 6), rnd.choice(('#d9c08c', '#c99a7c', '#cdb99a')), rnd.choice(('#7a3a34', '#5e3440', '#8a4334')), rot=90, lit=.6)
+        baeume(-70, 70, -74, 50, rnd); baeume(-90, 60, 48, 40, rnd)
+        for i in range(34): y = -26 + i * 1.02; ball(-27 + rnd.uniform(-.5, .5), y, .75, rnd.uniform(.75, 1.05), mat(rnd.choice(('#2f4326', '#38502b', '#2a3d24')), .95, noise=.5, noise_scale=6, bump=1), scale=(1, .8, 1.05), lumpy=.5, sub=3)   # Hecke
+        for y in (-20, -9, 2): lamp_post(-23.5, y, 4.2, on=True); point(-23.2, y, 4.4, 420, '#ffca80', .3)
+        for x, y, r in ((-11.2, -3.2, 20), (-12.1, -3.5, -12), (-11.6, -3.3, 8)): strohballen(x, y, .42 if r == 8 else 0, r, rnd)
+        M_ = Maschine(); M_.stell(-15.5, 2.0, 0); M_.wurzel.rotation_euler = (0, 0, math.radians(180)) if hasattr(M_, 'wurzel') else (0, 0, 0)
+        point(-12.8, -1.5, 3.2, 240, '#ffd9a0', .4); point(-6.4, -5.6, 3.4, 90, '#ffcf88', .3)
+        s_ = sterne(zmin=.1); s_.rotation_euler = (0, 0, math.pi / 2)
+        nacht(.42, .4); camera((-4.6, -6.2, 1.75), (-7.8, -7.3, 1.3), 28)
+        A = {'wurst': (-7.7, -7.4, 0), 'kuchen': (-7.7, -13, 0), 'masch': (-15.5, 2.0, 0), 'hocker': (0, 1.7, BH), 'gang': (0, -8, 0), **{'reihe%d' % (i + 1): (3.3, REIHE[i], 0) for i in range(15)}, **{'links%d' % (i + 1): (-3.3, REIHE[i], 0) for i in range(15)}}
+        render('festplatz', 'c', A, samples=56 if FIN else 10, exposure=.6)
