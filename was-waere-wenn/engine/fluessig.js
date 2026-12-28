@@ -6,7 +6,7 @@ const WASSER = '#8fdcff';
 // ---------- Traenen ----------
 // Pegel 0..1: bis .35 werden nur die Augen feucht und glaenzen, darueber loesen sich Traenen, je hoeher desto oefter (.5: alle 3 s, 1: alle 1,2 s)
 const rate = p => p < .38 ? 0 : lerp(.2, .85, cl((p - .38) / .62));
-function traenenstand(o, t, seed, kf, isKf) { // -> { nass, L: [{ d, t }] } ; t = Alter der Traene in s
+function traenenstand(o, t, seed, kf, isKf = () => false) { // -> { nass, L: [{ d, t }] } ; t = Alter der Traene in s
   const pegel = u => cl(isKf(o) ? kf(o, u) : o), a = isKf(o) ? Math.min(0, o[0][0]) : -4, L = []; let ph = isKf(o) ? .55 : rnd(seed) , n = 0, u = a; const dt = 1 / 30; while (u < t) { const h = Math.min(dt, t - u), q = ph + rate(pegel(u)) * h; if (Math.floor(q) > Math.floor(ph)) { n++; const tb = u + h * (Math.floor(q) - ph) / (q - ph); if (t - tb < 6) L.push({ d: n % 2 ? 1 : -1, t: t - tb, i: n }); if (rnd(n * 3 + seed) < .45 && pegel(u) > .55 && t - tb - .3 < 6) L.push({ d: n % 2 ? -1 : 1, t: t - tb - .3, i: n + 50 }); } ph = q; u += h; }
   return { nass: st01(pegel(t), .02, .38), L: L.filter(q => q.t > 0) };
 }

@@ -946,5 +946,119 @@
   "dateien": [
    "hydraulik.mp3"
   ]
+ },
+ "bremsen": {
+  "art": "k",
+  "dateien": [
+   "bremsen.mp3"
+  ]
+ },
+ "dorf_erschrickt": {
+  "art": "k",
+  "dateien": [
+   "dorf_erschrickt.mp3"
+  ]
+ },
+ "dorf_lacht": {
+  "art": "k",
+  "dateien": [
+   "dorf_lacht.mp3"
+  ]
+ },
+ "funk": {
+  "art": "k",
+  "dateien": [
+   "funk.mp3"
+  ]
+ },
+ "hahn": {
+  "art": "k",
+  "dateien": [
+   "hahn.mp3"
+  ]
+ },
+ "jubel": {
+  "art": "k",
+  "dateien": [
+   "jubel.mp3"
+  ]
+ },
+ "kabinentuer": {
+  "art": "k",
+  "dateien": [
+   "kabinentuer.mp3"
+  ]
+ },
+ "laterne_bong": {
+  "art": "k",
+  "dateien": [
+   "laterne_bong.mp3"
+  ]
+ },
+ "leuchten": {
+  "art": "k",
+  "dateien": [
+   "leuchten.mp3"
+  ]
+ },
+ "mais_brechen": {
+  "art": "k",
+  "dateien": [
+   "mais_brechen.mp3"
+  ]
+ },
+ "mais_rascheln": {
+  "art": "k",
+  "dateien": [
+   "mais_rascheln.mp3"
+  ]
+ },
+ "r_beben": {
+  "art": "l",
+  "dateien": [
+   "r_beben.mp3"
+  ]
+ },
+ "r_dorfregen": {
+  "art": "l",
+  "dateien": [
+   "r_dorfregen.mp3"
+  ]
+ },
+ "r_drescher": {
+  "art": "l",
+  "dateien": [
+   "r_drescher.mp3"
+  ]
+ },
+ "r_drescher_fern": {
+  "art": "l",
+  "dateien": [
+   "r_drescher_fern.mp3"
+  ]
+ },
+ "r_kabine": {
+  "art": "l",
+  "dateien": [
+   "r_kabine.mp3"
+  ]
+ },
+ "r_kapelle": {
+  "art": "l",
+  "dateien": [
+   "r_kapelle.mp3"
+  ]
+ },
+ "tuba": {
+  "art": "k",
+  "dateien": [
+   "tuba.mp3"
+  ]
+ },
+ "vase_bricht": {
+  "art": "k",
+  "dateien": [
+   "vase_bricht.mp3"
+  ]
  }
 }
