@@ -215,4 +215,4 @@ const ton=[
   k(11,'neu-einatmen_schreck_frau',.20,.24,{tempo:1.12}),k(11,'effekt-tada',.64,.20),k(11,'alltag-stoff_jacke',1.05,.24),k(11,'alltag-handy_ablegen',1.56,.52),k(11,'alltag-ablegen_leicht',2.0,.22),k(11,'effekt-whoosh_sanft',1.35,.16),
   k(12,'mensch-lachen_leise_frau_3',.66,.30,{tempo:1.18}),k(12,'neu-barfuss_fliesen',.22,.34),{klang:'effekt-hiss',ab:{satz:14,wort:'wieder'},versatz:.15,dauer:1.3,vol:.10,rein:.35,raus:.6},k(12,'mensch-seufzer_frau',1.72,.30,{tempo:1.3}),k(12,'alltag-stoff_jacke_2',2.45,.24),k(12,'neu-glas_wischen',2.97,.40),
 ];
-export default{look:'klar',musik:'musik-verspielt_1',szenen:FILM_,ton};
+export default{look:'klar',musik:'musik-verspielt_1',szenen:FILM_,ton:[{ende:.015,ab:0},...ton]};
