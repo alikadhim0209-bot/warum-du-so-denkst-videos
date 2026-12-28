@@ -3,7 +3,7 @@
 // Je Einstellung: Koerper · Haende · Gesicht und Blick · neu nach 3 s · Geraeusche · 3D-Technik
 module.exports = (S, T) => {
   const H = require('./_h')(T), C = require('./_teil_c')(T, H), { mix, gl } = H, { clamp } = T, B = C.B, FA = 'e14_halt_o', W = q => [q[0] + B[0], q[1] + B[1], q[2] + B[2]];
-  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, k => { if (/^(du|ueber|hocke|raus|schluss)$/.test(f)) { const t = C.tc(k) - 20.9; t < 0 ? C.hausuhr(k, 5, 59, 20 + 40 * clamp(C.tc(k) / 20.9) - k.t) : C.tc(k) > 62 ? C.hausuhr(k, 6, 1, 4) : C.hausuhr(k, 6, 0, Math.min(50, t) - k.t); } fn(k); }), MU = { L: { p: 'muetze14', s: 1.05 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.02];
+  const SH = (z, f, fn) => S(z, FA, { fahrt: FA + '_' + f }, k => { if (/^(du|ueber|hocke|raus|schluss)$/.test(f)) { const t = C.tc(k) - 20.9; t < 0 ? C.hausuhr(k, 5, 59, 20 + 40 * clamp(C.tc(k) / 20.9) - k.t) : C.tc(k) > 62 ? C.hausuhr(k, 6, 1, 4) : C.hausuhr(k, 6, 0, Math.min(50, t) - k.t); } if (f !== 'uhr') { const t = C.tc(k), s = t < 20.9 ? 20 + 40 * clamp(t / 20.9) : 0; C.busuhr(k, t < 20.9 ? 5 : 6, t < 20.9 ? 59 : t > 62 ? 1 : 0, t < 20.9 ? s : t > 62 ? 4 + t - 62 : Math.min(50, t - 20.9), { bus: B, sicht: 1 }); } fn(k); }), MU = { L: { p: 'muetze14', s: 1.05 } }, RUHE = { L: [-.15, .72, 'grip', 0, 'front'], R: [-.2, .8, 'relax', 0, 'front'] }, STANGE = [B[0] - 3.72, B[1] + .1, 1.02];
   const papa = (k, o = {}) => C.papaFahrt(k, { bus: B, wer: 'papa', lenkt: false, blick: 84, arms: RUHE, hold: MU, ...o });
   const du = (k, o = {}) => C.duBus(k, { bus: B, arms: { L: [.24, .95, 'relax'], R: [.4, .3, 'fist', 0, 'front'] }, greif: { R: STANGE }, ...o });
   T.EMO && (T.EMO.zu14 = { eyes: 'closed', brow: [2, 22], mouth: 'wavy' });
@@ -74,5 +74,5 @@ module.exports = (S, T) => {
   // 18a - · - · Uhr: 6:01, laeuft weiter · - · tick · -
   SH(18, 'uhr', k => { k.weg([.1, .7, 'lin']); k.hand(1.4); C.busuhr(k, 6, 1, 2, { lauf: 1, bus: B }); C.tick(k, .4); });
   // 18b Totale im Gang: unten die beiden, umarmt, oben die Uhr; Papa sieht nicht hin, er drueckt DU nur fester · Hand streicht einmal ueber den Ruecken · Augen zu · Sonne steigt, Licht wird waermer · Voegel, Musik · Staub im Licht
-  SH([18, 'Papas'], 'schluss', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); C.busuhr(k, 6, 1, 4, { lauf: 1, bus: B }); arm(k, { p: { lean: 5 + atmet(k), welt: [1.66, 3.46, .36], tiefe: .12 }, d: { lean: 7 + atmet(k), tiefe: -.1, traenen: .3 } }); });
+  SH([18, 'Papas'], 'schluss', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); arm(k, { p: { lean: 5 + atmet(k), welt: [1.66, 3.46, .36], tiefe: .12 }, d: { lean: 7 + atmet(k), tiefe: -.1, traenen: .3 } }); });
 };
