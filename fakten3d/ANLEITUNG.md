@@ -347,3 +347,9 @@ console.log(markePixel(b,m.teile.oben));
 - `breite` ist die ganze Breite des Zeichens in m. Faustregel für das Bild: Pixel = 920 · breite / (Abstand · tan(fov/2)). Für 260 Pixel bei `fov` 36 und 27 cm Brustdruck (Vorgabe beim Mann) höchstens 2,9 m Abstand.
 - Meldungen ernst nehmen: `nur … % des Zeichens liegen auf der Fläche` (zu groß oder verrutscht), `Zeichen ist gespiegelt`. Ob Haare, Arme oder andere Lagen davor sind, sagt `markePixel` nicht: Bild ansehen.
 - Bei Bretterkisten `versatz` so wählen, dass die @-Zeile auf einem Brett liegt und nicht in der Fuge. Die Latzhose hat hinten nur Träger.
+
+## Titel und Schluss (Regel vom 28.12., für jeden Film)
+- Immer ein Titel, der stark neugierig macht (Clickbait), aber nur verspricht, was im Film wirklich vorkommt.
+- Lange Videos brauchen zusätzlich ein eigenes Vorschaubild (1280 x 720, JPG). Kurze Filme nicht.
+- Kein Film hört mitten im Satz auf: Vor der Abgabe die letzten 10 Sekunden der fertigen Datei prüfen. Der letzte Satz muss ganz zu hören sein, danach bleiben mindestens 0,3 Sekunden.
+- In jede Fertig-Meldung gehört die Zeile „Ton: nur ElevenLabs“, vorher an der Tonliste nachgesehen.
