@@ -32,3 +32,6 @@ Gilt für neue Titelbilder (Long) und für das erste Bild oder Titelbild von Sho
 | 1 bis 4 | vor dieser Regel gebaut |
 | 12 (Gedanken) | 10, Kopf offen: Eisbär klettert aus dem aufgeklappten Kopf, „NICHT GUCKEN!“ |
 | 13 (Ein Klo) | 2, Mittelpunkt: DU in Farbe mit gekreuzten Beinen vor der Klotür, die Schlange dahinter grau, „BESETZT!“ |
+
+## Feste Regel (Ali, 28.12.2026, über die Zentrale)
+„Bitte Long-Videos immer Thumbnails geben.“ „Und immer als Regel Clickbait-Titel und Clickbait-Thumbnail.“ Jedes lange Video bekommt ein eigenes Bild (1280 x 720, JPG), jedes Video einen Clickbait-Titel. Beides zeigt nur, was im Video wirklich vorkommt. Kein Video hört mitten im Satz auf: nach dem Schneiden die letzten 10 Sekunden prüfen.
