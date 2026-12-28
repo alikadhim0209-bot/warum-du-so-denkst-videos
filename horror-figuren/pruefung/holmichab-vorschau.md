@@ -1,20 +1,19 @@
-# „Warum sieht Papa so aus?“ – dritte Vorschau, nach den 12 Punkten
+# „Warum sieht Papa so aus?“ – vierte Vorschau, nach den 6 Punkten und Regel 57
 
 187 Einstellungen, 7:40 Minuten, Nummern unverändert.
 
 [Einstellungsliste](holmichab-einstellungen.md) · [Ablaufliste, wer wo was](holmichab-logik.md)
 
-## Bewegte Proben (mit Ton)
-- [000 bis 003, neuer Anfang](holmichab-proben/probe-000-3.mp4)
-- [131 bis 136, Übergang Teil 2 zu Teil 3](holmichab-proben/probe-131-136.mp4)
-- [021](holmichab-proben/probe-021.mp4)
-- [033](holmichab-proben/probe-033.mp4)
-- [082](holmichab-proben/probe-082.mp4)
-- [099](holmichab-proben/probe-099.mp4)
-- [103-104](holmichab-proben/probe-103-104.mp4)
-- [112](holmichab-proben/probe-112.mp4)
-- [146-147](holmichab-proben/probe-146-147.mp4)
-- [182](holmichab-proben/probe-182.mp4)
+## Neu am 28.12., volle Bildrate, mit Ton
+- [000 bis 003, Haare unter dem Dach](holmichab-proben/probe-000-3.mp4)
+- [021, Mütze kleiner, Hand greift am Rand](holmichab-proben/probe-021.mp4)
+- [082, Hand geht außen um die Tür, Scheibe bleibt drin](holmichab-proben/probe-082.mp4)
+- [112, Hände zuerst, nichts im Asphalt](holmichab-proben/probe-112.mp4)
+- [164 und 165, Autotür](holmichab-proben/probe-164-165.mp4)
+- [174, Papa steigt aus](holmichab-proben/probe-174.mp4)
+- [Brauen von vorn](holmichab-bilder/braue-front.jpg) · [Brauen von der Seite](holmichab-bilder/braue-profil.jpg) · [Scheitel](holmichab-bilder/scheitel.jpg)
+
+Ältere Proben mit 15 Bildern: [033](holmichab-proben/probe-033.mp4) · [099](holmichab-proben/probe-099.mp4) · [103-104](holmichab-proben/probe-103-104.mp4) · [131-136](holmichab-proben/probe-131-136.mp4) · [146-147](holmichab-proben/probe-146-147.mp4) · [182](holmichab-proben/probe-182.mp4)
 
 ## Bis zum Ende schauen (Regel 56)
 - 0:00 bis 0:03: Jule in Panik neben dem lächelnden Falschen, dann zieht die Kamera auf den zweiten Wagen auf.
