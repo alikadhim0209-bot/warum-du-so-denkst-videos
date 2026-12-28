@@ -20,7 +20,7 @@ module.exports = X => {
     if (h < .995) k.draw(c => { c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgb(${f.map(v => Math.round(255 * clamp(v))).join()})`; c.fillRect(-60, -60, 2040, 1200); });
     Look.amb = A.map(v => clamp(v)); k.hell = h;
     k.draw(c => { for (let i = 0; i < 26; i++) { const u = .5 + .5 * Math.sin(k.T * (1.1 + 2 * rnd(i)) + i * 2.4), p = k.p3(-60 + 120 * rnd(i + 40), 110, 14 + 70 * rnd(i + 80)); if (p.z < 20 || !frei(k, p)) continue; c.globalAlpha = .15 + .75 * u * u; c.fillStyle = '#e8eeff'; c.beginPath(); c.arc(p.x, p.y, 1.3 + 1.5 * rnd(i + 9), 0, 7); c.fill(); } }); // Sterne funkeln
-    if (o.kegel === 0) return; const L = []; [0, 1, 2, 3, 4, 5].forEach(i => { const p = k.p3('lampe' + i); if (p.z < .5 || p.x < -200 || p.x > 2120 || p.y < -200 || p.y > 1280 || !frei(k, { ...p, z: p.z * .96 })) return; const s = [-1, -.45, .45, 1, -1, 1][i], g = p.ppm / 180; L.push([p.x, p.y, p.x + s * 330 * g, p.y + (i < 4 ? 640 : 380) * g, (i < 4 ? 190 : 130) * g, .5 + .4 * (1 - h)]); });
+    if (o.kegel === 0) return; const L = []; [0, 1, 2, 3, 4, 5].forEach(i => { const p = k.p3('lampe' + i); if (p.z < .5 || p.x < -200 || p.x > 2120 || p.y < -200 || p.y > 1280 || ![[0, 0], [-.05, 0], [.05, 0], [0, .05]].some(([u, v]) => frei(k, { x: p.x + u * p.ppm, y: p.y + v * p.ppm, z: p.z * .96 }))) return; const s = [-1, -.45, .45, 1, -1, 1][i], g = p.ppm / 180; L.push([p.x, p.y, p.x + s * 330 * g, p.y + (i < 4 ? 640 : 380) * g, (i < 4 ? 190 : 130) * g, .5 + .4 * (1 - h)]); });
     if (L.length) H.kegel(k, L, .26, 62 * Math.min(2.2, k.p3('lampe0').ppm / 180)); };
   // Staub im Licht, Falter an den Lampen: es lebt immer etwas, auch wenn alle still sind
   E.vorn = (k, o = {}) => { const Z = tiefe(k), K = k.q3.kam; k.draw(c => {
