@@ -84,7 +84,8 @@ module.exports = (S, T) => {
   S(9, KL, I('boden', warm), k => {
     const e = k.w('Teig'); k.weg([0, .7, 'lin']); k.hand(2); k.sfx('raum', 0, .18, { was: 'r_garten', dumpf: .5 }); k.sfx('atem', .2, .5); k.sfx('tropfen', 1.2, .4); W.fern(k, .3, { wetter: 'klar' }); W.stumpf(k); W.rad(k, { ...SR, dreh: 35 }); klecks(k); W.boden(k, k.kf([[0, .035], [k.d, .012, 'lin']]), { wetter: 'klar', regen: 0, stroemt: [.05, -.3] });
     const sitzt = (n, x, y, b, o = {}, s = 0) => { const f = (n === 'du' ? du : n === 'opa' ? opa : (q, w, p) => A(q, n, w, p))(k, [x, y, 0], { blick: b, legs: 'sitfloor', arms: 'lap', emo: 'tired', squash: .02 * Math.sin(k.t * 2.4 + s), ...o }); bekleckert(k, f, s * 11 + 3); };
-    sitzt('quast', -1.3, 3.05, -72, {}, 2); sitzt('mama', -.8, 3.02, -80, { look: [0, .3] }, 1); sitzt('fahrer', .82, 3.08, -96, { emo: 'deadpan' }, 7); sitzt('richter', 1.24, 2.95, -102, {}, 8); sitzt('du', -.24, 2.78, -82, { look: [[0, 0, .2], [e, .4, 0]] }, 3); sitzt('opa', .32, 2.78, -96, { emo: 'neutral' }, 4); sitzt('becker', -1.58, 2.2, -62, { emo: 'smug', sp: { ranzen: 1, brille: 'stirn' } }, 5); sitzt('brandt', 1.62, 2.35, -116, {}, 6);
+    // hinten Quast, Mama, Richter; davor DU, Opa, Fahrer (sein Gesicht muss frei sein); aussen Becker und Brandt
+    sitzt('quast', -1.36, 3.08, -72, {}, 2); sitzt('mama', -.93, 3.12, -80, { look: [0, .3] }, 1); sitzt('richter', 1.4, 3.06, -102, {}, 8); sitzt('fahrer', .86, 2.82, -97, { emo: 'deadpan' }, 7); sitzt('du', -.38, 2.78, -82, { look: [[0, 0, .2], [e, .4, 0]] }, 3); sitzt('opa', .22, 2.72, -94, { emo: 'neutral' }, 4); sitzt('becker', -1.62, 2.2, -62, { emo: 'smug', sp: { ranzen: 1, brille: 'stirn' } }, 5); sitzt('brandt', 1.66, 2.35, -116, {}, 6);
   });
   const gl = W.gl;
   // 16  Opa zieht den ersten Stiefel aus: Fuss angehoben, beide Haende am Schaft, Ruecklage, Ruck, er ist ab · stoff, plopp
