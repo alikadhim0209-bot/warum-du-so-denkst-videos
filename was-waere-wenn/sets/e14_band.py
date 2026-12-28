@@ -84,14 +84,15 @@ def nah():
             cyl(0, 0, 0, .34, .2, mat('#2b2d3d', .9), rot=(90, 0, 0), bevel=.03).location = (x + s, -.72, .34); cyl(0, 0, 0, .19, .04, mat('#c9ced6', .4, .5), rot=(90, 0, 0)).location = (x + s, -.84, .34)
 
 
-for name, fn in (('fern', fern), ('mitte', mitte), ('nah', nah)):
-    reset(5); random.seed(3)
-    L = bau(fn)
-    for dx in (-LANG, LANG):                                         # nahtlos
-        for o in L:
-            q = o.copy(); q.location.x += dx; bpy.context.scene.collection.objects.link(q)
-    bl._world('#c9d3ea', '#ffdcbc', .75); bl._sun((62, 0, 40), 2.6, '#ffd2a0', 2.0)
-    c = camera((LANG / 2, -30, HOCH / 2), (LANG / 2, 0, HOCH / 2), 30); c.data.type = 'ORTHO'; c.data.ortho_scale = LANG
-    s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = LANG * PX, HOCH * PX; s.render.film_transparent = True; s.cycles.samples = 12
-    s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'; s.render.filepath = os.path.join(bl.OUT, 'e14_band_%s.png' % name)
-    bpy.ops.render.render(write_still=True)
+if __name__ == '__main__':
+    for name, fn in (('fern', fern), ('mitte', mitte), ('nah', nah)):
+        reset(5); random.seed(3)
+        L = bau(fn)
+        for dx in (-LANG, LANG):                                         # nahtlos
+            for o in L:
+                q = o.copy(); q.location.x += dx; bpy.context.scene.collection.objects.link(q)
+        bl._world('#c9d3ea', '#ffdcbc', .75); bl._sun((62, 0, 40), 2.6, '#ffd2a0', 2.0)
+        c = camera((LANG / 2, -30, HOCH / 2), (LANG / 2, 0, HOCH / 2), 30); c.data.type = 'ORTHO'; c.data.ortho_scale = LANG
+        s = bpy.context.scene; s.render.resolution_x, s.render.resolution_y = LANG * PX, HOCH * PX; s.render.film_transparent = True; s.cycles.samples = 12
+        s.render.image_settings.file_format, s.render.image_settings.color_mode = 'PNG', 'RGBA'; s.render.filepath = os.path.join(bl.OUT, 'e14_band_%s.png' % name)
+        bpy.ops.render.render(write_still=True)
