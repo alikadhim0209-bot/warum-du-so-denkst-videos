@@ -85,3 +85,5 @@ Bei dieser Abnahme noch gefunden und behoben:
 | 36 bis 40 und 92,1 bis 97 | Untertitel über Hand und Gerät | bei 93 Gerät höher im Bild, Schrift darunter oder links daneben |
 | Funkgeräthalter | schwebte mit Lücke neben der Jacke | feste Lasche nach hinten bis in die Jacke, in allen Einstellungen neu gerechnet, in denen er seitlich zu sehen ist |
 | Untertitel im ganzen Film | feste Höhe je Einstellung | jeder Untertitel hat einen eigenen freien Platz, ausgemessen gegen Hände, Funkgerät, Lampe, Gesicht, Karte, Plakat (`web/schriftplatz-sirene.js`) |
+
+Unterkante der Schrift im ganzen Film höchstens bei 80 % der Bildhöhe. Dafür wurden auch der Zettel (21 s) und der Fingernagel (69 bis 72 s) etwas höher ins Bild gerückt. Ton und Schnitt unverändert (Ton bitgleich), Tonspitze −2,3 dB, Schreckmomente, Herzschlag und Lippen bestanden. Große Bilder der Stellen: `pruefung/bilder-sirene/`.
