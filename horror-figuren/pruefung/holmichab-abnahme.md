@@ -140,3 +140,4 @@ Angesehen am fertigen Bild: alles mit mindestens 3 bis 4 Bildern je Sekunde, sch
 - Beim wahren Gesicht keine rote Welt, weil für diesen Film keine roten Bilder bestellt sind (Regel 77).
 - Bei u und o sieht man etwas viele Zähne.
 - Die tiefe Stimme habe ich nur gemessen, nicht gehört.
+- Im ganzen Film (stark verkleinert auf 79 MB) steht das Bild an drei ruhigen Stellen fast still: 2:05 (0,47 s), 3:17 (0,43 s), 5:44 (0,4 s). In den Teilen nicht.
