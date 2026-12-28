@@ -56,7 +56,7 @@ for i, q in enumerate((-1.36, -1.07, -.78, .30, .70, 1.10)): tr(w('E1', 7, q), h
 leg(fx, w('E1', 11, -.50), vib[:int(.5*SR)], .11, .1)
 for i in range(3): leg(fx, w('E1', 11, .05 + 1.15*i), vib, .11, .1) if w('E1', 11, .05 + 1.15*i) < a('KLING', .9) else None
 stf(a('KLING', .8)); klick(schn(a('K0', -.1)) + .04); stf(a('E4', .1), .07)
-stf(a('GRIFF', .35), .06, 1.2); stf(a('GRIFF', 1.05), .08)
+stf(w('E5', 13, .22), .06, 1.2); stf(w('E5', 13, .92), .08)
 tr(e('TUER', -.35), hall(filt(k('tuer_zu'), 60, 5000), .8, 2600, .25), .19, 'Wohnungstuer', pruef=False)
 # Strasse, Licht aus, Nachricht, Auto
 tr(a('NACHR', .55), filt(k('lichtschalter_2'), 200, 2200), .035, 'Licht aus', pruef=False); leg(fx, a('NACHR', 1.3), vib[:int(.55*SR)], .12); leg(fx, a('NACHR', 1.9), vib[:int(.4*SR)], .10)
