@@ -43,6 +43,12 @@ _D('runde', ('do',), *zug((-1.1, 2.0, 1.5), (-.85, 4.95, 1.38), (1.95, 2.75, 1.3
 _D('haken', ('do',), *zug((4.55, 5.05, 1.62), (6.3, 6.12, 1.72), (4.95, 5.35, 1.7), (6.3, 6.1, 1.78), 32, 4))
 _D('telefon', ('do',), *zug((.2, 7.35, 1.5), (1.85, 9.1, 1.17), (.5, 7.75, 1.36), (1.8, 9.1, 1.12), 31, 4))
 _D('tot', ('mi', 'do', 'mia'), *zug((3.1, .5, 2.3), (-.5, 6.6, 1.25), (2.3, .75, 2.1), (-.3, 6.8, 1.25), 20, 3), puppen=[P(DU, .3, 5.0), P(QUAST, 1.3, 4.6)])
+# ---------- Teil E, Kapitel 06 (Nachtrag): nahe Gespraeche an der Tafel
+if ANSICHT == 'do':
+    e11_bhilfe.F('e15_wache', 'e', 'quast', *zug((1.0, 6.45, 1.52), (2.75, 9.1, 1.44), (1.15, 6.8, 1.5), (2.75, 9.1, 1.44), 28, 2), sonne=_i)
+    e11_bhilfe.F('e15_wache', 'e', 'paar', *zug((.55, 5.15, 1.45), (1.75, 9.1, 1.2), (1.05, 5.3, 1.42), (1.8, 9.1, 1.22), 27, 3), sonne=_i)
+    e11_bhilfe.F('e15_wache', 'e', 'du', *zug((2.95, 6.1, 1.3), (.2, 7.9, 1.12), (2.55, 6.35, 1.28), (.2, 7.9, 1.14), 31, 2), sonne=_i)
+    e11_bhilfe.F('e15_wache', 'e', 'glocke', *zug((1.35, 5.3, 1.4), (.55, 9.2, 1.86), (1.15, 5.7, 1.42), (.52, 9.2, 1.9), 27, 2), sonne=_i)
 # ---------- 03 zettel: Quast nah, die Wandlampe steht rechts neben seinem Kopf (dagegen haelt er die Serviette)
 _D('quastnah', ('mo',), *zug((-1.15, -3.15, 1.42), (-.56, -1.3, 1.58), (-.95, -2.95, 1.44), (-.56, -1.3, 1.6), 32, 2), puppen=_tor)
 # ---------- Kapitel 05a: DU wartet am Telefon, rechts die rote Vier
