@@ -419,7 +419,8 @@ def rohbau(v):
     with grp('oben'):                                                # Anfang des naechsten Stocks, nur Andeutung
         lauf(0, ST, -1, zu=False); gelaender(-SB + .02, ST, -1); gelaender(SB - .02, ST, -1)
         box(X2, SY + .5, ST - .18, 2 * SB, 1.0, .18, mat('#fbeed3', .9), 0)
-        bruestung(X2 - SB, X2 + SB, SY + .1, SY + .1, ST) if False else None
+        w1 = mat('#f1dab6', .9, noise=.05, noise_scale=1.3)          # Waende des ersten Stocks: sonst sieht man vom Absatz aus neben der Decke den Himmel
+        kiste(XR + .06, YV / 2, HF + .01, .12, -YV + .3, ST * 2 - HF, w1, 0); kiste(.2, .06, HF + .01, XR - XL + .3, .1, ST * 2 - HF, w1, 0)
         kiste(0, YV / 2 - .5, ST * 2 - .1, 6, 8, .1, mat('#fbeed3', .9), 0).visible_shadow = False
     kellertuer()
     kellertreppe(bilder=(2, 3) if RUECK else True)                 # im Rueckblick (09) haengen Fahrrad und Schultag noch nicht

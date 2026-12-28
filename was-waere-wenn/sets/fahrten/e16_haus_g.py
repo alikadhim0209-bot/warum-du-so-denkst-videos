@@ -34,3 +34,5 @@ if ANSICHT == 'sp':                                      # 10: links damals, rec
     _F('g_paar', *zug((11.2, 3.0, -.1), (0, 3.0, -.55), (10.6, 3.0, -.1), (0, 3.0, -.55), 33, 2), puppen=_pp)
 if ANSICHT == 'sf':                                      # 07: naeher an die letzten Stufen, das Baby und die elfte
     _F('g_elf', *zug((8.2, 5.6, -.7), (0, 5.6, -1.35), (7.0, 6.35, -1.05), (0, 6.35, -1.7), 31, 2), puppen=_pp)
+    # 11: kurz das ganze Haus, dann heran an die letzten Stufen
+    _F('g_hoch', ((15.3, 1.42, .75), (0, 1.42, .18), 34), ((13.0, 1.25, .7), (0, 1.25, .2), 34), ((9.6, 1.0, .62), (0, 1.0, .25), 34), ((7.0, .72, .55), (0, .72, .3), 34), ((6.2, .5, .55), (0, .5, .35), 34), puppen=_pp)
