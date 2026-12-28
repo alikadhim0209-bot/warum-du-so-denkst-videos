@@ -44,14 +44,15 @@ def haltung(w, rutsch=0., dreh=0., nacken=0.):
     """Koerper bei Zugstärke w: weit zurückgelehnt, Knie gebeugt, Füße fest"""
     w = min(w, 1.02)
     return dict(neig=-11-17*w, huefte=(0, .085+.105*w, .845-.055*w), ruecken=4, nacken=6+8*w+nacken, dreh=dreh, fuss_L=(.13, .010-rutsch, 12), fuss_R=(-.15, .16-rutsch, -16), schulter=-6*w)
-def jonas(t, koerper, seed=2, amount=.5, haende=True, los=None):
-    """los = Bild, ab dem er die Stange loslässt (Pose übernimmt)"""
+def jonas(t, koerper, seed=2, amount=.5, haende=True, los=None, ab=.072, daumen=None):
+    """los = Bild, ab dem er die Stange loslässt (Pose übernimmt). ab = halber Abstand der Hände, daumen = Winkel von Daumen (4) und kleinem Finger (3) oder Funktion des Bildes"""
     _haken(); h = mensch('jonas', 'drinnen', loc=(JX, 0), dreh=90); h.koerper = koerper; bpy.context.view_layer.update(); Mo.idle(h, 0, t.N+2, seed=seed, amount=amount)
     if haende:
-        for s, y in (('L', .072), ('R', -.072)):
+        for s, y in (('L', ab), ('R', -ab)):
             O, A = stangengriff(h, s); R = h.rig.matrix_world.to_3x3().to_4x4(); S = h.rig.matrix_world.inverted() @ Matrix.Translation((GX, y, GZ)) @ R; H = S @ Matrix(O.tolist()).inverted(); x = G.finger(A); pole = V((1 if s == 'L' else -1)*.75, .35, -.8)
-            def fn(f, goal, fi, P, H=H, x=x, s=s, pole=pole):
-                z = G.ziel(h, s, H, pole); A_, B_, C_ = (P.head(n+'.'+s) for n in ('upperarm01', 'lowerarm01', 'wrist')); h.reich = max(getattr(h, 'reich', 0), (z[0]-P.pos('upperarm01.'+s)).length/((B_-A_).length+(C_-B_).length))
+            def fn(f, goal, fi, P, H=H, x0=x, s=s, pole=pole):
+                x = x0; z = G.ziel(h, s, H, pole); A_, B_, C_ = (P.head(n+'.'+s) for n in ('upperarm01', 'lowerarm01', 'wrist')); h.reich = max(getattr(h, 'reich', 0), (z[0]-P.pos('upperarm01.'+s)).length/((B_-A_).length+(C_-B_).length))
+                if daumen: x = x.copy(); q = daumen(f) if callable(daumen) else daumen; x[8:12] = q[:4]; x[21:24] = q[4:]
                 if los is None or f <= los: return z, x
                 w = G.weich(f, los, los+9); y_ = np.zeros(24); y_[:len(fi)] = fi; return G.misch(z, goal, w), x*(1-w)+y_*w
             G.fuehre(h, s, fn)
