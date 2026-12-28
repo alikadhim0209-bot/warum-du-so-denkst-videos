@@ -1,4 +1,5 @@
 // Gehen, Schleichen, Rennen, Humpeln. gang(weg, t, spieler) -> Lage, Fuesse, Huefte, Armschwung zum Zeitpunkt t (reine Funktion der Zeit)
+// punkte: [[x,z],...] = Zwischenpunkte, um etwas herum
 // weg = {t0, t1, von:[x,z], nach:[x,z], blick (Endrichtung Grad), start (Anfangsrichtung), richtung (Laufrichtung des Koerpers), schritt (m), breit, art: 'gehen'|'schleichen'|'rennen'|'humpeln', seite (krankes Bein: 'Right'|'Left'), alt 0..1}
 import * as THREE from 'three'; const V3 = THREE.Vector3, PI = Math.PI, G = PI / 180, sin = Math.sin, cos = Math.cos, cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, weich = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, v = (...a) => new V3(...a);
 const wi = (a, c, q) => a + (((c - a + 540) % 360 + 360) % 360 - 180) * q, huegel = (x, a, b, c) => weich((x - a) / (b - a)) * (1 - weich((x - b) / (c - b)));
@@ -22,9 +23,11 @@ function rolle(S, w) { const r = (y, z, a) => [y * cos(a * G) - z * sin(a * G), 
 // Spielraum nach oben, bis das Bein im Stand gestreckt ist (jede Figur steht verschieden tief im Knie)
 const luftOben = (p, bein) => { const q = p.ruhe; return cl(bein * .9965 - (q.Hips.y - .014 + q.LeftUpLeg.y - p.w0.LeftFoot.y), 0, .05); };
 
+// Weg um ein Hindernis herum: weiche Kurve durch von, punkte ..., nach. p(q) = Ort nach q Metern, r(q) = Laufrichtung in Grad
+function bogen(w) { if (w._bg) return w._bg; const K = new THREE.CatmullRomCurve3([w.von, ...w.punkte, w.nach].map((q) => v(q[0], 0, q[1])), false, 'centripetal'); K.arcLengthDivisions = 120; const S = K.getLength(); return (w._bg = { S, p: (q) => { const o = K.getPointAt(cl(q / S)), ue = q < 0 ? q : Math.max(0, q - S); return ue ? o.addScaledVector(K.getTangentAt(cl(q / S)), ue) : o; }, r: (q) => { const d = K.getTangentAt(cl(q / S)); return Math.atan2(d.x, d.z) / G; } }); }
 // Alles, was fuer den ganzen Weg feststeht
 function plan(w, p) {
-  const A = ART[w.art] || ART.gehen, vx = w.nach[0] - w.von[0], vz = w.nach[1] - w.von[1], S = Math.hypot(vx, vz), dau = w.t1 - w.t0, bein = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(), ri = w.richtung ?? (S > 1e-3 ? Math.atan2(vx, vz) / G : w.blick ?? w.start ?? 0), mov = Math.atan2(vx, vz) / G, vor = cos((mov - ri) * G), alt = w.alt ?? p.art.alt ?? ALT[p.f.nm] ?? 0, h = (i) => { const q = sin(p.s * 12.9898 + i * 78.233) * 43758.5453; return (q - Math.floor(q)) * 2 - 1; }, m = S / dau;
+  const A = ART[w.art] || ART.gehen, vx = w.nach[0] - w.von[0], vz = w.nach[1] - w.von[1], S = w.laenge ?? Math.hypot(vx, vz), dau = w.t1 - w.t0, bein = p.ruhe.LeftLeg.length() + p.ruhe.LeftFoot.length(), ri = w.richtung ?? (S > 1e-3 ? Math.atan2(vx, vz) / G : w.blick ?? w.start ?? 0), mov = Math.atan2(vx, vz) / G, vor = w.laenge ? 1 : cos((mov - ri) * G), alt = w.alt ?? p.art.alt ?? ALT[p.f.nm] ?? 0, h = (i) => { const q = sin(p.s * 12.9898 + i * 78.233) * 43758.5453; return (q - Math.floor(q)) * 2 - 1; }, m = S / dau;
   const lang = { schleichen: cl(.20 + .45 * m, .22, .5), rennen: cl(.46 + .22 * m, .6, 1.3), humpeln: cl(.16 + .36 * m, .2, .55) }[w.art] ?? cl(.17 + .4 * m, .24, .8), L0 = Math.min(w.schritt || lang * (bein / .82) * (1 - .12 * alt) * (1 + .04 * h(1)) * mix(.45, 1, Math.abs(vor)) * (vor < 0 ? 1 + .2 * vor : 1), bein * (w.art === 'rennen' ? 1.7 : 1)), an0 = A.anlauf || 1, N = Math.max(1, Math.round(S / L0 + an0 - 1)), an = Math.min(an0, (N + 1) / 2), L = S / (N + 1 - an);
   return { A, S, N, frei: luftOben(p, bein), L, an, dau, bein, alt, h, ex: vx / Math.max(S, 1e-6), ez: vz / Math.max(S, 1e-6), mov, ri, quer: 1 - vor * vor, ein: cl(A.takt[1] / (N + 1), .05, .5), krank: w.art === 'humpeln' ? (w.seite === 'Left' ? 0 : 1) : -1 };
 }
@@ -38,8 +41,10 @@ const tritt = (P, n) => n - (P.krank >= 0 && n > 0 && n <= P.N && n % 2 !== P.kr
 export function tritte(w, p) { const P = plan(w, p), R = []; for (let n = 1; n <= P.N + 1; n++) { let a = 0, b = 1; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (takt(P, m) < tritt(P, n)) a = m; else b = m; } R.push([w.t0 + a * P.dau, n % 2 ? 'Right' : 'Left']); } return R; }
 
 export function gang(w, t, p) {
-  const P = plan(w, p), { A, N, L, h, alt } = P, E = N + 1, ph = takt(P, cl((t - w.t0) / P.dau)), rot0 = w.start ?? P.ri, rot1 = w.blick ?? P.ri, weit = (a, b) => Math.max(0, Math.abs(wi(0, b - a, 1)) - 70) / 65, da = Math.min(1.2 + weit(rot0, P.ri), E), de = Math.min(1.5 + weit(P.ri, rot1), E), rot = (n) => wi(wi(rot0, P.ri, weich(n / da)), rot1, weich((n - E + de) / de)), yaw = rot(ph);   // grosse Drehungen brauchen mehr Schritte
-  const k = weich(ph / .9) * weich((E - ph) / .9), vor = P.S > 1e-3 ? cos((P.mov - yaw) * G) : 0, g = cl(L / P.bein / .79, .3, 1.2), gh = P.S > 1e-3 ? g : .3, b0 = p.art.breit, wo = (q) => v(w.von[0] + P.ex * q, 0, w.von[1] + P.ez * q);
+  const bg = w.punkte && bogen(w), P = plan(bg ? { ...w, laenge: bg.S, richtung: 0 } : w, p), { A, N, L, h, alt } = P, E = N + 1, ph = takt(P, cl((t - w.t0) / P.dau));
+  if (bg) { P.ri = bg.r(0); P.mov = P.ri; } const riN = (n) => (bg ? bg.r(strecke(P, cl(n, 0, E))) : P.ri); if (bg) P.mov = riN(ph);
+  const rot0 = w.start ?? P.ri, rot1 = w.blick ?? riN(E), weit = (a, b) => Math.max(0, Math.abs(wi(0, b - a, 1)) - 70) / 65, da = Math.min(1.2 + weit(rot0, P.ri), E), de = Math.min(1.5 + weit(P.ri, rot1), E), rot = (n) => wi(wi(rot0, riN(n), weich(n / da)), rot1, weich((n - E + de) / de)), yaw = rot(ph);   // grosse Drehungen brauchen mehr Schritte
+  const k = weich(ph / .9) * weich((E - ph) / .9), vor = P.S > 1e-3 ? cos((P.mov - yaw) * G) : 0, g = cl(L / P.bein / .79, .3, 1.2), gh = P.S > 1e-3 ? g : .3, b0 = p.art.breit, wo = (q) => (bg ? bg.p(q) : v(w.von[0] + P.ex * q, 0, w.von[1] + P.ez * q));
   // Rumpf: wandert gleichmaessig, eine Spur schneller in der Doppelstuetze
   const s = strecke(P, ph) + L * (A.wieg / (2 * PI) * sin(2 * PI * (ph - .1)) * k + (P.krank >= 0 ? .07 * sin(PI * (ph - .3)) * (P.krank ? -1 : 1) * k : 0)), o = wo(s), r = { ort: [o.x, o.z, yaw], k, ph };
   // Fussstellen (seitwaerts geht der vordere Fuss vor, der andere schliesst auf, nichts kreuzt): Anfang und Ende wie im Stand (volle Breite), unterwegs schmaler
