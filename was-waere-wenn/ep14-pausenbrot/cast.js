@@ -24,7 +24,7 @@ const P = require('../engine/props.js'), HA = require('../engine/haende.js'), MU
 const E1 = require('../ep01-ein-bein/cast.js'), E6 = require('../ep06-haus-zieht-um/cast.js'), E10 = require('../ep10-schnur/cast.js'), E11 = require('../ep11-tuerklinke/cast.js');
 const { JACKE, RUCKSACK, HALBSCHUH, teile, koepfe } = E11.TEILE, SOCKE = E6.TEILE.SOCKE;
 const D = Math.PI / 180, mix = (a, b, k) => a + (b - a) * k, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), norm = w => ((w + 180) % 360 + 360) % 360 - 180;
-const C = {}; for (const n in E10) C[n] = { ...E10[n], free: undefined };
+const C = {}; R.Look.fingerInk = 1; // Fingerlinien dunkelblau wie alle Umrisse for (const n in E10) C[n] = { ...E10[n], free: undefined };
 for (const n of Object.keys(C)) if (/^(du\d|jule|mama|kl\d|bm|rosi|rohrbach)/.test(n)) delete C[n]; // nur Statisten uebernehmen
 
 const ROT = '#d63a2f', GELB = '#ffcb3d', WEINROT = '#8e2440', HEMD = '#a9cdec', WESTE = '#35487e', WEISS = '#fbfaf4', ORANGE = '#f0792b';
