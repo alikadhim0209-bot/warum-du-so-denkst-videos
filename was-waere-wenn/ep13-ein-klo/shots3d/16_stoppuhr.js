@@ -29,12 +29,12 @@ module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 0 }), E = re
     k.sfx('schritte_stein', 0, .5, { dauer: .9 }); k.sfx('stoff', s + .1, .8); k.sfx('holz', s + .5, .6); k.sfx('papier', g - .05, .7); });
   // 5 Drei Minuten? In der Tuer, eine Hand schon am Blatt
   const griff = (g, hoch = 1.22) => { const a = -g * Math.PI / 180; return [-.55 + 1.0 * Math.cos(a) - .13 * Math.sin(a), 7.62 + 1.0 * Math.sin(a) + .13 * Math.cos(a), hoch]; };
-  S(4, 'klomarkt_a', f('l_c_tuer'), k => { E.nische(k); k.weg([0, 1, 'lin']); k.hand(2); const W = [[0, 68], [k.d, 58, 'lin']], g = k.kf(W);
+  S(4, 'klomarkt_a', f('l_c_tuer'), k => { E.nische(k, { stange: false }); k.weg([0, 1, 'lin']); k.hand(2); const W = [[0, 68], [k.d, 58, 'lin']], g = k.kf(W);
     E.blatt(k, W); H.du(k, { welt: [.08, 7.42], blick: -50, legs: 'kreuz', freq: 2, emo: [[0, 'curious'], [.75, 'touched']], blinz: .6, look: [.5, .1], arms: { L: [.2, .4, 'grip', 0, 'front'], R: [-.05, .45, 'grip', 0, 'front'] }, hold: { R: 'klopapier' }, greif: { L: griff(g) } }); });
   // warmes Licht hinter den Fugen des Blatts, damit dort niemand durchblitzt
   const fuge = (k, g) => k.draw(c => { const a = -g * Math.PI / 180, P = [[.01, .03], [1.07, .03], [1.07, 2.28], [.01, 2.28]].map(([u, z]) => k.p3(-.55 + u * Math.cos(a), 7.62 + u * Math.sin(a), z)); c.fillStyle = X.col('#ffe9ae'); c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)); c.closePath(); c.fill(); });
   // 6 Tuer zu, Klick
-  S(5, 'klomarkt_a', f('l_zu'), k => { const z = k.w('Uhr') + .02, W = [[0, 56], [z, 0, 'in']], g = k.kf(W); k.weg([0, 1, 'lin']); k.hand(2); k.shake(z, .16, 4); E.nische(k);
+  S(5, 'klomarkt_a', f('l_zu'), k => { const z = k.w('Uhr') + .02, W = [[0, 56], [z, 0, 'in']], g = k.kf(W); k.weg([0, 1, 'lin']); k.hand(2); k.shake(z, .16, 4); E.nische(k, { stange: false });
     if (g > 1) H.du(k, { welt: [[0, .14, 7.75], [z, .05, 8.2]], blick: -72, legs: 'muss', emo: 'touched', arms: { L: [.2, .4, 'grip', 0, 'front'], R: [-.05, .45, 'grip', 0, 'front'] }, hold: { R: 'klopapier' }, greif: { L: griff(g, .86) } });
     fuge(k, g); E.blatt(k, W); sitzt(k, { blinz: .95, emo: [[0, 'neutral'], [z + .3, 'smile']], blick: -95, look: [[0, -.5, .2], [z - .42, .4, 1.6], [z + .08, .4, 1.6], [z + .3, -.3, .1]], pitch: [[z - .42, 0], [z - .3, .8], [z + .1, .8], [z + .32, 0]], noblink: k.t > z - .4, arms: { L: [-.04, .62, 'point', 0, 'front'], R: uhrArm }, greif: { R: UO, L: { welt: [UO[0], UO[1], UO[2] + .155 + .045 * (1 - gl(k.t, z - .08, z) + gl(k.t, z + .08, z + .2))], k: [[z - .42, 0], [z - .12, 1], [z + .14, 1], [z + .42, 0]] } }, hold: { R: UHR({ druck: gl(k.t, z - .07, z) - gl(k.t, z + .06, z + .18), zeit: Math.max(0, k.t - z) }) } });
     k.sfx('tuer_knarrt', 0, .5); k.sfx('tuer_zu', z - .03, .9); k.sfx('stoppuhr_klick', z, 1); });

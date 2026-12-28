@@ -4,7 +4,7 @@
 // E.gruppe(k, o)           Buergermeister, Becker, Papa, Jule, Brandt, Polizist auf ihren Plaetzen. o.bm / o.papa / ... = Zusatz je Person, o.ohne = ['jule', ...]
 // E.stadt(k, n, o)         die ganze Stadt vor der offenen Tuer (Gasse vor der Tuer und die Plaetze der Hauptfiguren bleiben frei). o.extra(i, x, y, abstand)
 // E.blatt(k, winkel)       bewegtes Tuerblatt in Fahrten mit _z(ohne=True): 0 = zu, 105 = offen. Vor den Figuren rufen, die davor stehen, nach denen dahinter
-// E.nische(k)              Wagenheber und Balken in der Nische links (stehen seit Kapitel 13 dort)
+// E.nische(k, o)           { stange: false } = ohne Kurbelstange. Wagenheber und Balken in der Nische links, genau wie am Ende von Kapitel 13 (T.stuetze aus _teil_d.js). E.lenker(k) = fehlendes Rohr am Fahrrad der Kulisse
 // E.bmHut(k, o)            Buergermeister ab Kapitel 15 mit Hut in beiden Haenden. o.hutU: 0 = Hut auf dem Kopf, 1 = vor dem Bauch (Standard, so bleibt er auch in 16); Keyframes = er nimmt ihn ab. o.fass: 0..1 = Haende an der Krempe. o.zitter: 0..1. In E.gruppe: { bm: { hutU: 1 } }
 // E.hoch(name, t0, o)      Angaben fuer eine Figur, die ab t0 die Hand hebt: { ...E.hoch('papa', .3) }. o.s = 'L'|'R' (Bildseite von vorn), o.vor = Armhaltung davor, o.aus / o.auf = Ort der Hand in Armlaengen, o.beuge = Knick im Ellbogen, o.lage = 'weg' (Arm hinter dem Kopf), o.phase
 // E.arm(k, [x, y, z], t0, o) nur ein gestreckter Arm mit offener Hand aus der Menge (Hand am Ende auf Hoehe z, kommt ab t0 von unten): o.nm = Figur fuer Haut und Aermel, o.d = -1|1 Daumenseite, o.neig, o.i, o.s Groesse
@@ -23,7 +23,7 @@ module.exports = (X, H) => {
   E.plaetze = PL;
   E.stadt = (k, n = 170, o = {}) => { const S = PL.map(q => { const p = k.p3(q[0], q[1], .9); return [...q, p.z, p.x, p.ppm]; }).filter(q => q[3] > .8 && q[4] > -q[5] * .6 && q[4] < 1920 + q[5] * .6 && (!o.wo || o.wo(q[0], q[1]))).sort((a, b) => a[3] - b[3]).slice(0, n).reverse(), zu = o.zu || O.lore;
     for (const [x, y, i, z] of S) { const q = rnd(i * 2.3 + 4), b = Math.atan2(zu[1] - y, zu[0] - x) / G; H.A(k, H.LEUTE[(i * 5 + 3) % H.LEUTE.length], [x, y], { blick: b + (q - .5) * 14, legs: ['muss', 'steif', 'kreuz', 'muss'][i % 4], freq: .6 + .6 * q, arms: ARM[(i * 3) % ARM.length], emo: o.emo || ['worried', 'curious', 'awkward', 'strain'][i % 4], kopf: 5 * Math.sin(k.wt * (.45 + .3 * q) + i), phase: q * 6, ...(o.extra ? o.extra(i, x, y, z) : {}) }); } };
-  E.nische = k => { H.D.heber(k, [-1.27, 7.5, .02], { hoch: 1, dreh: 40 }); H.D.balken(k, [-1.27, 7.5, .36], [-1.27, 7.5, 2.32]); };
+  const T = require('./_teil_d')(X, H); E.nische = (k, o = {}) => T.stuetze(k, 10, o); E.lenker = T.lenker;
   // Tuerblatt: Angel (-.55, 7.62), 1.08 breit, 2.27 hoch, 10 cm dick. Senkrechte Streifen des Blender-Bildes, je Streifen richtig verkuerzt
   E.blatt = (k, grad) => k.draw(c => {
     const g = H.wert(k, grad, 0), a = -g * G, r = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a), Math.cos(a)], pk = (u, d, z) => k.p3(-.55 + r[0] * u + n[0] * d, 7.62 + r[1] * u + n[1] * d, z), K = k.q3.kam;
