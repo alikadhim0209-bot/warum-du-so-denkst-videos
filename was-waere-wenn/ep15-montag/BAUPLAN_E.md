@@ -3,10 +3,12 @@ Form: **Nr · Anker · Kulisse/Fahrt** · Körper · Hände · Gesicht/Blick · 
 
 **Roter Faden im Bild:** Serviette (06 weich → 07 Schrift läuft → 10 abgezogen) · Umdrehen des Loses (06 mühsam, beide Hände → 11 sofort) · Rot am Fenster (Wasser kommt an der Scheibe höher: 10, 5, 1, 0 cm) · Bodenwasser im Zimmer (07 trocken bis auf Pfützen, 08 Anfang 0, Ende 2 cm, 09 5 cm, 10 bis „Klack“ 7 cm, danach läuft es ab) · Rad: heil (07) → ab (08) → schief (ab 09 Z5, bleibt schief, auch in 11).
 
+Gültige Klangnamen: nur aus `klang11/klang.json`. „Klack“ = `klack`, Strahlen = `wasserstrahl`, Hörer auflegen = `aufgelegt`, Serviette abziehen = `klebeband` leise, Mama = `stempel`.
+
 ## 06 alarm (Wache aus Teil D)
 1. Z1 · Wache nah an der Glocke, dann Schwenk · Hammer schlägt die Glocke, vier Leute springen im Hintergrund auf · DU greift den Helm vom Haken, setzt ihn mit beiden Händen auf · Augen leuchten · alarmglocke, schritte
-2. [1 'Stange'] · Stange · DU rutscht (`fall` gebremst durch Griff, Hände außen herum, Beine umschlungen), landet in den Knien · Zähler springt 37 → **38** auf „achtunddreißig“ · stange_rutschen, landung
-3. [1 'achtunddreißig' +.5] · Tor offen, Straße unter Wasser, zwei tragen ein Schlauchboot am Löschwagen vorbei, DU bleibt mit Armen im Schwung stehen · waten, r_regen_stark
+2. [1 'Stange'] · Stange · DU rutscht (`fall` gebremst durch Griff, Hände außen herum, Beine umschlungen), landet in den Knien · Zähler springt 37 → **38** auf „achtunddreißig“ · stange, landung
+3. [1 'achtunddreißig' +.5] · Tor offen, Straße unter Wasser, zwei tragen ein Schlauchboot am Löschwagen vorbei, DU bleibt mit Armen im Schwung stehen · waten, r_regen
 4. Z2 · Tafel, Kamera fährt Lampe für Lampe, stoppt je Wort „eins/zwei/drei“, grüner Schein wandert über DUs Helm · *jede Lampe neu* · ding leise
 5. Z3 · Vier: rot, pulsiert langsam; Kamera steht fast; Gesicht im roten Schein (Profil) · 0,5 s
 6. Z4 · Quast halbnah, hebt eine Kiste kaputter Birnen, hält eine hoch und schüttelt sie am Ohr · sehr zufrieden · Birnen klirren
@@ -21,9 +23,9 @@ Form: **Nr · Anker · Kulisse/Fahrt** · Körper · Hände · Gesicht/Blick · 
 15. Z11 · dieselbe Kamera, Platz ist leer, Helmhaken schaukelt, nasse Fußspuren zum Tor, Quasts Augen wandern nach. Draußen klein: DU rennt durchs Wasser, spritzwasser
 
 ## 07 klappe
-1. Z1 · A_d_hoch · DU rennt die Treppe hoch, hält den Helm fest, lehnt sich in den Wind, Jacke flattert · Regen quer, Stadt klein darunter · r_regen_stark, waten → schritte_stein
-2. [1 'Ein'] · I_tot · Tür fliegt auf, DU im Türlicht · Kamera nimmt Stuhl, Fenster, Rad je Wort (Stuhl/Fenster/Rad) · Staubwolke, Kalender flattert · tuer_auf, r_regen_dach
-3. Z2 · **A_d_schnitt** · Schnittbild: „Stadt“ = links unten gehen warme Fenster auf, „Fluss“ = rechts Wasser, „höher“ = gestrichelte Linie wandert vom Wasserspiegel waagerecht nach links hoch über die Straße, kleiner Pfeil. 0,6 s. Wasser schwappt. In der Mitte winzig das Haus mit Licht. wasser_rauscht dumpf
+1. Z1 · A_d_hoch · DU rennt die Treppe hoch, hält den Helm fest, lehnt sich in den Wind, Jacke flattert · Regen quer, Stadt klein darunter · r_regen, waten → schritte_stein
+2. [1 'Ein'] · I_tot · Tür fliegt auf, DU im Türlicht · Kamera nimmt Stuhl, Fenster, Rad je Wort (Stuhl/Fenster/Rad) · Staubwolke, Kalender flattert · tuer_auf, r_regen (dumpf .6)
+3. Z2 · **A_d_schnitt** · Schnittbild: „Stadt“ = links unten gehen warme Fenster auf, „Fluss“ = rechts Wasser, „höher“ = gestrichelte Linie wandert vom Wasserspiegel waagerecht nach links hoch über die Straße, kleiner Pfeil. 0,6 s. Wasser schwappt. In der Mitte winzig das Haus mit Licht. r_flut (dumpf)
 4. Z3 · I_flussfenster · Wasser 10 cm unter Rot an der Scheibe, zwischen beiden DUs Hand mit gespreiztem Maß; Blick · *Schwappen berührt fast Rot* 
 5. [3 'hängst'] · I_rad · DU packt das Rad oben (Hände am Kranz), zieht mit ganzem Gewicht; Rad steht wie Beton (0°)
 6. [3 'Füßen'] · I_rad andere Seite · DU hängt am Rad wie ein Faultier, Füße auf Speichen, Helm rutscht über die Augen · streng, stoff · 0,5 s
@@ -38,7 +40,7 @@ Form: **Nr · Anker · Kulisse/Fahrt** · Körper · Hände · Gesicht/Blick · 
 15. Z12 · Opa sieht DU an, warm, müde; [12 'Damit'] DU sieht auf die eigene Jackentasche, Ecke vom Los · 0,8 s
 
 ## 08 rad
-1. Z1 · I_rad · Rücken an Rücken am Rad, beide drücken links herum, Rad geht 12°, 20°, ruckt (Körper rutscht nach), [1 'dann'] bricht: beide stolpern zurück, Rad in vier Händen (Achsstumpf blank) · rad_quietscht, rad_bricht, k.shake · 0,6 s starr
+1. Z1 · I_rad · Rücken an Rücken am Rad, beide drücken links herum, Rad geht 12°, 20°, ruckt (Körper rutscht nach), [1 'dann'] bricht: beide stolpern zurück, Rad in vier Händen (Achsstumpf blank) · rad_quietscht, dann donner leise + hammer, k.shake · 0,6 s starr
 2. Z2 · DU und Opa nebeneinander halten das Rad wie ein Tablett, Gesicht zum Zuschauer hin. Z3 · Opa allein: „Nein.“ trocken
 3. Z4 · I_flussfenster · Wasser **5 cm** unter Rot, Fünf Finger der Hand passen genau dazwischen · [4 'Unter'] I_leck: Strahl 1; [4 'drei'] Strahl 2 und 3. DU hält einen mit der Handfläche zu, sofort kommt der nächste; Bodenwasser beginnt
 4. Z5 · I_telefon · DU nimmt den Hörer, dreht, wartet. [5 'geht'] Wache leer, Telefon hüpft auf dem Tisch. [5 'sucht'] Straße im Regen, Quast mit Taschenlampe sieht unter einen Gullydeckel/Blumentopf
@@ -51,7 +53,7 @@ Größe Kopf/Bildhöhe: Becker 1/5 · Brandt 1/4 · Friseur+Flugzeug (Fenster f�
 1. Z1 · I_tuer · Tür auf, Becker im Regen, Ranzen, Schleifen; [1 'Schutzbrille'] Halbnah, Brille ploppt auf die Nase · Z2 stolz · Z3 DU über das Rad hinweg · Z4 „Nein.“, 0,4 s, sie klappt die Brille herunter
 2. Z5 · I_radnah · Funken, blaues Licht zuckt über alle Wände, Opa hält Schirm vor DU. [5 'schief'] Rad 9° schief, alle legen den Kopf schief. schweissen
 3. Z6 · I_leck · Brandt trägt den Teigklumpen (40 kg: Rücklage, kurze Schritte), klatscht ihn auf Loch 1, 2, 3; Teig hält, Strahl stirbt. Z7 klopft mit der Faust darauf: klingt wie Beton. Pfeife hüpft
-4. Z8 · I_stadtfenster · Lichtkegel wandert durchs Zimmer, Schatten kreisen; [8 'leuchtet'] Flugzeug riesig vor dem Fenster, Friseur im Cockpit kämmt sich, winkt mit dem Kamm · flugzeug_vorbei
+4. Z8 · I_stadtfenster · Lichtkegel wandert durchs Zimmer, Schatten kreisen; [8 'leuchtet'] Flugzeug riesig vor dem Fenster, Friseur im Cockpit kämmt sich, winkt mit dem Kamm · flugzeug
 5. Z9 · I_flussfenster · **1 cm**. [9 'Alle'] I_tot Kette: Opa, DU, Becker, Brandt, Mama, Quast, Richter ziehen, Rad 0°. [9 'Bolzen'] I_loch hinein ins Dunkle bis zum Rost
 6. Z10 · I_kreis Gesichter; einer nach dem anderen sieht DU an; [10 'Bohrer'] DU fährt mit der Zunge über den Zahn hinten links, Augen werden groß · 0,7 s
 7. Z11 · I_tuer · Tür schwingt auf, Gegenlicht, Regen, Silhouette mit Mütze, Kittel weht. Alle drehen sich um
@@ -63,7 +65,7 @@ Größe Kopf/Bildhöhe: Becker 1/5 · Brandt 1/4 · Friseur+Flugzeug (Fenster f�
 3. Z3 Mama halbnah am Rad, Stempel in der Hand · Z4 Opa, Z4 'Zieh' alle packen zu
 4. Z5 · I_rad/I_kreis · Fahrer mit Bohrer im Loch (hinten links), alle lehnen sich gemeinsam in die Kurve wie im Bus; [5 'Türen'] Rad ruckt 3°, 6° · Späne, Rost
 5. Z6 · I_radnah · **Klack.** Rad springt 15° nach links, alles hält: Funken weg, Wasser am Fenster steht ruhig, Tropfen hängen; ein Teigkrümel fällt. **0,8 s, leisestes und größtes Geräusch, sonst Stille**
-6. Z7 · A_ko_tor Wasser schießt durchs Tor, dann A_k_luft: Fluss biegt ab, Kanal um die Stadt, Wiese. [7 'Minigolf'] A_k_golf: Windmühle dreht sich im Wasser, Ball rollt/schwimmt ins Loch · flut_ab
+6. Z7 · A_ko_tor Wasser schießt durchs Tor, dann A_k_luft: Fluss biegt ab, Kanal um die Stadt, Wiese. [7 'Minigolf'] A_k_golf: Windmühle dreht sich im Wasser, Ball rollt/schwimmt ins Loch · r_flut
 7. Z8 · Brücke mit Messstab (Teil D): 4 → 3,9 → 3,8, je Wort ein Strich; [8 'blaue'] A_k_strich trocken, letzter Tropfen, Regen hört auf, Sonne wandert darüber
 8. Z9 · I_boden · alle am Boden, Teig in Haaren, Wasser läuft ab; [9 'Opa'] Opa zieht am Stiefel (Rücklage, Ruck), kippt Wasser aus, Ringelsocke, Zehen wackeln; alle sehen hin · 0,8 s
 9. Z10 · A_k_stufe · DU und Opa allein auf der Stufe, Abendlicht, Stiefel daneben. DU nimmt den Helm ab, dreht ihn in den Händen. 0,7 s. Z11 Opa, ohne aufzusehen. Z12 DU. 
