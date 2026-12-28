@@ -988,7 +988,7 @@ def feuerzimmer(v):
     with grp('teppich'):                                                   # Strassenteppich
         box(.45, -2.35, 0, 1.7, 1.25, .012, flausch('#7f9a6a', '#5f7a4c'), .005); q = flausch('#6a6a70', '#505058')
         for a, b, c, d in ((.45, -2.62, 1.7, .22), (.45, -2.02, 1.7, .22), (.05, -2.35, .22, 1.25), (1.0, -2.35, .22, 1.25)):
-            box(a, b, .001, c, d, .0125, q, .003)
+            box(a, b, .001 if c > 1 else .0022, c, d, .0125, q, .003)
         L = [[(x, y, .0142), (x + .06, y, .0142), (x + .06, y + .012, .0142), (x, y + .012, .0142)] for y in (-2.626, -2.026) for x in [-.36 + i * .12 for i in range(14)]]; flaeche(L, mat('#f3ecd8', 1))
         bau(lambda: spielauto(.36), .62, -2.0, .014, 4); bau(lambda: spielauto(.22, '#c4261f', False), 1.0, -2.5, .014, 80); bau(lambda: spielauto(.2, '#4f7fb0', False), .1, -2.62, .014, 182)
         for x, y, c, k_ in ((.52, -2.36, '#d9a070', .2), (.74, -2.3, '#c98a6a', .14)):         # Kloetzchenhaus, das "brennt"

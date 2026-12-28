@@ -85,3 +85,9 @@ Tisch 6,6 × 1,15 längs x, Platte **0,75**. Sitzhöhe **0,47**. x −5,2…5,2,
 
 ## Vorschlag für BODEN in engine/fahrt.js (nicht eingetragen)
 `e15_klein: { rgb: [44, 28, 36], schlag: .44, kontakt: .74 }, e15_klein_haustuer: { rgb: [40, 40, 48], schlag: .36, kontakt: .74 }, e15_klein_feuerzimmer: { rgb: [48, 28, 34], schlag: .42, kontakt: .74 }, e15_klein_rathaus: { rgb: [44, 14, 20], schlag: .4, kontakt: .74 }, e15_klein_kino: { rgb: [30, 14, 18], schlag: .5, kontakt: .76 }`
+
+## Stand
+- Kulissen sind für Kap. 02, 03 und 05 eingefroren. Alle Fahrten liegen nur als Entwurf in `build/fahrten`; Endfahrten `--final` rechnen die Kulisse aus dem aktuellen Code neu.
+- **Im Code neuer als der Entwurf:** `cockpit` (dunkle Platte im Bild behoben, Blendschutz sitzt jetzt vorn unter der Scheibe), `rathaus` (nur Laub draußen heller), `geburtstagr_fenster`, `geburtstagr_fensterk`, `geburtstagr_d_fenster` (draußen jetzt Hecken und Bäume). Beim ersten Endbild kurz ansehen, vor allem `cockpit`.
+- Fahrten mit `d_`, `d5_` am Dateiende stammen von den Kapiteln.
+- **Bekannter Fehler, wegen des Einfrierens nicht behoben:** `feuerzimmer_tot` zeigt am Anfang der Fahrt ein schwarzes Quadrat auf dem Straßenteppich (Kreuzung, zwei Flächen auf gleicher Höhe) und eine schwarze Fuge am Regal rechts. Am Ende der Fahrt ist beides aus dem Bild: `k.weg` auf die zweite Hälfte legen und ansehen. Sauber wäre: in `feuerzimmer()` die beiden Querstraßen des Teppichs 1 mm höher legen.
