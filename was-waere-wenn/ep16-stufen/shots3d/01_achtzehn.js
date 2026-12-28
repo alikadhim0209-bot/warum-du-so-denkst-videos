@@ -28,12 +28,12 @@ module.exports = (S, T) => {
 
   // 6 Koerper: DU sitzt auf dem Handlauf und rutscht hinunter, mit jeder Stufe juenger und kleiner, landet auf beiden Fuessen · Haende: hoch in der Luft · Gesicht: Freude
   //   Geraeusche: Toene abwaerts, Landung
-  S(5, FL, fa('f_rutsch'), k => { k.weg([[0, .02], [1.75, .85, 'io'], [3.7, 1]]); k.hand(3.5); const t0 = .25, t1 = 1.55, u = Math.pow(T.clamp((k.wt - t0) / (t1 - t0)), 1.5), s = 8 * (1 - u), n = Math.min(8, Math.ceil(s)), tn = t0 + (t1 - t0) * Math.pow((8 - n) / 8, 1 / 1.5), F = H.FEDER(k.wt - tn, .4), alt = n === 8 ? 18 : H.alter('du', n + 1) + (H.alter('du', n) - H.alter('du', n + 1)) * F.a;
+  S(5, FL, fa('f_rutsch'), k => { k.weg([[0, 0], [.3, .04], [1.7, .9, 'io'], [3.7, 1]]); k.hand(3.5); const t0 = .25, t1 = 1.55, u = Math.pow(T.clamp((k.wt - t0) / (t1 - t0)), 1.5), s = 8 * (1 - u), n = Math.min(8, Math.ceil(s)), tn = t0 + (t1 - t0) * Math.pow((8 - n) / 8, 1 / 1.5), F = H.FEDER(k.wt - tn, .4), alt = n === 8 ? 18 : H.alter('du', n + 1) + (H.alter('du', n) - H.alter('du', n + 1)) * F.a;
     for (let i = 7; i >= 0; i--) k.sfx('juenger', t0 + (t1 - t0) * Math.pow((8 - i) / 8, 1 / 1.5), .5, { halbton: i - 7 });
     k.sfx('stoff', t0, .4); k.sfx('landung', t1 + .24, .6); k.shake(t1 + .24, .2, 6);
     const y = -3.6 - .28 * (s - .5), z = .18 * s + .84, nm = 'du' + Math.round(alt * 50) / 50, sp = k.sprung(t1, [.5, -3.46, .84], [.35, -2.85, 0], .05);
     if (k.wt < t1) A(k, nm, [.53, y, z], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5 });
-    else A(k, 'du', sp.welt, { blick: [[0, 90], [sp.t1 + .4, 90], [sp.t1 + 1, -40]], legs: [[0, 'jump'], [sp.t1, 'landen'], [sp.t1 + .35, 'stand']], arms: [[0, 'cheer'], [sp.t1 + .3, 'hips']], emo: [[0, 'joy'], [sp.t1 + .6, 'smile']] }); });
+    else A(k, 'du', sp.welt, { blick: [[0, 90], [sp.t1 + .4, 90], [sp.t1 + 1, 58]], legs: [[0, 'jump'], [sp.t1, 'landen'], [sp.t1 + .35, 'stand']], arms: [[0, 'cheer'], [sp.t1 + .3, 'hips']], emo: [[0, 'joy'], [sp.t1 + .6, 'smile']] }); });
 
   // 7a Schnitt durch das ganze Haus (Ausschnitt wie in 04, 07, 11): DU steht klein im Flur, winkt
   const imFlur = (k, o) => A(k, 'du', [0, -3.0], { blick: 0, ...o });
