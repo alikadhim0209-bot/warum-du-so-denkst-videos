@@ -12,7 +12,7 @@ module.exports = (S, T) => {
 
   // 1  Koerper: rennt die Treppe hoch, lehnt sich in den Wind · Haende: eine haelt den Helm · Gesicht: aufs Haus · neu: Haus kommt ins Bild · schritte_stein, Sturm · Regen in Schichten, IK-Fuesse auf den Stufen
   S(1, DA, D_('d_hoch'), k => {
-    k.weg([.16, .95, 'io']); k.hand(5); wetter(k); k.mood('m_spannung2'); H.regen(k, 4, { tiefe: 'hinten' });
+    k.weg([.27, .95, 'io']); k.hand(5); wetter(k); k.mood('m_spannung2'); H.regen(k, 4, { tiefe: 'hinten' });
     for (let t = .1; t < k.d; t += .28) k.sfx('schritte_stein', t, .5, { von: 0, dauer: .25 });
     du(k, [[0, -2.0, -8.3, -3.05], [k.d * .86, -2.0, -2.1, -1.15, 'lin'], [k.d + .1, -2.0, -1.0, -1.15, 'lin']], { blick: 90, legs: 'run', arms: { L: [.1, -.75, 'grip', 0, 'front'], R: [.5, .3, 'fist', 2, 'mid'] }, lean: 9, emo: 'determined' }); H.regen(k, 4, { tiefe: 'vorn' });
   });
