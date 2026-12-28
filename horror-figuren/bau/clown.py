@@ -12,15 +12,15 @@ WEISS, TINTE, GELB, BLAU = '#e9e5da', '#1c2450', '#ffc814', '#2f7fd6'
 # ------------------------------------------------------------------ Koepfe
 DUG = dict(kopf=[('oval', .6), ('schmal', .3)], kiefer=[('spitz', .35), ('weich', .3)], augen=[('mandel', .75), ('gross', .35)], nase=[('gerade', .3), ('schmal', .3)], mund=[('voll', .5)], ohr=('klein', .5), wange=('hoch', .7), koerper=('schmal', .5))
 DUS = dict(jung=1, lidform='mandel', form='normal', brauen=.050, braue='#2a1c18', nase='punkte', wimpern=4, ecken=0, kinn=0, unter=0); DUA = dict(rp=.15, ri=.46, iris='#3a2216', weiss='#f7f2ea')
-R['clown.du'] = K_(DUG, DUS, dict(haut='#d9a580', lippe='#bf5860', wange='#e08d78'), augen=DUA)
+R['clown.du'] = K_(DUG, DUS, dict(haut='#d6a68a', lippe='#b8606a', wange='#d3947f'), augen=DUA)
 R['clown.klein'] = K_(DUG, dict(DUS, brauen=0, wimpern=3), dict(haut=WEISS, lippe='#b9a9a0', wange='#dcd4c8', nagel='#e9e5da'), augen=DUA)
 R['clown.behrens'] = K_(dict(kopf=[('oval', .5), ('lang', .25)], kiefer=[('kantig', .3), ('spitz', .3)], augen=['mittel', ('schlupf', .35), ('saecke', .3)], nase=[('gerade', .6), ('schmal', .4)], mund=[('duenn', .7), ('breit', .3)], ohr=('anliegend', .5), wange=[('hoch', .8)], koerper=('schmal', .5)),
-    dict(form='hoch', brauen=.030, braue='#8b847c', lidform='zart', nase='punkte', falten=0, ringe=1, stirn=0, ecken='hoch', kinn=0, wimpern=3), dict(haut='#e6bfa4', lippe='#9c3b46', wange='#d3937e', ringstark=.22, ring='#8a5f68', nagel='#8f2f3a'), augen=dict(rp=.11, ri=.42, iris='#8fa9b8', weiss='#f1ece4'))
+    dict(form='hoch', brauen=.030, braue='#8b847c', lidform='zart', nase='punkte', falten=0, ringe=1, stirn=0, ecken='hoch', kinn=0, wimpern=3), dict(haut='#e4c2ac', lippe='#9c3b46', wange='#dbae9b', ringstark=.22, ring='#8a5f68', nagel='#8f2f3a'), augen=dict(rp=.11, ri=.42, iris='#8fa9b8', weiss='#f1ece4'))
 CG = dict(kopf=[('lang', .55), ('schmal', .25)], kiefer=[('lang', .9), ('spitz', .3)], augen=[('riesig', .55), ('tief', .5)], nase=[('lang', .4), ('schmal', .5)], mund=[('breit', .7), ('duenn', .8), ('tief', 1.5)], ohr=('lang', .7), wange=('hohl', 1.0), stirn=('hoch', .6))
 for n in ('sitz', 'lang'):
     R['clown.' + n] = K_(CG, dict(jung=1, form='hoch', brauen=0, lidform='zart', nase='punkte', ecken=0, kinn=0, unter=0, wimpern=0), dict(haut=WEISS, lippe='#8f7d78', wange='#d6cfc0', ringstark=.55, ring='#4a4552', mund='#0a0608', nagel='#d8cfb8', nagelrand='#a89a78'), augen=dict(rp=.10, ri=.30, iris='#7f8f94', weiss='#ece4d2', rand='#2c3036', adern=True), mund=dict(zahn='#cbbd92', gross=1.15))
 R['clown.neue'] = K_(dict(kopf=[('rund', .7)], kiefer=[('weich', .6), ('kurz', .3)], augen=[('gross', .8)], nase=('stups', .5), mund=[('voll', .4), ('herz', .3)], ohr=('rund', .5), wange=('pausbacken', .6)),
-    dict(jung=1, lidform='rund', form='bogen', brauen=.050, braue='#4a2a18', nase='punkte', wimpern=4, ecken='hoch', kinn=0, unter=0), dict(haut='#a86c48', lippe='#a8484a', wange='#b8623f'), augen=dict(rp=.15, ri=.46, iris='#4a2c14', weiss='#f7f2ea'))
+    dict(jung=1, lidform='rund', form='bogen', brauen=.050, braue='#4a2a18', nase='punkte', wimpern=4, ecken='hoch', kinn=0, unter=0), dict(haut='#a56d4e', lippe='#a8484a', wange='#aa6648'), augen=dict(rp=.15, ri=.46, iris='#4a2c14', weiss='#f7f2ea'))
 
 # ------------------------------------------------------------------ Bauhelfer
 def knubbel(p, b, h, t, e=.45, farbe='#555', nu=20, nv=12):
@@ -207,10 +207,21 @@ def socke(f):
             m = (t.V[:, 0]*sg > 0) & (t.V[:, 1] > y0 + .02)
             if m.any(): c = f.g(('Left' if sg > 0 else 'Right') + 'Foot'); k = 1 - .24*np.clip((t.V[m, 1] - y0 - .02)/.35, 0, 1); t.V[m, 0] = c[0] + (t.V[m, 0] - c[0])*k; t.V[m, 2] = c[2] + (t.V[m, 2] - c[2])*k
         weg(t, t.V[:, 1] > y0 + .50)
+def haut_unter_stoff(f, teil, farbe):
+    """Haut, die ganz vom Stoff verdeckt ist, bekommt die Stofffarbe: wo beim Heben des Arms etwas durchkommt, sieht man keinen Hautfleck."""
+    from scipy.spatial import cKDTree
+    T = koerper(); N = np.zeros_like(f.V); n = np.cross(f.V[T[:, 1]] - f.V[T[:, 0]], f.V[T[:, 2]] - f.V[T[:, 0]])
+    for i in range(3): np.add.at(N, T[:, i], n)
+    N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; d, i = cKDTree(teil.V).query(f.V); o = teil.V[i] - f.V; h = (o*N).sum(1); seit = np.linalg.norm(o - h[:, None]*N, axis=1); zu = (h > -.03) & (seit < .16) & (d < .45)
+    for _ in range(2):
+        rand = np.zeros(len(zu), bool); q = ~zu[T].all(1); rand[T[q].ravel()] = True; zu &= ~rand
+    for sx in ('Left', 'Right'):   # Achsel und Schulter ganz
+        A, B = f.g(sx + 'Arm'), f.g(sx + 'ForeArm'); u = ((f.V - A)@(B - A))/((B - A)@(B - A)); zu |= region(f, 'Arm', 'Shoulder', 'Spine2', ab=.5) & (np.linalg.norm(f.V - A, axis=1) < np.linalg.norm(B - A)*.62) & (u < .45) & (f.V[:, 1] < f.g('Neck')[1] - .25)
+    f.hautfarbe[zu] = hexc(farbe); print('Haut unter Stoff', int(zu.sum()))
 def du():
     f = Figur(dict(id='clown.du', name='Du', kopf=1.08, strecken=dict(Arm=1.06, ForeArm=1.06), makro=MD)); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); nasenring(f)
     zurueck(f, '#30252f', hell=(.62, 1.45)); pferdeschwanz(f, '#17131c', BLAU)
-    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.05, kante=.22); socke(f); weg(f.teile['kleidung'][-1], f.teile['kleidung'][-1].V[:, 1] < f.g('Spine1')[1] - .25)
+    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.05, kante=.22); socke(f); weg(f.teile['kleidung'][-1], f.teile['kleidung'][-1].V[:, 1] < f.g('Spine1')[1] - .25); haut_unter_stoff(f, f.teile['kleidung'][-1], '#f3ead6')
     f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', 'Spine', 'Spine1', ab=.5) & (V[:, 1] > f.g('LeftFoot')[1] + .35) & (V[:, 1] < f.g('Spine1')[1] + .1), lambda P: .15 + .10*np.clip((P[:, 1] - f.g('Hips')[1])/.5, 0, 1), '#4a6f9c', falten=.045, glatt=5)
     latz(f, '#4a6f9c'); f.fertig(AUS + 'du.glb')
 def latz(f, farbe):
