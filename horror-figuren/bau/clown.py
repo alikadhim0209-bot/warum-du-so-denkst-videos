@@ -174,7 +174,7 @@ def socke(f):
 def du():
     f = Figur(dict(id='clown.du', name='Du', kopf=1.08, strecken=dict(Arm=1.06, ForeArm=1.06), makro=MD)); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); nasenring(f)
     zurueck(f, '#1d1722'); pferdeschwanz(f, '#17131c', BLAU)
-    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.02); socke(f); weg(f.teile['kleidung'][-1], f.teile['kleidung'][-1].V[:, 1] < f.g('Spine1')[1] - .25)
+    f.kleid('shoes05', [GELB, '#f6f1e4']).kleid('toigo_basic_tucked_t-shirt', ['#f3ead6'], lift=.05); socke(f); weg(f.teile['kleidung'][-1], f.teile['kleidung'][-1].V[:, 1] < f.g('Spine1')[1] - .25)
     f.huelle(lambda V: region(f, 'Leg', 'UpLeg', 'Hips', 'Spine', 'Spine1', ab=.5) & (V[:, 1] > f.g('LeftFoot')[1] + .35) & (V[:, 1] < f.g('Spine1')[1] + .1), lambda P: .15 + .10*np.clip((P[:, 1] - f.g('Hips')[1])/.5, 0, 1), '#4a6f9c', falten=.045, glatt=5)
     latz(f, '#4a6f9c'); f.fertig(AUS + 'du.glb')
 def latz(f, farbe):
@@ -192,7 +192,11 @@ def latz(f, farbe):
         L = [V[0, nx if s > 0 else 0] + [-.10*s, -.10, .03]]
         for x, z in ((.60, .42), (.66, .10), (.64, -.30), (.50, -.75), (.30, -.95)):
             q = AV[(abs(AV[:, 0] - x*s) < .16) & (abs(AV[:, 2] - z) < .16) & (AV[:, 1] > o - 1.6)]; L.append(np.array([x*s, (q[:, 1].max() if len(q) else ys + .3) + .05, z]))
-        L = kurve(np.array(L), 30); W2 = np.array([AW[np.argsort(((AV - p)**2).sum(1))[:10]].mean(0) for p in L]); tg = np.gradient(L, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); aus = L - [0, o - 1.6, -.1]; aus /= np.linalg.norm(aus, axis=1, keepdims=True); V2 = []; T2 = []
+        HV = np.vstack([t.V for t in f.teile['kleidung']])
+        for y in np.linspace(o - 1.75, h + .10, 5):
+            x = np.interp(y, [h, o - 1.7], [.42, .30]); q = HV[(abs(HV[:, 0] - x*s) < .20) & (abs(HV[:, 1] - y) < .22)]
+            if len(q): L.append(np.array([x*s, y, q[:, 2].min() - .05]))
+        L = kurve(np.array(L), 30); HW = np.vstack([t.W for t in f.teile['kleidung']]); W2 = np.array([HW[np.argsort(((HV - p)**2).sum(1))[:10]].mean(0) for p in L]); tg = np.gradient(L, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); aus = L - np.stack([L[:, 0]*0, np.minimum(L[:, 1] - .0, o - 1.6), L[:, 0]*0 - .1], 1); aus /= np.linalg.norm(aus, axis=1, keepdims=True); V2 = []; T2 = []
         for i, p in enumerate(L): sd = np.cross(tg[i], aus[i]); sd /= np.linalg.norm(sd); V2 += [p - sd*.14, p + aus[i]*.05, p + sd*.14]
         for i in range(29):
             for k in (0, 1): a = 3*i + k; T2 += [(a, a+3, a+1), (a+1, a+3, a+4)]
@@ -210,11 +214,26 @@ def _clown(n, strecken, makro):
     f.fertig(AUS + n + '.glb')
 def sitz(): _clown('sitz', dict(Hand=1.25, ForeArm=1.06), dict(gender=1, age=.6, muscle=.35, weight=.30, height=.60))
 def lang(): _clown('lang', dict(Neck=1.6, Arm=1.5, ForeArm=1.6, UpLeg=1.42, Leg=1.48, Hand=1.45), dict(gender=1, age=.6, muscle=.32, weight=.22, height=.80))
+def guertel(f, farbe, y, hoch=.13, dick=.07):
+    """Stoffguertel rundum auf dem Mantel, mit Schnalle vorn."""
+    TV = np.vstack([t.V for t in f.teile['kleidung']]); TW = np.vstack([t.W for t in f.teile['kleidung']]); arm = [i for i, k in enumerate(f.kn) if 'Arm' in k or 'Hand' in k]
+    m = (abs(TV[:, 1] - y) < .30) & (TW[:, arm].sum(1) < .2); Q, QW = TV[m], TW[m]; c = np.array([0, (Q[:, 2].min() + Q[:, 2].max())/2]); n = 48; V = []; W = []; T = []
+    for i in range(n):
+        a = 2*PI*i/n; d = np.array([np.sin(a), np.cos(a)]); z = (Q[:, [0, 2]] - c); r_ = np.hypot(*z.T); w = z@d/np.maximum(r_, 1e-6); k = np.where(w > .985)[0]; k = k if len(k) else np.argsort(-w)[:6]; R = np.percentile((z@d)[k], 95) + .03; ww = QW[k].mean(0)
+        for dy, dr in ((-hoch, 0), (-hoch, dick), (hoch, dick), (hoch, 0)): V.append([d[0]*(R + dr), y + dy, c[1] + d[1]*(R + dr)]); W.append(ww)
+        for j in range(3): p, q = i*4 + j, ((i + 1) % n)*4 + j; T += [(p, q, p + 1), (p + 1, q, q + 1)]
+    W = np.array(W); f.dazu('guertel', Teil(np.array(V), np.array(T), hexc(farbe), W/W.sum(1, keepdims=True), kante=.9)); vz = max(v[2] for v in V); f.an('Spine', knubbel((.0, y, vz + .02), .34, .34, .06, .25, '#d9b45a'), name='schnalle', kante=.8)
 def behrens():
     f = Figur(dict(id='clown.behrens', name='Frau Behrens', kopf=1.07, makro=dict(gender=0, age=.66, muscle=.45, weight=.38, height=.56))); f.striche_gesicht().augen().mund(zahn='#efe8d8'); perlen(f)
     f.haar(dict(pony=30, seite=-30, hinten=-44, farbe='#c3c6cc', wild=.05, dicke=.13, breite=20, scheitel=-30, reihen=2, stirn=42, langvorn=.30, lang=.22, bausch=.35), 6)
     f.kleid('toigo_wool_pants', ['#2b2a33']).kleid('toigo_stiletto_booties', ['#5c1f28'])
-    from alle import mantel; mantel(f, '#c1935c', .15, 4.6, .16); kragenring(f, '#efe6d6', .46, 6, .58, .62); kragenring(f, '#a97c48', .30, 26, .60, .74); f.fertig(AUS + 'behrens.glb')
+    from alle import mantel; mantel(f, '#c1935c', .15, 4.6, .16); kragenring(f, '#efe6d6', .46, 6, .58, .62); guertel(f, '#8d6336', f.g('Spine')[1] + .12)
+    o = f.g('Neck')[1]; h = f.g('Spine')[1]
+    for sg in (1, -1): aufstoff(f, [(.52*sg, o - .30), (.50*sg, o - .85), (.24*sg, o - 1.35), (.03*sg, o - 1.95)], .085, '#a5763f', 'revers', r=.03)
+    aufstoff(f, [(-.06, o - 1.95), (-.08, h + .3)], .018, '#6e4a26', 'naht')
+    P = np.vstack([t.V for t in f.teile['kleidung']])
+    for y in (o - 2.25, h + .55): q = P[(abs(P[:, 0] - .12) < .2) & (abs(P[:, 1] - y) < .2)]; f.an('Spine1', knubbel((.12, y, q[:, 2].max() + .03), .16, .16, .07, .7, '#4d2f1c'), name='knopf', kante=.7)
+    f.fertig(AUS + 'behrens.glb')
 def neue():
     f = Figur(dict(id='clown.neue', name='Die Neue', kopf=1.10, makro=dict(gender=0, age=.45, muscle=.45, weight=.60, height=.52))); f.striche_gesicht().augen().mund(zahn='#f8f4ea'); locken(f, '#3a2016'); brille2(f, '#d8a02c')
     f.kleid('toigo_wool_pants', ['#3b4560']).kleid('toigo_ankle_boots_male', ['#7a3f2a'])
