@@ -396,6 +396,11 @@ def kindbild(art):
 
 
 # ================================================================ Raum
+def rueck(c):
+    return dict(cam=((-.3, -.75, 1.52), (.0, 2.6, 1.14), 24), weg=('v',), exp=.18,
+                ank={'tuer': (0, .05, 0), 'du': (SITZ[0], SITZ[1], 0), 'sitz': SITZ, 'arzt': ARZT, 'uhr': UHR, 'lampe': LAMPE, 'wagen': (-1.32, 2.3, .85), 'fenster': (c, YH, 1.56)})
+
+
 def praxis(v):
     T = ('#96d0c1', '#a6d9cb', '#86c4b6', '#c0e5d9')
     wm = mat('#f4d391', .92, noise=.05, noise_scale=1.5)
@@ -406,7 +411,12 @@ def praxis(v):
         for a, b in ((X0, FE[0] - .09), (FE[1] + .09, X1)):
             kacheln('x', a, b, YH, -1, KH - .9, .15, T, z0=.9, seed=5)
         stuck('x', X0, X1, YH, -1, H)
-        fenster(*FE, YH, tief=.22); [setattr(o, 'visible_glossy', True) for o in aussicht(FE[0] - 2.4, FE[1] + 2.0, YH + 1.2, .3, 4.2, 't')]
+        fenster(*FE, YH, tief=.22)
+        if v == 'r':                                                    # Folge 15: Regentag, gegenueber nur eine nasse graue Hauswand
+            for a, b, c, d, f, y in ((-6, 4, -.5, 5, '#a3adbd', 2.6), (-3.4, -1.9, 0, 3.1, '#8b8494', 2.2), (-1.75, .4, 0, 2.6, '#8f9aa0', 2.25)):
+                m_ = mat(f, 1, emit=.75); box((a + b) / 2, YH + y, c, b - a, .02, d - c, m_, 0)
+        else:
+            [setattr(o, 'visible_glossy', True) for o in aussicht(FE[0] - 2.4, FE[1] + 2.0, YH + 1.2, .3, 4.2, 't')]
         for a, b, s in ((FE[0] - .17, FE[0] + .1, 1), (FE[1] - .1, FE[1] + .17, 2)):
             vorhang(a, b, FE[2] - .12, FE[3] + .16, mat('#e8a07a', 1, noise=.08, noise_scale=30), 3, .024, YH - .09); box((a + b) / 2, YH - .092, FE[2] + .36, abs(b - a) * .92, .075, .035, mat('#fff3dc', .9), .012)
         tube([(FE[0] - .26, YH - .09, FE[3] + .17), (FE[1] + .26, YH - .09, FE[3] + .17)], .013, mat(GOLD, .4, .75))
@@ -473,7 +483,7 @@ def praxis(v):
     with grp('stuhl'):
         bau(stuhl, SITZ[0], SITZ[1], 0, DREH)
     fuss = (SITZ[0] + .66, SITZ[1] + .02)
-    with grp('stuhl'):
+    with grp('einheit' if v == 'r' else 'stuhl'):
         bau(einheit, fuss[0], fuss[1], 0, DREH)
     with grp('lampe'):
         lampenarm((fuss[0] + .03, fuss[1] + .1))
@@ -484,18 +494,23 @@ def praxis(v):
     with grp('pflanze'):
         bau(lambda: zimmerpflanze(1.0, '#d9795c', '#4f9a72', 5, 1), 1.96, 3.1, 0, 0, 1.15)
     # Licht: Sonne von hinten links durchs Fenster, Himmel, Decke, Lampe
-    bl._world('#f6f1e8', '#f6f1e8', .78); bl._sun((52, 0, -160), 10.0, '#ffe0a8', .8)
+    regen = v == 'r'
+    if regen:
+        bl._world('#dfe6f2', '#dfe6f2', .74)
+    else:
+        bl._world('#f6f1e8', '#f6f1e8', .78); bl._sun((52, 0, -160), 10.0, '#ffe0a8', .8)
     dach(X0 - .3, X1 + .3, YV - .3, YH + .26, H + .004)
     c = (FE[0] + FE[1]) / 2
-    flaechenlicht(c, YH - .16, 1.6, 1.1, 1.0, 30, '#e6f2ff', (.2, 2.0, .6)).visible_glossy = False; flaechenlicht(.1, 1.7, H - .1, 2.4, 2.2, 30, '#fff0d8', (.1, 1.7, 0)).visible_glossy = False
+    flaechenlicht(c, YH - .16, 1.6, 1.1, 1.0, 30, '#e6f2ff', (.2, 2.0, .6)).visible_glossy = False; flaechenlicht(.1, 1.7, H - .1, 2.4, 2.2, 74 if regen else 30, '#fff0d8', (.1, 1.7, 0)).visible_glossy = False
     spot(LAMPE[0], LAMPE[1], LAMPE[2] - .03, (SITZ[0], SITZ[1], .95), 26, '#fff0cc', 75, .7, .1)
+    if regen:
+        return rueck(c)
     az, st = math.radians(-160), math.radians(52)
     lichtbahn([((x, YH - .02, FE[2] + .06), (x, YH - .02, FE[3] - .08)) for x in (FE[0] + .2, c - .16, c + .16, FE[1] - .2)], (-math.sin(az) * math.sin(st), math.cos(az) * math.sin(st), -math.cos(st)), 2.6, '#ffe6b8', .045)
-    return dict(cam=((-.3, -.75, 1.52), (.0, 2.6, 1.14), 24), weg=('v',), exp=.18,
-                ank={'tuer': (0, .05, 0), 'du': (SITZ[0], SITZ[1], 0), 'sitz': SITZ, 'arzt': ARZT, 'uhr': UHR, 'lampe': LAMPE, 'wagen': (-1.32, 2.3, .85), 'fenster': (c, YH, 1.56)})
+    return rueck(c)
 
 
-for v in ('a',):
+for v in ('a', 'r'):
     if '--view' in sys.argv and sys.argv[sys.argv.index('--view') + 1] != v:
         continue
     G.clear(); LOCH.clear()
