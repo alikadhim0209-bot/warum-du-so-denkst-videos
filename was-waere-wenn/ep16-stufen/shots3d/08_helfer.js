@@ -1,4 +1,4 @@
-// 08 helfer (Teil G). Oben e16_haus v (Regentag, Flur voll), unten e16_keller f. Oma blaues Punktekleid ohne Krone. Die Platte laeuft durch: unten froehlich laut, oben dumpf. Das Herz wird mit jedem Zaehler schneller.
+// 08 helfer (Teil G). Oben e16_haus v (Sonne, Flur voll), unten e16_keller f. Oma blaues Punktekleid ohne Krone. Die Platte laeuft durch: unten froehlich laut, oben dumpf. Das Herz wird mit jedem Zaehler schneller.
 // Baby (y): 1b 3,75 · 5b unterm Tisch · 9 = drei Meter 4,43 · 12 hinter dem Schlauch der Waschmaschine · 13 = zwei Meter 5,43
 // Oma steht die ganze Zeit mit den Fussspitzen VOR der ersten Stufe (y -.3). Erst in 09 geht der Fuss darueber.
 module.exports = (S0, T) => {
@@ -43,8 +43,8 @@ module.exports = (S0, T) => {
   // 9 ZAEHLER drei: gleiches Bodenbild wie in 07
   zaehler(9, 3, 4.43, .72);
 
-  // 10a Beim Baecker: Papa dreht eine Tasche nach der anderen um, legt Schnur, Schraube, Kaugummi auf die Theke · Mama sieht nach draussen in den Regen · Regenlicht
-  S(10, 'baeckerei_a', { fahrt: 'baeckerei_g_papa', tint: '#e9edf7' }, k => { k.weg([0, .9, 'lin']); k.hand(2.4); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_regen' }); const s = k.w('sucht') - .1; A(k, 'mama', [-1.12, .1], { blick: [[0, -35], [s + .8, -35], [s + 1.3, -15]], arms: 'hips', emo: [[0, 'neutral'], [s + .9, 'annoyed']], look: [.5, .2] });
+  // 10a Beim Baecker: Papa dreht eine Tasche nach der anderen um, legt Schnur, Schraube, Kaugummi auf die Theke · Mama sieht nach draussen in die Sonne · Tageslicht
+  S(10, 'baeckerei_a', { fahrt: 'baeckerei_g_papa' }, k => { k.weg([0, .9, 'lin']); k.hand(2.4); k.mood('keine'); k.sfx('raum', 0, .5, { was: 'r_menge' }); const s = k.w('sucht') - .1; A(k, 'mama', [-1.12, .1], { blick: [[0, -35], [s + .8, -35], [s + 1.3, -15]], arms: 'hips', emo: [[0, 'neutral'], [s + .9, 'annoyed']], look: [.5, .2] });
     A(k, 'papa43', [-.28, .1], { blick: [[0, -100], [s, -85]], emo: [[0, 'smile'], [s, 'confused'], [s + 1, 'worried']], arms: [[0, still], [s, { L: [-.02, .72, 'fist', 0, 'front'], R: [.05, .78, 'fist', 0, 'front'] }], [s + .5, { L: [.5, .5, 'open', 0, 'front'], R: [.05, .78, 'fist', 0, 'front'] }], [s + 1, { L: [.1, .2, 'pinz', 0, 'front'], R: [.5, .5, 'open', 0, 'front'] }]], look: [[0, .4, 0], [s, 0, .9]], pitch: [[s - .1, 0], [s + .2, .35]] }); k.sfx('papier', s + .3, .4); k.sfx('stoff', s, .5); });
   // 10b Der Zettel ragt aus dem Skischuh im Flur · Kamera gleitet am Boden heran · vorn unscharf der Schlitten
   S([10, 'Der'], V, { ...fv('skischuhe'), off: -.05 }, k => { k.weg([0, 1, 'sanft']); k.hand(1.8); k.sfx('raum', 0, .5, { was: 'r_flur' }); const p = k.p3(-1.555, -1.33, .30); k.draw(c => { const s = p.ppm / 400 * 2.1, f = Math.sin(k.wt * 1.8) * 1.6; c.save(); c.translate(p.x, p.y + 8 * s); c.rotate(.16 + f * .01); T.shape(c, T.poly([[-17, 0], [-19, -44], [16, -49 + f], [19, -4]]), '#fffbe9', { lw: 4.5, sh: false }); for (const y of [-37, -28, -19]) T.line(c, [[-12, y], [9, y - 2]], 3, '#8a90a8'); T.shape(c, T.ell(8, -11, 6), '#d9604a', { lw: .01, sh: false }); c.restore(); }); });
