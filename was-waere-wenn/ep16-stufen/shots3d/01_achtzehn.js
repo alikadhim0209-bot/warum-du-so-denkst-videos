@@ -60,8 +60,9 @@ module.exports = (S, T) => {
 
   // 11 Vorschau: der grosse Keller von oben, darin klein ein T-Shirt mit einem Babykopf · Gesicht: vergnuegt, dreht sich um
   //    neu: erst nur Stoff, bei „ganz allein“ kommt der Kopf hoch · Geraeusche: Kellerraum, Brabbeln
-  S(10, 'e16_keller_f', { fahrt: 'e16_keller_oben_f' }, k => { k.mood('m_spannung'); k.sfx('r_keller', 0, .4, { dauer: k.d }); k.weg([0, 1, 'lin']); k.hand(2); const a = k.w('sitzt'), z = k.w('zehn');
+  S(10, FL, fa('f_oma'), k => { k.mood('m_spannung'); k.weg([.8, 1, 'lin']); k.hand(1.5); oma(k, { blick: -70, emo: [[0, 'awkward'], [.45, 'worried']], look: [[0, .9, .2], [.35, -.8, .1], [.95, 0, .7]] }); });
+  S([10, 'Samstag'], 'e16_keller_f', { fahrt: 'e16_keller_oben_f' }, k => { k.sfx('r_keller', 0, .4, { dauer: k.d }); k.weg([0, .5, 'lin']); k.hand(2); const a = k.w('sitzt'), z = k.w('zehn');
     if (k.wt < a) H.tshirt(k, { welt: [0, 5.4, -2.2], h: .25, regt: k.p01(a - .9, a - .1) }); else H.baby(k, { welt: [0, 5.4, -2.2], pose: 'sitzt', blick: [[a, -60], [z, -110]], emo: [[0, 'curious'], [z, 'joy']], squash: [[a, .3], [a + .14, -.1], [a + .4, 0]] }); k.sfx('baby_brabbelt', z, .5); });
   // 12 Die Kante, die elf, kuehler Nebel. Der rote Ballon schwebt genau darueber und dreht sich langsam
-  S(11, 'e16_keller_f', { fahrt: 'e16_keller_kante2_f' }, k => { k.sfx('r_kohlenkammer', 0, .5, { dauer: k.d }); k.weg([0, 1, 'sanft']); k.hand(1.5); H.ballon(k, { welt: [[0, .02, 7.35, -1.62], [k.d, .06, 7.72, -1.68, 'lin']], faden: .62 }); });
+  S(11, 'e16_keller_f', { fahrt: 'e16_keller_kante2_f' }, k => { k.sfx('r_kohlenkammer', 0, .5, { dauer: k.d }); k.weg([0, 1, 'sanft']); k.hand(1.5); H.ballon(k, { welt: [[0, .02, 7.35, -1.82], [k.d, .06, 7.72, -1.86, 'lin']], faden: .42 }); });
 };
