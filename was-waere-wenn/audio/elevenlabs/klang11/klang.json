@@ -856,5 +856,29 @@
   "dateien": [
    "teig_hart.mp3"
   ]
+ },
+ "wasserhahn": {
+  "art": "l",
+  "dateien": [
+   "wasserhahn.mp3"
+  ]
+ },
+ "brotdose": {
+  "art": "k",
+  "dateien": [
+   "brotdose.mp3"
+  ]
+ },
+ "klatsch": {
+  "art": "k",
+  "dateien": [
+   "klatsch.mp3"
+  ]
+ },
+ "tick": {
+  "art": "k",
+  "dateien": [
+   "tick.mp3"
+  ]
  }
 }
