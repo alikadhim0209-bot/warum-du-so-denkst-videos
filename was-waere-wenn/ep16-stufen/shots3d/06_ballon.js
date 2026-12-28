@@ -3,7 +3,7 @@
 module.exports = (S0, T) => {
   const H = require('./_h')(T), { A, mix, gl } = H, { P, shape, line, ell, poly, rr, smooth, rnd, clamp, shade, INK } = T, HA = require('../../engine/haende.js'), R = require('../../engine/rig.js'), C = require('../cast.js'), D = Math.PI / 180;
   const FL = 'e16_haus_v', K = 'e16_keller_f', Z = -2.2, fv = n => ({ fahrt: FL + '_k06_' + n }), fk = n => ({ fahrt: 'e16_keller_' + n + '_f' }), E = i => [0, .27 * (i - .5), -.22 * i];
-  const HOSE = [-.24, 1.23, -1.1], SCHUHE = [.24, 1.5, -1.32], START = [0, 2.78, Z], LEHNE = [.95, 5.235, -1.28], AM_STUHL = [.95, 5.2, -.99];
+  const HOSE = H.HOSE.welt, SCHUHE = H.TURNSCHUHE.welt, START = [0, 2.78, Z], LEHNE = [.95, 5.235, -1.28], AM_STUHL = [.95, 5.2, -.99];
   // Schild haengt seit 04. Lage wie in _teil_g.js (G.deko)
   const deko = (k, o = {}) => { H.schild(k); if (o.hose) k.prop('hose16', { welt: Array.isArray(o.hose) ? o.hose : HOSE, h: o.hoseH || 0, s: .9, schatten: .5 }); if (o.schuhe) k.prop('schuhe16', { welt: Array.isArray(o.schuhe) ? o.schuhe : SCHUHE, s: .9, schatten: .5 }); };
   const S = (z, set, o, f) => S0(z, set, o, k => { if (set === K && !o.ohneDeko) deko(k, typeof o.deko === 'function' ? o.deko(k) : o.deko); f(k); });
