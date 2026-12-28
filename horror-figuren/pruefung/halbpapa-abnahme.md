@@ -41,3 +41,11 @@
 | 6:28 bis 6:44 Scheinwerfer | Schein läuft weich aus, keine waagrechte Kante mehr |
 | Stirn in neun halbnahen Einstellungen | Schattenkante weich (0:31, 0:41, 0:49, 0:55, 1:01, 1:46, 1:49, 2:01, 3:28) |
 | Ton | unverändert; Schreckmomente und Herz noch einmal bestanden |
+
+## Vierte Fassung (28.12.): Regeln 92 bis 100
+- Notruf (1:44): Handy an, Telefon, 1, 1, 0, gruener Hoerer, sechs Tippgeraeusche genau auf dem Finger (`film/hp-tippen.py`).
+- Lkw-Tuer (4:35 bis 4:44): Emil lehnt sich zur Tuer, Hand umschliesst den Griff (Abstand 5 mm), Tuer faellt in 0,27 s zu, zu bei 281,87 s = Geraeusch.
+- Anruf im Chat (0:37 und 3:27): Finger tippt auf den gruenen Hoerer.
+- Weiche Haut bei 2:13, 2:15, 2:39, 2:51, 4:04, 4:06, 4:10; Schluesselhand mit Fingern (1:13).
+- Gemessen: 14032 Bilder, Teile 4580 + 4552 + 4900, keine Luecken, -15,8 LUFS, -1,3 dBTP, Schreckton und Herz bestanden, Ton ausser dem Tippen unveraendert.
+- Vergleich: `proben/halbpapa-regeln-vorher-jetzt.jpg`
