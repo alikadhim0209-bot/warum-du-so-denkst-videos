@@ -254,7 +254,7 @@ def haustuer(c, nr, glas=True):
     m, m2 = A.lack(c, '#8a6a4a', .22, .48, 0., 6., .16), A.lack(ST_.tint(c, .86), '#7a5c40', .3, .5, 0., 6., .16); r = mat('#e6d9c0', .7, noise=.12, noise_scale=5)
     for s in (-1, 1):
         box(s * .555, -.03, .15, .15, .2, 2.12, r, .015); box(s * .555, -.05, .15, .19, .2, .2, r, .012)
-    box(0, -.03, 2.2, 1.26, .2, .13, r, .015); box(0, -.06, 2.32, 1.38, .26, .05, r, .012)
+    box(0, -.037, 2.2, 1.29, .22, .13, r, .015); box(0, -.06, 2.32, 1.38, .26, .05, r, .012)
     box(0, .06, .16, .96, .05, 2.04, m, .006)
     for s in (-1, 1):
         box(s * .42, .03, .16, .12, .03, 2.04, m, .008)
@@ -317,10 +317,10 @@ def wohnhaus(x, w, wall, roof, sh, tc, nr, tx=0., fen=(-2., 2.), gable=False, fl
 
 
 H_N = [(22.0, 6.3, '#e2b48a', ROT, '#4c7a68', '#2f6f66', 3, -.0, (-2.05, 2.05), False),
-       (29.0, 6.4, '#e6cf96', BRN, '#8a4038', '#b8402f', 7, 1.7, (-2.1, -.35), True),
+       (29.0, 6.4, '#e6cf96', BRN, '#8a4038', '#b8402f', 7, 1.7, (-2.2, -.2), True),
        (36.4, 6.6, '#c9d3cd', BLU, '#3f5f86', '#d29a35', 9, -1.9, (.1,), False),
        (43.6, 6.4, '#dda294', ORA, '#5a6f52', '#3f6f9a', 11, 0., (-2.05, 2.05), True),
-       (50.6, 6.3, '#d7cfe0', ROT, '#6a4f7f', '#5f8a45', 13, -1.8, (.2, 2.05), False),
+       (50.6, 6.3, '#d7cfe0', ROT, '#6a4f7f', '#5f8a45', 13, -1.8, (.05, 2.05), False),
        (57.4, 6.1, '#e8dcbc', BRN, '#2f7f8f', '#8a4a2e', 15, 0., (-2.0, 2.0), True)]
 for a in H_N:
     wohnhaus(*a[:7], tx=a[7], fen=a[8], gable=a[9])
@@ -392,7 +392,7 @@ def krone(blobs, dens=80, leaf=.16, cols=('#5f8f3c', '#4c7f34', '#74a047', '#3f6
     return leaves(P, N, leaf, list(cols))
 
 
-krone([(BX + 1.75, BY + .2, 4.9, .95), (BX - 1.35, BY + .65, 5.45, .95), (BX + 1.0, BY - .9, 5.75, .85), (BX - .7, BY - .75, 5.95, .85), (BX + .85, BY + 1.6, 5.2, .9), (BX + .1, BY + .25, 6.5, 1.15), (BX - 1.35, BY - .25, 4.35, .42), (BX - 3.25, BY - 1.1, 3.62, .34), (BX + .2, BY + .3, 5.4, 1.0)])
+krone([(BX + 1.75, BY + .2, 4.9, .95), (BX - 1.35, BY + .65, 5.45, .95), (BX + 1.0, BY - .9, 5.75, .85), (BX - .7, BY - .75, 5.95, .85), (BX + .85, BY + 1.6, 5.2, .9), (BX + .1, BY + .25, 6.5, 1.15), (BX - 1.35, BY - .25, 4.35, .42), (BX - 3.3, BY - 1.12, 3.58, .2), (BX - 3.05, BY - .95, 3.78, .17), (BX + .2, BY + .3, 5.4, 1.0)])
 cyl(BX, BY, -.02, .62, .05, mat('#5a4636', 1, noise=.35, noise_scale=12), bevel=.02)
 
 # ---------- Kleinkram auf der Strasse ----------
@@ -416,7 +416,7 @@ for x, a in ((-36, dict(w=6.4, fl=1, wall='#d9c7a4', roof=ROT, tm=T2, sh='#4a78b
     with At(x, -8.4, 0, 180):
         haus(d=6, cols=3, sides=0, laden='#5a4a6a' if a['fl'] == 2 else None, **a)
 for i, (x, c, r, sh, t, g) in enumerate(((19.5, '#cfd8c4', BRN, '#7a4a38', '#2f5f7f', False), (26.8, '#e4c49a', ROT, '#3f6f86', '#7a3f5a', True), (34.1, '#d9b4a6', BLU, '#4c7a58', '#c98a2f', False), (41.4, '#e6d9b0', ORA, '#8a4038', '#3f7f5a', True), (48.7, '#c6cfdc', ROT, '#5a5f86', '#b04a35', False), (56.0, '#dcc0a0', BRN, '#4c7a68', '#40608a', True))):
-    wohnhaus(x, 6.3, c, r, sh, t, 2 + 2 * i, tx=(0, -1.8, 1.8)[i % 3], fen=((-2.05, 2.05), (.2, 2.05), (-2.05, -.2))[i % 3], gable=g, y=-9.4, rot=180)
+    wohnhaus(x, 6.3, c, r, sh, t, 2 + 2 * i, tx=(0, -1.8, 1.8)[i % 3], fen=((-2.05, 2.05), (.05, 2.05), (-2.05, -.05))[i % 3], gable=g, y=-9.4, rot=180)
 box(39, -8.85, -.16, 44, 1.1, .17, mat('#6f8a4e', .98, color2='#5d7842', noise_scale=1.6, bump=.2), .015); grass(18, -9.3, 60, -8.4, 5200, '#7d9a55', .08)
 SUED = [o for o in bpy.data.objects if o not in _vor]
 for o in SUED:
@@ -641,7 +641,7 @@ if VIEW != 'flut':
     flaeche(60, 100, -90, 100, FLUSS_Z, wassermat(*(('#5a5243', '#6b6250') if NASS else ('#46594f', '#55695c')), .93, .05, .5 if NASS else .3, 2.4, .03, (1.6, .5, 1), 1.4))
 
 # ---------- Himmel und Licht ----------
-EX = 0.
+EX = dict(so=.1, gut=.0, flut=.1, mo=.2, di=.22, mi=.25).get(VIEW, .32)
 if VIEW == 'gut':
     A.himmel([(0, '#dbeefa'), (.12, '#b4dcf6'), (.5, '#5aaeea')], .85); A.sonne(-128, 42, 3.5, '#ffe6c0', 1.6)
     A.wolken([(62, 150, 48, 7), (95, 160, 62, 8), (130, 150, 50, 7), (35, 160, 54, 7)], '#ffffff', .45)
@@ -653,7 +653,7 @@ elif VIEW == 'flut':
 else:
     H_ = dict(so=[(0, '#cfcfd6'), (.15, '#b4b4c0'), (.6, '#9697a8')], mo=[(0, '#c9c5d2'), (.15, '#aaa6bb'), (.6, '#86829c')], di=[(0, '#bfbacb'), (.15, '#9f9ab2'), (.6, '#7b7693')], mi=[(0, '#b3aec2'), (.15, '#928da8'), (.6, '#6f6a88')], do=[(0, '#a8a2ba'), (.15, '#86809e'), (.6, '#635d7d')])
     A.himmel(H_['do' if VIEW == 'rot' else VIEW], dict(so=1.6, mo=1.8, di=1.85, mi=1.95).get(VIEW, 2.1)); A.sonne(-128, 52, 1.5, '#fff0e0', 30)
-A.nebel(*dict(gut=('#d3e6f0', .0012), flut=('#2f3763', .006), so=('#c4c4ce', .003)).get(VIEW, ({'mo': '#b8b3c4', 'di': '#aba6ba', 'mi': '#9e99b0'}.get(VIEW, '#928ca6'), dict(mo=.006, di=.0075, mi=.009).get(VIEW, .0105))), h0=3, h1=40, start=12, oben=.55)
+A.nebel(*dict(gut=('#d3e6f0', .0012), flut=('#2f3763', .006), so=('#c4c4ce', .003)).get(VIEW, ({'mo': '#b8b3c4', 'di': '#aba6ba', 'mi': '#9e99b0'}.get(VIEW, '#928ca6'), dict(mo=.005, di=.0055, mi=.0075).get(VIEW, .009))), h0=3, h1=40, start=12, oben=.55)
 _g = bl._mats.get(('#ffe9b0', .3, 0.0, .9, 0.0, 6.0, 1.0, None, 0.0, False))
 if _g:
     next(n for n in _g.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = dict(gut=.5, flut=5., so=1.2).get(VIEW, 2.6)
