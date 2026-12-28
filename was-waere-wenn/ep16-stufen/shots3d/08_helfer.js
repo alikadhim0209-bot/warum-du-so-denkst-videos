@@ -4,7 +4,7 @@
 module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P } = T, V = 'e16_haus_v', K = G.K, Z = G.Z, fv = n => ({ fahrt: V + '_g_' + n }), fk = G.fk;
   const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
-  const RAHMEN = [.47, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] };
+  const RAHMEN = [.43, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] };
   const oben = k => G.platte(k, .3, 'oben');
   const oma = (k, o = {}) => A(k, 'omaf70', OMA0, { blick: 88, arms: still, ...o });
 

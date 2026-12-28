@@ -3,7 +3,7 @@
 module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P, shape, line, rr, ell, poly } = T, V = 'e16_haus_v', R = 'e16_haus_r', K = G.K, Z = G.Z, fv = n => ({ fahrt: V + '_g_' + n }), fr = n => ({ fahrt: R + '_g_' + n }), fk = G.fk;
   const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
-  const RAHMEN = [.47, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] }, FUENF = [0, 1.215, -1.1];
+  const RAHMEN = [.43, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] }, FUENF = [0, 1.215, -1.1];
   const oma = (k, o = {}) => A(k, 'omaf70', OMA0, { blick: 88, arms: still, ...o });
   // Rueckblick: warmes Licht, weicher heller Rand, zum Schluss drueber
   const damals = (k, a = 1) => k.draw(c => { c.globalCompositeOperation = 'soft-light'; c.fillStyle = `rgba(255,190,96,${.42 * a})`; c.fillRect(0, 0, 1920, 1080); c.globalCompositeOperation = 'source-over'; const g = c.createRadialGradient(960, 520, 470, 960, 520, 1130); g.addColorStop(0, 'rgba(255,236,200,0)'); g.addColorStop(1, `rgba(255,232,190,${.9 * a})`); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); });

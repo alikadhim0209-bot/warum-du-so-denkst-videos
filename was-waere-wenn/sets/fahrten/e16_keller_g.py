@@ -50,10 +50,11 @@ if ANSICHT == 'f':
     })
 
     def _nurkamera(D, namen):                            # Gruppen nur fuer die Kamera unsichtbar, Licht und Schatten bleiben
-        L = [o for o in gruppen(*namen) if o.type != 'LIGHT']
+        L, ST = [o for o in gruppen(*namen) if o.type != 'LIGHT'], gruppen('stuhl')     # der Stuhl geht ganz weg, sonst bleibt sein Schatten
         def an(w):
             for o in L: o.visible_camera = w
+            for o in ST: o.hide_render = not w
         _F0('e16_keller', {n + '_' + ANSICHT: (S_, P_, {'vorher': lambda: an(False), 'nachher': lambda: an(True)}) for n, (S_, P_) in D.items()}, **({'flicken': 6} if '--final' in sys.argv else {}))
 
 
-    _nurkamera({'g_zaehler': (_z((3.0, 4.95, -.95), (-.2, 5.42, -1.9), (2.95, 5.15, -.97), (-.2, 5.46, -1.9), 18.5, 2), [_kr(3.43, 0), (.12, 7.78, -1.5, .4, -90, '#d9402f')])}, ('r', 'stuhl'))
+    _nurkamera({'g_zaehler': (_z((3.0, 4.95, -.95), (-.2, 5.42, -1.9), (2.95, 5.15, -.97), (-.2, 5.46, -1.9), 18.5, 2), [_kr(3.43, 0), (.12, 7.78, -1.5, .4, -90, '#d9402f')])}, ('r',))
