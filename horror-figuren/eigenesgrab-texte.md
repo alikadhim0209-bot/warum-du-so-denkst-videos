@@ -20,10 +20,10 @@ Was tust du? 1 Mit ihm nach unten. 2 Allein nach oben.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
-**Für TikTok und Instagram:** derselbe Text, Hashtags ans Ende: #horror #gruselgeschichte #creepypasta #dunkleakte
+**Für TikTok und Instagram:** derselbe Text, Hashtags ans Ende: #horror #gruselgeschichte #creepypasta
 
 ## Tags
-horror, gruselgeschichte, horrorgeschichte deutsch, creepypasta deutsch, lebendig begraben, beerdigung, sarg, friedhof, was tust du, dunkle akte, animierter horror, kurzer horrorfilm
+horror, gruselgeschichte, horrorgeschichte deutsch, creepypasta deutsch, lebendig begraben, beerdigung, sarg, friedhof, was tust du, animierter horror, kurzer horrorfilm
 
 ## Erster Kommentar
 Wer hat den blauen Finger am Anfang gesehen? Und: 1 oder 2, was tust du?
