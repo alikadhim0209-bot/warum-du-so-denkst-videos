@@ -32,7 +32,21 @@ module.exports = (T, H) => {
   G.nebel = (k, kraft = 1) => { for (let i = 0; i < 9; i++) { const u = (k.wt * .06 + rnd(i)) % 1, p = k.p3(-.9 + 1.8 * rnd(i + 20) + .2 * Math.sin(k.wt * .5 + i), 8.3 - u * 1.9, -2.34 + .16 * u + .08 * rnd(i + 7)); if (p.z < .5) continue; const r = p.ppm * (.28 + .2 * rnd(i + 3)), a = kraft * .17 * Math.sin(u * Math.PI); k.draw(c => { c.save(); c.translate(p.x, p.y); c.scale(1.9, .55); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, `rgba(196,206,236,${a})`); g.addColorStop(1, 'rgba(196,206,236,0)'); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore(); }); } };
   G.herz = (k, takt, vol = .6, von = .1) => { for (let t = von; t < k.d - .05; t += takt) k.sfx('herz', t, vol, { dauer: Math.min(.8, takt) }); };
   G.platte = (k, vol = .5, wo = 'keller') => { k.mood('schallplatte'); k.sfx('raum', 0, .4, { was: wo === 'keller' ? 'r_keller' : 'r_flur' }); };
-  const DO = (k, x0, x1) => 0;
+  // ---------- Fotos an der Treppenwand ---------- dunkel: [f1, f2, f3, f4] 0 hell .. 1 vergessen (Lage: FOTOS in sets/e16_treppe.py). Vor den Figuren aufrufen
+  G.FOTO = [[.42, .95], [.86, .56], [1.31, .19], [1.77, .10]];
+  G.fotos = (k, dunkel) => G.FOTO.forEach(([y, z], i) => { const a = dunkel[i]; if (a < .01 || k.q3.kam[0] > .55) return; const E = [[y + .15, z + .125], [y - .15, z + .125], [y - .15, z - .125], [y + .15, z - .125]].map(([b, c]) => k.p3(.55, b, c)); if (E.some(e => e.z < .12)) return; k.draw(c => { c.beginPath(); E.forEach((e, j) => j ? c.lineTo(e.x, e.y) : c.moveTo(e.x, e.y)); c.closePath(); c.fillStyle = `rgba(30,20,34,${.9 * a})`; c.fill(); }); });
+  // je Foto die Stufe, auf der Oma es vergisst: 3 Fahrrad, 5 Schultag, 8 Dreirad, 10 erstes Wort
+  G.dunkel = (t, weg) => [-3, -5, -8, -10].map(s => { const e = weg.find(w => w[1] === s); return e ? gl((t - e[0] - .35) / .7) : 0; });
+  // Hand am Gelaender: gleitet mit
+  G.handlauf = (t, weg) => { let y = 0; for (let i = 0; i < weg.length; i++) { const Y = s => .27 * (-s - .5) + .22; if (t >= weg[i][0]) { y = Y(weg[i][1]); const n = weg[i + 1]; if (n) y = mix(y, Y(n[1]), gl((t - (n[0] - .5)) / .5)); } } y = clamp(y, .14, 2.36); return [-.5, y, .84 - y * .22 / .27]; };
+
+  // ---------- DU mit vier im Schlafanzug ----------
+  G.PYJAMA = { _du: 0, koerperteil: undefined, short: undefined, hosenbein: undefined, unterhose: undefined, schulter: undefined, outfit: 'tshirt', pattern: 'stripes', top: '#7fb0dc', top2: '#eaf4ff', sleeve: '#7fb0dc', pants: '#7fb0dc', schuhe: 0 };
+  // Kinderbett (e11_klein zimmer/zimmern, Fahrt g_bett, Blick nach -x): DU liegt, Kopf rechts, Decke; Oma sitzt davor auf dem Boden und haelt die Hand
+  G.kinderbett = (k, o = {}) => { k.actor('du4', { welt: [-1.72, -1.36, .16], ruhig: true, rot: 90, dreh: -30, arms: { L: [.1, .8, 'relax'], R: [.1, .8, 'relax'] }, legs: 'stand', schatten: 0, dick: 3, tiefe: -.2, weit: 2.4, sp: G.PYJAMA, emo: o.emo, traenen: o.traenen, noblink: o.emo === 'sleep' ? 1 : undefined });
+    const at = Math.sin(k.wt * 1.6) * .008, L = []; for (let i = 0; i <= 14; i++) { const v = i / 14, y = -2.45 + v * 1.12; L.push(k.p3(-1.55, y, .70 + (.13 + at) * Math.sin(Math.PI * clamp(v * .95)) ** .6 + .012 * Math.sin(v * 17))); } const U = []; for (let i = 14; i >= 0; i--) U.push(k.p3(-1.22, -2.45 + i / 14 * 1.12, .40 + .012 * Math.sin(i * 1.3)));
+    k.draw(c => { const f = p => { L.concat(U).forEach((q, i) => i ? p.lineTo(q.x, q.y) : p.moveTo(q.x, q.y)); p.closePath(); }; shape(c, f, '#e2a33f', { lw: 8, shW: 30 }); c.save(); c.beginPath(); f(c); c.clip(); for (let i = 2; i < 14; i += 3) line(c, [[L[i].x, L[i].y], [U[14 - i].x, U[14 - i].y]], 5, 'rgba(120,58,10,.3)'); c.restore(); });
+    k.actor('oma63', { welt: [-.82, -1.5, 0], ruhig: true, blick: [[0, 150], [1, 146]], legs: 'sitfloor', emo: o.oma, look: [.2, -.1], arms: { L: [.2, .6, 'relax', 0, 'front'], R: [.3, .3, 'flach', 0, 'front'] }, greif: { R: [-1.24, -1.22, .66] } }); };
 
   // ---------- Hand des Postboten, gross ---------- Ursprung Handmitte; u = wie weit KIND HOLEN geschrieben ist, stift 1 = die andere Hand schreibt
   P.reg('hand16', (c, o, t) => { const HAUT = C.post25.skin, dk = shade(HAUT, -.4), F = '#f2bd27', d = 1; c.save(); c.scale(1, 1);
