@@ -79,7 +79,7 @@ def buckel(x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     st = (y < Y_N) & (y > Y_S); q = (y + 2.6) / 2.6
     r = A.fbm(x * .42, y * .42, 3, 3)
-    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r - sum(t * np.exp(-((x - a) / b) ** 2 - ((y - c) / d) ** 2) for a, b, c, d, t in ((10.9, 1.85, 1.0, .42, .022), (9.0, 1.75, .6, .36, .02), (43.7, 1.1, .8, .45, .018), (1.7, 1.95, .8, .4, .02), (-6.8, 1.0, .8, .4, .018), (-9.6, 1.1, .7, .4, .018))))   # feste Mulden: vor der Praxis, vor Haus 11, bei d_fragen
+    return np.where(st, .020 * r + .026 * (1 - q * q) - .016, .0085 * r - sum(t * np.exp(-((x - a) / b) ** 2 - ((y - c) / d) ** 2) for a, b, c, d, t in ((10.7, 2.0, 1.2, .5, .025), (9.0, 1.75, .6, .36, .02), (43.0, 2.25, 1.0, .4, .023), (45.6, 1.3, .8, .45, .02), (1.7, 1.95, .8, .4, .02), (-6.8, 1.0, .8, .4, .018), (-9.6, 1.1, .7, .4, .018))))   # feste Mulden: vor der Praxis, vor Haus 11, bei d_fragen
 
 
 def uneben(o):
@@ -338,7 +338,7 @@ def wohnhaus(x, w, wall, roof, sh, tc, nr, tx=0., fen=(-2., 2.), gable=False, fl
         for i in range(3 * fl):
             box((i % 3 - 1) * w / 3 * .98, -.055, H1 + 2.09 + i // 3 * FH, 1.16, .18, .07, tr, .015)
         box(0, -.04, ho - .2, w + .1, .16, .1, tr, .02); box(0, -.08, ho - .1, w + .14, .24, .08, tr, .02)
-        rx = w / 2 - .5; cyl(rx, -.09, .06, .045, ho - .1, mat('#7f8790', .45, .6, noise=.2)); tube([(rx, -.09, .12), (rx, -.12, .05), (rx, -.3, .03)], .045, mat('#7f8790', .45, .6, noise=.2))
+        rx = w / 2 - .27; cyl(rx, -.09, .06, .045, ho - .1, mat('#7f8790', .45, .6, noise=.2)); tube([(rx, -.09, .12), (rx, -.12, .05), (rx, -.3, .03)], .045, mat('#7f8790', .45, .6, noise=.2))
         for z in (1.0, 3.4, 5.0):
             cyl(rx, -.09, z, .056, .04, mat('#5f666e', .5, .6))
         with At(tx, 0):
@@ -606,7 +606,7 @@ def strich(m, dreck=True):
         b = K.n('Bump'); b.inputs['Strength'].default_value = .35; b.inputs['Distance'].default_value = .008; K.l(K.r('ADD', K.r('ADD', K.rauschen(55, 3), K.rauschen(7, 4)), K.r('MULTIPLY', f, .5)), b.inputs['Height']); K.l(b.outputs[0], K.b.inputs['Normal'])
 
 
-def nass(m, k, dunkel=.66, glatt=.36, rauh=.68):
+def nass(m, k, dunkel=.57, glatt=.27, rauh=.56):
     """Nasser Boden: dunkler, matt; spiegeln sollen nur die Pfuetzen."""
     K = huelle(m); s = K.b.inputs['Base Color']; c = s.links[0].from_socket if s.links else tuple(s.default_value)
     f = K.rampe(K.rauschen(.8, 5), (.38, 1.), (.62, 0.)); v = K.r('SUBTRACT', 1., K.r('MULTIPLY', K.r('ADD', K.r('MULTIPLY', f, .4), .6), (1 - dunkel) * k)); cc = K.n('CombineColor'); [K.l(v, cc.inputs[i]) for i in range(3)]
@@ -628,7 +628,7 @@ for m in PUTZ:
 if NASS:
     for k_ in ((.72, .1, 9, 0.), (.8, .08, 7, 0.)):
         nass(vmat(*k_), NASS)
-    nass(ASPH.data.materials[0], NASS, .64, .36, .66)
+    nass(ASPH.data.materials[0], NASS, .6, .3, .58)
     for k_, d in (((.75, .06, 8, 0.), .75),):
         nass(vmat(*k_), NASS, d, .28, .55)
     for m in ST1:
