@@ -124,3 +124,12 @@ if ANSICHT == 'a':
     L('o10', ((-1.2, -1.35, 1.3), (.24, .6, 1.1), 30), ((-.95, -1.25, 1.3), (.32, .6, 1.12), 30))         # Opa nah, Sessel hinten
     L('o11', ((-1.5, -2.7, 2.3), (-.12, .55, .82), 28), ((-1.15, -2.6, 2.2), (-.1, .55, .82), 28))       # Familie von oben
     L('o12', ((.55, -2.62, 1.15), (.08, .6, .98), 28), ((.3, -2.56, 1.15), (.08, .6, .98), 28))           # Opa im Profil, Familie hinten
+# ---------- Folge 15 "Montag", Kapitel 04 opa: Fruehstueck an Opas Bett (Ansicht f) ----------
+if ANSICHT == 'f':
+    from e11_ahilfe import fahrten
+    _P = [(FTX + .5, FTY + .62, 0, 1.3, -90, '#4c9a55'), (FTX - .84, FTY, 0, 1.5, 0, '#e2557a')]
+    fahrten('opazimmer', {
+        # beginnt nah an den Stiefeln, faehrt zurueck: Bett und Tisch
+        'd_bett': ([((-.5, -1.8, .92), (.02, 0, .75), 58), ((-.55, -2.7, 1.3), (-.2, .1, .78), 34), ((-.25, -3.4, 1.5), (-.22, .1, .8), 26)], _P),
+        # am Tisch, Stiefel rechts im Bild
+        'd_tisch': ([((-.85, -2.7, 1.36), (-.92, .1, .88), 28), ((-.85, -2.4, 1.32), (-.88, .1, .89), 28)], _P)})

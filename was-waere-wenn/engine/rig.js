@@ -451,6 +451,7 @@ function hand(ctx, type, x, y, ang, side, s, skin) {
     case 'palm': F(-18, 14, -34, 34); F(-6, 20, -16, 50); F(10, 18, 8, 52); palm(); F(20, 2, 40, 20, 17); ctx.beginPath(); ctx.ellipse(6, 8, 17, 16, 0, 0, 7); ctx.fillStyle = col(skin); ctx.fill(); break;
     case 'point': palm(); F(4, 14, 6, 60, 18); F(-14, 18, -9, 22, 20); F(18, 6, 10, 24, 16); break;
     case 'pointup': palm(); F(4, 14, 4, 62, 18); F(-14, 18, -9, 22, 20); F(18, 6, 8, 22, 16); break;
+    case 'drei': F(-10, 16, -32, 55, 18); F(0, 16, 0, 62, 18); F(10, 16, 32, 55, 18); palm(); F(18, 6, 4, 22, 16); break;
     case 'peace': F(-8, 16, -20, 58, 18); F(8, 16, 18, 58, 18); palm(); F(18, 6, 4, 22, 16); break;
     case 'thumb': palm(26, 24); F(-14, 20, 12, 22, 19); F(8, 0, 40, -10, 18); break;
     case 'fist': palm(27, 25, 10); for (const q of [-12, 2, 15]) line(ctx, [[q, 20], [q + 1, 32]], 6); F(20, 2, 8, 16, 15); break;

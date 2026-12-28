@@ -2,40 +2,35 @@
 # Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
 
 ## 01 hook
-N: Du sitzt im Mais fest. Auf dich fährt ein Mähdrescher zu. [p0.3]
+N: Du sitzt im Mais fest. Und auf dich fährt ein Mähdrescher zu. [p0.2]
 DU: Halt! Hier ist wer!
-N: Zwanzig Tonnen. Am Steuer sitzt dein Vater. Er müsste nur ein Mal hochgucken. [p0.3]
-DU: Papa!
-N: Über deinem Kopf steht nämlich ein Eisbär, dreißig Meter hoch, und leuchtet. [p0.4]
-N: Dein Vater merkt, dass da was leuchtet. Und zieht sich die Mütze ins Gesicht. [p0.6]
-N: Drüben auf dem Erntefest klatschen dreihundert Leute.
-BECKER: Im Sommer war er dünner. [p0.6]
-
-## 02 zweihundert
-N: Zwei Minuten vorher. Der Mähdrescher ist noch zweihundert Meter weg, und über dir ist es dunkel. [p0.3]
-DU: Au!
-N: Eigentlich müsstest du gerade auf einer Bühne sitzen. Du sitzt aber in einem Wildschweinloch. Dein Knöchel ist dick. Auftreten geht. Ein Mal. [p0.4]
-N: Zur Seite kommst du nicht raus. Zwischen zwei Pflanzen sind fünfzehn Zentimeter Platz. Dein Kopf hat sechzehn. Und von vorn kommt der Mähdrescher. [p0.4]
-DU: Hallo! Hier bin ich!
-N: Auf dem Fest spielt die Blaskapelle. Sie hat acht Tuben. [p0.4]
-N: Dann eben anders. Was du denkst, hängt als Bild über deinem Kopf. Jeder sieht es. Nur du nicht. [p0.2]
+N: Zwanzig Tonnen. Am Steuer sitzt dein Vater. Er müsste nur ein Mal hochgucken. Das hat er noch nie gemacht. [p0.4]
+N: Dabei kann es jeder sehen. Was du denkst, hängt als Bild über deinem Kopf. Nur du siehst es nicht. [p0.3]
 N: Du denkst, so fest du kannst: Hilfe. [p0.4]
 N: Über dir leuchtet das Wort Hilfe. So groß wie eine Streichholzschachtel. [p0.4]
 DU: Größer!
-N: Was du zeigen willst, bleibt klein. Riesig wird nur, was du verstecken willst. Das weißt du, seit du vier bist. [p0.3]
+N: Was du zeigen willst, bleibt klein. Riesig wird nur, was du verstecken willst. [p0.4]
+
+## 02 zweihundert
+N: Noch zweihundert Meter. [p0.3]
+DU: Au!
+N: Weglaufen geht nicht. Du bist in ein Wildschweinloch getreten. Auftreten geht. Ein Mal. [p0.4]
+N: Zur Seite kommst du nicht raus. Zwischen zwei Pflanzen sind fünfzehn Zentimeter Platz. Dein Kopf hat sechzehn. [p0.4]
+DU: Hallo! Hier bin ich!
+N: Drüben auf dem Erntefest spielt die Blaskapelle. Sie hat acht Tuben. [p0.3]
+N: Da müsstest du jetzt eigentlich auf der Bühne sitzen. [p0.4]
+N: Also muss etwas Riesiges her. Etwas, das keiner sehen darf. Das kannst du, seit du vier bist. [p0.3]
 
 ## 03 vierjahre
-N: Du bist vier. Papa hat Geburtstag. Im Schrank steht ein Kuchen, und das darf keiner wissen. [p0.3]
-N: Der Kuchen über dir ist so groß wie ein Traktorreifen. Frau Becker von nebenan sieht ihn zuerst.
+N: Papa hat Geburtstag. Im Schrank steht ein Kuchen, und das darf keiner wissen. [p0.2]
+N: Über dir ist er so groß wie ein Traktorreifen. Frau Becker von nebenan sieht ihn zuerst.
 BECKER: Oh. Schokolade. Mit Gummibärchen.
-DU: Nicht gucken! [p0.3]
-N: Alle gucken. Die ganze Straße.
-DU: Nicht gucken!
-N: Alle gucken, und alle finden es süß. Du heulst, bis die Kerzen aus sind. [p0.6]
+DU: Nicht gucken! [p0.2]
+N: Alle gucken. Die ganze Straße. Du heulst, bis die Kerzen aus sind. [p0.5]
 
 ## 04 pudding
-N: Zurück im Mais. Noch hundertzwanzig Meter. [p0.3]
-N: Also musst du etwas verstecken. Das Erste, was dir einfällt, ist der Pudding. [p0.3]
+N: Hundertzwanzig Meter. [p0.2]
+N: Schnell, was Heimliches. Das Erste, was dir einfällt, ist der Pudding. [p0.3]
 
 ## 05 regel
 N: Da warst du neun.
@@ -64,42 +59,44 @@ PAPA: Na gut. [p0.6]
 N: Hundert Meter. Es muss so groß werden, dass sogar Papa es merkt. Und seit diesem Sommer hast du etwas richtig Großes. [p0.3]
 
 ## 09 eisbaer
-N: Juni. Du bist dreizehn und willst endlich mal ein Geheimnis haben. Deine Freundin Jule bringt ein Buch mit. [p0.3]
-JULE: Hier. Neunzehnhundertsiebenundachtzig, in Amerika. Die Leute sollten fünf Minuten lang nicht an einen Eisbären denken.
-DU: Und?
-JULE: Wenn doch, mussten sie klingeln. [p0.3]
-N: Es klingelte. Mehr als ein Mal pro Minute. Das ist wirklich so gewesen. [p0.3]
+N: Juni. Du bist dreizehn und willst endlich mal ein Geheimnis haben. Deine Freundin Jule bringt ein Buch mit. [p0.2]
+JULE: Neunzehnhundertsiebenundachtzig, in Amerika. Da sollten Leute fünf Minuten lang nicht an einen Eisbären denken. Wenn doch, mussten sie klingeln. [p0.3]
+N: Es klingelte mehr als ein Mal pro Minute. Das ist wirklich so gewesen. [p0.4]
+
+## 10 fuenfundneunzig
+N: Fünfundneunzig Meter. [p0.2]
+DU: Nicht an einen Eisbären denken. [p0.5]
+N: Da ist er schon. [p0.4]
+
+## 11 deckel
 JULE: Der Bär drängelt sich immer vor. Also nimmst du ihn als Deckel.
 N: Ihr übt eine Woche. Was dir peinlich ist, da kommt jetzt ein Eisbär davor. [p0.3]
 MAMA: Warum steht da ein Bär?
 DU: Ich mag Bären. [p0.5]
 
-## 10 hausbaer
-N: Neunzig Meter. Du denkst an die Vase, die du kaputt gemacht hast. Der Bär davor ist so groß wie du. Er winkt. [p0.4]
+## 12 hausbaer
+N: Achtzig Meter. Du denkst an die Vase, die du kaputt gemacht hast. Der Bär davor ist so groß wie du. Er winkt. [p0.4]
 N: Je peinlicher die Sache, desto größer der Bär. Also denkst du an dein Zeugnis. [p0.4]
 N: Jetzt ist er so hoch wie ein Haus. Den kann keiner übersehen. [p0.4]
 N: Papa sieht ein Leuchten am Rand von seiner Mütze. Das Leuchten kennt er. [p0.4]
 N: Er zieht den Schirm runter. Und fährt weiter. [p0.6]
 
-## 11 kopfkino
+## 13 kopfkino
 N: Dabei wollen alle anderen den Bären sehen. Im August sitzt er bei euch auf dem Dach, und Frau Becker sitzt davor im Klappstuhl.
 BECKER: Fragt noch was Peinliches! [p0.3]
-N: Am nächsten Abend sind es elf Stühle. [p0.3]
-JULE: Elf mal ein Euro. [p0.4]
-N: So wird daraus das Kopfkino. Ein Euro, eine peinliche Frage. Vor jede Antwort kommt der Bär. [p0.3]
-N: Im September kommen sie mit Bussen. Für das Erntefest bekommst du eine Bühne und dreihundert Plätze.
+N: So wird daraus das Kopfkino. Ein Euro, eine peinliche Frage. Im September kommen sie mit Bussen. [p0.2]
 JULE: Wir nehmen auch Wurst. [p0.5]
 
-## 12 dienstag
+## 14 dienstag
 N: Im Oktober musst du kaum noch reden. Beim Bäcker ist die Tüte schon zu, wenn du reinkommst. Alle gucken über dich drüber. Keiner guckt dahin, wo dein Gesicht ist. [p0.4]
 DU: Jule. Wann hab ich das letzte Mal was gesagt? [p0.3]
 JULE: Dienstag? [p0.7]
 N: Am Dienstag hast du geniest. [p0.6]
 
-## 13 siebzig
+## 15 siebzig
 N: Siebzig Meter. Neben Papas Kopf hängt das Funkgerät. Da sagst du sonst jeden Abend noch ein Wort hinein. [p0.3]
 
-## 14 funk
+## 16 funk
 N: Im Herbst sitzt Papa nämlich bis nachts auf dem Mähdrescher.
 MAMA: Küche an Mais. Essen steht im Ofen.
 PAPA: Mais hört. Gib mir mal das Kind. [p0.3]
@@ -109,24 +106,33 @@ DU: Nix. [p0.5]
 PAPA: Na gut. [p0.7]
 N: Heute hat er noch nicht gefragt. [p0.4]
 
-## 15 erntefest
-N: Vor einer halben Stunde sah alles noch gut aus. Du sitzt beim Erntefest auf der Bühne. Direkt dahinter fängt der Mais an. [p0.2]
+## 17 erntefest
+N: Vor einer halben Stunde sah alles noch gut aus. Erntefest, dreihundert Leute, und du sitzt auf der Bühne. Direkt dahinter fängt der Mais an. [p0.2]
 JULE: Mit wem redest du unter der Dusche?
-N: Bär. Dreihundert Leute lachen. [p0.3]
+N: Bär. Alle lachen. [p0.3]
 N: Dann meldet sich in der ersten Reihe ein Mädchen mit Gummistiefeln. [p0.3]
-MAEDCHEN: Was ist denn hinter dem Bären? [p1.0]
+MAEDCHEN: Was ist denn hinter dem Bären? [p0.8]
+
+## 18 sechzig
+N: Sechzig Meter. Der Boden zittert. [p0.4]
+
+## 19 dahinter
 N: Das hat noch nie einer gefragt. [p0.4]
 N: Der Bär wird so groß wie die Bühne. Dann so groß wie die Kirche. Keiner lacht mehr. [p0.3]
 N: Und dann rutscht er zur Seite. [p0.9]
 N: Dahinter steht dein Vater. Zwanzig Meter hoch, Mütze im Gesicht. Davor stehst du, ganz klein, und hältst ihm eine Zeichnung hin. [p0.4]
-N: Er guckt nicht. [p1.2]
+N: Er guckt nicht. [p1.0]
+
+## 20 fuenfundfuenfzig
+N: Fünfundfünfzig Meter. Genau daran darfst du jetzt nicht denken. [p0.4]
+
+## 21 wurstbude
 MAEDCHEN: Ist das dein Papa? [p0.6]
-N: Da weißt du, was da oben hängt. [p0.4]
 N: Alle drehen sich um. Hinten an der Wurstbude steht er. Er hat den Schirm unten und ein Brötchen in der Hand. [p0.3]
-PAPA: Was ist denn? [p0.8]
+PAPA: Was ist denn? [p0.6]
 N: Du rennst in den Mais. Da sieht dich keiner. [p0.6]
 
-## 16 abgemacht
+## 22 abgemacht
 BECKER: Haben Sie das nicht gesehen? Da oben?
 PAPA: Ich gucke da nicht hin.
 BECKER: Alle gucken da hin!
@@ -134,12 +140,11 @@ PAPA: Ich nicht. Das ist abgemacht. [p0.4]
 BECKER: Mit wem denn? [p0.7]
 N: Papa guckt auf die Uhr. Eine Bahn noch, vor dem Regen. Danach will er dich fragen. [p0.6]
 
-## 17 licht
-N: Sechzig Meter. Der Boden zittert. [p0.3]
-N: So hoch wie ein Haus war zu klein. Du musst das Schlimmste verstecken, was du hast. Das, was Papa auf keinen Fall sehen darf. [p0.4]
+## 23 licht
+N: Fünfzig Meter. So hoch wie ein Haus war zu klein. Du musst das Schlimmste verstecken, was du hast. Das, was Papa auf keinen Fall sehen darf. [p0.4]
 DU: Nicht an Papa denken. Nicht an Papa denken. [p0.4]
 
-## 18 dreissigmeter
+## 24 dreissigmeter
 N: Der Bär wächst. Zehn Meter. Zwanzig. Dreißig. Es wird so hell, dass im Ort die Hähne anfangen. [p0.5]
 N: Papa macht, was er immer macht. Er zieht den Schirm noch tiefer. [p0.6]
 DU: Nein! Nein, nein, nein!
@@ -147,7 +152,7 @@ N: Auf dem Fest springen dreihundert Leute auf.
 BECKER: Im Sommer war er dünner. [p0.4]
 N: Alle glauben, du bist wieder da. Nur Jule guckt auf die Bühne. Da steht dein Hocker. Er ist leer. [p0.6]
 
-## 19 beiihnen
+## 25 beiihnen
 N: Vierzig Meter. Mama hat das Funkgerät in der Handtasche. Jetzt hat Jule es.
 JULE: Küche an Mais!
 PAPA: Mais hört. Du bist nicht die Küche.
@@ -158,7 +163,7 @@ DU: Halt! Hier ist wer!
 JULE: Der steht nicht bei uns. [p0.4]
 JULE: Der steht bei Ihnen. [p1.0]
 
-## 20 hochgucken
+## 26 hochgucken
 N: Zwanzig Tonnen bremsen. [p0.6]
 N: Ein Meter vierzig vor deinem Schuh bleiben sie stehen. [p1.0]
 N: Der Motor geht aus. Papa nimmt auf der Leiter drei Stufen auf einmal, und die letzte verfehlt er. Dann steht er vor dir, mit dem Schirm im Gesicht. [p0.4]
@@ -179,7 +184,7 @@ PAPA: Du hast gesagt, nicht gucken. [p0.4]
 DU: Wann? [p0.3]
 PAPA: An meinem Geburtstag. Da warst du vier. [p0.6]
 
-## 21 einernicht
+## 27 einernicht
 DU: Nicht gucken! [p0.3]
 N: Alle gucken. Die ganze Straße. [p0.3]
 N: Einer nicht. Einer nimmt seine Mütze und zieht den Schirm runter, bis er nur noch deine Schuhe sieht. [p0.5]
@@ -189,7 +194,7 @@ PAPA: Abgemacht. [p0.8]
 N: Du hast es am nächsten Tag vergessen. [p0.4]
 N: Er nicht. [p1.0]
 
-## 22 sommersprossen
+## 28 sommersprossen
 DU: Das weiß ich gar nicht mehr. [p0.5]
 PAPA: Ich schon. [p1.2]
 N: Er setzt sich zu dir in den Dreck. Und jetzt guckt er. Nicht nach oben. Er guckt dahin, wo dein Gesicht ist. [p0.7]
@@ -201,7 +206,7 @@ DU: Was ist da jetzt? [p0.5]
 PAPA: Nix. [p0.4]
 N: Und diesmal stimmt es. [p0.9]
 
-## 23 laternen
+## 29 laternen
 N: Er trägt dich nach Hause, durch den Regen. An elf Laternen ist der Lack ab, genau auf Höhe von Papas Nase. [p0.3]
 DU: Tat das weh?
 PAPA: Nur die erste. [p0.6]

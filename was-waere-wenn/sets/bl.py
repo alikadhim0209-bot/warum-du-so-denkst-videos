@@ -450,6 +450,39 @@ def light_night(sun=(50, 0, 30), power=.55):
     _world('#141b4a', '#2c3a80', .55)
 
 
+def kuchen3d(x, y, z, i=0):
+    """Kuchen auf Teller, sechs Sorten (i)."""
+    c1, c2, c3 = (('#f7c98a', '#ffffff', '#e2453a'), ('#8a4f2c', '#5a3018', '#ffd23e'), ('#f4a6bc', '#ffffff', '#e2557a'), ('#e8b86a', '#f3dcae', '#b9791a'), ('#ffe08a', '#fff6d0', '#8ecb4b'), ('#b98cd0', '#ffffff', '#5a3f8a'))[i % 6]
+    cyl(x, y, z, .17, .012, mat('#ffffff', .4), bevel=.004)
+    cyl(x, y, z + .012, .135, .075, mat(c1, .8, noise=.1), bevel=.012)
+    cyl(x, y, z + .085, .138, .022, mat(c2, .6), bevel=.01)
+    for k in range(6):
+        a = k * 1.047
+        ball(x + math.cos(a) * .095, y + math.sin(a) * .095, z + .118, .022, mat(c3, .5), sub=2)
+
+
+def nacht(mond=1.5, himmel=('#1d2a72', '#4560c4'), amb=.8, rot=(48, 0, -34), licht=()):
+    """Kulisse bei Nacht: alle Sonnen aus, blauer Mond, dunkelblauer Himmel. Laternen und Lampen (Punktlichter) bleiben."""
+    for o in [o for o in bpy.data.objects if o.type == 'LIGHT' and o.data.type == 'SUN']:
+        bpy.data.objects.remove(o)
+    _sun(rot, mond, '#9fb6ff', 2.5)
+    _world(himmel[0], himmel[1], amb)
+    for k, m in _mats.items():                                                       # Fensterglas dunkel
+        if len(k) == 10 and k[0] in ('#bfe6ff', '#7fbbe0', '#d6f0ff', '#8fc8ea', '#ffe2a0') and k[3]:
+            b = m.node_tree.nodes.get('Principled BSDF')
+            c, e = ('#ffd98a', 1.2) if licht == 'alle' else ('#4a62b8', .12) if k[0] == '#d6f0ff' else ('#22307a', .22)
+            b.inputs['Base Color'].default_value = b.inputs['Emission Color'].default_value = rgb(c); b.inputs['Emission Strength'].default_value = e
+
+
+def schaum(x, y, h=1.9, r=.17, c='#8fd0a8', c2='#6fb88c'):
+    """Laternen-Pulli: dicker Schaumstoff mit Klebeband."""
+    n = 5
+    for i in range(n):
+        cyl(x, y, .1 + i * h / n, r * (1.06 if i % 2 else 1), h / n - .015, mat(c if i % 2 else c2, 1, noise=.12, noise_scale=12), bevel=.05, seg=28)
+    for z in (.45, 1.05, 1.62):
+        cyl(x, y, z, r * 1.09, .06, mat('#d9dde6', .4), seg=28)
+
+
 def light_room(sun=(52, 0, 35), power=2.3, ambient=.62, fill=42, h=2.7, warm='#ffe9c4', y=-.8):
     """Innenraum tagsueber: Sonne von vorn-seitlich, helle Umgebung, Flaechenlicht oben."""
     _sun(sun, power, warm, 4)
@@ -702,7 +735,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     final = '--final' in sys.argv
     s = bpy.context.scene
     d = os.path.join(FAHRTEN, '%s_%s' % (name, id))
-    os.makedirs(d, exist_ok=True)
+    os.environ.get('NUR_KAMERA') or os.makedirs(d, exist_ok=True)
     mass = float(os.environ.get('FAHRT_MASS', 1.0 if final else .5))
     if exposure is not None:
         s.view_settings.exposure = exposure
@@ -714,6 +747,10 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
     for k in K:
         k.setdefault('linse', 28)
         k['pos'], k['ziel'] = [float(v) for v in k['pos']], [float(v) for v in k['ziel']]
+    if os.environ.get('NUR_KAMERA'):                                          # nur Kamera und Anker sichern (Ordner in NUR_KAMERA), nichts rechnen: fuer engine/fokus.js
+        z = os.path.join(os.environ['NUR_KAMERA'], '%s_%s' % (name, id)); os.makedirs(z, exist_ok=True)
+        json.dump({'set': name, 'ansicht': ANSICHT, 'mass': mass, 'stuetzen': K, 'sonne': None, 'anker': {a: [round(float(v), 4) for v in p] for a, p in ANKER.items()}, 'sekunden': [], 'stand': 'kamera'}, open(os.path.join(z, 'fahrt.json'), 'w'))
+        return
     s.render.resolution_x, s.render.resolution_y = bw, bh
     s.render.film_transparent = False
     c = s.cycles
@@ -759,7 +796,7 @@ def fahrt(name, id, stuetzen, reserve=(), samples=None, exposure=None, sonne=Non
         L = json.loads(subprocess.run([sys.executable, os.path.join(ROOT, 'engine', 'fahrt.py'), '--luecken', '%s_%s' % (name, id)], stdout=subprocess.PIPE, check=True).stdout.splitlines()[-1])
         print('  Luecken %s %%' % L['prozent'], flush=True)
         F['luecken'] = L['prozent']
-        if L['max'] < .02 or not L['felder']:
+        if L['max'] < float(os.environ.get('FAHRT_GENUG', .02)) or not L['felder']:
             break
         k = {'pos': L['pos'], 'ziel': L['ziel'], 'linse': L['linse'], 'u': -1, 'nur_bild': True, 'felder': L['felder']}
         i = len(K)

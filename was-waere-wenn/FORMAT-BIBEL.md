@@ -1,14 +1,12 @@
 # Format-Bibel: animierte „Was wäre, wenn du …"-Geschichten auf Deutsch
 
-**Neue Folgen: zusätzlich `LANGFILM.md`.** Bei Widerspruch gilt `LANGFILM.md`.
-
 **Datenbasis**
 
 - 34 lange Videos des Kanals wurden katalogisiert (Titel, Länge, Aufrufe).
 - 16 davon wurden als vollständige Transkripte gelesen (automatische Untertitel, keine Sprecherangaben). Dazu gehört auch das Oma-Video mit 30,5 Mio. Aufrufen.
 - Wo unten von „15 Videos" die Rede ist, stammt die Zählung aus den 15 Einzelanalysen ohne das Oma-Video. Sie wurde nicht neu berechnet.
 - Aufrufe: Stand Dezember 2026.
-- Bild: 36 Standbilder aus 12 Videos und ein Thumbnail. Bewegung, Schnitt, Musik und Stimme sind daraus nicht beurteilbar.
+- Bild: 36 Standbilder aus 12 Videos und ein Thumbnail. Bewegung, Schnitt, Musik und Stimme sind daraus nicht beurteilbar. Nachtrag vom 26.12.2026: Bewegung, Kamera und Schnitt der drei neuesten Videos stehen in Abschnitt „Bewegung im Vorbild“ am Ende (automatische Auswertung, Bildraten geschätzt).
 - Kennzeichnung: **[gemessen]** = aus den Analysen. **[Vorgabe]** = Arbeitswert für neue Skripte, daraus abgeleitet. **[Annahme]** = noch zu testen.
 - Warum ein Video viele Aufrufe hat, ist immer eine Schlussfolgerung. Titel, Thumbnail und Alter der Videos wurden nicht getrennt geprüft.
 
@@ -103,8 +101,8 @@ Wortbudget bei 175 Wörtern/min, Summe 2.625.
 
 | Zeit | % | Wörter | Aufgabe |
 |---|---|---|---|
-| 0:00–0:15 | 0–2 | 44 | **Hook.** Prämisse in einem Satz. Sofort in den spannendsten Moment aus dem Höhepunkt, mit Zahl und Frist. Keine Begrüßung. |
-| 0:15–0:30 | 2–3 | 44 | **Erster Lacher, Rücksprung.** Ein Zeuge reagiert völlig alltäglich. Dann zurück an den Anfang („Drei Wochen vorher."). Die Gefahr bleibt offen. |
+| 0:00–0:15 | 0–2 | 44 | **Hook.** Prämisse in einem Satz. Sofort in eine laufende, peinliche Notlage mit Zahl und Frist. Keine Begrüßung. |
+| 0:15–0:30 | 2–3 | 44 | **Mini-Auflösung.** Ein Zeuge reagiert völlig alltäglich. Erster Lacher spätestens hier. |
 | 0:30–1:30 | 3–10 | 175 | **Regel und Beziehung.** Herkunft in zwei Sätzen. Regel durch ein misslungenes Experiment. Eine Sperre nebenbei erwähnen. |
 | 1:30–2:30 | 10–17 | 175 | **Erster Spaß, Herz pflanzen.** Eine geliebte Person bittet um etwas Winziges. Das private Zeichen entsteht. Du sagst „morgen". Optional: Zuschauerfrage (max. 10 s). |
 | 2:30–5:00 | 17–33 | 438 | **Steigerung A.** 4–5 schnelle Szenen: Haus, Schule, Freunde, Stadt. Erstes Rätseldetail als Pointe getarnt. |
@@ -113,7 +111,7 @@ Wortbudget bei 175 Wörtern/min, Summe 2.625.
 | 8:00–9:00 | 53–60 | 175 | **Umschlag.** Ein schlichter Satz der anderen Person. Du hast keine Antwort. Gagdichte fällt fast auf null. |
 | 9:00–10:45 | 60–72 | 306 | **Preis und Suche.** Zwei bis drei Versuche, jeder scheitert aus einem anderen Grund. Falscher Ausweg. |
 | 10:45–11:30 | 72–77 | 131 | **Wahrheit.** Die Hinweise ergeben ein neues Bild. Zeigen, nicht erklären. |
-| 11:30–13:15 | 77–88 | 306 | **Höhepunkt, fast in Echtzeit.** Das Bild vom Anfang kehrt wieder und löst sich auf. Ein Ort. Die Sperre vom Anfang blockiert die Kraft. Lösung nur aus Dingen, die schon da waren. |
+| 11:30–13:15 | 77–88 | 306 | **Höhepunkt, fast in Echtzeit.** Ein Ort. Die Sperre vom Anfang blockiert die Kraft. Lösung nur aus Dingen, die schon da waren. |
 | 13:15–14:15 | 88–95 | 175 | **Emotionale Auflösung.** Das private Zeichen ersetzt die Rede. 3–5 Requisiten kehren schnell zurück. |
 | 14:15–15:00 | 95–100 | 131 | **Epilog.** Szene vom Anfang mit vertauschten Rollen. Letzter gesprochener Satz = Ende. Kein Outro. |
 
@@ -309,6 +307,7 @@ Seit 27.12. zusätzlich Pflicht: `VORSCHAUBILDER.md`.
 - **Eine Zahl** in kräftigem Gelb auf dunkler Fläche, ein gelber Pfeil auf das Geheimnis.
 - Der Held ahnt nichts, der Zuschauer schon. Das Thumbnail zeigt also den Wissensvorsprung.
 - Stärker glänzend, plastischer und satter als die Bilder im Video.
+- **Vorher/Nachher mit Zahl** [Vorgabe des Kanalbetreibers]: Im Titel steht die volle Zahl (Tag 30), im Bild eine kurz davor (Tag 27). Das Ende bleibt offen, das macht neugierig. Nie dieselbe Zahl in Titel und Bild. Auch das Motiv zeigt nur Anfang und **kurz vor dem Ende**, nie das Ergebnis: bei Müdigkeit fast eingeschlafen statt schlafend, bei Erfolg kurz vor dem Ziel statt mit Pokal. Ausnahme: wenn die genaue Zahl selbst die Regel der Folge ist (Folge 9: genau eine Stunde).
 
 ### 5.7 Unser eigener Look [Vorgabe]
 
@@ -327,8 +326,7 @@ Unsere Serie sieht **absichtlich anders** aus als das Original. Wir übernehmen 
 
 **Idee**
 
-- [ ] Sind alle Zeilen aus `LANGFILM.md` in `plan.md` ausgefüllt?
-- [ ] Passt die Regel in einen Satz mit höchstens 15 Wörtern, mit einer Zahl darin?
+- [ ] Passt die Regel in einen Satz mit höchstens 15 Wörtern?
 - [ ] Weiß der Zuschauer in 3 Sekunden, was er selbst tun würde?
 - [ ] Ist die Wirkung ohne Ton sichtbar?
 - [ ] Gibt es genau eine Sperre, eine Nebenwirkung und einen Preis?
@@ -336,8 +334,8 @@ Unsere Serie sieht **absichtlich anders** aus als das Original. Wir übernehmen 
 
 **Hook**
 
-- [ ] Beginnt der Film im spannendsten Moment aus dem Höhepunkt, mit Zahl und Frist?
-- [ ] Gibt es bis 0:30 einen Lacher mit Zeugen und den Rücksprung, ohne die Gefahr aufzulösen?
+- [ ] Läuft nach dem ersten Satz sofort eine Szene mit Zahl und Frist?
+- [ ] Gibt es bis 0:30 eine vollständige kleine Auflösung mit Zeugen?
 - [ ] Kommt die Herkunft erst nach dem ersten Lacher?
 
 **Aufbau**
@@ -460,3 +458,27 @@ Keine Idee erzählt eines der 16 Videos aus Abschnitt 1.2 nach. Die übrigen 18 
 3. **Nr. 8 (Nein):** Regel-Stadt mit sofort verständlichem Verbot und günstigem Bildaufwand.
 
 Das ist eine begründete Einschätzung, keine Prognose für Aufrufe. Nr. 1 braucht ein sichtbares Zeichen für Lautstärke, etwa farbige Schallringe, damit sie auch ohne Ton funktioniert.
+
+## Nachtrag: Tipps aus einer fremden „Was wäre, wenn"-Analyse (ab Folge 11)
+
+Quelle: YouTube-Video GNQA_3R_V8E (nur Text ausgewertet, Zahlen sind Angaben des Videos). Vieles machen wir schon. Neu und zu prüfen:
+
+- [ ] **Eine unmögliche Sache mit einer Zahl** schon im Titel, so dass man den Film nach einer Zeile vor sich sieht.
+- [ ] **Ein wahrer Fakt** je Folge, der etwas Unmögliches erdet (echte Physik, echtes Alltagswissen).
+- [ ] **Geheimnis:** Das Publikum weiß etwas, das die Leute im Film nicht wissen. Jeder Spott ist dann ein Versprechen.
+- [ ] **Eine Lücke zum Diskutieren** bewusst offen lassen. Sie darf die Regel nicht brechen.
+- [ ] **Treffer:** langsam ausholen, Schlag in 2 Bildern, kurz alles anhalten, dann langsam fallen.
+- [ ] **Prüfregel mit Zahl** statt „sieht gut aus": Bewegen sich die Beine, muss sich auch der Körper bewegen.
+
+---
+
+## Nachtrag: Bewegung im Vorbild (26.12.2026)
+
+Quelle: automatische Auswertung der drei neuesten langen Videos (23., 24. und 25.12.2026). Niemand hat sie Bild für Bild nachgemessen, Bildraten sind Schätzungen. Übernommen wird nur die Machart. Umsetzung bei uns: ENGINE.md, „Version 3: Bewegung“.
+
+- **Figuren:** wirken räumlich, drehen sich weich. Gesten groß und elastisch, vor schnellen Bewegungen kurzes Ausholen, danach Nachschwingen. Gang mit leichtem Wippen. Augen und Brauen wechseln schnell und deutlich.
+- **Nichts steht still:** Atem, Blinzeln, Gewicht, Haare und Stoff; im Hintergrund Wäsche, Nebel, Staub im Licht, Leute. Auch in der Pause vor einer Pointe bewegt sich etwas.
+- **Kamera:** Flug von oben in die Straße am Anfang, langsames Heranfahren bei Gefühl, Kreisen um Gespräche, Mitfahren neben Gehenden, seitliche Fahrt durch aufgeschnittene Räume, Blick von oben auf Mengen, leichtes Wackeln, kurzer Stoß bei Aufprall.
+- **Schnitt:** meist 2 bis 6 Sekunden, einzelne Fahrten 10 bis 15. Harte Schnitte, ab und zu Reißschwenk oder Bewegungsschnitt.
+- **Licht:** warmes Sonnenlicht mit klaren Schatten, nachts kühles Blau, unscharfer Hintergrund in der Nähe. Bewegungsunschärfe nur bei schnellen Schlägen und Schwenks.
+- **Bilder pro Sekunde:** Vorbild geschätzt 24 bis 60, wir nehmen 60.

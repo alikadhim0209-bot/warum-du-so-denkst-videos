@@ -1,0 +1,926 @@
+[
+{
+"id": "hook.1",
+"sp": "N",
+"text": "Du sitzt im Mais fest. Und auf dich fährt ein Mähdrescher zu.",
+"tag": "[urgent, brisk, right in the middle of it]"
+},
+{
+"id": "hook.2",
+"sp": "DU",
+"text": "Halt! Hier ist wer!",
+"tag": "[shouting loudly, alarmed]"
+},
+{
+"id": "hook.3",
+"sp": "N",
+"text": "Zwanzig Tonnen. Am Steuer sitzt dein Vater. Er müsste nur ein Mal hochgucken. Das hat er noch nie gemacht.",
+"tag": "[fast and dry, last sentence flat]"
+},
+{
+"id": "hook.4",
+"sp": "N",
+"text": "Dabei kann es jeder sehen. Was du denkst, hängt als Bild über deinem Kopf. Nur du siehst es nicht.",
+"tag": "[calm, explaining, quietly amused]"
+},
+{
+"id": "hook.5",
+"sp": "N",
+"text": "Du denkst, so fest du kannst: Hilfe.",
+"tag": "[concentrated, straining]"
+},
+{
+"id": "hook.6",
+"sp": "N",
+"text": "Über dir leuchtet das Wort Hilfe. So groß wie eine Streichholzschachtel.",
+"tag": "[deadpan]"
+},
+{
+"id": "hook.7",
+"sp": "DU",
+"text": "Größer!",
+"tag": "[loud, demanding]"
+},
+{
+"id": "hook.8",
+"sp": "N",
+"text": "Was du zeigen willst, bleibt klein. Riesig wird nur, was du verstecken willst.",
+"tag": "[matter of fact, inviting]"
+},
+{
+"id": "zweihundert.1",
+"sp": "N",
+"text": "Noch zweihundert Meter.",
+"tag": "[tense, clipped]"
+},
+{
+"id": "zweihundert.2",
+"sp": "DU",
+"text": "Au!",
+"tag": "[short cry of pain]"
+},
+{
+"id": "zweihundert.3",
+"sp": "N",
+"text": "Weglaufen geht nicht. Du bist in ein Wildschweinloch getreten. Auftreten geht. Ein Mal.",
+"tag": "[brisk, dry]"
+},
+{
+"id": "zweihundert.4",
+"sp": "N",
+"text": "Zur Seite kommst du nicht raus. Zwischen zwei Pflanzen sind fünfzehn Zentimeter Platz. Dein Kopf hat sechzehn.",
+"tag": "[precise, dry]"
+},
+{
+"id": "zweihundert.5",
+"sp": "DU",
+"text": "Hallo! Hier bin ich!",
+"tag": "[shouting loudly, hopeful]"
+},
+{
+"id": "zweihundert.6",
+"sp": "N",
+"text": "Drüben auf dem Erntefest spielt die Blaskapelle. Sie hat acht Tuben.",
+"tag": "[dry, resigned]"
+},
+{
+"id": "zweihundert.7",
+"sp": "N",
+"text": "Da müsstest du jetzt eigentlich auf der Bühne sitzen.",
+"tag": "[casual, a little guilty]"
+},
+{
+"id": "zweihundert.8",
+"sp": "N",
+"text": "Also muss etwas Riesiges her. Etwas, das keiner sehen darf. Das kannst du, seit du vier bist.",
+"tag": "[determined, sly]"
+},
+{
+"id": "vierjahre.1",
+"sp": "N",
+"text": "Papa hat Geburtstag. Im Schrank steht ein Kuchen, und das darf keiner wissen.",
+"tag": "[warm, secretive]"
+},
+{
+"id": "vierjahre.2",
+"sp": "N",
+"text": "Über dir ist er so groß wie ein Traktorreifen. Frau Becker von nebenan sieht ihn zuerst.",
+"tag": "[delighted]"
+},
+{
+"id": "vierjahre.3",
+"sp": "BECKER",
+"text": "Oh. Schokolade. Mit Gummibärchen.",
+"tag": "[pleasantly surprised, drooling, loud across the street]"
+},
+{
+"id": "vierjahre.4",
+"sp": "DU",
+"text": "Nicht gucken!",
+"tag": "[crying out, embarrassed, upset]"
+},
+{
+"id": "vierjahre.5",
+"sp": "N",
+"text": "Alle gucken. Die ganze Straße. Du heulst, bis die Kerzen aus sind.",
+"tag": "[amused, then gently sorry]"
+},
+{
+"id": "pudding.1",
+"sp": "N",
+"text": "Hundertzwanzig Meter.",
+"tag": "[tense, clipped]"
+},
+{
+"id": "pudding.2",
+"sp": "N",
+"text": "Schnell, was Heimliches. Das Erste, was dir einfällt, ist der Pudding.",
+"tag": "[fast, searching]"
+},
+{
+"id": "regel.1",
+"sp": "N",
+"text": "Da warst du neun.",
+"tag": "[casual, confiding]"
+},
+{
+"id": "regel.2",
+"sp": "MAMA",
+"text": "Wer hat den Pudding gegessen?",
+"tag": "[strict, already knows the answer]"
+},
+{
+"id": "regel.3",
+"sp": "DU",
+"text": "Keine Ahnung.",
+"tag": "[far too innocent, quick]"
+},
+{
+"id": "regel.4",
+"sp": "N",
+"text": "Der Pudding über dir ist zwei Meter breit. Er stößt an die Lampe.",
+"tag": "[deadpan]"
+},
+{
+"id": "regel.5",
+"sp": "MAMA",
+"text": "Und wo ist der Löffel?",
+"tag": "[very calm, dangerous]"
+},
+{
+"id": "regel.6",
+"sp": "N",
+"text": "Der Löffel kommt ins Bild. Er liegt unter deinem Bett.",
+"tag": "[dry, like reading a verdict]"
+},
+{
+"id": "zweimeter.1",
+"sp": "N",
+"text": "Hundertzehn Meter. Über dir leuchten zwei Meter Pudding.",
+"tag": "[tense, a bit hopeful]"
+},
+{
+"id": "zweimeter.2",
+"sp": "N",
+"text": "Der Mais ist zweieinhalb Meter hoch.",
+"tag": "[flat, disappointed]"
+},
+{
+"id": "aua.1",
+"sp": "N",
+"text": "Und Papa guckt sowieso nie hoch. Er guckt auf seine Schuhe, seit du denken kannst. Darum läuft er auch gegen Sachen.",
+"tag": "[dry, a little hurt underneath]"
+},
+{
+"id": "aua.2",
+"sp": "PAPA",
+"text": "Aua.",
+"tag": "[mumbling, mild, used to it]"
+},
+{
+"id": "aua.3",
+"sp": "N",
+"text": "Laterne.",
+"tag": "[deadpan]"
+},
+{
+"id": "aua.4",
+"sp": "PAPA",
+"text": "Aua.",
+"tag": "[mumbling, exactly as mild as before]"
+},
+{
+"id": "aua.5",
+"sp": "N",
+"text": "Türrahmen.",
+"tag": "[deadpan]"
+},
+{
+"id": "aua.6",
+"sp": "N",
+"text": "Dafür ist er der Einzige, der dich fragt.",
+"tag": "[softer, warm]"
+},
+{
+"id": "aua.7",
+"sp": "PAPA",
+"text": "Und? Was denkst du?",
+"tag": "[friendly, slightly shy, honest interest]"
+},
+{
+"id": "aua.8",
+"sp": "DU",
+"text": "Nix.",
+"tag": "[quick, brushing it off]"
+},
+{
+"id": "aua.9",
+"sp": "PAPA",
+"text": "Na gut.",
+"tag": "[mild, accepting, a little sad]"
+},
+{
+"id": "groesser.1",
+"sp": "N",
+"text": "Hundert Meter. Es muss so groß werden, dass sogar Papa es merkt. Und seit diesem Sommer hast du etwas richtig Großes.",
+"tag": "[tense, then sly and proud]"
+},
+{
+"id": "eisbaer.1",
+"sp": "N",
+"text": "Juni. Du bist dreizehn und willst endlich mal ein Geheimnis haben. Deine Freundin Jule bringt ein Buch mit.",
+"tag": "[bright, conspiratorial]"
+},
+{
+"id": "eisbaer.2",
+"sp": "JULE",
+"text": "Neunzehnhundertsiebenundachtzig, in Amerika. Da sollten Leute fünf Minuten lang nicht an einen Eisbären denken. Wenn doch, mussten sie klingeln.",
+"tag": "[brisk, clever, enjoying the story]"
+},
+{
+"id": "eisbaer.3",
+"sp": "N",
+"text": "Es klingelte mehr als ein Mal pro Minute. Das ist wirklich so gewesen.",
+"tag": "[amused, then serious and sincere]"
+},
+{
+"id": "fuenfundneunzig.1",
+"sp": "N",
+"text": "Fünfundneunzig Meter.",
+"tag": "[tense, clipped]"
+},
+{
+"id": "fuenfundneunzig.2",
+"sp": "DU",
+"text": "Nicht an einen Eisbären denken.",
+"tag": "[quick, concentrated, muttering to himself but clear]"
+},
+{
+"id": "fuenfundneunzig.3",
+"sp": "N",
+"text": "Da ist er schon.",
+"tag": "[deadpan]"
+},
+{
+"id": "deckel.1",
+"sp": "JULE",
+"text": "Der Bär drängelt sich immer vor. Also nimmst du ihn als Deckel.",
+"tag": "[clever, brisk, very sure]"
+},
+{
+"id": "deckel.2",
+"sp": "N",
+"text": "Ihr übt eine Woche. Was dir peinlich ist, da kommt jetzt ein Eisbär davor.",
+"tag": "[proud, brisk]"
+},
+{
+"id": "deckel.3",
+"sp": "MAMA",
+"text": "Warum steht da ein Bär?",
+"tag": "[suspicious, tired]"
+},
+{
+"id": "deckel.4",
+"sp": "DU",
+"text": "Ich mag Bären.",
+"tag": "[too quick, casual]"
+},
+{
+"id": "hausbaer.1",
+"sp": "N",
+"text": "Achtzig Meter. Du denkst an die Vase, die du kaputt gemacht hast. Der Bär davor ist so groß wie du. Er winkt.",
+"tag": "[tense, then drily amused]"
+},
+{
+"id": "hausbaer.2",
+"sp": "N",
+"text": "Je peinlicher die Sache, desto größer der Bär. Also denkst du an dein Zeugnis.",
+"tag": "[building up, determined]"
+},
+{
+"id": "hausbaer.3",
+"sp": "N",
+"text": "Jetzt ist er so hoch wie ein Haus. Den kann keiner übersehen.",
+"tag": "[triumphant, sure of victory]"
+},
+{
+"id": "hausbaer.4",
+"sp": "N",
+"text": "Papa sieht ein Leuchten am Rand von seiner Mütze. Das Leuchten kennt er.",
+"tag": "[slower, hopeful]"
+},
+{
+"id": "hausbaer.5",
+"sp": "N",
+"text": "Er zieht den Schirm runter. Und fährt weiter.",
+"tag": "[flat, crushed]"
+},
+{
+"id": "kopfkino.1",
+"sp": "N",
+"text": "Dabei wollen alle anderen den Bären sehen. Im August sitzt er bei euch auf dem Dach, und Frau Becker sitzt davor im Klappstuhl.",
+"tag": "[amused, brisk]"
+},
+{
+"id": "kopfkino.2",
+"sp": "BECKER",
+"text": "Fragt noch was Peinliches!",
+"tag": "[loud, greedy, delighted]"
+},
+{
+"id": "kopfkino.3",
+"sp": "N",
+"text": "So wird daraus das Kopfkino. Ein Euro, eine peinliche Frage. Im September kommen sie mit Bussen.",
+"tag": "[brisk, businesslike]"
+},
+{
+"id": "kopfkino.4",
+"sp": "JULE",
+"text": "Wir nehmen auch Wurst.",
+"tag": "[businesslike, calling out to customers]"
+},
+{
+"id": "dienstag.1",
+"sp": "N",
+"text": "Im Oktober musst du kaum noch reden. Beim Bäcker ist die Tüte schon zu, wenn du reinkommst. Alle gucken über dich drüber. Keiner guckt dahin, wo dein Gesicht ist.",
+"tag": "[still light, then slowly lonelier]"
+},
+{
+"id": "dienstag.2",
+"sp": "DU",
+"text": "Jule. Wann hab ich das letzte Mal was gesagt?",
+"tag": "[casual, a little unsure]"
+},
+{
+"id": "dienstag.3",
+"sp": "JULE",
+"text": "Dienstag?",
+"tag": "[thinking, honest question]"
+},
+{
+"id": "dienstag.4",
+"sp": "N",
+"text": "Am Dienstag hast du geniest.",
+"tag": "[dry, quiet]"
+},
+{
+"id": "siebzig.1",
+"sp": "N",
+"text": "Siebzig Meter. Neben Papas Kopf hängt das Funkgerät. Da sagst du sonst jeden Abend noch ein Wort hinein.",
+"tag": "[tense, hopeful at the end]"
+},
+{
+"id": "funk.1",
+"sp": "N",
+"text": "Im Herbst sitzt Papa nämlich bis nachts auf dem Mähdrescher.",
+"tag": "[warm, calm]"
+},
+{
+"id": "funk.2",
+"sp": "MAMA",
+"text": "Küche an Mais. Essen steht im Ofen.",
+"tag": "[tired, playful radio voice]"
+},
+{
+"id": "funk.3",
+"sp": "PAPA",
+"text": "Mais hört. Gib mir mal das Kind.",
+"tag": "[calm radio voice, warm]"
+},
+{
+"id": "funk.4",
+"sp": "PAPA",
+"text": "Und? Was denkst du?",
+"tag": "[friendly, slightly shy, honest interest]"
+},
+{
+"id": "funk.5",
+"sp": "N",
+"text": "Du denkst: Guck halt hoch. Wie alle.",
+"tag": "[quiet, longing, plain]"
+},
+{
+"id": "funk.6",
+"sp": "DU",
+"text": "Nix.",
+"tag": "[quick, brushing it off]"
+},
+{
+"id": "funk.7",
+"sp": "PAPA",
+"text": "Na gut.",
+"tag": "[mild, accepting, a little sad]"
+},
+{
+"id": "funk.8",
+"sp": "N",
+"text": "Heute hat er noch nicht gefragt.",
+"tag": "[quiet, tense]"
+},
+{
+"id": "erntefest.1",
+"sp": "N",
+"text": "Vor einer halben Stunde sah alles noch gut aus. Erntefest, dreihundert Leute, und du sitzt auf der Bühne. Direkt dahinter fängt der Mais an.",
+"tag": "[cheerful, brisk]"
+},
+{
+"id": "erntefest.2",
+"sp": "JULE",
+"text": "Mit wem redest du unter der Dusche?",
+"tag": "[show host, loud, cheeky]"
+},
+{
+"id": "erntefest.3",
+"sp": "N",
+"text": "Bär. Alle lachen.",
+"tag": "[dry, amused]"
+},
+{
+"id": "erntefest.4",
+"sp": "N",
+"text": "Dann meldet sich in der ersten Reihe ein Mädchen mit Gummistiefeln.",
+"tag": "[curious, slowing down]"
+},
+{
+"id": "erntefest.5",
+"sp": "MAEDCHEN",
+"text": "Was ist denn hinter dem Bären?",
+"tag": "[small child, honest curiosity, loud and clear]"
+},
+{
+"id": "sechzig.1",
+"sp": "N",
+"text": "Sechzig Meter. Der Boden zittert.",
+"tag": "[tense, low]"
+},
+{
+"id": "dahinter.1",
+"sp": "N",
+"text": "Das hat noch nie einer gefragt.",
+"tag": "[surprised, quiet]"
+},
+{
+"id": "dahinter.2",
+"sp": "N",
+"text": "Der Bär wird so groß wie die Bühne. Dann so groß wie die Kirche. Keiner lacht mehr.",
+"tag": "[growing dread, building up]"
+},
+{
+"id": "dahinter.3",
+"sp": "N",
+"text": "Und dann rutscht er zur Seite.",
+"tag": "[very slow, tense]"
+},
+{
+"id": "dahinter.4",
+"sp": "N",
+"text": "Dahinter steht dein Vater. Zwanzig Meter hoch, Mütze im Gesicht. Davor stehst du, ganz klein, und hältst ihm eine Zeichnung hin.",
+"tag": "[serious, plain, moved]"
+},
+{
+"id": "dahinter.5",
+"sp": "N",
+"text": "Er guckt nicht.",
+"tag": "[flat, very quiet]"
+},
+{
+"id": "fuenfundfuenfzig.1",
+"sp": "N",
+"text": "Fünfundfünfzig Meter. Genau daran darfst du jetzt nicht denken.",
+"tag": "[urgent, clipped]"
+},
+{
+"id": "wurstbude.1",
+"sp": "MAEDCHEN",
+"text": "Ist das dein Papa?",
+"tag": "[small child, innocent, clear]"
+},
+{
+"id": "wurstbude.2",
+"sp": "N",
+"text": "Alle drehen sich um. Hinten an der Wurstbude steht er. Er hat den Schirm unten und ein Brötchen in der Hand.",
+"tag": "[embarrassed, dry]"
+},
+{
+"id": "wurstbude.3",
+"sp": "PAPA",
+"text": "Was ist denn?",
+"tag": "[mild, clueless, mouth half full]"
+},
+{
+"id": "wurstbude.4",
+"sp": "N",
+"text": "Du rennst in den Mais. Da sieht dich keiner.",
+"tag": "[fast, ashamed]"
+},
+{
+"id": "abgemacht.1",
+"sp": "BECKER",
+"text": "Haben Sie das nicht gesehen? Da oben?",
+"tag": "[outraged, loud]"
+},
+{
+"id": "abgemacht.2",
+"sp": "PAPA",
+"text": "Ich gucke da nicht hin.",
+"tag": "[calm, firm]"
+},
+{
+"id": "abgemacht.3",
+"sp": "BECKER",
+"text": "Alle gucken da hin!",
+"tag": "[outraged, baffled]"
+},
+{
+"id": "abgemacht.4",
+"sp": "PAPA",
+"text": "Ich nicht. Das ist abgemacht.",
+"tag": "[calm, firm, matter of fact]"
+},
+{
+"id": "abgemacht.5",
+"sp": "BECKER",
+"text": "Mit wem denn?",
+"tag": "[suddenly curious]"
+},
+{
+"id": "abgemacht.6",
+"sp": "N",
+"text": "Papa guckt auf die Uhr. Eine Bahn noch, vor dem Regen. Danach will er dich fragen.",
+"tag": "[warm, unsuspecting]"
+},
+{
+"id": "licht.1",
+"sp": "N",
+"text": "Fünfzig Meter. So hoch wie ein Haus war zu klein. Du musst das Schlimmste verstecken, was du hast. Das, was Papa auf keinen Fall sehen darf.",
+"tag": "[urgent, slowly afraid]"
+},
+{
+"id": "licht.2",
+"sp": "DU",
+"text": "Nicht an Papa denken. Nicht an Papa denken.",
+"tag": "[fast, tense, pressing]"
+},
+{
+"id": "dreissigmeter.1",
+"sp": "N",
+"text": "Der Bär wächst. Zehn Meter. Zwanzig. Dreißig. Es wird so hell, dass im Ort die Hähne anfangen.",
+"tag": "[awed, building up louder and louder]"
+},
+{
+"id": "dreissigmeter.2",
+"sp": "N",
+"text": "Papa macht, was er immer macht. Er zieht den Schirm noch tiefer.",
+"tag": "[flat, almost desperate]"
+},
+{
+"id": "dreissigmeter.3",
+"sp": "DU",
+"text": "Nein! Nein, nein, nein!",
+"tag": "[shouting, desperate]"
+},
+{
+"id": "dreissigmeter.4",
+"sp": "N",
+"text": "Auf dem Fest springen dreihundert Leute auf.",
+"tag": "[excited]"
+},
+{
+"id": "dreissigmeter.5",
+"sp": "BECKER",
+"text": "Im Sommer war er dünner.",
+"tag": "[moved, sentimental, dead serious]"
+},
+{
+"id": "dreissigmeter.6",
+"sp": "N",
+"text": "Alle glauben, du bist wieder da. Nur Jule guckt auf die Bühne. Da steht dein Hocker. Er ist leer.",
+"tag": "[excited, then slow and alarmed]"
+},
+{
+"id": "beiihnen.1",
+"sp": "N",
+"text": "Vierzig Meter. Mama hat das Funkgerät in der Handtasche. Jetzt hat Jule es.",
+"tag": "[very fast, urgent]"
+},
+{
+"id": "beiihnen.2",
+"sp": "JULE",
+"text": "Küche an Mais!",
+"tag": "[shouting into a radio, out of breath]"
+},
+{
+"id": "beiihnen.3",
+"sp": "PAPA",
+"text": "Mais hört. Du bist nicht die Küche.",
+"tag": "[calm, a bit puzzled]"
+},
+{
+"id": "beiihnen.4",
+"sp": "JULE",
+"text": "Gucken Sie hoch! Da steht ein Eisbär!",
+"tag": "[shouting, urgent]"
+},
+{
+"id": "beiihnen.5",
+"sp": "PAPA",
+"text": "Auf eurer Bühne. Da gucke ich nicht hin. Das ist abgemacht.",
+"tag": "[calm, stubborn, polite]"
+},
+{
+"id": "beiihnen.6",
+"sp": "N",
+"text": "Zwanzig Meter. Der Mais vor dir fällt um.",
+"tag": "[breathless, urgent]"
+},
+{
+"id": "beiihnen.7",
+"sp": "DU",
+"text": "Halt! Hier ist wer!",
+"tag": "[shouting, frightened]"
+},
+{
+"id": "beiihnen.8",
+"sp": "JULE",
+"text": "Der steht nicht bei uns.",
+"tag": "[suddenly quiet and clear]"
+},
+{
+"id": "beiihnen.9",
+"sp": "JULE",
+"text": "Der steht bei Ihnen.",
+"tag": "[quiet, shaking]"
+},
+{
+"id": "hochgucken.1",
+"sp": "N",
+"text": "Zwanzig Tonnen bremsen.",
+"tag": "[loud, tense]"
+},
+{
+"id": "hochgucken.2",
+"sp": "N",
+"text": "Ein Meter vierzig vor deinem Schuh bleiben sie stehen.",
+"tag": "[exhaling, very quiet]"
+},
+{
+"id": "hochgucken.3",
+"sp": "N",
+"text": "Der Motor geht aus. Papa nimmt auf der Leiter drei Stufen auf einmal, und die letzte verfehlt er. Dann steht er vor dir, mit dem Schirm im Gesicht.",
+"tag": "[fast, then slower]"
+},
+{
+"id": "hochgucken.4",
+"sp": "PAPA",
+"text": "Größe neununddreißig. Du bist es.",
+"tag": "[shaking with relief, trying to sound factual]"
+},
+{
+"id": "hochgucken.5",
+"sp": "N",
+"text": "Er guckt deinen Schuh an. Den Knöchel. Das Knie. Den Ellbogen. Am Kinn hört er auf.",
+"tag": "[slow, observing closely]"
+},
+{
+"id": "hochgucken.6",
+"sp": "N",
+"text": "Er atmet ziemlich schnell. Trotzdem fragt er, was er immer fragt.",
+"tag": "[gentle, dry]"
+},
+{
+"id": "hochgucken.7",
+"sp": "PAPA",
+"text": "Und? Was denkst du?",
+"tag": "[a little out of breath, very careful, honest]"
+},
+{
+"id": "hochgucken.8",
+"sp": "N",
+"text": "Neun Jahre lang hast du darauf dasselbe gesagt.",
+"tag": "[quiet, serious]"
+},
+{
+"id": "hochgucken.9",
+"sp": "DU",
+"text": "Guck hoch.",
+"tag": "[firm, vulnerable, clear]"
+},
+{
+"id": "hochgucken.10",
+"sp": "PAPA",
+"text": "Darf ich?",
+"tag": "[quiet, disbelieving]"
+},
+{
+"id": "hochgucken.11",
+"sp": "DU",
+"text": "Ja.",
+"tag": "[firm, calm]"
+},
+{
+"id": "hochgucken.12",
+"sp": "N",
+"text": "Zwei Finger an den Schirm.",
+"tag": "[very quiet]"
+},
+{
+"id": "hochgucken.13",
+"sp": "N",
+"text": "Hoch.",
+"tag": "[almost a sigh, one word]"
+},
+{
+"id": "hochgucken.14",
+"sp": "N",
+"text": "Der Bär ist weg. Da oben steht nur noch er selbst. Mütze im Gesicht. Und davor ein Kind mit einer Zeichnung.",
+"tag": "[slow, moved, plain]"
+},
+{
+"id": "hochgucken.15",
+"sp": "PAPA",
+"text": "Das sind ja meine Schuhe.",
+"tag": "[stunned, tender]"
+},
+{
+"id": "hochgucken.16",
+"sp": "DU",
+"text": "Du guckst mich nie an.",
+"tag": "[quiet, hurt, honest]"
+},
+{
+"id": "hochgucken.17",
+"sp": "PAPA",
+"text": "Du hast gesagt, nicht gucken.",
+"tag": "[confused, honest]"
+},
+{
+"id": "hochgucken.18",
+"sp": "DU",
+"text": "Wann?",
+"tag": "[surprised, quick]"
+},
+{
+"id": "hochgucken.19",
+"sp": "PAPA",
+"text": "An meinem Geburtstag. Da warst du vier.",
+"tag": "[calm, tender, remembers exactly]"
+},
+{
+"id": "einernicht.1",
+"sp": "DU",
+"text": "Nicht gucken!",
+"tag": "[crying out, embarrassed, upset]"
+},
+{
+"id": "einernicht.2",
+"sp": "N",
+"text": "Alle gucken. Die ganze Straße.",
+"tag": "[warm, remembering]"
+},
+{
+"id": "einernicht.3",
+"sp": "N",
+"text": "Einer nicht. Einer nimmt seine Mütze und zieht den Schirm runter, bis er nur noch deine Schuhe sieht.",
+"tag": "[slow, tender]"
+},
+{
+"id": "einernicht.4",
+"sp": "PAPA",
+"text": "Ich gucke erst, wenn du sagst, ich darf.",
+"tag": "[younger, solemn promise]"
+},
+{
+"id": "einernicht.5",
+"sp": "DU",
+"text": "Abgemacht?",
+"tag": "[small, serious, hopeful]"
+},
+{
+"id": "einernicht.6",
+"sp": "PAPA",
+"text": "Abgemacht.",
+"tag": "[solemn, warm]"
+},
+{
+"id": "einernicht.7",
+"sp": "N",
+"text": "Du hast es am nächsten Tag vergessen.",
+"tag": "[dry, light]"
+},
+{
+"id": "einernicht.8",
+"sp": "N",
+"text": "Er nicht.",
+"tag": "[very quiet, moved]"
+},
+{
+"id": "sommersprossen.1",
+"sp": "DU",
+"text": "Das weiß ich gar nicht mehr.",
+"tag": "[quiet, honest]"
+},
+{
+"id": "sommersprossen.2",
+"sp": "PAPA",
+"text": "Ich schon.",
+"tag": "[warm, simple]"
+},
+{
+"id": "sommersprossen.3",
+"sp": "N",
+"text": "Er setzt sich zu dir in den Dreck. Und jetzt guckt er. Nicht nach oben. Er guckt dahin, wo dein Gesicht ist.",
+"tag": "[calm, warm, moved]"
+},
+{
+"id": "sommersprossen.4",
+"sp": "PAPA",
+"text": "Seit wann hast du Sommersprossen?",
+"tag": "[surprised, tender]"
+},
+{
+"id": "sommersprossen.5",
+"sp": "DU",
+"text": "Seit der zweiten Klasse.",
+"tag": "[amused, a bit shy]"
+},
+{
+"id": "sommersprossen.6",
+"sp": "PAPA",
+"text": "Stehen dir.",
+"tag": "[warm, plain]"
+},
+{
+"id": "sommersprossen.7",
+"sp": "N",
+"text": "Das Bild über dir wird kleiner. Wie ein Haus. Wie ein Tisch. Wie ein Apfel. Dann geht es aus.",
+"tag": "[getting softer step by step]"
+},
+{
+"id": "sommersprossen.8",
+"sp": "DU",
+"text": "Was ist da jetzt?",
+"tag": "[curious]"
+},
+{
+"id": "sommersprossen.9",
+"sp": "PAPA",
+"text": "Nix.",
+"tag": "[mild, smiling, quick]"
+},
+{
+"id": "sommersprossen.10",
+"sp": "N",
+"text": "Und diesmal stimmt es.",
+"tag": "[warm, dry]"
+},
+{
+"id": "laternen.1",
+"sp": "N",
+"text": "Er trägt dich nach Hause, durch den Regen. An elf Laternen ist der Lack ab, genau auf Höhe von Papas Nase.",
+"tag": "[warm, amused]"
+},
+{
+"id": "laternen.2",
+"sp": "DU",
+"text": "Tat das weh?",
+"tag": "[warm, half laughing]"
+},
+{
+"id": "laternen.3",
+"sp": "PAPA",
+"text": "Nur die erste.",
+"tag": "[dry, honest]"
+},
+{
+"id": "laternen.4",
+"sp": "N",
+"text": "Jetzt hat er den Schirm oben. Und er guckt dich an, den ganzen Weg.",
+"tag": "[happy, quiet]"
+},
+{
+"id": "laternen.5",
+"sp": "PAPA",
+"text": "Aua.",
+"tag": "[mumbling, mild, exactly as always]"
+}
+]

@@ -1,9 +1,9 @@
 // Kern: Zeitleiste + Kulissen + Kamera + Pause-Look + Shot-Sprache. Jedes Bild ist eine reine Funktion der Zeit.
 const fs = require('fs'), path = require('path');
 const { createCanvas, loadImage, GlobalFonts } = require('@napi-rs/canvas');
-const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'); // F3: Version 2, echte Kamera
+const R = require('./rig'), PROPS = require('./props'), FX = require('./fx'), F3 = require('./fahrt'), MUND = require('./mund'), V4 = require('./version4'); // F3: Version 2, echte Kamera
 const ROOT = path.join(__dirname, '..');
-const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = +process.env.FPS || 30;
+const W = 1920, H = 1080, PW = 2112, PH = 1188, OX = (PW - W) / 2, OY = (PH - H) / 2, FPS = require('./bildrate'), LEBEN = process.env.LEBEN ? process.env.LEBEN === '1' : FPS === 60;
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/LilitaOne.ttf'), 'Lilita');
 GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Baloo');
 
@@ -11,6 +11,7 @@ GlobalFonts.registerFromPath(path.join(ROOT, 'fonts/Baloo2-ExtraBold.ttf'), 'Bal
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const EASE = {
   lin: x => x, io: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, out: x => 1 - Math.pow(1 - x, 3), in: x => x * x * x,
+  fall: x => x * x, steig: x => 1 - (1 - x) * (1 - x), // Schwerkraft: frei fallen (immer schneller) und hochfliegen (immer langsamer)
   back: x => 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2), hold: x => x < 1 ? 0 : 1,
   bounce: x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; },
 };
@@ -71,8 +72,8 @@ function loadEpisode(ep) {
   const chapters = []; for (const l of tl.lines) { let c = chapters.find(c => c.id === l.ch); if (!c) chapters.push(c = { id: l.ch, lines: [] }); c.lines.push(l); }
   const norm = s => s.toLowerCase().replace(/[^a-zäöüß0-9]/g, '');
   const find = (c, from, word, n = 1) => { // from: Startzeit (global)
-    const q = norm(word); let hits = [], k = n;
-    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && norm(w[0]).startsWith(q)) { hits.push(w); if (--k === 0) return w; }
+    const genau = word[0] === '=', roh = w => w.replace(/[^A-Za-zÄÖÜäöüß0-9]/g, ''), q = genau ? roh(word) : norm(word); let hits = [], k = n; // '=Wort': ganzes Wort, Gross/Klein genau
+    for (const l of c.lines) for (const w of l.words) if (w[1] >= from - .02 && (genau ? roh(w[0]) === q : norm(w[0]).startsWith(q))) { hits.push(w); if (--k === 0) return w; }
     throw new Error(`Wort "${word}" (${n}.) nicht gefunden in ${c.id} ab ${from.toFixed(2)}`);
   };
   const shots = [];
@@ -113,11 +114,10 @@ class K {
   cam(list) { if (this.rec) this.rec.cam = typeof list[0] === 'number' ? [[0, ...list]] : list; }
   freeze(v, o = {}) { if (this.rec) { this.rec.freeze = v === true ? [[-9, 999]] : v; this.rec.fo = o; } }
   shake(t0, dur = .4, amp = 16) { if (this.rec) this.rec.shakes.push([t0, dur, amp]); }
+  hand(amp = 5, tempo = 1) { if (this.rec) this.rec.hand = [amp, tempo]; }   // Kamera wie aus der Hand: amp Bildpunkte, dauernd weich
   blur(px) { if (this.rec) this.rec.blur = px; }
   tint(c, amb) { if (this.rec) { this.rec.tint = c; this.rec.amb = amb; } }
-  sfx(name, t = 0, vol = 1, o = {}) { if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
-  raum(name, vol = .3, o = {}) { const t = o.t || 0; this.sfx(name, t, vol, { ...o, dauer: (o.bis ?? this.d) - t }); }  // Dauerklang (Regen, Strasse, Raum); laeuft ueber Schnitte durch, solange der naechste Shot ihn auch hat
-  herz(vol = 1, o = {}) { this.raum('d_herzrasen', vol, { vorn: true, ...o }); }  // Herzrasen im Vordergrund, alles andere wird leiser
+  sfx(name, t = 0, vol = 1, o = {}) { if (typeof t === 'string') t = this.at(t); if (this.rec) this.rec.sfx.push({ name, t, vol, ...o }); }
   flash(t0, dur = .25, c = '#ffffff', a = .85) { if (this.rec) this.rec.flash.push([t0, dur, c, a]); }
   trans(kind, dur) { if (this.rec) this.rec.trans = [kind, dur || .3]; }
   mood(name) { if (this.rec) this.rec.mood = name; }
@@ -156,6 +156,11 @@ class K {
   weg(v) { if (this.rec) this.rec.weg = v; }                              // Lauf der Kamera: [u0, u1, ease] oder [[t, u, ease], ...]
   schaerfe(m, px = 6) { if (this.rec) this.rec.schaerfe = m ? [m, px] : null; } // scharf bei m Metern, Hintergrund bis px weich
   p3(x, y, z) { if (!this.q3) throw new Error(this.shot.id + ': p3/welt nur in Shots mit { fahrt }'); return F3.projekt(this.q3.kam, x === undefined ? [0, 0, 0] : typeof x === 'string' || Array.isArray(x) ? F3.ortWelt(this, x, this.wt) : [x, y, z || 0]); } // Weltpunkt -> { x, y, z, ppm }
+  // Mundstellung jetzt: eigene Laute der Figur (o.laute, Shot-Zeit), sonst die Zeile, die ihre Stimme gerade spricht (engine/laute.py)
+  mund(o, sp, talk, tt) {
+    if (o.laute) return MUND.werte(o.laute, tt); if (o.talk === false) return null; if (typeof o.talk === 'number' || isKf(o.talk)) return MUND.ausEnv(talk); if (!sp.voice) return null;
+    let r = null; for (const l of this.shot.ch.lines) if (l.sp === sp.voice && this.T > l.t0 - .3 && this.T < l.t1 + .4) { const m = l.laute ? MUND.werte(l.laute, this.T) : l === this.E.active ? MUND.ausEnv(talk) : null; if (m && (!r || m.an > r.an)) r = m; } return r;
+  }
   // --- Figur ---
   actor(name, o = {}) {
     const sp = o.sp ? { ...this.E.cast[name], ...o.sp } : this.E.cast[name]; if (!sp) throw new Error('Figur fehlt in cast.js: ' + name);
@@ -173,19 +178,22 @@ class K {
       lean: num(o.lean, 0), tilt: num(o.tilt, 0), rot: num(o.rot, 0), crouch: num(o.crouch, 0), freq: num(o.freq, undefined), squash: num(o.squash, 0) + (ea < .16 && isKf(o.emo) ? Math.sin(ea / .16 * Math.PI) * .035 : 0),
       seat: o.seat, beine: o.beine, kipp: o.kipp, dangle: o.dangle, swing: o.swing, noidle: frozen || o.noidle, noblink: frozen || o.noblink, freezeFace: frozen, behind: o.behind, mid: o.mid, front: o.front, overHead: o.overHead };
     if (process.env.RUHIG === '1' && o.ruhig === undefined && !this.q3) o = { ...o, ruhig: true }; // Uebergangsfassung: alte Shots mit neuer, ruhiger Figur
+    if (LEBEN && o.leben === undefined && (this.q3 || o.ruhig)) o = { ...o, leben: true, ruhig: o.ruhig === undefined ? true : o.ruhig }; // ab Folge 11: ENGINE.md, "Version 3: Bewegung"
     const v2 = o.dreh !== undefined || o.kopf !== undefined || !!o.ruhig; // Version 2: siehe ENGINE.md
     if (v2) st.nah = o.nah;
+    if (v2 && (o.neu === undefined ? LEBEN : o.neu)) { st.neu = 1; st.mund = frozen ? null : this.mund(o, sp, talk, tt); } // ab Folge 11: Mund je Laut, fuenf Finger, Lider (ENGINE.md, "Version 4")
     if (v2) require('./rig2').spiel(st, o, { seed: sp.seed, neu: sp.koerper2, tt, kf, isKf, ort: p3 ? F3.schritte(this, o, p3, p3.ppm / s) : isKf(o.dx) || Array.isArray(o.at) && Array.isArray(o.at[0]) ? t => { const q = this._at(o.at || [960, 940, 330], t); return [q.x + (isKf(o.dx) ? kf(o.dx, t) : o.dx || 0), q.y, s * q.ppm / p.ppm]; } : null });
     const [hold] = disc(o.hold || null);
-    if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
+    if (st.neu) V4.vorbereiten(this, o, sp, st, { p3, p, s, dx, dy, tt, num, hold, B, kf });
+    else if (hold) { st.held = {}; for (const side of ['L', 'R']) if (hold[side]) { const h = hold[side], nm = typeof h === 'string' ? h : h.p, ho = typeof h === 'string' ? {} : h; st.held[side] = { under: ho.under !== false, draw: (c, ang) => { c.save(); c.translate(ho.x || 0, ho.y || 0); if (ho.follow) c.rotate(ang - Math.PI / 2); if (ho.rot) c.rotate((isKf(ho.rot) ? kf(ho.rot, tt) : ho.rot) * Math.PI / 180); c.scale(ho.s || 1, ho.s || 1); PROPS.draw(c, nm, ho, tt); c.restore(); } }; } }
     if (v2 && sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, n0 = st.nah; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'hinten'); if (b0) b0(c, i); }; st.nah = (c, i) => { PROPS.stuhl(c, i.dreh, wa, o, 'vorn'); if (n0) n0(c, i); }; }
     else if (sp.chair && o.chair !== false) { const wa = num(o.wheel, 0), b0 = st.behind, f0 = st.front; if (st.seat === undefined) st.seat = 168; st.behind = (c, i) => { PROPS.chairBack(c, st.yaw, wa, o); if (b0) b0(c, i); }; st.front = (c, i) => { PROPS.chairFront(c, st.yaw, wa, o); if (f0) f0(c, i); }; }
     if (p3) { // Tafel in der Welt: Schatten, Verdeckung, Schaerfe macht F3.setzen
       const keep = R.Look.freeze; let r; if (free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
-      F3.setzen(this, p3, c => { c.save(); c.scale(s * (o.flip ? -1 : 1), s); r = R.drawChar(c, sp, st, tt + (o.phase || 0)); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: o.shadow === false ? 0 : num(o.schatten, 1), schlag: o.schlag, breit: o.breit || (sp.chair && o.chair !== false ? .42 : .3) * clamp((sp.h || B.h) / 1.7, .6, 1.3), dick: o.dick === undefined && sp.chair && o.chair !== false ? .4 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht }); R.Look.freeze = keep; R.Look.strich = 1;
+      F3.setzen(this, p3, c => { c.save(); c.scale(s * (o.flip ? -1 : 1), s); r = R.drawChar(c, sp, st, tt + (o.phase || 0)); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: o.shadow === false ? 0 : num(o.schatten, 1), schlag: o.schlag, breit: o.breit || (sp.chair && o.chair !== false ? .42 : .3) * clamp((sp.h || B.h) / 1.7, .6, 1.3), dick: o.dick === undefined && sp.chair && o.chair !== false ? .4 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, unten: o.unten, kontakt: o.kontakt, ton: o.ton, umriss: o.umriss }); R.Look.freeze = keep; R.Look.strich = 1;
       if (!r) r = R.drawChar(createCanvas(4, 4).getContext('2d'), sp, st, tt + (o.phase || 0));
       const cn = Math.cos(p3.nei), sn = Math.sin(p3.nei), W3 = q => { const a = q[0] * s * (o.flip ? -1 : 1), b = dy + q[1] * s * p3.ys; return [p.x + dx + a * cn - b * sn, p.y + a * sn + b * cn]; };
-      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh };
+      return { x: p.x + dx, y: p.y + dy, z: p3.z, s, ppm: p.ppm, head: W3(r.head), hip: W3(r.hip), neck: W3(r.neck), handL: W3(r.handL), handR: W3(r.handR), ...(st.neu ? { spitzeL: W3(r.spitzeL || r.handL), spitzeR: W3(r.spitzeR || r.handR), ruck: r.ruck, W: W3 } : {}), top: W3([0, -R.unitsTall(B)])[1], r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah, dreh: st.dreh, scheitel: p.y + dy - (p.y + dy - W3(r.head)[1] + B.hr * s) * (1 - (st.squash || 0)) }; // scheitel: echte Hoehe des Kopfes ohne Haare, mit Hocke und Stauchen (top ist nur die Ruhehoehe)
     }
     const c = this.ctx; c.save();
     const keep = R.Look.freeze; if (free) R.Look.freeze = 0;
@@ -195,7 +203,7 @@ class K {
     const r = R.drawChar(c, sp, st, tt + (o.phase || 0));
     c.restore(); R.Look.freeze = keep;
     const W2 = q => [p.x + dx + q[0] * s * (o.flip ? -1 : 1), p.y + dy + q[1] * s];
-    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah };
+    return { x: p.x + dx, y: p.y + dy, s, ppm: p.ppm, head: W2(r.head), hip: W2(r.hip), neck: W2(r.neck), handL: W2(r.handL), handR: W2(r.handR), ...(st.neu ? { spitzeL: W2(r.spitzeL || r.handL), spitzeR: W2(r.spitzeR || r.handR), ruck: r.ruck, W: W2 } : {}), top: p.y + dy - R.unitsTall(B) * s, r: B.hr * s, tempo: (r.tempo || 0) * s, nah: r.nah };
   }
   // --- Requisite: k.prop('ball', {at, dx, dy, s, rot, flip, free, alpha, shadow, ...eigene Werte}) ; 400 Einheiten = 1 m am Ort `at`
   prop(name, o = {}) {
@@ -204,7 +212,7 @@ class K {
       const p = F3.stand(this, o, tt, 1), hoch = num(o.hoch, 0), s = p.ppm / 400 * num(o.s, 1), dx = num(o.dx, 0), dy = num(o.dy, 0) - hoch * p.ppm * p.ys, q = {}; for (const i in o) q[i] = isKf(o[i]) && i !== 'welt' && typeof o[i][0][1] === 'number' ? kf(o[i], tt) : o[i];
       if (o.blick !== undefined || o.zu !== undefined) { const d = F3.drehung(this, o, p, tt); q.dreh = isKf(d) ? kf(d, tt) : d; }
       const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; R.Look.strich = F3.strich(s, o.strich);
-      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand, weit: o.weit, gross: o.gross }); R.Look.freeze = keep; R.Look.strich = 1;
+      F3.setzen(this, p, c => { c.save(); if (o.rot !== undefined) c.rotate(num(o.rot, 0) * Math.PI / 180); c.scale(s * (o.flip ? -1 : 1), s); PROPS.draw(c, name, q, tt); c.restore(); }, { dx, dy, alpha: o.alpha === undefined ? undefined : num(o.alpha, 1), schatten: num(o.schatten, 1), schlag: o.schlag, breit: o.breit || .16, dick: o.dick === undefined ? .06 : o.dick, tiefe: o.tiefe, weich: o.weich, licht: o.licht, wand: o.wand, weit: o.weit, gross: o.gross, unten: o.unten, kontakt: o.kontakt, ton: o.ton, umriss: o.umriss }); R.Look.freeze = keep; R.Look.strich = 1;
       return { x: p.x + dx, y: p.y + dy, z: p.z, s, ppm: p.ppm };
     }
     const p = this._at(o.at || [960, 540, 400], tt), s = p.ppm / 400 * num(o.s, 1), c = this.ctx, dx = num(o.dx, 0), dy = num(o.dy, 0);
@@ -224,6 +232,7 @@ class K {
   // Text in der Welt (Schild, Sprechblase): mit Kamera
   bubble(str, o = {}) { const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; FX.bubble(this.ctx, str, o, this.t); R.Look.freeze = keep; }
   screen(fn) { this.hud.push(c => { c.save(); fn(c, this.t); c.restore(); }); }
+  sprung(...a) { return V4.sprung(...a); } // Sprung mit echter Schwerkraft: k.sprung(t0, von, bis, hoch) -> { welt, t1, spitze }
   fx(name, o = {}) { const tt = o.free === false ? this.wt : (o.free || !this.frozen ? this.t : this.wt), c = this.ctx; if (!FX[name]) throw new Error('FX fehlt: ' + name); const keep = R.Look.freeze; if (o.free) R.Look.freeze = 0; c.save(); FX[name](c, o, tt, this); c.restore(); R.Look.freeze = keep; }
 }
 
@@ -272,7 +281,7 @@ function drawShot(E, s, ctx, t) {
   if (s.opt.vig !== 0) FX.vignette(ctx, s.opt.vig || .22);
   for (const f of hud) f(ctx);
 }
-let tmp = null;
+let tmp = null, pan = null;
 function frame(E, ctx, T) {
   let i = E.shots.findIndex(s => T < s.t1); if (i < 0) i = E.shots.length - 1;
   const s = E.shots[i], t = Math.max(0, T - s.t0); recOf(E, s);
@@ -285,8 +294,11 @@ function frame(E, ctx, T) {
     else if (tr[0] === 'white') { ctx.save(); ctx.globalAlpha = 1 - u; ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
     else if (tr[0] === 'iris') { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); const ir = EASE.out(u) * 1130 + 1; ctx.moveTo(960 + ir, 540); ctx.arc(960, 540, ir, 0, Math.PI * 2, true); ctx.closePath(); ctx.fillStyle = '#1d1050'; ctx.fill('evenodd'); ctx.restore(); }
     else { // whip | up | dissolve: letztes Bild des vorigen Shots
-      if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d - .01);
-      if (tr[0] === 'dissolve') { ctx.save(); ctx.globalAlpha = 1 - EASE.io(u); ctx.drawImage(tmp, 0, 0); ctx.restore(); }
+      if (!tmp) tmp = createCanvas(W, H); const x = tmp.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); drawShot(E, E.shots[i - 1], x, E.shots[i - 1].d + (LEBEN ? t : -.01)); // ab Folge 11 laeuft das alte Bild im Uebergang weiter
+      if (tr[0] === 'reiss') { // Reissschwenk: beide Bilder nebeneinander, Kamera reisst nach rechts, Bewegungsunschaerfe aus der echten Geschwindigkeit
+        if (!pan) pan = createCanvas(W, H); const q = pan.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = 1; q.drawImage(ctx.canvas, 0, 0); const E5 = v => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, h = .5 / FPS / tr[1] * 1.5, n = 14;
+        ctx.save(); for (let j = 0; j < n; j++) { const e = E5(u + ((j + .5) / n - .5) * 2 * h); ctx.globalAlpha = 1 / (j + 1); ctx.drawImage(tmp, -e * W, 0); ctx.drawImage(pan, (1 - e) * W, 0); } ctx.restore(); }
+      else if (tr[0] === 'dissolve') { ctx.save(); ctx.globalAlpha = 1 - EASE.io(u); ctx.drawImage(tmp, 0, 0); ctx.restore(); }
       else { const c2 = createCanvas(W, H); c2.getContext('2d').drawImage(ctx.canvas, 0, 0); const e = EASE.io(u), v = tr[0] === 'up'; ctx.drawImage(tmp, v ? 0 : -e * W, v ? -e * H : 0); ctx.drawImage(c2, v ? 0 : (1 - e) * W, v ? (1 - e) * H : 0); }
     }
   }
@@ -294,6 +306,7 @@ function frame(E, ctx, T) {
 }
 // art: undefined = alle Fahrtbilder der Shots berechnen, { zeiten: [...] } = nur diese Sekunden, { grob: true } = nur Stuetzbild (Fehlertest), { ohne: true } = keine
 async function preload(E, shots, art = {}) {
+  if (global.WARTE) await Promise.all(global.WARTE); // Bilder, die eine Folge selbst laedt (z. B. ep02 _ep2.js: Schwan)
   const L = shots || E.shots; for (const s of new Set(L.filter(s => !s.opt.fahrt).map(s => s.set))) await loadPlate(s);
   const L3 = L.filter(s => s.opt.fahrt); if (!L3.length || art.ohne) return;
   if (art.grob) await F3.grobLaden(E, L3); else F3.vorbereiten(E, L3, module.exports, art.zeiten);

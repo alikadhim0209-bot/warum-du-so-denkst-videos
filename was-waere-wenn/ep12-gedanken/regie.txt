@@ -1,0 +1,154 @@
+hook.1 urgent, brisk, right in the middle of it
+hook.2 shouting loudly, alarmed
+hook.3 fast and dry, last sentence flat
+hook.4 calm, explaining, quietly amused
+hook.5 concentrated, straining
+hook.6 deadpan
+hook.7 loud, demanding
+hook.8 matter of fact, inviting
+zweihundert.1 tense, clipped
+zweihundert.2 short cry of pain
+zweihundert.3 brisk, dry
+zweihundert.4 precise, dry
+zweihundert.5 shouting loudly, hopeful
+zweihundert.6 dry, resigned
+zweihundert.7 casual, a little guilty
+zweihundert.8 determined, sly
+vierjahre.1 warm, secretive
+vierjahre.2 delighted
+vierjahre.3 pleasantly surprised, drooling, loud across the street
+vierjahre.4 crying out, embarrassed, upset
+vierjahre.5 amused, then gently sorry
+pudding.1 tense, clipped
+pudding.2 fast, searching
+regel.1 casual, confiding
+regel.2 strict, already knows the answer
+regel.3 far too innocent, quick
+regel.4 deadpan
+regel.5 very calm, dangerous
+regel.6 dry, like reading a verdict
+zweimeter.1 tense, a bit hopeful
+zweimeter.2 flat, disappointed
+aua.1 dry, a little hurt underneath
+aua.2 mumbling, mild, used to it
+aua.3 deadpan
+aua.4 mumbling, exactly as mild as before
+aua.5 deadpan
+aua.6 softer, warm
+aua.7 friendly, slightly shy, honest interest
+aua.8 quick, brushing it off
+aua.9 mild, accepting, a little sad
+groesser.1 tense, then sly and proud
+eisbaer.1 bright, conspiratorial
+eisbaer.2 brisk, clever, enjoying the story
+eisbaer.3 amused, then serious and sincere
+fuenfundneunzig.1 tense, clipped
+fuenfundneunzig.2 quick, concentrated, muttering to himself but clear
+fuenfundneunzig.3 deadpan
+deckel.1 clever, brisk, very sure
+deckel.2 proud, brisk
+deckel.3 suspicious, tired
+deckel.4 too quick, casual
+hausbaer.1 tense, then drily amused
+hausbaer.2 building up, determined
+hausbaer.3 triumphant, sure of victory
+hausbaer.4 slower, hopeful
+hausbaer.5 flat, crushed
+kopfkino.1 amused, brisk
+kopfkino.2 loud, greedy, delighted
+kopfkino.3 brisk, businesslike
+kopfkino.4 businesslike, calling out to customers
+dienstag.1 still light, then slowly lonelier
+dienstag.2 casual, a little unsure
+dienstag.3 thinking, honest question
+dienstag.4 dry, quiet
+siebzig.1 tense, hopeful at the end
+funk.1 warm, calm
+funk.2 tired, playful radio voice
+funk.3 calm radio voice, warm
+funk.4 friendly, slightly shy, honest interest
+funk.5 quiet, longing, plain
+funk.6 quick, brushing it off
+funk.7 mild, accepting, a little sad
+funk.8 quiet, tense
+erntefest.1 cheerful, brisk
+erntefest.2 show host, loud, cheeky
+erntefest.3 dry, amused
+erntefest.4 curious, slowing down
+erntefest.5 small child, honest curiosity, loud and clear
+sechzig.1 tense, low
+dahinter.1 surprised, quiet
+dahinter.2 growing dread, building up
+dahinter.3 very slow, tense
+dahinter.4 serious, plain, moved
+dahinter.5 flat, very quiet
+fuenfundfuenfzig.1 urgent, clipped
+wurstbude.1 small child, innocent, clear
+wurstbude.2 embarrassed, dry
+wurstbude.3 mild, clueless, mouth half full
+wurstbude.4 fast, ashamed
+abgemacht.1 outraged, loud
+abgemacht.2 calm, firm
+abgemacht.3 outraged, baffled
+abgemacht.4 calm, firm, matter of fact
+abgemacht.5 suddenly curious
+abgemacht.6 warm, unsuspecting
+licht.1 urgent, slowly afraid
+licht.2 fast, tense, pressing
+dreissigmeter.1 awed, building up louder and louder
+dreissigmeter.2 flat, almost desperate
+dreissigmeter.3 shouting, desperate
+dreissigmeter.4 excited
+dreissigmeter.5 moved, sentimental, dead serious
+dreissigmeter.6 excited, then slow and alarmed
+beiihnen.1 very fast, urgent
+beiihnen.2 shouting into a radio, out of breath
+beiihnen.3 calm, a bit puzzled
+beiihnen.4 shouting, urgent
+beiihnen.5 calm, stubborn, polite
+beiihnen.6 breathless, urgent
+beiihnen.7 shouting, frightened
+beiihnen.8 suddenly quiet and clear
+beiihnen.9 quiet, shaking
+hochgucken.1 loud, tense
+hochgucken.2 exhaling, very quiet
+hochgucken.3 fast, then slower
+hochgucken.4 shaking with relief, trying to sound factual
+hochgucken.5 slow, observing closely
+hochgucken.6 gentle, dry
+hochgucken.7 a little out of breath, very careful, honest
+hochgucken.8 quiet, serious
+hochgucken.9 firm, vulnerable, clear
+hochgucken.10 quiet, disbelieving
+hochgucken.11 firm, calm
+hochgucken.12 very quiet
+hochgucken.13 almost a sigh, one word
+hochgucken.14 slow, moved, plain
+hochgucken.15 stunned, tender
+hochgucken.16 quiet, hurt, honest
+hochgucken.17 confused, honest
+hochgucken.18 surprised, quick
+hochgucken.19 calm, tender, remembers exactly
+einernicht.1 crying out, embarrassed, upset
+einernicht.2 warm, remembering
+einernicht.3 slow, tender
+einernicht.4 younger, solemn promise
+einernicht.5 small, serious, hopeful
+einernicht.6 solemn, warm
+einernicht.7 dry, light
+einernicht.8 very quiet, moved
+sommersprossen.1 quiet, honest
+sommersprossen.2 warm, simple
+sommersprossen.3 calm, warm, moved
+sommersprossen.4 surprised, tender
+sommersprossen.5 amused, a bit shy
+sommersprossen.6 warm, plain
+sommersprossen.7 getting softer step by step
+sommersprossen.8 curious
+sommersprossen.9 mild, smiling, quick
+sommersprossen.10 warm, dry
+laternen.1 warm, amused
+laternen.2 warm, half laughing
+laternen.3 dry, honest
+laternen.4 happy, quiet
+laternen.5 mumbling, mild, exactly as always

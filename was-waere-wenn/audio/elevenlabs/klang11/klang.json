@@ -1,0 +1,950 @@
+{
+ "klinke": {
+  "art": "k",
+  "dateien": [
+   "klinke_1.mp3",
+   "klinke_2.mp3",
+   "klinke_3.mp3",
+   "klinke_4.mp3"
+  ]
+ },
+ "klinke_ruettelt": {
+  "art": "k",
+  "dateien": [
+   "klinke_ruettelt_1.mp3",
+   "klinke_ruettelt_2.mp3"
+  ]
+ },
+ "klinke_leerdreh": {
+  "art": "k",
+  "dateien": [
+   "klinke_leerdreh.mp3"
+  ]
+ },
+ "klinke_einstecken": {
+  "art": "k",
+  "dateien": [
+   "klinke_einstecken_1.mp3",
+   "klinke_einstecken_2.mp3"
+  ]
+ },
+ "tuer_auf": {
+  "art": "k",
+  "dateien": [
+   "tuer_auf_1.mp3",
+   "tuer_auf_2.mp3"
+  ]
+ },
+ "tuer_zu": {
+  "art": "k",
+  "dateien": [
+   "tuer_zu_1.mp3",
+   "tuer_zu_2.mp3"
+  ]
+ },
+ "tuer_knallt": {
+  "art": "k",
+  "dateien": [
+   "tuer_knallt.mp3"
+  ]
+ },
+ "tuer_knarrt": {
+  "art": "k",
+  "dateien": [
+   "tuer_knarrt.mp3"
+  ]
+ },
+ "turmtuer_auf": {
+  "art": "k",
+  "dateien": [
+   "turmtuer_auf.mp3"
+  ]
+ },
+ "turmtuer_zu": {
+  "art": "k",
+  "dateien": [
+   "turmtuer_zu.mp3"
+  ]
+ },
+ "riegel": {
+  "art": "k",
+  "dateien": [
+   "riegel_1.mp3",
+   "riegel_2.mp3"
+  ]
+ },
+ "turm_riegel": {
+  "art": "k",
+  "dateien": [
+   "turm_riegel.mp3"
+  ]
+ },
+ "klopfen": {
+  "art": "k",
+  "dateien": [
+   "klopfen.mp3"
+  ]
+ },
+ "klopfen_turm": {
+  "art": "k",
+  "dateien": [
+   "klopfen_turm.mp3"
+  ]
+ },
+ "klopfen_schild": {
+  "art": "k",
+  "dateien": [
+   "klopfen_schild.mp3"
+  ]
+ },
+ "keil_faellt": {
+  "art": "k",
+  "dateien": [
+   "keil_faellt.mp3"
+  ]
+ },
+ "holz": {
+  "art": "k",
+  "dateien": [
+   "holz.mp3"
+  ]
+ },
+ "schritte_sand": {
+  "art": "l",
+  "dateien": [
+   "schritte_sand.mp3"
+  ]
+ },
+ "schritte_schnee": {
+  "art": "l",
+  "dateien": [
+   "schritte_schnee.mp3"
+  ]
+ },
+ "schritte_holz": {
+  "art": "l",
+  "dateien": [
+   "schritte_holz.mp3"
+  ]
+ },
+ "schritte_flur": {
+  "art": "l",
+  "dateien": [
+   "schritte_flur.mp3"
+  ]
+ },
+ "schlurfen": {
+  "art": "l",
+  "dateien": [
+   "schlurfen.mp3"
+  ]
+ },
+ "schritte_stein": {
+  "art": "l",
+  "dateien": [
+   "schritte_stein_1.mp3",
+   "schritte_stein_2.mp3"
+  ]
+ },
+ "schritte_gras": {
+  "art": "l",
+  "dateien": [
+   "schritte_gras.mp3"
+  ]
+ },
+ "schritt_kies": {
+  "art": "k",
+  "dateien": [
+   "schritt_kies.mp3"
+  ]
+ },
+ "sand_schuettet": {
+  "art": "k",
+  "dateien": [
+   "sand_schuettet.mp3"
+  ]
+ },
+ "waten": {
+  "art": "k",
+  "dateien": [
+   "waten.mp3"
+  ]
+ },
+ "platsch": {
+  "art": "k",
+  "dateien": [
+   "platsch.mp3"
+  ]
+ },
+ "tropfen": {
+  "art": "k",
+  "dateien": [
+   "tropfen_1.mp3",
+   "tropfen_2.mp3"
+  ]
+ },
+ "welle": {
+  "art": "k",
+  "dateien": [
+   "welle_1.mp3",
+   "welle_2.mp3"
+  ]
+ },
+ "saege": {
+  "art": "l",
+  "dateien": [
+   "saege.mp3"
+  ]
+ },
+ "hammer": {
+  "art": "k",
+  "dateien": [
+   "hammer.mp3"
+  ]
+ },
+ "topf": {
+  "art": "k",
+  "dateien": [
+   "topf.mp3"
+  ]
+ },
+ "scanner": {
+  "art": "k",
+  "dateien": [
+   "scanner.mp3"
+  ]
+ },
+ "pinguin": {
+  "art": "k",
+  "dateien": [
+   "pinguin.mp3"
+  ]
+ },
+ "pfeife": {
+  "art": "k",
+  "dateien": [
+   "pfeife.mp3"
+  ]
+ },
+ "pfeife_vereist": {
+  "art": "k",
+  "dateien": [
+   "pfeife_vereist.mp3"
+  ]
+ },
+ "klingel": {
+  "art": "k",
+  "dateien": [
+   "klingel.mp3"
+  ]
+ },
+ "schulklingel": {
+  "art": "k",
+  "dateien": [
+   "schulklingel.mp3"
+  ]
+ },
+ "kreide": {
+  "art": "k",
+  "dateien": [
+   "kreide.mp3"
+  ]
+ },
+ "stift": {
+  "art": "k",
+  "dateien": [
+   "stift_1.mp3",
+   "stift_2.mp3"
+  ]
+ },
+ "papier": {
+  "art": "k",
+  "dateien": [
+   "papier_1.mp3",
+   "papier_2.mp3"
+  ]
+ },
+ "karton": {
+  "art": "k",
+  "dateien": [
+   "karton.mp3"
+  ]
+ },
+ "ablegen": {
+  "art": "k",
+  "dateien": [
+   "ablegen.mp3"
+  ]
+ },
+ "stoff": {
+  "art": "k",
+  "dateien": [
+   "stoff_1.mp3",
+   "stoff_2.mp3",
+   "stoff_3.mp3"
+  ]
+ },
+ "schublade": {
+  "art": "k",
+  "dateien": [
+   "schublade.mp3"
+  ]
+ },
+ "diele": {
+  "art": "k",
+  "dateien": [
+   "diele.mp3"
+  ]
+ },
+ "handy": {
+  "art": "k",
+  "dateien": [
+   "handy.mp3"
+  ]
+ },
+ "tippen": {
+  "art": "k",
+  "dateien": [
+   "tippen.mp3"
+  ]
+ },
+ "vibriert": {
+  "art": "k",
+  "dateien": [
+   "vibriert.mp3"
+  ]
+ },
+ "landung": {
+  "art": "k",
+  "dateien": [
+   "landung.mp3"
+  ]
+ },
+ "sprung": {
+  "art": "k",
+  "dateien": [
+   "sprung.mp3"
+  ]
+ },
+ "wusch": {
+  "art": "k",
+  "dateien": [
+   "wusch_1.mp3",
+   "wusch_2.mp3"
+  ]
+ },
+ "wusch_sanft": {
+  "art": "k",
+  "dateien": [
+   "wusch_sanft.mp3"
+  ]
+ },
+ "plopp": {
+  "art": "k",
+  "dateien": [
+   "plopp_1.mp3",
+   "plopp_2.mp3"
+  ]
+ },
+ "boing": {
+  "art": "k",
+  "dateien": [
+   "boing.mp3"
+  ]
+ },
+ "ding": {
+  "art": "k",
+  "dateien": [
+   "ding.mp3"
+  ]
+ },
+ "donner": {
+  "art": "k",
+  "dateien": [
+   "donner.mp3"
+  ]
+ },
+ "hall_schlag": {
+  "art": "k",
+  "dateien": [
+   "hall_schlag.mp3"
+  ]
+ },
+ "herz": {
+  "art": "l",
+  "dateien": [
+   "herz.mp3"
+  ]
+ },
+ "herz_schnell": {
+  "art": "l",
+  "dateien": [
+   "herz_schnell.mp3"
+  ]
+ },
+ "atem": {
+  "art": "k",
+  "dateien": [
+   "atem.mp3"
+  ]
+ },
+ "raeuspern": {
+  "art": "k",
+  "dateien": [
+   "raeuspern.mp3"
+  ]
+ },
+ "zaehne": {
+  "art": "k",
+  "dateien": [
+   "zaehne.mp3"
+  ]
+ },
+ "klasse_murmelt": {
+  "art": "l",
+  "dateien": [
+   "klasse_murmelt.mp3"
+  ]
+ },
+ "klasse_erschrickt": {
+  "art": "k",
+  "dateien": [
+   "klasse_erschrickt.mp3"
+  ]
+ },
+ "klavier": {
+  "art": "k",
+  "dateien": [
+   "klavier.mp3"
+  ]
+ },
+ "r_wueste": {
+  "art": "l",
+  "dateien": [
+   "r_wueste.mp3"
+  ]
+ },
+ "r_eis": {
+  "art": "l",
+  "dateien": [
+   "r_eis.mp3"
+  ]
+ },
+ "r_meer": {
+  "art": "l",
+  "dateien": [
+   "r_meer.mp3"
+  ]
+ },
+ "r_sturm": {
+  "art": "l",
+  "dateien": [
+   "r_sturm.mp3"
+  ]
+ },
+ "r_sturmwind": {
+  "art": "l",
+  "dateien": [
+   "r_sturmwind.mp3"
+  ]
+ },
+ "r_brandung": {
+  "art": "l",
+  "dateien": [
+   "r_brandung.mp3"
+  ]
+ },
+ "r_wohnung": {
+  "art": "l",
+  "dateien": [
+   "r_wohnung.mp3"
+  ]
+ },
+ "r_flur": {
+  "art": "l",
+  "dateien": [
+   "r_flur.mp3"
+  ]
+ },
+ "r_baumarkt": {
+  "art": "l",
+  "dateien": [
+   "r_baumarkt.mp3"
+  ]
+ },
+ "r_stadt": {
+  "art": "l",
+  "dateien": [
+   "r_stadt.mp3"
+  ]
+ },
+ "r_garten": {
+  "art": "l",
+  "dateien": [
+   "r_garten.mp3"
+  ]
+ },
+ "r_nacht": {
+  "art": "l",
+  "dateien": [
+   "r_nacht.mp3"
+  ]
+ },
+ "r_regen": {
+  "art": "l",
+  "dateien": [
+   "r_regen.mp3"
+  ]
+ },
+ "r_menge": {
+  "art": "l",
+  "dateien": [
+   "r_menge.mp3"
+  ]
+ },
+ "r_dusche": {
+  "art": "l",
+  "dateien": [
+   "r_dusche.mp3"
+  ]
+ },
+ "r_uhr": {
+  "art": "l",
+  "dateien": [
+   "r_uhr.mp3"
+  ]
+ },
+ "m_schleich": {
+  "art": "m",
+  "dateien": [
+   "m_schleich.mp3"
+  ]
+ },
+ "m_abschied": {
+  "art": "m",
+  "dateien": [
+   "m_abschied.mp3"
+  ]
+ },
+ "m_verspielt": {
+  "art": "m",
+  "dateien": [
+   "m_verspielt.mp3"
+  ]
+ },
+ "m_verspielt2": {
+  "art": "m",
+  "dateien": [
+   "m_verspielt2.mp3"
+  ]
+ },
+ "m_warm": {
+  "art": "m",
+  "dateien": [
+   "m_warm.mp3"
+  ]
+ },
+ "m_warm2": {
+  "art": "m",
+  "dateien": [
+   "m_warm2.mp3"
+  ]
+ },
+ "m_ukulele": {
+  "art": "m",
+  "dateien": [
+   "m_ukulele.mp3"
+  ]
+ },
+ "m_spannung": {
+  "art": "m",
+  "dateien": [
+   "m_spannung.mp3"
+  ]
+ },
+ "m_spannung2": {
+  "art": "m",
+  "dateien": [
+   "m_spannung2.mp3"
+  ]
+ },
+ "m_traurig": {
+  "art": "m",
+  "dateien": [
+   "m_traurig.mp3"
+  ]
+ },
+ "m_teppich": {
+  "art": "m",
+  "dateien": [
+   "m_teppich.mp3"
+  ]
+ },
+ "m_klang": {
+  "art": "m",
+  "dateien": [
+   "m_klang.mp3"
+  ]
+ },
+ "zisch": {
+  "art": "k",
+  "dateien": [
+   "zisch.mp3"
+  ]
+ },
+ "singen": {
+  "art": "k",
+  "dateien": [
+   "singen_1.mp3",
+   "singen_2.mp3"
+  ]
+ },
+ "lachen": {
+  "art": "k",
+  "dateien": [
+   "lachen_1.mp3",
+   "lachen_2.mp3"
+  ]
+ },
+ "kinder_lachen": {
+  "art": "k",
+  "dateien": [
+   "kinder_lachen_1.mp3",
+   "kinder_lachen_2.mp3"
+  ]
+ },
+ "flap": {
+  "art": "k",
+  "dateien": [
+   "flap.mp3"
+  ]
+ },
+ "munch": {
+  "art": "k",
+  "dateien": [
+   "munch.mp3"
+  ]
+ },
+ "summen": {
+  "art": "k",
+  "dateien": [
+   "summen.mp3"
+  ]
+ },
+ "kinder_singen": {
+  "art": "k",
+  "dateien": [
+   "kinder_singen_1.mp3",
+   "kinder_singen_2.mp3"
+  ]
+ },
+ "knack": {
+  "art": "k",
+  "dateien": [
+   "knack_1.mp3",
+   "knack_2.mp3"
+  ]
+ },
+ "rad_quietscht": {
+  "art": "k",
+  "dateien": [
+   "rad_quietscht_1.mp3",
+   "rad_quietscht_2.mp3"
+  ]
+ },
+ "klack": {
+  "art": "k",
+  "dateien": [
+   "klack_1.mp3",
+   "klack_2.mp3"
+  ]
+ },
+ "alarmglocke": {
+  "art": "l",
+  "dateien": [
+   "alarmglocke.mp3"
+  ]
+ },
+ "aufgelegt": {
+  "art": "k",
+  "dateien": [
+   "aufgelegt.mp3"
+  ]
+ },
+ "besen_fegt": {
+  "art": "k",
+  "dateien": [
+   "besen_fegt.mp3"
+  ]
+ },
+ "bohrer": {
+  "art": "l",
+  "dateien": [
+   "bohrer.mp3"
+  ]
+ },
+ "briefschlitz": {
+  "art": "k",
+  "dateien": [
+   "briefschlitz.mp3"
+  ]
+ },
+ "bus_tuer": {
+  "art": "k",
+  "dateien": [
+   "bus_tuer.mp3"
+  ]
+ },
+ "r_strasse": {
+  "art": "l",
+  "dateien": [
+   "einkaufsstrasse.mp3"
+  ]
+ },
+ "flugzeug": {
+  "art": "k",
+  "dateien": [
+   "flugzeug.mp3"
+  ]
+ },
+ "katze": {
+  "art": "k",
+  "dateien": [
+   "katze.mp3"
+  ]
+ },
+ "kauen_viele": {
+  "art": "k",
+  "dateien": [
+   "kauen_viele.mp3"
+  ]
+ },
+ "kirchenglocke": {
+  "art": "k",
+  "dateien": [
+   "kirchenglocke.mp3"
+  ]
+ },
+ "klebeband": {
+  "art": "k",
+  "dateien": [
+   "klebeband.mp3"
+  ]
+ },
+ "luftbremse": {
+  "art": "k",
+  "dateien": [
+   "luftbremse.mp3"
+  ]
+ },
+ "motor_aus": {
+  "art": "k",
+  "dateien": [
+   "motor_aus.mp3"
+  ]
+ },
+ "muellpresse": {
+  "art": "k",
+  "dateien": [
+   "muellpresse.mp3"
+  ]
+ },
+ "r_bus": {
+  "art": "l",
+  "dateien": [
+   "r_bus.mp3"
+  ]
+ },
+ "r_flut": {
+  "art": "l",
+  "dateien": [
+   "r_flut.mp3"
+  ]
+ },
+ "r_muellauto": {
+  "art": "l",
+  "dateien": [
+   "r_muellauto.mp3"
+  ]
+ },
+ "schere": {
+  "art": "l",
+  "dateien": [
+   "schere.mp3"
+  ]
+ },
+ "schmieren": {
+  "art": "k",
+  "dateien": [
+   "schmieren.mp3"
+  ]
+ },
+ "schritte_barfuss": {
+  "art": "k",
+  "dateien": [
+   "schritte_barfuss.mp3"
+  ]
+ },
+ "schweissen": {
+  "art": "k",
+  "dateien": [
+   "schweissen.mp3"
+  ]
+ },
+ "sirene_kurz": {
+  "art": "k",
+  "dateien": [
+   "sirene_kurz.mp3"
+  ]
+ },
+ "stange": {
+  "art": "k",
+  "dateien": [
+   "stange.mp3"
+  ]
+ },
+ "stempel": {
+  "art": "k",
+  "dateien": [
+   "stempel.mp3"
+  ]
+ },
+ "streichen": {
+  "art": "k",
+  "dateien": [
+   "streichen.mp3"
+  ]
+ },
+ "teig": {
+  "art": "k",
+  "dateien": [
+   "teig.mp3"
+  ]
+ },
+ "telefon_alt": {
+  "art": "k",
+  "dateien": [
+   "telefon_alt.mp3"
+  ]
+ },
+ "wasserstrahl": {
+  "art": "l",
+  "dateien": [
+   "wasserstrahl.mp3"
+  ]
+ },
+ "schnarchen": {
+  "art": "l",
+  "dateien": [
+   "schnarchen.mp3"
+  ]
+ },
+ "waehlscheibe": {
+  "art": "k",
+  "dateien": [
+   "waehlscheibe.mp3"
+  ]
+ },
+ "birnen_klirren": {
+  "art": "k",
+  "dateien": [
+   "birnen_klirren.mp3"
+  ]
+ },
+ "teig_hart": {
+  "art": "k",
+  "dateien": [
+   "teig_hart.mp3"
+  ]
+ },
+ "wasserhahn": {
+  "art": "l",
+  "dateien": [
+   "wasserhahn.mp3"
+  ]
+ },
+ "brotdose": {
+  "art": "k",
+  "dateien": [
+   "brotdose.mp3"
+  ]
+ },
+ "klatsch": {
+  "art": "k",
+  "dateien": [
+   "klatsch.mp3"
+  ]
+ },
+ "tick": {
+  "art": "k",
+  "dateien": [
+   "tick.mp3"
+  ]
+ },
+ "schuh_gras": {
+  "art": "k",
+  "dateien": [
+   "schuh_gras.mp3"
+  ]
+ },
+ "schnueffeln": {
+  "art": "k",
+  "dateien": [
+   "schnueffeln.mp3"
+  ]
+ },
+ "gaehnen": {
+  "art": "k",
+  "dateien": [
+   "gaehnen.mp3"
+  ]
+ },
+ "r_grillen": {
+  "art": "l",
+  "dateien": [
+   "r_grillen.mp3"
+  ]
+ },
+ "schlucken": {
+  "art": "k",
+  "dateien": [
+   "schlucken.mp3"
+  ]
+ },
+ "massband": {
+  "art": "k",
+  "dateien": [
+   "massband.mp3"
+  ]
+ },
+ "lichtschalter": {
+  "art": "k",
+  "dateien": [
+   "lichtschalter.mp3"
+  ]
+ },
+ "kinder_los": {
+  "art": "k",
+  "dateien": [
+   "kinder_los.mp3"
+  ]
+ },
+ "stoehnen": {
+  "art": "k",
+  "dateien": [
+   "stoehnen.mp3"
+  ]
+ },
+ "kurbel": {
+  "art": "k",
+  "dateien": [
+   "kurbel.mp3"
+  ]
+ },
+ "hydraulik": {
+  "art": "k",
+  "dateien": [
+   "hydraulik.mp3"
+  ]
+ }
+}

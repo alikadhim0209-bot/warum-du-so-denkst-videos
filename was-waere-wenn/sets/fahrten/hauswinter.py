@@ -47,3 +47,11 @@ if ANSICHT == 'c':
             cyl(2.35, .75 + _i * .28, .85, .06, .16, mat(_q, .4), r2=.075, bevel=.006)
     L('cf1', ((1.35, -3.5, 1.5), (.0, .5, 1.66), 32), ((.75, -2.55, 1.6), (-.02, .5, 1.66), 32), ((.35, -1.75, 1.68), (-.05, .5, 1.68), 32))
     L('cf2', ((-1.62, .5, 1.7), (.4, .56, 1.5), 30), ((-1.38, .48, 1.68), (.4, .56, 1.5), 30))          # innen, Opa im Profil am Fenster
+
+# ---------- Folge 4 (ep04-strasse) ----------
+def Q4(id, *S, **k):
+    fahrt('hauswinter', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 2 if '--final' in sys.argv else 0, 'samples': 5 if '--final' in sys.argv else 3, **k})
+_W4 = sys.argv[sys.argv.index('--fahrt') + 1]
+if ANSICHT == 'b':
+    Q4('sw1', ((-3.2, -3.4, 1.7), (.4, .5, .75), 27), ((-2.4, -3.6, 1.65), (.4, .5, .75), 27))            # Garten schraeg
+    Q4('sw2', ((2.6, -2.6, 1.0), (-1.6, .3, .7), 28), ((2.0, -2.7, 1.0), (-1.6, .3, .7), 28))              # flach den Weg entlang

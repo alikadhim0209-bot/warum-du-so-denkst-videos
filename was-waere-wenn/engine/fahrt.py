@@ -701,7 +701,7 @@ def backen(auftrag, jobs):
         it = pool.imap(_eins, alle) if jobs > 1 else map(_eins, alle)
         for a in auftrag:
             b = os.path.join(_F.dir, a['clip'])
-            ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', os.environ.get('FPS', '30'), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
+            ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', os.environ.get('BILDRATE') or '60', '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv',
                                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '11', '-pix_fmt', 'yuv444p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
                                    '-g', '15', '-keyint_min', '15', '-sc_threshold', '0', '-bf', '0', '-threads', '2', '-f', 'mp4', b + '.tmp'], stdin=subprocess.PIPE)
             kam, pos, luecke = [], [0], []
@@ -729,7 +729,12 @@ def luecken(name, jobs=4):
     """Sucht die Stelle des Weges mit den meisten Luecken und die Bildfelder (Pixel des Stuetzbildes), die dort nachgerendert werden sollten."""
     global _F
     _F = Fahrt(name)
-    U = [i / 8 for i in range(9)] if (~_F.nurb).sum() > 1 else [0.]
+    fein = int(os.environ.get('FAHRT_FEIN', 8))                              # FAHRT_FEIN=40: dichter pruefen, Luecken liegen auch zwischen den 9 Punkten
+    U = [i / fein for i in range(fein + 1)] if (~_F.nurb).sum() > 1 else [0.]
+    nz = os.path.join(FD, 'nutzung.json')                                      # engine/nutzung.js: nur Stellen pruefen, die der Film zeigt
+    if fein > 8 and os.path.exists(nz) and len(U) > 1:
+        V = json.load(open(nz)).get(name)
+        if V: U = [V[round(i * (len(V) - 1) / min(fein, max(1, len(V) - 1)))] for i in range(min(fein, max(1, len(V) - 1)) + 1)]
     with get_context('fork').Pool(jobs) as p:
         L = p.map(_loch, U)
     n = [l[1] / (W * H) * 100 for l in L]
