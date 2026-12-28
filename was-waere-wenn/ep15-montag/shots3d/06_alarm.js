@@ -8,7 +8,7 @@ module.exports = (S, T) => {
   // Rueckseite des Loses wie in 01: gleiche Zeilen, "bei Rot" rot. Einheiten = Los (90 x 60), Zeile 3 steht unter der Falte.
   // z(i) = 0..1 Betonung des i-ten Wortes, nass = 0..1 Tropfen auf "weg."
   const RUECK = [['Wenn', 'das', 'Wasser'], ['bei', 'Rot', 'ist,', 'Klappe', 'auf.'], ['Sonst', 'ist', 'die', 'Stadt', 'weg.']], RY = [-13, -6.4, 7.6], WEG = {};
-  const rueck = (c, z = () => 0, nass = 0, fleck) => { c.save(); c.font = 'bold 5px Baloo'; c.textAlign = 'center'; c.textBaseline = 'middle'; const lu = c.measureText('n n').width - 2 * c.measureText('n').width; let n = 0;
+  const rueck = (c, z = () => 0, nass = 0, fleck) => { c.save(); c.font = 'bold 5px Baloo'; c.textAlign = 'center'; c.textBaseline = 'middle'; const lu = 1.55 * (c.measureText('n n').width - 2 * c.measureText('n').width); let n = 0;
     for (const l of [0, 1, 2]) { const ges = RUECK[l].reduce((a, w) => a + c.measureText(w).width, 0) + lu * (RUECK[l].length - 1); c.save(); c.filter = 'blur(6px)'; c.globalAlpha = .85; c.fillStyle = '#f4e6bd'; c.fillRect(-ges / 2 - .5, RY[l] - 2.2, ges + 1, 4.4); c.restore(); if (l === 2) { WEG.x = ges / 2 - c.measureText('weg.').width / 2; WEG.y = RY[2]; } } if (fleck) fleck();
     RUECK.forEach((L, l) => { const B = L.map(w => c.measureText(w).width), ges = B.reduce((a, b) => a + b, 0) + lu * (L.length - 1); let x = -ges / 2;
       L.forEach((w, j) => { const q = z(n++), rot = l === 1 && j < 2, m = x + B[j] / 2, weg = l === 2 && j === 4; c.save(); c.translate(m, RY[l]); const g = 1 + .075 * q; c.scale(g, g); c.fillStyle = rot ? '#d3261c' : q > .02 ? `rgb(${74 - 48 * q | 0},${53 - 43 * q | 0},${96 - 48 * q | 0})` : '#4a3560';
@@ -88,7 +88,7 @@ module.exports = (S, T) => {
   // 11  Rueckseite: erst die ganze Karte, dann gleitet die Kamera an jedem Wort entlang und bleibt auf "weg" stehen
   S(8, M, F('e_du'), k => {
     const w = (q, n) => k.w(q, n), a = w('Wenn'), kl = w('Klappe'), so = w('Sonst'), s0 = 15, s1 = 28;
-    const X = 960, SS = [[0, s0], [a - .35, s0 + 1.5, 'lin'], [a + .1, s1, 'io'], [so - .1, s1 + .6, 'lin'], [k.d, s1 + 2, 'lin']], FY = [[0, 0], [a - .35, 0], [a + .1, -8, 'io'], [kl - .1, -7, 'lin'], [so - .1, -4, 'io'], [so + .3, 1.5, 'io'], [k.d, 2.5, 'lin']], sk = k.kf(SS), Yk = 520 - k.kf(FY) * sk;
+    const X = 960, SS = [[0, s0], [a - .35, s0 + 1.5, 'lin'], [a + .1, s1, 'io'], [so - .1, s1 + .6, 'lin'], [k.d, s1 + 2, 'lin']], FY = [[0, 0], [a - .35, 0], [a + .1, -8, 'io'], [kl - .1, -7, 'lin'], [so - .1, -4, 'io'], [so + .3, .2, 'io'], [k.d, .6, 'lin']], sk = k.kf(SS), Yk = 520 - k.kf(FY) * sk;
     // jedes vorgelesene Wort waechst kurz und wird dunkler
     const Z = ['Wenn', 'das', 'Wasser', 'bei', 'Rot', 'ist', 'Klappe', 'auf', 'Sonst', ['ist', 2], 'die', 'Stadt', 'weg'].map(q => Array.isArray(q) ? w(...q) : w(q)), z = i => { const t = k.t - Z[i] + .06; return t < 0 ? 0 : Math.min(1, t / .09) * (1 - .999 * W.gl(clamp((t - .28) / .3))); };
     const auf = w('ist', 2) - .05, nass = W.gl(clamp((k.t - auf) / .75));
