@@ -51,7 +51,7 @@ Film 5:27,3 (9817 Bilder, 30 je Sekunde), Teil 1 2:44,9 und Teil 2 2:44,0. Der l
 | 24 | gut | 0:31 bis 0:36, 1:38 bis 1:43, 2:43, 3:03 bis 4:23 |
 | 25 | gut | Bilder an den Wänden zeigen Landschaften, das Hochzeitsbild ist bewusst nur eine schlichte Zeichnung (4:13) |
 | 26 | gut | Lampenkabel, Kordelenden |
-| 27 | gut | 0:00, 3:56 bis 4:12: ein Seil, drei Windungen, Knoten sichtbar, straff beim Zerren |
+| 27 | gut | 0:00, 3:56 bis 4:19: ein Seil, drei Windungen, Knoten sichtbar, straff beim Zerren |
 | 28 | kommt nicht vor | |
 | 29 | gut | Bad 1:36 bis 1:44 und 2:43 bis 2:49, Flurspiegel 0:30 |
 | 30 | kommt nicht vor | |
@@ -59,7 +59,7 @@ Film 5:27,3 (9817 Bilder, 30 je Sekunde), Teil 1 2:44,9 und Teil 2 2:44,0. Der l
 | 32 | gut | Münze, Messer, Spange, Zettel, Kordel |
 | 33 | gut | Blut an Wand, Boden und Hana bleibt; Lache 4:36 wächst jetzt ohne Sprung |
 | 34 | gut | Wasser am Hahn 2:30 bis 2:37: dünner Strahl, läuft zum Abfluss, Hahn wird zugedreht |
-| 35 | gut mit Ausnahme | über die Hälfte weit oder halbweit. Die sechs Rufe 3:04 bis 3:44 sind mit Absicht halbnah auf Hana, vorher und nachher weit |
+| 35 | gut mit Ausnahme | über die Hälfte weit oder halbweit. Die sechs Rufe 3:04 bis 3:37 sind mit Absicht halbnah auf Hana, vorher und nachher weit |
 | 36 | gut | alle Räume und der Weg draußen |
 | 37 | gut | 0:09, 0:48, 4:24 bis 4:35 |
 | 38 | gut | „Tag 5“ und „Tag 7“ von den Gesichtern weggesetzt |
