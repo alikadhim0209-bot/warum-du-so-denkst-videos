@@ -17,3 +17,4 @@
   - Bei jeder Frage zu Video, Probe oder Bild direkt darunter der Link zu genau dieser Datei, am besten ohne Herunterladen ansehbar. Mehrere Dateien: jeder Link mit kurzem Namen.
   - Keine Fachwörter, keine Dateinamen. Einzelheiten nur auf Nachfrage.
 - **Fragen an den Nutzer:** zuerst der Film (Titel, wie er online geht, Kanal, lang oder kurz), dann in einem Satz, worum es geht (Ali, 28.12.). Kanal und Video nennen, was zu entscheiden ist, was ohne Antwort passiert, und 2 bis 4 kurze Antworten zum Auswählen.
+- **KEINE FRAGE ZU EINEM FILM OHNE DAS VIDEO (Ali über die Zentrale, 28.12.):** „Die müssen alle video mir schicken“. Wer Ali etwas zu einem Film fragt, schickt das Video im selben Chat gleich mit (SendUserFile, kleine Fassung reicht) und nennt Film und Kanal. Die Zentrale bekommt den direkten Link zur Datei.
