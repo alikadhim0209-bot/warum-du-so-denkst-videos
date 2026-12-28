@@ -1,5 +1,5 @@
 // 01 hook: 9 Uhr. DU haemmert, von innen klopft es zurueck, dahinter die ganze Schlange. Musterkapitel fuer Folge 13.
-module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 14 }), { gl, mix } = H, f = n => ({ fahrt: 'klomarkt_' + n });
+module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 14, fan: 0 }), { gl, mix } = H, f = n => ({ fahrt: 'klomarkt_' + n });
   const alle = (k, bis = 58, o = {}) => H.schlange(k, 0, bis, o);
   // 1 DU von der Tuer aus: beide Faeuste, Gesicht gross; hinten Buergermeister und Schlange
   S(1, 'klomarkt_a', f('h_gesicht'), k => { k.weg([0, .9, 'lin']); k.hand(5); k.schaerfe(1.7, 5); const T = [.12, .36, .60, .84, 1.08, 1.32, 1.56].filter(z => z < k.d - .05); alle(k, 14); H.bm(k, { look: [[0, .2, 0], [.8, .7, .1]] }); H.haemmern(k, T, { hoch: .84, weit: .2, welt: [-.02, 6.72], emo: 'scared', kopf: 3 * Math.sin(k.t * 21) }); for (const z of T) k.shake(z, .09, 3); });

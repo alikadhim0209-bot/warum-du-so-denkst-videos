@@ -1,5 +1,5 @@
 // 12 seil: 120 Leute ziehen, der Riss waechst, DU sieht das Schild. Danach gibt es nur noch den Brunnen.
-module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 0 }), { gl, D } = H, f = n => ({ fahrt: 'klomarkt_' + n });
+module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 0, fanRand: 108 }), { gl, D } = H, f = n => ({ fahrt: 'klomarkt_' + n });
   const seil = (k, zug) => D.seil(k, H.SEIL, { durch: [].concat(zug).length > 1 ? zug.map(([t, v]) => [t, .02 + .42 * (1 - v)]) : .02 + .42 * (1 - zug) });
   // 1 von oben: die ganze Stadt, das Seil quer ueber den Platz. Uhr 11:55
   S(1, 'klomarkt_a', f('s_oben'), k => { const z = [[0, 0], [k.w('nehmen'), 0], [k.w('Seil') + .3, .6]]; k.weg([0, 1, 'lin']); k.hand(3); H.rand(k, 150); H.zieher(k, 58, { zug: z, breit: .52 }); H.uhr(k, 11, 55); });

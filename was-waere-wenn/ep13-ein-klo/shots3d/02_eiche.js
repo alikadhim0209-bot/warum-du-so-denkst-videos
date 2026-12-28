@@ -1,5 +1,5 @@
 // 02 eiche: Der Buergermeister ist ein Denkmal, nur die Augen leben. DU lauscht an zehn Zentimetern Eiche.
-module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 14 }), { gl } = H, f = n => ({ fahrt: 'klomarkt_' + n });
+module.exports = (S, X) => { const H = require('./_h')(X, { jacken: 14, fan: 0 }), { gl } = H, f = n => ({ fahrt: 'klomarkt_' + n });
   // 1 an der Schlange entlang nach vorn: alle treten von einem Fuss auf den anderen, einer nicht
   S(1, 'klomarkt_a', f('e_reihe'), k => { k.weg([0, 1]); k.hand(3); H.schlange(k, 0, 9); H.bm(k); H.du(k, { blick: 80, emo: 'worried', kopf: [[0, 0], [1.1, 0], [1.5, 34]] }); });
   // 2 nah: Fliege landet auf der Nase, er schielt hin, sonst bewegt sich nichts
