@@ -1,6 +1,6 @@
 # „SCP-096, der Scheue“ – Texte zum Veröffentlichen (`scp096.mp4`)
 
-Kurzer Film (2:11, Hochformat, 30 Bilder pro Sekunde): ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“.
+Kurzer Film (2:17, Hochformat, 30 Bilder pro Sekunde): ganz auf TikTok, als Instagram Reel und als YouTube Short. KI-Kennzeichnung an, „nicht für Kinder“.
 **Noch nicht eingeplant**, erst nach dem Ja des Nutzers.
 
 **Titel:** Schau dir das letzte Dia nicht an. (SCP-096)
