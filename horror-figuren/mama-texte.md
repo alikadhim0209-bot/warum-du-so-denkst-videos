@@ -26,15 +26,15 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 0:00 Jemand kocht mitten in der Nacht
 0:35 Das Passwort
 1:02 Mamas Gesicht
-1:45 Im Schrank
+1:40 Der Schrank
 2:30 Die zweite Mama
-3:28 Der Sprung aus dem Fenster
-4:05 Beide kommen heraus
-4:34 Flucht im Streifenwagen
-5:34 Unter dem Auto
-6:58 Du musst selbst fahren
-8:35 Die Brücke
-9:44 Verbrennt es!
+3:23 Der Sprung aus dem Fenster
+4:01 Beide kommen heraus
+4:30 Flucht im Streifenwagen
+5:31 Unter dem Auto
+6:55 Du musst selbst fahren
+8:25 Die Brücke
+9:39 Verbrennt es!
 
 **Tags:** Mama Horrorgeschichte, falsche Mutter, Doppelgänger Horror, Mimic Horror, nachts allein zu Hause, Monster im Haus, Horrorgeschichte deutsch, Gruselgeschichte, Gruselgeschichte zum Einschlafen, Creepypasta deutsch, Horror Animation deutsch, animierte Horrorgeschichte, Full Story
 
