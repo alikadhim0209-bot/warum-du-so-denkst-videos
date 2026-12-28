@@ -904,5 +904,23 @@
   "dateien": [
    "r_grillen.mp3"
   ]
+ },
+ "schlucken": {
+  "art": "k",
+  "dateien": [
+   "schlucken.mp3"
+  ]
+ },
+ "massband": {
+  "art": "k",
+  "dateien": [
+   "massband.mp3"
+  ]
+ },
+ "lichtschalter": {
+  "art": "k",
+  "dateien": [
+   "lichtschalter.mp3"
+  ]
  }
 }
