@@ -15,7 +15,7 @@ FOLGE = [
   ('erz', 10, .25), ('strich', 0, .05),
   ('leitstelle', 5, .30), ('decke', 0, .15),   # SCHRECK 4, der staerkste
 ]
-EXTRA = dict(beug=2.9, boden=2.4, schnarch=2.4, bad=.9, anruf=1.9, tipp1=1.1, tipp2=1.9, still=3.4, elfmal=3.4, mund=1.5, tipp3=1.3, stille2=2.4, luke=5.2, kommt=3.7, strich=2.8, decke=5.4)
+EXTRA = dict(beug=2.9, boden=2.4, schnarch=2.4, bad=.9, anruf=1.9, tipp1=1.1, tipp2=1.9, still=3.4, elfmal=3.9, mund=1.5, tipp3=1.3, stille2=2.4, luke=5.2, kommt=3.7, strich=2.8, decke=5.4)
 FILTER = {"erz": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2", "leitstelle": "highpass=f=80", "fremder": "highpass=f=80,equalizer=f=3000:t=q:w=1:g=2"}
 TELEFON = {'L0', 'L1', 'L2', 'L3'}       # durch den Kopfhoerer; L4 nur bis "Dann" und L5 nah im Raum: macht ton-elfnaechte.py
 NACH = 0.05

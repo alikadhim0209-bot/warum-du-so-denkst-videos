@@ -54,3 +54,51 @@
 | Warum elf Striche? | Einer je Nacht, der zwölfte kommt am Schluss. |
 | Was trägt er? | Ein altes rotes T-Shirt von Du, in `elfmal` trägt Du es in einer der Nächte. |
 | Berührt er jemanden? | Nein, immer Abstand, nur Haare hängen herab. |
+
+## Endgültige Einstellungen (weit 41 %, halb 42 %, nah 17 %, nie zwei Nahaufnahmen hintereinander)
+
+| Nr | Beginn | Länge | Größe | Bild |
+|---|---|---|---|---|
+| 1 | 0.0 | 3.9 | weit | Von der Decke aufs Bett, sein Kopf dreht sich zu Du |
+| 2 | 3.9 | 2.9 | halb | Seite: Du vorn, er dahinter |
+| 3 | 6.7 | 3.5 | weit | Vom Fußende, seine Füße ragen vor, elf Striche |
+| 4 | 10.2 | 1.9 | nah | Dus Gesicht, Augenspalt |
+| 5 | 12.1 | 4.8 | halb | Er richtet sich auf und beugt sich über Du |
+| 6 | 16.9 | 3.1 | nah | Blick durch die Lider, **Schreck 1** |
+| 7 | 20.0 | 2.4 | weit | Haus bei Nacht, das Dachfenster leuchtet |
+| 8 | 22.4 | 2.2 | weit | 23:12, Beine tasten nach der Kommode |
+| 9 | 24.6 | 1.8 | halb | 6:00, Beine verschwinden, Morgenlicht |
+| 10 | 26.3 | 2.6 | weit | Dachboden: Dämmwolle, Schlafplatz |
+| 11 | 28.9 | 2.7 | halb | Er horcht dicht über Dus Mund |
+| 12 | 31.5 | 4.0 | weit | Dasselbe weiter, vom Fußende |
+| 13 | 35.6 | 2.5 | halb | Du schnarcht, er zieht sich zurück |
+| 14 | 38.1 | 2.6 | weit | Er legt sich hin, Matratze gibt nach |
+| 15 | 40.7 | 4.0 | halb | 7:20, Bad am Morgen, Du summt dasselbe Lied |
+| 16 | 44.8 | 4.2 | halb | Du mit Kopfhörer, Schein unter der Decke |
+| 17 | 49.0 | 5.5 | nah | Unter der Decke: Seitentaste fünfmal, 112 |
+| 18 | 54.4 | 4.1 | weit | Zimmer von der Ecke |
+| 19 | 58.6 | 1.2 | nah | Daumen tippt |
+| 20 | 59.7 | 3.4 | halb | Beide von der Seite |
+| 21 | 63.1 | 2.0 | nah | Träne läuft zur Schläfe |
+| 22 | 65.1 | 4.0 | weit | Von oben, elf Minuten |
+| 23 | 69.1 | 3.4 | halb | Summen bricht ab, **Schreck 2** |
+| 24 | 72.5 | 2.6 | nah | Sein Gesicht am Ohr, der Mund bleibt zu |
+| 25 | 75.1 | 5.0 | halb | Er bleibt über Du, Du rührt sich nicht |
+| 26 | 80.1 | 4.1 | weit | Elf Nächte im Schnelldurchlauf, elf T-Shirts |
+| 27 | 84.2 | 1.4 | weit | Haus bei Nacht, Zeit ist vergangen |
+| 28 | 85.6 | 2.6 | halb | Er liegt wieder |
+| 29 | 88.2 | 2.0 | nah | Die Naht am Mund, die Zunge arbeitet |
+| 30 | 90.2 | 1.6 | weit | Blick durch den Lukenspalt nach unten |
+| 31 | 91.8 | 1.4 | nah | Daumen tippt, 03:34 |
+| 32 | 93.2 | 2.3 | halb | Dus Augen gehen auf und nach oben |
+| 33 | 95.5 | 2.4 | weit | Die Kamera folgt zur offenen Luke |
+| 34 | 97.9 | 2.0 | halb | Handy am Spalt, 03:39 bis 03:41 |
+| 35 | 99.9 | 1.4 | nah | Dus Handy, 03:41 bis 03:42 |
+| 36 | 101.3 | 1.8 | halb | Handy am Spalt, 03:42 weiter |
+| 37 | 103.1 | 3.6 | weit | Dachboden: er liegt am Spalt und telefoniert |
+| 38 | 106.7 | 3.9 | halb | Luke fliegt auf, **Schreck 3** |
+| 39 | 110.6 | 2.8 | weit | Zweites Paar Beine kommt herunter |
+| 40 | 113.3 | 1.6 | weit | Zu dritt im Bett, vom Fußende |
+| 41 | 114.9 | 3.0 | halb | Finger zieht den zwölften Strich |
+| 42 | 117.9 | 2.5 | halb | Der von oben spricht neben Du |
+| 43 | 120.5 | 5.5 | weit | Von oben wie Bild 1, beide sehen zur Decke, **Schreck 4** |

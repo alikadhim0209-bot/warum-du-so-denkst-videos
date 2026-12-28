@@ -63,6 +63,9 @@ for i, t in enumerate((a('boden', .15), a('boden', .6), a('boden', 1.05), a('bod
 at = rms(filt(tief(k('atem_mann'), .62), 70, 1900)); ro = rms(filt(tief(k('kehle_roecheln_1'), .8), 70, 1300))
 t = a('E4', .2)
 while t < e('schnarch', -.3): n = int(.95*SR); hu = np.sin(np.linspace(0, np.pi, n))**.8; leg(fx, t, (lauf(ro, .3 + (t % 1), n)*.8 + lauf(at, t % 5, n)*.5)*hu, .030, -.2, 'schnarcht'); t += 1.7
+# ---- Dein Atem laeuft durch, ganz nah und leise. Er stockt einmal: wenn der Fremde sich ans Ohr beugt
+am = rms(filt(k('atem_mann'), 160, 3200))
+for t0, t1, g in ((a('E1'), S1 - 1.1, .008), (S1 + 1.3, a('E3', -.05), .013), (a('E6'), a('still', .2), .011), (S2 + 1.6, a('elfmal', -.05), .012), (a('E8', 1.6), a('mund'), .010), (a('L4'), a('luke'), .012), (a('strich'), a('decke', 1.6), .012)): teppich(wes, am, t0, t1, [(t0, .6), (t0 + 1, 1), (t1, 1)], g, 1 + t0 % 4, -.25, .2, .12)
 # ---- Handy und Kopfhoerer
 kl = norm(filt(ab_('riegel_2', .10, aus=.05), 900, 8000)); [tr(t, kl, .10, 'Seitentaste') for t in ZT['SOS']]
 fr = norm(filt(k('freiton_1'), 320, 3300)); leg(fx, a('anruf', 1.12), rand(fr[int(.1*SR):][:int(.72*SR)], .02, .05), .060, -.2, 'Freiton')

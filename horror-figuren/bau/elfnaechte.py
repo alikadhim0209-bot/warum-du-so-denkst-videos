@@ -8,11 +8,15 @@ from alle import kragenring
 AUS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../web/modelle/elfnaechte-')
 K_ = koepfe.k; KN = 'elfnaechte.'
 
-def hose_rein(f, ab=-.52, tief=.13):
-    """Hosenbund unter dem Hemd zuruecknehmen, damit am Saum nichts durchsticht."""
-    hy = f.g('Hips')[1]; t = f.teile['kleidung'][0]; V = t.V; k = np.clip((V[:, 1] - (hy + ab)) / .10, 0, 1); m = np.array([0, 0, f.g('Hips')[2]]); d = V - m; d[:, 1] = 0; r = np.linalg.norm(d, axis=1, keepdims=True) + 1e-6; t.V = V - d / r * (k * tief)[:, None]
+def hose_rein(f, ab=-.62, luft=.075):
+    """Hosenbund unter dem Hemd eng an die Haut legen (knapp darueber, nie darunter), damit am Saum nichts durchsticht."""
+    from scipy.spatial import cKDTree
+    hy = f.g('Hips')[1]; t = f.teile['kleidung'][0]; V = t.V; k = np.clip((V[:, 1] - (hy + ab)) / .14, 0, 1)
+    d, i = cKDTree(f.V).query(V, k=6); W = 1/(d + .01); W /= W.sum(1, keepdims=True); H = (f.V[i]*W[..., None]).sum(1); m = np.array([0, 0, f.g('Hips')[2]]); r = H - m; r[:, 1] = 0; r /= np.linalg.norm(r, axis=1, keepdims=True) + 1e-6
+    ab_ = ((V - H)*r).sum(1); ziel = np.where(ab_ > luft, luft, ab_); ziel = np.maximum(ziel, luft); t.V = V + r*((ziel - ab_)*k)[:, None]
+    t.T = t.T[~(V[t.T][:, :, 1] > hy - .53).all(1)]      # unter dem Hemd ganz weg: niemand sieht es, nichts kann durchstechen
 
-def hemd(f, farbe, rand, ab=.15):
+def hemd(f, farbe, rand, ab=.15, luft=.075):
     """T-Shirt aus der eigenen Haut: Ausschnitt eng am Hals, kurze Aermel, Saum ueber dem Hosenbund. Buendchen als Ring."""
     hy = f.g('Hips')[1]; ny = f.g('Neck')[1]; ea = np.linalg.norm(f.g('LeftForeArm') - f.g('LeftArm')); rumpf = region(f, 'Spine', 'Spine1', 'Spine2', 'Shoulder', 'Arm', 'Hips', ab=.62) & ~region(f, 'ForeArm', 'UpLeg', 'Leg', ab=.45)
     aus = lambda V: np.linalg.norm((V - f.g('LeftArm')), axis=1)
@@ -20,7 +24,7 @@ def hemd(f, farbe, rand, ab=.15):
         o = rumpf & (V[:, 1] > hy - .62) & (V[:, 1] < ny + .10)
         for s in ('Left', 'Right'): a, b = f.J['mixamorig:' + s + 'Arm']; u = (V - f.g(s + 'Arm')) @ (f.g(s + 'ForeArm') - f.g(s + 'Arm'))/ea**2; o &= ~((u > .62) & region(f, 'Arm', 'ForeArm', ab=.5) & (np.sign(V[:, 0]) == (1 if s == 'Left' else -1)))
         h = np.linalg.norm((V - f.g('Neck'))*[1, .85, 1], axis=1); return o & (h > .62)
-    hose_rein(f)
+    hose_rein(f, ab=-.62 if luft < .1 else -1.25, luft=luft)
     f.huelle(maske, ab, farbe, falten=.045, glatt=4); t = f.teile['kleidung'][-1]
     # Raender als Wulst: offene Kanten des Netzes suchen
     E = np.sort(np.vstack([t.T[:, [0, 1]], t.T[:, [1, 2]], t.T[:, [2, 0]]]), 1); Eu, n = np.unique(E, axis=0, return_counts=True); B = Eu[n == 1]; nb = {}
@@ -131,7 +135,7 @@ def oben():
     V, T, Cc = _rohr(P, .026, hexc('#d9d2bf'), 6); f.dazu('kabel', Teil(V, T, Cc, gewichte_nah(f, V), kante=.5)); wolle(f, 16, 9)
     if 'lid_l' in f.M:
         for q in ('lid_l', 'lid_r', 'blinzeln'): f.M[q] = f.M[q]*0
-    f.kleid('toigo_wool_pants', ['#4b5548'], ueber=float(f.g('LeftLeg')[1] - f.V[:, 1].min()) - .3, falten=.05); hemd(f, '#cfc6ae', '#b3a88c', .20)
+    f.kleid('toigo_wool_pants', ['#4b5548'], ueber=float(f.g('LeftLeg')[1] - f.V[:, 1].min()) - .3, falten=.05); hemd(f, '#cfc6ae', '#b3a88c', .24, .17)
     f.fertig(AUS + 'oben.glb')
 
 if __name__ == '__main__':
