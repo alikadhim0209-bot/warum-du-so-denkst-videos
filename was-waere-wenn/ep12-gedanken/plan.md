@@ -1,6 +1,6 @@
 # Folge 12: Was wäre, wenn JEDER deine GEDANKEN sehen kann?
 
-Stand: Skript von 14.224 auf 7.538 Zeichen gestrafft (`script.txt`, die lange Fassung liegt in `script_lang.txt`), acht Testbilder und eine Bewegungsprobe gerechnet. **Noch nichts aufgenommen, keine Musik, keine Geräusche, keine Credits verbraucht.**
+Stand 28.12.: Skript fertig, alle Stimmen aufgenommen, 29 Kapitel, 9:14. **Reihenfolge, Kapitelnummern und Bilder stehen in `REGIE.md`; die Kapitelnummern unten stammen noch aus einer älteren Fassung.**
 
 ## Warum gestrafft
 Zuschauerkurven: Die Leute gehen zwischen 0:46 und 3:00, wenn die Handlung stehen bleibt. Deshalb läuft die Fahrt des Mähdreschers jetzt in acht Stücken durch die ganze Folge, und die Vorgeschichte steckt dazwischen. Jedes Stück Fahrt beginnt mit der Meterzahl, jede Rückblende mit Alter, Monat oder „Vor einer halben Stunde“ (nur Kap. 07 gilt für alle Jahre: „seit du denken kannst“). Die Rückblenden laufen in der richtigen Reihenfolge: 4 Jahre, 9 Jahre, Juni, August, September, Oktober, heute Abend.

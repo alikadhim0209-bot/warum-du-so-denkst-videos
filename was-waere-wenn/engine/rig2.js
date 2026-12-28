@@ -553,7 +553,6 @@ function drawChar(c, sp, st, t) {
     if (st.legs === 'sitboden') fleck(hip[0] + s * B.tw * .15, 4, B.tw * 1.05, 40, .62);
     for (const S of ['L', 'R']) { const q = lp[S]; if (q[1] < 4) fleck(hip[0] + q[0] * z + q[2] * s + s * 26, (q[2] * z - q[0] * s) * lp.kipp + 4, B.lw * 1.25, 21, .6); } }
   rucksack(false); ebene('hinten2'); ebene('hinten'); const beineVorn = lp.vorn && z > -.1; if (!beineVorn) for (const d of reihe) bein(d);
-  c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1, 1 + br * .006); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
   c.save(); c.translate(hip[0], hip[1]); c.rotate(lean); c.scale(1 + br * (le ? .012 : 0), 1 + br * (le ? .014 : .006)); shape(c, rr(-B.hr * .2 + s * B.hr * .02, -B.th - B.hr * .3, B.hr * .4, B.hr * .42, 12), skin, { shW: 16, shC: 'rgba(90,50,190,.35)', hi: false });
   const S = lp.sitz && !lp.vorn ? { L: [knie.L[0] - hip[0], knie.L[1] - hip[1]], R: [knie.R[0] - hip[0], knie.R[1] - hip[1]] } : null; rumpf(c, sp, B, { ...st, legsw: lp.schwung }, t, w, S); c.restore(); if (beineVorn) for (const d of reihe) bein(d);
   kleid('mitte'); rucksack(true); if (st.mid) st.mid(c, { hip, neck, B, dreh: w }); if (st.nah && Math.abs(s) < .3) st.nah(c, { hip, neck, B, dreh: w }); ebene('mitte'); if (st.nah && Math.abs(s) >= .3) st.nah(c, { hip, neck, B, dreh: w });

@@ -98,7 +98,7 @@ def zeile(l, x, e, H):
     for k, (w, a, b) in enumerate(W):
         L = lautschrift(w); s = sum(p[2] for p in L) or 1; q = a
         for f, st, d, i, j in L:
-            m = float(zt[von[k] + i:von[k] + j + 1].mean()) if zt is not None else q + (b - a) * d / s / 2
+            m = float(zt[von[k] + i:max(von[k] + i, min(von[k] + j, len(zt) - 1)) + 1].mean()) if zt is not None and von[k] + i < len(zt) else q + (b - a) * d / s / 2
             if P and m <= P[-1][3] + .012: m = P[-1][3] + .025      # zwei Laute auf einem Buchstaben (x, qu)
             P.append([f, st, d, m, k]); q += (b - a) * d / s
     E = lambda t: float(e[int(np.clip(t / .005, 0, len(e) - 1))]); ref = np.percentile(e[int(l['t0'] / .005):int(l['t1'] / .005) + 1], 90) + 1e-6; still = ref * .055
