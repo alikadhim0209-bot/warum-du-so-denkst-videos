@@ -20,9 +20,9 @@ module.exports = X => {
   // ---------- Nachbarn ----------
   const LEUTE = B.LEUTE = [[-1.2, 'becker', .17], [-2.0, 'm18', .05], [.2, 'm17'], [-3.3, 'm13', .06], [.95, 'm4', .08], [-.5, 'm15', .12], [-2.68, 'm20', .1], [1.62, 'm1'], [-4.9, 'm19'], [2.35, 'm14'], [-5.8, 'm6'], [3.05, 'm9'], [3.75, 'm10'], [4.5, 'm5', .12], [5.3, 'm22'], [6.2, 'm21']];
   const MIEN = ['surprised', 'curious', 'happy', 'surprised', 'smile', 'curious', 'love', 'surprised'];
-  B.nachbar = (k, i, o = {}) => { const [x, wer, z = 0] = LEUTE[i], { t0 = -9, ...r } = o, q = rnd(i + 3), hand = i % 3 !== 1 ? 1 : 0, zeig = i % 5 === 3, da = [[t0 + .3, 0], [t0 + .7, 1]], w = k.wt + q * 7;
-    if (k.t < t0 - .02) return null;
-    return k.actor(wer, { ruhig: true, shadow: false, welt: [[t0, x, ZY, z - .85], [t0 + .42, x, ZY, z, 'back']], blick: -96 + (x + .5) * 6 + (q - .5) * 16, pitch: -.38, look: [clamp((-.5 - x) * .22, -.7, .7), -.62], tilt: (q - .5) * 9 + 2.5 * Math.sin(w * .8), lean: 2 * Math.sin(w * .6), emo: MIEN[i % MIEN.length], phase: q * 6, talk: i ? 0 : undefined,
+  B.nachbar = (k, i, o = {}) => { const [x, wer, z = 0] = LEUTE[i], { t0 = -9, ab = 1e6, ruhend, ...r } = o, q = rnd(i + 3), hand = i % 3 !== 1 ? 1 : 0, zeig = i % 5 === 3 && !ruhend, da = [[t0 + .3, 0], [t0 + .7, 1], ...(ab < 1e5 ? [[ab, 1], [ab + .2, 0]] : [])], w = k.wt + q * 7;
+    if (k.t < t0 - .02 || k.t > ab + .55) return null;
+    return k.actor(wer, { ruhig: true, shadow: false, welt: [[t0, x, ZY, z - .85], [t0 + .42, x, ZY, z, 'back'], ...(ab < 1e5 ? [[ab, x, ZY, z], [ab + .55, x, ZY, z - .95, 'sanft']] : [])], blick: -96 + (x + .5) * 6 + (q - .5) * 16, pitch: -.38, look: [clamp((-.5 - x) * .22, -.7, .7), -.62], tilt: (q - .5) * 9 + 2.5 * Math.sin(w * .8), lean: 2 * Math.sin(w * .6), emo: MIEN[i % MIEN.length], phase: q * 6, talk: i ? 0 : undefined,
       arms: zeig ? { L: [.05, .5, 'grip', 0, 'front'], R: [-.15, -.62, 'point', 0, 'front'] } : { L: [.05, .5, 'grip', 0, 'front'], R: [.05, .5, 'grip', 0, 'front'] }, greif: { ...(hand || z < .1 ? { L: { welt: [x - .25, ZAUN + .02, 1.16], k: da } } : {}), ...(zeig ? {} : { R: { welt: [x + .25, ZAUN + .02, 1.16], k: da } }) }, ...r }); };
   B.nachbarn = (k, o = {}) => { const { auf = () => -9, ohne = [], bis = 16, je = () => ({}) } = o; for (let i = bis - 1; i >= 0; i--) if (!ohne.includes(i)) B.nachbar(k, i, { t0: auf(i), ...je(i) }); };
 
@@ -39,10 +39,14 @@ module.exports = X => {
       if (m > .02) { c.save(); c.translate(x + 3 * Math.sin(t * 7 + i), y - 122); c.scale(m, f * m); shape(c, smooth([[0, -62], [20, -22], [0, 2], [-20, -22]]), '#ffb52e', { lw: 7, sh: false }); shape(c, ell(0, -18, 8, 14), '#fff3b8', { lw: 0, sh: false }); c.restore(); }
       if (u > 0 && u < 1.8) { c.save(); c.globalAlpha = .75 * Math.min(1, u * 8) * (1 - u / 1.8); c.strokeStyle = '#eef0f7'; c.lineWidth = 9 + 12 * u; c.lineCap = 'round'; c.beginPath(); for (let j = 0; j <= 14; j++) { const v = j / 14, h = Math.min(150, 190 * u) * v, X1 = x + Math.sin(v * 6 - t * 5 + i) * 13 * v; j ? c.lineTo(X1, y - 128 - h - 45 * u * v) : c.moveTo(X1, y - 128 - h); } c.stroke(); c.restore(); } } } }); };
 
-  // ---------- Papa zieht den Schirm runter ----------
+  // ---------- Papa ----------
+  require('../../engine/rig.js').EMO.besorgt = { eyes: 'open', brow: [10, 28], mouth: 'flat' };   // besorgt, aber nie streng
+  // wie H.papa, aber die Muetze dreht mit Koerper und Kopf mit (H.papa bekommt die Drehung aus blick nicht mit)
+  B.vater = (k, o = {}) => { const { tief, ...r } = o, t = wert(k, tief, .95), kp = wert(k, r.kopf, 0); let d = 0; return k.actor('papa', { ruhig: true, ...r, sp: { hat: undefined, ...(r.sp || {}) }, behind: (c, i) => { d = i.dreh; }, overHead: c => { const w = d + kp, m = 120 * Math.sin(w * Math.PI / 180), b = 150 - Math.abs(m) * .2; if (Math.abs(m) > 40) { c.fillStyle = '#28553a'; const x0 = Math.max(-156, m - b + 8), x1 = Math.min(156, m + b - 8); c.fillRect(x0, -70 + 62 * t, x1 - x0, 30); } H.kappe(c, w, t); } }); };   // Spalt zwischen Kappe und Schirm zu
+  // zieht den Schirm runter
   B.ZUG = { an: 0, da: .5, zieh: .75, unten: 1.45, los: 1.6, ab: 2.05 };
-  B.papa = (k, o = {}) => { const { t0 = 1e6, zeit = {}, ...r } = o, Z = { ...B.ZUG, ...zeit }, t = k.t - t0, tief = 1.02 * gl(t, Z.zieh, Z.unten), hand = gl(t, Z.an, Z.da) * (1 - gl(t, Z.los, Z.ab));
-    return anKopf(k, (kk, g) => H.papa(kk, { welt: B.PAPA, blick: -146, kopf: 0, tief, pitch: .1 + .5 * gl(t, Z.zieh, Z.unten), look: [-.15, .15 + .85 * gl(t, Z.zieh, Z.unten + .2)], emo: 'calm', lean: 2.5 * gl(t, Z.zieh, Z.unten), arms: { L: [.12, .9, 'relax', 0, 'mid'], R: [.02, -.35, 'pinz', 0, 'front'] }, ...(hand < .02 ? { arms: 'down' } : {}), ...r, greif: { ...g, ...(r.greif || {}) } }), { R: [66 + 95 * (1 - hand), -34 + 62 * tief, hand] }); };
+  B.papa = (k, o = {}) => { const { t0 = 1e6, zeit = {}, ...r } = o, Z = { ...B.ZUG, ...zeit }, t = k.t - t0, tief = -.36 + 1.38 * gl(t, Z.zieh, Z.unten), hand = gl(t, Z.an, Z.da) * (1 - gl(t, Z.los, Z.ab));
+    return anKopf(k, (kk, g) => B.vater(kk, { welt: B.PAPA, blick: -146, kopf: 0, tief, pitch: .1 + .5 * gl(t, Z.zieh, Z.unten), look: [-.15, .15 + .85 * gl(t, Z.zieh, Z.unten + .2)], emo: [[-9, 'besorgt'], [t0 + Z.unten, 'touched']], lean: 2.5 * gl(t, Z.zieh, Z.unten), arms: { L: [.12, .9, 'relax', 0, 'mid'], R: [.75, -.1, 'pinz', 0, 'front'] }, ...(hand < .02 ? { arms: 'down' } : {}), ...r, greif: { ...g, ...(r.greif || {}) } }), { R: [66 + 95 * (1 - hand), -34 + 62 * tief, hand] }); };
 
   // Leben im Bild: Bluetenstaub und zwei Schmetterlinge
   B.leben = k => k.draw(c => { for (let i = 0; i < 16; i++) { const x = ((rnd(i) * 1920 + k.T * (14 + 12 * rnd(i + 5))) % 1980) - 30, y = 160 + rnd(i + 9) * 640 + 22 * Math.sin(k.T * .8 + i); c.fillStyle = `rgba(255,250,225,${.35 + .3 * rnd(i + 2)})`; c.beginPath(); c.arc(x, y, 2 + 3 * rnd(i + 7), 0, 7); c.fill(); } });
