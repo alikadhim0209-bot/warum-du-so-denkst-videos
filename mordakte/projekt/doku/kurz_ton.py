@@ -30,7 +30,7 @@ for i,s in enumerate(P['shots']):
     if a:
         x=noise(d,40,420) if a=='jet' else ld(G+a+'.mp3');x=np.tile(x,(int(d*SR)//len(x)+1,1))[:int(d*SR)];put(X,fade(x/rms(x)*{'jet':.03,'sturm':.035,'see':.03}.get(a,.024),.08,.12),s['a'],1)
     if i and s['a']<P['ende']-.2:put(X,FX['whoosh' if s.get('foto') else 'swipe'],s['a']-.08,.07)
-    if s.get('foto') and i:put(X,FX['thud'][:SR//2],s['a']+.02,.14)
+    if s.get('foto') and i and not(OHNE and s['a']>P['ende']-.2):put(X,FX['thud'][:SR//2],s['a']+.02,.14)
     for q in s['snd']:
         x=FX[q[0]];x=fade(x[:int(q[3]*SR)],.01,.15) if len(q)>3 else x;put(X,x,s['a']+q[1],q[2]*.42)
 put(X,FX['boom'],0,.34);r=FX['riser'];r=r[:int(2.6*SR)];put(X,fade(r,.3,.05),P['ende']-len(r)/SR,.13);OHNE or put(X,FX['boomtail'],P['ende'],.3)
