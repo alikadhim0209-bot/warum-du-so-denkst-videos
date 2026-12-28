@@ -40,7 +40,7 @@ function form(bisse) { // Grundnetz in eigenen Massen. teil: 0 unten, 1 Belag, 2
   const kq = [], h = .372, wi = 12 * D, KE = [.045, .42]; for (const [a, b, c, d] of [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]]) for (let i = 0; i < 14; i++) { const x = mix(a, c, i / 14) * h, y = mix(b, d, i / 14) * h; let X = KE[0] + x * Math.cos(wi) - y * Math.sin(wi), Y = KE[1] + x * Math.sin(wi) + y * Math.cos(wi); if (bisse && X < -.27 && Y < .45) X = -.27 + .01 * Math.sin(i * 2); kq.push([X, Y]); }
   platte(kq, WB - .002, WK, 4, 1, drin, () => 0, null, [0, .25, .5, .7, .82, .9, .95, 1]);
   // vier Gurkenscheiben, eine schaut rechts heraus
-  const GU = [[-.17, .70], [.15, .78], [-.13, .30], [.325, .40]], gr = .135; GU.forEach(([x, y], i) => { const o = []; for (let j = 0; j < 40; j++) { const a = j / 40 * 2 * Math.PI, r = gr * (1 + .015 * Math.sin(a * 3 + i)); o.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } platte(o, WK - .001, WG + .003, 5, 1, drin, (X, Y) => i === 3 ? (X - x) * .03 : 0, (X, Y) => [.5 + (X - x) / gr / 2.02, .5 - (Y - y) / gr / 2.02]); });
+  const GU = [[-.17, .70], [.09, .79], [-.13, .30], [.325, .40]], gr = .135; GU.forEach(([x, y], i) => { const o = []; for (let j = 0; j < 40; j++) { const a = j / 40 * 2 * Math.PI, r = gr * (1 + .015 * Math.sin(a * 3 + i)); o.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); } platte(o, WK - .001, WG + .003, 5, 1, drin, (X, Y) => i === 3 ? (X - x) * .03 : 0, (X, Y) => [.5 + (X - x) / gr / 2.02, .5 - (Y - y) / gr / 2.02]); });
   scheibe(W2, W3, 1, 2);
   const G = { n: A.length, P: new Float32Array(P), UV: new Float32Array(UV), A: new Float32Array(A), R: new Float32Array(R), TE: new Uint8Array(TE), T: new Uint32Array(T), M: new Uint8Array(M) }; cache.set(key, G); return G;
 }
