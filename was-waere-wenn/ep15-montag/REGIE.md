@@ -17,7 +17,7 @@ D pusht die Basis so früh wie möglich und meldet sie E. E baut bis dahin `e15_
 - Vorhanden, nur umbauen: `e11_zahnarzt`, `friseur`, `e5_klasse` t, `e11_flur` (Haustür mit Briefschlitz), `krankenhaus`, `baeckerei`. Fahrten neu mit `d_`/`e_` am Dateiende.
 
 ## Ton und Musik
-Klänge zuerst aus `audio/elevenlabs/klang11/klang.json`. Fehlt etwas, sofort der Leitung melden (Name, Länge, wozu). Schon bestellt: `bohrer`, `briefschlitz`, `r_regen_stark`, `r_regen_dach`, `r_wache`, `sirene`, `alarmglocke`, `stange_rutschen`, `katze`, `leiter`, `schere`, `kinderchor_nein` (nicht nötig), `rad_quietscht`, `rad_bricht`, `wasser_strahl`, `wasser_rauscht`, `schweissen`, `teig`, `flugzeug_vorbei`, `klack_gross`, `flut_ab`, `telefon_alt`, `r_klassenzimmer_leise`.
+Klänge zuerst aus `audio/elevenlabs/klang11/klang.json`. Fehlt etwas, sofort der Leitung melden (Name, Länge, wozu). **Neu da:** `bohrer`, `briefschlitz`, `alarmglocke`, `sirene_kurz`, `stange`, `katze`, `schere`, `rad_quietscht`, `wasserstrahl`, `r_flut`, `flugzeug`, `klack`, `schweissen`, `teig`, `telefon_alt`, `aufgelegt`, `besen_fegt`, `klebeband`, `stempel`, `r_strasse`. Regen: `r_regen` (auf dem Dach mit `dumpf`). Rad bricht: `donner` leise mit `hammer`.
 | Kap. | Raum | Musik |
 |---|---|---|
 | 01 | Praxis, dann Regen | `m_schleich`, Bohrer: aus, ab Z8 `m_spannung` leise |
