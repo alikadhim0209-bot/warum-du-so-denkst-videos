@@ -73,7 +73,7 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 #horrorgeschichte #gruselgeschichte #creepypasta
 **Kommentar:** Wärst du aus dem Auto gestiegen?
 
-**Sekunde für das Titelbild im Video:** Teil 1: 66,0 s · Teil 2: 71,2 s · Teil 3: 47,0 s · Teil 4: 13,7 s · ganzer Film: 66,0 s
+**Sekunde für das Titelbild im Video:** Teil 1: 66,0 s · Teil 2: 68,2 s · Teil 3: 45,8 s · Teil 4: 8,8 s · ganzer Film: 66,0 s
 
 ## TikTok, ganzer Film
 **Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Ganze Geschichte)
