@@ -169,6 +169,14 @@ def ausklang(z, t, dauer, blende, rest_db): q = np.arange(N)/SR; u = np.clip((q 
 [ausklang(HG, q, d, b_, -23) for q, d, b_ in ((S1, .50, .40), (S2, .72, .45), (S3, .52, .40), (S4, .66, .50))]; [band(regen, q - .9, q + .05, .0022, .4, .05, HG) for q in (S1, S2, S3, S4)]; stille(sp, S1, .56, .12, .15, .3)
 q_ = np.arange(N)/SR; vh = 10**(np.interp(q_, [s0 - .16, s0 - .10, s0 - .012, s0, s0 + .9, s0 + 1.6], [0, -13, -13, 0, 0, 0])/20)[:, None]; HG *= vh; hz *= 10**(np.interp(q_, [s0 - .16, s0 - .10, s0 + .5, s0 + 1.6], [0, -13, -9, 0])/20)[:, None]      # kurzer Atem vor dem Stuhl, dann trifft er frei
 leg(HG, S4 - .72, rand(norm(filt(k('keuchen_frau'), 200, 4200))[int(1.0*SR):int(1.55*SR)], .12, .2), .018)      # nur noch ein leiser Atem
+# jedes Wort bleibt verstaendlich: zu leise Woerter bis 6 dB hoch, unter verdeckten Woertern gehen Geraeusche und Herz kurz bis 10 dB zurueck (Schreie bleiben, wie sie sind)
+hub, ab_ = np.zeros(N), np.zeros(N); pg = lambda x: 20*np.log10(np.sqrt((x**2).mean()) + 1e-9); BD = [(filt(sp.mean(1), *q), filt((HG + hz).mean(1), *q)) for q in ((300, 1500), (1500, 4000), (4000, 9000))]
+for q, z in Z.items():
+    W_ = [(x['a'] - (.25 if i == 0 else .05), x['b'] + .03) for i, x in enumerate(z.get('w') or []) if x['t'] != 'Ah!']; I_ = [slice(max(0, int(u*SR)), int(v_*SR)) for u, v_ in W_]
+    if not I_: continue
+    pw = [pg(sp.mean(1)[i]) for i in I_]; mitte = np.median(pw)
+    for i, x in zip(I_, pw): lift = np.clip(mitte - 4 - x, 0, 6); hub[i] = np.maximum(hub[i], lift); ab_[i] = np.maximum(ab_[i], np.clip(max(z_ - (pg(v_[i]) + lift - pg(h_[i])) for (v_, h_), z_ in zip(BD, (15, 18, 14))), 0, 10))
+glatt = lambda x: gleit(gleit(spitze(x, int(.06*SR)), int(.07*SR)), int(.05*SR)); sp *= 10**(glatt(hub)/20)[:, None]; ab_ = 10**(-glatt(ab_)/20)[:, None]; HG *= ab_; hz *= ab_
 m = sp*.92 + HG + hz
 L_ = moment(m); gz = np.percentile(L_, 72) - 1.2; zu = np.minimum(0, gz - L_); zu = -spitze(-zu, 21); zu = gleit(zu, 15); m *= 10**(np.interp(np.arange(N)/480, np.arange(len(zu)), zu)/20)[:, None]      # einzelne laute Spitzen etwas zurueck, damit der Schreck heraussticht
 # der letzte Schreck ist klar der staerkste: weniger Tiefbass (der frisst nur Platz), dichter, gut 2 dB ueber allen anderen

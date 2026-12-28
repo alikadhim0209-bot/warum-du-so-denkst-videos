@@ -85,7 +85,7 @@ Dazu vier Mitschüler und die Klasse 13 a. Zombies haben normale Armlängen, die
 | 92,3 | Hinter ihm kommen sie | |
 | 93,9 | Karten A und B erscheinen | Romy: Was soll ich tun? A: Tür zu? Oder B: Reinlassen? |
 | 98,3 | Sie sieht den Zuschauer an | Romy: Schreib A oder B! Schnell! |
-| 100,4 bis 106,9 | **Die Wahl:** Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Kurz fast still, dann stürzt die Vorderste mit offenem Mund auf Levin und die Kamera zu (106,3), Schluss direkt nach dem Schlag, ohne Schwarzbild. Ob sie ihn erwischt, bleibt offen | |
+| 100,4 bis 106,9 | **Die Wahl:** Frage oben, zwei flache Karten links unten, „Schreib A oder B“ erst ab 103,5 nach der letzten Nahaufnahme der Wunde. Levin, der Tropfen, Romys Hand am Riegel, die anderen fast da. Kurz fast still, dann stürzt die Vorderste mit offenem Mund auf Levin und die Kamera zu (106,3), Schluss direkt nach dem Schlag, ohne Schwarzbild. Ob sie ihn erwischt, bleibt offen | |
 
 ## Hinweise für beide Seiten
 | Für A, es war ein Biss | Für B, es war das Glas |
