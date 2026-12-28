@@ -33,7 +33,7 @@
 Papa geht um 5:00 aus dem Haus, das Brot kommt um 6:00. Fr nachmittags kommt er mit dem Bus vorbei. Sa ist er bis 23 Uhr auf dem Stadtfest. So hat er frei. Ab Mo fährt er die Linie am eigenen Zaun, Abfahrt 6:00.
 
 ## Kostüme (cast.js)
-- **du**: 10 Jahre, 1,45 m, Gesicht und Haare wie immer. 01 bis 05: Schule, roter Kapuzenpulli, Rucksack nur auf dem Schulweg und in 01. 06, 07: gelbes T-Shirt, ab dem Streichen ein weinroter Farbklecks auf der Wange (07 bis 11, wird in 11 blasser). 08 Nacht, 09, 10: Schlafanzug, **barfuß**. 11: Schlafanzug mit Kochschürze. `du4`: Rückblick, 4 Jahre.
+- **du**: 10 Jahre, 1,45 m, Gesicht und Haare wie immer. 01 bis 05: Schule, roter Kapuzenpulli, Rucksack nur auf dem Schulweg und in 01. 06, 07: gelbes T-Shirt, ab dem Streichen ein blauer Farbklecks auf der Wange (07 bis 11, wird in 11 blasser). 08 Nacht, 09, 10: Schlafanzug, **barfuß**. 11: Schlafanzug mit Kochschürze. `du4`: Rückblick, 4 Jahre.
 - **papa**: Busfahrer, hellblaues Hemd, dunkelblaue Weste, Krawatte schief, müde Lider, freundlich. 07 Malerhut aus Zeitung, altes Hemd. 11 Schürze.
 - **mama**: wie in den Folgen 5 bis 11. **jule**: 10, zwei Zöpfe, feste Zahnspange (ab Montag, im Rückblick noch keine), Bleistift hinterm Ohr. **brandt**, **becker**: wie immer; Becker ist die Nachbarin hinter dem Zaun und fährt am Montag im Bus mit.
 - **muellmann**: orange Latzhose, Handschuhe, unverwüstlich gründlich. **amt**: grauer Anzug, Maßband, Klemmbrett, Dienstausweis. Klasse: 28 Kinder. **oma** nur am Telefon (Strickzeug im Bildausschnitt).

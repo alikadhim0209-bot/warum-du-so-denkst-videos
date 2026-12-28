@@ -856,5 +856,53 @@
   "dateien": [
    "teig_hart.mp3"
   ]
+ },
+ "wasserhahn": {
+  "art": "l",
+  "dateien": [
+   "wasserhahn.mp3"
+  ]
+ },
+ "brotdose": {
+  "art": "k",
+  "dateien": [
+   "brotdose.mp3"
+  ]
+ },
+ "klatsch": {
+  "art": "k",
+  "dateien": [
+   "klatsch.mp3"
+  ]
+ },
+ "tick": {
+  "art": "k",
+  "dateien": [
+   "tick.mp3"
+  ]
+ },
+ "schuh_gras": {
+  "art": "k",
+  "dateien": [
+   "schuh_gras.mp3"
+  ]
+ },
+ "schnueffeln": {
+  "art": "k",
+  "dateien": [
+   "schnueffeln.mp3"
+  ]
+ },
+ "gaehnen": {
+  "art": "k",
+  "dateien": [
+   "gaehnen.mp3"
+  ]
+ },
+ "r_grillen": {
+  "art": "l",
+  "dateien": [
+   "r_grillen.mp3"
+  ]
  }
 }
