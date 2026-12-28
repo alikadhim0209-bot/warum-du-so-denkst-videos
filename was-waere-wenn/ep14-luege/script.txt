@@ -57,7 +57,7 @@ N: Und es ist noch nicht mal elf. [p0.3]
 JULE: Forscher haben Leute mal alles aufschreiben lassen. Normal sind eine oder zwei am Tag.
 BECKER: Dann ist er es nicht. Der wär schon weg. [p0.6]
 N: Hinter der Kirche wird der Himmel dunkelblau. [p0.4]
-N: So ein Gewitter saugt Luft nach oben. Einmal hat es eine Gleitschirmfliegerin mitgenommen. Bis auf fast zehntausend Meter. Sie hat es überlebt. Aber sie hatte einen Schirm. [p0.8]
+N: So ein Gewitter saugt Luft nach oben. Einmal hat es eine Gleitschirmfliegerin mitgenommen. Bis auf ungefähr zehntausend Meter. Sie hat es überlebt. Aber sie hatte einen Schirm. [p0.8]
 
 ## 06 megafon
 N: Die Feuerwehr fährt die Leiter aus. Dreißig Meter. Es fehlen sechshundertsiebzig. [p0.5]

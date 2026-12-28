@@ -21,8 +21,8 @@ Jede Lüge hebt hundert Meter hoch, jede Wahrheit lässt wieder sinken, und unte
 - Drinnen endet es an der Decke. Kleidung und alles in der Hand kommt mit. Man sinkt langsam, nie ein Sturz.
 - Der Aufwind im Gewitter hebt zusätzlich, ganz ohne Lüge (800, 900).
 - Wolkenunterkante 700 m, um 11:40 Uhr auf 600 m gesunken.
-- **Fakt 1:** Tagebuch-Studie, im Schnitt eine Lüge am Tag (Leute aus der Stadt), zwei (Studierende). DePaulo u. a., „Lying in everyday life“, Journal of Personality and Social Psychology 70 (5), 1996, S. 979–995.
-- **Fakt 2:** Gleitschirmfliegerin in Australien, Februar 2007, vom Gewitter auf 9.946 m gezogen, überlebt. **Vor der Aufnahme an einer Quelle prüfen.** Kein Name im Film.
+- **Fakt 1:** Tagebuch-Studie, im Schnitt eine Lüge am Tag (Leute aus der Stadt), zwei (Studierende). DePaulo u. a., „Lying in everyday life“, Journal of Personality and Social Psychology 70 (5), 1996, S. 979–995 (geprüft 28.12.: 1,96 und 0,97 am Tag).
+- **Fakt 2:** Gleitschirmfliegerin in Australien, Februar 2007, vom Gewitter auf rund 10.000 m gezogen, überlebt (Quellen nennen 9.946 m und 10.054 m; geprüft 28.12. an ABC News, NBC News). Im selben Gewitter starb ein anderer Flieger, darum kein Witz über den Vorfall und kein Name im Film.
 
 ## Logik
 - Es zählt nur, was man selbst für falsch hält. Eine Wahrheit nimmt genau die Lüge zurück, um die es geht.
