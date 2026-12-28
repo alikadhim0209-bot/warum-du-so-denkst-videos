@@ -141,3 +141,14 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 
 91. **Teile lückenlos nachweisen** (28.12., Klassentreffen: 7 Sekunden mit dem leeren Stuhl fehlten zwischen Teil 2 und 3). Bei jedem langen Film Ende von Teil n und Anfang von Teil n+1 nebeneinander gegen den ganzen Film ansehen. Kein Bild und kein Satz fehlt.
 92. **Haut sieht echt aus** (Ali über die Zentrale, 28.12.: „dass sie bitte die Hautfarben ein bisschen verbessern? Weil die Hautfarben sehen komisch aus.“). Warm und lebendig, nicht grau, nicht orange, nicht wie Plastik. Wangen, Nase, Ohren und Finger nur leicht rötlicher, weicher Übergang, keine harten Flecken. Gesicht, Hals und Hände derselben Figur haben denselben Ton. Verschiedene Hauttöne, jeder natürlich. Warmes Lampenlicht macht Haut nicht orange, blaues Nachtlicht nicht grau (Wesen, Tote und geschminkte Figuren ausgenommen). Vor dem Rechnen je Figur ein Probebild mit Gesicht und Hand bei Tag und bei Nacht ansehen.
+
+**Mama-Film, zweite Durchsicht (Ali, 28.12.; alle Worte in `pruefung/mama-ali-2.md`):**
+
+93. **Fünf normale Finger, Nägel fest auf der Kuppe.** Anzahl und Länge der Finger an jeder nahen Hand zählen und vergleichen. Kein Finger fehlt, weil er verdeckt oder versunken ist. Nägel liegen auf, klappen nie herunter und stecken in nichts.
+94. **Handy: ein Verlauf, jede Eingabe gezeigt** („nicht einfach switchen“). Chats laufen in einem Verlauf weiter, Neues kommt unten dazu. Anrufe ganz zeigen: Handy an, Telefon antippen, Ziffern eingeben, anrufen, aber zügig.
+95. **Flucht ist schnell, Türgeräusche sitzen auf dem Bild.** Wer Angst hat, rennt, reißt auf, schlägt zu. Zufallen und Schlüsseldrehen haben je ein eigenes Geräusch, genau auf dem Bild.
+96. **Kein Schnitt statt Bewegung** („so komische Cuts ungern“). Verwandlung, Pistole ziehen, Springen, Landen, Aufheben und Herausziehen laufen durch, man sieht Anfang, Mitte und Ende.
+97. **Pistole wie ein Profi.** Schusshand am Griff, Finger am Abzug, die zweite Hand stützt darunter. Erst ziehen, dann zielen, dann schießen. Beim Übergeben am Lauf, Griff nach vorn. Kein Arm knickt falsch.
+98. **Auto: richtig aussteigen, richtiger Griff.** Griff ziehen, Tür auf, Bein raus, aufstehen, Tür zu, in Eile schnell. Niemand geht durch Tür, Sitz oder Dach. Innen und außen echte Türgriffe.
+99. **Opfer wehren sich und haben Angst.** Wer gepackt wird, schreit, strampelt, hält sich fest, auch wenn man es nur im Spiegel sieht. Wen das Monster greift, mit dem tut es etwas. Jede Wunde hat vorher einen sichtbaren Schlag, Blut bleibt am Boden (bei Kindern nicht drastisch).
+100. **Monster gehen durch nichts, auch nicht durch sich selbst.** Mund, Hals und Hände nie durch eigenen Körper, Beine oder Kleidung. Sie kommen durch die Türöffnung, nicht durch die Wand daneben, klettern außen an Trägern. Absperrungen umgeht man. Brennende rennen schnell mit einem Ziel.
