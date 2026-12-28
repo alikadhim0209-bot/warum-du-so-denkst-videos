@@ -3,6 +3,7 @@
 // Oma steht die ganze Zeit mit den Fussspitzen VOR der ersten Stufe (y -.3). Erst in 09 geht der Fuss darueber.
 module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P } = T, V = 'e16_haus_v', K = G.K, Z = G.Z, fv = n => ({ fahrt: V + '_g_' + n }), fk = G.fk;
+  const TUCH = ['#ecc59c', '#e8bd96'];
   const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const RAHMEN = [.43, .02, 1.05], OMA0 = [.0, -.32, 0], still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] };
   const oben = k => G.platte(k, .3, 'oben');
@@ -26,7 +27,15 @@ module.exports = (S0, T) => {
   // 5a Zehn Stufen, zehn Jahre: Becker von vorn, die Braue sinkt mit jeder Stufe, das Haar wird rot, der Schritt leicht · Toene abwaerts, Kreidezahlen
   S(5, K, fk('runter'), k => { k.weg(G.vorher(.12, .188)); k.hand(2.4); G.platte(k); const tk = .188; H.stufe(k, 'becker', { lauf: G.lauf(.12, tk, 0, -10), emo: [[0, 'determined'], [tk * 4, 'neutral'], [tk * 8, 'smile']], look: [[0, 0, .3], [tk * 8, .3, -.1]], stil: 'geht', arms: [[0, 'walk']] }); });
   // 5b Unten: sie sieht sich freundlich um, nach links; rechts unter dem Tischtuch schaut ein gelber Zipfel und eine kleine Hand heraus, zieht sich zurueck · "piept": Kopf faehrt zur Waschmaschine, ihre Lampe blinkt
-  S([5, 'Du'], K, fk('tisch'), k => { k.weg([0, .8, 'lin']); k.hand(2); G.platte(k); const p = k.w('piept') - .05; for (const q of [0, .28, .56]) k.sfx('waschmaschine_piept', p + q, .7); H.baby(k, { welt: [[0, -1.0, 3.62, Z], [k.d, -.84, 3.72, Z, 'lin']], blick: 62, emo: [[0, 'happy'], [1.4, 'laugh']], look: [0, -.6] });
+  S([5, 'Du'], K, fk('tisch'), k => { k.weg([0, .8, 'lin']); k.hand(2); G.platte(k); const p = k.w('piept') - .05; for (const q of [0, .28, .56]) k.sfx('waschmaschine_piept', p + q, .7); 
+    // unter dem Tisch: das Tuch liegt wie eine Haube auf dem Baby, nur Gesicht und Haende schauen heraus
+    { const m = k.p3(-.83, 4.1, Z), q = m.ppm, BI = .3, HO = .47, X = (x, y) => [m.x + x * q, m.y + y * q], at = .008 * Math.sin(k.wt * 5), bogen = (c, b, o, u) => { c.moveTo(...X(-b, u)); c.bezierCurveTo(...X(-b * 1.02, -o * .62), ...X(-b * .62, -o + at), ...X(0, -o + at)); c.bezierCurveTo(...X(b * .62, -o + at), ...X(b * 1.02, -o * .6), ...X(b, u - .015)); };
+      k.draw(c => { c.beginPath(); bogen(c, BI, HO, .05); c.closePath(); c.fillStyle = '#3d2420'; c.fill(); });
+      H.baby(k, { welt: [-.8, 4.1, Z], blick: 40, pose: 'haelt', tiefe: -.5, s: .92, emo: [[0, 'happy'], [1.4, 'laugh']], look: [0, -.4] });
+      k.draw(c => { const g = c.createLinearGradient(...X(-.5, 0), ...X(.5, 0)); g.addColorStop(0, TUCH[0]); g.addColorStop(1, TUCH[1]); c.save(); c.beginPath(); bogen(c, .43, .72, .06); c.lineTo(...X(BI, .05)); // Haube: aussen in Tuchfarbe, innen frei
+        c.bezierCurveTo(...X(BI * 1.02, -HO * .6), ...X(BI * .62, -HO + at), ...X(0, -HO + at)); c.bezierCurveTo(...X(-BI * .62, -HO + at), ...X(-BI * 1.02, -HO * .62), ...X(-BI, .055)); c.closePath(); c.shadowColor = TUCH[1]; c.shadowBlur = .05 * q; c.fillStyle = g; c.fill(); c.restore(); c.lineCap = 'round';
+        c.beginPath(); bogen(c, BI, HO, .055); c.strokeStyle = '#2a1a4a'; c.lineWidth = .013 * q; c.stroke(); c.beginPath(); bogen(c, BI + .018, HO + .022, .055); c.strokeStyle = 'rgba(160,110,60,.55)'; c.lineWidth = .008 * q; c.stroke();
+        for (const [x, y, u, v] of [[-.32, -.2, -.39, -.4], [-.2, -.47, -.27, -.64], [.02, -.52, .03, -.7], [.21, -.46, .29, -.62], [.33, -.18, .4, -.36]]) { c.beginPath(); c.moveTo(...X(x, y)); c.quadraticCurveTo(...X((x + u) / 2 - .02, (y + v) / 2), ...X(u, v)); c.strokeStyle = 'rgba(150,100,60,.35)'; c.lineWidth = .014 * q; c.stroke(); } }); }
     A(k, 'becker51', [.55, 2.95, Z], { blick: [[0, 95], [.8, 38], [1.4, 38], [p - .1, 62], [p + .3, 2]], emo: [[0, 'smile'], [p + .1, 'surprised'], [p + .5, 'happy']], arms: still, look: [[0, 0, -.1], [p, .8, 0]] }); });
   // 6 Becker nimmt den Korb auf die Huefte, sehr zufrieden, Kinn hoch · hinter ihr krabbelt das T-Shirt von links nach rechts vorbei · Waesche dampft · 0,5 s stehen
   S(6, K, fk('masch'), k => { k.weg([0, .7, 'lin']); k.hand(2); G.platte(k); H.baby(k, { welt: [[0, 1.45, 2.5, Z], [k.d, .62, 2.62, Z, 'lin']], blick: 175, emo: 'happy' }); k.sfx('krabbeln', .3, .3, { dauer: 1.8 });
