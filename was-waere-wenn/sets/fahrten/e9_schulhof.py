@@ -41,5 +41,5 @@ if not FRUEH:   # Teil A, Kapitel 01
 if not FRUEH:   # Folge 14, Kapitel 01: DU (-1.9, .6) wirft das kleine Brot in die Tonne (-.9, .6)
     F9(_S, 't_b14tonne', (-.6, -2.5, 1.45), (-1.3, .7, .95), 29, .3, 0, [P(DU, -1.9, .6)])
 if not FRUEH:   # Folge 14, Kapitel 02 (Teil B): Bank schraeg von vorn, JULE links (1.1, .95), DU rechts (1.1, .15), beide sitzen und schauen nach -x
-    F9('e9_schulhof', 't_b_bank', (-1.5, -1.45, 1.3), (1.05, .6, .82), 31, .7, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
-    F9('e9_schulhof', 't_b_banknah', (-.75, -.7, 1.15), (1.05, .62, .98), 33, .35, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
+    F9('e9_schulhof', 't_b_bank', (-1.8, -1.55, 1.3), (1.05, .62, .93), 31, .5, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
+    F9('e9_schulhof', 't_b_banknah', (-1.25, -.85, 1.2), (1.05, .62, 1.06), 33, .3, 0, [P(JULE, 1.1, .95, .45, 'sitz'), P(DU, 1.1, .15, .45, 'sitz')])
