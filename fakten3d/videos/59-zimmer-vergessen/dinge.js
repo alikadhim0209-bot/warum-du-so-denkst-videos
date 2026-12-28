@@ -3,6 +3,7 @@ import {T,V,lerp,clamp,stufe,zufall} from 'fakten3d';
 import * as W from 'welt';
 import {papierMat} from './leute.js';
 import {quat} from './spiel.js';
+import {ladeZeichen} from './zeichen.js';
 const {PI,sin,cos,abs}=Math;
 // setze(P,A,yaw): Punkt P, Achse A
 const mitSetze=g=>{g.setze=(P,A=V(0,1,0),yaw=0)=>{g.position.copy(P);g.quaternion.copy(quat(A,yaw))};return g};
@@ -27,7 +28,7 @@ export const SOCKENF=[['#d9573f'],['#2f5f8f','#f2ead8'],['#e0b03c'],['#3f7f6c','
 const MESS='gold:#b9914c',EICHE='holz:#b98450';
 const ladBau=W.requisit(B=>{const w=.43,t=.34,h=.155,m='holz:#d2a672';B.q(w+.03,h+.02,.020,EICHE,[0,-.01,t/2],null,{r:.005});B.rohr([[-.055,h*.5,t/2+.010],[-.050,h*.5,t/2+.036],[.050,h*.5,t/2+.036],[.055,h*.5,t/2+.010]],.0062,MESS,{seg:20,rund:10});B.q(w-.02,.010,t-.02,m,[0,0,0]);for(const s of [-1,1])B.q(.013,h-.012,t-.02,m,[s*(w/2-.006),0,0]);B.q(w-.02,h-.012,.012,m,[0,0,-t/2+.006]);
   for(let i=0;i<30;i++){const a=SOCKENF[(i*3)%8][0],x=-.16+.32*((i%5)+.5)/5+.03*(zufall(i,1)-.5),z=-.12+.24*(Math.floor(i/5)%3+.5)/3+.02*(zufall(i,2)-.5),y=.012+(i>14?.055:0)+.02*zufall(i,3);B.polster(.085,.060,.105,'stoff:'+(i%7===3?'#fbf6ea':a),[x,y,z],[.5*(zufall(i,4)-.5),zufall(i,5)*3,.5*(zufall(i,6)-.5)],{r:.028,bauch:.3,n:6})}});
-export const lade=b=>ladBau(b,{});
+export const lade=b=>{const g=ladBau(b,{});ladeZeichen(g);return g};
 // ---------- Versuch
 export const KLOTZF={rot:'#d8402f',blau:'#2f68c4',gelb:'#efb824'};
 export const klotz=(b,f,s=.052)=>mitSetze((()=>{const g=new T.Group();b.quader(s,s,s,b.mat(KLOTZF[f],{rau:.55}),[0,s/2,0],null,{r:.005,eltern:g});b.s.add(g);return g})());

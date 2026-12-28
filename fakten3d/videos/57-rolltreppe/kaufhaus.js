@@ -2,7 +2,7 @@
 import {T,V,lerp,clamp,zufall} from 'fakten3d';
 import * as W from 'welt';
 import {rolltreppe,XL,XR,ZO,HOCH} from './rolltreppe.js';
-import {menge} from './statist.js';
+import {menge} from './statist.js';import {marke} from '../../engine/marke.js';
 const PI=Math.PI,sin=Math.sin,cos=Math.cos;
 const CR='wand:#f1e6d4',WE='seide:#f6f2ea',ME='gold:#b8925a',HO='holz:#a9744a',ST='marmor:#efe7da';
 const F=['#c9574a','#3f7f86','#d9a640','#7d5a86','#5b8a5c','#cf7f8e','#46628c','#e7dcc6'];
@@ -24,6 +24,9 @@ function laden(B,w,art,oben){const h=oben?2.75:3.05,t=1.15;B.q(w,h,.05,'wand:'+[
   if(!oben){B.q(Math.min(1.2,w*.4),.75,.55,WE,[w*.2,.05,-.42],null,{r:.02});for(let i=0;i<3;i++)B.q(.24,.05+.02*i,.20,'karton:'+F[(i+art)%8],[w*.2-.3+i*.3,.80,-.42],[0,.2*i,0]);const x=-w*.24;B.zyl(.20,.06,WE,[x,.05,-.45],null,{seg:24});B.dreh([[.04,.06],[.05,.9],[.13,1.02],[.115,1.2],[.17,1.38],[.12,1.47],[.045,1.52],[.045,1.60]],'stoff:'+F[(art*3+2)%8],[x,.05,-.45],null,{seg:20});B.dreh([[.0,1.60],[.07,1.66],[.085,1.76],[.06,1.85],[0,1.88]],'matt:#efe9df',[x,.05,-.45],null,{seg:18});B.dreh([[.26,.62],[.20,.85],[.135,1.05]],'stoff:'+F[(art*3+2)%8],[x,.05,-.45],null,{seg:20})}}
 const saeule=(B,x,z,h=9.2)=>{B.kontakt(1.3,1.3,[x,0,z],0,.8);B.q(.74,.22,.74,'marmor:#8b7f73',[x,0,z],null,{r:.02});B.dreh([[.33,.22],[.34,.26],[.31,.32],[.285,.36],[.27,h-.4],[.29,h-.34],[.36,h-.2],[.36,h]],ST,[x,0,z],null,{seg:32});for(const y of [.36,3.55,4.75])B.dreh([[.288,y],[.300,y+.02],[.300,y+.06],[.288,y+.08]],ME,[x,0,z],null,{seg:32})};
 function gelaenderGlas(B,a,c){const dx=c[0]-a[0],dz=c[1]-a[1],l=Math.hypot(dx,dz),n=Math.max(1,Math.round(l/1.5));B.stab([a[0],HOCH+1.05,a[1]],[c[0],HOCH+1.05,c[1]],.028,ME,{seg:12});for(let i=0;i<=n;i++){const u=i/n;B.stab([a[0]+dx*u,HOCH,a[1]+dz*u],[a[0]+dx*u,HOCH+1.04,a[1]+dz*u],.014,ME,{seg:8})}B.in([(a[0]+c[0])/2,HOCH+.08,(a[1]+c[1])/2],Math.atan2(-dz,dx),1,()=>B.fl(l,.90,'scheibe:#dcecea',[0,.45,0]))}
+// Duftinsel mit Schild des Kaufhauses auf zwei Stangen (Regel 21), von beiden Seiten lesbar
+export const INSEL=[-.95,5.8],SCHILD={b:1.16,h:.60,y:2.06};
+function schildInsel(b,B){const [x,z]=INSEL,{b:w,h,y}=SCHILD;for(const s of [-1,1]){B.stab([x+s*.24,1.13,z],[x+s*.24,y-h/2,z],.012,ME,{seg:12});B.zyl(.035,.012,ME,[x+s*.24,1.148,z],null,{seg:18})}B.q(w+.05,h+.05,.026,ME,[x,y-h/2-.025,z],null,{r:.012});B.q(w,h,.034,'matt:#f4ecdc',[x,y-h/2,z],null,{r:.008});for(const r of [0,PI])marke('die-psyche',{breite:w*.955,stil:'druck',farbe:'#2c1434',pos:[x,y,z+(r?-1:1)*.0172],rot:[0,r,0],eltern:b.s})}
 export const UM={links:-5.0,rechts:5.0};
 export function kaufhaus(b,{licht={},treppen=true,leute=1,hinten=true,vorn=true,weg=[.0,.0],auslass=null,schatten=true}={}){
   b.umgebung('halle',{staerke:.60});b.look('klar',{farbtreu:.72,bloom:.22,saett:1.06,vignette:.22,schatten:[.004,.001,-.004],lichter:[.012,.005,-.008]});
@@ -41,6 +44,7 @@ export function kaufhaus(b,{licht={},treppen=true,leute=1,hinten=true,vorn=true,
   if(hinten){// Galerie hinten, Rückwand mit Läden
     B.q(12,.40,4.2,CR,[0,HOCH-.42,ZO-2.18],null,{r:.02});B.q(9.7,.05,.06,ME,[0,HOCH-.38,ZO-.02]);for(const x of [-3.9,3.9])gelaenderGlas(B,[x<0?-4.86:1.55,ZO-.06],[x<0?-1.55:4.86,ZO-.06]);for(let i=0;i<3;i++)B.in([-4.2+i*4.2,HOCH,ZO-3.6],0,1,()=>laden(B,3.9,i*3+1,1));for(let i=0;i<3;i++)B.in([-4.2+i*4.2,0,ZO-2.9],0,1,()=>laden(B,3.9,i*2+1,0));B.q(16,9.9,.3,CR,[0,0,ZO-5]);for(const x of [-2.1,2.1])saeule(B,x,ZO-1.2,HOCH-.4)}
   for(const s of [-1,1])B.q(3.6,.2,21,CR,[s*7.0,9.35,0]);
+  marke('die-psyche',{breite:.90,stil:'gemalt',farbe:'#efe4cf',pos:[-7.099,HOCH+3.012,-1.28],rot:[0,PI/2,0],eltern:b.s}); // Schriftzug auf der Ladenblende oben (Regel 21)
   // Glasdach: Himmel, Binder, Sprossen
   B.fl(11.4,21,'leucht:#cfe3ee',[0,9.75,0],[PI/2,0,0]);for(let i=0;i<8;i++){const z=-9.3+i*2.7;B.q(10.2,.16,.12,WE,[0,9.25,z],null,{r:.02});B.q(10.2,.06,.09,WE,[0,8.75,z],null,{r:.01});for(let k=0;k<8;k++)B.stab([-5+k*1.25,8.78,z],[-5+(k+.5)*1.25+(k%2?.6:0),9.27,z],.018,WE,{seg:6})}for(let k=0;k<9;k++)B.q(.05,.08,20,WE,[-5+k*1.25,9.36,0],null,{r:0});for(const s of [-1,1])B.q(.5,.6,20,CR,[s*5.2,9.0,0]);
   if(vorn){// Eingangsfront: Glas, Sprossen, Türen, draußen helle Straße
@@ -48,8 +52,8 @@ export function kaufhaus(b,{licht={},treppen=true,leute=1,hinten=true,vorn=true,
     for(let i=0;i<=8;i++)B.q(.09,9.3,.14,WE,[-5+i*1.25,0,10.1],null,{r:.01});for(const y of [2.6,4.2,6.4,8.4])B.q(10.2,.09,.14,WE,[0,y,10.1],null,{r:.01});B.fl(10,9.3,'scheibe:#e8f3f4',[0,4.65,10.1],[0,PI,0]);for(const x of [-.62,.62]){B.q(1.18,2.55,.05,'klarglas:#dfeeee',[x,.02,9.96]);B.q(.03,1.1,.05,ME,[x*.2,.7,9.90]);B.q(1.2,.12,.07,ME,[x,.0,9.95])}B.q(3.4,.02,1.6,'teppich:#6d5648',[0,0,8.9]);for(const s of [-1,1]){B.q(3.6,9.9,.3,CR,[s*6.8,0,10.1]);B.q(3.4,9.9,.3,CR,[s*8.3,0,11.5],[0,PI/2,0])}B.q(16,.5,.3,CR,[0,9.4,10.2])}
   // Pflanzkübel, Duftinsel, Hängelampen
   const pot=(x,z,s=1)=>W.topfpflanze(b,{pos:[x,0,z],s});for(const [x,z] of [[-4.0,2.6],[4.1,-.6],[4.0,5.4],[-4.1,7.0]]){if(auslass&&auslass(x,z))continue;B.kontakt(.8,.8,[x,0,z],0,.8);B.dreh([[.20,0],[.27,.30],[.30,.52],[.27,.54],[.25,.48],[0,.47]],'matt:#d9cdb8',[x,0,z],null,{seg:28});for(let i=0;i<34;i++){const a=i*2.4,q=.05+.10*zufall(i,1),L=.55+.75*zufall(i,2),n=.18+.55*zufall(i,3);B.rohr([[x+cos(a)*q,.45,z+sin(a)*q],[x+cos(a)*(q+n*.35),.45+L*.7,z+sin(a)*(q+n*.35)],[x+cos(a)*(q+n),.45+L,z+sin(a)*(q+n)]],u=>.004+.024*Math.sin(PI*clamp(u*1.0+.02)),'seide:'+['#4f7d47','#5f9150','#3f6b3e'][i%3],{seg:7,rund:4})}}
-  for(const [x,z] of [[-2.6,6.6],[2.6,7.4]]){if(auslass&&auslass(x,z))continue;B.kontakt(1.6,1.6,[x,0,z]);B.zyl(.55,.86,WE,[x,0,z],null,{seg:32});B.zyl(.62,.05,'marmor:#b89a86',[x,.86,z],null,{seg:36});B.zyl(.30,.24,WE,[x,.91,z],null,{seg:28});for(let r=0;r<2;r++)for(let i=0;i<(r?8:16);i++){const a=i/(r?8:16)*2*PI,q=r?.20:.46;B.zyl(.028,.10+.05*(i%3),'glatt:'+F[(i*3+r)%8],[x+cos(a)*q,r?1.15:.91,z+sin(a)*q],null,{seg:10});B.zyl(.012,.035,ME,[x+cos(a)*q,(r?1.15:.91)+.10+.05*(i%3),z+sin(a)*q],null,{seg:8})}}
+  for(const [x,z] of [INSEL,[2.6,7.4]]){if(auslass&&auslass(x,z))continue;B.kontakt(1.6,1.6,[x,0,z]);B.zyl(.55,.86,WE,[x,0,z],null,{seg:32});B.zyl(.62,.05,'marmor:#b89a86',[x,.86,z],null,{seg:36});B.zyl(.30,.24,WE,[x,.91,z],null,{seg:28});for(let r=0;r<2;r++)for(let i=0;i<(r?8:16);i++){const a=i/(r?8:16)*2*PI,q=r?.20:.46;B.zyl(.028,.10+.05*(i%3),'glatt:'+F[(i*3+r)%8],[x+cos(a)*q,r?1.15:.91,z+sin(a)*q],null,{seg:10});B.zyl(.012,.035,ME,[x+cos(a)*q,(r?1.15:.91)+.10+.05*(i%3),z+sin(a)*q],null,{seg:8})}}
   for(let i=0;i<7;i++){const x=[-2.6,0,2.6,-1.4,1.5,-3,3][i],z=[6,4.2,6.6,8.2,1.9,2.6,3.4][i],y=6.6+1.2*zufall(i,5);B.stab([x,y+.3,z],[x,9.2,z],.006,ME,{seg:6});B.kug(.30,'schirm:#ffe7c4',[x,y,z],{seg:28,ringe:16});B.dreh([[.10,.27],[.06,.33],[.012,.36]],ME,[x,y,z],null,{seg:16})}
-  const g=B.ende();b.add(g);g.traverse(o=>{if(o.isMesh)o.castShadow=false});W.vorlauf(b.r,g);
+  schildInsel(b,B);const g=B.ende();b.add(g);g.traverse(o=>{if(o.isMesh)o.castShadow=false});W.vorlauf(b.r,g);
   const r={};if(treppen){r.L=rolltreppe(b,{x:XL,weg0:weg[0],led:'#e04a34'});r.R=rolltreppe(b,{x:XR,weg0:weg[1],led:'#49b85a'})}
   if(leute)r.menge=menge(b,leute===1?null:leute);return r}

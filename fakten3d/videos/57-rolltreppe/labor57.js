@@ -1,6 +1,6 @@
 // Der Versuch: kühle Wände, warmes Licht auf den Menschen. Eine Platte fährt auf Schienen nach -z. Trittfläche liegt bei y=0, der Boden bei y=-.17
 import {T,V,kf,lerp,clamp,stufe,zufall,malTex} from 'fakten3d';
-import * as W from 'welt';import {geist} from '../09-kitzeln/teile.js';
+import * as W from 'welt';import {marke} from '../../engine/marke.js';import {geist} from '../09-kitzeln/teile.js';
 export const BODEN=-.17,PL=.86,PB=.80;const PI=Math.PI,sin=Math.sin,cos=Math.cos;
 export function labor(b,{licht={}}={}){b.umgebung('labor',{staerke:.46});b.look('kalt',{farbtreu:.74,bloom:.16,saett:1.08,schatten:[-.004,.001,.010],lichter:[.012,.004,-.006],kontrast:1.0,vignette:.28});
   b.licht({sonne:[-2.6,4.6,-2.2],farbe:'#fff2e2',staerke:2.3,umgebung:.50,weite:2.8,ziel:[0,.7,0],weich:9,kante:.5,kantenfarbe:'#cfe2ff',...licht});b.aufheller(.58,'#ffdcc2');
@@ -13,6 +13,8 @@ export function labor(b,{licht={}}={}){b.umgebung('labor',{staerke:.46});b.look(
   for(const s of [-1,1]){B.in([0,H,s*4.48],s>0?PI:0,1,()=>{B.q(1.0,2.1,.05,'matt:#e2e8ec',[1.4,0,0]);B.q(.10,.02,.06,ME,[1.02,1.02,.05]);B.q(1.6,1.0,.04,'matt:#f4f7f8',[-.8,1.2,0],null,{r:.01});B.rohr([[-1.4,1.5,.03],[-1.0,1.9,.03],[-.6,1.6,.03],[-.2,2.0,.03]],.012,'matt:#d06a4a',{seg:16,rund:5});B.q(1.64,.03,.07,ME,[-.8,1.18,.02])})}
   for(const x of [-1.2,1.2])for(const z of [-2.4,.4,3.0]){B.q(.30,.05,1.3,WE,[x,3.05,z]);B.q(.26,.01,1.24,'leucht:#f4fbff',[x,3.04,z])}
   B.q(12,.1,12,'wand:#dfe8ee',[0,3.36,0]);
+  // Laborschild über der Lochwand (Regel 21)
+  {const z=-.62,y=2.37,w=.90,h=.46;B.in([3.2,y-h/2,z],-PI/2,1,()=>{B.q(w+.03,h+.03,.018,'chrom:#c6cdd2',[0,-.015,.008],null,{r:.008});B.q(w,h,.024,'matt:#f1f5f6',[0,0,.010],null,{r:.006})});marke('die-psyche',{breite:w*.92,stil:'druck',farbe:'#1f3f5c',pos:[3.2-.0225,y,z],rot:[0,-PI/2,0],eltern:b.s})}
   // Schienen und Schwellen
   for(const x of [-.30,.30]){B.q(.035,.05,4.6,ME,[x,H,-1.55],null,{r:.004});B.q(.07,.008,4.6,'metall:#7e878d',[x,H,-1.55])}for(let i=0;i<9;i++)B.q(.86,.012,.09,'metall:#6d767c',[0,H,.45-i*.5]);for(const z of [.72,-3.8])B.q(.8,.13,.06,'lack:#d9a227',[0,H,z],null,{r:.01});
   const g=B.ende();b.add(g);g.traverse(o=>{if(o.isMesh)o.castShadow=false});W.vorlauf(b.r,g);

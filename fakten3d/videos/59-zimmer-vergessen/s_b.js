@@ -7,11 +7,11 @@ export const besenTasche=(m,be)=>{const P=m._zettel.getWorldPosition(V()),q=m._z
 // Kaktus im linken Arm: Topf ruht auf Unterarm und Hand. P = Bodenmitte
 export const kaktusArm=(m,ka,P,{n='l',neig=[0,1,0]}={})=>{const s=n==='l'?1:-1,A=m._r_(...neig).normalize();ka.setze(P,A,.4);umfass(m,n,P.clone().addScaledVector(A,.045),{achse:A,flaeche:m._r_(-s*.55,0,-.85),ellbogen:m._r_(s*.7,-.85,-.15)},{r:.054,f:.40,dau:.32,A:.075,d:.010})};
 const s7=S('ringe',6,b=>{const t3=b.zeit(7,'Ringe',2)||0,wo=b.worte(7).slice(0,3),tR=18.60-16.69;licht(b,{sonne:[1.8,4.8,3.2],ziel:[-1.4,.9,1.2],weite:2.4,st:1.9,umg:.50,auf:.26});wohnung(b,{kueche:1,kLinks:true});krug(b);const n=L.nele(b),r=D.schachtel(b),RP=V(-.985,1.30,1.13);
-  return t=>{steh(n,-1.44,1.20,PI/2,t,{beugen:.03+.05*s1(t,1.2,1.7),neigen:.02*sin(t*1.3)});haengt(n,'r');const zu=s1(t,1.15,tR),he=s1(t,tR+.12,tR+.62);const P=mix(RP,n._p(.05,1.375,.29),he).add(V(0,.05*sin(PI*he),0));
+  return t=>{steh(n,-1.44,1.245,PI/2,t,{beugen:.03+.05*s1(t,1.2,1.7),neigen:.02*sin(t*1.3)});haengt(n,'r');const zu=s1(t,1.15,tR),he=s1(t,tR+.12,tR+.62);const P=mix(RP,n._p(.05,1.375,.29),he).add(V(0,.05*sin(PI*he),0));
     const yaw=lerp(-PI/2,PI/2+PI,he);r.setze(P,V(0,1,0),PI*1.5);r.auf(0);
-    const halt=()=>umfass(n,'l',P.clone().add(V(0,.030,0)),{achse:V(0,1,0),flaeche:n._r_(-.80,-.05,lerp(.10,.55,he)),ellbogen:n._r_(.6,-.85,-.2)},{r:.034,f:.42,dau:.42,A:.080,d:.008});armMisch(n,'l',()=>frei(n,'l',[.12,1.30,.17],[-.45,.85,.25],[-.2,-.1,-1],[.7,-.8,.1],.45,{zei:.25}),halt,zu);
+    const halt=()=>umfass(n,'l',P.clone().add(V(0,.030,0)),{achse:V(0,1,0),flaeche:n._r_(-.80,-.05,lerp(.10,.55,he)),ellbogen:n._r_(.6,-.85,-.2)},{r:.034,f:.42,dau:.42,A:.080,d:.008});armMisch(n,'l',()=>frei(n,'l',[.21,1.24,.17],[-.35,.85,.35],[-.2,-.1,-1],[.7,-.8,.1],.45,{zei:.25}),halt,zu);
     n.schauFolge(t,[[0,V(-.95,1.68,1.5),.7],[.55,V(-.95,1.45,1.42),.7,.2],[1.0,RP.clone().add(V(0,.03,0)),.45,.25],[tR+.35,n._p(.05,1.40,.30),.40,.25]]);n.mimikFolge(t,[[0,'konz59',1],[tR+.15,'ruhig59',1.15,.3]]);n.reden(t,{worte:wo,staerke:.75});
-    kamBahn(b,t,[[0,[-.30,1.52,1.21],[-1.44,1.475,1.19],36],[b.dauer,[-.36,1.53,1.21],[-1.44,1.475,1.19],36]]);b.fokus(n.kopf,{blende:.55})}});
+    kamBahn(b,t,[[0,[-.30,1.52,1.21],[-1.44,1.475,1.20],36],[b.dauer,[-.36,1.53,1.21],[-1.44,1.475,1.20],36]]);b.fokus(n.kopf,{blende:.55})}});
 const s8=S('spinnt',7,b=>{licht(b,LKUECHE);wohnung(b,{flur:1,kueche:1,flurRechts:true});const m=L.theo(b),n=L.nele(b),be=D.besen(b),r=D.schachtel(b),ka=D.kaktus(b);krug(b,{leer:true});ka.setze(V(-2.52,.922,-.52),V(0,1,0),.6);
   ohneBeine(b,m);return t=>{steh(n,-1.12,.46,-PI*.56,t,{});haengt(n,'r');haeltSchachtel(n,r,n._p(.05,1.12,.30));n.schau(n._p(.05,1.14,.3),.8);n.mimik('ruhig59',1.1,{t});n.reden(t,{staerke:.35});
     steh(m,-2.10,-.02,-PI/2,t*1.3,{beugen:.03,neigen:-.06*s1(t,.1,.6),drehen:-.05,kopf:[0,-.10,-.10*s1(t,.2,.6)]});m._band.setze(t,{schwung:.1*sin(t*4)});haengt(m,'l');
@@ -38,10 +38,10 @@ const s11a=S('hupt-wieder',11,b=>{const th=b.zeit(11,'hupt');licht(b,{...LTUER,z
 const s11b=S('tuer-schuld',12,b=>{licht(b,LTUER);wohnung(b,{schlaf:1,flur:1,sKommode:1});const d=tuer(b),m=L.theo(b),be=D.besen(b),ka=D.kaktus(b);ka.setze(KP,V(0,1,0),PI/2+.4);
   ohneBeine(b,m);return t=>{d.an(.16);const nah=s1(t,.20,.85);verdacht(m,d,t,nah,s1(t,.70,1.12));m._band.setze(t,{schwung:.15*sin(t*5)});besenTasche(m,be);
     const M=d.G.localToWorld(V(-.30,1.75,.03)),U=d.G.localToWorld(V(-.50,1.15,.03));m.schauFolge(t,[[0,M,.6],[.50,U,.6,.3],[.98,V(.62,1.52,-.6),.80,.25]]);m.mimikFolge(t,[[0,'verdutzt59',1],[.25,'misstraut59',1.25,.25]]);
-    kamBahn(b,t,[[0,[.50,1.36,-.10],[-.22,1.44,-2.1],34],[b.dauer,[.44,1.38,-.16],[-.23,1.46,-2.1],33]]);b.fokus(m.kopf,{blende:.25})}},'Ist');
+    kamBahn(b,t,[[0,[.26,1.37,-.02],[-.13,1.46,-2.1],37],[b.dauer,[.22,1.39,-.08],[-.14,1.48,-2.1],36]]);b.fokus(m.kopf,{blende:.25})}},'Ist');
 // Theo dicht an der angelehnten Tür, linke Hand an der Klinke
 export const verdacht=(m,d,t,nah,gu)=>{steh(m,-.50,-1.98-.05*nah,PI-1.05,t*1.3,{beugen:.05+.12*nah,neigen:.03*sin(t*1.8)+.08*nah,tief:.02+.02*nah});haengt(m,'r');d.G.updateMatrixWorld(true);const K=d.G.localToWorld(V(...KLINKE).add(V(.02,0,0)));
-  armMisch(m,'l',()=>frei(m,'l',[.22,1.16,.24],[-.1,.35,.9],[-.6,-.7,.1],[.8,-.6,-.2],.4),()=>flach(m,'l',K.clone().add(V(0,.010,0)),{finger:V(.10,-.12,-.98),flaeche:V(0,-1,.1),ellbogen:V(-.8,-.6,.3)},.55,{dau:.5}),gu)};
+  armMisch(m,'l',()=>frei(m,'l',[.22,1.16,.24],[-.1,.35,.9],[-.6,-.7,.1],[.8,-.6,-.2],.4),()=>flach(m,'l',K.clone().add(V(0,.012,0)).addScaledVector(V(0,0,1).transformDirection(d.G.matrixWorld),.030),{finger:V(.10,.10,-.98),flaeche:V(0,-1,-.1),ellbogen:V(-.8,-.6,.3)},.85,{dau:.5}),gu)};
 // ---------- Erster Versuch
 export const traegt=(m,k,P,{t=0,neig=0}={})=>{k.setze(P,V(0,1,0),m.rotation.y);for(const [n,s] of [['l',1],['r',-1]]){const Z=P.clone().add(m._r_(s*.100,.040,.0));flach(m,n,Z,{finger:m._r_(-s*.10,-.22,1),flaeche:m._r_(-s,.10,0),ellbogen:m._r_(s*.7,-.8,-.2)},.18,{dau:.15,spreiz:.1},.080,.018)}};
 const s12=S('forscher',13,b=>{const tl=b.zeit(13,'Leute'),ts=b.zeit(13,'Sachen'),th=b.zeit(13,'herumtragen');labor(b,{ziel:[XA,.9,-4.8],weite:1.8});const m=L.probandin(b),k=D.pappe(b),kl=D.klotz(b,'rot');const kb=[D.klotz(b,'blau'),D.klotz(b,'gelb')];kb[0].setze(V(XA-.30,.752,-5.0),V(0,1,0),.4);kb[1].setze(V(XA+.32,.752,-5.12),V(0,1,0),-.5);const TP=V(XA,.752,-5.13);
@@ -65,5 +65,5 @@ const s13=S('mit-tuer',14,b=>{const cut=b.zeit(15,'Gleich')-.06,tw=b.zeit(14,'ve
 const s14=S('zurueck',17,b=>{labor(b,{hinten:true,ziel:[XA,.9,-2.6],weite:2.6,sonne:[2.6,4.4,-3.6]});const m=L.probandin(b),k=D.pappe(b),tn=b.zeit(17,'auch');
   return t=>{const s=1.9+1.35*t-(t>.75?.0:0),z=Math.max(-3.25,ZIEL-.3-s+0),da=s1(t,.55,.85);m.position.set(XA,0,z);m.rotation.set(0,PI,0);m.updateMatrixWorld(true);if(z>-3.25)m.gehen(m.gehPhase(s,{laenge:.66}),{laenge:.66});else m.stehen(t,{});m.updateMatrixWorld(true);const zu=s1(t,tn-.18,tn+.10)*(1-.35*s1(t,tn+.45,tn+.8));
     for(const n of ['l','r'])m.k['sb_'+n].position.y+=.0;traegt(m,k,m._p(0,1.00+.05*zu,.32));m.k.kopf.rotation.z+=.14*zu;m.schauFolge(t,[[0,V(XA,1.5,-6),.7],[.6,k.position.clone().add(V(0,.1,0)),.75,.25],[tn-.1,V(XA-.2,1.7,-6.2),.8,.2]]);m.k.kopf.rotation.z+=.13*zu;m.k.kopf.rotation.y+=.22*sin((t-tn)*12)*zu;m.updateMatrixWorld(true);m.mimikFolge(t,[[0,'konz59',1],[tn-.2,'ratlos59',1.4,.2]],{kopf:false});
-    kamBahn(b,t,[[0,[XA+.32,1.58,-5.35],[XA,1.25,-2.6],37],[b.dauer,[XA+.22,1.58,-5.0],[XA,1.36,-3.2],36]]);b.fokus(m.kopf,{blende:.35})}});
+    kamBahn(b,t,[[0,[XA+.32,1.58,-5.35],[XA,1.23,-2.6],37],[b.dauer,[XA+.22,1.58,-5.0],[XA,1.33,-3.2],36]]);b.fokus(m.kopf,{blende:.35})}});
 export const szenenB=[s7,s8,s9a,s9b,s10,s11a,s11b,s12,s13,s14];

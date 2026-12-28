@@ -1,5 +1,6 @@
 // Szenen 1 bis 6: Schublade, Suche, Hupe, Nele, Küche, Schneebesen
 import {T,V,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,armMisch,misch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,mix,haut,achsen,kopfVon,hook,L,D,WO,W,wohnung,licht,tuer,S,faust,steh,renn,huefte,knapp,ohneBeine,fing,haengt,LSCHLAF,LFLUR,LKUECHE,strecken} from './ort.js';
+import {autoZeichen} from './zeichen.js';
 // ---------- Schublade: gemeinsame Uhr z, z=0 ist das erste Bild des Films. S1: z=t, letzte Szene: z=t-dauer
 // Ruck nach oben bei z=0, zweites Schütteln bei .80
 const RUCK=[-.10,.86],hub=z=>{let y=0;for(const r of RUCK){const a=z-r;if(a>-.22&&a<.5)y+=a<0?-.05*s1(a,-.22,-.05)*(1-s1(a,-.05,0))+.0:.11*sin(PI*clamp(a/.34))*(1-.3*clamp(a/.34))}return y};
@@ -43,6 +44,7 @@ const s3=S('hupe',1,b=>{const cut=b.zeit(1,'hupt')+.14,T0=b.zeit(1,'hupt')-.02;l
   const bl=new T.Group();b.s.add(bl);bl.position.set(30,0,0);const FB=['#f6b8a4','#fff3e2','#f3cf73','#f08f86','#ffffff'];const ray=new T.Raycaster();au.updateMatrixWorld(true);const hoch=(x,z)=>{ray.set(V(30+x,4,z),V(0,-1,0));const q=ray.intersectObject(au,true)[0];return q?q.point.y:.9};
   const VZ=-1.42;for(let i=0;i<30;i++){const a=i/30*2*PI,x=.0+.40*Math.pow(sin(a),3),z=VZ+.026*(13*cos(a)-5*cos(2*a)-2*cos(3*a)-cos(4*a));for(let k=0;k<2;k++){const X=x+.05*(zufall(i,k+50)-.5),Z=z+.05*(zufall(i,k+53)-.5);const q=b.kugel(.050+.014*zufall(i,k),b.mat(FB[(i+k*2)%5],{rau:.95}),[X,hoch(X,Z)+.02,Z],bl);q.scale.y=.75}}
   const ba=b.mat('#fffaf0',{rau:.7});for(const u of [-1,1])for(const k of [0,1]){const q=b.kugel(.055,b.mat(FB[(u+k*2+5)%5],{rau:.95}),[u*(.50+.06*k),hoch(u*.5,-1.0-k*.12)+.02,-1.0-k*.12],bl);q.scale.y=.75}
+  bl.updateMatrixWorld(true);bl.attach(autoZeichen(b,au,hoch));
   return t=>{const hup=a=>a>0?exp(-a*7)*sin(a*34):0;if(t<cut){au.visible=false;b.sonne&&0;const x=t;steh(m,.20,-5.98,PI,t*1.4,{beugen:.12+.05*s1(x,.3,.5),drehen:.0,kopf:[-.05,0,.02]});m._band.setze(t,{schwung:.25*sin(t*6)});for(const [n,s] of [['l',1],['r',-1]])flach(m,n,V(.20-s*.21,.955,-6.33),{finger:V(s*.12,-.10,-1),flaeche:V(0,-1,-.1),ellbogen:m._r_(s*.8,-.3,-.6)},.18,{dau:.2});
       m.schauFolge(t,[[0,V(-.4,1.6,-9),.6],[T0+.04,V(.75,.1,-9),.7,.14]]);m.mimikFolge(t,[[0,'sucht59',1.2],[T0+.05,'huch59',1.2,.10]]);b.kamera([.24,1.52,-8.25+.10*t],[.215,1.47,-6],30,{t});b.fokus(m.kopf,{blende:.35})}
     else{au.visible=true;const a=t-cut,q=hup(t-cut+.06)+hup(t-cut-.38);au.position.y=bl.position.y=.030*q;const u=s1(a,0,1.2);b.kamera([31.3-.25*u,5.2-.3*u,-5.3+.4*u],[30.05,.2,-1.15],38,{t,wackeln:.003});b.fokus(V(30,.9,-1),{blende:.2})}}});
@@ -72,5 +74,5 @@ export function krug(b,{leer=false}={}){const g=new T.Group();g.position.set(-2.
 const s6=S('schneebesen',5,b=>{const tw=b.zeit(5,'Schneebesen');licht(b,LKUECHE);wohnung(b,{flur:1,kueche:1,flurRechts:true});const m=L.theo(b),kr=krug(b,{leer:true}),be=D.besen(b),ka=D.kaktus(b);ka.setze(V(-2.52,.922,-.52),V(0,1,0),.6);
   ohneBeine(b,m);return t=>{steh(m,-2.08,.10,-PI/2,t*1.3,{beugen:.04,neigen:.03*sin(t*2),kopf:[0,0,.12*s1(t,tw+.1,tw+.5)]});m._band.setze(t,{schwung:.15*sin(t*4)});haengt(m,'l');const u=s1(t,-.25,.42),P=mix(m._p(-.36,1.08,.40),m._p(-.055,1.33,.40),u),dre=sin(clamp((t-tw-.15)/.9)*PI*2)*.9,A=m._r_(-.10+.10*sin(t*3),1,.08);be.setze(P.clone().addScaledVector(A.clone().normalize(),-.065),A,dre);umfass(m,'r',P,{achse:A,flaeche:m._r_(.55,0,.65),ellbogen:m._r_(-.7,-.75,-.1)},{r:.0135,f:.74,dau:.55,A:.070,d:.010});m.updateMatrixWorld(true);
     const sp=P.clone().addScaledVector(A,.16);m.schauFolge(t,[[0,sp,.85],[tw+.95,V(-4,1.55,.1),.8,.25]]);m.mimikFolge(t,[[0,'sucht59',.9],[tw-.35,'verdutzt59',1.25,.25]]);
-    kamBahn(b,t,[[0,[-3.72,1.52,.12],[-2.0,1.485,.11],33],[b.dauer,[-3.56,1.53,.11],[-2.0,1.50,.10],33]]);b.fokus(mix(sp,kopfVon(m).add(V(-.10,0,0)),s1(t,tw+.05,tw+.35)),{blende:1.0})}});
+    kamBahn(b,t,[[0,[-3.57,1.52,.12],[-2.0,1.495,.11],37.5],[b.dauer,[-3.44,1.53,.11],[-2.0,1.51,.10],37.5]]);b.fokus(mix(sp,kopfVon(m).add(V(-.10,0,0)),s1(t,tw+.05,tw+.35)),{blende:1.0})}});
 export const szenenA=[s1a,s2,s3,s4a,s4b,s5a,s5b,s6];
