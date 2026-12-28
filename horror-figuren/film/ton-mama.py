@@ -337,7 +337,7 @@ for t_, g_, p_ in ((215.70, .07, .15), (215.98, .05, -.1)): G(t_, K('alltag-schl
 def autotuer_auf(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', .70, 1.35, hi=hi, aus=.12), g, pan, nass); G(nach(t, .16), K('autotuer', 1.35, 2.6, 150, hi, ein=.05, aus=.3), g*1.6, pan, nass)
 def autotuer_zu(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', 3.80, 5.0, hi=hi, aus=.3), g, pan, nass); G(t, schlag(62, .4, .1), g*.4, pan, nass)
 # Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
-for l, g, p_ in ((.12, .10, -.2), (.42, .10, .3), (.78, .11, -.25), (1.02, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
+for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.65, .09, .3), (1.05, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
 TR(I('AUSSTIEG', 1.12), K('klinke_1', 0, .35, 500, 6000), .10, .15, .4); TR(240.10, K('klinke_1', 0, .35, 300, 3500), .08, .1, .4); TR(265.90, K('klinke_1', 0, .35, 500, 6000), .11, .15, .3)   # Dienstwaffe heraus, weg, heraus
 autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
 for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.95, .12, .25), (2.45, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
