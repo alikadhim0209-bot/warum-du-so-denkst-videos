@@ -1,8 +1,26 @@
 # Kopfüber im Vorgarten: Abnahme
 
-Film `kopfueber.mp4`, 2:06 (125,6 s, 3768 Bilder), geprüft am 27.12. nach der Fehlerliste mit 55 Nummern, zweite Fassung nach der Durchsicht im zentralen Chat.
+Film `kopfueber.mp4`, 2:03 (123,1 s, 3693 Bilder), dritte Fassung vom 28.12.: neuer Anfang, zwei Kürzungen, alle Bilder neu gerechnet, geprüft nach der Fehlerliste mit 90 Nummern.
 
-**Wie geprüft:** Ganzer Film als Bildfolge mit 7,5 Bildern je Sekunde. Dazu mit 10 Bildern je Sekunde: 0,0–8,1 · 14,8–21,7 · 43,7–44,8 · 50,8–61,3 · 62,8–64,5 · 68,8–71,8 · 84,3–88,1 · 92,6–97,3 · 103,2–125,6 s. In der zweiten Fassung neu gerechnet und neu angesehen: 31,4–34,6 · 50,8–65,3 · 68,7–71,8 · 81–84,3 · 88–100,5 · 107,5–123 s; davon mit 10 Bildern je Sekunde 80,8–84,4 · 93,6–95,3 · 114,7–121,3 s, dazu 95,2–97,3 und 121,2–123,3 s, alles andere Neue mit 6 bis 7,5 Bildern je Sekunde. „Gut“ gilt für diese dichten Stellen. Im Rest (Leitstelle 21,7–28,7 und 49–50,8 s, Straße 28,7–31,4 s, Haus von oben 31,4–34,5 s, Handstand 34,5–43,6 s, Drehung zum Grinsen 44,8–49 s, Wand und Küche 65–68,7 und 71,8–84,3 s, Tropfen 88,1–92,6 s, Leitstelle 97,3–103,2 s) wurde bei 7,5 Bildern je Sekunde nichts gefunden; das ist knapp unter den verlangten 8.
+**Zeiten:** Alle Zeiten in dieser Datei zählen am ungekürzten Bau (125,6 s). Im fertigen Film ab 8,2 s 1,5 s abziehen, ab 31,5 s 2,5 s.
+
+**Wie geprüft:** Ganzer Film als Bildfolge mit 7,5 bis 10 Bildern je Sekunde, Klinke, Hochziehen, Hintertür und Schluss einzeln. Danach ein Prüfer mit frischen Augen (Nr. 59).
+
+## Neu geprüft: Nr. 56 bis 90
+| Nr | Ergebnis | Geprüft bei | Anmerkung |
+|---|---|---|---|
+| 56 | gut | 0–3, 5–9, 122–125,6 s | Gesicht im ersten Bild, zwei stumme Strecken gekürzt, Schluss 3 s nach dem stärksten Schreck |
+| 57 | gut | alle Untertitel, alle Schnitte | Hände, Handy und Zahlen frei, Unterkante über 80 %, Spitze −1,7 dBTP, 14 und 23 Minuten stimmen mit dem Ton überein |
+| 59 | gut | ganzer Film | nichts Grobes, drei kleine Punkte (siehe Schwächen) |
+| 64, 71, 75, 89 | gut | 53–54, 60–65, 88–95 s | Glas, Klinke, Riegel und Handy werden gefasst |
+| 67 | Ausnahme | 100,6–103 s | der Nachahmer spricht mit der Stimme von Lorenz, so verlangt es die Geschichte |
+| 68 | behoben | 66,7–67,1 · 121,6–122,5 s | Licht geht vor dem ersten Schreck kurz aus, der Schreck kommt mit dem Licht |
+| 69 | gut | 0–5, 13–15, 60–65 s | Türen im Rahmen, dahinter Raum oder Garten |
+| 74 | gut | 81–93 s | Lorenz dreht sich erst um, als es auf ihn tropft |
+| 81 | behoben | 84,3–88,1 · 111,5–112,3 · 118,5–120,7 s | Hände am Bildrand ganz oder gar nicht im Bild; beim Hochreißen der Arme (118 s) kurz angeschnitten |
+| 85 | gut | alle Sätze, 121,8–122,5 s | jeder Satz ganz; leiser Raumton in der letzten Stille |
+| 87, 88, 90 | gut | 0–5, 34–49, 117–121 s | Haare über der Kleidung, Füße und Hände stehen im Schnee |
+| 58, 60–63, 65, 66, 70, 72, 73, 76–80, 82–84, 86 | kommt nicht vor oder gilt für neue Filme | | |
 
 ## Hände und Arme
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
@@ -63,8 +81,8 @@ Film `kopfueber.mp4`, 2:06 (125,6 s, 3768 Bilder), geprüft am 27.12. nach der F
 |---|---|---|---|
 | 35 | gut | ganzer Film | weit 45 %, halb 46 %, nah 10 %; Nahaufnahmen 1,3 bis 2,6 s, nie zwei hintereinander |
 | 36 | gut | ganzer Film | |
-| 37 | gut | 0–5, 115–120 s | im ersten Bild absichtlich ein zweiter Schatten: das ist die Auflösung |
-| 38 | gut, mit Schwäche | ganzer Film | bei 114,0–114,5 s berührt der Text das Kinn, bei 105,4–107,7 s liegt die Uhrzeit auf dem Haar des Polizisten; Augen und Mund sind frei |
+| 37 | gut | 0–5, 115–120 s | ab 1,3 s absichtlich ein zweiter Schatten: das ist die Auflösung |
+| 38 | gut, mit Schwäche | ganzer Film | bei 105,4–107,7 s liegt die Uhrzeit auf dem Haar des Polizisten; Augen und Mund sind frei |
 | 39 | gut | gemessen | kein Standbild ab 0,4 s, kein Schwarzbild |
 
 ## Ton
@@ -80,24 +98,27 @@ Film `kopfueber.mp4`, 2:06 (125,6 s, 3768 Bilder), geprüft am 27.12. nach der F
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
 | 52 | kommt nicht vor | alle Sätze | niemand sagt, dass er etwas hört |
-| 53 | gut | gemessen | mehr als 3 Hell-Dunkel-Wechsel je Sekunde höchstens auf 12,5 % der Bildfläche (122,3 s, Bewegung im letzten Schreck). Das Blaulicht wechselt ab 114 s gut 7-mal je Sekunde die Farbe, die Helligkeit des Bildes schwankt dabei nur um etwa 4 % |
+| 53 | gut | gemessen | mehr als 3 Blitze je Sekunde höchstens auf 7,6 % der Bildfläche (0,6 s, Kamerafahrt). Blaulicht ab 107,7 s unter 2 Wechsel je Sekunde |
 | 54 | gut, mit Schwäche | jede Einstellung | Tabelle in `kopfueber-logik.md`. Behoben: das Wesen an der Decke saß zwischen drei Einstellungen 66 cm versetzt. Geblieben: zwei Schnitte lassen ein Stück Weg weg (54,3 und 60,2 s) |
 | 55 | gut | 50,8–54, 60–65, 68,7–71,8, 81–84,3, 117–121 s | Schnee auf der Matte unregelmäßig statt runder Plättchen, Lorenz nicht mehr starr, Kleid und Haare fallen nach unten |
 
 ## Geschichte
 | Nr | Ergebnis | Geprüft bei | Anmerkung |
 |---|---|---|---|
-| 45 | gut | 0–5, 124–125,6 s | „Zähl die Schatten im ersten Bild.“ |
+| 45 | gut | 0–5, 124–125,6 s | „Zähl die Schatten am Anfang.“ |
 | 46 | gut | 120,7–125,6 s | |
 | 47 | gut | | das alte Video vorher ganz angesehen, Ablauf und Sätze danach gebaut |
 
 ## Messwerte
-−14,8 LUFS, Spitze −1,6 dB, 1080 × 1920, 30 Bilder je Sekunde, 72 MB.
+−14,8 LUFS, Spitze −1,7 dBTP, 1080 × 1920, 30 Bilder je Sekunde, 75 MB. Schreckton +5,7 · +6,8 · +10,7 dB, Herz bestanden, 42 von 42 Geräuschen, Mitschrift jedes Wort erkannt.
 
 ## Schwächen, die geblieben sind
-- Kleine dunkle Zacken vorn am Saum von Lorenz’ Jacke (50,8–54,3 s), kleine helle Punkte auf seiner Hose (68,8–71,8 s).
+- 57,6–59 s: Die Haare der Frau an der Decke hängen im Vordergrund zum Teil vor dem Gesicht von Lorenz (Prüfer, klein).
+- 62,4–63,8 s: Die Hintertür wirkt nur wenig offen (Prüfer, klein); im Bild davor steht sie weit offen.
+- 63,4–65,1 s: Die Jacke wirft beim Zudrücken links kleine Beulen (Prüfer, klein).
+- Kleine helle Punkte auf seiner Hose (68,8–71,8 s).
 - Bei der Frau in der Leitstelle schauen Hose und Hemd am Saum hervor (77,7–81 und 100,5–103 s).
 - Zwei Schnitte lassen ein Stück Weg weg: 54,3 s (vom Glas in den Flur) und 60,2 s (letzter Meter zur Hintertür).
 - Der Schlafanzug wirkt je nach Licht anders: am Fenster beige, in der Küche blau.
 - Niemand hat den Film mit Ohren gehört, der Ton ist nur gemessen und mitgeschrieben.
-- Der Tänzer steht bei 5,1–8,2 s teils hinter dem Fensterrahmen.
+- Der Tänzer steht bei 5,1–6,7 s teils hinter dem Fensterrahmen.

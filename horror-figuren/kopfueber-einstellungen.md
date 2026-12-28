@@ -48,4 +48,4 @@ Länge 2:06, 43 Einstellungen, 30 Bilder je Sekunde. Techniken nach WELT3D: imme
 | 40 | 1:55 | halb | Alle halten an und schauen her | | 8, 19, 24, 48 |
 | 41 | 1:57 | weit | Alle drei biegen sich nach hinten | | 13, 15, 18, 24, 48 |
 | 42 | 2:01 | weit | Scheinwerfer flackern, sie sind weg | Füße im Dunkeln, dann still | 13, 34, 39, 42 |
-| 43 | 2:03 | halb | **Schreck 3:** Beide kleben kopfüber an der Frontscheibe, Lorenz steht davor | „Zähl die Schatten im ersten Bild.“ | 1, 7, 8, 24, 28, 38, 41, 45, 46, 48, 49 |
+| 43 | 2:03 | halb | **Schreck 3:** Beide kleben kopfüber an der Frontscheibe, Lorenz steht davor | „Zähl die Schatten am Anfang.“ | 1, 7, 8, 24, 28, 38, 41, 45, 46, 48, 49 |

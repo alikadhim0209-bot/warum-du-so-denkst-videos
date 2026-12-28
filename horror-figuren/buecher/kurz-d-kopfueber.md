@@ -60,7 +60,7 @@
 - **Polizist:** [radio] Einer hat einen Schlafanzug an. [scared] Zentrale. Jetzt sehen sie uns an.
 - *Alle drei bleiben gleichzeitig stehen. Alle drei beugen sich nach hinten. Drei Gesichter kopfüber im Scheinwerferlicht. Das Licht flackert. Nach dem Flackern stehen sie direkt vor der Motorhaube. Schwarz*
 
-**Schlusstafel:** „Zähl die Schatten im ersten Bild.“
+**Schlusstafel:** „Zähl die Schatten am Anfang.“
 
 ## Figuren
 1. **Lorenz** (Mann), 44, kräftig, Bauchansatz, rundes Gesicht mit Doppelkinn, Halbglatze mit dunklem Kranz, Dreitagebart, kleine müde Augen, **deutliche Augenringe**, gestreifter Flanellschlafanzug, Wollsocken.
