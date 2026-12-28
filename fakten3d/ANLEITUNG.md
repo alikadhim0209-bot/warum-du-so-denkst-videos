@@ -295,6 +295,18 @@ Aus Film 57 bis 60:
 - Zeigender Arm verdeckt die gezeigte Sache: Arm von unten oder von der Seite, das Wichtige liegt auf der freien Seite.
 - Lampen (`b.licht`) nur einmal beim Bau anlegen, nie im Tick. Geräusche immer mit gemessener Spitze eintragen.
 
+Aus dem Bau von Film 61 bis 64:
+- Löffel landet an der Nase: Kopf und Blick zuerst setzen, danach den Löffel an die Mundstelle rechnen.
+- Umarmung mit Kind: nahe Hand auf den Oberarm, ferne Hand aufs Haar, sonst verdeckt ein Arm das Gesicht.
+- Hand unter einem flachen Ding: Fingerrichtung in die Fläche legen, sonst stechen die Finger durch.
+- Arm zwischen zwei weit entfernten Griffen: das Handziel auf einer Bahn vor dem Körper führen, nicht die Gelenke mischen.
+- Hände außer Reichweite: Figur zuerst zum Ziel drehen und näher stellen, dann greifen.
+- Zwischenschnitt genau auf das Wort legen, das er zeigt.
+- Haut unter dünnem Stoff gleich beim Bau ausblenden. Unter jede offene Jacke gehört ein Hemd oder Shirt.
+- Wasserzeichen vor dem Bau rechnen: Breite in Pixeln = 920 mal Breite, geteilt durch (Abstand mal tan(halber Blickwinkel)). Mindestens 260, also große Flächen nehmen.
+- Durchsichtige Fläche vor einem Gesicht: auf Ebene 1 legen, sonst scheinen Nase und Bart dunkel durch.
+- Tonliste: Schleifen, die nicht `raum-…` oder `…-amb_…` heißen, werden gut viermal lauter gemischt. Mit `vol` 0,07 bis 0,10 anfangen.
+
 ## Vorbild nehmen, nie kopieren (Regel 17)
 Ein starker Film als Vorbild, nur das Muster in 5 Punkten: Sekunde 0 bis 3, offene Frage, Wendung, Länge, Titelbau. **Mindestens 5 von 6 sind neu:** Thema, Figuren, Ort, Wendung, erster Satz, Titel. Dasselbe Vorbild höchstens zweimal nacheinander, jeder vierte Film probiert ein neues Muster. In die Meldung: `Vorbild: … | Muster: … | neu: …`.
 
