@@ -35,7 +35,7 @@ teppich(amb, wi, draussen, D, [(draussen, 1), (a('P0'), .7), (a('klick'), .7), (
 # ---- Handlung
 so = lambda t, g, p=0.: leg(fx, t, norm(filt(st('stoff', .85, 1.35, .03, .2), 300, 5000)), g, p)
 vib = norm(filt(st('handy_vibriert', .0, 1.1, .01, .1), 90, 6000)); gum = norm(filt(st('handy_vibriert', .0, 1.1, .01, .1), 90, 2600))
-tr(.02, vib, .13, 'Handy vibriert', -.2); tr(1.55, vib, .06, 'Handy vibriert', -.2); tr(a('J0', -.33), norm(filt(ab_('schritt_holz_2', .2), 900, 8000)), .07, 'Sie nimmt an', -.1)
+tr(.02, vib, .13, 'Handy vibriert', -.2); tr(1.55, vib, .06, 'Handy vibriert', -.2); tr(2.46, norm(filt(ab_('schritt_holz_2', .2), 700, 5000)), .05, 'Handy vom Tisch', -.2); tr(a('J0', -.33), norm(filt(ab_('schritt_holz_2', .2), 900, 8000)), .07, 'Sie nimmt an', -.1)
 trpf = [ab_('wassertropfen_1', .30, aus=.2), ab_('wassertropfen_2', .30, aus=.2)]; stoffnass = lambda i: norm(filt(trpf[i % 2], 200, 5000))
 for n_, t in enumerate(np.arange(.18, T1, 1.9)):   # Tropfen aus seinem Haar, genau wie im Bild
     if a('E2', -.2) < t < T1 - .5 and not any(p < t < q for p, q in bruecke): tr(t, stoffnass(n_), .055 if t < a('J2') else .075, 'Tropfen aus dem Haar', .3)

@@ -16,7 +16,7 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 8 | gut | 1:07–1:08 | Hand am Fensterrahmen: Daumen vorn, Finger dahinter |
 | 9 | kommt nicht vor |  |  |
 | 10 | gut | 0:44–0:46 | Schlüssel im Schloss, Hand dreht mit |
-| 11 | offen | 0:03 | Hand geht zum Handy, das Abheben selbst liegt im Schnitt |
+| 11 | gut | 0:02–0:03 | nachgebessert: Hand fasst das Handy, erst dann hebt es ab |
 | 12 | gut | 0:41, 1:10 | Messung meldet 1:08,4 als Rutschen, da ist Nina noch in der Luft |
 | 13 | offen | 1:04–1:07 | Klettern aufs Fensterbrett liegt im Schnitt, danach sitzt sie dort und springt |
 | 14 | gut | 0:44, 1:04 |  |
@@ -76,3 +76,23 @@ Wie geprüft: ganzer Film als Bildfolge mit gut 2 Bildern je Sekunde, Schlüssel
 | 68 | gut | 1:50 aus, 1:52 an | der Schreck sitzt auf dem Angehen |
 | 69 | offen | 1:07, 1:33, 1:50 | Tür mit Rahmen und Flur dahinter gut; das Haus selbst ist eher schlicht |
 | 70 | kommt nicht vor |  |  |
+| 71 | gut | 0:02–0:03 | nachgebessert, Hand greift das Handy auf dem Nachttisch und hebt es |
+| 72 | kommt nicht vor |  |  |
+| 73 | kommt nicht vor |  |  |
+| 74 | gut | 0:37, 0:44, 1:04 | Jan sagt, was sie tun soll, das Atmen hört auf, das Gesicht kommt durch die Tür |
+| 75 | gut | ganzer Film | Nina hält es, beim Klettern steckt es im Hosenbund; der Mann hat es am Ohr |
+| 76 | gut | 1:41 | der Körper steht mit dem Rücken zu uns, der Kopf dreht sich herum, hörbar |
+| 77 | kommt nicht vor |  | Gesicht am Ende 1,7 s groß, ohne rote Welt |
+| 78 | kommt nicht vor |  |  |
+| 79 | kommt nicht vor |  |  |
+| 80 | kommt nicht vor |  |  |
+| 81 | gut | 0:11–0:41 | Hände des Mannes liegen vor seinem Körper und sind im Film nicht zu sehen; Füße jetzt ganz unter der Decke |
+| 82 | kommt nicht vor |  |  |
+| 83 | gut | 1:14–1:28, 1:44 | Polizist, Jan und Erzähler sprechen die Wendung aus |
+| 84 | gut | 0:11–0:41 | von der Seite nachgesehen: Kopf und Haare liegen auf dem Kissen |
+| 85 | gut | ganzer Film | Stille nur zwischen den Sätzen, leiser Raumton bleibt |
+| 86 | gut | 1:52 |  |
+| 87 | gut | ganzer Film | Nina hat kurzes Haar |
+| 88 | kommt nicht vor |  | niemand schaut unters Bett; niemand steckt mehr in der Decke |
+| 89 | gut | 0:03, 0:45, 1:25, 1:48 |  |
+| 90 | gut | 0:41, 1:09–1:12 | auf dem Saum der Busjacke bleiben bei 1:43 und 1:47 kleine dunkle Striche |
