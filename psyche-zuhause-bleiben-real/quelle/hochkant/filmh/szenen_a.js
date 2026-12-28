@@ -6,7 +6,7 @@ const gesendet=(g,w,h)=>{g.fillStyle='#e8e2d8';g.fillRect(0,0,w,h);g.fillStyle='
 buehne('abend',async b=>{const w=wohnung(b),fw=feuerwerk(b,{mitte:[-2.75,2.05,-4.75],weite:[.75,.6],gr:.5,s:.014});
  const h=neu(b,P.held),lena=neu(b,P.lena),kwame=neu(b,P.kwame),aylin=neu(b,P.aylin),jan=neu(b,P.jan),mei=neu(b,P.mei);
  const hp=(inh,id,p=[.22,.4055,-.80],r=.18)=>{const f=(...q)=>inh(...q);f.toString=()=>'psyche-'+id;return W.handy(b,{inhalt:f,steht:false,pos:p,rot:r})};
- const h1=hp(nachricht(['19:52','Donnerstag, 31. Dezember','LENA'],['Wo bleibst du?','Alle sind schon da!']),'a'),h2=hp(anruf,'b'),h3=hp(nachricht(['15:20','Sonntag, 8. November','ONKEL JAN'],['Ich bin gerade','in der Gegend!']),'c'),h4=hp(gesendet,'d');
+ const h1=hp(nachricht(['19:52','Donnerstag, 31. Dezember','LENA'],['Wo bleibst du?','Alle sind schon da!']),'a'),h2=hp(anruf,'b'),h3=hp(nachricht(['15:20','Sonntag','ONKEL JAN'],['Ich bin gerade','in der Gegend!']),'c'),h4=hp(gesendet,'d');
  const tisch=W.tasse(b,{pos:[1.47,.542,-1.76],rot:.6,farbe:'#d8694a',voll:'#8a4a1c'});const dampf=b.rauch([1.47,.63,-1.76],{farbe:'#ffffff',groesse:.05,steig:.10,leben:1.8,n:16,wind:[.01,0,0],dicht:.10,streu:.012});
  const licht=b.punkt([.22,.62,-.70],'#9fc4ff',0,1.4);const buch=DINGE.buch();
  // Lampen für „diese Lampe“ dimmbar
@@ -24,7 +24,7 @@ sh(3.65,5.75,'abend','handy_leuchtet',(l,b,S,d)=>{S.h1.visible=true;const v=l<1.
 // 4 · Blick aufs Handy
 sh(5.75,7.45,'abend','liest',(l,b,S,d)=>{sofa(S.h,l+3,l,{ges:[['handy_tippen',{}]],mf:[[0,'neutral'],[.35,'besorgt',.7,.3]]});S.licht.position.set(E-.02,1.02,-1.55);S.licht.intensity=.5;fahrt(b,l,d,[.10,1.30,-.72],[.18,1.28,-.82],[E-.02,1.02,-1.9],[E,1.05,-1.92],30);b.fokus(S.h.k.kopf)});
 // 5 · Beste Jogginghose
-sh(7.45,10.6,'abend','jogginghose',(l,b,S,d)=>{S.tisch.visible=false;sofa(S.h,l+4,l,{ges:[tasse],mimik:['schmunzeln',.6],blick:[-.4,1.1,-.2],blickK:.45});const u=ss(.2,2.9,l);cam(b,[lerp(-.25,-.10,u),lerp(.55,1.18,u),lerp(-.28,-.42,u)],[lerp(.62,.70,u),lerp(.30,1.0,u),lerp(-1.55,-1.95,u)],lerp(38,36,u),{t:l,wackeln:.002});b.fokus(null)});
+sh(7.45,10.6,'abend','jogginghose',(l,b,S,d)=>{sofa(S.h,l+4,l,{mimik:['schmunzeln',.6],blick:[-.4,1.1,-.2],blickK:.45});const u=ss(.2,2.9,l);cam(b,[lerp(-.25,-.10,u),lerp(.55,1.18,u),lerp(-.28,-.42,u)],[lerp(.62,.70,u),lerp(.30,1.0,u),lerp(-1.55,-1.95,u)],lerp(38,36,u),{t:l,wackeln:.002});b.fokus(null)});
 // 6 · Erleichterung
 sh(10.6,14.35,'abend','erleichterung',(l,b,S,d)=>{const a=ss(.6,1.9,l),r=ss(2.3,3.2,l);sofa(S.h,l+5,l,{pose:{beugen:-.05*a+.02*r,versatz:[0,.008*a-.012*r,0],kopf:[-.10*a+.06*r,.03,.03*r]},mf:[[0,'neutral'],[.7,'neugierig',.35,.4],[2.35,'zufrieden',1,.6]]});fahrt(b,l,d,[.35,1.24,-.95],[.45,1.22,-1.08],[E-.02,1.15,-2],[E-.01,1.16,-2],30)});
 // 7 · Schlechtes Gewissen

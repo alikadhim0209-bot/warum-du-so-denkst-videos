@@ -18,3 +18,10 @@ Bildfolge Teil 1: 0 bis 4697, dann 30000 bis 30212. Teil 2: 60000 bis 60191, dan
 - Schluss Teil 2: Buch tauchte aus dem Nichts auf, entfernt (`filmh/szenen_a.js`).
 - Schluss Teil 2: nach der Auflösung nur noch „Guten Rutsch. Auf dem Sofa.“ statt 18 Sekunden Abspann.
 - `filmh/gesten.js` und `filmh/szenen_a.js` gehören zur Hochkant-Fassung und ersetzen dort die gleichnamigen Dateien aus dem Querformat.
+
+## Nachbesserung vom 28.12. (Dateien `…_neu.mp4`, 1080×1920)
+- Quellen stehen jetzt immer in einem dunklen Kasten und sind gut lesbar.
+- Energiekurve: größere Beschriftung, „ca. 3 Stunden später“ erscheint erst, wenn die Kurve dort ist.
+- 12 von 18: Figuren füllen sich sofort statt langsam.
+- Tasse steht auf dem Beistelltisch, Hände liegen ruhig im Schoß.
+- Ton: Spitzen bei −2,4 dB, gleiche Lautheit (−14 LUFS).
