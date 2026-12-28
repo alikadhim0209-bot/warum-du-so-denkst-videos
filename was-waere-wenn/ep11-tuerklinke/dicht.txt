@@ -14,7 +14,7 @@ strand 1w1-9,2-9,11,14
 nachts
 @Wandertag bei minus 31 Grad
 antarktis 1-8,10-19
-retoure 1-4
+retoure 1
 @Acht Knöpfe
 walz 1,5-18
 @Zwei Zentimeter
