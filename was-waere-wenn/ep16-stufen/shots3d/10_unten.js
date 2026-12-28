@@ -2,7 +2,7 @@
 // Oma 60, Punktekleid, gerade, wach. Sie weiss nichts von einem Kind. Baby: 1 bis 4 krabbelt y 6,7 nach 7,2 (hinten, unscharf), ab 6 sitzt es an der Kante (0, 7,24). Ballon ueber Stufe 11.
 module.exports = (S0, T) => {
   const H = require('./_h')(T), G = require('./_teil_g')(T, H), { A, mix, gl } = H, { clamp, P, shape, line } = T, K = G.K, Z = G.Z, fk = G.fk, still = { L: [.14, .9, 'relax'], R: [.14, .9, 'relax'] };
-  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K) G.deko(k); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
+  const S = (z, set, o, f) => S0(z, set, o, k => { if (set === G.K && !o.leer) G.deko(k, o.schild); f(k); });   // Schild, Hose und Schuhe auf der Kellertreppe
   const oma = (k, welt, o = {}) => A(k, 'omaf60', welt, { arms: still, ...o }), takt = (k, a = 1) => a * Math.sin(k.wt * Math.PI * 2 / .5), RE = G.REGAL;
   const baby = (k, y0, y1, o = {}) => H.baby(k, { welt: [[0, 0, y0, Z], [k.d, .04, y1, Z, 'lin']], blick: 90, emo: 'happy', look: [0, -.5], ...o }), ballon = (k, o = {}) => H.ballon(k, { welt: G.BALLON, faden: .8, schatten: 0, ...o });
 
@@ -19,7 +19,7 @@ module.exports = (S0, T) => {
   // 4a Sie nimmt das Glas, haelt es gegen den Lampion: Etikett 22 · Licht im Glas
   S(4, K, { ...fk('regal'), off: -.1 }, k => { k.weg([.85, 1, 'lin']); k.hand(1.6); G.platte(k, .9); k.sfx('glas_ab', .35, .5); oma(k, [RE.x + .62, RE.y + .12, Z], { blick: [[0, 165], [.8, 165], [1.5, 70]], hold: { R: 'marmelade16' }, arms: { L: [.14, .9, 'relax'], R: [.12, .1, 'handy', 0, 'front'] }, emo: 'happy', look: [[0, 0, -.1], [1.5, .4, -.3]] }); });
   // 4b "Sie dreht sich um. Sie geht zur Treppe.": lange Fahrt: vorn Oma, die zur Treppe geht, im Takt; tief hinten das Kind, es setzt sich an die Kante, sieht zum Ballon hoch. Der Zuschauer sieht beide, sie nicht.
-  S([4, 'Sie', 2], K, { ...fk('zurueck'), off: -.05 }, k => { k.weg([0, 1, 'lin']); k.hand(1.8); G.platte(k, .8); const g = k.w('geht') - .1, a = g + 1.5; H.baby(k, { welt: [[0, .02, 6.95, Z], [g, .02, 7.2, Z, 'lin']], blick: 88, pose: [[0, 'krabbelt'], [g, 'haelt']], emo: 'laugh', look: [0, -.8] }); ballon(k);
+  S([4, 'Sie', 2], K, { ...fk('zurueck'), schild: 0, off: -.05 }, k => { k.draw(c => { const g = c.createLinearGradient(0, 0, 0, 120); g.addColorStop(0, 'rgba(120,78,44,.8)'); g.addColorStop(.45, 'rgba(120,78,44,.62)'); g.addColorStop(1, 'rgba(120,78,44,0)'); c.fillStyle = g; c.fillRect(0, 0, 1920, 120); }); /* Kante der ausgeblendeten Decke */ k.weg([0, 1, 'lin']); k.hand(1.8); G.platte(k, .8); const g = k.w('geht') - .1, a = g + 1.5; H.baby(k, { welt: [[0, .02, 6.95, Z], [g, .02, 7.2, Z, 'lin']], blick: 88, pose: [[0, 'krabbelt'], [g, 'haelt']], emo: 'laugh', look: [0, -.8] }); ballon(k);
     for (let t = g; t < a; t += .5) k.sfx('schritte_stein', t, .3); oma(k, [[0, RE.x + .7, RE.y + .1, Z], [g, RE.x + .9, RE.y - .05, Z], [a, 0, 2.72, Z, 'io']], { blick: [[0, 170], [g - .2, 0], [g + .5, -50], [a - .2, -88]], legs: [[0, 'stand'], [g, 'walk'], [a, 'stand']], hold: { R: 'marmelade16' }, arms: { L: [.14, .9, 'relax'], R: [-.05, .42, 'handy', 0, 'front'] }, emo: 'happy', tilt: takt(k, 1.6), look: [0, .1] }); });
 
   // 5 Der Tonarm laeuft in die letzte Rille, knackt, hebt sich, legt sich ab. Der Teller dreht noch einmal nach. 1 s Stille · nichts sonst
@@ -30,7 +30,7 @@ module.exports = (S0, T) => {
   // 7a Aus der Kammer gesehen: Kante, zwei Haende, das lachende Gesicht, darueber die Ballonschnur · Nebel zieht unten durch
   S(7, K, { ...fk('kante'), off: -.1 }, k => { k.mood('keine'); k.weg([0, .7, 'lin']); k.hand(1.2); G.nebel(k, 1.3); k.sfx('raum', 0, .5, { was: 'r_kohlenkammer' }); k.sfx('baby_brabbelt', .4, .6); H.baby(k, { welt: [.34, 7.2, Z], blick: 96, pose: 'haelt', emo: [[0, 'happy'], [2.2, 'laugh']], look: [[0, 0, -.4], [2.2, .2, -.8]] }); ballon(k); });
   // 7b "Du machst dich lang.": die Hand geht ueber die Kante, die Finger spreizen sich nach der Schnur, es fehlen drei Zentimeter · Herz
-  S([7, 'Du', 2], K, { ...fk('griff'), off: -.08 }, k => { k.mood('keine'); k.weg([0, 1, 'lin']); k.hand(1.4); G.nebel(k, 1.3); G.herz(k, .42, .8); k.sfx('raum', 0, .5, { was: 'r_kohlenkammer' }); H.baby(k, { welt: [[0, .02, 7.2, Z], [k.d, .02, 7.26, Z, 'lin']], blick: 90, pose: 'greift', streck: [[0, 0], [.5, .8], [k.d, 1]], emo: 'laugh', look: [.3, -.7] }); ballon(k, { welt: [.1, 7.89, -1.36] }); });
+  S([7, 'Du', 2], K, { ...fk('griff'), leer: 1, off: -.08 }, k => { k.mood('keine'); k.weg([0, 1, 'lin']); k.hand(1.4); G.nebel(k, 1.3); G.herz(k, .42, .8); k.sfx('raum', 0, .5, { was: 'r_kohlenkammer' }); H.baby(k, { welt: [[0, .02, 7.2, Z], [k.d, .02, 7.26, Z, 'lin']], blick: 90, pose: 'greift', streck: [[0, 0], [.5, .8], [k.d, 1]], emo: 'laugh', look: [.3, -.7] }); ballon(k, { welt: [.1, 7.89, -1.36] }); });
 
   // 8, 9a EIN Schnitt durch das Haus, in der Mitte geteilt: links damals (Kind oben, Oma auf der Fuenf, warmes Licht), rechts heute (beide unten). Zwischen ihnen links: Stufen. Rechts: derselbe Boden, beide Zehnen leuchten
   const paar = (z, u, heute) => S(z, 'e16_haus_sp', { fahrt: 'e16_haus_sp_g_paar', off: -.1 }, k => { k.mood('keine'); k.weg(u); k.hand(.8); const tl = heute ? 0 : k.w('Aber') - .1, q = heute ? 1 : gl((k.t - tl) / .5), r = heute ? gl(k.t / .5) : 0;
