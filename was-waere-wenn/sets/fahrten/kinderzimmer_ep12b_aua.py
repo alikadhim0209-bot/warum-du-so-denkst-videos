@@ -69,8 +69,10 @@ if ANSICHT == 'a' and any(_w.startswith('b07') for _w in sys.argv[sys.argv.index
                         _e.color = rgb(('#ffb765', '#ffe0a0')[_i % 2])
     area(.46, B + .8, 2.6, .9, 30, '#ffdca0')
 
+    for _o in [o for o in bpy.data.objects if _in07(o, -1.13, -.88, 1.24, 1.42, .06, .4)]:                   # Ringelsocke sieht zwischen Papas Beinen wie ein drittes Bein aus
+        _o.hide_render = True
     V07('b07_bett', ((.55, -1.75, 1.42), (-1.15, 1.5, 1.36), 26), ((.05, -1.55, 1.38), (-1.25, 1.5, 1.37), 26))        # beide auf der Bettkante
     V07('b07_papa', ((-1.55, -.75, 1.24), (-.73, 1.45, 1.26), 47), ((-1.48, -.62, 1.23), (-.74, 1.45, 1.26), 47))         # Papa nah, DU daneben
     V07('b07_fuss', ((-1.2, -.35, .42), (-1.5, 1.1, .26), 33), ((-1.4, -.35, .42), (-1.64, 1.1, .26), 33))          # Schuhe unter der Bettkante
     V07('b07_nix', ((-1.8, -1.75, 1.5), (-1.62, 1.5, 1.7), 27), ((-1.78, -1.55, 1.5), (-1.66, 1.5, 1.72), 27))        # DU mit dem vollen Bild
-    V07('b07_ende', ((-2.15, -1.6, 1.4), (-1.46, 1.5, 1.66), 27), ((-2.05, -1.4, 1.38), (-1.5, 1.5, 1.67), 27))         # Hand auf der Schulter
+    V07('b07_ende', ((-2.5, -1.3, 1.32), (-1.44, 1.5, 1.67), 27), ((-2.4, -1.05, 1.3), (-1.5, 1.5, 1.68), 27.5))         # Hand auf der Schulter
