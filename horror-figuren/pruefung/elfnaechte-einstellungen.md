@@ -84,21 +84,22 @@
 | 23 | 69.1 | 3.4 | halb | Summen bricht ab, **Schreck 2** |
 | 24 | 72.5 | 2.6 | nah | Sein Gesicht am Ohr, der Mund bleibt zu |
 | 25 | 75.1 | 5.0 | halb | Er bleibt über Du, Du rührt sich nicht |
-| 26 | 80.1 | 4.1 | weit | Elf Nächte im Schnelldurchlauf, elf T-Shirts |
-| 27 | 84.2 | 1.4 | weit | Haus bei Nacht, Zeit ist vergangen |
-| 28 | 85.6 | 2.6 | halb | Er liegt wieder |
-| 29 | 88.2 | 2.0 | nah | Die Naht am Mund, die Zunge arbeitet |
-| 30 | 90.2 | 1.6 | weit | Blick durch den Lukenspalt nach unten |
-| 31 | 91.8 | 1.4 | nah | Daumen tippt, 03:34 |
-| 32 | 93.2 | 2.3 | halb | Dus Augen gehen auf und nach oben |
-| 33 | 95.5 | 2.4 | weit | Die Kamera folgt zur offenen Luke |
-| 34 | 97.9 | 2.0 | halb | Handy am Spalt, 03:39 bis 03:41 |
-| 35 | 99.9 | 1.4 | nah | Dus Handy, 03:41 bis 03:42 |
-| 36 | 101.3 | 1.8 | halb | Handy am Spalt, 03:42 weiter |
-| 37 | 103.1 | 3.6 | weit | Dachboden: er liegt am Spalt und telefoniert |
-| 38 | 106.7 | 3.9 | halb | Luke fliegt auf, **Schreck 3** |
-| 39 | 110.6 | 2.8 | weit | Zweites Paar Beine kommt herunter |
-| 40 | 113.3 | 1.6 | weit | Zu dritt im Bett, vom Fußende |
-| 41 | 114.9 | 3.0 | halb | Finger zieht den zwölften Strich |
-| 42 | 117.9 | 2.5 | halb | Der von oben spricht neben Du |
-| 43 | 120.5 | 5.5 | weit | Von oben wie Bild 1, beide sehen zur Decke, **Schreck 4** |
+| 26 | 80.1 | 3.9 | weit | Elf Nächte im Schnelldurchlauf, elf T-Shirts |
+| 27 | 84.0 | 1.6 | weit | Haus bei Nacht, Zeit ist vergangen |
+| 28 | 85.6 | 1.7 | weit | Zurück im Zimmer: er legt sich genau beim Wort hin |
+| 29 | 87.3 | 2.6 | halb | Er liegt wieder |
+| 30 | 89.9 | 2.0 | nah | Die Naht am Mund, die Zunge arbeitet |
+| 31 | 91.9 | 1.6 | weit | Blick durch den Lukenspalt nach unten |
+| 32 | 93.5 | 1.4 | nah | Daumen tippt, 03:34 |
+| 33 | 94.9 | 2.3 | halb | Dus Augen gehen auf und nach oben |
+| 34 | 97.2 | 2.4 | weit | Die Kamera folgt zur offenen Luke |
+| 35 | 99.6 | 2.0 | halb | Handy am Spalt, 03:39 bis 03:41 |
+| 36 | 101.6 | 1.4 | nah | Dus Handy, 03:41 bis 03:42 |
+| 37 | 103.0 | 1.8 | halb | Handy am Spalt, 03:42 weiter |
+| 38 | 104.8 | 3.6 | weit | Dachboden: er liegt am Spalt und telefoniert |
+| 39 | 108.4 | 3.9 | halb | Luke fliegt auf, **Schreck 3** |
+| 40 | 112.3 | 2.8 | weit | Zweites Paar Beine kommt herunter |
+| 41 | 115.0 | 1.6 | weit | Zu dritt im Bett, vom Fußende |
+| 42 | 116.6 | 3.0 | halb | Finger zieht den zwölften Strich |
+| 43 | 119.6 | 2.5 | halb | Der von oben spricht neben Du |
+| 44 | 122.2 | 5.5 | weit | Von oben wie Bild 1, beide sehen zur Decke, **Schreck 4** |

@@ -1,6 +1,6 @@
 # Seit elf Nächten liegt jemand neben dir (`elfnaechte`): Texte zum Hochladen
 
-Kanal: Horror Stories. Kurzer Film (2:06): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Nicht geplant**, erst nach Erlaubnis des Nutzers. Kennzeichnung „KI-Inhalt" an, „nicht für Kinder", öffentlich.
+Kanal: Horror Stories. Kurzer Film (2:08): ganzer Film auf TikTok, als Instagram-Reel und als YouTube-Short. **Nicht geplant**, erst nach Erlaubnis des Nutzers. Kennzeichnung „KI-Inhalt" an, „nicht für Kinder", öffentlich.
 
 **Titelbilder:** Bildidee 5 (Augen verdeckt: ein Anruffenster liegt über den Augen). `titelbilder/elfnaechte-1.jpg` „Wer geht da ran?" (Empfehlung), `titelbilder/elfnaechte-2.jpg` Blick von oben, „Seit elf Nächten". Beide hochkant.
 
