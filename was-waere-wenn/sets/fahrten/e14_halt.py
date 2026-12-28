@@ -41,9 +41,9 @@ else:
     # ende: aus dem Gang auf die beiden, die Uhr darueber
     _F('ende', *zug((3.2, 3.02, 1.72), (-.3, 3.3, 1.95), (2.7, 3.05, 1.72), (-.3, 3.32, 1.98), 27, 3), puppen=[P(DU, .5, 3.55, .44), P((1.45, '#8fc4e8'), 1.2, 3.4, .44)], ohne=_st)
     # schuppen: von draussen durchs Fenster auf Papas Gesicht ueber DUs Schulter
-    _F('schuppen', *zug((1.48, 5.55, 1.62), (1.25, 3.5, 1.40), (1.42, 5.2, 1.60), (1.27, 3.5, 1.42), 33, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.55, 3.36, .44)], ohne=_re + _rd)
+    _F('schuppen', *zug((1.48, 5.55, 1.62), (1.25, 3.5, 1.40), (1.42, 5.2, 1.60), (1.27, 3.5, 1.42), 33, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.55, 3.36, .44)], ohne=_re + _rd + _st + _g('windfang'))
     # schluss: die beiden von der Seite, links oben die Uhr
-    _F('schluss', *zug((3.0, .75, 1.72), (.55, 3.4, 1.75), (2.6, 1.15, 1.70), (.55, 3.4, 1.80), 26, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.5, 3.36, .44)], ohne=_li + _st + _rd)
+    _F('schluss', *zug((3.0, .75, 1.72), (.55, 3.4, 1.75), (2.6, 1.15, 1.70), (.55, 3.4, 1.80), 26, 3), puppen=[P(DU, .95, 3.5, .44), P((1.45, '#8fc4e8'), 1.5, 3.36, .44)], ohne=_li + _st + _rd + _g('sitzvorn'))
     # raus: DUs Blick durch die Tuer auf das Haus
     _F('raus', *zug((.98, 2.6, 1.72), (.25, 9.5, 1.85), (.66, 3.75, 1.66), (.12, 9.5, 1.72), 27, 4), ohne=_ks + _ka + _st)
     # abdruck: eingedrueckter Rasen, Zettel
