@@ -62,6 +62,20 @@ def ruth(t, loc=(0, 1.86), dr=0., seed=3, licht=1.):
     from actors import eyes; gesichter(); h = mensch('ruth', 'drinnen', loc=loc, dreh=dr); Mo.idle(h, 0, t.N+2, seed=seed, amount=.8); [umfaerben(h, q, '#20477f', 6.) for q in ('coat', 'lapels')]; e = Vector(eyes(h)); licht and gesichtslicht(e, licht); return h, e
 def viktor(t, loc=(0, -2.1), dr=180., seed=5, licht=0.):
     from actors import eyes; gesichter(); h = mensch('viktor', 'anzug', 'sitzt', loc=loc, dreh=dr); Mo.idle(h, 0, t.N+2, seed=seed, amount=.7); return h, Vector(eyes(h))
+def ohne_manschette(h):
+    """the shirt ends inside the coat sleeve (its cuff hung around the wrist as a loose ring)"""
+    import bmesh; o = h.parts['top']; gi = {g.index for g in o.vertex_groups if g.name.split('.')[0].rstrip('0123456789-') in ('lowerarm', 'wrist', 'metacarpal', 'finger')}; b = bmesh.new(); b.from_mesh(o.data); d = b.verts.layers.deform.active; w = [q for q in b.verts if sum(x for g, x in q[d].items() if g in gi) > .5]; print('Manschette', len(w), len(b.verts), flush=True); bmesh.ops.delete(b, geom=w, context='VERTS'); b.to_mesh(o.data); b.free()
+def aermelende(h, s, N, r0=.059, r1=.052, lang=.17, vor=-.006):
+    """a clean end of the coat sleeve: slightly creased cloth tube around the wrist that follows the forearm; the twisted hem of the coat is cut off"""
+    import bmesh; o = h.parts['coat']; P = Mo._solve(h, 1); w_ = P.head('wrist.'+s); e_ = P.head('lowerarm01.'+s); ax = (w_-e_).normalized(); b = bmesh.new(); b.from_mesh(o.data); w = [q for q in b.verts if -.045 < (q.co-w_).dot(ax) < .2 and ((q.co-w_)-ax*(q.co-w_).dot(ax)).length < .11]; print('Saum', len(w), flush=True); bmesh.ops.delete(b, geom=w, context='VERTS'); b.to_mesh(o.data); b.free()
+    n, m = 64, 40; V = []; F = []
+    for j in range(m):
+        u = j/(m-1); r = r0+(r1-r0)*min(1, u*1.15)**.8-.016*max(0, 1-u/.35)**2
+        for i in range(n): a = 2*PI*i/n; k = 1+.035*math.sin(u*17+1.3*math.sin(a+.5))*(1-u)*min(1, u*5)+.012*math.sin(a*3+u*5); V.append((r*k*math.cos(a), .90*r*k*math.sin(a), -lang+u*(lang+vor)))
+    F = [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(m-1) for i in range(n)]; c = _mesh('aermelende', V, F, o.data.materials[0]); q = c.modifiers.new('d', 'SOLIDIFY'); q.thickness = .004; q.offset = -1; c.rotation_mode = 'QUATERNION'; alt = None
+    for f in range(1, N+1):
+        P = Mo._solve(h, f); W = h.rig.matrix_world; b_ = W @ P.pos('wrist.'+s); a_ = W @ P.pos('lowerarm01.'+s); z = (b_-a_).normalized(); x = Vector((0, 0, 1)).cross(z).normalized(); R = Matrix((x, z.cross(x), z)).transposed().to_quaternion(); R = -R if alt is not None and alt.dot(R) < 0 else R; alt = R; c.location = b_; c.rotation_quaternion = R; c.keyframe_insert('location', frame=f); c.keyframe_insert('rotation_quaternion', frame=f)
+    return c
 # ================================================================= cards and money
 def karte_bild(gold=False):
     """invented boarding pass: plane, route, seat 14A"""
