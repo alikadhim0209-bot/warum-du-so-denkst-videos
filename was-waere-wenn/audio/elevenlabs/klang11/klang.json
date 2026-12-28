@@ -1156,5 +1156,23 @@
   "dateien": [
    "baenke_rumpeln.mp3"
   ]
+ },
+ "tuete_aufblasen": {
+  "art": "k",
+  "dateien": [
+   "tuete_aufblasen.mp3"
+  ]
+ },
+ "hickser": {
+  "art": "k",
+  "dateien": [
+   "hickser.mp3"
+  ]
+ },
+ "niesen_unterdrueckt": {
+  "art": "k",
+  "dateien": [
+   "niesen_unterdrueckt.mp3"
+  ]
  }
 }

@@ -80,6 +80,30 @@
 "id": "musik#0"
 },
 {
+"name": "niesen_unterdrueckt",
+"t": 183.5,
+"vol": 0.6,
+"id": "schluckauf#3"
+},
+{
+"name": "hickser",
+"t": 197.45,
+"vol": 0.6,
+"id": "schluckauf#9"
+},
+{
+"name": "tuete_aufblasen",
+"t": 198.35,
+"vol": 0.55,
+"id": "schluckauf#9"
+},
+{
+"name": "hickser",
+"t": 199.6,
+"vol": 0.4,
+"id": "schluckauf#9"
+},
+{
 "name": "r_menge",
 "t": 206,
 "vol": 0.4,
