@@ -123,3 +123,4 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 ## Wasserzeichen (über die Videozentrale weitergegeben, 28.12., nur NEUE Videos)
 - @mord.akteee und darunter 22 auf neutralen eigenen Dingen in der Szene (Aktenmappe, Kalender, Tasse). Nie auf echten Fotos, nachgebauten Beweisen, Opfern oder Tätern.
 - Bilder: Repo Claude-AI, Branch claude/bold-cerf-z1u105, zentrale/wasserzeichen/ (mordakte-…). Beim nächsten neuen Film ansehen und Ali im Probebild zeigen.
+- Nach jedem Schnitt die letzten 10 Sekunden prüfen: Der letzte Satz muss ganz zu hören sein (weitergegeben über die Videozentrale, 28.12.).
