@@ -37,6 +37,25 @@ Das Thema muss nicht aufregend sein, es muss sich **neu** anfühlen. Nie mit dem
 4. **Beweis:** Am Ende etwas Genaues, mit dem man es sich merkt, hier ein Fund in der Geschichte, der alles erklärt.
 Jeder Schritt bringt ein neues Bild. Grenzen: Der Anfang verspricht nur, was das Video zeigt; nichts Falsches als Tatsache; nicht jedes Mal derselbe Satzbau. **Vor dem Bauen** die vier Sätze lesen (stehen oben in `plan.md`) und prüfen, dass jedes Kapitel mindestens einen davon im Bild trägt.
 
+## Neu am 28.12. (gilt für alles, was noch nicht fertig gerechnet ist)
+**Häufige Fehler, gleich im Baustein beheben, nicht nur im einen Kapitel:**
+- Hand geht durch Gesicht, Körper oder Gegenstand; Daumen schaut hinter Stange oder Rad als Extrafinger heraus -> Griffpunkt festlegen, jeden Griff in 8 Bildern ansehen (14: Haltestange, Brot; 15: Rad, Telefon, Bohrer).
+- Hand schwebt nach dem Ablegen, Füße rutschen, Figur ohne Schatten.
+- Gegenstand oder Handlung ist schon vor dem Wort da -> erst ab dem Wort zeigen.
+- Gezeigte Menge passt nicht zur gesprochenen (14: Brote, Tonnen, Uhrzeiten; 15: Zentimeter bis Rot, Zahl der Löcher und Strahlen).
+- Kleidung, Gegenstand, Licht oder Hand wechselt am Schnitt -> Anschlussliste je Szene, je 3 Bilder vor und nach dem Schnitt ansehen.
+- Tür, Fenster oder Klappe geht von selbst auf -> jede braucht eine Hand am Griff.
+- Tränen und Wasser laufen mit der Schwerkraft und hören auf, sie kleben nicht.
+- Kleiner heller Gegenstand wirkt wie ein weißer Klotz -> formen, groß ansehen.
+
+**Prüfer sparsam:** je Kapitel nur eine Runde mit einem Unteragenten (`model: "sonnet"`), höchstens 10 Bilder, höchstens 6 Fehler: `Sekunde | grob oder klein | was falsch ist | wie man es behebt`. Grobes beheben, danach nur die geänderten Stellen ansehen. Kein zweiter ganzer Durchlauf.
+
+**Licht und Wetter, wo es zur Szene passt:** Häuser mit Rahmen, Simsen, Rohren, Dachkanten · Fenster und Schilder leuchten, nicht alle, warm und kalt gemischt (14: Morgen vor Sonnenaufgang; 15: Regenabend) · Nebel, in dem man Lichtkegel von Laternen und Scheinwerfern sieht (Bus, Müllauto) · Regen als Streifen an der Kamera vorbei, Ringe in Pfützen, Licht spiegelt sich. Nur einbauen, wenn die Kulisse noch nicht fertig gerechnet ist.
+
+**Figuren:** Nebenfiguren sympathisch und verschieden (Alter, Gesichtsform, Haare, Kleidung). Wache Augen mit Lichtpunkt. Fertige Figuren bleiben, wie sie sind.
+
+**Nach dem letzten Kapitel** schickt jeder Teil mir höchstens 3 Zeilen: `Gelernt: Fehler -> so von Anfang an`.
+
 ## Regeln
 - Höchstens zwei schwere Rechnungen zugleich, immer mit `flock /tmp/ww-schwer1` oder `/tmp/ww-schwer2`. Lange Befehle im Hintergrund, nicht in Schleifen warten.
 - Push nur auf den eigenen Branch. Andere Kapitel und Folgen und `engine/` nicht ändern. Steckt dort ein echter Fehler: klein, rein ergänzend, und melden.
