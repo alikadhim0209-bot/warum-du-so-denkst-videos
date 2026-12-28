@@ -35,10 +35,14 @@ module.exports = (S, T) => {
     if (k.wt < t1) A(k, nm, [.53, y, z], { blick: 90, legs: 'sit', seat: 16, dangle: 'tief', arms: 'cheer', lean: -8, emo: 'joy', squash: F.q * .5 });
     else A(k, 'du', sp.welt, { blick: [[0, 90], [sp.t1 + .4, 90], [sp.t1 + 1, -40]], legs: [[0, 'jump'], [sp.t1, 'landen'], [sp.t1 + .35, 'stand']], arms: [[0, 'cheer'], [sp.t1 + .3, 'hips']], emo: [[0, 'joy'], [sp.t1 + .6, 'smile']] }); });
 
-  // 7 Schnitt durch das Haus: DU geht eine hoch (aelter), zurueck, dann eine runter (juenger). Kreidezahlen leuchten
-  S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); const h = k.w('hoch'), a = k.w('runter');
-    H.stufe(k, 'du', { treppe: 'haus', lauf: [[0, 0], [h, 1], [h + 1.0, 0]], blick: -90, emo: 'curious', ...(k.wt > a - .9 ? { alpha: 0 } : {}) });
-    if (k.wt > a - .9) H.stufe(k, 'du', { treppe: 'keller', vor: [a - .9 - 1.6, 0, -3.3, 0], lauf: [[a - .1, 0], [a + .35, -1]], stil: 'geht', emo: 'happy' }); });
+  // 7a Schnitt durch das ganze Haus (Ausschnitt wie in 04, 07, 11): DU steht klein im Flur, winkt
+  const imFlur = (k, o) => A(k, 'du', [0, -3.0], { blick: 0, ...o });
+  S(6, 'e16_haus_s', { fahrt: 'e16_haus_s_haus' }, k => { k.weg([0, .3, 'lin']); imFlur(k, { emo: 'happy', arms: [[0, 'down'], [.3, 'wave'], [1.4, 'down']] }); });
+  // 7b naeher: eine Stufe hoch (aelter), zurueck, dann eine runter (juenger). Die Kreidezahl leuchtet
+  S([6, 'Eine'], 'e16_haus_s', { fahrt: 'e16_haus_s_f_flur' }, k => { k.weg([0, .8, 'lin']); k.hand(1.5); const h = k.w('hoch'), r = k.w('runter');
+    if (k.wt < h + 1.05) H.stufe(k, 'du', { treppe: 'haus', vor: [0, 0, -3.0, 0], lauf: [[h - .35, 0], [h, 1], [h + .75, 0]], emo: [[0, 'curious'], [h + .1, 'surprised'], [h + .8, 'happy']] });
+    else H.stufe(k, 'du', { treppe: 'keller', vor: [h + 1.05, 0, -3.32, 0], lauf: [[r + .1, 0], [r + .55, -1]], stil: 'geht', kreide: 0, emo: [[0, 'happy'], [r + .65, 'joy']] });
+    H.zahl(k, 1, r + .55); });
 
   // 8 Alle draengen zur Kellertuer, nur Oma sitzt und strickt
   S(7, FL, fa('tot'), k => { k.weg([0, 1, 'sanft']); k.hand(3); const n = k.w('Nur');
