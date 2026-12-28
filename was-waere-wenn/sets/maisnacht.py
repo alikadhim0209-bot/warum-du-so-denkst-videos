@@ -1,6 +1,7 @@
 """Maisfeld bei Nacht mit Maehdrescher (Folge 12). Bausteine: sets/mais.py. Bewegte Fassung der Ansicht a: sets/maisfahrt.py
   python3 sets/maisnacht.py [--view a|b] [--final]   -> build/plates/maisnacht_<view>.jpg
 a = in der Gasse, der Maehdrescher kommt auf die Kamera zu (Fahrer als Figur im Anker 'fahrer', davor die Vordergrundebene)
+c = wie a, aber die Maschine steht (Spitzen der Abteiler bei y = -1,05), hell vom Gedankenbild ueber DU, sparsame Geometrie: nur fuer Kamerafahrten (sets/fahrten/maisnacht.py, Kapitel 26 und 28)
 b = Totale ueber das Feld, Ort und Erntefest hinten, Anker 'baer': der Eisbaer steht IM Mais, die Reihen davor liegen in der Vordergrundebene
 Masse: Reihenabstand 0,75 m, 8 Reihen = 6 m Schneidwerk, Mais 2,2 bis 2,65 m hoch."""
 from mais import *
@@ -32,6 +33,33 @@ if 'a' in ansicht:
     nacht(.42, .32)
     camera((.75, -7.4, 1.05), (.1, 0, 1.95), 25)
     render('maisnacht', 'a', {'du': (-1.0, -4.3, 0), 'gasse': (0, -3.6, 0), 'papa': (.95, -4.2, 0), 'fahrer': M_.sitz, **{'lampe%d' % i: p for i, p in enumerate(M_.lampen)}}, fg=M_.vorn, samples=48 if FIN else 10, exposure=.42)
+
+if 'c' in ansicht:
+    reset(12); mais.neu()
+    rnd = random.Random(5); erde = mais._erde()
+    acker(-3.6, -7.4, 3.6, 1.5, .03, erde); acker(-30, 1.5, 30, 40, .3, erde); acker(-30, -7.4, -3.6, 1.5, .09, erde); acker(3.6, -7.4, 30, 1.5, .09, erde)
+    schollen(-3.4, -7.2, 3.4, 1.0, 1100, rnd, .06, erde)
+    H = [mais_mesh('h%d' % i, [(0, 0)], 40 + i, 12, True, 9) for i in range(14)]
+    HF = [mais_mesh('f%d' % i, [(0, 0)], 70 + i, 9, True, 5) for i in range(8)]
+    for j in range(-20, 21):
+        x0 = j * .75 + .375; y = -7.2 + rnd.random() * .1
+        while y < 13:
+            y += .17 * rnd.uniform(.8, 1.2)
+            if abs(x0) < 3.05 or rnd.random() < .04: continue
+            x = x0 + rnd.uniform(-.035, .035)
+            setz(rnd.choice(H if abs(x0) < 5.5 and y < 5 else HF), x, y, bz(x, y) - .02, (rnd.uniform(-.05, .05), rnd.uniform(-.05, .05), rnd.uniform(0, 6.28)), rnd.uniform(.9, 1.08))
+    def frei(x, y): return -1.9 < x < 1.3 and -3.7 < y < -1.2                    # hier sitzen und knien die Figuren
+    for i in range(34):                                                         # umgedrueckte Pflanzen, der Platz der Figuren bleibt frei
+        x, y = rnd.uniform(-2.7, 2.7), rnd.uniform(-6.4, -1.2)
+        if -2.6 < x < 1.9 and y > -4.4: continue
+        setz(rnd.choice(H), x, y, bz(x, y) + .03, (math.radians(rnd.uniform(84, 91)), 0, rnd.gauss(0, .9)), (.95, .42, .9))
+    reste(-3.4, -7, 3.4, -.6, 620, rnd); stoppeln([j for j in range(-4, 4) if j not in (-2, -1, 0)], -7, -1.4, rnd, .24)
+    M_ = Maschine(); M_.stell(0, 0, 3.1)
+    baeume(-46, 46, 40, 40, rnd); sterne(420, zmin=.03)
+    area(-3.0, -6.6, 4.2, 3.0, 330, '#c3d6ff', (48, 0, -22)); area(0, -4.0, 7.5, 5.0, 820, '#d6e6ff', (8, 0, 0))
+    nacht(.46, .32)
+    camera((.6, -6.6, 1.35), (-.1, -1, 1.1), 27)
+    render('maisnacht', 'c', {'du': (-.95, -2.9, 0), 'papa': (.35, -2.65, 0), 'papasitzt': (-.12, -2.95, 0), 'leiter': (1.28, .95, 0), 'fahrer': M_.sitz, 'baer': (-.95, 24, 0), 'spitze': (-.75, -1.05, .1), **{'lampe%d' % i: p for i, p in enumerate(M_.lampen)}}, samples=48 if FIN else 10, exposure=.42)
 
 if 'b' in ansicht:
     reset(13); mais.neu()
