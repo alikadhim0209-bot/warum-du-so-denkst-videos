@@ -64,6 +64,11 @@ if __name__ == '__main__':
                 bus(0, 0, tuer=1); buslicht(1.4)
                 cyl(-6.6, 2.6, .12, .045, 2.6, mat('#8a93a3', .4, .5)); cyl(-6.6, 2.6, 0, .32, .05, mat('#f2c53d', .5), rot=(90, 0, 0), bevel=.01).location = (-6.6, 2.6, 2.7); text('H', -6.6, 2.64, 2.7, .42, mat('#3d8f56', .5), rot=(90, 0, 180)); _k(-6.85, -6.35, 2.57, 2.63, 1.5, 2.2, mat('#fff6e4', .6), .01); text('SCHULSTRASSE', -6.6, 2.64, 2.3, .13, mat('#2a2540', .6), rot=(90, 0, 180))
                 bau(lambda: bench(0, 0), -9.0, 4.6, .12, 180)
+                for y in (-.92, .92):                                    # Scheinwerferkegel im Morgendunst
+                    for a in (0, 60, 120):
+                        c, q = math.cos(math.radians(a)) * .16, math.sin(math.radians(a)) * .16
+                        lichtbahn([((-5.6, y - c, .72 - q), (-5.6, y + c, .72 + q))], (-1, 0, -.05), 6.5, '#ffe9bd', .22)
+                    spot(-5.65, y, .72, (-12, y, 0), 160, '#ffe2ae', 50, .6, .06)
             bl._world('#a9bfe6', '#ffd2a8', .8); bl._sun((74, 0, 118 if v == 'l' else 62), 2.6, '#ffc48e', 1.5)
         camera(*{'f': ((-1.6, .1, 1.75), (-5.2, 0, 1.6), 24), 'h': ((-1.5, 6.6, 1.6), (-4.2, 1.2, 1.5), 27), 'l': ((-.5, -2.4, 1.3), (-1.2, 3.2, 1.3), 27)}[v])
         render('e14_bus', v, ANK)
