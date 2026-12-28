@@ -46,3 +46,10 @@ was wäre wenn,was wäre wenn du,beruf tauschen,berufe,jeden montag,zahnarzt,feu
 
 ## Hashtags für Shorts und TikTok
 #waswärewenn #berufe #animation #storytime #feuerwehr #opa #geschichte #zahnarzt
+
+## Thumbnails
+1. `thumbnail_1.jpg` – ERST SEIT HEUTE. Der Busfahrer steht mit dem Bohrer beim Zahnarzt (Favorit)
+2. `thumbnail_2.jpg` – ER IST FRISEUR. Im Cockpit mit dem Heft „FLIEGEN Teil 1“
+3. `thumbnail_3.jpg` – 83 JAHRE, 4. KLASSE. Frau Becker meldet sich zwischen den Kindern
+
+Neu bauen: `V2=1 node ep15-montag/thumbs.js` (Hintergründe liegen in `uebergabe/ep15/platten`)
