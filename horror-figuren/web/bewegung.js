@@ -179,6 +179,7 @@ export class Spieler {
     for (const q of alle) { let y = (W[0][1].voll[q] || 0) * W[0][2]; for (let i = 1; i < W.length; i++) { const u = (t - W[i][0] - lag(q)) / W[i][3]; if (u <= 0) break; y = mix(y, (W[i][1].voll[q] || 0) * W[i][2], zug(u, .06)); } x[q] = y; }
     if (alle.has('traene')) { let z = 0; W.forEach(([z0, e, k, d], i) => { if (t > z0 && e.voll.traene) z = Math.max(z, e.voll.traene * k * zug((t - z0) / d, .06) * (1 - weich((t - (W[i + 1]?.[0] ?? 1e9) - 1.2) / 3.5))); }); x.traene = z * (this.art.traenen ?? 1); }   // Traenen trocknen langsam
     if (this.art.traeneMin) x.traene = Math.max(x.traene || 0, this.art.traeneMin(t));   // nasse Spur bleibt ueber Schnitte hinweg stehen
+    this.art.traeneFluss?.(t, x.traene || 0);
     const KP = (e, k) => [...e.p.map((q) => q * k), (e.auf ?? AUFR[e.name] ?? .2) * k, (SCHU[e.name] || 0) * k, (VOR[e.name] || 0) * k], r = spur(W.map(([z0, e, k, d]) => [z0 + .05, KP(e, k), d * 1.5]), t, mv, .5, .05); p = r.slice(0, 3); auf = r[3]; sch = r[4]; vor = r[5];
     let sl = 0; for (let i = 0; i < W.length; i++) if (t > W[i][0] && t < (W[i + 1]?.[0] ?? 1e9)) sl = W[i][1].name === 'Schluchzen' || W[i][1].name === 'Weinen' ? 1 : 0;
     return { m: x, p, auf: cl(auf, 0, 1.2), sch, vor, nicken: sl * Math.max(0, sin(t * 11)) * 1.6 * weich(ns(t * .8, 4) * 2 + .5), schuetteln: 0 };
