@@ -230,6 +230,43 @@ with At():
     cyl(-11.25, 5.3, -.02, .62, .05, mat('#7a5238', 1, noise=.3), seg=28)
 
 
+# ---------- Papas Auto (ab Kapitel 05 mit plattem Vorderreifen auf dem Platz) ----------
+AUTO_ORT = (8.2, -1.2, 0)                                                      # parkt rechts, Schnauze zeigt zur Kamera-Seite links (Westen)
+
+
+def _auto(platt=True):
+    """Kleines rundes Auto, Schnauze +x, 3.3 m lang. Fenster sind offen (Figur dahinter setzen und mit dem Fenster beschneiden: Fahrerfenster lokal x -.30...45, z .95..1.36, y -.70)."""
+    la, du_, ch, gl_ = mat('#6fb7c9', .28, .1), mat('#2b2a3a', .8), mat('#d5dde4', .25, .8), mat('#bfe3ee', .1)
+    neig = -.075 if platt else 0
+    U = [(-1.62, .34), (1.60, .34 + neig), (1.68, .52 + neig), (1.62, .74 + neig), (1.30, .86 + neig), (.72, .93 + neig / 2), (-1.18, .93), (-1.58, .84), (-1.68, .60)]
+    prism(U, 1.50, la, (0, 0, 0), bevel=.10)
+    prism([(-1.60, .30), (1.60, .30 + neig), (1.60, .42 + neig), (-1.60, .42)], 1.54, du_, (0, 0, 0), bevel=.03)
+    D = [(.72, .92 + neig / 2), (.34, 1.38), (.06, 1.44), (-.72, 1.44), (-1.02, 1.36), (-1.30, .92)]
+    for y in (-.66, .66):                                                      # Dachrahmen und Saeulen
+        tube([(x, y * (1 if z < 1.2 else .93), z) for x, z in D], .036, la); tube([(-.36, y, .92), (-.36, y * .93, 1.43)], .032, la); tube([(-1.30, y, .93), (.72, y, .93 + neig / 2)], .03, ch)
+    prism([(.36, 1.37), (.06, 1.42), (-.72, 1.42), (-1.02, 1.34), (-1.0, 1.40), (-.70, 1.50), (.08, 1.50), (.40, 1.42)], 1.27, la, (0, 0, 0), bevel=.03)
+    box(-.55, 0, .62, .5, 1.2, .36, mat('#8a5a4a', .9), .06); box(-.80, 0, .9, .14, 1.2, .34, mat('#8a5a4a', .9), .06); box(.55, 0, .80, .22, 1.3, .16, du_, .04)     # Sitz, Armaturenbrett
+    ring_ = [(.40 + .05 * math.sin(q / 24 * 6.283), .33 + .17 * math.cos(q / 24 * 6.283), 1.02 + .16 * math.sin(q / 24 * 6.283)) for q in range(24)]; tube(ring_, .016, du_, True)
+    for x, pl in ((-1.02, 0), (1.04, 1)):
+        for s_ in (-1, 1):
+            p_ = platt and pl and s_ > 0; r_ = .31; q = .075 if p_ else 0
+            P = [(x + math.cos(i / 36 * 6.283) * r_ * (1.10 if p_ and math.sin(i / 36 * 6.283) < -.6 else 1), max(.012, r_ - q + math.sin(i / 36 * 6.283) * r_)) for i in range(36)]
+            prism(P, .20, du_, (x * 0, s_ * .69, 0), bevel=.03)
+            with At(x, s_ * .69 + s_ * .105, r_ - q):
+                ball(0, 0, 0, .17, ch, scale=(1, .32, 1)); ball(0, s_ * .045, 0, .055, mat('#f3f6f8', .4), scale=(1, .5, 1))
+    for s_ in (-1, 1):
+        ball(1.60, s_ * .50, .70 + neig, .125, mat('#fff6d8', .15)); ball(-1.62, s_ * .56, .70, .08, mat('#d8453a', .3)); tube([(.55, s_ * .72, 1.0), (.60, s_ * .84, 1.03)], .014, ch); box(.60, s_ * .89, .97, .05, .16, .11, la, .02)
+        box(-.08, s_ * .765, .80, .14, .02, .025, ch, .008)
+    box(1.715, 0, .47 + neig, .02, .46, .11, mat('#ffffff', .5), .008); box(1.68, 0, .60 + neig, .03, .7, .10, du_, .02)     # Kennzeichen, Kuehlergrill
+    for y in (-.752, .752):                                                    # Tuerfugen
+        tube([(.50, y, .46), (.52, y, .90)], .006, du_); tube([(-.36, y, .46), (-.36, y, .90)], .006, du_)
+    box(1.67, 0, .40 + neig, .07, 1.4, .10, ch, .03); box(-1.67, 0, .42, .07, 1.4, .10, ch, .03)
+
+
+AUTO = gruppe('auto', AUTO_ORT, _auto)
+AUTO.rotation_euler = (math.radians(-2.2), 0, math.radians(200))
+
+
 def tag(uhr):
     """Sonnenstand 9 bis 12 Uhr."""
     q = (uhr - 9) / 3; sonne(37 + 23 * q, 30 - 44 * q, 3.4 + .3 * q, ('#ffe0ae', '#ffe8c2', '#fff0d6', '#fff4e2')[min(3, int(q * 3.01))])
@@ -238,7 +275,7 @@ def tag(uhr):
 ZUST = dict(uhr=9, t=0, st=0, r=0, stuhl=True)
 
 
-def zustand(uhr=9, t=0, st=0, r=0, stuhl=True, gegen=None):
+def zustand(uhr=9, t=0, st=0, r=0, stuhl=True, gegen=None, auto=False):
     """vorher-Funktion fuer Fahrten: Uhrzeit, Tuerwinkel, Stein, Risslaenge."""
     def f():
         tag(uhr); tuer(t); stein(st); riss(r)
@@ -248,6 +285,9 @@ def zustand(uhr=9, t=0, st=0, r=0, stuhl=True, gegen=None):
         for e in (STUHL, RAD):
             for o in e.children:
                 o.hide_render = not stuhl
+        for o in AUTO.children:
+            o.hide_render = not auto
+    # auto=True: Papas Auto steht auf dem Platz (ab Kapitel 05 Ende in JEDER Einstellung)
     return {'vorher': f}
 
 

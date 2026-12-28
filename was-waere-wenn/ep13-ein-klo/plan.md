@@ -1,6 +1,6 @@
 # Folge 13: Was wäre, wenn es nur EIN KLO für die GANZE STADT gäbe?
 
-Stand: Skript in zweiter Fassung fertig (`script.txt`). **Nichts aufgenommen, keine Bilder gerechnet, keine Credits verbraucht.**
+Stand 28.12.: Stimmen aufgenommen und geprüft (8:43), Kulisse fertig, Drehplan in `REGIE.md`.
 
 ## Idee in einem Satz
 Das einzige Klo der Stadt ist seit Stunden besetzt, die ganze Stadt steht davor, und beim Durchzählen fehlt niemand.
