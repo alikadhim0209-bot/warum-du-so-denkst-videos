@@ -1,0 +1,752 @@
+[
+{
+"id": "zahnarzt.1",
+"sp": "N",
+"text": "Was wäre, wenn jeden Montag alle den Beruf tauschen?",
+"tag": "[intrigued, mischievous, inviting]"
+},
+{
+"id": "zahnarzt.2",
+"sp": "N",
+"text": "Montag, acht Uhr. Du liegst beim Zahnarzt. Er ist seit einer Stunde Zahnarzt.",
+"tag": "[calm, then drily alarming]"
+},
+{
+"id": "zahnarzt.3",
+"sp": "FAHRER",
+"text": "Bitte festhalten.",
+"tag": "[bus driver's announcement, polite routine]"
+},
+{
+"id": "zahnarzt.4",
+"sp": "DU",
+"text": "Was waren Sie denn letzte Woche?",
+"tag": "[polite, increasingly nervous]"
+},
+{
+"id": "zahnarzt.5",
+"sp": "FAHRER",
+"text": "Busfahrer. Türen auf.",
+"tag": "[proud, then professional announcement]"
+},
+{
+"id": "zahnarzt.6",
+"sp": "N",
+"text": "Du machst den Mund auf. Er guckt rein. Er findet den Knopf für den Bohrer nicht. Dann findet er ihn.",
+"tag": "[observing closely, growing dread]"
+},
+{
+"id": "zahnarzt.7",
+"sp": "FAHRER",
+"text": "Nächster Halt: hinten links.",
+"tag": "[clear bus announcement, cheerful]"
+},
+{
+"id": "zahnarzt.8",
+"sp": "N",
+"text": "Du bist schon draußen.",
+"tag": "[fast, breathless, dry]"
+},
+{
+"id": "zahnarzt.9",
+"sp": "N",
+"text": "Draußen regnet es. Seit gestern, und es hört auch erst mal nicht mehr auf.",
+"tag": "[casual, slightly gloomy]"
+},
+{
+"id": "zahnarzt.10",
+"sp": "N",
+"text": "Und in deiner Tasche steckt ein Zettel. Wenn du den vergisst, steht am Donnerstag die ganze Stadt unter Wasser.",
+"tag": "[confiding, suddenly serious]"
+},
+{
+"id": "zahnarzt.11",
+"sp": "N",
+"text": "Das steht auch drauf. Nur hinten.",
+"tag": "[dry, teasing]"
+},
+{
+"id": "losung.1",
+"sp": "N",
+"text": "Jeden Montag um sieben fällt bei allen ein Los durch den Briefschlitz. Da steht dein Beruf drauf. Für eine Woche. Umtausch ausgeschlossen.",
+"tag": "[brisk, matter of fact, enjoying the rules]"
+},
+{
+"id": "losung.2",
+"sp": "N",
+"text": "Der Pilot backt. Der Bäcker repariert Fahrstühle. Und dein Friseur fliegt nach Mallorca. Hoffentlich.",
+"tag": "[quick list, last word doubtful]"
+},
+{
+"id": "losung.3",
+"sp": "N",
+"text": "Einer muss auch in die Schule. Diese Woche ist das Frau Becker. Vierte Klasse, zweite Reihe. Sie ist dreiundachtzig.",
+"tag": "[amused, respectful]"
+},
+{
+"id": "losung.4",
+"sp": "BRANDT",
+"text": "Becker! Wo sind die Hausaufgaben?",
+"tag": "[barking teacher]"
+},
+{
+"id": "losung.5",
+"sp": "BECKER",
+"text": "Die hat der von letzter Woche.",
+"tag": "[cool, cheeky pupil, eighty three years old]"
+},
+{
+"id": "losung.6",
+"sp": "BRANDT",
+"text": "Und wo ist der?",
+"tag": "[irritated, demanding]"
+},
+{
+"id": "losung.7",
+"sp": "BECKER",
+"text": "Der operiert.",
+"tag": "[casual, innocent]"
+},
+{
+"id": "losung.8",
+"sp": "N",
+"text": "Warum die Stadt das macht, sagt dir keiner. Wenn du fragst, reden alle ganz schnell übers Wetter.",
+"tag": "[lower voice, curious, suspicious]"
+},
+{
+"id": "zettel.1",
+"sp": "N",
+"text": "Mitlosen darf man ab zehn. Und du bist am Sonntag zehn geworden.",
+"tag": "[proud, bright]"
+},
+{
+"id": "zettel.2",
+"sp": "N",
+"text": "Du willst zur Feuerwehr. Du willst zur Feuerwehr, seit du laufen kannst. Punkt sieben. Klapp. Dein allererstes Los.",
+"tag": "[burning with excitement, then breathless anticipation]"
+},
+{
+"id": "zettel.3",
+"sp": "N",
+"text": "Klappe vier. Hinsetzen und gucken.",
+"tag": "[crushing disappointment, flat]"
+},
+{
+"id": "zettel.4",
+"sp": "N",
+"text": "Mehr steht da nicht. Du drehst es nicht mal um.",
+"tag": "[offended, dismissive]"
+},
+{
+"id": "zettel.5",
+"sp": "N",
+"text": "Du nimmst eine Serviette und schreibst dir selber eins.",
+"tag": "[sly, determined]"
+},
+{
+"id": "zettel.6",
+"sp": "N",
+"text": "Am Tor von der Feuerwehr steht ein Kontrolleur.",
+"tag": "[tense, sneaking]"
+},
+{
+"id": "zettel.7",
+"sp": "QUAST",
+"text": "Ist das echt?",
+"tag": "[suspicious, trying to look strict]"
+},
+{
+"id": "zettel.8",
+"sp": "DU",
+"text": "Ja.",
+"tag": "[too quick, steady stare]"
+},
+{
+"id": "zettel.9",
+"sp": "QUAST",
+"text": "Gut. Ich mach das erst seit heute.",
+"tag": "[relieved, honest, friendly]"
+},
+{
+"id": "zettel.10",
+"sp": "N",
+"text": "Dann gibt er dir einen Helm. Die Serviette klebt er vorne drauf.",
+"tag": "[triumphant, thrilled]"
+},
+{
+"id": "opa.1",
+"sp": "N",
+"text": "Opa hat diese Woche den Friseurladen. Er kann genau einen Haarschnitt. Den hat jetzt die halbe Straße.",
+"tag": "[fond, dry]"
+},
+{
+"id": "opa.2",
+"sp": "OPA",
+"text": "Und? Was hast du gezogen?",
+"tag": "[casual, friendly, a little too interested]"
+},
+{
+"id": "opa.3",
+"sp": "DU",
+"text": "Feuerwehr!",
+"tag": "[bursting with pride, slightly too loud]"
+},
+{
+"id": "opa.4",
+"sp": "OPA",
+"text": "Schön. Und wer hat die Vier?",
+"tag": "[friendly, then very precise]"
+},
+{
+"id": "opa.5",
+"sp": "DU",
+"text": "Welche Vier?",
+"tag": "[innocent, a touch too fast]"
+},
+{
+"id": "opa.6",
+"sp": "OPA",
+"text": "Klappe vier. Die hat immer einer.",
+"tag": "[quiet, serious]"
+},
+{
+"id": "opa.7",
+"sp": "N",
+"text": "Du guckst in den Spiegel. Du siehst jetzt aus wie alle.",
+"tag": "[deadpan]"
+},
+{
+"id": "opa.8",
+"sp": "DU",
+"text": "Keine Ahnung.",
+"tag": "[evasive, looking away]"
+},
+{
+"id": "opa.9",
+"sp": "N",
+"text": "Opa fegt weiter. Er hat Gummistiefel an. Er hat immer Gummistiefel an, auch im Bett. Bei euch fragt da keiner mehr.",
+"tag": "[thoughtful, amused, slightly mysterious]"
+},
+{
+"id": "feuerwehr.1",
+"sp": "N",
+"text": "Feuerwehr ist das Beste auf der Welt. Dienstag holt ihr eine Katze vom Baum.",
+"tag": "[blissful, excited]"
+},
+{
+"id": "feuerwehr.2",
+"sp": "N",
+"text": "Die Katze macht das jede Woche mit neuen Leuten. Sie zeigt euch, wo die Leiter hinkommt.",
+"tag": "[impressed by the cat, dry]"
+},
+{
+"id": "feuerwehr.3",
+"sp": "QUAST",
+"text": "Leiter bis zum blauen Strich!",
+"tag": "[shouting orders, important]"
+},
+{
+"id": "feuerwehr.4",
+"sp": "N",
+"text": "So einer ist an jedem Haus. Oben, kurz unter dem ersten Stock.",
+"tag": "[noticing, curious]"
+},
+{
+"id": "feuerwehr.5",
+"sp": "DU",
+"text": "Wofür ist der eigentlich?",
+"tag": "[curious, casual]"
+},
+{
+"id": "feuerwehr.6",
+"sp": "QUAST",
+"text": "Für die Leiter.",
+"tag": "[very sure of himself, no idea]"
+},
+{
+"id": "feuerwehr.7",
+"sp": "N",
+"text": "Mittwoch rutschst du siebenunddreißig Mal die Stange runter. Es gibt keinen Einsatz. Es gibt nur die Stange.",
+"tag": "[gleeful, fast, then content]"
+},
+{
+"id": "feuerwehr.8",
+"sp": "N",
+"text": "Abends bringt einer die Pizza. Letzte Woche war er Richter. Er guckt dich lange an.",
+"tag": "[suspenseful, courtroom mood]"
+},
+{
+"id": "feuerwehr.9",
+"sp": "RICHTER",
+"text": "Schuldig.",
+"tag": "[grave judge pronouncing a verdict]"
+},
+{
+"id": "feuerwehr.10",
+"sp": "RICHTER",
+"text": "Elf Euro.",
+"tag": "[same grave judge voice, naming a price]"
+},
+{
+"id": "feuerwehr.11",
+"sp": "N",
+"text": "Der Karton ist nass. Der Bote auch. Bis zum Knie.",
+"tag": "[lighter, then uneasy]"
+},
+{
+"id": "feuerwehr.12",
+"sp": "N",
+"text": "Im Kino zeigt ein Tierarzt den Film. Er hat ihn vorher geimpft.",
+"tag": "[quick, deadpan]"
+},
+{
+"id": "feuerwehr.13",
+"sp": "N",
+"text": "Und im Krankenhaus steht der Weihnachtsmann vom Kaufhaus. Er fragt alle, ob sie brav waren. Dann kriegen sie einen Gips.",
+"tag": "[cheerful, deadpan]"
+},
+{
+"id": "feuerwehr.14",
+"sp": "N",
+"text": "Und es regnet. An der Brücke ist ein Messstab, da malt jemand jeden Morgen einen Strich. Montag einen Meter. Dienstag zwei. Mittwoch drei. Bei vier ist ein roter.",
+"tag": "[slower, worry creeping in, counting up]"
+},
+{
+"id": "feuerwehr.15",
+"sp": "N",
+"text": "Opa fragt jetzt jeden, der sich auf seinen Stuhl setzt: Haben Sie die Vier? Keiner hat sie. Du guckst dir ganz genau deine Schuhe an.",
+"tag": "[uncomfortable, guilty, trying to sound casual]"
+},
+{
+"id": "feuerwehr.16",
+"sp": "MAMA",
+"text": "Weiß jemand, was wir machen müssen, wenn es bis Rot steht?",
+"tag": "[calling into the room, controlled worry]"
+},
+{
+"id": "feuerwehr.17",
+"sp": "N",
+"text": "Mama ist diese Woche Bürgermeisterin. Sie fragt den Chef vom Wasseramt.",
+"tag": "[brisk]"
+},
+{
+"id": "feuerwehr.18",
+"sp": "QUAST",
+"text": "Das war ich letzte Woche. Da hat es nicht geregnet.",
+"tag": "[defensive, innocent]"
+},
+{
+"id": "feuerwehr.19",
+"sp": "MAMA",
+"text": "Und wer ist es diese Woche?",
+"tag": "[sharp, uneasy]"
+},
+{
+"id": "feuerwehr.20",
+"sp": "N",
+"text": "Alle gucken in ihre Listen. Dann gucken sie sich an.",
+"tag": "[slow, sinking feeling]"
+},
+{
+"id": "alarm.1",
+"sp": "N",
+"text": "Donnerstag, vier Uhr nachmittags. Alarm! Endlich. Helm auf, Stange runter, achtunddreißig.",
+"tag": "[thrilled, racing]"
+},
+{
+"id": "alarm.2",
+"sp": "N",
+"text": "Auf der Tafel in der Wache leuchten vier Lampen. Klappe eins, grün. Zwei, grün. Drei, grün.",
+"tag": "[counting, reassured, steady]"
+},
+{
+"id": "alarm.3",
+"sp": "N",
+"text": "Vier ist rot.",
+"tag": "[cold, sudden]"
+},
+{
+"id": "alarm.4",
+"sp": "QUAST",
+"text": "Die leuchtet schon seit Montag. Ich hab zweimal die Birne getauscht.",
+"tag": "[helpful, clueless]"
+},
+{
+"id": "alarm.5",
+"sp": "QUAST",
+"text": "Wer hat denn die Vier?",
+"tag": "[raising his voice, asking everyone]"
+},
+{
+"id": "alarm.6",
+"sp": "N",
+"text": "Keiner sagt was.",
+"tag": "[frozen silence, very quiet but clear]"
+},
+{
+"id": "alarm.7",
+"sp": "N",
+"text": "Der Zettel in deiner Tasche ist inzwischen ganz weich. Du holst ihn raus. Und jetzt drehst du ihn um.",
+"tag": "[guilty, reluctant, slow]"
+},
+{
+"id": "alarm.8",
+"sp": "N",
+"text": "Hinten steht, ganz klein: Wenn das Wasser bei Rot ist, Klappe auf. Sonst ist die Stadt weg.",
+"tag": "[reading tiny print, horror growing]"
+},
+{
+"id": "alarm.9",
+"sp": "DU",
+"text": "Warum steht das denn hinten?",
+"tag": "[outraged, close to panic]"
+},
+{
+"id": "alarm.10",
+"sp": "QUAST",
+"text": "Wo steht was?",
+"tag": "[clueless, friendly]"
+},
+{
+"id": "alarm.11",
+"sp": "N",
+"text": "Du rennst schon.",
+"tag": "[fast, out of breath]"
+},
+{
+"id": "klappe.1",
+"sp": "N",
+"text": "Klappe vier ist ein kleines Haus oben auf dem Damm. Ein Stuhl, ein Fenster, ein großes Rad.",
+"tag": "[arriving, breathless, sober]"
+},
+{
+"id": "klappe.2",
+"sp": "N",
+"text": "Auf der einen Seite ist die Stadt. Auf der anderen Seite ist der Fluss. Der Fluss ist höher.",
+"tag": "[slow, chilling]"
+},
+{
+"id": "klappe.3",
+"sp": "N",
+"text": "Noch zehn Zentimeter bis Rot. Du hängst dich an das Rad. Es bewegt sich nicht. Du hängst dich mit den Füßen dran.",
+"tag": "[desperate effort, straining]"
+},
+{
+"id": "klappe.4",
+"sp": "OPA",
+"text": "Links rum.",
+"tag": "[calm, warm, from the doorway]"
+},
+{
+"id": "klappe.5",
+"sp": "N",
+"text": "Opa steht in der Tür. In Gummistiefeln. Zum ersten Mal sind sie nass.",
+"tag": "[astonished, relieved]"
+},
+{
+"id": "klappe.6",
+"sp": "N",
+"text": "Er guckt kurz auf deinen Helm. Er sagt nichts.",
+"tag": "[brief, caught]"
+},
+{
+"id": "klappe.7",
+"sp": "DU",
+"text": "Woher weißt du das?",
+"tag": "[amazed, breathless]"
+},
+{
+"id": "klappe.8",
+"sp": "OPA",
+"text": "Früher hat hier keiner gelost. Da hatte ich die Vier. Immer. Zwanzig Jahre lang. Außer mir konnte das niemand.",
+"tag": "[matter of fact, old pride, tired]"
+},
+{
+"id": "klappe.9",
+"sp": "OPA",
+"text": "Und dann hatte ich mal Fieber. Eine Nacht.",
+"tag": "[quiet, heavy, remembering]"
+},
+{
+"id": "klappe.10",
+"sp": "N",
+"text": "Er zeigt aus dem Fenster. Auf die Häuser, und auf den blauen Strich.",
+"tag": "[hushed, slow, understanding]"
+},
+{
+"id": "klappe.11",
+"sp": "OPA",
+"text": "Bis dahin.",
+"tag": "[barely more than a breath but clear, sad]"
+},
+{
+"id": "klappe.12",
+"sp": "OPA",
+"text": "Seitdem soll jeder alles mal gemacht haben. Damit es nie wieder nur einer kann.",
+"tag": "[firm, gentle, sincere]"
+},
+{
+"id": "rad.1",
+"sp": "N",
+"text": "Ihr dreht zusammen. Links rum. Es quietscht, es ruckt, und dann habt ihr das Rad in der Hand. Ganz ab.",
+"tag": "[effort, building hope, then flat disaster]"
+},
+{
+"id": "rad.2",
+"sp": "DU",
+"text": "Das ist jetzt nicht gut, oder?",
+"tag": "[very small, polite, terrified]"
+},
+{
+"id": "rad.3",
+"sp": "OPA",
+"text": "Nein.",
+"tag": "[honest, dry]"
+},
+{
+"id": "rad.4",
+"sp": "N",
+"text": "Noch fünf Zentimeter. Unter dir läuft Wasser durch die Wand, erst ein dünner Strahl, dann drei.",
+"tag": "[alarmed, fast]"
+},
+{
+"id": "rad.5",
+"sp": "N",
+"text": "Du nimmst das Telefon. Die Feuerwehr geht nicht ran. Die sucht gerade den mit der Vier.",
+"tag": "[urgent, then dry]"
+},
+{
+"id": "rad.6",
+"sp": "N",
+"text": "Also dich.",
+"tag": "[mortified]"
+},
+{
+"id": "rad.7",
+"sp": "N",
+"text": "Also rufst du alle an.",
+"tag": "[new determination, bright]"
+},
+{
+"id": "rad.8",
+"sp": "N",
+"text": "Was wäre das Schlimmste, was du am Montag ziehen könntest? Schreib den Beruf in die Kommentare. Vielleicht braucht ihn gleich jemand.",
+"tag": "[friendly, direct to the viewer, playful]"
+},
+{
+"id": "alle.1",
+"sp": "N",
+"text": "Zuerst kommt Frau Becker. Mit Schulranzen. Sie zieht eine Schutzbrille raus.",
+"tag": "[heroic entrance, delighted]"
+},
+{
+"id": "alle.2",
+"sp": "BECKER",
+"text": "Ich war im März Schweißerin. Eine Woche.",
+"tag": "[proud, ready for action]"
+},
+{
+"id": "alle.3",
+"sp": "DU",
+"text": "Waren Sie gut?",
+"tag": "[hopeful]"
+},
+{
+"id": "alle.4",
+"sp": "BECKER",
+"text": "Nein.",
+"tag": "[cheerful, completely honest]"
+},
+{
+"id": "alle.5",
+"sp": "N",
+"text": "Sie schweißt das Rad wieder dran. Es sitzt schief. Aber es sitzt.",
+"tag": "[impressed, dry]"
+},
+{
+"id": "alle.6",
+"sp": "N",
+"text": "Herr Brandt war mal Bäcker. Er hat vierzig Kilo Teig dabei, den stopft er in die Löcher.",
+"tag": "[brisk, rousing, amused]"
+},
+{
+"id": "alle.7",
+"sp": "BRANDT",
+"text": "Der war damals schon zu fest!",
+"tag": "[proud, defiant, straining]"
+},
+{
+"id": "alle.8",
+"sp": "N",
+"text": "Dein Friseur ist aus Mallorca zurück. Er leuchtet von oben mit dem Flugzeug.",
+"tag": "[excited, sweeping, dry]"
+},
+{
+"id": "alle.9",
+"sp": "N",
+"text": "Noch einen Zentimeter. Alle hängen am Rad. Es rührt sich nicht. Der Bolzen ist festgerostet, hinten, ganz tief unten im Loch.",
+"tag": "[desperate, straining, hope fading]"
+},
+{
+"id": "alle.10",
+"sp": "N",
+"text": "Da kommt keiner ran. Da bräuchte man einen sehr kleinen, sehr langen Bohrer.",
+"tag": "[slow, thinking, a hint of an idea]"
+},
+{
+"id": "alle.11",
+"sp": "N",
+"text": "Hinter euch geht die Tür auf.",
+"tag": "[hushed, spine tingling]"
+},
+{
+"id": "alle.12",
+"sp": "FAHRER",
+"text": "Nächster Halt: hinten links.",
+"tag": "[calm hero, clear bus announcement]"
+},
+{
+"id": "auf.1",
+"sp": "N",
+"text": "Er findet den Knopf sofort.",
+"tag": "[quick, admiring]"
+},
+{
+"id": "auf.2",
+"sp": "N",
+"text": "Rot. Das Wasser ist bei Rot. Es schwappt über die Kante.",
+"tag": "[loud, urgent, danger]"
+},
+{
+"id": "auf.3",
+"sp": "MAMA",
+"text": "Ist das hier genehmigt?",
+"tag": "[shouting over the water, correct as ever]"
+},
+{
+"id": "auf.4",
+"sp": "OPA",
+"text": "Von dir. Zieh!",
+"tag": "[straining, shouting, amused]"
+},
+{
+"id": "auf.5",
+"sp": "FAHRER",
+"text": "Bitte festhalten! Türen auf!",
+"tag": "[commanding, heroic bus announcement, shouting]"
+},
+{
+"id": "auf.6",
+"sp": "N",
+"text": "Klack.",
+"tag": "[tiny, precise, breath held]"
+},
+{
+"id": "auf.7",
+"sp": "N",
+"text": "Klappe vier geht auf. Der Fluss biegt ab, einmal um die Stadt rum, in die große Wiese. Da ist sonst Minigolf.",
+"tag": "[huge relief, joyful, dry last sentence]"
+},
+{
+"id": "auf.8",
+"sp": "N",
+"text": "An der Brücke sinkt das Wasser. Einen Strich. Noch einen. Der blaue bleibt trocken.",
+"tag": "[calming down, counting, relieved]"
+},
+{
+"id": "auf.9",
+"sp": "N",
+"text": "Alle sitzen auf dem Boden, voller Teig. Opa zieht die Gummistiefel aus. Zum ersten Mal, seit du ihn kennst.",
+"tag": "[warm, exhausted, tender]"
+},
+{
+"id": "auf.10",
+"sp": "DU",
+"text": "Opa? Ich hatte die Vier. Von Anfang an.",
+"tag": "[ashamed, brave, quiet]"
+},
+{
+"id": "auf.11",
+"sp": "OPA",
+"text": "Ich weiß.",
+"tag": "[calm, kind]"
+},
+{
+"id": "auf.12",
+"sp": "DU",
+"text": "Seit wann?",
+"tag": "[surprised, small]"
+},
+{
+"id": "auf.13",
+"sp": "OPA",
+"text": "Seit du an dem Rad hingst. Und Feuerwehr schreibt man mit h.",
+"tag": "[gentle, then teasing]"
+},
+{
+"id": "montag.1",
+"sp": "N",
+"text": "Montag, sieben Uhr. Klapp. Du nimmst das Los und drehst es als Erstes um.",
+"tag": "[brisk, alert, wiser now]"
+},
+{
+"id": "montag.2",
+"sp": "N",
+"text": "Hinten steht: Bitte wenden.",
+"tag": "[dry, amused]"
+},
+{
+"id": "montag.3",
+"sp": "N",
+"text": "Vorne steht: Klappe vier. Noch mal. Die letzte Woche zählt nicht.",
+"tag": "[dry, mock stern]"
+},
+{
+"id": "montag.4",
+"sp": "N",
+"text": "Der Stuhl ist hart. Der Fluss ist langweilig. Du guckst ganz genau hin.",
+"tag": "[content, dutiful, deadpan]"
+},
+{
+"id": "montag.5",
+"sp": "N",
+"text": "Um acht klingelt das Telefon. Du bist sofort dran.",
+"tag": "[sudden alertness]"
+},
+{
+"id": "montag.6",
+"sp": "DU",
+"text": "Klappe vier! Was ist passiert?!",
+"tag": "[maximum alarm, breathless]"
+},
+{
+"id": "montag.7",
+"sp": "N",
+"text": "Am anderen Ende ist es sehr leise.",
+"tag": "[suspenseful, hushed]"
+},
+{
+"id": "montag.8",
+"sp": "OPA",
+"text": "Sieben mal acht?",
+"tag": "[secretive, desperate, hand over the phone]"
+},
+{
+"id": "montag.9",
+"sp": "N",
+"text": "Opa hat diese Woche die vierte Klasse.",
+"tag": "[dry, delighted]"
+},
+{
+"id": "montag.10",
+"sp": "DU",
+"text": "Sechsundfünfzig.",
+"tag": "[instantly, professional]"
+},
+{
+"id": "montag.11",
+"sp": "BRANDT",
+"text": "Wer telefoniert da?!",
+"tag": "[roaring from the back of a classroom]"
+}
+]

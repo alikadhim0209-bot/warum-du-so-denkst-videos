@@ -1,0 +1,125 @@
+zahnarzt.1 intrigued, mischievous, inviting
+zahnarzt.2 calm, then drily alarming
+zahnarzt.3 bus driver's announcement, polite routine
+zahnarzt.4 polite, increasingly nervous
+zahnarzt.5 proud, then professional announcement
+zahnarzt.6 observing closely, growing dread
+zahnarzt.7 clear bus announcement, cheerful
+zahnarzt.8 fast, breathless, dry
+zahnarzt.9 casual, slightly gloomy
+zahnarzt.10 confiding, suddenly serious
+zahnarzt.11 dry, teasing
+losung.1 brisk, matter of fact, enjoying the rules
+losung.2 quick list, last word doubtful
+losung.3 amused, respectful
+losung.4 barking teacher
+losung.5 cool, cheeky pupil, eighty three years old
+losung.6 irritated, demanding
+losung.7 casual, innocent
+losung.8 lower voice, curious, suspicious
+zettel.1 proud, bright
+zettel.2 burning with excitement, then breathless anticipation
+zettel.3 crushing disappointment, flat
+zettel.4 offended, dismissive
+zettel.5 sly, determined
+zettel.6 tense, sneaking
+zettel.7 suspicious, trying to look strict
+zettel.8 too quick, steady stare
+zettel.9 relieved, honest, friendly
+zettel.10 triumphant, thrilled
+opa.1 fond, dry
+opa.2 casual, friendly, a little too interested
+opa.3 bursting with pride, slightly too loud
+opa.4 friendly, then very precise
+opa.5 innocent, a touch too fast
+opa.6 quiet, serious
+opa.7 deadpan
+opa.8 evasive, looking away
+opa.9 thoughtful, amused, slightly mysterious
+feuerwehr.1 blissful, excited
+feuerwehr.2 impressed by the cat, dry
+feuerwehr.3 shouting orders, important
+feuerwehr.4 noticing, curious
+feuerwehr.5 curious, casual
+feuerwehr.6 very sure of himself, no idea
+feuerwehr.7 gleeful, fast, then content
+feuerwehr.8 suspenseful, courtroom mood
+feuerwehr.9 grave judge pronouncing a verdict
+feuerwehr.10 same grave judge voice, naming a price
+feuerwehr.11 lighter, then uneasy
+feuerwehr.12 quick, deadpan
+feuerwehr.13 cheerful, deadpan
+feuerwehr.14 slower, worry creeping in, counting up
+feuerwehr.15 uncomfortable, guilty, trying to sound casual
+feuerwehr.16 calling into the room, controlled worry
+feuerwehr.17 brisk
+feuerwehr.18 defensive, innocent
+feuerwehr.19 sharp, uneasy
+feuerwehr.20 slow, sinking feeling
+alarm.1 thrilled, racing
+alarm.2 counting, reassured, steady
+alarm.3 cold, sudden
+alarm.4 helpful, clueless
+alarm.5 raising his voice, asking everyone
+alarm.6 frozen silence, very quiet but clear
+alarm.7 guilty, reluctant, slow
+alarm.8 reading tiny print, horror growing
+alarm.9 outraged, close to panic
+alarm.10 clueless, friendly
+alarm.11 fast, out of breath
+klappe.1 arriving, breathless, sober
+klappe.2 slow, chilling
+klappe.3 desperate effort, straining
+klappe.4 calm, warm, from the doorway
+klappe.5 astonished, relieved
+klappe.6 brief, caught
+klappe.7 amazed, breathless
+klappe.8 matter of fact, old pride, tired
+klappe.9 quiet, heavy, remembering
+klappe.10 hushed, slow, understanding
+klappe.11 barely more than a breath but clear, sad
+klappe.12 firm, gentle, sincere
+rad.1 effort, building hope, then flat disaster
+rad.2 very small, polite, terrified
+rad.3 honest, dry
+rad.4 alarmed, fast
+rad.5 urgent, then dry
+rad.6 mortified
+rad.7 new determination, bright
+rad.8 friendly, direct to the viewer, playful
+alle.1 heroic entrance, delighted
+alle.2 proud, ready for action
+alle.3 hopeful
+alle.4 cheerful, completely honest
+alle.5 impressed, dry
+alle.6 brisk, rousing, amused
+alle.7 proud, defiant, straining
+alle.8 excited, sweeping, dry
+alle.9 desperate, straining, hope fading
+alle.10 slow, thinking, a hint of an idea
+alle.11 hushed, spine tingling
+alle.12 calm hero, clear bus announcement
+auf.1 quick, admiring
+auf.2 loud, urgent, danger
+auf.3 shouting over the water, correct as ever
+auf.4 straining, shouting, amused
+auf.5 commanding, heroic bus announcement, shouting
+auf.6 tiny, precise, breath held
+auf.7 huge relief, joyful, dry last sentence
+auf.8 calming down, counting, relieved
+auf.9 warm, exhausted, tender
+auf.10 ashamed, brave, quiet
+auf.11 calm, kind
+auf.12 surprised, small
+auf.13 gentle, then teasing
+montag.1 brisk, alert, wiser now
+montag.2 dry, amused
+montag.3 dry, mock stern
+montag.4 content, dutiful, deadpan
+montag.5 sudden alertness
+montag.6 maximum alarm, breathless
+montag.7 suspenseful, hushed
+montag.8 secretive, desperate, hand over the phone
+montag.9 dry, delighted
+montag.10 instantly, professional
+montag.11 roaring from the back of a classroom

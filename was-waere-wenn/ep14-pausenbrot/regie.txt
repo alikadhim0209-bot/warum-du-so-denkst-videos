@@ -1,0 +1,152 @@
+muellauto.1 intrigued, mischievous, inviting
+muellauto.2 hurried, conspiratorial, slightly guilty
+muellauto.3 slow, earnest, official
+muellauto.4 caught out, small, matter of fact
+muellauto.5 satisfied, routine
+muellauto.6 relieved, breezy, then dry
+muellauto.7 brisk, confiding
+muellauto.8 puzzled, quickening
+muellauto.9 faster, straining, exasperated
+muellauto.10 sly, pleased with the trick
+muellauto.11 out of breath, impressed against own will
+muellauto.12 cheerful, calling back over his shoulder
+muellauto.13 suddenly suspicious, alarmed
+gurke.1 brisk, sly, lucky so far
+gurke.2 warm, quiet, observant
+gurke.3 very dry, final
+gurke.4 fond, amused, a little ashamed
+gurke.5 brisk, matter of fact, then worried
+gurke.6 affectionate, slightly uneasy
+gurke.7 hopeful, warm, tired after work
+gurke.8 too quick, too bright, fake enthusiasm
+gurke.9 tender, guilty underneath
+mathe.1 innocent, careful, fishing for information
+mathe.2 dry, astonished, respectful
+mathe.3 thrilled, booming, getting faster with every number
+mathe.4 suddenly curious, businesslike
+mathe.5 mumbling, evasive but clear
+mathe.6 deadly serious, expert
+mathe.7 quick, counting up, growing alarm
+mathe.8 calm, precise, doing sums
+mathe.9 hopeful, nervous
+mathe.10 merciless, dry
+mathe.11 slower, ominous
+mathe.12 anxious, impatient
+mathe.13 very careful, polite, worried
+aufessen.1 energetic, awed, dry ending
+aufessen.2 through a car window, official, unbothered
+aufessen.3 eager, hopeful
+aufessen.4 flat, final
+aufessen.5 determined, plucky
+aufessen.6 excited sports commentator
+aufessen.7 suspicious, picky old lady
+aufessen.8 hopeful, inviting
+aufessen.9 dignified, modest, very pleased with herself
+aufessen.10 exhausted, defeated, slow
+aufessen.11 deadpan, exact, out of breath
+aufessen.12 startled, hushed alarm
+liege.1 rapid, panicked whisper turned loud, urgent
+liege.2 delighted, dead tired
+liege.3 holding breath, slow, tense
+liege.4 blissful, sinking in, half asleep
+liege.5 vaguely puzzled, sniffing
+liege.6 instantly, much too fast
+liege.7 sleepy, loving, hopeful
+liege.8 straining, deadpan
+liege.9 high, squeezed, fake cheerful
+liege.10 close, quiet, ominous
+liege.11 drowsy, mumbling but clear
+liege.12 soft, warm, amused
+schuppen.1 overwhelmed, brisk, reporting
+schuppen.2 dry, observing
+schuppen.3 stern clerk, bored
+schuppen.4 helpless, stating the obvious
+schuppen.5 checking a form, unmoved
+schuppen.6 slow, checking honestly
+schuppen.7 small, resigned
+schuppen.8 satisfied, official, handing over the slip
+schuppen.9 lighter, everyday tone
+schuppen.10 casual, knowing, amused
+schuppen.11 quick thinking, a bit proud of the answer
+schuppen.12 dry, playful, not fooled
+schuppen.13 slower, attentive
+schuppen.14 gentle, quiet, meaningful
+schuppen.15 thoughtful, then quick and shifty
+schuppen.16 deadpan, mutual embarrassment
+schuppen.17 tired night mood, suspenseful
+schuppen.18 honestly surprised, exhausted
+schuppen.19 soft, a little sad, exhausted
+sonntag.1 bracing for the worst, tense
+sonntag.2 brisk, curious
+sonntag.3 astonished, careful joy
+sonntag.4 exploding with joy
+sonntag.5 exuberant, laughing tone, fast
+sonntag.6 stopping short, sceptical
+sonntag.7 thinking aloud, detective mood, quick
+sonntag.8 pressing, clever
+sonntag.9 bright, cheerful, deadpan
+sonntag.10 craftsman's worry, serious
+sonntag.11 matter of fact, expert, dry
+sonntag.12 evening calm, warm
+sonntag.13 proud, hopeful, loving
+sonntag.14 helpless, tender
+sonntag.15 soft, giving in, wants to please him
+sonntag.16 short, cold, frightening
+sonntag.17 slow, realising
+sonntag.18 quiet, clear, struck
+vorgarten.1 tense, calculating, dread rising
+vorgarten.2 slow, joining the dots
+vorgarten.3 warm turning into horror
+vorgarten.4 brave start, then sheepish
+vorgarten.5 rehearsing, brave, slightly too formal
+vorgarten.6 very dry
+vorgarten.7 resolute, short
+vorgarten.8 friendly, direct to the viewer, playful
+vorgarten.9 sleepy, then shocked, then flat disbelief
+vorgarten.10 stunned, sober
+bus.1 racing, breathless sports commentary
+bus.2 out of breath, bursting
+bus.3 dry, sudden stop
+bus.4 reading a sign aloud, official
+bus.5 pleading, urgent
+bus.6 calm, strict, friendly
+bus.7 quick, hopeful
+bus.8 triumphant, arguing like a lawyer
+bus.9 unshakable, quoting regulations
+bus.10 suspenseful, tightening
+bus.11 panicked, begging
+bus.12 proud, calm, kindly
+bus.13 slow, very tense, clear
+bus.14 warm, unsuspecting, happy to see you
+wahrheit.1 ticking clock, controlled panic
+wahrheit.2 tempting, sympathetic, close
+wahrheit.3 small, firm, scared
+wahrheit.4 honest, plain, trembling slightly
+wahrheit.5 pouring it all out, ashamed, faster and faster
+wahrheit.6 breathless suspense, slowing down
+wahrheit.7 astonished relief, barely believing
+wahrheit.8 looking around carefully, wonder, dry last sentence
+wahrheit.9 deadpan, after long thought, confessing too
+wahrheit.10 baffled, almost laughing
+wahrheit.11 sincere, simple, loving
+wahrheit.12 indignant, half laughing
+wahrheit.13 quieter, sorry
+wahrheit.14 quiet, plain, holding back emotion
+wahrheit.15 warm, simple, tender
+wahrheit.16 impatient passenger, polite but pointed
+wahrheit.17 collecting himself, then genuinely puzzled
+wahrheit.18 warm, quietly happy
+pullover.1 cosy, warm, early morning calm
+pullover.2 curious, a bit cautious
+pullover.3 glad, relieved
+pullover.4 hopeful, sly
+pullover.5 fond, reproachful, amused
+pullover.6 cosy, dry
+pullover.7 brisk, harmless
+pullover.8 dry amazement
+pullover.9 dawning realisation, gleeful
+pullover.10 short, ominous, amused
+pullover.11 sweet, expectant grandmother on the phone
+pullover.12 slow, savouring the moment
+pullover.13 radiant, far too enthusiastic, obviously lying
+pullover.14 short, dry, satisfied

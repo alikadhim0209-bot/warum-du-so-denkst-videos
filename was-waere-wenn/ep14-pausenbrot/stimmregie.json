@@ -1,0 +1,914 @@
+[
+{
+"id": "muellauto.1",
+"sp": "N",
+"text": "Was wäre, wenn dein Pausenbrot jeden Tag doppelt so groß wird?",
+"tag": "[intrigued, mischievous, inviting]"
+},
+{
+"id": "muellauto.2",
+"sp": "N",
+"text": "Donnerstag, sechs Uhr. Du schiebst es gerade ins Müllauto. Und Papa darf das nie erfahren. Er hat es nämlich geschmiert.",
+"tag": "[hurried, conspiratorial, slightly guilty]"
+},
+{
+"id": "muellauto.3",
+"sp": "MUELLMANN",
+"text": "Moment. Ist das Papier oder Bio?",
+"tag": "[slow, earnest, official]"
+},
+{
+"id": "muellauto.4",
+"sp": "DU",
+"text": "Käse.",
+"tag": "[caught out, small, matter of fact]"
+},
+{
+"id": "muellauto.5",
+"sp": "MUELLMANN",
+"text": "Dann Bio.",
+"tag": "[satisfied, routine]"
+},
+{
+"id": "muellauto.6",
+"sp": "N",
+"text": "Klappe zu. Weg. Jedenfalls bis morgen.",
+"tag": "[relieved, breezy, then dry]"
+},
+{
+"id": "muellauto.7",
+"sp": "N",
+"text": "Am Montag war es noch so groß wie deine Hand. Da hast du es auf dem Schulhof in die Tonne geworfen.",
+"tag": "[brisk, confiding]"
+},
+{
+"id": "muellauto.8",
+"sp": "N",
+"text": "Am Dienstag lag es wieder vor eurer Haustür. Punkt sechs, und doppelt so groß. Du hast es in die nächste Tonne gesteckt.",
+"tag": "[puzzled, quickening]"
+},
+{
+"id": "muellauto.9",
+"sp": "N",
+"text": "Mittwoch. Doppelt so groß. In den Container.",
+"tag": "[faster, straining, exasperated]"
+},
+{
+"id": "muellauto.10",
+"sp": "N",
+"text": "Papa macht dir natürlich jeden Tag ein neues. Die klappst du einfach mit in das große rein. Fällt gar nicht auf.",
+"tag": "[sly, pleased with the trick]"
+},
+{
+"id": "muellauto.11",
+"sp": "N",
+"text": "Heute ist es einen Meter lang. Dein Daumenabdruck ist auch mitgewachsen.",
+"tag": "[out of breath, impressed against own will]"
+},
+{
+"id": "muellauto.12",
+"sp": "MUELLMANN",
+"text": "Bis morgen!",
+"tag": "[cheerful, calling back over his shoulder]"
+},
+{
+"id": "muellauto.13",
+"sp": "DU",
+"text": "Wieso bis morgen?",
+"tag": "[suddenly suspicious, alarmed]"
+},
+{
+"id": "gurke.1",
+"sp": "N",
+"text": "Papa fährt den ersten Bus. Er geht um fünf aus dem Haus, das Brot kommt um sechs. Bis jetzt hattest du Glück.",
+"tag": "[brisk, sly, lucky so far]"
+},
+{
+"id": "gurke.2",
+"sp": "N",
+"text": "Vorher steht er in der Küche und schmiert. Im Dunkeln, ganz leise. Butter, Käse, vier Scheiben Gurke.",
+"tag": "[warm, quiet, observant]"
+},
+{
+"id": "gurke.3",
+"sp": "N",
+"text": "Du magst keine Gurke.",
+"tag": "[very dry, final]"
+},
+{
+"id": "gurke.4",
+"sp": "N",
+"text": "Mit vier hast du mal gesagt, das ist das beste Brot der Welt. Seitdem macht er genau das. Seit sechs Jahren.",
+"tag": "[fond, amused, a little ashamed]"
+},
+{
+"id": "gurke.5",
+"sp": "N",
+"text": "Gegessen hat es immer Jule. Die sitzt neben dir und mag alles. Aber seit Montag hat sie eine Zahnspange.",
+"tag": "[brisk, matter of fact, then worried]"
+},
+{
+"id": "gurke.6",
+"sp": "N",
+"text": "Und jeden Nachmittag, wenn Papa nach Hause kommt, stellt er dieselbe Frage.",
+"tag": "[affectionate, slightly uneasy]"
+},
+{
+"id": "gurke.7",
+"sp": "PAPA",
+"text": "Na? War's gut?",
+"tag": "[hopeful, warm, tired after work]"
+},
+{
+"id": "gurke.8",
+"sp": "DU",
+"text": "Lecker.",
+"tag": "[too quick, too bright, fake enthusiasm]"
+},
+{
+"id": "gurke.9",
+"sp": "N",
+"text": "Er freut sich. Jedes Mal. Und spült die Dose.",
+"tag": "[tender, guilty underneath]"
+},
+{
+"id": "mathe.1",
+"sp": "DU",
+"text": "Herr Brandt? Wenn was doppelt so groß wird, ist es dann doppelt so schwer?",
+"tag": "[innocent, careful, fishing for information]"
+},
+{
+"id": "mathe.2",
+"sp": "N",
+"text": "Herr Brandt legt die Kreide hin. Das hat ihn noch nie jemand freiwillig gefragt.",
+"tag": "[dry, astonished, respectful]"
+},
+{
+"id": "mathe.3",
+"sp": "BRANDT",
+"text": "Nein! Doppelt so lang. Doppelt so breit. Doppelt so dick. Zwei mal zwei mal zwei. Das ist achtmal so schwer!",
+"tag": "[thrilled, booming, getting faster with every number]"
+},
+{
+"id": "mathe.4",
+"sp": "BRANDT",
+"text": "Um was geht es denn?",
+"tag": "[suddenly curious, businesslike]"
+},
+{
+"id": "mathe.5",
+"sp": "DU",
+"text": "Um ein Brot.",
+"tag": "[mumbling, evasive but clear]"
+},
+{
+"id": "mathe.6",
+"sp": "BRANDT",
+"text": "Mit was drauf?",
+"tag": "[deadly serious, expert]"
+},
+{
+"id": "mathe.7",
+"sp": "N",
+"text": "Jule rechnet auf dem Tisch. Montag hundert Gramm. Dienstag achthundert. Mittwoch sechs Kilo. Heute einundfünfzig.",
+"tag": "[quick, counting up, growing alarm]"
+},
+{
+"id": "mathe.8",
+"sp": "JULE",
+"text": "Morgen vierhundertzehn.",
+"tag": "[calm, precise, doing sums]"
+},
+{
+"id": "mathe.9",
+"sp": "DU",
+"text": "Gramm?",
+"tag": "[hopeful, nervous]"
+},
+{
+"id": "mathe.10",
+"sp": "JULE",
+"text": "Kilo.",
+"tag": "[merciless, dry]"
+},
+{
+"id": "mathe.11",
+"sp": "N",
+"text": "Sie rechnet noch einen Tag weiter. Dann legt sie die Hand drauf.",
+"tag": "[slower, ominous]"
+},
+{
+"id": "mathe.12",
+"sp": "DU",
+"text": "Was steht da?",
+"tag": "[anxious, impatient]"
+},
+{
+"id": "mathe.13",
+"sp": "JULE",
+"text": "Habt ihr einen großen Garten?",
+"tag": "[very careful, polite, worried]"
+},
+{
+"id": "aufessen.1",
+"sp": "N",
+"text": "Freitag, sechs Uhr. Es ist länger als Papa. Der Müllmann bleibt gleich im Auto sitzen.",
+"tag": "[energetic, awed, dry ending]"
+},
+{
+"id": "aufessen.2",
+"sp": "MUELLMANN",
+"text": "Das ist jetzt Sperrmüll. Da brauchen Sie einen Termin.",
+"tag": "[through a car window, official, unbothered]"
+},
+{
+"id": "aufessen.3",
+"sp": "DU",
+"text": "Wann ist denn einer frei?",
+"tag": "[eager, hopeful]"
+},
+{
+"id": "aufessen.4",
+"sp": "MUELLMANN",
+"text": "März.",
+"tag": "[flat, final]"
+},
+{
+"id": "aufessen.5",
+"sp": "N",
+"text": "Also muss es weg, wie Brote eben wegmüssen.",
+"tag": "[determined, plucky]"
+},
+{
+"id": "aufessen.6",
+"sp": "N",
+"text": "Nach der Schule steht die ganze Klasse vor eurer Haustür. Achtundzwanzig Kinder. Auf die Plätze, fertig, los.",
+"tag": "[excited sports commentator]"
+},
+{
+"id": "aufessen.7",
+"sp": "BECKER",
+"text": "Ist da Butter drauf?",
+"tag": "[suspicious, picky old lady]"
+},
+{
+"id": "aufessen.8",
+"sp": "DU",
+"text": "Ja.",
+"tag": "[hopeful, inviting]"
+},
+{
+"id": "aufessen.9",
+"sp": "BECKER",
+"text": "Dann nehm ich nichts. Ich achte ein bisschen.",
+"tag": "[dignified, modest, very pleased with herself]"
+},
+{
+"id": "aufessen.10",
+"sp": "N",
+"text": "Nach einer Stunde liegen achtundzwanzig Kinder im Gras. Acht Kilo haben sie geschafft.",
+"tag": "[exhausted, defeated, slow]"
+},
+{
+"id": "aufessen.11",
+"sp": "JULE",
+"text": "Bleiben vierhundertzwei.",
+"tag": "[deadpan, exact, out of breath]"
+},
+{
+"id": "aufessen.12",
+"sp": "N",
+"text": "Dann hält vorne ein Bus. Papa.",
+"tag": "[startled, hushed alarm]"
+},
+{
+"id": "liege.1",
+"sp": "N",
+"text": "Ihr habt genau ein Bettlaken. Und achtzehn Sekunden.",
+"tag": "[rapid, panicked whisper turned loud, urgent]"
+},
+{
+"id": "liege.2",
+"sp": "PAPA",
+"text": "Oh. Eine Liege.",
+"tag": "[delighted, dead tired]"
+},
+{
+"id": "liege.3",
+"sp": "N",
+"text": "Er setzt sich. Dann legt er sich hin. Er ist seit halb fünf wach.",
+"tag": "[holding breath, slow, tense]"
+},
+{
+"id": "liege.4",
+"sp": "PAPA",
+"text": "Die ist gut. Die gibt so nach.",
+"tag": "[blissful, sinking in, half asleep]"
+},
+{
+"id": "liege.5",
+"sp": "PAPA",
+"text": "Riecht hier was nach Gurke?",
+"tag": "[vaguely puzzled, sniffing]"
+},
+{
+"id": "liege.6",
+"sp": "DU",
+"text": "Der Garten.",
+"tag": "[instantly, much too fast]"
+},
+{
+"id": "liege.7",
+"sp": "PAPA",
+"text": "Na? War's gut heute?",
+"tag": "[sleepy, loving, hopeful]"
+},
+{
+"id": "liege.8",
+"sp": "N",
+"text": "Unter ihm liegen vierhundertzwei Kilo Pausenbrot.",
+"tag": "[straining, deadpan]"
+},
+{
+"id": "liege.9",
+"sp": "DU",
+"text": "Lecker.",
+"tag": "[high, squeezed, fake cheerful]"
+},
+{
+"id": "liege.10",
+"sp": "N",
+"text": "Unterm Laken macht es ganz leise: Knack.",
+"tag": "[close, quiet, ominous]"
+},
+{
+"id": "liege.11",
+"sp": "PAPA",
+"text": "Morgen fahr ich den ganzen Tag. Stadtfest. Warte nicht auf mich.",
+"tag": "[drowsy, mumbling but clear]"
+},
+{
+"id": "liege.12",
+"sp": "N",
+"text": "Dann schläft er ein. Vier Stunden lang, mit einem Lächeln. Keiner traut sich, ihn zu wecken.",
+"tag": "[soft, warm, amused]"
+},
+{
+"id": "schuppen.1",
+"sp": "N",
+"text": "Samstag. Im Liegen passt es nicht mehr in den Vorgarten. Also steht es. Bis zur Regenrinne. Drei Tonnen, sagt Jule. Die Butter ist so dick wie eine Matratze.",
+"tag": "[overwhelmed, brisk, reporting]"
+},
+{
+"id": "schuppen.2",
+"sp": "N",
+"text": "Ein Mann vom Amt misst einmal drumherum.",
+"tag": "[dry, observing]"
+},
+{
+"id": "schuppen.3",
+"sp": "AMT",
+"text": "Haben Sie dafür eine Genehmigung?",
+"tag": "[stern clerk, bored]"
+},
+{
+"id": "schuppen.4",
+"sp": "DU",
+"text": "Das ist ein Brot.",
+"tag": "[helpless, stating the obvious]"
+},
+{
+"id": "schuppen.5",
+"sp": "AMT",
+"text": "Mit Dach?",
+"tag": "[checking a form, unmoved]"
+},
+{
+"id": "schuppen.6",
+"sp": "N",
+"text": "Du guckst hoch. Oben ist Kruste.",
+"tag": "[slow, checking honestly]"
+},
+{
+"id": "schuppen.7",
+"sp": "DU",
+"text": "Ja.",
+"tag": "[small, resigned]"
+},
+{
+"id": "schuppen.8",
+"sp": "AMT",
+"text": "Dann ist es ein Gebäude. Ohne Genehmigung. Montag muss es weg sein.",
+"tag": "[satisfied, official, handing over the slip]"
+},
+{
+"id": "schuppen.9",
+"sp": "N",
+"text": "Mama steht mit einem Paket davor. Oma hat wieder gestrickt.",
+"tag": "[lighter, everyday tone]"
+},
+{
+"id": "schuppen.10",
+"sp": "MAMA",
+"text": "Ist das für die Schule?",
+"tag": "[casual, knowing, amused]"
+},
+{
+"id": "schuppen.11",
+"sp": "DU",
+"text": "Da war es schon.",
+"tag": "[quick thinking, a bit proud of the answer]"
+},
+{
+"id": "schuppen.12",
+"sp": "MAMA",
+"text": "Und? Gab es eine Note drauf?",
+"tag": "[dry, playful, not fooled]"
+},
+{
+"id": "schuppen.13",
+"sp": "N",
+"text": "Sie guckt nach oben. Dann guckt sie dich an.",
+"tag": "[slower, attentive]"
+},
+{
+"id": "schuppen.14",
+"sp": "MAMA",
+"text": "Weißt du, dass Papa zwanzig Minuten länger schlafen könnte?",
+"tag": "[gentle, quiet, meaningful]"
+},
+{
+"id": "schuppen.15",
+"sp": "N",
+"text": "Mehr sagt sie nicht. Sie macht das Paket auf. Und macht es schnell wieder zu.",
+"tag": "[thoughtful, then quick and shifty]"
+},
+{
+"id": "schuppen.16",
+"sp": "N",
+"text": "Am Nachmittag triffst du sie am Altkleidercontainer. Ihr habt euch beide nicht gesehen.",
+"tag": "[deadpan, mutual embarrassment]"
+},
+{
+"id": "schuppen.17",
+"sp": "N",
+"text": "Nachts um elf kommt Papa vom Stadtfest. Im Dunkeln läuft er einmal drumherum.",
+"tag": "[tired night mood, suspenseful]"
+},
+{
+"id": "schuppen.18",
+"sp": "PAPA",
+"text": "Seit wann haben wir denn einen Schuppen?",
+"tag": "[honestly surprised, exhausted]"
+},
+{
+"id": "schuppen.19",
+"sp": "N",
+"text": "Er wartet nicht mal auf die Antwort. Er fragt heute gar nichts mehr. Er geht schlafen.",
+"tag": "[soft, a little sad, exhausted]"
+},
+{
+"id": "sonntag.1",
+"sp": "N",
+"text": "Sonntag, sechs Uhr. Du machst die Augen zu und die Tür auf.",
+"tag": "[bracing for the worst, tense]"
+},
+{
+"id": "sonntag.2",
+"sp": "N",
+"text": "Jule misst dreimal nach.",
+"tag": "[brisk, curious]"
+},
+{
+"id": "sonntag.3",
+"sp": "JULE",
+"text": "Genauso groß wie gestern.",
+"tag": "[astonished, careful joy]"
+},
+{
+"id": "sonntag.4",
+"sp": "DU",
+"text": "Es hat aufgehört!",
+"tag": "[exploding with joy]"
+},
+{
+"id": "sonntag.5",
+"sp": "N",
+"text": "Ihr tanzt ums Brot, bis der Nachbar das Fenster zumacht.",
+"tag": "[exuberant, laughing tone, fast]"
+},
+{
+"id": "sonntag.6",
+"sp": "JULE",
+"text": "Und warum?",
+"tag": "[stopping short, sceptical]"
+},
+{
+"id": "sonntag.7",
+"sp": "N",
+"text": "Am Wegwerfen liegt es nicht. Am Freitag lag es nur rum, und es ist trotzdem gewachsen. Und früher kam nie eins wieder. Da hat Jule ja nichts übrig gelassen.",
+"tag": "[thinking aloud, detective mood, quick]"
+},
+{
+"id": "sonntag.8",
+"sp": "JULE",
+"text": "Was war denn gestern anders?",
+"tag": "[pressing, clever]"
+},
+{
+"id": "sonntag.9",
+"sp": "N",
+"text": "Papa hat heute frei. Er streicht den Schuppen.",
+"tag": "[bright, cheerful, deadpan]"
+},
+{
+"id": "sonntag.10",
+"sp": "PAPA",
+"text": "Der nimmt die Farbe gar nicht gut an.",
+"tag": "[craftsman's worry, serious]"
+},
+{
+"id": "sonntag.11",
+"sp": "BECKER",
+"text": "Das ist auch Roggen.",
+"tag": "[matter of fact, expert, dry]"
+},
+{
+"id": "sonntag.12",
+"sp": "N",
+"text": "Abends holt er die Dose aus dem Schrank.",
+"tag": "[evening calm, warm]"
+},
+{
+"id": "sonntag.13",
+"sp": "PAPA",
+"text": "Und? War's gut, die Woche?",
+"tag": "[proud, hopeful, loving]"
+},
+{
+"id": "sonntag.14",
+"sp": "N",
+"text": "Er strahlt so.",
+"tag": "[helpless, tender]"
+},
+{
+"id": "sonntag.15",
+"sp": "DU",
+"text": "Lecker.",
+"tag": "[soft, giving in, wants to please him]"
+},
+{
+"id": "sonntag.16",
+"sp": "N",
+"text": "Knack.",
+"tag": "[short, cold, frightening]"
+},
+{
+"id": "sonntag.17",
+"sp": "N",
+"text": "Du guckst aus dem Fenster. Und jetzt weißt du, was gestern anders war.",
+"tag": "[slow, realising]"
+},
+{
+"id": "sonntag.18",
+"sp": "N",
+"text": "Gestern hat er nicht gefragt. Und du hast ihn nicht angelogen.",
+"tag": "[quiet, clear, struck]"
+},
+{
+"id": "vorgarten.1",
+"sp": "N",
+"text": "Du rechnest, zum ersten Mal ohne Jule. Um sechs ist es so hoch wie euer Haus. Sechsundzwanzig Tonnen. Und es steht jetzt schon schief. Richtung Zaun.",
+"tag": "[tense, calculating, dread rising]"
+},
+{
+"id": "vorgarten.2",
+"sp": "N",
+"text": "Hinter dem Zaun ist die Bushaltestelle. Abfahrt: sechs Uhr null null.",
+"tag": "[slow, joining the dots]"
+},
+{
+"id": "vorgarten.3",
+"sp": "N",
+"text": "Und den fährt ab morgen Papa. Er hat extra die Linie getauscht. Damit er morgens mal an euch vorbeikommt.",
+"tag": "[warm turning into horror]"
+},
+{
+"id": "vorgarten.4",
+"sp": "N",
+"text": "Du musst es ihm nur sagen. Vier Wörter. Du stehst vor dem Schlafzimmer. Er schnarcht. Du sagst es der Tür.",
+"tag": "[brave start, then sheepish]"
+},
+{
+"id": "vorgarten.5",
+"sp": "DU",
+"text": "Ich mag keine Gurke.",
+"tag": "[rehearsing, brave, slightly too formal]"
+},
+{
+"id": "vorgarten.6",
+"sp": "N",
+"text": "Die Tür nimmt es gut auf.",
+"tag": "[very dry]"
+},
+{
+"id": "vorgarten.7",
+"sp": "N",
+"text": "Du stellst dir den Wecker. Halb fünf.",
+"tag": "[resolute, short]"
+},
+{
+"id": "vorgarten.8",
+"sp": "N",
+"text": "Welchen Satz sagst du immer, obwohl er gar nicht stimmt? Schreib ihn in die Kommentare. Da wächst er nicht.",
+"tag": "[friendly, direct to the viewer, playful]"
+},
+{
+"id": "vorgarten.9",
+"sp": "N",
+"text": "Dann wachst du auf, und es ist hell. Fünf Uhr einundvierzig. Der Wecker steht auf halb fünf. Nachmittags.",
+"tag": "[sleepy, then shocked, then flat disbelief]"
+},
+{
+"id": "vorgarten.10",
+"sp": "N",
+"text": "Auf dem Küchentisch steht die Dose. Papa ist weg.",
+"tag": "[stunned, sober]"
+},
+{
+"id": "bus.1",
+"sp": "N",
+"text": "Barfuß, Schlafanzug, drei Straßen. Um acht vor sechs springst du an der Haltestelle vorher rein.",
+"tag": "[racing, breathless sports commentary]"
+},
+{
+"id": "bus.2",
+"sp": "DU",
+"text": "Papa! Ich muss dir was sagen!",
+"tag": "[out of breath, bursting]"
+},
+{
+"id": "bus.3",
+"sp": "N",
+"text": "Papa zeigt auf das Schild.",
+"tag": "[dry, sudden stop]"
+},
+{
+"id": "bus.4",
+"sp": "N",
+"text": "Während der Fahrt nicht mit dem Fahrer sprechen.",
+"tag": "[reading a sign aloud, official]"
+},
+{
+"id": "bus.5",
+"sp": "DU",
+"text": "Es ist wichtig!",
+"tag": "[pleading, urgent]"
+},
+{
+"id": "bus.6",
+"sp": "PAPA",
+"text": "Das Schild auch.",
+"tag": "[calm, strict, friendly]"
+},
+{
+"id": "bus.7",
+"sp": "N",
+"text": "Rote Ampel. Der Bus steht.",
+"tag": "[quick, hopeful]"
+},
+{
+"id": "bus.8",
+"sp": "DU",
+"text": "Jetzt fährst du aber nicht!",
+"tag": "[triumphant, arguing like a lawyer]"
+},
+{
+"id": "bus.9",
+"sp": "PAPA",
+"text": "Verkehrsbedingter Halt. Zählt als Fahrt.",
+"tag": "[unshakable, quoting regulations]"
+},
+{
+"id": "bus.10",
+"sp": "N",
+"text": "Zwei vor sechs. Nächster Halt: bei euch. Er fährt rechts ran, ganz dicht an den Zaun. Dahinter steht das Brot. Noch passt es.",
+"tag": "[suspenseful, tightening]"
+},
+{
+"id": "bus.11",
+"sp": "DU",
+"text": "Fahr weiter! Bitte!",
+"tag": "[panicked, begging]"
+},
+{
+"id": "bus.12",
+"sp": "PAPA",
+"text": "Ich fahr nie zu früh ab. Elf Jahre nicht.",
+"tag": "[proud, calm, kindly]"
+},
+{
+"id": "bus.13",
+"sp": "N",
+"text": "Er macht den Motor aus. Er dreht sich um. Jetzt darfst du reden.",
+"tag": "[slow, very tense, clear]"
+},
+{
+"id": "bus.14",
+"sp": "PAPA",
+"text": "Na? Hast du dein Brot dabei?",
+"tag": "[warm, unsuspecting, happy to see you]"
+},
+{
+"id": "wahrheit.1",
+"sp": "N",
+"text": "Noch vierzig Sekunden. Zwischen dem Bus und dem Brot steht ein Gartenzaun.",
+"tag": "[ticking clock, controlled panic]"
+},
+{
+"id": "wahrheit.2",
+"sp": "N",
+"text": "Du musst nur Ja sagen, dann freut er sich. Darin hast du Übung.",
+"tag": "[tempting, sympathetic, close]"
+},
+{
+"id": "wahrheit.3",
+"sp": "DU",
+"text": "Nein.",
+"tag": "[small, firm, scared]"
+},
+{
+"id": "wahrheit.4",
+"sp": "DU",
+"text": "Ich mag keine Gurke.",
+"tag": "[honest, plain, trembling slightly]"
+},
+{
+"id": "wahrheit.5",
+"sp": "DU",
+"text": "Ich hab es weggeworfen. Und davor hat es immer Jule gegessen. Sechs Jahre lang.",
+"tag": "[pouring it all out, ashamed, faster and faster]"
+},
+{
+"id": "wahrheit.6",
+"sp": "N",
+"text": "Papa sagt nichts. Die Uhr springt auf sechs. Du hältst dich an der Stange fest und machst die Augen zu.",
+"tag": "[breathless suspense, slowing down]"
+},
+{
+"id": "wahrheit.7",
+"sp": "N",
+"text": "Kein Knack.",
+"tag": "[astonished relief, barely believing]"
+},
+{
+"id": "wahrheit.8",
+"sp": "N",
+"text": "Hinter dem Zaun steht euer Haus. Davor ist nichts. Doch, auf der Fußmatte. Da liegt ein Brot. So groß wie deine Hand. Frisch gestrichen.",
+"tag": "[looking around carefully, wonder, dry last sentence]"
+},
+{
+"id": "wahrheit.9",
+"sp": "PAPA",
+"text": "Ich mag auch keine Gurke.",
+"tag": "[deadpan, after long thought, confessing too]"
+},
+{
+"id": "wahrheit.10",
+"sp": "DU",
+"text": "Und warum machst du sie dann drauf?",
+"tag": "[baffled, almost laughing]"
+},
+{
+"id": "wahrheit.11",
+"sp": "PAPA",
+"text": "Du hast gesagt, das ist das beste Brot der Welt.",
+"tag": "[sincere, simple, loving]"
+},
+{
+"id": "wahrheit.12",
+"sp": "DU",
+"text": "Da war ich vier!",
+"tag": "[indignant, half laughing]"
+},
+{
+"id": "wahrheit.13",
+"sp": "DU",
+"text": "Du hättest doch zwanzig Minuten länger schlafen können.",
+"tag": "[quieter, sorry]"
+},
+{
+"id": "wahrheit.14",
+"sp": "PAPA",
+"text": "Wenn du aufwachst, bin ich weg. Und wenn ich komme, bist du schon groß.",
+"tag": "[quiet, plain, holding back emotion]"
+},
+{
+"id": "wahrheit.15",
+"sp": "PAPA",
+"text": "Die zwanzig Minuten morgens, die waren für dich.",
+"tag": "[warm, simple, tender]"
+},
+{
+"id": "wahrheit.16",
+"sp": "BECKER",
+"text": "Fahren wir heute noch?",
+"tag": "[impatient passenger, polite but pointed]"
+},
+{
+"id": "wahrheit.17",
+"sp": "PAPA",
+"text": "Gleich. Wo ist eigentlich der Schuppen?",
+"tag": "[collecting himself, then genuinely puzzled]"
+},
+{
+"id": "wahrheit.18",
+"sp": "N",
+"text": "Sechs Uhr eins. Papas erste Verspätung seit elf Jahren. Er guckt nicht mal auf die Uhr.",
+"tag": "[warm, quietly happy]"
+},
+{
+"id": "pullover.1",
+"sp": "N",
+"text": "Dienstag, halb fünf. In der Küche brennt Licht. Zwei Leute, zwei Bretter.",
+"tag": "[cosy, warm, early morning calm]"
+},
+{
+"id": "pullover.2",
+"sp": "PAPA",
+"text": "Und was magst du wirklich?",
+"tag": "[curious, a bit cautious]"
+},
+{
+"id": "pullover.3",
+"sp": "DU",
+"text": "Marmelade.",
+"tag": "[glad, relieved]"
+},
+{
+"id": "pullover.4",
+"sp": "PAPA",
+"text": "Mit Käse?",
+"tag": "[hopeful, sly]"
+},
+{
+"id": "pullover.5",
+"sp": "DU",
+"text": "Papa.",
+"tag": "[fond, reproachful, amused]"
+},
+{
+"id": "pullover.6",
+"sp": "N",
+"text": "Seins schmierst du. Die Gurke guckt nur zu.",
+"tag": "[cosy, dry]"
+},
+{
+"id": "pullover.7",
+"sp": "N",
+"text": "Punkt sechs macht Mama die Haustür auf.",
+"tag": "[brisk, harmless]"
+},
+{
+"id": "pullover.8",
+"sp": "N",
+"text": "Davor liegt ein Pullover. Da passt ihr zu dritt rein.",
+"tag": "[dry amazement]"
+},
+{
+"id": "pullover.9",
+"sp": "DU",
+"text": "Ist der nicht von Oma?",
+"tag": "[dawning realisation, gleeful]"
+},
+{
+"id": "pullover.10",
+"sp": "N",
+"text": "Das Telefon klingelt.",
+"tag": "[short, ominous, amused]"
+},
+{
+"id": "pullover.11",
+"sp": "OMA",
+"text": "Na? Passt er immer noch?",
+"tag": "[sweet, expectant grandmother on the phone]"
+},
+{
+"id": "pullover.12",
+"sp": "N",
+"text": "Mama guckt auf den Pullover. Sie holt Luft.",
+"tag": "[slow, savouring the moment]"
+},
+{
+"id": "pullover.13",
+"sp": "MAMA",
+"text": "Wunderbar.",
+"tag": "[radiant, far too enthusiastic, obviously lying]"
+},
+{
+"id": "pullover.14",
+"sp": "N",
+"text": "Knack.",
+"tag": "[short, dry, satisfied]"
+}
+]

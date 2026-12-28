@@ -29,5 +29,11 @@
   "PAKETBOTE": {"name": "Timon", "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Paketbote (Folge 11)"},
   "HAENDLER": {"name": "Volker", "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Baumarkt, Tuerenabteilung (Folge 11)"},
   "PRUEFERIN": {"name": "Irene", "voice_id": "NkMe1eztMQReztnhYfeX", "rolle": "Gesellenpruefung (Folge 11)"},
-  "OLE11": {"name": "Quirky", "voice_id": "D2z0vTYS2LVarc0bUt1u", "rolle": "Ole aus der Fuenften (Folge 11, im Skript OLE)"}
+  "OLE11": {"name": "Quirky", "voice_id": "D2z0vTYS2LVarc0bUt1u", "rolle": "Ole aus der Fuenften (Folge 11, im Skript OLE)"},
+ "MUELLMANN": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Muellmann (Folge 14)"},
+ "AMT": {"name": "Volker", "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Mann vom Amt (Folge 14)"},
+ "OMA": {"name": "Irene", "voice_id": "NkMe1eztMQReztnhYfeX", "rolle": "Oma am Telefon (Folge 14)"},
+ "QUAST": {"name": "Volker", "voice_id": "76ZsWRKclBS6MNPWxaLc", "rolle": "Feuerwehr, Kontrolleur (Folge 15)"},
+ "FAHRER": {"name": "Hobbs", "voice_id": "3LE5xU7hhbe7q6eJpyFI", "rolle": "Busfahrer als Zahnarzt (Folge 15)"},
+ "RICHTER": {"name": "Timon", "voice_id": "0i5UT3fATBWphA0jBZug", "rolle": "Richter als Pizzabote (Folge 15)"}
 }
