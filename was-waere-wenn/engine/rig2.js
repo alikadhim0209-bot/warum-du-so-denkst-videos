@@ -182,7 +182,7 @@ function gesicht2(c, sp, st, t, w, wm) {
   if (sp.lips && !st.neu && st.talk <= .06) { gm.beginPath(); gm.ellipse(0, my + 5, 19, 10, 0, 0, 7); gm.fillStyle = col(sp.lips); gm.fill(); }
   if (da(0, wm, 84)) { const q = Math.pow(Math.abs(Math.sin(w * D)), 2); gm.save(); gm.translate(0, my); gm.scale(1 + .55 * q, 1 + .2 * q); if (st.neu) { const l = wm * D; gm.m[2] += .42 * Math.sin(l) / Math.max(.5, Math.cos(l)) * gm.m[3]; MUND.mund(gm, st.mund, MUND.miene(e.mouth, e2 && e2.mouth, k), sp, t); } else mouth(gm, mt, 0, 0, st.talk, t); if (sp.mundteil) sp.mundteil(gm, mt, st.talk || 0, t); gm.restore(); }
   if (sp.freckles) for (const d of [-1, 1]) if (da(d * sp2 * 1.2, w, 76)) for (const [a, b] of [[0, 0], [11, 7], [-10, 8]]) { g.beginPath(); g.arc(d * sp2 * 1.2 + a, ey + 38 + b, 3, 0, 7); g.fillStyle = col('rgba(190,100,60,.7)'); g.fill(); }
-  if (st.neu) { if (e.tears && !st.traene && !st.noidle) st.traene = FL.traenenstand(e.tears * .95, t, sp.seed || 1); st.traenenT = t; if (sp.farbstreifen) FL.gesichtsfarbe(g, sp.farbstreifen); FL.traenenGesicht(g, st, ey, es, da, typ); }
+  if (st.neu) { if (e.tears && !st.traene && !st.noidle) st.traene = FL.traenenstand(e.tears * .95, t, sp.seed || 1); st.traenenT = t; if (sp.farbstreifen) FL.gesichtsfarbe(g, sp.farbstreifen); FL.traenenGesicht(g, st, ey, es, da, typ, { lid: lid + spiel + sink, blink }); }
   if (e.tears && !st.neu) for (const d of [-1, 1]) { const ph = (t * 1.1 + (d > 0 ? .4 : 0)) % 1; c.globalAlpha = 1 - ph * .6; drop(g, d * sp2 * 1.15, ey + 30 + ph * 66, .85); c.globalAlpha = 1; }
   if (e.sweat) { const ph = (t * .7) % 1; drop(g, -sgn(w) * 82, -66 + ph * 34, 1.1); }
   return { ey, my };

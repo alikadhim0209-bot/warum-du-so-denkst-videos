@@ -15,13 +15,17 @@ const bahn = (q, ey) => { const u = q.t; if (u < QUELL) return { y: ey + 31 + 3 
 const tropfen = (c, x, y, s, lang = 1, farbe = WASSER) => { c.save(); c.translate(x, y); c.scale(s, s * lang); shape(c, k => { k.moveTo(0, -19); k.bezierCurveTo(5, -7, 12, 0, 12, 8); k.bezierCurveTo(12, 15, 6, 19, 0, 19); k.bezierCurveTo(-6, 19, -12, 15, -12, 8); k.bezierCurveTo(-12, 0, -5, -7, 0, -19); }, farbe, { lw: 5, sh: false }); c.beginPath(); c.ellipse(-4, 7, 2.6, 5, .3, 0, 7); c.fillStyle = col('rgba(255,255,255,.95)'); c.fill(); c.restore(); };
 const traeneX = (q, y, ey) => q.d * (62 + 10 * Math.sin(cl((y - ey - 30) / 80) * 2.2) - Math.max(0, y - 70) * .22);
 const wangeX = (map, q, y, ey) => { const a = map(q.d * 58, ey + 32)[0], b = map(traeneX(q, y, ey), y)[0], r = Math.sqrt(Math.max(400, 150 * 150 - y * y)) - 12; return cl(lerp(a, b, .3), -r, r); };
-function traenenGesicht(g, st, ey, es, sicht, typ) { // auf der Kopfkugel, innerhalb des Kopfumrisses
+// nur in der sichtbaren Augenoeffnung malen: gleiche Masse wie eye() in rig.js, bei 'half' am Lidrand abgeschnitten
+function augenloch(g, x, ey, es, typ, auge) {
+  const b = auge ? auge.blink || 0 : 0; g.beginPath(); if (typ === 'half') { const l = -7 + ((auge && auge.lid) || 0) * 22 + b * 16 + 4; g.rect(x - 60 * es, ey + l * es, 120 * es, 80 * es); g.clip(); g.beginPath(); g.ellipse(x, ey + 2 * es, 32 * es, 25 * es, 0, 0, 7); }
+  else if (typ === 'wide') g.ellipse(x, ey, 37 * es, 39 * es, 0, 0, 7); else g.ellipse(x, ey, 32 * es, Math.max(1, (34 * (1 - b * .8) - 2) * es), 0, 0, 7); g.clip(); }
+function traenenGesicht(g, st, ey, es, sicht, typ, auge) { // auf der Kopfkugel, innerhalb des Kopfumrisses
   const T = st.traene; if (!T) return;
   if (T.nass > .02) for (const d of [-1, 1]) if (sicht(d * 54)) { const n = T.nass, zu = /closed|happy/.test(typ) || Math.max(st.lidschlag || 0, st.zwinker || 0) > .6, w = 34 * es, f = Math.sin((st.traenenT || 0) * 5 + d) * 1.2;
     // feuchter Rand auf dem Unterlid, Glanzpunkte im Auge, geroetetes Lid
     g.beginPath(); g.ellipse(d * 54, ey + 6, 44 * es, 38 * es, 0, .25, Math.PI - .25); g.strokeStyle = col(`rgba(235,80,110,${.3 * n})`); g.lineWidth = 9; g.stroke();
-    if (!zu) { g.beginPath(); g.moveTo(d * 54 - w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (40 + 2 * n) * es, d * 54 + w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (33 - 17 * n + f) * es, d * 54 - w * .86, ey + 15 * es); g.closePath(); g.fillStyle = col(`rgba(170,228,255,${.85 * n})`); g.fill();
-      for (const [x, y, r] of [[9, -9, 8], [-10, 9, 5], [14, 8, 3.4]]) { g.beginPath(); g.ellipse(d * 54 + x + f, ey + (y + 4) * es, r * n, r * 1.1 * n, 0, 0, 7); g.fillStyle = col('#ffffff'); g.fill(); } } }
+    if (!zu) { g.save(); augenloch(g, d * 54, ey, es, typ, auge); g.beginPath(); g.moveTo(d * 54 - w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (40 + 2 * n) * es, d * 54 + w * .86, ey + 15 * es); g.quadraticCurveTo(d * 54, ey + (33 - 17 * n + f) * es, d * 54 - w * .86, ey + 15 * es); g.closePath(); g.fillStyle = col(`rgba(170,228,255,${.85 * n})`); g.fill();
+      for (const [x, y, r] of [[9, -9, 8], [-10, 9, 5], [14, 8, 3.4]]) { g.beginPath(); g.ellipse(d * 54 + x + f, ey + (y + 4) * es, r * n, r * 1.1 * n, 0, 0, 7); g.fillStyle = col('#ffffff'); g.fill(); } g.restore(); } }
   const c = g.c, wo = (q, y) => wangeX(g.map, q, y, ey); // Schwerkraft zieht im Bild gerade nach unten, auch bei gedrehtem Kopf
   for (const q of T.L) { const b = bahn(q, ey), y1 = b.fall === undefined ? b.y : 118, alt = q.t - QUELL - LAUF * .5; if (!sicht(q.d * 60)) continue; if (q.t > QUELL * .8) { const a = cl(1 - alt / 2.6) * .55; if (a > .02) { c.beginPath(); for (let i = 0; i <= 10; i++) { const y = lerp(ey + 32, y1, i / 10), x = wo(q, y); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.strokeStyle = col(`rgba(255,255,255,${a})`); c.lineWidth = 9; c.lineCap = 'round'; c.stroke(); c.strokeStyle = col(`rgba(120,205,250,${a * .8})`); c.lineWidth = 3; c.stroke(); } } // nasse Spur
     if (b.fall === undefined) tropfen(c, wo(q, b.y), b.y - 6, b.r * .8, b.v !== undefined && b.v < .6 ? 1.18 : 1); }
