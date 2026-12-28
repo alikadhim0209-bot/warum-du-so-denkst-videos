@@ -37,6 +37,7 @@ Alle Sätze und die Reihenfolge stimmen mit dem Drehbuch und der Fassung 6 über
 | Bett 2:49: Mila verdeckt Hanas Kopf | behoben |
 | Spüle 2:17 und 2:24: Mila durchsichtig vor ihrem Tod, Sprung | behoben, Links und Rechts kommen jetzt weich nach |
 | 3:30 grüner Ellenbogen als Spitze | behoben |
+| 3:26 und 3:28 Milas Rücken an Kens Fenstertür (Fund des Horror-Chats) | behoben, alle 94 Bilder von 3:25,9 bis 3:29,0 angesehen |
 | 3:04 Kopf von Rechts kurz vor Hanas Wange | geblieben, klein; er sitzt dort auf ihrer Schulter |
 
 Vorher selbst gefunden und behoben: zwei Untertitel auf dem Mund (1:00, 1:02), Kameraschwenk über den Boden (1:00).
