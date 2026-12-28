@@ -6,7 +6,7 @@ module.exports = (S0, T) => {
   const WEG = [[-9, -10], [6.8, -9], [11.5, -8], [12.1, -7], [12.65, -6], [15.4, -5], [21.55, -4], [35.2, -3], [36.3, -2], [37.1, -1], [38.5, 0]];
   // Alter des Kindes: springt mit derselben Feder wie Oma
   const alter = t => { let i = 0; while (i + 1 < WEG.length && t >= WEG[i + 1][0]) i++; const a = H.alter('du', WEG[i][1]); return i ? mix(H.alter('du', WEG[i - 1][1]), a, H.FEDER(t - WEG[i][0]).a) : a; };
-  const steigt = (k, o = {}) => { const t = G.tc(k), q = t - k.t; G.fotos(k, [-3, -5, -8, -10].map(s => { const e = WEG.find(w => w[1] === s) || [-9]; return .9 * (1 - gl((t - e[0] - .1) / .7)); })); return G.traegt(k, { lauf: WEG.map(([a, s]) => [a - q, s]), alter: alter(t), ton: .5, leiter: 0, ...o }); };
+  const steigt = (k, o = {}) => { const t = G.tc(k), q = t - k.t; G.fotos(k, [-3, -5, -8, -10].map(s => { const e = WEG.find(w => w[1] === s) || [-9]; return .9 * (1 - gl((t - e[0] - .1) / .7)); })); return G.traegt(k, { lauf: WEG.map(([a, s]) => [a - q, s]), x: -.2, alter: alter(t), ton: .5, leiter: 0, ...o }); };
   const last = (k, a = 1) => a * (.5 * Math.sin(k.wt * 31) + .4 * Math.sin(k.wt * 23)); // Zittern vom Gewicht
 
   // 1a Totale: der leere Festkeller, sie steht mit dem Kind auf dem Arm, sieht sich um, freundlich ratlos, haelt es fest · der Ballon klebt an der Decke
@@ -17,7 +17,7 @@ module.exports = (S0, T) => {
   // 3 "Oma." Sie haelt mitten in der Bewegung an und sieht es an. 0,8 s
   S(2, K, { ...fk('stufe1'), off: -.12 }, k => { k.weg([.45, 1, 'lin']); k.hand(1.4); k.mood('m_warm2'); const o = k.l(3); steigt(k, { emo: [[0, 'determined'], [o + .5, 'surprised'], [o + 1.0, 'touched']], look: [[0, 0, -.4], [o + .45, .7, 0]], kopf: [[o + .4, 0], [o + .85, 16]], kind: [[0, 'happy'], [o - .3, 'curious'], [o + .8, 'joy']], kindlook: [[0, 0, 0], [o - .35, -.8, -.1]], kindkopf: [[0, -10], [o - .4, -26]] }); });
   // 4 Zweite, dritte, vierte: dreimal springt das Kind auf ihrem Arm, Locken, Zaehne, die Beine haengen tiefer · sie fasst nach
-  S(4, K, { ...fk('steigt1'), off: -.1 }, k => { k.weg([0, 1, 'lin']); k.hand(1.6); k.mood('m_warm2'); const z = k.w('Zähne'); steigt(k, { emo: [[0, 'happy'], [2.2, 'smile']], look: [.5, .1], kind: [[0, 'happy'], [z - .1, 'laugh'], [k.w('Locken') + .3, 'happy']], kindlook: [0, 0] }); });
+  S(4, K, { ...fk('steigt1'), off: -.1 }, k => { k.weg([[0, 0], [1.9, .8, 'lin'], [k.d, 1, 'lin']]); k.hand(1.6); k.mood('m_warm2'); const z = k.w('Zähne'); steigt(k, { emo: [[0, 'happy'], [2.2, 'smile']], look: [.5, .1], kind: [[0, 'happy'], [z - .1, 'laugh'], [k.w('Locken') + .3, 'happy']], kindlook: [0, 0] }); });
   // 5a Die Fuenfte: dasselbe Bild wie der Rueckblick. Sie steht genau dort, wo sie damals stand; das Foto mit der Schultuete wird hell
   S(5, K, { ...fk('fuenf'), off: -.1 }, k => { k.weg([0, .6, 'lin']); k.hand(1.1); k.mood('m_warm2'); const d = k.w('dich'); steigt(k, { emo: [[0, 'neutral'], [d + .2, 'sad']], look: [[0, 0, -.2], [d, -.5, -.3]], kind: [[0, 'curious']], kindlook: [-.5, 0] }); });
   // 5b "Diesmal fragt sie nicht.": sie sieht das Kind an, Stirn an Stirn, der Griff wird fester
