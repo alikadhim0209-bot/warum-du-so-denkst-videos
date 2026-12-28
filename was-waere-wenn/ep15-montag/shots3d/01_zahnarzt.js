@@ -119,5 +119,5 @@ module.exports = (S, T) => {
   S([10, 'unter'], 'e15_stadt_flut', { fahrt: 'e15_stadt_d_flut' }, k => { k.weg([.3, 1, 'lin']); k.hand(5, .7); k.trans('blende', .22); k.sfx('welle', 0, .6); k.sfx('r_flut', 0, .4, { dauer: k.d }); H.ringe(k, [6, 18], [-3, 2.6], 2.7, 3, { n: 90 });
     const u = k.t / k.d; k.prop('e15_bett', { welt: [mix(9.2, 12.8, u), mix(-1.5, -1.8, u), 2.7], schatten: 0, s: .95 }); H.regen(k, 3); });
   // 11 Die Schrift schimmert durch die nasse Tasche, DU merkt nichts (nur die Tasche atmet) · neu: Schrift erscheint waehrend "steht auch drauf", zuletzt laeuft ein Tropfen darueber · Geraeusche: Tropfen auf Stoff
-  S(11, ST, { fahrt: 'e15_stadt_d_tasche' }, k => { k.weg([.8, 1, 'lin']); k.hand(4); k.sfx('tropfen', .4, .35); k.sfx('tropfen', 1.5, .35); H.taschNah(k, { los: .12, nass: [[0, .6], [1.2, 1]], durch: [[0, 0], [.35, .06], [1.35, .5], [2.2, .62]], s: [[0, 6.4], [k.d, 7.6, 'lin']], y: 620 }); });
+  S(11, ST, { fahrt: 'e15_stadt_d_tasche' }, k => { k.weg([.8, 1, 'lin']); k.hand(4); k.sfx('tropfen', .4, .35); k.sfx('tropfen', 1.5, .35); H.taschNah(k, { los: .12, nass: [[0, .6], [1.2, 1]], gross: 1.45, raus: 3, durch: [[0, 0], [.2, .1], [1.0, 1]], s: [[0, 6.9], [k.d, 8.4, 'lin']], y: 640 }); });
 };
