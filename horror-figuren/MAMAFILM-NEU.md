@@ -96,4 +96,4 @@ Nur ElevenLabs aus der privaten Sammlung, nichts neu erzeugt. Alte Musik ersetzt
 | Ton 1:59, 2:41, 5:52, 8:30 | vier Sätze liefen vor der eingefügten Szene statt unter ihrem Untertitel | behoben, Mitschrift 150 von 150 |
 
 ## Stand 28.12.: fertig
-Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, Messwerte und Logik-Tabelle: `pruefung/mama-abnahme.md`. Videos: `vorschau`-Ordner des Repos, `mama.mp4` und `mama-teil1.mp4` bis `mama-teil4.mp4`. Nichts hochgeladen, nichts eingeplant.
+Alle 19.225 Bilder gerechnet und durchgesehen. Ergebnis, offene Kleinigkeiten, Messwerte und Logik-Tabelle: `pruefung/mama-abnahme.md`. Videos: oberster Ordner des Repos, `mama.mp4` und `mama-teil1.mp4` bis `mama-teil4.mp4`. Nichts hochgeladen, nichts eingeplant.

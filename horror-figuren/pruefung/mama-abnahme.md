@@ -57,9 +57,10 @@ Film 10:40,8 (19.225 Bilder, 30 je Sekunde). Zeiten sind Filmzeiten. „Gut“ h
 - **Blau zu Blau:** Mutter, Wesen, Polizisten und Ärmel des Jungen sind alle blau. Streifen, Ausweisband und Blut trennen sie, bei Nacht liegen sie trotzdem nah beieinander. Die Kleidung ist von Anfang an so festgelegt.
 - **Nahe Bilder hintereinander:** Im Schrank (2:15–2:37) und bei der Tür (1:24–1:43) folgen nahe Bilder aufeinander, weil die 45 Punkte das so verlangen.
 - **Fahrt mit dem Funkgerät** (7:20–7:47): lange derselbe Blick aufs Lenkrad, nur Wischer, Licht und Hände bewegen sich.
+- **Bildfeinheit des ganzen Films:** 10:41 passen nur stark verkleinert unter 95 MB, in dunklen schnellen Stellen ist er etwas weicher als die vier Teile.
 
 ## Messwerte
-- Ton −16,3 LUFS, Spitze −1,3 dB, Schreckton im ganzen Film und in den Teilen bestanden (1:15, 2:57, 4:05, 5:12, 9:53, 10:37). Teil 2 beginnt mit einem Schlag nach 0,5 s, davor kann es dort nicht länger still sein
+- Ton im fertigen Film −16,9 LUFS, Spitze −1,1 dB, Schreckton im ganzen Film und in den Teilen bestanden (1:15, 2:57, 4:05, 5:12, 9:53, 10:37). Teil 2 beginnt mit einem Schlag nach 0,5 s, davor kann es dort nicht länger still sein
 - Herz: im ganzen Film 4 frei stehende Schläge unter 8 dB Abstand, sonst darüber
 - Blitze: höchstens 3 in einer Sekunde (kleine Fläche), über ein Viertel des Bildes höchstens 2
 - Kein schwarzes Bild, kein Standbild, kein Abschnitt doppelt (jede Folge von 30 Bildern mit allen anderen verglichen)
