@@ -83,8 +83,13 @@ module.exports = (S, T) => {
   // 13  Die Stadt: ein Fenster nach dem anderen geht an, ueberall klingelt es
   S([7, 'alle'], 'e15_damm_d', { fahrt: 'e15_damm_d_lichter' }, k => {
     k.weg([.1, .8, 'lin']); k.hand(1.8); k.sfx('raum', 0, .35, { was: 'r_regen' }); k.sfx('telefon_alt', 0, .5, { dauer: .5 }); k.sfx('telefon_alt', .4, .35, { dauer: .8, dist: 6 }); k.shake(0, .1, 2);
-    const F = Object.entries(k.q3.F ? k.q3.F.anker || {} : {}).filter(([n]) => /^f\d+_/.test(n)).map(([n, p], i) => ({ p, q: k.p3(...p), t: rnd(i * 3 + 1) * .85 })).filter(f => f.q.z > .5 && f.q.x > 40 && f.q.x < 1880 && f.q.y > 40 && f.q.y < 1000);
-    for (const f of F) { const u = clamp((k.t - f.t) / .06); W.licht(k, f.p, u * .95, { b: .55, h: .9 }); } H.regen(k, 3);
+    const F = Object.entries(k.q3.F ? k.q3.F.anker || {} : {}).filter(([n]) => /^f\d+_/.test(n)).map(([n, p], i) => ({ p, wand: n.split('_')[1], q: k.p3(...p), t: rnd(i * 3 + 1) * .85 })).filter(f => f.q.z > .5 && f.q.x > -60 && f.q.x < 1980 && f.q.y > -60 && f.q.y < 1140 && W.sicht(k, f.q, .95));
+    // Jede Scheibe liegt genau im gerechneten Fenster (1,0 x 1,35 m, Giebel .8 x .9), Sprossen darueber; warmes Licht wie bei den schon hellen Fenstern
+    for (const f of F) { const u = clamp((k.t - f.t) / .06); if (u <= .01) continue; const gross = Math.abs(f.p[2] - 1.18) < .02, w = gross ? .47 : .37, h = gross ? .64 : .42, T_ = { s: [1, 0], n: [-1, 0], o: [0, 1], w: [0, -1] }[f.wand], e = (a, b) => { const q = k.p3(f.p[0] + T_[0] * a * w, f.p[1] + T_[1] * a * w, f.p[2] + b * h); return [q.x, q.y]; }, frei = (a, b) => W.sicht(k, k.p3(f.p[0] + T_[0] * a * w, f.p[1] + T_[1] * a * w, f.p[2] + b * h), .987);
+      const oben = [-1, -.75, -.5, -.25, 0, .25, .5, .75, 1].map(a => { let b = 1; while (b > -.2 && !frei(a * .96, b)) b -= .02; return e(a, b); });   // die Dachtraufe verdeckt manche Scheibe oben
+      const m = f.q.ppm, hell = 1 + .35 * Math.exp(-Math.max(0, k.t - f.t) * 9); k.draw(c => { c.globalAlpha = u; const a = e(0, 1), b = e(0, -1), g = c.createLinearGradient(...a, ...b); g.addColorStop(0, '#ffb45a'); g.addColorStop(.55, '#ffd587'); g.addColorStop(1, '#ffc06a'); c.fillStyle = g; c.beginPath(); for (const [x, y] of [...oben, e(1, -1), e(-1, -1)]) c.lineTo(x, y); c.closePath(); c.fill(); c.save(); c.clip(); line(c, [e(0, 1), e(0, -1)], Math.max(1, m * .055), '#8a6a4c'); line(c, [e(-1, .28), e(1, .28)], Math.max(1, m * .045), '#8a6a4c'); c.restore();
+        c.globalCompositeOperation = 'screen'; c.globalAlpha = Math.min(1, u * .55 * hell); const r = m * 1.5, q = c.createRadialGradient(f.q.x, f.q.y, 0, f.q.x, f.q.y, r); q.addColorStop(0, 'rgba(255,190,100,.6)'); q.addColorStop(1, 'rgba(255,170,80,0)'); c.fillStyle = q; c.beginPath(); c.arc(f.q.x, f.q.y, r, 0, 7); c.fill(); }); }
+    H.regen(k, 3);
   });
   // 14  DU sagt nichts, sieht uns an und wartet, Hoerer am Ohr; hinten stopft Opa den Strahl mit dem Stiefel, der naechste trifft ihn im Gesicht
   S(8, KL, I('telefon'), k => {
