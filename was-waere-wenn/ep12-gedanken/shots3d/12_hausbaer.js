@@ -14,5 +14,5 @@ module.exports = (S, X) => { const H = require('./_h')(X), { gl, mix } = H, KALT
   // zieht den Schirm runter, lenkt weiter
   S(5, 'kabine_a', { amb: [1, .97, .92] }, k => { const ru = k.w('runter'), fa = k.w('Und'); k.hand(4); H.kabine(k, { kam: [[0, 945, 420, 1.7], [ru + .3, 945, 440, 1.62], [k.d, 945, 460, 1.5]], schein: [[0, 1], [ru, 1], [ru + .4, .45]], greif: [[0, 0], [ru - .15, 1], [ru + .45, 1], [fa + .3, 0]], tief: [[0, .86], [ru, .86], [ru + .35, 1.12]], emo: [[0, 'smile'], [ru + .3, 'awkward'], [fa + .4, 'neutral']], kopf: [[0, 2], [ru + .3, -4]] }); z(k); k.sfx('stoff', ru, .6); });
   // DU: das Strahlen faellt aus dem Gesicht
-  S([5, 'weiter'], 'maisnacht_a', KALT, k => { k.hand(4); k.shake(0, k.d, 4); H.mais(k, 'her', { kam: [[0, 640, 600, 1.8], [k.d, 620, 585, 2.15, 'lin']], warm: 1.15, hell: [[0, .9], [k.d, .4]] }, () => { H.du(k, 'her', { dreh: 24, emo: [[0, 'proud'], [.35, 'confused'], [.9, 'worried']], look: [.8, -.2], lean: [[0, -2], [1, -9]] }); }); z(k); });
+  S([5, 'weiter'], 'maisnacht_a', KALT, k => { k.hand(4); k.shake(0, k.d, 4); H.mais(k, 'her', { kam: [[0, 640, 600, 1.8], [k.d, 620, 630, 2.1, 'lin']], warm: 1.15, hell: [[0, .9], [k.d, .4]] }, () => { H.du(k, 'her', { dreh: 24, emo: [[0, 'proud'], [.35, 'confused'], [.9, 'worried']], look: [.8, -.2], lean: [[0, -2], [1, -9]] }); }); z(k); });
 };
