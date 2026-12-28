@@ -26,7 +26,7 @@ else:
     # papav: Papa schraeg von vorn, er schaut auf die Strasse
     _F('papav', *zug((-.62, 4.15, 1.76), (.5, 2.38, 1.68), (-.42, 3.95, 1.74), (.5, 2.38, 1.70), 32, 3), puppen=[_pa], ohne=_re + _fr + _fa + _rd + _ks)
     # ueber: ueber Papas Schulter auf DU
-    _F('ueber', *zug((2.15, .75, 1.98), (.80, 3.4, 1.50), (1.98, 1.0, 1.94), (.80, 3.4, 1.51), 30, 3), puppen=[_du, _pa], ohne=_li + _ka + _rd + _st + _da)
+    _F('ueber', *zug((2.35, .55, 1.98), (1.45, 3.4, 1.52), (2.20, .8, 1.94), (1.45, 3.4, 1.53), 25, 3), puppen=[_du, _pa], ohne=_li + _ka + _rd + _st + _da)
     # schicht: draussen am Spalt entlang: Haus, Brot, Zaun, Bus
     _F('schicht', *zug((-1.38, 4.86, 1.72), (3.0, 4.70, 1.95), (-.72, 4.80, 1.66), (3.0, 4.66, 2.05), 25, 4))
     # hocke: Papa hockt vor DU, Profil, dahinter Tuer und Garten

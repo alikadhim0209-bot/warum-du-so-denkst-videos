@@ -38,7 +38,7 @@ module.exports = (S, T) => {
   SH(8, 'raus', k => { k.weg([0, .95, 'sanft']); k.hand(2); });
   // 8b der leere Rasen: ein grosser Abdruck, der Zettel vom Amt liegt darin und hebt sich im Wind · - · - · - · Voegel, Papier · -
   SH([8, 'Davor'], 'abdruck', k => { k.weg([0, 1, 'sanft']); k.hand(2); k.sfx('papier', .7, .3); });
-  // 8c vom Tor den Weg entlang tief hinunter zur Fussmatte: da liegt ein Brot, handgross, mit einem weinroten Strich · - · - · es wird erkennbar, dann nah · Voegel · Flug mit echter Parallaxe, Kontaktschatten
+  // 8c vom Tor den Weg entlang tief hinunter zur Fussmatte: da liegt ein Brot, handgross, mit einem blauen Strich · - · - · es wird erkennbar, dann nah · Voegel · Flug mit echter Parallaxe, Kontaktschatten
   SH([8, 'Doch'], 'matte', k => { k.weg([0, 1, 'sanft']); k.hand(1.6); H.brot(k, 'mo', { farbe: { streif: 1 }, licht: H.LICHT.a, blick: 78, bisse: 0 }); });
 
   // 9 Papa sieht nach vorn durch die Scheibe, sagt es · Haende auf der Muetze · ganz ruhig, kein Laecheln, ein Mundwinkel · 0,8 s stehen lassen: nur ein Lidschlag · Stille · Morgensonne auf dem Gesicht
