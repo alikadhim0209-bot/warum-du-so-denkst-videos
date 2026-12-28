@@ -22,22 +22,42 @@ Wenn du mehr solche Geschichten willst, lass ein Abo da.
 
 Erfundene Geschichte, mit KI-Hilfe erstellt.
 
+**Kapitel (für die Beschreibung, Film 10:41):**
+0:00 Jemand kocht mitten in der Nacht
+0:35 Das Passwort
+1:02 Mamas Gesicht
+1:45 Im Schrank
+2:30 Die zweite Mama
+3:28 Der Sprung aus dem Fenster
+4:05 Beide kommen heraus
+4:34 Flucht im Streifenwagen
+5:34 Unter dem Auto
+6:58 Du musst selbst fahren
+8:35 Die Brücke
+9:44 Verbrennt es!
+
 **Tags:** Mama Horrorgeschichte, falsche Mutter, Doppelgänger Horror, Mimic Horror, nachts allein zu Hause, Monster im Haus, Horrorgeschichte deutsch, Gruselgeschichte, Gruselgeschichte zum Einschlafen, Creepypasta deutsch, Horror Animation deutsch, animierte Horrorgeschichte, Full Story, Dunkle Akte
 
 **Erster Kommentar:** Sie kannte das Passwort. Woran hättest du gemerkt, dass sie nicht Mama ist?
 
-## TikTok, Instagram und Shorts: die drei Teile
+## TikTok, Instagram und Shorts: die vier Teile
 **Teil 1 – Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Teil 1)
-**Text:** Teil 1 von 3: Jemand macht mitten in der Nacht Pfannkuchen und summt Mamas Lied. Dann schreibt Mama: „Jemand ist im Haus.“ #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 1 von 4: Jemand macht mitten in der Nacht Pfannkuchen und summt Mamas Lied. Dann schreibt Mama: „Jemand ist im Haus.“ #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
 **Kommentar:** Was hättest du sie gefragt?
 
 **Teil 2 – Titel:** Aus der Haustür kommt etwas mit Mamas Gesicht (Teil 2)
-**Text:** Teil 2 von 3: Du bist aus dem Fenster gesprungen, dein Bein ist gebrochen, und im Haus wird es plötzlich still. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Text:** Teil 2 von 4: Du bist aus dem Fenster gesprungen, dein Bein ist gebrochen, und im Haus wird es plötzlich still. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
 **Kommentar:** Unter dem Auto bleiben oder rennen?
 
-**Teil 3 – Titel:** „Schatz, lass mich nicht allein!“ (Teil 3)
-**Text:** Teil 3 von 3: Du bist noch nie Auto gefahren. Jetzt musst du es bis zum Krankenhaus schaffen, denn dort arbeitet Mama. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Teil 3 – Titel:** Unter dem Auto. Und sie kommt näher. (Teil 3)
+**Text:** Teil 3 von 4: Du liegst unter dem Streifenwagen, dein Bein ist gebrochen, und sie sagt: „Ich tue dir nichts, Schatz.“ #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
+**Kommentar:** Hättest du dich getraut, selbst zu fahren?
+
+**Teil 4 – Titel:** „Schatz, halt nicht an!“ (Teil 4, Ende)
+**Text:** Teil 4 von 4: Auf der Brücke steht etwas auf der Straße. Und es hält die echte Mama fest. #horrorgeschichte #gruselgeschichte #creepypasta #dunkleakte
 **Kommentar:** Wärst du aus dem Auto gestiegen?
+
+**Sekunde für das Titelbild im Video:** wird nach dem letzten Rechnen eingetragen
 
 ## TikTok, ganzer Film
 **Titel:** Mama kocht nachts. Aber sie ist nicht zu Hause. (Ganze Geschichte)
