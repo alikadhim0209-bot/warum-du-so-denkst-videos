@@ -80,3 +80,12 @@ Töne sind gemessen und mit Spracherkennung geprüft, nicht mit Ohren gehört.
 | 5 Losfahren | 7:07–7:15 | eine Fahrt am selben Ort, eigene Spur, Spiegelblick als Schwenk. Fünf weitere kleine Blicksprünge im Auto geglättet (7:06, 7:45, 7:49, 7:53, 8:30) |
 
 Teile, Länge und Kapitel sind gleich geblieben. Jeder Teil und der ganze Film enden nach einem fertigen Satz (Spracherkennung der letzten zehn Sekunden).
+
+Ablage: Repo fertige-videos, Commit 5352e2fb8b54be59a1df5a41b40a9607df11a81a, Ordner horror-stories/mama-neu (Film, vier Teile, Titelbild 1280 × 720). Die ältere Fassung liegt unverändert daneben.
+| Datei | Länge | Bytes | Tonspitze |
+|---|---|---|---|
+| mama.mp4 | 10:41 | 91.133.567 | −1,7 dB |
+| mama-teil1.mp4 | 2:57 | 94.708.053 | −1,7 dB |
+| mama-teil2.mp4 | 2:42 | 86.687.047 | −1,5 dB |
+| mama-teil3.mp4 | 2:56 | 94.066.070 | −2,5 dB |
+| mama-teil4.mp4 | 2:06 | 67.676.562 | −1,2 dB |
