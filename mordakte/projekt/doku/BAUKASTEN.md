@@ -110,3 +110,12 @@ Neue Titel und Schlagwörter: `TITEL_NEU.md`. `thumb/bau.mjs` kann jetzt `halb` 
 - Cooper kurz: Verlust bei Sekunde 4 bis 11 (Erklärung nach dem Haken) und in den letzten 5 Sekunden (Schlusskarte, 60 auf 36 %).
 - Neue Fälle: mit einem wenig bekannten, belegten Detail anfangen; Beweis = echtes Dokument mit Quelle. Ruhig bleiben.
 - Schlusskarte bei Shorts weglassen: nur, wenn Ali das direkt erlaubt (seine Regel in CLAUDE.md verlangt sie).
+
+## Hinweise für NEUE Videos (28.12.2026, von der Videozentrale weitergegeben, nicht direkt von Ali)
+- Vor dem letzten Rendern schaut ein unabhängiger Prüfer einmal drüber: höchstens 6 Fehler mit Sekunde und Tipp (Physik, Hände, Logik, Schrift, Ton). Fehler im Baustein beheben.
+- Vorbilder: nur das Muster nehmen, nie Text, Bild oder Titel.
+- Figuren abwechslungsreicher und gepflegter, nie bei echten Personen.
+- Licht: Fensterrahmen, Simse, Rohre; nachts nur manche Fenster an, warm und kalt; Nebel mit Lichtkegeln; Regen als Streifen, Ringe in Pfützen. Anleitung: Claude-AI, zentrale/welt3d.md Nr. 13 bis 16.
+- Termine neuer Videos: 10:09, 16:09, 21:51, damit nicht zwei Kanäle in derselben Minute hochladen.
+- Haut (28.12., weitergegeben): warm und lebendig, nicht grau, orange oder plastikhaft; Gesicht, Hals und Hände gleicher Ton; Wangen, Nase, Ohren, Finger leicht rötlicher; Blaulicht und Farblook dürfen sie nicht entfärben. Vor dem Rendern Probebild mit Gesicht und Hand bei Tag und Nacht. Verschiedene natürliche Hauttöne.
+- Meldungen an Ali: immer den Film mit Titel nennen, dann kurz worum es geht, dann Frage und Rat.
