@@ -984,5 +984,107 @@
   "dateien": [
    "kette_klimpert.mp3"
   ]
+ },
+ "aelter": {
+  "art": "k",
+  "dateien": [
+   "aelter_1.mp3",
+   "aelter_2.mp3"
+  ]
+ },
+ "juenger": {
+  "art": "k",
+  "dateien": [
+   "juenger_1.mp3",
+   "juenger_2.mp3"
+  ]
+ },
+ "schallplatte": {
+  "art": "l",
+  "dateien": [
+   "schallplatte.mp3"
+  ]
+ },
+ "platte_ende": {
+  "art": "l",
+  "dateien": [
+   "platte_ende.mp3"
+  ]
+ },
+ "baby_lacht": {
+  "art": "k",
+  "dateien": [
+   "baby_lacht_1.mp3",
+   "baby_lacht_2.mp3"
+  ]
+ },
+ "baby_brabbelt": {
+  "art": "k",
+  "dateien": [
+   "baby_brabbelt.mp3"
+  ]
+ },
+ "krabbeln": {
+  "art": "l",
+  "dateien": [
+   "krabbeln.mp3"
+  ]
+ },
+ "waschmaschine_piept": {
+  "art": "k",
+  "dateien": [
+   "waschmaschine_piept.mp3"
+  ]
+ },
+ "r_keller": {
+  "art": "l",
+  "dateien": [
+   "r_keller.mp3"
+  ]
+ },
+ "r_kohlenkammer": {
+  "art": "l",
+  "dateien": [
+   "r_kohlenkammer.mp3"
+  ]
+ },
+ "stufe": {
+  "art": "k",
+  "dateien": [
+   "stufe_1.mp3",
+   "stufe_2.mp3",
+   "stufe_3.mp3"
+  ]
+ },
+ "ballon": {
+  "art": "k",
+  "dateien": [
+   "ballon_1.mp3",
+   "ballon_2.mp3"
+  ]
+ },
+ "skischuhe": {
+  "art": "k",
+  "dateien": [
+   "skischuhe.mp3"
+  ]
+ },
+ "schlauchboot": {
+  "art": "k",
+  "dateien": [
+   "schlauchboot.mp3"
+  ]
+ },
+ "glas_ab": {
+  "art": "k",
+  "dateien": [
+   "glas_ab.mp3"
+  ]
+ },
+ "familie_jubelt": {
+  "art": "k",
+  "dateien": [
+   "familie_jubelt.mp3"
+  ]
  }
 }
