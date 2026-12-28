@@ -1,6 +1,6 @@
 # Langen Film in Teile schneiden: python3 film/teile.py plan.json
 # plan.json: {"film":"x.mp4","aus":"ordner/name","schrift":"m.ttf","tempo":1.0,
-#   "marke":{"x":540,"y":150},"nur":[1],                      # beides freiwillig
+#   "marke":{"x":540,"y":150},"nur":[1],"folgt":false,         # alles freiwillig; folgt false = keine Tafel "TEIL n+1 FOLGT"
 #   "teile":[[[0,170.5]],[[170.5,300],[303,350]], ...]}        # je Teil die Bereiche des Films, die bleiben (Sekunden)
 # fps: Bildrate des Films (sonst 24)
 # tempo: hoechstens 1.07. Kein Bild faellt weg, die Bildrate steigt nur mit. Tonhoehe bleibt gleich.
@@ -18,7 +18,7 @@ def ende(i,name):
     d.text((540,790),'FOLGT',font=F(120),fill='#fff',anchor='mm',stroke_width=10,stroke_fill='#000'); im.save(name)
 for i,S in enumerate(P['teile'],1):
     if P.get('nur') and i not in P['nur']: continue
-    S=[(round(a*B)/B,round(b*B)/B) for a,b in S]; D=sum(b-a for a,b in S)/T; e=E if i<n else 0   # Einblendung ueber der laufenden Szene, der Teil wird dadurch nicht laenger
+    S=[(round(a*B)/B,round(b*B)/B) for a,b in S]; D=sum(b-a for a,b in S)/T; e=E if i<n and P.get('folgt',True) else 0   # Einblendung ueber der laufenden Szene, der Teil wird dadurch nicht laenger
     assert D<=178,(i,D)
     a=P['aus']; marke(i,f'{a}-m{i}.png'); ende(i,f'{a}-e{i}.png'); f=''; k=''; c=['ffmpeg','-v','error','-y']
     for j,(x,y) in enumerate(S):
