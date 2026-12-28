@@ -84,3 +84,10 @@ Zeiten, Längen und Sätze sind gleich geblieben. Die fünf Einträge und die To
 Dazu gefunden: Bei den Gesichtern stand die Dauer an der Stelle der Stärke. Darum waren Schreie und Schmerz nur schwach zu sehen. Das ist für alle Menschen auf der Brücke behoben.
 
 Neue Bilder: `v2-25-schuss.jpg`, `v2-26-kaempfe.jpg`, `v2-27-brenner.jpg`, `v2-27-flammen.jpg`, `v2-29-hieb.jpg`. Neue Proben ohne Ton: `probe-5-hieb.mp4`, `probe-6-schluss.mp4`.
+
+## Letzte vier Korrekturen (28.12.)
+Zeiten, Längen und Sätze unverändert. Bilder: `v3-hieb-und-flug.jpg`. `v2-29-hieb.jpg`, `probe-5-hieb.mp4` und bei Flug und Flammen auch `v2-26-kaempfe.jpg` und `v2-27-flammen.jpg` zeigen den Stand davor.
+1. Hieb: Kamera weiter und höher. Ein Kopf des Wesens dreht sich zur Kamera, man sieht Gesicht und Zähne. Der andere schaut auf den Mann. Kein Kiefer näher als 40 cm an der Körperachse des Mannes.
+2. Gesicht beim Hieb: Das Feuerlicht ist dort ruhig, weicher und weniger orange. Der Hautton bleibt gleich, die Hose bleibt blau. Weniger Rauch vor den Köpfen.
+3. Flug: Polizist 3 und der Mann am Brenner stehen jetzt im Bild rechts hinter dem Wesen. Beim Flug überdeckt sich niemand. Der Mann am Brenner geht danach nach links auf seinen alten Platz. Vor dem Wurf ist er zwischen Polizist 2 und dem Wesen weiter hinten zu sehen.
+4. Rennen: Flammen kürzer, dichter auf Rücken, Hüfte und Beinen, kaum noch hinter dem Körper.
