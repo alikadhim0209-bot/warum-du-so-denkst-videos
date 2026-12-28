@@ -7,7 +7,7 @@ module.exports = (S, T) => {
   const strahl = (k, t0, v = .5) => k.sfx('wasserstrahl', Math.max(0, t0), v, { dauer: Math.max(.3, k.d - Math.max(0, t0)) });
   const du = (k, w, o) => H.du(k, 8, w, o), opa = (k, w, o = {}) => A(k, 'opa', w, { ...o, sp: { snass: 1, ...(o.sp || {}) } });
   const lehnt = k => W.rad(k, { mitte: [.95, 3.78, .56], schief: 12, dreh: 40 });                       // das abgerissene Rad lehnt an der Rueckwand
-  const TEL = [-1.38, 2.75], hoerer = (o = {}) => ({ p: 'e15_hoerer', griff: 'kraft', bei: [0, 18], an: [-2, 0], lage: 'hand', dreht: 0, ...o });
+  const TEL = [-1.38, 2.75], hoerer = (o = {}) => ({ p: 'e15_hoerer', griff: 'kraft', bei: [0, 18], an: [-2, 0], lage: 'steht', s: 1.25, ...o }), ohr = { L: [TEL[0] - .235, TEL[1] - .1, 1.0] };
 
   // 1  Beide am Rad, Gesichter durch die Speichen, erster Druck · vier Haende am Kranz · Opa ruhig, DU verbissen · neu: Rad gibt nach · rad_quietscht
   S(1, KL, I('gesichter'), k => {
@@ -16,11 +16,11 @@ module.exports = (S, T) => {
     du(k, [.42, 3.0], { blick: 94, arms: 'ruetteln', greif: { L: r.punkt(-34 + w), R: r.punkt(282 + w) }, look: [-.3, -.2], tilt: [[q, 0], [q + .5, 6]], emo: [[0, 'determined'], [q, 'strain']] }); W.rad(k, R); W.achse(k);
   });
   // 2  Es quietscht, es ruckt: Koerper rutschen nach · Rad 20 -> 34 Grad in Stoessen · neu: Ruck
-  S([1, 'Es'], KL, I('seitel'), k => {
-    const a = k.w('quietscht'), b = k.w('ruckt'); k.weg([.1, .8, 'lin']); k.hand(3.5); raum(k); aussen(k); W.stumpf(k); k.sfx('rad_quietscht', a - .05, .8); k.sfx('hammer', b, .5, { dauer: .3 }); k.shake(b, .3, 9);
+  S([1, 'Es'], KL, I('kreis'), k => {
+    const a = k.w('quietscht'), b = k.w('ruckt'); k.weg([.47, .56, 'lin']); k.hand(3.5); raum(k); aussen(k); W.stumpf(k); k.sfx('rad_quietscht', a - .05, .8); k.sfx('hammer', b, .5, { dauer: .3 }); k.shake(b, .3, 9);
     const dreh = k.kf([[0, 20], [a, 21], [b, 27, 'io'], [b + .1, 36, 'out'], [k.d, 38, 'lin']]), w = dreh - 20, r = W.rad(k, { dreh });
-    du(k, [.3, 2.92], { blick: 104, arms: 'ruetteln', greif: { L: r.punkt(-70 + w), R: r.punkt(-36 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
-    opa(k, [1.08, 3.0], { blick: 146, arms: 'ruetteln', greif: { L: r.punkt(8 + w), R: r.punkt(30 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -6], [b, -10], [b + .12, 5], [b + .5, -5]] });
+    du(k, [-.68, 2.9], { blick: 72, kopf: -30, arms: 'ruetteln', greif: { L: r.punkt(172 + w), R: r.punkt(222 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -8], [b, -14], [b + .12, 6], [b + .5, -6]] });
+    opa(k, [.7, 2.88], { blick: 108, kopf: 30, arms: 'ruetteln', greif: { L: r.punkt(-44 + w), R: r.punkt(4 + w) }, legs: 'wide', emo: 'strain', lean: [[0, -6], [b, -10], [b + .12, 5], [b + .5, -5]] });
   });
   // 3  "Und dann": ab. Beide stolpern zurueck, das Rad in vier Haenden, Achsstumpf blank. 0,6 s starr · Koerper: Ruecklage, zwei Schritte, Stand · k.shake, donner leise + hammer
   S([1, 'dann'], KL, I('tot'), k => {
@@ -48,12 +48,12 @@ module.exports = (S, T) => {
   S([4, 'Unter'], KL, I('leckalle'), k => {
     const a = k.w('erst') - .35, d = k.w('drei') - .15, z = a + 1.15; k.weg([.05, .85, 'lin']); k.hand(2.6); raum(k, .34); strahl(k, a, .5); strahl(k, d, .75); k.shake(d, .2, 5); aussen(k); const zu = [[0, 0], [z, 0], [z + .05, 1, 'lin']];
     W.boden(k, .004 + .006 * clamp((k.t - a) / 3)); W.leck(k, 1, { t0: a, kraft: .35, zu: k.t > z + .05 ? 1 : 0 }); W.leck(k, 0, { t0: d, kraft: 1 }); W.leck(k, 2, { t0: d + .22, kraft: .9 });
-    du(k, [[0, .75, 3.05], [a + .1, .75, 3.05], [a + .8, 1.5, 2.66]], { blick: [[0, -30], [a, -30], [d, -42], [d + .5, -70]], legs: [[0, 'stand'], [a + .1, 'walk'], [a + .8, 'crouch']], arms: [[0, 'down'], [a + .5, { L: [.4, .1, 'flach', 0, 'front'], R: [.2, .5, 'open', 0, 'front'] }]], greif: { L: { welt: [1.96, 2.14, .43], k: [[a + .55, 0], [z, 1]] } }, emo: [[0, 'neutral'], [a, 'surprised'], [z, 'proud'], [d + .12, 'shocked']], look: [[0, .6, 0], [z, .5, .3], [d + .15, .8, .2]] });
+    du(k, [[0, .75, 3.05], [a + .1, .75, 3.05], [a + .8, 1.6, 2.58]], { blick: [[0, -30], [a, -30], [d, -42], [d + .5, -70]], legs: [[0, 'stand'], [a + .1, 'walk'], [a + .8, 'crouch']], arms: [[0, 'down'], [a + .5, { L: [.4, .1, 'flach', 0, 'front'], R: [.2, .5, 'open', 0, 'front'] }]], greif: { L: { welt: [1.96, 2.14, .43], k: [[a + .55, 0], [z, 1]] } }, emo: [[0, 'neutral'], [a, 'surprised'], [z, 'proud'], [d + .12, 'shocked']], look: [[0, .6, 0], [z, .5, .3], [d + .15, .8, .2]] });
   });
   // 8  Telefon: DU reisst den Hoerer ans Ohr, waehlt, wartet · hinten laufen die Strahlen · telefon
   S(5, KL, I('telefon'), k => {
     k.weg([0, .35, 'lin']); k.hand(2.4); raum(k, .3); strahl(k, 0, .4); k.sfx('waehlscheibe', .35, .4, { dauer: .8 }); aussen(k); W.stumpf(k, { bruch: 1 }); lehnt(k); W.boden(k, .012); [0, 1, 2].forEach(i => W.leck(k, i, { kraft: .9 }));
-    du(k, [[0, -1.0, 2.35], [.3, ...TEL]], { blick: [[0, 150], [.35, 150], [.9, 40]], legs: [[0, 'run'], [.32, 'stand']], arms: [[0, 'down'], [.25, 'phoneL']], hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: [[0, 'scared'], [.9, 'worried']], look: [[0, 0, 0], [.9, .4, -.2]] });
+    du(k, [[0, -1.0, 2.35], [.3, ...TEL]], { blick: [[0, 150], [.35, 150], [.9, 40]], legs: [[0, 'run'], [.32, 'stand']], arms: [[0, 'down'], [.25, 'phoneL']], greif: { L: { welt: [TEL[0] - .02, TEL[1] - .24, 1.0], k: [[.3, 0], [.75, 1]] } }, hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: [[0, 'scared'], [.9, 'worried']], look: [[0, 0, 0], [.9, .4, -.2]] });
   });
   // 9  Leere Wache: Das Telefon klingelt, huepft auf der Ablage, darueber leuchtet rot die Vier. Keiner da · telefon_alt
   S([5, 'Feuerwehr'], 'e15_wache_do', { fahrt: 'e15_wache_d_telefon' }, k => {
@@ -73,12 +73,12 @@ module.exports = (S, T) => {
   // 11  "Also dich." DU mit Hoerer, Kopf langsam zur Kamera, zieht den Helm tiefer. 0,6 s
   S(6, KL, I('telefon', { lead: .1 }), k => {
     const e = k.le(6); k.weg([.8, 1, 'lin']); k.hand(1.3); k.cam([620, 500, 1.2]); raum(k, .22); aussen(k); W.stumpf(k, { bruch: 1 }); lehnt(k); W.boden(k, .013); [0, 1, 2].forEach(i => W.leck(k, i, { kraft: .9 }));
-    du(k, TEL, { zu: [-.2, 1.4], kopf: [[0, 20], [.35, 20], [1.0, -8]], arms: 'phoneL', hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: 'deadpan', look: [[0, .5, 0], [.3, .5, 0], [.45, -.3, 0], [1.1, 0, 0]], sp: { rutsch: k.kf([[e, 0], [e + .35, .45, 'io']]) } });
+    du(k, TEL, { zu: [-.2, 1.4], kopf: [[0, 20], [.35, 20], [1.0, -8]], arms: 'phoneL', greif: ohr, hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: 'deadpan', look: [[0, .5, 0], [.3, .5, 0], [.45, -.3, 0], [1.1, 0, 0]], sp: { rutsch: k.kf([[e, 0], [e + .35, .45, 'io']]) } });
   });
   // 12  Waehlscheibe bildfuellend: Finger dreht, sie schnurrt zurueck · waehlscheibe
   S(7, KL, I('telefon', { off: -.1 }), k => {
     k.weg([.9, 1, 'lin']); k.hand(1.6); raum(k, .2); k.sfx('waehlscheibe', .05, .9); const d = k.kf([[.05, 0], [.5, 165, 'io'], [k.d, 40, 'lin']]), a = (-60 + Math.min(165, d)) * Math.PI / 180; k.draw(c => { c.fillStyle = 'rgba(26,20,36,.55)'; c.fillRect(0, 0, 1920, 1080); });
-    k.draw(c => { c.translate(960, 560); c.scale(4.7, 4.7); P.draw(c, 'e15_wahl', { dreh: d }, k.t); if (k.t < .55) { const x = Math.cos(a) * 63, y = Math.sin(a) * 63; c.translate(x, y); c.rotate(.5); shape(c, k2 => { k2.moveTo(-11, 4); k2.quadraticCurveTo(-13, -12, 0, -13); k2.quadraticCurveTo(13, -12, 12, 4); k2.lineTo(17, 120); k2.lineTo(-15, 120); k2.closePath(); }, '#efb98a', { lw: 4, shW: 8 }); shape(c, k2 => { k2.moveTo(-6, -2); k2.quadraticCurveTo(0, -13, 7, -2); k2.quadraticCurveTo(0, 4, -6, -2); }, '#fbdcc0', { lw: 2.5, sh: false }); } });
+    k.draw(c => { c.translate(960, 560); c.scale(4.7, 4.7); P.draw(c, 'e15_wahl', { dreh: d }, k.t); if (k.t < .55) { const x = Math.cos(a) * 63, y = Math.sin(a) * 63; c.translate(x, y); c.rotate(.5); shape(c, k2 => { k2.moveTo(-11, 4); k2.quadraticCurveTo(-13, -12, 0, -13); k2.quadraticCurveTo(13, -12, 12, 4); k2.lineTo(19, 260); k2.lineTo(-15, 260); k2.closePath(); }, '#efb98a', { lw: 4, shW: 8 }); shape(c, k2 => { k2.moveTo(-6, -2); k2.quadraticCurveTo(0, -13, 7, -2); k2.quadraticCurveTo(0, 4, -6, -2); }, '#fbdcc0', { lw: 2.5, sh: false }); } });
   });
   // 13  Die Stadt: ein Fenster nach dem anderen geht an, ueberall klingelt es
   S([7, 'alle'], 'e15_damm_d', { fahrt: 'e15_damm_d_lichter' }, k => {
@@ -88,18 +88,18 @@ module.exports = (S, T) => {
   });
   // 14  DU sagt nichts, sieht uns an und wartet, Hoerer am Ohr; hinten stopft Opa den Strahl mit dem Stiefel, der naechste trifft ihn im Gesicht
   S(8, KL, I('telefon'), k => {
-    k.weg([.2, .75, 'lin']); k.hand(1.8); raum(k, .26); strahl(k, 0, .4); k.mood('m_spannung'); aussen(k); W.stumpf(k, { bruch: 1 }); lehnt(k); const s = 1.0, g = 1.9; W.boden(k, .016); W.leck(k, 0, { kraft: .9 }); W.leck(k, 1, { kraft: 1, zu: k.t > s && k.t < 3.6 ? 1 : 0 });
-    opa(k, [1.38, 2.42], { blick: -32, legs: [[0, 'stand'], [s - .4, 'sitkick'], [s - .39, 'stand']], arms: [[0, 'down'], [s - .3, 'balance'], [g + .1, 'face']], lean: [[s - .4, 0], [s, -10], [g, -10], [g + .15, -18], [g + .6, -8]], emo: [[0, 'determined'], [s, 'proud'], [g, 'shocked'], [g + .5, 'deadpan']] });
-    W.leck(k, 2, { kraft: k.t > g ? 1.5 : .5 }); if (k.t > g) k.draw(c => { for (let i = 0; i < 18; i++) { const u = ((k.t - g) * 2.6 + rnd(i)) % 1, p = k.p3(1.42 - .5 * u * (rnd(i + 2) - .2), 2.45, 1.42 + .5 * u * (rnd(i + 4) - .3) - 1.2 * u * u); c.globalAlpha = .85 * (1 - u) * clamp(1.6 - (k.t - g) * .8); c.fillStyle = '#d8f1f8'; c.beginPath(); c.arc(p.x, p.y, p.ppm * .012, 0, 7); c.fill(); } });
-    du(k, TEL, { zu: [-.2, -.6], kopf: 0, arms: 'phoneL', hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: [[0, 'deadpan'], [1.6, 'neutral'], [2.3, 'worried']], look: [[0, 0, 0], [g + .1, 0, 0], [g + .3, .9, 0], [g + .8, 0, 0]] });
+    k.weg([.2, .75, 'lin']); k.hand(1.8); raum(k, .26); strahl(k, 0, .4); k.mood('m_spannung'); aussen(k); W.stumpf(k, { bruch: 1 }); lehnt(k); const s = 1.0, g = 1.9; W.boden(k, .016); W.leck(k, 0, { kraft: .9 }); W.leck(k, 1, { kraft: .9 }); W.leck(k, 2, { kraft: 1, zu: k.t > s ? 1 : 0 });
+    opa(k, [1.24, 2.92], { blick: 8, kopf: [[g + .5, 0], [g + .9, -50]], legs: [[0, 'stand'], [s - .4, 'sitkick'], [s - .39, 'stand']], arms: [[0, 'down'], [s - .3, 'balance'], [g + .1, 'face']], lean: [[s - .4, 0], [s, -10], [g, -10], [g + .15, -18], [g + .6, -8]], emo: [[0, 'determined'], [s, 'proud'], [g, 'shocked'], [g + .5, 'deadpan']] });
+    if (k.t > g) W.leck(k, 0, { ort: [2, 2.86, 1.44], t0: g - .1, kraft: .5, boden: 1.2 }); if (k.t > g) k.draw(c => { for (let i = 0; i < 18; i++) { const u = ((k.t - g) * 2.6 + rnd(i)) % 1, p = k.p3(1.44 - .5 * u * (rnd(i + 2) - .2), 2.86, 1.36 + .5 * u * (rnd(i + 4) - .3) - 1.2 * u * u); c.globalAlpha = .85 * (1 - u) * clamp(1.6 - (k.t - g) * .8); c.fillStyle = '#d8f1f8'; c.beginPath(); c.arc(p.x, p.y, p.ppm * .012, 0, 7); c.fill(); } });
+    du(k, TEL, { zu: [-.2, -.6], kopf: 0, arms: 'phoneL', greif: ohr, hold: { L: hoerer({ kabel: [-150, 40] }) }, emo: [[0, 'deadpan'], [1.6, 'neutral'], [2.3, 'worried']], look: [[0, 0, 0], [g + .1, 0, 0], [g + .3, .9, 0], [g + .8, 0, 0]] });
   });
   // 15  "Schreib den Beruf in die Kommentare." DU haelt uns den Hoerer hin
   S([8, 'Schreib'], KL, I('kreis'), k => {
     k.weg([.22, .32, 'lin']); k.hand(1.6); raum(k, .22); aussen(k); W.stumpf(k, { bruch: 1 }); W.boden(k, .018); const u = k.kf([[.1, 0], [.6, 1, 'io']]);
-    du(k, [-.35, 2.35], { zu: [-1.35, .9], kopf: 0, arms: [[0, 'phoneL'], [.1, { L: [.18, .02, 'kraft', 0, 'front', undefined, .85], R: [.12, .9, 'relax'] }]], hold: { L: hoerer({ s: 1 + .5 * u, kabel: [-190, 150] }) }, emo: [[0, 'neutral'], [.5, 'curious']], tilt: [[.4, 0], [.8, -5]], look: [0, 0] });
+    du(k, [-.35, 2.35], { zu: [-1.35, .9], kopf: 0, arms: [[0, 'phoneL'], [.1, { L: [.12, -.2, 'kraft', 0, 'front', undefined, .85], R: [.12, .9, 'relax'] }]], greif: { L: { welt: [-.88, 2.12, .93], k: [[.1, 0], [.6, 1]] } }, hold: { L: hoerer({ s: 1.25 + .5 * u, kabel: [-190, 150] }) }, emo: [[0, 'neutral'], [.5, 'curious']], tilt: [[.4, 0], [.8, -5]], look: [0, 0] });
   });
   // 16  "Vielleicht braucht ihn gleich jemand." Unten auf der Strasse: Taschenlampen, viele, kommen naeher
   S([8, 'Vielleicht'], KL, I('stadtnah'), k => {
-    k.weg([.3, 1, 'lin']); k.hand(1.8); raum(k, .3); H.regen(k, 4, { nur: draussen }); for (let i = 0; i < 9; i++) { const x = -15 - rnd(i) * 16 + k.t * 1.5, y = 1.1 + (rnd(i + 5) - .3) * 3.0, z = -2.25 + 1.0 + .05 * Math.sin(k.t * 9 + i), an = clamp((k.t - rnd(i + 9) * .7) / .2); const p = k.p3(x, y, z); if (!W.sicht(k, p, .95)) continue; k.draw(c => { const m = p.ppm; c.globalAlpha = an; c.fillStyle = '#1b1a30'; c.beginPath(); c.ellipse(p.x, p.y - m * .55, m * .17, m * .19, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(p.x, p.y + m * .1, m * .2, m * .55, 0, 0, 7); c.fill(); }); W.licht(k, [x + .25, y, z], an, { b: .12, h: .12, r: 7 }); }
+    k.weg([.3, 1, 'lin']); k.hand(1.8); raum(k, .3); H.regen(k, 4, { nur: draussen }); for (let i = 0; i < 9; i++) { const x = Math.min(-9.5, -11 - rnd(i) * 13 + k.t * 2), y = 1.1 + (rnd(i + 5) - .3) * 3.0, z = -2.25 + 1.0 + .05 * Math.sin(k.t * 9 + i), an = clamp((k.t - rnd(i + 9) * .7) / .2); const p = k.p3(x, y, z); if (!W.sicht(k, p, .95)) continue; k.draw(c => { const m = p.ppm; c.globalAlpha = an; c.fillStyle = '#1b1a30'; c.beginPath(); c.ellipse(p.x, p.y - m * .55, m * .17, m * .19, 0, 0, 7); c.fill(); c.beginPath(); c.ellipse(p.x, p.y + m * .1, m * .2, m * .55, 0, 0, 7); c.fill(); }); W.licht(k, [x + .25, y, z], an, { b: .12, h: .12, r: 7 }); }
   });
 };

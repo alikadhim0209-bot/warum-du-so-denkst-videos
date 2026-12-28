@@ -11,7 +11,7 @@
 // W.rad(k, o)          Eisenrad. o: { mitte, dreh (Grad), schief (Grad), gier (Grad: 0 = steht zur Rueckwand), r, naht 0..1 (Schweissnaht), glut 0..1 } -> { griff(i): Weltpunkt am Kranz }
 // W.radort({ mitte, r }).punkt(grad)  Punkt am Kranz, bevor das Rad gemalt ist    W.achse(k)  Achse von hinten gesehen (Fahrt gesichter: erst Figuren, dann W.rad, dann W.achse)
 // W.fluegel(k, [x, y, z], r, dreh, o)    Windmuehlenfluegel      W.licht(k, punkt, an 0..1, o)   warmes Fenster/Schein       W.funken(k, punkt, t0, t1)   Schweissfunken
-// P: 'e15_hoerer' (hold)   'e15_wahl' { dreh, nummer }   'e15_birne'   'e15_teig' (hold B)   'e15_ball'
+// P: 'e15_hoerer' (hold)   'e15_wahl' { dreh, nummer }   (Teig, Birne, Bohrer stehen in cast.js)   'e15_ball'
 module.exports = T => {
   const { P, shape, line, ell, poly, rr, smooth, rnd, clamp, INK } = T, W = {}, D = Math.PI / 180, mix = (a, b, u) => a + (b - a) * u, gl = u => { u = clamp(u); return u * u * (3 - 2 * u); }, Lk = () => require('../../engine/rig.js').Look.strich || 1;
   W.mix = mix; W.gl = gl;
@@ -104,8 +104,6 @@ module.exports = T => {
   // ---------- Requisiten (400 = 1 m) ----------
   P.reg('e15_hoerer', (c, o) => { c.rotate((o.kipp || 0) * D); shape(c, k => { k.moveTo(-9, -42); k.quadraticCurveTo(-30, 0, -9, 42); k.lineTo(9, 42); k.quadraticCurveTo(-12, 0, 9, -42); k.closePath(); }, '#2b2733', { lw: 7, shW: 6 }); for (const s of [-1, 1]) shape(c, rr(-13, s * 44 - 11, 36, 22, 9), '#39343f', { lw: 7, shW: 6 }); if (o.kabel) { const L = []; for (let i = 0; i <= 40; i++) L.push([o.kabel[0] * i / 40 + Math.sin(i * 1.6) * 5, 54 + (o.kabel[1] - 54) * i / 40 + 40 * Math.sin(Math.PI * i / 40)]); line(c, L, 5, '#1f1b28'); } });
   P.reg('e15_wahl', (c, o) => { shape(c, ell(0, 0, 100, 100), '#2b2733', { lw: 8, shW: 16 }); shape(c, ell(0, 0, 84, 84), '#efe6cf', { lw: 4, sh: false }); c.font = '700 22px Baloo'; c.textAlign = 'center'; c.textBaseline = 'middle'; const w = i => (60 - i * 30) * D; for (let i = 0; i < 10; i++) { c.fillStyle = '#2a2540'; c.fillText(String((i + 1) % 10), Math.cos(-w(i)) * 63, Math.sin(-w(i)) * 63); } c.save(); c.rotate((o.dreh || 0) * D); c.beginPath(); c.arc(0, 0, 86, 0, 7); for (let i = 0; i < 10; i++) { const a = -w(i), x = Math.cos(a) * 63, y = Math.sin(a) * 63; c.moveTo(x + 15.5, y); c.arc(x, y, 15.5, 0, 6.3, true); } c.fillStyle = 'rgba(52,47,60,.94)'; c.fill('evenodd'); c.lineWidth = 4; c.strokeStyle = '#17131f'; c.stroke(); c.restore(); shape(c, ell(0, 0, 32, 32), '#d9cba6', { lw: 5, sh: false }); c.fillStyle = '#7b2f24'; c.font = '26px Lilita'; c.fillText('4', 0, 2); line(c, [[78, 52], [94, 66]], 9, '#c9a24a'); });
-  P.reg('e15_teig', (c, o, t) => { const w = Math.sin(t * 3) * 3; shape(c, smooth([[-110, 20], [-92, -44 + w], [-30, -70], [40, -62 - w], [104, -36], [118, 24], [70, 62 + w], [-20, 70], [-88, 58]]), '#f3dfb4', { lw: 9, shW: 26 }); for (const [x, y] of [[-50, -20], [20, -30], [60, 14], [-20, 26]]) line(c, [[x - 16, y], [x, y + 7], [x + 18, y + 1]], 5, 'rgba(176,136,84,.7)'); });
   P.reg('e15_ball', c => { shape(c, ell(0, -8.5, 8.5, 8.5), '#ffffff', { lw: 3, shW: 3 }); });
-  P.reg('e15_birne', (c, o) => { c.rotate((o.kipp || 0) * D); shape(c, ell(0, -26, 19, 21), '#4b4550', { lw: 5, shW: 6 }); line(c, [[-7, -30], [-2, -18], [4, -31], [8, -16]], 3, '#8a7c74'); shape(c, rr(-9, -8, 18, 18, 3), '#a9abb5', { lw: 4, sh: false }); });
   return W;
 };
