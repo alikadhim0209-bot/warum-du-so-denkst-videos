@@ -13,7 +13,7 @@ _g = bb.gruppen
 if ANSICHT == 'os':
     for n, k in (('flanke', 'pa'), ('innen', 'pi')):      # genau die Kamera der freigestellten Busbilder, 14 m Anfahrt
         (x, y, z), (a, b, c), l = VOR[k]
-        _F(n, *[((x + d, y, z), (a + d, b, c), l) for d in (14, 10.5, 7.5, 4.8, 2.4, 1.0, 0)], flicken=12)
+        _F(n, *[((x + d, y, z), (a + d, b, c), l) for d in (14, 12, 10, 8, 6, 4, 2, 0)], flicken=12)
 else:
     _li, _heck, _fr, _ka, _re, _st, _fa, _rd, _ks, _da = [_g(q) for q in ('links', 'heck', 'front', 'kabine', 'rechts', 'stangen', 'frontaussen', 'raeder', 'kasse', 'dach')]
     _du, _pa, _be = P(DU, .65, 3.58, .44), P(PAPA, .57, 2.38, .44, 'sitz'), P(BECK, 2.0, 3.55, .44, 'sitz')
@@ -51,6 +51,6 @@ else:
     # matte: vom Tor zur Fussmatte
     _F('matte', ((.25, 5.0, 1.45), (0, 9.1, .75), 29), ((.22, 6.1, 1.22), (0, 9.08, .55), 31), ((.19, 7.1, .95), (.01, 9.06, .38), 33), ((.16, 7.9, .72), (.04, 9.05, .24), 37), ((.14, 8.32, .58), (.05, 9.05, .20), 42))
     # spalt: ganz nah, wo die Kruste fast das Dach beruehrt
-    _F('spalt', *zug((-1.35, 5.0, 2.45), (1.9, 4.5, 2.95), (-.75, 4.85, 2.6), (1.9, 4.42, 3.0), 33, 3))
+    _F('spalt', *zug((-.50, 4.62, 2.42), (2.4, 4.44, 3.05), (.05, 4.58, 2.52), (2.4, 4.44, 3.10), 30, 3))
     # hand: Papas Hand am Schluessel
     _F('hand', *zug((.85, 3.35, 1.86), (-.02, 2.38, 1.26), (.78, 3.2, 1.80), (-.02, 2.38, 1.26), 34, 2), puppen=[_pa], ohne=_ks + _st)
