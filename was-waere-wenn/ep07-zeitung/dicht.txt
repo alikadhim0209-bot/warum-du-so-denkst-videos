@@ -1,0 +1,45 @@
+@Mathe fällt aus
+hook
+@Acht Wörter
+druckerei 1-5,8-12,14-21
+@Eure Klappe beißt
+klappe 1-10,13-14
+@Es heißt leicht
+leicht 1-4,8-17
+@Elf Säcke
+kohle
+@Dreh um
+eselsohr
+@Pünktlich aus der Wanne
+wanne 1-12
+@Kurz vor sechs!
+broetchen 1-13,15
+butter 5-10
+@Alle hinter mir
+stadt
+@Die Rede
+rede
+@Vier Minuten vor acht
+tapete 1-6,9-10
+@Ein heller Fleck
+fleck
+@Farbe? Wert?
+polizei
+@Kein Klapp
+altpapier
+@Ist schon einer drin
+voll
+@Dreh trotzdem um
+rueckseite
+@Das sechste Wort
+leise
+@Vierzig Kästen, zehn Minuten
+runde 1-2,8-15
+@Nummer vierzig
+vierzig
+@Du hältst ja die Klappe
+nicht
+@Ein halbes Brötchen
+bordstein 5,9-25
+@Heute bist du dran
+epilog 8-19

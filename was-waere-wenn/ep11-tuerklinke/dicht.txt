@@ -1,0 +1,41 @@
+@Acht vor acht in der Wüste
+wueste 1-6,8-17
+@Fünf Monate, ein Flur
+abgerissen 1-6
+@Dranstecken, denken, aufmachen
+bad 1-3,6
+@Der Teller vor der Tür
+kueche
+@Gang vierzehn
+baumarkt 1,3-14
+@Abstellen verboten
+strand 1w1-9,2-9,11,14
+@Hinten links sägt einer
+nachts
+@Wandertag bei minus 31 Grad
+antarktis 1-8,10-19
+retoure 1-4
+@Acht Knöpfe
+walz 1,5-18
+@Zwei Zentimeter
+faust
+@Das Paket für den Nachbarn
+hut 1-4,7-16
+@Unter jedem Bett
+nachbarn 1-3,7-9
+@Der nächste Nachbar ist ein Wal
+leuchtturm 1-2,5-12
+@Rot, Grün und Gelb
+farben
+@Nichts. Nur Meer.
+nichts 1-2,5-12
+@Wer ist da?
+klopfen
+@Stand doch dran
+klo
+@Acht Minuten noch
+aufsetzen
+@Sechs Uhr
+ortsschild
+@Einen Spalt breit
+offen

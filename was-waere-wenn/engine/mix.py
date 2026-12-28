@@ -84,7 +84,7 @@ sos = butter(2, 30, 'high', fs=SR, output='sos'); mix = sosfilt(sos, mix, axis=0
 tmp = B + '/mix_raw.wav'; pk = np.abs(mix).max(); wavfile.write(tmp, SR, (mix / max(1, pk / .98) * 32767).astype(np.int16))
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', tmp, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]); gain = -14 - I
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=%.2fdB,alimiter=limit=0.85:attack=3:release=60:level=0' % gain, '-ar', '48000', B + '/mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=%.2fdB,alimiter=limit=%s:attack=3:release=60:level=0' % (gain, os.environ.get('GRENZE', '0.85')), '-ar', '48000', B + '/mix.wav'], check=True)
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', B + '/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 rms = lambda x, m: 20 * np.log10(np.sqrt((x[m] ** 2).mean()) + 1e-9); m = duck > .8
 print('Lautheit', re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], 'Spitze', re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1], '| Sprache/Musik/Geraeusche waehrend Sprache %.1f / %.1f / %.1f dB' % (rms(voice, m), rms(music, m), rms(sfx, m)))

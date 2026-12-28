@@ -163,3 +163,18 @@ Prüffrage: Sieht etwas nach Plastik aus? Ist der Boden glatt? Steckt ein Fuß i
 ## Vorschaubilder, die auffallen (feste Regel ab Folge 11)
 Je Video **eine** Idee, die zur Geschichte passt: 1 Fäden vom Kopf zu Dingen · 2 eine Figur in Farbe, Rest grau · 3 ein Kopf über der Menge · 4 Überwachungskamera · 5 Augen verdeckt · 6 Zeitung mit Frage · 7 anderes Ding statt Kopf · 8 Computer-Bildschirm ohne echte Logos · 9 zu viel auf einmal · 10 Kopf offen, Gedanken kommen heraus. Für diesen Kanal vor allem 2, 7, 9, 10.
 Nur zeigen, was im Video vorkommt. Höchstens 4 Wörter, klein auf dem Handy lesbar. Nicht zweimal nacheinander dieselbe Idee. Kein Standbild ins Video einbauen.
+
+## Bis zum Ende gucken (feste Regel ab 28.12.2026, geht vor älteren Längenangaben)
+Neue Folgen: **8 bis 11 Minuten**, dicht erzählt. Kürzer und voll ist besser als lang mit Leerlauf.
+1. **Sekunde 0 bis 3:** eine Figur mit Gesicht mitten in der stärksten Handlung. Kein Ort, kein Jahr, keine Titelkarte, keine Schrift auf leerem Grund.
+2. **Bis Sekunde 10** weiß jeder, was auf dem Spiel steht. Eine Frage bleibt offen, die Antwort kommt erst kurz vor dem Schluss.
+3. Nach dem Anfang geht die Handlung sofort weiter. Vorgeschichte und Regeln nur in Stücken von höchstens 10 bis 15 Sekunden, während etwas passiert.
+4. In der ersten Hälfte keine Rückblende „eine Woche vorher“ und kein Aufruf zum Kommentieren.
+5. Jede Szene macht es schlimmer. Wiederholt eine Szene nur einen Gag, fliegt sie raus.
+6. Schluss direkt nach dem stärksten Moment. Kurze Teile ohne Schlusskarte und ohne leere Sekunden.
+7. Kein abgehackter Satz, kein Sprung in der Musik, Tonspitze höchstens −1 dBTP in der fertigen Datei.
+8. Zahl im Bild = gesprochene Zahl. Kleidung und Gegenstände sind vor und nach dem Schnitt gleich. Untertitel verdecken nichts, nichts ist angeschnitten, Schrift nur unter dem Stift.
+
+**Bekanntes neu machen:** nie mit dem Thema anfangen, sondern mit dem Teil, den keiner kennt. Vor dem Bauen vier Sätze aufschreiben: Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis? Fehlt eine Antwort, erst den Text ändern. Echte Fakten müssen stimmen (gute Quelle), nichts versprechen, was das Video nicht zeigt, und nicht zweimal hintereinander derselbe Satzbau.
+
+**Fertige Folge kürzen:** `python3 engine/dicht.py <ep> <film.mp4> <ep>/dicht.txt <aus.mp4>` nimmt ganze Sätze raus und mischt Musik und Geräusche neu. Danach `engine/dicht_hoeren.py <ep>` (hört jede Naht zurück) und den Naht-Bogen ansehen.

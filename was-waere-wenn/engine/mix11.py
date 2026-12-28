@@ -140,6 +140,6 @@ mix = voice + rest + herz * (1 - .3 * duck)[:, None]; mix = hoch(mix, 30); k = i
 tmp = B + '/mix_raw.wav'; pk = np.abs(mix).max(); wavfile.write(tmp, SR, (mix / max(1, pk / .98) * 32767).astype(np.int16))
 mess = lambda f: subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', mess(tmp))[-1])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=%.2fdB,alimiter=limit=0.85:attack=3:release=60:level=0' % (-14 - I), '-ar', '48000', B + '/mix.wav'], check=True); os.remove(tmp)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'volume=%.2fdB,alimiter=limit=%s:attack=3:release=60:level=0' % (-14 - I, os.environ.get('GRENZE', '0.80')), '-ar', '48000', B + '/mix.wav'], check=True); os.remove(tmp)
 r = mess(B + '/mix.wav'); rms = lambda x, m: 20 * np.log10(np.sqrt((x[m] ** 2).mean()) + 1e-9); m = duck > .8; o = ~m
 print('Lautheit', re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], 'Spitze', re.findall(r'Peak:\s+(-?[\d.]+)', r)[-1], '| waehrend Sprache: Stimme %.1f Musik %.1f Raum %.1f Geraeusch %.1f dB' % tuple(rms(x, m) for x in (voice, music, raum, sfx)), '| in Pausen: Musik %.1f Raum %.1f Geraeusch %.1f' % (tuple(rms(x, o) for x in (music, raum, sfx)) if o.any() else (0, 0, 0)))
