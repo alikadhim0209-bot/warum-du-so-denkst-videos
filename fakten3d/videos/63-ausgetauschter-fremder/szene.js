@@ -1,0 +1,2 @@
+import TON from './ton.js';import A from './s_a.js';import B from './s_b.js';import C from './s_c.js';import F from './s_d.js';import G from './s_e.js';
+export default {stimmung:'neugier',look:'warm',musik:'ohne',ton:TON,szenen:[A.tuer,A.schuhe,A.anderer,A.vergleich,A.weiter,A.merkt,A.brunnen,B.prust,B.bloed,B.falle,B.tanz,B.du,C.trick,C.haelfte,F.klopf,F.helme,F.wegz,F.kichern,F.rums,F.redet,C.helme,C.dritte,G.sicht,G.auslachen,G.auch,G.vorhang,G.geteilt,G.nochmal,G.hinten,G.zurueck1,G.zurueck2]};

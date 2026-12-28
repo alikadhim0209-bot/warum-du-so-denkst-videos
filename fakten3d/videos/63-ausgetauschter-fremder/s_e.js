@@ -1,0 +1,69 @@
+// Szenen 23 bis 31: verschwommenes Gesicht, Lachen, vier vor der Bank, Oma, geteiltes Bild, Wiederholung, hinter der Bank, zurückspulen
+import {auge,T,V,kf,lerp,clamp,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,strecken,weg,L,D,P,mf,S,steh,haengt,mess,kamA,KA,GX,GZ,GUX,SX,SZ,yawZu,tuerZug,bankgast,haltPlan,fremd,milaSteht,huefthand,haltBecher,haltLoeffel,gustavSitzt,seitschritt,geht,kurve,E,TW} from './ort.js';
+import {becherLinks,RW} from './s_d.js';import {ersteTuer,Q0} from './s_a.js';import {zweiteTuer,T2} from './s_b.js';
+// verschwommenes Gesicht: gemalter, weichgezeichneter Fleck vor dem Kopf
+const nebelGesicht=b=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),el=(f,x,y,a,d)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,d,0,0,7);g.fill()};
+  g.filter='blur(7px)';el('#cfaa85',128,128,61,82);g.globalCompositeOperation='source-atop';g.filter='blur(12px)';el('#4a372c',128,214,64,40);el('#5a4436',72,176,10,44);el('#5a4436',184,176,10,44);el('#94755f',100,104,19,9);el('#94755f',156,104,19,9);el('#bb9079',128,146,13,12);el('#a67a68',128,180,20,6);el('#b69078',128,56,60,12);g.globalCompositeOperation='destination-out';g.filter='blur(3px)';g.fillStyle='#000';g.beginPath();g.ellipse(128,20,110,34,0,0,7);g.fill();
+  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(.31,.31),new T.MeshBasicMaterial({map:tx,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}));m.layers.set(1);m.renderOrder=50;b.s.add(m);return(B,a)=>{const {vor}=achsen(B);m.visible=a>.01;m.material.opacity=a;m.position.copy(haut(B,0,6.95)).addScaledVector(vor,.02);m.quaternion.copy(b.cam.quaternion)}};
+// ---------- Viele sahen wohl nur den Bauarbeiter, nicht den Menschen
+const sicht=S('23_sicht',29,b=>{const r=P.platz(b,{auf:.85}),B=L.fremdB(b,{helm:1}),M=L.mila(b),pl=D.plan(b),c=D.becher(b),l=D.loeffel(b),ne=nebelGesicht(b),O=L.oma(b),Z=D.zeitung(b),T1=b.zeit(29,'nicht')-.05,TM=b.zeit(29,'Menschen')+.02,TF=T1+.36+.0;let P0=null,D0=null;
+  return t=>{r.tick(t);const g=t>=TC;bankgast(b,O,t+5,Z);
+    fremd(B,t,{mimik:[[0,'nett63',1],[T1+.1,'grinst63',1.15,.25]],blick:g?auge(M):V(.30,1.70,.9)});haltPlan(B,pl,t);
+    milaSteht(M,t<TF?t:TF,{dreh:.05,huefte:[0,0],breit:.12,op:{beugen:.05-.05*s1(t,TC,TC+.3)}});becherLinks(M,c,t);B.visible=pl.visible=!g;M.schau(V(SX,1.80,SZ),.9);mf(M,t,[[0,'nett63',1],[TC,'nett63',1],[TC+.10,'baff63',1.1,.18]]);
+    // Löffel: bleibt in der Luft stehen, gleitet aus den Fingern und fällt nach der Formel
+    const hz=M._p(-.20,1.36,.42),rd=M._r_(.35,.70,.55),auf=s1(t,TL-.10,TL+.02);haltLoeffel(M,'r',l,hz,rd,{fi:M._r_(.15,.75,.62),fl:M._r_(.80,-.1,-.4)});if(auf>0)M.finger('r',lerp(.5,.12,auf),{zei:lerp(.42,.05,auf),dau:lerp(.35,.0,auf),spreiz:.15*auf});
+    if(t>TL){const f=t-TL,y=Math.min(4.905*f*f,1.2);const s=l.position.clone();l.position.set(s.x-.10*f,Math.max(.012,s.y-y),s.z-.05*f);l.rotateX(-5*f);l.rotateZ(2*f)}
+    l.visible=g;
+    if(!g){const u=t/TC;b.kamera([.20+.05*u,1.62,1.02-.28*u],[.165,1.555+.06*u,-1],33,{t});b.fokus(V(.17,1.4,-.8),{blende:.003});ne(B,1-s1(t,T1+.02,T1+.40))}
+    else{const u=t-TC;b.kamera([.55-.05*u,1.60,-1.02],[-.03,1.42,.72],41,{t});b.fokus(M,{blende:.004});mess(b,r.schild,t,'23 Schild');ne(B,0)}};
+},null);
+const TC=1.92+.36,TL=TC+.20;   // Schnitt auf Mila, Löffel fällt (lokale Zeit, „Menschen“ liegt bei 2,19)
+// ---------- Da lacht Gustav sie aus
+const auslachen=S('24_lacht',30,b=>{const r=P.platz(b,{auf:.85}),G=L.gustav(b),M=L.mila(b),c=D.becher(b);D.tasche(b,G,{zeichen:false});
+  return t=>{r.tick(t);const q=t*2*PI*3.1,h=abs(sin(q/2)),st=s1(t,.0,.3);steh(G,-.36,.25,.62,t,{beugen:-.05*st+.10*h*st+.10*s1(t,.7,1.1),tief:.02+.012*h,kopf:[-.18*st+.05*h,0,.04*sin(q/2)]});for(const [n,s] of [['l',1],['r',-1]]){const Pk=G.k.bauch2.getWorldPosition(V()).add(G._r_(s*.055,s>0?.03:-.04,.165+.02*h));flach(G,n,Pk,{finger:G._r_(-s*.95,.05,.25),flaeche:G._r_(0,0,-1),ellbogen:G._r_(s*.95,-.55,.05)},.25)}
+    G.schau(V(.35,1.5,.6),.55);mf(G,t,[[0,'lacht63',1.1],[.35,'lachzu63',1,.2],[.95,'lacht63',1.1,.2]]);
+    steh(M,.33,.30,-.35,t,{beugen:.07,neigen:.03,kopf:[.05,0,-.05]});L.glut(M,.95*s1(t,.15,.8));haengt(M,'r');becherLinks(M,c,t,{C:[.12,1.10,.26]});M.schauFolge(t,[[0,V(-.35,1.7,.35),.8],[.55,V(.9,1.0,1.6),.6,.3],[1.05,V(-.35,1.7,.35),.55,.25]]);mf(M,t,[[0,'baff63',.6],[.25,'peinlich63',1.2,.3]]);
+    b.kamera([.10,1.55,2.70-.14*t],[.03,1.46,.27],40,{t});b.fokus(G,{blende:.0022})}});
+// ---------- Du auch? Alle vier drehen sich zur Kamera; dann öffnen sie sich wie ein Vorhang
+const X4=[-.64,-.215,.215,.64],BX=P.BANK.x+.18,RZ=[-1.62,-1.50,-1.52,-1.66];
+function vier(b,mitSchild){const G=L.gustav(b),M=L.mila(b),A=L.fremdA(b,{helm:1}),B=L.fremdB(b,{helm:1}),c=D.becher(b);D.tasche(b,G,{zeichen:false});return{L:[A,M,G,B],c,M,G,A,B}}
+const auch=S('25_duauch',31,b=>{const r=P.platz(b),Q=vier(b),T1=b.zeit(31,'Du')-.05,TB=b.zeit(33,'hinten')-.05;
+  return t=>{r.tick(t);Q.L.forEach((m,i)=>{const s=X4[i]<0?1:-1;steh(m,BX+X4[i],RZ[i],.42*s*(1-s1(t,.02+i*.04,.40+i*.04)),t+i*2,{beugen:.03+.05*s1(t,.1,.5)*(i===1?1:.5),neigen:.05*(i%2?1:-1)*s1(t,.62+i*.05,1.0+i*.05)*(1-s1(t,1.7,2.1)),kopf:[0,0,.07*(i%2?1:-1)*s1(t,.62+i*.05,1.0+i*.05)*(1-s1(t,1.7,2.1))]});if(m!==Q.M)haengt(m,'l');haengt(m,'r');
+      m.schauFolge(t+9,[[0,V(BX+.0,1.65,RZ[i]+.6),.8],[9.02+i*.05,V(BX-.10,1.58,2.4),1,.22]])});
+    becherLinks(Q.M,Q.c,t,{C:[.10,1.10,.26]});L.glut(Q.M,.6*(1-s1(t,.3,1.6)));
+    // Mila zeigt mit dem Daumen über die Schulter nach hinten
+    const u=s1(t,TB,TB+.25)*(1-s1(t,b.dauer-.35,b.dauer-.1));if(u>0)armMisch(Q.M,'r',()=>haengt(Q.M,'r'),()=>frei(Q.M,'r',[.19,1.40+.03*sin(t*11),.17],[-.55,.80,.15],[-.5,.1,.35],[.8,-.8,-.1],.95,{dau:-.15}),u);
+    mf(Q.G,t,[[0,'lacht63',.7],[.2,'grinst63',1.1,.25],[1.6,'schalk63',1.1,.3]]);mf(Q.M,t,[[0,'peinlich63',.8],[.45,'schalk63',1.2,.3]]);mf(Q.A,t,[[0,'grinst63',.8],[1.0,'schalk63',1]]);mf(Q.B,t,[[0,'grinst63',.9],[1.3,'nett63',1.1]]);
+    b.kamera([BX+.28,1.60,2.60-.34*t],[BX,1.44,-1.6],41,{t});b.fokus(Q.M,{blende:.0014})}});
+const vorhang=S('26_oma',34,b=>{const r=P.platz(b),Q=vier(b),O=L.oma(b),Z=D.zeitung(b),TO=b.zeit(34,'Oma');
+  return t=>{r.tick(t);bankgast(b,O,t,Z,{wink:s1(t,.62,.90)*(1-s1(t,1.55,1.75)),blick:V(BX,1.6,2),mimik:[[0,'nett63',1],[.55,'grinst63',1.2,.25]]});
+    Q.L.forEach((m,i)=>{const s=X4[i]<0?-1:1,w=i===0||i===3,u=s1(t,-.05+(w?0:.10),.50+(w?0:.10)),x0=BX+X4[i],x1=BX+s*(w?1.18:.80);seitschritt(m,x0,x1,RZ[i]+(w?0:.10*u),0,t+i*2,u,{beugen:.03,neigen:s*.03});haengt(m,'r');if(m!==Q.M)haengt(m,'l');
+      // innere Arme zeigen auf die Bank
+      const n=s<0?'l':'r';if(m!==Q.M&&!w)armMisch(m,n,()=>haengt(m,n),()=>frei(m,n,[.42,1.12,.18],[.55,-.05,-.6],[.1,.9,.3],[.6,-.9,-.3],.12),s1(t,.35,.7));m.schauFolge(t+9,[[0,V(BX-.10,1.58,2.4),1],[9.18+i*.05,V(P.BANK.x,1.6,-4),.75,.3]]);mf(m,t,[[0,'schalk63',1],[.5,'grinst63',1]])});
+    becherLinks(Q.M,Q.c,t,{C:[.10,1.10,.26]});const u=s1(t,.10,1.45);b.kamera([lerp(BX+.28,P.BANK.x+.10,u),1.60,lerp(1.55,-1.55,u)],[lerp(BX,P.BANK.x,u),lerp(1.44,1.33,u),lerp(-1.6,-4.2,u)],lerp(41,38,u),{t});b.fokus(O,{blende:.0016})}});
+// ---------- Geteiltes Bild: jetzt die Oma, am Anfang der Mann mit Hut
+const geteilt=S('27_geteilt',35,b=>{const r=P.platz(b),O=L.oma(b),H=L.hutmann(b),Z1=D.zeitung(b),Z2=D.zeitung(b),TA=b.zeit(35,'Anfang')-.05,TM=b.zeit(35,'Mann')-.05,DX=.445;const st=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:'#fffaf0',depthTest:false,toneMapped:false,fog:false}));st.layers.set(1);st.renderOrder=950;b.s.add(st);
+  const c=document.createElement('canvas');c.width=c.height=8;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,8,8);const du=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:'#0d1420',transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}));du.layers.set(1);du.renderOrder=940;b.s.add(du);
+  return t=>{r.tick(t);const u=s1(t,TA-.12,TA+.18),da=t>TA-.02;bankgast(b,O,t,Z1,{dx:-DX*u});H.visible=Z2.visible=da;if(da)bankgast(b,H,t+3,Z2,{dx:DX+1.0*(1-u),blick:t>TM?V(-.9,1.62,-1):undefined,mimik:[[0,'lies63',1],[TM,'nett63',1,.2]]});
+    b.kamera([P.BANK.x,lerp(1.50,1.62,u),lerp(-1.62,.20,u)-.05*t],[P.BANK.x,lerp(1.36,1.28,u),-4.2],37,{t,wackeln:.0008});const k=b.cam;k.updateMatrixWorld(true);const d=.4,h=2*d*Math.tan(k.fov*PI/360),w=h*k.aspect;st.visible=du.visible=da;st.scale.set(w*.016,h*1.02,1);st.position.set(w*.52*(1-u),0,-d).applyMatrix4(k.matrixWorld);st.quaternion.copy(k.quaternion);
+    du.material.opacity=.34*s1(t,TM-.15,TM+.15);du.scale.set(w*.5,h*1.02,1);du.position.set(-w*.25,0,-d-.001).applyMatrix4(k.matrixWorld);du.quaternion.copy(k.quaternion);b.fokus(t<TM?O:H,{blende:.0016})}});
+// ---------- Heimlich ausgetauscht: dieselbe Aufnahme noch einmal, nur die Bank bleibt hell
+export const WDH=47.72;
+const licht=(b)=>{const c=document.createElement('canvas');c.width=270;c.height=480;const g=c.getContext('2d');g.fillStyle='rgba(8,14,26,1)';g.fillRect(0,0,270,480);g.globalCompositeOperation='destination-out';const l=g.createRadialGradient(0,0,22,0,0,62);l.addColorStop(0,'rgba(0,0,0,1)');l.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=l;g.translate(134,236);g.scale(1,1.12);g.beginPath();g.arc(0,0,64,0,7);g.fill();const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}));m.layers.set(1);m.renderOrder=900;m.frustumCulled=false;b.s.add(m);return a=>{const k=b.cam,d=.4,H=2*d*Math.tan(k.fov*PI/360);k.updateMatrixWorld();m.visible=a>.004;m.material.opacity=a;m.scale.set(H*k.aspect*1.01,H*1.01,1);m.position.set(0,0,-d).applyMatrix4(k.matrixWorld);m.quaternion.copy(k.quaternion)}};
+const nochmal=S('28_nochmal',36,b=>{const f=zweiteTuer(b),li=licht(b),F0=68.24;return t=>{const F=t+F0-WDH;f(F);b.fokus(F<21.9?f.A:f.M,{blende:.0008});li(.50*s1(t,.12,.55)*(1-s1(F,21.85,22.15)));mess(b,f.z.t.zeichen,t,'28 Tür')}});
+// ---------- Von hinten: was geschah, während die Tür die Bank verdeckte
+const hinten=S('29_hinten',37,b=>{const f=zweiteTuer(b,{hinten:true,auf:.7}),ro1=D.rolle(b),ro2=D.rolle(b),F0=70.24,BZ=-3.80;
+  const KH=kurve([[-.95,-3.86],[-1.45,-3.78],[-1.98,-3.86],[-2.36,-4.35],[-2.52,-4.95],[-2.25,-5.52],[-1.75,-5.62]]),KO=kurve([[-.10,-5.62],[.36,-5.55],[.62,-5.05],[.52,-4.40],[.20,-3.86],[-.40,-3.76],[-.95,-3.86]]);const LH=KH.getLength(),LO=KO.getLength();
+  const laeuft=(m,k,s,G,ph,duck)=>{const p=k.getPointAt(clamp(s/G,0,1)),d=k.getTangentAt(clamp(s/G,0,1));m.position.set(p.x,P.PO,p.z);m.rotation.set(0,Math.atan2(d.x,d.z),0);m.updateMatrixWorld(true);m.gehen(ph+m.gehPhase(s,{laenge:.62}),{laenge:.62,rennen:.35,beugen:.30+.50*duck});m.updateMatrixWorld(true)};
+  const traegt=(m,ro)=>{const C=m._p(.05,1.08,.34),a=m._r_(1,.18,0);ro.setze(C,a);for(const [n,s] of [['l',1],['r',-1]])umfass(m,n,C.clone().addScaledVector(a.clone().normalize(),s*.085),{achse:a.clone().multiplyScalar(1),flaeche:m._r_(0,.55,.8),ellbogen:m._r_(s*.8,-.8,-.2)},{r:.024,f:.65})};
+  return t=>{const F=t+F0-WDH,z=F-22.52;f(F);const {H,O,Z}=f;
+    // Mann mit Hut: hoch, geduckt am Bankende vorbei, hinter die Hecke
+    const sh=s1(z,.02,.24),wH=LH*clamp((z-.14)/1.12)*1;H.visible=true;O.visible=true;const HS=()=>{bankgast(b,H,F,Z)};if(sh<=0){HS();ro1.visible=false;Z.visible=true}else{const go=()=>{laeuft(H,KH,wH,LH,.1,1);traegt(H,ro1)};if(sh<1)misch(H,HS,go,sh);else go();ro1.visible=sh>.45;H.schau(H.position.clone().add(H._r_(0,1.0,2)),.5)}mf(H,F,[[0,'schreck63',.8]]);
+    // Oma: hinter der Hecke hervor, rutscht auf den Platz
+    const wO=LO*clamp((z-.04)/.94),so=s1(z,.94,1.17);const go=()=>{laeuft(O,KO,wO,LO,.3,.75);traegt(O,ro2)},OS=()=>bankgast(b,O,F,Z);if(so<=0){go();ro2.visible=true}else if(so<1){misch(O,go,OS,so);ro2.visible=so<.5}else{OS();ro2.visible=false}O.schau(so<.5?O.position.clone().add(O._r_(0,1.0,2)):Z.position,.5);mf(O,F,[[0,'schalk63',1.1],[24.0,'lies63',1]]);Z.visible=sh<.45||so>=.5;
+    b.kamera([-1.95+.10*t,3.25,-8.1+.12*t],[-.82,.95,-3.2],40,{t});b.fokus(O,{blende:.0006})}});
+// ---------- Zurückspulen: erst die zweite, dann die erste Tür
+const streifen=b=>{const c=document.createElement('canvas');c.width=64;c.height=512;const g=c.getContext('2d');for(let i=0;i<34;i++){const y=zufall(i,1)*512;g.fillStyle=`rgba(255,255,255,${.10+.35*zufall(i,2)})`;g.fillRect(0,y,64,1+3*zufall(i,3))}for(const y of [90,330]){const l=g.createLinearGradient(0,y-26,0,y+26);l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.5,'rgba(235,245,255,.42)');l.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=l;g.fillRect(0,y-26,64,52)}const tx=new T.CanvasTexture(c);tx.wrapT=T.RepeatWrapping;const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:tx,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}));m.layers.set(1);m.renderOrder=960;m.frustumCulled=false;b.s.add(m);return(t,a)=>{const k=b.cam,d=.4,H=2*d*Math.tan(k.fov*PI/360);k.updateMatrixWorld();tx.offset.y=(t*2.7)%1;m.visible=a>.004;m.material.opacity=a;m.scale.set(H*k.aspect*1.01,H*1.01,1);m.position.set(0,0,-d).applyMatrix4(k.matrixWorld);m.quaternion.copy(k.quaternion)}};
+const zurueck1=S('30_zurueck',37,b=>{const f=zweiteTuer(b),st=streifen(b);return t=>{const u=clamp(t/(b.dauer-.02));f(lerp(24.95,21.65,u**1.35));b.fokus(f.M,{blende:.0012});st(t,.55);mess(b,f.z.t.zeichen,t,'30 Tür')}},'Glaubst');
+const zurueck2=S('31_anfang',38,b=>{const f=ersteTuer(b),st=streifen(b);return t=>{const u=clamp(t/(b.dauer-1/30)),e=1-(1-u)**1.7;f(lerp(1.75,Q0-.022,e),null);b.fokus(f.G,{blende:.0035});st(t,.5*(1-s1(u,.72,.93)));mess(b,f.z.t.zeichen,t,'31 Tür')}});
+export default{sicht,auslachen,auch,vorhang,geteilt,nochmal,hinten,zurueck1,zurueck2};

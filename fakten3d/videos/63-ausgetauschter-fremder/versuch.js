@@ -1,0 +1,19 @@
+// Der echte Versuch: Weg an der Universität. art 'morgen' = kühler Herbstmorgen mit Dunst (Versuch 1), 'abend' = tiefe goldene Sonne (Versuch 2)
+import {T,V,lerp,clamp,stufe,zufall,malTex} from 'fakten3d';import * as W from 'welt';import {marke,aufGeo} from '../../engine/marke.js';
+const PI=Math.PI,{sin,cos,abs}=Math;
+export const KISTE=V(1.35,0,1.42),KR=-PI/2+.42;
+const ort=W.ort((B,o,b)=>{const ab=o.art==='abend';
+  B.boden(60,60,'erde:'+(ab?'#8f8a55':'#7f8f62'),[0,-.03,0]);B.boden(34,5.6,'gehweg:'+(ab?'#cdb598':'#b9bab6'),[0,.0,0]);
+  for(const z of [-2.9,2.9])B.q(34,.10,.14,'stein:#b9b2a4',[0,0,z],null,{r:.02});
+  const H=(p,r,x,F)=>F.haus?0:W.haus(F,{pos:p,rot:r,nr:' ',schilder:false,tiefe:7,art:'backstein',eg:3.6,hs:3.1,stock:2,...x});
+  B.fern(Q=>{for(const s of (o.seiten||[1,-1]))for(const [x,b_,f] of [[-9.2,9,'#a04a36'],[.2,9,'#a8513a'],[9.4,9,'#9a4634']])W.haus(Q,{pos:[x,0,s*10.5],rot:s>0?PI:0,b:b_,stock:2,eg:3.6,hs:3.1,art:'backstein',farbe:f,nr:' ',schilder:false,tiefe:7,detail:1,dachfarbe:'#5a4a48'});W.haus(Q,{pos:[-19,0,0],rot:PI/2,b:12,stock:2,eg:3.6,hs:3.1,art:'backstein',farbe:'#a8553f',nr:' ',schilder:false,tiefe:7,detail:0});W.haus(Q,{pos:[19,0,0],rot:-PI/2,b:12,stock:2,eg:3.6,hs:3.1,art:'backstein',farbe:'#a8553f',nr:' ',schilder:false,tiefe:7,detail:0})});
+  for(const s of [-1,1]){W.hecke(B,{l:14,h:.75,t:.5,pos:[s*8.6,0,-5.4],farbe:ab?'#6f7f35':'#5f7a45',dicht:60});W.laterne(B,{pos:[s*4.6,0,-3.5],h:3.4,farbe:'#2b3134',an:ab})}
+  if(o.kiste){B.in(KISTE.toArray(),[0,KR,0],1,()=>{const h='holz:#b98a55';B.kontakt(.9,.6);B.q(.74,.022,.40,h,[0,.03,0],null,{r:.004});for(const s of [-1,1]){B.q(.74,.24,.022,h,[0,.03,s*.19],null,{r:.004});B.q(.022,.24,.38,h,[s*.36,.03,0],null,{r:.004});B.q(.022,.44,.06,h,[s*.36,.03,0],null,{r:.004})}B.rohr([[-.36,.45,0],[.36,.45,0]],.014,h,{seg:6});B.rohr([[-.20,.20,.02],[.10,.42,.06]],.012,'holz:#d2a25e',{seg:4});B.q(.10,.035,.035,'metall:#8a9097',[.11,.41,.06],[0,0,.6],{r:.004});B.rohr([[.02,.20,-.06],[.24,.36,-.08]],.010,'matt:#c8452f',{seg:4});B.rohr([[.24,.36,-.08],[.34,.43,-.09]],.004,'metall:#9aa0a6',{seg:4})})}
+  return{}},{});
+const LICHT={morgen:{sonne:[-3.6,4.0,-4.6],farbe:'#dfe9f7',staerke:1.9,umgebung:.72,himmel:{art:'grau',nebel:.014},dunst:'#cfdbe4',baum:'#c9803a'},abend:{sonne:[-6.0,3.2,-4.6],farbe:'#ffbd7c',staerke:3.0,umgebung:.50,himmel:{art:'mild',nebel:.008},dunst:'#ffe0bc',baum:'#c98a3a'}};
+export function campus(b,{art='morgen',kiste=false,seiten,auf=.55}={}){const l=LICHT[art];b.licht({sonne:l.sonne,farbe:l.farbe,staerke:l.staerke,umgebung:l.umgebung,weite:5.5,ziel:[0,.8,0],weich:art==='morgen'?9:4,kante:.3,karte:3072});b.aufheller(auf,art==='abend'?'#ffdcb8':'#f4e8dc');W.himmelswelt(b,{...l.himmel,sonne:l.sonne,licht:false,wolkenArt:'natur'});b.dunst(l.dunst,{dichte:art==='abend'?.004:.010,abfall:.25,sonne:.6});b.look('warm',{farbtreu:.75,bloom:.4,...(art==='morgen'?{saett:.86,schatten:[-.012,.004,.022],lichter:[.0,.004,.010]}:{})});
+  const G=ort(b,{licht:false,art,kiste,seiten});W.baeume(b,[{art:'ahorn',hoehe:6,saat:5,farbe:l.baum}],[{pos:[-3.9,0,-6.6],s:1},{pos:[4.4,0,-6.9],s:1.05},{pos:[-4.6,0,6.2],s:1},{pos:[3.6,0,6.6],s:.95}],{nah:3});
+  // fallendes Laub
+  const laub=b.viele(26,new T.PlaneGeometry(.055,.045),new T.MeshStandardMaterial({color:'#d98a35',roughness:.9,side:T.DoubleSide}),(i,t)=>{const T0=7+3*zufall(i,1),u=((t+zufall(i,2)*T0)/T0)%1,y=3.4*(1-u);return y<.05?{p:[-3+7*zufall(i,3),.012,-1.1+4.6*zufall(i,4)],r:[PI/2,0,i]}:{p:[-3+7*zufall(i,3)+.35*sin(t*1.4+i),y,-1.1+4.6*zufall(i,4)+.3*cos(t*1.1+i*2)],r:[t*1.3+i,t*.9+i*2,sin(t*2+i)]}});
+  let kis=null;if(kiste)kis=marke('die-psyche',{breite:.60,stil:'schablone',farbe:'#3a2414',pos:[KISTE.x+sin(KR)*.2015,.16,KISTE.z+cos(KR)*.2015],rot:[0,KR,0]}),b.add(kis);
+  return{kiste:kis,tick(t){G.tick(t);laub.setze(t)}}}
