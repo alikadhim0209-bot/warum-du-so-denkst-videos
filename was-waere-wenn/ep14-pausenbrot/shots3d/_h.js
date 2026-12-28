@@ -16,7 +16,7 @@
 //   auf              0 .. 150 Grad: aufklappen wie ein Buch (Scharnier u = -.4)
 //   bisse            0 | 1  Kinderbisse (fr nach dem Essen, sa, so: Vorgabe an)
 //   riss             { k: 0..1, von: [u,v], bis: [u,v], breit }   laeuft durch die obere Scheibe
-//   farbe            { k: 0..1, bis: v, nass: 1 }  Papas Weinrot, Bahn fuer Bahn von links;  { streif: 1 }  der Strich auf dem kleinen Brot (10)
+//   farbe            { k: 0..1, bis: v, nass: 1 }  Papas Blau (cast.FARBEN.ANSTRICH), Bahn fuer Bahn von links;  { streif: 1 }  der Strich auf dem kleinen Brot (10)
 //   druck            [{ u, v, ru, rv, t }]  weich eingedrueckt (t = Tiefe in eigenen Massen, .06 = sechs Hundertstel der Laenge)
 //   ruck             1.03 = kurz groesser (Knack);  beben 0..1 = zittert     weltform (x,y,z) => [x,y,z]  freie Verformung
 //   nur: 1           nichts zeichnen, nur die Rueckgabe (Figur greift ans Brot und soll VOR dem Brot gezeichnet werden: erst H.brot({nur:1}), Figur, dann H.brot)

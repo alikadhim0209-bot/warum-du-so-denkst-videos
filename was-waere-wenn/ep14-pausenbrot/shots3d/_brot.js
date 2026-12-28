@@ -45,7 +45,7 @@ function form(bisse) { // Grundnetz in eigenen Massen. teil: 0 unten, 1 Belag, 2
   const G = { n: A.length, P: new Float32Array(P), UV: new Float32Array(UV), A: new Float32Array(A), R: new Float32Array(R), TE: new Uint8Array(TE), T: new Uint32Array(T), M: new Uint8Array(M) }; cache.set(key, G); return G;
 }
 // ---------- Stoffe ----------
-const F = { butter: hex('#fbe184'), butterd: hex('#efc552'), kaese: hex('#f7b52c'), kaesed: hex('#e6951a'), rand: hex('#9c5a26'), krume: hex('#e3c08c'), riss: hex('#2c1409'), farbe: hex('#7a1d38'), farbeh: hex('#a04a5c'), biss: hex('#efd3a0') };
+const F = { butter: hex('#fbe184'), butterd: hex('#efc552'), kaese: hex('#f7b52c'), kaesed: hex('#e6951a'), rand: hex('#9c5a26'), krume: hex('#e3c08c'), riss: hex('#2c1409'), farbe: hex(require('../cast.js').FARBEN.ANSTRICH), biss: hex('#efd3a0') };
 function stoffe(L, achse, z) { // L = Laenge in m; achse = { U, V, W } der jeweiligen Scheibe in der Welt; z = Zustand
   const korn = ST.korn, biege = (C, ax, du, dv, k) => { const [U, V] = ax; C.nx -= k * (du * U[0] + dv * V[0]); C.ny -= k * (du * U[1] + dv * V[1]); C.nz -= k * (du * U[2] + dv * V[2]); };
   const risse = z.riss ? z.riss : null, fa = z.farbe || null;
