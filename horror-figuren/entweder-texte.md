@@ -1,6 +1,6 @@
-# „Entweder, oder“ (Horror Stories): Texte zu Fassung 3
+# „Entweder, oder“ (Horror Stories): Texte zu Fassung 4
 
-Ganzer Film 5:16, dazu zwei lückenlose Teile. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
+Ganzer Film 5:27, dazu zwei lückenlose Teile. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
 
 **Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment, Dunkle Akte
 

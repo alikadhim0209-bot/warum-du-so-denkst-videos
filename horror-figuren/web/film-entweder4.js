@@ -98,7 +98,7 @@ for (const z of Object.values(Z)) { if (!z.w?.length || !z.wer) continue; let g 
 UNT.sort((a, b) => a.a - b.a); UNT.forEach((u, i) => { const n = UNT[i + 1]; u.b = Math.min(u.b + .22, n ? n.a - .001 : 1e9); });
 const UYT = [[7.3, 9.3, 610], [307.2, 308.6, 1570],
   // Zeilen, die sonst auf einer Hand, dem Seil, der Spange oder dem Messer laegen
-  [1.3, 2.5, 1415], [3.1, 4.5, 440], [23.9, 26, 1080], [65.6, 70.9, 1070], [138.3, 140.2, 1480], [175.2, 176.4, 1500], [176.5, 177, 1225],
+  [1.3, 2.5, 1415], [3.1, 4.5, 300], [23.9, 26, 1080], [65.6, 70.9, 1070], [138.3, 140.2, 1480], [175.2, 176.4, 1500], [176.5, 177, 1225],
   [199.6, 208, 1060], [247.5, 249.5, 1040], [254.5, 258.9, 1040], [303.3, 304.9, 1230]]; // hier laege die Zeile sonst auf Hanas Gesicht
 const UY = 1325, UF = { hana: '#ffd23f', mila: '#7dffa8', ken: '#6fc3ff', erika: '#ffb27a', links: '#ff5b4a', rechts: '#ff5b4a', beide: '#ff3b3b' }; // Mitte bei 69 % der Hoehe, Rand 90
 // Wortabstand: das groesser werdende Wort darf das Nachbarwort nie beruehren (Zuwachs hoechstens rund 17 Punkte je Seite, dafuer Luft in lz)
