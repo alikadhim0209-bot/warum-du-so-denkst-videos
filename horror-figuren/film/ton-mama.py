@@ -169,6 +169,7 @@ for a, von, g in ((-.4, .1, .05), (3.4, 2.9, .04), (6.6, 4.8, .045)): G(e('herz'
 for n, t in enumerate(alle('schritte_treppe_runter')): G(t, K('schritte_treppe', *((4.2, 4.6), (5.0, 5.4), (6.2, 6.7), (12.5, 12.95))[n % 4], hi=700, aus=.15), .20 - .02*n, -.2, 1.5, 'haus')
 G(e('haustuer_auf'), K('tuer_knarrt', 2.5, 4.4, hi=900, aus=.4), .22, -.2, 1.5, 'haus'); G(e('haustuer_auf', 0, 1.5), K('tuer_zu', hi=700), .16, -.2, 1.5, 'haus')
 schwelle(e('hals'), e('hals', 1), K('turm_eisen_knarrt', 0, 2.4, 120, 1800, tempo=.8, aus=.3), .13, 0); G(e('hals', 0, .1), K('stoff', .8, 2.4, tempo=.9), .20); schwelle(e('maul2'), e('maul2', 1), K('tuer_knarrt', .3, 4, 200, 2400, tempo=.66, aus=.4), .26); laut_w(139.4, 'monster-zombie_ruhig', .24, tempo=.78, d=3.4)
+G(136.15, K('gesicht_verformt_1', 0, None, ein=.02, aus=.4), .32, .1, .6)
 for n, t in enumerate((136.2, 136.55, 136.85, 137.15, 137.5, 137.95, 138.3, 138.75, 139.1, 139.5)): G(t, K('knochen_brechen_%d' % (n % 2 + 1), .05 + .35*(n % 3), .40 + .35*(n % 3), 150, 4200, aus=.15), .13, .1)
 G(141.3, K('schreck_schlag_1', .0, 2.2, aus=1.4), .20); G(141.3, K('schrei_verzerrt_2', 0, 1.6, 200, 4000, tempo=.8, aus=.8), .13)
 G(e('raus'), K('schrei_verzerrt_1', 0, 2.0, aus=.6), .30); G(e('raus'), K('geigen_reissen_2', 0, 1.8, aus=.7), .22); G(e('raus', 0, .15), K('stoff', 0, 1.2), .14); G(e('raus', 0, .5), K('koerper_faellt_1'), .22)
@@ -338,7 +339,7 @@ def autotuer_auf(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', .70, 1.35, 
 def autotuer_zu(t, g, pan=0, hi=7000, nass=1.): TR(t, K('autotuer', 3.80, 5.0, hi=hi, aus=.3), g, pan, nass); G(t, schlag(62, .4, .1), g*.4, pan, nass)
 # Beide Polizisten steigen vor dir ein, Tueren zu, Gurte, der Wagen faehrt an
 for l, g, p_ in ((.10, .10, -.2), (.42, .11, -.2), (.70, .11, -.25), (.65, .09, .3), (1.05, .09, .3)): schritt(I('ABFAHRT', l), 'stein', g, p_, 2600)
-TR(I('AUSSTIEG', 1.12), K('klinke_1', 0, .35, 500, 6000), .10, .15, .4); TR(240.10, K('klinke_1', 0, .35, 300, 3500), .08, .1, .4); TR(265.90, K('klinke_1', 0, .35, 500, 6000), .11, .15, .3)   # Dienstwaffe heraus, weg, heraus
+G(I('AUSSTIEG', .95), K('pistole_ziehen_1', .15, .9, aus=.1), .22, .15, .6); G(240.0, K('pistole_ziehen_1', .15, .8, 200, 4000, aus=.1), .13, .1, .4); G(265.75, K('pistole_ziehen_1', .15, 1.7, aus=.15), .24, .15, .4)   # Dienstwaffe heraus, weg, heraus
 autotuer_auf(I('ABFAHRT', .15), .24, -.25, 4200)
 for l, g, p_ in ((1.25, .12, -.2), (1.75, .10, -.2), (1.95, .12, .25), (2.45, .10, .25)): G(I('ABFAHRT', l), K('stoff', 0, 1.0), g, p_); TR(I('ABFAHRT', l + .15), K('koerper_faellt_4', 0, .3, 80, 1300), g*1.1, p_)
 autotuer_zu(I('ABFAHRT', 2.49), .50, -.2, nass=.6); autotuer_zu(I('ABFAHRT', 3.14), .44, .25, nass=.6); G(I('ABFAHRT', 3.28), K('taxi_gurt_klickt', .20, .47, aus=.04), .13, -.2, .3); G(I('ABFAHRT', 3.46), K('taxi_gurt_klickt', .20, .47, aus=.04), .11, .2, .3)
@@ -390,15 +391,21 @@ for n, t in enumerate((491.3, 492.6, 494.2, 495.9)): G(t, K('kauen_nass_%d' % (n
 G(490.2, K('stoff', 0, 1.2), .12, -.1); TR(490.9, K('koerper_faellt_4', 0, .6, hi=2600), .22, -.1); G(491.6, K('atem_frau', 1.5, 2.6, 300, 4500, tempo=1.2), .07, -.1)
 for t in (482.2, 484.6, 487.0, 490.4): G(t, K('turm_eisen_knarrt', .4, 2.2, 120, 2400, tempo=.9, aus=.5), .06, .2)   # das Tragwerk arbeitet
 # ---------------------------------------------------------------- Kampf (l = Sekunden seit Beginn des Einschubs)
-KA = lambda l: nach(I('KAMPF', 0), l); KL = 10.2
-for l in (.35, .75, 1.15, 2.3, 2.9, 3.35, 4.1, 5.0, 5.5, 9.0, 9.5, 9.95, 10.6): schuss(KA(l), .30, 3400, -.3 + .2*(int(l*10) % 4), 1.6)
-G(KA(.98), K('effekt-hieb_schnell', 0, .9), .30, 0); TR(KA(1.62), K('effekt-treffer', 0, .8, hi=4000), .26, -.05); TR(KA(2.15), K('koerper_faellt_2', 0, .5, hi=2600), .30, -.05); G(KA(2.1), K('stoff', 0, 1.6, tempo=1.1), .16); TR(KA(2.45), K('schluessel_faellt', 1.1, 1.8, 300, 5000), .14, -.1)
-G(KA(2.35), K('mensch-erschrecken_mann', 0, .6), .14, -.1); bruell(KA(2.7), 0, .24, 4600, .9, 1.6); G(KA(3.42), K('effekt-hieb_schnell', 0, .5, tempo=1.1), .24); TR(KA(3.60), K('effekt-hieb_schwer'), .44); TR(KA(3.62), K('biss_knacken_1', 0, .5, 150, 5000, aus=.2), .34); G(KA(3.62), schlag(56, .6, .2), .28); G(KA(3.75), K('mensch-mann_schluchzer', 0, 1.2, tempo=.95), .13)
-for n in range(8): G(KA(3.9 + n*.16), K('wassertropfen_%d' % (n % 2 + 1), 0, .3, 300, 5000), .05)
-TR(KA(5.32), K('koerper_faellt_4'), .30, -.1); TR(KA(5.78), K('koerper_faellt_1'), .44, -.1); G(KA(5.78), schlag(58, .6, .1), .20)
-G(KA(6.35), K('effekt-hieb_schnell', 0, .5), .24, .1); TR(KA(6.55), K('effekt-metal', hi=7000), .42, .1); TR(KA(6.55), K('effekt-treffer'), .40, .05); laut_w(KA(6.62), 'monster-monster_schmerz', .44, 0, 1.4, .82, 6000, 0, 1.4, .3)
-TR(KA(7.38), K('koerper_faellt_2', 0, .5, hi=2600), .30, .1); G(KA(7.4), K('stoff', 0, 1.6), .15, .1)
-for d, g in ((.47, .34), (.70, .18), (.86, .10)): TR(KA(7.35 + d), K('bruecke', .06, 1.4, 500, 8000, ein=.001, aus=.7, tempo=1.75), g, .15)
+def eisen(t, g, tp=1.1, pan=.2, d=2.4): TR(t, K('bruecke', .06, d, 60, 6500, ein=.001, aus=1.0, tempo=tp), g, pan, 1.4); TR(t, K('effekt-landung', 0, .9, hi=3000), g*.7, pan); G(t, schlag(46, 1.0, .2), g*.6, pan)
+KA = lambda l: nach(I('KAMPF', 0), l); KL = 10.2; BZ = lambda m, s: Neu(m*60 + s - 5.05)   # BZ: Zeiten aus dem Bruecken-Bericht (dort 5,05 s spaeter)
+def huelse(t, g=.16, pan=0): i = _z['h'] = _z.get('h', -1) + 1; TR(t, K('patronenhuelsen_1', (.15, 1.72)[i % 2], (1.1, 2.7)[i % 2], 700, 11000, ein=.002, aus=.25), g, pan, 1.2)
+for n, t in enumerate(alle('schuesse_bruecke') + alle('schuesse3') + alle('schuesse4')): huelse(nach(t, .32 + .07*(n % 4)), .055 + .015*(n % 2), -.3 + .2*(n % 4))
+for l in (.35, .75, 1.15, 2.3, 2.9, 3.35, 4.1, 5.0, 5.5, 9.0, 9.5, 9.95, 10.6): schuss(KA(l), .24, 3400, -.3 + .2*(int(l*10) % 4), 1.6)
+def hieb(t, g=.44, pan=0): G(nach(t, -.16), K('effekt-hieb_schnell', 0, .5, tempo=1.1), g*.6, pan); TR(t, K('effekt-hieb_schwer'), g, pan); G(nach(t, .02), K('stoff', 0, .9, 300, 7000, tempo=1.3), g*.5, pan); TR(nach(t, .03), K('biss_knacken_1', 0, .4, 150, 5000, aus=.2), g*.45, pan); [G(nach(t, .25 + n*.17), K('wassertropfen_%d' % (n % 2 + 1), 0, .3, 300, 5000), .05, pan) for n in range(5)]
+def bauch(t, g=.40, pan=0): TR(t, K('effekt-treffer', 0, .8, hi=3000), g, pan); G(t, schlag(56, .5, .1), g*.6, pan)
+# Polizist 1: Hieb, Schlag in den Bauch, Biss, er faellt
+G(KA(.98), K('effekt-hieb_schnell', 0, .9), .26, 0); hieb(BZ(9, 34.22), .44, -.1); G(BZ(9, 34.27), K('polizist1_schrei', 0, .85, ein=.004, aus=.10), .40, -.1)
+bauch(BZ(9, 35.16), .40, -.1); G(BZ(9, 35.20), K('polizist1_schrei', 1.85, 2.4, aus=.06), .42, -.1); bruell(BZ(9, 34.6), 0, .16, 4600, .9, 1.2)
+TR(BZ(9, 35.68), K('biss_knacken_1', 0, .5, 150, 6000, aus=.2), .44, -.1); G(BZ(9, 35.68), schlag(56, .6, .2), .26); G(BZ(9, 35.72), K('polizist1_schrei', 3.0, None, aus=.25), .42, -.1)
+TR(BZ(9, 37.0), K('koerper_faellt_1'), .44, -.1); G(BZ(9, 37.0), schlag(58, .6, .1), .20); G(BZ(9, 37.5), K('polizist1_stoehnt', 0, 2.2, aus=.4), .20, -.15); G(BZ(9, 44.0), K('polizist1_stoehnt', 1.0, 3.2, 200, 6000, ein=.05, aus=.5), .10, -.3)
+# Eisenstange, dann Polizist 2: Hieb, Schlag, Luft bleibt weg, Wurf
+TR(BZ(9, 38.05), K('effekt-metal', hi=7000), .40, .1); laut_w(BZ(9, 38.12), 'monster-monster_schmerz', .40, 0, 1.2, .82, 6000, 0, 1.4, .3); TR(BZ(9, 38.85), K('eisenstange_asphalt_1', 0, None, aus=.4), .40, .12)
+G(BZ(9, 39.22), K('polizist2_schrei', .28, .95, aus=.08), .42, .1); hieb(BZ(9, 39.78), .42, .1); bauch(BZ(9, 40.80), .40, .1); G(BZ(9, 41.36), K('polizist2_schrei', .95, None, ein=.02, aus=.3), .30, .15)
 bruell(KA(8.2), 1, .26, 4600, .9, 1.7); G(KA(KL - .12), K('effekt-whoosh2', 0, 1.0, hi=4000), .24, .2); TR(KA(KL + .62), K('koerper_faellt_1'), .52, .3); G(KA(KL + .62), schlag(56, .7, .1), .26, .3); G(KA(KL + .72), K('station4_schlurfen', 4, 4.8, hi=3000, ein=.02, aus=.3), .16, .3)
 # ---------------------------------------------------------------- Brand, Sprung, Sturz: ein Feuer, das von der Zuendung bis zum Fluss nie abreisst
 ZU = N_(e('zuendet')); AUFW = I('STURZ', 2.85); AB_ = I('STURZ', 1.05)
@@ -415,11 +422,17 @@ feuer(ZU, AUFW, 'koerperfeuer', .125, 1.6, 11.4, 9000, .37); feuer(ZU, AUFW, 'fe
 for n in range(34): t = nach(ZU, .9 + n*(AUFW - ZU - 1.6)/34 + .25*np.sin(n*2.7)); G(t, K('effekt-funken' if n % 3 == 0 else 'turm_reissen_brennen', (n*.37) % .8, (n*.37) % .8 + .3, 900, 9000, aus=.12), .09 + .05*(n % 4 == 0), .5*np.sin(n*1.9))   # Glut platzt, Funken
 G(nach(ZU, .35), K('brandschrei', .2, 8.5, 60, 9000, ein=.02, aus=1.5), .52, 0, 1.5); bruell(nach(ZU, 1.6), 0, .22, 4800, .9, 2.2)
 bruell(e('regt_sich', 0, .3), 1, .30, 5000, .8, 2.4); G(e('regt_sich', 0, 1.6), K('brandschrei', 2.6, 8.0, 60, 8000, ein=.05, aus=1.2, tempo=.94), .40, 0, 1.4); G(e('regt_sich'), K('kratzen_1', 6.6, 7.4, 200, 4000), .20)
+G(BZ(9, 57.08), K('brenner_mann_schrei', 0, .42, aus=.06), .36, .25); G(BZ(9, 59.84), K('brenner_mann_schrei', 1.2, 2.3, ein=.01, aus=.3), .30, .25); hieb(BZ(9, 58.45), .36, .2); G(BZ(9, 58.49), K('brenner_mann_schrei', .5, .92, ein=.004, aus=.06), .34, .25)
+hieb(BZ(10, 2.40), .40, -.1); G(BZ(10, 2.52), K('polizist3_schrei', .08, 1.05, aus=.1), .42, -.1); TR(BZ(10, 2.95), K('koerper_faellt_1'), .44, -.15); G(BZ(10, 2.95), schlag(56, .6, .1), .24, -.1); G(BZ(10, 3.3), K('polizist1_stoehnt', 3.4, 4.6, ein=.03, aus=.4, tempo=1.12), .14, -.2)
+G(BZ(10, 2.8), K('vierbeinig_rennt_1', .5, 2.35, ein=.03, aus=.12), .44, .05); G(BZ(10, 6.0), K('vierbeinig_rennt_1', .7, 2.2, ein=.05, aus=.3), .30, .1); bruell(BZ(10, 3.3), 1, .28, 5000, .9, 1.2)
+for n, q_ in enumerate((4.61, 5.04, 5.39)): TR(BZ(10, q_), K('blech', 0, .9, hi=6000, aus=.3), .44 + .05*n, .1); G(BZ(10, q_), schlag(52, .7, .3), .32); G(BZ(10, q_ + .08), K('gurt_4', 0, .5, hi=3000), .06, .1)
+bruell(BZ(10, 5.45), 0, .34, 5200, .88, 1.5); hieb(BZ(10, 18.85), .44, .1); G(BZ(10, 18.87), K('polizist2_gepackt', .9, 1.14, ein=.004, aus=.05), .44, .1); G(BZ(10, 17.86), K('polizist2_gepackt', .3, .62, aus=.04), .34, .1); G(BZ(10, 19.88), K('polizist2_gepackt', 1.4, 2.35, ein=.01, aus=.12), .40, .1); eisen(BZ(10, 20.75), .14, 1.6, .15, .7)
+for a_, d_, g_ in ((9*60 + 30.6, 2.6, .14), (9*60 + 51.3, 1.8, .16), (10*60 + 7.9, 3.0, .15)): G(BZ(0, a_), K('maenner_angst_atem', .3, .3 + d_, 150, 7000, ein=.25, aus=.5), g_, -.1)
 TR(523.3, K('koerper_faellt_2', 0, .6, hi=3000), .32, .2); G(523.4, K('station4_schlurfen', 5, 7.2, hi=3000, aus=.4), .22, .2); G(523.6, K('gurt_4', 0, .8, hi=5000), .10, .2); G(525.75, K('effekt-hiss', 0, 1.4, 500, 8000, aus=.5), .16, .2); laut_w(525.6, 'monster-monster_schmerz', .40, 0, 1.4, .86, 6500, .1, 1.4, .3)
 G(526.6, K('brandschrei', 4.5, 9.0, 60, 7000, ein=.08, aus=1.0, tempo=.9), .30, .1, 1.4)
-def eisen(t, g, tp=1.1, pan=.2, d=2.4): TR(t, K('bruecke', .06, d, 60, 6500, ein=.001, aus=1.0, tempo=tp), g, pan, 1.4); TR(t, K('effekt-landung', 0, .9, hi=3000), g*.7, pan); G(t, schlag(46, 1.0, .2), g*.6, pan)
 G(I('SPRUNG_HOCH', .55), K('turm_eisen_knarrt', 0, .6, 100, 1500, tempo=.9), .10); G(I('SPRUNG_HOCH', 1.05), K('effekt-whoosh2', 0, 1.2, hi=5000), .36, .1); G(I('SPRUNG_HOCH', 1.12), K('effekt-feuerstoss', .1, 1.4, hi=5000, aus=.5), .26, .1); bruell(I('SPRUNG_HOCH', .95), 0, .28, 5000, .88, 1.2); eisen(I('SPRUNG_HOCH', 1.87), .46, .92)
-for n, t in enumerate((531.6, 532.25, 532.95, 533.6, 534.3, 534.9)): eisen(t, .13 + .03*(n % 2), 1.45 + .1*(n % 3), .25 + .05*n, .9); G(t + .1, K('kratzen_1', (n*.9) % 6, (n*.9) % 6 + .3, 600, 5000, ein=.01), .09, .3)
+for n, q_ in enumerate((12.85, 13.02, 13.16, 13.29, 13.43, 13.58, 13.78, 14.10, 14.26, 14.39, 14.53, 14.80, 15.66, 15.77, 15.88, 15.98, 16.09, 16.19)): eisen(BZ(10, q_), .10 + .03*(n % 2), 1.45 + .1*(n % 3), .2 + .02*n, .7); G(BZ(10, q_ + .05), K('kratzen_1', (n*.9) % 6, (n*.9) % 6 + .16, 600, 5000, ein=.01), .06, .3)
+for n, q_ in enumerate((12.94, 13.23, 13.51, 13.98, 14.33, 14.62)): eisen(BZ(10, q_), .07, 1.2, .25, .6)
 G(532.0, K('brandschrei', 6.0, 10.5, 60, 6000, ein=.1, aus=1.2, tempo=.86), .30, .25, 1.6); G(535.40, K('effekt-whoosh2', 0, .9, hi=4500), .34, .2); TR(536.1, K('koerper_faellt_1'), .56, .15); G(536.1, schlag(46, 1.0, .2), .36, .1); TR(536.1, K('effekt-einschlag', 0, 1.2, hi=3000, aus=.4), .26, .1)
 TR(536.40, K('koerper_faellt_2', 0, .5, hi=3000), .36, .1); G(536.45, K('stoff', 0, 1.8, tempo=1.1), .18, .1); bruell(536.8, 0, .30, 5200, .86, 1.8, .1); G(537.6, K('kratzen_1', 2.0, 2.9, 300, 4500, ein=.02), .13, .1); laut_w(538.25, 'monster-monster_schmerz', .46, 0, 1.4, .80, 7000, .1, 1.4, .3); G(538.4, K('stoff', .2, 1.4), .14); G(538.6, K('brandschrei', 1.0, 5.6, 60, 8000, ein=.03, aus=1.0, tempo=.92), .40, .1, 1.5)
 G(540.72, K('effekt-whoosh2', 0, .8, hi=4500), .28, .2); eisen(541.2, .40, 1.12, .2, 2.0); G(541.9, K('turm_eisen_knarrt', .3, 2.8, 120, 2600, tempo=.92, aus=.5), .22, .2); G(542.6, K('brandschrei', 7.0, 11.0, 60, 5000, ein=.1, aus=.8, tempo=.84), .28, .2, 1.6); G(543.8, K('kratzen_1', 4.4, 5.2, 500, 5500, ein=.01), .12, .25)
