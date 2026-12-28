@@ -131,3 +131,6 @@ Ausführlich stehen die Punkte in `REGELN-NATUERLICH.md`, `PHYSIK.md` und `FILMR
 81. **Liegende: beide Hände ruhig auf dem Bauch oder neben dem Körper** (Ali, 28.12.), nie im Körper, in jeder Einstellung gleich. An einer Kante sind Hände ganz oder gar nicht zu sehen, nie nur Fingerspitzen („wie abgeschnitten“).
 82. **Seile laufen über Stangen und Kanten, Werkzeug hat freien Schwung** (Ali, 28.12.). Schaufeln ist ein ganzer Zug von 2 s oder mehr (stechen, heben, drehen, kippen), beide Hände am Stiel, niemand steht im Weg.
 83. **Große Wendungen ausgesprochen** (Ali, 28.12.: „das muss ich halt wenigstens sagen“). Kann sich jemand plötzlich wieder bewegen, sehen oder sprechen, sagt die Figur es kurz.
+84. **Köpfe liegen auf dem Kissen** (Ali, 28.12., Mach kein Licht an). Kissen drückt sich ein, Kopf und Haare stecken nie darin, auch nicht beim Drehen und Aufsetzen.
+85. **Sätze nie zerschneiden** (Ali, 28.12.: „Der Satz ist auf jeden Fall nicht flüssig“). Jeder Satz läuft in einem Zug. Stille vor dem Schreck kommt NACH dem Satz, nie mittendrin, und ist nie ganz tot (leiser Raumton).
+86. **Hörner, Hüte und große Wesen passen durch Tür und Raum** (Ali, 28.12.). Zu Großes bückt sich, dreht sich schräg durch und schabt hörbar, geht nie durch Sturz oder Decke.
