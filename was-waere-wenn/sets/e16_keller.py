@@ -93,6 +93,7 @@ def fliesenstoff(c, c2):
 
 
 WAND = putz('#f7e0b2', '#9fbf9c', .035)
+WANDO = putz('#f3dfb6')
 NEBEN = mat('#e6cfa8', .92, noise=.08, noise_scale=1.6)                # wie der Schacht in e16_treppe
 DECKM = putz('#f3dfba')
 ESTR = mat('#c9a878', .9, noise=.22, noise_scale=2.4, color2='#b08d62', bump=.35)
@@ -132,7 +133,10 @@ def huelle():
         A.kisten(L, fliesenstoff('#f3e4c4', '#e2cba0'), .004, name='fliesen', seed=5)
         B(XL, XR, 1.1, YF - .005, ZB - .1, ZB - .001, ESTR); B(-1.5, -.5, .1, 1.1, ZB - .1, ZB - .001, ESTR)
         B(-.62, .62, YK - .03, YK, ZK - .1, ZB - .004, mat('#c9bba6', .85, noise=.2, noise_scale=8, bump=.4), .004)       # Stirnseite der elften Stufe
-        zahl(11, 0, YK + .003, ZK + .035, .15, (90, 0, 180)); zahl(11, .29, 7.2, ZB + .001, .3, (0, 0, 0))
+    with grp('elf_stirn'):                                             # nur aus der Kammer lesbar; im Bild ist immer nur eine der beiden Elfen (F in sets/fahrten/e16_keller.py)
+        zahl(11, 0, YK + .003, ZK + .035, .15, (90, 0, 180))
+    with grp('elf_tritt'):                                             # auf der Trittflaeche der elften Stufe, lesbar mit Blick ueber die Kante
+        zahl(11, .06, 7.86, ZK + .002, .34, (0, 0, 0))
     with grp('wl'):
         B(XL - .12, XL, 1.08, YK + .12, ZB - .1, DE, WAND)
     with grp('wr'):
@@ -167,12 +171,15 @@ def huelle():
         B(XL, -.55, YK, YK + .12, ZK - .1, DE, WAND); B(-.55, .55, YK, YK + .12, -.45, DE, WAND); B(.55, XR, YK, YK + .12, ZK - .1, DE, WAND)
         zm = mat('#8a6a4c', .85, noise=.25, noise_scale=7, bump=.4)
         for s in (-1, 1):                                              # Zarge steht neben der Oeffnung, das Loch bleibt 1,10
-            B(min(s * .55, s * .64), max(s * .55, s * .64), YK - .035, YK, ZB, -.36, zm, .008)
-        B(-.64, .64, YK - .035, YK, -.45, -.36, zm, .008)
-    with grp('decke', 'deckel'):
+            B(min(s * .55, s * .64), max(s * .55, s * .64), YK - .035, YK + .001, ZB - .002, -.4515, zm, .006)
+        B(-.643, .643, YK - .038, YK + .0015, -.45, -.358, zm, .006)
+    YL = 2.985
+    with grp('decke', 'luke'):                                         # Stueck neben und vor der Treppe: fuer 'seite' offen, der Balken bei y 3.05 deckt die Schnittkante
         w = WX + .1
         BK = A.holz('#9a6236', achse='x', rough=.85, alt=.5)
-        B(XL - .12, w, YS, YK + .12, DE, 0, DECKM); B(XL - .12, -w, -.02, YS, DE, 0, DECKM); A.kisten([((XL + w) / 2, y, DE - .085, w - XL, .13, .085) for y in (3.05, 4.45, 5.85, 7.1)], BK, .004, seed=2)
+        B(-w, w, YS, YL, DE, 0, DECKM); B(XL - .12, -w, -.02, YL, DE, 0, DECKM)
+    with grp('decke', 'deckel'):
+        B(XL - .12, w, YL, YK + .12, DE, 0, DECKM); A.kisten([((XL + w) / 2, y, DE - .085, w - XL, .13, .085) for y in (3.05, 4.45, 5.85, 7.1)], BK, .004, seed=2)
     with grp('decke', 'decker'):                                             # rechte Haelfte, bleibt auch im aufgeschnittenen Bild stehen
         B(w, XR + .22, 1.08, YK + .12, DE, 0, DECKM); A.kisten([((XR + w) / 2, y, DE - .085, XR - w, .13, .085) for y in (3.05, 4.45, 5.85, 7.1)], BK, .004, seed=2)
     NA = mat('#5a4a40', .4, .7)
@@ -182,14 +189,28 @@ def huelle():
 
 
 def flurstueck():
-    """Kurzes Stueck Flur hinter der Kellertuer (der echte Flur ist e16_haus)."""
+    """Hinter der Kellertuer: der echte Flur aus e16_haus (Haustreppe, Buntglas, Lampe), damit Blicke von unten zu den Blicken im Flur passen. E16_FLUR=kurz: ein kurzes, einfaches Stueck (schneller)."""
+    if os.environ.get('E16_FLUR') != 'kurz':
+        import e16_haus
+        alt = {k: list(v) for k, v in G.items()}
+        with grp('flur'):
+            for s in (-1, 1):                                          # Leibung bis zum Schacht
+                B(min(s * .5, s * .7), max(s * .5, s * .7), .1, .11, -.0, 2.3, NEBEN)
+            B(-.5, .5, .1, .11, 2.07, 2.3, NEBEN)
+            e16_haus.flurblick(VIEW != 'g')
+        for k in [k for k in G if k not in ('flur', 'boot')]:          # die Gruppen aus e16_haus (decke, r, l ...) nicht mit denen des Kellers mischen
+            if k in alt:
+                G[k] = alt[k]
+            else:
+                del G[k]
+        return
     X, Y, H = 1.35, -2.2, 2.7
     TAP = mat('#f6d49c', .9, noise=.05)
     with grp('flur'):
         B(-X, -.5, -.1, .0, -.1, H, TAP); B(.5, X, -.1, .0, -.1, H, TAP); B(-.5, .5, -.1, .0, 2.07, H, TAP)
         for s in (-1, 1):                                              # Leibung bis zum Schacht
-            B(min(s * .5, s * .7), max(s * .5, s * .7), 0, .11, -.0, 2.3, NEBEN)
-        B(-.5, .5, 0, .11, 2.07, 2.3, NEBEN); B(-.55, .55, -.1, .0, -.25, -.0, NEBEN)
+            B(min(s * .5015, s * .7), max(s * .5015, s * .7), .0015, .112, -.003, 2.3, NEBEN)
+        B(-.503, .503, .0015, .1105, 2.0715, 2.3, NEBEN); B(-.55, .55, -.098, -.002, -.25, -.012, NEBEN)
         for s in (-1, 1):
             B(min(s * X, s * (X + .1)), max(s * X, s * (X + .1)), Y - .1, 0, -.1, H, TAP)
         B(-X, X, Y - .1, Y, -.1, H, TAP); B(-X - .1, X + .1, Y - .1, 0, H, H + .1, mat('#fff1d8', .9))
@@ -437,6 +458,12 @@ def tuch(x, y, z, bx, by, tief, m):
     A.netz(V, F_, m, True, name='tuch'); A.netz([(x + a * bx / 2 * 1.02, y + b * by / 2 * 1.008, z + .0062) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(0, 1, 2, 3)], m)
 
 
+def teller(N_, x, y, z, r, c, rand):
+    """Getoenter Teller: Fahne steigt an, Spiegel liegt tiefer, farbiger Rand."""
+    N_.dreh(x, y, [(r * .55, z), (r * .72, z + .004), (r, z + .02)], mat(c, .3), 36); N_.dreh(x, y, [(r, z + .02), (r * 1.01, z + .023), (r * .93, z + .0195)], mat(rand, .35), 36)
+    N_.dreh(x, y, [(r * .93, z + .0195), (r * .68, z + .0085)], mat(c, .3), 36); N_.dreh(x, y, [(r * .68, z + .0085), (r * .6, z + .0065), (.001, z + .0065)], mat(dunkler(c, 1.08), .25), 36)
+
+
 def tisch(x, y, fest):
     with grp('tisch'):
         z, m = ZB, A.holz('#b9793f', achse='y', rough=.5, alt=.4)
@@ -450,10 +477,20 @@ def tisch(x, y, fest):
         for j in range(4):
             for s in (-1, 1):
                 a, b = x + s * .24, y - .81 + j * .54; c = ('#d9483f', '#3f9f98', '#f2b63c', '#7fb0c9')[(j + (s > 0) * 2) % 4]
-                N_ = g8.Netz(True); N_.dreh(a, b, [(.05, T), (.08, T + .004), (.115, T + .014), (.117, T + .017), (.08, T + .008), (.001, T + .007)], mat('#fffaf0', .3), 28); N_.dreh(a, b, [(.112, T + .0155), (.118, T + .0185), (.11, T + .0175)], mat(c, .4), 28)
+                N_ = g8.Netz(True); teller(N_, a, b, T, .118, ('#a9cfca', '#f0c9a0', '#b9cfe2', '#e8b9ae')[(j + (s > 0) * 2) % 4], c)
                 N_.dreh(a - s * .02 + q.uniform(-.02, .02), b + .19, [(.027, T), (.036, T + .085), (.034, T + .085), (.026, T + .01), (.001, T + .009)], mat(c, .6), 20); N_.fertig()
                 box(a, b - .155, T, .09, .09, .006, mat(c, .9), .002, q.uniform(20, 60))
-        kuchen3d(x, y + .02, T, 0); kuchen3d(x, y - .55, T, 2)
+        N_ = g8.Netz(True); teller(N_, x - .01, y - .56, T, .15, '#8fbfb8', '#3f8f88')      # Kekse, Saftkaraffe, Salzstangen; keine Torte (kommt erst oben, Kapitel 12)
+        N_.dreh(x + .02, y - .02, [(.05, T), (.066, T + .01), (.072, T + .06), (.066, T + .13)], mat('#f28a1e', .15), 32); N_.dreh(x + .02, y - .02, [(.066, T + .13), (.05, T + .175), (.038, T + .2), (.044, T + .235), (.04, T + .235), (.034, T + .2), (.03, T + .17), (.001, T + .165)], mat('#dcebea', .1), 32)
+        N_.dreh(x - .02, y + .27, [(.045, T), (.055, T + .01), (.062, T + .1), (.058, T + .1), (.05, T + .03), (.001, T + .03)], mat('#d9604a', .35), 28); N_.fertig()
+        tube(weich([(x + .058, y - .02, T + .2), (x + .115, y - .02, T + .19), (x + .12, y - .02, T + .11), (x + .088, y - .02, T + .06)], 8), .007, mat('#cfe2e0', .15))
+        q2 = random.Random(3)
+        for i in range(17):
+            a, l, h = i * 2.4, .0065 * i, T + .011 + (.014 if i < 7 else 0); k = (x - .01 + math.cos(a) * l, y - .56 + math.sin(a) * l)
+            o = cyl(*k, h, .029 * q2.uniform(.92, 1.08), .012, mat(('#d99a4e', '#c9823c', '#e2ae68')[i % 3], .85, noise=.2, noise_scale=30, bump=.4), bevel=.004, seg=20); o.rotation_euler = (q2.uniform(-.16, .16), q2.uniform(-.16, .16), 0)
+            for t in range(3):
+                ball(k[0] + q2.uniform(-.016, .016), k[1] + q2.uniform(-.016, .016), h + .013, .0045, mat('#5a3420', .5), sub=1)
+        A.rohre([[(x - .02 + math.cos(i * 2.4) * .006 * (i % 7), y + .27 + math.sin(i * 2.4) * .006 * (i % 7), T + .035), (x - .02 + math.cos(i * 2.4) * .0115 * (i % 7), y + .27 + math.sin(i * 2.4) * .0115 * (i % 7), T + .17 + .02 * math.sin(i * 5))] for i in range(26)], .0042, mat('#b06a2c', .6, noise=.3, noise_scale=60), 2)
         N_ = g8.Netz(True); N_.dreh(x, y + .56, [(.06, T), (.12, T + .06), (.135, T + .1), (.128, T + .1), (.001, T + .05)], mat('#5fa8a0', .3), 28); N_.fertig()
         for i in range(9):
             ball(x + math.cos(i * 2.4) * .055, y + .56 + math.sin(i * 2.4) * .055, T + .1 + .02 * (i % 3), .036, mat(('#e2453a', '#f2a23c', '#8ab04a')[i % 3], .4), sub=3)
@@ -530,7 +567,9 @@ def girlanden():
             tube(A.leine(a, b, .07, 20), .0045, '#6a4a3a')
             for i in range(n):
                 t = (i + .5) / n; r = (.105, .125, .095, .115)[q % 4]
-                lampion(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] - .28 * t * (1 - t) - r - .05, r, ('#e2432f', '#ffc23a', '#2fb0aa')[q % 3], (1.25, .95, 1.1, .8, 1.35)[q % 5]); q += 1
+                with grp('lampion%d' % q):
+                    lampion(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] - .28 * t * (1 - t) - r - .05, r, ('#e2432f', '#ffc23a', '#2fb0aa')[q % 3], (1.25, .95, 1.1, .8, 1.35)[q % 5])
+                q += 1
         C = ('#d9483f', '#f2c14e', '#3f9f98', '#fff0d4', '#e8843a')
         random.seed(5)
         for a, b in (((-2.72, 7.36, -.3), (-.72, 7.38, -.28)), ((-2.74, 1.9, -.28), (-2.74, 6.9, -.28)), ((2.70, 7.3, -.36), (2.70, 5.9, -.32)), ((.72, 1.26, -.3), (2.7, 1.26, -.3))):
@@ -667,6 +706,11 @@ else:
         o = ball(x, y, z, .036, mat('#ffe2a0', .3, emit=9), scale=(1, 1, 1.2), sub=3); o.visible_shadow = False
 
 G['r'] = gruppen('wr', 'wasch', 'leine'); G['l'] = gruppen('wl', 'regal')      # Sammelgruppen: rechte Wand, linke Wand; 'decke' und 'kammer' gibt es schon
+
+with grp('oberbau'):                                                   # nur im aufgeschnittenen Bild da: Waende des Treppenraums oberhalb der Kellerdecke
+    B(.69, .75, .0, YK, -.02, 3.4, WANDO); B(-3.4, -.66, .05, .1045, -.145, 3.4, WANDO); B(-3.4, .75, -.06, YK, 3.4, 3.5, WANDO)
+for o in gruppen('oberbau', 'elf_stirn'):
+    o.hide_render = True
 
 # ---------- Licht ----------
 bl._world('#ffe9c8', '#ffe9c8', .12)
