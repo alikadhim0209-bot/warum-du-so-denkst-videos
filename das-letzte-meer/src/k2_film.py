@@ -4,7 +4,7 @@ from k2_tanz import *
 import k2_tanz as KT, world, post
 from k2_wirkung import *
 import mimik as MI, lebendig as LB
-EX=WD+'/exr_k2'; os.makedirs(EX,exist_ok=True); RES=(1080,1920); SMP=1; FPS=30; NAME='K2'
+EX=WD+'/exr_k2'; os.makedirs(EX,exist_ok=True); RES=(1080,1920); SMP=2; FPS=30; NAME='K2'
 F,filmzeit,ALT,_=filmplan(); NB=len(F); STOFF=EX+'/stoff.npz'
 def th(t,a,b): return ez((t-a)/(b-a))
 def nach(t,m,d): return 0. if t<m else max(0.,1-(t-m)/d)

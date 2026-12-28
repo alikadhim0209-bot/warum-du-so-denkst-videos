@@ -67,14 +67,18 @@ def wischen(im,i,z,a,kraft=.62):
     def pr(k,W): c=(W-Z['p'][k])@Z['R'][k]; d=np.maximum(.15,-c[...,2]); fk=Z['f'][k]*hh; return ww/2+fk*c[...,0]/d,hh/2-fk*c[...,1]/d
     he=np.asarray(Z['held'][i])+np.array((0,0,1.)); nah=np.linalg.norm(W-he,axis=-1); fig=1-post.sm(nah,2.5,3.0); u0,v0=pr(i0,W); u1,v1=pr(i1,W); n=max(1,i1-i0); dx=((u1-u0)/n*kraft*q).astype(np.float32); dy=((v1-v0)/n*kraft*q).astype(np.float32); l=np.hypot(dx,dy); k=np.minimum(1,150*h/1920/np.maximum(l,1e-3)); dx*=k; dy*=k
     if np.percentile(l,90)<1.2: return im
-    dx,dy=[cv2.resize(cv2.GaussianBlur(cv2.medianBlur(v,5),(0,0),3),(w,h)) for v in(dx,dy)]; fig=cv2.resize(fig.astype(np.float32),(w,h)); bg=1-fig; XX,YY=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); S=np.zeros_like(im,np.float32); G=np.zeros((h,w),np.float32)+1e-3; S+=im*1e-3; g=im.astype(np.float32); N=9
+    dx,dy=[cv2.resize(cv2.GaussianBlur(cv2.medianBlur(v,5),(0,0),3),(w,h)) for v in(dx,dy)]; fig=cv2.resize(fig.astype(np.float32),(w,h)); bg=1-fig; XX,YY=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); S=np.zeros_like(im,np.float32); G=np.zeros((h,w),np.float32)+1e-3; S+=im*1e-3; g=im.astype(np.float32); N=int(np.clip(np.percentile(np.hypot(dx,dy),97)/3.5,9,43))      # so viele Zwischenbilder, dass keine Kaemme zu sehen sind
     for s in np.linspace(-.5,.5,N): mx,my=XX+dx*s,YY+dy*s; b=cv2.remap(bg,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); S+=cv2.remap(g,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*b[...,None]; G+=b
     fig=cv2.GaussianBlur(fig,(0,0),1.5)[...,None]; return np.clip(S/G[...,None]*(1-fig)+g*fig,0,255).astype(np.uint8)
+def schlagbild(im,n):
+    """wie treffer(), aber doppelt gross gerechnet und dann verkleinert: glatte Kanten statt Pixelstufen"""
+    h,w=im.shape[:2]; q=cv2.resize(im,(w*2,h*2),interpolation=cv2.INTER_CUBIC); g=cv2.GaussianBlur(q,(0,0),3.4).astype(np.float32)@np.array([.14,.56,.30],np.float32); a,b=np.percentile(g[::4,::4],(52,86)); hell=n%2==1; C=((14,8,10),(20,122,255),(235,250,255)) if hell else ((235,250,255),(20,40,216),(14,8,10)); o=np.zeros_like(q); o[:]=C[0]; o[g>a]=C[1]; o[g>b]=C[2]
+    k=cv2.Canny(cv2.GaussianBlur(q,(0,0),2.6),28,70); k=cv2.dilate(k,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(6,6))); o[k>0]=C[0] if hell else C[2]; return cv2.resize(cv2.GaussianBlur(o,(0,0),1.3),(w,h),interpolation=cv2.INTER_AREA)
 def do(i,out,res=(1080,1920),d=EX):
     b=f'{d}/{i:04d}'; J=json.load(open(b+'.json')); P,(zo,dx,dy),S=look(i); w,h=res; P['res']=res; tr=P.pop('treffer',0); post.sky_plate=lambda *a: None; post.sky_view=lambda _,h_,w_,cam,**k: himmel(h_,w_,cam,S['t'],S['T'],S['gw'],S['fin'],S['ueber'])
     P['skyp']={}; P['korn1']=1; im=post.finish(b+'.exr',WD,(np.array(J['R']),J['f']),np.array(J['p']),P,S['T']); _,a,z,_,_=post.read_exr(b+'.exr'); im=wischen(im,i,z,a)
     M=np.float32([[zo,0,w/2*(1-zo)+dx*w],[0,zo,h/2*(1-zo)+dy*h]]); im=cv2.warpAffine(im,M,(w,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
-    if tr: im=treffer(im,tr)
+    if tr: im=schlagbild(im,tr)
     if out: cv2.imwrite(out,im,[cv2.IMWRITE_JPEG_QUALITY,96])
     return im
 if __name__=='__main__':
