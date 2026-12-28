@@ -47,6 +47,6 @@ was wäre wenn,was wäre wenn du,treppe,jede stufe ein jahr älter,älter werden
 #waswärewenn #oma #animation #storytime #treppe #geschichte #familie
 
 ## Thumbnails (nur, was im Film vorkommt; Zwischenstelle statt Ende)
-1. `thumbnail_1.jpg` – 11 → 42. DU halb die Treppe hoch, eine Hälfte Kind, eine Hälfte 42 (Favorit)
-2. `thumbnail_2.jpg` – NICHT WEITER! Fünfjähriger auf der Stufe, roter Ballon, dunkler Keller
-3. `thumbnail_3.jpg` – OMA (60). Oma auf der letzten Stufe, oben ihr Schatten mit siebzig
+1. `thumbnail_1.jpg` – „11 | 42“. Ein Gesicht, links Kind, rechts zweiundvierzig (Favorit)
+2. `thumbnail_2.jpg` – „NICHT WEITER!“ Baby greift nach dem roten Ballon an der dunklen Tür, davor die 11
+3. `thumbnail_3.jpg` – „OMA, SCHNELL!“ Oma erschrickt, das Baby krabbelt zur Tür
