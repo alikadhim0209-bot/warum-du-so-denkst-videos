@@ -2,6 +2,8 @@
 
 **Kennwort:** `entweder` · **Auftrag im vollen Wortlaut:** `pruefung/entweder-ali.md` (geht vor, wenn etwas hier abweicht) · **Grundlage:** Film @8d53533, 2:56
 
+**Änderungen vom 28.12. (gehen vor):** Alis elf Punkte und das Wasserzeichen, siehe `entweder-einstellungen.md`, Fassung 6. Länge jetzt 5:05, „Ich töte ihn“ fünfmal, letzter Satz „Töte den, der nicht abonniert hat.“
+
 **Länge:** 5:10 bis 5:50. Ali: lieber verlängern als Bewegungen überspringen. Ganzer Film, dazu **zwei lückenlose Teile zwischen 2:30 und 2:58**. Teil 1 endet, wenn Hana den Tod spürt.
 
 **Wer ist wer:** Protagonistin = **Hana** (20, erwachsen, sieht auch so aus). Flüsterin = **Mila**. Der Mann = **Ken**, Milas Mann. Mama = **Erika**. Die beiden Monster = **Links** und **Rechts**, Aussehen und Wirkung bleiben genau so.

@@ -1,5 +1,17 @@
 # „Entweder, oder“: Einstellungen
 
+## Fassung 6 (Alis elf Punkte und das Wasserzeichen, 28.12.)
+5:05, Teil 1 endet bei 2:34 nach dem Fensterschreck. Änderungen gegenüber der Tabelle unten:
+- 0:12 Fernseher: nur Hana, Links, Rechts und Ken. Mila steht erst in der Rückblende am Ende dabei.
+- 0:33 bis 0:45 Küche in einem Zug ohne Schnitt: die sechs Rufe, Drehung zur Tür, Tür, Licht, Tür, Licht, Haare raufen. Jeder Griff liegt auf seinem Wort.
+- 2:09 bis 2:17 Kens Haus: Er geht hinein und biegt drinnen ab, erst dann tritt Mila über die Schwelle, dann fällt die Tür zu.
+- Ab Milas Tod sind Links und Rechts immer da und weichen ihr aus. Mila ist an Hanas rechtem Ohr, solange man Hanas Gesicht sieht, von hinten ist sie weg (`08-ohr.js`, `GSICHT`).
+- „Ich töte ihn“ fünfmal in 5,6 s (3:02 bis 3:08).
+- Messer: ein fester Griff für alle Einstellungen (`07-messergriff.js`).
+- 4:04 bis 4:10 fünf Hiebe im Schattenriss, der letzte an den Kopf, danach Stille.
+- Schluss: „Töte den, der nicht abonniert hat.“
+- Wasserzeichen (`web/zeichen-entweder.js`): Kens Pulli, Plakat in der Küche, Plakat in Hanas Zimmer.
+
 ## Fassung 3 (Auftrag von Ali, 27.12., 14 Punkte)
 Bau: `web/teile-entweder4/` (`bau.sh` setzt `web/szenen-entweder4.js` zusammen), Film `web/film-entweder4.js`, Zeitplan `film/entweder4.py` und `film/plan-entweder4.py`, Ton `film/ton-entweder4.py`. Rechnen mit `FILM=entweder4 node film/render.js <ordner>`. 5:16, 30 Bilder je Sekunde, Teil 1 endet bei 2:43 nach den Augen in der Scheibe.
 

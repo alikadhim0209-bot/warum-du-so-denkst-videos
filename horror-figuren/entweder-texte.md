@@ -1,6 +1,6 @@
-# „Entweder, oder“ (Horror Stories): Texte zu Fassung 4
+# „Entweder, oder“ (Horror Stories): Texte zu Fassung 6 (28.12.)
 
-Ganzer Film 5:27, dazu zwei lückenlose Teile. KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
+Ganzer Film 5:05, dazu zwei lückenlose Teile (2:34 und 2:31). KI-Kennzeichnung an, „nicht für Kinder“, öffentlich. **Nichts hochladen und nichts einplanen, bis Ali es für genau dieses Video erlaubt.**
 
 **Tags (YouTube, alle):** Horror Kurzfilm deutsch, Horrorgeschichte, Gruselgeschichte, Stimmen im Kopf, Kopf oder Zahl, Münze Horror, Flüstern, Horror mit Kopfhörern, Geistergeschichte, Pflegerin Horror, animierter Horrorfilm, Creepypasta deutsch, Gruselvideo, Schreckmoment
 
@@ -49,4 +49,4 @@ Erfundene Geschichte, mit KI-Hilfe erstellt.
 
 **Erster Kommentar:** Hast du am Ende weggeschaut oder zurückgeschaut? 😨 Wenn du dich erschreckt hast: Like dalassen, an jemanden schicken und den Kanal abonnieren. 🖤
 
-**Titelbilder (1280 × 720, ohne Blut):** `titelbilder/entweder-1.jpg` („Wer lügt?“, Hana zwischen den beiden, Mila dahinter) und `titelbilder/entweder-2.jpg` (Milas Gesicht geteilt, „Tag 1“ und „Tag 7“)
+**Titelbild (1280 × 720, ohne Blut):** nur `titelbilder/entweder-1.jpg` („Wer lügt?“, Hana zwischen Links und Rechts, mit der Münze). Mila ist darauf nicht zu sehen, sie ist die Auflösung am Ende. `entweder-2.jpg` nicht mehr verwenden, die kranke Mila verrät zu viel.
