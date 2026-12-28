@@ -65,7 +65,7 @@ def danke(S, d): board(S, *KALT, 'danke'); cam(S, .074, -.020, .165, 7)
 def milch_neu(S, d): board(S, 'milch_kuh', 'danke'); cam(S, -.052, .148, .124, -8)
 def flasche(S, d):
     """milk carton on the worktop, sticky note on its front"""
-    o = Q.ding('milch', 0, .03, 0, yaw=-8); I._deko(S, .22, .2); img = karim('Für die Kuh.', 'gelb', 6); Q.blatt(S, img, .080, {}, yaw=5, deko=False, kamera=False, x=.004, y=-.075, curl=.0015, wave=.0006); Q.kam(S, (0, .000, .034), .245, 30, 0, 85, .10)
+    o = Q.ding('milch', 0, .03, 0, yaw=-8); I._deko(S, .22, .2); img = karim('Für die Kuh.', 'gelb', 6); Q.blatt(S, img, .080, {}, yaw=5, deko=False, kamera=False, x=.004, y=-.075, curl=.0015, wave=.0006); Q.kam(S, (.004, -.030, .030), .205, 47, 0, 85, .08)
 def boden(S, d):
     """floor boards, foot of the fridge behind, the pink note with its magnet"""
     b = MB(1); b.box((0, .30, .012), (1.2, .30, .10), pbr('sockel', '#1c1d1f', .5), bevel=.002); b.box((0, .27, .36), (1.2, .30, .60), pbr('kuehl', '#d9dcda', .30, coat=.35, var=.03), bevel=.012); b.obj('fuss', S.col)

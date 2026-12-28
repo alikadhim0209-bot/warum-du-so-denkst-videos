@@ -62,7 +62,7 @@ def rueckseite(wer='ruth'):
     fl = g.random((H, W)) > .9992; a[fl] -= 50; im = Image.fromarray(a.clip(0, 255).astype('u1')); B = (52, 50, 54)
     if wer == 'ruth':
         for i, t in enumerate(('Kurze Seite:', 'gesägt', 'von Oma')): G.handwrite(im, (130 if i == 0 else 270, 300+i*200), t, 'kalam7', 158 if i == 0 else 190, B, None, seed=5+i)
-        _krakel(im, [(235, 640), (150, 690), (60, 700)], B, 11, g, 2); _krakel(im, [(110, 655), (56, 700), (112, 742)], B, 11, g, 2); G.handwrite(im, (330, 1080), 'geleimt: Emil', 'kind', 92, B, None, seed=9)
+        _krakel(im, [(235, 640), (150, 690), (60, 700)], B, 11, g, 2); _krakel(im, [(110, 655), (56, 700), (112, 742)], B, 11, g, 2); [G.handwrite(im, (270+x, 930+i*190+y), t, 'kind', 176, B, None, seed=9+i) for i, t in enumerate(('geleimt', 'von Emil')) for x, y in ((0, 0), (3, 2))]
     im.save(fn); return fn
 def _leiste(b, cx, cz, L, grad, w, y, m, seed, d=.0135):
     """sawn slat, slightly uneven, rough ends"""

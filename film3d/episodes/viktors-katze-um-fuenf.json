@@ -261,7 +261,8 @@
    "note": "Viktor hält der Katze (nicht im Bild) eine strenge Rede."
   },
   {
-   "id": "s4", "text_y": 1350,
+   "id": "s4",
+   "text_y": 1350,
    "lines": [
     "l4"
    ],
@@ -385,7 +386,8 @@
    "note": "Ernstes Gespräch am Tisch, gegenüber sitzt (unsichtbar) die Katze. Antwort: Schnurren."
   },
   {
-   "id": "s7", "text_y": 1420,
+   "id": "s7",
+   "text_y": 1420,
    "lines": [
     "l7"
    ],
@@ -825,7 +827,23 @@
     }
    },
    "sfx": [],
-   "note": "EIGENES BILD: zwei Näpfe nebeneinander, GRÄFIN und MIMI."
+   "note": "EIGENES BILD: zwei Näpfe nebeneinander, GRÄFIN und MIMI.",
+   "schilder": [
+    {
+     "text": "Viktor · 5 Uhr",
+     "mitte": [
+      0.265,
+      0.385
+     ]
+    },
+    {
+     "text": "Lena · 6 Uhr",
+     "mitte": [
+      0.745,
+      0.385
+     ]
+    }
+   ]
   },
   {
    "id": "s14",
@@ -1072,7 +1090,8 @@
    "note": "Beide am Tisch, zwischen ihnen das Handy mit dem Schnurren."
   },
   {
-   "id": "s16", "text_y": 1400,
+   "id": "s16",
+   "text_y": 1400,
    "lines": [
     "l17"
    ],
@@ -1091,7 +1110,8 @@
    "note": "EIGENES BILD: Tonspur auf dem Handy, der hohe Ton ist farbig markiert."
   },
   {
-   "id": "s17", "text_y": 1400,
+   "id": "s17",
+   "text_y": 1400,
    "lines": [
     "l18"
    ],
@@ -1166,7 +1186,18 @@
    ],
    "partner": "offen",
    "sfx": [],
-   "note": "Emil vor der Tür: Auch er füttert dieselbe Katze."
+   "note": "Emil vor der Tür: Auch er füttert dieselbe Katze.",
+   "schilder": [
+    {
+     "text": "Emil · 4 Uhr",
+     "mitte": [
+      0.5,
+      0.12
+     ],
+     "line": "l19",
+     "word": 8
+    }
+   ]
   },
   {
    "id": "s19",
@@ -1186,7 +1217,8 @@
    "note": "EIGENES BILD: Jetzt stehen drei Näpfe da: GRÄFIN, MIMI, TIGER."
   },
   {
-   "id": "s20", "text_y": 1350,
+   "id": "s20",
+   "text_y": 1350,
    "lines": [
     "l20"
    ],

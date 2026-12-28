@@ -127,9 +127,10 @@ def b_s4():
     motion.set_pose(q[1]['lena'], 'sitzt', 14, blend=16, foot_L=(.060, -.46, 6), foot_R=(-.050, -.37, 4)); return q+([(.75, 4.6, .15)],)
 def b_s16():
     """beside the big desk: Viktor's chair rolls back, the slippers come into the light"""
-    q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .46), (-.02, .63, .16), .92, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
+    q = szene('abend', [('viktor', 'anzug', (0, .78, .47, 0, 'sit'), 'haende_tisch', {})], ((-1.55, 1.30, .58), (-.02, .64, .15), 1.04, 4.)); h = q[1]['viktor']; bpy.context.view_layer.update()
     st = [o for o in bpy.data.objects if o.type == 'MESH' and 'chair' in o.name.lower() and abs((sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector())/8-Vector((0, .8, .5))).length) < .35]; print('Stuhl:', [o.name for o in st])
     for o in [h.rig]+st:
+        o.location.y += .075*(o is not h.rig)          # castors behind the heels
         for f, d in ((0, 0), (16, 0), (22, .05), (30, .24), (38, .36), (44, .385)): o.location.y += d; o.keyframe_insert('location', frame=f); o.location.y -= d
     return q+([(0, .8, .15)],)
 def b_s20():
