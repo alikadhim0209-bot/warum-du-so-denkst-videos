@@ -264,3 +264,17 @@ Dazu: Keine Tür geht von selbst auf, man sieht immer eine Hand. Licht, wo es pa
 
 - Nie zwei Videos in derselben Minute. Dieser Kanal lädt tagsüber in Minute **:22** hoch, abends um **21:38**. Nichts einplanen ohne Alis Ja.
 - Jede Frage nennt zuerst den Film: Titel, Kanal, kurz oder lang, dann in einem Satz, worum es geht. Ein Film heißt überall so, wie er online geht.
+
+## Neu am 28.12. (Nachmittag)
+
+- **Video mitschicken:** Wer Ali etwas zu einem Film fragt, schickt das Video im Chat gleich mit und nennt Film und Kanal.
+- **Wasserzeichen in jedem neuen Video:** „Was wählst du?“, darunter 22, als Teil der Welt (Shirt, Plakat, Tasse, Schild), nie als Aufkleber über dem Bild. Mindestens dreimal gut lesbar: in den ersten 5 Sekunden, in der Mitte, in der stärksten Szene. Zwei verschiedene Gegenstände, möglichst in der Bildmitte, nie zwei gleichzeitig groß. Nie über Gesicht, Untertitel oder Schreckstelle, nie gespiegelt. Kein @ raten, das klärt die Zentrale.
+- **Endfassungen** neuer Filme kommen ins Repo `fertige-videos`, Ordner `was-waehlst-du` (bis 95 MB). Alte Links bleiben.
+- **Haut:** warm und natürlich, nicht orange, nicht grau. Gesicht, Hals und Hände im selben Ton, auch im Dunkeln. Vor dem Rendern ein Probebild.
+- **Griffe:** Hände und Finger gehen nie durch Tisch, Klinke oder Arm. Erst fassen die Finger zu, dann bewegt sich etwas. Jeden Griff Bild für Bild groß ansehen, die Messung allein reicht nicht.
+- **Erstes Bild:** Alle wichtigen Gesichter ganz im Bild.
+
+## Stand der Filme
+
+- „Biss oder nur ein Schnitt? Er will zu dir rein.“: von Ali freigegeben, geplant 28.12., 21:38 Uhr, TikTok und YouTube.
+- „Rote oder grüne Tür?“: Bild fertig, wartet auf Alis Ja für Stimmen und Geräusche. Beim letzten Rechnen kommt das Wasserzeichen mit hinein.
