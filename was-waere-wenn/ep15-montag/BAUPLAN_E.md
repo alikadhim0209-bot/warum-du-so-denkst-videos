@@ -11,7 +11,7 @@ Gültige Klangnamen: nur aus `klang11/klang.json`. „Klack“ = `klack`, Strahl
 3. [1 'achtunddreißig' +.5] · Tor offen, Straße unter Wasser, zwei tragen ein Schlauchboot am Löschwagen vorbei, DU bleibt mit Armen im Schwung stehen · waten, r_regen
 4. Z2 · Tafel, Kamera fährt Lampe für Lampe, stoppt je Wort „eins/zwei/drei“, grüner Schein wandert über DUs Helm · *jede Lampe neu* · ding leise
 5. Z3 · Vier: rot, pulsiert langsam; Kamera steht fast; Gesicht im roten Schein (Profil) · 0,5 s
-6. Z4 · Quast halbnah, hebt eine Kiste kaputter Birnen, hält eine hoch und schüttelt sie am Ohr · sehr zufrieden · Birnen klirren
+6. Z4 · Quast halbnah, hebt eine Kiste kaputter Birnen, hält eine hoch und schüttelt sie am Ohr · sehr zufrieden · birnen_klirren
 7. Z5 · Quast in die Runde, Klemmbrett · Blick wandert · 
 8. Z6 · fünf Gesichter in einer Reihe (Kamera fährt vorbei), jedes sieht zum nächsten; letztes DU, sieht auf die Schuhe, Tropfen fällt vom Helmrand · **Stille**, nur Tropfen
 9. Z7 · Tasche nah: Finger ziehen das Los heraus, es hängt durch wie Stoff (`knick`, Kante wellig), Fasern · herz
@@ -28,7 +28,7 @@ Gültige Klangnamen: nur aus `klang11/klang.json`. „Klack“ = `klack`, Strahl
 3. Z2 · **A_d_schnitt** · Schnittbild: „Stadt“ = links unten gehen warme Fenster auf, „Fluss“ = rechts Wasser, „höher“ = gestrichelte Linie wandert vom Wasserspiegel waagerecht nach links hoch über die Straße, kleiner Pfeil. 0,6 s. Wasser schwappt. In der Mitte winzig das Haus mit Licht. r_flut (dumpf)
 4. Z3 · I_flussfenster · Wasser 10 cm unter Rot an der Scheibe, zwischen beiden DUs Hand mit gespreiztem Maß; Blick · *Schwappen berührt fast Rot* 
 5. [3 'hängst'] · I_rad · DU packt das Rad oben (Hände am Kranz), zieht mit ganzem Gewicht; Rad steht wie Beton (0°)
-6. [3 'Füßen'] · I_rad andere Seite · DU hängt am Rad wie ein Faultier, Füße auf Speichen, Helm rutscht über die Augen · streng, stoff · 0,5 s
+6. [3 'Füßen'] · I_rad andere Seite · DU hängt am Rad wie ein Faultier, Füße auf Speichen, Helm rutscht über die Augen · atem, stoff · 0,5 s
 7. Z4 · I_ruecken · DU vorn unscharf eingefroren, hinten Tür: nur Umriss Opa · „Links rum.“ · DU dreht erst Augen, dann Kopf
 8. Z5 · I_stiefel · Kamera fährt an Opa hinunter: Weste nass, Hose, grüne Stiefel, Wasser läuft ab, Pfütze wächst · tropfen
 9. Z6 · Opa nah, Blick hoch auf den Helm. Gegenschuss Helm: Serviette „FEUERWER“, Tropfen läuft durch das W, Tinte zieht eine Spur · Opas Augen bleiben einen Tick zu lang, sein Mund wird schmal · 0,5 s
@@ -45,14 +45,14 @@ Gültige Klangnamen: nur aus `klang11/klang.json`. „Klack“ = `klack`, Strahl
 3. Z4 · I_flussfenster · Wasser **5 cm** unter Rot, Fünf Finger der Hand passen genau dazwischen · [4 'Unter'] I_leck: Strahl 1; [4 'drei'] Strahl 2 und 3. DU hält einen mit der Handfläche zu, sofort kommt der nächste; Bodenwasser beginnt
 4. Z5 · I_telefon · DU nimmt den Hörer, dreht, wartet. [5 'geht'] Wache leer, Telefon hüpft auf dem Tisch. [5 'sucht'] Straße im Regen, Quast mit Taschenlampe sieht unter einen Gullydeckel/Blumentopf
 5. Z6 · DU mit Hörer, Kopf langsam zur Kamera, zieht den Helm tiefer · 0,6 s
-6. Z7 · Wählscheibe bildfüllend, Finger dreht, schnurrt zurück; [7 'alle'] A_d_lichter: ein Fenster nach dem anderen geht an, überall klingelt es
+6. Z7 · Wählscheibe bildfüllend, Finger dreht, schnurrt zurück (`waehlscheibe`); [7 'alle'] A_d_lichter: ein Fenster nach dem anderen geht an, überall klingelt es
 7. Z8 · I_telefon · DU spricht nicht, sieht aber direkt in die Kamera, Hörer am Ohr, wartet; hinten stopft Opa Strahl 2 mit dem Stiefel, Strahl 3 trifft ihn im Gesicht, er nimmt die Mütze/Hand. [8 'Schreib'] DU hält uns den Hörer hin. [8 'Vielleicht'] draußen am Fenster Taschenlampen
 
 ## 09 alle (jeder Helfer größer im Bild als der davor)
 Größe Kopf/Bildhöhe: Becker 1/5 · Brandt 1/4 · Friseur+Flugzeug (Fenster füllend) 1/3 · Kette · **Fahrer bildfüllend**.
 1. Z1 · I_tuer · Tür auf, Becker im Regen, Ranzen, Schleifen; [1 'Schutzbrille'] Halbnah, Brille ploppt auf die Nase · Z2 stolz · Z3 DU über das Rad hinweg · Z4 „Nein.“, 0,4 s, sie klappt die Brille herunter
 2. Z5 · I_radnah · Funken, blaues Licht zuckt über alle Wände, Opa hält Schirm vor DU. [5 'schief'] Rad 9° schief, alle legen den Kopf schief. schweissen
-3. Z6 · I_leck · Brandt trägt den Teigklumpen (40 kg: Rücklage, kurze Schritte), klatscht ihn auf Loch 1, 2, 3; Teig hält, Strahl stirbt. Z7 klopft mit der Faust darauf: klingt wie Beton. Pfeife hüpft
+3. Z6 · I_leck · Brandt trägt den Teigklumpen (40 kg: Rücklage, kurze Schritte), klatscht ihn auf Loch 1, 2, 3; Teig hält, Strahl stirbt. Z7 klopft mit der Faust darauf: klingt wie Beton (`teig_hart`). Pfeife hüpft
 4. Z8 · I_stadtfenster · Lichtkegel wandert durchs Zimmer, Schatten kreisen; [8 'leuchtet'] Flugzeug riesig vor dem Fenster, Friseur im Cockpit kämmt sich, winkt mit dem Kamm · flugzeug
 5. Z9 · I_flussfenster · **1 cm**. [9 'Alle'] I_tot Kette: Opa, DU, Becker, Brandt, Mama, Quast, Richter ziehen, Rad 0°. [9 'Bolzen'] I_loch hinein ins Dunkle bis zum Rost
 6. Z10 · I_kreis Gesichter; einer nach dem anderen sieht DU an; [10 'Bohrer'] DU fährt mit der Zunge über den Zahn hinten links, Augen werden groß · 0,7 s
