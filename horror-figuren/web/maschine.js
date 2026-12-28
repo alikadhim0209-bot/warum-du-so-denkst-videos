@@ -119,7 +119,8 @@ void main(){
   if(uWackel>3. ){ L=max(L,.75*kante(u+(vec2(fbm(P*.013+90.),fbm(P*.013+140.))-.47)*uWackel*1.6*S/uRes,uLinie*S*.55)); }
   c=pow(max(c*uHell,0.),vec3(1.)); c=(c-.5)*uKontrast+.5+ (uKontrast-1.)*.0; c=clamp(c,0.,1.);
   float l=lum(c); vec3 orig=c;
-  c=mix(vec3(l),c,uSaett)*uTint;
+  float hs=1.-clamp(texture2D(tC,uw).a,0.,1.); // Haut echter Menschen: Alpha 0 (haut-mama.js), dort weniger Farbstich
+  c=mix(vec3(l),c,mix(uSaett,1.,hs*.85))*mix(uTint,vec3(1.,.985,.97),hs*.72);
   if(uPoster>0.){ float lp=(floor(l*uPoster)+smoothstep(.42,.58,fract(l*uPoster)))/uPoster; c*= (lp+.02)/(l+.02); }
   if(uHart>0.){ float w=l+(fbm(P*.03)-.47)*.10; float s=0.; // Holzschnitt: Flaechen + geschnitzte Kerben
     float k1=strich(P,.62+fbm(P*.002)*.22,8.); s=smoothstep(.0,.05,w-(.20+.26*k1)); c=vec3(s); l=s; }
