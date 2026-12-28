@@ -1,0 +1,17 @@
+diff --git a/was-waere-wenn/ep04-strasse/shots3d/07_putzplan.js b/was-waere-wenn/ep04-strasse/shots3d/07_putzplan.js
+index 70feed9..f230c73 100644
+--- a/was-waere-wenn/ep04-strasse/shots3d/07_putzplan.js
++++ b/was-waere-wenn/ep04-strasse/shots3d/07_putzplan.js
+@@ -1,10 +1,10 @@
+ // Folge 4, Kapitel "putzplan": der Plan am Zaun, vierzehn Leute wischen, Diktat.
+ module.exports = (S, T) => {
+   const H = require('./_h')(S, T), { Z, A, HALTEN, BEIDE } = H, PS = [1.24, .2], DS = [-.5, .2];
+-  const plan = (k, o = {}) => k.prop('plan', { welt: [-1.55, 4.9], hoch: .95, s: .62, schatten: .3, ...o });
++  const plan = (k, o = {}) => k.prop('plan', { welt: [-1.6, 4.72], hoch: 1.12, s: .62, schatten: .3, ...o });
+   Z(1, 's.sdz0', k => { k.mood('froehlich'); k.text('Du bist acht', { at: [960, 150], size: 84, t0: .3, color: '#fff3d6', style: 'pop' }); plan(k); A(k, 'du8', [[0, -3.0, 3.4], [1.8, -2.35, 3.95, 'lin']], [[0, 30], [1.8, 30], [2.2, 20]], { legs: [[0, 'walk'], [1.8, 'stand']], arms: [[0, 'walk'], [1.8, 'down']], emo: 'curious' }); }, { weg: [0, .6, 'lin'] });
+   Z([1, 'Montag'], 's.sdz0', k => { plan(k, { welt: [-1.0, 3.55], hoch: 1.28, s: .95 }); k.sfx('paper', .1, .4); }, { weg: [.6, 1, 'lin'] });
+-  Z([1, 'Immer'], 's.sdz0', k => { plan(k, { welt: [-1.55, 4.9] }); A(k, 'du8', [-2.35, 3.95], 20, { emo: 'confused', look: [[0, .3, -.2], [1.2, .3, .3], [2.0, .3, -.2]], kopf: [[0, 0], [2.3, 0], [2.8, -40]] }); }, { weg: [.3, .9, 'lin'] });
++  Z([1, 'Immer'], 's.sdz0', k => { plan(k, { welt: [-1.6, 4.72] }); A(k, 'du8', [-2.35, 3.95], 20, { emo: 'confused', look: [[0, .3, -.2], [1.2, .3, .3], [2.0, .3, -.2]], kopf: [[0, 0], [2.3, 0], [2.8, -40]] }); }, { weg: [.3, .9, 'lin'] });
+   Z(2, 's.sdz0', k => { plan(k); A(k, 'du8', [-2.35, 3.95], 5, { emo: 'curious', arms: { L: [.2, .9, 'relax'], R: [.5, .2, 'point', 0, 'front'] } }); A(k, 'zoellner', [-.55, 4.0], 180, { emo: 'worried', arms: 'behind' }); }, { weg: [.2, .5, 'lin'] });
+   Z(3, 's.sdn9', k => { A(k, 'zoellner', [-.1, .55], -78, { emo: 'deadpan', noblink: true, look: [[0, .6, -.3], [.4, .6, -.3], [.6, -.2, .4]], arms: 'behind' }); }, { weg: [.3, .7, 'lin'] });
+   Z(4, 's.sdn9', k => { A(k, 'du8', [.1, .8], -80, { emo: 'confused', look: [.2, -.4] }); }, { weg: .6 });
