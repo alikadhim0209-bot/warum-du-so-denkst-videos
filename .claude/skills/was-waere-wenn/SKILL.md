@@ -29,6 +29,7 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - **Fertige Videos kommen nur in „Nicht geplant“** (Regel von Ali, 26.12.): als Entwurf in Metricool (`draft: true`), Folgen wie Teile. Kein Chat vergibt selbst Termine. Erst wenn Ali es erlaubt, einplanen, dann der Reihe nach. Was in Metricool schon einen Termin hat, nicht anfassen.
 - **So mit Ali reden** (Ali, 27.12.), gilt auch für Unterchats:
   - Fragen: höchstens 3 Stichpunkte mit je höchstens 12 einfachen Wörtern (worum es geht, was zu entscheiden ist, mein Rat). Nur eine Frage auf einmal, dazu 2 oder 3 kurze Antworten. Keine Fachwörter, keine Dateinamen.
+  - Jede Frage nennt zuerst den Film: Titel, Kanal, lang oder kurz, dann in einem Satz, worum es geht. Nie nur „Folge 12" (Ali, 28.12.).
   - Bei jeder Frage zu Video, Probe, Figur oder Bild zuerst hochladen, dann den direkten Link zu jeder Datei darunter, am besten ohne Download abspielbar.
   - Am Ende jedes Arbeitsschritts: höchstens 5 Stichpunkte, was fertig ist, was neu ist, was als Nächstes kommt und was nicht geklappt hat.
 - **3D-Welten wie im Film** (Ali, 27.12.): `was-waere-wenn/WELT3D.md` ganz lesen, je Szene die passenden Techniken festlegen, erst Testbild, dann rechnen. Jedem Unterchat ganz mitgeben.
@@ -48,6 +49,7 @@ Der Nutzer betreibt den Kanal und arbeitet oft vom Handy. Deutsch, sehr kurz, ke
 - **Licht** (Ali, 28.12., nur neue Videos, wo es passt): Häuser mit Rahmen, Simsen und Rohren, nachts einzelne Fenster an, Nebel mit Lichtkegeln, Regen als Streifen mit Ringen in den Pfützen.
 - **Nach jedem Kürzen** Beschreibung, Kapitel und ersten Kommentar gegen die Untertitel der neuen Fassung prüfen: Genannt wird nur, was noch vorkommt.
 - Fertige Datei: Tonspitze höchstens −1 dBTP. Ablage auf GitHub in Stücken unter 100 MB mit sha256, dazu eine kleine ganze Fassung.
+- Nie zwei Videos in derselben Minute. Ali.Clips behält die volle Stunde: 10, 16, 18, 22 Uhr (Ali, 28.12.).
 
 ## Einstieg (erste 3 Sekunden, Folge und Short)
 - Folge: mit dem spannendsten Moment anfangen und dort **weitermachen**, kein langer Rückblick. Vorgeschichte und Regeln nur in Stücken von höchstens 10 bis 15 Sekunden. Bis Sekunde 10 ist klar, was auf dem Spiel steht, eine Frage bleibt bis kurz vor Schluss offen (Ali, 27.12., ersetzt das Zurückspringen in `LANGFILM.md`).
