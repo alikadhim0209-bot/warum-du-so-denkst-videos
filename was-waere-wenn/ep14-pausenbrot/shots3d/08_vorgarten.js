@@ -1,8 +1,8 @@
-// Kapitel 08 "vorgarten" (Teil C). Sonntagnacht bis Montag 5:41. Nacht: m_spannung2, ab Z9 keine Musik. Das Brot steht schief (neig -23, Richtung Zaun; negativ = vom Haus weg), genau so steht es in 09.
+// Kapitel 08 "vorgarten" (Teil C). Sonntagnacht bis Montag 5:41. Nacht: m_spannung2, ab Z9 keine Musik. Das Brot steht schief (neig -21.5, Richtung Zaun; negativ = vom Haus weg), genau so steht es in 09.
 // Je Einstellung: Koerper · Haende · Gesicht und Blick · neu nach 3 s · Geraeusche · 3D-Technik
 module.exports = (S, T) => {
   const H = require('./_h')(T), V = require('./_c08')(T, H), { mix, gl, A } = H, { clamp, line, shape, ell, INK } = T, D = Math.PI / 180;
-  const KL = { klecks: .8 }, NEIG = -23, SCHIEF = { neig: NEIG, farbe: { k: .5 } };
+  const KL = { klecks: .8 }, NEIG = -21.5, SCHIEF = { neig: NEIG, farbe: { k: .5 } };
   const du = (k, welt, o = {}) => H.du(k, 8, welt, { ...o, sp: { ...KL, ...(o.sp || {}) } });
   const KNACKS = k => k.wt; // nur Kurzname
   // Wanduhr der Kueche (Mitte (1.27, 2.43, 2.42), Radius .10)
@@ -25,7 +25,7 @@ module.exports = (S, T) => {
     amFenster(k, t, { lang: 2.5, ab: [.02, -.115], weg: e - .1, x: [[0, -.72], [e - .1, -.58], [e + .3, -.76]], lean: [[0, 2], [e, 8], [e + .4, 2]], emo: [[0, 'determined'], [e, 'worried']], look: [[0, .4, -.3], [e + .15, .5, 0]], pitch: 0 }); });
   // 1d  - · - · draussen, dicht am Zaun entlang: das Brot steht schief und neigt sich noch ein kleines Stueck weiter, der Zaun ist nur eine Latte entfernt · bei "Zaun" broeckelt ein Krustenstueck ab und faellt vor dem Zaun auf den Gehweg · Aechzen, Kruemel auf Holz, Nachtwind · 3D-Netz mit Eigenschatten, Fallzeit echt, Grashalme
   S([1, 'Und'], 'e14_haus_n', { fahrt: 'e14_haus_c8_schief_n' }, k => { const z = k.w('Zaun'); k.weg([0, 1, 'lin']); k.hand(4); k.sfx('raum', 0, 1, { was: 'r_nacht' }); k.sfx('diele', .5, .6, { halbton: -7 }); k.sfx('tuer_knarrt', 1.3, .3, { halbton: -9 });
-    H.brot(k, 'so', { neig: k.kf([[0, -21.5], [.6, -21.5], [1.5, -22.6], [2.1, -22.4], [2.9, -23]]), farbe: { k: .5 }, druck: [{ u: 0, v: .02, ru: .5, rv: .07, t: .012 }] });
+    H.brot(k, 'so', { neig: k.kf([[0, -20], [.6, -20], [1.5, -21.1], [2.1, -20.9], [2.9, -21.5]]), farbe: { k: .5 }, druck: [{ u: 0, v: .02, ru: .5, rv: .07, t: .012 }] });
     const t0 = z - .75, u = k.t - t0; if (u > 0) { const T1 = Math.sqrt(2 * 3.4 / 9.81), w = u - T1, v = 2.4, h = u < T1 ? 3.55 - 4.905 * u * u : .15 + Math.max(0, v * w - 4.905 * w * w), y = 4.12 - .25 * Math.max(0, Math.min(w, .49)), p = k.p3(1.3, y, h), s = p.ppm * .085; k.sfx('holz', t0 + T1, .5); k.draw(c => { c.translate(p.x, p.y); c.rotate(4 * Math.min(u, T1 + .49)); shape(c, T.poly([[-1, -.35], [-.62, -.70], [-.15, -.58], [.20, -.92], [.66, -.60], [1.08, -.28], [.84, .16], [.98, .46], [.42, .70], [.05, .52], [-.40, .84], [-.82, .44]].map(q => [q[0] * s, q[1] * s])), '#8a5a30', { lw: 3, sh: false }); shape(c, T.poly([[-.55, .05], [-.1, -.2], [.45, -.1], [.6, .25], [.05, .3], [-.4, .45]].map(q => [q[0] * s, q[1] * s])), '#d9b98c', { lw: .01, sh: false }); }); } });
 
   // 2a  - · - · Kamera schwebt aus dem Garten ueber den Zaun: gleich dahinter das gelbe Haltestellenschild an der Haltebucht · neu: hinter dem Zaun taucht die Strasse auf, ein Nachtfalter tanzt um die Laterne · Nachtwind, Grillen · lange echte Fahrt, Brotkante unscharf vorn
