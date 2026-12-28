@@ -8,30 +8,32 @@ module.exports = (S, X) => {
 
   // ---------- Buch: Ursprung Mitte. auf 0..1 (zu, offen), lieg 0..1 (aufrecht getragen, liegt auf dem Schoss), f 0..1 (Seite wandert von rechts nach links) ----------
   const ROT = '#c23a34', ROT2 = '#93262a', PAP = '#fff6df';
-  const mass = (auf, lieg) => [mix(118, 236, auf), mix(156, 74, lieg), 40];
+  const mass = (auf, lieg) => [118 * (1 + auf), mix(156, 74, lieg), 40];
   P.reg('b09_buch', (c, o) => { const auf = o.auf || 0, li = o.lieg || 0, [w, h] = mass(auf, li), u = Math.cos((o.dreh || 0) * Math.PI / 180), b = w / 2, v = 13 * li, t = h / 2, dick = mix(10, 24, li), r = -b + w * (auf > .02 ? .5 : .09); // Ruecken: bei offenem Buch in der Mitte
     c.scale(.55 + .45 * Math.abs(u), 1);
     if (auf < .02) { // zu: Deckel mit Kopf und Fragezeichen-Wirbel
       shape(c, poly([[-b + 4, t - 4], [b - 4, t - 4], [b - 3, t + dick - 6], [-b + 3, t + dick - 6]]), PAP, { lw: 7, sh: false }); for (let i = 1; i < 3; i++) line(c, [[-b + 8, t - 4 + i * dick / 3], [b - 8, t - 4 + i * dick / 3]], 3, '#d9c69a');
       shape(c, poly([[-b + v, -t], [b - v, -t], [b, t], [-b, t]]), ROT, { lw: 9, shW: 18 }); line(c, [[r + v, -t + 6], [r, t - 6]], 5, ROT2); for (const q of [-.72, .72]) line(c, [[-b + 26, t * q], [b - 14, t * q]], 5, '#ffd27a');
       c.save(); c.translate(8, 0); c.scale(1, mix(1, .5, li)); shape(c, ell(0, -4, 34, 36), PAP, { lw: 6, sh: false }); const p = []; for (let i = 0; i <= 26; i++) p.push([Math.cos(i * .5) * i * .9, -6 + Math.sin(i * .5) * i * .9]); line(c, p, 5, '#3f7fd1'); c.restore(); return; }
-    const k = Math.sin(auf * Math.PI) * 34, L = clamp(auf * 1.02), seite = d => { const e = d * b * (d < 0 ? L : 1), hb = d < 0 ? k : 0; // Einband, Seitenblock, Seite
+    c.translate(b - 118, 0); /* Falz wandert, der linke Deckelrand bleibt unter der Hand */ const k = Math.sin(auf * Math.PI) * 18, seite = d => { const e = d * 118 * (d < 0 ? auf : 1), hb = d < 0 ? k : 0; // Einband, Seitenblock, Seite
       shape(c, poly([[0, -t - 2], [e * .93, -t - 2 - hb], [e * 1.03, t + dick - 6 - hb], [0, t + dick - 2]]), ROT, { lw: 9, shW: 12 });
       shape(c, poly([[0, t - 2], [e * .97, t - 8 - hb], [e * .97, t + dick - 14 - hb], [0, t + dick - 8]]), '#e8d5a6', { lw: 5, sh: false }); for (let i = 1; i < 3; i++) line(c, [[d * 8, t - 2 + i * 6], [e * .93, t - 8 - hb + i * 5]], 2.5, '#bfa872');
       shape(c, q => { q.moveTo(0, -t + 6); q.quadraticCurveTo(e * .4, -t - 12 - hb * .6, e * .88, -t + 2 - hb); q.lineTo(e * .97, t - 8 - hb); q.quadraticCurveTo(e * .45, t - 18 - hb * .5, 0, t - 2); q.closePath(); }, PAP, { lw: 6, shW: 10 });
       if (Math.abs(e) > 40) for (let i = 0; i < 4; i++) { const y = -t + 14 + i * (h - 34) / 4; line(c, [[e * .16, y - 5 - hb * .3], [e * (i % 3 ? .78 : .6), y - 4 - hb * .8]], 3.5, 'rgba(60,50,110,.45)'); } }; seite(1); seite(-1);
-    if (o.f !== undefined && o.f > .01 && o.f < .99) { const a = Math.cos(o.f * Math.PI), hh = Math.sin(o.f * Math.PI) * 58, x = a * b * .92; shape(c, q => { q.moveTo(0, -t + 6); q.quadraticCurveTo(x * .35, -t - 10 - hh * .9, x * .92, -t - hh); q.lineTo(x, t - 10 - hh); q.quadraticCurveTo(x * .4, t - 14 - hh * .8, 0, t - 2); q.closePath(); }, '#fffdf3', { lw: 6, shW: 8 }); } });
+    if (o.f !== undefined && o.f > .01 && o.f < .99) { const a = Math.cos(o.f * Math.PI), hh = Math.sin(o.f * Math.PI) * 58, x = a * 118 * .92; shape(c, q => { q.moveTo(0, -t + 6); q.quadraticCurveTo(x * .35, -t - 10 - hh * .9, x * .92, -t - hh); q.lineTo(x, t - 10 - hh); q.quadraticCurveTo(x * .4, t - 14 - hh * .8, 0, t - 2); q.closePath(); }, '#fffdf3', { lw: 6, shW: 8 }); } });
   const buch = (auf, lieg, f, x = {}) => ({ B: { p: 'b09_buch', auf, lieg, f, M: mass(auf, lieg), wie: 'seite', ...x } });
 
   // ---------- Tischklingel: Ursprung Tischplatte, 400 Einheiten = 1 m. druck 0..1 ----------
   P.reg('b09_klingel', (c, o) => { const d = o.druck || 0, z = o.zitter || 0; c.rotate(z * .035); shape(c, ell(0, -5, 44, 12), '#3b3f55', { lw: 8, shW: 8 }); shape(c, rr(-7, -62 + d * 9, 14, 22, 4), '#8a90a5', { lw: 6, sh: false }); shape(c, ell(0, -64 + d * 10, 13, 7), '#e8ecf4', { lw: 6, sh: false });
     shape(c, q => { q.moveTo(-38, -12); q.bezierCurveTo(-38, -60, 38, -60, 38, -12); q.quadraticCurveTo(0, 0, -38, -12); q.closePath(); }, '#e2b23c', { lw: 8, shW: 18 }); line(c, [[-24, -24], [-14, -38]], 7, 'rgba(255,255,255,.85)'); });
-  const TZ = .742, KL = [.3, .4, TZ], KNOPF = 68 / 400 + .035;
-  const druck = (k, L) => L.reduce((m, t) => { const u = k.t - t; return Math.max(m, u < -.05 || u > .16 ? 0 : u < 0 ? (u + .05) / .05 : 1 - u / .16); }, 0), zitter = (k, L) => L.reduce((m, t) => { const u = k.t - t; return u < 0 || u > .9 ? m : Math.exp(-u * 5) * Math.sin(u * 62); }, 0);
-  const klingel = (k, L) => { const d = druck(k, L); k.prop('b09_klingel', { welt: KL, druck: d, zitter: zitter(k, L), breit: .07, s: 1, tiefe: -.1 });
-    k.draw(c => { for (const t of L) { const u = k.t - t; if (u < 0 || u > .42) continue; const p = k.p3(KL[0], KL[1], TZ + .12), r = p.ppm * (.2 + u * .3); c.save(); c.globalAlpha = 1 - u / .42; c.lineCap = 'round'; for (const a of [-2.5, -2.05, -1.1, -.64]) for (const [w, f] of [[p.ppm * .02, INK], [p.ppm * .011, '#ffe27a']]) { c.lineWidth = w; c.strokeStyle = f; c.beginPath(); c.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); c.lineTo(p.x + Math.cos(a) * r * 1.3, p.y + Math.sin(a) * r * 1.3); c.stroke(); } c.restore(); } }); };
-  // Hand ueber dem Knopf: ruht (hoch), schlaegt auf die Zeiten L
-  const schlag = (L, von = [.42, .3, TZ + .03], hoch = .13) => { const O = h => [KL[0] + .01, KL[1] - .01, TZ + KNOPF + h], W = [[-1, von]]; L.forEach((t, i) => { const a = i ? L[i - 1] : -9; if (t - a > .6) W.push([t - .42, i ? O(.05) : von], [t - .12, O(hoch), 'out']); else W.push([(t + a) / 2, O(.07), 'out']); W.push([t, O(0), 'in'], [t + .07, O(-.022), 'out']); }); W.push([L[L.length - 1] + .4, O(.05)]); return W; };
+  const TZ = .742, KL = [.47, .18, TZ], KNOPF = .18;
+  const druck = (k, L) => L.reduce((m, t) => { const u = k.t - t; return Math.max(m, u < 0 || u > .2 ? 0 : u < .05 ? u / .05 : 1 - (u - .05) / .15); }, 0), zitter = (k, L) => L.reduce((m, t) => { const u = k.t - t; return u < 0 || u > .9 ? m : Math.exp(-u * 5) * Math.sin(u * 62); }, 0);
+  const klingel = (k, L) => k.prop('b09_klingel', { welt: KL, druck: druck(k, L), zitter: zitter(k, L), breit: .07, s: 1, tiefe: -.1 });
+  const klang = (k, L, v = .9) => L.forEach((t, i) => { k.sfx('ding', t, v - .08 * i); k.sfx('tick', t, .25); });
+  // kurze Klangstriche dicht am Knopf, vor der Figur aufgerufen
+  const striche = (k, L) => k.draw(c => { for (const t of L) { const u = k.t - t; if (u < 0 || u > .26) continue; const p = k.p3(KL[0], KL[1], TZ + .13), r = p.ppm * (.13 + u * .2), l = p.ppm * .045; c.save(); c.globalAlpha = clamp((.26 - u) / .1); c.lineCap = 'round'; for (const a of [-2.75, -2.3, -.84, -.39]) for (const [w, f] of [[.024, INK], [.014, '#ffd21f']]) { c.lineWidth = p.ppm * w; c.strokeStyle = f; c.beginPath(); c.moveTo(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r); c.lineTo(p.x + Math.cos(a) * (r + l), p.y + Math.sin(a) * (r + l)); c.stroke(); } c.restore(); } });
+  // Hand schwebt zitternd ueber dem Knopf und schlaegt auf die Zeiten L zu
+  const DRUECK = [.1, .5, 'platte', 0, 'front', undefined, .1], schlag = (L, x, dz, hoch = .14, ruh = .09) => { const V = globalThis.V9 || { x, dz }, O = (h, q = 0) => [KL[0] + q, KL[1], TZ + KNOPF + h + V.dz], W = [[-1, O(ruh, .03)]]; for (let t = 0; t < L[0] - .36; t += .14) W.push([t, O(ruh + .008 * Math.sin(t * 40), .03 + .012 * Math.cos(t * 31))]); L.forEach((t, i) => { const a = i ? L[i - 1] : t - .5, d = t - a; W.push([t - Math.min(.13, d * .5), O(i ? hoch * .7 : hoch, .02), 'out'], [t, O(0), 'in'], [t + .05, O(-.02), 'out'], [t + .09, O(-.02)]); }); W.push([L[L.length - 1] + .4, O(ruh, .02)]); return { x: V.x, welt: W }; };
 
   // ---------- Wanduhr ----------
   P.reg('b09_uhr', (c, o) => { shape(c, ell(0, 0, 74), '#e07a3a', { shW: 20 }); shape(c, ell(0, 0, 60), '#fff6df', { lw: 6, shW: 10 }); for (let i = 0; i < 12; i++) { const a = i / 6 * Math.PI; line(c, [[Math.sin(a) * 46, -Math.cos(a) * 46], [Math.sin(a) * 53, -Math.cos(a) * 53]], 5); }
@@ -49,26 +51,26 @@ module.exports = (S, X) => {
 
   // ---------- Kinder auf dem Bett ----------
   const du = (k, o = {}) => A(k, 'du', [DUX, BY, 0], { legs: 'sit', seat: sitz('du', BZ), dangle: true, swing: .25, tiefe: -.02, schatten: .5, arms: 'stuetzen', ...o });
-  const jules = (k, o = {}) => A(k, 'jule', [JUX, BY, 0], { legs: 'sit', seat: sitz('jule', BZ), dangle: true, swing: .2, tiefe: -.02, schatten: .5, arms: 'paket_schoss', hold: buch(1, 1), ...o });
+  const jules = (k, o = {}) => A(k, 'jule', [JUX, BY, 0], { legs: 'sit', seat: sitz('jule', BZ), dangle: true, swing: .2, tiefe: -.02, schatten: .5, arms: 'paket_schoss', hold: buch(1, 1, undefined, { y: -14 }), ...o });
   // DU haelt die Hand als Sichtschutz neben den Kopf, das Bild haengt viel hoeher
   const SCHIRM = { L: [.2, .8, 'flach'], R: [.5, -.8, 'flach', 0, 'front'] };
 
   // ===== Z1 =====
   // 0 Weiss vom Blitz, dann Juni. Jule kommt mit dem Buch aus dem Flur, ueber DU haengt das Zeugnis
-  S(1, KZ, fk('tot'), k => { k.trans('white', .5); k.weg([0, .85, 'lin']); k.hand(4); k.mood('neugierig'); k.sfx('schritte_holz', 0, .5, { dauer: 1.9 }); k.sfx('r_garten', 0, .2, { dauer: k.d });
+  S(1, KZ, fk('tot'), k => { k.trans('white', .5); k.weg([0, .85, 'lin']); k.hand(4); k.sfx('schritte_holz', 0, .5, { dauer: 1.9 }); k.sfx('r_garten', 0, .2, { dauer: k.d });
     const j = A(k, 'jule', [[0, [.5, 2.75, 0]], [.75, [.36, 1.75, 0], 'lin'], [2.1, [-.55, .95, 0], 'lin']], { blick: [[0, -100], [.55, -110], [.95, -150]], legs: 'walk', arms: 'paket_tragen', hold: buch(0, 0), emo: [[0, 'happy'], [1.2, 'curious']], look: [[0, 0, 0], [1.1, -.5, -.6]] });
     const d = du(k, { blick: [[0, -70], [.8, -40]], emo: [[0, 'smile'], [1.3, 'awkward']], look: [[0, .2, .1], [.7, .8, -.1]] }); H.denk(k, d, { p: 'denkzeugnis', breit: [[0, .26], [1.2, .26], [1.9, .3]], hoch: .16, hell: .3 }); });
   // 1 Jule liest das Zeugnis wie eine Speisekarte. DU haelt die Hand davor, es waechst darueber hinaus
   S([1, 'willst'], KZ, fk('du'), k => { const g = k.w('Geheimnis'); k.weg([0, .8, 'lin']); k.hand(3.5); k.schaerfe(2.6, 3); staub(k, -2.6, -.6); k.sfx('stoff', .35, .5); k.sfx('wusch_sanft', g - .2, .35);
-    const d = du(k, { blick: [[0, -50], [.5, -62]], emo: [[0, 'awkward'], [g, 'worried']], look: [[0, .8, -.1], [g + .1, .1, .1], [g + .7, .7, 0]], arms: [[0, 'stuetzen'], [.35, SCHIRM]], greif: { R: { welt: [[.4, [DUX + .42, BY, 1.7]], [1.0, [DUX + .42, BY, 1.86]], [g + .2, [DUX + .42, BY, 1.86]], [g + .5, [DUX + .38, BY, 1.96]]], k: [[.35, 0], [.85, 1]] } }, squash: [[g - .1, 0], [g + .15, .04], [g + .5, .02]] });
+    const d = du(k, { blick: [[0, -50], [.5, -62]], emo: [[0, 'awkward'], [g, 'worried']], look: [[0, .8, -.1], [g + .1, .1, .1], [g + .7, .7, 0]], arms: [[0, 'stuetzen'], [.35, SCHIRM]], greif: { R: { welt: [[.4, [DUX + .5, BY, 1.4]], [.9, [DUX + .48, BY, 1.6]], [g + .2, [DUX + .48, BY, 1.6]], [g + .5, [DUX + .5, BY, 1.66]]], k: [[.35, 0], [.75, 1]] } }, squash: [[g - .1, 0], [g + .15, .04], [g + .5, .02]] });
     H.denk(k, d, { p: 'denkzeugnis', breit: [[0, .27], [.7, .27], [1.2, .31], [g, .31], [g + .5, .4, 'out']], hoch: .15, hell: .35 });
     A(k, 'jule', [-1.08, 1.2, 0], { blick: [[0, -140], [.4, -152]], kopf: -14, legs: 'stand', arms: 'paket_tragen', hold: buch(0, 0), lean: [[0, 0], [.8, -5]], look: [[0, -.5, -1], [.55, -.7, -.9], [1.0, -.45, -.8], [1.5, -.7, -.7], [g + .3, -.6, -.2]], emo: [[0, 'curious'], [g + .1, 'smile']], tilt: [[0, 0], [.8, -6], [g + .5, 3]] }); });
   // 2 Jule laesst sich aufs Bett fallen, DU wippt mit, das Buch geht auf
-  S([1, 'Deine'], KZ, fk('bett'), k => { const f = .62, l = f + .42, b = k.w('Buch') - .05, n = k.l(2), W = [[0, [JUX, 1.02, 0]], [f, [JUX, 1.12, 0]], [l, [JUX, BY, 0]], [l + .12, [JUX, BY, -.05], 'out'], [l + .32, [JUX, BY, .02]], [l + .55, [JUX, BY, 0]]]; k.weg([0, .7, 'lin']); k.hand(3.5); k.schaerfe(3, 3); staub(k, -2.6, -.6);
-    k.sfx('stoff', l - .05, .8); k.sfx('landung', l, .3); k.sfx('karton', b, .35); k.sfx('papier', b + .3, .7); k.sfx('papier', n + .55, .7); k.sfx('papier', n + .95, .6);
-    const w = [[0, [DUX, BY, 0]], [l, [DUX, BY, 0]], [l + .14, [DUX, BY, .07], 'out'], [l + .32, [DUX, BY, -.02]], [l + .5, [DUX, BY, .01]], [l + .65, [DUX, BY, 0]]], auf = k.kf([[b, 0], [b + .5, 1]]), li = k.kf([[f + .1, 0], [l + .25, 1]]), z = [n + .5, n + .9].map(t => (k.t - t) / .36).find(u => u > 0 && u < 1);
+  S([1, 'Deine'], KZ, fk('bett'), k => { const f = .56, l = f + .38, b = k.w('Buch') - .05, n = k.l(2), W = [[0, [JUX, 1.02, 0]], [f, [JUX, 1.04, 0]], [f + .2, [JUX, 1.18, .24], 'out'], [l, [JUX, BY, 0], 'in'], [l + .1, [JUX, BY, -.07], 'out'], [l + .3, [JUX, BY, .02]], [l + .5, [JUX, BY, 0]]]; k.weg([0, .7, 'lin']); k.hand(3.5); k.schaerfe(3, 3); staub(k, -2.6, -.6);
+    k.sfx('stoff', .4, .3); k.sfx('stoff', l, .8); k.sfx('landung', l, .3); k.sfx('karton', b, .35); k.sfx('papier', b + .3, .7);
+    const w = [[0, [DUX, BY, 0]], [l, [DUX, BY, 0]], [l + .14, [DUX, BY, .07], 'out'], [l + .32, [DUX, BY, -.02]], [l + .5, [DUX, BY, .01]], [l + .65, [DUX, BY, 0]]], auf = k.kf([[b, 0], [b + .5, 1]]), li = k.kf([[f + .1, 0], [l + .25, 1]]);
     const d = du(k, { welt: w, blick: [[0, -48], [b, -48]], emo: [[0, 'awkward'], [l, 'surprised'], [b + .2, 'curious'], [n + 1, 'think']], look: [[0, .8, -.2], [b, .8, .7]], pitch: [[b, 0], [b + .4, .4]] }); H.denk(k, d, { p: 'denkzeugnis', breit: [[0, .38], [l, .38], [l + .6, .27]], hoch: .15, hell: .3 });
-    jules(k, { welt: W, blick: [[0, -60], [f, -96], [n, -98]], kopf: [[0, 0], [n - .2, 0], [n + .2, -26]], legs: [[0, 'stand'], [f, 'sit']], arms: [[0, 'paket_tragen'], [f + .15, 'paket_schoss']], hold: buch(auf, li, z), lean: [[0, 0], [.35, 5], [f + .2, -6], [l + .3, 0]], emo: [[0, 'smile'], [l + .2, 'happy'], [n, 'smug'], [n + 1, 'curious']], look: [[0, -.3, 0], [b - .2, 0, .9], [n, -.8, 0], [n + .7, 0, .9]], pitch: [[b - .2, 0], [b + .1, .7], [n - .1, .6], [n + .15, 0], [n + .8, .7]] }); });
+    jules(k, { welt: W, blick: [[0, -60], [f, -96], [n, -98]], kopf: [[0, 0], [n - .2, 0], [n + .2, -26]], crouch: [[.2, 0], [.44, .55], [f + .06, 0]], legs: [[0, 'stand'], [f, 'jump'], [l - .12, 'sit']], arms: [[0, 'paket_tragen'], [f + .15, 'paket_schoss']], hold: buch(auf, li, undefined, { y: -14 * li }), lean: [[0, 0], [.42, 7], [f + .2, -5], [l + .1, 4], [l + .4, 0]], emo: [[0, 'smile'], [l + .2, 'happy'], [n, 'smug'], [n + 1, 'curious']], look: [[0, -.3, 0], [b - .2, 0, .9], [n, -.8, 0], [n + .7, 0, .9]], pitch: [[b - .2, 0], [b + .1, .7], [n - .1, .6], [n + .15, 0], [n + .8, .7]] }); });
 
   // ===== Z2 =====
   // Buch von oben: Seiten fliegen um, Jules Hand fuehrt sie, das Foto kommt
@@ -97,27 +99,27 @@ module.exports = (S, X) => {
   // 4 Versuchsraum: Mann im Strickpullover, Versuchsleiter mit Klemmbrett, Uhr laeuft
   S([2, 'Da'], LA, fl('tot'), k => { const f = k.w('fünf'); k.trans('dissolve', .35); k.weg([0, .9, 'lin']); k.hand(3); k.sfx('r_uhr', 0, .45, { dauer: k.d }); k.sfx('stift', .9, .3); staub(k, -1.6, 1.8); uhr(k, 8);
     leiter(k, { blick: [[0, -150], [f + .2, -150], [f + .8, -118]], arms: [[0, { L: [.5, .2, 'open', 0, 'front'], R: [-.1, .55, 'flach', 0, 'front'] }], [f + .4, 'unterschreiben']], look: [[0, -.6, .1], [f + .5, 0, 1]], pitch: [[f + .3, 0], [f + .8, .8]] });
-    proband(k, 'm8', MANN, { emo: [[0, 'smile'], [f + .4, 'determined']], look: [[0, .7, -.1], [f + .3, 0, 0]], kopf: [[0, 22], [f + .2, 22], [f + .7, 0]], arms: { L: [.05, .62, 'flach', 0, 'front'], R: [.05, .62, 'flach', 0, 'front'] }, greif: { L: [-.14, .36, TZ + .03], R: [.12, .36, TZ + .03] }, squash: [[f + .4, 0], [f + .7, -.03], [f + 1, 0]] }); klingel(k, [-9]); });
+    proband(k, 'm8', MANN, { emo: [[0, 'smile'], [f + .4, 'determined']], look: [[0, .7, -.1], [f + .3, 0, 0]], kopf: [[0, 22], [f + .2, 22], [f + .7, 0]], arms: { L: [.05, .62, 'fist', 0, 'front'], R: [.05, .62, 'fist', 0, 'front'] }, greif: { L: [-.26, .34, TZ + .05], R: [.14, .34, TZ + .05] }, squash: [[f + .4, 0], [f + .7, -.03], [f + 1, 0]] }); klingel(k, [-9]); });
   // 5 Er kneift die Augen zu und denkt an alles andere. Der Baer geht trotzdem auf
   S([2, 'nicht'], LA, fl('mann'), k => { const e = k.w('Eisbären'); k.weg([0, .8, 'lin']); k.hand(3.5); k.schaerfe(3.4, 3); k.sfx('r_uhr', 0, .4, { dauer: k.d }); k.sfx('stoehnen', .15, .35); k.sfx('plopp', e, .8); uhr(k, 11); leiter(k);
     const m = proband(k, 'm8', MANN, { emo: [[0, 'determined'], [.35, 'strain']], tilt: [[0, 0], [.5, -4], [1.0, 4], [1.6, -3]], lean: [[0, 0], [.5, 3], [1.2, -2]], squash: [[.2, 0], [.6, .05], [e, .06], [e + .15, 0]], arms: { L: [.05, .62, 'fist', 0, 'front'], R: [.05, .62, 'fist', 0, 'front'] }, greif: { L: [-.26, .34, TZ + .05], R: [.14, .34, TZ + .05] } });
     k.fx('sweatfly', { x: m.head[0], y: m.head[1] - m.r * .5, s: m.s }); H.denk(k, m, { p: 'denkbaer', breit: .3, hoch: .08, hell: .45, an: [[e, 0], [e + .28, 1.1, 'out'], [e + .45, 1]] }); klingel(k, [-9]); });
   // 6 Hand und Klingel
-  S([2, 'Wenn'], LA, fl('klingel'), k => { const r = k.w('klingeln') + .06, L = [r, r + .5]; k.weg([0, .9, 'lin']); k.hand(3); k.schaerfe(1.8, 5); k.sfx('r_uhr', 0, .4, { dauer: k.d }); L.forEach((t, i) => k.sfx('klingel', t, .9 - .2 * i)); k.shake(r, .16, 4);
-    proband(k, 'm8', MANN, { emo: 'annoyed', arms: { L: [.05, .62, 'fist', 0, 'front'], R: [.1, .5, 'flach', 0, 'front'] }, greif: { L: [-.26, .34, TZ + .05], R: { welt: schlag(L) } }, lean: [[r - .4, 0], [r, 4], [r + .4, 1]] }); klingel(k, L); });
+  S([2, 'Wenn'], LA, fl('klingel'), k => { const r = k.w('klingeln') + .06, L = [r, r + .5]; k.weg([0, .9, 'lin']); k.hand(3); k.schaerfe(1.8, 5); k.sfx('r_uhr', 0, .4, { dauer: k.d }); klang(k, L); striche(k, L); k.shake(r, .16, 4);
+    proband(k, 'm8', MANN, { emo: 'annoyed', arms: { L: [.05, .62, 'fist', 0, 'front'], R: globalThis.V9 && globalThis.V9.h ? DRUECK.map(v => v === 'platte' ? globalThis.V9.h : v) : DRUECK }, greif: { L: [-.26, .34, TZ + .05], R: schlag(L, 28, .1, .055, .035) }, lean: [[r - .4, 0], [r, 4], [r + .4, 1]] }); klingel(k, L); });
 
   // ===== Z3 =====
   // 7, 8 Es klingelt und klingelt: gleiche Einstellung, andere Leute, der Leiter schreibt nur
-  S(3, LA, fl('mann'), k => { const L = [k.w('klingelte') + .1, k.w('mehr') + .05]; k.weg([.35, .7, 'lin']); k.hand(3.5); k.schaerfe(3.4, 3); L.forEach(t => k.sfx('klingel', t, .85)); uhr(k, 19); leiter(k, { schreiben: [-2, 5] });
-    const m = proband(k, 'm9', FRAU, { emo: [[0, 'strain'], [L[0], 'annoyed'], [L[1] - .1, 'awkward']], look: [[0, 0, 0], [L[1], .5, -.1]], arms: { L: [.05, .62, 'fist', 0, 'front'], R: [.1, .5, 'flach', 0, 'front'] }, greif: { L: [-.26, .34, TZ + .05], R: { welt: schlag(L) } }, lean: [[0, 0], [L[0], 4], [L[1], 5]] }); H.denk(k, m, { p: 'denkbaer', breit: .3, hoch: .08, hell: .45 }); klingel(k, L); });
-  S([3, 'ein'], LA, fl('mann'), k => { const L = [.1, .36, .62]; k.weg([.5, .8, 'lin']); k.hand(3.5); k.schaerfe(3.4, 3); L.forEach(t => k.sfx('klingel', t, .8)); uhr(k, 24); leiter(k, { schreiben: [-3, 4] });
-    const m = proband(k, 'm8', MANN, { emo: 'tired', look: [.2, .2], tilt: 9, squash: .03, arms: { L: [-.3, -.02, 'fist', 0, 'front'], R: [.1, .5, 'flach', 0, 'front'] }, greif: { L: [-.2, .36, TZ + .05], R: { welt: schlag(L, [KL[0], KL[1], TZ + KNOPF + .06]) } } }); k.fx('sweatfly', { x: m.head[0], y: m.head[1] - m.r * .5, s: m.s }); H.denk(k, m, { p: 'denkbaer', breit: .35, hoch: .08, hell: .45 }); klingel(k, L); });
+  S(3, LA, fl('mann'), k => { const L = [k.w('klingelte') + .1, k.w('mehr') + .05]; k.weg([.35, .7, 'lin']); k.hand(3.5); k.schaerfe(3.4, 3); klang(k, L); striche(k, L); uhr(k, 19); leiter(k, { schreiben: [-2, 5] });
+    const m = proband(k, 'm9', FRAU, { emo: [[0, 'strain'], [L[0], 'annoyed'], [L[1] - .1, 'awkward']], look: [[0, 0, 0], [L[1], .5, -.1]], arms: { L: [.05, .62, 'fist', 0, 'front'], R: DRUECK }, greif: { L: [-.26, .34, TZ + .05], R: schlag(L, -14, .045) }, lean: [[0, 0], [L[0], 4], [L[1], 5]] }); H.denk(k, m, { p: 'denkbaer', breit: .3, hoch: .08, hell: .45 }); klingel(k, L); });
+  S([3, 'ein'], LA, fl('mann'), k => { const L = [.1, .36, .62]; k.weg([.5, .8, 'lin']); k.hand(3.5); k.schaerfe(3.4, 3); klang(k, L, .8); striche(k, L); uhr(k, 12); leiter(k, { schreiben: [-3, 4] });
+    const m = proband(k, 'm8', MANN, { emo: 'tired', look: [.2, .2], tilt: 9, squash: .03, arms: { L: [-.3, -.02, 'fist', 0, 'front'], R: DRUECK }, greif: { L: [-.2, .36, TZ + .05], R: schlag(L, -14, .045) } }); k.fx('sweatfly', { x: m.head[0], y: m.head[1] - m.r * .5, s: m.s }); H.denk(k, m, { p: 'denkbaer', breit: .3, hoch: .06, hell: .45 }); klingel(k, L); });
   // 9 Zurueck: Ueber DU steht schon ein kleiner Eisbaer und winkt. DU liest
-  S([3, 'Minute'], KZ, fk('bett'), k => { k.weg([.55, 1, 'lin']); k.hand(3); k.schaerfe(3, 3); staub(k, -2.6, -.6); k.sfx('r_wohnung', 0, .3, { dauer: k.d }); k.sfx('klingel', 0, .18);
+  S([3, 'Minute'], KZ, fk('bett'), k => { k.weg([.55, 1, 'lin']); k.hand(3); k.schaerfe(3, 3); staub(k, -2.6, -.6); k.sfx('r_wohnung', 0, .3, { dauer: k.d }); k.sfx('ding', 0, .15);
     const d = du(k, { blick: -52, emo: 'curious', look: [[0, .8, .8], [.6, .6, .9]], pitch: .5, lean: 3 }); H.denk(k, d, { p: 'denkbaer', breit: .34, hoch: .1, hell: .5 });
     jules(k, { blick: -98, kopf: [[0, 0], [.55, 0], [1.0, -34]], emo: [[0, 'neutral'], [.85, 'surprised']], look: [[0, 0, .9], [.6, -.8, -.9]], pitch: [[0, .7], [.55, .7], [.95, -.35]] }); });
   // 10 Jule nah: vom Baeren zu DU, der Mund bleibt ein Stueck offen
   S([3, 'gewesen'], KZ, fk('nah'), k => { k.weg([0, .8, 'lin']); k.hand(2.5); k.schaerfe(2.6, 4); staub(k, -2.2, -.6); k.sfx('r_wohnung', 0, .3, { dauer: k.d });
     du(k, { blick: -52, emo: 'curious', look: [.6, .9], pitch: .5, lean: 3 });
-    jules(k, { blick: -98, kopf: -34, emo: [[0, 'surprised'], [.75, 'curious']], look: [[0, -.8, -.9], [.6, -.9, .05]], pitch: [[0, -.35], [.6, 0]], laute: [[0, 'zu'], [.4, 'e', .4], [9, 'e', .4]], tilt: [[.6, 0], [1.1, -4]] }); });
+    jules(k, { blick: -98, noblink: 1, kopf: [[0, -34], [.72, -34], [1.05, -42]], emo: [[0, 'surprised'], [.85, 'curious']], look: [[0, -.8, -1], [.56, -.8, -1], [.7, -.95, .15]], pitch: [[0, -.5], [.7, -.5], [1.0, .05]], laute: [[0, 'o', .6], [.8, 'e', .4], [9, 'e', .4]] }); });
 };

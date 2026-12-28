@@ -1,0 +1,1525 @@
+{
+ "total": 553.87,
+ "sfx": [
+  {
+   "name": "ablegen",
+   "t": 67.14,
+   "vol": 0.3,
+   "id": "vierjahre#1"
+  },
+  {
+   "name": "stoff",
+   "t": 66.84,
+   "vol": 0.2,
+   "id": "vierjahre#1"
+  },
+  {
+   "name": "stoff",
+   "t": 68.19999999999999,
+   "vol": 0.25,
+   "id": "vierjahre#2"
+  },
+  {
+   "name": "plopp",
+   "t": 68.9,
+   "vol": 0.6,
+   "id": "vierjahre#2"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 70.1,
+   "vol": 0.3,
+   "id": "vierjahre#2"
+  },
+  {
+   "name": "leuchten",
+   "t": 72.59,
+   "vol": 0.5,
+   "id": "vierjahre#3"
+  },
+  {
+   "name": "boing",
+   "t": 73.41,
+   "vol": 0.4,
+   "id": "vierjahre#3"
+  },
+  {
+   "name": "stoff",
+   "t": 75.18,
+   "vol": 0.4,
+   "id": "vierjahre#4"
+  },
+  {
+   "name": "holz",
+   "t": 75.73,
+   "vol": 0.3,
+   "id": "vierjahre#4"
+  },
+  {
+   "name": "stoff",
+   "t": 77.482,
+   "vol": 0.25,
+   "id": "vierjahre#5"
+  },
+  {
+   "name": "stoff",
+   "t": 81.58,
+   "vol": 0.3,
+   "id": "vierjahre#7"
+  },
+  {
+   "name": "holz",
+   "t": 83.63,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "plopp",
+   "t": 83.75,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "holz",
+   "t": 83.95,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "plopp",
+   "t": 84.13,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "holz",
+   "t": 84.25,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "plopp",
+   "t": 84.48,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "holz",
+   "t": 84.63,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "plopp",
+   "t": 84.78,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "holz",
+   "t": 84.83,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "plopp",
+   "t": 85.03,
+   "vol": 0.26,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "dorf_erschrickt",
+   "t": 83.67999999999999,
+   "vol": 0.3,
+   "id": "vierjahre#8"
+  },
+  {
+   "name": "zisch",
+   "t": 86.74999999999999,
+   "vol": 0.32,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "zisch",
+   "t": 87.11999999999999,
+   "vol": 0.32,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "zisch",
+   "t": 87.44999999999999,
+   "vol": 0.32,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "zisch",
+   "t": 87.75999999999999,
+   "vol": 0.32,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "zisch",
+   "t": 88.08,
+   "vol": 0.32,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "schnueffeln",
+   "t": 86.55,
+   "vol": 0.5,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "schnueffeln",
+   "t": 88.67999999999999,
+   "vol": 0.6,
+   "id": "vierjahre#9"
+  },
+  {
+   "name": "stoff",
+   "t": 95.64000000000001,
+   "vol": 0.5,
+   "id": "regel#1"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 95.52000000000001,
+   "vol": 0.25,
+   "dauer": 14.9,
+   "id": "regel#1"
+  },
+  {
+   "name": "stoff",
+   "t": 97.34,
+   "vol": 0.35,
+   "id": "regel#2"
+  },
+  {
+   "name": "boing",
+   "t": 98.99,
+   "vol": 0.3,
+   "id": "regel#3"
+  },
+  {
+   "name": "leuchten",
+   "t": 100.97,
+   "vol": 0.6,
+   "id": "regel#4"
+  },
+  {
+   "name": "boing",
+   "t": 101.02000000000001,
+   "vol": 0.4,
+   "id": "regel#4"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 100.06,
+   "vol": 0.4,
+   "id": "regel#4"
+  },
+  {
+   "name": "birnen_klirren",
+   "t": 103.04166666666666,
+   "vol": 0.4238992709155044,
+   "id": "regel#5"
+  },
+  {
+   "name": "klack",
+   "t": 103.86458333333333,
+   "vol": 0.4802651404937189,
+   "id": "regel#5"
+  },
+  {
+   "name": "birnen_klirren",
+   "t": 104.42291666666668,
+   "vol": 0.3060986208153197,
+   "id": "regel#5"
+  },
+  {
+   "name": "schritte_flur",
+   "t": 102.7,
+   "vol": 0.3,
+   "id": "regel#5"
+  },
+  {
+   "name": "klack",
+   "t": 104.80000000000004,
+   "vol": 0.22834200980719926,
+   "id": "regel#6"
+  },
+  {
+   "name": "birnen_klirren",
+   "t": 105.03125000000004,
+   "vol": 0.1827538352097723,
+   "id": "regel#6"
+  },
+  {
+   "name": "plopp",
+   "t": 106.9,
+   "vol": 0.9,
+   "id": "regel#7"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 107.89999999999999,
+   "vol": 0.5,
+   "id": "regel#8"
+  },
+  {
+   "name": "stoff",
+   "t": 109.07,
+   "vol": 0.5,
+   "id": "regel#9"
+  },
+  {
+   "name": "schlucken",
+   "t": 109.97,
+   "vol": 0.5,
+   "id": "regel#9"
+  },
+  {
+   "name": "r_garten",
+   "t": 117.62,
+   "vol": 0.35,
+   "dauer": 1.8299999999999983,
+   "id": "aua#1"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 117.62,
+   "vol": 0.55,
+   "dauer": 1.8299999999999983,
+   "id": "aua#1"
+  },
+  {
+   "name": "r_garten",
+   "t": 119.45,
+   "vol": 0.35,
+   "dauer": 1.7399999999999949,
+   "id": "aua#2"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 119.45,
+   "vol": 0.45,
+   "dauer": 1.7399999999999949,
+   "id": "aua#2"
+  },
+  {
+   "name": "r_garten",
+   "t": 121.19,
+   "vol": 0.35,
+   "dauer": 1.4599999999999937,
+   "id": "aua#3"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 121.19,
+   "vol": 0.45,
+   "dauer": 1.4599999999999937,
+   "id": "aua#3"
+  },
+  {
+   "name": "r_garten",
+   "t": 122.64999999999999,
+   "vol": 0.35,
+   "dauer": 2.549999999999997,
+   "id": "aua#4"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 122.64999999999999,
+   "vol": 0.5,
+   "dauer": 1.5900000000000063,
+   "id": "aua#4"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 124.24,
+   "vol": 0.28,
+   "dauer": 0.4,
+   "id": "aua#4"
+  },
+  {
+   "name": "laterne_bong",
+   "t": 124.24,
+   "vol": 1,
+   "id": "aua#4"
+  },
+  {
+   "name": "stoff",
+   "t": 125.03999999999999,
+   "vol": 0.35,
+   "id": "aua#4"
+  },
+  {
+   "name": "r_garten",
+   "t": 125.19999999999999,
+   "vol": 0.35,
+   "dauer": 0.9400000000000119,
+   "id": "aua#5"
+  },
+  {
+   "name": "stoff",
+   "t": 125.35,
+   "vol": 0.5,
+   "id": "aua#5"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 126.14,
+   "vol": 0.28,
+   "dauer": 2.589999999999989,
+   "id": "aua#6"
+  },
+  {
+   "name": "schritte_holz",
+   "t": 126.14,
+   "vol": 0.5,
+   "dauer": 0.48000000000000054,
+   "id": "aua#6"
+  },
+  {
+   "name": "schritte_holz",
+   "t": 126.62,
+   "vol": 0.22,
+   "dauer": 1.25,
+   "id": "aua#6"
+  },
+  {
+   "name": "holz",
+   "t": 126.62,
+   "vol": 1,
+   "id": "aua#6"
+  },
+  {
+   "name": "klopfen_schild",
+   "t": 126.62,
+   "vol": 0.5,
+   "id": "aua#6"
+  },
+  {
+   "name": "stoff",
+   "t": 127.47,
+   "vol": 0.4,
+   "id": "aua#6"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 128.73,
+   "vol": 0.28,
+   "dauer": 2.740000000000009,
+   "id": "aua#7"
+  },
+  {
+   "name": "stoff",
+   "t": 129.42999999999998,
+   "vol": 0.6,
+   "id": "aua#7"
+  },
+  {
+   "name": "diele",
+   "t": 129.54999999999998,
+   "vol": 0.3,
+   "id": "aua#7"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 131.47,
+   "vol": 0.28,
+   "dauer": 1.039999999999992,
+   "id": "aua#8"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 132.51,
+   "vol": 0.28,
+   "dauer": 0.9399999999999977,
+   "id": "aua#9"
+  },
+  {
+   "name": "schuh_gras",
+   "t": 133.10999999999999,
+   "vol": 0.2,
+   "id": "aua#9"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 133.45,
+   "vol": 0.28,
+   "dauer": 1.200000000000017,
+   "id": "aua#10"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 134.65,
+   "vol": 0.28,
+   "dauer": 2.0299999999999727,
+   "id": "aua#11"
+  },
+  {
+   "name": "stoff",
+   "t": 135.15,
+   "vol": 0.5,
+   "id": "aua#11"
+  },
+  {
+   "name": "schritte_holz",
+   "t": 144.35,
+   "vol": 0.5,
+   "dauer": 1.9,
+   "id": "eisbaer#1"
+  },
+  {
+   "name": "r_garten",
+   "t": 144.35,
+   "vol": 0.2,
+   "dauer": 2.0200000000000102,
+   "id": "eisbaer#1"
+  },
+  {
+   "name": "stoff",
+   "t": 146.72,
+   "vol": 0.5,
+   "id": "eisbaer#2"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 147.57000000000002,
+   "vol": 0.35,
+   "id": "eisbaer#2"
+  },
+  {
+   "name": "stoff",
+   "t": 149.29,
+   "vol": 0.3,
+   "id": "eisbaer#3"
+  },
+  {
+   "name": "stoff",
+   "t": 149.82999999999998,
+   "vol": 0.8,
+   "id": "eisbaer#3"
+  },
+  {
+   "name": "landung",
+   "t": 149.82999999999998,
+   "vol": 0.3,
+   "id": "eisbaer#3"
+  },
+  {
+   "name": "karton",
+   "t": 150.16,
+   "vol": 0.35,
+   "id": "eisbaer#3"
+  },
+  {
+   "name": "papier",
+   "t": 150.46,
+   "vol": 0.7,
+   "id": "eisbaer#3"
+  },
+  {
+   "name": "papier",
+   "t": 152.26000000000002,
+   "vol": 0.8,
+   "id": "eisbaer#4"
+  },
+  {
+   "name": "papier",
+   "t": 152.62,
+   "vol": 0.6000000000000001,
+   "id": "eisbaer#4"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 153.07,
+   "vol": 0.5,
+   "id": "eisbaer#4"
+  },
+  {
+   "name": "r_uhr",
+   "t": 154.01,
+   "vol": 0.45,
+   "dauer": 2,
+   "id": "eisbaer#5"
+  },
+  {
+   "name": "stift",
+   "t": 154.91,
+   "vol": 0.3,
+   "id": "eisbaer#5"
+  },
+  {
+   "name": "r_uhr",
+   "t": 156.01,
+   "vol": 0.4,
+   "dauer": 1.8400000000000034,
+   "id": "eisbaer#6"
+  },
+  {
+   "name": "stoehnen",
+   "t": 156.16,
+   "vol": 0.35,
+   "id": "eisbaer#6"
+  },
+  {
+   "name": "plopp",
+   "t": 156.71,
+   "vol": 0.8,
+   "id": "eisbaer#6"
+  },
+  {
+   "name": "r_uhr",
+   "t": 157.85,
+   "vol": 0.4,
+   "dauer": 2.039999999999992,
+   "id": "eisbaer#7"
+  },
+  {
+   "name": "ding",
+   "t": 159.05,
+   "vol": 0.9,
+   "id": "eisbaer#7"
+  },
+  {
+   "name": "tick",
+   "t": 159.05,
+   "vol": 0.25,
+   "id": "eisbaer#7"
+  },
+  {
+   "name": "ding",
+   "t": 159.55,
+   "vol": 0.8200000000000001,
+   "id": "eisbaer#7"
+  },
+  {
+   "name": "tick",
+   "t": 159.55,
+   "vol": 0.25,
+   "id": "eisbaer#7"
+  },
+  {
+   "name": "ding",
+   "t": 160.28,
+   "vol": 0.9,
+   "id": "eisbaer#8"
+  },
+  {
+   "name": "tick",
+   "t": 160.28,
+   "vol": 0.25,
+   "id": "eisbaer#8"
+  },
+  {
+   "name": "ding",
+   "t": 160.67000000000002,
+   "vol": 0.8200000000000001,
+   "id": "eisbaer#8"
+  },
+  {
+   "name": "tick",
+   "t": 160.67000000000002,
+   "vol": 0.25,
+   "id": "eisbaer#8"
+  },
+  {
+   "name": "ding",
+   "t": 161.16,
+   "vol": 0.8,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "tick",
+   "t": 161.16,
+   "vol": 0.25,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "ding",
+   "t": 161.42000000000002,
+   "vol": 0.7200000000000001,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "tick",
+   "t": 161.42000000000002,
+   "vol": 0.25,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "ding",
+   "t": 161.68,
+   "vol": 0.64,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "tick",
+   "t": 161.68,
+   "vol": 0.25,
+   "id": "eisbaer#9"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 161.9,
+   "vol": 0.3,
+   "dauer": 1.7199999999999989,
+   "id": "eisbaer#10"
+  },
+  {
+   "name": "ding",
+   "t": 161.9,
+   "vol": 0.15,
+   "id": "eisbaer#10"
+  },
+  {
+   "name": "r_wohnung",
+   "t": 163.62,
+   "vol": 0.3,
+   "dauer": 1.3899999999999864,
+   "id": "eisbaer#11"
+  },
+  {
+   "name": "plopp",
+   "t": 171.78,
+   "vol": 0.4,
+   "id": "deckel#1"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 171.93,
+   "vol": 0.4,
+   "id": "deckel#1"
+  },
+  {
+   "name": "schritte_holz",
+   "t": 171.17,
+   "vol": 0.3,
+   "id": "deckel#1"
+  },
+  {
+   "name": "topf",
+   "t": 174.52,
+   "vol": 0.7,
+   "id": "deckel#2"
+  },
+  {
+   "name": "stoff",
+   "t": 173.64000000000001,
+   "vol": 0.25,
+   "id": "deckel#2"
+  },
+  {
+   "name": "stoff",
+   "t": 175.02,
+   "vol": 0.6,
+   "id": "deckel#3"
+  },
+  {
+   "name": "leuchten",
+   "t": 175.24,
+   "vol": 0.5,
+   "id": "deckel#3"
+  },
+  {
+   "name": "plopp",
+   "t": 175.3,
+   "vol": 0.4,
+   "id": "deckel#3"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 175.8,
+   "vol": 0.55,
+   "id": "deckel#3"
+  },
+  {
+   "name": "kinder_lachen",
+   "t": 177.14000000000001,
+   "vol": 0.14,
+   "id": "deckel#4"
+  },
+  {
+   "name": "papier",
+   "t": 176.54000000000002,
+   "vol": 0.6,
+   "id": "deckel#4"
+  },
+  {
+   "name": "plopp",
+   "t": 176.70000000000002,
+   "vol": 0.5,
+   "id": "deckel#4"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 176.94,
+   "vol": 0.55,
+   "id": "deckel#4"
+  },
+  {
+   "name": "papier",
+   "t": 177.78,
+   "vol": 0.6,
+   "id": "deckel#5"
+  },
+  {
+   "name": "wusch_sanft",
+   "t": 177.95999999999998,
+   "vol": 0.6,
+   "id": "deckel#5"
+  },
+  {
+   "name": "kinder_lachen",
+   "t": 178.70999999999998,
+   "vol": 0.14,
+   "id": "deckel#5"
+  },
+  {
+   "name": "stoff",
+   "t": 178.56,
+   "vol": 0.4,
+   "id": "deckel#5"
+  },
+  {
+   "name": "landung",
+   "t": 178.89999999999998,
+   "vol": 0.4,
+   "id": "deckel#5"
+  },
+  {
+   "name": "stoff",
+   "t": 180.13,
+   "vol": 0.6,
+   "id": "deckel#6"
+  },
+  {
+   "name": "schritte_flur",
+   "t": 179.51,
+   "vol": 0.35,
+   "id": "deckel#6"
+  },
+  {
+   "name": "klinke",
+   "t": 179.53,
+   "vol": 0.8,
+   "id": "deckel#6"
+  },
+  {
+   "name": "tuer_auf",
+   "t": 179.75,
+   "vol": 0.8,
+   "id": "deckel#6"
+  },
+  {
+   "name": "stoff",
+   "t": 183.01,
+   "vol": 0.4,
+   "id": "deckel#8"
+  },
+  {
+   "name": "r_strasse",
+   "t": 209.67,
+   "vol": 0.35,
+   "dauer": 2.730000000000018,
+   "id": "kopfkino#1"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 209.72,
+   "vol": 0.25,
+   "id": "kopfkino#1"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 210.11999999999998,
+   "vol": 0.25,
+   "id": "kopfkino#1"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 210.57,
+   "vol": 0.25,
+   "id": "kopfkino#1"
+  },
+  {
+   "name": "klasse_erschrickt",
+   "t": 210.82,
+   "vol": 0.25,
+   "id": "kopfkino#1"
+  },
+  {
+   "name": "r_garten",
+   "t": 212.4,
+   "vol": 0.4,
+   "dauer": 2.079999999999984,
+   "id": "kopfkino#2"
+  },
+  {
+   "name": "r_garten",
+   "t": 214.48,
+   "vol": 0.35,
+   "dauer": 3.433000000000021,
+   "id": "kopfkino#3"
+  },
+  {
+   "name": "stoff",
+   "t": 216.48000000000002,
+   "vol": 0.4,
+   "id": "kopfkino#3"
+  },
+  {
+   "name": "knack",
+   "t": 215.38,
+   "vol": 0.15,
+   "id": "kopfkino#3"
+  },
+  {
+   "name": "plopp",
+   "t": 218.073,
+   "vol": 0.5,
+   "id": "kopfkino#4"
+  },
+  {
+   "name": "leuchten",
+   "t": 218.413,
+   "vol": 0.6,
+   "id": "kopfkino#4"
+  },
+  {
+   "name": "dorf_lacht",
+   "t": 218.78300000000002,
+   "vol": 0.4,
+   "id": "kopfkino#4"
+  },
+  {
+   "name": "r_menge",
+   "t": 219.4,
+   "vol": 0.4,
+   "dauer": 1.5900000000000034,
+   "id": "kopfkino#5"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 219.5,
+   "vol": 0.3,
+   "id": "kopfkino#5"
+  },
+  {
+   "name": "r_menge",
+   "t": 220.99,
+   "vol": 0.3,
+   "dauer": 2.219999999999999,
+   "id": "kopfkino#6"
+  },
+  {
+   "name": "ding",
+   "t": 222.63120050544373,
+   "vol": 0.25,
+   "id": "kopfkino#6"
+  },
+  {
+   "name": "klack",
+   "t": 222.63120050544373,
+   "vol": 0.5,
+   "id": "kopfkino#6"
+  },
+  {
+   "name": "r_bus",
+   "t": 223.21,
+   "vol": 0.5,
+   "dauer": 1.05,
+   "id": "kopfkino#7"
+  },
+  {
+   "name": "luftbremse",
+   "t": 224.01000000000002,
+   "vol": 0.6,
+   "id": "kopfkino#7"
+  },
+  {
+   "name": "bus_tuer",
+   "t": 224.18,
+   "vol": 0.6,
+   "id": "kopfkino#7"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 224.81,
+   "vol": 0.4,
+   "id": "kopfkino#7"
+  },
+  {
+   "name": "r_menge",
+   "t": 223.21,
+   "vol": 0.3,
+   "dauer": 2.099999999999966,
+   "id": "kopfkino#7"
+  },
+  {
+   "name": "r_menge",
+   "t": 225.30999999999997,
+   "vol": 0.3,
+   "dauer": 1.660000000000025,
+   "id": "kopfkino#8"
+  },
+  {
+   "name": "stoff",
+   "t": 225.45999999999998,
+   "vol": 0.3,
+   "id": "kopfkino#8"
+  },
+  {
+   "name": "klack",
+   "t": 226.71942479592954,
+   "vol": 0.4,
+   "id": "kopfkino#8"
+  },
+  {
+   "name": "r_garten",
+   "t": 226.97,
+   "vol": 0.3,
+   "dauer": 1.009999999999991,
+   "id": "kopfkino#9"
+  },
+  {
+   "name": "leuchten",
+   "t": 485.49,
+   "vol": 0.25,
+   "id": "einernicht#1"
+  },
+  {
+   "name": "dorf_erschrickt",
+   "t": 487.42,
+   "vol": 0.35,
+   "id": "einernicht#2"
+  },
+  {
+   "name": "holz",
+   "t": 487.62,
+   "vol": 0.3,
+   "id": "einernicht#2"
+  },
+  {
+   "name": "holz",
+   "t": 488.42,
+   "vol": 0.25,
+   "id": "einernicht#2"
+  },
+  {
+   "name": "stoff",
+   "t": 491.87,
+   "vol": 0.35,
+   "id": "einernicht#4"
+  },
+  {
+   "name": "stoff",
+   "t": 493.08,
+   "vol": 0.5,
+   "id": "einernicht#4"
+  },
+  {
+   "name": "stoff",
+   "t": 494.24,
+   "vol": 0.3,
+   "id": "einernicht#5"
+  },
+  {
+   "name": "schnueffeln",
+   "t": 494.84,
+   "vol": 0.5,
+   "id": "einernicht#5"
+  },
+  {
+   "name": "schritte_gras",
+   "t": 495.99,
+   "vol": 0.45,
+   "dist": 2,
+   "id": "einernicht#5"
+  },
+  {
+   "name": "stoff",
+   "t": 496.77,
+   "vol": 0.45,
+   "id": "einernicht#6"
+  },
+  {
+   "name": "schuh_gras",
+   "t": 497.02,
+   "vol": 0.4,
+   "id": "einernicht#6"
+  },
+  {
+   "name": "schnueffeln",
+   "t": 498.32,
+   "vol": 0.4,
+   "id": "einernicht#6"
+  },
+  {
+   "name": "stoff",
+   "t": 499.15999999999997,
+   "vol": 0.3,
+   "id": "einernicht#7"
+  },
+  {
+   "name": "klatsch",
+   "t": 500.25,
+   "vol": 0.3,
+   "id": "einernicht#7"
+  },
+  {
+   "name": "stoff",
+   "t": 500.40000000000003,
+   "vol": 0.3,
+   "id": "einernicht#7"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 501.58,
+   "vol": 0.5,
+   "dist": 6,
+   "id": "einernicht#8"
+  },
+  {
+   "name": "kinder_lachen",
+   "t": 501.78,
+   "vol": 0.5,
+   "id": "einernicht#8"
+  },
+  {
+   "name": "r_strasse",
+   "t": 501.58,
+   "vol": 0.12,
+   "dauer": 2.2099999999999795,
+   "id": "einernicht#8"
+  },
+  {
+   "name": "schritte_stein",
+   "t": 503.78999999999996,
+   "vol": 0.45,
+   "dist": 1.2,
+   "id": "einernicht#9"
+  },
+  {
+   "name": "laterne_bong",
+   "t": 505.01,
+   "vol": 0.8,
+   "id": "einernicht#9"
+  },
+  {
+   "name": "stoff",
+   "t": 505.81,
+   "vol": 0.35,
+   "id": "einernicht#9"
+  },
+  {
+   "name": "r_strasse",
+   "t": 503.78999999999996,
+   "vol": 0.12,
+   "dauer": 2.5500000000000114,
+   "id": "einernicht#9"
+  }
+ ],
+ "mood": [],
+ "freeze": [],
+ "shots": [
+  [
+   "vierjahre#1",
+   66.14,
+   1.76,
+   "garten_a"
+  ],
+  [
+   "vierjahre#2",
+   67.9,
+   3.45,
+   "garten_a"
+  ],
+  [
+   "vierjahre#3",
+   71.35,
+   3.38,
+   "garten_a"
+  ],
+  [
+   "vierjahre#4",
+   74.73,
+   2.19,
+   "garten_a"
+  ],
+  [
+   "vierjahre#5",
+   76.92,
+   2.88,
+   "garten_a"
+  ],
+  [
+   "vierjahre#6",
+   79.8,
+   1.78,
+   "garten_a"
+  ],
+  [
+   "vierjahre#7",
+   81.58,
+   1.75,
+   "garten_a"
+  ],
+  [
+   "vierjahre#8",
+   83.33,
+   3.07,
+   "garten_a"
+  ],
+  [
+   "vierjahre#9",
+   86.4,
+   3.22,
+   "garten_a"
+  ],
+  [
+   "regel#1",
+   95.52,
+   1.33,
+   "kueche_a"
+  ],
+  [
+   "regel#2",
+   96.85,
+   1.75,
+   "kueche_a"
+  ],
+  [
+   "regel#3",
+   98.6,
+   1.2,
+   "kueche_a"
+  ],
+  [
+   "regel#4",
+   99.8,
+   2.74,
+   "kueche_a"
+  ],
+  [
+   "regel#5",
+   102.54,
+   2.09,
+   "kueche_a"
+  ],
+  [
+   "regel#6",
+   104.63,
+   1.68,
+   "kueche_a"
+  ],
+  [
+   "regel#7",
+   106.31,
+   1.59,
+   "kueche_a"
+  ],
+  [
+   "regel#8",
+   107.9,
+   1.12,
+   "kueche_a"
+  ],
+  [
+   "regel#9",
+   109.02,
+   1.44,
+   "kueche_a"
+  ],
+  [
+   "aua#1",
+   117.62,
+   1.83,
+   "strasse_a"
+  ],
+  [
+   "aua#2",
+   119.45,
+   1.74,
+   "strasse_a"
+  ],
+  [
+   "aua#3",
+   121.19,
+   1.46,
+   "strasse_a"
+  ],
+  [
+   "aua#4",
+   122.65,
+   2.55,
+   "strasse_a"
+  ],
+  [
+   "aua#5",
+   125.2,
+   0.94,
+   "strasse_a"
+  ],
+  [
+   "aua#6",
+   126.14,
+   2.59,
+   "kinderzimmer_a"
+  ],
+  [
+   "aua#7",
+   128.73,
+   2.74,
+   "kinderzimmer_a"
+  ],
+  [
+   "aua#8",
+   131.47,
+   1.04,
+   "kinderzimmer_a"
+  ],
+  [
+   "aua#9",
+   132.51,
+   0.94,
+   "kinderzimmer_a"
+  ],
+  [
+   "aua#10",
+   133.45,
+   1.2,
+   "kinderzimmer_a"
+  ],
+  [
+   "aua#11",
+   134.65,
+   2.03,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#1",
+   144.35,
+   2.02,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#2",
+   146.37,
+   2.52,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#3",
+   148.89,
+   3.35,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#4",
+   152.24,
+   1.77,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#5",
+   154.01,
+   2,
+   "e12b_labor_a"
+  ],
+  [
+   "eisbaer#6",
+   156.01,
+   1.84,
+   "e12b_labor_a"
+  ],
+  [
+   "eisbaer#7",
+   157.85,
+   2.04,
+   "e12b_labor_a"
+  ],
+  [
+   "eisbaer#8",
+   159.89,
+   1.17,
+   "e12b_labor_a"
+  ],
+  [
+   "eisbaer#9",
+   161.06,
+   0.84,
+   "e12b_labor_a"
+  ],
+  [
+   "eisbaer#10",
+   161.9,
+   1.72,
+   "kinderzimmer_a"
+  ],
+  [
+   "eisbaer#11",
+   163.62,
+   1.39,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#1",
+   171.17,
+   2.17,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#2",
+   173.34,
+   1.66,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#3",
+   175,
+   1.52,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#4",
+   176.52,
+   1.24,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#5",
+   177.76,
+   1.75,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#6",
+   179.51,
+   1.2,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#7",
+   180.71,
+   1.13,
+   "kinderzimmer_a"
+  ],
+  [
+   "deckel#8",
+   181.84,
+   1.88,
+   "kinderzimmer_a"
+  ],
+  [
+   "kopfkino#1",
+   209.67,
+   2.73,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#2",
+   212.4,
+   2.08,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#3",
+   214.48,
+   3.43,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#4",
+   217.91,
+   1.49,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#5",
+   219.4,
+   1.59,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#6",
+   220.99,
+   2.22,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#7",
+   223.21,
+   2.1,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#8",
+   225.31,
+   1.66,
+   "strasse_a"
+  ],
+  [
+   "kopfkino#9",
+   226.97,
+   1.01,
+   "strasse_a"
+  ],
+  [
+   "einernicht#1",
+   485.49,
+   1.83,
+   "garten_a"
+  ],
+  [
+   "einernicht#2",
+   487.32,
+   2.86,
+   "garten_a"
+  ],
+  [
+   "einernicht#3",
+   490.18,
+   1.28,
+   "garten_a"
+  ],
+  [
+   "einernicht#4",
+   491.46,
+   2.68,
+   "garten_a"
+  ],
+  [
+   "einernicht#5",
+   494.14,
+   2.48,
+   "garten_a"
+  ],
+  [
+   "einernicht#6",
+   496.62,
+   2.44,
+   "garten_a"
+  ],
+  [
+   "einernicht#7",
+   499.06,
+   2.52,
+   "garten_a"
+  ],
+  [
+   "einernicht#8",
+   501.58,
+   2.21,
+   "strasse_a"
+  ],
+  [
+   "einernicht#9",
+   503.79,
+   2.55,
+   "strasse_a"
+  ]
+ ]
+}

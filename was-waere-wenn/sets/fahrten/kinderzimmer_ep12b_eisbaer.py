@@ -19,6 +19,6 @@ if ANSICHT == 'a' and any(_w.startswith('b09') for _w in sys.argv[sys.argv.index
         fahrt('kinderzimmer', id, [dict(pos=a[0], ziel=a[1], linse=a[2]) for a in S], **{'flicken': 3 if _F9 else 0, 'samples': 6 if _F9 else 3, **k})
     Z9('b09_tot', ((.35, -2.45, 1.5), (-.75, 1.7, 1.12), 26), ((-.1, -2.2, 1.45), (-.85, 1.7, 1.14), 26))       # Bett und offene Tuer
     Z9('b09_du', ((-.5, -1.2, 1.5), (-1.68, 1.3, 1.56), 29), ((-.75, -1.0, 1.5), (-1.7, 1.3, 1.58), 29))         # DU sitzt, Jule liest mit
-    Z9('b09_bett', ((-1.0, -1.75, 1.6), (-1.55, 1.4, 1.68), 28), ((-1.3, -1.6, 1.6), (-1.6, 1.4, 1.71), 28))    # beide auf dem Bett, oben Platz fuer den Baeren
-    Z9('b09_nah', ((-1.5, -.6, 1.42), (-1.22, 1.4, 1.4), 38), ((-1.4, -.45, 1.42), (-1.2, 1.4, 1.4), 38))      # Jule nah, DU angeschnitten
+    Z9('b09_bett', ((-1.0, -2.2, 1.6), (-1.55, 1.4, 1.5), 28), ((-1.3, -2.05, 1.6), (-1.6, 1.4, 1.52), 28))    # beide auf dem Bett, oben Platz fuer den Baeren
+    Z9('b09_nah', ((-1.75, -1.05, 1.42), (-1.55, 1.4, 1.34), 39), ((-1.68, -.95, 1.42), (-1.54, 1.4, 1.34), 39))    # beide Gesichter nah, DUs Haar oben angeschnitten
     Z9('b09_schoss', ((-1.5, 1.95, 1.75), (-1.45, .6, .1), 28), ((-1.42, 1.9, 1.7), (-1.4, .6, .1), 28))          # Blick nach unten auf den Boden, davor das Buch
