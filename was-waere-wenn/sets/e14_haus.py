@@ -468,6 +468,8 @@ leafify(FERN, .19, 1.7)
 # ---------- Strassenmoebel ----------
 LATERNEN = ((-9.7, 3.8), (13.0, 3.75), (-21, 3.8), (26, 3.8), (3.4, -3.75), (-13, -3.75), (19, -3.75))
 for x, y in LATERNEN:
+    if x == 13.0 and 'b6_alt_s' in sys.argv:       # 06: dort steht der gemalte Altkleidercontainer, die Laterne steckte darin
+        continue
     lamp_post(x, y, 4.2, on=LAMPE)
 for x in (13.6, 14.2):
     tonne(x, 4.62, '#3f7fd1' if x < 14 else '#7a5a42', random.uniform(-6, 6))
