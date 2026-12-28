@@ -54,11 +54,36 @@ elif ANSICHT == 'd':
 if ANSICHT == 'v':
     _F('k06_haustuer', *zug((1.3, -2.95, 1.5), (1.42, -6.6, 1.12), (1.31, -3.15, 1.49), (1.43, -6.6, 1.1), 25, 2), puppen=[P(MAMA, 1.75, -6.0), P((1.84, '#b0492f'), 1.05, -5.7)])
     _F('k06_oma', *zug((.85, -2.7, 1.42), (1.42, 0, 1.1), (.92, -2.5, 1.42), (1.42, 0, 1.12), 29, 2), puppen=[P((1.58, '#3f9360'), 1.45, .1)])
-# ==================== Kapitel 05 schlauchboot (Flur voll, v) ====================
-if ANSICHT == 'v':
-    _F('k05_voll', *zug((.3, -.35, 1.6), (-.25, -4.0, .95), (.2, -.6, 1.58), (-.3, -4.0, .95), 20, 2), puppen=[P(PA, -1.5, -2.9), P(MAMA, .45, -2.5)])
-    _F('k05_papa', *zug((-.35, -1.0, 1.45), (-1.45, -2.9, 1.18), (-.45, -1.15, 1.42), (-1.45, -2.9, 1.2), 28, 2), puppen=[P(PA, -1.5, -2.9)])
-    _F('k05_dir', *zug((.75, -.45, 1.45), (-.75, -2.7, 1.12), (.65, -.6, 1.43), (-.75, -2.7, 1.14), 25, 2), puppen=[P(PA, -1.5, -2.9), P(MAMA, .05, -1.9)])
+# ==================== Kapitel 05 schlauchboot (Flur voll, v): Freitag ist es noch viel voller. Eigene Sachen, nur in diesen Fahrten sichtbar; das Boot steht hier hoeher und quer ====================
+if ANSICHT == 'v' and any('k05_' in w for w in sys.argv):
+    _vorher = set(bpy.data.objects)
+    _K = lambda x, y, w, d, h, rot=0, z=0, **k: bau(lambda: karton(w, d, h, **k), x, y, z, rot)
+    def _koffer(c, b=.62, h=.2, d=.42):
+        box(0, 0, 0, b, d, h, mat(c, .6, noise=.12, bump=.1), .03); m = mat('#e0b878', .6)
+        for s in (-1, 1):
+            box(s * b * .3, 0, -.001, .05, d + .008, h + .006, m, .004)
+        box(0, -d / 2 - .01, h * .42, .14, .03, .02, '#5a3a28', .008)
+    with grp('k05'):
+        # Boot quer vor Papa, auf zwei Kartons; dahinter ist er bis zur Brust zu
+        _K(-1.45, -2.46, .5, .4, .3, 6); _K(-.62, -2.42, .5, .4, .3, -8, c='#c08a52')
+        bau(lambda: bau(schlauchboot, 0, 0, 0, 0), -1.02, -2.5, .3 + .5, -6, kipp=(80, 0))
+        # Turm rechts von ihm (im Bild links), Turm links an der Wand
+        _K(-.2, -3.0, .58, .5, .5, 7, zeichen=1); _K(-.22, -3.02, .5, .44, .42, -10, .5, c='#d3a56a', zeichen=2); bau(lambda: _koffer('#4f7f8f'), -.2, -3.0, .92, 12); bau(lambda: _koffer('#a8502f', .5), -.22, -3.0, 1.125, -9)
+        _K(-1.68, -3.35, .4, .5, .55, -4); _K(-1.68, -3.33, .38, .44, .45, 5, .55, c='#c08a52', zeichen=0); _K(-1.7, -3.33, .34, .36, .3, -8, 1.0, c='#d3a56a')
+        # Vordergrund rechts vom Weg (im Bild links), angeschnitten
+        _K(1.98, -1.75, .6, .55, .52, 5, zeichen=2); _K(1.98, -1.78, .52, .48, .42, -9, .52, c='#d3a56a', zeichen=1); bau(lambda: _koffer('#d9a03a', .56), 1.98, -1.76, .94, 14); bau(lambda: _koffer('#3f8f86', .5), 1.98, -1.76, 1.145, -6)
+        # auf und neben der Treppe
+        _K(.98, -3.55, .52, .46, .44, 12, offen=True, c='#c08a52'); _K(.9, -2.95, .46, .4, .34, -14, zeichen=0); bau(lambda: _koffer('#8a3f3a', .58), .9, -2.95, .34, 5)
+    _mein = [o for o in bpy.data.objects if o not in _vorher and o.type != 'LIGHT']
+    for o in gruppen('boot'):
+        o.hide_render = True
+    _F('k05_voll', *zug((.28, .3, 1.28), (-.3, -3.0, .86), (.12, .02, 1.26), (-.42, -3.0, .9), 21, 3), puppen=[P(PA, -1.0, -2.95), P(MAMA, .55, -2.15)])
+    _F('k05_papa', *zug((-.25, -.75, 1.32), (-.98, -2.9, 1.24), (-.32, -.95, 1.32), (-.98, -2.9, 1.27), 25, 2), puppen=[P(PA, -1.0, -2.95)])
+    _F('k05_dir', *zug((.72, -.3, 1.4), (-.42, -2.7, 1.12), (.64, -.42, 1.39), (-.44, -2.7, 1.13), 23, 2), puppen=[P(PA, -1.0, -2.95), P(MAMA, .22, -1.75)])
+    for o in gruppen('boot'):
+        o.hide_render = False
+    for o in _mein:                                      # die Fahrten danach sehen davon nichts
+        o.hide_render = True
 # ==================== Kapitel 03 skischuhe ====================
 if ANSICHT == 't':   # nah an Papas Zettel, dann zurueck in den Ausschnitt von t_tot
-    _F('k03_zettel', ((1.02, -2.45, 1.34), (1.27, -.62, 1.38), 32), ((.93, -2.75, 1.38), (.95, -.42, 1.27), 29.5), ((.84, -3.05, 1.42), (.55, -.2, 1.16), 27), ((.75, -3.4, 1.47), (.1, 0, 1.05), 25), puppen=[P(PA, 1.3, -.62)])
+    _F('k03_zettel', ((1.02, -2.45, 1.3), (1.24, -.62, 1.27), 29), ((.93, -2.75, 1.36), (.95, -.42, 1.23), 28), ((.84, -3.05, 1.42), (.55, -.2, 1.16), 27), ((.75, -3.4, 1.47), (.1, 0, 1.05), 25), puppen=[P(PA, 1.3, -.62)])
