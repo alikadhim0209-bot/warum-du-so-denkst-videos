@@ -19,7 +19,7 @@ Alle Zeiten sind Filmzeiten mit der neuen Szene RASEREI (+5 Sekunden ab 10:02,59
 | 9:27,90 28,30 29,00 29,60 30,10 30,70 31,30 | Schüsse (wie bisher), je 0,3 bis 0,6 s danach leise Hülse auf Asphalt |
 | 9:34,22 | Krallenhieb, Stoff reißt, Schrei Polizist 1 |
 | 9:35,16 | dumpfer Schlag in den Bauch, Keuchen |
-| 9:35,50 bis 9:36,30 | Biss in die Schulter, langer Schrei |
+| 9:35,65 bis 9:36,00 | Biss in die Schulter, langer Schrei |
 | 9:37,0 | Körper schlägt auf, danach Stöhnen |
 | 9:38,85 | Eisenstange fällt auf Asphalt |
 | 9:39,78 | Krallenhieb, Schrei Polizist 2 |
@@ -56,6 +56,11 @@ Das Eisengeräusch bei `I('SPRUNG_HOCH', 2.15)` muss auf `1.87`.
 | 25 | 9:27,9 bis 10:23,8 | Beidhändiger Griff, Finger am Abzug, Mündungsfeuer, Rückstoß, Hülsen, Treffer am Wesen. Kamera fährt auf den Schützen zu. | Nahaufnahme 9:29,5 Bild für Bild; Schusszeiten gezählt: nie mehr als 3 Blitze in einer Sekunde | Wie er die Waffe zieht, sieht man nicht |
 | 26 | 9:33,8 bis 9:42,5, 9:57,4 bis 9:59,9, 10:02,4, 10:17,9 bis 10:19,8 | Alle vier Polizisten werden wirklich verletzt: Hieb, Schlag, Biss, Wurf. Sie strampeln, schlagen, schreien und bluten. | Bilder von nah; Abstand der Köpfe gerechnet | Eine Ellbogenbewegung zuckt bei 9:59 noch kurz, im Feuer kaum zu sehen |
 | 27 | 9:44,8 bis 10:07,6 | Erst zum Jungen, dann ans Geländer, Zusammenbruch, Polizist 3, Brenner-Mann, wieder Polizist 3, am Jungen vorbei auf die Motorhaube, zurück. Der Junge wird nicht berührt (nächster Abstand rund 1,5 m). | Bilder der ganzen Strecke; Sprünge zwischen Bildern gerechnet | Bei 10:06,4 ist es sehr nah an der Kamera |
-| 28 | 10:11,2 bis 10:17,5, 10:22,3 bis 10:27 | Es klettert jetzt außen am Pfosten: Hände greifen die Kanten, Füße stehen auf dem Stahl, jeder Griff bleibt stehen, bis er dran ist. Danach springt es frei herunter. | Nahaufnahme ohne Feuer; Rechnung alle 0,1 s gegen den Stahl | Beim Taumeln (10:20,9) und Absprung aufs Geländer streift ein Arm oder Bein für 1 bis 3 Bilder den Handlauf |
+| 28 | 10:11,2 bis 10:17,5, 10:22,3 bis 10:27 | Es klettert jetzt außen am Pfosten: Hände greifen die Kanten, Füße stehen auf dem Stahl, jeder Griff bleibt stehen, bis er dran ist. Die Kamera zeigt dabei den ganzen Körper. Danach springt es frei herunter. | Bilder, dazu Nahaufnahme ohne Feuer; Rechnung alle 0,1 s gegen den Stahl | Die Flammen verdecken die Hände zeitweise. Beim Taumeln (10:20,9) und Absprung aufs Geländer streift ein Arm oder Bein für 1 bis 3 Bilder den Handlauf |
 | 29 | 10:18,85 | Der Hieb trifft den Bauch genau dort, wo er am Ende blutet. Er hält die Hand darauf. | Nahaufnahme | |
-| 30 | 9:15 bis Schluss | Jeder Treffer wirft Blut auf den Boden, es bleibt liegen. Spuren führen zu den Verletzten, unter ihnen wächst eine Lache. | Bilder: in allen folgenden Einstellungen noch da | Im letzten Bild (Gesicht der Mutter) ist der Boden nicht zu sehen |
+| 30 | 9:16 bis Schluss | Jeder Treffer wirft Blut auf den Boden, es bleibt liegen. Spuren führen zu den Verletzten, unter ihnen wächst eine Lache. | Bilder: in allen folgenden Einstellungen noch da | Im letzten Bild (Gesicht der Mutter) ist der Boden nicht zu sehen |
+
+## Bilder und Proben
+- Bildreihen (15 Bilder je Sekunde, mit Filmzeit): `24-…jpg` bis `29-…jpg` in diesem Ordner.
+- Bewegungsproben ohne Ton: `probe-1` bis `probe-4`.
+- Die Proben enden bei 10:28,8 (Aufschlag im Wasser). Den Schluss danach habe ich nur in einzelnen Bildern angesehen, nicht als Bewegung. Er lief bis zum Ende ohne Programmfehler durch.
