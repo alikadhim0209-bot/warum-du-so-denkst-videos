@@ -1,4 +1,27 @@
-# Abnahme: „Der Nachahmer sitzt auf deinem Platz“ (zweite Fassung, nach der Nachprüfung vom 27.12.)
+# Abnahme: „Der Nachahmer sitzt auf deinem Platz“, Runde 4 (28.12., nach Alis Sprachnachricht)
+
+Länge 2:11,5 · 1080x1920 · 30 Bilder je Sekunde · 76,8 MB. Vorne und hinten so gekürzt wie die Fassung mit neuem Ton. Was Ali wollte und was jetzt zu sehen ist: `nachahmer-ali.md`. Bilder: `nachahmer-v4/`, ganzer Film: `../nachahmer-uebersicht.jpg` (dort ist die Zeit 1,2 s größer als im Film).
+
+| Prüfung | Ergebnis |
+|---|---|
+| Alle 58 Einstellungen angesehen (je drei Bilder) | gut |
+| Handy des Helden groß mit 8 Bildern je Sekunde | gut. Gemessen: 510 von 514 Bildern ohne Berührungsfehler, die 4 übrigen sind ganz am Ende weit weg, wenn es aus der Hand fällt |
+| Telefon der Mutter | Griff berechnet, 0 mm im Gerät. Im Film angesehen, nicht für jedes Bild gemessen |
+| Füße | vor dem Knacken richtig herum, danach immer falsch, Aufstehen erst danach |
+| Standbild und Schwarzbild | kein Fund |
+| Lautheit und Spitze der fertigen Datei | −15,0 LUFS, −1,5 dB |
+| Schreckmomente 0:07,8 / 0:49,6 / 1:35,3 / 2:03,4 | alle gut, der letzte ist der stärkste, davor 1,1 bis 1,8 s Stille |
+| Herz auf dem Handy | bestanden |
+| Geräusche zum Bild | 76 von 76 gefunden, im Mittel 2 ms, höchstens 21 ms daneben |
+| Lippen zu den Worten | bestanden (zu bei m, b, p: 38 von 38) |
+| Prüfer nach Nr. 59 | ein sicherer Fehler am Schuh, behoben. Zweiter Hinweis (Laternenpfahl steht im Schlussbild vor den beiden) ist gewollt und unverändert |
+
+**Nicht perfekt:** Der letzte Satz liegt 11 dB über Herz und Raum, vorher 6. Er ist jetzt deutlich tiefer, aber nur gemessen und nicht mit Ohren gehört. Die Laufprüfung meldet beim Jungen zwei kurze Fußrutscher (je unter 0,1 s, die Füße sind da hinter dem Geländer).
+
+---
+
+# Runde 3 (27.12.), Stand der alten Fassung, Zeiten gelten nur dort
+
 
 Länge 2:04,2 · 1080x1920 · 30 Bilder je Sekunde · geprüft an der fertigen Bildfolge (alle Einstellungen in Bildreihen angesehen, die Handstellen dicht, dazu Lauf- und Berührungsmessung).
 
