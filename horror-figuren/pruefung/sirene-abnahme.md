@@ -76,3 +76,12 @@ Bei dieser Abnahme noch gefunden und behoben:
 | 114,3 bis 130,4 (Marten) | Halsausschnitt zackig, Kragen lose, Gitter am Ärmelansatz | Zwei Stoffbahnen übereinander mit festem Kragen, darunter ein hellblaues Hemd mit sauberem Rand, saubere Ärmelnaht, ruhiger Stoff |
 | 82,5 bis 87,6 (Rennen) | Lampe leuchtete beim Armschwung ins eigene Gesicht | Handgelenk gedreht, Strahl geht nach vorn und außen am Kopf vorbei |
 | 45,9 bis 46,5 | Hand sprang vom Funkgerät auf die Brust | Loslassen und Weg sichtbar, etwa 0,4 s, weiches Ende |
+
+## Alis Fehlerliste vom 28.12. (Nr. 24)
+
+| Stelle | Vorher | Jetzt |
+|---|---|---|
+| 11,1 bis 13,3 | Untertitel quer über Fingern und Funkgerät | Kamera etwas weiter weg, Gerät höher im Bild, Untertitel darunter |
+| 36 bis 40 und 92,1 bis 97 | Untertitel über Hand und Gerät | bei 93 Gerät höher im Bild, Schrift darunter oder links daneben |
+| Funkgeräthalter | schwebte mit Lücke neben der Jacke | feste Lasche nach hinten bis in die Jacke, in allen Einstellungen neu gerechnet, in denen er seitlich zu sehen ist |
+| Untertitel im ganzen Film | feste Höhe je Einstellung | jeder Untertitel hat einen eigenen freien Platz, ausgemessen gegen Hände, Funkgerät, Lampe, Gesicht, Karte, Plakat (`web/schriftplatz-sirene.js`) |
