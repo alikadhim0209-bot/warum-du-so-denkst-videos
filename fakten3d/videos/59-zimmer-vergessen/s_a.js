@@ -62,7 +62,7 @@ const s4b=S('nicht-jetzt',3,b=>{licht(b,LFLUR);wohnung(b,{schlaf:1,flur:1,flurVo
 // ---------- 5a: Schuhe über der Küchenschwelle
 export function schwelle(b,t,m,zt,{A,B,s0,v,cam,ziel,fov}){}
 const s5a=S('kuechenschwelle',3,b=>{licht(b,{...LKUECHE,ziel:[-1.0,.2,.1],weite:1.6});wohnung(b,{flur:1,kueche:1,flurRechts:true,laeufer:false});const m=L.theo(b);const zt=D.zettel(b,1,(i,t)=>{const a=t-.36;if(a<-.05)return null;const q=.42*Math.max(0,a);return{p:[-.93+.03*sin(a*7),Math.max(.005,.40-q),.15+.05*sin(a*6)],r:[-1.45+.45*sin(a*7)*(q<.38?1:0),.3,.35*cos(a*6)*(q<.38?1:0)]}});
-  return t=>{renn(m,[.5,.10],[-3,.10],.62+1.95*t,{laenge:1.15,rennen:.65,ph0:.30});zt(t);m._band.setze(t,{wind:.5});b.kamera([-2.30,.15,.16],[-.85,.10,.10],15,{t,wackeln:.002});b.fokus(V(-.95,.08,.1),{blende:.5})}},'Zurück');
+  return t=>{renn(m,[.72,.10],[-3,.10],.493+1.55*t,{laenge:.914,rennen:.65,ph0:.30});zt(t);m._band.setze(t,{wind:.5});b.kamera([-2.31,.15,.15],[-.85,lerp(.10,.125,s1(t,.3,1)),.10],lerp(15,16.5,s1(t,.3,1)),{t,wackeln:.002});b.fokus(V(-.95-.45*s1(t,.4,1),.08,.1),{blende:.4})}},'Zurück');
 // ---------- 5b: Küche. Finger hoch, Idee weg
 const finger=(m,n,h=1)=>{const s=n==='l'?1:-1;m.hand(n,m._p(s*.235,lerp(1.24,1.60,h),lerp(.30,.22,h)),{finger:m._r_(s*.05,1,.08),flaeche:m._r_(-s*.3,.05,1),ellbogen:m._r_(s*.75,-.8,-.1)});m.finger(n,.92,{zei:lerp(.45,.02,h),dau:.75})};
 const s5b=S('kueche',3,b=>{const tn=b.zeit(4,'Nichts');licht(b,LKUECHE);wohnung(b,{flur:1,kueche:1,flurRechts:true});const m=L.theo(b),kr=krug(b),ka=D.kaktus(b);ka.setze(V(-2.52,.922,-.52),V(0,1,0),.6);

@@ -26,6 +26,7 @@ A('starr59',{browInnerUp:.95,browOuterUp:.95,eyeWide:.85,jawOpen:.32,mouthFunnel
 A('verlegen59',{browInnerUp:.75,browOuterUp:.35,mouthSmile:.55,mouthStretch:.45,mouthPress:.15,eyeSquint:.12,cheekSquint:.25});
 A('zaehlt59',{browInnerUp:.35,browDown:.35,eyeSquint:.20,mouthPucker:.10});
 A('lauscht59',{browOuterUp:.55,browInnerUp:.45,eyeWide:.35,mouthPress:.15},{blinz:.2});
+A('ruft59',{jawOpen:.52,mouthFunnel:.30,mouthLowerDown:.20,mouthUpperUp:.18,browInnerUp:.45,browOuterUp:.35,eyeWide:.12},{blinz:.1});
 A('geduld59',{mouthSmile:.34,mouthLeft:.32,browOuterUp:.12,mouthPress:.12});
 A('hilft59',{browInnerUp:.45,browOuterUp:.25,mouthSmile:.18,jawOpen:.05,eyeWide:.10});
 A('verdattert59',{browInnerUp:.60,browOuterUp:.60,eyeWide:.35,mouthPress:.15,mouthRight:.15},{blinz:1});
