@@ -31,7 +31,9 @@ def spur(n): x = sf.read(f'{B}/spur_{n}.wav')[0]; return np.pad(x, (0, max(0, N 
 leg(sti, 0, spur('erz'), 1.0)
 L = spur('leitstelle'); T = np.arange(N)/SR; j = w('L4', 1, -.06); fern = L*(T < j); nah = L*(T >= j); y = sosfilt(butter(3, [320, 3300], 'bandpass', fs=SR, output='sos'), fern); ip = (T > a('L4', -.05)) & (T < j); fern = np.where(ip, y*1.5, fern)
 leg(sti, 0, fern, .92, -.12); n2 = hall(nah + .35*filt(nah, 70, 260), .42, 3400, .30)[:N]; leg(sti, 0, n2, .78, -.22)
-F = spur('fremder'); leg(sti, 0, hall(F, .35, 5000, .16)[:N], 1.02, .30)
+F = spur('fremder')   # tiefer (Regel 67), gleiche Laenge, dazu eine leise Unterstimme
+import subprocess; sf.write(f'{B}/ftief.wav', F, SR); [subprocess.run(['ffmpeg','-v','error','-y','-i',f'{B}/ftief.wav','-af',f'rubberband=pitch={q}:formant=shifted',f'{B}/ftief{i}.wav'], check=True) for i, q in enumerate((.74, .5))]
+F1, F2 = [np.pad(sf.read(f'{B}/ftief{i}.wav')[0], (0, N))[:N] for i in (0, 1)]; Fn = F1 + .28*F2; F = Fn*(np.abs(F).max()/max(1e-9, np.abs(Fn).max())); leg(sti, 0, hall(F, .35, 5000, .16)[:N], 1.02, .30)
 # Stimmspitzen glaetten, damit der Schreck Platz hat
 from scipy.ndimage import uniform_filter1d, maximum_filter1d
 _h = np.sqrt(uniform_filter1d((sti**2).sum(1), int(.18*SR)) + 1e-12); _r = np.sqrt(np.mean(_h[_h > .1*_h.max()]**2)); _g = np.minimum(1, (.86*_r/_h))**.95; sti *= uniform_filter1d(_g, int(.03*SR))[:, None]
