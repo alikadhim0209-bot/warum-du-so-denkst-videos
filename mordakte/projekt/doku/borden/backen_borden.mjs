@@ -1,0 +1,22 @@
+// node borden/backen_borden.mjs [b1,b2]  -> borden/figuren/<name>.glb. Frei erfundene, allgemeine Gesichter, keine echten Personen nachgebaut.
+import http from'http';import fs from'fs';import{createRequire}from'module';const{chromium}=createRequire('/home/user/lars/mensch/backen.mjs')('playwright');
+const S=(pattern,color,color2)=>({pattern,color,...(color2?{color2}:{})}),M={gender:1,african:0,asian:0,caucasian:1,outfit:'none',accessories:[]},F={...M,gender:0};
+const P={
+ // Lizzie, 32: hochgestecktes Haar, helle Bluse, langer Rock (Rock als Geometrie)
+ b1:[{...F,age:.53,weight:.52,height:.5,skin:'young_caucasian_female2',eyes:'bluegreen',hair:'elvs_reverse_french_braid_bun',hairTint:'#7a4a2c',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#c9d3dc','#c9d3dc'),pencil_skirt_maxi:S('solid','#33466a')}},['idle','walk','sit_idle','look_around','talk_gestures','crouch']],
+ // Bridget, Mitte 20
+ b2:[{...F,age:.47,weight:.47,height:.54,skin:'young_caucasian_female',eyes:'blue',hair:'elvs_reverse_french_braid_bun',hairTint:'#2e211b',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#46505f','#46505f'),pencil_skirt_maxi:S('solid','#3a4351')}},['idle','walk','sit_idle','look_around','talk_gestures','run']],
+ // Abby, 64: kräftig, graues Haar im Dutt
+ b3:[{...F,age:.8,weight:.82,height:.42,skin:'old_caucasian_female',eyes:'brown',hair:'elvs_reverse_french_braid_bun',hairTint:'#a39c94',top:'silk_blouse',bottom:'pencil_skirt_maxi',shoes:'combat_boots',garmentStyles:{silk_blouse:S('solid','#4f3f4c','#4f3f4c'),pencil_skirt_maxi:S('solid','#3f343d')}},['idle','walk','sit_idle','look_around','talk_gestures']],
+ // Andrew, 69: groß, schlank, weißer Bart, schwarzer Anzug
+ b4:[{...M,age:.86,weight:.36,height:.66,muscle:.46,skin:'old_caucasian_male',eyes:'grey',hair:'short04',hairTint:'#cfcac2',facialHair:'full_beard',beardColor:'#d6d1c8',top:'suit_shirt_tie',jacket:'suit_jacket',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{suit_jacket:S('solid','#1c1c20'),suit_trousers:S('solid','#1e1e22'),oxfords:S('nappa','#141010','#0c0a0a')}},['idle','walk','sit_idle','look_around','talk_gestures','sleep']],
+ // Verteidiger, Ende 50: Gehrock, grauer Bart
+ b5:[{...M,age:.76,weight:.58,height:.6,muscle:.52,skin:'middleage_caucasian_male',eyes:'brown',hair:'short02',hairTint:'#8d8780',facialHair:'full_beard',beardColor:'#8d8780',top:'suit_shirt_tie',jacket:'overcoat',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{overcoat:S('solid','#23232a','#23232a'),suit_trousers:S('solid','#3a3a40'),oxfords:S('nappa','#141010','#0c0a0a')}},['idle','walk','sit_idle','talk_gestures','point','look_around']],
+ // US-Polizist: dunkelblauer Rock, Schirmmütze als Geometrie
+ b6:[{...M,age:.6,weight:.56,height:.62,muscle:.62,skin:'young_caucasian_male2',eyes:'brown',hair:'short01',hairTint:'#3a2a1e',facialHair:'mustache',top:'techwear_jacket',jacket:'overcoat',bottom:'suit_trousers',shoes:'oxfords',garmentStyles:{overcoat:S('solid','#1d2740','#1d2740'),techwear_jacket:S('solid','#1d2740','#1d2740'),suit_trousers:S('solid','#1b2338'),oxfords:S('nappa','#141010','#0c0a0a')}},['idle','walk','crouch','look_around','talk_gestures']],
+};
+const MT={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',jpg:'image/jpeg'};
+const sv=http.createServer((q,r)=>fs.readFile('/home/user/lars'+decodeURIComponent(q.url.split('?')[0]).replace(/\.\./g,''),(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':MT[q.url.split('?')[0].split('.').pop()]||'application/octet-stream'});r.end(d)}));await new Promise(r=>sv.listen(0,'127.0.0.1',r));
+const br=await chromium.launch(),p=await br.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto(`http://127.0.0.1:${sv.address().port}/mensch/index.html`);await p.waitForFunction(()=>window.OK);
+for(const n of process.argv[2]?process.argv[2].split(','):Object.keys(P)){const t=Date.now(),[a,an]=P[n];const u=await p.evaluate(async([a,an])=>{const g=await A.createCharacterGLB({name:'x',...a},{assetsUrl:location.origin+'/mensch/daten/',animations:an,detail:'high'});let s='';for(let i=0;i<g.length;i+=32768)s+=String.fromCharCode(...g.subarray(i,i+32768));return btoa(s)},[a,an]);fs.writeFileSync(`/home/user/doku/borden/figuren/${n}.glb`,Buffer.from(u,'base64'));console.log(n,(u.length*.75/1e6).toFixed(1)+' MB',Date.now()-t)}
+await br.close();sv.close();
