@@ -1,0 +1,999 @@
+{
+ "vorlaeufig": true,
+ "dauer": 79.388,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Elf Uhr nachts!",
+   "start": 0.12,
+   "ende": 1.074,
+   "woerter": [
+    {
+     "w": "Elf",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "Uhr",
+     "start": 0.406,
+     "ende": 0.662
+    },
+    {
+     "w": "nachts!",
+     "start": 0.692,
+     "ende": 1.074
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Und Theo fegt schon wieder das Treppenhaus.",
+   "start": 1.324,
+   "ende": 3.926,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 1.324,
+     "ende": 1.58
+    },
+    {
+     "w": "Theo",
+     "start": 1.61,
+     "ende": 1.908
+    },
+    {
+     "w": "fegt",
+     "start": 1.938,
+     "ende": 2.236
+    },
+    {
+     "w": "schon",
+     "start": 2.266,
+     "ende": 2.606
+    },
+    {
+     "w": "wieder",
+     "start": 2.636,
+     "ende": 3.018
+    },
+    {
+     "w": "das",
+     "start": 3.048,
+     "ende": 3.304
+    },
+    {
+     "w": "Treppenhaus.",
+     "start": 3.334,
+     "ende": 3.926
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Im Bademantel!",
+   "start": 4.176,
+   "ende": 4.97,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 4.176,
+     "ende": 4.39
+    },
+    {
+     "w": "Bademantel!",
+     "start": 4.42,
+     "ende": 4.97
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "„Papa!",
+   "start": 5.22,
+   "ende": 5.518,
+   "woerter": [
+    {
+     "w": "„Papa!",
+     "start": 5.22,
+     "ende": 5.518
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Alles ist sauber!“ Er flieht.",
+   "start": 5.768,
+   "ende": 8.082,
+   "woerter": [
+    {
+     "w": "Alles",
+     "start": 5.768,
+     "ende": 6.108
+    },
+    {
+     "w": "ist",
+     "start": 6.138,
+     "ende": 6.394
+    },
+    {
+     "w": "sauber!“",
+     "start": 6.424,
+     "ende": 6.806
+    },
+    {
+     "w": "Er",
+     "start": 7.456,
+     "ende": 7.67
+    },
+    {
+     "w": "flieht.",
+     "start": 7.7,
+     "ende": 8.082
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Vor einem Knopf!",
+   "start": 8.332,
+   "ende": 9.328,
+   "woerter": [
+    {
+     "w": "Vor",
+     "start": 8.332,
+     "ende": 8.588
+    },
+    {
+     "w": "einem",
+     "start": 8.618,
+     "ende": 8.958
+    },
+    {
+     "w": "Knopf!",
+     "start": 8.988,
+     "ende": 9.328
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Jeden Abend tippt Theo dieselbe Nachricht an seinen alten Freund Anton.",
+   "start": 10.178,
+   "ende": 14.428,
+   "woerter": [
+    {
+     "w": "Jeden",
+     "start": 10.178,
+     "ende": 10.518
+    },
+    {
+     "w": "Abend",
+     "start": 10.548,
+     "ende": 10.888
+    },
+    {
+     "w": "tippt",
+     "start": 10.918,
+     "ende": 11.258
+    },
+    {
+     "w": "Theo",
+     "start": 11.288,
+     "ende": 11.586
+    },
+    {
+     "w": "dieselbe",
+     "start": 11.616,
+     "ende": 12.082
+    },
+    {
+     "w": "Nachricht",
+     "start": 12.112,
+     "ende": 12.62
+    },
+    {
+     "w": "an",
+     "start": 12.65,
+     "ende": 12.864
+    },
+    {
+     "w": "seinen",
+     "start": 12.894,
+     "ende": 13.276
+    },
+    {
+     "w": "alten",
+     "start": 13.306,
+     "ende": 13.646
+    },
+    {
+     "w": "Freund",
+     "start": 13.676,
+     "ende": 14.058
+    },
+    {
+     "w": "Anton.",
+     "start": 14.088,
+     "ende": 14.428
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Und jeden Abend löscht er sie.",
+   "start": 14.778,
+   "ende": 16.716,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 14.778,
+     "ende": 15.034
+    },
+    {
+     "w": "jeden",
+     "start": 15.064,
+     "ende": 15.404
+    },
+    {
+     "w": "Abend",
+     "start": 15.434,
+     "ende": 15.774
+    },
+    {
+     "w": "löscht",
+     "start": 15.804,
+     "ende": 16.186
+    },
+    {
+     "w": "er",
+     "start": 16.216,
+     "ende": 16.43
+    },
+    {
+     "w": "sie.",
+     "start": 16.46,
+     "ende": 16.716
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Lieber bringt er Müll raus.",
+   "start": 17.766,
+   "ende": 19.46,
+   "woerter": [
+    {
+     "w": "Lieber",
+     "start": 17.766,
+     "ende": 18.148
+    },
+    {
+     "w": "bringt",
+     "start": 18.178,
+     "ende": 18.56
+    },
+    {
+     "w": "er",
+     "start": 18.59,
+     "ende": 18.804
+    },
+    {
+     "w": "Müll",
+     "start": 18.834,
+     "ende": 19.132
+    },
+    {
+     "w": "raus.",
+     "start": 19.162,
+     "ende": 19.46
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Vom ganzen Haus!",
+   "start": 19.71,
+   "ende": 20.706,
+   "woerter": [
+    {
+     "w": "Vom",
+     "start": 19.71,
+     "ende": 19.966
+    },
+    {
+     "w": "ganzen",
+     "start": 19.996,
+     "ende": 20.378
+    },
+    {
+     "w": "Haus!",
+     "start": 20.408,
+     "ende": 20.706
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Oder er putzt alle Klingeln!",
+   "start": 22.456,
+   "ende": 24.192,
+   "woerter": [
+    {
+     "w": "Oder",
+     "start": 22.456,
+     "ende": 22.754
+    },
+    {
+     "w": "er",
+     "start": 22.784,
+     "ende": 22.998
+    },
+    {
+     "w": "putzt",
+     "start": 23.028,
+     "ende": 23.368
+    },
+    {
+     "w": "alle",
+     "start": 23.398,
+     "ende": 23.696
+    },
+    {
+     "w": "Klingeln!",
+     "start": 23.726,
+     "ende": 24.192
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Schreib ihm!",
+   "start": 26.642,
+   "ende": 27.352,
+   "woerter": [
+    {
+     "w": "„Schreib",
+     "start": 26.642,
+     "ende": 27.066
+    },
+    {
+     "w": "ihm!",
+     "start": 27.096,
+     "ende": 27.352
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Der freut sich!“ „Der kennt mich nicht mehr.“ In einem Versuch wollten alle einem alten Freund schreiben.",
+   "start": 27.602,
+   "ende": 35.418,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 27.602,
+     "ende": 27.858
+    },
+    {
+     "w": "freut",
+     "start": 27.888,
+     "ende": 28.228
+    },
+    {
+     "w": "sich!“",
+     "start": 28.258,
+     "ende": 28.556
+    },
+    {
+     "w": "„Der",
+     "start": 29.006,
+     "ende": 29.262
+    },
+    {
+     "w": "kennt",
+     "start": 29.292,
+     "ende": 29.632
+    },
+    {
+     "w": "mich",
+     "start": 29.662,
+     "ende": 29.96
+    },
+    {
+     "w": "nicht",
+     "start": 29.99,
+     "ende": 30.33
+    },
+    {
+     "w": "mehr.“",
+     "start": 30.36,
+     "ende": 30.658
+    },
+    {
+     "w": "In",
+     "start": 31.908,
+     "ende": 32.122
+    },
+    {
+     "w": "einem",
+     "start": 32.152,
+     "ende": 32.492
+    },
+    {
+     "w": "Versuch",
+     "start": 32.522,
+     "ende": 32.946
+    },
+    {
+     "w": "wollten",
+     "start": 32.976,
+     "ende": 33.4
+    },
+    {
+     "w": "alle",
+     "start": 33.43,
+     "ende": 33.728
+    },
+    {
+     "w": "einem",
+     "start": 33.758,
+     "ende": 34.098
+    },
+    {
+     "w": "alten",
+     "start": 34.128,
+     "ende": 34.468
+    },
+    {
+     "w": "Freund",
+     "start": 34.498,
+     "ende": 34.88
+    },
+    {
+     "w": "schreiben.",
+     "start": 34.91,
+     "ende": 35.418
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Abgeschickt hat nur etwa jeder Dritte.",
+   "start": 35.668,
+   "ende": 37.942,
+   "woerter": [
+    {
+     "w": "Abgeschickt",
+     "start": 35.668,
+     "ende": 36.26
+    },
+    {
+     "w": "hat",
+     "start": 36.29,
+     "ende": 36.546
+    },
+    {
+     "w": "nur",
+     "start": 36.576,
+     "ende": 36.832
+    },
+    {
+     "w": "etwa",
+     "start": 36.862,
+     "ende": 37.16
+    },
+    {
+     "w": "jeder",
+     "start": 37.19,
+     "ende": 37.53
+    },
+    {
+     "w": "Dritte.",
+     "start": 37.56,
+     "ende": 37.942
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Gutes Zureden?",
+   "start": 39.192,
+   "ende": 39.986,
+   "woerter": [
+    {
+     "w": "Gutes",
+     "start": 39.192,
+     "ende": 39.532
+    },
+    {
+     "w": "Zureden?",
+     "start": 39.562,
+     "ende": 39.986
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Half nicht.",
+   "start": 40.236,
+   "ende": 40.904,
+   "woerter": [
+    {
+     "w": "Half",
+     "start": 40.236,
+     "ende": 40.534
+    },
+    {
+     "w": "nicht.",
+     "start": 40.564,
+     "ende": 40.904
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Was dann?",
+   "start": 41.154,
+   "ende": 41.738,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 41.154,
+     "ende": 41.41
+    },
+    {
+     "w": "dann?",
+     "start": 41.44,
+     "ende": 41.738
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "„Dann üb, wo es leicht ist!“ Der Kumpel vom Fußball?",
+   "start": 42.488,
+   "ende": 46.074,
+   "woerter": [
+    {
+     "w": "„Dann",
+     "start": 42.488,
+     "ende": 42.786
+    },
+    {
+     "w": "üb,",
+     "start": 42.816,
+     "ende": 43.03
+    },
+    {
+     "w": "wo",
+     "start": 43.06,
+     "ende": 43.274
+    },
+    {
+     "w": "es",
+     "start": 43.304,
+     "ende": 43.518
+    },
+    {
+     "w": "leicht",
+     "start": 43.548,
+     "ende": 43.93
+    },
+    {
+     "w": "ist!“",
+     "start": 43.96,
+     "ende": 44.216
+    },
+    {
+     "w": "Der",
+     "start": 44.666,
+     "ende": 44.922
+    },
+    {
+     "w": "Kumpel",
+     "start": 44.952,
+     "ende": 45.334
+    },
+    {
+     "w": "vom",
+     "start": 45.364,
+     "ende": 45.62
+    },
+    {
+     "w": "Fußball?",
+     "start": 45.65,
+     "ende": 46.074
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Senden!",
+   "start": 46.324,
+   "ende": 46.706,
+   "woerter": [
+    {
+     "w": "Senden!",
+     "start": 46.324,
+     "ende": 46.706
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Seine Schwester?",
+   "start": 46.956,
+   "ende": 47.834,
+   "woerter": [
+    {
+     "w": "Seine",
+     "start": 46.956,
+     "ende": 47.296
+    },
+    {
+     "w": "Schwester?",
+     "start": 47.326,
+     "ende": 47.834
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Senden!",
+   "start": 48.084,
+   "ende": 48.466,
+   "woerter": [
+    {
+     "w": "Senden!",
+     "start": 48.084,
+     "ende": 48.466
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Der Nachbar?",
+   "start": 48.716,
+   "ende": 49.426,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 48.716,
+     "ende": 48.972
+    },
+    {
+     "w": "Nachbar?",
+     "start": 49.002,
+     "ende": 49.426
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Senden!",
+   "start": 49.676,
+   "ende": 50.058,
+   "woerter": [
+    {
+     "w": "Senden!",
+     "start": 49.676,
+     "ende": 50.058
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "Auch im Versuch trauten sich danach mehr.",
+   "start": 51.608,
+   "ende": 54.126,
+   "woerter": [
+    {
+     "w": "Auch",
+     "start": 51.608,
+     "ende": 51.906
+    },
+    {
+     "w": "im",
+     "start": 51.936,
+     "ende": 52.15
+    },
+    {
+     "w": "Versuch",
+     "start": 52.18,
+     "ende": 52.604
+    },
+    {
+     "w": "trauten",
+     "start": 52.634,
+     "ende": 53.058
+    },
+    {
+     "w": "sich",
+     "start": 53.088,
+     "ende": 53.386
+    },
+    {
+     "w": "danach",
+     "start": 53.416,
+     "ende": 53.798
+    },
+    {
+     "w": "mehr.",
+     "start": 53.828,
+     "ende": 54.126
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Und Theo?",
+   "start": 54.376,
+   "ende": 54.96,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 54.376,
+     "ende": 54.632
+    },
+    {
+     "w": "Theo?",
+     "start": 54.662,
+     "ende": 54.96
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Klack!",
+   "start": 55.61,
+   "ende": 55.95,
+   "woerter": [
+    {
+     "w": "Klack!",
+     "start": 55.61,
+     "ende": 55.95
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Licht aus.",
+   "start": 56.2,
+   "ende": 56.826,
+   "woerter": [
+    {
+     "w": "Licht",
+     "start": 56.2,
+     "ende": 56.54
+    },
+    {
+     "w": "aus.",
+     "start": 56.57,
+     "ende": 56.826
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "Nur ein Name leuchtet noch.",
+   "start": 57.576,
+   "ende": 59.27,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 57.576,
+     "ende": 57.832
+    },
+    {
+     "w": "ein",
+     "start": 57.862,
+     "ende": 58.118
+    },
+    {
+     "w": "Name",
+     "start": 58.148,
+     "ende": 58.446
+    },
+    {
+     "w": "leuchtet",
+     "start": 58.476,
+     "ende": 58.942
+    },
+    {
+     "w": "noch.",
+     "start": 58.972,
+     "ende": 59.27
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "Senden!",
+   "start": 61.92,
+   "ende": 62.302,
+   "woerter": [
+    {
+     "w": "Senden!",
+     "start": 61.92,
+     "ende": 62.302
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Keine Antwort.",
+   "start": 64.052,
+   "ende": 64.846,
+   "woerter": [
+    {
+     "w": "Keine",
+     "start": 64.052,
+     "ende": 64.392
+    },
+    {
+     "w": "Antwort.",
+     "start": 64.422,
+     "ende": 64.846
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "Es brummt!",
+   "start": 66.496,
+   "ende": 67.122,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 66.496,
+     "ende": 66.71
+    },
+    {
+     "w": "brummt!",
+     "start": 66.74,
+     "ende": 67.122
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "Nur der Nachbar.",
+   "start": 68.072,
+   "ende": 69.068,
+   "woerter": [
+    {
+     "w": "Nur",
+     "start": 68.072,
+     "ende": 68.328
+    },
+    {
+     "w": "der",
+     "start": 68.358,
+     "ende": 68.614
+    },
+    {
+     "w": "Nachbar.",
+     "start": 68.644,
+     "ende": 69.068
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "text": "Warum schreibt Anton nicht?",
+   "start": 70.118,
+   "ende": 71.694,
+   "woerter": [
+    {
+     "w": "Warum",
+     "start": 70.118,
+     "ende": 70.458
+    },
+    {
+     "w": "schreibt",
+     "start": 70.488,
+     "ende": 70.954
+    },
+    {
+     "w": "Anton",
+     "start": 70.984,
+     "ende": 71.324
+    },
+    {
+     "w": "nicht?",
+     "start": 71.354,
+     "ende": 71.694
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "text": "Er hat keine Hand frei.",
+   "start": 72.744,
+   "ende": 74.27,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 72.744,
+     "ende": 72.958
+    },
+    {
+     "w": "hat",
+     "start": 72.988,
+     "ende": 73.244
+    },
+    {
+     "w": "keine",
+     "start": 73.274,
+     "ende": 73.614
+    },
+    {
+     "w": "Hand",
+     "start": 73.644,
+     "ende": 73.942
+    },
+    {
+     "w": "frei.",
+     "start": 73.972,
+     "ende": 74.27
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "text": "Er fegt schon wieder sein Treppenhaus.",
+   "start": 75.52,
+   "ende": 77.794,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 75.52,
+     "ende": 75.734
+    },
+    {
+     "w": "fegt",
+     "start": 75.764,
+     "ende": 76.062
+    },
+    {
+     "w": "schon",
+     "start": 76.092,
+     "ende": 76.432
+    },
+    {
+     "w": "wieder",
+     "start": 76.462,
+     "ende": 76.844
+    },
+    {
+     "w": "sein",
+     "start": 76.874,
+     "ende": 77.172
+    },
+    {
+     "w": "Treppenhaus.",
+     "start": 77.202,
+     "ende": 77.794
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "text": "Im Bademantel!",
+   "start": 78.044,
+   "ende": 78.838,
+   "woerter": [
+    {
+     "w": "Im",
+     "start": 78.044,
+     "ende": 78.258
+    },
+    {
+     "w": "Bademantel!",
+     "start": 78.288,
+     "ende": 78.838
+    }
+   ]
+  }
+ ]
+}
