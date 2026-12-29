@@ -1,5 +1,5 @@
 // Bilder 5–11: Klebeband, Kiste, Kaktus, Western, Rennen, Tauziehen, Knack
-import {W,T,V,kf,lerp,clamp,stufe,zufall,flach,frei,kuppe,misch,armMisch,kamBahn,umfass,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,L,D,P,S,K0m,K1,K1m,X1,Y1,Z1,steh,sitzt,mf,haeng,auge,mess,liegen,amKnopf,amRand,legR,schalenden,zitter,puls,fall,wegGeh} from './platz.js';
+import {W,T,V,kf,lerp,clamp,stufe,zufall,flach,frei,kuppe,misch,armMisch,kamBahn,umfass,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,L,D,P,S,K0m,K1,K1m,X1,Y1,Z1,steh,sitzt,mf,haeng,auge,mess,liegen,amKnopf,amRand,amUnten,legR,schalenden,zitter,puls,fall,wegGeh} from './platz.js';
 import {kollegen} from './s_a.js';
 const {TH,RY}=P,max=Math.max,min=Math.min;
 export const venti=(R,t)=>R.ve.setze(t*30,1,.4*sin(t*1.3));
@@ -82,12 +82,12 @@ const rennen=S('09_rennen',7,b=>{const R=P.raum(b,{jahr:2,offen:true,kaktusAm:'d
     kamBahn(b,t,[[-1,[0,1.60,-.75],[-.02,1.02,2.1],56],[0,[0,1.60,-.75],[-.02,1.02,2.1],56],[E,[0,1.50,-.55],[0,1.05,2.0],56]],{wackeln:.008})}});
 // ---------- 10 Tauziehen (still)
 const ziehen=S('10_tauziehen',8,b=>{const R=P.raum(b,{vorn:false,jahr:2,kisteAm:'boden'}),m=L.nora(b),u=L.murat(b),ST=stirnband(b);R.re.dreh(.0);const E=b.dauer;R.ki.position.set(0,D.KH/2+.002,D.KT/2+.03);
-  return t=>{venti(R,t);const k=clamp(t/E),h=sin(t*7.5),zu=.10+.90*k,wa=zitter(t,.006*zu);R.re.position.set(.012*h+wa,RY+wa*.6,.010+.050*k*k+.010*k*abs(h));R.re.rotation.set(.02,.10*h*k,.16*h*zu+.02*zitter(t));R.re.dreh(.35*h);R.re.updateMatrixWorld(true);
-    steh(m,[-.24-.03*h-.02*k,0,.40],1.85,t,{beugen:-.12-.10*k+.05*h,tief:.10+.05*k,kopf:[.16,0,.10*h]});m.fuss('l',V(-.26,.10,.10),{spitze:-.55});m.fuss('r',V(-.34,.0,.58));
-    steh(u,[.315-.03*h+.02*k,0,.43],-1.85,t,{beugen:-.10-.12*k-.05*h,tief:.18+.05*k,kopf:[.20,0,.10*h]});u.fuss('r',V(.32,.10,.12),{spitze:-.55});u.fuss('l',V(.36,.0,.62));
-    amRand(m,'l',R.re,-1,{dy:.055,hoch:.2,tief:.0,rein:.02});amRand(m,'r',R.re,-1,{dy:-.075,hoch:.2,tief:-.02,rein:.012});amRand(u,'r',R.re,1,{dy:.060,hoch:.2,tief:.0,rein:.02});amRand(u,'l',R.re,1,{dy:-.075,hoch:.2,tief:-.02,rein:.012});
-    m.schau(mix(u.k.kopf.getWorldPosition(V()),V(0,1.4,1.6),.35),.7);u.schau(mix(m.k.kopf.getWorldPosition(V()),V(0,1.4,1.6),.35),.7);mf(m,t,[[0,'wild',1],[.35,'kraft',1.1],[E*.6,'kraft',1.35]]);mf(u,t,[[0,'wild',1],[.45,'kraft',1.1],[E*.65,'kraft',1.35]]);ST(u,t,1);
-    kamBahn(b,t,[[-1,[.10,1.36,3.05],[0,1.24,.4],38],[0,[.10,1.36,3.05],[0,1.24,.4],38],[E*.52,[.06,1.38,2.75],[0,1.27,.4],37],[E*.52+.0001,[-.02,1.44,2.0],[0,1.42,.4],43],[E,[0,1.45,1.80],[0,1.44,.4],42]],{schuettel:.004*k});R.ki.z.visible=false}},null,-2.0);
+  return t=>{venti(R,t);const k=clamp(t/E),h=sin(t*7.5),zu=.10+.90*k,wa=zitter(t,.006*zu);R.re.position.set(.012*h+wa,RY+wa*.6,.036+.034*k*k+.010*k*abs(h));R.re.rotation.set(.02,.10*h*k,.16*h*zu+.02*zitter(t));R.re.dreh(.35*h);R.re.updateMatrixWorld(true);
+    steh(m,[-.27-.035*h-.03*k,0,.40],1.90,t,{beugen:-.20-.12*k+.06*h,tief:.10+.05*k,kopf:[.22,0,.10*h]});m.fuss('l',V(-.26,.10,.10),{spitze:-.55});m.fuss('r',V(-.34,.0,.58));
+    steh(u,[.335-.035*h+.03*k,0,.43],-1.90,t,{beugen:-.18-.14*k-.06*h,tief:.18+.05*k,kopf:[.26,0,.10*h]});u.fuss('r',V(.32,.10,.12),{spitze:-.55});u.fuss('l',V(.36,.0,.62));
+    amRand(m,'l',R.re,-1,{dy:.02,hoch:.2,rein:.03});amUnten(m,'r',R.re,-.070);amRand(u,'r',R.re,1,{dy:.02,hoch:.2,rein:.03});amUnten(u,'l',R.re,.070);
+    m.schau(mix(u.k.kopf.getWorldPosition(V()),V(0,1.4,1.6),.35),.7);u.schau(mix(m.k.kopf.getWorldPosition(V()),V(0,1.4,1.6),.35),.7);mf(m,t,[[0,'wild',1],[.25,'kraft',1.4],[E*.6,'kraft',1.7]]);mf(u,t,[[0,'wild',1],[.30,'kraft',1.4],[E*.65,'kraft',1.7]]);ST(u,t,1);
+    kamBahn(b,t,[[-1,[.10,1.36,3.05],[0,1.24,.4],38],[0,[.10,1.36,3.05],[0,1.24,.4],38],[E*.52,[.06,1.38,2.98],[.02,1.27,.4],37],[E*.52+.0001,[-.02,1.44,2.85],[.02,1.36,.4],43],[E,[0,1.45,2.68],[.02,1.37,.4],43]],{schuettel:.004*k});R.ki.z.visible=false}},null,-2.0);
 // ---------- 11 Knack! auf den Hosenboden
 export const boden=(m,x,z,yaw,t,o={})=>{sitzt(m,[x,0,z],yaw,t,{hoehe:o.h??.115,beugen:.10,...o});for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,m._p(s*(o.weit??.20),0,o.vor??.52),{drehung:.35,knie:m._r_(s*.45,.8,.5)})};
 const knack=S('11_knack',8,b=>{const R=P.raum(b,{jahr:2,offen:true,kstuhl:true,licht:{von:[.9,3.0,-1.4],ziel:[0,.6,1.7],weite:3.2}}),m=L.nora(b),u=L.murat(b),ST=stirnband(b),KO=kollegen(b);R.re.dreh(0);const E=b.dauer,TB=.30,T1=b.zeit(9)-.10,T2=b.zeit(9,'ab');R.kakt=null;

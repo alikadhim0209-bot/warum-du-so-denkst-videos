@@ -57,6 +57,8 @@ R('schmal',{mouthPress:.46,mouthPucker:.26,browDown:.26,noseSneer:.22},{rot:.15}
 R('wackel',{mouthSmile:.36,mouthFrown:.20,mouthStretch:.20,browInnerUp:.40},{rot:.12});
 R('leer',{browInnerUp:.62,browOuterUp:.74,eyeWide:.60,jawOpen:.26,mouthFrown:.10},{blinz:0,unruhe:.03});
 R('prust',{eyeWide:.40,browInnerUp:.60,browOuterUp:.75,cheekPuff:.30,cheekSquint:.40,mouthSmile:.50},{rot:.5,blinz:.05});
+R('verkneif',{eyeSquint:.80,eyeBlink:.30,cheekSquint:.95,browInnerUp:.75,browOuterUp:.40,cheekPuff:.35,mouthSmile:.70},{rot:.75,blinz:0});
+R('ziehen',{browDown:.80,mouthStretch:.75,mouthLowerDown:.75,mouthUpperUp:.62,noseSneer:.70,cheekSquint:.55,jawOpen:.03},{rot:1,blinz:0});
 R('lacht',{mouthSmile:.95,jawOpen:.48,cheekSquint:.62,eyeSquint:.42,browInnerUp:.24,browOuterUp:.30,mouthUpperUp:.38},{rot:.35,blinz:.2});
 R('kauen',{cheekPuff:.62,mouthPress:.36,browInnerUp:.20},{rot:.15,blinz:.4});
 R('aechz',{cheekPuff:.50,browDown:.50,mouthFunnel:.26,jawOpen:.16,eyeSquint:.44,noseSneer:.20},{rot:.45,blinz:.1});

@@ -39,7 +39,7 @@ const schleichen=S('02_schleichen',1,b=>{const R=P.raum(b,{vorn:false,jahr:2}),m
 // ---------- 3 Ein Grad kälter
 const kaelter=S('03_kaelter',2,b=>{const R=P.raum(b,{vorn:false,jahr:2}),m=L.nora(b),u=L.murat(b),W0=b.worte(2).slice(0,3),TK=b.zeit(2,'kälter')+.12,E=b.dauer,TN=min(TK+.42,E-.75);
   return t=>{R.ve.setze(t*30,1,.4*sin(t*1.3));R.re.dreh(lerp(1,-1,s1(t,0,TK)));const h=s1(t,TK+.02,TK+.30);steh(u,[-.35,0,.43],2.05-.25*h,t,{beugen:.05-.10*h,kopf:[-.05,0,.04*sin(t*3)],neigen:.03*sin(t*5)*h});
-    armMisch(u,'l',()=>amKnopf(u,'l',R.re,{w0:.45}),()=>frei(u,'l',[.30,1.78+.03*sin(t*9),.12],[.15,1,.1],[-.2,.1,1],[.9,-.2,.1],.12,{spreiz:.5}),h);
+    armMisch(u,'l',()=>amKnopf(u,'l',R.re,{w0:.45,tief:.036+.15*s1(t,TK,TK+.14)}),()=>frei(u,'l',[.30,1.78+.03*sin(t*9),.12],[.15,1,.1],[-.2,.1,1],[.9,-.2,.1],.12,{spreiz:.5}),s1(t,TK+.09,TK+.36));
     // rechte Hand wedelt mit dem Hemdsaum am Kragen
     const f=.5+.5*sin(t*17);frei(u,'r',[.10+.02*h,1.27+.012*f,.215+.055*f*(.3+.7*h)],[-.70,.25,-.10],[-.1,.0,-1],[.95,-.45,.1],.70,{dau:.4});
     u.schauFolge(t,[[-9,V(0,1.5,.05),.7],[TK,V(.86,1.6,.9),.75,.2]]);mf(u,t,[[0,'schlau',1.1],[TK,'selig2',1]]);if(t<TK+.05)u.reden(t,{worte:W0});

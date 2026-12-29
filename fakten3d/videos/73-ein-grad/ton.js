@@ -40,7 +40,7 @@ export default [{ende:.015,ab:0},
   // 16
   hemd(16,null,.05,.12),stoff(16,'selbst',-.35,.10),a(16,'angestellt',.15,'effekt-plopp',.10),
   // 17–18 Werkstatt
-  a(17,null,.85,'alltag-papier_leicht',.24),a(18,'Habt',.12,'alltag-papier_schwer',.26,{von:.4}),a(18,'Habt',.36,'effekt-plopp_2',.14),a(18,'auch',.12,'effekt-thud',.18),a(18,'auch',.55,'neu-platte_schieben',.26,{raus:.5}),
+  a(17,null,.85,'alltag-papier_leicht',.12),a(18,'Habt',.12,'alltag-papier_schwer',.26,{von:.4}),a(18,'Habt',.36,'effekt-plopp_2',.14),a(18,'auch',.12,'effekt-thud',.18),a(18,'auch',.55,'neu-platte_schieben',.26,{raus:.5}),
   a(19,null,.05,'neu-mann_pfeift_unschuldig',.12,{dauer:.8,raus:.2}),hemd(20,'Die',.45,.12),hemd(20,'Ja',-.15,.12),a(20,'Ja',.02,'effekt-plopp',.18),a(20,'Ja',.50,'mensch-brueder_lachen',.10),
   // 19–22
   a(21,'denn',.05,'neu-frau_hm',.10),a(21,null,.80,'effekt-plopp_2',.10),a(21,'denn',.75,'mensch-zaehneklappern',.12,{dauer:1.3}),a(22,null,.35,'mensch-zaehneklappern',.14,{dauer:1.5}),...[0,.13,.26,.39,.52].map(x=>klick(23,'dreht',x,.16)),a(24,null,.0,'mensch-seufzer_frau',.10),
@@ -53,4 +53,4 @@ export default [{ende:.015,ab:0},
   a(32,'steuert',.0,'effekt-whoosh_sanft',.12),a(32,'gar',.35,'effekt-gasp',.18),
   // 27–28 Keller
   a(32,'Im',.55,'mensch-zaehneklappern',.18),...[.15,.60,1.05].map(x=>a(32,'Im',x,'alltag-schritte_stein',.12,{von:1.15,dauer:.42,raus:.15})),a(32,'Im',1.7,'neu-heizung_knackt',.10),
-  ...[.05,.20,.35,.50].map(x=>klick(33,null,x,.18)),a(33,'wärmer',.15,'mensch-aufatmen_mann',.16),a(33,'wärmer',.57,'effekt-crack',.24,{von:.5,dauer:.5,raus:.2}),klopf(33,'wärmer',.79,.26),a(33,'wärmer',1.05,'neu-vogel_piep',.09),a(33,'wärmer',1.05,'mensch-erschrecken_mann_3',.18),a(33,'wärmer',1.42,'effekt-swish',.14)];
+  ...[.05,.20,.35,.50].map(x=>klick(33,null,x,.18)),a(33,'wärmer',.15,'mensch-aufatmen_mann',.16),a(33,'wärmer',.57,'effekt-crack',.24,{von:.5,dauer:.5,raus:.2}),klopf(33,'wärmer',.79,.26),a(33,'wärmer',1.05,'neu-vogel_piep',.09),a(33,'wärmer',1.05,'mensch-erschrecken_mann_3',.18),a(33,'wärmer',1.28,'effekt-swish',.14)];

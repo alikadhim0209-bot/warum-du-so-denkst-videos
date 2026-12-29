@@ -5,10 +5,10 @@ const {TH,RY}=P,max=Math.max,min=Math.min;
 const profis=b=>{const A=L.profi1(b),B=L.profi2(b),C=L.profi3(b);const st=(t,x={})=>{steh(A,[0,0,-.40],0,t,{beugen:.10,...(x.a||{})});steh(B,[-.42,0,-.56],.16,t+1,{beugen:.10,...(x.b||{})});steh(C,[.43,0,-.54],-.18,t+2,{beugen:.10,...(x.c||{})})};return{A,B,C,st}};
 const aufBank=(m,n,x,z)=>flach(m,n,V(x,BH+.012,z),{finger:m._r_((n==='l'?-1:1)*.35,0,1).normalize(),flaeche:V(0,-1,0),ellbogen:m._r_((n==='l'?1:-1)*.9,.1,-.5)},.12);
 // ---------- 17 Fachzeitschrift
-const zeit=S('17_zeitschrift',17,b=>{const R=werkstatt(b),Q=profis(b),{A,B,C}=Q,rk=D.rollkarton(b),TF=b.zeit(18,'Habt')-.05,TK=b.zeit(18,'auch')-.05,E=b.dauer;const T0=.55;
-  return t=>{const bl=t<T0+1.0?s1(t,T0,T0+.55):s1(t,TF-.12,TF+.40);R.zs.blatt(t<T0+1.0?bl:bl,t);if(t>=T0+1.0&&t<TF-.12)R.zs.blatt(0,t);R.zs.re.visible=true;
+const zeit=S('17_zeitschrift',17,b=>{const R=werkstatt(b),Q=profis(b),{A,B,C}=Q,rk=D.rollkarton(b),TF=b.zeit(18,'Habt')-.05,TK=b.zeit(18,'auch')-.05,E=b.dauer;
+  return t=>{const bl=s1(t,TF-.12,TF+.40),le=s1(t,.25,.60)*(1-s1(t,TF-.75,TF-.40)),li=s1(t,.55,TF-.75);R.zs.blatt(bl,t);R.zs.re.visible=true;
     const nk=s1(t,TK,TK+.25);Q.st(t,{c:{beugen:.12-.05*nk}});const fz=t>TF+.15;R.zs.updateMatrixWorld(true);const ec=R.zs.localToWorld((R.zs.ecke||V(.2,.01,.1)).clone());
-    const w=bl>.01&&bl<.99;armMisch(A,'l',()=>aufBank(A,'l',.25,-.02),()=>kneif(A,'l',ec,{finger:V(-.35,-.55,.65).normalize(),flaeche:V(-.3,-.8,-.4).normalize(),ellbogen:V(.9,-.2,-.5)}),min(1,sin(PI*clamp(bl))*3));aufBank(A,'r',-.25,-.02);aufBank(B,'l',-.37,-.21);aufBank(B,'r',-.62,-.20);aufBank(C,'r',.37,-.20);haeng(C,'l');
+    const w=bl>.01&&bl<.99;armMisch(A,'l',()=>{const h=aufBank(A,'l',.25-.09*le,-.02+le*(-.03+.13*li));return h},()=>kneif(A,'l',ec,{finger:V(-.35,-.55,.65).normalize(),flaeche:V(-.3,-.8,-.4).normalize(),ellbogen:V(.9,-.2,-.5)}),min(1,sin(PI*clamp(bl))*3));aufBank(A,'r',-.25,-.02);aufBank(B,'l',-.37,-.21);aufBank(B,'r',-.62,-.20);aufBank(C,'r',.37,-.20);haeng(C,'l');
     const ZP=V(.03,BH+.02,.12),KA=V(0,1.5,2.2);for(const [m,d] of [[A,0],[B,.06],[C,.12]])m.schauFolge(t,[[-9,ZP,.8],[TF+.55+d,V(d?m.position.x*-1:.5,1.5,-.4),.7,.2],[TF+1.0+d,KA,.7,.22]]);
     mf(A,t,[[0,'ruhig',1],[TF+.25,'baff',.9],[TF+1.0,'ertappt',1.1]]);mf(B,t,[[0,'ruhig',1],[TF+.31,'baff',1],[TF+1.06,'unschuld',1.1]]);mf(C,t,[[0,'schlau',.7],[TF+.37,'schreck',1],[TF+1.12,'ertappt',1.2]]);
     // Karton auf dem Rollbrett: der Junge schiebt ihn mit dem Fuß weg
@@ -35,15 +35,16 @@ const wasdenn=S('19_wasdenn',21,b=>{const {R,m,u,h,ST,KO}=trio(b),E=b.dauer,TZ=b
     const HK=h.k.kopf.getWorldPosition(V());m.schauFolge(t,[[-9,HK,.55],[TZ+.05,V(-.05,1.4,.2),.6,.2]]);u.schau(HK,.5);h.schauFolge(t,[[-9,V(.0,1.6,.2),.6],[.6,V(-.5,1.45,1.1),.55,.25]]);mf(m,t,[[0,'ratlos',1.2],[TZ,'friert',1.2]]);mf(u,t,[[0,'ratlos',1.2]]);mf(h,t,[[0,'kichert',1.1],[.6,'schlau',1.1]]);ST(u,t,1);kollRuhig(KO,t,V(0,1.5,2),'gespannt');
     kamBahn(b,t,[[-1,[0,1.60,-1.0],[0,1.34,1.7],41],[0,[0,1.60,-1.0],[0,1.34,1.7],41],[E,[-.03,1.58,-.90],[-.03,1.35,1.7],40.5]]);mess(b,h.z,t,'Overall19')}});
 // Großaufnahme Knopf: Finger drehen
+const GR={mit:.55,zur:.018,tief:.062,kipp:.06,f:.24,je:{spreiz:.8,dau:-.35,kle:.30}};
 const vorSich=(m,R,t,hn,kn,o)=>{R.re.position.copy(m._p(0,(kn==='r'?1.02:1.10)+.003*sin(t*3),.40));R.re.rotation.set(-.62,m.rotation.y+PI,0,'YXZ');R.re.updateMatrixWorld(true);amRand(m,hn,R.re,hn==='l'?-1:1,{dy:-.05,ell:m._r_(hn==='l'?.9:-.9,-.7,0)});amKnopf(m,kn,R.re,o)};
 // Blick der Figur auf den Regler in ihrer Hand (Vorderseite zu ihr)
-const knopf=(b,m,R,t)=>{const C=m._p(.0,1.56,.17),Z=R.re.localToWorld(V(0,.012,.05));b.kamera([C.x,C.y,C.z],[Z.x,Z.y,Z.z],m.teile.schal?35:34,{t})};
+const knopf=(b,m,R,t)=>{const C=m._p(.0,1.56,.17),Z=R.re.localToWorld(V(0,.019,.05));b.kamera([C.x,C.y,C.z],[Z.x,Z.y,Z.z],m.teile.schal?27:26,{t})};
 // ---------- 20 Nora friert
 const friert=S('20_friert',22,b=>{const {R,m,u,h,ST,KO}=trio(b,{zeichen:false}),TD=b.zeit(23,'dreht')-.10,TA=b.zeit(24)-.08,E=b.dauer,w1=b.worte(24),w2=b.worte(25).slice(0,2);
   return t=>{R.ve.setze(12.4,0,0);const z=1-s1(t,TA-.15,TA+.05),warm=1-z;steh(m,[NP[0]+zitter(t,.005*z),0,NP[2]],PI-.05,t,{tief:.03*z,beugen:.05*z-.06*warm,kopf:[-.10*warm,0,zitter(t,.02*z)+.07*sin(t*2)*warm]});R.re.dreh(lerp(-1,1,s1(t,TD+.05,TA-.10)));noraHaelt(R,m,t,{y:.93});
     const g=s1(t,TD-.35,TD),lo=s1(t,TA+.10,TA+.40);armMisch(m,'r',()=>flach(m,'r',m._p(.09,1.17+zitter(t,.006),.17),{finger:m._r_(.80,.45,.0).normalize(),flaeche:m._r_(0,0,-1),ellbogen:m._r_(-.9,-.6,.1)},.3),()=>armMisch(m,'r',()=>amKnopf(m,'r',R.re,{w0:-.45}),()=>kneif(m,'r',m._p(-.075,1.235,.165),{finger:m._r_(.5,.75,-.3).normalize(),flaeche:m._r_(.3,-.1,-.9).normalize(),ellbogen:m._r_(-.9,-.5,.1)}),lo),g);
     m.schauFolge(t,[[-9,V(-.35,1.5,.2),.6],[TD-.30,R.re.position.clone(),.55,.2],[TA-.02,V(-.40,1.62,.2),.6,.2]]);mf(m,t,[[0,'friert',1.3],[TA-.02,'selig2',1.05]]);m.reden(t,{worte:w1});if(t>TA+.3)m.reden(t,{worte:w2});steh(u,MP,PI+.12,t+1);steh(h,HP,PI,t);h.schau(m.k.kopf.getWorldPosition(V()),.7);mf(h,t,[[0,'kichert',1]]);kollRuhig(KO,t,V(0,1.5,2),'gespannt');ST(u,t,1);haeng(u,'l');haeng(u,'r');haeng(h,'l');haeng(h,'r');
-    m.teile.schal.visible=!(t>=TD-.02&&t<TA-.05);if(t>=TD-.02&&t<TA-.05){vorSich(m,R,t,'l','r',{w0:-.45});knopf(b,m,R,t)}else kamBahn(b,t,[[-1,[-.50,1.44,.30],[-.46,1.375,1.5],31],[0,[-.50,1.44,.30],[-.46,1.375,1.5],31],[TD-.03,[-.50,1.44,.36],[-.46,1.375,1.5],31],[TA-.05,[-.42,1.45,.36],[-.46,1.385,1.5],31],[E,[-.42,1.46,.44],[-.46,1.395,1.5],30]]);b.fokus(m.k.kopf,{blende:t>=TD-.02&&t<TA-.05?0:.8})}});
+    m.teile.schal.visible=!(t>=TD-.02&&t<TA-.05);if(t>=TD-.02&&t<TA-.05){vorSich(m,R,t,'l','r',{w0:-.55,...GR});knopf(b,m,R,t)}else kamBahn(b,t,[[-1,[-.50,1.44,.30],[-.46,1.375,1.5],31],[0,[-.50,1.44,.30],[-.46,1.375,1.5],31],[TD-.03,[-.50,1.44,.36],[-.46,1.375,1.5],31],[TA-.05,[-.42,1.45,.36],[-.46,1.385,1.5],31],[E,[-.42,1.46,.44],[-.46,1.395,1.5],30]]);b.fokus(m.k.kopf,{blende:t>=TD-.02&&t<TA-.05?0:.8})}});
 // ---------- 21 Murat dreht zurück
 const zurueck=S('21_zurueck',25,b=>{const {R,m,u,h,ST,KO}=trio(b,{zeichen:false}),TA=b.zeit(26)-.08,E=b.dauer,w1=b.worte(26),w2=b.worte(27).slice(0,2);
   return t=>{R.ve.setze(12.4,0,0);steh(m,NP,PI-.15,t);R.re.dreh(lerp(1,-1,s1(t,.12,TA-.25)));haeng(m,'r');const ge=s1(t,TA-.10,TA+.30);steh(u,[MP[0]-.06*(1-ge),0,MP[2]],PI+.12-.35*(1-ge),t,{beugen:.06*(1-ge)-.10*ge,kopf:[-.14*ge,0,.08*sin(t*2)*ge]});
@@ -51,7 +52,7 @@ const zurueck=S('21_zurueck',25,b=>{const {R,m,u,h,ST,KO}=trio(b,{zeichen:false}
     armMisch(u,'l',()=>amKnopf(u,'l',R.re,{w0:.45}),()=>frei(u,'l',[.50,1.34+.03*sin(t*3),.12],[.85,.35,.2],[0,.2,1],[.2,-.9,-.3],.10,{spreiz:.6}),ge);armMisch(u,'r',()=>haeng(u,'r'),()=>frei(u,'r',[.50,1.34+.03*sin(t*3+1),.12],[.85,.35,.2],[0,.2,1],[.2,-.9,-.3],.10,{spreiz:.6}),ge);
     u.schauFolge(t,[[-9,R.re.position.clone(),.7],[TA-.12,V(.52,1.85,.2),.6,.25]]);mf(u,t,[[0,'schlau',1],[TA-.05,'selig2',1.1]]);u.reden(t,{worte:w1});if(t>TA+.3)u.reden(t,{worte:w2});ST(u,t,1);
     steh(h,[-.02,0,2.05],PI,t,{beugen:.08*abs(sin(t*9))*.4});haeng(h,'l');flach(h,'r',mund(h).add(h._r_(-.01,-.040,.030)),{finger:h._r_(.85,.45,-.1).normalize(),flaeche:h._r_(.1,0,-1).normalize(),ellbogen:h._r_(-.9,-.5,.2)},.15);h.schau(u.k.kopf.getWorldPosition(V()),.7);mf(h,t,[[0,'kichert',1.2]]);m.schau(u.k.kopf.getWorldPosition(V()),.7);mf(m,t,[[0,'empoert',.8]]);kollRuhig(KO,t,V(0,1.5,2),'gespannt');
-    if(t<TA-.18){haeng(m,'l');vorSich(u,R,t,'r','l',{w0:.45});knopf(b,u,R,t)}else kamBahn(b,t,[[TA-.18,[.36,1.60,-.02],[.34,1.56,1.5],38],[E,[.36,1.60,.12],[.34,1.565,1.5],37]]);b.fokus(u.k.kopf,{blende:t<TA-.18?0:.6})}},'Murat');
+    if(t<TA-.18){haeng(m,'l');vorSich(u,R,t,'r','l',{w0:.55,...GR});knopf(b,u,R,t)}else kamBahn(b,t,[[TA-.18,[.36,1.60,-.02],[.34,1.56,1.5],38],[E,[.36,1.60,.12],[.34,1.565,1.5],37]]);b.fokus(u.k.kopf,{blende:t<TA-.18?0:.6})}},'Murat');
 // ---------- 22 Moment. Der Regler ist doch ab!
 const moment=S('22_moment',27,b=>{const {R,m,u,h,ST,KO}=trio(b),TR=b.zeit(28,'Regler')-.05,TB=b.zeit(28,'ab')-.04,E=b.dauer;R.re.dreh(-1);
   return t=>{R.ve.setze(12.4,0,0);const s=s1(t,TB,TB+.14);steh(m,NP,PI-.10,t*.35,{beugen:-.03*s});steh(u,MP,PI+.12,t*.35+1,{beugen:-.03*s});steh(h,HP,PI,t);
