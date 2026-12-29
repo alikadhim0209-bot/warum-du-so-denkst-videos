@@ -10,6 +10,8 @@ alle = [q for q in F['sfx'] if q['t'] < G] + [q for q in C['sfx'] if q['t'] >= G
 mood = sorted([m for m in F['mood'] if m[0] < G] + [m for m in C['mood'] if m[0] >= G])
 for q in alle:
     if q['name'] == 'wind': q.update(name='r_sturmwind', dauer=q.get('dauer') or 2.5)  # Dachluke
+for q in alle:
+    if q['name'].startswith('r_') and q['name'] != 'r_sturmwind': q.update(was=q['name'], name='raum', vol=q['vol'] * 1.3)  # Teil F: Raumklang als Geraeusch
 kap = lambda i: i.split('#')[0]; nr = lambda i: int(i.split('#')[1])
 # --- Doppelte weg, je Kapitel und Klang; Stufen beim Tragen steigen, beim Hinabgehen fallen sie
 sfx, da = [], set()
@@ -31,7 +33,7 @@ for i, t0, d, _ in shots:
     for t, w, v, du in r:
         if not gruppen or t - gruppen[-1][0] > .03: gruppen.append((max(t, t0), dict(gruppen[-1][1]) if gruppen else {}))
         gruppen[-1][1][w] = (v, du)
-    if not gruppen or gruppen[0][0] > t0 + .05: gruppen.insert(0, (t0, {k: v for k, v in letzt.items() if k != 'schallplatte'}))
+    if not gruppen or gruppen[0][0] > t0 + .05: gruppen.insert(0, (t0, {k: v for k, v in letzt.items() if k not in ('schallplatte', 'r_garten', 'r_uhr')} or {'r_flur': (.3, 0)}))
     platte = stueck(t0) == 'schallplatte' or i == 'helfer#14'
     for t, g in gruppen:
         g = {k: v for k, v in g.items() if k not in ('keine', 'schallplatte')}
