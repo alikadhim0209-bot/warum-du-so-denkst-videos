@@ -1,17 +1,10 @@
-wecker.1 dry, amused, brisk
-wecker.2 matter of fact, a little proud of him
-wecker.3 dry, bureaucratic
-wecker.4 deadpan, perfectly calm, sly
-wecker.5 warm, amused
-wecker.6 suddenly low and serious
-wecker.7 tense, quickening
-wecker.8 quiet, tense
-wecker.9 very quiet, warm, almost tender
-wecker.10 tense, building, slowing down at the lantern
-wecker.11 alarmed, then sharp and certain
-wecker.12 short, decisive
-wecker.13 breathless relief, slow
-wecker.14 warm, calm again
-wecker.15 gruff, embarrassed, tender underneath
-wecker.16 cheerful, light
-wecker.17 warm, smiling, last words very slow
+wecker.1 dry
+wecker.4 deadpan
+wecker.6 serious
+wecker.9 warm
+wecker.10 tense
+wecker.11 alarmed
+wecker.13 relieved
+wecker.14 calm
+wecker.15 embarrassed
+wecker.17 warm

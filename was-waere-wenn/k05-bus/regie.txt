@@ -1,15 +1,10 @@
-bus.1 dry, bureaucratic, brisk
-bus.2 conspiratorial, amused
-bus.3 puzzled, slowing down
-bus.4 short, warm, surprised
-bus.5 patient, then delighted, then brisk again
-bus.6 outraged office boss, spluttering
-bus.7 crisp, efficient, smug
-bus.8 curious, slower, gentler
-bus.9 very old lady, friendly, clear, a bit formal, writing a letter
-bus.10 very old lady, simple and honest, no self-pity
-bus.11 calm, warm, slow
-bus.12 patient, hopeful
-bus.13 moved, smiling, quiet wonder
-bus.14 matter of fact, proud
-bus.15 dry, warm, very short
+bus.1 dry
+bus.4 warm
+bus.6 outraged
+bus.7 smug
+bus.8 curious
+bus.9 old, friendly
+bus.10 quiet
+bus.11 calm
+bus.13 moved
+bus.15 dry

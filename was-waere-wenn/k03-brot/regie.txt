@@ -1,19 +1,13 @@
-brot.1 dry, intrigued, setting up a riddle
-brot.2 alarmed, rushing in, bright young woman
-brot.3 perfectly calm, stubborn, gravelly
-brot.4 amused, then brisk like someone adding up a bill
-brot.5 light, proud of her
-brot.6 slowing down, uneasy
-brot.7 worried, quiet, old village woman
-brot.8 tense, each sentence slower
-brot.9 urgent, building
-brot.10 fast, triumphant, amused
-brot.11 hushed, holding breath
-brot.12 counting, hope rising with every number
-brot.13 the hope stops, flat, very still
-brot.14 tender, slow, determined
-brot.15 quiet relief, smiling
-brot.16 exhausted, grumbling, deeply grateful underneath
-brot.17 warm, back to normal
-brot.18 suspicious, a little worried, gravelly
-brot.19 perfectly calm, stubborn, copying the boss
+brot.1 dry
+brot.2 alarmed
+brot.3 calm
+brot.6 uneasy
+brot.7 worried
+brot.9 urgent
+brot.11 hushed
+brot.13 flat
+brot.14 tender
+brot.15 relieved
+brot.16 exhausted
+brot.18 worried
+brot.19 calm
