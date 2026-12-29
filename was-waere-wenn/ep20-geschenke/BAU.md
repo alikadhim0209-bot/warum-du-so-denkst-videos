@@ -30,3 +30,12 @@ Mehrere Fahrten eines Zustands in **einem** Aufruf: `--fahrt a_t,b_t`. Kein Befe
 
 ## Abgabe
 Bogen je Kapitel mit zwei Bildern je Einstellung: `uebergabe/ep20/bogen/NN_kapitel.jpg`, unter 390 KB. Meldung höchstens 15 Zeilen: was fertig ist, was wirklich angesehen wurde, was offen oder unschön ist, welche gemeinsamen Dateien ergänzt wurden. Ehrlich.
+
+## Gelernt in Kapitel 08 (Muster: `shots3d/08_papier.js`, vor dem Bauen ganz lesen)
+- Schiefe Räume (`_s`, `_h`): Orte im Hausmaß durch `kippe(x, y, z)` schicken, Figuren stehen trotzdem senkrecht.
+- Eine Figur, die nach etwas greift: so hinstellen, dass die Arme **neben** dem Gesicht vorbeigehen (0,7 bis 1,2 m Abstand, Profil). Sonst liegt der Arm auf den Augen.
+- Zeigen im Profil: eigene Arme `{ L: [.75, -.8, 'point', 0, 'back'] }` statt `pointup`.
+- Liegen auf dem Bauch: `dreh: 78, rot: 99` und den Fußpunkt so schieben, dass der Kopf richtig liegt.
+- Zwei Figuren in einer Einstellung brauchen Abstand der Köpfe: im Standbild prüfen, dann `welt` schieben.
+- `noblink` für den Moment nach einem wichtigen Satz.
+- Bogen: `ep20-geschenke/bogen.sh <kapitel> <NN_kapitel> <Zahl der Einstellungen>`.
