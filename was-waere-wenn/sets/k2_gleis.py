@@ -126,6 +126,7 @@ def dorf(an):
 
 
 def welt(an):
+    if not an: _f = bl.window; bl.window = lambda *q, **w: _f(*q, **{**w, 'glass': '#05070f', 'lit': False, 'frame': '#5a6078'})   # Stromausfall: Scheiben wirklich schwarz
     gelaende(); halme(2600); gleis(); strasse()
     andreaskreuz(-5.5, -3.6, 270); andreaskreuz(5.5, 3.6, 90)
     schrankenfuss(-4.8, -3.5); schrankenfuss(4.8, 3.5)

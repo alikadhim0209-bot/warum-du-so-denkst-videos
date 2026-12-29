@@ -10,7 +10,7 @@ const OPA = { ...E1.opasteht, ...OHNE, voice: 'OPA', h: 1.72, pants: HOSE, shoes
 const C = {
   opab: { ...OPA, outfit: 'tshirt', pattern: 'stripes', top: HOSE, top2: '#dfe8f2', sleeve: HOSE, cuff: '#94a9c2', badge: knoepfe },
   opaj: { ...OPA, outfit: 'cardigan', top: '#c77b35', top2: '#dfe8f2', sleeve: '#c77b35', cuff: '#8a4f22' },
-  lok: { voice: 'LOK', build: 'adult', h: 1.84, skin: '#c98f66', iris: '#4a2a18', nose: 'rund', bags: .5, wrinkles: .4, hair: 'short', hairC: '#3a2620', beard: 1, stacheC: '#4a3024', hat: 'flat', hatC: '#2f4a86', outfit: 'overall', top: '#f3ead6', over: '#ef8a2c', pants: '#2f3a5e', shoes: '#2b2440', seed: 202 },
+  lok: { voice: 'LOK', build: 'adult', h: 1.84, skin: '#c98f66', iris: '#4a2a18', nose: 'rund', bags: .5, wrinkles: .4, hair: 'short', hairC: '#3a2620', beard: 1, bartart: 'straehnen', stacheC: '#5a3a28', hat: 'flat', hatC: '#2f4a86', outfit: 'overall', top: '#f3ead6', over: '#ef8a2c', pants: '#2f3a5e', shoes: '#2b2440', seed: 202 },
   busf: { ...E1.busfahrer, seed: 203 }, dorf1: { ...E1.trommel, seed: 204 }, dorf2: { ...E1.akkordeon, seed: 205 }, kid1: { ...E1.kiga2, seed: 206 }, kid2: { ...E1.kiga4, seed: 207 },
 };
 ['freund1', 'm1', 'jule14', 'm2', 'm3', 'kind3', 'm7', 'm8', 'freund3', 'm11', 'schwester'].forEach((n, i) => { C['g' + (i + 1)] = { ...E1[n], hat: undefined, seed: 210 + i }; });
