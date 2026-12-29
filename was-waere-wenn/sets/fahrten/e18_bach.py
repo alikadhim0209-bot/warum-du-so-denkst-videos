@@ -19,6 +19,8 @@ if ANSICHT in 'tn':
 if ANSICHT == 'n':
     _F('reihe', *zug((.6, -3.4, 1.5), (4.5, .3, 1.0), (.9, -3.1, 1.5), (5.0, .3, 1.0), 28, 2), puppen=[P(PAPA, x, .2 * (x % 2)) for x in (1.1, 2.3, 3.5, 4.7, 6)])     # die Reihe auf Miras Seite, laengs des Pfads
     _F('reihel', *zug((-.6, -3.4, 1.5), (-4.5, .3, 1.0), (-.9, -3.1, 1.5), (-5.0, .3, 1.0), 28, 2), puppen=[P(PAPA, x, .2 * (x % 2)) for x in (-1.1, -2.3, -3.5, -4.7, -6)])
+    _F('wange', *zug((.1, -1.75, .66), (.01, 0, .56), (.02, -1.35, .64), (.01, 0, .56), 34, 2), puppen=_zwei)       # nur die beiden Kinder, die Maenner ganz aus dem Bild
+    _F('mschulter', *zug((-.95, -1.25, .98), (.34, 0, .62), (-.85, -1.1, .95), (.34, 0, .62), 33, 2), puppen=_zwei)       # ueber Miras Schulter auf DU
     _F('kragen', *zug((.12, -1.5, 1.32), (.34, 0, 1.24), (.2, -1.15, 1.3), (.36, 0, 1.23), 40, 2), puppen=_zwei)       # die Hand am Kragen des Einbrechers
     _F('baby', *zug((3.0, -1.7, 1.25), (3.35, .3, 1.15), (3.1, -1.4, 1.22), (3.38, .3, 1.15), 34, 2), puppen=[P(PAPA, 3.3, .3)])
     _F('unten', *zug((.05, -.95, -.18), (0, .2, 1.05), (.02, -.85, -.18), (0, .2, 1.1), 24, 2), puppen=_zwei)            # aus Sicht der Enten nach oben

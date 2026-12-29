@@ -32,17 +32,19 @@ module.exports = (S, T) => {
   // 7 trocken
   S(7, B, f('halb'), k => { nacht(k, .3); k.weg([.55, .8, 'sanft']); H.umarmung(k, { u: 0, ein: [[0, 'surprised'], [1.0, 'worried']], pol: 'happy', mira: 'surprised', du: 'surprised' }); });
   // 8 weit, dann die Kinder
-  S(8, B, f('weit'), k => { nacht(k); k.weg([.3, 1, 'sanft']); reihe(k, { ohne: [] }); enten(k); H.umarmung(k, { u: 0, mira: 'curious', du: 'curious' }); });
-  S([8, 'In'], B, f('nah'), k => { nacht(k, .3); k.weg([0, .4, 'sanft']); H.umarmung(k, { u: 0, mira: [[0, 'surprised'], [1.2, 'happy']], du: [[0, 'surprised'], [1.5, 'happy']] }); });
+  // 8a ganz nah: die beiden Zaehler der Maenner, beide 0, beide halten fest
+  S(8, B, f('nah'), k => { nacht(k, .3); k.weg([.5, .7, 'lin']); H.zweiZaehler(k, 0, 0, { h1: '#3f6fd0', h2: '#e8b48c' }); });
+  S([8, 'In'], B, f('unten'), k => { nacht(k, .3); k.weg([0, 1, 'sanft']); H.umarmung(k, { u: 0, mira: [[0, 'surprised'], [1.2, 'happy']], du: [[0, 'surprised'], [1.5, 'happy']] }); });
+  S([8, 'seid'], B, f('tief'), k => { nacht(k, .3); k.weg([.2, .8, 'sanft']); H.umarmung(k, { u: 0, mira: 'happy', du: 'happy' }); });
   // 9 Uhr, dann Arme: zu hoch, zu tief
-  S(9, B, f('reihe'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); reihe(k, { emo: 'curious', ohne: ['leute5', 'leute7'] }); k.prop('uhr18', { welt: [2.75, -.2], h: 21, m: 58, s: .74 }); });
-  S([9, 'Ihr'], B, f('nah'), k => { nacht(k, .25); k.weg([.4, .75, 'sanft']); const t = k.t, w = Math.sin(t * 3.1), v = Math.sin(t * 2.6 + 1), z = -.6; k.sfx('stoff', .5, .3); k.sfx('stoff', 1.5, .3); H.umarmung(k, { u: .12, mira: 'curious', du: 'curious', sm: { greif: { R: { welt: [.1, -.25, z + .72 + .16 * w] } } }, sd: { greif: { L: { welt: [-.1, -.25, z + .62 - .18 * v] } } } }); });
+  S(9, B, f('reihe'), k => { nacht(k, .3); k.weg([0, .5, 'sanft']); reihe(k, { emo: 'curious', ohne: ['leute5', 'leute7'] }); k.prop('uhr18', { welt: [1.75, -.35], h: 21, m: 58, s: .74 }); });
+  S([9, 'Ihr'], B, f('wange'), k => { nacht(k, .25); k.weg([0, .4, 'sanft']); const t = k.t, w = Math.sin(t * 3.1), v = Math.sin(t * 2.6 + 1), z = -.6; k.sfx('stoff', .5, .3); k.sfx('stoff', 1.5, .3); H.umarmung(k, { u: .12, mira: 'curious', du: 'curious', sm: { greif: { R: { welt: [.1, -.25, z + .72 + .16 * w] } } }, sd: { greif: { L: { welt: [-.1, -.25, z + .62 - .18 * v] } } } }); });
   // 10 Dann schon. Eine einzige ruhige Einstellung, nichts sonst
-  S(10, B, { ...f('nah'), off: -.3 }, k => { H.raum(k, 'r_nacht', .15); k.mood('m_abschied'); k.weg([.6, 1, 'sanft']); k.sfx('stoff', .35, .4); H.umarmung(k, { u: rampe(k, .1, 1.0), mira: [[0, 'happy'], [.7, 'touched'], [1.6, 'calm']], du: [[0, 'happy'], [.7, 'touched']], pol: 'calm', ein: 'touched' }); });
+  S(10, B, { ...f('wange'), off: -.3 }, k => { H.raum(k, 'r_nacht', .15); k.mood('m_abschied'); k.weg([.3, .8, 'sanft']); k.sfx('stoff', .35, .4); H.umarmung(k, { u: rampe(k, .1, 1.0), mira: [[0, 'happy'], [.7, 'touched'], [1.6, 'calm']], du: [[0, 'happy'], [.7, 'touched']], pol: 'calm', ein: 'touched' }); });
   // 11 bis 13 nah, Wange an Wange
   S(11, B, f('halb'), k => { nacht(k, .25); k.weg([.6, 1, 'sanft']); H.umarmung(k, { du: 'touched', mira: 'happy', pol: 'calm', ein: 'touched' }); });
-  S(12, B, f('nah'), k => { nacht(k, .25); k.weg([.5, .9, 'sanft']); H.umarmung(k, { du: [[0, 'touched'], [1.4, 'surprised'], [2.4, 'happy']], mira: 'happy', pol: 'calm', ein: 'touched' }); });
-  S(13, B, f('nah'), k => { nacht(k, .25); k.weg([.9, 1, 'sanft']); H.umarmung(k, { du: 'happy', mira: 'happy', pol: 'calm', ein: 'touched' }); });
+  S(12, B, f('mschulter'), k => { nacht(k, .25); k.weg([0, 1, 'sanft']); H.umarmungVonMira(k, { du: [[0, 'touched'], [1.4, 'surprised'], [2.3, 'happy']] }); });
+  S(13, B, f('wange'), k => { nacht(k, .25); k.weg([.8, 1, 'sanft']); H.umarmung(k, { du: 'happy', mira: 'happy', pol: 'calm', ein: 'touched' }); });
   // 14 die Enten sehen nach oben, warten auf Broetchen
   S(14, B, f('enten'), k => { nacht(k, .35); k.weg([0, .8, 'sanft']); enten(k, { guck: rampe(k, .3, 1.0) }); k.sfx('ente', 1.1, .5); });
 };
