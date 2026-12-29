@@ -319,6 +319,7 @@ Aus der Prüfung von Film 61 bis 64:
 - Keine helle Strähne im dunklen Haar, keine langen Striche als Wasserspritzer: Beides wirkt wie ein Fehler.
 
 **Aus den Filmen 65 bis 68 (29.12.):**
+- **Verdächtige nie mit Zeichen einer Gruppe zeigen:** keine schwarzen Krempenhüte mit langem Bart, keine Kopftücher, Kreuze, Trachten, auch nicht aus Versehen neben Wörtern wie „Bande“, „Dieb“ oder „Betrüger“. Comic-Zeichen nehmen: Sonnenbrille oder Augenmaske.
 - Tritt zur Kamera hin wirkt wie Marschieren -> quer zum Bild treten, Figur eine Beinlänge neben das Ziel stellen, das Ziel kippt sichtbar.
 - Fallendes Laub zieht vor Gesichter -> Blätter von Anfang an um die Linie Kamera–Kopf herumleiten.
 - Haken-Text verdeckt das Ortsschild -> vor dem Bau eine freie Ecke für den Text und eine für das Schild festlegen.

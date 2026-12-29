@@ -1,11 +1,12 @@
 // Bilder 23–33: Einbildung, Nachtbüro, Auflösung, Karten, Funk
 import {T,V,W,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,L,D,rwagen,haube,strasse,herde,wache,TI,STUHL,PAPP,TUER,ZW,S,kopf,stell,spitze,halteKarte,halteFunk,lieg,sitz} from './ort.js';
-import {BLATTAN,hookFinn} from './s_a.js';import {babyArm,babyHand,fuesse,preisEcke} from './s_b.js';
+import {BLATTAN,hookFinn} from './s_a.js';import {brilleBauen} from '../../engine/zubehoer.js';import {babyArm,babyHand,fuesse,preisEcke} from './s_b.js';
 const max0=x=>Math.max(0,x);
 // ---------- 25: Eine Bande? Aber alle Papiere sind echt
-const hut=(b,m,h=.135,r=.108,s=1)=>{const g=new T.Group(),k=b.mat('#141416',{rau:.85}),bd=b.mat('#3a2f2c',{rau:.7});b.dreh([[r*1.85,.004],[r*1.80,.012],[r*1.08,.010],[r*1.03,.030],[r*.96,.105],[r*.80,.128],[r*.35,.118],[0,.112]],k,null,null,{eltern:g,seg:48}).material.side=T.DoubleSide;b.zylinder(r*1.045,.024,bd,[0,.028,0],null,{oben:r*1.03,eltern:g});g.position.set(0,h,-.004);g.rotation.x=.10;m.k.kopf.add(g);g.gr=s;return g};
-const s25=S('bande',31,b=>{const O=strasse(b,{zeit:'abend',ziel:[-3.4,1.2,0],weite:4}),y=L.blond(b),e=L.ewa(b),r=L.riese(b),bb=L.baby(b),m=L.finn(b,{zeichen:true}),w=rwagen(b,{art:'modern',farbe:L.FB.wagen,saat:2}).platz(-2.02,1.54,PI),lu=D.lupe(b),h=herde(b,[[-6.1,-1.4,1.4],[-6.4,.9,1.6],[-7.2,-.2,1.5]]);const TP=b.zeit(32)-.03,TB=b.zeit(32,'echt')-.05;const HU=[hut(b,y,.125,.128),hut(b,e,.112,.126),hut(b,r,.118,.116),hut(b,bb,.095,.100)];const K=['blond','ewa','riese'].map(q=>D.karte(b,{wer:q}));b.punkt([-1.9,2.3,-.1],'#ffdcb0',5,5);const XF=-3.13;
-  return t=>{w.setze(t);const an=t<TP?1:0,wg=1-s1(t,TP,TP+.10);HU.forEach(q=>{q.visible=wg>.02;q.scale.setScalar(Math.max(.01,wg))});const ru=s1(t,TP,TP+.22);
+// Einbildung: alle vier mit schwarzer Sonnenbrille wie im Comic (keine Hüte: neben „Bande“ sähe das nach einer echten Gruppe aus)
+const dunkel=m=>{const alt=m.brille,g=brilleBauen(m,{form:'sonnenbrille',farbe:'#0c0c0e'}),y0=g.position.y;return w=>{g.visible=w>.02;g.position.y=y0+.05*(1-w);if(alt)alt.visible=!g.visible}};
+const s25=S('bande',31,b=>{const O=strasse(b,{zeit:'abend',ziel:[-3.4,1.2,0],weite:4}),y=L.blond(b),e=L.ewa(b),r=L.riese(b),bb=L.baby(b),m=L.finn(b,{zeichen:true}),w=rwagen(b,{art:'modern',farbe:L.FB.wagen,saat:2}).platz(-2.02,1.54,PI),lu=D.lupe(b),h=herde(b,[[-6.1,-1.4,1.4],[-6.4,.9,1.6],[-7.2,-.2,1.5]]);const TP=b.zeit(32)-.03,TB=b.zeit(32,'echt')-.05;const HU=[y,e,r,bb].map(dunkel);const K=['blond','ewa','riese'].map(q=>D.karte(b,{wer:q}));b.punkt([-1.9,2.3,-.1],'#ffdcb0',5,5);const XF=-3.13;
+  return t=>{w.setze(t);const an=t<TP?1:0,wg=1-s1(t,TP,TP+.10);HU.forEach(q=>q(wg));const ru=s1(t,TP,TP+.22);
     // an der Mauer: Blond links, Ewa Mitte, Riese mit Baby rechts
     stell(y,-4.02,.92,PI/2-.10);y.stehen(t,{beugen:-.05*ru+.04*an,atem:sin(t*2)});y.fuss('l',y._p(.10,0,.20));y.fuss('r',y._p(-.10,0,.14));
     stell(e,-4.02,.20,PI/2);e.stehen(t+2,{beugen:-.05*ru,neigen:-.03*ru,atem:sin(t*2.2)});e.fuss('l',e._p(.08,0,.16));e.fuss('r',e._p(-.09,0,.22));stell(r,-4.00,-.48,PI/2+.10);r.stehen(t+1,{beugen:-.03*ru,atem:sin(t*1.8)});r.fuss('l',r._p(.13,0,.12));r.fuss('r',r._p(-.13,0,.18));babyArm(r,bb,t);babyHand(bb,'l',[.085,.36,.115]);babyHand(bb,'r',[.05,.34,.135]);r.bart67.setze(null,t);
