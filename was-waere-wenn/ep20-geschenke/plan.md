@@ -19,7 +19,7 @@ Was daraus folgt, nur zeigen, nicht als neue Regel erklären:
 ## Wer weiß was, wann
 | Wer | Was |
 |---|---|
-| Mama | alles, seit sechs Jahren. Sagt „Lass liegen“ und lügt nie: Jeder Satz von ihr stimmt beim zweiten Ansehen |
+| Mama | alles, seit sechs Jahren. Sagt „Lass liegen“ und schwindelt nur einmal, bei den Schuhen (03). Was sie über den Zettel sagt, stimmt beim zweiten Ansehen Wort für Wort |
 | Uwe | sieht sofort, dass es ein Geschenk ist („Der ist eingepackt.“). Von wem, weiß er nicht |
 | Papa | weiß nur, dass Mama nicht darüber redet. War an dem Abend nicht zu Hause |
 | DU | erinnert sich nicht. Denkt ab 05, der Zettel sei von Opa. Erfährt es in 08 |
@@ -65,7 +65,7 @@ Zettel (01 → 11) · Suppe (01 → 07, 10) · „Der will nur nach oben.“ und
 Gefahr bleibt freundlich: Niemand hängt außen am Haus, niemand fällt weiter als bis zum Teppich, Fensterbank immer hoch genug.
 
 ## Abstand
-Folge 6: Haus wechselt nachts den Ort, hier fliegt es einmal und hängt fest. Folge 10: Schnur am Versprechen, hier ein echtes Seil, das reißt. Folge 17: Mama verschweigt aus Angst und lügt, hier verschweigt sie ein Geschenk und sagt nie etwas Falsches. Folge 16: „Knie“ als Ausrede; „Schuhe zubinden“ ist verwandt, wird aber sofort im Bild widerlegt und am Ende umgedreht.
+Folge 6: Haus wechselt nachts den Ort, hier fliegt es einmal und hängt fest. Folge 10: Schnur am Versprechen, hier ein echtes Seil, das reißt. Folge 17: Mama verschweigt aus Angst und lügt, hier verschweigt sie ein Geschenk und sagt über den Zettel nichts Falsches. Folge 16: „Knie“ als Ausrede; „Schuhe zubinden“ ist verwandt, wird aber sofort im Bild widerlegt und am Ende umgedreht.
 
 ## Vorbild | Muster | neu
 | Vorbild | Muster | neu |
