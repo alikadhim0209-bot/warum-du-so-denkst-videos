@@ -54,7 +54,7 @@ module.exports = (S0, T) => {
   // 7 Warum riecht es heute nicht?
   S(7, 'h', 'dorf', k => { k.weg([.6, 1, 'lin']); k.cam([[0, 560, 850, 1.25], [k.d, 560, 840, 1.38]]); k.hand(1.5); k.schaerfe(3.4, 4); raum(k, 'r_nacht', .35); k.mood('keine'); H.nebelwand(k, { ...DICK, ab: 5, dicht: 6 }); leute(k, { je: () => ({ weich: 3.5 }) }); const w = k.w('riecht'); A(k, 'dorffrau', [.3, 4.2], { blick: [[0, 108], [w - .2, 108], [w + .4, 72]], emo: [[0, 'worried'], [w, 'scared']], arms: { L: [.0, .3, 'grip', 0, 'front'], R: [.0, .34, 'grip', 0, 'front'] }, ...FR }); });
   // 8a Nele guckt auch
-  S(8, 'h', 'nele', k => { k.weg([0, .7, 'lin']); k.hand(1.5); raum(k, 'r_nacht', .35); tuer(k, { auf: .85 }); H.nebelwand(k, { ...DICK, ab: 4, dicht: 14, max: .6 }); nele(k, [-1.3, -.35, .05], { blick: [[0, 30], [.6, 82]], emo: [[0, 'confused'], [.7, 'surprised']], ...FR }); });
+  S(8, 'h', 'nele', k => { k.weg([0, .7, 'lin']); k.hand(1.5); raum(k, 'r_nacht', .35); tuer(k, { auf: .85 }); H.nebelwand(k, { ...DICK, ab: 4, dicht: 14, max: .6 }); nele(k, [-1.3, -.35, .05], { noblink: 1, blick: [[0, 30], [.6, 82]], emo: [[0, 'confused'], [.7, 'surprised']], ...FR }); });
   // 8b Da ist kein Hafen, nur Nebel
   S([8, 'Da'], 'h', 'kai', k => { k.weg([0, .5, 'lin']); k.hand(2); raum(k, 'r_meer', .4); k.mood('m_spannung'); H.nebelwand(k, { ...DICK, ab: 5, dicht: 4.5, max: .99 }); schwaden(k); });
   // 8c Sieben Boote sind draussen: sieben Namen am Brett, sieben leere Poller
@@ -89,7 +89,7 @@ module.exports = (S0, T) => {
   // 14b und legt es in die Glut
   S([14, 'Und'], 'i', 'glut', k => { k.weg([.2, 1, 'lin']); k.hand(1.3); raum(k, 'r_wohnung', .2); const g = k.w('Glut'); k.sfx('zisch', g, .7); k.sfx('feuer_klein', 0, .7, { dauer: k.d }); const u = gl(k.t / g), z = mix(1.25, .9, u), y = mix(1.7, 2.42, u); schieber(k, 7, () => 1); k.prop('k3_stulle', { welt: [0, y - .16, z + .02], s: 1.5, brand: clamp((k.t - g) / 1.1), schatten: 0 }); if (k.t < g + .5) hand(k, [.05, y - .2 - Math.max(0, k.t - g) * 1.4, z + .1]); glut(k); H.rauch(k, [0, 2.15, 1.05], { t0: g + .1, n: 14, leben: 1.6, auf: .75, gross: .4, a: .55, wind: [0, -.2], breit: .15 }); });
   // 14c Der duenne Rauch steigt aus dem Schornstein in den Nebel
-  S([14, 'Glut'], 'h', 'dach', k => { k.weg([0, .9, 'lin']); k.hand(1.5); raum(k, 'r_nacht', .3); k.sfx('stille', 0, 1, { dauer: k.d }); H.nebelwand(k, { ...DICK, ab: 9, dicht: 12, max: .88 }); H.rauch(k, [-4.4, 1.2, 7.7], { n: 26, leben: 2.4, wind: [.3, 1.6], auf: 1.0, gross: .8, a: .55, breit: .2, t0: -.6 }); }, { off: .5 });
+  S([14, 'Glut'], 'h', 'dach', k => { k.weg([0, .9, 'lin']); k.hand(1.5); raum(k, 'r_nacht', .3); k.sfx('stille', 0, 1, { dauer: k.d }); H.nebelwand(k, { ...DICK, ab: 9, dicht: 12, max: .88 }); H.rauch(k, [-4.4, 1.2, 7.7], { n: 26, leben: 2.4, wind: [.3, 1.6], auf: 1.0, gross: .8, a: .55, breit: .2, t0: -.6 }); }, { off: .15 });
   // 15 Sieben
   S(15, 'h', 'kai', k => { k.weg([.5, .9, 'sanft']); raum(k, 'r_meer', .45); k.mood('m_warm2'); const s = k.w('Sieben'); k.sfx('schlauchboot', 0, .5, { dauer: k.d, dist: 8 }); k.sfx('familie_jubelt', s + .35, .8); H.nebelwand(k, { ...DICK, ab: 8, dicht: 8, max: .95 }); boote(k, [-9, -9, -9, -9, -9, -9, s]); schwaden(k, .5); }, { off: -.55 });
   // 16 Der Fischer: Puh. Heute habt ihr's aber uebertrieben.
