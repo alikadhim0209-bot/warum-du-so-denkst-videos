@@ -33,10 +33,12 @@ if ANSICHT == 'f':
     _g8('g08_gras', *zug((-5.6, -44.4, .42), (-13, -47.2, 1.0), (-6.3, -44.0, .5), (-13, -46.4, 1.05), 28, 3), puppen=[P(DU, x, y) for x, y in ((-10, -46), (-13, -48), (-12, -44), (-11, -49))])
     # Z6 tief und gross: das Feuer waechst, Blick nach Westen
     _g8('g08_feuer', *zug((9.6, -41.9, .4), (3.0, -41.2, 1.0), (8.6, -41.4, .36), (3.0, -40.6, 1.1), 27, 3))
-    # Z6 weit: Rauch jagt nach rechts
-    _g8('g08_rauch', *zug((21.0, -40.5, 2.3), (2.0, -39.0, 4.2), (19.4, -39.6, 2.1), (2.0, -37.8, 4.4), 27, 3))
-    # Z7 halb: Papa gegen den Sturm, DU steht links ausserhalb
-    _g8('g08_papa', *zug((-13.5, -45.4, 1.5), (-17.0, -44.9, 1.42), (-14.0, -45.2, 1.5), (-17.0, -44.8, 1.45), 34, 3), puppen=[_du, P(WIELAND, -16.9, -44.4)])
+    # Z6 weit: Rauch jagt von links (Brandfleck) nach rechts zu Zaun, Haus und Apfelbaum
+    _g8('g08_rauch', *zug((28.4, -53.0, 8.4), (4.0, -29.0, 1.8), (26.8, -51.2, 7.8), (3.6, -28.0, 2.0), 24, 3))
+    # Z8 sehr nah, schraeg von unten: DU sieht zu Papa hinauf
+    _g8('g08_unten', *zug((-15.42, -45.95, .72), (-17, -47.0, 1.12), (-15.62, -46.08, .74), (-17, -47.0, 1.14), 33, 3), puppen=[_du])
+    # Z7 halb: Papa gegen den Sturm, DU links im Bild
+    _g8('g08_papa', *zug((-13.4, -45.5, 1.5), (-17.0, -45.45, 1.3), (-13.9, -45.5, 1.5), (-17.0, -45.45, 1.32), 32, 3), puppen=[_du, P(WIELAND, -16.9, -44.4)])
     # Z9 halb und nah: Frau Sommer kniet
     _g8('g08_knie', *zug((-13.2, -48.9, 1.1), (-17.0, -47.75, .95), (-13.8, -48.6, 1.08), (-17.0, -47.75, .95), 32, 3), puppen=[_du, P((1.25, '#ff8a3c'), -16.95, -48.6)])
     _g8('g08_bitte', *zug((-14.6, -46.95, 1.12), (-16.95, -48.55, 1.0), (-15.1, -47.3, 1.12), (-16.95, -48.55, 1.02), 37, 3), puppen=[_du, P((1.25, '#ff8a3c'), -16.95, -48.6)])
