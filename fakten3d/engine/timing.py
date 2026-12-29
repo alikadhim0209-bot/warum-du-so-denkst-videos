@@ -39,7 +39,7 @@ def eins(m):
         for k in aus[1:]:b=np.concatenate([b[:-f],b[-f:]*(1-r)+k[:f]*r,k[f:]])
         for x in w:
             d0=sum(zu+f/48000 for _,_,q0,zu in t if x['start']>=q0-1e-6);x['start']-=d0;x['end']-=d0
-        roh=f'/tmp/{i}.wav';wavfile.write(roh,48000,np.clip(b,-32768,32767).astype(np.int16));TEMPO=1.10 if lang else round(min(TMAX,max(1.16,w[-1]['end']/ZIEL)),3)
+        roh=f'/tmp/{i}.wav';wavfile.write(roh,48000,np.clip(b,-32768,32767).astype(np.int16));TEMPO=round(min(1.13,max(1.10,w[-1]['end']/74)),3) if lang else round(min(TMAX,max(1.16,w[-1]['end']/ZIEL)),3)
     subprocess.run(['ffmpeg','-v','error','-y','-i',roh,'-af',f'atempo={TEMPO},adelay={int(VOR*1000)}:all=1,{LAUT}','-ar','48000','-ac','1','-b:a','160k',f'{d}/stimme.mp3'],check=True)
     sa=[];cur=[]
     for x in w:
