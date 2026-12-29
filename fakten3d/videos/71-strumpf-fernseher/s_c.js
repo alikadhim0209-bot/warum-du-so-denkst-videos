@@ -15,11 +15,11 @@ const gegenueber=F('11_gegenueber',25.25,b=>{ST.himmelAbend(b);const B=new W.Bau
     [26.44,27.13,27.86].forEach((T0,i)=>{const e=g<T0?.05:1+.35*exp(-(g-T0)*9);Z[i].li.intensity=l0[i]*e;V0[i].material.opacity=g<T0?.80:.80*exp(-(g-T0)*22)});
     const ti=.40*s1(g,28.52,28.80),wo=.03*sin(g*3);
     // Glatzkopf klebt
-    steh(m,[-.05,ST.ET[0],-1.03],-PI/2-.55,g,{beugen:.26-.14*s1(g,28.3,28.6),kopf:[.04,0,-ti]});const kl=huepfer(g,26.55,.24,.10)+huepfer(g,26.85,.24,.10);klebt(m,'r',Z[0].tv,.25,.10,{hoch:kl,fi:[-.6,.8,0]});klebt(m,'l',Z[0].tv,.20,-.14,{fi:[-.8,.6,0]});m.schau(Z[0].tv.hz.localToWorld(V(0,0,0)),.8);mf(m,g,[[0,'zunge71',1],[28.4,'schmal71',.8]]);
+    steh(m,[-.05,ST.ET[0],-1.03],-PI/2-.55,g,{beugen:.38-.26*s1(g,28.3,28.6),kopf:[.04,0,-ti]});const kl=huepfer(g,26.55,.24,.10)+huepfer(g,26.85,.24,.10);klebt(m,'r',Z[0].tv,.25,.10,{hoch:kl,fi:[-.6,.8,0]});klebt(m,'l',Z[0].tv,.27,-.10,{fi:[-.8,.6,0]});m.schau(Z[0].tv.hz.localToWorld(V(0,0,0)),.8);mf(m,g,[[0,'zunge71',1],[28.4,'schmal71',.8]]);
     // altes Paar rückt Stuhl an Stuhl
     const q1=ruck(g,[[0,.62],[27.20,.48,.17],[27.52,.34,.17],[27.80,.20,.17]]),q2=ruck(g,[[0,1.02],[27.36,.90,.17],[27.66,.78,.17],[27.95,.66,.17]]);for(const [p,q,st,zz,k] of [[o,q1,s1_,-1.42,0],[a,q2,s2_,-.78,1]]){sitzt(p,[q.z,ST.ET[1]+q.h,zz],-PI/2,g+k,{beugen:.10-.08*q.v,kopf:[.02,0,-ti]});stuhlAn(st,p);st.position.y=p.position.y;p.schau(Z[1].tv.hz.localToWorld(V(0,0,0)),.7);mf(p,g,[[0,'eifrig71',1],[28.4,'schmal71',.8]])}
     // junge Frau streicht glatt
-    const x=.10*sin((g-27.8)*7);steh(f,[-.12,ST.ET[2],-1.05],-PI/2-.55,g,{beugen:.18-.10*s1(g,28.3,28.6),kopf:[.03,0,-ti]});klebt(f,'r',Z[2].tv,.17+x*.6,.12-.06*sin((g-27.8)*7),{fi:[-.6,.8,0]});klebt(f,'l',Z[2].tv,.15+x*.4,-.06+.06*sin((g-27.8)*7),{fi:[-.8,.6,0]});f.schau(Z[2].tv.hz.localToWorld(V(0,0,0)),.8);mf(f,g,[[0,'eifrig71',1],[28.4,'schmal71',.8]]);
+    const x=.10*sin((g-27.8)*7);steh(f,[-.12,ST.ET[2],-1.05],-PI/2-.55,g,{beugen:.26-.18*s1(g,28.3,28.6),kopf:[.03,0,-ti]});klebt(f,'r',Z[2].tv,.17+x*.6,.12-.06*sin((g-27.8)*7),{fi:[-.6,.8,0]});klebt(f,'l',Z[2].tv,.21+x*.4,-.06+.06*sin((g-27.8)*7),{fi:[-.8,.6,0]});f.schau(Z[2].tv.hz.localToWorld(V(0,0,0)),.8);mf(f,g,[[0,'eifrig71',1],[28.4,'schmal71',.8]]);
     const c=i=>[[i===1?.45:.35,ST.ET[i]+1.55,3.1],[i===1?.02:-.06,ST.ET[i]+1.12,-.6]];kamBahn(b,g,[[25.2,[0,4.1,10.6],[0,3.6,0],50],[25.55,[0,4.1,9.7],[0,3.5,0],50],[26.20,[.30,2.6,4.6],[0,2.2,-.6],50],[26.48,...c(0),44],[26.95,[.33,ST.ET[0]+1.54,3.0],[-.06,ST.ET[0]+1.12,-.6],44],[27.20,...c(1),51],[27.68,[.43,ST.ET[1]+1.54,3.0],[.02,ST.ET[1]+1.12,-.6],51],[27.93,...c(2),44],[28.22,[.33,ST.ET[2]+1.54,3.0],[-.06,ST.ET[2]+1.12,-.6],44],[28.62,[.3,4.7,9.4],[0,3.75,-.6],52],[29.5,[.3,4.7,8.9],[0,3.75,-.6],52]])}});
 // ---------- Die ganze Straße
 const viele=F('12_strasse',29.40,b=>{const s=ST.strasse(b),m=L.laeufer(b),bu=ST.buendel(b);const bahn=new T.CatmullRomCurve3([V(-1.2,0,-18),V(-.8,0,-10),V(-.45,0,-5),V(-.42,0,-2.5),V(-.55,0,.2),V(-.75,0,4.2)],false,'centripetal'),GL=bahn.getLength();
@@ -29,7 +29,7 @@ const viele=F('12_strasse',29.40,b=>{const s=ST.strasse(b),m=L.laeufer(b),bu=ST.
     m.schau(g<30.75||g>31.4?V(-.6,1.5,3):m._p(0,.1,.9),.6);mf(m,g,[[0,'eifrig71',1],[30.85,'baff71',1],[31.35,'strahlt71',.8]]);
     kamBahn(b,g,[[29.3,[.40,1.45,3.7],[.28,.50,-3.4],41],[31.9,[.34,2.6,4.2],[.26,-.16,-3.0],42]]);mess(b,s.z,g,'Schild')}});
 // ---------- Können die alle falsch liegen?
-const zweifel=F('13_zweifel',31.85,b=>{const r=P.raum(b,{...O62,fern:false,strahl:0,gegen:true}),m=L.papa(b),f=L.mama(b),st=D.stuhl(b);dose(r);b.punkt([0,1.05,-1.45],'#b9cbe6',1.6,2.6);
+const zweifel=F('13_zweifel',31.85,b=>{const r=P.raum(b,{...O62,fern:false,strahl:0,gegen:true}),m=L.papa(b),f=L.mama(b),st=D.stuhl(b);dose(r);r.jacke.z.visible=false;b.punkt([0,1.05,-1.45],'#b9cbe6',1.6,2.6);
   return g=>{r.tick(g);const z=CH;const gr=s1(g,33.52,33.78);sitzt(m,[0,0,z],PI,g,{beugen:.05+.16*gr,kopf:[.02,0,.05*sin(g*1.3)]});stuhlAn(st,m);
     const w=lerp(.16,.34,s1(g,32.75,33.15))-.05*s1(g,33.2,33.45);if(gr<1)for(const n of ['l','r'])armMisch(m,n,()=>{},()=>frei(m,n,[w+.012*sin(g*7),1.04,.40],[0,.72,.68],[-1,0,.1],[.7,-.6,-.2],.12,{spreiz:.15}),s1(g,32.45,32.80));
     if(gr>0)for(const [n,s] of [['l',1],['r',-1]])armMisch(m,n,()=>{},()=>flach(m,n,m._p(s*.225,.49,.16),{finger:m._r_(-s*.15,-.90,.35).normalize(),flaeche:m._r_(-s,0,0),ellbogen:m._r_(s*.9,.1,-.6)},.8,{dau:.2}),gr);

@@ -5,7 +5,7 @@ import * as L from './leute.js';import * as D from './dinge.js';import {dorf,H,F
 export {T,V,W,kf,lerp,clamp,stufe,zufall,griffziel,malTex,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,lauf,kurve,PI,sin,cos,abs,exp,kneif,s1,quat,haut,mund,achsen,mix,weg,strecken,hook,L,D,dorf,H,FEN,UHR,KASTEN,DAECHER,mauer,M,A,markePixel};
 export const schaf=(b,o)=>{const s=schaf0(b,o);b.s.add(s);return s};
 // Szene ab Filmzeit von; bau liefert f(F). worte(satz) in Filmzeit
-const PRUEF=1;
+const PRUEF=0;
 export const S=(name,von,bau)=>({name,ab:von===0?0:von+.06,bau(b){const f=bau(b);let alt=-1;return t=>{f(t+von,t);if(PRUEF&&alt!==t){alt=t;b.s.updateMatrixWorld(true);const z=[];for(const q of b._marken||[]){try{const r=markePixel(b,q);const px=typeof r==='object'?(r.breite??r.px??JSON.stringify(r)):r;z.push('Z'+(typeof px==='number'?Math.round(px):px))}catch(e){z.push('?')}}b.s.traverse(o=>{if(o.k?.kopf&&o.visible){const p=o.k.kopf.getWorldPosition(V()).add(V(0,.06,0)),n=p.clone().project(b.cam);z.push(o.o.gesicht.slice(0,3)+'@'+p.toArray().map(v=>v.toFixed(2)).join(',')+'>'+n.x.toFixed(2)+','+(.5-.5*n.y).toFixed(2))}});console.log('F'+(t+von).toFixed(2)+' '+z.join(' | '))}}},von});
 export const kopf=m=>m.k.kopf.getWorldPosition(V()).add(V(0,.06,0));
 export const stell=(m,x,z,yaw,y=0)=>{m.position.set(x,y,z);m.rotation.set(0,yaw,0,'YXZ');m.updateMatrixWorld(true)};

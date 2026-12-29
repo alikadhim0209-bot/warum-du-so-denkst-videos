@@ -14,7 +14,7 @@ export function schneider(b,m,ban,sc,rest){const Zs=V(TX+.150,1.075,TZ-.12),Hd=V
       const f=clamp(ab/.22),y=lerp(1.07,TY+.02,f*f);rest.visible=true;rest.setze([[U[0],.085],[U[1],.085],[U[2].clone().lerp(V(TX+.16,TY+.02,TZ-.07),f),.08],[V(TX+.16+.05*f,max(TY+.05,y),TZ-.08-.05*f),.066]],{quer:X1,bund:[0,.25]})}
     return{H,Z}}}
 const max=Math.max,min=Math.min;
-const schnipp=F('01_schnipp',0,b=>{const r=P.raum(b,{jacke:false,dose:'tisch',strahl:0}),m=L.papa(b),f=L.mama(b),sc=D.schere(b),ba=D.band(b),re=D.band(b),fall=D.band(b,{n:16}),pose=schneider(b,m,ba,sc,re),st=D.stuhl(b,{zeichen:false});st.position.set(TX,0,TZ-.56);const H=hook(b,'Gleich wird\nes bunt!',{oben:.155,bis:1.15,breite:.48,akzent:'bunt',x:.23}),O=ort(b,'Schweden, 1962',{oben:.045,bis:2.3,breite:.36,x:0});r.dose.position.set(TX,TY+.126,TZ+.12);b.look('warm',{});
+const schnipp=F('01_schnipp',0,b=>{const r=P.raum(b,{jacke:false,dose:'tisch',strahl:0}),m=L.papa(b),f=L.mama(b),sc=D.schere(b),ba=D.band(b),re=D.band(b),fall=D.band(b,{n:16}),pose=schneider(b,m,ba,sc,re),st=D.stuhl(b,{zeichen:false});st.position.set(TX,0,TZ-.56);const H=hook(b,'Gleich wird\nes bunt!',{oben:.155,bis:.72,breite:.48,akzent:'bunt',x:.23}),H2=hook(b,'Gleich wird es bunt!',{oben:.055,bis:1.0,breite:.78,akzent:'bunt',ab:.28}),O=ort(b,'Schweden, 1962',{oben:.045,bis:2.3,breite:.36,x:0});r.dose.position.set(TX,TY+.126,TZ+.12);b.look('warm',{});
   return g=>{r.tick(g);gu(r,g,{nick:.5+.5*sin(g*3)});
     const S1=.27,S2=1.62;let auf=g<S1?1-s1(g,-.20,S1-.02):g<S2-.35?s1(g,.42,.62)*.9:g<S2?.9*(1-s1(g,S2-.22,S2)):.75*s1(g,S2+.12,S2+.35)*(1-s1(g,2.5,2.7));
     const q=pose(g,{auf,ab:g-S1,zweit:g-S2,heb:.35*s1(g,.5,.9)+.65*s1(g,1.9,2.4),zieh:g<S1?1:.2,weg:s1(g,.40,.7)*(1-s1(g,1.05,1.40))*.8+s1(g,1.95,2.4),kopf:[.16-.20*s1(g,2.0,2.5),.10+.14*s1(g,2.0,2.5),.10*cos(g*2.2)]});
@@ -23,7 +23,7 @@ const schnipp=F('01_schnipp',0,b=>{const r=P.raum(b,{jacke:false,dose:'tisch',st
     m.schau(g<1.95?q.Z:q.H.clone().add(V(0,-.05,0)),.85,{});mf(m,g,[[0,'zunge71',1],[1.95,'strahlt71',.8]]);
     // Mama erstarrt in der Tür
     steh(f,[-1.46,0,-2.05],.32,g*.4,{beugen:-.05*s1(g,.3,.6)});const h=s1(g,.35,.62);haeng(f,'l');armMisch(f,'r',()=>haeng(f,'r'),()=>flach(f,'r',haut(f,0,5.9,.0).add(f._r_(-.02,-.13,.075)),{finger:f._r_(.72,.55,.0),flaeche:f._r_(0,-.1,-1),ellbogen:f._r_(-.8,-.6,.1)},.14),h);f.schau(q.H,.9);mf(f,g,[[0,'neutral',1],[.30,'entsetzt71',1]]);
-    const k=[[-1,[-.76,1.24,1.42],[-.775,1.215,.3],26],[.34,[-.76,1.24,1.42],[-.775,1.215,.3],26.4],[.85,[-.72,1.24,2.02],[-.91,.85,.3],46],[3.7,[-.76,1.24,1.92],[-.93,.85,.3],46]];kamBahn(b,g,k);H(g);O(g-1.2);mess(b,r.dose.z,g,'Dose')}});
+    const k=[[-1,[-.76,1.24,1.42],[-.775,1.215,.3],26],[.5799,[-.76,1.24,1.43],[-.775,1.215,.3],27],[.58,[-.72,1.24,2.06],[-.91,.80,.3],46],[3.7,[-.76,1.24,1.92],[-.93,.80,.3],46]];kamBahn(b,g,k);H(g<.575?g:99);H2(g<.575?-1:g);O(g-1.32);mess(b,r.dose.z,g,'Dose')}});
 // ---------- Am Fernseher kleben
 const kleben=F('02_kleben',3.66,b=>{const r=P.raum(b,{jacke:false,dose:'tisch'}),m=L.papa(b),tu=TV.tuch(b,r.tv.hz,{});r.dose.position.set(TX,TY+.126,TZ+.12);
   r.an=.25;return g=>{r.tick(g);gu(r,g,{nick:.5+.5*sin(g*4),mund:.5+.5*sin(g*17)});const KL=4.72,e=s1(g,4.18,4.50)*(1-s1(g,KL-.09,KL));tu.setze(e,g,-1);tu.kl[0].visible=e<.05;const z=.006*exp(-(g-KL)*9)*(g>KL?sin((g-KL)*50):0);r.tv.position.x=z;

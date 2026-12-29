@@ -13,7 +13,7 @@ const s4=F('4_bezahlt',8.87,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G
     p.schauFolge(T_,[[8.87,V(.7,1.3,-.3),.8],[9.45,V(.72,1.45,-.4),.85,.2]]);mf(p,T_,[[8.87,'empoert',1.1],[9.35,'klage',1.1,.15]]);rede(b,p,t,3,0,5);
     G.h.dran(T_,t,{schau:V(.1,1.4,-.4),beugen:.06,mimik:[[8.87,'starrt',1],[9.6,'stolz',1,.3]]});
     steh(w,[.72+.06*s1(T_,8.87,9.6),0,-.80],-.42,t,{beugen:.02});trag(w,'l',te,w._p(.16,1.10+.008*sin(t*3),.34),{yaw:.2});huefte(w,'r');w.schau(auge(p),.8);mf(w,T_,[[8.87,'misstrau',.8],[9.6,'frech',1.2,.3]]);
-    kam(b,T_,t,[[8.87,[.14,1.44,2.30],[.17,1.00,-.35],50],[10.43,[.15,1.42,2.16],[.18,1.01,-.35],50]],{schuettel:0});b.fokus(p,{blende:.003});mess(b,ko.zeichen_||r.zF,t,'4')}});
+    kam(b,T_,t,[[8.87,[.14,1.44,2.30],[.10,1.00,-.35],51],[10.43,[.13,1.42,2.18],[.10,1.01,-.35],51]],{schuettel:0});b.fokus(p,{blende:.003});mess(b,ko.zeichen_||r.zF,t,'4')}});
 const s5=F('5_nase',10.43,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=leuteAn(b,'ht'),[te,sa]=wander(b),ko=D.koffer(b),mu=D.muenze(b);r.stuhl.position.set(0,0,-1.22);r.stuhl.rotation.y=-.25;kofferAn(null,'r',ko,V(-.20,TH+KOF.h+.064,-.02),.10);mu.position.set(.17,TH,-.12);
   return(T_,t)=>{r.tick(t);// Teller: unter die Nase, dann nach rechts weg
     const an=s1(T_,10.43,10.78),wg=s1(T_,11.55,12.30),dr=s1(T_,12.30,12.85),fall=s1(T_,12.05,12.72),fang=s1(T_,12.74,13.05),wk=.10*sin((T_-12.7)*13)*exp(-max(0,T_-12.7)*4)*(T_>12.7?1:0);
@@ -26,7 +26,7 @@ const s5=F('5_nase',10.43,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=l
     G.h.dran(T_,t,{schau:nt,mimik:[[10.43,'stolz',1],[12.6,'lacht',.8,.2]]});G.t.dran(T_,t,{schau:auge(p),mimik:[[10.43,'froh',1]]});
     kam(b,T_,t,[[10.43,[.28,1.44,1.18],[.34,1.32,-.5],44],[11.55,[.30,1.44,1.10],[.36,1.32,-.5],44],[12.5,[.46,1.42,1.36],[.52,1.22,-.5],46],[13.3,[.46,1.42,1.34],[.52,1.22,-.5],46]]);b.fokus(p,{blende:.003})};function rede2(w,t){const a=(w._r2??=b.worte(4).slice(0,4));if(T0_(t)>11.4)w.reden(t,{worte:a})}function T0_(t){return t+10.43}});
 // Hä? Teller geht hinter ihm hin und her
-const s6=F('6_hae',13.30,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=leuteAn(b,'h'),[te,sa]=wander(b);r.stuhl.position.set(0,0,-1.22);r.stuhl.rotation.y=-.25;
+const s6=F('6_hae',13.30,b=>{const r=kneipe(b,{zeichen:false,}),p=L.paul(b),w=L.wirtin(b),G=leuteAn(b,'h'),[te,sa]=wander(b);r.stuhl.position.set(0,0,-1.22);r.stuhl.rotation.y=-.25;
   return(T_,t)=>{r.tick(t);const u=.5-.5*cos(PI*clamp((T_-13.30)/.55)),v=.5-.5*cos(PI*clamp((T_-14.05)/.50)),q=u-v,X=lerp(.72,1.02,q),y=1.13+.05*sin(PI*q);te.leg(X,y,-.10,.2);
     steh(p,[.56,0,.90],.18+.30*s1(T_,14.45,14.8),t,{beugen:.02,kopf:[.02,.04,-.10*s1(T_,13.4,13.6)*(1-s1(T_,14.4,14.6))]});haengt(p,'l');const kr=.012*sin(T_*26),kk=s1(T_,13.32,13.56)*(1-s1(T_,14.42,14.72));armMisch(p,'r',()=>haengt(p,'r'),()=>{const Z=p.k.kopf.localToWorld(V(-.088+kr*.4,.135+kr,.030));kneif(p,'r',Z,{finger:p._r_(.55,.62,-.30).normalize(),flaeche:p._r_(.70,-.60,-.1).normalize(),ellbogen:p._r_(-1,-.1,.35)},{mit:.35,rin:.45,kle:.5,dau:.2})},kk);
     p.schauFolge(T_,[[13.3,V(.75,1.6,2.8),.8],[14.42,V(2.4,1.15,-2.2),.95,.24]]);mf(p,T_,[[13.3,'hae',1.2],[14.55,'aha',1.05,.15]]);
@@ -45,5 +45,5 @@ const s7=F('7_heimlich',14.97,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b)
     p.schauFolge(T_,[[14.97,V(2.3,1.45,-1.2),.7],[15.9,V(2.0,1.1,-2.3),.8,.25],[TA-.05,V(1.3,2.7,1.2),.8,.12],[TB+.05,V(2.1,1.1,-2.4),.9,.2]]);mf(p,T_,[[14.97,'schleich',1.2],[TA-.05,'starr',1.2,.1],[TB+.02,'schleich',1.3,.15]]);
     const um=s1(T_,TA-.22,TA+.02)*(1-s1(T_,TB-.12,TB+.12));steh(w,[2.22,0,-1.30],lerp(1.35,-.95,um),t,{beugen:.04,neigen:.04*um,kopf:[0,0,.10*um]});k2.visible=true;const KW=w._p(.05,1.12,.30);krugHalt(w,'r',k2,KW,{});flach(w,'l',KW.clone().add(w._r_(.052,.10+.02*sin(T_*9)*(1-um),.0)),{finger:w._r_(-.5,.2,.8).normalize(),flaeche:w._r_(-1,0,-.1),ellbogen:w._r_(.8,-.7,-.2)},.3);w.schau(um>.4?auge(p):w._p(0,1.3,2),.8);mf(w,T_,[[14.97,'ruhig',1],[TA-.1,'misstrau',1.3,.12],[TB,'ruhig',1,.2]]);
     G.h.dran(T_,t,{schau:V(1.7,1.2,.6),mimik:[[14.97,'stolz',1]]});G.d.dran(T_,t,{schau:V(1.5,1.2,.3),mimik:[[14.97,'ruhig',1]]});
-    kam(b,T_,t,[[14.97,[1.80,1.66,1.60],[1.66,1.07,-1.75],36],[16.3,[1.80,1.66,1.45],[1.80,1.09,-1.75],36],[17.80,[1.82,1.66,1.30],[1.86,1.09,-1.75],36]]);b.fokus(p,{blende:.003});mess(b,ko.zeichen_||r.zF,t,'7')}});
+    kam(b,T_,t,[[14.97,[1.80,1.66,1.60],[1.56,1.07,-1.75],37],[16.3,[1.80,1.66,1.45],[1.80,1.09,-1.75],36],[17.80,[1.82,1.66,1.30],[1.86,1.09,-1.75],36]]);b.fokus(p,{blende:.003});mess(b,ko.zeichen_||r.zF,t,'7')}});
 export default {s4,s5,s6,s7};

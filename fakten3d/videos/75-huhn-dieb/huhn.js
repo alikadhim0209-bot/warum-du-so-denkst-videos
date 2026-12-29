@@ -25,7 +25,7 @@ vec3 hH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return 
 float pore(vec3 p){vec3 i=floor(p),f=fract(p);float d=9.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=vec3(x,y,z);vec3 o=hH(i+g)*.6+.2;d=min(d,length(g+o-f));}return smoothstep(.42,.05,d);}
 `+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat po=pore(vHu*150.);diffuseColor.rgb*=1.-.10*po;').replace('#include <emissivemap_fragment>',`{vec3 px=dFdx(-vViewPosition),py=dFdy(-vViewPosition),a=cross(py,normal),b=cross(normal,px);float h0=po,hx=dFdx(po),hy=dFdy(po),dt=dot(px,a)*faceDirection;float w=clamp(.0024/(length(px)+1e-6)*.35,0.,1.);normal=normalize(abs(dt)*normal-sign(dt)*(hx*a+hy*b)*.0011*w);}
 #include <emissivemap_fragment>`)};return m}
-const geo=()=>G0??=faerben(netz(form,[[-.075,-.475,-.095],[.205,.03,.125]],.0036),farb);
+const geo=()=>G0??=faerben(netz(form,[[-.098,-.485,-.102],[.207,.03,.125]],.0036),farb);
 export function huhn(b,{schatten=true}={}){const g=new T.Group(),m=new T.Mesh(geo(),hautMat());m.castShadow=schatten;m.receiveShadow=true;g.add(m);g.netz=m;g.mitte=ME.clone();if(b)b.add(g);
   // Griffpunkt in der Welt, Richtung der hängenden Achse (Einheitsvektor nach unten), Brustrichtung
   g.setze=(P,ab=V(0,-1,0),brust=V(0,0,1))=>{const y=ab.clone().normalize().negate(),z=brust.clone();z.addScaledVector(y,-z.dot(y)).normalize();const x=y.clone().cross(z);g.position.copy(P);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));g.updateMatrixWorld(true);return g};

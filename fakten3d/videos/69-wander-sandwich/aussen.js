@@ -17,5 +17,5 @@ export function aussen(b,o={}){const R={};b.cam.near=.05;W.himmelswelt(b,{art:'m
   b.add(B.ende());b.punkt([0,2.0,-1.2],'#ffb868',7,3.4);
   const d=new T.Group();d.position.set(-.55,0,-.14);const E=new W.Bauer(b,612),q=1.1,g='lack:#24574a';E.q(q-.01,.98,.045,g,[q/2,.01,0],null,{r:.006});for(const x of [.06,q-.07])E.q(.12,AH.h-.02,.045,g,[x,.01,0],null,{r:.006});for(const y of [AH.h-.14,1.55])E.q(q-.01,y>2?.13:.05,.045,g,[q/2,y,0],null,{r:.006});E.q(q-.24,1.24,.006,'glas:#dfeaf0',[q/2,.98,0]);for(const s of [-1,1]){E.stab([q-.075,1.10,s*.02],[q-.075,1.10,s*.075],.010,'gold:#d0a24c');E.kug(.030,'gold:#d0a24c',[q-.075,1.10,s*.082])}d.add(E.ende());b.add(d);R.tuer=d;R.auf=a=>{d.rotation.y=a};R.auf(0);R.knauf=(s=1)=>d.localToWorld(V(q-.075,1.10,s*.082));
   R.schild=schildArm(b,b.s,{y:2.94,z:.72,breite:1.02});
-  R.kiste=W.kiste(b,{b:.92,h:.62,t:.52,holz:'holz:#c79a62'});R.kiste.position.set(-1.05,0,.52);if(o.zeichen!==false)R.zK=aufGeo(R.kiste,'ali-clips',{breite:.52,versatz:[0,-.02],stil:'schablone',farbe:'#2c1a10'});
+  R.kiste=W.kiste(b,{b:.92,h:.62,t:.52,holz:'holz:#c79a62'});R.kiste.position.set(-1.05,0,.52);if(o.zeichen!==false)R.zK=aufGeo(R.kiste,'ali-clips',{breite:.50,versatz:[0,-.02],stil:'schablone',farbe:'#2c1a10'});
   R.leiter=W.leiter(b,{h:2.05,stoff:'holz:#b48a58'});return R}

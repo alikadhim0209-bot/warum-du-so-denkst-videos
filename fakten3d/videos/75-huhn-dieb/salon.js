@@ -69,7 +69,7 @@ export function salon(b,o={}){const {spiegel=null,strasse=true,mitDose=true,mitK
   W.topfpflanze(C,{pos:[3.05,0,2.75],art:'gummibaum',topf:'porzellan:#e0b8a0',s:1.15});
   b.add(C.ende());C.ticks.forEach(f=>f(0));
   if(plakat){const m=marke('die-psyche',{breite:.62,stil:'plakat',pos:[XL+.012,2.18,HZ[2]],rot:[0,PI/2,0],eltern:b.s});R.plakat=m;const Q=new W.Bauer(b,5);Q.in([XL,2.18,HZ[2]],[0,PI/2,0],1,()=>{for(const s of [-1,1]){Q.q(.022,.872,.022,HOLZ,[s*.321,-.436,.011],null,{r:.004});Q.q(.664,.022,.022,HOLZ,[0,s*.425-.011,.011],null,{r:.004})}});b.add(Q.ende())}
-  R.vorhang=tuerVorhang(b);
+  {const vh=tuerVorhang(b);R.vorhang=(u,t)=>{vh(u,t);R.spiegel?.setze({t:0,rand:0,rinn:0})}}
   // Hauben
   R.hauben=HZ.map((z,i)=>{const h=haube(b,{uhr:i===2,farbe:['#efe9dc','#efe9dc','#efe9dc'][i]});h.position.set(HX+.035,1.225,z);h.rotation.y=PI/2;h.klapp(i===1?.75:0);return h});
   // Stühle vor den Spiegeln

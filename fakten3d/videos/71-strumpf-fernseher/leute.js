@@ -12,17 +12,26 @@ G('Opa71',{'head/head-oval':.5,'nose/nose-scale-vert':.3,'nose/nose-hump':.4,'mo
 G('Oma71',{'head/head-round':.7,'nose/nose-volume':.2,'mouth/mouth-angles':.3,'cheek/cheek-volume':.4});
 G('Fraeul71',{'eyes/eye-scale':.14,'head/head-oval':.5,'nose/nose-scale-horiz':-.1,'mouth/mouth-lowerlip-volume':.3,'cheek/cheek-bones':.6,'chin/chin-width':-.2});
 const TT=(schnitt,farbe,x={})=>({schnitt,farbe,...x});
-const neu=(b,g,o)=>{const m=new Mensch({...g,...o});b.add(m);return m};
+// Dunkler Punkt auf der Brust (eingebackene Verschattung im Strick) weg: vorn am Oberkörper überall hell
+const brustHell=m=>{m.traverse(o=>{if(o.isSkinnedMesh&&/hose/.test(o.name)&&o.geometry.attributes.ao&&!o.geometry.attributes.ao._h){const g=o.geometry,n=g.attributes.ao.clone(),p=g.attributes.position;n._h=true;for(let i=0;i<n.count;i++)if(p.getY(i)>.80)n.setX(i,.95);g.setAttribute('ao',n);return}if(!o.isSkinnedMesh||!/^(tanktop|kleid|pullover|bluse|hemd)/.test(o.name))return;const g=o.geometry,a=g.attributes.ao,p=g.attributes.position;if(!a||a._hell71)return;const n=a.clone();n._hell71=true;const hy=m.groesse||1.7;for(let i=0;i<n.count;i++){const y=p.getY(i)/hy;if(y>.60&&y<.84&&p.getZ(i)>.0&&Math.abs(p.getX(i))<.115*hy)n.setX(i,Math.max(n.getX(i),.97))}g.setAttribute('ao',n)});return m};
+const neu=(b,g,o)=>{const m=new Mensch({...g,...o});b.add(m);return brustHell(m)};
 export function patch(o,key,code,kopf=''){const vor=o.material,mt=o.material=vor.clone();mt.onBeforeCompile=(q,r)=>{vor.onBeforeCompile?.call(mt,q,r);const da=q.vertexShader.includes('varying vec3 vTa;');if(!da)q.vertexShader='varying vec3 vTa;\n'+q.vertexShader.replace(/void main\(\)\s*\{/,'void main(){vTa=position;');q.fragmentShader=(da?'':'varying vec3 vTa;\n')+kopf+'\n'+q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+code)};mt.customProgramCacheKey=()=>key+(vor.customProgramCacheKey?.call(vor)??'')}
 const auf=(m,re,key,code,kopf)=>{m.traverse(o=>{if(o.isSkinnedMesh&&re.test(o.name))patch(o,key,code,kopf)});return m};
 export const HIMMEL='#6fb1de',SMARAGD='#0c7450',ROT='#d3161c',VIOLETT='#6d3a9c';
 const PA={gesicht:'Papa71',groesse:1.86,gewicht:.24,muskel:.40,haut:'#dba98a',haar:'scheitel',haarfarbe:'#3a2114',brauen:8,brauenfarbe:'#2c180e',auge:'#6b4322',sommersprossen:.35};
 const paT=[TT('halbschuh','#8a4a34',{gewebe:'wolle',muster:'karo',farbe2:'#2f3f55'}),TT('hemdzu','#f4f2ec',{rein:true})];
-const saum=m=>auf(m,/^hemd/,'saum71','if(vTa.y<.985&&abs(vTa.x)<.21)discard;');
-export const papa=(b,o={})=>saum(neu(b,{...PA,alter:38,teile:[paT[0],TT('stoffhose','#22335c'),paT[1],TT('tanktop',HIMMEL,{gewebe:'strick'})]},o));
+// Die Engine lässt Hosenflächen unter dem Pullunder weg und schneidet dabei gezackt bis unter den Saum. Diese Dreiecke kommen zurück, aber nur knapp unter dem Saum
+let voll=null;const hoseGanz=m=>{const h=m.teile&&Object.values(m.teile).find(q=>q?.isSkinnedMesh&&/^stoffhose/.test(q.name));if(!h)return m;if(!voll){const z=new Mensch({...PA,haar:'glatze',bart:undefined,teile:[paT[0],TT('stoffhose','#22335c')]});voll=Object.values(z.teile).find(q=>q?.isSkinnedMesh&&/^stoffhose/.test(q.name)).geometry}
+  const g=h.geometry,A=g.index.array,F=voll.index.array,p=g.attributes.position;if(voll.attributes.position.count!==p.count){console.log('HOSE passt nicht',voll.attributes.position.count,p.count);return m}
+  const da=new Set();for(let i=0;i<A.length;i+=3)da.add(A[i]+'_'+A[i+1]+'_'+A[i+2]);const neu=[];for(let i=0;i<F.length;i+=3){if(da.has(F[i]+'_'+F[i+1]+'_'+F[i+2]))continue;if(Math.max(p.getY(F[i]),p.getY(F[i+1]),p.getY(F[i+2]))<HO)neu.push(F[i],F[i+1],F[i+2])}
+  const K=new (A.constructor)(A.length+neu.length);K.set(A);K.set(neu,A.length);const alt=g.groups.slice();g.setIndex(new T.BufferAttribute(K,1));if(alt.length)g.addGroup(A.length,neu.length,alt[0].materialIndex);return m};const HO=1.045;
+const saum=m=>hoseGanz(auf(m,/^hemd/,'saum71','if(vTa.y<1.02&&abs(vTa.x)<.21)discard;'));
+// Pullunder endet auf Hüfthöhe, sonst rutscht er im Sitzen wie ein Badeanzug zwischen die Beine. Bündchen dunkler abgesetzt
+const BUND='if(vTa.y<1.0)discard;if(vTa.y<1.022)diffuseColor.rgb*=.86;';
+export const papa=(b,o={})=>auf(saum(neu(b,{...PA,alter:38,teile:[paT[0],TT('stoffhose','#22335c'),paT[1],TT('tanktop',HIMMEL,{gewebe:'strick'})]},o)),/^tanktop/,'bund71',BUND);
 export const papa70=(b,o={})=>{const m=neu(b,{...PA,alter:46,graue:.22,haarlaenge:1.3,bart:'kotelett',bartfarbe:'#6b5a50',teile:[paT[0],TT('stoffhose','#3c4048'),paT[1],TT('tanktop',HIMMEL,{gewebe:'strick'})]},o);
   // gestopfter Flicken am Bauch
-  saum(m);return auf(m,/^tanktop/,'flick71',`{vec2 q=vTa.xy-vec2(.055,1.075);if(vTa.z>.0&&abs(q.x)<.034&&abs(q.y)<.030){float k=step(.5,fract(q.x*110.))*.5+step(.5,fract(q.y*110.))*.5;diffuseColor.rgb=mix(vec3(.10,.20,.42),vec3(.20,.33,.60),k);if(abs(q.x)>.030||abs(q.y)>.026)diffuseColor.rgb*=.55;}}`)};
+  saum(m);return auf(m,/^tanktop/,'flick71',BUND+`{vec2 q=vTa.xy-vec2(.055,1.075);if(vTa.z>.0&&abs(q.x)<.034&&abs(q.y)<.030){float k=step(.5,fract(q.x*110.))*.5+step(.5,fract(q.y*110.))*.5;diffuseColor.rgb=mix(vec3(.10,.20,.42),vec3(.20,.33,.60),k);if(abs(q.x)>.030||abs(q.y)>.026)diffuseColor.rgb*=.55;}}`)};
 const MA={gesicht:'Mama71',frau:true,groesse:1.66,gewicht:.72,haut:'#e9bfa6',haarfarbe:'#c08a3e',brauen:4,brauenfarbe:'#8a5f30',auge:'#4f86b8',lippenfarbe:'#c2605c'};
 // Lange Ärmel unter dem Kleid: Bluse mit weißem Kragen, Ärmel in der Farbe des Kleids
 const aermel=(m,key,ein,kopf='')=>auf(m,/^(bluse|pullover)/,'aer71'+key,ein,kopf);

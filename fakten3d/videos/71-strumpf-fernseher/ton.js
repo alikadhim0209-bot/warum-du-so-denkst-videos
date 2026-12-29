@@ -23,7 +23,7 @@ export default[{ende:.015,ab:0},
   bett('musik-verspielt_1',53.2,58.1,.16,{von:14,raus:.03}),bett('musik-verspielt_1',58.7,61.45,.16,{von:20,raus:.25}),bett('musik-froehlich_ukulele',63.43,65.0,.20,{von:4,rein:.02,raus:.25}),
   bett('musik-verspielt_1',66.7,ENDE,.16,{von:5,rein:.3,raus:.01}),
   // 1 Schnipp
-  ...schnitt(.27),k('neu-einatmen_schreck_frau',.52,.13),k('effekt-swish',1.0,.07),...schnitt(1.62,.8),k('alltag-stoff_wolle',2.45,.10,{von:.45,dauer:.5,raus:.2}),k('neu-metall_wischen',2.25,.09),
+  ...schnitt(.27),k('neu-einatmen_schreck_frau',.52,.13),k('effekt-swish',.60,.07),...schnitt(1.62,.8),k('alltag-stoff_wolle',2.45,.10,{von:.45,dauer:.5,raus:.2}),k('neu-metall_wischen',2.25,.09),
   k('alltag-schritte_teppich',3.2,.08,{von:.8,dauer:.8,raus:.2}),
   // 2–4 kleben, Mama, Pst
   streich(4.05,.16),k('effekt-plopp_2',4.38,.10),k('neu-klaps_stoff',4.72,.26),k('alltag-klebeband',4.76,.20),k('effekt-squeak',5.05,.07),
@@ -69,5 +69,5 @@ export default[{ende:.015,ab:0},
   // 25 zwei Schläge auf den grauen Kasten
   k('effekt-holz_treffer',65.98,.30),k('alltag-treffer_tief',65.98,.12),k('effekt-holz_treffer',66.36,.30),k('alltag-treffer_tief',66.36,.12),k('effekt-sturzpfeifen',66.95,.07,{tempo:.8}),
   // 26 und wieder die Schere
-  k('alltag-schritte_teppich',67.60,.08,{von:1.1,dauer:.6,raus:.2}),k('neu-einatmen_schreck_frau',68.22,.10),k('neu-metall_wischen',68.62,.20),k('effekt-whoosh_sanft',69.0,.09,{dauer:.78,raus:.02})
+  k('alltag-schritte_teppich',67.60,.08,{von:1.1,dauer:.6,raus:.2}),k('neu-einatmen_schreck_frau',68.22,.10),k('neu-metall_wischen',68.62,.20),k('effekt-swish',68.74,.09,{raus:.02})
 ];

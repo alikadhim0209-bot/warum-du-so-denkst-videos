@@ -32,9 +32,9 @@ const klein=(y,t)=>{y.position.set(-.585,0,-.80);y.rotation.set(0,.22,0);y.updat
 const s28=S('Das Foto lebt',24,null,null,null,b=>{AK.altkueche(b);const u=L.uropa(b),y=L.baby(b),d=AK.blechdose(b),k=new Katze(b),lo=D.loeffel(b),fe=D.feder(b);b.s.add(k);const TK=b.zeit(24,'katze');
   return tt=>{const t=Math.max(0,tt-.22);katzeAuf(k,tt);steh(u,UX,UZ,.05,t,{});const G=u._p(-.20,1.10,.24),R=u._r_(-.12,.95,.2).normalize();lo.position.copy(G);lo.quaternion.setFromUnitVectors(V(0,1,0),R);lo.updateMatrixWorld(true);umfass(u,'r',G,{achse:R,flaeche:u._r_(.45,-.1,.75).normalize(),ellbogen:u._r_(-.9,-.6,-.2)},{r:.0095,f:.80,dau:.55});trag(u,fe,[.17,1.08+.01*sin(t*4),.24],[.06,.95,.15]);u.schauFolge(tt,[[0,V(-.1,1.45,2),.6],[.75,d.P(),.65,.3]]);mf(u,tt,[[0,'ernst76',.7],[.8,'froh76',.8,.3]]);
     klein(y,t);const pa=w=>.10*Math.max(0,sin(t*11+w));for(const [n,q] of [['l',1],['r',-1]])flach(y,n,y._p(q*.19,.9,.52).setY(.830+pa(q*1.4)),{finger:y._r_(-q*.1,-.05,1),flaeche:V(0,-1,0),ellbogen:y._r_(q*.8,.1,-.5)},.12,{spreiz:.3});y.schau(V(-.1,1.0,2),.4);mf(y,tt,[[0,'froh76',1]]);
-    const x=s1(tt,TK-.52,TK+.02);kamBahn(b,x,[[0,[lerp(-.30,-.25,clamp(tt)),1.32,1.32],[-.27,1.18,-.6],41],[1,[.60,1.22,1.02],[.64,.99,-.24],42]])}});
+    const x=s1(tt,TK-.52,TK+.02);kamBahn(b,x,[[0,[lerp(-.30,-.25,clamp(tt)),1.32,1.32],[-.27,1.18,-.6],41],[1,[.66,1.24,1.20],[.70,.99,-.24],43]])}});
 const s29=S('Klopfen weckt, Feder lockt',25,null,null,null,b=>{AK.altkueche(b);const u=L.uropa(b),y=L.baby(b),d=AK.blechdose(b),k=new Katze(b),lo=D.loeffel(b),fe=D.feder(b);b.s.add(k);const H=[.16,.40,.64],TW=b.zeit(25,'wach'),TF=b.zeit(26,'feder')-.05,TS=b.zeit(26,'lockt')+.04;
-  return t=>{steh(u,UX+.32,UZ,.18,t,{beugen:.20});const hl=s1(t,TS+.26,TS+.44),he=s1(t,TS+.45,b.dauer-.08);
+  return t=>{const hl=s1(t,TS+.26,TS+.44),he=s1(t,TS+.45,b.dauer-.08);steh(u,UX+.36+.16*s1(t,TS+.05,TS+.42),UZ,.18,t,{beugen:.36});
     // Katze: schläft, reißt die Augen auf, springt der Feder nach
     const wa=s1(t,TW-.04,TW+.10),x=t-TS,ho=s1(t,TS-.30,TS-.04);katzeAuf(k,t,{wach:wa,lid:wa,busch:s1(t,TW,TW+.14)*(1-.5*s1(t,TS,TS+.3)),dreh:.55*s1(t,TF,TF+.2)+.12*sin(t*9)*s1(t,TF,TF+.2)*(1-s1(t,TS-.1,TS)),nick:-.12*s1(t,TF,TF+.2),streck:x>0?clamp(x/.12)*(1-clamp((x-.34)/.14))-.6*clamp((x-.34)/.14):0,atem:sin(t*2.2)});
     k.rotation.y=1.02+.42*ho;k.position.y-=.012*ho*(x>0?0:1);if(x>0){const z=Math.max(0,x);k.position.x+=2.35*z;k.position.z+=.20*z;k.position.y+=1.75*z-4.905*z*z;k.rotation.z=.32*(1-z/.36);k.visible=z<.75}
@@ -48,12 +48,12 @@ const s29=S('Klopfen weckt, Feder lockt',25,null,null,null,b=>{AK.altkueche(b);c
     if(hl>0){const z=t-(TS+.26),st=V(.92,1.31,-.46);fe.position.set(st.x+.35*z,Math.max(TY+.02,st.y-.25*z-.55*z*z),st.z+.25*z);fe.rotation.set(-1.1+.5*sin(z*9),.4,-1.2+.3*sin(z*7))}
     u.schauFolge(t,[[0,PL,.7],[TW-.02,k.position.clone(),.65,.14],[TS+.05,V(1.8,.8,0),.6,.2],[TS+.42,d.P(),.7,.2]]);mf(u,t,[[0,'ernst76',.8],[TW+.05,'staunt76',.7,.12],[TF,'spitz76',.8,.2],[TS+.2,'strahl76',.9,.2]]);
     klein(y,t);for(const [n,q] of [['l',1],['r',-1]])flach(y,n,y._p(q*.19,.9,.52).setY(.830+.08*Math.max(0,sin(t*10+q))),{finger:y._r_(-q*.1,-.05,1),flaeche:V(0,-1,0),ellbogen:y._r_(q*.8,.1,-.5)},.12,{spreiz:.3});mf(y,t,[[0,'froh76',1]]);
-    kamBahn(b,t,[[0,[.57,1.36,1.84],[.57,1.00,-.3],43],[b.dauer,[.60,1.36,1.72],[.59,1.00,-.3],43]])}});
+    kamBahn(b,t,[[0,[.57,1.36,1.84],[.57,1.00,-.3],43],[TS-.1,[.59,1.36,1.76],[.60,1.00,-.3],43],[TS+.35,[.68,1.36,1.80],[.74,1.02,-.3],43],[b.dauer,[.62,1.36,1.70],[.62,1.02,-.3],43]])}});
 // ---------- Nächster Morgen = Bild 0,0
 const s30=S('Und Opa?',27,null,null,null,b=>{K.kueche(b);const d=D.dose(b,{pos:[0,TY,DZ]}),lo=D.loeffel(b),fe=D.feder(b),o=L.opa(b),e=L.emil(b),p=L.papa(b),ta=tasse(b);const {OZ,EX,EZ,PX,PZ,HO,KAM0}=A0,E_=b.dauer,TD=b.zeit(28,'und'),TZ=b.zeit(28,'opa');
   return t=>{const zk=s1(t,TZ-.55,TZ-.35)*(1-s1(t,TZ-.02,TZ+.18)),u=lerp(.12,.80,s1(t,E_-.62,E_-.06))*(1-.053*clamp((t-E_+.03)/.03)),v=s1(t,E_-.75,E_-.02),dk=1-s1(t,TZ-.60,TZ-.35);A0.opaVorn(o,t-E_,{kopf:[.03*dk,.06*sin(t*1.7)*dk,.10*dk*sin(t*1.1+.6)-.12*zk]});
     const f=1-v;klopf(o,lo,d.P(-.10*f,.02*f).add(V(0,.10*f,0)),u);trag(o,fe,[.26,1.08+.04*zk,.32],[.10,.9,.20]);o.schauFolge(t,[[0,V(-.6,2.0,.9),.5],[TD-.2,lo.localToWorld(V(0,D.LL,0)),.6,.3],[TZ-.5,V(0,1.4,1.4),.6,.2],[E_-.45,V(0,1.02,.5),.7,.25]]);mf(o,t,[[0,'denkt76',1],[TZ-.55,'ratlos76',1,.15],[E_-.42,'ernst76',1,.22]]);
-    steh(e,EX,EZ,.32,t-E_,{y:HO});auf(e,'l',-.33,-.37);auf(e,'r',-.53,-.37);e.schau(lo.localToWorld(V(0,D.LL,0)),.8);mf(e,t,[[0,'staunt76',.45],[E_-.4,'staunt76',1,.3]]);
+    steh(e,EX,EZ,.32,t-E_,{y:HO});haeng(e,'l');haeng(e,'r');e.schau(lo.localToWorld(V(0,D.LL,0)),.8);mf(e,t,[[0,'staunt76',.45],[E_-.4,'staunt76',1,.3]]);
     steh(p,PX,PZ,-.28,t-E_,{});tasseHalten(p,'r',ta,mix(p._p(-.05,1.30,.24),p._p(-.02,1.44,.20),s1(t,E_-.8,E_-.1)));p.schauFolge(t,[[0,o._p(0,1.5,.1),.7],[E_-.6,d.P(),.6,.3]]);mf(p,t,[[0,'staunt76',.4],[E_-.45,'starr76',1,.25]]);
     kamBahn(b,t,[[0,[0,1.32,1.26],[0,1.02,-.45],45],[E_,...KAM0]]);mess(b,o.teile.schuerze,t,'Schürze Schluss')}});
 export default [s26,s27,s27b,s28,s29,s30];

@@ -1,4 +1,0 @@
-import {T,V,W,L,D,K,kamBahn,steh,S,mf,sin,cos} from './platz.js';
-import {Affe} from './affe.js';import * as LA from './labor.js';
-// Bogen für affe.jpg: 8 Bilder bei t = 0.02 + i*0.2
-export default [{name:'T',ab:0,bau:b=>{const v=LA.versuch(b,{art:'affe',zeichen:false}),a=new Affe(b);b.s.add(a);a.scale.setScalar(1.15);a.position.set(.33,0,.02);a.rotation.y=-.25;v.obst.scale.setScalar(1);return t=>{const i=Math.floor(t/.2),w=i/8*2*Math.PI;a.haltung({nick:.04*sin(w),neig:.05*sin(w),dreh:.10});a.gesicht({lid:.75,kiefer:.08+.26*(.5-.5*cos(w)),blick:[0,0]});a.ruh('l');const P=a.mund().add(a.r(-.03,-.075,.05));a.arm('r',P,{finger:a.r(.75,.35,.2),flaeche:a.r(.2,-.2,-1),ell:a.r(-.9,-.45,-.1)});v.obst.position.copy(v.g.worldToLocal(P.clone().add(a.r(.02,-.01,.012))));kamBahn(b,0,[[0,[.22,.72,1.45],[.31,.44,0],30]])}}}];

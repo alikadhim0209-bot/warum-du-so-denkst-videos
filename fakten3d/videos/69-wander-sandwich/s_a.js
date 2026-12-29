@@ -16,18 +16,18 @@ const s0=F('0_biss',0,b=>{const r=kneipe(b,{strahl:.6}),p=L.paul(b),w=L.wirtin(b
     const c=s1(T_,0,.42),d=s1(T_,.52,1.35),ru=.012*exp(-max(0,T_-.42)*14)*(T_>.42?1:0);kam(b,T_,t,[[0,HOOK.p,HOOK.z,HOOK.f]]);b.kamera([lerp(-.10,.12,d)+ru*sin(T_*90),lerp(1.33,1.42,d)+ru*cos(T_*70),lerp(lerp(.48,.42,c),1.45,d)],[lerp(-.035,.35,d),lerp(1.275,1.30,d)+ru*.6*sin(T_*83),-.64],44,{t,wackeln:.002});b.fokus(p,{blende:.006});mess(b,r.zF,t,'0 Fass')}});
 // Bild 1: Teller gleitet von Tisch zu Tisch
 const s1_=F('1_wandert',1.53,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=leuteAn(b,'hd'),[te,sa]=wander(b),h=hook(b,'New York, um 1900',{oben:.115,bis:2.05,breite:.50});const AN=3.24;
-  return(T_,t)=>{r.tick(t);const x=kf(T_,[[1.53,.30],[2.0,.80],[2.6,1.52],[3.02,1.98]]),go=1-s1(T_,2.72,3.06),ab=s1(T_,2.92,AN),zur=s1(T_,3.42,3.85);
+  return(T_,t)=>{r.tick(t);const x=kf(T_,[[1.53,.30],[2.0,.80],[2.6,1.52],[3.02,1.98]]),go=1-s1(T_,2.72,3.06),ab=s1(T_,2.92,AN),zur=s1(T_,3.50,3.95);
     w.position.set(x-.35*zur,0,.70+.55*zur);w.rotation.set(0,PI/2-.22*(1-ab)+.30*ab-.75*zur,0);w.updateMatrixWorld(true);const ph=w.gehPhase(x,{laenge:.42});misch(w,()=>w.gehen(ph,{laenge:.42,beugen:.03}),()=>w.stehen(t,{beugen:.03+.36*ab*(1-zur),neigen:.05*ab*(1-zur)}),1-go);w.updateMatrixWorld(true);
     const Pf=V(x+.26,1.02+.012*sin(ph*4*PI),.20),Pe=V(2.38,TH+.002,.04),Pp=mix(Pf,Pe,ab);if(T_<3.40)trag(w,'l',te,ab<.55?Pp:Pp,{yaw:-.4,fi:[.25,.05,1],ell:w._r_(.7,-.8,-.2)});else te.leg(Pe.x,Pe.y,Pe.z,-.4);
     if(ab>.4){te.leg(Pp.x,Pp.y,Pp.z,-.4)}
-    armMisch(w,'l',()=>ab<.35?trag(w,'l',te,Pp,{yaw:-.4,fi:[.25,.05,1]}):tellerRand(w,'l',te,V(-.55,0,.85)),()=>huefte(w,'l'),s1(T_,3.42,3.9));huefte(w,'r');
+    armMisch(w,'l',()=>ab<.35?trag(w,'l',te,Pp,{yaw:-.4,fi:[.25,.05,1]}):tellerRand(w,'l',te,V(-.55,0,.85)),()=>huefte(w,'l'),s1(T_,3.34,3.72));huefte(w,'r');
     w.schauFolge(T_,[[1.53,V(3,1.2,.3),.5],[1.95,V(1.25,1.22,-.4),.7,.25],[2.5,V(2.4,1.1,-.3),.7,.25],[3.55,V(3.7,1.45,1.6),.75,.3]]);mf(w,T_,[[1.53,'charme',1],[3.5,'frech',1.2,.3]]);
     const nah=te.position.clone().add(V(0,.05,0));
     G.h.dran(T_,t,{beugen:.10+.13*s1(T_,1.95,2.2)*(1-s1(T_,2.5,2.8)),schau:T_<2.9?nah:V(2.3,1.1,-.2),mimik:[[1.53,'ruhig',1],[2.0,'riecht',1,.2],[2.65,'stolz',1,.3]]});
     G.d.dran(T_,t,{schau:T_<3.5?nah:V(1.3,1.2,-.4),beugen:.08,mimik:[[1.53,'ruhig',1],[2.6,'froh',1,.3]]});
     sitzt(p,[0,SZ+.02],0,t,{beugen:.16+.10*s1(T_,1.6,2.1),drehen:.25*s1(T_,1.6,2.2)});p.schau(nah,.85);mf(p,T_,[[1.53,'baff',1],[2.4,'klage',.8,.3],[3.4,'hunger',1.1,.3]]);aufTisch(p,'l',.24,-.16);
     armMisch(p,'r',()=>frei(p,'r',[.10,1.05,.42],[.2,.2,1],[.9,-.2,.1],[.8,-.8,-.1],.3),()=>aufTisch(p,'r',-.10,-.14),s1(T_,1.9,2.5));
-    kam(b,T_,t,[[1.53,[.55,1.36,2.75],[.55,1.10,-.2],45],[1.8,[.70,1.36,2.72],[.68,1.10,-.2],45],[2.9,[3.75,1.58,1.55],[1.85,1.02,-.02],55],[3.3,[3.85,1.62,1.40],[1.80,1.02,-.04],56],[4.05,[4.14,1.76,.30],[1.2,1.0,-.18],58],[4.40,[4.15,1.76,.26],[1.18,1.0,-.19],58]]);b.fokus(w,{blende:.003});h(T_-1.53+0);mess(b,w.marke_||r.zF,t,'1')}});
+    kam(b,T_,t,[[1.53,[.55,1.36,2.75],[.55,1.10,-.2],45],[1.8,[.70,1.36,2.72],[.68,1.10,-.2],45],[2.9,[3.75,1.58,1.62],[1.78,.92,.14],60],[3.3,[3.85,1.62,1.46],[1.74,.92,.10],60],[4.05,[4.14,1.76,.30],[1.2,.72,-.18],60],[4.40,[4.15,1.76,.26],[1.18,.72,-.19],60]]);b.fokus(w,{blende:.003});h(T_-1.53+0);mess(b,w.marke_||r.zF,t,'1')}});
 // Bild 2: trinken, schieben, trinken, schieben
 const s2=F('2_schieben',4.40,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=leuteAn(b,'hd'),[te,sa]=wander(b);
   const glide=(T_,a,c,x0,x1)=>lerp(x0,x1,rutsch((T_-a)/(c-a)));
@@ -52,5 +52,5 @@ const s3=F('3_magen',6.50,b=>{const r=kneipe(b,{}),p=L.paul(b),w=L.wirtin(b),G=l
     {const m=G.d;m.dran(T_,t,{dy:zi*.8,halte:0,andere:0,schau:bl,mimik:[[6.5,'ruhig',1],[8.0,'baff',1.1,.2]]});const h=s1(T_,7.86,8.30);for(const [n,s] of [['r',-1],['l',1]])armMisch(m,n,()=>aufTisch(m,n,2.4+s*.16,-.20),()=>{const H=m.k.kopf.localToWorld(V(s*.150,.150,.015));kneif(m,n,H,{finger:m._r_(-s*.55,.75,-.1).normalize(),flaeche:m._r_(-s*.8,-.5,.2).normalize(),ellbogen:m._r_(s*1,-.35,.3)},{})},h)}
     lo.position.set(1.33+.02*g*sin(T_*11),TH+.0+zi*2.2,.10);lo.rotation.set(zi*8,1.1+.25*sin(T_*17)*g,0);mu.position.set(1.10,TH+zi*3,.17);
     steh(w,[.62,0,-.82],-.35,t,{beugen:.05});huefte(w,'r');huefte(w,'l');w.schau(bl,.8);mf(w,T_,[[6.5,'frech',1.1],[8.1,'baff',.8,.2]]);
-    if(T_<K0)kam(b,T_,t,[[6.5,[-.16,1.42,.95],[.02,1.03,-.60],42],[7.80,[-.14,1.40,.78],[.02,1.02,-.60],42]]);else if(T_<8.28)kam(b,T_,t,[[K0,[1.22,1.14,.98],[1.10,.82,-.30],44],[8.28,[1.20,1.13,.90],[1.10,.82,-.30],44]],{schuettel:0});else kam(b,T_,t,[[8.28,[-1.45,1.42,1.90],[.86,1.02,-.5],55],[8.87,[-1.42,1.41,1.84],[.86,1.02,-.5],55]]);b.fokus(T_<K0||T_>8.28?p:G.h.krug,{blende:.004})}});
+    if(T_<K0)kam(b,T_,t,[[6.5,[-.16,1.42,1.02],[-.06,1.03,-.60],43],[7.80,[-.14,1.40,.86],[-.05,1.02,-.60],43]]);else if(T_<8.28)kam(b,T_,t,[[K0,[1.22,1.14,.98],[1.10,.82,-.30],44],[8.28,[1.20,1.13,.90],[1.10,.82,-.30],44]],{schuettel:0});else kam(b,T_,t,[[8.28,[-1.45,1.42,1.90],[.86,1.02,-.5],55],[8.87,[-1.42,1.41,1.84],[.86,1.02,-.5],55]]);b.fokus(T_<K0||T_>8.28?p:G.h.krug,{blende:.004})}});
 export default {s0,s1:s1_,s2,s3};

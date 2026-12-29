@@ -12,11 +12,11 @@ const fachmann=F('05_fachmann',9.15,b=>{const r=P.raum(b,{...O62,strahl:0,tisch:
     const h=s1(g,11.32,11.70);if(h>0)for(const n of ['l','r'])armMisch(m,n,()=>{},()=>frei(m,n,[lerp(.12,.46,s1(g,11.40,11.95))+.02*sin(g*8),1.02,.40],[0,.75,.65],[-1,0,.1],[.7,-.6,-.2],.12,{spreiz:.15}),h);
     steh(j,[-.60,0,-.80],PI-.42,g+1,{beugen:.04,kopf:[.05+.28*n2,0,0]});haeng(j,'l');haeng(j,'r');steh(f,[.36,0,-.86],PI+.30,g+2,{beugen:.04,kopf:[.05+.22*n2,0,.05]});haeng(f,'l');haeng(f,'r');
     for(const q of [m,j,f])q.schau(TVP,.6);mf(m,g,[[0,'eifrig71',1]]);
-    kamBahn(b,g,[[9.1,[-.60,1.46,2.42],[-.015,.77,-.6],33],[12.5,[-.56,1.45,2.28],[.0,.77,-.6],33]]);mess(b,st.z,g,'Lehne')}});
+    kamBahn(b,g,[[9.1,[-.60,1.46,2.42],[-.015,.77,-.6],33],[9.7999,[-.59,1.46,2.38],[-.01,.77,-.6],33],[9.80,[-.20,1.14,-.66],[.0,.985,-1.9],40],[10.9499,[-.12,1.10,-.86],[.0,.985,-1.9],39],[10.95,[-.58,1.455,2.34],[-.005,.77,-.6],33],[12.5,[-.56,1.45,2.28],[.0,.77,-.6],33]]);st.visible=!(g>=9.8&&g<10.95);if(g<9.8||g>=10.95)mess(b,st.z,g,'Lehne')}});
 // ---------- Vor und zurück, Köpfe kippen
 const ruck=(g,L_)=>{let z=L_[0][1],h=0,v=0;for(let i=1;i<L_.length;i++){const [t0,z1,d]=L_[i],z0=L_[i-1][1],u=clamp((g-t0)/d);if(g>=t0){z=lerp(z0,z1,u*u*(3-2*u));if(u<1){h=4*.035*u*(1-u);v=sin(PI*u)}}}return{z,h,v}};
 export {ruck};
-const vorZurueck=F('06_vor_zurueck',12.35,b=>{const r=P.raum(b,{...O62,strahl:0,gegen:true,stecker:false,tuer:0}),m=L.papa(b),f=L.mama(b),j=L.maja(b),st=D.stuhl(b),tu=TV.tuch(b,r.tv.hz,{});dose(r);
+const vorZurueck=F('06_vor_zurueck',12.35,b=>{const r=P.raum(b,{...O62,strahl:0,gegen:true,stecker:false,tuer:0}),m=L.papa(b),f=L.mama(b),j=L.maja(b),st=D.stuhl(b,{zeichen:false}),tu=TV.tuch(b,r.tv.hz,{});dose(r);
   const K=[[0,CH],[12.50,-.52,.20],[12.85,-.74,.20],[13.18,-1.24,.22],[13.86,-.74,.20],[14.10,-.50,.20],[14.34,CH,.20]];
   return g=>{r.tick(g);r.tv.visible=g<14.44;if(g<14.44)gu(r,g,{ab:.8});const q=ruck(g,K),na=s1(g,13.2,13.38)*(1-s1(g,13.72,13.86));
     const kl=-.34*s1(g,14.62,14.80)+.68*s1(g,15.02,15.20)-.34*s1(g,15.52,15.72);
@@ -26,7 +26,7 @@ const vorZurueck=F('06_vor_zurueck',12.35,b=>{const r=P.raum(b,{...O62,strahl:0,
     steh(f,[.36,0,.10],PI+.20,g+2,{beugen:.10,kopf:[0,0,k2],neigen:-k2*.25});flach(f,'r',f._p(-.09,.95,.25),{finger:f._r_(.8,.1,.3).normalize(),flaeche:f._r_(0,0,-1),ellbogen:f._r_(-.9,-.4,0)},.3);flach(f,'l',f._p(.09,.98,.27),{finger:f._r_(-.8,.1,.3).normalize(),flaeche:f._r_(0,0,-1),ellbogen:f._r_(.9,-.4,0)},.3);
     for(const [p,w] of [[m,.6],[j,.6],[f,.6]])p.schau(V(.05,1.05,-1.95),w);
     mf(m,g,[[0,'eifrig71',1],[13.25,'staunt71',1],[13.8,'ernst71',.6],[14.60,'augeL71',1],[15.05,'augeR71',1],[15.5,'hofft71',1]]);mf(j,g,[[0,'hofft71',1],[13.3,'staunt71',.8],[14.6,'schmal71',.8],[15.6,'hofft71',1]]);mf(f,g,[[0,'hofft71',1],[14.6,'schmal71',.9],[15.6,'hofft71',1]]);
-    kamBahn(b,g,[[12.3,[-2.1,1.28,-1.16],[.0,1.08,-1.22],55],[13.2,[-1.95,1.28,-1.28],[.0,1.10,-1.40],52],[13.8,[-1.95,1.28,-1.28],[.0,1.10,-1.40],52],[14.4399,[-2.05,1.28,-1.20],[.0,1.08,-1.22],55],[14.44,[.02,1.30,-1.80],[.0,1.10,-.2],50],[16,[.02,1.28,-1.66],[.0,1.11,-.2],49]])}});
+    kamBahn(b,g,[[12.3,[-2.1,1.26,-.70],[.0,1.02,-.58],54],[12.48,[-2.1,1.26,-.70],[.0,1.02,-.60],54],[12.95,[-2.05,1.27,-1.06],[.0,1.05,-1.02],53],[13.35,[-1.95,1.28,-1.24],[.0,1.10,-1.38],52],[13.8,[-1.95,1.28,-1.26],[.0,1.10,-1.38],52],[14.4399,[-2.1,1.26,-.76],[.0,1.02,-.66],54],[14.44,[.02,1.30,-1.80],[.0,1.10,-.2],50],[16,[.02,1.28,-1.66],[.0,1.11,-.2],49]])}});
 // ---------- „Da! Rot!“
 const rot=F('07_rot',15.90,b=>{const r=P.raum(b,{...O62,links:false}),m=L.papa(b),tu=TV.tuch(b,r.tv.hz,{}),st=D.stuhl(b);dose(r);st.position.set(.30,0,-.10);st.rotation.y=PI;const wo=[...b.worte(8),...b.worte(9).slice(0,1)];
   return g=>{r.tick(g);const a=s1(g,15.92,16.10)*(.86+.14*sin(g*9));gu(r,g,{ab:.8,rot:[318+20*sin(g*2.6),200+8*sin(g*4.1),88+6*sin(g*5),a]});
@@ -50,7 +50,7 @@ const schublade=F('09_schublade',20.70,b=>{const r=P.raum(b,{...O62,strahl:0,lin
   return g=>{r.tick(g);const a=s1(g,21.42,21.72);r.kom.setze(a);
     const u=s1(g,20.66,20.98),st=s1(g,20.90,21.35);const gx=g-20.92,sw=gx>0?exp(-gx*3.2)*sin(gx*11):0;
     steh(m,[lerp(1.12,.98,st),0,lerp(1.0,.42,st)],lerp(1.3,.75,st),g,{neigen:.32*sw,drehen:.25*sw,beugen:.05,kopf:[0,0,.2*sw]});for(const n of ['l','r'])armMisch(m,n,()=>haeng(m,n),()=>frei(m,n,[.52,1.22,.10],[.8,.3,.1],[0,-1,0],[.6,-.5,-.3],.1,{spreiz:.35}),clamp(gx>0?exp(-gx*2.2)*1.3:0));
-    steh(f,[lerp(.95,1.25,u),0,lerp(1.95,1.33,u)],lerp(1.4,1.05,u),g,{beugen:.10+.36*a,neigen:-.20*s1(g,20.8,20.95)*(1-s1(g,21.0,21.3)),kopf:[0,-.10,0]});
+    steh(f,[lerp(.86,1.27,u),0,lerp(1.50,1.35,u)],lerp(1.4,1.05,u),g,{beugen:.10+.42*s1(g,21.0,21.42),neigen:-.20*s1(g,20.8,20.95)*(1-s1(g,21.0,21.3)),kopf:[0,-.10,0]});
     const G0=handles();armMisch(f,'r',()=>huefte(f,'r'),()=>kneif(f,'r',G0,{finger:V(.92,-.25,.10).normalize(),flaeche:V(-.1,-.95,-.2).normalize(),ellbogen:f._r_(-.8,-.6,-.2)},{}),s1(g,21.08,21.40));
     armMisch(f,'l',()=>haeng(f,'l'),()=>frei(f,'l',[.26,1.22+.04*sin(g*8),.34],[-.1,.75,.6],[-.7,.3,.5],[.7,-.7,-.1],.15,{spreiz:.2}),s1(g,20.9,21.2)*(1-.0));
     f.schau(g<21.35?V(1.0,1.6,.5):g<21.9?G0:b.cam.position,.8);mf(f,g,[[0,'trotz71',.5],[21.0,'empoert71',.6],[21.75,'sieg71',.9]]);f.reden(g-20.70,{worte:wo});
