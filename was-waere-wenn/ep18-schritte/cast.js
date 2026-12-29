@@ -31,6 +31,7 @@ C.mpapa = { ...E1.m14, ...OHNE, build: 'adult', h: 1.84, skin: '#c48a60', nose: 
 const TON = ['#5fae8a', '#e2708a', '#4f8fc0', '#f29a3c', '#8a6ac0', '#d8584a', '#58b0c0', '#c9566a', '#6fa04a', '#e0853a', '#3f7f9a', '#b8609a', '#7a8a4a', '#d9763f', '#5a6ab0', '#a0564a', '#4aa08f', '#c98ab0', '#7a6a9a', '#5f8f5f'];
 for (let i = 1; i <= 20; i++) { const g = E1['m' + ((i * 7) % 24 + 1)], kl = g.build === 'kid', f = TON[i - 1]; C['leute' + i] = { ...g, ...OHNE, beard: g.lash || ['bun', 'long', 'ponytail', 'bob'].includes(g.hair) ? undefined : g.beard, ...(kl ? { build: i % 2 ? 'adult' : 'woman', h: 1.7 } : {}), short: undefined, outfit: g.lash && i % 3 === 0 ? 'dress' : i % 4 === 1 ? 'cardigan' : 'tshirt', top: f, sleeve: f, top2: shade(f, .45), pattern: i % 5 === 2 ? 'dots' : i % 5 === 4 ? 'stripes' : undefined, pants: ['#5a6a9a', '#7a6a54', '#4a5570'][i % 3], seed: 1830 + i }; }
 
+C.leute7 = { ...C.leute7, beard: undefined, stache: undefined };
 // ==================== Zaehler am Handgelenk ====================
 const zahlband = C.zahlband = (c, zahl, o = {}) => { const t = String(zahl), br = Math.max(78, 36 + t.length * 32), h = 70, f = zahl === 0 ? '#ff5545' : '#8dffb0'; shape(c, rr(-br / 2, -h / 2, br, h, 18), '#1d2046', { lw: 8, shW: 8 }); c.save(); c.font = '60px Lilita'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = f; if (o.schein !== 0) { c.shadowColor = f; c.shadowBlur = 16; } c.fillText(t, 0, 5); c.restore(); };
 const mit = fn => fn ? [fn] : [];
