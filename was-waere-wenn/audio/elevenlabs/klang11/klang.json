@@ -1194,5 +1194,11 @@
   "dateien": [
    "gueterzug_innen.mp3"
   ]
+ },
+ "stoppuhr_klick": {
+  "art": "k",
+  "dateien": [
+   "stoppuhr_klick.mp3"
+  ]
  }
 }
