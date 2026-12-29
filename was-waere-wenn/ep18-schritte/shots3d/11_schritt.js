@@ -19,8 +19,8 @@ module.exports = (S, T) => {
   // 3 die ganze Reihe hebt den Arm, rote Nullen bis hinten
   S(3, B, f('reihe'), k => { nacht(k); k.weg([0, 1, 'lin']); const h = k.w('hält'); for (let i = 0; i < 9; i++) k.sfx('stoff', h + i * .13, .25); reihe(k, { hoch: h, emo: 'worried' }); });
   // 4, 5 das Baby hebt stolz den Arm
-  S(4, B, f('baby'), k => { nacht(k); k.weg([0, .7, 'sanft']); const h = k.w('tausend') - .25; reihe(k, { ohne: ['braut', 'lindner', 'leute7'], babyemo: [[0, 'curious'], [h, 'joy']], baby: { kindlook: [0, 0], kindarme: k.t > h ? { R: [.8, -.72, 'open', .04, 'front'] } : {}, kindsp: { zahl: 1000, zahlan: 'R', zahlgross: 1.7 } } }); k.sfx('baby_lacht', h + .1, .6); });
-  S(5, B, f('baby'), k => { nacht(k); k.weg([.7, 1, 'sanft']); reihe(k, { ohne: ['braut', 'lindner', 'leute7'], babyemo: 'joy', baby: { emo: [[0, 'curious'], [.5, 'deadpan']], look: [.7, 0], kindarme: { R: [.8, -.72, 'open', .06, 'front'] }, kindsp: { zahl: 1000, zahlan: 'R', zahlgross: 1.7 } } }); });
+  S(4, B, f('baby'), k => { nacht(k); k.weg([0, .7, 'sanft']); const h = k.w('tausend') - .25; reihe(k, { ohne: ['braut', 'lindner', 'leute7'], babyemo: [[0, 'curious'], [h, 'joy']], baby: { kindlook: [0, 0], kindarme: k.t > h ? { R: [.42, -1.0, 'open', .04, 'front'] } : {}, kindsp: { zahl: 1000, zahlan: 'R', zahlgross: 1.7 } } }); k.sfx('baby_lacht', h + .1, .6); });
+  S(5, B, f('baby'), k => { nacht(k); k.weg([.7, 1, 'sanft']); reihe(k, { ohne: ['braut', 'lindner', 'leute7'], babyemo: 'joy', baby: { emo: [[0, 'curious'], [.5, 'deadpan']], look: [.7, 0], kindarme: { R: [.42, -1.0, 'open', .06, 'front'] }, kindsp: { zahl: 1000, zahlan: 'R', zahlgross: 1.7 } } }); });
   // 6a Blickwechsel
   S(6, B, f('halb'), k => { nacht(k, .3); k.weg([0, .3, 'sanft']); const p = k.w('Polizisten'); ein(k, { emo: 'curious', look: [-.9, 0], kopf: 8, kindemo: 'curious' }); pol(k, { emo: [[0, 'worried'], [p, 'curious'], [p + .5, 'determined']], look: [.9, 0], kindemo: 'curious' }); });
   // 6b beide beugen sich vor, die Kinder haengen ueber dem Wasser
