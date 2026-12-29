@@ -62,7 +62,8 @@ netz([(-2.0 + 4.1 * i / nx, -.75 + 1.15 * j / ny, .010 + .003 * math.sin(i * .7 
 for y in (-.66, .31): box(.05, y, .012, 4.1, .06, .004, mat('#eccb8c', 1, noise=.2, noise_scale=40, bump=.6), 0)
 if VIEW in 'ta':
     P = [(ZX + math.cos(a) * .62, ZY - .02 + math.sin(a) * .5) for a in [math.radians(180 + i * 4.5) for i in range(41)]]
-    for (xa, ya), (xb, yb) in zip(P, P[1:]): box((xa + xb) / 2, (ya + yb) / 2, .0005, math.hypot(xb - xa, yb - ya) + .01, .2, .002, mat('#d6a468', .4, wood=True), 0, math.degrees(math.atan2(yb - ya, xb - xa)))
+    _r = lambda f: [(ZX + math.cos(math.radians(180 + i * 4.5)) * .62 * f, ZY - .02 + math.sin(math.radians(180 + i * 4.5)) * .5 * f, .0035) for i in range(41)]
+    netz(_r(.84) + _r(1.16), [(i, i + 1, 42 + i, 41 + i) for i in range(40)], mat('#d6a468', .4, wood=True), False)   # ein Band statt einzelner Kisten (die flackerten schwarz)
 
 # ---------- Waende ----------
 KA, KB = -1.85, -.95                              # Durchgang zur Kueche
@@ -149,11 +150,11 @@ if VIEW in 'ta':
         a = math.radians(w); tube([(ZX + math.cos(t / 24 * 6.283) * math.cos(a) * r, ZY + math.cos(t / 24 * 6.283) * math.sin(a) * r, r * .82 + math.sin(t / 24 * 6.283) * r * .9) for t in range(24)], .0065, sm, True)
     ball(ZX, ZY, r * 1.76, .02, sm, lumpy=.4, sub=3)
     P = [(ZX, ZY, r * 1.76), (.32, 1.44, .1), (.5, 1.36, .022), (.74, 1.4, .022), (.93, 1.44, .05), (.99, 1.44, .2)]
-    for a, b in zip(P, P[1:]): seil(a, b, .009, .12)
+    for a, b in zip(P, P[1:]) if 'ohneseil' not in ' '.join(sys.argv) else (): seil(a, b, .009, .12)
 if VIEW in 'tase':                                # Rolle Seil um den Pfosten
     n = 9 if VIEW in 'ta' else 3
     for i in range(n): tube([(1.05 + math.cos(t / 20 * 6.283) * (.085 + .008 * (i % 2)), 1.5 + math.sin(t / 20 * 6.283) * (.085 + .008 * (i % 2)), .2 + i * .028) for t in range(20)], .013, mat(('#d9b071', '#cfa361', '#e0bb80')[i % 3], .95, noise=.2, noise_scale=30, bump=.6), True)
-if VIEW == 's':
+if VIEW == 's' and 'ohneseil' not in ' '.join(sys.argv):   # Fahrten mit ohneseil im Namen einzeln rechnen: dort malt H.seil das Seil (Straenge zaehlen)
     seil((.98, 1.47, .22), (ZX + .16, ZY - .02, .0), .016, .2); seil((ZX + .16, ZY - .02, .0), (ZX - 1.0, ZY, -9.5), .016, .2)
 for o in bpy.context.scene.objects:
     if KIPP and o.parent is None: o.matrix_basis = T_ @ o.matrix_basis

@@ -54,7 +54,7 @@ for z, h in ((.3, .7), (1.15, .85)):
         box(s * .23, WY + .035, z, .34, .03, h, mat('#b02f2c', .5), .015)
 ball(.38, WY - .01, 1.12, .035, mat('#e2ab3c', .3, .7))
 GF = (('#e2453a', '#ffe28a'), ('#2f8fdc', '#ffffff'), ('#f2b632', '#d63c30'), ('#37a86b', '#ffffff'), ('#a05fc8', '#ffd23e'), ('#ff8ab0', '#ffffff'), ('#40b7b5', '#e2453a'))
-for i in range(0 if ZU in 'te' else 5):
+for i in range(0 if ZU in 'te' or any(q in ' '.join(sys.argv) for q in ('k02_', 'k03_', 'k04_')) else 5):   # Kapitel 02 bis 04: noch keine Geschenke im Fenster
     for j in range(4):
         w, h = R2.uniform(.24, .3), R2.uniform(.26, .32); x, z = 2.7 - .6 + i * .3, 1.02 + j * .3; a, b = R2.choice(GF)
         box(x, WY - .05, z, w, .02, h, mat(a, .5), .01, 0); box(x, WY - .064, z, .035, .006, h, mat(b, .4), 0); box(x, WY - .066, z + h * .45, w, .006, .035, mat(b, .4), 0)

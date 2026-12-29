@@ -25,3 +25,78 @@ K08 = {
     },
 }
 F('e20_haus', {n + '_' + ANSICHT: v for n, v in K08.get(ANSICHT, {}).items()})
+# ---- Kapitel 09 vier ----
+if ANSICHT == 'z':
+    F('e20_haus', {'k09_muetze_z': ([((.0, 14.9, 5.2), (.1, 11.3, .55), 26), ((.05, 14.7, 4.7), (.1, 11.3, .6), 26)], [(-.6, 11.5, .05, 1.94, 30, '#3a5f8f'), (1.2, 11.5, .05, 1.76, 150, '#33548a')])})
+# ---- Kapitel 07 ruck ---- Haus nicht im Bild (kommt freigestellt aus platten/, siehe sets/e20_bild.py und shots3d/_bild.js), Seil malt H.seil. SPRITE=1 rechnet die Freisteller neu
+import e20_bild as eb20
+def _haus_hin(ort, dreh=0, kipp=0):
+    N_ = Matrix.Translation(Vector(ort)) @ Matrix.Rotation(math.radians(kipp), 4, 'Y') @ Matrix.Rotation(math.radians(dreh), 4, 'Z') @ Matrix.Translation(-LOCH)
+    global _JETZT
+    for o in _HAUS:
+        if o.parent is None: o.matrix_world = N_ @ _JETZT.inverted() @ o.matrix_world
+    _JETZT = N_; bpy.context.view_layer.update()
+_JETZT = T_
+def _seile():
+    L = []; bpy.context.view_layer.update(); dg_ = bpy.context.evaluated_depsgraph_get()
+    for o in bpy.context.scene.objects:
+        if o in _HAUS or o.type not in ('MESH', 'CURVE'): continue
+        B = [o.matrix_world @ Vector(tuple(q.co)[:3]) for sp in o.data.splines for q in (sp.points or sp.bezier_points)] if o.type == 'CURVE' else [o.matrix_world @ Vector(c) for c in o.bound_box]; x, y, z = [[p[i] for p in B] for i in range(3)]
+        if min(z) < .75 and max(z) > 2.5 and min(x) > -1.9 and max(x) < 1.1 and min(y) > 1 and max(y) < 11.7: L.append(o)
+        if os.environ.get('SEILTEST') and max(z) - min(z) > 6 and max(x) - min(x) < 3: print('BILD?', o.name, [round(v, 2) for v in (min(x), max(x), min(y), max(y), min(z), max(z))], o in L)
+    return L
+def _k07(bild_, kam, ort=None, dreh=0, kipp=0, licht=None):
+    """vorher: Haus an den Ort, freistellen, dann unsichtbar."""
+    def f():
+        eb20.weg(_seile())
+        if ort: _haus_hin(ort, dreh, kipp)
+        if os.environ.get('SPRITE'): eb20.bild(bild_, _HAUS, kam, tuple(_JETZT @ LOCH), float(os.environ.get('SPRITE')))
+        eb20.weg(_HAUS)
+        if bild_ in ('k07_fuge', 'k10_setzt'):
+            for o in _HAUS: o.visible_shadow = o.visible_diffuse = False
+    return f
+def _k07n():
+    eb20.da(_HAUS)
+    for o in _HAUS: o.visible_shadow = o.visible_diffuse = True
+K07 = {
+    'h': {
+        'k07_fuge': ([((2.7, 7.35, .34), (.75, 9.4, .24), 28), ((2.45, 7.5, .3), (.75, 9.4, .26), 28)], [], (ZX, ZY, .16)),
+        'k07_hoch': ([((-1.9, -5.6, 1.5), (.2, 9, 4.0), 24), ((-1.4, -5.2, 1.5), (.2, 9, 4.3), 24)], [(2.9, 3.9, .14, 1.75, 90, '#6f8f5a')], (ZX, ZY, 3.0)),
+    },
+    'l': {'k07_ruck': ([((1.7, 19.6, 1.5), (-.35, 6.0, 5.3), 18.5), ((1.5, 19.2, 1.5), (-.35, 6.0, 5.4), 18.5)], [], None)},
+}
+F('e20_haus', {n + '_' + ANSICHT: (v[0], v[1], {'vorher': _k07(n, v[0][0], v[2]), 'nachher': _k07n}) for n, v in K07.get(ANSICHT, {}).items()})
+# ---- Kapitel 03 flur ----
+if ANSICHT == 'b':
+    F('e20_haus', {n + '_b': v for n, v in {
+        'k03_stapler': ([((-.7, 4.3, 1.55), (.0, 9, 1.35), 20), ((-.3, 4.8, 1.5), (.1, 9, 1.3), 20)], [(-1.4, 7.9, 0, 2.0, 0, '#e8a23a'), (1.7, 8.2, 0, 1.45, 180, '#eeb52c')]),
+        'k03_uwe': ([((.2, 5.9, 1.5), (.35, 8.6, 1.3), 25), ((.25, 6.2, 1.48), (.35, 8.6, 1.3), 25)], [(-.2, 8.1, 0, 1.94, -20, '#3a5f8f'), (1.0, 8.1, 0, 1.45, 200, '#eeb52c')]),
+        'k03_zaun': ([((1.9, 9.1, 1.35), (-.9, 5.6, .95), 24), ((1.65, 8.8, 1.32), (-.9, 5.6, .95), 24)], [(-.55, 6.9, 0, 1.45, 100, '#eeb52c'), (1.7, 4.55, 0, 1.57, 100, '#3f9360')]),
+    }.items()})
+# ---- Kapitel 04 stein ---- DU laeuft am eigenen Haus vorbei
+if ANSICHT == 'b':
+    F('e20_haus', {'k04_lauf_b': ([((6.7, .9, 1.25), (7.3, 6.6, 1.2), 26), ((8.6, .9, 1.25), (9.2, 6.6, 1.2), 26), ((10.4, .9, 1.25), (11.0, 6.6, 1.2), 26)], [(7.6, 4.68, .14, 1.45, 0, '#eeb52c')])})
+# ---- Kapitel 10 fenster ---- ballons, setzt: Haus als Freisteller; ecke, papa, lauf: Haus steht, Leiter an der Rinne
+_RI = ANKER['rinne']
+def _leiter10():
+    if '_L10' in globals(): return
+    globals()['_L10'] = 1; h_ = mat('#d9a45e', .6, wood=True, noise=.2); a, b = Vector((3.55, 7.35, 0)), Vector((3.75, 8.72, 4.25)); d_ = b - a; q_ = Vector((1, -.1, 0)).normalized() * .22
+    for s in (-1, 1): tube([tuple(a + q_ * s), tuple(b + q_ * s)], .035, h_)
+    for i in range(1, 14): c_ = a + d_ * (i / 14); tube([tuple(c_ - q_), tuple(c_ + q_)], .022, h_)
+K10 = {
+    't': {'k10_ballons': ([((-2.6, -7.0, 1.5), (.6, 9, 5.6), 21), ((-2.2, -6.5, 1.5), (.6, 9, 5.9), 21)], [], {'vorher': _k07('k10_ballons', ((-2.6, -7.0, 1.5), (.6, 9, 5.6), 21), (ZX, ZY, 4.6), 0, 4), 'nachher': lambda: (_k07n(), _haus_hin(*((ZX, ZY, .26), 0, -3.2)))})},
+    'e': {'k10_setzt': ([((-1.6, -3.9, 1.5), (.35, 9, 3.0), 23), ((-1.2, -3.4, 1.5), (.35, 9, 2.9), 23)], [], {'vorher': _k07('k10_setzt', ((-1.6, -3.9, 1.5), (.35, 9, 3.0), 23)), 'nachher': _k07n})},
+}
+if ANSICHT == 't':
+    K10['t'].update({'k10_ecke': ([((-.9, 1.9, 1.5), (3.6, 9, 3.9), 21), ((-.5, 2.2, 1.5), (3.7, 9, 4.1), 21)], [], {'vorher': _leiter10}),
+                     'k10_papa': ([((1.3, 5.2, 4.1), (4.1, 8.6, 4.15), 25), ((1.5, 5.4, 4.15), (4.1, 8.6, 4.2), 25)], [(3.7, 8.1, 2.55, 1.8, -20, '#b0492f')], {'vorher': _leiter10}),
+                     'k10_lauf': ([((1.7, 4.6, 3.7), (4.6, 9.0, 4.9), 22), ((1.7, 4.6, 3.7), (4.75, 9.0, 5.6), 22), ((1.7, 4.6, 3.7), (4.9, 9.0, 6.2), 22)], [(3.7, 8.1, 2.55, 1.8, -20, '#b0492f')], {'vorher': _leiter10})})
+F('e20_haus', {n + '_' + ANSICHT: v for n, v in K10.get(ANSICHT, {}).items()})
+# ---- Kapitel 02 toaster ---- Sportwagen an der Regenrinne, Gassi vor dem Nachbarhaus (noch keine Geschenke im Fenster, siehe k02_ in e20_haus.py)
+if ANSICHT == 'b':
+    F('e20_haus', {n + '_b': v for n, v in {
+        'k02_rinne': ([((.6, .4, 1.25), (2.9, 8.6, 3.35), 21), ((1.2, .9, 1.25), (3.0, 8.6, 3.45), 21)], [(1.7, 5.0, .14, 1.8, 60, '#c0504a')]),
+        'k02_gassi': ([((7.2, -2.0, 1.15), (8.2, 4.9, 2.0), 23), ((8.8, -1.8, 1.15), (9.4, 4.9, 2.0), 23)], [(7.4, 4.68, .14, 1.8, 0, '#c0504a')]),
+        'k02_treff': ([((8.7, .1, 1.3), (9.1, 4.8, 1.85), 23), ((8.8, .35, 1.3), (9.1, 4.8, 1.85), 23)], [(8.2, 4.65, .14, 1.8, 0, '#c0504a'), (10.0, 4.6, .14, 1.75, 180, '#6f8f5a')]),
+        'k02_papa': ([((8.95, 2.0, 1.5), (8.25, 4.65, 1.6), 30), ((8.85, 2.15, 1.5), (8.25, 4.65, 1.62), 30)], [(8.2, 4.65, .14, 1.8, -40, '#c0504a')]),
+    }.items()})
