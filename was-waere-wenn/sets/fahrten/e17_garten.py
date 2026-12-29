@@ -8,7 +8,7 @@ if os.environ.get('E17_PROBE'):
     os.environ['E11_PROBE'] = os.environ['E17_PROBE']
 if os.environ.get('E17_EINS'):
     os.environ['E11_EINS'] = '1'
-_F = partial(e11_bhilfe.F, 'e17_garten', ANSICHT)
+_F = partial(e11_bhilfe.F, 'e17_garten', ANSICHT, **({} if '--final' in sys.argv else {'flicken': 0}))      # Entwurf ohne Flicken, sonst dreimal so lang
 _du_bank, _wi_bank = P(DU, 12.42, -4.0, 0, 'sitz'), P(WIELAND, 11.55, -4.0, 0, 'sitz')
 # Basis: gilt in jeder Ansicht
 _F('haus', *zug((3.6, -8.3, 1.75), (-.9, 0, 2.0), (2.9, -7.6, 1.7), (-.8, 0, 2.05), 24, 2), puppen=[P(DU, .35, -1.6), P(MAMA, -1.5, -3.6)])

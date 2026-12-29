@@ -2,7 +2,7 @@
 from functools import partial
 import e11_bhilfe
 from e11_bhilfe import zug, kreis
-_F = partial(e11_bhilfe.F, 'e17_stadt', ANSICHT)
+_F = partial(e11_bhilfe.F, 'e17_stadt', ANSICHT, **({} if '--final' in sys.argv else {'flicken': 0}))      # Entwurf ohne Flicken, sonst dreimal so lang
 _F('tot', ((8, -172, 92), (8, -14, 0), 31), ((8, -160, 86), (8, -14, 0), 31))
 _F('nah', ((14, -92, 46), (9, -20, 0), 32), ((13, -82, 41), (9, -18, 0), 32))
 _F('schild', ((52, -66, 34), (74, 10, 0), 32), ((58, -58, 30), (80, 14, 0), 32))
