@@ -12,7 +12,7 @@ const umriss = (k, welt, o, kante = 9e3) => { const [f, fx] = neu(), alt = k.ctx
   k.draw(c => { c.setTransform(1, 0, 0, 1, 0, 0); c.filter = 'blur(26px)'; c.drawImage(r, 0, 0); c.drawImage(r, 0, 0); c.filter = 'none'; c.globalAlpha = .42; c.drawImage(s, 0, 0); c.globalAlpha = 1; c.drawImage(r, 0, 0); }, true); };
 const OHNE = [2, 3];   // hinter dem leeren Stuhl sitzt niemand, sonst stoert ein Gesicht den Umriss
 const B = {
-  1: { shot: 'stuhl#12', fn: k => { k.weg([.62, .62]); k.cam([960, 560, 1]); Q.klasse(k, { ohne: OHNE }); licht(k, 620, 620, 'rgba(255,255,255,.75)', 'rgba(60,0,110,.62)'); const kante = k.p3(.6, -1.38, .715).y;
+  1: { shot: 'stuhl#13', fn: k => { k.weg([.62, .62]); k.cam([960, 560, 1]); Q.klasse(k, { ohne: OHNE }); licht(k, 620, 620, 'rgba(255,255,255,.75)', 'rgba(60,0,110,.62)'); const kante = k.p3(.6, -1.38, .715).y;
       A(k, 'anton', [-.8, -1.72], { ...G.sitzt('anton', { hoehe: .455 }), blick: 70, emo: 'joy', talk: .8, arms: 'lap' });
       ebene(k, { ...F, rand: 9, farbe: '#fff' }, () => A(k, 'du', [.02, -1.72], { schatten: 0, shadow: false, ...G.sitzt('du', { hoehe: .455 }), blick: 62, kopf: 12, emo: 'shocked', look: [-.9, .05], talk: .9, arms: { L: [.75, .12, 'point', 0, 'front'], R: [.2, .6, 'relax', 0, 'front'] } }));
       umriss(k, [.82, -1.72], { ...G.sitzt('k4', { hoehe: .455 }), blick: 90, arms: 'lap', sp: { rucksack: 0 }, tiefe: -2 }, kante); },

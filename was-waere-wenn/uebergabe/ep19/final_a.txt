@@ -14,14 +14,15 @@ python3 sets/e9_markt.py --fahrt e19a_paar --view a --final   # pantomime#8
 python3 sets/e10_see.py --fahrt r_e19angler --view b --final   # pantomime#9
 python3 sets/e14_bus.py --fahrt f_e19a_frei --view f --final   # stuhl#1 kalt#2
 python3 sets/e14_bus.py --fahrt f_e19a_zwei --view f --final   # stuhl#2 stuhl#3
-python3 sets/e19_klasse.py --fahrt a_drei --view a --final   # stuhl#4 stuhl#6 stuhl#12 teller#8
+python3 sets/e19_klasse.py --fahrt a_drei --view a --final   # stuhl#4 stuhl#6 stuhl#13 teller#8
 python3 sets/e19_klasse.py --fahrt a_du --view a --final   # stuhl#5 ansage#3 kalt#10
 python3 sets/e19_klasse.py --fahrt a_leer --view a --final   # stuhl#7
-python3 sets/e19_klasse.py --fahrt a_ganz --view a --final   # stuhl#8 schaukel#2
-python3 sets/e19_klasse.py --fahrt a_stuhl --view a --final   # stuhl#9 stuhl#11
-python3 sets/e19_klasse.py --fahrt a_tisch --view a --final   # stuhl#10
-python3 sets/e19_klasse.py --fahrt a_probst --view a --final   # stuhl#13 teller#9 schaukel#1
-python3 sets/e19_klasse.py --fahrt a_buch --view a --final   # stuhl#14 schaukel#3
+python3 sets/e19_klasse.py --fahrt a_jacke --view a --final   # stuhl#8
+python3 sets/e19_klasse.py --fahrt a_ganz --view a --final   # stuhl#9 schaukel#2
+python3 sets/e19_klasse.py --fahrt a_stuhl --view a --final   # stuhl#10 stuhl#12
+python3 sets/e19_klasse.py --fahrt a_tisch --view a --final   # stuhl#11
+python3 sets/e19_klasse.py --fahrt a_probst --view a --final   # stuhl#14 teller#9 schaukel#1
+python3 sets/e19_klasse.py --fahrt a_buch --view a --final   # stuhl#15 schaukel#3
 python3 sets/e19_voss.py --fahrt d_hinueber --view d --final   # pfeffer#1 teller#6
 python3 sets/e19_voss.py --fahrt d_nah --view d --final   # pfeffer#2
 python3 sets/e19_voss.py --fahrt v_sosse --view v --final   # pfeffer#3
