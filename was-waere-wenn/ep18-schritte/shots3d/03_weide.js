@@ -33,7 +33,7 @@ module.exports = (S, T) => {
   S([9, 'Immer'], B, { ...f('weit'), blur: 12 }, k => { tag(k); k.weg([.4, .5, 'lin']); const t = k.t, tr = .55; k.sfx('brot_wurf', tr, .8); k.shake(tr, .2, 6); for (const d of [-1, 1]) { const u = Math.min(1, t / tr), v = Math.max(0, t - tr), x = 960 + d * (t < tr ? mix(760, 118, u) : 118 + 150 * v), y = t < tr ? 560 - 150 * Math.sin(u * Math.PI * .5) : 410 + 620 * v * v - 40 * v; k.draw(c => { c.save(); c.translate(x, y); c.rotate(d * t * 2.4); c.scale(4.4, 4.4); T.P.draw(c, 'broetchen18', {}, 0); c.restore(); }); } if (t > tr) k.fx('burst', { x: 960, y: 420, t0: tr, n: 12, colors: ['#e8b56a', '#f6d79a'] }); });
   S([9, 'Darum'], B, f('enten'), k => { tag(k); k.weg([0, .9, 'sanft']); const d = k.w('Enten'); [[.32, 2.1, 1], [-.3, 1.55, 0], [.26, .95, 1], [-.2, .35, 0]].forEach(([x, y, li], i) => k.prop('ente18', { welt: [x, y, -.3], schwimmt: 1, nr: i, links: li, erpel: i === 2, s: .78, sinkt: i === 3 ? rampe(k, d, d + .8) : .2, guck: .3 * rampe(k, d + .8, d + 1.4) })); k.sfx('ente', d + .1, .5); });
   // 10 Flur bei Nacht: Matratze an der Haustuer, die Schuhe schauen heraus
-  S(10, 'e18_klein_fn', { fahrt: 'e18_klein_fn_matratze' }, k => { H.raum(k, 'r_wohnung', .3); k.weg([0, .5, 'sanft']); H.schlaeft(k, { schuhe: 1 }); });
+  S(10, 'e18_klein_fn', { fahrt: 'e18_klein_fn_liegen' }, k => { H.raum(k, 'r_wohnung', .3); k.weg([0, .5, 'sanft']); H.schlaeft(k, { schuhe: 1 }); });
   S([10, 'In'], 'e18_klein_fn', { fahrt: 'e18_klein_fn_schuhe' }, k => { H.raum(k, 'r_wohnung', .3); k.weg([0, 1, 'sanft']); H.schlaeft(k, { schuhe: 1 }); });
   // 11 wieder am Bach, beide winken genau gleich
   S(11, B, f('weit'), k => { tag(k); k.weg([.8, .2, 'sanft']); enten(k); WINK(k, 'du'); WINK(k, 'mira'); });
