@@ -192,7 +192,7 @@ def kommode17(v):
         if i == 2 and t:
             for k, (c, c2, q) in enumerate((('#d8566e', '#ffd9de', 1), ('#3f7fb8', None, 0), ('#f6ecd6', '#6fae5f', 1), ('#7a5fae', None, 0), ('#f2b63c', '#fff3dc', 3), ('#5fa89a', None, 0))):
                 knaeuel(-.42 + k * .165, y + .17 + .05 * (k % 2), zz[i] + .03, .13, stoff(c, c2, q, .035), 20 + k, .85)
-            o = bau(lambda: hemd(stoff('#e8553c', '#ffe2b0', 1, .05), None, .8, 3), .27, y - .12, zz[i] + .2, 6, 1, (-84, 0))       # Hemd haengt vorn heraus
+            o = bau(lambda: hemd(K_stoff('#7a68b8'), None, .8, 3), .27, y - .12, zz[i] + .06, 6, 1, (-84, 0))       # Hemd haengt vorn heraus
             for s, x in ((1, -.3), (-1, -.18)):
                 bau(lambda: socke_(K_stoff('#3f6f9f'), K_stoff('#f2b63c'), 1, 4), x, y - .035, zz[i] + .06, 6 * s, 1, (-86, 0))
     # oben drauf

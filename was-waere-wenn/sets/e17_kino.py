@@ -89,7 +89,7 @@ def bauen(v):
             for q in (-.42, .42):
                 x = s * 2.9 + q; kiste(x, YH + .05, .5, .82, .06, 2.1, anstrich('#7a2422', .4, .3, .5), .01); box(x, YH + .085, .62, .6, .02, 1.0, anstrich('#8f2c28', .4), .008); cyl(x, YH + .085, 2.12 - .15, .17, .02, mat('#ffdc9a', .3, emit=.4), rot=(90, 0, 0)); tube([(x - q * .75, YH + .09, 1.45), (x - q * .75, YH + .16, 1.45), (x - q * .75, YH + .16, 1.05), (x - q * .75, YH + .09, 1.05)], .014, messing())
             kiste(s * 2.9, YH + .1, 2.78, .62, .07, .2, mat('#1f5f3f', .4, emit=.35), .02); text('AUSGANG', s * 2.9, YH + .138, 2.88, .11, mat('#d8ffe4', .4, emit=1.1), rot=(90, 0, 180), extrude=.001)
-        for x, a in ((-1.35, 2), (1.35, 1)):
+        for x, a in ((-1.35, 2), (1.35, 0)):
             with_ = bau(lambda: E15.kinoplakat(a), x, YH, 2.0, 180)
     kiste(0, (YH + YV) / 2, H, 2 * XW + .2, YV - YH + .2, .1, putz('#5a2a30', .3), 0)
     for R in (2.9, 2.2, 1.2):                                              # Deckenrosette
