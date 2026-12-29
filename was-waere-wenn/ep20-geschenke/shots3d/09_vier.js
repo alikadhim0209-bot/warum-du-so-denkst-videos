@@ -4,28 +4,30 @@
 module.exports = (S, T) => {
   const H = require('./_h')(T), { A, mix, gl } = H, R1 = require('../../engine/rig.js'), HA = require('../../engine/haende.js'), F3 = require('../../engine/fahrt.js'), C = require('../cast.js'), C16 = require('../../ep16-stufen/cast.js'), G = require('../../ep16-stufen/shots3d/_teil_g.js')(T, { ...require('../../ep16-stufen/shots3d/_h.js')(T), A: (k, n, w, o) => A(k, n === 'mamasechs' ? 'mama6' : n, w, n === 'mamasechs' ? { ...o, sp: { ...(o.sp || {}), ...MANTEL } } : o) });
   const N = 'e20_flur_n', SF = 'e20_flur_s', ff = n => ({ fahrt: 'e20_flur_' + n }), PY = G.PYJAMA, Z0 = [.2, 1.5, 0], MS = [.6, 2.05];
-  const MANTEL = { hair: 'bob', outfit: 'scarfcoat', top: '#a8434e', sleeve: '#a8434e', cuff: '#8a3340', scarf: '#e9c46a', pants: '#3a3f58' }; C16.mamasechs60 = { ...C.mama6, ...MANTEL }; C16['du4.02'] = { ...C16.du4, ...PY };                       // Mama traegt DU (Helfer aus Folge 16)
+  const MANTEL = { hair: 'bob', outfit: 'scarfcoat', top: '#a8434e', sleeve: '#a8434e', cuff: '#8a3340', scarf: '#e9c46a', pants: '#3a3f58' }; C16.mamasechs60 = { ...C.mama6, ...MANTEL }; C16['du4.02'] = { ...C16.du4, ...PY, h: .6 };                       // Mama traegt DU (Helfer aus Folge 16)
   const wind = (k, vol = .12) => k.sfx('raum', 0, vol, { was: 'r_sturmwind', dauer: k.d }), nacht = k => k.sfx('raum', 0, .22, { was: 'r_nacht', dauer: k.d });
   const kippe = (x, y, z = 0) => { const a = 9 * Math.PI / 180; return [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)]; };
   const LI = [-.03, .035, '#c4d4ff', .5];                                                   // heller Rand von der Haustuer
   const damals = (k, o = {}) => A(k, 'mama6', MS, { blick: -104, ...H.sitzt('mama6', { boden: 'knie', mantel: MANTEL.top }), sp: MANTEL, licht: LI, emo: 'traurig20', ...o });
-  const kind = (k, w, o = {}) => A(k, 'du4', w, { sp: PY, licht: LI, emo: 'curious', ...o }), sitztK = (o = {}) => H.sitzt('du4', { boden: 'lang', hose: PY.pants, ...o });
+  const kind = (k, w, o = {}) => A(k, 'du4', w, { sp: { ...PY, h: .55 }, licht: LI, emo: 'curious', ...o }), sitztK = (o = {}) => H.sitzt('du4', { boden: 'lang', hose: PY.pants, ...o });
   const heute = (k, o = {}) => A(k, 'mama', kippe(.66, 1.98), { blick: -112, ...H.sitzt('mama', { boden: 'knie' }), emo: 'gefasst20', ...o });
   const du = (k, o = {}) => A(k, 'du', kippe(-.42, 1.0), { blick: -40, ...H.sitzt('du', { boden: 'knie' }), sp: { socken: 1 }, emo: 'gefasst20', ...o });
   const tasche = k => k.prop('bag', { welt: [.12, 2.12], s: .85, color: '#8a5a3c', dreh: 0 });
 
   // Halb weit, beide · langsam heran · Mama rutscht an der Wand hinunter, sitzt; sie sitzt gerade, der Flur schief · eine Hand streicht am Knie hinunter · DU sieht ihr zu, sie sieht erst auf das Loch, dann zu DU · „Du warst vier.“ · Stoff, Diele
-  S(1, SF, ff('k09_setzt_s'), k => { k.weg([0, .7]); k.hand(1.5); wind(k); k.sfx('stoff', .5, .5); k.sfx('diele', 1.35, .4); const s = 1.35, m = k.l(2);
-    if (k.t < s) A(k, 'mama', kippe(.66, 1.98), { blick: -108, legs: [[0, 'stand'], [.35, 'crouch']], crouch: .05 + .5 * gl((k.t - .35) / .95), emo: 'gefasst20', arms: 'down', look: [-.3, .7], pitch: .3 });
-    else heute(k, { look: k.t < m - .4 ? [-.2, .9] : [-.8, .1], pitch: [[0, .4], [m - .4, .4], [m, 0]], traenen: .2 });
+  S(1, SF, ff('k09_setzt_s'), k => { k.weg([0, .7]); k.hand(1.5); wind(k); k.sfx('stoff', .5, .5); k.sfx('diele', 1.35, .4); const s = 1.35;
+    A(k, 'mama', kippe(.66, 1.98), { blick: -108, legs: [[0, 'stand'], [.35, 'crouch']], crouch: .05 + .5 * gl((k.t - .35) / .95), emo: 'gefasst20', arms: 'down', look: [-.3, .7], pitch: .3 });
     du(k, { blick: 20, look: [.6, -.1] }); });
+  // Schnitt in der Bewegung: sie sitzt schon, der Rock faellt noch · halb, beide ueber das Loch · kaum heran · Haende auf die Knie · sieht auf das Loch, dann zu DU · „Du warst vier.“ · Diele
+  S([1, 'Da'], SF, { ...ff('k09_beide_s'), off: -.1 }, k => { k.weg([0, .7, 'lin']); k.hand(1.2); wind(k); k.sfx('diele', .05, .4); const m = k.l(2), s = Math.exp(-k.t * 5) * Math.cos(k.t * 14);
+    heute(k, { squash: .05 * s, look: k.t < m - .4 ? [-.2, .9] : [-.8, .1], pitch: [[0, .4], [m - .4, .4], [m, 0]], traenen: .2 }); du(k, { blick: 20, look: [.6, -.1] }); });
   // SCHNITT auf dieselbe Stelle, sechs Jahre frueher. Weit · ganz langsam heran · Mama allein am Boden, Jacke an, Tasche neben sich, Knie angezogen · Haende auf den Knien · Augen nass, sieht ins Leere · eine Traene loest sich · nur Nacht
   S(3, N, { ...ff('k09_allein_n'), off: -.15 }, k => { k.weg([0, .9]); k.hand(1); nacht(k); k.sfx('atem', 1.6, .3); tasche(k);
     damals(k, { look: [-.2, .5], pitch: .25, traenen: [[0, .3], [1.5, .55]] }); H.staub(k, [-2, .2], [.4, 1.6], [.3, 1.9], 16, '190,206,255'); });
   // Halb, an Mama vorbei zur Treppe · heran · DU, vier, barfuss im Schlafanzug, kommt zwei Stufen herunter, bleibt stehen · Haende haengen · sieht Mama · sie wischt sich schnell ueber die Wange, sieht hoch · nackte Fuesse auf Holz
   S([3, 'bist'], N, { ...ff('k09_kommt_n'), off: -.2 }, k => { k.weg([0, 1]); k.hand(1.2); nacht(k); k.sfx('schritte_barfuss', .1, .4); k.sfx('schritte_barfuss', .75, .35);
-    kind(k, [[0, 2.62, 1.64, 1.08], [.1, 2.62, 1.64, 1.08], [.45, 2.42, 1.64, .9], [.7, 2.42, 1.64, .9], [1.05, 2.1, 1.64, .72]], { blick: -158, legs: [[0, 'walk'], [1.05, 'crouch']], crouch: .34, arms: 'down', look: [-.4, .5], schatten: .4 });
-    damals(k, { blick: [[0, -104], [.9, -104], [1.5, -60]], look: k.t < .7 ? [-.2, .6] : [.7, -.4], traenen: .5, emo: [[0, 'traurig20'], [1.1, 'worried']] }); });
+    kind(k, [[0, 2.38, 1.95, .9], [.1, 2.38, 1.95, .9], [.45, 2.11, 1.95, .72], [.7, 2.11, 1.95, .72], [1.05, 1.84, 1.95, .54]], { blick: 188, legs: [[0, 'walk'], [1.05, 'stand']], arms: 'down', look: [-.2, .4], schatten: .4 });
+    damals(k, { blick: [[0, -104], [.9, -104], [1.5, -40]], look: k.t < .7 ? [-.2, .6] : [.7, -.4], traenen: .5, emo: [[0, 'traurig20'], [1.1, 'worried']] }); });
   // Nah, Zweier auf Augenhoehe: sie sitzt, das Kind steht · heran · keiner sagt etwas · Kind legt eine Hand auf ihr Knie · es sieht die Traene an, sie versucht zu laecheln und schafft es nicht · die Hand kommt nach 1 s · Stille
   S(4, N, ff('k09_zwei_n'), k => { k.weg([0, 1]); k.hand(1); nacht(k);
     damals(k, { blick: -140, kopf: 10, look: [-.8, .1], traenen: .6, emo: [[0, 'traurig20'], [1.1, 'gefasst20']] });
@@ -44,7 +46,7 @@ module.exports = (S, T) => {
   // DAS BILD DER FOLGE, 1. Nah, Kind von vorn · heran · es knuellt mit groesster Sorgfalt: druecken, drehen, pruefen · beide Haende am Papier · Augen nur auf dem Papier · zweiter, dritter Druck · Papier bei jedem Druck
   const D = [[.1, .3], [.65, .48], [1.15, .62], [1.65, .72], [2.15, .78]], D2 = [[.25, .84], [.95, .93], [1.75, 1]];
   const knuell = (k, L, z0, y, o = {}) => { L.forEach(([a], i) => k.sfx('papier', a, .55 - i * .05)); const zu = k.kf([[0, z0], ...L.flatMap(([a, z], i) => [[a, i ? L[i - 1][1] : z0], [a + .3, z]])]), dr = L.reduce((m, [a]) => Math.max(m, k.t > a ? Math.exp(-((k.t - a - .16) ** 2) / .012) : 0), 0), b = mix(.175, .1, gl(zu * 1.05)) - dr * .016, P = [-.2, 1.12, y + .01 * Math.sin(k.t * 2.1)], m = k.p3(...P);
-    kind(k, [-.2, 1.5], { blick: -90, ...sitztK({ arme: 0 }), licht: undefined, lean: 3, look: [0, .9], pitch: .5, emo: o.emo, noblink: o.noblink, arms: { L: [-.3, .35, 'relax', 0, 'back'], R: [-.3, .35, 'relax', 0, 'back'] } });
+    kind(k, [-.2, 1.5], { sp: PY, blick: -90, ...sitztK({ arme: 0 }), licht: undefined, lean: 3, look: [0, .9], pitch: .5, emo: o.emo, noblink: o.noblink, arms: { L: [-.3, .35, 'relax', 0, 'back'], R: [-.3, .35, 'relax', 0, 'back'] } });
     const f = .56, g = m.ppm / 400 * f, arm = vorn => k.draw(c => { const wo = (x, y) => [x * 400 / f, -y * 400 / f]; c.translate(m.x, m.y); c.scale(g, g); R1.Look.strich = F3.strich(g); for (const d of [-1, 1]) { const y = d < 0 ? -.01 + (o.dl || 0) : .01 + (o.dr || 0), s0 = k.p3(-.2 + d * .088, 1.45, .345), S0 = [(s0.x - m.x) / g, (s0.y - m.y) / g], E = wo(d * (b + .075), -.03 + y * .5), W = wo(d * (b + .03), y - .01), h = wo(d * (b + .012), y), ang = Math.atan2(h[1] - W[1], h[0] - W[0]) + d * .12 * (1 + dr);
       if (!vorn) R1.tube(c, S0, [mix(S0[0], E[0], .6) + d * 16, mix(S0[1], E[1], .4)], E, 44, PY.sleeve); else { R1.tube(c, E, [mix(E[0], W[0], .5), mix(E[1], W[1], .5) + 5], W, 42, PY.sleeve); HA.hand(c, { h, ang, d: -d, type: 'flach' }, { s: 0, z: 1, t: k.t, w: 0, HS: 1.0, haut: C.du4.skin, winkel: ang }); } } R1.Look.strich = 1; });
     arm(0); H.zettel(k, { welt: P, zu, neig: 62, rot: o.rot, ganz: 1, schatten: 0, tiefe: -.35 }); arm(1); };   // Oberarme hinter, Unterarme und Haende VOR dem Papier

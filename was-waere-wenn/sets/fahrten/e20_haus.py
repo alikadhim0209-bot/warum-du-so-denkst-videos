@@ -102,9 +102,39 @@ if ANSICHT == 'b':
     }.items()})
 # ---- Kapitel 01 zettel ---- raus: von DUs Gesicht am offenen Fenster rueckwaerts weg (u 0..0.05 fast still, dann Flug), seil: am Seil hinunter
 if ANSICHT == 'l':
-    _raus = [OBEN(DX + .02 + .1 * i, WY - d_, 5.02 + h_) for i, (d_, h_) in enumerate(((1.42, .02), (1.62, .03), (2.3, 0), (3.7, -.15), (6.0, -.4), (9.0, -.9), (12.5, -1.6), (16.5, -2.3), (20.5, -2.9)))]
-    _hin = [OBEN(DX + a, WY + .5, z_) for a, z_ in ((0, 4.98), (0, 4.98), (.05, 4.95), (.2, 4.75), (.7, 4.2), (1.5, 3.3), (2.0, 2.2), (2.2, 1.0), (2.3, .2))]
+    _raus = [OBEN(DX + .02 + .1 * i, WY - d_, 5.02 + h_) for i, (d_, h_) in enumerate(((1.42, .02), (1.62, .03), (2.3, 0), (3.7, -.15), (6.0, -.4), (9.0, -.9), (12.5, -1.6), (15.8, -1.9), (17.6, -1.6)))]
+    _hin = [OBEN(DX + a, WY + .5, z_) for a, z_ in ((0, 4.98), (0, 4.98), (.05, 4.95), (.2, 4.75), (.7, 4.2), (1.5, 3.3), (2.0, 2.2), (2.2, .9), (2.3, -.9))]
     _sl = lambda u: tuple(mix_ + (b_ - mix_) * u for mix_, b_ in zip((-1.1, 1.6, 9.0), (ZX, ZY, .2)))
     K01 = {'k01_raus': ([(_raus[i], _hin[i], (30, 30, 29, 28, 26, 25, 24, 23, 22)[i]) for i in range(9)], []),
-           'k01_seil': ([((1.7, 6.0, 5.9), _sl(.0), 22), ((1.9, 7.4, 5.1), _sl(.22), 22), ((1.95, 8.9, 4.0), _sl(.45), 22), ((1.8, 10.4, 2.7), _sl(.68), 23), ((1.45, 11.7, 1.4), _sl(.9), 25), ((1.12, 12.35, .62), _sl(1.0), 28)], [])}
+           'k01_seil': ([((1.7, 6.0, 5.9), _sl(.0), 22), ((1.9, 7.4, 5.1), _sl(.22), 22), ((1.95, 8.9, 4.0), _sl(.45), 22), ((1.8, 10.4, 2.7), _sl(.68), 23), ((1.45, 11.7, 1.4), _sl(.9), 25), ((1.12, 12.35, .62), _sl(1.0), 28)], []),
+           'k01_riesig': ([((.80, 11.80, .40), (.34, 11.18, .205), 27), ((.72, 11.70, .36), (.34, 11.18, .205), 27)], [])}
     F('e20_haus', {n + '_l': v for n, v in K01.items()})
+# ---- Kapitel 06 dreihundert ---- Uwes Laster vor dem Haus (nur b): offene Pritsche, Netz voller Geschenke, das nach oben drueckt; die Raeder beruehren gerade noch den Boden
+if ANSICHT == 'b':
+    def _laster():
+        if '_LKW' in globals(): return
+        globals()['_LKW'] = 1; bl_, dk, gu, ch, gl_ = mat('#3a6fb0', .4, noise=.05), mat('#2a2f42', .5), mat('#23232c', .9), mat('#cfd6de', .3, .7), mat('#9fd0ee', .08, emit=.2); hz = mat('#a86d3d', .6, wood=True, noise=.2); r6 = random.Random(6)
+        def bau_():
+            box(.3, 0, .62, 6.0, 1.9, .16, dk, .03); box(-2.35, 0, .72, 1.5, 2.1, 1.55, bl_, .14); box(-2.25, 0, 2.25, 1.15, 1.9, .12, bl_, .05)
+            box(-3.08, 0, 1.42, .08, 1.75, .66, gl_, .04); box(-3.12, 0, .8, .1, 1.9, .3, ch, .03)
+            for s in (-1, 1):
+                box(-2.4, s * 1.06, 1.45, .85, .03, .6, gl_, .03); box(-2.4, s * 1.07, 1.0, .5, .02, .05, ch, 0); ball(-3.13, s * .72, 1.12, .12, mat('#fff4d0', .2, emit=1.2), scale=(.4, 1, 1), sub=2)
+                for x in (-2.2, 1.2, 2.3): cyl(x, s * .92, .42, .42, .28, gu, rot=(90, 0, 0), bevel=.05); cyl(x, s * 1.02, .42, .2, .1, ch, rot=(90, 0, 0), bevel=.02)
+                box(1.1, s * 1.08, .82, 4.6, .06, .42, hz, .015)
+                text('@alis.clips_22', 1.1, s * 1.125, 1.03, .34, '#ffffff', rot=(90, 0, 0 if s < 0 else 180), extrude=.004, align='CENTER')
+                text('UWE - NUR GESCHENKE', -2.35, s * 1.066, .86, .1, '#ffffff', rot=(90, 0, 0 if s < 0 else 180), extrude=.003, align='CENTER')
+            box(1.1, 0, .8, 4.6, 2.1, .06, hz, 0); box(3.38, 0, .82, .06, 2.1, .42, hz, .015); FA = ('#e2453a', '#2f8fdc', '#f2b632', '#37a86b', '#a05fc8', '#ff8ab0', '#40b7b5', '#fff4dc', '#ff8a3c')
+            hg = lambda x, y: 1.55 + 1.25 * max(0, 1 - ((x - 1.1) / 2.35) ** 2) * max(0, 1 - (y / 1.15) ** 2) ** .6
+            for i in range(9):
+                for j in range(5):
+                    for l_ in range(6):
+                        x, y = -1.0 + i * .52 + r6.uniform(-.05, .05), -.86 + j * .43 + r6.uniform(-.04, .04); z = hg(x, y) - .22 - l_ * .34
+                        if z < .9 or (l_ > 1 and 0 < j < 4 and i not in (0, 8)): continue
+                        a, b = r6.sample(FA, 2); w = r6.uniform(.34, .46); q = r6.uniform(-20, 20); box(x, y, z - .15, w, w * .85, .3, mat(a, .45), .015, q); box(x, y, z - .155, .06, w * .85 + .01, .31, mat(b, .35), 0, q); box(x, y, z - .155, w + .01, .05, .31, mat(b, .35), 0, q)
+            nt = mat('#e8dcc0', .9)
+            for i in range(12): x = -1.2 + i * .42; tube([(x, -1.1, 1.0)] + [(x, -1.05 + k * .21, hg(x, -1.05 + k * .21) + .1) for k in range(11)] + [(x, 1.1, 1.0)], .014, nt)
+            for j in range(6): y = -.95 + j * .38; tube([(-1.35, y, 1.0)] + [(-1.2 + k * .42, y, hg(-1.2 + k * .42, y) + .1) for k in range(12)] + [(3.4, y, 1.0)], .014, nt)
+        gruppe(bau_, .9, 2.5, .0, 0)
+    F('e20_haus', {'k06_emil_b': ([((-1.7, 8.75, 1.5), (.55, 4.2, 1.02), 24), ((-1.5, 8.5, 1.48), (.55, 4.2, 1.02), 24)], [(-.05, 6.3, .03, 1.41, 100, '#3a7fd0')], {'vorher': _laster}),
+                   'k06_laster_b': ([((-2.7, 6.9, 1.25), (1.3, 2.6, 1.45), 22), ((-2.4, 6.6, 1.22), (1.4, 2.6, 1.5), 22)], [(-.9, 4.3, .14, 1.94, 100, '#3a5f8f')], {'vorher': _laster}),
+                   'k06_uwe_b': ([((-.4, 7.4, 1.5), (1.0, 3.6, 1.72), 27), ((-.3, 7.1, 1.5), (1.0, 3.6, 1.74), 27)], [(.75, 4.35, .14, 1.94, 100, '#3a5f8f')], {'vorher': _laster})})
