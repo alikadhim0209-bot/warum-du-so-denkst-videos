@@ -2,6 +2,8 @@
 (Bilder des Vorbilds liegen im Paket unter vorbild/, nicht im oeffentlichen Projekt. Gebaute Beispiele: stand/.)
 Rueckmeldung des Kanalinhabers nach den Vorschauen: "Fehler beheben ... die Kamerafahrten sind [im Original] mehr weltlich, dass man eine grosse, schoene Welt sieht in diesem Stickman-Stil."
 
+**Seit 29.12.2026 fuer neue Kurzvideos im Hochformat:** Vorbild ist @segmentzerostories, Anleitung in Claude-AI (Zweig claude/bold-cerf-z1u105) `zentrale/vorbild/stickman-kino.md`. Sie geht hier vor: Die Grenze von 9 harten Schnitten faellt weg (17-21 Einstellungen je Minute, meist 2-3 s, grosse Momente 4-7 s, jede mit genau einer weichen Bewegung und anderer Groesse als die davor). Ruhige Fahrten, grosse Welt und wenig Ruetteln bleiben. Lange Filme: weiter die Zielwerte unten, aber mit denselben Groessenwechseln.
+
 ## Messung Original gegen unsere Vorschauen
 | | Original | wir |
 |---|---|---|

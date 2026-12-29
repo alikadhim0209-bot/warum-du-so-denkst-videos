@@ -1,9 +1,11 @@
-# Stickman (neu): Bauanleitung (Stand 28.12.2026)
+# Stickman (neu): Bauanleitung (Stand 29.12.2026)
 
 Weiße Strichmännchen mit großem Kopf und dicker schwarzer Linie in einer großen, bunten 3D-Welt.
 Alles liegt in `strichwelt-3d/folgen/` auf dem Zweig `claude/gallant-cray-98u9z0`. Diese Seite ist der Einstieg, die Einzelheiten stehen in den genannten Dateien.
 
 **Muster zum Abschauen:** `filme/stuhl.de.mp4` und `filme/fleck.de.mp4` (Shorts, neuester Stand), `filme/freund_kurz.de.mp4` (lang, Querformat). Die Quellen dazu liegen in `stand/stuhl`, `stand/fleck`, `stand/freund`.
+
+**Neues Vorbild ab dem nächsten Video (Ali, 29.12.2026):** Animation, Kamerafahrten und Geräusche so ähnlich wie bei @segmentzerostories. Eigene Geschichten, nichts nachbauen. Anleitung: Claude-AI, Zweig `claude/bold-cerf-z1u105`, `zentrale/vorbild/stickman-kino.md`. Fertige Filme werden deswegen nicht neu gebaut.
 
 ## 1. In dieser Reihenfolge bauen
 1. **Text** `src/KURZ.text.json` (Muster: `stand/freund/src/freund.text.json`). Vier Fragen vorher beantworten: Was ist neu? Was glauben alle falsch? Was läuft ab? Was ist der Beweis?
@@ -59,6 +61,7 @@ Schilder groß und deutsch, nie vor einem Gesicht (Preisschilder ab 2,2 m Höhe)
 ## 6. Kamera
 `KAMERA.md`, Werkzeuge in `src/fahrten.js` (`fliege`, `umkreise`, `kran`, `anAuto`).
 - Eine lange Fahrt je Satz oder Satzpaar, 3 bis 9 Sekunden, wenige harte Schnitte (höchstens 9 je Minute).
+- **Ausnahme Kurzvideos im Hochformat (seit 29.12.2026):** Die Grenze von 9 Schnitten fällt weg. Etwa 17 bis 21 Einstellungen je Minute, jede mit genau einer weichen Bewegung und jedes Mal anderer Größe (weit, nah, oben, tief am Boden).
 - Kopf 10 bis 15 % der Bildhöhe, Welt sichtbar, keine flache Wand als ganzer Hintergrund.
 - Nah ran nur für die Pointe oder das Gefühl. Eine ruhige Szene nah beginnen und dann aufziehen.
 - Prüfen ohne Rechnen: `werkzeug/neue_folge.sh KURZ kamera`.
