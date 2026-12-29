@@ -29,7 +29,7 @@ Freibad an der Kleinstadt. Meter: x rechts, y nach hinten, z hoch, Beckenrand z 
 | v_oben | schräg von oben über das Becken hinab zur Tafel (4 Stützen, höchstens 30° steil) | (−2.2, 0), (3, .2), Badegäste im Becken |
 | v_tafel | halbnah an die Tafel | (−2.2, 0); links davor (−4.4, .2) |
 | v_sommer | halbnah, hinten Becken und Stuhl | (−2, −.2) |
-| v_wieland | vom Boden hoch zu Wieland mit Schirm (Oberkante 2.3) | (3, .2); Gäste (4.5, .5), (1.5, .4), Kind (2.2, −.6) |
+| v_wieland | vom Boden hoch zu Wieland mit Schirm (Oberkante 2.3) | (3, .2); Gäste (4.5, .5), (1, .4), Kind (2.2, −.6) |
 | v_streit | Kreis, rund 50° | (3, .2), (1.6, −.1), (.6, −.4) |
 | v_lachen | seitlich an Gesichtern entlang, Kamera 1.35 | y −.3, x −1…4, Abstand rund .83 |
 | k_tafel | Tafel, dahinter das fast leere Becken | (−2.2, 0) |
