@@ -48,10 +48,11 @@ was wäre wenn,was wäre wenn du,tausend schritte,1000 schritte am tag,schritte 
 ## Hashtags für Shorts und TikTok
 #waswärewenn #schritte #animation #storytime #freundschaft #geschichte #nachbarn
 
-## Hochkant (`teile.json`, drei Teile, Längen mit Platzhalterstimme)
+## Hochkant (`teile.json`, zwei Teile, Längen mit Platzhalterstimme)
 1. Anfang bis „Samstag ziehen wir weg.“ (2:45)
 2. „Wie weit?“ bis „Da sieht er dich.“ (2:32)
-3. „Er trägt dich vierundvierzig Schritte Richtung Bach.“ bis Schluss (2:40). Zeigt das Ende.
+
+Das Ende gibt es nur im langen Film. Der dritte Eintrag in `teile.json` ist nur der Endpunkt von Teil 2.
 
 ## Thumbnails (nur, was im Film vorkommt; das Ende bleibt geheim)
 1. `thumbnail_1.jpg` – „NUR EINER!“ DU streckt sich zur Klingel, Zähler rot auf 0 (Favorit)
