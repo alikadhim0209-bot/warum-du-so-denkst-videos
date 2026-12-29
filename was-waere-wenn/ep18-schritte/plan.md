@@ -91,7 +91,7 @@ Alle hatten genug, um einander zu besuchen. Nie aussprechen. Umarmung ohne Musik
 T-Shirt Sekunde 0 bis 5 (01) · T-Shirt am Bach (03) · Aufdruck auf der Laster-Plane (06, 12) · T-Shirt groß (09) · Schild am Wehr der Mühle mit 22 (07).
 
 ## Vorschaubild
-Titel „Was wäre, wenn du nur 1.000 SCHRITTE am Tag hast?“ (49 Zeichen). Bild 1, Favorit: DU lang gestreckt, Klingel einen Fingerbreit zu weit, Zähler groß und rot auf 0, Nacht: **„NUR EINER!“** Bild 2: Supermarkt voller Statuen, nur DU läuft, Zähler 3: **„BLEIB NICHT STEHEN“** Bild 3: zwei Kinder strecken sich über einen Bach, die Finger berühren sich fast: **„1 SCHRITT FEHLT“** Titel, Bild und Beschreibung verraten nicht, dass Mira auch losgegangen ist, und nicht die Reihe.
+Titel „Was wäre, wenn du nur 1.000 SCHRITTE am Tag hast?“ (49 Zeichen). Bild 1, Favorit: DU lang gestreckt, Klingel einen Fingerbreit zu weit, Zähler groß und rot auf 0, Nacht: **„NUR EINER!“** Bild 2: Supermarkt voller Statuen, nur DU läuft, Zähler 3: **„BLEIB NICHT STEHEN“** Bild 3: zwei Kinder strecken sich über einen Bach, die Finger berühren sich fast: **„SO NAH!“** Titel, Bild und Beschreibung verraten nicht, dass Mira auch losgegangen ist, und nicht die Reihe.
 
 ## Klänge
 Vorhanden: riser, einschlag, klingel, herz, r_nacht, r_stadt, r_garten, platsch, ente (falls schon aufgenommen).

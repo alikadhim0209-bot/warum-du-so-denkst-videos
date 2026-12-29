@@ -19,7 +19,7 @@ const B = {
       fig(k, 'du', { at: [1000, 1560, 900], emo: 'scared', look: [0, 0], arms: { L: [.3, .1, 'fist', 0, 'front'], R: [.35, .5, 'fist', 0, 'back'] }, legs: 'run' }); band(k, 640, 650, 3, 3, -8); band(k, 215, 735, 0, 2.6, 5); band(k, 1720, 735, 0, 2.6, -5); }, text: x => { schrift(x, [['BLEIB NICHT ', '#fff'], ['STEHEN', '#ffe11f']], 960, 960, 172, { rot: -2 }); } },
   3: { grund: 'e18_bach_t_weit/k0.png', fn: k => { k.cam([960, 540, 1]); grund(k, 3, { s: 1.5, y: -150, blur: 3 });
       fig(k, 'du', { at: [330, 1400, 800], dreh: 40, lean: 8, emo: 'worried', look: [.9, 0], arms: { L: [.15, .9, 'relax', 0, 'front'], R: [1.6, -.8, 'open', 0, 'front'] } }); fig(k, 'mira', { at: [1590, 1400, 800], dreh: -40, lean: -8, emo: 'worried', look: [-.9, 0], arms: { R: [.15, .9, 'relax', 0, 'front'], L: [1.6, -.8, 'open', 0, 'front'] } }); },
-    text: x => schrift(x, [['1 SCHRITT ', '#ffe11f'], ['FEHLT', '#fff']], 960, 955, 200, { rot: -2 }) },
+    text: x => schrift(x, [['SO ', '#fff'], ['NAH!', '#ffe11f']], 960, 935, 250, { rot: -2 }) },
 };
 (async () => {
   await Promise.all(global.WARTE || []); const a = process.argv.slice(2).filter(q => q !== EP), io = a.indexOf('--out'), out = io >= 0 ? a.splice(io, 2)[1] : __dirname;
