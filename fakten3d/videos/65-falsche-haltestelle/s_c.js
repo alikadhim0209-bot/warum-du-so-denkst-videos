@@ -33,7 +33,7 @@ const hecke=S('15_hecke',20,b=>{const T1=b.zeit(21)-.12,Tr=b.zeit(20,'raschelt')
 // ---------- Bild 16: Sie kommt näher! Mit Kaffee?
 const WEG=kurve([[4.42,-2.7],[4.33,-1.3],[3.2,.05],[1.7,.68],[.65,.72],[.04,.88]]),WL=WEG.getLength();
 export const pflegeSteht=(F,t,op={})=>steh(F,.04,.88,PI,t,op);
-const kaffee=S('16_kaffee',22,b=>{const T1=b.zeit(23)-.10,r=P.platz(b,{weite:7,mast:0,fallOpt:FO,tor:1}),M=L.mann(b),A=L.dame(b),F=L.pflege(b),st=D.strauss(b,{k:.6}),ta=D.tasche(b,{zeichen:false}),b1=D.becher(b),b2=D.becher(b,{zeichen:false});
+const kaffee=S('16_kaffee',22,b=>{const T1=b.zeit(23)-.10,r=P.platz(b,{frei:1,weite:7,mast:0,fallOpt:FO,tor:1}),M=L.mann(b),A=L.dame(b),F=L.pflege(b),st=D.strauss(b,{k:.6}),ta=D.tasche(b,{zeichen:false}),b1=D.becher(b),b2=D.becher(b,{zeichen:false});
   return t=>{r.tick(t+41);const z=t>=T1,s=z?2.75+(t-T1)*.95:.55+t*1.18;const u=clamp(s/WL,0,1),p=WEG.getPointAt(u),d=WEG.getTangentAt(u),yaw=Math.atan2(d.x,d.z);geht(F,p.x,p.z,yaw,s,{laenge:.56,beugen:.03});F.position.y=.0;F.updateMatrixWorld(true);
     const wi=.006*sin(t*11);becherHalt(F,'l',b1,F._p(.115,1.20+wi,.30),{yaw:F.rotation.y-.56,ell:[.75,-.9,-.3]});becherHalt(F,'r',b2,F._p(-.125,1.16-wi,.31),{yaw:F.rotation.y+.1,ell:[-.75,-.9,-.3]});b1.dampf(t+3);b2.dampf(t+5.3);
     F.schau(z?V(.3,1.3,.2):auge(M),.6);mf(F,t,[[0,'ahnt',.5],[T1-.1,'freundlich',1.15,.3]]);

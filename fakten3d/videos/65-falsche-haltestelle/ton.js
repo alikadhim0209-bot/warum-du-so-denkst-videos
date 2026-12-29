@@ -13,8 +13,8 @@ export default()=>[{ende:.015,ab:0},
   // Musik: verspielt, beim leisen Mann warm, hinter der Hecke gespannt, Stille nach „nie“, dann warm, am Ende schließt sie an den Anfang an
   r('musik-verspielt_1',0,14.35,.15,{rein:.01,raus:.35}),r('musik-verspielt_2',17.40,34.1,.14,{rein:.2,raus:.7}),r('musik-warm_1',34.0,38.05,.13,{rein:.5,raus:.25}),
   r('musik-spannung_2',38.0,45.56,.15,{rein:.2,raus:.05}),r('musik-warm_2',46.45,57.62,.14,{rein:.3,raus:.10}),r('musik-warm_1',57.70,69.98,.15,{rein:.05,raus:.35}),r('musik-verspielt_1',69.90,E,.15,{von:27.603,rein:.05,raus:.01}),
-  // 1 Tritt gegen den Eimer, der wackelt nach
-  k('neu-faust_kunststoff',.09,.72),k('alltag-ruetteln',.30,.36,{von:.25,rein:.03}),laub(.22,.30),k('alltag-stoff_jacke',.42,.20,{von:.45}),k('effekt-swish',2.02,.14),
+  // 1 Tritt gegen den Eimer, der wackelt nach, der Fuß setzt auf
+  k('neu-faust_kunststoff',.09,.72),k('alltag-ruetteln',.30,.36,{von:.25,rein:.03}),laub(.22,.30),schr(.60,1,.30),k('alltag-stoff_jacke',.42,.20,{von:.45}),k('effekt-swish',2.02,.14),
   // 2 Uhr, Strauß hoch
   ...[2.99,3.17,3.35].map((T,i)=>k('alltag-klick_trocken',T,.22,{tempo:1.1+.05*i})),laub(3.60,.34),k('alltag-stoff_jacke_2',3.55,.18,{von:.3}),laub(4.86,.26,{tempo:.9}),
   // 3 Blatt vom Beutel wischen, sie schmunzelt

@@ -39,16 +39,17 @@ const fuss8=S('08_fuss',12,b=>{const r=P.platz(b,{weite:8,...KEHR}),M=L.mann(b),
     if(!c){kamBahn(b,t-T1,[[0,[.22,1.20,2.42],[-.41,.80,.05],36],[1.5,[.16,1.20,2.30],[-.41,.80,.05],36]],{t:t+18});mess(b,ta.zeichen,t,'08 Tasche');b.fokus(auge(A),{blende:.007})}
     else{kamBahn(b,t-Tz,[[0,[-3.20,1.52,2.22],[-1.48,1.40,1.185],42],[1.75,[-3.02,1.54,2.12],[-1.46,1.42,1.185],41]],{t:t+18});b.fokus(auge(M),{blende:.006})}}});
 // ---------- Bild 9: Mist. Er setzt sich wieder
-const setzt=S('09_setzt',13,b=>{const r=P.platz(b,{vorn:1,fallOpt:{z:[-1.3,1.4]},...KEHR}),M=L.mann(b),A=L.dame(b),st=D.strauss(b,{k:.4}),ta=D.tasche(b),Tp=b.zeit(14,'setzt')+.12;
-  const NZ=()=>haut(M,0,6.92,.006);const bl=D.losBlatt(b,1,(i,t)=>{const q=t-Tp-.40,n=NZ();if(q<-.40)return null;const f=clamp(-q/.40),w=Math.max(0,t-Tp-.80);const p=n.clone().add(V(.10*sin(f*7)*f,.42*f+.9*w-1.2*w*w,.02+.05*f+1.3*w));return{p:p.toArray(),r:[-.55+f*2.2+w*9,.3*sin(f*5),w*6]}},{s:.052});
+const setzt=S('09_setzt',13,b=>{const r=P.platz(b,{frei:1,vorn:1,fallOpt:{z:[-1.3,1.4]},...KEHR}),M=L.mann(b),A=L.dame(b),st=D.strauss(b,{k:.4}),ta=D.tasche(b),Tp=b.zeit(14,'setzt')+.12;
+  // ein Blatt segelt neben dem Kopf herunter und bleibt auf seiner Schulter liegen; er schielt hin und schnaubt, es rutscht ab
+  const SP=V(MX+.160,1.122,.085),bl=D.losBlatt(b,1,(i,t)=>{const q=t-Tp-.40;if(q<-.90)return null;const f=clamp(-q/.40,0,2.25),w=Math.max(0,t-Tp-.76);return{p:[SP.x+.10*f+.05*sin(f*5)*f+.9*w,SP.y+.42*f-.25*w-4*w*w,SP.z+.07*f+.3*w],r:[-.95+f*1.3,.30+.5*sin(f*5)+w*3,-.9+f]}},{s:.042});
   const staub=D.losBlatt(b,9,(i,t)=>{const z=t-Tp;if(z<0)return null;const s=zufall(i,3)<.5?-1:1,k=(1-exp(-2.4*z))/2.4;const y=.30+.9*zufall(i,4)*k*1.6-.5*z*z*.9;return{p:[MX+s*(.32+.7*zufall(i,5)*k),Math.max(.012,y),.30+.9*zufall(i,6)*k],r:[z*6+i,z*4,i]}},{s:.06});
   return t=>{r.tick(t+22);dameSitzt(A,ta,t+22);const X=lerp(-1.02,MX,s1(t,-.25,Tp-.42)),yaw=lerp(1.35,0,s1(t,Tp-.55,Tp-.25)),u=s1(t,Tp-.36,Tp),fd=t>Tp?.030*exp(-(t-Tp)*7)*cos((t-Tp)*24):0;
     const S0=()=>{if(t<Tp-.55)geht(M,X,.84,yaw,X+1.02,{laenge:.60,beugen:.12});else steh(M,X,lerp(.84,.52,s1(t,Tp-.55,Tp-.2)),yaw,t,{beugen:.10});halt(M,'l',st,[.20,1.02,.30],[-.3,1,.4]);haengt(M,'r')},S1=()=>mannSitzt(M,st,t+22,{beide:false,op:{beugen:.10+fd*2,tief:undefined}});
     if(u<=0)S0();else if(u>=1){mannSitzt(M,st,t+22,{op:{beugen:.12*(1-s1(t,Tp,Tp+.4))+.03+fd}})}else{const dm=()=>mannSitzt(M,st,t+22,{op:{beugen:.12}});misch(M,S0,dm,u);const pr=M._p(.02,.72,.30);st.setze(M.k.ha_l.getWorldPosition(V()).lerp(M.k.mit1_l.getWorldPosition(V()),.75),M._r_(-.42,.72,.42),0)}
-    M.schlips(u>0?0:.12+.05*sin(t*8));const nz=NZ();M.schauFolge(t,[[0,V(1.2,.9,2.6),.8],[Tp+.34,nz.clone().add(V(-.02,-.02,.10)),.35,.15],[Tp+.88,V(.2,1.1,3),.7,.2]]);mf(M,t,[[0,'brummig',1.2],[Tp+.02,'ertappt',.5,.08],[Tp+.25,'brummig',1.15,.25]]);
+    M.schlips(u>0?0:.12+.05*sin(t*8));M.schauFolge(t,[[0,V(1.2,.9,2.6),.8],[Tp+.34,SP.clone().add(V(.03,.0,.20)),.50,.18],[Tp+.88,V(.2,1.1,3),.7,.2]]);mf(M,t,[[0,'brummig',1.2],[Tp+.02,'ertappt',.5,.08],[Tp+.25,'brummig',1.15,.25]]);
     A.schauFolge(t,[[0,V(.2,1.55,1.0),.85],[Tp-.1,auge(M),.88,.35]]);mf(A,t,[[0,'schmunzelt',.8],[Tp+.45,'schalk',1,.3]]);bl.setze(t);staub.setze(t);
     if(t<Tp+.42){kamBahn(b,t,[[0,[.03,1.24,3.60],[.01,.98,.10],43],[1.5,[.02,1.22,3.40],[.01,.92,.10],43]],{t:t+22});b.fokus(auge(M),{blende:.003});mess(b,ta.zeichen,t,'09 Tasche')}
-    else{kamBahn(b,t-Tp-.42,[[0,[.44,1.30,1.42],[.42,1.21,.10],29],[.6,[.44,1.30,1.32],[.42,1.215,.10],28]],{t:t+22});b.fokus(auge(M),{blende:.006})}}});
+    else{kamBahn(b,t-Tp-.42,[[0,[.47,1.31,1.52],[.455,1.215,.10],32],[.6,[.47,1.31,1.42],[.455,1.22,.10],31]],{t:t+22});b.fokus(auge(M),{blende:.006})}}});
 // ---------- Bild 10: Warten Sie auch schon lange?
 const jeden=S('10_jeden',15,b=>{const r=P.platz(b,{weite:7.5,mast:0,fallOpt:{z:[1.0,7]}}),M=L.mann(b),A=L.dame(b),st=D.strauss(b,{k:.45}),ta=D.tasche(b,{zeichen:false}),W1=b.worte(15),W2=b.worte(16),i=W1.findIndex(w=>/^„?Ich/.test(w.w??w.wort??w.text??w[0]??'')),n1=i>0?i:5,T1=b.zeit(15,'Ich')-.10,T2=b.zeit(16)-.15,T3=b.zeit(16,'nie')-.14;
   return t=>{r.tick(t+24.5);mannSitzt(M,st,t+24.5,{yaw:-.10});dameSitzt(A,ta,t+24.5,{links:!(t>T1&&t<T2)});const pa=t<T1,pb=t>=T1&&t<T2,pc=t>=T2&&t<T3;

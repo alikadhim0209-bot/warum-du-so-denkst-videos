@@ -1,24 +1,31 @@
 // Bild 1 bis 5 und 26: der Tritt, Uhr und Strauß, die Dame schmunzelt, „Ein bisschen“, der Bus
 import {T,V,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,strecken,hook,L,D,P,mf,S,steh,haengt,mess,geht,sitzt,dameSitzt,mannSitzt,halt,auge,W,DX,MX,MAST,ST} from './ort.js';import {bus} from './bus.js';
-export const KA=[[.60,1.30,2.92],[.60,1.13,.95],55],KB=[[.86,1.36,3.42],[.56,1.06,.95],54];
+export const KA=[[.46,1.24,3.42],[.445,1.18,.95],55],KB=[[.86,1.36,3.42],[.56,1.06,.95],54];
 export const TX=.30,TZ=.90,TY=.62;   // Standplatz und Blickrichtung beim Tritt
 export const kamA=(b,t,k=KA,o={})=>{b.kamera(k[0],k[1],k[2],{t,wackeln:.0012,...o});b.cam.updateMatrixWorld(true)};
-// Tritt: q = Zeit bis zum Aufprall (0 = Fuß trifft den Eimer). Ausholen vor -.16, Nachschwung danach
-export function tritt(m,q,t){const aus=s1(q,-.62,-.20)*(1-s1(q,-.18,-.02)),vor=s1(q,-.18,0)*(1-s1(q,.16,.62)),st=1-s1(q,.60,.80);
-  steh(m,TX,TZ,TY,t,{beugen:.22+.08*aus-.02*vor-.13*s1(q,.5,.8),kopf:[-.15,0,0],drehen:-.42-.16*aus+.10*vor,neigen:.05*vor,tief:.02+.03*(aus+vor),versatz:[.03*(aus+vor),0,-.03*vor]});
-  const R0=m._p(-.108,0,.0),A=m._p(-.13,.30,-.40),Z=V(MAST.x-.23-.17,.66,1.19),u=s1(q,-.62,-.20),v=s1(q,-.18,-.004),w=s1(q,.13,.62);let p=R0.clone().lerp(A,u);if(v>0)p=A.clone().multiplyScalar((1-v)**2).addScaledVector(V(.36,.20,1.15),2*v*(1-v)).addScaledVector(Z,v*v);if(w>0)p=Z.clone().multiplyScalar((1-w)**2).addScaledVector(V(.40,.34,1.30),2*w*(1-w)).addScaledVector(R0,w*w);
-  m.fuss('r',p,{spitze:.95*aus-.22*v*(1-w)+.2*sin(PI*w)*0,drehung:-.10*v*(1-w)});m.fuss('l',m._p(.115,0,.0),{drehung:.2});return{aus,vor}}
+// Tritt: q = Zeit bis zum Aufprall (0 = Schuhspitze trifft die linke Eimerwand). Er steht links neben dem Eimer (KX,KZ,KY), tritt zur Seite und fällt danach einen Schritt nach vorn auf seinen Platz (TX,TZ,TY)
+export const KX=-.06,KZ=.98,KY=1.22;
+const platzFuss=(x,z,y,s)=>V(x+cos(y)*.112*s,0,z-sin(y)*.112*s);
+export function tritt(m,q,t){const aus=s1(q,-.66,-.30)*(1-s1(q,-.26,-.04)),vor=s1(q,-.26,-.04)*(1-s1(q,.16,.50)),sch=s1(q,.16,.62),st=s1(q,.62,.86);
+  steh(m,lerp(KX,TX,sch),lerp(KZ,TZ,sch),lerp(KY,TY,s1(q,.18,.74)),t,{beugen:.22+.10*aus-.36*vor-.13*s1(q,.5,.8),kopf:[-.15+.12*vor,0,0],drehen:-.42-.14*aus+.02*vor,neigen:-.03*vor,tief:.02+.03*aus+.03*vor+.03*s1(q,.25,.45)*(1-s1(q,.5,.8)),versatz:[0,0,.05*vor-.03*aus]});
+  // rechter Fuß: ausholen, auf die Eimerwand, mit dem kippenden Eimer mitschieben, vorn aufsetzen
+  const R0=platzFuss(KX,KZ,KY,-1),A=V(KX-.42,.30,KZ+.10),Z=V(.485,.70,1.175),Z2=V(.590,.745,1.185),E=platzFuss(TX,TZ,TY,-1),u=s1(q,-.66,-.30),v=clamp((q+.26)/.26),h=clamp(q/.11),w=clamp((q-.14)/.36);let p=R0.clone().lerp(A,u);
+  const bez=(a,c,e,k)=>a.clone().multiplyScalar((1-k)**2).addScaledVector(c,2*k*(1-k)).addScaledVector(e,k*k);if(v>0)p=bez(A,V(.02,.18,KZ+.20),Z,v);if(h>0)p=Z.clone().lerp(Z2,1-(1-h)**2);if(w>0)p=bez(Z2,V(.40,.46,1.20),E,w*w*(3-2*w)*.6+.4*w);
+  m.fuss('r',p,{spitze:.95*aus-.42*v*(1-s1(w,.1,.9)),drehung:-.02});
+  const l0=platzFuss(KX,KZ,KY,1),l1=platzFuss(TX,TZ,TY,1),l=l0.lerp(l1,st);l.y=.07*sin(PI*st);m.fuss('l',l,{drehung:.2,spitze:.5*s1(q,.36,.62)*(1-st)});return{aus,vor}}
+// Arme und Krawatte dazu, in Bild 1 und im Schlussbild gleich
+export function trittArm(M,st,q,hu=0){const k=s1(q,.22,.70),n=q<0?0:q;halt(M,'l',st,[lerp(.24,.30,k),lerp(1.46,1.16,k)+.07*sin(q*16)*exp(-n*4)*s1(q,-.3,0)-.06*hu,lerp(.34,.32,k)],[.12+.1*sin(q*14)*exp(-n*4)*s1(q,-.3,0),1,.30+.5*hu],{})}
+export const trittFaust=(M,q)=>{const v=s1(q,-.20,-.02)*(1-s1(q,.16,.55));frei(M,'r',[.36+.08*v,1.02+.10*v,.16-.26*v],[.1,.25,1],[-.95,.1,.1],[.7,-.7,-.7],.92,{dau:.8})};
+export const trittSchlips=(M,q)=>{const n=Math.max(0,q),w=.42*s1(q,-.24,-.05)*(1-s1(q,.20,.42));M.schlips(w,.14*sin(n*13)*exp(-n*3)*s1(w,.1,.3))};
 // lose Blütenblätter: vom Strauß weg, Wurf mit Luftwiderstand
-export const flug=(b,n,wo,T0,{v=1.7,saat=5,boden=.012}={})=>D.losBlatt(b,n,(i,t)=>{const z=t-T0-.04*zufall(i,saat+9);if(z<0)return null;const p=wo(),a=zufall(i,saat)*2*PI,h=v*(.5+.8*zufall(i,saat+1)),vx=cos(a)*h*.8+.35,vz=abs(sin(a))*h*.7+.15,vy=1.0+1.5*zufall(i,saat+2),k=1.9,e=(1-exp(-k*z))/k,fall=.62*z+(vy+.62)*0,y=p.y+(vy+.62)*e-.62*z;const T1=y<boden;if(T1)return{p:[p.x+vx*e,boden,p.z+vz*e],r:[-PI/2,0,a]};return{p:[p.x+vx*e+.03*sin(z*7+i),y,p.z+vz*e],r:[z*7*(1+zufall(i,saat+4))+i,z*5+i,i*2]}},{s:.055});
+export const flug=(b,n,wo,T0,{v=1.7,saat=5,boden=.012}={})=>D.losBlatt(b,n,(i,t)=>{const z=t-T0-.04*zufall(i,saat+9);if(z<0)return null;const p=wo(),a=zufall(i,saat)*2*PI,h=v*(.5+.8*zufall(i,saat+1)),vx=abs(cos(a))*h*.8+.15,vz=abs(sin(a))*h*.7+.15,vy=1.0+1.5*zufall(i,saat+2),k=1.9,e=(1-exp(-k*z))/k,fall=.62*z+(vy+.62)*0,y=p.y+(vy+.62)*e-.62*z;const T1=y<boden;if(T1)return{p:[p.x+vx*e,boden,p.z+vz*e],r:[-PI/2,0,a]};return{p:[p.x+vx*e+.03*sin(z*7+i),y,p.z+vz*e],r:[z*7*(1+zufall(i,saat+4))+i,z*5+i,i*2]}},{s:.055});
 export function anfang(b,{frisch=false,tz=0}={}){const r=P.platz(b,{vorn:1,fallOpt:{z:[-1.3,1.4]},mastOpt:{kehrt:1}}),M=L.mann(b),A=L.dame(b,frisch?{blume:.55}:{}),st=D.strauss(b,{k:frisch?0:.06}),ta=D.tasche(b,{zeichen:!!tz});return{r,M,A,st,ta}}
-const tritt1=S('01_tritt',null,b=>{const {r,M,A,st,ta}=anfang(b),W0=b.worte(0),W1=b.worte(1),Tk=b.zeit(1,'kein'),h=hook(b,'HEUTE IST\nHOCHZEITSTAG!',{oben:.088,bis:1.60,breite:.80,akzent:'hochzeitstag'}),Q0=.07;const P0=V(.8014,1.4080,1.0255);const fl=flug(b,16,()=>P0,Q0,{});
+const tritt1=S('01_tritt',null,b=>{const {r,M,A,st,ta}=anfang(b),W0=b.worte(0),W1=b.worte(1),Tk=b.zeit(1,'kein'),h=hook(b,'HEUTE IST\nHOCHZEITSTAG!',{oben:.092,bis:1.60,breite:.60,seite:-.172,akzent:'hochzeitstag'}),Q0=.07;const P0=V(.42,1.62,.90);const fl=flug(b,16,()=>P0,Q0,{});
   M.updateMatrixWorld(true);
-  return t=>{const q=t-Q0;r.tick(t);r.M.schlag(q,1,1);const {aus,vor}=tritt(M,q,t);M.schlips(.10+.25*vor*exp(-q*3)+.03*sin(t*9)*exp(-t*2),.10*sin(q*11)*exp(-Math.max(0,q)*3));
-    const hu=s1(t,1.0,1.12)*(1-s1(t,1.22,1.5)),arm=s1(t,Tk-.16,Tk+.12);
-    const Hp=[.30,1.16+.07*sin(q*16)*exp(-Math.max(0,q)*4)-.06*hu,.32],Ha=[.12+.1*sin(q*14)*exp(-Math.max(0,q)*4),1,.30+.5*hu];
-    halt(M,'l',st,Hp,Ha,{});
-    const faust=()=>frei(M,'r',[.36+.05*vor,1.02+.10*vor,.16],[.1,.25,1],[-.95,.1,.1],[.7,-.7,-.7],.92,{dau:.8}),zeig=()=>{const X=M._p(-1.0,1.56,.62);strecken(M,'r',X,{st:.95,f:.10,je:{spreiz:.35,dau:.2},fl:V(0,-.5,.85),ell:V(-.2,-1,-.2)})};armMisch(M,'r',faust,zeig,arm);
-    M.schauFolge(t,[[0,V(.40,1.34,3.3),.98],[1.75,V(-1.6,1.5,4.4),.98,.28],[Tk+.55,V(.30,1.36,3.3),.98,.3]]);mf(M,t,[[0,'wut',1.3],[Tk-.05,'empoert',1.15,.2]]);M.reden(t,{worte:[...W0,...W1],staerke:1.1});
+  return t=>{const q=t-Q0;r.tick(t);r.M.schlag(q,1,1,.46);tritt(M,q,t);trittSchlips(M,q);
+    const hu=s1(t,1.0,1.12)*(1-s1(t,1.22,1.5)),arm=s1(t,Tk-.16,Tk+.12);trittArm(M,st,q,hu);
+    const faust=()=>trittFaust(M,q),zeig=()=>{const X=M._p(-1.0,1.56,.62);strecken(M,'r',X,{st:.95,f:.10,je:{spreiz:.35,dau:.2},fl:V(0,-.5,.85),ell:V(-.2,-1,-.2)})};armMisch(M,'r',faust,zeig,arm);
+    M.schauFolge(t,[[0,V(.40,1.34,3.3),.98],[1.75,V(-1.6,1.5,4.4),.98,.28],[Tk+.55,V(.30,1.36,3.3),.98,.3]]);mf(M,t,[[0,'zorn',1.25],[Tk-.05,'empoert',1.15,.2]]);M.reden(t,{worte:[...W0,...W1],staerke:1.1});
     dameSitzt(A,ta,t);A.schauFolge(t,[[0,V(.5,1.3,1.2),.9],[1.3,V(.2,1.6,1.1),.9,.35]]);mf(A,t,[[0,'normal',1],[.35,'braue',1,.35]]);
     kamBahn(b,t,[[.42,...KA],[1.5,...KB],[2.95,[.84,1.37,3.36],[.55,1.07,.95],54]],{t,wackeln:.0012});b.fokus(auge(M),{blende:.0035});h(t);mess(b,r.M.zeichen,t,'01 Eimer');fl.setze(t)}});
 // ---------- Bild 2: Uhr, Strauß, Hochzeitstag

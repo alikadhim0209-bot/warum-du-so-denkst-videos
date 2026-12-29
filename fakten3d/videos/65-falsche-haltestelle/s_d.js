@@ -2,7 +2,7 @@
 import {T,V,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,kamBahn,PI,sin,cos,abs,exp,kneif,s1,haut,mund,achsen,mix,strecken,L,D,P,mf,S,steh,haengt,mess,geht,sitzt,dameSitzt,mannSitzt,halt,auge,W,DX,MX,MAST,ST,SITZ,O,becherHalt,taschHand,kurve} from './ort.js';
 const FO={z:[-1.3,1.3]};
 // ---------- Bild 19: Mit Absicht! Hinter der Hecke liegt das Pflegeheim
-const heim19=S('19_heim',26,b=>{const Tk=b.zeit(27,'Pflegeheimen')-.62;const r=P.platz(b,{vorn:1,heim:1,weite:15,ziel:[1,0,-5],karte:4096,hecke:[-4.2,P.LUX[0]],fallOpt:{x:[-5,7],z:[-10,2]},fall:60,gras:0,sonne:[-6.5,8.2,7.0],mastOpt:{zeichen:false}});
+const heim19=S('19_heim',26,b=>{const Tk=b.zeit(27,'Pflegeheimen')-.62;const r=P.platz(b,{frei:1,vorn:1,heim:1,weite:15,ziel:[1,0,-5],karte:4096,hecke:[-4.2,P.LUX[0]],fallOpt:{x:[-5,7],z:[-10,2]},fall:60,gras:0,sonne:[-6.5,8.2,7.0],mastOpt:{zeichen:false}});
   const M=L.mann(b),A=L.dame(b),F=L.pflege(b,{offen:true}),st=D.strauss(b,{k:.65}),ta=D.tasche(b,{zeichen:false}),be=D.becher(b,{zeichen:false}),R=[0,1,2,3].map(i=>L.bewohner(b,i));
   const sB=(m,x,z,rot,t)=>{m.position.set(x,0,z);m.rotation.set(0,rot,0);m.updateMatrixWorld(true);m.sitzen(t,.43,{});for(const [n,s] of [['l',1],['r',-1]])m.fuss(n,m._p(s*.11,0,.42));m.updateMatrixWorld(true)};
   return t=>{r.tick(t+47);const z=t>=Tk;M.visible=A.visible=st.visible=ta.visible=be.visible=!z&&t<2.2;
@@ -37,9 +37,9 @@ const warten=S('21_warten',29,b=>{const Ts=b.zeit(29,'statt')-.08,Tz=b.zeit(29,'
     steh(R,4.36,-1.42,-1.05,t,{beugen:.06});hw(R,'r');R.schau(auge(A),.8);mf(R,t,[[0,'freundlich',1.1]]);
     const k=c?t-Tz+.9:t;kamBahn(b,k,[[0,[-2.05,1.50,1.75],[.42,1.10,-.10],45],[2.0,[-1.85,1.49,1.66],[.50,1.11,-.12],43]],{t:t+54});b.fokus(auge(A),{blende:.0015})}});
 // ---------- Bild 22: Wohnt die Dame also hier? Nein! Er wohnt hier!
-const wohnt=S('22_wohnt',30,b=>{const Tn=b.zeit(31)-.08,Te=b.zeit(32)-.05,r=P.platz(b,{weite:6,mast:0,karte:4096,fallOpt:{z:[1.0,2.4]}}),M=L.mann(b),A=L.dame(b),st=D.strauss(b,{k:.7}),ta=D.tasche(b,{zeichen:false}),be=D.becher(b,{zeichen:false});
-  return t=>{r.tick(t+56);mannSitzt(M,st,t+56,{beide:false,G:[.09,.68,.28],A:[.35,.82,.35]});const wp=t>Te?.022*abs(sin((t-Te)*5)):0;for(const [n,s] of [['l',1],['r',-1]])M.fuss(n,M._p(s*.10,0,.46+(n==='l'?.03:-.02)),{drehung:.14,spitze:n==='l'?-wp*8:0});M.updateMatrixWorld(true);
-    const Ub=M._p(-.09,lerp(1.02,1.10,s1(t,Te+.5,Te+.95)),.27);becherHalt(M,'r',be,Ub,{ell:[-.8,-.85,-.1]});be.dampf(t);dameSitzt(A,ta,t+56,{op:{kopf:[0,t>Tn&&t<Te?.16*sin((t-Tn)*11)*exp(-(t-Tn)*1.2):0,0]}});
+const wohnt=S('22_wohnt',30,b=>{const Tn=b.zeit(31)-.08,Te=b.zeit(32)-.05,r=P.platz(b,{weite:6,mast:0,karte:4096,fallOpt:{z:[1.0,2.4]}}),M=L.mann(b),A=L.dame(b),st=D.strauss(b,{k:.7}),ta=D.tasche(b,{zeichen:false}),be=D.becher(b,{zeichen:false}),be2=D.becher(b,{zeichen:false});
+  return t=>{r.tick(t+56);mannSitzt(M,st,t+56,{G:[.05,.70,.30],A:[.12,.88,.36]});const wp=t>Te?.022*abs(sin((t-Te)*5)):0;for(const [n,s] of [['l',1],['r',-1]])M.fuss(n,M._p(s*.10,0,.46+(n==='l'?.03:-.02)),{drehung:.14,spitze:n==='l'?-wp*8:0});M.updateMatrixWorld(true);
+    be.setze(V(.035,SITZ+.008,.13),O,.1);be2.setze(V(-.075,SITZ+.008,.06),O,1);be.dampf(t+3);be2.dampf(t+5);dameSitzt(A,ta,t+56,{op:{kopf:[0,t>Tn&&t<Te?.16*sin((t-Tn)*11)*exp(-(t-Tn)*1.2):0,0]}});
     for(const [n,s] of [['l',1],['r',-1]])A.fuss(n,A._p(s*.075,0,.44+(n==='l'?.04:-.02)),{drehung:.10});A.updateMatrixWorld(true);
     M.schauFolge(t,[[0,V(.8,1.2,4),.6],[Te+.62,V(.35,1.15,3),.7,.3]]);mf(M,t,[[0,'freundlich',.7],[Te+.3,'strahlt',.8,.3]]);A.schau(t<Te?V(-.2,1.2,3):auge(M),.8);mf(A,t,[[0,'ruhig',1],[Tn-.05,'sanft',1.1,.2]]);
     if(t<Tn){kamBahn(b,t,[[0,[-.95,.40,1.85],[-.43,.03,.48],25],[1.5,[-.62,.36,1.80],[-.42,.03,.48],24]],{t:t+56});b.fokus(V(-.40,.10,.55),{blende:.010})}

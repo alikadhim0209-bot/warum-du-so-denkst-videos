@@ -11,7 +11,7 @@ G('Dame65',{'eyes/eye-scale':.10,'head/head-oval':.62,'head/head-invertedtriangu
 G('Pflege65',{'eyes/eye-scale':.08,'head/head-round':.30,'head/head-oval':.30,'nose/nose-scale-horiz':.04,'nose/nose-scale-vert':-.08,'nose/nose-point':.10,'mouth/mouth-scale-horiz':.12,'mouth/mouth-angles':.36,'mouth/mouth-dimples':.62,'mouth/mouth-lowerlip-volume':.20,'cheek/cheek-bones':.40,'cheek/cheek-volume':.20,'chin/chin-width':-.24});
 G('Fahrer65',{'eyes/eye-scale':.02,'head/head-round':.66,'nose/nose-volume':.30,'nose/nose-scale-vert':-.04,'mouth/mouth-scale-horiz':.26,'mouth/mouth-angles':.36,'cheek/cheek-volume':.52,'cheek/cheek-bones':.20,'chin/chin-width':.12});
 const TT=(schnitt,farbe,x={})=>({schnitt,farbe,...x});
-const neu=(b,g,o)=>{const m=new Mensch({...g,...o});b.add(m);return m};
+const neu=(b,g,o)=>{const m=new Mensch({...g,...o});b.add(m);(b._koepfe??=[]).push(m);return m};
 export function patch(o,key,code,kopf=''){const vor=o.material,mt=o.material=vor.clone();mt.onBeforeCompile=(q,r)=>{vor.onBeforeCompile?.call(mt,q,r);const neu=!q.vertexShader.includes('varying vec3 vTa');if(neu)q.vertexShader='varying vec3 vTa;\n'+q.vertexShader.replace(/void main\(\)\s*\{/,'void main(){vTa=position;');q.fragmentShader=(neu?'varying vec3 vTa;\n':'')+kopf+'\n'+q.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+code)};mt.customProgramCacheKey=()=>key+(vor.customProgramCacheKey?.call(vor)??'')}
 // Innere Lage nimmt dort, wo sie nie zu sehen sein darf, die Farbe der äußeren an
 export function tarn(m,re,wo,farbe){const f=new T.Color(farbe);m.traverse(o=>{if(!o.isSkinnedMesh||!re.test(o.name))return;patch(o,'ta65'+wo+farbe,`{float x=vTa.x,y=vTa.y,z=vTa.z;if(${wo})diffuseColor.rgb=vec3(${f.r.toFixed(4)},${f.g.toFixed(4)},${f.b.toFixed(4)});}`)});return m}
@@ -41,9 +41,9 @@ export function ganzeHose(m,o){const z=new Mensch({...o,haar:'glatze',teile:o.te
 // ---------- Besetzung
 const GR=['#c0946f','#9a6a4b','#e0b390'];
 export const mann=(b,o={})=>{const m=neu(b,{gesicht:'Mann65',alter:62,groesse:1.86,gewicht:.44,bauch:.08,muskel:.52,haut:GR[0],haar:'rueck',ansatz:{stirn:-.06,ecken:-.05},haarlaenge:1.5,haarfarbe:'#c4cad0',graue:.15,brauenfarbe:'#3b3330',brauen:14,auge:'#6d6f3a',bart:'schnauz',bartfarbe:'#cfcfcd',teile:[TT('socken','#1d2436'),TT('hemdzu','#f4f5f6',{rein:true}),TT('stoffhose','#1d2c52'),TT('sakko',{farbe:'#1d2c52',gewebe:'tuch'}),TT('uhr',{farbe:'#c9ccd2'})]},o);tarn(m,/^hemdzu/,'y<.98','#17223f');weg(m,/^hemdzu/,'y>1.478||(y>1.44&&z<.06&&abs(x)<.115)');hausschuhe(b,m);ring(b,m);kragen(b,m);return m};
-export const dame=(b,o={})=>{const {blume=.35,...r}=o,W_={gesicht:'Dame65',frau:true,alter:66,groesse:1.67,gewicht:.30,haut:GR[1],haar:'locken',ansatz:{stirn:-.05},haarlaenge:.8,haarfarbe:'#d8d8d6',graue:.15,brauenfarbe:'#5d4a40',brauen:6,auge:'#3a2516',lippenfarbe:'#9c3f3c',teile:[TT('schnuerstiefel','#17171a'),TT('stoffhose','#3c3f46'),TT('rolli','#efe6d8',{rein:true}),TT('mantel',{farbe:'#dd4f45',gewebe:'wolle'})],...r},m=neu(b,W_,{});ganzeHose(m,W_);
+export const dame=(b,o={})=>{const {blume=.35,saum,...r}=o,W_={gesicht:'Dame65',frau:true,alter:66,groesse:1.67,gewicht:.30,haut:GR[1],haar:'locken',ansatz:{stirn:-.05},haarlaenge:.8,haarfarbe:'#d8d8d6',graue:.15,brauenfarbe:'#5d4a40',brauen:6,auge:'#3a2516',lippenfarbe:'#9c3f3c',teile:[TT('schnuerstiefel','#17171a'),TT('stoffhose','#3c3f46'),TT('rolli','#efe6d8',{rein:true}),TT('mantel',{farbe:'#dd4f45',gewebe:'wolle'})],...r},m=neu(b,W_,{});ganzeHose(m,W_);
   ring(b,m);const D=dahlie(b,{welk:blume});D.scale.setScalar(.62);anStoff(m,m.teile.mantel,.098,m._r('oa_l').y-.085,'brust',D,.006);m.blume=D;
-  weg(m,/^rolli/,'y>1.455||(y>1.40&&z<.02)||y<1.00');weg(m,/^mantel/,'y<.865+.080*(1.-smoothstep(.015,.115,abs(x)))*step(0.,z)','#8e2c27');tuch(b,m);perlen(b,m);return m};
+  weg(m,/^rolli/,'y>1.455||(y>1.40&&z<.02)||y<1.00');weg(m,/^mantel/,saum?'y<.875+.085*(1.-smoothstep(.055,.200,abs(x)))*smoothstep(-.03,.03,z)':'y<.865+.080*(1.-smoothstep(.015,.115,abs(x)))*step(0.,z)','#8e2c27');tuch(b,m);perlen(b,m);return m};
 export const pflege=(b,o={})=>{const {offen=false,...r}=o,gr='#c3c6c8';const m=neu(b,{gesicht:'Pflege65',frau:true,alter:30,groesse:1.63,gewicht:.34,herkunft:[.08,.92,0],haut:GR[2],haar:'dutt',haarfarbe:'#17110f',graue:0,brauenfarbe:'#2a1e19',brauen:6,auge:'#2f1d12',lippenfarbe:'#c26a66',teile:[TT('sneaker','#f2f0ea'),TT('stoffhose','#dfe6e6'),offen?TT('hemdkurz',{farbe:'#22b3a8',gewebe:'baumwolle'}):TT('pullover',{farbe:gr,gewebe:'wolle'}),TT('mantel',{farbe:gr,gewebe:'wolle'})]},r);
   if(!offen){m.teile.pullover&&weg(m,/^pullover/,'y>1.475');tuch(b,m,'#e9c65a');const k=b.mat('#6d7276',{rau:.4});for(let i=0;i<4;i++){const q=new T.Group();anStoff(m,m.teile.pullover,.022,1.33-.10*i,'brust1',q,.002);const n=new T.Mesh(new T.CylinderGeometry(.0105,.0105,.004,20).rotateX(PI/2),k);n.castShadow=true;q.add(n)}}
   return m};
@@ -56,6 +56,7 @@ export const bewohner=(b,i,o={})=>neu(b,[
 // ---------- Ausdrücke
 const R=(n,r,o={})=>registriereAusdruck(n+'65',{r,rot:.05,blinz:.6,unruhe:.25,...o});
 R('wut',{browDown:.85,eyeWide:.45,noseSneer:.45,jawOpen:.30,mouthStretch:.35,mouthFrown:.30,mouthUpperUp:.22},{rot:.25,blinz:.1});
+R('zorn',{browDown:1,noseSneer:.75,eyeSquint:.30,jawOpen:.34,mouthStretch:.30,mouthFrown:.42,mouthUpperUp:.48,cheekSquint:.25},{rot:.30,blinz:0});
 R('empoert',{browInnerUp:.25,browOuterUp:.35,browDown:.35,eyeWide:.28,jawOpen:.18,mouthFrown:.25,noseSneer:.20},{rot:.18,blinz:.2});
 R('trotz',{browDown:.60,mouthPress:.45,mouthFrown:.30,noseSneer:.20,eyeSquint:.15},{rot:.12,blinz:.3});
 R('weich',{browInnerUp:.45,mouthSmile:.38,cheekSquint:.22,eyeSquint:.12},{rot:.08});
