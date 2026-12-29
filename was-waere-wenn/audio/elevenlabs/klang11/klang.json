@@ -1200,5 +1200,29 @@
   "dateien": [
    "stoppuhr_klick.mp3"
   ]
+ },
+ "fahrradklingel": {
+  "art": "k",
+  "dateien": [
+   "fahrradklingel.mp3"
+  ]
+ },
+ "loeffel_ruehren": {
+  "art": "k",
+  "dateien": [
+   "loeffel_ruehren.mp3"
+  ]
+ },
+ "ampel_ticken": {
+  "art": "k",
+  "dateien": [
+   "ampel_ticken.mp3"
+  ]
+ },
+ "auto_faehrt": {
+  "art": "k",
+  "dateien": [
+   "auto_faehrt.mp3"
+  ]
  }
 }
