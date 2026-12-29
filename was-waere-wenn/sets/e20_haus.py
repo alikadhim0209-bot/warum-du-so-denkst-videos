@@ -1,5 +1,6 @@
 """Folge 20: euer Haus haengt in der Luft (Umbau von e14_haus, ohne Haltestelle). Zustaende (--view):
  b am Boden, 16:05, heil, Zaun ganz | h hebt ab, 4 m hoch, gerade, Kamera von der Strasse | l haengt am Seil, 16:12, Zettel als Knaeuel | z wie l, Zettel aufgezogen, Schrift lesbar
+ f wie l, dazu Feuerwehr mit neun Meter Leiter (Anker leiter = oberster Platz, korb = Fuss)
  t fast unten, 17:15, goldenes Licht, Ecke rechts (Regenrinne) noch oben | e gelandet, etwas schief, Abendsonne
 In b h t e steht das Haus mit der Front zur Strasse (wie E14), in l z hat es sich um das Seil gedreht.
 Unten bleibt die Bodenplatte (x -4.4..4.8, y 9.5..17, Oberkante z .04), darauf der ZETTEL (ZX, ZY). Das SEIL (drei Straenge) geht von dort zum Loch im Flur.
@@ -12,7 +13,7 @@ _h0, _h1, _n = _s.index('# ---------- Haus ----------'), _s.index('# ---------- 
 _s = _s[:_h0] + "\n_VOR = set(o.name for o in bpy.data.objects)\n" + _s[_h0:_h1] + "\n_HAUS = [o for o in bpy.data.objects if o.name not in _VOR]\n" + _s[_n:]
 ZU0 = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'l'
 ZAUN = (("latten(-4.95, -.8, 5.0); latten(.8, 5.3, 5.0)", "latten(-4.95, -2.9, 5.0); latten(2.7, 5.3, 5.0)"),
-        ("for s in (-1, 1):                                # Torpfosten; Torfluegel steht nach innen offen", "for s in ():"), ("latten(5.12, 6.1, -.66, True, '#6fb0a6')", "")) if ZU0 in 'lzte' else ()
+        ("for s in (-1, 1):                                # Torpfosten; Torfluegel steht nach innen offen", "for s in ():"), ("latten(5.12, 6.1, -.66, True, '#6fb0a6')", "")) if ZU0 in 'lzfte' else ()
 for a, b in (("VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 's'", "VIEW = 's'"),
              ("text('BUS', -2.05, 3.83, .005, .78, GELB_, rot=(0, 0, 0), extrude=.001)", ""),
              ("for zz in Z_:", "for zz in ():"), ("text('7', .88, WY - .06, 1.84, .19, '#ffffff')", "text('22', .88, WY - .06, 1.84, .17, '#ffffff')"), ("(-5.5, 13.5, 6.4, 1.3), (6.0, 14, 6.6, 1.3), ", "")) + ZAUN:
@@ -21,7 +22,7 @@ for a, b in (("VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.
 exec(compile(_s, 'e14_haus.py', 'exec'), globals())
 R2 = random.Random(20)
 ZU = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 'l'
-assert ZU in 'bhlzte'
+assert ZU in 'bhlzfte'
 OFFEN = ZU in 'zte'
 ZEIT = {'b': (16, 5), 't': (17, 15), 'e': (17, 15)}.get(ZU, (16, 12))
 ZX, ZY = .35, 11.2                               # hier liegt der Zettel, darueber war das Loch im Flur
@@ -62,7 +63,7 @@ for w_, l_, b_ in ((ZEIT[0] % 12 * 30 + ZEIT[1] / 2, .1, .02), (ZEIT[1] * 6, .15
 _HAUS += [o for o in bpy.data.objects if o.name not in _v]
 
 # ---------- anheben, drehen, kippen ----------
-LAGE = {'l': ((-1.1, 1.6, 9.3), 158, 9, -5), 'b': (tuple(LOCH), 0, 0, 0), 'h': ((ZX, ZY, 4.0), 0, 1.5, 0), 't': ((ZX, ZY, .26), 0, -3.2, 0), 'e': ((ZX, ZY, -.07), 0, 1.6, 0)}[{'z': 'l'}.get(ZU, ZU)]   # Ort des Lochs, Drehung, Kippen
+LAGE = {'l': ((-1.1, 1.6, 9.3), 158, 9, -5), 'b': (tuple(LOCH), 0, 0, 0), 'h': ((ZX, ZY, 4.0), 0, 1.5, 0), 't': ((ZX, ZY, .26), 0, -3.2, 0), 'e': ((ZX, ZY, -.07), 0, 1.6, 0)}[{'z': 'l', 'f': 'l'}.get(ZU, ZU)]   # Ort des Lochs, Drehung, Kippen
 HOCH = Vector(LAGE[0])
 T_ = Matrix.Translation(HOCH) @ Matrix.Rotation(math.radians(LAGE[2]), 4, 'Y') @ Matrix.Rotation(math.radians(LAGE[3]), 4, 'X') @ Matrix.Rotation(math.radians(LAGE[1]), 4, 'Z') @ Matrix.Translation(-LOCH)
 bpy.context.view_layer.update()
@@ -112,11 +113,26 @@ else:
     for w_ in (0, 90):                               # Seil um den Zettel, Knoten oben
         q = math.radians(w_ + 20); tube([(ZX + math.cos(t / 24 * 6.283) * math.cos(q) * ZR * 1.0, ZY + math.cos(t / 24 * 6.283) * math.sin(q) * ZR * 1.0, .155 + math.sin(t / 24 * 6.283) * ZR * .9) for t in range(24)], .0075, SM, True)
     ball(ZX, ZY, .155 + ZR * .98, .024, SM, lumpy=.4, sub=3)
-if ZU in 'lzh': seil(ZH if OFFEN else (ZX, ZY, .155 + ZR), OBEN(ZX, ZY, -.3))
+if ZU in 'lzfh': seil(ZH if OFFEN else (ZX, ZY, .155 + ZR), OBEN(ZX, ZY, -.3))
 
-if ZU in 'lz': light_day(sun=(44, 0, 152), power=3.5, sky='#4fa8f2', sky2='#d6edff', ambient=.74, soft=1.4); EX = -.12
+if ZU in 'lzf': light_day(sun=(44, 0, 152), power=3.5, sky='#4fa8f2', sky2='#d6edff', ambient=.74, soft=1.4); EX = -.12
 elif ZU in 'bh': light_day(sun=(48, 0, -34), power=3.5, sky='#4fa8f2', sky2='#d6edff', ambient=.72, soft=1.4); EX = -.12
 else: light_day(sun=(66 if ZU == 't' else 74, 0, -52), power=3.4, sky='#7fb4ea', sky2='#ffdca8', ambient=.68, soft=2.2, warm='#ffc27a'); EX = -.02
+FUSS, KOPF = Vector((5.0, 8.2, 2.35)), Vector((.9, 4.6, 8.5))   # Leiter: 6,2 m Auszug auf 2,35 m hohem Wagen; oben fehlt gut ein Meter bis zum Haus
+if ZU == 'f':
+    rt, sb, dk = mat('#d2322b', .35, noise=.05), mat('#cfd6de', .3, .7), mat('#2a2f42', .5)
+    def auto():
+        box(0, 0, .55, 5.6, 2.2, .35, dk, .04); box(-1.95, 0, .8, 1.7, 2.2, 1.45, rt, .12); box(.95, 0, .85, 3.7, 2.15, .95, rt, .06); box(.95, 0, 1.8, 3.6, 2.0, .06, sb, .01)
+        box(-2.72, 0, 1.35, .2, 1.85, .72, mat('#9fd0ee', .08, emit=.2), .05); box(-1.95, 0, 2.25, .5, 1.5, .14, mat('#3f8fff', .2, emit=1.4), .04)
+        for s in (-1, 1):
+            box(-1.95, s * 1.1, 1.4, .95, .03, .62, mat('#9fd0ee', .08, emit=.2), .03); box(.95, s * 1.085, 1.1, 3.6, .02, .16, mat('#fff4dc', .5), 0)
+            for i in range(3): box(-.3 + i * 1.22, s * 1.09, 1.3, 1.05, .02, .42, sb, .01)
+            for x in (-1.9, 1.7): cyl(x, s * .98, .1, .48, .3, mat('#23232c', .9), rot=(90, 0, 0), bevel=.05); cyl(x, s * 1.1, .33, .22, .12, sb, rot=(90, 0, 0), bevel=.02)
+        cyl(1.6, 0, 1.86, .5, .42, dk, r2=.4, bevel=.03)
+    gruppe(auto, 6.2, 7.4, 0, -28)
+    d = KOPF - FUSS; L = d.length; d = d.normalized(); q = Vector((-d.y, d.x, 0)).normalized()
+    for s in (-1, 1): tube([tuple(FUSS + q * s * .24), tuple(KOPF + q * s * .24)], .035, sb); tube([tuple(FUSS + q * s * .27 + Vector((0, 0, -.1))), tuple(FUSS + d * L * .55 + q * s * .27 + Vector((0, 0, -.1)))], .045, sb)
+    for i in range(int(L / .3) + 1): c_ = FUSS + d * (i * .3); tube([tuple(c_ - q * .24), tuple(c_ + q * .24)], .018, sb)
 p_ = OBEN(DX, 9.95, PODEST)
 camera((1, 13, .3), (0, 5, 8), 16)
-render('e20_haus', ZU, {'zettel': (ZX, ZY, .16), 'loch': OBEN(ZX, ZY, -.3), 'fenster': p_, 'fenster_u': OBEN(DX, WY - .02, FZ0), 'fenster_o': OBEN(DX, WY - .02, FZ1), 'tuer': OBEN(0, 9.4, .15), 'rinne': OBEN(HR - .1, WY - .6, HH), 'wzfenster': OBEN(2.7, WY - .1, 1.6), 'uhr': OBEN(UX, WY - .08, UZ)}, exposure=EX)
+render('e20_haus', ZU, {'zettel': (ZX, ZY, .16), 'loch': OBEN(ZX, ZY, -.3), 'fenster': p_, 'fenster_u': OBEN(DX, WY - .02, FZ0), 'fenster_o': OBEN(DX, WY - .02, FZ1), 'tuer': OBEN(0, 9.4, .15), 'rinne': OBEN(HR - .1, WY - .6, HH), 'wzfenster': OBEN(2.7, WY - .1, 1.6), 'uhr': OBEN(UX, WY - .08, UZ), 'leiter': tuple(KOPF), 'korb': tuple(FUSS)}, exposure=EX)
