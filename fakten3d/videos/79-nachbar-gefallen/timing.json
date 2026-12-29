@@ -1,0 +1,977 @@
+{
+ "vorlaeufig": true,
+ "dauer": 79.994,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Punkt sieben klingelt Selma ihren Erzfeind wach!",
+   "start": 0.12,
+   "ende": 2.932,
+   "woerter": [
+    {
+     "w": "Punkt",
+     "start": 0.12,
+     "ende": 0.46
+    },
+    {
+     "w": "sieben",
+     "start": 0.49,
+     "ende": 0.872
+    },
+    {
+     "w": "klingelt",
+     "start": 0.902,
+     "ende": 1.368
+    },
+    {
+     "w": "Selma",
+     "start": 1.398,
+     "ende": 1.738
+    },
+    {
+     "w": "ihren",
+     "start": 1.768,
+     "ende": 2.108
+    },
+    {
+     "w": "Erzfeind",
+     "start": 2.138,
+     "ende": 2.604
+    },
+    {
+     "w": "wach!",
+     "start": 2.634,
+     "ende": 2.932
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "„Ich brauche deinen Riesenfisch!“ Bruno versteckt ihre Fußmatte.",
+   "start": 3.182,
+   "ende": 7.478,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 3.182,
+     "ende": 3.438
+    },
+    {
+     "w": "brauche",
+     "start": 3.468,
+     "ende": 3.892
+    },
+    {
+     "w": "deinen",
+     "start": 3.922,
+     "ende": 4.304
+    },
+    {
+     "w": "Riesenfisch!“",
+     "start": 4.334,
+     "ende": 4.926
+    },
+    {
+     "w": "Bruno",
+     "start": 5.776,
+     "ende": 6.116
+    },
+    {
+     "w": "versteckt",
+     "start": 6.146,
+     "ende": 6.654
+    },
+    {
+     "w": "ihre",
+     "start": 6.684,
+     "ende": 6.982
+    },
+    {
+     "w": "Fußmatte.",
+     "start": 7.012,
+     "ende": 7.478
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Sie klebt seine Klingel zu.",
+   "start": 8.128,
+   "ende": 9.822,
+   "woerter": [
+    {
+     "w": "Sie",
+     "start": 8.128,
+     "ende": 8.384
+    },
+    {
+     "w": "klebt",
+     "start": 8.414,
+     "ende": 8.754
+    },
+    {
+     "w": "seine",
+     "start": 8.784,
+     "ende": 9.124
+    },
+    {
+     "w": "Klingel",
+     "start": 9.154,
+     "ende": 9.578
+    },
+    {
+     "w": "zu.",
+     "start": 9.608,
+     "ende": 9.822
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Und den Fisch hat er selbst geschnitzt!",
+   "start": 10.472,
+   "ende": 12.906,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 10.472,
+     "ende": 10.728
+    },
+    {
+     "w": "den",
+     "start": 10.758,
+     "ende": 11.014
+    },
+    {
+     "w": "Fisch",
+     "start": 11.044,
+     "ende": 11.384
+    },
+    {
+     "w": "hat",
+     "start": 11.414,
+     "ende": 11.67
+    },
+    {
+     "w": "er",
+     "start": 11.7,
+     "ende": 11.914
+    },
+    {
+     "w": "selbst",
+     "start": 11.944,
+     "ende": 12.326
+    },
+    {
+     "w": "geschnitzt!",
+     "start": 12.356,
+     "ende": 12.906
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Bruno will Nein sagen.",
+   "start": 13.556,
+   "ende": 14.922,
+   "woerter": [
+    {
+     "w": "Bruno",
+     "start": 13.556,
+     "ende": 13.896
+    },
+    {
+     "w": "will",
+     "start": 13.926,
+     "ende": 14.224
+    },
+    {
+     "w": "Nein",
+     "start": 14.254,
+     "ende": 14.552
+    },
+    {
+     "w": "sagen.",
+     "start": 14.582,
+     "ende": 14.922
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Und sagt Ja!",
+   "start": 15.172,
+   "ende": 16.0,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 15.172,
+     "ende": 15.428
+    },
+    {
+     "w": "sagt",
+     "start": 15.458,
+     "ende": 15.756
+    },
+    {
+     "w": "Ja!",
+     "start": 15.786,
+     "ende": 16.0
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "„Aber um sechs kontrolliere ich.",
+   "start": 17.05,
+   "ende": 18.912,
+   "woerter": [
+    {
+     "w": "„Aber",
+     "start": 17.05,
+     "ende": 17.348
+    },
+    {
+     "w": "um",
+     "start": 17.378,
+     "ende": 17.592
+    },
+    {
+     "w": "sechs",
+     "start": 17.622,
+     "ende": 17.962
+    },
+    {
+     "w": "kontrolliere",
+     "start": 17.992,
+     "ende": 18.626
+    },
+    {
+     "w": "ich.",
+     "start": 18.656,
+     "ende": 18.912
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Ein Schaden, und ich kriege dein Sofa!“ Selmas Tochter hat Geburtstag.",
+   "start": 19.162,
+   "ende": 25.964,
+   "woerter": [
+    {
+     "w": "Ein",
+     "start": 19.162,
+     "ende": 19.418
+    },
+    {
+     "w": "Schaden,",
+     "start": 19.448,
+     "ende": 19.872
+    },
+    {
+     "w": "und",
+     "start": 19.902,
+     "ende": 20.158
+    },
+    {
+     "w": "ich",
+     "start": 20.188,
+     "ende": 20.444
+    },
+    {
+     "w": "kriege",
+     "start": 20.474,
+     "ende": 20.856
+    },
+    {
+     "w": "dein",
+     "start": 20.886,
+     "ende": 21.184
+    },
+    {
+     "w": "Sofa!“",
+     "start": 21.214,
+     "ende": 21.512
+    },
+    {
+     "w": "Selmas",
+     "start": 24.262,
+     "ende": 24.644
+    },
+    {
+     "w": "Tochter",
+     "start": 24.674,
+     "ende": 25.098
+    },
+    {
+     "w": "hat",
+     "start": 25.128,
+     "ende": 25.384
+    },
+    {
+     "w": "Geburtstag.",
+     "start": 25.414,
+     "ende": 25.964
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und wünscht sich ein Seeungeheuer!",
+   "start": 26.214,
+   "ende": 28.202,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 26.214,
+     "ende": 26.47
+    },
+    {
+     "w": "wünscht",
+     "start": 26.5,
+     "ende": 26.924
+    },
+    {
+     "w": "sich",
+     "start": 26.954,
+     "ende": 27.252
+    },
+    {
+     "w": "ein",
+     "start": 27.282,
+     "ende": 27.538
+    },
+    {
+     "w": "Seeungeheuer!",
+     "start": 27.568,
+     "ende": 28.202
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Es klingelt.",
+   "start": 29.352,
+   "ende": 30.062,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 29.352,
+     "ende": 29.566
+    },
+    {
+     "w": "klingelt.",
+     "start": 29.596,
+     "ende": 30.062
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Bruno!",
+   "start": 30.312,
+   "ende": 30.652,
+   "woerter": [
+    {
+     "w": "Bruno!",
+     "start": 30.312,
+     "ende": 30.652
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Er misst schon ihr Sofa aus!",
+   "start": 30.902,
+   "ende": 32.756,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 30.902,
+     "ende": 31.116
+    },
+    {
+     "w": "misst",
+     "start": 31.146,
+     "ende": 31.486
+    },
+    {
+     "w": "schon",
+     "start": 31.516,
+     "ende": 31.856
+    },
+    {
+     "w": "ihr",
+     "start": 31.886,
+     "ende": 32.142
+    },
+    {
+     "w": "Sofa",
+     "start": 32.172,
+     "ende": 32.47
+    },
+    {
+     "w": "aus!",
+     "start": 32.5,
+     "ende": 32.756
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Wieder Bruno!",
+   "start": 33.806,
+   "ende": 34.558,
+   "woerter": [
+    {
+     "w": "Wieder",
+     "start": 33.806,
+     "ende": 34.188
+    },
+    {
+     "w": "Bruno!",
+     "start": 34.218,
+     "ende": 34.558
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "Mit Kuchen?",
+   "start": 34.808,
+   "ende": 35.476,
+   "woerter": [
+    {
+     "w": "Mit",
+     "start": 34.808,
+     "ende": 35.064
+    },
+    {
+     "w": "Kuchen?",
+     "start": 35.094,
+     "ende": 35.476
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Was hat der vor?",
+   "start": 36.526,
+   "ende": 37.64,
+   "woerter": [
+    {
+     "w": "Was",
+     "start": 36.526,
+     "ende": 36.782
+    },
+    {
+     "w": "hat",
+     "start": 36.812,
+     "ende": 37.068
+    },
+    {
+     "w": "der",
+     "start": 37.098,
+     "ende": 37.354
+    },
+    {
+     "w": "vor?",
+     "start": 37.384,
+     "ende": 37.64
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Kurz vor sechs.",
+   "start": 38.89,
+   "ende": 39.844,
+   "woerter": [
+    {
+     "w": "Kurz",
+     "start": 38.89,
+     "ende": 39.188
+    },
+    {
+     "w": "vor",
+     "start": 39.218,
+     "ende": 39.474
+    },
+    {
+     "w": "sechs.",
+     "start": 39.504,
+     "ende": 39.844
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Eine Umarmung.",
+   "start": 40.094,
+   "ende": 40.888,
+   "woerter": [
+    {
+     "w": "Eine",
+     "start": 40.094,
+     "ende": 40.392
+    },
+    {
+     "w": "Umarmung.",
+     "start": 40.422,
+     "ende": 40.888
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Knack!",
+   "start": 41.938,
+   "ende": 42.278,
+   "woerter": [
+    {
+     "w": "Knack!",
+     "start": 41.938,
+     "ende": 42.278
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Der Fischbart ist ab!",
+   "start": 42.528,
+   "ende": 43.852,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 42.528,
+     "ende": 42.784
+    },
+    {
+     "w": "Fischbart",
+     "start": 42.814,
+     "ende": 43.322
+    },
+    {
+     "w": "ist",
+     "start": 43.352,
+     "ende": 43.608
+    },
+    {
+     "w": "ab!",
+     "start": 43.638,
+     "ende": 43.852
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "Punkt sechs.",
+   "start": 47.002,
+   "ende": 47.712,
+   "woerter": [
+    {
+     "w": "Punkt",
+     "start": 47.002,
+     "ende": 47.342
+    },
+    {
+     "w": "sechs.",
+     "start": 47.372,
+     "ende": 47.712
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "text": "Kontrolle!",
+   "start": 47.962,
+   "ende": 48.47,
+   "woerter": [
+    {
+     "w": "Kontrolle!",
+     "start": 47.962,
+     "ende": 48.47
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "text": "Die Lupe stoppt.",
+   "start": 50.12,
+   "ende": 51.116,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 50.12,
+     "ende": 50.376
+    },
+    {
+     "w": "Lupe",
+     "start": 50.406,
+     "ende": 50.704
+    },
+    {
+     "w": "stoppt.",
+     "start": 50.734,
+     "ende": 51.116
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "text": "Genau am Bart!",
+   "start": 51.366,
+   "ende": 52.278,
+   "woerter": [
+    {
+     "w": "Genau",
+     "start": 51.366,
+     "ende": 51.706
+    },
+    {
+     "w": "am",
+     "start": 51.736,
+     "ende": 51.95
+    },
+    {
+     "w": "Bart!",
+     "start": 51.98,
+     "ende": 52.278
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "text": "„Alles heil!“, sagt Bruno.",
+   "start": 54.128,
+   "ende": 55.494,
+   "woerter": [
+    {
+     "w": "„Alles",
+     "start": 54.128,
+     "ende": 54.468
+    },
+    {
+     "w": "heil!“,",
+     "start": 54.498,
+     "ende": 54.796
+    },
+    {
+     "w": "sagt",
+     "start": 54.826,
+     "ende": 55.124
+    },
+    {
+     "w": "Bruno.",
+     "start": 55.154,
+     "ende": 55.494
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "text": "Er lügt für seine Erzfeindin!",
+   "start": 56.944,
+   "ende": 58.722,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 56.944,
+     "ende": 57.158
+    },
+    {
+     "w": "lügt",
+     "start": 57.188,
+     "ende": 57.486
+    },
+    {
+     "w": "für",
+     "start": 57.516,
+     "ende": 57.772
+    },
+    {
+     "w": "seine",
+     "start": 57.802,
+     "ende": 58.142
+    },
+    {
+     "w": "Erzfeindin!",
+     "start": 58.172,
+     "ende": 58.722
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "text": "Und verzichtet aufs Sofa!",
+   "start": 58.972,
+   "ende": 60.464,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 58.972,
+     "ende": 59.228
+    },
+    {
+     "w": "verzichtet",
+     "start": 59.258,
+     "ende": 59.808
+    },
+    {
+     "w": "aufs",
+     "start": 59.838,
+     "ende": 60.136
+    },
+    {
+     "w": "Sofa!",
+     "start": 60.166,
+     "ende": 60.464
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "text": "Warum?",
+   "start": 60.714,
+   "ende": 61.054,
+   "woerter": [
+    {
+     "w": "Warum?",
+     "start": 60.714,
+     "ende": 61.054
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "text": "In einem echten Versuch bat ein Forscher manche Gewinner:",
+   "start": 62.104,
+   "ende": 65.53,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 62.104,
+     "ende": 62.318
+    },
+    {
+     "w": "einem",
+     "start": 62.348,
+     "ende": 62.688
+    },
+    {
+     "w": "echten",
+     "start": 62.718,
+     "ende": 63.1
+    },
+    {
+     "w": "Versuch",
+     "start": 63.13,
+     "ende": 63.554
+    },
+    {
+     "w": "bat",
+     "start": 63.584,
+     "ende": 63.84
+    },
+    {
+     "w": "ein",
+     "start": 63.87,
+     "ende": 64.126
+    },
+    {
+     "w": "Forscher",
+     "start": 64.156,
+     "ende": 64.622
+    },
+    {
+     "w": "manche",
+     "start": 64.652,
+     "ende": 65.034
+    },
+    {
+     "w": "Gewinner:",
+     "start": 65.064,
+     "ende": 65.53
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "text": "„Gebt mir das Geld zurück!“ Gerade die mochten ihn am liebsten!",
+   "start": 65.78,
+   "ende": 70.288,
+   "woerter": [
+    {
+     "w": "„Gebt",
+     "start": 65.78,
+     "ende": 66.078
+    },
+    {
+     "w": "mir",
+     "start": 66.108,
+     "ende": 66.364
+    },
+    {
+     "w": "das",
+     "start": 66.394,
+     "ende": 66.65
+    },
+    {
+     "w": "Geld",
+     "start": 66.68,
+     "ende": 66.978
+    },
+    {
+     "w": "zurück!“",
+     "start": 67.008,
+     "ende": 67.39
+    },
+    {
+     "w": "Gerade",
+     "start": 68.14,
+     "ende": 68.522
+    },
+    {
+     "w": "die",
+     "start": 68.552,
+     "ende": 68.808
+    },
+    {
+     "w": "mochten",
+     "start": 68.838,
+     "ende": 69.262
+    },
+    {
+     "w": "ihn",
+     "start": 69.292,
+     "ende": 69.548
+    },
+    {
+     "w": "am",
+     "start": 69.578,
+     "ende": 69.792
+    },
+    {
+     "w": "liebsten!",
+     "start": 69.822,
+     "ende": 70.288
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "text": "Wer hilft, sucht wohl einen Grund dafür:",
+   "start": 71.038,
+   "ende": 73.472,
+   "woerter": [
+    {
+     "w": "Wer",
+     "start": 71.038,
+     "ende": 71.294
+    },
+    {
+     "w": "hilft,",
+     "start": 71.324,
+     "ende": 71.664
+    },
+    {
+     "w": "sucht",
+     "start": 71.694,
+     "ende": 72.034
+    },
+    {
+     "w": "wohl",
+     "start": 72.064,
+     "ende": 72.362
+    },
+    {
+     "w": "einen",
+     "start": 72.392,
+     "ende": 72.732
+    },
+    {
+     "w": "Grund",
+     "start": 72.762,
+     "ende": 73.102
+    },
+    {
+     "w": "dafür:",
+     "start": 73.132,
+     "ende": 73.472
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "text": "„Vielleicht mag ich sie ja!“ Punkt sieben.",
+   "start": 73.722,
+   "ende": 76.976,
+   "woerter": [
+    {
+     "w": "„Vielleicht",
+     "start": 73.722,
+     "ende": 74.272
+    },
+    {
+     "w": "mag",
+     "start": 74.302,
+     "ende": 74.558
+    },
+    {
+     "w": "ich",
+     "start": 74.588,
+     "ende": 74.844
+    },
+    {
+     "w": "sie",
+     "start": 74.874,
+     "ende": 75.13
+    },
+    {
+     "w": "ja!“",
+     "start": 75.16,
+     "ende": 75.374
+    },
+    {
+     "w": "Punkt",
+     "start": 76.224,
+     "ende": 76.564
+    },
+    {
+     "w": "sieben.",
+     "start": 76.594,
+     "ende": 76.976
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "text": "„Ich brauche deine Badewanne!“",
+   "start": 77.826,
+   "ende": 79.444,
+   "woerter": [
+    {
+     "w": "„Ich",
+     "start": 77.826,
+     "ende": 78.082
+    },
+    {
+     "w": "brauche",
+     "start": 78.112,
+     "ende": 78.536
+    },
+    {
+     "w": "deine",
+     "start": 78.566,
+     "ende": 78.906
+    },
+    {
+     "w": "Badewanne!“",
+     "start": 78.936,
+     "ende": 79.444
+    }
+   ]
+  }
+ ]
+}
