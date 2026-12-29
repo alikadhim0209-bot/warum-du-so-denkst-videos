@@ -1,0 +1,830 @@
+[
+{
+"id": "klingel.1",
+"sp": "N",
+"text": "Was wäre, wenn du nur tausend Schritte am Tag hast?",
+"tag": "[intrigued]"
+},
+{
+"id": "klingel.2",
+"sp": "N",
+"text": "Einundzwanzig Uhr vierzehn. Du stehst vor einer fremden Haustür. Dein Zähler steht auf null.",
+"tag": ""
+},
+{
+"id": "klingel.3",
+"sp": "N",
+"text": "Die Klingel ist einen Schritt weg. Du machst dich lang. Ein Fingerbreit fehlt.",
+"tag": ""
+},
+{
+"id": "klingel.4",
+"sp": "DU",
+"text": "Hallo?",
+"tag": "[calling]"
+},
+{
+"id": "klingel.5",
+"sp": "N",
+"text": "Um Mitternacht kriegt jeder tausend Schritte. Sind sie weg, stehst du fest, bis wieder Mitternacht ist. Was übrig ist, verfällt.",
+"tag": ""
+},
+{
+"id": "klingel.6",
+"sp": "N",
+"text": "In sechsundvierzig Minuten fährt deine beste Freundin weg. Für immer.",
+"tag": "[tense]"
+},
+{
+"id": "klingel.7",
+"sp": "N",
+"text": "Und keiner macht auf.",
+"tag": ""
+},
+{
+"id": "joghurt.1",
+"sp": "N",
+"text": "Vom Bett zum Klo sind es elf. Wer viel trinkt, kommt nicht bis zur Schule.",
+"tag": ""
+},
+{
+"id": "joghurt.2",
+"sp": "N",
+"text": "Darum macht jeder Riesenschritte. Eure Straße sieht aus wie Störche im Berufsverkehr.",
+"tag": "[amused]"
+},
+{
+"id": "joghurt.3",
+"sp": "N",
+"text": "Hüpfen zählt, Radfahren zählt, rückwärts zählt auch.",
+"tag": ""
+},
+{
+"id": "joghurt.4",
+"sp": "N",
+"text": "Im Supermarkt steht seit mittags ein Mann mit einem Joghurt. Um sechs isst er ihn.",
+"tag": "[deadpan]"
+},
+{
+"id": "joghurt.5",
+"sp": "N",
+"text": "Der Bräutigam bleibt drei Schritte vor dem Altar stehen. Geheiratet wird trotzdem. Nur lauter.",
+"tag": ""
+},
+{
+"id": "joghurt.6",
+"sp": "N",
+"text": "Im Garten nebenan steht ein Einbrecher. Vier Schritte dahinter ein Polizist. Beide auf null. Noch sechs Stunden.",
+"tag": ""
+},
+{
+"id": "joghurt.7",
+"sp": "POLIZIST",
+"text": "Und sonst so?",
+"tag": "[casual]"
+},
+{
+"id": "joghurt.8",
+"sp": "N",
+"text": "Nur das Baby von gegenüber hat abends noch tausend. Es wird ja getragen.",
+"tag": ""
+},
+{
+"id": "weide.1",
+"sp": "N",
+"text": "So wird die Welt klein. Fünfhundert hin, fünfhundert zurück. Weiter geht keiner.",
+"tag": "[warm]"
+},
+{
+"id": "weide.2",
+"sp": "N",
+"text": "Deine beste Freundin heißt Mira. Von deiner Tür bis zu ihrer Klingel sind es tausendeins.",
+"tag": ""
+},
+{
+"id": "weide.3",
+"sp": "N",
+"text": "Jeden Sonntag geht ihr los. Du fünfhundert, sie fünfhundert. Dann steht ihr bei der Weide, und es fehlt ein Schritt. Der über den Bach.",
+"tag": ""
+},
+{
+"id": "weide.4",
+"sp": "N",
+"text": "Strecken reicht nicht. Ihr wart beide schon drin.",
+"tag": ""
+},
+{
+"id": "weide.5",
+"sp": "N",
+"text": "Eine Brücke gibt es nicht. Rüber will ja keiner.",
+"tag": ""
+},
+{
+"id": "weide.6",
+"sp": "N",
+"text": "Ihr spielt Karten mit einer Angel. Ihr werft euch Brötchen zu.",
+"tag": ""
+},
+{
+"id": "weide.7",
+"sp": "MIRA",
+"text": "Jetzt!",
+"tag": "[excited]"
+},
+{
+"id": "weide.8",
+"sp": "DU",
+"text": "Jetzt!",
+"tag": "[excited]"
+},
+{
+"id": "weide.9",
+"sp": "N",
+"text": "Immer beide gleichzeitig. Darum sind die Enten so dick.",
+"tag": ""
+},
+{
+"id": "weide.10",
+"sp": "N",
+"text": "Damit du sonntags noch alle tausend hast, schläfst du im Flur. In Schuhen.",
+"tag": ""
+},
+{
+"id": "weide.11",
+"sp": "N",
+"text": "Ihr kennt euch seit vier Jahren. Umarmt habt ihr euch noch nie.",
+"tag": "[quiet]"
+},
+{
+"id": "vierunddreissig.1",
+"sp": "N",
+"text": "Du könntest ja rüber. Nur fehlen dir dann zwei für den Heimweg. Und nachts draußen stehen darfst du nicht.",
+"tag": ""
+},
+{
+"id": "vierunddreissig.2",
+"sp": "DU",
+"text": "Papa? Die zwei könntest du mich doch tragen.",
+"tag": "[hopeful]"
+},
+{
+"id": "vierunddreissig.3",
+"sp": "N",
+"text": "Papa hat jeden Abend vierunddreißig übrig.",
+"tag": ""
+},
+{
+"id": "vierunddreissig.4",
+"sp": "PAPA",
+"text": "Und wenn mal was ist?",
+"tag": "[hesitant]"
+},
+{
+"id": "vierunddreissig.5",
+"sp": "N",
+"text": "Um Mitternacht sind sie weg.",
+"tag": ""
+},
+{
+"id": "vierunddreissig.6",
+"sp": "PAPA",
+"text": "Das machen doch alle so.",
+"tag": "[shrugging]"
+},
+{
+"id": "vierunddreissig.7",
+"sp": "N",
+"text": "Stimmt. In eurer Stadt verfällt jede Nacht eine Million.",
+"tag": ""
+},
+{
+"id": "vierunddreissig.8",
+"sp": "DU",
+"text": "War denn schon mal was?",
+"tag": "[curious]"
+},
+{
+"id": "vierunddreissig.9",
+"sp": "PAPA",
+"text": "Nein.",
+"tag": "[flat]"
+},
+{
+"id": "vierunddreissig.10",
+"sp": "N",
+"text": "Am schlimmsten ist Frau Lindner. Sie wohnt bei Mira gegenüber.",
+"tag": ""
+},
+{
+"id": "vierunddreissig.11",
+"sp": "MIRA",
+"text": "Bett, Fenster, Bett. Das sind zehn.",
+"tag": "[matter-of-fact]"
+},
+{
+"id": "vierunddreissig.12",
+"sp": "N",
+"text": "Neunhundertneunzig schmeißt sie weg. Seit elf Jahren.",
+"tag": ""
+},
+{
+"id": "spinat.1",
+"sp": "N",
+"text": "Aber ihr habt einen Plan. Wer wächst, macht größere Schritte. Drei Millimeter mehr, und es reicht rüber und wieder heim.",
+"tag": ""
+},
+{
+"id": "spinat.2",
+"sp": "N",
+"text": "Ihr esst seit sechs Wochen Spinat.",
+"tag": ""
+},
+{
+"id": "spinat.3",
+"sp": "N",
+"text": "Am Sonntag misst du nach.",
+"tag": ""
+},
+{
+"id": "spinat.4",
+"sp": "DU",
+"text": "Zwei Millimeter! Nur noch einer!",
+"tag": "[thrilled]"
+},
+{
+"id": "spinat.5",
+"sp": "N",
+"text": "Mira jubelt nicht.",
+"tag": ""
+},
+{
+"id": "spinat.6",
+"sp": "MIRA",
+"text": "Samstag ziehen wir weg.",
+"tag": "[quiet]"
+},
+{
+"id": "spinat.7",
+"sp": "DU",
+"text": "Wie weit?",
+"tag": "[worried]"
+},
+{
+"id": "spinat.8",
+"sp": "MIRA",
+"text": "Viertausend.",
+"tag": "[flat]"
+},
+{
+"id": "spinat.9",
+"sp": "MIRA",
+"text": "Und einer.",
+"tag": "[small]"
+},
+{
+"id": "spinat.10",
+"sp": "N",
+"text": "Du rechnest. Dafür müsstest du fast sechs Meter groß sein. So viel Spinat gibt es nicht.",
+"tag": ""
+},
+{
+"id": "spinat.11",
+"sp": "DU",
+"text": "Kommst du Samstag noch mal her?",
+"tag": "[hopeful]"
+},
+{
+"id": "spinat.12",
+"sp": "MIRA",
+"text": "Samstag brauch ich alle Schritte.",
+"tag": "[evasive]"
+},
+{
+"id": "spinat.13",
+"sp": "DU",
+"text": "Zum Packen.",
+"tag": "[quiet]"
+},
+{
+"id": "spinat.14",
+"sp": "MIRA",
+"text": "Ja. Zum Packen.",
+"tag": "[too quickly]"
+},
+{
+"id": "spinat.15",
+"sp": "N",
+"text": "Ihr werft noch ein Brötchen. Beide gleichzeitig.",
+"tag": ""
+},
+{
+"id": "flur.1",
+"sp": "N",
+"text": "Samstag. Miras Eltern haben so viel geschleppt, dass sie auf null sind. Die Möbelpacker tragen sie in den Laster, gleich nach der Stehlampe. Da schlafen sie sofort ein.",
+"tag": "[amused]"
+},
+{
+"id": "flur.2",
+"sp": "N",
+"text": "Um zehn geht es los. Fahren zählt wie Laufen. Darum sitzen vier Fahrer drin.",
+"tag": ""
+},
+{
+"id": "flur.3",
+"sp": "N",
+"text": "Du sitzt seit gestern im Flur. In Schuhen.",
+"tag": ""
+},
+{
+"id": "flur.4",
+"sp": "MAMA",
+"text": "Heute ist doch gar nicht Sonntag.",
+"tag": "[puzzled]"
+},
+{
+"id": "flur.5",
+"sp": "DU",
+"text": "Nein.",
+"tag": "[short]"
+},
+{
+"id": "flur.6",
+"sp": "N",
+"text": "Um neun guckt Mama endlich ihren Krimi. Tausend. Du machst die Haustür auf.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.1",
+"sp": "N",
+"text": "Heute gehst du bei der Mühle über den Bach. Genauso weit, nur ohne Enten. Soll ja eine Überraschung sein.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.2",
+"sp": "N",
+"text": "Siebenhundert. Sechshundert. Fünfhundert.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.3",
+"sp": "N",
+"text": "Hier drehst du sonst um. Deine Füße wollen das auch.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.4",
+"sp": "N",
+"text": "Vierhundertneunundneunzig.",
+"tag": "[quiet]"
+},
+{
+"id": "rueckwaerts.5",
+"sp": "N",
+"text": "Jetzt kommst du nicht mehr nach Hause.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.6",
+"sp": "N",
+"text": "Weiter unten, bei der Weide, hüpft ein kleines Licht. Die Enten schimpfen.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.7",
+"sp": "N",
+"text": "Auf dieser Seite warst du noch nie. Alles wie bei euch. Nur andere Mülltonnen.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.8",
+"sp": "N",
+"text": "Zweihundert. Dir fällt ein Handschuh runter. Zwei Schritte zurück.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.9",
+"sp": "N",
+"text": "Der bleibt da.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.10",
+"sp": "N",
+"text": "An der Ampel steht ein Mann im Dunkeln. Auf null.",
+"tag": ""
+},
+{
+"id": "rueckwaerts.11",
+"sp": "MANN",
+"text": "Wie viel hast du noch?",
+"tag": "[friendly]"
+},
+{
+"id": "rueckwaerts.12",
+"sp": "DU",
+"text": "Achtzig.",
+"tag": "[plain]"
+},
+{
+"id": "rueckwaerts.13",
+"sp": "MANN",
+"text": "Und wie weit musst du?",
+"tag": "[curious]"
+},
+{
+"id": "rueckwaerts.14",
+"sp": "DU",
+"text": "Einundachtzig.",
+"tag": "[quiet]"
+},
+{
+"id": "rueckwaerts.15",
+"sp": "N",
+"text": "Zehn. Fünf. Da ist die Tür. Drei. Zwei.",
+"tag": "[tense]"
+},
+{
+"id": "rueckwaerts.16",
+"sp": "N",
+"text": "Eins.",
+"tag": ""
+},
+{
+"id": "handschuh.1",
+"sp": "N",
+"text": "Einundzwanzig Uhr vierzehn.",
+"tag": ""
+},
+{
+"id": "handschuh.2",
+"sp": "DU",
+"text": "Mira?",
+"tag": "[calling]"
+},
+{
+"id": "handschuh.3",
+"sp": "DU",
+"text": "Mira!",
+"tag": "[shouting]"
+},
+{
+"id": "handschuh.4",
+"sp": "N",
+"text": "Du hast noch einen Handschuh. Du zielst.",
+"tag": ""
+},
+{
+"id": "handschuh.5",
+"sp": "N",
+"text": "Es klingelt.",
+"tag": ""
+},
+{
+"id": "handschuh.6",
+"sp": "N",
+"text": "Keiner macht auf.",
+"tag": ""
+},
+{
+"id": "handschuh.7",
+"sp": "N",
+"text": "Hinter den Fenstern hängen nicht mal mehr Gardinen.",
+"tag": "[quiet]"
+},
+{
+"id": "handschuh.8",
+"sp": "N",
+"text": "Gegenüber geht ein Fenster auf.",
+"tag": ""
+},
+{
+"id": "handschuh.9",
+"sp": "LINDNER",
+"text": "Da ist keiner mehr.",
+"tag": "[kind]"
+},
+{
+"id": "handschuh.10",
+"sp": "LINDNER",
+"text": "Die Kleine ist um neun los. Mit der Taschenlampe.",
+"tag": "[matter-of-fact]"
+},
+{
+"id": "handschuh.11",
+"sp": "DU",
+"text": "Wohin denn?",
+"tag": "[confused]"
+},
+{
+"id": "handschuh.12",
+"sp": "LINDNER",
+"text": "Na, zu dir.",
+"tag": "[gentle]"
+},
+{
+"id": "handschuh.13",
+"sp": "N",
+"text": "Tausend Schritte weiter steht Mira. Vor deiner Tür. Auf null. Die Klingel ist einen Schritt weg.",
+"tag": ""
+},
+{
+"id": "lindner.1",
+"sp": "N",
+"text": "Frau Lindner guckt auf ihren Zähler. Neunhundertfünfundneunzig. Dann guckt sie auf dich.",
+"tag": ""
+},
+{
+"id": "lindner.2",
+"sp": "LINDNER",
+"text": "Jetzt ist was.",
+"tag": "[firm]"
+},
+{
+"id": "lindner.3",
+"sp": "N",
+"text": "Sie kommt raus. Sie ist neunzig. Du wiegst fünfunddreißig Kilo. Sie versucht es trotzdem.",
+"tag": ""
+},
+{
+"id": "lindner.4",
+"sp": "LINDNER",
+"text": "Nein.",
+"tag": "[dry]"
+},
+{
+"id": "lindner.5",
+"sp": "N",
+"text": "Aber klingeln kann sie. Nebenan macht ein Mann im Schlafanzug auf.",
+"tag": ""
+},
+{
+"id": "lindner.6",
+"sp": "LINDNER",
+"text": "Wie viel haben Sie noch?",
+"tag": "[brisk]"
+},
+{
+"id": "lindner.7",
+"sp": "NACHBAR",
+"text": "Vierundvierzig. Aber wenn mal...",
+"tag": "[sleepy, evasive]"
+},
+{
+"id": "lindner.8",
+"sp": "N",
+"text": "Da sieht er dich.",
+"tag": ""
+},
+{
+"id": "lindner.9",
+"sp": "N",
+"text": "Er trägt dich vierundvierzig Schritte Richtung Bach. Dann ist er auf null. Und die nächste Tür geht auf.",
+"tag": ""
+},
+{
+"id": "lindner.10",
+"sp": "N",
+"text": "Drüben macht Papa die Haustür auf. Er wollte nur wissen, wer da brüllt.",
+"tag": ""
+},
+{
+"id": "lindner.11",
+"sp": "PAPA",
+"text": "Mira? Und wo ist meins?",
+"tag": "[startled]"
+},
+{
+"id": "lindner.12",
+"sp": "MIRA",
+"text": "Bei mir.",
+"tag": "[simple]"
+},
+{
+"id": "lindner.13",
+"sp": "N",
+"text": "Papa guckt auf seine vierunddreißig.",
+"tag": ""
+},
+{
+"id": "lindner.14",
+"sp": "PAPA",
+"text": "Dann holen wir das. Halt dich fest.",
+"tag": "[determined]"
+},
+{
+"id": "reihe.1",
+"sp": "N",
+"text": "Der Busfahrer hat noch drei. Er trägt dich drei Schritte. Sehr ordentlich.",
+"tag": "[warm]"
+},
+{
+"id": "reihe.2",
+"sp": "N",
+"text": "Die Braut trägt dich im Kleid. Einer noch mit Joghurt. Frau Lindner läuft vorneweg und klingelt. Links, rechts, links.",
+"tag": ""
+},
+{
+"id": "reihe.3",
+"sp": "N",
+"text": "Einundzwanzig Uhr vierzig. Nach Hause kommt keiner mehr. Sie stehen quer durch die Stadt. Auf null, mit leeren Armen.",
+"tag": ""
+},
+{
+"id": "reihe.4",
+"sp": "N",
+"text": "Am letzten Haus ist sie auch auf null. Zum ersten Mal seit elf Jahren.",
+"tag": ""
+},
+{
+"id": "reihe.5",
+"sp": "N",
+"text": "Aus dem Fenster klettert ein Mann mit einem Sack.",
+"tag": ""
+},
+{
+"id": "reihe.6",
+"sp": "EINBRECHER",
+"text": "Ich wohne hier nicht.",
+"tag": "[caught]"
+},
+{
+"id": "reihe.7",
+"sp": "LINDNER",
+"text": "Wie viel haben Sie noch?",
+"tag": "[brisk]"
+},
+{
+"id": "reihe.8",
+"sp": "N",
+"text": "Einunddreißig. Genau bis zum Bach. Und von drüben kommt der Polizist, mit Mira auf dem Arm.",
+"tag": ""
+},
+{
+"id": "schritt.1",
+"sp": "N",
+"text": "Da seid ihr wieder, bei der Weide. Wie jeden Sonntag. Und es fehlt ein Schritt.",
+"tag": ""
+},
+{
+"id": "schritt.2",
+"sp": "POLIZIST",
+"text": "Hat noch jemand einen? Einen einzigen?",
+"tag": "[calling]"
+},
+{
+"id": "schritt.3",
+"sp": "N",
+"text": "Die ganze Reihe hält den Arm hoch. Null. Null. Null.",
+"tag": ""
+},
+{
+"id": "schritt.4",
+"sp": "N",
+"text": "Nur das Baby hat noch tausend.",
+"tag": ""
+},
+{
+"id": "schritt.5",
+"sp": "N",
+"text": "Es kann nicht laufen.",
+"tag": ""
+},
+{
+"id": "schritt.6",
+"sp": "N",
+"text": "Der Einbrecher guckt den Polizisten an. Er beugt sich vor. Der Polizist auch. Noch weiter. Dann packt der Polizist ihn am Kragen.",
+"tag": ""
+},
+{
+"id": "schritt.7",
+"sp": "POLIZIST",
+"text": "Hab ich dich.",
+"tag": "[pleased]"
+},
+{
+"id": "schritt.8",
+"sp": "N",
+"text": "Und keiner lässt los. In der Mitte, genau über dem Wasser, seid ihr.",
+"tag": ""
+},
+{
+"id": "schritt.9",
+"sp": "N",
+"text": "Einundzwanzig Uhr achtundfünfzig. Ihr wisst erst gar nicht, wohin mit den Armen.",
+"tag": "[gentle]"
+},
+{
+"id": "schritt.10",
+"sp": "N",
+"text": "Dann schon.",
+"tag": "[very quiet]"
+},
+{
+"id": "schritt.11",
+"sp": "DU",
+"text": "Ich denk, du packst.",
+"tag": "[smiling]"
+},
+{
+"id": "schritt.12",
+"sp": "MIRA",
+"text": "Ich hab den ganzen Tag auf einer Kiste gesessen.",
+"tag": "[smiling]"
+},
+{
+"id": "schritt.13",
+"sp": "DU",
+"text": "Ich im Flur.",
+"tag": "[quiet, smiling]"
+},
+{
+"id": "schritt.14",
+"sp": "N",
+"text": "Unten warten die Enten.",
+"tag": ""
+},
+{
+"id": "schuhe.1",
+"sp": "N",
+"text": "Um zehn kommt der Laster. Er macht extra einen Umweg. Die beiden tauschen euch, dann ist jeder auf seiner Seite.",
+"tag": ""
+},
+{
+"id": "schuhe.2",
+"sp": "MIRA",
+"text": "Viertausend.",
+"tag": "[sad]"
+},
+{
+"id": "schuhe.3",
+"sp": "DU",
+"text": "Und einer.",
+"tag": "[brave]"
+},
+{
+"id": "schuhe.4",
+"sp": "N",
+"text": "Dann ist sie weg. Die Reihe steht noch zwei Stunden da. Lange sagt keiner was.",
+"tag": ""
+},
+{
+"id": "schuhe.5",
+"sp": "LINDNER",
+"text": "Viertausend. Das sind doch nur vier Leute.",
+"tag": "[thoughtful]"
+},
+{
+"id": "schuhe.6",
+"sp": "N",
+"text": "Sonntagabend sitzt du im Flur. In Schuhen. Papa sitzt daneben. Auch in Schuhen.",
+"tag": "[warm]"
+},
+{
+"id": "schuhe.7",
+"sp": "N",
+"text": "Draußen stehen alle Türen offen.",
+"tag": ""
+},
+{
+"id": "schuhe.8",
+"sp": "N",
+"text": "Papa trägt dich tausend. Der Mann im Schlafanzug trägt dich tausend. Der Einbrecher trägt dich tausend. Den hört man gar nicht.",
+"tag": ""
+},
+{
+"id": "schuhe.9",
+"sp": "N",
+"text": "Die Vierte ist Miras neue Nachbarin. Sie hatte einfach die Tür auf.",
+"tag": ""
+},
+{
+"id": "schuhe.10",
+"sp": "N",
+"text": "Einen Schritt vor der Klingel ist sie auf null. Sie setzt dich ab.",
+"tag": ""
+},
+{
+"id": "schuhe.11",
+"sp": "N",
+"text": "Du hast noch tausend.",
+"tag": ""
+},
+{
+"id": "schuhe.12",
+"sp": "MIRA",
+"text": "Ist was?",
+"tag": "[surprised]"
+},
+{
+"id": "schuhe.13",
+"sp": "DU",
+"text": "Nein.",
+"tag": "[light]"
+},
+{
+"id": "schuhe.14",
+"sp": "DU",
+"text": "Nur so.",
+"tag": "[warm]"
+}
+]
