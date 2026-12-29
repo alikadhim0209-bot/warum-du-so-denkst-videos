@@ -10,13 +10,13 @@ module.exports = (S, T) => {
 
   // Weit · langsam heran · Uwe stemmt sich, Fuesse fest · beide Haende am Seil · sieht nach oben, ernst · bei „trotzdem“ greift er nach · Seil aechzt · Teilchen im Wind
   S(1, HA('l'), fh('k08_uwe_l'), k => { k.weg([0, 1]); k.hand(4); wind(k); k.sfx('seil_spannt', .3, .5); const z = .025 * Math.sin(k.t * 2.6), g = k.w('trotzdem');
-    A(k, 'uwe', [1.35, 9.95, .05], { blick: 132, kopf: [[0, 0], [g, 16]], emo: [[0, 'strain'], [k.w('hilft'), 'determined'], [g, 'worried']], legs: 'wide', lean: [[0, 7], [g, 7], [g + .35, 12]], look: [-.3, -.8], pitch: -.4, greif: { L: seil(.15 + z * .1), R: seil(.128 + z * .1) } }); H.wind(k, { staerke: .5, n: 16 }); });
+    H.wagenDran(k, H.RINNE, -1); A(k, 'uwe', [1.35, 9.95, .05], { blick: 132, kopf: [[0, 0], [g, 16]], emo: [[0, 'strain'], [k.w('hilft'), 'determined'], [g, 'worried']], legs: 'wide', lean: [[0, 7], [g, 7], [g + .35, 12]], look: [-.3, -.8], pitch: -.4, greif: { L: seil(.15 + z * .1), R: seil(.128 + z * .1) } }); H.wind(k, { staerke: .5, n: 16 }); });
   // Totale tief · hinauf · die Leiter faehrt aus und haelt · — · — · Hydraulik
   S(2, HA('f'), fh('k08_leitertot_f'), k => { k.weg([0, 1]); k.hand(3); wind(k); k.sfx('hydraulik', .1, .5);
-    A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 90, emo: 'curious', arms: 'pointup', look: [0, -1], schatten: 0 }); A(k, 'feuer2', [3.4, 9.6, .05], { blick: 100, emo: 'surprised', arms: 'hips', look: [-.3, -1] }); });
+    H.wagenDran(k, H.RINNE, -1); A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 90, emo: 'curious', arms: 'pointup', look: [0, -1], schatten: 0 }); A(k, 'feuer2', [3.4, 9.6, .05], { blick: 100, emo: 'surprised', arms: 'hips', look: [-.3, -1] }); });
   // Nah oben · herum · er reckt sich auf Zehen · eine Hand am Holm, ein Finger nach oben · sieht auf den fehlenden Meter, dann zu uns · Blick · Wind
   S([2, 'Die', 2], HA('f'), fh('k08_leiter_f'), k => { k.weg([0, 1]); k.hand(5); wind(k); const m = k.w('Meter');
-    A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 75, kopf: [[0, 0], [m + .2, 0], [m + .6, 30]], emo: [[0, 'strain'], [m + .3, 'deadpan']], arms: { L: [.25, .3, 'grip', 0, 'front'], R: [.5, -.92, 'point', 0, 'front'] }, legs: [[0, 'stand'], [.35, 'zehen']], look: k.t < m + .4 ? [0, -1] : [.5, 0], schatten: 0 }); });
+    H.wagenDran(k, H.RINNE, -1); A(k, 'feuer1', [1.02, 5.05, 5.2], { blick: 75, kopf: [[0, 0], [m + .2, 0], [m + .6, 30]], emo: [[0, 'strain'], [m + .3, 'deadpan']], arms: { L: [.25, .3, 'grip', 0, 'front'], R: [.5, -.92, 'point', 0, 'front'] }, legs: [[0, 'stand'], [.35, 'zehen']], look: k.t < m + .4 ? [0, -1] : [.5, 0], schatten: 0 }); });
   // Halb · seitlich · Papa rutscht, haelt sich am Tisch · zeigt nach oben · Papa Angst, DU sieht zu den Geschenken · — · Kartons reiben
   S(3, 'e20_zimmer_s', fz('k08_streit_s'), k => { k.weg([0, 1]); k.hand(4); k.sfx('raum', 0, .3, { was: 'r_wohnung', dauer: k.d }); k.sfx('geschenke_druecken', .1, .4);
     A(k, 'papa', kippe(1.35, -.1), { blick: 222, kopf: -22, emo: 'scared', legs: 'wide', lean: -8, arms: [[0, 'balance'], [k.w('raus') - .1, { L: [.95, -.62, 'point', 0, 'back'], R: [.45, .5, 'open', 0, 'front'] }]] });
@@ -39,7 +39,7 @@ module.exports = (S, T) => {
     A(k, 'amtfrau', [1.05, 11.0, .05], { blick: 128, legs: 'crouch', crouch: .3 + .25 * zug, lean: -10 * zug + 4, pitch: .7, look: [-.5, .8], emo: [[0, 'neutral'], [n, 'strain'], [n + .8, 'surprised']], hold: { R: { p: 'greifzange20', zu: 1, krumm: gl((k.t - n - .1) / .5), rot: -38, lage: 'steht', s: .62 } }, arms: { L: [-.25, .62, 'kraft', 0, 'front'], R: [.28, .5 - .12 * zug, 'kraft', 0, 'front'] } }); });
   // Froschblick vom Zettel aus · steht fast · sie beugt sich herein · Haende auf den Knien · Brille, Augen werden gross · bei Z10 zeigt sie · Papier knistert
   S(9, HA('z'), fh('k08_hoch_z'), k => { k.weg([0, 1]); k.hand(2); wind(k, .4, .22); k.sfx('papier', .5, .6); const b = k.w('aufgezogen'), s = k.l(10);
-    A(k, 'amtfrau', [[0, .75, 10.0, .05], [b, .55, 10.55, .05]], { blick: 92, legs: 'stand', lean: [[0, 0], [b, 4]], pitch: [[0, .2], [b, .8]], look: [0, 1], emo: [[0, 'curious'], [s, 'surprised']], arms: [[0, 'down'], [s + .1, 'pointN']] }); });
+    H.wagenDran(k, H.RINNE, -1); A(k, 'amtfrau', [[0, .75, 10.0, .05], [b, .55, 10.55, .05]], { blick: 92, legs: 'stand', lean: [[0, 0], [b, 4]], pitch: [[0, .2], [b, .8]], look: [0, 1], emo: [[0, 'curious'], [s, 'surprised']], arms: [[0, 'down'], [s + .1, 'pointN']] }); });
   // Halb von oben · heran · DU liegt auf dem Bauch, Kopf ueber dem Loch · Haende an der Kante · sieht hinunter · Socke wippt · Diele, Wind durchs Loch
   S(11, 'e20_flur_s', ff('k08_loch_s'), k => { k.weg([0, 1]); k.hand(2); wind(k, .5, .4); k.sfx('stoff', .1, .5); k.sfx('diele', .5, .4);
     A(k, 'du', kippe(-.82, .78, .1), { dreh: 78, rot: 99, sp: { socken: 1 }, emo: 'curious', legs: 'stand', arms: { L: [.62, -.55, 'flach', 0, 'back'], R: [.62, -.6, 'flach', 0, 'back'] }, look: [.6, .2], schatten: .4 }); });

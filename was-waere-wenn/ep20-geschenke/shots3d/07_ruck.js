@@ -25,7 +25,7 @@ module.exports = (S, T) => {
 
   // Weit von der Strasse · langsam hoch · Haus steigt gleichmaessig, Seil wickelt ab · Mann haelt die Leine · Mann und Hund sehen nach oben · — · Wind, Erde
   S(3, 'e20_haus_h', fh('k07_hoch_h'), k => { k.weg([0, 1]); k.hand(3); raum(k, 'r_strasse', .4); k.sfx('tuer_knarrt', .1, .35, { halbton: -9 }); k.sfx('diele', .1 + .25, .30, { halbton: -7 }); const z = k.kf([[0, 1.9], [k.d, 3.9, 'lin']]), ort = [.35, 11.2, z];
-    H.seil(k, ZE, [.35, 11.2, z + .1], { straenge: 3, r: .022, durchhang: .5 }); B.bild(k, 'k07_hoch', { welt: [.35, 11.2, 0], hoch: z, rot: .8 * Math.sin(k.t * 1.3), tiefe: -2 }); brocken(k, -.4, 34, (a, b) => [-4 + 8.6 * a, 9.6 + b, z - .2], .3);
+    H.seil(k, ZE, [.35, 11.2, z + .1], { straenge: 3, r: .022, durchhang: .5 }); B.bild(k, 'k07_hoch', { welt: [.35, 11.2, 0], hoch: z, rot: .8 * Math.sin(k.t * 1.3), tiefe: -2 }); H.wagenDran(k, H.rinne(.35, 11.2, z, .8 * Math.sin(k.t * 1.3))); brocken(k, -.4, 34, (a, b) => [-4 + 8.6 * a, 9.6 + b, z - .2], .3);
     A(k, 'hundemann', [2.55, 3.95, .14], { blick: 158, kopf: -20, emo: 'surprised', look: [-.2, -1], pitch: -.5, arms: { L: [.24, .95, 'relax'], R: [.3, .72, 'grip'] }, legs: 'stand' }); H.hund(k, { welt: [1.75, 3.9, .14], blick: 100, pose: 'sitzt', leine: [2.3, 3.9, .75], kopf: -26 }); });
 
   // Nah am Nachbardach · Kamera steigt mit dem Haus vorbei · Nachbarin lehnt im Fenster · winkt · sieht uns nach, erst freundlich, dann unsicher · Dach zieht nach unten weg · Vogel, Wind
@@ -58,7 +58,7 @@ module.exports = (S, T) => {
   S(6, 'e20_haus_l', { ...fh('k07_ruck_l'), lead: .5 }, k => { const b = k.le(6) + .05, u = k.t - b, L = [-1.1, 1.6]; k.weg([0, 1, 'lin']); k.sfx('raum', 0, .4, { was: 'r_sturmwind', dauer: b - .22 }); k.sfx('stille', b - .22, 1, { dauer: .21 }); k.sfx('einschlag', b, 1); k.sfx('hall_schlag', b + .01, 1); k.sfx('holz', b + .04, 1); k.sfx('knack', b + .07, .9); k.sfx('birnen_klirren', b + .16, .8); k.sfx('tuer_knarrt', b + .35, .63, { halbton: -9 }); k.sfx('diele', b + .35 + .25, .54, { halbton: -7 }); k.sfx('seil_spannt', b + .5, .8); k.sfx('raum', b + .2, .3, { was: 'r_sturmwind', dauer: k.d - b });
     k.shake(b, 1.15, 42); k.cam([[0, 960, 540, 1.02], [b, 960, 540, 1.02], [b + .05, 940, 470, 1.18, 'out'], [b + .5, 950, 535, 1.04, 'io'], [k.d, 940, 520, 1.09, 'io']]);
     const z = u < 0 ? 9.3 + 3.4 * u : 9.3 + .42 * Math.exp(-3.6 * u) * Math.sin(12 * u), rot = u < 0 ? 11 + .6 * Math.sin(k.t * 5) : 11 * Math.exp(-2.1 * u) * Math.cos(4.9 * u) , p = [L[0], L[1], z];
-    H.seil(k, ZE, [L[0], L[1], z - .12], { straenge: 3, r: .028, durchhang: u < 0 ? .22 * -u * 4 : -.05 * Math.exp(-3 * u) * Math.sin(40 * u) }); B.bild(k, 'k07_ruck', { welt: [L[0], L[1], 0], hoch: z, rot });
+    H.seil(k, ZE, [L[0], L[1], z - .12], { straenge: 3, r: .028, durchhang: u < 0 ? .22 * -u * 4 : -.05 * Math.exp(-3 * u) * Math.sin(40 * u) }); B.bild(k, 'k07_ruck', { welt: [L[0], L[1], 0], hoch: z, rot }); H.wagenDran(k, H.rinne(L[0], L[1], z, rot, -1, 2.53, 4.11, 4.28), -1, { ungeduld: u > 0 ? 1.6 : 1 });
     brocken(k, b, 90, (a, q) => [L[0] - 4.4 + 8.8 * a, L[1] - 1 + 5 * q, 8.3 + 1.2 * (.5 - a)], 1.6); if (u > 0 && u < 1.6) H.aufprall(k, b, [.35, 11.2, .05], 1.5, { ton: 0, stoss: 0, kram: 0, r: .4 });
     A(k, 'uwe', [2.7, 9.6, .05], { blick: 125, emo: [[0, 'surprised'], [b, 'shocked']], look: [-.3, -1], pitch: -.6, legs: [[0, 'stand'], [b, 'crouch'], [b + .9, 'stand']], arms: [[0, 'down'], [b + .03, 'overhead'], [b + 1.1, 'cheeks']] }); });
 
