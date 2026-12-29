@@ -2,7 +2,7 @@
 """Tonmischung ab Folge 11 (nur ElevenLabs-Klaenge aus audio/elevenlabs/klang11) -> build/<ep>/mix.wav (-14 LUFS)
   python3 engine/mix11.py <ep>          vorher: V2=1 node engine/cli.js events <ep>
 In den Szenen (k.t in Sekunden der Einstellung, Namen siehe klang11/klang.json):
-  k.sfx('klinke', t, vol, { dist: 4, pan: -.4, dumpf: .6, halbton: 1, dauer: 2, von: .3 })   dist = Meter zur Kamera (1.5 = nah), dumpf = hinter Wand/Tuer
+  k.sfx('klinke', t, vol, { dist: 4, pan: -.4, dumpf: .6, halbton: 1, dauer: 2, von: .3, ein: .5, aus: .5 })   ein/aus = Blenden in s (nur mit dauer), dist = Meter zur Kamera (1.5 = nah), dumpf = hinter Wand/Tuer
   k.sfx('raum',   t, vol, { was: 'r_wueste', dumpf: 0 })      Raumklang ab t bis zum naechsten 'raum' ('keine' = aus)
   k.sfx('hall',   t, 1,   { was: 'flur' })                    trocken | zimmer | flur | bad | halle | aussen, bis zum naechsten 'hall'
   k.sfx('stille', t, 1,   { dauer: 1.5 })                     Musik weg, Raumklang leiser
@@ -133,7 +133,7 @@ for v in ev:
     if v.get('halbton'): u = np.arange(0, len(x) - 1, 2 ** (v['halbton'] / 12)); x = np.stack([np.interp(u, np.arange(len(x)), x[:, j]) for j in (0, 1)], 1).astype(np.float32)
     a = max(0, int(v['t'] * SR)); d = v.get('dauer')
     if d is None and art == 'l': d = 2.
-    if d: m = int(d * SR); x = (schleife(x, m) if m > len(x) else x[:m]) * rampe(m, .04 if art == 'l' else 0, min(.35, d / 3))
+    if d: m = int(d * SR); x = (schleife(x, m) if m > len(x) else x[:m]) * rampe(m, v.get('ein', .04 if art == 'l' else 0), v.get('aus', min(.35, d / 3)))
     for s in st['stopp']:
         m = int(s['t'] * SR) - a
         if s.get('was') == n and 0 < m < len(x): x = x[:m] * rampe(m, 0, .08)

@@ -124,10 +124,20 @@ Bögen: `uebergabe/ep18/bogen/k01` bis `k12`, mit echter Tiefe gerechnet. `check
 **Nach den echten Stimmen:** `total` in `timeline.json` = Ende der letzten Zeile + 3,5 s, dort liegt die Umarmung am Schluss.
 **Bögen nie mit `--grob` beurteilen:** dort fehlt die Verdeckung (Fenster, Laster).
 
-Klänge, die es noch nicht gibt:
-- Zähler: `zaehler_tick zaehler_null zaehler_voll zahlen_rieseln`
-- Dinge: `ampel_klick brot_wurf fahrradklingel fenster_auf handschuh_klatsch joghurt_loeffel kragen laster_an laster_bremse laster_weg schuh_knarzt uhr_tickt uhr_zwoelf ente grillen orgel schnarcht`
-- Rufe ohne Worte: `ruft_mira` (Kind, 09) `ruft_braut` (Paar, 02)
-- Räume: `r_bach r_kirche r_krimi r_laden r_laster r_strasse`
+**Klänge:** alles aus `audio/elevenlabs/klang11` (Zuordnung steht in den Kapiteln). Einzelner Fußtritt über `H.tritt`: `stufe`, am Bach `schuh_gras`. Orgel notfalls aus `kapelle`. `engine/mix11.py` kennt neu `ein`/`aus` für Blenden (Laster).
+
+Noch zu kaufen, **erst nach dem Ja für die Aufnahme** (höchstens zehn):
+| Name | Länge | Beschreibung |
+|---|---|---|
+| `zaehler_null` | 0,8 s | Kleines Handgelenkgerät geht auf null: zwei tiefe, weiche Töne abwärts, dann ein trockenes Klack. Klein, traurig, kein Alarm, kein Computerspiel |
+| `zaehler_voll` | 0,9 s | Dasselbe Gerät füllt sich auf 1.000: schnelles, helles Rattern aufwärts wie eine Anzeigetafel, endet mit einem freundlichen Ping |
+| `zahlen_rieseln` | 1,6 s | Leuchtende Zahlen zerfallen zu Staub: feines, gläsernes Rieseln, wird leiser und verschwindet. Keine Melodie |
+| `fenster_auf` | 1,0 s | Altes Holzfenster wird von innen geöffnet: Griff klackt, Flügel löst sich, leises Knarren. Nah, nachts, ruhig |
+| `orgel` | 5 s | Kleine Dorforgel hält einen feierlichen Akkord in der Kirche, mit Nachhall, bricht am Ende etwas zu früh ab |
+| `ruft_mira` | 1,8 s | Mädchen, zehn, ruft draußen zweimal laut und ohne Worte „Heee!“, etwas entfernt, abends in einer Wohnstraße, nicht ängstlich |
+| `ruft_braut` | 1,8 s | Mann und Frau rufen in der Kirche gleichzeitig laut und fröhlich ein langes „Jaaa!“, viel Hall |
+| `r_bach` | 20 s, Schleife | Schmaler Bach fließt ruhig über Steine, nah, gleichmäßig, ohne Vögel und ohne Wind |
+| `r_kirche` | 15 s, Schleife | Stille, große Kirche: leiser Raumton, ganz selten ein Rascheln oder Husten weit hinten |
+| `r_krimi` | 15 s, Schleife | Fernsehkrimi aus dem Nebenzimmer, dumpf durch die Tür: spannende Musik und unverständliches Gemurmel, keine erkennbaren Wörter |
 
 Final rechnen: `python3 sets/<e18_bach|e18_strasse|e18_klein>.py --view <v> --fahrt <v>_<name,…> --final`, nur Fahrten, die ein Kapitel benutzt. Zuerst `e18_klein_l` ansehen (Lücken am Armaturenbrett).

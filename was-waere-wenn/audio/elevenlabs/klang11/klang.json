@@ -1146,5 +1146,83 @@
   "dateien": [
    "blitzschlag.mp3"
   ]
+ },
+ "frosch": {
+  "art": "k",
+  "dateien": [
+   "frosch.mp3"
+  ]
+ },
+ "ente": {
+  "art": "k",
+  "dateien": [
+   "ente.mp3"
+  ]
+ },
+ "hund_seufzt": {
+  "art": "k",
+  "dateien": [
+   "hund_seufzt.mp3"
+  ]
+ },
+ "zwiebel": {
+  "art": "k",
+  "dateien": [
+   "zwiebel.mp3"
+  ]
+ },
+ "tropfen_schirm": {
+  "art": "k",
+  "dateien": [
+   "tropfen_schirm.mp3"
+  ]
+ },
+ "tonne_hohl": {
+  "art": "k",
+  "dateien": [
+   "tonne_hohl.mp3"
+  ]
+ },
+ "gueterzug_vorbei": {
+  "art": "k",
+  "dateien": [
+   "gueterzug_vorbei.mp3"
+  ]
+ },
+ "gueterzug_innen": {
+  "art": "l",
+  "dateien": [
+   "gueterzug_innen.mp3"
+  ]
+ },
+ "stoppuhr_klick": {
+  "art": "k",
+  "dateien": [
+   "stoppuhr_klick.mp3"
+  ]
+ },
+ "fahrradklingel": {
+  "art": "k",
+  "dateien": [
+   "fahrradklingel.mp3"
+  ]
+ },
+ "loeffel_ruehren": {
+  "art": "k",
+  "dateien": [
+   "loeffel_ruehren.mp3"
+  ]
+ },
+ "ampel_ticken": {
+  "art": "k",
+  "dateien": [
+   "ampel_ticken.mp3"
+  ]
+ },
+ "auto_faehrt": {
+  "art": "k",
+  "dateien": [
+   "auto_faehrt.mp3"
+  ]
  }
 }
