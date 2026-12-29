@@ -1,0 +1,164 @@
+# Was wäre, wenn man dich nur SIEHT, solange du REDEST?
+# PROBST = Lehrerin | ANTON = bester Freund | VOSS = Frau Voss, Bennos Mutter | HVOSS = Herr Voss, Bennos Vater | BENNO = der Junge vom leeren Stuhl | POLIZIST, MANN = je ein Auftritt
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 zaehne
+N: Was wäre, wenn man dich nur sieht, solange du redest?
+N: Montag, sieben Uhr zehn. Du putzt dir die Zähne.
+DU: Ich putze oben. Immer noch oben. Jetzt unten. [p0.3]
+N: Dann musst du ausspülen. [p0.8]
+DU: Wieder da! [p0.4]
+N: So ist das bei euch. Wer redet, ist zu sehen. Wer still ist, ist weg. Samt Zahnbürste. [p0.4]
+N: Anfassen kann man ihn noch. Meistens aus Versehen. [p0.4]
+MAMA: Kind! Red mit vollem Mund! Ich find dich sonst nicht! [p0.4]
+N: Am Freitag verschwinden in eurer Turnhalle dreihundert Leute. Einer nach dem anderen. [p0.4]
+N: Zuletzt auch du. Dann ist die Halle leer. Fast leer. [p0.8]
+
+## 02 pantomime
+N: In eurer Stadt reden also alle, den ganzen Tag.
+POLIZIST: Links fährt, rechts wartet. Links fährt, rechts...
+N: Dann muss er mal Luft holen. [p0.8]
+N: Auf Hochzeitsfotos fehlt immer das Brautpaar. Das war der Kuss. [p0.5]
+N: Beim Niesen oder Lachen flackert man kurz. So haben sie den Einbrecher gekriegt. Er hatte Schluckauf. [p0.5]
+N: Und in der Fußgängerzone steht seit elf Jahren ein Pantomime. Das weiß bloß keiner. [p0.6]
+N: Nur Zuhören geht schlecht. Wer zuhört, ist weg. Also lässt man es. [p0.5]
+N: Der Rekord im Stillsein liegt bei neunzehn Minuten. Schlafen zählt nicht. Ein Angler. Da suchte ihn schon die Polizei. [p0.6]
+
+## 03 stuhl
+N: Im Bus fragt man lieber erst.
+ANTON: Ist hier noch frei? [p0.6]
+MANN: Nein. Sieht man doch. [p0.5]
+N: Das ist Anton, dein bester Freund. Er redet viel. Du redest mehr. Hunderttausend Wörter am Tag. Sicher ist sicher. [p0.3]
+DU: Pinguine haben Knie, und Käse heißt auf Spanisch Queso, und nachts lass ich das Radio an, sonst ist gar keiner da, und Anton, du hast Zahnpasta am Ohr!
+ANTON: Hm. [p0.6]
+N: Der Stuhl auf deiner anderen Seite ist leer. Da saß vor drei Jahren mal Benno. Genau einen Tag. Dann ist er zu seiner Tante gezogen. Sagen alle. [p0.4]
+N: Jetzt wohnt da ein Geist. [p0.4]
+N: Jeden Morgen ist dein Bleistift gespitzt. Der Stuhl ist warm. Und wenn Anton seine Tasche draufstellt, fällt sie runter. [p0.4]
+DU: Guten Morgen, Geist! [p0.5]
+N: Andere haben ein Meerschweinchen. [p0.6]
+N: Dann ruft Frau Probst die Namen auf. Wer da ist, sagt: Hier. Wer nichts sagt, fehlt. [p0.7]
+
+## 04 pfeffer
+N: Bennos Eltern wohnen neben euch. Vossens. Die sind ein bisschen komisch. [p0.3]
+N: Jeden Abend decken sie drei Teller.
+VOSS: Möchtest du noch Soße? [p0.7]
+N: Der dritte Stuhl ist leer. Er kriegt trotzdem Soße. [p0.5]
+N: Und Herr Voss streut auf alles Pfeffer. Auf Braten, auf Salat, auf Pudding. [p0.7]
+HVOSS: Gesundheit. [p0.6]
+N: Jeden Herbst kauft Frau Voss eine Kinderjacke. Immer eine Nummer größer. Die hängt in der Schule an Bennos altem Haken. [p0.4]
+MAMA: Frau Voss! Ihr Benno ist doch bei der Tante!
+VOSS: Nein, nein. Der sitzt hier. [p0.5]
+MAMA: Drei Jahre ohne ein Wort? Das hält doch keiner aus! [p0.5]
+N: Dann macht ihr die Gardine zu. [p0.8]
+
+## 05 ansage
+N: Am Freitag feiert die Schule. Einer soll auf die Bühne und alles ansagen, zwei Stunden lang.
+PROBST: Wer redet denn gern? [p0.3]
+N: Du redest da schon seit zwanzig Minuten. [p0.5]
+N: Zwei Stunden. Da vergisst dich keiner. [p0.4]
+N: Also übst du. Beim Essen, auf dem Klo, nachts im Bett.
+DU: Meine sehr geehrten Damen und Herren!
+PAPA: Wir sehen dich! [p0.5]
+N: Am Dienstag redest du siebzehn Stunden. [p0.4]
+N: Mittwoch, sieben Uhr zehn, vorm Spiegel.
+DU: Meine sehr geehrten Da... [p0.9]
+N: Im Spiegel ist das Badezimmer. Sonst nichts. [p0.9]
+
+## 06 kuchen
+N: Deine Stimme ist weg. Also bist du auch weg. [p0.4]
+N: Und das ist herrlich. [p0.4]
+N: Du gehst ins Kino. Ohne Karte. Zweimal. [p0.3]
+N: Du streckst dem Direktor die Zunge raus. Aus zehn Zentimetern. [p0.5]
+N: Im Lehrerzimmer ist kein Mensch. Aber auf dem Tisch steht Kuchen. Du nimmst dir ein Stück und setzt dich aufs Sofa. [p0.5]
+PROBST: Besetzt. [p0.8]
+N: Das Zimmer ist voll. Elf Lehrer. Endlich redet mal keiner. [p0.7]
+
+## 07 teller
+N: Im Bus setzt sich ein Mann auf dich. Mit Rucksack. Acht Haltestellen. [p0.5]
+N: Zu Hause denken sie, du übst bei Anton. Mama deckt zwei Teller. [p0.6]
+N: Du klopfst auf den Tisch.
+MAMA: Herein! [p0.7]
+N: Du könntest sie einfach anfassen. Aber du willst wissen, ob sie es merkt. [p0.8]
+N: Nebenan decken sie drei. [p1.0]
+N: Donnerstag. Frau Probst ruft deinen Namen auf. Du meldest dich mit beiden Armen. [p0.4]
+PROBST: Fehlt. [p0.7]
+N: In der großen Pause fragt jemand Anton nach dir. Du stehst direkt daneben. [p0.3]
+ANTON: Keine Ahnung. Ist doch mal schön ruhig. [p0.6]
+ANTON: Redet den ganzen Tag. Und nie ist was drin. [p1.1]
+
+## 08 hand
+N: Du setzt dich auf die Bank am Zaun. Der Hof ist voll. Alle reden. Alle sind da. [p0.6]
+N: Hunderttausend Wörter am Tag. Und keinem fehlt eins. [p1.0]
+N: Du weinst. Das hört man auch nicht. [p1.0]
+N: Dann nimmt jemand deine Hand. [p1.6]
+N: Du guckst hin. Da ist keiner. [p0.7]
+N: Die Hand ist warm. Und voller Kreide. Sie bleibt, bis es klingelt. [p1.1]
+
+## 09 kreide
+N: Nachmittags ist der Hof leer. Auf dem Boden malt sich ein Strich, ganz von allein. [p0.4]
+N: Da steht: Benno. [p1.0]
+N: Er hat gar keine Tante. [p0.6]
+N: Du schreibst darunter: Warum sagst du denn nichts? [p0.6]
+N: Er schreibt: Erster Schultag, jeder soll seinen Namen sagen. Ich stottere. Und wer stottert, der flackert. Da, weg, da, weg. Alle haben gelacht. [p0.7]
+N: Du schreibst: Ich auch? [p1.1]
+N: Nein. Du hast meinen Namen für mich gesagt. Damit es schneller geht. [p1.0]
+N: Du fandest das damals nett. [p1.0]
+N: Er schreibt: Ich brauch eben länger. So lange ist nie einer still. Irgendwann lässt man es. [p0.9]
+N: Du schreibst: Und der ganze Pfeffer? [p0.6]
+N: Da muss ich niesen. Dann sehen sie mich kurz. [p0.9]
+N: Du schreibst: Und wenn du nicht musst? [p0.6]
+N: Dann tu ich so. [p1.2]
+N: Dann schreibt er noch was. Ganz klein, neben deinen Schuh. [p0.4]
+N: Hast du nachts immer noch das Radio an? [p1.4]
+
+## 10 kalt
+N: Freitag, sieben Uhr zehn.
+DU: Meine sehr geehrten Damen... Ich bin wieder da! [p0.3]
+N: Du redest im Bad, im Bus und in der Klasse einfach weiter.
+DU: Das ist gar kein Geist! Das ist Benno! Der ist nie weggezogen! Der stottert bloß! [p0.6]
+PROBST: Benno? Sag doch mal was!
+ANTON: Ja, sag was! [p0.3]
+N: Die ganze Klasse redet auf den leeren Stuhl ein. Alle gleichzeitig. [p0.5]
+N: Der Stuhl rutscht zurück. Schritte. Die Tür geht auf. Und wieder zu. Am Haken fehlt die Jacke. [p1.0]
+N: Du hast schon wieder für ihn geredet. [p0.9]
+N: Du legst die Hand auf den Stuhl. Er wird kalt. [p1.0]
+N: Nachmittags klingelst du nebenan.
+DU: Ist Benno da? [p1.0]
+N: Das hat Frau Voss seit drei Jahren keiner mehr gefragt. [p0.8]
+N: Drei Teller, ein leerer Stuhl. Jetzt redest du auch mit ihm. [p0.4]
+DU: Heute um sechs. Ich sag nichts über dich. Ich halt den Mund. [p1.1]
+HVOSS: Das war kein Nein. [p0.8]
+
+## 11 halle
+N: Sechs Uhr. Dreihundert Leute. Und alle reden, damit man sie sieht. [p0.3]
+DU: Meine sehr geehrten Damen und Herren! [p0.5]
+N: In der ersten Reihe sitzen Vossens. Zwischen ihnen ist ein Stuhl frei. [p0.6]
+DU: Könnt ihr mal alle still sein? [p0.5]
+PROBST: Dann sind wir doch weg!
+DU: Nur kurz. [p0.7]
+N: Ausgerechnet Anton hört zu. Er macht den Mund zu. [p0.6]
+N: Mama sucht Anton und vergisst zu reden. Papa sucht Mama. Dann die dritte Reihe, die zehnte, die letzte. [p0.7]
+DU: Danke. Sie auch. Danke. [p0.5]
+N: Jetzt redest nur noch du. [p0.6]
+N: Du hast noch nie freiwillig aufgehört. [p1.0]
+N: Du hörst auf. [p1.8]
+N: Eine leere Turnhalle. Dreihundert Leute atmen. [p1.8]
+N: Ganz vorne flackert etwas. [p0.6]
+BENNO: B... [p1.3]
+BENNO: B... B... [p1.3]
+N: Du weißt, wie es weitergeht. Du sagst es nicht. [p1.4]
+BENNO: Be... Benno. [p1.0]
+BENNO: H... hier. [p1.5]
+N: Dann klatscht eine leere Turnhalle. [p1.4]
+VOSS: Die Jacke passt. [p0.9]
+N: Herr Voss will auch was sagen. Es kommt nichts raus. Er flackert nur. [p1.4]
+
+## 12 schaukel
+N: Montag. Frau Probst ruft die Namen auf. Nach jedem wartet sie jetzt ein bisschen. [p0.4]
+N: Es haben sich noch zwei gefunden. [p0.6]
+N: Der Pantomime hat zum ersten Mal einen Euro im Hut. Zur Sicherheit. [p0.6]
+N: Vossens essen Pudding ohne Pfeffer. Und Mama deckt drei Teller, auch wenn es still ist. [p0.6]
+N: Nachts machst du das Radio aus. [p0.9]
+N: Auf dem Spielplatz schwingen zwei leere Schaukeln. Genau im gleichen Takt. [p1.4]
+ANTON: Ist hier noch frei? [p0.9]
+BENNO: B... besetzt. [p1.5]
