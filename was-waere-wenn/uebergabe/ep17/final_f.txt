@@ -1,0 +1,20 @@
+# Teil F, Kapitel 01 bis 06: Fahrten fuer den Endlauf (in was-waere-wenn ausfuehren)
+python3 sets/e17_zimmer.py --view t --fahrt t_gesichtov,t_wecker,t_wuehlt --final
+python3 sets/e17_garten.py --view g --fahrt g_f_sturm,g_f_pommes,g_f_duoben,g_f_laken,g_f_himmel,g_f_igel,g_f_ponah,g_f_trotzdem,g_f_steig,g_f_wolke,g_f_blank --final
+python3 sets/e17_stadt.py --view g --fahrt g_tot --final
+python3 sets/e17_freibad.py --view v --fahrt v_oben,v_tafel,v_sommer,v_wieland,v_streit,v_lachen --final
+python3 sets/e14_haus.py --view s --fahrt s_e17_enten,s_e17_gehweg,s_e17_papa --final
+python3 sets/e17_garten.py --view t --fahrt t_f_bettel,t_f_schuld,t_f_klopf,t_f_super,t_f_zaunrede,t_f_fensterdu --final
+python3 sets/e17_kueche.py --view g --fahrt g_tisch,g_blank,g_du,g_karte,g_koerb,g_mama,g_zaun,g_mamanah,g_dunah,g_vorlesen,g_karten --final
+python3 sets/e14_klasse.py --view a --fahrt e17_du,e17_nebel --final
+python3 sets/sportplatz.py --view a --fahrt e17_elfer,e17_schiri --final
+python3 sets/e17_ort.py --view a --fahrt a_seite,a_mann --final
+python3 sets/e17_tuer.py --view a --fahrt a_ueber,a_bauer,a_du,a_glas --final
+python3 sets/e17_foto.py --view a --fahrt a_reihe --final
+python3 sets/e17_tuer.py --view b --fahrt b_brief --final
+python3 sets/e11_zahnarzt.py --view a --fahrt a_e17_kniet --final
+python3 sets/e17_kino.py --view a --fahrt a_leinwand,a_saal --final
+python3 sets/e17_garten.py --view m --fahrt m_f_haus --final
+python3 sets/e17_tuer.py --view d --fahrt d_gurke --final
+python3 sets/e17_freibad.py --view k --fahrt k_tafel,k_becken --final
+python3 sets/e17_zimmer.py --view n --fahrt n_bett,n_bettnah,n_licht --final

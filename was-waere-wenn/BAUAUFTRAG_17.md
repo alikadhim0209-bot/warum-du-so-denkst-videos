@@ -7,6 +7,7 @@ Titel für Meldungen: „Was wäre, wenn deine LAUNE das WETTER macht?“ (Ali.c
 ## Zwei Runden
 **Runde 1, jetzt: Entwurf.** Die Stimmen in `timeline.json` sind Platzhalter. Darum gilt der Abschnitt „Entwurfsrunde“ aus `BAUAUFTRAG.md`: kein `--final`, Kapitelvideo mit `--crf 28`, alles an Zeile und Wort gehängt, 25 Prozent Reserve in jeder Fahrt, **Dehnprobe** je Kapitel (12 Prozent länger, 8 Prozent kürzer), Fahrtenbefehle in `uebergabe/ep17/final_<teil>.txt`. **Entwürfe nicht ins Repository**, nur Code und je Kapitel ein kleiner Bogen (JPG unter 400 KB): Das Repository ist fast voll.
 **Fertig bis 2. Januar abends.** Wird es knapp, früh melden statt schludern. Danach Turn beenden, die Leitung meldet sich mit den echten Stimmen.
+**Entwurf mit 30 Bildern immer mit `LEBEN=1`:** `V2=1 LEBEN=1 BILDRATE=30 node engine/render.js <folge> --ch <kapitel> --crf 28 --audio /ohne-ton.wav --out <datei>`. Ohne `LEBEN=1` lässt der Motor bei 30 Bildern Tränen, Finger, Griffe und den Mund je Laut weg; Standbilder und der Endlauf mit 60 zeigen sie.
 **Runde 2:** echte Zeiten einsetzen, nachsetzen, Endrechnung mit 60 Bildern je Sekunde.
 
 ## Reihenfolge
