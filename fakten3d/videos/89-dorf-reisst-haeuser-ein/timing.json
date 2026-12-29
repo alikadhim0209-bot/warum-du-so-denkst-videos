@@ -1,0 +1,666 @@
+{
+ "vorlaeufig": true,
+ "dauer": 74.608,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Mitternacht!",
+   "start": 0.12,
+   "ende": 0.712,
+   "woerter": [
+    {
+     "w": "Mitternacht!",
+     "start": 0.12,
+     "ende": 0.712
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "Lucia reißt ihr eigenes Dach ein!",
+   "start": 0.962,
+   "ende": 3.026,
+   "woerter": [
+    {
+     "w": "Lucia",
+     "start": 0.962,
+     "ende": 1.302
+    },
+    {
+     "w": "reißt",
+     "start": 1.332,
+     "ende": 1.672
+    },
+    {
+     "w": "ihr",
+     "start": 1.702,
+     "ende": 1.958
+    },
+    {
+     "w": "eigenes",
+     "start": 1.988,
+     "ende": 2.412
+    },
+    {
+     "w": "Dach",
+     "start": 2.442,
+     "ende": 2.74
+    },
+    {
+     "w": "ein!",
+     "start": 2.77,
+     "ende": 3.026
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Und jubelt!",
+   "start": 3.676,
+   "ende": 4.344,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 3.676,
+     "ende": 3.932
+    },
+    {
+     "w": "jubelt!",
+     "start": 3.962,
+     "ende": 4.344
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "„Ist die verrückt?“, fragt Nino.",
+   "start": 5.294,
+   "ende": 7.03,
+   "woerter": [
+    {
+     "w": "„Ist",
+     "start": 5.294,
+     "ende": 5.55
+    },
+    {
+     "w": "die",
+     "start": 5.58,
+     "ende": 5.836
+    },
+    {
+     "w": "verrückt?“,",
+     "start": 5.866,
+     "ende": 6.332
+    },
+    {
+     "w": "fragt",
+     "start": 6.362,
+     "ende": 6.702
+    },
+    {
+     "w": "Nino.",
+     "start": 6.732,
+     "ende": 7.03
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "Rums!",
+   "start": 7.98,
+   "ende": 8.278,
+   "woerter": [
+    {
+     "w": "Rums!",
+     "start": 7.98,
+     "ende": 8.278
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "Nebenan auch!",
+   "start": 8.528,
+   "ende": 9.28,
+   "woerter": [
+    {
+     "w": "Nebenan",
+     "start": 8.528,
+     "ende": 8.952
+    },
+    {
+     "w": "auch!",
+     "start": 8.982,
+     "ende": 9.28
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "Das ganze Dorf!",
+   "start": 10.63,
+   "ende": 11.584,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 10.63,
+     "ende": 10.886
+    },
+    {
+     "w": "ganze",
+     "start": 10.916,
+     "ende": 11.256
+    },
+    {
+     "w": "Dorf!",
+     "start": 11.286,
+     "ende": 11.584
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "„Befehl vom Grafen!",
+   "start": 13.334,
+   "ende": 14.414,
+   "woerter": [
+    {
+     "w": "„Befehl",
+     "start": 13.334,
+     "ende": 13.716
+    },
+    {
+     "w": "vom",
+     "start": 13.746,
+     "ende": 14.002
+    },
+    {
+     "w": "Grafen!",
+     "start": 14.032,
+     "ende": 14.414
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Bis Sonnenaufgang muss alles weg!“ „Warum?“ „Frag nicht.",
+   "start": 14.664,
+   "ende": 18.718,
+   "woerter": [
+    {
+     "w": "Bis",
+     "start": 14.664,
+     "ende": 14.92
+    },
+    {
+     "w": "Sonnenaufgang",
+     "start": 14.95,
+     "ende": 15.626
+    },
+    {
+     "w": "muss",
+     "start": 15.656,
+     "ende": 15.954
+    },
+    {
+     "w": "alles",
+     "start": 15.984,
+     "ende": 16.324
+    },
+    {
+     "w": "weg!“",
+     "start": 16.354,
+     "ende": 16.61
+    },
+    {
+     "w": "„Warum?“",
+     "start": 17.46,
+     "ende": 17.8
+    },
+    {
+     "w": "„Frag",
+     "start": 18.05,
+     "ende": 18.348
+    },
+    {
+     "w": "nicht.",
+     "start": 18.378,
+     "ende": 18.718
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Zieh!“ Nur ein Haus fällt nicht.",
+   "start": 18.968,
+   "ende": 24.526,
+   "woerter": [
+    {
+     "w": "Zieh!“",
+     "start": 18.968,
+     "ende": 19.266
+    },
+    {
+     "w": "Nur",
+     "start": 22.916,
+     "ende": 23.172
+    },
+    {
+     "w": "ein",
+     "start": 23.202,
+     "ende": 23.458
+    },
+    {
+     "w": "Haus",
+     "start": 23.488,
+     "ende": 23.786
+    },
+    {
+     "w": "fällt",
+     "start": 23.816,
+     "ende": 24.156
+    },
+    {
+     "w": "nicht.",
+     "start": 24.186,
+     "ende": 24.526
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Das von Nino!",
+   "start": 24.776,
+   "ende": 25.646,
+   "woerter": [
+    {
+     "w": "Das",
+     "start": 24.776,
+     "ende": 25.032
+    },
+    {
+     "w": "von",
+     "start": 25.062,
+     "ende": 25.318
+    },
+    {
+     "w": "Nino!",
+     "start": 25.348,
+     "ende": 25.646
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "Er hat heimlich mit Mörtel geklebt.",
+   "start": 26.696,
+   "ende": 28.844,
+   "woerter": [
+    {
+     "w": "Er",
+     "start": 26.696,
+     "ende": 26.91
+    },
+    {
+     "w": "hat",
+     "start": 26.94,
+     "ende": 27.196
+    },
+    {
+     "w": "heimlich",
+     "start": 27.226,
+     "ende": 27.692
+    },
+    {
+     "w": "mit",
+     "start": 27.722,
+     "ende": 27.978
+    },
+    {
+     "w": "Mörtel",
+     "start": 28.008,
+     "ende": 28.39
+    },
+    {
+     "w": "geklebt.",
+     "start": 28.42,
+     "ende": 28.844
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Da kommen Reiter des Königs!",
+   "start": 30.294,
+   "ende": 32.03,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 30.294,
+     "ende": 30.508
+    },
+    {
+     "w": "kommen",
+     "start": 30.538,
+     "ende": 30.92
+    },
+    {
+     "w": "Reiter",
+     "start": 30.95,
+     "ende": 31.332
+    },
+    {
+     "w": "des",
+     "start": 31.362,
+     "ende": 31.618
+    },
+    {
+     "w": "Königs!",
+     "start": 31.648,
+     "ende": 32.03
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Dann verstecken wir es!“ „Wo ist das Dorf?“ „Welches Dorf?“ Der Anführer lehnt sich an.",
+   "start": 36.18,
+   "ende": 49.298,
+   "woerter": [
+    {
+     "w": "„Dann",
+     "start": 36.18,
+     "ende": 36.478
+    },
+    {
+     "w": "verstecken",
+     "start": 36.508,
+     "ende": 37.058
+    },
+    {
+     "w": "wir",
+     "start": 37.088,
+     "ende": 37.344
+    },
+    {
+     "w": "es!“",
+     "start": 37.374,
+     "ende": 37.588
+    },
+    {
+     "w": "„Wo",
+     "start": 43.638,
+     "ende": 43.852
+    },
+    {
+     "w": "ist",
+     "start": 43.882,
+     "ende": 44.138
+    },
+    {
+     "w": "das",
+     "start": 44.168,
+     "ende": 44.424
+    },
+    {
+     "w": "Dorf?“",
+     "start": 44.454,
+     "ende": 44.752
+    },
+    {
+     "w": "„Welches",
+     "start": 45.002,
+     "ende": 45.426
+    },
+    {
+     "w": "Dorf?“",
+     "start": 45.456,
+     "ende": 45.754
+    },
+    {
+     "w": "Der",
+     "start": 47.604,
+     "ende": 47.86
+    },
+    {
+     "w": "Anführer",
+     "start": 47.89,
+     "ende": 48.356
+    },
+    {
+     "w": "lehnt",
+     "start": 48.386,
+     "ende": 48.726
+    },
+    {
+     "w": "sich",
+     "start": 48.756,
+     "ende": 49.054
+    },
+    {
+     "w": "an.",
+     "start": 49.084,
+     "ende": 49.298
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "Ausgerechnet an Ninos Haus!",
+   "start": 49.548,
+   "ende": 51.124,
+   "woerter": [
+    {
+     "w": "Ausgerechnet",
+     "start": 49.548,
+     "ende": 50.182
+    },
+    {
+     "w": "an",
+     "start": 50.212,
+     "ende": 50.426
+    },
+    {
+     "w": "Ninos",
+     "start": 50.456,
+     "ende": 50.796
+    },
+    {
+     "w": "Haus!",
+     "start": 50.826,
+     "ende": 51.124
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "So erzählt man es in Süditalien:",
+   "start": 60.374,
+   "ende": 62.396,
+   "woerter": [
+    {
+     "w": "So",
+     "start": 60.374,
+     "ende": 60.588
+    },
+    {
+     "w": "erzählt",
+     "start": 60.618,
+     "ende": 61.042
+    },
+    {
+     "w": "man",
+     "start": 61.072,
+     "ende": 61.328
+    },
+    {
+     "w": "es",
+     "start": 61.358,
+     "ende": 61.572
+    },
+    {
+     "w": "in",
+     "start": 61.602,
+     "ende": 61.816
+    },
+    {
+     "w": "Süditalien:",
+     "start": 61.846,
+     "ende": 62.396
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "Für jedes neue Dorf wollte der König Steuern.",
+   "start": 62.646,
+   "ende": 65.45,
+   "woerter": [
+    {
+     "w": "Für",
+     "start": 62.646,
+     "ende": 62.902
+    },
+    {
+     "w": "jedes",
+     "start": 62.932,
+     "ende": 63.272
+    },
+    {
+     "w": "neue",
+     "start": 63.302,
+     "ende": 63.6
+    },
+    {
+     "w": "Dorf",
+     "start": 63.63,
+     "ende": 63.928
+    },
+    {
+     "w": "wollte",
+     "start": 63.958,
+     "ende": 64.34
+    },
+    {
+     "w": "der",
+     "start": 64.37,
+     "ende": 64.626
+    },
+    {
+     "w": "König",
+     "start": 64.656,
+     "ende": 64.996
+    },
+    {
+     "w": "Steuern.",
+     "start": 65.026,
+     "ende": 65.45
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "text": "Der Graf wollte nicht zahlen.",
+   "start": 66.5,
+   "ende": 68.278,
+   "woerter": [
+    {
+     "w": "Der",
+     "start": 66.5,
+     "ende": 66.756
+    },
+    {
+     "w": "Graf",
+     "start": 66.786,
+     "ende": 67.084
+    },
+    {
+     "w": "wollte",
+     "start": 67.114,
+     "ende": 67.496
+    },
+    {
+     "w": "nicht",
+     "start": 67.526,
+     "ende": 67.866
+    },
+    {
+     "w": "zahlen.",
+     "start": 67.896,
+     "ende": 68.278
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "text": "Kein Dorf, keine Steuern!",
+   "start": 68.528,
+   "ende": 69.978,
+   "woerter": [
+    {
+     "w": "Kein",
+     "start": 68.528,
+     "ende": 68.826
+    },
+    {
+     "w": "Dorf,",
+     "start": 68.856,
+     "ende": 69.154
+    },
+    {
+     "w": "keine",
+     "start": 69.184,
+     "ende": 69.524
+    },
+    {
+     "w": "Steuern!",
+     "start": 69.554,
+     "ende": 69.978
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "text": "„Diesmal ohne Mörtel, Nino!“ „Alles wieder weg!“",
+   "start": 70.528,
+   "ende": 73.708,
+   "woerter": [
+    {
+     "w": "„Diesmal",
+     "start": 70.528,
+     "ende": 70.952
+    },
+    {
+     "w": "ohne",
+     "start": 70.982,
+     "ende": 71.28
+    },
+    {
+     "w": "Mörtel,",
+     "start": 71.31,
+     "ende": 71.692
+    },
+    {
+     "w": "Nino!“",
+     "start": 71.722,
+     "ende": 72.02
+    },
+    {
+     "w": "„Alles",
+     "start": 72.67,
+     "ende": 73.01
+    },
+    {
+     "w": "wieder",
+     "start": 73.04,
+     "ende": 73.422
+    },
+    {
+     "w": "weg!“",
+     "start": 73.452,
+     "ende": 73.708
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,637 @@
+{
+ "vorlaeufig": true,
+ "dauer": 72.938,
+ "saetze": [
+  {
+   "nr": 0,
+   "text": "Die dritte Orange rollt von Opas neuem Regal.",
+   "start": 0.12,
+   "ende": 2.924,
+   "woerter": [
+    {
+     "w": "Die",
+     "start": 0.12,
+     "ende": 0.376
+    },
+    {
+     "w": "dritte",
+     "start": 0.406,
+     "ende": 0.788
+    },
+    {
+     "w": "Orange",
+     "start": 0.818,
+     "ende": 1.2
+    },
+    {
+     "w": "rollt",
+     "start": 1.23,
+     "ende": 1.57
+    },
+    {
+     "w": "von",
+     "start": 1.6,
+     "ende": 1.856
+    },
+    {
+     "w": "Opas",
+     "start": 1.886,
+     "ende": 2.184
+    },
+    {
+     "w": "neuem",
+     "start": 2.214,
+     "ende": 2.554
+    },
+    {
+     "w": "Regal.",
+     "start": 2.584,
+     "ende": 2.924
+    }
+   ]
+  },
+  {
+   "nr": 1,
+   "text": "„Und?",
+   "start": 3.474,
+   "ende": 3.73,
+   "woerter": [
+    {
+     "w": "„Und?",
+     "start": 3.474,
+     "ende": 3.73
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "text": "Hängt es gerade?“ „Kerzengerade!“, sagen alle.",
+   "start": 3.98,
+   "ende": 6.958,
+   "woerter": [
+    {
+     "w": "Hängt",
+     "start": 3.98,
+     "ende": 4.32
+    },
+    {
+     "w": "es",
+     "start": 4.35,
+     "ende": 4.564
+    },
+    {
+     "w": "gerade?“",
+     "start": 4.594,
+     "ende": 4.976
+    },
+    {
+     "w": "„Kerzengerade!“,",
+     "start": 5.626,
+     "ende": 6.26
+    },
+    {
+     "w": "sagen",
+     "start": 6.29,
+     "ende": 6.63
+    },
+    {
+     "w": "alle.",
+     "start": 6.66,
+     "ende": 6.958
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "text": "Sieht das denn keiner?",
+   "start": 10.308,
+   "ende": 11.674,
+   "woerter": [
+    {
+     "w": "Sieht",
+     "start": 10.308,
+     "ende": 10.648
+    },
+    {
+     "w": "das",
+     "start": 10.678,
+     "ende": 10.934
+    },
+    {
+     "w": "denn",
+     "start": 10.964,
+     "ende": 11.262
+    },
+    {
+     "w": "keiner?",
+     "start": 11.292,
+     "ende": 11.674
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "text": "„Dann bekommt jeder so eins!“ Emre holt Luft … und nickt.",
+   "start": 15.424,
+   "ende": 21.28,
+   "woerter": [
+    {
+     "w": "„Dann",
+     "start": 15.424,
+     "ende": 15.722
+    },
+    {
+     "w": "bekommt",
+     "start": 15.752,
+     "ende": 16.176
+    },
+    {
+     "w": "jeder",
+     "start": 16.206,
+     "ende": 16.546
+    },
+    {
+     "w": "so",
+     "start": 16.576,
+     "ende": 16.79
+    },
+    {
+     "w": "eins!“",
+     "start": 16.82,
+     "ende": 17.118
+    },
+    {
+     "w": "Emre",
+     "start": 18.268,
+     "ende": 18.566
+    },
+    {
+     "w": "holt",
+     "start": 18.596,
+     "ende": 18.894
+    },
+    {
+     "w": "Luft",
+     "start": 18.924,
+     "ende": 19.222
+    },
+    {
+     "w": "…",
+     "start": 19.252,
+     "ende": 19.424
+    },
+    {
+     "w": "und",
+     "start": 20.654,
+     "ende": 20.91
+    },
+    {
+     "w": "nickt.",
+     "start": 20.94,
+     "ende": 21.28
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "text": "„Und dir, Emre, baue ich ein Hochbett!“ Was muss passieren, damit er es sagt?",
+   "start": 23.03,
+   "ende": 31.454,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 23.03,
+     "ende": 23.286
+    },
+    {
+     "w": "dir,",
+     "start": 23.316,
+     "ende": 23.572
+    },
+    {
+     "w": "Emre,",
+     "start": 23.602,
+     "ende": 23.9
+    },
+    {
+     "w": "baue",
+     "start": 23.93,
+     "ende": 24.228
+    },
+    {
+     "w": "ich",
+     "start": 24.258,
+     "ende": 24.514
+    },
+    {
+     "w": "ein",
+     "start": 24.544,
+     "ende": 24.8
+    },
+    {
+     "w": "Hochbett!“",
+     "start": 24.83,
+     "ende": 25.296
+    },
+    {
+     "w": "Was",
+     "start": 29.146,
+     "ende": 29.402
+    },
+    {
+     "w": "muss",
+     "start": 29.432,
+     "ende": 29.73
+    },
+    {
+     "w": "passieren,",
+     "start": 29.76,
+     "ende": 30.268
+    },
+    {
+     "w": "damit",
+     "start": 30.298,
+     "ende": 30.638
+    },
+    {
+     "w": "er",
+     "start": 30.668,
+     "ende": 30.882
+    },
+    {
+     "w": "es",
+     "start": 30.912,
+     "ende": 31.126
+    },
+    {
+     "w": "sagt?",
+     "start": 31.156,
+     "ende": 31.454
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "text": "In einem alten Versuch verglichen Leute Linien.",
+   "start": 32.704,
+   "ende": 35.474,
+   "woerter": [
+    {
+     "w": "In",
+     "start": 32.704,
+     "ende": 32.918
+    },
+    {
+     "w": "einem",
+     "start": 32.948,
+     "ende": 33.288
+    },
+    {
+     "w": "alten",
+     "start": 33.318,
+     "ende": 33.658
+    },
+    {
+     "w": "Versuch",
+     "start": 33.688,
+     "ende": 34.112
+    },
+    {
+     "w": "verglichen",
+     "start": 34.142,
+     "ende": 34.692
+    },
+    {
+     "w": "Leute",
+     "start": 34.722,
+     "ende": 35.062
+    },
+    {
+     "w": "Linien.",
+     "start": 35.092,
+     "ende": 35.474
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "text": "Sagten alle etwas Falsches, machten viele mit.",
+   "start": 36.024,
+   "ende": 38.71,
+   "woerter": [
+    {
+     "w": "Sagten",
+     "start": 36.024,
+     "ende": 36.406
+    },
+    {
+     "w": "alle",
+     "start": 36.436,
+     "ende": 36.734
+    },
+    {
+     "w": "etwas",
+     "start": 36.764,
+     "ende": 37.104
+    },
+    {
+     "w": "Falsches,",
+     "start": 37.134,
+     "ende": 37.6
+    },
+    {
+     "w": "machten",
+     "start": 37.63,
+     "ende": 38.054
+    },
+    {
+     "w": "viele",
+     "start": 38.084,
+     "ende": 38.424
+    },
+    {
+     "w": "mit.",
+     "start": 38.454,
+     "ende": 38.71
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "text": "Und Emre?",
+   "start": 40.56,
+   "ende": 41.144,
+   "woerter": [
+    {
+     "w": "Und",
+     "start": 40.56,
+     "ende": 40.816
+    },
+    {
+     "w": "Emre?",
+     "start": 40.846,
+     "ende": 41.144
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "text": "Es klingelt.",
+   "start": 42.394,
+   "ende": 43.104,
+   "woerter": [
+    {
+     "w": "Es",
+     "start": 42.394,
+     "ende": 42.608
+    },
+    {
+     "w": "klingelt.",
+     "start": 42.638,
+     "ende": 43.104
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "text": "Tante Gitti!",
+   "start": 43.354,
+   "ende": 44.064,
+   "woerter": [
+    {
+     "w": "Tante",
+     "start": 43.354,
+     "ende": 43.694
+    },
+    {
+     "w": "Gitti!",
+     "start": 43.724,
+     "ende": 44.064
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "text": "„Hängt … nach links!“ Noch falscher!",
+   "start": 50.514,
+   "ende": 54.598,
+   "woerter": [
+    {
+     "w": "„Hängt",
+     "start": 50.514,
+     "ende": 50.854
+    },
+    {
+     "w": "…",
+     "start": 50.884,
+     "ende": 51.056
+    },
+    {
+     "w": "nach",
+     "start": 51.086,
+     "ende": 51.384
+    },
+    {
+     "w": "links!“",
+     "start": 51.414,
+     "ende": 51.754
+    },
+    {
+     "w": "Noch",
+     "start": 53.804,
+     "ende": 54.102
+    },
+    {
+     "w": "falscher!",
+     "start": 54.132,
+     "ende": 54.598
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "text": "Da platzt Emre:",
+   "start": 55.648,
+   "ende": 56.602,
+   "woerter": [
+    {
+     "w": "Da",
+     "start": 55.648,
+     "ende": 55.862
+    },
+    {
+     "w": "platzt",
+     "start": 55.892,
+     "ende": 56.274
+    },
+    {
+     "w": "Emre:",
+     "start": 56.304,
+     "ende": 56.602
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "text": "„Nach RECHTS!“ Alle:",
+   "start": 56.852,
+   "ende": 59.31,
+   "woerter": [
+    {
+     "w": "„Nach",
+     "start": 56.852,
+     "ende": 57.15
+    },
+    {
+     "w": "RECHTS!“",
+     "start": 57.18,
+     "ende": 57.562
+    },
+    {
+     "w": "Alle:",
+     "start": 59.012,
+     "ende": 59.31
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "text": "„Total schief!“ Im Versuch half oft einer, der anders redete.",
+   "start": 59.56,
+   "ende": 65.524,
+   "woerter": [
+    {
+     "w": "„Total",
+     "start": 59.56,
+     "ende": 59.9
+    },
+    {
+     "w": "schief!“",
+     "start": 59.93,
+     "ende": 60.312
+    },
+    {
+     "w": "Im",
+     "start": 62.762,
+     "ende": 62.976
+    },
+    {
+     "w": "Versuch",
+     "start": 63.006,
+     "ende": 63.43
+    },
+    {
+     "w": "half",
+     "start": 63.46,
+     "ende": 63.758
+    },
+    {
+     "w": "oft",
+     "start": 63.788,
+     "ende": 64.044
+    },
+    {
+     "w": "einer,",
+     "start": 64.074,
+     "ende": 64.414
+    },
+    {
+     "w": "der",
+     "start": 64.444,
+     "ende": 64.7
+    },
+    {
+     "w": "anders",
+     "start": 64.73,
+     "ende": 65.112
+    },
+    {
+     "w": "redete.",
+     "start": 65.142,
+     "ende": 65.524
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "text": "Sogar, wenn er noch falscher lag!",
+   "start": 66.074,
+   "ende": 68.096,
+   "woerter": [
+    {
+     "w": "Sogar,",
+     "start": 66.074,
+     "ende": 66.414
+    },
+    {
+     "w": "wenn",
+     "start": 66.444,
+     "ende": 66.742
+    },
+    {
+     "w": "er",
+     "start": 66.772,
+     "ende": 66.986
+    },
+    {
+     "w": "noch",
+     "start": 67.016,
+     "ende": 67.314
+    },
+    {
+     "w": "falscher",
+     "start": 67.344,
+     "ende": 67.81
+    },
+    {
+     "w": "lag!",
+     "start": 67.84,
+     "ende": 68.096
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "text": "„Und ich dachte, ich brauch eine Brille!“",
+   "start": 69.246,
+   "ende": 71.638,
+   "woerter": [
+    {
+     "w": "„Und",
+     "start": 69.246,
+     "ende": 69.502
+    },
+    {
+     "w": "ich",
+     "start": 69.532,
+     "ende": 69.788
+    },
+    {
+     "w": "dachte,",
+     "start": 69.818,
+     "ende": 70.2
+    },
+    {
+     "w": "ich",
+     "start": 70.23,
+     "ende": 70.486
+    },
+    {
+     "w": "brauch",
+     "start": 70.516,
+     "ende": 70.898
+    },
+    {
+     "w": "eine",
+     "start": 70.928,
+     "ende": 71.226
+    },
+    {
+     "w": "Brille!“",
+     "start": 71.256,
+     "ende": 71.638
+    }
+   ]
+  }
+ ]
+}
