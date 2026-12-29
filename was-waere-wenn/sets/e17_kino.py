@@ -60,7 +60,7 @@ def vorhang17():
 
 def leer():
     """Weisse Leinwand, gleichmaessig hell ohne fremdes Licht."""
-    k = K('leinwand'); k.b.inputs['Base Color'].default_value = (0, 0, 0, 1); k.b.inputs['Specular IOR Level'].default_value = 0; k.b.inputs['Emission Color'].default_value = rgb('#f2f1ec'); k.b.inputs['Emission Strength'].default_value = .8; return k.m
+    k = K('leinwand'); k.b.inputs['Base Color'].default_value = (0, 0, 0, 1); k.b.inputs['Specular IOR Level'].default_value = 0; k.b.inputs['Emission Color'].default_value = rgb('#f2f1ec'); k.b.inputs['Emission Strength'].default_value = .7; return k.m
 
 
 def buehne():
@@ -89,7 +89,7 @@ def bauen(v):
             for q in (-.42, .42):
                 x = s * 2.9 + q; kiste(x, YH + .05, .5, .82, .06, 2.1, anstrich('#7a2422', .4, .3, .5), .01); box(x, YH + .085, .62, .6, .02, 1.0, anstrich('#8f2c28', .4), .008); cyl(x, YH + .085, 2.12 - .15, .17, .02, mat('#ffdc9a', .3, emit=.4), rot=(90, 0, 0)); tube([(x - q * .75, YH + .09, 1.45), (x - q * .75, YH + .16, 1.45), (x - q * .75, YH + .16, 1.05), (x - q * .75, YH + .09, 1.05)], .014, messing())
             kiste(s * 2.9, YH + .1, 2.78, .62, .07, .2, mat('#1f5f3f', .4, emit=.35), .02); text('AUSGANG', s * 2.9, YH + .138, 2.88, .11, mat('#d8ffe4', .4, emit=1.1), rot=(90, 0, 180), extrude=.001)
-        for x, a in ((-1.35, 0), (1.35, 1)):
+        for x, a in ((-1.35, 2), (1.35, 1)):
             with_ = bau(lambda: E15.kinoplakat(a), x, YH, 2.0, 180)
     kiste(0, (YH + YV) / 2, H, 2 * XW + .2, YV - YH + .2, .1, putz('#5a2a30', .3), 0)
     for R in (2.9, 2.2, 1.2):                                              # Deckenrosette
@@ -131,7 +131,7 @@ def bauen(v):
     # Licht: Leinwand kuehl auf die ersten Reihen, warme Wandlampen, wenig Grund
     bl._world('#5a3040', '#5a3040', .5); flaechenlicht(0, YL - .12, 2.55, 4.8, 2.5, 190, '#dce8ff', (0, -6, .6)); flaechenlicht(0, -5.5, H - .3, 4, 5, 34, '#ffb27a', (0, -5.5, 0)); point(0, YH + .5, 3.6, 5, '#fff0cc', .1); flaechenlicht(0, -8.7, 3.6, 3, 1, 26, '#ffc08a', (0, -5, .6))
     ANK.update({'leinwand_o': (-BR / 2, YL, ZO), 'leinwand_r': (BR / 2, YL, ZO), 'leinwand_u': (-BR / 2, YL, ZO - HO), 'alter': ANK['r2p6'], 'projektor': (0, YH, 3.75)})
-    fertig('e17_kino', v, ((2.6, -8.9, 2.5), (-.4, -1, 2.0), 22), .25)
+    fertig('e17_kino', v, ((2.6, -8.9, 2.5), (-.4, -1, 2.0), 22), .42)
 
 
 for v in ansicht('a'):
