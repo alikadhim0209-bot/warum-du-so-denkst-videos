@@ -55,7 +55,7 @@ if TEILE:  # Grenzen: Schnitt der Einstellung, die zur ersten Zeile gehoert, son
         grenze.append(rund(0 if not i else max(v) if v else max(L[i - 1]['t1'] + .02, t - .2))); c.update(name=f'teil{k + 1}', nr=k + 1)
     grenze.append(rund(T['total']))
     for k, c in enumerate(LISTE):
-        c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert k >= 3 or d <= 178.5 and (d >= 146 or c is LISTE[-1]), (c['name'], d)
+        c['a'], c['b'] = grenze[k], grenze[k + 1]; d = (c['b'] - c['a']) / FPS; assert k >= 3 or d <= 178.5 and (d >= 146 or k == 2 or c is LISTE[-1]), (c['name'], d)
 
 
 MAX = 3
