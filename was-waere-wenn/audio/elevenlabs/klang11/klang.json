@@ -1182,5 +1182,17 @@
   "dateien": [
    "tonne_hohl.mp3"
   ]
+ },
+ "gueterzug_vorbei": {
+  "art": "k",
+  "dateien": [
+   "gueterzug_vorbei.mp3"
+  ]
+ },
+ "gueterzug_innen": {
+  "art": "l",
+  "dateien": [
+   "gueterzug_innen.mp3"
+  ]
  }
 }
