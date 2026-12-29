@@ -3,26 +3,29 @@ import {T,V,W,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,misch,armMisch,
 const E=[],G=PI/180;const bogen=(u,h)=>h*4*u*(1-u);
 // ---------- Klettern. KZ = Stelle am Zaun
 export const KZ=2.05;
-{const a0=wa(5)-.35,e1=wa(6)-.30,T1=a0+.62,RI=a0+1.28,LA=a0+1.62,NA=LA+.35,TR=lerp(LA,e1,.60);
+{const a0=wa(5)-.35,e1=wa(6)-.30,T1=a0+.62,RI=a0+1.28,LA=a0+1.62,NA=LA+.35,TF=.64,J=LA-TF,VY=(4.905*TF*TF-.775)/TF,TR=lerp(LA,e1,.60);
 E.push(S('klettern',a0,b=>{const O=ort(b,{ziel:[5.6,1.2,2.2],weite:4.5,nah:[5.5,2],fensterB:0,ohneHaus:true,kiste:false,gras:[[6,5,5,2]],regen:(q,i)=>i===10?{n:200}:{}});const m=L.berndNacht(b),fr=berndFrost(b,m),at=atem(b,m,{per:.95});b.punkt([4.2,2.0,4.0],'#ffd2a0',3.6,4.5);
   // Fetzen am Zaun
   const fz=b.netz((()=>{const g=new T.PlaneGeometry(.085,.10,6,6),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.012*sin(x*60)+.02*(y-.05)*0);if(y<-.02)p.setY(i,y+.02*sin(x*140))}g.computeVertexNormals();return g})(),new T.MeshStandardMaterial({color:'#bd8516',roughness:1,side:T.DoubleSide}),null,null);
   const st=strahlAuf(b,()=>[4.75,2.5,3.15],()=>[KP.x,KP.y,KP.z],{ab:TR-a0-.30,bis:TR-a0+.42,n:300,dick:.05});let KP=V(4.9,1.5,2.05);
-  const X=F=>F<LA?kf(F,[[a0,[6.86]],[T1-.1,[6.72]],[T1+.32,[6.42]],[RI-.12,[6.36]],[RI,[6.30]],[LA,[5.86]]])[0]:lerp(5.86,4.98,s1(F,NA,TR-.05));
+  const X=F=>F<J?lerp(6.84,6.74,s1(F,a0-.15,a0+.6)):F<LA?lerp(6.74,5.86,(F-J)/TF):lerp(5.86,4.98,s1(F,NA,TR-.05));
   return (F,t)=>{O.tick(t);O.hahn.zeichen.visible=false;const tre=s1(F,TR,TR+.10),nach=exp(-Math.max(0,F-TR)*3)*(F>TR?1:0);
-    kamBahn(b,F,[[a0,[4.35,1.30,4.95],[6.45,1.10,2.05],40],[LA,[4.25,1.30,4.85],[6.05,1.10,2.05],40],[lerp(LA,TR,.12),[3.35,1.42,3.95],[5.75,1.22,2.05],38],[TR-.05,[3.30,1.42,2.95],[5.05,1.30,2.08],37],[TR+.30,[3.72,1.50,2.95],[4.98,1.43,2.08],34],[e1,[3.80,1.51,2.92],[4.98,1.45,2.08],33]]);
+    kamBahn(b,F,[[a0,[4.35,1.30,4.95],[6.45,1.22,2.05],42],[J+.12,[4.30,1.32,4.92],[6.35,1.42,2.05],43],[LA+.05,[4.25,1.30,4.85],[6.02,1.08,2.05],41],[lerp(LA,TR,.12),[3.35,1.42,3.95],[5.75,1.22,2.05],38],[TR-.05,[3.30,1.42,2.95],[5.05,1.30,2.08],37],[TR+.30,[3.72,1.50,2.95],[4.98,1.43,2.08],34],[e1,[3.80,1.51,2.92],[4.98,1.45,2.08],33]]);
     const x=X(F);
-    if(F<LA+.30){const y=F<LA?kf(F,[[a0,[.24]],[T1+.1,[.27]],[T1+.4,[.30]],[RI,[.26]],[LA,[0]]])[0]:0;const la=F>LA?sin(PI*clamp((F-LA)/.30)):0,zug=F>T1+.35&&F<RI?sin(PI*clamp((F-T1-.35)/(RI-T1-.35))):0;
-      stell(m,x,KZ,-PI/2,y);m.pose({beugen:lerp(.52,.20,s1(F,RI,RI+.2))+.10*zug+.5*la,tief:.02+.16*la,neigen:.04*sin(F*9)*(F<LA?1:0),atem:sin(t*6),kopf:[-.05,0,0]});
-      // Füße: rechts zuerst hinüber, dann links
-      const u1=s1(F,a0+.05,T1+.25),u2=s1(F,RI-.10,LA);const f1=V(lerp(6.52,6.10,u1),lerp(.24,.20,u1)+1.02*sin(PI*u1),KZ-.13),f2=V(lerp(6.55,5.84,u2),lerp(.24,.0,u2)+1.10*sin(PI*Math.pow(u2,.8)),KZ+.13);if(F>RI)f1.lerp(V(5.92,.0,KZ-.13),s1(F,RI,LA));
-      m.fuss('r',f1,{knie:V(-1,.6,-.35),spitze:.35*sin(PI*u1)});m.fuss('l',f2,{knie:V(-1,.6,.35),spitze:.35*sin(PI*u2)});
-      const los=s1(F,RI,RI+.2);for(const [n,s] of [['r',-1],['l',1]])armMisch(m,n,()=>flach(m,n,s>0?V(6.41,.985,2.40):V(6.40,.975,KZ-.34),{finger:V(-.5,-.75,s*.1),flaeche:V(-.4,-1,0),ellbogen:V(.6,.5,s*1.0)},.55),()=>frei(m,n,[.52,1.25+.10*sin(F*16+s),.20],[.8,.3,.4],[0,-1,0],[.6,-.5,-.6],.2,{spreiz:.4}),los);
-      m.schau(F<RI-.35?V(4.6,.8,2.4):F<RI+.12?V(6.55,.6,KZ+.2):V(4.8,.9,2.6),.75);m.mimikFolge(F,[[-9,'schleicht74',1],[RI-.32,'leidet74',.7],[RI+.02,'ertappt74',1.1]])}
+    if(F<J){// auf der unteren, dann auf der oberen Leiste stehen (Bernds Seite), Hände auf den Lattenspitzen, dann in die Knie
+      const c=s1(F,a0-.15,a0+.58),ho=s1(F,J-.36,J-.16)*(1-s1(F,J-.14,J+.03)),los=s1(F,a0+.34,a0+.60),z=sin(F*17)*los;stell(m,x,KZ,-PI/2,lerp(.315,.775,c));m.pose({beugen:lerp(.80,.30,los)+.25*ho,tief:lerp(.12,.14,c)+.10*sin(PI*c)+.26*ho,neigen:.05*z,atem:sin(t*6),kopf:[-.05,0,0]});
+      for(const [n,s,q] of [['l',1,s1(F,a0-.15,a0+.22)],['r',-1,s1(F,a0+.18,a0+.56)]]){m.fuss(n,V(6.63+.05*sin(PI*q),lerp(.315,.775,q)+.05*sin(PI*q),KZ+s*.13),{knie:V(-.5,.3,s*1),spitze:.2*sin(PI*q)});
+        armMisch(m,n,()=>flach(m,n,V(6.42,.985,KZ+s*.185),{finger:V(-.6,-.7,s*.1),flaeche:V(-.3,-1,0),ellbogen:V(.6,.4,s*1.0)},.55),()=>frei(m,n,[.50,1.22+.10*s*z-.10*ho,.16-.25*ho],[.9,.2,.2],[0,-1,0],[.6,-.6,-.6],.2,{spreiz:.4}),los)}}
+    else if(F<LA+.30){// Sprung nach der Formel, Beine angezogen über die Spitzen, tiefe Landung in Schrittstellung
+      const f=Math.min(F,LA)-J,la=F>LA?sin(PI*Math.pow(clamp((F-LA)/.30),.75)):0,tu=.36*s1(f,0,.10)*(1-s1(f,.32,TF-.03)),zw=1-s1(f,0,.12);stell(m,x,KZ,-PI/2,F<LA?.775+VY*f-4.905*f*f:0);
+      m.pose({beugen:lerp(.34,.20,s1(f,.3,TF))+.50*la,tief:.10*zw+.03+.24*la,atem:sin(t*6),kopf:[-.05,0,0]});
+      for(const [n,s,v] of [['l',1,.09],['r',-1,-.16]])m.fuss(n,m._p(s*(.13+.04*tu),tu+.0,lerp(lerp(.04,.11,zw),v,s1(f,.30,TF))),{spitze:.9*tu,knie:m._r_(s*.35,.4,1)});
+      const ab=s1(F,LA,LA+.28);for(const [n,s] of [['r',-1],['l',1]])frei(m,n,[.52,lerp(1.22,1.50,s1(f,0,.18))-.25*ab+.05*sin(F*16+s),.20],[.8,.35,.3],[0,-1,0],[.6,-.5,-.6],.2,{spreiz:.4})}
+    if(F<LA+.30){m.schauFolge(F,[[-9,V(5.2,.7,2.3),.7],[RI-.10,V(6.40,.6,KZ+.3),.6,.2],[LA-.02,V(4.8,.9,2.6),.75,.2]]);m.mimikFolge(F,[[-9,'schleicht74',1],[J,'schreck74',.9],[LA-.05,'ertappt74',1.1]])}
     else if(F<TR+.02){const w=(5.86-x),ph=w/.36*.5+.1;stell(m,x,KZ,-PI/2);m.gehen(ph,{laenge:.36,beugen:.20});for(const s of [1,-1]){const q=((ph+(s>0?0:.5))%1+1)%1;if(q>.6){const u=(q-.6)/.4;m.fuss(s>0?'l':'r',m._p(.10*s,.16*sin(PI*u)+.05,lerp(-.18,.18,u)),{spitze:.5})}}
       for(const n of ['l','r'])frei(m,n,[.20,1.28+.03*sin(ph*2*PI+(n==='l'?0:PI)),.34],[.05,-.55,.75],[0,-.8,-.5],[.95,-.3,-.3],.45,{spreiz:.3});m.schauFolge(F,[[-9,V(3.6,1.5,.6),.8],[lerp(NA,TR,.45),V(3.4,1.5,4.2),.8,.22]]);m.mimik('schleicht74',1.1,{t})}
     else{const z=sin(F*52)*.010;stell(m,x+z*.3,KZ,-PI/2+.35*s1(F,TR,TR+.25));m.stehen(t,{beugen:.06-.16*nach,tief:.05,neigen:z*2,atem:sin(t*8),kopf:[-.12*nach,0,.02*sin(F*57)]});for(const n of ['l','r'])frei(m,n,[.30+.04*nach,1.20+.16*nach+z,.24],[.15,.75,.5],[-.6,-.2,.7],[.9,-.6,-.2],.35,{spreiz:.5});m.schau(b.cam.position.clone(),.8);m.mimikFolge(F,[[-9,'schreck74',1.2],[TR+.34,'zittert74',1.1]])}
-    KP=kopf(m);fr.setze(s1(F,TR+.12,TR+.55));fz.visible=F>T1+.1;fz.position.set(6.395,.90,KZ-.20);fz.rotation.set(0,-PI/2,.15*sin(F*7)*(F>RI?exp(-(F-RI)*1.5):0));fz.scale.set(1,F<RI?1.0:1,1);
+    KP=kopf(m);fr.setze(s1(F,TR+.12,TR+.55));fz.visible=F>RI-.08;fz.position.set(6.395,.90,KZ-.20);fz.rotation.set(0,-PI/2,.15*sin(F*7)*(F>RI?exp(-(F-RI)*1.5):0));fz.scale.set(1,F<RI?1.0:1,1);
     b.fokus(m.k.kopf,{blende:.35})}}))}
 // ---------- Am Hahn: ertasten, zudrehen, Regner erstirbt
 const HP=[5.63,1.33],HY=PI/2+.35; // Stand der Figur am Hahn
@@ -52,12 +55,13 @@ E.push(S('griff',a0,b=>{const O=ort(b,{ziel:[5.8,1.1,1.2],weite:3.6,nah:[6,1],fe
 // ---------- Der Held: Pose, Riesenschatten, Ausrutscher
 {const a0=wa(8)-.15,e1=wa(9)-.45,d=e1-a0,PO=a0+.30,RU=a0+.50*d,PL=RU+.42;
 E.push(S('held',a0,b=>{const O=ort(b,{ziel:[5.8,1.1,1.6],weite:4,nah:[7,0],fensterB:0,ohneHaus:true,kiste:false,gras:[[6,5,5,1.4]],bernd:'aus',hahn:{griffDran:false}});const m=L.berndNacht(b),fr=berndFrost(b,m),at=atem(b,m,{per:1}),g=D.griff(b);b.punkt([4.0,.9,2.6],'#ffd2a0',3.2,4);
-  return (F,t)=>{O.tick(t);O.hahn.zeichen.visible=false;kamBahn(b,F,[[a0,[3.66,.66,2.30],[5.70,1.16,1.62],45],[RU,[3.56,.62,2.36],[5.70,1.17,1.62],45],[PL-.05,[3.55,.70,2.35],[5.66,.84,1.46],42],[lerp(PL,e1,.55),[3.62,.92,2.42],[5.62,1.00,1.60],32],[e1,[3.66,.93,2.42],[5.62,1.00,1.60],31.5]]);
-    const fa=clamp((F-RU)/(PL-RU)),f2=fa*fa,na=F>PL?exp(-(F-PL)*7):0,po=s1(F,a0,PO),yaw=-PI/2-.55;
-    const steh=()=>{stell(m,5.66,1.42,yaw);m.stehen(t,{beugen:-.10*po,tief:.0,atem:.6+sin(t*3),kopf:[-.10*po,0,0]});m.fuss('l',m._p(.20,0,.02),{drehung:.35});m.fuss('r',m._p(-.20,0,.02),{drehung:.35});for(const n of ['l','r'])armMisch(m,n,()=>haeng(m,n),()=>{const s=n==='l'?1:-1;flach(m,n,m._p(s*.245,1.02,.10),{finger:m._r_(-s*.35,-.55,.75),flaeche:m._r_(-s*1,0,-.05),ellbogen:m._r_(s*1,.0,-.55)},.55)},po)};
-    if(fa<=0)steh();else{const x0=m;stell(m,5.66,1.42,yaw);m.sitzen(t,.16);const Hs=m.k.huefte.position.clone();
-      misch(m,steh,()=>{stell(m,5.66,1.42,yaw);m.sitzen(t,.155,{beugen:-.42*sin(PI*clamp(fa*.8+.1))-.10,atem:sin(t*4),kopf:[.18*na,0,0]});const v=sin(PI*clamp(fa));for(const [n,s] of [['l',1],['r',-1]]){m.fuss(n,m._p(s*(.17+.05*v),.0+.62*v*(s>0?1:.75)+.06*na,.74+.05*v),{spitze:-.35-.3*v,knie:m._r_(s*.4,1,.3)});frei(m,n,fa<1||na>.25?[.56,.95+.45*v+.1*sin(F*24+s),.05]:[.34,.13,-.16],fa<1||na>.25?[.8,.5,.1]:[.5,-.3,-.6],fa<1||na>.25?[0,-.8,.4]:[0,-1,0],[.7,.2,-.8],.12,{spreiz:.5})}},f2)}
-    fr.setze(1);fr.glas.opacity=.30;for(const [i,c] of fr.zapfen.entries())c.rotation.set(PI+.35*na*sin(F*60+i),0,.35*na*cos(F*55+i));g.position.copy(m._p(-.158,F<RU?.925:.925,.200));g.visible=F<RU+.05;g.quaternion.setFromUnitVectors(V(0,0,1),m._r_(-.15,.95,.25));
+  return (F,t)=>{O.tick(t);O.hahn.zeichen.visible=false;kamBahn(b,F,[[a0,[3.66,.66,2.30],[5.70,1.16,1.50],45],[RU,[3.56,.62,2.36],[5.70,1.17,1.50],45],[PL-.05,[3.55,.70,2.35],[5.66,.84,1.36],42],[lerp(PL,e1,.55),[3.62,.92,2.42],[5.62,1.00,1.48],32],[e1,[3.66,.93,2.42],[5.62,1.00,1.48],31.5]]);
+    const fa=clamp((F-RU)/(PL-RU)),f2=fa*fa,na=F>PL?exp(-(F-PL)*7):0,po=s1(F,a0,PO),yaw=-PI/2+.25;
+    const steh=()=>{stell(m,5.66,1.31,yaw);m.stehen(t,{beugen:-.10*po,tief:.0,atem:.6+sin(t*3),kopf:[-.10*po,0,0]});m.fuss('l',m._p(.20,0,.02),{drehung:.35});m.fuss('r',m._p(-.20,0,.02),{drehung:.35});for(const n of ['l','r'])armMisch(m,n,()=>haeng(m,n),()=>{const s=n==='l'?1:-1;flach(m,n,m._p(s*.245,1.02,.10),{finger:m._r_(-s*.35,-.55,.75),flaeche:m._r_(-s*1,0,-.05),ellbogen:m._r_(s*1,.0,-.55)},.55)},po)};
+    if(fa<=0)steh();else{const x0=m;stell(m,5.66,1.31,yaw);m.sitzen(t,.16);const Hs=m.k.huefte.position.clone();
+      misch(m,steh,()=>{stell(m,5.66,1.31,yaw);m.sitzen(t,.155,{beugen:-.42*sin(PI*clamp(fa*.8+.1))-.10,atem:sin(t*4),kopf:[.18*na,0,0]});const v=sin(PI*clamp(fa));for(const [n,s] of [['l',1],['r',-1]]){m.fuss(n,m._p(s*(.17+.05*v),.0+.62*v*(s>0?1:.75)+.06*na,.74+.05*v),{spitze:-.35-.3*v,knie:m._r_(s*.4,1,.3)});frei(m,n,fa<1||na>.25?[.56,.95+.45*v+.1*sin(F*24+s),.05]:[.34,.13,-.16],fa<1||na>.25?[.8,.5,.1]:[.5,-.3,-.6],fa<1||na>.25?[0,-.8,.4]:[0,-1,0],[.7,.2,-.8],.12,{spreiz:.5})}},f2)}
+    fr.setze(1);fr.glas.opacity=.30;for(const [i,c] of fr.zapfen.entries())c.rotation.set(PI+.35*na*sin(F*60+i),0,.35*na*cos(F*55+i));{// Nur die rote Spitze schaut aus der schrägen Seitentasche, beim Sturz rutscht sie ganz hinein
+      const hu=m.k.huefte,hr=m._r('huefte');g.position.copy(hu.localToWorld(V(-.118,.922-hr.y-.045*s1(F,RU+.06,RU+.24),.181-hr.z-.05*s1(F,RU+.06,RU+.24))));g.quaternion.copy(hu.getWorldQuaternion(new T.Quaternion())).multiply(new T.Quaternion().setFromUnitVectors(V(0,0,1),V(-.50,-.55,.75).normalize())).multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),PI/4+.10));g.visible=F<RU+.24}
     m.schauFolge(F,[[-9,V(3.0,2.6,3.6),.75],[RU+.05,V(4.2,1.0,2.4),.7,.12],[PL+.25,b.cam.position.clone(),.85,.25]]);m.mimikFolge(F,[[-9,'held74',1.15],[RU+.03,'schock74',1.2,.08],[PL+.02,'uff74',1.15,.06]]);b.fokus(m.k.kopf,{blende:.3})}}))}
 // ---------- Resi rennt: Tür, Sprung über die Kiste, Schlittern bis zum Kasten
 {const a0=wa(11)-.55,e1=wa(12)-.30,d=e1-a0,C1=a0+.24*d,AB=C1+.20,FL=.60,C2=AB+FL+.10,X0=-.78,VL=3.5;
@@ -81,11 +85,13 @@ E.push(S('griffweg',a0,b=>{const O=ort(b,{ziel:[6,1.1,.8],weite:3.6,nah:[6.6,-.8
   const spl=b.teilchen(26,'tropfen',(i,t)=>{const x=t+a0-AR;if(x<0||x>.55)return null;return{p:[HAHN.x-.09-.9*x*zufall(i,4),HAHN.y+.06+1.6*x*zufall(i,2)-4.9*x*x,HAHN.z+(zufall(i,3)-.5)*1.6*x],s:.005,a:1-x}});
   return (F,t)=>{O.tick(t);O.hahn.zeichen.visible=F<BL;kamBahn(b,F,[[a0,[3.50,1.44,.45],[5.98,.92,.95],46.5],[GR+.16,[3.58,1.42,.46],[5.98,.93,.95],45.5],[GR+.1601,[5.42,1.18,.52],[6.16,.87,.90],31],[ZA-.0001,[5.47,1.17,.54],[6.16,.87,.90],30],[ZA,[3.50,1.44,.45],[5.98,.92,.95],46.5],[BL-.05,[3.54,1.44,.47],[5.96,.94,.97],46],[BL+.45,[4.05,1.47,.72],[5.80,1.32,1.33],36],[e1,[4.12,1.47,.74],[5.80,1.33,1.33],35]]);
     const N=O.hahn.localToWorld(V(0,.047,.118)),ax=O.hahn.achse(),vo=s1(F,BL-.05,BL+.22),yaw=lerp(PI/2+.32,PI/2+.95,vo);stell(m,5.60,1.36,yaw);const zuck=exp(-Math.max(0,F-AR)*8)*(F>AR?1:0);m.stehen(t,{beugen:lerp(.34,.10,vo)-.22*zuck,tief:lerp(.10,.03,vo),atem:sin(t*7)});
-    // rechte Hand: greift ins Leere, tastet, dann Zange
-    const zg=F>=ZA,P=N.clone().addScaledVector(ax,.030+.012*sin(F*22));
-    if(!zg){z.visible=false;const zu=s1(F,GR-.06,GR+.02);kneif(m,'r',N.clone().addScaledVector(ax,lerp(.16,.062,s1(F,a0,GR))+.010*sin((F-GR)*20)*zu),{finger:V(.62,-.34,-.35).normalize(),flaeche:V(-.3,-.85,-.2),ellbogen:m._r_(-1,-.35,-.2)},{zei:lerp(.15,.62,zu),dau:lerp(.1,.55,zu)})}
-    else{z.visible=true;const ab=s1(F,AR,AR+.10),H=N.clone().addScaledVector(ax,.02).add(V(-.10,.13,.05)).add(V(-.24*ab,-.10*ab,.16*ab)),R=mix(V(.52,-.62,-.28),V(.6,.25,-.5),ab).normalize();if(vo>0)H.lerp(m._p(-.30,1.12,.30),vo);if(vo>0)R.lerp(m._r_(.35,.75,.6),vo).normalize();
-      D.lageZ(z,H.clone(),mix(V(0,.4,1),m._r_(0,0,1),vo).normalize(),R);z.setze(F<AR?.05:.16);z.position.copy(H).addScaledVector(R,.10);umfass(m,'r',H,{achse:R.clone(),flaeche:mix(V(.2,-.5,-.8),m._r_(.9,-.1,-.1),vo).normalize(),ellbogen:m._r_(-1,-.4,-.2)},{r:.022,f:.75,dau:.5})}
-    frei(m,'l',[.34,.98+.10*zuck,.16],[-.1,-.55,.8],[-.9,-.1,0],[.7,-.3,-.7],.55);
+    // linke Hand greift ins Leere und tastet, die Zange bleibt die ganze Zeit fest in der rechten Faust
+    const zg=F>=ZA,ab=s1(F,AR,AR+.10),RZ=V(.22,-.34,-.91).normalize();let H,R,Q,pf;z.visible=true;
+    if(!zg){H=m._p(.02,1.23,.52);R=m._r_(.25,.75,.60).normalize();Q=m._r_(0,-.6,.8);pf=m._r_(.95,-.1,-.1)}
+    else{H=N.clone().addScaledVector(ax,.02).addScaledVector(RZ,-.195).add(V(.004*sin(F*45)*(1-ab),0,0)).add(V(-.24*ab,.06*ab,.10*ab));R=mix(RZ,V(.55,.45,-.55).normalize(),ab).normalize();H.lerp(m._p(-.30,1.12,.30),vo);R.lerp(m._r_(.35,.75,.6),vo).normalize();Q=mix(ax,m._r_(0,0,1),vo);pf=mix(V(0,-1,0),m._r_(.9,-.1,-.1),Math.max(vo,ab*.6)).normalize()}
+    // Drehachse der Zange senkrecht zum Griff, sonst kippt sie aus der Hand
+    Q.addScaledVector(R,-Q.dot(R)).normalize();D.lageZ(z,H.clone().addScaledVector(R,.10),Q,R);z.setze(zg&&F<AR?.05:.16);umfass(m,'r',H,{achse:R.clone(),flaeche:pf,ellbogen:m._r_(-1,-.4,-.2)},{r:.022,f:.75,dau:.5});
+    if(!zg){const zu=s1(F,GR-.06,GR+.02);kneif(m,'l',N.clone().addScaledVector(ax,lerp(.16,.062,s1(F,a0,GR))+.010*sin((F-GR)*20)*zu),{finger:V(.80,-.38,-.30).normalize(),flaeche:V(-.25,-.85,.25),ellbogen:m._r_(.8,-.6,-.2)},{zei:lerp(.15,.62,zu),dau:lerp(.1,.55,zu)})}
+    else frei(m,'l',[.27,.98+.10*zuck,.12],[-.1,-.75,.6],[-.9,-.1,0],[.7,-.3,-.7],.55);
     m.schauFolge(F,[[-9,N,.85],[GR+.05,N,.9],[BL-.05,b.cam.position.clone(),.92,.22]]);m.mimikFolge(F,[[-9,'hetzt74',1],[GR+.04,'schreck74',.95],[ZA,'kneift74',1.0],[AR+.02,'schock74',1.0],[BL+.05,'fassungslos74',1.15]]);b.fokus(F>GR+.16&&F<ZA?N:m.k.kopf,{blende:F>GR+.16&&F<ZA?.4:.35})}}))}
 export default E;
