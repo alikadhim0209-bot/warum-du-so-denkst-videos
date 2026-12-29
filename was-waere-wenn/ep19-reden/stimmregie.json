@@ -734,41 +734,47 @@
 {
 "id": "halle.16",
 "sp": "BENNO",
-"text": "B... B...",
+"text": "B...",
 "tag": "[calm]"
 },
 {
 "id": "halle.17",
+"sp": "BENNO",
+"text": "B...",
+"tag": "[calm]"
+},
+{
+"id": "halle.18",
 "sp": "N",
 "text": "Du weißt, wie es weitergeht. Du sagst es nicht.",
 "tag": ""
 },
 {
-"id": "halle.18",
+"id": "halle.19",
 "sp": "BENNO",
 "text": "Be... Benno.",
 "tag": "[calm]"
 },
 {
-"id": "halle.19",
+"id": "halle.20",
 "sp": "BENNO",
 "text": "H... hier.",
 "tag": "[calm, proud]"
 },
 {
-"id": "halle.20",
+"id": "halle.21",
 "sp": "N",
 "text": "Dann klatscht eine leere Turnhalle.",
 "tag": ""
 },
 {
-"id": "halle.21",
+"id": "halle.22",
 "sp": "VOSS",
 "text": "Die Jacke passt.",
 "tag": "[moved]"
 },
 {
-"id": "halle.22",
+"id": "halle.23",
 "sp": "N",
 "text": "Herr Voss will auch was sagen. Es kommt nichts raus. Er flackert nur.",
 "tag": ""

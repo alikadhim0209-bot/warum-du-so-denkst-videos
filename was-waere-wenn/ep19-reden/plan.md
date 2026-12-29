@@ -79,7 +79,7 @@ Vorhanden: `zaehne`, `wasserhahn`, `r_menge`, `r_klasse`, `r_bus`, `klasse_murme
 **Aus dem Bestand zugeordnet:** Bleistift spitzen `stift` · Gabel `klack` · Teller `ablegen` · Pfeffermühle schieben `schlurfen` · Stuhl `holz`, rutscht `wuerfel_rutscht`, knarrt `diele` · Fotoapparat `lichtschalter` · Radio leise `platte_ende` · Herr Voss `schnueffeln` · Stadt `r_menge` · Pfeffermühle `kurbel` · Schaukel `rad_quietscht`.
 
 ## Aufnahme (vorbereitet, erst nach dem Ja der Leitung)
-`regie.txt`: ein kurzer Hinweis nur dort, wo er nötig ist. **Keine Dana.** Text ohne Pausenmarken bauen: `python3 engine/regie_prompts.py ep19-reden prompts --ohne-pause`. **Zusammen 7.258 Zeichen:** N 5.623 · DU 790 · MAMA 198 · ANTON 174 · PROBST 119 · BENNO 102 · VOSS 84 · POLIZIST 60 · HVOSS 49 · MANN 30 · PAPA 29.
+`regie.txt`: ein kurzer Hinweis nur dort, wo er nötig ist. **Keine Dana.** Text ohne Pausenmarken bauen: `python3 engine/regie_prompts.py ep19-reden prompts --ohne-pause`. **Zusammen 7.265 Zeichen:** N 5.623 · DU 790 · MAMA 198 · ANTON 174 · PROBST 119 · BENNO 109 · VOSS 84 · POLIZIST 60 · HVOSS 49 · MANN 30 · PAPA 29.
 Benno: ruhige Kinderstimme, stockt auf dem ersten Laut, nie gespielt komisch.
 
 ## Vorschaubild

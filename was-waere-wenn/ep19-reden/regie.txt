@@ -41,9 +41,10 @@ halle.11 softly
 halle.13 whispers
 halle.15 calm
 halle.16 calm
-halle.18 calm
-halle.19 calm, proud
-halle.21 moved
+halle.17 calm
+halle.19 calm
+halle.20 calm, proud
+halle.22 moved
 schaukel.1 light
 schaukel.7 friendly
 schaukel.8 dry, at ease

@@ -32,7 +32,7 @@ KAPITEL (Zeiten der Probestimmen, nach der Aufnahme neu setzen)
 4:40 Ein Strich, ganz von allein
 5:40 Sieben Uhr zehn
 6:33 Sechs Uhr
-7:40 Montag
+7:42 Montag
 
 #waswärewenn #animation #unsichtbar
 
