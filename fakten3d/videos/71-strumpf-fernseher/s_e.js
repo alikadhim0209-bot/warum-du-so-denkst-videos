@@ -31,7 +31,7 @@ const grau=F('25_grau',65.16,b=>{const r=P.raum(b,{...R70,licht:'abend',strahl:0
     kamBahn(b,g,[[65.1,[-.78,1.46,-.22],[.13,1.20,-1.70],49],[66.6599,[-.74,1.45,-.32],[.13,1.20,-1.70],48],[66.66,[-.14,1.10,-1.02],[.0,.985,-1.9],37],[67.4,[-.10,1.08,-1.12],[.0,.98,-1.9],36]])}});
 // ---------- Also holt er die Schere (endet im ersten Bild)
 const schere=F('26_schere',67.30,b=>{const r=P.raum(b,{jahr:70,licht:'abend',sessel:false,dose:'tisch',strahl:0}),m=L.papa70(b),f=L.mama70(b),sc=D.schere(b),ba=D.band(b),re=D.band(b),pose=schneider(b,m,ba,sc,re),st=D.stuhl(b,{zeichen:false});st.position.set(TX,0,TZ-.56);r.dose.position.set(TX,TY+.126,TZ+.12);const E=69.337;
-  return g=>{r.tick(g);an(r,g,{auf:.3});const t=g-E,ho=s1(g,68.10,68.45);const auf=(1-s1(t,-.20,.25))*s1(g,68.40,68.75);
+  return g=>{r.tick(g);an(r,g,{auf:.3});const t=g-E,ho=s1(g,68.10,68.45);const auf=(1-s1(t,.05,.26))*s1(g,68.40,68.75);
     const q=pose(t,{auf,ab:-1,heb:0,zieh:1,weg:(1-ho)*1.6,kopf:[.16,.10,.10*cos(t*2.2)]});m.schau(q.Z,.85,{});mf(m,g,[[0,'schmal71',1],[67.75,'zunge71',1]]);
     steh(f,[-1.46,0,-2.05],.32,g*.4,{beugen:-.05*s1(g,68.0,68.3)});const h=s1(g,68.05,68.30);haeng(f,'l');armMisch(f,'r',()=>haeng(f,'r'),()=>flach(f,'r',haut(f,0,5.9,.0).add(f._r_(-.02,-.13,.075)),{finger:f._r_(.72,.55,.0),flaeche:f._r_(0,-.1,-1),ellbogen:f._r_(-.8,-.6,.1)},.14),h);f.schau(q.H,.9);mf(f,g,[[0,'neutral',1],[68.0,'entsetzt71',1]]);
     kamBahn(b,g,[[67.2,[-.76,1.24,1.92],[-.93,.80,.3],46],[68.7199,[-.74,1.24,1.90],[-.92,.80,.3],46],[68.72,[-.76,1.24,1.48],[-.775,1.215,.3],27.6],[69.337,[-.76,1.24,1.42],[-.775,1.215,.3],26]]);if(g<68.72)mess(b,r.dose.z,g,'Dose Ende')}});

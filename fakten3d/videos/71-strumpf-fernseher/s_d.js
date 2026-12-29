@@ -37,7 +37,7 @@ const nie=F('17_nie_wieder',45.72,b=>{const r=P.raum(b,{jacke:false,kal:false,ru
 const R70={jahr:70,jacke:false,sesselPos:[0,0,.22],sesselRot:PI,kommode:true,kiste:false};
 const zHalt=(m,z,{hoch=1.0,vor=.46,kipp=0,t=0,schl=0}={})=>{const p=m._p(0,hoch,vor),q=m.quaternion.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.18+kipp,0,0)));z.setze(p,q,{t,knick:.05,schlaff:schl});for(const [n,s] of [['l',1],['r',-1]]){const Q=z.localToWorld(V(s*.325,-.10,.0));kneif(m,n,Q,{finger:m._r_(-s*.62,.10,.76).normalize(),flaeche:m._r_(-s*.55,.0,-.80).normalize(),ellbogen:m._r_(s*.85,-.75,-.1)},{mit:.42,rin:.5,kle:.55})}};
 const SZ=.12,sitz70=(m,t,o={})=>sitzt(m,[0,0,SZ],PI,t,{hoehe:.45,beugen:-.06,...o});
-const abwarten=F('18_abwarten',47.70,b=>{const r=P.raum(b,{...R70,rueck:false,fern:false,licht:'tag',gegen:true,kal:false,strahl:0}),m=L.papa70(b),z=D.zeitung(b),O=ort(b,'Acht Jahre später, 1970',{oben:.085,bis:1.9,breite:.46});r.kal.visible=false;r.dose.position.set(-.9,-3,0);b.punkt([0,1.4,-1.7],'#fff3e0',1.6,2.4);
+const abwarten=F('18_abwarten',47.70,b=>{const r=P.raum(b,{...R70,rueck:false,fern:false,licht:'tag',gegen:true,kal:false,strahl:0}),m=L.papa70(b),z=D.zeitung(b),O=ort(b,'1970',{oben:.036,bis:1.9,breite:.30});r.kal.visible=false;r.dose.position.set(-.9,-3,0);b.punkt([0,1.4,-1.7],'#fff3e0',1.6,2.4);
   const P0=49.06;return g=>{r.tick(g);const sk=s1(g,48.72,49.02),u=s1(g,48.98,49.30),na=g>49.30?exp(-(g-49.3)*7):0,hz=s1(g,49.50,50.0);
     misch(m,()=>drohPose(m,g,g-47.70,{sink:sk}),()=>{sitz70(m,g,{beugen:-.06+.10*na*sin((g-49.3)*28)})},u);
     // Zeitung liegt auf der Lehne, wird hochgenommen

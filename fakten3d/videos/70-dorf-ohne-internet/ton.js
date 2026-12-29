@@ -34,7 +34,7 @@ export default()=>[{ende:.015,ab:0},
   ...schritte([44.32,44.76,45.18,45.55],.22),k('horror-kuhglocke_einzeln_1',45.94,.17,{dauer:.9,raus:.5}),k('horror-kuhglocke_einzeln_1',44.52,.08,{dauer:.5,raus:.3}),k('alltag-stoff_wolle',45.98,.18),r('alltag-uhr_tickt',46.5,47.84,.36,{rein:.1,raus:.02}),k('effekt-aufladen',47.89,.17,{raus:.03}),...klack(47.91),
   ...piep(48.46,50.40,.125,.24),k('neu-einatmen_schreck_frau',48.55,.36),
   // Bild 16–17
-  ...schritte([49.98,50.20,50.40],.24),r('neu-kuehlschrank_brummt',50.45,51.72,.16,{rein:.1,raus:.1}),...piep(50.55,51.14,.20,.18),k('neu-melder_pruefton',51.34,.18,{tempo:.8}),...piep(51.86,52.46,.20,.18),k('neu-melder_pruefton',52.64,.18,{tempo:.8}),k('alltag-fahrradklingel',53.02,.34),k('effekt-thud',53.13,.30),
+  ...schritte([49.98,50.20,50.40],.24),r('neu-kuehlschrank_brummt',50.45,51.72,.16,{rein:.1,raus:.1}),...piep(50.55,51.14,.20,.12),k('neu-melder_pruefton',51.34,.18,{tempo:.8}),...piep(51.86,52.46,.20,.12),k('neu-melder_pruefton',52.64,.18,{tempo:.8}),k('alltag-fahrradklingel',53.02,.34),k('effekt-thud',53.13,.30),
   k('neu-kuh_rupft_gras',53.62,.34,{dauer:1.55,raus:.1}),...piep(53.66,54.9,.62,.13),k('horror-kuhglocke_einzeln_1',55.18,.13,{dauer:.6,raus:.4}),...piep(55.18,55.8,.16,.20),
   // Bild 18: Tür
   ...piep(55.90,58.02,.105,.26,{tempo:1.08}),r('mensch-herzschlag_laut',57.9,59.95,.30,{rein:.1,raus:.05,von:8.5}),k('horror-klinke_1',58.68,.44),k('alltag-tuer_auf',58.92,.36),k('effekt-creak',59.25,.22),k('neu-einatmen_schreck_frau',59.72,.30),k('effekt-aufladen',60.07,.18,{raus:.03}),

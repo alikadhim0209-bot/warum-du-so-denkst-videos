@@ -8,7 +8,7 @@ const brumm=(von,bis,vol=.055,o={})=>fl('neu-tischventilator',von,bis,vol,{rein:
 export default [{ende:.015,ab:0},
   // Raumklang: Salon, Straße, Salon, Versuchsraum, Salon
   fl('alltag-amb_cafe',0,S(3),.12,{rein:.01,raus:.25}),fl('raum-einkaufsstrasse',6.75,9.55,.16,{rein:.25,raus:.25}),fl('raum-einkaufsstrasse',9.40,11.45,.05,{rein:.1,raus:.2}),
-  fl('alltag-amb_cafe',11.40,S(22),.10,{rein:.2,raus:.3}),fl('alltag-amb_cafe',51.45,56.50,.09,{rein:.25,raus:.05}),fl('alltag-amb_cafe',58.95,null,.11,{rein:.2,raus:.01}),
+  fl('alltag-amb_cafe',11.40,S(22),.10,{rein:.2,raus:.3}),fl('alltag-amb_cafe',51.45,null,.11,{rein:.25,raus:.01}),
   // Hauben brummen bis zum Ding
   brumm(11.45,S(22),.05,{rein:.3,raus:.3}),brumm(51.45,55.28,.05,{rein:.3}),brumm(55.22,56.57,.11,{rein:.1,raus:.03}),
   fl('effekt-summen',45.72,51.45,.055,{rein:.1,raus:.2}),
@@ -29,7 +29,7 @@ export default [{ende:.015,ab:0},
   // 5: Polizistin
   a(11.62,'alltag-papier_leicht',.36),a(12.40,'effekt-ding',.10,{dauer:.7,raus:.5}),a(13.10,'alltag-stoff_jacke',.28),a(14.62,'alltag-klick_trocken',.36),
   // 6: Huhn in der Luft
-  a(15.55,'effekt-whoosh_sanft',.20),a(16.15,'effekt-swish',.24),a(16.85,'alltag-stoff_wolle',.26),a(17.35,'effekt-flap',.36),a(17.80,'effekt-flap',.32,{tempo:1.1}),
+  a(15.55,'effekt-whoosh_sanft',.20),a(16.15,'effekt-swish',.24),a(16.92,'alltag-stoff_wolle',.22),a(17.08,'effekt-flap',.36),a(17.48,'effekt-flap',.34,{tempo:1.1}),a(17.88,'effekt-flap',.30),
   // 7: Stutzen
   a(18.55,'alltag-stift_schreibt',.12,{dauer:.4,raus:.2}),fl('alltag-uhr_tickt',19.35,20.42,.30,{rein:.03,raus:.05}),a(20.25,'neu-frau_hm',.24),
   // 8: Bart ja nein, Folie
