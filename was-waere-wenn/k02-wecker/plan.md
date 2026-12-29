@@ -37,15 +37,16 @@ Opas Schlafzimmer (Umbau `opazimmer`) · Bahnübergang bei Nacht (**neu**, `k2_g
 | 22 | 47,8 | (wie davor) | herz 48,0 |
 | 23 | 53,2 | Und er bremst: Funken an den Rädern, die Lok schiebt auf uns zu | luftbremse 53,2, rad_quietscht 53,3, schweissen 53,3 |
 | 24 | 54,9 | Zwei Meter: Bus, Lücke, Lok. Nichts bewegt sich ausser Dampf | luftbremse 55,0 |
-| 25 | 57,8 | Um vier klopft es: Faust an Opas Tür | klopfen 58,6, klopfen 58,8, klopfen 59,1 |
-| 26 | 59,5 | Die Tür geht auf: Opa im Schlafanzug. Sie sehen sich an | tuer_knarrt 59,5 |
-| 27 | 62,0 | Zwanzig Jahre lang, jede Nacht eine Sekunde: Opa vom Zug aus, die Hand am Fenster | gueterzug_vorbei 62,0 |
-| 28 | 63,9 | Der Lokführer an der Tür: Ich hab mir Sorgen gemacht | – |
-| 29 | 65,9 | Opas Gesicht: Augen feucht, sagt nichts | – |
-| 30 | 68,1 | Der neue Wecker: zum Aufziehen, Schlüssel dreht | kurbel 68,4 |
-| 31 | 70,3 | 3:19: Opa hebt die Laterne, der Zug ist da | gueterzug_innen 70,5 |
-| 32 | 72,9 | Der Zug hupt, ganz leise. Opa lächelt | gueterzug_innen 72,9, zug_hupe_leise 73,6 |
-| 33 | 74,8 | Letztes Bild = erstes Bild: Opa schläft, vorn der neue Wecker, gleich ist es 3:12 | – |
+| 25 | 56,3 | Das Tal von oben, Bus und Lok stehen still: ein Flackern, dann gehen im ganzen Dorf die Lichter wieder an | lichtschalter 56,8 |
+| 26 | 57,8 | Um vier klopft es: Faust an Opas Tür | klopfen 58,6, klopfen 58,8, klopfen 59,1 |
+| 27 | 59,5 | Die Tür geht auf: Opa im Schlafanzug. Sie sehen sich an | tuer_knarrt 59,5 |
+| 28 | 62,0 | Zwanzig Jahre lang, jede Nacht eine Sekunde: Opa vom Zug aus, die Hand am Fenster | gueterzug_vorbei 62,0 |
+| 29 | 63,9 | Der Lokführer an der Tür: Ich hab mir Sorgen gemacht | – |
+| 30 | 65,9 | Opas Gesicht: Augen feucht, sagt nichts | – |
+| 31 | 68,1 | Der neue Wecker: zum Aufziehen, Schlüssel dreht | kurbel 68,4 |
+| 32 | 70,3 | 3:19: Opa hebt die Laterne, der Zug ist da | gueterzug_innen 70,5 |
+| 33 | 72,9 | Der Zug hupt, ganz leise. Opa lächelt | gueterzug_innen 72,9, zug_hupe_leise 73,6 |
+| 34 | 74,8 | Letztes Bild = erstes Bild: Opa schläft, vorn der neue Wecker, gleich ist es 3:12 | – |
 
 **Fehlende Klänge (erst nach der Freigabe der Aufnahme, bis dahin laufen Ersatzklänge):**
 

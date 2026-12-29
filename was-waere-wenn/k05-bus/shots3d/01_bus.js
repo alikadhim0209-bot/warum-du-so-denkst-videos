@@ -32,7 +32,7 @@ module.exports = (S0, T) => {
   // 4 Er winkt
   S(4, 's', 'fahrer', k => { k.weg([.6, 1, 'lin']); k.hand(1.4); raum(k, 'r_garten', .35); bus(k, .6, { schild: 0, leute: leute('fahrer', { emo: 'happy', blick: 40, look: [.3, -.8], pitch: -.6, arms: { L: LENK.L, R: [.42, -.75 + .05 * Math.sin(k.t * 11), 'open', 0, 'front'] }, tilt: 4 * Math.sin(k.t * 5) }) }); });
   // 5a Eine Minute. Zwei Minuten. · Stoppuhr riesig, dahinter das Fenster
-  S(5, 's', 'nahf', k => { k.weg([0, .3, 'lin']); raum(k, 'r_garten', .3); k.sfx('stoppuhr_klick', 0, .7); for (let q = .25; q < k.d; q += .5) k.sfx('tick', q, .8); const e = k.w('Minute') + .1, z = k.w('Zwei') + .3; vorhang(k, 0); const t = k.t < e ? mix(41, 60, k.t / e) : k.t < z ? mix(60, 120, gl((k.t - e - .15) / (z - e - .15))) : 120 + (k.t - z); if (k.t > e && k.t < e + .1 || k.t > z && k.t < z + .1) k.shake(0, .1, 3); uhrhand(k, t, { s: 1.12, y: 1010 }); });
+  S(5, 's', 'nahf', k => { k.weg([0, .3, 'lin']); raum(k, 'r_garten', .3); k.sfx('stoppuhr_klick', 0, .7); for (let q = .25; q < k.d; q += .5) k.sfx('tick', q, .8); const e = k.w('Minute') - .04, z = k.w('Minuten') - .04, los = Math.min(e + .5, z - .3); vorhang(k, 0); const t = k.t < e ? mix(48, 60, clamp(k.t / e)) : k.t < los ? 60 : k.t < z ? mix(60, 120, gl((k.t - los) / (z - los))) : 120; if (k.t > e && k.t < e + .1 || k.t > z && k.t < z + .1) k.shake(0, .1, 3); uhrhand(k, t, { s: 1.12, y: 1010 }); });
   // 5b Dann winkt es zurueck: nur eine Hand
   S([5, 'Dann'], 's', 'nahf', k => { k.weg([.3, 1, 'sanft']); k.hand(1.1); raum(k, 'r_garten', .35); k.mood('m_warm'); k.sfx('stoff', .1, .4); vorhang(k, .32 * gl((k.t - .05) / .4)); winkhand(k, gl((k.t - .2) / .4)); });
   // 5c Der Bus faehrt weiter
@@ -67,7 +67,7 @@ module.exports = (S0, T) => {
   // 11c Er guckt hoch. Er wartet.
   S([11, 'Er', 2], 's', 'fahrer', k => { k.weg([.5, 1, 'lin']); k.hand(1.3); raum(k, 'r_garten', .35); const w = k.w('wartet'); bus(k, .6, { schild: 0, leute: leute('cheff', { emo: [[0, 'neutral'], [w, 'worried']], blick: [[0, -8], [.5, 42]], look: [[0, 0, 0], [.35, .3, -.8]], pitch: [[0, 0], [.5, -.6]] }) }); });
   // Eine Minute: seine Hand mit der Stoppuhr, das Fenster bleibt zu
-  S(12, 's', 'fenster', k => { k.weg([.2, .6, 'lin']); raum(k, 'r_garten', .3); k.sfx('stoppuhr_klick', 0, .7); for (let q = .25; q < k.d; q += .5) k.sfx('tick', q, .7); vorhang(k, 0); blaetter(k); uhrhand(k, 41 + 19 * clamp(k.t / .6), { s: .95, y: 1130 }); });
+  S(12, 's', 'fenster', k => { k.weg([.2, .6, 'lin']); raum(k, 'r_garten', .3); k.sfx('stoppuhr_klick', 0, .7); for (let q = .25; q < k.d; q += .5) k.sfx('tick', q, .7); vorhang(k, 0); blaetter(k); uhrhand(k, 48 + 12 * clamp(k.t / Math.max(.1, k.w('Minute') - .04)), { s: .95, y: 1130 }); });
   // 13a Der Vorhang geht auf: Alma, zum ersten Mal ihr Gesicht
   // Zwei Minuten: oben macht sich Alma auf den langen Weg zum Fenster
   S([12, 'Zwei'], 'z', 'gang', k => { k.weg([.2, 1, 'lin']); k.cam([[0, 540, 960, 1.05], [k.d, 540, 900, 1.3]]); k.hand(1); raum(k, 'r_uhr', .4); k.sfx('schlurfen', .05, .7, { dauer: k.d }); alma(k, mix(.1, 1.6, k.t / k.d), 1); });
