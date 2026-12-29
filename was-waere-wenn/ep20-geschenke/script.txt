@@ -1,0 +1,153 @@
+# Was wäre, wenn Geschenke so viel WIEGEN, wie sie BEDEUTEN?
+# UWE = Schwertransporte, nur Geschenke | EMIL = bester Freund, zehn | ONKEL = Papas reicher Bruder, am Telefon | AMT = Frau vom Ordnungsamt | HUNDEMANN = Mann mit kleinem Hund
+# Format: SPRECHER: Text   |  [p0.5] = Pause danach in Sekunden  |  ## Kapitel
+
+## 01 zettel
+N: Was wäre, wenn Geschenke so viel wiegen, wie sie bedeuten?
+N: Samstag, sechzehn Uhr zwölf. Du guckst aus dem Fenster. Euer Haus hängt zehn Meter über der Straße. [p0.4]
+OMA: Will noch jemand Suppe? [p0.5]
+N: Das Haus hängt an einem Seil. Und das Seil hängt an einem Zettel. [p0.4]
+N: Der liegt unten, wo sonst euer Flur ist. Zerknüllt, klein wie eine Mandarine. Wenn der nachgibt, seid ihr weg. [p0.4]
+N: Was draufsteht, weiß im ganzen Haus nur eine. Und die sagt nichts. [p0.7]
+N: So ist das bei euch. Ein Geschenk wiegt so viel, wie jemand dabei an dich gedacht hat. Hat er gar nicht gedacht, schwebt es weg. [p0.6]
+
+## 02 toaster
+N: Auf jeder Hochzeit schweben zwölf Toaster. Der dreizehnte ist gebraucht, von Oma. Der kracht durch den Tisch. [p0.5]
+N: Dein Onkel ist reich. Er hat Papa einen Sportwagen geschenkt. Der hängt an der Regenrinne und muss zweimal am Tag raus. [p0.3]
+HUNDEMANN: Zieht der immer so?
+PAPA: Der will nur nach oben. [p0.6]
+N: Im Kindergarten malt ein Kind seiner Mama ein Huhn. Der Tisch bricht durch. [p0.3]
+N: Sie hängt es trotzdem an den Kühlschrank. Der steht jetzt im Keller. [p0.6]
+N: Gutscheine kleben alle an der Decke. Nur Papas nicht. Einmal Garage aufräumen, selbst geschrieben, vier Kilo. [p0.3]
+N: Dann hat er aufgeräumt. Jetzt klebt der auch oben. Eingelöst ist eingelöst. [p0.5]
+N: Damit nichts wegfliegt, legt jeder heimlich einen Stein mit rein. Alle wissen es. Alle bedanken sich. [p0.6]
+
+## 03 flur
+N: Oma hat dir Socken gestrickt. Uwe bringt sie. Mit dem Gabelstapler. [p0.3]
+UWE: Ein Paar, vierzig Kilo. Wer unterschreibt?
+OMA: Und zieh sie auch an! [p0.5]
+N: In eurem Flur nimmt Uwe die Mütze ab. Da liegt der Zettel. [p0.4]
+N: Schon seit Jahren. Keiner kriegt ihn hoch, keiner kriegt ihn auf. Papa hat es mit dem Besen versucht. Jetzt habt ihr zwei halbe Besen. [p0.4]
+N: Uwe hat mal ein Seil drangebunden, ums Treppengeländer gelegt und gezogen. Das Seil hat gehalten. Seine Hose nicht. Den Knoten kriegt keiner mehr auf. [p0.4]
+UWE: Der ist eingepackt.
+PAPA: So packt doch keiner ein. [p0.5]
+N: Also hängt ihr Jacken drüber. Der Staubsauger fährt eine Kurve.
+DU: Was steht denn da drin?
+MAMA: Lass liegen. [p0.5]
+N: Manchmal setzt Mama sich daneben. Schuhe zubinden, sagt sie. [p0.4]
+N: Sie hat Hausschuhe an. [p0.8]
+
+## 04 stein
+N: Dein bester Freund Emil wird zehn. Um vierzehn Uhr geht die Feier los. Um dreizehn Uhr fünfzig fällt es dir ein. [p0.4]
+N: Du kaufst das Erste, was an der Kasse liegt. Einen Eiskratzer. Im Juli. Stein dazu, Schleife drum. [p0.4]
+N: Vierzehn Kinder gucken zu. Emil zieht an der Schleife. Der Stein fällt auf den Teppich, und der Eiskratzer steigt an die Decke. [p0.7]
+EMIL: Macht nix. Ist ja noch Sommer. [p0.6]
+N: Von dir war noch nie etwas schwer. Die Karte zum Muttertag war abgeschrieben. Die hat man zuletzt über Dänemark gesehen. [p0.5]
+DU: Ich kann das einfach nicht. [p0.4]
+N: Mama hängt im Flur eine Jacke gerade. Die hing schon gerade. [p0.8]
+
+## 05 waage
+N: In elf Tagen wirst du selber zehn. Bis dahin soll ein Geschenk von dir liegen bleiben. [p0.3]
+N: Versuch eins. Eine Tasse für Oma. Du denkst ganz fest: schwer, schwer, schwer. Die Tasse steigt von der Waage. [p0.4]
+N: Versuch sechs. Ein Amboss für Papa. [p0.5]
+N: Papa holt ihn mit dem Kescher von der Decke. [p0.6]
+N: Versuch neun. Du klebst das Geschenk am Tisch fest. [p0.4]
+N: Jetzt schwebt der Tisch. [p0.6]
+N: Du denkst nur noch an die Waage. [p0.6]
+N: Abends sitzt du im Flur, neben dem Zettel. Mama bleibt in der Tür stehen. [p0.3]
+DU: Von wem ist der eigentlich?
+MAMA: Von jemandem, der nicht ans Gewicht gedacht hat. [p0.5]
+DU: Kenn ich den?
+MAMA: Du hast ihn mal sehr gut gekannt. [p0.7]
+N: An der Wand hängt das Foto von Opa. Du fragst nicht weiter. [p0.8]
+
+## 06 dreihundert
+N: Samstag. Du wirst zehn. Oma kocht Suppe und guckt auf deine Füße. Du hast ihre Socken an. Du gehst wie ein Taucher. [p0.4]
+N: Emil bringt etwas Kleines, das er kaum tragen kann. Dein Onkel kommt nicht. Er schickt Uwe. [p0.3]
+UWE: Dreihundert Geschenke. Die gehören nicht ins Haus.
+ONKEL: Alle ins Wohnzimmer! Ich will ein Foto! [p0.4]
+N: So viele hat noch keiner gekriegt. Auf jedem klebt eine Karte. [p0.3]
+DU: Liebes Kind, alles Gute zum... bitte Alter eintragen. [p0.6]
+N: Und alle schweben. Das sagt keiner laut. [p0.3]
+DU: Liegt bestimmt am Papier. [p0.7]
+N: Unter der Decke ist kein Platz mehr. Sie drücken. [p0.5]
+N: Es knackt. [p0.6]
+ONKEL: War das die Kamera? [p0.8]
+
+## 07 ruck
+N: So ein Haus ist ja nirgends festgeschraubt. [p0.5]
+PAPA: Warum fährt denn der Baum runter? [p0.7]
+N: Zwei Meter. Vier. Das Dach vom Nachbarn kommt vorbei. [p0.4]
+N: Nur der Zettel fliegt nicht mit. Er geht einfach durch den Fußboden. [p0.4]
+N: Das Seil saust hinterher. Acht Meter. Neun. [p0.4]
+N: Ruck. [p0.9]
+N: Sechzehn Uhr zwölf. Die Suppe bleibt im Teller. Oma nicht. [p0.5]
+N: Stühle, Torte, Papa, alles rutscht. Emil hält sich an seinem Geschenk für dich fest. Und du stehst. In Omas Socken. [p0.5]
+EMIL: Ich muss um sechs zu Hause sein. [p0.5]
+N: Das Seil hat drei Stränge. Jetzt hat es noch zwei. [p0.8]
+
+## 08 papier
+N: Unten hält Uwe das Seil fest. Das hilft nichts. Er macht es trotzdem. [p0.4]
+N: Die Feuerwehr hat eine Leiter. Die ist neun Meter lang. [p0.5]
+PAPA: Die Geschenke müssen raus!
+DU: Ich hab noch gar keins ausgepackt! [p0.4]
+N: Papa kommt bis zum Teppich. Dann kommt er wieder zurück. [p0.5]
+N: Wo euer Haus stand, steht jetzt das Ordnungsamt. [p0.2]
+AMT: Wer hat denn hier Papier hingeworfen? [p0.4]
+N: Die Frau will es aufheben. Sie zieht noch mal. [p0.6]
+N: Der Ruck hat den Zettel aufgezogen. Das hat noch keiner geschafft.
+AMT: Da steht ja was! [p0.3]
+N: Du liegst oben auf dem Bauch und guckst durchs Loch. [p0.3]
+AMT: Gutschein! [p0.3]
+PAPA: Oh Gott. [p0.6]
+AMT: Einmal... Das N ist falsch rum. Einmal... nicht allein sein. [p1.3]
+DU: Wer schreibt denn so was? [p0.9]
+MAMA: Du. [p1.3]
+
+## 09 vier
+N: Mama setzt sich auf den Boden. Da, wo sie immer sitzt. [p0.5]
+MAMA: Du warst vier. [p0.7]
+N: Sie hat abends hier gesessen. Im Dunkeln, die Jacke noch an. Du bist aus dem Bett gekommen. [p0.6]
+N: Du hast nicht gefragt, was los ist. Du hast deinen Stift geholt. [p0.6]
+N: Siebenundzwanzig Buchstaben und eine Eins. Bei jedem hast du gefragt, wie der geht. [p0.7]
+N: Dann hast du ihn eingepackt. So, wie man mit vier einpackt. [p0.7]
+N: Du hast ihn vor sie hingelegt. Und der Fußboden hat geknackt. [p0.8]
+MAMA: Dich hab ich dann ins Bett getragen. Den Zettel nicht. [p0.7]
+DU: Warum hast du nie was gesagt?
+MAMA: Du hättest ihn sofort eingelöst. [p0.4]
+DU: Ja. Und? [p0.7]
+MAMA: Dann wäre er weg gewesen. [p1.3]
+N: Zehn Meter tiefer nimmt Uwe die Mütze ab. [p0.7]
+N: Dann reißt der zweite Strang. [p0.7]
+
+## 10 fenster
+N: Dreihundert Geschenke müssen raus. Und nur du kannst stehen, mit vierzig Kilo Oma an den Füßen. [p0.4]
+OMA: Aber einzeln! Sonst fallen wir! [p0.4]
+N: Ein Fahrrad. Noch ein Fahrrad. [p0.4]
+ONKEL: Was machst du denn da?
+DU: Auspacken. [p0.6]
+N: Bei hundert hört das Seil auf zu knacken. Bei zweihundert sinkt ihr. [p0.4]
+N: Dann hast du ein Teleskop in der Hand. Das wünschst du dir, seit du sieben bist. [p0.5]
+N: Es zieht nach oben. Wie alle anderen. [p0.6]
+N: Du machst die Hand auf. [p0.9]
+N: Dreihundert, alle raus. Ihr seid fast unten. Nur eine Ecke will nicht. [p0.4]
+N: Da hängt der Sportwagen. [p0.5]
+N: Papa macht die Leine los. [p0.4]
+PAPA: Na lauf. [p0.8]
+N: Und dann steht euer Haus wieder da. Ein bisschen schief. [p0.4]
+OMA: So. Suppe. [p0.8]
+
+## 11 einloesen
+N: Ein Geschenk ist noch da. Das von Emil. Es ist dein Stein. [p0.4]
+EMIL: Den hattest du bei mir vergessen. [p0.7]
+N: Um sieben klingelt es. Da steht dein Onkel. Er selbst. [p0.4]
+ONKEL: Ich hab gar nichts dabei.
+OMA: Dann komm rein. [p0.8]
+N: Dann sind alle weg. Der Zettel liegt in dem Loch im Flur. [p0.6]
+MAMA: Ich würde den jetzt gern einlösen. [p0.8]
+N: Du setzt dich auf den Boden. Sie setzt sich daneben. Keiner bindet Schuhe zu. [p0.9]
+N: Ihr sitzt da. Ziemlich lange. [p1.4]
+N: Dann raschelt es. Der Knoten geht von allein auf. [p0.9]
+N: Der Zettel kommt aus dem Loch. Ganz langsam, an den Jacken vorbei, zur offenen Tür raus. [p1.0]
+DU: Jetzt ist er weg. [p1.1]
+MAMA: Du nicht. [p1.5]
