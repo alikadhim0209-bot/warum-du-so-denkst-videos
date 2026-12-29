@@ -9,7 +9,7 @@ _h0, _h1, _n = _s.index('# ---------- Haus ----------'), _s.index('# ---------- 
 _s = _s[:_h0] + "\n_VOR = set(o.name for o in bpy.data.objects)\n" + _s[_h0:_h1] + "\n_HAUS = [o for o in bpy.data.objects if o.name not in _VOR]\n" + _s[_n:]
 for a, b in (("VIEW = sys.argv[sys.argv.index('--view') + 1] if '--view' in sys.argv else 's'", "VIEW = 's'"),
              ("text('BUS', -2.05, 3.83, .005, .78, GELB_, rot=(0, 0, 0), extrude=.001)", ""),
-             ("for zz in Z_:", "for zz in ():"), ("latten(-4.95, -.8, 5.0); latten(.8, 5.3, 5.0)", "latten(-4.95, -2.9, 5.0); latten(2.7, 5.3, 5.0)"),
+             ("for zz in Z_:", "for zz in ():"), ("text('7', .88, WY - .06, 1.84, .19, '#ffffff')", "text('22', .88, WY - .06, 1.84, .17, '#ffffff')"), ("latten(-4.95, -.8, 5.0); latten(.8, 5.3, 5.0)", "latten(-4.95, -2.9, 5.0); latten(2.7, 5.3, 5.0)"),
              ("for s in (-1, 1):                                # Torpfosten; Torfluegel steht nach innen offen", "for s in ():"), ("latten(5.12, 6.1, -.66, True, '#6fb0a6')", ""), ("(-5.5, 13.5, 6.4, 1.3), (6.0, 14, 6.6, 1.3), ", "")):
     assert a in _s, a
     _s = _s.replace(a, b)
