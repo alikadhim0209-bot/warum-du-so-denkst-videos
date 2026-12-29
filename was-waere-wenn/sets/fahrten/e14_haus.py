@@ -166,3 +166,12 @@ _B6 = {
     },
 }
 F('e14_haus', {n + '_' + ANSICHT: v for n, v in _B6.get(ANSICHT, {}).items()})
+# ---- Kurzgeschichte Wecker (k02, hochkant): die Haustuer bei Nacht (nur Ansicht n) ----
+if ANSICHT == 'n':
+    def _hk(a, za, b, zb, li):
+        return [{'pos': a, 'ziel': za, 'linse': li}, {'pos': b, 'ziel': zb, 'linse': li}]
+    for _i, _s in {'k2_klopf': _hk((1.75, 6.9, 1.62), (.08, 9.2, 1.42), (1.5, 7.25, 1.6), (.08, 9.2, 1.44), 31),
+                   'k2_auf': _hk((-1.15, 6.2, 1.85), (.1, 9.5, 1.42), (-1.0, 6.6, 1.82), (.1, 9.5, 1.42), 31),
+                   'k2_raus': _hk((-.25, 12.1, 1.72), (.02, 8.8, 1.62), (-.2, 11.75, 1.7), (.02, 8.8, 1.62), 33)}.items():
+        if _i in sys.argv[sys.argv.index('--fahrt') + 1].split(','):
+            fahrt('e14_haus', _i, _s, flicken=1 if '--final' not in sys.argv else 4)

@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), { spawnSync } = require('child
 const { createCanvas, ImageData } = require('@napi-rs/canvas');
 const R = require('./rig'), { INK, col, shade } = R;
 const F3 = () => require('./fahrt');
-const ROOT = path.join(__dirname, '..'), W = 1920, H = 1080, D = Math.PI / 180, NAH = .07;
+const ROOT = path.join(__dirname, '..'), { W, H } = require('./format'), D = Math.PI / 180, NAH = .07;
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, u) => a + (b - a) * u, st01 = (v, a, b) => { const u = cl((v - a) / (b - a)); return u * u * (3 - 2 * u); };
 const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const isKf = v => Array.isArray(v) && Array.isArray(v[0]) && typeof v[0][0] === 'number';

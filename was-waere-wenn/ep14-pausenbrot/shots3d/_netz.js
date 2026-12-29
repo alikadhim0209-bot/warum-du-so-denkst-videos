@@ -3,7 +3,7 @@
 // netz = { n, P: Float32(3n) Welt, N: Float32(3n), UV: Float32(2n), A: Float32(n) Helligkeit 0..1, R: Float32(n) frei (0..1), T: Uint32 Dreiecke, M: Uint8 je Dreieck }
 // stoff(m, C) fuellt C.r C.g C.b (linear) aus C.u C.v C.a C.q (=R) C.lod C.wx.. und darf C.nx.. verbiegen.
 const { createCanvas, ImageData } = require('@napi-rs/canvas');
-const W = 1920, H = 1080, cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const { W, H } = require('../../engine/format'), cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const LIN = new Float32Array(256), SRGB = new Uint8Array(4097); for (let i = 0; i < 256; i++) { const x = i / 255; LIN[i] = x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); } for (let i = 0; i <= 4096; i++) { const x = i / 4096; SRGB[i] = Math.round(255 * (x <= .0031308 ? x * 12.92 : 1.055 * Math.pow(x, 1 / 2.4) - .055)); }
 const hex = h => [1, 3, 5].map(i => LIN[parseInt(h.slice(i, i + 2), 16)]);
 

@@ -19,7 +19,9 @@ from multiprocessing import get_context
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FD = os.environ.get('FAHRTEN') or os.path.join(ROOT, 'build', 'fahrten')
-W, H = 1920, 1080
+sys.path.insert(0, os.path.join(ROOT, 'engine'))
+from format import masse, LB
+W, H = masse()
 OX = np.array([.375, .875, .125, .625])
 OY = np.array([.125, .375, .625, .875])
 NEAR = .06
@@ -67,7 +69,7 @@ def pose(F, u):
     pos = _bahn([k['pos'] for k in S], U, u)
     ziel = _bahn([k['ziel'] for k in S], U, u)
     li = math.exp(_bahn([math.log(k['linse']) for k in S], U, u)[0])
-    return pos, blick(pos, ziel), li / 36 * W
+    return pos, blick(pos, ziel), li / 36 * LB
 
 
 # ---------------------------------------------------------------- Rastern
@@ -596,7 +598,7 @@ class Fahrt:
         for i, k in enumerate(K):
             B = np.asarray(Image.open(os.path.join(s.dir, 'k%d.png' % i)).convert('RGB')).astype(F4)
             h, w = B.shape[:2]
-            c, r, f = np.array(k['pos'], float), blick(k['pos'], k['ziel']), k['linse'] / 36 * W * F.get('mass', 1)
+            c, r, f = np.array(k['pos'], float), blick(k['pos'], k['ziel']), k['linse'] / 36 * LB * F.get('mass', 1)
             iz, tr, m = s.raster(c, r, f, w, h)
             P, G = stuetzkarte(iz, tr, s.PL, h, w)
             if k.get('felder'):                   # Flicken: nur diese Rechtecke sind gerendert
@@ -745,7 +747,7 @@ def luecken(name, jobs=4):
     G[1:] |= G[:-1].copy() & (M.reshape(H // ka, ka, W // ka, ka).sum((1, 3)) > 0)[1:]
     from scipy import ndimage
     lab, m = ndimage.label(G, np.ones((3, 3)))
-    k = _F.KF[0] / (_F.F['stuetzen'][0]['linse'] / 36 * W)              # Massstab Vorschau/fertig
+    k = _F.KF[0] / (_F.F['stuetzen'][0]['linse'] / 36 * LB)              # Massstab Vorschau/fertig
     kh, kw = _F.KG.shape[1:]
     R = []
     for sl in ndimage.find_objects(lab):
@@ -756,7 +758,7 @@ def luecken(name, jobs=4):
     c, _, f = pose(_F.F, U[i])
     S = [q for q in from_ if not q.get('nur_bild')]
     ziel = _bahn([q['ziel'] for q in S], np.array([q['u'] for q in S], float), U[i]) if len(S) > 1 else np.array(S[0]['ziel'])
-    print(json.dumps({'prozent': [round(v, 3) for v in n], 'max': max(n), 'u': U[i], 'pos': [float(v) for v in c], 'ziel': [float(v) for v in ziel], 'linse': f / W * 36, 'felder': R}))
+    print(json.dumps({'prozent': [round(v, 3) for v in n], 'max': max(n), 'u': U[i], 'pos': [float(v) for v in c], 'ziel': [float(v) for v in ziel], 'linse': f / LB * 36, 'felder': R}))
 
 
 if __name__ == '__main__':
