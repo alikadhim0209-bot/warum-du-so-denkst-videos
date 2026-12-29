@@ -31,7 +31,7 @@ Titel für Meldungen: „Was wäre, wenn deine LAUNE das WETTER macht?“ (Ali.c
 - Figuren an einer Überblendung flackern: Figuren nie daran koppeln, Schnitte Bild für Bild ansehen.
 - Arm liegt über dem Gesicht: `armhinten`. Lange Rechnungen mit `setsid` lösen.
 - `S([z, 'Sie'])` trifft auch kleines „sie“.
-- **Raumklang** (`r_…`) als Raum melden (`k.raum`), nicht als Geräusch.
+- **Raumklang** immer als `k.sfx('raum', 0, vol, { was: 'r_garten', dauer: k.d })`, nie als einzelnes Geräusch `r_garten`. Muster: `ep16-stufen/shots3d/`, Kapitel von Teil G.
 - Schilder, Kalender und Zahlen zuerst gegen das Skript prüfen.
 
 ## Klänge
