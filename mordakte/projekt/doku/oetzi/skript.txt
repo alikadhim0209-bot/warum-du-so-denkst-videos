@@ -20,7 +20,7 @@
 [warm] Er ist ungefähr fünfundvierzig, einen Meter sechzig groß und wiegt rund fünfzig Kilo.
 @3d {"f":"dorf","m":"gesicht","o":"Gesicht frei erfunden","l":"ERBGUT, STUDIE VON 2023","amb":"wind"}
 [curious] Lange stellte man ihn sich hellhäutig vor, mit langen Haaren. Dann wurde zweitausenddreiundzwanzig sein Erbgut neu untersucht. [surprised] Und plötzlich sieht er ganz anders aus: dunkle Haut, braune Augen, wahrscheinlich eine GLATZE!
-@karte {"k":"k_europa","von":[21,43,1.15],"bis":[12.5,46,1.9],"pk":[[33.5,39.0,"Anatolien",0,1],[11.6,46.67,"Eisacktal",0,1]],"weg":[[[33.5,39.0],[27.5,41.3],[22,44],[16.5,45.8],[11.6,46.67]]],"wz":[[1,6]]}
+@karte {"k":"k_europa","von":[23,42.6,1.36],"bis":[21.5,43.2,1.42],"pk":[[33.5,39.0,"Anatolien",0,1],[11.6,46.67,"Eisacktal",1,1]],"weg":[[[33.5,39.0],[27.5,41.3],[22,44],[16.5,45.8],[11.6,46.67]]],"wz":[[1,6]]}
 [calm] Seine Vorfahren waren vor allem Bauern aus ^Anatolien, der heutigen Türkei. Er selbst ist vermutlich hier aufgewachsen, im ^Eisacktal in Südtirol.
 @3d {"f":"dorf","m":"schmerz","o":"nachgestellt","amb":"wind","snd":[["fire",0.5,0.15,8]]}
 [gently] Sein Rücken macht Probleme, sein Knie auch. Auf seiner Haut sind einundsechzig kleine Tätowierungen, viele genau an solchen Stellen. Vielleicht sollten sie den Schmerz lindern.
@@ -59,7 +59,7 @@
 [serious] Erst am dreiundzwanzigsten September wird er geborgen. Sein Bogen zerbricht, später auch sein Arm. [frustrated] Und kein einziger Archäologe ist dabei. [firm] An einem Tatort wäre das eine Katastrophe.
 @3d {"f":"labor","m":"beil","o":"nachgestellt","l":"INNSBRUCK, 24. SEPTEMBER 1991","amb":"raum"}
 [curious] Einen Tag später sieht der Archäologe Konrad Spindler das Beil. [shocked] Sein Urteil: mindestens VIERTAUSEND Jahre alt!
-@karte {"k":"k_joch","von":[10.86,46.80,1.2],"bis":[10.842,46.782,1.7],"pk":[[10.913,46.858,"Vent, Österreich"],[10.8405,46.7794,"Fundstelle",0,1],[10.849,46.731,"Vernagt, Italien"]]}
+@karte {"k":"k_joch","von":[10.86,46.79,1.3],"bis":[10.8415,46.7815,3.1],"pk":[[10.853,46.7885,"Österreich"],[10.8405,46.7794,"Fundstelle",0,1],[10.8315,46.7705,"Italien"]]}
 [amused] Und weil es so nah an der Grenze ist, wird nachgemessen. Zwischen ^Österreich und Italien entscheiden am Ende ^zweiundneunzig Meter. Er gehört nach ^Italien.
 @3d {"f":"labor","m":"schirm","o":"frei nachgestellt","l":"BOZEN, SOMMER 2001","amb":"raum","snd":[["heart",2,0.22,6]]}
 [tense] Lange heißt es: Er ist wohl erfroren. Bis der Radiologe Paul Gostner dieses Bild sieht. [whispers] Links in der Schulter, etwa zwei Zentimeter lang … ein Pfeil. [firm] Nach zehn Jahren wird aus einem Unglück ein MORDFALL.
@@ -80,7 +80,7 @@
 @frage {"t":"Warum blieb das Beil liegen?","u":"Schreib es, bevor du die Theorien hörst"}
 [curious] Jetzt du: ^Warum lässt ein Mörder das Wertvollste liegen? ^Schreib es in die Kommentare, bevor du die Theorien hörst.
 ## theorien | Drei Theorien | c
-@sicht {"n":"THEORIE EINS","t":"Rache","u":"Alexander Horn, Kripo München","bg":["dorf","messer",{}]}
+@sicht {"n":"THEORIE EINS","t":"Rache","u":"Alexander Horn, Kripo München","bg":["joch","pfeil",{}]}
 [firm] Theorie eins: Rache.
 @3d {"f":"buero","m":"profiler","o":"Symbolszene","amb":"raum","snd":[["papier",0.6,0.25]]}
 [serious] Das Museum holt sich Hilfe von einem echten Profiler: Alexander Horn, Münchner Kriminalpolizei. [tense] Sein Bild: Es gab einen Kampf. Ötzi überlebt ihn und geht. Aber jemand folgt ihm und schießt aus dem Hinterhalt, aus etwa dreißig Metern.
@@ -115,7 +115,7 @@
 [serious] Im November folgt die nächste Studie. Ein Team um den Arzt Jochen Weber sagt: Ötzi hat den Schuss wahrscheinlich noch STUNDEN überlebt. [sad] Und sein Arm? Vielleicht presste er damit die Wunde zu.
 @3d {"f":"berg","m":"verletzt","o":"Vermutung, nicht bewiesen","amb":"wind","snd":[["schritte_schnee",0.5,0.3]]}
 [tense] Dann könnte ihn der Pfeil schon beim Aufstieg getroffen haben. [whispers] Und der Fundort … wäre gar nicht der Tatort.
-@gegen {"t":"Der Bruch am Schädel","h":["STUDIE VON 2007","STUDIE VON 2025"],"a":"Sturz oder Schlag auf den Kopf","b":"Vielleicht nur die normale Knochenform","bg":["labor","schirm",{}]}
+@gegen {"t":"Der Bruch am Schädel","h":["STUDIE VON 2007","STUDIE VON 2025"],"a":"Sturz oder Schlag auf den Kopf","b":"Vielleicht nur die normale Knochenform","bg":["labor","modell",{}]}
 [mysterious] Und der Bruch am Schädel? ^Früher dachte man an einen Sturz oder einen Schlag. ^Jetzt heißt es: Vielleicht sind das nur die normale Form des Knochens!
 @words {"t":["Neu.","Spannend.","Nicht bewiesen."],"bg":["joch","leer",{}]}
 [firm] Bewiesen ist das nicht. Andere Fachleute sagen, er sei schnell verblutet. Und wie passt das alles zu seinem vollen Magen? [quietly] Das ist noch offen.
