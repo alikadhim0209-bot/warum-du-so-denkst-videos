@@ -9,3 +9,4 @@ export*from'./o_tisch.js';
 export*from'./o_stadt.js';
 export*from'./o_bahnhof.js';
 export*from'./o_laden.js';
+export*from'./o_amt.js';

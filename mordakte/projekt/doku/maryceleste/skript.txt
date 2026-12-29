@@ -30,7 +30,7 @@
 [calm] Dazu kommt eine kleine Mannschaft: zwei Steuerleute, ein Koch und vier Matrosen. [firm] Zusammen sind das zehn Menschen.
 @karte {"k":"k_nordsee","von":[7.9,54.3,1.3],"bis":[8.1,54.4,1.6],"pk":[[8.5,54.72,"Föhr",0,1],[8.33,54.65,"Amrum",1,1],[7.45,53.45,"Ostfriesland",0,1]]}
 [curious] Und was viele nicht wissen: Alle vier Matrosen kommen aus Deutschland. Die Brüder Volkert und Boy Lorenzen von der Insel ^Föhr. Arian Martens von ^Amrum. Und Gottlieb Goudschaal aus ^Ostfriesland.
-@zitat {"t":"“Our vessel is in beautiful trim and I hope we shall have a fine passage.”","u":"Benjamin Briggs an seine Mutter, 3. November 1872","bg":["kajuete","brief",{}]}
+@zitat {"t":"“Our vessel is in beautiful trim and I hope we shall have a fine passage.”","u":"Benjamin Briggs an seine Mutter, 3. November 1872","bg":["kajuete","uhr",{}]}
 [hopeful] Kurz vor der Abfahrt schreibt Briggs an seine Mutter: „Unser ^Schiff ist in wunderbarem Zustand, und ich hoffe, wir haben eine gute Überfahrt.“
 ===
 ## tag | Die letzte Fahrt | c
