@@ -11,7 +11,7 @@ Fest: Skript, Regel, Rechentabelle (`plan.md`). **Die Stimmen sind Platzhalter**
 **Riesenschritte:** Alle gehen mit langen Beinen wie Störche, Knie hoch, ernstes Gesicht. DU auch, bis zum Schluss.
 
 ## Kulissen (Meter; x rechts, y nach hinten, z hoch)
-**`e18_bach`** Bach läuft in die Tiefe, Wasser x −0,8…0,8, Spiegel z −0,3. DUs Seite x < 0, Miras Seite x > 0. Standplätze DU (−0,98, 0), Mira (0,98, 0). Weide (−3,3, 3,2). Ansichten `t` Tag · `n` Nacht · `m` Mühle, Nacht, ohne Weide.
+**`e18_bach`** Bach läuft in die Tiefe, Wasser x −0,62…0,62, Spiegel z −0,3. DUs Seite x < 0, Miras Seite x > 0. Standplätze DU (−0,80, 0), Mira (0,80, 0). Weide (−3,3, 3,2). Ansichten `t` Tag · `n` Nacht · `m` Mühle, Nacht, ohne Weide.
 **`e18_strasse`** Straße längs x. Die Haustür der Ansicht liegt bei (0, 0), Front schaut nach −y. Klingel neben der Tür. Gegenüber (Front y −11, schaut nach +y) wohnt Frau Lindner. Zum Bach geht es nach −x. Ansichten `m` Miras altes Haus, Nacht, leer, keine Gardinen · `d` DUs Haus, Nacht · `t` DUs Haus, Tag · `a` DUs Straße, Sonntagabend, alle Türen offen · `n` Miras neues Haus, Nacht.
 **`e18_klein`** kleine Räume: `f` Flur mit Matratze · `s` Supermarkt · `k` Kirche · `g` Garten nebenan · `w` Wohnzimmer.
 **Seiten bleiben gleich:** Zum Bach hin ist im Bild bei Mira immer links, bei DU immer rechts. DU trägt der Einbrecher von rechts, Mira trägt der Polizist von links.

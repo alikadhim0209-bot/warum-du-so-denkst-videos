@@ -16,7 +16,7 @@ Folgt daraus, wird nur gezeigt, nie als Regel gesagt:
 5. Fahren zählt wie Laufen, auch Rad und Auto. Darum hilft kein Auto, und im Laster sitzen vier Fahrer. Das bereitet „nur vier Leute“ vor. Im Bild: vier Zähler nebeneinander in der Fahrerkabine.
 6. Der Zähler sitzt als Band am Handgelenk, große leuchtende Zahl. Bei 0 wird sie rot. Er ist das Bildzeichen der Folge.
 
-**Warum die beiden sich nicht einfach umarmen:** Der fehlende Schritt geht über den Bach, 1,60 m breit. Die Arme reichen je 60 cm, 40 cm bleiben. Beim Strecken sind beide schon hineingefallen. Wer springt, kommt nicht mehr nach Hause: zwei Schritte fehlen, und bis Mitternacht draußen stehen darf DU nicht. Genau die könnte Papa tragen. Das wird in 04 offen gefragt und mit „Und wenn mal was ist?“ abgelehnt. Es ist kein Loch, es ist der Kern.
+**Warum die beiden sich nicht einfach umarmen:** Der fehlende Schritt geht über den Bach, 1,25 m breit. Von Schulter zu Schulter sind es 1,60 m, die Arme reichen je 60 cm: 40 cm bleiben. Beim Strecken sind beide schon hineingefallen. Wer springt, kommt nicht mehr nach Hause: zwei Schritte fehlen, und bis Mitternacht draußen stehen darf DU nicht. Genau die könnte Papa tragen. Das wird in 04 offen gefragt und mit „Und wenn mal was ist?“ abgelehnt. Es ist kein Loch, es ist der Kern.
 
 ## Rechentabelle (alle Zahlen im Film)
 Orte auf dem Weg, gezählt in DUs Schritten ab DUs Tür: DU-Tür 0 · Bach 500 | 501 · vor Miras Klingel 1.000 · Miras Klingel 1.001. Über die Weide und über die Mühle gleich lang.
@@ -27,7 +27,7 @@ Orte auf dem Weg, gezählt in DUs Schritten ab DUs Tür: DU-Tür 0 · Bach 500 |
 | rüber und zurück (04) | 501 + 501 = 1.002, es fehlen 2 |
 | Frau Lindner (04) | Bett–Fenster 5, Fenster–Bett 5 = 10, Rest 990. Samstagabend sitzt sie noch am Fenster: 995 (09) |
 | Stadt (04) | 30.000 Leute × rund 35 = etwas über eine Million je Nacht |
-| Spinat (05) | 1,6 m Bach auf 2 × 400 m = 0,2 % längere Schritte, rund 3 mm Wuchs je 1,45 m. Darum „drei Millimeter“. Gemessen: 2 mm, fehlt 1 |
+| Spinat (05) | 1,25 m Bach auf 2 × 400 m = 0,16 % längere Schritte, rund 2,3 mm Wuchs je 1,45 m. Darum „drei Millimeter“. Gemessen: 2 mm, fehlt 1 |
 | sechs Meter (05) | 4.001 : 1.000 × 1,45 m = 5,80 m |
 | DUs Weg (07) | Zähler 500 am Bach, 499 drüben. Bei Zähler 80 sind es noch 81 bis zur Klingel. Zähler 0 = ein Schritt davor |
 | Handschuh (07) | einer liegt bei Zähler 200, der zweite trifft die Klingel (08) |
@@ -104,3 +104,17 @@ Neu, nur Liste: zaehler_tick (ein Schritt weniger), zaehler_null (tiefer Schluss
 | Ep 17 Wetter | ganze Stadt macht mit, eine Randfigur hat recht | keiner hat gelogen, zwei hatten dieselbe Idee |
 | Kanalvideo „Atmen kostet Geld“ | Vorrat, der täglich schrumpft | der Vorrat verfällt, Sparen hilft niemandem |
 | bekanntes Muster „Geschenke, die sich kreuzen“ | zwei tun gleichzeitig dasselbe | danach löst es die Stadt, nicht das Paar |
+
+## Besetzung (Vorschlag, nur Stimmen aus `audio/elevenlabs/stimmen.json`, Preis fragt die Leitung ab)
+| Rolle | Stimme | Zeichen ungefähr |
+|---|---|---|
+| N | Enno | 5632 |
+| DU | Ben | 264 |
+| MIRA | Merle | 210 |
+| LINDNER | Irene (klingt wie Oma aus Folge 14) | 188 |
+| PAPA | Christian | 108 |
+| POLIZIST | Volker | 64 |
+| MANN | Hobbs | 44 |
+| MAMA | Sabine | 33 |
+| NACHBAR | Simon Sunday | 32 |
+| EINBRECHER | Timon | 21 |

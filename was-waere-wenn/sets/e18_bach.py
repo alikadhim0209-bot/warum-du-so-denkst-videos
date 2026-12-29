@@ -1,6 +1,6 @@
 """Folge 18 "Schritte": der Bach mit der Weide.  Ansichten: t = Tag (03, 05), n = Nacht (07, 10, 11, 12), m = Nacht bei der Muehle (07, ohne Weide)
-Meter: x rechts, y nach hinten, z hoch. Der Bach laeuft in die Tiefe (y), Wasser x -.8..0.8 (1,60 m), Spiegel z -.3, beide Ufer z 0.
-DUs Seite x < 0, Miras Seite x > 0. Trampelpfad laengs x bei y 0, Uferkante x +-.82: dort stehen die beiden (x +-.98).
+Meter: x rechts, y nach hinten, z hoch. Der Bach laeuft in die Tiefe (y), Wasser x -.62..0.62 (1,25 m), Spiegel z -.3, beide Ufer z 0.
+DUs Seite x < 0, Miras Seite x > 0. Trampelpfad laengs x bei y 0, Uferkante x +-.64: dort stehen die beiden (x +-.80).
 Weide: Stamm (-3.3, 3.2), Krone bis z 6. Laternen (-2.5, -.9 dahinter 1.5) und (2.9, 1.5). Kamera schaut nach +y."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -20,9 +20,9 @@ def lauf(y):
 
 
 def H(x, y):
-    d = abs(x - lauf(y)); k = min(1, max(0, (d - .78) / .16)); k = k * k * (3 - 2 * k)
+    d = abs(x - lauf(y)); k = min(1, max(0, (d - .60) / .16)); k = k * k * (3 - 2 * k)
     g = .025 * mn.noise(Vector((x * .9, y * .9, 2))) + (min(1, (d - 6) / 14) * (.35 * mn.noise(Vector((x * .11, y * .11, 7))) + .22) if d > 6 else 0)
-    if abs(y) < .8 and d > .8:
+    if abs(y) < .8 and d > .62:
         g *= .3
     return -.62 * (1 - k) + g * k
 
@@ -30,14 +30,14 @@ def H(x, y):
 def erde(x, y):
     d = abs(x - lauf(y)); n = .1 * mn.noise(Vector((x * 2.2, y * 2.2, 4)))
     pf = .5 + (.42 - abs(y + .12 * math.sin(x * 1.1)) + n) * 2 if 0 < 1 else 0
-    return max(0., min(1., max(pf, .5 + (.93 - d + n) * 3)))
+    return max(0., min(1., max(pf, .5 + (.75 - d + n) * 3)))
 
 
 X = stufen((-60, -14, 4), (-14, -1.3, .22), (-1.3, 1.3, .045), (1.3, 9, .22), (9, 60, 4)); Y = stufen((-14, -4, .5), (-4, 6, .14), (6, 24, .4), (24, 90, 4))
 gitter(X, Y, H, zweierlei(('#5c9a3c', '#4a8a33'), ('#8a6a48', '#6d5238'), rauh=(.95, .9), sk=(.8, 4), stoss=.6), maske=erde)
 _l = np.vectorize(lauf); _e = np.vectorize(erde)
-rasen([(-9, -5, 9, 7, 75), (-14, 6, 20, 20, 16)], H, cols=('#6cb83c', '#93cc4e', '#4c9a33', '#a9c95c'), h=.085, frei=lambda x, y: (np.abs(x - _l(y)) < .84) | (_e(x, y) > .55))
-bluemchen(150, -8, -4, 8, 7, H, lambda x, y: abs(x - lauf(y)) < 1.0 or erde(x, y) > .4)
+rasen([(-9, -5, 9, 7, 75), (-14, 6, 20, 20, 16)], H, cols=('#6cb83c', '#93cc4e', '#4c9a33', '#a9c95c'), h=.085, frei=lambda x, y: (np.abs(x - _l(y)) < .66) | (_e(x, y) > .55))
+bluemchen(150, -8, -4, 8, 7, H, lambda x, y: abs(x - lauf(y)) < .85 or erde(x, y) > .4)
 
 
 def wasser():
@@ -62,9 +62,9 @@ for i in range(120):                                       # Ufersteine, der Tri
     y = R.uniform(-5, 16); s = R.choice((-1, 1)); r = R.uniform(.05, .15)
     if abs(y) < .75:
         r *= .5
-    ball(lauf(y) + s * (.8 - r * .3), y, -.24 + R.uniform(-.04, .05), r, R.choice(ST), (1.25, 1, .7), lumpy=.18, sub=2)
+    ball(lauf(y) + s * (.62 - r * .3), y, -.24 + R.uniform(-.04, .05), r, R.choice(ST), (1.25, 1, .7), lumpy=.18, sub=2)
 for s in (-1, 1):                                          # flache Trittsteine an beiden Kanten
-    ball(s * 1.0, 0, -.035, .3, ST[2], (.8, 1.15, .22), lumpy=.08, sub=3)
+    ball(s * .82, 0, -.035, .3, ST[2], (.8, 1.15, .22), lumpy=.08, sub=3)
 
 
 def schilf(x, y, n):
@@ -79,8 +79,8 @@ def schilf(x, y, n):
 for y in (1.9, 2.8, 4.2, 5.6, 7.5, 9.5):
     for s in (-1, 1):
         if R.random() < .8:
-            schilf(lauf(y) + s * .72, y + R.uniform(-.3, .3), 26)
-schilf(-.8, -2.3, 24); schilf(.8, -2.8, 24)
+            schilf(lauf(y) + s * .55, y + R.uniform(-.3, .3), 26)
+schilf(-.62, -2.3, 24); schilf(.62, -2.8, 24)
 
 
 def rohr(P_, R_, m, n=12):
@@ -141,7 +141,7 @@ if NACHT:
         a, e = R.uniform(.2, 2.94), R.uniform(.12, 1.0); ball(math.cos(a) * math.cos(e) * 200, math.sin(a) * math.cos(e) * 200, math.sin(e) * 200, R.uniform(.16, .36), m, sub=1)
 else:
     Z_ = sonne(44, (.5, .86), 4.1, '#fff0d0', .35); himmelrund([(0, '#e4f5ff'), (.12, '#b0dfff'), (.5, '#52a9f2'), (1, '#3f92e2')], .8, Z_, '#fff2c4', 90, .75); wolken([(30, 130, 40, 11), (-40, 125, 46, 12)], k=.5)
-AN = {'du': (-.98, 0, 0), 'mira': (.98, 0, 0), 'mitte': (0, 0, -.3), 'weide': (-3.3, 3.2, 0)}
+AN = {'du': (-.80, 0, 0), 'mira': (.80, 0, 0), 'mitte': (0, 0, -.3), 'weide': (-3.3, 3.2, 0)}
 camera((0, -6, 1.6), (0, 0, 1.2), 30)
 if __name__ == '__main__':
     render('e18_bach', VIEW, AN, exposure=EX)
