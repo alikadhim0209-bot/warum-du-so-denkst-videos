@@ -1,0 +1,51 @@
+// Herrn Bocks Obstladen. Fassade z=0 (vorn +z), Gehweg bis 3.3, Straße, Gegenseite. KX/KY Kasten, KN Knopf
+import {T,V,lerp,clamp,stufe,zufall} from 'fakten3d';import * as W from 'welt';import * as D from './dinge.js';
+const PI=Math.PI,{sin,cos}=Math;
+export const KAST=V(-.22,2.13,.005),KN=V(.585,1.37,.02),SCH=V(-.22,2.455,.004),UHR=V(1.125,2.36,.02),KIST=[.585,2.32],SONNE=[-3.6,5.4,6.0];
+const GR='seide:#1f5a40',CR='putz:#ecdcbc',HO='holz:#a8763f';
+const fassade=(B,o,b)=>{
+  B.boden(26,3.5,'gehweg:#cfc6b4',[0,0,1.55]);B.q(26,.13,.15,'stein:#c4bba9',[0,-.128,3.37],null,{r:.012});
+  // Wandflächen um Schaufenster (-2.3..-.80 x .78..2.20) und Tür (.70..1.55 x 0..2.10)
+  const w=(x0,x1,y0,y1)=>B.fl(x1-x0,y1-y0,CR,[(x0+x1)/2,(y0+y1)/2,0]);w(-2.75,-2.3,0,3.1);w(-2.3,-.8,2.20,3.1);w(-.8,.70,0,3.1);w(.70,1.55,2.10,3.1);w(1.55,2.05,0,3.1);
+  B.q(3.55,.30,.05,'stein:#b9ad97',[-1.0,0,.02],null,{r:.008});B.q(.55,.30,.05,'stein:#b9ad97',[1.80,0,.02],null,{r:.008});
+  // Schaufenster: Rahmen, Scheibe, Brüstung
+  B.fl(1.5,.50,GR,[-1.55,.53,.004]);for(const x of [-2.07,-1.55,-1.03])B.q(.42,.34,.02,GR,[x,.36,.012],null,{r:.008});for(const x of [-2.27,-1.55,-.83])B.q(.06,1.42,.09,GR,[x,.78,.01],null,{r:.008});for(const y of [.76,2.16])B.q(1.5,.06,.11,GR,[-1.55,y,.012],null,{r:.008});B.fl(1.40,1.38,'scheibe:#eaf5fa',[-1.55,1.48,-.03]);
+  // Türrahmen, Tür (Glas, Sprosse, Klinke)
+  for(const x of [.72,1.53])B.q(.075,2.12,.12,GR,[x,0,.01],null,{r:.008});B.q(.88,.08,.12,GR,[1.125,2.06,.01],null,{r:.008});B.in([1.125,0,-.04],null,1,()=>{for(const s of [-1,1])B.q(.10,2.03,.045,GR,[s*.325,.015,0],null,{r:.006});for(const [y,h] of [[.015,.42],[1.02,.07],[1.94,.10]])B.q(.56,h,.045,GR,[0,y,0],null,{r:.006});B.fl(.56,.60,'scheibe:#eaf5fa',[0,.73,0]);B.fl(.56,.86,'scheibe:#eaf5fa',[0,1.50,0]);B.stab([.30,1.0,.03],[.30,1.0,.075],.009,'gold:#c8a562');B.stab([.30,1.0,.07],[.18,1.0,.07],.010,'gold:#c8a562')});B.q(1.0,.05,.34,'stein:#c9bfaa',[1.125,-.012,.16],null,{r:.01});
+  // Gesims und Brett mit gemalten Früchten
+  B.q(4.9,.10,.16,'stein:#d8ccb2',[-.35,3.05,.05],null,{r:.02});B.q(4.9,.05,.10,'stein:#d8ccb2',[-.35,2.98,.03],null,{r:.012});
+  B.q(2.5,.36,.05,GR,[-1.50,2.60,.03],null,{r:.012});B.tafel(2.4,.28,'obstbrett72',(g,W2,H2)=>{g.fillStyle='#1f5a40';g.fillRect(0,0,W2,H2);g.strokeStyle='#e8c566';g.lineWidth=H2*.03;g.strokeRect(H2*.07,H2*.07,W2-H2*.14,H2*.86);const F=['#cf3328','#e2a22a','#86ab3d','#7d3f7f','#cf3328','#e07b28','#86ab3d'];for(let i=0;i<7;i++){const x=W2*(.10+i*.133),y=H2*.53,r=H2*.25;g.fillStyle=F[i];if(i===1){g.lineWidth=r*.62;g.lineCap='round';g.strokeStyle='#f0c02c';g.beginPath();g.arc(x,y-r*1.25,r*1.55,.75,2.4);g.stroke()}else if(i===3){for(let k=0;k<8;k++){g.beginPath();g.arc(x+[-.5,0,.5,-.3,.3,0,-.15,.2][k]*r*1.2,y+[-.6,-.6,-.6,-.05,-.05,.45,.2,.75][k]*r*.9,r*.36,0,7);g.fill()}}else{g.beginPath();g.arc(x-r*.28,y,r*.80,0,7);g.arc(x+r*.28,y,r*.80,0,7);g.fill()}g.strokeStyle='#5a3a20';g.lineWidth=r*.14;g.beginPath();g.moveTo(x,y-r*.7);g.lineTo(x+r*.12,y-r*1.15);g.stroke();g.fillStyle='#6fa04a';g.beginPath();g.ellipse(x+r*.42,y-r*1.0,r*.34,r*.16,-.4,0,7);g.fill()}},[-1.50,2.78,.0565],null,{px:1600,rau:.6});
+  // Markise: gestreift, mit Volant
+  const n=12;for(let i=0;i<n;i++){const x=-2.44+(i+.5)*1.72/n,m=i%2?'stoff:#f3ead6':'stoff:#3f8a57';B.fl(1.72/n,.98,m,[x,2.31,.46],[-PI/2+.36,0,0],{});B.fl(1.72/n,.15,m,[x,2.075,.922],[0,0,0],{});B.dreh([[0,-.03],[1.72/n/2,0]].map(p=>[p[0],p[1]]),m,[x,2.0,.922],[PI/2,0,0],{seg:16})}for(const x of [-2.44,-.72]){B.stab([x,2.14,.915],[x,2.05,.03],.010,'metall:#8a8d90')}B.stab([-2.46,2.145,.915],[-.70,2.145,.915],.012,'metall:#8a8d90');
+  // Auslage: schräge Kisten auf Böcken
+  for(const [y,z,h] of [[.62,.24,.62],[.42,.62,.42]]){for(const x of [-2.2,-1.55,-.92])B.q(.05,h,.05,HO,[x,0,z],null,{r:.005});B.q(1.40,.03,.36,HO,[-1.56,y-.02,z],[.22,0,0],{r:.006})}
+  for(let r=0;r<2;r++)for(let i=0;i<3;i++)B.in([-2.02+i*.46,r?.43:.63,r?.62:.24],[.22,0,0],1,()=>W.kiste(B,{b:.43,h:.12,t:.33,holz:'holz:#cf9f66',deckel:false}));
+  // Fensterstock darüber
+  B.fl(5.2,3.4,CR,[-.35,4.78,0]);for(const x of [-2.05,-.35,1.35]){B.q(1.12,.09,.12,'stein:#e6dcc6',[x,3.62,.05],null,{r:.012});for(const s of [-1,1])B.q(.09,1.55,.05,'stein:#e6dcc6',[x+s*.50,3.70,.02],null,{r:.008});B.q(1.12,.12,.10,'stein:#e6dcc6',[x,5.24,.04],null,{r:.012});B.in([x,3.70,.14],null,1,()=>W.fenster(B,{w:.92,h:1.54,sprossen:1,aussicht:null,rahmen:'seide:#f3efe6',bank:false,griff:false}));B.fl(.92,1.54,'matt:#2b3138',[x,4.47,-.10]);for(const s of [-1,1])B.fl(.24,1.46,'stoff:#efe6d2',[x+s*.33,4.47,-.08]);if(x!==-.35)for(let i=0;i<5;i++)B.in([x-.36+i*.18,3.71,.16],null,.9,()=>{B.kug(.07,'matt:#4f7a3a',[0,.05,0],{seg:8,ringe:6});for(let k=0;k<4;k++)B.kug(.030,'matt:'+['#d23c4b','#e8729a','#f2c33a'][(i+k)%3],[.06*cos(k*1.6+i),.10+.02*(k%2),.06*sin(k*1.6+i)],{seg:7,ringe:5})})}
+  // Fallrohr, Wandlampe
+  B.stab([1.98,0,.07],[1.98,6.2,.07],.045,'metall:#8c9290');for(const y of [.5,2.2,4])B.zyl(.052,.04,'metall:#7a807e',[1.98,y,.07]);
+  // Leitung vom Knopf zum Kasten: Ursache liegt offen
+  B.rohr([[.585,1.43,.022],[.585,1.98,.022],[.565,2.02,.022],[.02,2.02,.022],[-.10,2.02,.022]],.0085,'plast:#6d7375',{seg:60,rund:10});for(const p of [[.585,1.62],[.585,1.86],[.40,2.02],[.14,2.02]])B.q(.032,.018,.026,'metall:#a6aaaa',[p[0],p[1]-.009,.014],p[1]>2?[0,0,PI/2]:null,{r:.004});
+};
+const innenraum=(B,o)=>{const an=o.abend;const k=an?1:.5;B.fl(4.3,3.1,'wand:#e6c98f',[-.6,1.5,-2.6]);for(const x of [-2.75,1.55])B.fl(2.6,3.1,'wand:#dcbd84',[x,1.5,-1.3],[0,x<0?PI/2:-PI/2,0]);B.boden(4.3,2.6,'dielen:#a9774a',[-.6,.01,-1.3]);B.fl(4.3,2.6,'wand:#efe4c8',[-.6,2.95,-1.3],[PI/2,0,0]);
+  for(const x of [-2.1,-1.0,.3])B.in([x,0,-2.42],null,1,()=>W.regal(B,{b:1.0,h:2.0,t:.32,n:4,holz:'holz:#9a6a3c',leer:true}));for(let r=0;r<4;r++)for(let i=0;i<18;i++){const x=-2.5+i*.182;if(zufall(i,r)>.86)continue;const a=zufall(i,r+7),y=.08+r*.485;if(a<.5){B.zyl(.055,.13,'plast:'+['#c9302a','#e0a12a','#6f9a3e','#8a4a7a','#d8c8a0'][Math.floor(zufall(i,r+3)*5)],[x,y,-2.36],null,{seg:16});B.zyl(.057,.02,'metall:#d8d4c8',[x,y+.13,-2.36],null,{seg:16})}else B.q(.13,.20,.10,'karton:'+['#c98f4a','#5f8fb0','#d8c49a','#b0483a'][Math.floor(zufall(i,r+4)*4)],[x,y,-2.36],[0,(a-.75)*.4,0],{r:.005})}
+  B.in([-1.45,0,-.62],null,1,()=>{B.q(1.5,.90,.42,'holz:#8a5a30',[0,0,0],null,{r:.01});B.q(1.6,.04,.52,'holz:#c08a50',[0,.90,0],null,{r:.012});B.in([.48,.94,-.02],null,1,()=>{B.q(.34,.10,.32,'lack:#8c2a22',[0,0,0],null,{r:.012});B.q(.30,.16,.18,'lack:#8c2a22',[0,.10,-.06],[-.25,0,0],{r:.02});B.q(.22,.07,.02,'matt:#20261f',[0,.24,-.02]);for(let i=0;i<12;i++)B.zyl(.012,.012,'plast:#f1ead6',[-.09+(i%4)*.06,.115+Math.floor(i/4)*.035,.06-Math.floor(i/4)*.028],[.9,0,0],{seg:14})})});
+};
+export const oben=.94,THEKE=-.62;
+const hof=(b,o)=>{ // Nachbarn, Straße, Gegenseite
+  const s=o.gegen;const g=D.bau(b,null,B=>{B.schatten=false;W.haus(B,{b:7.4,stock:3,art:'altbau',farbe:'#d99a72',laeden:'#4f7a6a',pos:[-6.5,0,-.05],rahmen:'#f3efe6',nr:7});W.haus(B,{b:8.2,stock:3,art:'backstein',farbe:'#a8563e',balkon:2,pos:[6.2,0,-.05],nr:11})},21);
+  if(s){D.bau(b,null,B=>{B.schatten=false;B.boden(60,6.2,'asphalt:#98938c',[0,-.12,6.55]);for(let i=-6;i<=6;i++)B.q(1.5,.004,.11,'matt:#efe9da',[i*3.2+.5,-.119,6.5],null,{r:.001});B.q(60,.13,.15,'stein:#c4bba9',[0,-.128,9.70],null,{r:.012});B.boden(60,3.2,'gehweg:#cfc6b4',[0,0,11.3]);B.in([0,0,12.9],[0,PI,0],1,()=>{const F=['#d8b06a','#a9b8a0','#c98a70','#dcc9a4','#8fa8b4'],A=['altbau','altbau','backstein','altbau','altbau'];for(let i=-2;i<=2;i++)W.haus(B,{b:8.4,stock:3,art:A[i+2],farbe:i===0?'#a8543c':F[i+2],balkon:i%2===0?2:0,laeden:i===-1?'#6a7f5a':false,blumen:true,pos:[i*8.5+1,0,0],nr:20+i*2,saat:i+5})});for(const x of [-6.2,3.4])W.laterne(B,{pos:[x,0,10.1],h:3.8});W.briefkasten(B,{pos:[-3.2,0,10.3],rot:PI,farbe:'#e3b321'})},22);W.baeume(b,[{art:'linde',hoehe:5.6,saat:4,farbe:'#c9a43a'},{art:'ahorn',hoehe:5.4,saat:8,farbe:'#c9742e'}],[{pos:[-9,0,10.5],s:1},{pos:[-1.2,0,10.6],s:.9,rot:2},{pos:[6.4,0,10.5],s:1,rot:1}],{nah:3})}
+  else D.bau(b,null,B=>{B.schatten=false;B.boden(50,6,'asphalt:#98938c',[0,-.12,6.4])},23);
+  if(o.baum!==false)W.baeume(b,[{art:'ahorn',hoehe:5.4,saat:8,farbe:'#cf7a30'}],[{pos:[-5.6,0,2.95],s:1},{pos:[6.6,0,2.95],s:1.02,rot:1}],{nah:5})};
+export function laden(b,o={}){const ab=o.abend,g={};b.umgebung('park',{staerke:ab?.22:.55});
+  const so=o.sonne||(ab?[-4,3,5]:SONNE);b.licht({sonne:so,farbe:ab?'#8fa6e0':'#fff0d4',staerke:ab?.75:2.9,umgebung:ab?.26:.50,weite:o.weite||4.2,ziel:o.ziel||[-.2,1.0,1.2],weich:5,kante:ab?.5:.30,kantenfarbe:ab?'#8fb0ff':'#ffe6bc',karte:o.karte||2048});b.aufheller(ab?.16:o.auf??.42,ab?'#9db4ff':'#ffeeda');
+  W.himmelswelt(b,ab?{art:'abend',sonne:[-4,.6,5],licht:false,oben:'#16234a',mitte:'#4a4a78',unten:'#d0785a',nebel:.004,wolken:3,um:.20,umgebung:'nacht'}:{art:'mild',sonne:so,licht:false,wolkenArt:'natur',oben:'#4f93d2',mitte:'#aed3e8',unten:'#f4ead2',nebel:.004});
+  b.look('warm',{farbtreu:.8,bloom:ab?.6:.35});if(!ab)b.dunst('#ffe9c8',{dichte:.002,hoehe:0,abfall:.2,sonne:.6});
+  hof(b,o);D.bau(b,null,B=>{fassade(B,o,b);innenraum(B,o)},2);
+  const A=[];for(let r=0;r<2;r++)for(let k=0;k<3;k++)for(let i=0;i<16;i++){const lag=i>=12;A.push({art:(k+r)%3,pos:[-2.02+k*.46+(lag?-.10+(i-12)*.075:-.15+(i%4)*.098)+.01*(zufall(i,k)-.5),(r?.43:.63)+(lag?.125:.055)-(lag?0:Math.floor(i/4)-1)*-.022*0+(.62-0)*0+(lag?0:0)-((lag?0:(Math.floor(i/4)-1)*.095))*.22,(r?.62:.24)+(lag?.0:(Math.floor(i/4)-1)*.095)]})}
+  D.aepfel(b,A,{r:.046});
+  g.kasten=D.kasten(b);g.kasten.position.copy(KAST);g.knopf=D.knopf(b);g.knopf.position.copy(KN);g.schild=D.holzschild(b,{breite:.46,apfel:!o.schildz});g.schild.position.copy(SCH);
+  g.uhr=D.bau(b,null,B=>W.uhr(B,{r:.165,zeit:ab?20.4:16+5/60,rahmen:'gold:#b9924a'}),4);g.uhr.position.copy(UHR);
+  if(o.kisten!==false){g.kisten=D.kisten(b,{n:o.kistn||3,breite:.41,beid:!!o.beid});g.kisten.position.set(...(o.kistp||[KIST[0],0,KIST[1]]));g.kisten.rotation.y=-.10}
+  if(ab){b.punkt([-1.45,2.5,-1.0],'#ffcf86',9,5);b.punkt([-1.2,1.7,.55],'#ffc77a',3.2,3.2);D.bau(b,null,B=>W.haengelampe(B,{pos:[-1.45,2.95,-1.0],l:.45,farbe:'email:#2f5f4a'}),6)}else b.punkt([-.9,2.4,-1.2],'#ffe0b0',4,4);
+  b.cam.near=.06;g.tick=t=>{g.uhr.tick?.(0)};g.uhr.tick?.(0);return g}
