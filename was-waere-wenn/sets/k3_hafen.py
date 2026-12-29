@@ -48,6 +48,16 @@ def backstube():
             if abs(x) > 1.05: box(x, 2.985, .03 + j * .23, .305, .03, .215, so, .012)
     for i in range(5): box(0, 2.4 - i * 1.7, 3.05, 5.4, .2, .22, mat('#8a5a36', .7, wood=True), .03)
     d = box(0, -1.5, 3.3, 5.6, 9.4, .1, mat('#e7d2a8', .9), 0); d.visible_shadow = False
+    # Rueckwand (nur aus dem Ofen heraus zu sehen): Tuer, Fenster in die Nacht, Kellen an Haken
+    box(0, -6.3, 0, 5.6, .2, 3.3, w, 0); gruppe(lambda: window(0, 0, 1.3, 1.3, 1.1, lit=False), 1.35, -6.18, 0, 180)
+    for j in range(5):
+        for i in range(17):
+            x = -2.55 + i * .32
+            if abs(x + 1.3) > .72: box(x, -6.185, .03 + j * .23, .305, .03, .215, so, .012)
+    box(-1.3, -6.17, 0, 1.24, .07, 2.3, '#fbf1de', .015); box(-1.3, -6.14, 0, 1.0, .07, 2.16, mat('#4f7fb0', .6, noise=.05), .02)
+    for z in (.2, 1.15): box(-1.3, -6.095, z, .7, .03, .8, mat('#5f8fc0', .6), .02)
+    ball(-.92, -6.05, 1.05, .045, mat('#e2ab3c', .3, .7)); box(.1, -6.17, 2.05, 1.1, .06, .07, mat('#8a5a36', .7, wood=True), .01)
+    for i in range(4): cyl(-.3 + i * .27, -6.1, 1.5, .012, .52, mat('#c9ced8', .3, .6)); ball(-.3 + i * .27, -6.1, 1.44, (.07, .09, .06, .08)[i], mat('#c9ced8', .3, .6), (1, .4, 1), sub=2)
     # Steinofen: Ziegel ringsum, Oeffnung mit Bogen
     zi = [mat(c, .9, noise=.2, noise_scale=8, bump=.4) for c in ('#b5573c', '#a64c36', '#c26a48', '#b0604a')]
     for j in range(17):

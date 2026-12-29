@@ -28,7 +28,7 @@ module.exports = (S0, T) => {
   // 3b Keiner steigt ein. Keiner steigt aus. Die Tuer geht auf, nichts passiert, ein Blatt weht hinein
   S([3, 'Keiner'], 's', 'vorbei', k => { k.weg([0, .7, 'lin']); k.hand(2); raum(k, 'r_garten', .4); k.sfx('bus_tuer', .1, .8); const au = k.kf([[.15, 0], [.75, 1, 'io']]); bus(k, -3.1, { tuer: au, leute: leute('fahrer', { emo: 'neutral' }, { emo: [[0, 'neutral'], [1.2, 'confused']] }) }); const u = clamp((k.t - .9) / 1.2); blatt(k, [mix(-1.6, .1, u), -2.9 + .3 * u, 1.4 + .5 * Math.sin(u * 6) * (1 - u) - .8 * u], k.t * 160); });
   // 3c Der Fahrer guckt hoch
-  S([3, 'Der', 2], 's', 'fahrer', k => { k.weg([0, .7, 'lin']); k.hand(1.6); raum(k, 'r_garten', .35); const g = k.w('hoch') - .1; bus(k, .6, { schild: 0, leute: leute('fahrer', { emo: [[0, 'neutral'], [g + .3, 'smile']], blick: [[0, -12], [g, -12], [g + .5, 42]], look: [[g, 0, 0], [g + .3, .3, -.8]], pitch: [[g, 0], [g + .5, -.6]] }) }); });
+  S([3, 'Fahrer'], 's', 'fahrer', k => { k.weg([0, .7, 'lin']); k.hand(1.6); raum(k, 'r_garten', .35); const g = k.w('hoch') - .1; bus(k, .6, { schild: 0, leute: leute('fahrer', { emo: [[0, 'neutral'], [g + .3, 'smile']], blick: [[0, -12], [g, -12], [g + .5, 42]], look: [[g, 0, 0], [g + .3, .3, -.8]], pitch: [[g, 0], [g + .5, -.6]] }) }); });
   // 3d Das Fenster im zweiten Stock: Vorhang zu
   S([3, 'einem'], 's', 'fenster', k => { k.weg([0, .7, 'sanft']); k.hand(1.4); raum(k, 'r_garten', .4); vorhang(k, 0); blaetter(k); });
   // 4 Er winkt
