@@ -1,0 +1,93 @@
+// Szenen 8-15: Abmachung, Tragen, Geburtstag, Brunos Kontrollbesuche, Umarmung
+import {T,V,W,kf,lerp,clamp,stufe,zufall,umfass,flach,frei,kuppe,armMisch,kamBahn,schnitt,PI,sin,cos,abs,exp,kneif,s1,haut,mix,L,D,O,mf,S,steh,geh,haeng,Q,mess,nick,pulse,nach,hz,gaeste,teller,FKP,GX,GY} from './platz.js';
+const {TW,SOFA}=O;
+const zeig=(m,n,ziel,r=.545,wa=0)=>{const S0=m.k['oa_'+n].getWorldPosition(V()),d=ziel.clone().sub(S0).normalize();const s=n==='l'?1:-1;kuppe(m,n,S0.addScaledVector(d,r+wa),{finger:d,flaeche:m._r_(-s*.3,-1,0).addScaledVector(d,.0).normalize(),ellbogen:m._r_(s*.7,-.8,0)},{})};
+// Pfand: Uhr, Sofa, Handschlag
+const s7=S('Der Handschlag',6,null,null,null,b=>{O.flurSelma(b,{zeit:'morgen',uhr:7.1,flur:false,wand:false,sonne:[-2.6,3.2,3.4]});const s=L.selma(b),r=L.bruno(b);D.amArm(b,s);const ts=b.zeit(6,'sechs'),tS=b.zeit(7,'Sofa'),tz=b.zeit(7,'Ein'),wS=b.worte(7).slice(0,7),te=wS[6].ende,tH=te-.10,H0=V(.02,1.06,-1.02),UH=V(0,1.98,-4.5),SO=V(.1,.62,-3.6);
+  return t=>{const p1=s1(t,ts-.42,ts-.08),p2=s1(t,tS-.34,tS-.04),p3=s1(t,tH-.05,tH+.26),sch=p3*.035*sin((t-tH-.26)*17)*s1(t,tH+.24,tH+.34);
+    steh(r,-.43,-1.14,1.02,t,{beugen:.05+.05*p3,drehen:.18*p1*(1-p3),kopf:[0,0,0]});steh(s,.42,-.98,-.80,t,{beugen:.03+.05*p3});haeng(s,'l');
+    armMisch(r,'l',()=>haeng(r,'l'),()=>zeig(r,'l',mix(V(.16,1.98,-1.62),V(.10,.98,-1.75),s1(t,tz,tz+.3)),.50),Math.max(p1*(1-s1(t,tz-.15,tz+.15)),s1(t,tS-.45,tS-.12))*(1-p3));
+    const P=H0.clone().add(V(-.02,sch,0));const he=()=>flach(r,'r',P.clone().add(V(0,0,.012)),{finger:V(.93,.05,-.30).normalize(),flaeche:V(-.25,0,-.95).normalize(),ellbogen:r._r_(-.6,-.9,-.3)},.34,{dau:.15,spreiz:.05},.060,.016),hs=()=>flach(s,'r',P.clone().add(V(0,0,-.012)),{finger:V(-.93,.05,.30).normalize(),flaeche:V(.25,0,.95).normalize(),ellbogen:s._r_(-.6,-.9,-.3)},.34,{dau:.15,spreiz:.05},.060,.016);
+    armMisch(r,'r',()=>haeng(r,'r'),he,p3);armMisch(s,'r',()=>haeng(s,'r'),hs,p3);
+    r.schauFolge(t,[[0,V(.42,1.42,-1),.8],[ts-.25,UH,.6,.2],[ts+.55,V(.42,1.42,-1),.8,.2],[tS-.25,SO,.7,.2],[tS+.35,V(.42,1.42,-1),.8,.2]]);mf(r,t,[[0,'streng',1.1],[tz,'misstrau',.9,.2],[tS,'streng',1.2,.15],[te+.15,'zufrieden',1,.2]]);r.reden(t,{worte:[...b.worte(6),...wS]});
+    s.schauFolge(t,[[0,V(-.4,1.6,-1.1),.8],[ts+.0,UH,.6,.22],[ts+.6,V(-.4,1.6,-1.1),.8,.2],[tS+.05,SO,.7,.2],[tS+.45,V(-.4,1.6,-1.1),.8,.2]]);mf(s,t,[[0,'fragt',.8],[ts+.7,'schluck',1,.2],[tS+.05,'schreck',.7,.12],[tH,'kraft',.45,.2]]);
+    const CA=tz-.08,CB=tS-.50;schnitt(b,t,[[0,[[0,[.06,1.52,1.42],[.05,1.42,-1.1],43],[CA,[.06,1.51,1.30],[.05,1.42,-1.1],43]]],[CA,[[CA,[.62,1.60,-.30],[-.42,1.51,-1.14],34],[CB,[.58,1.59,-.36],[-.42,1.51,-1.14],33]]],[CB,[[CB,[.05,1.49,1.38],[.05,1.34,-1.1],43],[b.dauer,[.05,1.45,1.28],[.05,1.28,-1.1],43]]]]);const nahB=t>=CA&&t<CB;s.visible=!nahB;b.fokus(nahB?V(-.4,1.55,-1.1):t>ts-.1&&t<ts+.50?V(0,1.7,-2.6):V(0,1.5,-1.05))}});
+// Der Fisch klemmt in der Tür
+const s8=S('Klemmt',7,'Selmas',null,-2.36,b=>{const F=O.flurSelma(b,{zeit:'morgen',uhr:7.6});O.tuerAuf(F.tuer,1.54);const f=O.fischBruno(b),s=L.selma(b,{zeichen:false}),r=L.bruno(b);D.amArm(b,s);const pa=D.pantoffel(b),TS=[.10,.48],TR=.66,TP=1.02,TC=1.52,FB=.40;
+  return t=>{const nah=t>=TC,x=t-TP,p=s1(t,TP-.03,TP+.30),stoss=nach(t,TS,12,26),ro=.66*s1(t,TR,TP-.05)*(1-s1(t,TP+.12,TP+.36)),zc=.40+.030*pulse(t,TS,.16,.10)*-1+.10*s1(t,-.3,.1)*0-1.55*p;
+    // Fisch: um die Körperachse kippen
+    const by=.74+.012*sin(t*9)*(1-p),M=new T.Matrix4().makeTranslation(0,by+FB,zc).multiply(new T.Matrix4().makeRotationY(PI/2)).multiply(new T.Matrix4().makeRotationX(ro+.02*stoss)).multiply(new T.Matrix4().makeTranslation(0,-FB,0));M.decompose(f.position,f.quaternion,f.scale);f.updateMatrixWorld(true);
+    const g=(m,n,sd,q)=>{const P=f.griff(sd,q),a=f.localToWorld(V(sd*GX,GY,q+1)).sub(P).normalize();return{P,a}};
+    // Bruno schiebt rückwärts, Selma zieht innen
+    const zr=zc+.955+.01*stoss;steh(r,.0,Math.max(zr,-1.0),.06,t,{beugen:-.02+.06*pulse(t,TS,.2,.12),tief:.10+.02*sin(t*9)*(1-p),kopf:[.06,0,.05*sin(t*13)*(1-p)]});for(const [n,q] of [['l',1],['r',-1]]){r.fuss(n,V(r.position.x+q*.13,0,r.position.z+(q>0?-.05:.20)),{knie:V(q*.3,0,1),drehung:.2});const {P,a}=g(r,n,-1,q*.125*1);const ax=a.clone().multiplyScalar(n==='r'?1:-1);const w=f.localToWorld(V(-GX,GY,-q*.125));umfass(r,n,f.griff(-1,a.x>0?q*.125:-q*.125),{achse:n==='r'?V(1,0,0).applyAxisAngle(V(0,0,1),0).lerp(a.clone().multiplyScalar(Math.sign(a.x)),1).normalize():a.clone().multiplyScalar(-Math.sign(a.x)).normalize(),flaeche:V(0,.1,-1).normalize(),ellbogen:r._r_(q*.9,.1,-.3)},{r:.0165,f:.8,dau:.6})}
+    r.schau(V(.4,1.5,3.2),.6);mf(r,t,[[0,'kraft',1.15],[TP+.02,'schreck',1.1,.08]]);
+    const zs=zc-.955;steh(s,0,zs,0,t,{beugen:.20+.04*stoss,tief:.08});s.fuss('l',V(.13,0,zs+.12),{knie:V(.2,0,1)});s.fuss('r',V(-.13,0,zs-.16),{knie:V(-.2,0,1)});for(const [n,q] of [['l',1],['r',-1]]){const A=f.griff(1,q*.12),Bb=f.griff(1,-q*.12),P=(A.x*q>Bb.x*q)?A:Bb;const a=f.griff(1,.1).sub(f.griff(1,-.1)).normalize();a.multiplyScalar(Math.sign(a.x)*(n==='r'?-1:1));umfass(s,n,P,{achse:a,flaeche:V(0,.75,.65).normalize(),ellbogen:s._r_(q*.8,-.6,-.4)},{r:.0165,f:.8,dau:.6})}s.schau(V(0,1.4,1.2),.6);mf(s,t,[[0,'kraft',1.1],[TP+.05,'schreck',1,.1]]);
+    // Pantoffel bleibt stehen; eine Hand holt ihn
+    const px=-.06,pz=.20;pa.visible=nah;const wob=nach(t,[TP+.05],5,24);pa.position.set(px,0,pz);pa.rotation.set(0,PI-.25+.18*wob,.16*wob);
+    if(nah){f.visible=s.visible=false;const u=t-TC,an=s1(u,.10,.34),ab=s1(u,.44,.72);steh(r,-.74,-.34,.95,t,{y:-.36,beugen:1.05,tief:.42,kopf:[-.3,0,0]});const H=V(lerp(-.40,px+.005,an),lerp(.30,.100,an),lerp(-.20,pz-.045,an)).lerp(V(-.52,.34,-.25),ab);flach(r,'l',H,{finger:V(.38,-.45,.80).normalize(),flaeche:V(.05,-.95,-.25).normalize(),ellbogen:V(.2,.9,-.4)},lerp(.15,.42,s1(u,.30,.42)),{dau:.2,spreiz:.2});if(u>.42){pa.position.set(H.x-.005,H.y-.100,H.z+.045);pa.rotation.set(-.2*ab,PI-.25,.2*ab)}haeng(r,'r')}else{f.visible=s.visible=true}
+    schnitt(b,t,[[0,[[0,[1.62,1.80,3.05],[-.12,1.10,.50],47],[TP-.05,[1.55,1.78,2.95],[-.12,1.10,.48],47],[TP+.30,[1.10,1.66,2.50],[-.02,1.40,.1],38],[TC,[1.06,1.65,2.44],[-.02,1.40,.1],38]]],[TC,[[TC,[-.40,.62,1.50],[-.08,.17,.10],33],[b.dauer,[-.39,.60,1.42],[-.09,.18,.08],33]]]]);b.fokus(nah?V(px,.05,pz):t>TP+.1?V(0,.8,.2):V(0,1.5,zr))}});
+// Seeungeheuer!
+const s9=S('Seeungeheuer',7,'Selmas',null,null,b=>{O.flurSelma(b,{zeit:'mittag',uhr:14.17,flur:false,wand:false,fest:true});const f=O.fischFest(b),tr=O.truhe(b);O.geschenke(b);const s=L.selma(b,{zeichen:false}),z=L.zoe(b),ga=gaeste(b);D.amArm(b,s);const tu=D.blautuch(b,f),TW_=b.zeit(8,'Seeungeheuer'),TZ=TW_-.32;
+  return t=>{const p=s1(t,TZ,TZ+.55),x=t-(TW_+.10),au=s1(t,TW_-.02,TW_+.18);
+    // Selma zieht am Schwanzende
+    steh(s,-1.06,-2.44+.16*p,1.45-1.1*p,t,{beugen:.28*(1-p)+.02,drehen:.10*p});const HA=mix(f.localToWorld(V(-.90,.50,.10)),V(-.98,1.40,-1.92),p);for(const [n,q] of [['l',1],['r',-1]])kneif(s,n,HA.clone().add(s._r_(q*.13,0,0)),{finger:s._r_(-q*.35,.25,.9).normalize(),flaeche:s._r_(-q*.2,-1,.1).normalize(),ellbogen:s._r_(q*.8,-.6,-.2)},{});tu.zieh(p,HA,t);tu.visible=t<TZ+1.6;
+    s.schauFolge(t,[[0,V(.7,1.1,-1.4),.7],[TZ-.2,V(-.3,1.2,-2.2),.7,.2],[TW_+.25,V(.7,1.1,-1.4),.7,.25]]);mf(s,t,[[0,'schmal',.6],[.5,'froh',1,.3],[TW_,'strahl',1.1,.2]]);
+    // Zoe: Hände vor den Augen, dann Sprung
+    const hu=x<0?0:Math.max(0,1.95*(x%.55)-4.905*(x%.55)**2)*.5*(x<1.65?1:0);steh(z,.99,-1.52,lerp(-.12,-.95,s1(t,TW_-.1,TW_+.2)),t,{y:hu,beugen:.03,tief:.02+.05*pulse(x,[.0,.42,.97],.1,.1),kopf:[0,0,.06*sin(t*5)*(1-au)]});const AU=q=>{const e=achsAuge(z,q);return e};
+    for(const [n,q] of [['l',1],['r',-1]])armMisch(z,n,()=>{const lu_=q<0?.055*s1(t,1.05,1.30)*(1-s1(t,1.95,2.15)):0,e=achsAuge(z,q).add(z._r_(-.4*lu_,-lu_,.25*lu_));flach(z,n,e,{finger:z._r_(-q*.45,.88,.12).normalize(),flaeche:z._r_(-.0,.0,-1).normalize(),ellbogen:z._r_(q*.9,-.35,.3)},.06,{dau:.1,spreiz:.02},.060,.014)},()=>frei(z,n,[.30,1.56,.16],[.25,1,.1],[-.1,0,1],[.7,-.4,-.4],.08,{spreiz:.45,dau:-.2}),au);
+    z.schauFolge(t,[[0,V(.3,1.0,.6),.4],[TW_-.05,FKP,.8,.16],[TW_+.75,V(.1,1.15,1.2),.6,.25]]);mf(z,t,[[0,'froh',1],[1.05,'frech',1,.2],[1.95,'froh',1,.2],[TW_,'strahl',1.3,.14]]);
+    ga(t,{huepf:TW_+.12,arme:(t,i)=>s1(t,TW_+.05+i*.05,TW_+.3+i*.05),schau:[[0,V(.1,.9,-2.1),.7]],mimik:i=>[[0,i%2?'fragt':'froh',.9],[TW_+.02+i*.03,i===2?'kiefer':'strahl',1.1,.15]]});
+    const C1=TZ-.50,C2=TW_+.62;schnitt(b,t,[[0,[[0,[1.02,1.24,1.05],[.80,1.00,-1.6],41],[C1,[.96,1.18,.30],[.88,1.02,-1.6],40]]],[C1,[[C1,[.02,1.50,2.86],[.07,.97,-1.8],44],[C2,[.03,1.47,2.70],[.08,.97,-1.8],44]]],[C2,[[C2,[.96,1.14,.62],[.68,.94,-1.7],41],[b.dauer,[.92,1.12,.30],[.70,.95,-1.7],41]]]]);mess(b,tr.zeichen,t,'Truhe')}});
+const achsAuge=(m,q)=>haut(m,q*.31,7.22,.020);
+// Es klingelt: Bruno marschiert herein
+const s10=S('Es klingelt',9,null,null,-.25,b=>{const F=O.flurSelma(b,{zeit:'nachm',uhr:15.33,fest:true,gegen:true,ziel:[-.2,1,-.6]});const f=O.fischFest(b),s=L.selma(b),r=L.brunoTag(b);D.amArm(b,s);const mb=D.massband(b),tB=b.zeit(10,'Bruno'),T1=tB-.28;
+  return t=>{const a=s1(t,T1,T1+.30),ma=s1(t,tB+.40,b.dauer+.35),wg=ma*1.0;O.tuerAuf(F.tuer,1.45*a);
+    const zz=lerp(.42,-.55,ma);if(ma>.02)geh(r,lerp(-.06,-.18,ma),zz,PI-(-.18),wg,{laenge:.70});else steh(r,-.06,zz,PI+.18,t,{});haeng(r,'l');
+    // Maßband wie einen Dienstausweis
+    const P=r._p(-.16,1.42,.42);kneif(r,'r',P,{finger:r._r_(.25,.85,.25).normalize(),flaeche:r._r_(.35,-.1,.95).normalize(),ellbogen:r._r_(-.8,-.8,-.1)},{});mb.position.copy(P).add(V(0,.040,0));mb.rotation.set(0,r.rotation.y,0);mb.updateMatrixWorld(true);const e=mb.localToWorld(V(.040,-.030,0)),ln=.16*s1(t,tB+.1,tB+.35);mb.ziehe(e.clone().add(r._r_(ln,-.012,0)),e,.0);
+    r.schauFolge(t,[[0,V(-.5,1.5,-1.2),.7],[tB+.35,V(-.3,1.1,-3.8),.75,.2]]);mf(r,t,[[0,'streng',1.2]]);
+    // Selma öffnet, prallt zurück
+    const ru=s1(t,tB-.02,tB+.28),dr0=1-s1(t,.12,.52);steh(s,-.55-.22*ru,-.50-.16*ru,lerp(.55,2.35,ru)+2.1*dr0,t,{beugen:.04-.10*ru,kopf:[-.05*ru,0,0]});haeng(s,'l');armMisch(s,'r',()=>flach(s,'r',O.klinke(F.tuer,-1).add(V(0,.012,0)),{finger:V(.55,-.1,.8).normalize(),flaeche:V(.2,-.9,.3).normalize(),ellbogen:s._r_(-.8,-.6,-.2)},.45,{dau:.4}),()=>frei(s,'r',[.20,1.20,.24],[.1,1,.2],[-.1,0,1],[.7,-.7,-.3],.2,{spreiz:.3}),Math.max(1-s1(t,.35,T1-.02),s1(t,T1+.03,T1+.16)));
+    s.schauFolge(t,[[0,V(-.9,1.4,-2.6),.6],[.10,V(-.2,1.4,.2),.6,.2],[tB-.05,V(-.06,1.6,.3),.8,.15],[tB+.42,V(-1.0,1.45,-2.9),.7,.2]]);mf(s,t,[[0,'froh',.8],[tB-.04,'verdutzt',1.15,.12]]);
+    kamBahn(b,t,[[0,[-.90,1.50,-2.72],[-.36,1.36,0],41],[tB,[-.88,1.50,-2.72],[-.36,1.37,0],42],[b.dauer,[-.86,1.50,-2.80],[-.38,1.35,0],42]])}});
+// Er misst schon ihr Sofa aus
+const s11=S('Das Sofa',11,null,null,null,b=>{O.flurSelma(b,{zeit:'nachm',uhr:15.4,fest:true,wand:false,flur:false,ziel:[0,.8,-3.4]});const f=O.fischFest(b),s=L.selma(b),r=L.brunoTag(b);D.amArm(b,s);const mb=D.massband(b),tS=b.zeit(11,'Sofa'),TC=Math.max(1.05,tS-.10),SX=.34;
+  return t=>{const A=V(-1.00,.665,-3.50);
+    if(t<TC){const u=clamp((t+.25)/(TC+.25)),x=lerp(-.28,.44,u);geh(r,x,-3.05,-PI/2+.62,-(x+.28),{laenge:.42,beugen:.34});haeng(r,'l');const B=V(x-.22,.80,-3.34);flach(r,'r',B.clone().add(V(-.005,.040,.004)),{finger:V(-.55,-.30,-.70).normalize(),flaeche:V(.0,-1,.1).normalize(),ellbogen:r._r_(-.8,-.2,-.5)},.45,{dau:.4});mb.position.copy(B);mb.rotation.set(0,0,0);mb.updateMatrixWorld(true);mb.ziehe(A,mb.localToWorld(V(-.036,-.026,0)),.012,V(0,1,0));r.schau(V(-.75,.66,-3.4),.6);mf(r,t,[[0,'spaeh',1.1]])}
+    else{const u=t-TC,h=(k,a)=>{const x=u-k;return x<0?0:x<.36?a*4*(x/.36)*(1-x/.36):0},hp=h(.16,.085)+h(.56,.065)+h(.96,.04),ei=.045*pulse(u,[.10,.54,.94,1.32],.08,.12);r.position.set(SX,0,-3.80);r.rotation.set(0,.10,0);r.updateMatrixWorld(true);r.sitzen(t,.475+hp-ei,{neigen:-.02});r.updateMatrixWorld(true);for(const [n,q] of [['l',1],['r',-1]])r.fuss(n,r._p(q*.13,.0+Math.max(0,hp-.05)*.6,.50),{});
+      flach(r,'l',V(SX+.33,.485-ei*.3+hp*.5,-3.62),{finger:V(.15,-.1,1).normalize(),flaeche:V(0,-1,0),ellbogen:r._r_(.8,.1,-.5)},.1,{spreiz:.2});const P=r._p(-.17,.66+hp-ei,.34);mb.position.copy(P);mb.rotation.set(-.3,0,0);mb.updateMatrixWorld(true);mb.ziehe(mb.localToWorld(V(-.060,-.026,0)),mb.localToWorld(V(-.036,-.026,0)),0);flach(r,'r',P.clone().add(V(-.004,.042,.004)),{finger:r._r_(.15,-.15,1).normalize(),flaeche:V(0,-1,0),ellbogen:r._r_(-.8,-.2,-.3)},.45,{dau:.4});r.schauFolge(u,[[0,V(SX,1.1,-1.8),.5],[.95,V(-.5,1.3,-3.0),.75,.25]]);mf(r,u,[[0,'zufrieden',1],[.95,'strahl',.8,.2]])}
+    const kl=s1(t,TC+.2,TC+1.0);steh(s,-.52,-3.12,.95,t,{beugen:.02+.10*kl,tief:.02+.11*kl,kopf:[.05*kl,0,-.06*kl]});for(const [n,q] of [['l',1],['r',-1]])frei(s,n,[.055,1.15-.05*kl,.20],[-.55,.75,.2],[-.3,.1,-1],[.6,-.9,.1],.4,{dau:.2});s.schauFolge(t,[[0,V(.2,.7,-3.5),.7],[TC,V(SX,1.1,-3.8),.8,.15]]);mf(s,t,[[0,'verdutzt',.9],[TC+.1,'schreck',.9,.15],[TC+.8,'klein',1.2,.35]]);if(t<TC){s.visible=false}else{s.visible=true}
+    schnitt(b,t,[[0,[[0,[-.55,1.40,-.62],[-.26,.90,-3.4],42],[TC,[-.40,1.38,-.60],[-.08,.90,-3.4],42]]],[TC,[[TC,[-.34,1.30,-.72],[-.12,1.04,-3.5],41],[b.dauer,[-.32,1.30,-.86],[-.12,1.05,-3.5],41]]]]);f.visible=false}});
+// Wieder Bruno. Mit Kuchen?
+const s12=S('Kuchen',12,null,null,null,b=>{const F=O.flurSelma(b,{zeit:'abend',uhr:17.33,fest:true}),f=O.fischFest(b),s=L.selma(b),r=L.brunoTag(b);D.amArm(b,s);const k=D.kuchen(b),tK=b.zeit(13,'Kuchen'),tW=b.zeit(13,'Mit'),TA=.14;
+  return t=>{const a=s1(t,TA,TA+.26);O.tuerAuf(F.tuer,1.5*a+.05*nach(t,[TA+.26],9,26));const he=s1(t,tW-.30,tK+.02),zu=s1(t,TA+.10,TA+.45);
+    steh(r,-.72,.47,.62,t,{beugen:.05-.06*pulse(t,[TA+.3],.12,.3),kopf:[0,0,0]});const P=r._p(.02,lerp(.93,1.17,he),lerp(.34,.38,he));teller(r,k,P,r.rotation.y+PI/2+PI,{n:['r']});
+    armMisch(r,'l',()=>kuppe(r,'l',V(-.60,1.27,.075),{finger:V(.50,-.02,-.80).normalize(),flaeche:V(-.4,-.7,-.3).normalize(),ellbogen:r._r_(.8,-.7,-.2)},{}),()=>teller(r,k,P,r.rotation.y+PI/2+PI,{n:['l']}),zu);
+    r.schauFolge(t,[[0,V(-.55,1.27,.05),.7],[TA+.12,V(.1,1.45,-.1),.8,.15]]);mf(r,t,[[0,'spaeh',.7],[TA+.12,'schreck',.8,.1],[tW-.25,'verlegen',1.0,.25],[tK+.5,'froh',1,.3]]);
+    const vo=s1(t,TA-.1,TA+.3);steh(s,.04,lerp(-.42,-.08,vo),-.36,t,{beugen:.14*(1-s1(t,tK-.1,tK+.2)),kopf:[0,0,0]});haeng(s,'r');
+    // Schimpffinger, sinkt beim Kuchen
+    armMisch(s,'l',()=>haeng(s,'l'),()=>frei(s,'l',[.22,1.34+.03*sin(t*13),.33],[-.2,1,.35],[-.35,.1,.9],[.75,-.8,-.1],.9,{zei:.03,dau:.7,mit:.95,rin:.95,kle:.95}),s1(t,TA+.1,TA+.35)*(1-s1(t,tK+.02,tK+.45)));
+    s.schauFolge(t,[[0,V(-.74,1.6,.5),.8],[tK-.08,k.position.clone().add(V(0,.05,0)),.8,.16],[tK+.75,V(-.74,1.6,.5),.8,.22]]);mf(s,t,[[0,'schimpf',1.2],[tK-.05,'verdutzt',1.1,.16],[tK+.75,'schnupper',.8,.25]]);
+    kamBahn(b,t,[[0,[-.36,1.50,2.84],[-.335,1.33,.1],36.5],[tW,[-.36,1.50,2.76],[-.335,1.34,.1],36.5],[b.dauer,[-.36,1.50,2.62],[-.33,1.34,.1],36.5]]);mess(b,s.zeichen,t,'Selma')}});
+// Was hat der vor?
+const s13=S('Was hat der vor',14,null,null,null,b=>{const F=O.flurSelma(b,{zeit:'abend',uhr:17.33,fest:true,gegen:true,ziel:[-.2,1,-.6],sonne:[-2.6,3.0,-2.8]}),f=O.fischFest(b),s=L.selma(b),r=L.brunoTag(b);D.amArm(b,s);const k=D.kuchen(b),T1=1.02,T2=1.46;
+  return t=>{steh(s,-.42,-1.12,PI+.40,t,{beugen:.05+.10*pulse(t,[.36],.25,.25),kopf:[.05,0,0]});const P=s._p(0,1.17,.36);teller(s,k,P,s.rotation.y-PI/2);
+    s.schauFolge(t,[[0,P.clone().add(V(0,.06,0)),.75],[.72,V(-1.2,1.45,-2.6),.55,.2],[1.05,V(-.1,1.5,.2),.65,.25]]);mf(s,t,[[0,'schnupper',1.1],[.55,'misstrau',1.15,.2]]);
+    const zz=s1(t,T2,b.dauer+.05);O.tuerAuf(F.tuer,lerp(1.42,.12,zz));steh(r,-.20,.24+.10*zz,PI+.30,t,{beugen:.06});haeng(r,'l');
+    // tippt aufs Handgelenk, zieht dann die Tür zu
+    const tp=s1(t,.55,.85)*(1-s1(t,T2-.18,T2));armMisch(r,'l',()=>haeng(r,'l'),()=>frei(r,'l',[.02,1.18,.26],[-.9,.15,.2],[0,-1,.1],[.8,-.5,0],.5),tp);armMisch(r,'r',()=>haeng(r,'r'),()=>{const H=hz(r,'l').add(r._r_(.02,.040+.022*abs(sin(t*11)),.0));kuppe(r,'r',H,{finger:r._r_(.45,-.75,.35).normalize(),flaeche:r._r_(.3,-.3,-.9).normalize(),ellbogen:r._r_(-.8,-.4,0)},{})},tp);
+    r.schauFolge(t,[[0,V(.3,1.0,-1.9),.75],[.38,V(.1,.8,-3.6),.8,.2],[.80,V(-.42,1.45,-1.0),.8,.2]]);mf(r,t,[[0,'schmal',.9],[.40,'zufrieden',.9,.2],[.85,'streng',1.1,.2]]);
+    kamBahn(b,t,[[0,[-1.24,1.56,-2.86],[-.27,.97,-.55],40],[b.dauer,[-1.22,1.56,-2.74],[-.27,.98,-.55],40]]);b.fokus(t<.55?V(-.42,1.45,-1.2):V(-.35,1.5,-.55))}});
+// Kurz vor sechs: eine Umarmung
+const dir_=(f,x,y,z)=>f.localToWorld(V(x,y,z)).sub(f.localToWorld(V(0,0,0))).normalize();
+export const zoeArm=(z,f,t,dr=0)=>{// hinter dem Fischkopf auf dem Hocker
+  const N=f.localToWorld(V(.40,0,-.29));z.position.set(N.x,.16,N.z);z.rotation.set(0,O.FW,0);z.updateMatrixWorld(true);z.stehen(t,{beugen:.62+.03*dr,tief:.02,kopf:[-.24,.60,-.30-.03*dr]});z.updateMatrixWorld(true);
+  flach(z,'l',f.localToWorld(V(.735,.475,.09)),{finger:f.localToWorld(V(0,-.60,1)).sub(f.localToWorld(V(0,0,0))).normalize(),flaeche:f.localToWorld(V(-1,-.15,0)).sub(f.localToWorld(V(0,0,0))).normalize(),ellbogen:dir_(f,1,.55,-.1)},.12,{spreiz:.2});
+  flach(z,'r',f.localToWorld(V(.20,.62,.08)),{finger:f.localToWorld(V(.25,-.25,1)).sub(f.localToWorld(V(0,0,0))).normalize(),flaeche:V(0,-1,0),ellbogen:z._r_(-.9,.3,.1)},.12,{spreiz:.2})};
+export const hocker=b=>W.requisit(B=>{B.q(.38,.16,.34,'holz:#c79a60',[0,0,0],null,{r:.01})})(b,{pos:[.05+.40*cos(.55)+.365*sin(.55),0,-2.15+.40*sin(.55)-.365*cos(.55)]});
+const s14=S('Die Umarmung',15,null,null,-.06,b=>{O.flurSelma(b,{zeit:'spaet',uhr:5.94,flur:false,wand:false,fest:true});const f=O.fischFest(b),tr=O.truhe(b,{zeichen:false});O.geschenke(b);hocker(b);b.punkt([.95,1.75,-.55],'#ffe2bc',1.5,2.6);const s=L.selma(b),z=L.zoe(b),ga=gaeste(b,[0,2]);D.amArm(b,s);const tU=b.zeit(16,'Umarmung')-.25,TC=b.zeit(16)-.42;
+  return t=>{const an=s1(t,TC+.02,tU+.12);zoeArm(z,f,t,s1(t,tU,b.dauer));z.position.y+=.02*(1-an);mf(z,t,[[0,'selig',1.2]]);z.schau?.(V(1.6,.9,.6),.1);
+    s.visible=t>=TC;steh(s,-.14,-2.98,.35,t,{beugen:.04+.08*s1(t,tU+.4,tU+.8)});haeng(s,'l');armMisch(s,'r',()=>haeng(s,'r'),()=>frei(s,'r',[.16,1.30,.36],[.0,1,.3],[-.1,-.2,1],[.7,-.8,0],.1,{spreiz:.4}),s1(t,tU+.35,tU+.65));s.schauFolge(t,[[0,V(.6,1.1,-2.2),.7],[tU+.3,FKP,.8,.2]]);mf(s,t,[[0,'ruehrt',1],[tU+.35,'gefroren',1.2,.2]]);
+    ga(t,{schau:[[0,V(.6,1.1,-2.0),.7]]});
+    schnitt(b,t,[[0,[[0,[.10,1.72,-1.9],[.0,1.93,-4.5],33],[TC,[.12,1.70,-2.05],[.0,1.90,-4.5],33]]],[TC,[[TC,[.98,1.22,.02],[.46,.92,-2.05],38],[b.dauer,[.96,1.16,-.36],[.50,.89,-2.0],37]]]]);b.fokus(t<TC?V(0,1.98,-4.5):FKP)}});
+export default [s7,s8,s9,s10,s11,s12,s13,s14];
