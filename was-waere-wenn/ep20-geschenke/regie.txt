@@ -1,0 +1,62 @@
+zettel.1 intrigued
+zettel.3 cheerful
+zettel.6 quiet
+toaster.1 amused
+toaster.3 curious
+toaster.4 fond
+toaster.8 dry
+flur.2 matter-of-fact
+flur.3 calling
+flur.7 dry
+flur.8 defensive
+flur.10 curious
+flur.11 quiet
+flur.13 quiet
+stein.2 dry
+stein.4 kind
+stein.6 defeated
+stein.7 quiet
+waage.2 concentrated
+waage.6 deadpan
+waage.9 curious
+waage.10 hesitant
+waage.12 gentle
+dreihundert.3 dry
+dreihundert.4 beaming
+dreihundert.6 reading aloud
+dreihundert.8 brave
+dreihundert.10 tense
+dreihundert.11 cheerful
+ruck.2 puzzled
+ruck.6 hard
+ruck.9 worried
+papier.3 shouting
+papier.4 protesting
+papier.7 stern
+papier.10 surprised
+papier.12 reading aloud
+papier.13 alarmed
+papier.14 slowly reading
+papier.15 puzzled
+papier.16 very quiet
+vier.2 quiet
+vier.7 quiet
+vier.8 warm
+vier.9 quiet
+vier.10 gentle
+vier.11 puzzled
+vier.12 very quiet
+vier.14 tense
+fenster.2 strict
+fenster.4 cheerful
+fenster.5 calm
+fenster.9 quiet
+fenster.13 tender
+fenster.15 satisfied
+einloesen.2 simple
+einloesen.4 embarrassed
+einloesen.5 warm
+einloesen.7 shy
+einloesen.9 quiet
+einloesen.12 quiet
+einloesen.13 warm

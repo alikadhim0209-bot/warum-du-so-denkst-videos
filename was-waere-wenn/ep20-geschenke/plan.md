@@ -87,5 +87,25 @@ Titel, Bild und Beschreibung verraten nicht, was draufsteht und von wem er ist.
 
 ## Klänge
 **Vorhanden:** papier, diele, holz, knack, stoff, klebeband, hydraulik, landung, einschlag, riser, wusch, klingel, vibriert, topf, herz, kinder_los, lachen, r_flur, r_wohnung, r_garten, r_menge, r_strasse, r_nacht, m_verspielt, m_verspielt2, m_schleich, m_spannung2, m_warm, m_warm2, sirene_kurz.
-**Fehlt, nur Liste, nach Freigabe aufzunehmen (9):** seil_spannt, seil_strang_reisst, haus_aechzt, haus_setzt_auf, geschenke_druecken (dumpfes Reiben an der Decke), socken_schritt (schwer und weich), gabelstapler, amboss_kescher, papier_raschelt_leise.
+**Neu aus klang11 (17 und 20):** seil_spannt, seil_zieht, seil_strang_reisst, socken_schritt, geschenke_druecken.
+**Ersetzt, nichts zu kaufen:** gabelstapler = hydraulik + auto_faehrt leise · haus_aechzt = tuer_knarrt + diele, tief und leise · haus_setzt_auf = einschlag tiefer + holz · papier_raschelt_leise = papier leise · staubsauger = r_wohnung + wasserstrahl leise. Noch nicht gehört.
 **Leisester Moment:** das Rascheln in 11. **Lautester:** der Ruck in 07.
+
+## Besetzung (Vorschlag, nur Stimmen aus `audio/elevenlabs/stimmen.json`, Freigabe und Preis bei der Leitung)
+| Rolle | Stimme | Zeichen |
+|---|---|---|
+| N | Enno | 5.363 |
+| DU | Ben | 291 |
+| MAMA | Sabine | 258 |
+| PAPA | Christian | 123 |
+| AMT (Frau) | Nina Berg | 123 |
+| UWE | Hobbs | 111 |
+| ONKEL | Volker | 105 |
+| OMA | Irene | 100 |
+| EMIL | Quirky | 95 |
+| HUNDEMANN | Timon | 19 |
+
+Zusammen 6.588 Zeichen, 128 Zeilen. Keine Dana. Sprechhinweise in `regie.txt`: 62 Zeilen, je höchstens zwei Wörter. Pausen entstehen im Schnitt.
+
+## Drei stumme Momente (Länge mindestens 8:10)
+05 nach „Jetzt schwebt der Tisch.“ (DU und Papa hängen sich an den Tisch) · 10 nach „Bei zweihundert sinkt ihr.“ (die Nachbarn sehen zu, wie das Haus sinkt) · 11 nach „Ziemlich lange.“ (Socke und Hausschuh wippen). Mit Probestimmen 8:11. **Nach den echten Stimmen** die drei Pausen in `script.txt` so stellen, dass es mindestens 8:10 bleibt, und die Zeiten `off` der Einstellungen prüfen.
