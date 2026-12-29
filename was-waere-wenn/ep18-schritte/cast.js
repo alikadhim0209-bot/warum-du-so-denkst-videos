@@ -1,5 +1,5 @@
 // Figuren der Folge 18 "Schritte". Dieselben Gesichter fuer DU, Mama, Papa wie Folge 16 und 17.
-//   du (1,45 m, gelbes T-Shirt mit @alis.clips_22)   sp: { handschuhe: 2 | 1 | 0 } rot (2 = beide, 1 = nur die eigene rechte, Bildseite L)      mira (1,43 m, Locken, orange Jacke)  sp: { lampe: 1 } Taschenlampe am Guertel
+//   du (1,45 m, gelbes T-Shirt mit @alis.clips_22)   sp: { handschuhe: 2 | 1 | 0 } rot (2 = beide, 1 = nur die eigene linke, Bildseite R)      mira (1,43 m, Locken, orange Jacke)  sp: { lampe: 1 } Taschenlampe am Guertel
 //   mama  papa   lindner (90, Dutt, lila Strickjacke, Hausschuhe)   polizist  einbrecher (Ringelpulli, Wollmaske)
 //   schlafanzug  busfahrer  braut  braeutigam  pfarrer  joghurt  ampelmann  nachbarin (letzte Traegerin)  fahrer1..fahrer4  packer1  packer2  mmama  mpapa (Miras Eltern)  vater (vom Baby)
 //   leute1..leute20 Stadtleute fuer die Reihe, keiner sieht DU aehnlich      voice: DU MIRA MAMA PAPA LINDNER POLIZIST EINBRECHER NACHBAR MANN
@@ -38,5 +38,5 @@ const mit = fn => fn ? [fn] : [];
 for (const n of Object.keys(C)) { const sp = C[n]; if (typeof sp !== 'object') continue; const alt = sp.koerperteil; const teil = (c, wo, i) => { if (alt) alt(c, wo, i); if (wo !== 'vorn' || i.sp.zahl === undefined) return; const s = Math.sin(i.dreh * D), S = i.sp.zahlan || (s >= 0 ? 'L' : 'R'), a = S === 'L' ? i.aL : i.aR; if (!a) return; const g = (i.sp.zahlgross || 1) * i.B.aw / 54; c.save(); c.translate(a.h[0] - Math.cos(a.ang) * 16 * g, a.h[1] - Math.sin(a.ang) * 16 * g); let w = a.ang; if (Math.cos(w) < 0) w += Math.PI; if (Math.abs(Math.sin(w)) > .75) w = 0; c.rotate(w); c.scale(g, g); zahlband(c, i.sp.zahl); c.restore(); };
   if (sp._du) { const kl = T16.kleiden; C[n] = new Proxy(sp, {}); C[n] = { ...sp, koerperteil: teil }; } else C[n] = { ...sp, koerperteil: teil }; }
 // Rote Handschuhe von DU
-const zeichne = R.drawChar; if (!zeichne._18) { const neu = (c, sp, st, t) => { if (sp._du && sp.handschuhe) sp = { ...sp, handFarbe: { L: '#e2392f', ...(sp.handschuhe > 1 ? { R: '#e2392f' } : {}) } }; return zeichne(c, sp, st, t); }; neu._18 = 1; R.drawChar = neu; }
+const zeichne = R.drawChar; if (!zeichne._18) { const neu = (c, sp, st, t) => { if (sp._du && sp.handschuhe) sp = { ...sp, handFarbe: { R: '#e2392f', ...(sp.handschuhe > 1 ? { L: '#e2392f' } : {}) } }; return zeichne(c, sp, st, t); }; neu._18 = 1; R.drawChar = neu; }
 module.exports = C; Object.defineProperty(C, 'TEILE', { enumerable: false, value: { ...T16 } }); Object.defineProperty(C, 'zahlband', { enumerable: false, value: zahlband });
